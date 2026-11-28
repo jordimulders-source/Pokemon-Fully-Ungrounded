@@ -75,3 +75,4 @@
 - Jordi (28 nov): "daarna mag die naar eindkeuring, let goed op de lijn om de hele pokemon heen, die is soms te zwart en soms gewoon afwezig, daarnaast schaduw, belijning, kleurtinten".
 - **r12** (`sprite_r7model/r12/`): neusschaduwlijn met stap (kolom 27 → 28 waar de neus breder wordt); r12b: wangvlakken gebogen. Uitgangspunt eindkeuring: r12.
 - Jordi (28 nov): "ja de hele sprite is nog erg korrelig dus dat moet je fixen" → aan de eindkeuring toegevoegd (korrel = losse pixels/vlakjes/rafels die het model niet als vorm heeft).
+- Jordi (28 nov): "r12 is oke, niet perfect maar prima" → gezicht r12 vast; eindkeuring loopt op r12.

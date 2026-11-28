@@ -213,7 +213,7 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a brown creature doing a one-hand handstand upside down, with its head near the ground and its legs spread in a V in the air, wearing baggy green trousers with yellow stripes, a yellow sash with hanging cords, a yellow bracelet, a white wristband and blue shoes; we see its rounded brown back, the striped green trousers, the yellow sash and the blue shoes up high; the head, upside down near the ground, is turned in profile at the right side so one eye is visible.
+Body plan (keep it): POSE: the back sprite does NOT have to keep the pose of my image; like official Gen 3 back sprites (Hitmonlee's back sprite is simply crouched), use a simple, calm pose seen from behind. a brown creature doing a one-hand handstand upside down, with its head near the ground and its legs spread in a V in the air, wearing baggy green trousers with yellow stripes, a yellow sash with hanging cords, a yellow bracelet, a white wristband and blue shoes; we see its rounded brown back, the striped green trousers, the yellow sash and the blue shoes up high; the head, upside down near the ground, is turned in profile at the right side so one eye is visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 

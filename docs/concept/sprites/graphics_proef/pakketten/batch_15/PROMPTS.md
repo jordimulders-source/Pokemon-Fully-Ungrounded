@@ -231,7 +231,7 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a football player made of glowing orange and red blown glass, in an overhead kick: the body leans back almost horizontal, one long leg swings up high over its head, the other leg and one arm support it below; the long legs are smooth with ring bands visible inside the glass; we see its glowing glass back, the leg swung high, the supporting leg and the arm; the head is turned in profile over its shoulder at the right side so one eye is visible; no mouth.
+Body plan (keep it): POSE: the back sprite does NOT have to keep the pose of my image; like official Gen 3 back sprites (Hitmonlee's back sprite is simply crouched), use a simple, calm pose seen from behind. a football player made of glowing orange and red blown glass, in an overhead kick: the body leans back almost horizontal, one long leg swings up high over its head, the other leg and one arm support it below; the long legs are smooth with ring bands visible inside the glass; we see its glowing glass back, the leg swung high, the supporting leg and the arm; the head is turned in profile over its shoulder at the right side so one eye is visible; no mouth.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 

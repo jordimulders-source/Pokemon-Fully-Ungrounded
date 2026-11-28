@@ -3736,6 +3736,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Versierd koekje (paars glazuur, witte zigzag, hagelslag, paars juweel) op een koekster met chips, naar Gemini r4; alle tien punten afgestompt naar de Gen 3-Starmie (r6 licht), bovenpunt 1 rij terug (r8 A), keuring + DC-eindkeuring PASS (r7, r9). `docs/concept/sprites/staryu_regional/starmie/af/` (+ `normal.pal`, 8×); op het overzichtsvel (Fairy/Psychic). Regionale Staryu-lijn af.
 ### [v0.0.907] - Regionale Starmie: afwerking (27 nov)
 - Jordi omcirkelde twee plekken ("nog niet netjes afgewerkt"): achterpunt rechtsboven opgeschoond (licht/donker vlak, chips, nette binnenlijn) en rechter voortip even stomp als links (r10, r11 B; "smoother", "rechts is de punt puntiger"). `starmie/af/` = r11 B; overzichtsvel bijgewerkt.
+### [v0.0.881] - Pacha-kwartet: start sparren (27 nov)
 ### [v0.0.908] - Idee: regionale Hitmonlee en Hitmonchan (27 nov)
 - `IDEEEN.md`: nieuwe sectie met Jordi's idee (Hitmonchan Ice, ijssculptuur met kubushandschoenen; Hitmonlee misschien vuur), repo-check en open vragen.
 
@@ -3836,6 +3837,45 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.937] - Hanan Pacha: r5, bijsturen, prompt v7 (27 nov)
 - r5 (ontwerp goed, pose te horizontaal) en het mislukte bijsturen bewaard; prompt v7 = v6 met steil opgeheven vleugels en expliciet vierkant beeldformaat (brede Gemini-beelden gaven brede poses).
 
+### [v0.0.908] - Uku Pacha: ontwerpkeuzes + Gemini-prompt v1 (27 nov)
+- Slang-legendary van het Pacha-kwartet (Water/Ghost): anaconda met twee koppen aan een gevorkte nek en kleine vleugels, achterlijf loopt uit in geest, diepblauw en grijs zonder grijze brei. Citaten in `docs/concept/sprites/uku_pacha/SPEC.md`, prompt in `gemini/PROMPT.md`.
+- Branch sleepy-hawking (Pacha-kwartet, Hanan Pacha) hierin gemerged.
+
+### [v0.0.909] - Uku Pacha: r1 + prompt v2 (27 nov)
+- r1 bewaard met Jordi's feedback (koppen groter en elk een andere pose/blik, geen gewone staart maar lijf dat geest wordt, twee vleugels lager); nieuwe startprompt v2.
+
+### [v0.0.910] - Uku Pacha: r2 gekozen als vorm (27 nov)
+- r2 bewaard (Jordi: "deze is tof, prima legendary vorm"); vertaalcheck naar sprite in de SPEC.
+
+### [v0.0.911] - Uku Pacha: slangenvel + bijsturen lijnfrequentie (27 nov)
+- Vergelijkingsvel met alle slang-Pokémon; Jordi wil de lijnfrequentie van Arbok, bijstuurprompt voor het r2-gesprek.
+
+### [v0.0.912] - Uku Pacha: sprite r1, model trouw verkleind (27 nov)
+- Natief raster r2 (100×100) → 64 px (factor 0,70) met oppervlakgewogen stem, omlijning wint vanaf 34%, oog/tong/oogwit vast in het palet (`sprite/r1/reduceer.py`). Nog geen lijnen weggehaald.
+
+### [v0.0.913] - Uku Pacha: sprite r2 (maker, 27 nov)
+- Doorlopende lijnen, omlijning, koppen en vleugels per pixel naar het model; geen lijnen weggehaald (Jordi: "ik wil eerst een eindproduct zien", "misschien werken de lijnen gewoon"). Gemeten: Arbok-banden 5–8 px, Uku-buik 4–6 px. Kronkels nog een mozaïek en rechteroog afwijkend: ronde r3 loopt.
+
+### [v0.0.914] - Uku Pacha: sprite r3 (27 nov)
+- Kronkels per band geschaduwd (geen mozaïek per blokje), spiraallijnen doorlopend zwart, rechteroog 1-op-1 uit het model, zwarte buitenrand rond de kronkels; alle lijnen nog aanwezig.
+
+### [v0.0.915] - Uku Pacha: sprite r4 (27 nov)
+- Pupillen in beide ogen (gemeten op het model), 70 borstlijnpixels uit het model, losse tintvlekjes weg. Borstlijnen nog onregelmatig: r5 met een verse maker.
+
+### [v0.0.916] - Uku Pacha: sprite r5 (27 nov)
+- Verse maker: borstplaten per nek als doorlopende lijnen op de modelplek (rechts 3, links 4, zoals het model), 2×2-klonten weg, laatste waas naar modelhelderheid; pupillen gehouden.
+
+### [v0.0.917] - Uku Pacha: r6 en r7 (27 nov)
+- r6: tong als doorlopende vork, rechterpupil 1 px links, mondlijn en lichtere streep op de rechterkop. Jordi: "de pupil is nu weer verdwenen" → r7A: oograndpixel links van de pupil in koptint, zodat de pupil los staat (r7B als alternatief: pupil een rij lager).
+
+### [v0.0.918] - Uku Pacha: eindkeuring (27 nov)
+- DC-eindkeuring op r7A: rechte stukken in geestvlam, rechtervleugel, linkerkop en kronkellijn naar de modelkromming (14 alpha-pixels), gekleurde buitenlijn aan de lichtkant, binnenlijnen in eigen donkerste tint behalve tegen de diepste schaduw, lijfladder meer contrast (28/29/37). Pupillen en borstplaten ongewijzigd.
+
+### [v0.0.919] - Uku Pacha: r8 zichtbare pupillen (27 nov)
+- Jordi: "voor de rest perfect". 2 pixels: oogwit boven de linkerpupil, geel links van de rechterpupil.
+
+### [v0.0.920] - Uku Pacha: frontsprite af (27 nov)
+- `docs/concept/sprites/uku_pacha/af/uku_pacha.png` (= r8), op het overzichtsvel onder Legendaries.
 ### [v0.0.938] - Hanan Pacha: frontsprite af (27 nov)
 - Condor-legendary Hanan Pacha (Fire/Flying) frontsprite af: `docs/concept/sprites/hanan_pacha/af/hanan_pacha.png` (+ 8×). Model Gemini r7 (pose) met de kleuren van r5 (goud, pennen wit → oranje → karmijn → donker, kop), staart van r5.
 - Nieuwe spritemethode (Jordi: "deze nieuwe methode is echt een top methode"): natief raster → exacte 2× met regels (vorm boven vlakkleur) → rijen/kolommen schrappen met kop/kraag beschermd. r1–r2 (oppervlaktegewogen 2,44×) waren pixelblur.
@@ -3844,6 +3884,19 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.939] - Regicosmo: frontsprite af (27 nov)
 - Jordi: "ja die is af". `docs/concept/sprites/regicosmo/af/regicosmo.png` (= r7 na DC-eindkeuring PASS; hemellichamen als golem, Cosmic). Op het overzichtsvel onder Legendaries naast Regiaqua.
 
+### [v0.0.940] - Kay Pacha (poema-legendary): ontwerp + frontsprite-kandidaat (27 nov)
+- Type Grass/Psychic vastgelegd; Inca-decoratie zoals Entei/Raikou; kleuren open. `docs/concept/sprites/kay_pacha/SPEC.md`, POKEMON.md.
+- Kleurrichting A (poemavacht + Inca-goud + groene accenten); Gemini-prompt r1 in `kay_pacha/PROMPT.md`.
+- Kay Pacha: Gemini r8/r9; model bevroren (r9: groene poema met crème Inca-gezichtsplaat en trapkroon, goudgele ichu-mantel, paarse trapstrepen, twee bladlintstaarten); frontsprite gestart.
+- Gemini r10a (compacte pose, staarten omhoog) bevroren; oog volgens Jordi (wit-paars-wit + wit erboven, variant B). Sprite r1 (maker) + DC-eindkeuring ek1 (`kay_pacha/sprite/ek1/`).
+
+### [v0.0.941] - Kay Pacha: frontsprite af (27 nov)
+- Jordi: "tuurlijk is die af". `docs/concept/sprites/kay_pacha/af/kay_pacha.png` (= ek1), op het overzichtsvel onder Legendaries; Stand van zaken bijgewerkt.
+
+### [v0.0.942] - Pachamama (opper-legendary): frontsprite af (28 nov)
+- Ontwerp met Jordi: levende berg als moeder in een mantel met sneeuwkap (Virgen del Cerro-idee, abstract), Ground/Fairy, kleuren van Vinicunca (rood → roze → oker → turquoise). Gemini-rondes r1–r10 in `docs/concept/sprites/pachamama/gemini/`; model romp/kap = Gemini r7 (`referenties/gemini_gekozen_r7.png`), gezicht = neutraal androgyn stenen masker uit Gemini r10.
+- Frontsprite: `docs/concept/sprites/pachamama/af/pachamama.png` (+ `_8x`), via `sprite_r7model/` r1–r12 + Dragonfly Cave-eindkeuring (`eind/`): kap = kale reductie van r7, masker driekwart met neus N2, buitenlijn aan de lichtkant in eigen tint, korrel weg. Jordi: "prima voor nu". Op het overzichtsvel onder Legendaries.
+- Open: naam, rol; twijfels eindkeuring (armen zachter, sneeuw warmer, rode band zonder middentint). Alles en Jordi letterlijk in `pachamama/SPEC.md`.
 ### [v0.0.940] - Pseudo-legendary = satelliet-lijn (27 nov)
 - Jordi: "Pseudo wordt trouwens niet de pitahaya draak" en "de satelliet lijn wordt de pseudo". Bijgewerkt in `POKEMON.md`, `IDEEEN.md` (pitahaya-pseudo achterhaald) en Stand van zaken.
 - Early route insect: "komt misschien nog later maar heb geen inspiratie meer voor nu. Er kan idd altijd nog een bestaande soort in de tussentijd." (in `POKEMON.md` → Rollen).

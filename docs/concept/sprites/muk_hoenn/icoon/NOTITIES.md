@@ -20,3 +20,4 @@ Route 1 (bestaand icoon overnemen en omkleuren), batch 28 nov. Gereedschap: `../
 ## Schaduwronde (28 nov, Jordi: "Verder allemaal prima, alleen ze missen schaduw" · "bij oddish zie je dat het beste")
 Elke toonlaag van het origineel een eigen paleettoon in dezelfde volgorde. Vorige af-versie in `af_oud/`.
 - **Af = r3:** c 7 / b 6 / e+4 14, zoals Grimer; proef r3x (c 6 / b 14 / e 15) gaf een grijs onderlijf. Drol en fixes ongewijzigd. Check 15/17 (zelfde als het origineel).
+- Jordi: "lichtbruine grimer en muk niet erg" (r3 blijft af).

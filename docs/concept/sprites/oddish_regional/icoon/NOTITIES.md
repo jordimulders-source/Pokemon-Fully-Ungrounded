@@ -26,3 +26,7 @@ Pal0 is het enige palet met turquoise (13 = (106,172,156), front (98,180,150), a
 Elke toonlaag van het origineel een eigen paleettoon in dezelfde volgorde. Vorige af-versie in `af_oud/`.
 - **Af = r3b, nu pal3** (`.iconPalIndex = 3`). Pal0 heeft één turquoise; r3a (pal0, onderste lijflaag naar 14) gaf een grijs onderlijf. Pal3: lijf c 5 / 6 4 / e 14, kelp 5 12 / 4 9 / e 14, ogen en mond 8 rood, voetjes 9. r3c (pal4) gaf groene kelp.
 - Prijs: het lijf is nu dezelfde blauwturquoise als de gewone Oddish (pal3 5 = pal4 12); het verschil zit in de gouden kelp. Check 16/17 (boven/onder: origineel faalt ook).
+
+## Keuze Jordi (28 nov)
+- "oddish heb je nu de gewone versie gemaakt? Dan maar groene kelp" -> af = r3c (pal4).
+- Grimer/Muk: "lichtbruine grimer en muk niet erg" -> lichte versie (r3) blijft af.

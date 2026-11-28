@@ -3903,3 +3903,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.943] - Cuyby-icoon af (28 nov)
 - Jordi: "ik vidn cuyby prima overigens" · "hoger dan 6-7 zelfs, dus goed genoeg imo". `docs/concept/sprites/cuyby/icoon/af/` = r8 (route 3, pal3); vorige reductie naar `afgekeurd_r1/`. Randproeven r9/r10 vervallen.
 - Regels erbij in ICOON_WERKWIJZE: "er is een verschil tussen een paar pixels fixen en tekenen he" · "tekenen is helemaal nieuw geometrische vormen maken, dan maak je ze veel te recht of te rond" · "check ook voor schaduw".
+
+### [v0.0.944] - Party-iconen: route 1-batch, Pincurchin, route 2-gereedschap (28 nov)
+- Route 1 (bestaand icoon omkleuren): Oddish, Staryu, Starmie, Grimer, Muk (drolletje uit de front), Abra en bokser-Mr. Mime (paletswap, Jordi), Silicobra (lichte pixelfix nek/kop). Overzicht `docs/concept/sprites/icoon_proefrit/batch_route1.png`. Jordi: "Verder allemaal prima, alleen ze missen schaduw" · "bij oddish zie je dat het beste" → schaduwronde loopt. Starmie frame 2 (achterster weg) doet het originele icoon ook.
+- Pincurchin (route 2): lijf/stekels uit de front, gezicht 1-op-1 uit het originele icoon met oranje mond, rode stekelpunten met omlijning. Jordi: "pincurchin r11 akkoord". `pincurchin_regional/icoon/af/`.
+- Poliwag: spiraal uit het origineel, Jordi: "poliwag akkoord".
+- Nieuw: `icoon_proefrit/route2.py` (algemeen route 2-script met alle lessen) en `MAKER_ROUTE2.md`; drie makers bouwen 41 soorten waar een 6 of hoger haalbaar is (Jordi: "ga alle iconen bouwen waarvan jij zelfvertrouwen hebt dat je een nette versie kan neerzetten, een 6je, 7tje of hoger").

@@ -3,3 +3,4 @@
 - `bouw.py naam 0.9 0 0 0`: front exact 2× (stekelrood gaat voor, dan omlijning bij ≥2 van 4, anders meerderheid) → schrappen 0,9 → pal0 (lijftinten 1 stap lichter in de grijze ladder, anders valt de schaduw op de omlijning) → los weg / omlijning dicht → gezicht 1-op-1 uit het originele icoon (rijen 23–26, kol 9–19; mond geel→oranje 7, oker→rood 6).
 - Kleur: paletbeperking (geen bruingrijs, geen karmijn); lijf grijs zoals het originele icoon.
 - af = r11 = r10 (rode stekelpunten, zwart zonder kleur weg, oranje-fixes uit de krabbel; Jordi: "kijk deze is uitstekend") + stekels omlijnd ("als je nog de stekels kan omlijnen dan zijn we er"). Eerder: r8 (hoge stekel), B/C/D afgekeurd ("nee je moet niet al het zwart weghalen").
+- Jordi: "pincurchin r11 akkoord". Af.

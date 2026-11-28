@@ -44,7 +44,9 @@ yy,xx=np.nonzero(~bg); nat=nat[yy.min():yy.max()+1,xx.min():xx.max()+1]; bg=bg[y
 Image.fromarray(np.where(bg[...,None],255,nat).astype(np.uint8)).save(U+'natief.png')
 # 2. palet
 px_=nat[~bg]
-fout=[float(np.sqrt(((px_[:,None]-lpal(i)[None,1:])**2).sum(2)).min(1).mean()) for i in range(6)]
+# kleurgroepen (kwantiseer op 24 niveaus) met gewicht sqrt(aantal): kleine kleurzones (groen, marine) tellen mee
+q,cnt=np.unique((px_//24).astype(int),axis=0,return_counts=True); cen=q*24+12; wgt=np.sqrt(cnt)
+fout=[float((np.sqrt(((cen[:,None]-lpal(i)[None,1:])**2).sum(2)).min(1)*wgt).sum()/wgt.sum()) for i in range(6)]
 PAL=cfg.get('pal'); PAL=int(np.argmin(fout)) if PAL is None else PAL; IP=lpal(PAL); lum=IP.mean(1)
 idx=np.zeros(bg.shape,int)
 for (j,i) in zip(*np.nonzero(~bg)): idx[j,i]=int(((IP[1:]-nat[j,i])**2).sum(1).argmin()+1)
@@ -55,23 +57,23 @@ doel=None
 if cfg.get('front'):
     fr=np.array(Image.open(R+cfg['front']).convert('RGBA'))[:64,:,3]>0; fy=np.nonzero(fr)[0]; fh=fy.max()-fy.min()+1
     doel=float(np.interp(fh,[25,35,45,54,61,64],[15,18,21,22,24,25]))
-k=cfg.get('k') or (max(2,int(round(idx.shape[0]/doel))) if doel else 2)
+k=float(cfg.get('k') or (max(2.0,idx.shape[0]/doel) if doel else 2.0))   # reductiefactor; niet-geheel = blokken van wisselende maat (geen rijen schrappen)
 ogen=np.zeros(bg.shape,bool)
 for y,x,h,w in cfg.get('ogen',[]): ogen[y:y+h,x:x+w]=True   # coördinaten in natief.png
-H,W=-(-idx.shape[0]//k),-(-idx.shape[1]//k); P=np.zeros((H*k,W*k),int); P[:idx.shape[0],:idx.shape[1]]=idx
-O=np.zeros((H*k,W*k),bool); O[:ogen.shape[0],:ogen.shape[1]]=ogen
+H,W=int(round(idx.shape[0]/k)),int(round(idx.shape[1]/k))
+by=np.round(np.arange(H+1)*idx.shape[0]/H).astype(int); bx=np.round(np.arange(W+1)*idx.shape[1]/W).astype(int)
 c=np.zeros((H,W),np.uint8)
 for j in range(H):
     for i in range(W):
-        b=P[j*k:j*k+k,i*k:i*k+k].ravel(); nz=b[b>0]
-        if len(nz)*2<k*k: continue
+        blk=idx[by[j]:by[j+1],bx[i]:bx[i+1]]; b=blk.ravel(); nz=b[b>0]; n=b.size
+        if len(nz)*2<n: continue
         d=[v for v in nz if v in DONKER]
-        if O[j*k:j*k+k,i*k:i*k+k].any():
+        if ogen[by[j]:by[j+1],bx[i]:bx[i+1]].any():
             glans=[v for v in nz if lum[v]>=230]
             if glans and d: c[j,i]=glans[0]; LOG.append((i,j,'oog: glans')); continue
             if d: c[j,i]=min(d,key=lambda v:lum[v]); LOG.append((i,j,'oog: pupil')); continue
-        if len(d)*2>=k*k: c[j,i]=min(d,key=lambda v:lum[v]); continue
-        l=[v for v in nz if v not in DONKER] or list(nz); v,n=np.unique(l,return_counts=True); c[j,i]=v[n.argmax()]
+        if len(d)*2>=n: c[j,i]=min(d,key=lambda v:lum[v]); continue
+        l=[v for v in nz if v not in DONKER] or list(nz); v,cnt=np.unique(l,return_counts=True); c[j,i]=v[cnt.argmax()]
 # 4. opschonen
 for _ in range(2):
     for j in range(H):
@@ -94,7 +96,7 @@ for f in fr_im: f.putpalette(IP.astype(int).flatten().tolist()+[0]*720)
 fr_im[0].save(U+'icon_anim.gif',save_all=True,append_images=[fr_im[1]],duration=400,loop=0,transparency=0,disposal=2)
 # 6. controle en vel
 chk=subprocess.run(['python3',R+'docs/concept/sprites/rug_icoon_studie/icoon_check.py',U+'icon.png',R+cfg['front']],cwd=R,capture_output=True,text=True)
-rap=f"palet pal{PAL} (fout {' '.join('%.0f'%f for f in fout)}), pitch {px:.2f}x{py:.2f}, natief {nat.shape[1]}x{nat.shape[0]}, k={k}, icoon {w}x{h} (doel {doel:.0f}), ingrepen {len(LOG)}\n"+chk.stdout+chk.stderr
+rap=f"palet pal{PAL} (fout {' '.join('%.0f'%f for f in fout)}), pitch {px:.2f}x{py:.2f}, natief {nat.shape[1]}x{nat.shape[0]}, k={k:.2f}, icoon {w}x{h} (doel {doel:.0f}), ingrepen {len(LOG)}\n"+chk.stdout+chk.stderr
 open(U+'rapport.txt','w').write(rap+'\n'.join(f'{x},{y}: {r}' for x,y,r in LOG)+'\n')
 G=(110,190,160,255)
 def rgba(path,rows):

@@ -3932,3 +3932,8 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - `icoon_pijplijn/WACHTRIJ.md` (`wachtrij.py`): alle 132 fronts met lijn, route, houding, maten en status; 13 af, 119 open in 23 gesprekken. `SESSIE.md` = vaste opdracht om in een nieuw gesprek te plakken.
 - Afgekeurde route 2-iconen uit `icoon/af/` gehaald (naar `afgekeurd_route2/`), zodat alleen echt goedgekeurde iconen "af" heten; Hummlet en Purrpillar naar `vorm_ok_schaduw_nodig/`.
 - Proef (gesprek 1) klaar: Gemini-prompts voor Zapacha (ijking), Cholucha en Hexpress in `<soort>/icoon/gemini/`.
+
+### [v0.0.949] - Iconen: proefmodellen route G binnen, kleurvertaling nog niet goed (28 nov)
+- Gemini-modellen van Jordi voor Zapacha, Cholucha en Hexpress in `<soort>/icoon/gemini/r1.png`; configs in `<soort>/icoon/config.json`, eerste uitvoer in `icoon/g1/` (niet af, niet aan Jordi getoond).
+- `model_naar_icoon.py`: reductiefactor nu vrij (blokken van wisselende maat, geen rijen schrappen) zodat de doelhoogte klopt; paletkeuze per kleurgroep.
+- Uitkomst: de modellen zijn bruikbaar, maar de kleurvertaling per pixel naar het dichtstbijzijnde icoonpaletkleur maakt alles grauw en verliest de ogen. Volgende stap: vertalen per kleurgroep met behoud van licht/donker-volgorde, plus oogvakken. Jordi: "de kleuren zijn heel muffled he" (nog navragen: modellen of iconen).

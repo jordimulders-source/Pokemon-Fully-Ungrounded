@@ -1,0 +1,102 @@
+palet pal5 (fout 50 47 42 46 48 42), pitch 16.00x16.00, natief 62x52, k=2.42, icoon 24x21 (doel 21), ingrepen 83
+OK   formaat 32x64, modus P | (32, 64) P
+OK   palet = een icoonpalet (pal0-5) | pal[5]
+OK   hoogte past bij fronthoogte (±3) | 21 (doel ±21, front 49)
+OK   breedte 16-27 | 24
+OK   onderkant y 27-30 | 29
+OK   midden x 14.5-16.5 | 15.5
+OK   kleuren 6-11 | 6
+OK   omlijning dicht (>=95% randpixels donker) | 1.00
+OK   omlijning boven donkerder dan onder | boven 65, onder 95
+OK   binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.106
+NEE  niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.35
+NEE  rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 38.3
+OK   kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 13
+OK   frame 2: voeten op dezelfde rij | 29 -> 29
+OK   frame 2: bovenkant hooguit 2 px verschoven | 1
+NEE  frame 2: 10-50% anders (kleine handeling) | 0.06
+NEE  pose = front (silhouet-IoU >= 0.55) | 0.50
+13/17 automatisch; handmatig: zie EISEN_ICOON.md punt 2
+24,4: los weg
+24,6: los weg
+2,12: los weg
+23,4: los weg
+6,1: omlijning
+9,1: omlijning
+12,1: omlijning
+13,1: omlijning
+15,1: omlijning
+6,2: omlijning
+9,2: omlijning
+12,2: omlijning
+16,2: omlijning
+9,3: omlijning
+11,3: omlijning
+16,3: omlijning
+11,4: omlijning
+15,4: omlijning
+6,5: omlijning
+10,5: omlijning
+22,5: omlijning
+23,5: omlijning
+6,6: omlijning
+21,6: omlijning
+4,7: omlijning
+5,7: omlijning
+15,7: omlijning
+20,7: omlijning
+23,7: omlijning
+4,8: omlijning
+16,8: omlijning
+20,8: omlijning
+2,9: omlijning
+17,9: omlijning
+18,9: omlijning
+21,9: omlijning
+2,10: omlijning
+18,10: omlijning
+21,10: omlijning
+23,10: omlijning
+3,11: omlijning
+19,11: omlijning
+20,11: omlijning
+24,11: omlijning
+3,12: omlijning
+25,12: omlijning
+3,13: omlijning
+21,13: omlijning
+22,13: omlijning
+25,13: omlijning
+4,14: omlijning
+20,14: omlijning
+25,14: omlijning
+5,15: omlijning
+20,15: omlijning
+23,15: omlijning
+25,15: omlijning
+5,16: omlijning
+21,16: omlijning
+22,16: omlijning
+24,16: omlijning
+5,17: omlijning
+20,17: omlijning
+21,17: omlijning
+22,17: omlijning
+23,17: omlijning
+5,18: omlijning
+19,18: omlijning
+6,19: omlijning
+9,19: omlijning
+10,19: omlijning
+11,19: omlijning
+12,19: omlijning
+13,19: omlijning
+14,19: omlijning
+18,19: omlijning
+6,20: omlijning
+7,20: omlijning
+8,20: omlijning
+15,20: omlijning
+16,20: omlijning
+17,20: omlijning
+18,20: omlijning

@@ -3944,3 +3944,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.951] - Iconen: methodiek op bewezen recepten (28 nov)
 - Jordi: "de focus van dit gesprek is een methodiek maken, niet iconen helemaal perfect maken". `ICOON_WERKWIJZE.md` §2–7 herschreven: recepten alleen wat Jordi goedkeurde (route 1 omkleuren; route 2 per soort zoals Shuppetto/Pincurchin + `schaduw.py`; route 3 = Gemini-driekwart op frontgrootte + route 2, zoals Cuyby), §3 ijking voor elk nieuw recept (Zapacha naast het goedgekeurde icoon, dan één soort van het bedoelde type, dan Jordi), stappen per soort, rollen, grenzen per gesprek (max 6 soorten, max 5 rondes, methodiek- en uitvoergesprekken gescheiden).
 - `WACHTRIJ.md`: routes 1/2/3 (9/101/22), 119 open in 22 gesprekken; `SESSIE.md` bijgewerkt.
+
+### [v0.0.952] - Iconen: routes per vorm, testopdrachten (28 nov)
+- Jordi over de route G-proef: "Zapacha is echt een balletje geworden ... Cholucha en Hexpress zijn versimpeld, maar geen balletjes geworden. Wel erg rechthoekig, geen enkel icoontje moet rechthoekig zijn" · "het ligt heel erg aan de pokemon vorm". Lat: "Shuppetto niveau is voor alle 119 prima". Palet: hoofdkleur eerst ("Pikachu hoort altijd geel te zijn", Wailmer roze minder belangrijk). Geen 20 rondes per icoon; nieuwe routes testen in aparte gesprekken.
+- `ICOON_WERKWIJZE.md`: §0 nr. 15 bijgesteld (route G hangt af van de vorm), nr. 16–18 erbij (rechthoekig, muffled, te veel rondes); lat, paletregel en testregel in §1–6.
+- `WACHTRIJ.md`: kolom Vorm (vulgraad van de front: massief ≥ 0,55, slank < 0,55; 63/56 open soorten).
+- `icoon_pijplijn/ROUTES_TESTEN.md`: zes kandidaat-routes met werk per soort voor Jordi en Claude, en twee kant-en-klare testopdrachten (A: Gemini-icoonmodel + betere afwerking op Cholucha/Hexpress, zonder nieuwe Gemini-rondes; B: front per onderdeel op Zapacha/Coathief).

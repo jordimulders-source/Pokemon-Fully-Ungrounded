@@ -28,16 +28,17 @@ def af(p):
     d=SP+'/'+(p.split('/af/')[0] if '/af/' in p else p.split('/')[0])+'/icoon/af'
     return os.path.isdir(d)
 def maat(p):
-    a=np.array(Image.open(SP+'/'+p).convert('RGBA'))[:64,:,3]>0; ys=np.nonzero(a)[0]; fh=ys.max()-ys.min()+1
-    return fh,int(round(np.interp(fh,[25,35,45,54,61,64],[15,18,21,22,24,25])))
+    a=np.array(Image.open(SP+'/'+p).convert('RGBA'))[:64,:,3]>0; ys,xs=np.nonzero(a); fh=ys.max()-ys.min()+1; fw=xs.max()-xs.min()+1
+    vul=a.sum()/(fh*fw)   # massief (>= 0,55) of slank (uitstekende oren/poten/staart); Jordi: "het ligt heel erg aan de pokemon vorm"
+    return fh,int(round(np.interp(fh,[25,35,45,54,61,64],[15,18,21,22,24,25]))),vul
 groep={}
 for t,a,b in LIJNEN:
     for n in range(a,b+1): groep[n]=t
 rows=[]
 for n,(p,nm,typ) in enumerate(IT):
-    fh,d=maat(p)
+    fh,d,vul=maat(p)
     rows.append(dict(n=n,pad=p,naam=naam(nm),groep=groep.get(n,naam(nm)),fh=fh,doel=d,
-      route='1' if n in ROUTE1 else '3' if (n in DRAAI or n in ROND) else '2',houding='voorwerp' if n in VOORWERP else 'rond' if n in ROND else 'draai' if n in DRAAI else 'zelfde',status='af' if af(p) else 'open'))
+      vorm=('massief' if vul>=0.55 else 'slank')+f' ({vul:.2f})',route='1' if n in ROUTE1 else '3' if (n in DRAAI or n in ROND) else '2',houding='voorwerp' if n in VOORWERP else 'rond' if n in ROND else 'draai' if n in DRAAI else 'zelfde',status='af' if af(p) else 'open'))
 # gesprekken: proef eerst; daarna hele lijnen in volgorde, max 6 open soorten per gesprek
 gespr=[]; cur=[]
 for t in dict.fromkeys(r['groep'] for r in rows):
@@ -51,7 +52,7 @@ for i,g in enumerate(gespr):
 L=['# Wachtrij iconen (gegenereerd door `wachtrij.py`; opnieuw draaien na elk afgerond gesprek)','',
  f"{len(rows)} soorten; af: {sum(r['status']=='af' for r in rows)}; open: {sum(r['status']=='open' for r in rows)} in {len(gespr)} gesprekken. "
  "Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.",'',
- '| Gesprek | Nr | Lijn | Soort | Front | Front h | Icoon h | Model h | Route | Houding | Status |','|---|---|---|---|---|---|---|---|---|---|---|']
+ '| Gesprek | Nr | Lijn | Soort | Front | Front h | Icoon h | Vorm | Route | Houding | Status |','|---|---|---|---|---|---|---|---|---|---|---|']
 for r in sorted(rows,key=lambda r:(r.get('gesprek',0),r['n'])):
-    L.append(f"| {r.get('gesprek','–')} | {r['n']} | {r['groep']} | {r['naam']} | `{r['pad']}` | {r['fh']} | {r['doel']} | {2*r['doel']} | {r['route']} | {r['houding']} | {r['status']} |")
+    L.append(f"| {r.get('gesprek','–')} | {r['n']} | {r['groep']} | {r['naam']} | `{r['pad']}` | {r['fh']} | {r['doel']} | {r['vorm']} | {r['route']} | {r['houding']} | {r['status']} |")
 open(H+'/WACHTRIJ.md','w').write('\n'.join(L)+'\n'); print(L[2])

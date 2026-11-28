@@ -20,10 +20,13 @@ Werkvoorraad: `docs/concept/sprites/icoon_pijplijn/WACHTRIJ.md`. Opdracht voor e
 | 12 | Iets "rustiger/egaler" maken | "als je iets 'rustig' vindt is dat een ander woord voor ... verknald" | Nooit gladstrijken |
 | 13 | Batches bouwen voordat het recept bewezen is | (41 route 2-iconen afgekeurd, 28 nov) | Eerst de proef (gesprek 1) en Jordi's akkoord |
 | 14 | Een werkwijze schrijven op een verouderde stand | (28 nov: twee tegenstrijdige methodieken) | Eerst `git fetch` en recente `claude/*`-branches nalopen (AGENTS.md) |
-| 15 | Gemini het icoon laten tekenen (route G: chibi-model in icoonverhoudingen), ook met alleen de front als bijlage | Zapacha route G naast het goedgekeurde icoon: "compleet anders" | Gemini herontwerpt zodra het om een icoon/chibi gaat (ook 18 nov al). Gemini alleen nog om een recht kijkende front naar driekwart te draaien, op frontgrootte (Cuyby). Het icoon zelf komt uit de front |
+| 15 | Gemini-icoonmodel (route G) zonder te kijken naar de vorm van de soort | Zapacha: "compleet anders" · "Zapacha is echt een balletje geworden, waar die dat niet is, ook in de goedgekeurde versie niet" · "Cholucha en Hexpress zijn versimpeld, maar geen balletjes geworden" · "het ligt heel erg aan de pokemon vorm" | Route G alleen voor vormen waar hij geen balletje maakt (proef: lang/hoog, complex); compacte dieren niet. Na het model: kleuren niet muffled, vormen ronder, pupillen terug, nette afwerking |
+| 16 | Rechthoekige iconen | "Wel erg rechthoekig, geen enkel icoontje moet rechthoekig zijn" | Omtrek rond, geen rechte stukken (`hoekig_meet.py`: ≤ 0,27 recht, ≥ 46 trapjes) |
+| 17 | Grauwe, "muffled" kleuren (per pixel de dichtstbijzijnde paletkleur) | "de kleuren zijn heel muffled he" | Hoofdkleur eerst: "Pikachu hoort altijd geel te zijn", "Wailmer en Wailord zijn roze, dus dat is wat minder belangrijk". Palet kiezen op de hoofdkleur, tinten op licht/donker-volgorde |
+| 18 | Veel rondes per icoon | "20 rondes per sprite zijn we weken bezig en heb ik weinig zin in" | Max 5 rondes; liever kiezen uit varianten dan repareren |
 
 ## 1. Lat
-"Ze hoeven niet perfect te zijn, zolang ze maar niet negatief opvallen ... maar ze moeten wel gewoon kloppen." Eis 0: hij lijkt op de front ("dat is het belangrijkste van de hele eisenlijst"). Consistent tussen de echte iconen, geen kunststuk.
+"Shuppetto niveau is voor alle 119 prima, het hoeven geen geweldige icoontjes te zijn, herkenbaar en niet negatief opvallen is prima" (28 nov). Iconen zijn "minder belangrijk, maar het moet er wel zijn": zo weinig mogelijk werk voor Jordi en Claude. Kleine aanpassingen keuren is prima. "Ze hoeven niet perfect te zijn, zolang ze maar niet negatief opvallen ... maar ze moeten wel gewoon kloppen." Eis 0: hij lijkt op de front ("dat is het belangrijkste van de hele eisenlijst"). Consistent tussen de echte iconen, geen kunststuk.
 
 ## 2. Recepten (wat bewezen is; per soort vastgelegd in WACHTRIJ.md)
 Een recept is pas bruikbaar als Jordi het op een echte soort heeft goedgekeurd. Bewezen op 28 nov:
@@ -33,7 +36,9 @@ Een recept is pas bruikbaar als Jordi het op een echte soort heeft goedgekeurd. 
 | 2 | Front staat al in driekwart of opzij | `icoon_proefrit/route2.py`, per soort: oog 1-op-1, dunne diagonalen via exacte 2×, alleen gelogde pixelfixes; daarna `schaduw.py` | Shuppetto ("6 of 7"), Pincurchin. In batch afgekeurd (§0 nr. 2, 13) |
 | 3 | Front kijkt recht | Eerst Gemini-driekwartmodel op frontgrootte (prompt: `cuyby/icoon/r3/PROMPT_DRIEKWART.md`; rond: alleen het gezicht draait), dan route 2 op dat model | Cuyby ("hoger dan 6-7") |
 | — | Hand-poetsen per zone (onderdelen-methode, ±20 rondes) | Alleen als uitzondering; naslag `EISEN_ICOON.md` | viscacha |
-Vervallen: route G (§0 nr. 15), schrappen met één factor in batch (§0 nr. 2).
+Schrappen met één factor in batch vervalt (§0 nr. 2). Route G (Gemini-icoonmodel) hangt af van de vorm (§0 nr. 15). Kandidaat-routes en hun tests: `docs/concept/sprites/icoon_pijplijn/ROUTES_TESTEN.md`.
+
+**Palet (Jordi, 28 nov: "ja, maar let op de hoofdkleuren"):** Claude kiest per soort het icoonpalet met één regel reden; de hoofdkleur van de soort moet erin blijven (Pikachu geel), bijkleuren mogen verschuiven (Wailmer roze).
 
 ## 3. Een nieuw recept invoeren (ijking)
 Een idee om het beter of sneller te doen wordt nooit meteen op de wachtrij gezet:
@@ -60,10 +65,11 @@ Frame 2: bovenkant 1 px omlaag, voeten blijven ("alle sprites doen hetzelfde!").
 
 ## 6. Grenzen van één gesprek
 - **Max 6 soorten, hele lijnen bij elkaar** (WACHTRIJ.md). Een nieuw recept invoeren (§3) is een gesprek op zich.
-- **Max 5 rondes per soort.** Dan status `vastgelopen` + reden in WACHTRIJ en door; niet uitwijken naar tekenen.
+- **Max 5 rondes per soort** (Jordi: "20 rondes per sprite zijn we weken bezig"). Dan status `vastgelopen` + reden in WACHTRIJ en door; niet uitwijken naar tekenen.
 - **Claude bekijkt per soort per ronde één beeld**, na het tekstrapport.
 - **Correctie van Jordi: eerst §0, dan repareren.** Geldt ze voor meer soorten, dan ook het script of de prompt aanpassen.
 - **Push na elke soort die af is.** Begin met `git fetch` + merge van `main` en de nieuwste iconenbranch.
+- **Nieuwe routes testen in een eigen gesprek** (Jordi: "beter misschien om in andere gesprekken te doen ... om te zorgen dat jouw context niet vervuild wordt"). Opdrachten: `ROUTES_TESTEN.md`.
 - **Focus:** een gesprek dat een methodiek maakt, maakt geen iconen af, en andersom (Jordi: "de focus van dit gesprek is een methodiek maken, niet iconen helemaal perfect maken").
 
 ## 7. Gereedschap

@@ -26,7 +26,9 @@ Les uit de viscacha en de proefrit: de viscacha lukte omdat zijn front al in dri
 3. **Front kijkt recht:** eerst een driekwart-model op frontgrootte via Gemini (zoals de rugsprite: een pose op volle grootte, geen icoon vragen), Jordi kiest, dan route 2 op dat model.
 - Route 3 bij een **ronde soort** (Jordi over Cuyby: "jigglypuff en marill blijven namelijk netjes rond en cuyby is wat uitgebold"): alleen het gezicht draait, het silhouet blijft rond en even groot; dat expliciet in de prompt.
 - **Schrappen: dezelfde factor horizontaal en verticaal** (Jordi: "de proporties kloppen niet meer"); bij details alleen kiezen wélke rij/kolom blijft, nooit extra rijen/kolommen bewaren.
-Indeling per soort: `docs/concept/sprites/icoon_proefrit/ROUTES.md`.
+Indeling per soort: `docs/concept/sprites/icoon_proefrit/ROUTES.md`. Route 2 in batches: `icoon_proefrit/route2.py` + `MAKER_ROUTE2.md`.
+- Lessen batches (28 nov): fase-sweep (0,1/0,5/0,9) houdt dunne kenmerken (oren, kuifpieken) zonder pixelfixes; bruine soorten: ladder 7/6/14 handmatig (automatisch wordt donkerbruin grijs/zwart); een dunne diagonaal van 1 px (snavel Hummlet) 1-op-1 uit de front zetten via de `ogen`-lijst (na het opschonen); twee door elkaar staande tinten die op twee paletkleuren vallen geven vlekken: liever één tint + 14 als schaduw; `icoon_check.py` vanuit de repo-root draaien; `sluit()` sluit alleen lichte randen. Open: frame 2 is nu alleen schuiven (check wil 10–50% anders, werkwijze noemt één klein gebaar).
+- Te klein/te fijn voor schrappen (kop of gezicht als eigen onderdeel met grotere factor, of route 3): Lombre, Tejuice, Dikdik, Hoatzin fase 1, Pupoodle, Cholucha, Purrpillar.
 
 ## Stappen
 1. **Onmisbare kenmerken opschrijven.** Noteer 2–4 per soort, met vorm én maat, bijvoorbeeld "lange rechtopstaande oren dicht bij elkaar". Ter vergelijking: Kadabra zonder lepel is geen Kadabra, Poliwag zonder roze neus is geen Poliwag. Leg ook de opbouw van het oog vast: wit met pupil, of donker met een glanspixel, plus ooglid en kleur.

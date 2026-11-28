@@ -88,6 +88,11 @@ if 'H' in VAR:
             for dx in (-1,0,1): buur|=p[1+dy:33+dy,1+dx:33+dx]
         for y,x in zip(*np.nonzero((f1==15)&~buur)): f1[y,x]=0; LOG.append((x,y,'zwart zonder kleur weg'))
     for x,y,v in [(x,24,1) for x in range(10,15)]+[(13,23,14)]: f1[y,x]=v; LOG.append((x,y,'krabbel Jordi oranje'))
+if 'O' in VAR:
+    # Jordi over r10: "kijk deze is uitstekend, als je nog de stekels kan omlijnen dan zijn we er":
+    # lege pixel naast een rode stekelpixel (4-buur) -> omlijning
+    rood=f1==6; p=np.pad(rood,1); n=p[:-2,1:-1]|p[2:,1:-1]|p[1:-1,:-2]|p[1:-1,2:]
+    for y,x in zip(*np.nonzero(n&(f1==0))): f1[y,x]=15; LOG.append((x,y,'stekel omlijnd'))
 if 'G' in VAR:
     # krabbel Jordi op r4_raster (28 nov): "dit is een stuk oranje wat niet oranje hoort te zijn en een aantal zwarte punten wat niet mooi is"
     FIX=[(x,24,1) for x in range(10,15)]+[(13,23,14)]

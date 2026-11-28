@@ -3966,3 +3966,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.977] - Batch 01 ruggen v3 (28 nov)
 - Palpaca, Cholucha, Coathief, Vigiloot, Nocticue: v3-prompt, omgezet en geknipt op de buiklijn (`batch_01/af/*_rug_v3.png`, `vel_v3.png`). Jordi: "nocticues hoofd bovenop klopt nog steeds niet" → kopbovenkant rond in selout-tinten zoals de front (oud `nocticue_rug_v3_platkop.png`). Moonkey: v3b afgekeurd ("dit gaat niet goed", staart uit de kop); Jordi: "eerder moonkey design pakken akkoord" → p1 geknipt op rij 55 (`moonkey_rug_knip.png`). Cholucha wacht op een zijvlecht-poging.
+
+### [v0.0.978] - Batch 01: Cholucha en Nocticue v4 (28 nov)
+- Cholucha: gezicht en lijf v3 + rode hoedband en de bestaande v4-vlecht op twee plekken (Jordi: "we hebben al een vlecht gesprite, nu moeten we gewoon zorgen dat die op de goede plekken komt"): achter de kaak langs de nek, en meer zijwaarts deels achter de nek. Nocticue: v4 (ronde brede kop, open spiraalstaart, neutrale mond), geknipt. `batch_01/af/vel_v4.png`, scripts in `scripts_v4/`.

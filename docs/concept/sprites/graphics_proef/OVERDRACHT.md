@@ -13,6 +13,6 @@ Lees eerst: `PLAN.md` (stand + werkwijze), `PROMPTS.md` (rugsjabloon v3 onderaan
 
 ## Stand
 - Batch 01 af (`pakketten/batch_01/af/`: palpaca_rug_v3, llamauler_rug_crop, cholucha_rug_v3, bandolingo_rug_vul_knip, coathief_rug_v3, vigiloot_rug_v3, nocticue_rug, moonkey_rug_knip).
-- Batch 02: prompts gegeven in de chat (28 nov), resultaten nog niet binnen.
+- Batch 02: prompts eerder in de chat gegeven; daarna zijn alle body plans 02–16 verbeterd (`pakketten/BODYPLAN_CHECK.md`), dus geef batch 02 opnieuw uit PROMPTS.md.
 - Proefserie-ruggen (Gumfish, Sunperor, Hexpress) zijn nog volgens het oude sjabloon; later naar v3 kijken.
 - Frame 2: zie PLAN.md (script-batches a–d, zwakke naar Gemini in de pakketten). Iconen lopen in een andere sessie. Shiny's: later.

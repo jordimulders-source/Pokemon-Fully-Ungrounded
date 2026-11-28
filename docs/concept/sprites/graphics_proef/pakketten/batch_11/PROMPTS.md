@@ -21,11 +21,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a dark grey-blue round stone disc with a golden ring around it and a ring of long pointed stone spikes with golden tips, a glowing yellow-orange patch with a face on the front; we see the back of the dark stone disc, plain with no face and no glowing patch, with the ring of spikes and the golden ring around it.
+Body plan (keep it): a dark grey-blue round stone disc with a thin glowing pale gold ring around it, a ring of long pointed dark stone spikes with golden edges sticking out all around, a few small dark stone specks floating around it, and a glowing orange patch with a face on its front; we see the back of the dark stone disc, plain and cracked, with no face and no glowing patch, and the golden ring and the ring of spikes around it.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it.
+AVOID: a small creature with empty space around it; a face or the orange patch on the back; flames; a smooth sun without spikes; arms or legs.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -42,11 +42,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a cracked reddish-brown rocky moon shape with a pointed nose on the left, one big red eye with a dark pupil, and loose rock fragments floating around it; we see the back of the cracked reddish-brown rock with the fragments floating around it, with no eye.
+Body plan (keep it): a round, cracked reddish-brown rock with a long pointed cone-shaped nose on its front, one big red eye with a dark pupil, and small loose rock fragments floating around it; we see the round back of the cracked reddish-brown rock, with no eye, the tip of the pointed nose sticking out at the right side, and the rock fragments floating around it.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it.
+AVOID: a small creature with empty space around it; a crescent moon shape; an eye or a face on the back; a mouth; a smooth sphere without cracks.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -63,11 +63,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a gliding creature with a dark grey and black body, huge triangular wings with yellow and black stripes spread wide, and a white belly; we see its dark back, the large striped wings spread wide and the small tail; the head is turned in profile over its shoulder at the right side so one eye and the face are visible.
+Body plan (keep it): a gliding creature with a dark grey and black body, a white belly, huge triangular wing membranes spread wide that are bright yellow with black edges, and a white face with a black patch around the eye; we see its dark back, the large yellow-and-black wings spread wide and the small tail; the head is turned in profile over its shoulder at the right side so one eye in its black patch and the white face are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it.
+AVOID: a small creature with empty space around it; feathered wings; plain grey wings without yellow; ears like a rabbit; a smile.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -93,11 +93,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a bat hanging upside down with its dark grey and black wings folded around its body with golden edges, a white chest and a small white face; we see the folded dark wings from behind, with golden edges; the head is turned in profile over its shoulder at the right side so one eye and the small face are visible.
+Body plan (keep it): a bat hanging upside down by its feet, with dark grey and black wings folded tightly around its body with yellow-gold edges, a white chest, and an upside-down white face with a slate-grey patch around the eye, a black V-shaped cap with a small yellow spot on the forehead and two pointed dark ears pointing down; we see the folded dark wings from behind with their yellow-gold edges and the feet gripping at the top; the upside-down head is turned in profile at the right side so one eye in its grey patch and one pointed ear are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it.
+AVOID: a small creature with empty space around it; hanging the right way up; spread wings; fangs; plain wing edges without gold.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -123,11 +123,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a red robot-superhero insect flying with one arm stretched forward, with a star-shaped red head with black antennae, black spots on a red body, white round fists and wing-like fins; we see the red back with black spots, the wing-like fins and the legs; the head is turned in profile over its shoulder at the right side so one eye and the star-shaped red head are visible.
+Body plan (keep it): a red robot-superhero insect flying with one arm stretched forward, with a star-shaped red head with black dots and two long black antennae, a red body with black spots, four white round fists, one red swept-back wing on its back like the wing of a space plane, and yellow tips on its feet; we see the red back with black spots, the swept-back wing, the four white fists and the yellow-tipped feet; the head is turned in profile over its shoulder at the right side so one big dark eye and the points of the star-shaped head are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it.
+AVOID: a small creature with empty space around it; two arms instead of four; ladybug shell wings; a round head instead of the star shape; a smile.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -153,11 +153,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a cream-colored, snake-like creature with a large rounded shell-like hood, a teal scarf-like band and a small coiled tail with a round shell at the end; we see the rounded cream back of the hood and the small coiled tail; the head is turned in profile over its shoulder at the right side so one sleepy eye with a teal marking and the snout are visible.
+Body plan (keep it): a cream-colored snake-like creature made of cracked salt crust, with a large rounded hood around its head, a teal scarf-like band below the head, and a small coiled tail ending in a round shell; we see the rounded cream back of the cracked hood, the teal band and the small coiled tail; the head is turned in profile over its shoulder at the right side so one sleepy half-closed eye with a teal marking below it and the blunt snout are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it.
+AVOID: a small creature with empty space around it; a sand-colored or brown body; open round eyes; a forked tongue; a smile.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -183,11 +183,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a large cream-colored snake coiled up in thick rings with teal stripes, and a head with sleepy teal-marked eyes on top; we see the thick coiled rings with teal stripes from behind and the pointed tail tip; the head is turned in profile over its shoulder at the right side so one sleepy eye with a teal marking and the snout are visible.
+Body plan (keep it): a large snake made of cracked cream salt crust, coiled up in thick stacked rings with teal stripes between them, a thick hood-like head on top and a teal tail tip; we see the thick coiled rings with the teal stripes from behind and the tail tip; the head is turned in profile over its shoulder at the right side so one sleepy half-closed eye with a teal marking and the blunt snout are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it.
+AVOID: a small creature with empty space around it; a sand-colored or brown body; open round eyes; a forked tongue; a smile; fangs.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -213,11 +213,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a hunched grey creature sitting on the ground with dark grey shoulders, long thin arms, a long tail curled on the floor and a pointed head with a notched ear; we see its grey back with the dark shoulders and the long curled tail; the head is turned in profile over its shoulder at the right side so one closed eye and the snout are visible.
+Body plan (keep it): a hunched, half-dead-looking grey opossum-like creature sitting slumped on the ground, with dark grey shoulder pads, long thin limp arms, two pointed ears (one with a notch in it) and a long bare tail curled on the floor; we see its grey back with the dark shoulder pads and the long curled tail; the head is turned in profile over its shoulder at the right side so one notched ear, one closed eye and the pointed snout are visible; no mouth.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it.
+AVOID: a small creature with empty space around it; open eyes; a mouth or a smile; a fluffy tail; brown or yellow fur.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

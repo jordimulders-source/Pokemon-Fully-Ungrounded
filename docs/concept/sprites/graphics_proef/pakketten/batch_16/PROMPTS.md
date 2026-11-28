@@ -18,11 +18,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a stocky humanoid made of translucent ice in pale blue, standing wide in a boxing stance, with large cube-shaped ice fists, one raised high in an uppercut; we see its icy back, the broad shoulders and the legs; the head is turned in profile over its shoulder at the right side so one eye and the jaw are visible.
+Body plan (keep it): a stocky humanoid that is a living sculpture of pale blue ice with sharp facets, standing wide in a boxing stance, with a jagged icy top on its head and large cube-shaped ice fists that grow straight out of its forearms, one raised high in an uppercut; we see its faceted icy back, the broad shoulders, the raised cube fist and the legs; the head is turned in profile over its shoulder at the right side so one eye and the jaw are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it.
+AVOID: a small creature with empty space around it; boxing gloves; round fists; clothing or a tunic; snow instead of clear ice; a smile.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -48,11 +48,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): an orange boxy sound system with a large black speaker with two round woofers on the right, a small speaker on the left, a pointed orange middle part, a green outline glow and a small green lightning bolt on top; we see the back of the speakers, plain orange panels with no face and no equalizer screen, with the green glow around it.
+Body plan (keep it): an orange boxy sound system with a pointed orange middle part that has a face and a green equalizer screen on the front, a small black speaker with two round woofers on the left, a large black speaker with two round woofers on the right, a pale green glow around its whole outline and a small pale green lightning bolt sticking up on top; we see the back of the sound system: plain orange back panels with no face, no screen and no woofers, with the green glow around it and the lightning bolt on top.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it.
+AVOID: a small creature with empty space around it; a face, screen or woofers on the back; arms or legs; cables; a round ghost body.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -78,11 +78,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a swirling teal whirlpool body shaped like a funnel, with rows of small glowing cyan dots, and two large separate crystal-like teal fists floating at both sides; we see the back of the funnel, with the dots on it and the two floating fists at the sides.
+Body plan (keep it): a swirling teal whirlpool body shaped like a funnel that is wide at the top and narrows to a point at the bottom, with a short row pattern of small glowing cyan dots on the front, and two large separate crystal-like teal fists floating at both sides; we see the back of the swirling funnel with its spiral bands, no dots, and the two floating fists at the sides.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it.
+AVOID: a small creature with empty space around it; the glowing dots on the back; arms connecting the fists; legs; a face.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -99,11 +99,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a large orange-red planet with a brown band and small glowing cyan dots, circled by small floating bodies: a pale blue moon, a ringed planet, and four grey and brown rocks; we see the back of the planet, plain with a brown band, with the same small bodies floating around it.
+Body plan (keep it): a large orange-red planet with a darker brown band around its middle and small glowing cyan dots on the front, circled by small floating bodies: a pale blue moon, a small ringed orange planet, and four rocks (brown, dark grey, grey and tan); we see the back of the planet, plain orange-red with the brown band and no dots, with the same six small bodies floating around it.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it.
+AVOID: a small creature with empty space around it; the glowing dots on the back; arms, legs or a face; a ring around the big planet; fewer floating bodies.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -120,11 +120,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a big golden bird with huge spread wings with dark brown feather tips fanning out, red feathers on its head and neck, and a golden fanned tail; we see its golden back, the huge spread wings and the fanned tail; the head is turned in profile over its shoulder at the right side so one eye and the hooked beak are visible.
+Body plan (keep it): a big golden condor-like bird with huge spread wings whose long feathers have bands of red and white and dark brown-black tips fanning out, a bald red head and red neck, a white ruff collar at the base of the neck, red claws and a golden fanned tail with dark tips; we see its golden back, the huge spread wings with their banded feathers and the fanned tail; the head is turned in profile over its shoulder at the right side so one eye and the hooked beak are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it.
+AVOID: a small creature with empty space around it; a feathered crest on the head; folded wings; flames; a smile.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

@@ -3980,3 +3980,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Basis v3 (Jordi: "links is al heel dichtbij"): kruin glad, open spiraalstaart uit v4 als los onderdeel, kleine mond van 2 px; `batch_01/af/nocticue_rug_v5.png`. Batch 01 klaar.
 - Jordi: "deze 2 mondpixels weg en voila" → Nocticue-rug zonder mond, af als `batch_01/af/nocticue_rug.png` (v5 met spiraalstaart).
 - Nocticue-rug definitief (Jordi: "ja dit is hem"): v5 met de mond zoals in v3, zonder de twee schaduwpixels die Jordi aanwees; `batch_01/af/nocticue_rug.png`. Les: bij "deze pixels weg" eerst de versie in Jordi's screenshot vaststellen en op een raster met coördinaten werken.
+
+### [v0.0.982] - Body plans batch 02–16 nagelopen (28 nov)
+- Jordi akkoord met het nalopen van de body plans. 117 rugprompts aangepast (alleen Body plan + AVOID), getoetst aan de fronts en SPEC-greps; overzicht `graphics_proef/pakketten/BODYPLAN_CHECK.md`. Fouten hersteld o.a. bij Bootoo (witte kop), Alakazam (geen staart), satelliet fase 1/2 (aantal staven/panelen), Rufflet, Gnomad, Pitaling, Regiaqua, glyptodon fase 1; misleidende woorden weg (Scrapstack, Wagogogon, Gnometrotters).

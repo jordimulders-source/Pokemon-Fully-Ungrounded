@@ -3,8 +3,8 @@
  "uit": "docs/concept/sprites/poedellarve/icoon",
  "pal": 2,
  "fase": [
-  0.5,
-  0.5
+  0.1,
+  0.9
  ],
  "near": {
   "1": 15,
@@ -34,8 +34,10 @@
  ],
  "fix": [],
  "frame2": "omlaag",
- "factor": 1.25,
- "rij_wissel": {},
- "twee_x": true,
+ "factor": 0.6,
+ "rij_wissel": {
+  "15": 14
+ },
+ "twee_x": false,
  "voorrang_2x": []
 }

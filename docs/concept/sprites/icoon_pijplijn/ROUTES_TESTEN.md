@@ -41,3 +41,5 @@ Plak in een nieuw gesprek:
 
 ## Uitkomsten
 (per test: datum, vel, Jordi letterlijk, besluit)
+
+**Test O (28 nov, loopt).** Stap 1: `kleur.py` gebouwd; ijking op het Zapacha-zijframe: pal2, geel blijft geel (`viscacha/icoon/o2/kleurvel.png`). Wacht op Jordi (stap 2). Stap 3: prompts klaar (`viscacha/icoon/o2/PROMPT.md`, `coathief/icoon/o1/PROMPT.md`); wacht op de Gemini-plaatjes.

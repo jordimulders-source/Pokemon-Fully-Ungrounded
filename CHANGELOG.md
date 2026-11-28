@@ -3960,3 +3960,8 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.955] - Iconen: plan van aanpak (28 nov)
 - `icoon_pijplijn/PLAN.md`: fase 1 test O (kleurvertaling + Gemini-driekwartframe in overworldstijl op Zapacha en Coathief; Jordi 2 keuringen en 2 Gemini-rondes), fase 2 test A/B alleen als O faalt, fase 3 de wachtrij (22 gesprekken van max 6 soorten; Jordi per gesprek ±6 Gemini-rondes en 1–2 keuringen). Jordi: "Claude kan voor zover ik gezien heb van een zijwaartse pose geen driekwart pose maken" (in §0 nr. 3).
+
+### [v0.0.956] - Iconen: test O stap 1 en 3, kleurvertaling `kleur.py` (28 nov)
+- `icoon_pijplijn/kleur.py`: vertaalt eigen kleuren naar één van de 6 icoonpaletten zonder pixels te verplaatsen. Brontinten die aan elkaar grenzen (een tintladder) worden één groep; elke groep gaat als geheel naar de dichtstbijzijnde kleurfamilie van het palet (families per palet met de hand ingedeeld); palet op de hoofdkleur (`hoofd` telt zwaarder); per familie de tinten op licht/donker-volgorde; donker gekleurd blijft in de familie (hooguit 14), alleen echt donker/grijs wordt omlijning 15; bijna-wit dat lichter is dan de familie wordt wit. Rapport per bronkleur.
+- Ijking op het zijframe van de Zapacha-overworld: pal2 (zelfde als het goedgekeurde icoon), geel blijft citroengeel (o1 maakte het oker). Vel: `viscacha/icoon/o2/kleurvel.png` (`icoon_pijplijn/kleurvel.py`).
+- Gemini-prompts voor het driekwartframe in overworldstijl klaargezet: `viscacha/icoon/o2/PROMPT.md` (bouw en kenmerken uit de goedgekeurde overworldprompt) en `coathief/icoon/o1/PROMPT.md` (kenmerken uit de SPEC), elk met `front_8x.png`.

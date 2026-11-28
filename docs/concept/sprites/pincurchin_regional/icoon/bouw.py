@@ -12,6 +12,9 @@ IP=np.array([[int(v) for v in l.split()[:3]] for l in open(R+f'graphics/pokemon/
 NEAR={0:0}|{k:int(((IP[1:]-FP[k])**2).sum(1).argmin()+1) for k in range(1,16)}
 if PAL==0: NEAR.update({3:14,4:1,5:1,8:6})   # lijftinten 1 stap lichter in de grijze ladder (anders valt de schaduw op de omlijning); lichtrood -> rood
 LOG=[]
+VAR=sys.argv[6] if len(sys.argv)>6 else ''
+KEEPRED='C' in VAR or 'D' in VAR   # C: rode stekelpunten niet zwart maken; D: ook donkerrood 6 -> rood
+if 'D' in VAR: NEAR[6]=6
 # 1. 2x
 a=A; H2=[]
 ys,xs=np.nonzero(a); y0,x0=ys.min(),xs.min()
@@ -45,7 +48,7 @@ def opschonen(c):
 def sluit(c):
     c=c.copy(); m=c>0; p=np.pad(m,1); edge=m&~(p[:-2,1:-1]&p[2:,1:-1]&p[1:-1,:-2]&p[1:-1,2:]); lum=IP.mean(1)
     for y,x in zip(*np.nonzero(edge)):
-        if lum[c[y,x]]>=110: c[y,x]=15; LOG.append((x,y,'omlijning dicht'))
+        if lum[c[y,x]]>=110 and not (KEEPRED and c[y,x]==6): c[y,x]=15; LOG.append((x,y,'omlijning dicht'))
     return c
 c=opschonen(r)
 # 4. gezicht 1-op-1 uit het originele Pincurchin-icoon (Jordi: "pincurchins ogen en mond zijn precies hetzelfde gebleven,

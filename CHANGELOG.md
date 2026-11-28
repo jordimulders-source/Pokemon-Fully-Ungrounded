@@ -3975,3 +3975,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.980] - Cholucha-rug: v3 zoals hij was (28 nov)
 - Na de bewerkpogingen bekeek Jordi de versie van vóór het bewerken: "laat maar zo" · "het zal wel". Cholucha-rug = `batch_01/af/cholucha_rug_v3.png` (originele Gemini-vlecht, geen hoedband). Bewerkte versies bewaard (`cholucha_rug_v4*.png`).
+
+### [v0.0.981] - Nocticue-rug af (28 nov)
+- Basis v3 (Jordi: "links is al heel dichtbij"): kruin glad, open spiraalstaart uit v4 als los onderdeel, kleine mond van 2 px; `batch_01/af/nocticue_rug_v5.png`. Batch 01 klaar.

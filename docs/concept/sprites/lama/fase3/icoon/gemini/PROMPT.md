@@ -1,0 +1,6 @@
+# Cholucha: Gemini-icoonmodel (28 nov, proef nieuwe methode)
+Jordi: "kijk daar zie je wat er fout gaat, cholucha is een en al rechte lijnen" · "dat is bij geen enkele icoon zo" · "kijk vooral ook naar hoe bestaande iconen dat doen" · "ipv elke keer het wiel uitvinden".
+Diagnose: schrappen (rijen/kolommen weg) maakt van rondingen trappen met rechte stukken en lo-fi. Voorstel: Gemini-model in icoonverhoudingen op ±44 px, daarna exacte 2×-halvering met regels (Krassault/Hanan Pacha), oog-uitzondering.
+Nieuw gesprek, alleen bijlage `cholucha_8x.png`.
+
+> This is a Pokémon battle sprite of my creature. Draw the same creature again as a small, cute overworld-style figure: three-quarter view facing left, standing, with a big head (about 40% of its height), a short neck, a short round body and short legs, like Pokémon icons of llamas, deer and horses. Keep exactly the same design and colors: the same hat, hair, ears, face, poncho with its stripes and patterns, and the same eye. The eye must be clearly visible on the light face. Gen 3 pixel art with dark outline and shading (light from the upper left), about 44 pixels tall on a 64 by 64 grid, plain white background, no ground, no shadow, no text. Do not add anything new and do not redesign it.

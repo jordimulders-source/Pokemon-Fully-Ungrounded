@@ -1,0 +1,28 @@
+{
+ "front": "docs/concept/sprites/pitahaya_draak_fase2/af/pitahaya_draak_fase2.png",
+ "uit": "docs/concept/sprites/pitahaya_draak_fase2/icoon/r4",
+ "pal": 4,
+ "near": {
+  "1": 15,
+  "2": 13,
+  "3": 7,
+  "4": 7,
+  "5": 7,
+  "6": 15,
+  "7": 4,
+  "8": 5,
+  "9": 5,
+  "10": 2,
+  "11": 3,
+  "12": 15,
+  "13": 2
+ },
+ "ogen": [
+  [
+   39,
+   14,
+   2,
+   4
+  ]
+ ]
+}

@@ -3897,3 +3897,30 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Ontwerp met Jordi: levende berg als moeder in een mantel met sneeuwkap (Virgen del Cerro-idee, abstract), Ground/Fairy, kleuren van Vinicunca (rood → roze → oker → turquoise). Gemini-rondes r1–r10 in `docs/concept/sprites/pachamama/gemini/`; model romp/kap = Gemini r7 (`referenties/gemini_gekozen_r7.png`), gezicht = neutraal androgyn stenen masker uit Gemini r10.
 - Frontsprite: `docs/concept/sprites/pachamama/af/pachamama.png` (+ `_8x`), via `sprite_r7model/` r1–r12 + Dragonfly Cave-eindkeuring (`eind/`): kap = kale reductie van r7, masker driekwart met neus N2, buitenlijn aan de lichtkant in eigen tint, korrel weg. Jordi: "prima voor nu". Op het overzichtsvel onder Legendaries.
 - Open: naam, rol; twijfels eindkeuring (armen zachter, sneeuw warmer, rode band zonder middentint). Alles en Jordi letterlijk in `pachamama/SPEC.md`.
+
+### [v0.0.943] - Party-iconen: proefrit en methodiek (28 nov)
+- Proefrit met drie bakken (`docs/concept/sprites/icoon_proefrit/OPDRACHT.md`). Jordi: "Ze hoeven niet perfect te zijn, zolang ze maar niet negatief opvallen ... maar ze moeten wel gewoon kloppen"; paletregel blijft streng ("Wailmer en Wailord worden ook roze").
+- Regionale Poliwag: bestaand Poliwag-icoon omgekleurd (pal3, `poliwag_regional/icoon/af/`); spiraal daarna pixel voor pixel uit het origineel (`spiraal_E.png`, wacht op Jordi). Poliwhirl/Poliwrath niet via deze route ("echt andere designs").
+- Shuppetto: r1 afgekeurd ("niet driekwart en lijkt op een soort verlepte versie van zichzelf" · "maar dat komt omdat je weer zelf aan het tekenen bent" · "dat moet echt verboden worden"). Route 2 zonder tekenen: s1 gekozen ("de vorm van het hoofd klopt namelijk volledig bij s1, alleen de afwerking moet beter"), s5 = ogen met pupil uit de front, kruizen via 2×-reductie, spikkels weg. Jordi: "shuppetto prima, zou het een 6 of 7 scoren, maar dat is niet erg". Af: `banette_evo/icoon/af/` (pal0); r1 naar `afgekeurd_r1/`.
+- Cuyby: reductie van de rechte front afgekeurd ("want dat is een precieze verkleining en hij staat niet goed in driekwart"); route 3 via Gemini-driekwartmodel, kandidaat `cuyby/icoon/r3/af/` (r8, pal3). Prompt r2 voor een ronder model klaar ("jigglypuff en marill blijven namelijk netjes rond en cuyby is wat uitgebold").
+- Nieuwe regels in `docs/lessen/ICOON_WERKWIJZE.md`: zelf tekenen verboden; driekwart verplicht; Stap 0 met drie routes (bestaand icoon / front al driekwart / eerst Gemini-driekwartmodel); bij ronde soorten draait alleen het gezicht; dezelfde schrapfactor horizontaal en verticaal; het oog is altijd een uitzondering (pupil blijft); dunne diagonale delen via 2×-reductie. Indeling van alle 131 fronts per route: `icoon_proefrit/ROUTES.md` (voorstel).
+
+### [v0.0.944] - Cuyby-icoon af (28 nov)
+- Jordi: "ik vidn cuyby prima overigens" · "hoger dan 6-7 zelfs, dus goed genoeg imo". `docs/concept/sprites/cuyby/icoon/af/` = r8 (route 3, pal3); vorige reductie naar `afgekeurd_r1/`. Randproeven r9/r10 vervallen.
+- Regels erbij in ICOON_WERKWIJZE: "er is een verschil tussen een paar pixels fixen en tekenen he" · "tekenen is helemaal nieuw geometrische vormen maken, dan maak je ze veel te recht of te rond" · "check ook voor schaduw".
+
+### [v0.0.945] - Party-iconen: route 1-batch, Pincurchin, route 2-gereedschap (28 nov)
+- Route 1 (bestaand icoon omkleuren): Oddish, Staryu, Starmie, Grimer, Muk (drolletje uit de front), Abra en bokser-Mr. Mime (paletswap, Jordi), Silicobra (lichte pixelfix nek/kop). Overzicht `docs/concept/sprites/icoon_proefrit/batch_route1.png`. Jordi: "Verder allemaal prima, alleen ze missen schaduw" · "bij oddish zie je dat het beste" → schaduwronde loopt. Starmie frame 2 (achterster weg) doet het originele icoon ook.
+- Pincurchin (route 2): lijf/stekels uit de front, gezicht 1-op-1 uit het originele icoon met oranje mond, rode stekelpunten met omlijning. Jordi: "pincurchin r11 akkoord". `pincurchin_regional/icoon/af/`.
+- Poliwag: spiraal uit het origineel, Jordi: "poliwag akkoord".
+- Nieuw: `icoon_proefrit/route2.py` (algemeen route 2-script met alle lessen) en `MAKER_ROUTE2.md`; drie makers bouwen 41 soorten waar een 6 of hoger haalbaar is (Jordi: "ga alle iconen bouwen waarvan jij zelfvertrouwen hebt dat je een nette versie kan neerzetten, een 6je, 7tje of hoger").
+
+### [v0.0.946] - Party-iconen route 2: drie batches (28 nov)
+- Route 1 schaduwronde: toonladder per zone; Jordi: "oddish heb je nu de gewone versie gemaakt? Dan maar groene kelp" (pal4) · "lichtbruine grimer en muk niet erg".
+- Route 2 met `route2.py`, keurvellen `icoon_proefrit/batch_A.png`, `batch_B.png`, `batch_C.png`. Af (maker-cijfer 6–7): Palpaca, Llamauler, Bandolingo, Coathief, Vigiloot, Nocticue, Moonkey, Kiskiddo, Princadee, Hummlet, Picapau; Bootoo, Globsnail, Clionice, steenjaguar-welp, Gumfish, Pitaling, Impyre, Capybarrel, terreurvogel fase 1, Glyptodon fase 1 en 2; Alphyena, Bibuilder, Salticonda, Dustly, Hauntflare, Rufflet (reg.), Harpiary, Lotad (gaucho).
+- Kandidaat onder de 6: Cholucha, Purrpillar, Gengas (geen wijnrood), Bloedmaan (oog wordt roze), Swablu (reg.), Ludicolo (gaucho). Overgeslagen: Pupoodle, Tejuice, Dikdik, Hoatzin fase 1, Lombre (gaucho).
+- Lessen in `docs/lessen/ICOON_WERKWIJZE.md`.
+
+### [v0.0.947] - Iconen: route 2-batches afgekeurd, schaduwstap (28 nov)
+- Jordi over de route 2-batches: "het zijn allemaal teveel verkleiningen zonder rekening te houden met wat we allemaal geleerd hebben, dus het zijn allemaal lo fi sprites, zonder schaduw die niet lekker meescalen" · "alleen purrpillar en hummlet zijn prima, alleen missen ook schaduw". De overige route 2-iconen (batch A/B/C) gelden als afgekeurd; route 1 blijft goedgekeurd.
+- Nieuw: `icoon_proefrit/schaduw.py` (schaduw per deel: aandeel licht/midden/schaduw uit de front, licht linksboven; modus "verschuif" houdt patronen zoals ringen). Hummlet `kolibrie_pre/icoon/s1.png`, Purrpillar `poesrups/icoon/s2.png`; vergelijking `icoon_proefrit/schaduw_hummlet_purrpillar.png`.

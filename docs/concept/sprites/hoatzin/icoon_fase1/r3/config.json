@@ -1,0 +1,28 @@
+{
+ "front": "docs/concept/sprites/hoatzin/af/hoatzin_fase1.png",
+ "uit": "docs/concept/sprites/hoatzin/icoon_fase1/r3",
+ "pal": 2,
+ "twee_x": true,
+ "near": {
+  "10": 2,
+  "9": 2,
+  "8": 1,
+  "5": 1,
+  "4": 14,
+  "12": 14,
+  "3": 14,
+  "2": 15,
+  "1": 15,
+  "13": 15,
+  "6": 14,
+  "7": 1
+ },
+ "ogen": [
+  [
+   25,
+   20,
+   2,
+   4
+  ]
+ ]
+}

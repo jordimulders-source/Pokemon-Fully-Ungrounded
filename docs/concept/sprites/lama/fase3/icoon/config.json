@@ -1,0 +1,37 @@
+{
+ "front": "docs/concept/sprites/lama/fase3/af/lama3.png",
+ "uit": "docs/concept/sprites/lama/fase3/icoon",
+ "pal": 2,
+ "fase": [
+  0.1,
+  0.3
+ ],
+ "near": {
+  "1": 15,
+  "2": 3,
+  "3": 3,
+  "4": 2,
+  "5": 14,
+  "6": 10,
+  "7": 5,
+  "8": 4,
+  "9": 14,
+  "10": 10,
+  "11": 14,
+  "12": 13,
+  "13": 8,
+  "14": 5,
+  "15": 14
+ },
+ "ogen": [
+  [
+   15,
+   22,
+   2,
+   2
+  ]
+ ],
+ "fix": [],
+ "frame2": "omlaag",
+ "factor": 0.43
+}

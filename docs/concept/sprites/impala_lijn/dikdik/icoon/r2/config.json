@@ -1,0 +1,30 @@
+{
+ "front": "docs/concept/sprites/impala_lijn/dikdik/af/dikdik.png",
+ "uit": "docs/concept/sprites/impala_lijn/dikdik/icoon/r2",
+ "pal": 5,
+ "near": {
+  "1": 15,
+  "2": 15,
+  "3": 14,
+  "4": 6,
+  "5": 6,
+  "6": 7,
+  "7": 7,
+  "8": 14,
+  "9": 1,
+  "10": 14,
+  "11": 6,
+  "12": 15,
+  "13": 14,
+  "14": 1,
+  "15": 15
+ },
+ "ogen": [
+  [
+   27,
+   23,
+   3,
+   4
+  ]
+ ]
+}

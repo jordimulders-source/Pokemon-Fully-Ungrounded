@@ -3968,3 +3968,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.957] - Iconen: test O stap 2, kleurvertaling goedgekeurd (28 nov)
 - Jordi over het kleurvel: "o1 is de staart en de wang heel donker geel, bijna bruin, sterker nog de staart is een groot deel van het geel verdwenen en de kleur van het lichaam geworden, in alle andere afbeeldingen is geel nog geel". `kleur.py` houdt geel geel; vastgelegd in `ROUTES_TESTEN.md`. Wacht op de twee Gemini-plaatjes (stap 4).
+
+### [v0.0.958] - Iconen: test O, Gemini r1 afgekeurd, prompts r2 (28 nov)
+- Gemini r1 voor Zapacha en Coathief (`viscacha/icoon/o2/gemini_r1.png`, `coathief/icoon/o1/gemini_r1.png`): allebei profiel en niet chibi, dus geen icoonpose (§0 nr. 3/19). Prompt r2 met één wijziging (driekwart concreet beschreven: schuin naar de kijker, beide ogen zichtbaar; kop zo groot als het lijf) in beide `PROMPT.md`'s.

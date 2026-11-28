@@ -9,11 +9,14 @@ def kleur(x,y,v):
     if v==4: return 13                                  # achterste ster: koek
     if 12<=x<=15 and 21<=y<=24 and v in (7,10,3,6):     # kern: paars juweel met lichte facet (front: geen wit, geen rood)
         return {10:11,7:12,3:12,6:11}[v]
+    if r>='r3':   # r3 (Jordi: "ze missen schaduw"): toonlagen in volgorde: ring 9 licht -> 12, 8 -> 11; ster c 12, b 11, 1 14
+        if v in (9,8): return {9:12,8:11}[v]
+        return {12:12,11:11,1:14,14:14}[v]
     if v in (9,8): return 11                            # gouden ring bestaat niet in de front: glazuur
     if r.endswith('a'): return {12:11,11:11,1:14,14:14}[v]
     return {12:12,11:11,1:11,14:14}[v]
 f1={}
-if r>='r2':
+if r>='r2' and not r.startswith('r3x'):
     # koekrand: pixels van de voorste ster (c/b/1 in het origineel) die aan de omlijning of de achterste ster grenzen -> licht koek 7
     for y in range(32):
         for x in range(32):

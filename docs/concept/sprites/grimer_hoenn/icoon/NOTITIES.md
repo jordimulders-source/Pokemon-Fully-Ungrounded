@@ -17,3 +17,7 @@ Route 1 (bestaand icoon overnemen en omkleuren), batch 28 nov. Gereedschap: `../
 - r1: b -> 14: onderlijf grijs, viel negatief op. r2b: c -> 7, te licht (zoals het oude hoenn-icoon). r2a gekozen.
 
 ## Check: 17/17
+
+## Schaduwronde (28 nov, Jordi: "Verder allemaal prima, alleen ze missen schaduw" · "bij oddish zie je dat het beste")
+Elke toonlaag van het origineel een eigen paleettoon in dezelfde volgorde. Vorige af-versie in `af_oud/`.
+- **Af = r3:** c 7 / b 6 / e 14 (pal5 heeft maar twee bruinen). Bovenkant wordt lichter dan de front-middentoon. Proef r3x (c 6 / b 14 / e 15) liet het onderlijf weer grijs worden. Drol ongewijzigd. Check 17/17.

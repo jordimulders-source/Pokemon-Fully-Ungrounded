@@ -1,0 +1,13 @@
+{
+ "front": "docs/concept/sprites/nachtaap_evo/af/nachtaap_evo.png",
+ "uit": "docs/concept/sprites/nachtaap_evo/icoon",
+ "pal": null,
+ "fase": [
+  0.5,
+  0.5
+ ],
+ "near": {},
+ "ogen": [],
+ "fix": [],
+ "frame2": "omlaag"
+}

@@ -22,3 +22,7 @@ De halsband zit in de front direct onder de kop (±14 % van de hoogte = ±3 icoo
 
 ## Check: 16/17
 - NEE hoekig 0,36: het origineel faalt zelf ook (0,36).
+
+## Schaduwronde (28 nov, Jordi: "Verder allemaal prima, alleen ze missen schaduw" · "bij oddish zie je dat het beste")
+Elke toonlaag van het origineel een eigen paleettoon in dezelfde volgorde. Vorige af-versie in `af_oud/`.
+- **Af ongewijzigd (r3a, ook in `af/`):** kap 11 / 9 / 14, snuit en lijf 3 / 2 / 1, halsband 5 / 4: elke laag had al een eigen toon in de volgorde van het origineel.

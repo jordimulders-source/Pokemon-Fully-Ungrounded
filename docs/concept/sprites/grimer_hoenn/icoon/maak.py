@@ -11,7 +11,8 @@ def kleur(x,y,v):
     if r=='r1': return {12:6,11:14,14:14,3:3,5:2,2:2,15:15}[v]
     # r2a: b (de grote middentoon van het origineel) ook 6: met b->14 werd het onderlijf grijs, de front is daar bruin (8/7 = 707 px tegen 240 px 9/a)
     # r2b: c -> 7 (lichte bovenkant), b -> 6
-    if r=='r2b': return {12:7,11:6,14:14,3:3,5:2,2:2,15:15}[v]
+    if r=='r3x': return {12:6,11:14,14:15,3:3,5:2,2:2,15:15}[v]   # proef: c 6 / b 14 / e 15 (donkerder, maar grijs onderlijf)
+    if r=='r2b' or r>='r3': return {12:7,11:6,14:14,3:3,5:2,2:2,15:15}[v]   # r3 (Jordi: "ze missen schaduw"): c 7 / b 6 / e 14 in dezelfde volgorde
     return {12:6,11:6,14:14,3:3,5:2,2:2,15:15}[v]
 # --- drol: front rijen 6-16, kolommen 24-33, exacte 2x-reductie (offset kolom 1): omlijning (b) wint bij >=2 van 4, anders meerderheid
 fr=Image.open(R.RT+'docs/concept/sprites/grimer_hoenn/af/grimer_hoenn.png')

@@ -1,0 +1,13 @@
+{
+ "front": "docs/concept/sprites/kolibrie_pre/af/kolibrie_pre.png",
+ "uit": "docs/concept/sprites/kolibrie_pre/icoon",
+ "pal": null,
+ "fase": [
+  0.5,
+  0.5
+ ],
+ "near": {},
+ "ogen": [],
+ "fix": [],
+ "frame2": "omlaag"
+}

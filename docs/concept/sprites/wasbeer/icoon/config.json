@@ -1,0 +1,13 @@
+{
+ "front": "docs/concept/sprites/wasbeer/af/wasbeer.png",
+ "uit": "docs/concept/sprites/wasbeer/icoon",
+ "pal": null,
+ "fase": [
+  0.5,
+  0.5
+ ],
+ "near": {},
+ "ogen": [],
+ "fix": [],
+ "frame2": "omlaag"
+}

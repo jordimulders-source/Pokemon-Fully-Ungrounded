@@ -1,0 +1,13 @@
+{
+ "front": "docs/concept/sprites/hatun_runa/af/hatun_runa.png",
+ "uit": "docs/concept/sprites/hatun_runa/icoon",
+ "pal": null,
+ "fase": [
+  0.5,
+  0.5
+ ],
+ "near": {},
+ "ogen": [],
+ "fix": [],
+ "frame2": "omlaag"
+}

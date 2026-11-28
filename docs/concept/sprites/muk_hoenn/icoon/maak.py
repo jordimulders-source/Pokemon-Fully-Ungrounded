@@ -8,6 +8,8 @@ def kleur(x,y,v):
     # c (licht, kop/arm) -> 6; b (middentoon) -> 14 (a: front 9 (116,74,38) ligt het dichtst bij 14) of 6 (b);
     # e -> 14; oogwit 3; oogschaduw 5 -> 2; 4 (blauw accent) -> 14; mond 1/2 -> 1/2
     b=14 if r.endswith('a') else 6
+    if r=='r3x': return {12:6,11:14,14:15,4:15,3:3,5:2,2:2,1:1,15:15}[v]   # proef: c 6 / b 14 / e 15
+    if r>='r3': return {12:7,11:6,14:14,4:14,3:3,5:2,2:2,1:1,15:15}[v]   # r3: c 7 / b 6 / e+4 14
     return {12:6,11:b,14:14,4:14,3:3,5:2,2:2,1:1,15:15}[v]
 fr=Image.open(R.RT+'docs/concept/sprites/muk_hoenn/af/muk_hoenn.png')
 A=[[fr.getpixel((x,y)) for x in range(13,31)] for y in range(10,22)]

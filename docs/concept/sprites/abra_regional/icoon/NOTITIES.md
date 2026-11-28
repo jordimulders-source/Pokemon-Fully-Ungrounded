@@ -15,3 +15,7 @@ Jordi: "verder vind ik het prima als je abra en mr mime gewoon een pallette swap
 - NEE kleuren 4: de front is alleen grijs.
 - NEE binnenlijnen 0,270: het pantser (14) telt als donker.
 - NEE hoekig 0,34: het origineel faalt zelf ook (0,34).
+
+## Schaduwronde (28 nov, Jordi: "Verder allemaal prima, alleen ze missen schaduw" · "bij oddish zie je dat het beste")
+Elke toonlaag van het origineel een eigen paleettoon in dezelfde volgorde. Vorige af-versie in `af_oud/`.
+- **Af = r3:** lijf al 2 / 1 / 14; nieuw: binnen-e naast het pantser -> 15, zodat het pantser twee tonen heeft (14 + schaduw 15). Klein verschil. Check 14/17.

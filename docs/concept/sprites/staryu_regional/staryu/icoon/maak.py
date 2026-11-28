@@ -12,7 +12,8 @@ def kleur(x,y,v):
         return {7:10,10:10,3:(10 if (x,y)==(13,23) else 3)}[v]
     if v==14 and 10<=x<=17 and 19<=y<=21 and not (11<=x<=15 and y==21):
         return schaduw                                # binnenlijnen van de verdwenen ring -> koekschaduw
-    ring8=13 if r>="r6" else schaduw    # r6: ring vlak koek (9 en 8 beide 13); 8 -> 10 gaf een schaakbord dat de front niet heeft
+    ring8=13 if r>="r6" else schaduw
+    if r>="r7" and v==8 and y>=22: ring8=10   # r7 (Jordi: "ze missen schaduw"): onderste ringhelft is schaduwlaag -> 10    # r6: ring vlak koek (9 en 8 beide 13); 8 -> 10 gaf een schaakbord dat de front niet heeft
     return {7:7,6:13,1:schaduw,14:14,9:13,8:ring8,10:10,3:3,15:15}[v]
 CHIPS=[(15,16),(10,19),(20,19),(18,21)] if r>="r5" else [(13,15),(10,18),(20,19),(9,24),(18,26)]  # r5: alleen binnenpixels (r3/r4 lagen tegen de omlijning en lazen als randbobbels); top, links, rechts, rechts van de kern
 f1={}

@@ -1,0 +1,13 @@
+{
+ "front": "docs/concept/sprites/olinguito_v2/af/olinguito.png",
+ "uit": "docs/concept/sprites/olinguito_v2/icoon",
+ "pal": null,
+ "fase": [
+  0.5,
+  0.5
+ ],
+ "near": {},
+ "ogen": [],
+ "fix": [],
+ "frame2": "omlaag"
+}

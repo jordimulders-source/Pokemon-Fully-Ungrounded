@@ -17,3 +17,7 @@ Witte glazuurkrullen en gekleurde hagelslag van de front: te klein voor het icoo
 
 ## Check: 14/17
 - NEE hoogte 18 (doel ±22), omlijning boven/onder 65/65, binnenlijnen 0,263: alle drie faalt het origineel zelf ook (binnenlijnen 0,263, identiek).
+
+## Schaduwronde (28 nov, Jordi: "Verder allemaal prima, alleen ze missen schaduw" · "bij oddish zie je dat het beste")
+Elke toonlaag van het origineel een eigen paleettoon in dezelfde volgorde. Vorige af-versie in `af_oud/`.
+- **Af = r3:** ster c 12 / b 11 / 1 14 (pal5 heeft geen donkerder paars), ring 9 12 / 8 11. Koekrand en kern blijven. Check 14/17; binnenlijnen nu 0,289 (de schaduwlaag 14 telt als donker; origineel 0,263).

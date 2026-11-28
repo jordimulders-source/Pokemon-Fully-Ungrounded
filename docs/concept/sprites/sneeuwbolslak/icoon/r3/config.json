@@ -1,0 +1,36 @@
+{
+ "front": "docs/concept/sprites/sneeuwbolslak/af/sneeuwbolslak.png",
+ "uit": "docs/concept/sprites/sneeuwbolslak/icoon/r3",
+ "pal": 3,
+ "near": {
+  "8": 3,
+  "7": 3,
+  "6": 3,
+  "14": 6,
+  "4": 6,
+  "3": 5,
+  "2": 4,
+  "5": 4,
+  "13": 1,
+  "9": 8,
+  "10": 7,
+  "11": 9,
+  "12": 9,
+  "15": 15,
+  "1": 15
+ },
+ "ogen": [
+  [
+   33,
+   11,
+   2,
+   4
+  ],
+  [
+   33,
+   19,
+   2,
+   3
+  ]
+ ]
+}

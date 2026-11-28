@@ -17,3 +17,7 @@ Route 1 (bestaand icoon overnemen en omkleuren), batch 28 nov. Gereedschap: `../
 
 ## Check: 14/17
 - NEE hoogte 17 (doel ±20), omlijning boven/onder 65/65, trapjes 45,1: alle drie faalt het origineel zelf ook.
+
+## Schaduwronde (28 nov, Jordi: "Verder allemaal prima, alleen ze missen schaduw" · "bij oddish zie je dat het beste")
+Elke toonlaag van het origineel een eigen paleettoon in dezelfde volgorde. Vorige af-versie in `af_oud/`.
+- **Af = r7:** r6 + onderste ringhelft (8, y ≥ 22) als schaduwlaag 10; bovenin blijft 13 (geen schaakbord). Check 14/17 (zelfde als het origineel).

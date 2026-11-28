@@ -17,3 +17,7 @@ Jordi: "verder vind ik het prima als je abra en mr mime gewoon een pallette swap
 ## Check: 12/17
 - NEE kleuren 5 en binnenlijnen 0,280: zwart-witte front; haar/handschoen/broek (14) tellen als donker.
 - NEE hoogte 18 (doel ±23), omlijning boven/onder 65/65, pose IoU 0,47: alle drie faalt het origineel zelf ook (de front heeft een andere pose; paletwissel).
+
+## Schaduwronde (28 nov, Jordi: "Verder allemaal prima, alleen ze missen schaduw" · "bij oddish zie je dat het beste")
+Elke toonlaag van het origineel een eigen paleettoon in dezelfde volgorde. Vorige af-versie in `af_oud/`.
+- **Af = r3:** handschoen 3 2 / 2 1 / 1 14 (was 2 en 3 beide 1), broekje 3 1 / 2 14. Haar 8 1 / 9 14 en gezicht b 3 / a 2 hadden al volgorde. Check 12/17; binnenlijnen nu 0,309.

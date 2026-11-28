@@ -20,13 +20,14 @@ Werkvoorraad: `docs/concept/sprites/icoon_pijplijn/WACHTRIJ.md`. Opdracht voor e
 | 12 | Iets "rustiger/egaler" maken | "als je iets 'rustig' vindt is dat een ander woord voor ... verknald" | Nooit gladstrijken |
 | 13 | Batches bouwen voordat het recept bewezen is | (41 route 2-iconen afgekeurd, 28 nov) | Eerst de proef (gesprek 1) en Jordi's akkoord |
 | 14 | Een werkwijze schrijven op een verouderde stand | (28 nov: twee tegenstrijdige methodieken) | Eerst `git fetch` en recente `claude/*`-branches nalopen (AGENTS.md) |
+| 15 | Gemini het icoon laten tekenen (route G: chibi-model in icoonverhoudingen), ook met alleen de front als bijlage | Zapacha route G naast het goedgekeurde icoon: "compleet anders" | Gemini herontwerpt zodra het om een icoon/chibi gaat (ook 18 nov al). Gemini alleen nog om een recht kijkende front naar driekwart te draaien, op frontgrootte (Cuyby). Het icoon zelf komt uit de front |
 
 ## 1. Lat
 "Ze hoeven niet perfect te zijn, zolang ze maar niet negatief opvallen ... maar ze moeten wel gewoon kloppen." Eis 0: hij lijkt op de front ("dat is het belangrijkste van de hele eisenlijst"). Consistent tussen de echte iconen, geen kunststuk.
 
 ## 2. Routes (per soort vastgelegd in WACHTRIJ.md)
 - **Route 1, bestaand icoon** (regional form met dezelfde vorm; Jordi bevestigt): het originele icoon omkleuren (`icoon_proefrit/route1.py`), kenmerken uit dat icoon, schaduw met `schaduw.py`. Bewezen: Oddish, Staryu, Starmie, Grimer, Muk, Abra, Mr. Mime, Silicobra, Poliwag.
-- **Route G, Gemini-icoonmodel** (alle andere soorten): Gemini tekent de soort in icoonverhoudingen op 2× de icoonmaat; het script verkleint exact 2× en doet de rest. Zelfde aanpak als de frontsprites ("model = overnemen", Krassault, Hanan Pacha: "top methode") en de overworld (Gemini won "no contest"). Verschil met de mislukte Gemini-pogingen van 18 nov: toen werd om een icoon van 32 px gevraagd (Gemini herontwierp); nu om een model op 2× met alleen de front als bijlage, zoals bij Cuyby (goedgekeurd: "hoger dan 6-7"). **Nog te bewijzen in gesprek 1.**
+- **Route G, Gemini-icoonmodel: VERVALLEN (28 nov, §0 nr. 15; Zapacha "compleet anders").** Oude tekst ter naslag: Gemini tekent de soort in icoonverhoudingen op 2× de icoonmaat; het script verkleint exact 2× en doet de rest. Zelfde aanpak als de frontsprites ("model = overnemen", Krassault, Hanan Pacha: "top methode") en de overworld (Gemini won "no contest"). Verschil met de mislukte Gemini-pogingen van 18 nov: toen werd om een icoon van 32 px gevraagd (Gemini herontwierp); nu om een model op 2× met alleen de front als bijlage, zoals bij Cuyby (goedgekeurd: "hoger dan 6-7"). **Nog te bewijzen in gesprek 1.**
 - Houding in de prompt: `zelfde` (front staat al in driekwart: zelfde houding, chibi), `draai` (front kijkt recht), `rond` (alleen het gezicht draait), `voorwerp` (mag recht, zoals Baltoy/Claydol).
 
 ## 3. Stappen route G

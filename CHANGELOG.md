@@ -3937,3 +3937,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Gemini-modellen van Jordi voor Zapacha, Cholucha en Hexpress in `<soort>/icoon/gemini/r1.png`; configs in `<soort>/icoon/config.json`, eerste uitvoer in `icoon/g1/` (niet af, niet aan Jordi getoond).
 - `model_naar_icoon.py`: reductiefactor nu vrij (blokken van wisselende maat, geen rijen schrappen) zodat de doelhoogte klopt; paletkeuze per kleurgroep.
 - Uitkomst: de modellen zijn bruikbaar, maar de kleurvertaling per pixel naar het dichtstbijzijnde icoonpaletkleur maakt alles grauw en verliest de ogen. Volgende stap: vertalen per kleurgroep met behoud van licht/donker-volgorde, plus oogvakken. Jordi: "de kleuren zijn heel muffled he" (nog navragen: modellen of iconen).
+
+### [v0.0.950] - Iconen: route G vervallen (28 nov)
+- Zapacha via route G naast het goedgekeurde icoon (`viscacha/icoon/g1/vergelijk_af_vs_g1.png`). Jordi: "compleet anders". Route G (Gemini tekent het icoon) vervalt; als nr. 15 in §0 van `ICOON_WERKWIJZE.md`. Gemini blijft alleen voor het draaien van een recht kijkende front op frontgrootte (Cuyby).

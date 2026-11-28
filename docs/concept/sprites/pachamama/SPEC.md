@@ -73,3 +73,4 @@
 - **r11** (`sprite_r7model/r11/`): driekwartgezicht (ver oog smal tegen de linkerrand, neus 1 px links, pupillen links, schaduwboog rechts/onder) in neusvarianten N1 (rechte rug, schaduwlijn rechts), N2 (onderaan breder, donkere onderkant), N3 (smaller/korter). Let op: gezicht met de hand gezet (Jordi vroeg om verschuiving), model r10 als leidraad.
 - Jordi (28 nov): neus N2 gekozen: "de 2e, alleen zorg dat de rechte lijn minder recht wordt" → r12 (neusschaduwlijn met boog/stap) + r12b (bovenrand wangvlakken gebogen), voor als een andere lijn bedoeld is.
 - Jordi (28 nov): "daarna mag die naar eindkeuring, let goed op de lijn om de hele pokemon heen, die is soms te zwart en soms gewoon afwezig, daarnaast schaduw, belijning, kleurtinten".
+- **r12** (`sprite_r7model/r12/`): neusschaduwlijn met stap (kolom 27 → 28 waar de neus breder wordt); r12b: wangvlakken gebogen. Uitgangspunt eindkeuring: r12.

@@ -9,9 +9,9 @@ Hoe (geen nieuwe pixels, alleen de index van bestaande pixels):
     met weinig chroma gaan naar grijs (wit/lichtgrijs/grijs/14), op absolute luminantie;
  3. palet kiezen op de hoofdkleur: fout = som(aantal pixels x afstand tot de familie), hoofdkleuren (`hoofd`) tellen
     x`hoofd_gewicht`; het palet met de kleinste fout wint (of `pal` vast);
- 4. per familie de tinten op volgorde: de luminantie van de brontinten wordt genormaliseerd over hun eigen bereik en
-    gekoppeld aan de genormaliseerde tinten van die familie in het palet (licht blijft licht, verzadigd blijft
-    verzadigd); ligt de donkerste brontint ver onder de familie, dan komt 14 er als donkerste trede bij;
+ 4. per familie de tinten op volgorde: score = |relatieve plek in de bronladder - relatieve plek in de paletladder|
+    + |absolute luminantie-afstand|/100 (licht blijft licht, verzadigd blijft verzadigd, één hoofdtint wordt niet
+    opgerekt); ligt de donkerste brontint ver onder de familie, dan komt 14 er als donkerste trede bij;
  4b. bijna-wit (chroma < 25) dat > `licht_marge` lichter is dan de lichtste familietint -> wit (3);
  5. `vast`: bronkleur (of bronindex) -> icoonindex (oog, pupil, glans); `familie`: bronkleur -> familienaam (override).
 
@@ -19,7 +19,7 @@ Gebruik als module:  idx, pal, rap = vertaal(rgba, cfg)       (rgba: HxWx4 uint8
 CLI:  python3 kleur.py in.png uit.png [--box x,y,w,h] [--cfg config.json] [--pal N]
       schrijft uit.png (modus P, icoonpalet) en drukt het rapport (palet, fout per palet, koppeling per bronkleur) af.
 cfg: {"pal": null, "omlijn": 60, "hoofd": [[r,g,b],...], "hoofd_gewicht": 5, "vast": {"r,g,b": 9}, "familie": {"r,g,b": "geel"},
-      "grijs_chroma": 12, "donker_marge": 40, "samen": 0.3, "ab_max": 20, "licht_marge": 25}
+      "grijs_chroma": 12, "donker_marge": 50, "samen": 0.3, "ab_max": 20, "licht_marge": 25}
 """
 import sys, json, argparse, numpy as np
 from PIL import Image
@@ -95,7 +95,7 @@ def koppel(bron, n, adj, P, fam, cfg):
         if np.hypot(*ab) < d: f, d = 'grijs', float(np.hypot(*ab))
         fout += w.sum() * d
         leden.setdefault(f, []).extend(g)
-    marge = cfg.get('donker_marge', 40)
+    marge = cfg.get('donker_marge', 50)
     for f, ii in leden.items():
         if f == 'grijs':   # absolute luminantie op de grijsladder (+ 14)
             doel = [14] + fam['grijs']
@@ -117,8 +117,10 @@ def koppel(bron, n, adj, P, fam, cfg):
             for i, v in zip(ii, bl): toe[key(bron[i])] = (f, doel[int(np.argmin(abs(tl - v)))])
             continue
         bn = (bl - bl.min()) / max(1e-6, bl.max() - bl.min()); tn = (tl - tl.min()) / (tl.max() - tl.min())
-        for i, v in zip(ii, bn):
-            toe[key(bron[i])] = (f, doel[int(np.argmin(abs(tn - v)))])
+        # volgorde (relatief) + absolute helderheid samen: een ladder blijft een ladder, maar één hoofdtint met
+        # alleen een donkere schaduw wordt niet naar de lichtste paletttint opgerekt
+        for i, v, b in zip(ii, bn, bl):
+            toe[key(bron[i])] = (f, doel[int(np.argmin(abs(tn - v) + abs(tl - b) / 100))])
     return toe, fout
 
 def vertaal(rgba, cfg=None):

@@ -3971,3 +3971,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.958] - Iconen: test O, Gemini r1 afgekeurd, prompts r2 (28 nov)
 - Gemini r1 voor Zapacha en Coathief (`viscacha/icoon/o2/gemini_r1.png`, `coathief/icoon/o1/gemini_r1.png`): allebei profiel en niet chibi, dus geen icoonpose (§0 nr. 3/19). Prompt r2 met één wijziging (driekwart concreet beschreven: schuin naar de kijker, beide ogen zichtbaar; kop zo groot als het lijf) in beide `PROMPT.md`'s.
+
+### [v0.0.959] - Iconen: test O stap 5, iconen uit het Gemini-driekwartframe (28 nov)
+- `icoon_pijplijn/o_naar_icoon.py`: Gemini-model → icoon zonder tekenen (natief raster, ruis samenvoegen op dE < 8, `kleur.py`, reductie met donker ≥ 1/3, oogvak met pupil + ring, achtergrond alleen wit dat aan de rand vastzit (crème in de figuur blijft), 12 varianten hoogte × rasterfase, minst hoekige wint). `kleur.py`: tinten op relatieve plek + absolute helderheid samen (één hoofdtint wordt niet opgerekt); kleurvel blijft gelijk.
+- Iconen: `viscacha/icoon/o2/r2/`, `coathief/icoon/o1/r2/`; vel voor Jordi `icoon_pijplijn/test_O_vel.png` (`o_vel.py`).

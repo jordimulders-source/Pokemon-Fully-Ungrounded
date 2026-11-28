@@ -77,9 +77,9 @@ SECTIES=[
 ("zandloper/fase2/af/zandloper_fase2.png",'"Brainglass"',"ground/psychic"),
 ("zandloper/fase3/af/zandloper_fase3.png",'"Mainglass"',"ground/psychic"),
 ("terreurvogel/fase1/af/terreurvogel_fase1.png",'"Pecklith"',"rock/fight"),
-("terreurvogel/fase2/af/terreurvogel_fase2.png",'"Terroraxe"', bijlsnavel)',"rock/fight"),
+("terreurvogel/fase2/af/terreurvogel_fase2.png",'"Terroraxe"',"rock/fight"),
 ("glyptodon/fase1/af/glyptodon_fase1.png",'"Glyptot"',"rock/normal"),
-("glyptodon/fase2/af/glyptodon_fase2.png",'"Glyptitan"', wall)',"rock/normal"),
+("glyptodon/fase2/af/glyptodon_fase2.png",'"Glyptitan"',"rock/normal"),
 ]),
 ("Evolutions of existing Pokémon",[
 ('hitmontop_evo/af/hitmongroove.png', '"Hitmongroove" (Hitmontop)', 'fight/ground'),

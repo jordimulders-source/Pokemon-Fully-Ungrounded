@@ -3972,3 +3972,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.979] - Batch 01: Cholucha en Nocticue geparkeerd (28 nov)
 - Jordi: "cholucha ziet er niet uit, nocticue bijna prima alleen hij lacht en heeft een veel grotere mond" · "en een veel puntiger hoofd" · "plus neus die de front niet heeft". Mondpixel-poging (`nocticue_rug_v4.png`, oud `_lach.png`) lost het niet op. Beide geparkeerd na 3–4 pogingen; batch 01 af: Palpaca, Llamauler, Bandolingo, Coathief, Vigiloot, Moonkey.
+
+### [v0.0.980] - Cholucha-rug: v3 zoals hij was (28 nov)
+- Na de bewerkpogingen bekeek Jordi de versie van vóór het bewerken: "laat maar zo" · "het zal wel". Cholucha-rug = `batch_01/af/cholucha_rug_v3.png` (originele Gemini-vlecht, geen hoedband). Bewerkte versies bewaard (`cholucha_rug_v4*.png`).

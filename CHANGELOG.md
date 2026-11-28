@@ -3963,3 +3963,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.976] - Rugsjabloon v3 in alle pakketten (28 nov)
 - Jordi akkoord met "vul het beeld" + knippen op de buiklijn (Bandolingo naast Rattata/Raticate/Sentret). Alle 125 rugprompts omgezet; batch 01-prompts aangevuld (Palpaca, Cholucha, Coathief).
+
+### [v0.0.977] - Batch 01 ruggen v3 (28 nov)
+- Palpaca, Cholucha, Coathief, Vigiloot, Nocticue: v3-prompt, omgezet en geknipt op de buiklijn (`batch_01/af/*_rug_v3.png`, `vel_v3.png`). Jordi: "nocticues hoofd bovenop klopt nog steeds niet" → kopbovenkant rond in selout-tinten zoals de front (oud `nocticue_rug_v3_platkop.png`). Moonkey: v3b afgekeurd ("dit gaat niet goed", staart uit de kop); Jordi: "eerder moonkey design pakken akkoord" → p1 geknipt op rij 55 (`moonkey_rug_knip.png`). Cholucha wacht op een zijvlecht-poging.

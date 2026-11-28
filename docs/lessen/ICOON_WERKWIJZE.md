@@ -82,3 +82,6 @@ Indeling per soort: `docs/concept/sprites/icoon_proefrit/ROUTES.md`. Route 2 in 
    - Lever `icon.png` (32×64, 2 frames, modus P, index 0 transparant) en `icon_anim.gif` in `<soort>/icoon/af/`.
    - Noteer het paletnummer (`.iconPalIndex`).
    - Maak een changelogsectie en voeg nieuwe lessen toe aan EISEN_ICOON.md.
+
+## Les 28 nov (avond): schrappen geeft rechte lijnen
+Jordi over route 2-batches en Cholucha: "het zijn allemaal teveel verkleiningen ... lo fi sprites, zonder schaduw die niet lekker meescalen" · "cholucha is een en al rechte lijnen" · "dat is bij geen enkele icoon zo" · "purrpillar lijkt bijna zwart/wit" (vergelijk witte soorten: Wooloo/Silcoon/Cottonee = wit + lichtgrijs, donkergrijs alleen aan de rand). Schrappen met factor < ±0,6 maakt van rondingen trappen met rechte stukken; schaduw achteraf over een patroon heen maakt het patroon kapot. In proef: Gemini-icoonmodel (±44 px, icoonverhoudingen) + exacte 2×-halvering (`lama/fase3/icoon/gemini/PROMPT.md`).

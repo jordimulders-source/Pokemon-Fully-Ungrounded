@@ -29,8 +29,8 @@ Elke route die niet uit een bestaand icoon komt (G+, O, 2+) moet de eigen kleure
 4. omlijning naar 15/14, oog/pupil apart.
 Ijking: de overworld van Zapacha naar pal2 moet het geel van het goedgekeurde icoon houden.
 
-## Test O: icoon uit de overworld (apart gesprek; geen Gemini nodig voor de test)
-> Iconen, test O uit `docs/concept/sprites/icoon_pijplijn/ROUTES_TESTEN.md`. Doe eerst `git fetch` en merge de nieuwste `claude/*`-branch met iconenwerk. Lees `docs/lessen/ICOON_WERKWIJZE.md` (§0 eerst). Bouw `icoon_pijplijn/kleur.py` (kleurvertaling hierboven) en test die eerst op het zijframe van `viscacha/overworld/gemini_route/af/overworld.png` (alleen kleur: geel moet geel blijven). Schrijf daarna de prompt voor het extra driekwartframe (op basis van de overworldprompt in `viscacha/overworld/gemini_route/`, zie `docs/lessen/OVERWORLD_WERKWIJZE.md`); ik draai hem in Gemini; maak daaruit het icoon. Niets tekenen. Laat mij één vel zien: goedgekeurd icoon | o1 | nieuw. Uitkomst + mijn woorden hieronder en zo nodig in §0/§2.
+## Test O
+Opdracht en stappen: `PLAN.md` fase 1 (Zapacha als ijking, Coathief als slanke soort zonder overworld; alleen de front als bijlage).
 
 ## Test A: route G+ (apart gesprek; geen Gemini nodig)
 Plak in een nieuw gesprek:

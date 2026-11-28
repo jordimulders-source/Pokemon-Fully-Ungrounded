@@ -3957,3 +3957,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.954] - Iconen: route O bijgesteld (28 nov)
 - Jordi: "ik vind zigzagoon echt driekwart staan". Een overworld-zijframe (profiel) is geen icoonpose; §0 nr. 19. Route O wordt: in het overworld-Gemini-gesprek één extra frame in driekwart vragen (hypothese, te testen in test O); de kleurvertaling blijft het eerste deel van de test.
+
+### [v0.0.955] - Iconen: plan van aanpak (28 nov)
+- `icoon_pijplijn/PLAN.md`: fase 1 test O (kleurvertaling + Gemini-driekwartframe in overworldstijl op Zapacha en Coathief; Jordi 2 keuringen en 2 Gemini-rondes), fase 2 test A/B alleen als O faalt, fase 3 de wachtrij (22 gesprekken van max 6 soorten; Jordi per gesprek ±6 Gemini-rondes en 1–2 keuringen). Jordi: "Claude kan voor zover ik gezien heb van een zijwaartse pose geen driekwart pose maken" (in §0 nr. 3).

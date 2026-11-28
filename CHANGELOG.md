@@ -3978,3 +3978,4 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.981] - Nocticue-rug af (28 nov)
 - Basis v3 (Jordi: "links is al heel dichtbij"): kruin glad, open spiraalstaart uit v4 als los onderdeel, kleine mond van 2 px; `batch_01/af/nocticue_rug_v5.png`. Batch 01 klaar.
+- Jordi: "deze 2 mondpixels weg en voila" → Nocticue-rug zonder mond, af als `batch_01/af/nocticue_rug.png` (v5 met spiraalstaart).

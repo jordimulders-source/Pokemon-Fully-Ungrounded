@@ -3986,3 +3986,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.983] - Namen ronde 1 (28 nov)
 - 18 namen besloten door Jordi (zie `docs/concept/NAAMVOORSTELLEN.md`), ronde 2 met nieuwe voorstellen voor de rest, Tejuice (start met Pita) en het Pacha-kwartet.
+
+### [v0.0.984] - Alle soorten benoemd (28 nov)
+- Laatste ronde: Saunowman (sneeuwmonster fase 2), Yakuray (Uku Pacha). Alle 33 naamloze soorten + Pitaleap (was Tejuice) + Pacha-kwartet (Kunturay, Pumakay, Yakuray, Mamallpa) hebben een naam; in `POKEMON.md`, `NAAMVOORSTELLEN.md` en op het overzichtsvel (`maak_vel.py`).

@@ -86,3 +86,6 @@ Besloten: Errorlog (glitch fase 2), Yetitowel (sauna-yeti). Open: sneeuwmonster 
 | Sneeuwmonster fase 2 | Saunowman (sauna + snowman) · Saunarctic (sauna + arctic) · Saunaslosh · Saunice |
 | Uku Pacha | Amachay (amaru + machay) · Yakuray (yaku + ray) · Ukuray (uku + ray) · Amaray (amaru + ray) |
 Inspiratie (Quechua): amaru = de mythische slang van de Inca's; machay = grot (ingang naar de onderwereld); yaku = water; uku = binnenkant/onderwereld (Uku Pacha).
+
+## Ronde 4 besloten (28 nov)
+Saunowman (sneeuwmonster fase 2), Yakuray (Uku Pacha). Alle soorten hebben nu een naam.

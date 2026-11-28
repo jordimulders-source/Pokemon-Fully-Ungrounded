@@ -4059,3 +4059,13 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Gemini v1 bewaard in `tangela_regional/r1/`; Jordi neigt naar paars voor de slangen.
 - Jordi: regionale vorm liever níet in Tangela's kleurfamilie; blauwpaars vervalt.
 - Geschrapt (Jordi): "het gaat niet vertalen naar een sprite"; Tangela blijft gewoon.
+
+### [v0.0.985] - Vergeten werk van andere branches binnengehaald (28 nov)
+- Branch `ccr-38733d6b-22wc6b` gemerged: Minior terug in de dex (`P_FAMILY_MINIOR` aan), wordt Cosmic/Flying, geen evolutie maar gebufft (CONCEPT, DEX_IN_ROM, IDEEEN, POKEMON, TODO; codecommentaar bij `MINIOR_MISC_INFO`). Hun changelogsecties staan hierboven (versienummers 0.0.859–0.0.861 dubbel met main, zo gelaten).
+- Branch `ccr-25c87a03-9x6h3h` gemerged: idee regionale Tangela (Medusa), Gemini v1, geschrapt (Jordi: "het gaat niet vertalen naar een sprite"); les in `GEMINI.md`; bestanden in `sprites/tangela_regional/`.
+- Branch `claude/sleepy-hamilton-0hpeyh` (geen gedeelde geschiedenis, tekst overgenomen): electric wizard-lijn (teslaspoel, gepauzeerd) en het eerste glitch-lijngesprek (22 nov) onderaan `IDEEEN.md`; de glitch-besluiten van 25 nov winnen. Referentie `sprites/electric_wizard/referenties/hoes_dopethrone_jordi.png`.
+- `claude/cool-lovelace-5vjif4`: `sprites/spooktrein_fase1/SPEC.md` + model en gekozen oogvariant D.
+- `claude/fervent-pascal-pkv07m`: `sprites/nazca_astronaut/SPEC.md` (gepauzeerd 22 nov) + laatste stand `sprite_r17/astro_a_L1.png`; regel in POKEMON.md, les in GEMINI.md.
+- `claude/pensive-ptolemy-bc83zz`: `sprites/pinsir_evo/SPEC.md` (gestopt 23 nov) + laatste sprite v2 r7; POKEMON.md en TODO.md bijgewerkt, les in GEMINI.md.
+- `claude/laughing-rubin-xcv63u`: `sprites/cryogonal_evo/SPEC.md` (gestopt 25 nov); regel in IDEEEN.md.
+- `claude/wizardly-bell-d0g7bi`: `sprites/cacnea_regional/SPEC.md` + prompt r7 (yareta eigen Rock-lijn; Copiapoa-Cacnea Grass/Ground → nieuwe soort Ground/Dark; ontwerp halverwege, r7 nog niet gedaan); besluit 23 nov in IDEEEN.md. Gemini-beelden en grote modellen van deze branches niet overgenomen (staan nog op de branches).

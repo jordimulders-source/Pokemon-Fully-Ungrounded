@@ -3978,3 +3978,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.960] - Iconen: test O afgerond, route O vervalt voor slanke vormen (28 nov)
 - Jordi: "Zapacha is een andere interpretatie, wat meer op 4 poten staand dan onze sprite, niet heel slecht, maar voor dat specifieke ontwerp lukt het niet. bij Coathief hallucineert gemini er meer een brilbeer hoofd op idd". Route O vervalt voor slanke vormen (`ICOON_WERKWIJZE.md` §0 nr. 20, §2); `kleur.py` blijft als gedeelde kleurvertaling. Uitkomst in `ROUTES_TESTEN.md`; volgende stap test B. Wachtrij ongewijzigd (geen soort kreeg route O).
+
+### [v0.0.961] - Iconen: fase 1 verwerkt, fase 2 klaargezet (28 nov)
+- `claude/nifty-pasteur-tlozyd` (test O, v0.0.956–0.0.960) gemerged: `kleur.py` goedgekeurd, route O vervalt voor slanke vormen (§0 nr. 20).
+- Voorstel: route O helemaal laten vallen; fase 2 = test A (massief, bestaande modellen Cholucha/Hexpress) en test B (slank, Zapacha + Coathief) in twee aparte gesprekken, beide zonder Gemini. Opdrachten in `ROUTES_TESTEN.md` verwijzen nu naar `kleur.py` en de reductie uit `o_naar_icoon.py` (niet opnieuw bouwen). `PLAN.md` fase 2 bijgewerkt.

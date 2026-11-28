@@ -19,13 +19,15 @@ Stappen in dat gesprek:
 
 Jordi in fase 1: 2 keuringen, 2 Gemini-rondes.
 
-## Fase 2: alleen als O niet (voor alle vormen) werkt
-- O werkt niet voor slanke vormen → test B (`ROUTES_TESTEN.md`), eigen gesprek; Jordi: 1 keuring, geen Gemini.
-- O werkt niet voor massieve vormen → test A, eigen gesprek; Jordi: 1 keuring, geen Gemini (modellen Cholucha/Hexpress bestaan).
-- `kleur.py` uit fase 1 wordt in A en B hergebruikt.
+## Fase 2: test A en test B (twee aparte gesprekken, mogen tegelijk)
+Fase 1 (28 nov, `claude/nifty-pasteur-tlozyd`): `kleur.py` goedgekeurd; route O vervalt voor slanke vormen (§0 nr. 20). Besluit (Claude, voorstel aan Jordi): route O helemaal laten vallen; massief → test A, slank → test B. A is goedkoper dan O op massief testen: de modellen van Cholucha en Hexpress bestaan al.
+- **Test A** (massief: Cholucha, Hexpress): opdracht in `ROUTES_TESTEN.md`. Jordi: 1 keuring, geen Gemini.
+- **Test B** (slank: Zapacha als ijking, Coathief): opdracht in `ROUTES_TESTEN.md`. Jordi: 1 keuring, geen Gemini.
+- Beide gebruiken `kleur.py`; A ook de reductie uit `o_naar_icoon.py`. Elk gesprek mergt eerst de nieuwste `claude/*`-branch met iconenwerk.
+- Daarna melden in het methodiekgesprek ("fase 2 klaar"). Slaagt er één niet: dat vormtype gaat naar route 3 (Gemini-driekwart op frontgrootte + reductie) of krijgt een nieuw recept via de ijking.
 
 ## Fase 3: uitvoeren (22 gesprekken, max 6 soorten per gesprek)
-Plak `SESSIE.md` met het gespreksnummer uit `WACHTRIJ.md`. Per gesprek:
+Plak `SESSIE.md` met het gespreksnummer uit `WACHTRIJ.md`. De stappen hieronder gaan uit van een Gemini-route; na fase 2 bijwerken (route 2+ heeft geen Gemini-stap, route 1 ook niet). Per gesprek:
 | # | Wie | Wat |
 |---|---|---|
 | 1 | Claude | Prompts + bijlagen voor alle soorten van het gesprek in één keer |

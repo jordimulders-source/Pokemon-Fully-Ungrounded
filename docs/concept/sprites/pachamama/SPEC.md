@@ -76,3 +76,4 @@
 - **r12** (`sprite_r7model/r12/`): neusschaduwlijn met stap (kolom 27 → 28 waar de neus breder wordt); r12b: wangvlakken gebogen. Uitgangspunt eindkeuring: r12.
 - Jordi (28 nov): "ja de hele sprite is nog erg korrelig dus dat moet je fixen" → aan de eindkeuring toegevoegd (korrel = losse pixels/vlakjes/rafels die het model niet als vorm heeft).
 - Jordi (28 nov): "r12 is oke, niet perfect maar prima" → gezicht r12 vast; eindkeuring loopt op r12.
+- **Eindkeuring** (`sprite_r7model/eind/`): buitenlijn aan de lichtkant in eigen donkerste tint (49 px), 11 gaten dicht, binnenlijnen niet-zwart (150 px), korrel 137 px opgelost, rode schaduw roder; palet: index 6 blauwgrijze sneeuw → donker turquoise, index 2 roder. Twijfel: armen zachter afgetekend, sneeuw warmer, rode band zonder middentint.

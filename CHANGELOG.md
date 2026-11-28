@@ -3915,3 +3915,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Route 2 met `route2.py`, keurvellen `icoon_proefrit/batch_A.png`, `batch_B.png`, `batch_C.png`. Af (maker-cijfer 6–7): Palpaca, Llamauler, Bandolingo, Coathief, Vigiloot, Nocticue, Moonkey, Kiskiddo, Princadee, Hummlet, Picapau; Bootoo, Globsnail, Clionice, steenjaguar-welp, Gumfish, Pitaling, Impyre, Capybarrel, terreurvogel fase 1, Glyptodon fase 1 en 2; Alphyena, Bibuilder, Salticonda, Dustly, Hauntflare, Rufflet (reg.), Harpiary, Lotad (gaucho).
 - Kandidaat onder de 6: Cholucha, Purrpillar, Gengas (geen wijnrood), Bloedmaan (oog wordt roze), Swablu (reg.), Ludicolo (gaucho). Overgeslagen: Pupoodle, Tejuice, Dikdik, Hoatzin fase 1, Lombre (gaucho).
 - Lessen in `docs/lessen/ICOON_WERKWIJZE.md`.
+
+### [v0.0.946] - Iconen: route 2-batches afgekeurd, schaduwstap (28 nov)
+- Jordi over de route 2-batches: "het zijn allemaal teveel verkleiningen zonder rekening te houden met wat we allemaal geleerd hebben, dus het zijn allemaal lo fi sprites, zonder schaduw die niet lekker meescalen" · "alleen purrpillar en hummlet zijn prima, alleen missen ook schaduw". De overige route 2-iconen (batch A/B/C) gelden als afgekeurd; route 1 blijft goedgekeurd.
+- Nieuw: `icoon_proefrit/schaduw.py` (schaduw per deel: aandeel licht/midden/schaduw uit de front, licht linksboven; modus "verschuif" houdt patronen zoals ringen). Hummlet `kolibrie_pre/icoon/s1.png`, Purrpillar `poesrups/icoon/s2.png`; vergelijking `icoon_proefrit/schaduw_hummlet_purrpillar.png`.

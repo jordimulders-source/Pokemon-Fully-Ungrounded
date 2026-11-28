@@ -1,0 +1,30 @@
+{
+ "front": "docs/concept/sprites/glyptodon/fase2/af/glyptodon_fase2.png",
+ "uit": "docs/concept/sprites/glyptodon/fase2/icoon/r4",
+ "pal": 5,
+ "near": {
+  "1": 15,
+  "5": 15,
+  "6": 6,
+  "7": 6,
+  "8": 7,
+  "9": 7,
+  "2": 7,
+  "3": 7,
+  "4": 3,
+  "13": 1,
+  "12": 1,
+  "11": 14,
+  "10": 15,
+  "14": 10,
+  "15": 13
+ },
+ "ogen": [
+  [
+   41,
+   12,
+   2,
+   4
+  ]
+ ]
+}

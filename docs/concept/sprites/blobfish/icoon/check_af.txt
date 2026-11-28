@@ -1,0 +1,18 @@
+OK   formaat 32x64, modus P | (32, 64) P
+OK   palet = een icoonpalet (pal0-5) | pal[1]
+OK   hoogte past bij fronthoogte (±3) | 16 (doel ±16, front 29)
+OK   breedte 16-27 | 27
+OK   onderkant y 27-30 | 29
+OK   midden x 14.5-16.5 | 15.0
+NEE  kleuren 6-11 | 4
+OK   omlijning dicht (>=95% randpixels donker) | 0.98
+OK   omlijning boven donkerder dan onder | boven 65, onder 73
+NEE  binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.066
+NEE  niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.32
+NEE  rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 38.5
+NEE  kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 8
+OK   frame 2: voeten op dezelfde rij | 29 -> 29
+OK   frame 2: bovenkant hooguit 2 px verschoven | 1
+NEE  frame 2: 10-50% anders (kleine handeling) | 0.06
+OK   pose = front (silhouet-IoU >= 0.55) | 0.89
+11/17 automatisch; handmatig: zie EISEN_ICOON.md punt 2

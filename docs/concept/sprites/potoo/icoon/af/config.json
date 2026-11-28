@@ -1,0 +1,25 @@
+{
+ "front": "docs/concept/sprites/potoo/af/potoo.png",
+ "uit": "docs/concept/sprites/potoo/icoon/r4",
+ "pal": 3,
+ "near": {
+  "8": 3,
+  "7": 2,
+  "6": 2,
+  "5": 1,
+  "4": 1,
+  "3": 14,
+  "9": 15,
+  "10": 4,
+  "11": 4,
+  "12": 5
+ },
+ "fix": [
+  [
+   14,
+   10,
+   1,
+   "oog: glans van de front (lichte vlek linksboven in het zwarte oog) zichtbaar houden"
+  ]
+ ]
+}

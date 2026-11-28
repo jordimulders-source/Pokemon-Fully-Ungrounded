@@ -1,13 +1,41 @@
 {
  "front": "docs/concept/sprites/poedellarve/af/poedellarve.png",
  "uit": "docs/concept/sprites/poedellarve/icoon",
- "pal": null,
+ "pal": 2,
  "fase": [
   0.5,
   0.5
  ],
- "near": {},
- "ogen": [],
+ "near": {
+  "1": 15,
+  "2": 15,
+  "3": 14,
+  "4": 1,
+  "5": 2,
+  "6": 2,
+  "7": 2,
+  "8": 2,
+  "10": 3,
+  "13": 2
+ },
+ "ogen": [
+  [
+   45,
+   20,
+   3,
+   3
+  ],
+  [
+   45,
+   14,
+   1,
+   1
+  ]
+ ],
  "fix": [],
- "frame2": "omlaag"
+ "frame2": "omlaag",
+ "factor": 1.25,
+ "rij_wissel": {},
+ "twee_x": true,
+ "voorrang_2x": []
 }

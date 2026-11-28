@@ -38,5 +38,6 @@
  ],
  "fix": [],
  "frame2": "omlaag",
- "factor": 0.55
+ "factor": 1.1,
+ "twee_x": true
 }

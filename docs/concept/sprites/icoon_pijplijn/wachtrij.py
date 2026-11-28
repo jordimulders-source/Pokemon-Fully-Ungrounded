@@ -23,7 +23,7 @@ VOORWERP={49,58,59,60,68,84,102,103,125,126,127}      # mag recht blijven (ROUTE
 ROND={9,10}                                          # Cuyby-les: alleen het gezicht draait
 DRAAI={21,29,38,44,45,63,64,65,69,70,82,83,87,100,101,106,117,119,120,128}   # front kijkt recht: Gemini draait naar driekwart (ROUTES.md route 3)
 # alle overige: front staat al in driekwart/opzij -> houding 'zelfde'
-PROEF=[14,2,32]                                      # Zapacha (ijking tegen het goedgekeurde icoon), Cholucha, Hexpress (complex)
+PROEF=[]                                             # nieuw recept? eerst de ijking (ICOON_WERKWIJZE §3), los van de wachtrij
 def af(p):
     d=SP+'/'+(p.split('/af/')[0] if '/af/' in p else p.split('/')[0])+'/icoon/af'
     return os.path.isdir(d)
@@ -37,9 +37,9 @@ rows=[]
 for n,(p,nm,typ) in enumerate(IT):
     fh,d=maat(p)
     rows.append(dict(n=n,pad=p,naam=naam(nm),groep=groep.get(n,naam(nm)),fh=fh,doel=d,
-      route='1' if n in ROUTE1 else 'G',houding='voorwerp' if n in VOORWERP else 'rond' if n in ROND else 'draai' if n in DRAAI else 'zelfde',status='af' if af(p) else 'open'))
+      route='1' if n in ROUTE1 else '3' if (n in DRAAI or n in ROND) else '2',houding='voorwerp' if n in VOORWERP else 'rond' if n in ROND else 'draai' if n in DRAAI else 'zelfde',status='af' if af(p) else 'open'))
 # gesprekken: proef eerst; daarna hele lijnen in volgorde, max 6 open soorten per gesprek
-gespr=[[r for r in rows if r['n'] in PROEF]]; cur=[]
+gespr=[]; cur=[]
 for t in dict.fromkeys(r['groep'] for r in rows):
     open_=[r for r in rows if r['groep']==t and r['status']=='open' and r['n'] not in PROEF]
     if not open_: continue
@@ -50,7 +50,7 @@ for i,g in enumerate(gespr):
     for r in g: r['gesprek']=i+1
 L=['# Wachtrij iconen (gegenereerd door `wachtrij.py`; opnieuw draaien na elk afgerond gesprek)','',
  f"{len(rows)} soorten; af: {sum(r['status']=='af' for r in rows)}; open: {sum(r['status']=='open' for r in rows)} in {len(gespr)} gesprekken. "
- "Gesprek 1 = proef; gesprek 2 en verder pas na Jordi's akkoord op de proef. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.",'',
+ "Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.",'',
  '| Gesprek | Nr | Lijn | Soort | Front | Front h | Icoon h | Model h | Route | Houding | Status |','|---|---|---|---|---|---|---|---|---|---|---|']
 for r in sorted(rows,key=lambda r:(r.get('gesprek',0),r['n'])):
     L.append(f"| {r.get('gesprek','–')} | {r['n']} | {r['groep']} | {r['naam']} | `{r['pad']}` | {r['fh']} | {r['doel']} | {2*r['doel']} | {r['route']} | {r['houding']} | {r['status']} |")

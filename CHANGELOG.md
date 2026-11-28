@@ -3940,3 +3940,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.950] - Iconen: route G vervallen (28 nov)
 - Zapacha via route G naast het goedgekeurde icoon (`viscacha/icoon/g1/vergelijk_af_vs_g1.png`). Jordi: "compleet anders". Route G (Gemini tekent het icoon) vervalt; als nr. 15 in §0 van `ICOON_WERKWIJZE.md`. Gemini blijft alleen voor het draaien van een recht kijkende front op frontgrootte (Cuyby).
+
+### [v0.0.951] - Iconen: methodiek op bewezen recepten (28 nov)
+- Jordi: "de focus van dit gesprek is een methodiek maken, niet iconen helemaal perfect maken". `ICOON_WERKWIJZE.md` §2–7 herschreven: recepten alleen wat Jordi goedkeurde (route 1 omkleuren; route 2 per soort zoals Shuppetto/Pincurchin + `schaduw.py`; route 3 = Gemini-driekwart op frontgrootte + route 2, zoals Cuyby), §3 ijking voor elk nieuw recept (Zapacha naast het goedgekeurde icoon, dan één soort van het bedoelde type, dan Jordi), stappen per soort, rollen, grenzen per gesprek (max 6 soorten, max 5 rondes, methodiek- en uitvoergesprekken gescheiden).
+- `WACHTRIJ.md`: routes 1/2/3 (9/101/22), 119 open in 22 gesprekken; `SESSIE.md` bijgewerkt.

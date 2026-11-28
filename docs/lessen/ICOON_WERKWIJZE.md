@@ -7,7 +7,7 @@ Werkvoorraad: `docs/concept/sprites/icoon_pijplijn/WACHTRIJ.md`. Opdracht voor e
 | # | Fout | Jordi | Wat wél |
 |---|---|---|---|
 | 1 | Zelf tekenen: tekstrasters, vrij geplaatste pixels, nagetekende vormen of gezichten | "maar dat komt omdat je weer zelf aan het tekenen bent" · "dat moet echt verboden worden" · "tekenen is helemaal nieuw geometrische vormen maken, dan maak je ze veel te recht of te rond" | Elke pixel komt uit een reductie van een model of uit een bestaand icoon. Een paar gelogde pixelfixes mag: "er is een verschil tussen een paar pixels fixen en tekenen he"; een fix volgt de omtrek van het model |
-| 2 | Schrappen van de front (rijen/kolommen weg, één factor): lo-fi, rechte lijnen, geen schaduw | "het zijn allemaal teveel verkleiningen ... lo fi sprites, zonder schaduw die niet lekker meescalen" · "cholucha is een en al rechte lijnen" · "dat is bij geen enkele icoon zo" | Route G (Gemini-model in icoonverhoudingen + exacte 2×-reductie). Schrappen alleen nog bij route 1-reparaties |
+| 2 | Schrappen van de front (rijen/kolommen weg, één factor): lo-fi, rechte lijnen, geen schaduw | "het zijn allemaal teveel verkleiningen ... lo fi sprites, zonder schaduw die niet lekker meescalen" · "cholucha is een en al rechte lijnen" · "dat is bij geen enkele icoon zo" | Per soort (nooit in batch): kop/gezicht als eigen onderdeel met grotere factor, oog 1-op-1, schaduw per deel (`schaduw.py`), rechte stukken meten (`hoekig_meet.py`) |
 | 3 | Een precieze verkleining van een recht kijkende front | "want dat is een precieze verkleining en hij staat niet goed in driekwart" · Shuppetto: "niet driekwart" | Driekwart komt uit het model (houding "draai") |
 | 4 | Een ronde soort hoekig of uitgebold gemaakt | "jigglypuff en marill blijven namelijk netjes rond en cuyby is wat uitgebold" | Houding "rond": alleen het gezicht draait |
 | 5 | Ongelijke factoren horizontaal/verticaal | "de proporties kloppen niet meer" | Eén factor (exacte k×k) |
@@ -25,40 +25,48 @@ Werkvoorraad: `docs/concept/sprites/icoon_pijplijn/WACHTRIJ.md`. Opdracht voor e
 ## 1. Lat
 "Ze hoeven niet perfect te zijn, zolang ze maar niet negatief opvallen ... maar ze moeten wel gewoon kloppen." Eis 0: hij lijkt op de front ("dat is het belangrijkste van de hele eisenlijst"). Consistent tussen de echte iconen, geen kunststuk.
 
-## 2. Routes (per soort vastgelegd in WACHTRIJ.md)
-- **Route 1, bestaand icoon** (regional form met dezelfde vorm; Jordi bevestigt): het originele icoon omkleuren (`icoon_proefrit/route1.py`), kenmerken uit dat icoon, schaduw met `schaduw.py`. Bewezen: Oddish, Staryu, Starmie, Grimer, Muk, Abra, Mr. Mime, Silicobra, Poliwag.
-- **Route G, Gemini-icoonmodel: VERVALLEN (28 nov, §0 nr. 15; Zapacha "compleet anders").** Oude tekst ter naslag: Gemini tekent de soort in icoonverhoudingen op 2× de icoonmaat; het script verkleint exact 2× en doet de rest. Zelfde aanpak als de frontsprites ("model = overnemen", Krassault, Hanan Pacha: "top methode") en de overworld (Gemini won "no contest"). Verschil met de mislukte Gemini-pogingen van 18 nov: toen werd om een icoon van 32 px gevraagd (Gemini herontwierp); nu om een model op 2× met alleen de front als bijlage, zoals bij Cuyby (goedgekeurd: "hoger dan 6-7"). **Nog te bewijzen in gesprek 1.**
-- Houding in de prompt: `zelfde` (front staat al in driekwart: zelfde houding, chibi), `draai` (front kijkt recht), `rond` (alleen het gezicht draait), `voorwerp` (mag recht, zoals Baltoy/Claydol).
-
-## 3. Stappen route G
-| # | Stap | Wie | Hoe |
+## 2. Recepten (wat bewezen is; per soort vastgelegd in WACHTRIJ.md)
+Een recept is pas bruikbaar als Jordi het op een echte soort heeft goedgekeurd. Bewezen op 28 nov:
+| Route | Wanneer | Recept | Bewijs |
 |---|---|---|---|
-| 1 | Prompt | script | `python3 docs/concept/sprites/icoon_pijplijn/prompt.py <frontpad> <houding> "kenmerk; kenmerk"` → `<soort>/icoon/gemini/PROMPT.md` + `front_8x.png`. Kenmerken: 2–4 onmisbare (vorm + maat, Engels), uit de SPEC van de soort, niets erbij verzinnen |
-| 2 | Model | Jordi | Nieuw Gemini-gesprek per soort, alleen `front_8x.png`; opslaan als `gemini/r1.png`. Tip: alle prompts van een gesprek in één keer draaien |
-| 3 | Modelkeuze | Claude → Jordi | Claude kijkt eerst zelf: eis 0, houding, kenmerken, ogen. Fout → nieuwe poging (r2) met één benoemde wijziging in de prompt, niet repareren. Jordi beslist of het model goed genoeg is ("ietsje anders ... niet erg voor een icoon") |
-| 4 | Icoon | script | `config.json` in `<soort>/icoon/` (front, model, uit = `g1`, pal, near, ogen, buren), dan `python3 docs/concept/sprites/icoon_pijplijn/model_naar_icoon.py <config>` → icon.png (2 frames), icon_anim.gif, natief.png, rapport.txt (check + elke ingreep), vel.png |
-| 5 | Afstellen | Claude | Alleen config: palet, `near` (kleurtoon), oogvakken (in natief.png-coördinaten), `k` als de maat niet klopt. Nooit pixels tekenen. Klopt de maat niet: nieuw model met de juiste hoogte in de prompt |
-| 6 | Keuren | Claude, daarna verse keurder | Eerst rapport.txt (alle NEE met reden), dan één blik op vel.png: lijkt het op de front, valt het niet negatief op tussen de buren, pupil zichtbaar, schaduw, geen rechte stukken, geen losse pixels. Keurder krijgt §0 en vel.png, eis 0 eerst |
-| 7 | Jordi | Jordi | Eén vel per gesprek met alle af-kandidaten. Krabbel = pixel voor pixel uitvoeren, als gelogde pixelfix |
-| 8 | Af | Claude | `g<n>/` naar `<soort>/icoon/af/`, palet in NOTITIES.md, `wachtrij.py` opnieuw, changelog, nieuwe correcties in §0 |
+| 1 | Regional form met dezelfde vorm als het origineel (Jordi bevestigt) | Origineel icoon omkleuren (`icoon_proefrit/route1.py`), kenmerken uit dat icoon, schaduw met `schaduw.py` | Oddish, Staryu, Starmie, Grimer, Muk, Abra, Mr. Mime, Silicobra, Poliwag |
+| 2 | Front staat al in driekwart of opzij | `icoon_proefrit/route2.py`, per soort: oog 1-op-1, dunne diagonalen via exacte 2×, alleen gelogde pixelfixes; daarna `schaduw.py` | Shuppetto ("6 of 7"), Pincurchin. In batch afgekeurd (§0 nr. 2, 13) |
+| 3 | Front kijkt recht | Eerst Gemini-driekwartmodel op frontgrootte (prompt: `cuyby/icoon/r3/PROMPT_DRIEKWART.md`; rond: alleen het gezicht draait), dan route 2 op dat model | Cuyby ("hoger dan 6-7") |
+| — | Hand-poetsen per zone (onderdelen-methode, ±20 rondes) | Alleen als uitzondering; naslag `EISEN_ICOON.md` | viscacha |
+Vervallen: route G (§0 nr. 15), schrappen met één factor in batch (§0 nr. 2).
 
-Frame 2 maakt het script (bovenkant 1 px omlaag, voeten blijven; "alle sprites doen hetzelfde!"). Een klein gebaar (oor/pluim 1 px) alleen als het uit het model komt.
+## 3. Een nieuw recept invoeren (ijking)
+Een idee om het beter of sneller te doen wordt nooit meteen op de wachtrij gezet:
+1. Draai het op **Zapacha** en zet het naast het goedgekeurde `viscacha/icoon/af/icon.png` (8×, zelfde vel). Niet duidelijk minstens zo goed → afgewezen, met Jordi's woorden in §0.
+2. Goed → nog één soort van het type waarvoor het bedoeld is (complex: Hexpress; recht kijkend: Cholucha). Jordi keurt.
+3. Pas dan in §2 en in `wachtrij.py`.
 
-## 4. Rollen
-- **Claude** coördineert, schrijft kenmerken en config, draait scripts, keurt eerst zelf en houdt §0 bij. Tekent niets.
-- **Script** doet alles wat herhaalbaar is: prompt, reductie, palet, omlijning, oog, frame 2, check, vel.
-- **Gemini** levert het model; **Jordi** draait Gemini, kiest modellen en keurt af-versies.
-- **Verse keurder** (agent) alleen bij twijfel van Claude; geen makers meer (er valt niets te tekenen).
+## 4. Stappen per soort
+| # | Stap | Wie | Uitvoer |
+|---|---|---|---|
+| 1 | Route en 2–4 onmisbare kenmerken (vorm + maat, uit de SPEC; niets verzinnen); oogopbouw | Claude | `icoon/NOTITIES.md` |
+| 2 | Recept uit §2 uitvoeren | script (+ Gemini bij route 3, door Jordi) | `icoon/r<n>/` |
+| 3 | `icoon_check.py` + `hoekig_meet.py`; elk NEE met reden | script | rapport in NOTITIES |
+| 4 | Eén blik op 8× naast de front en 1× tussen echte iconen: eis 0, pupil, schaduw, geen rechte stukken, geen losse pixels | Claude | — |
+| 5 | Bij twijfel een verse keurder met §0 | agent | PASS of punten |
+| 6 | Jordi: één vel per gesprek, alleen af-kandidaten; krabbel = pixel voor pixel | Jordi | akkoord of punten |
+| 7 | `icoon/af/` (icon.png 32×64, 2 frames, modus P, index 0 transparant; `icon_anim.gif`), palet in NOTITIES, `wachtrij.py`, changelog, push | Claude | — |
+Frame 2: bovenkant 1 px omlaag, voeten blijven ("alle sprites doen hetzelfde!").
 
-## 5. Grenzen van één gesprek
-- **Max 6 soorten per gesprek, hele lijnen bij elkaar** (indeling staat in WACHTRIJ.md). Complex of gedoe: liever 3.
-- **Max 3 modelpogingen per soort.** Lukt het dan niet, dan noteren in WACHTRIJ (status `vastgelopen` + reden) en door; niet uitwijken naar tekenen of schrappen.
-- **Claude bekijkt per soort per ronde één beeld** (vel.png), en pas als rapport.txt gelezen is.
-- **Correctie van Jordi = eerst §0 bijwerken, dan pas repareren.** Geldt de correctie voor meer soorten, dan ook de prompt- of scriptregel aanpassen.
-- **Na elke soort die af is: commit en push** (changelog). Een gesprek dat vastloopt verliest zo niets.
-- Begin elk gesprek met `git fetch` + merge van `main` en de iconenbranch; nooit bouwen op een oude stand.
+## 5. Rollen
+- **Claude** coördineert: route, kenmerken, config, scripts draaien, zelf eerst keuren, §0 bijhouden. Tekent niets.
+- **Scripts** doen alles wat herhaalbaar is. **Gemini** alleen voor het draaien naar driekwart (route 3). **Jordi** keurt af-versies en nieuwe recepten.
+- **Agents** alleen als verse keurder of om een al bewezen recept voor meerdere soorten tegelijk te draaien (max 3, AGENTS.md); nooit om een recept te bedenken.
 
-## 6. Gereedschap
-- `icoon_pijplijn/prompt.py`, `model_naar_icoon.py`, `wachtrij.py` (dit gesprek, 28 nov; `model_naar_icoon.py` getest op Cuyby-model r1: werkt technisch, het echte bewijs volgt met icoonmodellen).
-- `rug_icoon_studie/icoon_check.py` (17 checks), `vorm_meet.py`, `hoekig_meet.py`.
-- Route 1: `icoon_proefrit/route1.py`, `schaduw.py`.
+## 6. Grenzen van één gesprek
+- **Max 6 soorten, hele lijnen bij elkaar** (WACHTRIJ.md). Een nieuw recept invoeren (§3) is een gesprek op zich.
+- **Max 5 rondes per soort.** Dan status `vastgelopen` + reden in WACHTRIJ en door; niet uitwijken naar tekenen.
+- **Claude bekijkt per soort per ronde één beeld**, na het tekstrapport.
+- **Correctie van Jordi: eerst §0, dan repareren.** Geldt ze voor meer soorten, dan ook het script of de prompt aanpassen.
+- **Push na elke soort die af is.** Begin met `git fetch` + merge van `main` en de nieuwste iconenbranch.
+- **Focus:** een gesprek dat een methodiek maakt, maakt geen iconen af, en andersom (Jordi: "de focus van dit gesprek is een methodiek maken, niet iconen helemaal perfect maken").
+
+## 7. Gereedschap
+- `icoon_pijplijn/wachtrij.py` → `WACHTRIJ.md`; `SESSIE.md` = opdracht voor een uitvoerend gesprek.
+- `icoon_proefrit/route1.py`, `route2.py`, `schaduw.py`; `rug_icoon_studie/icoon_check.py`, `vorm_meet.py`, `hoekig_meet.py`.
+- Naslag/vervallen: `icoon_pijplijn/prompt.py` en `model_naar_icoon.py` (route G; de natief-raster- en reductiestappen zijn herbruikbaar voor route 3).

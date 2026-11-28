@@ -67,3 +67,14 @@ Nieuw gevraagd: mate-kalebas ("eindigend op -mate"), tempel ("iets met huaca, sp
 | Kay Pacha (poema, Grass/Psychic) | Pumakay · Kaypuma · Pumaq |
 | Uku Pacha (slang, Water/Ghost) | Ukamaru (amaru = Inca-slang) · Amaruku · Amarukhu |
 | Pachamama (Ground/Fairy) | Mamallpa (allpa = aarde) · Allpamama · Pachaterra |
+
+## Oordeel Jordi ronde 2 (28 nov) en ronde 3
+Besloten: Sipmate (mate-kalebas), Sputnot (Spoetnik), Huacasa (tempel), Hornlet (dikdik), Kudoro (kudu), Malwyrm (glitch fase 3), Stinkling (hoatzin-kuiken), Mainglass (zand-djinn), Sunova (Sunflora-evo), Solclipse (Solrock-evo), Lunacrim (Lunatone-evo), Ledinaut (Ledian-evo), Pitaleap (pitahaya fase 2, was Tejuice), Kunturay (Hanan Pacha), Pumakay (Kay Pacha), Mamallpa (Pachamama).
+Nog open: glitch fase 2 ("meer suggesties ... zonder punt"), sneeuwmonster fase 2 en sauna-yeti ("nieuwe andere suggesties"), Uku Pacha ("ook iets dat op -ay eindigt").
+
+| Soort | Ronde 3 |
+|---|---|
+| Glitch fase 2 | Bugreport · Segfault · Stacktrace · Crashlog · Nullbug · Fatalbug · Errorlog |
+| Sneeuwmonster fase 2 | Kiuasnow (kiuas = saunakachel) · Embucket · Ladleti · Snowsizzle |
+| Sauna-yeti | Sweatsquatch · Saunabeast · Yetitowel · Hothulk |
+| Uku Pacha | Ukamaray · Amaray · Amaruay · Ukaruay |

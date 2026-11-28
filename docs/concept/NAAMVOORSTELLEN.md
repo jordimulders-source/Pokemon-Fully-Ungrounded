@@ -78,3 +78,11 @@ Nog open: glitch fase 2 ("meer suggesties ... zonder punt"), sneeuwmonster fase 
 | Sneeuwmonster fase 2 | Kiuasnow (kiuas = saunakachel) · Embucket · Ladleti · Snowsizzle |
 | Sauna-yeti | Sweatsquatch · Saunabeast · Yetitowel · Hothulk |
 | Uku Pacha | Ukamaray · Amaray · Amaruay · Ukaruay |
+
+## Oordeel Jordi ronde 3 (28 nov) en ronde 4
+Besloten: Errorlog (glitch fase 2), Yetitowel (sauna-yeti). Open: sneeuwmonster fase 2 ("woordgrappen beginnend met sauna"), Uku Pacha ("3 lettergrepen, eindigend op -ay en vertel de inspiratie achter de woorden").
+| Soort | Ronde 4 |
+|---|---|
+| Sneeuwmonster fase 2 | Saunowman (sauna + snowman) · Saunarctic (sauna + arctic) · Saunaslosh · Saunice |
+| Uku Pacha | Amachay (amaru + machay) · Yakuray (yaku + ray) · Ukuray (uku + ray) · Amaray (amaru + ray) |
+Inspiratie (Quechua): amaru = de mythische slang van de Inca's; machay = grot (ingang naar de onderwereld); yaku = water; uku = binnenkant/onderwereld (Uku Pacha).

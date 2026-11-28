@@ -142,6 +142,7 @@ SECTIES=[
 ("hanan_pacha/af/hanan_pacha.png","Hanan Pacha","fire/flying"),
 ("kay_pacha/af/kay_pacha.png","Kay Pacha","grass/psychic"),
 ("uku_pacha/af/uku_pacha.png","Uku Pacha","water/ghost"),
+("pachamama/af/pachamama.png","Pachamama","ground/fairy"),
 ]),
 ]
 F="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"; FR=F.replace("-Bold","")

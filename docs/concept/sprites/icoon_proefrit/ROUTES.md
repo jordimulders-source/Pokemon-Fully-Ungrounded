@@ -1,5 +1,7 @@
 # Iconen: route per soort (voorstel 28 nov, Jordi bevestigt)
 
+> Routes per soort staan nu in `docs/concept/sprites/icoon_pijplijn/WACHTRIJ.md` (route 2 bestaat niet meer: die soorten gaan via route G).
+
 Routes: zie `docs/lessen/ICOON_WERKWIJZE.md` → Stap 0. Nummers = volgorde op het overzichtsvel (`showcase/maak_vel.py`).
 Regel uit echte iconen (`graphics/pokemon/*/icon.png`): levende wezens staan in driekwart of opzij, ook ronde (Jigglypuff, Clefairy, Whismur, Swinub, Gulpin, Oddish, Voltorb); voorwerpen en symmetrische soorten mogen recht (Baltoy, Claydol, Solrock, Regice, Staryu, Starmie).
 

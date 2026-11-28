@@ -1,87 +1,63 @@
-# Werkwijze party-icoon (compact, verplicht)
+# Methodiek party-iconen (de enige bron; verplicht)
 
-Bewezen op de viscacha (19 nov, af: `docs/concept/sprites/viscacha/icoon/af/icon.png`). Volg dit stap voor stap; naslag en bewijs staan in `docs/concept/sprites/rug_icoon_studie/EISEN_ICOON.md`, `STUDIE.md` en `verhoudingen/STUDIE_VERHOUDINGEN.md`.
+Dit bestand is de enige werkwijze voor iconen. Andere bestanden zijn naslag: `rug_icoon_studie/EISEN_ICOON.md` (viscacha-studie, normen, citaten), `rug_icoon_studie/verhoudingen/STUDIE_VERHOUDINGEN.md` (meetstudie), `icoon_proefrit/` (proefrit 28 nov). Spreken die dit bestand tegen, dan geldt dit bestand.
+Werkvoorraad: `docs/concept/sprites/icoon_pijplijn/WACHTRIJ.md`. Opdracht voor een uitvoerend gesprek: `docs/concept/sprites/icoon_pijplijn/SESSIE.md`.
 
-## Kern (Jordi)
-- **ZELF TEKENEN IS VERBODEN (Jordi, 28 nov: "maar dat komt omdat je weer zelf aan het tekenen bent" · "dat moet echt verboden worden"; na het afgekeurde Shuppetto-icoon, "niet driekwart en lijkt op een soort verlepte versie van zichzelf").** Geen tekstrasters, geen vrij geplaatste pixels, geen nagetekende vormen of gezichten. Elke pixel komt uit een reductie van de front (onderdelen-methode, rijen/kolommen schrappen, per kleurlaag reduceren, onderdelen als geheel schalen/verschuiven) of, bij een regional form, uit het bestaande icoon. Daarna alleen: losse pixels weghalen, kleur naar de dichtstbijzijnde paletindex, omlijning sluiten waar de reductie een gat liet, delen weglaten. Elke handmatige pixelwijziging in de notities verantwoorden met één van die vier. Zet deze regel letterlijk in elke makeropdracht. **Maar (Jordi, 28 nov): "er is een verschil tussen een paar pixels fixen en tekenen he"**: een paar pixels repareren (een rand rond maken, een uitstulping 1 px terug, een inham dichten) mag; een vorm, kop of gezicht opnieuw opbouwen niet. Log elke pixelfix. Jordi: "tekenen is helemaal nieuw geometrische vormen maken, dan maak je ze veel te recht of te rond". Een randfix volgt dus de omtrek van het model (per vakje gemeten), nooit een eigen rechte of ronde lijn. Inhammen uit het model nooit dichtzetten: dat maakte Cuyby r9 een blok (rechte randstukken 0,43 → 0,69; Jordi: "ah ik zie het, je hebt gelijk"). En: "check ook voor schaduw" (licht/schaduw per deel tegen het model).
-- **Driekwart, ook als de front recht kijkt (Jordi, 28 nov, over Cuyby: "want dat is een precieze verkleining en hij staat niet goed in driekwart"; over Shuppetto: "niet driekwart").** Een precieze verkleining is dus niet genoeg. Draaien zonder te tekenen: de front opdelen in onderdelen, de verre kant smaller en de nabije kant breder schalen, gezichtsdelen als geheel naar de kijkrichting schuiven, het verre oor/deel half achter de kop. Elke pixel blijft uit de front komen. Kijkrichting en mate van draaien: zoals de iconen van vergelijkbare soorten.
-- **Het oog is altijd een uitzondering (Jordi, 28 nov: "het oog moet altijd een uitzondering zijn op je algemene regels, want een pupil blijft altijd zichtbaar, zelfs in het icoon").** Neem het oog als eigen onderdeel uit de front (de middelste rij(en) met pupil, 1-op-1), zet het op de berekende plek en houd zijn kleurtoon (geen "dichtstbijzijnde" die van geel roze maakt). Schrappen of opschonen mag nooit de pupil wegnemen.
-- **Dunne diagonale delen (kruizen, stokken):** schrappen op een recht raster breekt ze; gebruik voor zo'n onderdeel de exacte 2×-reductie met regels (omlijning wint bij ≥ 2 van 4, anders meerderheid).
-- **Lat (Jordi, 28 nov):** "Ze hoeven niet perfect te zijn, zolang ze maar niet negatief opvallen ... maar ze moeten wel gewoon kloppen". Paletregel blijft streng ("Wailmer en Wailord worden ook roze").
-- **Eis 0: hij lijkt op de front.** "dat is het belangrijkste van de hele eisenlijst, hij moet lijken op de echte pokemon". Het icoon is onze front in het klein: kopvorm, gezicht, oren, kenmerken en kleurverdeling overnemen, niets verzinnen.
-- **Rekenen, niet schatten.** "de wiskunde is ontzettend belangrijk voor het icoon". Elke maat en plek volgt uit de front × de regels uit de meetstudie, binnen de marge p25–p75.
-- **Niet koppig zijn en niet opnieuw tekenen.** Wat goed is blijft pixel voor pixel staan; repareer alleen de benoemde punten.
-- **Jordi ziet alleen een af-versie:** geen losse pixels en geen blur, even goed als de iconen die al in de game zitten. Alleen echte keuzes (A/B) leg je eerder voor.
-- **Paletten niet aanpassen** ("ik wil niet met de paletten gaan klooien"). Kies één van de 6 gedeelde paletten (`graphics/pokemon/icon_palettes/pal0–5`). Een kleur die er niet in staat wordt de dichtstbijzijnde; zo doen Wailord en Sinistcha het ook.
-- **Wat niet werkt** (bewezen):
-  - Gemini, ook met voorbeeld, chibi-model of bewerk-prompt: hij herontwerpt en glijdt naar Raichu of Dedenne.
-  - De hele front in één keer verkleinen: dat geeft blur.
-  - Een maker die de kop "vrij" tekent: dat geeft een verzonnen kop (v5).
-  - Krabbels letterlijk rasteren.
+## 0. Nooit meer (Jordi heeft dit al gecorrigeerd; elke nieuwe correctie komt hier, in dezelfde beurt)
+| # | Fout | Jordi | Wat wél |
+|---|---|---|---|
+| 1 | Zelf tekenen: tekstrasters, vrij geplaatste pixels, nagetekende vormen of gezichten | "maar dat komt omdat je weer zelf aan het tekenen bent" · "dat moet echt verboden worden" · "tekenen is helemaal nieuw geometrische vormen maken, dan maak je ze veel te recht of te rond" | Elke pixel komt uit een reductie van een model of uit een bestaand icoon. Een paar gelogde pixelfixes mag: "er is een verschil tussen een paar pixels fixen en tekenen he"; een fix volgt de omtrek van het model |
+| 2 | Schrappen van de front (rijen/kolommen weg, één factor): lo-fi, rechte lijnen, geen schaduw | "het zijn allemaal teveel verkleiningen ... lo fi sprites, zonder schaduw die niet lekker meescalen" · "cholucha is een en al rechte lijnen" · "dat is bij geen enkele icoon zo" | Route G (Gemini-model in icoonverhoudingen + exacte 2×-reductie). Schrappen alleen nog bij route 1-reparaties |
+| 3 | Een precieze verkleining van een recht kijkende front | "want dat is een precieze verkleining en hij staat niet goed in driekwart" · Shuppetto: "niet driekwart" | Driekwart komt uit het model (houding "draai") |
+| 4 | Een ronde soort hoekig of uitgebold gemaakt | "jigglypuff en marill blijven namelijk netjes rond en cuyby is wat uitgebold" | Houding "rond": alleen het gezicht draait |
+| 5 | Ongelijke factoren horizontaal/verticaal | "de proporties kloppen niet meer" | Eén factor (exacte k×k) |
+| 6 | Pupil of oogkleur verloren | "het oog moet altijd een uitzondering zijn op je algemene regels, want een pupil blijft altijd zichtbaar, zelfs in het icoon" | Oogvak in de config: pupil wint bij ≥ 1, glans blijft; oogkleur via `near` op kleurtoon |
+| 7 | Plat, zonder schaduw | "Verder allemaal prima, alleen ze missen schaduw" · "check ook voor schaduw" | Model met schaduw (licht linksboven); bij route 1 `schaduw.py` |
+| 8 | Inhammen uit het model dichtgezet | "ah ik zie het, je hebt gelijk" (Cuyby r9 werd een blok) | Omtrek van het model blijft |
+| 9 | Paletten aangepast of omzeild | "ik wil niet met de paletten gaan klooien" · "Wailmer en Wailord worden ook roze" | Alleen `icon_palettes/pal0–5`; kleurtoon kiezen met `near` (crème → lichtgeel/kaki zoals Sandygast) |
+| 10 | Kop/gezicht vrij bedacht, niet herkenbaar | "de rest van het hoofd is volledig verknald" · "je herkent de viscacha niet goed meer terug" | Eis 0: lijkt op de front. Model afkeuren en opnieuw vragen, niet repareren |
+| 11 | Werk dat niet af is aan Jordi laten zien | "ik wil pas een versie zien als die echt af is" | Alleen af-versies; alleen echte keuzes (A/B) eerder |
+| 12 | Iets "rustiger/egaler" maken | "als je iets 'rustig' vindt is dat een ander woord voor ... verknald" | Nooit gladstrijken |
+| 13 | Batches bouwen voordat het recept bewezen is | (41 route 2-iconen afgekeurd, 28 nov) | Eerst de proef (gesprek 1) en Jordi's akkoord |
+| 14 | Een werkwijze schrijven op een verouderde stand | (28 nov: twee tegenstrijdige methodieken) | Eerst `git fetch` en recente `claude/*`-branches nalopen (AGENTS.md) |
 
-## Stap 0: waar komt de driekwartpose vandaan? (Jordi, 28 nov: "ipv allerlei dingen te gaan proberen, eerst methodiek" · "hoe ging het goed bij zapacha" · "wat ging daar fout" · "trek daar lering uit"; route-indeling goedgekeurd: "ja laten we dat proberen")
-Les uit de viscacha en de proefrit: de viscacha lukte omdat zijn front al in driekwart stond; de pose kwam mee met de onderdelen-reductie. Uit een recht kijkende front komt nooit een driekwart-icoon (Cuyby r1), en tekenen is verboden (Shuppetto r1). Bepaal dus vóór de eerste pixel de route:
-1. **Bestaand icoon met dezelfde vorm** (regional form die qua vorm gelijk blijft, zoals Poliwag; niet Poliwhirl/Poliwrath): dat icoon overnemen en omkleuren; ook elk kenmerk (spiraal) komt uit dat icoon.
-2. **Front staat al in driekwart:** de stappen hieronder (onderdelen-reductie met kop-factor > lijf-factor, oog uit de front, alleen benoemde reparaties, frame 2 door schuiven).
-3. **Front kijkt recht:** eerst een driekwart-model op frontgrootte via Gemini (zoals de rugsprite: een pose op volle grootte, geen icoon vragen), Jordi kiest, dan route 2 op dat model.
-- Route 3 bij een **ronde soort** (Jordi over Cuyby: "jigglypuff en marill blijven namelijk netjes rond en cuyby is wat uitgebold"): alleen het gezicht draait, het silhouet blijft rond en even groot; dat expliciet in de prompt.
-- **Schrappen: dezelfde factor horizontaal en verticaal** (Jordi: "de proporties kloppen niet meer"); bij details alleen kiezen wélke rij/kolom blijft, nooit extra rijen/kolommen bewaren.
-Indeling per soort: `docs/concept/sprites/icoon_proefrit/ROUTES.md`. Route 2 in batches: `icoon_proefrit/route2.py` + `MAKER_ROUTE2.md`.
-- Lessen batches (28 nov): fase-sweep (0,1/0,5/0,9) houdt dunne kenmerken (oren, kuifpieken) zonder pixelfixes; bruine soorten: ladder 7/6/14 handmatig (automatisch wordt donkerbruin grijs/zwart); een dunne diagonaal van 1 px (snavel Hummlet) 1-op-1 uit de front zetten via de `ogen`-lijst (na het opschonen); twee door elkaar staande tinten die op twee paletkleuren vallen geven vlekken: liever één tint + 14 als schaduw; `icoon_check.py` vanuit de repo-root draaien; `sluit()` sluit alleen lichte randen. Open: frame 2 is nu alleen schuiven (check wil 10–50% anders, werkwijze noemt één klein gebaar).
-- Te klein/te fijn voor schrappen (kop of gezicht als eigen onderdeel met grotere factor, of route 3): Lombre, Tejuice, Dikdik, Hoatzin fase 1, Pupoodle, Cholucha, Purrpillar.
+## 1. Lat
+"Ze hoeven niet perfect te zijn, zolang ze maar niet negatief opvallen ... maar ze moeten wel gewoon kloppen." Eis 0: hij lijkt op de front ("dat is het belangrijkste van de hele eisenlijst"). Consistent tussen de echte iconen, geen kunststuk.
 
-## Stappen
-1. **Onmisbare kenmerken opschrijven.** Noteer 2–4 per soort, met vorm én maat, bijvoorbeeld "lange rechtopstaande oren dicht bij elkaar". Ter vergelijking: Kadabra zonder lepel is geen Kadabra, Poliwag zonder roze neus is geen Poliwag. Leg ook de opbouw van het oog vast: wit met pupil, of donker met een glanspixel, plus ooglid en kleur.
-2. **Onderlaag met de onderdelen-methode.**
-   - Deel de front op in onderdelen (polygonen, zoals in `viscacha/icoon/onderdelen/delen.py`). De kopgroep is kop, oren en wangmotief.
-   - Schaal per groep met een vaste factor rond het halsgewricht (`bouw.py naam s_lijf s_kop s_oren`). Bij de viscacha werkte a2: lijf 0,38, kop 0,50, oren 0,56.
-   - Doelhoogte volgens de fronthoogte: 25→15, 35→18, 45→21, 54→22, 61→24 (±3). De onderkant ligt op y 27–30 en het midden op x 15.
-3. **Meetstudie-regels toepassen.**
-   - Verhoudingen ten opzichte van gewoon verkleinen: kop ×1,25, lijf ×0,95, snuit ×1,27.
-   - Het oog verschuift niet binnen de kop.
-   - Minimummaten in px (f = de maat in de front):
+## 2. Routes (per soort vastgelegd in WACHTRIJ.md)
+- **Route 1, bestaand icoon** (regional form met dezelfde vorm; Jordi bevestigt): het originele icoon omkleuren (`icoon_proefrit/route1.py`), kenmerken uit dat icoon, schaduw met `schaduw.py`. Bewezen: Oddish, Staryu, Starmie, Grimer, Muk, Abra, Mr. Mime, Silicobra, Poliwag.
+- **Route G, Gemini-icoonmodel** (alle andere soorten): Gemini tekent de soort in icoonverhoudingen op 2× de icoonmaat; het script verkleint exact 2× en doet de rest. Zelfde aanpak als de frontsprites ("model = overnemen", Krassault, Hanan Pacha: "top methode") en de overworld (Gemini won "no contest"). Verschil met de mislukte Gemini-pogingen van 18 nov: toen werd om een icoon van 32 px gevraagd (Gemini herontwierp); nu om een model op 2× met alleen de front als bijlage, zoals bij Cuyby (goedgekeurd: "hoger dan 6-7"). **Nog te bewijzen in gesprek 1.**
+- Houding in de prompt: `zelfde` (front staat al in driekwart: zelfde houding, chibi), `draai` (front kijkt recht), `rond` (alleen het gezicht draait), `voorwerp` (mag recht, zoals Baltoy/Claydol).
 
-     | Onderdeel | Minimum |
-     |---|---|
-     | oog | 1,0 + 0,26 × f |
-     | oor | 2,0 + 0,29 × f |
-     | voorpoot | 1,2 + 0,28 × f, minstens 2 |
-     | staart | 3,0 + 0,32 × f |
+## 3. Stappen route G
+| # | Stap | Wie | Hoe |
+|---|---|---|---|
+| 1 | Prompt | script | `python3 docs/concept/sprites/icoon_pijplijn/prompt.py <frontpad> <houding> "kenmerk; kenmerk"` → `<soort>/icoon/gemini/PROMPT.md` + `front_8x.png`. Kenmerken: 2–4 onmisbare (vorm + maat, Engels), uit de SPEC van de soort, niets erbij verzinnen |
+| 2 | Model | Jordi | Nieuw Gemini-gesprek per soort, alleen `front_8x.png`; opslaan als `gemini/r1.png`. Tip: alle prompts van een gesprek in één keer draaien |
+| 3 | Modelkeuze | Claude → Jordi | Claude kijkt eerst zelf: eis 0, houding, kenmerken, ogen. Fout → nieuwe poging (r2) met één benoemde wijziging in de prompt, niet repareren. Jordi beslist of het model goed genoeg is ("ietsje anders ... niet erg voor een icoon") |
+| 4 | Icoon | script | `config.json` in `<soort>/icoon/` (front, model, uit = `g1`, pal, near, ogen, buren), dan `python3 docs/concept/sprites/icoon_pijplijn/model_naar_icoon.py <config>` → icon.png (2 frames), icon_anim.gif, natief.png, rapport.txt (check + elke ingreep), vel.png |
+| 5 | Afstellen | Claude | Alleen config: palet, `near` (kleurtoon), oogvakken (in natief.png-coördinaten), `k` als de maat niet klopt. Nooit pixels tekenen. Klopt de maat niet: nieuw model met de juiste hoogte in de prompt |
+| 6 | Keuren | Claude, daarna verse keurder | Eerst rapport.txt (alle NEE met reden), dan één blik op vel.png: lijkt het op de front, valt het niet negatief op tussen de buren, pupil zichtbaar, schaduw, geen rechte stukken, geen losse pixels. Keurder krijgt §0 en vel.png, eis 0 eerst |
+| 7 | Jordi | Jordi | Eén vel per gesprek met alle af-kandidaten. Krabbel = pixel voor pixel uitvoeren, als gelogde pixelfix |
+| 8 | Af | Claude | `g<n>/` naar `<soort>/icoon/af/`, palet in NOTITIES.md, `wachtrij.py` opnieuw, changelog, nieuwe correcties in §0 |
 
-   - Bereken het aandeel van kleine kenmerken in de kop, bijvoorbeeld de wangpluk = 3,8% van de kop.
-4. **Poetsen per zone (één maker-agent).** Geef de maker dit bestand, het EISEN_ICOON-lijstje "Lessen viscacha" en de doelgetallen mee.
-   - **Oog:** dezelfde opbouw als in de front, alleen kleiner (4–5 px is genoeg, zoals bij Eevee). Op de plek uit de front, nooit het oog van een andere soort.
-   - **Gepaarde kenmerken:** wat aan de verre kant achter de kop valt verdwijnt. In het icoon zie je bijvoorbeeld maar één wang.
-   - **Dunne details (1 px in de front):** maak er korte stompjes van 1–3 px van, in de lijnkleur en alleen buiten het silhouet. Over het lijf vallen ze weg; Dragapult laat zijn Dreepy's ook weg. Alleen een onmisbaar kenmerk mag je dikker maken.
-   - **Gekleurde vlekken binnen het silhouet:** geen donkere binnenlijn, 2–6 px groot.
-   - **Binnenlijnen:**
-     - Een bruine plooi in de front wordt de schaduwtint, geen omlijning.
-     - Donkere binnenlijnen komen alleen waar in de front een deel over een ander deel ligt.
-     - "Witter" betekent de lichte tint, niet puur wit.
-   - **Schaduw en kleur:** niet plat. Licht valt linksboven, schaduw rechtsonder per deel. Verre delen zijn donkerder. De omlijning is boven index 15 en onder index 14.
-   - **Vorm:**
-     - Rond waar het dier rond is; punten blijven punten (45°-trapjes).
-     - Geen losse pixels en geen blur.
-     - Poten als stompjes van 2–3 px; de buik is naar verhouding kleiner.
-     - Echt diagonaal, zoals Rattata en Dedenne.
-   - **Gebaren boven verhoudingen:** neem over hoe iets krult, buigt en staat; de maat mag chibi worden.
-5. **Controleren.**
-   - Draai het script: `python3 docs/concept/sprites/rug_icoon_studie/icoon_check.py icon.png front.png`. Alle 17 checks moeten OK zijn; daarnaast `vorm_meet.py`.
-   - Kijk zelf op 8× naast echte iconen (`front_icoon_8x.py`) en naast de front.
-   - Toets eerst eis 0: zou je de soort op 1× tussen de buren aanwijzen?
-   - Daarna een verse, strenge keurder, en pas dan Jordi.
-6. **Feedback van Jordi.** Een krabbel voer je **pixel voor pixel** uit, en alleen wat hij aanwijst.
-   - Registreer de krabbel op het icoon met template matching; kalibreer schaal en offset en gok niet.
-   - Verander niets anders. Kleurwoorden letterlijk nemen: "de kleur van de buik" = de buiktint uit de front.
-7. **Frame 2 ("een peulenschil zodra frame 1 staat").** Bouw frame 2 uit frame 1 door alleen te schuiven:
-   - alles boven de poten 1 px omlaag;
-   - één pootrij vervalt, de voeten blijven op dezelfde rij;
-   - één klein gebaar, zoals een pluim of oor 1 px.
-   - Er mag geen pixel verdwijnen en er mag geen rand openvallen. Vergelijk op 8× met in-game buren (`rug_icoon_studie/26_frame2_8x.gif`).
-8. **Afronden.**
-   - Lever `icon.png` (32×64, 2 frames, modus P, index 0 transparant) en `icon_anim.gif` in `<soort>/icoon/af/`.
-   - Noteer het paletnummer (`.iconPalIndex`).
-   - Maak een changelogsectie en voeg nieuwe lessen toe aan EISEN_ICOON.md.
+Frame 2 maakt het script (bovenkant 1 px omlaag, voeten blijven; "alle sprites doen hetzelfde!"). Een klein gebaar (oor/pluim 1 px) alleen als het uit het model komt.
 
-## Les 28 nov (avond): schrappen geeft rechte lijnen
-Jordi over route 2-batches en Cholucha: "het zijn allemaal teveel verkleiningen ... lo fi sprites, zonder schaduw die niet lekker meescalen" · "cholucha is een en al rechte lijnen" · "dat is bij geen enkele icoon zo" · "purrpillar lijkt bijna zwart/wit" (vergelijk witte soorten: Wooloo/Silcoon/Cottonee = wit + lichtgrijs, donkergrijs alleen aan de rand). Schrappen met factor < ±0,6 maakt van rondingen trappen met rechte stukken; schaduw achteraf over een patroon heen maakt het patroon kapot. In proef: Gemini-icoonmodel (±44 px, icoonverhoudingen) + exacte 2×-halvering (`lama/fase3/icoon/gemini/PROMPT.md`).
+## 4. Rollen
+- **Claude** coördineert, schrijft kenmerken en config, draait scripts, keurt eerst zelf en houdt §0 bij. Tekent niets.
+- **Script** doet alles wat herhaalbaar is: prompt, reductie, palet, omlijning, oog, frame 2, check, vel.
+- **Gemini** levert het model; **Jordi** draait Gemini, kiest modellen en keurt af-versies.
+- **Verse keurder** (agent) alleen bij twijfel van Claude; geen makers meer (er valt niets te tekenen).
+
+## 5. Grenzen van één gesprek
+- **Max 6 soorten per gesprek, hele lijnen bij elkaar** (indeling staat in WACHTRIJ.md). Complex of gedoe: liever 3.
+- **Max 3 modelpogingen per soort.** Lukt het dan niet, dan noteren in WACHTRIJ (status `vastgelopen` + reden) en door; niet uitwijken naar tekenen of schrappen.
+- **Claude bekijkt per soort per ronde één beeld** (vel.png), en pas als rapport.txt gelezen is.
+- **Correctie van Jordi = eerst §0 bijwerken, dan pas repareren.** Geldt de correctie voor meer soorten, dan ook de prompt- of scriptregel aanpassen.
+- **Na elke soort die af is: commit en push** (changelog). Een gesprek dat vastloopt verliest zo niets.
+- Begin elk gesprek met `git fetch` + merge van `main` en de iconenbranch; nooit bouwen op een oude stand.
+
+## 6. Gereedschap
+- `icoon_pijplijn/prompt.py`, `model_naar_icoon.py`, `wachtrij.py` (dit gesprek, 28 nov; `model_naar_icoon.py` getest op Cuyby-model r1: werkt technisch, het echte bewijs volgt met icoonmodellen).
+- `rug_icoon_studie/icoon_check.py` (17 checks), `vorm_meet.py`, `hoekig_meet.py`.
+- Route 1: `icoon_proefrit/route1.py`, `schaduw.py`.

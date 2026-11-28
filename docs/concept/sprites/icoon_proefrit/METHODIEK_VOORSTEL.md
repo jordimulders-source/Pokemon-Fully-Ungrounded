@@ -1,4 +1,6 @@
 # Methodiek party-iconen (voorstel 28 nov, gebouwd op de Zapacha-studie)
+
+> **Vervallen (28 nov):** vervangen door `docs/lessen/ICOON_WERKWIJZE.md` (route G). Alleen naslag; niet uitvoeren.
 Jordi: "ik wil een werkende METHODIEK" · "zodat er daarna zoveel mogelijk automatisch kan gaan" · "en daarom hebben we de hele zapacha studie gedaan" · "die moet niet genegeerd worden".
 
 Bronnen (niet opnieuw uitvinden): `rug_icoon_studie/verhoudingen/STUDIE_VERHOUDINGEN.md` (meetregels uit 31 soorten), `rug_icoon_studie/EISEN_ICOON.md` (lessen viscacha, §1b/1d/1e), `viscacha/icoon/onderdelen/` (onderdelen-methode), `docs/lessen/ICOON_WERKWIJZE.md` (regels van 28 nov).

@@ -1,5 +1,7 @@
 # Proefrit party-iconen (28 nov)
 
+> **Vervallen (28 nov):** vervangen door `docs/lessen/ICOON_WERKWIJZE.md` (route G). Alleen naslag; niet uitvoeren.
+
 Doel: per moeilijkheidsbak één icoon maken en meten hoeveel werk het kost, vóór de massaproductie (±120 soorten).
 
 ## Jordi (28 nov), letterlijk

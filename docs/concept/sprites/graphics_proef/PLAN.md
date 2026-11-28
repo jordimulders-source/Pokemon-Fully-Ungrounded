@@ -23,3 +23,8 @@ Overworld: pas na rug (prompt heeft front + rug nodig); voor welke soorten is no
 
 ## Iconen (27 nov)
 - Jordi: "ik heb ondertussen een ander gesprek gestart voor de iconen, dit is het punt waar ik me het meest zorgen om maak". Iconen lopen in die sessie; deze sessie maakt geen iconen meer. Stand bij overdracht: Gumfish af (`icoon_af/`), Sunperor geparkeerd (r3/r4 en Gemini-pogingen mislukt), recept per bouw in `rug_icoon_studie/per_bouw/`.
+
+## Werkwijze ruggen per batch (28 nov, na batch 01)
+- Jordi: "ik heb nu al voldoende geprobeerd om te weten dat het elke keer hit or miss gaat zijn". Batch 01: 5/8 in één keer, 1 bij de tweede, 2 na 3–5 pogingen nog niet.
+- Per batch: elke prompt 2× draaien, alles in één keer sturen; Claude kiest de beste per soort en controleert per onderdeel (kop, gezicht/mond/neus, staart, attributen) tegen de front; Jordi ziet één vel. Twee keer mis → lijst "lastig", aan het eind samen beslissen.
+- Lijst lastig: Cholucha (gezicht/vlechten), Nocticue (v5 ook mis: gezicht weg, kopvorm).

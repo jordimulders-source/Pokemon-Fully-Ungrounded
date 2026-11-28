@@ -3983,3 +3983,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.982] - Body plans batch 02–16 nagelopen (28 nov)
 - Jordi akkoord met het nalopen van de body plans. 117 rugprompts aangepast (alleen Body plan + AVOID), getoetst aan de fronts en SPEC-greps; overzicht `graphics_proef/pakketten/BODYPLAN_CHECK.md`. Fouten hersteld o.a. bij Bootoo (witte kop), Alakazam (geen staart), satelliet fase 1/2 (aantal staven/panelen), Rufflet, Gnomad, Pitaling, Regiaqua, glyptodon fase 1; misleidende woorden weg (Scrapstack, Wagogogon, Gnometrotters).
+
+### [v0.0.983] - Namen ronde 1 (28 nov)
+- 18 namen besloten door Jordi (zie `docs/concept/NAAMVOORSTELLEN.md`), ronde 2 met nieuwe voorstellen voor de rest, Tejuice (start met Pita) en het Pacha-kwartet.

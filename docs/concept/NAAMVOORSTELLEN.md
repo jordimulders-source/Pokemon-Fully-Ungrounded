@@ -39,3 +39,31 @@ Jordi: "laatste nog, laten we de namen van de pokemon vast leggen die er nog gee
 | Ledian-evolutie | Ledianaut · Cosmoleda · Ladyastro |
 
 Nog open, niet in deze lijst: Hanan Pacha (legendary-naam), poesrups heeft al Purrpillar.
+
+## Oordeel Jordi (28 nov) en ronde 2
+Besloten: Chiselcub (steenjaguar-welp), Blobble (blobfish fase 2), Pitarex (pitahaya-draak fase 3; "fase 2 gaan we ook een nieuwe naam geven, startend met Pita"), Blasphlamous (vuurduivel fase 2; 12 tekens, past), Orbiwatch (satelliet fase 2), Cosmodome (ruimtestation), Guaraneye, Guarangle, Sloshie (sneeuwmonster fase 1), Hoatoxin (hoatzin fase 2), Grainglass, Brainglass, Pecklith, Terroraxe, Glyptot, Glyptitan, Volugo (wingsuit-colugo), Batango (fruitvampier).
+Voorlopig beste, meer gevraagd: Sputnot ("meer suggesties met Sputnik grappen"), Malwyrm, Djinnglass ("misschien nog een woordspeling zoals grain en brain?"), Sunova (starten met Sun), Solipse (Sol), Lunacrim (Luna).
+Nieuw gevraagd: mate-kalebas ("eindigend op -mate"), tempel ("iets met huaca, spaans en engels"), dikdik ("zonder dik"; Bronzelope cool maar dan moet de impala iets met silver), kudu, glitch fase 2 ("meer richting de foutmelding"), sneeuwmonster fase 2, sauna-yeti, hoatzin kuiken, Ledian-evolutie ("startend met Ledi of Ledy"), pitahaya fase 2 (start met Pita), Pacha-kwartet ("moet ook nieuwe namen krijgen").
+
+| Soort | Ronde 2 |
+|---|---|
+| Mate-kalebas | Sipmate · Bombimate (bombilla) · Kalimate |
+| Spoetnik | Spudnik (spud = aardappel) · Sputnick · Beepnik · Sputnook |
+| Levende tempel | Huacazar (alcázar) · Huacrypt · Huacasa · Huacanto (encanto) |
+| Dikdik | Hornlet · Skiplope · Antleap · Fawnspike |
+| Kudu | Kudoro (oro) · Spiralope · Kudlord |
+| Glitch fase 2 | Bugreport. · Segfault. · Exceptbug. · Err0rbug. |
+| Glitch fase 3 | Malwyrm · Wormware · Crashwyrm · Malwarm |
+| Sneeuwmonster fase 2 | Steamslosh · Pailyeti · Saunug |
+| Sauna-yeti | Steamquatch · Vihtayeti (vihta = saunaborstel) · Saunaboss |
+| Hoatzin kuiken | Hoatzling · Stinkling · Clawchick |
+| Zand-djinn | Reignglass (reign: heerser, rijmt op grain/brain) · Djinnglass · Mainglass |
+| Sunflora-evolutie | Sunova · Sunebula · Sunstella · Suncosmos |
+| Solrock-evolutie | Solipse · Solumbra · Solclipse · Solcrown |
+| Lunatone-evolutie | Lunacrim · Lunacrimson · Lunablood · Lunascarlet |
+| Ledian-evolutie | Ledynamo · Ledyastro · Ledinaut · Ledystar |
+| Pitahaya fase 2 (nu Tejuice) | Pitagu (tegu) · Pitajuice · Pitaleap |
+| Hanan Pacha (condor, Fire/Flying) | Kunturay (kuntur = condor, Quechua) · Hanantur · Solkuntur |
+| Kay Pacha (poema, Grass/Psychic) | Pumakay · Kaypuma · Pumaq |
+| Uku Pacha (slang, Water/Ghost) | Ukamaru (amaru = Inca-slang) · Amaruku · Amarukhu |
+| Pachamama (Ground/Fairy) | Mamallpa (allpa = aarde) · Allpamama · Pachaterra |

@@ -61,7 +61,7 @@ Algemene lessen staan hieronder; de rest is per onderwerp opgesplitst. **Lees he
 | Sprites, trainerfoto's, vormen, kleurvarianten | `docs/lessen/GRAPHICS.md` |
 | Stappen + commando's / naslag sprites | `SPRITE_WERKWIJZE.md` (compact: Checklist, stappentabel en commando's); naslag alleen bij twijfel: `SPRITE_NORM.md`, `SPRITE_OPDRACHT.md`, `SPRITING.md`, `FAKEMON_DESIGN.md`, `FAKEMON_CHECKLIST.md`, `RETRO_*.md`, `SPRITE_REVIEW.md`, `naslag/SPRITE_WERKWIJZE_oud.md` |
 | **Pokémon-sprites en -ontwerp (ALTIJD EERST)** | **`docs/lessen/SPRITE_KERN.md`** (één pagina; meegeven aan elke sprite-agent); ontwerp uit Gemini: ook `GEMINI.md` |
-| **Party-iconen bouwen (verplicht volgen)** | **`docs/lessen/ICOON_WERKWIJZE.md`** (methodiek: rollen, grenzen per gesprek, lessenlijst, pijplijn; naslag `rug_icoon_studie/EISEN_ICOON.md`) |
+| **Party-iconen bouwen (verplicht volgen)** | **`docs/lessen/ICOON_WERKWIJZE.md`** (compacte stappen; naslag `rug_icoon_studie/EISEN_ICOON.md`) |
 | **Overworldsprites bouwen (verplicht volgen)** | **`docs/lessen/OVERWORLD_WERKWIJZE.md`** (Gemini-route) |
 | C-code: gevechten, UI, eigen schermen, scripts | `docs/lessen/CODE.md` |
 | Transities, klasse-intro's, films | `docs/lessen/INTROS.md` |

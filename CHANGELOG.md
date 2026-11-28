@@ -3989,3 +3989,4 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.984] - Alle soorten benoemd (28 nov)
 - Laatste ronde: Saunowman (sneeuwmonster fase 2), Yakuray (Uku Pacha). Alle 33 naamloze soorten + Pitaleap (was Tejuice) + Pacha-kwartet (Kunturay, Pumakay, Yakuray, Mamallpa) hebben een naam; in `POKEMON.md`, `NAAMVOORSTELLEN.md` en op het overzichtsvel (`maak_vel.py`).
+- Overzichtsvel: Pumakay (`kay_pacha/af/`, uit main), Yakuray (`uku_pacha/af/`, uit branch upbeat-clarke) en Mamallpa (`pachamama/af/`, uit main) erbij in Legendaries (Jordi: "die sprites zijn af").

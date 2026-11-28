@@ -140,6 +140,9 @@ SECTIES=[
 ("regiaqua/af/regiaqua.png",'"Regiaqua"',"water"),
 ("regicosmo/af/regicosmo.png",'"Regicosmo"',"cosmic"),
 ("hanan_pacha/af/hanan_pacha.png",'"Kunturay"',"fire/flying"),
+("kay_pacha/af/kay_pacha.png",'"Pumakay"',"grass/psychic"),
+("uku_pacha/af/uku_pacha.png",'"Yakuray"',"water/ghost"),
+("pachamama/af/pachamama.png",'"Mamallpa"',"ground/fairy"),
 ]),
 ]
 F="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"; FR=F.replace("-Bold","")

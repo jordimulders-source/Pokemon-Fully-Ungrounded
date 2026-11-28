@@ -78,6 +78,9 @@ if len(sys.argv)>6 and sys.argv[6]=='B':
 for Y,X,v in GEZICHT:
     if 0<=Y<c.shape[0] and 0<=X<c.shape[1]: c[Y,X]=v
 f1=plaats(c)
+if 'F' in VAR:
+    # pixelfix (Jordi wees de hoge zwarte stekel bovenop aan: "alleen dit kan niet"): binnenkant rood zoals de andere stekels, punt blijft zwart
+    for y in (8,9,10): f1[y,15]=6; LOG.append((15,y,'pixelfix stekel rood'))
 out=np.zeros((64,32),np.uint8); out[:32]=f1; out[32:]=frame2(f1)
 im=Image.fromarray(out,'P'); im.putpalette(IP.flatten().tolist()+[0]*(768-48)); im.save(naam+'.png',transparency=0)
 print('pal',PAL,NEAR,'2x',h2.shape,'ingrepen',len(LOG))

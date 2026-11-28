@@ -4043,3 +4043,11 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.984] - Alle soorten benoemd (28 nov)
 - Laatste ronde: Saunowman (sneeuwmonster fase 2), Yakuray (Uku Pacha). Alle 33 naamloze soorten + Pitaleap (was Tejuice) + Pacha-kwartet (Kunturay, Pumakay, Yakuray, Mamallpa) hebben een naam; in `POKEMON.md`, `NAAMVOORSTELLEN.md` en op het overzichtsvel (`maak_vel.py`).
 - Overzichtsvel: Pumakay (`kay_pacha/af/`, uit main), Yakuray (`uku_pacha/af/`, uit branch upbeat-clarke) en Mamallpa (`pachamama/af/`, uit main) erbij in Legendaries (Jordi: "die sprites zijn af").
+
+### [v0.0.859] - Minior terug in de dex + pitches evolutie (27 nov)
+- Jordi: "ik heb al 3 keer gezegd dat die in de dex moet". `P_FAMILY_MINIOR` weer aan (`species_enabled.h`); DEX_IN_ROM (Terug, uit Categorie C), CONCEPT, POKEMON en IDEEEN bijgewerkt zodat het niet meer als "niet besloten" staat. Bouwt; ±17,8 MB vrij.
+- Pitches Minior-evolutie (pallasiet, ingeslagen meteoriet, meteorenzwerm, planetesimaal; gimmick Shields Down) in `IDEEEN.md` → "Minior-evolutie".
+### [v0.0.860] - Minior wordt Cosmic/Flying (27 nov)
+- Jordi: "cosmic/flying wordt die", de evolutie "blijft cosmic/flying". Vastgelegd in CONCEPT, POKEMON, IDEEEN, DEX_IN_ROM en TODO (Cosmic uitwerken). In de code staat Minior nog op Rock/Flying omdat `TYPE_COSMIC` nog niet bestaat; een FU-commentaar bij `MINIOR_MISC_INFO` (`gen_7_families.h`) wijst de plek aan.
+### [v0.0.861] - Minior: geen evolutie, wordt gebufft (27 nov)
+- Pitches ronde 2 (kern komt uit, bolide-vogel, sterrenbeeld, ruimtekwal) in IDEEEN. Jordi: "nee prima, we gaan hem wel buffen, we skippen de evolutie". Vastgelegd in CONCEPT, POKEMON, IDEEEN, DEX_IN_ROM, TODO en het commentaar in `species_enabled.h`; hoe de buff eruitziet is nog open.

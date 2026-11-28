@@ -3954,3 +3954,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.953] - Iconen: route O (icoon uit de overworld) en gedeelde kleurvertaling (28 nov)
 - Jordi: "Je mag ook nieuwe methodes bedenken als die werken, maar baseer het op logica". Nieuw voorstel route O: de overworld (via Gemini, moet er toch komen) heeft een zijframe dat al chibi, rond en belijnd is en even hoog als een icoon. Proef Zapacha: `viscacha/icoon/o1/` (vorm schoon en herkenbaar, geel wordt oker).
 - Diagnose: de kleurvertaling naar de gedeelde icoonpaletten is het gedeelde knelpunt van alle routes (G-proef en O-proef). Plan `kleur.py` (kleurfamilies, palet op hoofdkleur, tinten op licht/donker-volgorde) en testopdracht O in `icoon_pijplijn/ROUTES_TESTEN.md`.
+
+### [v0.0.954] - Iconen: route O bijgesteld (28 nov)
+- Jordi: "ik vind zigzagoon echt driekwart staan". Een overworld-zijframe (profiel) is geen icoonpose; §0 nr. 19. Route O wordt: in het overworld-Gemini-gesprek één extra frame in driekwart vragen (hypothese, te testen in test O); de kleurvertaling blijft het eerste deel van de test.

@@ -74,3 +74,4 @@
 - Jordi (28 nov): neus N2 gekozen: "de 2e, alleen zorg dat de rechte lijn minder recht wordt" → r12 (neusschaduwlijn met boog/stap) + r12b (bovenrand wangvlakken gebogen), voor als een andere lijn bedoeld is.
 - Jordi (28 nov): "daarna mag die naar eindkeuring, let goed op de lijn om de hele pokemon heen, die is soms te zwart en soms gewoon afwezig, daarnaast schaduw, belijning, kleurtinten".
 - **r12** (`sprite_r7model/r12/`): neusschaduwlijn met stap (kolom 27 → 28 waar de neus breder wordt); r12b: wangvlakken gebogen. Uitgangspunt eindkeuring: r12.
+- Jordi (28 nov): "ja de hele sprite is nog erg korrelig dus dat moet je fixen" → aan de eindkeuring toegevoegd (korrel = losse pixels/vlakjes/rafels die het model niet als vorm heeft).

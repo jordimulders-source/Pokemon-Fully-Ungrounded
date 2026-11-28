@@ -68,6 +68,10 @@ def plaats(c):
 def frame2(f1):
     ys,_=np.nonzero(f1); top,bot=ys.min(),ys.max(); f2=np.zeros_like(f1); f2[top+1:bot]=f1[top:bot-1]; f2[bot]=f1[bot]; return f2
 c=sluit(c)
+if len(sys.argv)>6 and sys.argv[6]=='B':
+    # binnen het lijf: zwarte pixels (van donkerrood 6 / donkerbruin 2 in de front) -> donkergrijs 14; buitenrand blijft 15
+    m=c>0; p=np.pad(m,1); binnen=m&p[:-2,1:-1]&p[2:,1:-1]&p[1:-1,:-2]&p[1:-1,2:]
+    for y,x in zip(*np.nonzero(binnen&(c==15))): c[y,x]=14; LOG.append((x,y,'binnenlijn zwart->donkergrijs'))
 for Y,X,v in GEZICHT:
     if 0<=Y<c.shape[0] and 0<=X<c.shape[1]: c[Y,X]=v
 f1=plaats(c)

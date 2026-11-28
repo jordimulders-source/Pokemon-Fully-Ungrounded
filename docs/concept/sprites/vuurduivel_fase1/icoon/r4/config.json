@@ -1,0 +1,44 @@
+{
+ "front": "docs/concept/sprites/vuurduivel_fase1/af/vuurduivel.png",
+ "uit": "docs/concept/sprites/vuurduivel_fase1/icoon/r4",
+ "pal": 5,
+ "near": {
+  "1": 15,
+  "2": 15,
+  "3": 14,
+  "4": 1,
+  "5": 15,
+  "6": 10,
+  "7": 13,
+  "8": 9,
+  "9": 15,
+  "10": 6,
+  "11": 6,
+  "12": 10,
+  "13": 3,
+  "14": 10,
+  "15": 1
+ },
+ "ogen": [
+  [
+   32,
+   16,
+   2,
+   3
+  ],
+  [
+   32,
+   24,
+   2,
+   5
+  ]
+ ],
+ "fix": [
+  [
+   19,
+   21,
+   15,
+   "staart: 1 px lijnkleur verbindt de staartvlam weer met de staart (dunne 1px-staart van de front viel weg bij schrappen)"
+  ]
+ ]
+}

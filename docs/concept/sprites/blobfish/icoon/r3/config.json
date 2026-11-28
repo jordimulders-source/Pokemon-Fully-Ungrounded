@@ -1,0 +1,29 @@
+{
+ "front": "docs/concept/sprites/blobfish/af/blobfish.png",
+ "uit": "docs/concept/sprites/blobfish/icoon/r3",
+ "pal": 0,
+ "near": {
+  "1": 15,
+  "2": 15,
+  "4": 6,
+  "6": 6,
+  "9": 10,
+  "10": 10,
+  "11": 11,
+  "13": 3
+ },
+ "ogen": [
+  [
+   41,
+   9,
+   2,
+   2
+  ],
+  [
+   45,
+   19,
+   2,
+   2
+  ]
+ ]
+}

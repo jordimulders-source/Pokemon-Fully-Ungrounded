@@ -1,1 +1,1 @@
-{"front":"docs/concept/sprites/swablu_regional/af/swablu.png","uit":"docs/concept/sprites/swablu_regional/icoon","pal":null}
+{"front": "docs/concept/sprites/swablu_regional/af/swablu.png", "uit": "docs/concept/sprites/swablu_regional/icoon", "pal": 3, "near": {"1": 15, "2": 14, "3": 1, "4": 1, "5": 2, "6": 2, "7": 14, "8": 4, "9": 5, "10": 9, "11": 10, "12": 15, "13": 3, "14": 3}, "ogen": [[27, 27, 3, 3]], "rand_donker": [14], "frame2": "zweef", "fix": [], "twee_x": false, "voorrang_2x": [10, 11], "fase": [0.5, 0.5]}

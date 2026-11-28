@@ -21,7 +21,7 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a blue-grey long-limbed monkey that hangs stretched out sideways, with pale stripes across its body, a long spiral tail and a glowing cyan frame holding a hand symbol at its chest; we see its striped back, the long arms and the spiral tail; the head is turned in profile over its shoulder at the right side so one eye and the pink muzzle are visible.
+Body plan (keep it): a blue-grey long-limbed monkey that hangs stretched out sideways, with pale stripes across its body, a long spiral tail, a white crescent moon on its head and a glowing cyan frame holding a hand symbol at its chest; we see its striped back, the long arms and the spiral tail; the head is turned in profile over its shoulder at the right side so one eye and the pink muzzle are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
@@ -183,7 +183,7 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a slender, hovering purple bird with a long thin beak, glassy translucent wings, a teal collar and a long forked tail with trailing wisps; we see its purple back, both translucent wings and the trailing tail; the head is turned in profile over its shoulder at the right side so one eye and the long beak are visible.
+Body plan (keep it): a slender, hovering purple bird with a small dark crest of feathers on its head, a long thin beak, glassy translucent wings, a teal collar and a long forked tail with trailing wisps; we see its purple back, both translucent wings and the trailing tail; the head is turned in profile over its shoulder at the right side so one eye and the long beak are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 

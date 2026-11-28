@@ -13,7 +13,7 @@ NEAR={0:0}|{k:int(((IP[1:]-FP[k])**2).sum(1).argmin()+1) for k in range(1,16)}
 if PAL==0: NEAR.update({3:14,4:1,5:1,8:6})   # lijftinten 1 stap lichter in de grijze ladder (anders valt de schaduw op de omlijning); lichtrood -> rood
 LOG=[]
 VAR=sys.argv[6] if len(sys.argv)>6 else ''
-KEEPRED='C' in VAR or 'D' in VAR   # C: rode stekelpunten niet zwart maken; D: ook donkerrood 6 -> rood
+KEEPRED='C' in VAR or 'D' in VAR or 'H' in VAR   # C: rode stekelpunten niet zwart maken; D: ook donkerrood 6 -> rood
 if 'D' in VAR: NEAR[6]=6
 # 1. 2x
 a=A; H2=[]
@@ -78,6 +78,25 @@ if len(sys.argv)>6 and sys.argv[6]=='B':
 for Y,X,v in GEZICHT:
     if 0<=Y<c.shape[0] and 0<=X<c.shape[1]: c[Y,X]=v
 f1=plaats(c)
+if 'H' in VAR:
+    # zoals echte stekel-iconen (Pincurchin, Overqwil, Jolteon): punt in eigen kleur, zwart alleen 1 px langs de kleur.
+    # Zwart dat meer dan 1 px van een gekleurde pixel ligt valt weg (Jordi: "kijk naar hoe andere puntige pokemon dat doen oa pincurchin zelf").
+    for fr0 in (0,):
+        kl=(f1>0)&(f1!=15); p=np.pad(kl,1)
+        buur=np.zeros_like(kl)
+        for dy in (-1,0,1):
+            for dx in (-1,0,1): buur|=p[1+dy:33+dy,1+dx:33+dx]
+        for y,x in zip(*np.nonzero((f1==15)&~buur)): f1[y,x]=0; LOG.append((x,y,'zwart zonder kleur weg'))
+    for x,y,v in [(x,24,1) for x in range(10,15)]+[(13,23,14)]: f1[y,x]=v; LOG.append((x,y,'krabbel Jordi oranje'))
+if 'G' in VAR:
+    # krabbel Jordi op r4_raster (28 nov): "dit is een stuk oranje wat niet oranje hoort te zijn en een aantal zwarte punten wat niet mooi is"
+    FIX=[(x,24,1) for x in range(10,15)]+[(13,23,14)]
+    FIX+=[(x,y,0) for x in (14,15) for y in (7,8,9,10)]          # hoge stekel bovenop
+    FIX+=[(25,16,0),(26,16,0),(26,17,0)]                          # stompje rechtsboven
+    FIX+=[(26,20,0),(27,20,0)]                                    # rechts
+    FIX+=[(5,19,0),(5,20,0)]                                      # links
+    FIX+=[(15,28,0),(16,28,0),(15,29,0),(16,29,0)]                # onderaan
+    for x,y,v in FIX: f1[y,x]=v; LOG.append((x,y,'krabbel Jordi'))
 if 'F' in VAR:
     # pixelfix (Jordi wees de hoge zwarte stekel bovenop aan: "alleen dit kan niet"): binnenkant rood zoals de andere stekels, punt blijft zwart
     for y in (8,9,10): f1[y,15]=6; LOG.append((15,y,'pixelfix stekel rood'))

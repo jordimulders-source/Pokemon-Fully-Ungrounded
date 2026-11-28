@@ -42,4 +42,4 @@ Plak in een nieuw gesprek:
 ## Uitkomsten
 (per test: datum, vel, Jordi letterlijk, besluit)
 
-**Test O (28 nov, loopt).** Stap 1: `kleur.py` gebouwd; ijking op het Zapacha-zijframe: pal2, geel blijft geel (`viscacha/icoon/o2/kleurvel.png`). Wacht op Jordi (stap 2). Stap 3: prompts klaar (`viscacha/icoon/o2/PROMPT.md`, `coathief/icoon/o1/PROMPT.md`); wacht op de Gemini-plaatjes.
+**Test O (28 nov, loopt).** Stap 1: `kleur.py` gebouwd; ijking op het Zapacha-zijframe: pal2, geel blijft geel (`viscacha/icoon/o2/kleurvel.png`). Stap 2, Jordi over het kleurvel: "o1 is de staart en de wang heel donker geel, bijna bruin, sterker nog de staart is een groot deel van het geel verdwenen en de kleur van het lichaam geworden, in alle andere afbeeldingen is geel nog geel". Besluit: `kleur.py` geslaagd (geel blijft geel); per pixel dichtstbijzijnde kleur (o1) vervalt. Stap 3: prompts klaar (`viscacha/icoon/o2/PROMPT.md`, `coathief/icoon/o1/PROMPT.md`); wacht op de Gemini-plaatjes.

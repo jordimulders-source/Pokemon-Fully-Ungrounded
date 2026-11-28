@@ -29,7 +29,7 @@ h2=np.array(H2)
 def kies(n,ph): return [int((i+ph)/f) for i in range(int(round(n*f)))]
 RIJ=kies(h2.shape[0],0.5); KOL=kies(h2.shape[1],0.5)
 sub=h2[np.ix_(RIJ,KOL)].copy()
-sub[np.isin(sub,[10,13,14])]=4    # deel weglaten: de mond uit onze front (het gezicht komt 1-op-1 uit het origineel) -> lijftint
+# (r5 haalde hier de frontmond weg; Jordi: "hier is de mond goed he, niet bij wat er daarna kwam" -> r4 blijft)
 r=np.vectorize(NEAR.get)(sub).astype(np.uint8)
 def naar(fy,fx):   # frontcoördinaat -> rastercoördinaat
     return int(np.searchsorted(RIJ,(fy-y0)//2)), int(np.searchsorted(KOL,(fx-x0)//2))

@@ -3950,3 +3950,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - `ICOON_WERKWIJZE.md`: §0 nr. 15 bijgesteld (route G hangt af van de vorm), nr. 16–18 erbij (rechthoekig, muffled, te veel rondes); lat, paletregel en testregel in §1–6.
 - `WACHTRIJ.md`: kolom Vorm (vulgraad van de front: massief ≥ 0,55, slank < 0,55; 63/56 open soorten).
 - `icoon_pijplijn/ROUTES_TESTEN.md`: zes kandidaat-routes met werk per soort voor Jordi en Claude, en twee kant-en-klare testopdrachten (A: Gemini-icoonmodel + betere afwerking op Cholucha/Hexpress, zonder nieuwe Gemini-rondes; B: front per onderdeel op Zapacha/Coathief).
+
+### [v0.0.953] - Iconen: route O (icoon uit de overworld) en gedeelde kleurvertaling (28 nov)
+- Jordi: "Je mag ook nieuwe methodes bedenken als die werken, maar baseer het op logica". Nieuw voorstel route O: de overworld (via Gemini, moet er toch komen) heeft een zijframe dat al chibi, rond en belijnd is en even hoog als een icoon. Proef Zapacha: `viscacha/icoon/o1/` (vorm schoon en herkenbaar, geel wordt oker).
+- Diagnose: de kleurvertaling naar de gedeelde icoonpaletten is het gedeelde knelpunt van alle routes (G-proef en O-proef). Plan `kleur.py` (kleurfamilies, palet op hoofdkleur, tinten op licht/donker-volgorde) en testopdracht O in `icoon_pijplijn/ROUTES_TESTEN.md`.

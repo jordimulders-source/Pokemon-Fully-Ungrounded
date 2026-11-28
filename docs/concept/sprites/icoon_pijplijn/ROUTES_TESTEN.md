@@ -15,10 +15,22 @@ De drempel 0,55 is een hypothese; de tests hieronder bevestigen of verschuiven h
 | G+ | Gemini-icoonmodel + betere afwerking door het script: palet op hoofdkleur, tinten op licht/donker-volgorde, ronder (geen rechte stukken), oogvak met pupil, losse pixels weg | 1 Gemini-ronde + keuren | config | **test A**; modellen voor Cholucha en Hexpress zijn er al, dus geen Gemini nodig voor de test |
 | 2+ | Front verkleinen per onderdeel: kop/gezicht met grotere factor (meetstudie: kop ×1,25), lijf ×0,95, oog 1-op-1, dan `schaduw.py`, dan rondheidscheck | keuren | config + delen aanwijzen | **test B**; route 2 zonder dit is bewezen op Shuppetto/Pincurchin, maar met maatwerk |
 | 3 | Recht kijkende front: Gemini draait naar driekwart op frontgrootte, daarna 2+ | 1 Gemini-ronde + keuren | config | bewezen op Cuyby |
+| O | **Icoon uit de overworld** (nieuw, 28 nov): de overworld moet er toch komen en gaat via Gemini (won "no contest"); het zijframe naar links is al chibi, rond, belijnd, met schaduw, en even hoog als een icoon (0,83–1,20×). Icoon = zijframe → icoonpalet → plaatsen, frame 2 door schuiven | 0 extra (de overworld-ronde is er al) + keuren | config | **test O**; snelle proef op Zapacha: vorm schoon en herkenbaar (`viscacha/icoon/o1/vergelijk_af_vs_o1.png`), kleur nog niet: geel wordt oker (zelfde probleem als G) |
 | V | Varianten kiezen i.p.v. repareren: het script maakt per soort 3–4 varianten (factor, palet, fase) op één vel; Jordi kiest een letter | 1 keuze | geen | werkwijze, geldt voor elke route |
 | B | Bestaand icoon van een soort met dezelfde bouw als mal (zoals route 1, maar voor eigen soorten) | keuren | groot, risico verzonnen delen | reserve; alleen als A en B allebei falen |
 
-Verwachte verdeling als A en B slagen: massief → G+ (63 soorten, 63 Gemini-rondes in bulk), slank → 2+ (56 soorten, geen Gemini), recht kijkend slank → 3. Slaagt alleen B, dan wordt 2+ de standaard en is Gemini alleen nodig voor de 21 recht kijkende soorten.
+Aanbeveling Claude (28 nov): eerst de kleurvertaling + test O (goedkoopst: geen extra Gemini, en de overworld moet er toch komen), dan A en B alleen voor wat O niet dekt. Verwachte verdeling als A en B slagen (zonder O): massief → G+ (63 soorten, 63 Gemini-rondes in bulk), slank → 2+ (56 soorten, geen Gemini), recht kijkend slank → 3. Slaagt alleen B, dan wordt 2+ de standaard en is Gemini alleen nodig voor de 21 recht kijkende soorten.
+
+## Gedeeld knelpunt: kleurvertaling (eerst oplossen)
+Elke route die niet uit een bestaand icoon komt (G+, O, 2+) moet de eigen kleuren naar één van de 6 gedeelde icoonpaletten vertalen. Per pixel "dichtstbijzijnde kleur" maakt het grauw en verliest geel (route G-proef én de overworldproef). Logische oplossing, één keer bouwen voor alle routes (`icoon_pijplijn/kleur.py`):
+1. kleuren groeperen per kleurfamilie (tint), met het aandeel van elke familie;
+2. palet kiezen op de hoofdkleur (grootste familie, plus herkenningskleuren zoals Zapacha's geel): het palet moet die familie kunnen tonen (Jordi: "Pikachu hoort altijd geel te zijn");
+3. per familie de tinten op licht → donker-volgorde toewijzen aan de tinten van dezelfde familie in het palet (licht blijft licht); families die het palet niet heeft, naar de dichtstbijzijnde familie (Wailmer roze);
+4. omlijning naar 15/14, oog/pupil apart.
+Ijking: de overworld van Zapacha naar pal2 moet het geel van het goedgekeurde icoon houden.
+
+## Test O: icoon uit de overworld (apart gesprek; geen Gemini nodig voor de test)
+> Iconen, test O uit `docs/concept/sprites/icoon_pijplijn/ROUTES_TESTEN.md`. Doe eerst `git fetch` en merge de nieuwste `claude/*`-branch met iconenwerk. Lees `docs/lessen/ICOON_WERKWIJZE.md` (§0 eerst). Bouw `icoon_pijplijn/kleur.py` (kleurvertaling hierboven) en maak het Zapacha-icoon uit het zijframe van `viscacha/overworld/gemini_route/af/overworld.png` (proef `viscacha/icoon/o1/`). Niets tekenen. Laat mij één vel zien: goedgekeurd icoon | o1 | nieuw. Uitkomst + mijn woorden hieronder en zo nodig in §0/§2.
 
 ## Test A: route G+ (apart gesprek; geen Gemini nodig)
 Plak in een nieuw gesprek:

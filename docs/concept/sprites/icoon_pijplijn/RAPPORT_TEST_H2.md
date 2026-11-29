@@ -53,3 +53,6 @@ Achteraf zou sjabloon v2 bij alle drie (Princadee, Curiqui, Sunperor) in één k
 - Welke bouwblokken zijn er nog nodig (viervoeter, rond, voorwerp), en wie kiest het blok: Claude uit de front (hoogte/breedte, rechtop of niet) of een vaste kolom in WACHTRIJ.md?
 - Checklist per soort: Claude schreef hem nu met de hand (±15 min per soort). Kan één checklist per bouw volstaan, zodat Jordi alleen nog de gekozen poging ziet?
 - De kop groter en poten korter (Curiqui kop 26 % vs 40–50 %, Sunperor) moet het icoonrecept doen: test bij het bouwen van de iconen van r2b en r3a.
+
+## Na het rapport
+Keuze test H3 (blinde proef): Kudoro, Sputnot, Yakuray. Zapacha en Hexpress vielen af ("nee zapacha is al af"); Jordi: "het is niet meer nodig om zapacha te vergelijken omdat we hele andere methodes aan het doen zijn" (§0 nr. 30; §3 stap 1 vervallen).

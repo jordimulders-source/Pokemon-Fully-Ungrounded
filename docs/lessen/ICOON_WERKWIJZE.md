@@ -35,6 +35,7 @@ Werkvoorraad: `docs/concept/sprites/icoon_pijplijn/WACHTRIJ.md`. Opdracht voor e
 | 27 | Route 2++ (test 2++): route 2+ met vaste regels (C1 verdikken in de front, C4 gladregels, C6 factoren per bouw) | "ja ook voor het oog zijn dit echt geen mooie sprites en ze halen de 6-7/10 ranking niet" | Front per onderdeel verkleinen vervalt voor slanke vormen; meetpunten halen is niet genoeg, de lat is ook het oog (6–7/10). Andere route zoeken (§3), niet verder tunen |
 | 28 | De kijkhoek van de front aanhouden | "de hele poses niet kloppen, nu met de pidgeotto vergelijking zie je het perfect, de hele hoek is veel meer van bovenop" (test P, Princadee naast Pidgeotto) | Een party-icoon kijkt veel meer van bovenaf dan de front; de bron moet die hoek hebben (test H, `ROUTES_TESTEN.md`) |
 | 29 | Een afwijkende pose afkeuren alleen omdat hij afwijkt van de front | "Maar dat is het hele idee van test P, het is blijkbaar lastig om voor elke sprite de pose na te maken, de game zelf doet dat ook niet" · "ik bedoel coathief komt beter uit de verf met zijn staart zoals in de sprite, maar als we geen methode kunnen vinden die dat netjes namaakt, dan is dit een optie, maar daarom is het een test" | Keur op herkenbaarheid (§1 A/B); kenmerken zoals in de front blijven beter als een methode dat netjes kan |
+| 30 | Een nieuwe route op Zapacha ijken (§3 stap 1) terwijl de methode helemaal anders is | "het is niet meer nodig om zapacha te vergelijken omdat we hele andere methodes aan het doen zijn" (29 nov, na test H2) | Een nieuwe route toetsen op soorten van de bouw waarvoor hij bedoeld is, naast echte iconen van dezelfde bouw; Zapacha (af) niet als verplichte ijking |
 
 ## 1. Lat
 **Twee eisen voorop (Jordi, 29 nov, test P):** "ja wederom, icoontjes hoeven niet perfect te zijn, we moeten verder en we moeten iets hebben dat A) de pokemon herkenbaar is en B) niet negatief opvalt". Keurders wegen A en B zwaarder dan losse meetpunten (C1–C8); een gemist meetpunt is geen afkeur als A en B goed zijn (Coathief p1: op meetpunten afgekeurd, door Jordi "echt nog goed te herkennen").
@@ -73,7 +74,7 @@ Schrappen met één factor in batch vervalt (§0 nr. 2). Route G (Gemini-icoonmo
 
 ## 3. Een nieuw recept invoeren (ijking)
 Een idee om het beter of sneller te doen wordt nooit meteen op de wachtrij gezet:
-1. Draai het op **Zapacha** en zet het naast het goedgekeurde `viscacha/icoon/af/icon.png` (8×, zelfde vel). Niet duidelijk minstens zo goed → afgewezen, met Jordi's woorden in §0.
+1. *(Vervallen, Jordi 29 nov, §0 nr. 30: "het is niet meer nodig om zapacha te vergelijken omdat we hele andere methodes aan het doen zijn".)* Draai het op **Zapacha** en zet het naast het goedgekeurde `viscacha/icoon/af/icon.png` (8×, zelfde vel). Niet duidelijk minstens zo goed → afgewezen, met Jordi's woorden in §0.
 2. Goed → nog één soort van het type waarvoor het bedoeld is (complex: Hexpress; recht kijkend: Cholucha). Jordi keurt.
 3. Pas dan in §2 en in `wachtrij.py`.
 

@@ -4260,3 +4260,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - A afgewerkt tot `awki/icoon/h_ijk2/` (snavel, pupil, klauwen); Jordi: "frame 1 vind ik goedgekeurd".
 - Frame 2 voortaan zoals de in-game iconen: lijf 1 px omlaag, onderste 4 rijen (voeten) blijven (`icoon_pijplijn/frame2.py`, in `o_naar_icoon.py` en `model_naar_icoon.py`); Jordi: "zoals tranquill". ICOON_WERKWIJZE §0 nr. 30 en C8 bijgewerkt.
 
+
+### [v0.0.1027] - Iconen: test H verwerkt, route H kandidaat voor slank (29 nov)
+- `claude/kind-keller-73bjc1` (test H) gemerged. Princadee-icoon (h_ijk2) naar `awki/icoon/af/` (Jordi: "frame 1 vind ik goedgekeurd"; frame 2 volgens `frame2.py`).
+- §2 van de werkwijze: route H (kijkhoek van bovenaf via Gemini, dan het G+-recept) als kandidaat voor slanke vormen, bewezen op Princadee; vertaling naar andere vormen in test H2 (Sunperor, Curiqui). Wachtrij: slank → "H (kandidaat, na test H2)".

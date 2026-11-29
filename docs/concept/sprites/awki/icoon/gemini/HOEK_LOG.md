@@ -99,3 +99,15 @@ Conclusie ronde 2:
 - **De witte wang noemen (r2b) zette ook het gezicht goed:** de kop draait naar de kijker, de hele opbouw volgt het Pidgeotto-icoon (kop links, rug, vleugelpunt, staart rechtsboven). r2b haalt alle punten.
 - **"45 degrees, not straight down" (r2c)** werkt ook, maar maakt het iets meer een zijaanzicht; r2b zit dichter bij het Pidgeotto-icoon.
 - Stopregel gehaald (alle punten + herkenbaar): r2b en r2c naast Pidgeotto aan Jordi voorgelegd.
+
+## Uitkomst
+Jordi: "voor het blote oog is het ook B." · "deze test met de hoek voor r2b met vlag en wimpel is geslaagd". Model voor het icoon: `h_r2b.png`.
+
+## Sjabloon (beste prompt, = h_r2b)
+Bijlage: alleen de eigen front (8×), nieuw gesprek per poging; 2–3 pogingen en de beste kiezen (h_r2a liet zien dat dezelfde prompt ook mis kan gaan). `<...>` per soort invullen.
+```
+This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of its head<, with the crest lying back over it>; we see its whole back from neck to tail; its belly is only a thin strip along the bottom; its head sits at the front end of its body, hardly higher than its back, with no neck showing; the tail end of its body is higher in the picture than its head; its legs look short and its feet are partly hidden under its belly. One pose change: <the part that sticks out, e.g. "it has two wings, and the far wing, which is raised in my image, is now folded down, so both wings lie closed along its back">. Nothing else about the pose changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including <main feature> and <one face feature>, which stays visible. It stands; it does not lie down or curl up. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
+
+Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
+```
+Werkte: beschrijving van wat zichtbaar is; uitstekend deel dicht; een gezichtskenmerk noemen (keert het gezicht naar de kijker). Werkte niet: alleen camerawoorden (r1a = front opnieuw); de opgeheven vleugel houden (r1b = zijaanzicht, vleugel werd een pluk). Neutraal: "about 45 degrees, not straight down" (r2c, iets meer zijaanzicht). Geen "icon"/"chibi" in de prompt (route G) en geen andere soort noemen.

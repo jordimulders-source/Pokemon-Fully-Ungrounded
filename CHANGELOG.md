@@ -4186,3 +4186,4 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Fase 3 r2-prompt: lijf = zwart gat (A), Outer Wilds-achtig zonder ring, minder Charizard (`PROMPT_r2.md`).
 - Fase 3 r3a/r3b-prompts: buitenaardse vleugels (vlies naar de kern gezogen / zwevende scherven), blauw-wit terug bij de kern.
 - Fase 3 r4-prompt: kopstekels → zwevende scherven zoals de vleugels (bijlage r3b).
+- Fase 3: Gemini r5 (zonder mond) bevroren als model (`fase3_zwart_gat/model/model.png`), SPEC bijgewerkt; spritefase gestart.

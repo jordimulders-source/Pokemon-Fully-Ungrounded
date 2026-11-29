@@ -10,3 +10,9 @@ Alle citaten en besluiten: `docs/concept/IDEEEN.md` → "Ster → supernova → 
 
 ## Volgorde
 Fase 3 eerst (voorstel Claude), dan fase 1 en 2 ernaartoe laten groeien.
+
+## Fase 3 (zwart gat): model bevroren (29 nov)
+- Model = `fase3_zwart_gat/model/model.png` (= Gemini r5: r3b met kopscherven (r4) en zonder mond). Jordi: "verder vind ik hem prima"; r5 zonder opmerkingen doorgestuurd.
+- Jordi letterlijk per ronde: r1 "iets teveel een charizard vorm, het zwart gat wordt nog niet heel lekker uitgebeeld"; r2-richting "outer wilds achtig, wat gewoon een kern is die alles om zich heen opzuigt, zonder ring", "het lijf is het zwarte gat", "Het silhouet is teveel charizard"; vleugels "nog niet cyber genoeg" (= "buitenaards/kosmisch"); r3b "duidelijk beter door de vleugels", "de kopstekels zijn ook nog teveel charizard"; kopstekels "scherven net als de vleugels"; r4 "onnodig een mond toegevoegd".
+- Ontwerp: zwarte bol als romp met spiraal oranje → blauw-wit naar de kern, blauw-witte rand; zwevende scherven als vleugels en achter de kop; oranje ogen zonder pupil, geen mond; twee poten, staart met lichtblauw-witte spies; zweeft; 3/4 naar links.
+- Fase 3 = eindvorm pseudo: volle 64-px-maat. Sprite: model overnemen (zie SPRITE_KERN), aandachtspunten: losse scherven leesbaar houden (niet samenvoegen), zwarte kern niet laten opgaan in de omlijning (blauw-witte rand behouden), dunne staartspies.

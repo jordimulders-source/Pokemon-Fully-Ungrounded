@@ -3923,3 +3923,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.950] - Hooiwagen: vreedzame boer, typetwijfel (29 nov)
 - `IDEEEN.md`: Jordi kiest richting vreedzame boer; twijfel over Bug/Grass; type-alternatieven van Claude (open).
+
+### [v0.0.951] - Langpootmug Bug, hooiwagen Bug/Ground (29 nov)
+- Besloten (Jordi): langpootmug puur Bug en nog geen boer; hooiwagen Bug/Ground, ploegt met zijn eigen poten. In `IDEEEN.md` en `TODO.md`, met designvoorstellen voor de langpootmug (open).

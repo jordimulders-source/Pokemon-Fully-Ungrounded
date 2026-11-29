@@ -52,6 +52,13 @@ Logica (29 nov, na test G+ slank): elke verkleining van een slanke front faalt (
 Recept: prompt `icoon32` in `prompt.py` (= r1 van 18 nov met driekwart) → natief raster 1-op-1 (k = 1, geen verkleining) → `kleur.py` (palet met de hand op de hoofdkleur) → rand 15 → pupil controleren → frame 2 per script. Niets tekenen.
 Testsoorten: Zapacha (model bestaat al: `viscacha/icoon/gemini_r1.png`, geen Gemini nodig), Coathief en Princadee (`coathief/` en `awki/icoon/gemini/PROMPT_32.md`).
 
+## Test P (slank; compacte pose via Gemini op frontgrootte, daarna het G+-recept)
+Jordi (29 nov): "Ik heb namelijk het gevoel dat de icoontjes makkelijker te maken zouden zijn als de poses wat simplistischer worden, bijvoorbeeld princadee is telkens niet mooi door de geheven vleugel. Gemini zou wel in staat moeten zijn om met redelijk behouden van het model een andere pose in elkaar te zetten. Als de pose simplistischer wordt kan de methode meer naar de goedgekeurde methode voor de grotere vormen werken".
+Nagekeken (`pose_front_vs_icoon_gen7_9.png`, 16 Gen 7–8-soorten; de icoonkleuren op dat vel kloppen niet altijd, het gaat om de pose): uitgespreide poses worden in het icoon compact. Braviary, Hawlucha en Talonflame klappen de vleugels in, Decidueye hurkt, Lycanroc zit, Incineroar trekt de armen in; compacte soorten (Toucannon, Staraptor, Unfezant, Cinderace) houden hun pose. Dat klopt met `EISEN_ICOON.md` §1b ("een lange, hoge of uitgespreide figuur compacter neerzetten").
+Logica: Gemini is sterk in een andere pose op frontmaat (ruggen, Cuyby-driekwart, opknapronde) en zwak in iconen op icoonmaat. Een compacte pose maakt van een slanke soort een massieve (vulgraad ≥ 0,55), en voor massief is G+ goedgekeurd.
+Recept: prompt `compact` in `prompt.py` (frontmaat, driekwart, alles dicht tegen het lijf, lichaamsvorm en kop blijven) → vulgraad meten (≥ 0,55, anders nieuwe poging) → G+-recept (o_naar_icoon + kleur.py, palet met de hand, donker_marge 90, rand 15, pupil, C1-verdikken) → frame 2 per script.
+Testsoorten: Zapacha, Coathief, Princadee (`<soort>/icoon/gemini/PROMPT_compact.md`). Kan naast test G32 lopen; wint de route met het beste C0-cijfer.
+
 ## Uitkomsten
 (per test: datum, vel, Jordi letterlijk, besluit)
 

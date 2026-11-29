@@ -4225,3 +4225,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1018] - Iconen: test G+ slank verwerkt, route G32 klaargezet (29 nov)
 - `claude/inspiring-curie-c8c9lu` (test G+ slank) gemerged: geen van de zes iconen haalt C0 (keurder 3–4/10), uit het Gemini-model én uit de front; Gemini tekende met de slank-prompt de front opnieuw. Slank heeft nog geen recept (§2 bijgewerkt).
 - Nieuwe route G32 (logica): Gemini tekent het icoon direct op 32 px, zonder verkleining. Bewijs dat het kan: Gemini r1 van 18 nov bij de viscacha (grote kop, dikke poten, gladde omtrek); de toen afgekeurde grijze rand is nu sowieso regel (rand 15). Prompt `icoon32` in `prompt.py`; prompts voor Coathief en Princadee klaar (`PROMPT_32.md`); Zapacha's model bestaat al. Testopdracht in `ROUTES_TESTEN.md`.
+
+### [v0.0.1019] - Iconen: route P (compacte pose) klaargezet (29 nov)
+- Jordi: "de icoontjes makkelijker te maken zouden zijn als de poses wat simplistischer worden, bijvoorbeeld princadee is telkens niet mooi door de geheven vleugel". Nagekeken op 16 Gen 7–8-soorten (`icoon_pijplijn/pose_front_vs_icoon_gen7_9.png`): uitgespreide poses worden in het icoon compact (Braviary, Hawlucha, Talonflame vleugels in; Decidueye hurkt; Lycanroc zit), compacte soorten houden hun pose.
+- Route P: Gemini zet de soort in een compacte pose op frontmaat (prompt `compact` in `prompt.py`), vulgraad ≥ 0,55, dan het goedgekeurde G+-recept voor massief. Prompts voor Zapacha, Coathief en Princadee (`PROMPT_compact.md`); testopdracht in `ROUTES_TESTEN.md`.

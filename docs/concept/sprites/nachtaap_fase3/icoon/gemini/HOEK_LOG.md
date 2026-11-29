@@ -45,3 +45,39 @@ This is a Pokémon battle sprite of my creature. Draw the same creature again, s
 
 Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
 ```
+
+### Uitkomst ronde 1
+Hoogte/breedte (figuur): front 0,95; h_r1a 0,93; h_r1b 1,42; h_r1c 1,35. Kop als deel van de breedte: front ±21 %, r1a ±27 %, r1b ±45 %, r1c ±47 % (Ambipom/Aipom ±40–50 %).
+In alle drie lukt de hoek zelf: kruin met de maan, rug met de V-strepen, gezicht naar de kijker, staart het hoogst.
+
+| | K1 kop | K2 rug | K3 ledematen | K4 spiraal | K5 healerhand | K6 h/b | K0 |
+|---|---|---|---|---|---|---|---|
+| r1a pose gelijk | ja (maar klein, 27 %) | ja | nee: geheven arm en achterbeen gestrekt ver buiten het lijf | ja | ja | ja 0,93 | ja |
+| r1b been ingetrokken | ja (45 %) | ja | ja; geheven arm is weg | ja | ja; gloed als ronde schijf | nee 1,42 (diagonaal: staart hoog, hand laag) | ja |
+| r1c alles dicht | ja (47 %) | ja | ja | ja | half: hand klein, deels achter de kop | nee 1,35 | half: leest meer als een kruipend dier, armen weg |
+
+Conclusie ronde 1: de beschrijving werkt bij de aap meteen (anders dan bij Sunperor, die rechtop staat): het lijf lag al. Eén uitstekend deel dicht (r1b) geeft de icoonverhouding van de kop; alles dicht (r1c) verliest te veel. Open bij r1b: figuur staat diagonaal (hoger dan breed, apen-iconen liggen 0,79–0,89) en de grijpende arm is weg.
+
+## Ronde 2 (verder op r1b)
+2a = r1b letterlijk opnieuw; 2b = r1b + lijf vlak achter de kop, staart rechts net boven de rug (breder dan hoog); 2c = r1b + de geheven arm blijft, gebogen dicht bij het lijf.
+
+### h_r2a (r1b opnieuw)
+```
+This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of its head, with the white crescent moon on it; we see its whole back from neck to tail, with the white stripes on it; its belly is only a thin strip along the bottom; its head sits at the front end of its body, hardly higher than its back, with no neck showing; its spiral tail is higher in the picture than its head; its arms and legs look shorter in perspective. One pose change: the leg that points straight up in my image is now bent at the knee and pulled in close to its body. Nothing else about the pose changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the spiral tail, the open hand with the light blue glow under its head, palm towards the viewer, and the pink muzzle, which stays visible. It floats in the air; it does not curl up into a ball. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
+
+Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
+```
+
+### h_r2b (r1b + lijf vlak, staart rechts)
+```
+This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of its head, with the white crescent moon on it; we see its whole back from neck to tail, with the white stripes on it; its belly is only a thin strip along the bottom; its head sits at the front end of its body, hardly higher than its back, with no neck showing; its body lies flat and level behind its head, so it is wider than tall, and its spiral tail curls up at the far right end, just above its back; its arms and legs look shorter in perspective. One pose change: the leg that points straight up in my image is now bent at the knee and pulled in close to its body. Nothing else about the pose changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the spiral tail, the open hand with the light blue glow under its head, palm towards the viewer, and the pink muzzle, which stays visible. It floats in the air; it does not curl up into a ball. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
+
+Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
+```
+
+### h_r2c (r1b + geheven arm gebogen erbij)
+```
+This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of its head, with the white crescent moon on it; we see its whole back from neck to tail, with the white stripes on it; its belly is only a thin strip along the bottom; its head sits at the front end of its body, hardly higher than its back, with no neck showing; its spiral tail is higher in the picture than its head; its arms and legs look shorter in perspective. One pose change: the leg that points straight up in my image is now bent at the knee and pulled in close to its body. Its raised arm stays, but is bent at the elbow and held close to its body, with the hand still gripping. Nothing else about the pose changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the spiral tail, the open hand with the light blue glow under its head, palm towards the viewer, and the pink muzzle, which stays visible. It floats in the air; it does not curl up into a ball. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
+
+Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
+```

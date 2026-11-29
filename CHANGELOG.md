@@ -4255,3 +4255,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Early route bug fase 1 (puur Bug; evolueert lv 20–30 in de hooiwagen, Bug/Ground). Model Gemini r5c (langpootmug met mottenvleugel met vals oog, bange grote ogen, handjes voor de mond), sprite 48 px hoog (44×48).
 - Rondes: r1–r2 (overname model, ogen van Spinarak, handjes, knieën), r3 kleur/volume, r4–eindkeuring (keurderpunten), r6 = r3 + verre vleugel/linkervoelspriet uit de eindkeuring + schaduwronde, r7b volume verre vleugel. `af/langpootmug.png` = r7b.
 - Op het overzichtsvel na Cuychu (`maak_vel.py`). Lessen in `SPRITE_WERKWIJZE.md`.
+
+### [v0.0.1013] - Overdracht hooiwagen (29 nov)
+- `docs/concept/sprites/langpootmug/OVERDRACHT_HOOIWAGEN.md` voor een nieuw gesprek; Stand van zaken: early route insect = langpootmug → hooiwagen.

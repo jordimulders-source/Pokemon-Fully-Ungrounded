@@ -1,0 +1,54 @@
+{
+ "front": "docs/concept/sprites/lama/fase3/af/lama3.png",
+ "model": "docs/concept/sprites/lama/fase3/icoon/gemini/r1.png",
+ "uit": "docs/concept/sprites/lama/fase3/icoon/a2",
+ "kleurcfg": {
+  "pal": 2,
+  "familie": {
+   "245,235,211": "bruin",
+   "236,211,183": "bruin",
+   "210,188,157": "bruin",
+   "186,164,147": "bruin",
+   "180,146,114": "bruin",
+   "160,141,129": "bruin",
+   "133,109,101": "bruin",
+   "141,104,77": "bruin",
+   "113,80,58": "bruin",
+   "110,81,78": "bruin",
+   "226,104,138": "rood",
+   "224,100,105": "rood",
+   "202,79,105": "rood",
+   "197,68,73": "rood",
+   "172,66,77": "rood",
+   "142,55,61": "rood",
+   "138,65,80": "rood",
+   "120,47,78": "rood",
+   "139,51,78": "rood",
+   "111,48,61": "rood",
+   "81,29,35": "rood",
+   "133,62,120": "rood",
+   "158,88,141": "rood",
+   "122,184,122": "blauw",
+   "93,163,117": "blauw",
+   "71,132,91": "blauw",
+   "56,101,77": "blauw"
+  },
+  "donker_marge": 90,
+  "vast": {
+   "223,163,67": 9,
+   "244,203,92": 9,
+   "249,230,162": 9
+  }
+ },
+ "ogen": [
+  [
+   10,
+   10,
+   5,
+   6
+  ]
+ ],
+ "afronden": 2,
+ "afronden_min": 2,
+ "omlijn_uniform": true
+}

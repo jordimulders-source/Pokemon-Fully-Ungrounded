@@ -1,11 +1,13 @@
 # Wachtrij iconen (gegenereerd door `wachtrij.py`; opnieuw draaien na elk afgerond gesprek)
 
-132 soorten; af: 13; open: 119 in 22 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
+132 soorten; af: 15; open: 117 in 22 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
 
 | Gesprek | Nr | Lijn | Soort | Front | Front h | Icoon h | Vorm | Route | Houding | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
+| – | 2 | Lamoïden | Cholucha | `lama/fase3/af/lama3.png` | 63 | 25 | massief (0.60) | 2 | zelfde | af |
 | – | 9 | Cavia-lijn | Cuyby | `cuyby/ronde4/anim_front.png` | 33 | 17 | massief (0.78) | 3 | rond | af |
 | – | 14 | Zapacha | Zapacha | `viscacha/af/viscacha.png` | 49 | 21 | slank (0.47) | 2 | zelfde | af |
+| – | 32 | Spooktrein-lijn | Hexpress | `spooktrein_fase3/af/spooktrein.png` | 64 | 25 | massief (0.63) | 2 | zelfde | af |
 | – | 77 | Shuppetto (Banette) | Shuppetto (Banette) | `banette_evo/af/shuppetto.png` | 58 | 23 | massief (0.59) | 2 | zelfde | af |
 | – | 89 | Silicobra-lijn | Silicobra (regional) | `silicobra_uyuni/af/silicobra_uyuni.png` | 39 | 19 | massief (0.65) | 1 | zelfde | af |
 | – | 91 | Abra-lijn | Abra (regional) | `abra_regional/af/abra_regional.png` | 49 | 21 | slank (0.45) | 1 | zelfde | af |
@@ -19,7 +21,6 @@
 | – | 122 | Grimer-lijn | Muk (regional) | `muk_hoenn/af/muk_hoenn.png` | 52 | 22 | massief (0.60) | 1 | zelfde | af |
 | 1 | 0 | Lamoïden | Palpaca | `alpaca/af/palpaca.png` | 48 | 21 | slank (0.54) | 2 | zelfde | open |
 | 1 | 1 | Lamoïden | Llamauler | `lama/fase2/af/lama.png` | 62 | 24 | slank (0.52) | 2 | zelfde | open |
-| 1 | 2 | Lamoïden | Cholucha | `lama/fase3/af/lama3.png` | 63 | 25 | massief (0.60) | 2 | zelfde | open |
 | 1 | 3 | Olinguito-lijn | Bandolingo | `olinguito_v2/af/olinguito.png` | 60 | 24 | slank (0.45) | 2 | zelfde | open |
 | 1 | 4 | Olinguito-lijn | Coathief | `coathief/af/coathief.png` | 62 | 24 | slank (0.39) | 2 | zelfde | open |
 | 1 | 5 | Olinguito-lijn | Vigiloot | `wasbeer/af/wasbeer.png` | 61 | 24 | slank (0.52) | 2 | zelfde | open |
@@ -47,7 +48,6 @@
 | 6 | 29 | Blobfish-lijn | Blobfish (pudding) | `blobfish_fase2/af/blobfish_fase2.png` | 45 | 21 | massief (0.69) | 3 | draai | open |
 | 6 | 30 | Spooktrein-lijn | Scrapstack | `spooktrein_fase1/af/spooktrein_fase1.png` | 44 | 21 | massief (0.61) | 2 | zelfde | open |
 | 6 | 31 | Spooktrein-lijn | Wagogogon | `spooktrein_fase2/af/spooktrein_fase2.png` | 63 | 25 | massief (0.62) | 2 | zelfde | open |
-| 6 | 32 | Spooktrein-lijn | Hexpress | `spooktrein_fase3/af/spooktrein.png` | 64 | 25 | massief (0.63) | 2 | zelfde | open |
 | 7 | 33 | Pitahaya-draak-lijn | Pitaling | `pitahaya_draak/af/pitahaya_draak.png` | 49 | 21 | massief (0.71) | 2 | zelfde | open |
 | 7 | 34 | Pitahaya-draak-lijn | Tejuice | `pitahaya_draak_fase2/af/pitahaya_draak_fase2.png` | 33 | 17 | massief (0.63) | 2 | zelfde | open |
 | 7 | 35 | Pitahaya-draak-lijn | Pitahaya-draak fase 3 | `pitahaya_draak_fase3/af/pitahaya_draak_fase3.png` | 50 | 22 | massief (0.58) | 2 | zelfde | open |

@@ -84,4 +84,15 @@ Same art style as my image: Gen 3 pixel art with a dark outline and shading (lig
 ```
 
 ## Uitkomst prompt 5
+Eén poging (`h3_v5_a.png`). Oog 0,51 (front 0,49), maar ook de rest is weer de front: antennes in de front-waaier (onderste omlaag), bol niet van boven. Zelfde als prompt 1.
+Patroon (Claude): bij deze bol koppelt Gemini de kijkhoek aan het oog: sterk van boven (prompt 2–4) = oog onderaan (0,78–0,91) + antennes naar achteren; zwak van boven (prompt 1, 5) = de front. Echte ronde iconen (Magnemite, Meltan, Beldum) tonen geen kijkhoek van boven: het oog blijft in het midden, alleen de vorm draait/ligt anders (Beldum ligt horizontaal). Wat Jordi in prompt 2 goed vond (antennes naar achteren) is een poseverandering, geen kijkhoek.
+
+## Prompt 6 (geen kijkhoek; één poseverandering: antennes naar achteren als waaier, zoals v4; bol, naad en oog blijven zoals de front; resultaten `h3_v6_a/b/c.png`)
+```
+This is a Pokémon battle sprite of my creature. Draw the same creature again. One pose change: its four antennas are folded backwards, so they all point to the upper right, spread out like an open fan with clear space between them: the first one runs along the top of the ball and is the steepest; the second comes from the small foot at the upper right of the ball; the third comes from the right side of the ball; the fourth comes from the lower right of the ball and is the flattest, pointing almost straight to the right. It has exactly four antennas, each as long and as thick as in my image; they do not touch each other. Nothing else changes: the ball, the seam and the eye stay exactly where they are in my image. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the small feet where the antennas join the ball, and the eye, which stays visible. It floats in the air; it does not tilt over or roll. The eye stays clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
+
+Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
+```
+
+## Uitkomst prompt 6
 (volgt)

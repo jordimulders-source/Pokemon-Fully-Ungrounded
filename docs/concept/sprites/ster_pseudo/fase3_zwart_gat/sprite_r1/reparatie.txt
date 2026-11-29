@@ -1,0 +1,4 @@
+(28,13) 11 -> 1: onderrand kop: modellabel lichtgrijs (189,188,185) is een witte anti-aliasvlek in het gat tussen kop en scherf (natief y76 x52); hoort bij de zwarte onderlijn van de kop -> 1
+(23,17) 1 -> 2: oog: losse zwarte pixel linksboven tegen het oranje oog las als pupil (ontwerp: geen pupil). In het model is het de donkere ooglidlijn boven het oog -> binnenlijn in de donkerste kleur van de kop (2)
+(42,57) 0 -> 11: staartspies: na het schrappen was rij 42 maar 1 px breed (model: lemmet overal +-2 px op 64-maat); lichtkant van het lemmet aangevuld zoals rij 41/43 (11)
+(42,58) 11 -> 10: staartspies: zelfde rij, de bestaande pixel wordt de schaduwkant zoals rij 41/43 (10)

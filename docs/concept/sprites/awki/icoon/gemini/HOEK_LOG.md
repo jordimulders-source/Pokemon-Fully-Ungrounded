@@ -86,4 +86,16 @@ Same art style as my image: Gen 3 pixel art with a dark outline and shading (lig
 ```
 
 ### Uitkomst ronde 2
-(volgt)
+Hoogte/breedte: h_r2a 1,00; h_r2b 0,83; h_r2c 0,80 (Pidgeotto-icoon 0,90). Vel: `h_vel_r2.png` (Pidgeotto front/icoon, Princadee front, r2b, r2c).
+
+| | H1 rug | H2 kop vóór | H3 liggend, staart hoog | H4 poten | H5 kruin | H0 herkenbaar |
+|---|---|---|---|---|---|---|
+| r2a (r1c opnieuw) | ja | ja | nee: steil duikend, kijkt naar **rechts** | ja | ja | nee: gezicht klein in de hoek, kuif lijkt een losse veer op de rug |
+| r2b (+ witte wang) | ja | ja | ja (0,83; staart rechtsboven het hoogst) | ja (twee stompjes) | ja (kuif ligt over de kruin, paarse punt omhoog) | ja: kuif, witte wang, oog, gele buik, rode staart, vleugelpunt in vuurkleuren |
+| r2c (+ 45°) | ja | ja | ja (0,80; staart iets lager dan r2b) | ja | ja | ja; iets meer zijaanzicht en meer buik dan r2b |
+
+Conclusie ronde 2:
+- **Niet herhaalbaar:** dezelfde prompt als r1c gaf een totaal ander beeld (r2a, gespiegeld en duikend). Eén resultaat per prompt zegt dus weinig; reken op een paar pogingen.
+- **De witte wang noemen (r2b) zette ook het gezicht goed:** de kop draait naar de kijker, de hele opbouw volgt het Pidgeotto-icoon (kop links, rug, vleugelpunt, staart rechtsboven). r2b haalt alle punten.
+- **"45 degrees, not straight down" (r2c)** werkt ook, maar maakt het iets meer een zijaanzicht; r2b zit dichter bij het Pidgeotto-icoon.
+- Stopregel gehaald (alle punten + herkenbaar): r2b en r2c naast Pidgeotto aan Jordi voorgelegd.

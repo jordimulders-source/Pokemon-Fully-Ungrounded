@@ -1,0 +1,50 @@
+# Test H: kijkhoek van bovenaf (Princadee), log
+
+Opdracht (Jordi, 29 nov): alleen onderzoeken of Gemini Princadee in de juiste kijkhoek voor een party-icoon kan zetten; nog geen icoon bouwen. Vergelijkingspunt: Pidgeotto (front + icoon). Achtergrond: §0 nr. 28 in `docs/lessen/ICOON_WERKWIJZE.md`.
+Bijlage bij elke prompt (tenzij anders vermeld): `front_8x.png`. Resultaten: `h_r<ronde><letter>.png`. Referentievel: `h_ref_pidgeotto.png` (front 8×, icoon 16×, raster per 8 resp. 4 px).
+
+## Stap 1: wat de hoek van bovenaf zichtbaar maakt (Pidgeotto front → icoon)
+Gemeten op `graphics/pokemon/pidgeotto/anim_front_gba.png` en `icon_gba.png` (het icoon kijkt naar links, de front naar rechts).
+- **Verhouding:** front 44 × 47 px (h/b 1,07, staand); icoon 21 × 19 px (h/b 0,90, breder dan hoog).
+- **Kop:** in de front staat de kop bovenop een rechtopstaand lijf, met de kruin ruim boven de schouders. In het icoon zit de kop vóór aan het lijf, ongeveer op de hoogte van de rug; geen nek te zien. Kop ±40 % van de breedte (front ±32 %).
+- **Lijfas:** in de front verticaal. In het icoon liggend/diagonaal: kop voor en laag, achterkant met staartwaaier achter en hoog (de staart is het hoogste punt, rechtsboven).
+- **Rug en vleugel:** in de front domineert de gele borst/buik. In het icoon zie je vooral de rug, met de gevouwen vleugel als groot vlak over het midden; de buik is alleen een smalle rand onderaan.
+- **Poten:** in de front lange poten met tenen (±10 px). In het icoon korte stompjes direct onder de buik, geen dijen/scheenbenen.
+- **Kuif:** ligt in het icoon naar achteren over de bovenkant van de kop (we kijken op de kruin), niet rechtop.
+
+## Checklist (elk Gemini-resultaat, naast Pidgeotto)
+| # | Punt | Haalt het als |
+|---|---|---|
+| H1 | Rug zichtbaar | De rug (bruin) is het grootste zichtbare vlak; de buik is hooguit een strook onderaan |
+| H2 | Kop vóór, niet bovenop | De kop zit vóór aan het lijf, kruin (zonder kuif) hooguit iets boven de rug; geen zichtbare nek |
+| H3 | Liggende lijfas | Het figuur is minstens zo breed als hoog (zonder kuifpunt); de achterkant/staart staat hoger dan in de front |
+| H4 | Poten verkort | Alleen korte stompjes/voeten onder de buik; geen lange onderbenen zoals in de front |
+| H5 | Kruin zichtbaar | De kuif ligt naar achteren over de kop; we kijken op de bovenkant van de kop |
+| H0 | Herkenbaar Princadee | Kuif (gesloten, vlammend, paarse punt), gezicht en kleuren zoals de front; niets nieuws, geen balletje/chibi |
+
+## Ronde 1
+Opbouw: 1a = alleen camerawoorden; 1b = 1a met de camerawoorden vervangen door een beschrijving van wat zichtbaar is; 1c = 1b plus de vleugel dicht (zoals test P). Geen woord "icon" of "chibi" (route G: dan ontwerpt hij opnieuw); geen andere soort genoemd, geen tweede bijlage.
+
+### h_r1a (camerawoorden)
+```
+This is a Pokémon battle sprite of my creature. Draw the same creature again, in the same pose, but from a different camera position: a high-angle camera that looks down on it from above at about 45 degrees. Only the camera moves; the creature itself does not change. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the closed flaming crest. It has two wings: the near wing is folded against its side and the far wing is raised behind its head, exactly as in my image. It stands; it does not lie down or curl up. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
+
+Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
+```
+
+### h_r1b (beschrijven wat zichtbaar is, in plaats van de hoek)
+```
+This is a Pokémon battle sprite of my creature. Draw the same creature again, in the same pose, but seen from above, so that: we look down on the top of its head, with the crest lying back over it; we see its whole back from neck to tail; its belly is only a thin strip along the bottom; its head sits at the front end of its body, hardly higher than its back, with no neck showing; the tail end of its body is higher in the picture than its head; its legs look short and its feet are partly hidden under its belly. Only the viewpoint changes; the creature itself does not change. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the closed flaming crest. It has two wings: the near wing is folded against its side and the far wing is raised behind its head, exactly as in my image. It stands; it does not lie down or curl up. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
+
+Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
+```
+
+### h_r1c (1b + vleugel dicht)
+```
+This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of its head, with the crest lying back over it; we see its whole back from neck to tail; its belly is only a thin strip along the bottom; its head sits at the front end of its body, hardly higher than its back, with no neck showing; the tail end of its body is higher in the picture than its head; its legs look short and its feet are partly hidden under its belly. One pose change: it has two wings, and the far wing, which is raised in my image, is now folded down, so both wings lie closed along its back. Nothing else about the pose changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the closed flaming crest. It stands; it does not lie down or curl up. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
+
+Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
+```
+
+### Uitkomst ronde 1
+(volgt)

@@ -153,3 +153,8 @@ Conclusie na 4 rondes (11 prompts): beste = r2c/r3a (herhaalbaar). Vel: `h_vel_b
 Claude stelde voor: A) r3a als model, B) ronde 5 (lijf iets weggedraaid), C) "lukt niet" omdat Gemini een rechtopstaand dier niet kantelt.
 Jordi: "gemini kantelt het dier wel, alleen de kroon vindt hij lastig om te interpreteren, wat ik begrijp, want het is niet gedefinieerd hoe breed deze is, alleen bij 1c doet hij dat, omdat hij daar wat meer een kippen lichaam ervan maakt. Imo wijkt dit niet zo erg af van andere lange rechtopstaande pokemon, vergelijk het eens met decidueye?"
 Vergelijking (`h_vel_decidueye.png`): Decidueye front 1,42 → icoon 1,32: blijft lang en rechtop; kap + kop bovenaan ±de helft van de hoogte, gezicht eronder vrij, vleugels als mantel langs het lijf, korte poten. r3a (1,63) heeft dezelfde opbouw. Claude's conclusie "kantelt niet" klopte niet; de vergelijkingssoorten (Empoleon/Noctowl) waren gedrongener dan nodig voor een lange rechtopstaande soort.
+Claude (nagemeten): Decidueye verandert in het icoon weinig in hoek of pose; alleen verhoudingen (kap/kop groter, poten stompjes). r3a heeft geen echte hoek van bovenaf (front zonder vleugel 1,55, r3a 1,63; alleen de kruin is zichtbaar), maar bij deze bouw hoeft dat niet.
+Jordi: "ja je mag 3a dan vastleggen."
+
+## Uitkomst
+**Model voor het icoon: `h_r3a.png`** (4 rondes, 11 prompts; herhaalbaar: r2c ≈ r3a). Gezicht vrij, kruin zichtbaar, vleugel dicht, alleen voeten, staf blijft. Verhoudingen (kop groter, poten korter) doet het icoonrecept.

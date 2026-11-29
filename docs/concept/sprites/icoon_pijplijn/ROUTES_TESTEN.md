@@ -197,3 +197,4 @@ Opdracht Jordi: "Iconen, test H3: blinde proef van sjabloon v2 (icoon_pijplijn/R
 - Jordi over Yakuray: "yakuray is wel netjes he, geen kritiekpunten"
 - Tussendoor (Yakuray-front): "even heel iets anders, waarom heeft yakuray twee verschillende kleuren ogen?" · "ja, maak de linkse ook maar geel" · "daar heb ik overheen gekeken".
 - Jordi (Sputnot): "Nee dit is onderdeel van H3, sputnot moeten we ook een methode voor vinden"
+- Jordi (Sputnot prompt 2: hoek gelukt, antennes niet): "hij heeft moeite met de stokken/poten (geen idee hoe die heten)"

@@ -118,3 +118,5 @@ This is a Pokémon battle sprite of my creature. Draw the same creature again, s
 
 Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
 ```
+
+Jordi (tijdens ronde 3): "ja, ik wil er uiteindelijk wel naartoe dat ik niet 9 keer per design gemini prompts hoef te copy pasten he, dat is puur voor de test nu". Doel voor het rapport: één sjabloon per bouw dat zonder rondes werkt (1 prompt, hooguit 2–3 pogingen).

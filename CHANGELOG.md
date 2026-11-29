@@ -4275,3 +4275,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1030] - Iconen: Sputnot-model vastgelegd (29 nov)
 - `satelliet_lijn/fase1/icoon/gemini/h3_v2_a.png` (prompt 2: bol van boven, antennes naar achteren, 3 antennes) is het Sputnot-model; Jordi: "ja, leg v2_a maar vast". Kandidatenvel `h3_vel_kandidaten.png`.
+
+### [v0.0.1031] - Iconen: test H3 alle drie gelukt (29 nov)
+- Sputnot telt als gelukt met prompt 2 (voorwerpblok v2); Jordi: "sputnot is toch gewoon wel gelukt?". Rapport, ROUTES_TESTEN en log aangepast.

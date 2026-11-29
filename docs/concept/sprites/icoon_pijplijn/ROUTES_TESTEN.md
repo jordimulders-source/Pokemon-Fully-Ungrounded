@@ -191,7 +191,7 @@ Opdracht Jordi: "Iconen, test H2: kan Gemini ook Sunperor en Curiqui in de icoon
 
 ## Test H3 (blinde proef sjabloon v2: Kudoro, Sputnot, Yakuray; 29 nov)
 Opdracht Jordi: "Iconen, test H3: blinde proef van sjabloon v2 (icoon_pijplijn/RAPPORT_TEST_H2.md) op Kudoro (impala_lijn/kudu/af/kudu.png), Sputnot (satelliet_lijn/fase1/af/satelliet_fase1.png) en Yakuray (uku_pacha/af/uku_pacha.png). Alleen de kijkhoek, nog geen icoon bouwen." · "Geen tweede ronde: de uitkomst per soort is \"lukt in één prompt\" of \"lukt niet, omdat ...\"."
-**Uitkomst: Kudoro en Yakuray in één prompt; Sputnot (voorwerp) lukt niet** (6 prompts, 10 pogingen: óf de front, óf van boven met het oog onderaan en een wisselend aantal antennes). Logs: `HOEK_LOG.md` in `impala_lijn/kudu/icoon/gemini/`, `satelliet_lijn/fase1/icoon/gemini/`, `uku_pacha/icoon/gemini/`; rapport `RAPPORT_TEST_H3.md`.
+**Uitkomst: alle drie gelukt:** Kudoro en Yakuray in één prompt, Sputnot (voorwerp) met prompt 2 (voorwerpblok v2, model `h3_v2_a.png`); prompt 3–6 werden niet beter. Logs: `HOEK_LOG.md` in `impala_lijn/kudu/icoon/gemini/`, `satelliet_lijn/fase1/icoon/gemini/`, `uku_pacha/icoon/gemini/`; rapport `RAPPORT_TEST_H3.md`.
 - Jordi over Kudoro: "kudoro vind ik grotendeels non issues, als het design klopt en de hoek goed staat vind ik het prima, de hoorns zien er ook nog prima uit. Het gaat toch niet perfect naar een icoon vertalen. Kijk eens naar hoe Wyrdeer vertaald is, is dat consistent?"
 - Jordi over Sputnot: "Sputnot is volgens mij helemaal niet veranderd, dus daar is een andere prompt voor nodig."
 - Jordi over Yakuray: "yakuray is wel netjes he, geen kritiekpunten"
@@ -202,3 +202,4 @@ Opdracht Jordi: "Iconen, test H3: blinde proef van sjabloon v2 (icoon_pijplijn/R
 - Jordi (Sputnot prompt 4): "ik twijfel of hier het perspectief nog klopt? misschien het oog nu te ver naar beneden? dat doen magnemite en beldum ook niet." → gemeten: iconen oog 0,45–0,6 van de bol, Sputnot v2–v4 0,78–0,91.
 - Jordi (na prompt 6, Sputnot): "genoeg prompts gedaan nu, laten we evalueren, het wordt niet beter"
 - Sputnot-model: `satelliet_lijn/fase1/icoon/gemini/h3_v2_a.png`; Jordi: "hebben we niks bruikbaars voor sputnot?" · "ja, leg v2_a maar vast".
+- Jordi: "sputnot is toch gewoon wel gelukt?"

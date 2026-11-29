@@ -7,3 +7,11 @@ The attached image is my own design. Keep everything exactly the same: the black
 
 Change ONLY the two horns on the head: remove them. Instead, about 3 separate, sharp, floating shards hover just behind the head, made of the same glossy dark blue-black material and in the same style as the wing shards, with small gaps between them and the head, slightly pulled back toward the black core. They must not look like horns attached to the head.
 ```
+
+## Resultaat r4 (`r4.png`)
+Jordi: "hij heeft nu wel onnodig een mond toegevoegd".
+
+## r5 (bijsturen in hetzelfde gesprek)
+```
+Good. Keep everything exactly the same, including the new floating shards behind the head. Change ONLY the face: remove the orange mouth line completely, so the face has no visible mouth at all, only the two orange eyes. The snout is plain smooth dark blue-black.
+```

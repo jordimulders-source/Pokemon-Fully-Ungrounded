@@ -156,4 +156,6 @@ Conclusie Claude: (1) de front-versie is even goed (of even slecht) als de Gemin
 - Princadee, twee agents (Jordi's opdracht hierboven). Vel `icoon_pijplijn/test_P_princadee_vel.png` (`test_P_princadee_vel.py`).
   - `awki/icoon/p1_net/`: p1 netjes afgewerkt t.o.v. het model (eigen 22×21-reductie per kleurgroep uit `natief.png`, buik goud/oker i.p.v. citroengeel, kop per pixel naar het model, oog 2×2 met pupil, voeten, hoekpixels weg). Binnenlijnen 0,29 → 0,21, recht 0,36 → 0,00, trapjes 39 → 52. Keurder 6/10: herkenbaar, maar plomp naast echte vogeliconen, kop op 1× zwak.
   - `awki/icoon/p_pidgeotto/`: vorm, houding, omlijning en schaduw van het Pidgeotto-icoon, omgekleurd naar Princadee (pal5), kuif als één wig met paarse punt, oog 2×2 uit de front. 15/17 checks, recht 0,06, trapjes 52. Keurder 6,5/10: valt het minst op, maar oogt als "omgekleurde Pidgeotto/Spearow", kuif/staart druk gestreept.
-  - Keurder: beide als keuze voorleggen; bij één keuze p_pidgeotto (eis B). Jordi: (nog niet gezien)
+  - Keurder: beide als keuze voorleggen; bij één keuze p_pidgeotto (eis B).
+  - Jordi: "ik zie het hele probleem, keur ze maar af en rapporteer dat de hele poses niet kloppen, nu met de pidgeotto vergelijking zie je het perfect, de hele hoek is veel meer van bovenop".
+  - **Besluit:** p1_net en p_pidgeotto afgekeurd. Bevinding: de poses kloppen niet; de kijkhoek van een icoon is veel meer van bovenop dan die van de front (en van het compacte Gemini-model). Rapport: `RAPPORT_TEST_P.md`.

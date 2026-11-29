@@ -28,9 +28,25 @@ Werkvoorraad: `docs/concept/sprites/icoon_pijplijn/WACHTRIJ.md`. Opdracht voor e
 | 20 | Route O: Gemini-driekwartframe in overworldstijl als icoonbron (test O, Zapacha + Coathief) | Zapacha: "een andere interpretatie, wat meer op 4 poten staand dan onze sprite, niet heel slecht, maar voor dat specifieke ontwerp lukt het niet" · Coathief: "hallucineert gemini er meer een brilbeer hoofd op" | Route O niet voor slanke vormen. Wel bewezen en herbruikbaar: `icoon_pijplijn/kleur.py` (kleurvertaling, Jordi: "in alle andere afbeeldingen is geel nog geel") |
 | 21 | Omlijning boven 15 / onder 14 (regel uit de vanilla GBA-iconen, die de game niet toont) | Na de Gen 7–9-vergelijking (test A): "1 ja, maar pas zapacha maar niet meer aan" | Hele omtrek index 15, zoals alle in-game iconen (`icon.png`, Gen 1–9); `icoon_check.py` toetst dat, `o_naar_icoon.py` doet het standaard. Goedgekeurde iconen (Zapacha) niet aanpassen |
 | 22 | Een icoon perfect willen maken | "ze hoeven niet perfect te zijn, kijk bijv naar farigiraf, dat is ook geen mooi icoontje, maar dat maakt niemand uit. Ze moeten gewoon oke zijn en niet negatief opvallen" | Lat §1; een restpunt dat niet negatief opvalt (Cholucha iets hoekig) laten staan |
+| 23 | Route 2+ (test B): front per onderdeel verkleinen met losse factoren | Zapacha: "Zapacha is duidelijk minder mooi dan het goedgekeurde icoon, omdat de verhoudingen telkens net anders een beetje lijken af te wijken en het goedgekeurde icoon netjes en smooth is" · "vergelijk de staarten met de al bestaande staarten in pokemon van gen 7-9, evenals belijning en de vormen" | Staarten, belijning en vormen toetsen aan echte Gen 7–9-iconen (`icoon_pijplijn/staart_vergelijk.py`) |
+| 24 | Maatwerk per soort met krabbels van Jordi als uitweg | "maatwerk met krabbels wil ik echt niet gaan doen, dan zullen we een andere methode moeten gaan zoeken nog" | Lukt een recept niet: een andere methode zoeken via de ijking (§3), niet uitwijken naar krabbels |
+| 25 | Per soort itereren tot het goed is | "niet tot in den treurigheid itereren" | Iconen in bulk tot 80–90 %; Jordi loopt één vel door en zegt per vorm wat beter kan (§4) |
 
 ## 1. Lat
 "Shuppetto niveau is voor alle 119 prima, het hoeven geen geweldige icoontjes te zijn, herkenbaar en niet negatief opvallen is prima" (28 nov). Iconen zijn "minder belangrijk, maar het moet er wel zijn": zo weinig mogelijk werk voor Jordi en Claude. Kleine aanpassingen keuren is prima. "Ze hoeven niet perfect te zijn, zolang ze maar niet negatief opvallen ... maar ze moeten wel gewoon kloppen." Eis 0: hij lijkt op de front ("dat is het belangrijkste van de hele eisenlijst"). Consistent tussen de echte iconen, geen kunststuk.
+
+**Consistent, niet perfect (Jordi, 29 nov):** "ze hoeven niet perfect te zijn, wel consistent. Dat zit hem in dingen als niks kleiner dan 3 pixels dik (indien dat echt zo is) hetzelfde belijnd en gekleurd, smooth ronde vormen en niks hoekig en misschien nog andere consistenties die ik gemist heb". Meetbaar als consistentielijst (alle iconen hetzelfde; gemeten op de in-game `icon.png`, Gen 1–9):
+| # | Consistentie | Norm | Check |
+|---|---|---|---|
+| C1 | Geen deel dunner dan 3 px: ook een dunne staart of poot is lijn – kleur – lijn | dunne delen (strook ≤ 2 px, alleen lijn) ≤ 0,05 (Gen 7–9 mediaan) | `staart_vergelijk.py` (dunne delen) |
+| C2 | Zelfde belijning: omtrek 1 px, helemaal index 15, zonder inkepingen; weinig binnenlijnen | rand 100 % 15 (§0 nr. 21); binnenlijnen 0,09–0,26 | `icoon_check.py` |
+| C3 | Zelfde kleuring: 7–11 kleuren uit één icoonpalet, grote vlakken met 1–2 tinten, licht linksboven, hoofdkleur blijft | kleuren 6–11; palet = hoofdkleur | `icoon_check.py`, paletregel §2 |
+| C4 | Smooth en rond, niets hoekig | recht ≤ 0,27, trapjes ≥ 46 (mediaan 52) | `hoekig_meet.py` |
+| C5 | Zelfde maat en plek | hoogte volgens fronthoogte (±3), onderkant y 27–30, midden x 15 | `icoon_check.py` |
+| C6 | Zelfde verhoudingen per bouw: grote kop, compact lijf, korte poten | factoren uit `REGELS_PER_BOUW.md`, één set per bouw | handmatig op het vel |
+| C7 | Ogen leesbaar | pupil of glans zichtbaar (§0 nr. 6) | handmatig op het vel |
+| C8 | Zelfde frame 2 | bovenkant 1 px omlaag, voeten blijven | `icoon_check.py` |
+C1, C6 en C7 zijn aanvullingen van Claude op Jordi's lijst ("misschien nog andere consistenties"); C1 en C6 nog niet in één script.
 
 ## 2. Recepten (wat bewezen is; per soort vastgelegd in WACHTRIJ.md)
 Uitgangspunt (Jordi, 29 nov): "1 methodiek die voor alle vormen werkt gaat niet lukken denk ik". De werkwijze (§0, ijking, stappen, grenzen) is voor alle soorten gelijk; het recept verschilt per vormklasse (route 1, massief, slank, recht kijkend), vastgelegd per soort in WACHTRIJ.md.
@@ -61,7 +77,7 @@ Een idee om het beter of sneller te doen wordt nooit meteen op de wachtrij gezet
 | 3 | `icoon_check.py` + `hoekig_meet.py`; elk NEE met reden | script | rapport in NOTITIES |
 | 4 | Eén blik op 8× naast de front en 1× tussen echte iconen: eis 0, pupil, schaduw, geen rechte stukken, geen losse pixels | Claude | — |
 | 5 | Bij twijfel een verse keurder met §0 | agent | PASS of punten |
-| 6 | Jordi: één vel per gesprek, alleen af-kandidaten; krabbel = pixel voor pixel | Jordi | akkoord of punten |
+| 6 | Jordi: één vel met een hele lijst iconen die 80–90 % kloppen; hij zegt **per vorm** wat beter kan (Jordi, 29 nov); dat wordt een regel in het script en geldt voor alle soorten van die vorm; één reparatieronde, niet "tot in den treurigheid itereren" | Jordi | punten per vorm |
 | 7 | `icoon/af/` (icon.png 32×64, 2 frames, modus P, index 0 transparant; `icon_anim.gif`), palet in NOTITIES, `wachtrij.py`, changelog, push | Claude | — |
 Frame 2: bovenkant 1 px omlaag, voeten blijven ("alle sprites doen hetzelfde!").
 
@@ -82,5 +98,6 @@ Frame 2: bovenkant 1 px omlaag, voeten blijven ("alle sprites doen hetzelfde!").
 ## 7. Gereedschap
 - `icoon_pijplijn/wachtrij.py` → `WACHTRIJ.md`; `SESSIE.md` = opdracht voor een uitvoerend gesprek.
 - `rug_icoon_studie/per_bouw/REGELS_PER_BOUW.md` (recept per bouw, 55 Gen 3-paren gemeten: vis/bol/object bijna verkleining; vogel/tweevoeter/plant/viervoeter chibi, kop ×1,25 breed ×1,45 hoog; attributen schalen met de kop; lange dunne delen ×0,3–0,65, ≥ 2 px). Echte GBA-icoonpalet = eerste waarde van `iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? x : y`.
-- `icoon_proefrit/route1.py`, `route2.py`, `schaduw.py`; `rug_icoon_studie/icoon_check.py`, `vorm_meet.py`, `hoekig_meet.py`.
+- `icoon_proefrit/route1.py`, `route2.py`, `schaduw.py` (optioneel `masker` + `aandeel`: schaduw per onderdeel); `rug_icoon_studie/icoon_check.py`, `vorm_meet.py`, `hoekig_meet.py`.
+- Kandidaat (test B, nog niet goedgekeurd): `icoon_pijplijn/delen_naar_icoon.py` (front per onderdeel verkleinen, 3 varianten kopfactor) + `b_vel.py`. Let op: `kleur.py` kan een donkere hoofdkleur naar grijs 14 sturen (Coathief); dan per soort `vast` in de kleurconfig.
 - Naslag/vervallen: `icoon_pijplijn/prompt.py` en `model_naar_icoon.py` (route G; de natief-raster- en reductiestappen zijn herbruikbaar voor route 3).

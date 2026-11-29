@@ -4184,3 +4184,19 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Met die merge kwam ook het parallelle iconenwerk van `main` (27 nov, `graphics_proef/`, `rug_icoon_studie/per_bouw/REGELS_PER_BOUW.md`) binnen. Gumfish-icoon (af volgens Jordi, 27 nov) gekopieerd naar `blobfish/icoon/af/icon.png`, zodat de wachtrij hem telt.
 - `WACHTRIJ.md`: massief → route G+ (60 open), slank wacht op test B (56 open); 16 af.
 - Changelog: de iconensecties van deze branch (vroeger v0.0.943–0.0.961 en v0.0.987–0.0.990, botsend met `main`) hernummerd naar v0.0.987–0.0.1009.
+### [v0.0.1011] - Iconen: test B (route 2+, front per onderdeel verkleinen) op Zapacha en Coathief (29 nov)
+- `claude/jolly-pascal-qcslsh` gemerged (kleur.py e.d.).
+- Nieuw: `docs/concept/sprites/icoon_pijplijn/delen_naar_icoon.py`: kleur.py op de hele front, onderdelen (polygonen) met eigen factor rond hun aanhechtpunt (kop ×1,13 / 1,25 / 1,40 = varianten A/B/C, staart/poten volgens de meetstudie), oog 1-op-1, minst hoekige rasterfase, schaduw.py per onderdeel. Vel: `b_vel.py` → `icoon_pijplijn/test_B_vel.png`.
+- `icoon_proefrit/schaduw.py`: optionele `masker` en `aandeel` per groep (schaduw per onderdeel); zonder die velden werkt hij als voorheen.
+- Uitvoer: `viscacha/icoon/b1/`, `coathief/icoon/b1/` (config, icon_A/B/C, gifs, rapport). Geen pixelfixes.
+- Eigen oordeel: Zapacha herkenbaar en rond (B en C halen de normen), zwakker dan het goedgekeurde icoon; Coathief herkenbaar maar te hoekig, en kleur.py maakte het bruine lijf grijs (per soort opgelost met `vast`). Jordi's oordeel volgt; uitkomst in `ROUTES_TESTEN.md`.
+
+### [v0.0.1012] - Iconen: test B vergeleken met Gen 7–9-iconen (29 nov)
+- Jordi over test B: "Zapacha is duidelijk minder mooi dan het goedgekeurde icoon, omdat de verhoudingen telkens net anders een beetje lijken af te wijken en het goedgekeurde icoon netjes en smooth is"; in §0 als nr. 21.
+- Nieuw: `icoon_pijplijn/staart_vergelijk.py` + vel `staart_vergelijk.png` (18 Gen 7–9-iconen met staart naast Zapacha/Coathief, met recht/trapjes/omlijning/dunne delen). Uitkomst in `ROUTES_TESTEN.md`: echte staarten en poten houden altijd een kleurstreep tussen twee lijnen (≥ 3 px breed) en een gladde omtrek; route 2+ niet.
+
+### [v0.0.1013] - Iconen: test B verwerkt, consistentielijst, test 2++ klaar (29 nov)
+- `claude/sharp-volta-kyx8u9` (test B) gemerged; zijn §0-regel is nr. 23 geworden (botste met nr. 21 van test A).
+- Jordi: "ze hoeven niet perfect te zijn, wel consistent. Dat zit hem in dingen als niks kleiner dan 3 pixels dik (indien dat echt zo is) hetzelfde belijnd en gekleurd, smooth ronde vormen en niks hoekig en misschien nog andere consistenties die ik gemist heb" → consistentielijst C1–C8 met normen en checks in §1 van `ICOON_WERKWIJZE.md` (C1, C6, C7 aangevuld door Claude).
+- Jordi: "maatwerk met krabbels wil ik echt niet gaan doen" (§0 nr. 24) · "als er een hele lijst aan icoontjes af is die 80-90% kloppen, dat ik een vel doorloop en per vorm aangeef wat er nog kan verbeteren, maar niet tot in den treurigheid itereren" (§0 nr. 25; §4 stap 6: keuren per vorm, één reparatieronde als scriptregel).
+- Test 2++ (slank, geen Gemini) klaargezet in `ROUTES_TESTEN.md`: route 2+ met dunne delen ≥ 3 px, omtrek glad langs de front, één set factoren per bouw; op Zapacha, Coathief, Princadee en Kadabra (regional).

@@ -90,3 +90,4 @@ Inspiratie (Quechua): amaru = de mythische slang van de Inca's; machay = grot (i
 ## Ronde 4 besloten (28 nov)
 Saunowman (sneeuwmonster fase 2), Yakuray (Uku Pacha). Alle soorten hebben nu een naam.
 - Jordi (29 nov): "malwyrm moet toch een andere naam, want we hebben ook al pyrowyrm" → glitch fase 3 weer open; ronde 5: Bluescreen · Kernelpanic · Fatalerror · Wormware · Trojanova · Rootkit.
+- Jordi: "nee ik vind het teveel 2 samengestelde woorden" → ronde 6 (versmolten woorden): Corrupede · Viralisk · Hexploit · Viruptor · Malvira.

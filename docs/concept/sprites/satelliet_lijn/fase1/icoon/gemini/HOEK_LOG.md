@@ -60,4 +60,16 @@ Same art style as my image: Gen 3 pixel art with a dark outline and shading (lig
 ```
 
 ## Uitkomst prompt 3
+Eén poging (`h3_v3_a.png`). Bol goed (bovenkant groot, naad laag, oog laag), vier antennes met ruimte, maar in de front-waaier: de onderste komt uit een zichtbaar voetje en wijst omlaag, wat niet past bij kijken van boven.
+Jordi: "wat vind je? zitten dte poten nu logisch? voor mijn gevoel klopten ze in de vorige ronde wat beter voor de hoek die we willen, plus wat makkelijker om een icoon van te maken, maar het hoofd klopt hier nu wel goed"
+Claude eens: de antennes van prompt 2 (alle naar achteren, rechtsboven) horen bij de hoek; die van prompt 3 komen uit de front.
+
+## Prompt 4 (bol van prompt 3 + antennes naar achteren/rechtsboven als open waaier, elk met eigen steilheid; resultaten `h3_v4_a/b/c.png`)
+```
+This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of its round body, so the top of the ball is the biggest part of the picture; the seam around the ball is now a curve low on the ball, below the middle; its eye sits low on the front of the ball, looking left and slightly up at us. Because we look from above, its four antennas all point backwards, away from us, to the upper right, spread out like an open fan with clear space between them: the first one runs along the top of the ball and is the steepest; the second comes from the small foot at the upper right of the ball; the third comes from the right side of the ball; the fourth comes from the lower right of the ball and is the flattest, pointing almost straight to the right. It has exactly four antennas, each as long and as thick as in my image; they do not touch each other. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the small feet where the antennas join the ball, and the eye, which stays visible. It floats in the air; it does not tilt over or roll. The eye stays clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
+
+Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
+```
+
+## Uitkomst prompt 4
 (volgt)

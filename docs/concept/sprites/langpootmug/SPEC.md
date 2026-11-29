@@ -1,0 +1,11 @@
+# Langpootmug (fase 1 van langpootmug → hooiwagen)
+
+Besluiten en citaten: `docs/concept/IDEEEN.md` → "Early route bug + tweede Dragon-lijn" (29 nov).
+
+- **Type:** puur Bug. Redelijk early route; evolueert tussen lv 20 en 30 in de hooiwagen (Bug/Ground, vreedzame boer die ploegt met zijn eigen poten).
+- **Concept (Jordi):** misbegrepen, "beetje absol achtig": men heeft een slecht gevoel bij deze dieren, maar het zijn vreedzame Pokémon. De langpootmug is nog geen boer.
+- **Design:** L1 + L2 (Jordi: "L1 en L2 zijn leuk"): slungel die nog niet in zijn lijf past (groot rond hoofd met grote ogen, knokige knieën, poten die alle kanten op bungelen) en de bange (hij is zelf het bangst, grote schuwe ogen; laat poten achter als hij schrikt = Pokédex-tekst, niet in de sprite).
+- **Eisen (Jordi):** lijf groot genoeg en ogen leesbaar, "want het is een pokemon".
+- **Sprite-aanpak poten:** ≥ 2 px, knieknobbels, verre poten hoger en in schaduwtint, schone diagonalen, niet vóór een donker vlak.
+- **Overzichtsvel (Jordi):** "Als we klaar zijn met deze designs mogen ze op het spritevel na Cuychu komen" (langpootmug en hooiwagen).
+- **Niet besloten (Claude-voorstellen, niet in de prompt):** halters als detail, aardetinten van de emelt, kleuren.

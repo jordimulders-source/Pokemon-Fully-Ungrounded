@@ -3926,3 +3926,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.951] - Langpootmug Bug, hooiwagen Bug/Ground (29 nov)
 - Besloten (Jordi): langpootmug puur Bug en nog geen boer; hooiwagen Bug/Ground, ploegt met zijn eigen poten. In `IDEEEN.md` en `TODO.md`, met designvoorstellen voor de langpootmug (open).
+
+### [v0.0.952] - Langpootmug: SPEC en Gemini-startprompt (29 nov)
+- `docs/concept/sprites/langpootmug/SPEC.md` en `gemini/PROMPT.md` (L1 slungel + L2 de bange, Jordi). Langpootmug en hooiwagen komen op het overzichtsvel na Cuychu als ze af zijn (Jordi).

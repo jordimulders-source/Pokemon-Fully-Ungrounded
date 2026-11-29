@@ -4208,4 +4208,4 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1015] - Iconen: test 2++ (route 2+ met vaste regels C1/C4/C6) (29 nov)
 - `icoon_pijplijn/delen_naar_icoon.py` herschreven: onderdelen met een type en één vaste factorset per bouw (C6, geen factoren per onderdeel), dunne aanhangsels in de front dikker langs de middellijn vóór het verkleinen (C1), overbemonsterde reductie + gelogde gladregels voor hapers/inkepingen/trapjes (C4), rand 15, oog 1-op-1, palet per soort met reden.
 - Getest op Zapacha, Coathief, Princadee en Kadabra (regional): `*/icoon/b2/`, vel `icoon_pijplijn/test_2pp_vel.png`. Rechte stukken overal binnen de norm, trapjes nergens (40–45 tegen ≥ 46); keurder-agent alle vier NEE; Zapacha haalt de ijking niet. Uitkomst en cijfers in `ROUTES_TESTEN.md`; besluit bij Jordi.
-
+- Jordi: "ja ook voor het oog zijn dit echt geen mooie sprites en ze halen de 6-7/10 ranking niet". Route 2++ vervalt (ICOON_WERKWIJZE §0 nr. 27); slank heeft nog geen route.

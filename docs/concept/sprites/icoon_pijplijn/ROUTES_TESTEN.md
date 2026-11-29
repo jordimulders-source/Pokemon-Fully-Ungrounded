@@ -201,3 +201,4 @@ Opdracht Jordi: "Iconen, test H3: blinde proef van sjabloon v2 (icoon_pijplijn/R
 - Jordi (Sputnot prompt 3): "voor mijn gevoel klopten ze in de vorige ronde wat beter voor de hoek die we willen, plus wat makkelijker om een icoon van te maken, maar het hoofd klopt hier nu wel goed"
 - Jordi (Sputnot prompt 4): "ik twijfel of hier het perspectief nog klopt? misschien het oog nu te ver naar beneden? dat doen magnemite en beldum ook niet." → gemeten: iconen oog 0,45–0,6 van de bol, Sputnot v2–v4 0,78–0,91.
 - Jordi (na prompt 6, Sputnot): "genoeg prompts gedaan nu, laten we evalueren, het wordt niet beter"
+- Sputnot-model: `satelliet_lijn/fase1/icoon/gemini/h3_v2_a.png`; Jordi: "hebben we niks bruikbaars voor sputnot?" · "ja, leg v2_a maar vast".

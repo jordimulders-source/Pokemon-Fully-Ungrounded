@@ -4272,3 +4272,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1029] - Iconen: test H3 Sputnot geëvalueerd (29 nov)
 - Sputnot (voorwerp) lukt niet via de kijkhoekprompt: 6 prompts, 10 pogingen; Gemini geeft óf de front, óf een bovenaanzicht met het oog onderaan (0,78–0,91 van de bol; echte ronde iconen 0,45–0,6) en 2–5 antennes. Jordi: "genoeg prompts gedaan nu, laten we evalueren, het wordt niet beter"
 - Rapport, ROUTES_TESTEN en Sputnot-log bijgewerkt; vergelijkingsvel `satelliet_lijn/fase1/icoon/gemini/h3_vel_rond.png` (alle pogingen + Magnemite, Beldum, Meltan). Bron voor het Sputnot-icoon (front of `h3_v2_a`) wacht op Jordi.
+
+### [v0.0.1030] - Iconen: Sputnot-model vastgelegd (29 nov)
+- `satelliet_lijn/fase1/icoon/gemini/h3_v2_a.png` (prompt 2: bol van boven, antennes naar achteren, 3 antennes) is het Sputnot-model; Jordi: "ja, leg v2_a maar vast". Kandidatenvel `h3_vel_kandidaten.png`.

@@ -105,3 +105,5 @@ Bruikbare kandidaten voor het icoon: de front zelf (zoals Magnemite/Meltan: geen
 ## Kandidaten op icoonmaat (Jordi: "hebben we niks bruikbaars voor sputnot?")
 Vel `h3_vel_kandidaten.png`: front, v2_a, v2_b, v3_a, v4_a groot en verkleind tot ±28 px (alleen een kijkhulp met gewone verkleining, geen icoon).
 Claude: v2_a leest op icoonmaat het best (bol van boven, oog groot en duidelijk, antennes naar achteren; 3 i.p.v. 4 antennes valt op 28 px nauwelijks op, vereenvoudiging zoals het Wyrdeer-gewei). v4_a: oog verdwijnt bijna op icoonmaat. v3_a: leesbaar, maar onderste antenne omlaag past niet bij de hoek. Voorstel: v2_a als model.
+
+**Vastgelegd (Jordi: "ja, leg v2_a maar vast"): model = `h3_v2_a.png`.**

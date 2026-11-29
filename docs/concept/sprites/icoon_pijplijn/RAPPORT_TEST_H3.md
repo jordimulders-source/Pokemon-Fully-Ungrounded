@@ -9,7 +9,7 @@ Branch: `claude/focused-feynman-dzmy3m`. Opdracht (Jordi): sjabloon v2 (`RAPPORT
 | Poseverandering | geen (niets uitstekends dat dicht kan) | geen | gevorkte nek omlaag |
 | Vergelijking | Sawsbuck, Stantler, Wyrdeer | Magnemite, Beldum, Bronzor | Arbok, Zweilous, Seviper |
 | Gemeten | h/b 1,25 → 1,14; poten 0,23 → 0,17 | h/b 0,89 → 0,89 | h/b 0,97 → 0,95 |
-| Uitkomst | **lukt in één prompt** | **lukt niet** (6 prompts, 10 pogingen) | **lukt in één prompt** |
+| Uitkomst | **lukt in één prompt** | **lukt niet** (6 prompts, 10 pogingen); model `h3_v2_a.png` vastgelegd | **lukt in één prompt** |
 | Jordi | "kudoro vind ik grotendeels non issues, als het design klopt en de hoek goed staat vind ik het prima, de hoorns zien er ook nog prima uit. Het gaat toch niet perfect naar een icoon vertalen. Kijk eens naar hoe Wyrdeer vertaald is, is dat consistent?" | "Sputnot is volgens mij helemaal niet veranderd, dus daar is een andere prompt voor nodig." | "yakuray is wel netjes he, geen kritiekpunten" |
 
 ## Wat sjabloon v2 nog mist, per bouw
@@ -23,11 +23,11 @@ Branch: `claude/focused-feynman-dzmy3m`. Opdracht (Jordi): sjabloon v2 (`RAPPORT
   - prompt 5 (oog net onder het midden): weer de front;
   - prompt 6 (geen kijkhoek, alleen antennes naar achteren): front met 5 antennes.
   - Patroon: Gemini koppelt bij een bol "van boven" aan "oog onderaan"; zonder die koppeling tekent hij de front. Echte ronde iconen (Magnemite ±0,45, Meltan ±0,5, Beldum ±0,6 oog in de bol) tonen geen kijkhoek: oog in het midden, de vorm draait of ligt anders. Aantal dunne uitsteeksels is bij Gemini niet stabiel (2–5).
-  - Gevolg voor het sjabloon: voorwerpen niet via de Gemini-kijkhoekstap; bron = de front zelf (zoals Magnemite/Meltan) of een gekozen poging, beslist per soort.
+  - Gevolg voor het sjabloon: voorwerpen niet via de Gemini-kijkhoekstap; bron = de front zelf (zoals Magnemite/Meltan) of een gekozen poging, beslist per soort (Sputnot: `h3_v2_a.png`, prompt 2).
 - **Algemeen:** de keuze van het blok is uit de front af te lezen (staat het dier op poten, is het een slang/kruiper, is het een voorwerp); één prompt per soort lukte bij 2 van 3 bouwvormen. Te weinig pogingen om iets over herhaalbaarheid te zeggen (één per soort).
 - **Eigen invulling van Claude vermijden in de prompt:** in de Yakuray-prompt stond eerst "calm look" (niet door Jordi gezegd); vervangen door wat zichtbaar is ("closed mouth").
 
 ## Open
-- Sputnot: bron kiezen (front of `h3_v2_a.png`); Jordi: "Nee dit is onderdeel van H3, sputnot moeten we ook een methode voor vinden" · "genoeg prompts gedaan nu, laten we evalueren, het wordt niet beter".
+- Sputnot: model `h3_v2_a.png` vastgelegd (Jordi: "ja, leg v2_a maar vast"; 3 i.p.v. 4 antennes, oog laag, leest op icoonmaat het best); Jordi: "Nee dit is onderdeel van H3, sputnot moeten we ook een methode voor vinden" · "genoeg prompts gedaan nu, laten we evalueren, het wordt niet beter".
 - Ronde soorten (Cuyby) en vormloze (Gumfish) blind toetsen; verwachting na Sputnot: ook daar geen kijkhoek via Gemini.
 - `prompt.py` uitbreiden met de blokken viervoeter, slang en (na de proef) voorwerp.

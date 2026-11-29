@@ -4229,3 +4229,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1019] - Iconen: route P (compacte pose) klaargezet (29 nov)
 - Jordi: "de icoontjes makkelijker te maken zouden zijn als de poses wat simplistischer worden, bijvoorbeeld princadee is telkens niet mooi door de geheven vleugel". Nagekeken op 16 Gen 7–8-soorten (`icoon_pijplijn/pose_front_vs_icoon_gen7_9.png`): uitgespreide poses worden in het icoon compact (Braviary, Hawlucha, Talonflame vleugels in; Decidueye hurkt; Lycanroc zit), compacte soorten houden hun pose.
 - Route P: Gemini zet de soort in een compacte pose op frontmaat (prompt `compact` in `prompt.py`), vulgraad ≥ 0,55, dan het goedgekeurde G+-recept voor massief. Prompts voor Zapacha, Coathief en Princadee (`PROMPT_compact.md`); testopdracht in `ROUTES_TESTEN.md`.
+
+### [v0.0.1020] - Iconen: route P met één poseverandering per soort (29 nov)
+- Jordi: "Gemini maakt ze nu allemaal opgekropt liggend". Oorzaak: onze prompt ("compact resting pose ... everything held close"). Prompt `compact` in `prompt.py` vraagt nu één benoemde poseverandering per soort en verbiedt liggen/opkrullen; nieuwe prompts voor Zapacha, Coathief, Princadee.
+- Selectie (Jordi: "welke pokemon een pose verandering nodig zouden hebben"): alleen slanke soorten, alleen het deel dat van het lijf af steekt (geheven vleugel, opgeheven poot, hoge staart); Claude per soort één regel in NOTITIES; massief houdt de pose. In `ROUTES_TESTEN.md`.

@@ -13,12 +13,13 @@ soort=front.split('/af/')[0] if '/af/' in front else os.path.dirname(front)
 G=SP+soort+'/icoon/gemini/'; os.makedirs(G,exist_ok=True)
 w=Image.new('RGBA',(64*8,64*8),(255,255,255,255)); w.alpha_composite(im.resize((512,512),0)); w.convert('RGB').save(G+'front_8x.png')
 
-if houding=='compact':   # route P: Gemini zet de soort in een eenvoudiger, compacte pose op frontgrootte (Jordi, 29 nov)
+if houding=='compact':   # route P: Gemini verandert alleen het uitstekende deel van de pose, op frontgrootte (Jordi, 29 nov)
+    wijz=sys.argv[4] if len(sys.argv)>4 else ''   # 4e argument: de ene poseverandering, per soort door Claude
     txt=f"""# Gemini-opdracht route P (compacte pose op frontgrootte) — gegenereerd door `icoon_pijplijn/prompt.py`
 Front {fh} px hoog. Doel: dezelfde soort in een eenvoudiger, compacte pose zoals Gen 7–9-iconen dat doen (Braviary, Hawlucha, Talonflame: vleugels dicht), op frontmaat; daarna het G+-recept voor massieve vormen. Controle: vulgraad van het model ≥ 0,55.
 Nieuw gesprek, één bijlage: `front_8x.png`. Resultaat opslaan als `r1_compact.png` in deze map.
 
-> This is a Pokémon battle sprite of my creature. Draw the same creature again in a simpler, more compact resting pose, the kind of pose Pokémon use in their small menu icons: three-quarter view facing left, everything held close to the body, nothing spread out or raised. Keep its own body shape, head and proportions; only change the pose of the parts that stick out.{(' Keep exactly the same design and colors: '+'; '.join(kenm)+'.') if kenm else ' Keep exactly the same design and colors.'} The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
+> This is a Pokémon battle sprite of my creature. Draw the same creature again with one small change to its pose, so it reads better as a small menu icon: {wijz} Keep everything else exactly as in my image: the same standing pose, three-quarter view facing left, the same body shape, head and proportions. It does not lie down and does not curl up.{(' Keep exactly the same design and colors: '+'; '.join(kenm)+'.') if kenm else ' Keep exactly the same design and colors.'} The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
 >
 > Same size and same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), about {fh} pixels tall on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
 

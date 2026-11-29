@@ -5,7 +5,7 @@ Stappen (allemaal automatisch, elke ingreep gelogd):
  3. exacte k×k-reductie (k = 2 tenzij de maat iets anders vraagt): omlijning wint bij >= helft, anders meerderheid;
     in een oogvak wint de pupil bij >= 1 en een glanspixel blijft (het oog is altijd een uitzondering);
  4. opschonen: alleen losse pixels weg en omlijning dicht (boven 15, onder 14);
- 5. plaatsen (onderkant y 29, midden x 15), frame 2 = bovenkant 1 px omlaag, voeten blijven;
+ 5. plaatsen (onderkant y 29, midden x 15), frame 2 = frame2.py (lijf 1 px omlaag, onderste 4 rijen blijven, zoals Tranquill);
  6. icoon_check.py + vel (model | front | icoon 8× f1/f2 | 1× tussen echte iconen).
 python3 docs/concept/sprites/icoon_pijplijn/model_naar_icoon.py <soortmap>/icoon/config.json
 config.json (paden relatief aan de repo-root):
@@ -89,7 +89,7 @@ for j,i in zip(*np.nonzero(rand)):
 # 5. plaatsen + frame 2
 ys2,xs2=np.nonzero(c); c=c[ys2.min():ys2.max()+1,xs2.min():xs2.max()+1]; h,w=c.shape
 f1=np.zeros((32,32),np.uint8); oy=max(0,30-h); ox=max(0,16-(w+1)//2); f1[oy:oy+h,ox:ox+w]=c[:32-oy,:32-ox]
-top,bot=oy,oy+h-1; f2=np.zeros_like(f1); f2[top+1:bot]=f1[top:bot-1]; f2[bot]=f1[bot]
+import sys as _s, os as _o; _s.path.insert(0,_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'')); import frame2; f2=frame2.maak(f1)  # Tranquill-regel (Jordi 29 nov)
 out=np.vstack([f1,f2]); im=Image.fromarray(out,'P'); im.putpalette(IP.astype(int).flatten().tolist()+[0]*720); im.save(U+'icon.png',transparency=0)
 fr_im=[Image.fromarray(f,'P') for f in (f1,f2)]
 for f in fr_im: f.putpalette(IP.astype(int).flatten().tolist()+[0]*720)

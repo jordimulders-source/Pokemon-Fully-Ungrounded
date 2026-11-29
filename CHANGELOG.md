@@ -4250,3 +4250,13 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1024] - Iconen: test P verwerkt, test H klaar (29 nov)
 - `claude/vigilant-brahmagupta-seeb1p` (test P) gemerged. In de werkwijze verwerkt (het testgesprek mocht dat niet): §1 lat A/B voorop ("A) de pokemon herkenbaar is en B) niet negatief opvalt"; meetpunten wegen minder), §0 nr. 28 kijkhoek van bovenaf ("de hele hoek is veel meer van bovenop"), §0 nr. 29 afwijkende pose niet afkeuren alleen om de afwijking.
 - Test H: alleen onderzoeken of Gemini Princadee in de juiste kijkhoek kan zetten (Jordi: "we gaan hier puur princadee voor gebruiken"); voorstelprompt `awki/icoon/gemini/PROMPT_hoek.md`. Coathief p1 blijft optie.
+
+### [v0.0.1025] - Iconen: test H (kijkhoek van bovenaf) geslaagd (29 nov)
+- Test H op Princadee: Gemini zet de soort in de icoonhoek (van bovenaf, zoals het Pidgeotto-icoon). Checklist H0–H5, 2 rondes, 6 prompts; h_r2b gekozen (Jordi: "voor het blote oog is het ook B", "met vlag en wimpel is geslaagd"). Log en sjabloon `awki/icoon/gemini/HOEK_LOG.md`, rapport `icoon_pijplijn/RAPPORT_TEST_H.md`, uitkomst in `ROUTES_TESTEN.md`, les in `GEMINI.md`.
+- A/B-test van de ijkpunten gestart: icoon van r2b volgens het G+-recept (`awki/icoon/h_ijk/`) en een vrije vertaling (`awki/icoon/h_vrij/`).
+
+### [v0.0.1026] - Iconen: Princadee-icoon uit de icoonhoek, frame 2-regel (29 nov)
+- A/B van r2b: A (ijkpunten, G+-recept) wint van B (vrij); Jordi: "A is op alle fronten beter. Hele nette vertaling van r2b" · "Ik vind b ook niet herkenbaarder".
+- A afgewerkt tot `awki/icoon/h_ijk2/` (snavel, pupil, klauwen); Jordi: "frame 1 vind ik goedgekeurd".
+- Frame 2 voortaan zoals de in-game iconen: lijf 1 px omlaag, onderste 4 rijen (voeten) blijven (`icoon_pijplijn/frame2.py`, in `o_naar_icoon.py` en `model_naar_icoon.py`); Jordi: "zoals tranquill". ICOON_WERKWIJZE §0 nr. 30 en C8 bijgewerkt.
+

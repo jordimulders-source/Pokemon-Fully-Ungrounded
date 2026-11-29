@@ -1,0 +1,42 @@
+Princadee party-icoon, vrije vertaling van gemini/h_r2b.png (29 nov)
+
+Wat maakt een icoon goed (eigen opvatting, na het bekijken van Pidgeotto, Fletchinder, Staravia,
+Tranquill, Corvisquire, Taillow, Swellow, Spearow, Fearow, Torchic):
+- Op 1x moet je de soort aan kleurvlakken herkennen: een paar grote, duidelijke kleurzones in plaats van
+  veel tussentinten. Bij vogels: kop/gezicht links met een helder oog en snavel, lijf in het midden,
+  één opvallend kenmerk (kuif, staart) dat boven het silhouet uitsteekt.
+- Een volledige donkere omlijning (rand 1 px) rondom, binnenlijnen alleen waar delen elkaar overlappen.
+- Maat past bij de rest van de box: vogels van een middenfase zijn ±20-26 px breed en ±18-22 px hoog,
+  onderin het vak, met lucht erboven.
+- Frame 2 is een kleine beweging; voor een vliegende vogel is 1 px op en neer genoeg.
+
+Methode
+1. s1_natief.py: r2b heeft een raster van 16 px (gemeten); per cel de mediaan van het midden -> 64x64 natief.
+2. s2_klassen.py: elke natieve pixel naar een index van pal5 via vaste ankers per kleurgroep
+   (zwart->15, donkerbruin->14, middenbruin->6, donkerrood->14 (schaduw in de staart/kuif),
+   rood->10, oranje->13, goudgeel->8, lichtgeel->9, buikgoud->7, wit->3, lichtgrijs->2, paars->11/12).
+3. s3_reductie.py: oppervlakte-stemming naar schaal 0,55 (48x38 natief -> 26x21). Dekkend bij >=50%,
+   kleur = gewogen meerderheid, wit en paars tellen dubbel (kleine kenmerken), op de rand wint zwart bij >=25%.
+   Vier rasterverschuivingen en schalen 0,5-0,7 vergeleken; 0,65 was te groot naast echte vogeliconen,
+   0,5 verloor het oog; 0,55 met verschuiving 0 had het helderste oog (rood, glans, pupil zoals het model).
+4. s4_rand.py: het model is rondom zwart omlijnd; die lijn verdwijnt bij verkleinen, dus elke dekkende
+   randpixel wordt 15 (behalve de paarse kuifpunt, die in het model ook deels zonder lijn is).
+5. s5_icoon.py: pixelfixes (hieronder), plaatsen in 32x32 (gecentreerd, onderkant op rij 28),
+   frame 2 = hetzelfde beeld 1 px lager (op-en-neer). Uitvoer icon.png, icon_8x.png, vel.png.
+
+Palet: pal5 (index 5 in graphics/pokemon/icon_palettes/), ongewijzigd. Gekozen omdat het als enige
+bruin (180,131,90), tan, twee gelen, rood, oranje én paars/lila heeft. Gebruikt: 2,3,6-15.
+Beperking van het palet: er is geen donkerbruin, dus de donkere rug wordt middenbruin met grijze (14)
+schaduw, en de donkerrode strepen in staart en kuif worden grijs (14).
+
+Pixelfixes (gelogd, beide volgen het model)
+- icoon (rij 10, kol 5 in de 26x21-uitsnede = icon.png frame 1 x8,y18): wit -> 15. Zwarte oogrand onder de glans (model natief
+  rij 32, x20-22) ging op in de witte wang; nu staat het oog los van de wang.
+- (rij 11, kol 1 = icon.png x4,y19): bruin -> lichtgrijs 2. Lichte snavelpunt (model natief y33, x12-13) was weggestemd.
+Verder niets getekend of verwijderd.
+
+Eerlijk oordeel: 7/10.
+Sterk: maat en silhouet passen tussen de echte vogeliconen; kuif met paarse punt, witte wang, oog,
+rode staart, gele buik en vleugel zijn op 1x te herkennen. Zwakker: de rug is lichter en grijzer
+dan het model (paletgrens), het rood-oranje-geel van de kuif loopt op 26 px wat door elkaar en het oog
+is klein (glans + pupil, geen duidelijk rood oog zoals in de front). Frame 2 is alleen een verschuiving.

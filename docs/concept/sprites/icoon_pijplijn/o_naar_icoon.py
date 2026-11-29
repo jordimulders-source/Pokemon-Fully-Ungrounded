@@ -179,7 +179,7 @@ _,c,LOG,H,W,oy_,ox_=best; LOG.append((0,0,f'variant H{H} fase {oy_},{ox_}'))
 # 5. plaatsen + frame 2
 ys2,xs2=np.nonzero(c); c=c[ys2.min():ys2.max()+1,xs2.min():xs2.max()+1]; h,w=c.shape
 f1=np.zeros((32,32),np.uint8); oy=max(0,30-h); ox=max(0,16-(w+1)//2); f1[oy:oy+h,ox:ox+w]=c[:32-oy,:32-ox]
-top,bot=oy,oy+h-1; f2=np.zeros_like(f1); f2[top+1:bot]=f1[top:bot-1]; f2[bot]=f1[bot]
+import sys as _s, os as _o; _s.path.insert(0,_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'')); import frame2; f2=frame2.maak(f1)  # Tranquill-regel (Jordi 29 nov)
 out=np.vstack([f1,f2]); im=Image.fromarray(out,'P'); im.putpalette(IP.astype(int).flatten().tolist()+[0]*720); im.save(U+'icon.png',transparency=0)
 fr_im=[Image.fromarray(f,'P') for f in (f1,f2)]
 for f in fr_im: f.putpalette(IP.astype(int).flatten().tolist()+[0]*720)

@@ -92,3 +92,4 @@ Saunowman (sneeuwmonster fase 2), Yakuray (Uku Pacha). Alle soorten hebben nu ee
 - Jordi (29 nov): "malwyrm moet toch een andere naam, want we hebben ook al pyrowyrm" → glitch fase 3 weer open; ronde 5: Bluescreen · Kernelpanic · Fatalerror · Wormware · Trojanova · Rootkit.
 - Jordi: "nee ik vind het teveel 2 samengestelde woorden" → ronde 6 (versmolten woorden): Corrupede · Viralisk · Hexploit · Viruptor · Malvira.
 - Jordi: "iets met virus?" → Viruptor · Viralisk · Virion · Virulox · Virexe.
+- Ronde 8 (mal-/hydra-richting, Malwyrm was favoriet): Malhydra · Viradra · Malswarm · Malmorph · Malcrawl · Spyrus.

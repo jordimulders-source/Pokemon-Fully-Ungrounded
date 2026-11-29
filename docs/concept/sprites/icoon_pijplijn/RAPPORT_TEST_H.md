@@ -1,0 +1,36 @@
+# Rapport test H: kijkhoek van bovenaf (Princadee), 29 nov
+
+Branch: `claude/kind-keller-73bjc1`. Log: `awki/icoon/gemini/HOEK_LOG.md`. Vel: `awki/icoon/gemini/h_vel_r2.png`.
+
+## Uitkomst: geslaagd
+Jordi: "Je mag in elk geval alvast een rapport maken voor het hoofdgesprek dat deze test met de hoek voor r2b met vlag en wimpel is geslaagd". Op de keuze r2b/r2c: "voor het blote oog is het ook B."
+Gemini kan een slanke soort in de icoonhoek (veel meer van bovenaf, §0 nr. 28) zetten, herkenbaar en met de opbouw van het Pidgeotto-icoon: kop vóór zonder nek, rug als grootste vlak, staart het hoogst, korte poten, kuif over de kruin; hoogte/breedte 0,83 (Pidgeotto-icoon 0,90). 2 rondes, 6 prompts.
+
+## Wat werkte en wat niet
+- Camerawoorden alleen: niets (front opnieuw, net als test V).
+- Beschrijven wat zichtbaar is: werkt.
+- Uitstekend deel (opgeheven vleugel) dicht laten doen: nodig; anders wordt het een zijaanzicht. Jordi: "De pose mag in dit geval afwijken, dat gebeurt bij pidgeotto ook."
+- Eén gezichtskenmerk noemen (witte wang): gezicht draait naar de kijker; gaf de beste versie.
+- Niet herhaalbaar: dezelfde prompt gaf ook een gespiegelde duikvlucht (3 van 4 bruikbaar). Per soort 2–3 pogingen.
+
+## Beste prompt
+Sjabloon in `HOEK_LOG.md` → "Sjabloon"; les in `docs/lessen/GEMINI.md` (onderaan).
+
+## Loopt nog (A/B-test van de ijkpunten)
+Jordi: "kan je een icoon van B maken? Maak er twee: 1 volgens de ijkpunten die we al hebben vastgesteld; 1 gaat de ijkpunten negeren en gaat vooral zijn best doen om r2b zo goed mogelijk te vertalen naar een icoon volgens wat die agent zelf denkt dat een icoon goed maakt" · "ook om te a/b testen of onze ijkpunten wel goed zijn". Uitvoer: `awki/icoon/h_ijk/` (G+-recept + C0–C8) en `awki/icoon/h_vrij/` (vrije vertaling; alleen niet tekenen en in-game paletten). Vel: `awki/icoon/gemini/h_vel_icoon_ab.png` (Pidgeotto, A, B, model; 8× en 1×).
+
+| | A: ijkpunten (`h_ijk`) | B: vrij (`h_vrij`) |
+|---|---|---|
+| Methode | G+-recept: o_naar_icoon + kleur.py, pal5, exacte 2×, C1-verdikken, frame 2 per script; geen pixelfixes | eigen reductie op schaal 0,55 (grootste vlak wint, wit/paars dubbel), pal5, rand donker gemaakt, 2 gelogde pixelfixes (oogrand, snavelpunt), frame 2 = 1 px omlaag |
+| Maat | 22×20 | 25×21 |
+| icoon_check | 14/17 (NEE: hoogte, frame 2-verschil, pose = front) | 11/17 (NEE: 12 kleuren, omlijning 0,93 en niet overal 15, trapjes 45,7, frame 2-verschil, pose = front; voeten schuiven mee in frame 2) |
+| Hoekig | recht 0,10, trapjes 52,4 | recht 0,20, trapjes 45,7 |
+| Cijfer agent | 6/10: "Op 1× leest de kop vooral als een geel-oranje kuifvlak" | 7/10: kuif, witte wang, oog, rode staart, buik op 1× herkenbaar; rug grijzer dan het model door het palet |
+
+Eerste indruk Claude (nog niet door een keurder of Jordi): A haalt meer meetpunten, B is beter herkenbaar (gezicht met oog, witte wang en snavel leest; kuif met paarse punt duidelijker; buik tan zoals het model). Als dat klopt, meten de ijkpunten vooral techniek (rand, rondheid, kleurtal, frame 2) en niet de leesbaarheid van het gezicht, terwijl de techniekpunten van B met een paar regels te repareren zijn.
+Jordi: "A is op alle fronten beter. Hele nette vertaling van r2b. Ik vind alleen de snavel niet scherp genoeg en ik mis een pupil, al is die bij pidgeotto ook niet super duidelijk. De klauwen zijn ook niet top, want die zijn bij pidgeotto wel nog netjes bijv. Werk hieraan en doe in het volgende vergelijkplaatje ipv B nog fletchinder ernaast zetten". Jordi daarna: "Ik vind b ook niet herkenbaarder". Mijn eerste indruk (B beter herkenbaar) klopte dus niet; de ijkpunten kozen goed.
+
+## Open vragen voor het methodiekgesprek
+- Wordt "hoek via Gemini" een vaste eerste stap voor slanke soorten (en vogels), vóór het icoonrecept? Nog te bewijzen op een tweede, niet-vogel soort (§3 ijking: Zapacha).
+- Welke uitstekende delen moeten dicht (vleugel ja; staart, oren?), en wie bepaalt dat per soort (regel in `icoon/NOTITIES.md`, zoals bij test P).
+- Welke van de twee iconen (ijkpunten of vrij) wint, en wat zegt dat over C0–C8?

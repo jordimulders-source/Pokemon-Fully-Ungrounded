@@ -1,0 +1,146 @@
+Princadee party-icoon, h_ijk (recept G+ op het test H-model) - 29 nov
+=====================================================================
+Bron: docs/concept/sprites/awki/icoon/gemini/h_r2b.png (Gemini, test H r2b, van bovenaf: kop links, rug, staart rechtsboven).
+Front ter herkenning: awki/af/awki.png. Vergelijk: graphics/pokemon/pidgeotto/icon.png (vel.png).
+
+Stappen
+1. o_naar_icoon.py (recept G+) zonder kleurconfig gedraaid -> natief raster 46x38 (pitch 16,00 x 16,00, schoon).
+2. Kleur (kleur.py, recept a2): palet vast op pal5, donker_marge 90, `vast` per bronkleur zoals p1 (zelfde soort):
+   geel -> 9/8, oranje -> 13, rood -> 10, bruine rug 6 / schaduw 14, paarse kuifpunt 11/12 via kleur.py.
+   Zonder `vast` stuurde kleur.py het goudgeel naar bruin 7 (muffled, §0 nr. 17) en de rug naar grijs 14.
+3. Oogvak [15,8,4,4] in natief.png (pupil wint, ring/glans blijft). Oogglans van het model (200,139,113 en
+   208,201,184) via `vast` naar wit 3: anders werd de glans bruin 7 en verdween het oog (C7). Geen pixel getekend.
+4. C1-verdikken (min 3, marge 1,15): +35 natieve px (vooral de poten), 23 px kleur van binnen.
+5. Reductie: k automatisch = exacte 2x (doel uit fronthoogte), 12 varianten (hoogte/rasterfase); minst hoekige wint:
+   H21 W23 fase 0,1 -> na afronden icoon 22x20. Hele rand index 15 (omlijn_uniform). 1 losse pixel weg (script).
+6. Frame 2 per script: bovenkant 1 px omlaag, voeten blijven.
+Ook geprobeerd: k = 1,7 / 1,8 / 1,9. 1,8 haalt de hoogtecheck (22 hoog) maar de oogglans smelt samen met de witte
+wang (oog onleesbaar) en het is geen exacte reductie; 1,7 geeft 12 kleuren. Gekozen: exacte 2x.
+Hoogte 20 is wat echte middenfase-vogels in deze liggende icoonhoek hebben (in-game icon.png: Pidgeotto 21x20,
+Tranquill 19x20, Corvisquire 22x19, Fletchinder 22x20); de check rekent met de staande fronthoogte (59).
+
+Palet: pal5. Reden (één regel): hoofdkleur goudgele buik en vlammende kuif -> geel 9/8 + oranje 13 + rood 10; bruine
+rug 6/14; paarse kuifpunt 11/12 (zelfde keuze als p1). Paletfout bij vrije keuze ook het laagst op pal5 (8,2).
+
+Pixelfixes met de hand: geen. Alle ingrepen zijn scriptstappen (oogvak, omlijning, afronden, 1 losse pixel), log onderaan.
+
+Checks
+C1 dun (staart_vergelijk.py): smal 0,03 (Gen 7-9 mediaan 0,05)            OK
+C2 belijning: rand 100 % index 15, dicht 1,00; binnenlijnen 0,243 (0,09-0,26) OK
+C3 kleuring: 10 kleuren, pal5 = hoofdkleur, kleurvlakken 23                 OK
+C4 rond: recht 0,10 (<= 0,27), trapjes 52,4 (>= 46)                        OK
+C5 maat/plek: 22 breed, onderkant y 29, midden x 15,5                       OK; hoogte 20 vs doel 23 NEE (zie boven)
+C6 verhoudingen vogel: kop vóór aan het lijf, compact, korte poten; naast Pidgeotto dezelfde opbouw  OK (oog)
+C7 ogen: witte glans + pupil (index 15) zichtbaar, los van de witte wang    OK, maar klein
+C8 frame 2: voeten zelfde rij (29), bovenkant 1 px omlaag                   OK
+   (icoon_check "frame 2 10-50 % anders" NEE 0,02 en "pose = front" NEE 0,45: verwacht bij frame 2 per script en
+    bij de bewust andere icoonhoek, §0 nr. 28/29; zelfde als p1)
+
+C0 (eigen oordeel op het oog, 1x naast Pidgeotto en 8x): 6/10.
++ Herkenbaar (A): gele vlammende kuif met paarse punt, witte wang, bruine rug, rode staart rechtsboven, gele buik;
+  hoek en opbouw zoals het Pidgeotto-icoon. Rond, smooth, nette rand.
+- Het gezicht is zwak: oog = 1 witte pixel + pupil, snavel is een bruin stompje; op 1x leest de kop vooral als
+  geel-oranje kuifvlak. Iets bolvormig (compacte vogel); de rug-schaduw 14 is grijs (palet, zoals p1).
+  Valt niet negatief op (B), maar is geen sterk icoon.
+
+--- scriptrapport o_naar_icoon.py ---
+varianten:
+  H20 W22 fase 0,0: recht 0.30 trapjes 43
+  H20 W22 fase 0,1: recht 0.35 trapjes 40
+  H20 W22 fase 1,0: recht 0.29 trapjes 42
+  H20 W22 fase 1,1: recht 0.34 trapjes 39
+  H21 W23 fase 0,0: recht 0.17 trapjes 53
+  H21 W23 fase 0,1: recht 0.10 trapjes 52
+  H21 W23 fase 1,0: recht 0.31 trapjes 47
+  H21 W23 fase 1,1: recht 0.23 trapjes 47
+  H22 W24 fase 0,0: recht 0.20 trapjes 46
+  H22 W24 fase 0,1: recht 0.18 trapjes 53
+  H22 W24 fase 1,0: recht 0.36 trapjes 42
+  H22 W24 fase 1,1: recht 0.25 trapjes 48
+natief 46x38 (pitch 16.00x16.00), k=2.00, icoon 22x20 (doel 23), ingrepen 33
+palet pal5; fout per palet: pal0=0.7 pal1=0.9 pal2=0.3 pal3=0.9 pal4=0.9 pal5=0.4
+       83,33,32 (  1 px) -> bruin      idx 14 98,98,90
+    253,253,253 (  3 px) -> grijs      idx  3 255,255,255
+    234,231,220 ( 25 px) -> grijs      idx  3 255,255,255
+    174,167,168 (  4 px) -> grijs      idx  2 189,189,180
+    129,122,119 (  2 px) -> grijs      idx  1 123,123,123
+      105,96,95 (  2 px) -> grijs      idx 14 98,98,90
+       49,20,18 (  2 px) -> omlijn     idx 15 65,65,65
+       34,19,15 (183 px) -> omlijn     idx 15 65,65,65
+    207,193,241 (  7 px) -> paars      idx 12 197,164,205
+    132,110,190 ( 23 px) -> paars      idx 11 148,123,205
+    243,221,115 ( 55 px) -> vast       idx  9 246,246,41
+    208,201,184 (  1 px) -> vast       idx  3 255,255,255
+     237,198,91 (  5 px) -> vast       idx  9 246,246,41
+     214,187,91 ( 27 px) -> vast       idx  8 197,172,41
+     224,167,82 ( 60 px) -> vast       idx  9 246,246,41
+     217,148,67 (  5 px) -> vast       idx 13 246,148,41
+     225,139,63 (  3 px) -> vast       idx 13 246,148,41
+    200,139,113 (  1 px) -> vast       idx  3 255,255,255
+     177,134,64 ( 75 px) -> vast       idx  8 197,172,41
+     217,114,58 ( 15 px) -> vast       idx 13 246,148,41
+     165,120,68 ( 33 px) -> vast       idx  8 197,172,41
+      207,85,51 ( 64 px) -> vast       idx 13 246,148,41
+      133,96,60 ( 10 px) -> vast       idx  6 180,131,90
+      188,66,46 ( 26 px) -> vast       idx 10 213,98,65
+      120,92,79 (134 px) -> vast       idx  6 180,131,90
+      149,71,54 (  1 px) -> vast       idx 10 213,98,65
+      103,74,57 ( 13 px) -> vast       idx 14 98,98,90
+      154,50,44 ( 72 px) -> vast       idx 10 213,98,65
+      133,52,45 ( 32 px) -> vast       idx 10 213,98,65
+       87,66,58 ( 29 px) -> vast       idx 14 98,98,90
+      104,41,35 ( 15 px) -> vast       idx 10 213,98,65
+       67,50,47 (120 px) -> vast       idx 14 98,98,90
+C1 verdikken: w=6.9 natief px, +35 px, 23 px kleur van binnen
+OK   formaat 32x64, modus P | (32, 64) P
+OK   palet = een icoonpalet (pal0-5) | pal[5]
+NEE  hoogte past bij fronthoogte (±3) | 20 (doel ±23, front 59)
+OK   breedte 16-27 | 22
+OK   onderkant y 27-30 | 29
+OK   midden x 14.5-16.5 | 15.5
+OK   kleuren 6-11 | 10
+OK   omlijning dicht (>=95% randpixels donker) | 1.00
+OK   omlijning = index 15 (in-game icon.png) | 1.00
+OK   binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.243
+OK   niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.10
+OK   rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 52.4
+OK   kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 23
+OK   frame 2: voeten op dezelfde rij | 29 -> 29
+OK   frame 2: bovenkant hooguit 2 px verschoven | 1
+NEE  frame 2: 10-50% anders (kleine handeling) | 0.02
+NEE  pose = front (silhouet-IoU >= 0.55) | 0.45
+14/17 automatisch; handmatig: zie EISEN_ICOON.md punt 2
+recht 0.10  trapjes/100 rand 52.4
+4,9: oog: ring/glans
+5,9: oog: ring/glans
+4,10: oog: ring/glans
+5,10: oog: pupil
+6,10: oog: ring/glans
+11,0: los weg
+10,1: omlijning
+11,1: omlijning
+8,2: omlijning
+9,2: omlijning
+18,2: omlijning
+19,2: omlijning
+20,2: omlijning
+6,3: omlijning
+7,3: omlijning
+11,3: omlijning
+17,3: omlijning
+21,3: omlijning
+4,4: omlijning
+5,4: omlijning
+10,4: omlijning
+16,4: omlijning
+3,5: omlijning
+15,5: omlijning
+2,6: omlijning
+21,6: omlijning
+1,7: omlijning
+19,7: omlijning
+1,8: omlijning
+1,11: omlijning
+18,12: omlijning
+11,20: omlijning
+0,0: variant H21 fase 0,1

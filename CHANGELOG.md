@@ -4185,3 +4185,4 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Jordi's keuze buitenaardse kenmerken (1, 2, 4, 5; sterrenhemel valt af) in `IDEEEN.md`; nieuwe map `docs/concept/sprites/ster_pseudo/` met `SPEC.md` en Gemini-prompt r1 voor fase 3 (zwart gat).
 - Fase 3 r2-prompt: lijf = zwart gat (A), Outer Wilds-achtig zonder ring, minder Charizard (`PROMPT_r2.md`).
 - Fase 3 r3a/r3b-prompts: buitenaardse vleugels (vlies naar de kern gezogen / zwevende scherven), blauw-wit terug bij de kern.
+- Fase 3 r4-prompt: kopstekels → zwevende scherven zoals de vleugels (bijlage r3b).

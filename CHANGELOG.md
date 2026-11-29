@@ -4187,3 +4187,4 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Fase 3 r3a/r3b-prompts: buitenaardse vleugels (vlies naar de kern gezogen / zwevende scherven), blauw-wit terug bij de kern.
 - Fase 3 r4-prompt: kopstekels → zwevende scherven zoals de vleugels (bijlage r3b).
 - Fase 3: Gemini r5 (zonder mond) bevroren als model (`fase3_zwart_gat/model/model.png`), SPEC bijgewerkt; spritefase gestart.
+- **Fase 3 (zwart gat) frontsprite af** (`docs/concept/sprites/ster_pseudo/fase3_zwart_gat/af/zwart_gat.png` = eindkeuring ek5): model Gemini r5; sprite r1–r4b (keurder PASS), eindkeuring ek1–ek5 met Jordi's punten (kop rond, mond, scherven smooth diagonaal, poten en staart vloeiend; "De vormen in het model zijn leidend"). Op het overzichtsvel (sectie New, na de satelliet-lijn). Overdracht voor fase 2: `ster_pseudo/OVERDRACHT_FASE2.md`. Naam open.

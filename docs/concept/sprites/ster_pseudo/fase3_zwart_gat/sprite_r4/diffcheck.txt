@@ -1,0 +1,12 @@
+sprite_r4a.png gewijzigd 8 | binnen de bolbinnenkant 8 | BUITEN 0 []
+   bw -> zwart             4 [(34, 24), (36, 24), (39, 32), (40, 32)]
+   bw l -> zwart           4 [(34, 29), (38, 32), (41, 25), (41, 32)]
+   spiraal: stukken blauw-wit 1 | losse stukken sprite 13 (r3 13 ) | silhouet gelijk True | kleuren 11 + transparant
+sprite_r4b.png gewijzigd 21 | binnen de bolbinnenkant 21 | BUITEN 0 []
+   bw -> bw d              2 [(33, 26), (41, 29)]
+   bw -> bw l              3 [(37, 24), (42, 29), (43, 31)]
+   bw -> zwart             8 [(32, 23), (34, 24), (35, 26), (36, 24), (39, 32), (40, 30), (40, 32), (42, 30)]
+   bw l -> bw              3 [(41, 26), (43, 24), (43, 32)]
+   bw l -> bw d            1 [(33, 29)]
+   bw l -> zwart           4 [(34, 29), (38, 32), (41, 25), (41, 32)]
+   spiraal: stukken blauw-wit 1 | losse stukken sprite 13 (r3 13 ) | silhouet gelijk True | kleuren 11 + transparant

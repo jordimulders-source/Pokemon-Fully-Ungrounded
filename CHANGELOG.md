@@ -3982,3 +3982,10 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.961] - Iconen: fase 1 verwerkt, fase 2 klaargezet (28 nov)
 - `claude/nifty-pasteur-tlozyd` (test O, v0.0.956–0.0.960) gemerged: `kleur.py` goedgekeurd, route O vervalt voor slanke vormen (§0 nr. 20).
 - Voorstel: route O helemaal laten vallen; fase 2 = test A (massief, bestaande modellen Cholucha/Hexpress) en test B (slank, Zapacha + Coathief) in twee aparte gesprekken, beide zonder Gemini. Opdrachten in `ROUTES_TESTEN.md` verwijzen nu naar `kleur.py` en de reductie uit `o_naar_icoon.py` (niet opnieuw bouwen). `PLAN.md` fase 2 bijgewerkt.
+
+### [v0.0.987] - Iconen: test B (route 2+, front per onderdeel verkleinen) op Zapacha en Coathief (29 nov)
+- `claude/jolly-pascal-qcslsh` gemerged (kleur.py e.d.).
+- Nieuw: `docs/concept/sprites/icoon_pijplijn/delen_naar_icoon.py`: kleur.py op de hele front, onderdelen (polygonen) met eigen factor rond hun aanhechtpunt (kop ×1,13 / 1,25 / 1,40 = varianten A/B/C, staart/poten volgens de meetstudie), oog 1-op-1, minst hoekige rasterfase, schaduw.py per onderdeel. Vel: `b_vel.py` → `icoon_pijplijn/test_B_vel.png`.
+- `icoon_proefrit/schaduw.py`: optionele `masker` en `aandeel` per groep (schaduw per onderdeel); zonder die velden werkt hij als voorheen.
+- Uitvoer: `viscacha/icoon/b1/`, `coathief/icoon/b1/` (config, icon_A/B/C, gifs, rapport). Geen pixelfixes.
+- Eigen oordeel: Zapacha herkenbaar en rond (B en C halen de normen), zwakker dan het goedgekeurde icoon; Coathief herkenbaar maar te hoekig, en kleur.py maakte het bruine lijf grijs (per soort opgelost met `vast`). Jordi's oordeel volgt; uitkomst in `ROUTES_TESTEN.md`.

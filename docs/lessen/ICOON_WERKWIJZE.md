@@ -77,5 +77,6 @@ Frame 2: bovenkant 1 px omlaag, voeten blijven ("alle sprites doen hetzelfde!").
 
 ## 7. Gereedschap
 - `icoon_pijplijn/wachtrij.py` → `WACHTRIJ.md`; `SESSIE.md` = opdracht voor een uitvoerend gesprek.
-- `icoon_proefrit/route1.py`, `route2.py`, `schaduw.py`; `rug_icoon_studie/icoon_check.py`, `vorm_meet.py`, `hoekig_meet.py`.
+- `icoon_proefrit/route1.py`, `route2.py`, `schaduw.py` (optioneel `masker` + `aandeel`: schaduw per onderdeel); `rug_icoon_studie/icoon_check.py`, `vorm_meet.py`, `hoekig_meet.py`.
+- Kandidaat (test B, nog niet goedgekeurd): `icoon_pijplijn/delen_naar_icoon.py` (front per onderdeel verkleinen, 3 varianten kopfactor) + `b_vel.py`. Let op: `kleur.py` kan een donkere hoofdkleur naar grijs 14 sturen (Coathief); dan per soort `vast` in de kleurconfig.
 - Naslag/vervallen: `icoon_pijplijn/prompt.py` en `model_naar_icoon.py` (route G; de natief-raster- en reductiestappen zijn herbruikbaar voor route 3).

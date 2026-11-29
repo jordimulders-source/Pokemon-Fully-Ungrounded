@@ -1,0 +1,190 @@
+{
+ "front": "docs/concept/sprites/coathief/af/coathief.png",
+ "uit": "docs/concept/sprites/coathief/icoon/b1",
+ "kleurcfg": {
+  "hoofd": [
+   [
+    142,
+    82,
+    38
+   ],
+   [
+    188,
+    124,
+    62
+   ]
+  ],
+  "hoofd_gewicht": 5,
+  "pal": 5,
+  "vast": {
+   "188,124,62": 7,
+   "142,82,38": 6,
+   "92,44,28": 6,
+   "224,166,100": 7,
+   "176,150,112": 7,
+   "214,192,152": 2,
+   "120,96,68": 14,
+   "56,58,62": 14,
+   "88,92,98": 1,
+   "32,33,36": 15,
+   "16,15,16": 15
+  }
+ },
+ "delen": [
+  {
+   "naam": "staart",
+   "poly": [
+    [
+     44,
+     0
+    ],
+    [
+     63,
+     0
+    ],
+    [
+     63,
+     31
+    ],
+    [
+     53,
+     31
+    ],
+    [
+     46,
+     30
+    ],
+    [
+     44,
+     28
+    ]
+   ],
+   "ouder": "lijf",
+   "anker": [
+    51,
+    30
+   ],
+   "factor": 1.0,
+   "dekking": 0.35,
+   "donker_deel": 0.6
+  },
+  {
+   "naam": "kop",
+   "poly": [
+    [
+     5,
+     28
+    ],
+    [
+     30,
+     27
+    ],
+    [
+     32,
+     34
+    ],
+    [
+     32,
+     46
+    ],
+    [
+     24,
+     49
+    ],
+    [
+     5,
+     50
+    ]
+   ],
+   "ouder": "lijf",
+   "anker": [
+    30,
+    40
+   ],
+   "factor": "kop"
+  },
+  {
+   "naam": "voorpoten",
+   "poly": [
+    [
+     14,
+     48
+    ],
+    [
+     38,
+     48
+    ],
+    [
+     38,
+     63
+    ],
+    [
+     14,
+     63
+    ]
+   ],
+   "ouder": "lijf",
+   "anker": [
+    30,
+    48
+   ],
+   "factor": 0.71,
+   "dekking": 0.4,
+   "donker_deel": 0.6
+  },
+  {
+   "naam": "achterpoten",
+   "poly": [
+    [
+     38,
+     47
+    ],
+    [
+     55,
+     47
+    ],
+    [
+     55,
+     63
+    ],
+    [
+     38,
+     63
+    ]
+   ],
+   "ouder": "lijf",
+   "anker": [
+    46,
+    48
+   ],
+   "factor": 0.79,
+   "dekking": 0.4,
+   "donker_deel": 0.6
+  }
+ ],
+ "volgorde": [
+  "staart",
+  "achterpoten",
+  "lijf",
+  "voorpoten",
+  "kop"
+ ],
+ "ogen": [
+  [
+   40,
+   19,
+   2,
+   2
+  ]
+ ],
+ "donker_deel": 0.5,
+ "punt_kleur": [],
+ "schaduw": {
+  "families": [
+   "bruin"
+  ],
+  "zonder": [
+   "staart"
+  ]
+ }
+}

@@ -4215,3 +4215,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Open vragen van het testgesprek zelf beslist (§0 nr. 26): C0 "eerst op het oog 6–7/10" vooraan in de consistentielijst; C1-uitzondering voor snorharen, antennes en draden buiten het silhouet als 1-px stompjes (Gen 3-data: Meowth, Persian, Cutiefly; `EISEN_ICOON.md` 13e).
 - Richting slank: de route G-proef maakte van Zapacha een balletje omdat onze prompt om "chubbier ... rounded" vroeg. Nieuwe houding `slank` in `prompt.py` (zelfde houding en verhoudingen, geen balletje); test G+ slank klaar in `ROUTES_TESTEN.md` met prompts voor Zapacha, Coathief en Princadee (`<soort>/icoon/gemini/PROMPT_slank.md`). Reserve: route B na eigen ijking.
 - Nog te repareren (technisch): de check "frame 2 10–50 % anders" geeft ook NEE bij goedgekeurde iconen (Cholucha).
+
+### [v0.0.1017] - Iconen: test G+ slank (29 nov)
+- Drie Gemini-modellen met de slank-prompt opgeslagen (`viscacha/`, `coathief/`, `awki/icoon/gemini/r1_slank.png`); Jordi: Gemini heeft ze nauwelijks veranderd.
+- `o_naar_icoon.py`: optie `verdik` (C1-verdikken langs de middellijn op het hele model, alleen dunne delen, `uitsluit` voor snorharen), `model_crop` (de front zelf als model, kleur van de hoek = achtergrond), k na het verdikken op de doelhoogte. `pip install scipy scikit-image` nodig voor `verdik`.
+- Iconen uit het model (`icoon/gs2/`) en, op verzoek van Jordi als controle, uit de front (`icoon/gf2/`); vel `icoon_pijplijn/test_Gslank_vel.png`.
+- Uitkomst: verse keurder alle zes NEE (3–4/10); front-versie even goed als de Gemini-versie, dus geen Gemini nodig, maar het recept haalt C0 niet voor slanke vormen. Details en cijfers in `ROUTES_TESTEN.md`. Wacht op Jordi.

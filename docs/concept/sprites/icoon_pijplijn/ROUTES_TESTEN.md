@@ -111,3 +111,15 @@ Eigen oordeel Claude: de drie regels doen wat ze moeten op de meetpunten waar ze
 Jordi: "ja ook voor het oog zijn dit echt geen mooie sprites en ze halen de 6-7/10 ranking niet"
 **Besluit:** route 2++ vervalt (§0 nr. 27). Per onderdeel verkleinen (2+ en 2++) is daarmee voor slanke vormen afgewezen; slank heeft nog geen route. Open voor het methodiekgesprek: welke richting nu (voorstel Claude: G+ testen op een paar slanke soorten) en of snorharen/draden onder C1 vallen.
 
+
+**Test G+ slank (29 nov, branch `claude/inspiring-curie-c8c9lu`).** Gemini-modellen met de slank-prompt: `viscacha/`, `coathief/`, `awki/icoon/gemini/r1_slank.png`. Jordi bij het aanleveren: "Gemini heeft amper iets aangepast" · "Gemini heeft de modellen nauwelijks veranderd (net als bij Sunperor tekent hij de front opnieuw op frontmaat). Draai daarom als controle dezelfde pijplijn ook direct op de front (zonder Gemini-model) en zet beide op het vel naast elkaar".
+Recept (niets getekend, 0 pixelfixes): `o_naar_icoon.py` + `kleur.py`, palet per soort met de hand (`vast` waar kleur.py fout plaatst: Zapacha pal2, Coathief pal5 met bruin lijf 7/6/14 en zwarte kop 14/1, Princadee pal5 met geel 9/8, oranje 13, rug 6/14), `donker_marge` 90, rand 15, oogvak met pupil (alle zes een pupil). Nieuw in `o_naar_icoon.py`: optie `verdik` (C1 uit test 2++, op het hele model vóór het verkleinen; alleen delen waar geen schijf van 3 icoonpx past, dus niet de romp; snorharen via `uitsluit`), `model_crop` (front als model) en k na het verdikken op de doelhoogte. Uitvoer: `<soort>/icoon/gs2/` (uit het Gemini-model) en `gf2/` (uit de front), met `config.json` + `rapport.txt`. Vel: `icoon_pijplijn/test_Gslank_vel.png` (`test_Gslank_vel.py`).
+Rondes: 3 (r1 zonder verdikken; r2 verdikken maakte de hele figuur dikker en kleurde zwarte poten wit → alleen 15 is lijn, alleen dunne delen; r3 oogvakken front). Sweep `donker_deel` 0,5/0,6/0,7: geen verschil van betekenis.
+| | C4 recht / trapjes | C2 binnenlijnen | keurder C0 |
+|---|---|---|---|
+| Zapacha model / front | 0,17 / 48 · 0,20 / 40 | 0,03 · 0,02 | 4 · 3,5 |
+| Coathief model / front | 0,32 / 37 · 0,26 / 41 | 0,34 · 0,36 | 3 · 3,5 |
+| Princadee model / front | 0,16 / 47 · 0,15 / 54 | 0,22 · 0,07 | 3 · 4 |
+Eigen oordeel Claude: Zapacha herkenbaar maar lo-fi en duidelijk onder het goedgekeurde icoon; Coathief rafelig, kop een klont; Princadee: de vleugel overheerst, geen leesbare vogel. Model en front geven bijna hetzelfde.
+Verse keurder-agent (§0 nr. 26), alle zes NEE: "Bijstellen heeft geen zin (§0 nr. 27). Voor slanke vormen is een bron nodig die al op icoonformaat is ontworpen ... niet uit een verkleining. Anders blijft het bij 3–4/10." · model tegenover front: "Het Gemini-model voegt hier niets toe, omdat het een bijna-kopie van de front is."
+Conclusie Claude: (1) de front-versie is even goed (of even slecht) als de Gemini-versie: slank heeft met dit recept geen Gemini-ronde nodig; (2) het recept zelf haalt C0 niet: één factor ×2,3–2,7 van een slanke 60-px figuur geeft dunne poten, kleine kop en geen binnenlijnen, ook met verdikken. Dat is dezelfde grens als §0 nr. 2/23/27. Jordi: (nog niet gezien)

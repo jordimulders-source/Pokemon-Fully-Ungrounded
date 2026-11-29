@@ -27,7 +27,8 @@ Jordi: "kan je een icoon van B maken? Maak er twee: 1 volgens de ijkpunten die w
 | Hoekig | recht 0,10, trapjes 52,4 | recht 0,20, trapjes 45,7 |
 | Cijfer agent | 6/10: "Op 1× leest de kop vooral als een geel-oranje kuifvlak" | 7/10: kuif, witte wang, oog, rode staart, buik op 1× herkenbaar; rug grijzer dan het model door het palet |
 
-Eerste indruk Claude (nog niet door een keurder of Jordi): A haalt meer meetpunten, B is beter herkenbaar (gezicht met oog, witte wang en snavel leest; kuif met paarse punt duidelijker; buik tan zoals het model). Als dat klopt, meten de ijkpunten vooral techniek (rand, rondheid, kleurtal, frame 2) en niet de leesbaarheid van het gezicht, terwijl de techniekpunten van B met een paar regels te repareren zijn. Jordi: (nog niet gezien)
+Eerste indruk Claude (nog niet door een keurder of Jordi): A haalt meer meetpunten, B is beter herkenbaar (gezicht met oog, witte wang en snavel leest; kuif met paarse punt duidelijker; buik tan zoals het model). Als dat klopt, meten de ijkpunten vooral techniek (rand, rondheid, kleurtal, frame 2) en niet de leesbaarheid van het gezicht, terwijl de techniekpunten van B met een paar regels te repareren zijn.
+Jordi: "A is op alle fronten beter. Hele nette vertaling van r2b. Ik vind alleen de snavel niet scherp genoeg en ik mis een pupil, al is die bij pidgeotto ook niet super duidelijk. De klauwen zijn ook niet top, want die zijn bij pidgeotto wel nog netjes bijv. Werk hieraan en doe in het volgende vergelijkplaatje ipv B nog fletchinder ernaast zetten". Mijn eerste indruk (B beter herkenbaar) klopte dus niet; de ijkpunten kozen goed.
 
 ## Open vragen voor het methodiekgesprek
 - Wordt "hoek via Gemini" een vaste eerste stap voor slanke soorten (en vogels), vóór het icoonrecept? Nog te bewijzen op een tweede, niet-vogel soort (§3 ijking: Zapacha).

@@ -1,0 +1,17 @@
+indexdiff r3 -> ek1: 26 px; silhouet (index 0) identiek
+B1 kop linksboven: (17,26) 1->3
+B2 vlies bovenrand: (9,26) 8->7 (10,27) 8->7
+B3 rode punt rechts bovenrand: (51,24) 8->7 (50,25) 9->7 (49,26) 9->7
+B4 bolrand links (vlies): (18,37) 8->7 (19,38) 8->7
+B5 verre voet onderrand: (41,61) 5->1
+T1 staart rode onderkant: (42,53) 3->8 (45,52) 3->8 (47,51) 3->8
+T2 voorrandstreep vleugel: (40,31) 6->5 (40,32) 6->5 (39,33) 6->5 (38,34) 6->5 (37,35) 6->5
+T3 vleugel: band onder voorrand: (43,27) 4->e (42,28) 4->e (42,29) 4->e (42,30) 4->e (41,31) 4->e
+T4 vleugelwortel: (36,36) 4->e (37,36) 4->e (36,37) 4->e (36,38) 4->e
+palet (index: r3 -> ek1, helderheid):
+  2: (28, 14, 50) L22 -> (40, 20, 66) L31
+  3: (44, 24, 80) L36 -> (60, 32, 100) L48
+  e: (70, 36, 108) L54 -> (84, 44, 128) L65
+  4: (98, 52, 138) L75 -> (112, 60, 156) L86
+  5: (134, 76, 174) L104 -> (146, 86, 188) L115
+  6: (190, 134, 222) L160 -> (198, 142, 228) L168

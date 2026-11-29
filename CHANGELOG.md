@@ -4181,3 +4181,4 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.991] - Tweede pseudo: ster → supernova → zwart gat (29 nov)
 - Idee van Jordi vastgelegd in `IDEEEN.md` (citaten), `POKEMON.md` en Stand van zaken: Dragon/Cosmic-pseudo naast de satelliet-lijn, eerste vorm vroeg te krijgen (gym 4), ontwerp = kosmische draak met ster-, supernova- en zwart-gat-elementen. Levels en stats later.
+- Ontwerpkeuzes erbij (29 nov): blauw-wit, wyvern (fase 3 compleet, met gradaties ernaartoe), alle fases kosmisch/buitenaards.

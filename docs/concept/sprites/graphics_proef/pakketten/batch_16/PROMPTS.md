@@ -1,0 +1,143 @@
+# Batch 16: Gemini-pakket rug + frame 2
+
+Werkwijze en sjablonen: `../../PROMPTS.md`. Elke prompt in een nieuw gesprek, alleen de bijlage uit deze map; 2 pogingen per prompt (`<soort>_rug_p1.png`, `_p2.png`, `<soort>_frame2_p1.png`).
+
+| soort | bijlage | frame 2 G/S |
+|---|---|---|
+| Hitmonchan (regional) | `hitmonchan_regional_front_8x.png` | G |
+| DJ Rotom | `dj_rotom_front_8x.png` | G |
+| Regiaqua | `regiaqua_front_8x.png` | S |
+| Regicosmo | `regicosmo_front_8x.png` | S |
+| Hanan Pacha | `hanan_pacha_front_8x.png` | G |
+
+## Hitmonchan (regional): bijlage `hitmonchan_regional_front_8x.png`
+
+### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+
+Body plan (keep it): a stocky humanoid that is a living sculpture of pale blue ice with sharp facets, standing wide in a boxing stance, with a jagged icy top on its head and large cube-shaped ice fists that grow straight out of its forearms, one raised high in an uppercut; we see its faceted icy back, the broad shoulders, the raised cube fist and the legs; the head is turned in profile over its shoulder at the right side so one eye and the jaw are visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature with empty space around it; boxing gloves; round fists; clothing or a tunic; snow instead of clear ice; a smile.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+### Frame 2
+```
+Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
+
+Change only the pose, as a second animation frame of a Pokémon battle sprite: the mouth is open and the raised cube fist punches higher. The legs stay exactly where they are.
+
+Plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+## DJ Rotom: bijlage `dj_rotom_front_8x.png`
+
+### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+
+Body plan (keep it): an orange boxy sound system with a pointed orange middle part that has a face and a green equalizer screen on the front, a small black speaker with two round woofers on the left, a large black speaker with two round woofers on the right, a pale green glow around its whole outline and a small pale green lightning bolt sticking up on top; we see the back of the sound system: plain orange back panels with no face, no screen and no woofers, with the green glow around it and the lightning bolt on top.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature with empty space around it; a face, screen or woofers on the back; arms or legs; cables; a round ghost body.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+### Frame 2
+```
+Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
+
+Change only the pose, as a second animation frame of a Pokémon battle sprite: the mouth is wide open and the green equalizer bars are higher, and the green antenna on top bends slightly to the side. The speakers and the bottom edge stay exactly where they are.
+
+Plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+## Regiaqua: bijlage `regiaqua_front_8x.png`
+
+### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+
+Body plan (keep it): a swirling teal whirlpool body shaped like a funnel that is wide at the top and narrows to a point at the bottom, with a short row pattern of small glowing cyan dots on the front, and two large separate crystal-like teal fists floating at both sides; we see the back of the swirling funnel with its spiral bands, no dots, and the two floating fists at the sides.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature with empty space around it; the glowing dots on the back; arms connecting the fists; legs; a face.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+Frame 2: categorie S, per script (geen Gemini).
+
+## Regicosmo: bijlage `regicosmo_front_8x.png`
+
+### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+
+Body plan (keep it): a large orange-red planet with a darker brown band around its middle and small glowing cyan dots on the front, circled by small floating bodies: a pale blue moon, a small ringed orange planet, and four rocks (brown, dark grey, grey and tan); we see the back of the planet, plain orange-red with the brown band and no dots, with the same six small bodies floating around it.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature with empty space around it; the glowing dots on the back; arms, legs or a face; a ring around the big planet; fewer floating bodies.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+Frame 2: categorie S, per script (geen Gemini).
+
+## Hanan Pacha: bijlage `hanan_pacha_front_8x.png`
+
+### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+
+Body plan (keep it): a big golden condor-like bird with huge spread wings whose long feathers have bands of red and white and dark brown-black tips fanning out, a bald red head and red neck, a white ruff collar at the base of the neck, red claws and a golden fanned tail with dark tips; we see its golden back, the huge spread wings with their banded feathers and the fanned tail; the head is turned in profile over its shoulder at the right side so one eye and the hooked beak are visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature with empty space around it; a feathered crest on the head; folded wings; flames; a smile.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+### Frame 2
+```
+Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
+
+Change only the pose, as a second animation frame of a Pokémon battle sprite: the beak is wide open in a cry and both wings lift higher. The tail stays exactly where it is.
+
+Plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 

@@ -79,5 +79,6 @@ Frame 2: bovenkant 1 px omlaag, voeten blijven ("alle sprites doen hetzelfde!").
 
 ## 7. Gereedschap
 - `icoon_pijplijn/wachtrij.py` → `WACHTRIJ.md`; `SESSIE.md` = opdracht voor een uitvoerend gesprek.
+- `rug_icoon_studie/per_bouw/REGELS_PER_BOUW.md` (recept per bouw, 55 Gen 3-paren gemeten: vis/bol/object bijna verkleining; vogel/tweevoeter/plant/viervoeter chibi, kop ×1,25 breed ×1,45 hoog; attributen schalen met de kop; lange dunne delen ×0,3–0,65, ≥ 2 px). Echte GBA-icoonpalet = eerste waarde van `iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? x : y`.
 - `icoon_proefrit/route1.py`, `route2.py`, `schaduw.py`; `rug_icoon_studie/icoon_check.py`, `vorm_meet.py`, `hoekig_meet.py`.
 - Naslag/vervallen: `icoon_pijplijn/prompt.py` en `model_naar_icoon.py` (route G; de natief-raster- en reductiestappen zijn herbruikbaar voor route 3).

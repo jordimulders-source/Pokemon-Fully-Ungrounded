@@ -3897,6 +3897,182 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Ontwerp met Jordi: levende berg als moeder in een mantel met sneeuwkap (Virgen del Cerro-idee, abstract), Ground/Fairy, kleuren van Vinicunca (rood → roze → oker → turquoise). Gemini-rondes r1–r10 in `docs/concept/sprites/pachamama/gemini/`; model romp/kap = Gemini r7 (`referenties/gemini_gekozen_r7.png`), gezicht = neutraal androgyn stenen masker uit Gemini r10.
 - Frontsprite: `docs/concept/sprites/pachamama/af/pachamama.png` (+ `_8x`), via `sprite_r7model/` r1–r12 + Dragonfly Cave-eindkeuring (`eind/`): kap = kale reductie van r7, masker driekwart met neus N2, buitenlijn aan de lichtkant in eigen tint, korrel weg. Jordi: "prima voor nu". Op het overzichtsvel onder Legendaries.
 - Open: naam, rol; twijfels eindkeuring (armen zachter, sneeuw warmer, rode band zonder middentint). Alles en Jordi letterlijk in `pachamama/SPEC.md`.
+### [v0.0.940] - Pseudo-legendary = satelliet-lijn (27 nov)
+- Jordi: "Pseudo wordt trouwens niet de pitahaya draak" en "de satelliet lijn wordt de pseudo". Bijgewerkt in `POKEMON.md`, `IDEEEN.md` (pitahaya-pseudo achterhaald) en Stand van zaken.
+- Early route insect: "komt misschien nog later maar heb geen inspiratie meer voor nu. Er kan idd altijd nog een bestaande soort in de tussentijd." (in `POKEMON.md` → Rollen).
+
+### [v0.0.941] - Vuurwerk-lijn: 2 fases (27 nov)
+- Jordi: "fase 2 is geschrapt en fase 3 is fase 2 geworden". Lijn = Axolaunch → Pyrowyrm (map `vuurwerk_fase3/` blijft zo heten). Bijgewerkt in `IDEEEN.md`, `POKEMON.md` en Stand van zaken.
+
+### [v0.0.942] - Typeverdeling per lijn (27 nov)
+- Op vraag van Jordi: types per lijn (origineel, regionaal, evo's, nieuw totaal, hele dex; zonder legendaries) in `docs/concept/DEX_IN_ROM.md`; script `tools/grounded/typen_per_lijn.py`.
+
+### [v0.0.943] - Dragon als open punt (27 nov)
+- Jordi: "eigenlijk blijft alleen dragon echt achter, dus dat is nog huiswerk voor mij, maar dat ga ik pas doen als ik een goed idee heb". In `TODO.md` → Ontwerpen.
+
+### [v0.0.944] - Proefserie overige graphics: Gemini-pakket (27 nov)
+- Jordi: "ik wil onderzoeken hoe we dit met zo weinig mogelijk werk kunnen doen"; Gemini via de app (geen API). Proefsoorten Gumfish (bol), Sunperor (vogel), Hexpress (object; Jordi: "hexpress is ook een complex design, dus goede testcase"); Gengas niet ("daar hebben we al frame 2 voor").
+- `docs/concept/sprites/graphics_proef/`: fronts op 8× + `PROMPTS.md` (één sjabloon voor de rug, per soort alleen "Body plan"; frame 2 via Gemini alleen voor Sunperor, Gumfish en Hexpress per script).
+
+### [v0.0.945] - Proefserie: eerste Gemini-resultaten (27 nov)
+- Gemini p1 in `docs/concept/sprites/graphics_proef/`: Gumfish-rug, Sunperor-rug, Sunperor frame 2, Hexpress-rug. Jordi over frame 2: "frame 2 mag wel wat anders zijn zolang het maar goed als een beweging leest"; verder eens met de beoordeling (Gumfish: glans terug; Sunperor: gaten en oogjes weg; Hexpress: nieuwe poging).
+- `gereedschap/natief.py` (generiek: pitch zoeken, natief raster terug); `nat_*.png`: Gumfish-rug 48×28 (pitch 14,5), Sunperor-rug 45×55 en frame 2 46×62 (pitch 16, exact op het frontraster).
+
+### [v0.0.946] - Proefserie: kandidaten rug en frame 2 (27 nov)
+- Maker-agent (Jordi akkoord met de reparaties): `graphics_proef/kandidaat/` met Gumfish-rug (48×28, frontpalet, winegum-glans van de front 1-op-1 linksboven op de koepel), Sunperor-rug (gaten onder de kroon dicht met lijfbruin, twee losse oogjes weg, vloerbalk weg) en Sunperor frame 2 (verschuiving +1,+1 op de front, 57 px verschil, vooral de open snavel; `sunperor_anim_front.png` + gif). Script `gereedschap/bouw_kandidaat.py`.
+
+### [v0.0.947] - Proefserie: Sunperor-rug gaten weer open (27 nov)
+- Jordi over de dichte versie: "dit gaat niet helemaal goed" (kop verdwijnt in één donkere massa). Variant `kandidaat/sunperor_rug_A_gaten_open.png` (alleen oogjes en vloerbalk weg; vergelijking `sunperor_rug_vergelijk_dicht_open.png`). Les: gaten dichtvullen kan geen kop maken die Gemini niet tekende; dan een nieuwe Gemini-poging.
+- Ruggen hebben 1 frame (64×64); de beweging doet de engine (`backAnimId`).
+
+### [v0.0.948] - Proefserie: Sunperor-rug p3 (27 nov)
+- Gemini p3 (kop expliciet in profiel) → `graphics_proef/sunperor_rug_p3.png`, natief 41×41 (`nat_sunperor_rug_p3.png`): kop goed zichtbaar, maar kleiner dan p1, vlekkerig lijf, staf een stompje, gaten weer terug. Voorstel: p1 + kop uit p3 (zelfde 16-px raster), wacht op Jordi.
+
+### [v0.0.949] - Proefserie: Hexpress-rug p4 (27 nov)
+- Jordi: "heb je al benoemd dat de groene rook de achterkant moet bedekken?" (nee) → prompt p4 met de groene rook over de achterkant en het gezicht in profiel rechts. Resultaat `graphics_proef/hexpress_rug_p4.png`, natief 60×43 (`nat_hexpress_rug_p4.png`): richting en gezicht kloppen, schroot en wielen grotendeels onder de rook; oordeel bij Jordi.
+
+### [v0.0.950] - Proefserie: rug-kandidaten ronde 2 (27 nov)
+- Jordi: "lichte afwijkingen zijn geen ramp, dus ja dit is beide prima". Maker-agent: `graphics_proef/kandidaat/sunperor_rug_v2.png` (p1 met open gaten + kop uit p3, zelfde 16-px raster, oude snavel weg, staf heel; 15 kleuren) en `hexpress_rug.png` (p4 in het frontpalet, x 2–61 / y 21–63, streep linksonder en één ruispixel weg; 14 kleuren). Vergelijking `vergelijking_r2.png`, script `gereedschap/bouw_r2.py`.
+
+### [v0.0.951] - Overige graphics: inventaris en Gemini-pakketten (27 nov)
+- `graphics_proef/INVENTARIS.md`: 129 soorten met bouw, maat en frame 2-categorie (G 63, G? 28, S 38; al frame 2: Gengas, Cuyby, Cuychu).
+- `graphics_proef/pakketten/batch_01`–`batch_16` (125 soorten, zonder de proefsoorten en Zapacha): per soort 8×-bijlage + rugprompt volgens het sjabloon, bij G ook frame 2-prompt.
+
+### [v0.0.952] - Frame 2 per script: batch A (27 nov)
+- 18 soorten in `graphics_proef/frame2/batch_a/` (anim_front 64×128 + gif + `batch_a_vel.png`, `animids.txt`, script `batch_a.py`). Zwak: Cryomet, Spoetnik, satelliet, Purrpillar, guaraná 1; ruimtestation het zwakst (kandidaat voor Gemini of reparatie). Scrapstack en de glitch-lijn waren RGBA: omgezet naar P met hun eigen kleuren.
+
+### [v0.0.953] - Frame 2 per script: batch B (27 nov)
+- 17 soorten in `graphics_proef/frame2/batch_b/` (script `batch_b_f2.py`, hulpjes `f2b.py` met RotSprite). Goed: Dustly, Hauntflare, Solrock-evo, Bloedmaan, Regicosmo, Staryu, Starmie, zandloper 2, Claydol, Altaria, Regiaqua, Sunflora-evo. Zwak: Swablu, Pincurchin, DJ Rotom; Muk en Shuppetto eigenlijk Gemini (lokale pose).
+
+### [v0.0.954] - Shiny-voorstellen (27 nov)
+- 67 lijnen, één idee per lijn, alle 129 soorten: `graphics_proef/shiny/` (vellen `vel_new_1/2`, `vel_evolutions`, `vel_regional`, `vel_legendaries`; per soort `<slug>_shiny.pal`; `recepten.py`, `maak_shiny.py`, `OVERZICHT.md`). A/B bij alpaca-lijn, terreurvogel-lijn en Oricorio-dansen. Twijfels: Capykart (kar deelt kleuren met de capibara), Llamauler A te weinig verschil (daarom B), Mosaguar mogelijk druk.
+
+### [v0.0.955] - Icoongereedschap algemeen + proeficonen (27 nov)
+- `graphics_proef/icoon/icoon_bouw.py` (front + JSON → onderlaag 32×32, paletkeuze op Delta E) en `icoon_af.py` (poetslijst + frame 2 uit dezelfde JSON). Proef: Gumfish (pal0, 15/17 checks; de twee NEE's liggen binnen echte Gen 3-vissen) en Sunperor (pal5, 17/17). Paletafwijkingen: Gumfish baksteenrood, Sunperors lijf grijs (geen icoonpalet heeft die tinten). Verwachting: ±30–45 min agentwerk per soort.
+
+### [v0.0.956] - Proeficonen afgekeurd (27 nov)
+- Jordi over de proeficonen Gumfish en Sunperor: "Nee de iconen zijn niet goed gelukt". Geen iconen in serie tot de oorzaak duidelijk is.
+
+### [v0.0.957] - Frame 2 Gumfish en Hexpress gekozen (27 nov)
+- Jordi: "De gifs werken prima. Gumfish squishy en Hexpress die rechtse" → Gumfish v1 (`ANIM_V_SQUISH_AND_BOUNCE`) en Hexpress h3 (`ANIM_V_SHAKE_H_SLIDE`) in `graphics_proef/frame2/af/`.
+
+### [v0.0.958] - Gemini frame 2-prompts voor zwakke script-soorten (27 nov)
+- 11 soorten (Cryomet, Purrpillar, Spoetnik, satelliet, ruimtestation, guaraná 1, Shuppetto, Swablu, Pincurchin, Muk, DJ Rotom) kregen een frame 2-prompt in hun pakket (batch 03, 06, 08, 10, 13–16); tabelkolom → G.
+
+### [v0.0.959] - Overworld: legendaries en tempel (27 nov)
+- Jordi: overworldsprites sowieso voor de legendaries en de levende tempel; legendaries mogen groter (zoals Rayquaza), de tempel heel groot, "alsof het een echte poort is naar een gebouw". In `OVERWORLD_WERKWIJZE.md` en `graphics_proef/PLAN.md`.
+
+### [v0.0.960] - Frame 2 per script: batch D (27 nov)
+- 13 twijfelsoorten in `graphics_proef/frame2/batch_d/` (Jordi: "bij twijfel wel een frame 2 te bouwen, want ik kan altijd nog overrulen"). Goed: Vileplume, Grimer, fruitvampier, Lotad gaucho, Baltoy, Dundragoon, Oddish. Zwak (→ Gemini): Krassault, Gloom, Hitmonlee, Hitmongroove, Ledian-evo, wingsuit-colugo.
+
+### [v0.0.961] - Frame 2 per script: batch C (27 nov)
+- 14 twijfelsoorten in `graphics_proef/frame2/batch_c/`. Goed: Curiqui, Wagogogon, Buzzquito, Flytron, Clionice, Rowmate. Zwak (→ Gemini): Bootoo, Globsnail, Axolaunch, mate-kalebas, Capykart, glyptodon 1 en 2, zand-djinn (twijfel).
+
+### [v0.0.962] - Proeficonen ronde 2 (27 nov)
+- Opnieuw volgens de Zapacha-lessen (gemeten transformatie viscacha front → icoon): `graphics_proef/icoon_r2/{gumfish,sunperor}/` (17/17 checks). Gumfish pal1 (kop 52 %, geen schaduwtint: geen palet heeft karmijn), Sunperor pal5 (kroon+kop 63 %, lijf lichter bruin; silhouet blokkig, compactheid 0,38 onder de norm). Nog niet door een verse keurder; wacht op Jordi.
+
+### [v0.0.963] - Icoonmethodiek per bouw (27 nov)
+- 55 Gen 3-paren front → icoon gemeten per bouw (vis, vogel, tweevoeter, bol, object, plant, viervoeter): `rug_icoon_studie/per_bouw/REGELS_PER_BOUW.md` + vellen + `meet/`. Kern: compacte bouw bijna verkleining, uitstekende bouw chibi (kop ×1,25/×1,45, kopaandeel 0,37→0,57); attributen schalen met de kop. In ICOON_WERKWIJZE als stap 0.
+
+### [v0.0.964] - Proeficonen ronde 3 (27 nov)
+- Volledige Zapacha-route + recept per bouw: `graphics_proef/icoon_r3/{gumfish,sunperor}/` (17/17, vorm binnen de normen). Eigen oordeel Claude: Gumfish bruikbaar (lippen, oog, glans, vinnen; palet maakt hem zalmroze); Sunperor niet: kroon domineert, gezicht te klein, lijf grijs door pal5.
+
+### [v0.0.965] - Sunperor-icoon r4; iconen met dominant attribuut geparkeerd (27 nov)
+- `graphics_proef/icoon_r4/sunperor/`: kroon en kop apart geschaald, lijf idx 14 (pal5 heeft geen donkerbruin), gezicht ±8×6. Oordeel Claude: leest nog als paddenstoel, gezicht te klein (Xatu ±11×10). Gestopt met rondes (afspraak Jordi): soorten waarbij een attribuut de kop overheerst, hebben net als in de Zapacha-studie Jordi's krabbel voor het gezicht nodig. Compacte bouw (Gumfish) gaat wel zelfstandig.
+- Stand van zaken in CLAUDE.md bijgewerkt.
+
+### [v0.0.966] - Gumfish-icoon r3b; Sunperor-icoon via Gemini (27 nov)
+- Jordi: Gumfish f1 en f2 "bijna goed alleen hij lijkt een witte bult te hebben wat in de sprite gewoon puur de glans van het hoofd is, als dat hoofd gewoon rond is, is die prima" → `graphics_proef/icoon_r3/gumfish/icon_r3b.png`: kopbovenrand doorgetrokken (6 px per frame), glans binnen de koepel; 16/17 (hoekigheid 0,29 tegen grens 0,27).
+- Sunperor-icoon: Gemini-prompt (driekwart in plaats van frontaal).
+
+### [v0.0.967] - Gumfish-icoon af (27 nov)
+- Jordi: "ja ik vind gumfish prima zo, ze hoeven echt niet perfect te zijn, check wel ff of kleurtinten en schaduw kloppen". Gemeten aan Gen 3-iconen (Octillery, Corsola, Slugma, Krabby): per kleurgroep basis + lichte tint, donker = omlijning. Gumfish had een vlak rood lijf → lichtband (roze) langs de bovenrand van het lijf, zoals de kop. Af: `graphics_proef/icoon_af/gumfish_icon.png` (pal0).
+
+### [v0.0.968] - Sunperor-icoon Gemini p1 (27 nov)
+- `graphics_proef/sunperor_icoon_gemini_p1.png` (natief 43×62 op 16-px raster): Gemini tekende de front opnieuw op frontmaat, geen icoon (maat, chibi en driekwart genegeerd). Prompt p2 met nadruk op 32×32 in de chat gegeven.
+
+### [v0.0.969] - Sunperor-icoon: Gemini p2 als driekwartmodel (27 nov)
+- Gemini p2 (`graphics_proef/sunperor_icoon_gemini_p2.png`, natief 46×62) weer op frontmaat (Jordi: "hij begrijpt er niks van helaas"), maar wel met de kop driekwart naar links. Gebruikt als model voor icoon r5 via de eigen icoonroute. Les in GEMINI.md.
+
+### [v0.0.970] - Sunperor naar de opknapronde (27 nov)
+- Icoon r5 uit Gemini p2 gestopt (Jordi: "lelijke snavel en het gezicht klopt niet meer"). Sunperor gaat via de opknapronde (zoals Soulibri/Coathief): Gemini tekent de front in echte driekwart; frame 2, rug en icoon volgen daarna uit dat model. Zie OPKNAPRONDE_GEMINI.md.
+
+### [v0.0.971] - Sunperor opknap/icoon geparkeerd (27 nov)
+- Opknap p2 bijna gelijk aan de front met een slecht gezicht (Jordi: "nee het lukt hem niet"). Sunperor-icoon en -opknap geparkeerd; de front blijft.
+
+### [v0.0.972] - Batch 01: 6 ruggen omgezet (28 nov)
+- `graphics_proef/pakketten/batch_01/af/`: Llamauler (zwevende poten weggesneden), Bandolingo, Coathief, Vigiloot, Nocticue, Moonkey (64×64, frontpalet, onderkant y 63, niet geschaald; `vel.png`, `bouw.py`). Open: Palpaca (p2, oorpompons + schoentjes), Cholucha (Jordi: "heeft geen vlechten", p2), Coathief zwart achterlijf (Jordi: "heeft coathief een zwarte kont?"; front: bruin tot de staartwortel).
+
+### [v0.0.973] - Coathief-rug: achterlijf bruin (28 nov)
+- Jordi: "coathief mag je zelf herkleuren dan". Zwart achterlijf (Gemini) omgekleurd naar de bruine rugtinten (licht boven, schaduw onder) met een ronde overgang naar de zwarte poten, zoals in de front. Oud bewaard als `coathief_rug_zwartekont.png`.
+- Jordi: "nu is nog steeds de halve kont van coathief zwart" → hele achterlijf bruin tot rij 58–59, alleen de poten onderaan zwart.
+- Llamauler-rug naast Gen 3-ruggen (`batch_01/af/llamauler_vs_gen3.png`): grote soorten vullen bij Game Freak het hele vak en worden afgesneden; onze ruggen zijn kleiner.
+
+### [v0.0.974] - Llamauler-rug: afsnijden op het eigen raster (28 nov)
+- Jordi: "Je kan bij Llamauler ook een stuk wegknippen, dan hoeft niet heel het plaatje erop te staan en hoef je het wss niet kapot te compressen, maar is dat plaatje dan bruikbaar?" → natief op 10,66 px (55×89), bovenste 64 rijen genomen, frontpalet: `batch_01/af/llamauler_rug_crop.png` (vergelijking `llamauler_crop_vergelijk.png`: oud | crop | Tyranitar). Vult het vak zoals een Gen 3-rug van een grote soort, geen samenpersing.
+
+### [v0.0.975] - Rugsjabloon v2 (28 nov)
+- Jordi: "kijk nog eens goed naar de al bestaande back sprites en vergelijk wat we nu hebben ermee" → 12 Gen 3-ruggen naast batch 01: Game Freak toont het bovenlijf van dichtbij, zonder poten; onze ruggen waren zijaanzichten van het hele dier. Sjabloon v2 (close-up bovenlijf, "legs NOT visible", AVOID zijaanzicht) getest op Bandolingo: leest als Raticate. In PROMPTS.md.
+
+### [v0.0.976] - Rugsjabloon v3 in alle pakketten (28 nov)
+- Jordi akkoord met "vul het beeld" + knippen op de buiklijn (Bandolingo naast Rattata/Raticate/Sentret). Alle 125 rugprompts omgezet; batch 01-prompts aangevuld (Palpaca, Cholucha, Coathief).
+
+### [v0.0.977] - Batch 01 ruggen v3 (28 nov)
+- Palpaca, Cholucha, Coathief, Vigiloot, Nocticue: v3-prompt, omgezet en geknipt op de buiklijn (`batch_01/af/*_rug_v3.png`, `vel_v3.png`). Jordi: "nocticues hoofd bovenop klopt nog steeds niet" → kopbovenkant rond in selout-tinten zoals de front (oud `nocticue_rug_v3_platkop.png`). Moonkey: v3b afgekeurd ("dit gaat niet goed", staart uit de kop); Jordi: "eerder moonkey design pakken akkoord" → p1 geknipt op rij 55 (`moonkey_rug_knip.png`). Cholucha wacht op een zijvlecht-poging.
+
+### [v0.0.978] - Batch 01: Cholucha en Nocticue v4 (28 nov)
+- Cholucha: gezicht en lijf v3 + rode hoedband en de bestaande v4-vlecht op twee plekken (Jordi: "we hebben al een vlecht gesprite, nu moeten we gewoon zorgen dat die op de goede plekken komt"): achter de kaak langs de nek, en meer zijwaarts deels achter de nek. Nocticue: v4 (ronde brede kop, open spiraalstaart, neutrale mond), geknipt. `batch_01/af/vel_v4.png`, scripts in `scripts_v4/`.
+
+### [v0.0.979] - Batch 01: Cholucha en Nocticue geparkeerd (28 nov)
+- Jordi: "cholucha ziet er niet uit, nocticue bijna prima alleen hij lacht en heeft een veel grotere mond" · "en een veel puntiger hoofd" · "plus neus die de front niet heeft". Mondpixel-poging (`nocticue_rug_v4.png`, oud `_lach.png`) lost het niet op. Beide geparkeerd na 3–4 pogingen; batch 01 af: Palpaca, Llamauler, Bandolingo, Coathief, Vigiloot, Moonkey.
+
+### [v0.0.980] - Cholucha-rug: v3 zoals hij was (28 nov)
+- Na de bewerkpogingen bekeek Jordi de versie van vóór het bewerken: "laat maar zo" · "het zal wel". Cholucha-rug = `batch_01/af/cholucha_rug_v3.png` (originele Gemini-vlecht, geen hoedband). Bewerkte versies bewaard (`cholucha_rug_v4*.png`).
+
+### [v0.0.981] - Nocticue-rug af (28 nov)
+- Basis v3 (Jordi: "links is al heel dichtbij"): kruin glad, open spiraalstaart uit v4 als los onderdeel, kleine mond van 2 px; `batch_01/af/nocticue_rug_v5.png`. Batch 01 klaar.
+- Jordi: "deze 2 mondpixels weg en voila" → Nocticue-rug zonder mond, af als `batch_01/af/nocticue_rug.png` (v5 met spiraalstaart).
+- Nocticue-rug definitief (Jordi: "ja dit is hem"): v5 met de mond zoals in v3, zonder de twee schaduwpixels die Jordi aanwees; `batch_01/af/nocticue_rug.png`. Les: bij "deze pixels weg" eerst de versie in Jordi's screenshot vaststellen en op een raster met coördinaten werken.
+
+### [v0.0.982] - Body plans batch 02–16 nagelopen (28 nov)
+- Jordi akkoord met het nalopen van de body plans. 117 rugprompts aangepast (alleen Body plan + AVOID), getoetst aan de fronts en SPEC-greps; overzicht `graphics_proef/pakketten/BODYPLAN_CHECK.md`. Fouten hersteld o.a. bij Bootoo (witte kop), Alakazam (geen staart), satelliet fase 1/2 (aantal staven/panelen), Rufflet, Gnomad, Pitaling, Regiaqua, glyptodon fase 1; misleidende woorden weg (Scrapstack, Wagogogon, Gnometrotters).
+
+### [v0.0.983] - Namen ronde 1 (28 nov)
+- 18 namen besloten door Jordi (zie `docs/concept/NAAMVOORSTELLEN.md`), ronde 2 met nieuwe voorstellen voor de rest, Tejuice (start met Pita) en het Pacha-kwartet.
+
+### [v0.0.984] - Alle soorten benoemd (28 nov)
+- Laatste ronde: Saunowman (sneeuwmonster fase 2), Yakuray (Uku Pacha). Alle 33 naamloze soorten + Pitaleap (was Tejuice) + Pacha-kwartet (Kunturay, Pumakay, Yakuray, Mamallpa) hebben een naam; in `POKEMON.md`, `NAAMVOORSTELLEN.md` en op het overzichtsvel (`maak_vel.py`).
+- Overzichtsvel: Pumakay (`kay_pacha/af/`, uit main), Yakuray (`uku_pacha/af/`, uit branch upbeat-clarke) en Mamallpa (`pachamama/af/`, uit main) erbij in Legendaries (Jordi: "die sprites zijn af").
+
+### [v0.0.859] - Minior terug in de dex + pitches evolutie (27 nov)
+- Jordi: "ik heb al 3 keer gezegd dat die in de dex moet". `P_FAMILY_MINIOR` weer aan (`species_enabled.h`); DEX_IN_ROM (Terug, uit Categorie C), CONCEPT, POKEMON en IDEEEN bijgewerkt zodat het niet meer als "niet besloten" staat. Bouwt; ±17,8 MB vrij.
+- Pitches Minior-evolutie (pallasiet, ingeslagen meteoriet, meteorenzwerm, planetesimaal; gimmick Shields Down) in `IDEEEN.md` → "Minior-evolutie".
+### [v0.0.860] - Minior wordt Cosmic/Flying (27 nov)
+- Jordi: "cosmic/flying wordt die", de evolutie "blijft cosmic/flying". Vastgelegd in CONCEPT, POKEMON, IDEEEN, DEX_IN_ROM en TODO (Cosmic uitwerken). In de code staat Minior nog op Rock/Flying omdat `TYPE_COSMIC` nog niet bestaat; een FU-commentaar bij `MINIOR_MISC_INFO` (`gen_7_families.h`) wijst de plek aan.
+### [v0.0.861] - Minior: geen evolutie, wordt gebufft (27 nov)
+- Pitches ronde 2 (kern komt uit, bolide-vogel, sterrenbeeld, ruimtekwal) in IDEEEN. Jordi: "nee prima, we gaan hem wel buffen, we skippen de evolutie". Vastgelegd in CONCEPT, POKEMON, IDEEEN, DEX_IN_ROM, TODO en het commentaar in `species_enabled.h`; hoe de buff eruitziet is nog open.
+
+### [v0.0.859] - Idee: regionale Tangela naar Medusa (27 nov)
+- Jordi: vines worden slangen, midden blijft zwart met ogen (ogen iets anders); bij succes een nieuwe evolutie voor Tangela.
+- Jordi's idee genoteerd in `docs/concept/IDEEEN.md` → "Regionale Tangela: Medusa", met de open vragen.
+- Gemini-startprompt v1: `docs/concept/sprites/tangela_regional/gemini/PROMPT.md` (bijlage: Gen 3-Tangela 8×).
+- Gemini v1 bewaard in `tangela_regional/r1/`; Jordi neigt naar paars voor de slangen.
+- Jordi: regionale vorm liever níet in Tangela's kleurfamilie; blauwpaars vervalt.
+- Geschrapt (Jordi): "het gaat niet vertalen naar een sprite"; Tangela blijft gewoon.
+
+### [v0.0.985] - Vergeten werk van andere branches binnengehaald (28 nov)
+- Branch `ccr-38733d6b-22wc6b` gemerged: Minior terug in de dex (`P_FAMILY_MINIOR` aan), wordt Cosmic/Flying, geen evolutie maar gebufft (CONCEPT, DEX_IN_ROM, IDEEEN, POKEMON, TODO; codecommentaar bij `MINIOR_MISC_INFO`). Hun changelogsecties staan hierboven (versienummers 0.0.859–0.0.861 dubbel met main, zo gelaten).
+- Branch `ccr-25c87a03-9x6h3h` gemerged: idee regionale Tangela (Medusa), Gemini v1, geschrapt (Jordi: "het gaat niet vertalen naar een sprite"); les in `GEMINI.md`; bestanden in `sprites/tangela_regional/`.
+- Branch `claude/sleepy-hamilton-0hpeyh` (geen gedeelde geschiedenis, tekst overgenomen): electric wizard-lijn (teslaspoel, gepauzeerd) en het eerste glitch-lijngesprek (22 nov) onderaan `IDEEEN.md`; de glitch-besluiten van 25 nov winnen. Referentie `sprites/electric_wizard/referenties/hoes_dopethrone_jordi.png`.
+- `claude/cool-lovelace-5vjif4`: `sprites/spooktrein_fase1/SPEC.md` + model en gekozen oogvariant D.
+- `claude/fervent-pascal-pkv07m`: `sprites/nazca_astronaut/SPEC.md` (gepauzeerd 22 nov) + laatste stand `sprite_r17/astro_a_L1.png`; regel in POKEMON.md, les in GEMINI.md.
+- `claude/pensive-ptolemy-bc83zz`: `sprites/pinsir_evo/SPEC.md` (gestopt 23 nov) + laatste sprite v2 r7; POKEMON.md en TODO.md bijgewerkt, les in GEMINI.md.
+- `claude/laughing-rubin-xcv63u`: `sprites/cryogonal_evo/SPEC.md` (gestopt 25 nov); regel in IDEEEN.md.
+- `claude/wizardly-bell-d0g7bi`: `sprites/cacnea_regional/SPEC.md` + prompt r7 (yareta eigen Rock-lijn; Copiapoa-Cacnea Grass/Ground → nieuwe soort Ground/Dark; ontwerp halverwege, r7 nog niet gedaan); besluit 23 nov in IDEEEN.md. Gemini-beelden en grote modellen van deze branches niet overgenomen (staan nog op de branches).
+
+### [v0.0.986] - Glitch fase 3 heet Malhydra (29 nov)
+- Malwyrm vervalt (Jordi: "malwyrm moet toch een andere naam, want we hebben ook al pyrowyrm"); na vier rondes: Malhydra (malware + hydra, vijf koppen). POKEMON.md, NAAMVOORSTELLEN.md en overzichtsvel bijgewerkt.
+
 
 ### [v0.0.943] - Party-iconen: proefrit en methodiek (28 nov)
 - Proefrit met drie bakken (`docs/concept/sprites/icoon_proefrit/OPDRACHT.md`). Jordi: "Ze hoeven niet perfect te zijn, zolang ze maar niet negatief opvallen ... maar ze moeten wel gewoon kloppen"; paletregel blijft streng ("Wailmer en Wailord worden ook roze").
@@ -3983,22 +4159,22 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - `claude/nifty-pasteur-tlozyd` (test O, v0.0.956–0.0.960) gemerged: `kleur.py` goedgekeurd, route O vervalt voor slanke vormen (§0 nr. 20).
 - Voorstel: route O helemaal laten vallen; fase 2 = test A (massief, bestaande modellen Cholucha/Hexpress) en test B (slank, Zapacha + Coathief) in twee aparte gesprekken, beide zonder Gemini. Opdrachten in `ROUTES_TESTEN.md` verwijzen nu naar `kleur.py` en de reductie uit `o_naar_icoon.py` (niet opnieuw bouwen). `PLAN.md` fase 2 bijgewerkt.
 
-### [v0.0.962] - Iconen: test A (route G+) op Cholucha en Hexpress (29 nov)
+### [v0.0.987] - Iconen: test A (route G+) op Cholucha en Hexpress (29 nov)
 - `claude/jolly-pascal-qcslsh` gemerged. Iconen uit de bestaande Gemini-modellen (`lama/fase3/icoon/gemini/r1.png`, `spooktrein_fase3/icoon/gemini/r1.png`) met `o_naar_icoon.py` + `kleur.py`; uitvoer in `icoon/a1/` (config, natief, icon.png, gif, rapport). Vel: `icoon_pijplijn/test_A_vel.png` (front | model | nieuw icoon | oude g1).
 - Kleur: palet op de hoofdkleur vastgezet (Cholucha pal2: blauw poncho, bruin lijf, rood/magenta zadel, geel; Hexpress pal5: groen, bruin, rood), `donker_marge` 90 zodat donkere tinten in hun familie blijven i.p.v. grijs 14. Cholucha: crème/beige/rood/magenta via `familie` naar de juiste familie.
 - `o_naar_icoon.py`: optionele stap `afronden` (buitenhoek tussen twee rechte randstukken weg; alleen weghalen, gelogd). `kleur.py`: `familie`-override naar een familie die een palet niet heeft wordt overgeslagen (gaf KeyError).
 - Meting: Hexpress recht 0,13 / trapjes 51 (rond, OK); Cholucha recht 0,51 / trapjes 34 (nog rechthoekig: komt uit het blokkige model, afronden haalt 1 hoek weg) en 13 kleuren (max 11). Pupillen terug via het oogvak (Cholucha 1, Hexpress 2). Wacht op Jordi's oordeel.
 
-### [v0.0.963] - Iconen: test A vergeleken met Gen 7–9 (29 nov)
+### [v0.0.988] - Iconen: test A vergeleken met Gen 7–9 (29 nov)
 - Jordi: "voor het blote oog zijn ze prima, als ik iets verder ga kijken is cholucha misschien nog aan de hoekige kant, ga eens vergelijken met andere niet gen 3 vormen, wat latere designs, misschien gen 7-9, klopt de belijning, de kleur, de vorm, de manier waarop de sprites verkleind zijn?"
 - Vergelijkingsvel `icoon_pijplijn/test_A_vergelijk_gen7_9.png`; bevindingen in `ROUTES_TESTEN.md` (Uitkomsten, test A). Kort: in-game iconen (`icon.png`, alle generaties) hebben de hele omtrek in 15, onze regel 15 boven / 14 onder komt uit de vanilla GBA-iconen; Cholucha had te veel kleuren (13) en is hoekiger dan alle Gen 7–9-viervoeters (poten één blok in het model); Gen 7–9 vergroten kop en ogen.
 - `o_naar_icoon.py`: optie `omlijn_uniform` (hele rand 15). Variant `a2` voor beide soorten: rand 15, Cholucha 10 kleuren.
 
-### [v0.0.964] - Iconen: omlijning helemaal 15, test A afgerond (29 nov)
+### [v0.0.989] - Iconen: omlijning helemaal 15, test A afgerond (29 nov)
 - Jordi: "1 ja, maar pas zapacha maar niet meer aan" · "2 laat maar voor nu, ze hoeven niet perfect te zijn, kijk bijv naar farigiraf, dat is ook geen mooi icoontje, maar dat maakt niemand uit. Ze moeten gewoon oke zijn en niet negatief opvallen" · "3 dat was sowieso al onze bevinding toch voor alle iconen?"
 - `ICOON_WERKWIJZE.md` §0 nr. 21 (hele omtrek index 15, zoals de in-game iconen; Zapacha niet aanpassen) en nr. 22 (niet perfect willen maken, Farigiraf als maatstaf); nr. 5 verduidelijkt (één factor per onderdeel; kop mag groter, zoals nr. 2).
 - `icoon_check.py`: check "omlijning boven donkerder dan onder" (uit de GBA-iconen) vervangen door "omlijning = index 15". `o_naar_icoon.py`: `omlijn_uniform` staat standaard aan.
 - Test A-besluit in `ROUTES_TESTEN.md`: route G+ (variant a2) is oké voor massieve vormen.
 
-### [v0.0.965] - Iconen: Cholucha en Hexpress af (29 nov)
+### [v0.0.990] - Iconen: Cholucha en Hexpress af (29 nov)
 - Jordi: "ja, zet ze maar in af". Variant a2 (route G+) gekopieerd naar `lama/fase3/icoon/af/` en `spooktrein_fase3/icoon/af/` (icon.png, icon_anim.gif, config.json); `WACHTRIJ.md` opnieuw gegenereerd.

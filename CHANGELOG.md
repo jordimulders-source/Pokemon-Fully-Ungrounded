@@ -3950,3 +3950,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.959] - Langpootmug r5 (29 nov)
 - `r5.png` (Jordi: "deze vind ik erg leuk"); spritetest en aandachtspunten in de SPEC.
+
+### [v0.0.960] - Langpootmug: bijsturing r5 (29 nov)
+- `gemini/BIJSTUUR_r5.md`: grotere echte ogen + opgeruimd gezicht, 6 poten met spitse punten.

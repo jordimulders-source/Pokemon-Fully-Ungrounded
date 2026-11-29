@@ -120,3 +120,29 @@ Same art style as my image: Gen 3 pixel art with a dark outline and shading (lig
 ```
 
 Jordi (tijdens ronde 3): "ja, ik wil er uiteindelijk wel naartoe dat ik niet 9 keer per design gemini prompts hoef te copy pasten he, dat is puur voor de test nu". Doel voor het rapport: één sjabloon per bouw dat zonder rondes werkt (1 prompt, hooguit 2–3 pogingen).
+
+### Uitkomst ronde 3
+Hoogte/breedte: r3a 1,63; r3b 1,57; r3c 1,59. Kroon (top tot laagste paars): r3a 48 %, r3b 53 %, r3c 52 %.
+- r3a ≈ r2c: **herhaalbaar** (staf, kruin, masker vrij, vleugel dicht, voetjes).
+- r3b (uiteinden op ooghoogte): kroon iets symmetrischer, maar de rechterkant hangt nog; staf weg; buik bleker (nieuw, S0 half).
+- r3c (lijf rond): geen verschil met r3a. Verhoudingsverzoeken doen niets (derde keer: "narrower arc", "ends at eye height", "round").
+
+**Correctie op S2:** nagemeten op de echte iconen: de Empoleon-kroon loopt tot rij 14 van 25 (56 %), het Kingambit-blad tot ±40 %. Sunperor met ±50 % valt daartussen: S2 = ja (de 40 % in de checklist was te streng; zelf geschat, niet gemeten).
+Stand na 3 rondes (beste: r2c/r3a): S1 ja, S2 ja, S4 ja, S5 ja, S0 ja; **S3 half**: de kruin is te zien, maar het lijf blijft slank (1,6; Empoleon/Kingambit/Noctowl-iconen 1,1–1,3).
+
+## Ronde 4 (verder op r3a; pose i.p.v. verhouding)
+4a = r3a + het lijf leunt iets voorover (meer rug, minder hoogte); 4b = r3a + hij zit laag op zijn poten (zoals een rustende vogel; Noctowl-icoon).
+
+### h_r4a (r3a + iets voorover)
+```
+This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of its head; its big fan-shaped crown stays the same size and shape, standing up behind its head and tilted slightly backward, so its whole face is in front of the crown and clearly visible; we see the top of its shoulders and part of its back on the far side; its head sits directly on its body, with no neck showing; its body looks shorter; its legs are hidden under its belly, so only its feet show. One pose change: the far wing, which is raised in my image, is now folded down, so it hangs closed along its side. Nothing else about the pose changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the fan-shaped crown with its purple edge and gold dots, and the orange-red mask across its eyes with the pale grey hooked beak, which stays visible. It stands, leaning its body a little forward, so we see more of its back; it does not lie down or curl up. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
+
+Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
+```
+
+### h_r4b (r3a + laag zittend)
+```
+This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of its head; its big fan-shaped crown stays the same size and shape, standing up behind its head and tilted slightly backward, so its whole face is in front of the crown and clearly visible; we see the top of its shoulders and part of its back on the far side; its head sits directly on its body, with no neck showing; its body looks shorter; its legs are hidden under its belly, so only its feet show. One pose change: the far wing, which is raised in my image, is now folded down, so it hangs closed along its side. Nothing else about the pose changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the fan-shaped crown with its purple edge and gold dots, and the orange-red mask across its eyes with the pale grey hooked beak, which stays visible. It sits low on its feet, like a perched bird at rest; it does not lie down or curl up. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
+
+Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
+```

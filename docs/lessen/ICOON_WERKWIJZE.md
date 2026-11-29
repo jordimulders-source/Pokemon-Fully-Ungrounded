@@ -38,6 +38,8 @@ Werkvoorraad: `docs/concept/sprites/icoon_pijplijn/WACHTRIJ.md`. Opdracht voor e
 ## 1. Lat
 "Shuppetto niveau is voor alle 119 prima, het hoeven geen geweldige icoontjes te zijn, herkenbaar en niet negatief opvallen is prima" (28 nov). Iconen zijn "minder belangrijk, maar het moet er wel zijn": zo weinig mogelijk werk voor Jordi en Claude. Kleine aanpassingen keuren is prima. "Ze hoeven niet perfect te zijn, zolang ze maar niet negatief opvallen ... maar ze moeten wel gewoon kloppen." Eis 0: hij lijkt op de front ("dat is het belangrijkste van de hele eisenlijst"). Consistent tussen de echte iconen, geen kunststuk.
 
+**Twee eisen voorop (Jordi, 29 nov, test P):** "ja wederom, icoontjes hoeven niet perfect te zijn, we moeten verder en we moeten iets hebben dat A) de pokemon herkenbaar is en B) niet negatief opvalt". Keurders wegen A en B zwaarder dan losse meetpunten; een gemist meetpunt is geen afkeur als A en B goed zijn.
+
 **Consistent, niet perfect (Jordi, 29 nov):** "ze hoeven niet perfect te zijn, wel consistent. Dat zit hem in dingen als niks kleiner dan 3 pixels dik (indien dat echt zo is) hetzelfde belijnd en gekleurd, smooth ronde vormen en niks hoekig en misschien nog andere consistenties die ik gemist heb". Meetbaar als consistentielijst (alle iconen hetzelfde; gemeten op de in-game `icon.png`, Gen 1–9):
 | # | Consistentie | Norm | Check |
 |---|---|---|---|

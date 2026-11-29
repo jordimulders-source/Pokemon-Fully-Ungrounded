@@ -31,6 +31,7 @@ Werkvoorraad: `docs/concept/sprites/icoon_pijplijn/WACHTRIJ.md`. Opdracht voor e
 "Shuppetto niveau is voor alle 119 prima, het hoeven geen geweldige icoontjes te zijn, herkenbaar en niet negatief opvallen is prima" (28 nov). Iconen zijn "minder belangrijk, maar het moet er wel zijn": zo weinig mogelijk werk voor Jordi en Claude. Kleine aanpassingen keuren is prima. "Ze hoeven niet perfect te zijn, zolang ze maar niet negatief opvallen ... maar ze moeten wel gewoon kloppen." Eis 0: hij lijkt op de front ("dat is het belangrijkste van de hele eisenlijst"). Consistent tussen de echte iconen, geen kunststuk.
 
 ## 2. Recepten (wat bewezen is; per soort vastgelegd in WACHTRIJ.md)
+Uitgangspunt (Jordi, 29 nov): "1 methodiek die voor alle vormen werkt gaat niet lukken denk ik". De werkwijze (§0, ijking, stappen, grenzen) is voor alle soorten gelijk; het recept verschilt per vormklasse (route 1, massief, slank, recht kijkend), vastgelegd per soort in WACHTRIJ.md.
 Een recept is pas bruikbaar als Jordi het op een echte soort heeft goedgekeurd. Bewezen op 28 nov:
 | Route | Wanneer | Recept | Bewijs |
 |---|---|---|---|

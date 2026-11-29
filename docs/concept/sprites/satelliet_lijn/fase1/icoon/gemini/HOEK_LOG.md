@@ -101,3 +101,7 @@ Jordi: "genoeg prompts gedaan nu, laten we evalueren, het wordt niet beter"
 ## Eindoordeel Sputnot (test H3)
 **Lukt niet, ook niet in 6 prompts / 10 pogingen.** Gemini geeft bij deze bol twee standen en niets ertussen: de front (prompt 1, 5, 6; oog 0,49–0,51, antennes als in de front) of sterk van boven (prompt 2–4; antennes naar achteren, maar oog onderaan 0,78–0,91, aantal antennes 2–5). Het aantal antennes is niet stabiel (2, 3, 4, 5).
 Bruikbare kandidaten voor het icoon: de front zelf (zoals Magnemite/Meltan: geen kijkhoek in het icoon) of `h3_v2_a.png` (hoek van boven, 3 antennes, oog laag). Keuze bij Jordi.
+
+## Kandidaten op icoonmaat (Jordi: "hebben we niks bruikbaars voor sputnot?")
+Vel `h3_vel_kandidaten.png`: front, v2_a, v2_b, v3_a, v4_a groot en verkleind tot ±28 px (alleen een kijkhulp met gewone verkleining, geen icoon).
+Claude: v2_a leest op icoonmaat het best (bol van boven, oog groot en duidelijk, antennes naar achteren; 3 i.p.v. 4 antennes valt op 28 px nauwelijks op, vereenvoudiging zoals het Wyrdeer-gewei). v4_a: oog verdwijnt bijna op icoonmaat. v3_a: leesbaar, maar onderste antenne omlaag past niet bij de hoek. Voorstel: v2_a als model.

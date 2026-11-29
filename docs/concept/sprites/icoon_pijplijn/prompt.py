@@ -12,6 +12,25 @@ doel=int(round(np.interp(fh,[25,35,45,54,61,64],[15,18,21,22,24,25]))); mh=2*doe
 soort=front.split('/af/')[0] if '/af/' in front else os.path.dirname(front)
 G=SP+soort+'/icoon/gemini/'; os.makedirs(G,exist_ok=True)
 w=Image.new('RGBA',(64*8,64*8),(255,255,255,255)); w.alpha_composite(im.resize((512,512),0)); w.convert('RGB').save(G+'front_8x.png')
+
+if houding=='icoon32':   # route G32: Gemini tekent direct het icoon op 32 px (viscacha r1, 18 nov); geen verkleining
+    txt=f"""# Gemini-opdracht route G32 (icoon direct op 32 px) — gegenereerd door `icoon_pijplijn/prompt.py`
+Front {fh} px hoog → figuur ±{doel} px in 32×32. Basis: viscacha-prompt r1 van 18 nov (`viscacha/icoon/PROMPT_ICOON.md`), met driekwart (§0 nr. 19).
+Nieuw gesprek, één bijlage: `front_8x.png` (geen voorbeeldicoon: dat liep er bij r2 in door). Resultaat opslaan als `r1_32.png` in deze map.
+
+> This is a Pokémon battle sprite of my creature. Draw its party menu icon, the tiny 32×32 pixel icon that Pokémon Ruby/Sapphire/Emerald show in the party screen and the PC boxes.
+>
+> How Game Freak makes these icons: not a shrunken copy of the battle sprite, but a simple chibi version. The head is big (the largest part), the body short and compact, the pose simple, in three-quarter view facing left. Only the most recognizable features stay, drawn big and clear; small details are left out. Thick dark outline, about 8 colors, flat colors with one shade, no dithering.
+>
+> Keep my creature recognizable: same colors{(', '+', '.join(kenm)) if kenm else ''}. Do not add anything new.
+>
+> The whole creature fits in about {doel}×{doel} pixels inside a 32×32 canvas, feet near the bottom. Show it enlarged so every pixel is clearly visible as a square. Plain white background, no ground, no shadow, no effects, no text.
+
+## Uitkomsten
+"""
+    naam='PROMPT_32.md'
+    if not os.path.exists(G+naam): open(G+naam,'w').write(txt)
+    print(G+naam, fh, doel); sys.exit()
 POSE={'zelfde':"Draw the same creature again as a small, cute party-icon figure in the same pose and from the same angle as in my image, but chubbier and more compact: a big head (about half of its height), a short body and short limbs, like the Pokémon menu icons of similar creatures. Everything is rounded; no long straight edges.",
  'slank':"Draw the same creature again as a small party-icon figure in the same pose and from the same angle as in my image. Keep its slender build exactly: every thin or long part of my creature stays as long and slender as in my image, only simplified for a tiny icon. Do NOT make it chubby, round or ball-shaped and do not tuck anything in. The head may be a little bigger. Clean, smooth outline.",
  'draai':"Draw the same creature again as a small, cute party-icon figure: three-quarter view facing left (its left side closer to the viewer, the far side turning away, the far ear or limb partly behind the body), with a big head (about half of its height), a short body and short limbs, like the Pokémon menu icons of similar creatures. Everything is rounded and chubby; no long straight edges.",

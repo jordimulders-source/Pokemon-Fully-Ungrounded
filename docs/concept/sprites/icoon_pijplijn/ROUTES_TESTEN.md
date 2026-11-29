@@ -47,6 +47,11 @@ Na test 2++ (29 nov). Logica: Zapacha werd in de route G-proef een balletje omda
 Test op Zapacha (vergelijking, niet de eis), Coathief en Princadee. Reserve als dit faalt: route B (icoon van een soort met dezelfde bouw als mal), alleen na een eigen ijking.
 Jordi bij de start (29 nov): "Gemini vrijwel niks heeft veranderd aan de modellen" (zoals bij Sunperor p1/p2: Gemini tekent de front opnieuw op frontmaat). Gevolg: de test meet in feite de G+-reductie (o_naar_icoon + kleur.py) op de front zelf. Daarom als controle dezelfde pijplijn ook direct op de front draaien; is dat even goed, dan heeft slank geen Gemini-ronde nodig.
 
+## Test G32 (slank; Gemini tekent het icoon direct op 32 px)
+Logica (29 nov, na test G+ slank): elke verkleining van een slanke front faalt (dunne poten, kleine kop), en de keurder van G+ slank zei: "Voor slanke vormen is een bron nodig die al op icoonformaat is ontworpen". Die bron bestond al: Gemini r1 van 18 nov (`viscacha/icoon/gemini_r1.png`, prompt in `viscacha/icoon/PROMPT_ICOON.md`) tekende de viscacha direct op een raster van 32 px: grote kop, dikke poten, gladde omtrek, geen balletje. Toen afgewezen om donkere vlekken op de rug en een overal even grijze rand; die rand is nu sowieso regel (helemaal 15, §0 nr. 21). Het balletje van de route G-proef kwam van onze eigen prompt ("chubbier ... rounded") op een raster van 64 px, niet van deze prompt.
+Recept: prompt `icoon32` in `prompt.py` (= r1 van 18 nov met driekwart) → natief raster 1-op-1 (k = 1, geen verkleining) → `kleur.py` (palet met de hand op de hoofdkleur) → rand 15 → pupil controleren → frame 2 per script. Niets tekenen.
+Testsoorten: Zapacha (model bestaat al: `viscacha/icoon/gemini_r1.png`, geen Gemini nodig), Coathief en Princadee (`coathief/` en `awki/icoon/gemini/PROMPT_32.md`).
+
 ## Uitkomsten
 (per test: datum, vel, Jordi letterlijk, besluit)
 

@@ -4221,3 +4221,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - `o_naar_icoon.py`: optie `verdik` (C1-verdikken langs de middellijn op het hele model, alleen dunne delen, `uitsluit` voor snorharen), `model_crop` (de front zelf als model, kleur van de hoek = achtergrond), k na het verdikken op de doelhoogte. `pip install scipy scikit-image` nodig voor `verdik`.
 - Iconen uit het model (`icoon/gs2/`) en, op verzoek van Jordi als controle, uit de front (`icoon/gf2/`); vel `icoon_pijplijn/test_Gslank_vel.png`.
 - Uitkomst: verse keurder alle zes NEE (3–4/10); front-versie even goed als de Gemini-versie, dus geen Gemini nodig, maar het recept haalt C0 niet voor slanke vormen. Details en cijfers in `ROUTES_TESTEN.md`. Wacht op Jordi.
+
+### [v0.0.1018] - Iconen: test G+ slank verwerkt, route G32 klaargezet (29 nov)
+- `claude/inspiring-curie-c8c9lu` (test G+ slank) gemerged: geen van de zes iconen haalt C0 (keurder 3–4/10), uit het Gemini-model én uit de front; Gemini tekende met de slank-prompt de front opnieuw. Slank heeft nog geen recept (§2 bijgewerkt).
+- Nieuwe route G32 (logica): Gemini tekent het icoon direct op 32 px, zonder verkleining. Bewijs dat het kan: Gemini r1 van 18 nov bij de viscacha (grote kop, dikke poten, gladde omtrek); de toen afgekeurde grijze rand is nu sowieso regel (rand 15). Prompt `icoon32` in `prompt.py`; prompts voor Coathief en Princadee klaar (`PROMPT_32.md`); Zapacha's model bestaat al. Testopdracht in `ROUTES_TESTEN.md`.

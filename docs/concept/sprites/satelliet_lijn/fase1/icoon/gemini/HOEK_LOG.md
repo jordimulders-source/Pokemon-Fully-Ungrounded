@@ -95,4 +95,9 @@ Same art style as my image: Gen 3 pixel art with a dark outline and shading (lig
 ```
 
 ## Uitkomst prompt 6
-(volgt)
+Eén poging (`h3_v6_a.png`). Front-waaier met vijf antennes (één erbij), onderste nog omlaag; bol en oog zoals de front. De poseverandering is niet uitgevoerd.
+Jordi: "genoeg prompts gedaan nu, laten we evalueren, het wordt niet beter"
+
+## Eindoordeel Sputnot (test H3)
+**Lukt niet, ook niet in 6 prompts / 10 pogingen.** Gemini geeft bij deze bol twee standen en niets ertussen: de front (prompt 1, 5, 6; oog 0,49–0,51, antennes als in de front) of sterk van boven (prompt 2–4; antennes naar achteren, maar oog onderaan 0,78–0,91, aantal antennes 2–5). Het aantal antennes is niet stabiel (2, 3, 4, 5).
+Bruikbare kandidaten voor het icoon: de front zelf (zoals Magnemite/Meltan: geen kijkhoek in het icoon) of `h3_v2_a.png` (hoek van boven, 3 antennes, oog laag). Keuze bij Jordi.

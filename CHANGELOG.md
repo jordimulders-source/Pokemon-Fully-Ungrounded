@@ -4178,3 +4178,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.990] - Iconen: Cholucha en Hexpress af (29 nov)
 - Jordi: "ja, zet ze maar in af". Variant a2 (route G+) gekopieerd naar `lama/fase3/icoon/af/` en `spooktrein_fase3/icoon/af/` (icon.png, icon_anim.gif, config.json); `WACHTRIJ.md` opnieuw gegenereerd.
+
+### [v0.0.991] - Tweede pseudo: ster → supernova → zwart gat (29 nov)
+- Idee van Jordi vastgelegd in `IDEEEN.md` (citaten), `POKEMON.md` en Stand van zaken: Dragon/Cosmic-pseudo naast de satelliet-lijn, eerste vorm vroeg te krijgen (gym 4), ontwerp = kosmische draak met ster-, supernova- en zwart-gat-elementen. Levels en stats later.

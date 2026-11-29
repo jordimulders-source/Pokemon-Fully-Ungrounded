@@ -365,6 +365,7 @@ Wanneer Jordi een ontwerp in Gemini laat maken en kiest, gelden deze regels **in
 
 - **Voorwerp als lichaamsdeel: noem het voorwerp niet** (hooiwagen r1–r2b, 29 nov, Jordi: "dus je prompt is gewoon heel slecht"): "body IS a straw hat" en "NOT a separate hat" gaven drie keer een losse hoed op een bolletje. Beschrijf de vorm (koepel + brede rand van hooi die uit het lijf groeit) zonder het woord. En begin met karakter/vorm, niet met dier-anatomie + pootspecs: dat gaf een realistisch dier met het concept erop geplakt.
 - **Hybride dier/voorwerp = vorm van het voorwerp, materiaal van het dier** (hooiwagen r4, 29 nov, Jordi: "dit zijn machines"): glas, bouten, panelen en sproeiers in de prompt gaven een machine met ogen. Vraag het voorwerp alleen als vorm van lichaamsdelen en verbied de materialen (zoals Ludicolo: blad in sombrerovorm).
+- **Olijfgroen + bouten + koepel = leger** (hooiwagen r4, Jordi: "militaire machines oid"): een thema (boerderij) lees je via kleur (tractorgroen/-rood) en sporen van het werk (aarde aan de poten), niet via machinemateriaal. Prompt kort en positief: één beeldzin, dan kenmerken; lange verbodslijsten werken niet.
 
 ## Rugsprites via Gemini (proefserie 27 nov)
 - Eén vast rugsjabloon + per soort een "Body plan"-zin werkt voor eenvoudige bouw (vis, vogel); `graphics_proef/PROMPTS.md`.

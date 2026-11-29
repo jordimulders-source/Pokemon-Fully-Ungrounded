@@ -18,3 +18,6 @@ FACE (alien): eyes are flat glowing orange shapes without pupils. No normal mout
 
 DO NOT: no starfield, galaxy, nebula or space pattern anywhere on the body or wings; no stars or sparkles; no glow effects, aura, particles, energy beams or smoke; no ground, rock, shadow or background; no armor plates; no scales; no four legs plus wings; it must not resemble Garchomp, Salamence, Hydreigon, Giratina, Necrozma or Rayquaza.
 ```
+
+## Resultaat r1 (`r1.png`)
+Jordi: "de draak is wel oke al heeft die iets teveel een charizard vorm, het zwart gat wordt nog niet heel lekker uitgebeeld he".

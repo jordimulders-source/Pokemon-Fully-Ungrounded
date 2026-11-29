@@ -1,0 +1,41 @@
+[
+ {
+  "soort": "Princadee",
+  "blok": "liggend",
+  "model": "awki/icoon/gemini/h_r2b.png"
+ },
+ {
+  "soort": "Curiqui",
+  "blok": "zwevend",
+  "model": "nachtaap_fase3/icoon/gemini/h_r2b.png"
+ },
+ {
+  "soort": "Sunperor",
+  "blok": "rechtop",
+  "model": "koningstiran/icoon/gemini/h_r3a.png"
+ },
+ {
+  "soort": "Sputnot",
+  "blok": "voorwerp",
+  "model": "satelliet_lijn/fase1/icoon/gemini/h3_v2_a.png"
+ },
+ {
+  "soort": "Kudoro",
+  "blok": "viervoeter",
+  "kruin": "with its two big spiral horns standing up behind it",
+  "rug": "with the white stripes on it",
+  "attributen": "the two big metal spiral horns behind its head, the mane over its shoulders and the fringe under its throat",
+  "gezicht": "the white V between its eyes",
+  "model": "impala_lijn/kudu/icoon/gemini/h3_a.png"
+ },
+ {
+  "soort": "Yakuray",
+  "blok": "slang",
+  "blok_tekst": "we look down on the tops of its two heads; we see the top of its coils and part of its back on the far side; its heads sit just above its coils, with only a short forked neck showing",
+  "deel": "its forked neck, which rises high in my image, is now bent down, so both heads sit just above its coils",
+  "attributen": "the two small wings where the neck splits, the ghostly tail rising behind its coils on the right",
+  "gezicht": "the two different faces (the left head with its open mouth, the right head with its closed mouth)",
+  "mv": true,
+  "model": "uku_pacha/icoon/gemini/h3_a.png"
+ }
+]

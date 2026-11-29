@@ -1,0 +1,8 @@
+gewijzigd totaal 82
+  1+2 bol (oranje/spiraal) 49
+  3 oranje onder bol 5
+  3 dij rechterrand 2
+  3 tenen 3
+  4 kop 23
+buiten de zones: 0 []
+kleuren r2: 11 + transparant; formaat (64, 64)

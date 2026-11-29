@@ -1,0 +1,93 @@
+## bol (47 px)
+(29,23) 6->7 O4/4
+(29,25) 7->1 geen W/O-meerderheid (W0 O2) -> zwart
+(30,22) 6->1 geen W/O-meerderheid (W0 O2) -> zwart
+(30,23) 7->8 O4/4
+(30,25) 7->8 O4/4
+(30,34) 7->1 geen W/O-meerderheid (W0 O2) -> zwart
+(30,35) 6->7 O3/4
+(30,36) 8->1 geen W/O-meerderheid (W0 O2) -> zwart
+(31,22) 6->7 O4/4
+(31,25) 8->12 W1/4
+(31,35) 8->1 geen W/O-meerderheid (W0 O2) -> zwart
+(32,21) 6->1 geen W/O-meerderheid (W0 O2) -> zwart
+(32,24) 8->12 W2/4
+(33,20) 6->7 O4/4
+(33,36) 1->10 W1/4
+(34,26) 11->12 W4/4
+(34,28) 1->11 W1/4
+(35,20) 6->1 geen W/O-meerderheid (W0 O2) -> zwart
+(35,25) 1->11 W1/4
+(36,20) 8->1 geen W/O-meerderheid (W0 O2) -> zwart
+(36,31) 1->10 W1/4
+(36,34) 1->10 W1/4
+(37,20) 7->1 geen W/O-meerderheid (W0 O2) -> zwart
+(38,22) 7->1 geen W/O-meerderheid (W0 O2) -> zwart
+(38,23) 1->11 W1/4
+(38,35) 1->10 W1/4
+(39,38) 7->1 geen W/O-meerderheid (W0 O2) -> zwart
+(40,25) 1->11 W1/4
+(40,31) 1->11 W1/4
+(41,24) 1->12 W1/4
+(41,26) 1->10 W1/4
+(41,29) 1->10 W1/4
+(41,35) 1->10 W1/4
+(41,38) 7->1 geen W/O-meerderheid (W0 O2) -> zwart
+(42,23) 8->1 geen W/O-meerderheid (W0 O2) -> zwart
+(42,29) 11->12 W4/4
+(42,31) 1->10 W1/4
+(42,38) 7->1 geen W/O-meerderheid (W0 O2) -> zwart
+(43,24) 8->12 W2/4
+(43,25) 8->12 W2/4
+(43,38) 7->1 geen W/O-meerderheid (W0 O2) -> zwart
+(44,27) 1->11 W1/4
+(44,31) 1->10 W1/4
+(44,33) 8->11 W1/4
+(45,32) 8->11 W1/4
+(46,31) 8->11 W1/4
+(40,38) 7->1 losse oranje pixel (streep < 1 px op 64-maat) -> zwart
+## oranje onder bol (9 px)
+(44,33) 8->8 O3/4
+(45,32) 8->8 O3/4
+(46,31) 8->8 O3/4
+(46,32) 1->8 O2/4
+(47,28) 1->7 O2/4
+(47,30) 6->8 O3/4
+(50,30) 1->7 O3/4
+(51,32) 1->7 O4/4
+(52,34) 1->7 O4/4
+## dij (6 px)
+(44,39) 0->1 model heeft hier dij (1/4), buitenlijn 1 px naar buiten
+(44,38) 1->2 oude lijnpixel -> gemeten lijftoon
+(46,40) 0->1 model heeft hier dij (1/4), buitenlijn 1 px naar buiten
+(46,39) 1->2 oude lijnpixel -> gemeten lijftoon
+(47,41) 0->1 model heeft hier dij (1/4), buitenlijn 1 px naar buiten
+(47,40) 1->2 oude lijnpixel -> gemeten lijftoon
+## tenen (3 px)
+(60,47) 1->2 model: lijf 3/4 (teen), r1 zwart
+(57,29) 1->2 model: lijf 2/4 (teen), r1 zwart
+(58,31) 1->2 model: lijf 2/4 (teen), r1 zwart
+## kop (23 px)
+(17,18) 4->3 4x4-helderheid 57
+(17,19) 4->3 4x4-helderheid 57
+(17,20) 4->3 4x4-helderheid 56
+(18,17) 4->3 4x4-helderheid 57
+(18,18) 4->3 4x4-helderheid 57
+(18,19) 4->3 4x4-helderheid 57
+(18,20) 4->3 4x4-helderheid 51
+(18,21) 3->2 4x4-helderheid 35
+(19,14) 4->5 4x4-helderheid 91
+(19,17) 4->3 4x4-helderheid 57
+(19,18) 4->3 4x4-helderheid 57
+(19,19) 4->3 4x4-helderheid 53
+(20,17) 4->3 4x4-helderheid 57
+(20,18) 4->3 4x4-helderheid 57
+(20,19) 4->3 4x4-helderheid 50
+(21,16) 4->3 4x4-helderheid 58
+(21,18) 4->3 4x4-helderheid 56
+(22,12) 4->3 4x4-helderheid 56
+(22,13) 4->3 4x4-helderheid 57
+(23,12) 4->3 4x4-helderheid 50
+(23,16) 4->5 4x4-helderheid 64
+(24,16) 3->2 4x4-helderheid 38
+(26,23) 3->2 4x4-helderheid 49

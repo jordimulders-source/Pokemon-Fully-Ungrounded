@@ -4183,3 +4183,4 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Idee van Jordi vastgelegd in `IDEEEN.md` (citaten), `POKEMON.md` en Stand van zaken: Dragon/Cosmic-pseudo naast de satelliet-lijn, eerste vorm vroeg te krijgen (gym 4), ontwerp = kosmische draak met ster-, supernova- en zwart-gat-elementen. Levels en stats later.
 - Ontwerpkeuzes erbij (29 nov): blauw-wit, wyvern (fase 3 compleet, met gradaties ernaartoe), alle fases kosmisch/buitenaards.
 - Jordi's keuze buitenaardse kenmerken (1, 2, 4, 5; sterrenhemel valt af) in `IDEEEN.md`; nieuwe map `docs/concept/sprites/ster_pseudo/` met `SPEC.md` en Gemini-prompt r1 voor fase 3 (zwart gat).
+- Fase 3 r2-prompt: lijf = zwart gat (A), Outer Wilds-achtig zonder ring, minder Charizard (`PROMPT_r2.md`).

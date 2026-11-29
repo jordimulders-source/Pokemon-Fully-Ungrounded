@@ -4278,3 +4278,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1031] - Iconen: test H3 alle drie gelukt (29 nov)
 - Sputnot telt als gelukt met prompt 2 (voorwerpblok v2); Jordi: "sputnot is toch gewoon wel gelukt?". Rapport, ROUTES_TESTEN en log aangepast.
+
+### [v0.0.1032] - Iconen: route H klaargezet voor alle open soorten (29 nov)
+- Jordi: "ik wil het zodanig voor elkaar hebben dat Claude zelf passende prompts zou kunnen bedenken". `icoon_pijplijn/HOEK_REGELS.md` (7 blokken met hun geteste soort, velden, verboden woorden, keuring, max. 2 prompts), `hoek_prompt.py` (fiche → prompt, maakt front_8x.png), `hoek_fiches.json` (116 open soorten: 110 nieuw ingevuld uit front + SPEC, 6 met vastgelegd model), `prompts/GESPREK_1–22.md` (kant-en-klare prompts per gesprek). ICOON_WERKWIJZE §2 route H, SESSIE.md stap 1.

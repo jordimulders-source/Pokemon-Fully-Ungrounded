@@ -1,0 +1,136 @@
+{
+ "ek4": {
+  "(49, 53)": [
+   4,
+   3,
+   "staart",
+   "licht op buitenrand -> outline highlight 3"
+  ],
+  "(49, 54)": [
+   2,
+   4,
+   "staart",
+   "hooglicht 1 px naar binnen"
+  ],
+  "(50, 52)": [
+   4,
+   3,
+   "staart",
+   "licht op buitenrand -> outline highlight 3"
+  ],
+  "(50, 53)": [
+   2,
+   4,
+   "staart",
+   "hooglicht 1 px naar binnen"
+  ],
+  "(54, 48)": [
+   1,
+   2,
+   "staart",
+   "dubbele zwarte hoek onderrand -> 1 px lijn"
+  ],
+  "(50, 34)": [
+   3,
+   2,
+   "achterste dij",
+   "lichte strook naast oranje; model 26 (donker)"
+  ],
+  "(51, 34)": [
+   3,
+   2,
+   "achterste dij",
+   "idem, model 24"
+  ],
+  "(52, 34)": [
+   3,
+   2,
+   "achterste dij",
+   "idem, model 23"
+  ],
+  "(55, 41)": [
+   1,
+   2,
+   "achterste dij",
+   "dubbele zwarte onderlijn -> 1 px (model 24)"
+  ],
+  "(55, 42)": [
+   1,
+   2,
+   "achterste dij",
+   "idem (model 32)"
+  ],
+  "(58, 45)": [
+   4,
+   3,
+   "achterste voet",
+   "te licht in de schaduw onderaan; model 45"
+  ],
+  "(59, 46)": [
+   4,
+   3,
+   "achterste voet",
+   "idem; model 45"
+  ],
+  "(51, 22)": [
+   4,
+   3,
+   "voorste dij",
+   "los lichtvlekje 1 px; model 57"
+  ],
+  "(24, 22)": [
+   2,
+   1,
+   "kop (kaakplooi)",
+   "losse zwarte pixel (23,23) verbonden tot plooilijn; model min 0"
+  ],
+  "(41, 20)": [
+   4,
+   1,
+   "bol-rand",
+   "los lichtvlekje 1 px in zwart; model 33"
+  ]
+ },
+ "ek4_dij": {
+  "(50, 21)": [
+   0,
+   2,
+   "selout lichtkant (model 70 %)"
+  ],
+  "(50, 22)": [
+   2,
+   4,
+   "nu binnen: hooglichtstreep model 109"
+  ],
+  "(55, 23)": [
+   0,
+   1,
+   "onderrand bol (model 26 %)"
+  ],
+  "(55, 24)": [
+   0,
+   1,
+   "idem"
+  ],
+  "(55, 25)": [
+   0,
+   1,
+   "idem"
+  ],
+  "(54, 23)": [
+   1,
+   2,
+   "nu binnen: vulling model 30"
+  ],
+  "(54, 24)": [
+   1,
+   2,
+   "idem model 30"
+  ],
+  "(54, 25)": [
+   1,
+   2,
+   "idem model 25"
+  ]
+ }
+}

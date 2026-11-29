@@ -1,0 +1,21 @@
+{
+ "ek4_alpha_diff": 0,
+ "ek4_pixels_anders": 15,
+ "oranje_anders": 0,
+ "spiraal_blauwwit_anders": 0,
+ "palet_gelijk": true,
+ "kleuren_ek4": 11,
+ "dij_alpha_diff_vs_ek4": 4,
+ "dij_pixels_anders_vs_ek4": 8,
+ "dij_zone": [
+  50,
+  55,
+  21,
+  25
+ ],
+ "stukken_ek3_ek4_dij": [
+  13,
+  13,
+  13
+ ]
+}

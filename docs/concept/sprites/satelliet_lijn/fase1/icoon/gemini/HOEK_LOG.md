@@ -1,0 +1,37 @@
+# Test H3: blinde proef sjabloon v2 (Sputnot), log
+
+Opdracht: zie `impala_lijn/kudu/icoon/gemini/HOEK_LOG.md` (test H3).
+Bijlage: alleen `front_8x.png` (`satelliet_lijn/fase1/af/satelliet_fase1.png` op 8×, wit), nieuw Gemini-gesprek per poging. Resultaten: `h3_a.png`, `h3_b.png`, `h3_c.png`. Referentievel `h_ref.png` (Magnemite, Beldum, Bronzor).
+
+## Bouw en blok
+Bouw: **voorwerp** (bol met oog en vier antennes, zwevend). Geen blok past: er is geen kop, rug, buik of poten. Op het vel kantelen voorwerp-iconen nauwelijks (Magnemite en Bronzor staan zoals in de front, Beldum ligt iets vlakker); uitsteeksels (magneten) blijven. Ingevuld: een eigen voorwerpblok dat alleen iets meer van de bovenkant vraagt en verder alles laat staan.
+Poseverandering: **geen.** Het enige uitsteeksel zijn de antennes; die wijzen al naar achteren en zijn het Spoetnik-kenmerk.
+
+## Normen (nagemeten, 1× `icon.png` tegen de front)
+| | front h/b | icoon h/b |
+|---|---|---|
+| Magnemite | 0,73 | 0,65 |
+| Beldum | 1,03 | 0,89 |
+| Bronzor | 1,19 | 1,23 |
+| **Sputnot** | **0,89** | ? |
+Verschil front → icoon bij voorwerpen: 0,04–0,14.
+
+## Checklist (elk resultaat, naast `h_ref.png`)
+| # | Punt | Haalt het als |
+|---|---|---|
+| K0 | Herkenbaar Sputnot | wit/paarse bol, Spoetnik-vorm, cyber; niets nieuws |
+| K1 | Oog | robotlens zichtbaar op de voorkant van de bol (links), zonder nieuwe glans of pupil-stijl |
+| K2 | Iets van boven | meer bovenkant van de bol te zien: de evenaarnaad buigt lager dan in de front |
+| K3 | Antennes | vier, even lang, met voetjes op de bol, naar achteren rechts; minstens zo dik als in de front |
+| K4 | Verhouding | h/b 0,75–1,03 (front 0,89 ± 0,14) |
+| K5 | Houding | driekwart naar links, niet in profiel, niet gekanteld of rollend |
+
+## Prompt (sjabloon v2, eigen voorwerpblok, geen poseverandering)
+```
+This is a Pokémon battle sprite of my creature. Draw the same creature again, seen a little from above, so that: we see more of the top of its round body, so the seam around the ball curves lower than in my image; its eye stays on the front of the ball; its four antennas still point backwards to the right, as in my image. Nothing about the pose changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the four antennas with their small feet where they join the ball, and the eye, which stays visible. It floats in the air; it does not tilt over or roll. The eye stays clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
+
+Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
+```
+
+## Uitkomst
+(volgt na Jordi's pogingen)

@@ -3989,3 +3989,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - `icoon_proefrit/schaduw.py`: optionele `masker` en `aandeel` per groep (schaduw per onderdeel); zonder die velden werkt hij als voorheen.
 - Uitvoer: `viscacha/icoon/b1/`, `coathief/icoon/b1/` (config, icon_A/B/C, gifs, rapport). Geen pixelfixes.
 - Eigen oordeel: Zapacha herkenbaar en rond (B en C halen de normen), zwakker dan het goedgekeurde icoon; Coathief herkenbaar maar te hoekig, en kleur.py maakte het bruine lijf grijs (per soort opgelost met `vast`). Jordi's oordeel volgt; uitkomst in `ROUTES_TESTEN.md`.
+
+### [v0.0.988] - Iconen: test B vergeleken met Gen 7–9-iconen (29 nov)
+- Jordi over test B: "Zapacha is duidelijk minder mooi dan het goedgekeurde icoon, omdat de verhoudingen telkens net anders een beetje lijken af te wijken en het goedgekeurde icoon netjes en smooth is"; in §0 als nr. 21.
+- Nieuw: `icoon_pijplijn/staart_vergelijk.py` + vel `staart_vergelijk.png` (18 Gen 7–9-iconen met staart naast Zapacha/Coathief, met recht/trapjes/omlijning/dunne delen). Uitkomst in `ROUTES_TESTEN.md`: echte staarten en poten houden altijd een kleurstreep tussen twee lijnen (≥ 3 px breed) en een gladde omtrek; route 2+ niet.

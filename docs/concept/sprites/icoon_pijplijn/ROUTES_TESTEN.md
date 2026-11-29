@@ -53,5 +53,16 @@ Rondes: Zapacha 5 (o.a. schaduw liep eerst stil fout; poten/staart te dun → pe
 Eigen oordeel Claude (vóór Jordi):
 - Zapacha: herkenbaar, geel blijft geel, pupil + glans zichtbaar, geen balletje. B en C halen de rondheidsnormen (recht 0,20 / 0,23, trapjes 49 / 46), A net niet (trapjes 43). Zwakker dan het goedgekeurde icoon: oren kleiner, staart dunner, snorharen weg, binnenlijnen wat weinig (0,07–0,09).
 - Coathief: herkenbaar (lange grijze snuit, rood oog, bruin lijf, staart met ringen), maar **te hoekig** (recht 0,30–0,33, trapjes 33–37; §0 nr. 16) en de ringen in de staart vallen deels weg. Kleur: `kleur.py` maakte het donkerbruine lijf grijs (14) en de zwarte kop één omlijningsvlek (§0 nr. 17); opgelost met de `vast`-optie van `kleur.py` per soort (lijf 6/7, kop 14/1, ringen 2), niet in `kleur.py` zelf.
-Jordi: (volgt na het vel)
-**Besluit:** (volgt)
+Jordi: "vergelijk de staarten met de al bestaande staarten in pokemon van gen 7-9, evenals belijning en de vormen. Zapacha is duidelijk minder mooi dan het goedgekeurde icoon, omdat de verhoudingen telkens net anders een beetje lijken af te wijken en het goedgekeurde icoon netjes en smooth is"
+**Besluit:** Zapacha haalt de ijking (§3 stap 1) niet. Vervolg: vergelijking staarten/belijning/vormen met Gen 7–9 (hieronder).
+Vergelijking Gen 7–9 (29 nov, `icoon_pijplijn/staart_vergelijk.py`, vel `staart_vergelijk.png`; 18 soorten met staart: nickit, thievul, skwovet, yungoos, gumshoos, rockruff, litten, torracat, yamper, pawmi, pawmo, sprigatito, floragato, maschiff, shroodle, grafaiai, salandit, dachsbun):
+| | recht | trapjes | omlijning dicht | dunne delen (strook ≤ 2 px, alleen lijn) |
+|---|---|---|---|---|
+| Gen 7–9 mediaan | 0,15 | 52 | 1,00 | 0,05 |
+| Zapacha goedgekeurd | 0,10 | 55 | 0,99 | 0,05 |
+| Zapacha A / B / C | 0,19 / 0,20 / 0,23 | 43 / 49 / 46 | 1,00 | 0,06 / 0,11 / 0,08 |
+| Coathief A / B / C | 0,31 / 0,30 / 0,33 | 33 / 38 / 36 | 1,00 | 0,13 / 0,08 / 0,08 |
+- **Staarten:** in Gen 7–9 is ook een dunne staart (litten, salandit, yungoos) minstens 3 px breed: lijn – kleur – lijn, met een doorlopende kleurstreep, in nette 45°-trapjes, en de punt heeft een eigen vorm. Bij route 2+ is de Zapacha-staart op plekken alleen lijn, de knik hapert en de gele punt is een blokje; de Coathief-staart is 2 px breed, bijna helemaal lijn met losse crème pixels (de ringen zijn geen ringen meer).
+- **Belijning:** in de echte iconen is de omlijning één gelijkmatige pixel zonder inkepingen, met weinig binnenlijnen. Route 2+ geeft inkepingen en hapers in de omtrek (trapjes 33–49 tegen 52) en poten die alleen uit lijn bestaan (dunne delen 0,08–0,13 tegen 0,05).
+- **Vormen:** echte iconen hebben een grote ronde kop, een compact lijf en korte poten als blokjes met kleur erin. Bij route 2+ verschuift elke verhouding een beetje per onderdeel (de factoren zijn per deel juist, maar de afronding per deel valt telkens anders uit); het goedgekeurde icoon is daardoor netter en "smooth".
+- **Conclusie Claude:** route 2+ schiet tekort waar de verkleining geen kleur meer overlaat (staart, poten): Gen 7–9 houdt in elk ledemaat een kleurstreep van ≥ 1 px, en dat kan een reductie zonder tekenen niet garanderen. Besluit route 2+: aan Jordi.

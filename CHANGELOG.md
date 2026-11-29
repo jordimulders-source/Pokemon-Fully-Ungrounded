@@ -3953,3 +3953,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.960] - Langpootmug: bijsturing r5 (29 nov)
 - `gemini/BIJSTUUR_r5.md`: grotere echte ogen + opgeruimd gezicht, 6 poten met spitse punten.
+
+### [v0.0.961] - Langpootmug r5b; handjes terug (29 nov)
+- `r5b.png`: handjes voor de mond waren weg door Claudes "clean up" (Jordi vond ze juist geinig); bijsturing 2 in `BIJSTUUR_r5.md`; les in `GEMINI.md`.

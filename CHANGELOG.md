@@ -4240,3 +4240,13 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1022] - Iconen: test V gestopt (29 nov)
 - Jordi: "zelfde issue, gemini past amper iets aan". Test V niet doorgezet: de modellen zijn vrijwel de front, dus het zou de al afgewezen front-reductie voor slank herhalen. Les in `GEMINI.md`: Gemini verandert op frontmaat wel de pose (één benoemd deel), niet de verhoudingen.
+### [v0.0.1023] - Iconen: test P (compacte pose) uitgevoerd (29 nov)
+- Jordi's drie compacte Gemini-modellen opgeslagen als `gemini/r1_compact.png` (Zapacha, Coathief, Princadee). Vulgraad 0,62 / 0,69 / 0,65: alle drie massief.
+- Iconen met het G+-recept (palet met de hand, `donker_marge` 90, rand 15, pupil, verdikken, frame 2 per script; niets getekend): `viscacha/icoon/p2/`, `coathief/icoon/p1/`, `awki/icoon/p1/`. Vel `icoon_pijplijn/test_P_vel.png` (`test_P_vel.py`).
+- Eigen oordeel en verse keurder: alle drie NEE (C0 3–4/10). Gemini laat in de compacte pose de kenmerken vallen (oren en staart van Zapacha, geringde staart van Coathief, vleugels van Princadee); bij Princadee haalt ook de verkleining C2–C4 niet. Details in `ROUTES_TESTEN.md` → Test P.
+- Princadee-icoon in twee versies (op Jordi's verzoek): p1 netjes afgewerkt t.o.v. het model (`awki/icoon/p1_net/`) en een Princadee-versie van het Pidgeotto-icoon (`awki/icoon/p_pidgeotto/`); vel `icoon_pijplijn/test_P_princadee_vel.png`. Keurder 6 en 6,5/10.
+- Jordi keurt beide Princadee-versies af: "de hele poses niet kloppen, nu met de pidgeotto vergelijking zie je het perfect, de hele hoek is veel meer van bovenop". Rapport voor het methodiekgesprek: `icoon_pijplijn/RAPPORT_TEST_P.md`.
+
+### [v0.0.1024] - Iconen: test P verwerkt, test H klaar (29 nov)
+- `claude/vigilant-brahmagupta-seeb1p` (test P) gemerged. In de werkwijze verwerkt (het testgesprek mocht dat niet): §1 lat A/B voorop ("A) de pokemon herkenbaar is en B) niet negatief opvalt"; meetpunten wegen minder), §0 nr. 28 kijkhoek van bovenaf ("de hele hoek is veel meer van bovenop"), §0 nr. 29 afwijkende pose niet afkeuren alleen om de afwijking.
+- Test H klaargezet: Gemini houdt de pose en kijkt van bovenaf (±45°) op frontmaat; perspectief verkort nek en poten vanzelf. Prompt `hoek` in `prompt.py`; prompts voor Princadee, Coathief en Llamauler (`PROMPT_hoek.md`). Coathief p1 blijft optie.

@@ -13,6 +13,21 @@ soort=front.split('/af/')[0] if '/af/' in front else os.path.dirname(front)
 G=SP+soort+'/icoon/gemini/'; os.makedirs(G,exist_ok=True)
 w=Image.new('RGBA',(64*8,64*8),(255,255,255,255)); w.alpha_composite(im.resize((512,512),0)); w.convert('RGB').save(G+'front_8x.png')
 
+if houding=='hoek':   # route H: zelfde pose, camera hoger (van bovenaf), op frontmaat (§0 nr. 28, test P 29 nov)
+    txt=f"""# Gemini-opdracht route H (kijkhoek van bovenaf, op frontmaat) — gegenereerd door `icoon_pijplijn/prompt.py`
+Front {fh} px hoog. Bron: test P, Jordi: "de hele hoek is veel meer van bovenop". Gemini kan op frontmaat het aanzicht draaien (ruggen, Cuyby-driekwart), maar negeert verhoudingen (§ GEMINI.md); een hogere camera verkort nek en poten vanzelf.
+Nieuw gesprek, één bijlage: `front_8x.png`. Resultaat opslaan als `r1_hoek.png` in deze map.
+
+> This is a Pokémon battle sprite of my creature. Draw the same creature again in the same pose, but seen from a higher camera angle: the camera looks down on it from above at about 45 degrees, the way Pokémon are shown in their small party menu icons, so you see more of its back and the top of its head, and its legs and neck look shorter in perspective. Three-quarter view facing left. Keep exactly the same design and colors{(': '+'; '.join(kenm)) if kenm else ''}. It does not lie down or curl up. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
+>
+> Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), about {fh} pixels tall on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
+
+## Uitkomsten
+"""
+    naam='PROMPT_hoek.md'
+    if not os.path.exists(G+naam): open(G+naam,'w').write(txt)
+    print(G+naam, fh, doel); sys.exit()
+
 if houding=='verhouding':   # route V: zelfde pose, icoonverhoudingen op frontmaat (paradoxvel, 29 nov); 4e argument = welke lange delen korter
     wijz=sys.argv[4] if len(sys.argv)>4 else ''
     txt=f"""# Gemini-opdracht route V (zelfde pose, icoonverhoudingen op frontmaat) — gegenereerd door `icoon_pijplijn/prompt.py`

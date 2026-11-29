@@ -18,3 +18,4 @@ Fase 3 eerst (voorstel Claude), dan fase 1 en 2 ernaartoe laten groeien.
 - Fase 3 = eindvorm pseudo: volle 64-px-maat. Sprite: model overnemen (zie SPRITE_KERN), aandachtspunten: losse scherven leesbaar houden (niet samenvoegen), zwarte kern niet laten opgaan in de omlijning (blauw-witte rand behouden), dunne staartspies.
 - Sprite r4b (keurder PASS). Jordi: "ik vind hem zelf ook al erg netjes alleen het gezicht is nog niet netjes rond" → in de eindkeuring de kopomtrek rond naar het model.
 - Jordi over het gezicht: "de vorm van het model mag daar iets meer terug komen".
+- Jordi over ek1: "de hoofdvorm is nog steeds nie rond genoeg" → ek2: kop als geheel uit het model (varianten).

@@ -67,6 +67,7 @@ Uit het paradoxvel (`pose_front_vs_icoon_paradox.png`): 16 van de 20 iconen houd
 Recept: model → vulgraad meten → G+-recept (o_naar_icoon + kleur.py, palet met de hand, donker_marge 90, rand 15, pupil, C1-verdikken) → frame 2 per script.
 Testsoorten (Jordi: "doe het met andere vormen dan die we nu testen"): Llamauler (lange nek, viervoeter), Impalar (slanke viervoeter met grote hoorns), Kadabra regional (tweevoeter met dunne armen en staart) en Dundragoon (lang lijf met boorstaart). Prompts: `<soort>/icoon/gemini/PROMPT_verh.md`. Uitvoer in `icoon/v1/`, eigen kopje onder Uitkomsten, zodat P en V elkaar niet in de weg zitten.
 Risico: Gemini negeert op frontmaat verzoeken om verhoudingen soms en tekent de front over (G+ slank). Gebeurt dat, dan is V niet haalbaar met Gemini.
+**Uitkomst (29 nov):** Jordi: "zelfde issue, gemini past amper iets aan". V gestopt: met modellen die vrijwel de front zijn, test V opnieuw de front-reductie, en die is voor slank al afgewezen (G+ slank, keurder 3–4/10). Les: Gemini verandert op frontmaat wel de pose (test P: Princadee met dichte vleugel), maar niet de verhoudingen (G+ slank, V).
 
 ## Uitkomsten
 (per test: datum, vel, Jordi letterlijk, besluit)

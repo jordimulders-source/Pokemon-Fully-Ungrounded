@@ -4237,3 +4237,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1021] - Iconen: paradoxvel, test V klaar (29 nov)
 - Vergelijking front/icoon van alle 20 paradox-Pokémon (`icoon_pijplijn/pose_front_vs_icoon_paradox.png`): 16 houden de pose, lange delen worden korter en de kop groter; alleen Iron Valiant krijgt een andere pose; Iron Moth en Iron Jugulis houden hun uitgespreide delen. Jordi: "ok dan is een andere pose een noodoplossing" (§2 van de werkwijze).
 - Test V klaargezet (parallel aan P): Gemini houdt de pose en past alleen de verhoudingen aan op frontmaat (kop ×1,5, lange delen een kwart korter, ledematen niet dunner), daarna het G+-recept. Prompt `verhouding` in `prompt.py`; prompts voor Zapacha, Coathief, Princadee en Llamauler (`PROMPT_verh.md`).
+
+### [v0.0.1022] - Iconen: test V gestopt (29 nov)
+- Jordi: "zelfde issue, gemini past amper iets aan". Test V niet doorgezet: de modellen zijn vrijwel de front, dus het zou de al afgewezen front-reductie voor slank herhalen. Les in `GEMINI.md`: Gemini verandert op frontmaat wel de pose (één benoemd deel), niet de verhoudingen.

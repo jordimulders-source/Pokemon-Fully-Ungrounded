@@ -1,0 +1,9 @@
+gewijzigd 237
+  nek 20
+  bol (bovenrand) 3
+  bol: spiraal, oranje, rand 136
+  dijen + oranje tussen de dijen 78
+buiten de zone: 0 []
+scherven-pixels gewijzigd: 0
+losse stukken r3: 13 (r2: 13 )
+kleuren 11 + transparant

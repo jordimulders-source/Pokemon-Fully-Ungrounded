@@ -4264,3 +4264,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1027] - Yakuray: linkeroog ook geel; iconen test H3 voorbereid (29 nov)
 - **Yakuray (Uku Pacha):** linkeroog van wit naar het gele van het rechteroog (4 pixels naar index 13, pupil blijft). Het verschil kwam uit Gemini r2 en was nooit besloten; Jordi: "ja, maak de linkse ook maar geel". `uku_pacha/af/uku_pacha.png` en `_8x`, overzichtsvel en `icoon/gemini/front_8x.png` + `h_ref.png` bijgewerkt.
 - **Iconen test H3 (blinde proef sjabloon v2):** voor Kudoro, Sputnot en Yakuray `front_8x.png`, referentievel `h_ref.png` (Sawsbuck/Stantler/Wyrdeer, Magnemite/Beldum/Bronzor, Arbok/Zweilous/Seviper), checklist met nagemeten normen en één prompt in `<soort>/icoon/gemini/HOEK_LOG.md`. Wacht op Jordi's Gemini-pogingen. Yakuray-prompt: "calm look" (eigen invulling van Claude) vervangen door "closed mouth".
+
+### [v0.0.1028] - Iconen: test H3 (blinde proef sjabloon v2) (29 nov)
+- Eén prompt per soort, één poging van Jordi: **Kudoro lukt** (eigen viervoeterblok; hoorns vereenvoudigd, consistent met het Wyrdeer-icoon), **Yakuray lukt** (RECHTOP aangepast, nek omlaag; Jordi: "geen kritiekpunten"), **Sputnot lukt niet** (front overgetekend; voorwerpblok te zwak).
+- `ROUTES_TESTEN.md` kopje "Test H3" met Jordi's woorden; `icoon_pijplijn/RAPPORT_TEST_H3.md` (wat sjabloon v2 per bouw mist); uitkomsten in de drie `HOEK_LOG.md`'s; vergelijkingsvel `impala_lijn/kudu/icoon/gemini/h3_vel_wyrdeer.png`.

@@ -189,3 +189,11 @@ Opdracht Jordi: "Iconen, test H2: kan Gemini ook Sunperor en Curiqui in de icoon
 - Geleerd: twee bouwblokken (liggend / rechtop); precies één uitstekend deel dicht; één gezichtskenmerk; "only its feet show"; verhoudingen en houdingen om korter te worden werken niet (recept). Rechtopstaande soorten veranderen in het icoon vooral in verhouding, nauwelijks in hoek (Decidueye 1,42 → 1,32).
 - Volgende stap (voorstel): blinde proef van sjabloon v2 in één prompt op soorten van andere bouw.
 
+## Test H3 (blinde proef sjabloon v2: Kudoro, Sputnot, Yakuray; 29 nov)
+Opdracht Jordi: "Iconen, test H3: blinde proef van sjabloon v2 (icoon_pijplijn/RAPPORT_TEST_H2.md) op Kudoro (impala_lijn/kudu/af/kudu.png), Sputnot (satelliet_lijn/fase1/af/satelliet_fase1.png) en Yakuray (uku_pacha/af/uku_pacha.png). Alleen de kijkhoek, nog geen icoon bouwen." · "Geen tweede ronde: de uitkomst per soort is \"lukt in één prompt\" of \"lukt niet, omdat ...\"."
+**Uitkomst: 2 van 3 in één prompt** (Kudoro, Yakuray); Sputnot niet. Logs: `HOEK_LOG.md` in `impala_lijn/kudu/icoon/gemini/`, `satelliet_lijn/fase1/icoon/gemini/`, `uku_pacha/icoon/gemini/`; rapport `RAPPORT_TEST_H3.md`.
+- Jordi over Kudoro: "kudoro vind ik grotendeels non issues, als het design klopt en de hoek goed staat vind ik het prima, de hoorns zien er ook nog prima uit. Het gaat toch niet perfect naar een icoon vertalen. Kijk eens naar hoe Wyrdeer vertaald is, is dat consistent?"
+- Jordi over Sputnot: "Sputnot is volgens mij helemaal niet veranderd, dus daar is een andere prompt voor nodig."
+- Jordi over Yakuray: "yakuray is wel netjes he, geen kritiekpunten"
+- Tussendoor (Yakuray-front): "even heel iets anders, waarom heeft yakuray twee verschillende kleuren ogen?" · "ja, maak de linkse ook maar geel" · "daar heb ik overheen gekeken".
+

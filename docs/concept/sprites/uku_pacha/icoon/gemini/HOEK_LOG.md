@@ -34,4 +34,6 @@ Same art style as my image: Gen 3 pixel art with a dark outline and shading (lig
 ```
 
 ## Uitkomst
-(volgt na Jordi's pogingen)
+Eén poging (`h3_a.png`). Gemeten: h/b 0,95. Koppen laag op de kronkels (Arbok), kruinen te zien, links open bek / rechts dicht, beide ogen geel met pupil, geeststaart rechts. Claude noemde nog: vleugeltjes als kleine stompjes, vork in de nek grotendeels weg.
+Jordi: "yakuray is wel netjes he, geen kritiekpunten"
+**Uitkomst: lukt in één prompt.**

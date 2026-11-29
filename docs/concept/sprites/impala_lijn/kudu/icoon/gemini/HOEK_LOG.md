@@ -36,4 +36,10 @@ Same art style as my image: Gen 3 pixel art with a dark outline and shading (lig
 ```
 
 ## Uitkomst
-(volgt na Jordi's pogingen)
+Eén poging (`h3_a.png`). Gemeten: h/b 1,14, pootaandeel 0,17 (beide binnen de norm).
+| K0 | K1 | K2 | K3 | K4 | K5 | K6 |
+|---|---|---|---|---|---|---|
+| ja | ja (kruin, witte V) | ja (strepen op de rug) | vereenvoudigd: staven met een knik i.p.v. open spiralen | ja 0,17 | ja 1,14 | ja; kop hangt laag |
+Claude keurde K3 eerst af. Jordi: "kudoro vind ik grotendeels non issues, als het design klopt en de hoek goed staat vind ik het prima, de hoorns zien er ook nog prima uit. Het gaat toch niet perfect naar een icoon vertalen. Kijk eens naar hoe Wyrdeer vertaald is, is dat consistent?"
+Vergelijking (`h3_vel_wyrdeer.png`: front, echt icoon, Kudoro h3_a): het Wyrdeer-gewei wordt in het icoon ook simpele rechte gele stokjes (lussen en bollen weg, kleur oranje → geel). Vereenvoudigen van een attribuut is consistent met echte iconen.
+**Uitkomst: lukt in één prompt.**

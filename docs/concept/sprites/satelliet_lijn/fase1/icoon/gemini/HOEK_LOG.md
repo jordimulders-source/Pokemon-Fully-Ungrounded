@@ -34,4 +34,6 @@ Same art style as my image: Gen 3 pixel art with a dark outline and shading (lig
 ```
 
 ## Uitkomst
-(volgt na Jordi's pogingen)
+Eén poging (`h3_a.png`). Gemeten: h/b 0,89 (gelijk aan de front). Oog, vier antennes met voetjes en kleuren gebleven; grotere lichte kruin, maar de naad ligt even hoog: geen kijkhoek.
+Jordi: "Sputnot is volgens mij helemaal niet veranderd, dus daar is een andere prompt voor nodig."
+**Uitkomst: lukt niet, omdat** "seen a little from above" en "the seam curves lower" te zwak zijn: Gemini tekent de front over. Het voorwerpblok moet de bovenkant nadrukkelijk beschrijven (zie `icoon_pijplijn/RAPPORT_TEST_H3.md`).

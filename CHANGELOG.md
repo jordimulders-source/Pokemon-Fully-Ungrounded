@@ -4187,3 +4187,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Fase 3 r3a/r3b-prompts: buitenaardse vleugels (vlies naar de kern gezogen / zwevende scherven), blauw-wit terug bij de kern.
 - Fase 3 r4-prompt: kopstekels → zwevende scherven zoals de vleugels (bijlage r3b).
 - Fase 3: Gemini r5 (zonder mond) bevroren als model (`fase3_zwart_gat/model/model.png`), SPEC bijgewerkt; spritefase gestart.
+
+### [v0.0.992] - Ster-pseudo fase 2: richting en prompt r1 (29 nov)
+- Jordi's keuzes voor fase 2 (supernova) in `SPEC.md` en `IDEEEN.md`; Gemini-prompt r1 in `ster_pseudo/fase2_supernova/gemini/PROMPT_r1.md`.

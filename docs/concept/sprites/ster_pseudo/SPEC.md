@@ -22,3 +22,8 @@ Fase 3 eerst (voorstel Claude), dan fase 1 en 2 ernaartoe laten groeien.
 - Jordi over ek2a/ek2b/ek1 (letterlijk): "ze zijn allemaal nog niet goed, ook omdat de mond te hoekig is. Kijk naar het model, hetzelfde geldt voor de platen, daarvan zijn er ook een stel niet smooth diagonaal. De vormen in het model zijn leidend, dat het niet pixel voor pixel overgenomen kan worden is niet erg" → ek3: vormen (kop, mond/snuit, scherven) als vloeiende pixellijnen naar het model.
 - Jordi over ek3: "ne edit is hem! eindkeuring?" → ek3 = vorm bevroren; eindkeuring op ek3 (alleen tinten/lijnen), dij-ronding als losse variant.
 - Jordi over ek4/ek4_dij: "ze zijn bij beide nog wat hoekig, de staart heeft ook nog 1 lange horizontale lijn die smoother mag" → ek5.
+
+## Fase 2 (supernova): richting (Jordi, 29 nov)
+- Jordi koos alle vier de voorgestelde opties: vleugels "vlies → scherven" (halve vliezen waarvan de buitenrand in losse scherven uiteenbarst: midden tussen vlies en scherven); romp "gloeiende bol met barsten" (bol als bij fase 3, kern schijnt door barsten in een donkere korst); kleur rood/oranje/paars; houding half rechtop, zwevend.
+- Prompt r1: `fase2_supernova/gemini/PROMPT_r1.md` (geen hoorns, witgele ogen en middenmaat zijn ingevuld door Claude, niet door Jordi).
+- Sprite straks meteen met vloeiende vormen naar de modelcontour (les fase 3).

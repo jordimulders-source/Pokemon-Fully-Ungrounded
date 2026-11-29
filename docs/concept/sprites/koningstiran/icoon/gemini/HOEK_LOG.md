@@ -146,3 +146,7 @@ This is a Pokémon battle sprite of my creature. Draw the same creature again, s
 
 Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
 ```
+
+### Uitkomst ronde 4
+Jordi: "deze hebben beide een raar perspectief". Gezien: in r4a en r4b zakt de kop onder de kroon weg (masker wordt een strook, kruin weg); de kroon staat als een hoed op het lijf. Voorover leunen of laag zitten maakt het lijf niet korter, alleen de kop kleiner.
+Conclusie na 4 rondes (11 prompts): beste = r2c/r3a (herhaalbaar). Vel: `h_vel_beste.png` (front, r1a, r2c, r3a, Empoleon/Noctowl/Kingambit-icoon).

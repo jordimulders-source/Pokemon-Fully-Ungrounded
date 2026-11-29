@@ -64,6 +64,8 @@ Een recept is pas bruikbaar als Jordi het op een echte soort heeft goedgekeurd. 
 | — | Hand-poetsen per zone (onderdelen-methode, ±20 rondes) | Niet kopieerbaar (nagelopen 29 nov): a2 = onderdelen-onderlaag, daarna per zone met de hand geplaatste pixels (`poets_a2.py`, tekstraster `bouw_a4.py`) en drie rondes krabbels van Jordi (`bouw_a10–a12.py`). Dat is tekenen + krabbels (§0 nr. 1, 24). Wat wél herbruikbaar is: de lessen in `EISEN_ICOON.md` en de meetstudie | viscacha |
 Schrappen met één factor in batch vervalt (§0 nr. 2). Route G (Gemini-icoonmodel) hangt af van de vorm (§0 nr. 15). Route O (Gemini-driekwartframe in overworldstijl) vervalt voor slanke vormen (§0 nr. 20). Kleurvertaling voor elke route die niet uit een bestaand icoon komt: `icoon_pijplijn/kleur.py` (goedgekeurd 28 nov). Kandidaat-routes en hun tests: `docs/concept/sprites/icoon_pijplijn/ROUTES_TESTEN.md`.
 
+**Pose (Jordi, 29 nov): "een andere pose een noodoplossing".** Eerst de eigen pose houden met icoonverhoudingen (paradoxvel: 16 van de 20 houden de pose); een andere pose alleen als dat niet werkt (lange rechtopstaande figuren zoals Iron Valiant).
+
 **Palet (Jordi, 28 nov: "ja, maar let op de hoofdkleuren"):** Claude kiest per soort het icoonpalet met één regel reden; de hoofdkleur van de soort moet erin blijven (Pikachu geel), bijkleuren mogen verschuiven (Wailmer roze).
 
 ## 3. Een nieuw recept invoeren (ijking)

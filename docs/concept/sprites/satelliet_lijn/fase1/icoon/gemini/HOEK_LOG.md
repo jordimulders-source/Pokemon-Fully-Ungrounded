@@ -72,4 +72,16 @@ Same art style as my image: Gen 3 pixel art with a dark outline and shading (lig
 ```
 
 ## Uitkomst prompt 4
+Eén poging (`h3_v4_a.png`). Antennes opgelost: vier, open waaier met ruimte, allemaal naar achteren/rechtsboven. Oog te laag.
+Jordi: "ik twijfel of hier het perspectief nog klopt? misschien het oog nu te ver naar beneden? dat doen magnemite en beldum ook niet. Is er nog een ronde robotachtige pokemon in gen 7-9? vergelijk alle sputnot modellen met magnemite, beldum en een ronde robotachtige pokemon uit gen 7-9"
+Vergelijkingsvel `h3_vel_rond.png` (alle modellen + Magnemite, Beldum, Meltan front/icoon). Oog als hoogte in de bol (0 boven, 1 onder): iconen Magnemite ±0,45, Meltan ±0,5, Beldum ±0,6 (afgelezen op `icon.png`); Sputnot front 0,49, prompt 2 0,78–0,88, prompt 3 0,90, prompt 4 0,91 (gemeten, teal-pixels in de bol). Echte ronde iconen houden het oog rond het midden; het zakte door "its eye sits low" + "seam ... below the middle" (de naad loopt door het oog).
+
+## Prompt 5 (antennes van prompt 4, oog net onder het midden (±0,6), naad niet verplaatst; resultaten `h3_v5_a/b/c.png`)
+```
+This is a Pokémon battle sprite of my creature. Draw the same creature again, seen a little from above, so that: we see more of the top of its round body than in my image; its eye sits on the front of the ball, just a little below the middle, looking left at us; it is not at the bottom of the ball. Because we look from above, its four antennas all point backwards, away from us, to the upper right, spread out like an open fan with clear space between them: the first one runs along the top of the ball and is the steepest; the second comes from the small foot at the upper right of the ball; the third comes from the right side of the ball; the fourth comes from the lower right of the ball and is the flattest, pointing almost straight to the right. It has exactly four antennas, each as long and as thick as in my image; they do not touch each other. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the seam around the ball through the eye, the small feet where the antennas join the ball, and the eye, which stays visible. It floats in the air; it does not tilt over or roll. The eye stays clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
+
+Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
+```
+
+## Uitkomst prompt 5
 (volgt)

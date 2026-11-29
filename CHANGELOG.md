@@ -3920,3 +3920,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.949] - Early route bug: langpootmug → hooiwagen (29 nov)
 - Besloten (Jordi): langpootmug redelijk early route, evolueert tussen lv 20 en 30 in de hooiwagen; lijf groot genoeg en leesbare ogen, hooiwagen anders dan bestaande spinnen. Genoteerd in `IDEEEN.md` en `TODO.md`, met vijf thema-voorstellen (open).
+
+### [v0.0.950] - Hooiwagen: vreedzame boer, typetwijfel (29 nov)
+- `IDEEEN.md`: Jordi kiest richting vreedzame boer; twijfel over Bug/Grass; type-alternatieven van Claude (open).

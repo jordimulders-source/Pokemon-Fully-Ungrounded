@@ -44,3 +44,37 @@ Schaduw komt al uit de modelhelderheid (r1); niets gladgestreken, geen nieuwe ti
 ## Ter info voor Jordi (geen wijziging gedaan)
 - De nek/het lijf direct achter de oranje banden (y24–25, x30–33) is in het model donker gevuld, in de sprite wit; buiten de kopzone, dus niet aangeraakt.
 - De dunne scherven links hebben hun lichte facet op de buitenrand (te smal voor een lijn); bewust zo gelaten.
+
+---
+# ek2 (Jordi over ek1: "de hoofdvorm is nog steeds nie rond genoeg")
+
+Alleen de KOP opnieuw, nu als geheel uit het model (niet via het schraprooster). ek1 blijft staan.
+Script `ek2.py <naam> <k> <dy> <dx> x` (omgeving `KOPTOP`), vel `vel_ek2.py` → `vel_ek2.png`
+(kop 12× ek2a | ek2b | ek1 | model op dezelfde maat; hele sprite 8× ek2a | ek2b | ek1 | model; 1×/2× licht en donker).
+Uitkomst per variant in `ek2a_info.json` / `ek2b_info.json`.
+
+## Werkwijze
+- Kopfit (s = 10,3, ox 235, oy 259); variant-schaal k rond het oogmidden, zodat de ogen op hun pixels blijven.
+- Kopzone = kader y13–28 × x9–30, min de andere stukken + 1 px marge (scherven blijven los), min nek/banden rechtsonder
+  (y ≥ 24, x ≥ 23; y23 x ≥ 29), min alle oranje (plek en tint bevroren, ogen inbegrepen).
+- Omtrek = modeldekking ≥ 50 %. Alleen randpixels die het model voor 35–65 % dekt mochten in of uit, en alleen als de koepelrand
+  daardoor convexer wordt (stappen naar buiten, afnemend, geen 1-1-1-rechte stukken); verschuiving ±0,4 px gezocht op de beste boog.
+- Tinten = mediaan modelhelderheid per pixel (zonder oranje) → dichtstbijzijnde paletstap (<22 → 1, <47 → 2, <75 → 3, <120 → 4,
+  anders 5). Daardoor is de koepel donker navy zoals het model, met de hooglichtstreep linksboven (geen 4-blok meer zoals in ek1).
+- Lijnen: 1 px DC-regel zoals ek1 (rechts/onder/linksonder zwart, licht-kant selout 2, of 3 bij licht vlak erachter).
+
+## Varianten
+| | ek2a: kop op modelmaat (k 1,0; dy −0,2) | ek2b: kop 110 % (k 1,1; dy +0,2, dx −0,2; bovenrij 16) |
+|---|---|---|
+| alpha vs r4b in de kop | +12 / −2 ((17,23), (22,11)) | +31 / −0 |
+| alpha buiten de kop | **0** | **0** |
+| tint anders dan ek1 (dekkend in beide) | 34 | 44 |
+| totaal anders dan ek1 | 40 (0 buiten de kop) | 63 (0 buiten de kop) |
+| koepel links (y16→22) | x17,15,14,13,13,12,12 | x15,14,13,13,12,11,11 |
+| koepel rechts (y16→22) | x20,22,24,25,26,27,27 | x22,25,26,26,27,27,27 |
+| stukken / kleuren / ogen / oranje | 13 / 11 / gelijk / gelijk | 13 / 11 / gelijk / gelijk |
+
+- ek2b: groter dan 110 % kan niet: de koepel zou dan tegen de scherf erboven komen (y13–14, x16–18) en daarmee versmelten; daarom
+  is de bovenrand op y16 begrensd (bij k 1,1 zou het model op y15 maar 2 px geven: een bultje).
+- Eigen oordeel: ek2b leest het meest als de ronde koepel van het model (bredere bovenkant, achterhoofd buigt door naar de nek);
+  ek2a is trouwer qua maat maar houdt de smalle top (4 px) die op 64 px hoekig leest.

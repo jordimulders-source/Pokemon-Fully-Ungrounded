@@ -45,6 +45,7 @@ Na test B (29 nov). Route 2+ faalde op drie meetbare punten (dunne delen alleen 
 ## Test G+ slank (apart gesprek; 3 Gemini-rondes voor Jordi)
 Na test 2++ (29 nov). Logica: Zapacha werd in de route G-proef een balletje omdat onze eigen prompt erom vroeg ("chubbier and more compact ... Everything is rounded"). Het model zelf was niet het probleem van de vorm; de vraag was het. Nieuwe houding `slank` in `prompt.py`: zelfde houding en verhoudingen, uitdrukkelijk geen balletje. Daarna het bewezen G+-recept (o_naar_icoon + kleur.py, palet op hoofdkleur, rand 15) plus het verdikken langs de middellijn uit test 2++ op het model (C1), vóór het verkleinen.
 Test op Zapacha (vergelijking, niet de eis), Coathief en Princadee. Reserve als dit faalt: route B (icoon van een soort met dezelfde bouw als mal), alleen na een eigen ijking.
+Jordi bij de start (29 nov): "Gemini vrijwel niks heeft veranderd aan de modellen" (zoals bij Sunperor p1/p2: Gemini tekent de front opnieuw op frontmaat). Gevolg: de test meet in feite de G+-reductie (o_naar_icoon + kleur.py) op de front zelf. Daarom als controle dezelfde pijplijn ook direct op de front draaien; is dat even goed, dan heeft slank geen Gemini-ronde nodig.
 
 ## Uitkomsten
 (per test: datum, vel, Jordi letterlijk, besluit)

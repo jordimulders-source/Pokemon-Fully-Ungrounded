@@ -10,3 +10,6 @@ Change ONLY the wings:
 1. The left (far) wing is wrong: now it is only a single spike. Make it a real wing like the right one, built the same way (cracked plates with glowing cracks, loose shards at the tip), only smaller and partly hidden behind the head and body.
 2. Give both wings a slightly different, sharper shape: sharper points and sharper edges.
 ```
+
+## Resultaat r6
+Jordi: "links is wederom niet consistent met rechts".

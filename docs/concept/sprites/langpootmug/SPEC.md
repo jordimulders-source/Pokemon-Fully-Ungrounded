@@ -9,3 +9,4 @@ Besluiten en citaten: `docs/concept/IDEEEN.md` → "Early route bug + tweede Dra
 - **Sprite-aanpak poten:** ≥ 2 px, knieknobbels, verre poten hoger en in schaduwtint, schone diagonalen, niet vóór een donker vlak.
 - **Overzichtsvel (Jordi):** "Als we klaar zijn met deze designs mogen ze op het spritevel na Cuychu komen" (langpootmug en hooiwagen).
 - **Niet besloten (Claude-voorstellen, niet in de prompt):** halters als detail, aardetinten van de emelt, kleuren.
+- **Rondes (29 nov):** r1 (v1) "nog net teveel dier en te weinig pokemon"; r2 (v2) Pokémon-hoofd goed, maar bij/vlieg i.p.v. langpootmug ("is het nog wel voldoende een langpootmug?"); r2b poten "beetje te random"; r3 (v3) echte langpootmug met emoji-gezicht, Jordi: "dit is geen pokemon. We moeten echt even gaan bepalen wat dit design uniek gaat maken". Volgende stap: eerst een design-hook kiezen, dan pas een prompt.

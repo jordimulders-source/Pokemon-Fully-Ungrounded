@@ -84,7 +84,7 @@ def koppel(bron, n, adj, P, fam, cfg):
         k = key(c)
         if k in vast: toe[k] = ('vast', int(vast[k]))
         elif lum(c) < om - 20 or (lum(c) < om and np.hypot(*BL[i, 1:]) < 20): toe[k] = ('omlijn', 15)
-        elif k in ovr: leden.setdefault(ovr[k], []).append(i)
+        elif k in ovr and ovr[k] in fam: leden.setdefault(ovr[k], []).append(i)   # familie die dit palet niet heeft: gewone route
         elif np.hypot(*BL[i, 1:]) < gc: leden.setdefault('grijs', []).append(i)
         else: kand.append(i)
     for g in clusters(bron, n, adj, cfg, kand):

@@ -3982,3 +3982,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.961] - Iconen: fase 1 verwerkt, fase 2 klaargezet (28 nov)
 - `claude/nifty-pasteur-tlozyd` (test O, v0.0.956–0.0.960) gemerged: `kleur.py` goedgekeurd, route O vervalt voor slanke vormen (§0 nr. 20).
 - Voorstel: route O helemaal laten vallen; fase 2 = test A (massief, bestaande modellen Cholucha/Hexpress) en test B (slank, Zapacha + Coathief) in twee aparte gesprekken, beide zonder Gemini. Opdrachten in `ROUTES_TESTEN.md` verwijzen nu naar `kleur.py` en de reductie uit `o_naar_icoon.py` (niet opnieuw bouwen). `PLAN.md` fase 2 bijgewerkt.
+
+### [v0.0.962] - Iconen: test A (route G+) op Cholucha en Hexpress (29 nov)
+- `claude/jolly-pascal-qcslsh` gemerged. Iconen uit de bestaande Gemini-modellen (`lama/fase3/icoon/gemini/r1.png`, `spooktrein_fase3/icoon/gemini/r1.png`) met `o_naar_icoon.py` + `kleur.py`; uitvoer in `icoon/a1/` (config, natief, icon.png, gif, rapport). Vel: `icoon_pijplijn/test_A_vel.png` (front | model | nieuw icoon | oude g1).
+- Kleur: palet op de hoofdkleur vastgezet (Cholucha pal2: blauw poncho, bruin lijf, rood/magenta zadel, geel; Hexpress pal5: groen, bruin, rood), `donker_marge` 90 zodat donkere tinten in hun familie blijven i.p.v. grijs 14. Cholucha: crème/beige/rood/magenta via `familie` naar de juiste familie.
+- `o_naar_icoon.py`: optionele stap `afronden` (buitenhoek tussen twee rechte randstukken weg; alleen weghalen, gelogd). `kleur.py`: `familie`-override naar een familie die een palet niet heeft wordt overgeslagen (gaf KeyError).
+- Meting: Hexpress recht 0,13 / trapjes 51 (rond, OK); Cholucha recht 0,51 / trapjes 34 (nog rechthoekig: komt uit het blokkige model, afronden haalt 1 hoek weg) en 13 kleuren (max 11). Pupillen terug via het oogvak (Cholucha 1, Hexpress 2). Wacht op Jordi's oordeel.

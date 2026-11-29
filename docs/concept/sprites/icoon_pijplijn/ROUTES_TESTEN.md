@@ -46,3 +46,12 @@ Plak in een nieuw gesprek:
 Stap 5: `icoon_pijplijn/o_naar_icoon.py` (natief raster, Gemini-ruis samenvoegen, `kleur.py`, reductie met donker ≥ 1/3, oogvak pupil + ring, 12 varianten hoogte × rasterfase en de minst hoekige wint, plaatsen, frame 2). Vel: `icoon_pijplijn/test_O_vel.png`.
 Eigen oordeel Claude: Zapacha rond (recht 0,18), geel blijft geel, herkenbaar, maar het oog (dicht streepje) leest minder dan in het goedgekeurde icoon. Coathief: het Gemini-model wijkt al af van de front (ronde berenkop, korte snuit) en de 1-px-details (snuit, ringen) gaan bij factor 2,5 verloren; hoekig (0,43). Stap 6, Jordi: "Zapacha is een andere interpretatie, wat meer op 4 poten staand dan onze sprite, niet heel slecht, maar voor dat specifieke ontwerp lukt het niet. bij Coathief hallucineert gemini er meer een brilbeer hoofd op idd".
 **Besluit:** route O nee voor slanke vormen (§0 nr. 20). Massief is met O niet getest. `kleur.py` blijft (goedgekeurd) en wordt in test A en B hergebruikt. Volgende stap volgens PLAN fase 2: test B (slank).
+
+**Test A (29 nov, branch `claude/nice-gauss-735b7l`).** Route G+ op de bestaande Gemini-modellen, zonder nieuwe Gemini-rondes en zonder tekenen: `o_naar_icoon.py` (natief raster, ruis samenvoegen, oogvak, 12 varianten) + `kleur.py`. Uitvoer `lama/fase3/icoon/a1/` en `spooktrein_fase3/icoon/a1/` (config.json per soort); vel `icoon_pijplijn/test_A_vel.png` (front | model | nieuw icoon | oude g1).
+- Kleur (§0 nr. 17): automatisch koos `kleur.py` pal0 (Hexpress' roest werd roze, groen één tint). Met palet vast op de hoofdkleur (Cholucha pal2, Hexpress pal5) + `donker_marge` 90 (donkere tinten blijven in hun familie i.p.v. grijs 14) is het niet meer grauw. Cholucha had daarnaast `familie`-overrides nodig (crème/beige → bruin, rood, magenta); de groene strepen hebben in pal2 geen familie en worden grijs.
+- Rond (§0 nr. 16): Hexpress recht 0,13 / trapjes 51 (OK). Cholucha recht 0,51 / trapjes 34 (NEE): het Gemini-model is zelf blokkig (rechte nek, rug, poten); de nieuwe stap `afronden` (alleen buitenhoeken weg) haalt 1 hoek weg en lost het niet op. Ter vergelijking: Ponyta/Mudbray 0,00, Girafarig 0,27, Numel 0,31.
+- Pupillen (§0 nr. 6): terug via het oogvak; Cholucha 1, Hexpress 2.
+- Overig: Cholucha 13 kleuren (eis 6–11).
+- Eigen oordeel Claude: Hexpress duidelijk beter dan g1 (groen + roest + beige wielen, gezicht leesbaar). Cholucha kleur beter dan g1, vorm herkenbaar, maar nog hoekig en druk.
+- Jordi: (nog niet gekeurd)
+- Besluit: (volgt)

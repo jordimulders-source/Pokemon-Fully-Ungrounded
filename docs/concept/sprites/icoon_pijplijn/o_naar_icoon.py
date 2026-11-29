@@ -99,6 +99,22 @@ def reduceer(idx,ogen,H,W,LOG):
             for i in range(W):
                 if c[j,i] and sum(1 for y,x in ((j-1,i),(j+1,i),(j,i-1),(j,i+1)) if 0<=y<H and 0<=x<W and c[y,x])<=1:
                     c[j,i]=0; LOG.append((i,j,'los weg'))
+    # 4b. afronden (test A, §0 nr. 16 "geen enkel icoontje moet rechthoekig zijn"): een buitenhoek (vol, precies twee
+    # loodrechte lege buren) tussen twee rechte randstukken van >= `afronden_min` px gaat weg; alleen weghalen, geen
+    # nieuwe pixels; de nieuwe randpixels worden hieronder omlijning
+    for _ in range(cfg.get('afronden',0)):
+        m=c>0; weg=[]
+        def vol(y,x): return 0<=y<H and 0<=x<W and m[y,x]
+        for j,i in zip(*np.nonzero(m)):
+            for dy,dx in ((-1,-1),(-1,1),(1,-1),(1,1)):
+                if vol(j+dy,i) or vol(j,i+dx) or not vol(j-dy,i) or not vol(j,i-dx): continue
+                # randstuk langs de lege rij (richting -dx) en langs de lege kolom (richting -dy)
+                lh=0
+                while vol(j,i-dx*(lh+1)) and not vol(j+dy,i-dx*(lh+1)): lh+=1
+                lv=0
+                while vol(j-dy*(lv+1),i) and not vol(j-dy*(lv+1),i+dx): lv+=1
+                if min(lh,lv)>=cfg.get('afronden_min',2): weg.append((j,i)); break
+        for j,i in weg: c[j,i]=0; LOG.append((i,j,'afronden'))
     m=c>0; p=np.pad(m,1); rand=m&~(p[:-2,1:-1]&p[2:,1:-1]&p[1:-1,:-2]&p[1:-1,2:])
     ys2,_=np.nonzero(m); mid=(ys2.min()+ys2.max())/2
     for j,i in zip(*np.nonzero(rand)):

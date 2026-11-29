@@ -3914,3 +3914,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.947] - Besloten: Dragon/Cosmic-drakenlijn ster → supernova → zwart gat (29 nov)
 - Jordi's besluit genoteerd in `IDEEEN.md`, `POKEMON.md` (Nieuwe Pokémon) en `TODO.md` (Ontwerpen); ontwerp en types per fase open.
 - `IDEEEN.md`: hooiwagen-voorstellen (verschil met spinnen + vier lijnen), open.
+
+### [v0.0.948] - Hooiwagen-lijn: concept "misbegrepen maar vreedzaam" (29 nov)
+- `IDEEEN.md`: gesprek over de hooiwagen (eerdere fases, sprite-aanpak poten) en Jordi's concept: langpootmug en hooiwagen, misbegrepen zoals Absol, vreedzame Pokémon. Rest open.

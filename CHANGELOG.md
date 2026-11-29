@@ -3988,3 +3988,8 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Kleur: palet op de hoofdkleur vastgezet (Cholucha pal2: blauw poncho, bruin lijf, rood/magenta zadel, geel; Hexpress pal5: groen, bruin, rood), `donker_marge` 90 zodat donkere tinten in hun familie blijven i.p.v. grijs 14. Cholucha: crème/beige/rood/magenta via `familie` naar de juiste familie.
 - `o_naar_icoon.py`: optionele stap `afronden` (buitenhoek tussen twee rechte randstukken weg; alleen weghalen, gelogd). `kleur.py`: `familie`-override naar een familie die een palet niet heeft wordt overgeslagen (gaf KeyError).
 - Meting: Hexpress recht 0,13 / trapjes 51 (rond, OK); Cholucha recht 0,51 / trapjes 34 (nog rechthoekig: komt uit het blokkige model, afronden haalt 1 hoek weg) en 13 kleuren (max 11). Pupillen terug via het oogvak (Cholucha 1, Hexpress 2). Wacht op Jordi's oordeel.
+
+### [v0.0.963] - Iconen: test A vergeleken met Gen 7–9 (29 nov)
+- Jordi: "voor het blote oog zijn ze prima, als ik iets verder ga kijken is cholucha misschien nog aan de hoekige kant, ga eens vergelijken met andere niet gen 3 vormen, wat latere designs, misschien gen 7-9, klopt de belijning, de kleur, de vorm, de manier waarop de sprites verkleind zijn?"
+- Vergelijkingsvel `icoon_pijplijn/test_A_vergelijk_gen7_9.png`; bevindingen in `ROUTES_TESTEN.md` (Uitkomsten, test A). Kort: in-game iconen (`icon.png`, alle generaties) hebben de hele omtrek in 15, onze regel 15 boven / 14 onder komt uit de vanilla GBA-iconen; Cholucha had te veel kleuren (13) en is hoekiger dan alle Gen 7–9-viervoeters (poten één blok in het model); Gen 7–9 vergroten kop en ogen.
+- `o_naar_icoon.py`: optie `omlijn_uniform` (hele rand 15). Variant `a2` voor beide soorten: rand 15, Cholucha 10 kleuren.

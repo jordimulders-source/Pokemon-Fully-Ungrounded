@@ -53,5 +53,10 @@ Eigen oordeel Claude: Zapacha rond (recht 0,18), geel blijft geel, herkenbaar, m
 - Pupillen (§0 nr. 6): terug via het oogvak; Cholucha 1, Hexpress 2.
 - Overig: Cholucha 13 kleuren (eis 6–11).
 - Eigen oordeel Claude: Hexpress duidelijk beter dan g1 (groen + roest + beige wielen, gezicht leesbaar). Cholucha kleur beter dan g1, vorm herkenbaar, maar nog hoekig en druk.
-- Jordi: (nog niet gekeurd)
-- Besluit: (volgt)
+- Jordi: "voor het blote oog zijn ze prima, als ik iets verder ga kijken is cholucha misschien nog aan de hoekige kant, ga eens vergelijken met andere niet gen 3 vormen, wat latere designs, misschien gen 7-9, klopt de belijning, de kleur, de vorm, de manier waarop de sprites verkleind zijn?"
+- **Vergelijking met Gen 7–9** (vel `icoon_pijplijn/test_A_vergelijk_gen7_9.png`; Cholucha naast Mudbray, Mudsdale, Farigiraf, Cyclizar; Hexpress naast Carkol, Coalossal, Revavroom, Klawf; gemeten over alle `icon.png` per generatie):
+  - Belijning: het spel gebruikt `icon.png` (`P_GBA_STYLE_SPECIES_ICONS` = FALSE). Daarin is de omtrek bij alle generaties (1–9) voor 100 % index 15; de regel "boven 15, onder 14" (`icoon_check.py`, `o_naar_icoon.py`) komt uit de vanilla `icon_gba.png` (mediaan 65 % 15 / 34 % 14). a1 had 49–51 % 15. Variant a2 (`omlijn_uniform`): 100 % 15, zoals de in-game iconen. Van onze goedgekeurde iconen hebben de meeste al ≥ 0,9 (route 1), viscacha 0,52.
+  - Kleur: Gen 7–9 heeft 7–9 kleuren (p10–p90 7–11), grote vlakken met 1–2 tinten. Cholucha a1 had 13 → a2 10 (magenta → rood, groene strepen → blauw, goud één tint). Hexpress 8 (OK). Losse 1-px-vlekjes: Cholucha 16 %, Hexpress 19 %; Gen 7–9 10–25 %, dus binnen de norm.
+  - Vorm: Hexpress (recht 0,13) zit tussen Carkol (0,00) en Revavroom (0,29). Cholucha (0,51) is hoekiger dan alle viervoeters (Mudbray 0,00, Mudsdale 0,05, Cyclizar 0,23, Farigiraf 0,38). Oorzaak: de poten zijn in het Gemini-model één blok met een rechte onderrand; Mudbray/Mudsdale hebben losse, schuine poten met ruimte ertussen. De reductie kan dat niet maken zonder tekenen.
+  - Verkleinen: Gen 7–9 zijn geen uniforme verkleiningen: kop en ogen zijn groter dan in het lijf (Farigiraf, Klawf: ogen 2×2 met wit), het lijf is versimpeld tot een paar vlakken. Onze reductie is één factor (§0 nr. 5) met een oog van 1 px pupil; bij Hexpress is het gezicht daardoor minder leesbaar dan bij Carkol/Klawf.
+- Besluit: (volgt; open: rand helemaal 15 ja/nee, Cholucha-vorm)

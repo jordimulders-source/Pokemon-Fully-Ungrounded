@@ -4200,3 +4200,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Jordi: "ze hoeven niet perfect te zijn, wel consistent. Dat zit hem in dingen als niks kleiner dan 3 pixels dik (indien dat echt zo is) hetzelfde belijnd en gekleurd, smooth ronde vormen en niks hoekig en misschien nog andere consistenties die ik gemist heb" → consistentielijst C1–C8 met normen en checks in §1 van `ICOON_WERKWIJZE.md` (C1, C6, C7 aangevuld door Claude).
 - Jordi: "maatwerk met krabbels wil ik echt niet gaan doen" (§0 nr. 24) · "als er een hele lijst aan icoontjes af is die 80-90% kloppen, dat ik een vel doorloop en per vorm aangeef wat er nog kan verbeteren, maar niet tot in den treurigheid itereren" (§0 nr. 25; §4 stap 6: keuren per vorm, één reparatieronde als scriptregel).
 - Test 2++ (slank, geen Gemini) klaargezet in `ROUTES_TESTEN.md`: route 2+ met dunne delen ≥ 3 px, omtrek glad langs de front, één set factoren per bouw; op Zapacha, Coathief, Princadee en Kadabra (regional).
+
+### [v0.0.1014] - Iconen: eerst een agent, dan Jordi (29 nov)
+- Jordi: "1 reparatieronde wil ik niet hard maken" → vaste ene reparatieronde uit §4 stap 6 gehaald.
+- Jordi: "ik merk dat Claude steeds laagdrempeliger om mijn mening gaat vragen met dingen die niet eerst mijn kant op hadden gehoeven, omdat een agent dat al had kunnen controleren" → §0 nr. 26; §4 stap 5: altijd een verse keurder-agent met §0 en C1–C8 vóór Jordi, punten eerst repareren; naar Jordi alleen smaak, herkenbaarheid op het eindvel en echte keuzes.

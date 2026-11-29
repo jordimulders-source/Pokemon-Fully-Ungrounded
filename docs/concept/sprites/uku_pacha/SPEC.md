@@ -25,3 +25,4 @@ Pacha-kwartet (zie `docs/concept/POKEMON.md` → Legendaries; condor `../hanan_p
 - Sprite r6, Jordi: "de pupil is nu weer verdwenen" (rechterpupil 1 px naar links ligt tegen de zwarte oogrand en leest niet meer als pupil). Daarna de eindkeuring (eerste poging gestopt door Jordi).
 - Eindkeuring, Jordi: "bij geen enkel oog is een zichtbaar pupil, voor de rest perfect" → r8: links oogwit boven de pupil (10,16), rechts geel links van de pupil (38,5).
 - **Af (27 nov, Jordi: "commit en push naar main", "hij is af he voor de zekerheid"):** `af/uku_pacha.png` = `sprite/r8/uku_pacha_r8.png`; op het overzichtsvel onder Legendaries.
+- Ogen (Jordi, 29 nov): op de vraag waarom de koppen verschillende oogkleuren hebben (links wit uit Gemini r2, rechts geel; nooit besloten): "ja, maak de linkse ook maar geel" · "daar heb ik overheen gekeken". Linkeroog (3 wit + 1 lichtcyaan) → geel (index 13); pupil ongewijzigd.

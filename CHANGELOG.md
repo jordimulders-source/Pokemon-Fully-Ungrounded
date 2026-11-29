@@ -4273,3 +4273,24 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1029] - Iconen: test H2 verwerkt (29 nov)
 - `claude/wonderful-carson-bz3qwd` (test H2) gemerged: Gemini zet ook Curiqui en Sunperor in de icoonhoek (met kanttekeningen: Curiqui 2 ledematen in beeld, Sunperor nauwelijks verkort; kop groter/poten korter moet het icoonrecept doen). Sjabloon v2 (bouwblokken liggend/rechtop, precies één deel dicht, één gezichtskenmerk). Hun §0-regel werd nr. 31 (botste met nr. 30 frame 2).
 - Route H in §2 bijgewerkt; test H3 (blinde proef, één prompt per soort: Kudoro, Sputnot, Yakuray) loopt.
+
+### [v0.0.1030] - Yakuray: linkeroog ook geel; iconen test H3 voorbereid (29 nov)
+- **Yakuray (Uku Pacha):** linkeroog van wit naar het gele van het rechteroog (4 pixels naar index 13, pupil blijft). Het verschil kwam uit Gemini r2 en was nooit besloten; Jordi: "ja, maak de linkse ook maar geel". `uku_pacha/af/uku_pacha.png` en `_8x`, overzichtsvel en `icoon/gemini/front_8x.png` + `h_ref.png` bijgewerkt.
+- **Iconen test H3 (blinde proef sjabloon v2):** voor Kudoro, Sputnot en Yakuray `front_8x.png`, referentievel `h_ref.png` (Sawsbuck/Stantler/Wyrdeer, Magnemite/Beldum/Bronzor, Arbok/Zweilous/Seviper), checklist met nagemeten normen en één prompt in `<soort>/icoon/gemini/HOEK_LOG.md`. Wacht op Jordi's Gemini-pogingen. Yakuray-prompt: "calm look" (eigen invulling van Claude) vervangen door "closed mouth".
+
+### [v0.0.1031] - Iconen: test H3 (blinde proef sjabloon v2) (29 nov)
+- Eén prompt per soort, één poging van Jordi: **Kudoro lukt** (eigen viervoeterblok; hoorns vereenvoudigd, consistent met het Wyrdeer-icoon), **Yakuray lukt** (RECHTOP aangepast, nek omlaag; Jordi: "geen kritiekpunten"), **Sputnot lukt niet** (front overgetekend; voorwerpblok te zwak).
+- `ROUTES_TESTEN.md` kopje "Test H3" met Jordi's woorden; `icoon_pijplijn/RAPPORT_TEST_H3.md` (wat sjabloon v2 per bouw mist); uitkomsten in de drie `HOEK_LOG.md`'s; vergelijkingsvel `impala_lijn/kudu/icoon/gemini/h3_vel_wyrdeer.png`.
+
+### [v0.0.1032] - Iconen: test H3 Sputnot geëvalueerd (29 nov)
+- Sputnot (voorwerp) lukt niet via de kijkhoekprompt: 6 prompts, 10 pogingen; Gemini geeft óf de front, óf een bovenaanzicht met het oog onderaan (0,78–0,91 van de bol; echte ronde iconen 0,45–0,6) en 2–5 antennes. Jordi: "genoeg prompts gedaan nu, laten we evalueren, het wordt niet beter"
+- Rapport, ROUTES_TESTEN en Sputnot-log bijgewerkt; vergelijkingsvel `satelliet_lijn/fase1/icoon/gemini/h3_vel_rond.png` (alle pogingen + Magnemite, Beldum, Meltan). Bron voor het Sputnot-icoon (front of `h3_v2_a`) wacht op Jordi.
+
+### [v0.0.1033] - Iconen: Sputnot-model vastgelegd (29 nov)
+- `satelliet_lijn/fase1/icoon/gemini/h3_v2_a.png` (prompt 2: bol van boven, antennes naar achteren, 3 antennes) is het Sputnot-model; Jordi: "ja, leg v2_a maar vast". Kandidatenvel `h3_vel_kandidaten.png`.
+
+### [v0.0.1034] - Iconen: test H3 alle drie gelukt (29 nov)
+- Sputnot telt als gelukt met prompt 2 (voorwerpblok v2); Jordi: "sputnot is toch gewoon wel gelukt?". Rapport, ROUTES_TESTEN en log aangepast.
+
+### [v0.0.1035] - Iconen: route H klaargezet voor alle open soorten (29 nov)
+- Jordi: "ik wil het zodanig voor elkaar hebben dat Claude zelf passende prompts zou kunnen bedenken". `icoon_pijplijn/HOEK_REGELS.md` (7 blokken met hun geteste soort, velden, verboden woorden, keuring, max. 2 prompts), `hoek_prompt.py` (fiche → prompt, maakt front_8x.png), `hoek_fiches.json` (116 open soorten: 110 nieuw ingevuld uit front + SPEC, 6 met vastgelegd model), `prompts/GESPREK_1–22.md` (kant-en-klare prompts per gesprek). ICOON_WERKWIJZE §2 route H, SESSIE.md stap 1.

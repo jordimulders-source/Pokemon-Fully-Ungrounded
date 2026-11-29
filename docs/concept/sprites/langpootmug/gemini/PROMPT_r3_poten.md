@@ -1,4 +1,5 @@
 # Gemini: langpootmug r3, alleen de poten (29 nov)
+Vervangen door `PROMPT_v3.md` (Jordi: "is het nog wel voldoende een langpootmug?"); niet gebruikt.
 r2 (`r2.png`): lijf, hoofd, ogen goed; poten stijf en evenwijdig ("bezem"). Bijsturen in hetzelfde gesprek (`r2b_poten.png`), Jordi: "beetje te random he". Nu: nieuw gesprek met r2 als bijlage, één wijziging (poten), geordend.
 
 ```

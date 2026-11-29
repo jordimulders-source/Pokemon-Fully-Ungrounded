@@ -3935,3 +3935,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.954] - Langpootmug: Gemini r2 en potenprompt (29 nov)
 - `r2.png` (lijf/hoofd goed, poten stijf) en `r2b_poten.png` (Jordi: "beetje te random"); `PROMPT_r3_poten.md`: nieuw gesprek met r2 als bijlage, alleen de poten, geordend in 3 paren.
+
+### [v0.0.955] - Langpootmug: prompt v3 (langpootmug-kenmerken terug) (29 nov)
+- `PROMPT_v3.md`: Pokémon-hoofd van r2 houden, poten 2–3× de lijflengte, lange smalle vleugels opzij, slank lijf; vervangt de potenprompt.

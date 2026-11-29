@@ -4260,3 +4260,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Test H2: Gemini zet Curiqui (`nachtaap_fase3/icoon/gemini/h_r2b.png`, 2 rondes) en Sunperor (`koningstiran/icoon/gemini/h_r3a.png`, 4 rondes) in de icoonhoek; per soort vergelijkingsiconen (`h_ref.png`, script `icoon_pijplijn/h2_ref.py`), checklist en `HOEK_LOG.md`. Jordi: "ja 2b is herkenbaar" · "ja je mag 3a dan vastleggen."
 - Sjabloon v2 met bouwblokken liggend/rechtop en rapport voor het methodiekgesprek: `icoon_pijplijn/RAPPORT_TEST_H2.md`; uitkomst en Jordi's woorden in `ROUTES_TESTEN.md` (Test H2); les in `docs/lessen/GEMINI.md`.
 - Merges: `claude/jolly-pascal-qcslsh` en `claude/kind-keller-73bjc1` (test H).
+
+### [v0.0.1027] - Yakuray: linkeroog ook geel; iconen test H3 voorbereid (29 nov)
+- **Yakuray (Uku Pacha):** linkeroog van wit naar het gele van het rechteroog (4 pixels naar index 13, pupil blijft). Het verschil kwam uit Gemini r2 en was nooit besloten; Jordi: "ja, maak de linkse ook maar geel". `uku_pacha/af/uku_pacha.png` en `_8x`, overzichtsvel en `icoon/gemini/front_8x.png` + `h_ref.png` bijgewerkt.
+- **Iconen test H3 (blinde proef sjabloon v2):** voor Kudoro, Sputnot en Yakuray `front_8x.png`, referentievel `h_ref.png` (Sawsbuck/Stantler/Wyrdeer, Magnemite/Beldum/Bronzor, Arbok/Zweilous/Seviper), checklist met nagemeten normen en één prompt in `<soort>/icoon/gemini/HOEK_LOG.md`. Wacht op Jordi's Gemini-pogingen. Yakuray-prompt: "calm look" (eigen invulling van Claude) vervangen door "closed mouth".

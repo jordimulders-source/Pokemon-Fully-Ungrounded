@@ -3904,3 +3904,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.944] - Tweede ronde bug- en Dragon-voorstellen; pitahaya-lijn is geen pseudo (29 nov)
 - `docs/concept/IDEEEN.md`: Jordi's reactie op ronde 1 en een tweede ronde (5 bug, 6 mythische draken), allemaal open.
 - Pitahaya-lijn is niet pseudo (Jordi): gecorrigeerd in `CLAUDE.md`, `POKEMON.md`, `IDEEEN.md`.
+
+### [v0.0.945] - Derde ronde bug- en Dragon-voorstellen; waterbeertje voorlopig favoriet (29 nov)
+- `docs/concept/IDEEEN.md`: Jordi's reactie op ronde 2 (waterbeertje beste optie, Bug/Steel overdone) en ronde 3 (types waterbeertje, 4 bugs, 7 bekendere mythische draken), open.

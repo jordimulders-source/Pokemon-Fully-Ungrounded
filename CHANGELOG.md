@@ -3947,3 +3947,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.958] - Langpootmug r4 en prompt v5 (29 nov)
 - `r4.png` (Jordi: "dit is geen langpootmug meer"); voorstel v5: verstoppen áchter de vleugels, achterlijf en lange poten zichtbaar (`PROMPT_v5.md`).
+
+### [v0.0.959] - Langpootmug r5 (29 nov)
+- `r5.png` (Jordi: "deze vind ik erg leuk"); spritetest en aandachtspunten in de SPEC.

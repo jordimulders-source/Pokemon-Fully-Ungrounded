@@ -5,7 +5,7 @@
 # Fase 2: invoer kaal_0_0_stuk.npy + kleur.npy; uit: scheid.npy, scheid.txt (welke pixels).
 import numpy as np, sys
 import json
-k=np.load('vorm.npy').copy(); H,W=k.shape
+k=np.load('dij.npy').copy(); H,W=k.shape
 st=np.where(k>0,1,0)   # 1 = lijf (met kop, vleugels, poten, staart); scherven krijgen hun eigen nummer uit scherven.json
 for v,sc in json.load(open('scherven.json')).items():
     for y,x in sc['px']: st[y,x]=int(v)+1

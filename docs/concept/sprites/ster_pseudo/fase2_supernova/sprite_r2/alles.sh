@@ -12,9 +12,11 @@ python3 bol.py
 python3 binnenlijn.py
 python3 scherven.py > /dev/null
 python3 vorm.py
+python3 vleugel.py
+python3 dij.py > /dev/null
 python3 scheid.py
 python3 afwerk.py
 python3 png.py afwerk.npy afwerk.png
-cp afwerk.png sprite_r1.png
+cp afwerk.png sprite_r2.png
 python3 telling.py > telling.txt
 python3 vel.py

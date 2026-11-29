@@ -25,17 +25,23 @@ for v,s in SC.items():
         sub=m[int(my)-R:int(my)+R,int(mx)-R:int(mx)+R]; l=lum[int(my)-R:int(my)+R,int(mx)-R:int(mx)+R]
         t=l[sub].mean() if sub.any() else 50
         zet(y,x,toon('P',t),'scherf %s'%v); D[y,x]=99
-# kop
-for x in (19,22): zet(24,x,3,'koepel')
+# kop (r2): koepel rond naar de modelomtrek (breedte op rij 24,5: 2,8 px; 25,5: 7,2 px): rij 24 = x20-22, rij 25 = x18-24
+#   -> links 2-2-1, rechts 2-1; (19,24) en (17,25) weg.
+zet(24,19,0,'koepel'); zet(25,17,0,'koepel')
+for x in (20,21,22): zet(24,x,3,'koepel') if k[24,x]==0 else None
 # staart: bovenrand liep 7 px vlak op rij 49 (model ligt daar precies op de pixelgrens y 48,7-49,0) en sprong dan 2-1;
-# Jordi bij fase 3: "de staart heeft ook nog 1 lange horizontale lijn die smoother mag" -> rij 48 x43-45 en rij 47 x47 erbij:
-# bovenrand 4-4-2-1-0-1-0 (vloeiende boog). Toon midden; afwerk maakt er de bovenlijn van.
+# Jordi bij fase 3: "de staart heeft ook nog 1 lange horizontale lijn die smoother mag" -> rij 48 x43-45 en rij 47 x47 erbij.
 for (y,x) in ((48,43),(48,44),(48,45),(47,47)): zet(y,x,4,'staart boog')
-# oog
-for (y,x) in ((29,21),(29,22)): zet(y,x,12,'oog perzik')
-for (y,x) in ((30,20),(30,21),(30,22),(31,20),(31,21)): zet(y,x,13,'oog creme')
-zet(31,19,10,'oog punt'); zet(29,20,11,'oog rand')
-# mond
-for (y,x) in ((34,17),(34,18),(33,19),(33,21)): zet(y,x,10,'mond')
-zet(33,20,11,'mond licht'); zet(33,22,8,'mond rood'); zet(33,23,7,'mond rood')
+# oog (r2, amandel uit de modelcellen; vlakgemiddelde + modeluitsnede): wit rij 29 x21-22 (perzik), rij 30 x20-22 (creme,
+# rechts perzik), oranje onderrand rij 31 x19-21 (model: oranje rand linksonder/onder, punt links), geen pupil.
+# (20,29): model lichtpaars ooglid (150,95,150) -> hooglicht.
+for (y,x) in ((29,21),(29,22),(30,22)): zet(y,x,12,'oog perzik')
+for (y,x) in ((30,20),(30,21)): zet(y,x,13,'oog creme')
+zet(31,19,10,'oog punt'); zet(31,20,11,'oog rand'); zet(31,21,12,'oog perzik');   # vlakgemiddelde rij 31: (174,144,139)/(169,137,132) = perzik-oranje
+zet(29,20,6,"ooglid")
+# mond (r2): modellijn loopt van de snuit (16,2;34,7) naar (22,9;33,1) -> rij 34 x16-19, rij 33 x20-22 oranje, (23,33) rood;
+# eronder kaak (donkerpaars) zodat de lijn los staat van de rode vleugelrand; erboven paars.
+for (y,x,v) in ((34,16,10),(34,17,11),(34,18,11),(34,19,10),(33,20,10),(33,21,10),(33,22,10),(33,23,8)): zet(y,x,v,'mond')
+zet(33,19,14,'boven mond')
+for x in (20,21,22,23): zet(34,x,3,'kaak')
 np.save('vorm.npy',k); np.save('sdelen2.npy',D); open('vorm.txt','w').write('\n'.join(log)+'\n'); print(len(log),'wijzigingen')

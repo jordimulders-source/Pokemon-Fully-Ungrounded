@@ -5,7 +5,13 @@
 #    korstplaten -> paars op de modelhelderheid van de korst in de cel.
 # Uit: bol.npy, bol.txt (telling)
 import numpy as np; from geo import *
-k=np.load('kleur.npy').copy(); k0=k.copy(); B=np.load('bolmeet.npz'); Z=B['zone']; gl=B['gloed']; ba=B['barst']>0; GLM=B['glum']; PLM=B['plum']
+k=np.load('kleur.npy').copy(); k0=k.copy(); B=np.load('bolmeet.npz'); BR=B['breed']; Z=B['zone']; gl=B['gloed']; HOOFD,FIJN,DEKT=16,10,0.45   # modelpx (mediaan barstbreedte 15,6); DEKT = celdekking
+FR=np.load('frac.npy'); GLR=np.load('glum.npy')
+ba0=B['barst']>0; GLM=B['glum']; PLM=B['plum']; HF=B['hfr']
+# r2 barsten: (a) skeletcel van een barst met modelbreedte >= FIJN (fijne netwerkbarstjes en uiteinden vallen weg -> grote
+# platen), plus (b) elke cel die voor >= DEKT gevuld is met gloeiende barst (brede barsten worden zo 2 px, smalle 1 px:
+# de dikte komt uit het model, niet uit een regel)
+ba=(ba0&(BR>=FIJN))|(HF>=DEKT)
 cy,cx,r=BOL; scy,scx=m2s(cy,cx); RU=(r+5)/S
 log={}
 def tel(n): log[n]=log.get(n,0)+1
@@ -26,7 +32,12 @@ for j,i in zip(*np.where(Z&(k>0))):
     if gl[j,i]:
         l=GLM[j,i]; v=13 if l>=215 else 12 if l>=170 else 11 if l>=135 else 10
     elif ba[j,i]:
+        # r2: hiërarchie zoals het model: hoofdbarst (modelbreedte >= HOOFD) oranje/lichtoranje, middel lichtrood,
+        # fijne barst (< FIJN) donkerrood: zo staan de grote straalbarsten voorop en is het geen gelijkmatig net
         l=GLM[j,i]; v=11 if l>=160 else 10 if l>=110 else 9
+    elif j<=39 and 21<=i<=28 and FR[2,j,i]+FR[3,j,i]>=0.5:
+        # r2: hals/keelstreep: rode/oranje modelplaat in de hals (model rood ±160,35,45 met oranje kern) blijft rood/oranje
+        l=GLR[2,j,i] if FR[2,j,i]>=FR[3,j,i] else GLR[3,j,i]; v=toon('R' if FR[2,j,i]>=FR[3,j,i] else 'O',l)
     else:
         l=PLM[j,i]
         if l==0:   # cel zonder korst: gemiddelde korsthelderheid van de buren

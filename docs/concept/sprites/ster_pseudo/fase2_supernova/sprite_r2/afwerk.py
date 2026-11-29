@@ -8,8 +8,8 @@ import numpy as np
 k=np.load('scheid.npy').copy(); H,W=k.shape; k0=k.copy()
 from palet import GROEP as GR, donkerder
 DON={'O':8,'Y':9}   # oranje/witgeel op de lichte buitenrand (barst raakt de rand, belichte rand rode strook): rood, geen lichte kleur op de buitenrand
-OOG=[(29,31,19,22),(29,30,15,15)]   # (y0,y1,x0,x1): nabij oog en ver oog
-D0=np.load('sdelen2.npy')
+OOG=[(29,31,19,22),(29,30,15,15),(33,34,16,23)]   # ogen + mondlijn (eigen kleur, geen selout)   # (y0,y1,x0,x1): nabij oog en ver oog
+D0=np.load('sdelen2.npy'); import json; PUNTV={tuple(p) for p in json.load(open('vleugelpunt.json'))}
 def g(y,x): return GR.get(k0[y,x],'.') if 0<=y<H and 0<=x<W else '.'
 log={'schaduw->zwart':0,'licht->selout':0}
 N8=((-1,-1),(-1,0),(-1,1),(0,-1),(0,1),(1,-1),(1,0),(1,1))
@@ -18,7 +18,7 @@ for y in range(H):
         G=g(y,x)
         if G in '.Z': continue
         if not any(g(y+dy,x+dx)=='.' for dy,dx in ((-1,0),(1,0),(0,-1),(0,1))): continue
-        if any(a<=y<=b and c<=x<=d for a,b,c,d in OOG): continue
+        if any(a<=y<=b and c<=x<=d for a,b,c,d in OOG) or (y,x) in PUNTV: continue   # ogen/mond/vleugelpunt: eigen kleuren
         ny=sum(dy for dy,dx in N8 if g(y+dy,x+dx)=='.'); nx=sum(dx for dy,dx in N8 if g(y+dy,x+dx)=='.')
         schaduw=(nx+ny)>0
         sy,sx=(-np.sign(ny),-np.sign(nx)); d1=g(y+sy,x+sx); d2=g(y+2*sy,x+2*sx)

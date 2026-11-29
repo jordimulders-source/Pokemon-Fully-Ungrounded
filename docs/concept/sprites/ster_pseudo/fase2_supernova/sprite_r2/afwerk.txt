@@ -1,4 +1,4 @@
-schaduw->zwart: 102
-licht->selout: 72
+schaduw->zwart: 97
+licht->selout: 67
 dun licht->schaduwtint: 8
-losse tint: 12
+losse tint: 13

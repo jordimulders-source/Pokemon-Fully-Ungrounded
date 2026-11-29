@@ -1,0 +1,26 @@
+{
+ "front": "docs/concept/sprites/sneeuwbolslak_fase2/af/sneeuwbolslak_fase2.png",
+ "uit": "docs/concept/sprites/sneeuwbolslak_fase2/icoon/r4",
+ "pal": 3,
+ "near": {
+  "7": 3,
+  "6": 3,
+  "5": 6,
+  "4": 5,
+  "3": 5,
+  "2": 4,
+  "1": 15,
+  "8": 8,
+  "9": 8,
+  "11": 4,
+  "12": 5
+ },
+ "ogen": [
+  [
+   45,
+   11,
+   3,
+   3
+  ]
+ ]
+}

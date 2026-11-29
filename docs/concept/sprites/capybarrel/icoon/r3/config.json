@@ -1,0 +1,28 @@
+{
+ "front": "docs/concept/sprites/capybarrel/af/capybarrel.png",
+ "uit": "docs/concept/sprites/capybarrel/icoon/r3",
+ "pal": 5,
+ "near": {
+  "1": 15,
+  "2": 14,
+  "3": 7,
+  "4": 7,
+  "5": 6,
+  "6": 1,
+  "7": 14,
+  "8": 15,
+  "9": 13,
+  "10": 6,
+  "11": 10,
+  "13": 3,
+  "14": 14
+ },
+ "ogen": [
+  [
+   34,
+   23,
+   3,
+   3
+  ]
+ ]
+}

@@ -1,0 +1,236 @@
+# Batch 09: Gemini-pakket rug + frame 2
+
+Werkwijze en sjablonen: `../../PROMPTS.md`. Elke prompt in een nieuw gesprek, alleen de bijlage uit deze map; 2 pogingen per prompt (`<soort>_rug_p1.png`, `_p2.png`, `<soort>_frame2_p1.png`).
+
+| soort | bijlage | frame 2 G/S |
+|---|---|---|
+| Zandloper (zandloper-lijn fase 1) | `zandloper_fase1_front_8x.png` | S |
+| Brein uit de zandloper (zandloper-lijn fase 2) | `zandloper_fase2_front_8x.png` | S |
+| Zand-djinn (zandloper-lijn fase 3) | `zand_djinn_front_8x.png` | G |
+| Terreurvogel fase 1 (kuiken) | `terreurvogel_fase1_front_8x.png` | G |
+| Terreurvogel fase 2 (fossiel, bijlsnavel) | `terreurvogel_fase2_front_8x.png` | G |
+| Glyptodon fase 1 (fossiel) | `glyptodon_fase1_front_8x.png` | G |
+| Glyptodon fase 2 (fossiel, wall) | `glyptodon_fase2_front_8x.png` | G |
+| Hitmongroove (Hitmontop) | `hitmongroove_front_8x.png` | G |
+
+## Zandloper (zandloper-lijn fase 1): bijlage `zandloper_fase1_front_8x.png`
+
+### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+
+Body plan (keep it): a floating upright hourglass, slightly tilted, with brown wooden caps at the top and bottom and pale blue glass filled with golden sand, with two eyes in the sand on the front, and two small loose brown wooden hands hovering beside it, one on each side; we see the back of the hourglass: plain glass with golden sand between the two wooden caps, no eyes visible, and the two wooden hands floating beside it.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature with empty space around it; eyes or a face on the back; the hourglass lying flat on its side; arms connecting the hands to the hourglass; legs.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+Frame 2: categorie S, per script (geen Gemini).
+
+## Brein uit de zandloper (zandloper-lijn fase 2): bijlage `zandloper_fase2_front_8x.png`
+
+### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+
+Body plan (keep it): a golden-yellow cloud of sand whose top is shaped like a bumpy brain with folds, with two eyes on the front below the brain, a floating golden question mark as its left hand and a floating golden exclamation mark as its right hand, and its body swirling down into a small broken pale blue glass hourglass at the bottom; we see the back of the golden sand body, the bumpy brain folds from behind, the broken hourglass at the bottom and the question mark and exclamation mark floating at the sides; no eyes visible from behind.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature with empty space around it; eyes or a face on the back; real hands; a smooth round head without brain folds; legs.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+Frame 2: categorie S, per script (geen Gemini).
+
+## Zand-djinn (zandloper-lijn fase 3): bijlage `zand_djinn_front_8x.png`
+
+### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+
+Body plan (keep it): a muscular golden sand djinn with a brain-shaped head with folds and a small curl of sand on top, broad shoulders, strong arms holding a small pale blue glass shard in front of its chest, two small pale blue glass hourglass pieces floating at both sides of its head, and its body tapering down into a broken pale blue hourglass at the bottom instead of legs; we see the golden back, the brain-shaped back of the head, the broad shoulders, the floating glass pieces and the tapering broken hourglass; the head is turned in profile over its shoulder at the right side so one eye and the angry brow are visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature with empty space around it; legs; a turban, hair or a beard; a lamp; a smooth round head without brain folds; a smile.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+### Frame 2
+```
+Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
+
+Change only the pose, as a second animation frame of a Pokémon battle sprite: the mouth is open and one arm raised higher. The broken hourglass at the bottom stays exactly where it is.
+
+Plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+## Terreurvogel fase 1 (kuiken): bijlage `terreurvogel_fase1_front_8x.png`
+
+### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+
+Body plan (keep it): a brown chick with a cream face and a speckled cream chest, a large ochre-grey hooked stone beak, small folded wings and strong orange legs with sharp claws; we see its brown back, the folded wings and the short tail; the head is turned in profile over its shoulder at the right side so one yellow eye and the large hooked beak are visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature with empty space around it; a crest; a small beak; spread wings; a smile.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+### Frame 2
+```
+Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
+
+Change only the pose, as a second animation frame of a Pokémon battle sprite: the beak is open in a cry and one wing lifts. The legs stay exactly where they are.
+
+Plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+## Terreurvogel fase 2 (fossiel, bijlsnavel): bijlage `terreurvogel_fase2_front_8x.png`
+
+### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+
+Body plan (keep it): a big flightless dark grey bird running low in a forward lean, with a huge axe-shaped grey stone beak, a red and orange patch on the neck, red-orange streaks on its small wings and back, a short fanned tail and long thin brown legs with claws; we see its dark back with the red-orange streaks, the small wings and the tail; the head is turned in profile over its shoulder at the right side so one eye and the heavy axe-shaped beak are visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature with empty space around it; large flying wings; a normal thin beak; a crest; standing upright.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+### Frame 2
+```
+Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
+
+Change only the pose, as a second animation frame of a Pokémon battle sprite: the beak is wide open and one wing lifts. The legs stay exactly where they are.
+
+Plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+## Glyptodon fase 1 (fossiel): bijlage `glyptodon_fase1_front_8x.png`
+
+### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+
+Body plan (keep it): a low, heavy grey stone animal like an armadillo-turtle, with a high domed grey shell with a tan band along its lower rim, a tiled grey head, short thick legs and a tail made of rings of bony plates that curves up at the end; we see the high domed shell with its tan rim and the ringed tail at the rear; the head is turned in profile over its shoulder at the right side so one eye with a pupil and the blunt snout are visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature with empty space around it; a turtle head with a beak; spikes on the shell; a smooth tail; a horn.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+### Frame 2
+```
+Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
+
+Change only the pose, as a second animation frame of a Pokémon battle sprite: the mouth is open and one front leg lifts. The shell and the other legs stay exactly where they are.
+
+Plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+## Glyptodon fase 2 (fossiel, wall): bijlage `glyptodon_fase2_front_8x.png`
+
+### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+
+Body plan (keep it): a big stone beast on four thick dark grey legs, with a heavy brown domed shell with tan stripes, one large pale yellow cone-shaped horn sticking up on top of the shell, and a thick tail made of rings of bony plates that curls up behind it; we see the domed brown shell with its tan stripes and the pale horn, the thick legs and the ringed tail; the head is turned in profile over its shoulder at the right side so one orange eye and the heavy dark grey snout are visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature with empty space around it; more than one horn; a horn on the head; spikes all over the shell; a smooth tail.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+### Frame 2
+```
+Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
+
+Change only the pose, as a second animation frame of a Pokémon battle sprite: the mouth is open and one front leg lifts. The shell, the horn and the other legs stay exactly where they are.
+
+Plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+## Hitmongroove (Hitmontop): bijlage `hitmongroove_front_8x.png`
+
+### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+
+Body plan (keep it): POSE: the back sprite does NOT have to keep the pose of my image; like official Gen 3 back sprites (Hitmonlee's back sprite is simply crouched), use a simple, calm pose seen from behind. a brown creature doing a one-hand handstand upside down, with its head near the ground and its legs spread in a V in the air, wearing baggy green trousers with yellow stripes, a yellow sash with hanging cords, a yellow bracelet, a white wristband and blue shoes; we see its rounded brown back, the striped green trousers, the yellow sash and the blue shoes up high; the head, upside down near the ground, is turned in profile at the right side so one eye is visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature with empty space around it; standing on its feet; spinning on its head; a horn on the head; the legs together; a smile.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+### Frame 2
+```
+Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
+
+Change only the pose, as a second animation frame of a Pokémon battle sprite: the legs swing wider apart, the upper leg kicks out further and the free hand swings out, with the mouth open. The supporting hand on the ground stays planted exactly where it is.
+
+Plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 

@@ -1,0 +1,21 @@
+{
+ "pixels_anders": 61,
+ "buiten_zone_anders": 0,
+ "alpha_erbij": 21,
+ "alpha_weg": 11,
+ "oranje_anders": 0,
+ "spies_spiraal_anders": 0,
+ "zone_rijen": [
+  49,
+  62
+ ],
+ "zone_x": [
+  21,
+  51
+ ],
+ "palet_gelijk": true,
+ "stukken": 13,
+ "voorpoot": 27,
+ "achterdij_scheen_voet": 16,
+ "staart": 18
+}

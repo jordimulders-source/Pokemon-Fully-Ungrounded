@@ -1,0 +1,107 @@
+natief 52x60 (pitch 16.00x16.00), k=2.47, icoon 20x23 (doel 24), ingrepen 71
+palet pal2; fout per palet: pal0=9.3 pal1=12.1 pal2=4.6 pal3=8.8 pal4=12.1 pal5=4.6
+    192,166,128 (  1 px) -> bruin      idx  7 238,197,139
+     146,131,99 (  8 px) -> bruin      idx  6 180,131,90
+     178,113,64 (368 px) -> bruin      idx  6 180,131,90
+      141,74,39 (  9 px) -> bruin      idx 14 98,98,90
+      121,64,38 ( 77 px) -> bruin      idx 14 98,98,90
+    215,207,185 ( 88 px) -> grijs      idx  2 189,189,180
+    163,154,127 (  9 px) -> grijs      idx  1 123,123,123
+    144,140,131 (  2 px) -> grijs      idx  1 123,123,123
+    122,117,105 (  1 px) -> grijs      idx  1 123,123,123
+    104,104,104 (  2 px) -> grijs      idx 14 98,98,90
+       96,90,75 ( 11 px) -> grijs      idx 14 98,98,90
+       69,73,76 (188 px) -> grijs      idx 14 98,98,90
+       46,48,52 (194 px) -> omlijn     idx 15 65,65,65
+       30,30,32 ( 18 px) -> omlijn     idx 15 65,65,65
+          1,1,1 (208 px) -> omlijn     idx 15 65,65,65
+OK   formaat 32x64, modus P | (32, 64) P
+OK   palet = een icoonpalet (pal0-5) | pal[2]
+OK   hoogte past bij fronthoogte (±3) | 23 (doel ±24, front 62)
+OK   breedte 16-27 | 20
+OK   onderkant y 27-30 | 29
+OK   midden x 14.5-16.5 | 15.5
+NEE  kleuren 6-11 | 4
+OK   omlijning dicht (>=95% randpixels donker) | 1.00
+OK   omlijning boven donkerder dan onder | boven 65, onder 95
+NEE  binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.263
+NEE  niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.61
+NEE  rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 36.1
+NEE  kleurvlakken (scipy nodig) | No module named 'scipy'
+OK   frame 2: voeten op dezelfde rij | 29 -> 29
+OK   frame 2: bovenkant hooguit 2 px verschoven | 1
+NEE  frame 2: 10-50% anders (kleine handeling) | 0.02
+OK   pose = front (silhouet-IoU >= 0.55) | 0.57
+11/17 automatisch; handmatig: zie EISEN_ICOON.md punt 2
+recht 0.61  trapjes/100 rand 36.1
+19,0: los weg
+17,7: los weg
+13,8: los weg
+8,9: los weg
+18,16: los weg
+0,17: los weg
+1,18: los weg
+15,18: los weg
+6,20: los weg
+19,1: omlijning
+18,3: omlijning
+19,3: omlijning
+18,4: omlijning
+19,4: omlijning
+18,5: omlijning
+18,6: omlijning
+19,6: omlijning
+19,7: omlijning
+18,8: omlijning
+11,9: omlijning
+12,9: omlijning
+13,9: omlijning
+14,9: omlijning
+15,9: omlijning
+16,9: omlijning
+8,10: omlijning
+9,10: omlijning
+10,10: omlijning
+18,10: omlijning
+17,11: omlijning
+17,12: omlijning
+2,13: omlijning
+17,13: omlijning
+2,14: omlijning
+17,14: omlijning
+2,15: omlijning
+14,15: omlijning
+17,15: omlijning
+1,16: omlijning
+13,16: omlijning
+15,16: omlijning
+17,16: omlijning
+1,17: omlijning
+2,17: omlijning
+3,17: omlijning
+4,17: omlijning
+7,17: omlijning
+13,17: omlijning
+16,17: omlijning
+17,17: omlijning
+5,18: omlijning
+6,18: omlijning
+8,18: omlijning
+11,18: omlijning
+12,18: omlijning
+16,18: omlijning
+17,18: omlijning
+5,19: omlijning
+6,19: omlijning
+8,19: omlijning
+10,19: omlijning
+16,19: omlijning
+17,19: omlijning
+8,20: omlijning
+10,20: omlijning
+7,21: omlijning
+9,21: omlijning
+6,22: omlijning
+8,22: omlijning
+6,23: omlijning
+7,23: omlijning

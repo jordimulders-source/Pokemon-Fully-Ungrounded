@@ -1,0 +1,11 @@
+# Purrpillar: party-icoon route 2 (batch A, 28 nov)
+
+- Status: **kandidaat**; eigen cijfer 5. Front: `docs/concept/sprites/poesrups/af/poesrups.png`.
+- Werkwijze: `icoon_proefrit/route2.py` met `config.json` (hier; `af/config.json` = de definitieve). Script niet aangepast, geen eigen extra stap.
+- Palet 2 (`.iconPalIndex = 2`); factor 0.5; fase [0.5, 0.5].
+- Kleur (frontindex → icoonindex, kleurtoon/ladder licht-midden-schaduw): {'1': 15, '2': 15, '3': 14, '4': 1, '5': 1, '6': 2, '7': 2, '8': 2, '10': 3, '13': 3}.
+- Ogen/stempels 1-op-1 [fy,fx,h,w]: [[55, 16, 2, 2], [55, 9, 2, 2]].
+- Pixelfixes: geen (alleen de automatische stappen van route2: los weg, spikkel, omlijning dicht).
+- Rondes: r1 auto → r2 pal0 (te wit) → r3 pal2 met meer grijze schaduw.
+- Opmerking: TWIJFEL (≈5): silhouet en schaduw kloppen, maar de plukjes op de rug (kenmerk) vallen weg en het lijf is grotendeels vlak wit. Niet in af/.
+- Check (kandidaat/check.txt): 11 OK; NEE: NEE  kleuren 6-11 | 5; NEE  omlijning boven donkerder dan onder | boven 75, onder 68; NEE  binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.027; NEE  niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.44; NEE  rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 34.4; NEE  frame 2: 10-50% anders (kleine handeling) | 0.02. Reden NEE: frame 2 is per opdracht alleen schuiven; hoekig/rond/omlijning boven komen uit de schrapreductie zelf (niets bijgetekend).

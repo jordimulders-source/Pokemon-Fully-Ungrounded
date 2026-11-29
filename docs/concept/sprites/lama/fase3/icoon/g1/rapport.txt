@@ -1,0 +1,64 @@
+palet pal3 (fout 47 49 47 43 44 48), pitch 16.00x16.00, natief 40x51, k=2.07, icoon 19x25 (doel 25), ingrepen 45
+OK   formaat 32x64, modus P | (32, 64) P
+OK   palet = een icoonpalet (pal0-5) | pal[3]
+OK   hoogte past bij fronthoogte (±3) | 25 (doel ±25, front 63)
+OK   breedte 16-27 | 19
+OK   onderkant y 27-30 | 29
+OK   midden x 14.5-16.5 | 15.0
+OK   kleuren 6-11 | 11
+OK   omlijning dicht (>=95% randpixels donker) | 1.00
+OK   omlijning boven donkerder dan onder | boven 65, onder 95
+NEE  binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.377
+NEE  niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.57
+NEE  rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 36.0
+OK   kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 14
+OK   frame 2: voeten op dezelfde rij | 29 -> 29
+OK   frame 2: bovenkant hooguit 2 px verschoven | 1
+NEE  frame 2: 10-50% anders (kleine handeling) | 0.04
+OK   pose = front (silhouet-IoU >= 0.55) | 0.79
+13/17 automatisch; handmatig: zie EISEN_ICOON.md punt 2
+1,9: omlijning
+2,12: omlijning
+10,12: omlijning
+14,12: omlijning
+15,12: omlijning
+16,12: omlijning
+17,12: omlijning
+18,12: omlijning
+2,13: omlijning
+18,13: omlijning
+1,14: omlijning
+18,14: omlijning
+1,15: omlijning
+18,15: omlijning
+2,16: omlijning
+18,16: omlijning
+2,17: omlijning
+10,17: omlijning
+18,17: omlijning
+2,18: omlijning
+9,18: omlijning
+11,18: omlijning
+17,18: omlijning
+3,19: omlijning
+10,19: omlijning
+17,19: omlijning
+3,20: omlijning
+17,20: omlijning
+3,21: omlijning
+17,21: omlijning
+3,22: omlijning
+6,22: omlijning
+11,22: omlijning
+17,22: omlijning
+4,23: omlijning
+5,23: omlijning
+7,23: omlijning
+10,23: omlijning
+12,23: omlijning
+13,23: omlijning
+14,23: omlijning
+15,23: omlijning
+16,23: omlijning
+8,24: omlijning
+9,24: omlijning

@@ -1,0 +1,30 @@
+{
+ "front": "docs/concept/sprites/terreurvogel/fase1/af/terreurvogel_fase1.png",
+ "uit": "docs/concept/sprites/terreurvogel/fase1/icoon/r2",
+ "pal": 5,
+ "near": {
+  "1": 15,
+  "2": 14,
+  "3": 1,
+  "4": 14,
+  "5": 14,
+  "6": 6,
+  "7": 6,
+  "8": 6,
+  "9": 7,
+  "10": 3,
+  "11": 15,
+  "12": 10,
+  "13": 13,
+  "14": 7,
+  "15": 9
+ },
+ "ogen": [
+  [
+   26,
+   29,
+   3,
+   3
+  ]
+ ]
+}

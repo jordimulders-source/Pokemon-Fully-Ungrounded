@@ -1,0 +1,117 @@
+natief 59x47 (pitch 16.00x15.95), k=2.19, icoon 25x20 (doel 21), ingrepen 75
+palet pal2; fout per palet: pal0=20.1 pal1=18.9 pal2=10.8 pal3=18.9 pal4=18.1 pal5=10.8
+    241,227,191 ( 33 px) -> bruin      idx  7 238,197,139
+    247,215,146 ( 39 px) -> bruin      idx  7 238,197,139
+    217,193,144 ( 35 px) -> bruin      idx  7 238,197,139
+    237,181,100 (495 px) -> bruin      idx  7 238,197,139
+     209,151,86 (102 px) -> bruin      idx  6 180,131,90
+     176,127,78 ( 34 px) -> bruin      idx  6 180,131,90
+     185,115,68 (148 px) -> bruin      idx  6 180,131,90
+     155,122,90 (  1 px) -> bruin      idx  6 180,131,90
+    139,122,102 ( 17 px) -> bruin      idx  6 180,131,90
+     162,111,44 (  2 px) -> bruin      idx  6 180,131,90
+     147,101,62 ( 39 px) -> bruin      idx 14 98,98,90
+      148,86,50 ( 70 px) -> bruin      idx 14 98,98,90
+      117,67,43 ( 17 px) -> bruin      idx 14 98,98,90
+      104,70,41 (  4 px) -> bruin      idx 14 98,98,90
+    244,225,104 ( 68 px) -> geel       idx  9 246,246,41
+     220,186,65 (  3 px) -> geel       idx  9 246,246,41
+     201,164,57 (  6 px) -> geel       idx  8 197,172,41
+     156,117,26 ( 46 px) -> geel       idx  8 197,172,41
+    165,147,127 (  1 px) -> grijs      idx  1 123,123,123
+       42,25,14 (  1 px) -> omlijn     idx 15 65,65,65
+          0,2,1 (194 px) -> omlijn     idx 15 65,65,65
+OK   formaat 32x64, modus P | (32, 64) P
+OK   palet = een icoonpalet (pal0-5) | pal[2]
+OK   hoogte past bij fronthoogte (±3) | 20 (doel ±21, front 49)
+OK   breedte 16-27 | 25
+OK   onderkant y 27-30 | 29
+OK   midden x 14.5-16.5 | 15.0
+OK   kleuren 6-11 | 7
+OK   omlijning dicht (>=95% randpixels donker) | 1.00
+OK   omlijning boven donkerder dan onder | boven 65, onder 95
+OK   binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.097
+NEE  niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.33
+NEE  rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 40.2
+NEE  kleurvlakken (scipy nodig) | No module named 'scipy'
+OK   frame 2: voeten op dezelfde rij | 29 -> 29
+OK   frame 2: bovenkant hooguit 2 px verschoven | 1
+NEE  frame 2: 10-50% anders (kleine handeling) | 0.03
+OK   pose = front (silhouet-IoU >= 0.55) | 0.62
+13/17 automatisch; handmatig: zie EISEN_ICOON.md punt 2
+recht 0.33  trapjes/100 rand 40.2
+25,0: los weg
+1,10: los weg
+1,13: los weg
+21,16: los weg
+19,19: los weg
+23,1: omlijning
+24,1: omlijning
+21,2: omlijning
+22,2: omlijning
+24,2: omlijning
+21,3: omlijning
+25,3: omlijning
+4,4: omlijning
+9,4: omlijning
+21,4: omlijning
+3,5: omlijning
+8,5: omlijning
+10,5: omlijning
+21,5: omlijning
+24,5: omlijning
+3,6: omlijning
+8,6: omlijning
+14,6: omlijning
+15,6: omlijning
+16,6: omlijning
+22,6: omlijning
+24,6: omlijning
+12,7: omlijning
+13,7: omlijning
+17,7: omlijning
+18,7: omlijning
+23,7: omlijning
+24,8: omlijning
+3,9: omlijning
+24,9: omlijning
+2,10: omlijning
+24,10: omlijning
+2,11: omlijning
+20,11: omlijning
+24,11: omlijning
+26,11: omlijning
+2,12: omlijning
+21,12: omlijning
+23,12: omlijning
+25,12: omlijning
+2,13: omlijning
+24,13: omlijning
+3,14: omlijning
+4,14: omlijning
+5,14: omlijning
+21,14: omlijning
+22,14: omlijning
+23,14: omlijning
+6,15: omlijning
+20,15: omlijning
+6,16: omlijning
+15,16: omlijning
+16,16: omlijning
+17,16: omlijning
+20,16: omlijning
+6,17: omlijning
+14,17: omlijning
+18,17: omlijning
+20,17: omlijning
+6,18: omlijning
+12,18: omlijning
+13,18: omlijning
+18,18: omlijning
+19,18: omlijning
+20,18: omlijning
+7,19: omlijning
+8,19: omlijning
+11,19: omlijning
+9,20: omlijning
+10,20: omlijning

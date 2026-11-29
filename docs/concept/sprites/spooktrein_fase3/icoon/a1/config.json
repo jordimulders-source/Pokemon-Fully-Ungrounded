@@ -1,0 +1,25 @@
+{
+ "front": "docs/concept/sprites/spooktrein_fase3/af/spooktrein.png",
+ "model": "docs/concept/sprites/spooktrein_fase3/icoon/gemini/r1.png",
+ "uit": "docs/concept/sprites/spooktrein_fase3/icoon/a1",
+ "kleurcfg": {
+  "pal": 5,
+  "donker_marge": 90
+ },
+ "ogen": [
+  [
+   30,
+   13,
+   5,
+   7
+  ],
+  [
+   28,
+   29,
+   5,
+   6
+  ]
+ ],
+ "afronden": 2,
+ "afronden_min": 2
+}

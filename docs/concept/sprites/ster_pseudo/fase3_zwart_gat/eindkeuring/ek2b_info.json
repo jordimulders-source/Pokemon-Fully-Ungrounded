@@ -1,0 +1,18 @@
+{
+ "boogscore": 4,
+ "k": 1.1,
+ "sub": [
+  0.2,
+  -0.2
+ ],
+ "alpha_buiten_kop": 0,
+ "alpha_kop_vs_r4b": 31,
+ "erbij": 31,
+ "weg": 0,
+ "stukken": 13,
+ "ogen_gelijk": true,
+ "oranje_gelijk": true,
+ "px_anders_dan_ek1": 63,
+ "px_anders_dan_ek1_buiten_kop": 0,
+ "kleuren": 11
+}

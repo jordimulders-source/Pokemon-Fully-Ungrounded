@@ -1,0 +1,227 @@
+# Batch 07: Gemini-pakket rug + frame 2
+
+Werkwijze en sjablonen: `../../PROMPTS.md`. Elke prompt in een nieuw gesprek, alleen de bijlage uit deze map; 2 pogingen per prompt (`<soort>_rug_p1.png`, `_p2.png`, `<soort>_frame2_p1.png`).
+
+| soort | bijlage | frame 2 G/S |
+|---|---|---|
+| Capybarrel | `capybarrel_front_8x.png` | G |
+| Capykart | `capykart_front_8x.png` | G |
+| Levende tempel | `tempel_front_8x.png` | S |
+| Dikdik (impala-lijn fase 1) | `dikdik_front_8x.png` | G |
+| Impalar | `impalar_front_8x.png` | G |
+| Kudu (impala-lijn fase 3) | `kudu_front_8x.png` | G |
+| Missingraph. | `missingraph_front_8x.png` | S |
+| Bug (glitch-lijn fase 2) | `glitch_fase2_front_8x.png` | S |
+
+## Capybarrel: bijlage `capybarrel_front_8x.png`
+
+### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+
+Body plan (keep it): a plump light brown four-legged animal with a wooden barrel lying around its body (orange-brown planks with three dark grey metal bands), a big blunt dark grey snout and small round ears; we see the barrel around its back with the three bands, the brown rump and the rear legs, with no tail; the head is turned in profile over its shoulder at the right side so one eye, the dark grey snout and one small ear are visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature with empty space around it; a tail; a barrel standing upright on its back; a pointed snout; a smile.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+### Frame 2
+```
+Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
+
+Change only the pose, as a second animation frame of a Pokémon battle sprite: the mouth is open and one front leg lifts. The other legs and the barrel stay exactly where they are.
+
+Plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+## Capykart: bijlage `capykart_front_8x.png`
+
+### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+
+Body plan (keep it): a large orange-brown animal with a blunt snout and small round ears lying on top of a wooden go-kart with four round wooden wheels, held by a dark grey strap, with a tall tower of colored blocks on its back (blue at the bottom, then red, yellow and a green pointed roof); we see the back of the animal, the block tower and the rear of the wooden kart with its wheels; the head is turned in profile over its shoulder at the right side so one eye, the blunt snout and one small ear are visible; no teeth.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature with empty space around it; teeth; a steering wheel or a driver; a real car with metal parts; the block tower missing.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+### Frame 2
+```
+Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
+
+Change only the pose, as a second animation frame of a Pokémon battle sprite: the mouth is open and one front paw lifts. The kart, the wheels and the tower stay exactly where they are.
+
+Plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+## Levende tempel: bijlage `tempel_front_8x.png`
+
+### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+
+Body plan (keep it): a mound-shaped building of grey stone blocks with stepped terraces going up to a rounded top and small patches of green moss; on the front it has two trapezoid windows glowing gold and a dark doorway; we see the back of the stone building: plain stepped stone walls with moss patches, no doorway and no windows.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature with empty space around it; windows, eyes or a doorway on the back; a pointed pyramid top; arms or legs; plants growing out of the top.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+Frame 2: categorie S, per script (geen Gemini).
+
+## Dikdik (impala-lijn fase 1): bijlage `dikdik_front_8x.png`
+
+### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+
+Body plan (keep it): a small brown antelope with a cream belly, large pointed ears, a big dark eye with a cream eye ring, a dark grey nose tip, a short tail and two short dark horns with grey tips on its head; we see its brown back, the short tail and the rear legs; the head is turned in profile over its shoulder at the right side so one eye with its cream ring, the dark nose, one ear and the two short horns are visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature with empty space around it; long or curved horns; spots or stripes; a smile; small ears.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+### Frame 2
+```
+Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
+
+Change only the pose, as a second animation frame of a Pokémon battle sprite: the mouth is open and one front leg lifts. The other legs and the body stay exactly where they are.
+
+Plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+## Impalar: bijlage `impalar_front_8x.png`
+
+### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+
+Body plan (keep it): a slender silver-grey antelope with a white belly and white throat, a dark grey tuft and mane on its head and neck, and two long dark steel horns shaped like a lyre that curve out and up high above its head; we see its silver-grey back, the short tail and the rear legs; the head is turned in profile over its shoulder at the right side so one eye, one ear and the long lyre-shaped horns are visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature with empty space around it; brown fur; short or straight horns; stripes on the body; a smile.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+### Frame 2
+```
+Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
+
+Change only the pose, as a second animation frame of a Pokémon battle sprite: the mouth is open and one front leg lifts. The other legs and the horns stay exactly where they are.
+
+Plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+## Kudu (impala-lijn fase 3): bijlage `kudu_front_8x.png`
+
+### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+
+Body plan (keep it): a large golden antelope with thin white vertical stripes on its flanks, a shaggy darker golden mane over the neck and shoulders, large pink-lined ears and two very long pale grey steel horns twisting up in wide spirals; we see its golden back with the white stripes and the mane, the short tail and the rear legs; the head is turned in profile over its shoulder at the right side so one eye, one pink ear and the long spiral horns are visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature with empty space around it; short or straight horns; brown or grey fur; the white stripes missing; a smile.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+### Frame 2
+```
+Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
+
+Change only the pose, as a second animation frame of a Pokémon battle sprite: the mouth is open and one front leg lifts. The other legs and the horns stay exactly where they are.
+
+Plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+## Missingraph.: bijlage `missingraph_front_8x.png`
+
+### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+
+Body plan (keep it): a glitching, scrambled mass of grey and black pixels with broken horizontal streaks and a few cyan, magenta and yellow pixels, with no clear shape and no face; we see the same scrambled mass from behind, with the pixels broken into horizontal bands.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature with empty space around it; a face, eyes or a mouth; a clear animal shape; smooth outlines; bright colors.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+Frame 2: categorie S, per script (geen Gemini).
+
+## Bug (glitch-lijn fase 2): bijlage `glitch_fase2_front_8x.png`
+
+### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+
+Body plan (keep it): a dark round glitching body made of black and grey speckled pixels, with two angry red-and-yellow eyes and a jagged zigzag grin of cyan and yellow on the front, and scattered grey pixels and broken streaks trailing off on both sides; we see the back of the dark round body (speckled grey and black, no face visible) and the scattered pixels trailing behind.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature with empty space around it; a face on the back; legs or antennae like a real insect; a smooth round body without glitch pixels.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+Frame 2: categorie S, per script (geen Gemini).

@@ -1,0 +1,439 @@
+{
+ "front": "docs/concept/sprites/koningstiran/af/sapa_inca.png",
+ "anker": [
+  27,
+  28
+ ],
+ "buren": [
+  "ho_oh",
+  "xatu",
+  "blaziken"
+ ],
+ "delen": [
+  {
+   "naam": "vleugel",
+   "groep": "overig",
+   "poly": [
+    [
+     33,
+     16
+    ],
+    [
+     57,
+     16
+    ],
+    [
+     57,
+     34
+    ],
+    [
+     33,
+     34
+    ]
+   ],
+   "schaal": 1.25
+  },
+  {
+   "naam": "poten",
+   "groep": "overig",
+   "box": [
+    20,
+    52,
+    36,
+    63
+   ],
+   "dun": true,
+   "min": "voorpoot"
+  },
+  {
+   "naam": "lijf",
+   "groep": "lijf",
+   "poly": [
+    [
+     14,
+     26
+    ],
+    [
+     41,
+     26
+    ],
+    [
+     41,
+     53
+    ],
+    [
+     14,
+     53
+    ]
+   ],
+   "ramp": [
+    1,
+    1,
+    1,
+    6
+   ]
+  },
+  {
+   "naam": "buik",
+   "groep": "lijf",
+   "box": [
+    18,
+    32,
+    34,
+    53
+   ],
+   "kleuren": [
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "naam": "gezicht",
+   "groep": "kop",
+   "poly": [
+    [
+     20,
+     18
+    ],
+    [
+     34,
+     18
+    ],
+    [
+     34,
+     29
+    ],
+    [
+     20,
+     29
+    ]
+   ]
+  },
+  {
+   "naam": "kroon",
+   "groep": "kop",
+   "poly": [
+    [
+     8,
+     0
+    ],
+    [
+     51,
+     0
+    ],
+    [
+     51,
+     21
+    ],
+    [
+     36,
+     21
+    ],
+    [
+     32,
+     18
+    ],
+    [
+     21,
+     18
+    ],
+    [
+     18,
+     21
+    ],
+    [
+     13,
+     21
+    ],
+    [
+     13,
+     33
+    ],
+    [
+     8,
+     33
+    ]
+   ],
+   "schaal": 0.85,
+   "binnenlijn": true
+  },
+  {
+   "naam": "staf",
+   "groep": "overig",
+   "box": [
+    9,
+    18,
+    18,
+    52
+   ],
+   "kleuren": [
+    10,
+    11,
+    12,
+    15
+   ],
+   "dun": true,
+   "binnenlijn": "achter",
+   "lijn_op": [
+    "lijf"
+   ]
+  }
+ ],
+ "donkere_vulling": false,
+ "lijnkleuren": [
+  1
+ ],
+ "lijnen": [
+  {
+   "deel": "kroon",
+   "punten": [
+    [
+     23,
+     7
+    ]
+   ],
+   "kleur": [
+    230,
+    172,
+    58
+   ]
+  },
+  {
+   "deel": "kroon",
+   "punten": [
+    [
+     33,
+     7
+    ]
+   ],
+   "kleur": [
+    230,
+    172,
+    58
+   ]
+  },
+  {
+   "deel": "kroon",
+   "punten": [
+    [
+     19,
+     10
+    ]
+   ],
+   "kleur": [
+    230,
+    172,
+    58
+   ]
+  },
+  {
+   "deel": "kroon",
+   "punten": [
+    [
+     37,
+     10
+    ]
+   ],
+   "kleur": [
+    230,
+    172,
+    58
+   ]
+  },
+  {
+   "deel": "kroon",
+   "punten": [
+    [
+     15,
+     14
+    ]
+   ],
+   "kleur": [
+    230,
+    172,
+    58
+   ]
+  },
+  {
+   "deel": "kroon",
+   "punten": [
+    [
+     41,
+     14
+    ]
+   ],
+   "kleur": [
+    230,
+    172,
+    58
+   ]
+  }
+ ],
+ "oog": [
+  {
+   "deel": "gezicht",
+   "front": [
+    23,
+    23,
+    24,
+    24
+   ],
+   "patroon": [
+    "D"
+   ],
+   "kleur": {
+    "D": 15
+   }
+  },
+  {
+   "deel": "gezicht",
+   "front": [
+    29,
+    23,
+    31,
+    24
+   ],
+   "patroon": [
+    "D"
+   ],
+   "kleur": {
+    "D": 15
+   }
+  }
+ ],
+ "poets": {
+  "kroonrand (paarse rand rondom zoals de front)": [
+   [
+    11,
+    7,
+    11
+   ],
+   [
+    12,
+    7,
+    11
+   ],
+   [
+    16,
+    7,
+    11
+   ],
+   [
+    17,
+    7,
+    11
+   ],
+   [
+    18,
+    7,
+    11
+   ],
+   [
+    10,
+    8,
+    11
+   ],
+   [
+    19,
+    8,
+    11
+   ],
+   [
+    9,
+    9,
+    11
+   ],
+   [
+    20,
+    9,
+    11
+   ],
+   [
+    21,
+    12,
+    11
+   ]
+  ],
+  "poten (twee stompjes met lijn ertussen)": [
+   [
+    13,
+    25,
+    6
+   ],
+   [
+    14,
+    25,
+    14
+   ],
+   [
+    13,
+    26,
+    6
+   ],
+   [
+    14,
+    26,
+    14
+   ]
+  ],
+  "lijf (eivorm: breedste punt in het midden, zoals de front)": [
+   [
+    18,
+    20,
+    1
+   ],
+   [
+    18,
+    21,
+    1
+   ],
+   [
+    19,
+    20,
+    14
+   ],
+   [
+    19,
+    21,
+    14
+   ]
+  ],
+  "kroon boven (rond, geen recht stuk van 4)": [
+   [
+    13,
+    5,
+    0
+   ],
+   [
+    13,
+    6,
+    15
+   ]
+  ],
+  "snavel (donkere onderlijn uit de front, x27 y25)": [
+   [
+    14,
+    15,
+    14
+   ]
+  ]
+ },
+ "frame2": {
+  "split": 26,
+  "vast": [
+   [
+    22,
+    12,
+    25,
+    16
+   ],
+   [
+    8,
+    13,
+    10,
+    23
+   ]
+  ]
+ }
+}

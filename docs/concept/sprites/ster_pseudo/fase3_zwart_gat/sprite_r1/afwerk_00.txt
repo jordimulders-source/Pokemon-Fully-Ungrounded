@@ -1,0 +1,4 @@
+schaduw->zwart: 37
+licht->tint donkerder: 67
+spies: 14
+losse tint: 3

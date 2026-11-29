@@ -34,7 +34,7 @@ def zo_dat(f):
                 f"{st}its legs look shorter in perspective")
     if b == 'rechtop':
         return (f"{top}; we see the top of its shoulders and part of its back on the far side{rug}; its head sits directly on its body, "
-                f"with no neck showing; its body looks shorter; its legs are hidden under its belly, so only its feet show")
+                f"with no neck showing; its body looks shorter" + ("" if f.get('geen_voeten') else "; its legs are hidden under its belly, so only its feet show"))
     if b == 'viervoeter':
         return (f"{top}; we see the top of its back from its shoulders to its tail{rug}; its belly is only a thin strip along the bottom; "
                 f"its head sits at the front end of its body, a little higher than its back, with its neck hidden behind its head; "
@@ -57,9 +57,10 @@ def prompt(f):
     attr = f"including {f['attributen']}, and " if f.get('attributen') else "including "
     hd = f.get('houding') or HOUDING.get(f['blok'], HOUDING['liggend'])
     oog = "The eye stays clearly visible" if f.get('een_oog') else "The eyes stay clearly visible"
+    oogzin = f.get('ogen', f"{oog}, with the same eye style as in my image.")   # eigen oogzin (dichte ogen, geen ogen: "")
     return (f"This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: {zo_dat(f)}.{deel} "
             f"{kijk} Keep exactly the same design and colors, {attr}{f['gezicht']}, which stay{'' if f.get('mv') else 's'} visible. {hd} "
-            f"{oog}, with the same eye style as in my image. Do not add anything new and do not redesign it.\n\n" + STIJL)
+            f"{oogzin} Do not add anything new and do not redesign it.\n\n" + STIJL)
 
 def front8(pad):
     im = Image.open(SP + pad); a = np.array(im.convert('RGB'))

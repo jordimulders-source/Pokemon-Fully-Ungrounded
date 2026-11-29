@@ -47,4 +47,43 @@ Same art style as my image: Gen 3 pixel art with a dark outline and shading (lig
 ```
 
 ### Uitkomst ronde 1
+Jordi: "Alvast aantekening voor A en B. De pose mag in dit geval afwijken, dat gebeurt bij pidgeotto ook. Gezien een opgetilde vleugel het hele postuur anders maakt, maar onderzoek nu de angles en wat bruikbaar is en wat niet".
+Hoogte/breedte (figuur, zonder witrand): Pidgeotto-icoon 0,90; h_r1a 1,05; h_r1b 0,76; h_r1c 0,88.
+
+| | H1 rug | H2 kop vóór | H3 liggend, staart hoog | H4 poten | H5 kruin | H0 herkenbaar |
+|---|---|---|---|---|---|---|
+| r1a camerawoorden | nee (gele buik groot) | half (kop iets lager, wel nek) | nee (1,05; staart laag) | nee (lange poten) | nee | ja, maar het is de front in een vliegpose; de hoek is amper anders |
+| r1b beschrijving | ja | ja | half (0,76 breed, maar staart wijst omlaag) | ja (stompjes) | ja (kuif ligt achterover) | half: verre vleugel werd een rode pluk achter de kop; witte keel als streep langs de buik |
+| r1c beschrijving + vleugel dicht | ja | ja | ja (0,88; staart hoog rechtsboven, zoals Pidgeotto) | ja (één stompje) | ja (kuif ligt over kop en rug, paarse punt midden op de rug) | grotendeels: witte wang ontbreekt, kuif erg lang over de rug |
+
+Conclusie ronde 1:
+- Camerawoorden ("high-angle camera ... 45 degrees") doen vrijwel niets: Gemini tekent de front opnieuw (zoals test V).
+- Beschrijven wat zichtbaar is werkt wel (r1b), maar met de opgeheven vleugel wordt het een zijaanzicht: de vleugel past niet in een bovenaanzicht en Gemini verbouwt hem tot een pluk.
+- Beschrijving + vleugel dicht (r1c) geeft de opbouw van het Pidgeotto-icoon: kop linksonder, rug als grootste vlak, staart rechtsboven, 0,88. Bijna alle punten; open: witte wang weg, kuif misschien te ver over de rug (hoek ligt eerder dichter bij recht van boven dan 45°).
+
+## Ronde 2 (verder op r1c)
+2a = r1c letterlijk opnieuw (is het herhaalbaar? GEMINI.md: een nieuw gesprek garandeert geen nieuw beeld, en ook niet hetzelfde); 2b = r1c + de witte wang/keel benoemd; 2c = r1c + "about 45 degrees, not straight down" (iets minder van boven, meer gezicht).
+
+### h_r2a (r1c opnieuw, ongewijzigd)
+```
+This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of its head, with the crest lying back over it; we see its whole back from neck to tail; its belly is only a thin strip along the bottom; its head sits at the front end of its body, hardly higher than its back, with no neck showing; the tail end of its body is higher in the picture than its head; its legs look short and its feet are partly hidden under its belly. One pose change: it has two wings, and the far wing, which is raised in my image, is now folded down, so both wings lie closed along its back. Nothing else about the pose changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the closed flaming crest. It stands; it does not lie down or curl up. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
+
+Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
+```
+
+### h_r2b (r1c + witte wang)
+```
+This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of its head, with the crest lying back over it; we see its whole back from neck to tail; its belly is only a thin strip along the bottom; its head sits at the front end of its body, hardly higher than its back, with no neck showing; the tail end of its body is higher in the picture than its head; its legs look short and its feet are partly hidden under its belly. One pose change: it has two wings, and the far wing, which is raised in my image, is now folded down, so both wings lie closed along its back. Nothing else about the pose changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the closed flaming crest and the white patch on its cheek and throat, which stays visible. It stands; it does not lie down or curl up. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
+
+Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
+```
+
+### h_r2c (r1c + 45 graden, niet recht van boven)
+```
+This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above at about 45 degrees (not straight down, so its face stays visible from the side), so that: we look down on the top of its head, with the crest lying back over it; we see its whole back from neck to tail; its belly is only a thin strip along the bottom; its head sits at the front end of its body, hardly higher than its back, with no neck showing; the tail end of its body is higher in the picture than its head; its legs look short and its feet are partly hidden under its belly. One pose change: it has two wings, and the far wing, which is raised in my image, is now folded down, so both wings lie closed along its back. Nothing else about the pose changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the closed flaming crest. It stands; it does not lie down or curl up. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
+
+Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
+```
+
+### Uitkomst ronde 2
 (volgt)

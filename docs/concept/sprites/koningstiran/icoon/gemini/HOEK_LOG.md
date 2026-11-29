@@ -46,3 +46,39 @@ This is a Pokémon battle sprite of my creature. Draw the same creature again, s
 
 Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
 ```
+
+### Uitkomst ronde 1
+Jordi: "Bij geen enkele is de staf nog de staart, maar ik vind het niet zo erg als dat in een icoon verloren gaat. C is wel een heel ander soort dier geworden. Wat vind je van A en B?"
+Hoogte/breedte (figuur): front 1,35; h_r1a 1,65; h_r1b 1,63; h_r1c 1,37. Kop (incl. masker, zonder kroon) ±24 % van de hoogte in r1a (front ±16 %).
+
+| | S1 gezicht | S2 kroon | S3 van boven | S4 vleugel | S5 poten | S0 |
+|---|---|---|---|---|---|---|
+| r1a | ja: masker, oog en snavel helemaal vrij, kop groter dan in de front | half: zoals de front, maar nog ±⅓–½ van de hoogte | nee: geen kruin te zien (kroon erop), lijf juist slanker (1,65) | ja | half: gouden poten nog lang | ja (staf niet meer de staart; Jordi: niet erg) |
+| r1b | half: kroon hangt als een klep over de kop, masker wordt een strook | half: punt hangt rechts omlaag (lijkt een muts) | nee (1,63) | ja | half | half: kroonvorm nieuw |
+| r1c | ja | nee: kroon staat als een kam opzij | half: rug, maar lijf als een kip | nee: verre vleugel steekt uit | ja | nee: "een heel ander soort dier" (Jordi) |
+
+Conclusie ronde 1: r1a is de beste basis (gezicht vrij, vleugel dicht, herkenbaar). Wat nog niet lukt: de hoek van boven (S3) en de kroonmaat (S2); "kroon ver achterover" (r1b) bedekt het gezicht, het liggende lijf (r1c) maakt er een ander dier van.
+
+## Ronde 2 (verder op r1a)
+2a = r1a letterlijk opnieuw (herhaalbaar?); 2b = r1a + de kroon wordt zelf ook van boven gezien ("narrower arc"); 2c = r1a + poten onder de buik, alleen de voeten.
+
+### h_r2a (r1a opnieuw)
+```
+This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of its head; its big fan-shaped crown stays the same size and shape, standing up behind its head and tilted slightly backward, so its whole face is in front of the crown and clearly visible; we see the top of its shoulders and part of its back on the far side; its head sits directly on its body, with no neck showing; its body looks shorter; its legs look short and its feet are partly hidden under its belly. One pose change: the far wing, which is raised in my image, is now folded down, so it hangs closed along its side. Nothing else about the pose changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the fan-shaped crown with its purple edge and gold dots, and the orange-red mask across its eyes with the pale grey hooked beak, which stays visible. It stands upright; it does not lie down or curl up. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
+
+Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
+```
+
+### h_r2b (r1a + kroon als smallere boog)
+```
+This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of its head; its big fan-shaped crown stays the same size and shape, standing up behind its head and tilted slightly backward, and because we see it from above too, it looks like a narrower arc behind its head; its whole face is in front of the crown and clearly visible; we see the top of its shoulders and part of its back on the far side; its head sits directly on its body, with no neck showing; its body looks shorter; its legs look short and its feet are partly hidden under its belly. One pose change: the far wing, which is raised in my image, is now folded down, so it hangs closed along its side. Nothing else about the pose changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the fan-shaped crown with its purple edge and gold dots, and the orange-red mask across its eyes with the pale grey hooked beak, which stays visible. It stands upright; it does not lie down or curl up. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
+
+Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
+```
+
+### h_r2c (r1a + alleen voeten)
+```
+This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of its head; its big fan-shaped crown stays the same size and shape, standing up behind its head and tilted slightly backward, so its whole face is in front of the crown and clearly visible; we see the top of its shoulders and part of its back on the far side; its head sits directly on its body, with no neck showing; its body looks shorter; its legs are hidden under its belly, so only its feet show. One pose change: the far wing, which is raised in my image, is now folded down, so it hangs closed along its side. Nothing else about the pose changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the fan-shaped crown with its purple edge and gold dots, and the orange-red mask across its eyes with the pale grey hooked beak, which stays visible. It stands upright; it does not lie down or curl up. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
+
+Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
+```

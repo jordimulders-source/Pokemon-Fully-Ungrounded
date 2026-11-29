@@ -82,3 +82,39 @@ This is a Pokémon battle sprite of my creature. Draw the same creature again, s
 
 Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
 ```
+
+### Uitkomst ronde 2
+Hoogte/breedte: r1a 1,65; r2a 1,67; r2b 1,69; r2c 1,61 (front 1,35). Kroon van de top tot het laagste paars: r1a 49 %, r2a 54 %, r2b 50 %, r2c 51 %.
+Nieuw t.o.v. ronde 1: in alle drie is de **kruin** te zien (bruine kop onder de kroon); het gezicht blijft vrij.
+
+| | S1 gezicht | S2 kroon | S3 van boven | S4 vleugel | S5 poten | S0 |
+|---|---|---|---|---|---|---|
+| r2a (r1a opnieuw) | ja | nee (54 %, rechts hangt hij af) | half: kruin ja, lijf slank (1,67) | ja | half: één stompje | ja; staf weg |
+| r2b (smallere boog) | ja | nee (50 %): boog niet smaller | half (1,69) | ja | ja | ja; staf weg |
+| r2c (alleen voeten) | ja | nee (51 %) | half (1,61) | ja | ja | ja, met staf |
+
+Conclusie ronde 2: herhaalbaar in grote lijnen (r2a ≈ r1a, maar zonder staf). "narrower arc" doet niets (verhoudingsverzoek, zoals de GEMINI.md-les). "Alleen voeten" werkt. Open: de kroon blijft ±50 % (rechterkant hangt omlaag) en het lijf blijft slank.
+
+## Ronde 3 (verder op r2c)
+3a = r2c opnieuw; 3b = r2c + de kroon als halve cirkel met beide uiteinden op ooghoogte (ligging, niet maat); 3c = r2c + lijf kort en rond, ongeveer zo breed als de kroon.
+
+### h_r3a (r2c opnieuw)
+```
+This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of its head; its big fan-shaped crown stays the same size and shape, standing up behind its head and tilted slightly backward, so its whole face is in front of the crown and clearly visible; we see the top of its shoulders and part of its back on the far side; its head sits directly on its body, with no neck showing; its body looks shorter; its legs are hidden under its belly, so only its feet show. One pose change: the far wing, which is raised in my image, is now folded down, so it hangs closed along its side. Nothing else about the pose changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the fan-shaped crown with its purple edge and gold dots, and the orange-red mask across its eyes with the pale grey hooked beak, which stays visible. It stands upright; it does not lie down or curl up. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
+
+Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
+```
+
+### h_r3b (r2c + kroonuiteinden op ooghoogte)
+```
+This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of its head; its big fan-shaped crown stays the same size and shape, standing up behind its head like a half circle, with both ends of the crown at the height of its eyes, not hanging lower, so its whole face is in front of the crown and clearly visible; we see the top of its shoulders and part of its back on the far side; its head sits directly on its body, with no neck showing; its body looks shorter; its legs are hidden under its belly, so only its feet show. One pose change: the far wing, which is raised in my image, is now folded down, so it hangs closed along its side. Nothing else about the pose changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the fan-shaped crown with its purple edge and gold dots, and the orange-red mask across its eyes with the pale grey hooked beak, which stays visible. It stands upright; it does not lie down or curl up. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
+
+Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
+```
+
+### h_r3c (r2c + lijf rond, zo breed als de kroon)
+```
+This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of its head; its big fan-shaped crown stays the same size and shape, standing up behind its head and tilted slightly backward, so its whole face is in front of the crown and clearly visible; we see the top of its shoulders and part of its back on the far side; its head sits directly on its body, with no neck showing; its body looks short and round, about as wide as its crown; its legs are hidden under its belly, so only its feet show. One pose change: the far wing, which is raised in my image, is now folded down, so it hangs closed along its side. Nothing else about the pose changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the fan-shaped crown with its purple edge and gold dots, and the orange-red mask across its eyes with the pale grey hooked beak, which stays visible. It stands upright; it does not lie down or curl up. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
+
+Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
+```

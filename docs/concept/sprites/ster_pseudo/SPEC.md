@@ -27,3 +27,10 @@ Fase 3 eerst (voorstel Claude), dan fase 1 en 2 ernaartoe laten groeien.
 - Jordi koos alle vier de voorgestelde opties: vleugels "vlies → scherven" (halve vliezen waarvan de buitenrand in losse scherven uiteenbarst: midden tussen vlies en scherven); romp "gloeiende bol met barsten" (bol als bij fase 3, kern schijnt door barsten in een donkere korst); kleur rood/oranje/paars; houding half rechtop, zwevend.
 - Prompt r1: `fase2_supernova/gemini/PROMPT_r1.md` (geen hoorns, witgele ogen en middenmaat zijn ingevuld door Claude, niet door Jordi).
 - Sprite straks meteen met vloeiende vormen naar de modelcontour (les fase 3).
+
+## Fase 2 (supernova): model bevroren (29 nov)
+- Model = `fase2_supernova/model/model.png`: Jordi liet zelf drie Gemini-versies maken (na r6) en koos: "3 is mijn favoriet", "dus bouw die maar".
+- Ontwerp (wat het model toont): paarse wyvern, ronde bol als romp met korst in platen en gloeiende barsten (witgeel midden → oranje → rood), kop met witgele ogen zonder pupil en een oranje mondlijn, twee spitse vleugels met rode onderrand die aan de punt in losse paarse scherven uiteenvallen, twee poten, staart omhoog gekruld met rode onderkant, zweeft, 3/4 naar links.
+- Ogen zonder pupil = Jordi's ontwerpregel voor deze lijn (buitenaards); de algemene regel "ogen altijd met pupil" geldt hier niet.
+- Maat (voorstel Claude, niet door Jordi gezegd): middenfase ±54 px breed, kleiner dan fase 3 (62 × 59).
+- Les fase 3 meteen toepassen: "De vormen in het model zijn leidend, dat het niet pixel voor pixel overgenomen kan worden is niet erg" → vormen als vloeiende pixellijnen naar de modelcontour, geen trapjes of hoekige stukken.

@@ -17,3 +17,4 @@ Fase 3 eerst (voorstel Claude), dan fase 1 en 2 ernaartoe laten groeien.
 - Ontwerp: zwarte bol als romp met spiraal oranje → blauw-wit naar de kern, blauw-witte rand; zwevende scherven als vleugels en achter de kop; oranje ogen zonder pupil, geen mond; twee poten, staart met lichtblauw-witte spies; zweeft; 3/4 naar links.
 - Fase 3 = eindvorm pseudo: volle 64-px-maat. Sprite: model overnemen (zie SPRITE_KERN), aandachtspunten: losse scherven leesbaar houden (niet samenvoegen), zwarte kern niet laten opgaan in de omlijning (blauw-witte rand behouden), dunne staartspies.
 - Sprite r4b (keurder PASS). Jordi: "ik vind hem zelf ook al erg netjes alleen het gezicht is nog niet netjes rond" → in de eindkeuring de kopomtrek rond naar het model.
+- Jordi over het gezicht: "de vorm van het model mag daar iets meer terug komen".

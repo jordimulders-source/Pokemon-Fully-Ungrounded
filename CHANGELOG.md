@@ -3897,3 +3897,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Ontwerp met Jordi: levende berg als moeder in een mantel met sneeuwkap (Virgen del Cerro-idee, abstract), Ground/Fairy, kleuren van Vinicunca (rood → roze → oker → turquoise). Gemini-rondes r1–r10 in `docs/concept/sprites/pachamama/gemini/`; model romp/kap = Gemini r7 (`referenties/gemini_gekozen_r7.png`), gezicht = neutraal androgyn stenen masker uit Gemini r10.
 - Frontsprite: `docs/concept/sprites/pachamama/af/pachamama.png` (+ `_8x`), via `sprite_r7model/` r1–r12 + Dragonfly Cave-eindkeuring (`eind/`): kap = kale reductie van r7, masker driekwart met neus N2, buitenlijn aan de lichtkant in eigen tint, korrel weg. Jordi: "prima voor nu". Op het overzichtsvel onder Legendaries.
 - Open: naam, rol; twijfels eindkeuring (armen zachter, sneeuw warmer, rode band zonder middentint). Alles en Jordi letterlijk in `pachamama/SPEC.md`.
+
+### [v0.0.943] - Voorstellen early route bug en tweede Dragon-lijn (29 nov)
+- `docs/concept/IDEEEN.md`: Jordi's vraag en zes voorstellen van Claude (3 bug, 3 Dragon), allemaal open.

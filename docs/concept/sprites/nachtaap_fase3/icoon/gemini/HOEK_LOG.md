@@ -83,3 +83,18 @@ Same art style as my image: Gen 3 pixel art with a dark outline and shading (lig
 ```
 
 Jordi (tijdens ronde 3): "ja, ik wil er uiteindelijk wel naartoe dat ik niet 9 keer per design gemini prompts hoef te copy pasten he, dat is puur voor de test nu". Doel voor het rapport: één sjabloon per bouw dat zonder rondes werkt (1 prompt, hooguit 2–3 pogingen).
+
+### Uitkomst ronde 2
+Hoogte/breedte: r2a 0,73; r2b 0,78; r2c ±1,4 (Aipom 0,79, Infernape 0,89). Kop als deel van de breedte: r2a ±25 %, r2b ±26 % (front ±21 %, apen-iconen ±40–50 %). Vel: `h_vel_r2.png` (front, r1b, r2a, r2b, Aipom/Infernape/Ambipom-icoon).
+
+| | K1 kop | K2 rug | K3 ledematen | K4 spiraal | K5 healerhand | K6 h/b | K0 |
+|---|---|---|---|---|---|---|---|
+| r2a (r1b opnieuw) | ja | ja | half: twee gebogen ledematen steken als vinnen boven de rug uit | ja | ja (groot) | ja 0,73 | ja, maar de "vinnen" lezen vreemd |
+| r2b (lijf vlak, staart rechts) | ja | ja | ja: één been onder het lijf, healerarm kort; geheven arm weg | ja | ja | ja 0,78 | ja |
+| r2c (geheven arm gebogen) | half: recht van boven, kop onderaan | ja | ja | ja | nee: hand bijna weg | nee | nee: bovenaanzicht als een kleedje, geen driekwart naar links |
+
+Conclusie ronde 2:
+- **Niet herhaalbaar, maar wel bruikbaar:** dezelfde prompt als r1b gaf nu een vlak liggende aap (r2a) in plaats van een diagonale.
+- **r2b haalt de checklist** en lijkt het meest op de opbouw van Aipom/Infernape (kop links, lijf vlak, staart rechtsboven). Stopregel gehaald: voorgelegd aan Jordi.
+- De arm gebogen houden (r2c) kantelt de hele camera naar recht van boven: één poseverandering meer is al te veel.
+- Kop ±26 % van de breedte, kleiner dan bij de apen-iconen (40–50 %): dat is een verhouding, die Gemini negeert (GEMINI.md); hoort bij het icoonrecept (kop ×1,25), niet bij de hoek.

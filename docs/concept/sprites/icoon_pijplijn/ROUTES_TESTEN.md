@@ -85,3 +85,23 @@ Vergelijking Gen 7–9 (29 nov, `icoon_pijplijn/staart_vergelijk.py`, vel `staar
 - **Belijning:** in de echte iconen is de omlijning één gelijkmatige pixel zonder inkepingen, met weinig binnenlijnen. Route 2+ geeft inkepingen en hapers in de omtrek (trapjes 33–49 tegen 52) en poten die alleen uit lijn bestaan (dunne delen 0,08–0,13 tegen 0,05).
 - **Vormen:** echte iconen hebben een grote ronde kop, een compact lijf en korte poten als blokjes met kleur erin. Bij route 2+ verschuift elke verhouding een beetje per onderdeel (de factoren zijn per deel juist, maar de afronding per deel valt telkens anders uit); het goedgekeurde icoon is daardoor netter en "smooth".
 - **Conclusie Claude:** route 2+ schiet tekort waar de verkleining geen kleur meer overlaat (staart, poten): Gen 7–9 houdt in elk ledemaat een kleurstreep van ≥ 1 px, en dat kan een reductie zonder tekenen niet garanderen. Besluit route 2+: aan Jordi.
+
+**Test 2++ (29 nov, branch `claude/admiring-mendel-5e1ah4`).** Opdracht Jordi: "verbeter icoon_pijplijn/delen_naar_icoon.py (route 2+, front per onderdeel verkleinen) op de drie punten waarop test B faalde, als vaste regels voor alle soorten" · "Lat: C1–C8, niet 'even mooi als handgemaakt'" · "Niets tekenen, geen Gemini". Script: `icoon_pijplijn/delen_naar_icoon.py` (herschreven; de test B-versie staat in de git-geschiedenis); configs + `rapport.txt` in `viscacha/`, `coathief/`, `awki/`, `kadabra_regional/` → `icoon/b2/`; vel `icoon_pijplijn/test_2pp_vel.png` (`test_2pp_vel.py`). Nodig: `pip install scipy scikit-image`.
+Wat er nieuw is (vaste regels, voor alle soorten gelijk):
+- **C1:** dunne aanhangsels (types staart, poten, oren, kuif, ...) worden in de front dikker gemaakt vóór het verkleinen: langs de middellijn (skelet) een schijf van 3 icoonpixels × 1,15, alleen in lege ruimte en niet tegen een ander onderdeel aan; nieuwe pixels krijgen de lichte kleur van het onderdeel, de nieuwe rand wordt omlijning. Snorharen (type `draad`) niet.
+- **C4:** reductie met overbemonstering (4×4 per icoonpixel, dekking ≥ 0,5) zodat de omtrek de front volgt; daarna gelogd: 1-px hapers weg, 1-px inkepingen dicht, L-hoeken naar een trapje volgens de dekking van de front (elke pixel hooguit één keer). Binnenlijn waar een onderdeel over een ander ligt.
+- **C6:** geen factoren per onderdeel meer in de config (het script weigert ze); elk onderdeel heeft een type, de factor komt uit één set per bouw (`BOUW` in het script, uit `REGELS_PER_BOUW.md`; één factor h = v, §0 nr. 5). Eén icoon per soort, geen varianten.
+- Kleur: `kleur.py`, palet per soort met de hand + één regel reden in de config, `donker_marge` 90; rand helemaal 15; oog 1-op-1.
+Rondes: 5 (alle vier samen; na ronde 3 een sweep van de gladregels en de dikmarge: geen instelling haalt trapjes ≥ 46 bij alle vier). Ronde 5 = kleurreparatie na de keurder (Coathief bruin 6 i.p.v. zandkleur, Kadabra grijs i.p.v. paars).
+Meetbaar (eindstand):
+| | C1 dun (≤ 0,05) | C4 recht (≤ 0,27) | C4 trapjes (≥ 46) | C2 rand 15 | C3 kleuren | C5 | binnenlijnen |
+|---|---|---|---|---|---|---|---|
+| Zapacha | 0,08 NEE (snorharen tellen mee) | 0,21 | 40 NEE | 1,00 | 6 | OK | OK |
+| Coathief | 0,03 | 0,21 | 42 NEE | 1,00 | OK | OK | 0,40 NEE |
+| Princadee | 0,04 | 0,12 | 45 NEE | 1,00 | 9 | OK | OK |
+| Kadabra (r.) | 0,06 NEE | 0,04 | 42 NEE | 0,99 | 5 NEE | OK | OK |
+(Test B ter vergelijking: Zapacha recht 0,19–0,23 / trapjes 43–49 / dun 0,06–0,11; Coathief 0,30–0,33 / 33–38 / 0,08–0,13.) "Frame 2 10–50 % anders" is ook NEE bij het goedgekeurde Cholucha-icoon: geen C8-fout (bovenkant 1 px omlaag, voeten blijven: OK).
+Verse keurder-agent (§0 nr. 26), alle vier NEE: hoekig en gefragmenteerd, "de onderdelen sluiten niet op elkaar aan ... precies §0 nr. 23"; Zapacha "duidelijk níet zo goed als het goedgekeurde icoon"; Princadee: vleugel "leest als een stok of lans"; Kadabra op 1× "een rommelige vlek", de kaart is weg; Coathief/Kadabra hoofdkleur verloren (in ronde 5 gerepareerd).
+Eigen oordeel Claude: de drie regels doen wat ze moeten op de meetpunten waar ze over gaan (rechte stukken overal ≤ 0,27, dunne delen bij 3 van 4 bijna op de norm, factoren vast), maar de ijking (§3 stap 1) haalt het niet: Zapacha blijft duidelijk onder het goedgekeurde icoon, en per onderdeel verkleinen geeft bij complexe poses (Princadee, Kadabra) losse brokken. Trapjes blijft bij alle vier onder 46, ook na de sweep; dat zit in de aanpak (afronding per onderdeel), niet in een instelling.
+**Besluit:** aan Jordi. Voorstel Claude: route 2++ niet als recept voor slanke vormen; zie de open vragen in het rapport van dit gesprek.
+

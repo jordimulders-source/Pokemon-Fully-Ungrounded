@@ -4204,3 +4204,8 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1014] - Iconen: eerst een agent, dan Jordi (29 nov)
 - Jordi: "1 reparatieronde wil ik niet hard maken" → vaste ene reparatieronde uit §4 stap 6 gehaald.
 - Jordi: "ik merk dat Claude steeds laagdrempeliger om mijn mening gaat vragen met dingen die niet eerst mijn kant op hadden gehoeven, omdat een agent dat al had kunnen controleren" → §0 nr. 26; §4 stap 5: altijd een verse keurder-agent met §0 en C1–C8 vóór Jordi, punten eerst repareren; naar Jordi alleen smaak, herkenbaarheid op het eindvel en echte keuzes.
+
+### [v0.0.1015] - Iconen: test 2++ (route 2+ met vaste regels C1/C4/C6) (29 nov)
+- `icoon_pijplijn/delen_naar_icoon.py` herschreven: onderdelen met een type en één vaste factorset per bouw (C6, geen factoren per onderdeel), dunne aanhangsels in de front dikker langs de middellijn vóór het verkleinen (C1), overbemonsterde reductie + gelogde gladregels voor hapers/inkepingen/trapjes (C4), rand 15, oog 1-op-1, palet per soort met reden.
+- Getest op Zapacha, Coathief, Princadee en Kadabra (regional): `*/icoon/b2/`, vel `icoon_pijplijn/test_2pp_vel.png`. Rechte stukken overal binnen de norm, trapjes nergens (40–45 tegen ≥ 46); keurder-agent alle vier NEE; Zapacha haalt de ijking niet. Uitkomst en cijfers in `ROUTES_TESTEN.md`; besluit bij Jordi.
+

@@ -3932,3 +3932,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.953] - Langpootmug: Gemini r1 en prompt v2 (29 nov)
 - `langpootmug/gemini/r1.png` (Jordi: "nog net teveel dier en te weinig pokemon"); `PROMPT_v2.md` met Pokémon-verhoudingen in maten.
+
+### [v0.0.954] - Langpootmug: Gemini r2 en potenprompt (29 nov)
+- `r2.png` (lijf/hoofd goed, poten stijf) en `r2b_poten.png` (Jordi: "beetje te random"); `PROMPT_r3_poten.md`: nieuw gesprek met r2 als bijlage, alleen de poten, geordend in 3 paren.

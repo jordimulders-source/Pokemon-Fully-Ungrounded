@@ -4294,3 +4294,8 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1035] - Iconen: route H klaargezet voor alle open soorten (29 nov)
 - Jordi: "ik wil het zodanig voor elkaar hebben dat Claude zelf passende prompts zou kunnen bedenken". `icoon_pijplijn/HOEK_REGELS.md` (7 blokken met hun geteste soort, velden, verboden woorden, keuring, max. 2 prompts), `hoek_prompt.py` (fiche → prompt, maakt front_8x.png), `hoek_fiches.json` (116 open soorten: 110 nieuw ingevuld uit front + SPEC, 6 met vastgelegd model), `prompts/GESPREK_1–22.md` (kant-en-klare prompts per gesprek). ICOON_WERKWIJZE §2 route H, SESSIE.md stap 1.
+
+### [v0.0.1036] - Iconen: test H3 en route H verwerkt, wachtrij volgt de fiches (29 nov)
+- `claude/focused-feynman-dzmy3m` gemerged (test H3: Kudoro, Yakuray in één prompt, Sputnot met prompt 2; `HOEK_REGELS.md`, `hoek_fiches.json`, `hoek_prompt.py`, prompts voor alle 22 gesprekken). §0: nr. 31 (Kudoro: attribuut vereenvoudigd mag) en nr. 32 (geen aparte test per nieuwe bouw) van die branch; de Zapacha-regel is daardoor nr. 33 geworden. Changelogversies van die branch hernummerd naar v0.0.1030–1035.
+- `wachtrij.py` leest de route nu uit `hoek_fiches.json` (blok per soort): 109 open soorten op route H (rechtop 41, voorwerp 22, viervoeter 17, zwevend 16, liggend 9, slang 5), 5 rond via G+, 9 route 1.
+- `HOEK_REGELS.md` §4: na Claude's keuze een verse keurder-agent vóór Jordi (§0 nr. 26).

@@ -31,6 +31,14 @@ def maat(p):
     a=np.array(Image.open(SP+'/'+p).convert('RGBA'))[:64,:,3]>0; ys,xs=np.nonzero(a); fh=ys.max()-ys.min()+1; fw=xs.max()-xs.min()+1
     vul=a.sum()/(fh*fw)   # massief (>= 0,55) of slank (uitstekende oren/poten/staart); Jordi: "het ligt heel erg aan de pokemon vorm"
     return fh,int(round(np.interp(fh,[25,35,45,54,61,64],[15,18,21,22,24,25]))),vul
+import json
+FICHE={f['soort']:f for f in json.load(open(H+'/hoek_fiches.json'))}   # route H: blok per soort (HOEK_REGELS.md)
+def route(n,nm):
+    if n in ROUTE1: return '1'
+    f=FICHE.get(nm)
+    if not f: return 'H (geen fiche)'
+    if f.get('blok')=='rond': return 'G+ rond (Cuyby)'
+    return 'H: '+f.get('blok','?')+(' (model vast)' if f.get('model') else '')
 groep={}
 for t,a,b in LIJNEN:
     for n in range(a,b+1): groep[n]=t
@@ -38,7 +46,7 @@ rows=[]
 for n,(p,nm,typ) in enumerate(IT):
     fh,d,vul=maat(p)
     rows.append(dict(n=n,pad=p,naam=naam(nm),groep=groep.get(n,naam(nm)),fh=fh,doel=d,
-      vorm=('massief' if vul>=0.55 else 'slank')+f' ({vul:.2f})',route='1' if n in ROUTE1 else ('G+' if vul>=0.55 else 'H (kandidaat, na test H2)'),houding='voorwerp' if n in VOORWERP else 'rond' if n in ROND else 'draai' if n in DRAAI else 'zelfde',status='af' if af(p) else 'open'))
+      vorm=('massief' if vul>=0.55 else 'slank')+f' ({vul:.2f})',route=route(n,naam(nm)),houding='voorwerp' if n in VOORWERP else 'rond' if n in ROND else 'draai' if n in DRAAI else 'zelfde',status='af' if af(p) else 'open'))
 # gesprekken: proef eerst; daarna hele lijnen in volgorde, max 6 open soorten per gesprek
 gespr=[]; cur=[]
 for t in dict.fromkeys(r['groep'] for r in rows):

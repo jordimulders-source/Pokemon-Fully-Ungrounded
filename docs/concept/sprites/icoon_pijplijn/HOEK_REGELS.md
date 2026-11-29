@@ -37,6 +37,6 @@ Niet zeker tussen twee blokken: neem het blok van de bouw die het meest lijkt (J
 ## 3. Nooit in een fiche
 "icon", "chibi", "cute", een andere soort of de pre-evolutie, verhoudingen ("bigger", "smaller", "narrower", "round"), camerawoorden zonder beschrijving ("45 degrees"), een tweede poseverandering, eigen invulling van een blik of karakter ("calm look"): beschrijf alleen wat te zien is (Yakuray: "closed mouth").
 
-## 4. Keuren (Claude, per poging; geen tweede ronde tenzij nodig)
+## 4. Keuren (Claude per poging, daarna een verse keurder-agent op de gekozen poging vóór Jordi, §0 nr. 26; geen tweede ronde tenzij nodig)
 Haalt het als: (1) herkenbaar: zelfde design en kleuren, niets nieuws, geen balletje/chibi; (2) hoek: kruin/bovenkant en rug zichtbaar, geen nek (voorwerp: bovenkant groot vlak); (3) het genoemde deel is dicht of in gewone stand, de rest van de pose blijft; (4) gezichtskenmerk en ogen zichtbaar; (5) attributen aanwezig (vereenvoudigd mag: §0 nr. 31, Wyrdeer). Niet keuren op verhoudingen (kop groot / poten kort doet het icoonrecept) of op het exacte aantal dunne uitsteeksels (Sputnot).
 Geen van de pogingen haalt het: één tweede prompt (alleen het punt dat misging, één wijziging), daarna de beste poging vastleggen. Nooit een reeks.

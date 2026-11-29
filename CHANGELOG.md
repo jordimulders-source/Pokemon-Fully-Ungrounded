@@ -4229,3 +4229,8 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1019] - Iconen: route P (compacte pose) klaargezet (29 nov)
 - Jordi: "de icoontjes makkelijker te maken zouden zijn als de poses wat simplistischer worden, bijvoorbeeld princadee is telkens niet mooi door de geheven vleugel". Nagekeken op 16 Gen 7–8-soorten (`icoon_pijplijn/pose_front_vs_icoon_gen7_9.png`): uitgespreide poses worden in het icoon compact (Braviary, Hawlucha, Talonflame vleugels in; Decidueye hurkt; Lycanroc zit), compacte soorten houden hun pose.
 - Route P: Gemini zet de soort in een compacte pose op frontmaat (prompt `compact` in `prompt.py`), vulgraad ≥ 0,55, dan het goedgekeurde G+-recept voor massief. Prompts voor Zapacha, Coathief en Princadee (`PROMPT_compact.md`); testopdracht in `ROUTES_TESTEN.md`.
+
+### [v0.0.1020] - Iconen: test P (compacte pose) uitgevoerd (29 nov)
+- Jordi's drie compacte Gemini-modellen opgeslagen als `gemini/r1_compact.png` (Zapacha, Coathief, Princadee). Vulgraad 0,62 / 0,69 / 0,65: alle drie massief.
+- Iconen met het G+-recept (palet met de hand, `donker_marge` 90, rand 15, pupil, verdikken, frame 2 per script; niets getekend): `viscacha/icoon/p2/`, `coathief/icoon/p1/`, `awki/icoon/p1/`. Vel `icoon_pijplijn/test_P_vel.png` (`test_P_vel.py`).
+- Eigen oordeel en verse keurder: alle drie NEE (C0 3–4/10). Gemini laat in de compacte pose de kenmerken vallen (oren en staart van Zapacha, geringde staart van Coathief, vleugels van Princadee); bij Princadee haalt ook de verkleining C2–C4 niet. Details in `ROUTES_TESTEN.md` → Test P.

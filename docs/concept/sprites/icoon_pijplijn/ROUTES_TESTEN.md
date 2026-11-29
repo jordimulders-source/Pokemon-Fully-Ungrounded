@@ -135,3 +135,18 @@ Rondes: 3 (r1 zonder verdikken; r2 verdikken maakte de hele figuur dikker en kle
 Eigen oordeel Claude: Zapacha herkenbaar maar lo-fi en duidelijk onder het goedgekeurde icoon; Coathief rafelig, kop een klont; Princadee: de vleugel overheerst, geen leesbare vogel. Model en front geven bijna hetzelfde.
 Verse keurder-agent (§0 nr. 26), alle zes NEE: "Bijstellen heeft geen zin (§0 nr. 27). Voor slanke vormen is een bron nodig die al op icoonformaat is ontworpen ... niet uit een verkleining. Anders blijft het bij 3–4/10." · model tegenover front: "Het Gemini-model voegt hier niets toe, omdat het een bijna-kopie van de front is."
 Conclusie Claude: (1) de front-versie is even goed (of even slecht) als de Gemini-versie: slank heeft met dit recept geen Gemini-ronde nodig; (2) het recept zelf haalt C0 niet: één factor ×2,3–2,7 van een slanke 60-px figuur geeft dunne poten, kleine kop en geen binnenlijnen, ook met verdikken. Dat is dezelfde grens als §0 nr. 2/23/27. Jordi: (nog niet gezien)
+
+**Test P (29 nov, branch `claude/vigilant-brahmagupta-seeb1p`).** Opdracht Jordi: "Meet eerst de vulgraad van elk model (≥ 0,55 = massief); is het lager, meld dat met de reden. Maak dan de iconen met het goedgekeurde G+-recept voor massief ... Niets tekenen." Gemini-modellen (Jordi): `<soort>/icoon/gemini/r1_compact.png` (Zapacha = viscacha, Coathief, Princadee = awki).
+- Vulgraad (figuur / kader, natief model): Zapacha 0,62 (front 0,47), Coathief 0,69 (front 0,39), Princadee 0,65 (front 0,42): alle drie massief.
+- Recept: `o_naar_icoon.py` + `kleur.py`, palet met de hand (`vast`, reden in config), `donker_marge` 90, `omlijn_uniform`, oogvak met pupil, `verdik`; frame 2 per script. 0 pixelfixes. Configs en rapporten: `viscacha/icoon/p2/`, `coathief/icoon/p1/`, `awki/icoon/p1/` (k 2,2 / 1,63 / 1,87; k-sweep 1,8–2,4: Zapacha 2,2 is de enige die C4 haalt, Coathief 2,2 verliest het oog). Vel: `icoon_pijplijn/test_P_vel.png` (`test_P_vel.py`).
+- Nieuw: de Gemini-modellen staan op een raster van 64 (pitch 16 op 1024), de figuur is natief maar 38–43 px; de reductie is daardoor ×1,6–2,2 i.p.v. ×2,3–2,7.
+
+| | C4 recht / trapjes | C2 binnenlijnen | C3 kleuren | keurder C0 |
+|---|---|---|---|---|
+| Zapacha | 0,19 / 47 | 0,19 | 7 | 4 |
+| Coathief | 0,31 / 35 | 0,40 | 9 | 3–4 |
+| Princadee | 0,36 / 39 | 0,29 | 11 | 4 |
+
+- Eigen oordeel Claude: alle drie ±3–4/10. Zapacha netjes rond maar een bolletje zonder oren en staart; Coathief kop als blok, staart als rommelige strook; Princadee rommelig, kop/kuif slecht leesbaar.
+- Verse keurder-agent (§0 nr. 26), alle drie NEE. Oorzaak per soort: Zapacha "het model. Gemini maakte er een opgerolde broodvorm van. Dat is precies §0 nr. 15"; Coathief allebei: "in het model ligt de staart als ring om het lijf", in de verkleining grauwe kleur (zwart → grijs 1/14) en te veel binnenlijnen; Princadee "vooral de verkleining" (blokkerig, geel te fel in pal5, oog zonder pupil), model redelijk trouw maar de waaiervleugels weg. Algemeen: "een compacte pose helpt hier niet. Bij de twee viervoeters vernietigt Gemini het kenmerkende silhouet ... Mijn advies volgens §3 en §0 nr. 27 is deze route voor compacte dieren te laten vallen en niet verder te tunen."
+- Conclusie Claude: de compacte pose maakt de vorm wel massief (vulgraad gehaald), maar Gemini gooit daarbij juist de kenmerken weg (Zapacha-oren/staart, Coathief-staart, Princadee-vleugels), en bij de vogel haalt ook de verkleining C2–C4 niet. Niets haalt C0, dus niets ter goedkeuring. §0/§2 niet aangepast tot Jordi het vel heeft gezien. Jordi: (nog niet gezien)

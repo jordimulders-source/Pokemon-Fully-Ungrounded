@@ -19,3 +19,4 @@ Fase 3 eerst (voorstel Claude), dan fase 1 en 2 ernaartoe laten groeien.
 - Sprite r4b (keurder PASS). Jordi: "ik vind hem zelf ook al erg netjes alleen het gezicht is nog niet netjes rond" → in de eindkeuring de kopomtrek rond naar het model.
 - Jordi over het gezicht: "de vorm van het model mag daar iets meer terug komen".
 - Jordi over ek1: "de hoofdvorm is nog steeds nie rond genoeg" → ek2: kop als geheel uit het model (varianten).
+- Jordi over ek2a/ek2b/ek1 (letterlijk): "ze zijn allemaal nog niet goed, ook omdat de mond te hoekig is. Kijk naar het model, hetzelfde geldt voor de platen, daarvan zijn er ook een stel niet smooth diagonaal. De vormen in het model zijn leidend, dat het niet pixel voor pixel overgenomen kan worden is niet erg" → ek3: vormen (kop, mond/snuit, scherven) als vloeiende pixellijnen naar het model.

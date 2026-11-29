@@ -3944,3 +3944,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.957] - Langpootmug: design-hook gekozen, prompt v4 (29 nov)
 - Jordi: verstopt onder zijn vleugels + eng patroon op de buitenkant. SPEC bijgewerkt, `gemini/PROMPT_v4.md`.
+
+### [v0.0.958] - Langpootmug r4 en prompt v5 (29 nov)
+- `r4.png` (Jordi: "dit is geen langpootmug meer"); voorstel v5: verstoppen áchter de vleugels, achterlijf en lange poten zichtbaar (`PROMPT_v5.md`).

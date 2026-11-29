@@ -170,8 +170,6 @@ Conclusie Claude: (1) de front-versie is even goed (of even slecht) als de Gemin
   - Jordi: "ik zie het hele probleem, keur ze maar af en rapporteer dat de hele poses niet kloppen, nu met de pidgeotto vergelijking zie je het perfect, de hele hoek is veel meer van bovenop".
   - **Besluit:** p1_net en p_pidgeotto afgekeurd. Bevinding: de poses kloppen niet; de kijkhoek van een icoon is veel meer van bovenop dan die van de front (en van het compacte Gemini-model). Rapport: `RAPPORT_TEST_P.md`.
 
-## Test H (kijkhoek van bovenaf; voorgesteld 29 nov na test P)
-Jordi na test P: "de hele hoek is veel meer van bovenop" (§0 nr. 28). Logica: (1) Gemini kan op frontmaat het aanzicht draaien (ruggen, Cuyby-driekwart) maar negeert verhoudingen (test V, `GEMINI.md`); (2) een hogere camera verkort nek en poten vanzelf en laat rug en kop van boven zien: precies de "kortere poten, grotere kop" die V vroeg, maar nu als perspectief in plaats van als verhouding; (3) de eigen pose blijft (andere pose = noodoplossing; compacte pose liet kenmerken vallen, test P les 2).
-Recept: prompt `hoek` in `prompt.py` → vulgraad meten → G+-recept (o_naar_icoon + kleur.py, palet met de hand, donker_marge 90, rand 15, pupil, verdik, k per soort sweepen, test P les 3) → frame 2 per script. Keuren op §1 A/B eerst.
-Testsoorten: Princadee (vergelijking met het Pidgeotto-icoon en `awki/icoon/p_pidgeotto/`), Coathief (staart zoals in de front, §0 nr. 29) en Llamauler (lange nek). Prompts: `<soort>/icoon/gemini/PROMPT_hoek.md`. Uitvoer in `icoon/h1/`.
-Coathief p1 (test P) blijft als optie staan in `coathief/icoon/p1/` (Jordi: "dan is dit een optie"), niet als af.
+## Test H (kijkhoek van bovenaf; 29 nov na test P)
+Jordi na test P: "de hele hoek is veel meer van bovenop" (§0 nr. 28). Jordi over de opzet: "test H wil ik anders doen, we starten een nieuw gesprek om te onderzoeken of Gemini het gaat lukken om een pokemon in de juiste hoek te zetten, we gaan hier puur princadee voor gebruiken".
+Opzet: alleen onderzoeken of Gemini Princadee in de juiste kijkhoek kan zetten (vergelijkingspunt: het Pidgeotto-icoon); nog geen iconenrecept. Startprompt (voorstel): `awki/icoon/gemini/PROMPT_hoek.md`. Coathief p1 (test P) blijft als optie in `coathief/icoon/p1/`.

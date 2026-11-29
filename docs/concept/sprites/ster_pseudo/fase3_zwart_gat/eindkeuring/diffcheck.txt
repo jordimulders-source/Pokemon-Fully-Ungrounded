@@ -1,0 +1,13 @@
+alpha-diff totaal 12 | in kopzone 12 | buiten kop 0
+alpha alleen erbij (geen pixels weg): True
+r4b stukken (8-buren): 13 | kleuren: 11 | figuurpixels 1251
+ek1 stukken (8-buren): 13 | kleuren: 11 | figuurpixels 1263
+ogen gelijk: True [7, 8, 8, 8, 8, 7]
+oranje pixels gelijk (plek en tint): True
+spiraal/blauw-wit gelijk: True
+bol (y31-47,x19-39) pixels veranderd: 1
+pixels veranderd totaal 118
+  kop_alpha 12
+  kop_binnen 8
+  omlijning 94
+  hooglicht_naar_binnen 6

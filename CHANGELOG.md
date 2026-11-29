@@ -3993,3 +3993,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Jordi: "voor het blote oog zijn ze prima, als ik iets verder ga kijken is cholucha misschien nog aan de hoekige kant, ga eens vergelijken met andere niet gen 3 vormen, wat latere designs, misschien gen 7-9, klopt de belijning, de kleur, de vorm, de manier waarop de sprites verkleind zijn?"
 - Vergelijkingsvel `icoon_pijplijn/test_A_vergelijk_gen7_9.png`; bevindingen in `ROUTES_TESTEN.md` (Uitkomsten, test A). Kort: in-game iconen (`icon.png`, alle generaties) hebben de hele omtrek in 15, onze regel 15 boven / 14 onder komt uit de vanilla GBA-iconen; Cholucha had te veel kleuren (13) en is hoekiger dan alle Gen 7–9-viervoeters (poten één blok in het model); Gen 7–9 vergroten kop en ogen.
 - `o_naar_icoon.py`: optie `omlijn_uniform` (hele rand 15). Variant `a2` voor beide soorten: rand 15, Cholucha 10 kleuren.
+
+### [v0.0.964] - Iconen: omlijning helemaal 15, test A afgerond (29 nov)
+- Jordi: "1 ja, maar pas zapacha maar niet meer aan" · "2 laat maar voor nu, ze hoeven niet perfect te zijn, kijk bijv naar farigiraf, dat is ook geen mooi icoontje, maar dat maakt niemand uit. Ze moeten gewoon oke zijn en niet negatief opvallen" · "3 dat was sowieso al onze bevinding toch voor alle iconen?"
+- `ICOON_WERKWIJZE.md` §0 nr. 21 (hele omtrek index 15, zoals de in-game iconen; Zapacha niet aanpassen) en nr. 22 (niet perfect willen maken, Farigiraf als maatstaf); nr. 5 verduidelijkt (één factor per onderdeel; kop mag groter, zoals nr. 2).
+- `icoon_check.py`: check "omlijning boven donkerder dan onder" (uit de GBA-iconen) vervangen door "omlijning = index 15". `o_naar_icoon.py`: `omlijn_uniform` staat standaard aan.
+- Test A-besluit in `ROUTES_TESTEN.md`: route G+ (variant a2) is oké voor massieve vormen.

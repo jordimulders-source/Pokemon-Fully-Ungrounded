@@ -118,8 +118,8 @@ def reduceer(idx,ogen,H,W,LOG):
     m=c>0; p=np.pad(m,1); rand=m&~(p[:-2,1:-1]&p[2:,1:-1]&p[1:-1,:-2]&p[1:-1,2:])
     ys2,_=np.nonzero(m); mid=(ys2.min()+ys2.max())/2
     for j,i in zip(*np.nonzero(rand)):
-        want=15 if (j<mid or cfg.get('omlijn_uniform')) else 14   # omlijn_uniform: hele rand 15, zoals de in-game iconen (icon.png, Gen 1-9)
-        if cfg.get('omlijn_uniform') and c[j,i]!=15 and c[j,i] not in cfg.get('punt_kleur',[]): c[j,i]=15; LOG.append((i,j,'omlijning')); continue
+        want=15 if (j<mid or cfg.get('omlijn_uniform',True)) else 14   # omlijn_uniform: hele rand 15, zoals de in-game iconen (icon.png, Gen 1-9)
+        if cfg.get('omlijn_uniform',True) and c[j,i]!=15 and c[j,i] not in cfg.get('punt_kleur',[]): c[j,i]=15; LOG.append((i,j,'omlijning')); continue
         if (lum[c[j,i]]>=100 and c[j,i] not in cfg.get('punt_kleur',[])) or (c[j,i] in (14,15) and c[j,i]!=want):
             c[j,i]=want; LOG.append((i,j,'omlijning'))
 

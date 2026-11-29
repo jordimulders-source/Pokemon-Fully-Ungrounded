@@ -25,7 +25,9 @@ pad=np.pad(m,1); edge=m&~(pad[:-2,1:-1]&pad[2:,1:-1]&pad[1:-1,:-2]&pad[1:-1,2:])
 dk=lum[f1]<110; chk('omlijning dicht (>=95% randpixels donker)',(dk&edge).sum()/edge.sum()>=.95,f'{(dk&edge).sum()/edge.sum():.2f}')
 mid=(ys.min()+ys.max())/2; ey,ex=np.nonzero(edge)
 top=lum[f1[ey[ey<mid],ex[ey<mid]]].mean(); bot=lum[f1[ey[ey>=mid],ex[ey>=mid]]].mean()
-chk('omlijning boven donkerder dan onder',top<bot,f'boven {top:.0f}, onder {bot:.0f}')
+# Jordi 29 nov ("1 ja"): hele omtrek index 15, zoals de in-game iconen (icon.png, Gen 1-9: 100 % 15); de oude regel
+# "boven donkerder dan onder" kwam uit de vanilla icon_gba.png, die de game niet toont
+r15=(f1[edge]==15).mean(); chk('omlijning = index 15 (in-game icon.png)',r15>=.95,f'{r15:.2f}')
 r=(dk&m&~edge).sum()/m.sum(); chk('binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16)',.09<=r<=.26,f'{r:.3f}')
 try:
     import hoekig_meet as H

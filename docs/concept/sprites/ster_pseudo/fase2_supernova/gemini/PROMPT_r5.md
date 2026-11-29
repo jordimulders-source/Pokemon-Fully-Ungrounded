@@ -8,3 +8,6 @@ Keep everything exactly the same: the pose, the head, the face, the cracked sphe
 
 Change ONLY the two wings, because now they look like plain flat paddles or oars. Make them more interesting, alien wings: wide at the base where they grow from the body and tapering to a sharp point, with a jagged, torn trailing edge. The wing membrane is made of the same dark purple crust as the sphere: it is breaking into a few large plates, with thin glowing orange cracks between them, and toward the tip these plates come loose and float away as separate sharp shards. Still no bones, no ribs, no fingers, no bat-wing structure.
 ```
+
+## Resultaat r5
+Jordi: "niet beter".

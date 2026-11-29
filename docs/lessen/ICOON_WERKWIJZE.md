@@ -35,6 +35,7 @@ Werkvoorraad: `docs/concept/sprites/icoon_pijplijn/WACHTRIJ.md`. Opdracht voor e
 | 27 | Route 2++ (test 2++): route 2+ met vaste regels (C1 verdikken in de front, C4 gladregels, C6 factoren per bouw) | "ja ook voor het oog zijn dit echt geen mooie sprites en ze halen de 6-7/10 ranking niet" | Front per onderdeel verkleinen vervalt voor slanke vormen; meetpunten halen is niet genoeg, de lat is ook het oog (6–7/10). Andere route zoeken (§3), niet verder tunen |
 | 28 | De kijkhoek van de front aanhouden | "de hele poses niet kloppen, nu met de pidgeotto vergelijking zie je het perfect, de hele hoek is veel meer van bovenop" (test P, Princadee naast Pidgeotto) | Een party-icoon kijkt veel meer van bovenaf dan de front; de bron moet die hoek hebben (test H, `ROUTES_TESTEN.md`) |
 | 29 | Een afwijkende pose afkeuren alleen omdat hij afwijkt van de front | "Maar dat is het hele idee van test P, het is blijkbaar lastig om voor elke sprite de pose na te maken, de game zelf doet dat ook niet" · "ik bedoel coathief komt beter uit de verf met zijn staart zoals in de sprite, maar als we geen methode kunnen vinden die dat netjes namaakt, dan is dit een optie, maar daarom is het een test" | Keur op herkenbaarheid (§1 A/B); kenmerken zoals in de front blijven beter als een methode dat netjes kan |
+| 30 | Frame 2 per script: alles 1 px omlaag en alleen de allerlaatste rij laten staan (de klauwrij verdween) | "Frame 2 knip je alleen de onderste pixelrij weg, hoort dat? Is dat bij andere iconen ook zo?" · keuze: "zoals tranquill" | Zoals de in-game iconen (Tranquill, Pikachu, Bulbasaur): lijf 1 px omlaag, onderste 4 rijen (voeten) blijven, de rij erboven valt weg; `icoon_pijplijn/frame2.py`, gebruikt door `o_naar_icoon.py` en `model_naar_icoon.py` |
 
 ## 1. Lat
 **Twee eisen voorop (Jordi, 29 nov, test P):** "ja wederom, icoontjes hoeven niet perfect te zijn, we moeten verder en we moeten iets hebben dat A) de pokemon herkenbaar is en B) niet negatief opvalt". Keurders wegen A en B zwaarder dan losse meetpunten (C1–C8); een gemist meetpunt is geen afkeur als A en B goed zijn (Coathief p1: op meetpunten afgekeurd, door Jordi "echt nog goed te herkennen").
@@ -51,7 +52,7 @@ Werkvoorraad: `docs/concept/sprites/icoon_pijplijn/WACHTRIJ.md`. Opdracht voor e
 | C5 | Zelfde maat en plek | hoogte volgens fronthoogte (±3), onderkant y 27–30, midden x 15 | `icoon_check.py` |
 | C6 | Zelfde verhoudingen per bouw: grote kop, compact lijf, korte poten | factoren uit `REGELS_PER_BOUW.md`, één set per bouw | handmatig op het vel |
 | C7 | Ogen leesbaar | pupil of glans zichtbaar (§0 nr. 6) | handmatig op het vel |
-| C8 | Zelfde frame 2 | bovenkant 1 px omlaag, voeten blijven | `icoon_check.py` |
+| C8 | Zelfde frame 2 | lijf 1 px omlaag, onderste 4 rijen (voeten) blijven (`frame2.py`, §0 nr. 30) | `icoon_check.py` |
 C0 komt uit test 2++; C1, C6 en C7 zijn aanvullingen van Claude op Jordi's lijst ("misschien nog andere consistenties"); C1 en C6 nog niet in één script.
 
 ## 2. Recepten (wat bewezen is; per soort vastgelegd in WACHTRIJ.md)

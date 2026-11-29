@@ -34,3 +34,10 @@ Jordi: "A is op alle fronten beter. Hele nette vertaling van r2b. Ik vind alleen
 - Wordt "hoek via Gemini" een vaste eerste stap voor slanke soorten (en vogels), vóór het icoonrecept? Nog te bewijzen op een tweede, niet-vogel soort (§3 ijking: Zapacha).
 - Welke uitstekende delen moeten dicht (vleugel ja; staart, oren?), en wie bepaalt dat per soort (regel in `icoon/NOTITIES.md`, zoals bij test P).
 - Welke van de twee iconen (ijkpunten of vrij) wint, en wat zegt dat over C0–C8?
+
+## A afgewerkt: h_ijk2 (Jordi's drie punten)
+- `awki/icoon/h_ijk2/`: 13 gelogde pixelfixes op frame 1 (snavel als wig, gele oogring naast de pupil, tenen met klauw), `fix.py`. Vel: `awki/icoon/gemini/h_vel_icoon_a2.png` (Pidgeotto, Fletchinder, A, A2).
+- Jordi: "frame 1 vind ik goedgekeurd. Frame 2 knip je alleen de onderste pixelrij weg, hoort dat? Is dat bij andere iconen ook zo?" Nagekeken: in-game iconen laten de voeten (onderste 3-4 rijen) staan en laten een rij op de overgang buik/poten vallen; ons script liet alleen de laatste rij staan, zodat de klauwrij verdween. Varianten: `h_ijk2/frame2_varianten.png`. Jordi: "zoals tranquill". Nieuwe regel `icoon_pijplijn/frame2.py` (onderste 4 rijen blijven), nu in `o_naar_icoon.py`, `model_naar_icoon.py` en `h_ijk2/fix.py`; ICOON_WERKWIJZE §0 nr. 30.
+- Verse keurder (kwam binnen na Jordi's akkoord op frame 1, dus niet toegepast): pupil PASS; snavel nog "een symmetrisch ruitje", voorstel 4 px naar een wig met lichte tip; rechtervoet mengt bruin en donkergrijs, voorstel alles bruin 6. Ter info; frame 1 blijft zoals Jordi het goedkeurde.
+- **Stand:** h_ijk2 = frame 1 goedgekeurd, frame 2 volgens de Tranquill-regel.
+

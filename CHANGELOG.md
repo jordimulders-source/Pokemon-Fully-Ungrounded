@@ -4264,3 +4264,8 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1027] - Iconen: test H verwerkt, route H kandidaat voor slank (29 nov)
 - `claude/kind-keller-73bjc1` (test H) gemerged. Princadee-icoon (h_ijk2) naar `awki/icoon/af/` (Jordi: "frame 1 vind ik goedgekeurd"; frame 2 volgens `frame2.py`).
 - §2 van de werkwijze: route H (kijkhoek van bovenaf via Gemini, dan het G+-recept) als kandidaat voor slanke vormen, bewezen op Princadee; vertaling naar andere vormen in test H2 (Sunperor, Curiqui). Wachtrij: slank → "H (kandidaat, na test H2)".
+
+### [v0.0.1028] - Iconen: test H2 (kijkhoek voor Sunperor en Curiqui) (29 nov)
+- Test H2: Gemini zet Curiqui (`nachtaap_fase3/icoon/gemini/h_r2b.png`, 2 rondes) en Sunperor (`koningstiran/icoon/gemini/h_r3a.png`, 4 rondes) in de icoonhoek; per soort vergelijkingsiconen (`h_ref.png`, script `icoon_pijplijn/h2_ref.py`), checklist en `HOEK_LOG.md`. Jordi: "ja 2b is herkenbaar" · "ja je mag 3a dan vastleggen."
+- Sjabloon v2 met bouwblokken liggend/rechtop en rapport voor het methodiekgesprek: `icoon_pijplijn/RAPPORT_TEST_H2.md`; uitkomst en Jordi's woorden in `ROUTES_TESTEN.md` (Test H2); les in `docs/lessen/GEMINI.md`.
+- Merges: `claude/jolly-pascal-qcslsh` en `claude/kind-keller-73bjc1` (test H).

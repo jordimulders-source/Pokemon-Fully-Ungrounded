@@ -111,3 +111,6 @@ This is a Pokémon battle sprite of my creature. Draw the same creature again, s
 Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
 ```
 Werkte: beschrijving van wat zichtbaar is; uitstekend deel dicht; een gezichtskenmerk noemen (keert het gezicht naar de kijker). Werkte niet: alleen camerawoorden (r1a = front opnieuw); de opgeheven vleugel houden (r1b = zijaanzicht, vleugel werd een pluk). Neutraal: "about 45 degrees, not straight down" (r2c, iets meer zijaanzicht). Geen "icon"/"chibi" in de prompt (route G) en geen andere soort noemen.
+
+## Sjabloon v2 (test H2, 29 nov: Sunperor en Curiqui)
+Algemene versie per bouw: `icoon_pijplijn/RAPPORT_TEST_H2.md` → "Sjabloon v2". Het sjabloon hierboven (h_r2b) is daarin het blok "liggend".

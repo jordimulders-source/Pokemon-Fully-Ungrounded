@@ -4069,3 +4069,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - `claude/pensive-ptolemy-bc83zz`: `sprites/pinsir_evo/SPEC.md` (gestopt 23 nov) + laatste sprite v2 r7; POKEMON.md en TODO.md bijgewerkt, les in GEMINI.md.
 - `claude/laughing-rubin-xcv63u`: `sprites/cryogonal_evo/SPEC.md` (gestopt 25 nov); regel in IDEEEN.md.
 - `claude/wizardly-bell-d0g7bi`: `sprites/cacnea_regional/SPEC.md` + prompt r7 (yareta eigen Rock-lijn; Copiapoa-Cacnea Grass/Ground → nieuwe soort Ground/Dark; ontwerp halverwege, r7 nog niet gedaan); besluit 23 nov in IDEEEN.md. Gemini-beelden en grote modellen van deze branches niet overgenomen (staan nog op de branches).
+
+### [v0.0.986] - Glitch fase 3 heet Malhydra (29 nov)
+- Malwyrm vervalt (Jordi: "malwyrm moet toch een andere naam, want we hebben ook al pyrowyrm"); na vier rondes: Malhydra (malware + hydra, vijf koppen). POKEMON.md, NAAMVOORSTELLEN.md en overzichtsvel bijgewerkt.

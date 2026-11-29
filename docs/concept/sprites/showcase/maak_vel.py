@@ -65,7 +65,7 @@ SECTIES=[
 ("impala_lijn/kudu/af/kudu.png",'"Kudoro"',"normal/steel"),
 ("glitch_lijn/fase1_glitch/af/glitch_fase1.png",'"Missingraph."',"electric"),
 ("glitch_lijn/fase2_bug/af/glitch_fase2.png",'"Errorlog"',"electric/bug"),
-("glitch_lijn/fase3_virus/af/glitch_fase3.png",'"Malwyrm"',"electric/bug"),
+("glitch_lijn/fase3_virus/af/glitch_fase3.png",'"Malhydra"',"electric/bug"),
 ("guarana/af/guarana.png",'"Guaraneye"',"grass/ghost"),
 ("guarana_fase2/af/guarana_fase2.png",'"Guarangle"',"grass/ghost"),
 ("sneeuwmonster/af/sneeuwmonster.png",'"Sloshie"',"ice"),

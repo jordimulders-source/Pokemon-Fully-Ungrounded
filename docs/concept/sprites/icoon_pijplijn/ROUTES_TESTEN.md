@@ -203,3 +203,4 @@ Opdracht Jordi: "Iconen, test H3: blinde proef van sjabloon v2 (icoon_pijplijn/R
 - Jordi (na prompt 6, Sputnot): "genoeg prompts gedaan nu, laten we evalueren, het wordt niet beter"
 - Sputnot-model: `satelliet_lijn/fase1/icoon/gemini/h3_v2_a.png`; Jordi: "hebben we niks bruikbaars voor sputnot?" · "ja, leg v2_a maar vast".
 - Jordi: "sputnot is toch gewoon wel gelukt?"
+- Na H3 (voorstel H4 vervalt): "ik wil niet tot in de eeuwigheid tests gaan doen, ik wil het zodanig voor elkaar hebben dat Claude zelf passende prompts zou kunnen bedneken, dat het niet in 1 keer werkt is prima, maar ik wil voorkomen dat ik continu moet prompten, voor elke uitzondering 9 tests draaien helpt dan niet"

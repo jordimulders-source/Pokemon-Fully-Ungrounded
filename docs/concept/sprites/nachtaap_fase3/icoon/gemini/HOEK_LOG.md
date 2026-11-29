@@ -98,3 +98,8 @@ Conclusie ronde 2:
 - **r2b haalt de checklist** en lijkt het meest op de opbouw van Aipom/Infernape (kop links, lijf vlak, staart rechtsboven). Stopregel gehaald: voorgelegd aan Jordi.
 - De arm gebogen houden (r2c) kantelt de hele camera naar recht van boven: één poseverandering meer is al te veel.
 - Kop ±26 % van de breedte, kleiner dan bij de apen-iconen (40–50 %): dat is een verhouding, die Gemini negeert (GEMINI.md); hoort bij het icoonrecept (kop ×1,25), niet bij de hoek.
+
+## Uitkomst
+Jordi: "wat betreft curiqui, ja 2b is herkenbaar, maar heeft maar 2 poten in beeld ipv 4 en is ietwat liggend, ik weet niet of dat overeenkomt met andere iconen. Nu is het wel zo dat Curiqui een hele unieke pose heeft, bijna geen enkele pokemon heeft dat verder, dus dat is niet zo'n ramp".
+Nagekeken op de vergelijkingsiconen (`h_ref.png`): liggend komt overeen (Aipom 0,79 en Infernape 0,89 liggen ook, terwijl ze in de front staan; Curiqui r2b 0,78). Ledematen: Infernape toont ze alle vier (kort en gebogen), Aipom twee voetjes + de staarthand, Ambipom geen armen (alleen de staarthanden). Twee ledematen komt dus voor, maar vier is gebruikelijker bij een aap.
+**Model voor het icoon: `h_r2b.png`** (hoek geslaagd; 2 rondes, 6 prompts). Bij het icoon bouwen: de kop wordt groter (recept), de ledematen niet bijtekenen (§0 nr. 1).

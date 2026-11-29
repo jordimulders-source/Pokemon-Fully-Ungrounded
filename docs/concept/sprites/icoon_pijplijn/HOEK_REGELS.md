@@ -27,6 +27,7 @@ Niet zeker tussen twee blokken: neem het blok van de bouw die het meest lijkt (J
 - `gezicht`: precies één gezichtskenmerk, bv. `the pink muzzle`, `the orange-red mask across its eyes`. Meerdere koppen/gezichten: één frase + `"mv": true`.
 - `houding` (optioneel): eigen slotzin als de standaard niet past (standaard per blok in `hoek_prompt.py`).
 - `draai` (true/false): front kijkt recht naar de kijker (wachtrij-houding `draai`): de prompt vraagt dan om naar driekwart te draaien.
+- `rechts` (true): soort kijkt bewust naar rechts (charlatan-Alakazam, SPEC: niet spiegelen).
 - `een_oog` (true/false): één oog.
 - `ogen` (optioneel): eigen oogzin als de standaard ("The eyes stay clearly visible, with the same eye style as in my image.") niet klopt: dichte ogen (`The closed eyes stay thin lines, as in my image.`), geen ogen (`It has no eyes; do not add any.`).
 - `geen_voeten` (true, rechtop): figuur zonder voeten (mantel, wolk): de zin "only its feet show" vervalt.

@@ -53,7 +53,7 @@ def prompt(f):
                 "The eyes must be clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.\n\n" + STIJL)
     deel = (f" One pose change: {f['deel']}. Nothing else about the pose changes." if f.get('deel') else " Nothing about the pose changes.")
     kijk = ("Turned to a three-quarter view facing left (in my image it faces the viewer)." if f.get('draai')
-            else "Three-quarter view facing left, as in my image.")
+            else "Three-quarter view facing right, as in my image." if f.get('rechts') else "Three-quarter view facing left, as in my image.")
     attr = f"including {f['attributen']}, and " if f.get('attributen') else "including "
     hd = f.get('houding') or HOUDING.get(f['blok'], HOUDING['liggend'])
     oog = "The eye stays clearly visible" if f.get('een_oog') else "The eyes stay clearly visible"

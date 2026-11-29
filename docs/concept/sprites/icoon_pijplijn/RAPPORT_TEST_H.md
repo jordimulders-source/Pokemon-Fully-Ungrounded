@@ -17,7 +17,17 @@ Gemini kan een slanke soort in de icoonhoek (veel meer van bovenaf, §0 nr. 28) 
 Sjabloon in `HOEK_LOG.md` → "Sjabloon"; les in `docs/lessen/GEMINI.md` (onderaan).
 
 ## Loopt nog (A/B-test van de ijkpunten)
-Jordi: "kan je een icoon van B maken? Maak er twee: 1 volgens de ijkpunten die we al hebben vastgesteld; 1 gaat de ijkpunten negeren en gaat vooral zijn best doen om r2b zo goed mogelijk te vertalen naar een icoon volgens wat die agent zelf denkt dat een icoon goed maakt" · "ook om te a/b testen of onze ijkpunten wel goed zijn". Uitvoer: `awki/icoon/h_ijk/` (G+-recept + C0–C8) en `awki/icoon/h_vrij/` (vrije vertaling; alleen niet tekenen en in-game paletten). Uitkomst volgt hieronder.
+Jordi: "kan je een icoon van B maken? Maak er twee: 1 volgens de ijkpunten die we al hebben vastgesteld; 1 gaat de ijkpunten negeren en gaat vooral zijn best doen om r2b zo goed mogelijk te vertalen naar een icoon volgens wat die agent zelf denkt dat een icoon goed maakt" · "ook om te a/b testen of onze ijkpunten wel goed zijn". Uitvoer: `awki/icoon/h_ijk/` (G+-recept + C0–C8) en `awki/icoon/h_vrij/` (vrije vertaling; alleen niet tekenen en in-game paletten). Vel: `awki/icoon/gemini/h_vel_icoon_ab.png` (Pidgeotto, A, B, model; 8× en 1×).
+
+| | A: ijkpunten (`h_ijk`) | B: vrij (`h_vrij`) |
+|---|---|---|
+| Methode | G+-recept: o_naar_icoon + kleur.py, pal5, exacte 2×, C1-verdikken, frame 2 per script; geen pixelfixes | eigen reductie op schaal 0,55 (grootste vlak wint, wit/paars dubbel), pal5, rand donker gemaakt, 2 gelogde pixelfixes (oogrand, snavelpunt), frame 2 = 1 px omlaag |
+| Maat | 22×20 | 25×21 |
+| icoon_check | 14/17 (NEE: hoogte, frame 2-verschil, pose = front) | 11/17 (NEE: 12 kleuren, omlijning 0,93 en niet overal 15, trapjes 45,7, frame 2-verschil, pose = front; voeten schuiven mee in frame 2) |
+| Hoekig | recht 0,10, trapjes 52,4 | recht 0,20, trapjes 45,7 |
+| Cijfer agent | 6/10: "Op 1× leest de kop vooral als een geel-oranje kuifvlak" | 7/10: kuif, witte wang, oog, rode staart, buik op 1× herkenbaar; rug grijzer dan het model door het palet |
+
+Eerste indruk Claude (nog niet door een keurder of Jordi): A haalt meer meetpunten, B is beter herkenbaar (gezicht met oog, witte wang en snavel leest; kuif met paarse punt duidelijker; buik tan zoals het model). Als dat klopt, meten de ijkpunten vooral techniek (rand, rondheid, kleurtal, frame 2) en niet de leesbaarheid van het gezicht, terwijl de techniekpunten van B met een paar regels te repareren zijn. Jordi: (nog niet gezien)
 
 ## Open vragen voor het methodiekgesprek
 - Wordt "hoek via Gemini" een vaste eerste stap voor slanke soorten (en vogels), vóór het icoonrecept? Nog te bewijzen op een tweede, niet-vogel soort (§3 ijking: Zapacha).

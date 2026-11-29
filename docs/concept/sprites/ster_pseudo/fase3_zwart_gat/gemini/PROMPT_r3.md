@@ -36,3 +36,6 @@ FACE (alien): eyes are flat glowing orange shapes without pupils. No normal mout
 
 DO NOT: it must not look like Charizard: no upright standing dragon with a long S-shaped neck, pot belly and bat wings on its back. No bat-wing membranes with finger bones. No ring, disk or halo around the body; no starfield, galaxy, nebula or space pattern; no stars or sparkles; no glow effects, aura, particles, energy beams or smoke; no ground, rock, shadow or background; no scales; no armor plates; it must not resemble Salamence, Hydreigon, Giratina, Necrozma or Rayquaza.
 ```
+
+## Resultaat (`r3b.png` scherven, `r3a.png` vlies)
+Jordi: "1 is duidelijk beter door de vleugels [= r3b], de kopstekels zijn ook nog teveel charizard, die wil ik ook anders". (r3a kreeg ongevraagd weer een ring.)

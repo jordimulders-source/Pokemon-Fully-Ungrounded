@@ -3907,3 +3907,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.945] - Derde ronde bug- en Dragon-voorstellen; waterbeertje voorlopig favoriet (29 nov)
 - `docs/concept/IDEEEN.md`: Jordi's reactie op ronde 2 (waterbeertje beste optie, Bug/Steel overdone) en ronde 3 (types waterbeertje, 4 bugs, 7 bekendere mythische draken), open.
+
+### [v0.0.946] - Dragon/Cosmic-voorstellen (29 nov)
+- `docs/concept/IDEEEN.md`: Jordi wil richting Dragon/Cosmic; vijf voorstellen, open. Duizendpoot bestaat al (Venipede, Sizzlipede).

@@ -36,4 +36,16 @@ Same art style as my image: Gen 3 pixel art with a dark outline and shading (lig
 ## Uitkomst
 Eén poging (`h3_a.png`). Gemeten: h/b 0,89 (gelijk aan de front). Oog, vier antennes met voetjes en kleuren gebleven; grotere lichte kruin, maar de naad ligt even hoog: geen kijkhoek.
 Jordi: "Sputnot is volgens mij helemaal niet veranderd, dus daar is een andere prompt voor nodig."
-**Uitkomst: lukt niet, omdat** "seen a little from above" en "the seam curves lower" te zwak zijn: Gemini tekent de front over. Het voorwerpblok moet de bovenkant nadrukkelijk beschrijven (zie `icoon_pijplijn/RAPPORT_TEST_H3.md`).
+**Prompt 1: lukt niet, omdat** "seen a little from above" en "the seam curves lower" te zwak zijn: Gemini tekent de front over. Het voorwerpblok moet de bovenkant nadrukkelijk beschrijven (zie `icoon_pijplijn/RAPPORT_TEST_H3.md`).
+
+Claude zette een nieuwe prompt eerst buiten H3; Jordi: "Nee dit is onderdeel van H3, sputnot moeten we ook een methode voor vinden"
+
+## Prompt 2 (voorwerpblok v2: de bovenkant beschreven als het grootste vlak; resultaten `h3_v2_a/b/c.png`)
+```
+This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of its round body, so the top of the ball is the biggest part of the picture; the seam around the ball is now a curve low on the ball, below the middle; its eye sits low on the front of the ball, looking left and slightly up at us; its four antennas lie flatter and point backwards away from us, to the upper right. Nothing else about the design changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the four antennas with their small feet where they join the ball, and the eye, which stays visible. It floats in the air; it does not tilt over or roll. The eye stays clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
+
+Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
+```
+
+## Uitkomst prompt 2
+(volgt)

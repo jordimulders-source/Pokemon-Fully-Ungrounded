@@ -17,3 +17,4 @@ Besluiten en citaten: `docs/concept/IDEEEN.md` → "Early route bug + tweede Dra
 - **r5c (bijsturing 2, 29 nov) = model** (`model/model.png`): grotere ogen, 6 poten in pootkleur, handjes voor de mond terug. Jordi: "kan je hiermee werken?" Claude: ja; op 64 px lezen echte ogen (4–5 px), vals oog, handjes en poten. Maat (fase 1, early route) nog te kiezen in de spritefase.
 - **Maat (Jordi, 29 nov): 48 px hoog** ("ja dat is te groot, hij mag wel groter dan bijv een wurmple, gezien de helft van het lichaam poten is"; daarna "48 px"). Gemeten vergelijk: Surskit 48×37 (423 px), Ledyba 40×41 (943), Kricketot 37×40 (795); model op 48 hoog ≈ 44×48, ±960 px gevuld.
 - **Model bevroren voor de sprite:** `model/model.png` (= r5c). Jordi expliciet: r5 "deze vind ik erg leuk"; handjes voor de mond "vond ik juist geinig" (moeten erin). Spritefase gestart 29 nov: `sprite/`.
+- **Jordi over r3 (29 nov):** "linker voelspriet is niet mee gegaan in de kleuring".

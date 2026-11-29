@@ -3941,3 +3941,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.956] - Langpootmug r3; eerst een design-hook kiezen (29 nov)
 - `langpootmug/gemini/r3.png` (Jordi: "dit is geen pokemon"); SPEC bijgewerkt; les in `GEMINI.md`: zonder design-hook schommelt Gemini tussen dier en mascotte.
+
+### [v0.0.957] - Langpootmug: design-hook gekozen, prompt v4 (29 nov)
+- Jordi: verstopt onder zijn vleugels + eng patroon op de buitenkant. SPEC bijgewerkt, `gemini/PROMPT_v4.md`.

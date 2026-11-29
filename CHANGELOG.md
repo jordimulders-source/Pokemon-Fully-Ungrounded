@@ -3900,3 +3900,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.943] - Voorstellen early route bug en tweede Dragon-lijn (29 nov)
 - `docs/concept/IDEEEN.md`: Jordi's vraag en zes voorstellen van Claude (3 bug, 3 Dragon), allemaal open.
+
+### [v0.0.944] - Tweede ronde bug- en Dragon-voorstellen; pitahaya-lijn is geen pseudo (29 nov)
+- `docs/concept/IDEEEN.md`: Jordi's reactie op ronde 1 en een tweede ronde (5 bug, 6 mythische draken), allemaal open.
+- Pitahaya-lijn is niet pseudo (Jordi): gecorrigeerd in `CLAUDE.md`, `POKEMON.md`, `IDEEEN.md`.

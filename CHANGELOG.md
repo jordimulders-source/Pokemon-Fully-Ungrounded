@@ -3959,3 +3959,8 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.962] - Langpootmug: model r5c (29 nov)
 - `gemini/r5c.png` = `model/model.png` (handjes terug, grotere ogen, 6 bruine poten); spritetest 64 px leest goed.
+
+### [v0.0.963] - Langpootmug: frontsprite af (29 nov)
+- Early route bug fase 1 (puur Bug; evolueert lv 20–30 in de hooiwagen, Bug/Ground). Model Gemini r5c (langpootmug met mottenvleugel met vals oog, bange grote ogen, handjes voor de mond), sprite 48 px hoog (44×48).
+- Rondes: r1–r2 (overname model, ogen van Spinarak, handjes, knieën), r3 kleur/volume, r4–eindkeuring (keurderpunten), r6 = r3 + verre vleugel/linkervoelspriet uit de eindkeuring + schaduwronde, r7b volume verre vleugel. `af/langpootmug.png` = r7b.
+- Op het overzichtsvel na Cuychu (`maak_vel.py`). Lessen in `SPRITE_WERKWIJZE.md`.

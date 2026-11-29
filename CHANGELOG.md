@@ -3917,3 +3917,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.948] - Hooiwagen-lijn: concept "misbegrepen maar vreedzaam" (29 nov)
 - `IDEEEN.md`: gesprek over de hooiwagen (eerdere fases, sprite-aanpak poten) en Jordi's concept: langpootmug en hooiwagen, misbegrepen zoals Absol, vreedzame Pokémon. Rest open.
+
+### [v0.0.949] - Early route bug: langpootmug → hooiwagen (29 nov)
+- Besloten (Jordi): langpootmug redelijk early route, evolueert tussen lv 20 en 30 in de hooiwagen; lijf groot genoeg en leesbare ogen, hooiwagen anders dan bestaande spinnen. Genoteerd in `IDEEEN.md` en `TODO.md`, met vijf thema-voorstellen (open).

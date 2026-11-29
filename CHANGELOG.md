@@ -4299,3 +4299,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - `claude/focused-feynman-dzmy3m` gemerged (test H3: Kudoro, Yakuray in één prompt, Sputnot met prompt 2; `HOEK_REGELS.md`, `hoek_fiches.json`, `hoek_prompt.py`, prompts voor alle 22 gesprekken). §0: nr. 31 (Kudoro: attribuut vereenvoudigd mag) en nr. 32 (geen aparte test per nieuwe bouw) van die branch; de Zapacha-regel is daardoor nr. 33 geworden. Changelogversies van die branch hernummerd naar v0.0.1030–1035.
 - `wachtrij.py` leest de route nu uit `hoek_fiches.json` (blok per soort): 109 open soorten op route H (rechtop 41, voorwerp 22, viervoeter 17, zwevend 16, liggend 9, slang 5), 5 rond via G+, 9 route 1.
 - `HOEK_REGELS.md` §4: na Claude's keuze een verse keurder-agent vóór Jordi (§0 nr. 26).
+
+### [v0.0.1037] - Iconen: gesprek 1 met voorwerpen (29 nov)
+- Jordi: "maak een prompt voor gesprek 1 met een paar voorwerpen erin". Gesprek 1 = Palpaca, Llamauler (viervoeter, lange nek) + Cryomet, Scrapstack, Baltoy (regional) (voorwerp, het zwakst geteste blok). `wachtrij.py` (lijst EERST), alle `prompts/GESPREK_*.md` opnieuw gemaakt (21 gesprekken). Twee fichezinnen rechtgezet (Baltoy "stays", Scrapstack ogen dubbel).

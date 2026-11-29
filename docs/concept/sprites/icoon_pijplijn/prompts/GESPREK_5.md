@@ -17,14 +17,6 @@ This is a Pokémon battle sprite of my creature. Draw the same creature again, s
 Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
 ```
 
-## Cryomet (voorwerp)
-Bijlage: `ijskomeet/icoon/gemini/front_8x.png` · resultaten: `h_a.png`, `h_b.png` in dezelfde map.
-```
-This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of its icy body, so the top is the biggest part of the picture; its two eyes sit low on the front, looking left and slightly up at us; its purple fire tail streams backwards away from us, to the upper right. Nothing about the pose changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the ice plates of its body and the purple fire tail with its pale blue edge, and the two glowing blue eyes, which stay visible. It floats in the air; it does not tilt over or roll. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
-
-Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
-```
-
 ## Chiselcub (liggend)
 Bijlage: `steenmozaiek/icoon/gemini/front_8x.png` · resultaten: `h_a.png`, `h_b.png` in dezelfde map. Let op: Zit en likt een poot: poot naar beneden; de tong kan meekomen of verdwijnen, beide goed.
 ```
@@ -45,6 +37,14 @@ Same art style as my image: Gen 3 pixel art with a dark outline and shading (lig
 Bijlage: `blobfish_fase2/icoon/gemini/front_8x.png` · resultaten: `h_a.png`, `h_b.png` in dezelfde map. Let op: Vormloze massa met gezicht: voorwerpblok.
 ```
 This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of its pink head, so the top is the biggest part of the picture; its face sits low on the front, looking left and slightly up at us; the two melted red and dark red layers spread out flat under it. Nothing about the pose changes. Turned to a three-quarter view facing left (in my image it faces the viewer). Keep exactly the same design and colors, including the two melted red and dark red layers under it and the small fin at its right side, and the drooping nose above its frowning mouth, which stays visible. It sits on its melted layers; it does not tilt over or roll. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
+
+Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
+```
+
+## Wagogogon (voorwerp)
+Bijlage: `spooktrein_fase2/icoon/gemini/front_8x.png` · resultaten: `h_a.png`, `h_b.png` in dezelfde map. Let op: Twijfel: juichende hand is kenmerkend voor de soort; als het zonder minder herkenbaar wordt, deel weglaten.
+```
+This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of the wagon, so the inside of the wagon and its rim are the biggest part of the picture; the green ghost rises out of the wagon, with its face looking left and slightly up at us; the green ghost gas spreads out on the ground under the wagon. One pose change: the ghost's raised hand, which cheers high in my image, now also rests on the rim of the wagon. Nothing else about the pose changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the rusty brown wagon held together by glowing green cracks, its wheels and the green ghost gas under it, and the wide-open laughing mouth, which stays visible. It sits on its green ghost gas; it does not tilt over or roll. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
 
 Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
 ```

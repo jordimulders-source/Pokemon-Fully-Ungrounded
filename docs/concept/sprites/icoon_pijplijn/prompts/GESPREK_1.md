@@ -17,26 +17,26 @@ This is a Pokémon battle sprite of my creature. Draw the same creature again, s
 Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
 ```
 
-## Bandolingo (viervoeter)
-Bijlage: `olinguito_v2/icoon/gemini/front_8x.png` · resultaten: `h_a.png`, `h_b.png` in dezelfde map.
+## Cryomet (voorwerp)
+Bijlage: `ijskomeet/icoon/gemini/front_8x.png` · resultaten: `h_a.png`, `h_b.png` in dezelfde map.
 ```
-This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of its head, with its round ears on it; we see the top of its back from its shoulders to its tail; its belly is only a thin strip along the bottom; its head sits at the front end of its body, a little higher than its back, with its neck hidden behind its head; its legs look shorter in perspective, with its feet close under its body. Nothing about the pose changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the long thin tail that curls up at its end and the long pale claws on its front feet, and the black mask across its eyes, which stays visible. It stands on four legs; it does not lie down. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
+This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of its icy body, so the top is the biggest part of the picture; its two eyes sit low on the front, looking left and slightly up at us; its purple fire tail streams backwards away from us, to the upper right. Nothing about the pose changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the ice plates of its body and the purple fire tail with its pale blue edge, and the two glowing blue eyes, which stay visible. It floats in the air; it does not tilt over or roll. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
 
 Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
 ```
 
-## Coathief (viervoeter)
-Bijlage: `coathief/icoon/gemini/front_8x.png` · resultaten: `h_a.png`, `h_b.png` in dezelfde map.
+## Scrapstack (voorwerp)
+Bijlage: `spooktrein_fase1/icoon/gemini/front_8x.png` · resultaten: `h_a.png`, `h_b.png` in dezelfde map. Let op: Front is RGBA (geen P-png): controleren dat front_8x.png een witte achtergrond krijgt.
 ```
-This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of its head, with its round ears on it; we see the top of its back from its shoulders to its tail; its belly is only a thin strip along the bottom; its head sits at the front end of its body, a little higher than its back, with its neck hidden behind its head; its legs look shorter in perspective, with its feet close under its body. Nothing about the pose changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the long tail with its dark and pale rings, curling up at its end, and the long pale claws on its feet, and the long dark snout, which stays visible. It stands on four legs; it does not lie down. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
+This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of the scrap heap, so the top is the biggest part of the picture; the chimney with the two eyes stands half upright in the heap at the front left, with its opening facing left and slightly up at us; the big wheel and the other rusty train parts lie behind it, to the upper right. Nothing about the pose changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the chimney, the big wooden wheel and the rusty pipes and plates in the heap, and the two eyes in the opening of the chimney, which stay visible. It sits on the ground; it does not tilt over or roll. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
 
 Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
 ```
 
-## Vigiloot (rechtop)
-Bijlage: `wasbeer/icoon/gemini/front_8x.png` · resultaten: `h_a.png`, `h_b.png` in dezelfde map.
+## Baltoy (regional) (voorwerp)
+Bijlage: `baltoy_regional/icoon/gemini/front_8x.png` · resultaten: `h_a.png`, `h_b.png` in dezelfde map.
 ```
-This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of its head, with its two round ears on it; we see the top of its shoulders and part of its back on the far side; its head sits directly on its body, with no neck showing; its body looks shorter; its legs are hidden under its belly, so only its feet show. Nothing about the pose changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the brown sack on its back, the tail with its dark and pale rings and the long claws on its hands, and the black mask across its eyes, which stays visible. It stands upright; it does not lie down or curl up. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
+This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of its stone body, so the carved top is the biggest part of the picture; the carved bands around its body are now curves low on the body; its eyes sit on the front, looking left and slightly up at us; its two thin stone arms still hang down at its sides. Nothing about the pose changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the carved pattern on its top, the two thin stone arms and the pointed bottom, and the red line around its eyes, which stays visible. It floats in the air; it does not tilt over or roll. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
 
 Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
 ```

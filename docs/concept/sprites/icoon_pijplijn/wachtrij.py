@@ -48,9 +48,10 @@ for n,(p,nm,typ) in enumerate(IT):
     rows.append(dict(n=n,pad=p,naam=naam(nm),groep=groep.get(n,naam(nm)),fh=fh,doel=d,
       vorm=('massief' if vul>=0.55 else 'slank')+f' ({vul:.2f})',route=route(n,naam(nm)),houding='voorwerp' if n in VOORWERP else 'rond' if n in ROND else 'draai' if n in DRAAI else 'zelfde',status='af' if af(p) else 'open'))
 # gesprekken: proef eerst; daarna hele lijnen in volgorde, max 6 open soorten per gesprek
-gespr=[]; cur=[]
+EERST=['Palpaca','Llamauler','Baltoy (regional)','Scrapstack','Cryomet']   # gesprek 1 (Jordi, 29 nov: "maak een prompt voor gesprek 1 met een paar voorwerpen erin")
+gespr=[[r for r in rows if r['naam'] in EERST and r['status']=='open']]; cur=[]
 for t in dict.fromkeys(r['groep'] for r in rows):
-    open_=[r for r in rows if r['groep']==t and r['status']=='open' and r['n'] not in PROEF]
+    open_=[r for r in rows if r['groep']==t and r['status']=='open' and r['n'] not in PROEF and r['naam'] not in EERST]
     if not open_: continue
     if len(cur)+len(open_)>6 and cur: gespr.append(cur); cur=[]
     cur+=open_

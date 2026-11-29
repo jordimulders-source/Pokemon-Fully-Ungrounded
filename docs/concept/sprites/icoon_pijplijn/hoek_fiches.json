@@ -233,7 +233,7 @@
   "soort": "Scrapstack",
   "blok": "voorwerp",
   "blok_tekst": "we look down on the top of the scrap heap, so the top is the biggest part of the picture; the chimney with the two eyes stands half upright in the heap at the front left, with its opening facing left and slightly up at us; the big wheel and the other rusty train parts lie behind it, to the upper right",
-  "attributen": "the chimney with the two eyes in its opening, the big wooden wheel and the rusty pipes and plates in the heap",
+  "attributen": "the chimney, the big wooden wheel and the rusty pipes and plates in the heap",
   "gezicht": "the two eyes in the opening of the chimney",
   "mv": true,
   "houding": "It sits on the ground; it does not tilt over or roll.",
@@ -770,7 +770,7 @@
   "blok": "voorwerp",
   "blok_tekst": "we look down on the top of its stone body, so the carved top is the biggest part of the picture; the carved bands around its body are now curves low on the body; its eyes sit on the front, looking left and slightly up at us; its two thin stone arms still hang down at its sides",
   "attributen": "the carved pattern on its top, the two thin stone arms and the pointed bottom",
-  "gezicht": "the red lines around its two eyes"
+  "gezicht": "the red line around its eyes"
  },
  {
   "soort": "Claydol (regional)",

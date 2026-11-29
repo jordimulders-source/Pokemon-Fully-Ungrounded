@@ -3956,3 +3956,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.961] - Langpootmug r5b; handjes terug (29 nov)
 - `r5b.png`: handjes voor de mond waren weg door Claudes "clean up" (Jordi vond ze juist geinig); bijsturing 2 in `BIJSTUUR_r5.md`; les in `GEMINI.md`.
+
+### [v0.0.962] - Langpootmug: model r5c (29 nov)
+- `gemini/r5c.png` = `model/model.png` (handjes terug, grotere ogen, 6 bruine poten); spritetest 64 px leest goed.

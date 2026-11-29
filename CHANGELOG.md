@@ -3929,3 +3929,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.952] - Langpootmug: SPEC en Gemini-startprompt (29 nov)
 - `docs/concept/sprites/langpootmug/SPEC.md` en `gemini/PROMPT.md` (L1 slungel + L2 de bange, Jordi). Langpootmug en hooiwagen komen op het overzichtsvel na Cuychu als ze af zijn (Jordi).
+
+### [v0.0.953] - Langpootmug: Gemini r1 en prompt v2 (29 nov)
+- `langpootmug/gemini/r1.png` (Jordi: "nog net teveel dier en te weinig pokemon"); `PROMPT_v2.md` met Pokémon-verhoudingen in maten.

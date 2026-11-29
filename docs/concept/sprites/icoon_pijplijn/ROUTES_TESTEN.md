@@ -42,6 +42,10 @@ Plak in een nieuw gesprek:
 ## Test 2++ (slank; apart gesprek; geen Gemini)
 Na test B (29 nov). Route 2+ faalde op drie meetbare punten (dunne delen alleen lijn, hapers in de omtrek, verhoudingen per deel net anders). 2++ = `delen_naar_icoon.py` met die drie als regels. Lat: de consistentielijst C1–C8 in `ICOON_WERKWIJZE.md` §1 (Jordi: "ze hoeven niet perfect te zijn, wel consistent"); Zapacha blijft de vergelijking, niet de eis "even mooi als handgemaakt". Opdracht: zie het bericht in het methodiekgesprek van 29 nov (staat ook in de changelog v0.0.1013).
 
+## Test G+ slank (apart gesprek; 3 Gemini-rondes voor Jordi)
+Na test 2++ (29 nov). Logica: Zapacha werd in de route G-proef een balletje omdat onze eigen prompt erom vroeg ("chubbier and more compact ... Everything is rounded"). Het model zelf was niet het probleem van de vorm; de vraag was het. Nieuwe houding `slank` in `prompt.py`: zelfde houding en verhoudingen, uitdrukkelijk geen balletje. Daarna het bewezen G+-recept (o_naar_icoon + kleur.py, palet op hoofdkleur, rand 15) plus het verdikken langs de middellijn uit test 2++ op het model (C1), vóór het verkleinen.
+Test op Zapacha (vergelijking, niet de eis), Coathief en Princadee. Reserve als dit faalt: route B (icoon van een soort met dezelfde bouw als mal), alleen na een eigen ijking.
+
 ## Uitkomsten
 (per test: datum, vel, Jordi letterlijk, besluit)
 

@@ -40,7 +40,8 @@ Werkvoorraad: `docs/concept/sprites/icoon_pijplijn/WACHTRIJ.md`. Opdracht voor e
 **Consistent, niet perfect (Jordi, 29 nov):** "ze hoeven niet perfect te zijn, wel consistent. Dat zit hem in dingen als niks kleiner dan 3 pixels dik (indien dat echt zo is) hetzelfde belijnd en gekleurd, smooth ronde vormen en niks hoekig en misschien nog andere consistenties die ik gemist heb". Meetbaar als consistentielijst (alle iconen hetzelfde; gemeten op de in-game `icon.png`, Gen 1–9):
 | # | Consistentie | Norm | Check |
 |---|---|---|---|
-| C1 | Geen deel dunner dan 3 px: ook een dunne staart of poot is lijn – kleur – lijn | dunne delen (strook ≤ 2 px, alleen lijn) ≤ 0,05 (Gen 7–9 mediaan) | `staart_vergelijk.py` (dunne delen) |
+| C0 | **Eerst op het oog:** zou dit icoon een 6–7/10 halen naast echte iconen? Keurder toetst dit vóór C1–C8; meetpunten halen is niet genoeg (test 2++: alles bijna binnen de norm, toch afgekeurd) | Jordi: "ja ook voor het oog zijn dit echt geen mooie sprites en ze halen de 6-7/10 ranking niet" | keurder-agent op het vel (1× tussen echte iconen + 8×) |
+| C1 | Geen deel dunner dan 3 px: ook een dunne staart of poot is lijn – kleur – lijn. Uitzondering (Gen 3-data, `EISEN_ICOON.md` 13e): snorharen, antennes en draden buiten het silhouet mogen 1-px stompjes in de lijnkleur zijn (Meowth, Persian, Cutiefly) | dunne delen (strook ≤ 2 px, alleen lijn) ≤ 0,05 (Gen 7–9 mediaan) | `staart_vergelijk.py` (dunne delen) |
 | C2 | Zelfde belijning: omtrek 1 px, helemaal index 15, zonder inkepingen; weinig binnenlijnen | rand 100 % 15 (§0 nr. 21); binnenlijnen 0,09–0,26 | `icoon_check.py` |
 | C3 | Zelfde kleuring: 7–11 kleuren uit één icoonpalet, grote vlakken met 1–2 tinten, licht linksboven, hoofdkleur blijft | kleuren 6–11; palet = hoofdkleur | `icoon_check.py`, paletregel §2 |
 | C4 | Smooth en rond, niets hoekig | recht ≤ 0,27, trapjes ≥ 46 (mediaan 52) | `hoekig_meet.py` |
@@ -48,7 +49,7 @@ Werkvoorraad: `docs/concept/sprites/icoon_pijplijn/WACHTRIJ.md`. Opdracht voor e
 | C6 | Zelfde verhoudingen per bouw: grote kop, compact lijf, korte poten | factoren uit `REGELS_PER_BOUW.md`, één set per bouw | handmatig op het vel |
 | C7 | Ogen leesbaar | pupil of glans zichtbaar (§0 nr. 6) | handmatig op het vel |
 | C8 | Zelfde frame 2 | bovenkant 1 px omlaag, voeten blijven | `icoon_check.py` |
-C1, C6 en C7 zijn aanvullingen van Claude op Jordi's lijst ("misschien nog andere consistenties"); C1 en C6 nog niet in één script.
+C0 komt uit test 2++; C1, C6 en C7 zijn aanvullingen van Claude op Jordi's lijst ("misschien nog andere consistenties"); C1 en C6 nog niet in één script.
 
 ## 2. Recepten (wat bewezen is; per soort vastgelegd in WACHTRIJ.md)
 Uitgangspunt (Jordi, 29 nov): "1 methodiek die voor alle vormen werkt gaat niet lukken denk ik". De werkwijze (§0, ijking, stappen, grenzen) is voor alle soorten gelijk; het recept verschilt per vormklasse (route 1, massief, slank, recht kijkend), vastgelegd per soort in WACHTRIJ.md.

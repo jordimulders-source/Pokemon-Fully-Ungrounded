@@ -38,7 +38,7 @@ rows=[]
 for n,(p,nm,typ) in enumerate(IT):
     fh,d,vul=maat(p)
     rows.append(dict(n=n,pad=p,naam=naam(nm),groep=groep.get(n,naam(nm)),fh=fh,doel=d,
-      vorm=('massief' if vul>=0.55 else 'slank')+f' ({vul:.2f})',route='1' if n in ROUTE1 else ('G+' if vul>=0.55 else 'slank: na test B'),houding='voorwerp' if n in VOORWERP else 'rond' if n in ROND else 'draai' if n in DRAAI else 'zelfde',status='af' if af(p) else 'open'))
+      vorm=('massief' if vul>=0.55 else 'slank')+f' ({vul:.2f})',route='1' if n in ROUTE1 else ('G+' if vul>=0.55 else 'slank: na test G+ slank'),houding='voorwerp' if n in VOORWERP else 'rond' if n in ROND else 'draai' if n in DRAAI else 'zelfde',status='af' if af(p) else 'open'))
 # gesprekken: proef eerst; daarna hele lijnen in volgorde, max 6 open soorten per gesprek
 gespr=[]; cur=[]
 for t in dict.fromkeys(r['groep'] for r in rows):

@@ -4209,3 +4209,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - `icoon_pijplijn/delen_naar_icoon.py` herschreven: onderdelen met een type en één vaste factorset per bouw (C6, geen factoren per onderdeel), dunne aanhangsels in de front dikker langs de middellijn vóór het verkleinen (C1), overbemonsterde reductie + gelogde gladregels voor hapers/inkepingen/trapjes (C4), rand 15, oog 1-op-1, palet per soort met reden.
 - Getest op Zapacha, Coathief, Princadee en Kadabra (regional): `*/icoon/b2/`, vel `icoon_pijplijn/test_2pp_vel.png`. Rechte stukken overal binnen de norm, trapjes nergens (40–45 tegen ≥ 46); keurder-agent alle vier NEE; Zapacha haalt de ijking niet. Uitkomst en cijfers in `ROUTES_TESTEN.md`; besluit bij Jordi.
 - Jordi: "ja ook voor het oog zijn dit echt geen mooie sprites en ze halen de 6-7/10 ranking niet". Route 2++ vervalt (ICOON_WERKWIJZE §0 nr. 27); slank heeft nog geen route.
+
+### [v0.0.1016] - Iconen: test 2++ verwerkt, test G+ slank klaar (29 nov)
+- `claude/admiring-mendel-5e1ah4` (test 2++) gemerged: route 2++ afgewezen (§0 nr. 27); front per onderdeel verkleinen valt af voor slanke vormen.
+- Open vragen van het testgesprek zelf beslist (§0 nr. 26): C0 "eerst op het oog 6–7/10" vooraan in de consistentielijst; C1-uitzondering voor snorharen, antennes en draden buiten het silhouet als 1-px stompjes (Gen 3-data: Meowth, Persian, Cutiefly; `EISEN_ICOON.md` 13e).
+- Richting slank: de route G-proef maakte van Zapacha een balletje omdat onze prompt om "chubbier ... rounded" vroeg. Nieuwe houding `slank` in `prompt.py` (zelfde houding en verhoudingen, geen balletje); test G+ slank klaar in `ROUTES_TESTEN.md` met prompts voor Zapacha, Coathief en Princadee (`<soort>/icoon/gemini/PROMPT_slank.md`). Reserve: route B na eigen ijking.
+- Nog te repareren (technisch): de check "frame 2 10–50 % anders" geeft ook NEE bij goedgekeurde iconen (Cholucha).

@@ -65,6 +65,7 @@ def prompt(f):
 def front8(pad):
     im = Image.open(SP + pad); a = np.array(im.convert('RGB'))
     if im.mode == 'P': a[np.array(im) == im.info.get('transparency', 0)] = 255
+    elif im.mode == 'RGBA': a[np.array(im)[..., 3] == 0] = 255
     d = SP + (pad.split('/af/')[0] if '/af/' in pad else os.path.dirname(pad)) + '/icoon/gemini/'
     os.makedirs(d, exist_ok=True); uit = d + 'front_8x.png'
     if not os.path.exists(uit): Image.fromarray(a[:64, :64]).resize((512, 512), 0).save(uit)

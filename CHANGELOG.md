@@ -4258,3 +4258,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1013] - Overdracht hooiwagen (29 nov)
 - `docs/concept/sprites/langpootmug/OVERDRACHT_HOOIWAGEN.md` voor een nieuw gesprek; Stand van zaken: early route insect = langpootmug → hooiwagen.
+
+### [v0.0.1014] - Stappenplan in fases (30 nov)
+- Nieuw: `docs/concept/STAPPENPLAN.md`, het hele traject tot de beta in fases (voorstel Claude): 0 skelet, 1 concept afronden, 2 ontwerpen + frontsprites, 3 overige graphics, 4 Pokémon en mechanics in de code, 5 wereld per segment, 6 verhaal/dialogen/trainers, 7 muziek, 8 balans en afwerking (0.9), 9 beta (1.0). Met afhankelijkheden en de beslissingen die bij Jordi liggen.
+- Verwijzing toegevoegd in `CONCEPT.md` en de Stand van zaken.

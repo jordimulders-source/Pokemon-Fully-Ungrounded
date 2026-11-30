@@ -5,6 +5,7 @@ Wat in de conceptdocumenten staat, is **besloten** door Jordi. Losse ideeën sta
 | Document | Inhoud |
 |---|---|
 | `CONCEPT.md` | dit overzicht: basis, structuur, gyms |
+| `STAPPENPLAN.md` | alle fases van nu tot de beta (voorstel Claude, 30 nov) |
 | `REGIO.md` | regio, kaart, steden, gebieden, landmarks |
 | `VERHAAL.md` | toon, verhaal, protagonist, Keccles, tegenstanders, mythologie |
 | `POKEMON.md` | starters, legendaries, fakemon en regional forms, met per Pokémon de inspiratie (los van de plek in de regio) |

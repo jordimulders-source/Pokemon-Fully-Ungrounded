@@ -985,6 +985,7 @@ Jordi: naast regional forms ook een paar convergente soorten van Gen 1–3-Poké
 - **r4 (29 nov), `sprites/hooiwagen/gemini/r4_veldspuit.png`, `r4_portaal.png`, Jordi: "dit zijn machines".** Prompts v5: vorm van de machine, materiaal en karakter van het dier (`PROMPT_v5_veldspuit.md`, `PROMPT_v5_portaal.md`).
 - **Jordi (29 nov) over r4:** "geen hooiwagens" · "ook niet genoeg poten?" → prompts v5 bijgesteld: 8 poten, 2–3× zo lang als het lijf, hooiwagen-kenmerken expliciet.
 - **Jordi (29 nov):** "en het zijn zelfs nog militaire machines oid, geen landbouwhooiwagen hybride" · "doe ff een keer beter prompten aub". v5 niet gebruikt; prompts v6: `sprites/hooiwagen/gemini/PROMPT_v6.md`.
+- **r5 (v6 B, 1 dec), `sprites/hooiwagen/gemini/r5_v6B.png`, Jordi: "dit is wel een geinig idee, maar wat is het witte bovenop?"** Claude: het oogtorentje uit de prompt; Gemini zette er drie stipjes op én de echte ogen vóór op het lijf, dus dubbel.
 ## Minior-evolutie (Jordi, 27 nov) – geschrapt
 - Jordi: "Pitch ideeën voor een minioren evolutie". Minior zit in de dex (Jordi, 27 nov) en wordt **Cosmic/Flying**; de evolutie blijft Cosmic/Flying (Jordi, 27 nov: "cosmic/flying wordt die", "blijft cosmic/flying"). Soort evolutie: nog overleggen.
 - **Ronde 2 (Claude, 27 nov):** (A) uit de kern komt een buitenaards wezen (panspermie), (B) vallende ster als vogel (bolide), (C) sterrenbeeldwezen (Inca-donkere sterrenbeelden), (D) ruimtekwal.

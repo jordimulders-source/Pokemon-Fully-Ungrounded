@@ -16,7 +16,6 @@
 #include "constants/battle_tent.h"
 #include "constants/battle_tower.h"
 #include "constants/berry.h"
-#include "constants/cable_club.h"
 #include "constants/coins.h"
 #include "constants/comparison_operators.h"
 #include "constants/contest.h"
@@ -49,7 +48,6 @@
 #include "constants/metatile_labels.h"
 #include "constants/move_relearner.h"
 #include "constants/moves.h"
-#include "constants/mystery_gift.h"
 #include "constants/party_menu.h"
 #include "constants/pokeball.h"
 #include "constants/pokedex.h"
@@ -370,9 +368,6 @@ gText_PokemonTrainerSchoolEmail::
 
 gText_PlayerHouseBootPC::
 	.string "{PLAYER} booted up the PC.$"
-
-gText_PokeblockLinkCanceled::
-	.string "The link was canceled.$"
 
 gText_UnusedNicknameReceivedPokemon::
 	.string "Want to give a nickname to\n"

@@ -153,7 +153,7 @@ void CB2_LinkError(void)
 }
 
 // Tijdelijk, zie link.h (Contests/Berry Blender/Trainer Hill).
-u8 gWirelessStatusIndicatorSpriteId = 0xFF;
+EWRAM_DATA u8 gWirelessStatusIndicatorSpriteId = 0;
 
 void LoadWirelessStatusIndicatorSpriteGfx(void)
 {

@@ -56,30 +56,12 @@ gSpecials::
 	def_special DoWateringBerryTreeAnim, waitstate=1
 	def_special ShowEasyChatScreen
 	def_special ShowEasyChatProfile
-	def_special Script_GetCurrentMauvilleMan
-	def_special HasHipsterTaughtWord
-	def_special SetHipsterTaughtWord
-	def_special HipsterTryTeachWord
-	def_special SetMauvilleOldManObjEventGfx
-	def_special GenerateGiddyLine
-	def_special GiddyShouldTellAnotherTale
-	def_special StorytellerGetFreeStorySlot
-	def_special Script_StorytellerDisplayStory
-	def_special StorytellerStoryListMenu, waitstate=1
-	def_special StorytellerUpdateStat
-	def_special Script_StorytellerInitializeRandomStat
-	def_special HasStorytellerAlreadyRecorded
-	def_special GetSeedotSizeRecordInfo
-	def_special CompareSeedotSize
-	def_special GetLotadSizeRecordInfo
-	def_special CompareLotadSize
 	def_special TryPutNameRaterShowOnTheAir
 	def_special BufferMonNickname
 	def_special IsMonOTIDNotPlayers
 	def_special BufferTrendyPhraseString
 	def_special IsTrendyPhraseBoring
 	def_special BufferDeepLinkPhrase
-	def_special GetDewfordHallPaintingNameIndex
 	def_special SwapRegisteredBike
 	def_special CalculatePlayerPartyCount
 	def_special CountPartyNonEggMons
@@ -91,33 +73,15 @@ gSpecials::
 	def_special GetPlayerBigGuyGirlString
 	def_special GetRivalSonDaughterString
 	def_special SetHiddenItemFlag
-	def_special CableCar, waitstate=1
 	def_special Overworld_PlaySpecialMapMusic
 	def_special StartWallClock, waitstate=1
 	def_special Special_ViewWallClock, waitstate=1
 	def_special ChooseStarter, waitstate=1
-	def_special StartWallyTutorialBattle, waitstate=1
 	def_special AppendTMMoveName
 	def_special ChangePokemonNickname, waitstate=1
 	def_special ChoosePartyMon, waitstate=1
 	def_special PlayRoulette, waitstate=1
-	def_special IsFanClubMemberFanOfPlayer
-	def_special GetNumFansOfPlayerInTrainerFanClub
-	def_special BufferFanClubTrainerName
-	def_special TryLoseFansFromPlayTimeAfterLinkBattle
-	def_special TryLoseFansFromPlayTime
-	def_special SetPlayerGotFirstFans
-	def_special UpdateTrainerFanClubGameClear
-	def_special Script_TryGainNewFanFromCounter
 	def_special RockSmashWildEncounter
-	def_special GabbyAndTyGetBattleNum
-	def_special GabbyAndTyAfterInterview
-	def_special GabbyAndTyBeforeInterview
-	def_special DoTVShowInSearchOfTrainers
-	def_special IsGabbyAndTyShowOnTheAir
-	def_special GabbyAndTyGetLastQuote
-	def_special GabbyAndTyGetLastBattleTrivia
-	def_special GetGabbyAndTyLocalIds
 	def_special GetBattleOutcome
 	def_special GetDaycareMonNicknames
 	def_special GetDaycareState
@@ -142,9 +106,6 @@ gSpecials::
 	def_special RotatingGate_InitPuzzleAndGraphics
 	def_special EnterSafariMode
 	def_special ExitSafariMode
-	def_special IsMirageIslandPresent
-	def_special UpdateShoalTideFlag
-	def_special InitBirchState
 	def_special ScriptGetPokedexInfo
 	def_special SetLastPartyMonShiny
 	def_special ShowPokedexRatingMessage
@@ -156,10 +117,7 @@ gSpecials::
 	def_special BufferMoveDeleterNicknameAndMove
 	def_special GetNumMovesSelectedMonHas
 	def_special TeachMoveRelearnerMove, waitstate=1
-	def_special GetRecordedCyclingRoadResults
-	def_special Special_BeginCyclingRoadChallenge
 	def_special GetPlayerAvatarBike
-	def_special FinishCyclingRoadChallenge
 	def_special GetLeadMonFriendshipScore
 	def_special CopyEReaderTrainerGreeting
 	def_special DoSpecialTrainerBattle, waitstate=1
@@ -174,8 +132,6 @@ gSpecials::
 	def_special DoInGameTradeScene, waitstate=1
 	def_special GetTradeSpecies
 	def_special GetWeekCount
-	def_special RetrieveLotteryNumber
-	def_special PickLotteryCornerTicket
 	def_special ScriptMenu_CreatePCMultichoice, waitstate=1
 	def_special AccessHallOfFamePC, waitstate=1
 	def_special Special_ShowDiploma, waitstate=1
@@ -186,11 +142,8 @@ gSpecials::
 	def_special CheckLeadMonTough
 	def_special DoSoftReset
 	def_special GameClear, waitstate=1
-	def_special MoveElevator, waitstate=1
 	def_special SpawnCameraObject
 	def_special RemoveCameraObject
-	def_special DoOrbEffect
-	def_special FadeOutOrbEffect, waitstate=1
 	def_special WaitWeather, waitstate=1
 	def_special BufferEReaderTrainerName
 	def_special GetSlotMachineId
@@ -205,15 +158,12 @@ gSpecials::
 	def_special IsStarterInParty
 	def_special ScriptCheckFreePokemonStorageSpace
 	def_special IsPokerusInParty
-	def_special SetSootopolisGymCrackedIceMetatiles
 	def_special ShakeCamera
-	def_special StartGroudonKyogreBattle
 	def_special BattleSetup_StartLegendaryBattle, waitstate=1
 	def_special StartRegiBattle, waitstate=1
 	def_special Debug_StartMapWildBattle
 	def_special Debug_ClearForcedEncounter
 	def_special SetTrainerFacingDirection
-	def_special StartDroughtWeatherBlend
 	def_special DoDiveWarp
 	def_special DoFallWarp, waitstate=1
 	def_special SetEReaderTrainerGfxId
@@ -223,16 +173,10 @@ gSpecials::
 	def_special Special_HasMoveToRelearn
 	def_special LoadPlayerBag
 	def_special Script_FadeOutMapMusic, waitstate=1
-	def_special HasAllHoennMons
 	def_special MonOTNameNotPlayer
-	def_special BufferLottoTicketNumber
 	def_special DoesPartyHaveEnigmaBerry
 	def_special SetChampionSaveWarp
 	def_special TryPutTreasureInvestigatorsOnAir
-	def_special TryPutLotteryWinnerReportOnAir
-	def_special TryPutTrainerFanClubOnAir
-	def_special ShouldHideFanClubInterviewer
-	def_special PutFanClubSpecialOnTheAir
 	def_special IncrementDailyPlantedBerries
 	def_special IncrementDailyPickedBerries
 	def_special ShouldTryGetTrainerScript
@@ -250,7 +194,6 @@ gSpecials::
 	def_special HasEnoughBerryPowder
 	def_special TakeBerryPowder
 	def_special PrintPlayerBerryPowderAmount
-	def_special Script_DoRayquazaScene, waitstate=1
 	def_special OpenPokenavForTutorial, waitstate=1
 	def_special ScriptMenu_CreateStartMenuForPokenavTutorial, waitstate=1
 	def_special CountPlayerTrainerStars
@@ -265,14 +208,7 @@ gSpecials::
 	def_special SetUnlockedPokedexFlags
 	def_special IsTrainerRegistered
 	def_special EnableNationalPokedex
-	def_special ScriptMenu_CreateLilycoveSSTidalMultichoice, waitstate=1
-	def_special GetLilycoveSSTidalSelection
 	def_special TurnOnTVScreen
-	def_special ShouldDistributeEonTicket
-	def_special Script_DoRayquazaScene, waitstate=1 @ Listed twice
-	def_special TryBufferWaldaPhrase
-	def_special DoWaldaNamingScreen, waitstate=1
-	def_special TryGetWallpaperWithWaldaPhrase
 	def_special PlayerFaceTrainerAfterBattle
 	def_special IsLastMonThatKnowsSurf
 	def_special CountPartyAliveNonEggMons
@@ -308,16 +244,8 @@ gSpecials::
 	def_special ShowItemPickupPopup
 	def_special IsItemObtainedBefore
 	def_special GetMonsStateToDoubles
-	def_special Grounded_StartWallyRaltsBattle
-	def_special Grounded_PartyHasKubfu
-	def_special Grounded_EvolveKubfu
-	def_special Grounded_FindPartyDeoxys
-	def_special Grounded_SetDeoxysForm
 	def_special IsNightTime
 	def_special Grounded_CaughtRayquaza
-	def_special Grounded_CaughtXerneasAndYveltal
-	def_special Grounded_PartyHasShinyRayquaza
-	def_special FloatingMarket_OpenShop
 	def_special Burglar_SetupVars
 	def_special Burglar_SpawnThief
 	def_special Burglar_SpawnResident
@@ -329,10 +257,6 @@ gSpecials::
 	def_special Burglar_RemoveActor
 	def_special Burglar_Finish
 	def_special Burglar_DebugForce
-	def_special ScorchedSlab_CountLitStones
-	def_special Grounded_GiantWailordSpot
-	def_special Grounded_UpdateTide
-	def_special Grounded_TideMinutesLeft
 	def_special FishTourney_GetBoardInfo
 	def_special FishTourney_Weigh
 	def_special FishTourney_ClaimPrize
@@ -341,9 +265,6 @@ gSpecials::
 	def_special Forces_DebugForceNext
 	def_special Enamorus_Defeated
 	def_special Enamorus_DebugForceTown
-	def_special Grounded_SickBlikSpot
-	def_special Grounded_BufferWhiteOuts
-	def_special Ultra_FindPartySunMoon
 	def_special GetFrlgPokedexCount
 	def_special HasAllMons
 	def_special GetProfOaksRatingMessage

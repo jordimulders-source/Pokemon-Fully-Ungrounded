@@ -1638,7 +1638,6 @@ const u32 gShopMenu_Tilemap[] = INCGFX_U32("graphics/shop/menu.bin", ".smolTM");
 const u32 gShopMenuMoney_Gfx[] = INCGFX_U32("graphics/shop/money.png", ".4bpp.smol");
 
 #include "data/graphics/berries.h"
-#include "data/graphics/rayquaza_scene.h"
 #include "data/graphics/items.h"
 
 const u16 gBattleAnimSpritePal_Shock3[] = INCGFX_U16("graphics/battle_anims/sprites/shock_3.png", ".gbapal");
@@ -1650,12 +1649,6 @@ const u32 gBattleAnimSpriteGfx_WhiteFeather[] = INCGFX_U32("graphics/battle_anim
 const u16 gBattleAnimSpritePal_Sparkle6[] = INCGFX_U16("graphics/battle_anims/sprites/sparkle_6.png", ".gbapal");
 const u32 gBattleAnimSpriteGfx_Sparkle6[] = INCGFX_U32("graphics/battle_anims/sprites/sparkle_6.png", ".4bpp.smol");
 
-const u16 gCableCarBg_Pal[]    = INCGFX_U16("graphics/cable_car/bg.png", ".gbapal");
-const u16 gCableCar_Pal[]      = INCGFX_U16("graphics/cable_car/cable_car.png", ".gbapal");
-const u32 gCableCarBg_Gfx[]    = INCGFX_U32("graphics/cable_car/bg.png", ".4bpp.smol");
-const u32 gCableCar_Gfx[]      = INCGFX_U32("graphics/cable_car/cable_car.png", ".4bpp.smol");
-const u32 gCableCarDoor_Gfx[]  = INCGFX_U32("graphics/cable_car/door.png", ".4bpp.smol");
-const u32 gCableCarCable_Gfx[] = INCGFX_U32("graphics/cable_car/cable.png", ".4bpp.smol");
 
 // Roulette
 const u32 gRouletteMenu_Gfx[] = INCGFX_U32("graphics/roulette/window.png", ".4bpp.smol");

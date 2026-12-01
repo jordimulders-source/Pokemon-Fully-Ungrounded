@@ -342,3 +342,26 @@ Bewust gebleven: SaveBlock-velden (`frontier`, `apprentices`, `trainerHill`), `B
 Palace-logica in de motor (dood maar onschadelijk), de overgangseffecten `B_TRANSITION_FRONTIER_*` (beeld), het opnemen
 van gevechten (link + testrunner), `trainer_hill.h` (alleen structs, voor de e-Reader), de Hoenn-tilesets. Multi battles
 uit scripts werken via `asm/macros/multi_battle.inc`. ROM: ±380 KB erbij.
+
+## Stap 8d (1 dec): Hoenn-resten
+Jordi: Hoenn-resten die nergens meer gebruikt worden mogen eruit. Per geval gecontroleerd: geen scriptaanroep meer en
+niet generiek. Weg (functie + special + scripts/teksten/graphics):
+- **Scènes en events:** Wally-tutorial en Wally-Ralts-gevecht, Groudon/Kyogre-gevecht, orb-effect, droogte-blend,
+  Rayquaza-scène (`rayquaza_scene.c` + graphics), kabelbaan (`cable_car.c` + graphics), warenhuislift, Eon Ticket,
+  Mirage Island (+ dagelijkse RND), Shoal Cave-getij en -items, Birch-state (+ `ProfBirch_EventScript_UpdateLocation`),
+  SS Tidal-menu (ook de Grounded-variant in de scrollable multichoice), Sootopolis-ijs, Dewford Hall-schilderij,
+  Petalburg-gymdeuren en loterij-laptop (losse statics).
+- **NPC-systemen:** Trainer Fan Club (Emerald-kant; `trainer_fan_club.c` van FRLG blijft), loterij (`lottery_corner.c`),
+  Walda (`walda_phrase.c`; de Walda-behang-code in de pc en het naamscherm blijven, dood), Cycling Road-uitdaging,
+  Mauville Old Man (`mauville_old_man.c`, scripts, teksten, `gMauvilleOldManGraphicsInfoPointers`), Seedot/Lotad-maat,
+  Gabby & Ty (scripts, tv-show, `TRAINER_GABBY_AND_TY_1–6`, Match Call-naam, `LOCALID_GABBY_AND_TY_*`). TV-shows weg:
+  In Search of Trainers, Trainer Fan Club (+ special), Lotto-winnaar; tv-teksten en Lilycove-fanclubteksten mee.
+- **Project Grounded-specials:** Kubfu (+ de Kubfu-torens in `battle_setup.c`), Deoxys-meteoriet (+ script/teksten),
+  Xerneas/Yveltal, shiny Rayquaza, `Ultra_FindPartySunMoon`, Scorched Slab, reuzen-Wailord, SickBlik-plek
+  (+ `TRAINER_SICKBLIK_DEV`) en `Grounded_BufferWhiteOuts` (SickBlik op Route 113), drijvende markt
+  (`floating_market.c`, Route 133), eb en vloed (Route 132).
+Bewust gebleven: `HasAllHoennMons` (special weg, de functie dient `HasAllRegionalMons`/diploma), de Wally-controller en
+-tas (gedeeld met de FRLG-vangtutorial), de easy chat-typen (bard, interview, Gabby & Ty), het Sootopolis-ijs per stap
+(stapcallback), SaveBlock-velden, vars/flags en objectgraphics, `Grounded_CaughtRayquaza` (nog in `hall_of_fame.inc`).
+Niet aangeraakt: Forces of Nature, Enamorus, Burglar, Safari Zone, visserstoernooi, draaihekken, volgerberichten.
+ROM: 18,89 → 18,98 MB vrij (`__rom_end` 0x08D1B730 → 0x08D05294, ±89 KB erbij). Audit: geen nieuwe fouten.

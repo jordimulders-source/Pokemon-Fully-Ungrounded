@@ -376,16 +376,6 @@ static void DoTrainerBattle(void)
     TryUpdateGymLeaderRematchFromTrainer();
 }
 
-// Initiates battle where Wally catches Ralts
-void StartWallyTutorialBattle(void)
-{
-    CreateMaleMon(&gParties[B_TRAINER_OPPONENT_A][0], SPECIES_RALTS, 5);
-    LockPlayerFieldControls();
-    gMain.savedCallback = CB2_ReturnToFieldContinueScriptPlayMapMusic;
-    gBattleTypeFlags = BATTLE_TYPE_CATCH_TUTORIAL;
-    CreateBattleStartTask(B_TRANSITION_SLICE, 0);
-}
-
 void StartOldManTutorialBattle(void)
 {
     CreateMaleMon(&gParties[B_TRAINER_OPPONENT_A][0], SPECIES_WEEDLE, 5);
@@ -495,23 +485,6 @@ void BattleSetup_StartLegendaryBattle(void)
         CreateBattleStartTask(B_TRANSITION_BLUR, MUS_C_VS_LEGEND_BEAST);
         break;
     }
-
-    IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
-    IncrementGameStat(GAME_STAT_WILD_BATTLES);
-    IncrementDailyWildBattles();
-    TryUpdateGymLeaderRematchFromWild();
-}
-
-void StartGroudonKyogreBattle(void)
-{
-    LockPlayerFieldControls();
-    gMain.savedCallback = CB2_EndScriptedWildBattle;
-    gBattleTypeFlags = BATTLE_TYPE_LEGENDARY;
-
-    if (gGameVersion == VERSION_RUBY)
-        CreateBattleStartTask(B_TRANSITION_ANGLED_WIPES, MUS_VS_KYOGRE_GROUDON); // GROUDON
-    else
-        CreateBattleStartTask(B_TRANSITION_RIPPLE, MUS_VS_KYOGRE_GROUDON); // KYOGRE
 
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
@@ -1175,7 +1148,6 @@ static void TrySetInverseBattleFlag(void)
 
 void BattleSetup_StartTrainerBattle(void)
 {
-    Grounded_KubfuTowerBattleStart(TRAINER_BATTLE_PARAM.opponentA); // Project Grounded: Kubfu-torens, alleen Kubfu vecht
     if (gNoOfApproachingTrainers == 2)
     {
         if (FollowerNPCIsBattlePartner())
@@ -1269,7 +1241,6 @@ static void HandleBattleVariantEndParty(void)
 
 static void CB2_EndTrainerBattle(void)
 {
-    Grounded_KubfuTowerBattleEnd(); // Project Grounded: team terug na een Kubfu-torengevecht (ook bij verlies: geen white-out)
     HandleBattleVariantEndParty();
     FlagClear(B_FLAG_INVERSE_BATTLE);
 
@@ -1938,24 +1909,8 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
     Free(trainerGen);
 }
 
-// Project Grounded (Jordi 12 okt): Wally vecht in Petalburg meteen met zijn net gevangen Ralts.
-// Hergebruikt TRAINER_WALLY_MAUVILLE (naam, foto, mugshot, thema); alle trainer-id's zijn bezet.
-EWRAM_DATA bool8 gWallyRaltsBattle = FALSE;
-
-void Grounded_StartWallyRaltsBattle(void)
-{
-    gWallyRaltsBattle = TRUE;
-}
-
 static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
 {
-    if (gWallyRaltsBattle && trainerNum == TRAINER_WALLY_MAUVILLE)
-    {
-        gWallyRaltsBattle = FALSE;
-        ZeroEnemyPartyMons();
-        CreateMaleMon(&party[0], SPECIES_RALTS, 5);
-        return;
-    }
     if (!GetTrainerStructFromId(trainerNum)->overrideTrainer)
     {
         CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(trainerNum));

@@ -7,10 +7,7 @@ void ClearTVShowData(void);
 void TryPutBreakingNewsOnAir(void);
 void TryPutBattleSeminarOnAir(enum Species foeSpecies, enum Species species, u8 moveIndex, const u16 *movePtr, enum Move betterMove);
 void DoTVShow(void);
-void DoTVShowInSearchOfTrainers(void);
 void TryPutTreasureInvestigatorsOnAir(void);
-void TryPutLotteryWinnerReportOnAir(void);
-void TryPutTrainerFanClubOnAir(void);
 void IncrementDailyPlantedBerries(void);
 void IncrementDailyPickedBerries(void);
 void IncrementDailyBattlePoints(u16 delta);
@@ -38,8 +35,5 @@ void InterviewAfter(void);
 void UpdateTVScreensOnMap(int width, int height);
 void ConvertIntToDecimalString(u8 varIdx, int value);
 void TryPutSmartShopperOnAir(void);
-void ResetGabbyAndTy(void);
-bool8 IsGabbyAndTyShowOnTheAir(void);
-void TryPutTrainerFanClubOnAir(void);
 
 #endif //GUARD_TV_H

@@ -5,7 +5,6 @@
 #include "event_data.h"
 #include "field_specials.h"
 #include "field_weather.h"
-#include "lottery_corner.h"
 #include "main.h"
 #include "mass_outbreak.h"
 #include "overworld.h"
@@ -56,13 +55,6 @@ void DoDailyEvents(u32 daysSince)
     UpdateTVShowsPerDay(daysSince);
     UpdateWeatherPerDay(daysSince);
     UpdatePartyPokerusTime(daysSince);
-    UpdateBirchState(daysSince);
-    SetShoalItemFlag(daysSince);
-    if (!OW_USE_DAILY_SEED_FOR_VANILLA_VARIABLES)
-    {
-        UpdateMirageRnd(daysSince);
-        SetRandomLotteryNumber(daysSince);
-    }
     UpdateDaysPassedSinceFormChange(daysSince);
     DailyResetApricornTrees();
 }

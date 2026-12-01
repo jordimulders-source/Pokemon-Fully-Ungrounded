@@ -32,8 +32,6 @@ void AnimateFlash(u8 newFlashLevel);
 void WriteBattlePyramidViewScanlineEffectBuffer(void);
 void DoSpinEnterWarp(void);
 void DoSpinExitWarp(void);
-void DoOrbEffect(void);
-void FadeOutOrbEffect(void);
 void WriteFlashScanlineEffectBuffer(u8 flashLevel);
 bool8 IsPlayerStandingStill(void);
 void DoStairWarp(u16 metatileBehavior, u16 delay);

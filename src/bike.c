@@ -52,7 +52,6 @@ static enum Direction Bike_DPadToDirection(u16);
 static enum Collision GetBikeCollision(enum Direction);
 static enum Collision GetBikeCollisionAt(struct ObjectEvent *, s16, s16, enum Direction, u8);
 static bool8 IsRunningDisallowedByMetatile(u8);
-static void Bike_TryAdvanceCyclingRoadCollisions();
 static u8 CanBikeFaceDirOnMetatile(enum Direction, u8);
 static bool8 WillPlayerCollideWithCollision(enum Collision, enum Direction);
 static void Bike_SetBikeStill(void);
@@ -1190,9 +1189,6 @@ static enum Collision GetBikeCollisionAt(struct ObjectEvent *objectEvent, s16 x,
     if (collision == COLLISION_NONE && IsRunningDisallowedByMetatile(metatileBehavior))
         collision = COLLISION_IMPASSABLE;
 
-    if (collision)
-        Bike_TryAdvanceCyclingRoadCollisions();
-
     return collision;
 }
 
@@ -1203,12 +1199,6 @@ static bool8 IsRunningDisallowedByMetatile(u8 tile)
     if (MetatileBehavior_IsFortreeBridge(tile) && (PlayerGetElevation() & 1) == 0)
         return TRUE;
     return FALSE;
-}
-
-static void Bike_TryAdvanceCyclingRoadCollisions(void)
-{
-    if (gBikeCyclingChallenge != FALSE && gBikeCollisions < 100)
-        gBikeCollisions++;
 }
 
 static bool8 CanBikeFaceDirOnMetatile(enum Direction direction, u8 tile)

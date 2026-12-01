@@ -248,15 +248,6 @@ void IsTrendyPhraseBoring(void)
     gSpecialVar_Result = result;
 }
 
-// A painting hangs on the wall of the Dewford Hall
-// When interacted with it says "{trendy phrase}'S {name} is the title"
-// {name} is one of 8 pre-set words, depending on the current phrase
-// See the Dewford Hall painting script (vanilla)
-void GetDewfordHallPaintingNameIndex(void)
-{
-    gSpecialVar_Result = (gSaveBlock1Ptr->dewfordTrends[0].words[0] + gSaveBlock1Ptr->dewfordTrends[0].words[1]) & 7;
-}
-
 // Returns TRUE if a > b (a is "trendier" than b), FALSE if a < b (b is "trendier" than a)
 // How one trend is compared to the other depends on the mode
 // In SORT_MODE_FULL if the trends are equal then TRUE is always returned, otherwise TRUE or FALSE is returned randomly

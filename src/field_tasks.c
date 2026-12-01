@@ -634,34 +634,6 @@ static void MarkIcePuzzleCoordVisited(s16 x, s16 y)
         *GetVarPointer(sSootopolisGymIceRowVars[y]) |= (1 << (x - ICE_PUZZLE_L));
 }
 
-static bool32 IsIcePuzzleCoordVisited(s16 x, s16 y)
-{
-    u16 var;
-    if (!CoordInIcePuzzleRegion(x, y))
-        return FALSE;
-
-    var = VarGet(sSootopolisGymIceRowVars[y]);
-    if (var &= (1 << (x - ICE_PUZZLE_L)))
-        return TRUE;
-    else
-        return FALSE;
-}
-
-void SetSootopolisGymCrackedIceMetatiles(void)
-{
-    s32 x, y;
-    s32 width = gMapHeader.mapLayout->width;
-    s32 height = gMapHeader.mapLayout->height;
-    for (x = 0; x < width; x++)
-    {
-        for (y = 0; y < height; y++)
-        {
-            if (IsIcePuzzleCoordVisited(x, y) == TRUE)
-                MapGridSetMetatileIdAt(x + MAP_OFFSET, y + MAP_OFFSET, METATILE_SootopolisGym_Ice_Cracked);
-        }
-    }
-}
-
 #define tState data[1]
 #define tPrevX data[2]
 #define tPrevY data[3]

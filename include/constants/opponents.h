@@ -55,12 +55,6 @@
 #define TRAINER_DUSTY_3                      48
 #define TRAINER_DUSTY_4                      49
 #define TRAINER_DUSTY_5                      50
-#define TRAINER_GABBY_AND_TY_1               51
-#define TRAINER_GABBY_AND_TY_2               52
-#define TRAINER_GABBY_AND_TY_3               53
-#define TRAINER_GABBY_AND_TY_4               54
-#define TRAINER_GABBY_AND_TY_5               55
-#define TRAINER_GABBY_AND_TY_6               56
 #define TRAINER_LOLA_1                       57
 #define TRAINER_AUSTINA                      58
 #define TRAINER_GWEN                         59
@@ -1142,7 +1136,6 @@
 // Post-game lv 100 (met de hand, geen generator)
 #define TRAINER_DAVE_PARADISO               1089 // Project Grounded: Dave, post-game comeback op zijn ligstoel in het Paradiso Resort
 #define TRAINER_SICKBLIK_MOTEL              1184 // Project Grounded: SickBlik chillt in het Cove Lily Motel (Lilycove), ja/nee-gevecht
-#define TRAINER_SICKBLIK_DEV                1185 // Project Grounded: SickBlik als developer op bugjacht (dagrotatie Mauville/Fortree/Lilycove/Pacifidlog)
 
 #define TRAINERS_COUNT_EMERALD                      1200
 #define MAX_TRAINERS_COUNT_EMERALD                  1200

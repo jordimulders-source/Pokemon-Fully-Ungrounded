@@ -73,3 +73,4 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 ### Afronden van een stuk werk
 `make -j4` slaagt → changelogsectie → **Stand van zaken** bijwerken (kort) → commit en push. Bij een kaart: één render van de hele kaart naar Jordi (plus emulatorbeelden als er iets te zien valt). Geen ROM tenzij gevraagd.
 
+- **`map_compat.py` schrijft geen kaart-/layout-enums meer** (stap 8, dec): `tools/mapjson` maakt die zelf (`required_map_defines.json`); de oude versie zette ze er weer in (dubbele definitie). De header houdt alleen local ids; label-stubs blijven.

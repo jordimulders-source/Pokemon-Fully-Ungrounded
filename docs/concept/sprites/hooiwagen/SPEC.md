@@ -9,6 +9,7 @@ Besluiten en citaten: `docs/concept/IDEEEN.md` → "Early route bug + tweede Dra
 - **Model (Jordi, 1 dec):** r5 = `model/model.png`. "dit is wel een geinig idee, maar wat is het witte bovenop?" · "nee de ogen op het lichaam zijn prima, dit is een leuk design" · **"nee houd hem maar zo en bouw er maar een sprite van, op dat witte dingetje na"**.
   - Enige toegestane afwijking: het witte torentje bovenop (met de drie stipjes) gaat weg; de bovenrand van het rode lijf loopt daar door zoals de rest van de rug.
   - Alles verder = het model (lijf, gezicht, crème onderkant, 8 poten, crème knieën, aarde aan de pootpunten, donkere verre poten).
+- **Poten (Jordi, 1 dec):** "o shit het moeten er 8 worden, doe nieuwe prompt" (r5 toont er 6). Bijstuurprompt `gemini/BIJSTUUR_r5_8poten.md`; sprite r1 (6 poten) vervalt.
 - **Maat (keuze Claude, eindvorm):** zo groot als het vak toelaat, ±64 breed (model is breder dan hoog). Langpootmug is 48 hoog.
 - **Overzichtsvel (Jordi):** na de langpootmug (na Cuychu).
 - **Naam:** open.

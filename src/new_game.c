@@ -7,9 +7,7 @@
 #include "roamer.h"
 #include "pokemon_size_record.h"
 #include "script.h"
-#include "lottery_corner.h"
 #include "play_time.h"
-#include "mauville_old_man.h"
 #include "match_call.h"
 #include "load_save.h"
 #include "dewford_trend.h"
@@ -155,13 +153,10 @@ void NewGameInitData(void)
     ClearPokedexFlags();
     InitEventData();
     ClearTVShowData();
-    ResetGabbyAndTy();
     ClearBerryTrees();
     SetMoney(&gSaveBlock1Ptr->money, 3000);
     SetCoins(0);
     ResetGameStats();
-    InitSeedotSizeRecord();
-    InitLotadSizeRecord();
     gPartiesCount[B_TRAINER_PLAYER] = 0;
     ZeroPlayerPartyMons();
     ResetPokemonStorageSystem();
@@ -170,10 +165,7 @@ void NewGameInitData(void)
     ClearBag();
     NewGameInitPCItems();
     InitEasyChatPhrases();
-    SetMauvilleOldMan();
     InitDewfordTrend();
-    ResetFanClub();
-    ResetLotteryCorner();
     UpdateDailySeed();
 
     if (IS_FRLG)

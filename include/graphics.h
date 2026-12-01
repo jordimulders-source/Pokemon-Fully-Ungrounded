@@ -184,57 +184,6 @@ extern const u32 gBerryTag_Gfx[];
 extern const u32 gBerryTag_Tilemap[];
 
 // rayquaza scene gfx
-extern const u32 gRaySceneDuoFight_Groudon_Gfx[];
-extern const u32 gRaySceneDuoFight_GroudonShoulder_Gfx[];
-extern const u32 gRaySceneDuoFight_GroudonClaw_Gfx[];
-extern const u32 gRaySceneDuoFight_Kyogre_Gfx[];
-extern const u32 gRaySceneDuoFight_KyogrePectoralFin_Gfx[];
-extern const u32 gRaySceneDuoFight_KyogreDorsalFin_Gfx[];
-extern const u16 gRaySceneDuoFight_Groudon_Pal[];
-extern const u16 gRaySceneDuoFight_Kyogre_Pal[];
-extern const u32 gRaySceneDuoFight_Clouds_Gfx[];
-extern const u16 gRaySceneDuoFight_Clouds_Pal[];
-extern const u32 gRaySceneDuoFight_Clouds1_Tilemap[];
-extern const u32 gRaySceneDuoFight_Clouds2_Tilemap[];
-extern const u32 gRaySceneDuoFight_Clouds3_Tilemap[];
-extern const u32 gRaySceneTakesFlight_Smoke_Gfx[];
-extern const u16 gRaySceneTakesFlight_Smoke_Pal[];
-extern const u16 gRaySceneTakesFlight_Rayquaza_Pal[];
-extern const u32 gRaySceneTakesFlight_Bg_Gfx[];
-extern const u32 gRaySceneTakesFlight_Bg_Tilemap[];
-extern const u32 gRaySceneTakesFlight_Rayquaza_Gfx[];
-extern const u32 gRaySceneTakesFlight_Rayquaza_Tilemap[];
-extern const u32 gRaySceneDescends_Rayquaza_Gfx[];
-extern const u32 gRaySceneDescends_RayquazaTail_Gfx[];
-extern const u32 gRaySceneDescends_Light_Gfx[];
-extern const u32 gRaySceneDescends_Light_Tilemap[];
-extern const u32 gRaySceneDescends_Bg_Gfx[];
-extern const u32 gRaySceneDescends_Bg_Tilemap[];
-extern const u16 gRaySceneDescends_Bg_Pal[];
-extern const u32 gRaySceneCharges_Rayquaza_Gfx[];
-extern const u32 gRaySceneCharges_Streaks_Gfx[];
-extern const u32 gRaySceneCharges_Bg_Gfx[];
-extern const u32 gRaySceneCharges_Orbs_Tilemap[];
-extern const u32 gRaySceneCharges_Rayquaza_Tilemap[];
-extern const u32 gRaySceneCharges_Streaks_Tilemap[];
-extern const u32 gRaySceneCharges_Bg_Tilemap[];
-extern const u16 gRaySceneCharges_Bg_Pal[];
-extern const u32 gRaySceneChasesAway_Groudon_Gfx[];
-extern const u32 gRaySceneChasesAway_GroudonTail_Gfx[];
-extern const u32 gRaySceneChasesAway_Kyogre_Gfx[];
-extern const u32 gRaySceneChasesAway_Rayquaza_Gfx[];
-extern const u32 gRaySceneChasesAway_RayquazaTail_Gfx[];
-extern const u32 gRaySceneChasesAway_KyogreSplash_Gfx[];
-extern const u16 gRaySceneChasesAway_Groudon_Pal[];
-extern const u16 gRaySceneChasesAway_Kyogre_Pal[];
-extern const u16 gRaySceneChasesAway_Rayquaza_Pal[];
-extern const u16 gRaySceneChasesAway_KyogreSplash_Pal[];
-extern const u32 gRaySceneChasesAway_Bg_Tilemap[];
-extern const u32 gRaySceneChasesAway_Light_Tilemap[];
-extern const u32 gRaySceneChasesAway_Ring_Tilemap[];
-extern const u16 gRaySceneChasesAway_Bg_Pal[];
-extern const u32 gRaySceneChasesAway_Light_Gfx[];
-extern const u32 gRaySceneChasesAway_Ring_Gfx[];
 
 // Poké Balls
 extern const u32 gItemIcon_StrangeBall[];
@@ -3096,12 +3045,6 @@ extern const u32 gWallpaperTilemap_Horizontal[];
 extern const u16 gWallpaperPalettes_Horizontal[][16];
 
 // Cable Car
-extern const u32 gCableCarBg_Gfx[];
-extern const u16 gCableCarBg_Pal[];
-extern const u32 gCableCar_Gfx[];
-extern const u32 gCableCarDoor_Gfx[];
-extern const u32 gCableCarCable_Gfx[];
-extern const u16 gCableCar_Pal[];
 
 // Trade
 extern const u16 gTradeGba2_Pal[];

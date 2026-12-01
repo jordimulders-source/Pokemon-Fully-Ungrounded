@@ -1290,17 +1290,6 @@ static const u8 *const sPCNameStrings[] =
     gText_LogOff,
 };
 
-static const u8 *const sLilycoveSSTidalDestinations[SSTIDAL_SELECTION_COUNT] =
-{
-    [SSTIDAL_SELECTION_SLATEPORT]       = gText_SlateportCity,
-    [SSTIDAL_SELECTION_BATTLE_FRONTIER] = gText_BattleFrontier,
-    [SSTIDAL_SELECTION_SOUTHERN_ISLAND] = gText_SouthernIsland,
-    [SSTIDAL_SELECTION_NAVEL_ROCK]      = gText_NavelRock,
-    [SSTIDAL_SELECTION_FARAWAY_ISLAND]  = gText_FarawayIsland,
-    [SSTIDAL_SELECTION_FLOWER_PARADISE] = gText_FlowerParadise, // Project Grounded
-    [SSTIDAL_SELECTION_EXIT]            = gText_Exit,
-};
-
 static const u8 *const sSeagallopDestStrings[] = {
     [SEAGALLOP_VERMILION_CITY] = gText_Vermilion,
     [SEAGALLOP_ONE_ISLAND]     = gText_OneIsland,

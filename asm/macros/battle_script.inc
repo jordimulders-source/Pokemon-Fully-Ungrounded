@@ -1703,41 +1703,8 @@
 	callnative BS_PalaceFlavorText
 	.endm
 
-	.macro arenajudgmentwindow
-	callnative BS_ArenaJudgmentWindow
-	.endm
-
-	.macro arenaopponentmonlost
-	callnative BS_ArenaOpponentMonLost
-	.endm
-
-	.macro arenaplayermonlost
-	callnative BS_ArenaPlayerMonLost
-	.endm
-
-	.macro arenabothmonslost
-	callnative BS_ArenaBothMonsLost
-	.endm
-
 	.macro forfeityesnobox
 	callnative BS_ForfeitYesNoBox
-	.endm
-
-	.macro drawarenareftextbox
-	callnative BS_DrawArenaRefTextBox
-	.endm
-
-	.macro erasearenareftextbox
-	callnative BS_EraseArenaRefTextBox
-	.endm
-
-	.macro arenajudgmentstring id:req
-	callnative BS_ArenaJudgmentString
-	.byte \id
-	.endm
-
-	.macro arenawaitmessage
-	callnative BS_ArenaWaitMessage
 	.endm
 
 	.macro waitcry

@@ -10,7 +10,6 @@
 #define REMATCHES_COUNT 5
 
 #define TRAINERBATTLE_OPCODE_OFFSET 1  // 1 byte trainerbattle opcode
-#define FACILITYBATTLE_OPCODE_OFFSET 5 // 1 byte callnative opcode, 4 bytes func ptr
 
 struct RematchTrainer
 {
@@ -83,7 +82,8 @@ extern u16 gPartnerTrainerId;
 
 void BattleSetup_StartWildBattle(void);
 void BattleSetup_StartDoubleWildBattle(void);
-void BattleSetup_StartBattlePikeWildBattle(void);
+void SaveMultiBattlePartyOrder(void);
+void SaveMultiBattleParty(void);
 void BattleSetup_StartRoamerBattle(void);
 void StartWallyTutorialBattle(void);
 void BattleSetup_StartScriptedWildBattle(void);
@@ -100,9 +100,7 @@ void ChooseStarter(void);
 void SetMapVarsToTrainerA(void);
 void SetMapVarsToTrainerB(void);
 void ConfigureTrainerBattle(struct ScriptContext *ctx);
-void ConfigureFacilityTrainerBattle(u8 facility, const u8 *scriptEndPtr);
 void ConfigureApproachingTrainerBattle(struct ApproachingTrainer *approachingTrainer);
-void ConfigureApproachingFacilityTrainerBattle(struct ApproachingTrainer *ApproachingTrainer);
 bool32 GetTrainerFlagFromScriptPointer(const u8 *data);
 bool32 GetRematchFromScriptPointer(const u8 *data);
 void SetTrainerFacingDirection(void);

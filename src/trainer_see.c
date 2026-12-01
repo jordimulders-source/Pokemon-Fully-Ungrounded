@@ -12,9 +12,7 @@
 #include "sprite.h"
 #include "task.h"
 #include "trainer_see.h"
-#include "trainer_hill.h"
 #include "util.h"
-#include "battle_pyramid.h"
 #include "constants/battle_frontier.h"
 #include "constants/event_objects.h"
 #include "constants/event_object_movement.h"
@@ -497,11 +495,7 @@ bool8 CheckForTrainersWantingBattle(void)
 
     if (gNoOfApproachingTrainers > 0)
     {
-        if (InBattlePyramid() || InTrainerHillChallenge())
-            ConfigureApproachingFacilityTrainerBattle(gApproachingTrainers);
-        else
-            ConfigureApproachingTrainerBattle(gApproachingTrainers);
-            
+        ConfigureApproachingTrainerBattle(gApproachingTrainers);
         gTrainerApproachedPlayer = TRUE;
         gApproachingTrainerId = 0;
         return TRUE;
@@ -522,41 +516,21 @@ static u8 CheckTrainer(u8 objectEventId)
     if (approachDistance == 0)
         return 0;
 
-    if (InTrainerHill())
+    trainerBattlePtr = GetObjectEventScriptPointerByObjectEventId(objectEventId);
+    struct ScriptContext ctx;
+    if (RunScriptImmediatelyUntilEffect(SCREFF_V1 | SCREFF_SAVE | SCREFF_HARDWARE | SCREFF_TRAINERBATTLE, trainerBattlePtr, &ctx))
     {
-        trainerBattlePtr = GetTrainerHillTrainerScript();
-    }
-    else if (InBattlePyramid()) {
-        trainerBattlePtr = GetBattlePyramidTrainerScript();
+        if (*ctx.scriptPtr == SCR_OP_TRAINERBATTLE)
+            trainerBattlePtr = ctx.scriptPtr;
+        else
+            trainerBattlePtr = NULL;
     }
     else
     {
-        trainerBattlePtr = GetObjectEventScriptPointerByObjectEventId(objectEventId);
-        struct ScriptContext ctx;
-        if (RunScriptImmediatelyUntilEffect(SCREFF_V1 | SCREFF_SAVE | SCREFF_HARDWARE | SCREFF_TRAINERBATTLE, trainerBattlePtr, &ctx))
-        {
-            if (*ctx.scriptPtr == SCR_OP_TRAINERBATTLE)
-                trainerBattlePtr = ctx.scriptPtr;
-            else
-                trainerBattlePtr = NULL;
-        }
-        else
-        {
-            return 0; // no effect
-        }
+        return 0; // no effect
     }
 
-    if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
-    {
-        if (GetBattlePyramidTrainerFlag(objectEventId))
-            return 0;
-    }
-    else if (InTrainerHill())
-    {
-        if (GetHillTrainerFlag(objectEventId))
-            return 0;
-    }
-    else if (trainerBattlePtr)
+    if (trainerBattlePtr)
     {
         if (GetTrainerFlagFromScriptPointer(trainerBattlePtr))
         {
@@ -577,7 +551,7 @@ static u8 CheckTrainer(u8 objectEventId)
         numTrainers = 0xFF;
     }
 
-    if (trainerBattlePtr && !InTrainerHillChallenge() && !InBattlePyramid()) 
+    if (trainerBattlePtr)
     {
         TrainerBattleParameter *temp = (TrainerBattleParameter *)(trainerBattlePtr + 1);
         if (temp->params.isDoubleBattle)

@@ -332,3 +332,13 @@ Wel `FLAG_HIDE_*`-regels uit `data/scripts/new_game.inc` (158 stuks) die naar ve
 ## Schatting
 Stap 1–4: één sessie. Stap 5: één sessie (vooral linkerfouten). Stap 6–7: twee tot drie sessies (veel kleine
 beslissingen; geschikt voor 2–3 agents met elk eigen bestanden). Stap 8 wacht op Jordi.
+
+## Stap 8a (1 dec): Battle Frontier en Trainer Hill weg
+Jordi: "alles mag eruit". Weg: Tower, Dome, Palace, Arena, Factory, Pike, Pyramid (+ tas), Battle Tents, Frontier Pass,
+Battle Points, BP-winkels/Hyper Training (`bp_shop.c`), lounge/ruilhoek/Nature Girl/maniak/gokker, Apprentice,
+opgenomen gevechten afspelen (Frontier Pass), Frontier-kant van de trainerkaart (BP, symbolen-ster), Frontier-tv en
+Match Call-onderwerpen, Battle Tower-reporter, Trainer Hill, en het Arena-scheidsrechtersgedeelte van de gevechtsmotor.
+Bewust gebleven: SaveBlock-velden (`frontier`, `apprentices`, `trainerHill`), `BATTLE_TYPE_*`-vlaggen en de
+Palace-logica in de motor (dood maar onschadelijk), de overgangseffecten `B_TRANSITION_FRONTIER_*` (beeld), het opnemen
+van gevechten (link + testrunner), `trainer_hill.h` (alleen structs, voor de e-Reader), de Hoenn-tilesets. Multi battles
+uit scripts werken via `asm/macros/multi_battle.inc`. ROM: ±380 KB erbij.

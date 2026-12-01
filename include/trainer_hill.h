@@ -1,6 +1,8 @@
 #ifndef GUARD_TRAINER_HILL_H
 #define GUARD_TRAINER_HILL_H
 
+// Fully Ungrounded: de Trainer Hill is weg; alleen de structs blijven, voor de e-Reader-gegevens (ereader_helpers.c).
+
 #define DUMMY_HILL_MON { .nickname = __("$$$$$$$$$$$") }
 
 struct TrainerHillTrainer
@@ -40,35 +42,5 @@ struct TrainerHillChallenge
     u32 checksum; // A byte array sum of the floor data
     struct TrainerHillFloor floors[0]; // Floor data is assumed to follow, so this will be intentionally read out of bounds
 };
-
-extern u32 *gTrainerHillVBlankCounter;
-
-void CallTrainerHillFunction(void);
-void ResetTrainerHillResults(void);
-enum TrainerClassID GetTrainerHillOpponentClass(u16 trainerId);
-void GetTrainerHillTrainerName(u8 *dst, u16 trainerId);
-u8 GetTrainerHillTrainerFrontSpriteId(u16 trainerId);
-void InitTrainerHillBattleStruct(void);
-void FreeTrainerHillBattleStruct(void);
-void CopyTrainerHillTrainerText(u8 which, u16 trainerId);
-bool8 InTrainerHillChallenge(void);
-void PrintOnTrainerHillRecordsWindow(void);
-void LoadTrainerHillObjectEventTemplates(void);
-bool32 LoadTrainerHillFloorObjectEventScripts(void);
-void GenerateTrainerHillFloorLayout(u16 *mapArg);
-bool32 InTrainerHill(void);
-u8 GetCurrentTrainerHillMapId(void);
-const struct WarpEvent* SetWarpDestinationTrainerHill4F(void);
-const struct WarpEvent* SetWarpDestinationTrainerHillFinalFloor(u8 warpEventId);
-u16 LocalIdToHillTrainerId(u8 localId);
-bool8 GetHillTrainerFlag(u8 objectEventId);
-void SetHillTrainerFlag(void);
-const u8 *GetTrainerHillTrainerScript(void);
-void FillHillTrainerParty(void);
-void FillHillTrainersParties(void);
-u8 GetTrainerEncounterMusicIdInTrainerHill(u16 trainerId);
-u8 GetNumFloorsInTrainerHillChallenge(void);
-void TryLoadTrainerHillEReaderPalette(void);
-bool32 OnTrainerHillEReaderChallengeFloor(void);
 
 #endif // GUARD_TRAINER_HILL_H

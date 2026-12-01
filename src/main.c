@@ -22,7 +22,6 @@
 #include "text.h"
 #include "intro.h"
 #include "main.h"
-#include "trainer_hill.h"
 #include "test_runner.h"
 #include "constants/rgb.h"
 
@@ -62,6 +61,8 @@ const IntrFunc gIntrTableTemplate[] =
 
 #define INTR_COUNT ((int)(sizeof(gIntrTableTemplate)/sizeof(IntrFunc)))
 
+// Fully Ungrounded: stond in trainer_hill.c; de VBlank-teller blijft voor de Trainer Tower (FRLG)
+EWRAM_DATA u32 *gTrainerHillVBlankCounter = NULL;
 COMMON_DATA u16 gKeyRepeatStartDelay = 0;
 COMMON_DATA bool8 gLinkTransferringData = 0;
 COMMON_DATA struct Main gMain = {0};

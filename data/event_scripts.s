@@ -2,10 +2,8 @@
 #include "config/battle.h"
 #include "config/item.h"
 #include "constants/global.h"
-#include "constants/apprentice.h"
 #include "constants/apricorn_tree.h"
 #include "constants/battle.h"
-#include "constants/battle_arena.h"
 #include "constants/battle_dome.h"
 #include "constants/battle_factory.h"
 #include "constants/battle_frontier.h"
@@ -13,8 +11,6 @@
 #include "constants/battle_pike.h"
 #include "constants/battle_pyramid.h"
 #include "constants/battle_special.h"
-#include "constants/battle_tent.h"
-#include "constants/battle_tower.h"
 #include "constants/berry.h"
 #include "constants/cable_club.h"
 #include "constants/coins.h"
@@ -35,7 +31,6 @@
 #include "constants/field_weather.h"
 #include "constants/flags.h"
 #include "constants/follower_npc.h"
-#include "constants/frontier_util.h"
 #include "constants/game_stat.h"
 #include "constants/item.h"
 #include "constants/items.h"
@@ -469,6 +464,10 @@ gText_UndergoingAdjustments::
 	.string "It appears to be undergoing\n"
 	.string "adjustments…$"
 
+@ Fully Ungrounded: stond in een Battle Tower-kaartscript; de gevechtscode (link) gebruikt hem nog
+gText_LinkStandby3::
+	.string "Link standby…$"
+
 @ Unused
 gText_SorryTradeCenterInspections::
 	.string "I'm terribly sorry. The TRADE CENTER\n"
@@ -695,14 +694,9 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/cave_hole.inc"
 	.include "data/scripts/lilycove_lady.inc"
 	.include "data/text/match_call.inc"
-	.include "data/scripts/apprentice.inc"
-	.include "data/text/apprentice.inc"
-	.include "data/scripts/battle_pike.inc"
 	.include "data/text/blend_master.inc"
-	.include "data/text/battle_tent.inc"
 	.include "data/text/move_tutors.inc"
 	.include "data/scripts/move_tutors.inc"
-	.include "data/scripts/trainer_hill.inc"
 	.include "data/scripts/test_signpost.inc"
 	.include "data/scripts/follower.inc"
 	.include "data/text/save.inc"
@@ -710,7 +704,6 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/text/burglar.inc"
 	.include "data/text/grounded_gifts.inc"
 	.include "data/scripts/dexnav.inc"
-	.include "data/scripts/battle_frontier.inc"
 	.include "data/scripts/apricorn_tree.inc"
 	.include "data/scripts/map_compat_stubs.inc" @ Fully Ungrounded: stubs voor labels uit verdwenen kaarten (map_compat.py)
 	.include "data/maps/StartTown/scripts.inc"

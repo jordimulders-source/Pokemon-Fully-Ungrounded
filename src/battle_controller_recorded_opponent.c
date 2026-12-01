@@ -5,11 +5,9 @@
 #include "battle_interface.h"
 #include "battle_message.h"
 #include "battle_setup.h"
-#include "battle_tower.h"
 #include "battle_tv.h"
 #include "bg.h"
 #include "data.h"
-#include "frontier_util.h"
 #include "item_menu.h"
 #include "item_use.h"
 #include "link.h"
@@ -300,9 +298,9 @@ static void RecordedOpponentHandleDrawTrainerPic(enum BattlerId battler)
         if (gBattleTypeFlags & BATTLE_TYPE_BATTLE_TOWER)
         {
             if (position == B_POSITION_OPPONENT_LEFT)
-                trainerPicId = GetFrontierTrainerFrontSpriteId(TRAINER_BATTLE_PARAM.opponentA);
+                trainerPicId = GetTrainerPicFromId(TRAINER_BATTLE_PARAM.opponentA);
             else
-                trainerPicId = GetFrontierTrainerFrontSpriteId(TRAINER_BATTLE_PARAM.opponentB);
+                trainerPicId = GetTrainerPicFromId(TRAINER_BATTLE_PARAM.opponentB);
         }
         else
         {

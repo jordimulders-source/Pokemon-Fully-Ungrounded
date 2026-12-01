@@ -3,7 +3,6 @@
 #include "constants/global.h"
 #include "constants/battle.h"
 #include "constants/pokemon.h"
-#include "constants/battle_arena.h"
 #include "constants/battle_move_resolution.h"
 #include "constants/battle_stat_change.h"
 #include "constants/battle_script_commands.h"
@@ -5791,107 +5790,6 @@ BattleScript_PalaceEndFlavorText::
 
 BattleScript_PalacePrintFlavorText::
 	call BattleScript_PalacePrintFlavorTextRet
-	end
-
-BattleScript_ArenaTurnBeginningRet::
-	waitcry
-	volumedown
-	playse SE_ARENA_TIMEUP1
-	pause 8
-	playse SE_ARENA_TIMEUP1
-	drawarenareftextbox
-	arenajudgmentstring B_MSG_REF_COMMENCE_BATTLE
-	arenawaitmessage
-	pause B_WAIT_TIME_LONG
-	erasearenareftextbox
-	volumeup
-	return
-
-BattleScript_ArenaTurnBeginning::
-	call BattleScript_ArenaTurnBeginningRet
-	end
-
-BattleScript_ArenaDoJudgment::
-	makevisible BS_PLAYER1
-	waitstate
-	makevisible BS_OPPONENT1
-	waitstate
-	volumedown
-	playse SE_ARENA_TIMEUP1
-	pause 8
-	playse SE_ARENA_TIMEUP1
-	pause B_WAIT_TIME_LONG
-	drawarenareftextbox
-	arenajudgmentstring B_MSG_REF_THATS_IT
-	arenawaitmessage
-	pause B_WAIT_TIME_LONG
-	setbyte gBattleCommunication, 0  @ Reset state for arenajudgmentwindow
-	arenajudgmentwindow
-	pause B_WAIT_TIME_LONG
-	arenajudgmentwindow
-	arenajudgmentstring B_MSG_REF_JUDGE_MIND
-	arenawaitmessage
-	arenajudgmentwindow
-	arenajudgmentstring B_MSG_REF_JUDGE_SKILL
-	arenawaitmessage
-	arenajudgmentwindow
-	arenajudgmentstring B_MSG_REF_JUDGE_BODY
-	arenawaitmessage
-	arenajudgmentwindow
-	jumpifbyte CMP_EQUAL, gBattleCommunication + 1, ARENA_RESULT_PLAYER_LOST, BattleScript_ArenaJudgmentPlayerLoses
-	jumpifbyte CMP_EQUAL, gBattleCommunication + 1, ARENA_RESULT_TIE, BattleScript_ArenaJudgmentDraw
-@ ARENA_RESULT_PLAYER_WON
-	arenajudgmentstring B_MSG_REF_PLAYER_WON
-	arenawaitmessage
-	arenajudgmentwindow
-	erasearenareftextbox
-	printstring STRINGID_DEFEATEDOPPONENTBYREFEREE
-	waitmessage B_WAIT_TIME_LONG
-	undodynamax BS_OPPONENT1
-	playfaintcry BS_OPPONENT1
-	waitcry
-	dofaintanimation BS_OPPONENT1
-	cleareffectsonfaint BS_OPPONENT1
-	waitanimation
-	arenaopponentmonlost
-	end
-
-BattleScript_ArenaJudgmentPlayerLoses:
-	arenajudgmentstring B_MSG_REF_OPPONENT_WON
-	arenawaitmessage
-	arenajudgmentwindow
-	erasearenareftextbox
-	printstring STRINGID_LOSTTOOPPONENTBYREFEREE
-	waitmessage B_WAIT_TIME_LONG
-	undodynamax BS_PLAYER1
-	playfaintcry BS_PLAYER1
-	waitcry
-	dofaintanimation BS_PLAYER1
-	cleareffectsonfaint BS_PLAYER1
-	waitanimation
-	arenaplayermonlost
-	end
-
-BattleScript_ArenaJudgmentDraw:
-	arenajudgmentstring B_MSG_REF_DRAW
-	arenawaitmessage
-	arenajudgmentwindow
-	erasearenareftextbox
-	printstring STRINGID_TIEDOPPONENTBYREFEREE
-	waitmessage B_WAIT_TIME_LONG
-	arenabothmonslost
-	undodynamax BS_PLAYER1
-	playfaintcry BS_PLAYER1
-	waitcry
-	dofaintanimation BS_PLAYER1
-	cleareffectsonfaint BS_PLAYER1
-	waitanimation
-	undodynamax BS_OPPONENT1
-	playfaintcry BS_OPPONENT1
-	waitcry
-	dofaintanimation BS_OPPONENT1
-	cleareffectsonfaint BS_OPPONENT1
-	waitanimation
 	end
 
 BattleScript_AskIfWantsToForfeitMatch::

@@ -14,7 +14,6 @@
 #include "field_message_box.h"
 #include "easy_chat.h"
 #include "battle.h"
-#include "battle_tower.h"
 #include "contest.h"
 #include "item.h"
 #include "link.h"
@@ -35,7 +34,6 @@
 #include "tv.h"
 #include "pokeball.h"
 #include "data.h"
-#include "frontier_util.h"
 #include "constants/battle_frontier.h"
 #include "constants/contest.h"
 #include "constants/decorations.h"
@@ -116,7 +114,6 @@ static void InterviewAfter_FanClubLetter(void);
 static void InterviewAfter_RecentHappenings(void);
 static void InterviewAfter_PkmnFanClubOpinions(void);
 static void InterviewAfter_BravoTrainerPokemonProfile(void);
-static void InterviewAfter_BravoTrainerBattleTowerProfile(void);
 static void InterviewAfter_ContestLiveUpdates(void);
 static void InitWorldOfMastersShowAttempt(void);
 static void TryPutPokemonTodayFailedOnTheAir(void);
@@ -147,7 +144,6 @@ static void DoTVShowPokemonFanClubOpinions(void);
 static void DoTVShowDummiedOut(void);
 static void DoTVShowPokemonNewsMassOutbreak(void);
 static void DoTVShowBravoTrainerPokemonProfile(void);
-static void DoTVShowBravoTrainerBattleTower(void);
 static void DoTVShowPokemonTodaySuccessfulCapture(void);
 static void DoTVShowTodaysSmartShopper(void);
 static void DoTVShowTheNameRaterShow(void);
@@ -168,7 +164,6 @@ static void DoTVShowThePokemonBattleSeminar(void);
 static void DoTVShowTrainerFanClubSpecial(void);
 static void DoTVShowTrainerFanClub(void);
 static void DoTVShowSpotTheCuties(void);
-static void DoTVShowPokemonNewsBattleFrontier(void);
 static void DoTVShowWhatsNo1InHoennToday(void);
 static void DoTVShowSecretBaseSecrets(void);
 static void DoTVShowSafariFanClub(void);
@@ -301,24 +296,6 @@ static const u8 *const sTV3CheersForPokeblocksTextGroup[] = {
     gTV3CheersForPokeblocksText03,
     gTV3CheersForPokeblocksText04,
     gTV3CheersForPokeblocksText05
-};
-
-static const u8 *const sTVBravoTrainerBattleTowerTextGroup[] = {
-    [BRAVOTOWER_STATE_INTRO]                = BravoTrainerBattleTower_Text_Intro,
-    [BRAVOTOWER_STATE_NEW_RECORD]           = BravoTrainerBattleTower_Text_NewRecord,
-    [BRAVOTOWER_STATE_LOST]                 = BravoTrainerBattleTower_Text_Lost,
-    [BRAVOTOWER_STATE_WON]                  = BravoTrainerBattleTower_Text_Won,
-    [BRAVOTOWER_STATE_LOST_FINAL]           = BravoTrainerBattleTower_Text_LostFinal,
-    [BRAVOTOWER_STATE_SATISFIED]            = BravoTrainerBattleTower_Text_Satisfied,
-    [BRAVOTOWER_STATE_UNSATISFIED]          = BravoTrainerBattleTower_Text_Unsatisfied,
-    [BRAVOTOWER_STATE_UNUSED_1]             = BravoTrainerBattleTower_Text_None1,
-    [BRAVOTOWER_STATE_UNUSED_2]             = BravoTrainerBattleTower_Text_None2,
-    [BRAVOTOWER_STATE_UNUSED_3]             = BravoTrainerBattleTower_Text_None3,
-    [BRAVOTOWER_STATE_UNUSED_4]             = BravoTrainerBattleTower_Text_None4,
-    [BRAVOTOWER_STATE_RESPONSE]             = BravoTrainerBattleTower_Text_Response,
-    [BRAVOTOWER_STATE_RESPONSE_SATISFIED]   = BravoTrainerBattleTower_Text_ResponseSatisfied,
-    [BRAVOTOWER_STATE_RESPONSE_UNSATISFIED] = BravoTrainerBattleTower_Text_ResponseUnsatisfied,
-    [BRAVOTOWER_STATE_OUTRO]                = BravoTrainerBattleTower_Text_Outro
 };
 
 static const u8 *const sTVContestLiveUpdatesTextGroup[] = {
@@ -543,28 +520,6 @@ static const u8 *const sTVCutiesTextGroup[] = {
     [SPOTCUTIES_STATE_RIBBON_ARTIST]   = TVSpotTheCuties_Text_RibbonArtist,
     [SPOTCUTIES_STATE_RIBBON_EFFORT]   = TVSpotTheCuties_Text_RibbonEffort,
     [SPOTCUTIES_STATE_OUTRO]           = TVSpotTheCuties_Text_Outro
-};
-
-static const u8 *const sTVPokemonNewsBattleFrontierTextGroup[] = {
-    gTVPokemonNewsBattleFrontierText00,
-    gTVPokemonNewsBattleFrontierText01,
-    gTVPokemonNewsBattleFrontierText02,
-    gTVPokemonNewsBattleFrontierText03,
-    gTVPokemonNewsBattleFrontierText04,
-    gTVPokemonNewsBattleFrontierText05,
-    gTVPokemonNewsBattleFrontierText06,
-    gTVPokemonNewsBattleFrontierText07,
-    gTVPokemonNewsBattleFrontierText08,
-    gTVPokemonNewsBattleFrontierText09,
-    gTVPokemonNewsBattleFrontierText10,
-    gTVPokemonNewsBattleFrontierText11,
-    gTVPokemonNewsBattleFrontierText12,
-    gTVPokemonNewsBattleFrontierText13,
-    gTVPokemonNewsBattleFrontierText14,
-    gTVPokemonNewsBattleFrontierText15,
-    gTVPokemonNewsBattleFrontierText16,
-    gTVPokemonNewsBattleFrontierText17,
-    gTVPokemonNewsBattleFrontierText18
 };
 
 static const u8 *const sTVWhatsNo1InHoennTodayTextGroup[] = {
@@ -938,9 +893,6 @@ void InterviewAfter(void)
         break;
     case TVSHOW_BRAVO_TRAINER_POKEMON_PROFILE:
         InterviewAfter_BravoTrainerPokemonProfile();
-        break;
-    case TVSHOW_BRAVO_TRAINER_BATTLE_TOWER_PROFILE:
-        InterviewAfter_BravoTrainerBattleTowerProfile();
         break;
     case TVSHOW_CONTEST_LIVE_UPDATES:
         InterviewAfter_ContestLiveUpdates();
@@ -1316,30 +1268,6 @@ void BravoTrainerPokemonProfile_BeforeInterview2(u8 contestStandingPlace)
     }
 }
 
-static void InterviewAfter_BravoTrainerBattleTowerProfile(void)
-{
-    TVShow *show = &gSaveBlock1Ptr->tvShows[sCurTVShowSlot];
-    show->bravoTrainerTower.kind = TVSHOW_BRAVO_TRAINER_BATTLE_TOWER_PROFILE;
-    show->bravoTrainerTower.active = TRUE;
-    StringCopy(show->bravoTrainerTower.playerName, gSaveBlock2Ptr->playerName);
-    StringCopy(show->bravoTrainerTower.opponentName, gSaveBlock2Ptr->frontier.towerInterview.opponentName);
-    show->bravoTrainerTower.species = gSaveBlock2Ptr->frontier.towerInterview.playerSpecies;
-    show->bravoTrainerTower.defeatedSpecies = gSaveBlock2Ptr->frontier.towerInterview.opponentSpecies;
-    show->bravoTrainerTower.numFights = GetCurrentBattleTowerWinStreak(gSaveBlock2Ptr->frontier.towerLvlMode, 0);
-    show->bravoTrainerTower.wonTheChallenge = gSaveBlock2Ptr->frontier.towerBattleOutcome;
-    if (gSaveBlock2Ptr->frontier.towerLvlMode == FRONTIER_LVL_50)
-        show->bravoTrainerTower.btLevel = FRONTIER_MAX_LEVEL_50;
-    else
-        show->bravoTrainerTower.btLevel = FRONTIER_MAX_LEVEL_OPEN;
-    show->bravoTrainerTower.interviewResponse = gSpecialVar_0x8004;
-    StorePlayerIdInNormalShow(show);
-    show->bravoTrainerTower.playerLanguage = gGameLanguage;
-    if (show->bravoTrainerTower.playerLanguage == LANGUAGE_JAPANESE || gSaveBlock2Ptr->frontier.towerInterview.opponentLanguage == LANGUAGE_JAPANESE)
-        show->bravoTrainerTower.opponentLanguage = LANGUAGE_JAPANESE;
-    else
-        show->bravoTrainerTower.opponentLanguage = gSaveBlock2Ptr->frontier.towerInterview.opponentLanguage;
-}
-
 void TryPutSmartShopperOnAir(void)
 {
     TVShow *show;
@@ -1649,15 +1577,7 @@ void TryPutTodaysRivalTrainerOnAir(void)
         show->rivalTrainer.mapLayoutId = gMapHeader.mapLayoutId;
         show->rivalTrainer.nSilverSymbols = 0;
         show->rivalTrainer.nGoldSymbols = 0;
-        for (i = 0; i < NUM_FRONTIER_FACILITIES; i++)
-        {
-            if (FlagGet(gFrontierBrainInfo[i].silverSymbolFlag) == TRUE)
-                show->rivalTrainer.nSilverSymbols++;
-
-            if (FlagGet(gFrontierBrainInfo[i].goldSymbolFlag) == TRUE)
-                show->rivalTrainer.nGoldSymbols++;
-        }
-        show->rivalTrainer.battlePoints = gSaveBlock2Ptr->frontier.battlePoints;
+        show->rivalTrainer.battlePoints = 0; // Fully Ungrounded: geen Battle Frontier meer
         StringCopy(show->rivalTrainer.playerName, gSaveBlock2Ptr->playerName);
         StorePlayerIdInRecordMixShow(show);
         show->rivalTrainer.language = gGameLanguage;
@@ -2122,82 +2042,6 @@ bool8 ShouldHideFanClubInterviewer(void)
 #endif //FREE_LINK_BATTLE_RECORDS
 
     return FALSE;
-}
-
-bool8 ShouldAirFrontierTVShow(void)
-{
-    u32 playerId;
-    u8 showIdx;
-    TVShow *shows;
-
-    if (IsRecordMixShowAlreadySpawned(TVSHOW_FRONTIER, FALSE) == TRUE)
-    {
-        shows = gSaveBlock1Ptr->tvShows;
-        playerId = GetPlayerIDAsU32();
-        for (showIdx = NUM_NORMAL_TVSHOW_SLOTS; showIdx < LAST_TVSHOW_IDX; showIdx++)
-        {
-            if (shows[showIdx].common.kind == TVSHOW_FRONTIER && (playerId & 0xFF) == shows[showIdx].common.trainerIdLo && ((playerId >> 8) & 0xFF) == shows[showIdx].common.trainerIdHi)
-            {
-                DeleteTVShowInArrayByIdx(gSaveBlock1Ptr->tvShows, showIdx);
-                CompactTVShowArray(gSaveBlock1Ptr->tvShows);
-                return TRUE;
-            }
-        }
-    }
-    sCurTVShowSlot = FindFirstEmptyRecordMixTVShowSlot(gSaveBlock1Ptr->tvShows);
-    if (sCurTVShowSlot == -1)
-        return FALSE;
-
-    return TRUE;
-}
-
-void TryPutFrontierTVShowOnAir(u16 winStreak, u8 facilityAndMode)
-{
-    TVShow *show;
-
-    sCurTVShowSlot = FindFirstEmptyRecordMixTVShowSlot(gSaveBlock1Ptr->tvShows);
-    if (sCurTVShowSlot != -1)
-    {
-        show = &gSaveBlock1Ptr->tvShows[sCurTVShowSlot];
-        show->frontier.kind = TVSHOW_FRONTIER;
-        show->frontier.active = FALSE; // NOTE: Show is not active until passed via Record Mix.
-        StringCopy(show->frontier.playerName, gSaveBlock2Ptr->playerName);
-        show->frontier.winStreak = winStreak;
-        show->frontier.facilityAndMode = facilityAndMode;
-        switch (facilityAndMode)
-        {
-        case FRONTIER_SHOW_TOWER_SINGLES:
-        case FRONTIER_SHOW_DOME_SINGLES:
-        case FRONTIER_SHOW_DOME_DOUBLES:
-        case FRONTIER_SHOW_FACTORY_SINGLES:
-        case FRONTIER_SHOW_FACTORY_DOUBLES:
-        case FRONTIER_SHOW_PIKE:
-        case FRONTIER_SHOW_ARENA:
-        case FRONTIER_SHOW_PALACE_SINGLES:
-        case FRONTIER_SHOW_PALACE_DOUBLES:
-        case FRONTIER_SHOW_PYRAMID:
-            show->frontier.species1 = GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES);
-            show->frontier.species2 = GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_SPECIES);
-            show->frontier.species3 = GetMonData(&gParties[B_TRAINER_PLAYER][2], MON_DATA_SPECIES);
-            break;
-        case FRONTIER_SHOW_TOWER_DOUBLES:
-            show->frontier.species1 = GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES);
-            show->frontier.species2 = GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_SPECIES);
-            show->frontier.species3 = GetMonData(&gParties[B_TRAINER_PLAYER][2], MON_DATA_SPECIES);
-            show->frontier.species4 = GetMonData(&gParties[B_TRAINER_PLAYER][3], MON_DATA_SPECIES);
-            break;
-        case FRONTIER_SHOW_TOWER_MULTIS:
-            show->frontier.species1 = GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES);
-            show->frontier.species2 = GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_SPECIES);
-            break;
-        case FRONTIER_SHOW_TOWER_LINK_MULTIS:
-            show->frontier.species1 = GetMonData(GetSavedPlayerPartyMon(gSaveBlock2Ptr->frontier.selectedPartyMons[0] - 1), MON_DATA_SPECIES);
-            show->frontier.species2 = GetMonData(GetSavedPlayerPartyMon(gSaveBlock2Ptr->frontier.selectedPartyMons[1] - 1), MON_DATA_SPECIES);
-            break;
-        }
-        StorePlayerIdInRecordMixShow(show);
-        show->frontier.language = gGameLanguage;
-    }
 }
 
 void TryPutSecretBaseSecretsOnAir(void)
@@ -3129,13 +2973,6 @@ void GetMomOrDadStringForTVMessage(void)
     }
 }
 
-void HideBattleTowerReporter(void)
-{
-    VarSet(VAR_BRAVO_TRAINER_BATTLE_TOWER_ON, 0);
-    RemoveObjectEventByLocalIdAndMap(LOCALID_TOWER_LOBBY_REPORTER, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
-    FlagSet(FLAG_HIDE_BATTLE_TOWER_REPORTER);
-}
-
 void ReceiveTvShowsData(void *src, u32 size, u8 playersLinkId)
 {
     u8 i;
@@ -3910,9 +3747,6 @@ void DoTVShow(void)
         case TVSHOW_BRAVO_TRAINER_POKEMON_PROFILE:
             DoTVShowBravoTrainerPokemonProfile();
             break;
-        case TVSHOW_BRAVO_TRAINER_BATTLE_TOWER_PROFILE:
-            DoTVShowBravoTrainerBattleTower();
-            break;
         case TVSHOW_POKEMON_TODAY_CAUGHT:
             DoTVShowPokemonTodaySuccessfulCapture();
             break;
@@ -3972,9 +3806,6 @@ void DoTVShow(void)
             break;
         case TVSHOW_CUTIES:
             DoTVShowSpotTheCuties();
-            break;
-        case TVSHOW_FRONTIER:
-            DoTVShowPokemonNewsBattleFrontier();
             break;
         case TVSHOW_NUMBER_ONE:
             DoTVShowWhatsNo1InHoennToday();
@@ -4062,104 +3893,6 @@ static void DoTVShowBravoTrainerPokemonProfile(void)
         break;
     }
     ShowFieldMessage(sTVBravoTrainerTextGroup[state]);
-}
-
-// This is the TV show triggered by accepting the reporter's interview in the lobby of Battle Tower.
-// The reporter had asked the player if they were satisfied or not with the challenge, and then asked
-// for a one word Easy Chat description of their feelings about the challenge.
-static void DoTVShowBravoTrainerBattleTower(void)
-{
-    TVShow *show;
-    u8 state;
-
-    show = &gSaveBlock1Ptr->tvShows[gSpecialVar_0x8004];
-    gSpecialVar_Result = FALSE;
-    state = sTVShowState;
-    switch (state)
-    {
-    case BRAVOTOWER_STATE_INTRO:
-        TVShowConvertInternationalString(gStringVar1, show->bravoTrainerTower.playerName, show->bravoTrainerTower.playerLanguage);
-        StringCopy(gStringVar2, GetSpeciesName(show->bravoTrainerTower.species));
-        if (show->bravoTrainerTower.numFights >= FRONTIER_STAGES_PER_CHALLENGE)
-            sTVShowState = BRAVOTOWER_STATE_NEW_RECORD;
-        else
-            sTVShowState = BRAVOTOWER_STATE_LOST;
-        break;
-    case BRAVOTOWER_STATE_NEW_RECORD:
-        // The TV show states a "new record" was achieved as long as all the battles in the challenge were attempted,
-        // regardless of any previous records or whether the final battle was won or lost.
-        if (show->bravoTrainerTower.btLevel == FRONTIER_MAX_LEVEL_50)
-            StringCopy(gStringVar1, gText_Lv50);
-        else
-            StringCopy(gStringVar1, gText_OpenLevel);
-        ConvertIntToDecimalString(1, show->bravoTrainerTower.numFights);
-        if (show->bravoTrainerTower.wonTheChallenge == TRUE)
-            sTVShowState = BRAVOTOWER_STATE_WON;
-        else
-            sTVShowState = BRAVOTOWER_STATE_LOST_FINAL;
-        break;
-    case BRAVOTOWER_STATE_LOST:
-        TVShowConvertInternationalString(gStringVar1, show->bravoTrainerTower.opponentName, show->bravoTrainerTower.opponentLanguage);
-        ConvertIntToDecimalString(1, show->bravoTrainerTower.numFights + 1);
-        if (show->bravoTrainerTower.interviewResponse == 0)
-            sTVShowState = BRAVOTOWER_STATE_SATISFIED;
-        else
-            sTVShowState = BRAVOTOWER_STATE_UNSATISFIED;
-        break;
-    case BRAVOTOWER_STATE_WON:
-        TVShowConvertInternationalString(gStringVar1, show->bravoTrainerTower.opponentName, show->bravoTrainerTower.opponentLanguage);
-        StringCopy(gStringVar2, GetSpeciesName(show->bravoTrainerTower.defeatedSpecies));
-        if (show->bravoTrainerTower.interviewResponse == 0)
-            sTVShowState = BRAVOTOWER_STATE_SATISFIED;
-        else
-            sTVShowState = BRAVOTOWER_STATE_UNSATISFIED;
-        break;
-    case BRAVOTOWER_STATE_LOST_FINAL:
-        TVShowConvertInternationalString(gStringVar1, show->bravoTrainerTower.opponentName, show->bravoTrainerTower.opponentLanguage);
-        StringCopy(gStringVar2, GetSpeciesName(show->bravoTrainerTower.defeatedSpecies));
-        if (show->bravoTrainerTower.interviewResponse == 0)
-            sTVShowState = BRAVOTOWER_STATE_SATISFIED;
-        else
-            sTVShowState = BRAVOTOWER_STATE_UNSATISFIED;
-        break;
-    case BRAVOTOWER_STATE_SATISFIED:
-        TVShowConvertInternationalString(gStringVar1, show->bravoTrainerTower.opponentName, show->bravoTrainerTower.opponentLanguage);
-        sTVShowState = BRAVOTOWER_STATE_RESPONSE;
-        break;
-    case BRAVOTOWER_STATE_UNSATISFIED:
-        TVShowConvertInternationalString(gStringVar1, show->bravoTrainerTower.opponentName, show->bravoTrainerTower.opponentLanguage);
-        sTVShowState = BRAVOTOWER_STATE_RESPONSE;
-        break;
-    case BRAVOTOWER_STATE_UNUSED_1:
-        sTVShowState = BRAVOTOWER_STATE_RESPONSE;
-        break;
-    case BRAVOTOWER_STATE_UNUSED_2:
-    case BRAVOTOWER_STATE_UNUSED_3:
-    case BRAVOTOWER_STATE_UNUSED_4:
-        TVShowConvertInternationalString(gStringVar1, show->bravoTrainerTower.playerName, show->bravoTrainerTower.playerLanguage);
-        sTVShowState = BRAVOTOWER_STATE_RESPONSE;
-        break;
-    case BRAVOTOWER_STATE_RESPONSE:
-        CopyEasyChatWord(gStringVar1, show->bravoTrainerTower.words[0]);
-        if (show->bravoTrainerTower.interviewResponse == 0)
-            sTVShowState = BRAVOTOWER_STATE_RESPONSE_SATISFIED;
-        else
-            sTVShowState = BRAVOTOWER_STATE_RESPONSE_UNSATISFIED;
-        break;
-    case BRAVOTOWER_STATE_RESPONSE_SATISFIED:
-    case BRAVOTOWER_STATE_RESPONSE_UNSATISFIED:
-        CopyEasyChatWord(gStringVar1, show->bravoTrainerTower.words[0]);
-        TVShowConvertInternationalString(gStringVar2, show->bravoTrainerTower.playerName, show->bravoTrainerTower.playerLanguage);
-        TVShowConvertInternationalString(gStringVar3, show->bravoTrainerTower.opponentName, show->bravoTrainerTower.opponentLanguage);
-        sTVShowState = BRAVOTOWER_STATE_OUTRO;
-        break;
-    case BRAVOTOWER_STATE_OUTRO:
-        TVShowConvertInternationalString(gStringVar1, show->bravoTrainerTower.playerName, show->bravoTrainerTower.playerLanguage);
-        StringCopy(gStringVar2, GetSpeciesName(show->bravoTrainerTower.species));
-        TVShowDone();
-        break;
-    }
-    ShowFieldMessage(sTVBravoTrainerBattleTowerTextGroup[state]);
 }
 
 static void DoTVShowTodaysSmartShopper(void)
@@ -5965,154 +5698,6 @@ static void DoTVShowSpotTheCuties(void)
         TVShowDone();
     }
     ShowFieldMessage(sTVCutiesTextGroup[state]);
-}
-
-static void DoTVShowPokemonNewsBattleFrontier(void)
-{
-    TVShow *show;
-    u8 state;
-
-    show = &gSaveBlock1Ptr->tvShows[gSpecialVar_0x8004];
-    gSpecialVar_Result = FALSE;
-    state = sTVShowState;
-    switch (state)
-    {
-    case 0:
-        switch (show->frontier.facilityAndMode)
-        {
-        case 1:
-            sTVShowState = 1;
-            break;
-        case 2:
-            sTVShowState = 2;
-            break;
-        case 3:
-            sTVShowState = 3;
-            break;
-        case 4:
-            sTVShowState = 4;
-            break;
-        case 5:
-            sTVShowState = 5;
-            break;
-        case 6:
-            sTVShowState = 6;
-            break;
-        case 7:
-            sTVShowState = 7;
-            break;
-        case 8:
-            sTVShowState = 8;
-            break;
-        case 9:
-            sTVShowState = 9;
-            break;
-        case 10:
-            sTVShowState = 10;
-            break;
-        case 11:
-            sTVShowState = 11;
-            break;
-        case 12:
-            sTVShowState = 12;
-            break;
-        case 13:
-            sTVShowState = 13;
-            break;
-        }
-        break;
-    case 1:
-        TVShowConvertInternationalString(gStringVar1, show->frontier.playerName, show->frontier.language);
-        ConvertIntToDecimalString(1, show->frontier.winStreak);
-        sTVShowState = 14;
-        break;
-    case 2:
-        TVShowConvertInternationalString(gStringVar1, show->frontier.playerName, show->frontier.language);
-        ConvertIntToDecimalString(1, show->frontier.winStreak);
-        sTVShowState = 16;
-        break;
-    case 3:
-        TVShowConvertInternationalString(gStringVar1, show->frontier.playerName, show->frontier.language);
-        ConvertIntToDecimalString(1, show->frontier.winStreak);
-        sTVShowState = 15;
-        break;
-    case 4:
-        TVShowConvertInternationalString(gStringVar1, show->frontier.playerName, show->frontier.language);
-        ConvertIntToDecimalString(1, show->frontier.winStreak);
-        sTVShowState = 15;
-        break;
-    case 5:
-        TVShowConvertInternationalString(gStringVar1, show->frontier.playerName, show->frontier.language);
-        ConvertIntToDecimalString(1, show->frontier.winStreak);
-        sTVShowState = 14;
-        break;
-    case 6:
-        TVShowConvertInternationalString(gStringVar1, show->frontier.playerName, show->frontier.language);
-        ConvertIntToDecimalString(1, show->frontier.winStreak);
-        sTVShowState = 14;
-        break;
-    case 7:
-        TVShowConvertInternationalString(gStringVar1, show->frontier.playerName, show->frontier.language);
-        ConvertIntToDecimalString(1, show->frontier.winStreak);
-        sTVShowState = 14;
-        break;
-    case 8:
-        TVShowConvertInternationalString(gStringVar1, show->frontier.playerName, show->frontier.language);
-        ConvertIntToDecimalString(1, show->frontier.winStreak);
-        sTVShowState = 14;
-        break;
-    case 9:
-        TVShowConvertInternationalString(gStringVar1, show->frontier.playerName, show->frontier.language);
-        ConvertIntToDecimalString(1, show->frontier.winStreak);
-        sTVShowState = 14;
-        break;
-    case 10:
-        TVShowConvertInternationalString(gStringVar1, show->frontier.playerName, show->frontier.language);
-        ConvertIntToDecimalString(1, show->frontier.winStreak);
-        sTVShowState = 14;
-        break;
-    case 11:
-        TVShowConvertInternationalString(gStringVar1, show->frontier.playerName, show->frontier.language);
-        ConvertIntToDecimalString(1, show->frontier.winStreak);
-        sTVShowState = 14;
-        break;
-    case 12:
-        TVShowConvertInternationalString(gStringVar1, show->frontier.playerName, show->frontier.language);
-        ConvertIntToDecimalString(1, show->frontier.winStreak);
-        sTVShowState = 14;
-        break;
-    case 13:
-        TVShowConvertInternationalString(gStringVar1, show->frontier.playerName, show->frontier.language);
-        ConvertIntToDecimalString(1, show->frontier.winStreak);
-        sTVShowState = 14;
-        break;
-    case 14:
-        StringCopy(gStringVar1, GetSpeciesName(show->frontier.species1));
-        StringCopy(gStringVar2, GetSpeciesName(show->frontier.species2));
-        StringCopy(gStringVar3, GetSpeciesName(show->frontier.species3));
-        sTVShowState = 18;
-        break;
-    case 15:
-        StringCopy(gStringVar1, GetSpeciesName(show->frontier.species1));
-        StringCopy(gStringVar2, GetSpeciesName(show->frontier.species2));
-        sTVShowState = 18;
-        break;
-    case 16:
-        StringCopy(gStringVar1, GetSpeciesName(show->frontier.species1));
-        StringCopy(gStringVar2, GetSpeciesName(show->frontier.species2));
-        StringCopy(gStringVar3, GetSpeciesName(show->frontier.species3));
-        sTVShowState = 17;
-        break;
-    case 17:
-        StringCopy(gStringVar1, GetSpeciesName(show->frontier.species4));
-        sTVShowState = 18;
-        break;
-    case 18:
-        TVShowConvertInternationalString(gStringVar1, show->frontier.playerName, show->frontier.language);
-        TVShowDone();
-        break;
-    }
-    ShowFieldMessage(sTVPokemonNewsBattleFrontierTextGroup[state]);
 }
 
 static void DoTVShowWhatsNo1InHoennToday(void)

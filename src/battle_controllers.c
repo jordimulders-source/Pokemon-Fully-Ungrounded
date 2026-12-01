@@ -3,7 +3,6 @@
 #include "battle_ai_main.h"
 #include "battle_ai_util.h"
 #include "battle_anim.h"
-#include "battle_arena.h"
 #include "battle_controllers.h"
 #include "battle_gfx_sfx_util.h"
 #include "battle_interface.h"
@@ -2697,9 +2696,6 @@ void BtlController_HandlePrintString(enum BattlerId battler)
     gBattlerControllerFuncs[battler] = Controller_WaitForString;
     if (ShouldUpdateTvData(battler))
         BattleTv_SetDataBasedOnString(*stringId);
-    if (IsControllerPlayer(battler)
-     || IsControllerOpponent(battler))
-        BattleArena_DeductSkillPoints(battler, *stringId);
 }
 
 void BtlController_HandlePrintStringPlayerOnly(enum BattlerId battler)

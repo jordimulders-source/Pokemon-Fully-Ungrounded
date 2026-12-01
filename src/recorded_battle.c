@@ -17,7 +17,6 @@
 #include "test_runner.h"
 #include "text.h"
 #include "battle_setup.h"
-#include "frontier_util.h"
 #include "constants/trainers.h"
 #include "constants/rgb.h"
 
@@ -43,7 +42,6 @@ EWRAM_DATA static u8 sRecordMode = 0;
 EWRAM_DATA static u8 sLvlMode = 0;
 EWRAM_DATA static u8 sFrontierFacility = 0;
 EWRAM_DATA static u8 sFrontierBrainSymbol = 0;
-EWRAM_DATA static MainCallback sCallback2_AfterRecordedBattle = NULL;
 EWRAM_DATA u8 gRecordedBattleMultiplayerId = 0;
 EWRAM_DATA static u8 sFrontierPassFlag = 0;
 EWRAM_DATA static u8 sBattleScene = 0;
@@ -64,9 +62,6 @@ static u8 sRecordMixFriendLanguage;
 static u8 sApprenticeLanguage;
 
 static u8 GetNextRecordedDataByte(u8 *, u8 *, u8 *);
-static bool32 CopyRecordedBattleFromSave(struct RecordedBattleSave *);
-static void RecordedBattle_RestoreSavedParties(void);
-static void CB2_RecordedBattle(void);
 
 void RecordedBattle_Init(u8 mode)
 {
@@ -99,7 +94,7 @@ void RecordedBattle_SetTrainerInfo(void)
     {
         gRecordedBattleRngSeed = gRngValue;
         sFrontierFacility = VarGet(VAR_FRONTIER_FACILITY);
-        sFrontierBrainSymbol = GetFronterBrainSymbol();
+        sFrontierBrainSymbol = 0; // Fully Ungrounded: geen Frontier Brains meer
     }
     else if (sRecordMode == B_RECORD_MODE_PLAYBACK)
     {
@@ -243,26 +238,6 @@ static u8 GetNextRecordedDataByte(u8 *data, u8 *idx, u8 *size)
 {
     (*size)--;
     return data[(*idx)++];
-}
-
-bool32 CanCopyRecordedBattleSaveData(void)
-{
-    struct RecordedBattleSave *dst = AllocZeroed(sizeof(struct RecordedBattleSave));
-    bool32 ret = CopyRecordedBattleFromSave(dst);
-    Free(dst);
-    return ret;
-}
-
-static bool32 IsRecordedBattleSaveValid(struct RecordedBattleSave *save)
-{
-    if (save->battleFlags == 0)
-        return FALSE;
-    if (save->battleFlags & BATTLE_TYPE_RECORDED_INVALID)
-        return FALSE;
-    if (CalcByteArraySum((void *)(save), sizeof(*save) - 4) != save->checksum)
-        return FALSE;
-
-    return TRUE;
 }
 
 static bool32 RecordedBattleToSave(struct RecordedBattleSave *battleSave, struct RecordedBattleSave *saveSector)
@@ -436,53 +411,6 @@ bool32 MoveRecordedBattleToSaveData(void)
     return ret;
 }
 
-static bool32 TryCopyRecordedBattleSaveData(struct RecordedBattleSave *dst, struct SaveSector *saveBuffer)
-{
-    if (TryReadSpecialSaveSector(SECTOR_ID_RECORDED_BATTLE, (void *)(saveBuffer)) != SAVE_STATUS_OK)
-        return FALSE;
-
-    memcpy(dst, saveBuffer, sizeof(struct RecordedBattleSave));
-
-    if (!IsRecordedBattleSaveValid(dst))
-        return FALSE;
-
-    return TRUE;
-}
-
-static bool32 CopyRecordedBattleFromSave(struct RecordedBattleSave *dst)
-{
-    struct SaveSector *savBuffer = AllocZeroed(SECTOR_SIZE);
-    bool32 ret = TryCopyRecordedBattleSaveData(dst, savBuffer);
-    Free(savBuffer);
-
-    return ret;
-}
-
-static void CB2_RecordedBattleEnd(void)
-{
-    gSaveBlock2Ptr->frontier.lvlMode = sLvlMode;
-    gBattleOutcome = 0;
-    gBattleTypeFlags = 0;
-    TRAINER_BATTLE_PARAM.opponentA = 0;
-    TRAINER_BATTLE_PARAM.opponentB = 0;
-    gPartnerTrainerId = 0;
-
-    RecordedBattle_RestoreSavedParties();
-    SetMainCallback2(sCallback2_AfterRecordedBattle);
-}
-
-#define tFramesToWait data[0]
-
-static void Task_StartAfterCountdown(u8 taskId)
-{
-    if (--gTasks[taskId].tFramesToWait == 0)
-    {
-        gMain.savedCallback = CB2_RecordedBattleEnd;
-        SetMainCallback2(CB2_InitBattle);
-        DestroyTask(taskId);
-    }
-}
-
 void SetPartiesFromRecordedSave(struct RecordedBattleSave *src)
 {
     for (enum BattleTrainer trainer = B_TRAINER_PLAYER; trainer < MAX_BATTLE_TRAINERS; trainer++)
@@ -547,57 +475,11 @@ void SetVariablesForRecordedBattle(struct RecordedBattleSave *src)
             sBattleRecords[i][j] = src->battleRecord[i][j];
 }
 
-void PlayRecordedBattle(void (*CB2_After)(void))
-{
-    struct RecordedBattleSave *battleSave = AllocZeroed(sizeof(struct RecordedBattleSave));
-    if (CopyRecordedBattleFromSave(battleSave) == TRUE)
-    {
-        u8 taskId;
-
-        RecordedBattle_SaveParties();
-        SetVariablesForRecordedBattle(battleSave);
-
-        taskId = CreateTask(Task_StartAfterCountdown, 1);
-        gTasks[taskId].tFramesToWait = 128;
-
-        sCallback2_AfterRecordedBattle = CB2_After;
-        PlayMapChosenOrBattleBGM(FALSE);
-        SetMainCallback2(CB2_RecordedBattle);
-    }
-    Free(battleSave);
-}
-
-#undef tFramesToWait
-
-static void CB2_RecordedBattle(void)
-{
-    AnimateSprites();
-    BuildOamBuffer();
-    RunTasks();
-}
-
-u8 GetRecordedBattleFrontierFacility(void)
-{
-    return sFrontierFacility;
-}
-
-u8 GetRecordedBattleFronterBrainSymbol(void)
-{
-    return sFrontierBrainSymbol;
-}
-
 void RecordedBattle_SaveParties(void)
 {
     sSavedParties = AllocZeroed(sizeof(struct Pokemon[MAX_BATTLE_TRAINERS][PARTY_SIZE]));
 
     memcpy(sSavedParties, gParties, sizeof(struct Pokemon[MAX_BATTLE_TRAINERS][PARTY_SIZE]));
-}
-
-static void RecordedBattle_RestoreSavedParties(void)
-{
-    memcpy(gParties, sSavedParties, sizeof(struct Pokemon[MAX_BATTLE_TRAINERS][PARTY_SIZE]));
-
-    Free(sSavedParties);
 }
 
 u8 GetBattlerLinkPlayerGender(enum BattlerId battler)
@@ -782,42 +664,7 @@ bool8 RecordedBattle_CanStopPlayback(void)
     return (sIsPlaybackFinished == FALSE);
 }
 
-void GetRecordedBattleRecordMixFriendName(u8 *dst)
-{
-    s32 i;
-
-    for (i = 0; i < PLAYER_NAME_LENGTH + 1; i++)
-        dst[i] = sRecordMixFriendName[i];
-    dst[PLAYER_NAME_LENGTH] = EOS;
-    ConvertInternationalString(dst, sRecordMixFriendLanguage);
-}
-
-u8 GetRecordedBattleRecordMixFriendClass(void)
-{
-    return sRecordMixFriendClass;
-}
-
-u8 GetRecordedBattleApprenticeId(void)
-{
-    return sApprenticeId;
-}
-
-u8 GetRecordedBattleRecordMixFriendLanguage(void)
-{
-    return sRecordMixFriendLanguage;
-}
-
-u8 GetRecordedBattleApprenticeLanguage(void)
-{
-    return sApprenticeLanguage;
-}
-
 void RecordedBattle_SaveBattleOutcome(void)
 {
     sBattleOutcome = gBattleOutcome;
-}
-
-u16 *GetRecordedBattleEasyChatSpeech(void)
-{
-    return sEasyChatSpeech;
 }

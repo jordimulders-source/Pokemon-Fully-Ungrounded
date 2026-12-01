@@ -839,7 +839,7 @@ u8 GetLinkPlayerDataExchangeStatusTimed(int minPlayers, int maxPlayers)
                  || (linkType1 == LINKTYPE_BATTLE_TOWER_OPEN && linkType2 == LINKTYPE_BATTLE_TOWER_50))
                 {
                     // 3 below indicates partner made different level mode selection
-                    // See BattleFrontier_BattleTowerLobby_EventScript_AbortLinkDifferentSelections
+                    // (was voor de Battle Tower-lobby, die weg is)
                     gSpecialVar_0x8005 = 3;
                 }
             }

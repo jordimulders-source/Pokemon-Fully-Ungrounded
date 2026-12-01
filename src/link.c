@@ -151,19 +151,3 @@ u32 GetLinkRecvQueueLength(void)
 void CB2_LinkError(void)
 {
 }
-
-// Tijdelijk, zie link.h (Contests/Berry Blender/Trainer Hill).
-EWRAM_DATA u8 gWirelessStatusIndicatorSpriteId = 0;
-
-void LoadWirelessStatusIndicatorSpriteGfx(void)
-{
-}
-
-void CreateWirelessStatusIndicatorSprite(u8 x, u8 y)
-{
-}
-
-void DestroyWirelessStatusIndicatorSprite(void)
-{
-}
-

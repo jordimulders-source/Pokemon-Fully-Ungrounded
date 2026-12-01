@@ -38,87 +38,38 @@ extern const u8 gText_Double[];
 extern const u8 gText_Knockout[];
 extern const u8 gText_Mixed[];
 
-extern const u8 gText_Spicy2[];
-extern const u8 gText_Dry2[];
-extern const u8 gText_Sweet2[];
-extern const u8 gText_Bitter2[];
-extern const u8 gText_Sour2[];
-
 extern const u8 gText_First[];
 extern const u8 gText_Second[];
 extern const u8 gText_Third[];
 
-extern const u8 gText_NoDecorations[];
-extern const u8 gText_NoDecorationsInUse[];
-
 extern const u8 gText_Exit[];
 extern const u8 gText_Cancel[];
 
-extern const u8 gText_Color161Shadow161[];
 extern const u8 gText_GoBackPrevMenu[];
-extern const u8 gText_CantPlaceInRoom[];
-extern const u8 gText_NoMoreDecorations[];
-extern const u8 gText_NoMoreDecorations2[];
-extern const u8 gText_InUseAlready[];
-extern const u8 gText_CancelDecorating[];
-extern const u8 gText_PlaceItHere[];
-extern const u8 gText_CantBePlacedHere[];
-extern const u8 gText_DecorationReturnedToPC[];
-extern const u8 gText_StopPuttingAwayDecorations[];
-extern const u8 gText_ReturnDecorationToPC[];
-extern const u8 gText_NoDecorationHere[];
-extern const u8 gText_DecorationWillBeDiscarded[];
-extern const u8 gText_CantThrowAwayInUse[];
-extern const u8 gText_DecorationThrownAway[];
 
 extern const u8 gText_PokeBalls[];
 extern const u8 gText_Berries[];
 extern const u8 gText_Berry[];
 
-extern const u8 gText_Desk[];
-extern const u8 gText_Chair[];
-extern const u8 gText_Plant[];
-extern const u8 gText_Ornament[];
-extern const u8 gText_Mat[];
-extern const u8 gText_Poster[];
-
-extern const u8 gText_PutOutSelectedDecorItem[];
-extern const u8 gText_StoreChosenDecorInPC[];
-extern const u8 gText_ThrowAwayUnwantedDecors[];
-extern const u8 gText_Doll[];
-extern const u8 gText_Cushion[];
-extern const u8 gText_Decorate[];
-extern const u8 gText_PutAway[];
-extern const u8 gText_Toss2[];
 extern const u8 gText_Hoenn[];
 extern const u8 gText_Kanto[];
 extern const u8 gText_Ferry[];
-extern const u8 gText_SecretBase[];
 extern const u8 gText_Hideout[];
 extern const u8 gText_FlyToWhere[];
 extern const u8 gText_PokemonLeague[];
 extern const u8 gText_PokemonCenter[];
-extern const u8 gText_ApostropheSBase[];
-extern const u8 gText_NoRegistry[];
-extern const u8 gText_OkayToDeleteFromRegistry[];
-extern const u8 gText_RegisteredDataDeleted[];
-extern const u8 gText_DelRegist[];
 extern const u8 gText_EmptyString2[];
 extern const u8 gText_Confirm3[];
 extern const u8 gText_Cancel4[];
 extern const u8 gText_IsThisTheCorrectTime[];
 extern const u8 gText_PkmnFainted_FldPsn[];
 extern const u8 gText_Coins[];
-extern const u8 gText_Silver[];
-extern const u8 gText_Gold[];
 
 extern const u8 gMenuText_Use[];
 extern const u8 gMenuText_Toss[];
 extern const u8 gMenuText_Give[];
-extern const u8 gMenuText_Give2[];
 extern const u8 gMenuText_Register[];
 extern const u8 gMenuText_Confirm[];
-extern const u8 gMenuText_Give2[];
 
 extern const u8 gText_EggNickname[];
 extern const u8 gText_Pokemon[];
@@ -424,9 +375,6 @@ extern const u8 gText_MoveRelearnerBattleMoves[];
 extern const u8 gText_MoveRelearnerPP[];
 extern const u8 gText_MoveRelearnerPower[];
 extern const u8 gText_MoveRelearnerAccuracy[];
-extern const u8 gText_MoveRelearnerContestMovesTitle[];
-extern const u8 gText_MoveRelearnerAppeal[];
-extern const u8 gText_MoveRelearnerJam[];
 
 extern const u8 gText_DadsAdvice[];
 extern const u8 gText_PlayerUsedVar2[];
@@ -487,22 +435,17 @@ extern const u8 gText_TwoDashes[];
 extern const u8 *const gBagMenu_ReturnToStrings[];
 
 
-extern const u8 gText_CanIHelpWithAnythingElse[];
 extern const u8 gText_AnythingElseICanHelp[];
 extern const u8 gText_QuitShopping[];
 extern const u8 gText_PokedollarVar1[];
 extern const u8 gText_YouDontHaveMoney[];
 extern const u8 gText_Var1CertainlyHowMany2[];
 extern const u8 gText_Var1CertainlyHowMany[];
-extern const u8 gText_Var1IsItThatllBeVar2[];
 extern const u8 gText_YouWantedVar1ThatllBeVar2[];
 extern const u8 gText_InBagVar1[];
 extern const u8 gText_Var1AndYouWantedVar2[];
 extern const u8 gText_HereYouGoThankYou[];
 extern const u8 gText_NoMoreRoomForThis[];
-extern const u8 gText_ThankYouIllSendItHome[];
-extern const u8 gText_ThanksIllSendItHome[];
-extern const u8 gText_SpaceForVar1Full[];
 extern const u8 gText_ThrowInPremierBall[];
 extern const u8 gText_ThrowInPremierBalls[];
 extern const u8 gText_ShopBuy[];
@@ -935,14 +878,6 @@ extern const u8 MatchCall_Text_Glacia[];
 extern const u8 MatchCall_Text_Drake[];
 extern const u8 MatchCall_Text_OldChampion[];
 
-// Contest Link
-extern const u8 gText_ColorDarkGray[];
-extern const u8 gText_CommunicationStandby[];
-extern const u8 gText_AnnouncingResults[];
-extern const u8 gText_PreliminaryResults[];
-extern const u8 gText_Round2Results[];
-extern const u8 gText_ContestantsMonWon[];
-
 // Trainer Card
 extern const u8 gText_LinkCableBattles[];
 extern const u8 gText_LinkBattles[];
@@ -960,9 +895,6 @@ extern const u8 gText_WinsLosses[];
 extern const u8 gText_PokemonTrades[];
 extern const u8 gText_BerryCrush[];
 extern const u8 gText_UnionTradesAndBattles[];
-extern const u8 gText_NumPokeblocks[];
-extern const u8 gText_PokeblocksWithFriends[];
-extern const u8 gText_WonContestsWFriends[];
 extern const u8 gText_WinsStraight[];
 extern const u8 gText_BattlePtsWon[];
 
@@ -1121,13 +1053,6 @@ extern const u8 gText_BeautyContest[];
 extern const u8 gText_CutenessContest[];
 extern const u8 gText_SmartnessContest[];
 extern const u8 gText_ToughnessContest[];
-
-// use_pokeblock
-extern const u8 gText_Coolness[];
-extern const u8 gText_Toughness[];
-extern const u8 gText_Smartness[];
-extern const u8 gText_Cuteness[];
-extern const u8 gText_Beauty3[];
 
 // Battle Factory Screen
 extern const u8 gText_SelectFirstPkmn[];

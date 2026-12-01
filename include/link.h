@@ -278,14 +278,4 @@ void SetWirelessCommType1(void);
 u32 GetLinkRecvQueueLength(void);
 void CB2_LinkError(void);
 
-// Tijdelijk, alleen zodat Contests/Berry Blender (agent B) nog bouwen tot die weg zijn:
-// draadloos-indicator en RFU-commando's (vroeger link_rfu.h).
-#define RFUCMD_MASK                0xFF00
-#define RFUCMD_SEND_PACKET         0x2F00
-#define RFUCMD_BLENDER_SEND_KEYS   0x4400
-extern u8 gWirelessStatusIndicatorSpriteId;
-void LoadWirelessStatusIndicatorSpriteGfx(void);
-void CreateWirelessStatusIndicatorSprite(u8 x, u8 y);
-void DestroyWirelessStatusIndicatorSprite(void);
-
 #endif // GUARD_LINK_H

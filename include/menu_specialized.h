@@ -129,7 +129,7 @@ void FreeConditionSparkles(struct Sprite **sprites);
 void MoveRelearnerPrintMessage(u8 *str);
 void MoveRelearnerCreateYesNoMenu(void);
 u8 LoadMoveRelearnerMovesList(const struct ListMenuItem *items, u16 numChoices);
-void InitMoveRelearnerWindows(bool32 useContestWindow);
+void InitMoveRelearnerWindows(void);
 
 // Level up window
 void DrawLevelUpWindowPg1(u16 windowId, u16 *statsBefore, u16 *statsAfter, u8 bgClr, u8 fgClr, u8 shadowClr);

@@ -133,8 +133,7 @@ gFieldEffectScript_GroundImpactDust::
 	field_eff_loadfadedpal_callnative gSpritePalette_GeneralFieldEffect0, FldEff_Dust
 	field_eff_end
 
-gFieldEffectScript_UseSecretPowerCave::
-	field_eff_callnative FldEff_UseSecretPowerCave
+gFieldEffectScript_UseSecretPowerCave:: @ Fully Ungrounded: secret bases eruit, effect doet niets
 	field_eff_end
 
 gFieldEffectScript_JumpTallGrass::
@@ -194,12 +193,10 @@ gFieldEffectScript_PokeCenterHeal::
 	field_eff_loadfadedpal_callnative gSpritePalette_GeneralFieldEffect0, FldEff_PokecenterHeal
 	field_eff_end
 
-gFieldEffectScript_UseSecretPowerTree::
-	field_eff_callnative FldEff_UseSecretPowerTree
+gFieldEffectScript_UseSecretPowerTree:: @ Fully Ungrounded: secret bases eruit, effect doet niets
 	field_eff_end
 
-gFieldEffectScript_UseSecretPowerShrub::
-	field_eff_callnative FldEff_UseSecretPowerShrub
+gFieldEffectScript_UseSecretPowerShrub:: @ Fully Ungrounded: secret bases eruit, effect doet niets
 	field_eff_end
 
 gFieldEffectScript_TreeDisguise::
@@ -299,8 +296,7 @@ gFieldEffectScript_SweetScent::
 	field_eff_callnative FldEff_SweetScent
 	field_eff_end
 
-gFieldEffectScript_SandPillar::
-	field_eff_loadfadedpal_callnative gSpritePalette_SandPillar, FldEff_SandPillar
+gFieldEffectScript_SandPillar:: @ Fully Ungrounded: secret bases eruit, effect doet niets
 	field_eff_end
 
 gFieldEffectScript_Bubbles::
@@ -311,16 +307,13 @@ gFieldEffectScript_Sparkle::
 	field_eff_loadfadedpal_callnative gSpritePalette_SmallSparkle, FldEff_Sparkle
 	field_eff_end
 
-gFieldEffectScript_ShowSecretPowerCave::
-	field_eff_loadfadedpal_callnative gSpritePalette_SecretPower_Cave, FldEff_SecretPowerCave
+gFieldEffectScript_ShowSecretPowerCave:: @ Fully Ungrounded: secret bases eruit, effect doet niets
 	field_eff_end
 
-gFieldEffectScript_ShowSecretPowerTree::
-	field_eff_loadfadedpal_callnative gSpritePalette_SecretPower_Plant, FldEff_SecretPowerTree
+gFieldEffectScript_ShowSecretPowerTree:: @ Fully Ungrounded: secret bases eruit, effect doet niets
 	field_eff_end
 
-gFieldEffectScript_ShowSecretPowerShrub::
-	field_eff_loadfadedpal_callnative gSpritePalette_SecretPower_Plant, FldEff_SecretPowerShrub
+gFieldEffectScript_ShowSecretPowerShrub:: @ Fully Ungrounded: secret bases eruit, effect doet niets
 	field_eff_end
 
 gFieldEffectScript_ShowCutGrass::
@@ -334,8 +327,7 @@ gFieldEffectScript_FieldMoveShowMonInit::
 gFieldEffectScript_UsePuzzleEffect:: @ Fully Ungrounded: braillepuzzels (Regi-graven) weg, effect doet niets
 	field_eff_end
 
-gFieldEffectScript_SecretBaseBootPC::
-	field_eff_callnative FldEff_SecretBasePCTurnOn
+gFieldEffectScript_SecretBaseBootPC:: @ Fully Ungrounded: secret bases eruit, effect doet niets
 	field_eff_end
 
 gFieldEffectScript_HallOfFameRecord::

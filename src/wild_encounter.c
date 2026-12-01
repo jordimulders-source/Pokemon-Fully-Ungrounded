@@ -12,7 +12,6 @@
 #include "metatile_behavior.h"
 #include "overworld.h"
 #include "ow_abilities.h"
-#include "pokeblock.h"
 #include "pokemon.h"
 #include "random.h"
 #include "roamer.h"
@@ -357,26 +356,6 @@ enum TimeOfDay GetTimeOfDayForEncounters(u32 headerId, enum WildPokemonArea area
 
 static u8 PickWildMonNature(enum Species species)
 {
-    u8 i;
-    struct Pokeblock *safariPokeblock;
-    u8 natures[NUM_NATURES];
-
-    if (GetSafariZoneFlag() == TRUE && Random() % 100 < 80)
-    {
-        safariPokeblock = SafariZoneGetActivePokeblock();
-        if (safariPokeblock != NULL)
-        {
-            for (i = 0; i < NUM_NATURES; i++)
-                natures[i] = i;
-            Shuffle(natures, NUM_NATURES, sizeof(natures[0]));
-            for (i = 0; i < NUM_NATURES; i++)
-            {
-                if (PokeblockGetGain(natures[i], safariPokeblock) > 0)
-                    return natures[i];
-            }
-        }
-    }
-
     return GetSynchronizedNature(WILDMON_ORIGIN, species);
 }
 
@@ -780,7 +759,6 @@ void FishingWildEncounter(u8 rod)
 {
     enum Species species;
     u32 headerId;
-    s16 x, y;
     enum TimeOfDay timeOfDay;
 
     gIsFishingEncounter = TRUE;

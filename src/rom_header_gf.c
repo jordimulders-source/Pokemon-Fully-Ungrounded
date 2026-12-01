@@ -1,7 +1,6 @@
 #include "global.h"
 #include "battle_main.h"
 #include "data.h"
-#include "decoration.h"
 #include "item.h"
 #include "move.h"
 #include "pokeball.h"
@@ -30,7 +29,7 @@ struct GFRomHeader
     const struct SpritePalette *monIconPalettes;
     const u8 (*monSpeciesNames)[];
     const u8 (*moveNames)[];
-    const struct Decoration *decorations;
+    const void *decorations; // Fully Ungrounded: decoraties eruit, veld blijft voor de indeling
     u32 flagsOffset;
     u32 varsOffset;
     u32 pokedexOffset;
@@ -109,7 +108,7 @@ __attribute__((section(".text.header_gf"))) USED static const struct GFRomHeader
     .monIconPalettes = gMonIconPaletteTable,
     //.monSpeciesNames = gSpeciesNames, // Handled in gSpeciesInfo
     //.moveNames = gMoveNames, // Handled in gMovesInfo
-    .decorations = gDecorations,
+    //.decorations = gDecorations, // Fully Ungrounded: decoraties eruit
     .flagsOffset = offsetof(struct SaveBlock1, flags),
     .varsOffset = offsetof(struct SaveBlock1, vars),
     .pokedexOffset = offsetof(struct SaveBlock2, pokedex),

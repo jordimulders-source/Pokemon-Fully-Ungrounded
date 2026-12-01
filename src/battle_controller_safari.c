@@ -13,7 +13,6 @@
 #include "palette.h"
 #include "party_menu.h"
 #include "pokeball.h"
-#include "pokeblock.h"
 #include "pokemon.h"
 #include "reshow_battle_screen.h"
 #include "sound.h"
@@ -38,7 +37,6 @@ static void SafariHandleIntroTrainerBallThrow(enum BattlerId battler);
 static void SafariHandleEndLinkBattle(enum BattlerId battler);
 
 static void SafariBufferRunCommand(enum BattlerId battler);
-static void CompleteWhenChosePokeblock(enum BattlerId battler);
 static void WaitForMonSelection(enum BattlerId battler);
 
 static void (*const sSafariBufferCommands[CONTROLLER_CMDS_COUNT])(enum BattlerId battler) =
@@ -128,6 +126,8 @@ static void HandleInputChooseAction(enum BattlerId battler)
             BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_SAFARI_BALL, 0);
             break;
         case 1:
+            if (!IS_FRLG)
+                return; // Fully Ungrounded: Pokéblocks eruit, dit vak is leeg
             BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_SAFARI_POKEBLOCK, 0);
             break;
         case 2:
@@ -204,24 +204,6 @@ static void SafariSetBattleEndCallbacks(enum BattlerId battler)
     }
 }
 
-static void SafariOpenPokeblockCase(enum BattlerId battler)
-{
-    if (!gPaletteFade.active)
-    {
-        gBattlerControllerFuncs[battler] = CompleteWhenChosePokeblock;
-        CloseMainBattleScreen();
-        OpenPokeblockCaseInBattle();
-    }
-}
-
-static void CompleteWhenChosePokeblock(enum BattlerId battler)
-{
-    if (gMain.callback2 == BattleMainCB2 && !gPaletteFade.active)
-    {
-        BtlController_EmitOneReturnValue(battler, B_COMM_TO_ENGINE, gSpecialVar_ItemId);
-        BtlController_Complete(battler);
-    }
-}
 
 static void OpenPartyMenuToChooseMon(enum BattlerId battler)
 {
@@ -310,9 +292,9 @@ static void SafariHandleChooseAction(enum BattlerId battler)
 
 static void SafariHandleChooseItem(enum BattlerId battler)
 {
-    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
-    gBattlerControllerFuncs[battler] = SafariOpenPokeblockCase;
-    gBattlerInMenuId = battler;
+    // Fully Ungrounded: Pokéblocks eruit, er is geen Pokéblock-koffer meer
+    BtlController_EmitOneReturnValue(battler, B_COMM_TO_ENGINE, ITEM_NONE);
+    BtlController_Complete(battler);
 }
 
 static void SafariHandleChoosePokemon(enum BattlerId battler)

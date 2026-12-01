@@ -68,116 +68,8 @@ extern const u32 gOpenPokeballGfx[];
 // Pokémon gfx
 extern const u16 gMonIconPalettes[][16];
 
-// pokeblock
-extern const u32 gMenuPokeblock_Gfx[];
-extern const u16 gMenuPokeblock_Pal[];
-extern const u32 gMenuPokeblock_Tilemap[];
-extern const u32 gMenuPokeblockDevice_Gfx[];
-extern const u16 gMenuPokeblockDevice_Pal[];
-extern const u16 gPokeblockRed_Pal[];
-extern const u16 gPokeblockBlue_Pal[];
-extern const u16 gPokeblockPink_Pal[];
-extern const u16 gPokeblockGreen_Pal[];
-extern const u16 gPokeblockYellow_Pal[];
-extern const u16 gPokeblockPurple_Pal[];
-extern const u16 gPokeblockIndigo_Pal[];
-extern const u16 gPokeblockBrown_Pal[];
-extern const u16 gPokeblockLiteBlue_Pal[];
-extern const u16 gPokeblockOlive_Pal[];
-extern const u16 gPokeblockGray_Pal[];
-extern const u16 gPokeblockBlack_Pal[];
-extern const u16 gPokeblockWhite_Pal[];
-extern const u16 gPokeblockGold_Pal[];
-extern const u32 gPokeblock_Gfx[];
-
 extern const u32 gItemIcon_QuestionMark[];
 extern const u16 gItemIconPalette_QuestionMark[];
-
-// Decorations
-extern const u32 gDecorIcon_HeavyDesk[];
-extern const u16 gDecorIconPalette_HeavyDesk[];
-extern const u32 gDecorIcon_RaggedDesk[];
-extern const u16 gDecorIconPalette_RaggedDesk[];
-extern const u32 gDecorIcon_ComfortDesk[];
-extern const u16 gDecorIconPalette_ComfortDesk[];
-extern const u32 gDecorIcon_PrettyDesk[];
-extern const u16 gDecorIconPalette_PrettyDesk[];
-extern const u32 gDecorIcon_BrickDesk[];
-extern const u16 gDecorIconPalette_BrickDesk[];
-extern const u32 gDecorIcon_CampDesk[];
-extern const u16 gDecorIconPalette_CampDesk[];
-extern const u32 gDecorIcon_HardDesk[];
-extern const u16 gDecorIconPalette_HardDesk[];
-extern const u32 gDecorIcon_RedPlant[];
-extern const u16 gDecorIconPalette_RedPlant[];
-extern const u32 gDecorIcon_TropicalPlant[];
-extern const u16 gDecorIconPalette_TropicalPlant[];
-extern const u32 gDecorIcon_PrettyFlowers[];
-extern const u16 gDecorIconPalette_PrettyFlowers[];
-extern const u32 gDecorIcon_ColorfulPlant[];
-extern const u16 gDecorIconPalette_ColorfulPlant[];
-extern const u32 gDecorIcon_BigPlant[];
-extern const u16 gDecorIconPalette_BigPlant[];
-extern const u32 gDecorIcon_GorgeousPlant[];
-extern const u16 gDecorIconPalette_GorgeousPlant[];
-extern const u32 gDecorIcon_RedBrick[];
-extern const u16 gDecorIconPalette_RedBrick[];
-extern const u32 gDecorIcon_YellowBrick[];
-extern const u16 gDecorIconPalette_YellowBrick[];
-extern const u32 gDecorIcon_BlueBrick[];
-extern const u16 gDecorIconPalette_BlueBrick[];
-extern const u32 gDecorIcon_RedTent[];
-extern const u16 gDecorIconPalette_RedTent[];
-extern const u32 gDecorIcon_BlueTent[];
-extern const u16 gDecorIconPalette_BlueTent[];
-extern const u32 gDecorIcon_SolidBoard[];
-extern const u16 gDecorIconPalette_SolidBoard[];
-extern const u32 gDecorIcon_Slide[];
-extern const u16 gDecorIconPalette_Slide[];
-extern const u32 gDecorIcon_Tire[];
-extern const u16 gDecorIconPalette_Tire[];
-extern const u32 gDecorIcon_Stand[];
-extern const u16 gDecorIconPalette_Stand[];
-extern const u32 gDecorIcon_BreakableDoor[];
-extern const u16 gDecorIconPalette_BreakableDoor[];
-extern const u32 gDecorIcon_SandOrnament[];
-extern const u16 gDecorIconPalette_SandOrnament[];
-extern const u32 gDecorIcon_GlassOrnament[];
-extern const u16 gDecorIconPalette_GlassOrnament[];
-extern const u32 gDecorIcon_SurfMat[];
-extern const u16 gDecorIconPalette_SurfMat[];
-extern const u32 gDecorIcon_ThunderMat[];
-extern const u16 gDecorIconPalette_ThunderMat[];
-extern const u32 gDecorIcon_FireBlastMat[];
-extern const u16 gDecorIconPalette_FireBlastMat[];
-extern const u32 gDecorIcon_PowderSnowMat[];
-extern const u16 gDecorIconPalette_PowderSnowMat[];
-extern const u32 gDecorIcon_AttractMat[];
-extern const u16 gDecorIconPalette_AttractMat[];
-extern const u32 gDecorIcon_FissureMat[];
-extern const u16 gDecorIconPalette_FissureMat[];
-extern const u32 gDecorIcon_SpikesMat[];
-extern const u16 gDecorIconPalette_SpikesMat[];
-extern const u32 gDecorIcon_SnorlaxDoll[];
-extern const u16 gDecorIconPalette_SnorlaxDoll[];
-extern const u32 gDecorIcon_RhydonDoll[];
-extern const u16 gDecorIconPalette_RhydonDoll[];
-extern const u32 gDecorIcon_LaprasDoll[];
-extern const u16 gDecorIconPalette_LaprasDoll[];
-extern const u32 gDecorIcon_VenusaurDoll[];
-extern const u16 gDecorIconPalette_VenusaurDoll[];
-extern const u32 gDecorIcon_CharizardDoll[];
-extern const u16 gDecorIconPalette_CharizardDoll[];
-extern const u32 gDecorIcon_BlastoiseDoll[];
-extern const u16 gDecorIconPalette_BlastoiseDoll[];
-extern const u32 gDecorIcon_WailmerDoll[];
-extern const u16 gDecorIconPalette_WailmerDoll[];
-extern const u32 gDecorIcon_RegirockDoll[];
-extern const u16 gDecorIconPalette_RegirockDoll[];
-extern const u32 gDecorIcon_RegiceDoll[];
-extern const u16 gDecorIconPalette_RegiceDoll[];
-extern const u32 gDecorIcon_RegisteelDoll[];
-extern const u16 gDecorIconPalette_RegisteelDoll[];
 
 extern const u32 gWallClock_Gfx[];
 extern const u16 gWallClockMale_Pal[];
@@ -2048,8 +1940,6 @@ extern const u32 gNamingScreenCursorFilled_Gfx[];
 extern const u32 gNamingScreenInputArrow_Gfx[];
 extern const u32 gNamingScreenUnderscore_Gfx[];
 
-extern const u32 gPokeblockFeedBg_Tilemap[];
-
 extern const u32 gConfetti_Gfx[];
 extern const u16 gConfetti_Pal[];
 
@@ -2090,8 +1980,6 @@ extern const u16 gTilesetAnims_BattleDomePals0_3[];
 
 
 extern const u16 gBattleWindowTextPalette[];
-
-extern const u16 gContest2Pal[];
 
 extern const u32 gSmokescreenImpactTiles[];
 extern const u16 gSmokescreenImpactPalette[];
@@ -3114,24 +3002,6 @@ extern const u16 gStatAnim_Evasion_Pal[];
 extern const u16 gStatAnim_SpAttack_Pal[];
 extern const u16 gStatAnim_SpDefense_Pal[];
 
-extern const u32 gContestInterfaceGfx[];
-extern const u32 gContestAudienceGfx[];
-extern const u8 gContestApplauseMeterGfx[];
-extern const u8 gContestNextTurnNumbersGfx[];
-extern const u8 gContestNextTurnRandomGfx[];
-extern const u32 gContestAudienceTilemap[];
-extern const u16 gContestInterfaceAudiencePalette[];
-extern const u32 gContestInterfaceTilemap[];
-extern const u32 gContestCurtainTilemap[];
-extern const u8 gContestSliderHeart_Gfx[];
-extern const u32 gContestNextTurnGfx[];
-extern const u16 gContestPal[];
-extern const u32 gContestFaces_Gfx[];
-extern const u32 gContestApplauseGfx[];
-extern const u32 gContestJudgeGfx[];
-extern const u32 gContestJudgeSymbolsGfx[];
-extern const u16 gContestJudgeSymbolsPal[];
-
 extern const u32 gBattleAnimBgTilemap_SurfOpponent[];
 extern const u32 gBattleAnimBgTilemap_SurfPlayer[];
 extern const u32 gBattleAnimBgTilemap_SurfContest[];
@@ -3143,23 +3013,6 @@ extern const u32 gEnemyMonShadow_Gfx[];
 extern const u32 gEnemyMonShadowsSized_Gfx[];
 
 extern const u32 gBattleAnimFogTilemap[];
-
-extern const u32 gUsePokeblockGraph_Gfx[];
-extern const u32 gUsePokeblockGraph_Tilemap[];
-extern const u16 gUsePokeblockGraph_Pal[];
-extern const u16 gUsePokeblockNatureWin_Pal[];
-
-// Berry blender
-extern const u8 gBerryBlenderPlayerArrow_Gfx[];
-extern const u8 gBerryBlenderStart_Gfx[];
-extern const u8 gBerryBlenderScoreSymbols_Gfx[];
-extern const u8 gBerryBlenderParticles_Gfx[];
-extern const u8 gBerryBlenderCountdownNumbers_Gfx[];
-extern const u16 gBerryBlenderMiscPalette[];
-extern const u16 gBerryBlenderArrowPalette[];
-extern const u32 gBerryBlenderCenter_Gfx[];
-extern const u32 gBerryBlenderOuter_Gfx[];
-extern const u32 gBerryBlenderOuter_Tilemap[];
 
 // Slot Machine
 extern const u32 gSlotMachineDigitalDisplay_Gfx[];
@@ -3270,24 +3123,6 @@ extern const u32 gRouletteCredit_Gfx[];
 extern const u32 gRouletteNumbers_Gfx[];
 extern const u32 gRouletteMultiplier_Gfx[];
 
-// Contest util
-extern const u32 gContestResults_Gfx[];
-extern const u32 gContestResults_WinnerBanner_Tilemap[];
-extern const u32 gContestResults_Interface_Tilemap[];
-extern const u32 gContestResults_Bg_Tilemap[];
-extern const u16 gContestResults_Pal[];
-extern const u16 gContestResultsTitle_Link_Tilemap[];
-extern const u16 gContestResultsTitle_Normal_Tilemap[];
-extern const u16 gContestResultsTitle_Super_Tilemap[];
-extern const u16 gContestResultsTitle_Hyper_Tilemap[];
-extern const u16 gContestResultsTitle_Master_Tilemap[];
-extern const u16 gContestResultsTitle_Cool_Tilemap[];
-extern const u16 gContestResultsTitle_Beauty_Tilemap[];
-extern const u16 gContestResultsTitle_Cute_Tilemap[];
-extern const u16 gContestResultsTitle_Smart_Tilemap[];
-extern const u16 gContestResultsTitle_Tough_Tilemap[];
-extern const u16 gContestResultsTitle_Tilemap[];
-
 // Trainer Card.
 extern const u16 gHoennTrainerCardGreen_Pal[];
 extern const u32 gHoennTrainerCard_Gfx[];
@@ -3312,17 +3147,11 @@ extern const u16 gEasyChatRectangleCursor_Pal[];
 extern const u32 gEasyChatButtonWindow_Gfx[];
 extern const u16 gEasyChatButtonWindow_Pal[];
 
-// Use Pokeblock
-extern const u32 gUsePokeblockCondition_Gfx[];
-
 // Union Room Chat
 
 // Use Pokeblock
 extern const u8 gPokenavConditionCancel_Gfx[];
 extern const u16 gPokenavConditionCancel_Pal[];
-extern const u8 gUsePokeblockUpDown_Gfx[];
-extern const u16 gUsePokeblockUpDown_Pal[];
-extern const u16 gUsePokeblockCondition_Pal[];
 
 // Berry Crush
 

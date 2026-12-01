@@ -12,7 +12,6 @@
 #include "metatile_behavior.h"
 #include "overworld.h"
 #include "script.h"
-#include "secret_base.h"
 #include "sound.h"
 #include "task.h"
 #include "constants/field_tasks.h"
@@ -30,7 +29,6 @@
  *      . PacifidlogBridgePerStepCallback: Submerges Pacifidlog log bridges that the player steps on.
  *      . SootopolisGymIcePerStepCallback: Cracks/breaks ice in Sootopolis Gym that the player steps on.
  *      . EndTruckSequence: Sets the moving truck boxes to their final position when the truck sequence ends.
- *      . SecretBasePerStepCallback: Records the decorations in a friend's secret base that the player steps on.
  *      . CrackedFloorPerStepCallback: Breaks cracked floors that the player steps on.
  *
  *  NOTE: "PerStep" is perhaps misleading. One function in sPerStepCallbacks is called
@@ -64,7 +62,7 @@ static const TaskFunc sPerStepCallbacks[] =
     [STEP_CB_PACIFIDLOG_BRIDGE] = PacifidlogBridgePerStepCallback,
     [STEP_CB_SOOTOPOLIS_ICE]    = SootopolisGymIcePerStepCallback,
     [STEP_CB_TRUCK]             = DummyPerStepCallback, // Fully Ungrounded: geen truck-intro meer
-    [STEP_CB_SECRET_BASE]       = SecretBasePerStepCallback,
+    [STEP_CB_SECRET_BASE]       = DummyPerStepCallback, // Fully Ungrounded: secret bases eruit
     [STEP_CB_CRACKED_FLOOR]     = CrackedFloorPerStepCallback,
     [STEP_CB_ICEFALL_CAVE]      = IcefallCaveIcePerStepCallback
 };

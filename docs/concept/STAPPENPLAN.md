@@ -12,9 +12,10 @@ Het hele traject van nu tot de beta (1.0), in fases. **Dit is een voorstel van C
 Af: fork opgeruimd, Spire/Stadium/Casino/Spacetime eruit, expansion 1.17.1, hele Hoenn-wereld eruit, nieuwe start in StartTown, dex teruggebracht (`DEX_IN_ROM.md`).
 
 Nog te doen:
-1. **Stap 8: vanilla-systemen** (Frontier, Trainer Hill, Secret Bases, Contests/Pokéblocks/Berry Blender, Union Room/minigames/Mystery Gift): wacht op Jordi; inventaris met grootte per systeem in `PLAN_HOENN_ERUIT.md`.
-2. Daarna de overgangslaag (`map_compat.h` + stubs) zo ver mogelijk laten krimpen.
-3. Restanten uit `STAND_TECHNIEK.md` → "Nog te doen" (o.a. muziek uit stap 3).
+1. ~~**Stap 8: vanilla-systemen**~~ (1 dec: alles eruit, zie `PLAN_HOENN_ERUIT.md` stap 8a–8d).
+2. ~~Overgangslaag laten krimpen~~ (1 dec: geen local ids/stubs meer; alleen een paar kaartnamen).
+3. ~~Debugmenu "Battle test" en Hoenn-resten~~ (1 dec).
+4. Open beslissingen van Jordi: zie `TODO.md` → Fase 0.
 
 ## Fase 1 – Concept afronden
 Alles wat vast moet liggen voordat we kaarten en verhaal bouwen.
@@ -85,7 +86,7 @@ ROM bouwen en (op Jordi's verzoek) opleveren. Na de 1.0 komen alleen nog moves/a
 ---
 
 ## Beslissingen die nu bij Jordi liggen
-- Stap 8: welke vanilla-systemen eruit (fase 0).
+- Volgerberichten per kaart weg? Forces/Enamorus/Burglar/Safari/visserstoernooi/draaihekken: houden of weg? Keccles' partnerteam (Heliolisk) (fase 0).
 - Regionaam; Cosmic-gym of -E4-lid; kampioen (fase 1).
 - Open vragen in `ROUTEPLAN.md`; obstakels in plaats van HM's (fase 1).
 - Shiny-voorstellen keuren (fase 3); La Paz + altiplano tilesets ronde 2 (fase 5).

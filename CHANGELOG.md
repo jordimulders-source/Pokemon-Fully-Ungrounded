@@ -4265,3 +4265,14 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1015] - Debugmenu "Battle test" weg (1 dec)
 - Jordi: "Debugmenu battle test mag zelfs weg, er komen uiteindelijk wel nieuwe gevechten." Weg: het submenu Utilities > "Battle test…" (55 van de 57 ingangen wezen naar trainers zonder team), `Debug_BattleTest_Start` + special en script, `BattleSetup_StartBattleTestTrainer`, `gDebugBattleTest` (gehoorzaamheid en level-upmelding).
+
+### [v0.0.1016] - Stap 8: vanilla-systemen eruit (1 dec)
+- Jordi: "Alles mag eruit". Drie agents, daarna samengevoegd en getest (nieuw spel, startmenu, wild gevecht op de TestMap, saven + Continue; hoofdmenu alleen CONTINUE/NEW GAME/OPTION).
+- **8a Battle Frontier + Trainer Hill:** alle faciliteiten, Battle Tents, Frontier Pass, BP en BP-winkels (ook Grounded's `bp_shop.c`/Hyper Training via BP), Apprentice, lounge-NPC's, opgenomen gevechten, Frontier-kant van de trainerkaart, Arena-scheidsrechter. Multi battles uit scripts werken via het nieuwe `asm/macros/multi_battle.inc`.
+- **8b Contests + Secret Bases:** wedstrijden, schilderijen, Pokéblocks/Case/voerbak, Berry Blender, Lilycove Lady, Secret Bases met decoraties en Secret Power in de overworld (de move blijft), contestvelden uit de move-data; contestpagina in het summary-scherm verborgen (`C_HIDE_CONTEST_DATA`).
+- **8c Link:** Union Room, Cable Club, draadloos, Berry Crush/Dodrio/Pokémon Jump, Mystery Gift/Event/e-Reader/Wonder Cards, Record Mixing; `link.c` is een kleine stub ("geen link"). Ruilen in de game blijft.
+- Blijft: SaveBlock-indeling, `BATTLE_TYPE_*`-vlaggen en Palace-logica in de motor (upstream-merges), constanten en flags.
+- ROM vrij: 18,83 MB → 19,89 MB (±1,06 MB erbij).
+- Overgangslaag: van 64 kaarten / 35 local ids / 592 stubs naar 11 kaartnamen / 0 / 0.
+- Nieuw hulpje `tools/grounded/union_merge.py` (samenvoegen van agents die naast elkaar verwijderen).
+- TODO: fase 0 bijgewerkt; open beslissingen: volgerberichten, niet-bevestigde systemen (Forces, Enamorus, Burglar, Safari Zone, visserstoernooi, draaihekken), Keccles' partnerteam (Heliolisk zit niet in de dex).

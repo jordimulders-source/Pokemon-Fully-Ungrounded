@@ -61,7 +61,7 @@ Stap 3, deel 1: Spacetime, Yoshi's Island en Ultra Space zijn eruit. Het bouwt (
     alleen naar StartTown; roamers, uitbraken en kaartgebonden volgerberichten hebben lege tabellen.
   - Weg: Hoenn-specials (abnormaal weer, SS Tidal, kabelbaan, warenhuis, gympuzzels, ...), truck/patrijspoort, Faraway
     Island-Mew, braillepuzzels, Mirage Tower, Regi-stippen, post-game-rivaal, Mr. Briney, ongebruikte Hoenn-scripts.
-  - Slapend (plek invullen in de nieuwe regio): Forces, Enamorus, Burglar, Gabby & Ty, draaihekken, Safari Zone.
+  - Slapend: Forces, Enamorus, Burglar, draaihekken, Safari Zone (niet bevestigd, Jordi 1 dec). Gabby & Ty is weg (stap 8d, 1 dec).
   - Spelershuis (`Stock_TwoStory_1F/2F`): Mom (healen, PokéNav), slaapkamer-PC, wandklok.
   - Compat-laag: 64 kaarten, 16 layouts, 35 local ids, 592 stubs, allemaal voor stap 8 (Frontier, Trainer Hill,
     Secret Bases, Contests, Union Room/Cable Club; samen ±680 KB code).

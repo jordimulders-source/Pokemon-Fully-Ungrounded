@@ -1,14 +1,12 @@
 # TODO – Pokémon Fully Ungrounded
 
-## Fase 0: skelet (bezig)
-1. ~~Fork + repo opruimen~~ (bronbestanden weg, Ungrounded-docs naar `docs/ungrounded/`).
-2. ~~Spire, Battle Stadium en Battle Casino eruit~~ (v0.0.2).
-3. (deels gedaan in v0.0.3: kaarten/code van Spacetime en Ultra Space; muziek nog, zie docs/concept/STAND_TECHNIEK.md) Overige Ungrounded-content eruit (**behalve Keccles**: transitie, thema, trainer; hij keert terug): Spacetime (+ Area Zero-muziek), Yoshi's Island, Rainbow Road/Bowser Castle, Ultra Space, legendary-/gym-/klasse-intro's en films (tools blijven), overgenomen muziek uit andere games, Battle Frontier/Tents/Trick House.
-4. Expansion bijwerken: 1.14.4 → 1.17.1 (proefmerge 22 okt: 192 bestanden met conflicten, waarvan veel in `src/data/graphics/pokemon.h`/`cry_tables.inc` door onze Mega/Gmax-verwijzingen; die kant van upstream nemen en opnieuw toepassen).
-5. Nieuwe start: nieuw spel begint in een plaatshouder-startstad (La Paz-achtig) in een eigen kaartgroep; titel "Pokémon Fully Ungrounded".
-6. Hele Hoenn-wereld eruit: kaarten, trainers, teams, dialogen, scripts, Battle Frontier/Tents/Trick House (805 `MAP_*`-verwijzingen in de C-code). **Blijven (Jordi, 22 okt):** tilesets en alle assets; Pokémon Center en Mart precies zoals ze zijn (layouts + scripts); een set stock-gebouwen (generieke huis-interieurs, gebouwen in verschillende maten) als bouwstenen; een minimale startkaart + testkaart zodat het opstart.
-7. Dex halveren (±400–500 soorten + Zuid-Amerikaanse lijnen, zie `docs/concept/IDEEEN.md`); families uitzetten via de expansion-config.
-8. Vanilla-systemen die niet bij de QoL-filosofie passen: contests/Pokéblocks, Berry Blender en andere minigames, secret bases, Mystery Gift/e-Reader, Record Mixing/Union Room (eerst aan Jordi voorleggen).
+## Fase 0: skelet (bijna af)
+Afgerond: fork opgeruimd, Ungrounded-content eruit (muziek, intro's/films, Spacetime/Ultra Space; Keccles blijft), expansion 1.17.1, nieuwe start in StartTown, Hoenn-wereld eruit, dex teruggebracht, en stap 8 (1 dec, Jordi: "Alles mag eruit"): Battle Frontier, Trainer Hill, Contests/Pokéblocks/Berry Blender/Lilycove Lady, Secret Bases, Union Room/Cable Club/draadloos/link-minigames, Mystery Gift/e-Reader en Record Mixing, plus het debugmenu "Battle test" en de Hoenn-resten zonder plek (details: `docs/concept/PLAN_HOENN_ERUIT.md`, stap 8a–8d). Overgangslaag `map_compat` bijna leeg.
+
+Nog open (wacht op Jordi):
+- **Volgerberichten per kaart** (`src/follower_helper.c`, op `MAP_UNDEFINED`): voorstel weghalen; volgers staan uit.
+- **Niet bevestigd (Jordi, 1 dec):** Forces of Nature, Enamorus, Burglar, Safari Zone, visserstoernooi, draaihekken. De code slaapt (geen plek); weghouden of weghalen beslist Jordi.
+- **Keccles' partnerteam** (`PARTNER_KECCLES` in `battle_partners.party`) heeft een Heliolisk, die niet in de dex zit: in een multi battle met hem verschijnt een assert-scherm. Team aanpassen of Heliolisk aanzetten. Ook ingame-ruil 0 (Farfetch'd Galar) wijst naar een uitgezette soort.
 
 ## Fase 1: concept
 - **Cosmic-type uitwerken** (besloten 12 nov, zie `docs/concept/CONCEPT.md`): welke soorten Cosmic worden (kandidaten van Jordi definitief, 21 nov; Elgyem-lijn puur Cosmic), Cosmic-moves, welke gym of welk E4-lid, Minior in de dex en **Cosmic/Flying** (Jordi, 27 nov; in de code nog Rock/Flying tot TYPE_COSMIC bestaat; geen evolutie, **Minior buffen**, hoe nog te bespreken), Fairy-nerf; daarna in de code (typetabel, icoon, Hidden Power/Gem/berry). Jordi gaat hiermee verder in een nieuw gesprek.

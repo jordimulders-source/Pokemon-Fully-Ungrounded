@@ -32,7 +32,6 @@ enum PartyMenuType
     PARTY_MENU_TYPE_UNION_ROOM_TRADE,           // trading board
     PARTY_MENU_TYPE_SPIN_TRADE,                 // Unused beta for Gen IV's Spin Trade
     PARTY_MENU_TYPE_MINIGAME,
-    PARTY_MENU_TYPE_STORE_PYRAMID_HELD_ITEMS,
     PARTY_MENU_TYPE_MULTI_FULL_SHOWCASE
 };
 
@@ -134,8 +133,6 @@ void CB2_ReturnToPartyMenuFromSummaryScreen(void);
 void ChooseContestMon(void);
 void ChoosePartyMon(void);
 void ChooseMonForMoveRelearner(void);
-void BattlePyramidChooseMonHeldItems(void);
-void DoBattlePyramidMonsHaveHeldItem(void);
 void IsSelectedMonEgg(void);
 void IsLastMonThatKnowsSurf(void);
 void MoveDeleterForgetMove(void);

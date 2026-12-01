@@ -1316,14 +1316,6 @@ bool8 MetatileBehavior_IsBlueprint(u8 metatileBehavior)
         return FALSE;
 }
 
-bool8 MetatileBehavior_IsBattlePyramidWarp(u8 metatileBehavior)
-{
-    if (metatileBehavior == MB_BATTLE_PYRAMID_WARP)
-        return TRUE;
-    else
-        return FALSE;
-}
-
 bool8 MetatileBehavior_IsPlayerFacingWirelessBoxResults(u8 tile, u8 playerDir)
 {
     if (playerDir != CONNECTION_NORTH) // if the player isn't facing north, forget about it.
@@ -1363,14 +1355,6 @@ bool8 MetatileBehavior_IsLongGrass_Duplicate(u8 metatileBehavior)
 bool8 MetatileBehavior_IsLongGrassSouthEdge(u8 metatileBehavior)
 {
     if (metatileBehavior == MB_LONG_GRASS_SOUTH_EDGE)
-        return TRUE;
-    else
-        return FALSE;
-}
-
-bool8 MetatileBehavior_IsTrainerHillTimer(u8 metatileBehavior)
-{
-    if (metatileBehavior == MB_TRAINER_HILL_TIMER)
         return TRUE;
     else
         return FALSE;

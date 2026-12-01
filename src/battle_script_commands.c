@@ -47,9 +47,6 @@
 #include "wild_encounter.h"
 #include "rtc.h"
 #include "party_menu.h"
-#include "battle_arena.h"
-#include "battle_pike.h"
-#include "battle_pyramid.h"
 #include "field_specials.h"
 #include "pokemon_summary_screen.h"
 #include "pokenav.h"
@@ -3379,9 +3376,6 @@ static void Cmd_switchinanim(void)
     MarkBattlerForControllerExec(battler);
 
     gBattlescriptCurrInstr = cmd->nextInstr;
-
-    if (gBattleTypeFlags & BATTLE_TYPE_ARENA)
-        BattleArena_InitPoints();
 }
 
 bool32 CanBattlerSwitch(enum BattlerId battler)
@@ -7708,9 +7702,7 @@ static void Cmd_pickup(void)
     u8 lvlDivBy10;
     enum Ability ability;
 
-    if (!InBattlePike()) // No items in Battle Pike.
     {
-        bool32 isInPyramid = CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE;
         for (i = 0; i < PARTY_SIZE; i++)
         {
             species = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES_OR_EGG);
@@ -7727,24 +7719,16 @@ static void Cmd_pickup(void)
                 && heldItem == ITEM_NONE
                 && (Random() % 10) == 0)
             {
-                if (isInPyramid)
-                {
-                    heldItem = GetBattlePyramidPickupItemId();
-                    SetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_HELD_ITEM, &heldItem);
-                }
-                else
-                {
-                    u32 rand = Random() % 100;
-                    u32 percentTotal = 0;
+                u32 rand = Random() % 100;
+                u32 percentTotal = 0;
 
-                    for (j = 0; j < ARRAY_COUNT(sPickupTable); j++)
+                for (j = 0; j < ARRAY_COUNT(sPickupTable); j++)
+                {
+                    percentTotal += sPickupTable[j].percentage[lvlDivBy10];
+                    if (rand < percentTotal)
                     {
-                        percentTotal += sPickupTable[j].percentage[lvlDivBy10];
-                        if (rand < percentTotal)
-                        {
-                            SetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_HELD_ITEM, &sPickupTable[j].itemId);
-                            break;
-                        }
+                        SetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_HELD_ITEM, &sPickupTable[j].itemId);
+                        break;
                     }
                 }
             }
@@ -10853,92 +10837,11 @@ void BS_PalaceFlavorText(void)
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
-void BS_ArenaJudgmentWindow(void)
-{
-    NATIVE_ARGS();
-    u32 judgmentWindow = BattleArena_ShowJudgmentWindow(&gBattleCommunication[0]);
-
-    // BattleArena_ShowJudgmentWindow's last state was an intermediate step.
-    // Return without advancing the current instruction so that it will be called again.
-    if (judgmentWindow == ARENA_RESULT_RUNNING)
-        return;
-
-    gBattleCommunication[1] = judgmentWindow;
-    gBattlescriptCurrInstr = cmd->nextInstr;
-}
-
-static void SetArenMonLostValues(enum BattlerId battler, enum BattleSide side)
-{
-    gBattleMons[battler].hp = 0;
-    gHitMarker |= HITMARKER_FAINTED(battler);
-    if (side == B_SIDE_PLAYER)
-        gBattleStruct->arenaLostPlayerMons |= 1u << gBattlerPartyIndexes[battler];
-    else
-        gBattleStruct->arenaLostOpponentMons |= 1u << gBattlerPartyIndexes[battler];
-    gBattleMons[battler].volatiles.truantSwitchInHack = TRUE;
-}
-
-#define playerMon 0
-#define opponentMon 1
-void BS_ArenaOpponentMonLost(void)
-{
-    NATIVE_ARGS();
-    SetArenMonLostValues(opponentMon, B_SIDE_OPPONENT);
-    gBattlescriptCurrInstr = cmd->nextInstr;
-}
-
-void BS_ArenaPlayerMonLost(void)
-{
-    NATIVE_ARGS();
-    SetArenMonLostValues(playerMon, B_SIDE_PLAYER);
-    gBattlescriptCurrInstr = cmd->nextInstr;
-}
-
-void BS_ArenaBothMonsLost(void)
-{
-    NATIVE_ARGS();
-    SetArenMonLostValues(playerMon, B_SIDE_PLAYER);
-    SetArenMonLostValues(opponentMon, B_SIDE_OPPONENT);
-    gBattlescriptCurrInstr = cmd->nextInstr;
-}
-#undef playerMon
-#undef opponentMon
-
 void BS_ForfeitYesNoBox(void)
 {
     NATIVE_ARGS();
     BtlController_EmitYesNoBox(gBattlerAttacker, B_COMM_TO_CONTROLLER);
     MarkBattlerForControllerExec(gBattlerAttacker);
-    gBattlescriptCurrInstr = cmd->nextInstr;
-}
-
-void BS_DrawArenaRefTextBox(void)
-{
-    NATIVE_ARGS();
-    DrawArenaRefereeTextBox();
-    gBattlescriptCurrInstr = cmd->nextInstr;
-}
-
-void BS_EraseArenaRefTextBox(void)
-{
-    NATIVE_ARGS();
-    EraseArenaRefereeTextBox();
-    gBattlescriptCurrInstr = cmd->nextInstr;
-}
-
-void BS_ArenaJudgmentString(void)
-{
-    NATIVE_ARGS(u8 id);
-    BattleStringExpandPlaceholdersToDisplayedString(gRefereeStringsTable[cmd->id]);
-    BattlePutTextOnWindow(gDisplayedStringBattle, ARENA_WIN_JUDGMENT_TEXT);
-    gBattlescriptCurrInstr = cmd->nextInstr;
-}
-
-void BS_ArenaWaitMessage(void)
-{
-    NATIVE_ARGS();
-    if (IsTextPrinterActiveOnWindow(ARENA_WIN_JUDGMENT_TEXT))
-        return;
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
@@ -12278,8 +12181,6 @@ void BS_EndTurnEvents(void)
 
     if (gBattleTypeFlags & BATTLE_TYPE_PALACE)
         BattleScriptCall(BattleScript_PalacePrintFlavorTextRet);
-    else if (gBattleTypeFlags & BATTLE_TYPE_ARENA && gBattleStruct->eventState.arenaTurn == 0)
-        BattleScriptCall(BattleScript_ArenaTurnBeginningRet);
 }
 
 void BS_TryWakeBattlersUproar(void)

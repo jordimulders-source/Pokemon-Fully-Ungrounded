@@ -1600,18 +1600,8 @@ static bool32 HandleEndTurnTrainerPartnerSlides(enum BattlerId battler)
 
 static bool32 HandleEndTurnArenaTurnEnd(enum BattlerId battler)
 {
+    // Fully Ungrounded: de Battle Arena (scheidsrechter) is weg
     gBattleStruct->eventState.endTurn++;
-
-    if ((gBattleTypeFlags & BATTLE_TYPE_ARENA)
-     && gBattleStruct->eventState.arenaTurn == 2
-     && IsBattlerAlive(GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)) && IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)))
-    {
-        for (enum BattlerId battler = 0; battler < 2; battler++)
-            CancelMultiTurnMoves(battler);
-
-        BattleScriptCall(BattleScript_ArenaDoJudgment);
-        return TRUE;
-    }
     return FALSE;
 }
 

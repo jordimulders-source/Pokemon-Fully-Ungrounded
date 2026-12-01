@@ -157,11 +157,15 @@ def main():
         '// %d kaarten, %d layouts, %d heal locations, %d local ids.' % (len(gone_maps), len(gone_lays),
                                                                        len(gone_heals), len(gone_ids)),
         '',
+        '// kaarten en layouts: sinds expansion 1.17 maakt tools/mapjson (required_map_defines.json) die zelf aan.',
+        '',
     ]
+    # Fully Ungrounded: kaarten en layouts niet meer zelf schrijven (mapjson doet het; dubbel = compileerfout)
+    gone_maps_out, gone_lays_out = [], []
     # als enum (zoals map_groups.h): preproc maakt er in scripts symbolen van, zodat `.ifdef` in de map-macro werkt
-    for title, items, fmt in [('kaarten', gone_maps, lambda x: '(%d | (0x%X << 8))' % (base['maps'][x][1],
+    for title, items, fmt in [('kaarten', gone_maps_out, lambda x: '(%d | (0x%X << 8))' % (base['maps'][x][1],
                                                                                        0x40 + base['maps'][x][0])),
-                              ('layouts', gone_lays, lambda x: '0x%X' % (0x4000 + base['layouts'][x])),
+                              ('layouts', gone_lays_out, lambda x: '0x%X' % (0x4000 + base['layouts'][x])),
                               ('heal locations', gone_heals, lambda x: '0x%X' % (0x80 + base['heals'][x])),
                               ('local ids', gone_ids, lambda x: '0xF0')]:
         if items:

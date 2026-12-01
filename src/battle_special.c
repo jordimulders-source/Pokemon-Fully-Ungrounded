@@ -2,13 +2,10 @@
 #include "main.h"
 #include "battle_special.h"
 #include "battle.h"
-#include "battle_frontier.h"
 #include "battle_partner.h"
 #include "battle_setup.h"
-#include "battle_tower.h"
 #include "battle_transition.h"
 #include "event_data.h"
-#include "frontier_util.h"
 #include "new_game.h"
 #include "overworld.h"
 #include "recorded_battle.h"
@@ -17,6 +14,7 @@
 #include "text.h"
 #include "constants/battle_frontier.h"
 #include "constants/battle_special.h"
+#include "constants/event_objects.h"
 
 static void Task_StartBattleAfterTransition(u8 taskId);
 static void UNUSED FillEReaderTrainerWithPlayerData(void);
@@ -106,7 +104,7 @@ void DoSpecialTrainerBattle(void)
 
 void SetEReaderTrainerGfxId(void)
 {
-    SetBattleFacilityTrainerGfxId(TRAINER_EREADER, 0);
+    VarSet(VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_BOY_1); // Fully Ungrounded: Frontier-klassen (frontier_util.c) zijn weg
 }
 
 // This is a leftover debugging function that is used to populate the E-Reader

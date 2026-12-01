@@ -4276,3 +4276,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Overgangslaag: van 64 kaarten / 35 local ids / 592 stubs naar 11 kaartnamen / 0 / 0.
 - Nieuw hulpje `tools/grounded/union_merge.py` (samenvoegen van agents die naast elkaar verwijderen).
 - TODO: fase 0 bijgewerkt; open beslissingen: volgerberichten, niet-bevestigde systemen (Forces, Enamorus, Burglar, Safari Zone, visserstoernooi, draaihekken), Keccles' partnerteam (Heliolisk zit niet in de dex).
+
+### [v0.0.1017] - Stap 8d: Hoenn-resten eruit (1 dec)
+- Weg (geen plek en geen aanroep meer): Wally-tutorial, Groudon/Kyogre/Rayquaza-scènes en orb-effect, droogteweer, kabelbaan, warenhuislift, Eon Ticket, Mirage Island, Shoal-getij, Birch-state, SS Tidal-menu, Sootopolis-gymijs, Dewford Hall; Trainer Fan Club (Emerald), loterij, Walda, Cycling Road, Mauville Old Man, Seedot/Lotad-maatrecords, Gabby & Ty (scripts, tv-show, trainers 1–6); de bijbehorende tv-shows.
+- Grounded-specials voor content die weg is: Kubfu, Deoxys-meteoriet, Xerneas/Yveltal, shiny Rayquaza, Sun/Moon, Scorched Slab, reuzen-Wailord, SickBlik (+ `TRAINER_SICKBLIK_DEV`), white-outteller, Floating Market (Route 133), getij (Route 132).
+- Blijft: Forces, Enamorus, Burglar, Safari Zone, visserstoernooi, draaihekken, volgerberichten (wacht op Jordi); generieke mechanieken en FRLG-code; SaveBlock, opcodes en trainernummers ongewijzigd.
+- ROM vrij ±19,98 MB (+89 KB). Getest: nieuw spel, tv, pc, wild gevecht, saven + Continue.

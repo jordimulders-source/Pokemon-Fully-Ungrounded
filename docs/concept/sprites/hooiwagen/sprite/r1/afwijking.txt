@@ -1,0 +1,6 @@
+ogen + mond (rijen 11-20, kol 19-32): 51 px
+torentjeplek (rijen 7-11, kol 28-42): 7 px
+lijf/rest (rijen 0-28): 20 px
+poten (rijen 29-63 + randen): 150 px
+totaal: 228 van 1319 figuurpixels
+kleuren in gebruik: 14 + transparant

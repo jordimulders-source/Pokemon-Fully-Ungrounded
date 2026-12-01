@@ -1,0 +1,3 @@
+rechteroog: 26 px gewijzigd
+linkeroog: 19 px gewijzigd
+mond: 2 px gewijzigd

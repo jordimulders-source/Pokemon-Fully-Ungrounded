@@ -688,16 +688,6 @@ extern const u8 gText_TrainerHill2F[];
 extern const u8 gText_TrainerHill3F[];
 extern const u8 gText_TrainerHill4F[];
 
-// Cable Club multichoice text
-extern const u8 CableClub_Text_TradeUsingLinkCable[];
-extern const u8 CableClub_Text_BattleUsingLinkCable[];
-extern const u8 CableClub_Text_RecordCornerUsingLinkCable[];
-extern const u8 CableClub_Text_CancelSelectedItem[];
-extern const u8 CableClub_Text_YouMayTradeHere[];
-extern const u8 CableClub_Text_YouMayBattleHere[];
-extern const u8 CableClub_Text_CanMixRecords[];
-extern const u8 CableClub_Text_CanMakeBerryPowder[];
-
 // Frontier records
 extern const u8 gText_WinStreak[];
 extern const u8 gText_Record[];
@@ -1838,7 +1828,6 @@ extern const u8 gText_UnionRoomChatKeyboard_Emoji9[];
 extern const u8 gText_UnionRoomChatKeyboard_Emoji10[];
 
 // E-Reader
-extern const u8 gJPText_ReceiveMysteryGiftWithEReader[];
 extern const u8 gJPText_SelectConnectFromEReaderMenu[];
 extern const u8 gJPText_SelectConnectWithGBA[];
 extern const u8 gJPText_LinkIsIncorrect[];
@@ -1870,10 +1859,8 @@ extern const u8 gText_ThankYou[];
 extern const u8 gText_ByeBye[];
 
 // Mystery Gift
-extern const u8 gText_MysteryGift[];
 extern const u8 gText_PickOKCancel[];
 extern const u8 gText_PickOKExit[];
-extern const u8 gJPText_MysteryGift[];
 extern const u8 gJPText_DecideStop[];
 extern const u8 gText_WonderCards[];
 extern const u8 gText_WonderNews[];

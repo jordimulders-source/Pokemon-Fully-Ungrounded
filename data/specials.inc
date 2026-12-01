@@ -18,11 +18,6 @@
 gSpecials::
 .endif
 	def_special HealPlayerParty
-	def_special SetCableClubWarp
-	def_special DoCableClubWarp, waitstate=1
-	def_special ReturnFromLinkRoom, waitstate=1
-	def_special CleanupLinkRoomState
-	def_special ExitLinkRoom
 	def_special SetPlayerSecretBase
 	def_special CheckPlayerHasSecretBase
 	def_special EnterSecretBase
@@ -44,23 +39,9 @@ gSpecials::
 	def_special EnterNewlyCreatedSecretBase, waitstate=1
 	def_special SetBattledOwnerFromResult
 	def_special DoSecretBasePCTurnOffEffect
-	def_special RecordMixingPlayerSpotTriggered, waitstate=1
-	def_special TryBattleLinkup, waitstate=1
-	def_special TryTradeLinkup, waitstate=1
-	def_special TryRecordMixLinkup, waitstate=1
-	def_special ValidateMixingGameLanguage, waitstate=1
-	def_special CloseLink
-	def_special ColosseumPlayerSpotTriggered, waitstate=1
-	def_special PlayerEnteredTradeSeat, waitstate=1
-	def_special Script_StartWiredTrade
-	def_special CableClubSaveGame
-	def_special TryBerryBlenderLinkup, waitstate=1
-	def_special GetLinkPartnerNames
-	def_special SpawnLinkPartnerObjectEvent
 	def_special SavePlayerParty
 	def_special LoadPlayerParty
 	def_special ChooseHalfPartyForBattle, waitstate=1
-	def_special Script_ShowLinkTrainerCard, waitstate=1
 	def_special ObjectEventInteractionGetBerryTreeData
 	def_special ObjectEventInteractionGetBerryName
 	def_special ObjectEventInteractionGetBerryCountString
@@ -109,7 +90,6 @@ gSpecials::
 	def_special GiveMonContestRibbon
 	def_special IsContestDebugActive
 	def_special GiveMonArtistRibbon
-	def_special TryContestGModeLinkup, waitstate=1
 	def_special SaveGame, waitstate=1
 	def_special DoWateringBerryTreeAnim, waitstate=1
 	def_special ShowEasyChatScreen
@@ -205,7 +185,6 @@ gSpecials::
 	def_special ScriptHatchMon
 	def_special EggHatch, waitstate=1
 	def_special CheckDaycareMonReceivedMail
-	def_special ShowLinkBattleRecords
 	def_special IsEnoughForCostInVar0x8005
 	def_special SubtractMoneyFromVar0x8005
 	def_special TryFieldPoisonWhiteOut, waitstate=1
@@ -376,7 +355,6 @@ gSpecials::
 	def_special ClearQuizLadyQuestionAndAnswer
 	def_special QuizLadySetCustomQuestion, waitstate=1
 	def_special QuizLadyTakePrizeForCustomQuiz
-	def_special GetMysteryGiftCardStat
 	def_special QuizLadyRecordCustomQuizData
 	def_special QuizLadySetWaitingForChallenger
 	def_special BufferQuizCorrectAnswer
@@ -396,27 +374,11 @@ gSpecials::
 	def_special ShowMapNamePopup
 	def_special ShowMapNamePopup
 	def_special BufferTMHMMoveName
-	def_special IsWirelessAdapterConnected
-	def_special TryBecomeLinkLeader, waitstate=1
-	def_special TryJoinLinkGroup, waitstate=1
-	def_special RunUnionRoom
-	def_special ShowWirelessCommunicationScreen, waitstate=1
-	def_special InitUnionRoom
-	def_special BufferUnionRoomPlayerName
-	def_special WonderNews_GetRewardInfo
-	def_special ChooseMonForWirelessMinigame, waitstate=1
-	def_special Script_ResetUnionRoomTrade
 	def_special IsBadEggInParty
-	def_special ValidateSavedWonderCard
 	def_special HasAtLeastOneBerry
-	def_special IsPokemonJumpSpeciesInParty
-	def_special ShowPokemonJumpRecords, waitstate=1
-	def_special IsDodrioInParty
-	def_special ShowDodrioBerryPickingRecords, waitstate=1
 	def_special OffsetCameraForBattle
 	def_special BufferVarsForIVRater
 	def_special LinkContestWaitForConnection, waitstate=1
-	def_special GetWirelessCommType
 	def_special LinkContestTryShowWirelessIndicator
 	def_special LinkContestTryHideWirelessIndicator
 	def_special IsWirelessContest
@@ -425,7 +387,6 @@ gSpecials::
 	def_special ShowFrontierManiacMessage
 	def_special IsContestWithRSPlayer
 	def_special ClearLinkContestFlags
-	def_special TryContestEModeLinkup, waitstate=1
 	def_special ShowScrollableMultichoice, waitstate=1
 	def_special ScrollableMultichoice_TryReturnToList
 	def_special BufferBattleTowerElevatorFloors
@@ -477,7 +438,6 @@ gSpecials::
 	def_special BattleTowerReconnectLink
 	def_special CallTrainerHillFunction
 	def_special Script_DoRayquazaScene, waitstate=1 @ Listed twice
-	def_special ShowBerryCrushRankings, waitstate=1
 	def_special TryBufferWaldaPhrase
 	def_special DoWaldaNamingScreen, waitstate=1
 	def_special TryGetWallpaperWithWaldaPhrase
@@ -491,7 +451,6 @@ gSpecials::
 	def_special TryPrepareSecondApproachingTrainer
 	def_special PrepareSecondApproachingTrainer
 	def_special RemoveRecordsWindow
-	def_special TrySetBattleTowerLinkType
 	def_special GetNumberSprayStrength
 	def_special GetSprayId
 	def_special GetLastUsedSprayType

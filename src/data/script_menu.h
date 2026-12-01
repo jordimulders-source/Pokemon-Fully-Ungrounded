@@ -484,17 +484,6 @@ static const struct MenuAction MultichoiceList_Tent[] =
     {COMPOUND_STRING("BLUE TENT")},
 };
 
-const u8 gText_TradeCenter[] = _("TRADE CENTER");
-const u8 gText_Colosseum[] = _("COLOSSEUM");
-const u8 gText_RecordCorner[] = _("RECORD CORNER");
-
-static const struct MenuAction MultichoiceList_LinkServicesNoBerry[] =
-{
-    {gText_TradeCenter},
-    {gText_Colosseum},
-    {gText_RecordCorner},
-    {gText_Exit},
-};
 
 static const struct MenuAction MultichoiceList_YesNoInfo[] =
 {
@@ -512,45 +501,6 @@ static const struct MenuAction MultichoiceList_BattleMode[] =
     {gText_Exit},
 };
 
-const u8 gText_BerryCrush3[] = _("BERRY CRUSH");
-
-static const struct MenuAction MultichoiceList_LinkServicesNoRecord[] =
-{
-    {gText_TradeCenter},
-    {gText_Colosseum},
-    {gText_BerryCrush3},
-    {gText_Exit},
-};
-
-static const struct MenuAction MultichoiceList_LinkServicesAll[] =
-{
-    {gText_TradeCenter},
-    {gText_Colosseum},
-    {gText_RecordCorner},
-    {gText_BerryCrush3},
-    {gText_Exit},
-};
-
-static const struct MenuAction MultichoiceList_LinkServicesNoRecordBerry[] =
-{
-    {gText_TradeCenter},
-    {gText_Colosseum},
-    {gText_Exit},
-};
-
-static const struct MenuAction MultichoiceList_WirelessMinigame[] =
-{
-    {COMPOUND_STRING("POKéMON JUMP")},
-    {COMPOUND_STRING("DODRIO BERRY-PICKING")},
-    {gText_Exit},
-};
-
-static const struct MenuAction MultichoiceList_LinkLeader[] =
-{
-    {COMPOUND_STRING("JOIN GROUP")},
-    {COMPOUND_STRING("BECOME LEADER")},
-    {gText_Exit},
-};
 
 static const struct MenuAction MultichoiceList_ContestRank[] =
 {
@@ -965,13 +915,6 @@ static const struct MenuAction sMultichoiceList_GameCornerCoinPurchaseCounter[] 
     {gText_Exit}
 };
 
-static const struct MenuAction sMultichoiceList_LinkedDirectUnion[] = {
-    {COMPOUND_STRING("LINKED GAME PLAY")},
-    {COMPOUND_STRING("DIRECT CORNER")},
-    {COMPOUND_STRING("UNION ROOM")},
-    {gText_Exit}
-};
-
 static const struct MenuAction sMultichoiceList_CeladonVendingMachine[] = {
     {COMPOUND_STRING("FRESH WATER{CLEAR_TO 87}{FONT_SMALL}¥200")},
     {COMPOUND_STRING("SODA POP{CLEAR_TO 87}{FONT_SMALL}¥300")},
@@ -1217,14 +1160,6 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_SHARDS_YBG]                 = MULTICHOICE(MultichoiceList_ShardsYBG),
     [MULTI_SHARDS_RYBG]                = MULTICHOICE(MultichoiceList_ShardsRYBG),
     [MULTI_TOURNEY_WITH_RECORD]        = MULTICHOICE(MultichoiceList_TourneyWithRecord),
-    [MULTI_CABLE_CLUB_NO_RECORD_MIX]   = MULTICHOICE(MultichoiceList_LinkServicesNoRecordBerry),
-    [MULTI_WIRELESS_NO_RECORD_BERRY]   = MULTICHOICE(MultichoiceList_LinkServicesNoRecordBerry),
-    [MULTI_CABLE_CLUB_WITH_RECORD_MIX] = MULTICHOICE(MultichoiceList_LinkServicesNoBerry),
-    [MULTI_WIRELESS_NO_BERRY]          = MULTICHOICE(MultichoiceList_LinkServicesNoBerry),
-    [MULTI_WIRELESS_NO_RECORD]         = MULTICHOICE(MultichoiceList_LinkServicesNoRecord),
-    [MULTI_WIRELESS_ALL_SERVICES]      = MULTICHOICE(MultichoiceList_LinkServicesAll),
-    [MULTI_WIRELESS_MINIGAME]          = MULTICHOICE(MultichoiceList_WirelessMinigame),
-    [MULTI_LINK_LEADER]                = MULTICHOICE(MultichoiceList_LinkLeader),
     [MULTI_CONTEST_RANK]               = MULTICHOICE(MultichoiceList_ContestRank),
     [MULTI_FRONTIER_ITEM_CHOOSE]       = MULTICHOICE(MultichoiceList_FrontierItemChoose),
     [MULTI_LINK_CONTEST_INFO]          = MULTICHOICE(MultichoiceList_LinkContestInfo),
@@ -1277,7 +1212,6 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_GAME_CORNER_BATTLE_ITEM_PRIZES] = MULTICHOICE(sMultichoiceList_GameCornerBattleItemPrizes),
     [MULTI_DEPT_STORE_ELEVATOR]            = MULTICHOICE(sMultichoiceList_DeptStoreElevator),
     [MULTI_GAME_CORNER_COIN_PURCHASE_COUNTER] = MULTICHOICE(sMultichoiceList_GameCornerCoinPurchaseCounter),
-    [MULTI_LINKED_DIRECT_UNION]         = MULTICHOICE(sMultichoiceList_LinkedDirectUnion),
     [MULTI_CELADON_VENDING_MACHINE]           = MULTICHOICE(sMultichoiceList_CeladonVendingMachine),
     [MULTI_THIRSTY_GIRL_FRESH_WATER]                   = MULTICHOICE(sMultichoiceList_ThirstyGirlFreshWater),
     [MULTI_THIRSTY_GIRL_SODA_POP]                      = MULTICHOICE(sMultichoiceList_ThirstyGirlSodaPop),
@@ -1348,16 +1282,6 @@ const u8 *const gStdStrings[] =
     [STDSTRING_COINS]         = COMPOUND_STRING("COINS"),
 };
 
-static const u8 sLinkServicesMultichoiceIds[] =
-{
-    MULTI_CABLE_CLUB_NO_RECORD_MIX,
-    MULTI_WIRELESS_NO_RECORD_BERRY,
-    MULTI_CABLE_CLUB_WITH_RECORD_MIX,
-    MULTI_WIRELESS_NO_BERRY,
-    MULTI_WIRELESS_NO_RECORD,
-    MULTI_WIRELESS_ALL_SERVICES
-};
-
 static const u8 *const sPCNameStrings[] =
 {
     gText_SomeonesPC,
@@ -1375,48 +1299,6 @@ static const u8 *const sLilycoveSSTidalDestinations[SSTIDAL_SELECTION_COUNT] =
     [SSTIDAL_SELECTION_FARAWAY_ISLAND]  = gText_FarawayIsland,
     [SSTIDAL_SELECTION_FLOWER_PARADISE] = gText_FlowerParadise, // Project Grounded
     [SSTIDAL_SELECTION_EXIT]            = gText_Exit,
-};
-
-static const u8 *const sCableClubOptions_WithRecordMix[] =
-{
-    CableClub_Text_TradeUsingLinkCable,
-    CableClub_Text_BattleUsingLinkCable,
-    CableClub_Text_RecordCornerUsingLinkCable,
-    CableClub_Text_CancelSelectedItem,
-};
-static const u8 *const sWirelessOptionsNoBerryCrush[] =
-{
-    CableClub_Text_YouMayTradeHere,
-    CableClub_Text_YouMayBattleHere,
-    CableClub_Text_CanMixRecords,
-    CableClub_Text_CancelSelectedItem,
-};
-static const u8 *const sWirelessOptions_NoRecordMix[] =
-{
-    CableClub_Text_YouMayTradeHere,
-    CableClub_Text_YouMayBattleHere,
-    CableClub_Text_CanMakeBerryPowder,
-    CableClub_Text_CancelSelectedItem,
-};
-static const u8 *const sWirelessOptions_AllServices[] =
-{
-    CableClub_Text_YouMayTradeHere,
-    CableClub_Text_YouMayBattleHere,
-    CableClub_Text_CanMixRecords,
-    CableClub_Text_CanMakeBerryPowder,
-    CableClub_Text_CancelSelectedItem,
-};
-static const u8 *const sCableClubOptions_NoRecordMix[] =
-{
-    CableClub_Text_TradeUsingLinkCable,
-    CableClub_Text_BattleUsingLinkCable,
-    CableClub_Text_CancelSelectedItem,
-};
-static const u8 *const sWirelessOptions_NoRecordMixBerryCrush[] =
-{
-    CableClub_Text_YouMayTradeHere,
-    CableClub_Text_YouMayBattleHere,
-    CableClub_Text_CancelSelectedItem,
 };
 
 static const u8 *const sSeagallopDestStrings[] = {

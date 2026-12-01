@@ -924,8 +924,6 @@ bool8 UpdateRepelCounter(void)
 
     if (InBattlePike() || CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
         return FALSE;
-    if (InUnionRoom() == TRUE)
-        return FALSE;
 
     if (steps != 0)
     {

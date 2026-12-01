@@ -3,7 +3,7 @@
 #include "battle.h"
 #include "battle_tower.h"
 #include "battle_setup.h"
-#include "ereader_helpers.h"
+#include "link.h" // Fully Ungrounded: ReadTrainerHillAndValidate-stub (e-Reader is weg)
 #include "event_data.h"
 #include "event_scripts.h"
 #include "frontier_util.h"

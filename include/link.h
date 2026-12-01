@@ -237,113 +237,56 @@ struct BlockRequest
     u32 size;
 };
 
-extern struct Link gLink;
+// Fully Ungrounded: link-functies zijn weg; src/link.c is een stub-laag (nooit een verbinding).
 extern u16 ALIGNED(4) gRecvCmds[MAX_RFU_PLAYERS][CMD_LENGTH];
 extern u8 gBlockSendBuffer[BLOCK_BUFFER_SIZE];
 extern u16 gLinkType;
-extern u32 gLinkStatus;
 extern u16 gBlockRecvBuffer[MAX_RFU_PLAYERS][BLOCK_BUFFER_SIZE / 2];
 extern u16 gSendCmd[CMD_LENGTH];
 extern struct LinkPlayer gLinkPlayers[MAX_RFU_PLAYERS];
 extern bool8 gReceivedRemoteLinkPlayers;
-extern u32 gBerryBlenderKeySendAttempts;
-extern bool8 gLinkVSyncDisabled;
-extern u32 gLinkStatus;
+extern u8 gWirelessCommType;
 
-
-bool8 IsWirelessAdapterConnected(void);
-void Task_DestroySelf(u8 taskId);
 void OpenLink(void);
 void CloseLink(void);
-u16 LinkMain2(const u16 *heldKeys);
-void ClearLinkCallback(void);
-void ClearLinkCallback_2(void);
 u8 GetLinkPlayerCount(void);
-void OpenLinkTimed(void);
-u8 GetLinkPlayerDataExchangeStatusTimed(int minPlayers, int maxPlayers);
-bool8 IsLinkPlayerDataExchangeComplete(void);
-u32 GetLinkPlayerTrainerId(u8 who);
-void ResetLinkPlayers(void);
+u8 GetLinkPlayerCount_2(void);
+u8 GetSavedPlayerCount(void);
+u8 GetLinkPlayerCountAsBitFlags(void);
 u8 GetMultiplayerId(void);
 u8 BitmaskAllOtherLinkPlayers(void);
+bool8 IsLinkMaster(void);
+u32 GetLinkPlayerTrainerId(u8 who);
+bool8 IsLinkPlayerDataExchangeComplete(void);
 bool8 SendBlock(u8 unused, const void *src, u16 size);
+bool8 SendBlockRequest(u8 blockReqType);
 u8 GetBlockReceivedStatus(void);
 void ResetBlockReceivedFlags(void);
 void ResetBlockReceivedFlag(u8 who);
-u8 GetLinkPlayerCount_2(void);
-bool8 IsLinkMaster(void);
-void CB2_LinkError(void);
-bool8 GetSioMultiSI(void);
-bool8 IsLinkConnectionEstablished(void);
-bool8 HasLinkErrorOccurred(void);
-void ResetSerial(void);
-u32 LinkMain1(u8 *shouldAdvanceLinkState, u16 *sendCmd, u16 (*recvCmds)[CMD_LENGTH]);
-void LinkVSync(void);
-void Timer3Intr(void);
-void SerialCB(void);
-bool32 InUnionRoom(void);
-void LoadWirelessStatusIndicatorSpriteGfx(void);
 bool8 IsLinkTaskFinished(void);
-void CreateWirelessStatusIndicatorSprite(u8 x, u8 y);
+bool8 HasLinkErrorOccurred(void);
 void SetLinkStandbyCallback(void);
-void SetWirelessCommType1(void);
-void CheckShouldAdvanceLinkState(void);
 void SetCloseLinkCallback(void);
-bool8 HandleLinkConnection(void);
-void SetLinkDebugValues(u32 seed, u32 flags);
-void SetBerryBlenderLinkCallback(void);
-void SetSuppressLinkErrorMessage(bool8 flag);
-void ConvertLinkPlayerName(struct LinkPlayer *player);
-void ClearSavedLinkPlayers(void);
-void SetLinkErrorBuffer(u32 status, u8 lastSendQueueCount, u8 lastRecvQueueCount, bool8 disconnected);
-void LocalLinkPlayerToBlock(void);
-void LinkPlayerFromBlock(u32 who);
-bool32 Link_AnyPartnersPlayingFRLG_JP(void);
-void ResetLinkPlayerCount(void);
-void SaveLinkPlayers(u8 playerCount);
-void SetWirelessCommType0(void);
-bool32 IsLinkRecvQueueAtOverworldMax(void);
-
-extern u16 gLinkPartnersHeldKeys[6];
-extern u32 gLinkDebugSeed;
-extern struct LinkPlayerBlock gLocalLinkPlayerBlock;
-extern bool8 gLinkErrorOccurred;
-extern u32 gLinkDebugFlags;
-extern bool8 gRemoteLinkPlayersNotReceived[MAX_LINK_PLAYERS];
-extern u8 gBlockReceivedStatus[MAX_LINK_PLAYERS];
-extern u16 gLinkHeldKeys;
-extern u32 gLinkStatus;
-extern bool8 gReadyToExitStandby[MAX_LINK_PLAYERS];
-extern bool8 gReadyToCloseLink[MAX_LINK_PLAYERS];
-extern u16 gReadyCloseLinkType;
-extern u8 gSuppressLinkErrorMessage;
-extern u8 gWirelessCommType;
-extern bool8 gSavedLinkPlayerCount;
-extern u8 gSavedMultiplayerId;
-extern struct LinkTestBGInfo gLinkTestBGInfo;
-extern void (*gLinkCallback)(void);
-extern u8 gShouldAdvanceLinkState;
-extern u16 gLinkTestBlockChecksums[MAX_LINK_PLAYERS];
-extern u8 gBlockRequestType;
-extern u8 gLastSendQueueCount;
-extern u8 gLastRecvQueueCount;
-extern u16 gLinkSavedIme;
-extern struct LinkPlayer gLocalLinkPlayer;
-
-bool32 Link_AnyPartnersPlayingRubyOrSapphire(void);
-u32 LinkDummy_Return2(void);
-void SetLocalLinkPlayerId(u8 playerId);
-u8 GetSavedPlayerCount(void);
-bool8 SendBlockRequest(u8 blockReqType);
-u8 GetLinkPlayerCountAsBitFlags(void);
-u8 GetSavedLinkPlayerCountAsBitFlags(void);
-void SetCloseLinkCallbackHandleJP(void);
-void CheckLinkPlayersMatchSaved(void);
-void StartSendingKeysToLink(void);
-bool8 DoesLinkPlayerCountMatchSaved(void);
 void SetCloseLinkCallbackAndType(u16 type);
-bool32 IsSendingKeysToLink(void);
+void ClearLinkCallback(void);
+void ClearLinkCallback_2(void);
+void CheckShouldAdvanceLinkState(void);
+void SetBerryBlenderLinkCallback(void);
+void SetLinkDebugValues(u32 seed, u32 flags);
+void SetWirelessCommType0(void);
+void SetWirelessCommType1(void);
 u32 GetLinkRecvQueueLength(void);
-bool32 ShouldCheckForUnionRoom(void);
+void CB2_LinkError(void);
+
+// Tijdelijk, alleen zodat Contests/Berry Blender (agent B) en Trainer Hill (agent A) nog bouwen tot die weg zijn:
+// draadloos-indicator en RFU-commando's (vroeger link_rfu.h) en de e-Reader-check van de Trainer Hill.
+#define RFUCMD_MASK                0xFF00
+#define RFUCMD_SEND_PACKET         0x2F00
+#define RFUCMD_BLENDER_SEND_KEYS   0x4400
+extern u8 gWirelessStatusIndicatorSpriteId;
+void LoadWirelessStatusIndicatorSpriteGfx(void);
+void CreateWirelessStatusIndicatorSprite(u8 x, u8 y);
+void DestroyWirelessStatusIndicatorSprite(void);
+bool32 ReadTrainerHillAndValidate(void);
 
 #endif // GUARD_LINK_H

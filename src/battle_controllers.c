@@ -9,12 +9,10 @@
 #include "battle_message.h"
 #include "battle_setup.h"
 #include "battle_tv.h"
-#include "cable_club.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "item.h"
 #include "link.h"
-#include "link_rfu.h"
 #include "m4a.h"
 #include "overworld.h"
 #include "palette.h"
@@ -129,11 +127,7 @@ void HandleLinkBattleSetup(void)
 {
     if (gBattleTypeFlags & BATTLE_TYPE_LINK)
     {
-        if (gWirelessCommType)
-            SetWirelessCommType1();
-        if (!gReceivedRemoteLinkPlayers)
-            OpenLink();
-        CreateTask(Task_WaitForLinkPlayerConnection, 0);
+        // Fully Ungrounded: geen link-gevechten meer; alleen de buffertaken blijven (inert).
         CreateTasksForSendRecvLinkBuffers();
     }
 }
@@ -759,7 +753,6 @@ void TryReceiveLinkBattleData(void)
 
     if (gReceivedRemoteLinkPlayers && (gBattleTypeFlags & BATTLE_TYPE_LINK_IN_BATTLE))
     {
-        DestroyTask_RfuIdle();
         for (i = 0; i < GetLinkPlayerCount(); i++)
         {
             if (GetBlockReceivedStatus() & (1 << (i)))

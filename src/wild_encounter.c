@@ -858,8 +858,6 @@ bool8 UpdateRepelCounter(void)
     u16 steps = REPEL_LURE_STEPS(repelLureVar);
     bool32 isLure = IS_LAST_USED_LURE(repelLureVar);
 
-    if (InUnionRoom() == TRUE)
-        return FALSE;
 
     if (steps != 0)
     {

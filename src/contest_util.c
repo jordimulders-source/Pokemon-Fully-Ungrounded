@@ -17,7 +17,6 @@
 #include "graphics.h"
 #include "international_string_util.h"
 #include "link.h"
-#include "link_rfu.h"
 #include "load_save.h"
 #include "main.h"
 #include "overworld.h"

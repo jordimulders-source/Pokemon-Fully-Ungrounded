@@ -37,7 +37,6 @@
 #include "money.h"
 #include "move.h"
 #include "move_relearner.h"
-#include "mystery_event_script.h"
 #include "palette.h"
 #include "party_menu.h"
 #include "pokedex.h"
@@ -362,11 +361,10 @@ bool8 ScrCmd_endram(struct ScriptContext *ctx)
 
 bool8 ScrCmd_setmysteryeventstatus(struct ScriptContext *ctx)
 {
-    u8 status = ScriptReadByte(ctx);
+    // Fully Ungrounded: Mystery Event is weg; het commando blijft (vaste nummering) maar doet niets.
+    ScriptReadByte(ctx);
 
     Script_RequestEffects(SCREFF_V1);
-
-    SetMysteryEventScriptStatus(status);
     return FALSE;
 }
 
@@ -2976,17 +2974,9 @@ bool8 ScrCmd_checkmodernfatefulencounter(struct ScriptContext *ctx)
     return FALSE;
 }
 
+// Fully Ungrounded: Wonder Cards zijn weg; het commando blijft (vaste nummering) maar doet niets.
 bool8 ScrCmd_trywondercardscript(struct ScriptContext *ctx)
 {
-    const u8 *script = GetSavedRamScriptIfValid();
-
-    if (script)
-    {
-        Script_RequestEffects(SCREFF_V1);
-
-        gRamScriptRetAddr = ctx->scriptPtr;
-        ScriptJump(ctx, script);
-    }
     return FALSE;
 }
 

@@ -28,10 +28,6 @@ enum PartyMenuType
     PARTY_MENU_TYPE_MULTI_SHOWCASE,
     PARTY_MENU_TYPE_DAYCARE,
     PARTY_MENU_TYPE_MOVE_RELEARNER,
-    PARTY_MENU_TYPE_UNION_ROOM_REGISTER,        // trading board
-    PARTY_MENU_TYPE_UNION_ROOM_TRADE,           // trading board
-    PARTY_MENU_TYPE_SPIN_TRADE,                 // Unused beta for Gen IV's Spin Trade
-    PARTY_MENU_TYPE_MINIGAME,
     PARTY_MENU_TYPE_MULTI_FULL_SHOWCASE
 };
 
@@ -116,9 +112,7 @@ void CB2_ChooseMonToGiveItem(void);
 void ChooseMonToGiveMailFromMailbox(void);
 void InitChooseHalfPartyForBattle(u8 unused);
 void ClearSelectedPartyOrder(void);
-void ChooseMonForTradingBoard(enum PartyMenuType menuType, MainCallback callback);
 void ChooseMonForMoveTutor(void);
-void ChooseMonForWirelessMinigame(void);
 void OpenPartyMenuInBattle(u8 partyAction);
 void ChooseMonForInBattleItem(void);
 void BufferBattlePartyCurrentOrder(void);

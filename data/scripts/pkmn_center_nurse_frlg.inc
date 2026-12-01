@@ -26,7 +26,7 @@ EventScript_PkmnCenterNurse_HealPkmn_Frlg::
 	message Text_TakeYourPkmnForFewSeconds_Frlg
 	waitmessage
 	call EventScript_PkmnCenterNurse_TakeAndHealPkmn_Frlg
-	goto EventScript_PkmnCenterNurse_CheckTrainerTowerAndUnionRoom_Frlg
+	goto EventScript_PkmnCenterNurse_ReturnPkmn_Frlg
 	end
 
 EventScript_PkmnCenterNurse_TakeAndHealPkmn_Frlg::
@@ -39,28 +39,8 @@ EventScript_PkmnCenterNurse_TakeAndHealPkmn_Frlg::
 	special HealPlayerParty
 	return
 
-EventScript_PkmnCenterNurse_CheckTrainerTowerAndUnionRoom_Frlg::
-	specialvar VAR_RESULT, IsPlayerNotInTrainerTowerLobby
-	goto_if_eq VAR_RESULT, FALSE, EventScript_PkmnCenterNurse_ReturnPkmn_Frlg
-	specialvar VAR_RESULT, BufferUnionRoomPlayerName
-	copyvar VAR_0x8008, VAR_RESULT
-	goto_if_eq VAR_0x8008, 0, EventScript_PkmnCenterNurse_ReturnPkmn_Frlg
-	goto_if_eq VAR_0x8008, 1, EventScript_PkmnCenterNurse_PlayerWaitingInUnionRoom_Frlg
-	end
-
 EventScript_PkmnCenterNurse_ReturnPkmn_Frlg::
 	message Text_RestoredPkmnToFullHealth_Frlg
-	waitmessage
-	applymovement VAR_LAST_TALKED, Movement_Bow
-	waitmovement 0
-	msgbox Text_WeHopeToSeeYouAgain_Frlg
-	return
-
-EventScript_PkmnCenterNurse_PlayerWaitingInUnionRoom_Frlg::
-	goto_if_set FLAG_NURSE_UNION_ROOM_REMINDER, EventScript_PkmnCenterNurse_ReturnPkmn_Frlg
-	msgbox Text_RestoredPkmnToFullHealth_Frlg
-	setflag FLAG_NURSE_UNION_ROOM_REMINDER
-	message Text_PlayerIsPlayingRightNowGoForIt_Frlg
 	waitmessage
 	applymovement VAR_LAST_TALKED, Movement_Bow
 	waitmovement 0

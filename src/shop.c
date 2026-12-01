@@ -33,7 +33,6 @@
 #include "text_window.h"
 #include "tv.h"
 #include "shop_criteria.h"
-#include "constants/decorations.h"
 #include "constants/event_objects.h"
 #include "constants/items.h"
 #include "constants/metatile_behaviors.h"

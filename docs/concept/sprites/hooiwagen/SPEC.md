@@ -1,0 +1,14 @@
+# Hooiwagen (fase 2 van langpootmug → hooiwagen)
+
+Besluiten en citaten: `docs/concept/IDEEEN.md` → "Early route bug + tweede Dragon-lijn" (29 nov – 1 dec). Overdracht: `langpootmug/OVERDRACHT_HOOIWAGEN.md`.
+
+- **Type:** Bug/Ground. Evolueert tussen lv 20 en 30 uit de langpootmug (puur Bug).
+- **Concept (Jordi):** "vreedzame boer"; "de hooiwagen ploegt dan met zijn eigen poten"; misbegrepen, "beetje absol achtig".
+- **Eisen (Jordi):** "enigszins anders eruit laten zien dan de al bestaande spinnen, belangrijk is dat het lijf groot genoeg is en dat je de ogen kan lezen, want het is een pokemon"; "het moet allereerst een evolutie zijn, geen klein schattig spinnetje"; "maak er maar een soort landbouwvoertuig van met lange poten"; "het moet iets zijn dat past bij het silhouet"; "dat die een hybride is"; "het moet goed vertalen naar een sprite, dus teveel detail in de poten kan niet".
+- **Ontwerprondes:** r1–r4 afgekeurd (zie IDEEEN.md); prompt v6 B (portaalmachine, rood/crème, aarde aan de poten) → `gemini/r5_v6B.png`.
+- **Model (Jordi, 1 dec):** r5 = `model/model.png`. "dit is wel een geinig idee, maar wat is het witte bovenop?" · "nee de ogen op het lichaam zijn prima, dit is een leuk design" · **"nee houd hem maar zo en bouw er maar een sprite van, op dat witte dingetje na"**.
+  - Enige toegestane afwijking: het witte torentje bovenop (met de drie stipjes) gaat weg; de bovenrand van het rode lijf loopt daar door zoals de rest van de rug.
+  - Alles verder = het model (lijf, gezicht, crème onderkant, 8 poten, crème knieën, aarde aan de pootpunten, donkere verre poten).
+- **Maat (keuze Claude, eindvorm):** zo groot als het vak toelaat, ±64 breed (model is breder dan hoog). Langpootmug is 48 hoog.
+- **Overzichtsvel (Jordi):** na de langpootmug (na Cuychu).
+- **Naam:** open.

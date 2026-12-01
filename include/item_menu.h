@@ -13,8 +13,6 @@ enum {
     ITEMMENULOCATION_BERRY_TREE,
     ITEMMENULOCATION_BERRY_BLENDER_CRUSH,
     ITEMMENULOCATION_ITEMPC,
-    ITEMMENULOCATION_FAVOR_LADY,
-    ITEMMENULOCATION_QUIZ_LADY,
     ITEMMENULOCATION_APPRENTICE,
     ITEMMENULOCATION_WALLY,
     ITEMMENULOCATION_PCBOX,
@@ -98,8 +96,6 @@ extern struct BagMenu *gBagMenu;
 extern enum Item gSpecialVar_ItemId;
 
 void CB2_GoToItemDepositMenu(void);
-void FavorLadyOpenBagMenu(void);
-void QuizLadyOpenBagMenu(void);
 void ApprenticeOpenBagMenu(void);
 void CB2_BagMenuFromBattle(void);
 void UpdatePocketListPosition(u8 pocketId);

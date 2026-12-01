@@ -1,9 +1,6 @@
 @ Gegenereerd door tools/grounded/maptools/map_compat.py, niet met de hand bewerken.
-@ Fully Ungrounded: stubs voor labels uit verdwenen kaartscripts die elders nog gebruikt worden (592).
+@ Fully Ungrounded: stubs voor labels uit verdwenen kaartscripts die elders nog gebruikt worden (590).
 @ Opruimen per systeem (PLAN_HOENN_ERUIT.md, stap 7) laat deze lijst krimpen.
-
-BattleFacility_TrainerBattle_PlaceholderText::
-	.string "$"
 
 BattleFrontier_BattlePike_EventScript_CloseCurtain::
 	end
@@ -1758,9 +1755,6 @@ BattlePyramid_TrainerBattle::
 	end
 
 BattlePyramid_WarpToNextFloor::
-	end
-
-LilycoveCity_ContestLobby_EventScript_ContestReceptionist::
 	end
 
 TrainerHill_Entrance_Text_ChallengeTime::

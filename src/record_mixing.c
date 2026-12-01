@@ -15,7 +15,6 @@
 #include "battle_tower.h"
 #include "window.h"
 #include "mystery_event_script.h"
-#include "secret_base.h"
 #include "mauville_old_man.h"
 #include "sound.h"
 #include "constants/songs.h"
@@ -25,7 +24,6 @@
 #include "fldeff_misc.h"
 #include "script.h"
 #include "event_data.h"
-#include "lilycove_lady.h"
 #include "strings.h"
 #include "string_util.h"
 #include "record_mixing.h"
@@ -116,7 +114,6 @@ static u8 GetMultiplayerId_(void);
 static void *GetPlayerRecvBuffer(u8);
 static void ReceiveOldManData(OldMan *, size_t, u8);
 static void ReceiveBattleTowerData(void *, size_t, u8);
-static void ReceiveLilycoveLadyData(LilycoveLady *, size_t, u8);
 static void CalculateDaycareMailRandSum(const u8 *);
 static void ReceiveDaycareMailData(struct RecordMixingDaycareMail *, size_t, u8, TVShow *);
 static void ReceiveGiftItem(enum Item *, u8 );
@@ -203,7 +200,6 @@ static void PrepareUnknownExchangePacket(struct PlayerRecordRS *dest)
 static void PrepareExchangePacketForRubySapphire(struct PlayerRecordRS *dest)
 {
     memcpy(dest->secretBases, sSecretBasesSave, sizeof(dest->secretBases));
-    ClearJapaneseSecretBases(dest->secretBases);
     memcpy(dest->tvShows, sTvShowsSave, sizeof(dest->tvShows));
     SanitizeTVShowsForRuby(dest->tvShows);
     memcpy(dest->pokeNews, sPokeNewsSave, sizeof(dest->pokeNews));
@@ -221,7 +217,6 @@ static void PrepareExchangePacketForRubySapphire(struct PlayerRecordRS *dest)
 
 static void PrepareExchangePacket(void)
 {
-    SetPlayerSecretBaseParty();
     DeactivateAllNormalTVShows();
     SetSrcLookupPointers();
 
@@ -258,7 +253,6 @@ static void ReceiveExchangePacket(u32 multiplayerId)
     {
         // Ruby/Sapphire
         CalculateDaycareMailRandSum((void *)sReceivedRecords->ruby.tvShows);
-        ReceiveSecretBasesData(sReceivedRecords->ruby.secretBases, sizeof(sReceivedRecords->ruby), multiplayerId);
         ReceiveDaycareMailData(&sReceivedRecords->ruby.daycareMail, sizeof(sReceivedRecords->ruby), multiplayerId, sReceivedRecords->ruby.tvShows);
         ReceiveBattleTowerData(&sReceivedRecords->ruby.battleTowerRecord, sizeof(sReceivedRecords->ruby), multiplayerId);
         ReceiveTvShowsData(sReceivedRecords->ruby.tvShows, sizeof(sReceivedRecords->ruby), multiplayerId);
@@ -271,7 +265,6 @@ static void ReceiveExchangePacket(u32 multiplayerId)
     {
         // Emerald
         CalculateDaycareMailRandSum((void *)sReceivedRecords->emerald.tvShows);
-        ReceiveSecretBasesData(sReceivedRecords->emerald.secretBases, sizeof(sReceivedRecords->emerald), multiplayerId);
         ReceiveTvShowsData(sReceivedRecords->emerald.tvShows, sizeof(sReceivedRecords->emerald), multiplayerId);
         ReceivePokeNewsData(sReceivedRecords->emerald.pokeNews, sizeof(sReceivedRecords->emerald), multiplayerId);
         ReceiveOldManData(&sReceivedRecords->emerald.oldMan, sizeof(sReceivedRecords->emerald), multiplayerId);
@@ -279,7 +272,6 @@ static void ReceiveExchangePacket(u32 multiplayerId)
         ReceiveDaycareMailData(&sReceivedRecords->emerald.daycareMail, sizeof(sReceivedRecords->emerald), multiplayerId, sReceivedRecords->emerald.tvShows);
         ReceiveBattleTowerData(&sReceivedRecords->emerald.battleTowerRecord, sizeof(sReceivedRecords->emerald), multiplayerId);
         ReceiveGiftItem(&sReceivedRecords->emerald.giftItem, multiplayerId);
-        ReceiveLilycoveLadyData(&sReceivedRecords->emerald.lilycoveLady, sizeof(sReceivedRecords->emerald), multiplayerId);
         ReceiveApprenticeData(sReceivedRecords->emerald.apprentices, sizeof(sReceivedRecords->emerald), (u8)multiplayerId);
         ReceiveRankingHallRecords(&sReceivedRecords->emerald.hallRecords, sizeof(sReceivedRecords->emerald), (u8)multiplayerId);
     }
@@ -679,36 +671,6 @@ static void ReceiveBattleTowerData(void *records, size_t recordSize, u8 multipla
         CalcEmeraldBattleTowerChecksum(battleTowerRecord);
     }
     PutNewBattleTowerRecord((void *)records + recordSize * multiplayerId);
-}
-
-static void ReceiveLilycoveLadyData(LilycoveLady *records, size_t recordSize, u8 multiplayerId)
-{
-    LilycoveLady *lilycoveLady;
-    u32 mixIndices[MAX_LINK_PLAYERS];
-
-    ShufflePlayerIndices(mixIndices);
-    memcpy((void *)records + recordSize * multiplayerId, sLilycoveLadySave, sizeof(LilycoveLady));
-
-    if (GetLilycoveLadyId() == 0)
-    {
-        lilycoveLady = Alloc(sizeof(*lilycoveLady));
-        if (lilycoveLady == NULL)
-            return;
-
-        memcpy(lilycoveLady, sLilycoveLadySave, sizeof(LilycoveLady));
-    }
-    else
-    {
-        lilycoveLady = NULL;
-    }
-
-    memcpy(sLilycoveLadySave, (void *)records + recordSize * mixIndices[multiplayerId], sizeof(LilycoveLady));
-    ResetLilycoveLadyForRecordMix();
-    if (lilycoveLady != NULL)
-    {
-        QuizLadyClearQuestionForRecordMix(lilycoveLady);
-        Free(lilycoveLady);
-    }
 }
 
 static enum Item GetDaycareMailItemId(struct DaycareMail *mail)

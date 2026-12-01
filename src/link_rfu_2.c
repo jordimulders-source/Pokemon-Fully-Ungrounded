@@ -1,7 +1,6 @@
 #include "global.h"
 #include "malloc.h"
 #include "battle.h"
-#include "berry_blender.h"
 #include "decompress.h"
 #include "event_data.h"
 #include "gpu_regs.h"
@@ -1055,8 +1054,6 @@ void ClearLinkRfuCallback(void)
 static void Rfu_BerryBlenderSendHeldKeys(void)
 {
     RfuPrepareSendBuffer(RFUCMD_BLENDER_SEND_KEYS);
-    if (GetMultiplayerId() == 0)
-        gSendCmd[BLENDER_COMM_ARROW_POS] = GetBlenderArrowPosition();
     gBerryBlenderKeySendAttempts++;
 }
 

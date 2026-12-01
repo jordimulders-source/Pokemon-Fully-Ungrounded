@@ -47,38 +47,6 @@ SafariZone_EventScript_OutOfBalls::
 	releaseall
 	goto SafariZone_EventScript_Exit
 
-EventScript_PokeBlockFeeder::
-	lockall
-	special GetPokeblockFeederInFront
-	goto_if_ne VAR_RESULT, 0xFFFF, SafariZone_EventScript_PokeblockPresent
-	msgbox SafariZone_Text_PlacePokeblockOnFeeder, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, SafariZone_EventScript_ChoosePokeblock
-	releaseall
-	end
-
-SafariZone_EventScript_ChoosePokeblock::
-	fadescreen FADE_TO_BLACK
-	special OpenPokeblockCaseOnFeeder
-	goto_if_ne VAR_RESULT, 0xFFFF, SafariZone_EventScript_PokeblockPlaced
-#ifdef BUGFIX
-	releaseall  @ Only gets called from EventScript_PokeBlockFeeder which uses lockall.
-#endif
-	end
-
-SafariZone_EventScript_PokeblockPlaced::
-	message SafariZone_Text_PokeblockWasPlaced
-	waitmessage
-	waitbuttonpress
-	releaseall
-	end
-
-SafariZone_EventScript_PokeblockPresent::
-	message SafariZone_Text_PokeblockStillHere
-	waitmessage
-	waitbuttonpress
-	releaseall
-	end
-
 SafariZone_Text_WouldYouLikeToExit:
 	.string "Would you like to exit the SAFARI\n"
 	.string "ZONE right now?$"
@@ -90,18 +58,6 @@ SafariZone_Text_TimesUp:
 SafariZone_Text_OutOfBalls:
 	.string "You've run out of SAFARI BALLS.\n"
 	.string "Your SAFARI Game is over.$"
-
-SafariZone_Text_PlacePokeblockOnFeeder:
-	.string "Would you like to place a {POKEBLOCK}\n"
-	.string "on the {POKEBLOCK} FEEDER?$"
-
-SafariZone_Text_PokeblockStillHere:
-	.string "The {STR_VAR_1} you left\n"
-	.string "before is still here.$"
-
-SafariZone_Text_PokeblockWasPlaced:
-	.string "The {STR_VAR_1} was placed\n"
-	.string "on the {POKEBLOCK} FEEDER.$"
 
 Route121_SafariZoneEntrance_Text_WelcomeToSafariZone:
 	.string "Welcome to the SAFARI ZONE!\p"

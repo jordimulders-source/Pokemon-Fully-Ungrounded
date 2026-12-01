@@ -15,7 +15,6 @@
 #include "trainer_hill.h"
 #include "wild_encounter_ow.h"
 #include "gba/flash_internal.h"
-#include "decoration_inventory.h"
 #include "agb_flash.h"
 #include "event_data.h"
 #include "constants/event_objects.h"
@@ -88,7 +87,6 @@ void SetSaveBlocksPointers(u16 offset)
     gPokemonStoragePtr = (void *)(&gPokemonStorage) + offset;
 
     SetBagItemsPointers();
-    SetDecorationInventoriesPointers();
 }
 
 void MoveSaveBlocks_ResetHeap(void)

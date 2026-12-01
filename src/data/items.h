@@ -14552,8 +14552,8 @@ const struct ItemInfo gItemsInfo[] =
             "a Berry Blender."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
-        .type = ITEM_USE_PBLOCK_CASE,
-        .fieldUseFunc = ItemUseOutOfBattle_PokeblockCase,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse, // Fully Ungrounded: Pokéblocks eruit
         .iconPic = gItemIcon_PokeblockCase,
         .iconPalette = gItemIconPalette_PokeblockCase,
     },

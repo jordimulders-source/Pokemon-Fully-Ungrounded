@@ -570,7 +570,6 @@ extern const u8 EventScript_TestSignpostMsg[];
 extern const u8 EventScript_HiddenItemScript[];
 extern const u8 EventScript_TV[];
 extern const u8 EventScript_CableBoxResults[];
-extern const u8 EventScript_PokeBlockFeeder[];
 extern const u8 EventScript_RegionMap[];
 extern const u8 EventScript_RunningShoesManual[];
 extern const u8 EventScript_PictureBookShelf[];

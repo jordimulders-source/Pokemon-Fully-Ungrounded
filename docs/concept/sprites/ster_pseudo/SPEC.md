@@ -34,3 +34,6 @@ Fase 3 eerst (voorstel Claude), dan fase 1 en 2 ernaartoe laten groeien.
 - Ogen zonder pupil = Jordi's ontwerpregel voor deze lijn (buitenaards); de algemene regel "ogen altijd met pupil" geldt hier niet.
 - Maat (voorstel Claude, niet door Jordi gezegd): middenfase ±54 px breed, kleiner dan fase 3 (62 × 59).
 - Les fase 3 meteen toepassen: "De vormen in het model zijn leidend, dat het niet pixel voor pixel overgenomen kan worden is niet erg" → vormen als vloeiende pixellijnen naar de modelcontour, geen trapjes of hoekige stukken.
+
+## Fase 2: af (1 dec)
+- Jordi over ek1: "vind hem best oke, alleen ogen en mond hebben een hele andere vorm" → gezicht uit het model (g1/g2). Jordi: "doe maar g2 en ek1 qua kleur" → `fase2_supernova/af/supernova.png`.

@@ -4190,3 +4190,8 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.992] - Ster-pseudo fase 2: richting en prompt r1 (29 nov)
 - Jordi's keuzes voor fase 2 (supernova) in `SPEC.md` en `IDEEEN.md`; Gemini-prompt r1 in `ster_pseudo/fase2_supernova/gemini/PROMPT_r1.md`.
+
+### [v0.0.993] - Ster-pseudo fase 2 (supernova): frontsprite af (1 dec)
+- Gemini-rondes r1–r6 voor fase 2; Jordi liet zelf drie versies maken en koos nummer 3 als model (`ster_pseudo/fase2_supernova/model/model.png`).
+- Sprite: r1–r3 (maker, model overgenomen), keuring r2 (BIJNA), eindkeuring Dragonfly Cave ek1 (paars opgetild), gezicht naar het model (oog = schuine amandel, mond = één doorlopende lijn); Jordi koos g2 en ek1-kleuren → `fase2_supernova/af/supernova.png` (54 × 44, Dragon/Cosmic, naam open). Op het overzichtsvel na de satelliet-lijn.
+- Meting verre vleugel aan Gen 3-sprites (`model_bouw/gen3_vleugels.py`): wortels op gelijke hoogte, grootte vrij.

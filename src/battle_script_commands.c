@@ -13074,8 +13074,6 @@ static bool32 Grounded_ShouldWarnObedience(void)
 {
     if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_RECORDED | BATTLE_TYPE_FRONTIER))
         return FALSE;
-    if (gDebugBattleTest)
-        return FALSE;
     return GetPlayerObedienceLevel() < MAX_LEVEL;
 }
 

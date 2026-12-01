@@ -4262,3 +4262,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1014] - Stappenplan in fases (30 nov)
 - Nieuw: `docs/concept/STAPPENPLAN.md`, het hele traject tot de beta in fases (voorstel Claude): 0 skelet, 1 concept afronden, 2 ontwerpen + frontsprites, 3 overige graphics, 4 Pokémon en mechanics in de code, 5 wereld per segment, 6 verhaal/dialogen/trainers, 7 muziek, 8 balans en afwerking (0.9), 9 beta (1.0). Met afhankelijkheden en de beslissingen die bij Jordi liggen.
 - Verwijzing toegevoegd in `CONCEPT.md` en de Stand van zaken.
+
+### [v0.0.1015] - Debugmenu "Battle test" weg (1 dec)
+- Jordi: "Debugmenu battle test mag zelfs weg, er komen uiteindelijk wel nieuwe gevechten." Weg: het submenu Utilities > "Battle test…" (55 van de 57 ingangen wezen naar trainers zonder team), `Debug_BattleTest_Start` + special en script, `BattleSetup_StartBattleTestTrainer`, `gDebugBattleTest` (gehoorzaamheid en level-upmelding).

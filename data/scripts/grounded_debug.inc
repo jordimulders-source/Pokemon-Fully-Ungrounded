@@ -222,15 +222,6 @@ Debug_Text_BurglarForce_Next:
 	.string "Mauville, Slateport, Lilycove, Rustboro,\l"
 	.string "Verdanturf, Fallarbor of Petalburg.$"
 
-@ Project Grounded: debugmenu Utilities > Battle test - een uniek gevecht (thema + transitie) met een tijdelijk testteam;
-@ party, geld, Pokédex en statistieken worden na afloop teruggezet (Debug_BattleTest_Start in src/debug.c)
-Debug_EventScript_BattleTest::
-	lockall
-	special Debug_BattleTest_Start
-	waitstate
-	releaseall
-	end
-
 @ Project Grounded: alle legendaries met een eigen intro/thema (debug > Legendary battle)
 Debug_EventScript_Legend_G_ArceusNormal::
 	lockall

@@ -1,0 +1,1 @@
+2x-figuur 94x53 -> 64x53; s=0.649 sy=0.693, oogzone (2x-kol 33-48, rij 18-25) x1.25; geschrapte rijen [2, 7, 13, 16, 19, 22, 26, 29, 32, 35, 39, 42, 45, 49, 52, 55, 58, 62, 65, 68, 71]; poten: runs<=5 verschoven, breedte max(3,w*0.70)

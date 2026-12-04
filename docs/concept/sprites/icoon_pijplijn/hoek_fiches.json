@@ -44,7 +44,8 @@
   "kruin": "with its two pointed ears standing up behind it",
   "attributen": "the red tassels on its ears, the small bead collar around its neck and the red shoes with colored bands on its feet",
   "gezicht": "the white face",
-  "notitie": "Lange nek; het viervoeterblok verstopt de nek achter de kop (zoals Kudoro). Telgang-pas mag blijven."
+  "notitie": "Lange nek; het viervoeterblok verstopt de nek achter de kop (zoals Kudoro). Telgang-pas mag blijven.",
+  "model": "alpaca/icoon/gemini/h_a.png"
  },
  {
   "soort": "Llamauler",
@@ -770,7 +771,8 @@
   "blok": "voorwerp",
   "blok_tekst": "we look down on the top of its stone body, so the carved top is the biggest part of the picture; the carved bands around its body are now curves low on the body; its eyes sit on the front, looking left and slightly up at us; its two thin stone arms still hang down at its sides",
   "attributen": "the carved pattern on its top, the two thin stone arms and the pointed bottom",
-  "gezicht": "the red line around its eyes"
+  "gezicht": "the red line around its eyes",
+  "model": "baltoy_regional/icoon/gemini/h_a.png"
  },
  {
   "soort": "Claydol (regional)",

@@ -1,0 +1,2 @@
+# Hoeklog Baltoy (regional), voorwerpblok (gesprek 1, 4 dec)
+- Prompt 1 (`prompts/GESPREK_1.md`), poging a (`h_a.png`): **hoek gelukt in één prompt.** Bovenkant met gesneden patroon is het grootste vlak, rode lijn + ogen laag, armen en spitse onderkant aanwezig. Bovenkant werd een vrij vierkant blok (risico rechthoekig icoon, C4). Jordi: model vastleggen; vraag of het patroon op de kop niet te veel detail is.

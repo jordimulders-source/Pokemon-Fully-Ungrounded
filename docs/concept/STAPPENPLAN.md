@@ -17,7 +17,7 @@ Nog te doen:
 1. ~~**Stap 8: vanilla-systemen**~~ (1 dec: alles eruit, zie `PLAN_HOENN_ERUIT.md` stap 8a–8d).
 2. ~~Overgangslaag laten krimpen~~ (1 dec: geen local ids/stubs meer; alleen een paar kaartnamen).
 3. ~~Debugmenu "Battle test" en Hoenn-resten~~ (1 dec).
-4. ~~Open beslissingen~~ (4 dec: volgersysteem, Forces, Enamorus, Burglar, Safari Zone, visserstoernooi, draaihekken en Keccles' partnerteam eruit). Rest: ingame-ruil 0, zie `TODO.md` → Fase 0.
+4. ~~Open beslissingen~~ (4 dec: volgersysteem, Forces, Enamorus, Burglar, Safari Zone, visserstoernooi, draaihekken en Keccles' partnerteam eruit). Ruilen in de game ook eruit. Fase 0 af.
 
 ## Fase 1 – Concept afronden
 Alles wat vast moet liggen voordat we kaarten en verhaal bouwen.
@@ -88,7 +88,6 @@ ROM bouwen en (op Jordi's verzoek) opleveren. Na de 1.0 komen alleen nog moves/a
 ---
 
 ## Beslissingen die nu bij Jordi liggen
-- Ingame-ruil 0 (Farfetch'd Galar, soort staat uit) (fase 0).
 - Cosmic-gym of -E4-lid; kampioen (fase 1).
 - Open vragen in `ROUTEPLAN.md`; obstakels in plaats van HM's (fase 1).
 - Shiny-voorstellen keuren (fase 3); La Paz + altiplano tilesets ronde 2 (fase 5).

@@ -5,8 +5,9 @@ Afgerond: fork opgeruimd, Ungrounded-content eruit (muziek, intro's/films, Space
 
 Ook eruit (4 dec, Jordi: "Beide" / "mag allemaal eruit"): het volgersysteem voor Pokémon (met de volgerberichten), Forces of Nature, Enamorus, de Burglar, de Safari Zone (ook de gevechtsmodus), het visserstoernooi en de draaihekken; Keccles' partnerteam ("mag er voor nu helemaal uit. Dat is een latere fase").
 
+Ook eruit (4 dec, Jordi: "Inname ruilen ook eruit"): alle ruilen in de game.
+
 Nog open:
-- **Ingame-ruil 0** (Farfetch'd Galar) wijst naar een uitgezette soort.
 - **Keccles' partnerteam** opnieuw maken in een latere fase (`PARTNER_KECCLES` bestaat nog, zonder team).
 
 ## Fase 1: concept

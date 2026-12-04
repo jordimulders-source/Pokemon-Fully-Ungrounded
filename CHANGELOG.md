@@ -4296,3 +4296,8 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1019] - Cosmic: COSMIC.md teruggezet (4 dec)
 - `docs/concept/COSMIC.md` (Jordi's lijst Cosmic-soorten en -moves, 20 nov) stond alleen op een losse branch; teruggezet en aangevuld met de besluiten van na 20 nov (Dottler/Orbeetle, Minior Cosmic/Flying, Staryu/Starmie Water/Cosmic, nieuwe Cosmic-soorten). Laser Beam stond al op de lijst; bevestigd (Jordi, 4 dec). Gelinkt vanuit `CONCEPT.md` en `TODO.md`.
 - Echte plaatsnamen blijven voorlopig werknamen (Jordi, 4 dec).
+
+### [v0.0.1020] - Ruilen in de game eruit (4 dec)
+- Jordi: "Inname ruilen ook eruit". Weg: ruiltabel en -mail (`src/data/trade.h`), `INGAME_TRADE_*`, specials (GetInGameTradeSpeciesInfo, CreateInGameTradePokemon, DoInGameTradeScene, GetTradeSpecies), macro `ingame_trade`, ruilscripts en -teksten, de ruilscène in `trade.c` (1478 → ±140 regels) en 16 ongebruikte graphics in `graphics/trade/`.
+- Blijft: wat de evolutie-, ei- en daycarescène gebruiken; ruil-evoluties als methode; `gTradeMail`/`gSelectedTradeMonPositions` (kleine buffers). De ruil-evolutiescène in `evolution_scene.c` is nu dode code (kan later weg).
+- Daarmee is fase 0 af. ROM vrij ±20,0 MB (`__rom_end` 0x08CE4A90).

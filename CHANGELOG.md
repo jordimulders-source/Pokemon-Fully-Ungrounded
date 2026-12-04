@@ -4305,3 +4305,12 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1021] - Ruilsysteem terug, alleen de Hoenn-ruilen eruit (4 dec)
 - Jordi: "De ruilscenes en graphics mogen terug. We halen niet het ruilen eruit, we halen de ingame trades in Hoenn eruit." v0.0.1020 teruggedraaid (ruilscène, graphics, specials, scripts en macro weer terug).
 - Weg: de vijf Hoenn-ruilen (Seedot, Plusle, Horsea, Meowth, Haunter) uit `src/data/trade.h` en `INGAME_TRADE_*`. De FRLG-ruilen (Kanto, uit de expansion) en de ruilmail blijven. ROM vrij ±20,0 MB.
+
+### [v0.0.1022] - Type Cosmic in de code (4 dec)
+- Jordi: "Ga maar cosmic bouwen in code". `TYPE_COSMIC` (nummer 20; Stellar schuift naar 21). Typetabel zoals besloten: SE tegen Steel, Electric, Fairy, Cosmic; NVE tegen Bug, Rock, Ice; resist Steel, Fire, Water; immuun voor Fairy; zwak voor Poison, Rock, Psychic, Cosmic. Andere matchups onveranderd (Fairy-nerf niet besloten).
+- Type-icoon = Jordi's nachtblauwe badge (eigen palet OBJ 12; de drie typepaletten waren vol); TM-schijf nachtblauw; TM-icoon in de tas waterblauw/leisteen (palet vol).
+- Soorten: Cleffa/Clefairy/Clefable Fairy/Cosmic; Staryu/Starmie (+ Mega) Water/Cosmic; Lunatone/Solrock Rock/Cosmic; Baltoy/Claydol Ground/Cosmic; Beldum-lijn (+ Mega) Steel/Cosmic; Deoxys Psychic/Cosmic; Sigilyph Cosmic/Flying; Elgyem/Beheeyem Cosmic; Minior (alle vormen) Cosmic/Flying; Dottler/Orbeetle (+ Gmax) Bug/Cosmic.
+- Moves → Cosmic: Swift, Moonblast, Meteor Mash, Meteor Beam, Implosion, Laser Beam, Gravity, Lunar Dance, Moonlight, Lunar Blessing, Trick Room, Cosmic Power, Comet Punch.
+- Items (Jordi): Cosmic Gem, Cosmic Plate (achteraan, geen verschuiving), Arceus-Cosmic (paletwissel van Arceus-Fairy; Judgment wordt Cosmic). Nergens te vinden of te koop.
+- Keuzes van de agent: geen eigen Z-/Max-move, Hidden Power zonder Cosmic, Mega Clefable blijft Fairy/Flying, Tera-indicator Normal-plaatje. Overgeslagen: Memory, Drive, Natural Gift, Camouflage/Nature Power/Terrain Pulse.
+- Getest: samenvattingsscherm, movemenu, Swift tegen Beldum 4×, Fairy Wind tegen Elgyem immuun. Nieuwe testfailures alleen door de besluiten (Moonblast geen Fairy meer, Fire tegen Beldum neutraal). ROM vrij ±20,0 MB.

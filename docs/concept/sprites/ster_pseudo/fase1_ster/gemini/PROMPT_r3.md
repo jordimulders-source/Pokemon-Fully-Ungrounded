@@ -11,3 +11,6 @@ Change ONLY these things:
 2. Attach the membranes to the two small front limbs: one on each front limb, the far one smaller and partly hidden behind the body.
 3. Remove the loose blue oval in the middle of the sphere.
 ```
+
+## Resultaat r3
+Gemini haalde de vliezen weg (alleen een vaag vliesje links). Jordi: "Nu haalt die ze weg. Nieuwe prompt from scratch dus".

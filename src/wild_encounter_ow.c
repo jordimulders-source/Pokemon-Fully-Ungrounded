@@ -580,10 +580,8 @@ void TryTriggerOverworldWildEncounter(struct ObjectEvent *obstacle, struct Objec
     if (WE_OWE_NO_REPEL_DEXNAV_COLLISION && (FlagGet(DN_FLAG_SEARCHING) || REPEL_STEP_COUNT))
         return;
 
-    bool32 playerFollowerIsColliderOWE = ((collider->isPlayer || collider->localId == OBJ_EVENT_ID_FOLLOWER)
-                                          && IsOverworldWildEncounter(obstacle, OWE_ANY));
-    bool32 playerFollowerIsObstacleOWE = ((obstacle->isPlayer || obstacle->localId == OBJ_EVENT_ID_FOLLOWER)
-                                          && IsOverworldWildEncounter(collider, OWE_ANY));
+    bool32 playerFollowerIsColliderOWE = (collider->isPlayer && IsOverworldWildEncounter(obstacle, OWE_ANY));
+    bool32 playerFollowerIsObstacleOWE = (obstacle->isPlayer && IsOverworldWildEncounter(collider, OWE_ANY));
 
     if (!playerFollowerIsColliderOWE && !playerFollowerIsObstacleOWE)
         return;
@@ -1519,21 +1517,9 @@ static void Task_OWEApproachForBattle(u8 taskId)
     if (ObjectEventClearHeldMovementIfFinished(OWE))
     {
         struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
-        struct ObjectEvent *followerMon = GetFollowerObject();
-        bool32 oweNextToPlayer = IsOWENextToPlayer(OWE);
-        bool32 oweNextToFollowerMon = IsOWENextToObject(OWE, followerMon);
-
-        if (oweNextToPlayer || oweNextToFollowerMon)
+        if (IsOWENextToPlayer(OWE))
         {
-            if (oweNextToPlayer)
-            {
-                ObjectEventsTurnToEachOther(player, OWE);
-            }
-            else
-            {
-                ObjectEventTurn(player, DetermineObjectEventDirectionFromObject(followerMon, player));
-                ObjectEventsTurnToEachOther(followerMon, OWE);
-            }
+            ObjectEventsTurnToEachOther(player, OWE);
             ScriptContext_Enable();
             DestroyTask(taskId);
             return;
@@ -1557,13 +1543,7 @@ static void Task_OWEApproachForBattle(u8 taskId)
             MoveCoords(OWE->movementDirection, &x, &y);
             collidingObject = GetObjectObjectCollidesWith(OWE, x, y, FALSE);
 
-            if (collidingObject == GetObjectEventIdByLocalId(followerMon->localId) && followerMon != NULL && !followerMon->invisible)
-            {
-                ClearObjectEventMovement(followerMon, &gSprites[followerMon->spriteId]);
-                gSprites[followerMon->spriteId].animCmdIndex = 0;
-                ObjectEventSetHeldMovement(followerMon, MOVEMENT_ACTION_ENTER_POKEBALL);
-            }
-            else if (collidingObject == idFollowerNPC && FNPC_ENABLE_NPC_FOLLOWERS && PlayerHasFollowerNPC() && !followerNPC->invisible)
+            if (collidingObject == idFollowerNPC && FNPC_ENABLE_NPC_FOLLOWERS && PlayerHasFollowerNPC() && !followerNPC->invisible)
             {
                 enum Direction direction = DetermineFollowerNPCDirection(&gObjectEvents[gPlayerAvatar.objectEventId], followerNPC);
                 ClearObjectEventMovement(followerNPC, &gSprites[followerNPC->spriteId]);

@@ -1727,7 +1727,7 @@ static void CreateTypeIconSprites(void)
 
     LoadCompressedSpriteSheet(&gSpriteSheet_MoveTypes);
     u32 paletteNum = gTypesInfo[TYPE_NORMAL].palette + TYPE_INFO_PALETTE_NUM_OFFSET;
-    LoadPalette(gMoveTypes_Pal, OBJ_PLTT_ID(paletteNum), 3 * PLTT_SIZE_4BPP);
+    LoadPalette(gMoveTypes_Pal, OBJ_PLTT_ID(paletteNum - 1), 4 * PLTT_SIZE_4BPP); // Fully Ungrounded: eerste palet = Cosmic
     for (i = 0; i < 2; i++)
     {
         if (sPokedexView->typeIconSpriteIds[i] == 0xFF)

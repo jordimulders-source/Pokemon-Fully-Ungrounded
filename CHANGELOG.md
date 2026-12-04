@@ -4273,3 +4273,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1018] - Ster-pseudo fase 1: Gemini r4, prompt r5 (4 dec)
 - `r4.jpg` (vlies goed maar te laag/horizontaal, kop minder, mond); `PROMPT_r5.md`: r3 als basis + vliezen van r4.
+
+### [v0.0.1019] - Ster-pseudo fase 1: prompt r6 from scratch (4 dec)
+- r5 vervalt (Gemini kan geen twee bijlagen combineren); `PROMPT_r6.md`.

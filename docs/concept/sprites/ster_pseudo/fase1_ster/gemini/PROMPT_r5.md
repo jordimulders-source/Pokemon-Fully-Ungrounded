@@ -15,3 +15,6 @@ Add ONLY the two starlight membranes from image 2 (translucent, glowing pale blu
 
 Also remove the loose blue oval in the middle of the sphere. No mouth. No bat wings, no bones, no ribs.
 ```
+
+## Resultaat r5
+Niet gebruikt. Jordi: "Nee dat kan Gemini niet" (twee bijlagen combineren).

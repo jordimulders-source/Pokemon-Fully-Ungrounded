@@ -4004,13 +4004,6 @@ bool8 FieldCallback_PrepareFadeInFromMenu(void)
     return TRUE;
 }
 
-// Same as above, but removes follower Pokémon
-bool8 FieldCallback_PrepareFadeInForTeleport(void)
-{
-    RemoveFollowingPokemon();
-    return FieldCallback_PrepareFadeInFromMenu();
-}
-
 #define taskState       task->data[0]
 
 enum

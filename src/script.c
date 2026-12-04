@@ -306,8 +306,6 @@ void ScriptContext_SetupScript(const u8 *ptr)
     InitScriptContext(&sGlobalScriptContext, gScriptCmdTable, gScriptCmdTableEnd);
     SetupBytecodeScript(&sGlobalScriptContext, ptr);
     LockPlayerFieldControls();
-    if (OW_FOLLOWERS_SCRIPT_MOVEMENT)
-        FlagSet(FLAG_SAFE_FOLLOWER_MOVEMENT);
     sGlobalScriptContextStatus = CONTEXT_RUNNING;
 }
 
@@ -345,9 +343,6 @@ void ScriptContext_SetupContextFromStack(struct ScriptStack *stk, struct ScriptC
 
     ctx->scriptPtr = ScriptPop(ctx);
     ctx->mode = SCRIPT_MODE_BYTECODE;
-
-    if (OW_FOLLOWERS_SCRIPT_MOVEMENT)
-        FlagSet(FLAG_SAFE_FOLLOWER_MOVEMENT);
 }
 
 void ScriptContext_SetupGlobalContextFromStack(struct ScriptStack *stk)

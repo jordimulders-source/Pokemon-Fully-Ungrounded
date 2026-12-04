@@ -232,22 +232,7 @@ static void ScriptMovement_TakeStep(u8 taskId, u8 moveScrId, u8 objEventId, cons
     struct ObjectEvent *obj = &gObjectEvents[objEventId];
 
     if (ObjectEventIsHeldMovementActive(obj) && !ObjectEventClearHeldMovementIfFinished(obj))
-    {
-        // If, while undergoing scripted movement,
-        // a non-player object collides with an active follower Pokémon,
-        // put that follower into a pokeball
-        // (sTimer helps limit this expensive check to once per step)
-        if (OW_FOLLOWERS_SCRIPT_MOVEMENT && gSprites[obj->spriteId].sTimer == 1
-         && (objEventId = GetObjectObjectCollidesWith(obj, 0, 0, TRUE)) < OBJECT_EVENTS_COUNT
-            // switch `obj` to follower
-         && ((obj = &gObjectEvents[objEventId])->movementType == MOVEMENT_TYPE_FOLLOW_PLAYER)
-         && gSprites[obj->spriteId].sTypeFuncId != 0)
-        {
-            ClearObjectEventMovement(obj, &gSprites[obj->spriteId]);
-            ScriptMovement_StartObjectMovementScript(obj->localId, obj->mapNum, obj->mapGroup, EnterPokeballMovement);
-        }
         return;
-    }
 
     nextMoveActionId = *movementScript;
     if (nextMoveActionId == MOVEMENT_ACTION_STEP_END)

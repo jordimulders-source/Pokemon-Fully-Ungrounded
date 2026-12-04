@@ -265,7 +265,6 @@ Common_EventScript_OutOfCenterPartyHeal::
 	playfanfare MUS_HEAL
 	waitfanfare
 	special HealPlayerParty
-	callnative UpdateFollowingPokemon
 	fadescreenswapbuffers FADE_FROM_BLACK
 	return
 
@@ -592,7 +591,6 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/text/move_tutors.inc"
 	.include "data/scripts/move_tutors.inc"
 	.include "data/scripts/test_signpost.inc"
-	.include "data/scripts/follower.inc"
 	.include "data/text/save.inc"
 	.include "data/text/birch_speech.inc"
 	.include "data/text/grounded_gifts.inc"

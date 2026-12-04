@@ -4270,3 +4270,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1017] - Ster-pseudo fase 1: Gemini r3, prompt r4 from scratch (4 dec)
 - `r3.jpg` (vliezen weg); `PROMPT_r4.md` nieuw vanaf nul (Jordi).
+
+### [v0.0.1018] - Ster-pseudo fase 1: Gemini r4, prompt r5 (4 dec)
+- `r4.jpg` (vlies goed maar te laag/horizontaal, kop minder, mond); `PROMPT_r5.md`: r3 als basis + vliezen van r4.

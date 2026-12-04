@@ -18,3 +18,6 @@ STARLIGHT MEMBRANES (important, must be visible): attached along each front limb
 
 DO NOT: no bat wings, no bird wings, no feathers, no wings on the back. It must not look like Charizard, Charmander or any upright standing dragon with a long S-shaped neck, pot belly and horns. No ring, disk or halo around the body; no starfield, galaxy, nebula or space pattern; no stars or sparkles; no fire, flames, glow effects, aura, particles or smoke; no ground, shadow or background; no scales; no armor plates; it must not resemble Gible, Bagon, Dratini, Deino, Lapras, Spheal, Snorunt, Jirachi or Cosmog.
 ```
+
+## Resultaat r4
+Jordi: "Ik vind deze minder goed. Hoofd minder, deze heeft ook een mond. Vleugel wel goed maar te laag en horizontaal".

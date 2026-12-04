@@ -10,3 +10,6 @@ Change ONLY these things:
 2. The wing membranes: remove the wing on the back. Instead, each of the two small front limbs has a small smooth membrane attached to it (like a tiny fin), without finger bones. Show both front limbs and both membranes: the far one smaller and partly hidden.
 3. Remove the loose blue oval in the middle of the sphere.
 ```
+
+## Resultaat r2
+Alleen de kop kreeg een snuit; vleugel en ovaal bleven. Jordi: "Ik vind de vleugel nog niet passen bij de rest. Te dierlijk".

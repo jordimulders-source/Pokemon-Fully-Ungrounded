@@ -4264,3 +4264,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1015] - Ster-pseudo fase 1: Gemini r1 (4 dec)
 - `ster_pseudo/fase1_ster/gemini/r1.jpg` met kritiek van Claude en voorstel `PROMPT_r2.md`.
+
+### [v0.0.1016] - Ster-pseudo fase 1: Gemini r2, prompt r3 (lichtvlies) (4 dec)
+- `r2.jpg` (vleugel "te dierlijk", Jordi); Jordi koos een lichtvlies; `PROMPT_r3.md`.

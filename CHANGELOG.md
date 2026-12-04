@@ -4261,3 +4261,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1014] - Ster-pseudo fase 1: richting en prompt r1 (4 dec)
 - Jordi's keuzes voor fase 1 (heldere blauw-witte bol, twee poten, kleine vliezen aan de voorpoten, gladde kop) in `docs/concept/sprites/ster_pseudo/SPEC.md`; Gemini-prompt `ster_pseudo/fase1_ster/gemini/PROMPT_r1.md`.
+
+### [v0.0.1015] - Ster-pseudo fase 1: Gemini r1 (4 dec)
+- `ster_pseudo/fase1_ster/gemini/r1.jpg` met kritiek van Claude en voorstel `PROMPT_r2.md`.

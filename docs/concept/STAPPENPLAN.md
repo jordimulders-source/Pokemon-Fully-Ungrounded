@@ -1,5 +1,7 @@
 # Stappenplan Pokémon Fully Ungrounded (voorstel Claude, 30 nov)
 
+Regio: **Sielo**, geïnspireerd op Zuid-Amerika, geen nabouw (Jordi, 4 dec; zie `REGIO.md`).
+
 Het hele traject van nu tot de beta (1.0), in fases. **Dit is een voorstel van Claude**, opgebouwd uit wat in de andere documenten besloten is; wat nog open is staat als open punt, niet als besluit. Details staan in de documenten waarnaar verwezen wordt; `TODO.md` blijft de werklijst van het moment.
 
 **Volgorde:** fases 2–3 (Pokémon) en 5–6 (wereld) kunnen deels naast elkaar lopen; een fase hoeft niet helemaal af voordat de volgende begint. Wel vaste afhankelijkheden: Cosmic in de code (fase 4) vóór er Cosmic-soorten in de wereld staan; frontsprites (fase 2) vóór de overige graphics (fase 3, Jordi 5 nov); data per soort (fase 4) vóór die soort in wilde tabellen of teams komt (fase 5); muziek pas als de wereld staat (fase 7).
@@ -15,11 +17,11 @@ Nog te doen:
 1. ~~**Stap 8: vanilla-systemen**~~ (1 dec: alles eruit, zie `PLAN_HOENN_ERUIT.md` stap 8a–8d).
 2. ~~Overgangslaag laten krimpen~~ (1 dec: geen local ids/stubs meer; alleen een paar kaartnamen).
 3. ~~Debugmenu "Battle test" en Hoenn-resten~~ (1 dec).
-4. Open beslissingen van Jordi: zie `TODO.md` → Fase 0.
+4. ~~Open beslissingen~~ (4 dec: volgersysteem, Forces, Enamorus, Burglar, Safari Zone, visserstoernooi, draaihekken en Keccles' partnerteam eruit). Rest: ingame-ruil 0, zie `TODO.md` → Fase 0.
 
 ## Fase 1 – Concept afronden
 Alles wat vast moet liggen voordat we kaarten en verhaal bouwen.
-1. **Regionaam** (Spaanse woordgrap met "ver weg"; Jordi wacht op inspiratie). `REGIO.md`
+1. ~~**Regionaam**~~: **Sielo** (Jordi, 4 dec). `REGIO.md`
 2. **Cosmic-type uitwerken:** soorten (kandidaten definitief), Cosmic-moves, plek als gym of E4-lid (alle 8 gyms + 4 E4 zijn nu bezet), Minior-buff, Fairy-nerf. `CONCEPT.md`, `IDEEEN.md`
 3. **Open vragen routeplan:** ijsgrotten/Perito Moreno/Mapinguari, Chavín (segment 4 of 7), Nazca, Galápagos vóór of na Colombia, metroidvania-plekken na gym 6 en 7, kampioen. `ROUTEPLAN.md`
 4. **Obstakels in plaats van HM's:** welke obstakels, welk middel, na welke badge (Fly na gym 4 staat voorlopig vast). `REGIO.md`
@@ -86,7 +88,7 @@ ROM bouwen en (op Jordi's verzoek) opleveren. Na de 1.0 komen alleen nog moves/a
 ---
 
 ## Beslissingen die nu bij Jordi liggen
-- Volgerberichten per kaart weg? Forces/Enamorus/Burglar/Safari/visserstoernooi/draaihekken: houden of weg? Keccles' partnerteam (Heliolisk) (fase 0).
-- Regionaam; Cosmic-gym of -E4-lid; kampioen (fase 1).
+- Ingame-ruil 0 (Farfetch'd Galar, soort staat uit) (fase 0).
+- Cosmic-gym of -E4-lid; kampioen (fase 1).
 - Open vragen in `ROUTEPLAN.md`; obstakels in plaats van HM's (fase 1).
 - Shiny-voorstellen keuren (fase 3); La Paz + altiplano tilesets ronde 2 (fase 5).

@@ -4282,3 +4282,13 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Grounded-specials voor content die weg is: Kubfu, Deoxys-meteoriet, Xerneas/Yveltal, shiny Rayquaza, Sun/Moon, Scorched Slab, reuzen-Wailord, SickBlik (+ `TRAINER_SICKBLIK_DEV`), white-outteller, Floating Market (Route 133), getij (Route 132).
 - Blijft: Forces, Enamorus, Burglar, Safari Zone, visserstoernooi, draaihekken, volgerberichten (wacht op Jordi); generieke mechanieken en FRLG-code; SaveBlock, opcodes en trainernummers ongewijzigd.
 - ROM vrij ±19,98 MB (+89 KB). Getest: nieuw spel, tv, pc, wild gevecht, saven + Continue.
+
+### [v0.0.1018] - Volgers, zes slapende systemen en Keccles' partnerteam eruit; regionaam Sielo (4 dec)
+- Jordi: "Beide" (volgersysteem en de niet-bevestigde systemen mogen "allemaal eruit") en "keccles team mag er voor nu helemaal uit. Dat is een latere fase".
+- **Volger-Pokémon:** `follower_helper.c` (volgerberichten), volgerscripts en -teksten, de volgercode in `event_object_movement.c` en ±20 andere bestanden, bal-graphics, `OW_FOLLOWERS_*`-configs en volgerflags. Scriptopcode `hidefollower` (0xe5) → `ScrCmd_nop`. Blijft: overworldsprites van Pokémon (`OW_POKEMON_OBJECT_EVENTS`), het NPC-volgersysteem (`follower_npc.c`), weervormen van Castform/Cherrim (config heet nu `OW_WEATHER_FORMS`), `gFollowerSteps` (stap-evoluties), `FLDEFF_EMOTE`.
+- **Forces of Nature, Enamorus, Burglar, visserstoernooi, draaihekken:** code, scripts, teksten, specials, Burglar-teams 1–9 en debugingang, `GetMonSizePermille`, graphics van de draaihekken; hun flags/vars zijn vrij. Blijft: de soort Enamorus, de donkere mist (Toadstool Hollow), trainer- en objectconstanten (geen verschuiving).
+- **Safari Zone:** veldcode, stappenteller, Retire in het startmenu, tv-show Safari Fan Club, de Safari-gevechtscontroller en -acties, Safari-healthbox. Blijft: de Safari Ball, `BATTLE_TYPE_SAFARI` en andere constanten (dode takken), tilesets/MAPSEC's.
+- **Keccles' partnerteam** (`PARTNER_KECCLES`, met de Heliolisk die niet in de dex zit) weg; het nummer blijft.
+- Getest: nieuw spel, lopen, Pokémon Center, wild gevecht.
+- ROM vrij ±20,0 MB (`__rom_end` 0x08CED338).
+- **Regionaam: Sielo** (Jordi). Nieuwe regel (Jordi): "We gaan niet zuid Amerika nabouwen. We raken erdoor geïnspireerd zoals Hoenn gebaseerd is op Kyushu [...]. We mogen dus echt afwijken." In CLAUDE.md, `REGIO.md` en `STAPPENPLAN.md`.

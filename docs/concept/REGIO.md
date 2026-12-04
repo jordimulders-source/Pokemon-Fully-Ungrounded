@@ -1,7 +1,9 @@
 # Regio
 
 ## Naam
-- De regionaam wordt een **woordgrap in het Spaans met 'ver weg' (faraway)** (Jordi). Benoemen zoals Pokémon dat deed bij Kalos, Alola en Paldea: een verzonnen, korte naam met een herkenbare knipoog naar de taal/cultuur. Jordi wacht op een inspiratiemoment.
+- **Sielo** (Jordi, 4 dec: "Sielo hebben we al besloten als regionaam").
+- **Inspiratie, geen nabouw (Jordi, 4 dec):** "We gaan niet zuid Amerika nabouwen. We raken erdoor geïnspireerd zoals Hoenn gebaseerd is op Kyushu en Unova op NYC en Kalos op Frankrijk en Alola op Hawaii. We mogen dus echt afwijken. Dat maakt het leuk, probeer ook niet alles perfect naar zuid Amerika te verwijzen."
+- Eerder: de regionaam wordt een **woordgrap in het Spaans met 'ver weg' (faraway)** (Jordi). Benoemen zoals Pokémon dat deed bij Kalos, Alola en Paldea: een verzonnen, korte naam met een herkenbare knipoog naar de taal/cultuur. Jordi wacht op een inspiratiemoment.
 
 ## Opzet
 - **Start in een La Paz-achtige stad** (hoog, kabelbanen), met een **ijsgebied** ernaast (Cordillera Real). Sneeuw vroeg in de game, niet als eindgebied. Geen standaardopening met kleine stad en grasroute.

@@ -3,10 +3,11 @@
 ## Fase 0: skelet (bijna af)
 Afgerond: fork opgeruimd, Ungrounded-content eruit (muziek, intro's/films, Spacetime/Ultra Space; Keccles blijft), expansion 1.17.1, nieuwe start in StartTown, Hoenn-wereld eruit, dex teruggebracht, en stap 8 (1 dec, Jordi: "Alles mag eruit"): Battle Frontier, Trainer Hill, Contests/Pokéblocks/Berry Blender/Lilycove Lady, Secret Bases, Union Room/Cable Club/draadloos/link-minigames, Mystery Gift/e-Reader en Record Mixing, plus het debugmenu "Battle test" en de Hoenn-resten zonder plek (details: `docs/concept/PLAN_HOENN_ERUIT.md`, stap 8a–8d). Overgangslaag `map_compat` bijna leeg.
 
-Nog open (wacht op Jordi):
-- **Volgerberichten per kaart** (`src/follower_helper.c`, op `MAP_UNDEFINED`): voorstel weghalen; volgers staan uit.
-- **Niet bevestigd (Jordi, 1 dec):** Forces of Nature, Enamorus, Burglar, Safari Zone, visserstoernooi, draaihekken. De code slaapt (geen plek); weghouden of weghalen beslist Jordi.
-- **Keccles' partnerteam** (`PARTNER_KECCLES` in `battle_partners.party`) heeft een Heliolisk, die niet in de dex zit: in een multi battle met hem verschijnt een assert-scherm. Team aanpassen of Heliolisk aanzetten. Ook ingame-ruil 0 (Farfetch'd Galar) wijst naar een uitgezette soort.
+Ook eruit (4 dec, Jordi: "Beide" / "mag allemaal eruit"): het volgersysteem voor Pokémon (met de volgerberichten), Forces of Nature, Enamorus, de Burglar, de Safari Zone (ook de gevechtsmodus), het visserstoernooi en de draaihekken; Keccles' partnerteam ("mag er voor nu helemaal uit. Dat is een latere fase").
+
+Nog open:
+- **Ingame-ruil 0** (Farfetch'd Galar) wijst naar een uitgezette soort.
+- **Keccles' partnerteam** opnieuw maken in een latere fase (`PARTNER_KECCLES` bestaat nog, zonder team).
 
 ## Fase 1: concept
 - **Cosmic-type uitwerken** (besloten 12 nov, zie `docs/concept/CONCEPT.md`): welke soorten Cosmic worden (kandidaten van Jordi definitief, 21 nov; Elgyem-lijn puur Cosmic), Cosmic-moves, welke gym of welk E4-lid, Minior in de dex en **Cosmic/Flying** (Jordi, 27 nov; in de code nog Rock/Flying tot TYPE_COSMIC bestaat; geen evolutie, **Minior buffen**, hoe nog te bespreken), Fairy-nerf; daarna in de code (typetabel, icoon, Hidden Power/Gem/berry). Jordi gaat hiermee verder in een nieuw gesprek.

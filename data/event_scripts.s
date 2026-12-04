@@ -156,10 +156,7 @@ gStdScripts_End::
 	.include "data/scripts/config.inc"
 	.include "data/scripts/debug.inc"
 	.include "data/scripts/grounded_debug.inc"
-	.include "data/scripts/burglar.inc"
 	.include "data/scripts/grounded_gifts.inc"
-	.include "data/scripts/forces.inc"
-	.include "data/scripts/enamorus.inc"
 
 EventScript_WhiteOut::
 	call EverGrandeCity_HallOfFame_EventScript_ResetEliteFour
@@ -586,7 +583,6 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/players_house.inc"
 	.include "data/text/trainers.inc"
 	.include "data/scripts/repel.inc"
-	.include "data/scripts/safari_zone.inc"
 	.include "data/scripts/roulette.inc"
 	.include "data/scripts/pokedex_rating.inc"
 	.include "data/text/pokedex_rating.inc"
@@ -599,7 +595,6 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/follower.inc"
 	.include "data/text/save.inc"
 	.include "data/text/birch_speech.inc"
-	.include "data/text/burglar.inc"
 	.include "data/text/grounded_gifts.inc"
 	.include "data/scripts/dexnav.inc"
 	.include "data/scripts/apricorn_tree.inc"

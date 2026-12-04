@@ -102,7 +102,6 @@ bool32 BattlerHasAi(enum BattlerId battlerId)
     {
     case BATTLE_CONTROLLER_OPPONENT:
     case BATTLE_CONTROLLER_PLAYER_PARTNER:
-    case BATTLE_CONTROLLER_SAFARI:
     case BATTLE_CONTROLLER_WALLY:
         return TRUE;
     default:
@@ -280,8 +279,6 @@ static void InitBtlControllersInternal(void)
             // Player 1
             if (isRecorded)
                 SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_0), SetControllerToRecordedPlayer);
-            else if (gBattleTypeFlags & BATTLE_TYPE_SAFARI)
-                SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_0), SetControllerToSafari);
             else if (gBattleTypeFlags & BATTLE_TYPE_CATCH_TUTORIAL)
                 SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_0), IS_FRLG ? SetControllerToOakOrOldMan : SetControllerToWally);
             else if (IS_FRLG && (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE))
@@ -467,11 +464,6 @@ static inline bool32 IsControllerLinkOpponent(enum BattlerId battler)
 static inline bool32 IsControllerLinkPartner(enum BattlerId battler)
 {
     return (gBattlerControllerEndFuncs[battler] == LinkPartnerBufferExecCompleted);
-}
-
-static inline bool32 IsControllerSafari(enum BattlerId battler)
-{
-    return (gBattlerControllerEndFuncs[battler] == SafariBufferExecCompleted);
 }
 
 bool32 ShouldUpdateTvData(enum BattlerId battler)
@@ -2487,8 +2479,6 @@ void BtlController_HandleDrawTrainerPic(enum BattlerId battler, enum TrainerPicI
                                                              xPos,
                                                              yPos,
                                                              subpriority);
-            if ((gBattleTypeFlags & BATTLE_TYPE_SAFARI) && GetBattlerPosition(battler) == B_POSITION_PLAYER_LEFT)
-                gBattlerSpriteIds[battler] = gBattleStruct->trainerSlideSpriteIds[battler];
 
             // Sets sprite priority to 1 so mons don't remain in foreground
             gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.priority = 1;
@@ -2515,8 +2505,6 @@ void BtlController_HandleTrainerSlide(enum BattlerId battler, enum TrainerPicID 
                                                          80,
                                                          (8 - GetTrainerBackPicCoords(trainerPicId)->size) * 4 + 80,
                                                          30);
-        if ((gBattleTypeFlags & BATTLE_TYPE_SAFARI) && GetBattlerPosition(battler) == B_POSITION_PLAYER_LEFT)
-            gBattlerSpriteIds[battler] = gBattleStruct->trainerSlideSpriteIds[battler];
         // Sets sprite priority to 1 so mons don't remain in foreground
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.priority = 1;
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.paletteNum = IndexOfSpritePaletteTag(GetTrainerPicTag(trainerPicId, FALSE));
@@ -2618,7 +2606,7 @@ void BtlController_HandleBallThrowAnim(enum BattlerId battler)
         allowCriticalCapture = TRUE;
         target = gBattlerTarget;
     }
-    else if (IsControllerSafari(battler) || IsControllerWally(battler) || IsControllerOakOldMan(battler))
+    else if (IsControllerWally(battler) || IsControllerOakOldMan(battler))
     {
         animId = B_ANIM_BALL_THROW_WITH_TRAINER;
     }
@@ -2736,19 +2724,11 @@ void BtlController_HandleStatusIconUpdate(enum BattlerId battler)
     {
         struct Pokemon *mon = GetBattlerMon(battler);
 
-        if (IsControllerSafari(battler))
-        {
-            UpdateHealthboxAttribute(gHealthboxSpriteIds[battler], mon, HEALTHBOX_SAFARI_BALLS_TEXT);
-            BtlController_Complete(battler);
-        }
-        else
-        {
-            UpdateHealthboxAttribute(gHealthboxSpriteIds[battler], mon, HEALTHBOX_STATUS_ICON);
-            gBattleSpritesDataPtr->healthBoxesData[battler].statusAnimActive = 0;
-            gBattlerControllerFuncs[battler] = Controller_WaitForStatusAnimation;
-            if (gTestRunnerEnabled && BattlerIsRecorded(battler))
-                TestRunner_Battle_RecordStatus1(battler, GetMonData(GetBattlerMon(battler), MON_DATA_STATUS));
-        }
+        UpdateHealthboxAttribute(gHealthboxSpriteIds[battler], mon, HEALTHBOX_STATUS_ICON);
+        gBattleSpritesDataPtr->healthBoxesData[battler].statusAnimActive = 0;
+        gBattlerControllerFuncs[battler] = Controller_WaitForStatusAnimation;
+        if (gTestRunnerEnabled && BattlerIsRecorded(battler))
+            TestRunner_Battle_RecordStatus1(battler, GetMonData(GetBattlerMon(battler), MON_DATA_STATUS));
     }
 }
 

@@ -123,7 +123,6 @@ static void DoTVShowBreakingNewsTV(void);
 static void DoTVShowThePokemonBattleSeminar(void);
 static void DoTVShowSpotTheCuties(void);
 static void DoTVShowWhatsNo1InHoennToday(void);
-static void DoTVShowSafariFanClub(void);
 
 static const u8 sText_Good[] = _("Good");
 static const u8 sText_VeryGood[] = _("Very good");
@@ -379,20 +378,6 @@ static const u8 *const sTVWhatsNo1InHoennTodayTextGroup[] = {
     gTVWhatsNo1InHoennTodayText06,
     gTVWhatsNo1InHoennTodayText07,
     gTVWhatsNo1InHoennTodayText08
-};
-
-static const u8 *const sTVSafariFanClubTextGroup[] = {
-    gTVSafariFanClubText00,
-    gTVSafariFanClubText01,
-    gTVSafariFanClubText02,
-    gTVSafariFanClubText03,
-    gTVSafariFanClubText04,
-    gTVSafariFanClubText05,
-    gTVSafariFanClubText06,
-    gTVSafariFanClubText07,
-    gTVSafariFanClubText08,
-    gTVSafariFanClubText09,
-    gTVSafariFanClubText10
 };
 
 void ClearTVShowData(void)
@@ -1170,24 +1155,6 @@ void TryPutBattleSeminarOnAir(enum Species foeSpecies, enum Species species, u8 
         show->battleSeminar.betterMove = betterMove;
         StorePlayerIdInRecordMixShow(show);
         show->battleSeminar.language = gGameLanguage;
-    }
-}
-
-void TryPutSafariFanClubOnAir(u8 monsCaught, u8 pokeblocksUsed)
-{
-    TVShow *show;
-
-    sCurTVShowSlot = FindFirstEmptyRecordMixTVShowSlot(gSaveBlock1Ptr->tvShows);
-    if (sCurTVShowSlot != -1 && IsRecordMixShowAlreadySpawned(TVSHOW_SAFARI_FAN_CLUB, FALSE) != TRUE)
-    {
-        show = &gSaveBlock1Ptr->tvShows[sCurTVShowSlot];
-        show->safariFanClub.kind = TVSHOW_SAFARI_FAN_CLUB;
-        show->safariFanClub.active = FALSE; // NOTE: Show is not active until passed via Record Mix.
-        StringCopy(show->safariFanClub.playerName, gSaveBlock2Ptr->playerName);
-        show->safariFanClub.monsCaught = monsCaught;
-        show->safariFanClub.pokeblocksUsed = pokeblocksUsed;
-        StorePlayerIdInRecordMixShow(show);
-        show->safariFanClub.language = gGameLanguage;
     }
 }
 
@@ -2155,9 +2122,6 @@ void DoTVShow(void)
             break;
         case TVSHOW_NUMBER_ONE:
             DoTVShowWhatsNo1InHoennToday();
-            break;
-        case TVSHOW_SAFARI_FAN_CLUB:
-            DoTVShowSafariFanClub();
             break;
         }
     }
@@ -3347,76 +3311,6 @@ static void DoTVShowWhatsNo1InHoennToday(void)
         break;
     }
     ShowFieldMessage(sTVWhatsNo1InHoennTodayTextGroup[state]);
-}
-
-static void DoTVShowSafariFanClub(void)
-{
-    TVShow *show;
-    u8 state;
-
-    show = &gSaveBlock1Ptr->tvShows[gSpecialVar_0x8004];
-    gSpecialVar_Result = FALSE;
-    state = sTVShowState;
-    switch (state)
-    {
-    case 0:
-        if (show->safariFanClub.monsCaught == 0)
-            sTVShowState = 6;
-        else if (show->safariFanClub.monsCaught < 4)
-            sTVShowState = 5;
-        else
-            sTVShowState = 1;
-        break;
-    case 1:
-        TVShowConvertInternationalString(gStringVar1, show->safariFanClub.playerName, show->safariFanClub.language);
-        ConvertIntToDecimalString(1, show->safariFanClub.monsCaught);
-        if (show->safariFanClub.pokeblocksUsed == 0)
-            sTVShowState = 3;
-        else
-            sTVShowState = 2;
-        break;
-    case 2:
-        ConvertIntToDecimalString(1, show->safariFanClub.pokeblocksUsed);
-        sTVShowState = 4;
-        break;
-    case 3:
-        sTVShowState = 4;
-        break;
-    case 4:
-        TVShowConvertInternationalString(gStringVar1, show->safariFanClub.playerName, show->safariFanClub.language);
-        sTVShowState = 10;
-        break;
-    case 5:
-        TVShowConvertInternationalString(gStringVar1, show->safariFanClub.playerName, show->safariFanClub.language);
-        ConvertIntToDecimalString(1, show->safariFanClub.monsCaught);
-        if (show->safariFanClub.pokeblocksUsed == 0)
-            sTVShowState = 8;
-        else
-            sTVShowState = 7;
-        break;
-    case 6:
-        TVShowConvertInternationalString(gStringVar1, show->safariFanClub.playerName, show->safariFanClub.language);
-        if (show->safariFanClub.pokeblocksUsed == 0)
-            sTVShowState = 8;
-        else
-            sTVShowState = 7;
-        break;
-    case 7:
-        ConvertIntToDecimalString(1, show->safariFanClub.pokeblocksUsed);
-        sTVShowState = 9;
-        break;
-    case 8:
-        sTVShowState = 9;
-        break;
-    case 9:
-        TVShowConvertInternationalString(gStringVar1, show->safariFanClub.playerName, show->safariFanClub.language);
-        sTVShowState = 10;
-        break;
-    case 10:
-        TVShowDone();
-        break;
-    }
-    ShowFieldMessage(sTVSafariFanClubTextGroup[state]);
 }
 
 static void TVShowDone(void)

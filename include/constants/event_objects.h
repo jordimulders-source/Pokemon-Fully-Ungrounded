@@ -534,8 +534,6 @@ enum
 #define LOCALID_OW_ENCOUNTER_END                252 // This will use 4 (OWE_SPAWNS_MAX) IDs ending at 252, i.e. 249-252
 #define LOCALID_FOLLOWING_POKEMON               254
 #define LOCALID_PLAYER                          255
-#define LOCALID_BURGLAR_THIEF              200 // Project Grounded: gespawnd door src/burglar.c (geen kaartobject)
-#define LOCALID_BURGLAR_RESIDENT           201 // Project Grounded: bewoner van het beroofde huis
 #define OBJ_EVENT_ID_FOLLOWER                   0xFE
 #define OBJ_EVENT_ID_NPC_FOLLOWER               0xFD
 

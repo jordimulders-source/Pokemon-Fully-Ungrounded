@@ -25,7 +25,7 @@ import collections, json, os, re, sys
 REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 
 C_SOURCES = [
-    'src/floating_market.c', 'src/fishing_tournament.c', 'src/apricorn_tree.c', 'src/new_game.c', 'src/gen1_ghost.c',
+    'src/floating_market.c', 'src/apricorn_tree.c', 'src/new_game.c', 'src/gen1_ghost.c',
     'src/bp_shop.c', 'src/lottery_corner.c', 'src/pokemon_jump.c', 'src/dodrio_berry_picking.c',
     'src/data/battle_frontier/battle_frontier_exchange_corner.h', 'src/data/battle_frontier/trainer_hill.h',
 ]

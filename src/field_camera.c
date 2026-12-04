@@ -8,7 +8,6 @@
 #include "gpu_regs.h"
 #include "menu.h"
 #include "overworld.h"
-#include "rotating_gate.h"
 #include "sprite.h"
 #include "text.h"
 
@@ -477,7 +476,6 @@ void CameraUpdate(void)
     {
         CameraMove(deltaX, deltaY);
         UpdateObjectEventsForCameraUpdate(deltaX, deltaY);
-        RotatingGatePuzzleCameraUpdate(deltaX, deltaY);
         SetBerryTreesSeen();
         AddCameraTileOffset(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
         RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);

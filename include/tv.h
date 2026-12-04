@@ -25,7 +25,6 @@ void RecordFishingAttemptForTV(bool8 caughtFish);
 void IncrementDailySlotsUses(void);
 void IncrementDailyRouletteUses(void);
 void IncrementDailyWildBattles(void);
-void TryPutSafariFanClubOnAir(u8 monsCaught, u8 pokeblocksUsed);
 void SetPokemonAnglerSpecies(enum Species species);
 void UpdateTVShowsPerDay(u16 days);
 void TryPutPokemonTodayOnAir(void);

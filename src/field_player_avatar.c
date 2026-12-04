@@ -18,7 +18,6 @@
 #include "overworld.h"
 #include "party_menu.h"
 #include "random.h"
-#include "rotating_gate.h"
 #include "rtc.h"
 #include "script.h"
 #include "sound.h"
@@ -938,11 +937,7 @@ enum Collision CheckForObjectEventCollision(struct ObjectEvent *objectEvent, s16
         return COLLISION_PUSHED_BOULDER;
 
     if (collision == COLLISION_NONE)
-    {
-        if (CheckForRotatingGatePuzzleCollision(direction, x, y))
-            return COLLISION_ROTATING_GATE;
         CheckAcroBikeCollision(x, y, metatileBehavior, &collision);
-    }
 
     return collision;
 }
@@ -952,11 +947,7 @@ static enum Collision CheckForObjectEventStaticCollision(struct ObjectEvent *obj
     enum Collision collision = GetCollisionAtCoords(objectEvent, x, y, direction);
 
     if (collision == COLLISION_NONE)
-    {
-        if (CheckForRotatingGatePuzzleCollisionWithoutAnimation(direction, x, y))
-            return COLLISION_ROTATING_GATE;
         CheckAcroBikeCollision(x, y, metatileBehavior, &collision);
-    }
     return collision;
 }
 

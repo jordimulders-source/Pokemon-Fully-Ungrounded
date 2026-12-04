@@ -17,7 +17,7 @@ Nog te doen:
 1. ~~**Stap 8: vanilla-systemen**~~ (1 dec: alles eruit, zie `PLAN_HOENN_ERUIT.md` stap 8a–8d).
 2. ~~Overgangslaag laten krimpen~~ (1 dec: geen local ids/stubs meer; alleen een paar kaartnamen).
 3. ~~Debugmenu "Battle test" en Hoenn-resten~~ (1 dec).
-4. ~~Open beslissingen~~ (4 dec: volgersysteem, Forces, Enamorus, Burglar, Safari Zone, visserstoernooi, draaihekken en Keccles' partnerteam eruit). Ruilen in de game ook eruit. Fase 0 af.
+4. ~~Open beslissingen~~ (4 dec: volgersysteem, Forces, Enamorus, Burglar, Safari Zone, visserstoernooi, draaihekken en Keccles' partnerteam eruit). Hoenn-ruilen in de game ook eruit (ruilsysteem blijft). Fase 0 af.
 
 ## Fase 1 – Concept afronden
 Alles wat vast moet liggen voordat we kaarten en verhaal bouwen.

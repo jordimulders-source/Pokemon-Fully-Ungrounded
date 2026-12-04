@@ -4301,3 +4301,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Jordi: "Inname ruilen ook eruit". Weg: ruiltabel en -mail (`src/data/trade.h`), `INGAME_TRADE_*`, specials (GetInGameTradeSpeciesInfo, CreateInGameTradePokemon, DoInGameTradeScene, GetTradeSpecies), macro `ingame_trade`, ruilscripts en -teksten, de ruilscène in `trade.c` (1478 → ±140 regels) en 16 ongebruikte graphics in `graphics/trade/`.
 - Blijft: wat de evolutie-, ei- en daycarescène gebruiken; ruil-evoluties als methode; `gTradeMail`/`gSelectedTradeMonPositions` (kleine buffers). De ruil-evolutiescène in `evolution_scene.c` is nu dode code (kan later weg).
 - Daarmee is fase 0 af. ROM vrij ±20,0 MB (`__rom_end` 0x08CE4A90).
+
+### [v0.0.1021] - Ruilsysteem terug, alleen de Hoenn-ruilen eruit (4 dec)
+- Jordi: "De ruilscenes en graphics mogen terug. We halen niet het ruilen eruit, we halen de ingame trades in Hoenn eruit." v0.0.1020 teruggedraaid (ruilscène, graphics, specials, scripts en macro weer terug).
+- Weg: de vijf Hoenn-ruilen (Seedot, Plusle, Horsea, Meowth, Haunter) uit `src/data/trade.h` en `INGAME_TRADE_*`. De FRLG-ruilen (Kanto, uit de expansion) en de ruilmail blijven. ROM vrij ±20,0 MB.

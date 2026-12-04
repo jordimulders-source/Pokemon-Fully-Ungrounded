@@ -4292,3 +4292,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Getest: nieuw spel, lopen, Pokémon Center, wild gevecht.
 - ROM vrij ±20,0 MB (`__rom_end` 0x08CED338).
 - **Regionaam: Sielo** (Jordi). Nieuwe regel (Jordi): "We gaan niet zuid Amerika nabouwen. We raken erdoor geïnspireerd zoals Hoenn gebaseerd is op Kyushu [...]. We mogen dus echt afwijken." In CLAUDE.md, `REGIO.md` en `STAPPENPLAN.md`.
+
+### [v0.0.1019] - Cosmic: COSMIC.md teruggezet (4 dec)
+- `docs/concept/COSMIC.md` (Jordi's lijst Cosmic-soorten en -moves, 20 nov) stond alleen op een losse branch; teruggezet en aangevuld met de besluiten van na 20 nov (Dottler/Orbeetle, Minior Cosmic/Flying, Staryu/Starmie Water/Cosmic, nieuwe Cosmic-soorten). Laser Beam stond al op de lijst; bevestigd (Jordi, 4 dec). Gelinkt vanuit `CONCEPT.md` en `TODO.md`.
+- Echte plaatsnamen blijven voorlopig werknamen (Jordi, 4 dec).

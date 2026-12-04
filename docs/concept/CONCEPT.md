@@ -42,3 +42,4 @@ Wat in de conceptdocumenten staat, is **besloten** door Jordi. Losse ideeën sta
   - Met de al besloten Cosmic-soorten (Dustly-lijn Cosmic/Poison, Cryomet Ice/Cosmic, Curiqui Psychic/Cosmic) komt het op ±13 Cosmic-soorten. Nog geen vroege Cosmic; Steel/Cosmic (satelliet-lijn) staat in TODO. Meer kandidaten en de discussie: `IDEEEN.md` (Nieuw type: Cosmic).
 - **Techniek:** eigen typenummer (niet `TYPE_MYSTERY`, dat is de codemarkering voor "geen type"); tabel in `src/data/types_info.h`.
 - Typetabel als afbeelding: `typetabel_cosmic.png`.
+- **Soorten en moves per stuk (lijst van Jordi, 20 nov, met latere besluiten): `COSMIC.md`.**

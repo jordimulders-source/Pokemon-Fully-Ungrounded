@@ -4258,3 +4258,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1013] - Overdracht hooiwagen (29 nov)
 - `docs/concept/sprites/langpootmug/OVERDRACHT_HOOIWAGEN.md` voor een nieuw gesprek; Stand van zaken: early route insect = langpootmug → hooiwagen.
+
+### [v0.0.1014] - Ster-pseudo fase 1: richting en prompt r1 (4 dec)
+- Jordi's keuzes voor fase 1 (heldere blauw-witte bol, twee poten, kleine vliezen aan de voorpoten, gladde kop) in `docs/concept/sprites/ster_pseudo/SPEC.md`; Gemini-prompt `ster_pseudo/fase1_ster/gemini/PROMPT_r1.md`.

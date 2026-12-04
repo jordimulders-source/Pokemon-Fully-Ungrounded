@@ -22,3 +22,8 @@ Fase 3 eerst (voorstel Claude), dan fase 1 en 2 ernaartoe laten groeien.
 - Jordi over ek2a/ek2b/ek1 (letterlijk): "ze zijn allemaal nog niet goed, ook omdat de mond te hoekig is. Kijk naar het model, hetzelfde geldt voor de platen, daarvan zijn er ook een stel niet smooth diagonaal. De vormen in het model zijn leidend, dat het niet pixel voor pixel overgenomen kan worden is niet erg" → ek3: vormen (kop, mond/snuit, scherven) als vloeiende pixellijnen naar het model.
 - Jordi over ek3: "ne edit is hem! eindkeuring?" → ek3 = vorm bevroren; eindkeuring op ek3 (alleen tinten/lijnen), dij-ronding als losse variant.
 - Jordi over ek4/ek4_dij: "ze zijn bij beide nog wat hoekig, de staart heeft ook nog 1 lange horizontale lijn die smoother mag" → ek5.
+
+## Fase 1 (ster): richting (Jordi, 4 dec)
+- Jordi koos uit de voorgestelde opties: romp "heldere bol" (gladde blauw-witte bol die van binnenuit straalt, nog zonder barsten); houding "op twee poten" (zelfde bouw als fase 2 en 3, kleiner en jonger); vleugels "kleine vliezen aan voorpoten"; kop "gladde kop".
+- Prompt r1: `fase1_ster/gemini/PROMPT_r1.md` (twee achterpoten + voorpootjes met vlies, diepblauwe ledematen, lichtblauwe ogen, geen mond en ±40 px zijn ingevuld door Claude, niet door Jordi).
+- Fase 2 (supernova) staat af op branch `claude/upbeat-ptolemy-2pfj01` (nog niet in main); model daar: `fase2_supernova/model/model.png`.

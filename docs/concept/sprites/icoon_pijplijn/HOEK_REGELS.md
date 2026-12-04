@@ -11,7 +11,7 @@ Stappen: Claude vult per soort een fiche in `hoek_fiches.json` → `hoek_prompt.
 | `rechtop` | alles wat rechtop staat: lange vogels, humanoïden, tweevoeters, Gnomes, golems | Sunperor (H2) |
 | `viervoeter` | dieren die op vier poten staan (hoog of laag) | Kudoro (H3) |
 | `slang` | opgerichte slangen en wormen op kronkels | Yakuray (H3) |
-| `voorwerp` | voorwerpen, bollen, gebouwen, vormloze massa's zonder kop/lijf; altijd `blok_tekst` | Sputnot (H3, prompt 2) |
+| `voorwerp` | voorwerpen, bollen, gebouwen, vormloze massa's zonder kop/lijf; altijd `blok_tekst` | Sputnot (H3, prompt 2), Baltoy (gesprek 1, prompt 1); Cryomet en Scrapstack pas na Jordi's uitleg (prompt 4 en 3) |
 | `rond` | ronde soorten (silhouet blijft rond, alleen het gezicht draait; Cuyby-recept G+, geen kijkhoek) | Cuyby (route G+) |
 Niet zeker tussen twee blokken: neem het blok van de bouw die het meest lijkt (Jordi: "je vindt niet dat die vergelijkbaar zijn met sunperor?"). Geen nieuwe test (ICOON_WERKWIJZE §0 nr. 32).
 
@@ -22,6 +22,7 @@ Niet zeker tussen twee blokken: neem het blok van de bouw die het meest lijkt (J
 - `rug` (optioneel): tekening op de rug, bv. `with the white stripes on it`.
 - `staart` (liggend/zwevend, optioneel): bv. `its tail is higher in the picture than its head`; bij een lange staart: `its <x> tail curls up at the far right end, just above its back`.
 - `blok_tekst`: vervangt het hele "so that"-deel (verplicht bij `voorwerp`; ook bij twee koppen of een vorm die geen blok volgt). Voorwerp-recept (Sputnot): "we look down on the top of its <body>, so the top is the biggest part of the picture; <naad/tekening> is now a curve low on <body>; its eye sits low on the front, looking left and slightly up at us; <uitsteeksels> point backwards away from us, to the upper right".
+- **Voorwerp: eerst de bouw van het ding (gesprek 1, 4 dec):** Gemini raadt niet hoe een voorwerp er van boven uitziet; Cryomet en Scrapstack lukten pas met Jordi's uitleg: "van de voorkant een plaat ... de bovenkant is heel dun, het is een soort ijsschots, de rest is het 'vuur'" en "het wiel en de pijp overeind blijven staan, zodat je daar bovenop kijkt". Zet in `blok_tekst` wat plat is, wat rechtop staat en wat erachter zit; twijfel → Jordi vragen vóór de eerste prompt. "flat plate" alleen gaf een zeepkist (Cryomet prompt 3).
 - `deel` (optioneel, hooguit één): het ene uitstekende deel dat dicht/naar een gewone stand gaat, bv. `the far wing, which is raised in my image, is now folded down, so it hangs closed along its side`. Rare actiepose (omhaal, uitval, trap): één zin terug naar een gewone stand van het hele dier, bv. `instead of the kick in my image, it now stands on both feet in a simple fighting stance` (Jordi: "Hitmonlee hoeft niet in een omhaal pose"). Niets uitstekends: leeg laten.
 - `attributen`: wat moet blijven, met ligging en (bij een kenmerkende vorm) de vorm, bv. `the spiral tail`, `the staff in its right hand`, `the two big metal spiral horns behind its head`. Geen maten.
 - `gezicht`: precies één gezichtskenmerk, bv. `the pink muzzle`, `the orange-red mask across its eyes`. Meerdere koppen/gezichten: één frase + `"mv": true`.

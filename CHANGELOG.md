@@ -4389,3 +4389,10 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1037] - Iconen: gesprek 1 met voorwerpen (29 nov)
 - Jordi: "maak een prompt voor gesprek 1 met een paar voorwerpen erin". Gesprek 1 = Palpaca, Llamauler (viervoeter, lange nek) + Cryomet, Scrapstack, Baltoy (regional) (voorwerp, het zwakst geteste blok). `wachtrij.py` (lijst EERST), alle `prompts/GESPREK_*.md` opnieuw gemaakt (21 gesprekken). Twee fichezinnen rechtgezet (Baltoy "stays", Scrapstack ogen dubbel).
+
+### [v0.0.1038] - Iconen: gesprek 1, kijkhoekmodellen vastgelegd (4 dec)
+- Merge `claude/jolly-pascal-qcslsh` (conflicten in changelog en `GEMINI.md`: beide kanten gehouden; overzichtsvel opnieuw).
+- Route H, gesprek 1: modellen vastgelegd in `hoek_fiches.json`: Palpaca `alpaca/icoon/gemini/h_a.png` (prompt 1), Llamauler `lama/fase2/icoon/gemini/h_p2a.png` (prompt 2: nek leunt naar voren), Baltoy (regional) `baltoy_regional/icoon/gemini/h_a.png` (prompt 1), Cryomet `ijskomeet/icoon/gemini/h_p4a.png` (prompt 4, ijsschots), Scrapstack `spooktrein_fase1/icoon/gemini/h_p3a.png` (prompt 3, wiel en schoorsteen rechtop). Verloop per voorwerp in `icoon/gemini/HOEK_LOG.md`; G+-pogingen (`r1.png`) van Cryomet en Scrapstack afgekeurd ("te rond", "vooraanzicht").
+- Jordi: "Jij moet geen iconen bouwen. Dat komt later. We maken alleen de modellen." → ICOON_WERKWIJZE §0 nr. 34, `SESSIE.md`: een iconengesprek levert alleen de modellen; proefreducties weggehaald.
+- `HOEK_REGELS.md`: voorwerpblok eerst de bouw van het ding beschrijven (Jordi's uitleg voor Cryomet en Scrapstack).
+- `wachtrij.py`: lijnnummers bijgewerkt na de nieuwe soorten op het overzichtsvel (langpootmug, supernova, zwart gat; nieuwe lijn Ster-pseudo); `WACHTRIJ.md` en `prompts/GESPREK_2–22.md` opnieuw (22 gesprekken).

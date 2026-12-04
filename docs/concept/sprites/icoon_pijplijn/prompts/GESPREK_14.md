@@ -1,6 +1,38 @@
 # Gesprek 14: kijkhoekprompts (route H) — gegenereerd door `icoon_pijplijn/hoek_prompt.py`
 Per soort: nieuw Gemini-gesprek, één bijlage (`front_8x.png`), 2 pogingen. Claude keurt op de checklist (HOEK_REGELS.md §4); lukt het niet, dan hooguit één tweede prompt, daarna de beste poging nemen.
 
+## Glyptot (viervoeter)
+Bijlage: `glyptodon/fase1/icoon/gemini/front_8x.png` · resultaten: `h_a.png`, `h_b.png` in dezelfde map.
+```
+This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of its head; we see the top of its back from its shoulders to its tail, with the smooth grey shell on it; its belly is only a thin strip along the bottom; its head sits at the front end of its body, a little higher than its back, with its neck hidden behind its head; its legs look shorter in perspective, with its feet close under its body. Nothing about the pose changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the smooth grey shell with its pale rim, and the ringed tail curling up at the back, and the dark grey snout, which stays visible. It stands on four legs; it does not lie down. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
+
+Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
+```
+
+## Glyptitan (viervoeter)
+Bijlage: `glyptodon/fase2/icoon/gemini/front_8x.png` · resultaten: `h_a.png`, `h_b.png` in dezelfde map. Let op: Kop zit diep onder de schildrand (bracen); risico dat de kruin/het gezicht wegvalt.
+```
+This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of its head; we see the top of its back from its shoulders to its tail, with the big pale spike standing up on it; its belly is only a thin strip along the bottom; its head sits at the front end of its body, a little higher than its back, with its neck hidden behind its head; its legs look shorter in perspective, with its feet close under its body. Nothing about the pose changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the big pale spike on top of its shell, the pale band across the front of its shell, and the club tail made of bony rings, and the dark grey face under the rim of its shell, which stays visible. It stands on four legs; it does not lie down. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
+
+Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
+```
+
+## Hitmongroove (Hitmontop) (rechtop)
+Bijlage: `hitmontop_evo/icoon/gemini/front_8x.png` · resultaten: `h_a.png`, `h_b.png` in dezelfde map. Let op: Handstand naar gewone stand; risico dat de broek alsnog omhoog blijft of de kop ondersteboven.
+```
+This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of its head; we see the top of its shoulders and part of its back on the far side; its head sits directly on its body, with no neck showing; its body looks shorter; its legs are hidden under its belly, so only its feet show. One pose change: instead of the one-hand handstand in my image, it now stands on both feet in a simple fighting stance. Nothing else about the pose changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the green trousers with the yellow stripes, the blue feet, the yellow cord hanging from its waist and the yellow band on its arm, and the small round mouth, which stays visible. It stands upright; it does not lie down or curl up. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
+
+Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
+```
+
+## Krassault (Octillery) (rechtop)
+Bijlage: `octillery_evo/icoon/gemini/front_8x.png` · resultaten: `h_a.png`, `h_b.png` in dezelfde map. Let op: Inktvis met mantel omhoog past op geen blok precies; rechtop met eigen blok_tekst en houding (voorwerp-recept voor het bovenvlak).
+```
+This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of its pointed mantle, so the mantle is the biggest part of the picture; its face sits low on the front, below the mantle, looking left and slightly up at us; its two cannons stay on its shoulders; the two tentacles rolled up as treads sit low under its body. Nothing about the pose changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the two cannons on its shoulders, the two tentacles rolled up as treads and the yellow suckers on its tentacles, and the heavy dark lid over each yellow eye, which stays visible. It rests on its rolled-up tentacles; it does not lie flat. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
+
+Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
+```
+
 ## Skinguin (Delibird) (rechtop)
 Bijlage: `skinguin/icoon/gemini/front_8x.png` · resultaten: `h_a.png`, `h_b.png` in dezelfde map. Let op: Front leunt voorover (skihouding); niet als deel teruggezet, alleen wat zichtbaar is.
 ```
@@ -13,38 +45,6 @@ Same art style as my image: Gen 3 pixel art with a dark outline and shading (lig
 Bijlage: `dundragoon/icoon/gemini/front_8x.png` · resultaten: `h_a.png`, `h_b.png` in dezelfde map.
 ```
 This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of its head; we see its whole back from neck to tail; its belly is only a thin strip along the bottom; its head sits at the front end of its body, hardly higher than its back, with no neck showing; its ringed drill tail points down at the far right end; its legs look shorter in perspective. Nothing about the pose changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the pale blue wings, the blue underside and the ringed drill tail, and the blue ring around its eye, which stays visible. It floats in the air; it does not curl up into a ball. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
-
-Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
-```
-
-## Alphyena (Mightyena) (viervoeter)
-Bijlage: `mightyena_evo/icoon/gemini/front_8x.png` · resultaten: `h_a.png`, `h_b.png` in dezelfde map.
-```
-This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of its head, with its two round ears standing up on it; we see the top of its back from its shoulders to its tail, with the dark mane running down it; its belly is only a thin strip along the bottom; its head sits at the front end of its body, a little higher than its back, with its neck hidden behind its head; its legs look shorter in perspective, with its feet close under its body. Nothing about the pose changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the dark mane along its back, the dark spots on its grey coat and the dark tail, and the open mouth with its pink tongue, which stays visible. It stands on four legs; it does not lie down. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
-
-Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
-```
-
-## Bibuilder (Bibarel) (rechtop)
-Bijlage: `bibarel_evo/icoon/gemini/front_8x.png` · resultaten: `h_a.png`, `h_b.png` in dezelfde map.
-```
-This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of its head, with its brown fur helmet on it; we see the top of its shoulders and part of its back on the far side; its head sits directly on its body, with no neck showing; its body looks shorter; its legs are hidden under its belly, so only its feet show. Nothing about the pose changes. Three-quarter view facing left, as in my image. Keep exactly the same design and colors, including the gnawed log with its pointed end over its shoulder, the cream overall pattern on its belly and the orange tail with the white band, and the pair of big front teeth, which stays visible. It stands upright; it does not lie down or curl up. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
-
-Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
-```
-
-## Sunova (Sunflora) (rond)
-Bijlage: `sunflora_evo/icoon/gemini/front_8x.png` · resultaten: `h_a.png`, `h_b.png` in dezelfde map. Let op: Bloem met rond silhouet: rond-recept (alleen het gezicht draait); de draai zit al in het recept.
-```
-This is a Pokémon battle sprite of my creature. Draw the same creature again as a small party-icon figure, slightly turned toward the left the way round Pokémon like Jigglypuff and Marill are shown: the outline stays exactly as round as in my image, only the face turns a little to the left. Nothing sticks out at the sides and it does not become taller, wider or more square. Keep exactly the same design and colors, including the dark blue and orange pointed petals all around its face and the two green leaves below, and the open laughing mouth, which stays visible. The eyes must be clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
-
-Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
-```
-
-## Krickestro (Kricketune) (rechtop)
-Bijlage: `kricketune_evo/icoon/gemini/front_8x.png` · resultaten: `h_a.png`, `h_b.png` in dezelfde map.
-```
-This is a Pokémon battle sprite of my creature. Draw the same creature again, seen from above, so that: we look down on the top of its head, with its long red antennae lying back over it; we see the top of its shoulders and part of its back on the far side; its head sits directly on its body, with no neck showing; its body looks shorter; its legs are hidden under its belly, so only its feet show. One pose change: the arm holding the baton, which is raised high in my image, is now lowered, so the baton points forward. Nothing else about the pose changes. Turned to a three-quarter view facing left (in my image it faces the viewer). Keep exactly the same design and colors, including the black baton, the black tailcoat with its red edge and the white shirt front, and the black moustache, which stays visible. It stands upright; it does not lie down or curl up. The eyes stay clearly visible, with the same eye style as in my image. Do not add anything new and do not redesign it.
 
 Same art style as my image: Gen 3 pixel art with a dark outline and shading (light from the upper left), on a 64 by 64 pixel grid, shown enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no effects, no text.
 ```

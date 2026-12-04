@@ -54,7 +54,8 @@
   "rug": "with the red blanket on it",
   "attributen": "the red blanket on its back, the striped collar in red, yellow, green and blue around its neck and the red shoes on its feet",
   "gezicht": "the half-closed eyelid over its eye",
-  "notitie": "Lange nek; zie Palpaca."
+  "notitie": "Lange nek; zie Palpaca.",
+  "model": "lama/fase2/icoon/gemini/h_p2a.png"
  },
  {
   "soort": "Bandolingo",
@@ -201,7 +202,8 @@
   "blok_tekst": "we look down on the top of its icy body, so the top is the biggest part of the picture; its two eyes sit low on the front, looking left and slightly up at us; its purple fire tail streams backwards away from us, to the upper right",
   "attributen": "the ice plates of its body and the purple fire tail with its pale blue edge",
   "gezicht": "the two glowing blue eyes",
-  "mv": true
+  "mv": true,
+  "model": "ijskomeet/icoon/gemini/h_p4a.png"
  },
  {
   "soort": "Chiselcub",
@@ -238,7 +240,8 @@
   "gezicht": "the two eyes in the opening of the chimney",
   "mv": true,
   "houding": "It sits on the ground; it does not tilt over or roll.",
-  "notitie": "Front is RGBA (geen P-png): controleren dat front_8x.png een witte achtergrond krijgt."
+  "notitie": "Front is RGBA (geen P-png): controleren dat front_8x.png een witte achtergrond krijgt.",
+  "model": "spooktrein_fase1/icoon/gemini/h_p3a.png"
  },
  {
   "soort": "Wagogogon",

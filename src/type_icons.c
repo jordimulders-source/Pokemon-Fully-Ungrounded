@@ -154,6 +154,12 @@ const union AnimCmd sSpriteAnim_TypeIcon_Fairy[] =
     ANIMCMD_END
 };
 
+const union AnimCmd sSpriteAnim_TypeIcon_Cosmic[] =
+{
+    ANIMCMD_FRAME(TYPE_ICON_2_FRAME(TYPE_COSMIC), 0),
+    ANIMCMD_END
+};
+
 const union AnimCmd *const sSpriteAnimTable_TypeIcons[] =
 {
     [TYPE_NONE] =       sSpriteAnim_TypeIcon_Mystery,
@@ -176,6 +182,7 @@ const union AnimCmd *const sSpriteAnimTable_TypeIcons[] =
     [TYPE_DRAGON] =     sSpriteAnim_TypeIcon_Dragon,
     [TYPE_DARK] =       sSpriteAnim_TypeIcon_Dark,
     [TYPE_FAIRY] =      sSpriteAnim_TypeIcon_Fairy,
+    [TYPE_COSMIC] =     sSpriteAnim_TypeIcon_Cosmic,
     [TYPE_STELLAR] =    sSpriteAnim_TypeIcon_Mystery,
 };
 

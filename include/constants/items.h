@@ -1064,6 +1064,9 @@ enum __attribute__((packed)) Item
     // Project Grounded: plekken 725/730 zijn Sea Shard/Sealbreaker; de upstream-items staan hier
     ITEM_FAME_CHECKER,
     ITEM_AURORA_TICKET,
+    // Fully Ungrounded: Cosmic-type (Jordi, 4 dec)
+    ITEM_COSMIC_GEM,
+    ITEM_COSMIC_PLATE,
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };

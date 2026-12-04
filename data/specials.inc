@@ -102,10 +102,6 @@ gSpecials::
 	def_special SubtractMoneyFromVar0x8005
 	def_special TryFieldPoisonWhiteOut, waitstate=1
 	def_special SetCB2WhiteOut, waitstate=1
-	def_special RotatingGate_InitPuzzle
-	def_special RotatingGate_InitPuzzleAndGraphics
-	def_special EnterSafariMode
-	def_special ExitSafariMode
 	def_special ScriptGetPokedexInfo
 	def_special SetLastPartyMonShiny
 	def_special ShowPokedexRatingMessage
@@ -246,25 +242,6 @@ gSpecials::
 	def_special GetMonsStateToDoubles
 	def_special IsNightTime
 	def_special Grounded_CaughtRayquaza
-	def_special Burglar_SetupVars
-	def_special Burglar_SpawnThief
-	def_special Burglar_SpawnResident
-	def_special Burglar_RestoreThief
-	def_special Burglar_ThiefApproachPlayer
-	def_special Burglar_ResidentApproachThief
-	def_special Burglar_ThiefFlee
-	def_special Burglar_ResidentGoHome
-	def_special Burglar_RemoveActor
-	def_special Burglar_Finish
-	def_special Burglar_DebugForce
-	def_special FishTourney_GetBoardInfo
-	def_special FishTourney_Weigh
-	def_special FishTourney_ClaimPrize
-	def_special Forces_Finish
-	def_special Forces_PrepareBattle
-	def_special Forces_DebugForceNext
-	def_special Enamorus_Defeated
-	def_special Enamorus_DebugForceTown
 	def_special GetFrlgPokedexCount
 	def_special HasAllMons
 	def_special GetProfOaksRatingMessage

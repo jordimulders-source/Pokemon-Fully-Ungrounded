@@ -26,7 +26,6 @@
 #include "pokedex.h"
 #include "palette.h"
 #include "international_string_util.h"
-#include "safari_zone.h"
 #include "battle_anim.h"
 #include "constants/battle_anim.h"
 #include "constants/rgb.h"

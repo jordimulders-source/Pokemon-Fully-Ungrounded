@@ -1,5 +1,4 @@
 #include "global.h"
-#include "burglar.h"
 #include "battle_setup.h"
 #include "bike.h"
 #include "coord_event_weather.h"
@@ -27,7 +26,6 @@
 #include "metatile_behavior.h"
 #include "overworld.h"
 #include "pokemon.h"
-#include "safari_zone.h"
 #include "script.h"
 #include "sound.h"
 #include "start_menu.h"
@@ -611,8 +609,6 @@ bool8 TryStartStepBasedScript(struct MapPosition *position, u16 metatileBehavior
         return TRUE;
     if (TryStartWarpEventScript(position, metatileBehavior) == TRUE)
         return TRUE;
-    if (Burglar_TryTriggerOnStep(position->x, position->y)) // Project Grounded
-        return TRUE;
     if (TryStartMiscWalkingScripts(metatileBehavior) == TRUE)
         return TRUE;
     if (TryStartStepCountScript(metatileBehavior) == TRUE)
@@ -678,8 +674,6 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
         }
     }
 
-    if (SafariZoneTakeStep() == TRUE)
-        return TRUE;
     if (TryStartMatchCall())
         return TRUE;
     return FALSE;

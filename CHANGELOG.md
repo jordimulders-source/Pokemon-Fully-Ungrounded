@@ -4187,11 +4187,82 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Fase 3 r3a/r3b-prompts: buitenaardse vleugels (vlies naar de kern gezogen / zwevende scherven), blauw-wit terug bij de kern.
 - Fase 3 r4-prompt: kopstekels → zwevende scherven zoals de vleugels (bijlage r3b).
 - Fase 3: Gemini r5 (zonder mond) bevroren als model (`fase3_zwart_gat/model/model.png`), SPEC bijgewerkt; spritefase gestart.
+- **Fase 3 (zwart gat) frontsprite af** (`docs/concept/sprites/ster_pseudo/fase3_zwart_gat/af/zwart_gat.png` = eindkeuring ek5): model Gemini r5; sprite r1–r4b (keurder PASS), eindkeuring ek1–ek5 met Jordi's punten (kop rond, mond, scherven smooth diagonaal, poten en staart vloeiend; "De vormen in het model zijn leidend"). Op het overzichtsvel (sectie New, na de satelliet-lijn). Overdracht voor fase 2: `ster_pseudo/OVERDRACHT_FASE2.md`. Naam open.
 
-### [v0.0.992] - Ster-pseudo fase 2: richting en prompt r1 (29 nov)
+### [v0.0.992] - Voorstellen early route bug en tweede Dragon-lijn (29 nov)
+- `docs/concept/IDEEEN.md`: Jordi's vraag en zes voorstellen van Claude (3 bug, 3 Dragon), allemaal open.
+
+### [v0.0.993] - Tweede ronde bug- en Dragon-voorstellen; pitahaya-lijn is geen pseudo (29 nov)
+- `docs/concept/IDEEEN.md`: Jordi's reactie op ronde 1 en een tweede ronde (5 bug, 6 mythische draken), allemaal open.
+- Pitahaya-lijn is niet pseudo (Jordi): gecorrigeerd in `CLAUDE.md`, `POKEMON.md`, `IDEEEN.md`.
+
+### [v0.0.994] - Derde ronde bug- en Dragon-voorstellen; waterbeertje voorlopig favoriet (29 nov)
+- `docs/concept/IDEEEN.md`: Jordi's reactie op ronde 2 (waterbeertje beste optie, Bug/Steel overdone) en ronde 3 (types waterbeertje, 4 bugs, 7 bekendere mythische draken), open.
+
+### [v0.0.995] - Dragon/Cosmic-voorstellen (29 nov)
+- `docs/concept/IDEEEN.md`: Jordi wil richting Dragon/Cosmic; vijf voorstellen, open. Duizendpoot bestaat al (Venipede, Sizzlipede).
+
+### [v0.0.996] - Besloten: Dragon/Cosmic-drakenlijn ster → supernova → zwart gat (29 nov)
+- Jordi's besluit genoteerd in `IDEEEN.md`, `POKEMON.md` (Nieuwe Pokémon) en `TODO.md` (Ontwerpen); ontwerp en types per fase open.
+- `IDEEEN.md`: hooiwagen-voorstellen (verschil met spinnen + vier lijnen), open.
+
+### [v0.0.997] - Hooiwagen-lijn: concept "misbegrepen maar vreedzaam" (29 nov)
+- `IDEEEN.md`: gesprek over de hooiwagen (eerdere fases, sprite-aanpak poten) en Jordi's concept: langpootmug en hooiwagen, misbegrepen zoals Absol, vreedzame Pokémon. Rest open.
+
+### [v0.0.998] - Early route bug: langpootmug → hooiwagen (29 nov)
+- Besloten (Jordi): langpootmug redelijk early route, evolueert tussen lv 20 en 30 in de hooiwagen; lijf groot genoeg en leesbare ogen, hooiwagen anders dan bestaande spinnen. Genoteerd in `IDEEEN.md` en `TODO.md`, met vijf thema-voorstellen (open).
+
+### [v0.0.999] - Hooiwagen: vreedzame boer, typetwijfel (29 nov)
+- `IDEEEN.md`: Jordi kiest richting vreedzame boer; twijfel over Bug/Grass; type-alternatieven van Claude (open).
+
+### [v0.0.1000] - Langpootmug Bug, hooiwagen Bug/Ground (29 nov)
+- Besloten (Jordi): langpootmug puur Bug en nog geen boer; hooiwagen Bug/Ground, ploegt met zijn eigen poten. In `IDEEEN.md` en `TODO.md`, met designvoorstellen voor de langpootmug (open).
+
+### [v0.0.1001] - Langpootmug: SPEC en Gemini-startprompt (29 nov)
+- `docs/concept/sprites/langpootmug/SPEC.md` en `gemini/PROMPT.md` (L1 slungel + L2 de bange, Jordi). Langpootmug en hooiwagen komen op het overzichtsvel na Cuychu als ze af zijn (Jordi).
+
+### [v0.0.1002] - Langpootmug: Gemini r1 en prompt v2 (29 nov)
+- `langpootmug/gemini/r1.png` (Jordi: "nog net teveel dier en te weinig pokemon"); `PROMPT_v2.md` met Pokémon-verhoudingen in maten.
+
+### [v0.0.1003] - Langpootmug: Gemini r2 en potenprompt (29 nov)
+- `r2.png` (lijf/hoofd goed, poten stijf) en `r2b_poten.png` (Jordi: "beetje te random"); `PROMPT_r3_poten.md`: nieuw gesprek met r2 als bijlage, alleen de poten, geordend in 3 paren.
+
+### [v0.0.1004] - Langpootmug: prompt v3 (langpootmug-kenmerken terug) (29 nov)
+- `PROMPT_v3.md`: Pokémon-hoofd van r2 houden, poten 2–3× de lijflengte, lange smalle vleugels opzij, slank lijf; vervangt de potenprompt.
+
+### [v0.0.1005] - Langpootmug r3; eerst een design-hook kiezen (29 nov)
+- `langpootmug/gemini/r3.png` (Jordi: "dit is geen pokemon"); SPEC bijgewerkt; les in `GEMINI.md`: zonder design-hook schommelt Gemini tussen dier en mascotte.
+
+### [v0.0.1006] - Langpootmug: design-hook gekozen, prompt v4 (29 nov)
+- Jordi: verstopt onder zijn vleugels + eng patroon op de buitenkant. SPEC bijgewerkt, `gemini/PROMPT_v4.md`.
+
+### [v0.0.1007] - Langpootmug r4 en prompt v5 (29 nov)
+- `r4.png` (Jordi: "dit is geen langpootmug meer"); voorstel v5: verstoppen áchter de vleugels, achterlijf en lange poten zichtbaar (`PROMPT_v5.md`).
+
+### [v0.0.1008] - Langpootmug r5 (29 nov)
+- `r5.png` (Jordi: "deze vind ik erg leuk"); spritetest en aandachtspunten in de SPEC.
+
+### [v0.0.1009] - Langpootmug: bijsturing r5 (29 nov)
+- `gemini/BIJSTUUR_r5.md`: grotere echte ogen + opgeruimd gezicht, 6 poten met spitse punten.
+
+### [v0.0.1010] - Langpootmug r5b; handjes terug (29 nov)
+- `r5b.png`: handjes voor de mond waren weg door Claudes "clean up" (Jordi vond ze juist geinig); bijsturing 2 in `BIJSTUUR_r5.md`; les in `GEMINI.md`.
+
+### [v0.0.1011] - Langpootmug: model r5c (29 nov)
+- `gemini/r5c.png` = `model/model.png` (handjes terug, grotere ogen, 6 bruine poten); spritetest 64 px leest goed.
+
+### [v0.0.1012] - Langpootmug: frontsprite af (29 nov)
+- Early route bug fase 1 (puur Bug; evolueert lv 20–30 in de hooiwagen, Bug/Ground). Model Gemini r5c (langpootmug met mottenvleugel met vals oog, bange grote ogen, handjes voor de mond), sprite 48 px hoog (44×48).
+- Rondes: r1–r2 (overname model, ogen van Spinarak, handjes, knieën), r3 kleur/volume, r4–eindkeuring (keurderpunten), r6 = r3 + verre vleugel/linkervoelspriet uit de eindkeuring + schaduwronde, r7b volume verre vleugel. `af/langpootmug.png` = r7b.
+- Op het overzichtsvel na Cuychu (`maak_vel.py`). Lessen in `SPRITE_WERKWIJZE.md`.
+
+### [v0.0.1013] - Overdracht hooiwagen (29 nov)
+- `docs/concept/sprites/langpootmug/OVERDRACHT_HOOIWAGEN.md` voor een nieuw gesprek; Stand van zaken: early route insect = langpootmug → hooiwagen.
+
+### [v0.0.1014] - Ster-pseudo fase 2: richting en prompt r1 (29 nov)
 - Jordi's keuzes voor fase 2 (supernova) in `SPEC.md` en `IDEEEN.md`; Gemini-prompt r1 in `ster_pseudo/fase2_supernova/gemini/PROMPT_r1.md`.
 
-### [v0.0.993] - Ster-pseudo fase 2 (supernova): frontsprite af (1 dec)
+### [v0.0.1015] - Ster-pseudo fase 2 (supernova): frontsprite af (1 dec)
 - Gemini-rondes r1–r6 voor fase 2; Jordi liet zelf drie versies maken en koos nummer 3 als model (`ster_pseudo/fase2_supernova/model/model.png`).
 - Sprite: r1–r3 (maker, model overgenomen), keuring r2 (BIJNA), eindkeuring Dragonfly Cave ek1 (paars opgetild), gezicht naar het model (oog = schuine amandel, mond = één doorlopende lijn); Jordi koos g2 en ek1-kleuren → `fase2_supernova/af/supernova.png` (54 × 44, Dragon/Cosmic, naam open). Op het overzichtsvel na de satelliet-lijn.
 - Meting verre vleugel aan Gen 3-sprites (`model_bouw/gen3_vleugels.py`): wortels op gelijke hoogte, grootte vrij.

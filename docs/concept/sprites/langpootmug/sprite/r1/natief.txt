@@ -1,0 +1,109 @@
+  0   aaa                                                                                              
+  1  655la                                                                                 aaaaa66     
+  2  655566                                                                           66666hh55hhh6aa  
+  3 a6655556                                                                       666hhhhhkmmmmm.555a 
+  4 6.6m55h.a                                                                  6666hhhh.mmm.........56 
+  5 6..m555cla                                                               666hhh5kmm..............g0
+  6 a..ca55..a                                                             66hhh55mm..................0
+  7 a..caf...oa                                                          66hhhh.mm....................#
+  8 6..c6a...o6                                                        aahhhhmm.......................#
+  9 6c...6oooooe                                                     6ahhhhmm......33330..............0
+ 10 a.....mooooa                                                   66hhhh66.....33333333330..........0 
+ 11 am....6oo6.oe                                                aahhhh66....3333333333333Rp.........# 
+ 12 a.mm...aaa6oj                       a660                   aahhhhm6....33333333333333RR0.......c0# 
+ 13 a...m..mah6kk3                    6lh5o0                  a5hhhkm6....333333333333333R43c......c0  
+ 14  a..66.mahhak3                  661hh5o#                aahhh.66....03333333333333RR3333c...6mmm0  
+ 15  a...cmmahhaoo0                lkhhh.o#                6hhhhk6.....3333333333RRRRRR43333.666...#   
+ 16  a......ahhhaoe3              6hhhhoo#               a6hhhfmm.....33333333RYYyyRR443333a6.....c#   
+ 17   a.....ahhhaok#             65hhh..#               6hhhhk6......333333RYYyyyyyYR333333.......#    
+ 18   a.....ahhhj6k#            lh555oo#              66hhhf6a......333333RYYyyyyyyyR33333.......0e    
+ 19   a.....ahhhhjko#          ahhh5oo#              ahhhh.6.......333333YyYYRRyyyyyR33333......c#     
+ 20   a......4hhhaoo#         lhhhh.o#             aa5hhf.6.......333333yyyY3RRyyyyR33333.......#      
+ 21    3m....4hhhgjo#e        lhhfco#             6hh55.aao.....c333333yyyY33RRyyyyR33333......#       
+ 22    0m6..6.ahhh4ko#       ahhh.o#             ahhh..a..m.....333330Yyy0333RRyyYR33330......##       
+ 23    #c.6.6.ahhh4kok#     ah55..#             a5hhc6a..o......33333YY00333jRRyyyR33330......#        
+ 24     e..m..0ohho#oo0    ahh5oo#            a6555.6....6.....33333R0333333RRRyyR43333......0         
+ 25     e.cm...#hho#ooo#   6hh..#            6hhhhma....6.....33333YRR33333RRRYyy33333c.....#          
+ 26      ec.6..#ohh#ooo#  ahhc.#            6hhh5kj.....6....c3330YRRRR33jRRRYyy03333......0#          
+ 27      e...6.c#5hkaojjaaa..o#4a          ahhho6.c....6.....3333YyRRRRRRRRRYYy33333......00           
+ 28       0..m..6mh5#0mhha..o#555aa       ahhh.ac......6....3330yyyyyRRRRRyYYR33333......0#            
+ 29        a..mc.#.5#hhhga..#555f5566    6hhhoa.......6....3333YyyyyyyyyyyYRj03333c.....0#             
+ 30        ao.m..o#ccmhhac.#h5555o.ffj  ahhho6........6c..a33333pyyyyyyyyyR333333c.....0#              
+ 31         a..6.ag#c#5ha.#hh55555lkcc4jhhho6.........mcmm333333333333333333333.......e#               
+ 32         a...a5h5oh5555hhhh555556koao55o6c........66mo33333333333333333333......c.a#                
+ 33          a.6hhh5hhh5555hhhh5555h6oa.cma.........aa...3333333333333333...........0#                 
+ 34          aa6hhhf555ff5k####6555566c.6a........66....3c333mc...c33.....6.......m##                  
+ 35           a#a5ffffff5o##333#k5555.c66.......666......4o................66...60#                    
+ 36           e3#mhfffff.##5333e#o555.a6c.....aa.............................a6660                     
+ 37          3eg3#ffffff##WWg33a#0555aa....666.......................6666666a....0                     
+ 38          3WW3#ffffff#eWW533ee#55oa...66c......................666am..........0                     
+ 39          3eg3#ffffff#3WW3336e#55oa666...............kk666666666............6c0                     
+ 40          3e33#ffffff#e303336e#55o#c...........6666666.....................m.c0                     
+ 41          3603#ffffff#ee333mk6#55o0mm6666666666......6...................66.c#                      
+ 42          360k#ffffff#em33eWce#55e#c.cc..............c6a...............66...0                       
+ 43           0om0ffffffm3kkac5k#kfk#m000mc................aa...........66....#                        
+ 44           o00kfffffff#emooa#kffk#llpo####................66c.....666.....o#                        
+ 45            j1.ffffo.ff#0###kff6#llllllllk###m..............666666.......m#                         
+ 46             a444ff444pfffffff66#llllllllllll000mmmmmm666m6666..........k0                          
+ 47             4p14o4pl64fffffooj#mllllllllllllapg##a...........6........##                           
+ 48            jppl4p4p1163ff..00ellllllllllllllapphh0#00m.......c6....###                             
+ 49           jppl3k.411163kk#00aaajllllll111116app555lja####o....m600#                                
+ 50           j1ll0mp411163000aaaaaalllllm3#11l0pppp55hlll   0####00                                   
+ 51          j11ll0011j11pa006aaaaa104lll00#114pppppp55l55a                                            
+ 52          j116#6W33311ppa0#aaaa11#ll46#k1#0pppppppp5lhhhll                                          
+ 53         afpl60     0lppa00aaaa1l#ll0k#l1##pppppppplffhhhh6                                         
+ 54         jppl60     0lppa00aaaa13#0##lk#lm#pppppppp6fffhhhl66                                       
+ 55         jpp60      0jppa006lapp0 0a#l1##lk#ppppppp6ffff5hlhh66                                     
+ 56         jlp60    00644ppl30mapl# 0a#l1###ml#pppppaffffff56hhh56                                    
+ 57          epl0   3666604ppa046p6# #e##10ee#ll#klp611fffffk5fhh5l6                                   
+ 58          4pl0 006660044pp1j4113  #e#01#eee#kk##61111ffffaffff55lm                                  
+ 59          4pll366600   0jppp4kj#  3e #11#ee##kk#0o1111ffaffffffh656                                 
+ 60          eppa6660    0606ppj30  #e0 #of#ee# #kke#11111jlffffff6phh6                                
+ 61          4ppla00    46l00j11a#  0e0  e.##ee# #k11#111a6111ffff6fff56a                              
+ 62           4l60     6614  033a#  0e0  4paW#ee# #1kk#0#111111fff6ffffffa                             
+ 63            33      afle   3300  #e0  6ffj #ee# ##kll##k111111apfffffa566                           
+ 64                   aff4    mkj   #e0  llfa  #ee# 0#1lll##1111j111lff6fff66                          
+ 65                   afj    65fa   #e0   a5a   #ee# ##klll1#00#lk111161111110                         
+ 66                  6ff4    656    0e0   6f1a   #ee#  ##llll##m#0000061111110                         
+ 67                 6ffa     af6    0e0   655j    #ee#   ##lllm##     000000#                          
+ 68                a5p4     6fam    0e0   o65j     #ee#    #a6lll0#                                    
+ 69                6fa4     6fa     0e0    afj      #ee#     ##lllm00jj4                               
+ 70               m510      6fa     0e0    affl      #ee#     ###mmajll60                              
+ 71              affj      65fj     0e0    a5fa       #ee#       ##alll60                              
+ 72            66ff4       6f61     0e#     6ff6       #ee#        #k1160                              
+ 73           lf6f6       65f6      4e#     6ff6        #ee#00      #jj46#                             
+ 74          6ffp6#      666f6     0ee#      6f6k        #3eee0      0066#                             
+ 75          6ffp60     6l5fl4     0eee      aff4         #eee0       ##660                            
+ 76          411ll0     6ffflj     #eee      affj         #3ee0        #a60                            
+ 77           jj630     61pll4     0eeee      a.fe         #ee0         0l6#                           
+ 78            4jl3      all44      00e4      6ff4          0e40        0m6#                           
+ 79             4ll0      jjlj       #44       j66a         03e0         #66#                          
+ 80              4l0       jlj       #440     W6fpl1         0ee0        #66#                          
+ 81              4ll0      elj       e030     lffpl4         0ee0         #66#                         
+ 82               4l3      ele        #30     61fll4          #e0          #6#                         
+ 83               4ll4     jle        0e0     jlll44          #e0          0660                        
+ 84                jl4     jlj        0ee0     444l4           0e#          0a#                        
+ 85                ell0    jl1l        3e0       jl4           0e#          0aa#                       
+ 86                 4l0     j14        0e#       jll4           0e#          #66#                      
+ 87                 4ll4    el4         0e0      oal4           #e#           #6#                      
+ 88                  jl4    4l4         #e0       414           #0e0          #6a0                     
+ 89                  jlla   461a         330      411j           #e0           #a0                     
+ 90                  661j    j1j         0344      41j            #e#           #e00                   
+ 91                  j11a    jlj          0ll      411j           #e###         03llj                  
+ 92                  jl1a    jlj          0ll0      jl4            #eej0         01p1a                 
+ 93                   j1a    jlj           4l3      jll4           0l113          jppja                
+ 94                   41j     a6j          4ll4      4l4            4110           j11a                
+ 95                    4l6    aaj           3l4      4llj            31lj           jppa               
+ 96                    4l6    a11a           34       jlj            0plj            jppa              
+ 97                     jlj   a11a           34       j11j            411j            jpa              
+ 98                      jj   j11a            00       jpj             41j             j1j             
+ 99                      jj    j16                     jp1j             4j              jlj            
+100                       4    a16                      j1j              jj              jaa           
+101                            ap6                      j11j              44                           
+102                             ja                       j1j               4                           
+103                             j1j                      j1a                                           
+104                             j1j                       jpa                                          
+105                              jj                        aa                                          
+106                               j                         ja                                         
+107                               j                         jj                                         
+108                                                          4                                         

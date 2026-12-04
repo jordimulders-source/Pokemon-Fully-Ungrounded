@@ -625,6 +625,10 @@ extern const u8 gText_DontHave[];
 extern const u8 gText_Cancel2[];
 
 // trade
+extern const u8 gText_XWillBeSentToY[];
+extern const u8 gText_ByeByeVar1[];
+extern const u8 gText_XSentOverY[];
+extern const u8 gText_TakeGoodCareOfX[];
 extern const u8 gText_CommunicationStandby5[];
 
 // match call

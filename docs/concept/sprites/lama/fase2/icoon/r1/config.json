@@ -1,0 +1,15 @@
+{
+ "front": "docs/concept/sprites/lama/fase2/af/lama.png",
+ "model": "docs/concept/sprites/lama/fase2/icoon/gemini/h_p2a.png",
+ "uit": "docs/concept/sprites/lama/fase2/icoon/r1",
+ "kleurcfg": {
+  "donker_marge": 90
+ },
+ "omlijn_uniform": true,
+ "verdik": {
+  "min": 3,
+  "marge": 1.15,
+  "uitsluit": []
+ },
+ "ogen": []
+}

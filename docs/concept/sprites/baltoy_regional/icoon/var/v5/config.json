@@ -1,0 +1,12 @@
+{
+ "front": "docs/concept/sprites/baltoy_regional/af/baltoy_regional.png",
+ "model": "docs/concept/sprites/baltoy_regional/icoon/gemini/h_a_1024.png",
+ "uit": "docs/concept/sprites/baltoy_regional/icoon/var/v5",
+ "kleurcfg": {
+  "donker_marge": 90
+ },
+ "omlijn_uniform": true,
+ "ogen": [],
+ "dE": 14,
+ "donker_deel": 0.35
+}

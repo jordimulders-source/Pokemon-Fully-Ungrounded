@@ -5,4 +5,4 @@
 - G+ (`r1.png`): rechtopstaande schoorsteen als kop, wiel ervoor; Jordi: "Scrapstack is een vooraanzicht". **Conclusie: kijkhoek voor een vormloze hoop spullen lukt niet; Gemini herschikt de onderdelen.**
 - Jordi: "Scrapstack moet het wiel en de pijp overeind blijven staan, zodat je daar bovenop kijkt" → prompt 3 (schoorsteen en wiel rechtop, bovenrand zichtbaar).
 - Prompt 3 (schoorsteen en wiel rechtop): a (`h_p3a.png`) schoorsteen + wiel rechtop, hoop compact, licht van boven; b (`h_p3b.png`) compacter, wiel groot achter de schoorsteen. Beide herkenbaar; hoek maar licht van boven. Jordi: "Ik loop vast met deze". Voorstel Claude: h_p3a als model, niet verder prompten.
-- **Model vastgelegd (Jordi, 4 dec: "de modellen zijn goed"): `h_p3a.png`.**
+- h_p3a was een voorstel van Claude, ten onrechte vastgelegd. Jordi: "Scrapstack is gewoon het vooraanzicht."

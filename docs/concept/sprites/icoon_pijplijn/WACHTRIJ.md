@@ -23,8 +23,8 @@
 | – | 125 | Grimer-lijn | Muk (regional) | `muk_hoenn/af/muk_hoenn.png` | 52 | 22 | massief (0.60) | H (geen fiche) | voorwerp | af |
 | 1 | 0 | Lamoïden | Palpaca | `alpaca/af/palpaca.png` | 48 | 21 | slank (0.54) | H: viervoeter (model vast) | zelfde | open |
 | 1 | 1 | Lamoïden | Llamauler | `lama/fase2/af/lama.png` | 62 | 24 | slank (0.52) | H: viervoeter (model vast) | zelfde | open |
-| 1 | 26 | Sneeuwbolslak-lijn | Cryomet | `ijskomeet/af/ijskomeet.png` | 59 | 23 | slank (0.54) | H: voorwerp (model vast) | zelfde | open |
-| 1 | 31 | Spooktrein-lijn | Scrapstack | `spooktrein_fase1/af/spooktrein_fase1.png` | 44 | 21 | massief (0.61) | H: voorwerp (model vast) | zelfde | open |
+| 1 | 26 | Sneeuwbolslak-lijn | Cryomet | `ijskomeet/af/ijskomeet.png` | 59 | 23 | slank (0.54) | H: voorwerp | zelfde | open |
+| 1 | 31 | Spooktrein-lijn | Scrapstack | `spooktrein_fase1/af/spooktrein_fase1.png` | 44 | 21 | massief (0.61) | H: voorwerp | zelfde | open |
 | 1 | 105 | Baltoy-lijn | Baltoy (regional) | `baltoy_regional/af/baltoy_regional.png` | 33 | 17 | massief (0.56) | H: voorwerp (model vast) | zelfde | open |
 | 2 | 3 | Olinguito-lijn | Bandolingo | `olinguito_v2/af/olinguito.png` | 60 | 24 | slank (0.45) | H: viervoeter | zelfde | open |
 | 2 | 4 | Olinguito-lijn | Coathief | `coathief/af/coathief.png` | 62 | 24 | slank (0.39) | H: viervoeter | zelfde | open |

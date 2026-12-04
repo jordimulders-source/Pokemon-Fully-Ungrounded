@@ -5144,6 +5144,26 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_PixiePlate,
     },
 
+    [ITEM_COSMIC_PLATE] = // Fully Ungrounded
+    {
+        .name = ITEM_NAME("Cosmic Plate"),
+        .price = 1000,
+        .holdEffect = HOLD_EFFECT_PLATE,
+        .holdEffectParam = 20,
+        .description = COMPOUND_STRING(
+            "A held item that\n"
+            "raises the power of\n"
+            "Cosmic-type moves."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_PLATE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .secondaryId = TYPE_COSMIC,
+        .flingPower = 90,
+        .iconPic = gItemIcon_Plate,
+        .iconPalette = gItemIconPalette_CosmicPlate,
+    },
+
 // Drives
 
     [ITEM_DOUSE_DRIVE] =
@@ -7793,6 +7813,25 @@ const struct ItemInfo gItemsInfo[] =
         .secondaryId = TYPE_FAIRY,
         .iconPic = gItemIcon_TypeGem,
         .iconPalette = gItemIconPalette_FairyGem,
+    },
+
+    [ITEM_COSMIC_GEM] = // Fully Ungrounded
+    {
+        .name = ITEM_NAME("Cosmic Gem"),
+        .price = GEM_PRICE,
+        .holdEffect = HOLD_EFFECT_GEMS,
+        .holdEffectParam = GEM_BOOST_PARAM,
+        .description = COMPOUND_STRING(
+            "Boosts the power\n"
+            "of a Cosmic-\n"
+            "type move once."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_GEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .secondaryId = TYPE_COSMIC,
+        .iconPic = gItemIcon_TypeGem,
+        .iconPalette = gItemIconPalette_CosmicGem,
     },
 
 // Z-Crystals

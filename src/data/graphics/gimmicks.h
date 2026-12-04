@@ -119,6 +119,7 @@ static const u8 *const sTeraIndicatorDataPtrs[] =
     sDragonIndicatorGfx,
     sDarkIndicatorGfx,
     sFairyIndicatorGfx,
+    sNormalIndicatorGfx, // TYPE_COSMIC (Fully Ungrounded): nog geen eigen tera-indicator
     sStellarIndicatorGfx,
 };
 

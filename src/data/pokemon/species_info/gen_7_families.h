@@ -4693,9 +4693,9 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
 #endif //P_FAMILY_TYPE_NULL
 
 #if P_FAMILY_MINIOR
-// FU: Minior wordt Cosmic/Flying (Jordi, 27 nov); TYPE_FLYING hieronder vervangt TYPE_ROCK zodra TYPE_COSMIC in de code bestaat.
+// FU: Minior wordt Cosmic/Flying (Jordi, 27 nov), alle vormen.
 #define MINIOR_MISC_INFO(color)                                             \
-        .types = MON_TYPES(TYPE_ROCK, TYPE_FLYING),                         \
+        .types = MON_TYPES(TYPE_COSMIC, TYPE_FLYING),                       \
         .catchRate = 30,                                                    \
         .expYield = 154,                                                    \
         .evYield_Defense = 1,                                               \

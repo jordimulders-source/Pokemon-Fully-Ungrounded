@@ -24,7 +24,8 @@ enum __attribute__((packed)) Type
     TYPE_DRAGON = 17,
     TYPE_DARK = 18,
     TYPE_FAIRY = 19,
-    TYPE_STELLAR = 20,
+    TYPE_COSMIC = 20, // Fully Ungrounded
+    TYPE_STELLAR = 21,
     NUMBER_OF_MON_TYPES
 };
 

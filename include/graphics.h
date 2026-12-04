@@ -638,6 +638,7 @@ extern const u16 gItemIconPalette_DracoPlate[];
 extern const u16 gItemIconPalette_DreadPlate[];
 extern const u16 gItemIconPalette_IronPlate[];
 extern const u16 gItemIconPalette_PixiePlate[];
+extern const u16 gItemIconPalette_CosmicPlate[];
 // Drives
 extern const u32 gItemIcon_Drive[];
 extern const u16 gItemIconPalette_DouseDrive[];
@@ -893,6 +894,7 @@ extern const u16 gItemIconPalette_DragonGem[];
 extern const u16 gItemIconPalette_DarkGem[];
 extern const u16 gItemIconPalette_SteelGem[];
 extern const u16 gItemIconPalette_FairyGem[];
+extern const u16 gItemIconPalette_CosmicGem[];
 // Z-Crystals
 extern const u32 gItemIcon_NormaliumZ[];
 extern const u16 gItemIconPalette_NormaliumZ[];
@@ -1365,6 +1367,7 @@ extern const u16 gItemIconPalette_DarkTMHM[];
 extern const u16 gItemIconPalette_SteelTMHM[];
 extern const u16 gItemIconPalette_MysteryTMHM[];
 extern const u16 gItemIconPalette_FairyTMHM[];
+extern const u16 gItemIconPalette_CosmicTMHM[];
 // Charms
 extern const u32 gItemIcon_OvalCharm[];
 extern const u16 gItemIconPalette_OvalCharm[];

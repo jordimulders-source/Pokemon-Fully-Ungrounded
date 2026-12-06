@@ -17,7 +17,7 @@ def raster(c):
     c=c.astype(float)
     c[:,::Z]*=0.85; c[::Z,:]*=0.85; return c.astype('uint8')
 vars_=sys.argv[1:] or ['A']
-delen=[raster(sprite(np.load(os.path.join(D,'sprite_%s_idx.npy'%v)))) for v in vars_]+[raster(sprite(np.load(os.path.join(D,'r3_idx.npy')))),raster(model())]
+delen=[raster(sprite(np.load(os.path.join(D,'sprite_%s_idx.npy'%v)))) for v in vars_]+[raster(sprite(np.load(os.path.join(D,'../r4/sprite_A_idx.npy')))),raster(model())]
 gap=np.full((H*Z,12,3),255,'uint8'); rij=[]
 for d in delen: rij+= [d,gap]
 Image.fromarray(np.hstack(rij[:-1])).save(os.path.join(D,'kop_12x.png'))

@@ -1,0 +1,1 @@
+afwijkend van r3 per zone: ogen 69, mond/kaakrand 21, lijf rest (rij<=26) 32, poten/voeten (rij>26) 0; kleuren 15 + transparant

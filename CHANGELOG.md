@@ -4285,3 +4285,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1022] - Ster-pseudo fase 1: Gemini r7, prompt r8 (6 dec)
 - `r7.png` (kop slecht, Jordi wil de kop van r2); `PROMPT_r8.md`: r2 als bijlage, alleen het vleugelmateriaal.
+
+### [v0.0.1023] - Ster-pseudo fase 1: model bevroren (Gemini r8), natief raster (6 dec)
+- `fase1_ster/model/model.png` = r8 ("bouw deze maar"); natief raster 66×66 (dier ±39×35) in `sprite_r1/`.

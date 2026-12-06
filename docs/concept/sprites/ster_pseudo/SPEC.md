@@ -27,3 +27,9 @@ Fase 3 eerst (voorstel Claude), dan fase 1 en 2 ernaartoe laten groeien.
 - Jordi koos uit de voorgestelde opties: romp "heldere bol" (gladde blauw-witte bol die van binnenuit straalt, nog zonder barsten); houding "op twee poten" (zelfde bouw als fase 2 en 3, kleiner en jonger); vleugels "kleine vliezen aan voorpoten"; kop "gladde kop".
 - Prompt r1: `fase1_ster/gemini/PROMPT_r1.md` (twee achterpoten + voorpootjes met vlies, diepblauwe ledematen, lichtblauwe ogen, geen mond en ±40 px zijn ingevuld door Claude, niet door Jordi).
 - Fase 2 (supernova) staat af op branch `claude/upbeat-ptolemy-2pfj01` (nog niet in main); model daar: `fase2_supernova/model/model.png`.
+
+## Fase 1 (ster): model bevroren (6 dec)
+- Model = `fase1_ster/model/model.png` (= Gemini r8: r2 met de vleugel in sterlicht-materiaal). Jordi: "bouw deze maar".
+- Rondes: r1 kop bal + vleermuisvleugel; r2 kop met snuit (Jordi koos later deze kop: "ik wil het hoofd zoals bij het 2e model"); r2-vleugel "Te dierlijk" → lichtvlies; r3 vliezen weg; r4 "Hoofd minder, deze heeft ook een mond. Vleugel wel goed maar te laag en horizontaal"; r6 kop "te dolfijn/zeehond achtig", "vleugels wel goed"; r7 "het hoofd is echt slecht weer"; plakmodel r2+r6 "prutswerk".
+- Sprite: Jordi (6 dec): "binnenkant van de vleugel is typisch gemini té high def, dus daar mag je afwijken qua kleur etc".
+- Natief raster: getekende pixels 15,355 px (1,5 × Gemini-raster 10,24) → 66×66, dier ±39×35 px (`fase1_ster/sprite_r1/natief.png`, `natief2.py`); dat is meteen de spritemaat.

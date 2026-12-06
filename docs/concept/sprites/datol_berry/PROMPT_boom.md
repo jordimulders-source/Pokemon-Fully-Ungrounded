@@ -40,3 +40,17 @@ STYLE: pixel art, at most 15 colors plus one plain flat background color, dark c
 DO NOT: no ground, no soil, no shadow, no face, no stars or sparkles, no glow, no text, no frame borders, no gaps or extra margin outside the 96x32 strip.
 ```
 Bijlagen: `referentie_bomen.png` en `sprite_r1.png` (de goedgekeurde Datol).
+
+## Resultaat v2 + prompt v3: jongere plant voor fase 1 (6 dec)
+Gemini v2 gaf zes keer dezelfde volgroeide palm (kaal, bloeiend, met dadels). Jordi koos B: frames 3–6 (bloei, vruchten) uit v2 houden, voor frames 1–2 een kleinere, jongere plant.
+```
+Pixel art of a young date palm, in the style of the berry trees in Pokémon Ruby, Sapphire and Emerald on the Game Boy Advance. Plain flat white background.
+
+FORMAT: two frames side by side in one image with an aspect ratio of exactly 1:1, representing 32x32 game pixels: two frames of 16x32 pixels each, with the plant standing at the bottom center of each frame. Frame 2 is the same plant leaning slightly to the other side (a small sway animation). Every game pixel is a clearly visible square block, all blocks the same size, aligned to one grid. No anti-aliasing, no gradients, no blur.
+
+THE PLANT: a young date palm, clearly not yet fully grown: about 10 pixels wide and 18 pixels tall, standing at the bottom of the 32-pixel-tall frame with empty space above it. A very short, thin brown trunk (2 pixels wide, only a few pixels tall) with 3 small arching feather-like palm leaves on top, in bright leaf green with darker green shading. No flowers, no fruit.
+
+STYLE: simple, chunky Game Boy Advance overworld sprite, at most 10 colors. Every shape has a 1-pixel dark outline in a darker shade of its own color (dark green around the leaves, very dark brown #3a1c17 around the trunk), never pure black. Light from the upper left, 2-3 shades per color.
+
+DO NOT: no ground, no soil, no pot, no shadow, no face, no sparkles, no glow, no text, no frame borders, no extra plants, nothing else in the image.
+```

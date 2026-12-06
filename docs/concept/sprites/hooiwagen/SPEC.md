@@ -10,7 +10,7 @@ Besluiten en citaten: `docs/concept/IDEEEN.md` → "Early route bug + tweede Dra
   - Enige toegestane afwijking: het witte torentje bovenop (met de drie stipjes) gaat weg; de bovenrand van het rode lijf loopt daar door zoals de rest van de rug.
   - Alles verder = het model (lijf, gezicht, crème onderkant, 8 poten, crème knieën, aarde aan de pootpunten, donkere verre poten).
 - **Poten (Jordi, 1 dec):** "o shit het moeten er 8 worden, doe nieuwe prompt" (r5 toont er 6). Bijstuurprompt `gemini/BIJSTUUR_r5_8poten.md`; sprite r1 (6 poten) vervalt.
-- **Model 8 poten (6 dec):** Gemini lukte 8 poten niet (r5b, r5c, v7). `model/model.png` = r5b (torentje al weg) + twee kopieën van de eigen donkere achterpoten, voeten hoger (variant 2, `model/poten8/stapel.py`). Jordi: "nee het is prima, we hebben alleen 8 poten nodig" (variant = keuze Claude). Oude model met 6 poten: `model/model_r5_6poten.png`.
+- **Model 8 poten (6 dec):** Gemini lukte 8 poten niet (r5b, r5c, v7). `model/model.png` = r5b (torentje al weg) + twee kopieën van de eigen donkere achterpoten, voeten hoger (variant 2, `model/poten8/stapel.py`). Jordi: "nee het is prima, we hebben alleen 8 poten nodig" (variant = keuze Claude). Oude model met 6 poten: `model/model_r5_6poten.png`. **Daarna (Jordi, 6 dec): "o wacht het gesprek liep achter" · "ik was er al bang voor, jij kan de poten niet op een natuurlijke wijze plakken"** → plakvarianten afgekeurd; model weer open.
 - **Maat (keuze Claude, eindvorm):** zo groot als het vak toelaat, ±64 breed (model is breder dan hoog). Langpootmug is 48 hoog.
 - **Overzichtsvel (Jordi):** na de langpootmug (na Cuychu).
 - **Naam:** open.

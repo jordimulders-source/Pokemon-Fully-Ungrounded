@@ -1,0 +1,6 @@
+wijzigingen per stap: rugkoepel 6, kaaklijn + glimlach 21, buitenlijn/selout 177, ogen 30, knieën 54, ruis 2
+ogen (rij 12-20, kol 18-34): 48 px afwijkend van de kale reductie
+lijf rest (rij 0-27): 36 px afwijkend van de kale reductie
+poten (rij 28-63): 190 px afwijkend van de kale reductie
+totaal 274 van 1114 figuurpixels; kleuren 15 + transparant
+rugkoepel-polynoom [0.00025, -0.03291, 1.65336, -37.37945, 332.09503]; kaakrij per kolom {19: 22, 20: 21, 21: 21, 22: 21, 23: 21, 24: 22, 25: 22, 26: 22, 27: 21, 28: 21, 29: 21, 30: 21, 31: 20, 32: 20, 33: 20}

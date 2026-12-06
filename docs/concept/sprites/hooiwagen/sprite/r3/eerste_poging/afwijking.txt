@@ -1,0 +1,2 @@
+afwijking t.o.v. r2: poten + voeten 90 px, gezicht + kaak (rij 0-27) 89 px
+kleuren 15 + transparant

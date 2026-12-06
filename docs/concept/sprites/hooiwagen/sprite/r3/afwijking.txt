@@ -1,2 +1,4 @@
-afwijking t.o.v. r2: poten + voeten 90 px, gezicht + kaak (rij 0-27) 89 px
+stappen (px): lijf+gezicht uit model 88, glimlachboog 19, buitenlijn 169, poten effen 78, knieën 52, voetinkepingen 4, ogen 44, ruis 0
+afwijkend van de kale uniforme reductie: lijfzone 139, poten/voeten 229, totaal 368 van 1044
 kleuren 15 + transparant
+lijf (zonder poten): breedte 30, hoogte 16 px

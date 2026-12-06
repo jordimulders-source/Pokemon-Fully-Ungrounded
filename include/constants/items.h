@@ -1067,6 +1067,7 @@ enum __attribute__((packed)) Item
     // Fully Ungrounded: Cosmic-type (Jordi, 4 dec)
     ITEM_COSMIC_GEM,
     ITEM_COSMIC_PLATE,
+    ITEM_DATOL_BERRY, // Fully Ungrounded: Cosmic-resistberry (dadel; naam Jordi)
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };

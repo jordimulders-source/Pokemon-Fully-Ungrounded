@@ -38,7 +38,7 @@ def kq(px,n):
     im=Image.fromarray(px.reshape(1,-1,3).astype('uint8')).quantize(n,method=Image.MEDIANCUT)
     return np.array(im.getpalette()[:n*3]).reshape(n,3)
 pal=np.vstack([kq(rest,11),kq(bright,4)]); print('helder',len(bright))
-s=38/max(crop.shape[:2]); W,H=round(crop.shape[1]*s),round(crop.shape[0]*s)
+s=31/max(crop.shape[:2]); W,H=round(crop.shape[1]*s),round(crop.shape[0]*s)
 small=np.asarray(Image.fromarray(crop).resize((W,H),Image.BOX)).astype(int)
 msk=np.asarray(Image.fromarray((mk*255).astype('uint8')).resize((W,H),Image.BOX))>110
 # kleur per pixel: dichtstbijzijnde paletkleur; randpixels van het masker -> donkerste lijnkleur

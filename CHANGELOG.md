@@ -4318,3 +4318,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1023] - Deoxys en Arceus in de dex (6 dec)
 - Jordi: "Zet Deoxys en Arceus wel erin". `P_FAMILY_DEOXYS` en `P_FAMILY_ARCEUS` op TRUE (Deoxys Psychic/Cosmic; Arceus met Arceus-Cosmic). ROM vrij ±19,9 MB.
 - Jordi over de Cosmic-keuzes: geen Z-/Max-moves, Megas of Tera in de game; Hidden Power en het TM-icoon zijn prima. Berry wordt gebaseerd op een chirimoya (in de maak).
+
+### [v0.0.1024] - Datol Berry (Cosmic-resistberry) in de game (6 dec)
+- Nieuwe berry **Datol** (dadel; Jordi: "dadel is wel tof", "Datol"): `ITEM_DATOL_BERRY`, halveert een supereffectieve Cosmic-aanval zoals Roseli bij Fairy. Natural Gift Cosmic 80; overige waarden van Roseli; kleur rood (bruin bestaat niet). Naam op één plek: `DATOL_BERRY_NAME` in `include/constants/berries.h`.
+- Graphics: Jordi's goedgekeurde berryplaatje en tas-icoon (`docs/concept/sprites/datol_berry/sprite_r1.png`, `icoon_r1.png`), pixel voor pixel overgenomen. Boom: tijdelijk de Occa-boom; prompt voor een eigen boom in `datol_berry/PROMPT_boom.md`.
+- Nummers: item achteraan (na de Cosmic Plate); `BERRY_ID_DATOL` na Maranga, alleen de e-Reader-Enigma schuift één plek. Ligt nog nergens in de wereld. De debugoptie "vul berryvak" geeft hem niet mee.
+- Getest: Swift tegen een Pikachu met Datol → "lessened the damage". Testbestand `resist_berry.c` kreeg een Cosmic-rij (en pure types i.p.v. de herziene Wobbuffet). Al bestaande fout gezien: bij elke resistberry toont het item-popupje "????????" (`gLastUsedItem` niet gezet, `battle_move_resolution.c` ±r. 2867). `make check` bouwt nu niet door `test/script.c` (`checkdecor` weg sinds stap 8). ROM vrij ±19,0 MB.

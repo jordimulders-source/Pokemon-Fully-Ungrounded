@@ -7,7 +7,24 @@ Bijlage voor Gemini: `referentie_bomen.png` (van boven naar beneden Roseli, Cher
 
 **Eigen keuze van Claude (niet van Jordi):** de plant is een klein dadelpalmpje (waaier van veerbladeren op een korte geschubde stam), bloemen in crème trosjes, vruchten = hangende tros dadels in de kleuren van de goedgekeurde Datol (roodbruin, lijn #3a1c17, glans #ead8b6). Zeg het als dat anders moet.
 
-## Prompt
+## Prompt v2 (zonder bijlagen)
+Jordi, 6 dec: "gemini doet niks met bijlagen". Daarom beschrijft de prompt nu alles in woorden; de oude versie met bijlagen staat hieronder als naslag.
+```
+Pixel art sprite sheet of a tiny berry tree, in the style of the berry trees in Pokémon Ruby, Sapphire and Emerald on the Game Boy Advance. Plain flat white background.
+
+FORMAT: one wide horizontal strip with an aspect ratio of exactly 3:1, representing 96x32 game pixels: six frames of 16x32 pixels side by side, evenly spaced, each with the plant standing at the bottom center. Every game pixel is a clearly visible square block, all blocks the same size, aligned to one grid. No anti-aliasing, no gradients, no blur.
+- frames 1 and 2: the grown plant without flowers or fruit; frame 2 is the same plant leaning slightly to the other side (a small sway animation).
+- frames 3 and 4: the same plant in bloom; frame 4 leans slightly.
+- frames 5 and 6: the same plant carrying its fruit; frame 6 leans slightly.
+
+THE PLANT: a tiny date palm, about 14 pixels wide and 28 pixels tall per frame. A thin, short, slightly scaly brown trunk (2-3 pixels wide) with a fan of 4-5 arching feather-like palm leaves on top in bright leaf green with darker green shading. In bloom: 2-3 small creamy-white flower clusters hanging just under the leaves. With fruit: a small hanging cluster of 2-3 dates just under the leaves, each date an elongated oval of about 3x5 pixels in deep reddish-brown (#93342c with darker #5a2421), a 1-pixel pale shine (#ead8b6) and a tiny pale cap at the top.
+
+STYLE: simple, chunky Game Boy Advance overworld sprite, at most 15 colors. Every shape has a 1-pixel dark outline in a darker shade of its own color (dark green around the leaves, very dark brown #3a1c17 around trunk and dates), never pure black. Light from the upper left, 2-3 shades per color.
+
+DO NOT: no ground, no soil, no pot, no shadow, no face, no stars or sparkles, no glow, no text, no frame borders, no extra plants, nothing else in the image.
+```
+
+## Prompt v1 (met bijlagen, werkt niet: Gemini negeert bijlagen)
 ```
 Create a berry tree sprite sheet in the exact style of the berry trees in Pokémon Ruby/Sapphire/Emerald (Game Boy Advance). The attached image shows five existing berry tree sheets in that style (from top to bottom: Roseli, Cheri, Wepear, Pamtre and Custap Berry trees); match their pixel art style, outline, shading, size and level of detail exactly.
 

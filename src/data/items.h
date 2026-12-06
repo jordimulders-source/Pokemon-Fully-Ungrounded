@@ -12218,6 +12218,27 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_RoseliBerry,
     },
 
+    // Fully Ungrounded: Cosmic-tegenhanger van de Roseli Berry, gebaseerd op een dadel (Jordi).
+    // De naam komt uit DATOL_BERRY_NAME (include/constants/berries.h).
+    [ITEM_DATOL_BERRY] =
+    {
+        .name = ITEM_NAME(DATOL_BERRY_NAME " Berry"),
+        .pluralName = ITEM_PLURAL_NAME(DATOL_BERRY_NAME " Berries"),
+        .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
+        .holdEffect = HOLD_EFFECT_RESIST_BERRY,
+        .holdEffectParam = TYPE_COSMIC,
+        .description = COMPOUND_STRING(
+            "Weakens a\n"
+            "supereffective\n"
+            "Cosmic-type attack."),
+        .pocket = POCKET_BERRIES,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 10,
+        .iconPic = gItemIcon_DatolBerry,
+        .iconPalette = gItemIconPalette_DatolBerry,
+    },
+
     [ITEM_LIECHI_BERRY] =
     {
         .name = ITEM_NAME("Liechi Berry"),

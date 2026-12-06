@@ -1690,6 +1690,9 @@ const u16 gItemIconPalette_BabiriBerry[] = INCGFX_U16("graphics/items/icon_palet
 
 const u32 gItemIcon_RoseliBerry[] = INCGFX_U32("graphics/items/icons/roseli_berry.png", ".4bpp.smol");
 const u16 gItemIconPalette_RoseliBerry[] = INCGFX_U16("graphics/items/icon_palettes/roseli_berry.pal", ".gbapal");
+// Fully Ungrounded: Datol Berry (dadel)
+const u32 gItemIcon_DatolBerry[] = INCGFX_U32("graphics/items/icons/datol_berry.png", ".4bpp.smol");
+const u16 gItemIconPalette_DatolBerry[] = INCGFX_U16("graphics/items/icon_palettes/datol_berry.pal", ".gbapal");
 
 const u32 gItemIcon_LiechiBerry[] = INCGFX_U32("graphics/items/icons/liechi_berry.png", ".4bpp.smol");
 const u16 gItemIconPalette_LiechiBerry[] = INCGFX_U16("graphics/items/icon_palettes/liechi_berry.pal", ".gbapal");

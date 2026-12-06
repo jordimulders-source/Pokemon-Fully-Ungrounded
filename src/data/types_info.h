@@ -486,6 +486,7 @@ const struct TypeInfo gTypesInfo[NUMBER_OF_MON_TYPES] =
         .isHiddenPowerType = FALSE, // zoals Fairy
         //.gem = ITEM_COSMIC_GEM,
         //.plate = ITEM_COSMIC_PLATE,
+        //.berry = ITEM_DATOL_BERRY,
         //.arceusForm = SPECIES_ARCEUS_COSMIC,
     },
     [TYPE_STELLAR] =

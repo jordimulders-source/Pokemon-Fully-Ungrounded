@@ -4279,3 +4279,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1020] - Ster-pseudo fase 1: Gemini r6, modelkandidaat (6 dec)
 - `r6.png` (kop te dolfijn/zeehond, vleugels goed); op Jordi's voorstel r2 + vleugels van r6: `fase1_ster/model_bouw/r2_vleugels_r6.png`.
+
+### [v0.0.1021] - Ster-pseudo fase 1: plakmodel vervalt, prompt r7 (6 dec)
+- Plakmodel afgekeurd ("prutswerk", Jordi); `PROMPT_r7.md` vanaf nul: kop naar r2 (platte hagedissensnuit), vliezen naar r6.

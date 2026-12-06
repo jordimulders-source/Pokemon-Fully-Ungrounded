@@ -4314,3 +4314,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Items (Jordi): Cosmic Gem, Cosmic Plate (achteraan, geen verschuiving), Arceus-Cosmic (paletwissel van Arceus-Fairy; Judgment wordt Cosmic). Nergens te vinden of te koop.
 - Keuzes van de agent: geen eigen Z-/Max-move, Hidden Power zonder Cosmic, Mega Clefable blijft Fairy/Flying, Tera-indicator Normal-plaatje. Overgeslagen: Memory, Drive, Natural Gift, Camouflage/Nature Power/Terrain Pulse.
 - Getest: samenvattingsscherm, movemenu, Swift tegen Beldum 4×, Fairy Wind tegen Elgyem immuun. Nieuwe testfailures alleen door de besluiten (Moonblast geen Fairy meer, Fire tegen Beldum neutraal). ROM vrij ±20,0 MB.
+
+### [v0.0.1023] - Deoxys en Arceus in de dex (6 dec)
+- Jordi: "Zet Deoxys en Arceus wel erin". `P_FAMILY_DEOXYS` en `P_FAMILY_ARCEUS` op TRUE (Deoxys Psychic/Cosmic; Arceus met Arceus-Cosmic). ROM vrij ±19,9 MB.
+- Jordi over de Cosmic-keuzes: geen Z-/Max-moves, Megas of Tera in de game; Hidden Power en het TM-icoon zijn prima. Berry wordt gebaseerd op een chirimoya (in de maak).

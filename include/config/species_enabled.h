@@ -547,7 +547,7 @@
 #define P_FAMILY_GROUDON                 FALSE // gen 3
 #define P_FAMILY_RAYQUAZA                FALSE // gen 3
 #define P_FAMILY_JIRACHI                 FALSE // gen 3
-#define P_FAMILY_DEOXYS                  FALSE // gen 3
+#define P_FAMILY_DEOXYS                  TRUE  // gen 3
 #define P_FAMILY_UXIE                    FALSE // gen 4
 #define P_FAMILY_MESPRIT                 FALSE // gen 4
 #define P_FAMILY_AZELF                   FALSE // gen 4
@@ -560,7 +560,7 @@
 #define P_FAMILY_MANAPHY                 FALSE // gen 4
 #define P_FAMILY_DARKRAI                 FALSE // gen 4
 #define P_FAMILY_SHAYMIN                 FALSE // gen 4
-#define P_FAMILY_ARCEUS                  FALSE // gen 4
+#define P_FAMILY_ARCEUS                  TRUE  // gen 4
 #define P_FAMILY_VICTINI                 FALSE // gen 5
 #define P_FAMILY_COBALION                FALSE // gen 5
 #define P_FAMILY_TERRAKION               FALSE // gen 5

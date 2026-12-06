@@ -1,6 +1,10 @@
 #ifndef GUARD_CONSTANTS_BERRIES_H
 #define GUARD_CONSTANTS_BERRIES_H
 
+// Fully Ungrounded: naam van de Cosmic-resistberry (dadel), gekozen door Jordi.
+// Hernoemen = alleen deze regel aanpassen (max. 6 tekens, BERRY_NAME_LENGTH). De constanten blijven ITEM_DATOL_BERRY/BERRY_ID_DATOL.
+#define DATOL_BERRY_NAME "Datol"
+
 #define FOREACH_BERRY(F) \
     F(CHERI) \
     F(CHESTO) \
@@ -68,6 +72,7 @@
     F(ROWAP) \
     F(ROSELI) \
     F(KEE) \
-    F(MARANGA)
+    F(MARANGA) \
+    F(DATOL) /* Fully Ungrounded: Cosmic-resistberry (dadel) */
 
 #endif

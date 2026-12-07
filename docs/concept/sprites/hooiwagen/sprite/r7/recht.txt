@@ -1,0 +1,52 @@
+18 px  verticaal links x24 rij 37-54
+14 px  verticaal rechts x26 rij 36-49
+14 px  verticaal rechts x18 rij 39-52
+11 px  verticaal links x40 rij 38-48
+ 9 px  verticaal links x16 rij 39-47
+ 9 px  horizontaal onder rij 59 x 55-63
+ 8 px  verticaal rechts x44 rij 49-56
+ 8 px  verticaal links x48 rij 48-55
+ 8 px  verticaal links x41 rij 49-56
+ 8 px  verticaal links x20 rij 16-23
+ 8 px  horizontaal onder rij 57 x 47-54
+ 8 px  horizontaal onder rij 56 x 21-28
+ 7 px  horizontaal onder rij 29 x 29-35
+ 6 px  verticaal rechts x8 rij 48-53
+ 6 px  verticaal rechts x49 rij 42-47
+ 6 px  verticaal rechts x43 rij 43-48
+ 6 px  verticaal rechts x27 rij 50-55
+ 6 px  verticaal links x47 rij 42-47
+ 6 px  horizontaal boven rij 13 x 30-35
+ 5 px  verticaal rechts x57 rij 46-50
+ 5 px  verticaal rechts x54 rij 33-37
+ 5 px  verticaal rechts x48 rij 37-41
+ 5 px  verticaal rechts x46 rij 23-27
+ 5 px  verticaal rechts x42 rij 38-42
+ 5 px  verticaal links x55 rij 46-50
+ 5 px  verticaal links x46 rij 37-41
+ 5 px  verticaal links x15 rij 48-52
+ 5 px  horizontaal boven rij 14 x 25-29
+ 4 px  verticaal rechts x9 rij 44-47
+ 4 px  verticaal rechts x7 rij 54-57
+ 4 px  verticaal rechts x58 rij 51-54
+ 4 px  verticaal rechts x56 rij 42-45
+ 4 px  verticaal rechts x55 rij 38-41
+ 4 px  verticaal rechts x51 rij 52-55
+ 4 px  verticaal rechts x50 rij 48-51
+ 4 px  verticaal rechts x45 rij 19-22
+ 4 px  verticaal rechts x19 rij 35-38
+ 4 px  verticaal rechts x10 rij 40-43
+ 4 px  verticaal links x8 rij 40-43
+ 4 px  verticaal links x7 rij 44-47
+ 4 px  verticaal links x56 rij 51-54
+ 4 px  verticaal links x54 rij 42-45
+ 4 px  verticaal links x53 rij 38-41
+ 4 px  verticaal links x5 rij 50-53
+ 4 px  verticaal links x39 rij 34-37
+ 4 px  verticaal links x10 rij 33-36
+ 4 px  horizontaal onder rij 63 x 45-48
+ 4 px  horizontaal onder rij 62 x 38-41
+ 4 px  horizontaal onder rij 59 x 6-9
+ 4 px  horizontaal onder rij 59 x 1-4
+ 4 px  horizontaal onder rij 57 x 12-15
+ 4 px  horizontaal boven rij 15 x 21-24

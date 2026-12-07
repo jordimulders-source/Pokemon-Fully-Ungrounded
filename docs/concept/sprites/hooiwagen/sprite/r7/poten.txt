@@ -1,0 +1,7 @@
+L1: rij 37-55, helling -0.256 px/rij (x 10.2 -> 5.6), breedte 3333333333333444444, R->B vanaf rij 43
+L2: rij 37-55, helling -0.110 px/rij (x 17.7 -> 15.7), breedte 3333333333344444444, R->B vanaf rij 45
+L3: rij 37-54, helling 0.034 px/rij (x 24.9 -> 25.4), breedte 333333333333344444, D->K vanaf rij 45
+L4: rij 37-59, helling 0.129 px/rij (x 40.5 -> 43.3), breedte 33333344444444444444444, R->B vanaf rij 46
+L5: rij 37-55, helling 0.181 px/rij (x 46.6 -> 49.9), breedte 3333333333333334444, D->K vanaf rij 47
+L6: rij 37-56, helling 0.229 px/rij (x 53.4 -> 57.8), breedte 33333333333333333333, R->B vanaf rij 44
+t.o.v. r6: kop/lijf (rij<=28) 6, poten 201, kleuren 15

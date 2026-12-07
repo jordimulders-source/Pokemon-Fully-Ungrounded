@@ -4400,3 +4400,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1039] - Iconen gesprek 1: voorwerpen zonder bovenaanzicht (7 dec)
 - Promptanalyse voorwerpblok (`icoon_pijplijn/analyse/`); Jordi: "Solrock heeft geen bovenaanzicht. Dus we kunnen cheaten" · "rolycoly/carkol/bronzong ook" → `HOEK_REGELS.md` §5.
 - Baltoy (regional): model = de front zelf (Jordi: "Baltoy gewoon gelijk trekken zoveel mogelijk"). Scrapstack: voorstel model = de front (p3a voegde niets toe). Cryomet: prompt 5 (vuur naar achteren). Cryomet- en Scrapstack-model eerder ten onrechte vastgelegd en teruggedraaid (§0 nr. 35).
+
+### [v0.0.1040] - Iconen gesprek 1 af: alle vijf modellen vast (7 dec)
+- Scrapstack: model = G+ r1 (`spooktrein_fase1/icoon/gemini/r1.png`); Jordi: "en scrapstack is prima ja".
+- Cryomet: p5a/p5b alsnog opgeslagen (Jordi: "alleen de hoek van het ijs veranderd ... een paar gekke lijnen"); G+ houding voorwerp r2 werd een bal; model = de front. Jordi: "we houden cryomet gewoon als model" · "desnoods wordt dat maar gewoon een simplistische versie".
+- In-game vergelijkingsvellen vuur/staart en veel-delen-ontwerpen (`icoon_pijplijn/analyse/`); ICOON_WERKWIJZE §0 nr. 36 (eerst het icoononderzoek lezen; geen "icon" of verhoudingswoorden in een modelprompt).
+- Rapport voor het methodiekgesprek: `icoon_pijplijn/RAPPORT_GESPREK_1.md`; WACHTRIJ: gesprek 1 alle modellen vast.

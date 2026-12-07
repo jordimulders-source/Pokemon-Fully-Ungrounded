@@ -202,7 +202,15 @@
   "blok_tekst": "we look down on the top of its icy body, so the top is the biggest part of the picture; its two eyes sit low on the front, looking left and slightly up at us; its purple fire tail streams backwards away from us, to the upper right",
   "attributen": "the ice plates of its body and the purple fire tail with its pale blue edge",
   "gezicht": "the two glowing blue eyes",
-  "mv": true
+  "mv": true,
+  "model": "ijskomeet/af/ijskomeet.png",
+  "model_crop": [
+   0,
+   0,
+   64,
+   64
+  ],
+  "notitie": "Model = de front zelf (7 dec), na G+ r2 (\"nu maakt die er een bal van\"). Jordi: \"we houden cryomet gewoon als model\". Slanke vorm (0,54): icoonrecept nog open."
  },
  {
   "soort": "Chiselcub",
@@ -239,7 +247,8 @@
   "gezicht": "the two eyes in the opening of the chimney",
   "mv": true,
   "houding": "It sits on the ground; it does not tilt over or roll.",
-  "notitie": "Front is RGBA (geen P-png): controleren dat front_8x.png een witte achtergrond krijgt."
+  "notitie": "Front is RGBA (geen P-png): controleren dat front_8x.png een witte achtergrond krijgt. Model = G+ r1 (houding zelfde), 7 dec. Jordi: \"en scrapstack is prima ja\". Icoon later via G+-recept (o_naar_icoon.py + kleur.py), zoals Hexpress.",
+  "model": "spooktrein_fase1/icoon/gemini/r1.png"
  },
  {
   "soort": "Wagogogon",

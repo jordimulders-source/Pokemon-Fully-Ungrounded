@@ -7,3 +7,4 @@
 - Prompt 3 (schoorsteen en wiel rechtop): a (`h_p3a.png`) schoorsteen + wiel rechtop, hoop compact, licht van boven; b (`h_p3b.png`) compacter, wiel groot achter de schoorsteen. Beide herkenbaar; hoek maar licht van boven. Jordi: "Ik loop vast met deze". Voorstel Claude: h_p3a als model, niet verder prompten.
 - h_p3a was een voorstel van Claude, ten onrechte vastgelegd. Jordi: "Scrapstack is gewoon het vooraanzicht."
 - 7 dec, Jordi over h_p3a: "maar p3a is toch gewoon precies het vooraanzicht, maar dan een paar spullen anders?" Claude eens: dan voegt p3a niets toe; voorstel model = de front zelf (zoals Baltoy, Sandygast, Palossand). Wacht op akkoord.
+- Snelle test front als model (`icoon_pijplijn/analyse/test_front_als_model_scrapstack_baltoy.png`): Scrapstack wordt een bruine klont (ogen en wiel weg); Baltoy blijft herkenbaar.

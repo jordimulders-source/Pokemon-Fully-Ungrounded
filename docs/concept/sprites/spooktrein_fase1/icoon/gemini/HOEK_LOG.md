@@ -6,3 +6,4 @@
 - Jordi: "Scrapstack moet het wiel en de pijp overeind blijven staan, zodat je daar bovenop kijkt" → prompt 3 (schoorsteen en wiel rechtop, bovenrand zichtbaar).
 - Prompt 3 (schoorsteen en wiel rechtop): a (`h_p3a.png`) schoorsteen + wiel rechtop, hoop compact, licht van boven; b (`h_p3b.png`) compacter, wiel groot achter de schoorsteen. Beide herkenbaar; hoek maar licht van boven. Jordi: "Ik loop vast met deze". Voorstel Claude: h_p3a als model, niet verder prompten.
 - h_p3a was een voorstel van Claude, ten onrechte vastgelegd. Jordi: "Scrapstack is gewoon het vooraanzicht."
+- 7 dec, Jordi over h_p3a: "maar p3a is toch gewoon precies het vooraanzicht, maar dan een paar spullen anders?" Claude eens: dan voegt p3a niets toe; voorstel model = de front zelf (zoals Baltoy, Sandygast, Palossand). Wacht op akkoord.

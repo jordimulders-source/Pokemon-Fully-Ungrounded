@@ -4396,3 +4396,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Jordi: "Jij moet geen iconen bouwen. Dat komt later. We maken alleen de modellen." → ICOON_WERKWIJZE §0 nr. 34, `SESSIE.md`: een iconengesprek levert alleen de modellen; proefreducties weggehaald.
 - `HOEK_REGELS.md`: voorwerpblok eerst de bouw van het ding beschrijven (Jordi's uitleg voor Cryomet en Scrapstack).
 - `wachtrij.py`: lijnnummers bijgewerkt na de nieuwe soorten op het overzichtsvel (langpootmug, supernova, zwart gat; nieuwe lijn Ster-pseudo); `WACHTRIJ.md` en `prompts/GESPREK_2–22.md` opnieuw (22 gesprekken).
+
+### [v0.0.1039] - Iconen gesprek 1: voorwerpen zonder bovenaanzicht (7 dec)
+- Promptanalyse voorwerpblok (`icoon_pijplijn/analyse/`); Jordi: "Solrock heeft geen bovenaanzicht. Dus we kunnen cheaten" · "rolycoly/carkol/bronzong ook" → `HOEK_REGELS.md` §5.
+- Baltoy (regional): model = de front zelf (Jordi: "Baltoy gewoon gelijk trekken zoveel mogelijk"). Scrapstack: voorstel model = de front (p3a voegde niets toe). Cryomet: prompt 5 (vuur naar achteren). Cryomet- en Scrapstack-model eerder ten onrechte vastgelegd en teruggedraaid (§0 nr. 35).

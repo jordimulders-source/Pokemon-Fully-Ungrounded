@@ -773,7 +773,14 @@
   "blok_tekst": "we look down on the top of its stone body, so the carved top is the biggest part of the picture; the carved bands around its body are now curves low on the body; its eyes sit on the front, looking left and slightly up at us; its two thin stone arms still hang down at its sides",
   "attributen": "the carved pattern on its top, the two thin stone arms and the pointed bottom",
   "gezicht": "the red line around its eyes",
-  "model": "baltoy_regional/icoon/gemini/h_a.png"
+  "model": "baltoy_regional/af/baltoy_regional.png",
+  "model_crop": [
+   0,
+   0,
+   64,
+   64
+  ],
+  "notitie": "Voorwerp zonder bovenaanzicht (HOEK_REGELS §5): model = de front zelf, zoals het originele Baltoy-icoon. Jordi, 7 dec: \"Baltoy gewoon gelijk trekken zoveel mogelijk\". Kijkhoekmodel h_a.png vervallen."
  },
  {
   "soort": "Claydol (regional)",

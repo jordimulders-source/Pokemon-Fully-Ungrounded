@@ -4288,3 +4288,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1023] - Ster-pseudo fase 1: model bevroren (Gemini r8), natief raster (6 dec)
 - `fase1_ster/model/model.png` = r8 ("bouw deze maar"); natief raster 66×66 (dier ±39×35) in `sprite_r1/`.
+
+### [v0.0.1024] - Ster-pseudo fase 1: sprite r1–r3, keuring PASS (7 dec)
+- `fase1_ster/sprite_r1–r3/` (natief raster overgenomen, ovaal/oog/bol/dij naar het model); keurder PASS.

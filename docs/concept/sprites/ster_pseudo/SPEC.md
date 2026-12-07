@@ -33,3 +33,4 @@ Fase 3 eerst (voorstel Claude), dan fase 1 en 2 ernaartoe laten groeien.
 - Rondes: r1 kop bal + vleermuisvleugel; r2 kop met snuit (Jordi koos later deze kop: "ik wil het hoofd zoals bij het 2e model"); r2-vleugel "Te dierlijk" → lichtvlies; r3 vliezen weg; r4 "Hoofd minder, deze heeft ook een mond. Vleugel wel goed maar te laag en horizontaal"; r6 kop "te dolfijn/zeehond achtig", "vleugels wel goed"; r7 "het hoofd is echt slecht weer"; plakmodel r2+r6 "prutswerk".
 - Sprite: Jordi (6 dec): "binnenkant van de vleugel is typisch gemini té high def, dus daar mag je afwijken qua kleur etc".
 - Natief raster: getekende pixels 15,355 px (1,5 × Gemini-raster 10,24) → 66×66, dier ±39×35 px (`fase1_ster/sprite_r1/natief.png`, `natief2.py`); dat is meteen de spritemaat.
+- Sprite r1–r3 (maker; r3 keurder PASS, `keuring_r3/KEURING.md`), naar Jordi.

@@ -14,3 +14,4 @@ Besluiten en citaten: `docs/concept/IDEEEN.md` → "Early route bug + tweede Dra
 - **Maat (keuze Claude, eindvorm):** zo groot als het vak toelaat, ±64 breed (model is breder dan hoog). Langpootmug is 48 hoog.
 - **Overzichtsvel (Jordi):** na de langpootmug (na Cuychu).
 - **Naam:** open.
+- **Jordi over r6 (7 dec):** "de sprite is nog wat hoekerig, boven de ogen is ook nog niet helemaal rond. De ogen zijn groter dan in het model, maar dat vind ik juist wel mooi. Verder veel rechte lijnen in de poten, teveel". Ogen-maat r5/r6 = goedgekeurd.

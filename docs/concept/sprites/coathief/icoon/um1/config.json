@@ -1,0 +1,51 @@
+{
+ "front": "docs/concept/sprites/coathief/af/coathief.png",
+ "model": "docs/concept/sprites/coathief/gemini/r1_prompt_v1.png",
+ "kop": [
+  17,
+  39,
+  12
+ ],
+ "ogen": [
+  [
+   38,
+   18,
+   4,
+   4
+  ]
+ ],
+ "kleurcfg": {
+  "hoofd": [
+   [
+    142,
+    82,
+    38
+   ],
+   [
+    188,
+    124,
+    62
+   ]
+  ],
+  "hoofd_gewicht": 5,
+  "pal": 5,
+  "vast": {
+   "188,124,62": 6,
+   "142,82,38": 6,
+   "92,44,28": 14,
+   "224,166,100": 7,
+   "176,150,112": 6,
+   "214,192,152": 3,
+   "120,96,68": 14,
+   "56,58,62": 14,
+   "88,92,98": 1,
+   "32,33,36": 15,
+   "16,15,16": 15
+  },
+  "donker_marge": 90,
+  "pal_reden": "pal5: hoofdkleur bruin lijf 6/7 met 14 schaduw; zwarte kop/poten 14 met grijze snuit 1 (15 zou de kop \u00e9\u00e9n omlijningsvlek maken); ringen wit 3 / 15; rood 10 oog"
+ },
+ "soort": "Coathief",
+ "uit": "docs/concept/sprites/coathief/icoon/um1",
+ "m": 1.35
+}

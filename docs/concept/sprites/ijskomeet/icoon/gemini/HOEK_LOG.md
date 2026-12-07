@@ -10,3 +10,4 @@
 - Prompt 5 (vuur naar achteren), pogingen a en b (later alsnog ontvangen: `h_p5a.png`, `h_p5b.png`): ijs groot met beide ogen en paarse gloed, vuur als één korte punt rechtsboven. Jordi: "lukt hem ook niet". Snelle test front als model (`icoon_pijplijn/analyse/test_front_als_model_cryomet.png`): ogen verdwijnen, vuur overheerst; de front zelf is dus geen optie.
 
 - p5 nader (Jordi): "De eerste is alleen de hoek van het ijs veranderd, en niet eens naar verhouding bij de tweede zijn er gewoon een paar gekke lijnen getrokken". Vergelijking met de front: in beide is het vuur even lang en even groot als in de front; Gemini verandert de verhouding ijs/vuur niet.
+- G+ houding `voorwerp` (`PROMPT.md`), poging a (`r2.png`): vuur kort met één punt, ogen groot, maar het ijs is een gladde bal met een paar barstjes. Jordi: "nu maakt die er een bal van". Oorzaak in de prompt: "make it a little more compact and rounded".

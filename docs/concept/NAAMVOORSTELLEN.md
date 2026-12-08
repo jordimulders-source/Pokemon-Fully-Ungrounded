@@ -107,3 +107,13 @@ Losse reserves fase 3: Singulord, Eventhorn (event horizon + horn).
 - Jordi (8 dec): "B schrappen we want Glimmet en Noivern bestaan al. C doet me momenteel het meest, maar collapsar is een letterlijke term? Daar moeten we nog wat mee. Singulord klinkt ook vet, welke fase zou die krijgen? Doe nog wat suggesties verder".
 - Ronde 2 (Claude): Singulord = fase 3 (singulariteit = hart van een zwart gat; "-lord" past bij de eindvorm). Collapsar verbouwd: Collapsaur (collapsar + saur), Collapsyrn (+ wyrm). Fase 1: Stellet, Stellarva (stella + larva), Astrelet. Fase 2: Supernyx, Novaxis (nova + axis), Nyxplode (Nyx + explode). Fase 3: Singulord, Collapsaur, Eventyrm (event horizon + wyrm), Horizyrm.
 - **Gekozen (Jordi, 8 dec):** "Stellet, Supernyx en Singulord, zet ze maar vast".
+
+## Langpootmug-lijn (8 dec, Claude; Jordi: "laten we namen voor de lijn bedenken")
+Gecontroleerd: geen bestaande soortnaam in de repo, max 12 tekens. Open.
+
+| Set | Fase 1 (langpootmug) | Fase 2 (hooiwagen) |
+|---|---|---|
+| A, woordspel | Ganglet (gangly + -let) | Harvestilt (harvest + stilt) |
+| B, wetenschappelijk | Tipulet (Tipula, langpootmug + -let) | Opilow (Opiliones, hooiwagen + plow) |
+| C, karakter | Peekafly (peek-a-boo + fly: gluurt achter zijn vleugels) | Plowpa (plow + pa: "daddy longlegs" als boer) |
+Losse reserves fase 2: Tillegs (till + legs), Furrowleg (furrow + leg).

@@ -1,0 +1,57 @@
+Cryomet um2: proeficoon um1 netjes afgewerkt (afwerk.py). Niets getekend, geen Gemini.
+Basis: onderzoek_um1.py, zelfde instellingen als um1; enige wijziging staartrand (208,206,242) -> 12 lichtblauw (dichtstbijzijnde paletkleur, was 2 grijs).
+Start recht/trapjes 0.29/39, eind 0.27/44
+
+Wijzigingen (gemeten tegen de front of gelogde pixelfix):
+  staartruis (19,12): 15 -> 9 (donker in front 0.36 < 0.5)
+  staartruis (18,13): 15 -> 9 (donker in front 0.42 < 0.5)
+  staartruis (17,14): 15 -> 9 (donker in front 0.39 < 0.5)
+  staartruis (18,14): 15 -> 9 (donker in front 0.33 < 0.5)
+  staartruis (20,14): 15 -> 9 (donker in front 0.36 < 0.5)
+  staartruis (13,15): 15 -> 9 (donker in front 0.44 < 0.5)
+  staartruis (19,15): 15 -> 9 (donker in front 0.42 < 0.5)
+  staartruis (18,16): 15 -> 9 (donker in front 0.44 < 0.5)
+  staartruis (19,16): 14 -> 9 (donker in front 0.33 < 0.5)
+  staartruis (20,16): 15 -> 9 (donker in front 0.39 < 0.5)
+  staartruis (19,18): 15 -> 9 (donker in front 0.33 < 0.5)
+  staartruis (18,21): 15 -> 9 (donker in front 0.42 < 0.5)
+  staartruis (18,24): 15 -> 9 (donker in front 0.36 < 0.5)
+  staartruis (19,24): 15 -> 9 (donker in front 0.33 < 0.5)
+  grijs in staart (15,15): 1 -> 9 (front: 16 staart tegen 16 grijs)
+  losse stip staart (16,15): 15 -> 9 (donker in front 0.58, geen donkere buur)
+  losse stip staart (20,15): 15 -> 9 (donker in front 0.56, geen donkere buur)
+  losse stip staart (19,20): 15 -> 9 (donker in front 0.56, geen donkere buur)
+  losse stip staart (17,24): 15 -> 9 (donker in front 0.58, geen donkere buur)
+  omtrek (3,25): weg (dekking front 0.42); recht/trapjes 0.29/39 -> 0.27/39
+  omtrek (20,25): weg (dekking front 0.50); recht/trapjes 0.27/39 -> 0.28/42
+  omtrek (4,27): weg (dekking front 0.56); recht/trapjes 0.28/42 -> 0.28/44
+  omtrek (15,29): weg (dekking front 0.44); recht/trapjes 0.28/44 -> 0.27/44
+  pixelfix (7,19): 13 -> 3: rechteroog 2x2 zoals het frontoog (front: 13 oog 17 tegen 3 wit 13); tussenruimte wit zoals de front (E) tussen de ogen
+  pixelfix (6,19): 12 -> 3: tussen de ogen wit (front: 12 wit-monsters van 36, E boven/tussen de ogen) voor contrast
+  pixelfix (17,17): 15 -> 9: keurder r1: losse vlek midden in de staart (front 15:18 14:2 9:12, geen streep in het icoon) -> staartkleur 9
+  pixelfix (18,17): 14 -> 9: keurder r1: idem, grijs-donkere vlek (front 1:13 12:9 14:8 9:3); staart-meerderheid 9
+  pixelfix (17,18): 1 -> 9: keurder r1: grijze stip in de staart (front 1:13 tegen staart 8+9: 11); staartkleur 9 (meerderheid binnen de staart)
+  pixelfix (14,14): 15 -> 9: keurder r1: losse donkere stip zonder donkere buur (front 15:31 9:5), zelfde regel als de andere losse stippen
+  pixelfix (21,18): 14 -> 12: keurder r1: losse donkere stip op de staartrand (front 14:18 15:4 12:14); lichte meerderheid 12 = de lichtblauwe rand
+
+Totaal: 30 pixels gewijzigd t.o.v. de basis
+
+icoon_check.py:
+OK   formaat 32x64, modus P | (32, 64) P
+OK   palet = een icoonpalet (pal0-5) | pal[0]
+OK   hoogte past bij fronthoogte (±3) | 23 (doel ±23, front 59)
+OK   breedte 16-27 | 25
+OK   onderkant y 27-30 | 29
+OK   midden x 14.5-16.5 | 15.0
+OK   kleuren 6-11 | 8
+OK   omlijning dicht (>=95% randpixels donker) | 1.00
+OK   omlijning = index 15 (in-game icon.png) | 1.00
+OK   binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.095
+OK   niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.27
+NEE  rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 43.8
+OK   kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 17
+OK   frame 2: voeten op dezelfde rij | 29 -> 29
+OK   frame 2: bovenkant hooguit 2 px verschoven | 1
+OK   frame 2: 10-50% anders (kleine handeling) | 0.14
+OK   pose = front (silhouet-IoU >= 0.55) | 0.96
+16/17 automatisch; handmatig: zie EISEN_ICOON.md punt 2

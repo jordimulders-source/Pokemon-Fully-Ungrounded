@@ -17,6 +17,7 @@ SECTIES=[
 ("cuyby/ronde4/anim_front.png",'"Cuyby"',"normal"),
 ("cuyby_evo/ronde6/anim_front.png",'"Cuychu"',"normal"),
 ("langpootmug/af/langpootmug.png",'Langpootmug',"bug"),
+("hooiwagen/af/hooiwagen.png",'Hooiwagen',"bug/ground"),
 ("hatun_runa/af/hatun_runa.png",'"Kiskiddo"',"normal/flying"),
 ("awki/af/awki.png",'"Princadee"',"fire/flying"),
 ("koningstiran/af/sapa_inca.png",'"Sunperor"',"fire/psychic"),

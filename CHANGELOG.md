@@ -4314,3 +4314,8 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1031] - Namen ster-pseudo-lijn: Stellet, Supernyx, Singulord (8 dec)
 - Jordi koos Stellet → Supernyx → Singulord; vastgelegd in `POKEMON.md` (Werknamen), `NAAMVOORSTELLEN.md`, SPEC en op het overzichtsvel.
+
+### [v0.0.1032] - Hooiwagen: frontsprite af (8 dec)
+- Fase 2 van langpootmug → hooiwagen (Bug/Ground, vreedzame boer). Ontwerp: na afgekeurde rondes (hooi/strohoed, landbouwmachines) Gemini v6 B: rode koepel met crème onderkaak en glimlach, ronde ogen vóór op het lijf, crème knieballen, aarde aan de onderpoten; torentje bovenop weg (Jordi). 6 poten zoals Game Freak spinachtigen vereenvoudigt (Jordi: "Bouw maar met 6 poten dan").
+- Sprite r1–r10: lijf op één schaal uit het model (oogzone-vervorming maakte het lijf hoekig), ogen groter dan het model (Jordi: "vind ik juist wel mooi"), uitlopende onderpoten, achterste linkerpoot schuiner. `af/hooiwagen.png` = eindkeuring op r9 (pootranden gelijkmatig, omlijning volgens Dragonfly Cave). Op het overzichtsvel na de langpootmug. Naam open.
+- Lessen in `docs/lessen/GEMINI.md` (voorwerp niet noemen als lichaamsdeel, hybride = vorm van het voorwerp + materiaal van het dier, olijfgroen + bouten = leger).

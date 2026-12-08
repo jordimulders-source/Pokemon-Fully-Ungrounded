@@ -11,7 +11,16 @@ import os,sys,json,subprocess,numpy as np
 from PIL import Image
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import kleur
 R=os.path.abspath(os.path.dirname(os.path.abspath(__file__))+'/../../../..')+'/'
-cfg=json.load(open(sys.argv[1])); U=R+cfg['uit']+'/'; os.makedirs(U,exist_ok=True); LOG=[]
+cfg=json.load(open(sys.argv[1]))
+# Recept vastgelegd (ICOON_WERKWIJZE §2, test A recept a2; gesprek 1 sloeg het over): palet met de hand op de hoofdkleur,
+# met één regel reden; donker_marge 90 en verdikken standaard aan. Zonder palet + reden draait het script niet.
+_kc=cfg.setdefault('kleurcfg',{})
+if not isinstance(_kc.get('pal'),int) or not 0<=_kc['pal']<=5 or not str(_kc.get('pal_reden','')).strip():
+    sys.exit('STOP: zet in kleurcfg "pal" (0-5, met de hand gekozen op de hoofdkleur) en "pal_reden" (één regel waarom). '
+             'Automatische paletkeuze koos bij test A en gesprek 1 het verkeerde palet (ICOON_WERKWIJZE §2).')
+_kc.setdefault('donker_marge',90)
+if 'verdik' not in cfg: cfg['verdik']={}   # aan met standaardwaarden; uitzetten kan alleen expliciet met "verdik": false
+U=R+cfg['uit']+'/'; os.makedirs(U,exist_ok=True); LOG=[]
 def lpal(i): return kleur.lpal(i)
 # 1. natief raster
 _m=Image.open(R+cfg['model']).convert('RGBA')
@@ -35,6 +44,7 @@ def centra(p,n,g):
     return np.arange(best+p/2+0.5,n,p)
 xs=centra(px,a.shape[1],gx) if px>1 else np.arange(a.shape[1]); ys=centra(py,a.shape[0],gy) if py>1 else np.arange(a.shape[0])
 nat=np.zeros((len(ys),len(xs),3))
+if px==1 and py==1: nat=a.copy(); ys=[]   # bron is al natief (een front als model): geen 3x3-mediaan, die vervaagde de front (gesprek 1)
 for j,y in enumerate(ys):
     for i,x in enumerate(xs):
         y0,y1=int(max(0,y-1)),int(min(a.shape[0],y+2)); x0,x1=int(max(0,x-1)),int(min(a.shape[1],x+2))
@@ -78,7 +88,7 @@ k=float(cfg.get('k') or (max(2.0,idx.shape[0]/doel) if doel else 2.0))   # reduc
 #     skeletpunt liggen (tussenruimtes blijven open); nieuwe pixels en de oude rand daar krijgen de dichtstbijzijnde
 #     lichte kleur, de nieuwe rand wordt omlijning (15). Coördinaten van `uitsluit` in natief.png.
 VD=cfg.get('verdik'); DIKLOG=[]
-if VD:
+if VD is not None and VD is not False:
     from scipy import ndimage
     from skimage.morphology import skeletonize
     w=VD.get('min',3)*k*VD.get('marge',1.15); P_=int(np.ceil(w))+1

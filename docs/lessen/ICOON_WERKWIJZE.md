@@ -79,6 +79,8 @@ Schrappen met één factor in batch vervalt (§0 nr. 2). Route G (Gemini-icoonmo
 
 **Pose (Jordi, 29 nov): "een andere pose een noodoplossing".** Eerst de eigen pose houden met icoonverhoudingen (paradoxvel: 16 van de 20 houden de pose); een andere pose alleen als dat niet werkt (lange rechtopstaande figuren zoals Iron Valiant).
 
+**Recept in het script (8 dec):** `icoon_pijplijn/o_naar_icoon.py` draait alleen met `kleurcfg.pal` (met de hand, op de hoofdkleur) en `kleurcfg.pal_reden` (één regel); `donker_marge` 90, verdikken, hele rand 15 en `frame2.py` staan standaard aan. Een front als model wordt niet meer vervaagd. Aanleiding: gesprek 1 sloeg het recept over (automatisch palet, pal0 bij alle soorten).
+
 **Palet (Jordi, 28 nov: "ja, maar let op de hoofdkleuren"):** Claude kiest per soort het icoonpalet met één regel reden; de hoofdkleur van de soort moet erin blijven (Pikachu geel), bijkleuren mogen verschuiven (Wailmer roze).
 
 ## 3. Een nieuw recept invoeren (ijking)

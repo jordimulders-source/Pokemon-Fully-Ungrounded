@@ -4311,3 +4311,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1030] - Naamvoorstellen ster-pseudo-lijn (8 dec)
 - Drie sets in `docs/concept/NAAMVOORSTELLEN.md`, open.
+
+### [v0.0.1031] - Namen ster-pseudo-lijn: Stellet, Supernyx, Singulord (8 dec)
+- Jordi koos Stellet → Supernyx → Singulord; vastgelegd in `POKEMON.md` (Werknamen), `NAAMVOORSTELLEN.md`, SPEC en op het overzichtsvel.

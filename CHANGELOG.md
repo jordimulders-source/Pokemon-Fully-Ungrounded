@@ -4294,3 +4294,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1025] - Ster-pseudo fase 1: sprite r4 (7 dec)
 - Jordi's punten op r3: bolomtrek als nette cirkel, minder rechte lijnen, vleugel→bol geleidelijker, staart, kopdeuk, nek.
+
+### [v0.0.1026] - Ster-pseudo fase 1: sprite r5 (8 dec)
+- Staartbovenrand zonder recht stuk, kop ronder (Jordi over r4).

@@ -1,0 +1,12 @@
+| zone | bol (cirkel + barsten/gloed/korst) | binnenlijnen | vormen/oog/mond/scherven | scherven los | buitenlijn + ruis | totaal anders dan kale reductie |
+|---|---|---|---|---|---|---|
+| staart | 1 | 0 | 4 | 0 | 34 | 35 |
+| verre poot | 1 | 0 | 0 | 0 | 16 | 16 |
+| bol + hals | 151 | 10 | 0 | 0 | 26 | 167 |
+| linkervleugel | 0 | 6 | 0 | 0 | 20 | 25 |
+| rechtervleugel | 0 | 7 | 0 | 0 | 51 | 57 |
+| scheen/voet | 0 | 1 | 0 | 0 | 10 | 10 |
+| dij | 1 | 18 | 0 | 0 | 4 | 21 |
+| kop | 0 | 14 | 8 | 0 | 13 | 35 |
+| losse scherven | 0 | 0 | 30 | 2 | 20 | 33 |
+figuurpixels 1006 totaal anders 399

@@ -1,0 +1,4 @@
+dij weg -> achtergrond: 6
+dij: 12
+dij erbij: 3
+teen: 2

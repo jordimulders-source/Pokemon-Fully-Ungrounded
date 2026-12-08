@@ -1,0 +1,2 @@
+ronde 0: stuk 1 los van 6 -> 1 px weg (stuk 6): [(27, 56)]
+ronde 0: stuk 1 los van 7 -> 1 px weg (stuk 7): [(28, 7)]

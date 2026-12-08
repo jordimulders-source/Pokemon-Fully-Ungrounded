@@ -23,10 +23,25 @@ Fase 3 eerst (voorstel Claude), dan fase 1 en 2 ernaartoe laten groeien.
 - Jordi over ek3: "ne edit is hem! eindkeuring?" → ek3 = vorm bevroren; eindkeuring op ek3 (alleen tinten/lijnen), dij-ronding als losse variant.
 - Jordi over ek4/ek4_dij: "ze zijn bij beide nog wat hoekig, de staart heeft ook nog 1 lange horizontale lijn die smoother mag" → ek5.
 
+## Fase 2 (supernova): richting (Jordi, 29 nov)
+- Jordi koos alle vier de voorgestelde opties: vleugels "vlies → scherven" (halve vliezen waarvan de buitenrand in losse scherven uiteenbarst: midden tussen vlies en scherven); romp "gloeiende bol met barsten" (bol als bij fase 3, kern schijnt door barsten in een donkere korst); kleur rood/oranje/paars; houding half rechtop, zwevend.
+- Prompt r1: `fase2_supernova/gemini/PROMPT_r1.md` (geen hoorns, witgele ogen en middenmaat zijn ingevuld door Claude, niet door Jordi).
+- Sprite straks meteen met vloeiende vormen naar de modelcontour (les fase 3).
+
+## Fase 2 (supernova): model bevroren (29 nov)
+- Model = `fase2_supernova/model/model.png`: Jordi liet zelf drie Gemini-versies maken (na r6) en koos: "3 is mijn favoriet", "dus bouw die maar".
+- Ontwerp (wat het model toont): paarse wyvern, ronde bol als romp met korst in platen en gloeiende barsten (witgeel midden → oranje → rood), kop met witgele ogen zonder pupil en een oranje mondlijn, twee spitse vleugels met rode onderrand die aan de punt in losse paarse scherven uiteenvallen, twee poten, staart omhoog gekruld met rode onderkant, zweeft, 3/4 naar links.
+- Ogen zonder pupil = Jordi's ontwerpregel voor deze lijn (buitenaards); de algemene regel "ogen altijd met pupil" geldt hier niet.
+- Maat (voorstel Claude, niet door Jordi gezegd): middenfase ±54 px breed, kleiner dan fase 3 (62 × 59).
+- Les fase 3 meteen toepassen: "De vormen in het model zijn leidend, dat het niet pixel voor pixel overgenomen kan worden is niet erg" → vormen als vloeiende pixellijnen naar de modelcontour, geen trapjes of hoekige stukken.
+
+## Fase 2: af (1 dec)
+- Jordi over ek1: "vind hem best oke, alleen ogen en mond hebben een hele andere vorm" → gezicht uit het model (g1/g2). Jordi: "doe maar g2 en ek1 qua kleur" → `fase2_supernova/af/supernova.png`.
+
 ## Fase 1 (ster): richting (Jordi, 4 dec)
 - Jordi koos uit de voorgestelde opties: romp "heldere bol" (gladde blauw-witte bol die van binnenuit straalt, nog zonder barsten); houding "op twee poten" (zelfde bouw als fase 2 en 3, kleiner en jonger); vleugels "kleine vliezen aan voorpoten"; kop "gladde kop".
 - Prompt r1: `fase1_ster/gemini/PROMPT_r1.md` (twee achterpoten + voorpootjes met vlies, diepblauwe ledematen, lichtblauwe ogen, geen mond en ±40 px zijn ingevuld door Claude, niet door Jordi).
-- Fase 2 (supernova) staat af op branch `claude/upbeat-ptolemy-2pfj01` (nog niet in main); model daar: `fase2_supernova/model/model.png`.
+- Fase 2 (supernova): `fase2_supernova/af/`.
 
 ## Fase 1 (ster): model bevroren (6 dec)
 - Model = `fase1_ster/model/model.png` (= Gemini r8: r2 met de vleugel in sterlicht-materiaal). Jordi: "bouw deze maar".
@@ -36,3 +51,4 @@ Fase 3 eerst (voorstel Claude), dan fase 1 en 2 ernaartoe laten groeien.
 - Sprite r1–r3 (maker; r3 keurder PASS, `keuring_r3/KEURING.md`), naar Jordi.
 - Jordi over r3 (7 dec): "ja er zijn nog iets teveel rechte lijnen en de bol is niet netjes helemaal recht, wijkt soms een beetje af. Plus de onderkant van de vleugel klopt qua kleur niet helemaal met de bol. Het model gaat daar iets geleidelijker qua kleur over, staart heeft een iets te rechte lijn, plus het hoofd is net iets teveel ingedeukt, maar dit zijn allemaal hele kleine wijzigingen nog maar. Let ook op de nek, die gaat nog niet helemaal netjes over" → r4.
 - Jordi over r4: "In de staart zit nog een rechte lijn bovenop wat niet moet. Het hoofd is ook te rechthoekig" → r5.
+- Jordi over r5: "Ja doe maar naar main, vind hem zo wel leuk" → `fase1_ster/af/ster.png` (= r5). Naam open.

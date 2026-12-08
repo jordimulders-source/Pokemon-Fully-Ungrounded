@@ -1,0 +1,960 @@
+[
+ {
+  "soort": "Princadee",
+  "blok": "liggend",
+  "model": "awki/icoon/gemini/h_r2b.png"
+ },
+ {
+  "soort": "Curiqui",
+  "blok": "zwevend",
+  "model": "nachtaap_fase3/icoon/gemini/h_r2b.png"
+ },
+ {
+  "soort": "Sunperor",
+  "blok": "rechtop",
+  "model": "koningstiran/icoon/gemini/h_r3a.png"
+ },
+ {
+  "soort": "Sputnot",
+  "blok": "voorwerp",
+  "model": "satelliet_lijn/fase1/icoon/gemini/h3_v2_a.png"
+ },
+ {
+  "soort": "Kudoro",
+  "blok": "viervoeter",
+  "kruin": "with its two big spiral horns standing up behind it",
+  "rug": "with the white stripes on it",
+  "attributen": "the two big metal spiral horns behind its head, the mane over its shoulders and the fringe under its throat",
+  "gezicht": "the white V between its eyes",
+  "model": "impala_lijn/kudu/icoon/gemini/h3_a.png"
+ },
+ {
+  "soort": "Yakuray",
+  "blok": "slang",
+  "blok_tekst": "we look down on the tops of its two heads; we see the top of its coils and part of its back on the far side; its heads sit just above its coils, with only a short forked neck showing",
+  "deel": "its forked neck, which rises high in my image, is now bent down, so both heads sit just above its coils",
+  "attributen": "the two small wings where the neck splits, the ghostly tail rising behind its coils on the right",
+  "gezicht": "the two different faces (the left head with its open mouth, the right head with its closed mouth)",
+  "mv": true,
+  "model": "uku_pacha/icoon/gemini/h3_a.png"
+ },
+ {
+  "soort": "Palpaca",
+  "blok": "viervoeter",
+  "kruin": "with its two pointed ears standing up behind it",
+  "attributen": "the red tassels on its ears, the small bead collar around its neck and the red shoes with colored bands on its feet",
+  "gezicht": "the white face",
+  "notitie": "Lange nek; het viervoeterblok verstopt de nek achter de kop (zoals Kudoro). Telgang-pas mag blijven.",
+  "model": "alpaca/icoon/gemini/h_a.png"
+ },
+ {
+  "soort": "Llamauler",
+  "blok": "viervoeter",
+  "kruin": "with its two pointed ears standing up behind it",
+  "rug": "with the red blanket on it",
+  "attributen": "the red blanket on its back, the striped collar in red, yellow, green and blue around its neck and the red shoes on its feet",
+  "gezicht": "the half-closed eyelid over its eye",
+  "notitie": "Lange nek; zie Palpaca.",
+  "model": "lama/fase2/icoon/gemini/h_p2a.png"
+ },
+ {
+  "soort": "Bandolingo",
+  "blok": "viervoeter",
+  "kruin": "with its round ears on it",
+  "attributen": "the long thin tail that curls up at its end and the long pale claws on its front feet",
+  "gezicht": "the black mask across its eyes"
+ },
+ {
+  "soort": "Coathief",
+  "blok": "viervoeter",
+  "kruin": "with its round ears on it",
+  "attributen": "the long tail with its dark and pale rings, curling up at its end, and the long pale claws on its feet",
+  "gezicht": "the long dark snout"
+ },
+ {
+  "soort": "Vigiloot",
+  "blok": "rechtop",
+  "kruin": "with its two round ears on it",
+  "attributen": "the brown sack on its back, the tail with its dark and pale rings and the long claws on its hands",
+  "gezicht": "the black mask across its eyes"
+ },
+ {
+  "soort": "Nocticue",
+  "blok": "liggend",
+  "kruin": "with its round ears at its sides",
+  "staart": "its spiral tail curls up at the far right end, just above its back",
+  "attributen": "the spiral at the end of its tail and the pale cream belly",
+  "gezicht": "the pale cream face",
+  "houding": "It sits; it does not lie down or curl up.",
+  "notitie": "Zittende aap: blok liggend (zittende dieren)."
+ },
+ {
+  "soort": "Moonkey",
+  "blok": "viervoeter",
+  "kruin": "with the white crescent moon on it",
+  "rug": "with the light blue stripes on it",
+  "attributen": "the long tail with the spiral at its end",
+  "gezicht": "the big red eyes with their dark rings"
+ },
+ {
+  "soort": "Cuychu",
+  "blok": "rond",
+  "attributen": "the long shaggy golden fur that covers its whole body and sticks up in spikes on top",
+  "gezicht": "the dark patch around its eye with the pale snout",
+  "notitie": "Front kijkt al naar links met één oog zichtbaar; rond-recept laat alleen het gezicht iets draaien."
+ },
+ {
+  "soort": "Kiskiddo",
+  "blok": "liggend",
+  "kruin": "with the black cap on it",
+  "deel": "instead of the leap with raised wings in my image, it now stands with both wings folded closed along its back",
+  "attributen": "the yellow belly, the white throat and the rust-brown tail",
+  "gezicht": "the broad white stripe above the black mask over its eye",
+  "notitie": "Sprong/vliegpose naar een gewone stand, zelfde blok als Princadee (zelfde lijn). Open snavel niet genoemd; mag dicht of open."
+ },
+ {
+  "soort": "Hummlet",
+  "blok": "liggend",
+  "attributen": "the dark speckles on its pale chest and the small tail",
+  "gezicht": "the long thin beak"
+ },
+ {
+  "soort": "Soulibri",
+  "blok": "zwevend",
+  "kruin": "with its small dark crest standing up behind it",
+  "staart": "its two long tail streamers with pale tips hang down behind it at the far right end",
+  "deel": "the far wing, which is raised in my image, is now folded down, so it lies closed along its back",
+  "attributen": "the teal collar around its neck, the pale wings and the two long tail streamers with pale tips",
+  "gezicht": "the long thin beak",
+  "notitie": "Lange staartslierten: risico dat ze wegvallen of het beeld breed maken."
+ },
+ {
+  "soort": "Picapau",
+  "blok": "rechtop",
+  "kruin": "with its two black-tipped crest points standing up behind its head, so its whole face is in front of them",
+  "attributen": "the black-tipped crest, the brown wing with pale spots and the stiff brown tail",
+  "gezicht": "the red cheek patch"
+ },
+ {
+  "soort": "Picaraio",
+  "blok": "zwevend",
+  "kruin": "with its thin black curling crest lines lying back over it",
+  "deel": "its wing, which is spread up in my image, is now folded down, so it lies closed along its back",
+  "attributen": "the pale spots on its wing and the thin black tail cord that loops down and ends in a yellow lightning bolt",
+  "gezicht": "the red cheek patch",
+  "notitie": "Staartkoord loopt in de front naar links onder; risico dat de bliksem wegvalt of de lus het beeld breed maakt."
+ },
+ {
+  "soort": "Pupoodle",
+  "blok": "liggend",
+  "kruin": "with its two fluffy ears on it",
+  "rug": "with its fluffy segments on it",
+  "attributen": "the fluffy white segments along its body",
+  "gezicht": "the grey muzzle",
+  "houding": "It crawls on its belly; it does not curl up."
+ },
+ {
+  "soort": "Purrpillar",
+  "blok": "liggend",
+  "rug": "with the row of soft hair tufts on it",
+  "attributen": "the long soft hair that covers its whole body and the pointed hair tail at the right end",
+  "gezicht": "the small face low at the front under its hair",
+  "houding": "It crawls on its belly; it does not curl up.",
+  "notitie": "Gezicht is klein en zit laag onder het haar: risico dat het gezicht verdwijnt."
+ },
+ {
+  "soort": "Lanymph",
+  "blok": "zwevend",
+  "draai": true,
+  "kruin": "with its two dark feathery antennae spreading out to its sides",
+  "attributen": "the two dark feathery antennae, the double white wings and the fluffy body",
+  "gezicht": "the pale fluffy face"
+ },
+ {
+  "soort": "Bootoo",
+  "blok": "rechtop",
+  "een_oog": true,
+  "attributen": "the pale feathers with dark speckles and the long tail",
+  "gezicht": "the wide blue-purple mouth",
+  "notitie": "Front in zijaanzicht met één groot oog."
+ },
+ {
+  "soort": "Globsnail",
+  "blok": "liggend",
+  "blok_tekst": "we look down on the top of its head and the top of its snow globe; we see its whole foot from head to tail along the bottom; its head sits at the front end of its foot, with only a short neck showing",
+  "attributen": "the snow globe on its back with the little house and the snowflakes inside and the red base under it",
+  "gezicht": "the two eyes on top of its stalks",
+  "mv": true,
+  "houding": "It crawls on its foot; it does not hide in its shell.",
+  "notitie": "Geen poten: blok_tekst in plaats van het liggend-blok (dat noemt poten)."
+ },
+ {
+  "soort": "Clionice",
+  "blok": "zwevend",
+  "rug": "with the cracked snow globe on it",
+  "staart": "its tail fin is higher in the picture than its head",
+  "attributen": "the cracked snow globe on its back with the snowstorm inside, the red collar under the globe and the raised tail fin",
+  "gezicht": "the blue mark at its mouth"
+ },
+ {
+  "soort": "Cryomet",
+  "blok": "voorwerp",
+  "blok_tekst": "we look down on the top of its icy body, so the top is the biggest part of the picture; its two eyes sit low on the front, looking left and slightly up at us; its purple fire tail streams backwards away from us, to the upper right",
+  "attributen": "the ice plates of its body and the purple fire tail with its pale blue edge",
+  "gezicht": "the two glowing blue eyes",
+  "mv": true,
+  "model": "ijskomeet/af/ijskomeet.png",
+  "model_crop": [
+   0,
+   0,
+   64,
+   64
+  ],
+  "notitie": "Model = de front zelf (7 dec), na G+ r2 (\"nu maakt die er een bal van\"). Jordi: \"we houden cryomet gewoon als model\". Slanke vorm (0,54): icoonrecept nog open."
+ },
+ {
+  "soort": "Chiselcub",
+  "blok": "liggend",
+  "kruin": "with its round ears on it",
+  "rug": "with the carved spirals on it",
+  "deel": "the front paw, which is raised to its mouth in my image, is now down on the ground beside the other one",
+  "attributen": "the carved spiral patterns on its stone body",
+  "gezicht": "the open mouth with the pink tongue",
+  "houding": "It sits; it does not lie down or curl up.",
+  "notitie": "Zit en likt een poot: poot naar beneden; de tong kan meekomen of verdwijnen, beide goed."
+ },
+ {
+  "soort": "Mosaguar",
+  "blok": "viervoeter",
+  "attributen": "the stone mosaic pieces in blue, brown, cream and black all over its body and the curled tail",
+  "gezicht": "the wide-open roaring mouth"
+ },
+ {
+  "soort": "Blobble",
+  "blok": "voorwerp",
+  "draai": true,
+  "blok_tekst": "we look down on the top of its pink head, so the top is the biggest part of the picture; its face sits low on the front, looking left and slightly up at us; the two melted red and dark red layers spread out flat under it",
+  "attributen": "the two melted red and dark red layers under it and the small fin at its right side",
+  "gezicht": "the drooping nose above its frowning mouth",
+  "houding": "It sits on its melted layers; it does not tilt over or roll.",
+  "notitie": "Vormloze massa met gezicht: voorwerpblok."
+ },
+ {
+  "soort": "Scrapstack",
+  "blok": "voorwerp",
+  "blok_tekst": "we look down on the top of the scrap heap, so the top is the biggest part of the picture; the chimney with the two eyes stands half upright in the heap at the front left, with its opening facing left and slightly up at us; the big wheel and the other rusty train parts lie behind it, to the upper right",
+  "attributen": "the chimney, the big wooden wheel and the rusty pipes and plates in the heap",
+  "gezicht": "the two eyes in the opening of the chimney",
+  "mv": true,
+  "houding": "It sits on the ground; it does not tilt over or roll.",
+  "notitie": "Front is RGBA (geen P-png): controleren dat front_8x.png een witte achtergrond krijgt. Model = G+ r1 (houding zelfde), 7 dec. Jordi: \"en scrapstack is prima ja\". Icoon later via G+-recept (o_naar_icoon.py + kleur.py), zoals Hexpress.",
+  "model": "spooktrein_fase1/icoon/gemini/r1.png"
+ },
+ {
+  "soort": "Wagogogon",
+  "blok": "voorwerp",
+  "blok_tekst": "we look down on the top of the wagon, so the inside of the wagon and its rim are the biggest part of the picture; the green ghost rises out of the wagon, with its face looking left and slightly up at us; the green ghost gas spreads out on the ground under the wagon",
+  "deel": "the ghost's raised hand, which cheers high in my image, now also rests on the rim of the wagon",
+  "attributen": "the rusty brown wagon held together by glowing green cracks, its wheels and the green ghost gas under it",
+  "gezicht": "the wide-open laughing mouth",
+  "houding": "It sits on its green ghost gas; it does not tilt over or roll.",
+  "notitie": "Twijfel: juichende hand is kenmerkend voor de soort; als het zonder minder herkenbaar wordt, deel weglaten."
+ },
+ {
+  "soort": "Pitaling",
+  "blok": "rechtop",
+  "kruin": "with the green tips of its fruit scales standing up on it",
+  "attributen": "the pink dragon fruit head with green-tipped scales and the green cactus body",
+  "gezicht": "the grin with its one small tooth"
+ },
+ {
+  "soort": "Pitaleap",
+  "blok": "viervoeter",
+  "rug": "with the pink fruit scales with green tips on it",
+  "attributen": "the pink fruit scales with green tips and the curled green tail",
+  "gezicht": "the open mouth with white fruit flesh and black seeds inside"
+ },
+ {
+  "soort": "Pitarex",
+  "blok": "rechtop",
+  "kruin": "with the pink fruit scales with green tips on it",
+  "rug": "with the pink fruit knots along it",
+  "attributen": "the pink fruit knots with green tips, the white belly with black seeds and the long green tail with a pink fruit knot",
+  "gezicht": "the open mouth with white fruit flesh inside"
+ },
+ {
+  "soort": "Axolaunch",
+  "blok": "slang",
+  "blok_tekst": "we look down on the top of its head and the top of the rocket; we see its fiery body curling around the upright rocket and part of its back on the far side; its head sits just above the top of the rocket, on the right, with no neck showing",
+  "attributen": "the upright rocket with its yellow stripes, the pink fire body curling around the rocket and the pink gills on its head",
+  "gezicht": "the pale cream face",
+  "houding": "The rocket stays upright; it does not tilt over or lie flat.",
+  "notitie": "Geen bouw past precies (axolotl om een rechtopstaande vuurpijl); slang gekozen om het krullen om de pijl. Risico: Gemini legt de pijl schuin."
+ },
+ {
+  "soort": "Pyrowyrm",
+  "blok": "zwevend",
+  "blok_tekst": "we look down on the top of its head, with its pink flame mane lying back over it; we see the top of its long winding body from its head to the rocket at its tail end; its head sits at the front end of its body, hardly higher than its body, with no neck showing; its body winds behind its head to the right, and its tail end is lower in the picture than its head",
+  "attributen": "the pink flame mane, the colours that fade from pink to red along its body, the striped rocket at the tip of its tail and the small firework sparks around its head",
+  "gezicht": "the pale cream face",
+  "notitie": "Slangachtig lijf zonder poten: zwevend met eigen blok_tekst (geen pootzin)."
+ },
+ {
+  "soort": "Sipmate",
+  "blok": "rond",
+  "draai": true,
+  "attributen": "the two small horns, the metal rim at the top filled with green leaves, the metal straw sticking out at the upper right, the open mouth and the small hands and feet",
+  "gezicht": "the green leaves showing through its eye holes",
+  "notitie": "Ronde kalebas, kijkt recht vooruit: rond-recept (draai zit daarin).",
+  "mv": true
+ },
+ {
+  "soort": "Rowmate",
+  "blok": "voorwerp",
+  "blok_tekst": "we look down on the top of the canoe, so its open top is the biggest part of the picture; the leaf creature sits in the middle of the canoe and we see the top of its leafy head; the canoe's eye sits low on its front end, looking left and slightly up at us; the two metal straws it rows with point backwards away from us, to the right",
+  "attributen": "the silver rim around the front compartment filled with green yerba, the two metal straws it rows with and the water spilling out at the back",
+  "gezicht": "the leaf creature's frowning face and the canoe's green eye",
+  "mv": true,
+  "houding": "It floats in the air; it does not tilt over or capsize.",
+  "notitie": "Twee gezichten (ventje en kano): voorwerp met blok_tekst; risico dat het ventje te klein wordt."
+ },
+ {
+  "soort": "Flytron",
+  "blok": "viervoeter",
+  "kruin": "with its two short antennae",
+  "rug": "with its two pale wings lying flat back over it",
+  "attributen": "the grey-and-black striped abdomen, the two pale wings lying flat backwards and the cable legs with white rings and copper claws",
+  "gezicht": "the black visor with a light purple ^ in each eye",
+  "houding": "It stands on its legs; it does not lie down.",
+  "notitie": "Staand insect op zes poten: viervoeter is de dichtstbijzijnde bouw; houdingszin aangepast (geen 'four legs')."
+ },
+ {
+  "soort": "Buzzquito",
+  "blok": "zwevend",
+  "deel": "its wings, which are raised high in my image, now lie flatter back along its body",
+  "attributen": "the long metal needle pointing forward, the yellow edges of its wings and the purple joints on its body",
+  "gezicht": "the black visor with its purple eyes"
+ },
+ {
+  "soort": "Impyre",
+  "blok": "rechtop",
+  "kruin": "with its flaming hair and its two small horns",
+  "attributen": "the flaming hair, the two small red horns, the brown furry legs and the thin tail with the flame at its tip",
+  "gezicht": "its wide open mouth with the red tongue"
+ },
+ {
+  "soort": "Blasphlamous",
+  "blok": "rechtop",
+  "kruin": "with its two big curled ram horns on both sides of it",
+  "attributen": "the big curled ram horns, the flame in its raised hand, the flaming mane over its chest and the curled tail with the flame at its tip",
+  "gezicht": "the pale cream face",
+  "een_oog": true,
+  "houding": "It sits; it does not lie down or curl up.",
+  "notitie": "Zittend met gekruiste benen; rechtop-blok laat de benen onder de buik verdwijnen. In de front is één rood oog te zien (een_oog); kan Gemini toch twee geven."
+ },
+ {
+  "soort": "Gnomini",
+  "blok": "rechtop",
+  "draai": true,
+  "kruin": "with its lavender pointed hat over it, hanging down over its eyes",
+  "attributen": "the lavender hat with its tip bent to the right, the sky-blue lower body and the round little arms",
+  "gezicht": "the big round pink nose under the hat",
+  "ogen": "Its eyes stay hidden under its hat, as in my image; do not add eyes."
+ },
+ {
+  "soort": "Gnomad",
+  "blok": "rechtop",
+  "draai": true,
+  "kruin": "with its long lavender hat over it, hanging down over its eyes, with its floppy tip hanging down at the right",
+  "attributen": "the long lavender hat, the cream woolly moustache under its nose, the brown belt with its buckle and the round hands",
+  "gezicht": "the big round pink nose under the hat",
+  "ogen": "Its eyes stay hidden under its hat, as in my image; do not add eyes."
+ },
+ {
+  "soort": "Gnometrotter (Rock)",
+  "blok": "rechtop",
+  "kruin": "with its grey stone hat over it, hanging down over its eyes",
+  "attributen": "the stone walking stick in its right hand, the grey stone hat with its tip hanging down behind its back, the grey stone beard and moustache, the pink stony body and the grey stone shoes",
+  "gezicht": "the big round pink nose under the hat",
+  "ogen": "Its eyes stay hidden under its hat, as in my image; do not add eyes."
+ },
+ {
+  "soort": "Gnometrotter (Ice)",
+  "blok": "rechtop",
+  "kruin": "with its pale blue ice hat over it, hanging down over its eyes",
+  "attributen": "the icicle walking stick in its right hand, the ice hat with its tip hanging down behind its back, the ice beard and moustache, the pink icy body and the ice shoes",
+  "gezicht": "the big round pink nose under the hat",
+  "ogen": "Its eyes stay hidden under its hat, as in my image; do not add eyes."
+ },
+ {
+  "soort": "Gnometrotter (Grass)",
+  "blok": "rechtop",
+  "kruin": "with its leafy green hat over it, hanging down over its eyes",
+  "attributen": "the wooden walking stick in its right hand, the leafy beard, the wooden branch with leaves rising behind its back, the pink body and the wooden shoes",
+  "gezicht": "the big round pink nose under the hat",
+  "ogen": "Its eyes stay hidden under its hat, as in my image; do not add eyes."
+ },
+ {
+  "soort": "Orbiwatch",
+  "blok": "voorwerp",
+  "een_oog": true,
+  "blok_tekst": "we look down on the top of its white body, so the top is the biggest part of the picture; its eye sits low on the front, looking left and slightly up at us; its two solar panels lie flatter, one on each side of its body; its antennas point backwards away from us, to the upper right",
+  "attributen": "the two purple solar panels with their grid lines, the purple antennas on top and the white and purple rings around its eye",
+  "gezicht": "the big teal eye"
+ },
+ {
+  "soort": "Cosmodome",
+  "blok": "voorwerp",
+  "blok_tekst": "we look down on the top of the station, so its white central hub is in the middle and its four arms lie spread out around it, like a cross seen from above; the eye spheres at the ends of the arms keep their eyes facing us; its solar panels lie flatter between the arms",
+  "attributen": "the white central hub, the four white arms with an eye sphere at each end and the purple solar panels",
+  "gezicht": "the teal eyes in their purple rings",
+  "mv": true,
+  "notitie": "Vier ogen op losse bollen: geen 'looking left'-zin, anders draaien de bollen. Niet keuren op het aantal panelen."
+ },
+ {
+  "soort": "Capybarrel",
+  "blok": "viervoeter",
+  "kruin": "with its small round ears",
+  "rug": "with the top of the wooden barrel on it",
+  "attributen": "the wooden barrel with its grey metal bands around its body",
+  "gezicht": "the dark grey muzzle"
+ },
+ {
+  "soort": "Capykart",
+  "blok": "voorwerp",
+  "blok_tekst": "we look down on the top of its wooden cart body, so the top is the biggest part of the picture; its capybara head sits at the front end of the cart, hardly higher than the cart, with no neck showing; the stack of toy blocks stands on the back of the cart; its wheels are partly hidden under the cart",
+  "attributen": "the wooden cart with its grey metal band and four wooden wheels, and the stack of toy blocks on its back (blue, red, yellow and a green triangle on top)",
+  "gezicht": "the round capybara snout",
+  "houding": "It stands on its wheels; it does not tilt over.",
+  "notitie": "Twijfel voorwerp/liggend: kop + kar zonder poten, daarom voorwerp met eigen blok_tekst naar het liggend-recept."
+ },
+ {
+  "soort": "Huacasa",
+  "blok": "voorwerp",
+  "blok_tekst": "we look down on the top of the temple, so its stacked stone terraces and gables are the biggest part of the picture; the doorway is now low on its front; its two glowing window eyes sit just above the doorway, looking left and slightly up at us",
+  "attributen": "the rough stacked stone terraces with their gables and the thin strips of green moss",
+  "gezicht": "the dark doorway below its eyes",
+  "houding": "It stays upright; it does not tilt over."
+ },
+ {
+  "soort": "Hornlet",
+  "blok": "viervoeter",
+  "kruin": "with its two short spear horns standing up between its big ears",
+  "attributen": "the two short wooden spear horns with iron tips and the big ears",
+  "gezicht": "the white ring around its eye"
+ },
+ {
+  "soort": "Impalar",
+  "blok": "viervoeter",
+  "kruin": "with its two lyre-shaped steel horns standing up behind it",
+  "attributen": "the two lyre-shaped steel horns, the dark tuft between its horns and the white chest",
+  "gezicht": "the pale grey muzzle"
+ },
+ {
+  "soort": "Missingraph.",
+  "blok": "voorwerp",
+  "blok_tekst": "we look down on the top of its glitchy mass, so the top is the biggest part of the picture; the dark patch with its faint eyes is now low on the front, facing left and slightly up at us; the broken rows at its edges point backwards away from us, to the upper right",
+  "attributen": "the broken grey rows, the loose black pixels and the few cyan, pink and yellow error pixels",
+  "gezicht": "the faint eyes in the dark patch",
+  "mv": true,
+  "notitie": "Ogen zijn in de front nauwelijks zichtbaar (vage ogen in het donkere vlak); Gemini kan glitch niet (glitch_lijn STUDIE), dus de uitkomst wordt waarschijnlijk alleen een hoekmodel voor het silhouet."
+ },
+ {
+  "soort": "Errorlog",
+  "blok": "voorwerp",
+  "blok_tekst": "we look down on the top of its dark glitchy body, so the top is the biggest part of the picture; its face is now low on the front, looking left and slightly up at us; the loose broken pieces around it point backwards away from us, to the upper right",
+  "attributen": "the two red-rimmed yellow eyes, the scattered grey glitch pixels and the loose dark pieces around it",
+  "gezicht": "the wide zigzag grin in yellow and cyan",
+  "notitie": "Gemini kan glitch niet (glitch_lijn STUDIE): verwacht een te nette uitkomst."
+ },
+ {
+  "soort": "Malhydra",
+  "blok": "voorwerp",
+  "blok_tekst": "we look down on the tops of its five glitchy heads, which are clustered together, so their tops are the biggest part of the picture; each face is now low on the front of its head, looking left and slightly up at us; the loose glitch pieces around it point backwards away from us, to the upper right",
+  "attributen": "the loose glitch pieces sticking out around it and the yellow glitch bars on the right",
+  "gezicht": "the faces with red-rimmed yellow eyes and yellow-and-cyan zigzag grins",
+  "mv": true,
+  "notitie": "Vijf koppen; niet keuren op het aantal. Gemini kan glitch niet (glitch_lijn STUDIE)."
+ },
+ {
+  "soort": "Guaraneye",
+  "blok": "slang",
+  "blok_tekst": "we look down on the top of its cluster of red fruits; we see the top of its curling vine body and part of it on the far side; the fruit cluster sits just above its vine, with only a short stem showing",
+  "attributen": "the curling green vine with its small curly tendrils",
+  "gezicht": "the three eyes staring out of its red fruits",
+  "mv": true,
+  "houding": "It rises up from its vine; it does not lie flat.",
+  "notitie": "Twijfel liggend (kruiper) / slang; slang gekozen om de krullende liaan met de opgeheven tros."
+ },
+ {
+  "soort": "Guarangle",
+  "blok": "slang",
+  "blok_tekst": "we look down on the tops of its three fruit clusters; we see the top of its branching vine and part of it on the far side; the clusters sit just above the vine, with only short stems showing",
+  "attributen": "the three clusters of burst-open red fruits and the twisting green vine with its leaves",
+  "gezicht": "the eyes in the burst-open red fruits",
+  "mv": true,
+  "houding": "It rises up from its vine; it does not lie flat.",
+  "notitie": "Meerdere trossen als 'koppen' (zoals Yakuray); niet keuren op het aantal ogen."
+ },
+ {
+  "soort": "Sloshie",
+  "blok": "rechtop",
+  "draai": true,
+  "kruin": "with the small bump on top",
+  "attributen": "the two dark stone buttons on its belly and its short stubby arms",
+  "gezicht": "the two small dark eyes",
+  "notitie": "Twijfel rond/rechtop: lijf is eerder een staand sneeuwmannetje dan een bol, dus rechtop."
+ },
+ {
+  "soort": "Saunowman",
+  "blok": "rechtop",
+  "draai": true,
+  "kruin": "with its upside-down wooden sauna bucket on it",
+  "attributen": "the upside-down wooden sauna bucket with its metal band, the two big glowing stones on its belly and its arms",
+  "gezicht": "the two dark closed eyes"
+ },
+ {
+  "soort": "Yetitowel",
+  "blok": "rechtop",
+  "draai": true,
+  "kruin": "with the wooden bucket shaped into its head",
+  "attributen": "the wooden bucket on its head, the big glowing stones on its shoulders and the smaller glowing stones on its belly",
+  "gezicht": "the pale blue face",
+  "houding": "It sits; it does not lie down or curl up.",
+  "notitie": "Zittend en onderuitgezakt; rechtop-blok laat de benen onder de buik verdwijnen, dat mag (houding blijft zitten)."
+ },
+ {
+  "soort": "Stinkling",
+  "blok": "liggend",
+  "attributen": "the long grey legs and the bare grey wings folded at its sides",
+  "gezicht": "the short grey beak"
+ },
+ {
+  "soort": "Hoatoxin",
+  "blok": "rechtop",
+  "kruin": "with its spiky yellow-green crest standing up behind its head, so its whole face is in front of it",
+  "deel": "the far wing, which is raised in my image, is now folded down, so it hangs closed along its side",
+  "attributen": "the yellow-green feather tips on its wings and tail, the yellow-green marks on its belly and the long curved dark beak",
+  "gezicht": "the red eye in its blue patch",
+  "notitie": "Lange nek in de front; rechtop-blok (Sunperor: vogel met kruin en opgeheven vleugel) vraagt geen nek."
+ },
+ {
+  "soort": "Grainglass",
+  "blok": "voorwerp",
+  "blok_tekst": "we look down on the top of its hourglass, so its round wooden top is the biggest part of the picture; its eyes sit in the sand inside the upper glass, low on the front, looking left and slightly up at us; its two loose wooden hands float at its sides",
+  "attributen": "the brown wooden top and bottom, the light blue glass with the sand inside, and the two loose wooden hands",
+  "gezicht": "the sand inside the glass with its two eyes"
+ },
+ {
+  "soort": "Brainglass",
+  "blok": "zwevend",
+  "draai": true,
+  "blok_tekst": "we look down on the top of its brain, so the brain is the biggest part of the picture; we see the top of its sand body and part of its back on the far side; its eyes sit just under the brain, on the front of the sand; its sand tail runs down behind it into the broken hourglass",
+  "attributen": "the sand question mark and exclamation mark it uses as hands, and the broken hourglass at the bottom of its sand tail",
+  "gezicht": "the dark line over its yellow eyes",
+  "notitie": "Geen getest blok voor een zandwolk met brein; zwevend (geest met gezicht) met eigen blok_tekst."
+ },
+ {
+  "soort": "Mainglass",
+  "blok": "zwevend",
+  "draai": true,
+  "blok_tekst": "we look down on the top of its head, with the curled tip standing up on it; we see the top of its shoulders and part of its back on the far side; its head sits directly on its body, with no neck showing; its sand tail runs down behind it into the broken hourglass",
+  "attributen": "the glass shards sticking out of its shoulders, its crossed arms with the pieces of glass on its fists, and the broken hourglass at the end of its sand tail",
+  "gezicht": "the slanted dark brow line over its eyes",
+  "notitie": "Djinn zonder benen: zwevend met eigen blok_tekst (bovenlijf als rechtop). Brein-windingen op de kop kunnen wegvallen."
+ },
+ {
+  "soort": "Pecklith",
+  "blok": "rechtop",
+  "kruin": "with its ruffled brown feathers sticking up on it",
+  "attributen": "the big hooked dark grey beak, the cream patch on its chest and the orange feet",
+  "gezicht": "the light brown face around its yellow eye",
+  "notitie": "Twijfel rechtop/liggend: lijf staat vrij rechtop, dus rechtop."
+ },
+ {
+  "soort": "Terroraxe",
+  "blok": "liggend",
+  "kruin": "with its reddish-brown feathers on it",
+  "deel": "instead of the running stride in my image, it now stands on both feet",
+  "attributen": "the reddish-brown feathers on its head and neck, the red marks on its dark back and the long tail feathers",
+  "gezicht": "the axe-shaped grey stone beak",
+  "notitie": "Rennende pas teruggezet naar een gewone stand."
+ },
+ {
+  "soort": "Glyptot",
+  "blok": "viervoeter",
+  "rug": "with the smooth grey shell on it",
+  "attributen": "the smooth grey shell with its pale rim, and the ringed tail curling up at the back",
+  "gezicht": "the dark grey snout"
+ },
+ {
+  "soort": "Glyptitan",
+  "blok": "viervoeter",
+  "rug": "with the big pale spike standing up on it",
+  "attributen": "the big pale spike on top of its shell, the pale band across the front of its shell, and the club tail made of bony rings",
+  "gezicht": "the dark grey face under the rim of its shell",
+  "notitie": "Kop zit diep onder de schildrand (bracen); risico dat de kruin/het gezicht wegvalt."
+ },
+ {
+  "soort": "Hitmongroove (Hitmontop)",
+  "blok": "rechtop",
+  "deel": "instead of the one-hand handstand in my image, it now stands on both feet in a simple fighting stance",
+  "attributen": "the green trousers with the yellow stripes, the blue feet, the yellow cord hanging from its waist and the yellow band on its arm",
+  "gezicht": "the small round mouth",
+  "notitie": "Handstand naar gewone stand; risico dat de broek alsnog omhoog blijft of de kop ondersteboven."
+ },
+ {
+  "soort": "Krassault (Octillery)",
+  "blok": "rechtop",
+  "blok_tekst": "we look down on the top of its pointed mantle, so the mantle is the biggest part of the picture; its face sits low on the front, below the mantle, looking left and slightly up at us; its two cannons stay on its shoulders; the two tentacles rolled up as treads sit low under its body",
+  "attributen": "the two cannons on its shoulders, the two tentacles rolled up as treads and the yellow suckers on its tentacles",
+  "gezicht": "the heavy dark lid over each yellow eye",
+  "houding": "It rests on its rolled-up tentacles; it does not lie flat.",
+  "notitie": "Inktvis met mantel omhoog past op geen blok precies; rechtop met eigen blok_tekst en houding (voorwerp-recept voor het bovenvlak)."
+ },
+ {
+  "soort": "Skinguin (Delibird)",
+  "blok": "rechtop",
+  "kruin": "with the red hat and its white tip on it",
+  "attributen": "the yellow ski feet, the red wings swept back and the white belly",
+  "gezicht": "the yellow beak",
+  "notitie": "Front leunt voorover (skihouding); niet als deel teruggezet, alleen wat zichtbaar is."
+ },
+ {
+  "soort": "Dundragoon (Dunsparce)",
+  "blok": "zwevend",
+  "staart": "its ringed drill tail points down at the far right end",
+  "attributen": "the pale blue wings, the blue underside and the ringed drill tail",
+  "gezicht": "the blue ring around its eye"
+ },
+ {
+  "soort": "Alphyena (Mightyena)",
+  "blok": "viervoeter",
+  "kruin": "with its two round ears standing up on it",
+  "rug": "with the dark mane running down it",
+  "attributen": "the dark mane along its back, the dark spots on its grey coat and the dark tail",
+  "gezicht": "the open mouth with its pink tongue"
+ },
+ {
+  "soort": "Bibuilder (Bibarel)",
+  "blok": "rechtop",
+  "kruin": "with its brown fur helmet on it",
+  "attributen": "the gnawed log with its pointed end over its shoulder, the cream overall pattern on its belly and the orange tail with the white band",
+  "gezicht": "the pair of big front teeth"
+ },
+ {
+  "soort": "Sunova (Sunflora)",
+  "blok": "rond",
+  "draai": true,
+  "attributen": "the dark blue and orange pointed petals all around its face and the two green leaves below",
+  "gezicht": "the open laughing mouth",
+  "notitie": "Bloem met rond silhouet: rond-recept (alleen het gezicht draait); de draai zit al in het recept."
+ },
+ {
+  "soort": "Krickestro (Kricketune)",
+  "blok": "rechtop",
+  "draai": true,
+  "kruin": "with its long red antennae lying back over it",
+  "deel": "the arm holding the baton, which is raised high in my image, is now lowered, so the baton points forward",
+  "attributen": "the black baton, the black tailcoat with its red edge and the white shirt front",
+  "gezicht": "the black moustache"
+ },
+ {
+  "soort": "Solclipse (Solrock)",
+  "blok": "voorwerp",
+  "blok_tekst": "we look down on the top of its dark round body, so the top is the biggest part of the picture; the cracked orange plate with its eyes is now low on the front, looking left and slightly up at us; the loose stone points float around it in a ring that tilts with it, so the points at the back are higher in the picture",
+  "attributen": "the cracked orange plate on its dark core, the loose grey stone points with their golden edges, the thin pale ring and the small floating pebbles",
+  "gezicht": "the cracked orange plate around its red eyes",
+  "notitie": "Stijlzin zegt 'no effects': de dunne lichtring kan wegvallen (vereenvoudigd mag)."
+ },
+ {
+  "soort": "Lunacrim (Lunatone)",
+  "blok": "voorwerp",
+  "een_oog": true,
+  "blok_tekst": "we look down on the top of its rocky body, so the top is the biggest part of the picture; its eye sits low on the front, looking left and slightly up at us; its pointed tip still points to the left; the loose rock pieces float around it",
+  "attributen": "the cracks in its red-brown rock and the loose rock pieces floating around it",
+  "gezicht": "the dark ring around its red eye"
+ },
+ {
+  "soort": "Volugo (Emolga)",
+  "blok": "zwevend",
+  "deel": "instead of the steep dive in my image, it now glides level, with its head at the front end of its body",
+  "attributen": "the big grey wingsuit wings with the yellow on them, the long pointed ears and the white pattern on its belly",
+  "gezicht": "the dark visor around its eyes",
+  "notitie": "Duikvlucht (kop onderaan) teruggezet naar een glijvlucht; grootste risico van dit deel."
+ },
+ {
+  "soort": "Batango (Emolga)",
+  "blok": "zwevend",
+  "draai": true,
+  "blok_tekst": "we look down on it from slightly above; we see the top of its closed wings and part of its back on the far side; it still hangs upside down from its feet, with its head at the bottom",
+  "attributen": "the closed dark wings with their yellow edges, the feet holding on at the top, the white fur on its chest and the long pointed ears",
+  "gezicht": "the dark patch around its eyes",
+  "houding": "It hangs upside down from its feet; it does not open its wings.",
+  "notitie": "Twijfel: ondersteboven hangen past op geen blok en 'van bovenaf' botst met een kop onderaan; misschien hier geen kijkhoek maar alleen de draai vragen."
+ },
+ {
+  "soort": "Ledinaut (Ledian)",
+  "blok": "zwevend",
+  "kruin": "with its two antennae lying back over it",
+  "attributen": "the four white fists, the red star-shaped head, the red wings like a space plane and the yellow feet",
+  "gezicht": "the dark face under its red star-shaped head"
+ },
+ {
+  "soort": "Salticonda",
+  "blok": "slang",
+  "rug": "with the turquoise bands on it",
+  "attributen": "the turquoise bands around its coils, the small yellow dots on the top band and the small turquoise tail tip",
+  "gezicht": "the turquoise markings around its eye"
+ },
+ {
+  "soort": "Kadabra (regional)",
+  "blok": "rechtop",
+  "kruin": "with its pointed ears standing up on it",
+  "attributen": "the single card in its raised hand, the dark shoulder pieces, the white chest and the tail",
+  "gezicht": "the red diamond on its forehead"
+ },
+ {
+  "soort": "Alakazam (regional)",
+  "blok": "rechtop",
+  "kruin": "with its pointed ears standing up behind it",
+  "attributen": "the two identical cards in its hands, the dark shoulder pieces, the white chest and the red wattle at its throat",
+  "gezicht": "the curled whisker beside its face",
+  "rechts": true
+ },
+ {
+  "soort": "Dustly",
+  "blok": "rond",
+  "attributen": "the pink dust cloud around it and the darker lumps in its body",
+  "gezicht": "the open mouth with its small teeth",
+  "notitie": "Losse stofwolk; rond-recept gekozen (Gastly-achtige bol met gezicht)."
+ },
+ {
+  "soort": "Hauntflare",
+  "blok": "voorwerp",
+  "blok_tekst": "we look down on the top of its round body, so the top of the ball is the biggest part of the picture; the ring around it is now a flat curve low around the ball; its face sits low on the front of the ball, looking left and slightly up at us; its flame jets point backwards away from us, to the upper right; its two loose flame hands float at its sides",
+  "attributen": "the brown ring around it, the flame jets and the two loose flame hands",
+  "gezicht": "the wide grin with its orange teeth",
+  "notitie": "Bol met ring en jets: voorwerp-recept (Sputnot) i.p.v. rond, omdat er veel uitsteekt."
+ },
+ {
+  "soort": "Gengas",
+  "blok": "rond",
+  "attributen": "the pointed ears on top, the thin wisps on its back and the grey rocks floating around it",
+  "gezicht": "the wide grin with its white teeth"
+ },
+ {
+  "soort": "Rufflet (regional)",
+  "blok": "rechtop",
+  "kruin": "with the red crest feather lying back over it",
+  "attributen": "the red crest feather on top of its head, the grey wings and the yellow feet",
+  "gezicht": "the small dark beak"
+ },
+ {
+  "soort": "Harpiary",
+  "blok": "rechtop",
+  "kruin": "with its dark spiky crest standing up on it",
+  "attributen": "the dark spiky crest on its head, the dark band across its chest, the white belly and the grey feet with dark claws",
+  "gezicht": "the dark grey hooked beak"
+ },
+ {
+  "soort": "Gloom (regional)",
+  "blok": "rechtop",
+  "draai": true,
+  "kruin": "with the black lava rock with its glowing orange cracks on it",
+  "attributen": "the black lava rock with orange cracks on its head, the olive strands with orange tips hanging down on both sides, and the orange lava running from its mouth",
+  "gezicht": "the open mouth with the orange lava inside",
+  "ogen": "The closed eyes stay thin lines, as in my image."
+ },
+ {
+  "soort": "Vileplume (regional)",
+  "blok": "rechtop",
+  "draai": true,
+  "kruin": "with the big red flower on it, so we see the top of the flower",
+  "attributen": "the big red flower with its orange center on top of its head, the small arms and the long thin pale legs",
+  "gezicht": "the small smiling mouth",
+  "notitie": "Lange dunne poten botsen met de rechtop-zin 'legs hidden under its belly'; benen in attributen gezet zodat ze blijven. Ogen zijn dichte streepjes.",
+  "ogen": "The closed eyes stay thin lines, as in my image."
+ },
+ {
+  "soort": "Baltoy (regional)",
+  "blok": "voorwerp",
+  "blok_tekst": "we look down on the top of its stone body, so the carved top is the biggest part of the picture; the carved bands around its body are now curves low on the body; its eyes sit on the front, looking left and slightly up at us; its two thin stone arms still hang down at its sides",
+  "attributen": "the carved pattern on its top, the two thin stone arms and the pointed bottom",
+  "gezicht": "the red line around its eyes",
+  "model": "baltoy_regional/af/baltoy_regional.png",
+  "model_crop": [
+   0,
+   0,
+   64,
+   64
+  ],
+  "notitie": "Voorwerp zonder bovenaanzicht (HOEK_REGELS §5): model = de front zelf, zoals het originele Baltoy-icoon. Jordi, 7 dec: \"Baltoy gewoon gelijk trekken zoveel mogelijk\". Kijkhoekmodel h_a.png vervallen."
+ },
+ {
+  "soort": "Claydol (regional)",
+  "blok": "voorwerp",
+  "blok_tekst": "we look down on the top of its stone head, so the top of the head with its ring of knobs is the biggest part of the picture; the red band is now a curve low on the head, just above its eyes; its eyes sit low on the front of the head, looking left and slightly up at us; its body sits under its head, partly hidden; its two stone staffs still float at its sides",
+  "attributen": "the ring of knobs around its head with the point on top, the red marks on its body and the two loose stone staffs with red bands",
+  "gezicht": "the red band above its eyes"
+ },
+ {
+  "soort": "Swablu (regional)",
+  "blok": "zwevend",
+  "kruin": "with its two yellow spark-shaped antennae standing up on it",
+  "attributen": "the two yellow spark-shaped antennae and the grey cloud it sits on",
+  "gezicht": "the grey beak"
+ },
+ {
+  "soort": "Altaria (regional)",
+  "blok": "zwevend",
+  "kruin": "with the purple lightning crest branching up from it",
+  "attributen": "the purple lightning crest on its head, the purple neck, and the dark blue storm-cloud wings and body with light blue lightning lines",
+  "gezicht": "the purple beak",
+  "notitie": "Wolkenvleugels staan aan beide kanten omhoog; bewust geen deel, het is het silhouet van de wolk."
+ },
+ {
+  "soort": "Oricorio (cumbia)",
+  "blok": "rechtop",
+  "draai": true,
+  "kruin": "with the colorful flower on it",
+  "attributen": "the colorful flower on its head, the wide blue frilled feather skirt with white rows and small yellow, red and green ribbons, and the pink feet",
+  "gezicht": "the pink beak"
+ },
+ {
+  "soort": "Oricorio (tango)",
+  "blok": "rechtop",
+  "kruin": "with the round bun at the back of it",
+  "deel": "the far wing, which is raised high in my image, is now folded down, so it hangs closed along its side",
+  "attributen": "the round bun on the back of its head, the red ragged fringe around its lower body and the pink legs",
+  "gezicht": "the pink beak"
+ },
+ {
+  "soort": "Oricorio (samba)",
+  "blok": "rechtop",
+  "kruin": "with its big green and yellow feather headdress standing up behind its head, so its whole face is in front of it",
+  "deel": "the far wing, which is raised in my image, is now folded down, so it hangs closed along its side",
+  "attributen": "the big green and yellow feather headdress, the yellow feather collar and the green wings with yellow and blue tips",
+  "gezicht": "the pink beak"
+ },
+ {
+  "soort": "Lotad (gaucho)",
+  "blok": "viervoeter",
+  "kruin": "with the wide brown gaucho hat on it",
+  "rug": "with the ragged poncho over it",
+  "attributen": "the wide brown hat and the ragged olive poncho",
+  "gezicht": "the yellow beak",
+  "notitie": "Twijfel viervoeter/liggend: kop en lijf zijn één geheel onder de hoed; poten nauwelijks zichtbaar. Hoed bedekt de kruin, dus 'top of its head' wordt de hoed."
+ },
+ {
+  "soort": "Lombre (gaucho)",
+  "blok": "rechtop",
+  "kruin": "with the wide hat on it",
+  "attributen": "the wide hat with its dark band, the olive poncho and the clenched fist",
+  "gezicht": "the pale yellow bill"
+ },
+ {
+  "soort": "Ludicolo (gaucho)",
+  "blok": "rechtop",
+  "kruin": "with the tall hat with its wide brim on it",
+  "attributen": "the tall hat with its wide brim and olive band, the poncho with its zigzag lines, and the olive arms",
+  "gezicht": "the yellow bill"
+ },
+ {
+  "soort": "Mr. Prime",
+  "blok": "rechtop",
+  "kruin": "with its dark hat and the two hooked hair points sticking out on both sides",
+  "deel": "instead of the lunge in my image, it now stands on both feet in a simple upright stance, still holding its cane",
+  "attributen": "the dark hat, the two hooked hair points at the sides, the white belly and the cane in its hand",
+  "gezicht": "the dark mustache"
+ },
+ {
+  "soort": "Jynx (regional)",
+  "blok": "rechtop",
+  "draai": true,
+  "kruin": "with its long brown hair falling down over its back",
+  "deel": "the far wing, which is raised in my image, is now lowered, so it hangs closed along its side",
+  "attributen": "the long brown hair, the orange feathered wings and the orange feather dress",
+  "gezicht": "the dark red lips"
+ },
+ {
+  "soort": "Poliwhirl (regional)",
+  "blok": "rechtop",
+  "draai": true,
+  "rug": "with the ice crystals on it",
+  "attributen": "the red spiral on its belly, the pale ice crystals with red specks on its back and limbs, and the icy fists",
+  "gezicht": "the red mouth line"
+ },
+ {
+  "soort": "Poliwrath (regional)",
+  "blok": "rechtop",
+  "draai": true,
+  "rug": "with the ice crystals on it",
+  "attributen": "the red spiral on its belly, the ice crystals with red specks on its shoulders and legs, and the two big icy fists",
+  "gezicht": "the red mouth line"
+ },
+ {
+  "soort": "Hitmonlee (regional)",
+  "blok": "rechtop",
+  "deel": "instead of the overhead kick in my image, it now stands on both feet in a simple fighting stance",
+  "attributen": "the glowing orange glass body and the long ringed legs",
+  "gezicht": "the narrow eyes on the front of its body",
+  "notitie": "Actiepose (omhaal) teruggezet; ogen zijn klein en vaag in de front, risico dat Gemini een gewoon gezicht verzint."
+ },
+ {
+  "soort": "Hitmonchan (regional)",
+  "blok": "rechtop",
+  "deel": "instead of the uppercut in my image, it now stands in a simple boxing stance with both fists in front of it",
+  "attributen": "the blocky ice body, the jagged ice head and the two cube-shaped ice fists",
+  "gezicht": "the narrow eyes"
+ },
+ {
+  "soort": "DJ Rotom",
+  "blok": "voorwerp",
+  "blok_tekst": "we look down on the top of its speaker body, so the top of the speakers is the biggest part of the picture; its face sits on the front of the middle part, looking left and slightly up at us; the lightning bolt on its head points up and tilts backwards away from us, to the upper right",
+  "attributen": "the black speakers at both sides, the green glow around its outline, the green level bars on its chest and the green lightning bolt on its head",
+  "gezicht": "the small smiling mouth"
+ },
+ {
+  "soort": "Regiaqua",
+  "blok": "voorwerp",
+  "blok_tekst": "we look down on the top of its whirlpool body, so the swirling open top is the biggest part of the picture; its glowing dots sit on the front of the whirlpool, facing left and slightly up at us; its two water arms still float loose at its sides",
+  "attributen": "the two floating water arms and the pointed bottom of the whirlpool",
+  "gezicht": "the seven glowing cyan dots",
+  "mv": true,
+  "ogen": "It has no eyes: the dots are its face, as in my image; do not add eyes."
+ },
+ {
+  "soort": "Regicosmo",
+  "blok": "voorwerp",
+  "blok_tekst": "we look down on the top of its big planet body, so the top of the planet is the biggest part of the picture; the brown band is now a curve low on the planet; its glowing dots sit low on the front, facing left; the small planets and stones still float loose around it",
+  "attributen": "the brown band on the big planet, the small ringed planet, the pale blue moon, the grey moon and the three small stones floating around it",
+  "gezicht": "the seven glowing cyan dots",
+  "mv": true,
+  "ogen": "It has no eyes: the dots are its face, as in my image; do not add eyes."
+ },
+ {
+  "soort": "Kunturay",
+  "blok": "zwevend",
+  "draai": true,
+  "attributen": "the white feather collar under its head, the wide golden wings with red and dark feather tips, and the red claws",
+  "gezicht": "the bare red head with its pale hooked beak",
+  "notitie": "Gespreide vleugels (zonvorm) horen bij het ontwerp; geen deel. Risico dat 'seen from above' de vleugels plat over de rug legt."
+ },
+ {
+  "soort": "Pumakay",
+  "blok": "viervoeter",
+  "kruin": "with the stepped crown of its face plate standing up on it",
+  "rug": "with the golden stepped mantle over it",
+  "attributen": "the stepped crown, the golden stepped mantle, the purple stripes on its legs and the two green leaf-ribbon tails rising up behind it",
+  "gezicht": "the cream Inca face plate"
+ },
+ {
+  "soort": "Mamallpa",
+  "blok": "rechtop",
+  "kruin": "with the white snow cap on it",
+  "attributen": "the white snow cap, the mantle with its bands of red, ochre and teal, and the arm reaching forward",
+  "gezicht": "the grey stone mask face",
+  "geen_voeten": true
+ }
+]

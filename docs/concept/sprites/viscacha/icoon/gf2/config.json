@@ -1,0 +1,43 @@
+{
+ "front": "docs/concept/sprites/viscacha/af/viscacha.png",
+ "model": "docs/concept/sprites/viscacha/af/viscacha.png",
+ "model_crop": [
+  0,
+  0,
+  64,
+  64
+ ],
+ "uit": "docs/concept/sprites/viscacha/icoon/gf2",
+ "kleurcfg": {
+  "pal": 2,
+  "donker_marge": 90,
+  "hoofd": [
+   [
+    238,
+    184,
+    100
+   ],
+   [
+    252,
+    232,
+    98
+   ]
+  ],
+  "hoofd_gewicht": 5,
+  "pal_reden": "pal2: hoofdkleur geel (staartpunt, wang) + zandbruin lijf; pal2 heeft geel 8/9 en bruin 6/7, zoals het goedgekeurde icoon"
+ },
+ "ogen": [
+  [
+   14,
+   12,
+   3,
+   4
+  ]
+ ],
+ "omlijn_uniform": true,
+ "verdik": {
+  "min": 3,
+  "marge": 1.15,
+  "uitsluit": []
+ }
+}

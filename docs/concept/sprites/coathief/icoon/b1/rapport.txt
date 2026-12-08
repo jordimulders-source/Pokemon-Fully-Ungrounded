@@ -1,0 +1,320 @@
+front docs/concept/sprites/coathief/af/coathief.png hoogte 62, doel icoon 24.3
+palet pal5; fout per palet: pal0=0.1 pal1=0.1 pal2=0.0 pal3=0.0 pal4=0.2 pal5=0.0
+    244,236,218 ( 25 px) -> grijs      idx  3 255,255,255
+      176,74,44 (  2 px) -> rood       idx 10 213,98,65
+      140,36,24 (  2 px) -> rood       idx 14 98,98,90
+    214,192,152 ( 60 px) -> vast       idx  2 189,189,180
+    224,166,100 ( 25 px) -> vast       idx  7 238,197,139
+    176,150,112 ( 20 px) -> vast       idx  7 238,197,139
+     188,124,62 (103 px) -> vast       idx  7 238,197,139
+      120,96,68 ( 24 px) -> vast       idx 14 98,98,90
+      142,82,38 (165 px) -> vast       idx  6 180,131,90
+       88,92,98 ( 82 px) -> vast       idx  1 123,123,123
+       56,58,62 (190 px) -> vast       idx 14 98,98,90
+       92,44,28 (164 px) -> vast       idx  6 180,131,90
+       32,33,36 (166 px) -> vast       idx 15 65,65,65
+       16,15,16 (232 px) -> vast       idx 15 65,65,65
+front-index -> icoonindex: {1: 15, 2: 15, 3: 14, 4: 1, 5: 6, 6: 6, 7: 7, 8: 7, 9: 2, 10: 3, 11: 14, 12: 10, 13: 14, 14: 7}
+
+== variant A {'kop': 1.13}
+S 0.405 fase 0,0: h 22 recht 0.40 trapjes 33
+S 0.405 fase 0,0.33000000000000007: h 23 recht 0.37 trapjes 31
+S 0.405 fase 0,0.6699999999999999: h 23 recht 0.40 trapjes 34
+S 0.405 fase 0.33000000000000007,0: h 23 recht 0.41 trapjes 33
+S 0.405 fase 0.33000000000000007,0.33000000000000007: h 23 recht 0.38 trapjes 33
+S 0.405 fase 0.33000000000000007,0.6699999999999999: h 22 recht 0.52 trapjes 29
+S 0.405 fase 0.6699999999999999,0: h 23 recht 0.34 trapjes 37
+S 0.405 fase 0.6699999999999999,0.33000000000000007: h 22 recht 0.49 trapjes 29
+S 0.405 fase 0.6699999999999999,0.6699999999999999: h 24 recht 0.46 trapjes 31
+S 0.410 fase 0,0: h 23 recht 0.32 trapjes 34
+S 0.410 fase 0,0.33000000000000007: h 24 recht 0.38 trapjes 33
+S 0.410 fase 0,0.6699999999999999: h 22 recht 0.31 trapjes 38
+S 0.410 fase 0.33000000000000007,0: h 23 recht 0.44 trapjes 30
+S 0.410 fase 0.33000000000000007,0.33000000000000007: h 23 recht 0.53 trapjes 23
+S 0.410 fase 0.33000000000000007,0.6699999999999999: h 24 recht 0.48 trapjes 33
+S 0.410 fase 0.6699999999999999,0: h 22 recht 0.36 trapjes 33
+S 0.410 fase 0.6699999999999999,0.33000000000000007: h 24 recht 0.45 trapjes 30
+S 0.410 fase 0.6699999999999999,0.6699999999999999: h 23 recht 0.45 trapjes 33
+S 0.415 fase 0,0: h 24 recht 0.57 trapjes 29
+S 0.415 fase 0,0.33000000000000007: h 24 recht 0.56 trapjes 26
+S 0.415 fase 0,0.6699999999999999: h 24 recht 0.33 trapjes 35
+S 0.415 fase 0.33000000000000007,0: h 24 recht 0.41 trapjes 29
+S 0.415 fase 0.33000000000000007,0.33000000000000007: h 24 recht 0.52 trapjes 28
+S 0.415 fase 0.33000000000000007,0.6699999999999999: h 22 recht 0.38 trapjes 33
+S 0.415 fase 0.6699999999999999,0: h 24 recht 0.34 trapjes 34
+S 0.415 fase 0.6699999999999999,0.33000000000000007: h 24 recht 0.46 trapjes 33
+S 0.415 fase 0.6699999999999999,0.6699999999999999: h 23 recht 0.38 trapjes 33
+S 0.420 fase 0,0: h 24 recht 0.49 trapjes 27
+S 0.420 fase 0,0.33000000000000007: h 24 recht 0.31 trapjes 33
+S 0.420 fase 0,0.6699999999999999: h 23 recht 0.49 trapjes 28
+S 0.420 fase 0.33000000000000007,0: h 24 recht 0.43 trapjes 33
+S 0.420 fase 0.33000000000000007,0.33000000000000007: h 23 recht 0.53 trapjes 34
+S 0.420 fase 0.33000000000000007,0.6699999999999999: h 23 recht 0.36 trapjes 33
+S 0.420 fase 0.6699999999999999,0: h 24 recht 0.57 trapjes 30
+S 0.420 fase 0.6699999999999999,0.33000000000000007: h 24 recht 0.43 trapjes 36
+S 0.420 fase 0.6699999999999999,0.6699999999999999: h 25 recht 0.33 trapjes 36
+S 0.425 fase 0,0: h 24 recht 0.56 trapjes 27
+S 0.425 fase 0,0.33000000000000007: h 24 recht 0.38 trapjes 32
+S 0.425 fase 0,0.6699999999999999: h 24 recht 0.44 trapjes 32
+S 0.425 fase 0.33000000000000007,0: h 24 recht 0.51 trapjes 33
+S 0.425 fase 0.33000000000000007,0.33000000000000007: h 25 recht 0.36 trapjes 37
+S 0.425 fase 0.33000000000000007,0.6699999999999999: h 25 recht 0.42 trapjes 36
+S 0.425 fase 0.6699999999999999,0: h 24 recht 0.46 trapjes 30
+S 0.425 fase 0.6699999999999999,0.33000000000000007: h 25 recht 0.43 trapjes 30
+S 0.425 fase 0.6699999999999999,0.6699999999999999: h 25 recht 0.50 trapjes 27
+S 0.435 fase 0,0: h 25 recht 0.41 trapjes 34
+S 0.435 fase 0,0.33000000000000007: h 25 recht 0.50 trapjes 31
+S 0.435 fase 0,0.6699999999999999: h 25 recht 0.55 trapjes 28
+S 0.435 fase 0.33000000000000007,0: h 25 recht 0.34 trapjes 32
+S 0.435 fase 0.33000000000000007,0.33000000000000007: h 25 recht 0.43 trapjes 29
+S 0.435 fase 0.33000000000000007,0.6699999999999999: h 26 recht 0.47 trapjes 33
+S 0.435 fase 0.6699999999999999,0: h 25 recht 0.34 trapjes 35
+S 0.435 fase 0.6699999999999999,0.33000000000000007: h 25 recht 0.46 trapjes 35
+S 0.435 fase 0.6699999999999999,0.6699999999999999: h 24 recht 0.48 trapjes 28
+OK   formaat 32x64, modus P | (32, 64) P
+OK   palet = een icoonpalet (pal0-5) | pal[5]
+OK   hoogte past bij fronthoogte (±3) | 24 (doel ±24, front 62)
+OK   breedte 16-27 | 22
+OK   onderkant y 27-30 | 29
+OK   midden x 14.5-16.5 | 15.5
+OK   kleuren 6-11 | 8
+OK   omlijning dicht (>=95% randpixels donker) | 1.00
+OK   omlijning boven donkerder dan onder | boven 65, onder 95
+OK   binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.200
+NEE  niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.31
+NEE  rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 33.3
+NEE  kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 5
+OK   frame 2: voeten op dezelfde rij | 29 -> 29
+OK   frame 2: bovenkant hooguit 2 px verschoven | 1
+NEE  frame 2: 10-50% anders (kleine handeling) | 0.04
+OK   pose = front (silhouet-IoU >= 0.55) | 0.70
+13/17 automatisch; handmatig: zie EISEN_ICOON.md punt 2
+recht 0.31  trapjes/100 rand 33.3
+
+ingrepen: 11,21 oog 1-op-1; 12,21 oog 1-op-1; 11,22 oog 1-op-1; 12,22 oog 1-op-1; 14,16 los weg; 5,24 los weg; 21,26 los weg; 14,28 los weg; 15,29 los weg; 24,5 omlijning; 25,5 omlijning; 26,5 omlijning; 23,6 omlijning; 25,6 omlijning; 23,7 omlijning; 24,7 omlijning; 26,7 omlijning; 27,7 omlijning; 26,10 omlijning; 27,10 omlijning; 27,11 omlijning; 26,12 omlijning; 25,13 omlijning; 27,13 omlijning; 25,14 omlijning; 27,14 omlijning; 25,15 omlijning; 24,16 omlijning; 26,16 omlijning; 9,17 omlijning; 13,17 omlijning; 14,17 omlijning; 15,17 omlijning; 19,17 omlijning; 20,17 omlijning; 21,17 omlijning; 22,17 omlijning; 23,17 omlijning; 25,17 omlijning; 9,18 omlijning; 16,18 omlijning; 17,18 omlijning; 18,18 omlijning; 25,18 omlijning; 8,19 omlijning; 24,19 omlijning; 8,20 omlijning; 24,20 omlijning; 8,21 omlijning; 24,21 omlijning; 7,22 omlijning; 24,22 omlijning; 6,23 omlijning; 20,23 omlijning; 24,23 omlijning; 6,24 omlijning; 9,24 omlijning; 10,24 omlijning; 19,24 omlijning; 21,24 omlijning; 24,24 omlijning; 6,25 omlijning; 7,25 omlijning; 8,25 omlijning; 11,25 omlijning; 14,25 omlijning; 15,25 omlijning; 18,25 omlijning; 21,25 omlijning; 22,25 omlijning; 24,25 omlijning; 12,26 omlijning; 13,26 omlijning; 16,26 omlijning; 18,26 omlijning; 23,26 omlijning; 25,26 omlijning; 15,27 omlijning; 17,27 omlijning; 18,27 omlijning; 23,27 omlijning; 25,27 omlijning; 15,28 omlijning; 16,28 omlijning; 23,28 omlijning; 24,28 omlijning; 0,0 gekozen S 0.420 fase 0,0.33000000000000007; factoren {'staart': 1.0, 'kop': 1.13, 'voorpoten': 0.71, 'achterpoten': 0.79, 'lijf': 1.0}
+ 6 .......................fff......
+ 7 ......................f2f2f.....
+ 8 ......................ff.ff.....
+ 9 ......................ff.ff.....
+10 .........................ff.....
+11 .........................ff.....
+12 .........................ff.....
+13 .........................ff.....
+14 ........................f2f.....
+15 ........................f7f.....
+16 ........................fff.....
+17 .........fff...........f2f......
+18 ........ef1eeee...eeeeefe.......
+19 ........e1eefffeee777766e.......
+20 .......eeeeeeff76777766e........
+21 .......eeefeff776777666e........
+22 .......eee3eff766766666e........
+23 ......e11eaaf7766666666e........
+24 .....e11efff7766666e666e........
+25 .....effeef6766666e.e66e........
+26 .....eee..ef6ee66e..eefe........
+27 ...........ee..efe....efe.......
+28 ..............efee....efe.......
+29 ..............ee......ee........
+
+== variant B {'kop': 1.25}
+S 0.405 fase 0,0: h 22 recht 0.47 trapjes 34
+S 0.405 fase 0,0.33000000000000007: h 23 recht 0.32 trapjes 34
+S 0.405 fase 0,0.6699999999999999: h 23 recht 0.46 trapjes 33
+S 0.405 fase 0.33000000000000007,0: h 23 recht 0.47 trapjes 33
+S 0.405 fase 0.33000000000000007,0.33000000000000007: h 23 recht 0.39 trapjes 33
+S 0.405 fase 0.33000000000000007,0.6699999999999999: h 22 recht 0.58 trapjes 30
+S 0.405 fase 0.6699999999999999,0: h 23 recht 0.45 trapjes 33
+S 0.405 fase 0.6699999999999999,0.33000000000000007: h 22 recht 0.49 trapjes 30
+S 0.405 fase 0.6699999999999999,0.6699999999999999: h 24 recht 0.51 trapjes 30
+S 0.410 fase 0,0: h 23 recht 0.23 trapjes 38
+S 0.410 fase 0,0.33000000000000007: h 24 recht 0.36 trapjes 36
+S 0.410 fase 0,0.6699999999999999: h 22 recht 0.46 trapjes 33
+S 0.410 fase 0.33000000000000007,0: h 23 recht 0.40 trapjes 30
+S 0.410 fase 0.33000000000000007,0.33000000000000007: h 23 recht 0.55 trapjes 25
+S 0.410 fase 0.33000000000000007,0.6699999999999999: h 24 recht 0.57 trapjes 31
+S 0.410 fase 0.6699999999999999,0: h 22 recht 0.34 trapjes 36
+S 0.410 fase 0.6699999999999999,0.33000000000000007: h 24 recht 0.46 trapjes 34
+S 0.410 fase 0.6699999999999999,0.6699999999999999: h 23 recht 0.57 trapjes 30
+S 0.415 fase 0,0: h 24 recht 0.48 trapjes 31
+S 0.415 fase 0,0.33000000000000007: h 24 recht 0.59 trapjes 25
+S 0.415 fase 0,0.6699999999999999: h 24 recht 0.45 trapjes 32
+S 0.415 fase 0.33000000000000007,0: h 24 recht 0.40 trapjes 32
+S 0.415 fase 0.33000000000000007,0.33000000000000007: h 24 recht 0.51 trapjes 30
+S 0.415 fase 0.33000000000000007,0.6699999999999999: h 22 recht 0.50 trapjes 31
+S 0.415 fase 0.6699999999999999,0: h 24 recht 0.30 trapjes 38
+S 0.415 fase 0.6699999999999999,0.33000000000000007: h 24 recht 0.43 trapjes 35
+S 0.415 fase 0.6699999999999999,0.6699999999999999: h 23 recht 0.45 trapjes 32
+S 0.420 fase 0,0: h 24 recht 0.47 trapjes 28
+S 0.420 fase 0,0.33000000000000007: h 24 recht 0.46 trapjes 31
+S 0.420 fase 0,0.6699999999999999: h 23 recht 0.43 trapjes 28
+S 0.420 fase 0.33000000000000007,0: h 24 recht 0.41 trapjes 35
+S 0.420 fase 0.33000000000000007,0.33000000000000007: h 23 recht 0.60 trapjes 30
+S 0.420 fase 0.33000000000000007,0.6699999999999999: h 23 recht 0.39 trapjes 33
+S 0.420 fase 0.6699999999999999,0: h 24 recht 0.47 trapjes 36
+S 0.420 fase 0.6699999999999999,0.33000000000000007: h 24 recht 0.47 trapjes 35
+S 0.420 fase 0.6699999999999999,0.6699999999999999: h 25 recht 0.37 trapjes 35
+S 0.425 fase 0,0: h 24 recht 0.45 trapjes 33
+S 0.425 fase 0,0.33000000000000007: h 24 recht 0.46 trapjes 28
+S 0.425 fase 0,0.6699999999999999: h 24 recht 0.45 trapjes 33
+S 0.425 fase 0.33000000000000007,0: h 24 recht 0.45 trapjes 34
+S 0.425 fase 0.33000000000000007,0.33000000000000007: h 25 recht 0.52 trapjes 33
+S 0.425 fase 0.33000000000000007,0.6699999999999999: h 25 recht 0.34 trapjes 38
+S 0.425 fase 0.6699999999999999,0: h 24 recht 0.37 trapjes 35
+S 0.425 fase 0.6699999999999999,0.33000000000000007: h 25 recht 0.50 trapjes 31
+S 0.425 fase 0.6699999999999999,0.6699999999999999: h 25 recht 0.48 trapjes 31
+S 0.435 fase 0,0: h 25 recht 0.52 trapjes 31
+S 0.435 fase 0,0.33000000000000007: h 25 recht 0.47 trapjes 34
+S 0.435 fase 0,0.6699999999999999: h 25 recht 0.49 trapjes 31
+S 0.435 fase 0.33000000000000007,0: h 25 recht 0.44 trapjes 32
+S 0.435 fase 0.33000000000000007,0.33000000000000007: h 25 recht 0.42 trapjes 33
+S 0.435 fase 0.33000000000000007,0.6699999999999999: h 26 recht 0.43 trapjes 34
+S 0.435 fase 0.6699999999999999,0: h 25 recht 0.45 trapjes 32
+S 0.435 fase 0.6699999999999999,0.33000000000000007: h 25 recht 0.48 trapjes 36
+S 0.435 fase 0.6699999999999999,0.6699999999999999: h 24 recht 0.43 trapjes 31
+OK   formaat 32x64, modus P | (32, 64) P
+OK   palet = een icoonpalet (pal0-5) | pal[5]
+OK   hoogte past bij fronthoogte (±3) | 24 (doel ±24, front 62)
+OK   breedte 16-27 | 24
+OK   onderkant y 27-30 | 29
+OK   midden x 14.5-16.5 | 15.5
+OK   kleuren 6-11 | 8
+OK   omlijning dicht (>=95% randpixels donker) | 1.00
+OK   omlijning boven donkerder dan onder | boven 65, onder 95
+OK   binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.224
+NEE  niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.30
+NEE  rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 37.5
+NEE  kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 7
+OK   frame 2: voeten op dezelfde rij | 29 -> 29
+OK   frame 2: bovenkant hooguit 2 px verschoven | 1
+NEE  frame 2: 10-50% anders (kleine handeling) | 0.03
+OK   pose = front (silhouet-IoU >= 0.55) | 0.78
+13/17 automatisch; handmatig: zie EISEN_ICOON.md punt 2
+recht 0.30  trapjes/100 rand 37.5
+
+ingrepen: 11,20 oog 1-op-1; 12,20 oog 1-op-1; 11,21 oog 1-op-1; 12,21 oog 1-op-1; 4,24 los weg; 11,25 los weg; 21,26 los weg; 24,5 omlijning; 25,5 omlijning; 27,5 omlijning; 23,6 omlijning; 25,6 omlijning; 27,6 omlijning; 23,7 omlijning; 26,7 omlijning; 26,8 omlijning; 26,9 omlijning; 28,9 omlijning; 26,10 omlijning; 28,10 omlijning; 26,11 omlijning; 26,12 omlijning; 26,13 omlijning; 27,13 omlijning; 25,14 omlijning; 25,15 omlijning; 20,16 omlijning; 21,16 omlijning; 26,16 omlijning; 9,17 omlijning; 17,17 omlijning; 18,17 omlijning; 19,17 omlijning; 22,17 omlijning; 23,17 omlijning; 26,17 omlijning; 8,18 omlijning; 25,18 omlijning; 8,19 omlijning; 24,19 omlijning; 8,20 omlijning; 25,20 omlijning; 8,21 omlijning; 25,21 omlijning; 6,22 omlijning; 7,22 omlijning; 25,22 omlijning; 5,23 omlijning; 11,23 omlijning; 20,23 omlijning; 24,23 omlijning; 5,24 omlijning; 9,24 omlijning; 10,24 omlijning; 12,24 omlijning; 19,24 omlijning; 21,24 omlijning; 24,24 omlijning; 5,25 omlijning; 6,25 omlijning; 7,25 omlijning; 8,25 omlijning; 12,25 omlijning; 14,25 omlijning; 15,25 omlijning; 19,25 omlijning; 21,25 omlijning; 22,25 omlijning; 23,25 omlijning; 25,25 omlijning; 16,26 omlijning; 18,26 omlijning; 19,26 omlijning; 24,26 omlijning; 25,26 omlijning; 15,27 omlijning; 17,27 omlijning; 23,27 omlijning; 25,27 omlijning; 15,28 omlijning; 16,28 omlijning; 23,28 omlijning; 24,28 omlijning; 0,0 gekozen S 0.415 fase 0.6699999999999999,0; factoren {'staart': 1.0, 'kop': 1.25, 'voorpoten': 0.71, 'achterpoten': 0.79, 'lijf': 1.0}
+ 6 .......................ffff.....
+ 7 ......................f2f2f.....
+ 8 ......................ff.f2f....
+ 9 ......................ff.fef....
+10 .........................f2f....
+11 .........................f2f....
+12 .........................fff....
+13 .........................fff....
+14 .........................ff.....
+15 ........................f1f.....
+16 .........fff.ff.........f2f.....
+17 ........ff1effff...ff..f2f......
+18 ........e11efff6eee76eeefe......
+19 .......eeeeeeff776777766e.......
+20 .......eeeeeeff77677766e........
+21 .......eee3eeff766776666e.......
+22 .......e1eaaff7766766666e.......
+23 .....ee1eeeff77666766666e.......
+24 ....e1feffef7766666e666e........
+25 ....efffee.e666666e.e66e........
+26 ....eeee...eeee666e.eeefe.......
+27 ...............efee....ee.......
+28 ..............efe.....efe.......
+29 ..............ee......ee........
+
+== variant C {'kop': 1.4}
+S 0.405 fase 0,0: h 22 recht 0.54 trapjes 32
+S 0.405 fase 0,0.33000000000000007: h 23 recht 0.46 trapjes 30
+S 0.405 fase 0,0.6699999999999999: h 23 recht 0.38 trapjes 36
+S 0.405 fase 0.33000000000000007,0: h 23 recht 0.46 trapjes 36
+S 0.405 fase 0.33000000000000007,0.33000000000000007: h 23 recht 0.49 trapjes 33
+S 0.405 fase 0.33000000000000007,0.6699999999999999: h 22 recht 0.45 trapjes 33
+S 0.405 fase 0.6699999999999999,0: h 23 recht 0.47 trapjes 33
+S 0.405 fase 0.6699999999999999,0.33000000000000007: h 22 recht 0.58 trapjes 27
+S 0.405 fase 0.6699999999999999,0.6699999999999999: h 24 recht 0.48 trapjes 29
+S 0.410 fase 0,0: h 23 recht 0.37 trapjes 37
+S 0.410 fase 0,0.33000000000000007: h 24 recht 0.37 trapjes 35
+S 0.410 fase 0,0.6699999999999999: h 22 recht 0.39 trapjes 37
+S 0.410 fase 0.33000000000000007,0: h 23 recht 0.48 trapjes 33
+S 0.410 fase 0.33000000000000007,0.33000000000000007: h 23 recht 0.40 trapjes 28
+S 0.410 fase 0.33000000000000007,0.6699999999999999: h 24 recht 0.44 trapjes 33
+S 0.410 fase 0.6699999999999999,0: h 22 recht 0.54 trapjes 33
+S 0.410 fase 0.6699999999999999,0.33000000000000007: h 24 recht 0.47 trapjes 31
+S 0.410 fase 0.6699999999999999,0.6699999999999999: h 23 recht 0.44 trapjes 33
+S 0.415 fase 0,0: h 24 recht 0.40 trapjes 36
+S 0.415 fase 0,0.33000000000000007: h 24 recht 0.48 trapjes 27
+S 0.415 fase 0,0.6699999999999999: h 24 recht 0.50 trapjes 34
+S 0.415 fase 0.33000000000000007,0: h 24 recht 0.35 trapjes 33
+S 0.415 fase 0.33000000000000007,0.33000000000000007: h 24 recht 0.42 trapjes 31
+S 0.415 fase 0.33000000000000007,0.6699999999999999: h 22 recht 0.57 trapjes 29
+S 0.415 fase 0.6699999999999999,0: h 24 recht 0.33 trapjes 35
+S 0.415 fase 0.6699999999999999,0.33000000000000007: h 24 recht 0.40 trapjes 33
+S 0.415 fase 0.6699999999999999,0.6699999999999999: h 23 recht 0.54 trapjes 32
+S 0.420 fase 0,0: h 24 recht 0.43 trapjes 30
+S 0.420 fase 0,0.33000000000000007: h 24 recht 0.53 trapjes 28
+S 0.420 fase 0,0.6699999999999999: h 23 recht 0.34 trapjes 36
+S 0.420 fase 0.33000000000000007,0: h 24 recht 0.34 trapjes 33
+S 0.420 fase 0.33000000000000007,0.33000000000000007: h 23 recht 0.66 trapjes 28
+S 0.420 fase 0.33000000000000007,0.6699999999999999: h 23 recht 0.33 trapjes 36
+S 0.420 fase 0.6699999999999999,0: h 24 recht 0.52 trapjes 30
+S 0.420 fase 0.6699999999999999,0.33000000000000007: h 24 recht 0.50 trapjes 35
+S 0.420 fase 0.6699999999999999,0.6699999999999999: h 25 recht 0.34 trapjes 39
+S 0.425 fase 0,0: h 24 recht 0.57 trapjes 29
+S 0.425 fase 0,0.33000000000000007: h 24 recht 0.54 trapjes 30
+S 0.425 fase 0,0.6699999999999999: h 24 recht 0.33 trapjes 36
+S 0.425 fase 0.33000000000000007,0: h 24 recht 0.53 trapjes 31
+S 0.425 fase 0.33000000000000007,0.33000000000000007: h 25 recht 0.51 trapjes 33
+S 0.425 fase 0.33000000000000007,0.6699999999999999: h 25 recht 0.32 trapjes 39
+S 0.425 fase 0.6699999999999999,0: h 24 recht 0.52 trapjes 30
+S 0.425 fase 0.6699999999999999,0.33000000000000007: h 25 recht 0.51 trapjes 34
+S 0.425 fase 0.6699999999999999,0.6699999999999999: h 25 recht 0.40 trapjes 32
+S 0.435 fase 0,0: h 25 recht 0.40 trapjes 36
+S 0.435 fase 0,0.33000000000000007: h 25 recht 0.36 trapjes 36
+S 0.435 fase 0,0.6699999999999999: h 25 recht 0.64 trapjes 28
+S 0.435 fase 0.33000000000000007,0: h 25 recht 0.36 trapjes 37
+S 0.435 fase 0.33000000000000007,0.33000000000000007: h 25 recht 0.43 trapjes 32
+S 0.435 fase 0.33000000000000007,0.6699999999999999: h 26 recht 0.51 trapjes 31
+S 0.435 fase 0.6699999999999999,0: h 25 recht 0.38 trapjes 37
+S 0.435 fase 0.6699999999999999,0.33000000000000007: h 25 recht 0.32 trapjes 39
+S 0.435 fase 0.6699999999999999,0.6699999999999999: h 24 recht 0.55 trapjes 27
+OK   formaat 32x64, modus P | (32, 64) P
+OK   palet = een icoonpalet (pal0-5) | pal[5]
+OK   hoogte past bij fronthoogte (±3) | 24 (doel ±24, front 62)
+OK   breedte 16-27 | 26
+OK   onderkant y 27-30 | 29
+OK   midden x 14.5-16.5 | 15.5
+OK   kleuren 6-11 | 8
+OK   omlijning dicht (>=95% randpixels donker) | 1.00
+OK   omlijning boven donkerder dan onder | boven 65, onder 95
+NEE  binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.272
+NEE  niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.33
+NEE  rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 36.0
+NEE  kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 8
+OK   frame 2: voeten op dezelfde rij | 29 -> 29
+OK   frame 2: bovenkant hooguit 2 px verschoven | 1
+NEE  frame 2: 10-50% anders (kleine handeling) | 0.03
+OK   pose = front (silhouet-IoU >= 0.55) | 0.75
+12/17 automatisch; handmatig: zie EISEN_ICOON.md punt 2
+recht 0.33  trapjes/100 rand 36.0
+
+ingrepen: 10,21 oog 1-op-1; 11,21 oog 1-op-1; 10,22 oog 1-op-1; 11,22 oog 1-op-1; 25,5 los weg; 14,15 los weg; 10,27 los weg; 21,27 los weg; 14,29 los weg; 24,6 omlijning; 25,6 omlijning; 27,6 omlijning; 23,7 omlijning; 25,7 omlijning; 27,7 omlijning; 26,8 omlijning; 26,9 omlijning; 26,10 omlijning; 28,10 omlijning; 26,11 omlijning; 28,11 omlijning; 26,12 omlijning; 26,13 omlijning; 25,14 omlijning; 27,14 omlijning; 25,15 omlijning; 25,16 omlijning; 17,17 omlijning; 20,17 omlijning; 21,17 omlijning; 26,17 omlijning; 6,18 omlijning; 18,18 omlijning; 19,18 omlijning; 22,18 omlijning; 23,18 omlijning; 26,18 omlijning; 6,19 omlijning; 25,19 omlijning; 6,20 omlijning; 24,20 omlijning; 6,21 omlijning; 24,21 omlijning; 6,22 omlijning; 24,22 omlijning; 5,23 omlijning; 24,23 omlijning; 4,24 omlijning; 20,24 omlijning; 24,24 omlijning; 3,25 omlijning; 9,25 omlijning; 10,25 omlijning; 19,25 omlijning; 21,25 omlijning; 24,25 omlijning; 3,26 omlijning; 6,26 omlijning; 7,26 omlijning; 8,26 omlijning; 11,26 omlijning; 14,26 omlijning; 15,26 omlijning; 19,26 omlijning; 21,26 omlijning; 22,26 omlijning; 23,26 omlijning; 25,26 omlijning; 4,27 omlijning; 5,27 omlijning; 11,27 omlijning; 12,27 omlijning; 13,27 omlijning; 16,27 omlijning; 18,27 omlijning; 19,27 omlijning; 24,27 omlijning; 25,27 omlijning; 15,28 omlijning; 17,28 omlijning; 23,28 omlijning; 25,28 omlijning; 15,29 omlijning; 16,29 omlijning; 23,29 omlijning; 24,29 omlijning; 0,0 gekozen S 0.425 fase 0,0.6699999999999999; factoren {'staart': 1.0, 'kop': 1.4, 'voorpoten': 0.71, 'achterpoten': 0.79, 'lijf': 1.0}
+ 6 ........................ffff....
+ 7 .......................f2f2f....
+ 8 .......................ff.f2f...
+ 9 .......................ff.fef...
+10 ..........................f2f...
+11 ..........................f2f...
+12 ..........................fff...
+13 ..........................f2f...
+14 .........................f2f....
+15 ........ff...............fff....
+16 .......fffffffff.........f7f....
+17 .......f111effffff..ff..f2f.....
+18 ......e11eeeeeff76ee76eeefe.....
+19 ......eeeeeeeeff776777766e......
+20 ......eeeeeeeeff77677766e.......
+21 ......eeef3eeff776677666e.......
+22 ......e1efaaeff766676666e.......
+23 .....e11eeeeff7766666666e.......
+24 ....e11eeffff7766666e666e.......
+25 ...e1feefeef7766666e.e66e.......
+26 ...effeee..e66ee66fe.eeefe......
+27 ....ee.....eee..efee....ee......
+28 ...............efe.....efe......
+29 ...............ee......ee.......

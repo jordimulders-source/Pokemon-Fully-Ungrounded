@@ -1,0 +1,38 @@
+{
+ "front": "docs/concept/sprites/dundragoon/af/dundragoon.png",
+ "model": "docs/concept/sprites/dundragoon/referenties/gemini_gekozen_r7.png",
+ "kop": [
+  12,
+  15,
+  12
+ ],
+ "ogen": [
+  [
+   11,
+   10,
+   7,
+   8
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 3,
+  "donker_marge": 90,
+  "pal_reden": "pal3: geel lijf khaki/geel 9/12/11, blauw 4/5, lichte vleugels 6/3",
+  "vast": {
+   "16,16,24": 15,
+   "124,112,56": 14,
+   "200,184,96": 9,
+   "236,224,140": 12,
+   "248,244,184": 11,
+   "36,84,116": 4,
+   "62,126,160": 4,
+   "96,164,204": 5,
+   "112,148,172": 5,
+   "180,210,224": 6,
+   "228,244,248": 3
+  }
+ },
+ "soort": "Dundragoon",
+ "uit": "docs/concept/sprites/dundragoon/icoon/um1",
+ "m": 1.35
+}

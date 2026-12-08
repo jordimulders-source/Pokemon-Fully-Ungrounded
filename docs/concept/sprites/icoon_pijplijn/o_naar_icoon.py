@@ -14,7 +14,10 @@ R=os.path.abspath(os.path.dirname(os.path.abspath(__file__))+'/../../../..')+'/'
 cfg=json.load(open(sys.argv[1])); U=R+cfg['uit']+'/'; os.makedirs(U,exist_ok=True); LOG=[]
 def lpal(i): return kleur.lpal(i)
 # 1. natief raster
-a=np.asarray(Image.open(R+cfg['model']).convert('RGB')).astype(float)
+_m=Image.open(R+cfg['model']).convert('RGBA')
+if cfg.get('model_crop'): _m=_m.crop(tuple(cfg['model_crop']))   # bv. de front zelf: [0,0,64,64]
+_m=np.asarray(_m).astype(float); a=np.where(_m[...,3:]>0,_m[...,:3],255.0)   # transparant = witte achtergrond
+if (_m[...,3]>0).all(): a[(np.abs(_m[...,:3]-_m[0,0,:3]).sum(2)==0)]=255.0   # geen alfa: kleur van de hoek = achtergrond
 def fit(g,n):
     res=[]
     for p in np.arange(3.0,40.0,0.05):
@@ -69,6 +72,41 @@ if cfg.get('front'):
     fr=np.array(Image.open(R+cfg['front']).convert('RGBA'))[:64,:,3]>0; fy=np.nonzero(fr)[0]; fh=fy.max()-fy.min()+1
     doel=float(np.interp(fh,[25,35,45,54,61,64],[15,18,21,22,24,25]))
 k=float(cfg.get('k') or (max(2.0,idx.shape[0]/doel) if doel else 2.0))   # reductiefactor; niet-geheel = blokken van wisselende maat (geen rijen schrappen)
+# 2b. C1 verdikken langs de middellijn (test G+ slank, regel uit test 2++ maar op het hele model, vóór het verkleinen):
+#     waar de figuur smaller is dan w = 3 icoonpixels x `marge` komt op het skelet een schijf van w breed, alleen in lege
+#     ruimte (niet in `uitsluit`-vakken, bv. snorharen) en niet binnen 1 px van figuurpixels die verder dan w van dat
+#     skeletpunt liggen (tussenruimtes blijven open); nieuwe pixels en de oude rand daar krijgen de dichtstbijzijnde
+#     lichte kleur, de nieuwe rand wordt omlijning (15). Coördinaten van `uitsluit` in natief.png.
+VD=cfg.get('verdik'); DIKLOG=[]
+if VD:
+    from scipy import ndimage
+    from skimage.morphology import skeletonize
+    w=VD.get('min',3)*k*VD.get('marge',1.15); P_=int(np.ceil(w))+1
+    idx=np.pad(idx,P_); bg=np.pad(bg,P_,constant_values=True); M0=idx>0
+    sk=skeletonize(M0); dt=ndimage.distance_transform_edt(np.pad(M0,1))[1:-1,1:-1]
+    for y,x,h,w_ in VD.get('uitsluit',[]): sk[y+P_:y+P_+h,x+P_:x+P_+w_]=False
+    yy,xx=np.mgrid[0:idx.shape[0],0:idx.shape[1]]; add=np.zeros_like(M0)
+    from skimage.morphology import binary_opening, disk
+    dun=M0&~binary_opening(M0,disk(max(1,int(w/2))))   # delen waar geen schijf van w past (staart, poten, oren); de romp niet
+    dun=ndimage.binary_opening(dun,np.ones((2,2)))      # randkorrels van de romp tellen niet
+    for y,x in zip(*np.nonzero(sk&(2*dt<w)&dun)):
+        d2=(yy-y)**2+(xx-x)**2; schijf=d2<=(w/2)**2
+        ver=M0&(d2>(w+1)**2); ver=ndimage.binary_dilation(ver,np.ones((3,3)))   # figuur die niet bij dit deel hoort
+        add|=schijf&~M0&~ver
+    for y,x,h,w_ in VD.get('uitsluit',[]): add[y+P_:y+P_+h,x+P_:x+P_+w_]=False
+    lich=M0&(idx!=15);   # alleen de omlijning (15) is lijn; donkere vulkleur (14, zwarte poten) blijft vulkleur
+    _,(iy,ix)=ndimage.distance_transform_edt(~lich,return_indices=True)
+    vol=M0|add; kr=np.array([[0,1,0],[1,1,1],[0,1,0]])
+    rand_oud=M0&(idx==15)&ndimage.binary_dilation(~M0,kr)&ndimage.binary_dilation(add,kr)
+    rand_nieuw=vol&ndimage.binary_dilation(~vol,kr)
+    binnen=(add|rand_oud)&~rand_nieuw
+    idx[binnen]=idx[iy[binnen],ix[binnen]]; idx[add&rand_nieuw]=15; bg=~vol
+    yy2,xx2=np.nonzero(vol); s_=np.s_[yy2.min():yy2.max()+1,xx2.min():xx2.max()+1]; idx=idx[s_]; bg=bg[s_]
+    oy_v,ox_v=yy2.min()-P_,xx2.min()-P_   # verschuiving t.o.v. natief.png (voor `ogen`)
+    cfg['ogen']=[[y-oy_v,x-ox_v,h,w_] for y,x,h,w_ in cfg.get('ogen',[])]
+    DIKLOG.append(f'C1 verdikken: w={w:.1f} natief px, +{int(add.sum())} px, {int(binnen.sum())} px kleur van binnen')
+    kleur.bewaar(idx.astype(np.uint8),PAL,U+'natief_dik.png')
+    if doel and not cfg.get('k'): k=max(2.0,idx.shape[0]/doel)   # hoogte blijft op het doel (verdikken maakt de figuur groter)
 ogen=np.zeros(bg.shape,bool)
 for y,x,h,w in cfg.get('ogen',[]): ogen[y:y+h,x:x+w]=True   # coördinaten in natief.png
 PUPIL=[]
@@ -141,12 +179,12 @@ _,c,LOG,H,W,oy_,ox_=best; LOG.append((0,0,f'variant H{H} fase {oy_},{ox_}'))
 # 5. plaatsen + frame 2
 ys2,xs2=np.nonzero(c); c=c[ys2.min():ys2.max()+1,xs2.min():xs2.max()+1]; h,w=c.shape
 f1=np.zeros((32,32),np.uint8); oy=max(0,30-h); ox=max(0,16-(w+1)//2); f1[oy:oy+h,ox:ox+w]=c[:32-oy,:32-ox]
-top,bot=oy,oy+h-1; f2=np.zeros_like(f1); f2[top+1:bot]=f1[top:bot-1]; f2[bot]=f1[bot]
+import sys as _s, os as _o; _s.path.insert(0,_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'')); import frame2; f2=frame2.maak(f1)  # Tranquill-regel (Jordi 29 nov)
 out=np.vstack([f1,f2]); im=Image.fromarray(out,'P'); im.putpalette(IP.astype(int).flatten().tolist()+[0]*720); im.save(U+'icon.png',transparency=0)
 fr_im=[Image.fromarray(f,'P') for f in (f1,f2)]
 for f in fr_im: f.putpalette(IP.astype(int).flatten().tolist()+[0]*720)
 fr_im[0].save(U+'icon_anim.gif',save_all=True,append_images=[fr_im[1]],duration=400,loop=0,transparency=0,disposal=2)
 chk=subprocess.run(['python3',R+'docs/concept/sprites/rug_icoon_studie/icoon_check.py',U+'icon.png',R+cfg['front']],cwd=R,capture_output=True,text=True)
 hk=subprocess.run(['python3',R+'docs/concept/sprites/rug_icoon_studie/hoekig_meet.py',U+'icon.png'],cwd=R,capture_output=True,text=True)
-rap="varianten:\n  "+"\n  ".join(VAR)+"\n"+f"natief {nat.shape[1]}x{nat.shape[0]} (pitch {px:.2f}x{py:.2f}), k={k:.2f}, icoon {w}x{h} (doel {doel:.0f}), ingrepen {len(LOG)}\n{krap}\n"+chk.stdout+chk.stderr+hk.stdout+hk.stderr
+rap="varianten:\n  "+"\n  ".join(VAR)+"\n"+f"natief {nat.shape[1]}x{nat.shape[0]} (pitch {px:.2f}x{py:.2f}), k={k:.2f}, icoon {w}x{h} (doel {doel:.0f}), ingrepen {len(LOG)}\n{krap}\n"+''.join(d+'\n' for d in DIKLOG)+chk.stdout+chk.stderr+hk.stdout+hk.stderr
 open(U+'rapport.txt','w').write(rap+'\n'.join(f'{x},{y}: {r}' for x,y,r in LOG)+'\n'); print(rap)

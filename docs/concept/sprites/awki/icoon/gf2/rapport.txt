@@ -1,0 +1,141 @@
+varianten:
+  H22 W21 fase 0,0: recht 0.23 trapjes 46
+  H22 W21 fase 0,1: recht 0.23 trapjes 45
+  H22 W21 fase 1,0: recht 0.19 trapjes 49
+  H22 W21 fase 1,1: recht 0.14 trapjes 51
+  H23 W22 fase 0,0: recht 0.31 trapjes 44
+  H23 W22 fase 0,1: recht 0.27 trapjes 49
+  H23 W22 fase 1,0: recht 0.19 trapjes 47
+  H23 W22 fase 1,1: recht 0.15 trapjes 54
+  H24 W23 fase 0,0: recht 0.29 trapjes 48
+  H24 W23 fase 0,1: recht 0.26 trapjes 46
+  H24 W23 fase 1,0: recht 0.24 trapjes 44
+  H24 W23 fase 1,1: recht 0.22 trapjes 47
+natief 56x58 (pitch 1.00x1.00), k=2.69, icoon 22x23 (doel 23), ingrepen 70
+palet pal5; fout per palet: pal0=7.7 pal1=12.9 pal2=6.0 pal3=6.1 pal4=42.9 pal5=2.2
+    152,146,110 (  1 px) -> bruin      idx  7 238,197,139
+     178,136,84 ( 11 px) -> bruin      idx  7 238,197,139
+     196,122,84 (  1 px) -> bruin      idx  7 238,197,139
+     152,136,84 (  1 px) -> bruin      idx  7 238,197,139
+     178,122,64 (  2 px) -> bruin      idx  7 238,197,139
+     158,100,54 (  1 px) -> bruin      idx  6 180,131,90
+     130,100,84 ( 91 px) -> bruin      idx  6 180,131,90
+     130,100,64 (  8 px) -> bruin      idx  6 180,131,90
+      128,72,46 (  1 px) -> bruin      idx  6 180,131,90
+      112,70,60 (  3 px) -> bruin      idx  6 180,131,90
+       96,70,60 (211 px) -> bruin      idx  6 180,131,90
+       96,70,46 (  4 px) -> bruin      idx  6 180,131,90
+      112,47,44 ( 28 px) -> bruin      idx  6 180,131,90
+       96,47,44 (  7 px) -> bruin      idx  6 180,131,90
+    248,226,110 (137 px) -> geel       idx  9 246,246,41
+     226,168,80 (159 px) -> geel       idx  8 197,172,41
+     178,136,64 (189 px) -> geel       idx  8 197,172,41
+    255,255,255 (  4 px) -> grijs      idx  3 255,255,255
+    234,232,224 ( 25 px) -> grijs      idx  3 255,255,255
+    178,146,144 (  1 px) -> grijs      idx  1 123,123,123
+    152,146,144 ( 15 px) -> grijs      idx  1 123,123,123
+       64,47,44 (167 px) -> omlijn     idx 15 65,65,65
+       35,18,17 ( 19 px) -> omlijn     idx 15 65,65,65
+     226,136,64 ( 10 px) -> oranje     idx 13 246,148,41
+     232,122,54 ( 72 px) -> oranje     idx 13 246,148,41
+     196,136,64 (  4 px) -> oranje     idx 13 246,148,41
+    206,194,250 (  7 px) -> paars      idx 12 197,164,205
+    196,104,200 (  1 px) -> paars      idx 11 148,123,205
+    128,104,200 ( 13 px) -> paars      idx 11 148,123,205
+     226,122,80 (  2 px) -> rood       idx 10 213,98,65
+      196,72,46 (106 px) -> rood       idx 10 213,98,65
+      178,72,60 (  2 px) -> rood       idx 10 213,98,65
+      158,70,60 (  4 px) -> rood       idx 10 213,98,65
+      158,70,46 (  3 px) -> rood       idx 10 213,98,65
+      158,46,46 ( 82 px) -> rood       idx 10 213,98,65
+      130,46,46 (  6 px) -> rood       idx 10 213,98,65
+C1 verdikken: w=8.5 natief px, +342 px, 211 px kleur van binnen
+OK   formaat 32x64, modus P | (32, 64) P
+OK   palet = een icoonpalet (pal0-5) | pal[5]
+OK   hoogte past bij fronthoogte (±3) | 23 (doel ±23, front 59)
+OK   breedte 16-27 | 22
+OK   onderkant y 27-30 | 29
+OK   midden x 14.5-16.5 | 15.5
+OK   kleuren 6-11 | 10
+OK   omlijning dicht (>=95% randpixels donker) | 1.00
+OK   omlijning = index 15 (in-game icon.png) | 1.00
+NEE  binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.069
+OK   niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.15
+OK   rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 54.1
+OK   kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 18
+OK   frame 2: voeten op dezelfde rij | 29 -> 29
+OK   frame 2: bovenkant hooguit 2 px verschoven | 1
+NEE  frame 2: 10-50% anders (kleine handeling) | 0.04
+OK   pose = front (silhouet-IoU >= 0.55) | 0.80
+15/17 automatisch; handmatig: zie EISEN_ICOON.md punt 2
+recht 0.15  trapjes/100 rand 54.1
+10,6: oog: ring/glans
+11,6: oog: ring/glans
+10,7: oog: ring/glans
+11,7: oog: pupil
+7,20: los weg
+1,0: omlijning
+2,0: omlijning
+14,0: omlijning
+15,0: omlijning
+0,1: omlijning
+3,1: omlijning
+13,1: omlijning
+16,1: omlijning
+0,2: omlijning
+3,2: omlijning
+16,2: omlijning
+1,3: omlijning
+3,3: omlijning
+11,3: omlijning
+15,3: omlijning
+1,4: omlijning
+4,4: omlijning
+10,4: omlijning
+14,4: omlijning
+1,5: omlijning
+5,5: omlijning
+9,5: omlijning
+13,5: omlijning
+1,6: omlijning
+6,6: omlijning
+8,6: omlijning
+12,6: omlijning
+1,7: omlijning
+7,7: omlijning
+12,7: omlijning
+1,8: omlijning
+12,8: omlijning
+1,9: omlijning
+2,10: omlijning
+14,10: omlijning
+2,11: omlijning
+14,11: omlijning
+3,12: omlijning
+4,12: omlijning
+5,13: omlijning
+6,13: omlijning
+7,14: omlijning
+8,15: omlijning
+16,15: omlijning
+8,16: omlijning
+9,17: omlijning
+18,17: omlijning
+19,17: omlijning
+20,17: omlijning
+9,18: omlijning
+16,18: omlijning
+21,18: omlijning
+8,19: omlijning
+17,19: omlijning
+18,19: omlijning
+21,19: omlijning
+8,20: omlijning
+8,21: omlijning
+9,21: omlijning
+10,21: omlijning
+11,21: omlijning
+14,21: omlijning
+12,22: omlijning
+13,22: omlijning
+0,0: variant H23 fase 1,1

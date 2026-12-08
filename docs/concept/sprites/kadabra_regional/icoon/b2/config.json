@@ -1,0 +1,258 @@
+{
+ "front": "docs/concept/sprites/kadabra_regional/af/kadabra_charlatan.png",
+ "uit": "docs/concept/sprites/kadabra_regional/icoon/b2",
+ "bouw": "tweevoeter",
+ "kleurcfg": {
+  "pal": 2,
+  "donker_marge": 90,
+  "hoofd": [
+   [
+    146,
+    140,
+    170
+   ],
+   [
+    96,
+    88,
+    124
+   ],
+   [
+    184,
+    184,
+    196
+   ]
+  ],
+  "hoofd_gewicht": 5,
+  "familie": {
+   "146,140,170": "grijs",
+   "96,88,124": "grijs",
+   "66,64,86": "grijs"
+  },
+  "vast": {
+   "146,140,170": 2,
+   "96,88,124": 1,
+   "66,64,86": 14
+  }
+ },
+ "pal_reden": "pal2: hoofdkleur zilvergrijs (vast op grijs 2/1/14, niet paars) met wit; rood 10 voor de ruit",
+ "delen": [
+  {
+   "naam": "kop",
+   "type": "kop",
+   "poly": [
+    [
+     20,
+     8
+    ],
+    [
+     44,
+     8
+    ],
+    [
+     44,
+     25
+    ],
+    [
+     36,
+     26
+    ],
+    [
+     24,
+     26
+    ],
+    [
+     20,
+     23
+    ]
+   ],
+   "ouder": "lijf",
+   "anker": [
+    31,
+    26
+   ]
+  },
+  {
+   "naam": "linkerarm",
+   "type": "arm",
+   "poly": [
+    [
+     0,
+     14
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     15,
+     26
+    ],
+    [
+     23,
+     29
+    ],
+    [
+     26,
+     33
+    ],
+    [
+     22,
+     40
+    ],
+    [
+     10,
+     38
+    ],
+    [
+     0,
+     28
+    ]
+   ],
+   "ouder": "lijf",
+   "anker": [
+    25,
+    30
+   ]
+  },
+  {
+   "naam": "rechterarm",
+   "type": "arm",
+   "poly": [
+    [
+     46,
+     18
+    ],
+    [
+     63,
+     18
+    ],
+    [
+     63,
+     37
+    ],
+    [
+     46,
+     37
+    ]
+   ],
+   "ouder": "lijf",
+   "anker": [
+    46,
+    28
+   ]
+  },
+  {
+   "naam": "staart",
+   "type": "staart",
+   "poly": [
+    [
+     42,
+     37
+    ],
+    [
+     63,
+     37
+    ],
+    [
+     63,
+     53
+    ],
+    [
+     44,
+     53
+    ],
+    [
+     42,
+     45
+    ]
+   ],
+   "ouder": "lijf",
+   "anker": [
+    43,
+    46
+   ]
+  },
+  {
+   "naam": "linkerbeen",
+   "type": "been",
+   "poly": [
+    [
+     16,
+     46
+    ],
+    [
+     30,
+     46
+    ],
+    [
+     32,
+     63
+    ],
+    [
+     16,
+     63
+    ]
+   ],
+   "ouder": "lijf",
+   "anker": [
+    27,
+    46
+   ]
+  },
+  {
+   "naam": "rechterbeen",
+   "type": "been",
+   "poly": [
+    [
+     36,
+     50
+    ],
+    [
+     50,
+     53
+    ],
+    [
+     50,
+     63
+    ],
+    [
+     36,
+     63
+    ]
+   ],
+   "ouder": "lijf",
+   "anker": [
+    40,
+    49
+   ]
+  }
+ ],
+ "volgorde": [
+  "staart",
+  "rechterbeen",
+  "rechterarm",
+  "lijf",
+  "linkerbeen",
+  "linkerarm",
+  "kop"
+ ],
+ "ogen": [
+  [
+   22,
+   22,
+   2,
+   2
+  ],
+  [
+   21,
+   28,
+   2,
+   3
+  ]
+ ],
+ "schaduw": {
+  "families": [
+   "grijs"
+  ]
+ }
+}

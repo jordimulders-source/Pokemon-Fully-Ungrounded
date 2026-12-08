@@ -1,0 +1,3 @@
+# Hoeklog Baltoy (regional), voorwerpblok (gesprek 1, 4 dec)
+- Prompt 1 (`prompts/GESPREK_1.md`), poging a (`h_a.png`): **hoek gelukt in één prompt.** Bovenkant met gesneden patroon is het grootste vlak, rode lijn + ogen laag, armen en spitse onderkant aanwezig. Bovenkant werd een vrij vierkant blok (risico rechthoekig icoon, C4). Jordi: model vastleggen; vraag of het patroon op de kop niet te veel detail is.
+- 7 dec, na HOEK_REGELS §5 (voorwerpen geen bovenaanzicht): Jordi: "laten we vooral niet te stoer doen en Baltoy gewoon gelijk trekken zoveel mogelijk". **Model = de front zelf** (`af/baltoy_regional.png`, zoals het originele Baltoy-icoon); `h_a.png` vervallen.

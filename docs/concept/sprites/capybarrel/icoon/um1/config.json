@@ -1,0 +1,40 @@
+{
+ "front": "docs/concept/sprites/capybarrel/af/capybarrel.png",
+ "model": "docs/concept/sprites/capybarrel/referenties/model_r3.png",
+ "kop": [
+  20,
+  36,
+  11
+ ],
+ "ogen": [
+  [
+   33,
+   22,
+   4,
+   5
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 5,
+  "donker_marge": 90,
+  "pal_reden": "pal5: bruine vacht 7/6/14, oranje ton 13/10, grijze banden 1/14",
+  "vast": {
+   "32,20,28": 15,
+   "122,72,50": 14,
+   "236,180,134": 7,
+   "206,144,102": 6,
+   "166,106,80": 6,
+   "132,126,132": 1,
+   "90,78,84": 14,
+   "56,44,52": 15,
+   "246,170,102": 13,
+   "214,128,76": 13,
+   "174,98,64": 10,
+   "255,255,255": 3,
+   "86,86,98": 14
+  }
+ },
+ "soort": "Capybarrel",
+ "uit": "docs/concept/sprites/capybarrel/icoon/um1",
+ "m": 1.35
+}

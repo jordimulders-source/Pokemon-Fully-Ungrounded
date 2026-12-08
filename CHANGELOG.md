@@ -4074,34 +4074,34 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Malwyrm vervalt (Jordi: "malwyrm moet toch een andere naam, want we hebben ook al pyrowyrm"); na vier rondes: Malhydra (malware + hydra, vijf koppen). POKEMON.md, NAAMVOORSTELLEN.md en overzichtsvel bijgewerkt.
 
 
-### [v0.0.943] - Party-iconen: proefrit en methodiek (28 nov)
+### [v0.0.987] - Party-iconen: proefrit en methodiek (28 nov)
 - Proefrit met drie bakken (`docs/concept/sprites/icoon_proefrit/OPDRACHT.md`). Jordi: "Ze hoeven niet perfect te zijn, zolang ze maar niet negatief opvallen ... maar ze moeten wel gewoon kloppen"; paletregel blijft streng ("Wailmer en Wailord worden ook roze").
 - Regionale Poliwag: bestaand Poliwag-icoon omgekleurd (pal3, `poliwag_regional/icoon/af/`); spiraal daarna pixel voor pixel uit het origineel (`spiraal_E.png`, wacht op Jordi). Poliwhirl/Poliwrath niet via deze route ("echt andere designs").
 - Shuppetto: r1 afgekeurd ("niet driekwart en lijkt op een soort verlepte versie van zichzelf" · "maar dat komt omdat je weer zelf aan het tekenen bent" · "dat moet echt verboden worden"). Route 2 zonder tekenen: s1 gekozen ("de vorm van het hoofd klopt namelijk volledig bij s1, alleen de afwerking moet beter"), s5 = ogen met pupil uit de front, kruizen via 2×-reductie, spikkels weg. Jordi: "shuppetto prima, zou het een 6 of 7 scoren, maar dat is niet erg". Af: `banette_evo/icoon/af/` (pal0); r1 naar `afgekeurd_r1/`.
 - Cuyby: reductie van de rechte front afgekeurd ("want dat is een precieze verkleining en hij staat niet goed in driekwart"); route 3 via Gemini-driekwartmodel, kandidaat `cuyby/icoon/r3/af/` (r8, pal3). Prompt r2 voor een ronder model klaar ("jigglypuff en marill blijven namelijk netjes rond en cuyby is wat uitgebold").
 - Nieuwe regels in `docs/lessen/ICOON_WERKWIJZE.md`: zelf tekenen verboden; driekwart verplicht; Stap 0 met drie routes (bestaand icoon / front al driekwart / eerst Gemini-driekwartmodel); bij ronde soorten draait alleen het gezicht; dezelfde schrapfactor horizontaal en verticaal; het oog is altijd een uitzondering (pupil blijft); dunne diagonale delen via 2×-reductie. Indeling van alle 131 fronts per route: `icoon_proefrit/ROUTES.md` (voorstel).
 
-### [v0.0.944] - Cuyby-icoon af (28 nov)
+### [v0.0.988] - Cuyby-icoon af (28 nov)
 - Jordi: "ik vidn cuyby prima overigens" · "hoger dan 6-7 zelfs, dus goed genoeg imo". `docs/concept/sprites/cuyby/icoon/af/` = r8 (route 3, pal3); vorige reductie naar `afgekeurd_r1/`. Randproeven r9/r10 vervallen.
 - Regels erbij in ICOON_WERKWIJZE: "er is een verschil tussen een paar pixels fixen en tekenen he" · "tekenen is helemaal nieuw geometrische vormen maken, dan maak je ze veel te recht of te rond" · "check ook voor schaduw".
 
-### [v0.0.945] - Party-iconen: route 1-batch, Pincurchin, route 2-gereedschap (28 nov)
+### [v0.0.989] - Party-iconen: route 1-batch, Pincurchin, route 2-gereedschap (28 nov)
 - Route 1 (bestaand icoon omkleuren): Oddish, Staryu, Starmie, Grimer, Muk (drolletje uit de front), Abra en bokser-Mr. Mime (paletswap, Jordi), Silicobra (lichte pixelfix nek/kop). Overzicht `docs/concept/sprites/icoon_proefrit/batch_route1.png`. Jordi: "Verder allemaal prima, alleen ze missen schaduw" · "bij oddish zie je dat het beste" → schaduwronde loopt. Starmie frame 2 (achterster weg) doet het originele icoon ook.
 - Pincurchin (route 2): lijf/stekels uit de front, gezicht 1-op-1 uit het originele icoon met oranje mond, rode stekelpunten met omlijning. Jordi: "pincurchin r11 akkoord". `pincurchin_regional/icoon/af/`.
 - Poliwag: spiraal uit het origineel, Jordi: "poliwag akkoord".
 - Nieuw: `icoon_proefrit/route2.py` (algemeen route 2-script met alle lessen) en `MAKER_ROUTE2.md`; drie makers bouwen 41 soorten waar een 6 of hoger haalbaar is (Jordi: "ga alle iconen bouwen waarvan jij zelfvertrouwen hebt dat je een nette versie kan neerzetten, een 6je, 7tje of hoger").
 
-### [v0.0.946] - Party-iconen route 2: drie batches (28 nov)
+### [v0.0.990] - Party-iconen route 2: drie batches (28 nov)
 - Route 1 schaduwronde: toonladder per zone; Jordi: "oddish heb je nu de gewone versie gemaakt? Dan maar groene kelp" (pal4) · "lichtbruine grimer en muk niet erg".
 - Route 2 met `route2.py`, keurvellen `icoon_proefrit/batch_A.png`, `batch_B.png`, `batch_C.png`. Af (maker-cijfer 6–7): Palpaca, Llamauler, Bandolingo, Coathief, Vigiloot, Nocticue, Moonkey, Kiskiddo, Princadee, Hummlet, Picapau; Bootoo, Globsnail, Clionice, steenjaguar-welp, Gumfish, Pitaling, Impyre, Capybarrel, terreurvogel fase 1, Glyptodon fase 1 en 2; Alphyena, Bibuilder, Salticonda, Dustly, Hauntflare, Rufflet (reg.), Harpiary, Lotad (gaucho).
 - Kandidaat onder de 6: Cholucha, Purrpillar, Gengas (geen wijnrood), Bloedmaan (oog wordt roze), Swablu (reg.), Ludicolo (gaucho). Overgeslagen: Pupoodle, Tejuice, Dikdik, Hoatzin fase 1, Lombre (gaucho).
 - Lessen in `docs/lessen/ICOON_WERKWIJZE.md`.
 
-### [v0.0.947] - Iconen: route 2-batches afgekeurd, schaduwstap (28 nov)
+### [v0.0.991] - Iconen: route 2-batches afgekeurd, schaduwstap (28 nov)
 - Jordi over de route 2-batches: "het zijn allemaal teveel verkleiningen zonder rekening te houden met wat we allemaal geleerd hebben, dus het zijn allemaal lo fi sprites, zonder schaduw die niet lekker meescalen" · "alleen purrpillar en hummlet zijn prima, alleen missen ook schaduw". De overige route 2-iconen (batch A/B/C) gelden als afgekeurd; route 1 blijft goedgekeurd.
 - Nieuw: `icoon_proefrit/schaduw.py` (schaduw per deel: aandeel licht/midden/schaduw uit de front, licht linksboven; modus "verschuif" houdt patronen zoals ringen). Hummlet `kolibrie_pre/icoon/s1.png`, Purrpillar `poesrups/icoon/s2.png`; vergelijking `icoon_proefrit/schaduw_hummlet_purrpillar.png`.
 
-### [v0.0.948] - Iconen: één methodiek, route G, wachtrij en proef klaar (28 nov)
+### [v0.0.992] - Iconen: één methodiek, route G, wachtrij en proef klaar (28 nov)
 - Jordi: "ik wil voorkomen dat ik elke keer opnieuw foute werkwijzen moet gaan corrigeren" · "Het belangrijkste is een goede werkbare methodiek af krijgen". Werk van `claude/upbeat-clarke-93rkf6` hierheen gemerged (changelog hernummerd na v0.0.942).
 - `docs/lessen/ICOON_WERKWIJZE.md` herschreven als enige bron: §0 "Nooit meer" (14 fouten die Jordi al corrigeerde, letterlijk, met wat wél), lat, routes, stappen, rollen en grenzen per gesprek (max 6 soorten, max 3 modelpogingen, correctie eerst in §0, push na elke soort). De oude onderdelen-/schrapstappen staan in de git-geschiedenis en in `EISEN_ICOON.md`; `MAKER_ROUTE2.md`, `METHODIEK_VOORSTEL.md` en `OPDRACHT.md` gemarkeerd als vervallen.
 - Route G (nieuw, te bewijzen): Gemini tekent de soort in icoonverhoudingen op 2× (alleen de front als bijlage, zoals Cuyby), daarna automatisch `icoon_pijplijn/model_naar_icoon.py`: natief raster, icoonpalet, exacte 2×-reductie met oog-uitzondering, omlijning, frame 2, `icoon_check.py` en een vel naast front en echte iconen. `prompt.py` maakt per soort de prompt + bijlage (houding zelfde/draai/rond/voorwerp).
@@ -4109,74 +4109,74 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Afgekeurde route 2-iconen uit `icoon/af/` gehaald (naar `afgekeurd_route2/`), zodat alleen echt goedgekeurde iconen "af" heten; Hummlet en Purrpillar naar `vorm_ok_schaduw_nodig/`.
 - Proef (gesprek 1) klaar: Gemini-prompts voor Zapacha (ijking), Cholucha en Hexpress in `<soort>/icoon/gemini/`.
 
-### [v0.0.949] - Iconen: proefmodellen route G binnen, kleurvertaling nog niet goed (28 nov)
+### [v0.0.993] - Iconen: proefmodellen route G binnen, kleurvertaling nog niet goed (28 nov)
 - Gemini-modellen van Jordi voor Zapacha, Cholucha en Hexpress in `<soort>/icoon/gemini/r1.png`; configs in `<soort>/icoon/config.json`, eerste uitvoer in `icoon/g1/` (niet af, niet aan Jordi getoond).
 - `model_naar_icoon.py`: reductiefactor nu vrij (blokken van wisselende maat, geen rijen schrappen) zodat de doelhoogte klopt; paletkeuze per kleurgroep.
 - Uitkomst: de modellen zijn bruikbaar, maar de kleurvertaling per pixel naar het dichtstbijzijnde icoonpaletkleur maakt alles grauw en verliest de ogen. Volgende stap: vertalen per kleurgroep met behoud van licht/donker-volgorde, plus oogvakken. Jordi: "de kleuren zijn heel muffled he" (nog navragen: modellen of iconen).
 
-### [v0.0.950] - Iconen: route G vervallen (28 nov)
+### [v0.0.994] - Iconen: route G vervallen (28 nov)
 - Zapacha via route G naast het goedgekeurde icoon (`viscacha/icoon/g1/vergelijk_af_vs_g1.png`). Jordi: "compleet anders". Route G (Gemini tekent het icoon) vervalt; als nr. 15 in §0 van `ICOON_WERKWIJZE.md`. Gemini blijft alleen voor het draaien van een recht kijkende front op frontgrootte (Cuyby).
 
-### [v0.0.951] - Iconen: methodiek op bewezen recepten (28 nov)
+### [v0.0.995] - Iconen: methodiek op bewezen recepten (28 nov)
 - Jordi: "de focus van dit gesprek is een methodiek maken, niet iconen helemaal perfect maken". `ICOON_WERKWIJZE.md` §2–7 herschreven: recepten alleen wat Jordi goedkeurde (route 1 omkleuren; route 2 per soort zoals Shuppetto/Pincurchin + `schaduw.py`; route 3 = Gemini-driekwart op frontgrootte + route 2, zoals Cuyby), §3 ijking voor elk nieuw recept (Zapacha naast het goedgekeurde icoon, dan één soort van het bedoelde type, dan Jordi), stappen per soort, rollen, grenzen per gesprek (max 6 soorten, max 5 rondes, methodiek- en uitvoergesprekken gescheiden).
 - `WACHTRIJ.md`: routes 1/2/3 (9/101/22), 119 open in 22 gesprekken; `SESSIE.md` bijgewerkt.
 
-### [v0.0.952] - Iconen: routes per vorm, testopdrachten (28 nov)
+### [v0.0.996] - Iconen: routes per vorm, testopdrachten (28 nov)
 - Jordi over de route G-proef: "Zapacha is echt een balletje geworden ... Cholucha en Hexpress zijn versimpeld, maar geen balletjes geworden. Wel erg rechthoekig, geen enkel icoontje moet rechthoekig zijn" · "het ligt heel erg aan de pokemon vorm". Lat: "Shuppetto niveau is voor alle 119 prima". Palet: hoofdkleur eerst ("Pikachu hoort altijd geel te zijn", Wailmer roze minder belangrijk). Geen 20 rondes per icoon; nieuwe routes testen in aparte gesprekken.
 - `ICOON_WERKWIJZE.md`: §0 nr. 15 bijgesteld (route G hangt af van de vorm), nr. 16–18 erbij (rechthoekig, muffled, te veel rondes); lat, paletregel en testregel in §1–6.
 - `WACHTRIJ.md`: kolom Vorm (vulgraad van de front: massief ≥ 0,55, slank < 0,55; 63/56 open soorten).
 - `icoon_pijplijn/ROUTES_TESTEN.md`: zes kandidaat-routes met werk per soort voor Jordi en Claude, en twee kant-en-klare testopdrachten (A: Gemini-icoonmodel + betere afwerking op Cholucha/Hexpress, zonder nieuwe Gemini-rondes; B: front per onderdeel op Zapacha/Coathief).
 
-### [v0.0.953] - Iconen: route O (icoon uit de overworld) en gedeelde kleurvertaling (28 nov)
+### [v0.0.997] - Iconen: route O (icoon uit de overworld) en gedeelde kleurvertaling (28 nov)
 - Jordi: "Je mag ook nieuwe methodes bedenken als die werken, maar baseer het op logica". Nieuw voorstel route O: de overworld (via Gemini, moet er toch komen) heeft een zijframe dat al chibi, rond en belijnd is en even hoog als een icoon. Proef Zapacha: `viscacha/icoon/o1/` (vorm schoon en herkenbaar, geel wordt oker).
 - Diagnose: de kleurvertaling naar de gedeelde icoonpaletten is het gedeelde knelpunt van alle routes (G-proef en O-proef). Plan `kleur.py` (kleurfamilies, palet op hoofdkleur, tinten op licht/donker-volgorde) en testopdracht O in `icoon_pijplijn/ROUTES_TESTEN.md`.
 
-### [v0.0.954] - Iconen: route O bijgesteld (28 nov)
+### [v0.0.998] - Iconen: route O bijgesteld (28 nov)
 - Jordi: "ik vind zigzagoon echt driekwart staan". Een overworld-zijframe (profiel) is geen icoonpose; §0 nr. 19. Route O wordt: in het overworld-Gemini-gesprek één extra frame in driekwart vragen (hypothese, te testen in test O); de kleurvertaling blijft het eerste deel van de test.
 
-### [v0.0.955] - Iconen: plan van aanpak (28 nov)
+### [v0.0.999] - Iconen: plan van aanpak (28 nov)
 - `icoon_pijplijn/PLAN.md`: fase 1 test O (kleurvertaling + Gemini-driekwartframe in overworldstijl op Zapacha en Coathief; Jordi 2 keuringen en 2 Gemini-rondes), fase 2 test A/B alleen als O faalt, fase 3 de wachtrij (22 gesprekken van max 6 soorten; Jordi per gesprek ±6 Gemini-rondes en 1–2 keuringen). Jordi: "Claude kan voor zover ik gezien heb van een zijwaartse pose geen driekwart pose maken" (in §0 nr. 3).
 
-### [v0.0.956] - Iconen: test O stap 1 en 3, kleurvertaling `kleur.py` (28 nov)
+### [v0.0.1000] - Iconen: test O stap 1 en 3, kleurvertaling `kleur.py` (28 nov)
 - `icoon_pijplijn/kleur.py`: vertaalt eigen kleuren naar één van de 6 icoonpaletten zonder pixels te verplaatsen. Brontinten die aan elkaar grenzen (een tintladder) worden één groep; elke groep gaat als geheel naar de dichtstbijzijnde kleurfamilie van het palet (families per palet met de hand ingedeeld); palet op de hoofdkleur (`hoofd` telt zwaarder); per familie de tinten op licht/donker-volgorde; donker gekleurd blijft in de familie (hooguit 14), alleen echt donker/grijs wordt omlijning 15; bijna-wit dat lichter is dan de familie wordt wit. Rapport per bronkleur.
 - Ijking op het zijframe van de Zapacha-overworld: pal2 (zelfde als het goedgekeurde icoon), geel blijft citroengeel (o1 maakte het oker). Vel: `viscacha/icoon/o2/kleurvel.png` (`icoon_pijplijn/kleurvel.py`).
 - Gemini-prompts voor het driekwartframe in overworldstijl klaargezet: `viscacha/icoon/o2/PROMPT.md` (bouw en kenmerken uit de goedgekeurde overworldprompt) en `coathief/icoon/o1/PROMPT.md` (kenmerken uit de SPEC), elk met `front_8x.png`.
 
-### [v0.0.957] - Iconen: test O stap 2, kleurvertaling goedgekeurd (28 nov)
+### [v0.0.1001] - Iconen: test O stap 2, kleurvertaling goedgekeurd (28 nov)
 - Jordi over het kleurvel: "o1 is de staart en de wang heel donker geel, bijna bruin, sterker nog de staart is een groot deel van het geel verdwenen en de kleur van het lichaam geworden, in alle andere afbeeldingen is geel nog geel". `kleur.py` houdt geel geel; vastgelegd in `ROUTES_TESTEN.md`. Wacht op de twee Gemini-plaatjes (stap 4).
 
-### [v0.0.958] - Iconen: test O, Gemini r1 afgekeurd, prompts r2 (28 nov)
+### [v0.0.1002] - Iconen: test O, Gemini r1 afgekeurd, prompts r2 (28 nov)
 - Gemini r1 voor Zapacha en Coathief (`viscacha/icoon/o2/gemini_r1.png`, `coathief/icoon/o1/gemini_r1.png`): allebei profiel en niet chibi, dus geen icoonpose (§0 nr. 3/19). Prompt r2 met één wijziging (driekwart concreet beschreven: schuin naar de kijker, beide ogen zichtbaar; kop zo groot als het lijf) in beide `PROMPT.md`'s.
 
-### [v0.0.959] - Iconen: test O stap 5, iconen uit het Gemini-driekwartframe (28 nov)
+### [v0.0.1003] - Iconen: test O stap 5, iconen uit het Gemini-driekwartframe (28 nov)
 - `icoon_pijplijn/o_naar_icoon.py`: Gemini-model → icoon zonder tekenen (natief raster, ruis samenvoegen op dE < 8, `kleur.py`, reductie met donker ≥ 1/3, oogvak met pupil + ring, achtergrond alleen wit dat aan de rand vastzit (crème in de figuur blijft), 12 varianten hoogte × rasterfase, minst hoekige wint). `kleur.py`: tinten op relatieve plek + absolute helderheid samen (één hoofdtint wordt niet opgerekt); kleurvel blijft gelijk.
 - Iconen: `viscacha/icoon/o2/r2/`, `coathief/icoon/o1/r2/`; vel voor Jordi `icoon_pijplijn/test_O_vel.png` (`o_vel.py`).
 
-### [v0.0.960] - Iconen: test O afgerond, route O vervalt voor slanke vormen (28 nov)
+### [v0.0.1004] - Iconen: test O afgerond, route O vervalt voor slanke vormen (28 nov)
 - Jordi: "Zapacha is een andere interpretatie, wat meer op 4 poten staand dan onze sprite, niet heel slecht, maar voor dat specifieke ontwerp lukt het niet. bij Coathief hallucineert gemini er meer een brilbeer hoofd op idd". Route O vervalt voor slanke vormen (`ICOON_WERKWIJZE.md` §0 nr. 20, §2); `kleur.py` blijft als gedeelde kleurvertaling. Uitkomst in `ROUTES_TESTEN.md`; volgende stap test B. Wachtrij ongewijzigd (geen soort kreeg route O).
 
-### [v0.0.961] - Iconen: fase 1 verwerkt, fase 2 klaargezet (28 nov)
+### [v0.0.1005] - Iconen: fase 1 verwerkt, fase 2 klaargezet (28 nov)
 - `claude/nifty-pasteur-tlozyd` (test O, v0.0.956–0.0.960) gemerged: `kleur.py` goedgekeurd, route O vervalt voor slanke vormen (§0 nr. 20).
 - Voorstel: route O helemaal laten vallen; fase 2 = test A (massief, bestaande modellen Cholucha/Hexpress) en test B (slank, Zapacha + Coathief) in twee aparte gesprekken, beide zonder Gemini. Opdrachten in `ROUTES_TESTEN.md` verwijzen nu naar `kleur.py` en de reductie uit `o_naar_icoon.py` (niet opnieuw bouwen). `PLAN.md` fase 2 bijgewerkt.
 
-### [v0.0.987] - Iconen: test A (route G+) op Cholucha en Hexpress (29 nov)
+### [v0.0.1006] - Iconen: test A (route G+) op Cholucha en Hexpress (29 nov)
 - `claude/jolly-pascal-qcslsh` gemerged. Iconen uit de bestaande Gemini-modellen (`lama/fase3/icoon/gemini/r1.png`, `spooktrein_fase3/icoon/gemini/r1.png`) met `o_naar_icoon.py` + `kleur.py`; uitvoer in `icoon/a1/` (config, natief, icon.png, gif, rapport). Vel: `icoon_pijplijn/test_A_vel.png` (front | model | nieuw icoon | oude g1).
 - Kleur: palet op de hoofdkleur vastgezet (Cholucha pal2: blauw poncho, bruin lijf, rood/magenta zadel, geel; Hexpress pal5: groen, bruin, rood), `donker_marge` 90 zodat donkere tinten in hun familie blijven i.p.v. grijs 14. Cholucha: crème/beige/rood/magenta via `familie` naar de juiste familie.
 - `o_naar_icoon.py`: optionele stap `afronden` (buitenhoek tussen twee rechte randstukken weg; alleen weghalen, gelogd). `kleur.py`: `familie`-override naar een familie die een palet niet heeft wordt overgeslagen (gaf KeyError).
 - Meting: Hexpress recht 0,13 / trapjes 51 (rond, OK); Cholucha recht 0,51 / trapjes 34 (nog rechthoekig: komt uit het blokkige model, afronden haalt 1 hoek weg) en 13 kleuren (max 11). Pupillen terug via het oogvak (Cholucha 1, Hexpress 2). Wacht op Jordi's oordeel.
 
-### [v0.0.988] - Iconen: test A vergeleken met Gen 7–9 (29 nov)
+### [v0.0.1007] - Iconen: test A vergeleken met Gen 7–9 (29 nov)
 - Jordi: "voor het blote oog zijn ze prima, als ik iets verder ga kijken is cholucha misschien nog aan de hoekige kant, ga eens vergelijken met andere niet gen 3 vormen, wat latere designs, misschien gen 7-9, klopt de belijning, de kleur, de vorm, de manier waarop de sprites verkleind zijn?"
 - Vergelijkingsvel `icoon_pijplijn/test_A_vergelijk_gen7_9.png`; bevindingen in `ROUTES_TESTEN.md` (Uitkomsten, test A). Kort: in-game iconen (`icon.png`, alle generaties) hebben de hele omtrek in 15, onze regel 15 boven / 14 onder komt uit de vanilla GBA-iconen; Cholucha had te veel kleuren (13) en is hoekiger dan alle Gen 7–9-viervoeters (poten één blok in het model); Gen 7–9 vergroten kop en ogen.
 - `o_naar_icoon.py`: optie `omlijn_uniform` (hele rand 15). Variant `a2` voor beide soorten: rand 15, Cholucha 10 kleuren.
 
-### [v0.0.989] - Iconen: omlijning helemaal 15, test A afgerond (29 nov)
+### [v0.0.1008] - Iconen: omlijning helemaal 15, test A afgerond (29 nov)
 - Jordi: "1 ja, maar pas zapacha maar niet meer aan" · "2 laat maar voor nu, ze hoeven niet perfect te zijn, kijk bijv naar farigiraf, dat is ook geen mooi icoontje, maar dat maakt niemand uit. Ze moeten gewoon oke zijn en niet negatief opvallen" · "3 dat was sowieso al onze bevinding toch voor alle iconen?"
 - `ICOON_WERKWIJZE.md` §0 nr. 21 (hele omtrek index 15, zoals de in-game iconen; Zapacha niet aanpassen) en nr. 22 (niet perfect willen maken, Farigiraf als maatstaf); nr. 5 verduidelijkt (één factor per onderdeel; kop mag groter, zoals nr. 2).
 - `icoon_check.py`: check "omlijning boven donkerder dan onder" (uit de GBA-iconen) vervangen door "omlijning = index 15". `o_naar_icoon.py`: `omlijn_uniform` staat standaard aan.
 - Test A-besluit in `ROUTES_TESTEN.md`: route G+ (variant a2) is oké voor massieve vormen.
 
-### [v0.0.990] - Iconen: Cholucha en Hexpress af (29 nov)
+### [v0.0.1009] - Iconen: Cholucha en Hexpress af (29 nov)
 - Jordi: "ja, zet ze maar in af". Variant a2 (route G+) gekopieerd naar `lama/fase3/icoon/af/` en `spooktrein_fase3/icoon/af/` (icon.png, icon_anim.gif, config.json); `WACHTRIJ.md` opnieuw gegenereerd.
 
 ### [v0.0.991] - Tweede pseudo: ster → supernova → zwart gat (29 nov)
@@ -4308,3 +4308,148 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1029] - Ster-pseudo fase 1 (ster): frontsprite af (8 dec)
 - `docs/concept/sprites/ster_pseudo/fase1_ster/af/ster.png` (= sprite r5; model Gemini r8, natief raster 1-op-1, rondes naar het model en Jordi's punten). Op het overzichtsvel vóór de supernova. Daarmee is de ster-pseudo-lijn af; namen open.
+
+### [v0.0.1010] - Iconen: test A verwerkt, wachtrij per vorm (29 nov)
+- `claude/nice-gauss-735b7l` (test A) gemerged: route G+ "oké" voor massieve vormen (recept a2: palet vast op de hoofdkleur, donker_marge 90, hele rand 15); Cholucha en Hexpress af; §0 nr. 21–22.
+- Met die merge kwam ook het parallelle iconenwerk van `main` (27 nov, `graphics_proef/`, `rug_icoon_studie/per_bouw/REGELS_PER_BOUW.md`) binnen. Gumfish-icoon (af volgens Jordi, 27 nov) gekopieerd naar `blobfish/icoon/af/icon.png`, zodat de wachtrij hem telt.
+- `WACHTRIJ.md`: massief → route G+ (60 open), slank wacht op test B (56 open); 16 af.
+- Changelog: de iconensecties van deze branch (vroeger v0.0.943–0.0.961 en v0.0.987–0.0.990, botsend met `main`) hernummerd naar v0.0.987–0.0.1009.
+### [v0.0.1011] - Iconen: test B (route 2+, front per onderdeel verkleinen) op Zapacha en Coathief (29 nov)
+- `claude/jolly-pascal-qcslsh` gemerged (kleur.py e.d.).
+- Nieuw: `docs/concept/sprites/icoon_pijplijn/delen_naar_icoon.py`: kleur.py op de hele front, onderdelen (polygonen) met eigen factor rond hun aanhechtpunt (kop ×1,13 / 1,25 / 1,40 = varianten A/B/C, staart/poten volgens de meetstudie), oog 1-op-1, minst hoekige rasterfase, schaduw.py per onderdeel. Vel: `b_vel.py` → `icoon_pijplijn/test_B_vel.png`.
+- `icoon_proefrit/schaduw.py`: optionele `masker` en `aandeel` per groep (schaduw per onderdeel); zonder die velden werkt hij als voorheen.
+- Uitvoer: `viscacha/icoon/b1/`, `coathief/icoon/b1/` (config, icon_A/B/C, gifs, rapport). Geen pixelfixes.
+- Eigen oordeel: Zapacha herkenbaar en rond (B en C halen de normen), zwakker dan het goedgekeurde icoon; Coathief herkenbaar maar te hoekig, en kleur.py maakte het bruine lijf grijs (per soort opgelost met `vast`). Jordi's oordeel volgt; uitkomst in `ROUTES_TESTEN.md`.
+
+### [v0.0.1012] - Iconen: test B vergeleken met Gen 7–9-iconen (29 nov)
+- Jordi over test B: "Zapacha is duidelijk minder mooi dan het goedgekeurde icoon, omdat de verhoudingen telkens net anders een beetje lijken af te wijken en het goedgekeurde icoon netjes en smooth is"; in §0 als nr. 21.
+- Nieuw: `icoon_pijplijn/staart_vergelijk.py` + vel `staart_vergelijk.png` (18 Gen 7–9-iconen met staart naast Zapacha/Coathief, met recht/trapjes/omlijning/dunne delen). Uitkomst in `ROUTES_TESTEN.md`: echte staarten en poten houden altijd een kleurstreep tussen twee lijnen (≥ 3 px breed) en een gladde omtrek; route 2+ niet.
+
+### [v0.0.1013] - Iconen: test B verwerkt, consistentielijst, test 2++ klaar (29 nov)
+- `claude/sharp-volta-kyx8u9` (test B) gemerged; zijn §0-regel is nr. 23 geworden (botste met nr. 21 van test A).
+- Jordi: "ze hoeven niet perfect te zijn, wel consistent. Dat zit hem in dingen als niks kleiner dan 3 pixels dik (indien dat echt zo is) hetzelfde belijnd en gekleurd, smooth ronde vormen en niks hoekig en misschien nog andere consistenties die ik gemist heb" → consistentielijst C1–C8 met normen en checks in §1 van `ICOON_WERKWIJZE.md` (C1, C6, C7 aangevuld door Claude).
+- Jordi: "maatwerk met krabbels wil ik echt niet gaan doen" (§0 nr. 24) · "als er een hele lijst aan icoontjes af is die 80-90% kloppen, dat ik een vel doorloop en per vorm aangeef wat er nog kan verbeteren, maar niet tot in den treurigheid itereren" (§0 nr. 25; §4 stap 6: keuren per vorm, één reparatieronde als scriptregel).
+- Test 2++ (slank, geen Gemini) klaargezet in `ROUTES_TESTEN.md`: route 2+ met dunne delen ≥ 3 px, omtrek glad langs de front, één set factoren per bouw; op Zapacha, Coathief, Princadee en Kadabra (regional).
+
+### [v0.0.1014] - Iconen: eerst een agent, dan Jordi (29 nov)
+- Jordi: "1 reparatieronde wil ik niet hard maken" → vaste ene reparatieronde uit §4 stap 6 gehaald.
+- Jordi: "ik merk dat Claude steeds laagdrempeliger om mijn mening gaat vragen met dingen die niet eerst mijn kant op hadden gehoeven, omdat een agent dat al had kunnen controleren" → §0 nr. 26; §4 stap 5: altijd een verse keurder-agent met §0 en C1–C8 vóór Jordi, punten eerst repareren; naar Jordi alleen smaak, herkenbaarheid op het eindvel en echte keuzes.
+
+### [v0.0.1015] - Iconen: test 2++ (route 2+ met vaste regels C1/C4/C6) (29 nov)
+- `icoon_pijplijn/delen_naar_icoon.py` herschreven: onderdelen met een type en één vaste factorset per bouw (C6, geen factoren per onderdeel), dunne aanhangsels in de front dikker langs de middellijn vóór het verkleinen (C1), overbemonsterde reductie + gelogde gladregels voor hapers/inkepingen/trapjes (C4), rand 15, oog 1-op-1, palet per soort met reden.
+- Getest op Zapacha, Coathief, Princadee en Kadabra (regional): `*/icoon/b2/`, vel `icoon_pijplijn/test_2pp_vel.png`. Rechte stukken overal binnen de norm, trapjes nergens (40–45 tegen ≥ 46); keurder-agent alle vier NEE; Zapacha haalt de ijking niet. Uitkomst en cijfers in `ROUTES_TESTEN.md`; besluit bij Jordi.
+- Jordi: "ja ook voor het oog zijn dit echt geen mooie sprites en ze halen de 6-7/10 ranking niet". Route 2++ vervalt (ICOON_WERKWIJZE §0 nr. 27); slank heeft nog geen route.
+
+### [v0.0.1016] - Iconen: test 2++ verwerkt, test G+ slank klaar (29 nov)
+- `claude/admiring-mendel-5e1ah4` (test 2++) gemerged: route 2++ afgewezen (§0 nr. 27); front per onderdeel verkleinen valt af voor slanke vormen.
+- Open vragen van het testgesprek zelf beslist (§0 nr. 26): C0 "eerst op het oog 6–7/10" vooraan in de consistentielijst; C1-uitzondering voor snorharen, antennes en draden buiten het silhouet als 1-px stompjes (Gen 3-data: Meowth, Persian, Cutiefly; `EISEN_ICOON.md` 13e).
+- Richting slank: de route G-proef maakte van Zapacha een balletje omdat onze prompt om "chubbier ... rounded" vroeg. Nieuwe houding `slank` in `prompt.py` (zelfde houding en verhoudingen, geen balletje); test G+ slank klaar in `ROUTES_TESTEN.md` met prompts voor Zapacha, Coathief en Princadee (`<soort>/icoon/gemini/PROMPT_slank.md`). Reserve: route B na eigen ijking.
+- Nog te repareren (technisch): de check "frame 2 10–50 % anders" geeft ook NEE bij goedgekeurde iconen (Cholucha).
+
+### [v0.0.1017] - Iconen: test G+ slank (29 nov)
+- Drie Gemini-modellen met de slank-prompt opgeslagen (`viscacha/`, `coathief/`, `awki/icoon/gemini/r1_slank.png`); Jordi: Gemini heeft ze nauwelijks veranderd.
+- `o_naar_icoon.py`: optie `verdik` (C1-verdikken langs de middellijn op het hele model, alleen dunne delen, `uitsluit` voor snorharen), `model_crop` (de front zelf als model, kleur van de hoek = achtergrond), k na het verdikken op de doelhoogte. `pip install scipy scikit-image` nodig voor `verdik`.
+- Iconen uit het model (`icoon/gs2/`) en, op verzoek van Jordi als controle, uit de front (`icoon/gf2/`); vel `icoon_pijplijn/test_Gslank_vel.png`.
+- Uitkomst: verse keurder alle zes NEE (3–4/10); front-versie even goed als de Gemini-versie, dus geen Gemini nodig, maar het recept haalt C0 niet voor slanke vormen. Details en cijfers in `ROUTES_TESTEN.md`. Wacht op Jordi.
+
+### [v0.0.1018] - Iconen: test G+ slank verwerkt, route G32 klaargezet (29 nov)
+- `claude/inspiring-curie-c8c9lu` (test G+ slank) gemerged: geen van de zes iconen haalt C0 (keurder 3–4/10), uit het Gemini-model én uit de front; Gemini tekende met de slank-prompt de front opnieuw. Slank heeft nog geen recept (§2 bijgewerkt).
+- Nieuwe route G32 (logica): Gemini tekent het icoon direct op 32 px, zonder verkleining. Bewijs dat het kan: Gemini r1 van 18 nov bij de viscacha (grote kop, dikke poten, gladde omtrek); de toen afgekeurde grijze rand is nu sowieso regel (rand 15). Prompt `icoon32` in `prompt.py`; prompts voor Coathief en Princadee klaar (`PROMPT_32.md`); Zapacha's model bestaat al. Testopdracht in `ROUTES_TESTEN.md`.
+
+### [v0.0.1019] - Iconen: route P (compacte pose) klaargezet (29 nov)
+- Jordi: "de icoontjes makkelijker te maken zouden zijn als de poses wat simplistischer worden, bijvoorbeeld princadee is telkens niet mooi door de geheven vleugel". Nagekeken op 16 Gen 7–8-soorten (`icoon_pijplijn/pose_front_vs_icoon_gen7_9.png`): uitgespreide poses worden in het icoon compact (Braviary, Hawlucha, Talonflame vleugels in; Decidueye hurkt; Lycanroc zit), compacte soorten houden hun pose.
+- Route P: Gemini zet de soort in een compacte pose op frontmaat (prompt `compact` in `prompt.py`), vulgraad ≥ 0,55, dan het goedgekeurde G+-recept voor massief. Prompts voor Zapacha, Coathief en Princadee (`PROMPT_compact.md`); testopdracht in `ROUTES_TESTEN.md`.
+
+### [v0.0.1020] - Iconen: route P met één poseverandering per soort (29 nov)
+- Jordi: "Gemini maakt ze nu allemaal opgekropt liggend". Oorzaak: onze prompt ("compact resting pose ... everything held close"). Prompt `compact` in `prompt.py` vraagt nu één benoemde poseverandering per soort en verbiedt liggen/opkrullen; nieuwe prompts voor Zapacha, Coathief, Princadee.
+- Selectie (Jordi: "welke pokemon een pose verandering nodig zouden hebben"): alleen slanke soorten, alleen het deel dat van het lijf af steekt (geheven vleugel, opgeheven poot, hoge staart); Claude per soort één regel in NOTITIES; massief houdt de pose. In `ROUTES_TESTEN.md`.
+
+### [v0.0.1021] - Iconen: paradoxvel, test V klaar (29 nov)
+- Vergelijking front/icoon van alle 20 paradox-Pokémon (`icoon_pijplijn/pose_front_vs_icoon_paradox.png`): 16 houden de pose, lange delen worden korter en de kop groter; alleen Iron Valiant krijgt een andere pose; Iron Moth en Iron Jugulis houden hun uitgespreide delen. Jordi: "ok dan is een andere pose een noodoplossing" (§2 van de werkwijze).
+- Test V klaargezet (parallel aan P): Gemini houdt de pose en past alleen de verhoudingen aan op frontmaat (kop ×1,5, lange delen een kwart korter, ledematen niet dunner), daarna het G+-recept. Prompt `verhouding` in `prompt.py`; prompts voor Zapacha, Coathief, Princadee en Llamauler (`PROMPT_verh.md`).
+
+### [v0.0.1022] - Iconen: test V gestopt (29 nov)
+- Jordi: "zelfde issue, gemini past amper iets aan". Test V niet doorgezet: de modellen zijn vrijwel de front, dus het zou de al afgewezen front-reductie voor slank herhalen. Les in `GEMINI.md`: Gemini verandert op frontmaat wel de pose (één benoemd deel), niet de verhoudingen.
+### [v0.0.1023] - Iconen: test P (compacte pose) uitgevoerd (29 nov)
+- Jordi's drie compacte Gemini-modellen opgeslagen als `gemini/r1_compact.png` (Zapacha, Coathief, Princadee). Vulgraad 0,62 / 0,69 / 0,65: alle drie massief.
+- Iconen met het G+-recept (palet met de hand, `donker_marge` 90, rand 15, pupil, verdikken, frame 2 per script; niets getekend): `viscacha/icoon/p2/`, `coathief/icoon/p1/`, `awki/icoon/p1/`. Vel `icoon_pijplijn/test_P_vel.png` (`test_P_vel.py`).
+- Eigen oordeel en verse keurder: alle drie NEE (C0 3–4/10). Gemini laat in de compacte pose de kenmerken vallen (oren en staart van Zapacha, geringde staart van Coathief, vleugels van Princadee); bij Princadee haalt ook de verkleining C2–C4 niet. Details in `ROUTES_TESTEN.md` → Test P.
+- Princadee-icoon in twee versies (op Jordi's verzoek): p1 netjes afgewerkt t.o.v. het model (`awki/icoon/p1_net/`) en een Princadee-versie van het Pidgeotto-icoon (`awki/icoon/p_pidgeotto/`); vel `icoon_pijplijn/test_P_princadee_vel.png`. Keurder 6 en 6,5/10.
+- Jordi keurt beide Princadee-versies af: "de hele poses niet kloppen, nu met de pidgeotto vergelijking zie je het perfect, de hele hoek is veel meer van bovenop". Rapport voor het methodiekgesprek: `icoon_pijplijn/RAPPORT_TEST_P.md`.
+
+### [v0.0.1024] - Iconen: test P verwerkt, test H klaar (29 nov)
+- `claude/vigilant-brahmagupta-seeb1p` (test P) gemerged. In de werkwijze verwerkt (het testgesprek mocht dat niet): §1 lat A/B voorop ("A) de pokemon herkenbaar is en B) niet negatief opvalt"; meetpunten wegen minder), §0 nr. 28 kijkhoek van bovenaf ("de hele hoek is veel meer van bovenop"), §0 nr. 29 afwijkende pose niet afkeuren alleen om de afwijking.
+- Test H: alleen onderzoeken of Gemini Princadee in de juiste kijkhoek kan zetten (Jordi: "we gaan hier puur princadee voor gebruiken"); voorstelprompt `awki/icoon/gemini/PROMPT_hoek.md`. Coathief p1 blijft optie.
+
+### [v0.0.1025] - Iconen: test H (kijkhoek van bovenaf) geslaagd (29 nov)
+- Test H op Princadee: Gemini zet de soort in de icoonhoek (van bovenaf, zoals het Pidgeotto-icoon). Checklist H0–H5, 2 rondes, 6 prompts; h_r2b gekozen (Jordi: "voor het blote oog is het ook B", "met vlag en wimpel is geslaagd"). Log en sjabloon `awki/icoon/gemini/HOEK_LOG.md`, rapport `icoon_pijplijn/RAPPORT_TEST_H.md`, uitkomst in `ROUTES_TESTEN.md`, les in `GEMINI.md`.
+- A/B-test van de ijkpunten gestart: icoon van r2b volgens het G+-recept (`awki/icoon/h_ijk/`) en een vrije vertaling (`awki/icoon/h_vrij/`).
+
+### [v0.0.1026] - Iconen: Princadee-icoon uit de icoonhoek, frame 2-regel (29 nov)
+- A/B van r2b: A (ijkpunten, G+-recept) wint van B (vrij); Jordi: "A is op alle fronten beter. Hele nette vertaling van r2b" · "Ik vind b ook niet herkenbaarder".
+- A afgewerkt tot `awki/icoon/h_ijk2/` (snavel, pupil, klauwen); Jordi: "frame 1 vind ik goedgekeurd".
+- Frame 2 voortaan zoals de in-game iconen: lijf 1 px omlaag, onderste 4 rijen (voeten) blijven (`icoon_pijplijn/frame2.py`, in `o_naar_icoon.py` en `model_naar_icoon.py`); Jordi: "zoals tranquill". ICOON_WERKWIJZE §0 nr. 30 en C8 bijgewerkt.
+
+
+### [v0.0.1027] - Iconen: test H verwerkt, route H kandidaat voor slank (29 nov)
+- `claude/kind-keller-73bjc1` (test H) gemerged. Princadee-icoon (h_ijk2) naar `awki/icoon/af/` (Jordi: "frame 1 vind ik goedgekeurd"; frame 2 volgens `frame2.py`).
+- §2 van de werkwijze: route H (kijkhoek van bovenaf via Gemini, dan het G+-recept) als kandidaat voor slanke vormen, bewezen op Princadee; vertaling naar andere vormen in test H2 (Sunperor, Curiqui). Wachtrij: slank → "H (kandidaat, na test H2)".
+
+### [v0.0.1028] - Iconen: test H2 (kijkhoek voor Sunperor en Curiqui) (29 nov)
+- Test H2: Gemini zet Curiqui (`nachtaap_fase3/icoon/gemini/h_r2b.png`, 2 rondes) en Sunperor (`koningstiran/icoon/gemini/h_r3a.png`, 4 rondes) in de icoonhoek; per soort vergelijkingsiconen (`h_ref.png`, script `icoon_pijplijn/h2_ref.py`), checklist en `HOEK_LOG.md`. Jordi: "ja 2b is herkenbaar" · "ja je mag 3a dan vastleggen."
+- Sjabloon v2 met bouwblokken liggend/rechtop en rapport voor het methodiekgesprek: `icoon_pijplijn/RAPPORT_TEST_H2.md`; uitkomst en Jordi's woorden in `ROUTES_TESTEN.md` (Test H2); les in `docs/lessen/GEMINI.md`.
+- Merges: `claude/jolly-pascal-qcslsh` en `claude/kind-keller-73bjc1` (test H).
+
+### [v0.0.1029] - Iconen: test H2 verwerkt (29 nov)
+- `claude/wonderful-carson-bz3qwd` (test H2) gemerged: Gemini zet ook Curiqui en Sunperor in de icoonhoek (met kanttekeningen: Curiqui 2 ledematen in beeld, Sunperor nauwelijks verkort; kop groter/poten korter moet het icoonrecept doen). Sjabloon v2 (bouwblokken liggend/rechtop, precies één deel dicht, één gezichtskenmerk). Hun §0-regel werd nr. 31 (botste met nr. 30 frame 2).
+- Route H in §2 bijgewerkt; test H3 (blinde proef, één prompt per soort: Kudoro, Sputnot, Yakuray) loopt.
+
+### [v0.0.1030] - Yakuray: linkeroog ook geel; iconen test H3 voorbereid (29 nov)
+- **Yakuray (Uku Pacha):** linkeroog van wit naar het gele van het rechteroog (4 pixels naar index 13, pupil blijft). Het verschil kwam uit Gemini r2 en was nooit besloten; Jordi: "ja, maak de linkse ook maar geel". `uku_pacha/af/uku_pacha.png` en `_8x`, overzichtsvel en `icoon/gemini/front_8x.png` + `h_ref.png` bijgewerkt.
+- **Iconen test H3 (blinde proef sjabloon v2):** voor Kudoro, Sputnot en Yakuray `front_8x.png`, referentievel `h_ref.png` (Sawsbuck/Stantler/Wyrdeer, Magnemite/Beldum/Bronzor, Arbok/Zweilous/Seviper), checklist met nagemeten normen en één prompt in `<soort>/icoon/gemini/HOEK_LOG.md`. Wacht op Jordi's Gemini-pogingen. Yakuray-prompt: "calm look" (eigen invulling van Claude) vervangen door "closed mouth".
+
+### [v0.0.1031] - Iconen: test H3 (blinde proef sjabloon v2) (29 nov)
+- Eén prompt per soort, één poging van Jordi: **Kudoro lukt** (eigen viervoeterblok; hoorns vereenvoudigd, consistent met het Wyrdeer-icoon), **Yakuray lukt** (RECHTOP aangepast, nek omlaag; Jordi: "geen kritiekpunten"), **Sputnot lukt niet** (front overgetekend; voorwerpblok te zwak).
+- `ROUTES_TESTEN.md` kopje "Test H3" met Jordi's woorden; `icoon_pijplijn/RAPPORT_TEST_H3.md` (wat sjabloon v2 per bouw mist); uitkomsten in de drie `HOEK_LOG.md`'s; vergelijkingsvel `impala_lijn/kudu/icoon/gemini/h3_vel_wyrdeer.png`.
+
+### [v0.0.1032] - Iconen: test H3 Sputnot geëvalueerd (29 nov)
+- Sputnot (voorwerp) lukt niet via de kijkhoekprompt: 6 prompts, 10 pogingen; Gemini geeft óf de front, óf een bovenaanzicht met het oog onderaan (0,78–0,91 van de bol; echte ronde iconen 0,45–0,6) en 2–5 antennes. Jordi: "genoeg prompts gedaan nu, laten we evalueren, het wordt niet beter"
+- Rapport, ROUTES_TESTEN en Sputnot-log bijgewerkt; vergelijkingsvel `satelliet_lijn/fase1/icoon/gemini/h3_vel_rond.png` (alle pogingen + Magnemite, Beldum, Meltan). Bron voor het Sputnot-icoon (front of `h3_v2_a`) wacht op Jordi.
+
+### [v0.0.1033] - Iconen: Sputnot-model vastgelegd (29 nov)
+- `satelliet_lijn/fase1/icoon/gemini/h3_v2_a.png` (prompt 2: bol van boven, antennes naar achteren, 3 antennes) is het Sputnot-model; Jordi: "ja, leg v2_a maar vast". Kandidatenvel `h3_vel_kandidaten.png`.
+
+### [v0.0.1034] - Iconen: test H3 alle drie gelukt (29 nov)
+- Sputnot telt als gelukt met prompt 2 (voorwerpblok v2); Jordi: "sputnot is toch gewoon wel gelukt?". Rapport, ROUTES_TESTEN en log aangepast.
+
+### [v0.0.1035] - Iconen: route H klaargezet voor alle open soorten (29 nov)
+- Jordi: "ik wil het zodanig voor elkaar hebben dat Claude zelf passende prompts zou kunnen bedenken". `icoon_pijplijn/HOEK_REGELS.md` (7 blokken met hun geteste soort, velden, verboden woorden, keuring, max. 2 prompts), `hoek_prompt.py` (fiche → prompt, maakt front_8x.png), `hoek_fiches.json` (116 open soorten: 110 nieuw ingevuld uit front + SPEC, 6 met vastgelegd model), `prompts/GESPREK_1–22.md` (kant-en-klare prompts per gesprek). ICOON_WERKWIJZE §2 route H, SESSIE.md stap 1.
+
+### [v0.0.1036] - Iconen: test H3 en route H verwerkt, wachtrij volgt de fiches (29 nov)
+- `claude/focused-feynman-dzmy3m` gemerged (test H3: Kudoro, Yakuray in één prompt, Sputnot met prompt 2; `HOEK_REGELS.md`, `hoek_fiches.json`, `hoek_prompt.py`, prompts voor alle 22 gesprekken). §0: nr. 31 (Kudoro: attribuut vereenvoudigd mag) en nr. 32 (geen aparte test per nieuwe bouw) van die branch; de Zapacha-regel is daardoor nr. 33 geworden. Changelogversies van die branch hernummerd naar v0.0.1030–1035.
+- `wachtrij.py` leest de route nu uit `hoek_fiches.json` (blok per soort): 109 open soorten op route H (rechtop 41, voorwerp 22, viervoeter 17, zwevend 16, liggend 9, slang 5), 5 rond via G+, 9 route 1.
+- `HOEK_REGELS.md` §4: na Claude's keuze een verse keurder-agent vóór Jordi (§0 nr. 26).
+
+### [v0.0.1037] - Iconen: gesprek 1 met voorwerpen (29 nov)
+- Jordi: "maak een prompt voor gesprek 1 met een paar voorwerpen erin". Gesprek 1 = Palpaca, Llamauler (viervoeter, lange nek) + Cryomet, Scrapstack, Baltoy (regional) (voorwerp, het zwakst geteste blok). `wachtrij.py` (lijst EERST), alle `prompts/GESPREK_*.md` opnieuw gemaakt (21 gesprekken). Twee fichezinnen rechtgezet (Baltoy "stays", Scrapstack ogen dubbel).
+
+### [v0.0.1038] - Iconen: gesprek 1, kijkhoekmodellen vastgelegd (4 dec)
+- Merge `claude/jolly-pascal-qcslsh` (conflicten in changelog en `GEMINI.md`: beide kanten gehouden; overzichtsvel opnieuw).
+- Route H, gesprek 1: modellen vastgelegd in `hoek_fiches.json`: Palpaca `alpaca/icoon/gemini/h_a.png` (prompt 1), Llamauler `lama/fase2/icoon/gemini/h_p2a.png` (prompt 2: nek leunt naar voren), Baltoy (regional) `baltoy_regional/icoon/gemini/h_a.png` (prompt 1), Cryomet `ijskomeet/icoon/gemini/h_p4a.png` (prompt 4, ijsschots), Scrapstack `spooktrein_fase1/icoon/gemini/h_p3a.png` (prompt 3, wiel en schoorsteen rechtop). Verloop per voorwerp in `icoon/gemini/HOEK_LOG.md`; G+-pogingen (`r1.png`) van Cryomet en Scrapstack afgekeurd ("te rond", "vooraanzicht").
+- Jordi: "Jij moet geen iconen bouwen. Dat komt later. We maken alleen de modellen." → ICOON_WERKWIJZE §0 nr. 34, `SESSIE.md`: een iconengesprek levert alleen de modellen; proefreducties weggehaald.
+- `HOEK_REGELS.md`: voorwerpblok eerst de bouw van het ding beschrijven (Jordi's uitleg voor Cryomet en Scrapstack).
+- `wachtrij.py`: lijnnummers bijgewerkt na de nieuwe soorten op het overzichtsvel (langpootmug, supernova, zwart gat; nieuwe lijn Ster-pseudo); `WACHTRIJ.md` en `prompts/GESPREK_2–22.md` opnieuw (22 gesprekken).
+
+### [v0.0.1039] - Iconen gesprek 1: voorwerpen zonder bovenaanzicht (7 dec)
+- Promptanalyse voorwerpblok (`icoon_pijplijn/analyse/`); Jordi: "Solrock heeft geen bovenaanzicht. Dus we kunnen cheaten" · "rolycoly/carkol/bronzong ook" → `HOEK_REGELS.md` §5.
+- Baltoy (regional): model = de front zelf (Jordi: "Baltoy gewoon gelijk trekken zoveel mogelijk"). Scrapstack: voorstel model = de front (p3a voegde niets toe). Cryomet: prompt 5 (vuur naar achteren). Cryomet- en Scrapstack-model eerder ten onrechte vastgelegd en teruggedraaid (§0 nr. 35).
+
+### [v0.0.1040] - Iconen gesprek 1 af: alle vijf modellen vast (7 dec)
+- Scrapstack: model = G+ r1 (`spooktrein_fase1/icoon/gemini/r1.png`); Jordi: "en scrapstack is prima ja".
+- Cryomet: p5a/p5b alsnog opgeslagen (Jordi: "alleen de hoek van het ijs veranderd ... een paar gekke lijnen"); G+ houding voorwerp r2 werd een bal; model = de front. Jordi: "we houden cryomet gewoon als model" · "desnoods wordt dat maar gewoon een simplistische versie".
+- In-game vergelijkingsvellen vuur/staart en veel-delen-ontwerpen (`icoon_pijplijn/analyse/`); ICOON_WERKWIJZE §0 nr. 36 (eerst het icoononderzoek lezen; geen "icon" of verhoudingswoorden in een modelprompt).
+- Rapport voor het methodiekgesprek: `icoon_pijplijn/RAPPORT_GESPREK_1.md`; WACHTRIJ: gesprek 1 alle modellen vast.
+
+### [v0.0.1038] - Iconen: onderzoek icoon rechtstreeks uit het model (7 dec)
+- Gesprek 1 (branch `ccr-12e3c262-009qez`, modellen Palpaca, Llamauler, Baltoy, Scrapstack, Cryomet; §0 nr. 34–36) gemerged.
+- Jordi: "laten een agent eens onderzoeken of het mogelijk is om iconen te bouwen gewoon vanuit het model en zo ja, voor hoeveel pokemon dat zou werken" · "en dan bedoel ik dat ze vertalen zoals de al goedgekeurde iconen". Agent-onderzoek: `icoon_pijplijn/ONDERZOEK_ICOON_UIT_MODEL.md`, vel `onderzoek_uit_model_vel.png`, proeficonen in `<soort>/icoon/um1/`. Uitkomst: nee voor de lat 6–7/10 (proefsoorten 2–5,5/10). De 17 goedgekeurde iconen: compacte fronts worden bijna gewoon verkleind, slanke krijgen ×1,3–2,0 meer massa en een andere hoek of pose, en die komt altijd uit een andere bron (GF-icoon, Gemini-model, handwerk). Het Gemini-bronmodel van de front was nergens beter dan de front.

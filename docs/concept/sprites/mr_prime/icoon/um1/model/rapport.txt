@@ -1,0 +1,43 @@
+Mr. Prime: icoon uit het Gemini-bronmodel docs/concept/sprites/mr_prime/gemini/r9.png
+Script: docs/concept/sprites/icoon_pijplijn/onderzoek_um1.py (onderzoek, geen productie). Niets getekend, geen Gemini.
+Kop-lens m 1.35 op [37, 18, 14] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 31x26, doel 25
+Palet pal3: pal3: leigrijs pak in de grijsladder 14/1/2 (koel grijs i.p.v. blauw), wit gezicht 3
+
+Ingrepen (automatisch, gelogd):
+  oog: pupil (21,6)
+  los weg (26,3)
+  los weg (11,4)
+  los weg (2,7)
+  los weg (3,8)
+  los weg (24,14)
+  los weg (30,25)
+  los weg (2,6)
+  los weg (3,9)
+  variant: hoogte 26, fase (0.5, 0), k 4.96 (bron model)
+  C1: +12 px buiten, 6 px lijn -> deelkleur
+  omlijning: 68 randpixels -> 15
+  LET OP: breedte 31 > 30, rechts afgekapt
+
+icoon_check.py:
+OK   formaat 32x64, modus P | (32, 64) P
+OK   palet = een icoonpalet (pal0-5) | pal[3]
+OK   hoogte past bij fronthoogte (±3) | 26 (doel ±25, front 63)
+NEE  breedte 16-27 | 31
+OK   onderkant y 27-30 | 29
+OK   midden x 14.5-16.5 | 15.0
+NEE  kleuren 6-11 | 5
+OK   omlijning dicht (>=95% randpixels donker) | 1.00
+OK   omlijning = index 15 (in-game icon.png) | 1.00
+NEE  binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.520
+NEE  niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.32
+NEE  rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 45.6
+NEE  kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 7
+OK   frame 2: voeten op dezelfde rij | 29 -> 29
+OK   frame 2: bovenkant hooguit 2 px verschoven | 1
+OK   frame 2: 10-50% anders (kleine handeling) | 0.15
+OK   pose = front (silhouet-IoU >= 0.55) | 0.70
+11/17 automatisch; handmatig: zie EISEN_ICOON.md punt 2
+
+Oordeel Claude (streng, op 8x en 1x tussen echte iconen; geen verse keurder-agent beschikbaar in deze sessie):
+A nee. B nee (stok als losse stip, 31 breed). 2/10.
+Niet ter goedkeuring: onderzoekicoon, geen af-versie.

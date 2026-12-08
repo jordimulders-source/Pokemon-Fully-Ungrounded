@@ -1019,3 +1019,12 @@ Jordi: naast regional forms ook een paar convergente soorten van Gen 1–3-Poké
 - **Voorstellen Claude (open):** types bijv. Normal of Electric → Bug/Electric → Poison/Electric; het ontsnappen zichtbaar maken door per fase minder pixelachtig en meer "echt" te worden (of juist andersom: de echte wereld raakt besmet).
 - **Jordi (22 nov):** "ik had gelezen dat bug de enige type is die geen enkele pokemon erbij krijgt bij een evolutie, dacht dat misschien een leuke voor deze lijn zou zijn, 2 vliegen in 1 klap, maar dat wordt hem dus niet".
 - **Check Claude (repo, 22 nov):** klopt, ook met onze herziene types: Bug is het enige type dat geen enkele soort bij een evolutie erbij krijgt (meest: Dark 18×, Steel 15×; Normal 1×). De lijn kan dat wél: glitch (zonder Bug) → bug (krijgt Bug). Open: houdt het virus Bug (bijv. Bug/Poison) of niet.
+
+## Wingdow: raam → vliegend huis (Jordi, 8 dec)
+- **Jordi (8 dec):** "Bedenk net iets grappigs. Wingdow, een raam/vogel flying type, die dan evolved in een vliegend huis en misschien nog iets groters".
+- **Voorstellen Claude (8 dec, open):**
+  - Fase 1 Wingdow: raamkozijn als lijf, de twee luiken zijn de vleugels (klapperen = vliegen), vensterbank als snavel/voetjes, ogen achter het glas, gordijntjes als kuif. Grap: vogels vliegen tegen ramen; Wingdow is het raam dat terugvliegt (en zelf ook nog eens tegen ramen botst).
+  - Fase 2: vliegend huis met het dak als vleugels (dakpannen = veren), ramen als ogen, voordeur als snavel, schoorsteen rookt. Woordgrap: huismus (*house sparrow*); naamopties Housparrow, Flyhouse.
+  - Fase 3 (optie): wolkenkrabber die letterlijk de lucht schraapt (*skyscraper*), of vliegend flatgebouw met kleine Wingdows in de ramen (zoals Falinks/Dugtrio-humor).
+  - Typen: Flying → Normal/Flying → Steel/Flying (of Rock/Flying).
+  - Moves/ability-grappen: signature move *Defenestrate* (gooit de tegenstander uit het raam: switcht hem eruit, zoals Roar/Dragon Tail); ability die tegenstanders met contact-Flying-moves laat terugkaatsen ("tegen het raam gevlogen", recoil); evolutie via een item of level, nog open.

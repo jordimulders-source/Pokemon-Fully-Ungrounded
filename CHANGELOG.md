@@ -4266,3 +4266,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Gemini-rondes r1–r6 voor fase 2; Jordi liet zelf drie versies maken en koos nummer 3 als model (`ster_pseudo/fase2_supernova/model/model.png`).
 - Sprite: r1–r3 (maker, model overgenomen), keuring r2 (BIJNA), eindkeuring Dragonfly Cave ek1 (paars opgetild), gezicht naar het model (oog = schuine amandel, mond = één doorlopende lijn); Jordi koos g2 en ek1-kleuren → `fase2_supernova/af/supernova.png` (54 × 44, Dragon/Cosmic, naam open). Op het overzichtsvel na de satelliet-lijn.
 - Meting verre vleugel aan Gen 3-sprites (`model_bouw/gen3_vleugels.py`): wortels op gelijke hoogte, grootte vrij.
+
+### [v0.0.1016] - Idee Wingdow-lijn (8 dec)
+- Jordi's idee Wingdow (raam/vogel, Flying → vliegend huis → misschien groter) met Claudes eerste voorstellen in `docs/concept/IDEEEN.md` → "Wingdow".

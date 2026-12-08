@@ -15,3 +15,4 @@ Besluiten en citaten: `docs/concept/IDEEEN.md` → "Early route bug + tweede Dra
 - **Overzichtsvel (Jordi):** na de langpootmug (na Cuychu).
 - **Naam:** open.
 - **Jordi over r6 (7 dec):** "de sprite is nog wat hoekerig, boven de ogen is ook nog niet helemaal rond. De ogen zijn groter dan in het model, maar dat vind ik juist wel mooi. Verder veel rechte lijnen in de poten, teveel". Ogen-maat r5/r6 = goedgekeurd.
+- **Jordi over r7 (8 dec):** "Onderkant poten zijn rechte lijnen en de achterste links staat ook verticaal". Achterste linkerpoot mag dus schuiner dan het model.

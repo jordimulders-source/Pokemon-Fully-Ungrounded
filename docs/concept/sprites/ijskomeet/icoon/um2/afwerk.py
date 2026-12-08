@@ -117,9 +117,46 @@ f1 = best
 
 # 5. handmatige pixelfixes (x, y, nieuw, reden); worden in rapport.txt gelogd
 FIXES = json.load(open(U + 'fixes.json')) if os.path.exists(U + 'fixes.json') else []
-for x, y, v, reden in FIXES:
+for x, y, v, reden in [f[:4] for f in FIXES if len(f) == 4]:
     LOG.append(f'pixelfix ({x},{y}): {f1[y, x]} -> {v}: {reden}'); f1[y, x] = v
 f1 = herlijn(f1).astype(np.uint8)
+
+# 5b. binnenomlijning. Jordi, 8 dec: "Als de ogen en het lichaam bij het vuur nog een omlijning kunnen krijgen
+#     (zoals andere iconen dat doen) ben ik tevreden hoor"; over de eerste poging (ring van 15 om elk oog,
+#     rechte trap tussen bol en staart): "Nee dit is niet netjes. Lijkt alsof die een bril draagt en de hoofdlijn is recht".
+#     Regel, geen tekenwerk; elk pixel gelogd.
+#     lijf bij het vuur: de bol is in de front een cirkel (kleinste kwadraten op de buitenrand links/onder:
+#       middelpunt (20,3; 41,0), straal 19,3, gem. afwijking 0,37 px). Icoonpixels met >= 50 % van hun frontmonsters
+#       in die cirkel horen bij de bol; de pixels buiten de bol die eraan grenzen (4-buren) worden 15. Zo volgt de lijn
+#       de ronde omtrek van de bol, en de kern (8) blijft zichtbaar binnen de bol zoals in de front.
+#     ogen: zie OOG (geen ring: dat werd een bril).
+BINNEN = os.environ.get('BINNEN', '1') == '1'
+OOG = os.environ.get('OOG', 'boven14')
+CX, CY, CR = 20.31, 41.00, 19.32
+if BINNEN:
+    BYi, BXi = BY.reshape(Hh, S, Ww, S).transpose(0, 2, 1, 3).reshape(Hh, Ww, S * S), BX.reshape(Hh, S, Ww, S).transpose(0, 2, 1, 3).reshape(Hh, Ww, S * S)
+    inc = (np.hypot(BYi - CY, BXi - CX) <= CR + 0.5).mean(2)
+    BOL = np.zeros((32, 32))
+    for j in range(Hh):
+        for i in range(Ww):
+            if 0 <= j + dy < 32 and 0 <= i + dx < 32: BOL[j + dy, i + dx] = inc[j, i]
+    bol = (BOL >= 0.5) & (f1 > 0)
+    rand_ = rand(f1 > 0); nieuw = []
+    for y, x in zip(*np.nonzero((f1 > 0) & ~bol & ~rand_ & (f1 != 15))):
+        if not any(bol[y + a, x + b] for a, b in ((-1, 0), (1, 0), (0, -1), (0, 1))): continue
+        # geen klont: niet als de lijn hier zelf al tegen twee 15-buren van de buitenrand ligt (keurder r2)
+        if sum(f1[y + a, x + b] == 15 and rand_[y + a, x + b] for a, b in ((-1, 0), (1, 0), (0, -1), (0, 1))) >= 2: continue
+        nieuw.append((x, y, 15, 'lijf bij het vuur (bolcirkel front)'))
+    oog = f1 == 13
+    if OOG == 'boven14':      # ooglid: de pixel boven elk oogpixel wordt 14 (zoals de lijnen in het ijs), geen ring
+        for y, x in zip(*np.nonzero(oog)):
+            if f1[y - 1, x] not in (0, 13, 15): nieuw.append((x, y - 1, 14, 'ooglid boven het oog'))
+    for x, y, v, w in dict(((x, y), (x, y, v, w)) for x, y, v, w in nieuw).values():
+        LOG.append(f'binnenomlijning ({x},{y}): {f1[y, x]} -> {v} ({w})'); f1[y, x] = v
+
+# 5c. pixelfixes na de binnenomlijning (vijfde veld "na" in fixes.json)
+for x, y, v, reden, _ in [f for f in FIXES if len(f) == 5]:
+    LOG.append(f'pixelfix ({x},{y}): {f1[y, x]} -> {v}: {reden}'); f1[y, x] = v
 
 # 6. frame 2 + opslaan
 f2 = frame2.maak(f1)

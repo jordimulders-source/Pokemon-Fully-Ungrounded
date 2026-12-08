@@ -33,8 +33,24 @@ Wijzigingen (gemeten tegen de front of gelogde pixelfix):
   pixelfix (17,18): 1 -> 9: keurder r1: grijze stip in de staart (front 1:13 tegen staart 8+9: 11); staartkleur 9 (meerderheid binnen de staart)
   pixelfix (14,14): 15 -> 9: keurder r1: losse donkere stip zonder donkere buur (front 15:31 9:5), zelfde regel als de andere losse stippen
   pixelfix (21,18): 14 -> 12: keurder r1: losse donkere stip op de staartrand (front 14:18 15:4 12:14); lichte meerderheid 12 = de lichtblauwe rand
+  binnenomlijning (14,14): 9 -> 15 (lijf bij het vuur (bolcirkel front))
+  binnenomlijning (15,14): 9 -> 15 (lijf bij het vuur (bolcirkel front))
+  binnenomlijning (16,15): 9 -> 15 (lijf bij het vuur (bolcirkel front))
+  binnenomlijning (17,16): 9 -> 15 (lijf bij het vuur (bolcirkel front))
+  binnenomlijning (18,17): 9 -> 15 (lijf bij het vuur (bolcirkel front))
+  binnenomlijning (18,18): 9 -> 15 (lijf bij het vuur (bolcirkel front))
+  binnenomlijning (19,19): 9 -> 15 (lijf bij het vuur (bolcirkel front))
+  binnenomlijning (19,20): 9 -> 15 (lijf bij het vuur (bolcirkel front))
+  binnenomlijning (19,21): 9 -> 15 (lijf bij het vuur (bolcirkel front))
+  binnenomlijning (20,22): 12 -> 15 (lijf bij het vuur (bolcirkel front))
+  binnenomlijning (19,23): 9 -> 15 (lijf bij het vuur (bolcirkel front))
+  binnenomlijning (5,18): 3 -> 14 (ooglid boven het oog)
+  binnenomlijning (8,18): 3 -> 14 (ooglid boven het oog)
+  binnenomlijning (9,18): 12 -> 14 (ooglid boven het oog)
+  pixelfix (20,22): 15 -> 9: keurder r3: knik in de boog tegen de buitenrand; boog loopt op x=19 door (rij 21 en 23), paars terug zoals de omliggende staart
+  pixelfix (19,22): 9 -> 15: keurder r3: boog bol-staart vloeiend op x=19 (volgt de bolcirkel)
 
-Totaal: 30 pixels gewijzigd t.o.v. de basis
+Totaal: 46 pixels gewijzigd t.o.v. de basis
 
 icoon_check.py:
 OK   formaat 32x64, modus P | (32, 64) P
@@ -46,10 +62,10 @@ OK   midden x 14.5-16.5 | 15.0
 OK   kleuren 6-11 | 8
 OK   omlijning dicht (>=95% randpixels donker) | 1.00
 OK   omlijning = index 15 (in-game icon.png) | 1.00
-OK   binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.095
+OK   binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.138
 OK   niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.27
 NEE  rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 43.8
-OK   kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 17
+OK   kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 18
 OK   frame 2: voeten op dezelfde rij | 29 -> 29
 OK   frame 2: bovenkant hooguit 2 px verschoven | 1
 OK   frame 2: 10-50% anders (kleine handeling) | 0.14

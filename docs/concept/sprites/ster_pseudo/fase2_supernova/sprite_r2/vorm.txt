@@ -1,0 +1,103 @@
+scherf oud weg (53,19) 14->0
+scherf oud weg (57,19) 5->0
+scherf oud weg (58,19) 7->0
+scherf oud weg (6,20) 5->0
+scherf oud weg (7,20) 5->0
+scherf oud weg (52,20) 5->0
+scherf oud weg (53,20) 4->0
+scherf oud weg (55,20) 5->0
+scherf oud weg (56,20) 6->0
+scherf oud weg (57,20) 5->0
+scherf oud weg (58,20) 5->0
+scherf oud weg (6,21) 7->0
+scherf oud weg (7,21) 5->0
+scherf oud weg (51,21) 5->0
+scherf oud weg (52,21) 5->0
+scherf oud weg (55,21) 5->0
+scherf oud weg (56,21) 4->0
+scherf oud weg (57,21) 7->0
+scherf oud weg (7,22) 5->0
+scherf oud weg (8,22) 14->0
+scherf oud weg (51,22) 3->0
+scherf oud weg (55,22) 14->0
+scherf oud weg (56,22) 7->0
+scherf oud weg (58,25) 5->0
+scherf oud weg (5,26) 5->0
+scherf oud weg (6,26) 3->0
+scherf oud weg (57,26) 5->0
+scherf oud weg (58,26) 4->0
+scherf oud weg (5,27) 7->0
+scherf oud weg (6,27) 14->0
+scherf oud weg (57,27) 4->0
+scherf oud weg (6,28) 7->0
+scherf oud weg (57,29) 5->0
+scherf oud weg (58,29) 4->0
+scherf oud weg (7,30) 4->0
+scherf oud weg (8,30) 3->0
+scherf oud weg (56,30) 4->0
+scherf oud weg (57,30) 4->0
+scherf 1 (57,19) 0->5
+scherf 1 (58,19) 0->4
+scherf 1 (56,20) 0->5
+scherf 1 (57,20) 0->5
+scherf 1 (58,20) 0->5
+scherf 1 (55,21) 0->5
+scherf 1 (56,21) 0->5
+scherf 1 (57,21) 0->4
+scherf 1 (55,22) 0->4
+scherf 1 (56,22) 0->4
+scherf 2 (53,19) 0->4
+scherf 2 (51,20) 0->5
+scherf 2 (52,20) 0->5
+scherf 2 (53,20) 0->4
+scherf 2 (51,21) 0->5
+scherf 2 (52,21) 0->5
+scherf 2 (51,22) 0->14
+scherf 3 (5,20) 0->4
+scherf 3 (6,20) 0->5
+scherf 3 (7,20) 0->5
+scherf 3 (6,21) 0->5
+scherf 3 (7,21) 0->5
+scherf 3 (7,22) 0->5
+scherf 5 (58,25) 0->5
+scherf 5 (57,26) 0->5
+scherf 5 (58,26) 0->5
+scherf 5 (56,27) 0->5
+scherf 5 (57,27) 0->4
+scherf 6 (5,26) 0->5
+scherf 6 (5,27) 0->5
+scherf 6 (6,27) 0->4
+scherf 6 (6,28) 0->4
+scherf 6 (7,28) 0->3
+scherf 7 (57,29) 0->5
+scherf 7 (58,29) 0->5
+scherf 7 (56,30) 0->5
+scherf 7 (57,30) 0->5
+scherf 7 (56,31) 0->4
+scherf 8 (7,30) 0->4
+scherf 8 (8,31) 0->4
+koepel (17,25) 4->0
+koepel (22,24) 0->3
+staart boog (43,48) 0->4
+staart boog (44,48) 0->4
+staart boog (45,48) 0->4
+staart boog (47,47) 0->4
+oog perzik (21,29) 13->12
+oog perzik (22,29) 13->12
+oog perzik (22,30) 13->12
+oog punt (19,31) 5->10
+oog rand (20,31) 13->11
+oog perzik (21,31) 13->12
+mond (16,34) 2->10
+mond (17,34) 10->11
+mond (18,34) 7->11
+mond (19,34) 7->10
+mond (20,33) 11->10
+mond (21,33) 8->10
+mond (22,33) 8->10
+mond (23,33) 7->8
+boven mond (19,33) 10->14
+kaak (20,34) 7->3
+kaak (21,34) 7->3
+kaak (22,34) 7->3
+kaak (23,34) 2->3

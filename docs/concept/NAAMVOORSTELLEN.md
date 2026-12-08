@@ -94,3 +94,16 @@ Saunowman (sneeuwmonster fase 2), Yakuray (Uku Pacha). Alle soorten hebben nu ee
 - Jordi: "iets met virus?" → Viruptor · Viralisk · Virion · Virulox · Virexe.
 - Ronde 8 (mal-/hydra-richting, Malwyrm was favoriet): Malhydra · Viradra · Malswarm · Malmorph · Malcrawl · Spyrus.
 - Besloten: **Malhydra** (glitch fase 3; Jordi: "malhydra prima").
+
+## Ster-pseudo-lijn (8 dec, Claude; Jordi: "Laten we namen bedenken voor de ster-lijn")
+Gecontroleerd: geen bestaande soortnaam in de repo, max 12 tekens. Open.
+
+| Set | Fase 1 (ster) | Fase 2 (supernova) | Fase 3 (zwart gat) |
+|---|---|---|---|
+| A, "-drake" | Stardling (star + dragling) | Novadrake | Voidrake |
+| B, "-ern" (wyvern) | Glimmern (glimmer + wyvern) | Novern (nova + wyvern) | Voidern (void + wyvern) |
+| C, sterrenkunde | Stellet (stella + -let) | Supernyx (supernova + Nyx) | Collapsar (oude term voor zwart gat) |
+Losse reserves fase 3: Singulord, Eventhorn (event horizon + horn).
+- Jordi (8 dec): "B schrappen we want Glimmet en Noivern bestaan al. C doet me momenteel het meest, maar collapsar is een letterlijke term? Daar moeten we nog wat mee. Singulord klinkt ook vet, welke fase zou die krijgen? Doe nog wat suggesties verder".
+- Ronde 2 (Claude): Singulord = fase 3 (singulariteit = hart van een zwart gat; "-lord" past bij de eindvorm). Collapsar verbouwd: Collapsaur (collapsar + saur), Collapsyrn (+ wyrm). Fase 1: Stellet, Stellarva (stella + larva), Astrelet. Fase 2: Supernyx, Novaxis (nova + axis), Nyxplode (Nyx + explode). Fase 3: Singulord, Collapsaur, Eventyrm (event horizon + wyrm), Horizyrm.
+- **Gekozen (Jordi, 8 dec):** "Stellet, Supernyx en Singulord, zet ze maar vast".

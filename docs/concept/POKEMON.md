@@ -70,6 +70,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - Alpaca: Jordi denkt aan **Palpaca** (pal + alpaca; "klinkt als een pokemon naam, want flamigo bestaat ook"), nog niet helemaal tevreden, wel beter dan Alpunch/Fluffist/Paqucha.
 - **Palpaca** is ook werknaam (Jordi, 7 nov: "Palpaca mag je ook doen"). Werknamen zijn rond "totdat ze ooit aangepast worden" (Jordi).
 - **Werknamen 26 nov (Jordi):** "spooktrein fase 1 heet scrapstack, vuurduivel fase 1 impyre, bibarel evo wordt bibuilder en de impala wordt impalar": **Scrapstack** (spooktrein fase 1), **Impyre** (vuurduivel fase 1), **Bibuilder** (Bibarel-evolutie), **Impalar** (impala, fase 2 impala-lijn).
+- **Werknamen 8 dec (Jordi: "Stellet, Supernyx en Singulord, zet ze maar vast"):** **Stellet** (ster, fase 1), **Supernyx** (supernova, fase 2), **Singulord** (zwart gat, fase 3), ster-pseudo-lijn Dragon/Cosmic; voorstellen in `NAAMVOORSTELLEN.md`.
 - **Werknaam 26 nov (Jordi):** "blobfish fase 1 mag gumfish heten" → **Gumfish** (blobfish fase 1, winegum).
 - **Werknaam 26 nov (Jordi):** "glitch fase 1 mag Missingraph. heten" → **Missingraph.** (glitch-lijn fase 1, met punt; 12 tekens = precies `POKEMON_NAME_LENGTH` 12).
 - **Overzichtsvel:** ronde namen tussen aanhalingstekens (Jordi, 7 nov), ook "DJ Rotom" en "Silicobra" (regional). Script: `docs/concept/sprites/showcase/maak_vel.py`.

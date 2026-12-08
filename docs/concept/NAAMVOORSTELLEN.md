@@ -117,3 +117,4 @@ Gecontroleerd: geen bestaande soortnaam in de repo, max 12 tekens. Open.
 | B, wetenschappelijk | Tipulet (Tipula, langpootmug + -let) | Opilow (Opiliones, hooiwagen + plow) |
 | C, karakter | Peekafly (peek-a-boo + fly: gluurt achter zijn vleugels) | Plowpa (plow + pa: "daddy longlegs" als boer) |
 Losse reserves fase 2: Tillegs (till + legs), Furrowleg (furrow + leg).
+- **Gekozen (Jordi, 8 dec: "Tillegs en Harvestilt"; bevestigd: "Ja. Ik vind Tillegs het beste passen. Zelfs passend bij tipula"):** **Tillegs** (langpootmug), **Harvestilt** (hooiwagen).

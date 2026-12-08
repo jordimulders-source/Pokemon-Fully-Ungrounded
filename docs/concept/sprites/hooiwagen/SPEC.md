@@ -16,3 +16,4 @@ Besluiten en citaten: `docs/concept/IDEEEN.md` → "Early route bug + tweede Dra
 - **Naam:** open.
 - **Jordi over r6 (7 dec):** "de sprite is nog wat hoekerig, boven de ogen is ook nog niet helemaal rond. De ogen zijn groter dan in het model, maar dat vind ik juist wel mooi. Verder veel rechte lijnen in de poten, teveel". Ogen-maat r5/r6 = goedgekeurd.
 - **Jordi over r7 (8 dec):** "Onderkant poten zijn rechte lijnen en de achterste links staat ook verticaal". Achterste linkerpoot mag dus schuiner dan het model.
+- **Jordi over r8 (8 dec):** "Niks verbeterd". Claude las "onderkant poten" als de voetzolen; vermoedelijk bedoeld: de onderpoten (aardedeel) zijn rechte kolommen van gelijke breedte, terwijl ze in het model naar onderen breder uitlopen (stammetjes/laarzen). r9 werkt daarop.

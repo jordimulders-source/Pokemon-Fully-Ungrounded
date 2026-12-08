@@ -4330,3 +4330,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1026] - Resistberry-popupje toont de naam (8 dec)
 - Fout uit pokeemerald-expansion 1.17.1 (niet door ons): vlak voor het berry-animatietje van een resistberry (Roseli, Occa, Datol enz.) toonde het item-popupje "????????", omdat `gLastUsedItem` niet gezet werd. Eén regel erbij in `src/battle_move_resolution.c` (`PRE_ANIM_RESIST_BERRY`). Getest: Swift tegen een Pikachu met Datol toont "Pikachu's Datol Berry" (Jordi: "Ja graag").
+
+### [v0.0.1027] - Minior-buff en Fairy-nerf van de takenlijst (8 dec)
+- Jordi: "Minior buff haal maar weg uit de to do lijst, evenals fairy nerf". Weggehaald uit `TODO.md` en `STAPPENPLAN.md` (fase 1, punt 2); genoteerd in `COSMIC.md`.

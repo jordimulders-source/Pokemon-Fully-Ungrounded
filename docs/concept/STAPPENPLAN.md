@@ -22,7 +22,7 @@ Nog te doen:
 ## Fase 1 – Concept afronden
 Alles wat vast moet liggen voordat we kaarten en verhaal bouwen.
 1. ~~**Regionaam**~~: **Sielo** (Jordi, 4 dec). `REGIO.md`
-2. **Cosmic-type uitwerken:** soorten (kandidaten definitief), Cosmic-moves, plek als gym of E4-lid (alle 8 gyms + 4 E4 zijn nu bezet), Minior-buff, Fairy-nerf. `CONCEPT.md`, `IDEEEN.md`
+2. **Cosmic-type uitwerken:** soorten (kandidaten definitief), Cosmic-moves, plek als gym of E4-lid (alle 8 gyms + 4 E4 zijn nu bezet). `CONCEPT.md`, `IDEEEN.md`
 3. **Open vragen routeplan:** ijsgrotten/Perito Moreno/Mapinguari, Chavín (segment 4 of 7), Nazca, Galápagos vóór of na Colombia, metroidvania-plekken na gym 6 en 7, kampioen. `ROUTEPLAN.md`
 4. **Obstakels in plaats van HM's:** welke obstakels, welk middel, na welke badge (Fly na gym 4 staat voorlopig vast). `REGIO.md`
 5. **Verhaal uitwerken:** de gangs (welke, hoeveel), de overheid als systeem, de rol van de legendaries, kantelpunten van de protagonist, Keccles als compagnon, het "kleine" einde. Per segment de verhaalmomenten. `VERHAAL.md`

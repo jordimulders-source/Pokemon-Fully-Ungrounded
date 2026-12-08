@@ -4308,3 +4308,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1029] - Ster-pseudo fase 1 (ster): frontsprite af (8 dec)
 - `docs/concept/sprites/ster_pseudo/fase1_ster/af/ster.png` (= sprite r5; model Gemini r8, natief raster 1-op-1, rondes naar het model en Jordi's punten). Op het overzichtsvel vóór de supernova. Daarmee is de ster-pseudo-lijn af; namen open.
+
+### [v0.0.1030] - Naamvoorstellen ster-pseudo-lijn (8 dec)
+- Drie sets in `docs/concept/NAAMVOORSTELLEN.md`, open.

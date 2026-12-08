@@ -4327,3 +4327,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1025] - Datol Berry: eigen boom (8 dec)
 - De Datol-boom is nu een dadelpalm (`graphics/object_events/pics/berry_trees/datol.png`, `gPicTable_DatolBerryTree`) in plaats van de Occa-plaatshouder: jonge palm → bloeiend → met dadels, uit Jordi's Gemini-beelden verkleind naar 16×32 in het gedeelde boompalet (Jordi: "zolang het maar bruikbaar is"). Werkwijze en bronnen in `docs/concept/sprites/datol_berry/PROMPT_boom.md`.
+
+### [v0.0.1026] - Resistberry-popupje toont de naam (8 dec)
+- Fout uit pokeemerald-expansion 1.17.1 (niet door ons): vlak voor het berry-animatietje van een resistberry (Roseli, Occa, Datol enz.) toonde het item-popupje "????????", omdat `gLastUsedItem` niet gezet werd. Eén regel erbij in `src/battle_move_resolution.c` (`PRE_ANIM_RESIST_BERRY`). Getest: Swift tegen een Pikachu met Datol toont "Pikachu's Datol Berry" (Jordi: "Ja graag").

@@ -73,3 +73,4 @@ Matchups en het besluit om het type te maken staan in `CONCEPT.md` (Nieuw type: 
 - **Items (Jordi, 4 dec):** "Er komt een Cosmic Gem en Plate en we maken ook een nieuwe berry." Arceus krijgt een Cosmic-vorm ("ja arceus ook"). Berry: halveert een supereffectieve Cosmic-aanval (zoals Roseli bij Fairy; Jordi: "ja"); naam: voorstellen Claude (4 dec, open): Caimi (caimito/sterappel, doorsnede is een ster), Aguay (aguaymanto/goudbes in een lampionnetje), Sapot (zwarte sapote, zwart vruchtvlees), Lucuma (lúcuma). Silvally-Memory: niet besproken.
 - **Fairy-nerf (Jordi, 4 dec):** "Heb ik nog niks over besloten, komt misschien wel helemaal niet." De typetabel van de andere types blijft zoals hij is.
 - **Buffs (Jordi, 4 dec):** "Buffs komen pas veel later aan bod" (o.a. Minior).
+- **8 dec (Jordi):** "Minior buff haal maar weg uit de to do lijst, evenals fairy nerf". Beide staan niet meer in `TODO.md` en `STAPPENPLAN.md`.

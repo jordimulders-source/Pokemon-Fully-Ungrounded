@@ -54,3 +54,6 @@ STYLE: simple, chunky Game Boy Advance overworld sprite, at most 10 colors. Ever
 
 DO NOT: no ground, no soil, no pot, no shadow, no face, no sparkles, no glow, no text, no frame borders, no extra plants, nothing else in the image.
 ```
+
+## In de game (8 dec, r1)
+Jordi: "Ik vind deze plant ook niet super belangrijk, zolang het maar bruikbaar is". Frames 1–2 = de jonge palmen uit `boom_jong_gemini_b.png`, frames 3–6 = `boom_gemini_v2.jpg` (bloei, dadels), verkleind met `maak_boom.py` naar 16 breed (volgroeid 16×20, jong ±12×13) in het gedeelde boompalet (alle Gen 3-bomen delen één palet); bloemen omgekleurd naar wit/grijs zoals de Gen 3-bomen. Resultaat `boom_r1.png`, vergelijking met Roseli/Cheri in `boom_r1_vergroot.png`. Jordi's derde Gemini-beeld (`boom_gemini_v3_teal.jpg`, conische stam, gedempt groen, geen jonge fase) niet gebruikt.

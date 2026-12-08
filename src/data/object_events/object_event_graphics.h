@@ -315,6 +315,7 @@ const u32 gObjectEventPic_SpelonBerryTree[] = INCGFX_U32("graphics/object_events
 const u32 gObjectEventPic_PamtreBerryTree[] = INCGFX_U32("graphics/object_events/pics/berry_trees/pamtre.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_DurinBerryTree[] = INCGFX_U32("graphics/object_events/pics/berry_trees/durin.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_OccaBerryTree[] = INCGFX_U32("graphics/object_events/pics/berry_trees/occa.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_DatolBerryTree[] = INCGFX_U32("graphics/object_events/pics/berry_trees/datol.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_YacheBerryTree[] = INCGFX_U32("graphics/object_events/pics/berry_trees/yache.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_ChopleBerryTree[] = INCGFX_U32("graphics/object_events/pics/berry_trees/chople.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_KebiaBerryTree[] = INCGFX_U32("graphics/object_events/pics/berry_trees/kebia.png", ".4bpp", "-mwidth 2 -mheight 4");

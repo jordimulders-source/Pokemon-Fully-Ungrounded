@@ -4324,3 +4324,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Graphics: Jordi's goedgekeurde berryplaatje en tas-icoon (`docs/concept/sprites/datol_berry/sprite_r1.png`, `icoon_r1.png`), pixel voor pixel overgenomen. Boom: tijdelijk de Occa-boom; prompt voor een eigen boom in `datol_berry/PROMPT_boom.md`.
 - Nummers: item achteraan (na de Cosmic Plate); `BERRY_ID_DATOL` na Maranga, alleen de e-Reader-Enigma schuift één plek. Ligt nog nergens in de wereld. De debugoptie "vul berryvak" geeft hem niet mee.
 - Getest: Swift tegen een Pikachu met Datol → "lessened the damage". Testbestand `resist_berry.c` kreeg een Cosmic-rij (en pure types i.p.v. de herziene Wobbuffet). Al bestaande fout gezien: bij elke resistberry toont het item-popupje "????????" (`gLastUsedItem` niet gezet, `battle_move_resolution.c` ±r. 2867). `make check` bouwt nu niet door `test/script.c` (`checkdecor` weg sinds stap 8). ROM vrij ±19,0 MB.
+
+### [v0.0.1025] - Datol Berry: eigen boom (8 dec)
+- De Datol-boom is nu een dadelpalm (`graphics/object_events/pics/berry_trees/datol.png`, `gPicTable_DatolBerryTree`) in plaats van de Occa-plaatshouder: jonge palm → bloeiend → met dadels, uit Jordi's Gemini-beelden verkleind naar 16×32 in het gedeelde boompalet (Jordi: "zolang het maar bruikbaar is"). Werkwijze en bronnen in `docs/concept/sprites/datol_berry/PROMPT_boom.md`.

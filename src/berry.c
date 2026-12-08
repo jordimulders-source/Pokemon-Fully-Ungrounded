@@ -2310,8 +2310,8 @@ const struct Berry gBerries[NUM_BERRIES + 1] =
         .berryCrushPowder =  50,
         .berryPic = gBerryPic_Datol,
         .berryPal = gBerryPalette_Datol,
-        .berryTreePicTable = gPicTable_OccaBerryTree, // plaatshouder: boom van Occa
-        .berryTreePaletteSlotTable = gBerryTreePaletteSlotTable_Occa,
+        .berryTreePicTable = gPicTable_DatolBerryTree,
+        .berryTreePaletteSlotTable = gBerryTreePaletteSlotTable_Datol,
     },
 
     [BERRY_ID_ENGIMA_E_READER] =

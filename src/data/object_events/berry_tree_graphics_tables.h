@@ -404,6 +404,21 @@ const struct SpriteFrameImage gPicTable_OccaBerryTree[] = {
 
 const u8 gBerryTreePaletteSlotTable_Occa[] = {3, 4, 4, 4, 4, 4, 4};
 
+// Fully Ungrounded: Datol Berry (dadelpalm)
+const struct SpriteFrameImage gPicTable_DatolBerryTree[] = {
+    overworld_frame(gObjectEventPic_BerryTreeDirtPile, 2, 2, 0),
+    overworld_frame(gObjectEventPic_BerryTreeSprout, 2, 2, 0),
+    overworld_frame(gObjectEventPic_BerryTreeSprout, 2, 2, 1),
+    overworld_frame(gObjectEventPic_DatolBerryTree, 2, 4, 0),
+    overworld_frame(gObjectEventPic_DatolBerryTree, 2, 4, 1),
+    overworld_frame(gObjectEventPic_DatolBerryTree, 2, 4, 2),
+    overworld_frame(gObjectEventPic_DatolBerryTree, 2, 4, 3),
+    overworld_frame(gObjectEventPic_DatolBerryTree, 2, 4, 4),
+    overworld_frame(gObjectEventPic_DatolBerryTree, 2, 4, 5),
+};
+
+const u8 gBerryTreePaletteSlotTable_Datol[] = {3, 4, 4, 4, 4, 4, 4};
+
 const struct SpriteFrameImage gPicTable_YacheBerryTree[] = {
     overworld_frame(gObjectEventPic_BerryTreeDirtPile, 2, 2, 0),
     overworld_frame(gObjectEventPic_BerryTreeSprout, 2, 2, 0),

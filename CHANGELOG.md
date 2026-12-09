@@ -4367,3 +4367,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1048] - Gymvolgorde: voorkeur Bug gym 6, Cosmic gym 8 (9 dec)
 - `CONCEPT.md`: Jordi neigt naar Bug als gym 6 en Cosmic als gym 8, op dezelfde locaties. Dark heeft dan geen gym; open.
+
+### [v0.0.1049] - Les: types opzoeken in maak_vel.py (9 dec)
+- `docs/lessen/GRAPHICS.md`: types van eigen soorten staan rond in `maak_vel.py` (Jordi: "De types zijn ook allang rond").

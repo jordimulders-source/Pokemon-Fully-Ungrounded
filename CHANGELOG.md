@@ -4358,3 +4358,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1045] - Besluit: alleen gymsteden naar een echte stad (9 dec)
 - Jordi: niet-gymplekken worden niet meer naar een stad vernoemd; vast: enorme waterval (Iguazú als inspiratie) en de Galápagos; de rest vrij. Vastgelegd in `MAPPING.md`, `REGIO.md`, `KAARTEN.md`, Stand van zaken.
+
+### [v0.0.1046] - Cosmic krijgt een gym (9 dec)
+- `CONCEPT.md`: Jordi: "Nee ik wil een cosmic gym" (geen E4-lid). Plek en welk type wijkt: open.

@@ -4373,3 +4373,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1050] - Besloten: Bug gym 6, Cosmic gym 8 (9 dec)
 - Jordi bevestigt: gym 6 (Rio-locatie) Bug, gym 8 (diepe jungle) Cosmic. Bug leunt vooral op bestaande soorten, Cosmic krijgt een nieuw team. Dark heeft geen gym; plek open. Bijgewerkt: `CONCEPT.md`, `REGIO.md`, `ROUTEPLAN.md`, Stand van zaken.
+
+### [v0.0.1051] - Regioschets v1 (9 dec)
+- `docs/concept/regioschets1.png` + `tools/concept/regioschets.py`: schema van de hele regio (blokjes en lijnen, werktitels). Uitleg in `MAPPING.md` §8 (wat van Jordi is, wat Claude plaatste).

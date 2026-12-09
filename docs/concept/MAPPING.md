@@ -155,3 +155,15 @@ Telling op wat besloten of positief ontvangen is (`REGIO.md`, `DUNGEONS.md`, `ID
 2. Regiokaart v4 met de nieuwe plekken (`tools/concept/regiokaart3.py` als basis).
 3. Per segment een routeplan op kaartniveau (welke kaarten, verbindingen, obstakels), te beginnen met **segment 0–2** (hoofdstad, altiplano, zoutvlakte, mijnstad, Cordillera): daarvoor liggen de meeste tilesets al klaar.
 4. Zelfbouw-tilesets in de volgorde waarin ze nodig zijn: zoutvlakte/spoor → Inca → koloniaal.
+
+## 8. Regioschets v1 (9 dec, voorstel Claude)
+`regioschets1.png` (`tools/concept/regioschets.py`): schema met blokjes en lijnen van de hele regio; werktitels, geen echte namen. Jordi: "Doe maar de gehele map schetsen. Ook na gym 4".
+**Van Jordi (besloten of uit zijn schets):** de gyms en hun volgorde (6 Bug, 8 Cosmic), hoge beginstad met teleféricos, sneeuwbergen/jungle-afdaling/zoutvlaktes eromheen, schroothoop, meren en droogte, Atacama-stadje met kratervallei + Cosmic-hint-dungeon, later de ruimte, later meer sneeuw en een cactuswoestijn, na gym 3 via een andere route terug, Cuzco-stad met ruïnes en de deels geblokkeerde Victory Road, Fly na gym 4, lang middenstuk naar gym 5, enorme waterval oversteken, Galápagos, Mew na gym 7, de jungle in naar gym 8, verdronken woud (twee toestanden), meer met verzonken stad, wolkendungeon, industriële facility, psychic tempel, Magicant-achtige fairy wereld, glitch city, spooktrein, krimpwereld.
+**Van Claude (plaatsing, verbindingen):**
+- Begin als ring: start → hoogvlakte → gym 1 → rode lagune → gym 3 → terug via een hoge pas (andere route) → start → gym 2. Wolkendungeon boven de Ice-gym, later open.
+- Hoog meer (verzonken stad, drijvende eilanden) en een kleurenberg tussen start en Cuzco-stad; psychic tempel en ruïnes bij Cuzco.
+- Middenstuk: cactuswoestijn (gaat na gym 4 open) → gekleurde kloven (met een verbinding terug naar de schroothoop: lus) → wijnvallei → zuidelijke meren → bewegende gletsjer / grotten → kust → gym 5. De industriële facility bij de Poison-gym.
+- Na gym 5: waterval → krimpwereld in het subtropisch bos (past bij de Bug-gym) → gym 6; glitch city off the beaten path bij de strandmetropool; spooktrein over een verlaten spoor van de schroothoop naar de waterval (later open, verbindt begin en midden).
+- Na gym 6 met Fly naar het noorden: nevelwoud → onweersmoeras → haven (boot naar de Galápagos) → gym 7; fairy wereld als zijpad in het nevelwoud; tafelberg (Mew) na gym 7.
+- Jungle: rivier → rest houses → verdronken woud → gym 8; de jungle-afdaling vanaf de beginstad gaat dan open als verkorting terug (lus); kustroute gym 6 – gym 7 pas post-game.
+- Open: waar en hoe je de ruimte in gaat; Dark.

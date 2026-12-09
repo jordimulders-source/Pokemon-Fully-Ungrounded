@@ -1,6 +1,7 @@
 # Lessen: Kaarten, tilesets en events
 
 - **Regio = inspiratie, geen nabouw (Jordi, 9 dec):** stel bij mapping geen (extra) echte Zuid-Amerikaanse plekken voor; "dan gaan we juist meer zuid Amerika nabouwen".
+- **Goed/niet goed (Jordi, 9 dec):** goed = optionele routes (Hoenn, Unova), originele dungeons (Chargestone, Fiery Path, Shoal Cave), plekken off the beaten path; niet goed = Sun/Moon-stijl, dungeons als één rechte lijn, niet hoeven nadenken waar je heen loopt, gebouwen waar je niet in kan. Details: `docs/concept/MAPPING.md`.
 
 Lees vóór je een kaart, route, grot, stad of tileset bouwt. Opgesplitst uit CLAUDE.md (23 okt); nieuwe lessen hier toevoegen.
 

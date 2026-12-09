@@ -4269,3 +4269,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1016] - Idee Wingdow-lijn (8 dec)
 - Jordi's idee Wingdow (raam/vogel, Flying → vliegend huis → misschien groter) met Claudes eerste voorstellen in `docs/concept/IDEEEN.md` → "Wingdow".
+
+### [v0.0.1017] - Wingdow: tweede ronde lijnvoorstellen (9 dec)
+- Vier logischere lijnen (glas-in-lood, patrijspoort, kas, vogelhuisje) in `IDEEEN.md` → "Wingdow".

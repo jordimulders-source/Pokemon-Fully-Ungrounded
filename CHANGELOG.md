@@ -4450,16 +4450,19 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - In-game vergelijkingsvellen vuur/staart en veel-delen-ontwerpen (`icoon_pijplijn/analyse/`); ICOON_WERKWIJZE §0 nr. 36 (eerst het icoononderzoek lezen; geen "icon" of verhoudingswoorden in een modelprompt).
 - Rapport voor het methodiekgesprek: `icoon_pijplijn/RAPPORT_GESPREK_1.md`; WACHTRIJ: gesprek 1 alle modellen vast.
 
-### [v0.0.1038] - Iconen: onderzoek icoon rechtstreeks uit het model (7 dec)
+### [v0.0.1041] - Iconen: onderzoek icoon rechtstreeks uit het model (7 dec)
 - Gesprek 1 (branch `ccr-12e3c262-009qez`, modellen Palpaca, Llamauler, Baltoy, Scrapstack, Cryomet; §0 nr. 34–36) gemerged.
 - Jordi: "laten een agent eens onderzoeken of het mogelijk is om iconen te bouwen gewoon vanuit het model en zo ja, voor hoeveel pokemon dat zou werken" · "en dan bedoel ik dat ze vertalen zoals de al goedgekeurde iconen". Agent-onderzoek: `icoon_pijplijn/ONDERZOEK_ICOON_UIT_MODEL.md`, vel `onderzoek_uit_model_vel.png`, proeficonen in `<soort>/icoon/um1/`. Uitkomst: nee voor de lat 6–7/10 (proefsoorten 2–5,5/10). De 17 goedgekeurde iconen: compacte fronts worden bijna gewoon verkleind, slanke krijgen ×1,3–2,0 meer massa en een andere hoek of pose, en die komt altijd uit een andere bron (GF-icoon, Gemini-model, handwerk). Het Gemini-bronmodel van de front was nergens beter dan de front.
 
-### [v0.0.1039] - Iconen: recept vastgelegd in o_naar_icoon.py (8 dec)
+### [v0.0.1042] - Iconen: recept vastgelegd in o_naar_icoon.py (8 dec)
 - Jordi: "Cholucha en vooral princadee was wel zodanig soepel dat ik het niet erg vind. Graag, dit gesprek is er om methodiek te fixen". In gesprek 1 ging model → icoon mis doordat het recept werd overgeslagen (automatisch palet: pal0 bij Palpaca, Llamauler, Baltoy).
 - `o_naar_icoon.py` stopt nu zonder `kleurcfg.pal` + `pal_reden`; `donker_marge` 90 en verdikken standaard aan (rand 15 en `frame2.py` waren al standaard). Bug opgelost: een front als model (pitch 1) ging door een 3×3-mediaan en vervaagde; nu 1-op-1 (getest op Baltoy: 14 kleuren in, 14 uit). Princadee-config geeft nog hetzelfde icoon (99 % gelijk). Regel in ICOON_WERKWIJZE §2.
 
-### [v0.0.1041] - Iconen: Cryomet-icoon uit de front afgewerkt (9 dec)
+### [v0.0.1043] - Iconen: Cryomet-icoon uit de front afgewerkt (9 dec)
 - `claude/jolly-pascal-qcslsh` gemerged (conflict changelog: beide delen gehouden; overzichtsvel opnieuw gemaakt met `maak_vel.py`, gelijk).
 - Proeficoon um1 netjes afgewerkt zonder opnieuw te ontwerpen: `docs/concept/sprites/ijskomeet/icoon/um2/afwerk.py` (log `rapport.txt`, pixelfixes `fixes.json`, vel `vel.png`): staartrand naar lichtblauw 12, staartruis per pixel tegen de front gemeten, losse stippen weg, rand ronder (twijfelpixels), binnenomlijning langs de bolcirkel uit de front en een ooglid in 14; 46 pixels gewijzigd, 3 rondes, keurder 6,5/10.
 - Jordi: "Ja prima zo" → `docs/concept/sprites/ijskomeet/icoon/af/` (icon.png, icon_anim.gif). Citaten en afwerkstappen in `icoon_pijplijn/ROUTES_TESTEN.md` → "Cryomet: front-icoon afgewerkt".
 - `ICOON_WERKWIJZE.md` §0 nr. 37: geen ring om een oog (bril); een lijn tussen delen volgt de gemeten vorm van het voorste deel.
+
+### [v0.0.1044] - Iconen: route F (front + afwerking) in de methodiek (9 dec)
+- Cryomet af (Jordi: "Ja prima zo"; branch `claude/cryomet-icoon-afwerken-pm5kas` gemerged, §0 nr. 37 binnenomlijning). Route F in ICOON_WERKWIJZE §2: front verkleinen + afwerking volgens `ijskomeet/icoon/um2/afwerk.py`. Wachtrij: voorwerpen (front is al het model, HOEK_REGELS §5) op route F. Changelognummers van de merges rechtgezet (v0.0.1041–1043).

@@ -38,6 +38,7 @@ def route(n,nm):
     f=FICHE.get(nm)
     if not f: return 'H (geen fiche)'
     if f.get('blok')=='rond': return 'G+ rond (Cuyby)'
+    if f.get('blok')=='voorwerp': return 'F: front + afwerking'   # Cryomet, 9 dec; HOEK_REGELS §5
     return 'H: '+f.get('blok','?')+(' (model vast)' if f.get('model') else '')
 groep={}
 for t,a,b in LIJNEN:

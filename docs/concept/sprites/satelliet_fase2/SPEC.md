@@ -9,7 +9,7 @@ Jordi letterlijk (23 nov):
 - Spritefase: "ja, begin maar" (24 nov).
 
 Model (bevroren): `model.png` = Gemini r1, horizontaal gespiegeld (kijkt naar links), lens/oog door Claude 1,5× vergroot (`gemini/oog_varianten/oog_150.png`; alles buiten de lenscirkel pixel voor pixel r1).
-Type: Steel/Cosmic-lijn (type van deze fase niet besproken). Fase 1 en 3: niet besproken. Naam: open.
+Type: Steel/Cosmic-lijn (type van deze fase niet besproken). Fase 1 en 3: niet besproken. Naam: Orbiwatch (28 nov).
 
 Kandidaat r7 (24 nov), Jordi:
 - Oog: "rechts is netter" (= oog b, één ring minder), "het pupil kijkt alleen niet naar driekwart".

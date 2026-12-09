@@ -1,4 +1,4 @@
-# Pitahaya-draak fase 1 (werknaam open), frontsprite naar Gemini-model
+# Pitahaya-draak fase 1 (Pitaling), frontsprite naar Gemini-model
 
 - Eigen lijn, 3 fases: pitahayahoofd met cactusrank-lijf → teju → komododraak (op 2 poten, voorover leunend). Pseudo-legendary, waarschijnlijk Grass/Dragon.
 - **Model (bevroren ontwerp):** `model/model.png` (= `gemini/r6_gekozen.png`, prompts `gemini/PROMPT.md` v1–v6). Kijkt al naar links, niet spiegelen.

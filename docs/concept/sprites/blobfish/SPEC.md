@@ -1,4 +1,4 @@
-# Blobfish fase 1 (werknaam open), frontsprite naar Gemini-model
+# Blobfish fase 1 (Gumfish), frontsprite naar Gemini-model
 
 - Eigen lijn, 2 fases, Water → Water. Fase 1 = basisvorm. Fase 2 = pudding (`../blobfish_fase2/`).
 - **Model (bevroren ontwerp):** `model/model.png` (= `gemini/r4/gemini_v4_winegum.png`, prompt `gemini/PROMPT_v4.md`). Kijkt al naar links, niet spiegelen.

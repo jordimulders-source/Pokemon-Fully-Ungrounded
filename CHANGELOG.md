@@ -4325,3 +4325,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1034] - Stand van zaken: namen sneeuwbolslak-lijn bijgewerkt (9 dec)
 - In CLAUDE.md stond bij sneeuwbolslak, fase 2 en ijskomeet nog "naam open"; nu Globsnail, Clionice en Cryomet (namen van 21 nov).
+
+### [v0.0.1035] - Alle namen bijgewerkt in de documenten (9 dec)
+- Overal waar nog "naam open" stond bij soorten die al een naam hebben (CLAUDE.md Stand van zaken, POKEMON.md, IDEEEN.md en 19 SPEC-bestanden), nu de besloten naam uit `NAAMVOORSTELLEN.md` / `POKEMON.md` → Werknamen (o.a. Tillegs, Kunturay, Mamallpa, Grainglass/Brainglass/Mainglass, Stinkling/Hoatoxin, Hornlet/Impalar/Kudoro, Guaraneye/Guarangle, Sputnot/Orbiwatch/Cosmodome, Pitaling/Pitaleap/Pitarex, Sipmate/Rowmate, Gumfish/Blobble, Sloshie/Saunowman/Yetitowel, Missingraph./Errorlog/Malhydra, Pecklith/Terroraxe, Volugo/Batango, Sunova, Solclipse, Lunacrim, Ledinaut, Huacasa, Bibuilder, Impyre/Blasphlamous).
+- Harpij-arend: werknaam Harpiary (naam gepauzeerd, zoals Jordi 20 nov zei). Regionale Rufflet: regional form, naam niet besproken. Historische regels in IDEEEN.md kregen een verwijzing naar de latere naam.

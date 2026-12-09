@@ -1,4 +1,4 @@
-# Levende Inca-tempel (werknaam open)
+# Levende Inca-tempel (Huacasa)
 
 Static encounter, geen legendary. Type: Ghost/Rock. Single stage (Jordi, 23 nov: "Is een single stage").
 

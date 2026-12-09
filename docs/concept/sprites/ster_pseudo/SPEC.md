@@ -51,5 +51,5 @@ Fase 3 eerst (voorstel Claude), dan fase 1 en 2 ernaartoe laten groeien.
 - Sprite r1–r3 (maker; r3 keurder PASS, `keuring_r3/KEURING.md`), naar Jordi.
 - Jordi over r3 (7 dec): "ja er zijn nog iets teveel rechte lijnen en de bol is niet netjes helemaal recht, wijkt soms een beetje af. Plus de onderkant van de vleugel klopt qua kleur niet helemaal met de bol. Het model gaat daar iets geleidelijker qua kleur over, staart heeft een iets te rechte lijn, plus het hoofd is net iets teveel ingedeukt, maar dit zijn allemaal hele kleine wijzigingen nog maar. Let ook op de nek, die gaat nog niet helemaal netjes over" → r4.
 - Jordi over r4: "In de staart zit nog een rechte lijn bovenop wat niet moet. Het hoofd is ook te rechthoekig" → r5.
-- Jordi over r5: "Ja doe maar naar main, vind hem zo wel leuk" → `fase1_ster/af/ster.png` (= r5). Naam open.
+- Jordi over r5: "Ja doe maar naar main, vind hem zo wel leuk" → `fase1_ster/af/ster.png` (= r5). Naam: Stellet (8 dec).
 - Namen (Jordi, 8 dec): Stellet → Supernyx → Singulord.

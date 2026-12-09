@@ -1,4 +1,4 @@
-# Pitahaya-draak fase 2 (teju; werknaam open), frontsprite naar Gemini-model
+# Pitahaya-draak fase 2 (teju; Pitaleap), frontsprite naar Gemini-model
 
 - Lijn: pitahayahoofd met cactusrank-lijf (fase 1, `../pitahaya_draak/af/`) → **teju (deze)** → komododraak op 2 poten, voorover leunend. Pseudo-legendary, waarschijnlijk Grass/Dragon.
 - **Model (bevroren ontwerp):** `model/model.png` (= `gemini/r2.png`, prompts `gemini/PROMPT.md` v1–v2). Kijkt al naar links, niet spiegelen.

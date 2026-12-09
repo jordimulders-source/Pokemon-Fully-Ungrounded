@@ -83,7 +83,7 @@ Pose (eerste voorstel, vervangen door Jordi's keuze):
 - **A. Op de uitkijk** (foto 5 rechtsonder): op vier poten op een rots, voorpoten samen op de rand, klauwen over de rand, kop gedraaid naar de speler, staart in een haak omlaag (de haakstaart van de olinguito-concepten en een knik naar Sly's wandelstok). De vigilante die over zijn wijk waakt. Leest anders dan Coathief (die loopt op je af).
 - **B. Sluipen** (foto 5 linksboven): laag op tenen, één klauwhand vooruit, kop laag, blik naar de speler. Meer Sly, maar dicht bij de looppose van Coathief.
 - Kleur: grijsbruin lijf met geelbruine borst, donkere poten, zwart masker met witte wenkbrauwvlek en witte snuitrand, crème klauwen (lijnkenmerk). Donker houden (Dark).
-- Naam: open.
+- Naam: Vigiloot (werknaam, Jordi 8 nov).
 
 Kandidaat-dieren (eerdere ronde, vervallen):
 **Evolutielogica (2 nov, na Jordi's vraag):** miereneter, gordeldier en manenwolf zijn geen logische opvolgers van een coati (andere orde of familie); de brillenbeer is hooguit een verre verwant. Wasbeerachtigen in Zuid-Amerika: olinguito, olingo, kinkajoe, coati, bergcoati, krabbenetende wasbeer; alleen de wasbeer is groter dan de coati. Starters blijven meestal hetzelfde dier, groter en extremer (Chimchar → Infernape, Zigzagoon → Linoone). Nieuwe richting: **(a) volwassen, solitaire coati** (mannetjes verlaten rond 2 jaar de bende en leven alleen; 'coatimundi' zou op die mannetjes slaan, nog te controleren), **(b) krabbenetende wasbeer**, **(c) coati met één geleend kenmerk** (bv. miereneterklauwen), maar het blijft een coati.

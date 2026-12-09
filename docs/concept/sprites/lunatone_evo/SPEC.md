@@ -1,4 +1,4 @@
-# Lunatone-evolutie "bloedmaan" (werknaam open)
+# Lunatone-evolutie "bloedmaan" (Lunacrim)
 
 Lijn: Lunatone → deze evolutie. Tegenhanger van de Solrock-evolutie "corona" (`solrock_evo/`, branch fervent-hamilton). Type: Rock/Cosmic (Cosmic-besluit 21 nov). Evolutiemethode: open. Prompts en rondes: `gemini/PROMPT.md`, `r1/`–`r13/`.
 

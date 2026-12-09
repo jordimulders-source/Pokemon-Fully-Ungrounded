@@ -1,6 +1,6 @@
 # Vuurwerklijn fase 1 (Fire/Fairy): vuuraxolotl om de vuurpijl
 
-Lijn: fase 1 (deze) → fase 2 (houdt de pijl vast, nog open) → fase 3 vuurwerkslang (`../vuurwerk_fase3/af/`). Naam open. Ontwerpgeschiedenis en alle citaten: `docs/concept/IDEEEN.md` → Vuurwerk; prompts `gemini/`, rondes `r1/`–`r10/`.
+Lijn: fase 1 (deze) → fase 2 (houdt de pijl vast, nog open) → fase 3 vuurwerkslang (`../vuurwerk_fase3/af/`). Naam: Axolaunch. Ontwerpgeschiedenis en alle citaten: `docs/concept/IDEEEN.md` → Vuurwerk; prompts `gemini/`, rondes `r1/`–`r10/`.
 
 ## Model (bevroren)
 `referenties/model.png` = Gemini r10 (`r10/gemini_axolotl.png`).

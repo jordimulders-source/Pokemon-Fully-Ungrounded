@@ -1,6 +1,6 @@
 # Vlieglijn fase 1 (vlieg) – SPEC
 
-Lijn (besloten 20 nov): **vlieg → mug, 2 fases** (reguliere vlieg; fruitvlieg en horzel vervallen). Mug = Poison/Electric (Jordi, 22 okt). Vlieg = **Bug/Electric** (Jordi, 20 nov). Naam: open.
+Lijn (besloten 20 nov): **vlieg → mug, 2 fases** (reguliere vlieg; fruitvlieg en horzel vervallen). Mug = Poison/Electric (Jordi, 22 okt). Vlieg = **Bug/Electric** (Jordi, 20 nov). Naam: Flytron (21 nov).
 
 ## Jordi letterlijk
 - 8–10 nov: "Vlieg → mug-lijn: denk ik nog wel een goede"

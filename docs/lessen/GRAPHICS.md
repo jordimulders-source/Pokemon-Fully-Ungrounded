@@ -1,4 +1,5 @@
 # Lessen: Graphics en Pokémon-sprites
+- **Namen staan in `POKEMON.md` → Werknamen (Jordi, 9 dec: "Elke pokemon heeft een naam"):** zoek de naam daar op; "naam open" in oudere notities is verouderd.
 
 Lees vóór werk aan sprites, trainerfoto's, overworld-sprites, vormen of kleurvarianten. Opgesplitst uit CLAUDE.md (23 okt); nieuwe lessen hier toevoegen.
 

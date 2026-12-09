@@ -4361,3 +4361,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1046] - Cosmic krijgt een gym (9 dec)
 - `CONCEPT.md`: Jordi: "Nee ik wil een cosmic gym" (geen E4-lid). Plek en welk type wijkt: open.
+
+### [v0.0.1047] - Verouderde "naam open" opgeschoond (9 dec)
+- Jordi: "Hoe kom je erbij dat de namen nog open zijn? Elke pokemon heeft een naam." Alle "naam open"-vermeldingen uit de Stand van zaken (`CLAUDE.md`) gehaald; in `POKEMON.md` de namen ingevuld (Blasphlamous, Purrpillar, Pupoodle → Purrpillar → Lanymph, Coathief, Impalar, Kudoro).

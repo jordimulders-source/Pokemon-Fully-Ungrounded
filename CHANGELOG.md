@@ -4355,3 +4355,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1044] - Mapping: schatting omvang en vergelijking (9 dec)
 - `MAPPING.md` §6a: ±19–25 steden/dorpen, ±40–55 routes, ±30 dungeons; vergeleken met Kanto t/m Unova.
+
+### [v0.0.1045] - Besluit: alleen gymsteden naar een echte stad (9 dec)
+- Jordi: niet-gymplekken worden niet meer naar een stad vernoemd; vast: enorme waterval (Iguazú als inspiratie) en de Galápagos; de rest vrij. Vastgelegd in `MAPPING.md`, `REGIO.md`, `KAARTEN.md`, Stand van zaken.

@@ -3,6 +3,11 @@
 Start van de mappingfase. Uitgangspunt (Jordi, 9 dec): **"we moeten niet Zuid-Amerika namaken, het moet een inspiratie zijn, zoals Hoenn en Kyushu, Unova en NYC"**: steden en locaties mogen inspiratie hebben, maar we bouwen niet alles waarheidsgetrouw na.
 Besloten punten blijven in `REGIO.md`, `ROUTEPLAN.md`, `DUNGEONS.md`; dit bestand is het overzicht plus **voorstellen van Claude (niets besloten)**.
 
+## Besluit (Jordi, 9 dec)
+"Vanaf nu gaan we alles wat geen gym stad is niet per direct meer naar een stad vernoemen. Er komt wel een enorme waterval geïnspireerd door iguana [Iguazú] en er komt idd galapagos. De rest gaan we gewoon doen waar we zelf zin in hebben"
+- Vast: de gymsteden (+ League), een enorme waterval (inspiratie Iguazú), de Galápagos.
+- Al het andere (Salta, Mendoza, Patagonië, Colombia, Oruro, Arequipa, …) is geen vaste plek meer; §3 (samensmelttabel) en de plaatsnamen in §1 en §6a zijn daarmee achterhaald.
+
 ## Ontwerpprincipes mapping (Jordi, 9 dec)
 "Ik wil graag de goede dingen uit al bestaande pokemon games halen en daar ook nieuwe dingen bij bedenken."
 - **Goed:** "optionele routes in Hoenn en Unova. Originele dungeons zoals Chargestone en Fiery Path, Shoal Cave, plekken off the beaten path"
@@ -54,7 +59,7 @@ Open vragen aan Jordi (nog niet beantwoord):
 Regiokaart v3 heeft **±45 echte plaatsnamen** en volgt de echte landkaart vrij letterlijk (Nazca, Arequipa, Chavín, Quito, Salento, Medellín, Cartagena, Florianópolis, Salvador, Belém…). Dat is precies het "namaken".
 Ter vergelijking: **Hoenn heeft 16 steden/dorpen, 34 routes en ±25 dungeons**. Kyushu zit erin als gevoel (vulkaan, subtropisch eiland, haven), niet als stadsplattegrond. Unova = NYC + omgeving, maar Castelia is "een" wereldstad, niet Manhattan na.
 
-## 3. Voorstel: werkwijze "samensmelten" (Claude, open)
+## 3. ~~Voorstel: werkwijze "samensmelten"~~ (achterhaald door het besluit van 9 dec)
 - **Elke plek = een eigen, verzonnen plek met 1–3 inspiratiebronnen**, met een eigen (Pokémon-achtige) naam. Echte namen alleen als inspiratielabel in de documenten.
 - **Minder nederzettingen, meer natuur** (sluit aan op "veel natuur, minder grote steden"): doel ±20 steden/dorpen/hubs i.p.v. ±45 iconen. Wat wegvalt als stad, wordt een route, dungeon of uitkijkpunt.
 - **De geografie mag liegen:** afstanden en volgorde volgen de game (levelcurve, gymvolgorde), niet de echte kaart. Kenmerken worden overdreven of verplaatst zoals in Hoenn.
@@ -134,7 +139,7 @@ Ontbreekt nog: schroothoop (alleen Ekat *Cattle Car*-wagons en machines uit rock
 ## 5. Suggesties voor extra locaties: vervallen
 Jordi (9 dec): "We gaan niet zuid Amerika nabouwen. Dus die suggesties kunnen we niks mee, want dan gaan we juist meer zuid Amerika nabouwen." Geen extra echte plekken voorstellen.
 
-## 6a. Omvang (schatting Claude, 9 dec)
+## 6a. Omvang (schatting Claude, 9 dec; achterhaald: steden = de gymsteden + League, zie Besluit)
 Telling op wat besloten of positief ontvangen is (`REGIO.md`, `DUNGEONS.md`, `IDEEEN.md`, §0), vóór samensmelten:
 - **Steden/dorpen ±19–25**: begin t/m gym 4 ±6–7, middenstuk naar gym 5 ±4–7, Iguazú–Rio ±2–3, noord t/m Paramaribo ±5–6, jungle 1 + rest houses, League 1.
 - **Routes ±40–55**: nergens vastgelegd; geschat op de Hoenn-verhouding (±2 per stad) plus het lange middenstuk.

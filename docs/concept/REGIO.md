@@ -1,6 +1,7 @@
 # Regio
 
 > **Jordi, 9 dec:** "We gaan niet zuid Amerika nabouwen" en "de vaste plekken moeten losser worden". De echte plaatsnamen hieronder zijn inspiratie, geen plekken om na te bouwen. Mappingfase: `MAPPING.md`.
+> **Jordi, 9 dec:** "Vanaf nu gaan we alles wat geen gym stad is niet per direct meer naar een stad vernoemen." Vast blijven: de gymsteden, een enorme waterval (Iguazú als inspiratie) en de Galápagos; de rest "doen we waar we zelf zin in hebben".
 
 ## Naam
 - De regionaam wordt een **woordgrap in het Spaans met 'ver weg' (faraway)** (Jordi). Benoemen zoals Pokémon dat deed bij Kalos, Alola en Paldea: een verzonnen, korte naam met een herkenbare knipoog naar de taal/cultuur. Jordi wacht op een inspiratiemoment.

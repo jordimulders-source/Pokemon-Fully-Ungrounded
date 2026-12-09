@@ -4349,3 +4349,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1042] - Brainstorm plekken en dungeons (9 dec)
 - `IDEEEN.md`: Jordi's ideeën (wolkendungeon met donderwolken-paletswaps, industriële facility met kapotte machines en zuurbaden/atomic, psychic tempel met veranderende layout, Magicant-achtige fairy wereld) + techniek + voorstellen Claude (corrupte glitchzone, spooktrein-dungeon, tijd-stilstand-ruïne, omgekeerde wereld, krimpen).
+
+### [v0.0.1043] - Glitch city, spooktrein-dungeon en krimpwereld positief ontvangen (9 dec)
+- `IDEEEN.md`: Jordi vindt glitch city, de spooktrein-dungeon en de krimpwereld (vgl. Mario Land 2) goede ideeën.

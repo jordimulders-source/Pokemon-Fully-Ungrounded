@@ -1049,3 +1049,4 @@ Voorstellen Claude in dezelfde lijn (open), gekoppeld aan onze eigen Pokémon:
 - **Plek waar de tijd stilstaat**: zandloperruïne waarin zand omhoog stroomt en je de tijd per kamer omdraait (twee toestanden); zandloper-lijn.
 - **Omgekeerde wereld**: een dungeon op zijn kop (sky_pillar_reverse heeft al zulke tegels), bereikbaar via een spiegel of meer.
 - **Krimpen**: een miniatuurwereld waarin je zo klein bent dat gras een bos is en een plas een meer.
+- **Reactie Jordi (9 dec):** "Ja een soort glitch city is wel geinig. Spooktrein ook goede, past goed bij de bedachte designs allebei. Krimpwereld was in Mario Land 2 ook wel geinig idd". Glitch city, spooktrein-dungeon en krimpwereld staan daarmee op de lijst (positief ontvangen; plek in de regio nog open). Tijd-stilstand-ruïne en omgekeerde wereld: geen reactie.

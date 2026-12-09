@@ -4322,3 +4322,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1033] - Namen langpootmug-lijn: Tillegs en Harvestilt (8 dec)
 - Jordi koos **Tillegs** (langpootmug; "Zelfs passend bij tipula") en **Harvestilt** (hooiwagen). Vastgelegd in `NAAMVOORSTELLEN.md`, `POKEMON.md` (Werknamen), beide SPEC's en het overzichtsvel.
+
+### [v0.0.1034] - Mappingfase gestart: overzicht en voorstellen (9 dec)
+- Nieuw: `docs/concept/MAPPING.md`: wat er al gepland is (gyms, hoofdpad, vaste plekken), tilesets per gebied (wat er ligt, wat nog zelf moet: koloniaal, Inca-steen, zoutvlakte/spoor), voorstel om plekken samen te smelten tot verzonnen plekken met 1–3 inspiratiebronnen (±18 nederzettingen i.p.v. ±45 iconen), 10 suggesties voor extra locaties. Alles voorstel, niets besloten.

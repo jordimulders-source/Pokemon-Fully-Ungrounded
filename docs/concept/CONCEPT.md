@@ -12,6 +12,7 @@ Wat in de conceptdocumenten staat, is **besloten** door Jordi. Losse ideeën sta
 | `MUZIEK.md` | soundtrack: Zuid-Amerikaanse en Latijns-Amerikaanse stijlen |
 | `FAKEMON_PITCH.md` | 100 korte fakemon-pitches om te keuren |
 | `ROUTEPLAN.md` | verdeling van plekken, dungeons en legendes over de gymsegmenten (concept) |
+| `MAPPING.md` | mappingfase: stand van de planning, tilesets per gebied, voorstellen samensmelten en extra locaties |
 | `DUNGEONS.md` | originele dungeons (natuurverschijnselen met een eigen mechaniek, à la Chargestone) |
 | `MYTHOLOGIE.md` | legendes en mythen uit Zuid-Amerika als bron voor plekken en Pokémon (opties) |
 | `IDEEEN.md` | ruwe verzameling van alle ideeën |

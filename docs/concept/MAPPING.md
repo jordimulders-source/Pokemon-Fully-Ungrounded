@@ -134,6 +134,13 @@ Ontbreekt nog: schroothoop (alleen Ekat *Cattle Car*-wagons en machines uit rock
 ## 5. Suggesties voor extra locaties: vervallen
 Jordi (9 dec): "We gaan niet zuid Amerika nabouwen. Dus die suggesties kunnen we niks mee, want dan gaan we juist meer zuid Amerika nabouwen." Geen extra echte plekken voorstellen.
 
+## 6a. Omvang (schatting Claude, 9 dec)
+Telling op wat besloten of positief ontvangen is (`REGIO.md`, `DUNGEONS.md`, `IDEEEN.md`, §0), vóór samensmelten:
+- **Steden/dorpen ±19–25**: begin t/m gym 4 ±6–7, middenstuk naar gym 5 ±4–7, Iguazú–Rio ±2–3, noord t/m Paramaribo ±5–6, jungle 1 + rest houses, League 1.
+- **Routes ±40–55**: nergens vastgelegd; geschat op de Hoenn-verhouding (±2 per stad) plus het lange middenstuk.
+- **Dungeons/bijzondere gebieden ±30** (waarvan ±3 post-game).
+- Vergelijking (bij benadering): Kanto 10 steden/25 routes/±10 dungeons · Johto 10/20/±13 · Hoenn 16/34/±25 · Sinnoh 14/30/±20 · Unova (BW) 14/18/±16.
+
 ## 6. Techniek en ruimte
 - ±18 nederzettingen + ±45 routes + ±30 dungeons + interieurs ≈ 250–350 kaarten. Max. 128 kaarten per kaartgroep (meer groepen gebruiken).
 - 5–15 KB per kaart → ±2–4 MB; er is ±18,4 MB vrij (techniekstand v0.0.9). Ruim genoeg, maar tilesets hergebruiken blijft de regel.

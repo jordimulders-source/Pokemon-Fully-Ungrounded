@@ -37,3 +37,18 @@ Fase 3 eerst (voorstel Claude), dan fase 1 en 2 ernaartoe laten groeien.
 
 ## Fase 2: af (1 dec)
 - Jordi over ek1: "vind hem best oke, alleen ogen en mond hebben een hele andere vorm" → gezicht uit het model (g1/g2). Jordi: "doe maar g2 en ek1 qua kleur" → `fase2_supernova/af/supernova.png`.
+
+## Fase 1 (ster): richting (Jordi, 4 dec)
+- Jordi koos uit de voorgestelde opties: romp "heldere bol" (gladde blauw-witte bol die van binnenuit straalt, nog zonder barsten); houding "op twee poten" (zelfde bouw als fase 2 en 3, kleiner en jonger); vleugels "kleine vliezen aan voorpoten"; kop "gladde kop".
+- Prompt r1: `fase1_ster/gemini/PROMPT_r1.md` (twee achterpoten + voorpootjes met vlies, diepblauwe ledematen, lichtblauwe ogen, geen mond en ±40 px zijn ingevuld door Claude, niet door Jordi).
+- Fase 2 (supernova): `fase2_supernova/af/`.
+
+## Fase 1 (ster): model bevroren (6 dec)
+- Model = `fase1_ster/model/model.png` (= Gemini r8: r2 met de vleugel in sterlicht-materiaal). Jordi: "bouw deze maar".
+- Rondes: r1 kop bal + vleermuisvleugel; r2 kop met snuit (Jordi koos later deze kop: "ik wil het hoofd zoals bij het 2e model"); r2-vleugel "Te dierlijk" → lichtvlies; r3 vliezen weg; r4 "Hoofd minder, deze heeft ook een mond. Vleugel wel goed maar te laag en horizontaal"; r6 kop "te dolfijn/zeehond achtig", "vleugels wel goed"; r7 "het hoofd is echt slecht weer"; plakmodel r2+r6 "prutswerk".
+- Sprite: Jordi (6 dec): "binnenkant van de vleugel is typisch gemini té high def, dus daar mag je afwijken qua kleur etc".
+- Natief raster: getekende pixels 15,355 px (1,5 × Gemini-raster 10,24) → 66×66, dier ±39×35 px (`fase1_ster/sprite_r1/natief.png`, `natief2.py`); dat is meteen de spritemaat.
+- Sprite r1–r3 (maker; r3 keurder PASS, `keuring_r3/KEURING.md`), naar Jordi.
+- Jordi over r3 (7 dec): "ja er zijn nog iets teveel rechte lijnen en de bol is niet netjes helemaal recht, wijkt soms een beetje af. Plus de onderkant van de vleugel klopt qua kleur niet helemaal met de bol. Het model gaat daar iets geleidelijker qua kleur over, staart heeft een iets te rechte lijn, plus het hoofd is net iets teveel ingedeukt, maar dit zijn allemaal hele kleine wijzigingen nog maar. Let ook op de nek, die gaat nog niet helemaal netjes over" → r4.
+- Jordi over r4: "In de staart zit nog een rechte lijn bovenop wat niet moet. Het hoofd is ook te rechthoekig" → r5.
+- Jordi over r5: "Ja doe maar naar main, vind hem zo wel leuk" → `fase1_ster/af/ster.png` (= r5). Naam open.

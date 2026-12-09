@@ -4266,6 +4266,49 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Gemini-rondes r1–r6 voor fase 2; Jordi liet zelf drie versies maken en koos nummer 3 als model (`ster_pseudo/fase2_supernova/model/model.png`).
 - Sprite: r1–r3 (maker, model overgenomen), keuring r2 (BIJNA), eindkeuring Dragonfly Cave ek1 (paars opgetild), gezicht naar het model (oog = schuine amandel, mond = één doorlopende lijn); Jordi koos g2 en ek1-kleuren → `fase2_supernova/af/supernova.png` (54 × 44, Dragon/Cosmic, naam open). Op het overzichtsvel na de satelliet-lijn.
 - Meting verre vleugel aan Gen 3-sprites (`model_bouw/gen3_vleugels.py`): wortels op gelijke hoogte, grootte vrij.
+
+### [v0.0.1016] - Ster-pseudo fase 1: richting en prompt r1 (4 dec)
+- Jordi's keuzes voor fase 1 (heldere blauw-witte bol, twee poten, kleine vliezen aan de voorpoten, gladde kop) in `docs/concept/sprites/ster_pseudo/SPEC.md`; Gemini-prompt `ster_pseudo/fase1_ster/gemini/PROMPT_r1.md`.
+
+### [v0.0.1017] - Ster-pseudo fase 1: Gemini r1 (4 dec)
+- `ster_pseudo/fase1_ster/gemini/r1.jpg` met kritiek van Claude en voorstel `PROMPT_r2.md`.
+
+### [v0.0.1018] - Ster-pseudo fase 1: Gemini r2, prompt r3 (lichtvlies) (4 dec)
+- `r2.jpg` (vleugel "te dierlijk", Jordi); Jordi koos een lichtvlies; `PROMPT_r3.md`.
+
+### [v0.0.1019] - Ster-pseudo fase 1: Gemini r3, prompt r4 from scratch (4 dec)
+- `r3.jpg` (vliezen weg); `PROMPT_r4.md` nieuw vanaf nul (Jordi).
+
+### [v0.0.1020] - Ster-pseudo fase 1: Gemini r4, prompt r5 (4 dec)
+- `r4.jpg` (vlies goed maar te laag/horizontaal, kop minder, mond); `PROMPT_r5.md`: r3 als basis + vliezen van r4.
+
+### [v0.0.1021] - Ster-pseudo fase 1: prompt r6 from scratch (4 dec)
+- r5 vervalt (Gemini kan geen twee bijlagen combineren); `PROMPT_r6.md`.
+
+### [v0.0.1022] - Ster-pseudo fase 1: Gemini r6, modelkandidaat (6 dec)
+- `r6.png` (kop te dolfijn/zeehond, vleugels goed); op Jordi's voorstel r2 + vleugels van r6: `fase1_ster/model_bouw/r2_vleugels_r6.png`.
+
+### [v0.0.1023] - Ster-pseudo fase 1: plakmodel vervalt, prompt r7 (6 dec)
+- Plakmodel afgekeurd ("prutswerk", Jordi); `PROMPT_r7.md` vanaf nul: kop naar r2 (platte hagedissensnuit), vliezen naar r6.
+
+### [v0.0.1024] - Ster-pseudo fase 1: Gemini r7, prompt r8 (6 dec)
+- `r7.png` (kop slecht, Jordi wil de kop van r2); `PROMPT_r8.md`: r2 als bijlage, alleen het vleugelmateriaal.
+
+### [v0.0.1025] - Ster-pseudo fase 1: model bevroren (Gemini r8), natief raster (6 dec)
+- `fase1_ster/model/model.png` = r8 ("bouw deze maar"); natief raster 66×66 (dier ±39×35) in `sprite_r1/`.
+
+### [v0.0.1026] - Ster-pseudo fase 1: sprite r1–r3, keuring PASS (7 dec)
+- `fase1_ster/sprite_r1–r3/` (natief raster overgenomen, ovaal/oog/bol/dij naar het model); keurder PASS.
+
+### [v0.0.1027] - Ster-pseudo fase 1: sprite r4 (7 dec)
+- Jordi's punten op r3: bolomtrek als nette cirkel, minder rechte lijnen, vleugel→bol geleidelijker, staart, kopdeuk, nek.
+
+### [v0.0.1028] - Ster-pseudo fase 1: sprite r5 (8 dec)
+- Staartbovenrand zonder recht stuk, kop ronder (Jordi over r4).
+
+### [v0.0.1029] - Ster-pseudo fase 1 (ster): frontsprite af (8 dec)
+- `docs/concept/sprites/ster_pseudo/fase1_ster/af/ster.png` (= sprite r5; model Gemini r8, natief raster 1-op-1, rondes naar het model en Jordi's punten). Op het overzichtsvel vóór de supernova. Daarmee is de ster-pseudo-lijn af; namen open.
+
 ### [v0.0.1010] - Iconen: test A verwerkt, wachtrij per vorm (29 nov)
 - `claude/nice-gauss-735b7l` (test A) gemerged: route G+ "oké" voor massieve vormen (recept a2: palet vast op de hoofdkleur, donker_marge 90, hele rand 15); Cholucha en Hexpress af; §0 nr. 21–22.
 - Met die merge kwam ook het parallelle iconenwerk van `main` (27 nov, `graphics_proef/`, `rug_icoon_studie/per_bouw/REGELS_PER_BOUW.md`) binnen. Gumfish-icoon (af volgens Jordi, 27 nov) gekopieerd naar `blobfish/icoon/af/icon.png`, zodat de wachtrij hem telt.
@@ -4414,3 +4457,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1039] - Iconen: recept vastgelegd in o_naar_icoon.py (8 dec)
 - Jordi: "Cholucha en vooral princadee was wel zodanig soepel dat ik het niet erg vind. Graag, dit gesprek is er om methodiek te fixen". In gesprek 1 ging model → icoon mis doordat het recept werd overgeslagen (automatisch palet: pal0 bij Palpaca, Llamauler, Baltoy).
 - `o_naar_icoon.py` stopt nu zonder `kleurcfg.pal` + `pal_reden`; `donker_marge` 90 en verdikken standaard aan (rand 15 en `frame2.py` waren al standaard). Bug opgelost: een front als model (pitch 1) ging door een 3×3-mediaan en vervaagde; nu 1-op-1 (getest op Baltoy: 14 kleuren in, 14 uit). Princadee-config geeft nog hetzelfde icoon (99 % gelijk). Regel in ICOON_WERKWIJZE §2.
+
+### [v0.0.1041] - Iconen: Cryomet-icoon uit de front afgewerkt (9 dec)
+- `claude/jolly-pascal-qcslsh` gemerged (conflict changelog: beide delen gehouden; overzichtsvel opnieuw gemaakt met `maak_vel.py`, gelijk).
+- Proeficoon um1 netjes afgewerkt zonder opnieuw te ontwerpen: `docs/concept/sprites/ijskomeet/icoon/um2/afwerk.py` (log `rapport.txt`, pixelfixes `fixes.json`, vel `vel.png`): staartrand naar lichtblauw 12, staartruis per pixel tegen de front gemeten, losse stippen weg, rand ronder (twijfelpixels), binnenomlijning langs de bolcirkel uit de front en een ooglid in 14; 46 pixels gewijzigd, 3 rondes, keurder 6,5/10.
+- Jordi: "Ja prima zo" → `docs/concept/sprites/ijskomeet/icoon/af/` (icon.png, icon_anim.gif). Citaten en afwerkstappen in `icoon_pijplijn/ROUTES_TESTEN.md` → "Cryomet: front-icoon afgewerkt".
+- `ICOON_WERKWIJZE.md` §0 nr. 37: geen ring om een oog (bril); een lijn tussen delen volgt de gemeten vorm van het voorste deel.

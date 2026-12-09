@@ -58,6 +58,7 @@ SECTIES=[
 ("satelliet_lijn/fase1/af/satelliet_fase1.png",'"Sputnot"',"steel/cosmic"),
 ("satelliet_fase2/af/satelliet.png",'"Orbiwatch"',"steel/cosmic"),
 ("satelliet_fase3/af/ruimtestation.png",'"Cosmodome"',"steel/cosmic"),
+("ster_pseudo/fase1_ster/af/ster.png","ster (naam open)","dragon/cosmic"),
 ("ster_pseudo/fase2_supernova/af/supernova.png","supernova (naam open)","dragon/cosmic"),
 ("ster_pseudo/fase3_zwart_gat/af/zwart_gat.png","zwart gat (pseudo fase 3)","dragon/cosmic"),
 ("capybarrel/af/capybarrel.png",'"Capybarrel"',"normal"),

@@ -204,3 +204,12 @@ Opdracht Jordi: "Iconen, test H3: blinde proef van sjabloon v2 (icoon_pijplijn/R
 - Sputnot-model: `satelliet_lijn/fase1/icoon/gemini/h3_v2_a.png`; Jordi: "hebben we niks bruikbaars voor sputnot?" · "ja, leg v2_a maar vast".
 - Jordi: "sputnot is toch gewoon wel gelukt?"
 - Na H3 (voorstel H4 vervalt): "ik wil niet tot in de eeuwigheid tests gaan doen, ik wil het zodanig voor elkaar hebben dat Claude zelf passende prompts zou kunnen bedneken, dat het niet in 1 keer werkt is prima, maar ik wil voorkomen dat ik continu moet prompten, voor elke uitzondering 9 tests draaien helpt dan niet"
+
+## Cryomet: front-icoon afgewerkt
+- Jordi (8 dec), over het proeficoon um1: "Op zich vond ik de miniatuur cryomet nog zo slecht niet. Vraag me af of die niet gewoon goed is als die iets netter afgewerkt wordt."
+- Jordi (8 dec), over um2: "Als de ogen en het lichaam bij het vuur nog een omlijning kunnen krijgen (zoals andere iconen dat doen) ben ik tevreden hoor"
+- Jordi (8 dec), over de eerste binnenomlijning (ring van 15 om elk oog, rechte trap tussen bol en staart): "Nee dit is niet netjes. Lijkt alsof die een bril draagt en de hoofdlijn is recht"
+- Jordi (9 dec), over de versie met bolcirkel en ooglid: "Ja prima zo"
+- Uitgevoerd: `ijskomeet/icoon/um2/afwerk.py` (log `um2/rapport.txt`, vel `um2/vel.png`); af: `ijskomeet/icoon/af/`.
+- Afwerkstappen (zonder tekenen, elk pixel gelogd): (1) frontkleur naar de dichtstbijzijnde paletindex en um1 opnieuw draaien; (2) per icoonpixel de frontmonsters terughalen: een donker pixel in de staart blijft alleen als donker daar ≥ 0,5 is; (3) losse stippen zonder donkere buur weg; (4) twijfelpixels aan de rand (dekking 0,2–0,6) aan/uit als het ronder wordt, zonder uitsteeksels en zonder oogpixels; (5) gelogde pixelfixes (ogen, keurderpunten); (6) binnenomlijning per regel: de bol is in de front een cirkel (kleinste kwadraten op de buitenrand, gem. afwijking 0,37 px); icoonpixels met ≥ 50 % frontmonsters in die cirkel horen bij de bol, de pixels erbuiten die eraan grenzen worden 15 (ronde lijn, geen klont tegen de buitenrand); ogen alleen een ooglid in 14 erboven, geen ring (ring = bril).
+- Keuring: keurder r1 um1 5/10 → um2 6/10 (A ja, B ja); na de binnenomlijning met ring en rechte lijn 6,5/10 maar door Jordi afgekeurd (bril, rechte lijn); met bolcirkel en ooglid keurder r3 6,5/10, geen bril, boog rond, knik op rij 22 gerepareerd. C4 nipt NEE (trapjes 43,8), op het oog rond.

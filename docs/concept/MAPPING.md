@@ -3,6 +3,23 @@
 Start van de mappingfase. Uitgangspunt (Jordi, 9 dec): **"we moeten niet Zuid-Amerika namaken, het moet een inspiratie zijn, zoals Hoenn en Kyushu, Unova en NYC"**: steden en locaties mogen inspiratie hebben, maar we bouwen niet alles waarheidsgetrouw na.
 Besloten punten blijven in `REGIO.md`, `ROUTEPLAN.md`, `DUNGEONS.md`; dit bestand is het overzicht plus **voorstellen van Claude (niets besloten)**.
 
+## 0. Jordi's schets van het begin (9 dec, "niet definitief", "in het algemeen")
+Letterlijk Jordi's woorden, per stuk:
+- **Beginstad:** "Het begin stadje is gebaseerd op La Paz. Hoog in de bergen, groot, met telerificos (kunnen we uit Emerald jatten denk ik wel), om zo van niveau naar niveau te gaan. Optie om toegang er tot pas later te geven wanneer je terugkomt, want dat zal meermaals zijn."
+- **Eromheen:** "Daaromheen heb je oa sneeuwbergen, een route bergafwaarts de jungle in en richting zoutvlaktes."
+- **Treinkerkhof:** "Treinkerkhof wil ik wat breder trekken naar een schroothoop oid."
+- "Dan heb je meren, droogte etc."
+- **Atacama-stadje en de ruimte:** "Je hebt een kleiner stadje gebaseerd op Atacama en daar komen de eerste hints naar de ruimte, dus een soort krater vallei en een dungeon waar lichte hints naar Cosmic gegeven worden en dat je late game de ruimte in gaat. Beetje Earthbound stijl waar heel geleidelijk de Starmen worden geïntroduceerd."
+- **Later bereikbaar:** "Ja kan dan nog richting nog meer besneeuwde bergen en er is nog een verdere met cactus omringde woestijn route, maar daar moet je eerst verder voor komen."
+- **Cuzco-stad:** "Dan ga je terug naar het begin en kan je richting een stad gebaseerd op Cuzco. Daar heb je allerlei ruïnes en leeft men tussen stad en het mystieke in. Hier komt uiteindelijk de route richting Victory Road ook (machu picchu), maar die is nog deels geblokkeerd."
+- Antwoord op de vraag of besloten plekken losser moeten: "1 ja" (zie open vraag hieronder).
+
+Techniek (Claude): de Emerald-kabelbaan staat nog in de repo (`src/cable_car.c`, `graphics/cable_car/`); dat is een gescripte rit-scène met eigen achtergrond, en de La Paz-tileset r2 heeft al masten, kabels en een station.
+
+Open vragen aan Jordi (nog niet beantwoord):
+- "1 ja" op een of-vraag: betekent het dat de besloten plekken (Uyuni, Laguna Colorada, Iguazú, …) losser worden, of dat ze blijven zoals in `REGIO.md`?
+- Waar in deze schets liggen de gyms (in `REGIO.md`/`CONCEPT.md` nu: 1 Uyuni, 2 Cordillera Real, 3 Atacama, 4 Cuzco)?
+
 ## 1. Wat er al gepland is (kort)
 - **Gyms:** 1 Ground Uyuni · 2 Ice Cordillera Real · 3 Fire San Pedro (Atacama) · 4 Dragon Cuzco · 5 Poison Buenos Aires · 6 Dark Rio · 7 Grass Paramaribo · 8 Bug diepe jungle · League Machu Picchu (Inca Trail = Victory Road). Fly na gym 4.
 - **Hoofdpad (regiokaart v3):** La Paz → altiplano → Uyuni → trein via Oruro → La Paz → Cordillera Real → Lípez → San Pedro → kustwoestijn → Arequipa → Nazca → Cuzco → Atacama (Valle de la Luna) → Humahuaca → Salta → Cafayate → Mendoza → Patagonië → Valdés → Buenos Aires → Iguazú → Florianópolis → Rio → (Fly) Chavín → Quito → Galápagos → Salento → Medellín → Cartagena → Paramaribo → Amazone af (gym 8) · Cuzco → Inca Trail → Machu Picchu.

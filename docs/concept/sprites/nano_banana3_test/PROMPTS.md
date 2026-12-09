@@ -1,0 +1,43 @@
+# Test Nano Banana 3 (9 dec)
+
+Nano Banana 3 (Gemini, 8 dec) kan één object bewerken terwijl de rest blijft staan, beelden in lagen splitsen en transparante achtergronden maken. Test op drie dingen die nog niet goed of nog niet gedaan zijn (Jordi koos 1, 3 en 4).
+Elke prompt in een nieuw gesprek, alleen de genoemde bijlage. Resultaten als `<soort>_nb3_p1.png` in deze map.
+
+## 1. Kunturay: aansluiting van de klauwen
+Bijlage: `kunturay_front_8x.png` (onze af-sprite, 8×). Stand: "aansluiting klauwen kan later beter"; Jordi eerder: klauwen duidelijker omlijnd tegen de staart, kleur C (karmijn), "fearow goed, maar nu is het 2 keer dezelfde klauw".
+
+```
+Edit the attached image. It is a finished Gen 3 Pokémon battle sprite, enlarged 8 times: every sprite pixel is an 8×8 block. Edit only one object: the two crimson talons under the body. Everything else (wings, head, collar, body, tail, colors, outline, position) stays exactly the same, block for block.
+
+What to change in the talons: they should connect cleanly to the legs under the body, and be clearly separate from the tail feathers behind them, with a dark outline all around each talon. The near talon is in front; the far talon sits a little higher and partly behind the near one, so they do not look like two copies of the same foot. Keep the same crimson colors and the same size as now.
+
+Keep the same pixel grid of 8×8 blocks and the same limited palette. Transparent background, no shadow, no effects, no text.
+```
+
+Resultaat:
+
+## 3. Sunperor: driekwart-model voor het icoon (route 3)
+Bijlage: `sunperor_front_8x.png`. Route 3 uit `docs/lessen/ICOON_WERKWIJZE.md` §2 (Cuyby-prompt als basis): Gemini maakt alleen een driekwart-model op frontgrootte; het icoon komt daarna via route 2 (geen icoon vragen). Eerder liep Sunperor vast op de kop en de kroon (r3/r4).
+
+```
+This is a Pokémon battle sprite of my creature, seen from the front, enlarged 8 times. Draw the same creature in a three-quarter view: turned toward the left, so its left side is closer to the viewer and the right side turns away. The face stays visible: both eyes and the beak, with the far eye a little narrower and closer to the edge of the head.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, the same big fan-shaped orange-red crown with lilac edge and gold dots, the same white face mask, the same dark brown body with the golden belly, the same golden staff in its right hand, the same raised dark wing on the other side, the same golden legs. Same size and same proportions as in my image. Do not add anything new and do not redesign it.
+
+Gen 3 pixel art, transparent background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat:
+
+## 4. Cosmodome: frame 2
+Bijlage: `cosmodome_front_8x.png`. Frame 2 was het zwakst van batch A (`graphics_proef/frame2/batch_a/`). Test van bewerken per object: alleen de bollen en panelen bewegen, de rest blijft blok voor blok gelijk.
+
+```
+Edit the attached image. It is a finished Gen 3 Pokémon battle sprite, enlarged 8 times: every sprite pixel is an 8×8 block. Make the second animation frame by editing only these objects: the four round eye pods and the dark purple solar panels. The central hub and the white tubes between them stay exactly the same, block for block, in the same position.
+
+Changes: each eye pod turns slightly, so its teal eye looks a little more toward the lower left; each solar panel tilts a few degrees around the point where it attaches. Nothing grows, shrinks or moves away from the station.
+
+Keep the same pixel grid of 8×8 blocks, the same colors and the same dark outline. Transparent background, no shadow, no effects, no text.
+```
+
+Resultaat:

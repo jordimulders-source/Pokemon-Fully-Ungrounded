@@ -4364,3 +4364,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1047] - Verouderde "naam open" opgeschoond (9 dec)
 - Jordi: "Hoe kom je erbij dat de namen nog open zijn? Elke pokemon heeft een naam." Alle "naam open"-vermeldingen uit de Stand van zaken (`CLAUDE.md`) gehaald; in `POKEMON.md` de namen ingevuld (Blasphlamous, Purrpillar, Pupoodle → Purrpillar → Lanymph, Coathief, Impalar, Kudoro).
+
+### [v0.0.1048] - Gymvolgorde: voorkeur Bug gym 6, Cosmic gym 8 (9 dec)
+- `CONCEPT.md`: Jordi neigt naar Bug als gym 6 en Cosmic als gym 8, op dezelfde locaties. Dark heeft dan geen gym; open.

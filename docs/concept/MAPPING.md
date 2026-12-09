@@ -111,6 +111,26 @@ Bronnen: eigen sets (`tilesets/eigen/`: Andes-primary, La Paz r2, altiplano r2),
 
 **Conclusie:** de natuur is voor ±80 % gedekt; de drie grote zelfbouwklussen zijn **koloniaal**, **Inca-steen** en **zoutvlakte/spoor**. Koloniaal en Inca hebben we elk in 3–4 plaatsen nodig, dus één keer goed maken loont.
 
+## 4b. Originele plekken die de tilesets toelaten (voorstellen Claude, 9 dec, open)
+Op vraag van Jordi ("Wat voor originele plekken maken staan onze tilesets toe?"). Sets: Hoenn/Ungrounded-secondaries (`tilesets/bestaand/`), Ekat en DeviantArt (`tilesets/nieuw/`), eigen Andes-sets.
+| Plek | Tilesets | Mechaniek/idee |
+|---|---|---|
+| Lichtgevend paddenstoelenbos | toadstool_hollow, glimwood + glimwood_dying | twee toestanden (levend/stervend): verandert tussen bezoeken |
+| Meteorietkrater met kristallen | meteor_space, spacetime_cave/scorched_slab (omkleuren), crystal caverns | Cosmic-hints; kristallen die oplichten |
+| De ruimte (late game) | meteor_space (sterrenhemel), ultra_world-/ultra_b-sets, nightmare_facility (paars sci-fi-interieur), area_zero-sets | buitenaards gebied + basis/schip |
+| Kristalgrot | area_zero_crystal, crystal cavern (elinthind) | lichtstraal-puzzel |
+| Lavapad / hete grot | Volcano Set, scorched_slab, lavaridge | Fiery Path-achtig, later pas helemaal open |
+| IJstempel / gletsjergrot | snow, snow_temple, ruin_ice, coronet_snow, Gen 3 Snow, Snowpoint Temple | glijpuzzel op ijs |
+| Ruïnes tussen stad en mystiek | ruin_earth/fire/ice/moss, Fall Ruins, More Ruins, Egypt | ruïnedungeons met puzzels |
+| Boven de wolken | Clouds (Ekat), sky_pillar_reverse | bergtop boven de wolkengrens |
+| Cactuswoestijn + spookdorp | sandstream desert, Cacti, Wild West | zandstorm, verlaten dorp |
+| Moerasdoolhof in de jungle | mangrove_mire, Swamp Tiles, haunted swamp | waterstand die paden opent/sluit |
+| Getijdengrot | underwater, Deep Sea, Coral Tiles, shipwreck_shoals, Costal Cave | Shoal Cave-achtig: eb en vloed |
+| Boomtoppendorp / drijvend dorp | fortree_jungle, flower_paradise, pacifidlog | huizen op palen/vlotten, in te gaan |
+| Spookbos | Haunted Woods, lavender_haunt | Ghost-gebied |
+| Thema-safari's | safari_thunder/fairy/spook | gebied per type |
+Ontbreekt nog: schroothoop (alleen Ekat *Cattle Car*-wagons en machines uit rocket/facility), zoutvlakte, koloniaal, Inca-steen.
+
 ## 5. Suggesties voor extra locaties: vervallen
 Jordi (9 dec): "We gaan niet zuid Amerika nabouwen. Dus die suggesties kunnen we niks mee, want dan gaan we juist meer zuid Amerika nabouwen." Geen extra echte plekken voorstellen.
 

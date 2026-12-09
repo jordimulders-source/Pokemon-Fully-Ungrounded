@@ -4343,3 +4343,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1040] - Mapping: ontwerpprincipes goed/niet goed (9 dec)
 - `MAPPING.md` (bovenaan) en `docs/lessen/KAARTEN.md`: Jordi's goed (optionele routes Hoenn/Unova, Chargestone, Fiery Path, Shoal Cave, off the beaten path) en niet goed (Sun/Moon-stijl, rechte-lijn-dungeons, niet hoeven nadenken, gebouwen waar je niet in kan).
+
+### [v0.0.1041] - Mapping: originele plekken die de tilesets toelaten (9 dec)
+- `MAPPING.md` §4b: 14 voorstellen voor originele plekken op basis van de bestaande tilesets, plus wat ontbreekt.

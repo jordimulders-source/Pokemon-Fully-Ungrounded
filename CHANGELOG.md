@@ -4346,3 +4346,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1041] - Mapping: originele plekken die de tilesets toelaten (9 dec)
 - `MAPPING.md` §4b: 14 voorstellen voor originele plekken op basis van de bestaande tilesets, plus wat ontbreekt.
+
+### [v0.0.1042] - Brainstorm plekken en dungeons (9 dec)
+- `IDEEEN.md`: Jordi's ideeën (wolkendungeon met donderwolken-paletswaps, industriële facility met kapotte machines en zuurbaden/atomic, psychic tempel met veranderende layout, Magicant-achtige fairy wereld) + techniek + voorstellen Claude (corrupte glitchzone, spooktrein-dungeon, tijd-stilstand-ruïne, omgekeerde wereld, krimpen).

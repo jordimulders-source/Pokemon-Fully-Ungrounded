@@ -4352,3 +4352,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1043] - Glitch city, spooktrein-dungeon en krimpwereld positief ontvangen (9 dec)
 - `IDEEEN.md`: Jordi vindt glitch city, de spooktrein-dungeon en de krimpwereld (vgl. Mario Land 2) goede ideeën.
+
+### [v0.0.1044] - Mapping: schatting omvang en vergelijking (9 dec)
+- `MAPPING.md` §6a: ±19–25 steden/dorpen, ±40–55 routes, ±30 dungeons; vergeleken met Kanto t/m Unova.

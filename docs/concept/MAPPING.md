@@ -4,7 +4,7 @@ Start van de mappingfase. Uitgangspunt (Jordi, 9 dec): **"we moeten niet Zuid-Am
 Besloten punten blijven in `REGIO.md`, `ROUTEPLAN.md`, `DUNGEONS.md`; dit bestand is het overzicht plus **voorstellen van Claude (niets besloten)**.
 
 ## Besluit (Jordi, 9 dec)
-"Vanaf nu gaan we alles wat geen gym stad is niet per direct meer naar een stad vernoemen. Er komt wel een enorme waterval geïnspireerd door iguana [Iguazú] en er komt idd galapagos. De rest gaan we gewoon doen waar we zelf zin in hebben"
+"Vanaf nu gaan we alles wat geen gym stad is niet per direct meer naar een stad vernoemen. Er komt wel een enorme waterval geïnspireerd door Iguazu en er komt idd galapagos. De rest gaan we gewoon doen waar we zelf zin in hebben"
 - Vast: de gymsteden (+ League), een enorme waterval (inspiratie Iguazú), de Galápagos.
 - Al het andere (Salta, Mendoza, Patagonië, Colombia, Oruro, Arequipa, …) is geen vaste plek meer; §3 (samensmelttabel) en de plaatsnamen in §1 en §6a zijn daarmee achterhaald.
 

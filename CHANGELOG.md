@@ -4328,3 +4328,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1035] - Mapping: suggesties extra locaties geschrapt (9 dec)
 - `MAPPING.md` §5 vervallen. Jordi: "We gaan niet zuid Amerika nabouwen. Dus die suggesties kunnen we niks mee, want dan gaan we juist meer zuid Amerika nabouwen."
+
+### [v0.0.1036] - Mapping: Jordi's schets van het begin (9 dec)
+- `MAPPING.md` §0: Jordi's schets letterlijk vastgelegd (La Paz-beginstad met teleféricos, sneeuwbergen, route naar jungle en zoutvlaktes, treinkerkhof breder als schroothoop, Atacama-stadje met krater-vallei en Cosmic-hints richting de ruimte (late game, Earthbound/Starmen-stijl), later meer sneeuw en een cactuswoestijn, Cuzco-stad met ruïnes en de deels geblokkeerde route naar Victory Road). Niet definitief.

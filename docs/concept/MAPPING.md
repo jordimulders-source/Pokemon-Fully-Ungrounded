@@ -18,7 +18,16 @@ Techniek (Claude): de Emerald-kabelbaan staat nog in de repo (`src/cable_car.c`,
 
 Open vragen aan Jordi (nog niet beantwoord):
 - "1 ja" op een of-vraag: betekent het dat de besloten plekken (Uyuni, Laguna Colorada, Iguazú, …) losser worden, of dat ze blijven zoals in `REGIO.md`?
-- Waar in deze schets liggen de gyms (in `REGIO.md`/`CONCEPT.md` nu: 1 Uyuni, 2 Cordillera Real, 3 Atacama, 4 Cuzco)?
+- ~~Waar liggen de gyms?~~ Jordi (9 dec): "Ja de gym planning blijft vergelijkbaar. Zoals je ziet is het backtracken, dus dat moeten we leuk houden en ervoor zorgen dat het niet te lineair gaat voelen." (Cordillera Real = de sneeuwbergen naast de beginstad, Jordi kende de naam niet.)
+
+### Backtracken leuk houden: voorstellen Claude (open)
+De beginstad is in deze schets een **hub** met spaken: zoutvlaktes (gym 1), sneeuwbergen (gym 2), Atacama-stadje (gym 3), Cuzco-stad (gym 4), plus de jungle-route.
+1. **Teleférico-lijnen gaan per terugkeer open** (sluit aan op Jordi's "toegang pas later"): elke keer dat je terugkomt, gaat er een lijn naar een nieuw niveau van de stad open, met nieuwe wijken, winkels en trainers. Terugkomen = een stukje nieuwe stad.
+2. **Nooit dezelfde weg terug:** heen over de ene route, terug via een andere (trein, afdaling, grot, kortere weg die je van de andere kant opent). Eenmaal open blijft die verkorting.
+3. **Zichtbaar maar onbereikbaar:** op elke route paden, items en grotingangen die je ziet maar pas later kunt bereiken (de "nog meer besneeuwde bergen" en de cactuswoestijn uit de schets). Bij terugkeer heb je het middel.
+4. **De wereld verandert tussendoor:** nieuwe NPC's en gebeurtenissen in de stad, de schroothoop die groeit of verandert, andere wilde Pokémon op een route die je al kent (hogere levels, nieuwe soorten), Keccles of het verhaal die iets op een oude plek laten gebeuren.
+5. **Doelen die meerdere bezoeken overspannen:** een zijquest of de Cosmic-hints in het Atacama-stadje die bij elke terugkeer een stap verder komen.
+6. **Korte stukken:** terug naar de hub kost hooguit één of twee kaarten (Fly komt pas na gym 4), dus verkortingen en een hub in het midden.
 
 ## 1. Wat er al gepland is (kort)
 - **Gyms:** 1 Ground Uyuni · 2 Ice Cordillera Real · 3 Fire San Pedro (Atacama) · 4 Dragon Cuzco · 5 Poison Buenos Aires · 6 Dark Rio · 7 Grass Paramaribo · 8 Bug diepe jungle · League Machu Picchu (Inca Trail = Victory Road). Fly na gym 4.

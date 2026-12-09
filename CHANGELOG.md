@@ -4331,3 +4331,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1036] - Mapping: Jordi's schets van het begin (9 dec)
 - `MAPPING.md` §0: Jordi's schets letterlijk vastgelegd (La Paz-beginstad met teleféricos, sneeuwbergen, route naar jungle en zoutvlaktes, treinkerkhof breder als schroothoop, Atacama-stadje met krater-vallei en Cosmic-hints richting de ruimte (late game, Earthbound/Starmen-stijl), later meer sneeuw en een cactuswoestijn, Cuzco-stad met ruïnes en de deels geblokkeerde route naar Victory Road). Niet definitief.
+
+### [v0.0.1037] - Mapping: gymplanning blijft, backtracken leuk houden (9 dec)
+- `MAPPING.md` §0: Jordi: gymplanning blijft vergelijkbaar; backtracken moet leuk blijven en niet te lineair voelen. Voorstellen Claude (beginstad als hub, teleférico-lijnen per terugkeer, nooit dezelfde weg terug, zichtbaar-maar-onbereikbaar, veranderende wereld, doelen over meerdere bezoeken).

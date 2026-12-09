@@ -1,5 +1,7 @@
 # Lessen: Kaarten, tilesets en events
 
+- **Regio = inspiratie, geen nabouw (Jordi, 9 dec):** stel bij mapping geen (extra) echte Zuid-Amerikaanse plekken voor; "dan gaan we juist meer zuid Amerika nabouwen".
+
 Lees vóór je een kaart, route, grot, stad of tileset bouwt. Opgesplitst uit CLAUDE.md (23 okt); nieuwe lessen hier toevoegen.
 
 - **Bronsheets (Essentials/RMXP):** objecten beginnen vaak een (halve) rij hoger of een kolom anders dan je denkt (sneeuwpophoofd, boomtop, luifel, lantaarn). Zoom per object op pixelniveau in (`grid.py`-achtig) vóór het knippen, en controleer de render op afgekapte koppen/daken. Rode X-vakjes zijn markeringen: leeg laten.

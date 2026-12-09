@@ -71,25 +71,15 @@ Bronnen: eigen sets (`tilesets/eigen/`: Andes-primary, La Paz r2, altiplano r2),
 
 **Conclusie:** de natuur is voor ±80 % gedekt; de drie grote zelfbouwklussen zijn **koloniaal**, **Inca-steen** en **zoutvlakte/spoor**. Koloniaal en Inca hebben we elk in 3–4 plaatsen nodig, dus één keer goed maken loont.
 
-## 5. Suggesties voor extra locaties (Claude, open)
-Alleen natuur of plekken met een eigen mechaniek; geen extra steden.
-1. **Colca-kloof**: diepe kloof waar condors op de thermiek opstijgen → plek voor **Hanan Pacha** (de condor), in plaats van een willekeurige top.
-2. **Pantanal** (staat al als icoon, niets besloten): open moeraslandschap met capibara's en kaaimannen; natuurroute tussen Iguazú en het binnenland, past bij Capybarrel.
-3. **Salto Ángel** (hoogste waterval ter wereld, van een tepui): samen met Kaieteur in de Mew-dungeon, of als zijn eigen klimdungeon.
-4. **Slangeneiland** (Ilha da Queimada Grande, verboden eiland vol gifslangen): optioneel eiland voor Poison-soorten bij de kust richting gym 5/6.
-5. **Einde van de wereld** (Ushuaia/Vuurland): vuurtoren op de zuidpunt, post-game, sneeuw en zee.
-6. **Paaseiland** (Rapa Nui; staat al in MYTHOLOGIE): vogelman-zwemrace, moai (Nosepass).
-7. **Jezuïetenmissie-ruïnes** (San Ignacio/São Miguel, overwoekerd door bos): klein dungeon bij Iguazú, rustplek voor de Guaraní-zeven-monsters-quest.
-8. **Tatacoa-woestijn** (rode doolhofwoestijn in Colombia, sterrenwacht): Cosmic-plek in het noorden.
-9. **Choquequirao** ("zus van Machu Picchu", alleen te voet): optionele ruïne langs de Inca Trail.
-10. **Mano del Desierto** (reuzenhand in de Atacama): klein uitkijkpunt/landmark op de kustwoestijnroute.
+## 5. Suggesties voor extra locaties: vervallen
+Jordi (9 dec): "We gaan niet zuid Amerika nabouwen. Dus die suggesties kunnen we niks mee, want dan gaan we juist meer zuid Amerika nabouwen." Geen extra echte plekken voorstellen.
 
 ## 6. Techniek en ruimte
 - ±18 nederzettingen + ±45 routes + ±30 dungeons + interieurs ≈ 250–350 kaarten. Max. 128 kaarten per kaartgroep (meer groepen gebruiken).
 - 5–15 KB per kaart → ±2–4 MB; er is ±18,4 MB vrij (techniekstand v0.0.9). Ruim genoeg, maar tilesets hergebruiken blijft de regel.
 
 ## 7. Voorgestelde volgorde
-1. Jordi beslist over §3 (samensmelten, minder iconen) en kiest uit §5.
+1. Jordi beslist over §3 (samensmelten, minder iconen).
 2. Regiokaart v4 met de nieuwe plekken (`tools/concept/regiokaart3.py` als basis).
 3. Per segment een routeplan op kaartniveau (welke kaarten, verbindingen, obstakels), te beginnen met **segment 0–2** (hoofdstad, altiplano, zoutvlakte, mijnstad, Cordillera): daarvoor liggen de meeste tilesets al klaar.
 4. Zelfbouw-tilesets in de volgorde waarin ze nodig zijn: zoutvlakte/spoor → Inca → koloniaal.

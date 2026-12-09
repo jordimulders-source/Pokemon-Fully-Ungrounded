@@ -4334,3 +4334,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1037] - Mapping: gymplanning blijft, backtracken leuk houden (9 dec)
 - `MAPPING.md` §0: Jordi: gymplanning blijft vergelijkbaar; backtracken moet leuk blijven en niet te lineair voelen. Voorstellen Claude (beginstad als hub, teleférico-lijnen per terugkeer, nooit dezelfde weg terug, zichtbaar-maar-onbereikbaar, veranderende wereld, doelen over meerdere bezoeken).
+
+### [v0.0.1038] - Mapping: meerdere routes naar een plek (9 dec)
+- `MAPPING.md` §0: Jordi: "meerdere routes gaan maken om op een plek te komen, dat je niet 80% dezelfde route hoeft af te leggen voor 20% nieuw."

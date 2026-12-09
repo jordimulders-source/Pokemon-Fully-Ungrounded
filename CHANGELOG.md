@@ -4340,3 +4340,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1039] - Mapping: reactie op de backtrack-voorstellen; vaste plekken losser (9 dec)
 - `MAPPING.md` §0: Jordi's reactie op voorstellen 1–6 letterlijk; beginstad is geen hub; na gym 3 bijv. via een andere route terug. Vaste plekken worden losser (ook als kop in `REGIO.md`).
+
+### [v0.0.1040] - Mapping: ontwerpprincipes goed/niet goed (9 dec)
+- `MAPPING.md` (bovenaan) en `docs/lessen/KAARTEN.md`: Jordi's goed (optionele routes Hoenn/Unova, Chargestone, Fiery Path, Shoal Cave, off the beaten path) en niet goed (Sun/Moon-stijl, rechte-lijn-dungeons, niet hoeven nadenken, gebouwen waar je niet in kan).

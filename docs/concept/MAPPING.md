@@ -3,6 +3,11 @@
 Start van de mappingfase. Uitgangspunt (Jordi, 9 dec): **"we moeten niet Zuid-Amerika namaken, het moet een inspiratie zijn, zoals Hoenn en Kyushu, Unova en NYC"**: steden en locaties mogen inspiratie hebben, maar we bouwen niet alles waarheidsgetrouw na.
 Besloten punten blijven in `REGIO.md`, `ROUTEPLAN.md`, `DUNGEONS.md`; dit bestand is het overzicht plus **voorstellen van Claude (niets besloten)**.
 
+## Ontwerpprincipes mapping (Jordi, 9 dec)
+"Ik wil graag de goede dingen uit al bestaande pokemon games halen en daar ook nieuwe dingen bij bedenken."
+- **Goed:** "optionele routes in Hoenn en Unova. Originele dungeons zoals Chargestone en Fiery Path, Shoal Cave, plekken off the beaten path"
+- **Niet goed:** "Sun/Moon stijl. Dungeons met 1 rechte lijn, niet hoeven nadenken waar je heen loopt, gebouwen waar je niet in kan etc"
+
 ## 0. Jordi's schets van het begin (9 dec, "niet definitief", "in het algemeen")
 Letterlijk Jordi's woorden, per stuk:
 - **Beginstad:** "Het begin stadje is gebaseerd op La Paz. Hoog in de bergen, groot, met telerificos (kunnen we uit Emerald jatten denk ik wel), om zo van niveau naar niveau te gaan. Optie om toegang er tot pas later te geven wanneer je terugkomt, want dat zal meermaals zijn."

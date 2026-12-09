@@ -17,16 +17,24 @@ Letterlijk Jordi's woorden, per stuk:
 Techniek (Claude): de Emerald-kabelbaan staat nog in de repo (`src/cable_car.c`, `graphics/cable_car/`); dat is een gescripte rit-scène met eigen achtergrond, en de La Paz-tileset r2 heeft al masten, kabels en een station.
 
 Open vragen aan Jordi (nog niet beantwoord):
-- "1 ja" op een of-vraag: betekent het dat de besloten plekken (Uyuni, Laguna Colorada, Iguazú, …) losser worden, of dat ze blijven zoals in `REGIO.md`?
+- ~~"1 ja" op een of-vraag~~: beantwoord, de vaste plekken worden losser (zie hieronder).
 - ~~Waar liggen de gyms?~~ Jordi (9 dec): "Ja de gym planning blijft vergelijkbaar. Zoals je ziet is het backtracken, dus dat moeten we leuk houden en ervoor zorgen dat het niet te lineair gaat voelen." (Cordillera Real = de sneeuwbergen naast de beginstad, Jordi kende de naam niet.)
 
 ### Backtracken leuk houden: voorstellen Claude (open)
-De beginstad is in deze schets een **hub** met spaken: zoutvlaktes (gym 1), sneeuwbergen (gym 2), Atacama-stadje (gym 3), Cuzco-stad (gym 4), plus de jungle-route.
+~~De beginstad is in deze schets een hub met spaken.~~ Jordi (9 dec) op de vraag of de beginstad de hub is: "Nee dat is niet zo."
 1. **Teleférico-lijnen gaan per terugkeer open** (sluit aan op Jordi's "toegang pas later"): elke keer dat je terugkomt, gaat er een lijn naar een nieuw niveau van de stad open, met nieuwe wijken, winkels en trainers. Terugkomen = een stukje nieuwe stad.
 2. **Nooit dezelfde weg terug:** heen over de ene route, terug via een andere (trein, afdaling, grot, kortere weg die je van de andere kant opent). Eenmaal open blijft die verkorting.
 3. **Zichtbaar maar onbereikbaar:** op elke route paden, items en grotingangen die je ziet maar pas later kunt bereiken (de "nog meer besneeuwde bergen" en de cactuswoestijn uit de schets). Bij terugkeer heb je het middel.
 4. **De wereld verandert tussendoor:** nieuwe NPC's en gebeurtenissen in de stad, de schroothoop die groeit of verandert, andere wilde Pokémon op een route die je al kent (hogere levels, nieuwe soorten), Keccles of het verhaal die iets op een oude plek laten gebeuren.
 5. **Doelen die meerdere bezoeken overspannen:** een zijquest of de Cosmic-hints in het Atacama-stadje die bij elke terugkeer een stap verder komen.
+- **Reactie Jordi op 1–6 (9 dec):**
+  1. "ja, zoals Lumiose City, maar leuker."
+  2. "nooit is een groot woord, maar het moet interessant blijven"
+  3. "niet op elke route, maar ja dat is wel het idee"
+  4. "indien dat mogelijk is"
+  5. "nee dat is niet het geleidelijke starmen idee, maar het kan wel zo zijn dat je plekken meermaals moet bezoeken voor de essentie"
+  6. "bedoel je met hub het begin stadje? Nee dat is niet zo. Maar bijv wel dat je na gym 3 via een andere route terug gaat dan je heen kwam"
+- **Vaste plekken (Jordi, 9 dec):** "Ja de vaste plekken moeten losser worden" (antwoord op de open vraag over "1 ja").
 - **Jordi (9 dec):** "Het kan ook zijn dat we meerdere routes gaan maken om op een plek te komen, dat je niet 80% dezelfde route hoeft af te leggen voor 20% nieuw."
 6. **Korte stukken:** terug naar de hub kost hooguit één of twee kaarten (Fly komt pas na gym 4), dus verkortingen en een hub in het midden.
 

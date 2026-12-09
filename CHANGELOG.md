@@ -4337,3 +4337,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1038] - Mapping: meerdere routes naar een plek (9 dec)
 - `MAPPING.md` §0: Jordi: "meerdere routes gaan maken om op een plek te komen, dat je niet 80% dezelfde route hoeft af te leggen voor 20% nieuw."
+
+### [v0.0.1039] - Mapping: reactie op de backtrack-voorstellen; vaste plekken losser (9 dec)
+- `MAPPING.md` §0: Jordi's reactie op voorstellen 1–6 letterlijk; beginstad is geen hub; na gym 3 bijv. via een andere route terug. Vaste plekken worden losser (ook als kop in `REGIO.md`).

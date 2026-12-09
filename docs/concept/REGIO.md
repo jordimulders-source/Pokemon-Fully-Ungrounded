@@ -2,6 +2,8 @@
 
 > **Gyms (9 dec):** gym 6 (Rio) wordt Bug, gym 8 (diepe jungle) wordt Cosmic; Dark heeft geen gym meer. Zie `CONCEPT.md`.
 
+> **Jordi, 9 dec:** "We gaan niet zuid Amerika nabouwen" en "de vaste plekken moeten losser worden". De echte plaatsnamen hieronder zijn inspiratie, geen plekken om na te bouwen. Mappingfase: `MAPPING.md`.
+
 ## Naam
 - De regionaam wordt een **woordgrap in het Spaans met 'ver weg' (faraway)** (Jordi). Benoemen zoals Pokémon dat deed bij Kalos, Alola en Paldea: een verzonnen, korte naam met een herkenbare knipoog naar de taal/cultuur. Jordi wacht op een inspiratiemoment.
 

@@ -4322,3 +4322,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1033] - Namen langpootmug-lijn: Tillegs en Harvestilt (8 dec)
 - Jordi koos **Tillegs** (langpootmug; "Zelfs passend bij tipula") en **Harvestilt** (hooiwagen). Vastgelegd in `NAAMVOORSTELLEN.md`, `POKEMON.md` (Werknamen), beide SPEC's en het overzichtsvel.
+
+### [v0.0.1034] - Stand van zaken: namen sneeuwbolslak-lijn bijgewerkt (9 dec)
+- In CLAUDE.md stond bij sneeuwbolslak, fase 2 en ijskomeet nog "naam open"; nu Globsnail, Clionice en Cryomet (namen van 21 nov).

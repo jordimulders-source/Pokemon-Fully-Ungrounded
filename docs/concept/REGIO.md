@@ -56,6 +56,7 @@
 La Paz (start), Cuzco, Rio de Janeiro, Lima, San Pedro de Atacama, Mendoza, Buenos Aires, Cartagena, Paramaribo, Uyuni, Bariloche, Medellín; plus originele plekken. Plekken waar Jordi geweest is, zijn de kern (Machu Picchu, Nazca, Cuzco, Rainbow Mountain, Amazone, Salar de Uyuni, La Paz, Salento, Cartagena, Buenos Aires, Atacama, Salta, Iguazú).
 
 ## Regiokaart
+- **v4 (9 dec):** `regiokaart4_namen.png` (`tools/concept/regiokaart4.py`): vorm van v3, werktitels, gyms 6 Bug / 8 Cosmic; uitleg `MAPPING.md` §9. Alles hieronder is de geschiedenis.
 - **Variant 2** (Jordi koos richting 1, 2, 3 en 5): `regiokaart2_namen.png` (`tools/concept/regiokaart2.py`). Continent gedraaid en liggend zoals Hoenn/Kyushu (Andes boven, Atlantische kust onder, Patagonië links, Caribisch gebied rechts), Amazonebekken als binnenzee met verdronken woud (het oude Pebas-meer), grilliger Atlantische kust met baaien en eilanden.
 - **Landmarks:** reuzentepui, vulkaaneiland in de Titicaca, Nazca-kolibrie op de kaart.
 - **Variant 3 (gekozen, Jordi 23 okt: "daar ben ik wel tevreden over"):** `regiokaart3_namen.png` (`tools/concept/regiokaart3.py`): variant 2 met de besluiten van 22 okt erop (gyms, hoofdpad, trein Uyuni–Oruro–La Paz, Inca Trail, groter Zuid-Bolivia, vaste plekken, legenda). Wat er nieuw is en de twijfels: `regiokaart3.md`.

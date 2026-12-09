@@ -4376,3 +4376,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1051] - Regioschets v1 (9 dec)
 - `docs/concept/regioschets1.png` + `tools/concept/regioschets.py`: schema van de hele regio (blokjes en lijnen, werktitels). Uitleg in `MAPPING.md` §8 (wat van Jordi is, wat Claude plaatste).
+
+### [v0.0.1052] - Regiokaart v4 (9 dec)
+- `docs/concept/regiokaart4.png` / `regiokaart4_namen.png` + `tools/concept/regiokaart4.py`: vorm van v3, plaatsen en routes volgens de regioschets, korte werktitels, nieuwe dungeons voorlopig neergezet (*), spooktrein als rails. `MAPPING.md` §9, `REGIO.md`, Stand van zaken bijgewerkt.

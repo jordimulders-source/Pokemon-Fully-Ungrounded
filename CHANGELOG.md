@@ -4275,3 +4275,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1018] - Wingdow: lijn raam → kas → penthouse uitgewerkt (9 dec)
 - Voorstel per fase (vogelbouw, glas-thema, sprite-leesbaarheid) in `IDEEEN.md` → "Wingdow".
+
+### [v0.0.1019] - Wingdow fase 1: Gemini-prompt v1 (9 dec)
+- `docs/concept/sprites/wingdow/gemini/PROMPT_v1.md` (huismus-bouw, kozijn als lijf, luiken als vleugels); typevoorstellen in `IDEEEN.md` → "Wingdow".

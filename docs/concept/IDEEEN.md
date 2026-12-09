@@ -1033,3 +1033,19 @@ Jordi: naast regional forms ook een paar convergente soorten van Gen 1–3-Poké
 - **Voorstellen Claude (open):** types bijv. Normal of Electric → Bug/Electric → Poison/Electric; het ontsnappen zichtbaar maken door per fase minder pixelachtig en meer "echt" te worden (of juist andersom: de echte wereld raakt besmet).
 - **Jordi (22 nov):** "ik had gelezen dat bug de enige type is die geen enkele pokemon erbij krijgt bij een evolutie, dacht dat misschien een leuke voor deze lijn zou zijn, 2 vliegen in 1 klap, maar dat wordt hem dus niet".
 - **Check Claude (repo, 22 nov):** klopt, ook met onze herziene types: Bug is het enige type dat geen enkele soort bij een evolutie erbij krijgt (meest: Dark 18×, Steel 15×; Normal 1×). De lijn kan dat wél: glitch (zonder Bug) → bug (krijgt Bug). Open: houdt het virus Bug (bijv. Bug/Poison) of niet.
+
+## Plekken en dungeons: brainstorm (Jordi, 9 dec)
+Jordi over de tileset-voorstellen in `MAPPING.md` §4b: "Zit weinig creatiefs tussen." Zijn ideeën ("Dit soort dingen"):
+- "Een soort wolken dungeon bij een van de hoge bergtoppen lijkt me geinig, kunnen we zelf ook pallette swaps maken van die wolken, bijv donderwolken oid."
+- "Een industriële facility met kapotte machines en mogelijk zuurbaden of atomic spul."
+- "Een psychic tempel is ook nog nooit gedaan. Waar de layout bijvoorbeeld verandert, random of met puzzels."
+- "Soort Magicant uitziende fairy wereld"
+
+Techniek (Claude): paletswaps kosten bijna niets (wolken → donderwolken, water → zuur); bliksemflitsen via een paletfade; een layout die verandert kan met `setmaplayoutindex` (zoals Route 132 in Ungrounded) of `setmetatile`, ook willekeurig bij binnenkomst. Bases: Clouds (Ekat) en sky_pillar_reverse; rocket_facility/nightmare_facility + omgekleurd geanimeerd water; ruin-sets; safari_fairy, Fairy Woods (Ekat), Dreamyard, flower_paradise in een pastelpalet.
+
+Voorstellen Claude in dezelfde lijn (open), gekoppeld aan onze eigen Pokémon:
+- **Corrupte zone** waar de kaart zelf glitcht (verschoven tegels, verkeerde paletten, warps die niet kloppen): het leefgebied van de glitch-lijn (Missingraph.).
+- **Dungeon in een rijdende spooktrein**: wagon na wagon, de trein stopt op plekken die er niet zijn; Hexpress-lijn.
+- **Plek waar de tijd stilstaat**: zandloperruïne waarin zand omhoog stroomt en je de tijd per kamer omdraait (twee toestanden); zandloper-lijn.
+- **Omgekeerde wereld**: een dungeon op zijn kop (sky_pillar_reverse heeft al zulke tegels), bereikbaar via een spiegel of meer.
+- **Krimpen**: een miniatuurwereld waarin je zo klein bent dat gras een bos is en een plas een meer.

@@ -1,5 +1,7 @@
 # Regio
 
+> **Gyms (9 dec):** gym 6 (Rio) wordt Bug, gym 8 (diepe jungle) wordt Cosmic; Dark heeft geen gym meer. Zie `CONCEPT.md`.
+
 > **Jordi, 9 dec:** "We gaan niet zuid Amerika nabouwen" en "de vaste plekken moeten losser worden". De echte plaatsnamen hieronder zijn inspiratie, geen plekken om na te bouwen. Mappingfase: `MAPPING.md`.
 > **Jordi, 9 dec:** "Vanaf nu gaan we alles wat geen gym stad is niet per direct meer naar een stad vernoemen." Vast blijven: de gymsteden, een enorme waterval (Iguazú als inspiratie) en de Galápagos; de rest "doen we waar we zelf zin in hebben".
 

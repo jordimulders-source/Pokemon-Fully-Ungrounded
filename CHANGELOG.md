@@ -4370,3 +4370,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1049] - Les: types opzoeken in maak_vel.py (9 dec)
 - `docs/lessen/GRAPHICS.md`: types van eigen soorten staan rond in `maak_vel.py` (Jordi: "De types zijn ook allang rond").
+
+### [v0.0.1050] - Besloten: Bug gym 6, Cosmic gym 8 (9 dec)
+- Jordi bevestigt: gym 6 (Rio-locatie) Bug, gym 8 (diepe jungle) Cosmic. Bug leunt vooral op bestaande soorten, Cosmic krijgt een nieuw team. Dark heeft geen gym; plek open. Bijgewerkt: `CONCEPT.md`, `REGIO.md`, `ROUTEPLAN.md`, Stand van zaken.

@@ -1,5 +1,7 @@
 # Routeplan (eerste verdeling)
 
+> **Gyms (9 dec):** gym 6 (Rio) wordt Bug, gym 8 (diepe jungle) wordt Cosmic; Dark heeft geen gym meer. Zie `CONCEPT.md`.
+
 Opzet van Claude (22 okt) om alle plekken, dungeons en legendes uit `REGIO.md`, `DUNGEONS.md` en `MYTHOLOGIE.md` over het verhaal te verdelen. **Concept: alles mag schuiven.** Per segment: hoofdpad, optioneel, en wat pas later opengaat (metroidvania). Regel: elk segment heeft minstens één originele dungeon of 'wow'-plek, en maximaal één grote.
 
 | # | Segment | Hoofdpad | Optioneel / zijpad | Later open (terugkeer) |

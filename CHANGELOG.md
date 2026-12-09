@@ -4272,3 +4272,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1017] - Wingdow: tweede ronde lijnvoorstellen (9 dec)
 - Vier logischere lijnen (glas-in-lood, patrijspoort, kas, vogelhuisje) in `IDEEEN.md` → "Wingdow".
+
+### [v0.0.1018] - Wingdow: lijn raam → kas → penthouse uitgewerkt (9 dec)
+- Voorstel per fase (vogelbouw, glas-thema, sprite-leesbaarheid) in `IDEEEN.md` → "Wingdow".

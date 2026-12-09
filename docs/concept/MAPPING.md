@@ -27,6 +27,7 @@ De beginstad is in deze schets een **hub** met spaken: zoutvlaktes (gym 1), snee
 3. **Zichtbaar maar onbereikbaar:** op elke route paden, items en grotingangen die je ziet maar pas later kunt bereiken (de "nog meer besneeuwde bergen" en de cactuswoestijn uit de schets). Bij terugkeer heb je het middel.
 4. **De wereld verandert tussendoor:** nieuwe NPC's en gebeurtenissen in de stad, de schroothoop die groeit of verandert, andere wilde Pokémon op een route die je al kent (hogere levels, nieuwe soorten), Keccles of het verhaal die iets op een oude plek laten gebeuren.
 5. **Doelen die meerdere bezoeken overspannen:** een zijquest of de Cosmic-hints in het Atacama-stadje die bij elke terugkeer een stap verder komen.
+- **Jordi (9 dec):** "Het kan ook zijn dat we meerdere routes gaan maken om op een plek te komen, dat je niet 80% dezelfde route hoeft af te leggen voor 20% nieuw."
 6. **Korte stukken:** terug naar de hub kost hooguit één of twee kaarten (Fly komt pas na gym 4), dus verkortingen en een hub in het midden.
 
 ## 1. Wat er al gepland is (kort)

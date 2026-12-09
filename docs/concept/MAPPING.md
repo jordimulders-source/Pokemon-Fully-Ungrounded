@@ -167,3 +167,6 @@ Telling op wat besloten of positief ontvangen is (`REGIO.md`, `DUNGEONS.md`, `ID
 - Na gym 6 met Fly naar het noorden: nevelwoud → onweersmoeras → haven (boot naar de Galápagos) → gym 7; fairy wereld als zijpad in het nevelwoud; tafelberg (Mew) na gym 7.
 - Jungle: rivier → rest houses → verdronken woud → gym 8; de jungle-afdaling vanaf de beginstad gaat dan open als verkorting terug (lus); kustroute gym 6 – gym 7 pas post-game.
 - Open: waar en hoe je de ruimte in gaat; Dark.
+
+## 9. Regiokaart v4 (9 dec)
+`regiokaart4_namen.png` / `regiokaart4.png` (`tools/concept/regiokaart4.py`): vorm van v3, plaatsen en routes volgens §8, korte werktitels in plaats van echte namen (Jordi: "Ja, maak regiokaart v4. De nieuwe dungeons mag je ergens neerzetten maar zijn eigenlijk nog onbepaald. Stedennamen aanpassen maar houd het kort"). Nieuwe dungeons met * = voorlopig neergezet. Gyms: Startstad (geen gym), 1 Zoutvlakte, 2 Sneeuwbergen, 3 Woestijndorp, 4 Ruïnestad, 5 Havenstad, 6 Strandstad, 7 Smeltkroes, 8 Diepe jungle, League. De spooktrein rijdt over het oude spoor (rails); de trein Uyuni–Oruro–La Paz uit v3 is eruit.

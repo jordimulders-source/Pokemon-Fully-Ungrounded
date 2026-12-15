@@ -14,7 +14,7 @@ What to change in the talons: they should connect cleanly to the legs under the 
 Keep the same pixel grid of 8×8 blocks and the same limited palette. Transparent background, no shadow, no effects, no text.
 ```
 
-Resultaat:
+Resultaat: `kunturay_nb3_p1.png` (15 dec). Teruggemeten op het 64×64-raster: 1825 van 1862 pixels gelijk; de verschillen zitten in rij 47–53 (de klauwen) plus 2 ruispixels. Alleen de klauwen zijn dus bewerkt, maar de wijziging is klein (een paar pixels omlijning; `kunturay_klauw_vergelijk.png`: links nu, rechts NB3). Achtergrond grijs met ruis, niet transparant.
 
 ## 3. Sunperor: driekwart-model voor het icoon (route 3)
 Bijlage: `sunperor_front_8x.png`. Route 3 uit `docs/lessen/ICOON_WERKWIJZE.md` §2 (Cuyby-prompt als basis): Gemini maakt alleen een driekwart-model op frontgrootte; het icoon komt daarna via route 2 (geen icoon vragen). Eerder liep Sunperor vast op de kop en de kroon (r3/r4).
@@ -27,7 +27,7 @@ Keep my creature exactly as it is: same colors, same art style and dark outline,
 Gen 3 pixel art, transparent background, no ground, no shadow, no effects, no text.
 ```
 
-Resultaat:
+Resultaat: `sunperor_nb3_p1.png` (15 dec). 1529 van 1636 pixels gelijk aan de front: geen driekwart, vrijwel dezelfde sprite. Achtergrond grijs, niet transparant.
 
 ## 4. Cosmodome: frame 2
 Bijlage: `cosmodome_front_8x.png`. Frame 2 was het zwakst van batch A (`graphics_proef/frame2/batch_a/`). Test van bewerken per object: alleen de bollen en panelen bewegen, de rest blijft blok voor blok gelijk.
@@ -40,4 +40,7 @@ Changes: each eye pod turns slightly, so its teal eye looks a little more toward
 Keep the same pixel grid of 8×8 blocks, the same colors and the same dark outline. Transparent background, no shadow, no effects, no text.
 ```
 
-Resultaat:
+Resultaat: `cosmodome_nb3_p1.png` (15 dec). 1216 van 1228 pixels gelijk, geen enkele sterk afwijkend: bollen en panelen niet bewogen. Achtergrond grijs, niet transparant.
+
+## Conclusie p1 (15 dec)
+NB3 laat wat niet bewerkt mag worden echt staan (98–99 % pixelgelijk op het sprite-raster), maar voert de gevraagde verandering op een 8×-sprite nauwelijks of niet uit, en levert geen transparante achtergrond.

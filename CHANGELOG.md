@@ -4332,3 +4332,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1036] - Test Nano Banana 3: prompts klaar (9 dec)
 - Nieuwe map `docs/concept/sprites/nano_banana3_test/` met drie bijlagen (8×, op wit) en `PROMPTS.md`: Kunturay (alleen de klauwen bewerken), Sunperor (driekwart-model voor het icoon, route 3), Cosmodome (frame 2: alleen bollen en panelen bewegen). Nano Banana 3 (Gemini, 8 dec) kan losse objecten bewerken, lagen en transparante achtergronden.
+
+### [v0.0.1037] - Test Nano Banana 3: resultaten p1 (15 dec)
+- Drie resultaten van Jordi teruggemeten op het sprite-raster (`docs/concept/sprites/nano_banana3_test/`): Kunturay 98 % gelijk, alleen in de klauwrijen kleine wijziging; Sunperor 93 % gelijk aan de front (geen driekwart); Cosmodome 99 % gelijk (geen beweging). Geen transparante achtergrond. Les in `GEMINI.md`.

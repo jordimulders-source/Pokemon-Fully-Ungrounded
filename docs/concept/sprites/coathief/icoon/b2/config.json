@@ -1,0 +1,185 @@
+{
+ "front": "docs/concept/sprites/coathief/af/coathief.png",
+ "uit": "docs/concept/sprites/coathief/icoon/b2",
+ "kleurcfg": {
+  "hoofd": [
+   [
+    142,
+    82,
+    38
+   ],
+   [
+    188,
+    124,
+    62
+   ]
+  ],
+  "hoofd_gewicht": 5,
+  "pal": 5,
+  "vast": {
+   "188,124,62": 6,
+   "142,82,38": 6,
+   "92,44,28": 14,
+   "224,166,100": 7,
+   "176,150,112": 6,
+   "214,192,152": 3,
+   "120,96,68": 14,
+   "56,58,62": 15,
+   "88,92,98": 14,
+   "32,33,36": 15,
+   "16,15,16": 15
+  },
+  "donker_marge": 90
+ },
+ "delen": [
+  {
+   "naam": "staart",
+   "poly": [
+    [
+     44,
+     0
+    ],
+    [
+     63,
+     0
+    ],
+    [
+     63,
+     31
+    ],
+    [
+     53,
+     31
+    ],
+    [
+     46,
+     30
+    ],
+    [
+     44,
+     28
+    ]
+   ],
+   "ouder": "lijf",
+   "anker": [
+    51,
+    30
+   ],
+   "type": "staart"
+  },
+  {
+   "naam": "kop",
+   "poly": [
+    [
+     5,
+     28
+    ],
+    [
+     30,
+     27
+    ],
+    [
+     32,
+     34
+    ],
+    [
+     32,
+     46
+    ],
+    [
+     24,
+     49
+    ],
+    [
+     5,
+     50
+    ]
+   ],
+   "ouder": "lijf",
+   "anker": [
+    30,
+    40
+   ],
+   "type": "kop"
+  },
+  {
+   "naam": "voorpoten",
+   "poly": [
+    [
+     14,
+     48
+    ],
+    [
+     38,
+     48
+    ],
+    [
+     38,
+     63
+    ],
+    [
+     14,
+     63
+    ]
+   ],
+   "ouder": "lijf",
+   "anker": [
+    30,
+    48
+   ],
+   "type": "voorpoot"
+  },
+  {
+   "naam": "achterpoten",
+   "poly": [
+    [
+     38,
+     47
+    ],
+    [
+     55,
+     47
+    ],
+    [
+     55,
+     63
+    ],
+    [
+     38,
+     63
+    ]
+   ],
+   "ouder": "lijf",
+   "anker": [
+    46,
+    48
+   ],
+   "type": "achterpoot"
+  }
+ ],
+ "volgorde": [
+  "staart",
+  "achterpoten",
+  "lijf",
+  "voorpoten",
+  "kop"
+ ],
+ "ogen": [
+  [
+   40,
+   19,
+   2,
+   2
+  ]
+ ],
+ "schaduw": {
+  "families": [
+   "bruin"
+  ],
+  "zonder": [
+   "staart"
+  ]
+ },
+ "bouw": "viervoeter",
+ "pal_reden": "pal5: hoofdkleur donkerbruin lijf -> donkerste bruin 6 met 14 als schaduw (geen chocoladebruin in de icoonpaletten); zwarte kop/poten -> 15/14; staartringen wit 3 / 15; rood 10 oog"
+}

@@ -1,0 +1,39 @@
+{
+ "front": "docs/concept/sprites/coathief/af/coathief.png",
+ "model": "docs/concept/sprites/coathief/icoon/gemini/r1_compact.png",
+ "uit": "docs/concept/sprites/coathief/icoon/p1",
+ "kleurcfg": {
+  "pal": 5,
+  "donker_marge": 90,
+  "pal_reden": "pal5: hoofdkleur bruin lijf 7/6/14 (kleur.py zou het grijs maken), grijze kop 1/14, ringen cr\u00e8me 3",
+  "vast": {
+   "216,157,95": 7,
+   "183,122,63": 6,
+   "141,84,42": 6,
+   "91,49,31": 14,
+   "110,61,33": 14,
+   "228,210,178": 3,
+   "212,186,151": 3,
+   "169,144,112": 2,
+   "114,117,117": 2,
+   "93,97,103": 1,
+   "63,67,70": 14,
+   "39,41,45": 14
+  }
+ },
+ "omlijn_uniform": true,
+ "verdik": {
+  "min": 3,
+  "marge": 1.15,
+  "uitsluit": []
+ },
+ "ogen": [
+  [
+   9,
+   10,
+   4,
+   3
+  ]
+ ],
+ "k": 1.63
+}

@@ -1,0 +1,40 @@
+{
+ "front": "docs/concept/sprites/viscacha/af/viscacha.png",
+ "model": "docs/concept/sprites/viscacha/icoon/gemini/r1_compact.png",
+ "uit": "docs/concept/sprites/viscacha/icoon/p2",
+ "kleurcfg": {
+  "pal": 2,
+  "donker_marge": 90,
+  "pal_reden": "pal2: hoofdkleur geel (staartpunt, wang) + zandbruin lijf, zoals het goedgekeurde icoon",
+  "vast": {
+   "234,181,101": 7,
+   "245,216,153": 7,
+   "193,139,77": 6,
+   "192,121,70": 6,
+   "172,121,70": 14,
+   "149,101,59": 14,
+   "153,88,55": 14,
+   "128,76,46": 14,
+   "105,58,38": 14,
+   "132,117,97": 14,
+   "245,225,98": 9,
+   "194,162,34": 8,
+   "176,141,22": 8
+  }
+ },
+ "omlijn_uniform": true,
+ "verdik": {
+  "min": 3,
+  "marge": 1.15,
+  "uitsluit": []
+ },
+ "ogen": [
+  [
+   15,
+   13,
+   3,
+   4
+  ]
+ ],
+ "k": 2.2
+}

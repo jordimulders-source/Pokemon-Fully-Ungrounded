@@ -1,0 +1,40 @@
+{
+ "front": "docs/concept/sprites/awki/af/awki.png",
+ "model": "docs/concept/sprites/awki/icoon/gemini/r1_compact.png",
+ "uit": "docs/concept/sprites/awki/icoon/p1",
+ "kleurcfg": {
+  "pal": 5,
+  "donker_marge": 90,
+  "pal_reden": "pal5: hoofdkleur goudgele buik en vlammende kuif -> geel 9/8 + oranje 13 + rood 10; bruine rug 6/14; paarse kuifpunt 11/12",
+  "vast": {
+   "244,224,110": 9,
+   "224,167,82": 9,
+   "222,151,72": 13,
+   "188,149,67": 8,
+   "176,132,65": 8,
+   "219,110,54": 13,
+   "208,87,50": 13,
+   "98,75,62": 6,
+   "67,49,49": 14,
+   "142,142,134": 2,
+   "145,124,113": 2,
+   "111,42,43": 10,
+   "97,45,46": 10
+  }
+ },
+ "omlijn_uniform": true,
+ "verdik": {
+  "min": 3,
+  "marge": 1.15,
+  "uitsluit": []
+ },
+ "ogen": [
+  [
+   13,
+   6,
+   3,
+   5
+  ]
+ ],
+ "k": 1.87
+}

@@ -7,3 +7,4 @@ Af: `af/icon.png` (32×64, 2 frames, modus P, index 0 transparant), `af/icon_8x.
 - Rondes: r1 auto (grijs), r2 pal1, r3 pal0 (oranjer), r4 pal2 (magenta: fout), r5 = r2, r6 factor 0,54.
 - Check: 11/17 OK (volledig in `check_af.txt`). NEE met reden: kleuren 4 en weinig binnenlijnen: paletbeperking (geen donkerrood); front is een gladde winegum.
 - Eigen cijfer: 6.
+- 29 nov: af-icoon gekopieerd uit graphics_proef/icoon_af/gumfish_icon.png (pal0, Jordi 27 nov: "ja ik vind gumfish prima zo"), zodat de wachtrij hem als af ziet.

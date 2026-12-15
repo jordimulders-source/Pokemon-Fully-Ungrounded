@@ -1,0 +1,223 @@
+{
+ "front": "docs/concept/sprites/awki/af/awki.png",
+ "uit": "docs/concept/sprites/awki/icoon/b2",
+ "bouw": "vogel",
+ "kleurcfg": {
+  "pal": 5,
+  "donker_marge": 90,
+  "hoofd": [
+   [
+    226,
+    168,
+    80
+   ],
+   [
+    178,
+    136,
+    64
+   ],
+   [
+    232,
+    122,
+    54
+   ]
+  ],
+  "hoofd_gewicht": 5,
+  "familie": {
+   "248,226,110": "geel",
+   "226,168,80": "geel",
+   "178,136,64": "geel",
+   "130,100,84": "bruin",
+   "96,70,60": "bruin",
+   "232,122,54": "oranje"
+  }
+ },
+ "pal_reden": "pal5: hoofdkleur goudgele buik en vlammende vleugel -> geel 8/9 + oranje 13 + rood 10; bruine rug -> bruin 6/7 (familie, anders grijs); paars 11/12 voor de kuifpunt",
+ "delen": [
+  {
+   "naam": "kuif",
+   "type": "kop",
+   "poly": [
+    [
+     32,
+     2
+    ],
+    [
+     48,
+     0
+    ],
+    [
+     48,
+     16
+    ],
+    [
+     40,
+     18
+    ],
+    [
+     32,
+     14
+    ]
+   ],
+   "ouder": "kop",
+   "anker": [
+    38,
+    16
+   ]
+  },
+  {
+   "naam": "kop",
+   "type": "kop",
+   "poly": [
+    [
+     20,
+     14
+    ],
+    [
+     34,
+     12
+    ],
+    [
+     40,
+     16
+    ],
+    [
+     42,
+     30
+    ],
+    [
+     34,
+     31
+    ],
+    [
+     24,
+     31
+    ],
+    [
+     20,
+     24
+    ]
+   ],
+   "ouder": "lijf",
+   "anker": [
+    36,
+    30
+   ]
+  },
+  {
+   "naam": "vleugel",
+   "type": "vleugel",
+   "poly": [
+    [
+     2,
+     0
+    ],
+    [
+     16,
+     0
+    ],
+    [
+     26,
+     14
+    ],
+    [
+     27,
+     22
+    ],
+    [
+     27,
+     44
+    ],
+    [
+     10,
+     44
+    ],
+    [
+     2,
+     30
+    ]
+   ],
+   "ouder": "lijf",
+   "anker": [
+    27,
+    32
+   ]
+  },
+  {
+   "naam": "staart",
+   "type": "staart",
+   "poly": [
+    [
+     46,
+     44
+    ],
+    [
+     63,
+     44
+    ],
+    [
+     63,
+     60
+    ],
+    [
+     46,
+     60
+    ]
+   ],
+   "ouder": "lijf",
+   "anker": [
+    46,
+    48
+   ]
+  },
+  {
+   "naam": "poten",
+   "type": "poot",
+   "poly": [
+    [
+     24,
+     50
+    ],
+    [
+     46,
+     51
+    ],
+    [
+     46,
+     63
+    ],
+    [
+     24,
+     63
+    ]
+   ],
+   "ouder": "lijf",
+   "anker": [
+    37,
+    50
+   ]
+  }
+ ],
+ "volgorde": [
+  "staart",
+  "poten",
+  "lijf",
+  "kop",
+  "kuif",
+  "vleugel"
+ ],
+ "ogen": [
+  [
+   19,
+   28,
+   2,
+   3
+  ]
+ ],
+ "schaduw": {
+  "families": [
+   "bruin",
+   "geel"
+  ]
+ }
+}

@@ -26,17 +26,18 @@ Fase 1 (28 nov, `claude/nifty-pasteur-tlozyd`): `kleur.py` goedgekeurd; route O 
 - Beide gebruiken `kleur.py`; A ook de reductie uit `o_naar_icoon.py`. Elk gesprek mergt eerst de nieuwste `claude/*`-branch met iconenwerk.
 - Daarna melden in het methodiekgesprek ("fase 2 klaar"). Slaagt er één niet: dat vormtype gaat naar route 3 (Gemini-driekwart op frontgrootte + reductie) of krijgt een nieuw recept via de ijking.
 
-## Fase 3: uitvoeren (22 gesprekken, max 6 soorten per gesprek)
-Plak `SESSIE.md` met het gespreksnummer uit `WACHTRIJ.md`. De stappen hieronder gaan uit van een Gemini-route; na fase 2 bijwerken (route 2+ heeft geen Gemini-stap, route 1 ook niet). Per gesprek:
+## Fase 3: uitvoeren (vorm na test H3, 29 nov)
+Jordi: "Als H3 lukt dan zou een werkbare methode kunnen zijn om zoals bij curiqui en sunperor nu alle modellen klaar te zetten en zonder dat ik telkens hoef te interfereren daarna de icoontjes te maken. Is er hooguit nog detailiteratie vanuit mij nodig, dat zou ik een fijne werkmethode vinden. Zoals met Princadee".
+Twee stappen, telkens per batch van ±10 soorten (hele lijnen bij elkaar):
 | # | Wie | Wat |
 |---|---|---|
-| 1 | Claude | Prompts + bijlagen voor alle soorten van het gesprek in één keer |
-| 2 | **Jordi** | De prompts draaien (1 Gemini-gesprek per soort, max 6), plaatjes in de chat |
-| 3 | Claude | Iconen maken en zelf keuren; slecht model → één nieuwe prompt met één benoemde wijziging |
-| 4 | **Jordi** | Eén vel met alle iconen van het gesprek: akkoord of punten per soort (kleine aanpassingen, of een letter kiezen uit varianten) |
-| 5 | Claude | Af, wachtrij bijwerken, push |
-
-Jordi per uitvoergesprek: ±6 Gemini-rondes (route 1-soorten geen) en 1–2 keuringen. Gesprekken kunnen naast elkaar lopen (max 3 tegelijk; ze raken andere soorten), changelog na `main` nummeren.
+| A1 | Claude | Per soort de prompt uit het sjabloon (route H: bouwblok + één deel dicht + gezichtskenmerk; route G+: icoonprompt; route 1: geen prompt), allemaal in één chatbericht, elk in een eigen codeblok, met de bijlagen |
+| A2 | **Jordi** | De prompts draaien (elk in een nieuw Gemini-gesprek), plaatjes in de chat; bij route H 2 pogingen per soort |
+| A3 | Claude + keurder-agent | Per soort het beste model kiezen op de checklist per bouw; mislukt → één nieuwe prompt met één benoemde wijziging (terug naar A2 voor alleen die soorten) |
+| B1 | Claude + agents | Zonder Jordi alle iconen bouwen (G+-recept, `frame2.py`), zelf en met een keurder-agent keuren op A/B en C1–C8, repareren |
+| B2 | **Jordi** | Eén vel per batch; alleen detailpunten (zoals bij Princadee: snavel, pupil, klauwen) |
+| B3 | Claude | Detailpunten verwerken, `af/`, wachtrij, changelog, push |
+Jordi per batch: één keer prompts draaien (± 10–20 Gemini-gesprekken) en één vel met detailpunten. Geldt pas als H3 slaagt; anders eerst de ontbrekende bouwblokken.
 
 ## Wat Jordi niet hoeft te doen
 Geen rondes per pixel, geen tussenversies keuren, geen methode bedenken. Een nieuw idee van Claude gaat altijd eerst door de ijking (werkwijze §3) in een eigen gesprek.

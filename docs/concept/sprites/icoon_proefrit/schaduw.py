@@ -7,7 +7,7 @@ hoogste score krijgen de donkerste trede; score = projectie op rechtsonder + ext
 
 python3 schaduw.py config.json in.png uit.png     (frame 2 wordt uit frame 1 overgenomen pixel voor pixel waar dezelfde
 pixel 1 rij lager staat; verder blijft frame 2 zoals hij is)
-config: {"front": "...png", "groepen": [{"icoon":[3,12], "ladder":[3,12], "front":[[6,7],[5]], "rand":1.0}]}"""
+config: {"front": "...png", "groepen": [{"icoon":[3,12], "ladder":[3,12], "front":[[6,7],[5]], "rand":1.0, "masker":[[y,x],...], "aandeel":[n per trede] (beide optioneel)}]}"""
 import sys,json,numpy as np; from PIL import Image
 ROOT='/home/user/Pokemon-Fully-Ungrounded/'
 cfg=json.load(open(sys.argv[1])); im=Image.open(sys.argv[2]); a=np.array(im)
@@ -16,6 +16,8 @@ def schaduw(f):
     f=f.copy()
     for g in cfg['groepen']:
         m=np.isin(f,g['icoon'])
+        if 'masker' in g:   # alleen deze pixels [[y,x],...] van frame 1 (schaduw per onderdeel, test B)
+            mk=np.zeros_like(m); mk[tuple(np.array(g['masker']).T)]=True; m&=mk
         if 'zaad' in g:   # alleen het aaneengesloten deel rond het zaadpunt
             from scipy import ndimage
             lab,_=ndimage.label(m); m=lab==lab[g['zaad'][1],g['zaad'][0]]
@@ -35,7 +37,8 @@ def schaduw(f):
                     v=f[ys[idx],xs[idx]]; L=g['ladder']
                     if v in L: f[ys[idx],xs[idx]]=L[min(L.index(v)+1,len(L)-1)]
             continue
-        aant=np.array([sum(int((F==k).sum()) for k in lv) for lv in g['front']],float); frac=np.cumsum(aant/aant.sum())
+        # 'aandeel' (optioneel): pixels per trede in dit deel van de front
+        aant=np.array(g['aandeel'] if 'aandeel' in g else [sum(int((F==k).sum()) for k in lv) for lv in g['front']],float); frac=np.cumsum(aant/aant.sum())
         orde=np.argsort(s); n=len(orde)
         for i,idx in enumerate(orde):
             trede=int(np.searchsorted(frac,(i+0.5)/n))

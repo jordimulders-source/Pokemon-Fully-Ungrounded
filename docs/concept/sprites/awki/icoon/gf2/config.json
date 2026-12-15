@@ -1,0 +1,56 @@
+{
+ "front": "docs/concept/sprites/awki/af/awki.png",
+ "model": "docs/concept/sprites/awki/af/awki.png",
+ "model_crop": [
+  0,
+  0,
+  64,
+  64
+ ],
+ "uit": "docs/concept/sprites/awki/icoon/gf2",
+ "kleurcfg": {
+  "pal": 5,
+  "donker_marge": 90,
+  "hoofd": [
+   [
+    226,
+    168,
+    80
+   ],
+   [
+    178,
+    136,
+    64
+   ],
+   [
+    232,
+    122,
+    54
+   ]
+  ],
+  "hoofd_gewicht": 5,
+  "familie": {
+   "248,226,110": "geel",
+   "226,168,80": "geel",
+   "178,136,64": "geel",
+   "130,100,84": "bruin",
+   "96,70,60": "bruin",
+   "232,122,54": "oranje"
+  },
+  "pal_reden": "pal5: hoofdkleur goudgele buik en vlammende vleugel -> geel 8/9 + oranje 13 + rood 10; bruine rug -> bruin 6/7 (familie, anders grijs); paars 11/12 voor de kuifpunt"
+ },
+ "ogen": [
+  [
+   15,
+   27,
+   4,
+   4
+  ]
+ ],
+ "omlijn_uniform": true,
+ "verdik": {
+  "min": 3,
+  "marge": 1.15,
+  "uitsluit": []
+ }
+}

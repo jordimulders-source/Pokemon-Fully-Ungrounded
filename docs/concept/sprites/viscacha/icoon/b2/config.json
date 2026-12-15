@@ -1,0 +1,396 @@
+{
+ "front": "docs/concept/sprites/viscacha/af/viscacha.png",
+ "uit": "docs/concept/sprites/viscacha/icoon/b2",
+ "kleurcfg": {
+  "pal": 2,
+  "donker_marge": 90,
+  "hoofd": [
+   [
+    238,
+    184,
+    100
+   ],
+   [
+    252,
+    232,
+    98
+   ]
+  ],
+  "hoofd_gewicht": 5
+ },
+ "delen": [
+  {
+   "naam": "snorharen",
+   "indexen": [
+    15
+   ],
+   "poly": [
+    [
+     0,
+     33
+    ],
+    [
+     23,
+     33
+    ],
+    [
+     23,
+     45
+    ],
+    [
+     0,
+     45
+    ]
+   ],
+   "ouder": "kop",
+   "anker": [
+    12,
+    38
+   ],
+   "type": "draad"
+  },
+  {
+   "naam": "staart",
+   "poly": [
+    [
+     47,
+     14
+    ],
+    [
+     63,
+     14
+    ],
+    [
+     63,
+     50
+    ],
+    [
+     48,
+     50
+    ],
+    [
+     48,
+     46
+    ],
+    [
+     52,
+     46
+    ],
+    [
+     52,
+     30
+    ],
+    [
+     49,
+     24
+    ]
+   ],
+   "ouder": "lijf",
+   "anker": [
+    50,
+    47
+   ],
+   "type": "staart"
+  },
+  {
+   "naam": "verre oor",
+   "poly": [
+    [
+     8,
+     14
+    ],
+    [
+     16,
+     14
+    ],
+    [
+     16,
+     21
+    ],
+    [
+     9,
+     24
+    ]
+   ],
+   "ouder": "kop",
+   "anker": [
+    12,
+    22
+   ],
+   "type": "oor"
+  },
+  {
+   "naam": "nabije oor",
+   "poly": [
+    [
+     18,
+     15
+    ],
+    [
+     28,
+     15
+    ],
+    [
+     28,
+     27
+    ],
+    [
+     19,
+     27
+    ]
+   ],
+   "ouder": "kop",
+   "anker": [
+    22,
+    26
+   ],
+   "type": "oor"
+  },
+  {
+   "naam": "motief",
+   "poly": [
+    [
+     17,
+     29
+    ],
+    [
+     28,
+     28
+    ],
+    [
+     28,
+     38
+    ],
+    [
+     19,
+     38
+    ]
+   ],
+   "ouder": "kop",
+   "anker": [
+    22,
+    33
+   ],
+   "type": "kop"
+  },
+  {
+   "naam": "wangmotief",
+   "poly": [
+    [
+     2,
+     27
+    ],
+    [
+     8,
+     27
+    ],
+    [
+     8,
+     34
+    ],
+    [
+     2,
+     34
+    ]
+   ],
+   "ouder": "kop",
+   "anker": [
+    6,
+    31
+   ],
+   "type": "kop"
+  },
+  {
+   "naam": "kop",
+   "poly": [
+    [
+     0,
+     26
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     19,
+     21
+    ],
+    [
+     28,
+     26
+    ],
+    [
+     23,
+     40
+    ],
+    [
+     15,
+     42
+    ],
+    [
+     8,
+     41
+    ],
+    [
+     0,
+     44
+    ]
+   ],
+   "ouder": "lijf",
+   "anker": [
+    21,
+    38
+   ],
+   "type": "kop"
+  },
+  {
+   "naam": "opgeheven poot",
+   "poly": [
+    [
+     11,
+     43
+    ],
+    [
+     19,
+     43
+    ],
+    [
+     20,
+     51
+    ],
+    [
+     11,
+     51
+    ]
+   ],
+   "ouder": "lijf",
+   "anker": [
+    17,
+    44
+   ],
+   "type": "voorpoot"
+  },
+  {
+   "naam": "voorpoot",
+   "poly": [
+    [
+     19,
+     46
+    ],
+    [
+     27,
+     46
+    ],
+    [
+     27,
+     54
+    ],
+    [
+     19,
+     54
+    ]
+   ],
+   "ouder": "lijf",
+   "anker": [
+    23,
+    46
+   ],
+   "type": "voorpoot"
+  },
+  {
+   "naam": "verre achterpoot",
+   "poly": [
+    [
+     24,
+     50
+    ],
+    [
+     37,
+     49
+    ],
+    [
+     37,
+     61
+    ],
+    [
+     24,
+     61
+    ]
+   ],
+   "ouder": "lijf",
+   "anker": [
+    34,
+    50
+   ],
+   "type": "achterpoot"
+  },
+  {
+   "naam": "dij",
+   "poly": [
+    [
+     34,
+     38
+    ],
+    [
+     48,
+     38
+    ],
+    [
+     51,
+     50
+    ],
+    [
+     51,
+     63
+    ],
+    [
+     42,
+     63
+    ],
+    [
+     36,
+     53
+    ],
+    [
+     34,
+     50
+    ]
+   ],
+   "ouder": "lijf",
+   "anker": [
+    40,
+    42
+   ],
+   "type": "lijf"
+  }
+ ],
+ "volgorde": [
+  "verre achterpoot",
+  "staart",
+  "lijf",
+  "dij",
+  "voorpoot",
+  "opgeheven poot",
+  "verre oor",
+  "kop",
+  "snorharen",
+  "wangmotief",
+  "motief",
+  "nabije oor"
+ ],
+ "ogen": [
+  [
+   30,
+   15,
+   2,
+   3
+  ]
+ ],
+ "schaduw": {
+  "families": [
+   "bruin"
+  ]
+ },
+ "bouw": "viervoeter",
+ "pal_reden": "pal2: hoofdkleur geel (staartpunt, wang) + zandbruin lijf; pal2 heeft geel 8/9 en bruin 6/7, zoals het goedgekeurde icoon"
+}

@@ -1,0 +1,70 @@
+varianten:
+  H13 W20 fase 0,0: recht 0.39 trapjes 33
+  H13 W20 fase 0,1: recht 0.24 trapjes 35
+  H13 W20 fase 1,0: recht 0.49 trapjes 31
+  H13 W20 fase 1,1: recht 0.57 trapjes 31
+  H14 W21 fase 0,0: recht 0.30 trapjes 41
+  H14 W21 fase 0,1: recht 0.23 trapjes 46
+  H14 W21 fase 1,0: recht 0.49 trapjes 32
+  H14 W21 fase 1,1: recht 0.48 trapjes 35
+  H15 W22 fase 0,0: recht 0.31 trapjes 38
+  H15 W22 fase 0,1: recht 0.31 trapjes 41
+  H15 W22 fase 1,0: recht 0.61 trapjes 29
+  H15 W22 fase 1,1: recht 0.54 trapjes 33
+natief 44x30 (pitch 16.00x16.00), k=2.20, icoon 21x14 (doel 24), ingrepen 19
+palet pal5; fout per palet: pal0=0.1 pal1=0.1 pal2=0.1 pal3=0.0 pal4=0.2 pal5=0.0
+    246,239,226 (  1 px) -> grijs      idx  3 255,255,255
+       16,16,16 (199 px) -> omlijn     idx 15 65,65,65
+      184,83,48 (  2 px) -> rood       idx 10 213,98,65
+      137,38,26 (  2 px) -> rood       idx 10 213,98,65
+    228,210,178 ( 33 px) -> vast       idx  3 255,255,255
+    212,186,151 (  8 px) -> vast       idx  3 255,255,255
+     216,157,95 ( 25 px) -> vast       idx  7 238,197,139
+    169,144,112 ( 33 px) -> vast       idx  2 189,189,180
+     183,122,63 ( 88 px) -> vast       idx  6 180,131,90
+    114,117,117 (  3 px) -> vast       idx  2 189,189,180
+      93,97,103 (102 px) -> vast       idx  1 123,123,123
+      141,84,42 (125 px) -> vast       idx  6 180,131,90
+      110,61,33 (  2 px) -> vast       idx 14 98,98,90
+       63,67,70 ( 74 px) -> vast       idx 14 98,98,90
+       91,49,31 (107 px) -> vast       idx 14 98,98,90
+       39,41,45 (100 px) -> vast       idx 14 98,98,90
+C1 verdikken: w=7.6 natief px, +24 px, 17 px kleur van binnen
+OK   formaat 32x64, modus P | (32, 64) P
+OK   palet = een icoonpalet (pal0-5) | pal[5]
+NEE  hoogte past bij fronthoogte (±3) | 14 (doel ±24, front 62)
+OK   breedte 16-27 | 21
+OK   onderkant y 27-30 | 29
+OK   midden x 14.5-16.5 | 15.0
+OK   kleuren 6-11 | 7
+OK   omlijning dicht (>=95% randpixels donker) | 1.00
+OK   omlijning = index 15 (in-game icon.png) | 1.00
+NEE  binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.381
+OK   niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.23
+OK   rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 46.2
+NEE  kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 9
+OK   frame 2: voeten op dezelfde rij | 29 -> 29
+OK   frame 2: bovenkant hooguit 2 px verschoven | 1
+NEE  frame 2: 10-50% anders (kleine handeling) | 0.07
+NEE  pose = front (silhouet-IoU >= 0.55) | 0.41
+12/17 automatisch; handmatig: zie EISEN_ICOON.md punt 2
+recht 0.23  trapjes/100 rand 46.2
+5,4: oog: pupil
+6,4: oog: ring/glans
+6,5: oog: ring/glans
+4,10: los weg
+5,0: omlijning
+6,0: omlijning
+4,1: omlijning
+13,1: omlijning
+14,1: omlijning
+4,2: omlijning
+12,2: omlijning
+15,2: omlijning
+17,3: omlijning
+3,4: omlijning
+3,5: omlijning
+5,10: omlijning
+7,11: omlijning
+19,11: omlijning
+0,0: variant H14 fase 0,1

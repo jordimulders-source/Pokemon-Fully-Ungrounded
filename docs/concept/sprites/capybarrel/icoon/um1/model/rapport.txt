@@ -1,0 +1,37 @@
+Capybarrel: icoon uit het Gemini-bronmodel docs/concept/sprites/capybarrel/referenties/model_r3.png
+Script: docs/concept/sprites/icoon_pijplijn/onderzoek_um1.py (onderzoek, geen productie). Niets getekend, geen Gemini.
+Kop-lens m 1.35 op [20, 36, 11] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 27x19, doel 18
+Palet pal5: pal5: bruine vacht 7/6/14, oranje ton 13/10, grijze banden 1/14
+
+Ingrepen (automatisch, gelogd):
+  oog: pupil (8,5)
+  los weg (11,0)
+  los weg (17,17)
+  los weg (12,18)
+  los weg (22,18)
+  variant: hoogte 19, fase (0.5, 0.5), k 3.47 (bron model)
+  omlijning: 45 randpixels -> 15
+
+icoon_check.py:
+OK   formaat 32x64, modus P | (32, 64) P
+OK   palet = een icoonpalet (pal0-5) | pal[5]
+OK   hoogte past bij fronthoogte (±3) | 19 (doel ±18, front 34)
+OK   breedte 16-27 | 27
+OK   onderkant y 27-30 | 29
+OK   midden x 14.5-16.5 | 15.0
+OK   kleuren 6-11 | 7
+OK   omlijning dicht (>=95% randpixels donker) | 1.00
+OK   omlijning = index 15 (in-game icon.png) | 1.00
+NEE  binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.438
+NEE  niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.27
+NEE  rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 28.6
+OK   kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 12
+OK   frame 2: voeten op dezelfde rij | 29 -> 29
+OK   frame 2: bovenkant hooguit 2 px verschoven | 1
+OK   frame 2: 10-50% anders (kleine handeling) | 0.13
+OK   pose = front (silhouet-IoU >= 0.55) | 0.91
+14/17 automatisch; handmatig: zie EISEN_ICOON.md punt 2
+
+Oordeel Claude (streng, op 8x en 1x tussen echte iconen; geen verse keurder-agent beschikbaar in deze sessie):
+A twijfel: kop en lijf worden rood/donker (modelbruin valt in het frontpalet op de tonkleur). B nee. 3/10.
+Niet ter goedkeuring: onderzoekicoon, geen af-versie.

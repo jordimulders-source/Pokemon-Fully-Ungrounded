@@ -1,0 +1,36 @@
+Coathief: icoon uit het Gemini-bronmodel docs/concept/sprites/coathief/gemini/r1_prompt_v1.png
+Script: docs/concept/sprites/icoon_pijplijn/onderzoek_um1.py (onderzoek, geen productie). Niets getekend, geen Gemini.
+Kop-lens m 1.35 op [17, 39, 12] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 20x25, doel 24
+Palet pal5: pal5: hoofdkleur bruin lijf 6/7 met 14 schaduw; zwarte kop/poten 14 met grijze snuit 1 (15 zou de kop één omlijningsvlek maken); ringen wit 3 / 15; rood 10 oog
+
+Ingrepen (automatisch, gelogd):
+  oog: pupil (6,13)
+  los weg (4,10)
+  los weg (7,22)
+  variant: hoogte 23, fase (0.5, 0.5), k 5.35 (bron model)
+  C1: +35 px buiten, 35 px lijn -> deelkleur
+  omlijning: 19 randpixels -> 15
+
+icoon_check.py:
+OK   formaat 32x64, modus P | (32, 64) P
+OK   palet = een icoonpalet (pal0-5) | pal[5]
+OK   hoogte past bij fronthoogte (±3) | 25 (doel ±24, front 62)
+OK   breedte 16-27 | 20
+OK   onderkant y 27-30 | 29
+OK   midden x 14.5-16.5 | 15.5
+NEE  kleuren 6-11 | 5
+OK   omlijning dicht (>=95% randpixels donker) | 1.00
+OK   omlijning = index 15 (in-game icon.png) | 1.00
+OK   binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.209
+NEE  niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.34
+NEE  rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 39.8
+NEE  kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 4
+OK   frame 2: voeten op dezelfde rij | 29 -> 29
+OK   frame 2: bovenkant hooguit 2 px verschoven | 1
+OK   frame 2: 10-50% anders (kleine handeling) | 0.13
+OK   pose = front (silhouet-IoU >= 0.55) | 0.70
+13/17 automatisch; handmatig: zie EISEN_ICOON.md punt 2
+
+Oordeel Claude (streng, op 8x en 1x tussen echte iconen; geen verse keurder-agent beschikbaar in deze sessie):
+A nee/twijfel: staart wordt een witte vlag zonder ringen, kop een klont. B nee. 3/10. C3 5 kleuren, C4 0,34/40 NEE.
+Niet ter goedkeuring: onderzoekicoon, geen af-versie.

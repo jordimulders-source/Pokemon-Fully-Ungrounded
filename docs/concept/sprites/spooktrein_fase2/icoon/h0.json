@@ -1,0 +1,24 @@
+{
+ "model": "docs/concept/sprites/spooktrein_fase2/af/spooktrein_fase2.png",
+ "uit": "docs/concept/sprites/spooktrein_fase2/icoon/h0",
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5: groene stoomgeest 3/5/4, roestbruin 6, grijs 2/1, donker 14/15",
+  "vast": {
+   "181,243,182": 3,
+   "156,240,141": 5,
+   "114,215,121": 5,
+   "171,160,154": 2,
+   "97,172,106": 4,
+   "160,132,106": 6,
+   "123,124,126": 1,
+   "70,126,75": 4,
+   "118,90,67": 14,
+   "78,74,68": 14,
+   "54,49,34": 15,
+   "41,32,24": 15
+  }
+ },
+ "oy": 0,
+ "ox": 0
+}

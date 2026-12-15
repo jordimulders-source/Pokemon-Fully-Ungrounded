@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/satelliet_fase2/af/satelliet.png 32x25 oy1 ox1 pal2 (pal2: wit 3, lila 12/11, blauw 4, oog 5)

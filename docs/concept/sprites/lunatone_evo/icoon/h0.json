@@ -1,0 +1,22 @@
+{
+ "model": "docs/concept/sprites/lunatone_evo/af/bloedmaan.png",
+ "uit": "docs/concept/sprites/lunatone_evo/icoon/h0",
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0: bloedmaan 11/6/10, donker 14/15",
+  "vast": {
+   "214,122,102": 11,
+   "214,92,100": 10,
+   "182,86,76": 6,
+   "190,30,40": 6,
+   "138,56,50": 14,
+   "140,14,26": 6,
+   "88,32,34": 14,
+   "96,8,18": 15,
+   "60,22,28": 15,
+   "24,16,16": 15
+  }
+ },
+ "oy": 0,
+ "ox": 0
+}

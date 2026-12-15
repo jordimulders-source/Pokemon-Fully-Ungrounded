@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/regicosmo/af/regicosmo.png 31x23 oy0 ox0 pal0 (pal0: perzik 11/7/6, turquoise 13, grijs 2/1, donker 14/15)

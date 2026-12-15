@@ -4502,3 +4502,8 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Jordi: "de bollen van cosmodome moeten ronder, missingraph. heeft een zwarte omlijning die niet helemaal klopt, de rest vind ik prima". Huacasa v9, Errorlog en Malhydra v1 goedgekeurd.
 - Nieuw `icoon_pijplijn/half_icoon.py`: exacte 2x2-reductie van de front (methode Krassault): lijn vanaf 2 lijnpixels per blok, anders meest voorkomende kleur → handmatige kleurtabel. Cosmodome h6 (wit 3, lila 12, ring 11, panelen 4). `vlak_naar_icoon.py` kreeg `rand: false`: Missingraph. v6 zonder doorlopende rand. Proef `bol_plak.py` (bollen apart plakken) hielp niet. Keurder: beide tonen. Vel `icoon_pijplijn/batchF_vel_r3.png`. Wacht op Jordi's akkoord voor `af/`.
 - Jordi: "ik kan 800000 gemini modellen maken, maar als jij modellen niet goed vertaalt naar een icoon maakt dat geen zak uit" en "ik wil juist door met zo weinig mogelijk gemini modellen".
+
+### [v0.0.1050] - Iconen: 5 af, 12 voorwerpen via 2x2-reductie (15 dec)
+- Jordi: "prima en door" → in `icoon/af/`: Cosmodome (h6), Huacasa (v9), Missingraph. (v6), Errorlog en Malhydra (v1). Wachtrij: 28 af.
+- `half_icoon.py`: lege randen na de reductie weg, offset 1 werkt aan de rand van de front. De 12 afgekeurde voorwerpen opnieuw met de 2x2-reductie + handmatige kleurtabel per soort (`<map>/icoon/h0`, `h1`; keuze in `icoon_pijplijn/batchH_lijst.json`); vel `icoon_pijplijn/batchH_vel_r1.png`.
+- Keurder: tonen Regicosmo (7), DJ Rotom (6), Grainglass (6); niet: Blobble, Orbiwatch, Hauntflare, Wagogogon, Capykart, Rowmate, Regiaqua, Sputnot, Lunacrim (gezicht/oog weg of hoofdkleur buiten het palet).

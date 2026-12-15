@@ -10,7 +10,7 @@ cfg = json.load(open(sys.argv[1])); U = R + cfg['uit'] + '/'; os.makedirs(U, exi
 kc = cfg['kleurcfg']; vast = kc['vast']
 fr = np.array(Image.open(R + cfg['model']).convert('RGBA'))[:64]
 x0, y0, x1, y1 = Image.fromarray(fr).getbbox(); oy, ox = cfg.get('oy', 0), cfg.get('ox', 0)
-a = fr[y0 - oy:y1 + 1, x0 - ox:x1 + 1]; H, W = a.shape[:2]; h, w = (H + 1) // 2, (W + 1) // 2
+fr = np.pad(fr, ((1, 2), (1, 2), (0, 0))); a = fr[y0 + 1 - oy:y1 + 2, x0 + 1 - ox:x1 + 2]; H, W = a.shape[:2]; h, w = (H + 1) // 2, (W + 1) // 2
 a = np.pad(a, ((0, 2 * h - H), (0, 2 * w - W), (0, 0)))
 L = kleur.lab(a[..., :3].reshape(-1, 3)).reshape(H + 2 * h - H, -1, 3)[..., 0]
 lijn = (L < cfg.get('lijn_L', 22)) & (a[..., 3] > 0)
@@ -27,8 +27,9 @@ for j in range(h):
         else: c = u[np.lexsort((u.astype(int).sum(1), -n))[0]]
         idx[j, i] = vast[kleur.key(c)]
 p = np.pad(vol, 1); rand = vol & ~(p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]); idx[rand] = 15
-assert w <= 32 and h <= 30, (w, h)
-f1 = np.zeros((32, 32), np.uint8); top = cfg.get('onder', 29) + 1 - h; lx = (32 - w) // 2; f1[top:top + h, lx:lx + w] = idx
+ys, xs = np.where(vol); idx = idx[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; h, w = idx.shape   # lege randen na de reductie weg
+assert w <= 32 and h <= 32, (w, h)
+f1 = np.zeros((32, 32), np.uint8); top = max(0, min(cfg.get('onder', 29) + 1 - h, 32 - h)); lx = (32 - w) // 2; f1[top:top + h, lx:lx + w] = idx
 for x, y, v, _ in cfg.get('fixes', []): f1[y, x] = v
 P = kleur.lpal(kc['pal']); pal = [int(v) for c in P for v in c]
 out = Image.fromarray(np.vstack([f1, frame2.maak(f1)]), 'P'); out.putpalette(pal); out.save(U + 'icon.png', transparency=0)

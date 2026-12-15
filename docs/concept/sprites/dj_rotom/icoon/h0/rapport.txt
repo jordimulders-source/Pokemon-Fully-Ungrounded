@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/dj_rotom/af/dj_rotom.png 30x28 oy0 ox0 pal5 (pal5: groen 3/5/4, oranje 7/13/10, donker 14/15)

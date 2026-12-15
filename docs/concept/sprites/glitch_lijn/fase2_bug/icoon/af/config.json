@@ -1,0 +1,19 @@
+{
+ "model": "docs/concept/sprites/glitch_lijn/fase2_bug/af/glitch_fase2.png",
+ "ref": "docs/concept/sprites/glitch_lijn/fase2_bug/af/glitch_fase2.png",
+ "crop": [
+  0,
+  0,
+  64,
+  64
+ ],
+ "uit": "docs/concept/sprites/glitch_lijn/fase2_bug/icoon/v1",
+ "h": 20,
+ "kleuren": 10,
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0: grijs + foutkleuren rood 6, geel 5, teal 13",
+  "donker_marge": 90
+ },
+ "auto_vast": true
+}

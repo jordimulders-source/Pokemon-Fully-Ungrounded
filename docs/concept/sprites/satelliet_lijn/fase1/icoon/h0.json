@@ -1,0 +1,22 @@
+{
+ "model": "docs/concept/sprites/satelliet_lijn/fase1/af/satelliet_fase1.png",
+ "uit": "docs/concept/sprites/satelliet_lijn/fase1/icoon/h0",
+ "kleurcfg": {
+  "pal": 2,
+  "pal_reden": "pal2: wit 3, lila 12/11, paars 4, oog 5",
+  "vast": {
+   "255,255,255": 3,
+   "226,220,244": 3,
+   "140,204,200": 5,
+   "184,174,226": 12,
+   "168,118,202": 11,
+   "140,126,194": 11,
+   "56,128,140": 4,
+   "118,70,150": 4,
+   "84,46,108": 14,
+   "24,20,32": 15
+  }
+ },
+ "oy": 0,
+ "ox": 0
+}

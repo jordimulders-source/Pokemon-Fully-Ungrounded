@@ -1,6 +1,6 @@
 # Wachtrij iconen (gegenereerd door `wachtrij.py`; opnieuw draaien na elk afgerond gesprek)
 
-137 soorten; af: 23; open: 114 in 22 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
+137 soorten; af: 28; open: 109 in 21 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
 
 | Gesprek | Nr | Lijn | Soort | Front | Front h | Icoon h | Vorm | Route | Houding | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -14,6 +14,11 @@
 | – | 30 | Blobfish-lijn | Gumfish | `blobfish/af/blobfish.png` | 29 | 16 | massief (0.58) | H (geen fiche) | zelfde | af |
 | – | 32 | Spooktrein-lijn | Scrapstack | `spooktrein_fase1/af/spooktrein_fase1.png` | 44 | 21 | massief (0.61) | F: front + afwerking | zelfde | af |
 | – | 34 | Pitahaya-draak-lijn | Hexpress | `spooktrein_fase3/af/spooktrein.png` | 64 | 25 | massief (0.63) | H (geen fiche) | zelfde | af |
+| – | 53 | Ster-pseudo | Cosmodome | `satelliet_fase3/af/ruimtestation.png` | 44 | 21 | slank (0.47) | F: front + afwerking | zelfde | af |
+| – | 59 | Impala-lijn | Huacasa | `tempel/af/tempel.png` | 60 | 24 | massief (0.66) | F: front + afwerking | voorwerp | af |
+| – | 63 | Glitch-lijn | Missingraph. | `glitch_lijn/fase1_glitch/af/glitch_fase1.png` | 49 | 21 | massief (0.58) | F: front + afwerking | draai | af |
+| – | 64 | Guaraná-lijn | Errorlog | `glitch_lijn/fase2_bug/af/glitch_fase2.png` | 40 | 20 | slank (0.55) | F: front + afwerking | draai | af |
+| – | 65 | Guaraná-lijn | Malhydra | `glitch_lijn/fase3_virus/af/glitch_fase3.png` | 62 | 24 | massief (0.58) | F: front + afwerking | draai | af |
 | – | 82 | Shuppetto (Banette) | Shuppetto (Banette) | `banette_evo/af/shuppetto.png` | 58 | 23 | massief (0.59) | H (geen fiche) | draai | af |
 | – | 94 | Abra-lijn | Silicobra (regional) | `silicobra_uyuni/af/silicobra_uyuni.png` | 39 | 19 | massief (0.65) | H (geen fiche) | zelfde | af |
 | – | 96 | Abra-lijn | Abra (regional) | `abra_regional/af/abra_regional.png` | 49 | 21 | slank (0.45) | H (geen fiche) | zelfde | af |
@@ -70,74 +75,69 @@
 | 9 | 50 | Satelliet-lijn | Gnometrotter (Grass) | `gnometrotter_grass/af/gnometrotter_grass.png` | 64 | 25 | massief (1.00) | H: rechtop | zelfde | open |
 | 9 | 51 | Satelliet-lijn | Sputnot | `satelliet_lijn/fase1/af/satelliet_fase1.png` | 41 | 20 | slank (0.52) | F: front + afwerking | zelfde | open |
 | 9 | 52 | Satelliet-lijn | Orbiwatch | `satelliet_fase2/af/satelliet.png` | 48 | 21 | slank (0.52) | F: front + afwerking | zelfde | open |
-| 9 | 53 | Ster-pseudo | Cosmodome | `satelliet_fase3/af/ruimtestation.png` | 44 | 21 | slank (0.47) | F: front + afwerking | zelfde | open |
 | 9 | 54 | Ster-pseudo | Stellet | `ster_pseudo/fase1_ster/af/ster.png` | 36 | 18 | massief (0.57) | H (geen fiche) | zelfde | open |
-| 10 | 55 | Capibara-lijn | Supernyx | `ster_pseudo/fase2_supernova/af/supernova.png` | 44 | 21 | slank (0.42) | H (geen fiche) | zelfde | open |
-| 10 | 56 | Capibara-lijn | Singulord | `ster_pseudo/fase3_zwart_gat/af/zwart_gat.png` | 59 | 23 | slank (0.36) | H (geen fiche) | zelfde | open |
+| 9 | 55 | Capibara-lijn | Supernyx | `ster_pseudo/fase2_supernova/af/supernova.png` | 44 | 21 | slank (0.42) | H (geen fiche) | zelfde | open |
+| 9 | 56 | Capibara-lijn | Singulord | `ster_pseudo/fase3_zwart_gat/af/zwart_gat.png` | 59 | 23 | slank (0.36) | H (geen fiche) | zelfde | open |
 | 10 | 57 | Capybarrel | Capybarrel | `capybarrel/af/capybarrel.png` | 34 | 18 | massief (0.66) | H: viervoeter | zelfde | open |
 | 10 | 58 | Impala-lijn | Capykart | `capykart/af/capykart.png` | 61 | 24 | massief (0.61) | F: front + afwerking | voorwerp | open |
-| 10 | 59 | Impala-lijn | Huacasa | `tempel/af/tempel.png` | 60 | 24 | massief (0.66) | F: front + afwerking | voorwerp | open |
 | 10 | 60 | Impala-lijn | Hornlet | `impala_lijn/dikdik/af/dikdik.png` | 52 | 22 | slank (0.51) | H: viervoeter | voorwerp | open |
-| 11 | 61 | Glitch-lijn | Impalar | `impala_lijn/impala/af/impala.png` | 63 | 25 | slank (0.40) | H: viervoeter | zelfde | open |
-| 11 | 62 | Glitch-lijn | Kudoro | `impala_lijn/kudu/af/kudu.png` | 64 | 25 | slank (0.42) | H: viervoeter (model vast) | zelfde | open |
-| 11 | 63 | Glitch-lijn | Missingraph. | `glitch_lijn/fase1_glitch/af/glitch_fase1.png` | 49 | 21 | massief (0.58) | F: front + afwerking | draai | open |
-| 11 | 64 | Guaraná-lijn | Errorlog | `glitch_lijn/fase2_bug/af/glitch_fase2.png` | 40 | 20 | slank (0.55) | F: front + afwerking | draai | open |
-| 11 | 65 | Guaraná-lijn | Malhydra | `glitch_lijn/fase3_virus/af/glitch_fase3.png` | 62 | 24 | massief (0.58) | F: front + afwerking | draai | open |
-| 12 | 66 | Sneeuwmonster-lijn | Guaraneye | `guarana/af/guarana.png` | 37 | 19 | slank (0.50) | H: slang | zelfde | open |
-| 12 | 67 | Sneeuwmonster-lijn | Guarangle | `guarana_fase2/af/guarana_fase2.png` | 51 | 22 | slank (0.54) | H: slang | zelfde | open |
-| 12 | 68 | Sneeuwmonster-lijn | Sloshie | `sneeuwmonster/af/sneeuwmonster.png` | 42 | 20 | massief (0.71) | H: rechtop | voorwerp | open |
-| 12 | 69 | Hoatzin-lijn | Saunowman | `sneeuwmonster_fase2/af/sneeuwmonster2.png` | 56 | 23 | massief (0.67) | H: rechtop | draai | open |
-| 12 | 70 | Hoatzin-lijn | Yetitowel | `sneeuwmonster_fase3/af/sauna_yeti.png` | 50 | 22 | massief (0.65) | H: rechtop | draai | open |
-| 13 | 71 | Zandloper-lijn | Stinkling | `hoatzin/af/hoatzin_fase1.png` | 44 | 21 | slank (0.42) | H: liggend | zelfde | open |
-| 13 | 72 | Zandloper-lijn | Hoatoxin | `hoatzin/af/hoatzin_fase2.png` | 63 | 25 | slank (0.42) | H: rechtop | zelfde | open |
-| 13 | 73 | Zandloper-lijn | Grainglass | `zandloper/fase1/af/zandloper_fase1.png` | 45 | 21 | slank (0.49) | F: front + afwerking | zelfde | open |
-| 13 | 74 | Terreurvogel-lijn | Brainglass | `zandloper/fase2/af/zandloper_fase2.png` | 51 | 22 | slank (0.49) | H: zwevend | zelfde | open |
-| 13 | 75 | Terreurvogel-lijn | Mainglass | `zandloper/fase3/af/zandloper_fase3.png` | 63 | 25 | slank (0.50) | H: zwevend | zelfde | open |
-| 14 | 76 | Glyptodon-lijn | Pecklith | `terreurvogel/fase1/af/terreurvogel_fase1.png` | 45 | 21 | slank (0.51) | H: rechtop | zelfde | open |
-| 14 | 77 | Glyptodon-lijn | Terroraxe | `terreurvogel/fase2/af/terreurvogel_fase2.png` | 40 | 20 | slank (0.42) | H: liggend | zelfde | open |
-| 14 | 78 | Glyptot | Glyptot | `glyptodon/fase1/af/glyptodon_fase1.png` | 31 | 17 | massief (0.59) | H: viervoeter | zelfde | open |
-| 14 | 79 | Glyptitan | Glyptitan | `glyptodon/fase2/af/glyptodon_fase2.png` | 56 | 23 | slank (0.54) | H: viervoeter | zelfde | open |
-| 14 | 80 | Hitmongroove (Hitmontop) | Hitmongroove (Hitmontop) | `hitmontop_evo/af/hitmongroove.png` | 61 | 24 | slank (0.40) | H: rechtop | zelfde | open |
-| 14 | 81 | Krassault (Octillery) | Krassault (Octillery) | `octillery_evo/af/krassault.png` | 58 | 23 | massief (0.60) | H: rechtop | zelfde | open |
-| 15 | 83 | Skinguin (Delibird) | Skinguin (Delibird) | `skinguin/af/skinguin.png` | 61 | 24 | massief (0.56) | H: rechtop | draai | open |
-| 15 | 84 | Dundragoon (Dunsparce) | Dundragoon (Dunsparce) | `dundragoon/af/dundragoon.png` | 61 | 24 | slank (0.48) | H: zwevend | voorwerp | open |
-| 15 | 85 | Alphyena (Mightyena) | Alphyena (Mightyena) | `mightyena_evo/af/alphyena.png` | 61 | 24 | slank (0.53) | H: viervoeter | zelfde | open |
-| 15 | 86 | Bibuilder (Bibarel) | Bibuilder (Bibarel) | `bibarel_evo/af/bibarel_evo.png` | 58 | 23 | massief (0.60) | H: rechtop | zelfde | open |
-| 15 | 87 | Solrock/Lunatone-evoluties | Sunova (Sunflora) | `sunflora_evo/af/sunflora_evo.png` | 60 | 24 | massief (0.56) | G+ rond (Cuyby) | draai | open |
-| 15 | 88 | Solrock/Lunatone-evoluties | Krickestro (Kricketune) | `kricketune_evo/af/krickestro.png` | 64 | 25 | slank (0.43) | H: rechtop | zelfde | open |
-| 16 | 89 | Emolga-evoluties | Solclipse (Solrock) | `solrock_evo/af/solrock_evo.png` | 61 | 24 | slank (0.44) | 1 | zelfde | open |
-| 16 | 90 | Emolga-evoluties | Lunacrim (Lunatone) | `lunatone_evo/af/bloedmaan.png` | 57 | 23 | massief (0.58) | F: front + afwerking | zelfde | open |
-| 16 | 91 | Volugo (Emolga) | Volugo (Emolga) | `emolga_evo/af/model.png` | 63 | 25 | slank (0.40) | 1 | zelfde | open |
-| 16 | 92 | Silicobra-lijn | Batango (Emolga) | `emolga_evo_fase3/af/fruitvampier.png` | 64 | 25 | massief (0.62) | H: zwevend | zelfde | open |
-| 16 | 93 | Silicobra-lijn | Ledinaut (Ledian) | `ledian_evo/af/ledian_evo.png` | 64 | 25 | slank (0.47) | H: zwevend | zelfde | open |
-| 16 | 95 | Abra-lijn | Salticonda | `salticonda/af/salticonda.png` | 61 | 24 | massief (0.66) | H: slang | zelfde | open |
-| 17 | 97 | Dustly-lijn | Kadabra (regional) | `kadabra_regional/af/kadabra_charlatan.png` | 54 | 22 | slank (0.36) | H: rechtop | zelfde | open |
-| 17 | 98 | Dustly-lijn | Alakazam (regional) | `alakazam_regional/af/alakazam_charlatan.png` | 63 | 25 | slank (0.41) | H: rechtop | zelfde | open |
-| 17 | 99 | Dustly-lijn | Dustly | `dustly/af/dustly.png` | 42 | 20 | massief (0.71) | 1 | zelfde | open |
-| 17 | 100 | Rufflet-lijn | Hauntflare | `hauntflare/af/hauntflare.png` | 54 | 22 | slank (0.53) | F: front + afwerking | draai | open |
-| 17 | 101 | Rufflet-lijn | Gengas | `gengas/af/gengas.png` | 64 | 25 | massief (1.00) | G+ rond (Cuyby) | draai | open |
-| 18 | 102 | Oddish-lijn | Rufflet (regional) | `rufflet_regional/af/rufflet.png` | 46 | 21 | massief (0.56) | H: rechtop | voorwerp | open |
-| 18 | 103 | Oddish-lijn | Harpiary | `harpij_braviary/af/harpij.png` | 61 | 24 | massief (0.58) | H: rechtop | voorwerp | open |
-| 18 | 105 | Baltoy-lijn | Gloom (regional) | `oddish_regional/gloom_sprite/af/gloom.png` | 42 | 20 | massief (0.65) | H: rechtop | zelfde | open |
-| 18 | 106 | Baltoy-lijn | Vileplume (regional) | `oddish_regional/vileplume_sprite/af/vileplume_regional.png` | 62 | 24 | slank (0.46) | H: rechtop | draai | open |
-| 19 | 109 | Oricorio-dansen | Swablu (regional) | `swablu_regional/af/swablu.png` | 34 | 18 | massief (0.67) | H: zwevend | zelfde | open |
-| 19 | 110 | Oricorio-dansen | Altaria (regional) | `swablu_regional/altaria/af/altaria.png` | 58 | 23 | massief (0.59) | 1 | zelfde | open |
-| 19 | 111 | Oricorio-dansen | Oricorio (cumbia) | `oricorio_dansen/cumbia/af/cumbia.png` | 58 | 23 | massief (0.56) | 1 | zelfde | open |
-| 19 | 112 | Oricorio (tango) | Oricorio (tango) | `oricorio_dansen/tango/af/tango.png` | 58 | 23 | slank (0.41) | H: rechtop | zelfde | open |
-| 19 | 113 | Staryu-lijn | Oricorio (samba) | `oricorio_dansen/samba/af/samba.png` | 60 | 24 | slank (0.52) | H: rechtop | zelfde | open |
-| 19 | 117 | Lotad-lijn | Lotad (gaucho) | `lotad_regional/af/lotad_gaucho.png` | 41 | 20 | massief (0.65) | H: viervoeter | draai | open |
-| 20 | 118 | Mime-lijn | Lombre (gaucho) | `lotad_regional/lombre/af/lombre_gaucho.png` | 57 | 23 | massief (0.64) | 1 | zelfde | open |
-| 20 | 119 | Mime-lijn | Ludicolo (gaucho) | `lotad_regional/ludicolo/af/ludicolo_gaucho.png` | 62 | 24 | massief (0.62) | H: rechtop | draai | open |
-| 20 | 121 | Poliwag-lijn | Mr. Prime | `mr_prime/af/mr_prime.png` | 63 | 25 | slank (0.45) | 1 | zelfde | open |
-| 20 | 122 | Poliwag-lijn | Jynx (regional) | `jynx_regional/af/jynx_regional.png` | 58 | 23 | massief (0.68) | 1 | zelfde | open |
-| 20 | 124 | Grimer-lijn | Poliwhirl (regional) | `poliwhirl_regional/af/poliwhirl_regional.png` | 47 | 21 | slank (0.53) | H: rechtop | zelfde | open |
-| 20 | 125 | Grimer-lijn | Poliwrath (regional) | `poliwrath_regional/af/poliwrath_regional.png` | 60 | 24 | massief (0.58) | H: rechtop | voorwerp | open |
-| 21 | 128 | Hitmonlee (regional) | Hitmonlee (regional) | `hitmonlee_regional/af/hitmonlee_regional.png` | 64 | 25 | slank (0.37) | H: rechtop | draai | open |
-| 21 | 129 | Hitmonchan (regional) | Hitmonchan (regional) | `hitmonchan_regional/af/hitmonchan_regional.png` | 64 | 25 | slank (0.52) | H: rechtop | zelfde | open |
-| 21 | 130 | DJ Rotom | DJ Rotom | `dj_rotom/af/dj_rotom.png` | 56 | 23 | massief (0.58) | F: front + afwerking | zelfde | open |
-| 22 | 131 | Pacha-kwartet | Regiaqua | `regiaqua/af/regiaqua.png` | 50 | 22 | massief (0.58) | F: front + afwerking | zelfde | open |
-| 22 | 132 | Pacha-kwartet | Regicosmo | `regicosmo/af/regicosmo.png` | 46 | 21 | slank (0.49) | F: front + afwerking | zelfde | open |
-| 22 | 133 | Pacha-kwartet | Kunturay | `hanan_pacha/af/hanan_pacha.png` | 64 | 25 | slank (0.45) | H: zwevend | zelfde | open |
-| 22 | 134 | Pacha-kwartet | Pumakay | `kay_pacha/af/kay_pacha.png` | 62 | 24 | slank (0.53) | H: viervoeter | zelfde | open |
-| 22 | 135 | Yakuray | Yakuray | `uku_pacha/af/uku_pacha.png` | 62 | 24 | massief (0.62) | H: slang (model vast) | zelfde | open |
-| 22 | 136 | Mamallpa | Mamallpa | `pachamama/af/pachamama.png` | 54 | 22 | massief (0.57) | H: rechtop | zelfde | open |
+| 10 | 61 | Glitch-lijn | Impalar | `impala_lijn/impala/af/impala.png` | 63 | 25 | slank (0.40) | H: viervoeter | zelfde | open |
+| 10 | 62 | Glitch-lijn | Kudoro | `impala_lijn/kudu/af/kudu.png` | 64 | 25 | slank (0.42) | H: viervoeter (model vast) | zelfde | open |
+| 11 | 66 | Sneeuwmonster-lijn | Guaraneye | `guarana/af/guarana.png` | 37 | 19 | slank (0.50) | H: slang | zelfde | open |
+| 11 | 67 | Sneeuwmonster-lijn | Guarangle | `guarana_fase2/af/guarana_fase2.png` | 51 | 22 | slank (0.54) | H: slang | zelfde | open |
+| 11 | 68 | Sneeuwmonster-lijn | Sloshie | `sneeuwmonster/af/sneeuwmonster.png` | 42 | 20 | massief (0.71) | H: rechtop | voorwerp | open |
+| 11 | 69 | Hoatzin-lijn | Saunowman | `sneeuwmonster_fase2/af/sneeuwmonster2.png` | 56 | 23 | massief (0.67) | H: rechtop | draai | open |
+| 11 | 70 | Hoatzin-lijn | Yetitowel | `sneeuwmonster_fase3/af/sauna_yeti.png` | 50 | 22 | massief (0.65) | H: rechtop | draai | open |
+| 12 | 71 | Zandloper-lijn | Stinkling | `hoatzin/af/hoatzin_fase1.png` | 44 | 21 | slank (0.42) | H: liggend | zelfde | open |
+| 12 | 72 | Zandloper-lijn | Hoatoxin | `hoatzin/af/hoatzin_fase2.png` | 63 | 25 | slank (0.42) | H: rechtop | zelfde | open |
+| 12 | 73 | Zandloper-lijn | Grainglass | `zandloper/fase1/af/zandloper_fase1.png` | 45 | 21 | slank (0.49) | F: front + afwerking | zelfde | open |
+| 12 | 74 | Terreurvogel-lijn | Brainglass | `zandloper/fase2/af/zandloper_fase2.png` | 51 | 22 | slank (0.49) | H: zwevend | zelfde | open |
+| 12 | 75 | Terreurvogel-lijn | Mainglass | `zandloper/fase3/af/zandloper_fase3.png` | 63 | 25 | slank (0.50) | H: zwevend | zelfde | open |
+| 13 | 76 | Glyptodon-lijn | Pecklith | `terreurvogel/fase1/af/terreurvogel_fase1.png` | 45 | 21 | slank (0.51) | H: rechtop | zelfde | open |
+| 13 | 77 | Glyptodon-lijn | Terroraxe | `terreurvogel/fase2/af/terreurvogel_fase2.png` | 40 | 20 | slank (0.42) | H: liggend | zelfde | open |
+| 13 | 78 | Glyptot | Glyptot | `glyptodon/fase1/af/glyptodon_fase1.png` | 31 | 17 | massief (0.59) | H: viervoeter | zelfde | open |
+| 13 | 79 | Glyptitan | Glyptitan | `glyptodon/fase2/af/glyptodon_fase2.png` | 56 | 23 | slank (0.54) | H: viervoeter | zelfde | open |
+| 13 | 80 | Hitmongroove (Hitmontop) | Hitmongroove (Hitmontop) | `hitmontop_evo/af/hitmongroove.png` | 61 | 24 | slank (0.40) | H: rechtop | zelfde | open |
+| 13 | 81 | Krassault (Octillery) | Krassault (Octillery) | `octillery_evo/af/krassault.png` | 58 | 23 | massief (0.60) | H: rechtop | zelfde | open |
+| 14 | 83 | Skinguin (Delibird) | Skinguin (Delibird) | `skinguin/af/skinguin.png` | 61 | 24 | massief (0.56) | H: rechtop | draai | open |
+| 14 | 84 | Dundragoon (Dunsparce) | Dundragoon (Dunsparce) | `dundragoon/af/dundragoon.png` | 61 | 24 | slank (0.48) | H: zwevend | voorwerp | open |
+| 14 | 85 | Alphyena (Mightyena) | Alphyena (Mightyena) | `mightyena_evo/af/alphyena.png` | 61 | 24 | slank (0.53) | H: viervoeter | zelfde | open |
+| 14 | 86 | Bibuilder (Bibarel) | Bibuilder (Bibarel) | `bibarel_evo/af/bibarel_evo.png` | 58 | 23 | massief (0.60) | H: rechtop | zelfde | open |
+| 14 | 87 | Solrock/Lunatone-evoluties | Sunova (Sunflora) | `sunflora_evo/af/sunflora_evo.png` | 60 | 24 | massief (0.56) | G+ rond (Cuyby) | draai | open |
+| 14 | 88 | Solrock/Lunatone-evoluties | Krickestro (Kricketune) | `kricketune_evo/af/krickestro.png` | 64 | 25 | slank (0.43) | H: rechtop | zelfde | open |
+| 15 | 89 | Emolga-evoluties | Solclipse (Solrock) | `solrock_evo/af/solrock_evo.png` | 61 | 24 | slank (0.44) | 1 | zelfde | open |
+| 15 | 90 | Emolga-evoluties | Lunacrim (Lunatone) | `lunatone_evo/af/bloedmaan.png` | 57 | 23 | massief (0.58) | F: front + afwerking | zelfde | open |
+| 15 | 91 | Volugo (Emolga) | Volugo (Emolga) | `emolga_evo/af/model.png` | 63 | 25 | slank (0.40) | 1 | zelfde | open |
+| 15 | 92 | Silicobra-lijn | Batango (Emolga) | `emolga_evo_fase3/af/fruitvampier.png` | 64 | 25 | massief (0.62) | H: zwevend | zelfde | open |
+| 15 | 93 | Silicobra-lijn | Ledinaut (Ledian) | `ledian_evo/af/ledian_evo.png` | 64 | 25 | slank (0.47) | H: zwevend | zelfde | open |
+| 15 | 95 | Abra-lijn | Salticonda | `salticonda/af/salticonda.png` | 61 | 24 | massief (0.66) | H: slang | zelfde | open |
+| 16 | 97 | Dustly-lijn | Kadabra (regional) | `kadabra_regional/af/kadabra_charlatan.png` | 54 | 22 | slank (0.36) | H: rechtop | zelfde | open |
+| 16 | 98 | Dustly-lijn | Alakazam (regional) | `alakazam_regional/af/alakazam_charlatan.png` | 63 | 25 | slank (0.41) | H: rechtop | zelfde | open |
+| 16 | 99 | Dustly-lijn | Dustly | `dustly/af/dustly.png` | 42 | 20 | massief (0.71) | 1 | zelfde | open |
+| 16 | 100 | Rufflet-lijn | Hauntflare | `hauntflare/af/hauntflare.png` | 54 | 22 | slank (0.53) | F: front + afwerking | draai | open |
+| 16 | 101 | Rufflet-lijn | Gengas | `gengas/af/gengas.png` | 64 | 25 | massief (1.00) | G+ rond (Cuyby) | draai | open |
+| 17 | 102 | Oddish-lijn | Rufflet (regional) | `rufflet_regional/af/rufflet.png` | 46 | 21 | massief (0.56) | H: rechtop | voorwerp | open |
+| 17 | 103 | Oddish-lijn | Harpiary | `harpij_braviary/af/harpij.png` | 61 | 24 | massief (0.58) | H: rechtop | voorwerp | open |
+| 17 | 105 | Baltoy-lijn | Gloom (regional) | `oddish_regional/gloom_sprite/af/gloom.png` | 42 | 20 | massief (0.65) | H: rechtop | zelfde | open |
+| 17 | 106 | Baltoy-lijn | Vileplume (regional) | `oddish_regional/vileplume_sprite/af/vileplume_regional.png` | 62 | 24 | slank (0.46) | H: rechtop | draai | open |
+| 18 | 109 | Oricorio-dansen | Swablu (regional) | `swablu_regional/af/swablu.png` | 34 | 18 | massief (0.67) | H: zwevend | zelfde | open |
+| 18 | 110 | Oricorio-dansen | Altaria (regional) | `swablu_regional/altaria/af/altaria.png` | 58 | 23 | massief (0.59) | 1 | zelfde | open |
+| 18 | 111 | Oricorio-dansen | Oricorio (cumbia) | `oricorio_dansen/cumbia/af/cumbia.png` | 58 | 23 | massief (0.56) | 1 | zelfde | open |
+| 18 | 112 | Oricorio (tango) | Oricorio (tango) | `oricorio_dansen/tango/af/tango.png` | 58 | 23 | slank (0.41) | H: rechtop | zelfde | open |
+| 18 | 113 | Staryu-lijn | Oricorio (samba) | `oricorio_dansen/samba/af/samba.png` | 60 | 24 | slank (0.52) | H: rechtop | zelfde | open |
+| 18 | 117 | Lotad-lijn | Lotad (gaucho) | `lotad_regional/af/lotad_gaucho.png` | 41 | 20 | massief (0.65) | H: viervoeter | draai | open |
+| 19 | 118 | Mime-lijn | Lombre (gaucho) | `lotad_regional/lombre/af/lombre_gaucho.png` | 57 | 23 | massief (0.64) | 1 | zelfde | open |
+| 19 | 119 | Mime-lijn | Ludicolo (gaucho) | `lotad_regional/ludicolo/af/ludicolo_gaucho.png` | 62 | 24 | massief (0.62) | H: rechtop | draai | open |
+| 19 | 121 | Poliwag-lijn | Mr. Prime | `mr_prime/af/mr_prime.png` | 63 | 25 | slank (0.45) | 1 | zelfde | open |
+| 19 | 122 | Poliwag-lijn | Jynx (regional) | `jynx_regional/af/jynx_regional.png` | 58 | 23 | massief (0.68) | 1 | zelfde | open |
+| 19 | 124 | Grimer-lijn | Poliwhirl (regional) | `poliwhirl_regional/af/poliwhirl_regional.png` | 47 | 21 | slank (0.53) | H: rechtop | zelfde | open |
+| 19 | 125 | Grimer-lijn | Poliwrath (regional) | `poliwrath_regional/af/poliwrath_regional.png` | 60 | 24 | massief (0.58) | H: rechtop | voorwerp | open |
+| 20 | 128 | Hitmonlee (regional) | Hitmonlee (regional) | `hitmonlee_regional/af/hitmonlee_regional.png` | 64 | 25 | slank (0.37) | H: rechtop | draai | open |
+| 20 | 129 | Hitmonchan (regional) | Hitmonchan (regional) | `hitmonchan_regional/af/hitmonchan_regional.png` | 64 | 25 | slank (0.52) | H: rechtop | zelfde | open |
+| 20 | 130 | DJ Rotom | DJ Rotom | `dj_rotom/af/dj_rotom.png` | 56 | 23 | massief (0.58) | F: front + afwerking | zelfde | open |
+| 21 | 131 | Pacha-kwartet | Regiaqua | `regiaqua/af/regiaqua.png` | 50 | 22 | massief (0.58) | F: front + afwerking | zelfde | open |
+| 21 | 132 | Pacha-kwartet | Regicosmo | `regicosmo/af/regicosmo.png` | 46 | 21 | slank (0.49) | F: front + afwerking | zelfde | open |
+| 21 | 133 | Pacha-kwartet | Kunturay | `hanan_pacha/af/hanan_pacha.png` | 64 | 25 | slank (0.45) | H: zwevend | zelfde | open |
+| 21 | 134 | Pacha-kwartet | Pumakay | `kay_pacha/af/kay_pacha.png` | 62 | 24 | slank (0.53) | H: viervoeter | zelfde | open |
+| 21 | 135 | Yakuray | Yakuray | `uku_pacha/af/uku_pacha.png` | 62 | 24 | massief (0.62) | H: slang (model vast) | zelfde | open |
+| 21 | 136 | Mamallpa | Mamallpa | `pachamama/af/pachamama.png` | 54 | 22 | massief (0.57) | H: rechtop | zelfde | open |

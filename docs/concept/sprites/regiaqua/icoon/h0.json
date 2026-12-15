@@ -1,0 +1,22 @@
+{
+ "model": "docs/concept/sprites/regiaqua/af/regiaqua.png",
+ "uit": "docs/concept/sprites/regiaqua/icoon/h0",
+ "kleurcfg": {
+  "pal": 4,
+  "pal_reden": "pal4: water 3/11/12/6, donker 14/15",
+  "vast": {
+   "228,246,246": 3,
+   "176,255,236": 3,
+   "24,236,210": 11,
+   "150,214,220": 11,
+   "98,186,198": 12,
+   "60,156,174": 12,
+   "22,98,128": 6,
+   "16,64,100": 6,
+   "10,38,68": 14,
+   "16,16,24": 15
+  }
+ },
+ "oy": 0,
+ "ox": 0
+}

@@ -1,0 +1,29 @@
+{
+ "model": "docs/concept/sprites/satelliet_fase3/af/ruimtestation.png",
+ "uit": "docs/concept/sprites/satelliet_fase3/icoon/h4",
+ "kleurcfg": {
+  "pal": 2,
+  "pal_reden": "pal2: witte buizen 3, lila 12/11, blauw 4, lijnen 15 (handmatige tabel)",
+  "donker_marge": 90,
+  "vast": {
+   "248,248,252": 3,
+   "206,198,228": 3,
+   "170,158,222": 12,
+   "150,138,186": 11,
+   "156,100,182": 11,
+   "112,104,182": 4,
+   "116,70,142": 4,
+   "84,76,150": 4,
+   "80,44,104": 14,
+   "60,48,96": 14,
+   "44,34,84": 15,
+   "41,38,69": 15,
+   "24,19,36": 15,
+   "86,182,174": 5,
+   "38,104,110": 4
+  }
+ },
+ "oy": 0,
+ "ox": 0,
+ "lijn_min": 3
+}

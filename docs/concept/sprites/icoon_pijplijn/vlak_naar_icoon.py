@@ -74,7 +74,8 @@ if cfg.get('auto_vast') and cfg.get('ref'):   # per frontkleur de paletkleur met
     kc = dict(kc, vast=vast)
 idx, PAL, krap = kleur.vertaal(rgba, kc); idx = idx.astype(int); idx[~vol] = 0
 # rand: elk silhouetpixel met een lege 4-buur wordt 15
-p = np.pad(vol, 1); rand = vol & ~(p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]); idx[rand] = 15
+p = np.pad(vol, 1); rand = vol & ~(p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:])
+if cfg.get('rand', True): idx[rand] = 15   # rand: false voor soorten zonder doorlopende omlijning (Missingraph., Jordi 15 dec: "zwarte omlijning die niet helemaal klopt")
 f1 = np.zeros((32, 32), np.uint8); oy = cfg.get('onder', 29) + 1 - h; ox = (32 - w) // 2
 f1[oy:oy + h, ox:ox + w] = idx
 for x, y, v, r in cfg.get('fixes', []): f1[y, x] = v   # gelogde pixelfixes, coördinaten in frame 1

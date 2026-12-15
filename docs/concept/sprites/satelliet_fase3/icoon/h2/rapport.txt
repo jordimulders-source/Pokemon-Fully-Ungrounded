@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/satelliet_fase3/af/ruimtestation.png 31x23 oy0 ox1 pal2 (pal2: witte buizen 3, lila 12/11, blauw 4, lijnen 15 (handmatige tabel))

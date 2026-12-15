@@ -1,0 +1,6 @@
+{"bron":"docs/concept/sprites/baltoy_regional/icoon/f3/icon.png","uit":"docs/concept/sprites/baltoy_regional/icoon/f3f","fixes":[
+ [12,19,15,"linkeroog: pupil onder de linkerboog (front: oog x24-27, y38-40), symmetrisch met het rechteroog (16,19)"],
+ [11,12,0,"bovenhoek links afgerond (§0 nr. 16; front: kapiteel heeft ronde hoeken)"],
+ [11,13,15,"omlijning volgt de afgeronde hoek"],
+ [19,12,0,"bovenhoek rechts afgerond"],
+ [19,13,15,"omlijning volgt de afgeronde hoek"]]}

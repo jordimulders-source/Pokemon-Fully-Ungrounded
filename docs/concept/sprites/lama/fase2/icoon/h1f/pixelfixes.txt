@@ -1,0 +1,2 @@
+(9,15) 6 -> f: oog: half gesloten ooglid 2 px breed (model: donkere lidlijn natief x6-9, y15), was 6
+(10,16) 7 -> f: oog: pupil onder het lid (model: donker pupilpixel natief x8, y16), was 7

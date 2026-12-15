@@ -1,0 +1,29 @@
+{
+ "front": "docs/concept/sprites/spooktrein_fase1/af/spooktrein_fase1.png",
+ "model": "docs/concept/sprites/spooktrein_fase1/icoon/gemini/r1.png",
+ "uit": "docs/concept/sprites/spooktrein_fase1/icoon/g3",
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5: hoofdkleur roest -> bruin/oranje, zelfde palet als Hexpress (lijn)"
+ },
+ "omlijn_uniform": true,
+ "pitch": 16,
+ "ogen": [
+  [
+   6,
+   12,
+   3,
+   3
+  ],
+  [
+   6,
+   17,
+   3,
+   2
+  ]
+ ],
+ "afronden": 2,
+ "afronden_min": 2,
+ "donker_deel": 0.75,
+ "k": 1.8
+}

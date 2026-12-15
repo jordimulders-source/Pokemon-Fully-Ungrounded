@@ -1,0 +1,2 @@
+(13,15) 3 -> f: oog: 2 px breed zoals in het model (natief x8-10, y16-17: donkerbruin oog), was wit 3
+(12,14) 3 -> 1: oog: grijs ooglid erboven (model: grijze wenkbrauw/ooglid boven het oog), was wit 3

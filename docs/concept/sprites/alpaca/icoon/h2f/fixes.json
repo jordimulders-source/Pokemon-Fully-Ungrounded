@@ -1,0 +1,3 @@
+{"bron":"docs/concept/sprites/alpaca/icoon/h2/icon.png","uit":"docs/concept/sprites/alpaca/icoon/h2f","fixes":[
+ [13,15,15,"oog: 2 px breed zoals in het model (natief x8-10, y16-17: donkerbruin oog), was wit 3"],
+ [12,14,1,"oog: grijs ooglid erboven (model: grijze wenkbrauw/ooglid boven het oog), was wit 3"]]}

@@ -1,0 +1,5 @@
+(12,19) 1 -> f: linkeroog: pupil onder de linkerboog (front: oog x24-27, y38-40), symmetrisch met het rechteroog (16,19)
+(11,12) f -> 0: bovenhoek links afgerond (§0 nr. 16; front: kapiteel heeft ronde hoeken)
+(11,13) 2 -> f: omlijning volgt de afgeronde hoek
+(19,12) f -> 0: bovenhoek rechts afgerond
+(19,13) 1 -> f: omlijning volgt de afgeronde hoek

@@ -1,0 +1,126 @@
+varianten:
+  H26 W17 fase 0,0: recht 0.49 trapjes 34
+  H26 W17 fase 0,1: recht 0.60 trapjes 26
+  H26 W17 fase 1,0: recht 0.38 trapjes 34
+  H26 W17 fase 1,1: recht 0.58 trapjes 26
+  H27 W18 fase 0,0: recht 0.53 trapjes 31
+  H27 W18 fase 0,1: recht 0.41 trapjes 34
+  H27 W18 fase 1,0: recht 0.41 trapjes 38
+  H27 W18 fase 1,1: recht 0.49 trapjes 32
+  H28 W18 fase 0,0: recht 0.58 trapjes 33
+  H28 W18 fase 0,1: recht 0.38 trapjes 38
+  H28 W18 fase 1,0: recht 0.47 trapjes 35
+  H28 W18 fase 1,1: recht 0.55 trapjes 30
+natief 32x45 (pitch 16.00x16.00), k=1.83, icoon 18x28 (doel 21), ingrepen 68
+palet pal0; fout per palet: pal0=3.1 pal1=3.5 pal2=3.5 pal3=3.5 pal4=3.3 pal5=3.5
+     233,207,90 (  4 px) -> geel       idx  5 246,246,41
+    228,198,104 (  1 px) -> geel       idx  4 189,164,65
+    252,251,246 (119 px) -> grijs      idx  3 255,255,255
+    238,231,212 (315 px) -> grijs      idx  3 255,255,255
+    199,190,162 ( 63 px) -> grijs      idx  2 189,189,189
+    175,168,140 ( 16 px) -> grijs      idx  2 189,189,189
+    162,147,124 ( 61 px) -> grijs      idx  1 131,131,115
+       51,44,38 (113 px) -> omlijn     idx 15 65,65,65
+       60,37,34 (  4 px) -> omlijn     idx 15 65,65,65
+    218,163,166 ( 18 px) -> roze       idx 11 255,180,164
+    196,170,153 (  1 px) -> roze       idx 10 238,115,156
+     59,180,165 (  5 px) -> teal       idx 13 106,172,156
+     47,157,144 (  6 px) -> teal       idx 13 106,172,156
+     75,143,130 (  1 px) -> teal       idx 13 106,172,156
+      224,72,74 ( 15 px) -> vast       idx  6 213,98,65
+     120,109,91 ( 76 px) -> vast       idx  1 131,131,115
+      125,97,75 (  3 px) -> vast       idx  1 131,131,115
+      197,63,58 (  1 px) -> vast       idx  6 213,98,65
+       88,78,68 (  4 px) -> vast       idx 14 98,98,90
+      158,43,50 ( 17 px) -> vast       idx  6 213,98,65
+      143,46,58 (  5 px) -> vast       idx  6 213,98,65
+       83,23,28 (  4 px) -> vast       idx 15 65,65,65
+       69,28,30 (  6 px) -> vast       idx 15 65,65,65
+C1 verdikken: w=6.3 natief px, +56 px, 42 px kleur van binnen
+OK   formaat 32x64, modus P | (32, 64) P
+OK   palet = een icoonpalet (pal0-5) | pal[0]
+NEE  hoogte past bij fronthoogte (±3) | 28 (doel ±21, front 48)
+OK   breedte 16-27 | 18
+OK   onderkant y 27-30 | 29
+OK   midden x 14.5-16.5 | 15.5
+OK   kleuren 6-11 | 8
+OK   omlijning dicht (>=95% randpixels donker) | 1.00
+OK   omlijning = index 15 (in-game icon.png) | 1.00
+NEE  binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.010
+NEE  niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.38
+NEE  rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 37.7
+OK   kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 19
+OK   frame 2: voeten op dezelfde rij | 29 -> 29
+OK   frame 2: bovenkant hooguit 2 px verschoven | 1
+NEE  frame 2: 10-50% anders (kleine handeling) | 0.05
+OK   pose = front (silhouet-IoU >= 0.55) | 0.61
+12/17 automatisch; handmatig: zie EISEN_ICOON.md punt 2
+recht 0.38  trapjes/100 rand 37.7
+4,9: oog: ring/glans
+5,9: oog: ring/glans
+6,9: oog: ring/glans
+4,10: oog: ring/glans
+5,10: oog: ring/glans
+6,10: oog: ring/glans
+0,5: los weg
+17,20: los weg
+4,23: los weg
+5,24: los weg
+6,25: los weg
+2,0: omlijning
+1,1: omlijning
+4,1: omlijning
+8,3: omlijning
+9,3: omlijning
+5,4: omlijning
+6,4: omlijning
+7,4: omlijning
+10,4: omlijning
+1,5: omlijning
+1,6: omlijning
+9,6: omlijning
+1,7: omlijning
+10,7: omlijning
+15,7: omlijning
+16,7: omlijning
+1,8: omlijning
+10,8: omlijning
+12,8: omlijning
+13,8: omlijning
+14,8: omlijning
+1,9: omlijning
+11,9: omlijning
+17,9: omlijning
+17,10: omlijning
+1,11: omlijning
+17,11: omlijning
+1,12: omlijning
+16,12: omlijning
+16,13: omlijning
+3,15: omlijning
+3,16: omlijning
+16,16: omlijning
+2,17: omlijning
+16,17: omlijning
+2,18: omlijning
+3,19: omlijning
+16,19: omlijning
+4,20: omlijning
+12,20: omlijning
+16,20: omlijning
+13,21: omlijning
+16,21: omlijning
+5,22: omlijning
+10,22: omlijning
+13,22: omlijning
+16,22: omlijning
+5,23: omlijning
+6,23: omlijning
+14,23: omlijning
+7,24: omlijning
+10,24: omlijning
+7,25: omlijning
+7,26: omlijning
+9,26: omlijning
+8,27: omlijning
+0,0: variant H28 fase 0,1

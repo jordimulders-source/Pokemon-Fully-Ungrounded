@@ -4479,3 +4479,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1044] - Iconen: route F (front + afwerking) in de methodiek (9 dec)
 - Cryomet af (Jordi: "Ja prima zo"; branch `claude/cryomet-icoon-afwerken-pm5kas` gemerged, §0 nr. 37 binnenomlijning). Route F in ICOON_WERKWIJZE §2: front verkleinen + afwerking volgens `ijskomeet/icoon/um2/afwerk.py`. Wachtrij: voorwerpen (front is al het model, HOEK_REGELS §5) op route F. Changelognummers van de merges rechtgezet (v0.0.1041–1043).
+
+### [v0.0.1045] - Iconen gesprek 1: Palpaca, Llamauler, Scrapstack en Baltoy ter keuring (15 dec)
+- `claude/jolly-pascal-qcslsh` gemerged (Cryomet af, route F; conflict changelog: beide delen gehouden).
+- Iconen gebouwd op de vastgelegde modellen, niets getekend: Palpaca (`alpaca/icoon/h2f2/`, model h_a, k 2, pal0 + 3 pixelfixes oog/oor), Llamauler (`lama/fase2/icoon/h3f/`, model h_p2a, zonder verdikken, pal5 + ooglid), Scrapstack (`spooktrein_fase1/icoon/g2f/`, G+ r1, `donker_deel` 0,75, pal5 + 4 fixes wielhoeken), Baltoy regional (`baltoy_regional/icoon/f3f/`, route F uit de front, pal2 zoals de in-game Baltoy, grijze steen, 5 fixes pupillen en hoeken).
+- Drie rondes met een keurder-agent (r1 4–6/10 → r3 5–6,5/10; alle vier "tonen ja", Scrapstack met kanttekening: wiel leest als klont). Vel voor Jordi: `icoon_pijplijn/gesprek1_vel_jordi.png`.
+- Gereedschap: `o_naar_icoon.py` kreeg `pitch`-override; nieuw `icoon_pijplijn/pixelfix.py` en `gesprek_vel.py`. Lessen in ICOON_WERKWIJZE §2 (verdikken uit bij viervoeters, `donker_deel` bij lijnrijke modellen).

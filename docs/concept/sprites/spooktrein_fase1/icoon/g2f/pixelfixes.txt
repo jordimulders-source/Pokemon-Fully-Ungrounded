@@ -1,0 +1,4 @@
+(26,23) f -> 0: wiel: bovenhoek rechts afgerond (model r1: wiel is rond; keurder r3, C4)
+(25,23) 6 -> f: wiel: omlijning volgt de ronde hoek
+(26,27) f -> 0: wiel: onderhoek rechts afgerond
+(25,27) 6 -> f: wiel: omlijning volgt de ronde hoek

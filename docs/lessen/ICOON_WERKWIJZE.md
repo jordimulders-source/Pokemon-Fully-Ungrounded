@@ -83,6 +83,8 @@ Schrappen met één factor in batch vervalt (§0 nr. 2). Route G (Gemini-icoonmo
 
 **Recept in het script (8 dec):** `icoon_pijplijn/o_naar_icoon.py` draait alleen met `kleurcfg.pal` (met de hand, op de hoofdkleur) en `kleurcfg.pal_reden` (één regel); `donker_marge` 90, verdikken, hele rand 15 en `frame2.py` staan standaard aan. Een front als model wordt niet meer vervaagd. Aanleiding: gesprek 1 sloeg het recept over (automatisch palet, pal0 bij alle soorten).
 
+**Lessen gesprek 1-iconen (15 dec, techniek):** (a) bij een viervoeter uit een kijkhoekmodel kan het standaard C1-verdikken snuit en poten dichtsmeren (Llamauler: kop werd een plank, voorpoten één trechter); probeer dan `"verdik": false` (snuit en losse poten terug, recht 0,08). (b) Een Gemini-model met veel 1-px-lijnen (Scrapstack) wordt bij `donker_deel` 0,5 een zwarte klont; 0,75 haalt staal en wiel terug; bij lichte, zachte modellen (lama's) maakt 0,6 het juist slechter. (c) `fit()` kan een veelvoud van het raster kiezen (Scrapstack 16×31,95): dan `"pitch": 16` in de config. (d) Gelogde pixelfixes met `icoon_pijplijn/pixelfix.py` (fixes.json → icon.png + frame 2 + log); keurvel met `icoon_pijplijn/gesprek_vel.py`.
+
 **Palet (Jordi, 28 nov: "ja, maar let op de hoofdkleuren"):** Claude kiest per soort het icoonpalet met één regel reden; de hoofdkleur van de soort moet erin blijven (Pikachu geel), bijkleuren mogen verschuiven (Wailmer roze).
 
 ## 3. Een nieuw recept invoeren (ijking)

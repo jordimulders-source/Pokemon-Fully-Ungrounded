@@ -58,3 +58,4 @@ Trio van de drie Inca-werelden (zie `docs/concept/POKEMON.md` → Legendaries). 
 - **Sprite r9** (`sprite_r9/`): verre klauw 1 px hoger, schaduwtint, achter dij/nabije klauw; A gespiegeld, B niet, C Fearow frame 2-voet.
 - Jordi over r9: "doe maar de onderste, ze sluiten nog niet super aan, maar dat kan in het vervolg nog, eindkeuring, let erop dat er een blokje van 3 pixels zwart in het lichaam is ontstaan" → r9 C + eindkeuring.
 - **Eindkeuring** (`eindkeuring/`): 42 px tint (zwart blokje → 1 px goudlijn, zwarte binnenlijnen in het goud → donkerste goud, penscheidingen donkerrood, 4 lichte randpixels → selout); silhouet/kop/klauwen diff 0. Ter info: goud gedempter dan Ho-Oh ("echt shinen" = palet), kraagonderkant 8 px recht.
+- **Nano Banana 3 (15 dec):** klauwen uit model r7 vernieuwd en overgenomen (`sprite_r10_nb3/`); op het sprite-raster rommeliger. Jordi: "houd de Fearow-klauwen". `af/` blijft zoals hij is.

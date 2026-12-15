@@ -4344,3 +4344,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1040] - Kunturay r10: klauwen uit het Nano Banana 3-model overgenomen (15 dec, ter keuze)
 - `hanan_pacha/sprite_r10_nb3/` (`bouw.py`, `sprite.png`, `vel.png`, `klauwen_vergelijk.png`): zelfde geometrie als r3 (natief raster → 2× → schrappen), alleen de 54 spritepixels waarvan het modelvak veranderde; kleur per vak naar het af-palet, klauwpunten ivoor. Resultaat leest rommeliger dan de huidige Fearow-klauwen; `af/` niet aangepast, wacht op Jordi.
+
+### [v0.0.1041] - Kunturay: Fearow-klauwen blijven (15 dec)
+- Jordi: "houd de Fearow-klauwen". `af/` ongewijzigd; r10 (Nano Banana 3-klauwen) blijft als poging in `hanan_pacha/sprite_r10_nb3/`. Stand van zaken, SPEC en les in `GEMINI.md` bijgewerkt.

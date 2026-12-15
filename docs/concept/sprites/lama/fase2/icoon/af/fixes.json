@@ -1,0 +1,2 @@
+{"bron":"docs/concept/sprites/lama/fase2/icoon/h3/icon.png","uit":"docs/concept/sprites/lama/fase2/icoon/h3f","fixes":[
+ [8,14,15,"oog: half gesloten ooglid boven het lichte oogpixel (8,15) en de pupil (9,15) (model: donkere lidlijn natief x6-9, y15), was 6"]]}

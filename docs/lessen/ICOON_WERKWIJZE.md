@@ -87,6 +87,8 @@ Schrappen met één factor in batch vervalt (§0 nr. 2). Route G (Gemini-icoonmo
 
 **Lessen gesprek 1-iconen (15 dec, techniek):** (a) bij een viervoeter uit een kijkhoekmodel kan het standaard C1-verdikken snuit en poten dichtsmeren (Llamauler: kop werd een plank, voorpoten één trechter); probeer dan `"verdik": false` (snuit en losse poten terug, recht 0,08). (b) Een Gemini-model met veel 1-px-lijnen (Scrapstack) wordt bij `donker_deel` 0,5 een zwarte klont; 0,75 haalt staal en wiel terug; bij lichte, zachte modellen (lama's) maakt 0,6 het juist slechter. (c) `fit()` kan een veelvoud van het raster kiezen (Scrapstack 16×31,95): dan `"pitch": 16` in de config. (d) Gelogde pixelfixes met `icoon_pijplijn/pixelfix.py` (fixes.json → icon.png + frame 2 + log); keurvel met `icoon_pijplijn/gesprek_vel.py`.
 
+**Keuze gesprek 1 (Jordi, 15 dec):** "door de afwezigheid van kleur zijn de eerste lamas het beste, scrapstack en baltoy de 2e". Dus: voorwerpen/compacte vormen → `vlak_naar_icoon.py` (vlakverkleining, vorm en volume van het model blijven); dieren uit een kijkhoekmodel → `o_naar_icoon.py` + gelogde pixelfixes (de vlakverkleining maakt dieren kleurloos en rommelig).
+
 **Palet (Jordi, 28 nov: "ja, maar let op de hoofdkleuren"):** Claude kiest per soort het icoonpalet met één regel reden; de hoofdkleur van de soort moet erin blijven (Pikachu geel), bijkleuren mogen verschuiven (Wailmer roze).
 
 ## 3. Een nieuw recept invoeren (ijking)

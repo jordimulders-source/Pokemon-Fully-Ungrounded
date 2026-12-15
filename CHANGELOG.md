@@ -4341,3 +4341,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1039] - Test Nano Banana 3: klauwen op het model gelukt (15 dec)
 - `nano_banana3_test/kunturay_model_nb3_p1.jpg`: alleen de voeten van model r7 vernieuwd (karmijn, twee verschillende klauwen, los van de staart); 13 816 px gewijzigd in het voetenvak, 119 px ruis daarbuiten. Les in `GEMINI.md` aangevuld: onderdelen bewerken op het model werkt, op de 8×-sprite niet.
+
+### [v0.0.1040] - Kunturay r10: klauwen uit het Nano Banana 3-model overgenomen (15 dec, ter keuze)
+- `hanan_pacha/sprite_r10_nb3/` (`bouw.py`, `sprite.png`, `vel.png`, `klauwen_vergelijk.png`): zelfde geometrie als r3 (natief raster → 2× → schrappen), alleen de 54 spritepixels waarvan het modelvak veranderde; kleur per vak naar het af-palet, klauwpunten ivoor. Resultaat leest rommeliger dan de huidige Fearow-klauwen; `af/` niet aangepast, wacht op Jordi.

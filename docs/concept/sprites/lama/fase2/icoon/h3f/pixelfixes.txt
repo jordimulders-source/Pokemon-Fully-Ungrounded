@@ -1,0 +1,1 @@
+(8,14) 6 -> f: oog: half gesloten ooglid boven het lichte oogpixel (8,15) en de pupil (9,15) (model: donkere lidlijn natief x6-9, y15), was 6

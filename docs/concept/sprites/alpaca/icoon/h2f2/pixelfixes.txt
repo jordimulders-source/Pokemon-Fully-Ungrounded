@@ -1,0 +1,1 @@
+(13,12) 2 -> f: tweede oor: omlijning aan de linkerkant van het rechteroor doorgetrokken tot de koplijn (model: oor natief x13-17, y3-10 met eigen donkere rand), was 2

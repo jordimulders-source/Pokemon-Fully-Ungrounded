@@ -56,4 +56,4 @@ What to change in the feet: two clear bird-of-prey feet with curved talons, like
 Same pixel-art style and pixel size as the rest of the image. Plain white background, no shadow, no effects, no text.
 ```
 
-Resultaat:
+Resultaat: `kunturay_model_nb3_p1.jpg` (15 dec). Per pixel tegen r7: 4,0 % van de voorgrond anders, waarvan 13 816 px in het voetenvak (y 640–860) en 119 px daarbuiten (JPEG-ruis). Twee karmijnrode voeten met klauwen en donkere omlijning, los van de staart; links van opzij (grijpend), rechts van voren: niet twee keer dezelfde.

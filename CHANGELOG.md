@@ -4338,3 +4338,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1038] - Test Nano Banana 3: prompt klauwen op het model (15 dec)
 - `nano_banana3_test/PROMPTS.md` §1b + bijlage `kunturay_model_r7.png`: alleen de voeten van het Gemini-model r7 bewerken (karmijn, Fearow-achtig, los van de staart).
+
+### [v0.0.1039] - Test Nano Banana 3: klauwen op het model gelukt (15 dec)
+- `nano_banana3_test/kunturay_model_nb3_p1.jpg`: alleen de voeten van model r7 vernieuwd (karmijn, twee verschillende klauwen, los van de staart); 13 816 px gewijzigd in het voetenvak, 119 px ruis daarbuiten. Les in `GEMINI.md` aangevuld: onderdelen bewerken op het model werkt, op de 8×-sprite niet.

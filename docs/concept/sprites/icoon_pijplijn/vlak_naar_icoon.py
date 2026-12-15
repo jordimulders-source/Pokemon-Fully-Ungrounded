@@ -33,6 +33,24 @@ if cfg.get('ref'):   # elk pixel naar de dichtstbijzijnde kleur van de front (kw
     fl = kleur.lab(fp); ql = kleur.lab(rgb.reshape(-1, 3)).reshape(-1, 3)
     q = Image.fromarray(fp[((ql[:, None, :] - fl[None]) ** 2).sum(2).argmin(1)].reshape(rgb.shape).astype(np.uint8))
 qa = np.array(q)
+if cfg.get('modus') == 'meest':   # per blok de meest voorkomende modelkleur (gelijkspel: donkerste); geen menging, dus geen brei (Missingraph., 15 dec)
+    src = np.array(m); sc = h / m.height
+    for j in range(h):
+        for i in range(w):
+            ya, yb = int(j / sc), max(int(j / sc) + 1, int(round((j + 1) / sc))); xa, xb = int(i / sc), max(int(i / sc) + 1, int(round((i + 1) / sc)))
+            blk = src[ya:yb, xa:xb].reshape(-1, 4); blk = blk[blk[:, 3] > 0][:, :3]
+            if not len(blk): continue
+            u, n = np.unique(blk, axis=0, return_counts=True); k = np.lexsort((u.astype(int).sum(1), -n))[0]; qa[j, i] = u[k]
+if cfg.get('lijnen'):   # harde lijnen zoals de sprite (Jordi 15 dec: "de lijnen ... moeten harder, zoals de sprite, zodat het niet op een pixelbrei lijkt"):
+    # een blok wordt lijn als minstens `aandeel` van zijn pixels lijnkleur is; dan de donkerste lijnkleur van het blok
+    lk = {tuple(map(int, c.split(','))) for c in cfg['lijnen']['kleuren']}; th = cfg['lijnen'].get('aandeel', 0.3)
+    src = np.array(m); sc = h / m.height
+    for j in range(h):
+        for i in range(w):
+            if not vol[j, i]: continue
+            ya, yb = int(j / sc), max(int(j / sc) + 1, int(round((j + 1) / sc))); xa, xb = int(i / sc), max(int(i / sc) + 1, int(round((i + 1) / sc)))
+            blk = src[ya:yb, xa:xb].reshape(-1, 4); n = len(blk); blk = [tuple(int(v) for v in b[:3]) for b in blk if b[3] > 0 and tuple(int(v) for v in b[:3]) in lk]
+            if n and len(blk) / n >= th: qa[j, i] = min(blk, key=sum)
 if cfg.get('ogen'):   # oogvak (§0 nr. 6): binnen het oog wint de donkerste (of lichtste) frontpixel van het blok, zodat de pupil blijft
     bx, by = bb[0], bb[1]; sc = h / m.height; src = np.array(m.convert('RGB')).astype(int); sl = src.sum(2); sa = np.array(m)[..., 3] > 0
     for x0, y0, x1, y1, *modus in cfg['ogen']:

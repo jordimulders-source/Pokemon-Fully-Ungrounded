@@ -1,0 +1,17 @@
+vlak_naar_icoon: model docs/concept/sprites/satelliet_fase3/af/ruimtestation.png, 31x23, pal2 (pal2: lila/lavendel 12/5/11 + blauw 4, donker 14/15 (handmatige tabel, licht->donker))
+palet pal2; fout per palet: pal0=0.0 pal1=0.0 pal2=0.0 pal3=0.0 pal4=0.0 pal5=0.0
+    248,248,252 ( 32 px) -> vast       idx  3 255,255,255
+    206,198,228 ( 41 px) -> vast       idx 12 197,164,205
+    170,158,222 (  7 px) -> vast       idx  5 164,172,246
+     86,182,174 (  5 px) -> vast       idx  5 164,172,246
+    150,138,186 ( 27 px) -> vast       idx 11 148,123,205
+    156,100,182 (  6 px) -> vast       idx 11 148,123,205
+    112,104,182 (  4 px) -> vast       idx  4 115,115,205
+     116,70,142 ( 25 px) -> vast       idx  4 115,115,205
+      84,76,150 ( 19 px) -> vast       idx  4 115,115,205
+     38,104,110 (  2 px) -> vast       idx  4 115,115,205
+      80,44,104 (  6 px) -> vast       idx 14 98,98,90
+       60,48,96 (  3 px) -> vast       idx 14 98,98,90
+       44,34,84 (  5 px) -> vast       idx 15 65,65,65
+       41,38,69 ( 69 px) -> vast       idx 14 98,98,90
+       24,19,36 (105 px) -> vast       idx 15 65,65,65

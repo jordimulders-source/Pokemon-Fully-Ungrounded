@@ -1,0 +1,15 @@
+vlak_naar_icoon: model docs/concept/sprites/tempel/af/tempel.png, 29x28, pal5 (pal5: steen 3/2/1/14, mos 5/4, goud licht 9/13 (handmatige tabel))
+palet pal5; fout per palet: pal0=0.0 pal1=0.0 pal2=0.0 pal3=0.0 pal4=0.0 pal5=0.0
+    222,214,186 ( 52 px) -> vast       idx  3 255,255,255
+    180,176,156 ( 74 px) -> vast       idx  2 189,189,180
+     160,182,98 (  9 px) -> vast       idx  5 156,205,74
+    150,144,136 ( 68 px) -> vast       idx  2 189,189,180
+     110,138,70 (  8 px) -> vast       idx  4 123,156,74
+    120,114,114 ( 82 px) -> vast       idx  1 123,123,123
+       92,86,94 ( 58 px) -> vast       idx  1 123,123,123
+       66,90,54 ( 10 px) -> vast       idx  4 123,156,74
+       82,78,68 (101 px) -> vast       idx 14 98,98,90
+       66,60,72 ( 23 px) -> vast       idx 14 98,98,90
+       48,44,38 ( 16 px) -> vast       idx 15 65,65,65
+       36,32,30 ( 12 px) -> vast       idx 15 65,65,65
+       24,22,20 ( 34 px) -> vast       idx 15 65,65,65

@@ -4493,3 +4493,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1047] - Iconen: batch voorwerpen afgekeurd (15 dec)
 - 17 voorwerpen (route F) via `vlak_naar_icoon.py` (+ oogvak, auto-palet); keurder liet er 6 door, Jordi keurde ze af: "ze zijn allemaal zo plat ... het schaduwgebruik klopt daar niet ... de bol is niet eens een bol" → ICOON_WERKWIJZE §0 nr. 40. Een proef met een lichtladder per kleurfamilie werd ruisiger (weggegooid). Uitkomst: automatisch verkleinen van de front haalt de lat niet (zoals `ONDERZOEK_ICOON_UIT_MODEL.md`); voorwerpen wachten op een besluit over de bron.
+
+### [v0.0.1048] - Iconen: Cosmodome, Huacasa, Missingraph. opnieuw ingekleurd (15 dec)
+- Jordi: "cosmodome en huacasa moeten beter ingekleurd worden", "het zijn de lijnen ... die harder moeten, zoals de sprite", "missingraph. moet de vage ogen zoals in de sprite krijgen". Handmatige kleurtabel per frontkleur (licht→donker), `vlak_naar_icoon.py` kreeg `modus: "meest"` (per blok de meest voorkomende kleur) en `lijnen` (blok wordt lijn vanaf een aandeel lijnkleur). Versies: Cosmodome v2–v6, Huacasa v2–v9, Missingraph. v2–v5; vel `icoon_pijplijn/batchF_vel_r2.png`.
+- Keurder: Cosmodome 4/10 (lijnenweb, pupillen weg), Huacasa 4/10 (koud grijs, lagen ruis), Missingraph. 5/10; Errorlog en Malhydra 6/10. Niets naar `af/`. Jordi: "dat is overigens wat er bij capykart, rowmate etc ook allemaal fout ging, het was een kopie van het silhouet, maar voor de rest is de inkleuring een effen brei" → ICOON_WERKWIJZE §0 nr. 41.

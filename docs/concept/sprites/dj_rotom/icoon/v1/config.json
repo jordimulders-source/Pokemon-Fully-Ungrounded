@@ -1,0 +1,27 @@
+{
+ "model": "docs/concept/sprites/dj_rotom/af/dj_rotom.png",
+ "ref": "docs/concept/sprites/dj_rotom/af/dj_rotom.png",
+ "crop": [
+  0,
+  0,
+  64,
+  64
+ ],
+ "uit": "docs/concept/sprites/dj_rotom/icoon/v1",
+ "h": 23,
+ "kleuren": 10,
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5: groen 4/5, oranje 13, rood 10",
+  "donker_marge": 90
+ },
+ "auto_vast": true,
+ "ogen": [
+  [
+   19,
+   30,
+   31,
+   36
+  ]
+ ]
+}

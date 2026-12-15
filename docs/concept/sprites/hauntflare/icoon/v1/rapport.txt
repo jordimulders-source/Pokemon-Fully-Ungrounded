@@ -1,0 +1,17 @@
+vlak_naar_icoon: model docs/concept/sprites/hauntflare/af/hauntflare.png, 25x22, pal0 (pal0: rood/roze/oranje vlam -> 6, 10, 7)
+palet pal0; fout per palet: pal0=0.0 pal1=0.0 pal2=0.0 pal3=0.0 pal4=0.0 pal5=0.0
+    255,255,255 (  4 px) -> vast       idx  3 255,255,255
+    249,204,216 (  2 px) -> vast       idx  2 189,189,189
+     255,224,96 ( 10 px) -> vast       idx  4 189,164,65
+    248,174,194 ( 19 px) -> vast       idx 11 255,180,164
+     248,160,48 ( 15 px) -> vast       idx  7 246,148,41
+    250,118,162 ( 35 px) -> vast       idx 10 238,115,156
+     240,104,40 ( 31 px) -> vast       idx  6 213,98,65
+    176,116,122 ( 14 px) -> vast       idx 11 255,180,164
+     240,68,130 ( 19 px) -> vast       idx 10 238,115,156
+      200,67,91 (  8 px) -> vast       idx 10 238,115,156
+      224,48,40 ( 28 px) -> vast       idx  6 213,98,65
+      138,78,85 ( 42 px) -> vast       idx 11 255,180,164
+      154,42,34 ( 13 px) -> vast       idx  6 213,98,65
+       90,42,51 ( 47 px) -> vast       idx 15 65,65,65
+       36,22,26 (  8 px) -> vast       idx 15 65,65,65

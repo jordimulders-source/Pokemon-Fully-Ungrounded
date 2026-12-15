@@ -1,0 +1,12 @@
+vlak_naar_icoon: model docs/concept/sprites/spooktrein_fase1/icoon/gemini/r1.png, 26x20, pal5 (pal5: roest bruin 6/7, staal grijs 1/2, hout)
+palet pal5; fout per palet: pal0=6.9 pal1=6.9 pal2=6.5 pal3=6.9 pal4=6.9 pal5=6.5
+    179,155,135 (  2 px) -> bruin      idx  7 238,197,139
+    170,135,105 ( 15 px) -> bruin      idx  6 180,131,90
+     134,101,74 ( 34 px) -> bruin      idx  6 180,131,90
+       95,75,58 ( 84 px) -> bruin      idx  6 180,131,90
+    163,155,147 (  3 px) -> grijs      idx  2 189,189,180
+    123,121,117 ( 15 px) -> grijs      idx  1 123,123,123
+       78,74,68 ( 40 px) -> grijs      idx 14 98,98,90
+       67,52,37 ( 83 px) -> omlijn     idx 15 65,65,65
+       54,51,43 ( 51 px) -> omlijn     idx 15 65,65,65
+       30,23,14 ( 14 px) -> omlijn     idx 15 65,65,65

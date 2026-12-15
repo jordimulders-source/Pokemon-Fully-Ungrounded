@@ -1,0 +1,27 @@
+{
+ "model": "docs/concept/sprites/satelliet_fase2/af/satelliet.png",
+ "ref": "docs/concept/sprites/satelliet_fase2/af/satelliet.png",
+ "crop": [
+  0,
+  0,
+  64,
+  64
+ ],
+ "uit": "docs/concept/sprites/satelliet_fase2/icoon/v1",
+ "h": 21,
+ "kleuren": 10,
+ "kleurcfg": {
+  "pal": 2,
+  "pal_reden": "pal2: blauw metaal 4/5 + paars 11/13, zelfde palet als de lijn",
+  "donker_marge": 90
+ },
+ "auto_vast": true,
+ "ogen": [
+  [
+   16,
+   32,
+   23,
+   39
+  ]
+ ]
+}

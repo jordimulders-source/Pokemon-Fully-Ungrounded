@@ -1,0 +1,15 @@
+vlak_naar_icoon: model docs/concept/sprites/baltoy_regional/af/baltoy_regional.png, 19x18, pal2 (pal2 (in-game Baltoy): steen in één grijze ladder 3/2/1/14 (tan 7 werd vlekkerig oranje in v1), rode boog 10)
+palet pal2; fout per palet: pal0=4.7 pal1=5.4 pal2=4.8 pal3=4.6 pal4=5.9 pal5=4.6
+    246,240,222 (  3 px) -> grijs      idx  3 255,255,255
+    230,222,198 (  4 px) -> grijs      idx  3 255,255,255
+    212,202,176 (  9 px) -> grijs      idx  2 189,189,180
+    196,186,162 ( 23 px) -> grijs      idx  2 189,189,180
+    178,168,146 ( 25 px) -> grijs      idx  2 189,189,180
+    154,145,128 ( 38 px) -> grijs      idx  1 123,123,123
+    128,120,110 ( 27 px) -> grijs      idx  1 123,123,123
+      104,97,92 ( 31 px) -> grijs      idx 14 98,98,90
+       80,72,70 ( 33 px) -> grijs      idx 14 98,98,90
+       40,32,36 (  1 px) -> omlijn     idx 15 65,65,65
+    240,140,124 (  5 px) -> rood       idx 10 246,98,82
+      220,90,86 (  2 px) -> rood       idx 10 246,98,82
+      166,52,60 (  2 px) -> rood       idx 10 246,98,82

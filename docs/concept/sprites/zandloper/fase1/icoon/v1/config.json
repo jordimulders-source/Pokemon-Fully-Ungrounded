@@ -1,0 +1,27 @@
+{
+ "model": "docs/concept/sprites/zandloper/fase1/af/zandloper_fase1.png",
+ "ref": "docs/concept/sprites/zandloper/fase1/af/zandloper_fase1.png",
+ "crop": [
+  0,
+  0,
+  64,
+  64
+ ],
+ "uit": "docs/concept/sprites/zandloper/fase1/icoon/v1",
+ "h": 21,
+ "kleuren": 10,
+ "kleurcfg": {
+  "pal": 3,
+  "pal_reden": "pal3: oranje zand 13/10, blauw glas 5/6, hout",
+  "donker_marge": 90
+ },
+ "auto_vast": true,
+ "ogen": [
+  [
+   29,
+   28,
+   42,
+   32
+  ]
+ ]
+}

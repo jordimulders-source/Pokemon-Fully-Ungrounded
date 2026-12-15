@@ -1,0 +1,27 @@
+{
+ "model": "docs/concept/sprites/spooktrein_fase2/af/spooktrein_fase2.png",
+ "ref": "docs/concept/sprites/spooktrein_fase2/af/spooktrein_fase2.png",
+ "crop": [
+  0,
+  0,
+  64,
+  64
+ ],
+ "uit": "docs/concept/sprites/spooktrein_fase2/icoon/v1",
+ "h": 25,
+ "kleuren": 10,
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5: groene stoomgeest 4/5 + roestige wagon bruin 6 / oranje 13",
+  "donker_marge": 90
+ },
+ "auto_vast": true,
+ "ogen": [
+  [
+   26,
+   14,
+   42,
+   20
+  ]
+ ]
+}

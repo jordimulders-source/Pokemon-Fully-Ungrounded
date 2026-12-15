@@ -1,0 +1,18 @@
+{
+ "model": "docs/concept/sprites/baltoy_regional/af/baltoy_regional.png",
+ "uit": "docs/concept/sprites/baltoy_regional/icoon/auto",
+ "h": 18,
+ "kleuren": 10,
+ "kleurcfg": {
+  "pal": 2,
+  "pal_reden": "pal2 (in-game Baltoy): steen in \u00e9\u00e9n grijze ladder 3/2/1/14 (tan 7 werd vlekkerig oranje in v1), rode boog 10",
+  "donker_marge": 90
+ },
+ "crop": [
+  0,
+  0,
+  64,
+  64
+ ],
+ "ref": "docs/concept/sprites/baltoy_regional/af/baltoy_regional.png"
+}

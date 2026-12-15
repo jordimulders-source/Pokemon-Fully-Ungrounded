@@ -1,0 +1,27 @@
+{
+ "model": "docs/concept/sprites/blobfish_fase2/af/blobfish_fase2.png",
+ "ref": "docs/concept/sprites/blobfish_fase2/af/blobfish_fase2.png",
+ "crop": [
+  0,
+  0,
+  64,
+  64
+ ],
+ "uit": "docs/concept/sprites/blobfish_fase2/icoon/v1",
+ "h": 21,
+ "kleuren": 10,
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0: rood/roze lijf -> rood 6, roze 10, perzik 11",
+  "donker_marge": 90
+ },
+ "auto_vast": true,
+ "ogen": [
+  [
+   28,
+   30,
+   32,
+   34
+  ]
+ ]
+}

@@ -1,0 +1,17 @@
+vlak_naar_icoon: model docs/concept/sprites/dj_rotom/af/dj_rotom.png, 25x23, pal5 (pal5: groen 4/5, oranje 13, rood 10)
+palet pal5; fout per palet: pal0=0.0 pal1=0.0 pal2=0.0 pal3=0.0 pal4=0.0 pal5=0.0
+    248,248,248 (  2 px) -> vast       idx  3 255,255,255
+    197,246,213 (  5 px) -> vast       idx  2 189,189,180
+    248,168,128 ( 10 px) -> vast       idx  6 180,131,90
+    184,184,184 (  5 px) -> vast       idx  2 189,189,180
+    131,213,164 ( 35 px) -> vast       idx  4 123,156,74
+    115,205,213 ( 21 px) -> vast       idx  2 189,189,180
+     49,213,148 (  7 px) -> vast       idx  4 123,156,74
+     232,112,40 ( 23 px) -> vast       idx 13 246,148,41
+     65,164,123 ( 19 px) -> vast       idx  4 123,156,74
+     57,148,164 (  2 px) -> vast       idx  1 123,123,123
+      192,72,24 ( 27 px) -> vast       idx 10 213,98,65
+      120,56,32 (104 px) -> vast       idx  6 180,131,90
+       57,65,90 ( 12 px) -> vast       idx 15 65,65,65
+       24,32,49 ( 56 px) -> vast       idx 15 65,65,65
+       16,16,16 ( 15 px) -> vast       idx 15 65,65,65

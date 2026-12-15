@@ -1,0 +1,19 @@
+{
+ "model": "docs/concept/sprites/satelliet_fase3/af/ruimtestation.png",
+ "ref": "docs/concept/sprites/satelliet_fase3/af/ruimtestation.png",
+ "crop": [
+  0,
+  0,
+  64,
+  64
+ ],
+ "uit": "docs/concept/sprites/satelliet_fase3/icoon/v1",
+ "h": 21,
+ "kleuren": 10,
+ "kleurcfg": {
+  "pal": 2,
+  "pal_reden": "pal2: blauw 4/5 + paars, zelfde palet als de lijn",
+  "donker_marge": 90
+ },
+ "auto_vast": true
+}

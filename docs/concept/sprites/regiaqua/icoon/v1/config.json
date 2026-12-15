@@ -1,0 +1,28 @@
+{
+ "model": "docs/concept/sprites/regiaqua/af/regiaqua.png",
+ "ref": "docs/concept/sprites/regiaqua/af/regiaqua.png",
+ "crop": [
+  0,
+  0,
+  64,
+  64
+ ],
+ "uit": "docs/concept/sprites/regiaqua/icoon/v1",
+ "h": 22,
+ "kleuren": 10,
+ "kleurcfg": {
+  "pal": 4,
+  "pal_reden": "pal4: cyaan/blauw water -> lichtblauw 11, blauwgroen 12, donkerblauw 6",
+  "donker_marge": 90
+ },
+ "auto_vast": true,
+ "ogen": [
+  [
+   22,
+   25,
+   33,
+   36,
+   "licht"
+  ]
+ ]
+}

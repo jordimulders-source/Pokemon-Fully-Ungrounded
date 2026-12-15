@@ -1,0 +1,16 @@
+vlak_naar_icoon: model docs/concept/sprites/glitch_lijn/fase3_virus/af/glitch_fase3.png, 25x24, pal0 (pal0: grijs + foutkleuren rood 6, geel 5, teal 13)
+palet pal0; fout per palet: pal0=0.0 pal1=0.0 pal2=0.0 pal3=0.0 pal4=0.0 pal5=0.0
+     248,240,64 (  6 px) -> vast       idx  5 246,246,41
+     221,252,70 (  1 px) -> vast       idx  5 246,246,41
+    183,185,190 (  6 px) -> vast       idx  2 189,189,189
+     18,240,247 (  4 px) -> vast       idx 13 106,172,156
+    134,139,144 ( 36 px) -> vast       idx  2 189,189,189
+     97,101,107 ( 58 px) -> vast       idx 14 98,98,90
+      137,84,59 ( 21 px) -> vast       idx 11 255,180,164
+       74,75,85 ( 39 px) -> vast       idx 15 65,65,65
+       65,68,76 ( 59 px) -> vast       idx 15 65,65,65
+       52,52,61 ( 68 px) -> vast       idx 15 65,65,65
+       42,43,50 ( 27 px) -> vast       idx 15 65,65,65
+       74,24,27 (  5 px) -> vast       idx 15 65,65,65
+       36,36,43 ( 22 px) -> vast       idx 15 65,65,65
+        9,10,13 (  6 px) -> vast       idx 15 65,65,65

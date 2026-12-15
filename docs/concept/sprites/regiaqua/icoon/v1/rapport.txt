@@ -1,0 +1,12 @@
+vlak_naar_icoon: model docs/concept/sprites/regiaqua/af/regiaqua.png, 27x22, pal4 (pal4: cyaan/blauw water -> lichtblauw 11, blauwgroen 12, donkerblauw 6)
+palet pal4; fout per palet: pal0=0.0 pal1=0.0 pal2=0.0 pal3=0.0 pal4=0.0 pal5=0.0
+    228,246,246 (  2 px) -> vast       idx  3 255,255,255
+    176,255,236 (  7 px) -> vast       idx  3 255,255,255
+    150,214,220 (  5 px) -> vast       idx 12 98,148,164
+     24,236,210 ( 10 px) -> vast       idx 12 98,148,164
+     98,186,198 ( 11 px) -> vast       idx 12 98,148,164
+     60,156,174 ( 54 px) -> vast       idx 12 98,148,164
+      22,98,128 (171 px) -> vast       idx  6 65,106,148
+      16,64,100 ( 80 px) -> vast       idx  6 65,106,148
+       10,38,68 (  8 px) -> vast       idx 15 65,65,65
+       16,16,24 (  9 px) -> vast       idx 15 65,65,65

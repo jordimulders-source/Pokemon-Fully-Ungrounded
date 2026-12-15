@@ -1,0 +1,16 @@
+vlak_naar_icoon: model docs/concept/sprites/zandloper/fase1/af/zandloper_fase1.png, 21x21, pal3 (pal3: oranje zand 13/10, blauw glas 5/6, hout)
+palet pal3; fout per palet: pal0=0.0 pal1=0.0 pal2=0.0 pal3=0.0 pal4=0.0 pal5=0.0
+    248,248,248 (  2 px) -> vast       idx  3 255,255,255
+    222,244,250 ( 14 px) -> vast       idx  3 255,255,255
+    160,204,224 ( 10 px) -> vast       idx  5 98,148,164
+    192,192,200 ( 13 px) -> vast       idx  2 189,189,189
+     232,190,98 ( 19 px) -> vast       idx  9 189,164,90
+     204,156,70 ( 25 px) -> vast       idx  9 189,164,90
+     196,146,94 ( 16 px) -> vast       idx  9 189,164,90
+    114,160,186 ( 11 px) -> vast       idx  5 98,148,164
+     164,112,52 (  8 px) -> vast       idx  9 189,164,90
+     154,100,58 ( 23 px) -> vast       idx  9 189,164,90
+      64,94,122 ( 16 px) -> vast       idx  4 65,106,148
+      112,64,34 ( 29 px) -> vast       idx 14 98,98,90
+       96,58,24 ( 27 px) -> vast       idx 14 98,98,90
+       24,16,12 ( 16 px) -> vast       idx 15 65,65,65

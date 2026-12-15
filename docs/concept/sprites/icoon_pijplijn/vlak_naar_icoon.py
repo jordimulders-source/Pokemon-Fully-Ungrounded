@@ -19,7 +19,7 @@ if a[..., 3].min() == 255:   # geen alfa: achtergrond = kleur van de hoek, allee
     bg = np.abs(a[..., :3].astype(int) - a[0, 0, :3]).sum(2) < 40
     lab, _ = ndimage.label(bg); rand = set(np.unique(np.r_[lab[0], lab[-1], lab[:, 0], lab[:, -1]])) - {0}
     a[np.isin(lab, list(rand)), 3] = 0
-m = Image.fromarray(a); m = m.crop(m.getbbox())
+m = Image.fromarray(a); bb = m.getbbox(); m = m.crop(bb)
 h = int(cfg['h']); w = max(1, round(m.width * h / m.height))
 # BOX op voorvermenigvuldigde kleur, zodat de achtergrond niet in de randkleur lekt
 pm = np.array(m).astype(float); al = pm[..., 3:] / 255; pm[..., :3] *= al
@@ -32,7 +32,28 @@ if cfg.get('ref'):   # elk pixel naar de dichtstbijzijnde kleur van de front (kw
     fa = np.array(Image.open(R + cfg['ref']).convert('RGBA'))[:64]; fp = np.unique(fa[..., :3][fa[..., 3] > 0], axis=0)
     fl = kleur.lab(fp); ql = kleur.lab(rgb.reshape(-1, 3)).reshape(-1, 3)
     q = Image.fromarray(fp[((ql[:, None, :] - fl[None]) ** 2).sum(2).argmin(1)].reshape(rgb.shape).astype(np.uint8))
-rgba = np.dstack([np.array(q), np.where(vol, 255, 0).astype(np.uint8)])
+qa = np.array(q)
+if cfg.get('ogen'):   # oogvak (§0 nr. 6): binnen het oog wint de donkerste (of lichtste) frontpixel van het blok, zodat de pupil blijft
+    bx, by = bb[0], bb[1]; sc = h / m.height; src = np.array(m.convert('RGB')).astype(int); sl = src.sum(2); sa = np.array(m)[..., 3] > 0
+    for x0, y0, x1, y1, *modus in cfg['ogen']:
+        licht = modus and modus[0] == 'licht'
+        for j in range(h):
+            for i in range(w):
+                ya, yb = int(j / sc), max(int(j / sc) + 1, int((j + 1) / sc)); xa, xb = int(i / sc), max(int(i / sc) + 1, int((i + 1) / sc))
+                ys_ = [y for y in range(ya, yb) if y0 <= y + by < y1]; xs_ = [x for x in range(xa, xb) if x0 <= x + bx < x1]
+                pts = [(y, x) for y in ys_ for x in xs_ if y < sl.shape[0] and x < sl.shape[1] and sa[y, x]]
+                if not pts or not vol[j, i]: continue
+                y, x = (max if licht else min)(pts, key=lambda t: sl[t]); qa[j, i] = src[y, x]
+rgba = np.dstack([qa, np.where(vol, 255, 0).astype(np.uint8)])
+if cfg.get('auto_vast') and cfg.get('ref'):   # per frontkleur de paletkleur met de kleinste afstand, kleurtoon zwaarder dan helderheid (§0 nr. 17)
+    P_ = kleur.lpal(kc['pal']); pl = kleur.lab(P_[1:]); vast = dict(kc.get('vast', {}))
+    for c in fp:
+        if kleur.key(c) in vast: continue
+        l = kleur.lab(c[None])[0]
+        if l[0] < 22: vast[kleur.key(c)] = 15; continue            # lijnkleur
+        d = 0.35 * (pl[:, 0] - l[0]) ** 2 + (pl[:, 1] - l[1]) ** 2 + (pl[:, 2] - l[2]) ** 2
+        vast[kleur.key(c)] = int(np.argmin(d)) + 1
+    kc = dict(kc, vast=vast)
 idx, PAL, krap = kleur.vertaal(rgba, kc); idx = idx.astype(int); idx[~vol] = 0
 # rand: elk silhouetpixel met een lege 4-buur wordt 15
 p = np.pad(vol, 1); rand = vol & ~(p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]); idx[rand] = 15

@@ -1,0 +1,12 @@
+vlak_naar_icoon: model docs/concept/sprites/lunatone_evo/af/bloedmaan.png, 24x23, pal0 (pal0: bloedrode maan -> rood 6, roze 10, perzik 11)
+palet pal0; fout per palet: pal0=0.0 pal1=0.0 pal2=0.0 pal3=0.0 pal4=0.0 pal5=0.0
+    214,122,102 ( 23 px) -> vast       idx 11 255,180,164
+     214,92,100 (  2 px) -> vast       idx 10 238,115,156
+      182,86,76 ( 51 px) -> vast       idx  6 213,98,65
+      138,56,50 ( 71 px) -> vast       idx  6 213,98,65
+      190,30,40 (  1 px) -> vast       idx  6 213,98,65
+      140,14,26 (  5 px) -> vast       idx  6 213,98,65
+       88,32,34 ( 86 px) -> vast       idx 15 65,65,65
+        96,8,18 (  1 px) -> vast       idx 15 65,65,65
+       60,22,28 ( 65 px) -> vast       idx 15 65,65,65
+       24,16,16 ( 16 px) -> vast       idx 15 65,65,65

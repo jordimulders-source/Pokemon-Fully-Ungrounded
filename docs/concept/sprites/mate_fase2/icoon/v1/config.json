@@ -1,0 +1,27 @@
+{
+ "model": "docs/concept/sprites/mate_fase2/af/mate2.png",
+ "ref": "docs/concept/sprites/mate_fase2/af/mate2.png",
+ "crop": [
+  0,
+  0,
+  64,
+  64
+ ],
+ "uit": "docs/concept/sprites/mate_fase2/icoon/v1",
+ "h": 21,
+ "kleuren": 10,
+ "kleurcfg": {
+  "pal": 3,
+  "pal_reden": "pal3: oranje kalebas 13, geel 10/11, blauw water 4/5/6",
+  "donker_marge": 90
+ },
+ "auto_vast": true,
+ "ogen": [
+  [
+   34,
+   25,
+   46,
+   31
+  ]
+ ]
+}

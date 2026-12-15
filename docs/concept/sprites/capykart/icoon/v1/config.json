@@ -1,0 +1,27 @@
+{
+ "model": "docs/concept/sprites/capykart/af/capykart.png",
+ "ref": "docs/concept/sprites/capykart/af/capykart.png",
+ "crop": [
+  0,
+  0,
+  64,
+  64
+ ],
+ "uit": "docs/concept/sprites/capykart/icoon/v1",
+ "h": 24,
+ "kleuren": 10,
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5: oranjebruine capibara 6/7/13 + rode kart 10",
+  "donker_marge": 90
+ },
+ "auto_vast": true,
+ "ogen": [
+  [
+   24,
+   19,
+   29,
+   24
+  ]
+ ]
+}

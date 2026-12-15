@@ -1,0 +1,27 @@
+{
+ "model": "docs/concept/sprites/tempel/af/tempel.png",
+ "ref": "docs/concept/sprites/tempel/af/tempel.png",
+ "crop": [
+  0,
+  0,
+  64,
+  64
+ ],
+ "uit": "docs/concept/sprites/tempel/icoon/v1",
+ "h": 24,
+ "kleuren": 10,
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5: grijze steen 1/2/14 + goud licht 8/9",
+  "donker_marge": 90
+ },
+ "auto_vast": true,
+ "ogen": [
+  [
+   14,
+   39,
+   27,
+   44
+  ]
+ ]
+}

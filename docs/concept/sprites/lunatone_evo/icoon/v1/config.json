@@ -1,0 +1,27 @@
+{
+ "model": "docs/concept/sprites/lunatone_evo/af/bloedmaan.png",
+ "ref": "docs/concept/sprites/lunatone_evo/af/bloedmaan.png",
+ "crop": [
+  0,
+  0,
+  64,
+  64
+ ],
+ "uit": "docs/concept/sprites/lunatone_evo/icoon/v1",
+ "h": 23,
+ "kleuren": 10,
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0: bloedrode maan -> rood 6, roze 10, perzik 11",
+  "donker_marge": 90
+ },
+ "auto_vast": true,
+ "ogen": [
+  [
+   30,
+   24,
+   36,
+   33
+  ]
+ ]
+}

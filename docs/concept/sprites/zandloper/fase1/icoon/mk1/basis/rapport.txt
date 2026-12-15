@@ -1,6 +1,6 @@
 Grainglass: icoon uit de front docs/concept/sprites/zandloper/fase1/af/zandloper_fase1.png
 Script: docs/concept/sprites/icoon_pijplijn/onderzoek_um1.py (onderzoek, geen productie). Niets getekend, geen Gemini.
-Kop-lens m 1.3 op [32, 28, 8] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 21x20, doel 21
+Kop-lens m 1.2 op [33, 27, 8] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 21x20, doel 21
 Palet pal2: pal2: hoofdkleur bruin hout 6/7 + zandgeel 8/9, glas lichtblauw 5
 
 Ingrepen (automatisch, gelogd):
@@ -21,8 +21,8 @@ OK   midden x 14.5-16.5 | 15.0
 OK   kleuren 6-11 | 6
 OK   omlijning dicht (>=95% randpixels donker) | 1.00
 OK   omlijning = index 15 (in-game icon.png) | 1.00
-OK   binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.164
-OK   niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.15
+OK   binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.169
+OK   niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.14
 NEE  rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 43.2
 OK   kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 11
 OK   frame 2: voeten op dezelfde rij | 29 -> 29

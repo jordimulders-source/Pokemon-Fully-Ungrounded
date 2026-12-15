@@ -21,15 +21,15 @@ OK   hoogte past bij fronthoogte (±3) | 20 (doel ±21, front 44)
 NEE  breedte 16-27 | 28
 OK   onderkant y 27-30 | 29
 OK   midden x 14.5-16.5 | 15.5
-NEE  kleuren 6-11 | 5
+OK   kleuren 6-11 | 6
 OK   omlijning dicht (>=95% randpixels donker) | 1.00
 OK   omlijning = index 15 (in-game icon.png) | 1.00
 NEE  binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.057
 OK   niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.26
 NEE  rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 43.7
-OK   kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 30
+OK   kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 35
 OK   frame 2: voeten op dezelfde rij | 29 -> 29
 OK   frame 2: bovenkant hooguit 2 px verschoven | 1
 OK   frame 2: 10-50% anders (kleine handeling) | 0.14
 OK   pose = front (silhouet-IoU >= 0.55) | 0.80
-13/17 automatisch; handmatig: zie EISEN_ICOON.md punt 2
+14/17 automatisch; handmatig: zie EISEN_ICOON.md punt 2

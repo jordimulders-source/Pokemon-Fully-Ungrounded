@@ -1,12 +1,12 @@
 Grainglass: route F (route_f.py, recept Cryomet um2). Niets getekend, geen Gemini.
 Config: docs/concept/sprites/zandloper/fase1/icoon/config_maak.json
 Palet pal2: pal2: hoofdkleur bruin hout 6/7 + zandgeel 8/9, glas lichtblauw 5
-Start recht/trapjes 0.15/43, eind 0.15/43
+Start recht/trapjes 0.14/43, eind 0.14/43
 
 --- basis (onderzoek_um1.py) ---
 Grainglass: icoon uit de front docs/concept/sprites/zandloper/fase1/af/zandloper_fase1.png
 Script: docs/concept/sprites/icoon_pijplijn/onderzoek_um1.py (onderzoek, geen productie). Niets getekend, geen Gemini.
-Kop-lens m 1.3 op [32, 28, 8] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 21x20, doel 21
+Kop-lens m 1.2 op [33, 27, 8] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 21x20, doel 21
 Palet pal2: pal2: hoofdkleur bruin hout 6/7 + zandgeel 8/9, glas lichtblauw 5
 
 Ingrepen (automatisch, gelogd):
@@ -21,13 +21,14 @@ Ingrepen (automatisch, gelogd):
   C1-pixels zonder eigen frontmonsters: 6 (monsters van de dichtstbijzijnde buur)
   ruis (15,11): 14 -> 6 (donker in front 0.33 < 0.5)
   ruis (17,12): 14 -> 6 (donker in front 0.42 < 0.5)
-  ruis (16,13): 15 -> 3 (donker in front 0.42 < 0.5)
-  ruis (18,14): 15 -> 3 (donker in front 0.33 < 0.5)
-  ruis (20,17): 15 -> 7 (donker in front 0.44 < 0.5)
+  ruis (18,14): 15 -> 3 (donker in front 0.39 < 0.5)
+  ruis (16,16): 14 -> 7 (donker in front 0.31 < 0.5)
+  ruis (17,17): 15 -> 7 (donker in front 0.47 < 0.5)
+  ruis (20,17): 15 -> 7 (donker in front 0.39 < 0.5)
   ruis (9,25): 14 -> 5 (donker in front 0.42 < 0.5)
   ruis (11,27): 14 -> 6 (donker in front 0.44 < 0.5)
 
-Totaal: 8 pixels gewijzigd t.o.v. de basis
+Totaal: 9 pixels gewijzigd t.o.v. de basis
 
 icoon_check.py:
 OK   formaat 32x64, modus P | (32, 64) P
@@ -40,9 +41,9 @@ OK   kleuren 6-11 | 6
 OK   omlijning dicht (>=95% randpixels donker) | 1.00
 OK   omlijning = index 15 (in-game icon.png) | 1.00
 OK   binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.132
-OK   niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.15
+OK   niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.14
 NEE  rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 43.2
-OK   kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 12
+OK   kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 11
 OK   frame 2: voeten op dezelfde rij | 29 -> 29
 OK   frame 2: bovenkant hooguit 2 px verschoven | 1
 OK   frame 2: 10-50% anders (kleine handeling) | 0.17

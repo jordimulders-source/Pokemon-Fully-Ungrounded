@@ -1,6 +1,6 @@
 Errorlog: icoon uit de front docs/concept/sprites/glitch_lijn/fase2_bug/af/glitch_fase2.png
 Script: docs/concept/sprites/icoon_pijplijn/onderzoek_um1.py (onderzoek, geen productie). Niets getekend, geen Gemini.
-Kop-lens m 1.3 op [33, 32, 10] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 29x20, doel 20
+Kop-lens m 1.4 op [34, 29, 9] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 29x20, doel 20
 Palet pal0: pal0 (glitch-lijn): grijs/zwart 1/2/14, cyaan 13, gele grijns geel 4/5, rode ogen roze 10
 
 Ingrepen (automatisch, gelogd):
@@ -18,6 +18,6 @@ Ingrepen (automatisch, gelogd):
   los weg (5,8)
   variant: hoogte 20, fase (0.5, 0.5), k 2.00 (bron front)
   C1: +34 px buiten, 29 px lijn -> deelkleur
-  omlijning: 44 randpixels -> 15
+  omlijning: 43 randpixels -> 15
 
 icoon_check.py:

@@ -18,17 +18,23 @@
   "pal_reden": "pal3: hoofdkleur blauwe draaikolk blauw 4/5/6, cyaan stippen wit/lichtblauw",
   "donker_marge": 90,
   "vast": {
-   "10,38,68": 15,
+   "10,38,68": 14,
    "16,16,24": 15,
    "16,64,100": 4,
    "22,98,128": 4,
-   "24,236,210": 5,
+   "24,236,210": 6,
    "60,156,174": 5,
-   "98,186,198": 5,
-   "150,214,220": 5,
+   "98,186,198": 6,
+   "150,214,220": 6,
    "176,255,236": 5,
    "228,246,246": 3
   },
-  "vast_bron": "auto_vast (maak_icoon.py): dichtstbijzijnde paletkleur per frontkleur; per kleur aan te passen"
+  "vast_bron": "auto_vast (maak_icoon.py): dichtstbijzijnde paletkleur per frontkleur; per kleur aan te passen",
+  "vast_hand": {
+   "98,186,198": 6,
+   "150,214,220": 6,
+   "24,236,210": 6,
+   "10,38,68": 14
+  }
  }
 }

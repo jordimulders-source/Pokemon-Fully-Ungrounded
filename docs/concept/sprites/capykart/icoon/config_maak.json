@@ -34,17 +34,21 @@
    "104,174,92": 4,
    "150,158,176": 2,
    "158,62,54": 10,
-   "190,102,64": 10,
+   "190,102,64": 6,
    "216,134,78": 6,
    "232,90,82": 10,
-   "236,166,108": 13,
+   "236,166,108": 7,
    "240,202,72": 8
   },
-  "vast_bron": "auto_vast (maak_icoon.py): dichtstbijzijnde paletkleur per frontkleur; per kleur aan te passen"
+  "vast_bron": "auto_vast (maak_icoon.py): dichtstbijzijnde paletkleur per frontkleur; per kleur aan te passen",
+  "vast_hand": {
+   "236,166,108": 7,
+   "190,102,64": 6
+  }
  },
  "afwerk": {
   "ruis_drempel": 0.5,
-  "ruis_zones": null,
+  "ruis_zones": [],
   "stip_vreemd": [],
   "omtrek_dekking": [
    0.2,
@@ -53,6 +57,7 @@
   "omtrek_rondes": 4,
   "oog_index": null,
   "fixes": "fixes.json",
-  "binnen": null
+  "binnen": null,
+  "ruis_reden": "ruis uit: met ruis per familie verdwijnen de binnenlijnen die kop/lijf scheiden (proef 15 dec, variant r0 beter)"
  }
 }

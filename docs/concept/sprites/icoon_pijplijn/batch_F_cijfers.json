@@ -1,0 +1,79 @@
+{
+ "Baltoy (regional)": {
+  "cijfer": 6
+ },
+ "Sputnot": {
+  "cijfer": 6
+ },
+ "Sputnot|model": {
+  "cijfer": 5.5,
+  "icoon": "satelliet_lijn/fase1/icoon/mk1_model/icon.png",
+  "reden": "Gemini-model h3_v2_a via o_naar_icoon: kleiner (19 hoog), oog vervaagt; route F gekozen"
+ },
+ "Claydol (regional)": {
+  "cijfer": 6.5
+ },
+ "DJ Rotom": {
+  "cijfer": 6,
+  "reden": ""
+ },
+ "Regicosmo": {
+  "cijfer": 6
+ },
+ "Regiaqua": {
+  "cijfer": 5.5,
+  "reden": "platte blauwe kegel: draaikolkringen en cyaan stippen weg; 7 meetpunten NEE"
+ },
+ "Orbiwatch": {
+  "cijfer": 5.5,
+  "reden": "zonnepanelen overheersen, oog klein"
+ },
+ "Cosmodome": {
+  "cijfer": 5,
+  "reden": "station wordt een paarse vlek, ogen bijna weg"
+ },
+ "Capykart": {
+  "cijfer": 5,
+  "reden": "capibarakop zonder oog, kart en lijf lopen in elkaar"
+ },
+ "Blobble": {
+  "cijfer": 5,
+  "reden": "gezicht (mond) verdwijnt, onderste lagen worden mozaiek"
+ },
+ "Wagogogon": {
+  "cijfer": 5,
+  "reden": "geest en wagon lopen in elkaar; gezicht klein"
+ },
+ "Solclipse (Solrock)": {
+  "cijfer": 5,
+  "reden": "gouden ring weg, gezicht nauwelijks leesbaar"
+ },
+ "Grainglass": {
+  "cijfer": 4.5,
+  "reden": "zandloper niet meer herkenbaar, bovenste bol weg"
+ },
+ "Rowmate": {
+  "cijfer": 4,
+  "reden": "kalebas-kano en yerba-ventje lopen in elkaar"
+ },
+ "Huacasa": {
+  "cijfer": 4,
+  "reden": "ramen (ogen) en deur verdwijnen; grijze steenmozaiek"
+ },
+ "Errorlog": {
+  "cijfer": 4,
+  "reden": "grijns en ogen zijn 1-px glitchdetail; alleen grijze vlek blijft"
+ },
+ "Malhydra": {
+  "cijfer": 4,
+  "reden": "vijf koppen met 1-px grijnzen; alleen grijze vlek blijft"
+ },
+ "Missingraph.": {
+  "cijfer": 4,
+  "reden": "glitchbanen worden een grijze vlek"
+ },
+ "Scrapstack": {
+  "cijfer": 3.5,
+  "reden": "schroothoop wordt bruin-grijze mozaiek, schoorsteen met ogen weg"
+ }
+}

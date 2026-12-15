@@ -29,7 +29,7 @@ OK   omlijning = index 15 (in-game icon.png) | 1.00
 NEE  binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.064
 OK   niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.04
 OK   rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 52.8
-OK   kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 21
+OK   kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 22
 OK   frame 2: voeten op dezelfde rij | 29 -> 29
 OK   frame 2: bovenkant hooguit 2 px verschoven | 1
 NEE  frame 2: 10-50% anders (kleine handeling) | 0.08

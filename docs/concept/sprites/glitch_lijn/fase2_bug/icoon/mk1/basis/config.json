@@ -4,11 +4,11 @@
  "model": null,
  "uit": "docs/concept/sprites/glitch_lijn/fase2_bug/icoon/mk1/basis",
  "kop": [
-  33,
-  32,
-  10
+  34,
+  29,
+  9
  ],
- "m": 1.3,
+ "m": 1.4,
  "R_x": 2.0,
  "ogen": [],
  "dekking": 0.4,

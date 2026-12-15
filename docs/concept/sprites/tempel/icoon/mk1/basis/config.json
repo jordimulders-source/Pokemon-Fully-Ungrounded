@@ -23,8 +23,8 @@
    "48,44,38": 15,
    "66,60,72": 14,
    "66,90,54": 4,
-   "82,78,68": 14,
-   "92,86,94": 14,
+   "82,78,68": 1,
+   "92,86,94": 1,
    "110,138,70": 4,
    "120,114,114": 1,
    "150,144,136": 1,
@@ -34,6 +34,10 @@
    "232,152,48": 9,
    "255,216,112": 10
   },
-  "vast_bron": "auto_vast (maak_icoon.py): dichtstbijzijnde paletkleur per frontkleur; per kleur aan te passen"
+  "vast_bron": "auto_vast (maak_icoon.py): dichtstbijzijnde paletkleur per frontkleur; per kleur aan te passen",
+  "vast_hand": {
+   "92,86,94": 1,
+   "82,78,68": 1
+  }
  }
 }

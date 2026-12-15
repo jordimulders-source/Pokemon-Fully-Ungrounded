@@ -34,14 +34,19 @@
    "134,194,192": 13,
    "138,90,156": 9,
    "138,114,165": 8,
-   "170,158,222": 8,
-   "172,158,195": 8,
-   "196,146,204": 8,
+   "170,158,222": 2,
+   "172,158,195": 2,
+   "196,146,204": 2,
    "198,191,217": 2,
    "226,225,238": 3,
    "255,255,255": 3
   },
-  "vast_bron": "auto_vast (maak_icoon.py): dichtstbijzijnde paletkleur per frontkleur; per kleur aan te passen"
+  "vast_bron": "auto_vast (maak_icoon.py): dichtstbijzijnde paletkleur per frontkleur; per kleur aan te passen",
+  "vast_hand": {
+   "170,158,222": 2,
+   "196,146,204": 2,
+   "172,158,195": 2
+  }
  },
  "afwerk": {
   "ruis_drempel": 0.5,

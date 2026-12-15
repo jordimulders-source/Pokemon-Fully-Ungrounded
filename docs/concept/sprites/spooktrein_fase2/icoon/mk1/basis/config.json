@@ -4,11 +4,11 @@
  "model": null,
  "uit": "docs/concept/sprites/spooktrein_fase2/icoon/mk1/basis",
  "kop": [
-  39,
-  17,
-  8
+  38,
+  14,
+  9
  ],
- "m": 1.35,
+ "m": 1.4,
  "R_x": 2.0,
  "ogen": [],
  "dekking": 0.4,

@@ -49,11 +49,15 @@
    "116,70,142": 9,
    "150,138,186": 8,
    "156,100,182": 9,
-   "170,158,222": 8,
-   "206,198,228": 8,
+   "170,158,222": 2,
+   "206,198,228": 2,
    "248,248,252": 3
   },
-  "vast_bron": "auto_vast (maak_icoon.py): dichtstbijzijnde paletkleur per frontkleur; per kleur aan te passen"
+  "vast_bron": "auto_vast (maak_icoon.py): dichtstbijzijnde paletkleur per frontkleur; per kleur aan te passen",
+  "vast_hand": {
+   "206,198,228": 2,
+   "170,158,222": 2
+  }
  },
  "afwerk": {
   "ruis_drempel": 0.5,

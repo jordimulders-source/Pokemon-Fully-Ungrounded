@@ -4,24 +4,24 @@
  "model": null,
  "uit": "docs/concept/sprites/dj_rotom/icoon/mk1",
  "kop": [
-  28,
+  26,
   36,
-  7
+  8
  ],
  "m": 1.35,
  "R_x": 2.0,
  "ogen": [
   [
-   32,
-   23,
-   4,
-   4
+   31,
+   18,
+   6,
+   6
   ],
   [
-   32,
    31,
-   4,
-   4
+   27,
+   6,
+   6
   ]
  ],
  "dekking": 0.4,
@@ -32,9 +32,9 @@
   "donker_marge": 90,
   "vast": {
    "16,16,16": 15,
-   "24,32,49": 15,
+   "24,32,49": 14,
    "49,213,148": 13,
-   "57,65,90": 9,
+   "57,65,90": 1,
    "57,148,164": 13,
    "65,164,123": 13,
    "115,205,213": 13,
@@ -47,7 +47,11 @@
    "248,168,128": 7,
    "248,248,248": 3
   },
-  "vast_bron": "auto_vast (maak_icoon.py): dichtstbijzijnde paletkleur per frontkleur; per kleur aan te passen"
+  "vast_bron": "auto_vast (maak_icoon.py): dichtstbijzijnde paletkleur per frontkleur; per kleur aan te passen",
+  "vast_hand": {
+   "24,32,49": 14,
+   "57,65,90": 1
+  }
  },
  "afwerk": {
   "ruis_drempel": 0.5,

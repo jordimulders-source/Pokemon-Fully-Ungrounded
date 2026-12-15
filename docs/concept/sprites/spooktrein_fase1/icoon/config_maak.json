@@ -4,11 +4,11 @@
  "model": null,
  "uit": "docs/concept/sprites/spooktrein_fase1/icoon/mk1",
  "kop": [
-  21,
-  26,
-  7
+  22,
+  25,
+  6
  ],
- "m": 1.35,
+ "m": 1.5,
  "R_x": 2.0,
  "ogen": [
   [
@@ -28,8 +28,8 @@
    "30,23,14": 15,
    "54,51,43": 14,
    "67,52,37": 14,
-   "78,74,68": 14,
-   "95,75,58": 14,
+   "78,74,68": 1,
+   "95,75,58": 6,
    "123,121,117": 1,
    "134,101,74": 6,
    "163,155,147": 2,
@@ -38,11 +38,15 @@
    "216,200,176": 2,
    "240,232,216": 3
   },
-  "vast_bron": "auto_vast (maak_icoon.py): dichtstbijzijnde paletkleur per frontkleur; per kleur aan te passen"
+  "vast_bron": "auto_vast (maak_icoon.py): dichtstbijzijnde paletkleur per frontkleur; per kleur aan te passen",
+  "vast_hand": {
+   "95,75,58": 6,
+   "78,74,68": 1
+  }
  },
  "afwerk": {
   "ruis_drempel": 0.5,
-  "ruis_zones": null,
+  "ruis_zones": [],
   "stip_vreemd": [],
   "omtrek_dekking": [
    0.2,
@@ -51,6 +55,7 @@
   "omtrek_rondes": 4,
   "oog_index": null,
   "fixes": "fixes.json",
-  "binnen": null
+  "binnen": null,
+  "ruis_reden": "ruis uit: met ruis per familie verdwijnen de binnenlijnen die kop/lijf scheiden (proef 15 dec, variant r0 beter)"
  }
 }

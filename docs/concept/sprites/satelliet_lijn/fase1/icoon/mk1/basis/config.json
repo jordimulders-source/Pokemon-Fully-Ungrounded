@@ -32,10 +32,13 @@
    "140,126,194": 8,
    "140,204,200": 13,
    "168,118,202": 8,
-   "184,174,226": 8,
+   "184,174,226": 2,
    "226,220,244": 3,
    "255,255,255": 3
   },
-  "vast_bron": "auto_vast (maak_icoon.py): dichtstbijzijnde paletkleur per frontkleur; per kleur aan te passen"
+  "vast_bron": "auto_vast (maak_icoon.py): dichtstbijzijnde paletkleur per frontkleur; per kleur aan te passen",
+  "vast_hand": {
+   "184,174,226": 2
+  }
  }
 }

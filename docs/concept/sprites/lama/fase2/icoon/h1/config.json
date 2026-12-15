@@ -1,0 +1,18 @@
+{
+ "front": "docs/concept/sprites/lama/fase2/af/lama.png",
+ "model": "docs/concept/sprites/lama/fase2/icoon/gemini/h_p2a.png",
+ "uit": "docs/concept/sprites/lama/fase2/icoon/h1",
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5: hoofdkleur tan/bruine vacht 7/6 + rode deken 10/13 (zelfde keuze als route 2 r4)"
+ },
+ "omlijn_uniform": true,
+ "ogen": [
+  [
+   15,
+   6,
+   2,
+   4
+  ]
+ ]
+}

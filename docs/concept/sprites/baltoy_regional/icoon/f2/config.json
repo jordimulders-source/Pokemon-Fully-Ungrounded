@@ -1,0 +1,40 @@
+{
+ "soort": "Baltoy (regional)",
+ "front": "docs/concept/sprites/baltoy_regional/af/baltoy_regional.png",
+ "model": null,
+ "uit": "docs/concept/sprites/baltoy_regional/icoon/f2",
+ "kop": [
+  31,
+  37,
+  10
+ ],
+ "m": 1.2,
+ "ogen": [
+  [
+   37,
+   23,
+   5,
+   12
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 2,
+  "donker_marge": 90,
+  "pal_reden": "pal2 (zelfde als de in-game Baltoy, icon.png): beige steen 7 licht / grijs 2 midden / 1-14 schaduw, rode oogboog 10",
+  "vast": {
+   "246,240,222": 3,
+   "230,222,198": 7,
+   "212,202,176": 7,
+   "196,186,162": 7,
+   "178,168,146": 2,
+   "154,145,128": 2,
+   "128,120,110": 1,
+   "104,97,92": 1,
+   "80,72,70": 14,
+   "40,32,36": 15,
+   "220,90,86": 10,
+   "240,140,124": 10,
+   "166,52,60": 10
+  }
+ }
+}

@@ -39,6 +39,7 @@ def fit(g,n):
 gx=np.abs(np.diff(a,axis=1)).sum(2).sum(0); gy=np.abs(np.diff(a,axis=0)).sum(2).sum(1)
 if a.shape[0]<=160: px=py=1.0   # model is al natief
 else: px,py=fit(gx,a.shape[1]),fit(gy,a.shape[0])
+if cfg.get('pitch'): px=py=float(cfg['pitch'])   # override als fit() een veelvoud kiest (Scrapstack: 16x31,95)
 def centra(p,n,g):
     best=max(np.arange(0,p,0.25),key=lambda ph:g[np.clip(np.round(np.arange(ph,n-1,p)).astype(int),0,len(g)-1)].mean())
     return np.arange(best+p/2+0.5,n,p)

@@ -1,0 +1,30 @@
+{
+ "front": "docs/concept/sprites/alpaca/af/palpaca.png",
+ "model": "docs/concept/sprites/alpaca/icoon/gemini/h_a.png",
+ "uit": "docs/concept/sprites/alpaca/icoon/h2",
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0: hoofdkleur witte wol -> wit 3 / grijs 2 / warm grijs 1; rode kwastjes en schoenen -> rood 6; kraaltjes teal 13",
+  "vast": {
+   "120,109,91": 1,
+   "125,97,75": 1,
+   "88,78,68": 14,
+   "224,72,74": 6,
+   "197,63,58": 6,
+   "158,43,50": 6,
+   "143,46,58": 6,
+   "83,23,28": 15,
+   "69,28,30": 15
+  }
+ },
+ "omlijn_uniform": true,
+ "ogen": [
+  [
+   13,
+   7,
+   3,
+   4
+  ]
+ ],
+ "k": 2.0
+}

@@ -170,3 +170,5 @@ Telling op wat besloten of positief ontvangen is (`REGIO.md`, `DUNGEONS.md`, `ID
 
 ## 9. Regiokaart v4 (9 dec)
 `regiokaart4_namen.png` / `regiokaart4.png` (`tools/concept/regiokaart4.py`): vorm van v3, plaatsen en routes volgens §8, korte werktitels in plaats van echte namen (Jordi: "Ja, maak regiokaart v4. De nieuwe dungeons mag je ergens neerzetten maar zijn eigenlijk nog onbepaald. Stedennamen aanpassen maar houd het kort"). Nieuwe dungeons met * = voorlopig neergezet. Gyms: Startstad (geen gym), 1 Zoutvlakte, 2 Sneeuwbergen, 3 Woestijndorp, 4 Ruïnestad, 5 Havenstad, 6 Strandstad, 7 Smeltkroes, 8 Diepe jungle, League. De spooktrein rijdt over het oude spoor (rails); de trein Uyuni–Oruro–La Paz uit v3 is eruit.
+
+Reactie Jordi (15 dec): "Ik vind dit een best goede basis, mooie startlocatie ook" ("als in waar op de map"): Startstad op (20,9), midden op de hoogvlakte.

@@ -29,47 +29,48 @@ Ingrepen (automatisch, gelogd):
   C1-pixels zonder eigen frontmonsters: 8 (monsters van de dichtstbijzijnde buur)
   ruis (11,8): 15 -> 1 (donker in front 0.38 < 0.5)
   ruis (12,8): 14 -> 1 (donker in front 0.33 < 0.5)
-  ruis (9,12): 14 -> 8 (donker in front 0.42 < 0.5)
-  ruis (8,13): 14 -> 8 (donker in front 0.33 < 0.5)
-  ruis (15,13): 14 -> 9 (donker in front 0.33 < 0.5)
-  ruis (16,13): 14 -> 9 (donker in front 0.33 < 0.5)
+  ruis (9,12): 14 -> 2 (donker in front 0.42 < 0.5)
+  ruis (8,13): 14 -> 2 (donker in front 0.33 < 0.5)
+  ruis (15,13): 14 -> 3 (donker in front 0.33 < 0.5)
+  ruis (16,13): 14 -> 3 (donker in front 0.33 < 0.5)
   ruis (24,13): 15 -> 1 (donker in front 0.33 < 0.5)
-  ruis (6,14): 14 -> 8 (donker in front 0.34 < 0.5)
-  ruis (7,14): 14 -> 8 (donker in front 0.39 < 0.5)
-  ruis (11,14): 14 -> 8 (donker in front 0.44 < 0.5)
-  ruis (14,14): 14 -> 9 (donker in front 0.33 < 0.5)
-  ruis (18,14): 14 -> 8 (donker in front 0.31 < 0.5)
-  ruis (7,15): 14 -> 8 (donker in front 0.33 < 0.5)
-  ruis (9,15): 14 -> 9 (donker in front 0.33 < 0.5)
-  ruis (11,15): 14 -> 8 (donker in front 0.44 < 0.5)
-  ruis (14,15): 14 -> 9 (donker in front 0.33 < 0.5)
-  ruis (16,15): 14 -> 9 (donker in front 0.33 < 0.5)
+  ruis (6,14): 14 -> 2 (donker in front 0.34 < 0.5)
+  ruis (7,14): 14 -> 2 (donker in front 0.39 < 0.5)
+  ruis (11,14): 14 -> 2 (donker in front 0.44 < 0.5)
+  ruis (14,14): 14 -> 3 (donker in front 0.33 < 0.5)
+  ruis (18,14): 14 -> 2 (donker in front 0.31 < 0.5)
+  ruis (7,15): 14 -> 2 (donker in front 0.33 < 0.5)
+  ruis (9,15): 14 -> 3 (donker in front 0.33 < 0.5)
+  ruis (11,15): 14 -> 2 (donker in front 0.44 < 0.5)
+  ruis (14,15): 14 -> 3 (donker in front 0.33 < 0.5)
+  ruis (16,15): 14 -> 3 (donker in front 0.33 < 0.5)
   ruis (23,15): 14 -> 10 (donker in front 0.44 < 0.5)
-  ruis (17,16): 14 -> 8 (donker in front 0.31 < 0.5)
-  ruis (18,16): 14 -> 8 (donker in front 0.31 < 0.5)
-  ruis (11,17): 14 -> 8 (donker in front 0.33 < 0.5)
+  ruis (17,16): 14 -> 2 (donker in front 0.31 < 0.5)
+  ruis (18,16): 14 -> 2 (donker in front 0.31 < 0.5)
+  ruis (11,17): 14 -> 2 (donker in front 0.33 < 0.5)
   ruis (12,18): 14 -> 1 (donker in front 0.36 < 0.5)
-  ruis (13,18): 14 -> 8 (donker in front 0.33 < 0.5)
-  ruis (5,19): 15 -> 8 (donker in front 0.35 < 0.5)
-  ruis (12,19): 14 -> 8 (donker in front 0.31 < 0.5)
-  ruis (5,20): 14 -> 8 (donker in front 0.33 < 0.5)
-  ruis (4,21): 14 -> 8 (donker in front 0.33 < 0.5)
-  ruis (12,21): 15 -> 8 (donker in front 0.39 < 0.5)
-  ruis (19,22): 14 -> 8 (donker in front 0.44 < 0.5)
-  ruis (25,22): 14 -> 8 (donker in front 0.33 < 0.5)
-  ruis (12,23): 14 -> 8 (donker in front 0.47 < 0.5)
-  ruis (21,23): 14 -> 8 (donker in front 0.44 < 0.5)
-  ruis (10,24): 14 -> 8 (donker in front 0.31 < 0.5)
-  ruis (19,24): 14 -> 8 (donker in front 0.33 < 0.5)
-  ruis (25,24): 14 -> 8 (donker in front 0.33 < 0.5)
-  ruis (17,25): 14 -> 8 (donker in front 0.42 < 0.5)
-  ruis (12,26): 14 -> 8 (donker in front 0.33 < 0.5)
-  losse stip (18,15): 14 -> 8 (donker in front 0.50, geen donkere buur)
-  losse stip (11,16): 14 -> 8 (donker in front 0.72, geen donkere buur)
-  losse stip (26,23): 14 -> 8 (donker in front 0.61, geen donkere buur)
-  losse stip (14,27): 14 -> 8 (donker in front 0.67, geen donkere buur)
+  ruis (13,18): 14 -> 2 (donker in front 0.33 < 0.5)
+  ruis (5,19): 15 -> 1 (donker in front 0.35 < 0.5)
+  ruis (12,19): 14 -> 1 (donker in front 0.31 < 0.5)
+  ruis (5,20): 14 -> 1 (donker in front 0.33 < 0.5)
+  ruis (4,21): 14 -> 2 (donker in front 0.33 < 0.5)
+  ruis (12,21): 15 -> 2 (donker in front 0.39 < 0.5)
+  ruis (19,22): 14 -> 2 (donker in front 0.44 < 0.5)
+  ruis (25,22): 14 -> 2 (donker in front 0.33 < 0.5)
+  ruis (12,23): 14 -> 2 (donker in front 0.47 < 0.5)
+  ruis (21,23): 14 -> 1 (donker in front 0.44 < 0.5)
+  ruis (10,24): 14 -> 1 (donker in front 0.31 < 0.5)
+  ruis (19,24): 14 -> 1 (donker in front 0.33 < 0.5)
+  ruis (25,24): 14 -> 1 (donker in front 0.33 < 0.5)
+  ruis (17,25): 14 -> 1 (donker in front 0.42 < 0.5)
+  ruis (12,26): 14 -> 2 (donker in front 0.33 < 0.5)
+  losse stip (18,15): 14 -> 2 (donker in front 0.50, geen donkere buur)
+  losse stip (11,16): 14 -> 2 (donker in front 0.72, geen donkere buur)
+  losse stip (8,18): 14 -> 1 (donker in front 0.75, geen donkere buur)
+  losse stip (26,23): 14 -> 1 (donker in front 0.61, geen donkere buur)
+  losse stip (14,27): 14 -> 1 (donker in front 0.67, geen donkere buur)
 
-Totaal: 42 pixels gewijzigd t.o.v. de basis
+Totaal: 43 pixels gewijzigd t.o.v. de basis
 
 icoon_check.py:
 OK   formaat 32x64, modus P | (32, 64) P
@@ -81,12 +82,12 @@ OK   midden x 14.5-16.5 | 15.0
 OK   kleuren 6-11 | 6
 OK   omlijning dicht (>=95% randpixels donker) | 1.00
 OK   omlijning = index 15 (in-game icon.png) | 1.00
-OK   binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.135
+OK   binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.133
 OK   niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.08
 OK   rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 48.3
-OK   kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 22
+OK   kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 29
 OK   frame 2: voeten op dezelfde rij | 29 -> 29
 OK   frame 2: bovenkant hooguit 2 px verschoven | 1
-OK   frame 2: 10-50% anders (kleine handeling) | 0.10
+OK   frame 2: 10-50% anders (kleine handeling) | 0.11
 OK   pose = front (silhouet-IoU >= 0.55) | 0.90
 17/17 automatisch; handmatig: zie EISEN_ICOON.md punt 2

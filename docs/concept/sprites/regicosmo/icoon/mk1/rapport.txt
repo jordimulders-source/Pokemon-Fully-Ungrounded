@@ -14,7 +14,7 @@ Ingrepen (automatisch, gelogd):
   los weg (6,18)
   los weg (13,19)
   variant: hoogte 20, fase (0.5, 0), k 2.30 (bron front)
-  omlijning: 63 randpixels -> 15
+  omlijning: 64 randpixels -> 15
 
 --- afwerking (gemeten tegen de front of gelogde pixelfix) ---
   ruis (27,16): 14 -> 1 (donker in front 0.48 < 0.5)
@@ -31,13 +31,13 @@ OK   hoogte past bij fronthoogte (±3) | 20 (doel ±21, front 46)
 OK   breedte 16-27 | 27
 OK   onderkant y 27-30 | 29
 OK   midden x 14.5-16.5 | 15.0
-OK   kleuren 6-11 | 10
+OK   kleuren 6-11 | 9
 OK   omlijning dicht (>=95% randpixels donker) | 1.00
 OK   omlijning = index 15 (in-game icon.png) | 1.00
-NEE  binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.040
+NEE  binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.051
 OK   niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.19
 NEE  rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 38.1
-OK   kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 11
+OK   kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 10
 OK   frame 2: voeten op dezelfde rij | 29 -> 29
 OK   frame 2: bovenkant hooguit 2 px verschoven | 1
 OK   frame 2: 10-50% anders (kleine handeling) | 0.10

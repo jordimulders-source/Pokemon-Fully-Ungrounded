@@ -32,9 +32,9 @@ OK   omlijning = index 15 (in-game icon.png) | 1.00
 OK   binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.236
 OK   niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.08
 OK   rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 48.3
-OK   kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 23
+OK   kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 29
 OK   frame 2: voeten op dezelfde rij | 29 -> 29
 OK   frame 2: bovenkant hooguit 2 px verschoven | 1
-OK   frame 2: 10-50% anders (kleine handeling) | 0.10
+OK   frame 2: 10-50% anders (kleine handeling) | 0.11
 OK   pose = front (silhouet-IoU >= 0.55) | 0.90
 17/17 automatisch; handmatig: zie EISEN_ICOON.md punt 2

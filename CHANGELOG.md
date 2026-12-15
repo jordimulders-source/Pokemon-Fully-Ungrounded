@@ -4382,3 +4382,8 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1053] - Reactie op regiokaart v4 (15 dec)
 - `MAPPING.md` §9: Jordi vindt v4 "een best goede basis, mooie startlocatie ook" (de plek op de kaart).
+
+### [v0.0.1054] - Regiokaart v5: gekrompen naar de maat van de game (15 dec)
+- v4 (48×28) past niet op het GBA-scherm; de kaart in de game is 28×15 vakken. Jordi: "liever krimpen voor het overzicht".
+- `tools/concept/regiokaart5.py` → `docs/concept/regiokaart5.png` en `regiokaart5_namen.png`: vormen blijven in v4-coördinaten en worden ongelijkmatig omgerekend (begin houdt meer ruimte); plekken en routes met de hand op het raster; Galápagos vergroot; legenda v5.
+- `MAPPING.md` §10 (wat nog nodig is voor de game), `REGIO.md`, Stand van zaken.

@@ -1,0 +1,40 @@
+{
+ "model": "docs/concept/sprites/spooktrein_fase1/icoon/gemini/r1.png",
+ "uit": "docs/concept/sprites/spooktrein_fase1/icoon/v1",
+ "h": 20,
+ "kleuren": 10,
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5: roest bruin 6/7, staal grijs 1/2, hout",
+  "donker_marge": 90,
+  "vast": {
+   "240,232,216": 3,
+   "216,200,176": 7,
+   "179,155,135": 7,
+   "170,135,105": 6,
+   "163,155,147": 2,
+   "134,101,74": 6,
+   "123,121,117": 1,
+   "95,75,58": 6,
+   "78,74,68": 14,
+   "67,52,37": 14,
+   "54,51,43": 15,
+   "30,23,14": 15
+  }
+ },
+ "ref": "docs/concept/sprites/spooktrein_fase1/af/spooktrein_fase1.png",
+ "fixes": [
+  [
+   11,
+   14,
+   3,
+   "linkeroog: lichte oogvlek in de schoorsteenopening (model r1: twee lichte ogen onderin de opening)"
+  ],
+  [
+   13,
+   14,
+   3,
+   "rechteroog: idem"
+  ]
+ ]
+}

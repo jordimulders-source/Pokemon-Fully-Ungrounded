@@ -1,0 +1,29 @@
+{
+ "model": "docs/concept/sprites/lama/fase2/icoon/gemini/h_p2a.png",
+ "uit": "docs/concept/sprites/lama/fase2/icoon/v1",
+ "h": 23,
+ "kleuren": 10,
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5: tan/bruine vacht 7/6, rode deken 10",
+  "donker_marge": 90,
+  "vast": {
+   "251,222,98": 9,
+   "244,234,226": 3,
+   "238,192,140": 7,
+   "217,157,102": 7,
+   "179,114,75": 6,
+   "135,81,53": 6,
+   "105,60,37": 14,
+   "206,83,77": 10,
+   "166,54,59": 10,
+   "115,34,42": 10,
+   "55,21,22": 15,
+   "56,106,61": 4,
+   "58,84,144": 11,
+   "87,82,86": 14,
+   "129,118,117": 1
+  }
+ },
+ "ref": "docs/concept/sprites/lama/fase2/af/lama.png"
+}

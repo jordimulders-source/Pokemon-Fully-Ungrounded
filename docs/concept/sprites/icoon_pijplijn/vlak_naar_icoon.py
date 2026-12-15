@@ -1,0 +1,48 @@
+"""Icoon = vlakverkleining van het model (Jordi 15 dec, §0 nr. 39: vorm en volume van het model moeten blijven).
+Geen 'donker wint', geen verdikken, geen varianten op rondheid: die vervormden het silhouet (Scrapstack, Baltoy).
+1. model zonder achtergrond, bijgesneden; 2. BOX-verkleining naar de icoonhoogte (elk icoonpixel = gemiddelde van
+zijn vlak in het model, dus licht/schaduw blijft); 3. kwantiseren naar `kleuren` (mediaan-snede) en met kleur.py
+naar het icoonpalet (palet met de hand, `pal` + `pal_reden`); 4. rand van het silhouet index 15; 5. frame 2 (frame2.py).
+python3 vlak_naar_icoon.py <config.json>
+config: {"model", "uit", "h": 21, "kleuren": 10, "alfa": 0.5, "kleurcfg": {"pal": n, "pal_reden": "...", ...}, "crop": [x0,y0,x1,y1]}"""
+import os, sys, json, numpy as np
+from PIL import Image
+H_ = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H_); import kleur, frame2
+R = os.path.abspath(H_ + '/../../../..') + '/'
+cfg = json.load(open(sys.argv[1])); U = R + cfg['uit'] + '/'; os.makedirs(U, exist_ok=True)
+kc = cfg['kleurcfg']; assert isinstance(kc.get('pal'), int) and kc.get('pal_reden'), 'pal + pal_reden verplicht'
+m = Image.open(R + cfg['model']).convert('RGBA')
+if cfg.get('crop'): m = m.crop(tuple(cfg['crop']))
+a = np.array(m)
+if a[..., 3].min() == 255:   # geen alfa: achtergrond = kleur van de hoek, alleen het aaneengesloten deel vanaf de rand
+    from scipy import ndimage
+    bg = np.abs(a[..., :3].astype(int) - a[0, 0, :3]).sum(2) < 40
+    lab, _ = ndimage.label(bg); rand = set(np.unique(np.r_[lab[0], lab[-1], lab[:, 0], lab[:, -1]])) - {0}
+    a[np.isin(lab, list(rand)), 3] = 0
+m = Image.fromarray(a); m = m.crop(m.getbbox())
+h = int(cfg['h']); w = max(1, round(m.width * h / m.height))
+# BOX op voorvermenigvuldigde kleur, zodat de achtergrond niet in de randkleur lekt
+pm = np.array(m).astype(float); al = pm[..., 3:] / 255; pm[..., :3] *= al
+s = np.array(Image.fromarray(pm.astype(np.uint8)).resize((w, h), Image.BOX)).astype(float)
+s_al = np.array(Image.fromarray((al[..., 0] * 255).astype(np.uint8)).resize((w, h), Image.BOX)).astype(float) / 255
+vol = s_al >= cfg.get('alfa', 0.5)
+rgb = np.where(vol[..., None], s[..., :3] / np.maximum(s_al[..., None], 1e-3), 0).clip(0, 255).astype(np.uint8)
+q = Image.fromarray(rgb).quantize(cfg.get('kleuren', 10), method=Image.MEDIANCUT, dither=0).convert('RGB')
+if cfg.get('ref'):   # elk pixel naar de dichtstbijzijnde kleur van de front (kwantiseren als onderlaag, GEMINI.md); kleurcfg.vast per frontkleur
+    fa = np.array(Image.open(R + cfg['ref']).convert('RGBA'))[:64]; fp = np.unique(fa[..., :3][fa[..., 3] > 0], axis=0)
+    fl = kleur.lab(fp); ql = kleur.lab(rgb.reshape(-1, 3)).reshape(-1, 3)
+    q = Image.fromarray(fp[((ql[:, None, :] - fl[None]) ** 2).sum(2).argmin(1)].reshape(rgb.shape).astype(np.uint8))
+rgba = np.dstack([np.array(q), np.where(vol, 255, 0).astype(np.uint8)])
+idx, PAL, krap = kleur.vertaal(rgba, kc); idx = idx.astype(int); idx[~vol] = 0
+# rand: elk silhouetpixel met een lege 4-buur wordt 15
+p = np.pad(vol, 1); rand = vol & ~(p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]); idx[rand] = 15
+for x, y, v, r in cfg.get('fixes', []): idx[y, x] = v
+f1 = np.zeros((32, 32), np.uint8); oy = cfg.get('onder', 29) + 1 - h; ox = (32 - w) // 2
+f1[oy:oy + h, ox:ox + w] = idx
+out = Image.fromarray(np.vstack([f1, frame2.maak(f1)]), 'P'); P = kleur.lpal(PAL)
+pal = [int(v) for c in P for v in c]; out.putpalette(pal); out.save(U + 'icon.png', transparency=0)
+fr = [Image.fromarray(f, 'P') for f in (f1, frame2.maak(f1))]
+for f in fr: f.putpalette(pal)
+fr[0].save(U + 'icon_anim.gif', save_all=True, append_images=[fr[1]], duration=400, loop=0, transparency=0, disposal=2)
+open(U + 'rapport.txt', 'w').write(f"vlak_naar_icoon: model {cfg['model']}, {w}x{h}, pal{PAL} ({kc['pal_reden']})\n{krap}\n")
+print(f'{w}x{h} pal{PAL}')

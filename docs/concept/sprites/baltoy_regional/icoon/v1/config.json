@@ -1,0 +1,33 @@
+{
+ "model": "docs/concept/sprites/baltoy_regional/af/baltoy_regional.png",
+ "uit": "docs/concept/sprites/baltoy_regional/icoon/v1",
+ "h": 18,
+ "kleuren": 10,
+ "kleurcfg": {
+  "pal": 2,
+  "pal_reden": "pal2 (in-game Baltoy): beige steen 7/6, grijs, rode boog 10",
+  "donker_marge": 90,
+  "vast": {
+   "246,240,222": 3,
+   "230,222,198": 7,
+   "212,202,176": 7,
+   "196,186,162": 7,
+   "178,168,146": 2,
+   "154,145,128": 2,
+   "128,120,110": 1,
+   "104,97,92": 1,
+   "80,72,70": 14,
+   "40,32,36": 15,
+   "220,90,86": 10,
+   "240,140,124": 10,
+   "166,52,60": 10
+  }
+ },
+ "crop": [
+  0,
+  0,
+  64,
+  64
+ ],
+ "ref": "docs/concept/sprites/baltoy_regional/af/baltoy_regional.png"
+}

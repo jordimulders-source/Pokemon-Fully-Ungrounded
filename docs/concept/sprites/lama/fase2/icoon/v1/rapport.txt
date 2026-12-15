@@ -1,0 +1,13 @@
+vlak_naar_icoon: model docs/concept/sprites/lama/fase2/icoon/gemini/h_p2a.png, 21x23, pal5 (pal5: tan/bruine vacht 7/6, rode deken 10)
+palet pal5; fout per palet: pal0=0.0 pal1=0.0 pal2=0.0 pal3=0.0 pal4=0.0 pal5=0.0
+    238,192,140 ( 20 px) -> vast       idx  7 238,197,139
+    217,157,102 ( 57 px) -> vast       idx  7 238,197,139
+     179,114,75 ( 44 px) -> vast       idx  6 180,131,90
+    129,118,117 (  8 px) -> vast       idx  1 123,123,123
+      135,81,53 ( 52 px) -> vast       idx  6 180,131,90
+      166,54,59 ( 23 px) -> vast       idx 10 213,98,65
+      56,106,61 (  3 px) -> vast       idx  4 123,156,74
+       87,82,86 (  1 px) -> vast       idx 14 98,98,90
+      105,60,37 ( 23 px) -> vast       idx 14 98,98,90
+      115,34,42 ( 38 px) -> vast       idx 10 213,98,65
+       55,21,22 (  4 px) -> vast       idx 15 65,65,65

@@ -1,0 +1,14 @@
+vlak_naar_icoon: model docs/concept/sprites/alpaca/icoon/gemini/h_a.png, 16x22, pal0 (pal0: witte wol 3/2/1, rode schoenen 6, kraaltjes teal 13)
+palet pal0; fout per palet: pal0=0.0 pal1=0.0 pal2=0.0 pal3=0.0 pal4=0.0 pal5=0.0
+    255,253,245 ( 25 px) -> vast       idx  3 255,255,255
+    238,231,210 ( 67 px) -> vast       idx  3 255,255,255
+    210,200,174 ( 27 px) -> vast       idx  2 189,189,189
+    222,160,164 (  2 px) -> vast       idx 11 255,180,164
+    176,163,138 ( 29 px) -> vast       idx  2 189,189,189
+    154,137,113 ( 11 px) -> vast       idx  1 131,131,115
+     124,112,92 ( 24 px) -> vast       idx  1 131,131,115
+      218,64,68 (  1 px) -> vast       idx  6 213,98,65
+      112,97,78 ( 15 px) -> vast       idx 14 98,98,90
+      158,36,56 (  9 px) -> vast       idx  6 213,98,65
+       52,44,36 (  2 px) -> vast       idx 15 65,65,65
+       84,24,34 (  5 px) -> vast       idx 15 65,65,65

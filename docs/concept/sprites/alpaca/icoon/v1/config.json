@@ -1,0 +1,29 @@
+{
+ "model": "docs/concept/sprites/alpaca/icoon/gemini/h_a.png",
+ "uit": "docs/concept/sprites/alpaca/icoon/v1",
+ "h": 22,
+ "kleuren": 10,
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0: witte wol 3/2/1, rode schoenen 6, kraaltjes teal 13",
+  "donker_marge": 90,
+  "vast": {
+   "255,253,245": 3,
+   "238,231,210": 3,
+   "210,200,174": 2,
+   "176,163,138": 2,
+   "154,137,113": 1,
+   "124,112,92": 1,
+   "112,97,78": 14,
+   "52,44,36": 15,
+   "218,64,68": 6,
+   "244,108,98": 6,
+   "158,36,56": 6,
+   "84,24,34": 15,
+   "222,160,164": 11,
+   "62,176,156": 13,
+   "236,206,100": 4
+  }
+ },
+ "ref": "docs/concept/sprites/alpaca/af/palpaca.png"
+}

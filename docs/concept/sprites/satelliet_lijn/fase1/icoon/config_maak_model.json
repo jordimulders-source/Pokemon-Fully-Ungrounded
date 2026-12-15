@@ -1,0 +1,19 @@
+{
+ "soort": "Sputnot",
+ "front": "docs/concept/sprites/satelliet_lijn/fase1/af/satelliet_fase1.png",
+ "model": "docs/concept/sprites/satelliet_lijn/fase1/icoon/gemini/h3_v2_a.png",
+ "uit": "docs/concept/sprites/satelliet_lijn/fase1/icoon/mk1_model",
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0: hoofdkleur wit/lichtgrijs bol 3/2 + violette antennes 8/9, teal oog 13",
+  "donker_marge": 90,
+  "vast": {}
+ },
+ "omlijn_uniform": true,
+ "verdik": {
+  "min": 3,
+  "marge": 1.15,
+  "uitsluit": []
+ },
+ "ogen": []
+}

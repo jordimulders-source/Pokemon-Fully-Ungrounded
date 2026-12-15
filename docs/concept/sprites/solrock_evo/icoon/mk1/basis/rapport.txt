@@ -1,0 +1,46 @@
+Solclipse (Solrock): icoon uit de front docs/concept/sprites/solrock_evo/af/solrock_evo.png
+Script: docs/concept/sprites/icoon_pijplijn/onderzoek_um1.py (onderzoek, geen productie). Niets getekend, geen Gemini.
+Kop-lens m 1.3 op [24, 34, 8] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 24x24, doel 24
+Palet pal5: pal5: hoofdkleur donkere stenen bol/stralen 14/paars 11/12, oranje gezicht 13, gouden ring geel 8/9
+
+Ingrepen (automatisch, gelogd):
+  los weg (4,3)
+  los weg (9,3)
+  los weg (22,3)
+  los weg (15,4)
+  los weg (16,4)
+  los weg (20,9)
+  los weg (20,10)
+  los weg (3,12)
+  los weg (23,14)
+  los weg (6,18)
+  los weg (13,20)
+  los weg (19,21)
+  los weg (9,22)
+  los weg (5,3)
+  los weg (9,4)
+  los weg (13,19)
+  los weg (18,21)
+  variant: hoogte 23, fase (0, 0.5), k 2.65 (bron front)
+  C1: +52 px buiten, 24 px lijn -> deelkleur
+  omlijning: 27 randpixels -> 15
+
+icoon_check.py:
+OK   formaat 32x64, modus P | (32, 64) P
+OK   palet = een icoonpalet (pal0-5) | pal[5]
+OK   hoogte past bij fronthoogte (±3) | 24 (doel ±24, front 61)
+OK   breedte 16-27 | 24
+OK   onderkant y 27-30 | 29
+OK   midden x 14.5-16.5 | 15.5
+OK   kleuren 6-11 | 7
+OK   omlijning dicht (>=95% randpixels donker) | 1.00
+OK   omlijning = index 15 (in-game icon.png) | 1.00
+NEE  binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.332
+OK   niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.05
+OK   rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 65.1
+OK   kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 17
+OK   frame 2: voeten op dezelfde rij | 29 -> 29
+OK   frame 2: bovenkant hooguit 2 px verschoven | 1
+NEE  frame 2: 10-50% anders (kleine handeling) | 0.10
+OK   pose = front (silhouet-IoU >= 0.55) | 0.74
+15/17 automatisch; handmatig: zie EISEN_ICOON.md punt 2

@@ -1,0 +1,45 @@
+Regicosmo: route F (route_f.py, recept Cryomet um2). Niets getekend, geen Gemini.
+Config: docs/concept/sprites/regicosmo/icoon/config_maak.json
+Palet pal0: pal0: hoofdkleur oranje planeet 6/7 + roze 10/11 lichte kant, maan lichtblauw 12, rotsen grijs/14
+Start recht/trapjes 0.19/38, eind 0.19/38
+
+--- basis (onderzoek_um1.py) ---
+Regicosmo: icoon uit de front docs/concept/sprites/regicosmo/af/regicosmo.png
+Script: docs/concept/sprites/icoon_pijplijn/onderzoek_um1.py (onderzoek, geen productie). Niets getekend, geen Gemini.
+Kop-lens m 1.0 op [30, 34, 10] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 27x20, doel 21
+Palet pal0: pal0: hoofdkleur oranje planeet 6/7 + roze 10/11 lichte kant, maan lichtblauw 12, rotsen grijs/14
+
+Ingrepen (automatisch, gelogd):
+  los weg (19,12)
+  los weg (6,18)
+  los weg (13,19)
+  variant: hoogte 20, fase (0.5, 0), k 2.30 (bron front)
+  omlijning: 63 randpixels -> 15
+
+--- afwerking (gemeten tegen de front of gelogde pixelfix) ---
+  ruis (27,16): 14 -> 1 (donker in front 0.48 < 0.5)
+  ruis (26,17): 14 -> 1 (donker in front 0.42 < 0.5)
+  ruis (23,18): 14 -> 1 (donker in front 0.29 < 0.5)
+  ruis (3,22): 14 -> 6 (donker in front 0.44 < 0.5)
+
+Totaal: 4 pixels gewijzigd t.o.v. de basis
+
+icoon_check.py:
+OK   formaat 32x64, modus P | (32, 64) P
+OK   palet = een icoonpalet (pal0-5) | pal[0]
+OK   hoogte past bij fronthoogte (±3) | 20 (doel ±21, front 46)
+OK   breedte 16-27 | 27
+OK   onderkant y 27-30 | 29
+OK   midden x 14.5-16.5 | 15.0
+OK   kleuren 6-11 | 10
+OK   omlijning dicht (>=95% randpixels donker) | 1.00
+OK   omlijning = index 15 (in-game icon.png) | 1.00
+NEE  binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.040
+OK   niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.19
+NEE  rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 38.1
+OK   kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 11
+OK   frame 2: voeten op dezelfde rij | 29 -> 29
+OK   frame 2: bovenkant hooguit 2 px verschoven | 1
+OK   frame 2: 10-50% anders (kleine handeling) | 0.10
+OK   pose = front (silhouet-IoU >= 0.55) | 0.85
+15/17 automatisch; handmatig: zie EISEN_ICOON.md punt 2

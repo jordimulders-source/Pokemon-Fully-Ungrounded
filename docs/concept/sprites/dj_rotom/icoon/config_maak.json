@@ -1,0 +1,49 @@
+{
+ "soort": "DJ Rotom",
+ "front": "docs/concept/sprites/dj_rotom/af/dj_rotom.png",
+ "model": null,
+ "uit": "docs/concept/sprites/dj_rotom/icoon/mk1",
+ "kop": [
+  28,
+  36,
+  7
+ ],
+ "m": 1.35,
+ "R_x": 2.0,
+ "ogen": [
+  [
+   32,
+   23,
+   4,
+   4
+  ],
+  [
+   32,
+   31,
+   4,
+   4
+  ]
+ ],
+ "dekking": 0.4,
+ "donker_deel": 0.28,
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0: hoofdkleur oranje 6/7, donkere speakers 14/1, mint gloed teal 13, ogen lichtblauw 12",
+  "donker_marge": 90,
+  "vast": {},
+  "vast_bron": "auto_vast (maak_icoon.py): dichtstbijzijnde paletkleur per frontkleur; per kleur aan te passen"
+ },
+ "afwerk": {
+  "ruis_drempel": 0.5,
+  "ruis_zones": null,
+  "stip_vreemd": [],
+  "omtrek_dekking": [
+   0.2,
+   0.6
+  ],
+  "omtrek_rondes": 4,
+  "oog_index": null,
+  "fixes": "fixes.json",
+  "binnen": null
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "soort": "Regiaqua",
+ "front": "docs/concept/sprites/regiaqua/af/regiaqua.png",
+ "model": null,
+ "uit": "docs/concept/sprites/regiaqua/icoon/mk1/basis",
+ "kop": [
+  30,
+  30,
+  10
+ ],
+ "m": 1.0,
+ "R_x": 2.0,
+ "ogen": [],
+ "dekking": 0.4,
+ "donker_deel": 0.28,
+ "kleurcfg": {
+  "pal": 3,
+  "pal_reden": "pal3: hoofdkleur blauwe draaikolk blauw 4/5/6, cyaan stippen wit/lichtblauw",
+  "donker_marge": 90,
+  "vast": {
+   "10,38,68": 15,
+   "16,16,24": 15,
+   "16,64,100": 4,
+   "22,98,128": 4,
+   "24,236,210": 5,
+   "60,156,174": 5,
+   "98,186,198": 5,
+   "150,214,220": 5,
+   "176,255,236": 5,
+   "228,246,246": 3
+  },
+  "vast_bron": "auto_vast (maak_icoon.py): dichtstbijzijnde paletkleur per frontkleur; per kleur aan te passen"
+ }
+}

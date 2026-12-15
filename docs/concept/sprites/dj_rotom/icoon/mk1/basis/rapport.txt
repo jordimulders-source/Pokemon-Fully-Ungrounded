@@ -1,0 +1,33 @@
+DJ Rotom: icoon uit de front docs/concept/sprites/dj_rotom/af/dj_rotom.png
+Script: docs/concept/sprites/icoon_pijplijn/onderzoek_um1.py (onderzoek, geen productie). Niets getekend, geen Gemini.
+Kop-lens m 1.35 op [28, 36, 7] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 26x24, doel 23
+Palet pal0: pal0: hoofdkleur oranje 6/7, donkere speakers 14/1, mint gloed teal 13, ogen lichtblauw 12
+
+Ingrepen (automatisch, gelogd):
+  oog: pupil (10,12)
+  oog: pupil (14,14)
+  los weg (12,0)
+  los weg (8,3)
+  variant: hoogte 24, fase (0, 0.5), k 2.33 (bron front)
+  C1: +2 px buiten, 0 px lijn -> deelkleur
+  omlijning: 73 randpixels -> 15
+
+icoon_check.py:
+OK   formaat 32x64, modus P | (32, 64) P
+OK   palet = een icoonpalet (pal0-5) | pal[0]
+OK   hoogte past bij fronthoogte (±3) | 24 (doel ±23, front 56)
+OK   breedte 16-27 | 26
+OK   onderkant y 27-30 | 29
+OK   midden x 14.5-16.5 | 15.5
+NEE  kleuren 6-11 | 5
+OK   omlijning dicht (>=95% randpixels donker) | 1.00
+OK   omlijning = index 15 (in-game icon.png) | 1.00
+NEE  binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.493
+NEE  niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.54
+NEE  rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 24.7
+NEE  kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 7
+OK   frame 2: voeten op dezelfde rij | 29 -> 29
+OK   frame 2: bovenkant hooguit 2 px verschoven | 1
+NEE  frame 2: 10-50% anders (kleine handeling) | 0.09
+OK   pose = front (silhouet-IoU >= 0.55) | 0.96
+11/17 automatisch; handmatig: zie EISEN_ICOON.md punt 2

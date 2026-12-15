@@ -1,0 +1,60 @@
+Cosmodome: route F (route_f.py, recept Cryomet um2). Niets getekend, geen Gemini.
+Config: docs/concept/sprites/satelliet_fase3/icoon/config_maak.json
+Palet pal0: pal0 (satelliet-lijn): wit station 3/2, violette panelen 8/9, teal ogen 13
+Start recht/trapjes 0.26/44, eind 0.26/44
+
+--- basis (onderzoek_um1.py) ---
+Cosmodome: icoon uit de front docs/concept/sprites/satelliet_fase3/af/ruimtestation.png
+Script: docs/concept/sprites/icoon_pijplijn/onderzoek_um1.py (onderzoek, geen productie). Niets getekend, geen Gemini.
+Kop-lens m 1.0 op [32, 36, 8] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 28x20, doel 21
+Palet pal0: pal0 (satelliet-lijn): wit station 3/2, violette panelen 8/9, teal ogen 13
+
+Ingrepen (automatisch, gelogd):
+  oog: pupil (6,9)
+  oog: pupil (22,14)
+  oog: pupil (7,18)
+  los weg (15,0)
+  los weg (11,5)
+  los weg (28,9)
+  variant: hoogte 21, fase (0, 0.5), k 2.10 (bron front)
+  C1: +4 px buiten, 1 px lijn -> deelkleur
+  omlijning: 47 randpixels -> 15
+
+--- afwerking (gemeten tegen de front of gelogde pixelfix) ---
+  C1-pixels zonder eigen frontmonsters: 2 (monsters van de dichtstbijzijnde buur)
+  ruis (17,15): 15 -> 9 (donker in front 0.42 < 0.5)
+  ruis (20,15): 15 -> 9 (donker in front 0.33 < 0.5)
+  ruis (14,19): 15 -> 8 (donker in front 0.44 < 0.5)
+  ruis (28,19): 15 -> 8 (donker in front 0.33 < 0.5)
+  ruis (6,23): 15 -> 9 (donker in front 0.44 < 0.5)
+  ruis (17,23): 15 -> 8 (donker in front 0.33 < 0.5)
+  ruis (15,24): 15 -> 9 (donker in front 0.35 < 0.5)
+  ruis (16,24): 15 -> 9 (donker in front 0.38 < 0.5)
+  ruis (13,25): 15 -> 8 (donker in front 0.42 < 0.5)
+  ruis (14,25): 15 -> 9 (donker in front 0.44 < 0.5)
+  ruis (13,26): 15 -> 9 (donker in front 0.33 < 0.5)
+  losse stip (15,19): 15 -> 9 (donker in front 0.50, geen donkere buur)
+  losse stip (18,22): 15 -> 9 (donker in front 0.50, geen donkere buur)
+  losse stip (12,24): 15 -> 8 (donker in front 0.50, geen donkere buur)
+
+Totaal: 15 pixels gewijzigd t.o.v. de basis
+
+icoon_check.py:
+OK   formaat 32x64, modus P | (32, 64) P
+OK   palet = een icoonpalet (pal0-5) | pal[0]
+OK   hoogte past bij fronthoogte (±3) | 20 (doel ±21, front 44)
+NEE  breedte 16-27 | 28
+OK   onderkant y 27-30 | 29
+OK   midden x 14.5-16.5 | 15.5
+NEE  kleuren 6-11 | 5
+OK   omlijning dicht (>=95% randpixels donker) | 1.00
+OK   omlijning = index 15 (in-game icon.png) | 1.00
+NEE  binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.010
+OK   niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.26
+NEE  rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 43.7
+OK   kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 30
+OK   frame 2: voeten op dezelfde rij | 29 -> 29
+OK   frame 2: bovenkant hooguit 2 px verschoven | 1
+OK   frame 2: 10-50% anders (kleine handeling) | 0.14
+OK   pose = front (silhouet-IoU >= 0.55) | 0.80
+13/17 automatisch; handmatig: zie EISEN_ICOON.md punt 2

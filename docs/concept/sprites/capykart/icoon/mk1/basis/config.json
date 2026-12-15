@@ -1,0 +1,45 @@
+{
+ "soort": "Capykart",
+ "front": "docs/concept/sprites/capykart/af/capykart.png",
+ "model": null,
+ "uit": "docs/concept/sprites/capykart/icoon/mk1/basis",
+ "kop": [
+  26,
+  22,
+  10
+ ],
+ "m": 1.25,
+ "R_x": 2.0,
+ "ogen": [
+  [
+   17,
+   29,
+   3,
+   3
+  ]
+ ],
+ "dekking": 0.4,
+ "donker_deel": 0.28,
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5: hoofdkleur oranjebruine capibara/kart 6/7 + oranje 13, toren rood 10/geel/groen, blauw -> paars",
+  "donker_marge": 90,
+  "vast": {
+   "24,17,28": 15,
+   "56,122,84": 4,
+   "58,94,164": 11,
+   "76,74,84": 14,
+   "90,144,210": 11,
+   "98,44,42": 14,
+   "104,174,92": 4,
+   "150,158,176": 2,
+   "158,62,54": 10,
+   "190,102,64": 10,
+   "216,134,78": 6,
+   "232,90,82": 10,
+   "236,166,108": 13,
+   "240,202,72": 8
+  },
+  "vast_bron": "auto_vast (maak_icoon.py): dichtstbijzijnde paletkleur per frontkleur; per kleur aan te passen"
+ }
+}

@@ -1,0 +1,26 @@
+Missingraph.: icoon uit de front docs/concept/sprites/glitch_lijn/fase1_glitch/af/glitch_fase1.png
+Script: docs/concept/sprites/icoon_pijplijn/onderzoek_um1.py (onderzoek, geen productie). Niets getekend, geen Gemini.
+Kop-lens m 1.0 op [32, 32, 8] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 22x21, doel 21
+Palet pal0: pal0: hoofdkleur grijs/zwart 1/2/14, cyaan foutpixels teal 13/lichtblauw 12, geel/magenta stipjes
+
+Ingrepen (automatisch, gelogd):
+  los weg (7,0)
+  los weg (17,1)
+  los weg (1,4)
+  los weg (3,4)
+  los weg (22,4)
+  los weg (4,6)
+  los weg (5,8)
+  los weg (23,10)
+  los weg (0,13)
+  los weg (5,16)
+  los weg (2,17)
+  los weg (3,17)
+  los weg (7,19)
+  los weg (2,4)
+  los weg (22,10)
+  variant: hoogte 20, fase (0, 0.5), k 2.45 (bron front)
+  C1: +26 px buiten, 16 px lijn -> deelkleur
+  omlijning: 56 randpixels -> 15
+
+icoon_check.py:

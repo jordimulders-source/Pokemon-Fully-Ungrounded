@@ -1,0 +1,28 @@
+Huacasa: icoon uit de front docs/concept/sprites/tempel/af/tempel.png
+Script: docs/concept/sprites/icoon_pijplijn/onderzoek_um1.py (onderzoek, geen productie). Niets getekend, geen Gemini.
+Kop-lens m 1.2 op [30, 40, 8] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 26x25, doel 24
+Palet pal1: pal1: hoofdkleur grijze/beige steen grijs 1/2/3 + khaki 9/12, mos groen 4/5, gouden ramen geel 10
+
+Ingrepen (automatisch, gelogd):
+  variant: hoogte 25, fase (0, 0), k 2.40 (bron front)
+  omlijning: 44 randpixels -> 15
+
+icoon_check.py:
+OK   formaat 32x64, modus P | (32, 64) P
+OK   palet = een icoonpalet (pal0-5) | pal[1]
+OK   hoogte past bij fronthoogte (±3) | 25 (doel ±24, front 60)
+OK   breedte 16-27 | 26
+OK   onderkant y 27-30 | 29
+OK   midden x 14.5-16.5 | 15.5
+OK   kleuren 6-11 | 6
+OK   omlijning dicht (>=95% randpixels donker) | 1.00
+OK   omlijning = index 15 (in-game icon.png) | 1.00
+NEE  binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.375
+NEE  niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.38
+NEE  rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 38.9
+OK   kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 23
+OK   frame 2: voeten op dezelfde rij | 29 -> 29
+OK   frame 2: bovenkant hooguit 2 px verschoven | 1
+OK   frame 2: 10-50% anders (kleine handeling) | 0.13
+OK   pose = front (silhouet-IoU >= 0.55) | 0.98
+14/17 automatisch; handmatig: zie EISEN_ICOON.md punt 2

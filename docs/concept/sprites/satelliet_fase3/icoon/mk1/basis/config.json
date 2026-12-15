@@ -1,0 +1,58 @@
+{
+ "soort": "Cosmodome",
+ "front": "docs/concept/sprites/satelliet_fase3/af/ruimtestation.png",
+ "model": null,
+ "uit": "docs/concept/sprites/satelliet_fase3/icoon/mk1/basis",
+ "kop": [
+  32,
+  36,
+  8
+ ],
+ "m": 1.0,
+ "R_x": 2.0,
+ "ogen": [
+  [
+   29,
+   14,
+   4,
+   4
+  ],
+  [
+   38,
+   47,
+   4,
+   4
+  ],
+  [
+   46,
+   11,
+   5,
+   5
+  ]
+ ],
+ "dekking": 0.4,
+ "donker_deel": 0.28,
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0 (satelliet-lijn): wit station 3/2, violette panelen 8/9, teal ogen 13",
+  "donker_marge": 90,
+  "vast": {
+   "24,19,36": 15,
+   "38,104,110": 14,
+   "41,38,69": 9,
+   "44,34,84": 9,
+   "60,48,96": 9,
+   "80,44,104": 9,
+   "84,76,150": 9,
+   "86,182,174": 13,
+   "112,104,182": 9,
+   "116,70,142": 9,
+   "150,138,186": 8,
+   "156,100,182": 9,
+   "170,158,222": 8,
+   "206,198,228": 8,
+   "248,248,252": 3
+  },
+  "vast_bron": "auto_vast (maak_icoon.py): dichtstbijzijnde paletkleur per frontkleur; per kleur aan te passen"
+ }
+}

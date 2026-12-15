@@ -1,0 +1,37 @@
+{
+ "soort": "Missingraph.",
+ "front": "docs/concept/sprites/glitch_lijn/fase1_glitch/af/glitch_fase1.png",
+ "model": null,
+ "uit": "docs/concept/sprites/glitch_lijn/fase1_glitch/icoon/mk1/basis",
+ "kop": [
+  32,
+  32,
+  8
+ ],
+ "m": 1.0,
+ "R_x": 2.0,
+ "ogen": [],
+ "dekking": 0.4,
+ "donker_deel": 0.28,
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0: hoofdkleur grijs/zwart 1/2/14, cyaan foutpixels teal 13/lichtblauw 12, geel/magenta stipjes",
+  "donker_marge": 90,
+  "vast": {
+   "16,16,20": 15,
+   "16,240,248": 13,
+   "40,40,48": 15,
+   "58,58,68": 14,
+   "78,78,90": 14,
+   "96,98,104": 14,
+   "136,140,146": 1,
+   "140,246,246": 13,
+   "176,180,186": 2,
+   "212,214,218": 2,
+   "230,40,220": 9,
+   "240,140,240": 8,
+   "248,240,64": 5
+  },
+  "vast_bron": "auto_vast (maak_icoon.py): dichtstbijzijnde paletkleur per frontkleur; per kleur aan te passen"
+ }
+}

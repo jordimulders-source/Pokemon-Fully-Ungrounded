@@ -1,0 +1,36 @@
+{
+ "soort": "Claydol (regional)",
+ "front": "docs/concept/sprites/baltoy_regional/claydol_af/claydol_regional.png",
+ "model": null,
+ "uit": "docs/concept/sprites/baltoy_regional/claydol/icoon/mk1",
+ "kop": [
+  32,
+  26,
+  10
+ ],
+ "m": 1.0,
+ "R_x": 2.0,
+ "ogen": [],
+ "dekking": 0.4,
+ "donker_deel": 0.28,
+ "kleurcfg": {
+  "pal": 2,
+  "pal_reden": "pal2 (zelfde als Baltoy regional): beige steen 3/2/1, rode band 10",
+  "donker_marge": 90,
+  "vast": {},
+  "vast_bron": "auto_vast (maak_icoon.py): dichtstbijzijnde paletkleur per frontkleur; per kleur aan te passen"
+ },
+ "afwerk": {
+  "ruis_drempel": 0.5,
+  "ruis_zones": null,
+  "stip_vreemd": [],
+  "omtrek_dekking": [
+   0.2,
+   0.6
+  ],
+  "omtrek_rondes": 4,
+  "oog_index": null,
+  "fixes": "fixes.json",
+  "binnen": null
+ }
+}

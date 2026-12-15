@@ -1,0 +1,39 @@
+{
+ "soort": "Huacasa",
+ "front": "docs/concept/sprites/tempel/af/tempel.png",
+ "model": null,
+ "uit": "docs/concept/sprites/tempel/icoon/mk1/basis",
+ "kop": [
+  30,
+  40,
+  8
+ ],
+ "m": 1.2,
+ "R_x": 2.0,
+ "ogen": [],
+ "dekking": 0.4,
+ "donker_deel": 0.28,
+ "kleurcfg": {
+  "pal": 1,
+  "pal_reden": "pal1: hoofdkleur grijze/beige steen grijs 1/2/3 + khaki 9/12, mos groen 4/5, gouden ramen geel 10",
+  "donker_marge": 90,
+  "vast": {
+   "24,22,20": 15,
+   "36,32,30": 15,
+   "48,44,38": 15,
+   "66,60,72": 14,
+   "66,90,54": 4,
+   "82,78,68": 14,
+   "92,86,94": 14,
+   "110,138,70": 4,
+   "120,114,114": 1,
+   "150,144,136": 1,
+   "160,182,98": 5,
+   "180,176,156": 2,
+   "222,214,186": 2,
+   "232,152,48": 9,
+   "255,216,112": 10
+  },
+  "vast_bron": "auto_vast (maak_icoon.py): dichtstbijzijnde paletkleur per frontkleur; per kleur aan te passen"
+ }
+}

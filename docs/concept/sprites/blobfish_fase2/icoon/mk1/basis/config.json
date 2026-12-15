@@ -1,0 +1,53 @@
+{
+ "soort": "Blobble",
+ "front": "docs/concept/sprites/blobfish_fase2/af/blobfish_fase2.png",
+ "model": null,
+ "uit": "docs/concept/sprites/blobfish_fase2/icoon/mk1/basis",
+ "kop": [
+  24,
+  38,
+  12
+ ],
+ "m": 1.2,
+ "R_x": 2.0,
+ "ogen": [
+  [
+   30,
+   13,
+   3,
+   3
+  ],
+  [
+   31,
+   28,
+   3,
+   3
+  ]
+ ],
+ "dekking": 0.4,
+ "donker_deel": 0.28,
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0 (zelfde als Gumfish, blobfish-lijn): hoofdkleur roze 10/11, bordeaux lagen naar roze/14",
+  "donker_marge": 90,
+  "vast": {
+   "16,16,16": 15,
+   "102,30,54": 14,
+   "120,75,88": 14,
+   "126,37,67": 14,
+   "126,42,49": 14,
+   "144,121,123": 10,
+   "148,68,94": 10,
+   "158,52,61": 6,
+   "181,155,157": 10,
+   "185,89,97": 10,
+   "189,110,132": 10,
+   "204,158,165": 10,
+   "223,144,164": 10,
+   "228,191,195": 10,
+   "237,216,218": 2
+  },
+  "vast_bron": "auto_vast (maak_icoon.py): dichtstbijzijnde paletkleur per frontkleur; per kleur aan te passen",
+  "grijs_chroma": 8
+ }
+}

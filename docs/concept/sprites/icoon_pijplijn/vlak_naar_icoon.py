@@ -36,9 +36,9 @@ rgba = np.dstack([np.array(q), np.where(vol, 255, 0).astype(np.uint8)])
 idx, PAL, krap = kleur.vertaal(rgba, kc); idx = idx.astype(int); idx[~vol] = 0
 # rand: elk silhouetpixel met een lege 4-buur wordt 15
 p = np.pad(vol, 1); rand = vol & ~(p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]); idx[rand] = 15
-for x, y, v, r in cfg.get('fixes', []): idx[y, x] = v
 f1 = np.zeros((32, 32), np.uint8); oy = cfg.get('onder', 29) + 1 - h; ox = (32 - w) // 2
 f1[oy:oy + h, ox:ox + w] = idx
+for x, y, v, r in cfg.get('fixes', []): f1[y, x] = v   # gelogde pixelfixes, coördinaten in frame 1
 out = Image.fromarray(np.vstack([f1, frame2.maak(f1)]), 'P'); P = kleur.lpal(PAL)
 pal = [int(v) for c in P for v in c]; out.putpalette(pal); out.save(U + 'icon.png', transparency=0)
 fr = [Image.fromarray(f, 'P') for f in (f1, frame2.maak(f1))]

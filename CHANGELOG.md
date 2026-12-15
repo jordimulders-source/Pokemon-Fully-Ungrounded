@@ -4335,3 +4335,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1037] - Test Nano Banana 3: resultaten p1 (15 dec)
 - Drie resultaten van Jordi teruggemeten op het sprite-raster (`docs/concept/sprites/nano_banana3_test/`): Kunturay 98 % gelijk, alleen in de klauwrijen kleine wijziging; Sunperor 93 % gelijk aan de front (geen driekwart); Cosmodome 99 % gelijk (geen beweging). Geen transparante achtergrond. Les in `GEMINI.md`.
+
+### [v0.0.1038] - Test Nano Banana 3: prompt klauwen op het model (15 dec)
+- `nano_banana3_test/PROMPTS.md` §1b + bijlage `kunturay_model_r7.png`: alleen de voeten van het Gemini-model r7 bewerken (karmijn, Fearow-achtig, los van de staart).

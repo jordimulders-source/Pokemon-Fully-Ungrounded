@@ -44,3 +44,16 @@ Resultaat: `cosmodome_nb3_p1.png` (15 dec). 1216 van 1228 pixels gelijk, geen en
 
 ## Conclusie p1 (15 dec)
 NB3 laat wat niet bewerkt mag worden echt staan (98–99 % pixelgelijk op het sprite-raster), maar voert de gevraagde verandering op een 8×-sprite nauwelijks of niet uit, en levert geen transparante achtergrond.
+
+## 1b. Kunturay: klauwen op het model (15 dec)
+Bijlage: `kunturay_model_r7.png` (= `hanan_pacha/gemini/r7.png`, het model, 1024²). In r7 zijn de klauwen goud, net als de staart, en vormen ze een kluwen ("model heeft zelf een kluwen bij de voeten", SPEC r7). In de sprite koos Jordi kleur C (karmijn) en de Fearow-klauw. Daarna weer overnemen zoals altijd (natief raster → 2×).
+
+```
+Edit the attached image. Edit only one object: the two feet with talons under the body, where they now blend into the golden tail feathers. Everything else (wings, head, collar, body, tail feathers, colors, outline, pose, position, size) stays exactly the same, pixel for pixel.
+
+What to change in the feet: two clear bird-of-prey feet with curved talons, like a Fearow foot, in crimson red with a dark outline all around, so they stand out clearly against the golden tail behind them. They connect to the legs under the white thigh feathers. The near foot is in front; the far foot sits a little higher and partly behind it, so they are not two copies of the same foot.
+
+Same pixel-art style and pixel size as the rest of the image. Plain white background, no shadow, no effects, no text.
+```
+
+Resultaat:

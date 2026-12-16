@@ -1,6 +1,6 @@
 # Wachtrij iconen (gegenereerd door `wachtrij.py`; opnieuw draaien na elk afgerond gesprek)
 
-137 soorten; af: 33; open: 104 in 20 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
+137 soorten; af: 35; open: 102 in 20 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
 
 | Gesprek | Nr | Lijn | Soort | Front | Front h | Icoon h | Vorm | Route | Houding | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -12,6 +12,7 @@
 | – | 16 | Kolibrie-lijn | Zapacha | `viscacha/af/viscacha.png` | 49 | 21 | slank (0.47) | kijkhoek (geen fiche) | zelfde | af |
 | – | 27 | Steenjaguar-lijn | Cryomet | `ijskomeet/af/ijskomeet.png` | 59 | 23 | slank (0.54) | front | zelfde | af |
 | – | 30 | Blobfish-lijn | Gumfish | `blobfish/af/blobfish.png` | 29 | 16 | massief (0.58) | kijkhoek (geen fiche) | zelfde | af |
+| – | 31 | Spooktrein-lijn | Blobble | `blobfish_fase2/af/blobfish_fase2.png` | 45 | 21 | massief (0.69) | front | zelfde | af |
 | – | 32 | Spooktrein-lijn | Scrapstack | `spooktrein_fase1/af/spooktrein_fase1.png` | 44 | 21 | massief (0.61) | front | zelfde | af |
 | – | 34 | Pitahaya-draak-lijn | Hexpress | `spooktrein_fase3/af/spooktrein.png` | 64 | 25 | massief (0.63) | kijkhoek (geen fiche) | zelfde | af |
 | – | 51 | Satelliet-lijn | Sputnot | `satelliet_lijn/fase1/af/satelliet_fase1.png` | 41 | 20 | slank (0.52) | front | zelfde | af |
@@ -25,6 +26,7 @@
 | – | 82 | Shuppetto (Banette) | Shuppetto (Banette) | `banette_evo/af/shuppetto.png` | 58 | 23 | massief (0.59) | kijkhoek (geen fiche) | draai | af |
 | – | 94 | Abra-lijn | Silicobra (regional) | `silicobra_uyuni/af/silicobra_uyuni.png` | 39 | 19 | massief (0.65) | kijkhoek (geen fiche) | zelfde | af |
 | – | 96 | Abra-lijn | Abra (regional) | `abra_regional/af/abra_regional.png` | 49 | 21 | slank (0.45) | kijkhoek (geen fiche) | zelfde | af |
+| – | 100 | Rufflet-lijn | Hauntflare | `hauntflare/af/hauntflare.png` | 54 | 22 | slank (0.53) | front | draai | af |
 | – | 104 | Oddish-lijn | Oddish (regional) | `oddish_regional/af/oddish_regional.png` | 35 | 18 | slank (0.54) | kijkhoek (geen fiche) | zelfde | af |
 | – | 107 | Swablu-lijn | Baltoy (regional) | `baltoy_regional/af/baltoy_regional.png` | 33 | 17 | massief (0.56) | front | zelfde | af |
 | – | 108 | Swablu-lijn | Claydol (regional) | `baltoy_regional/claydol_af/claydol_regional.png` | 64 | 25 | massief (0.62) | front | zelfde | af |
@@ -60,14 +62,13 @@
 | 5 | 26 | Sneeuwbolslak-lijn | Clionice | `sneeuwbolslak_fase2/af/sneeuwbolslak_fase2.png` | 40 | 20 | massief (0.60) | kijkhoek: zwevend | zelfde | open |
 | 5 | 28 | Steenjaguar-lijn | Chiselcub | `steenmozaiek/af/welp.png` | 45 | 21 | massief (0.55) | kijkhoek: liggend | zelfde | open |
 | 5 | 29 | Blobfish-lijn | Mosaguar | `steenmozaiek/af/steenjaguar.png` | 48 | 21 | slank (0.54) | kijkhoek: viervoeter | draai | open |
-| 6 | 31 | Spooktrein-lijn | Blobble | `blobfish_fase2/af/blobfish_fase2.png` | 45 | 21 | massief (0.69) | front | zelfde | open |
-| 6 | 33 | Spooktrein-lijn | Wagogogon | `spooktrein_fase2/af/spooktrein_fase2.png` | 63 | 25 | massief (0.62) | front | zelfde | open |
+| 5 | 33 | Spooktrein-lijn | Wagogogon | `spooktrein_fase2/af/spooktrein_fase2.png` | 63 | 25 | massief (0.62) | front | zelfde | open |
 | 6 | 35 | Pitahaya-draak-lijn | Pitaling | `pitahaya_draak/af/pitahaya_draak.png` | 49 | 21 | massief (0.71) | kijkhoek: rechtop | zelfde | open |
 | 6 | 36 | Pitahaya-draak-lijn | Pitaleap | `pitahaya_draak_fase2/af/pitahaya_draak_fase2.png` | 33 | 17 | massief (0.63) | kijkhoek: viervoeter | zelfde | open |
 | 6 | 37 | Vuurwerk-lijn | Pitarex | `pitahaya_draak_fase3/af/pitahaya_draak_fase3.png` | 50 | 22 | massief (0.58) | kijkhoek: rechtop | zelfde | open |
 | 6 | 38 | Vuurwerk-lijn | Axolaunch | `vuurwerk_fase1/af/vuurwerk_fase1.png` | 62 | 24 | slank (0.43) | kijkhoek: slang | draai | open |
-| 7 | 39 | Mate-lijn | Pyrowyrm | `vuurwerk_fase3/af/vuurwerkslang.png` | 61 | 24 | slank (0.47) | kijkhoek: zwevend | zelfde | open |
-| 7 | 40 | Mate-lijn | Sipmate | `mate/af/mate.png` | 48 | 21 | massief (0.63) | rond | zelfde | open |
+| 6 | 39 | Mate-lijn | Pyrowyrm | `vuurwerk_fase3/af/vuurwerkslang.png` | 61 | 24 | slank (0.47) | kijkhoek: zwevend | zelfde | open |
+| 6 | 40 | Mate-lijn | Sipmate | `mate/af/mate.png` | 48 | 21 | massief (0.63) | rond | zelfde | open |
 | 7 | 41 | Vlieg-lijn | Rowmate | `mate_fase2/af/mate2.png` | 48 | 21 | massief (0.60) | front | zelfde | open |
 | 7 | 42 | Vlieg-lijn | Flytron | `vlieglijn_fase1/af/vlieg.png` | 46 | 21 | massief (0.59) | kijkhoek: viervoeter | zelfde | open |
 | 7 | 43 | Vuurduivel-lijn | Buzzquito | `vlieglijn_fase2/af/mug.png` | 63 | 25 | slank (0.39) | kijkhoek: zwevend | zelfde | open |
@@ -116,7 +117,6 @@
 | 15 | 97 | Dustly-lijn | Kadabra (regional) | `kadabra_regional/af/kadabra_charlatan.png` | 54 | 22 | slank (0.36) | kijkhoek: rechtop | zelfde | open |
 | 15 | 98 | Dustly-lijn | Alakazam (regional) | `alakazam_regional/af/alakazam_charlatan.png` | 63 | 25 | slank (0.41) | kijkhoek: rechtop | zelfde | open |
 | 15 | 99 | Dustly-lijn | Dustly | `dustly/af/dustly.png` | 42 | 20 | massief (0.71) | 1 | zelfde | open |
-| 16 | 100 | Rufflet-lijn | Hauntflare | `hauntflare/af/hauntflare.png` | 54 | 22 | slank (0.53) | front | draai | open |
 | 16 | 101 | Rufflet-lijn | Gengas | `gengas/af/gengas.png` | 64 | 25 | massief (1.00) | rond | draai | open |
 | 16 | 102 | Oddish-lijn | Rufflet (regional) | `rufflet_regional/af/rufflet.png` | 46 | 21 | massief (0.56) | kijkhoek: rechtop | voorwerp | open |
 | 16 | 103 | Oddish-lijn | Harpiary | `harpij_braviary/af/harpij.png` | 61 | 24 | massief (0.58) | kijkhoek: rechtop | voorwerp | open |

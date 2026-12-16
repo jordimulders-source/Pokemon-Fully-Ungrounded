@@ -4548,3 +4548,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Curiqui k5 (o_naar_icoon, exacte 2×) en m1 (natief raster → half_icoon via maak_varianten, oogvakken `licht`): kop verwassen, masker en spiraal weg; masker/ogen/snuit zijn in het model 1–2 px dunne lijnen.
 - Sunperor: model h_r3a vraagt factor 2,6 (geen hele factor), daardoor geen binnenlijnen (0,017 tegen 0,16 in-game) en oog = lijfschaduw.
 - Prompts voor nieuwe kijkhoekmodellen (gelijk aan h_r2b/h_r3a + gezicht uit grote vlakken in pixels + figuur op 2× icoonmaat voor een exacte 2×2-reductie): `icoon_pijplijn/prompts/CURIQUI_SUNPEROR_16dec.md`. Geldt als proef (§7) op deze 2 soorten.
+
+### [v0.0.1057] - Iconen: alle pogingen Curiqui en Sunperor op één vel (16 dec)
+- Jordi: "Nonsens, je zou van elk model een icoon moeten kunnen bouwen. Toon alle opties" · "Alles wat je al geprobeerd had bedoel ik he" · "Niet opnieuw" → ICOON_WERKWIJZE §0 nr. 18.
+- Vel `icoon_pijplijn/vel_curiqui_sunperor_alle.png`: Curiqui k0–k5, m1 (4 fasen); Sunperor nov (graphics_proef icoon, r2, r3 A–D, r4), k0–k3. Een per ongeluk gestarte nieuwe reeks opties is weer verwijderd.

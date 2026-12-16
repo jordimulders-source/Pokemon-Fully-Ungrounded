@@ -7,7 +7,7 @@
 - Palet pal0: lijf rood 6 met licht 11 (Jordi batch H: rechterkant rood i.p.v. zwart; `geen_lijn` 88,32,34 zodat de donkere kant niet lijn wordt), iris roze 10/11 (rood oog valt anders weg in het rode lijf), lijn 15.
 
 ## m2–m3 (16 dec)
-- Keurder ronde 1: 5/10, vlekken: schaduwtint 60,22,28 stond op 15 → m2: 60,22,28 → 6. m3: `fase_vast` [0,0] (oog met ring, iris en pupil; keurder).
+- Keurder ronde 1: 5/10, vlekken: schaduwtint 60,22,28 stond op 15 → m2: 60,22,28 → 6. m3: `fase_vast` [0,0] (oog met ring, iris en pupil; keurder). Keurder ronde 2: 6/10, kandidaat (krap; spikkelig omdat de barsten de lijntint delen).
 
 ## Oud (route 2, batch C; naslag)
 

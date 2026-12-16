@@ -1,0 +1,24 @@
+{
+ "front": "docs/concept/sprites/nachtaap_fase3/af/nachtaap_fase3.png",
+ "model": "docs/concept/sprites/nachtaap_fase3/icoon/gemini/h_r2b.png",
+ "uit": "docs/concept/sprites/nachtaap_fase3/icoon/k4",
+ "kleurcfg": {
+  "pal": 4,
+  "pal_reden": "pal4: blauw 11/6 voor het lavendelblauwe lijf, cyaan-achtig 11 voor het oog (pal2 heeft geen cyaan; keurder ronde 3), roze snuit 7/8, lijn 15"
+ },
+ "ogen": [
+  [
+   21,
+   8,
+   2,
+   4
+  ],
+  [
+   20,
+   1,
+   3,
+   3
+  ]
+ ],
+ "omlijn_uniform": true
+}

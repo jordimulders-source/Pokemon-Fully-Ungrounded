@@ -5,3 +5,6 @@
 - Onmisbare kenmerken (fiche): twee koppen (links open bek, rechts dicht); gele ogen; blauwgrijze kronkels; lichte geestenstaart rechts; kleine vleugels bij de splitsing.
 - Gezichtstabel (natief.png): linkeroog [5,8,3,3], rechteroog [7,27,3,3]. Open bek links: geen vak.
 - Palet pal3. k2 `vast`: ogen geel 10 (kleur.py gaf khaki), bek 7.
+
+## k3 (16 dec)
+- Keurder ronde 2: 5,5/10, donkere lijftint 31,45,72 op 15 gaf spikkels → k3: 31,45,72 → 4. Keurder ronde 3: 6/10, kandidaat.

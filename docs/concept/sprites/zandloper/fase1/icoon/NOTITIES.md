@@ -8,3 +8,4 @@
 
 ## m2 (16 dec)
 - Keurder ronde 1: 6/10, kandidaat; fase oy0 ox0 houdt meer wit glas → `fase_vast` [0,0].
+- Keurder ronde 2: 6/10, kandidaat (m2).

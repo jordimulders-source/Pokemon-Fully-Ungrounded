@@ -9,3 +9,4 @@
 
 ## m2 (16 dec)
 - Keurder ronde 1: 5,5/10, lichtpunten één wit kruis → `fase_vast` [1,0] (drie rijen, zoals Regice).
+- Keurder ronde 2: 6,5/10, kandidaat (m2).

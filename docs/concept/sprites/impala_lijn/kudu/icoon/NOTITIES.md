@@ -5,3 +5,6 @@
 - Onmisbare kenmerken (fiche): twee grote stalen spiraalhoorns; goudbruin lijf met witte strepen; manen over de schouder; witte V tussen de ogen; roze oren.
 - Gezichtstabel (natief.png): oog [24,4,2,2]. Geen mond.
 - Palet pal5 (kleur.py): lijf 7/6, hoorns grijs 2/14, strepen 3. k2: `verdik: false` (poten en snuit liepen dicht).
+
+## Keurder ronde 2 (16 dec)
+- 6/10 (krap), kandidaat k2. Icoon 19 hoog (doel ±25); roze oren vallen in het bruin; hoorns als donkere stokjes.

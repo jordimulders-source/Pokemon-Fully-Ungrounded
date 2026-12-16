@@ -44,6 +44,40 @@ for j in range(h):
         else: c = u[np.lexsort((u.astype(int).sum(1), -n))[0]]
         idx[j, i] = vast[kleur.key(c)]
 p = np.pad(vol, 1); rand = vol & ~(p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]); idx[rand] = 15
+# vlekken weg (Jordi 16 dec: "Er komen heel vaak vlekken, dat is niet de bedoeling"; ICOON_WERKWIJZE §0 nr. 14):
+# een groepje van <= `vlek_max` (2) pixels van één kleur binnen een deel, niet de rand en niet uit een gezichtsvak, krijgt
+# de kleur die er het meest omheen ligt (4-buren). Herhaald tot er niets meer verandert; gelogd in rapport.txt.
+beschermd = rand.copy()
+for ex0, ey0, ex1, ey1 in cfg.get('details', []):   # bedoelde kleine details buiten het gezicht (stippen, lampjes), frontcoördinaten
+    for j in range(h):
+        for i in range(w):
+            if any(ex0 <= xx + FX < ex1 and ey0 <= yy + FY < ey1 for yy in (2*j, 2*j+1) for xx in (2*i, 2*i+1)): beschermd[j, i] = True
+PL = kleur.lab(kleur.lpal(kc['pal']))
+verwant = lambda k1, k2: k1 in (14, 15) or float(((PL[k1] - PL[k2]) ** 2).sum() ** 0.5) < cfg.get('vlek_dE', 30)   # tintruis of donker spikkeltje
+for v in gez.values():
+    for j, i in v: beschermd[j, i] = True
+VLOG = []; VM = cfg.get('vlek_max', 2)
+for _ in range(4):
+    gezien = np.zeros_like(vol); veranderd = False
+    for j0 in range(h):
+        for i0 in range(w):
+            if not vol[j0, i0] or gezien[j0, i0] or beschermd[j0, i0]: continue
+            k = idx[j0, i0]; groep = [(j0, i0)]; gezien[j0, i0] = True; q = 0
+            while q < len(groep):
+                j, i = groep[q]; q += 1
+                for dj, di in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    jj, ii = j + dj, i + di
+                    if 0 <= jj < h and 0 <= ii < w and vol[jj, ii] and not gezien[jj, ii] and idx[jj, ii] == k and not beschermd[jj, ii]:
+                        gezien[jj, ii] = True; groep.append((jj, ii))
+            if len(groep) > VM: continue
+            bur = [idx[j + dj, i + di] for j, i in groep for dj, di in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                   if 0 <= j + dj < h and 0 <= i + di < w and vol[j + dj, i + di] and (j + dj, i + di) not in groep and not rand[j + dj, i + di]]
+            if not bur: continue
+            nieuw = max(set(bur), key=lambda t: (bur.count(t), -t))
+            if nieuw == k or not verwant(k, nieuw): continue   # afwijkende kleur (stip, lampje, oog) blijft
+            for j, i in groep: idx[j, i] = nieuw
+            VLOG.append(f'vlek {groep}: {k} -> {nieuw}'); veranderd = True
+    if not veranderd: break
 ys, xs = np.where(vol); cy, cx = ys.min(), xs.min(); idx = idx[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; h, w = idx.shape   # lege randen na de reductie weg
 assert w <= 32 and h <= 32, (w, h)
 f1 = np.zeros((32, 32), np.uint8); top = max(0, min(cfg.get('onder', 29) + 1 - h, 32 - h)); lx = (32 - w) // 2; f1[top:top + h, lx:lx + w] = idx
@@ -54,5 +88,5 @@ out = Image.fromarray(np.vstack([f1, frame2.maak(f1)]), 'P'); out.putpalette(pal
 frs = [Image.fromarray(f, 'P') for f in (f1, frame2.maak(f1))]
 for f in frs: f.putpalette(pal)
 frs[0].save(U + 'icon_anim.gif', save_all=True, append_images=[frs[1]], duration=400, loop=0, transparency=0, disposal=2)
-open(U + 'rapport.txt', 'w').write(f"half_icoon: {cfg['model']} {w}x{h} oy{oy} ox{ox} pal{kc['pal']} ({kc['pal_reden']})\n")
+open(U + 'rapport.txt', 'w').write(f"half_icoon: {cfg['model']} {w}x{h} oy{oy} ox{ox} pal{kc['pal']} ({kc['pal_reden']})\n" + f"vlekken weg: {len(VLOG)}\n" + ''.join(l + '\n' for l in VLOG))
 print(w, h)

@@ -4552,3 +4552,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1057] - Iconen: alle pogingen Curiqui en Sunperor op één vel (16 dec)
 - Jordi: "Nonsens, je zou van elk model een icoon moeten kunnen bouwen. Toon alle opties" · "Alles wat je al geprobeerd had bedoel ik he" · "Niet opnieuw" → ICOON_WERKWIJZE §0 nr. 18.
 - Vel `icoon_pijplijn/vel_curiqui_sunperor_alle.png`: Curiqui k0–k5, m1 (4 fasen); Sunperor nov (graphics_proef icoon, r2, r3 A–D, r4), k0–k3. Een per ongeluk gestarte nieuwe reeks opties is weer verwijderd.
+
+### [v0.0.1058] - Iconen: Curiqui af, Sunperor opnieuw (16 dec)
+- Jordi: "K3 curiqui." → `nachtaap_fase3/icoon/af/` (k3, kijkhoek h_r2b, o_naar_icoon) + BRON.md; wachtrij bijgewerkt.
+- Sunperor: Jordi's punten in ICOON_WERKWIJZE §0 nr. 19. From scratch op h_r3a: s1–s2 (lagere `donker_deel`, k 2,3): binnenlijnen terug (0,10–0,13), lijf nog effen. Jordi wijst nov_r4 aan als dichtst bij; welke onderdelen van die methode gelden is open (botst met §0 nr. 1, 2, 5, 14).

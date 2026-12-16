@@ -13,3 +13,8 @@
 - Jordi: "Curiqui en Sunperor iconen maken. Let op de juiste aanpak en de definitie in de iconen."
 - Oorzaak gebrek aan definitie: model h_r3a is 62 natieve px hoog, icoon 24 → factor 2,6; bij een niet-hele factor vallen binnenlijnen weg (k3: binnenlijnen 0,017, in-game 0,16) en de oogtint is dezelfde als de lijfschaduw. Een exacte 2× gaat niet (31 px hoog, doel 24).
 - Volgende stap: nieuw kijkhoekmodel op 2× icoonmaat (±48 px hoog) met het gezicht uit grote vlakken: `icoon_pijplijn/prompts/CURIQUI_SUNPEROR_16dec.md`. Wacht op Jordi (Gemini).
+
+## s1–s2 (16 dec, from scratch op h_r3a, o_naar_icoon)
+- Jordi: "Sunperor heel raar. Meermaals niet het juiste model gebruikt. Daarna heel vaak een vlek zonder belijning. Elke keer de methode fout. Doe die from scratch met het model dat niet de front sprite is."
+- s1/s1b: `donker_deel` 0,34/0,25 (binnenlijn van 1 natief px telt bij k 2,67); s2/s2b/s2c: k 2,3 (h 26), met/zonder verdikken. Binnenlijnen 0,10–0,13 (was 0,017), maar lijf nog één effen bruin vlak.
+- Jordi daarna: "Nov_r4 komt nog het dichtst in de buurt qua methode, de rest is gewoon alelmaal effen vlekken." r4 = front in delen, kop 1,25/1,45 en kroon 1,05 apart geschaald, elk deel omlijnd, lijf 14, gezicht per pixel gezet. Botst deels met §0 nr. 1, 2, 5 en 14 → vraag aan Jordi welke delen van r4 gelden.

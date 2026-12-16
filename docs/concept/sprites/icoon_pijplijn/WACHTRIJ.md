@@ -1,12 +1,13 @@
 # Wachtrij iconen (gegenereerd door `wachtrij.py`; opnieuw draaien na elk afgerond gesprek)
 
-137 soorten; af: 35; open: 102 in 20 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
+137 soorten; af: 36; open: 101 in 20 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
 
 | Gesprek | Nr | Lijn | Soort | Front | Front h | Icoon h | Vorm | Route | Houding | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
 | – | 0 | Lamoïden | Palpaca | `alpaca/af/palpaca.png` | 48 | 21 | slank (0.54) | kijkhoek: viervoeter (model vast) | zelfde | af |
 | – | 1 | Lamoïden | Llamauler | `lama/fase2/af/lama.png` | 62 | 24 | slank (0.52) | kijkhoek: viervoeter (model vast) | zelfde | af |
 | – | 2 | Lamoïden | Cholucha | `lama/fase3/af/lama3.png` | 63 | 25 | massief (0.60) | kijkhoek (geen fiche) | zelfde | af |
+| – | 8 | Nachtaap-lijn | Curiqui | `nachtaap_fase3/af/nachtaap_fase3.png` | 59 | 23 | slank (0.50) | kijkhoek: zwevend (model vast) | zelfde | af |
 | – | 9 | Cavia-lijn | Cuyby | `cuyby/ronde4/anim_front.png` | 33 | 17 | massief (0.78) | kijkhoek (geen fiche) | rond | af |
 | – | 14 | Koningstiran-lijn | Princadee | `awki/af/awki.png` | 59 | 23 | slank (0.42) | kijkhoek: liggend (model vast) | zelfde | af |
 | – | 16 | Kolibrie-lijn | Zapacha | `viscacha/af/viscacha.png` | 49 | 21 | slank (0.47) | kijkhoek (geen fiche) | zelfde | af |
@@ -44,8 +45,7 @@
 | 2 | 5 | Olinguito-lijn | Vigiloot | `wasbeer/af/wasbeer.png` | 61 | 24 | slank (0.52) | kijkhoek: rechtop | zelfde | open |
 | 2 | 6 | Nachtaap-lijn | Nocticue | `nachtaap/af/nachtaap.png` | 36 | 18 | massief (0.60) | kijkhoek: liggend | zelfde | open |
 | 2 | 7 | Nachtaap-lijn | Moonkey | `nachtaap_evo/af/nachtaap_evo.png` | 54 | 22 | slank (0.45) | kijkhoek: viervoeter | zelfde | open |
-| 2 | 8 | Nachtaap-lijn | Curiqui | `nachtaap_fase3/af/nachtaap_fase3.png` | 59 | 23 | slank (0.50) | kijkhoek: zwevend (model vast) | zelfde | open |
-| 3 | 10 | Cavia-lijn | Cuychu | `cuyby_evo/ronde6/anim_front.png` | 44 | 21 | massief (0.67) | rond | rond | open |
+| 2 | 10 | Cavia-lijn | Cuychu | `cuyby_evo/ronde6/anim_front.png` | 44 | 21 | massief (0.67) | rond | rond | open |
 | 3 | 11 | Tillegs | Tillegs | `langpootmug/af/langpootmug.png` | 48 | 21 | slank (0.49) | kijkhoek (geen fiche) | zelfde | open |
 | 3 | 12 | Koningstiran-lijn | Harvestilt | `hooiwagen/af/hooiwagen.png` | 51 | 22 | slank (0.36) | kijkhoek (geen fiche) | zelfde | open |
 | 3 | 13 | Koningstiran-lijn | Kiskiddo | `hatun_runa/af/hatun_runa.png` | 43 | 20 | slank (0.47) | kijkhoek: liggend | zelfde | open |

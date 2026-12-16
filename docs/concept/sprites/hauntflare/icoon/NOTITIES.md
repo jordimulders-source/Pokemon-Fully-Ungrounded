@@ -16,3 +16,6 @@ pal0: roze 11/10, vlam 7/5/6.
 
 ## Rondes m3–m6 (16 dec)
 Keurder rondes 2–4; zie CHANGELOG v0.0.1054. Getoond aan Jordi: m4 (vel `icoon_pijplijn/vel_jordi_16dec.png`). Niet in af/ zonder akkoord.
+
+## m5 (16 dec)
+Jordi over m4: "Hauntflares rechteroog is helemaal mislukt. Lijkt net alsof die lekt, geen goed pupil". In f01 lag de pupil naast het wit met een donkere uitloop eronder; m5 = m4 met `fase_vast` [1,0]: beide pupillen in het wit, geen uitloop.

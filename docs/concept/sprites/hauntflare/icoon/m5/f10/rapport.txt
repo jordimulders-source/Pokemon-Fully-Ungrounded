@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/hauntflare/af/hauntflare.png 31x26 oy1 ox0 pal0 (pal0: vlammen 3/5/7/6, roze 11/10, donker 14/15)

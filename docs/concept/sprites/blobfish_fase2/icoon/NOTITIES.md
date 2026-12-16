@@ -19,3 +19,6 @@ pal0 (hoofdkleur roze 11/10 + rood 6), zelfde als eerder gekozen.
 
 ## Rondes m3–m6 (16 dec)
 Keurder rondes 2–4; zie CHANGELOG v0.0.1054. Getoond aan Jordi: m5 (vel `icoon_pijplijn/vel_jordi_16dec.png`). Niet in af/ zonder akkoord.
+
+## m6 (16 dec) – gestopt na 6 rondes
+Jordi over m5: "grotere ogen dan in het model, geen neus, een gekke mond en is verdeeld vrij effen, geen idee hoe dat bij andere iconen is hoor dus dat is niet per se fout". m6: ogen als 1-px vak, neusvak [21,35,26,39], mondvak [12,39,27,42]. Resultaat in alle fasen: neus- en mondlijnen (1 px dun, dicht op elkaar) lopen tot gekras in elkaar, linkeroog plakt altijd aan de omtrek. Front-route werkt hier niet; keuze aan Jordi.

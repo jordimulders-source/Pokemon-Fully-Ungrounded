@@ -21,3 +21,4 @@ Check-NEE die bij alle route 2-iconen terugkomt: "omlijning boven donkerder dan 
 
 ## Jordi (16 dec, rondesvel m1–m5)
 - "Dusty heeft bij geen enkele goede ogen." Geen van de rondes is af; de ogen zijn het probleem, niet de kleur.
+- m6: vakken strakker, maar mijn aflezing lag 2 px naast het oog. m7: nagemeten, pupillen op (14,30) en (21,30); vakken [13,30,16,32] en [20,29,26,33], zodat de omlijning er niet in valt (bij `pupil` wint anders de eerste even donkere pixel, de omlijning). Jordi: "Oy1 ox0 voor dustly is goed" → af.

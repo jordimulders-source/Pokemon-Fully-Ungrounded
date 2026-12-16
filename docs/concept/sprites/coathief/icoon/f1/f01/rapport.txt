@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/coathief/af/coathief.png 26x31 oy0 ox1 pal2 (pal2 (zoals het oude Coathief-icoon): zwarte kop grijs 1/14, oranjebruine vacht 7/6 met schaduw 14, ringstaart 7/14, rood oog 10)

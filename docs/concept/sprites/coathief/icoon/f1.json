@@ -1,0 +1,33 @@
+{
+ "model": "docs/concept/sprites/coathief/af/coathief.png",
+ "uit": "docs/concept/sprites/coathief/icoon/f1",
+ "kleurcfg": {
+  "pal": 2,
+  "pal_reden": "pal2 (zoals het oude Coathief-icoon): zwarte kop grijs 1/14, oranjebruine vacht 7/6 met schaduw 14, ringstaart 7/14, rood oog 10",
+  "vast": {
+   "244,236,218": 3,
+   "214,192,152": 7,
+   "224,166,100": 7,
+   "176,150,112": 7,
+   "188,124,62": 6,
+   "176,74,44": 10,
+   "120,96,68": 6,
+   "142,82,38": 6,
+   "88,92,98": 1,
+   "140,36,24": 10,
+   "56,58,62": 14,
+   "92,44,28": 14,
+   "32,33,36": 15,
+   "16,15,16": 15
+  }
+ },
+ "ogen": [
+  [
+   19,
+   40,
+   22,
+   43,
+   "meest"
+  ]
+ ]
+}

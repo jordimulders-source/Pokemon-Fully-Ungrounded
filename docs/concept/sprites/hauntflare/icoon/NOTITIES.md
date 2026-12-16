@@ -13,3 +13,6 @@ pal0: roze 11/10, vlam 7/5/6.
 
 ## m2 (16 dec)
 - Keurder m1: 6/10, wenkbrauwen weg. Wenkbrauwen = gezichtslijn → `donker` [16,23,24,25] en [30,23,38,25] (na de ogen; mond geen vak). Tanden niet geprobeerd (zou een nieuwe toepassing zijn, §7).
+
+## Rondes m3–m6 (16 dec)
+Keurder rondes 2–4; zie CHANGELOG v0.0.1054. Getoond aan Jordi: m4 (vel `icoon_pijplijn/vel_jordi_16dec.png`). Niet in af/ zonder akkoord.

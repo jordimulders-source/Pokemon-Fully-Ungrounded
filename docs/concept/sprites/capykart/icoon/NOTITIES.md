@@ -10,3 +10,6 @@
 ## m2 (16 dec)
 - Keurder m1: 6/10; fase oy1 ox1 zet het oog tegen een inham en geeft twee bulten i.p.v. één oortje → `fase_vast` [0,0] (oog los in het voorhoofd, één oortje). Verder als m1.
 - Bekend: C5 hoogte 31 (wachtrij ±24); de 2×-reductie van een 64-px front geeft deze maat (zelfde als het eerder goedgekeurde Capykart-icoon).
+
+## Rondes m3–m6 (16 dec)
+Keurder rondes 2–4; zie CHANGELOG v0.0.1054. Getoond aan Jordi: m6 (vel `icoon_pijplijn/vel_jordi_16dec.png`). Niet in af/ zonder akkoord.

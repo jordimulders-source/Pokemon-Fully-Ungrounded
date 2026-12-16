@@ -16,3 +16,6 @@ pal0 (hoofdkleur roze 11/10 + rood 6), zelfde als eerder gekozen.
 
 ## m2 (16 dec)
 - Keurder m1: 4/10, grijze spikkels: puddingschaduw 120,75,88 viel in grijs 14 (andere familie, §0 nr. 14) → 10; laagschaduw 126,42,49 → 15 (lagen rood met donkere lijnen). Linkeroog ligt in de front 1 px van de omtrek: kan in geen fase los komen.
+
+## Rondes m3–m6 (16 dec)
+Keurder rondes 2–4; zie CHANGELOG v0.0.1054. Getoond aan Jordi: m5 (vel `icoon_pijplijn/vel_jordi_16dec.png`). Niet in af/ zonder akkoord.

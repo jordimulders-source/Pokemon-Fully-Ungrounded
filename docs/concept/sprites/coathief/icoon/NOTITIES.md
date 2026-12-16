@@ -9,3 +9,6 @@
 - Rondes: r1 auto → r2 eigen ladder → r3 lijf 6/7 → r4 kolomwissel 46→47 zodat de staartringen terugkomen.
 - Opmerking: Kop grijs (1/14), lijf bruin 6 met 7 licht, ringstaart 7/14. Oog 2×2 (wit + rood).
 - Check (af/check.txt): 13 OK; NEE: NEE  niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.52; NEE  rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 29.3; NEE  kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 5; NEE  frame 2: 10-50% anders (kleine handeling) | 0.03. Reden NEE: frame 2 is per opdracht alleen schuiven; hoekig/rond/omlijning boven komen uit de schrapreductie zelf (niets bijgetekend).
+
+## Front als model (16 dec, §0 nr. 24)
+- Ronde f1: front `docs/concept/sprites/coathief/af/coathief.png` via maak_varianten, pal2, gezichtsvakken zie `f1.json`.

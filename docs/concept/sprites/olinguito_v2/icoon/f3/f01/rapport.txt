@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/olinguito_v2/af/olinguito.png 22x30 oy0 ox1 pal2 (pal2: bruine vacht 7/6 (lijfschaduw 6, alleen de donkerste 14), zwart masker 15, rood oog 10, roze poten 7)

@@ -1,0 +1,38 @@
+{
+ "model": "docs/concept/sprites/lunatone_evo/af/bloedmaan.png",
+ "uit": "docs/concept/sprites/lunatone_evo/icoon/m6",
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0: bloedmaan rood 6 met licht 11 (Jordi: rechterkant rood, niet zwart), iris roze 10/11, lijn 15",
+  "vast": {
+   "214,122,102": 11,
+   "182,86,76": 11,
+   "138,56,50": 6,
+   "88,32,34": 14,
+   "60,22,28": 6,
+   "214,92,100": 11,
+   "190,30,40": 10,
+   "140,14,26": 10,
+   "96,8,18": 15,
+   "24,16,16": 15
+  }
+ },
+ "oy": 1,
+ "ox": 1,
+ "ogen": [
+  [
+   30,
+   24,
+   37,
+   34,
+   "meest"
+  ]
+ ],
+ "geen_lijn": [
+  "88,32,34"
+ ],
+ "fase_vast": [
+  0,
+  0
+ ]
+}

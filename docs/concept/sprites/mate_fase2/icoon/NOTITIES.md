@@ -9,3 +9,6 @@
 
 ## Keurder ronde 1 (16 dec)
 - 6/10, kandidaat (krap). Linkeroog als witte pixel zichtbaar ondanks WEG in KEUZE.txt. Kano vrijwel één toon (pal5 heeft twee bruinen).
+
+## m3 (16 dec)
+- Jordi: "Rowmate zn boot is iets te effen" (§0 nr. 18) → 172,111,62 → 7 (kano licht 7, schaduw 6 zoals in het model); m3b (90,53,26 → 15) niet gekozen.

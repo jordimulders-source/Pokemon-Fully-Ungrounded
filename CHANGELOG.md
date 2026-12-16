@@ -4542,3 +4542,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Keurder-agent (3 rondes): Wagogogon 6,5, Regiaqua 6,5, Rowmate 6, Grainglass 6, Lunacrim 6, Kudoro 6, Yakuray 6 → kandidaat. Vel `icoon_pijplijn/vel_jordi_16dec_b.png`. Niet in `af/` zonder Jordi's akkoord.
 - Vastgelopen: Curiqui (ogen in het masker en de spiraalstaart overleven de reductie niet; pal2 heeft geen cyaan, pal4 maakt het lijf grijsblauw) en Sunperor (oog en lijfschaduw delen één brontint; smal, snavelklodder). Beide hebben een ander model of een andere route nodig.
 - `maak_varianten.py`: rasterfasen die bij een 64 px brede front 33 px worden, worden overgeslagen (Wagogogon, Rowmate).
+
+### [v0.0.1056] - Iconen: Kudoro en Grainglass af, Jordi's punten verwerkt (16 dec)
+- Jordi: "Kudoro en Grainglass goed" → `icoon/af/` (Kudoro k2, Grainglass m2). "Overall best prima!"
+- Nieuwe regels in ICOON_WERKWIJZE §0: nr. 18 genoeg schaduw / geen effen deel, nr. 19 losse delen blijven los, nr. 20 patronen zoals de officiële iconen.
+- Reparaties: Rowmate m3 (kano licht/schaduw 7/6), Wagogogon m3 (geest meer schaduw, donker wagonmetaal 14), Lunacrim m5 (donkere kant 14), Regiaqua m5 (braillepunten 1 px los, zoals Regirock/Regice/Registeel), Yakuray k4 (4 gelogde fixes: lijn tussen de koppen).
+- Curiqui en Sunperor geparkeerd (Jordi: "Die hebben wss een andere aanpak nodig. Ronde 3 voor curiqui is wel best aardig"), verder in een nieuw gesprek.

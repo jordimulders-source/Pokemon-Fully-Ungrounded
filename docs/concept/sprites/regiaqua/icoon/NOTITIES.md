@@ -10,3 +10,7 @@
 ## m2 (16 dec)
 - Keurder ronde 1: 5,5/10, lichtpunten één wit kruis → `fase_vast` [1,0] (drie rijen, zoals Regice).
 - Keurder ronde 2: 6,5/10, kandidaat (m2).
+
+## m3–m5 (16 dec)
+- Jordi: "ff kijken hoe de braille puntjes bij andere regis worden gedaan" en "puntjes dus max 1 pixel" (§0 nr. 20). Gemeten in de icon.png van Regirock, Regice, Registeel: elke punt 1 px met 1 px lijf ertussen; Regice toont een rij van 3.
+- m3: oogvakken 1×1 op één pixel per punt; m4 (fase oy1 ox0) had nog twee rakende punten in de middelste rij. m5: vak voor de derde punt van de middelste rij weg (rij van 3 zoals Regice), `fase_vast` [1,0]: 1 boven, 3 in de rij, 2 onder, allemaal losse pixels.

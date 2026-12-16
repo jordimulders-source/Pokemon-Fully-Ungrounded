@@ -1,0 +1,4 @@
+(14,9) 5 -> f: achterrand linkerkop (model natief x16-20, y2-12: donkere rugrand van de voorste kop), scheidt de twee koppen (Jordi: koppen niet aan elkaar vast)
+(14,10) 4 -> f: achterrand linkerkop (model natief x16-20, y2-12: donkere rugrand van de voorste kop), scheidt de twee koppen (Jordi: koppen niet aan elkaar vast)
+(13,11) 5 -> f: achterrand linkerkop (model natief x16-20, y2-12: donkere rugrand van de voorste kop), scheidt de twee koppen (Jordi: koppen niet aan elkaar vast)
+(13,12) 5 -> f: achterrand linkerkop (model natief x16-20, y2-12: donkere rugrand van de voorste kop), scheidt de twee koppen (Jordi: koppen niet aan elkaar vast)

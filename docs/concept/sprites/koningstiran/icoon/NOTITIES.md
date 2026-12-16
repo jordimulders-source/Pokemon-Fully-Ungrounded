@@ -8,3 +8,6 @@
 
 ## k3 (16 dec)
 - Keurder ronde 3: 4,5/10. Donkere oogtint = dezelfde brontint als de lijfschaduw (52,38,36): op 15 vlekken in het lijf, op 6 verdwijnt het oog; breedte 15, snavel wordt een witte klodder. **Status: vastgelopen** (3 rondes; past bij de eerdere conclusie over Sunperor). Ander model of andere route is aan Jordi.
+
+## Geparkeerd (16 dec)
+- Jordi: "Curiqui en sunperor even parkeren. Die hebben wss een andere aanpak nodig. Ronde 3 voor curiqui is wel best aardig. Ga ik in een nieuw gesprek mee verder".

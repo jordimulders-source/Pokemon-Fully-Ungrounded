@@ -9,6 +9,9 @@
 ## m2–m3 (16 dec)
 - Keurder ronde 1: 5/10, vlekken: schaduwtint 60,22,28 stond op 15 → m2: 60,22,28 → 6. m3: `fase_vast` [0,0] (oog met ring, iris en pupil; keurder). Keurder ronde 2: 6/10, kandidaat (krap; spikkelig omdat de barsten de lijntint delen).
 
+## m4–m6 (16 dec)
+- Jordi: "Lunacrim beetje meer schaduw" (§0 nr. 18). m4 (182,86,76 → 11) maakte hem lichter, geen schaduw. m5: donkere kant 88,32,34 → 14 (de schaduwkant van het model, die in pal0 geen donkerder rood heeft). m6 = m5 + m4 (te veel licht). Kandidaat: m5.
+
 ## Oud (route 2, batch C; naslag)
 
 - **Status:** NIET af, beste poging in `kandidaat/` (onder de lat van 6); eigen cijfer 5.

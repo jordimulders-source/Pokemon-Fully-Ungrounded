@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/lunatone_evo/af/bloedmaan.png 30x29 oy1 ox0 pal0 (pal0: bloedmaan rood 6 met licht 11 (Jordi: rechterkant rood, niet zwart), iris roze 10/11, lijn 15)

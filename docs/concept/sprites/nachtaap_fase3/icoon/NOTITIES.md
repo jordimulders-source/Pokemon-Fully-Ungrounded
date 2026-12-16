@@ -8,3 +8,6 @@
 
 ## k4 (16 dec)
 - Keurder ronde 3: k3 4,5/10 (lijf indigo, ogen lezen niet: pal2 heeft geen cyaan). k4 pal4: lijf wordt grijsblauw (hoofdkleur kwijt). **Status: vastgelopen** (4 rondes). Ogen in het masker en de spiraalstaart overleven de reductie van dit model niet; volgende stap (ander model of andere route) is aan Jordi.
+
+## Geparkeerd (16 dec)
+- Jordi: "Curiqui en sunperor even parkeren. Die hebben wss een andere aanpak nodig. Ronde 3 voor curiqui is wel best aardig. Ga ik in een nieuw gesprek mee verder".

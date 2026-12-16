@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/pachamama/af/pachamama.png 30x28 oy1 ox1 pal0 (pal0: mantelgroen teal 13 (schaduw 14), rode banden roze 10/rood 6, oker 4, gezicht grijs 2/1, kap wit 3, lijn 15)

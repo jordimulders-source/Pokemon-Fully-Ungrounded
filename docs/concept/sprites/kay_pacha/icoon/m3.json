@@ -1,0 +1,34 @@
+{
+ "model": "docs/concept/sprites/kay_pacha/af/kay_pacha.png",
+ "uit": "docs/concept/sprites/kay_pacha/icoon/m3",
+ "ogen": [
+  [
+   9,
+   16,
+   12,
+   19,
+   "donker"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5: kat groen 5/4, ichu-mantel goud 8 met licht 9, crème masker 3/7/6, paarse strepen 11 (m1 pal1: strepen werden roze vlekken, goud te fel); m3: crème 240,234,198 -> 7 (masker crème zoals de front, niet wit)",
+  "vast": {
+   "248,243,237": 3,
+   "240,234,198": 7,
+   "212,196,150": 7,
+   "178,160,116": 6,
+   "122,106,70": 14,
+   "242,208,88": 9,
+   "224,178,56": 8,
+   "190,138,40": 8,
+   "134,92,26": 14,
+   "122,184,96": 5,
+   "84,146,78": 4,
+   "56,106,62": 4,
+   "32,68,42": 15,
+   "138,80,148": 11,
+   "28,30,25": 15
+  }
+ }
+}

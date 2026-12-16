@@ -4599,3 +4599,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Jordi op de rondesvellen: Solclipse af (m1, fase oy0 ox0, `solrock_evo/icoon/af/`). Dustly: "heeft bij geen enkele goede ogen" (niet af). Gengas "de 2e" en Cuychu "de laatste": navraag welk plaatje.
 - Gengas af (m1, rood kader = fase oy0 ox1, `gengas/icoon/af/`). Cuychu m3 = m1 fase oy1 ox1 + rood oogpuntje op Jordi's verzoek; ter goedkeuring (`cuyby_evo/icoon/m3_vs_m1_8x.png`).
 - Jordi: "Cuychu is goed" → `cuyby_evo/icoon/af/` (m1 fase oy1 ox1 + rood oogpuntje). Wachtrij: 45 af. Prompts gesprek 2 (Bandolingo, Coathief, Vigiloot, Nocticue, Moonkey) opnieuw gegenereerd voor Jordi.
+
+### [v0.0.1065] - Iconen: batch achteraan de lijst, frontsprite als model (16 dec)
+- Jordi: "Ga verder met de volgende iconen. We laten Gemini zoveel mogelijk achterwege. Frontsprites als model" en "Pak achterin de sprite lijst" → ICOON_WERKWIJZE §0 nr. 28. Werk van de andere iconensessie (affectionate-cray) samengevoegd; hun §0-punten 18–23 hernummerd tot 22–27.
+- Route `front` (maak_varianten) voor Mamallpa (m1–m4), Pumakay (m1–m3), Kunturay (m1–m3), Hitmonchan, Hitmonlee, Poliwrath, Poliwhirl (m1), Jynx en Mr. Prime (m1–m2). NOTITIES per soort; vellen `icoon_pijplijn/rondes_<soort>_16dec.png`. Keuring loopt; nog niets in `af/`.

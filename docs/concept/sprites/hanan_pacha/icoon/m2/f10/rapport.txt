@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/hanan_pacha/af/hanan_pacha.png 32x32 oy1 ox0 pal0 (pal0: vleugels geel 5/oker 4, wit 3, crème 2, kop roze 10/rood 6, vuur oranje 7/6, lijn 14/15)

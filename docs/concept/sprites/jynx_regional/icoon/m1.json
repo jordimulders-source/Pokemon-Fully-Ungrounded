@@ -1,0 +1,41 @@
+{
+ "model": "docs/concept/sprites/jynx_regional/af/jynx_regional.png",
+ "uit": "docs/concept/sprites/jynx_regional/icoon/m1",
+ "ogen": [
+  [
+   19,
+   15,
+   22,
+   17,
+   "donker"
+  ],
+  [
+   26,
+   15,
+   31,
+   17,
+   "donker"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5: haar bruin 6/14 met licht 7, gezicht wit 3/2, lippen rood 10, jurk oranje 13/10, lijn 15",
+  "vast": {
+   "248,248,244": 3,
+   "208,200,196": 2,
+   "200,154,104": 7,
+   "164,114,72": 6,
+   "124,80,46": 6,
+   "84,50,28": 14,
+   "240,152,96": 13,
+   "216,118,62": 13,
+   "176,84,40": 10,
+   "120,48,24": 14,
+   "216,138,138": 10,
+   "160,64,60": 10,
+   "144,54,74": 10,
+   "96,28,48": 14,
+   "24,16,16": 15
+  }
+ }
+}

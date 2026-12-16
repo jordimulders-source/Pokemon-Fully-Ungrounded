@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/hanan_pacha/af/hanan_pacha.png 32x32 oy1 ox1 pal2 (pal2: kop rood 10 met donker magenta 13 (m1/m2: kop werd oranje en viel weg), vleugels goud 7/8, vuur 10, lijn 14/15)

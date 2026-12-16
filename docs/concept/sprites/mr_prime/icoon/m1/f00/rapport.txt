@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/mr_prime/af/mr_prime.png 32x32 oy0 ox0 pal0 (pal0 (zoals de regionale Mr. Mime): wit 3/2 gezicht en handschoenen, pak grijs 1 met donker 14, lijn 15)

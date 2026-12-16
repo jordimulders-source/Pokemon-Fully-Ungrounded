@@ -4548,3 +4548,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Nieuwe regels in ICOON_WERKWIJZE §0: nr. 18 genoeg schaduw / geen effen deel, nr. 19 losse delen blijven los, nr. 20 patronen zoals de officiële iconen.
 - Reparaties: Rowmate m3 (kano licht/schaduw 7/6), Wagogogon m3 (geest meer schaduw, donker wagonmetaal 14), Lunacrim m5 (donkere kant 14), Regiaqua m5 (braillepunten 1 px los, zoals Regirock/Regice/Registeel), Yakuray k4 (4 gelogde fixes: lijn tussen de koppen).
 - Curiqui en Sunperor geparkeerd (Jordi: "Die hebben wss een andere aanpak nodig. Ronde 3 voor curiqui is wel best aardig"), verder in een nieuw gesprek.
+
+### [v0.0.1057] - Iconen: Rowmate, Wagogogon, Regiaqua, Lunacrim af; Yakuray vastgelopen (16 dec)
+- Jordi akkoord op het vel na de reparaties; Lunacrim: "Rechtse lunacrim" (m5, grijze schaduwkant). In `icoon/af/`: Rowmate m3, Wagogogon m3, Regiaqua m5, Lunacrim m5. Wachtrij: 41 af.
+- Jordi over Yakuray k4: "Rechterkop is te vroeg afgekapt en die linker is ook nog niet in verhouding" → ICOON_WERKWIJZE §0 nr. 21. k5–k7 (verdikken uit, donker_deel 0.75) hielpen niet; vastgelopen, keuze bij Jordi.

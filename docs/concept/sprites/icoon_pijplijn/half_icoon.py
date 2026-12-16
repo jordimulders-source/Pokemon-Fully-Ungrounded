@@ -1,7 +1,8 @@
 """Icoon = exacte 2x2-reductie van de front (methode Krassault, half2.py): elk icoonpixel komt uit zijn eigen 2x2-blok, niets getekend.
 Regels per blok: >=3 leeg -> leeg; >= `lijn_min` lijnpixels (frontkleur met L < `lijn_L`) -> donkerste lijnkleur;
 anders de meest voorkomende niet-lijnkleur (gelijkspel: gemiddelde dichtst bij) -> kleurcfg.vast -> palet. Rand van het silhouet 15.
-python3 half_icoon.py <config.json>  config: model, uit, kleurcfg{pal,pal_reden,vast}, oy, ox (0/1), lijn_min (2), lijn_L (22), onder (29), fixes"""
+python3 half_icoon.py <config.json>  config: model, uit, kleurcfg{pal,pal_reden,vast}, oy, ox (0/1), lijn_min (2), lijn_L (22), onder (29), fixes,
+ogen: [[x0,y0,x1,y1,modus]] in frontcoördinaten (ook voor de mond); modus donker/licht/meest/glans/pupil (ICOON_WERKWIJZE §3)"""
 import os, sys, json, numpy as np
 from PIL import Image
 H_ = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H_); import kleur, frame2
@@ -16,7 +17,7 @@ L = kleur.lab(a[..., :3].reshape(-1, 3)).reshape(H + 2 * h - H, -1, 3)[..., 0]
 lijn = (L < cfg.get('lijn_L', 22)) & (a[..., 3] > 0)
 for c in cfg.get('geen_lijn', []): lijn &= ~(a[..., :3] == [int(v) for v in c.split(',')]).all(2)   # donkere schaduwkleur die geen lijn is (Lunacrim)
 FY, FX = y0 + 1 - oy - 1, x0 + 1 - ox - 1   # frontcoördinaat = blokcoördinaat + (FY, FX)
-idx = np.zeros((h, w), int); vol = np.zeros((h, w), bool)
+idx = np.zeros((h, w), int); vol = np.zeros((h, w), bool); gez = {}   # gezichtsvak -> icoonpixels (voor gezicht_check)
 for j in range(h):
     for i in range(w):
         b = a[2*j:2*j+2, 2*i:2*i+2].reshape(-1, 4); lb = lijn[2*j:2*j+2, 2*i:2*i+2].reshape(-1); op = b[:, 3] > 0
@@ -26,21 +27,28 @@ for j in range(h):
         elif lb.sum() >= cfg.get('lijn_min', 2) or not (op & ~lb).any():
             c = min((tuple(x[:3]) for x in b[op & lb]), key=lambda t: sum(map(int, t))); idx[j, i] = vast.get(kleur.key(c), 15); continue
         oog = None
-        for ex0, ey0, ex1, ey1, md in cfg.get('ogen', []):   # oogvak: donkerste (of lichtste) frontpixel van het blok binnen het vak (§0 nr. 6)
+        for vi, (ex0, ey0, ex1, ey1, md) in enumerate(cfg.get('ogen', [])):   # oogvak: donkerste (of lichtste) frontpixel van het blok binnen het vak (§0 nr. 6)
             pts = [(yy, xx) for yy in (2*j, 2*j+1) for xx in (2*i, 2*i+1) if ex0 <= xx + FX < ex1 and ey0 <= yy + FY < ey1 and a[yy, xx, 3] > 0]
             if pts and md == 'meest':   # meest voorkomende frontkleur binnen het vak (oogring + iris, Lunacrim)
                 ks = [kleur.key(a[t][:3]) for t in pts]; best = max(set(ks), key=lambda q: (ks.count(q), -sum(map(int, q.split(','))))); oog = pts[ks.index(best)]
+            elif pts and md in ('glans', 'pupil'):   # opbouw van het oog uit het model (GEZICHT-tabel in ICOON_WERKWIJZE §3)
+                vk = [(yy, xx) for yy in range(H) for xx in range(W) if ex0 <= xx + FX < ex1 and ey0 <= yy + FY < ey1 and a[yy, xx, 3] > 0]
+                som = lambda t: int(a[t][:3].astype(int).sum())
+                uit = (max if md == 'glans' else min)(vk, key=som)   # glans: lichtste pixel van het hele oog; pupil: donkerste
+                oog = uit if uit in pts else (min if md == 'glans' else max)(pts, key=som)
             elif pts: oog = (max if md == 'licht' else min)(pts, key=lambda t: int(a[t][:3].astype(int).sum()))
+            if oog and pts: gez.setdefault(vi, []).append((j, i)); break
         if oog: idx[j, i] = vast.get(kleur.key(a[oog][:3]), 15); continue
         px = b[op & ~lb][:, :3]; u, n = np.unique(px, axis=0, return_counts=True)
         if n.max() == 1: c = u[np.argmin(((u - px.mean(0)) ** 2).sum(1))]
         else: c = u[np.lexsort((u.astype(int).sum(1), -n))[0]]
         idx[j, i] = vast[kleur.key(c)]
 p = np.pad(vol, 1); rand = vol & ~(p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]); idx[rand] = 15
-ys, xs = np.where(vol); idx = idx[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; h, w = idx.shape   # lege randen na de reductie weg
+ys, xs = np.where(vol); cy, cx = ys.min(), xs.min(); idx = idx[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; h, w = idx.shape   # lege randen na de reductie weg
 assert w <= 32 and h <= 32, (w, h)
 f1 = np.zeros((32, 32), np.uint8); top = max(0, min(cfg.get('onder', 29) + 1 - h, 32 - h)); lx = (32 - w) // 2; f1[top:top + h, lx:lx + w] = idx
 for x, y, v, _ in cfg.get('fixes', []): f1[y, x] = v
+json.dump({str(k): [[int(i - cx + lx), int(j - cy + top), int(f1[j - cy + top, i - cx + lx])] for j, i in v] for k, v in gez.items()}, open(U + 'gezicht.json', 'w'))
 P = kleur.lpal(kc['pal']); pal = [int(v) for c in P for v in c]
 out = Image.fromarray(np.vstack([f1, frame2.maak(f1)]), 'P'); out.putpalette(pal); out.save(U + 'icon.png', transparency=0)
 frs = [Image.fromarray(f, 'P') for f in (f1, frame2.maak(f1))]

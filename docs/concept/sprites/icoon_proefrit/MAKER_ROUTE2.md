@@ -1,5 +1,7 @@
 # Opdracht maker: party-iconen route 2 (batch, 28 nov)
 
+> **VERVALLEN als werkwijze (16 dec).** Alleen naslag. De enige methodiek voor iconen is `docs/lessen/ICOON_WERKWIJZE.md`; spreekt dit bestand die tegen, dan geldt ICOON_WERKWIJZE.
+
 > **Vervallen (28 nov):** vervangen door `docs/lessen/ICOON_WERKWIJZE.md` (route G). Alleen naslag; niet uitvoeren.
 
 Jordi: "ga alle iconen bouwen waarvan jij zelfvertrouwen hebt dat je een nette versie kan neerzetten, een 6je, 7tje of hoger". Lat: "Ze hoeven niet perfect te zijn, zolang ze maar niet negatief opvallen ... maar ze moeten wel gewoon kloppen".

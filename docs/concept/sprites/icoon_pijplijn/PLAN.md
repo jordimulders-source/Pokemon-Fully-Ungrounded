@@ -1,5 +1,7 @@
 # Plan van aanpak iconen (28 nov)
 
+> **VERVALLEN als werkwijze (16 dec).** Alleen naslag. De enige methodiek voor iconen is `docs/lessen/ICOON_WERKWIJZE.md`; spreekt dit bestand die tegen, dan geldt ICOON_WERKWIJZE.
+
 Doel: alle 119 open iconen op Shuppetto-niveau, met zo weinig mogelijk werk voor Jordi en Claude. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`. Tests en routes: `ROUTES_TESTEN.md`.
 
 ## Fase 1: test O (één nieuw gesprek)

@@ -1,5 +1,7 @@
 # Onderzoek: iconen rechtstreeks uit het model (7 dec)
 
+> **VERVALLEN als werkwijze (16 dec).** Alleen naslag. De enige methodiek voor iconen is `docs/lessen/ICOON_WERKWIJZE.md`; spreekt dit bestand die tegen, dan geldt ICOON_WERKWIJZE.
+
 Vraag (Jordi): "laten een agent eens onderzoeken of het mogelijk is om iconen te bouwen gewoon vanuit het model en zo ja, voor hoeveel pokemon dat zou werken, ze hoeven niet perfect zijn zoals gen 3 iconen, maar gewoon netjes" · "en dan bedoel ik dat ze vertalen zoals de al goedgekeurde iconen".
 "Het model" = wat er per soort al is: de goedgekeurde front en het Gemini-bronmodel waar de front uit gemaakt is. Geen nieuwe Gemini-ronde, niets getekend (§0 nr. 1).
 

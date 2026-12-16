@@ -3,6 +3,8 @@ python3 docs/concept/sprites/icoon_pijplijn/prompt.py <frontpad relatief aan doc
 houding: zelfde (front staat al in driekwart: zelfde houding, chibi), slank (slanke vorm: zelfde houding en verhoudingen, uitdrukkelijk geen balletje; na test 2++, 29 nov), draai (front kijkt recht: naar driekwart draaien, chibi), rond (silhouet blijft rond, alleen het gezicht draait; Cuyby-les),
          voorwerp (recht laten, alleen compacter). Kenmerken = de onmisbare kenmerken uit de fiche, in het Engels.
 Modelhoogte = 2 × de doelhoogte van het icoon, zodat de exacte 2×-reductie direct de goede maat geeft."""
+import sys as _s
+if __name__ == '__main__' and '--toch' not in _s.argv: _s.exit('VERVALLEN (16 dec): gebruik de methodiek in docs/lessen/ICOON_WERKWIJZE.md (§2, §4, §8).')
 import os,sys,numpy as np
 from PIL import Image
 SP=os.path.abspath(os.path.dirname(os.path.abspath(__file__))+'/..')+'/'

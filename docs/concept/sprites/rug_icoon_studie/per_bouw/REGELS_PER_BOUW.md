@@ -1,5 +1,7 @@
 # Icoonregels per bouw (27 nov)
 
+> **VERVALLEN als werkwijze (16 dec).** Alleen naslag. De enige methodiek voor iconen is `docs/lessen/ICOON_WERKWIJZE.md`; spreekt dit bestand die tegen, dan geldt ICOON_WERKWIJZE.
+
 Vraag: hoe maakt Game Freak van een Gen 3-front een party-icoon, per bouw? Aanleiding: de proeficonen Gumfish (vis) en Sunperor (rechtop, grote kroon) gingen mis, eerst "gewoon verkleind" en daarna hertekend tot iets anders.
 
 ## Bron en meting

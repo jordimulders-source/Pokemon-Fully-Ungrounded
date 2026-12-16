@@ -1,5 +1,7 @@
 # Proefrit party-iconen (28 nov)
 
+> **VERVALLEN als werkwijze (16 dec).** Alleen naslag. De enige methodiek voor iconen is `docs/lessen/ICOON_WERKWIJZE.md`; spreekt dit bestand die tegen, dan geldt ICOON_WERKWIJZE.
+
 > **Vervallen (28 nov):** vervangen door `docs/lessen/ICOON_WERKWIJZE.md` (route G). Alleen naslag; niet uitvoeren.
 
 Doel: per moeilijkheidsbak één icoon maken en meten hoeveel werk het kost, vóór de massaproductie (±120 soorten).

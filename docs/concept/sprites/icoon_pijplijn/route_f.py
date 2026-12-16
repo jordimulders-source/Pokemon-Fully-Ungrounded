@@ -26,6 +26,8 @@ config = de onderzoek_um1-config {"soort", "front", "uit", "kop": [cx,cy,r], "m"
              "binnen": null | {"delen": [{"cirkel": [cx, cy, r]} | {"kleuren": ["r,g,b", ...]}, "reden": "..."],
                                "ooglid": null | {"kleur": 14}}}
 Uitvoer in <uit>: icon.png (32x64, 2 frames, modus P), icon_anim.gif, rapport.txt (elke wijziging gelogd)."""
+import sys as _s
+if __name__ == '__main__' and '--toch' not in _s.argv: _s.exit('VERVALLEN (16 dec): gebruik de methodiek in docs/lessen/ICOON_WERKWIJZE.md (§2, §4, §8).')
 import os, sys, json, runpy, io, contextlib, subprocess, numpy as np, importlib.util as iu
 from PIL import Image
 from scipy import ndimage

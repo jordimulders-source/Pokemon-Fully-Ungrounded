@@ -1,5 +1,7 @@
 # Rapport test H3: blinde proef sjabloon v2, 29 nov
 
+> **VERVALLEN als werkwijze (16 dec).** Alleen naslag. De enige methodiek voor iconen is `docs/lessen/ICOON_WERKWIJZE.md`; spreekt dit bestand die tegen, dan geldt ICOON_WERKWIJZE.
+
 Branch: `claude/focused-feynman-dzmy3m`. Opdracht (Jordi): sjabloon v2 (`RAPPORT_TEST_H2.md`) in één prompt per soort op Kudoro, Sputnot en Yakuray; alleen de kijkhoek; geen tweede ronde. Jordi draaide één poging per soort (`h3_a.png`).
 
 ## Uitkomst

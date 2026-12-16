@@ -11,6 +11,8 @@ python3 docs/concept/sprites/icoon_pijplijn/model_naar_icoon.py <soortmap>/icoon
 config.json (paden relatief aan de repo-root):
  {"front": ".../af/x.png", "model": ".../icoon/gemini/r1.png", "uit": ".../icoon/g1",
   "pal": null, "near": {}, "k": null, "ogen": [[y,x,h,w], ...] (in natieve modelpixels), "buren": ["eevee","oddish",...]}"""
+import sys as _s
+if __name__ == '__main__' and '--toch' not in _s.argv: _s.exit('VERVALLEN (16 dec): gebruik de methodiek in docs/lessen/ICOON_WERKWIJZE.md (§2, §4, §8).')
 import os,sys,json,subprocess,numpy as np
 from PIL import Image
 R=os.path.abspath(os.path.dirname(os.path.abspath(__file__))+'/../../../..')+'/'

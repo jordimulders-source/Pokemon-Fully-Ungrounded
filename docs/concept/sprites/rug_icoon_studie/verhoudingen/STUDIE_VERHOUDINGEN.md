@@ -1,5 +1,7 @@
 # Meetstudie: verhoudingen front → icoon (18 nov)
 
+> **VERVALLEN als werkwijze (16 dec).** Alleen naslag. De enige methodiek voor iconen is `docs/lessen/ICOON_WERKWIJZE.md`; spreekt dit bestand die tegen, dan geldt ICOON_WERKWIJZE.
+
 Vraag van Jordi: "kan je daar gemiddelden uithalen qua afwijkingen, en welke ledematen hoeveel procent vergroot of verkleind raken" · "dan wordt het geen giswerk meer".
 
 ## 1. Opzet

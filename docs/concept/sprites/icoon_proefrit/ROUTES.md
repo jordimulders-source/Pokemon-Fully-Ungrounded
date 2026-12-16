@@ -1,5 +1,7 @@
 # Iconen: route per soort (voorstel 28 nov, Jordi bevestigt)
 
+> **VERVALLEN als werkwijze (16 dec).** Alleen naslag. De enige methodiek voor iconen is `docs/lessen/ICOON_WERKWIJZE.md`; spreekt dit bestand die tegen, dan geldt ICOON_WERKWIJZE.
+
 > Routes per soort staan nu in `docs/concept/sprites/icoon_pijplijn/WACHTRIJ.md` (route 2 bestaat niet meer: die soorten gaan via route G).
 
 Routes: zie `docs/lessen/ICOON_WERKWIJZE.md` → Stap 0. Nummers = volgorde op het overzichtsvel (`showcase/maak_vel.py`).

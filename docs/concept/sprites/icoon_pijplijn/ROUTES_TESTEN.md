@@ -1,5 +1,7 @@
 # Iconen: mogelijke routes en hun tests (28 nov)
 
+> **VERVALLEN als werkwijze (16 dec).** Alleen naslag. De enige methodiek voor iconen is `docs/lessen/ICOON_WERKWIJZE.md`; spreekt dit bestand die tegen, dan geldt ICOON_WERKWIJZE.
+
 Jordi: "Ik heb graag dat jij gaat bedenken wat voor routes er allemaal zouden kunnen zijn en hoe we er met zo weinig mogelijk werk voor ons beide kunnen komen, want het zijn maar icoontjes" · "Nieuwe routes testen kan zeker, beter misschien om in andere gesprekken te doen". Lat: Shuppetto-niveau (`ICOON_WERKWIJZE.md` §1).
 
 ## Uitgangspunt: de vorm bepaalt de route

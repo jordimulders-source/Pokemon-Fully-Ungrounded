@@ -34,12 +34,13 @@ def maat(p):
 import json
 FICHE={f['soort']:f for f in json.load(open(H+'/hoek_fiches.json'))}   # route H: blok per soort (HOEK_REGELS.md)
 def route(n,nm):
+    # bron per soort (ICOON_WERKWIJZE §2): 1 = origineel icoon omkleuren, front, rond, kijkhoek
     if n in ROUTE1: return '1'
     f=FICHE.get(nm)
-    if not f: return 'H (geen fiche)'
-    if f.get('blok')=='rond': return 'G+ rond (Cuyby)'
-    if f.get('blok')=='voorwerp': return 'F: front + afwerking'   # Cryomet, 9 dec; HOEK_REGELS §5
-    return 'H: '+f.get('blok','?')+(' (model vast)' if f.get('model') else '')
+    if not f: return 'kijkhoek (geen fiche)'
+    if f.get('blok')=='rond': return 'rond'
+    if f.get('blok')=='voorwerp': return 'front'   # HOEK_REGELS §5: voorwerpen hebben geen bovenaanzicht nodig
+    return 'kijkhoek: '+f.get('blok','?')+(' (model vast)' if f.get('model') else '')
 groep={}
 for t,a,b in LIJNEN:
     for n in range(a,b+1): groep[n]=t

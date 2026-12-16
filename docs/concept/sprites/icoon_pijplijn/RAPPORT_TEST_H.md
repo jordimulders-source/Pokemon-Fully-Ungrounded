@@ -1,5 +1,7 @@
 # Rapport test H: kijkhoek van bovenaf (Princadee), 29 nov
 
+> **VERVALLEN als werkwijze (16 dec).** Alleen naslag. De enige methodiek voor iconen is `docs/lessen/ICOON_WERKWIJZE.md`; spreekt dit bestand die tegen, dan geldt ICOON_WERKWIJZE.
+
 Branch: `claude/kind-keller-73bjc1`. Log: `awki/icoon/gemini/HOEK_LOG.md`. Vel: `awki/icoon/gemini/h_vel_r2.png`.
 
 ## Uitkomst: geslaagd

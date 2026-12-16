@@ -1,5 +1,7 @@
 # Studie: rugsprites, icoontjes en overworldsprites (18 nov)
 
+> **VERVALLEN als werkwijze (16 dec).** Alleen naslag. De enige methodiek voor iconen is `docs/lessen/ICOON_WERKWIJZE.md`; spreekt dit bestand die tegen, dan geldt ICOON_WERKWIJZE.
+
 Vraag van Jordi: "Doe een studie naar back sprites en icoontjes (zoals in het Pokemon menu en in de overworld) en kijk hoe deze in verhouding staan tot de normale sprites, bekijk daarna wat een goede way of working zou zijn om deze te maken voor onze nieuwe designs." Aanvulling: "beperk je niet alleen tot de hoenn soorten".
 
 Gemeten: **962 soorten van Gen 1–9** (de set die de game nu toont: DS-stijl/expansion) en apart de **385 originele GBA-sprites** (Gen 1–3, `*_gba.png`; onze nieuwe sprites zijn Gen 3-stijl, dus die set is de stijlmaat). Vormen (Alola, Mega enz.) niet meegeteld.

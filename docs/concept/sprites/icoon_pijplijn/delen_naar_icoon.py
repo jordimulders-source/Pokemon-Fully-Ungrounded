@@ -24,6 +24,8 @@ python3 icoon_pijplijn/delen_naar_icoon.py <config.json>
 config: {"front","uit","bouw","kleurcfg":{"pal":2,...},"pal_reden":"...","delen":[{"naam","type","poly":[[x,y],..],
          "ouder":"lijf","anker":[x,y],"indexen":[..]}], "volgorde":[namen achter->voor], "ogen":[[fy,fx,h,w]],
          "schaduw":{"families":[...],"zonder":[...]}, "fix":[[x,y,idx,"reden"]]}"""
+import sys as _s
+if __name__ == '__main__' and '--toch' not in _s.argv: _s.exit('VERVALLEN (16 dec): gebruik de methodiek in docs/lessen/ICOON_WERKWIJZE.md (§2, §4, §8).')
 import os, sys, json, subprocess, numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage

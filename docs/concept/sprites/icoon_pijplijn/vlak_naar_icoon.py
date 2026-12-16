@@ -5,6 +5,8 @@ zijn vlak in het model, dus licht/schaduw blijft); 3. kwantiseren naar `kleuren`
 naar het icoonpalet (palet met de hand, `pal` + `pal_reden`); 4. rand van het silhouet index 15; 5. frame 2 (frame2.py).
 python3 vlak_naar_icoon.py <config.json>
 config: {"model", "uit", "h": 21, "kleuren": 10, "alfa": 0.5, "kleurcfg": {"pal": n, "pal_reden": "...", ...}, "crop": [x0,y0,x1,y1]}"""
+import sys as _s
+if __name__ == '__main__' and '--toch' not in _s.argv: _s.exit('VERVALLEN (16 dec): gebruik de methodiek in docs/lessen/ICOON_WERKWIJZE.md (§2, §4, §8).')
 import os, sys, json, numpy as np
 from PIL import Image
 H_ = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H_); import kleur, frame2

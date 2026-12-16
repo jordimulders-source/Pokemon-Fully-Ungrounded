@@ -1,5 +1,7 @@
 # Rapport test 2++ voor het methodiekgesprek (29 nov)
 
+> **VERVALLEN als werkwijze (16 dec).** Alleen naslag. De enige methodiek voor iconen is `docs/lessen/ICOON_WERKWIJZE.md`; spreekt dit bestand die tegen, dan geldt ICOON_WERKWIJZE.
+
 Branch: `claude/admiring-mendel-5e1ah4` (gemerged met `claude/jolly-pascal-qcslsh`). Details en cijfers: `ROUTES_TESTEN.md` → "Test 2++"; regel `ICOON_WERKWIJZE.md` §0 nr. 27.
 
 ## Uitkomst

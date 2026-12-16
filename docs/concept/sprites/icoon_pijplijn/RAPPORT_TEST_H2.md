@@ -1,5 +1,7 @@
 # Rapport test H2: kijkhoek van bovenaf voor Sunperor en Curiqui, 29 nov
 
+> **VERVALLEN als werkwijze (16 dec).** Alleen naslag. De enige methodiek voor iconen is `docs/lessen/ICOON_WERKWIJZE.md`; spreekt dit bestand die tegen, dan geldt ICOON_WERKWIJZE.
+
 Branch: `claude/wonderful-carson-bz3qwd`. Opdracht (Jordi): "Iconen, test H2: kan Gemini ook Sunperor en Curiqui in de icoonhoek zetten? Alleen de kijkhoek; het icoon bouwen pas als ik daarom vraag." Werkwijze van test H ongewijzigd (sjabloon h_r2b, checklist per soort, 2–3 varianten per ronde, elk in een nieuw Gemini-gesprek met alleen `front_8x.png`).
 Logs (prompts, metingen, checklist per resultaat, Jordi letterlijk): `koningstiran/icoon/gemini/HOEK_LOG.md`, `nachtaap_fase3/icoon/gemini/HOEK_LOG.md`. Referentievels: `h_ref.png` per soort (`icoon_pijplijn/h2_ref.py`).
 

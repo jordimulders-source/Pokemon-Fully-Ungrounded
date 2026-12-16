@@ -1,5 +1,7 @@
 # Opdracht batch F (plakken in een nieuw gesprek als de uitvoer er nog niet staat)
 
+> **VERVALLEN als werkwijze (16 dec).** Alleen naslag. De enige methodiek voor iconen is `docs/lessen/ICOON_WERKWIJZE.md`; spreekt dit bestand die tegen, dan geldt ICOON_WERKWIJZE.
+
 Controleer eerst of `icoon_pijplijn/route_f.py`, `maak_icoon.py` en `batch_F_vel.png` al bestaan (op de nieuwste `claude/*`-branch met iconenwerk). Zo ja: alleen het vel aan Jordi laten zien. Zo nee:
 
 ```

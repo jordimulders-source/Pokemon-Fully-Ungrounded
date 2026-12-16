@@ -16,6 +16,8 @@ Wat het doet:
     "ogen" in frontcoördinaten, kleurcfg.vast); pixelfixes in <soortmap>/icoon/fixes.json ([x, y, index, "reden"]).
  4. uitvoer: <soortmap>/icoon/mk1/ (icon.png, icon_anim.gif, rapport.txt met icoon_check.py).
 Niets tekenen (§0 nr. 1); niets in icoon/af/ zetten (dat doet de coördinator na Jordi's akkoord)."""
+import sys as _s
+if __name__ == '__main__' and '--toch' not in _s.argv: _s.exit('VERVALLEN (16 dec): gebruik de methodiek in docs/lessen/ICOON_WERKWIJZE.md (§2, §4, §8).')
 import os, sys, json, re, subprocess, numpy as np
 from PIL import Image
 H_ = os.path.dirname(os.path.abspath(__file__))

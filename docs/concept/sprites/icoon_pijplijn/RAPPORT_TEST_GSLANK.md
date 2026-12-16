@@ -1,5 +1,7 @@
 # Rapport test G+ slank voor het methodiekgesprek (29 nov)
 
+> **VERVALLEN als werkwijze (16 dec).** Alleen naslag. De enige methodiek voor iconen is `docs/lessen/ICOON_WERKWIJZE.md`; spreekt dit bestand die tegen, dan geldt ICOON_WERKWIJZE.
+
 Branch: `claude/inspiring-curie-c8c9lu` (gemerged met `claude/jolly-pascal-qcslsh`). Details en cijfers: `ROUTES_TESTEN.md` → "Test G+ slank". Vel: `icoon_pijplijn/test_Gslank_vel.png`.
 
 ## Uitkomst

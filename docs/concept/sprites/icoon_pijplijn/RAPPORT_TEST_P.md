@@ -1,5 +1,7 @@
 # Rapport test P (compacte pose) voor het methodiekgesprek (29 nov)
 
+> **VERVALLEN als werkwijze (16 dec).** Alleen naslag. De enige methodiek voor iconen is `docs/lessen/ICOON_WERKWIJZE.md`; spreekt dit bestand die tegen, dan geldt ICOON_WERKWIJZE.
+
 Branch: `claude/vigilant-brahmagupta-seeb1p`. Details en alle citaten: `ROUTES_TESTEN.md` → "Test P". Vellen: `icoon_pijplijn/test_P_vel.png` (drie soorten) en `test_P_princadee_vel.png` (Princadee, drie versies naast echte vogeliconen). `ICOON_WERKWIJZE.md` is in dit gesprek niet aangepast (Jordi: "de icoon werkwijze pas je niet aan, je schrijft alleen een rapport").
 
 ## Uitkomst

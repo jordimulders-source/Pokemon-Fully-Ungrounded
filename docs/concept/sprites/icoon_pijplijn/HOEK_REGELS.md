@@ -1,5 +1,7 @@
 # Route H: kijkhoekmodel per soort (regels voor de fiches)
 
+> **Samengevat in `docs/lessen/ICOON_WERKWIJZE.md` §6 (16 dec).** Dit bestand blijft de volledige veldbeschrijving voor `hoek_fiches.json`; bij verschil geldt ICOON_WERKWIJZE.
+
 Doel (Jordi, 29 nov): "ik wil het zodanig voor elkaar hebben dat Claude zelf passende prompts zou kunnen bedenken, dat het niet in 1 keer werkt is prima, maar ik wil voorkomen dat ik continu moet prompten". Bewijs: tests H, H2, H3 (`ROUTES_TESTEN.md`, `RAPPORT_TEST_H2.md`, `RAPPORT_TEST_H3.md`).
 Stappen: Claude vult per soort een fiche in `hoek_fiches.json` → `hoek_prompt.py` maakt `prompts/GESPREK_<n>.md` + `front_8x.png` → Jordi plakt per soort de prompt (bijlage alleen `front_8x.png`, nieuw Gemini-gesprek, 2 pogingen) → Claude keurt (§4) → model vastleggen. Daarna het icoonrecept (ICOON_WERKWIJZE).
 

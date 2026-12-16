@@ -1,5 +1,7 @@
 # Methodiek party-iconen (voorstel 28 nov, gebouwd op de Zapacha-studie)
 
+> **VERVALLEN als werkwijze (16 dec).** Alleen naslag. De enige methodiek voor iconen is `docs/lessen/ICOON_WERKWIJZE.md`; spreekt dit bestand die tegen, dan geldt ICOON_WERKWIJZE.
+
 > **Vervallen (28 nov):** vervangen door `docs/lessen/ICOON_WERKWIJZE.md` (route G). Alleen naslag; niet uitvoeren.
 Jordi: "ik wil een werkende METHODIEK" · "zodat er daarna zoveel mogelijk automatisch kan gaan" · "en daarom hebben we de hele zapacha studie gedaan" · "die moet niet genegeerd worden".
 

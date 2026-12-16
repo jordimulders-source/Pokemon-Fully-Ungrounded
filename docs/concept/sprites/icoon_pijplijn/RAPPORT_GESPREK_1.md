@@ -1,4 +1,6 @@
 # Rapport iconen gesprek 1 (modellen; 4–7 dec)
+
+> **VERVALLEN als werkwijze (16 dec).** Alleen naslag. De enige methodiek voor iconen is `docs/lessen/ICOON_WERKWIJZE.md`; spreekt dit bestand die tegen, dan geldt ICOON_WERKWIJZE.
 Soorten: Palpaca, Llamauler (viervoeter), Cryomet, Scrapstack, Baltoy (regional) (voorwerp). Dit gesprek levert alleen modellen (ICOON_WERKWIJZE §0 nr. 34).
 
 | Soort | Model | Gemini-prompts |

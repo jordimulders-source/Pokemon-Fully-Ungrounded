@@ -4555,3 +4555,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1058] - Iconen: Yakuray af (16 dec)
 - Jordi: "K5 is het netst, doordat de binnenlijnen er nog zijn. Ik weet dat ik die eerder afkeurde, maar hij is beter dan de rest" → Yakuray k5 (verdikken uit) in `icoon/af/`. Wachtrij: 42 af. Geparkeerd voor een nieuw gesprek: Curiqui, Sunperor.
+
+### [v0.0.1059] - Iconen: eerst zonder Gemini (16 dec)
+- Jordi: "Noteer dat we gaan proberen zoveel mogelijk zonder Gemini te doen eerst" → ICOON_WERKWIJZE §5 en de plakopdracht in §9.

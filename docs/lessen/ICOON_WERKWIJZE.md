@@ -90,6 +90,7 @@ Vel met front naast icoon: `icoon_pijplijn/analyse/echte_iconen_gen7_8.png`.
 | 9 | Af | `icoon/af/` (`icon.png` 32×64, 2 frames, modus P, index 0 transparant; `icon_anim.gif`; config + `BRON.md` met Jordi's woorden), `python3 docs/concept/sprites/icoon_pijplijn/wachtrij.py`, changelog, commit, push | — |
 
 ## 5. Grenzen en rollen
+- **Eerst zonder Gemini** (Jordi, 16 dec: "Noteer dat we gaan proberen zoveel mogelijk zonder Gemini te doen eerst"): kies per gesprek eerst de soorten die geen Gemini-ronde nodig hebben (route `front`, `1`, `rond` met een front die al in driekwart staat, `kijkhoek` met een vastgelegd model); soorten die een nieuw Gemini-model nodig hebben komen pas daarna.
 - **Max 10 soorten per gesprek**, hele lijnen bij elkaar (wachtrij). Jordi doet per batch hooguit: de Gemini-prompts draaien (alleen `kijkhoek`/`rond` zonder vastgelegd model, alle prompts in één bericht, elk in een eigen codeblok) en één vel bekijken.
 - **Max 5 rondes per soort** (ronde = stap 4–7; Jordi: "20 rondes per sprite zijn we weken bezig"). Daarna status `vastgelopen` + reden in NOTITIES en door; Jordi beslist op het vel.
 - **Claude** coördineert, kiest route-gegevens, vakken, palet en kleurtabel, draait scripts en tekent niets. **Scripts** doen alles wat herhaalbaar is. **Agents** alleen als keurder of om dit recept voor meerdere soorten tegelijk te draaien (max 3 tegelijk, `docs/lessen/AGENTS.md`).
@@ -113,5 +114,5 @@ Stand van de gezichtstabel (16 dec, proef gedaan): `maak_varianten.py` met de mo
 
 ## 9. Opdracht voor een iconengesprek (plakken)
 ```
-Iconen, batch <N> uit docs/concept/sprites/icoon_pijplijn/WACHTRIJ.md (of: de soorten <namen>). Doe eerst git fetch en merge origin/main en de nieuwste branch met iconenwerk. Lees alleen docs/lessen/ICOON_WERKWIJZE.md en volg die precies: §0 eerst, per soort de route uit de wachtrij en de stappen van §4, gezicht via de tabel in §3. Niets tekenen, geen gezicht opbouwen, geen nieuwe regels. Keurder-agent vóór mij. Laat mij alleen af-kandidaten zien, op één vel.
+Iconen, batch <N> uit docs/concept/sprites/icoon_pijplijn/WACHTRIJ.md (of: de soorten <namen>), eerst de soorten zonder Gemini-ronde (§5). Doe eerst git fetch en merge origin/main en de nieuwste branch met iconenwerk. Lees alleen docs/lessen/ICOON_WERKWIJZE.md en volg die precies: §0 eerst, per soort de route uit de wachtrij en de stappen van §4, gezicht via de tabel in §3. Niets tekenen, geen gezicht opbouwen, geen nieuwe regels. Keurder-agent vóór mij. Laat mij alleen af-kandidaten zien, op één vel.
 ```

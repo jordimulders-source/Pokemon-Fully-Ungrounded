@@ -38,6 +38,10 @@ for oy in (0, 1):
             px = g.get(str(k), []); kl = {q[2] for q in px}
             ok = len(px) >= 1 if v[4] not in ('glans', 'pupil') else (len(px) >= 2 and len(kl) >= 2)
             ok = ok and any(los(q[0], q[1]) for q in px)   # tegen de omtrek geplakt = niet leesbaar (keurder 16 dec)
+            if v[4] == 'pupil' and px:   # pupil moet in het wit liggen, niet ernaast (Jordi 16 dec: Hauntflare-oog "lekt")
+                from collections import Counter
+                wit = Counter(q[2] for q in px).most_common(1)[0][0]; pw = {(q[0], q[1]) for q in px if q[2] == wit}
+                ok = ok and any(sum((q[0] + a, q[1] + b) in pw for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))) >= 2 for q in px if q[2] != wit)
             if v[4] == 'donker': ok = ok and any(q[2] in (14, 15) for q in px)   # donker vak dat roze/zalm oplevert is weg (keurder ronde 3)
             oord.append((ok, len(px)))
         res.append(((oy, ox), oord, c['uit']))

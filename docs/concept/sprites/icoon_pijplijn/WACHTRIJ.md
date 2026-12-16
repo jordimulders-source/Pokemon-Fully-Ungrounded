@@ -1,6 +1,6 @@
 # Wachtrij iconen (gegenereerd door `wachtrij.py`; opnieuw draaien na elk afgerond gesprek)
 
-137 soorten; af: 43; open: 94 in 19 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
+137 soorten; af: 44; open: 93 in 19 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
 
 | Gesprek | Nr | Lijn | Soort | Front | Front h | Icoon h | Vorm | Route | Houding | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -33,6 +33,7 @@
 | – | 94 | Silicobra-lijn | Silicobra (regional) | `silicobra_uyuni/af/silicobra_uyuni.png` | 39 | 19 | massief (0.65) | 1 | zelfde | af |
 | – | 96 | Abra-lijn | Abra (regional) | `abra_regional/af/abra_regional.png` | 49 | 21 | slank (0.45) | 1 | zelfde | af |
 | – | 100 | Dustly-lijn | Hauntflare | `hauntflare/af/hauntflare.png` | 54 | 22 | slank (0.53) | front | zelfde | af |
+| – | 101 | Dustly-lijn | Gengas | `gengas/af/gengas.png` | 64 | 25 | massief (1.00) | rond | zelfde | af |
 | – | 104 | Oddish-lijn | Oddish (regional) | `oddish_regional/af/oddish_regional.png` | 35 | 18 | slank (0.54) | 1 | zelfde | af |
 | – | 107 | Baltoy-lijn | Baltoy (regional) | `baltoy_regional/af/baltoy_regional.png` | 33 | 17 | massief (0.56) | front | voorwerp | af |
 | – | 108 | Baltoy-lijn | Claydol (regional) | `baltoy_regional/claydol_af/claydol_regional.png` | 64 | 25 | massief (0.62) | front | voorwerp | af |
@@ -119,7 +120,6 @@
 | 15 | 97 | Abra-lijn | Kadabra (regional) | `kadabra_regional/af/kadabra_charlatan.png` | 54 | 22 | slank (0.36) | kijkhoek: rechtop | zelfde | open |
 | 15 | 98 | Abra-lijn | Alakazam (regional) | `alakazam_regional/af/alakazam_charlatan.png` | 63 | 25 | slank (0.41) | kijkhoek: rechtop | zelfde | open |
 | 15 | 99 | Dustly-lijn | Dustly | `dustly/af/dustly.png` | 42 | 20 | massief (0.71) | rond | zelfde | open |
-| 15 | 101 | Dustly-lijn | Gengas | `gengas/af/gengas.png` | 64 | 25 | massief (1.00) | rond | zelfde | open |
 | 16 | 102 | Rufflet-lijn | Rufflet (regional) | `rufflet_regional/af/rufflet.png` | 46 | 21 | massief (0.56) | kijkhoek: rechtop | zelfde | open |
 | 16 | 103 | Rufflet-lijn | Harpiary | `harpij_braviary/af/harpij.png` | 61 | 24 | massief (0.58) | kijkhoek: rechtop | zelfde | open |
 | 16 | 105 | Oddish-lijn | Gloom (regional) | `oddish_regional/gloom_sprite/af/gloom.png` | 42 | 20 | massief (0.65) | kijkhoek: rechtop | draai | open |

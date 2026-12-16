@@ -4572,3 +4572,4 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Keurder: Solclipse m5, Dustly m5, Gengas m1 en Cuychu m2 kandidaat (alle 6/10; Cuychu na één reparatie: ooglap 49,41,57 → 14, zodat het oog zichtbaar wordt). Vel: `icoon_pijplijn/vel_jordi_16dec_d.png`.
 - Jordi: "Toon de diverse rondes van de pokemon. Jij kan dat niet betrouwbaar kiezen welke de beste is" → ICOON_WERKWIJZE §0 nr. 23; vellen `icoon_pijplijn/rondes_{solclipse,dustly,gengas,cuychu}_16dec.png` (alle rondes, alle fasen).
 - Jordi op de rondesvellen: Solclipse af (m1, fase oy0 ox0, `solrock_evo/icoon/af/`). Dustly: "heeft bij geen enkele goede ogen" (niet af). Gengas "de 2e" en Cuychu "de laatste": navraag welk plaatje.
+- Gengas af (m1, rood kader = fase oy0 ox1, `gengas/icoon/af/`). Cuychu m3 = m1 fase oy1 ox1 + rood oogpuntje op Jordi's verzoek; ter goedkeuring (`cuyby_evo/icoon/m3_vs_m1_8x.png`).

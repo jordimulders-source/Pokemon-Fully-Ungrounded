@@ -1,6 +1,6 @@
 {
  "model": "docs/concept/sprites/capykart/af/capykart.png",
- "uit": "docs/concept/sprites/capykart/icoon/h1",
+ "uit": "docs/concept/sprites/capykart/icoon/m6",
  "kleurcfg": {
   "pal": 5,
   "pal_reden": "pal5: capibara 7/13/6, kart rood 10, groen 5/4, blauw 11",
@@ -15,12 +15,32 @@
    "190,102,64": 6,
    "56,122,84": 4,
    "58,94,164": 11,
-   "158,62,54": 10,
+   "158,62,54": 6,
    "76,74,84": 14,
-   "98,44,42": 14,
+   "98,44,42": 15,
    "24,17,28": 15
   }
  },
  "oy": 1,
- "ox": 1
+ "ox": 1,
+ "ogen": [
+  [
+   29,
+   18,
+   32,
+   21,
+   "donker"
+  ],
+  [
+   18,
+   32,
+   25,
+   33,
+   "donker"
+  ]
+ ],
+ "fase_vast": [
+  0,
+  1
+ ]
 }

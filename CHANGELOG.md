@@ -4542,3 +4542,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Keurder-agent (3 rondes): Wagogogon 6,5, Regiaqua 6,5, Rowmate 6, Grainglass 6, Lunacrim 6, Kudoro 6, Yakuray 6 → kandidaat. Vel `icoon_pijplijn/vel_jordi_16dec_b.png`. Niet in `af/` zonder Jordi's akkoord.
 - Vastgelopen: Curiqui (ogen in het masker en de spiraalstaart overleven de reductie niet; pal2 heeft geen cyaan, pal4 maakt het lijf grijsblauw) en Sunperor (oog en lijfschaduw delen één brontint; smal, snavelklodder). Beide hebben een ander model of een andere route nodig.
 - `maak_varianten.py`: rasterfasen die bij een 64 px brede front 33 px worden, worden overgeslagen (Wagogogon, Rowmate).
+
+### [v0.0.1056] - Iconen: Curiqui en Sunperor, nieuwe modellen nodig (16 dec)
+- Jordi: "Curiqui en Sunperor iconen maken. Let op de juiste aanpak en de definitie in de iconen." Branch `claude/adoring-hawking-6qw51g` gemerged.
+- Curiqui k5 (o_naar_icoon, exacte 2×) en m1 (natief raster → half_icoon via maak_varianten, oogvakken `licht`): kop verwassen, masker en spiraal weg; masker/ogen/snuit zijn in het model 1–2 px dunne lijnen.
+- Sunperor: model h_r3a vraagt factor 2,6 (geen hele factor), daardoor geen binnenlijnen (0,017 tegen 0,16 in-game) en oog = lijfschaduw.
+- Prompts voor nieuwe kijkhoekmodellen (gelijk aan h_r2b/h_r3a + gezicht uit grote vlakken in pixels + figuur op 2× icoonmaat voor een exacte 2×2-reductie): `icoon_pijplijn/prompts/CURIQUI_SUNPEROR_16dec.md`. Geldt als proef (§7) op deze 2 soorten.

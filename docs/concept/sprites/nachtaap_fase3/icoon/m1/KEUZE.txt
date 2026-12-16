@@ -1,0 +1,5 @@
+gekozen fase oy1 ox1
+oy0 ox0: vak0 licht WEG (3 px), vak1 licht OK (4 px)
+oy0 ox1: vak0 licht WEG (4 px), vak1 licht OK (4 px)
+oy1 ox0: vak0 licht WEG (3 px), vak1 licht OK (2 px)
+oy1 ox1: vak0 licht OK (4 px), vak1 licht OK (2 px)

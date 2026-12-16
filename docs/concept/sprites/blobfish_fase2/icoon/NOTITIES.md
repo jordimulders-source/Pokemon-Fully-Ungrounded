@@ -13,3 +13,6 @@ pal0 (hoofdkleur roze 11/10 + rood 6), zelfde als eerder gekozen.
 ## m1 (16 dec, ICOON_WERKWIJZE; vervangt route 2)
 - Route: `front` (half_icoon via maak_varianten), model = `blobfish_fase2/af/blobfish_fase2.png`, kleurtabel uit `h1.json` (pal0).
 - Gezichtstabel: twee donkere ogen → `donker` [13,29,17,33] en [28,30,32,34]; mond/frons = donkere lijn → `donker` [16,38,30,41] (laatste).
+
+## m2 (16 dec)
+- Keurder m1: 4/10, grijze spikkels: puddingschaduw 120,75,88 viel in grijs 14 (andere familie, §0 nr. 14) → 10; laagschaduw 126,42,49 → 15 (lagen rood met donkere lijnen). Linkeroog ligt in de front 1 px van de omtrek: kan in geen fase los komen.

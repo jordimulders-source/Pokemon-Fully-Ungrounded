@@ -56,11 +56,12 @@ Ogen en mond worden niet als gewone kleurvlakken verkleind (dan vallen ze weg of
 | Lichtgevend of licht oog zonder pupil, vage ogen | `licht` | lichtste pixel per blok | tempel, glitch-lijn, Missingraph. |
 | Gekleurd oog (iris met ring) | `meest` | meest voorkomende kleur per blok | Lunacrim |
 | Mond als lijn of grijns | `donker` | de lijn blijft | Shuppetto-grijns |
+| Wenkbrauw of ooglid als lijn (boze/blije blik) | `donker` | de lijn blijft; vak strak om de lijn, na de ogen | Hauntflare |
 | Open mond (binnenkant met kleur) | geen vak | de gewone reductie houdt omlijning en binnenkleur; alleen een vak (`donker`, strak om de lijn) als de mond dan WEG is. Nooit een vak om de hele mond met `donker` (= zwart blok) | Hauntflare |
 | Snavel, snuit, neus | geen vak | gewone reductie; staat als onmisbaar kenmerk in NOTITIES | Princadee-snavel |
 | Geen ogen of geen mond | geen vak | niets; nooit iets toevoegen | — |
 Regels voor het vak: strak om het oog zelf (oogwit + pupil, of de donkere oogvlek), **zonder** de wenkbrauw of de omlijning eromheen; één vak per oog (twee ogen nooit in één vak); één oog in het model = één vak; **ogen eerst, mond als laatste** in de lijst (`maak_varianten.py` kiest de fase op het kleinste oog). Een oog dat in het model kleiner is dan 2×2 px houdt in het icoon 1 px (`donker`/`licht`). Bij `kijkhoek` zitten de vakken in `natief.png`-coördinaten (`[y, x, h, w]`, `o_naar_icoon.py` doet pupil + ring).
-Na het draaien zegt `KEUZE.txt` per vak OK of WEG. WEG: eerst het vak nalopen (te ruim of te krap, verkeerde modus); blijft het WEG, dan het icoon zoals het is naar de keurder met die opmerking. Nooit het oog met de hand plaatsen.
+Na het draaien zegt `KEUZE.txt` per vak OK of WEG (WEG ook als het oog tegen de buitenomtrek plakt). Kiest de keurder een andere fase (oog beter los, vorm beter), dan `"fase_vast": [oy, ox]` met reden in NOTITIES. WEG: eerst het vak nalopen (te ruim of te krap, verkeerde modus); blijft het WEG, dan het icoon zoals het is naar de keurder met die opmerking. Nooit het oog met de hand plaatsen.
 
 ## 3b. Hoe echte iconen gevormd zijn (gemeten 16 dec op 1027 in-game `icon.png`, Gen 1–9, + Gen 7–8 naast hun front)
 - **Niet egaal:** een deel heeft 2–3 tonen en veel kleine stukjes toon (mediaan 34 % van de binnenpixels in groepjes van 1–2 px; onze goedgekeurde iconen 13–27 %). Wegpoetsen maakt het dus juist minder echt.

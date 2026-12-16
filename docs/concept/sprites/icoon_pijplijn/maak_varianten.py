@@ -7,6 +7,7 @@ Per vak in "ogen" ([x0,y0,x1,y1,modus] in frontcoördinaten):
   donker/licht/meest  -> OK als er minstens 1 icoonpixel uit het vak komt;
   glans/pupil         -> OK als er minstens 2 icoonpixels met 2 verschillende kleuren uit het vak komen
                          (oog + glans, of oogwit + pupil); anders "glans/pupil weg" (mag: dan blijft het oog één kleur).
+  altijd              -> minstens één pixel van het vak ligt los van de buitenomtrek (anders niet leesbaar).
 Keuze: eerst de fase waarin alle vakken OK zijn, dan de fase waarin het kleinste oog het grootst is (beide ogen leesbaar;
 ogen = alle vakken behalve het laatste als er 3 of meer zijn: zet de mond dus als laatste), dan de fase uit de config.
 Uitvoer: <uit>/f<oy><ox>/ (alle fasen), <uit>/icon.png + icon_anim.gif (gekozen fase), <uit>/KEUZE.txt,
@@ -25,15 +26,24 @@ for oy in (0, 1):
         if r.returncode: sys.exit(r.stderr)
         os.remove(p)
         g = json.load(open(R + c['uit'] + '/gezicht.json'))
+        ic = __import__('numpy').array(Image.open(R + c['uit'] + '/icon.png'))[:32]
+        def los(x, y):   # oogpixel ligt niet tegen de buitenomtrek (geen 4-buur die rand of leeg is)
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                xx, yy = x + dx, y + dy
+                if not (0 <= xx < 32 and 0 <= yy < 32) or ic[yy, xx] == 0: return False
+                if ic[yy, xx] == 15 and any(not (0 <= xx + a < 32 and 0 <= yy + b < 32) or ic[yy + b, xx + a] == 0 for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))): return False
+            return True
         oord = []
         for k, v in enumerate(vakken):
             px = g.get(str(k), []); kl = {q[2] for q in px}
             ok = len(px) >= 1 if v[4] not in ('glans', 'pupil') else (len(px) >= 2 and len(kl) >= 2)
+            ok = ok and any(los(q[0], q[1]) for q in px)   # tegen de omtrek geplakt = niet leesbaar (keurder 16 dec)
             oord.append((ok, len(px)))
         res.append(((oy, ox), oord, c['uit']))
 start = (cfg.get('oy', 0), cfg.get('ox', 0))
 ogen_i = list(range(len(vakken) - 1)) if len(vakken) > 2 else list(range(len(vakken)))   # bij 3+ vakken is het laatste de mond
 best = max(res, key=lambda t: (all(o for o, _ in t[1]), min([t[1][k][1] for k in ogen_i] or [0]), t[0] == start))
+if cfg.get('fase_vast'): best = next(t for t in res if list(t[0]) == list(cfg['fase_vast']))   # keuze van keurder of Jordi, met reden in NOTITIES
 for f in ('icon.png', 'icon_anim.gif', 'rapport.txt', 'gezicht.json'):
     shutil.copy(R + best[2] + '/' + f, R + U + '/' + f)
 regels = [f"gekozen fase oy{best[0][0]} ox{best[0][1]}" + ('' if all(o for o, _ in best[1]) else '  LET OP: niet elk gezichtsonderdeel is er; zie §3 (model of vak nalopen, niet tekenen)')]

@@ -12,3 +12,4 @@
 
 ## Front als model (16 dec, §0 nr. 24)
 - Ronde f1: front `docs/concept/sprites/nachtaap/af/nachtaap.png` via maak_varianten, pal2, gezichtsvakken zie `f1.json`.
+- f2 (keurder): pupil 76,16,72 → 15 (f1: ogen effen magenta).

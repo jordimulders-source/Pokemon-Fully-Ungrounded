@@ -4576,3 +4576,4 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Jordi: "Cuychu is goed" → `cuyby_evo/icoon/af/` (m1 fase oy1 ox1 + rood oogpuntje). Wachtrij: 45 af. Prompts gesprek 2 (Bandolingo, Coathief, Vigiloot, Nocticue, Moonkey) opnieuw gegenereerd voor Jordi.
 - Dustly af (m7, fase oy1 ox0): oogvakken nagemeten zodat de pupil uit het model komt (Jordi: "Dustly heeft geen pupillen en de oogvormen kloppen niet", daarna "Oy1 ox0 voor dustly is goed"). Les in ICOON_WERKWIJZE §4 stap 7.
 - Jordi: "Frontsprites worden de modellen tenzij het echt niet anders kan" → ICOON_WERKWIJZE §0 nr. 24. Bandolingo, Coathief, Vigiloot, Nocticue, Moonkey en Curiqui ronde 1 op de front (`<soort>/icoon/f1/`).
+- Keurder gesprek 2 (filter): reparaties Vigiloot f2 (lijf grijs 2/1) en Nocticue f2 (pupil 15). Vellen met alle rondes en fasen: `icoon_pijplijn/rondes_{bandolingo,coathief,vigiloot,nocticue,moonkey,curiqui}_16dec.png`.

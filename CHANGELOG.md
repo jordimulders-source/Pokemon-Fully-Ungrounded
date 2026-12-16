@@ -4571,3 +4571,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1063] - Iconen: Sunperor s7 in af (16 dec)
 - Jordi over s6: "De kroon is minder goed geworden, de rest goed" → s7: kroon weer als s3b, staf tot de vleugel en linker poot uit s6; in `koningstiran/icoon/af/`.
+
+### [v0.0.1064] - Iconen: alle versies tonen, naar main (16 dec)
+- Jordi: "Zo is hij goed, alles naar main pushen. Noteer ook dat in volgende gesprekken mij alle versies worden getoond, want ik merk dat Claude vaak teveel wil aanpassen en die daardoor slechter wordt" → ICOON_WERKWIJZE §0 nr. 21 en een vaste regel in CLAUDE.md; Stand van zaken: 37 van 137 iconen af.

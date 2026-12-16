@@ -4559,3 +4559,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1059] - Iconen: Sunperor s3–s5 (16 dec)
 - Na Jordi's punt over effen vlakken: kleurladder per deel (lijf 6/14, buik 9/8, kuif 13/10, rand 12/11, snavel 2/1). Keurder: s5 5,5, s5b 5, s4 5, s4b 4,5; geen haalt B, oog en masker zwak; nov_r4 blijft beter in gezicht en kuifrand. Vastgelopen na 5 rondes; vel `icoon_pijplijn/vel_sunperor_s.png`.
+
+### [v0.0.1060] - Iconen: Jordi bepaalt de lat (16 dec)
+- Jordi: "Vanaf nu ga ik bepalen wat de lat is, jij kan dat niet betrouwbaar. Toon alle versies die je net gemaakt hebt" → ICOON_WERKWIJZE §0 nr. 20. Vel met alle 12 Sunperor-versies van vandaag (s1–s5b): `icoon_pijplijn/vel_sunperor_s_alle.png`.

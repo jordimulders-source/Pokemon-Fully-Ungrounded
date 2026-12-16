@@ -1,6 +1,6 @@
 # Wachtrij iconen (gegenereerd door `wachtrij.py`; opnieuw draaien na elk afgerond gesprek)
 
-137 soorten; af: 42; open: 95 in 20 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
+137 soorten; af: 43; open: 94 in 19 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
 
 | Gesprek | Nr | Lijn | Soort | Front | Front h | Icoon h | Vorm | Route | Houding | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -28,6 +28,7 @@
 | – | 65 | Glitch-lijn | Malhydra | `glitch_lijn/fase3_virus/af/glitch_fase3.png` | 62 | 24 | massief (0.58) | front | voorwerp | af |
 | – | 73 | Zandloper-lijn | Grainglass | `zandloper/fase1/af/zandloper_fase1.png` | 45 | 21 | slank (0.49) | front | voorwerp | af |
 | – | 82 | Shuppetto (Banette) | Shuppetto (Banette) | `banette_evo/af/shuppetto.png` | 58 | 23 | massief (0.59) | kijkhoek (geen fiche) | zelfde | af |
+| – | 89 | Solrock/Lunatone-evoluties | Solclipse (Solrock) | `solrock_evo/af/solrock_evo.png` | 61 | 24 | slank (0.44) | front | voorwerp | af |
 | – | 90 | Solrock/Lunatone-evoluties | Lunacrim (Lunatone) | `lunatone_evo/af/bloedmaan.png` | 57 | 23 | massief (0.58) | front | zelfde | af |
 | – | 94 | Silicobra-lijn | Silicobra (regional) | `silicobra_uyuni/af/silicobra_uyuni.png` | 39 | 19 | massief (0.65) | 1 | zelfde | af |
 | – | 96 | Abra-lijn | Abra (regional) | `abra_regional/af/abra_regional.png` | 49 | 21 | slank (0.45) | 1 | zelfde | af |
@@ -111,33 +112,32 @@
 | 14 | 86 | Bibuilder (Bibarel) | Bibuilder (Bibarel) | `bibarel_evo/af/bibarel_evo.png` | 58 | 23 | massief (0.60) | kijkhoek: rechtop | zelfde | open |
 | 14 | 87 | Sunova (Sunflora) | Sunova (Sunflora) | `sunflora_evo/af/sunflora_evo.png` | 60 | 24 | massief (0.56) | rond | draai | open |
 | 14 | 88 | Krickestro (Kricketune) | Krickestro (Kricketune) | `kricketune_evo/af/krickestro.png` | 64 | 25 | slank (0.43) | kijkhoek: rechtop | draai | open |
-| 14 | 89 | Solrock/Lunatone-evoluties | Solclipse (Solrock) | `solrock_evo/af/solrock_evo.png` | 61 | 24 | slank (0.44) | front | voorwerp | open |
-| 15 | 91 | Emolga-evoluties | Volugo (Emolga) | `emolga_evo/af/model.png` | 63 | 25 | slank (0.40) | kijkhoek: zwevend | zelfde | open |
-| 15 | 92 | Emolga-evoluties | Batango (Emolga) | `emolga_evo_fase3/af/fruitvampier.png` | 64 | 25 | massief (0.62) | kijkhoek: zwevend | draai | open |
+| 14 | 91 | Emolga-evoluties | Volugo (Emolga) | `emolga_evo/af/model.png` | 63 | 25 | slank (0.40) | kijkhoek: zwevend | zelfde | open |
+| 14 | 92 | Emolga-evoluties | Batango (Emolga) | `emolga_evo_fase3/af/fruitvampier.png` | 64 | 25 | massief (0.62) | kijkhoek: zwevend | draai | open |
 | 15 | 93 | Ledinaut (Ledian) | Ledinaut (Ledian) | `ledian_evo/af/ledian_evo.png` | 64 | 25 | slank (0.47) | kijkhoek: zwevend | zelfde | open |
 | 15 | 95 | Silicobra-lijn | Salticonda | `salticonda/af/salticonda.png` | 61 | 24 | massief (0.66) | kijkhoek: slang | zelfde | open |
 | 15 | 97 | Abra-lijn | Kadabra (regional) | `kadabra_regional/af/kadabra_charlatan.png` | 54 | 22 | slank (0.36) | kijkhoek: rechtop | zelfde | open |
 | 15 | 98 | Abra-lijn | Alakazam (regional) | `alakazam_regional/af/alakazam_charlatan.png` | 63 | 25 | slank (0.41) | kijkhoek: rechtop | zelfde | open |
-| 16 | 99 | Dustly-lijn | Dustly | `dustly/af/dustly.png` | 42 | 20 | massief (0.71) | rond | zelfde | open |
-| 16 | 101 | Dustly-lijn | Gengas | `gengas/af/gengas.png` | 64 | 25 | massief (1.00) | rond | zelfde | open |
+| 15 | 99 | Dustly-lijn | Dustly | `dustly/af/dustly.png` | 42 | 20 | massief (0.71) | rond | zelfde | open |
+| 15 | 101 | Dustly-lijn | Gengas | `gengas/af/gengas.png` | 64 | 25 | massief (1.00) | rond | zelfde | open |
 | 16 | 102 | Rufflet-lijn | Rufflet (regional) | `rufflet_regional/af/rufflet.png` | 46 | 21 | massief (0.56) | kijkhoek: rechtop | zelfde | open |
 | 16 | 103 | Rufflet-lijn | Harpiary | `harpij_braviary/af/harpij.png` | 61 | 24 | massief (0.58) | kijkhoek: rechtop | zelfde | open |
 | 16 | 105 | Oddish-lijn | Gloom (regional) | `oddish_regional/gloom_sprite/af/gloom.png` | 42 | 20 | massief (0.65) | kijkhoek: rechtop | draai | open |
 | 16 | 106 | Oddish-lijn | Vileplume (regional) | `oddish_regional/vileplume_sprite/af/vileplume_regional.png` | 62 | 24 | slank (0.46) | kijkhoek: rechtop | draai | open |
-| 17 | 109 | Swablu-lijn | Swablu (regional) | `swablu_regional/af/swablu.png` | 34 | 18 | massief (0.67) | kijkhoek: zwevend | zelfde | open |
-| 17 | 110 | Swablu-lijn | Altaria (regional) | `swablu_regional/altaria/af/altaria.png` | 58 | 23 | massief (0.59) | kijkhoek: zwevend | zelfde | open |
+| 16 | 109 | Swablu-lijn | Swablu (regional) | `swablu_regional/af/swablu.png` | 34 | 18 | massief (0.67) | kijkhoek: zwevend | zelfde | open |
+| 16 | 110 | Swablu-lijn | Altaria (regional) | `swablu_regional/altaria/af/altaria.png` | 58 | 23 | massief (0.59) | kijkhoek: zwevend | zelfde | open |
 | 17 | 111 | Oricorio-dansen | Oricorio (cumbia) | `oricorio_dansen/cumbia/af/cumbia.png` | 58 | 23 | massief (0.56) | kijkhoek: rechtop | draai | open |
 | 17 | 112 | Oricorio-dansen | Oricorio (tango) | `oricorio_dansen/tango/af/tango.png` | 58 | 23 | slank (0.41) | kijkhoek: rechtop | zelfde | open |
 | 17 | 113 | Oricorio-dansen | Oricorio (samba) | `oricorio_dansen/samba/af/samba.png` | 60 | 24 | slank (0.52) | kijkhoek: rechtop | zelfde | open |
-| 18 | 117 | Lotad-lijn | Lotad (gaucho) | `lotad_regional/af/lotad_gaucho.png` | 41 | 20 | massief (0.65) | kijkhoek: viervoeter | zelfde | open |
-| 18 | 118 | Lotad-lijn | Lombre (gaucho) | `lotad_regional/lombre/af/lombre_gaucho.png` | 57 | 23 | massief (0.64) | kijkhoek: rechtop | zelfde | open |
-| 18 | 119 | Lotad-lijn | Ludicolo (gaucho) | `lotad_regional/ludicolo/af/ludicolo_gaucho.png` | 62 | 24 | massief (0.62) | kijkhoek: rechtop | zelfde | open |
+| 17 | 117 | Lotad-lijn | Lotad (gaucho) | `lotad_regional/af/lotad_gaucho.png` | 41 | 20 | massief (0.65) | kijkhoek: viervoeter | zelfde | open |
+| 17 | 118 | Lotad-lijn | Lombre (gaucho) | `lotad_regional/lombre/af/lombre_gaucho.png` | 57 | 23 | massief (0.64) | kijkhoek: rechtop | zelfde | open |
+| 17 | 119 | Lotad-lijn | Ludicolo (gaucho) | `lotad_regional/ludicolo/af/ludicolo_gaucho.png` | 62 | 24 | massief (0.62) | kijkhoek: rechtop | zelfde | open |
 | 18 | 121 | Mime-lijn | Mr. Prime | `mr_prime/af/mr_prime.png` | 63 | 25 | slank (0.45) | kijkhoek: rechtop | zelfde | open |
 | 18 | 122 | Jynx (regional) | Jynx (regional) | `jynx_regional/af/jynx_regional.png` | 58 | 23 | massief (0.68) | kijkhoek: rechtop | draai | open |
-| 19 | 124 | Poliwag-lijn | Poliwhirl (regional) | `poliwhirl_regional/af/poliwhirl_regional.png` | 47 | 21 | slank (0.53) | kijkhoek: rechtop | draai | open |
-| 19 | 125 | Poliwag-lijn | Poliwrath (regional) | `poliwrath_regional/af/poliwrath_regional.png` | 60 | 24 | massief (0.58) | kijkhoek: rechtop | draai | open |
-| 19 | 128 | Hitmonlee/Hitmonchan | Hitmonlee (regional) | `hitmonlee_regional/af/hitmonlee_regional.png` | 64 | 25 | slank (0.37) | kijkhoek: rechtop | zelfde | open |
-| 19 | 129 | Hitmonlee/Hitmonchan | Hitmonchan (regional) | `hitmonchan_regional/af/hitmonchan_regional.png` | 64 | 25 | slank (0.52) | kijkhoek: rechtop | zelfde | open |
-| 20 | 133 | Pacha-kwartet | Kunturay | `hanan_pacha/af/hanan_pacha.png` | 64 | 25 | slank (0.45) | kijkhoek: zwevend | draai | open |
-| 20 | 134 | Pacha-kwartet | Pumakay | `kay_pacha/af/kay_pacha.png` | 62 | 24 | slank (0.53) | kijkhoek: viervoeter | zelfde | open |
-| 20 | 136 | Pacha-kwartet | Mamallpa | `pachamama/af/pachamama.png` | 54 | 22 | massief (0.57) | kijkhoek: rechtop | zelfde | open |
+| 18 | 124 | Poliwag-lijn | Poliwhirl (regional) | `poliwhirl_regional/af/poliwhirl_regional.png` | 47 | 21 | slank (0.53) | kijkhoek: rechtop | draai | open |
+| 18 | 125 | Poliwag-lijn | Poliwrath (regional) | `poliwrath_regional/af/poliwrath_regional.png` | 60 | 24 | massief (0.58) | kijkhoek: rechtop | draai | open |
+| 18 | 128 | Hitmonlee/Hitmonchan | Hitmonlee (regional) | `hitmonlee_regional/af/hitmonlee_regional.png` | 64 | 25 | slank (0.37) | kijkhoek: rechtop | zelfde | open |
+| 18 | 129 | Hitmonlee/Hitmonchan | Hitmonchan (regional) | `hitmonchan_regional/af/hitmonchan_regional.png` | 64 | 25 | slank (0.52) | kijkhoek: rechtop | zelfde | open |
+| 19 | 133 | Pacha-kwartet | Kunturay | `hanan_pacha/af/hanan_pacha.png` | 64 | 25 | slank (0.45) | kijkhoek: zwevend | draai | open |
+| 19 | 134 | Pacha-kwartet | Pumakay | `kay_pacha/af/kay_pacha.png` | 62 | 24 | slank (0.53) | kijkhoek: viervoeter | zelfde | open |
+| 19 | 136 | Pacha-kwartet | Mamallpa | `pachamama/af/pachamama.png` | 54 | 22 | massief (0.57) | kijkhoek: rechtop | zelfde | open |

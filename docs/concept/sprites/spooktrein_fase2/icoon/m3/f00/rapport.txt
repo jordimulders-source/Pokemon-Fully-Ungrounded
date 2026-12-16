@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/spooktrein_fase2/af/spooktrein_fase2.png 32x32 oy0 ox0 pal5 (pal5: groene stoomgeest 5/4 (hoofdkleur groen; Jordi: groen hoofd), roestbruine wagon 7/6, grijs 2/1, lijn 15)

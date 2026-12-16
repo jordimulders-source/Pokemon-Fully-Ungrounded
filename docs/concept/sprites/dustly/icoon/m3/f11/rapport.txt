@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/dustly/af/dustly.png 23x22 oy1 ox1 pal0 (pal0: stofwolk roze 11/10, kern roze 10 met schaduw 14, oogwit 3, lijn 15)

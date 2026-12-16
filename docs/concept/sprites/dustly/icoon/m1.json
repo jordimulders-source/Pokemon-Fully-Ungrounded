@@ -1,0 +1,14 @@
+{
+ "model": "docs/concept/sprites/dustly/af/dustly.png",
+ "uit": "docs/concept/sprites/dustly/icoon/m1",
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0 (zoals Hauntflare): roze stofwolk 11/10, donkere kern grijs 1/14 (geen mauve in de paletten, zoals de oude Dustly-icoon), oogwit 3, lijn 15",
+  "vast": {
+   "248,244,248": 3, "224,214,222": 3, "255,196,148": 11, "244,158,192": 11, "214,133,165": 11,
+   "232,96,122": 10, "157,91,117": 1, "100,55,82": 14, "68,37,58": 15, "36,20,32": 15
+  }
+ },
+ "ogen": [[14, 27, 17, 32, "pupil"], [21, 27, 28, 33, "pupil"]],
+ "geen_lijn": ["68,37,58"]
+}

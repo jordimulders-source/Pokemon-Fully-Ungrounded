@@ -4543,7 +4543,23 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Vastgelopen: Curiqui (ogen in het masker en de spiraalstaart overleven de reductie niet; pal2 heeft geen cyaan, pal4 maakt het lijf grijsblauw) en Sunperor (oog en lijfschaduw delen één brontint; smal, snavelklodder). Beide hebben een ander model of een andere route nodig.
 - `maak_varianten.py`: rasterfasen die bij een 64 px brede front 33 px worden, worden overgeslagen (Wagogogon, Rowmate).
 
-### [v0.0.1056] - Iconen: Curiqui en Sunperor, nieuwe modellen nodig (16 dec)
+### [v0.0.1056] - Iconen: Kudoro en Grainglass af, Jordi's punten verwerkt (16 dec)
+- Jordi: "Kudoro en Grainglass goed" → `icoon/af/` (Kudoro k2, Grainglass m2). "Overall best prima!"
+- Nieuwe regels in ICOON_WERKWIJZE §0: nr. 18 genoeg schaduw / geen effen deel, nr. 19 losse delen blijven los, nr. 20 patronen zoals de officiële iconen.
+- Reparaties: Rowmate m3 (kano licht/schaduw 7/6), Wagogogon m3 (geest meer schaduw, donker wagonmetaal 14), Lunacrim m5 (donkere kant 14), Regiaqua m5 (braillepunten 1 px los, zoals Regirock/Regice/Registeel), Yakuray k4 (4 gelogde fixes: lijn tussen de koppen).
+- Curiqui en Sunperor geparkeerd (Jordi: "Die hebben wss een andere aanpak nodig. Ronde 3 voor curiqui is wel best aardig"), verder in een nieuw gesprek.
+
+### [v0.0.1057] - Iconen: Rowmate, Wagogogon, Regiaqua, Lunacrim af; Yakuray vastgelopen (16 dec)
+- Jordi akkoord op het vel na de reparaties; Lunacrim: "Rechtse lunacrim" (m5, grijze schaduwkant). In `icoon/af/`: Rowmate m3, Wagogogon m3, Regiaqua m5, Lunacrim m5. Wachtrij: 41 af.
+- Jordi over Yakuray k4: "Rechterkop is te vroeg afgekapt en die linker is ook nog niet in verhouding" → ICOON_WERKWIJZE §0 nr. 21. k5–k7 (verdikken uit, donker_deel 0.75) hielpen niet; vastgelopen, keuze bij Jordi.
+
+### [v0.0.1058] - Iconen: Yakuray af (16 dec)
+- Jordi: "K5 is het netst, doordat de binnenlijnen er nog zijn. Ik weet dat ik die eerder afkeurde, maar hij is beter dan de rest" → Yakuray k5 (verdikken uit) in `icoon/af/`. Wachtrij: 42 af. Geparkeerd voor een nieuw gesprek: Curiqui, Sunperor.
+
+### [v0.0.1059] - Iconen: eerst zonder Gemini (16 dec)
+- Jordi: "Noteer dat we gaan proberen zoveel mogelijk zonder Gemini te doen eerst" → ICOON_WERKWIJZE §5 en de plakopdracht in §9.
+
+### [v0.0.1060] - Iconen: Curiqui en Sunperor, nieuwe modellen nodig (16 dec)
 - Jordi: "Curiqui en Sunperor iconen maken. Let op de juiste aanpak en de definitie in de iconen." Branch `claude/adoring-hawking-6qw51g` gemerged.
 - Curiqui k5 (o_naar_icoon, exacte 2×) en m1 (natief raster → half_icoon via maak_varianten, oogvakken `licht`): kop verwassen, masker en spiraal weg; masker/ogen/snuit zijn in het model 1–2 px dunne lijnen.
 - Sunperor: model h_r3a vraagt factor 2,6 (geen hele factor), daardoor geen binnenlijnen (0,017 tegen 0,16 in-game) en oog = lijfschaduw.
@@ -4574,3 +4590,12 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1064] - Iconen: alle versies tonen, naar main (16 dec)
 - Jordi: "Zo is hij goed, alles naar main pushen. Noteer ook dat in volgende gesprekken mij alle versies worden getoond, want ik merk dat Claude vaak teveel wil aanpassen en die daardoor slechter wordt" → ICOON_WERKWIJZE §0 nr. 21 en een vaste regel in CLAUDE.md; Stand van zaken: 37 van 137 iconen af.
+### [v0.0.1061b] - Iconen: wachtrij-routes hersteld, batch zonder Gemini gestart (16 dec)
+- `wachtrij.py`: de lijsten voor route 1, voorwerp, rond, draai en de lijnen stonden nog op de nummers van 28 nov; door de later toegevoegde soorten (Tillegs, Harvestilt, Stellet, Supernyx, Singulord) kregen o.a. Mr. Prime, Jynx, Dustly, Solclipse en Volugo ten onrechte route 1. Nu via de namen; Solclipse = `front`, Dustly = `rond`.
+- Zonder Gemini (§5): Solclipse, Dustly, Gengas, Cuychu ronde 1 (`<soort>/icoon/m*`).
+- Jordi over Solclipse: "Oy0 ox0 alles ok is de beste en sindsdien wordt elke versie daarna steeds slechter" → ICOON_WERKWIJZE §0 nr. 22; Solclipse m5 = m1 in fase oy0 ox0.
+- Keurder: Solclipse m5, Dustly m5, Gengas m1 en Cuychu m2 kandidaat (alle 6/10; Cuychu na één reparatie: ooglap 49,41,57 → 14, zodat het oog zichtbaar wordt). Vel: `icoon_pijplijn/vel_jordi_16dec_d.png`.
+- Jordi: "Toon de diverse rondes van de pokemon. Jij kan dat niet betrouwbaar kiezen welke de beste is" → ICOON_WERKWIJZE §0 nr. 23; vellen `icoon_pijplijn/rondes_{solclipse,dustly,gengas,cuychu}_16dec.png` (alle rondes, alle fasen).
+- Jordi op de rondesvellen: Solclipse af (m1, fase oy0 ox0, `solrock_evo/icoon/af/`). Dustly: "heeft bij geen enkele goede ogen" (niet af). Gengas "de 2e" en Cuychu "de laatste": navraag welk plaatje.
+- Gengas af (m1, rood kader = fase oy0 ox1, `gengas/icoon/af/`). Cuychu m3 = m1 fase oy1 ox1 + rood oogpuntje op Jordi's verzoek; ter goedkeuring (`cuyby_evo/icoon/m3_vs_m1_8x.png`).
+- Jordi: "Cuychu is goed" → `cuyby_evo/icoon/af/` (m1 fase oy1 ox1 + rood oogpuntje). Wachtrij: 45 af. Prompts gesprek 2 (Bandolingo, Coathief, Vigiloot, Nocticue, Moonkey) opnieuw gegenereerd voor Jordi.

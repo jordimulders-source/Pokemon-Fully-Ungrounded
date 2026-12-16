@@ -1,0 +1,30 @@
+{
+ "bron": "docs/concept/sprites/uku_pacha/icoon/k3/icon.png",
+ "uit": "docs/concept/sprites/uku_pacha/icoon/k4",
+ "fixes": [
+  [
+   14,
+   9,
+   15,
+   "achterrand linkerkop (model natief x16-20, y2-12: donkere rugrand van de voorste kop), scheidt de twee koppen (Jordi: koppen niet aan elkaar vast)"
+  ],
+  [
+   14,
+   10,
+   15,
+   "achterrand linkerkop (model natief x16-20, y2-12: donkere rugrand van de voorste kop), scheidt de twee koppen (Jordi: koppen niet aan elkaar vast)"
+  ],
+  [
+   13,
+   11,
+   15,
+   "achterrand linkerkop (model natief x16-20, y2-12: donkere rugrand van de voorste kop), scheidt de twee koppen (Jordi: koppen niet aan elkaar vast)"
+  ],
+  [
+   13,
+   12,
+   15,
+   "achterrand linkerkop (model natief x16-20, y2-12: donkere rugrand van de voorste kop), scheidt de twee koppen (Jordi: koppen niet aan elkaar vast)"
+  ]
+ ]
+}

@@ -9,3 +9,6 @@
 
 ## Keurder ronde 1 (16 dec)
 - 6,5/10, kandidaat. Icoon 32 px hoog (wachtrij 25): de 2×-reductie van een 64-px front geeft deze maat (zoals Capykart).
+
+## m3 (16 dec)
+- Jordi: "Lunacrim beetje meer schaduw, net als wagogogon" (§0 nr. 18) → 114,215,121 → 4 (geest meer schaduw) en 78,74,68 → 14 (donker metaal van de wagon, grijs in het model); m3b alleen de geest.

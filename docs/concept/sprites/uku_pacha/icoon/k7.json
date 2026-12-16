@@ -1,0 +1,31 @@
+{
+ "front": "docs/concept/sprites/uku_pacha/af/uku_pacha.png",
+ "model": "docs/concept/sprites/uku_pacha/icoon/gemini/h3_a.png",
+ "uit": "docs/concept/sprites/uku_pacha/icoon/k7",
+ "kleurcfg": {
+  "pal": 3,
+  "pal_reden": "pal3: blauwgrijze slang 6/5/4 (hoofdkleur), gele ogen 10, paarse bek 7, lijn 15",
+  "vast": {
+   "210,179,60": 10,
+   "128,95,143": 7,
+   "132,112,135": 7,
+   "31,45,72": 4
+  }
+ },
+ "ogen": [
+  [
+   5,
+   8,
+   3,
+   3
+  ],
+  [
+   7,
+   27,
+   3,
+   3
+  ]
+ ],
+ "omlijn_uniform": true,
+ "donker_deel": 0.75
+}

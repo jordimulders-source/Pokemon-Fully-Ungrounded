@@ -1,0 +1,15 @@
+{
+ "model": "docs/concept/sprites/gengas/icoon/model/gengas_transparant.png",
+ "uit": "docs/concept/sprites/gengas/icoon/m1",
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0 (zoals Hauntflare, zelfde lijn): wijnrood lijf roze 11/10 met schaduw 14 (geen wijnrood in de paletten), rode ogen 11/6, tanden 3/2, rotsen grijs 1/14, lijn 15. Model = front met de cyaan achtergrond transparant gemaakt",
+  "vast": {
+   "255,246,255": 3, "220,172,176": 11, "186,185,183": 2, "255,144,144": 11, "196,128,139": 11,
+   "248,88,88": 6, "136,135,132": 1, "187,84,105": 10, "106,98,123": 14, "100,99,98": 14,
+   "140,49,85": 10, "96,54,74": 14, "62,62,61": 15, "81,37,60": 14, "11,5,8": 15
+  }
+ },
+ "ogen": [[11, 33, 16, 38, "pupil"], [24, 31, 32, 38, "pupil"]],
+ "geen_lijn": ["81,37,60"]
+}

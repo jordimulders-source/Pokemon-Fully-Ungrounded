@@ -1,3 +1,9 @@
+# Gengas-icoon (ICOON_WERKWIJZE, 16 dec; vervangt de oude route 2-notities hieronder)
+- Route `rond`, model = front met de cyaan achtergrond transparant (`icoon/model/gengas_transparant.png`); front staat al in driekwart.
+- Kenmerken: wijnrode bol met Gengar-oren, brede witte grijns, rode ogen met pupil, zwevende grijze rotsen.
+- Gezichtstabel: ogen `pupil` [11,33,16,38] en [24,31,32,38]; grijns = open mond, geen vak.
+- m1 pal0 (zelfde lijn als Hauntflare). Fasen oy1 passen niet in 32 px.
+
 # Icoon Gengas (route 2, batch C)
 
 - **Status:** NIET af, beste poging in `kandidaat/` (onder de lat van 6); eigen cijfer 5,5.

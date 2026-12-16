@@ -1,0 +1,48 @@
+{
+ "model": "docs/concept/sprites/solrock_evo/af/solrock_evo.png",
+ "uit": "docs/concept/sprites/solrock_evo/icoon/m5",
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0 (zoals Solrock): stenen bol en stralen grijs 2/1/14, gouden randen 4/5, oranje plaat 5/7/6, rode ogen 6, lijn 15",
+  "vast": {
+   "255,232,140": 5,
+   "250,190,76": 5,
+   "198,180,144": 2,
+   "214,164,80": 4,
+   "210,116,48": 7,
+   "228,84,72": 6,
+   "180,36,44": 6,
+   "150,66,40": 6,
+   "136,128,124": 2,
+   "122,114,118": 1,
+   "94,90,112": 1,
+   "60,56,82": 14,
+   "30,28,48": 14,
+   "92,34,30": 15,
+   "16,14,18": 15
+  }
+ },
+ "ogen": [
+  [
+   17,
+   34,
+   21,
+   37,
+   "meest"
+  ],
+  [
+   27,
+   35,
+   31,
+   38,
+   "meest"
+  ]
+ ],
+ "geen_lijn": [
+  "30,28,48"
+ ],
+ "fase_vast": [
+  0,
+  0
+ ]
+}

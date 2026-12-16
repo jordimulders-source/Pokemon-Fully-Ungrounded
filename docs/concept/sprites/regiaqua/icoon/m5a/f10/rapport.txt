@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/regiaqua/af/regiaqua.png 31x25 oy1 ox0 pal4 (pal4: water blauw 11/12/6, glans en lichtpunten wit 3, lijn 15)

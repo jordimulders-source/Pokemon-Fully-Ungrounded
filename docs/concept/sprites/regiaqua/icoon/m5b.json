@@ -1,0 +1,66 @@
+{
+ "model": "docs/concept/sprites/regiaqua/af/regiaqua.png",
+ "uit": "docs/concept/sprites/regiaqua/icoon/m5b",
+ "kleurcfg": {
+  "pal": 4,
+  "pal_reden": "pal4: water blauw 11/12/6, glans en lichtpunten wit 3, lijn 15",
+  "vast": {
+   "228,246,246": 3,
+   "176,255,236": 3,
+   "24,236,210": 3,
+   "150,214,220": 11,
+   "98,186,198": 11,
+   "60,156,174": 12,
+   "22,98,128": 12,
+   "16,64,100": 6,
+   "10,38,68": 15,
+   "16,16,24": 15
+  }
+ },
+ "oy": 1,
+ "ox": 1,
+ "ogen": [
+  [
+   27,
+   28,
+   28,
+   29,
+   "licht"
+  ],
+  [
+   22,
+   31,
+   23,
+   32,
+   "licht"
+  ],
+  [
+   28,
+   31,
+   29,
+   32,
+   "licht"
+  ],
+  [
+   31,
+   31,
+   32,
+   32,
+   "licht"
+  ],
+  [
+   25,
+   35,
+   26,
+   36,
+   "licht"
+  ],
+  [
+   30,
+   35,
+   31,
+   36,
+   "licht"
+  ]
+ ]
+}

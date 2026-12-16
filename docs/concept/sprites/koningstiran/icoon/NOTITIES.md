@@ -22,4 +22,5 @@
 ## s3–s5 (16 dec)
 - Jordi: "Ja want je was weer bezig met effen vlakken maken zonder lijnen, dat was toch niet de afgesproken methode?" Klopt: s1–s2 gebruikten de k3-kleurtabel (alle lijfbruinen op 6). s3: ladder per deel (lijf 6/14, buik 9/8, kuif 13/10, rand 12/11). s4: alleen de donkerste lijftint op 14.
 - Keurder ronde 4: s4 5, s4b 4,5 (kuif en masker één rood vlak, snavel witte klodder, oog weg). s5: kuifhoofdtint 13, snavel grijs 2/1. Keurder ronde 5: s5 5,5, s5b 5, s4 5; geen haalt B (gezicht klein, oog zwak); r4 blijft beter in gezicht en kuifrand.
-- **Status: vastgelopen na 5 rondes.** Vel `icoon_pijplijn/vel_sunperor_s.png` (model | nov_r4 | s4 | s5 | s5b). Keuze aan Jordi.
+- Status na 5 rondes: vel aan Jordi. Vel `icoon_pijplijn/vel_sunperor_s.png` (model | nov_r4 | s4 | s5 | s5b). Keuze aan Jordi.
+- Jordi koos s3b ("S3b, alleen er zit nog een wit vlak tussen staf en hoofd, daar hoort gewoon niks te zitten"): ingesloten achtergrond tussen staf en kop werd wit; 4 pixels leeg → `af/`.

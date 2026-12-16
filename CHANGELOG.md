@@ -4562,3 +4562,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1060] - Iconen: Jordi bepaalt de lat (16 dec)
 - Jordi: "Vanaf nu ga ik bepalen wat de lat is, jij kan dat niet betrouwbaar. Toon alle versies die je net gemaakt hebt" → ICOON_WERKWIJZE §0 nr. 20. Vel met alle 12 Sunperor-versies van vandaag (s1–s5b): `icoon_pijplijn/vel_sunperor_s_alle.png`.
+
+### [v0.0.1061] - Iconen: Sunperor af (16 dec)
+- Jordi: "S3b, alleen er zit nog een wit vlak tussen staf en hoofd, daar hoort gewoon niks te zitten" → s3b met 4 pixelfixes (ingesloten achtergrond, x11 rij 13–16 leeg) in `koningstiran/icoon/af/`. Wachtrij bijgewerkt.

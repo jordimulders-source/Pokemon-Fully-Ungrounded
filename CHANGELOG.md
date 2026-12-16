@@ -4515,3 +4515,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1052] - Iconen: terug naar route 2 met de oogregels (16 dec)
 - Jordi: "Je bent volgens mij maar gewoon wat aan het doen en niet de manier aan het volgen van hoe eerdere goede iconen ontstonden" en "De ogen zijn het belangrijkste en dat doe je keer op keer fout. We hebben toch onderzocht naar hoe dat bij de andere iconen zit? Volg dat" → ICOON_WERKWIJZE §0 nr. 42.
 - Proef Blobble en Hauntflare via `icoon_proefrit/route2.py` + NOTITIES.md (onmisbare kenmerken) + gelogde fixes volgens EISEN_ICOON (oog = opbouw van de front, kleiner, 2–3 px, plek uit de front; geen ring): Blobble r5 (ogen 2x2 zwart, hangende lip met twee lobben), Hauntflare r5 (symmetrische boze ogen, grijns 5 px). Vel `icoon_pijplijn/route2_proef_vel.png`.
+
+### [v0.0.1053] - Iconen gestopt (16 dec)
+- Jordi over de route 2-proef Blobble/Hauntflare: "Nee echt lachwekkend slecht, stop maar" → ICOON_WERKWIJZE §0 nr. 43. Open: Blobble, Wagogogon, Rowmate, Grainglass, Lunacrim, Hauntflare, Regiaqua; gesprek 2-modellen; Curiqui, Sunperor, Kudoro, Yakuray.

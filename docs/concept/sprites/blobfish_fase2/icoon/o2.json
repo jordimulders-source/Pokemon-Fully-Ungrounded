@@ -1,0 +1,123 @@
+{
+ "model": "docs/concept/sprites/blobfish_fase2/af/blobfish_fase2.png",
+ "uit": "docs/concept/sprites/blobfish_fase2/icoon/o2",
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0: roze 3/11/10, rood 6, donker 14/15",
+  "vast": {
+   "237,216,218": 3,
+   "228,191,195": 11,
+   "204,158,165": 11,
+   "223,144,164": 10,
+   "181,155,157": 11,
+   "189,110,132": 10,
+   "144,121,123": 10,
+   "185,89,97": 6,
+   "148,68,94": 6,
+   "158,52,61": 6,
+   "120,75,88": 10,
+   "126,42,49": 14,
+   "126,37,67": 14,
+   "102,30,54": 15,
+   "16,16,16": 15
+  }
+ },
+ "oy": 1,
+ "ox": 1,
+ "ogen": [
+  [
+   13,
+   29,
+   17,
+   33,
+   "donker"
+  ],
+  [
+   28,
+   30,
+   32,
+   34,
+   "donker"
+  ]
+ ],
+ "fixes": [
+  [
+   8,
+   14,
+   15,
+   "linkeroog 1 px naar binnen (front 14-15,30-31; lag tegen de omlijning)"
+  ],
+  [
+   7,
+   14,
+   11,
+   "idem"
+  ],
+  [
+   14,
+   15,
+   11,
+   "rechteroog 1 rij (front 2x2 \u2192 2 px)"
+  ],
+  [
+   15,
+   15,
+   11,
+   "idem"
+  ],
+  [
+   15,
+   16,
+   11,
+   "ruis: losse witte pixel"
+  ],
+  [
+   16,
+   16,
+   11,
+   "ruis"
+  ],
+  [
+   19,
+   18,
+   11,
+   "ruis"
+  ],
+  [
+   21,
+   10,
+   11,
+   "ruis: losse roze pixel"
+  ],
+  [
+   20,
+   11,
+   11,
+   "ruis"
+  ],
+  [
+   18,
+   12,
+   11,
+   "ruis"
+  ],
+  [
+   11,
+   17,
+   10,
+   "ruis: losse lijnpixel boven de mond"
+  ],
+  [
+   7,
+   20,
+   10,
+   "ruis: losse lijnpixel"
+  ],
+  [
+   6,
+   21,
+   10,
+   "ruis: losse lijnpixel"
+  ]
+ ]
+}

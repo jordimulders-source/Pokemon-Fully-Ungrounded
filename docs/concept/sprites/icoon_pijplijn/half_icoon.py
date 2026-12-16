@@ -14,14 +14,24 @@ fr = np.pad(fr, ((1, 2), (1, 2), (0, 0))); a = fr[y0 + 1 - oy:y1 + 2, x0 + 1 - o
 a = np.pad(a, ((0, 2 * h - H), (0, 2 * w - W), (0, 0)))
 L = kleur.lab(a[..., :3].reshape(-1, 3)).reshape(H + 2 * h - H, -1, 3)[..., 0]
 lijn = (L < cfg.get('lijn_L', 22)) & (a[..., 3] > 0)
+for c in cfg.get('geen_lijn', []): lijn &= ~(a[..., :3] == [int(v) for v in c.split(',')]).all(2)   # donkere schaduwkleur die geen lijn is (Lunacrim)
+FY, FX = y0 + 1 - oy - 1, x0 + 1 - ox - 1   # frontcoördinaat = blokcoördinaat + (FY, FX)
 idx = np.zeros((h, w), int); vol = np.zeros((h, w), bool)
 for j in range(h):
     for i in range(w):
         b = a[2*j:2*j+2, 2*i:2*i+2].reshape(-1, 4); lb = lijn[2*j:2*j+2, 2*i:2*i+2].reshape(-1); op = b[:, 3] > 0
         if op.sum() < 2: continue
         vol[j, i] = True
-        if lb.sum() >= cfg.get('lijn_min', 2) or not (op & ~lb).any():
+        if cfg.get('ogen') and any(ex0 <= xx + FX < ex1 and ey0 <= yy + FY < ey1 for ex0, ey0, ex1, ey1, _ in cfg['ogen'] for yy in (2*j, 2*j+1) for xx in (2*i, 2*i+1)): pass
+        elif lb.sum() >= cfg.get('lijn_min', 2) or not (op & ~lb).any():
             c = min((tuple(x[:3]) for x in b[op & lb]), key=lambda t: sum(map(int, t))); idx[j, i] = vast.get(kleur.key(c), 15); continue
+        oog = None
+        for ex0, ey0, ex1, ey1, md in cfg.get('ogen', []):   # oogvak: donkerste (of lichtste) frontpixel van het blok binnen het vak (§0 nr. 6)
+            pts = [(yy, xx) for yy in (2*j, 2*j+1) for xx in (2*i, 2*i+1) if ex0 <= xx + FX < ex1 and ey0 <= yy + FY < ey1 and a[yy, xx, 3] > 0]
+            if pts and md == 'meest':   # meest voorkomende frontkleur binnen het vak (oogring + iris, Lunacrim)
+                ks = [kleur.key(a[t][:3]) for t in pts]; best = max(set(ks), key=lambda q: (ks.count(q), -sum(map(int, q.split(','))))); oog = pts[ks.index(best)]
+            elif pts: oog = (max if md == 'licht' else min)(pts, key=lambda t: int(a[t][:3].astype(int).sum()))
+        if oog: idx[j, i] = vast.get(kleur.key(a[oog][:3]), 15); continue
         px = b[op & ~lb][:, :3]; u, n = np.unique(px, axis=0, return_counts=True)
         if n.max() == 1: c = u[np.argmin(((u - px.mean(0)) ** 2).sum(1))]
         else: c = u[np.lexsort((u.astype(int).sum(1), -n))[0]]

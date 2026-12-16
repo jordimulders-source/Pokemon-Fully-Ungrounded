@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/lunatone_evo/af/bloedmaan.png 31x29 oy1 ox1 pal0 (pal0: bloedmaan 11/6/10, donker 14/15)

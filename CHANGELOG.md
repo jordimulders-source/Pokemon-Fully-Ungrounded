@@ -4507,3 +4507,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Jordi: "prima en door" → in `icoon/af/`: Cosmodome (h6), Huacasa (v9), Missingraph. (v6), Errorlog en Malhydra (v1). Wachtrij: 28 af.
 - `half_icoon.py`: lege randen na de reductie weg, offset 1 werkt aan de rand van de front. De 12 afgekeurde voorwerpen opnieuw met de 2x2-reductie + handmatige kleurtabel per soort (`<map>/icoon/h0`, `h1`; keuze in `icoon_pijplijn/batchH_lijst.json`); vel `icoon_pijplijn/batchH_vel_r1.png`.
 - Keurder: tonen Regicosmo (7), DJ Rotom (6), Grainglass (6); niet: Blobble, Orbiwatch, Hauntflare, Wagogogon, Capykart, Rowmate, Regiaqua, Sputnot, Lunacrim (gezicht/oog weg of hoofdkleur buiten het palet).
+
+### [v0.0.1051] - Iconen: 5 voorwerpen af, 6 hersteld (16 dec)
+- Jordi: "spudnot is goed genoeg, orbiwatch ook, capykart ook ... dj rotom prima ... regicosmo wel ok denk ik" → in `icoon/af/`: Sputnot, Orbiwatch, Capykart, DJ Rotom, Regicosmo (half_icoon). Wachtrij: 33 af.
+- Herstel na Jordi's punten (vel `icoon_pijplijn/batchH_vel_r2.png`): Blobble o2 (ogen + ruis weg via gelogde fixes), Wagogogon o3 (groen hoofd, ogen als fixes), Rowmate o2 (kalebas 7/6), Grainglass o1 (oogvak), Lunacrim o4 (rechterkant rood i.p.v. zwart, oog als fixes), Regiaqua o3. `half_icoon.py` kreeg `ogen`, `geen_lijn`. Keurder: Blobble, Wagogogon tonen; Rowmate, Grainglass, Lunacrim (oog), Regiaqua nog niet. Hauntflare: "beter, maar nog niet goed genoeg" (geen herstel, punt onbekend).

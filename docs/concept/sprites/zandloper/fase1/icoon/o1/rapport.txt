@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/zandloper/fase1/af/zandloper_fase1.png 23x23 oy1 ox1 pal2 (pal2: glas 3/5/4, zand 7/8, hout 6/14)

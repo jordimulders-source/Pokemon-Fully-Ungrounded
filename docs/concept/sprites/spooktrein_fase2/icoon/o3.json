@@ -1,0 +1,107 @@
+{
+ "model": "docs/concept/sprites/spooktrein_fase2/af/spooktrein_fase2.png",
+ "uit": "docs/concept/sprites/spooktrein_fase2/icoon/o3",
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5: groene stoomgeest 3/5/4, roestbruin 6, grijs 2/1, donker 14/15",
+  "vast": {
+   "181,243,182": 5,
+   "156,240,141": 5,
+   "114,215,121": 4,
+   "171,160,154": 2,
+   "97,172,106": 4,
+   "160,132,106": 6,
+   "123,124,126": 1,
+   "70,126,75": 14,
+   "118,90,67": 14,
+   "78,74,68": 14,
+   "54,49,34": 15,
+   "41,32,24": 15
+  }
+ },
+ "oy": 0,
+ "ox": 0,
+ "ogen": [
+  [
+   26,
+   11,
+   39,
+   14,
+   "donker"
+  ]
+ ],
+ "fixes": [
+  [
+   14,
+   5,
+   15,
+   "linkeroog ^ (front 26-29,10-13)"
+  ],
+  [
+   13,
+   6,
+   15,
+   "linkeroog"
+  ],
+  [
+   15,
+   6,
+   15,
+   "linkeroog"
+  ],
+  [
+   14,
+   6,
+   5,
+   "linkeroog binnen"
+  ],
+  [
+   13,
+   5,
+   5,
+   "linkeroog"
+  ],
+  [
+   15,
+   5,
+   5,
+   "linkeroog"
+  ],
+  [
+   18,
+   5,
+   15,
+   "rechteroog ^ (front 35-39,10-13)"
+  ],
+  [
+   17,
+   6,
+   15,
+   "rechteroog"
+  ],
+  [
+   19,
+   6,
+   15,
+   "rechteroog"
+  ],
+  [
+   18,
+   6,
+   5,
+   "rechteroog binnen"
+  ],
+  [
+   17,
+   5,
+   5,
+   "rechteroog"
+  ],
+  [
+   19,
+   5,
+   5,
+   "rechteroog"
+  ]
+ ]
+}

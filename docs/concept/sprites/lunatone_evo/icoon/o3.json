@@ -1,0 +1,271 @@
+{
+ "model": "docs/concept/sprites/lunatone_evo/af/bloedmaan.png",
+ "uit": "docs/concept/sprites/lunatone_evo/icoon/o3",
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0: bloedmaan 11/6/10, donker 14/15",
+  "vast": {
+   "214,122,102": 11,
+   "214,92,100": 10,
+   "182,86,76": 6,
+   "190,30,40": 6,
+   "138,56,50": 14,
+   "140,14,26": 6,
+   "88,32,34": 6,
+   "96,8,18": 15,
+   "60,22,28": 14,
+   "24,16,16": 15
+  }
+ },
+ "oy": 1,
+ "ox": 1,
+ "ogen": [
+  [
+   30,
+   24,
+   38,
+   34,
+   "meest"
+  ]
+ ],
+ "geen_lijn": [
+  "60,22,28",
+  "88,32,34"
+ ],
+ "fixes": [
+  [
+   14,
+   11,
+   15,
+   "oogring (front 29,24-33)"
+  ],
+  [
+   18,
+   11,
+   15,
+   "oogring (front 38)"
+  ],
+  [
+   14,
+   12,
+   15,
+   "oogring (front 29,24-33)"
+  ],
+  [
+   18,
+   12,
+   15,
+   "oogring (front 38)"
+  ],
+  [
+   14,
+   13,
+   15,
+   "oogring (front 29,24-33)"
+  ],
+  [
+   18,
+   13,
+   15,
+   "oogring (front 38)"
+  ],
+  [
+   14,
+   14,
+   15,
+   "oogring (front 29,24-33)"
+  ],
+  [
+   18,
+   14,
+   15,
+   "oogring (front 38)"
+  ],
+  [
+   14,
+   15,
+   15,
+   "oogring (front 29,24-33)"
+  ],
+  [
+   18,
+   15,
+   15,
+   "oogring (front 38)"
+  ],
+  [
+   14,
+   16,
+   15,
+   "oogring (front 29,24-33)"
+  ],
+  [
+   18,
+   16,
+   15,
+   "oogring (front 38)"
+  ],
+  [
+   15,
+   10,
+   15,
+   "oogring boven (front 22-23)"
+  ],
+  [
+   15,
+   17,
+   15,
+   "oogring onder (front 34-35)"
+  ],
+  [
+   16,
+   10,
+   15,
+   "oogring boven (front 22-23)"
+  ],
+  [
+   16,
+   17,
+   15,
+   "oogring onder (front 34-35)"
+  ],
+  [
+   17,
+   10,
+   15,
+   "oogring boven (front 22-23)"
+  ],
+  [
+   17,
+   17,
+   15,
+   "oogring onder (front 34-35)"
+  ],
+  [
+   15,
+   11,
+   6,
+   "rode iris (front 190,30,40)"
+  ],
+  [
+   16,
+   11,
+   6,
+   "rode iris (front 190,30,40)"
+  ],
+  [
+   17,
+   11,
+   6,
+   "rode iris (front 190,30,40)"
+  ],
+  [
+   15,
+   12,
+   6,
+   "rode iris (front 190,30,40)"
+  ],
+  [
+   16,
+   12,
+   6,
+   "rode iris (front 190,30,40)"
+  ],
+  [
+   17,
+   12,
+   6,
+   "rode iris (front 190,30,40)"
+  ],
+  [
+   15,
+   13,
+   6,
+   "rode iris (front 190,30,40)"
+  ],
+  [
+   16,
+   13,
+   6,
+   "rode iris (front 190,30,40)"
+  ],
+  [
+   17,
+   13,
+   6,
+   "rode iris (front 190,30,40)"
+  ],
+  [
+   15,
+   14,
+   6,
+   "rode iris (front 190,30,40)"
+  ],
+  [
+   16,
+   14,
+   6,
+   "rode iris (front 190,30,40)"
+  ],
+  [
+   17,
+   14,
+   6,
+   "rode iris (front 190,30,40)"
+  ],
+  [
+   15,
+   15,
+   6,
+   "rode iris (front 190,30,40)"
+  ],
+  [
+   16,
+   15,
+   6,
+   "rode iris (front 190,30,40)"
+  ],
+  [
+   17,
+   15,
+   6,
+   "rode iris (front 190,30,40)"
+  ],
+  [
+   15,
+   16,
+   6,
+   "rode iris (front 190,30,40)"
+  ],
+  [
+   16,
+   16,
+   6,
+   "rode iris (front 190,30,40)"
+  ],
+  [
+   17,
+   16,
+   6,
+   "rode iris (front 190,30,40)"
+  ],
+  [
+   16,
+   13,
+   15,
+   "pupil (front 32-33,28-30)"
+  ],
+  [
+   16,
+   14,
+   15,
+   "pupil"
+  ],
+  [
+   15,
+   12,
+   10,
+   "glans (front 214,92,100 linksboven)"
+  ]
+ ]
+}

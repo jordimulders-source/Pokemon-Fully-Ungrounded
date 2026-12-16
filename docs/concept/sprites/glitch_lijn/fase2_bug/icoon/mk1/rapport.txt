@@ -1,0 +1,65 @@
+Errorlog: route F (route_f.py, recept Cryomet um2). Niets getekend, geen Gemini.
+Config: docs/concept/sprites/glitch_lijn/fase2_bug/icoon/config_maak.json
+Palet pal0: pal0 (glitch-lijn): grijs/zwart 1/2/14, cyaan 13, gele grijns geel 4/5, rode ogen roze 10
+Start recht/trapjes 0.20/51, eind 0.20/51
+
+--- basis (onderzoek_um1.py) ---
+Errorlog: icoon uit de front docs/concept/sprites/glitch_lijn/fase2_bug/af/glitch_fase2.png
+Script: docs/concept/sprites/icoon_pijplijn/onderzoek_um1.py (onderzoek, geen productie). Niets getekend, geen Gemini.
+Kop-lens m 1.4 op [34, 29, 9] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 29x20, doel 20
+Palet pal0: pal0 (glitch-lijn): grijs/zwart 1/2/14, cyaan 13, gele grijns geel 4/5, rode ogen roze 10
+
+Ingrepen (automatisch, gelogd):
+  los weg (10,0)
+  los weg (12,0)
+  los weg (19,0)
+  los weg (9,1)
+  los weg (9,3)
+  los weg (26,3)
+  los weg (5,5)
+  los weg (28,5)
+  los weg (6,8)
+  los weg (1,15)
+  los weg (2,16)
+  los weg (5,8)
+  variant: hoogte 20, fase (0.5, 0.5), k 2.00 (bron front)
+  C1: +34 px buiten, 29 px lijn -> deelkleur
+  omlijning: 43 randpixels -> 15
+
+--- afwerking (gemeten tegen de front of gelogde pixelfix) ---
+  C1-pixels zonder eigen frontmonsters: 16 (monsters van de dichtstbijzijnde buur)
+  ruis (11,12): 14 -> 2 (donker in front 0.47 < 0.5)
+  ruis (13,15): 15 -> 6 (donker in front 0.47 < 0.5)
+  ruis (11,16): 14 -> 2 (donker in front 0.38 < 0.5)
+  ruis (19,16): 15 -> 5 (donker in front 0.33 < 0.5)
+  ruis (10,17): 14 -> 1 (donker in front 0.42 < 0.5)
+  ruis (11,17): 15 -> 1 (donker in front 0.42 < 0.5)
+  ruis (15,19): 14 -> 5 (donker in front 0.31 < 0.5)
+  ruis (20,19): 14 -> 5 (donker in front 0.39 < 0.5)
+  ruis (25,19): 14 -> 1 (donker in front 0.33 < 0.5)
+  ruis (16,20): 14 -> 13 (donker in front 0.42 < 0.5)
+  ruis (18,20): 14 -> 13 (donker in front 0.39 < 0.5)
+  ruis (7,21): 14 -> 1 (donker in front 0.33 < 0.5)
+  ruis (22,23): 15 -> 1 (donker in front 0.33 < 0.5)
+
+Totaal: 14 pixels gewijzigd t.o.v. de basis
+
+icoon_check.py:
+OK   formaat 32x64, modus P | (32, 64) P
+OK   palet = een icoonpalet (pal0-5) | pal[0]
+OK   hoogte past bij fronthoogte (±3) | 20 (doel ±20, front 40)
+NEE  breedte 16-27 | 29
+OK   onderkant y 27-30 | 29
+OK   midden x 14.5-16.5 | 15.0
+OK   kleuren 6-11 | 7
+OK   omlijning dicht (>=95% randpixels donker) | 1.00
+OK   omlijning = index 15 (in-game icon.png) | 1.00
+NEE  binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.582
+OK   niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.20
+OK   rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 51.0
+NEE  kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 8
+OK   frame 2: voeten op dezelfde rij | 29 -> 29
+OK   frame 2: bovenkant hooguit 2 px verschoven | 1
+OK   frame 2: 10-50% anders (kleine handeling) | 0.12
+OK   pose = front (silhouet-IoU >= 0.55) | 0.84
+14/17 automatisch; handmatig: zie EISEN_ICOON.md punt 2

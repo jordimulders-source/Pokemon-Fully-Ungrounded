@@ -1,0 +1,61 @@
+{
+ "soort": "Scrapstack",
+ "front": "docs/concept/sprites/spooktrein_fase1/af/spooktrein_fase1.png",
+ "model": null,
+ "uit": "docs/concept/sprites/spooktrein_fase1/icoon/mk1",
+ "kop": [
+  22,
+  25,
+  6
+ ],
+ "m": 1.5,
+ "R_x": 2.0,
+ "ogen": [
+  [
+   25,
+   18,
+   4,
+   7
+  ]
+ ],
+ "dekking": 0.4,
+ "donker_deel": 0.28,
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5 (zelfde als Hexpress, spooktrein-lijn): hoofdkleur roestbruin 6/7 + grijs staal 1/2, oog wit",
+  "donker_marge": 90,
+  "vast": {
+   "30,23,14": 15,
+   "54,51,43": 14,
+   "67,52,37": 14,
+   "78,74,68": 1,
+   "95,75,58": 6,
+   "123,121,117": 1,
+   "134,101,74": 6,
+   "163,155,147": 2,
+   "170,135,105": 6,
+   "179,155,135": 2,
+   "216,200,176": 2,
+   "240,232,216": 3
+  },
+  "vast_bron": "auto_vast (maak_icoon.py): dichtstbijzijnde paletkleur per frontkleur; per kleur aan te passen",
+  "vast_hand": {
+   "95,75,58": 6,
+   "78,74,68": 1
+  }
+ },
+ "afwerk": {
+  "ruis_drempel": 0.5,
+  "ruis_zones": [],
+  "stip_vreemd": [],
+  "omtrek_dekking": [
+   0.2,
+   0.6
+  ],
+  "omtrek_rondes": 4,
+  "oog_index": null,
+  "fixes": "fixes.json",
+  "binnen": null,
+  "ruis_reden": "ruis uit: met ruis per familie verdwijnen de binnenlijnen die kop/lijf scheiden (proef 15 dec, variant r0 beter)"
+ }
+}

@@ -1,0 +1,86 @@
+DJ Rotom: route F (route_f.py, recept Cryomet um2). Niets getekend, geen Gemini.
+Config: docs/concept/sprites/dj_rotom/icoon/config_maak.json
+Palet pal0: pal0: hoofdkleur oranje 6/7, donkere speakers 14/1, mint gloed teal 13, ogen lichtblauw 12
+Start recht/trapjes 0.54/25, eind 0.54/25
+
+--- basis (onderzoek_um1.py) ---
+DJ Rotom: icoon uit de front docs/concept/sprites/dj_rotom/af/dj_rotom.png
+Script: docs/concept/sprites/icoon_pijplijn/onderzoek_um1.py (onderzoek, geen productie). Niets getekend, geen Gemini.
+Kop-lens m 1.35 op [26, 36, 8] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 26x24, doel 23
+Palet pal0: pal0: hoofdkleur oranje 6/7, donkere speakers 14/1, mint gloed teal 13, ogen lichtblauw 12
+
+Ingrepen (automatisch, gelogd):
+  oog: pupil (8,13)
+  oog: pupil (12,13)
+  los weg (12,0)
+  los weg (8,3)
+  variant: hoogte 24, fase (0, 0.5), k 2.33 (bron front)
+  C1: +2 px buiten, 0 px lijn -> deelkleur
+  omlijning: 73 randpixels -> 15
+
+--- afwerking (gemeten tegen de front of gelogde pixelfix) ---
+  C1-pixels zonder eigen frontmonsters: 1 (monsters van de dichtstbijzijnde buur)
+  ruis (25,15): 14 -> 6 (donker in front 0.42 < 0.5)
+  ruis (20,16): 14 -> 6 (donker in front 0.33 < 0.5)
+  ruis (22,19): 14 -> 1 (donker in front 0.44 < 0.5)
+  ruis (5,20): 14 -> 7 (donker in front 0.42 < 0.5)
+  ruis (9,20): 15 -> 6 (donker in front 0.33 < 0.5)
+  ruis (9,21): 15 -> 6 (donker in front 0.33 < 0.5)
+  ruis (14,21): 15 -> 6 (donker in front 0.36 < 0.5)
+  ruis (9,22): 15 -> 6 (donker in front 0.42 < 0.5)
+  ruis (12,22): 15 -> 6 (donker in front 0.31 < 0.5)
+  ruis (13,22): 15 -> 6 (donker in front 0.36 < 0.5)
+  ruis (17,23): 15 -> 6 (donker in front 0.33 < 0.5)
+  ruis (5,24): 15 -> 1 (donker in front 0.33 < 0.5)
+  ruis (17,24): 15 -> 6 (donker in front 0.44 < 0.5)
+  ruis (27,24): 15 -> 6 (donker in front 0.42 < 0.5)
+  ruis (16,25): 15 -> 6 (donker in front 0.33 < 0.5)
+  ruis (5,26): 14 -> 6 (donker in front 0.42 < 0.5)
+  ruis (6,26): 14 -> 6 (donker in front 0.33 < 0.5)
+  ruis (7,26): 14 -> 6 (donker in front 0.44 < 0.5)
+  ruis (11,26): 15 -> 6 (donker in front 0.42 < 0.5)
+  ruis (12,26): 15 -> 6 (donker in front 0.42 < 0.5)
+  ruis (13,26): 15 -> 6 (donker in front 0.42 < 0.5)
+  ruis (14,26): 15 -> 6 (donker in front 0.42 < 0.5)
+  ruis (17,26): 15 -> 6 (donker in front 0.33 < 0.5)
+  ruis (7,27): 15 -> 6 (donker in front 0.39 < 0.5)
+  ruis (8,27): 15 -> 6 (donker in front 0.33 < 0.5)
+  ruis (10,27): 15 -> 6 (donker in front 0.33 < 0.5)
+  ruis (11,27): 15 -> 6 (donker in front 0.33 < 0.5)
+  ruis (12,27): 15 -> 6 (donker in front 0.33 < 0.5)
+  ruis (13,27): 15 -> 6 (donker in front 0.33 < 0.5)
+  ruis (14,27): 15 -> 6 (donker in front 0.33 < 0.5)
+  ruis (15,27): 15 -> 6 (donker in front 0.33 < 0.5)
+  ruis (16,27): 15 -> 6 (donker in front 0.33 < 0.5)
+  ruis (18,27): 14 -> 6 (donker in front 0.42 < 0.5)
+  ruis (25,27): 14 -> 6 (donker in front 0.42 < 0.5)
+  ruis (20,28): 15 -> 6 (donker in front 0.33 < 0.5)
+  ruis (21,28): 15 -> 6 (donker in front 0.33 < 0.5)
+  ruis (22,28): 15 -> 6 (donker in front 0.33 < 0.5)
+  ruis (23,28): 15 -> 6 (donker in front 0.33 < 0.5)
+  ruis (24,28): 15 -> 6 (donker in front 0.33 < 0.5)
+  ruis (25,28): 15 -> 6 (donker in front 0.33 < 0.5)
+  ruis (26,28): 15 -> 6 (donker in front 0.33 < 0.5)
+  ruis (27,28): 15 -> 6 (donker in front 0.33 < 0.5)
+
+Totaal: 43 pixels gewijzigd t.o.v. de basis
+
+icoon_check.py:
+OK   formaat 32x64, modus P | (32, 64) P
+OK   palet = een icoonpalet (pal0-5) | pal[0]
+OK   hoogte past bij fronthoogte (±3) | 24 (doel ±23, front 56)
+OK   breedte 16-27 | 26
+OK   onderkant y 27-30 | 29
+OK   midden x 14.5-16.5 | 15.5
+OK   kleuren 6-11 | 8
+OK   omlijning dicht (>=95% randpixels donker) | 1.00
+OK   omlijning = index 15 (in-game icon.png) | 1.00
+NEE  binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.365
+NEE  niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.54
+NEE  rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 24.7
+NEE  kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 7
+OK   frame 2: voeten op dezelfde rij | 29 -> 29
+OK   frame 2: bovenkant hooguit 2 px verschoven | 1
+OK   frame 2: 10-50% anders (kleine handeling) | 0.19
+OK   pose = front (silhouet-IoU >= 0.55) | 0.96
+13/17 automatisch; handmatig: zie EISEN_ICOON.md punt 2

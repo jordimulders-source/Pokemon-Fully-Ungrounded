@@ -1,0 +1,98 @@
+Rowmate: route F (route_f.py, recept Cryomet um2). Niets getekend, geen Gemini.
+Config: docs/concept/sprites/mate_fase2/icoon/config_maak.json
+Palet pal5: pal5: hoofdkleur bruine kalebas-kano 6/7 + groene yerba 4/5, bombilla grijs
+Start recht/trapjes 0.20/45, eind 0.20/45
+
+--- basis (onderzoek_um1.py) ---
+Rowmate: icoon uit de front docs/concept/sprites/mate_fase2/af/mate2.png
+Script: docs/concept/sprites/icoon_pijplijn/onderzoek_um1.py (onderzoek, geen productie). Niets getekend, geen Gemini.
+Kop-lens m 1.0 op [38, 26, 8] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 29x23, doel 21
+Palet pal5: pal5: hoofdkleur bruine kalebas-kano 6/7 + groene yerba 4/5, bombilla grijs
+
+Ingrepen (automatisch, gelogd):
+  los weg (14,1)
+  los weg (0,17)
+  los weg (27,20)
+  los weg (13,1)
+  variant: hoogte 22, fase (0, 0.5), k 2.18 (bron front)
+  C1: +11 px buiten, 8 px lijn -> deelkleur
+  omlijning: 40 randpixels -> 15
+
+--- afwerking (gemeten tegen de front of gelogde pixelfix) ---
+  C1-pixels zonder eigen frontmonsters: 5 (monsters van de dichtstbijzijnde buur)
+  ruis (20,8): 15 -> 5 (donker in front 0.33 < 0.5)
+  ruis (21,9): 15 -> 4 (donker in front 0.44 < 0.5)
+  ruis (17,10): 15 -> 5 (donker in front 0.31 < 0.5)
+  ruis (18,10): 14 -> 4 (donker in front 0.36 < 0.5)
+  ruis (15,11): 14 -> 4 (donker in front 0.30 < 0.5)
+  ruis (21,12): 15 -> 4 (donker in front 0.42 < 0.5)
+  ruis (16,13): 15 -> 4 (donker in front 0.42 < 0.5)
+  ruis (12,14): 15 -> 4 (donker in front 0.44 < 0.5)
+  ruis (18,14): 15 -> 4 (donker in front 0.44 < 0.5)
+  ruis (17,15): 15 -> 4 (donker in front 0.47 < 0.5)
+  ruis (22,15): 15 -> 6 (donker in front 0.42 < 0.5)
+  ruis (11,16): 14 -> 1 (donker in front 0.33 < 0.5)
+  ruis (16,16): 15 -> 4 (donker in front 0.44 < 0.5)
+  ruis (17,16): 15 -> 3 (donker in front 0.39 < 0.5)
+  ruis (18,16): 15 -> 1 (donker in front 0.36 < 0.5)
+  ruis (21,16): 15 -> 4 (donker in front 0.31 < 0.5)
+  ruis (23,16): 15 -> 1 (donker in front 0.36 < 0.5)
+  ruis (7,17): 14 -> 4 (donker in front 0.42 < 0.5)
+  ruis (13,17): 14 -> 3 (donker in front 0.33 < 0.5)
+  ruis (18,17): 15 -> 3 (donker in front 0.42 < 0.5)
+  ruis (21,17): 15 -> 4 (donker in front 0.33 < 0.5)
+  ruis (23,17): 15 -> 1 (donker in front 0.42 < 0.5)
+  ruis (8,18): 14 -> 4 (donker in front 0.44 < 0.5)
+  ruis (9,18): 14 -> 4 (donker in front 0.47 < 0.5)
+  ruis (10,18): 14 -> 4 (donker in front 0.36 < 0.5)
+  ruis (12,18): 14 -> 1 (donker in front 0.33 < 0.5)
+  ruis (18,18): 15 -> 4 (donker in front 0.44 < 0.5)
+  ruis (5,19): 15 -> 7 (donker in front 0.42 < 0.5)
+  ruis (6,19): 15 -> 1 (donker in front 0.44 < 0.5)
+  ruis (12,19): 15 -> 6 (donker in front 0.42 < 0.5)
+  ruis (15,19): 15 -> 7 (donker in front 0.33 < 0.5)
+  ruis (21,19): 15 -> 7 (donker in front 0.39 < 0.5)
+  ruis (8,20): 15 -> 6 (donker in front 0.44 < 0.5)
+  ruis (9,20): 15 -> 6 (donker in front 0.33 < 0.5)
+  ruis (10,20): 15 -> 6 (donker in front 0.33 < 0.5)
+  ruis (20,20): 15 -> 3 (donker in front 0.33 < 0.5)
+  ruis (21,21): 15 -> 3 (donker in front 0.33 < 0.5)
+  ruis (22,21): 15 -> 6 (donker in front 0.42 < 0.5)
+  ruis (6,22): 15 -> 6 (donker in front 0.36 < 0.5)
+  ruis (8,23): 14 -> 6 (donker in front 0.33 < 0.5)
+  ruis (23,23): 15 -> 1 (donker in front 0.33 < 0.5)
+  ruis (24,24): 15 -> 6 (donker in front 0.39 < 0.5)
+  ruis (12,25): 15 -> 6 (donker in front 0.31 < 0.5)
+  ruis (23,25): 15 -> 6 (donker in front 0.42 < 0.5)
+  ruis (24,25): 14 -> 3 (donker in front 0.42 < 0.5)
+  ruis (24,26): 14 -> 1 (donker in front 0.39 < 0.5)
+  losse stip (20,9): 15 -> 4 (donker in front 0.50, geen donkere buur)
+  losse stip (16,12): 14 -> 4 (donker in front 0.50, geen donkere buur)
+  losse stip (12,13): 15 -> 5 (donker in front 0.53, geen donkere buur)
+  losse stip (22,18): 15 -> 6 (donker in front 0.50, geen donkere buur)
+  losse stip (28,18): 15 -> 1 (donker in front 0.50, geen donkere buur)
+  losse stip (4,21): 14 -> 7 (donker in front 0.53, geen donkere buur)
+  losse stip (13,24): 14 -> 6 (donker in front 0.64, geen donkere buur)
+  losse stip (11,26): 15 -> 6 (donker in front 0.50, geen donkere buur)
+
+Totaal: 55 pixels gewijzigd t.o.v. de basis
+
+icoon_check.py:
+OK   formaat 32x64, modus P | (32, 64) P
+OK   palet = een icoonpalet (pal0-5) | pal[5]
+OK   hoogte past bij fronthoogte (±3) | 23 (doel ±21, front 48)
+NEE  breedte 16-27 | 29
+OK   onderkant y 27-30 | 29
+OK   midden x 14.5-16.5 | 15.0
+OK   kleuren 6-11 | 9
+OK   omlijning dicht (>=95% randpixels donker) | 1.00
+OK   omlijning = index 15 (in-game icon.png) | 1.00
+OK   binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.108
+OK   niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.20
+NEE  rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 44.8
+OK   kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 13
+OK   frame 2: voeten op dezelfde rij | 29 -> 29
+OK   frame 2: bovenkant hooguit 2 px verschoven | 1
+OK   frame 2: 10-50% anders (kleine handeling) | 0.13
+OK   pose = front (silhouet-IoU >= 0.55) | 0.88
+15/17 automatisch; handmatig: zie EISEN_ICOON.md punt 2

@@ -1,0 +1,52 @@
+{
+ "soort": "Regicosmo",
+ "front": "docs/concept/sprites/regicosmo/af/regicosmo.png",
+ "model": null,
+ "uit": "docs/concept/sprites/regicosmo/icoon/mk1",
+ "kop": [
+  30,
+  34,
+  10
+ ],
+ "m": 1.0,
+ "R_x": 2.0,
+ "ogen": [],
+ "dekking": 0.4,
+ "donker_deel": 0.28,
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0: hoofdkleur oranje planeet 6/7 + roze 10/11 lichte kant, maan lichtblauw 12, rotsen grijs/14",
+  "donker_marge": 90,
+  "vast": {
+   "16,16,16": 15,
+   "52,64,84": 14,
+   "84,60,50": 14,
+   "118,126,142": 1,
+   "120,36,36": 14,
+   "120,90,74": 6,
+   "120,216,212": 13,
+   "151,124,96": 7,
+   "168,64,48": 6,
+   "200,200,204": 2,
+   "206,182,136": 4,
+   "214,238,246": 3,
+   "220,96,68": 6,
+   "240,148,96": 7,
+   "248,192,152": 7
+  },
+  "vast_bron": "auto_vast (maak_icoon.py): dichtstbijzijnde paletkleur per frontkleur; per kleur aan te passen"
+ },
+ "afwerk": {
+  "ruis_drempel": 0.5,
+  "ruis_zones": null,
+  "stip_vreemd": [],
+  "omtrek_dekking": [
+   0.2,
+   0.6
+  ],
+  "omtrek_rondes": 4,
+  "oog_index": null,
+  "fixes": "fixes.json",
+  "binnen": null
+ }
+}

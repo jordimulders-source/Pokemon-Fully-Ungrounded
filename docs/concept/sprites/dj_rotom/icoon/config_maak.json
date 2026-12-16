@@ -1,0 +1,69 @@
+{
+ "soort": "DJ Rotom",
+ "front": "docs/concept/sprites/dj_rotom/af/dj_rotom.png",
+ "model": null,
+ "uit": "docs/concept/sprites/dj_rotom/icoon/mk1",
+ "kop": [
+  26,
+  36,
+  8
+ ],
+ "m": 1.35,
+ "R_x": 2.0,
+ "ogen": [
+  [
+   31,
+   18,
+   6,
+   6
+  ],
+  [
+   31,
+   27,
+   6,
+   6
+  ]
+ ],
+ "dekking": 0.4,
+ "donker_deel": 0.28,
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0: hoofdkleur oranje 6/7, donkere speakers 14/1, mint gloed teal 13, ogen lichtblauw 12",
+  "donker_marge": 90,
+  "vast": {
+   "16,16,16": 15,
+   "24,32,49": 14,
+   "49,213,148": 13,
+   "57,65,90": 1,
+   "57,148,164": 13,
+   "65,164,123": 13,
+   "115,205,213": 13,
+   "120,56,32": 6,
+   "131,213,164": 13,
+   "184,184,184": 2,
+   "192,72,24": 6,
+   "197,246,213": 13,
+   "232,112,40": 6,
+   "248,168,128": 7,
+   "248,248,248": 3
+  },
+  "vast_bron": "auto_vast (maak_icoon.py): dichtstbijzijnde paletkleur per frontkleur; per kleur aan te passen",
+  "vast_hand": {
+   "24,32,49": 14,
+   "57,65,90": 1
+  }
+ },
+ "afwerk": {
+  "ruis_drempel": 0.5,
+  "ruis_zones": null,
+  "stip_vreemd": [],
+  "omtrek_dekking": [
+   0.2,
+   0.6
+  ],
+  "omtrek_rondes": 4,
+  "oog_index": null,
+  "fixes": "fixes.json",
+  "binnen": null
+ }
+}

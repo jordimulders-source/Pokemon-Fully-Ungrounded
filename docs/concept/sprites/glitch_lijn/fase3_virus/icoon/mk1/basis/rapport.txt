@@ -1,0 +1,24 @@
+Malhydra: icoon uit de front docs/concept/sprites/glitch_lijn/fase3_virus/af/glitch_fase3.png
+Script: docs/concept/sprites/icoon_pijplijn/onderzoek_um1.py (onderzoek, geen productie). Niets getekend, geen Gemini.
+Kop-lens m 1.0 op [32, 32, 8] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 27x23, doel 24
+Palet pal0: pal0 (glitch-lijn): grijs/zwart 1/2/14, cyaan 13, gele grijnzen geel 4/5, rode ogen roze 10
+
+Ingrepen (automatisch, gelogd):
+  los weg (20,0)
+  los weg (6,1)
+  los weg (3,3)
+  los weg (19,3)
+  los weg (24,14)
+  los weg (24,17)
+  los weg (21,20)
+  los weg (1,21)
+  los weg (20,21)
+  los weg (1,22)
+  los weg (14,24)
+  los weg (3,4)
+  los weg (24,13)
+  variant: hoogte 25, fase (0, 0), k 2.48 (bron front)
+  C1: +22 px buiten, 9 px lijn -> deelkleur
+  omlijning: 64 randpixels -> 15
+
+icoon_check.py:

@@ -1,0 +1,51 @@
+{
+ "soort": "Orbiwatch",
+ "front": "docs/concept/sprites/satelliet_fase2/af/satelliet.png",
+ "model": null,
+ "uit": "docs/concept/sprites/satelliet_fase2/icoon/mk1/basis",
+ "kop": [
+  19,
+  36,
+  7
+ ],
+ "m": 1.3,
+ "R_x": 2.0,
+ "ogen": [
+  [
+   33,
+   16,
+   5,
+   4
+  ]
+ ],
+ "dekking": 0.4,
+ "donker_deel": 0.28,
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0 (zelfde als Sputnot): wit lijf 3/2, violette panelen 8/9, teal oog 13",
+  "donker_marge": 90,
+  "vast": {
+   "24,18,34": 15,
+   "44,34,84": 9,
+   "84,76,150": 9,
+   "86,170,166": 13,
+   "92,58,116": 9,
+   "112,104,182": 9,
+   "134,194,192": 13,
+   "138,90,156": 9,
+   "138,114,165": 8,
+   "170,158,222": 2,
+   "172,158,195": 2,
+   "196,146,204": 2,
+   "198,191,217": 2,
+   "226,225,238": 3,
+   "255,255,255": 3
+  },
+  "vast_bron": "auto_vast (maak_icoon.py): dichtstbijzijnde paletkleur per frontkleur; per kleur aan te passen",
+  "vast_hand": {
+   "170,158,222": 2,
+   "196,146,204": 2,
+   "172,158,195": 2
+  }
+ }
+}

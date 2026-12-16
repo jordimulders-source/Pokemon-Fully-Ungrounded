@@ -1,0 +1,63 @@
+Missingraph.: route F (route_f.py, recept Cryomet um2). Niets getekend, geen Gemini.
+Config: docs/concept/sprites/glitch_lijn/fase1_glitch/icoon/config_maak.json
+Palet pal0: pal0: hoofdkleur grijs/zwart 1/2/14, cyaan foutpixels teal 13/lichtblauw 12, geel/magenta stipjes
+Start recht/trapjes 0.30/38, eind 0.30/38
+
+--- basis (onderzoek_um1.py) ---
+Missingraph.: icoon uit de front docs/concept/sprites/glitch_lijn/fase1_glitch/af/glitch_fase1.png
+Script: docs/concept/sprites/icoon_pijplijn/onderzoek_um1.py (onderzoek, geen productie). Niets getekend, geen Gemini.
+Kop-lens m 1.0 op [32, 32, 8] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 22x21, doel 21
+Palet pal0: pal0: hoofdkleur grijs/zwart 1/2/14, cyaan foutpixels teal 13/lichtblauw 12, geel/magenta stipjes
+
+Ingrepen (automatisch, gelogd):
+  los weg (7,0)
+  los weg (17,1)
+  los weg (1,4)
+  los weg (3,4)
+  los weg (22,4)
+  los weg (4,6)
+  los weg (5,8)
+  los weg (23,10)
+  los weg (0,13)
+  los weg (5,16)
+  los weg (2,17)
+  los weg (3,17)
+  los weg (7,19)
+  los weg (2,4)
+  los weg (22,10)
+  variant: hoogte 20, fase (0, 0.5), k 2.45 (bron front)
+  C1: +26 px buiten, 16 px lijn -> deelkleur
+  omlijning: 56 randpixels -> 15
+
+--- afwerking (gemeten tegen de front of gelogde pixelfix) ---
+  C1-pixels zonder eigen frontmonsters: 13 (monsters van de dichtstbijzijnde buur)
+  ruis (23,15): 14 -> 2 (donker in front 0.39 < 0.5)
+  ruis (13,16): 14 -> 1 (donker in front 0.33 < 0.5)
+  ruis (23,16): 14 -> 2 (donker in front 0.42 < 0.5)
+  ruis (19,24): 14 -> 1 (donker in front 0.44 < 0.5)
+  ruis (20,25): 14 -> 2 (donker in front 0.47 < 0.5)
+  ruis (13,26): 14 -> 2 (donker in front 0.33 < 0.5)
+  ruis (22,26): 15 -> 1 (donker in front 0.39 < 0.5)
+  ruis (14,28): 14 -> 2 (donker in front 0.42 < 0.5)
+
+Totaal: 9 pixels gewijzigd t.o.v. de basis
+
+icoon_check.py:
+OK   formaat 32x64, modus P | (32, 64) P
+OK   palet = een icoonpalet (pal0-5) | pal[0]
+OK   hoogte past bij fronthoogte (±3) | 21 (doel ±21, front 49)
+OK   breedte 16-27 | 22
+OK   onderkant y 27-30 | 29
+OK   midden x 14.5-16.5 | 15.5
+NEE  kleuren 6-11 | 4
+OK   omlijning dicht (>=95% randpixels donker) | 1.00
+OK   omlijning = index 15 (in-game icon.png) | 1.00
+NEE  binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.457
+NEE  niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.30
+NEE  rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 38.5
+OK   kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 13
+OK   frame 2: voeten op dezelfde rij | 29 -> 29
+OK   frame 2: bovenkant hooguit 2 px verschoven | 1
+OK   frame 2: 10-50% anders (kleine handeling) | 0.18
+OK   pose = front (silhouet-IoU >= 0.55) | 0.71
+13/17 automatisch; handmatig: zie EISEN_ICOON.md punt 2

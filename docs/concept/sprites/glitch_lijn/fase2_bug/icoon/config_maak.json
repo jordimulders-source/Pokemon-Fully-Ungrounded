@@ -1,0 +1,52 @@
+{
+ "soort": "Errorlog",
+ "front": "docs/concept/sprites/glitch_lijn/fase2_bug/af/glitch_fase2.png",
+ "model": null,
+ "uit": "docs/concept/sprites/glitch_lijn/fase2_bug/icoon/mk1",
+ "kop": [
+  34,
+  29,
+  9
+ ],
+ "m": 1.4,
+ "R_x": 2.0,
+ "ogen": [],
+ "dekking": 0.4,
+ "donker_deel": 0.28,
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0 (glitch-lijn): grijs/zwart 1/2/14, cyaan 13, gele grijns geel 4/5, rode ogen roze 10",
+  "donker_marge": 90,
+  "vast": {
+   "5,6,8": 15,
+   "12,229,237": 13,
+   "18,240,247": 13,
+   "37,37,44": 15,
+   "39,40,48": 15,
+   "50,50,60": 14,
+   "66,67,77": 14,
+   "74,24,27": 15,
+   "74,74,85": 14,
+   "95,99,105": 14,
+   "130,135,141": 1,
+   "137,84,59": 6,
+   "167,171,176": 2,
+   "196,198,203": 2,
+   "221,252,70": 5
+  },
+  "vast_bron": "auto_vast (maak_icoon.py): dichtstbijzijnde paletkleur per frontkleur; per kleur aan te passen"
+ },
+ "afwerk": {
+  "ruis_drempel": 0.5,
+  "ruis_zones": null,
+  "stip_vreemd": [],
+  "omtrek_dekking": [
+   0.2,
+   0.6
+  ],
+  "omtrek_rondes": 4,
+  "oog_index": null,
+  "fixes": "fixes.json",
+  "binnen": null
+ }
+}

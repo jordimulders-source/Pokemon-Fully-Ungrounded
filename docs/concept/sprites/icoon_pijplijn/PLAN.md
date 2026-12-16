@@ -41,3 +41,11 @@ Jordi per batch: één keer prompts draaien (± 10–20 Gemini-gesprekken) en é
 
 ## Wat Jordi niet hoeft te doen
 Geen rondes per pixel, geen tussenversies keuren, geen methode bedenken. Een nieuw idee van Claude gaat altijd eerst door de ijking (werkwijze §3) in een eigen gesprek.
+
+## Stand 15 dec en hoe verder (Jordi: "ik merk dat mijn motivatie daalt omdat ik het iconen werk echt niet leuk vind" · "nee iconen zijn nu nodig" · "want ik heb daar later ook geen zin in")
+Doel: alle iconen af met zo min mogelijk werk voor Jordi. Jordi doet alleen: (1) per batch de Gemini-prompts draaien (alleen route H, ±78 soorten; alle prompts van een batch in één bericht), (2) per batch één vel bekijken en alleen aanwijzen wat echt stoort. Al het andere doet Claude met agents, met een keurder-agent vooraf; onder 6/10 komt niet als kandidaat op het vel maar apart met de reden.
+Volgorde:
+1. **Batch F (15 dec, gedaan; alleen Claydol en DJ Rotom ≥ 6, zie ROUTES_TESTEN.md "Batch F"; de rest naar route H/G+):** gereedschap `route_f.py` (Cryomet-afwerking algemeen) + `maak_icoon.py` (één commando per soort, draait exact het recept uit de wachtrij) + alle 19 voorwerpen (route F, geen Gemini). Opdracht: `OPDRACHT_BATCH_F.md` (in een nieuw gesprek plakken als de uitvoer er nog niet staat).
+2. **Gemini-batches route H:** per batch ±10 soorten; Claude zet de prompts uit `prompts/GESPREK_<n>.md` in één bericht; Jordi draait ze; daarna `maak_icoon.py` per soort, keurder, één vel.
+3. **Rest:** 5 ronde soorten (Cuyby-recept), 4 nieuwe soorten zonder fiche (ster-pseudo-lijn, langpootmug-lijn): fiche maken, dan route H.
+De vier iconen van gesprek 1 (branch `claude/gallant-archimedes-i6rq8q`, Jordi: "Dit lijkt nergens op") worden opnieuw gemaakt met `maak_icoon.py`.

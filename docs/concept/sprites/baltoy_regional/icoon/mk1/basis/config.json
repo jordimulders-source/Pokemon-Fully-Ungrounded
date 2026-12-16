@@ -1,0 +1,44 @@
+{
+ "soort": "Baltoy (regional)",
+ "front": "docs/concept/sprites/baltoy_regional/af/baltoy_regional.png",
+ "model": null,
+ "uit": "docs/concept/sprites/baltoy_regional/icoon/mk1/basis",
+ "kop": [
+  31,
+  37,
+  10
+ ],
+ "m": 1.2,
+ "R_x": 2.0,
+ "ogen": [
+  [
+   37,
+   23,
+   5,
+   12
+  ]
+ ],
+ "dekking": 0.4,
+ "donker_deel": 0.28,
+ "kleurcfg": {
+  "pal": 2,
+  "pal_reden": "pal2 (zelfde als de in-game Baltoy): grijze/beige steen 3/2/1, rode oogboog 10",
+  "donker_marge": 90,
+  "vast": {
+   "40,32,36": 15,
+   "80,72,70": 14,
+   "104,97,92": 14,
+   "128,120,110": 1,
+   "154,145,128": 1,
+   "166,52,60": 10,
+   "178,168,146": 2,
+   "196,186,162": 2,
+   "212,202,176": 2,
+   "220,90,86": 10,
+   "230,222,198": 3,
+   "240,140,124": 10,
+   "246,240,222": 3
+  },
+  "vast_bron": "auto_vast (maak_icoon.py): dichtstbijzijnde paletkleur per frontkleur; per kleur aan te passen"
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "soort": "Grainglass",
+ "front": "docs/concept/sprites/zandloper/fase1/af/zandloper_fase1.png",
+ "model": null,
+ "uit": "docs/concept/sprites/zandloper/fase1/icoon/mk1",
+ "kop": [
+  33,
+  27,
+  8
+ ],
+ "m": 1.2,
+ "R_x": 2.0,
+ "ogen": [
+  [
+   26,
+   28,
+   4,
+   4
+  ]
+ ],
+ "dekking": 0.4,
+ "donker_deel": 0.28,
+ "kleurcfg": {
+  "pal": 2,
+  "pal_reden": "pal2: hoofdkleur bruin hout 6/7 + zandgeel 8/9, glas lichtblauw 5",
+  "donker_marge": 90,
+  "vast": {
+   "24,16,12": 15,
+   "64,94,122": 4,
+   "96,58,24": 14,
+   "112,64,34": 14,
+   "114,160,186": 5,
+   "154,100,58": 6,
+   "160,204,224": 5,
+   "164,112,52": 6,
+   "192,192,200": 2,
+   "196,146,94": 6,
+   "204,156,70": 7,
+   "222,244,250": 3,
+   "232,190,98": 7,
+   "248,248,248": 3
+  },
+  "vast_bron": "auto_vast (maak_icoon.py): dichtstbijzijnde paletkleur per frontkleur; per kleur aan te passen"
+ },
+ "afwerk": {
+  "ruis_drempel": 0.5,
+  "ruis_zones": null,
+  "stip_vreemd": [],
+  "omtrek_dekking": [
+   0.2,
+   0.6
+  ],
+  "omtrek_rondes": 4,
+  "oog_index": null,
+  "fixes": "fixes.json",
+  "binnen": null
+ }
+}

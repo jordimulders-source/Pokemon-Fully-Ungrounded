@@ -1,0 +1,36 @@
+{
+ "soort": "Wagogogon",
+ "front": "docs/concept/sprites/spooktrein_fase2/af/spooktrein_fase2.png",
+ "model": null,
+ "uit": "docs/concept/sprites/spooktrein_fase2/icoon/mk1/basis",
+ "kop": [
+  38,
+  14,
+  9
+ ],
+ "m": 1.4,
+ "R_x": 2.0,
+ "ogen": [],
+ "dekking": 0.4,
+ "donker_deel": 0.28,
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5 (zelfde als Hexpress): hoofdkleur groene geest 4/5 + bruine wagon 6/7",
+  "donker_marge": 90,
+  "vast": {
+   "41,32,24": 15,
+   "54,49,34": 14,
+   "70,126,75": 4,
+   "78,74,68": 14,
+   "97,172,106": 4,
+   "114,215,121": 5,
+   "118,90,67": 6,
+   "123,124,126": 1,
+   "156,240,141": 5,
+   "160,132,106": 6,
+   "171,160,154": 2,
+   "181,243,182": 5
+  },
+  "vast_bron": "auto_vast (maak_icoon.py): dichtstbijzijnde paletkleur per frontkleur; per kleur aan te passen"
+ }
+}

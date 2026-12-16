@@ -1,0 +1,42 @@
+Scrapstack: route F (route_f.py, recept Cryomet um2). Niets getekend, geen Gemini.
+Config: docs/concept/sprites/spooktrein_fase1/icoon/config_maak.json
+Palet pal5: pal5 (zelfde als Hexpress, spooktrein-lijn): hoofdkleur roestbruin 6/7 + grijs staal 1/2, oog wit
+Start recht/trapjes 0.39/39, eind 0.39/39
+
+--- basis (onderzoek_um1.py) ---
+Scrapstack: icoon uit de front docs/concept/sprites/spooktrein_fase1/af/spooktrein_fase1.png
+Script: docs/concept/sprites/icoon_pijplijn/onderzoek_um1.py (onderzoek, geen productie). Niets getekend, geen Gemini.
+Kop-lens m 1.5 op [22, 25, 6] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 25x22, doel 21
+Palet pal5: pal5 (zelfde als Hexpress, spooktrein-lijn): hoofdkleur roestbruin 6/7 + grijs staal 1/2, oog wit
+
+Ingrepen (automatisch, gelogd):
+  oog: pupil (8,3)
+  los weg (14,4)
+  los weg (18,5)
+  variant: hoogte 22, fase (0.5, 0.5), k 2.00 (bron front)
+  omlijning: 36 randpixels -> 15
+
+--- afwerking (gemeten tegen de front of gelogde pixelfix) ---
+  
+
+Totaal: 0 pixels gewijzigd t.o.v. de basis
+
+icoon_check.py:
+OK   formaat 32x64, modus P | (32, 64) P
+OK   palet = een icoonpalet (pal0-5) | pal[5]
+OK   hoogte past bij fronthoogte (±3) | 22 (doel ±21, front 44)
+OK   breedte 16-27 | 25
+OK   onderkant y 27-30 | 29
+OK   midden x 14.5-16.5 | 15.0
+NEE  kleuren 6-11 | 5
+OK   omlijning dicht (>=95% randpixels donker) | 1.00
+OK   omlijning = index 15 (in-game icon.png) | 1.00
+NEE  binnenlijnen/oppervlak 0.09-0.26 (in-game mediaan 0.16) | 0.333
+NEE  niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.39
+NEE  rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 38.7
+OK   kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 21
+OK   frame 2: voeten op dezelfde rij | 29 -> 29
+OK   frame 2: bovenkant hooguit 2 px verschoven | 1
+OK   frame 2: 10-50% anders (kleine handeling) | 0.24
+OK   pose = front (silhouet-IoU >= 0.55) | 0.91
+13/17 automatisch; handmatig: zie EISEN_ICOON.md punt 2

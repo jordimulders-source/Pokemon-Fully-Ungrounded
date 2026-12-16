@@ -4518,3 +4518,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1053] - Iconen gestopt (16 dec)
 - Jordi over de route 2-proef Blobble/Hauntflare: "Nee echt lachwekkend slecht, stop maar" → ICOON_WERKWIJZE §0 nr. 43. Open: Blobble, Wagogogon, Rowmate, Grainglass, Lunacrim, Hauntflare, Regiaqua; gesprek 2-modellen; Curiqui, Sunperor, Kudoro, Yakuray.
+### [v0.0.1046] - Iconen: plan voor zo min mogelijk werk voor Jordi (15 dec)
+- Branch `claude/gallant-archimedes-i6rq8q` (iconen gesprek 1, afgekeurd: §0 nr. 38) gemerged. Diagnose: het recept bestond alleen als Cryomet-script en Claude's opdracht noemde voor Scrapstack een andere route dan de wachtrij.
+- Jordi: "ik merk dat mijn motivatie daalt omdat ik het iconen werk echt niet leuk vind" · "nee iconen zijn nu nodig" · "want ik heb daar later ook geen zin in". `PLAN.md` onderaan: Jordi alleen nog Gemini-prompts per batch en één vel per batch; batch F eerst (gereedschap `route_f.py` + `maak_icoon.py` + 19 voorwerpen, opdracht `OPDRACHT_BATCH_F.md`). Stand van zaken in CLAUDE.md.
+
+### [v0.0.1047] - Iconen: batch F (19 voorwerpen) (15 dec)
+- `route_f.py` (Cryomet-afwerking algemeen, Cryomet komt identiek terug) en `maak_icoon.py` (één commando per soort, recept uit de wachtrij). Batch F op alle 19 voorwerpen: na een verse keurder halen alleen Claydol (regional) en DJ Rotom 6/10; Baltoy, Sputnot, Regicosmo 5–5,5; de rest 3,5–5,5. Route F werkt alleen voor eenvoudige vormen; voorwerpen met detail gaan naar route H/G+. Vellen `batch_F_vel.png`, `batch_F_keurder_vel.png`; uitkomst in `ROUTES_TESTEN.md`.

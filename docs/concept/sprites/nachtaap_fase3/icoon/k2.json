@@ -1,0 +1,33 @@
+{
+ "front": "docs/concept/sprites/nachtaap_fase3/af/nachtaap_fase3.png",
+ "model": "docs/concept/sprites/nachtaap_fase3/icoon/gemini/h_r2b.png",
+ "uit": "docs/concept/sprites/nachtaap_fase3/icoon/k2",
+ "kleurcfg": {
+  "pal": 2,
+  "pal_reden": "pal2: lavendelblauw lijf 5/4 (hoofdkleur; niet paars), witte strepen 3, roze snuit 12, lijn 15",
+  "vast": {
+   "185,193,217": 5,
+   "165,173,220": 5,
+   "164,171,201": 5,
+   "143,153,206": 5,
+   "141,146,183": 5,
+   "122,129,181": 5,
+   "101,104,158": 4,
+   "91,91,121": 4,
+   "82,85,134": 4,
+   "56,54,96": 15,
+   "211,155,179": 12,
+   "133,90,116": 12,
+   "209,216,239": 3
+  }
+ },
+ "ogen": [
+  [
+   21,
+   8,
+   2,
+   4
+  ]
+ ],
+ "omlijn_uniform": true
+}

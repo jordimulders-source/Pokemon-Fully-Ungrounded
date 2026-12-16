@@ -1,0 +1,40 @@
+{
+ "model": "docs/concept/sprites/spooktrein_fase2/af/spooktrein_fase2.png",
+ "uit": "docs/concept/sprites/spooktrein_fase2/icoon/m1",
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5: groene stoomgeest 3/5/4 (hoofdkleur groen), roestbruine wagon 7/6, grijs 2/1, lijn 15",
+  "vast": {
+   "181,243,182": 3,
+   "156,240,141": 5,
+   "114,215,121": 5,
+   "97,172,106": 5,
+   "70,126,75": 4,
+   "171,160,154": 2,
+   "160,132,106": 7,
+   "123,124,126": 1,
+   "118,90,67": 6,
+   "78,74,68": 6,
+   "54,49,34": 15,
+   "41,32,24": 15
+  }
+ },
+ "oy": 1,
+ "ox": 1,
+ "ogen": [
+  [
+   25,
+   10,
+   30,
+   14,
+   "donker"
+  ],
+  [
+   34,
+   10,
+   40,
+   14,
+   "donker"
+  ]
+ ]
+}

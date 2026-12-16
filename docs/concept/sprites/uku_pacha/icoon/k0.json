@@ -1,0 +1,9 @@
+{
+ "front": "docs/concept/sprites/uku_pacha/af/uku_pacha.png",
+ "model": "docs/concept/sprites/uku_pacha/icoon/gemini/h3_a.png",
+ "uit": "docs/concept/sprites/uku_pacha/icoon/k0",
+ "kleurcfg": {
+  "pal": 3,
+  "pal_reden": "pal3: blauwgrijze slang 4/5/6 (hoofdkleur), gele ogen 10, paarse bek 7, lijn 14/15"
+ }
+}

@@ -23,6 +23,8 @@ for oy in (0, 1):
         c = dict(cfg, oy=oy, ox=ox, uit=f'{U}/f{oy}{ox}')
         p = R + c['uit'] + '.json'; json.dump(c, open(p, 'w'), ensure_ascii=False, indent=1)
         r = subprocess.run(['python3', H_ + '/half_icoon.py', p], capture_output=True, text=True, cwd=R)
+        if r.returncode and 'AssertionError: (' in r.stderr:   # front 64 px breed/hoog: deze fase wordt 33 px, past niet in het icoon -> overslaan
+            os.remove(p); print(f'oy{oy} ox{ox}: past niet in 32 px, overgeslagen'); continue
         if r.returncode: sys.exit(r.stderr)
         os.remove(p)
         g = json.load(open(R + c['uit'] + '/gezicht.json'))

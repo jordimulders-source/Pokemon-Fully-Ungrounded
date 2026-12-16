@@ -1,0 +1,9 @@
+{
+ "front": "docs/concept/sprites/koningstiran/af/sapa_inca.png",
+ "model": "docs/concept/sprites/koningstiran/icoon/gemini/h_r3a.png",
+ "uit": "docs/concept/sprites/koningstiran/icoon/k0",
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5: bruin lijf 6/7 (hoofdkleur), gele buik 9/8, rode kuif en masker 10/13, paarse kuifrand 11/12"
+ }
+}

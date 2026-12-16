@@ -4568,3 +4568,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1062] - Iconen: Sunperor s6 (16 dec)
 - Jordi: "Verleng de staf zodat de vleugel die vast houdt en zorg dat de linker poot terugkomt en er iets van het kleurpatroon in de kroon terug komt" → s6: kroonpatroon uit de s5b-reductie, staf verlengd tot de vleugel, linker poot terug. Vel `icoon_pijplijn/sunperor_s6.png`.
+
+### [v0.0.1063] - Iconen: Sunperor s7 in af (16 dec)
+- Jordi over s6: "De kroon is minder goed geworden, de rest goed" → s7: kroon weer als s3b, staf tot de vleugel en linker poot uit s6; in `koningstiran/icoon/af/`.

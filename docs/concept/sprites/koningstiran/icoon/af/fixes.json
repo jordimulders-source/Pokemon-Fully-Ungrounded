@@ -1,2 +1,102 @@
-{"bron": "docs/concept/sprites/koningstiran/icoon/s3b/icon.png", "uit": "docs/concept/sprites/koningstiran/icoon/s3b_fix",
- "fixes": [[11,13,0,"Jordi: wit vlak tussen staf en hoofd, daar hoort niks"],[11,14,0,"idem"],[11,15,0,"idem"],[11,16,0,"idem"]]}
+{
+"bron": "docs/concept/sprites/koningstiran/icoon/s3b/icon.png",
+"uit": "docs/concept/sprites/koningstiran/icoon/s7",
+"fixes": [
+[
+11,
+13,
+0,
+"Jordi: wit vlak tussen staf en hoofd, daar hoort niks"
+],
+[
+11,
+14,
+0,
+"idem"
+],
+[
+11,
+15,
+0,
+"idem"
+],
+[
+11,
+16,
+0,
+"idem"
+],
+[
+8,
+17,
+15,
+"staf verlengd tot de vleugel, Jordi"
+],
+[
+9,
+17,
+8,
+"staf verlengd tot de vleugel, Jordi"
+],
+[
+8,
+18,
+15,
+"staf verlengd tot de vleugel, Jordi"
+],
+[
+9,
+18,
+8,
+"staf verlengd tot de vleugel, Jordi"
+],
+[
+8,
+19,
+15,
+"staf verlengd tot de vleugel, Jordi"
+],
+[
+9,
+19,
+8,
+"staf verlengd tot de vleugel, Jordi"
+],
+[
+12,
+28,
+15,
+"linker poot terug (zoals de rechter poot), Jordi"
+],
+[
+13,
+28,
+8,
+"linker poot terug (zoals de rechter poot), Jordi"
+],
+[
+14,
+28,
+15,
+"linker poot terug (zoals de rechter poot), Jordi"
+],
+[
+12,
+29,
+15,
+"linker poot terug (zoals de rechter poot), Jordi"
+],
+[
+13,
+29,
+15,
+"linker poot terug (zoals de rechter poot), Jordi"
+],
+[
+14,
+29,
+15,
+"linker poot terug (zoals de rechter poot), Jordi"
+]
+]
+}

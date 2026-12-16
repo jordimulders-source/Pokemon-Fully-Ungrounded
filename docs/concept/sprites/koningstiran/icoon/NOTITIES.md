@@ -25,3 +25,4 @@
 - Status na 5 rondes: vel aan Jordi. Vel `icoon_pijplijn/vel_sunperor_s.png` (model | nov_r4 | s4 | s5 | s5b). Keuze aan Jordi.
 - Jordi koos s3b ("S3b, alleen er zit nog een wit vlak tussen staf en hoofd, daar hoort gewoon niks te zitten"): ingesloten achtergrond tussen staf en kop werd wit; 4 pixels leeg → `af/`.
 - Jordi: "Ok we zijn er bijna. Verleng de staf zodat de vleugel die vast houdt en zorg dat de linker poot terugkomt en er iets van het kleurpatroon in de kroon terug komt" → s6 (`s6_fix.json`, alle pixels gelogd): kroon rij 4–11 uit s5b (zelfde reductie, kuifhoofdtint 13: oranje stralen links/rechts, rood midden, gele stippen), staf x8–9 rij 17–19 tot de vleugel, linker poot x12–14 rij 28–29 zoals de rechter. Wacht op Jordi; `af/` is nog s3b-fix.
+- Jordi over s6: "De kroon is minder goed geworden, de rest goed" → s7 (s3b-kroon, staf en linker poot uit s6) in `af/`.

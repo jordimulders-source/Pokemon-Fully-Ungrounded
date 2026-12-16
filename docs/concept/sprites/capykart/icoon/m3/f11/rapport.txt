@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/capykart/af/capykart.png 32x31 oy1 ox1 pal5 (pal5: capibara 7/13/6, kart rood 10, groen 5/4, blauw 11)

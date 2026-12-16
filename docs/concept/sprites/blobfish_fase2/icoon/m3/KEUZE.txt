@@ -1,0 +1,5 @@
+gekozen fase oy1 ox1  LET OP: niet elk gezichtsonderdeel is er; zie §3 (model of vak nalopen, niet tekenen)
+oy0 ox0: vak0 donker WEG (1 px), vak1 donker OK (1 px), vak2 donker OK (5 px)
+oy0 ox1: vak0 donker WEG (1 px), vak1 donker OK (1 px), vak2 donker OK (5 px)
+oy1 ox0: vak0 donker WEG (1 px), vak1 donker OK (1 px), vak2 donker OK (10 px)
+oy1 ox1: vak0 donker WEG (1 px), vak1 donker OK (1 px), vak2 donker OK (10 px)

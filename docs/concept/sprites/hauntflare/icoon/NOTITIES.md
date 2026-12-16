@@ -6,3 +6,7 @@
 4. Ring om de bol, vlammen rechtsboven en onder, klauwen.
 ## Palet
 pal0: roze 11/10, vlam 7/5/6.
+
+## m1 (16 dec, ICOON_WERKWIJZE; vervangt route 2)
+- Route: `front` (half_icoon via maak_varianten), model = `hauntflare/af/hauntflare.png`, kleurtabel uit `h1.json` (pal0).
+- Gezichtstabel: linkeroog wit met pupil → `pupil` [18,25,24,29]; rechteroog → `pupil` [30,25,37,29]; mond = open mond met kleur → geen vak (gewone reductie). Een vak `donker` om de hele mond gaf een zwart blok.

@@ -7,7 +7,8 @@ Per vak in "ogen" ([x0,y0,x1,y1,modus] in frontcoördinaten):
   donker/licht/meest  -> OK als er minstens 1 icoonpixel uit het vak komt;
   glans/pupil         -> OK als er minstens 2 icoonpixels met 2 verschillende kleuren uit het vak komen
                          (oog + glans, of oogwit + pupil); anders "glans/pupil weg" (mag: dan blijft het oog één kleur).
-Keuze: eerst de fase waarin alle vakken OK zijn, dan de meeste gezichtspixels, dan de fase uit de config.
+Keuze: eerst de fase waarin alle vakken OK zijn, dan de fase waarin het kleinste oog het grootst is (beide ogen leesbaar;
+ogen = alle vakken behalve het laatste als er 3 of meer zijn: zet de mond dus als laatste), dan de fase uit de config.
 Uitvoer: <uit>/f<oy><ox>/ (alle fasen), <uit>/icon.png + icon_anim.gif (gekozen fase), <uit>/KEUZE.txt,
 <uit>/varianten_8x.png (front | 4 fasen, gekozen fase met kader)."""
 import os, sys, json, shutil, subprocess
@@ -31,7 +32,8 @@ for oy in (0, 1):
             oord.append((ok, len(px)))
         res.append(((oy, ox), oord, c['uit']))
 start = (cfg.get('oy', 0), cfg.get('ox', 0))
-best = max(res, key=lambda t: (all(o for o, _ in t[1]), sum(n for _, n in t[1]), t[0] == start))
+ogen_i = list(range(len(vakken) - 1)) if len(vakken) > 2 else list(range(len(vakken)))   # bij 3+ vakken is het laatste de mond
+best = max(res, key=lambda t: (all(o for o, _ in t[1]), min([t[1][k][1] for k in ogen_i] or [0]), t[0] == start))
 for f in ('icon.png', 'icon_anim.gif', 'rapport.txt', 'gezicht.json'):
     shutil.copy(R + best[2] + '/' + f, R + U + '/' + f)
 regels = [f"gekozen fase oy{best[0][0]} ox{best[0][1]}" + ('' if all(o for o, _ in best[1]) else '  LET OP: niet elk gezichtsonderdeel is er; zie §3 (model of vak nalopen, niet tekenen)')]

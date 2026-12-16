@@ -1,6 +1,6 @@
 # Wachtrij iconen (gegenereerd door `wachtrij.py`; opnieuw draaien na elk afgerond gesprek)
 
-137 soorten; af: 41; open: 96 in 18 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
+137 soorten; af: 42; open: 95 in 18 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
 
 | Gesprek | Nr | Lijn | Soort | Front | Front h | Icoon h | Vorm | Route | Houding | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -45,6 +45,7 @@
 | – | 130 | DJ Rotom | DJ Rotom | `dj_rotom/af/dj_rotom.png` | 56 | 23 | massief (0.58) | front | zelfde | af |
 | – | 131 | Pacha-kwartet | Regiaqua | `regiaqua/af/regiaqua.png` | 50 | 22 | massief (0.58) | front | zelfde | af |
 | – | 132 | Pacha-kwartet | Regicosmo | `regicosmo/af/regicosmo.png` | 46 | 21 | slank (0.49) | front | zelfde | af |
+| – | 135 | Yakuray | Yakuray | `uku_pacha/af/uku_pacha.png` | 62 | 24 | massief (0.62) | kijkhoek: slang (model vast) | zelfde | af |
 | 2 | 3 | Olinguito-lijn | Bandolingo | `olinguito_v2/af/olinguito.png` | 60 | 24 | slank (0.45) | kijkhoek: viervoeter | zelfde | open |
 | 2 | 4 | Olinguito-lijn | Coathief | `coathief/af/coathief.png` | 62 | 24 | slank (0.39) | kijkhoek: viervoeter | zelfde | open |
 | 2 | 5 | Olinguito-lijn | Vigiloot | `wasbeer/af/wasbeer.png` | 61 | 24 | slank (0.52) | kijkhoek: rechtop | zelfde | open |
@@ -139,5 +140,4 @@
 | 18 | 129 | Hitmonchan (regional) | Hitmonchan (regional) | `hitmonchan_regional/af/hitmonchan_regional.png` | 64 | 25 | slank (0.52) | kijkhoek: rechtop | zelfde | open |
 | 18 | 133 | Pacha-kwartet | Kunturay | `hanan_pacha/af/hanan_pacha.png` | 64 | 25 | slank (0.45) | kijkhoek: zwevend | zelfde | open |
 | 18 | 134 | Pacha-kwartet | Pumakay | `kay_pacha/af/kay_pacha.png` | 62 | 24 | slank (0.53) | kijkhoek: viervoeter | zelfde | open |
-| 18 | 135 | Yakuray | Yakuray | `uku_pacha/af/uku_pacha.png` | 62 | 24 | massief (0.62) | kijkhoek: slang (model vast) | zelfde | open |
 | 18 | 136 | Mamallpa | Mamallpa | `pachamama/af/pachamama.png` | 54 | 22 | massief (0.57) | kijkhoek: rechtop | zelfde | open |

@@ -14,3 +14,4 @@
 
 ## k5–k7 (16 dec)
 - Jordi over k4: "Rechterkop is te vroeg afgekapt en die linker is ook nog niet in verhouding" (§0 nr. 21). Geprobeerd: k5 `verdik` uit, k6/k7 `donker_deel` 0.75 (met/zonder verdikken). Geen van drie lost het op: bij k=2 van een 52 px breed model blijven van beide koppen alleen oog en een stukje snuit over; de linkerkop verliest zijn lange kaak en open bek, de rechterkop zijn lange snuit. **Status: vastgelopen** (7 rondes, boven de grens van 5). Jordi beslist: nieuw kijkhoekmodel (koppen groter en verder uit elkaar) of parkeren.
+- Jordi: "K5 is het netst, doordat de binnenlijnen er nog zijn. Ik weet dat ik die eerder afkeurde, maar hij is beter dan de rest" → k5 af (status vastgelopen vervalt).

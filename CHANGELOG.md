@@ -4552,3 +4552,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1057] - Iconen: Rowmate, Wagogogon, Regiaqua, Lunacrim af; Yakuray vastgelopen (16 dec)
 - Jordi akkoord op het vel na de reparaties; Lunacrim: "Rechtse lunacrim" (m5, grijze schaduwkant). In `icoon/af/`: Rowmate m3, Wagogogon m3, Regiaqua m5, Lunacrim m5. Wachtrij: 41 af.
 - Jordi over Yakuray k4: "Rechterkop is te vroeg afgekapt en die linker is ook nog niet in verhouding" → ICOON_WERKWIJZE §0 nr. 21. k5–k7 (verdikken uit, donker_deel 0.75) hielpen niet; vastgelopen, keuze bij Jordi.
+
+### [v0.0.1058] - Iconen: Yakuray af (16 dec)
+- Jordi: "K5 is het netst, doordat de binnenlijnen er nog zijn. Ik weet dat ik die eerder afkeurde, maar hij is beter dan de rest" → Yakuray k5 (verdikken uit) in `icoon/af/`. Wachtrij: 42 af. Geparkeerd voor een nieuw gesprek: Curiqui, Sunperor.

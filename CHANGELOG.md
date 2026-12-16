@@ -4556,3 +4556,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1058] - Iconen: Curiqui af, Sunperor opnieuw (16 dec)
 - Jordi: "K3 curiqui." → `nachtaap_fase3/icoon/af/` (k3, kijkhoek h_r2b, o_naar_icoon) + BRON.md; wachtrij bijgewerkt.
 - Sunperor: Jordi's punten in ICOON_WERKWIJZE §0 nr. 19. From scratch op h_r3a: s1–s2 (lagere `donker_deel`, k 2,3): binnenlijnen terug (0,10–0,13), lijf nog effen. Jordi wijst nov_r4 aan als dichtst bij; welke onderdelen van die methode gelden is open (botst met §0 nr. 1, 2, 5, 14).
+
+### [v0.0.1059] - Iconen: Sunperor s3–s5 (16 dec)
+- Na Jordi's punt over effen vlakken: kleurladder per deel (lijf 6/14, buik 9/8, kuif 13/10, rand 12/11, snavel 2/1). Keurder: s5 5,5, s5b 5, s4 5, s4b 4,5; geen haalt B, oog en masker zwak; nov_r4 blijft beter in gezicht en kuifrand. Vastgelopen na 5 rondes; vel `icoon_pijplijn/vel_sunperor_s.png`.

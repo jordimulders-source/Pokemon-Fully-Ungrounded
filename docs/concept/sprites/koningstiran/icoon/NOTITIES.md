@@ -18,3 +18,8 @@
 - Jordi: "Sunperor heel raar. Meermaals niet het juiste model gebruikt. Daarna heel vaak een vlek zonder belijning. Elke keer de methode fout. Doe die from scratch met het model dat niet de front sprite is."
 - s1/s1b: `donker_deel` 0,34/0,25 (binnenlijn van 1 natief px telt bij k 2,67); s2/s2b/s2c: k 2,3 (h 26), met/zonder verdikken. Binnenlijnen 0,10–0,13 (was 0,017), maar lijf nog één effen bruin vlak.
 - Jordi daarna: "Nov_r4 komt nog het dichtst in de buurt qua methode, de rest is gewoon alelmaal effen vlekken." r4 = front in delen, kop 1,25/1,45 en kroon 1,05 apart geschaald, elk deel omlijnd, lijf 14, gezicht per pixel gezet. Botst deels met §0 nr. 1, 2, 5 en 14 → vraag aan Jordi welke delen van r4 gelden.
+
+## s3–s5 (16 dec)
+- Jordi: "Ja want je was weer bezig met effen vlakken maken zonder lijnen, dat was toch niet de afgesproken methode?" Klopt: s1–s2 gebruikten de k3-kleurtabel (alle lijfbruinen op 6). s3: ladder per deel (lijf 6/14, buik 9/8, kuif 13/10, rand 12/11). s4: alleen de donkerste lijftint op 14.
+- Keurder ronde 4: s4 5, s4b 4,5 (kuif en masker één rood vlak, snavel witte klodder, oog weg). s5: kuifhoofdtint 13, snavel grijs 2/1. Keurder ronde 5: s5 5,5, s5b 5, s4 5; geen haalt B (gezicht klein, oog zwak); r4 blijft beter in gezicht en kuifrand.
+- **Status: vastgelopen na 5 rondes.** Vel `icoon_pijplijn/vel_sunperor_s.png` (model | nov_r4 | s4 | s5 | s5b). Keuze aan Jordi.

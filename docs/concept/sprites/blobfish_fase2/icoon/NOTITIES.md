@@ -1,0 +1,11 @@
+# Blobble-icoon (route 2, 16 dec; §0 nr. 42)
+
+## Onmisbare kenmerken (stap 1)
+1. Ingezakte roze "pudding"-kop als koepel, licht linksboven, schaduw rechtsonder.
+2. Twee kleine zwarte ogen (front 2x2 px, links (14,30), rechts (29,31)), 1-op-1.
+3. De hangende neus/mond (blobvis-frons) midden onder de ogen: donkere lijnen in een omgekeerde U met de neus erboven.
+4. Twee gesmolten lagen eronder in rood/bordeaux.
+Daarnaast (mag eenvoudig): het vinnetje rechts.
+
+## Palet
+pal0 (hoofdkleur roze 11/10 + rood 6), zelfde als eerder gekozen.

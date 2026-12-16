@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/cuyby_evo/ronde6/anim_front.png 24x22 oy0 ox0 pal3 (pal3 (zoals het Cuyby-icoon): blonde vacht 11/12/9, witte snuit 3/2, roze neus 7, donkere ooglap 14/15, lijn 15)

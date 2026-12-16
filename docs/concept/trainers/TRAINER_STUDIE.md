@@ -63,7 +63,35 @@ Style: dark outline (black and darker shades of each color), flat cel shading wi
 AVOID: Gen 4/Gen 5 DS trainer sprites, modern anime illustration, chibi proportions, a bust or half-body portrait, background scenery, text.
 ```
 
-## 7. Open (voor Jordi)
-- **Aangepaste Emerald-versies:** via Gemini met de Emerald-sprite als bijlage, of passen wij de pixels zelf aan (kleur, kledingstuk, rekwisiet)? GEMINI.md zegt "geen bijlage" voor nieuwe ontwerpen; voor een aanpassing ligt een bijlage voor de hand.
-- **Overworld:** elke nieuwe trainer heeft ook een 16×32-overworldsprite nodig (`docs/lessen/OVERWORLD_WERKWIJZE.md`); volgens de regel "frontsprite eerst" pas later?
-- Welke klassen eerst.
+## 7. Overworldsprite (mens, NPC)
+Gemeten op 22 mensen in `graphics/object_events/pics/people/` (vel `studie/overworld_8_npcs.png`, 5×).
+- **Formaat:** 144×32 = 9 frames van 16×32: 0 voor, 1 achter, 2 links (stil), 3–4 voor lopen, 5–6 achter lopen, 7–8 links lopen (rechts = gespiegeld links). Regel `-mwidth 2 -mheight 4` in `spritesheet_rules.mk` (GRAPHICS.md).
+- **Figuur:** ±20 px hoog (19–21), 14–16 breed, voeten op y 30, boven 10–12 px leeg. **Kop ±de helft van de figuur** (±10 px): veel chibi'er dan de front.
+- **Gezicht** voor: 2 ogen van 1×2 px, geen mond of 1 px; opzij 1 oog. Achter: alleen haar/hoofddeksel.
+- **Lopen:** lijf blijft staan, alleen de benen wisselen (1–2 px), soms 1 px op en neer.
+- **Kleur: gedeelde paletten.** Mensen gebruiken een van 8 gedeelde NPC-paletten (`OBJ_EVENT_PAL_TAG_NPC_1–4`, `_BLUE`, `_GREEN`, `_PINK`, `_WHITE`; NPC_1 het meest, 65×). De kleuren wijken daardoor vaak af van de front (Emerald-Hiker: bruine hoed op de front, roze op de overworld). Herkenning zit in **de vorm van het hoofddeksel/haar en de hoofdkleur**, niet in details. Een eigen palet kan (zie Brock in GRAPHICS.md) maar kost een paletslot.
+- 11–15 kleuren, donkere omlijning (zwart en donkere tinten), 1 schaduwtint per kleur.
+
+## 8. Besluiten (Jordi, 16 dec)
+- **Aangepaste Emerald-versies:** "in eerste instantie Gemini" (met de Emerald-sprite als bijlage).
+- **Overworld:** "beide tegelijkertijd bij voorkeur": front en overworld samen maken, niet eerst alle fronts.
+- **Welke trainers eerst:** "nog niet besloten".
+
+## 9. Werkwijze per trainer (voorstel)
+1. **Nieuw Gemini-gesprek, prompt A (front)**, zie het sjabloon in §6. Bij een aangepaste Emerald-trainer: de Emerald-front op 8× als bijlage + "keep everything the same except: …".
+2. **Zelfde gesprek, meteen erna prompt B (overworld)**: Gemini heeft zijn eigen front dan als referentie. Beide prompts staan samen in de chat, zodat Jordi ze achter elkaar kan plakken.
+3. Jordi kiest; overnemen zoals bij Pokémon (GEMINI.md, OVERWORLD_WERKWIJZE stap 3: natief raster, exacte reductie, opschonen), palet van de overworld = een gedeeld NPC-palet waar het past.
+
+### Sjabloon prompt B (overworld)
+```
+Now draw the overworld walking sprite of this same trainer, in the exact style of the Pokémon Emerald / FireRed overworld NPC sprites (Game Boy Advance).
+Nine frames, each in its own 16×32 pixel box, side by side on one baseline: 1 facing down (front), 2 facing up (back), 3 facing left (side view), then two walking frames for each direction (down, up, left) where only the legs change.
+The figure is about 20 pixels tall with feet at the bottom of the box; very chibi: the head is about half of the figure. Keep the same [hoofddeksel/haar], the same main colors and the same [rekwisiet als het meeloopt].
+Face: two eyes of 1×2 dark pixels, no or a 1-pixel mouth; side view shows one eye; back view shows only hair/headwear.
+Dark outline (black and darker shades), flat colors with one shade each. Show it enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no text.
+AVOID: HeartGold/SoulSilver or Gen 4/5 overworld style, realistic proportions, more than nine frames.
+```
+
+## 10. Open
+- Welke trainers/klassen eerst (Jordi: nog niet besloten).
+- Overworld-voorbeeld als bijlage (bv. de Emerald-overworld van dezelfde klasse)? Nog niet getest; eerst zonder proberen.

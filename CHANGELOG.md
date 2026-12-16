@@ -4541,3 +4541,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Jordi: "We gaan trainers ontwerpen. Ik wil een combinatie van al bestaande trainersprites uit emerald, aangepaste versies ervan en original content. Voordat we beginnen, maak een studie van hoe trainers eruit zien, zodat jij dalijk mooie gepaste prompts voor Gemini kan maken."
 - `docs/concept/trainers/TRAINER_STUDIE.md`: 99 Emerald-frontsprites gemeten en bekeken (64×64, 13–15 kleuren, figuur ±40×59, voeten op rij 62, kinderen kleiner (44–52 hoog), ±5 koppen bij volwassenen, pose = beroepsgebaar, lijn half zwart/half selout, vaste huidramp, ogen van 2–3 px). Gevolgen voor Gemini-prompts + sjabloon; open punten voor Jordi (aangepaste versies met of zonder bijlage, overworld, volgorde).
 - Vellen en metingen in `docs/concept/trainers/studie/`. Verwijzing in `docs/lessen/GRAPHICS.md`.
+
+### [v0.0.1056] - Trainers: besluiten + overworldstudie (16 dec)
+- Jordi: aangepaste versies "in eerste instantie Gemini"; overworld en front "beide tegelijkertijd bij voorkeur"; welke trainers eerst "nog niet besloten".
+- TRAINER_STUDIE §7–10: overworldsprites van mensen gemeten (9 frames van 16×32, figuur ±20 px, kop ±de helft, gedeelde NPC-paletten, dus kleuren wijken vaak af van de front), besluiten, werkwijze per trainer (één Gemini-gesprek: prompt A front, meteen erna prompt B overworld) en sjabloon voor prompt B. Vel `studie/overworld_8_npcs.png`.

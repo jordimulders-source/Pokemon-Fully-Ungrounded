@@ -4565,3 +4565,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1061] - Iconen: Sunperor af (16 dec)
 - Jordi: "S3b, alleen er zit nog een wit vlak tussen staf en hoofd, daar hoort gewoon niks te zitten" → s3b met 4 pixelfixes (ingesloten achtergrond, x11 rij 13–16 leeg) in `koningstiran/icoon/af/`. Wachtrij bijgewerkt.
+
+### [v0.0.1062] - Iconen: Sunperor s6 (16 dec)
+- Jordi: "Verleng de staf zodat de vleugel die vast houdt en zorg dat de linker poot terugkomt en er iets van het kleurpatroon in de kroon terug komt" → s6: kroonpatroon uit de s5b-reductie, staf verlengd tot de vleugel, linker poot terug. Vel `icoon_pijplijn/sunperor_s6.png`.

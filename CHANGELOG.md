@@ -4558,3 +4558,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1059] - Iconen: eerst zonder Gemini (16 dec)
 - Jordi: "Noteer dat we gaan proberen zoveel mogelijk zonder Gemini te doen eerst" → ICOON_WERKWIJZE §5 en de plakopdracht in §9.
+
+### [v0.0.1060] - Iconen: Curiqui en Sunperor, nieuwe modellen nodig (16 dec)
+- Jordi: "Curiqui en Sunperor iconen maken. Let op de juiste aanpak en de definitie in de iconen." Branch `claude/adoring-hawking-6qw51g` gemerged.
+- Curiqui k5 (o_naar_icoon, exacte 2×) en m1 (natief raster → half_icoon via maak_varianten, oogvakken `licht`): kop verwassen, masker en spiraal weg; masker/ogen/snuit zijn in het model 1–2 px dunne lijnen.
+- Sunperor: model h_r3a vraagt factor 2,6 (geen hele factor), daardoor geen binnenlijnen (0,017 tegen 0,16 in-game) en oog = lijfschaduw.
+- Prompts voor nieuwe kijkhoekmodellen (gelijk aan h_r2b/h_r3a + gezicht uit grote vlakken in pixels + figuur op 2× icoonmaat voor een exacte 2×2-reductie): `icoon_pijplijn/prompts/CURIQUI_SUNPEROR_16dec.md`. Geldt als proef (§7) op deze 2 soorten.

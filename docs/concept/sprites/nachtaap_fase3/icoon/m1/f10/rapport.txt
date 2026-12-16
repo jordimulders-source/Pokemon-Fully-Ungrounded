@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/nachtaap_fase3/icoon/m1/model.png 27x21 oy1 ox0 pal2 (pal2: lavendelblauw lijf 5/4 (hoofdkleur), witte strepen en maan 3, roze snuit 12, cyaan oog en gloed licht (3/5; pal2 heeft geen cyaan), masker en lijn 15)

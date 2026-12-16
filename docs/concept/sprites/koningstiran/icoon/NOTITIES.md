@@ -11,3 +11,8 @@
 
 ## Geparkeerd (16 dec)
 - Jordi: "Curiqui en sunperor even parkeren. Die hebben wss een andere aanpak nodig. Ronde 3 voor curiqui is wel best aardig. Ga ik in een nieuw gesprek mee verder".
+
+## 16 dec, tweede gesprek
+- Jordi: "Curiqui en Sunperor iconen maken. Let op de juiste aanpak en de definitie in de iconen."
+- Oorzaak gebrek aan definitie: model h_r3a is 62 natieve px hoog, icoon 24 → factor 2,6; bij een niet-hele factor vallen binnenlijnen weg (k3: binnenlijnen 0,017, in-game 0,16) en de oogtint is dezelfde als de lijfschaduw. Een exacte 2× gaat niet (31 px hoog, doel 24).
+- Volgende stap: nieuw kijkhoekmodel op 2× icoonmaat (±48 px hoog) met het gezicht uit grote vlakken: `icoon_pijplijn/prompts/CURIQUI_SUNPEROR_16dec.md`. Wacht op Jordi (Gemini).

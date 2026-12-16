@@ -1,0 +1,17 @@
+{
+ "model": "docs/concept/sprites/nachtaap_fase3/icoon/m1/model.png",
+ "uit": "docs/concept/sprites/nachtaap_fase3/icoon/m1",
+ "kleurcfg": {
+  "pal": 2,
+  "pal_reden": "pal2: lavendelblauw lijf 5/4 (hoofdkleur), witte strepen en maan 3, roze snuit 12, cyaan oog en gloed licht (3/5; pal2 heeft geen cyaan), masker en lijn 15",
+  "vast": {
+   "252,255,250": 3, "232,240,247": 3, "209,216,239": 3, "203,232,238": 3, "172,230,233": 3,
+   "185,193,217": 5, "165,173,220": 5, "164,171,201": 5, "143,153,206": 5,
+   "141,146,183": 4, "122,129,181": 4, "101,104,158": 4, "91,91,121": 4, "82,85,134": 4,
+   "81,191,191": 5, "54,143,152": 5,
+   "211,155,179": 12, "133,90,116": 12,
+   "56,54,96": 15, "49,40,64": 15, "27,21,44": 15
+  }
+ },
+ "ogen": [[6, 42, 9, 45, "licht"], [13, 43, 16, 45, "licht"]]
+}

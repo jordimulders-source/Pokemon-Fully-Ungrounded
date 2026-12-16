@@ -72,6 +72,17 @@ Gemeten op 22 mensen in `graphics/object_events/pics/people/` (vel `studie/overw
 - **Kleur: gedeelde paletten.** Mensen gebruiken een van 8 gedeelde NPC-paletten (`OBJ_EVENT_PAL_TAG_NPC_1–4`, `_BLUE`, `_GREEN`, `_PINK`, `_WHITE`; NPC_1 het meest, 65×). De kleuren wijken daardoor vaak af van de front (Emerald-Hiker: bruine hoed op de front, roze op de overworld). Herkenning zit in **de vorm van het hoofddeksel/haar en de hoofdkleur**, niet in details. Een eigen palet kan (zie Brock in GRAPHICS.md) maar kost een paletslot.
 - 11–15 kleuren, donkere omlijning (zwart en donkere tinten), 1 schaduwtint per kleur.
 
+## 7b. Front naast overworld (16 dec)
+Jordi: "Vergelijk de frontsprites met de overworlds." 31 klassen die in de repo zowel een front als een overworld hebben: `studie/front_vs_overworld_1.png` en `_2.png` (front 3×, overworld voor/achter/opzij 6×; script `studie/vgl.py`).
+- **In Emerald horen ze vaak maar los bij elkaar.** Ongeveer de helft past echt: Youngster, Lass, Bug Catcher, Camper/Picnicker (groene pet), Gentleman, Black Belt, Psychic, Sailor, School Kid, Tubers, Swimmers, Expert F, Steven. De rest is een hergebruikte algemene NPC of wijkt in kleur af: Hiker (roze hoed), Fisherman (rode pet), Beauty (groen haar), Hex Maniac (zonder heksenhoed), Cooltrainers (paars haar in plaats van groen), Rich Boy, Ninja Boy, Pokéfans, Running Triathlete. Oorzaak: gedeelde NPC-paletten en hergebruik.
+- **Wat meegaat als het past:** (1) vorm en kleur van haar/hoofddeksel (het belangrijkste: pet, strohoed, hoofdband, zwemmuts, punthaar); (2) één hoofdkleur van de kleding; (3) wat aan het lijf vastzit: baard, bril, zwemband, sjerp, matrozenkraag.
+- **Wat nooit meegaat:** de pose (overworld staat altijd recht met armen langs het lijf), losse rekwisieten in de hand (net, hengel, stok, Poké Ball, gitaar, kooi), schoenen en kleine details. Uitzondering: de fiets, want die rijdt mee.
+- **Bouw en leeftijd:** de overworld zegt bijna niets over leeftijd (Youngster 19 px, volwassenen 20–21); alleen dik/breed komt mee (Hiker 16 breed). Kinderen klein maken op de front, niet op de overworld.
+- **Gevolg voor ons:** onze eigen trainers mogen strakker passen dan Emerald (hun eigen front erbij laten maken); bij een gedeeld NPC-palet blijft kleurafwijking onvermijdelijk, tenzij de trainer een eigen palet krijgt.
+
+## 7c. Alles op één vel uit Gemini? (Jordi, 16 dec: "Idealiter zou ik een vel van Gemini willen met alles in 1 keer, maar weet niet of die dat kan")
+Nog niet getest. Verwachting: één beeld met twee schalen (64×64 en 16×32) is het lastigst voor Gemini. Het risico is dat hij beide op dezelfde pixelgrootte tekent, of de overworld als verkleinde front zonder echte chibi-kop. Wat helpt: (1) noemen dat elke spritepixel in het hele vel even groot is (dan is het natieve raster terug te halen); (2) alleen de 3 stilstaande aanzichten vragen, want de loopframes zijn alleen benen en die maken we zelf (OVERWORLD_WERKWIJZE stap 5); (3) een vaste indeling (links de front, rechts de drie aanzichten op een basislijn). Test: Emerald-Bug Catcher als bijlage (`studie/test_bug_catcher_8x.png`), zodat het resultaat te vergelijken is met de echte Emerald-overworld. Prompt: `PROMPTS.md` → T1.
+
 ## 8. Besluiten (Jordi, 16 dec)
 - **Aangepaste Emerald-versies:** "in eerste instantie Gemini" (met de Emerald-sprite als bijlage).
 - **Overworld:** "beide tegelijkertijd bij voorkeur": front en overworld samen maken, niet eerst alle fronts.

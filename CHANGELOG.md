@@ -4545,3 +4545,8 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1056] - Trainers: besluiten + overworldstudie (16 dec)
 - Jordi: aangepaste versies "in eerste instantie Gemini"; overworld en front "beide tegelijkertijd bij voorkeur"; welke trainers eerst "nog niet besloten".
 - TRAINER_STUDIE §7–10: overworldsprites van mensen gemeten (9 frames van 16×32, figuur ±20 px, kop ±de helft, gedeelde NPC-paletten, dus kleuren wijken vaak af van de front), besluiten, werkwijze per trainer (één Gemini-gesprek: prompt A front, meteen erna prompt B overworld) en sjabloon voor prompt B. Vel `studie/overworld_8_npcs.png`.
+
+### [v0.0.1057] - Trainers: front naast overworld + test "alles op één vel" (16 dec)
+- Jordi: "Vergelijk de frontsprites met de overworlds. Idealiter zou ik een vel van Gemini willen met alles in 1 keer, maar weet niet of die dat kan."
+- TRAINER_STUDIE §7b: 31 klassen front naast overworld (`studie/front_vs_overworld_1/2.png`). In Emerald past ongeveer de helft echt; mee gaan haar/hoofddeksel, één kledingkleur en wat aan het lijf vastzit; pose, losse rekwisieten en leeftijd niet.
+- §7c + `PROMPTS.md` T1: testprompt voor één vel (front + 3 overworld-aanzichten, loopframes maken we zelf), met de Emerald-Bug Catcher als bijlage.

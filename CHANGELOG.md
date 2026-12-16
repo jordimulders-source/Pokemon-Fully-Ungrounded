@@ -4570,3 +4570,4 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Zonder Gemini (§5): Solclipse, Dustly, Gengas, Cuychu ronde 1 (`<soort>/icoon/m*`).
 - Jordi over Solclipse: "Oy0 ox0 alles ok is de beste en sindsdien wordt elke versie daarna steeds slechter" → ICOON_WERKWIJZE §0 nr. 22; Solclipse m5 = m1 in fase oy0 ox0.
 - Keurder: Solclipse m5, Dustly m5, Gengas m1 en Cuychu m2 kandidaat (alle 6/10; Cuychu na één reparatie: ooglap 49,41,57 → 14, zodat het oog zichtbaar wordt). Vel: `icoon_pijplijn/vel_jordi_16dec_d.png`.
+- Jordi: "Toon de diverse rondes van de pokemon. Jij kan dat niet betrouwbaar kiezen welke de beste is" → ICOON_WERKWIJZE §0 nr. 23; vellen `icoon_pijplijn/rondes_{solclipse,dustly,gengas,cuychu}_16dec.png` (alle rondes, alle fasen).

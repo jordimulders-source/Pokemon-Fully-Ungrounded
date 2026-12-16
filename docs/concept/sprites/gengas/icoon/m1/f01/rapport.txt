@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/gengas/icoon/model/gengas_transparant.png 31x32 oy0 ox1 pal0 (pal0 (zoals Hauntflare, zelfde lijn): wijnrood lijf roze 11/10 met schaduw 14 (geen wijnrood in de paletten), rode ogen 11/6, tanden 3/2, rotsen grijs 1/14, lijn 15. Model = front met de cyaan achtergrond transparant gemaakt)

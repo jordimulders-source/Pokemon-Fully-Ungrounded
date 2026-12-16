@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/dustly/af/dustly.png 21x21 oy0 ox0 pal0 (pal0 (zoals Hauntflare): roze stofwolk 11/10, donkere kern grijs 1/14 (geen mauve in de paletten, zoals de oude Dustly-icoon), oogwit 3, lijn 15)

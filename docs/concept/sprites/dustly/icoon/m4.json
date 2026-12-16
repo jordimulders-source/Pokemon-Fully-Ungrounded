@@ -1,0 +1,39 @@
+{
+ "model": "docs/concept/sprites/dustly/af/dustly.png",
+ "uit": "docs/concept/sprites/dustly/icoon/m4",
+ "kleurcfg": {
+  "pal": 2,
+  "pal_reden": "pal2: stofwolk lila 12 met magenta rand 13, kern paars 11 met donker magenta 13 (geen mauve; kern niet grijs), oogwit 3, lijn 15",
+  "vast": {
+   "248,244,248": 3,
+   "224,214,222": 3,
+   "255,196,148": 12,
+   "244,158,192": 12,
+   "214,133,165": 12,
+   "232,96,122": 13,
+   "157,91,117": 11,
+   "100,55,82": 13,
+   "68,37,58": 15,
+   "36,20,32": 15
+  }
+ },
+ "ogen": [
+  [
+   14,
+   27,
+   17,
+   32,
+   "pupil"
+  ],
+  [
+   21,
+   27,
+   28,
+   33,
+   "pupil"
+  ]
+ ],
+ "geen_lijn": [
+  "68,37,58"
+ ]
+}

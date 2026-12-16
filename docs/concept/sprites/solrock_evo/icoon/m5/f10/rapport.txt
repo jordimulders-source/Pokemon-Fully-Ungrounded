@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/solrock_evo/af/solrock_evo.png 31x31 oy1 ox0 pal0 (pal0 (zoals Solrock): stenen bol en stralen grijs 2/1/14, gouden randen 4/5, oranje plaat 5/7/6, rode ogen 6, lijn 15)

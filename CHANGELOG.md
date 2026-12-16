@@ -4564,3 +4564,8 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Curiqui k5 (o_naar_icoon, exacte 2×) en m1 (natief raster → half_icoon via maak_varianten, oogvakken `licht`): kop verwassen, masker en spiraal weg; masker/ogen/snuit zijn in het model 1–2 px dunne lijnen.
 - Sunperor: model h_r3a vraagt factor 2,6 (geen hele factor), daardoor geen binnenlijnen (0,017 tegen 0,16 in-game) en oog = lijfschaduw.
 - Prompts voor nieuwe kijkhoekmodellen (gelijk aan h_r2b/h_r3a + gezicht uit grote vlakken in pixels + figuur op 2× icoonmaat voor een exacte 2×2-reductie): `icoon_pijplijn/prompts/CURIQUI_SUNPEROR_16dec.md`. Geldt als proef (§7) op deze 2 soorten.
+
+### [v0.0.1061] - Iconen: wachtrij-routes hersteld, batch zonder Gemini gestart (16 dec)
+- `wachtrij.py`: de lijsten voor route 1, voorwerp, rond, draai en de lijnen stonden nog op de nummers van 28 nov; door de later toegevoegde soorten (Tillegs, Harvestilt, Stellet, Supernyx, Singulord) kregen o.a. Mr. Prime, Jynx, Dustly, Solclipse en Volugo ten onrechte route 1. Nu via de namen; Solclipse = `front`, Dustly = `rond`.
+- Zonder Gemini (§5): Solclipse, Dustly, Gengas, Cuychu ronde 1 (`<soort>/icoon/m*`).
+- Jordi over Solclipse: "Oy0 ox0 alles ok is de beste en sindsdien wordt elke versie daarna steeds slechter" → ICOON_WERKWIJZE §0 nr. 22; Solclipse m5 = m1 in fase oy0 ox0.

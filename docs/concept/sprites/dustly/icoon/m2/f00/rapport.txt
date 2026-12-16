@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/dustly/af/dustly.png 21x21 oy0 ox0 pal2 (pal2: stofwolk lila 12 met magenta rand 13, kern paars 11/14, oogwit 3, lijn 15)

@@ -4,7 +4,7 @@ gezichtsonderdeel uit de GEZICHT-tabel (config "ogen") zijn opbouw houdt. Niets 
 python3 docs/concept/sprites/icoon_pijplijn/maak_varianten.py <config.json>      (vanuit de repo-root)
 
 Per vak in "ogen" ([x0,y0,x1,y1,modus] in frontcoördinaten):
-  donker/licht/meest  -> OK als er minstens 1 icoonpixel uit het vak komt;
+  donker/licht/meest  -> OK als er minstens 1 icoonpixel uit het vak komt (donker: index 14 of 15);
   glans/pupil         -> OK als er minstens 2 icoonpixels met 2 verschillende kleuren uit het vak komen
                          (oog + glans, of oogwit + pupil); anders "glans/pupil weg" (mag: dan blijft het oog één kleur).
   altijd              -> minstens één pixel van het vak ligt los van de buitenomtrek (anders niet leesbaar).
@@ -38,6 +38,7 @@ for oy in (0, 1):
             px = g.get(str(k), []); kl = {q[2] for q in px}
             ok = len(px) >= 1 if v[4] not in ('glans', 'pupil') else (len(px) >= 2 and len(kl) >= 2)
             ok = ok and any(los(q[0], q[1]) for q in px)   # tegen de omtrek geplakt = niet leesbaar (keurder 16 dec)
+            if v[4] == 'donker': ok = ok and any(q[2] in (14, 15) for q in px)   # donker vak dat roze/zalm oplevert is weg (keurder ronde 3)
             oord.append((ok, len(px)))
         res.append(((oy, ox), oord, c['uit']))
 start = (cfg.get('oy', 0), cfg.get('ox', 0))

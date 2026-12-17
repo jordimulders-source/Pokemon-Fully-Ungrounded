@@ -13,3 +13,4 @@
 ## Front als model (16 dec, §0 nr. 24)
 - Ronde f1: front `docs/concept/sprites/olinguito_v2/af/olinguito.png` via maak_varianten, pal2, gezichtsvakken zie `f1.json`.
 - f2: lijf 107,84,66/106,70,48 → 6 en poten 142,79,88 → 7 (f1: lijf grijs, rode vlekjes op de poten). f3: 158,111,71 → 7 (f2 te effen, §0 nr. 18).
+- Jordi: "Bandolingo linksboven" → af (f1, fase oy0 ox0).

@@ -1,0 +1,45 @@
+{
+ "model": "docs/concept/sprites/wasbeer/af/wasbeer.png",
+ "uit": "docs/concept/sprites/wasbeer/icoon/f2",
+ "kleurcfg": {
+  "pal": 2,
+  "pal_reden": "pal2: grijsbruine vacht 7/6 met schaduw 14, masker 15, zak bruin 6/14, rode ogen 10",
+  "vast": {
+   "244,236,218": 3,
+   "214,198,166": 7,
+   "198,180,152": 7,
+   "184,146,96": 7,
+   "162,142,116": 2,
+   "166,118,76": 6,
+   "130,110,90": 1,
+   "178,78,46": 10,
+   "128,84,52": 14,
+   "100,82,68": 14,
+   "88,56,36": 14,
+   "68,55,48": 15,
+   "110,36,24": 10,
+   "46,34,28": 15,
+   "24,15,12": 15
+  }
+ },
+ "ogen": [
+  [
+   13,
+   11,
+   15,
+   13,
+   "meest"
+  ],
+  [
+   20,
+   10,
+   23,
+   13,
+   "meest"
+  ]
+ ],
+ "fase_vast": [
+  0,
+  1
+ ]
+}

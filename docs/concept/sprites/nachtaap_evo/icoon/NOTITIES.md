@@ -12,3 +12,4 @@
 
 ## Front als model (16 dec, §0 nr. 24)
 - Ronde f1: front `docs/concept/sprites/nachtaap_evo/af/nachtaap_evo.png` via maak_varianten, pal2, gezichtsvakken zie `f1.json`.
+- Jordi: "Moonkey meest rechtse" → af (f1, fase oy1 ox1).

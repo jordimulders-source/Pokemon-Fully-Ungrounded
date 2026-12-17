@@ -12,3 +12,4 @@
 
 ## Front als model (16 dec, §0 nr. 24)
 - Ronde f1: front `docs/concept/sprites/coathief/af/coathief.png` via maak_varianten, pal2, gezichtsvakken zie `f1.json`.
+- Jordi: "Coathief ook de rood omlijnde" → af (f1, fase oy0 ox0).

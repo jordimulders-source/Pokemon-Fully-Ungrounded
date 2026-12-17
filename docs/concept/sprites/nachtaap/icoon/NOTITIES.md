@@ -13,3 +13,4 @@
 ## Front als model (16 dec, §0 nr. 24)
 - Ronde f1: front `docs/concept/sprites/nachtaap/af/nachtaap.png` via maak_varianten, pal2, gezichtsvakken zie `f1.json`.
 - f2 (keurder): pupil 76,16,72 → 15 (f1: ogen effen magenta).
+- Jordi: "Nocticue 2e van links, maar moet betere binnenlijnen, zoals andere sprites uit andere gens" → f3 (f2 + lijn_min 1), f4 (f2 + lijn_L 35), f5 (beide); vel `icoon_pijplijn/rondes_nocticue_17dec.png`.

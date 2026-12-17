@@ -13,3 +13,4 @@
 ## Front als model (16 dec, §0 nr. 24)
 - Ronde f1: front `docs/concept/sprites/wasbeer/af/wasbeer.png` via maak_varianten, pal2, gezichtsvakken zie `f1.json`.
 - f2 (keurder): lijf 162,142,116 → 2, 130,110,90 → 1 (f1: lijf bruin en zak grijs, omgewisseld).
+- Jordi: "Vigiloot 2e van links grijs" → af (f2, fase oy0 ox1).

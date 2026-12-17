@@ -1,6 +1,6 @@
 # Wachtrij iconen (gegenereerd door `wachtrij.py`; opnieuw draaien na elk afgerond gesprek)
 
-137 soorten; af: 68; open: 69 in 15 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
+137 soorten; af: 69; open: 68 in 14 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
 
 | Gesprek | Nr | Lijn | Soort | Front | Front h | Icoon h | Vorm | Route | Houding | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -69,6 +69,7 @@
 | – | 130 | DJ Rotom | DJ Rotom | `dj_rotom/af/dj_rotom.png` | 56 | 23 | massief (0.58) | front | voorwerp | af |
 | – | 131 | Regi's | Regiaqua | `regiaqua/af/regiaqua.png` | 50 | 22 | massief (0.58) | front | voorwerp | af |
 | – | 132 | Regi's | Regicosmo | `regicosmo/af/regicosmo.png` | 46 | 21 | slank (0.49) | front | voorwerp | af |
+| – | 133 | Pacha-kwartet | Kunturay | `hanan_pacha/af/hanan_pacha.png` | 64 | 25 | slank (0.45) | kijkhoek: zwevend | draai | af |
 | – | 134 | Pacha-kwartet | Pumakay | `kay_pacha/af/kay_pacha.png` | 62 | 24 | slank (0.53) | kijkhoek: viervoeter | zelfde | af |
 | – | 135 | Pacha-kwartet | Yakuray | `uku_pacha/af/uku_pacha.png` | 62 | 24 | massief (0.62) | kijkhoek: slang (model vast) | zelfde | af |
 | – | 136 | Pacha-kwartet | Mamallpa | `pachamama/af/pachamama.png` | 54 | 22 | massief (0.57) | kijkhoek: rechtop | zelfde | af |
@@ -140,4 +141,3 @@
 | 14 | 117 | Lotad-lijn | Lotad (gaucho) | `lotad_regional/af/lotad_gaucho.png` | 41 | 20 | massief (0.65) | kijkhoek: viervoeter | zelfde | open |
 | 14 | 118 | Lotad-lijn | Lombre (gaucho) | `lotad_regional/lombre/af/lombre_gaucho.png` | 57 | 23 | massief (0.64) | kijkhoek: rechtop | zelfde | open |
 | 14 | 119 | Lotad-lijn | Ludicolo (gaucho) | `lotad_regional/ludicolo/af/ludicolo_gaucho.png` | 62 | 24 | massief (0.62) | kijkhoek: rechtop | zelfde | open |
-| 15 | 133 | Pacha-kwartet | Kunturay | `hanan_pacha/af/hanan_pacha.png` | 64 | 25 | slank (0.45) | kijkhoek: zwevend | draai | open |

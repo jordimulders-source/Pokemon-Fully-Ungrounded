@@ -4664,3 +4664,8 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1078] - Iconen: Kiskiddo, Harvestilt, Picapau en Picaraio af (17 dec)
 - Jordi: "Kiskiddo 2e van linksboven, harvestilt 2e van linksboven, picapau 3e van linksboven, picaraio linksonder, maar zitten kleine gaten in de voelsprieten en staart" → Kiskiddo f7 oy0 ox0, Harvestilt f8 oy0 ox0, Picapau f1 oy0 ox1, Picaraio f3 oy0 ox0 in `icoon/af/`.
 - Picaraio: gaten in de 1-px krullijnen en het staartkoord dicht met fixes in lijnkleur 15 op de blokken waar het model één lijnpixel had (f4); ICOON_WERKWIJZE §0 nr. 35. Vel: `icoon_pijplijn/af_gesprek3_17dec.png`.
+### [v0.0.1079] - Iconen: Kunturay af (merge van happy-planck) (17 dec)
+- Kunturay (m4 f00) af (Jordi: "Rechts" bij m1 f00 / m4 f00). Alle soorten achteraan de lijst uit deze sessie zijn af. WACHTRIJ: 56 van 137 af.
+
+### [v0.0.1080] - Les: na een samenvatting stoppen (17 dec)
+- ICOON_WERKWIJZE §0 nr 32: na een samenvatting geen nieuwe soorten beginnen, volgende soorten in een nieuw gesprek (Jordi: "Nee want met een samenvatting gaat het fout"); nieuwe ronde eerst met een pixelvergelijking op verschil controleren.

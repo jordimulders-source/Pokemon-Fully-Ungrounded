@@ -13,3 +13,4 @@
 - f1–f4 geen kandidaat: roze schaduw 177,40,84 op 14 = groot grijs blok op rug en kop (vlek/effen).
 - Reparatie keurder → f5: 177 -> 7. Grijs blok weg, maar de rug is nu één roze (7 = 101–105 px, 8 = 3–5 px): effen, geen kandidaat (5/10).
 - 5 rondes bereikt (§5): **vastgelopen**. Niet gedraaid voorstel van de keurder (zou ronde 6 zijn): "231,78,123": 8 (lichte bovenkant lila-roze 8, schaduwkant 7). Jordi beslist.
+- 17 dec: **af** = f3 fase oy1 ox1 (Jordi: "3.4"), in `af/`.

@@ -13,3 +13,4 @@
 ## Stap 7 keurder (17 dec)
 - Kandidaten: f4 f00 en f4 f10 (6/10; rechteroog wit+donker, linkeroog zwak), f2 f00 (6/10; beste gezicht met amber, maar donkerste groen grijs in het lijf). f1 grijs lijf, alle f11 linkeroog weg.
 - Status: wacht op Jordi.
+- 17 dec: **af** = f3 fase oy1 ox1 (Jordi: "3.4"), in `af/`.

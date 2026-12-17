@@ -17,3 +17,4 @@ Eigen submap (`steenmozaiek/icoon/welp/`) omdat welp en steenjaguar één map de
 ## Stap 7 keurder (17 dec)
 - Kandidaten: f4 f10 en f4 f00 (6/10). Linkeroog formeel weg: staat in het model 1 px naast de omtrek en wordt een verdikking van de omtrek; rechteroog wit+pupil. f1/f2 te donker, f3 linkeroog WEG.
 - Status: wacht op Jordi (vel `icoon_pijplijn/vel_gesprek3_alle_rondes_jaguar_pitahaya_17dec.png`).
+- 17 dec: **af** = f2 fase oy0 ox1 (Jordi: "2.2"), in `af/`.

@@ -16,3 +16,4 @@ Eigen submap (`steenmozaiek/icoon/steenjaguar/`), zie welp.
 - f1–f3 geen kandidaat: donker roodbruin 110 op 10 = fel tomaatrood (vlek), oog onleesbaar.
 - Reparatie keurder → f4: 110 -> 6 (kleuren dicht bij het model; flank één bruin vlak, oog nog weg, 5/10). Reparatie 2 → f5: oog `gf` (1 donker + 1 wit), verwacht hooguit 'oog zwak'; het zwarte muilblok eronder blijft.
 - 5 rondes bereikt (§5): **vastgelopen**, Jordi beslist op het vel.
+- 17 dec: **af** = f2 fase oy0 ox1 (Jordi: "2.2"), in `af/`.

@@ -4702,3 +4702,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Front als model, alle stappen 1–9 (§0 nr. 28, 32, 33). Welp en steenjaguar delen `steenmozaiek/`: eigen submappen `icoon/welp/` en `icoon/steenjaguar/`; `wachtrij.py` kijkt ook naar `icoon/<frontnaam>/af`. Nieuw hulpscript `icoon_pijplijn/rondes_vel.py` (rondesvel per soort).
 - Rondes: Chiselcub f1–f4 (pal0), Mosaguar f1–f5 (pal2), Pitaling f1–f4, Pitaleap f1–f5, Pitarex f1–f4 (pal1); keuzes per ronde in de NOTITIES.
 - Keurder: kandidaten Chiselcub f4 f10/f00, Pitaling f4 f00/f10 en f2 f00, Pitarex f4 f00/f10; Mosaguar en Pitaleap vastgelopen na 5 rondes (oog in de muil, resp. rug effen of grijs). Vel: `icoon_pijplijn/vel_gesprek3_alle_rondes_jaguar_pitahaya_17dec.png`; Jordi kiest.
+
+### [v0.0.1088] - Iconen: Chiselcub, Mosaguar, Pitaling, Pitaleap en Pitarex af (17 dec)
+- Jordi: "2.2, 2.2, 3.4, 3.4, 1.4" (ronde.kolom) → Chiselcub f2 oy0 ox1, Mosaguar f2 oy0 ox1, Pitaling f3 oy1 ox1, Pitaleap f3 oy1 ox1, Pitarex f1 oy1 ox1, in `icoon/af/` (welp en steenjaguar: `steenmozaiek/icoon/{welp,steenjaguar}/af/`). Vel: `icoon_pijplijn/af_gesprek3_jaguar_pitahaya_17dec.png`.
+- Drie keuzes waren door de keurder afgewezen (Mosaguar f2, Pitaleap f3, Pitarex f1): Jordi bepaalt de lat (§0 nr. 20).

@@ -12,3 +12,4 @@
 ## Stap 7 keurder (17 dec)
 - Kandidaten: f4 f00 en f4 f10 (6/10; oog wit+pupil los van de omtrek). Onderkant kop grijs (roze schaduw op 14): valt net niet negatief op. f1–f3: donkerste groen op 14 = grijze plekken.
 - Status: wacht op Jordi.
+- 17 dec: **af** = f1 fase oy1 ox1 (Jordi: "1.4"), in `af/`.

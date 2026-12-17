@@ -8,3 +8,4 @@
   - m3 pal0: lijf roziger 10/6
 - Keurder 17 dec: kandidaat m1 f11.
 - 17 dec, na "effen vlakken zijn nooit goed": rondes met een ladder per deel (v2: donkere tinten als binnenlijn 14, lijn_L 30; v3: alleen echte lijnen 14, donkere tinten op de donkerste trede). Keurder v2: niet effen meer, maar 19-46% index 14 als ruis; configs en reden in m<n>.json. Alle versies op `icoon_pijplijn/vel_jordi_achteraan2_17dec_c/d/e.png`.
+- Jordi 17 dec: "Gloom nog steeds te weinig definitie". m7/m8 = m6/m4 met lijn_min 1; de lavakap wordt daarbij grotendeels grijs. Op `vel_jordi_achteraan2_17dec_f.png`.

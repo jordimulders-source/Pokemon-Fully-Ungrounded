@@ -1,0 +1,72 @@
+{
+ "model": "docs/concept/sprites/lotad_regional/af/lotad_gaucho.png",
+ "uit": "docs/concept/sprites/lotad_regional/icoon/m8",
+ "ogen": [
+  [
+   20,
+   40,
+   21,
+   41,
+   "donker"
+  ],
+  [
+   30,
+   40,
+   31,
+   41,
+   "donker"
+  ],
+  [
+   19,
+   41,
+   20,
+   42,
+   "licht"
+  ],
+  [
+   30,
+   41,
+   31,
+   42,
+   "licht"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5: hoed 13/10, poncho 6, gezicht 7, binnenlijnen 14; ogen gf; m8: Jordi \"weer geen pupillen. Wel midden aanhouden\": m5 met per oog de pupil als donker vak (15, oog_15) en het wit als licht vak, oog_vrij rond het oog (zoals Mamallpa m15)",
+  "vast": {
+   "222,152,106": 13,
+   "192,118,80": 13,
+   "156,86,58": 10,
+   "164,137,92": 6,
+   "124,104,74": 6,
+   "232,204,124": 7,
+   "223,195,127": 7,
+   "228,180,156": 7,
+   "180,150,86": 7,
+   "255,255,255": 3,
+   "20,16,18": 14,
+   "108,52,34": 14,
+   "86,62,44": 14
+  }
+ },
+ "lijn_L": 30,
+ "oog_15": [
+  0,
+  1
+ ],
+ "oog_vrij": [
+  [
+   18,
+   39,
+   22,
+   43
+  ],
+  [
+   28,
+   39,
+   33,
+   43
+  ]
+ ]
+}

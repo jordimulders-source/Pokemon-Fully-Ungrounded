@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/lotad_regional/af/lotad_gaucho.png 22x21 oy0 ox1 pal5 (pal5: hoed 13/10, poncho 6, gezicht 7, binnenlijnen 14; ogen gf; m9: m5 met ogen gf (pupilpixel + witpixel) en oog_vrij ruim rond het oog, zodat de binnenlijnen het oog niet opslokken)

@@ -4676,3 +4676,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Ludicolo, Lombre, Lotad, Altaria, Swablu, Gloom en Vileplume opnieuw (Jordi: "Doe allemaal meteen"). Per deel een ladder van 2–3 tonen, verdeeld naar het aantal pixels per tint (`v2.py`-aanpak in de configs). Ronde v2: donkere tinten als binnenlijn 14. De keurder vond dat niet meer effen, maar wel ruis (19–46 % index 14, officieel mediaan 14 %). Ronde v3: alleen echte lijnen 14.
 - Meting tegen 995 officiële iconen: grootste vlak van één kleur mediaan 10 %, p90 22 % van het icoon (vorige afgekeurde ronde: Vileplume m2 49 %, nu 6–11 %).
 - Alle versies op `icoon_pijplijn/vel_jordi_achteraan2_17dec_c.png`, `_d.png` en `_e.png`.
+
+### [v0.0.1083] - Iconen: Ludicolo, Altaria, Swablu, Vileplume af (17 dec)
+- Jordi: "Ludicrous midden links" (Ludicolo m5 f00), "Altaria boven links" (m5 f00), "Swablu boven rechts" (m3 f11), "Vileplume linksboven" (m3 f00) → `icoon/af/`. WACHTRIJ: 72 van 137 af.
+- Lombre en Lotad: "weer geen pupillen. Wel midden aanhouden" → m5 met drie oogvarianten (m7–m9). Gloom: "nog steeds te weinig definitie" → m7/m8 met meer binnenlijnen (lijn_min 1). Alle versies op `icoon_pijplijn/vel_jordi_achteraan2_17dec_f.png`.

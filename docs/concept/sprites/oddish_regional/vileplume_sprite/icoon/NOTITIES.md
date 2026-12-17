@@ -8,3 +8,4 @@
 - Keurder 17 dec: kandidaat m2 f00.
 - Jordi 17 dec: "Vooral vileplume m2 rij is een van de slechtste dingen die ik ooit gezien heb" (bloem helemaal in rood 6, effen). m1 en m2 afgekeurd.
 - 17 dec, na "effen vlakken zijn nooit goed": rondes met een ladder per deel (v2: donkere tinten als binnenlijn 14, lijn_L 30; v3: alleen echte lijnen 14, donkere tinten op de donkerste trede). Keurder v2: niet effen meer, maar 19-46% index 14 als ruis; configs en reden in m<n>.json. Alle versies op `icoon_pijplijn/vel_jordi_achteraan2_17dec_c/d/e.png`.
+- Jordi 17 dec: "Vileplume linksboven" -> m3 f00 in af/.

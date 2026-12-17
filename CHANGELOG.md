@@ -4667,3 +4667,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1074] - Iconen: gnome-lijn af (17 dec)
 - Jordi: "Gnomini helemaal rechts, de rest linksboven". Gnomini f1 oy1 ox1; Gnomad, Gnometrotter Rock, Ice en Grass f1 oy0 ox0 (Ice en Grass dus de pal4-ronde f1). In `icoon/af/` met config en BRON.md; wachtrij bijgewerkt (70 van 137 af).
+
+### [v0.0.1075] - Les: kleurreparaties kosten definitie (17 dec)
+- Jordi bevestigt f1 voor Gnometrotter Ice en Grass: "F1, want per f gaat er steeds meer definitie weg". Vastgelegd als ICOON_WERKWIJZE §0 nr. 35.

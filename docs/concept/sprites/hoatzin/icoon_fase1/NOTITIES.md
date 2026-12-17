@@ -9,6 +9,7 @@
 - Keurder 17 dec: m1 geen kandidaat (lijf één blok 15, effen); m2 kandidaat f01 (6,5), f00 en f11 (6); f10 oog gaat op in de lijnen (5). Rapport: `icoon_pijplijn/keurder_gesprek9_17dec.md`. Vel: `icoon_pijplijn/vel_gesprek9_alle_rondes_17dec.png`.
 - m3 = m2 met oog `pupil` [20,24,24,28] (zwart oog + grijze ring; oud vak [22,25,24,27] lag 1 px naast); na Jordi 17 dec: "Terroraxe 2.3, mainglass 2.4 zijn de enige met goede ogen" (§0 nr. 39).
 - Keurder m3: oog goed (nr. 39) in alle fasen; kandidaat f00/f01/f11 (6,5), f10 (6). Vel: `icoon_pijplijn/vel_gesprek9_alle_rondes_17dec_b.png`.
+- Jordi 17 dec: "Stinkling linksonder" -> m3 f00 in af/.
 
 ---
 Oudere pogingen (vervallen routes, naslag):

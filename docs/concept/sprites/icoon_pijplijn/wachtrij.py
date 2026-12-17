@@ -34,8 +34,11 @@ DRAAI={21,29,38,44,45,63,64,65,69,70,82,83,87,100,101,106,117,119,120,128}   # f
 # alle overige: front staat al in driekwart/opzij -> houding 'zelfde'
 PROEF=[]                                             # nieuw recept? eerst de ijking (ICOON_WERKWIJZE §3), los van de wachtrij
 def af(p):
-    d=SP+'/'+(p.split('/af/')[0] if '/af/' in p else p.split('/')[0])+'/icoon/af'
-    return os.path.isdir(d)
+    b=SP+'/'+(p.split('/af/')[0] if '/af/' in p else p.split('/')[0])
+    st=os.path.splitext(os.path.basename(p))[0]
+    for e in (st, st.split('_')[-1]):   # twee soorten in één map (hoatzin_fase1, welp): eigen map icoon_<naam> gaat voor
+        if os.path.isdir(b+'/icoon_'+e): return os.path.isdir(b+'/icoon_'+e+'/af')
+    return os.path.isdir(b+'/icoon/af')
 def maat(p):
     a=np.array(Image.open(SP+'/'+p).convert('RGBA'))[:64,:,3]>0; ys,xs=np.nonzero(a); fh=ys.max()-ys.min()+1; fw=xs.max()-xs.min()+1
     vul=a.sum()/(fh*fw)   # massief (>= 0,55) of slank (uitstekende oren/poten/staart); Jordi: "het ligt heel erg aan de pokemon vorm"

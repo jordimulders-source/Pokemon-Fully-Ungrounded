@@ -1,0 +1,42 @@
+{
+ "model": "docs/concept/sprites/zandloper/fase2/af/zandloper_fase2.png",
+ "uit": "docs/concept/sprites/zandloper/fase2/icoon/af",
+ "ogen": [
+  [
+   24,
+   22,
+   28,
+   27,
+   "glans"
+  ],
+  [
+   30,
+   22,
+   36,
+   27,
+   "glans"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 2,
+  "pal_reden": "pal2: zand 7/8/6 met bruine binnenlijnen 14 (tan zoals Eevee), glas 3/5 met donkerblauwe rand 14, oog 15 met gele glans 9",
+  "vast": {
+   "252,226,150": 7,
+   "248,240,176": 7,
+   "232,190,98": 7,
+   "204,156,70": 8,
+   "196,146,94": 6,
+   "164,112,52": 6,
+   "154,100,58": 6,
+   "112,64,34": 14,
+   "96,58,24": 14,
+   "24,16,12": 15,
+   "232,184,48": 9,
+   "222,244,250": 3,
+   "160,204,224": 5,
+   "64,94,122": 14
+  }
+ },
+ "oy": 0,
+ "ox": 0
+}

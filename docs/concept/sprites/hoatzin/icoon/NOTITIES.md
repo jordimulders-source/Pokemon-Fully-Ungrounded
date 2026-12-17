@@ -8,3 +8,4 @@
 - Keurder 17 dec: kandidaat m1 f00 en f10 (7); f01/f11 blauwe gezichtshuid weg (5,5). Advies: veel lijnkleur, net zo donker als het model. Rapport: `icoon_pijplijn/keurder_gesprek9_17dec.md`. Vel: `icoon_pijplijn/vel_gesprek9_alle_rondes_17dec.png`.
 - m3 = m1 met oog `pupil` [18,14,22,18] (rood oog + zwarte pupil + lichtblauwe ring); na Jordi 17 dec: "Terroraxe 2.3, mainglass 2.4 zijn de enige met goede ogen" (§0 nr. 39).
 - Keurder m3: oog goed in alle fasen; kandidaat f00/f10 (7), f01 (6,5, rood maar 1 px); f11 rood oog weg (5,5). Vel: `icoon_pijplijn/vel_gesprek9_alle_rondes_17dec_b.png`.
+- Jordi 17 dec: "hoatoxin tweede bovenste rij" / "Hoatoxin was de tweede van links van de bovenste rij" -> m1 f01 in af/.

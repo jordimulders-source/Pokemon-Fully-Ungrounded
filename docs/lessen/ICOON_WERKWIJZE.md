@@ -115,6 +115,7 @@ Vel met front naast icoon: `icoon_pijplijn/analyse/echte_iconen_gen7_8.png`.
 - **Max 5 rondes per soort** (ronde = stap 4–7; Jordi: "20 rondes per sprite zijn we weken bezig"). Daarna status `vastgelopen` + reden in NOTITIES en door; Jordi beslist op het vel.
 - **Claude** coördineert, kiest route-gegevens, vakken, palet en kleurtabel, draait scripts en tekent niets. **Scripts** doen alles wat herhaalbaar is. **Agents** alleen als keurder of om dit recept voor meerdere soorten tegelijk te draaien (max 3 tegelijk, `docs/lessen/AGENTS.md`).
 - **Begin van elk gesprek:** `git fetch` en merge van `origin/main` en de nieuwste branch met iconenwerk (`git for-each-ref --sort=-committerdate --count=5 refs/remotes/origin/claude`).
+- **Jordi's keuze op een rondesvel lezen** (gesprek 9, 17 dec): "2.3" = rij 2 van die soort, kolom 3, waarbij de kolom met de frontsprite niet meetelt (f00 f01 f10 f11 = 1–4); "linksboven" = bovenste ronde, f00. Twijfel: een klein vel met de mogelijke lezingen sturen en vragen, niet invullen. `wachtrij.py` herkent twee soorten in één map via `icoon_<naam>` (hoatzin `icoon_fase1`, steenjaguar `icoon_welp`).
 - **Correctie van Jordi:** eerst in §0 (met zijn woorden), dan pas repareren; geldt ze voor meer soorten, dan ook het script of de tabel aanpassen.
 
 ## 6. Kijkhoekmodel via Gemini (alleen route `kijkhoek`; regels uit HOEK_REGELS.md)

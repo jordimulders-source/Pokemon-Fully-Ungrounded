@@ -10,3 +10,4 @@
 - m3 = m2 met ogen `glans` ongewijzigd + `oog_vrij` [23,21,29,28] en [29,21,37,28] (glans ging op in de lijnen); na Jordi 17 dec: "Terroraxe 2.3, mainglass 2.4 zijn de enige met goede ogen" (§0 nr. 39).
 - m4 = m2 met de ogen als `pupil` [24,22,28,27] en [30,22,36,27] (lichtste oogpixel 248,240,176 naast de pupil, §0 nr. 39); m3 (oog_vrij) veranderde de ogen niet (keurder).
 - Keurder m3: geen kandidaat, ogen ongewijzigd (f10 = m2). m4 (eigen meting, niet gekeurd): pupil valt weg, ogen worden geel/tan = oog weg (§0 nr. 15). Brainglass: 4 rondes, Jordi beslist. Vel: `icoon_pijplijn/vel_gesprek9_alle_rondes_17dec_b.png`.
+- Jordi 17 dec: "brainglass linksbovenin" -> m1 f00 in af/.

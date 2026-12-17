@@ -1,0 +1,67 @@
+{
+ "model": "docs/concept/sprites/poliwhirl_regional/af/poliwhirl_regional.png",
+ "uit": "docs/concept/sprites/poliwhirl_regional/icoon/m7",
+ "ogen": [
+  [
+   20,
+   14,
+   25,
+   18,
+   "pupil"
+  ],
+  [
+   35,
+   14,
+   38,
+   18,
+   "pupil",
+   [
+    "58,58,74",
+    "88,88,108"
+   ]
+  ],
+  [
+   33,
+   14,
+   35,
+   17,
+   "licht"
+  ],
+  [
+   25,
+   22,
+   33,
+   24,
+   "meest"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 3,
+  "pal_reden": "pal3 (zoals de regionale Poliwag-icoon): geel 11/10/9, ijs 3/6/5/4, rood 8, zwart lijf 14 met licht 1, lijn 15; m7: als m6, plus wit van het rechteroog als eigen pixel",
+  "vast": {
+   "240,248,248": 3,
+   "192,226,240": 6,
+   "144,190,216": 6,
+   "88,136,168": 5,
+   "52,88,120": 4,
+   "248,240,128": 11,
+   "232,204,48": 10,
+   "168,136,24": 9,
+   "204,64,66": 8,
+   "140,36,46": 8,
+   "236,120,112": 8,
+   "88,88,108": 1,
+   "58,58,74": 14,
+   "40,40,52": 14,
+   "16,16,24": 15
+  }
+ },
+ "oog_vrij": [
+  [
+   32,
+   13,
+   40,
+   19
+  ]
+ ]
+}

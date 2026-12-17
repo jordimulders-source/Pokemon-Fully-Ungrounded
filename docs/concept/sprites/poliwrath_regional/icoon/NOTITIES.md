@@ -8,3 +8,4 @@
 
 ## 17 dec: ogen per soort (§0 nr 31)
 - m5: zwarte pupil tegen het lid (donker) + wit eronder (licht); m6: wit naast de pupil, zoals de officiële Poliwrath (witte kolom naast donker). Op `vel_jordi_ogen_per_soort_17dec.png`.
+- Jordi 17 dec: "Poliwrath m6 f00." -> af/.

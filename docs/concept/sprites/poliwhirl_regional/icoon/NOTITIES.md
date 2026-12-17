@@ -8,3 +8,4 @@
 
 ## 17 dec: ogen per soort (§0 nr 31)
 - m5: pupilvakken met pupilkleuren 58,58,74/88,88,108 (omlijning telt niet), naast officiële Poliwhirl (wit–donker–wit). Op `vel_jordi_ogen_per_soort_17dec.png`.
+- Jordi 17 dec: "Poliwhirl is 1e van links een linkeroog goed maar rechts niet" (= m1 f00). m6: rechteroog pupil uit pupilkleuren; m7: + wit als eigen pixel; m8: rechteroog in glansmodus. Op `vel_jordi_ogen_per_soort2_17dec.png`.

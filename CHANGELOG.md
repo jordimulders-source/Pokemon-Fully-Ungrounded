@@ -4617,3 +4617,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - ICOON_WERKWIJZE §0 nr 31: geen eenduidige oogregel, per soort vertalen naar het officiële icoon van een vergelijkbaar oog.
 - `half_icoon.py`: pupilvak kan pupilkleuren uit het model meekrijgen (6e element), zodat een donkerdere omlijning niet als pupil telt.
 - Nieuwe rondes: Poliwhirl m5, Poliwrath m5/m6, Mamallpa m8/m9; alle versies op `icoon_pijplijn/vel_jordi_ogen_per_soort_17dec.png`.
+
+### [v0.0.1069] - Iconen: Poliwrath af, oogreparaties Poliwhirl en Mamallpa (17 dec)
+- Poliwrath (m6 f00) af (Jordi: "Poliwrath m6 f00.").
+- Poliwhirl: m1 f00 rechteroog opnieuw (m6 pupilkleuren, m7 + wit, m8 glans); Mamallpa: m8 f00 linkeroog opnieuw (m15 gespiegeld aan het rechteroog, m13/m14 zonder oog_vrij links). Alle versies op `icoon_pijplijn/vel_jordi_ogen_per_soort2_17dec.png`.

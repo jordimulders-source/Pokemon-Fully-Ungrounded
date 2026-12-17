@@ -4565,7 +4565,32 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Sunperor: model h_r3a vraagt factor 2,6 (geen hele factor), daardoor geen binnenlijnen (0,017 tegen 0,16 in-game) en oog = lijfschaduw.
 - Prompts voor nieuwe kijkhoekmodellen (gelijk aan h_r2b/h_r3a + gezicht uit grote vlakken in pixels + figuur op 2× icoonmaat voor een exacte 2×2-reductie): `icoon_pijplijn/prompts/CURIQUI_SUNPEROR_16dec.md`. Geldt als proef (§7) op deze 2 soorten.
 
-### [v0.0.1061] - Iconen: wachtrij-routes hersteld, batch zonder Gemini gestart (16 dec)
+### [v0.0.1057] - Iconen: alle pogingen Curiqui en Sunperor op één vel (16 dec)
+- Jordi: "Nonsens, je zou van elk model een icoon moeten kunnen bouwen. Toon alle opties" · "Alles wat je al geprobeerd had bedoel ik he" · "Niet opnieuw" → ICOON_WERKWIJZE §0 nr. 18.
+- Vel `icoon_pijplijn/vel_curiqui_sunperor_alle.png`: Curiqui k0–k5, m1 (4 fasen); Sunperor nov (graphics_proef icoon, r2, r3 A–D, r4), k0–k3. Een per ongeluk gestarte nieuwe reeks opties is weer verwijderd.
+
+### [v0.0.1058] - Iconen: Curiqui af, Sunperor opnieuw (16 dec)
+- Jordi: "K3 curiqui." → `nachtaap_fase3/icoon/af/` (k3, kijkhoek h_r2b, o_naar_icoon) + BRON.md; wachtrij bijgewerkt.
+- Sunperor: Jordi's punten in ICOON_WERKWIJZE §0 nr. 19. From scratch op h_r3a: s1–s2 (lagere `donker_deel`, k 2,3): binnenlijnen terug (0,10–0,13), lijf nog effen. Jordi wijst nov_r4 aan als dichtst bij; welke onderdelen van die methode gelden is open (botst met §0 nr. 1, 2, 5, 14).
+
+### [v0.0.1059] - Iconen: Sunperor s3–s5 (16 dec)
+- Na Jordi's punt over effen vlakken: kleurladder per deel (lijf 6/14, buik 9/8, kuif 13/10, rand 12/11, snavel 2/1). Keurder: s5 5,5, s5b 5, s4 5, s4b 4,5; geen haalt B, oog en masker zwak; nov_r4 blijft beter in gezicht en kuifrand. Vastgelopen na 5 rondes; vel `icoon_pijplijn/vel_sunperor_s.png`.
+
+### [v0.0.1060] - Iconen: Jordi bepaalt de lat (16 dec)
+- Jordi: "Vanaf nu ga ik bepalen wat de lat is, jij kan dat niet betrouwbaar. Toon alle versies die je net gemaakt hebt" → ICOON_WERKWIJZE §0 nr. 20. Vel met alle 12 Sunperor-versies van vandaag (s1–s5b): `icoon_pijplijn/vel_sunperor_s_alle.png`.
+
+### [v0.0.1061] - Iconen: Sunperor af (16 dec)
+- Jordi: "S3b, alleen er zit nog een wit vlak tussen staf en hoofd, daar hoort gewoon niks te zitten" → s3b met 4 pixelfixes (ingesloten achtergrond, x11 rij 13–16 leeg) in `koningstiran/icoon/af/`. Wachtrij bijgewerkt.
+
+### [v0.0.1062] - Iconen: Sunperor s6 (16 dec)
+- Jordi: "Verleng de staf zodat de vleugel die vast houdt en zorg dat de linker poot terugkomt en er iets van het kleurpatroon in de kroon terug komt" → s6: kroonpatroon uit de s5b-reductie, staf verlengd tot de vleugel, linker poot terug. Vel `icoon_pijplijn/sunperor_s6.png`.
+
+### [v0.0.1063] - Iconen: Sunperor s7 in af (16 dec)
+- Jordi over s6: "De kroon is minder goed geworden, de rest goed" → s7: kroon weer als s3b, staf tot de vleugel en linker poot uit s6; in `koningstiran/icoon/af/`.
+
+### [v0.0.1064] - Iconen: alle versies tonen, naar main (16 dec)
+- Jordi: "Zo is hij goed, alles naar main pushen. Noteer ook dat in volgende gesprekken mij alle versies worden getoond, want ik merk dat Claude vaak teveel wil aanpassen en die daardoor slechter wordt" → ICOON_WERKWIJZE §0 nr. 21 en een vaste regel in CLAUDE.md; Stand van zaken: 37 van 137 iconen af.
+### [v0.0.1061b] - Iconen: wachtrij-routes hersteld, batch zonder Gemini gestart (16 dec)
 - `wachtrij.py`: de lijsten voor route 1, voorwerp, rond, draai en de lijnen stonden nog op de nummers van 28 nov; door de later toegevoegde soorten (Tillegs, Harvestilt, Stellet, Supernyx, Singulord) kregen o.a. Mr. Prime, Jynx, Dustly, Solclipse en Volugo ten onrechte route 1. Nu via de namen; Solclipse = `front`, Dustly = `rond`.
 - Zonder Gemini (§5): Solclipse, Dustly, Gengas, Cuychu ronde 1 (`<soort>/icoon/m*`).
 - Jordi over Solclipse: "Oy0 ox0 alles ok is de beste en sindsdien wordt elke versie daarna steeds slechter" → ICOON_WERKWIJZE §0 nr. 22; Solclipse m5 = m1 in fase oy0 ox0.
@@ -4575,5 +4600,10 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Gengas af (m1, rood kader = fase oy0 ox1, `gengas/icoon/af/`). Cuychu m3 = m1 fase oy1 ox1 + rood oogpuntje op Jordi's verzoek; ter goedkeuring (`cuyby_evo/icoon/m3_vs_m1_8x.png`).
 - Jordi: "Cuychu is goed" → `cuyby_evo/icoon/af/` (m1 fase oy1 ox1 + rood oogpuntje). Wachtrij: 45 af. Prompts gesprek 2 (Bandolingo, Coathief, Vigiloot, Nocticue, Moonkey) opnieuw gegenereerd voor Jordi.
 - Dustly af (m7, fase oy1 ox0): oogvakken nagemeten zodat de pupil uit het model komt (Jordi: "Dustly heeft geen pupillen en de oogvormen kloppen niet", daarna "Oy1 ox0 voor dustly is goed"). Les in ICOON_WERKWIJZE §4 stap 7.
-- Jordi: "Frontsprites worden de modellen tenzij het echt niet anders kan" → ICOON_WERKWIJZE §0 nr. 24. Bandolingo, Coathief, Vigiloot, Nocticue, Moonkey en Curiqui ronde 1 op de front (`<soort>/icoon/f1/`).
+- Jordi: "Frontsprites worden de modellen tenzij het echt niet anders kan" → ICOON_WERKWIJZE §0 nr. 29. Bandolingo, Coathief, Vigiloot, Nocticue, Moonkey en Curiqui ronde 1 op de front (`<soort>/icoon/f1/`).
 - Keurder gesprek 2 (filter): reparaties Vigiloot f2 (lijf grijs 2/1) en Nocticue f2 (pupil 15). Vellen met alle rondes en fasen: `icoon_pijplijn/rondes_{bandolingo,coathief,vigiloot,nocticue,moonkey,curiqui}_16dec.png`.
+
+### [v0.0.1065] - Iconen: batch achteraan de lijst, frontsprite als model (16 dec)
+- Jordi: "Ga verder met de volgende iconen. We laten Gemini zoveel mogelijk achterwege. Frontsprites als model" en "Pak achterin de sprite lijst" → ICOON_WERKWIJZE §0 nr. 28. Werk van de andere iconensessie (affectionate-cray) samengevoegd; hun §0-punten 18–23 hernummerd tot 22–27.
+- Route `front` (maak_varianten) voor Mamallpa (m1–m4), Pumakay (m1–m3), Kunturay (m1–m3), Hitmonchan, Hitmonlee, Poliwrath, Poliwhirl (m1), Jynx en Mr. Prime (m1–m2). NOTITIES per soort; vellen `icoon_pijplijn/rondes_<soort>_16dec.png`. Keuring loopt; nog niets in `af/`.
+- Keurder ronde 1 verwerkt (alleen benoemde reparaties): Hitmonchan m2 (facetlijn 31,82,129 -> 4 tegen grijze spikkels; rechteroog telt daardoor in het script als WEG, wel donkerblauw zichtbaar), Mr. Prime m3 (linkeroogvak strak `donker` [29,16,31,20]). Vel met alle rondes en fasen: `icoon_pijplijn/vel_jordi_achteraan_16dec.png`. Open punten voor Jordi: Mamallpa-ogen gaan op in de gezichtslijnen, Kunturay-kop deelt zijn tint met de vuurpunten, Jynx-haar grijs 14 (geen donkerbruin in pal5).

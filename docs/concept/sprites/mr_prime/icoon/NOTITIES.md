@@ -1,0 +1,6 @@
+# Mr. Prime-icoon (16 dec)
+- Route: `front` (Jordi, 16 dec: "Frontsprites als model"; ICOON_WERKWIJZE §0 nr. 28). Model = de goedgekeurde frontsprite.
+- Onmisbare kenmerken (front/SPEC): gentleman in schermuitval: hoed met haar, wit gezicht met Mr. Mime-ogen en snor, donker pak, witte handschoen met wandelstok, schoenen.
+- Gezichtstabel: ogen grijs met donkere pupil `pupil` [28,16,32,20] en [37,15,41,20]; snor/mond = gewone reductie.
+- Rondes: m1 pal0 (zoals de regionale Mr. Mime; grijs wordt olijf), m2 pal3 (neutraal grijs). Configs: `m<n>.json`; alle rasterfasen in `m<n>/varianten_8x.png`.
+- Keurder ronde 1: linkeroog in f00 WEG, in f10 zonder pupil; oud vak [28,16,32,20] pakte de lijnring mee. m3 = m2 met linkeroog `donker` [29,16,31,20] (nagemeten: oog x29–30, y16–19, pupil op (29,18)).

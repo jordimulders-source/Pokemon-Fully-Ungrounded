@@ -1,15 +1,17 @@
 # Wachtrij iconen (gegenereerd door `wachtrij.py`; opnieuw draaien na elk afgerond gesprek)
 
-137 soorten; af: 46; open: 91 in 18 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
+137 soorten; af: 47; open: 90 in 18 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
 
 | Gesprek | Nr | Lijn | Soort | Front | Front h | Icoon h | Vorm | Route | Houding | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
 | – | 0 | Lamoïden | Palpaca | `alpaca/af/palpaca.png` | 48 | 21 | slank (0.54) | kijkhoek: viervoeter (model vast) | zelfde | af |
 | – | 1 | Lamoïden | Llamauler | `lama/fase2/af/lama.png` | 62 | 24 | slank (0.52) | kijkhoek: viervoeter (model vast) | zelfde | af |
 | – | 2 | Lamoïden | Cholucha | `lama/fase3/af/lama3.png` | 63 | 25 | massief (0.60) | kijkhoek (geen fiche) | zelfde | af |
+| – | 8 | Nachtaap-lijn | Curiqui | `nachtaap_fase3/af/nachtaap_fase3.png` | 59 | 23 | slank (0.50) | kijkhoek: zwevend (model vast) | zelfde | af |
 | – | 9 | Cavia-lijn | Cuyby | `cuyby/ronde4/anim_front.png` | 33 | 17 | massief (0.78) | kijkhoek (geen fiche) | rond | af |
 | – | 10 | Cavia-lijn | Cuychu | `cuyby_evo/ronde6/anim_front.png` | 44 | 21 | massief (0.67) | rond | rond | af |
 | – | 14 | Koningstiran-lijn | Princadee | `awki/af/awki.png` | 59 | 23 | slank (0.42) | kijkhoek: liggend (model vast) | zelfde | af |
+| – | 15 | Koningstiran-lijn | Sunperor | `koningstiran/af/sapa_inca.png` | 62 | 24 | massief (0.57) | kijkhoek: rechtop (model vast) | zelfde | af |
 | – | 16 | Zapacha | Zapacha | `viscacha/af/viscacha.png` | 49 | 21 | slank (0.47) | kijkhoek (geen fiche) | zelfde | af |
 | – | 27 | Sneeuwbolslak-lijn | Cryomet | `ijskomeet/af/ijskomeet.png` | 59 | 23 | slank (0.54) | front | zelfde | af |
 | – | 30 | Blobfish-lijn | Gumfish | `blobfish/af/blobfish.png` | 29 | 16 | massief (0.58) | kijkhoek (geen fiche) | zelfde | af |
@@ -33,7 +35,6 @@
 | – | 90 | Solrock/Lunatone-evoluties | Lunacrim (Lunatone) | `lunatone_evo/af/bloedmaan.png` | 57 | 23 | massief (0.58) | front | zelfde | af |
 | – | 94 | Silicobra-lijn | Silicobra (regional) | `silicobra_uyuni/af/silicobra_uyuni.png` | 39 | 19 | massief (0.65) | 1 | zelfde | af |
 | – | 96 | Abra-lijn | Abra (regional) | `abra_regional/af/abra_regional.png` | 49 | 21 | slank (0.45) | 1 | zelfde | af |
-| – | 99 | Dustly-lijn | Dustly | `dustly/af/dustly.png` | 42 | 20 | massief (0.71) | rond | zelfde | af |
 | – | 100 | Dustly-lijn | Hauntflare | `hauntflare/af/hauntflare.png` | 54 | 22 | slank (0.53) | front | zelfde | af |
 | – | 101 | Dustly-lijn | Gengas | `gengas/af/gengas.png` | 64 | 25 | massief (1.00) | rond | zelfde | af |
 | – | 104 | Oddish-lijn | Oddish (regional) | `oddish_regional/af/oddish_regional.png` | 35 | 18 | slank (0.54) | 1 | zelfde | af |
@@ -55,11 +56,9 @@
 | 2 | 5 | Olinguito-lijn | Vigiloot | `wasbeer/af/wasbeer.png` | 61 | 24 | slank (0.52) | kijkhoek: rechtop | zelfde | open |
 | 2 | 6 | Nachtaap-lijn | Nocticue | `nachtaap/af/nachtaap.png` | 36 | 18 | massief (0.60) | kijkhoek: liggend | zelfde | open |
 | 2 | 7 | Nachtaap-lijn | Moonkey | `nachtaap_evo/af/nachtaap_evo.png` | 54 | 22 | slank (0.45) | kijkhoek: viervoeter | zelfde | open |
-| 2 | 8 | Nachtaap-lijn | Curiqui | `nachtaap_fase3/af/nachtaap_fase3.png` | 59 | 23 | slank (0.50) | kijkhoek: zwevend (model vast) | zelfde | open |
 | 3 | 11 | Langpootmug-lijn | Tillegs | `langpootmug/af/langpootmug.png` | 48 | 21 | slank (0.49) | kijkhoek (geen fiche) | zelfde | open |
 | 3 | 12 | Langpootmug-lijn | Harvestilt | `hooiwagen/af/hooiwagen.png` | 51 | 22 | slank (0.36) | kijkhoek (geen fiche) | zelfde | open |
 | 3 | 13 | Koningstiran-lijn | Kiskiddo | `hatun_runa/af/hatun_runa.png` | 43 | 20 | slank (0.47) | kijkhoek: liggend | zelfde | open |
-| 3 | 15 | Koningstiran-lijn | Sunperor | `koningstiran/af/sapa_inca.png` | 62 | 24 | massief (0.57) | kijkhoek: rechtop (model vast) | zelfde | open |
 | 3 | 17 | Kolibrie-lijn | Hummlet | `kolibrie_pre/af/kolibrie_pre.png` | 35 | 18 | slank (0.49) | kijkhoek: liggend | zelfde | open |
 | 3 | 18 | Kolibrie-lijn | Soulibri | `kolibrie/af/kolibrie.png` | 53 | 22 | slank (0.34) | kijkhoek: zwevend | zelfde | open |
 | 4 | 19 | Picapau-lijn | Picapau | `picapau/af/picapau.png` | 50 | 22 | slank (0.49) | kijkhoek: rechtop | zelfde | open |
@@ -120,8 +119,9 @@
 | 14 | 95 | Silicobra-lijn | Salticonda | `salticonda/af/salticonda.png` | 61 | 24 | massief (0.66) | kijkhoek: slang | zelfde | open |
 | 14 | 97 | Abra-lijn | Kadabra (regional) | `kadabra_regional/af/kadabra_charlatan.png` | 54 | 22 | slank (0.36) | kijkhoek: rechtop | zelfde | open |
 | 14 | 98 | Abra-lijn | Alakazam (regional) | `alakazam_regional/af/alakazam_charlatan.png` | 63 | 25 | slank (0.41) | kijkhoek: rechtop | zelfde | open |
-| 14 | 102 | Rufflet-lijn | Rufflet (regional) | `rufflet_regional/af/rufflet.png` | 46 | 21 | massief (0.56) | kijkhoek: rechtop | zelfde | open |
-| 14 | 103 | Rufflet-lijn | Harpiary | `harpij_braviary/af/harpij.png` | 61 | 24 | massief (0.58) | kijkhoek: rechtop | zelfde | open |
+| 14 | 99 | Dustly-lijn | Dustly | `dustly/af/dustly.png` | 42 | 20 | massief (0.71) | rond | zelfde | open |
+| 15 | 102 | Rufflet-lijn | Rufflet (regional) | `rufflet_regional/af/rufflet.png` | 46 | 21 | massief (0.56) | kijkhoek: rechtop | zelfde | open |
+| 15 | 103 | Rufflet-lijn | Harpiary | `harpij_braviary/af/harpij.png` | 61 | 24 | massief (0.58) | kijkhoek: rechtop | zelfde | open |
 | 15 | 105 | Oddish-lijn | Gloom (regional) | `oddish_regional/gloom_sprite/af/gloom.png` | 42 | 20 | massief (0.65) | kijkhoek: rechtop | draai | open |
 | 15 | 106 | Oddish-lijn | Vileplume (regional) | `oddish_regional/vileplume_sprite/af/vileplume_regional.png` | 62 | 24 | slank (0.46) | kijkhoek: rechtop | draai | open |
 | 15 | 109 | Swablu-lijn | Swablu (regional) | `swablu_regional/af/swablu.png` | 34 | 18 | massief (0.67) | kijkhoek: zwevend | zelfde | open |

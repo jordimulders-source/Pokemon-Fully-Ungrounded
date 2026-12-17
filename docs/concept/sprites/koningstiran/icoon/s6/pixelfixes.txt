@@ -1,0 +1,43 @@
+(11,13) 3 -> 0: Jordi: wit vlak tussen staf en hoofd, daar hoort niks
+(11,14) 3 -> 0: idem
+(11,15) 3 -> 0: idem
+(11,16) 3 -> 0: idem
+(13,5) a -> d: kroon: kleurpatroon uit s5b (zelfde reductie, kuifhoofdtint op 13), Jordi
+(13,6) a -> d: kroon: kleurpatroon uit s5b (zelfde reductie, kuifhoofdtint op 13), Jordi
+(17,6) a -> d: kroon: kleurpatroon uit s5b (zelfde reductie, kuifhoofdtint op 13), Jordi
+(18,6) a -> 8: kroon: kleurpatroon uit s5b (zelfde reductie, kuifhoofdtint op 13), Jordi
+(14,7) a -> d: kroon: kleurpatroon uit s5b (zelfde reductie, kuifhoofdtint op 13), Jordi
+(16,7) a -> d: kroon: kleurpatroon uit s5b (zelfde reductie, kuifhoofdtint op 13), Jordi
+(18,7) a -> d: kroon: kleurpatroon uit s5b (zelfde reductie, kuifhoofdtint op 13), Jordi
+(19,7) a -> d: kroon: kleurpatroon uit s5b (zelfde reductie, kuifhoofdtint op 13), Jordi
+(20,7) a -> b: kroon: kleurpatroon uit s5b (zelfde reductie, kuifhoofdtint op 13), Jordi
+(10,8) a -> d: kroon: kleurpatroon uit s5b (zelfde reductie, kuifhoofdtint op 13), Jordi
+(12,8) a -> d: kroon: kleurpatroon uit s5b (zelfde reductie, kuifhoofdtint op 13), Jordi
+(13,8) a -> d: kroon: kleurpatroon uit s5b (zelfde reductie, kuifhoofdtint op 13), Jordi
+(14,8) a -> d: kroon: kleurpatroon uit s5b (zelfde reductie, kuifhoofdtint op 13), Jordi
+(18,8) a -> d: kroon: kleurpatroon uit s5b (zelfde reductie, kuifhoofdtint op 13), Jordi
+(20,8) a -> d: kroon: kleurpatroon uit s5b (zelfde reductie, kuifhoofdtint op 13), Jordi
+(11,9) a -> d: kroon: kleurpatroon uit s5b (zelfde reductie, kuifhoofdtint op 13), Jordi
+(13,9) a -> d: kroon: kleurpatroon uit s5b (zelfde reductie, kuifhoofdtint op 13), Jordi
+(14,9) a -> d: kroon: kleurpatroon uit s5b (zelfde reductie, kuifhoofdtint op 13), Jordi
+(19,9) a -> d: kroon: kleurpatroon uit s5b (zelfde reductie, kuifhoofdtint op 13), Jordi
+(20,9) a -> d: kroon: kleurpatroon uit s5b (zelfde reductie, kuifhoofdtint op 13), Jordi
+(21,9) a -> d: kroon: kleurpatroon uit s5b (zelfde reductie, kuifhoofdtint op 13), Jordi
+(13,10) a -> d: kroon: kleurpatroon uit s5b (zelfde reductie, kuifhoofdtint op 13), Jordi
+(20,10) a -> d: kroon: kleurpatroon uit s5b (zelfde reductie, kuifhoofdtint op 13), Jordi
+(21,10) a -> d: kroon: kleurpatroon uit s5b (zelfde reductie, kuifhoofdtint op 13), Jordi
+(11,11) a -> d: kroon: kleurpatroon uit s5b (zelfde reductie, kuifhoofdtint op 13), Jordi
+(13,11) a -> d: kroon: kleurpatroon uit s5b (zelfde reductie, kuifhoofdtint op 13), Jordi
+(20,11) a -> d: kroon: kleurpatroon uit s5b (zelfde reductie, kuifhoofdtint op 13), Jordi
+(8,17) 0 -> f: staf verlengd tot de vleugel, Jordi
+(9,17) f -> 8: staf verlengd tot de vleugel, Jordi
+(8,18) 0 -> f: staf verlengd tot de vleugel, Jordi
+(9,18) f -> 8: staf verlengd tot de vleugel, Jordi
+(8,19) 0 -> f: staf verlengd tot de vleugel, Jordi
+(9,19) f -> 8: staf verlengd tot de vleugel, Jordi
+(12,28) 0 -> f: linker poot terug (zoals de rechter poot), Jordi
+(13,28) 0 -> 8: linker poot terug (zoals de rechter poot), Jordi
+(14,28) 0 -> f: linker poot terug (zoals de rechter poot), Jordi
+(12,29) 0 -> f: linker poot terug (zoals de rechter poot), Jordi
+(13,29) 0 -> f: linker poot terug (zoals de rechter poot), Jordi
+(14,29) 0 -> f: linker poot terug (zoals de rechter poot), Jordi

@@ -1,0 +1,33 @@
+{
+ "front": "docs/concept/sprites/koningstiran/af/sapa_inca.png",
+ "model": "docs/concept/sprites/koningstiran/icoon/gemini/h_r3a.png",
+ "uit": "docs/concept/sprites/koningstiran/icoon/s2c",
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5: bruin lijf 6 (hoofdkleur; niet grijs 14), gele buik 9/8, rode kuif 10 met oranje 13, paarse kuifrand 12/11, lijn 15",
+  "vast": {
+   "117,90,76": 6,
+   "78,59,52": 6,
+   "249,223,127": 9,
+   "231,172,62": 8,
+   "205,152,46": 8,
+   "210,143,58": 8,
+   "171,104,36": 8,
+   "248,154,86": 13,
+   "232,165,76": 13,
+   "52,38,36": 6
+  },
+  "donker_marge": 90
+ },
+ "ogen": [
+  [
+   24,
+   16,
+   2,
+   3
+  ]
+ ],
+ "omlijn_uniform": true,
+ "donker_deel": 0.3,
+ "k": 2.3
+}

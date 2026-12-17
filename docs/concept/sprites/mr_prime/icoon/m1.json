@@ -1,0 +1,35 @@
+{
+ "model": "docs/concept/sprites/mr_prime/af/mr_prime.png",
+ "uit": "docs/concept/sprites/mr_prime/icoon/m1",
+ "ogen": [
+  [
+   28,
+   16,
+   32,
+   20,
+   "pupil"
+  ],
+  [
+   37,
+   15,
+   41,
+   20,
+   "pupil"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0 (zoals de regionale Mr. Mime): wit 3/2 gezicht en handschoenen, pak grijs 1 met donker 14, lijn 15",
+  "vast": {
+   "248,248,248": 3,
+   "224,224,234": 3,
+   "200,200,212": 2,
+   "164,162,178": 2,
+   "128,124,146": 1,
+   "100,106,132": 1,
+   "66,70,92": 14,
+   "40,40,54": 14,
+   "16,16,24": 15
+  }
+ }
+}

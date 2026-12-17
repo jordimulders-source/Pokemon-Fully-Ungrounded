@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/jynx_regional/af/jynx_regional.png 27x30 oy1 ox1 pal5 (pal5: haar bruin 6/14 met licht 7, gezicht wit 3/2, lippen rood 10, jurk oranje 13/10, lijn 15)

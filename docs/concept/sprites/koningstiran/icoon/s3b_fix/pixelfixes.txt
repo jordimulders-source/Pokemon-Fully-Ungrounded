@@ -1,0 +1,4 @@
+(11,13) 3 -> 0: Jordi: wit vlak tussen staf en hoofd, daar hoort niks
+(11,14) 3 -> 0: idem
+(11,15) 3 -> 0: idem
+(11,16) 3 -> 0: idem

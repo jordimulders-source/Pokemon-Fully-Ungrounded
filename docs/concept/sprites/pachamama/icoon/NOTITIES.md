@@ -1,0 +1,5 @@
+# Mamallpa-icoon (16 dec)
+- Route: `front` (Jordi, 16 dec: "Frontsprites als model"; ICOON_WERKWIJZE §0 nr. 28). Model = de goedgekeurde frontsprite.
+- Onmisbare kenmerken (front/SPEC): berg-moeder in mantel met witte sneeuwkap, stenen gezicht (neutraal masker) met twee ogen en een mondlijn; mantel in banden rood/oker/groen (Vinicunca); uitgestoken hand links.
+- Gezichtstabel: ogen `donker` [23,18,26,20] en [29,18,32,20] (donker oog met witte rand eronder, strak om het zwart); mond = lijn `donker` [25,24,28,25].
+- Rondes: m1 pal0, m2 pal5; m3/m4 = m1/m2 met mantelschaduw in de groene familie (grijze vlek weg) en gezichtslijnen 116,104,90 -> 14. Configs: `m<n>.json`; alle rasterfasen in `m<n>/varianten_8x.png`.

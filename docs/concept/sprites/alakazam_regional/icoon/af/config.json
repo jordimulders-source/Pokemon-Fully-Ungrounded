@@ -1,15 +1,15 @@
 {
  "model": "docs/concept/sprites/alakazam_regional/af/alakazam_charlatan.png",
- "uit": "docs/concept/sprites/alakazam_regional/icoon/f2",
+ "uit": "alakazam_regional/icoon/af",
  "kleurcfg": {
   "pal": 2,
-  "pal_reden": "pal2 zoals Kadabra/Alakazam: grijs lijf 2 > lavendel 12 (schaduw), zwart deel 11 > 14 > 15, wit 3, rode ruit/wam 10 > 13; zwart deel 1 > 14 > 15 (grijs i.p.v. paars 11, zoals het zwart van het model)",
+  "pal_reden": "pal2 zoals Kadabra/Alakazam: grijs lijf 2 > lavendel 12 (schaduw), zwart deel 11 > 14 > 15, wit 3, rode ruit/wam 10 > 13; zwart deel 1 > 14 > 15 (grijs i.p.v. paars 11, zoals het zwart van het model); s4: schaduw (Jordi 17 dec: 'te plat'): 220,220,230->3, 184,184,196->2, 146,140,170->1, 96,88,124->14, 66,64,86->14, 42,40,56->15",
   "vast": {
    "252,252,252": 3,
-   "220,220,230": 2,
+   "220,220,230": 3,
    "184,184,196": 2,
-   "146,140,170": 12,
-   "96,88,124": 1,
+   "146,140,170": 1,
+   "96,88,124": 14,
    "66,64,86": 14,
    "42,40,56": 15,
    "16,14,22": 15,

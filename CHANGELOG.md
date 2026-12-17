@@ -4990,3 +4990,8 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1095] - Iconen: Alakazam regional af, schaduwrondes (17 dec)
 - Jordi: "Alakazam is de onderste" → Alakazam regional f2 f11 in `icoon/af/`. WACHTRIJ: 137 van 137 af.
 - Jordi: "Bij ledinaut en salticonda zijn de kleuren/schaduwen goed. De rest is te plat." → ICOON_WERKWIJZE §0 nr. 47. Schaduwrondes s1–s4 (alleen de kleurtabel, zelfde fase als gekozen) voor Kadabra, Alakazam, Rufflet (regional) en Harpiary (s1–s3); vel `icoon_pijplijn/vel_gesprek12_schaduw_17dec.png`. Wacht op Jordi.
+
+### [v0.0.1096] - Iconen: schaduwrondes gekozen; alle 137 iconen af (17 dec)
+- Jordi: "Kadabra en alakazam 4. Rufflet 2. Harpiary 1" → Kadabra regional s4 f10, Alakazam regional s4 f11, Rufflet regional s2 f01, Harpiary s1 f01 in `icoon/af/` (config + BRON.md bijgewerkt).
+- Keurder (ter info): Kadabra s4 6,5; Alakazam s3 6,5 (s4 6); Rufflet s3 6,5 (s2 5); Harpiary s3 6,5 (s1 6).
+- Party-iconen: 137 van 137 af.

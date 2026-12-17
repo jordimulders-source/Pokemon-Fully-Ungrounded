@@ -16,3 +16,6 @@
 - Jordi: "Curiqui en Sunperor iconen maken. Let op de juiste aanpak en de definitie in de iconen."
 - k5: o_naar_icoon met `k: 2` (exacte 2×), oog cyaan → licht 3/5. m1: natief raster (ruis dE<8 samengevoegd) → half_icoon via maak_varianten, pal2, oogvakken `licht` (fase oy1 ox1, beide OK). Beide: kop verwassen, masker en spiraal weg. Oorzaak: masker, ogen en snuit zijn in het model lijnen van 1–2 px; die overleven geen enkele halvering.
 - Volgende stap: nieuw kijkhoekmodel met het gezicht uit grote vlakken en de figuur op 2× icoonmaat: `icoon_pijplijn/prompts/CURIQUI_SUNPEROR_16dec.md`. Wacht op Jordi (Gemini).
+
+## Front als model (16 dec, §0 nr. 24)
+- Ronde f1: front `docs/concept/sprites/nachtaap_fase3/af/nachtaap_fase3.png` via maak_varianten, pal2, gezichtsvakken zie `f1.json`.

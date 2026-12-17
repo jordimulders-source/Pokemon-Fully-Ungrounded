@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/hooiwagen/af/hooiwagen.png 32x26 oy0 ox0 pal0 (eerste tabel kleurtabel.py)

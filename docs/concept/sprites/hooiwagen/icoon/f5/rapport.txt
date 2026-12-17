@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/hooiwagen/af/hooiwagen.png 32x26 oy0 ox0 pal3 (pal3: rood 13/8/14, buik 3/2, poten 9/14, lijn 15)

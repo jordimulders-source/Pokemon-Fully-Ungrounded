@@ -1,0 +1,39 @@
+{
+ "model": "docs/concept/sprites/nachtaap/af/nachtaap.png",
+ "uit": "docs/concept/sprites/nachtaap/icoon/f1",
+ "kleurcfg": {
+  "pal": 2,
+  "pal_reden": "pal2: paarse vacht 12/11/4 met schaduw 14, crème gezicht en buik 3/7, roze ogen 13 met glans 3",
+  "vast": {
+   "255,255,255": 3,
+   "252,236,206": 3,
+   "224,194,160": 7,
+   "255,166,214": 13,
+   "194,160,242": 12,
+   "156,112,216": 11,
+   "156,116,92": 6,
+   "214,72,156": 13,
+   "118,76,172": 4,
+   "128,32,104": 13,
+   "80,44,128": 14,
+   "76,16,72": 13,
+   "40,24,56": 15
+  }
+ },
+ "ogen": [
+  [
+   17,
+   29,
+   21,
+   36,
+   "glans"
+  ],
+  [
+   26,
+   29,
+   32,
+   36,
+   "glans"
+  ]
+ ]
+}

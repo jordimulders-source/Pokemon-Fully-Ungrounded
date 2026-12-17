@@ -1,0 +1,38 @@
+{
+ "model": "docs/concept/sprites/olinguito_v2/af/olinguito.png",
+ "uit": "docs/concept/sprites/olinguito_v2/icoon/f1",
+ "kleurcfg": {
+  "pal": 2,
+  "pal_reden": "pal2: bruine vacht 7/6 met schaduw 14, zwart masker 15, rood oog 10",
+  "vast": {
+   "242,234,214": 3,
+   "176,162,138": 7,
+   "192,138,128": 7,
+   "158,111,71": 6,
+   "138,108,85": 6,
+   "142,79,88": 10,
+   "168,70,42": 10,
+   "107,84,66": 14,
+   "106,70,48": 14,
+   "84,68,60": 14,
+   "110,36,24": 10,
+   "74,51,36": 15,
+   "76,49,33": 15,
+   "36,23,18": 15,
+   "26,15,11": 15
+  }
+ },
+ "ogen": [
+  [
+   22,
+   35,
+   25,
+   37,
+   "meest"
+  ]
+ ],
+ "fase_vast": [
+  0,
+  0
+ ]
+}

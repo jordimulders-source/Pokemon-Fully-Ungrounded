@@ -1,0 +1,45 @@
+{
+ "model": "docs/concept/sprites/nachtaap_evo/af/nachtaap_evo.png",
+ "uit": "docs/concept/sprites/nachtaap_evo/icoon/f1",
+ "kleurcfg": {
+  "pal": 2,
+  "pal_reden": "pal2: indigo vacht 11/4 met schaduw 14, lichtblauwe strepen 5, wit gezicht 3, rode ogen 10",
+  "vast": {
+   "248,248,248": 3,
+   "240,224,196": 7,
+   "206,194,236": 12,
+   "168,196,236": 5,
+   "208,182,150": 7,
+   "158,138,204": 11,
+   "240,106,112": 10,
+   "130,104,180": 11,
+   "122,90,70": 6,
+   "200,36,60": 10,
+   "94,68,136": 4,
+   "69,48,106": 14,
+   "122,20,48": 10,
+   "50,34,78": 14,
+   "28,20,36": 15
+  }
+ },
+ "ogen": [
+  [
+   6,
+   45,
+   12,
+   51,
+   "meest"
+  ],
+  [
+   14,
+   45,
+   21,
+   51,
+   "meest"
+  ]
+ ],
+ "fase_vast": [
+  1,
+  1
+ ]
+}

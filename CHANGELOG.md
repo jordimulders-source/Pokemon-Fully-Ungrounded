@@ -4621,3 +4621,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1069] - Iconen: Poliwrath af, oogreparaties Poliwhirl en Mamallpa (17 dec)
 - Poliwrath (m6 f00) af (Jordi: "Poliwrath m6 f00.").
 - Poliwhirl: m1 f00 rechteroog opnieuw (m6 pupilkleuren, m7 + wit, m8 glans); Mamallpa: m8 f00 linkeroog opnieuw (m15 gespiegeld aan het rechteroog, m13/m14 zonder oog_vrij links). Alle versies op `icoon_pijplijn/vel_jordi_ogen_per_soort2_17dec.png`.
+
+### [v0.0.1070] - Iconen: Poliwhirl en Mamallpa af (17 dec)
+- Poliwhirl regional (m6 f00) en Mamallpa (m15 f01) af (Jordi: "Poliwhirl m6 f00. Mamallpa m15 f01"). WACHTRIJ: 55 van 137 af.

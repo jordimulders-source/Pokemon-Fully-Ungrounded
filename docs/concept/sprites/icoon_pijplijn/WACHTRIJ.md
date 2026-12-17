@@ -1,6 +1,6 @@
 # Wachtrij iconen (gegenereerd door `wachtrij.py`; opnieuw draaien na elk afgerond gesprek)
 
-137 soorten; af: 91; open: 46 in 10 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
+137 soorten; af: 92; open: 45 in 9 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
 
 | Gesprek | Nr | Lijn | Soort | Front | Front h | Icoon h | Vorm | Route | Houding | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -56,6 +56,7 @@
 | – | 88 | Krickestro (Kricketune) | Krickestro (Kricketune) | `kricketune_evo/af/krickestro.png` | 64 | 25 | slank (0.43) | kijkhoek: rechtop | draai | af |
 | – | 89 | Solrock/Lunatone-evoluties | Solclipse (Solrock) | `solrock_evo/af/solrock_evo.png` | 61 | 24 | slank (0.44) | front | voorwerp | af |
 | – | 90 | Solrock/Lunatone-evoluties | Lunacrim (Lunatone) | `lunatone_evo/af/bloedmaan.png` | 57 | 23 | massief (0.58) | front | zelfde | af |
+| – | 91 | Emolga-evoluties | Volugo (Emolga) | `emolga_evo/af/model.png` | 63 | 25 | slank (0.40) | kijkhoek: zwevend | zelfde | af |
 | – | 92 | Emolga-evoluties | Batango (Emolga) | `emolga_evo_fase3/af/fruitvampier.png` | 64 | 25 | massief (0.62) | kijkhoek: zwevend | draai | af |
 | – | 94 | Silicobra-lijn | Silicobra (regional) | `silicobra_uyuni/af/silicobra_uyuni.png` | 39 | 19 | massief (0.65) | 1 | zelfde | af |
 | – | 96 | Abra-lijn | Abra (regional) | `abra_regional/af/abra_regional.png` | 49 | 21 | slank (0.45) | 1 | zelfde | af |
@@ -134,10 +135,9 @@
 | 8 | 81 | Krassault (Octillery) | Krassault (Octillery) | `octillery_evo/af/krassault.png` | 58 | 23 | massief (0.60) | kijkhoek: rechtop | zelfde | open |
 | 8 | 83 | Skinguin (Delibird) | Skinguin (Delibird) | `skinguin/af/skinguin.png` | 61 | 24 | massief (0.56) | kijkhoek: rechtop | zelfde | open |
 | 8 | 84 | Dundragoon (Dunsparce) | Dundragoon (Dunsparce) | `dundragoon/af/dundragoon.png` | 61 | 24 | slank (0.48) | kijkhoek: zwevend | zelfde | open |
-| 9 | 91 | Emolga-evoluties | Volugo (Emolga) | `emolga_evo/af/model.png` | 63 | 25 | slank (0.40) | kijkhoek: zwevend | zelfde | open |
 | 9 | 93 | Ledinaut (Ledian) | Ledinaut (Ledian) | `ledian_evo/af/ledian_evo.png` | 64 | 25 | slank (0.47) | kijkhoek: zwevend | zelfde | open |
 | 9 | 95 | Silicobra-lijn | Salticonda | `salticonda/af/salticonda.png` | 61 | 24 | massief (0.66) | kijkhoek: slang | zelfde | open |
 | 9 | 97 | Abra-lijn | Kadabra (regional) | `kadabra_regional/af/kadabra_charlatan.png` | 54 | 22 | slank (0.36) | kijkhoek: rechtop | zelfde | open |
 | 9 | 98 | Abra-lijn | Alakazam (regional) | `alakazam_regional/af/alakazam_charlatan.png` | 63 | 25 | slank (0.41) | kijkhoek: rechtop | zelfde | open |
-| 10 | 102 | Rufflet-lijn | Rufflet (regional) | `rufflet_regional/af/rufflet.png` | 46 | 21 | massief (0.56) | kijkhoek: rechtop | zelfde | open |
-| 10 | 103 | Rufflet-lijn | Harpiary | `harpij_braviary/af/harpij.png` | 61 | 24 | massief (0.58) | kijkhoek: rechtop | zelfde | open |
+| 9 | 102 | Rufflet-lijn | Rufflet (regional) | `rufflet_regional/af/rufflet.png` | 46 | 21 | massief (0.56) | kijkhoek: rechtop | zelfde | open |
+| 9 | 103 | Rufflet-lijn | Harpiary | `harpij_braviary/af/harpij.png` | 61 | 24 | massief (0.58) | kijkhoek: rechtop | zelfde | open |

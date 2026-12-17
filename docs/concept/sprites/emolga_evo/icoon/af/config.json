@@ -1,0 +1,41 @@
+{
+ "model": "docs/concept/sprites/emolga_evo/af/model.png",
+ "uit": "docs/concept/sprites/emolga_evo/icoon/m7",
+ "ogen": [
+  [
+   16,
+   55,
+   19,
+   59,
+   "glans"
+  ],
+  [
+   12,
+   53,
+   21,
+   60,
+   "pupil",
+   [
+    "16,16,24"
+   ]
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 2,
+  "pal_reden": "pal2 zoals Emolga: zwart 1/14 met lijn 15, wit 3/2, geel 9/8; oog: zwart pupilmasker met witte punt (glans [16,55,19,59]) in de witte oogring (pupil [12,53,21,60]), Jordi 17 dec \"Kijk naar het model\"",
+  "vast": {
+   "240,246,250": 3,
+   "180,194,208": 2,
+   "140,152,172": 2,
+   "248,220,80": 9,
+   "224,184,40": 8,
+   "184,140,24": 8,
+   "98,96,114": 1,
+   "64,64,82": 14,
+   "38,38,52": 14,
+   "16,16,24": 15
+  }
+ },
+ "oy": 1,
+ "ox": 1
+}

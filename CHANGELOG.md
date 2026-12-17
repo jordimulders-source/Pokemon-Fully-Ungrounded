@@ -4818,3 +4818,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1091] - Iconen gesprek 11: Volugo-oog naar het model (17 dec)
 - Jordi: "Ik zie geen ogen", "Kijk naar het model": het oog = witte ring met zwart pupilmasker en witte punt. Volugo m6/m7 (glans-vak om het pupilmasker vóór het pupil-vak om de ring). Keurder: m7 f11 (7). Vel `icoon_pijplijn/rondes_volugo_pupilmasker_17dec.png`.
+
+### [v0.0.1092] - Iconen gesprek 11 af: Volugo (17 dec)
+- Volugo m7 f11 af (Jordi: "Doe maar rechtsonder, minst slecht"). Gesprek 11 compleet: Alphyena, Bibuilder, Sunova, Krickestro, Volugo, Batango. ICOON_WERKWIJZE §0 nr. 40 aangevuld met wat werkte (glans-vak strak om het pupilmasker vóór het pupil-vak om de ring). WACHTRIJ opnieuw; CLAUDE.md stand bijgewerkt.

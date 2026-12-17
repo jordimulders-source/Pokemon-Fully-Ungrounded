@@ -4696,3 +4696,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1086] - Iconen: Kiskiddo, Harvestilt, Picapau en Picaraio af (17 dec)
 - Jordi: "Kiskiddo 2e van linksboven, harvestilt 2e van linksboven, picapau 3e van linksboven, picaraio linksonder, maar zitten kleine gaten in de voelsprieten en staart" → Kiskiddo f7 oy0 ox0, Harvestilt f8 oy0 ox0, Picapau f1 oy0 ox1, Picaraio f3 oy0 ox0 in `icoon/af/`.
 - Picaraio: gaten in de 1-px krullijnen en het staartkoord dicht met fixes in lijnkleur 15 op de blokken waar het model één lijnpixel had (f4); ICOON_WERKWIJZE §0 nr. 35. Vel: `icoon_pijplijn/af_gesprek3_17dec.png`.
+
+### [v0.0.1087] - Iconen gesprek 3: rondes Chiselcub, Mosaguar, Pitaling, Pitaleap, Pitarex (17 dec)
+- Merge van `youthful-dijkstra` (iconenwerk); ICOON_WERKWIJZE §0: daar nr. 32 en 35 hier als nr. 36 (na een samenvatting stoppen) en nr. 37 (effen vlakken), zodat de nummers 32–35 van main blijven.
+- Front als model, alle stappen 1–9 (§0 nr. 28, 32, 33). Welp en steenjaguar delen `steenmozaiek/`: eigen submappen `icoon/welp/` en `icoon/steenjaguar/`; `wachtrij.py` kijkt ook naar `icoon/<frontnaam>/af`. Nieuw hulpscript `icoon_pijplijn/rondes_vel.py` (rondesvel per soort).
+- Rondes: Chiselcub f1–f4 (pal0), Mosaguar f1–f5 (pal2), Pitaling f1–f4, Pitaleap f1–f5, Pitarex f1–f4 (pal1); keuzes per ronde in de NOTITIES.
+- Keurder: kandidaten Chiselcub f4 f10/f00, Pitaling f4 f00/f10 en f2 f00, Pitarex f4 f00/f10; Mosaguar en Pitaleap vastgelopen na 5 rondes (oog in de muil, resp. rug effen of grijs). Vel: `icoon_pijplijn/vel_gesprek3_alle_rondes_jaguar_pitahaya_17dec.png`; Jordi kiest.

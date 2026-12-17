@@ -8,3 +8,4 @@
   - m2 = m1 + `geen_lijn` 30,36,58 (hoofdkleur lijf, L 14,6)
   - m3 = m2 + `lijn_min` 3 (de spiraal en de vulling van kop en scherven bleven anders onder lijnkleur; nu leesbaar)
 - Keurder 17 dec: kandidaat m3 f00 en f01 (6). m1/m2 spiraal weg (4); m3 f10/f11 5,5. Scherven worden lijnstreepjes, lichtblauwe staartspies valt weg. Voorste oog 1 px tegen de omtrek: ligt in het model zelf op de omtrek, geen vakfout.
+- Jordi 17 dec: "Singulord onderste rij 2e van rechts" -> m3 f10 in af/.

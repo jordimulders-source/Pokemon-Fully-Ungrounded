@@ -4669,3 +4669,8 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1080] - Les: na een samenvatting stoppen (17 dec)
 - ICOON_WERKWIJZE §0 nr 32: na een samenvatting geen nieuwe soorten beginnen, volgende soorten in een nieuw gesprek (Jordi: "Nee want met een samenvatting gaat het fout"); nieuwe ronde eerst met een pixelvergelijking op verschil controleren.
+
+### [v0.0.1081] - Iconen: rondes Capybarrel, Hornlet, Impalar, Globsnail, Clionice (17 dec)
+- Front als model (ICOON_WERKWIJZE §0 nr. 28, 32–34), stappen 1–7: NOTITIES, palet, kleurtabel nagelopen, `maak_varianten.py`, stap 6 (`icoon_pijplijn/stap6_gesprek7_17dec.png`), keurder.
+- Capybarrel f1–f2 (pal5), Hornlet f1–f4 (pal5; f4 = keurderreparatie crème oogring), Impalar f1–f2 (pal3, hoorns blauw), Globsnail f1–f4 (pal3; f4 = duplicaat van f2), Clionice f1–f2 (pal3).
+- Vel met alle rondes en fasen voor Jordi: `icoon_pijplijn/vel_gesprek7_alle_rondes_17dec.png` (per soort ook `rondes_<soort>_17dec.png`). Nog niets af.

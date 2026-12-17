@@ -1,0 +1,30 @@
+{
+ "model": "docs/concept/sprites/sneeuwbolslak_fase2/af/sneeuwbolslak_fase2.png",
+ "uit": "docs/concept/sprites/sneeuwbolslak_fase2/icoon/f1",
+ "kleurcfg": {
+  "pal": 3,
+  "pal_reden": "pal3: ijs wit 3, lichtblauw 6, blauwgroen 5, donkerblauw 4; rode kraag 8",
+  "vast": {
+   "246,252,255": 3,
+   "214,238,244": 3,
+   "176,214,228": 6,
+   "130,182,206": 6,
+   "104,152,212": 5,
+   "82,140,168": 5,
+   "169,71,77": 8,
+   "54,100,168": 4,
+   "138,64,73": 8,
+   "46,82,112": 4,
+   "24,32,50": 15
+  }
+ },
+ "ogen": [
+  [
+   11,
+   45,
+   14,
+   48,
+   "glans"
+  ]
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "model": "docs/concept/sprites/impala_lijn/dikdik/af/dikdik.png",
+ "uit": "docs/concept/sprites/impala_lijn/dikdik/icoon/f3",
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5: bruin lijf 7/6/14 (hoofdkleur), cr\u00e8me oogring/buik 3, snuit grijsbruin 1/14, speerpunten grijs 1/14; f3: lijfbruin 194/160 -> 6, schaduw 14 (tussen f1 te bleek en f2 te oranje)",
+  "vast": {
+   "244,221,190": 3,
+   "212,174,132": 7,
+   "194,120,56": 6,
+   "184,148,106": 7,
+   "160,92,40": 6,
+   "132,102,70": 6,
+   "140,110,94": 1,
+   "110,116,128": 1,
+   "108,58,26": 14,
+   "106,76,64": 14,
+   "92,68,44": 14,
+   "86,92,104": 14,
+   "62,66,78": 14,
+   "66,34,18": 15,
+   "24,16,20": 15
+  }
+ },
+ "ogen": [
+  [
+   22,
+   25,
+   29,
+   32,
+   "pupil",
+   [
+    "24,16,20",
+    "66,34,18"
+   ]
+  ]
+ ]
+}

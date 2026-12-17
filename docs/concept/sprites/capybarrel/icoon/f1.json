@@ -1,0 +1,32 @@
+{
+ "model": "docs/concept/sprites/capybarrel/af/capybarrel.png",
+ "uit": "docs/concept/sprites/capybarrel/icoon/f1",
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5 (zoals Capykart): vacht 7/6 + bruinlijn 14, ton oranje 13/10, banden en snuit grijs 1/14, tanden 3",
+  "vast": {
+   "255,255,255": 3,
+   "236,180,134": 7,
+   "206,144,102": 6,
+   "166,106,80": 6,
+   "122,72,50": 14,
+   "246,170,102": 13,
+   "214,128,76": 13,
+   "174,98,64": 10,
+   "132,126,132": 1,
+   "86,86,98": 14,
+   "90,78,84": 14,
+   "56,44,52": 15,
+   "32,20,28": 15
+  }
+ },
+ "ogen": [
+  [
+   23,
+   34,
+   26,
+   37,
+   "donker"
+  ]
+ ]
+}

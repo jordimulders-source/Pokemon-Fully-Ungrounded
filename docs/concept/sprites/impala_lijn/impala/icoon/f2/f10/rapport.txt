@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/impala_lijn/impala/af/impala.png 21x31 oy1 ox0 pal3 (pal3: zilver lijf grijs 2/1/14 (hoofdkleur), witte borst 3, stalen hoorns blauw 6/5/4 (eigen familie); f2: hoorns blauw 6/5/4 met 40,48,64 niet als lijn (f1: hoorns vielen in lijn 15 met losse blauwe spikkels); lijf 3/2/1/14 meer schaduw)

@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/salticonda/af/salticonda.png 32x31 oy1 ox1 pal3 (pal3: crème lijf als grijsladder 3 > 2 > 1 > 14 (geen crèmefamilie naast turquoise in één palet), turquoise strepen 6 > 5 > 4, vonkje geel 10)

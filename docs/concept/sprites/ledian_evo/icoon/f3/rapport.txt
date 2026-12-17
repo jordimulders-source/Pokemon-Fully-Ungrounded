@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/ledian_evo/af/ledian_evo.png 32x32 oy0 ox0 pal0 (pal0: rood 6 met oranje 7 als licht (hoofdkleur rood i.p.v. oranje zoals f1), grijs 1/14/15, wit 3/2, geel 5/4)

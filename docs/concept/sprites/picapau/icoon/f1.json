@@ -1,0 +1,34 @@
+{
+ "model": "docs/concept/sprites/picapau/af/picapau.png",
+ "uit": "docs/concept/sprites/picapau/icoon/f1",
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0: geel 5/4, vleugel en staart bruin 7/6/14 zoals Pidgey, rode wang 6, snavel 14/2, cr\u00e8me vlekken 3, lijn 15",
+  "vast": {
+   "24,20,16": 15,
+   "64,64,72": 14,
+   "150,140,116": 2,
+   "255,255,255": 3,
+   "240,232,184": 3,
+   "250,236,150": 5,
+   "238,206,86": 5,
+   "210,164,52": 4,
+   "200,130,72": 7,
+   "186,96,44": 6,
+   "156,82,0": 6,
+   "123,41,8": 14,
+   "98,49,8": 14,
+   "232,82,58": 6,
+   "178,42,34": 6
+  }
+ },
+ "ogen": [
+  [
+   24,
+   27,
+   29,
+   32,
+   "glans"
+  ]
+ ]
+}

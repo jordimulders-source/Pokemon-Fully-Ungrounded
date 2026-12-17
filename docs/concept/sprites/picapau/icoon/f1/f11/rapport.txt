@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/picapau/af/picapau.png 17x25 oy1 ox1 pal0 (pal0: geel 5/4, vleugel en staart bruin 7/6/14 zoals Pidgey, rode wang 6, snavel 14/2, crème vlekken 3, lijn 15)

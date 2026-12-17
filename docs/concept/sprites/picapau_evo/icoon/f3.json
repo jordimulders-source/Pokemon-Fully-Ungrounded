@@ -1,0 +1,34 @@
+{
+ "model": "docs/concept/sprites/picapau_evo/af/picapau_evo.png",
+ "uit": "docs/concept/sprites/picapau_evo/icoon/f3",
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0 bruin zoals Pidgey/Fearow (keurder): licht 11, midden 7, schaduw 6, donker 14; buik 3/11/2",
+  "vast": {
+   "24,20,16": 15,
+   "238,156,88": 11,
+   "204,112,56": 7,
+   "150,72,38": 6,
+   "104,48,24": 14,
+   "252,244,216": 3,
+   "232,210,160": 11,
+   "198,166,116": 2,
+   "84,76,76": 14,
+   "148,138,134": 1,
+   "208,200,196": 2,
+   "250,214,64": 5,
+   "255,246,168": 5,
+   "214,156,36": 4,
+   "234,82,74": 10
+  }
+ },
+ "ogen": [
+  [
+   20,
+   11,
+   23,
+   15,
+   "glans"
+  ]
+ ]
+}

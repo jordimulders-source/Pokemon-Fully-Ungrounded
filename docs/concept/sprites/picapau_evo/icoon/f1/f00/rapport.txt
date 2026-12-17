@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/picapau_evo/af/picapau_evo.png 32x31 oy0 ox0 pal0 (pal0: roestbruin 7/6/14 zoals Pidgey, crème buik 3/11/2, snavel 2/1/14, bliksem 5/4, roze wang 10, lijn 15)

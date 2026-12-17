@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/picapau/af/picapau.png 17x24 oy1 ox0 pal3 (pal3: geel 11/10/12 (3 tonen, licht linksboven), vleugel tan 9/14, rode wang 8, snavel 14/2, lijn 15)

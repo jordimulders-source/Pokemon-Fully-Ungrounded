@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/sneeuwbolslak_fase2/af/sneeuwbolslak_fase2.png 29x20 oy1 ox1 pal3 (pal3: ijs wit 3, lichtblauw 6, blauwgroen 5, donkerblauw 4; rode kraag 8)

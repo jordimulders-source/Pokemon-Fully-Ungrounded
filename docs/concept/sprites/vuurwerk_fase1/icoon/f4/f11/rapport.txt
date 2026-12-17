@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/vuurwerk_fase1/af/vuurwerk_fase1.png 16x31 oy1 ox1 pal0 (pal0: roze lijf 11/10 met schaduw 14 zoals Clefairy/Jigglypuff; gezicht en pijl wit/grijs 3/2, geel 5/4, rode pijlonderkant 11/6/14, lijn 15; f4: Jordi "geen goede ogen": oog zoals Wooper (1 donkere pupil + glans, los van de kaaklijn), modus gf)

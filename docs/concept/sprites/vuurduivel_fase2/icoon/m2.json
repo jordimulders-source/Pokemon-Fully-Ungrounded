@@ -1,0 +1,44 @@
+{
+ "model": "docs/concept/sprites/vuurduivel_fase2/af/vuurduivel2.png",
+ "uit": "docs/concept/sprites/vuurduivel_fase2/icoon/m2",
+ "ogen": [
+  [
+   27,
+   18,
+   30,
+   21,
+   "licht"
+  ],
+  [
+   22,
+   25,
+   25,
+   26,
+   "donker"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5: kop 3/7, vuur 9/13/10, lijf 2/1/14 (46,44,44 geen lijn: lijf was 50% lijnkleur 15, effen), poten 7/6 en hoorns 6 (hoorns vielen weg in het zwarte lijf), lijn 15",
+  "vast": {
+   "240,229,186": 3,
+   "218,184,134": 7,
+   "250,205,110": 9,
+   "240,135,62": 13,
+   "205,75,50": 10,
+   "200,36,40": 10,
+   "138,30,34": 10,
+   "105,20,22": 15,
+   "124,97,77": 7,
+   "80,64,52": 6,
+   "50,40,34": 15,
+   "105,100,100": 2,
+   "76,72,72": 1,
+   "46,44,44": 14,
+   "3,1,1": 15
+  }
+ },
+ "geen_lijn": [
+  "46,44,44"
+ ]
+}

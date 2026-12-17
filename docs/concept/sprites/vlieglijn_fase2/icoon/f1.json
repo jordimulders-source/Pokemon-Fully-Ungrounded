@@ -1,0 +1,41 @@
+{
+ "model": "docs/concept/sprites/vlieglijn_fase2/af/mug.png",
+ "uit": "docs/concept/sprites/vlieglijn_fase2/icoon/f1",
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0: vleugels grijs 3/2/1/14, lijf en poten paars 8/9/14, geel 5/4, LED-vizier 15 met paars 8/9, lijn 15",
+  "vast": {
+   "226,226,234": 3,
+   "162,162,178": 2,
+   "112,112,130": 1,
+   "82,82,102": 14,
+   "238,222,96": 5,
+   "176,150,36": 4,
+   "240,172,255": 8,
+   "182,118,198": 8,
+   "150,56,196": 9,
+   "122,68,140": 9,
+   "76,36,94": 14,
+   "142,136,182": 8,
+   "84,78,122": 14,
+   "46,42,66": 15,
+   "16,16,24": 15
+  }
+ },
+ "ogen": [
+  [
+   13,
+   22,
+   17,
+   26,
+   "licht"
+  ],
+  [
+   19,
+   22,
+   23,
+   27,
+   "licht"
+  ]
+ ]
+}

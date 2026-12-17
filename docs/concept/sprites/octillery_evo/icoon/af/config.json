@@ -1,0 +1,31 @@
+{
+ "model": "docs/concept/sprites/octillery_evo/af/krassault.png",
+ "uit": "docs/concept/sprites/octillery_evo/icoon/m3",
+ "ogen": [
+  [
+   35,
+   36,
+   40,
+   39,
+   "pupil"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0 (zoals Octillery/Scizor): lijf rood 11/10/6, diepste schaduw 14, oog/stippen geel 5/4, lijn 15 | m3 (keurder): binnenlijn 72,16,32 op 14 i.p.v. 15",
+  "vast": {
+   "248,232,160": 5,
+   "232,192,96": 5,
+   "232,144,144": 11,
+   "200,96,104": 10,
+   "176,120,40": 4,
+   "168,56,72": 6,
+   "120,32,48": 6,
+   "96,24,40": 14,
+   "72,16,32": 14,
+   "24,8,16": 15
+  }
+ },
+ "oy": 1,
+ "ox": 1
+}

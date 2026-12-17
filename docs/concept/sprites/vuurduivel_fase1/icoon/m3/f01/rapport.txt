@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/vuurduivel_fase1/af/vuurduivel.png 20x25 oy0 ox1 pal5 (pal5 (hoofdkleur zwart lijf + vuurhaar rood/oranje/geel, bruine broek): lijf 2/1/14 + lijn 15, vuur 9/13/10, broek 7/6, oogwit 3; mondbinnenkant 15, tong 10; m3: alleen linkeroog gf, rechteroog blijft pupil (was OK))

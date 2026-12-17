@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/sneeuwbolslak/af/sneeuwbolslak.png 23x19 oy1 ox0 pal3 (pal3: ijsblauw. Lijf wit/grijs 3/2 + schaduw 5; bol lichtblauw 6 + rand 4; huisje tan 9 + grijs 1; sjaal/voet roze-rood 7/8)

@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/potoo/af/potoo.png 16x32 oy0 ox0 pal2 (pal2: lijf wit/grijs 3/2/1/14, gezichtsvlek blauwpaars 5/11/4 (pal2 heeft paars))

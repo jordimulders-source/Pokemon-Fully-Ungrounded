@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/vuurduivel_fase2/af/vuurduivel2.png 28x30 oy1 ox0 pal5 (pal5 (hoofdkleur zwart lijf + rode manen, crème kop, bruine poten/hoorns): kop 3/7, vuur 9/13/10, poten/hoorns 6/14, lijf 1/14 + lijn 15)

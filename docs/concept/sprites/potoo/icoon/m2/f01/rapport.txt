@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/potoo/af/potoo.png 16x32 oy0 ox1 pal3 (pal3: lijf wit/grijs 3/2/1/14, gezichtsvlek blauw 6/5/4 (pal3 heeft een blauwe ladder))

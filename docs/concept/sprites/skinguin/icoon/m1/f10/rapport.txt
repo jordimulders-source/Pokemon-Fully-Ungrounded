@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/skinguin/af/skinguin.png 31x30 oy1 ox0 pal1 (pal1 (zoals Delibird): rood 7/13, diepste rood 14, wit 3/2/1, geel 10/9, snaveldonker 14, lijn 15)

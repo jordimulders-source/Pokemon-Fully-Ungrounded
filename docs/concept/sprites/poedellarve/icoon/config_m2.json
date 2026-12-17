@@ -1,0 +1,55 @@
+{
+ "model": "docs/concept/sprites/poedellarve/af/poedellarve.png",
+ "uit": "docs/concept/sprites/poedellarve/icoon/m2",
+ "kleurcfg": {
+  "pal": 2,
+  "pal_reden": "pal2 grijsladder: wit 3, cr\u00e8me/schaduw 2, 1, 14; sprieten grijs",
+  "vast": {
+   "246,244,234": 3,
+   "226,216,200": 3,
+   "218,202,184": 2,
+   "206,194,182": 2,
+   "194,176,162": 2,
+   "182,162,152": 2,
+   "146,128,120": 1,
+   "104,88,82": 14,
+   "52,40,36": 15,
+   "16,8,8": 15
+  }
+ },
+ "ogen": [
+  [
+   19,
+   45,
+   23,
+   49,
+   "pupil",
+   [
+    "16,8,8"
+   ]
+  ],
+  [
+   14,
+   45,
+   15,
+   48,
+   "donker"
+  ],
+  [
+   15,
+   48,
+   17,
+   49,
+   "donker"
+  ],
+  [
+   15,
+   49,
+   19,
+   51,
+   "donker"
+  ]
+ ],
+ "oy": 0,
+ "ox": 0
+}

@@ -1,0 +1,41 @@
+{
+ "model": "docs/concept/sprites/vuurwerk_fase3/af/vuurwerkslang.png",
+ "uit": "docs/concept/sprites/vuurwerk_fase3/icoon/f2",
+ "kleurcfg": {
+  "pal": 2,
+  "pal_reden": "pal2: kop crème 3/7/6, geel 9/8, roze lijf lila-magenta 12/13/14, rode vlammen 10/14, koplijnen 14, lijn 15 (zoals Axolaunch f2)",
+  "vast": {
+   "255,240,165": 9,
+   "250,234,196": 3,
+   "250,222,105": 9,
+   "240,208,162": 7,
+   "222,160,115": 6,
+   "205,150,55": 8,
+   "246,130,170": 12,
+   "236,86,158": 13,
+   "173,38,92": 14,
+   "250,128,128": 10,
+   "225,58,73": 10,
+   "150,29,49": 14,
+   "83,24,41": 14,
+   "112,56,43": 14,
+   "45,18,28": 15
+  }
+ },
+ "ogen": [
+  [
+   5,
+   22,
+   6,
+   24,
+   "donker"
+  ],
+  [
+   12,
+   21,
+   14,
+   23,
+   "donker"
+  ]
+ ]
+}

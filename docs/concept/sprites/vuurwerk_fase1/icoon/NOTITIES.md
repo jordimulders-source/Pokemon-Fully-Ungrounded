@@ -1,0 +1,14 @@
+# Icoon Axolaunch (vuurwerk-lijn fase 1) (17 dec, gesprek 4)
+- Route: front als model (ICOON_WERKWIJZE §0 nr. 28/32/34; wachtrij zegt `kijkhoek: slang`, geen Gemini). Model = `vuurwerk_fase1/af/vuurwerk_fase1.png`.
+- Onmisbare kenmerken (SPEC/front): roze vuuraxolotl die om een rechtopstaande vuurpijl krult; crème kop met kieuwen; gele vlamstreep in de pijl; rode onderkant van de pijl.
+- Gezichtstabel: linkeroog `glans` [33,11,35,13] (zwart met witte glans), rechteroog `glans` [39,15,42,18]; mond: geen vak (in het model niet zichtbaar, SPEC r7: "mond is niet echt zichtbaar").
+- Valt weg: de losse vlamkrulletjes worden kleiner; sterretjes waren al weg.
+- Oog per soort (§0 nr. 30–31): zoals Wooper (`graphics/pokemon/wooper/icon.png`): donker oog van 1–2 px; ons model heeft een glans, die blijft waar de fase het toelaat.
+- Rondes (configs `f<n>.json`, alle rasterfasen in `f<n>/`):
+  - f1 pal0: roze 11/10, karmijnschaduw 14 (zoals Clefairy/Jigglypuff), kop wit/grijs 3/2, geel 5/4, rood 11/6/14.
+  - f2 pal2: kop crème 3/7/6, geel 9/8, roze lila-magenta 12/13/14, rood 10/14.
+  - f3 pal0: als f1 maar karmijn (173,38,92) op 6; reparatie na stap 6 (bij Pyrowyrm gaf karmijn op 14 grote grijze vlakken, §0 nr. 14; voor de lijn gelijk gehouden).
+- Keurder 17 dec: kandidaat f1 f10 (6,5); f1 f01/f11 en f2 f10 ook 6. f3: karmijn op 6 geeft oranje spikkels in het roze (5). Ogen: f10 beide leesbaar; f00 geen.
+- Vel voor Jordi: `icoon_pijplijn/vel_gesprek4_alle_rondes_17dec.png` (alle rondes en fasen).
+- Jordi 17 dec: "De rest heeft geen goede ogen" (§0 nr. 39). Oorzaak: met `glans` was het linkeroog weg in de taupe band en het rechteroog een klodder van 3 px aan de kaaklijn; Wooper heeft 1 donkere pupil los in het gezicht.
+- f4 = f1 met ogen `gf` (§0 nr. 30). Keurder: f00 6,5 (beide ogen 1 losse pupil), f01 6,5, f10 5,5, f11 5. Op `icoon_pijplijn/vel_gesprek4_ogen_17dec.png`.

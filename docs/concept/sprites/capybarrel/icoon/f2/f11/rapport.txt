@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/capybarrel/af/capybarrel.png 23x17 oy1 ox1 pal5 (pal5 (zoals Capykart): vacht 7/6 + bruinlijn 14, ton oranje 13/10, banden en snuit grijs 1/14, tanden 3; f2: vacht midden 206,144,102 -> 7 (minder effen bruin))

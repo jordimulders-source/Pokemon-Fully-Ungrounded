@@ -1,0 +1,56 @@
+{
+ "model": "docs/concept/sprites/sneeuwmonster_fase2/af/sneeuwmonster2.png",
+ "uit": "docs/concept/sprites/sneeuwmonster_fase2/icoon/m4g",
+ "ogen": [
+  [
+   21,
+   19,
+   25,
+   24,
+   "donker"
+  ],
+  [
+   30,
+   20,
+   35,
+   25,
+   "donker"
+  ],
+  [
+   21,
+   25,
+   35,
+   27,
+   "donker"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 3,
+  "pal_reden": "pal3 zoals m3, sneeuwladder een trede donkerder (208,226,244 op 6, 162,191,222 op 5): m1-m3 hadden 31-40 % wit in \u00e9\u00e9n vlak (effen.py, officieel p90 22 %); m4g: als m4, gezicht naar verhouding (ogen_raster, \u00a70 nr. 39: Jordi \"ogen en gezicht ... niet goed naar verhouding geschaald\")",
+  "vast": {
+   "244,250,255": 3,
+   "208,226,244": 6,
+   "162,191,222": 5,
+   "120,156,190": 5,
+   "62,96,140": 4,
+   "24,32,56": 15,
+   "204,144,88": 9,
+   "160,104,56": 9,
+   "132,78,42": 14,
+   "88,92,104": 14,
+   "160,166,176": 2,
+   "216,72,32": 13,
+   "232,124,44": 13,
+   "244,192,80": 10,
+   "52,50,58": 15
+  }
+ },
+ "ogen_raster": [
+  0,
+  1
+ ],
+ "fase_vast": [
+  0,
+  1
+ ]
+}

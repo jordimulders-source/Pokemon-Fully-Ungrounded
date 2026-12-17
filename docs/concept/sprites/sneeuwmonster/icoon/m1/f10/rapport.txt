@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/sneeuwmonster/af/sneeuwmonster.png 14x22 oy1 ox0 pal3 (pal3: sneeuw wit 3 / lichtblauw 6 / 5 / donkerblauw 4, lijn 15; knopen grijs 1/14/15; ogen glans (rond donker oog met glans onder, SPEC))

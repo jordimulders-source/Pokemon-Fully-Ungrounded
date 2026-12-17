@@ -1,0 +1,48 @@
+{
+ "model": "docs/concept/sprites/sneeuwmonster_fase2/af/sneeuwmonster2.png",
+ "uit": "docs/concept/sprites/sneeuwmonster_fase2/icoon/m5",
+ "ogen": [
+  [
+   21,
+   19,
+   25,
+   24,
+   "donker"
+  ],
+  [
+   30,
+   20,
+   35,
+   25,
+   "donker"
+  ],
+  [
+   21,
+   25,
+   35,
+   27,
+   "donker"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "keurder-reparatie (stap 7): als m2 (pal5, houten emmer 7/6), sneeuwladder een trede donkerder (208,226,244 op 2, 162,191,222 op 1) zoals m4",
+  "vast": {
+   "244,250,255": 3,
+   "208,226,244": 2,
+   "162,191,222": 1,
+   "120,156,190": 1,
+   "62,96,140": 14,
+   "24,32,56": 15,
+   "204,144,88": 7,
+   "160,104,56": 6,
+   "132,78,42": 6,
+   "88,92,104": 14,
+   "160,166,176": 2,
+   "216,72,32": 10,
+   "232,124,44": 13,
+   "244,192,80": 9,
+   "52,50,58": 15
+  }
+ }
+}

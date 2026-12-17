@@ -1,0 +1,5 @@
+gekozen fase oy0 ox0
+oy0 ox0: vak0 gf OK (1 px), vak1 gf OK (2 px), vak2 gf OK (2 px), vak3 gf OK (2 px), vak4 gf OK (2 px), vak5 gf OK (2 px), vak6 gf OK (2 px), vak7 gf OK (2 px), vak8 gf OK (2 px), vak9 gf OK (2 px), vak10 gf OK (1 px), vak11 gf OK (2 px), vak12 gf OK (2 px)
+oy0 ox1: vak0 gf OK (1 px), vak1 gf OK (2 px), vak2 gf OK (2 px), vak3 gf OK (2 px), vak4 gf OK (2 px), vak5 gf OK (2 px), vak6 gf OK (2 px), vak7 gf OK (2 px), vak8 gf OK (2 px), vak9 gf WEG (2 px), vak10 gf OK (1 px), vak11 gf OK (2 px), vak12 gf OK (2 px)
+oy1 ox0: vak0 gf OK (1 px), vak1 gf OK (2 px), vak2 gf OK (2 px), vak3 gf OK (2 px), vak4 gf OK (2 px), vak5 gf OK (2 px), vak6 gf OK (2 px), vak7 gf OK (2 px), vak8 gf OK (2 px), vak9 gf OK (2 px), vak10 gf WEG (1 px), vak11 gf OK (2 px), vak12 gf WEG (2 px)
+oy1 ox1: vak0 gf OK (1 px), vak1 gf OK (2 px), vak2 gf OK (2 px), vak3 gf OK (2 px), vak4 gf OK (2 px), vak5 gf OK (2 px), vak6 gf OK (2 px), vak7 gf OK (2 px), vak8 gf OK (2 px), vak9 gf OK (2 px), vak10 gf OK (1 px), vak11 gf OK (2 px), vak12 gf OK (2 px)

@@ -1,0 +1,52 @@
+{
+ "model": "docs/concept/sprites/guarana/af/guarana.png",
+ "uit": "docs/concept/sprites/guarana/icoon/m1",
+ "ogen": [
+  [
+   17,
+   19,
+   22,
+   22,
+   "pupil",
+   [
+    "16,16,16"
+   ]
+  ],
+  [
+   25,
+   22,
+   30,
+   25,
+   "pupil",
+   [
+    "16,16,16"
+   ]
+  ],
+  [
+   15,
+   29,
+   20,
+   32,
+   "pupil",
+   [
+    "16,16,16"
+   ]
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 1,
+  "pal_reden": "pal1: rank groen 5/4 + donkergroen 14, vrucht rood ladder 7 (licht) / 13 / 14 (donker raster = binnenlijn), oogwit 3, lijn 15; ogen pupil (Weepinbell-oog: pupil + wit, zoals icon_gba)",
+  "vast": {
+   "248,248,248": 3,
+   "166,198,108": 5,
+   "122,160,80": 4,
+   "84,122,64": 4,
+   "58,86,46": 14,
+   "240,136,104": 7,
+   "224,80,56": 13,
+   "176,56,48": 13,
+   "120,28,32": 14,
+   "16,16,16": 15
+  }
+ }
+}

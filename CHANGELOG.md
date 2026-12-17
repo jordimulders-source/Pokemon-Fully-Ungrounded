@@ -4936,3 +4936,16 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1092] - Icoon: Hitmongroove af (17 dec)
 - Jordi: "M1 f11, de nieuwe zijn nog slechter" → Hitmongroove m1 f11 in `hitmontop_evo/icoon/af/`. Les in ICOON_WERKWIJZE §0 nr. 41: verkleinen van de front met een factor boven 2 kost het gezicht; de exacte 2×-reductie blijft de route. Gesprek 10 is af (alle zes soorten).
+### [v0.0.1088] - Iconen gesprek 8: guaraná- en sneeuwmonster-lijn, rondes voor Jordi (17 dec)
+- Merge van de iconentak magical-sagan (gnome-lijn, Stellet, Singulord) in deze tak; conflict in ICOON_WERKWIJZE §0 opgelost (kleurreparaties = nr. 37, effen vlakken = nr. 38; verwijzing in CLAUDE.md bijgewerkt), wachtrij opnieuw gegenereerd (86 van 137 af).
+- Guaraneye (m1–m5), Guarangle (m1–m6), Sloshie (m1–m3), Saunowman (m1–m5), Yetitowel (m1–m4): front als model, stappen 1–7, NOTITIES en configs per soort in `<soort>/icoon/`; keuringen in `guarana/icoon/KEURING_17dec.md` en `sneeuwmonster/icoon/KEURING_17dec.md`.
+- Oogvakken van de guaraná-lijn strakker gemeten: met de zwarte hoekpixels van de omlijning erin verdween de pupil (zelfde zwart).
+- Alle versies op `icoon_pijplijn/vel_jordi_gesprek8_17dec.png` (per soort ook `rondes_<naam>_17dec.png`); Jordi kiest.
+
+### [v0.0.1089] - Iconen: Guaraneye en Guarangle af; gezicht sneeuwmonster-lijn naar verhouding (17 dec)
+- Jordi: "Guaraneye 4e rij 3, guarangle 4e rij 2" → Guaraneye m4 f10 en Guarangle m4 f01 in `icoon/af/` (wachtrij: 88 van 137 af).
+- Jordi over de sneeuwmonster-lijn: "alles goed behalve ogen en gezicht, die zijn niet goed naar verhouding geschaald" → ICOON_WERKWIJZE §0 nr. 39; `half_icoon.py` kreeg `ogen_raster` (gezichtsvak = halve modelmaat op het 2×2-raster, rest van het oog via oog_vrij). Nieuwe rondes m<n>g voor Sloshie (m1g–m3g), Saunowman (m1g–m5g) en Yetitowel (m1g–m4g); gemeten: ogen op doelmaat in alle fasen.
+- Keurder op de g-rondes; reparatie m<n>h (Sloshie m1h/m3h: glans uit het echte oog; Yetitowel m1h/m3h/m4h: oogvak = pupilrij). Alle versies van de lijn op `icoon_pijplijn/vel_jordi_sneeuwmonster_gezicht_17dec.png`.
+
+### [v0.0.1090] - Iconen: sneeuwmonster-lijn af (17 dec)
+- Jordi: "Sloshie laatste 2e rij, saunowman 2e in de 8e rij, yetitowel 1e, 2e rij" → Sloshie m1g f11, Saunowman m4g f01, Yetitowel m1g f00 in `icoon/af/` (wachtrij: 91 van 137 af; gesprek 8 klaar).

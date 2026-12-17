@@ -24,6 +24,16 @@ GF = [(k, v) for k, v in enumerate(cfg.get('ogen', [])) if v[4] == 'gf']   # 'gf
 if GF:
     ORIG = [k for k, v in enumerate(cfg['ogen']) if v[4] != 'gf']
     cfg = dict(cfg); cfg['oog_vrij'] = list(cfg.get('oog_vrij', [])) + [v[:4] for _, v in GF]; cfg['ogen'] = [v for v in cfg['ogen'] if v[4] != 'gf']
+if cfg.get('ogen_raster'):   # Jordi 17 dec (§0 nr. 39): "ogen en gezicht ... niet goed naar verhouding geschaald": elk vak = ceil(w/2) x ceil(h/2) blokken met de meeste overlap; rest van het oog via oog_vrij
+    def _snap(a0, a1, F):
+        n = (a1 - a0 + 1) // 2; best = max(range((a0 - F) // 2 - 1, (a1 - F) // 2 + 1), key=lambda i0: len(set(range(a0, a1)) & set(range(2 * i0 + F, 2 * (i0 + n) + F))))
+        return 2 * best + F, 2 * (best + n) + F
+    cfg = dict(cfg); ORIGV = [v[:4] for v in cfg['ogen']]
+    cfg['oog_vrij'] = list(cfg.get('oog_vrij', [])) + [v[:4] for v in cfg['ogen'] if v[4] != 'gf']
+    SN = cfg['ogen_raster'] if isinstance(cfg['ogen_raster'], list) else range(len(cfg['ogen']))   # lijst = alleen die vakken (een golvende mond over 2 rijen niet: dan valt hij half weg)
+    cfg['oog_vrij'] = [b for b in cfg['oog_vrij'] if b not in [v[:4] for k, v in enumerate(cfg['ogen']) if k not in SN]]
+    cfg['ogen'] = [[*_snap(v[0], v[2], FX)[:1], *_snap(v[1], v[3], FY)[:1], _snap(v[0], v[2], FX)[1], _snap(v[1], v[3], FY)[1], *v[4:]] if k in SN else v for k, v in enumerate(cfg['ogen'])]
+else: ORIGV = None
 idx = np.zeros((h, w), int); vol = np.zeros((h, w), bool); gez = {}   # gezichtsvak -> icoonpixels (voor gezicht_check)
 for j in range(h):
     for i in range(w):
@@ -37,10 +47,13 @@ for j in range(h):
         oog = None
         for vi, (ex0, ey0, ex1, ey1, md, *pk) in enumerate(cfg.get('ogen', [])):   # oogvak: donkerste (of lichtste) frontpixel van het blok binnen het vak (§0 nr. 6)
             pts = [(yy, xx) for yy in (2*j, 2*j+1) for xx in (2*i, 2*i+1) if ex0 <= xx + FX < ex1 and ey0 <= yy + FY < ey1 and a[yy, xx, 3] > 0]
+            if ORIGV and pts:   # ogen_raster: kies uit de pixels van het echte oog (oorspronkelijk vak), anders uit het blok
+                o0, o1, o2, o3 = ORIGV[vi]; pts = [t for t in pts if o0 <= t[1] + FX < o2 and o1 <= t[0] + FY < o3] or pts
             if pts and md == 'meest':   # meest voorkomende frontkleur binnen het vak (oogring + iris, Lunacrim)
                 ks = [kleur.key(a[t][:3]) for t in pts]; best = max(set(ks), key=lambda q: (ks.count(q), -sum(map(int, q.split(','))))); oog = pts[ks.index(best)]
             elif pts and md in ('glans', 'pupil'):   # opbouw van het oog uit het model (GEZICHT-tabel in ICOON_WERKWIJZE §3)
                 vk = [(yy, xx) for yy in range(H) for xx in range(W) if ex0 <= xx + FX < ex1 and ey0 <= yy + FY < ey1 and a[yy, xx, 3] > 0]
+                if ORIGV: o0, o1, o2, o3 = ORIGV[vi]; vk = [t for t in vk if o0 <= t[1] + FX < o2 and o1 <= t[0] + FY < o3] or vk
                 if pk and md == 'pupil': vk = [t for t in vk if kleur.key(a[t][:3]) in pk[0]] or vk   # pupilkleuren uit het model (17 dec, §0 nr. 31: omlijning die donkerder is dan de pupil telt niet)
                 som = lambda t: int(a[t][:3].astype(int).sum())
                 uit = (max if md == 'glans' else min)(vk, key=som)   # glans: lichtste pixel van het hele oog; pupil: donkerste

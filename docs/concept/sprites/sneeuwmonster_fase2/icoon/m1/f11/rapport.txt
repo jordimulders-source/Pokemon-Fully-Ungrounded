@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/sneeuwmonster_fase2/af/sneeuwmonster2.png 25x29 oy1 ox1 pal3 (pal3 (zoals fase 1): sneeuw 3/6/5/4, lijn 15; emmer hout 9 (licht) / 8 (donker, roodbruin), band 14/2; gloeistenen 13/10 + 15; dichte ogen donker, golvende mond donker (laatste vak))

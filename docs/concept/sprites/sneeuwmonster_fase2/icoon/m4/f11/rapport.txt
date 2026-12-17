@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/sneeuwmonster_fase2/af/sneeuwmonster2.png 25x29 oy1 ox1 pal3 (pal3 zoals m3, sneeuwladder een trede donkerder (208,226,244 op 6, 162,191,222 op 5): m1-m3 hadden 31-40 % wit in één vlak (effen.py, officieel p90 22 %))

@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/guarana_fase2/af/guarana_fase2.png 32x26 oy1 ox1 pal4 (pal4: zelfde ladder als m1 in pal4 (rood 13 = 213,98,65, minder fel))

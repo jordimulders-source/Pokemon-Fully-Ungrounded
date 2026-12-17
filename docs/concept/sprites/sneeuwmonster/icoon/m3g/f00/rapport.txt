@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/sneeuwmonster/af/sneeuwmonster.png 14x21 oy0 ox0 pal3 (pal3 zoals m1, maar 208,226,244 naar 6 (meer schaduw in de sneeuw, §0 nr. 22); m3g: als m3, gezicht naar verhouding (ogen_raster, §0 nr. 39: Jordi "ogen en gezicht ... niet goed naar verhouding geschaald"))

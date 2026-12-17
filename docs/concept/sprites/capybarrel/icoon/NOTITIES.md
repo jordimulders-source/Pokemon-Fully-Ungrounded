@@ -14,3 +14,4 @@ Af: `af/icon.png` (32×64, 2 frames, modus P, index 0 transparant), `af/icon_8x.
 - Gezichtstabel: oog = zwart (32,20,28), vak [23,34,26,37] `donker`. Mond/tanden: geen vak (gewone reductie; tanden blijven in fase ox1).
 - Palet pal5 (zoals Capykart). f1: vacht 7/6 + bruinlijn 14, ton 13/10, banden/snuit 1/14/15. f2: vacht midden → 7 (lichter).
 - Keurder (17 dec): f1/f2 f00 en f01 kandidaat (f01: tanden 2 px), f10/f11 5,5 (tanden weg). Geen vlekken. Wacht op Jordi (vel `icoon_pijplijn/vel_gesprek7_alle_rondes_17dec.png`).
+- 17 dec: **af** = f2 fase oy0 ox0 (Jordi: "Capybarrel 2 2e rij"), in `icoon/af/`.

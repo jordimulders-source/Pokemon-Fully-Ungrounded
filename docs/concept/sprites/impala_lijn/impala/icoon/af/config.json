@@ -1,0 +1,39 @@
+{
+ "model": "docs/concept/sprites/impala_lijn/impala/af/impala.png",
+ "uit": "docs/concept/sprites/impala_lijn/impala/icoon/af",
+ "kleurcfg": {
+  "pal": 3,
+  "pal_reden": "pal3: zilver lijf grijs 2/1/14 (hoofdkleur), witte borst 3, stalen hoorns blauw 6/5/4 (eigen familie); f2: hoorns blauw 6/5/4 met 40,48,64 niet als lijn (f1: hoorns vielen in lijn 15 met losse blauwe spikkels); lijf 3/2/1/14 meer schaduw",
+  "vast": {
+   "245,247,249": 3,
+   "213,218,224": 3,
+   "181,187,196": 2,
+   "150,157,168": 1,
+   "120,127,138": 1,
+   "91,97,108": 14,
+   "62,67,78": 14,
+   "204,215,234": 6,
+   "126,141,170": 6,
+   "62,74,104": 5,
+   "40,48,64": 4,
+   "28,26,34": 15
+  }
+ },
+ "ogen": [
+  [
+   19,
+   23,
+   24,
+   26,
+   "pupil",
+   [
+    "28,26,34"
+   ]
+  ]
+ ],
+ "geen_lijn": [
+  "40,48,64"
+ ],
+ "oy": 0,
+ "ox": 1
+}

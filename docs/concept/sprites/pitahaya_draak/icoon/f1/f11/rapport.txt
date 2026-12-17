@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/pitahaya_draak/af/pitahaya_draak.png 16x25 oy1 ox1 pal1 (pal1: roze 8/7/14, groen 5/4/14, amber oog 12/9)

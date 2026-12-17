@@ -1,0 +1,32 @@
+{
+ "model": "docs/concept/sprites/pitahaya_draak_fase2/af/pitahaya_draak_fase2.png",
+ "uit": "docs/concept/sprites/pitahaya_draak_fase2/icoon/f3",
+ "kleurcfg": {
+  "pal": 1,
+  "pal_reden": "pal1: roze 8/7/14, groen 5/4/14, bek grijs 2/1 + wit 3; groen 4 tonen 6/5/4/14; oog gf",
+  "vast": {
+   "237,234,237": 3,
+   "248,160,192": 8,
+   "191,189,192": 2,
+   "155,154,159": 1,
+   "231,78,123": 7,
+   "177,40,84": 14,
+   "104,24,56": 14,
+   "176,208,104": 6,
+   "120,168,80": 5,
+   "79,128,64": 4,
+   "48,88,48": 14,
+   "44,42,46": 15,
+   "19,19,15": 15
+  }
+ },
+ "ogen": [
+  [
+   14,
+   39,
+   18,
+   41,
+   "gf"
+  ]
+ ]
+}

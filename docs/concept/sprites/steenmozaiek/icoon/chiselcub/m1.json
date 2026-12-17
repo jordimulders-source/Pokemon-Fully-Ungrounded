@@ -1,0 +1,39 @@
+{
+ "model": "docs/concept/sprites/steenmozaiek/af/welp.png",
+ "ogen": [
+  [
+   10,
+   26,
+   13,
+   29,
+   "glans"
+  ],
+  [
+   17,
+   26,
+   22,
+   30,
+   "glans"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0: greige steen 3/2/1 (warm grijs 1) + gegraveerde lijnen 14, tong roze 11/10",
+  "vast": {
+   "248,249,249": 3,
+   "224,216,198": 3,
+   "214,208,196": 3,
+   "217,204,174": 3,
+   "196,186,168": 2,
+   "162,150,136": 1,
+   "126,114,104": 1,
+   "84,74,70": 14,
+   "30,24,26": 15,
+   "240,178,168": 11,
+   "230,140,134": 10,
+   "186,96,98": 10,
+   "113,86,97": 14
+  }
+ },
+ "uit": "docs/concept/sprites/steenmozaiek/icoon/chiselcub/m1"
+}

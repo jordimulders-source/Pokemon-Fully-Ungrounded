@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/steenmozaiek/af/steenjaguar.png 31x25 oy1 ox1 pal0 (pal0: roodbruin 11/6 (m1 verloor het bruin aan grijs 14), lila 12/8/9, crème 3)

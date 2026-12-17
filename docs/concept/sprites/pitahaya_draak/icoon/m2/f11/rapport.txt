@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/pitahaya_draak/af/pitahaya_draak.png 16x25 oy1 ox1 pal1 (pal1: roze vrucht 8/7 (donkerroze niet meer op 13: rode vlekken in m1), groen 6/5/4 + 14, oranje iris 12/9)

@@ -4797,3 +4797,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1083] - Iconen: Stellet en Singulord af (17 dec)
 - Jordi: "Stellet linksboven", "Singulord onderste rij 2e van rechts" → Stellet m1 f00, Singulord m3 f10 in `icoon/af/` (config + BRON.md). WACHTRIJ: 79 van 137 af. Supernyx: keuze nagevraagd (3e rij van het vel of 3e Supernyx-rij).
+
+### [v0.0.1088] - Iconen gesprek 3: steenjaguar- en pitahaya-lijn, rondes voor Jordi (17 dec)
+- Merge van iconentak magical-sagan (Stellet, Singulord); wachtrij opnieuw gegenereerd (86 van 137 af).
+- Chiselcub, Mosaguar, Pitaling, Pitaleap, Pitarex: front als model, stap 1–7 (NOTITIES, palet, kleurtabel, 4 rasterfasen, keurder). Ogen per soort: `glans` zoals Growlithe/Absol/Sceptile, Pitaling `pupil` zoals Treecko.
+- Rondes: Chiselcub m1–m2, Mosaguar m1–m5 (oogvak zat eerst in de muil; donkerste roodbruin naar 15), pitahaya-lijn m1–m3 (donkerroze op 13 gaf rode vlekken; m2 roze 8/7, m3 basis 8).
+- Alle rondes op één vel: `docs/concept/sprites/icoon_pijplijn/vel_gesprek3b_alle_rondes_17dec.png`. Wacht op Jordi's keuze.

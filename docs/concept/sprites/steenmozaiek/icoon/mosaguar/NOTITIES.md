@@ -1,0 +1,13 @@
+# Icoon Mosaguar (steenjaguar fase 2) (17 dec, gesprek 3)
+- Route: front als model (§0 nr. 28/32/34). Model = `steenmozaiek/af/steenjaguar.png`. Wachtrij: kijkhoek viervoeter, maar geen Gemini.
+- Onmisbare kenmerken (SPEC/front): brullende jaguar met open muil en witte hoektanden, mozaïek van lila/blauw, roodbruin, zwart en crème stukken, grote krulstaart, staand op 4 poten.
+- Gezichtstabel: oog `glans` [5,25,11,29] (rond zwart oog met wit; GF-vergelijking Absol/Persian). Open muil met tanden: geen vak.
+- Wegvallen: kleine mozaïekvoegen.
+- Rondes:
+  - m1 pal2: lila 5/11/4, bruin 7/6, donkerbruine stukken 14, crème 3. Zelf gezien: het roodbruin verdwijnt (donkerbruin wordt grijs).
+  - m2 pal0: roodbruin 11/6 (+14 voor het donkerste), lila 12/8/9, crème 3, tan 2/1 (palet herzien volgens §0 nr. 38).
+- Keurder 17 dec (ronde 1): oogvak [5,25,11,29] lag in de open muil (hoektanden + bek); echte oog = zwarte ring 16,12,18 met wit op (12,19).
+  - m3 = m1 (pal2) + oogvak [11,18,14,21] `glans`; m4 = m2 (pal0) + zelfde oogvak.
+- Keurder (ronde 2): m3 roodbruin weg (vlek, geen kandidaat); m4 donkerste roodbruin 94,52,46 op 14 = grijze vlek, f10 cijfer 6. Reparatie: 94,52,46 naar 15.
+  - m5 = m4 + 94,52,46 → 15 (25–28 px anders).
+- Keurder (ronde 3): m5 geen vlek, geen effen vlak, f10/f11 cijfer 6, tanden zichtbaar; maar het oog plakt in alle fasen aan het zwart eronder (muilrand y22–23 smelt mee). Max 5 rondes bereikt: vastgelopen op het oog; alle rondes naar Jordi. Enige route volgens de werkwijze zou `oog_vrij` zijn (nog proef, §0 nr. 29): Jordi beslist.

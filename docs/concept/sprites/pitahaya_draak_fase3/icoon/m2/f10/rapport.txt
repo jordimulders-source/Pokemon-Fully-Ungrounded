@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/pitahaya_draak_fase3/af/pitahaya_draak_fase3.png 31x26 oy1 ox0 pal1 (pal1: roze 8/7 (donkerroze niet meer op 13: rode vlekken in m1) + 14, groen 6/5/4 + 14, buik/bek wit 3 en grijs 2/1)

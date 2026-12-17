@@ -1,0 +1,49 @@
+{
+ "model": "docs/concept/sprites/hitmonlee_regional/af/hitmonlee_regional.png",
+ "uit": "docs/concept/sprites/hitmonlee_regional/icoon/m4",
+ "ogen": [
+  [
+   19,
+   29,
+   25,
+   32,
+   "pupil"
+  ],
+  [
+   29,
+   26,
+   32,
+   29,
+   "pupil"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0: glas oranje 7, rood 6, zalm 11, gloed geel 5/wit 3, lijn 14/15; m2: oogvakken alleen het zwart, oog_vrij; m4: ogen als pupil (wit (22,31) en (30,27) uit het model), zoals Kunturay m4",
+  "vast": {
+   "255,255,255": 3,
+   "254,246,216": 3,
+   "252,224,144": 5,
+   "236,216,184": 11,
+   "244,196,172": 11,
+   "250,186,104": 7,
+   "248,148,80": 7,
+   "204,156,128": 11,
+   "232,140,112": 11,
+   "240,108,64": 6,
+   "216,72,48": 6,
+   "160,48,40": 6,
+   "120,84,68": 14,
+   "96,32,24": 14,
+   "32,16,12": 15
+  }
+ },
+ "oog_vrij": [
+  [
+   17,
+   24,
+   34,
+   33
+  ]
+ ]
+}

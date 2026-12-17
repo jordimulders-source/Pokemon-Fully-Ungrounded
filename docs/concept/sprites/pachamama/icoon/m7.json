@@ -1,0 +1,56 @@
+{
+ "model": "docs/concept/sprites/pachamama/af/pachamama.png",
+ "ogen": [
+  [
+   23,
+   18,
+   26,
+   21,
+   "gf"
+  ],
+  [
+   29,
+   18,
+   32,
+   21,
+   "gf"
+  ],
+  [
+   25,
+   24,
+   28,
+   25,
+   "donker"
+  ]
+ ],
+ "uit": "docs/concept/sprites/pachamama/icoon/m7",
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5: mantelgroen 4 (schaduw 14), rood oranje 13/10, oker 7/6, gezicht grijs 2/1, kap wit 3, lijn 15; m4: mantelschaduw in de groene familie (geen grijze vlek), gezichtslijnen 116,104,90 -> 14; m5: gezichtsschaduw 116,104,90 terug naar 1 (anders sluit de lijn de ogen in), oogvakken alleen het zwart, oog_vrij om het gezicht; m7: ogen gf (pupil + wit op hun plek, zoals Game Freak)",
+  "vast": {
+   "240,248,252": 3,
+   "244,242,224": 3,
+   "186,176,154": 2,
+   "152,140,122": 1,
+   "116,104,90": 1,
+   "204,170,90": 7,
+   "160,126,58": 6,
+   "194,132,134": 13,
+   "184,98,82": 10,
+   "160,98,104": 10,
+   "112,170,150": 4,
+   "70,122,109": 4,
+   "90,56,54": 15,
+   "28,68,66": 15,
+   "20,18,20": 15
+  }
+ },
+ "oog_vrij": [
+  [
+   20,
+   15,
+   34,
+   22
+  ]
+ ]
+}

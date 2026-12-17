@@ -39,6 +39,7 @@ for oy in (0, 1):
         for k, v in enumerate(vakken):
             px = g.get(str(k), []); kl = {q[2] for q in px}
             ok = len(px) >= 1 if v[4] not in ('glans', 'pupil') else (len(px) >= 2 and len(kl) >= 2)
+            if v[4] == 'gf': ok = any(q[2] in (14, 15) for q in px)   # gf: de pupilpixel is er (wit is optioneel, zoals bij Game Freak)
             ok = ok and any(los(q[0], q[1]) for q in px)   # tegen de omtrek geplakt = niet leesbaar (keurder 16 dec)
             if v[4] == 'pupil' and px:   # pupil moet in het wit liggen, niet ernaast (Jordi 16 dec: Hauntflare-oog "lekt")
                 from collections import Counter

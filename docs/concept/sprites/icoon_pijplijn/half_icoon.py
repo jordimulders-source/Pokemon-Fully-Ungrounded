@@ -20,6 +20,10 @@ L = kleur.lab(a[..., :3].reshape(-1, 3)).reshape(H + 2 * h - H, -1, 3)[..., 0]
 lijn = (L < cfg.get('lijn_L', 22)) & (a[..., 3] > 0)
 for c in cfg.get('geen_lijn', []): lijn &= ~(a[..., :3] == [int(v) for v in c.split(',')]).all(2)   # donkere schaduwkleur die geen lijn is (Lunacrim)
 FY, FX = y0 + 1 - oy - 1, x0 + 1 - ox - 1   # frontcoördinaat = blokcoördinaat + (FY, FX)
+GF = [(k, v) for k, v in enumerate(cfg.get('ogen', [])) if v[4] == 'gf']   # 'gf' (Jordi 17 dec, §0 nr. 30): oog vertalen zoals Game Freak: 1 pupilpixel + 1 witpixel op hun plek uit het model
+if GF:
+    ORIG = [k for k, v in enumerate(cfg['ogen']) if v[4] != 'gf']
+    cfg = dict(cfg); cfg['oog_vrij'] = list(cfg.get('oog_vrij', [])) + [v[:4] for _, v in GF]; cfg['ogen'] = [v for v in cfg['ogen'] if v[4] != 'gf']
 idx = np.zeros((h, w), int); vol = np.zeros((h, w), bool); gez = {}   # gezichtsvak -> icoonpixels (voor gezicht_check)
 for j in range(h):
     for i in range(w):
@@ -54,6 +58,23 @@ for j in range(h):
         if n.max() == 1: c = u[np.argmin(((u - px.mean(0)) ** 2).sum(1))]
         else: c = u[np.lexsort((u.astype(int).sum(1), -n))[0]]
         idx[j, i] = vast[kleur.key(c)]
+if GF: gez = {ORIG[k]: v for k, v in gez.items()}   # sleutels terug naar de oorspronkelijke vakvolgorde
+for k, (ex0, ey0, ex1, ey1, _) in GF:
+    pts = [(yy, xx) for yy in range(H) for xx in range(W) if ex0 <= xx + FX < ex1 and ey0 <= yy + FY < ey1 and a[yy, xx, 3] > 0]
+    som = {t: int(a[t][:3].astype(int).sum()) for t in pts}
+    don = [t for t in pts if vast.get(kleur.key(a[t][:3]), 15) in (14, 15)]   # het zwart van het oog (lijn-/pupiltinten)
+    if not don: don = [min(pts, key=som.get)]
+    mx = max(som.values()); wit = [t for t in pts if som[t] >= mx - 60 and t not in don and mx >= 600]   # wit/glans van het oog, als het model het heeft
+    blok = lambda L: (int(round(np.mean([t[0] for t in L]) - 0.5)) // 2, int(round(np.mean([t[1] for t in L]) - 0.5)) // 2)
+    pj, pi = blok(don); pc = vast.get(kleur.key(a[min(don, key=som.get)][:3]), 15)
+    idx[pj, pi] = pc; gez.setdefault(k, []).append((pj, pi))
+    if wit:
+        wj, wi = blok(wit)
+        if (wj, wi) == (pj, pi):   # zelfde blok: wit naar de kant waar het wit in het model ligt
+            dy = np.mean([t[0] for t in wit]) - np.mean([t[0] for t in don]); dx = np.mean([t[1] for t in wit]) - np.mean([t[1] for t in don])
+            wj, wi = (pj + int(np.sign(dy)), pi) if abs(dy) > abs(dx) else (pj, pi + int(np.sign(dx)))
+        if (wj, wi) != (pj, pi) and 0 <= wj < h and 0 <= wi < w and vol[wj, wi]:
+            idx[wj, wi] = vast.get(kleur.key(a[max(wit, key=som.get)][:3]), 3); gez.setdefault(k, []).append((wj, wi))
 p = np.pad(vol, 1); rand = vol & ~(p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]); idx[rand] = 15
 # Geen opruimstap na de reductie (vlekken weghalen gaf effen vlakken en kostte ogen, Jordi 16 dec; ICOON_WERKWIJZE §0 nr. 14-15):
 # vlekken worden voorkomen in de kleurtabel (één deel = één kleurfamilie).

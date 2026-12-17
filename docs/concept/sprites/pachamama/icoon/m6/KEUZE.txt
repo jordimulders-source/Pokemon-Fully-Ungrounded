@@ -1,0 +1,5 @@
+gekozen fase oy1 ox0
+oy0 ox0: vak0 pupil WEG (4 px), vak1 pupil OK (4 px), vak2 donker OK (2 px)
+oy0 ox1: vak0 pupil WEG (4 px), vak1 pupil OK (4 px), vak2 donker OK (2 px)
+oy1 ox0: vak0 pupil OK (4 px), vak1 pupil OK (4 px), vak2 donker OK (2 px)
+oy1 ox1: vak0 pupil OK (4 px), vak1 pupil OK (4 px), vak2 donker OK (2 px)

@@ -4608,3 +4608,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1066] - Iconen: Pumakay en Jynx af, oogreparaties (17 dec)
 - Jordi: "Er zitten bij alle goede tussen, op 1 ding na. De ogen ontbreken telkens." Keuzes: Mamallpa m4 f00, Pumakay m3 f10 (af: "de enige met goede ogen"), Kunturay m1 f00, Hitmonchan m2 f00, Hitmonlee m1 f00, Poliwrath m1 f00, Poliwhirl m1 f00, Jynx m2 f00 (af: "prima ogen, niet super, maar goedgekeurd"), Mr. Prime m3 f00. ICOON_WERKWIJZE §0 nr. 29.
 - `half_icoon.py`: optioneel `oog_vrij` (rond het oog wint de deelkleur uit het model, niet de lijn) en `oog_15` (donker oog wordt 15), in proef. Oogvarianten per soort in Jordi's fase: `icoon_pijplijn/vel_jordi_ogen_17dec.png`.
+
+### [v0.0.1067] - Iconen: ogen vertalen zoals Game Freak (17 dec)
+- Jordi: "Kunturay m4 is de enige die een pupil heeft"; daarna: "Nee niet hetzelfde oog als kunturay, je vertaalt de ogen naar een icoon zoals dat bij andere sprites gebeurt" (ICOON_WERKWIJZE §0 nr. 30). Studie van officiële front/icoon-paren; nieuwe oogmodus `gf` in `half_icoon.py` (proef). Nieuwe rondes: Mamallpa m7, Hitmonchan m6, Hitmonlee m5, Poliwrath m4, Poliwhirl m4, Mr. Prime m7 (vel `icoon_pijplijn/vel_jordi_ogen_gf_17dec.png`); tussenpogingen met het Kunturay-oog op `vel_jordi_pupil_17dec.png`.

@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/sneeuwmonster_fase3/af/sauna_yeti.png 32x26 oy1 ox1 pal3 (pal3 zoals m1, maar donker hout 100,58,38 op 14 i.p.v. 8 (emmer werd oranjerood in m1))

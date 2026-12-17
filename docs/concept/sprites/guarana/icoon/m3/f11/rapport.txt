@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/guarana/af/guarana.png 22x18 oy1 ox1 pal5 (pal5: rank 5/4/14, vrucht oranje 13 (licht) / rood 10 / 14)

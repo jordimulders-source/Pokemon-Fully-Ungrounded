@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/guarana/af/guarana.png 22x18 oy1 ox0 pal1 (keurder-reparatie (stap 7): pal1 als m1, groen op de ladder 6/5/4, donkergroen 4 (zoals Victreebel/Weepinbell))

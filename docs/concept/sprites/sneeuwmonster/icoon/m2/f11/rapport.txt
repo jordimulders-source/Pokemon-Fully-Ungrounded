@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/sneeuwmonster/af/sneeuwmonster.png 15x22 oy1 ox1 pal3 (pal3 zoals m1, ogen donker (Snorunt: donker oog zonder glans in icon_gba))

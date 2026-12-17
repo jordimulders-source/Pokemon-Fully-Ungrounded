@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/sneeuwmonster_fase2/af/sneeuwmonster2.png 25x28 oy0 ox1 pal5 (pal5: echte bruinen voor de emmer 7/6, stenen rood 10 / oranje 13 / geel 9; sneeuw wit 3 / grijs 2 / 1, blauwe lijn 14)

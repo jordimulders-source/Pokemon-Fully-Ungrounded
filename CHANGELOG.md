@@ -4797,3 +4797,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1083] - Iconen: Stellet en Singulord af (17 dec)
 - Jordi: "Stellet linksboven", "Singulord onderste rij 2e van rechts" → Stellet m1 f00, Singulord m3 f10 in `icoon/af/` (config + BRON.md). WACHTRIJ: 79 van 137 af. Supernyx: keuze nagevraagd (3e rij van het vel of 3e Supernyx-rij).
+
+### [v0.0.1088] - Iconen gesprek 8: guaraná- en sneeuwmonster-lijn, rondes voor Jordi (17 dec)
+- Merge van de iconentak magical-sagan (gnome-lijn, Stellet, Singulord) in deze tak; conflict in ICOON_WERKWIJZE §0 opgelost (kleurreparaties = nr. 37, effen vlakken = nr. 38; verwijzing in CLAUDE.md bijgewerkt), wachtrij opnieuw gegenereerd (86 van 137 af).
+- Guaraneye (m1–m5), Guarangle (m1–m6), Sloshie (m1–m3), Saunowman (m1–m5), Yetitowel (m1–m4): front als model, stappen 1–7, NOTITIES en configs per soort in `<soort>/icoon/`; keuringen in `guarana/icoon/KEURING_17dec.md` en `sneeuwmonster/icoon/KEURING_17dec.md`.
+- Oogvakken van de guaraná-lijn strakker gemeten: met de zwarte hoekpixels van de omlijning erin verdween de pupil (zelfde zwart).
+- Alle versies op `icoon_pijplijn/vel_jordi_gesprek8_17dec.png` (per soort ook `rondes_<naam>_17dec.png`); Jordi kiest.

@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/guarana_fase2/af/guarana_fase2.png 32x26 oy1 ox1 pal1 (pal1 zoals m1, maar donkergroen 58,86,46 op 4 (groenladder) i.p.v. 14: m1 had 30 % binnenlijn 14 (ruis, §7 les 17 dec))

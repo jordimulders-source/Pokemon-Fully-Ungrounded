@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/sneeuwmonster_fase3/af/sauna_yeti.png 31x25 oy0 ox0 pal3 (keurder-reparatie (stap 7): als m1, maar 96,140,156 op 5 (98,148,164) i.p.v. 1: het is teal schaduw van de sneeuw (gezicht rij 21-29, benen), geen steen; bron van de grijze spikkels)

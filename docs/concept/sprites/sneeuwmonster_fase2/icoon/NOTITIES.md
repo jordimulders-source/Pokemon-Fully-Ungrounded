@@ -18,3 +18,4 @@
 - Jordi 17 dec: "bij de yeti lijn alles goed behalve ogen en gezicht, die zijn niet goed naar verhouding geschaald" (§0 nr. 39). Oorzaak: een oogvak dat scheef op het 2×2-raster valt werd 3×3 i.p.v. 2×2, en maak_varianten koos de fase met het grootste oog. Rondes m<n>g = m<n> met `"ogen_raster"` (half_icoon.py): elk gezichtsvak = ceil(maat/2) blokken met de meeste overlap, rest van het oog via oog_vrij. Gemeten: alle ogen nu op doelmaat in alle fasen.
   Saunowman: `"ogen_raster": [0,1]` (alleen de ogen); de golvende mond over 2 rijen werd vastgezet op 1 blokrij 4–5 px i.p.v. 7.
 - Keurder gezicht (`sneeuwmonster/icoon/KEURING_gezicht_17dec.md`): ogen op maat; beste m4g f10 / m5g f10 (enige fase met golvende mond), m4g f01. f01/f11 g = gelijk aan de oude ronde. Vel: `icoon_pijplijn/vel_jordi_sneeuwmonster_gezicht_17dec.png`.
+- Jordi 17 dec: "Saunowman 2e in de 8e rij" -> m4g f01 in af/.

@@ -4808,3 +4808,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Jordi: "Guaraneye 4e rij 3, guarangle 4e rij 2" → Guaraneye m4 f10 en Guarangle m4 f01 in `icoon/af/` (wachtrij: 88 van 137 af).
 - Jordi over de sneeuwmonster-lijn: "alles goed behalve ogen en gezicht, die zijn niet goed naar verhouding geschaald" → ICOON_WERKWIJZE §0 nr. 39; `half_icoon.py` kreeg `ogen_raster` (gezichtsvak = halve modelmaat op het 2×2-raster, rest van het oog via oog_vrij). Nieuwe rondes m<n>g voor Sloshie (m1g–m3g), Saunowman (m1g–m5g) en Yetitowel (m1g–m4g); gemeten: ogen op doelmaat in alle fasen.
 - Keurder op de g-rondes; reparatie m<n>h (Sloshie m1h/m3h: glans uit het echte oog; Yetitowel m1h/m3h/m4h: oogvak = pupilrij). Alle versies van de lijn op `icoon_pijplijn/vel_jordi_sneeuwmonster_gezicht_17dec.png`.
+
+### [v0.0.1090] - Iconen: sneeuwmonster-lijn af (17 dec)
+- Jordi: "Sloshie laatste 2e rij, saunowman 2e in de 8e rij, yetitowel 1e, 2e rij" → Sloshie m1g f11, Saunowman m4g f01, Yetitowel m1g f00 in `icoon/af/` (wachtrij: 91 van 137 af; gesprek 8 klaar).

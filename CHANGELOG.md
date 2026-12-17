@@ -4622,3 +4622,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1069] - Icoon: Tillegs af; Kiskiddo en Harvestilt minder effen (17 dec)
 - Tillegs af: f1 fase oy0 ox1 (Jordi: "Tillegs boven 3e van links is de enige die ik goed kan keuren").
 - Jordi: "Kiskiddo is gewoon weer een effen vlak, totaal niet zoals de iconen die we al deden. Zelfde voor harvestilt." Oorzaak: de eerste kleurtabel was niet nagelopen (stap 3: 2–3 tonen per deel). Kiskiddo f3–f5 en Harvestilt f4–f6 met nagelopen tabellen; vellen `rondes_<soort>_17dec_b.png`.
+
+### [v0.0.1070] - Iconen: weer volgens alle stappen (17 dec)
+- Jordi: "Maar ook bij hummlet en soulibri", "Je volgt de goede aanpak niet meer". In ICOON_WERKWIJZE §0 nr. 30: front als model is geen kortere weg, stap 1–9 blijven (ik had NOTITIES, het nalopen van de kleurtabel, zelf kijken naast echte iconen en de keurder overgeslagen).
+- NOTITIES (stap 1) voor Kiskiddo, Harvestilt, Hummlet, Soulibri; nagelopen kleurtabellen Hummlet f2 en Soulibri f3 (pal2) / f4 (pal0); stap-6-vellen `icoon_pijplijn/stap6_<soort>_17dec.png` naast echte iconen; keurder loopt. Kiskiddo (5 rondes) en Harvestilt (6) zitten op of over de grens van 5 rondes: Jordi beslist.

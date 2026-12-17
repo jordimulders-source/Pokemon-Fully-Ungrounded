@@ -12,3 +12,10 @@
 
 - 17 dec (gesprek 2, front als model): rondes f* gemaakt met kleurtabel.py + maak_varianten.py; vel `icoon_pijplijn/rondes_*_17dec.png`; wacht op Jordi.
 - 17 dec: Jordi over f1/f2: "gewoon weer een effen vlak" → kleurtabel nagelopen (2-3 tonen per deel, §0 nr. 7/22): f3–f5, vel rondes_kiskiddo_17dec_b.png.
+
+## 17 dec: front als model (§0 nr. 28–30), stap 1
+- Route: front `hatun_runa/af/hatun_runa.png` (wachtrij zegt kijkhoek: liggend; front eerst, §2).
+- Onmisbaar (SPEC): kop met zwarte kruin, brede witte wenkbrauwstreep en zwart masker; snavel wijd open; gele buik; nabije vleugel hoog in de opslag (goud/bruin), verre vleugel links achter de kop; roestbruine staart.
+- Gezichtstabel: oog = zwarte vlek in het witte masker, vak [17,46,20,49] `pupil`. Snavel: geen vak (gewone reductie).
+- Valt weg: veertekening in de slagpennen wordt 1-px streepjes.
+- Rondes: f1 (ruwe tabel), f2 (geel), f3–f5 (nagelopen). Max 5 rondes bereikt → naar keurder, Jordi beslist.

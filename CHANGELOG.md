@@ -4971,3 +4971,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1090] - Icoon: Impyre af (17 dec)
 - Jordi: "Tweede icoon bovenste rij" → m1 f01 (ogen pupil) in `vuurduivel_fase1/icoon/af/` (config + BRON.md). Vuurduivel-lijn af. WACHTRIJ opnieuw gegenereerd: 88 van 137 af.
+### [v0.0.1088] - Iconen gesprek 12: rondes Ledinaut, Salticonda, Kadabra/Alakazam/Rufflet regional, Harpiary (17 dec)
+- Merge van `origin/main` en de iconentak magical-sagan (gnome-lijn, Stellet, Singulord af; ICOON_WERKWIJZE §0 nr. 37 kleurreparaties, nr. 38 effen vlakken). WACHTRIJ: 86 van 137 af.
+- Front als model (§0 nr. 28, 32–34), stap 1–7 per soort, NOTITIES per soort. Rondes: Ledinaut f1 pal0 / f2 pal2 / f3 pal0 rood; Salticonda f1 pal3; Kadabra f1–f4 (ogen `donker`, zwart deel grijs, `oog_vrij`); Alakazam f1–f2; Rufflet f1–f2 (vleugel 12/11); Harpiary f1 pal0, f2 pal3, f3/f4 met borstschaduw.
+- Keurder + herkeuring: kandidaten Ledinaut f1 f00, Salticonda f1 f11, Kadabra f3 f00/f01 (één oog zichtbaar, zoals officieel; linkeroog ligt in het model tegen de omtrek), Alakazam f2 f11, Rufflet f2 f01, Harpiary f1–f4. Alle versies op `icoon_pijplijn/vel_gesprek12_alle_rondes_17dec.png`; Jordi kiest.

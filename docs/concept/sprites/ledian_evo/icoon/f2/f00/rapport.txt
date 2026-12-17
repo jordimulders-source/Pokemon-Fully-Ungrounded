@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/ledian_evo/af/ledian_evo.png 32x32 oy0 ox0 pal2 (pal2: rood 7 (licht) > 10 > 13 (donkerrood als magenta, enige donkere roodtint), grijs 1/14/15, wit 3/2, geel 9/8)

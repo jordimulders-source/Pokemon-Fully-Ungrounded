@@ -7,6 +7,8 @@
   - m1 pal0: vleugels/poten/snavel grijs 2/1, lijf 1/14, donkerste schaduw 15 (model is daar bijna zwart), olijf dons 4
   - m2 = m1, lijf: 53,56,64 van 15 naar 14 (keurder: lijf was één blok 15)
 - Keurder 17 dec: m1 geen kandidaat (lijf één blok 15, effen); m2 kandidaat f01 (6,5), f00 en f11 (6); f10 oog gaat op in de lijnen (5). Rapport: `icoon_pijplijn/keurder_gesprek9_17dec.md`. Vel: `icoon_pijplijn/vel_gesprek9_alle_rondes_17dec.png`.
+- m3 = m2 met oog `pupil` [20,24,24,28] (zwart oog + grijze ring; oud vak [22,25,24,27] lag 1 px naast); na Jordi 17 dec: "Terroraxe 2.3, mainglass 2.4 zijn de enige met goede ogen" (§0 nr. 39).
+- Keurder m3: oog goed (nr. 39) in alle fasen; kandidaat f00/f01/f11 (6,5), f10 (6). Vel: `icoon_pijplijn/vel_gesprek9_alle_rondes_17dec_b.png`.
 
 ---
 Oudere pogingen (vervallen routes, naslag):

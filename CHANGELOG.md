@@ -4803,3 +4803,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Stinkling, Hoatoxin, Brainglass, Mainglass, Pecklith en Terroraxe met de front als model, stappen 1–7: NOTITIES per soort, gezichtstabel per soort naar het officiële icoon van een soort met zo'n oog (Spearow/Pidgeot: donker; Murkrow: rood oog `meest`; Haunter: `pupil`; Brainglass `glans`), kleurtabel nagelopen (Hoatoxin-oog rood 13 i.p.v. roze, Pecklith-lijfschaduw 14 i.p.v. 15).
 - m2 Brainglass/Mainglass: zand 204,156,70 van 8 naar 6 (stap 6: hoofdkleur werd citroengeel). m2 Stinkling (53,56,64 → 14) en Terroraxe (106,99,92 → 1) op aanwijzing van de keurder (lijf/snavel waren effen).
 - Keurder: kandidaten Stinkling m2 f00/f01/f11, Hoatoxin m1 f00/f10, Brainglass m2 f00/f10/f11, Mainglass m2 alle fasen, Pecklith m1 f01/f10/f11, Terroraxe m2 alle fasen. Alle rondes: `icoon_pijplijn/vel_gesprek9_alle_rondes_17dec.png`; rapport `icoon_pijplijn/keurder_gesprek9_17dec.md`. Wacht op Jordi.
+
+### [v0.0.1089] - Iconen gesprek 9: ogenronde (17 dec)
+- Jordi: "Terroraxe 2.3, mainglass 2.4 zijn de enige met goede ogen" (Terroraxe m2 f10, Mainglass m2 f11). Vastgelegd als ICOON_WERKWIJZE §0 nr. 39: goede ogen = pupil 15 met een lichte pixel ernaast, los van de lijnen; heeft het model een lichte kant aan het oog, dan een `pupil`-vak.
+- m3 met `pupil`-vakken: Stinkling (zwart oog + grijze ring; oud vak lag 1 px naast), Hoatoxin (rode iris + pupil + blauwe ring), Pecklith (gele iris + pupil). Keurder: oog goed bij alle drie; kandidaten Stinkling m3 alle fasen, Hoatoxin m3 f00/f01/f10, Pecklith m3 f01/f10/f11.
+- Brainglass: m3 (`oog_vrij`) veranderde de ogen niet; m4 (`pupil`) liet de pupil wegvallen. Geen goed oog na 4 rondes; Jordi beslist op het vel.
+- Vel met alle versies: `icoon_pijplijn/vel_gesprek9_alle_rondes_17dec_b.png`.

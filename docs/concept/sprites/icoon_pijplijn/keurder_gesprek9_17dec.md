@@ -95,3 +95,44 @@ Snavel heeft nu drie tonen: licht 2 aan de rand, midden 1, schaduw 14 onder/acht
 | f10 | ja | ja | nee | nee | alles | ja | 6,5 | ja |
 | f11 | ja | ja | nee | nee | alles | ja | 6,5 | ja |
 Kandidaten: **f01 (7), f00/f10/f11 (6,5)**.
+
+## Keuring m3 (ogen)
+Norm §0 nr. 39: donkere pupil 15 met een lichte pixel ernaast, los van de lijnen. Referentie naast elkaar gelegd: Terroraxe m2 f10 (pupil (9,14), wit 3 links, kop 6 eromheen) en Mainglass m2 f11. Per pixel nagelopen (coördinaten = icoon x,y). A, B: overal ja; vlekken en effen vlakken: overal nee (basis m2/m1 ongewijzigd buiten het oog).
+
+### Stinkling m3 (m2 + `pupil` met grijze ring)
+| fase | oog nr. 39 | toelichting | cijfer |
+|---|---|---|---|
+| f00 | ja | pupil (10,10), grijs 2 rechts en eronder, 14 links/boven | 6,5 |
+| f01 | ja | pupil (11,10), grijs 2 links, rechts en eronder (ring) | 6,5 |
+| f10 | ja | pupil (10,11), 2 rechts, boven en onder | 6 |
+| f11 | ja | pupil (11,11), 2 aan drie kanten (ring) | 6,5 |
+Alle vier kandidaat.
+
+### Hoatoxin m3 (m1 + `pupil` met rode iris en lichtblauwe ring)
+| fase | oog nr. 39 | toelichting | cijfer |
+|---|---|---|---|
+| f00 | ja | pupil (9,6), rood 13 links/onder, blauw 12 rechts | 7 |
+| f01 | ja | pupil (9,6), blauw rechts/onder, rood maar 1 px | 6,5 |
+| f10 | ja | pupil (9,7), rood links, blauw rechts/onder | 7 |
+| f11 | ja, maar rood weg | pupil (9,7) met alleen blauw; rood oog (kenmerk) ontbreekt | 5,5 |
+Kandidaten: f00, f10 (7), f01 (6,5). f11 niet (geen rood oog). Opmerking: de ring 12 = (98,148,164) is middenblauw, geen echt licht; het contrast met de pupil is genoeg.
+
+### Brainglass m3 (m2 + `oog_vrij`)
+Pixelvergelijking met m2: f10 is identiek; f00 2 px, f01 4 px, f11 2 px verschillen, allemaal 14 → 6 in het brein boven/naast de ogen. Aan de ogen zelf is niets veranderd (§0 nr. 36).
+| fase | oog nr. 39 | toelichting | cijfer |
+|---|---|---|---|
+| f00 | nee | ogen vormen nog één donkere band in rij 11 (x11–17); glans 9 alleen diagonaal onder het linkeroog | 5,5 |
+| f01 | nee | band x11–17, geen licht | 5 |
+| f10 | half | linkeroog ja (donker (11–12,11) met 7 en 9 eronder, los door 14); rechteroog 2×2 donker zonder licht | 6 |
+| f11 | nee | twee losse donkere ogen, geen lichte pixel | 5,5 |
+Geen kandidaat volgens nr. 39 (geen fase met twee goede ogen). Het `glans`-vak geeft nergens een lichte pixel in het rechteroog.
+
+### Pecklith m3 (m1 + `pupil` met gele iris)
+KEUZE.txt zegt WEG voor f00/f01/f10, maar per pixel:
+| fase | oog nr. 39 | toelichting | cijfer |
+|---|---|---|---|
+| f00 | nee | pupil (15,12) heeft geel links, maar 14 boven, rechts en onder: gaat op in de wenkbrauwlijn | 5,5 |
+| f01 | ja | pupil (14,11): geel rechts, wit boven en onder, 7 links | 7 |
+| f10 | ja | pupil (15,12): geel boven, wit links, rechts en onder | 7 |
+| f11 | ja | pupil (14,12): geel boven en rechts, 7 links | 7 |
+Kandidaten: f01, f10, f11 (7).

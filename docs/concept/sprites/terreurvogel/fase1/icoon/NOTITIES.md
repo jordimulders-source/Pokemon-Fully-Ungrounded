@@ -6,6 +6,8 @@
 - Rondes (configs `m<n>.json`, alle rasterfasen in `m<n>/`):
   - m1 pal5: lijf 6/14 (78,48,44 van 15 naar 14, §0 nr. 14), gezicht/snavel 7/6, buik 3, voeten 13/10, oog geel 9
 - Keurder 17 dec: kandidaat m1 f10 (7), f01 en f11 (6,5); f00 oog donkere streep (5,5). Advies: snavel/rug grijs 14. Rapport: `icoon_pijplijn/keurder_gesprek9_17dec.md`. Vel: `icoon_pijplijn/vel_gesprek9_alle_rondes_17dec.png`.
+- m3 = m1 met oog `pupil` [29,26,32,29] (gele iris + zwarte pupil, Pidgeot-oog uit het model); na Jordi 17 dec: "Terroraxe 2.3, mainglass 2.4 zijn de enige met goede ogen" (§0 nr. 39).
+- Keurder m3: kandidaat f01/f10/f11 (7), pupil los met geel/wit ernaast (KEUZE.txt zegt WEG, per pixel klopt het); f00 pupil in de wenkbrauwlijn (5,5). Vel: `icoon_pijplijn/vel_gesprek9_alle_rondes_17dec_b.png`.
 
 ---
 Oudere pogingen (vervallen routes, naslag):

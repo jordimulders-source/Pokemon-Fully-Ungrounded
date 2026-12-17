@@ -1,0 +1,32 @@
+{
+ "model": "docs/concept/sprites/hoatzin/af/hoatzin_fase2.png",
+ "uit": "docs/concept/sprites/hoatzin/icoon/m3",
+ "ogen": [
+  [
+   18,
+   14,
+   22,
+   18,
+   "pupil"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 4,
+  "pal_reden": "pal4: lijf grijs 2/1/14 + donkerste schaduw 15, zuur geelgroen 5/4, blauwe gezichtshuid 12/6, rood oog 13",
+  "vast": {
+   "214,224,90": 5,
+   "150,170,46": 4,
+   "82,104,42": 4,
+   "128,150,156": 2,
+   "78,96,104": 1,
+   "56,70,80": 14,
+   "38,48,60": 15,
+   "15,15,18": 15,
+   "116,156,216": 12,
+   "64,96,160": 6,
+   "226,58,56": 13
+  }
+ },
+ "oy": 0,
+ "ox": 0
+}

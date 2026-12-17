@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/nachtaap_fase3/af/nachtaap_fase3.png 32x30 oy1 ox1 pal2 (pal2: blauwgrijs lijf 5/4 met schaduw 14, wit masker 3, roze snuit 12/11, lichte ogen 3/5)

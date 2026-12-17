@@ -1,0 +1,32 @@
+{
+ "model": "docs/concept/sprites/kolibrie_pre/af/kolibrie_pre.png",
+ "uit": "docs/concept/sprites/kolibrie_pre/icoon/f1",
+ "kleurcfg": {
+  "pal": 2,
+  "pal_reden": "eerste tabel kleurtabel.py",
+  "vast": {
+   "255,255,255": 3,
+   "224,220,244": 3,
+   "250,212,72": 9,
+   "186,176,224": 12,
+   "226,150,40": 7,
+   "150,134,200": 12,
+   "176,98,40": 6,
+   "108,90,156": 11,
+   "96,82,170": 11,
+   "66,56,126": 11,
+   "62,52,128": 11,
+   "66,48,98": 11,
+   "20,14,30": 15
+  }
+ },
+ "ogen": [
+  [
+   31,
+   29,
+   35,
+   33,
+   "pupil"
+  ]
+ ]
+}

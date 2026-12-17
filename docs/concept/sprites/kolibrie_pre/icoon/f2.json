@@ -1,0 +1,32 @@
+{
+ "model": "docs/concept/sprites/kolibrie_pre/af/kolibrie_pre.png",
+ "uit": "docs/concept/sprites/kolibrie_pre/icoon/f2",
+ "kleurcfg": {
+  "pal": 2,
+  "pal_reden": "pal2 nagelopen: lila 12/11/4/14 (licht linksboven), buik 3, pootjes 7/6, lijn 15",
+  "vast": {
+   "255,255,255": 3,
+   "224,220,244": 3,
+   "186,176,224": 12,
+   "150,134,200": 11,
+   "108,90,156": 4,
+   "96,82,170": 4,
+   "62,52,128": 4,
+   "66,56,126": 4,
+   "66,48,98": 14,
+   "20,14,30": 15,
+   "176,98,40": 6,
+   "226,150,40": 7,
+   "250,212,72": 9
+  }
+ },
+ "ogen": [
+  [
+   31,
+   29,
+   35,
+   33,
+   "pupil"
+  ]
+ ]
+}

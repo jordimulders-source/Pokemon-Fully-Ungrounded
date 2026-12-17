@@ -4658,3 +4658,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Jordi: "Hummlet en Soulibri linksonder en de rest is gewoon niet goed" → Hummlet f2 oy0 ox0, Soulibri f4 (pal0) oy0 ox0 in `af/`.
 - Kiskiddo ("heeft nergens een goed oog") en Harvestilt ("nog steeds te plat"): vastgelopen met de front als model; staat in hun NOTITIES.
 - Kiskiddo en Harvestilt liggen voorlopig (Jordi: "Laat ze voorlopig liggen"); Stand van zaken bijgewerkt.
+
+### [v0.0.1073] - Iconen: gnome-lijn, rondes voor Jordi (17 dec)
+- Merge van de iconenbranches happy-planck en affectionate-cray (ICOON_WERKWIJZE §0: hun nr. 29–30 zijn nu nr. 33–34).
+- Gnomini, Gnomad, Gnometrotter Rock/Ice/Grass via de front als model (§0 nr. 28/33), `geen_gezicht` (ogen onder de muts, geen mond; de neus gaat via de gewone reductie). Paletten: pal0 voor Gnomini, Gnomad, Rock (lavendel muts, roze lijf 11/10, broek 12/9); pal4 voor Ice en Grass.
+- Keurder: Ice/Grass f1 magenta lijf (pal4 index 8) → f2 (roze 7/13: oranje vlekken) → f3 (alle roze 7: effen) → Ice f4 in pal0, Grass f4 met donkerste blad op 4 tegen grijze spikkels.
+- Alle rondes en fasen op `docs/concept/sprites/icoon_pijplijn/rondes_gnome_17dec.png`; Jordi kiest.

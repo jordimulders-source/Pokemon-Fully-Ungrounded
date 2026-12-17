@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/lotad_regional/af/lotad_gaucho.png 22x21 oy0 ox0 pal5 (pal5: hoed 13/10, poncho 6, gezicht 7, binnenlijnen 14; ogen gf; m7: Jordi "weer geen pupillen. Wel midden aanhouden": m5 met oogmodus pupil)

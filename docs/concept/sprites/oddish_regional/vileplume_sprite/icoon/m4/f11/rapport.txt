@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/oddish_regional/vileplume_sprite/af/vileplume_regional.png 29x32 oy1 ox1 pal0 (pal0: bloem rood 6 met oranje stippen 7, donkerrood 156,27,33 als binnenlijn 14, lijf 3/2/1, rand 15)

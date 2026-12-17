@@ -4670,11 +4670,64 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1080] - Les: na een samenvatting stoppen (17 dec)
 - ICOON_WERKWIJZE §0 nr 32: na een samenvatting geen nieuwe soorten beginnen, volgende soorten in een nieuw gesprek (Jordi: "Nee want met een samenvatting gaat het fout"); nieuwe ronde eerst met een pixelvergelijking op verschil controleren.
 
-### [v0.0.1081] - Iconen: rondes Capybarrel, Hornlet, Impalar, Globsnail, Clionice (17 dec)
+### [v0.0.1073] - Iconen: Bandolingo, Coathief, Vigiloot, Moonkey af (17 dec)
+- Merge van `main` (Curiqui en Sunperor af in een ander gesprek) en van het iconenwerk achterin de lijst (happy-planck); mijn §0-regel "front is het model" staat nu als nr. 29 naast nr. 28.
+- Jordi op de rondesvellen: "Bandolingo linksboven" (f1 oy0 ox0), "Coathief ook de rood omlijnde" (f1 oy0 ox0), "Vigiloot 2e van links grijs" (f2 oy0 ox1), "Moonkey meest rechtse" (f1 oy1 ox1) → `icoon/af/`.
+- Nocticue: "2e van links, maar moet betere binnenlijnen, zoals andere sprites uit andere gens" → f3–f5 met meer lijnen (lijn_min 1, lijn_L 35, beide); vel `icoon_pijplijn/rondes_nocticue_17dec.png`.
+
+### [v0.0.1074] - Icoon: Nocticue af (17 dec)
+- Jordi op het rondesvel: "2e van boven links perfect" → ronde f2 (front als model, pal2), fase oy0 ox0, in `nachtaap/icoon/af/`. De rondes f3–f5 met meer binnenlijnen zijn niet gekozen. Wachtrij: 53 van 137 af.
+
+### [v0.0.1075] - Iconen gesprek 2: rondes Tillegs, Harvestilt, Kiskiddo, Hummlet, Soulibri (17 dec)
+- Front als model (§0 nr. 28–29), eerste kleurtabel per soort, 4 rasterfasen per ronde. Tillegs f1–f2 (f2 lijn_min 3), Harvestilt f1–f3 (pal5, pal0, crème buik + lijn_min 3), Kiskiddo f1–f2 (f2 geel 9/8 i.p.v. oranje), Hummlet f1, Soulibri f1 (pal2) en f2 (pal0). Vellen `icoon_pijplijn/rondes_<soort>_17dec.png`; Jordi kiest.
+
+### [v0.0.1076] - Icoon: Tillegs af; Kiskiddo en Harvestilt minder effen (17 dec)
+- Tillegs af: f1 fase oy0 ox1 (Jordi: "Tillegs boven 3e van links is de enige die ik goed kan keuren").
+- Jordi: "Kiskiddo is gewoon weer een effen vlak, totaal niet zoals de iconen die we al deden. Zelfde voor harvestilt." Oorzaak: de eerste kleurtabel was niet nagelopen (stap 3: 2–3 tonen per deel). Kiskiddo f3–f5 en Harvestilt f4–f6 met nagelopen tabellen; vellen `rondes_<soort>_17dec_b.png`.
+
+### [v0.0.1077] - Iconen: weer volgens alle stappen (17 dec)
+- Jordi: "Maar ook bij hummlet en soulibri", "Je volgt de goede aanpak niet meer". In ICOON_WERKWIJZE §0 nr. 34: front als model is geen kortere weg, stap 1–9 blijven (ik had NOTITIES, het nalopen van de kleurtabel, zelf kijken naast echte iconen en de keurder overgeslagen).
+- NOTITIES (stap 1) voor Kiskiddo, Harvestilt, Hummlet, Soulibri; nagelopen kleurtabellen Hummlet f2 en Soulibri f3 (pal2) / f4 (pal0); stap-6-vellen `icoon_pijplijn/stap6_<soort>_17dec.png` naast echte iconen; keurder loopt. Kiskiddo (5 rondes) en Harvestilt (6) zitten op of over de grens van 5 rondes: Jordi beslist.
+- Keurder (stap 7): kandidaten Hummlet f2 oy0ox0, Soulibri f3 en f4 (alle fasen); Kiskiddo en Harvestilt geen. Gerichte reparaties van de keurder gemaakt (boven de grens van 5 rondes, dus alleen ter keuze voor Jordi): Kiskiddo f6 (voorste vleugel 7), Harvestilt f7 (donkerrood 6; linkeroog blijft WEG). Eén vel met alle versies: `icoon_pijplijn/vel_gesprek2_alle_rondes_17dec.png`.
+
+### [v0.0.1078] - Iconen: Hummlet en Soulibri af; Kiskiddo en Harvestilt vastgelopen (17 dec)
+- Jordi: "Hummlet en Soulibri linksonder en de rest is gewoon niet goed" → Hummlet f2 oy0 ox0, Soulibri f4 (pal0) oy0 ox0 in `af/`.
+- Kiskiddo ("heeft nergens een goed oog") en Harvestilt ("nog steeds te plat"): vastgelopen met de front als model; staat in hun NOTITIES.
+- Kiskiddo en Harvestilt liggen voorlopig (Jordi: "Laat ze voorlopig liggen"); Stand van zaken bijgewerkt.
+
+### [v0.0.1081] - Iconen: batch achteraan, deel 2 (17 dec)
+- Merge van het iconenwerk uit happy-planck (Mamallpa, Kunturay en anderen af) en affectionate-cray. Changelogsecties van affectionate-cray hernummerd naar v0.0.1073–1078, en hun §0-regels in ICOON_WERKWIJZE naar nr. 33–34. WACHTRIJ: 65 van 137 af.
+- Volgende 10 soorten achteraan in de lijst, met de front als model: Ludicolo, Lombre en Lotad (gaucho), Oricorio samba, tango en cumbia, Altaria en Swablu (onweerswolk), Vileplume en Gloom (regional). Per soort NOTITIES, gezichtstabel en kleurtabel, plus 1–3 rondes (m1–m3).
+- Keurder: kandidaten Ludicolo m3 f00, Lotad m3 f00, samba m2 f00, tango m1 f00, cumbia m1 f10, Vileplume m2 f00 en Gloom m1 f11. Lombre, Altaria en Swablu hebben geen kandidaat. Alle versies staan op `icoon_pijplijn/vel_jordi_achteraan2_17dec_a.png` en `_b.png` (script `rondes_vel.py`).
+
+### [v0.0.1082] - Iconen: Oricorio tango en cumbia af; les effen vlakken (17 dec)
+- Jordi: "tango meest linkse, Cumbria 3e van links" → tango m1 f00 en cumbia m1 f10 in `icoon/af/`. WACHTRIJ: 67 van 137 af.
+- Jordi over de rest: "De r3st is weer allemaal de verkeerde methode. Effen vlakken zonder definitie of schaduw." Vastgelegd als ICOON_WERKWIJZE §0 nr. 37 (in deze tak eerst nr. 35): geen deel meer in één toon, en geen binnenlijnen meer weglaten. Heeft een palet geen donkere tint voor de hoofdkleur, dan een ander palet kiezen in plaats van het deel effen te maken.
+
+### [v0.0.1083] - Iconen: Oricorio samba af; effen vlakken nooit goed (17 dec)
+- Oricorio samba: m1 f01 in `icoon/af/` (Jordi: "Samba m1 bedoel ik", "Ja"). WACHTRIJ: 68 van 137 af.
+- Nieuwe hoofdregel bovenaan ICOON_WERKWIJZE en in CLAUDE.md (Jordi: "maak als een van de belangrijkste regels dat effen vlakken gewoon nooit goed zijn").
+
+### [v0.0.1084] - Iconen: zeven soorten opnieuw, zonder effen vlakken (17 dec)
+- Ludicolo, Lombre, Lotad, Altaria, Swablu, Gloom en Vileplume opnieuw (Jordi: "Doe allemaal meteen"). Per deel een ladder van 2–3 tonen, verdeeld naar het aantal pixels per tint (`v2.py`-aanpak in de configs). Ronde v2: donkere tinten als binnenlijn 14. De keurder vond dat niet meer effen, maar wel ruis (19–46 % index 14, officieel mediaan 14 %). Ronde v3: alleen echte lijnen 14.
+- Meting tegen 995 officiële iconen: grootste vlak van één kleur mediaan 10 %, p90 22 % van het icoon (vorige afgekeurde ronde: Vileplume m2 49 %, nu 6–11 %).
+- Alle versies op `icoon_pijplijn/vel_jordi_achteraan2_17dec_c.png`, `_d.png` en `_e.png`.
+
+### [v0.0.1085] - Iconen: Ludicolo, Altaria, Swablu, Vileplume af (17 dec)
+- Jordi: "Ludicrous midden links" (Ludicolo m5 f00), "Altaria boven links" (m5 f00), "Swablu boven rechts" (m3 f11), "Vileplume linksboven" (m3 f00) → `icoon/af/`. WACHTRIJ: 72 van 137 af.
+- Lombre en Lotad: "weer geen pupillen. Wel midden aanhouden" → m5 met drie oogvarianten (m7–m9). Gloom: "nog steeds te weinig definitie" → m7/m8 met meer binnenlijnen (lijn_min 1). Alle versies op `icoon_pijplijn/vel_jordi_achteraan2_17dec_f.png`.
+
+### [v0.0.1086] - Iconen: Lotad af, pupil Lombre (17 dec)
+- Lotad (gaucho) m8 f01 → `icoon/af/` (Jordi: "Lotad m8 f01"). WACHTRIJ: 73 van 137 af.
+- Lombre: "m5 f01 ogen zijn goed, er moet alleen een pupil in" → m10 (rechteroogvak zonder de donkere rand, zodat de pupil uit het model in het wit valt) en m11 (zelfde met gf). Vel `icoon_pijplijn/vel_jordi_lombre_pupil_17dec.png`.
+
+### [v0.0.1087] - Iconen: Lombre en Gloom af (17 dec)
+- Lombre (gaucho) m10 f01 (Jordi: "Lombre goed") en Gloom (regional) m6 f01 (Jordi: "Gloom m6 f01") → `icoon/af/`. De tien soorten van deze batch zijn af. WACHTRIJ: 75 van 137 af.
+### [v0.0.1088] - Iconen: rondes Capybarrel, Hornlet, Impalar, Globsnail, Clionice (17 dec)
 - Front als model (ICOON_WERKWIJZE §0 nr. 28, 32–34), stappen 1–7: NOTITIES, palet, kleurtabel nagelopen, `maak_varianten.py`, stap 6 (`icoon_pijplijn/stap6_gesprek7_17dec.png`), keurder.
 - Capybarrel f1–f2 (pal5), Hornlet f1–f4 (pal5; f4 = keurderreparatie crème oogring), Impalar f1–f2 (pal3, hoorns blauw), Globsnail f1–f4 (pal3; f4 = duplicaat van f2), Clionice f1–f2 (pal3).
 - Vel met alle rondes en fasen voor Jordi: `icoon_pijplijn/vel_gesprek7_alle_rondes_17dec.png` (per soort ook `rondes_<soort>_17dec.png`). Nog niets af.
 
-### [v0.0.1082] - Iconen: Capybarrel, Hornlet, Impalar, Globsnail, Clionice af (17 dec)
+### [v0.0.1089] - Iconen: Capybarrel, Hornlet, Impalar, Globsnail, Clionice af (17 dec)
 - Jordi op `icoon_pijplijn/vel_gesprek7_alle_rondes_17dec.png`: "Capybarrel 2 2e rij, hornlet 2 3e rij, impalar 3 2e rij, globsnail 3 bovenste, clionice links bovenste" → Capybarrel f2 f00, Hornlet f3 f00, Impalar f2 f01, Globsnail f1 f01, Clionice f1 f00 (telling met de front als eerste, zoals bij Kiskiddo/Picapau) → `icoon/af/`. Controlevel: `icoon_pijplijn/af_gesprek7_17dec.png`.
 - Wachtrij: 74 van 137 af.

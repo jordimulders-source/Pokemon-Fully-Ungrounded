@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/swablu_regional/af/swablu.png 20x17 oy0 ox1 pal3 (pal3: wolk 3/2/1, vogel 6/5/4, bliksem 10/9, alleen echte lijnen 14)

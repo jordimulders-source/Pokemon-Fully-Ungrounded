@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/lotad_regional/ludicolo/af/ludicolo_gaucho.png 26x32 oy1 ox0 pal5 (pal5: rood ladder 13/10 + binnenlijn 14, poncho 8/4 + 14, gezicht 7/6, rand 15)

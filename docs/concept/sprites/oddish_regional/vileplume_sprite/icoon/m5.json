@@ -1,0 +1,49 @@
+{
+ "model": "docs/concept/sprites/oddish_regional/vileplume_sprite/af/vileplume_regional.png",
+ "uit": "docs/concept/sprites/oddish_regional/vileplume_sprite/icoon/m5",
+ "ogen": [
+  [
+   24,
+   34,
+   25,
+   35,
+   "donker"
+  ],
+  [
+   30,
+   34,
+   31,
+   35,
+   "donker"
+  ],
+  [
+   25,
+   35,
+   30,
+   36,
+   "donker"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0: bloem 7/6 half-half, donkerrood binnenlijn 14, lijf 3/2/1",
+  "vast": {
+   "254,164,60": 7,
+   "252,133,80": 7,
+   "254,135,57": 7,
+   "249,90,35": 7,
+   "243,85,65": 6,
+   "201,46,55": 6,
+   "156,27,33": 14,
+   "232,243,235": 3,
+   "194,216,214": 2,
+   "162,191,191": 1,
+   "124,154,155": 1,
+   "44,64,68": 14,
+   "24,5,4": 14,
+   "75,73,72": 14,
+   "110,38,47": 14
+  }
+ },
+ "lijn_L": 30
+}

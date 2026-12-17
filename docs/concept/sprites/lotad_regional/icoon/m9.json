@@ -1,0 +1,54 @@
+{
+ "model": "docs/concept/sprites/lotad_regional/af/lotad_gaucho.png",
+ "uit": "docs/concept/sprites/lotad_regional/icoon/m9",
+ "ogen": [
+  [
+   19,
+   40,
+   21,
+   42,
+   "gf"
+  ],
+  [
+   29,
+   40,
+   32,
+   42,
+   "gf"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5: hoed 13/10, poncho 6, gezicht 7, binnenlijnen 14; ogen gf; m9: m5 met ogen gf (pupilpixel + witpixel) en oog_vrij ruim rond het oog, zodat de binnenlijnen het oog niet opslokken",
+  "vast": {
+   "222,152,106": 13,
+   "192,118,80": 13,
+   "156,86,58": 10,
+   "164,137,92": 6,
+   "124,104,74": 6,
+   "232,204,124": 7,
+   "223,195,127": 7,
+   "228,180,156": 7,
+   "180,150,86": 7,
+   "255,255,255": 3,
+   "20,16,18": 14,
+   "108,52,34": 14,
+   "86,62,44": 14
+  }
+ },
+ "lijn_L": 30,
+ "oog_vrij": [
+  [
+   17,
+   39,
+   23,
+   43
+  ],
+  [
+   27,
+   39,
+   34,
+   43
+  ]
+ ]
+}

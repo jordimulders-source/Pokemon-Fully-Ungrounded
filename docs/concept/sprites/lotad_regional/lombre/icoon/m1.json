@@ -1,0 +1,40 @@
+{
+ "model": "docs/concept/sprites/lotad_regional/lombre/af/lombre_gaucho.png",
+ "uit": "docs/concept/sprites/lotad_regional/lombre/icoon/m1",
+ "ogen": [
+  [
+   21,
+   25,
+   23,
+   27,
+   "pupil"
+  ],
+  [
+   30,
+   26,
+   35,
+   29,
+   "pupil"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5: lijf rood 13/10, hoedrand en poncho olijf 5/4, hoedband bruin 6, gezicht 7/6, lijn 15",
+  "vast": {
+   "255,255,255": 3,
+   "232,204,124": 7,
+   "194,180,114": 5,
+   "230,154,112": 13,
+   "180,150,86": 6,
+   "156,142,86": 5,
+   "204,114,80": 10,
+   "128,100,72": 6,
+   "110,98,58": 4,
+   "160,74,50": 10,
+   "88,68,50": 6,
+   "108,44,30": 10,
+   "66,56,30": 15,
+   "20,16,18": 15
+  }
+ }
+}

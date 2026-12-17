@@ -1,0 +1,51 @@
+{
+ "model": "docs/concept/sprites/lotad_regional/lombre/af/lombre_gaucho.png",
+ "uit": "docs/concept/sprites/lotad_regional/lombre/icoon/m10",
+ "ogen": [
+  [
+   21,
+   25,
+   23,
+   27,
+   "pupil",
+   [
+    "20,16,18"
+   ]
+  ],
+  [
+   31,
+   26,
+   35,
+   29,
+   "pupil",
+   [
+    "20,16,18"
+   ]
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5: rood 13/10, hoedrand/poncho 7/6, gezicht geel 9/8, binnenlijnen 14; m10: Jordi \"Lombre m5 f01 ogen zijn goed, er moet alleen een pupil in\": rechteroogvak zonder de donkere rand links ([31,26,35,29]), zodat de pupil uit het model (32,26) in het wit valt",
+  "vast": {
+   "230,154,112": 13,
+   "204,114,80": 13,
+   "160,74,50": 10,
+   "194,180,114": 7,
+   "156,142,86": 7,
+   "110,98,58": 6,
+   "128,100,72": 6,
+   "88,68,50": 6,
+   "232,204,124": 9,
+   "180,150,86": 8,
+   "255,255,255": 3,
+   "20,16,18": 14,
+   "108,44,30": 14,
+   "66,56,30": 14
+  }
+ },
+ "lijn_L": 30,
+ "fase_vast": [
+  0,
+  1
+ ]
+}

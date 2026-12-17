@@ -1,0 +1,41 @@
+{
+ "model": "docs/concept/sprites/lotad_regional/lombre/af/lombre_gaucho.png",
+ "uit": "docs/concept/sprites/lotad_regional/lombre/icoon/m7",
+ "ogen": [
+  [
+   21,
+   25,
+   23,
+   27,
+   "gf"
+  ],
+  [
+   30,
+   26,
+   35,
+   29,
+   "gf"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5: rood 13/10, hoedrand/poncho 7/6, gezicht geel 9/8, binnenlijnen 14; m7: Jordi \"weer geen pupillen. Wel midden aanhouden\": m5 met oogmodus gf",
+  "vast": {
+   "230,154,112": 13,
+   "204,114,80": 13,
+   "160,74,50": 10,
+   "194,180,114": 7,
+   "156,142,86": 7,
+   "110,98,58": 6,
+   "128,100,72": 6,
+   "88,68,50": 6,
+   "232,204,124": 9,
+   "180,150,86": 8,
+   "255,255,255": 3,
+   "20,16,18": 14,
+   "108,44,30": 14,
+   "66,56,30": 14
+  }
+ },
+ "lijn_L": 30
+}

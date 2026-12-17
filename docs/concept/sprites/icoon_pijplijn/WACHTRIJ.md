@@ -1,6 +1,6 @@
 # Wachtrij iconen (gegenereerd door `wachtrij.py`; opnieuw draaien na elk afgerond gesprek)
 
-137 soorten; af: 91; open: 46 in 10 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
+137 soorten; af: 92; open: 45 in 9 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
 
 | Gesprek | Nr | Lijn | Soort | Front | Front h | Icoon h | Vorm | Route | Houding | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -51,6 +51,7 @@
 | – | 73 | Zandloper-lijn | Grainglass | `zandloper/fase1/af/zandloper_fase1.png` | 45 | 21 | slank (0.49) | front | voorwerp | af |
 | – | 78 | Glyptodon-lijn | Glyptot | `glyptodon/fase1/af/glyptodon_fase1.png` | 31 | 17 | massief (0.59) | kijkhoek: viervoeter | zelfde | af |
 | – | 79 | Glyptodon-lijn | Glyptitan | `glyptodon/fase2/af/glyptodon_fase2.png` | 56 | 23 | slank (0.54) | kijkhoek: viervoeter | zelfde | af |
+| – | 80 | Hitmongroove (Hitmontop) | Hitmongroove (Hitmontop) | `hitmontop_evo/af/hitmongroove.png` | 61 | 24 | slank (0.40) | kijkhoek: rechtop | zelfde | af |
 | – | 81 | Krassault (Octillery) | Krassault (Octillery) | `octillery_evo/af/krassault.png` | 58 | 23 | massief (0.60) | kijkhoek: rechtop | zelfde | af |
 | – | 82 | Shuppetto (Banette) | Shuppetto (Banette) | `banette_evo/af/shuppetto.png` | 58 | 23 | massief (0.59) | kijkhoek (geen fiche) | zelfde | af |
 | – | 83 | Skinguin (Delibird) | Skinguin (Delibird) | `skinguin/af/skinguin.png` | 61 | 24 | massief (0.56) | kijkhoek: rechtop | zelfde | af |
@@ -128,16 +129,15 @@
 | 7 | 75 | Zandloper-lijn | Mainglass | `zandloper/fase3/af/zandloper_fase3.png` | 63 | 25 | slank (0.50) | kijkhoek: zwevend | draai | open |
 | 7 | 76 | Terreurvogel-lijn | Pecklith | `terreurvogel/fase1/af/terreurvogel_fase1.png` | 45 | 21 | slank (0.51) | kijkhoek: rechtop | zelfde | open |
 | 7 | 77 | Terreurvogel-lijn | Terroraxe | `terreurvogel/fase2/af/terreurvogel_fase2.png` | 40 | 20 | slank (0.42) | kijkhoek: liggend | zelfde | open |
-| 8 | 80 | Hitmongroove (Hitmontop) | Hitmongroove (Hitmontop) | `hitmontop_evo/af/hitmongroove.png` | 61 | 24 | slank (0.40) | kijkhoek: rechtop | zelfde | open |
 | 8 | 85 | Alphyena (Mightyena) | Alphyena (Mightyena) | `mightyena_evo/af/alphyena.png` | 61 | 24 | slank (0.53) | kijkhoek: viervoeter | zelfde | open |
 | 8 | 86 | Bibuilder (Bibarel) | Bibuilder (Bibarel) | `bibarel_evo/af/bibarel_evo.png` | 58 | 23 | massief (0.60) | kijkhoek: rechtop | zelfde | open |
 | 8 | 87 | Sunova (Sunflora) | Sunova (Sunflora) | `sunflora_evo/af/sunflora_evo.png` | 60 | 24 | massief (0.56) | rond | draai | open |
 | 8 | 88 | Krickestro (Kricketune) | Krickestro (Kricketune) | `kricketune_evo/af/krickestro.png` | 64 | 25 | slank (0.43) | kijkhoek: rechtop | draai | open |
-| 9 | 91 | Emolga-evoluties | Volugo (Emolga) | `emolga_evo/af/model.png` | 63 | 25 | slank (0.40) | kijkhoek: zwevend | zelfde | open |
-| 9 | 92 | Emolga-evoluties | Batango (Emolga) | `emolga_evo_fase3/af/fruitvampier.png` | 64 | 25 | massief (0.62) | kijkhoek: zwevend | draai | open |
+| 8 | 91 | Emolga-evoluties | Volugo (Emolga) | `emolga_evo/af/model.png` | 63 | 25 | slank (0.40) | kijkhoek: zwevend | zelfde | open |
+| 8 | 92 | Emolga-evoluties | Batango (Emolga) | `emolga_evo_fase3/af/fruitvampier.png` | 64 | 25 | massief (0.62) | kijkhoek: zwevend | draai | open |
 | 9 | 93 | Ledinaut (Ledian) | Ledinaut (Ledian) | `ledian_evo/af/ledian_evo.png` | 64 | 25 | slank (0.47) | kijkhoek: zwevend | zelfde | open |
 | 9 | 95 | Silicobra-lijn | Salticonda | `salticonda/af/salticonda.png` | 61 | 24 | massief (0.66) | kijkhoek: slang | zelfde | open |
 | 9 | 97 | Abra-lijn | Kadabra (regional) | `kadabra_regional/af/kadabra_charlatan.png` | 54 | 22 | slank (0.36) | kijkhoek: rechtop | zelfde | open |
 | 9 | 98 | Abra-lijn | Alakazam (regional) | `alakazam_regional/af/alakazam_charlatan.png` | 63 | 25 | slank (0.41) | kijkhoek: rechtop | zelfde | open |
-| 10 | 102 | Rufflet-lijn | Rufflet (regional) | `rufflet_regional/af/rufflet.png` | 46 | 21 | massief (0.56) | kijkhoek: rechtop | zelfde | open |
-| 10 | 103 | Rufflet-lijn | Harpiary | `harpij_braviary/af/harpij.png` | 61 | 24 | massief (0.58) | kijkhoek: rechtop | zelfde | open |
+| 9 | 102 | Rufflet-lijn | Rufflet (regional) | `rufflet_regional/af/rufflet.png` | 46 | 21 | massief (0.56) | kijkhoek: rechtop | zelfde | open |
+| 9 | 103 | Rufflet-lijn | Harpiary | `harpij_braviary/af/harpij.png` | 61 | 24 | massief (0.58) | kijkhoek: rechtop | zelfde | open |

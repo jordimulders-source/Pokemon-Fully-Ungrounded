@@ -4816,3 +4816,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1091] - Icoon Hitmongroove opnieuw (17 dec)
 - Jordi: "Begin gewoon opnieuw". Front als model, één uniforme factor naar de wachtrijhoogte 24 via `o_naar_icoon.py`: n1 (verdikt, 25 px) en n2 (24 px). Keurder: geen kandidaat (hoofd wordt een platte wig, ogen zonder wit, geen mond). De oogvakreparatie gaf geen verschil. Alle versies (m1 en n1–n2) op `icoon_pijplijn/vel_hitmongroove_opnieuw_17dec.png`.
+
+### [v0.0.1092] - Icoon: Hitmongroove af (17 dec)
+- Jordi: "M1 f11, de nieuwe zijn nog slechter" → Hitmongroove m1 f11 in `hitmontop_evo/icoon/af/`. Les in ICOON_WERKWIJZE §0 nr. 41: verkleinen van de front met een factor boven 2 kost het gezicht; de exacte 2×-reductie blijft de route. Gesprek 10 is af (alle zes soorten).

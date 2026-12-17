@@ -11,3 +11,4 @@
   - n1: verdikken aan (standaard): 25 px hoog, poten dikker.
   - n2: verdikken uit, verhoudingen exact uit de front: 24 px hoog (effen 0,18).
 - Keurder 17 dec (n1/n2): geen kandidaat. Bij 24 px wordt het ronde hoofd een platte wig, de ogen worden losse pupillen zonder wit en de mond valt weg; de broek blijft vooral geel. n1 4/10, n2 3/10. Reparatie van de keurder (oogvak 1 [35,9,4,4]) gaf hetzelfde icoon als n1 (0 px verschil), dus niet getoond. Vel: `icoon_pijplijn/vel_hitmongroove_opnieuw_17dec.png`.
+- Jordi 17 dec: "M1 f11, de nieuwe zijn nog slechter" -> m1 f11 in af/.

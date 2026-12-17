@@ -1,0 +1,42 @@
+{
+ "model": "docs/concept/sprites/poedelmot/af/poedelmot.png",
+ "uit": "docs/concept/sprites/poedelmot/icoon/af",
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5 grijsladder: wit 3, schaduw 2/1, donkerbruin 14/15 (kleurtabel nagelopen: crème 232,212,184 wit i.p.v. grijs, anders te grauw)",
+  "vast": {
+   "248,248,240": 3,
+   "232,212,184": 3,
+   "214,190,168": 2,
+   "198,176,162": 2,
+   "200,168,136": 2,
+   "176,144,120": 1,
+   "158,124,112": 1,
+   "152,120,104": 1,
+   "118,96,80": 14,
+   "96,72,56": 14,
+   "72,64,48": 14,
+   "56,40,32": 15,
+   "40,30,24": 15,
+   "16,8,8": 15
+  }
+ },
+ "ogen": [
+  [
+   16,
+   34,
+   20,
+   40,
+   "glans"
+  ],
+  [
+   27,
+   33,
+   32,
+   40,
+   "glans"
+  ]
+ ],
+ "oy": 0,
+ "ox": 0
+}

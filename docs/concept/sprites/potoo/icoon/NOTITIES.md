@@ -15,3 +15,4 @@ Af: `af/icon.png` (32×64, 2 frames, modus P, index 0 transparant), `af/icon_8x.
 - Valt weg: pootjes op de tak (onderaan), snorveertjes.
 - Palet: m1 pal2 (paarse ladder 5/11/4 voor de gezichtsvlek), m2 pal3 (blauwe ladder 6/5/4). Lijf in beide 3/2/1/14 (crème 226 = wit 3, 194/158 = 2, 126 = 1, 94 = 14).
 - Keurder (17 dec): kandidaten m1 f01 (beste, oog met glans), m1 f00, m2 f00, m2 f01; m1 (paars) dichter bij het model dan m2. Icoon is 32 hoog (front 64 hoog, vaste 2×), wachtrij zegt 25 ±3; valt niet negatief op.
+- 17 dec: **af** = m1 f01 (Jordi (17 dec, op rondes_bootoo_lanymph_17dec.png): "Bootoo 2e bovenste rij, lanymph eerste onderste rij, pupoodle m3 f10, purrpillar links".), in `icoon/af/`.

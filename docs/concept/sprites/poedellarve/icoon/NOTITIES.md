@@ -16,3 +16,4 @@
 - Palet pal2 grijsladder: wit 3 (246/226), 2 (218–182), 1 (146), 14 (104), lijn 15.
 - m1 `glans` gaf een grijze ring om het oog (§0 nr. 9) → m2 `pupil` (zelfde ring) → m3 `gf` (1 pupil + licht ernaast, §0 nr. 30). Ver oog valt in elke fase tegen de omtrek (WEG).
 - Keurder (17 dec): geen kandidaat; beste m1 f10 (5,5; = m2 f10). Ver oog, neus en mond liggen in het model tegen de kopomtrek (x13–18) en smelten bij halveren in elke fase met de omtrek; geen toegestane reparatie lost dat op. Naar Jordi met die opmerking.
+- 17 dec: **af** = m3 f10 (Jordi (17 dec, op rondes_bootoo_lanymph_17dec.png): "Bootoo 2e bovenste rij, lanymph eerste onderste rij, pupoodle m3 f10, purrpillar links".), in `icoon/af/`.

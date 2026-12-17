@@ -17,3 +17,4 @@
 - Palet pal2 grijsladder: wit 3, licht 2 (224/200), schaduw 1 (172/142, genoeg schaduw §0 nr. 22), 14 (104), lijn 15.
 - m1 → m2: pupilkleur 16,8,8 vast + `oog_vrij` [8,53,20,58] zodat de lijn rond de ogen niet wint (§0 nr. 29).
 - Keurder (17 dec): m2 is per pixel gelijk aan m1 (oog_vrij zonder effect). Geen kandidaat; beste f01 (5,5). Linkeroogvak mist (9,55); [9,54,13,57] getest met `pupil` en `gf`: oog blijft in de omtrek (ligt 1–2 px van de onderrand). Naar Jordi met die opmerking.
+- 17 dec: **af** = m1 f00 (Jordi (17 dec, op rondes_bootoo_lanymph_17dec.png): "Bootoo 2e bovenste rij, lanymph eerste onderste rij, pupoodle m3 f10, purrpillar links".), in `icoon/af/`.

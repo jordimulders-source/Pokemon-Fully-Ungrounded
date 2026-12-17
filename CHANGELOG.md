@@ -4729,3 +4729,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Bootoo, Lanymph, Pupoodle, Purrpillar: front als model (§0 nr. 33), stap 1–7 (NOTITIES, palet, kleurtabel, 4 fasen, eigen controle, keurder). Rondes: Bootoo m1 (pal2 paars) en m2 (pal3 blauw); Lanymph m1 (grijs), m2 (bruin, vlekken), m3 (oogvakken strak, glimlicht); Pupoodle m1–m3 (glans/pupil/gf); Purrpillar m1.
 - Keurder: kandidaten Bootoo m1 f01/f00, m2 f00/f01; Lanymph m1 f11 (m3 na de reparatie); Pupoodle en Purrpillar geen kandidaat (ogen/neus liggen in het model tegen de omtrek; beste Pupoodle m1 f10, Purrpillar f01).
 - Vel met alle rondes: `docs/concept/sprites/icoon_pijplijn/rondes_bootoo_lanymph_17dec.png`; buren: `buren_bootoo_lanymph_17dec.png`. Wacht op Jordi.
+
+### [v0.0.1083] - Iconen: Bootoo en de Lanymph-lijn af (17 dec)
+- Jordi: "Bootoo 2e bovenste rij, lanymph eerste onderste rij, pupoodle m3 f10, purrpillar links".
+- Af in `icoon/af/` (icon.png 32×64, icon_anim.gif, config, BRON.md): Bootoo m1 f01 (pal2), Lanymph m3 f00 (pal5), Pupoodle m3 f10 (pal2), Purrpillar m1 f00 (pal2). Wachtrij: 81 van 137 af.

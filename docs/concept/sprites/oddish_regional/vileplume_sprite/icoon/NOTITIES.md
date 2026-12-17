@@ -6,3 +6,4 @@
   - m1 pal0: bloem oranje 7 / rood 6
   - m2 pal0: bloem rood 6 met oranje stippen 7
 - Keurder 17 dec: kandidaat m2 f00.
+- Jordi 17 dec: "Vooral vileplume m2 rij is een van de slechtste dingen die ik ooit gezien heb" (bloem helemaal in rood 6, effen). m1 en m2 afgekeurd.

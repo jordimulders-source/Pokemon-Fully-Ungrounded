@@ -19,3 +19,4 @@
 - Gezichtstabel: oog = zwarte vlek in het witte masker, vak [17,46,20,49] `pupil`. Snavel: geen vak (gewone reductie).
 - Valt weg: veertekening in de slagpennen wordt 1-px streepjes.
 - Rondes: f1 (ruwe tabel), f2 (geel), f3–f5 (nagelopen). Max 5 rondes bereikt → naar keurder, Jordi beslist.
+- 17 dec: vastgelopen. Jordi: "de rest is gewoon niet goed", "Kiskiddo heeft nergens een goed oog". Front als model geeft geen leesbaar oog (zwart masker); volgende stap: ander model (kijkhoek), Jordi beslist.

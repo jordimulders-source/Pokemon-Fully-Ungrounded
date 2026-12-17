@@ -8,3 +8,4 @@
 - Gezichtstabel: twee ogen wit met zwarte pupil: [21,16,24,19] `pupil` en [27,15,30,19] `pupil`. Linkeroog is in het model 3×3 → in het icoon 1–2 px; KEUZE zegt WEG in elke ronde.
 - Valt weg: de rode binnenkleur van de dunne poten (2 px in het model) wordt lijn.
 - Rondes: f1–f6; f4–f6 nagelopen. Max 5 rondes overschreden → vastgelopen, Jordi beslist op het vel.
+- 17 dec: vastgelopen. Jordi: "de rest is gewoon niet goed", "Harvestilt is nog steeds te plat". Volgende stap: ander model, Jordi beslist.

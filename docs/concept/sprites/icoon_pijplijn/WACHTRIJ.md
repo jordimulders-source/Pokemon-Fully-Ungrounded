@@ -1,6 +1,6 @@
 # Wachtrij iconen (gegenereerd door `wachtrij.py`; opnieuw draaien na elk afgerond gesprek)
 
-137 soorten; af: 54; open: 83 in 17 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
+137 soorten; af: 56; open: 81 in 17 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
 
 | Gesprek | Nr | Lijn | Soort | Front | Front h | Icoon h | Vorm | Route | Houding | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -19,6 +19,8 @@
 | – | 14 | Koningstiran-lijn | Princadee | `awki/af/awki.png` | 59 | 23 | slank (0.42) | kijkhoek: liggend (model vast) | zelfde | af |
 | – | 15 | Koningstiran-lijn | Sunperor | `koningstiran/af/sapa_inca.png` | 62 | 24 | massief (0.57) | kijkhoek: rechtop (model vast) | zelfde | af |
 | – | 16 | Zapacha | Zapacha | `viscacha/af/viscacha.png` | 49 | 21 | slank (0.47) | kijkhoek (geen fiche) | zelfde | af |
+| – | 17 | Kolibrie-lijn | Hummlet | `kolibrie_pre/af/kolibrie_pre.png` | 35 | 18 | slank (0.49) | kijkhoek: liggend | zelfde | af |
+| – | 18 | Kolibrie-lijn | Soulibri | `kolibrie/af/kolibrie.png` | 53 | 22 | slank (0.34) | kijkhoek: zwevend | zelfde | af |
 | – | 27 | Sneeuwbolslak-lijn | Cryomet | `ijskomeet/af/ijskomeet.png` | 59 | 23 | slank (0.54) | front | zelfde | af |
 | – | 30 | Blobfish-lijn | Gumfish | `blobfish/af/blobfish.png` | 29 | 16 | massief (0.58) | kijkhoek (geen fiche) | zelfde | af |
 | – | 31 | Blobfish-lijn | Blobble | `blobfish_fase2/af/blobfish_fase2.png` | 45 | 21 | massief (0.69) | front | draai | af |
@@ -60,8 +62,6 @@
 | – | 135 | Pacha-kwartet | Yakuray | `uku_pacha/af/uku_pacha.png` | 62 | 24 | massief (0.62) | kijkhoek: slang (model vast) | zelfde | af |
 | 2 | 12 | Langpootmug-lijn | Harvestilt | `hooiwagen/af/hooiwagen.png` | 51 | 22 | slank (0.36) | kijkhoek (geen fiche) | zelfde | open |
 | 2 | 13 | Koningstiran-lijn | Kiskiddo | `hatun_runa/af/hatun_runa.png` | 43 | 20 | slank (0.47) | kijkhoek: liggend | zelfde | open |
-| 2 | 17 | Kolibrie-lijn | Hummlet | `kolibrie_pre/af/kolibrie_pre.png` | 35 | 18 | slank (0.49) | kijkhoek: liggend | zelfde | open |
-| 2 | 18 | Kolibrie-lijn | Soulibri | `kolibrie/af/kolibrie.png` | 53 | 22 | slank (0.34) | kijkhoek: zwevend | zelfde | open |
 | 2 | 19 | Picapau-lijn | Picapau | `picapau/af/picapau.png` | 50 | 22 | slank (0.49) | kijkhoek: rechtop | zelfde | open |
 | 2 | 20 | Picapau-lijn | Picaraio | `picapau_evo/af/picapau_evo.png` | 62 | 24 | slank (0.42) | kijkhoek: zwevend | zelfde | open |
 | 3 | 21 | Poedelmot-lijn | Pupoodle | `poedellarve/af/poedellarve.png` | 30 | 16 | massief (0.65) | kijkhoek: liggend | zelfde | open |

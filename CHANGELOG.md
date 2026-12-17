@@ -4627,3 +4627,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Jordi: "Maar ook bij hummlet en soulibri", "Je volgt de goede aanpak niet meer". In ICOON_WERKWIJZE §0 nr. 30: front als model is geen kortere weg, stap 1–9 blijven (ik had NOTITIES, het nalopen van de kleurtabel, zelf kijken naast echte iconen en de keurder overgeslagen).
 - NOTITIES (stap 1) voor Kiskiddo, Harvestilt, Hummlet, Soulibri; nagelopen kleurtabellen Hummlet f2 en Soulibri f3 (pal2) / f4 (pal0); stap-6-vellen `icoon_pijplijn/stap6_<soort>_17dec.png` naast echte iconen; keurder loopt. Kiskiddo (5 rondes) en Harvestilt (6) zitten op of over de grens van 5 rondes: Jordi beslist.
 - Keurder (stap 7): kandidaten Hummlet f2 oy0ox0, Soulibri f3 en f4 (alle fasen); Kiskiddo en Harvestilt geen. Gerichte reparaties van de keurder gemaakt (boven de grens van 5 rondes, dus alleen ter keuze voor Jordi): Kiskiddo f6 (voorste vleugel 7), Harvestilt f7 (donkerrood 6; linkeroog blijft WEG). Eén vel met alle versies: `icoon_pijplijn/vel_gesprek2_alle_rondes_17dec.png`.
+
+### [v0.0.1071] - Iconen: Hummlet en Soulibri af; Kiskiddo en Harvestilt vastgelopen (17 dec)
+- Jordi: "Hummlet en Soulibri linksonder en de rest is gewoon niet goed" → Hummlet f2 oy0 ox0, Soulibri f4 (pal0) oy0 ox0 in `af/`.
+- Kiskiddo ("heeft nergens een goed oog") en Harvestilt ("nog steeds te plat"): vastgelopen met de front als model; staat in hun NOTITIES.

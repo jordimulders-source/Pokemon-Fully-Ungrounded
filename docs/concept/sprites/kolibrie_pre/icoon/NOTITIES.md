@@ -18,3 +18,4 @@
 - Gezichtstabel: oog donker met witte glans en blauwe ring, vak [31,29,35,33] `pupil`.
 - Valt weg: de spikkels op de buik (1 px) grotendeels.
 - Rondes: f1 (ruwe tabel), f2 (nagelopen: lila 12/11/4/14).
+- 17 dec: af = f2 oy0 ox0 (Jordi: "Hummlet en Soulibri linksonder").

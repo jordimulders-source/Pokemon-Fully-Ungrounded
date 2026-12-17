@@ -7,3 +7,4 @@
 - Gezichtstabel: oog = witte pixel in de donkere kop, vak [12,26,14,29] `licht`.
 - Valt weg: kuifveertjes worden stompjes.
 - Rondes: f1 (pal2 ruw), f2 (pal0 ruw), f3 (pal2 nagelopen), f4 (pal0 nagelopen).
+- 17 dec: af = f4 oy0 ox0 (Jordi: "Hummlet en Soulibri linksonder").

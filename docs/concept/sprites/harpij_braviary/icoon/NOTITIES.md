@@ -21,3 +21,5 @@ Check-NEE die bij alle route 2-iconen terugkomt: "omlijning boven donkerder dan 
 - Rondes:
   - f1 pal0 (zoals Braviary): kop 3 > 2 > 1, donker lijf 1 > 14 > 15, poten 12, oog 7.
   - f2 pal3: lijf 5 > 4 > 14 (blauw leisteen; in pal0 is het lijf bijna alleen 14/15), poten 6/5, oog 13.
+- Keurder 17 dec: f1 5,5–6 en f2 6–6,5, maar borst effen (alleen 3); f1 lijf 14-aandeel 0,27–0,29 (ruis). Reparatie keurder: 224,224,236→2 (borstschaduw uit het model): f3 = f2 + dat, f4 = f1 + dat.
+- Herkeuring: f1 6,5, f2 6,5, f3 7, f4 7; alle kandidaat. pal3 blauwer dan het model, pal0 olijfgrijs zoals Braviary (advies).

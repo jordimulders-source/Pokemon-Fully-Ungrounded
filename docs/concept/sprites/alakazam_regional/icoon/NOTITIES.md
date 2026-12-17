@@ -8,3 +8,4 @@
 - Rondes:
   - f1 pal2: zelfde tabel als Kadabra f1.
   - Stap 6: zwart wordt paars (11); f2: zwart deel 1 > 14 > 15.
+- Keurder 17 dec: kandidaat f2 f11 (6, beide ogen); f2 f01/f10 5,5 (half dicht oog WEG); f1 vlekken (violet 11).

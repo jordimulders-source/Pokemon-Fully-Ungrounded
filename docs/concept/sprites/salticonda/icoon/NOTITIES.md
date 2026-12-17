@@ -20,3 +20,4 @@ Check-NEE die bij alle route 2-iconen terugkomt: "omlijning boven donkerder dan 
 - Valt weg: staartpuntje wordt een stompje.
 - Rondes:
   - f1 pal3: crème als grijsladder 3 > 2 > 1 > 14 (pal3 heeft geen crèmefamilie naast turquoise), strepen 6 > 5 > 4, vonkje 10.
+- Keurder 17 dec: kandidaat f1 f11 (6,5, beide ogen); f00/f01/f10 linkeroog WEG. Grijs i.p.v. crème: advies.

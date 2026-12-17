@@ -20,3 +20,5 @@ Check-NEE die bij alle route 2-iconen terugkomt: "omlijning boven donkerder dan 
 - Valt weg: —.
 - Rondes:
   - f1 pal2 (zoals Rufflet): wit 3 > 2, vleugel 2 > 1 > 14, kuif 10, geel 9 > 8 > 6.
+- Keurder 17 dec: f1 effen (lijf en vleugel één grijs vlak, e 0,20–0,22), oog klodder met snavellijn, 4,5–5. Reparatie keurder: f2 = vleugel eigen familie 204,208,220→12, 156,160,178→11 (zoals de blauwe delen van het officiële Rufflet-icoon).
+- Herkeuring: kandidaat f2 f01 (6, oog leesbaar); f2 overige fasen 5,5 (oog zwak); lavendel rond het oog lijkt op het masker van het officiële Rufflet (advies).

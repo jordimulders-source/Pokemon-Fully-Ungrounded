@@ -11,3 +11,4 @@
 - Jordi 17 dec: "De rest heeft geen goede ogen" (§0 nr. 39).
 - f4 = f3 met ogen `gf`: linkeroog valt op de omtrek en is weg in f00/f01/f11; f10 = f3. Keurder: geen kandidaat (4–5).
 - f5 = f3 met linkeroog `licht`, rechteroog `gf` (voorstel keurder). Pixelvergelijking: f5 f11 en f10 zijn gelijk aan f3 f11/f10; f00/f01 wijken 6–8 px af. Het linkeroog ligt in het model al aan de koprand. Rondegrens (5) bereikt; Jordi beslist op `icoon_pijplijn/vel_gesprek4_ogen_17dec.png`.
+- 17 dec: **af** = f2 fase oy0 ox0 (Jordi: "pyro 2e rij meest links"), in `icoon/af/`.

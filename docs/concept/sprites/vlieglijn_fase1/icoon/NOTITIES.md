@@ -9,3 +9,4 @@
 - Vel voor Jordi: `icoon_pijplijn/vel_gesprek4_alle_rondes_17dec.png` (alle rondes en fasen).
 - Jordi 17 dec: "De rest heeft geen goede ogen" (§0 nr. 39). Oorzaak: `licht` maakte van elke ^ een blok van 2×2.
 - f2 = f1 met ogen `meest`. Keurder: f00 6 (rechts een zuivere ^, links een schuine streep zoals de ^ in driekwart), f01 5,5, f10 4, f11 4,5. Op `icoon_pijplijn/vel_gesprek4_ogen_17dec.png`.
+- 17 dec: **af** = f1 fase oy1 ox0 (Jordi: "Flytron bovenste rij, 2e van rechts"), in `icoon/af/`.

@@ -4809,3 +4809,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - ICOON_WERKWIJZE §0 nr. 39: ogen per soort nalopen tegen een officieel icoon vóór het vel, ook als script en keurder "ja" zeggen.
 - Oogreparaties: Axolaunch f4 (gf), Pyrowyrm f4 (gf) en f5 (links licht, rechts gf), Flytron f2 (meest). Keurder: Axolaunch f4 f00, Flytron f2 f00; Pyrowyrm geen nieuwe kandidaat (f5 f11 = f3 f11). Vel `icoon_pijplijn/vel_gesprek4_ogen_17dec.png`.
 - Sipmate: wacht op welke fase van ronde 2.
+
+### [v0.0.1090] - Iconen gesprek 4 af (17 dec)
+- Jordi: "Sipmate 2e van links 2e rij, axolaunch onderste rij f10, pyro 2e rij meest links. Flytron bovenste rij, 2e van rechts" → Sipmate f2 oy0 ox1, Axolaunch f4 oy1 ox0, Pyrowyrm f2 oy0 ox0, Flytron f1 oy1 ox0, in `icoon/af/` met config en BRON.md. Wachtrij bijgewerkt.

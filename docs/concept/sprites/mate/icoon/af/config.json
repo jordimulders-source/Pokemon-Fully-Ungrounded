@@ -1,0 +1,39 @@
+{
+ "model": "docs/concept/sprites/mate/af/mate.png",
+ "uit": "docs/concept/sprites/mate/icoon/af",
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5 zoals f1, maar de schaduwkant van de kalebas 14 en de donkere binnenlijnen 15",
+  "vast": {
+   "214,214,215": 3,
+   "162,163,163": 2,
+   "100,101,101": 1,
+   "140,184,92": 5,
+   "84,124,56": 4,
+   "44,70,31": 4,
+   "196,138,90": 7,
+   "160,102,62": 6,
+   "112,68,44": 14,
+   "66,40,28": 15,
+   "16,8,6": 15
+  }
+ },
+ "ogen": [
+  [
+   19,
+   35,
+   23,
+   40,
+   "meest"
+  ],
+  [
+   29,
+   36,
+   35,
+   41,
+   "meest"
+  ]
+ ],
+ "oy": 0,
+ "ox": 1
+}

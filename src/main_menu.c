@@ -40,6 +40,7 @@
 #include "title_screen.h"
 #include "window.h"
 #include "mystery_gift_menu.h"
+#include "battle_sim.h"
 
 /*
  * Main menu state machine
@@ -566,6 +567,10 @@ static void VBlankCB_MainMenu(void)
 
 void CB2_InitMainMenu(void)
 {
+#if BATTLE_SIM
+    SetMainCallback2(CB2_BattleSim_Init); // Fully Ungrounded: de battle sim-ROM heeft een eigen hoofdmenu
+    return;
+#endif
     InitMainMenu(FALSE);
 }
 

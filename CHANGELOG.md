@@ -4981,3 +4981,13 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - ICOON_WERKWIJZE §0: correcties uit parallelle gesprekken samengevoegd zonder dubbelen en hernummerd 37–46 (gesprek 11: nr. 41–42; factorregel gesprek 10, eerder "nr. 41", is nu nr. 44).
 - `wachtrij.py`: beide conventies voor twee soorten in één map (`icoon_<naam>/af` en `icoon/<frontnaam>/af`). Steenmozaiek heeft de welp dubbel (`icoon_welp/af` en `icoon/welp/af`, twee sessies).
 - WACHTRIJ opnieuw: 131 van 137 af; open alleen gesprek 12 (6 soorten, wacht op Jordi).
+
+### [v0.0.1094] - Battle sim: raamwerk als aparte ROM (17 dec)
+- Jordi: "Ga het raamwerk voor een battle Sim bouwen. Beetje pokemon showdown achtig, maar volledig vanuit de emerald engine. Dit wordt een aparte rom, maar de data van de pokemon, battle engine etc is altijd volledig gelijk aan de main game."
+- `make battlesim -j8` → `pokeemerald-sim.gba` uit dezelfde bron (`-DBATTLE_SIM=1`, eigen objectmap `build/emerald-sim`, `make tidysim`). Alles van de sim in `src/battle_sim.c`; haakjes in `main_menu.c` (na de titel naar het sim-menu), `title_screen.c` (geen Quickstart), `debug.c` (`GetDebugAiTrainer` geeft de sim-tegenstander; de sim gebruikt de debug-gevechtsroute) en `battle_script_commands.c` (geen EXP in de sim).
+- Hoofdmenu: Random Singles/Doubles, Team Singles/Doubles, Play again, Team Builder, Level (As built/50/100), AI (Smart/Smart+Predict/Basic), Save. Random teams: 6 eindvormen (zonder restricted/mythical), 2 STAB-aanvallen, competitief item, 84 EV's.
+- Team Builder: 6 teams in pc-box 1–6 (geen nieuwe save-data). Soort, level, item, ability, nature, 4 moves (alleen leerbaar), EV's/IV's per stat, shiny; frontsprite, typeblokjes, BST, move-info en berekende stats in het infovak.
+- Types als gekleurde typeblokjes zoals in de game-menu's (Jordi).
+- Ungrounded-teams als tegenstander (Jordi: Stadium-pool, 113 trainers): `tools/grounded/battle_sim_teams.py`, bron `src/data/battle_sim/ungrounded.party`; ontbrekende soorten vervangen door een vergelijkbare (types + BST), header bij elke build opnieuw uit de huidige data (Cosmic e.d. volgt vanzelf).
+- Getest in mGBA: menu, random gevecht, teambouwer, team tegen RED (vervangingen Roserade/Oricorio/Seismitoad), terug naar het menu na het gevecht. Hoofdgame bouwt ook.
+- Uitleg en volgende stappen: `docs/battle_sim/BATTLE_SIM.md`.

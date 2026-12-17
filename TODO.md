@@ -10,6 +10,9 @@
 7. Dex halveren (±400–500 soorten + Zuid-Amerikaanse lijnen, zie `docs/concept/IDEEEN.md`); families uitzetten via de expansion-config.
 8. Vanilla-systemen die niet bij de QoL-filosofie passen: contests/Pokéblocks, Berry Blender en andere minigames, secret bases, Mystery Gift/e-Reader, Record Mixing/Union Room (eerst aan Jordi voorleggen).
 
+## Battle sim (raamwerk af, 17 dec; `docs/battle_sim/BATTLE_SIM.md`)
+- Volgende stappen staan in BATTLE_SIM.md → "Nog niet" (link-gevechten, formats/clausules, team preview, zoeken in de bouwer, slimmere random sets, statistieken, eigen titel).
+
 ## Fase 1: concept
 - **Cosmic-type uitwerken** (besloten 12 nov, zie `docs/concept/CONCEPT.md`): welke soorten Cosmic worden (kandidaten van Jordi definitief, 21 nov; Elgyem-lijn puur Cosmic), Cosmic-moves, welke gym of welk E4-lid, Minior in de dex en **Cosmic/Flying** (Jordi, 27 nov; in de code nog Rock/Flying tot TYPE_COSMIC bestaat; geen evolutie, **Minior buffen**, hoe nog te bespreken), Fairy-nerf; daarna in de code (typetabel, icoon, Hidden Power/Gem/berry). Jordi gaat hiermee verder in een nieuw gesprek.
 - `docs/concept/CONCEPT.md`: regiokaart, steden, gyms, E4, verhaal, starters (Fighting → Dark → Psychic), dex-lijst, fakemon-lijst.

@@ -1,1 +1,0 @@
-half_icoon: docs/concept/sprites/steenmozaiek/af/welp.png 26x23 oy1 ox1 pal0 (pal0: greige steen 3/2/1 (warm grijs 1) + gegraveerde lijnen 14, tong roze 11/10)

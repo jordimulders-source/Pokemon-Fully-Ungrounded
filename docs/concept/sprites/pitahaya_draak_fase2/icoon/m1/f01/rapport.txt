@@ -1,1 +1,0 @@
-half_icoon: docs/concept/sprites/pitahaya_draak_fase2/af/pitahaya_draak_fase2.png 30x16 oy0 ox1 pal1 (pal1: roze 8/7/13 + 14, groen 6/5/4 + 14, bek wit 3 en grijs 2/1)

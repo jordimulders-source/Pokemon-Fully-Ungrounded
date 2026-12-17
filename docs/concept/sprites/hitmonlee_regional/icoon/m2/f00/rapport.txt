@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/hitmonlee_regional/af/hitmonlee_regional.png 30x32 oy0 ox0 pal0 (pal0: glas oranje 7, rood 6, zalm 11, gloed geel 5/wit 3, lijn 14/15; m2: oogvakken alleen het zwart, oog_vrij)

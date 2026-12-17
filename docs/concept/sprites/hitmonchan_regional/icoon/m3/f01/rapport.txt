@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/hitmonchan_regional/af/hitmonchan_regional.png 21x32 oy0 ox1 pal3 (pal3: ijs wit 3, lichtblauw 6, blauw 5/4, facetlijn 14, lijn 15; m2: facetlijn 31,82,129 -> 4 (keurder: grijze 14-spikkels in het ijs); m3: oog_vrij om de ogen)

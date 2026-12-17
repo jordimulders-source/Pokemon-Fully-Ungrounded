@@ -1,6 +1,6 @@
 # Wachtrij iconen (gegenereerd door `wachtrij.py`; opnieuw draaien na elk afgerond gesprek)
 
-137 soorten; af: 47; open: 90 in 18 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
+137 soorten; af: 49; open: 88 in 18 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
 
 | Gesprek | Nr | Lijn | Soort | Front | Front h | Icoon h | Vorm | Route | Houding | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -44,12 +44,14 @@
 | – | 115 | Staryu-lijn | Staryu (regional) | `staryu_regional/staryu/af/staryu_regional.png` | 42 | 20 | massief (0.58) | 1 | zelfde | af |
 | – | 116 | Staryu-lijn | Starmie (regional) | `staryu_regional/starmie/af/starmie_regional.png` | 52 | 22 | massief (0.63) | 1 | zelfde | af |
 | – | 120 | Mime-lijn | Mr. Mime (regional) | `mrmime_regional/bokser/af/bokser.png` | 64 | 25 | massief (1.00) | 1 | zelfde | af |
+| – | 122 | Jynx (regional) | Jynx (regional) | `jynx_regional/af/jynx_regional.png` | 58 | 23 | massief (0.68) | kijkhoek: rechtop | draai | af |
 | – | 123 | Poliwag-lijn | Poliwag (regional) | `poliwag_regional/af/poliwag_regional.png` | 41 | 20 | slank (0.54) | 1 | zelfde | af |
 | – | 126 | Grimer-lijn | Grimer (regional) | `grimer_hoenn/af/grimer_hoenn.png` | 49 | 21 | massief (0.59) | 1 | zelfde | af |
 | – | 127 | Grimer-lijn | Muk (regional) | `muk_hoenn/af/muk_hoenn.png` | 52 | 22 | massief (0.60) | 1 | zelfde | af |
 | – | 130 | DJ Rotom | DJ Rotom | `dj_rotom/af/dj_rotom.png` | 56 | 23 | massief (0.58) | front | voorwerp | af |
 | – | 131 | Regi's | Regiaqua | `regiaqua/af/regiaqua.png` | 50 | 22 | massief (0.58) | front | voorwerp | af |
 | – | 132 | Regi's | Regicosmo | `regicosmo/af/regicosmo.png` | 46 | 21 | slank (0.49) | front | voorwerp | af |
+| – | 134 | Pacha-kwartet | Pumakay | `kay_pacha/af/kay_pacha.png` | 62 | 24 | slank (0.53) | kijkhoek: viervoeter | zelfde | af |
 | – | 135 | Pacha-kwartet | Yakuray | `uku_pacha/af/uku_pacha.png` | 62 | 24 | massief (0.62) | kijkhoek: slang (model vast) | zelfde | af |
 | 2 | 3 | Olinguito-lijn | Bandolingo | `olinguito_v2/af/olinguito.png` | 60 | 24 | slank (0.45) | kijkhoek: viervoeter | zelfde | open |
 | 2 | 4 | Olinguito-lijn | Coathief | `coathief/af/coathief.png` | 62 | 24 | slank (0.39) | kijkhoek: viervoeter | zelfde | open |
@@ -133,11 +135,9 @@
 | 16 | 118 | Lotad-lijn | Lombre (gaucho) | `lotad_regional/lombre/af/lombre_gaucho.png` | 57 | 23 | massief (0.64) | kijkhoek: rechtop | zelfde | open |
 | 16 | 119 | Lotad-lijn | Ludicolo (gaucho) | `lotad_regional/ludicolo/af/ludicolo_gaucho.png` | 62 | 24 | massief (0.62) | kijkhoek: rechtop | zelfde | open |
 | 17 | 121 | Mime-lijn | Mr. Prime | `mr_prime/af/mr_prime.png` | 63 | 25 | slank (0.45) | kijkhoek: rechtop | zelfde | open |
-| 17 | 122 | Jynx (regional) | Jynx (regional) | `jynx_regional/af/jynx_regional.png` | 58 | 23 | massief (0.68) | kijkhoek: rechtop | draai | open |
 | 17 | 124 | Poliwag-lijn | Poliwhirl (regional) | `poliwhirl_regional/af/poliwhirl_regional.png` | 47 | 21 | slank (0.53) | kijkhoek: rechtop | draai | open |
 | 17 | 125 | Poliwag-lijn | Poliwrath (regional) | `poliwrath_regional/af/poliwrath_regional.png` | 60 | 24 | massief (0.58) | kijkhoek: rechtop | draai | open |
 | 17 | 128 | Hitmonlee/Hitmonchan | Hitmonlee (regional) | `hitmonlee_regional/af/hitmonlee_regional.png` | 64 | 25 | slank (0.37) | kijkhoek: rechtop | zelfde | open |
 | 17 | 129 | Hitmonlee/Hitmonchan | Hitmonchan (regional) | `hitmonchan_regional/af/hitmonchan_regional.png` | 64 | 25 | slank (0.52) | kijkhoek: rechtop | zelfde | open |
 | 18 | 133 | Pacha-kwartet | Kunturay | `hanan_pacha/af/hanan_pacha.png` | 64 | 25 | slank (0.45) | kijkhoek: zwevend | draai | open |
-| 18 | 134 | Pacha-kwartet | Pumakay | `kay_pacha/af/kay_pacha.png` | 62 | 24 | slank (0.53) | kijkhoek: viervoeter | zelfde | open |
 | 18 | 136 | Pacha-kwartet | Mamallpa | `pachamama/af/pachamama.png` | 54 | 22 | massief (0.57) | kijkhoek: rechtop | zelfde | open |

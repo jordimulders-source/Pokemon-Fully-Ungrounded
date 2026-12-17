@@ -3,3 +3,4 @@
 - Onmisbare kenmerken (front/SPEC): berg-moeder in mantel met witte sneeuwkap, stenen gezicht (neutraal masker) met twee ogen en een mondlijn; mantel in banden rood/oker/groen (Vinicunca); uitgestoken hand links.
 - Gezichtstabel: ogen `donker` [23,18,26,20] en [29,18,32,20] (donker oog met witte rand eronder, strak om het zwart); mond = lijn `donker` [25,24,28,25].
 - Rondes: m1 pal0, m2 pal5; m3/m4 = m1/m2 met mantelschaduw in de groene familie (grijze vlek weg) en gezichtslijnen 116,104,90 -> 14. Configs: `m<n>.json`; alle rasterfasen in `m<n>/varianten_8x.png`.
+- 17 dec, Jordi koos m4 f00; "De ogen ontbreken telkens". m5 = m4 + gezichtsschaduw 116,104,90 -> 1, oogvakken alleen het zwart [23,18,26,19]/[29,18,32,19], `oog_vrij` [20,15,34,22].

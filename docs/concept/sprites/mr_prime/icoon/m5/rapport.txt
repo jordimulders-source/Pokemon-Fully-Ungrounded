@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/mr_prime/af/mr_prime.png 32x32 oy0 ox0 pal3 (pal3: zelfde indeling als m1, maar grijs 1/2 neutraal (pal0-grijs is olijf; het pak is blauwgrijs); m3: linkeroogvak strak [29,16,31,20] donker (keurder: oud vak pakte de ring mee, oog zonder pupil); m5: alleen de pupillen (29,18) en (38,18) + oog_vrij)

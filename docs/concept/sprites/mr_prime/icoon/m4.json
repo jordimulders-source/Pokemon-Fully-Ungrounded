@@ -1,0 +1,43 @@
+{
+ "model": "docs/concept/sprites/mr_prime/af/mr_prime.png",
+ "uit": "docs/concept/sprites/mr_prime/icoon/m4",
+ "ogen": [
+  [
+   29,
+   16,
+   31,
+   20,
+   "donker"
+  ],
+  [
+   37,
+   15,
+   41,
+   20,
+   "pupil"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 3,
+  "pal_reden": "pal3: zelfde indeling als m1, maar grijs 1/2 neutraal (pal0-grijs is olijf; het pak is blauwgrijs); m3: linkeroogvak strak [29,16,31,20] donker (keurder: oud vak pakte de ring mee, oog zonder pupil); m4: oog_vrij om de ogen",
+  "vast": {
+   "248,248,248": 3,
+   "224,224,234": 3,
+   "200,200,212": 2,
+   "164,162,178": 2,
+   "128,124,146": 1,
+   "100,106,132": 1,
+   "66,70,92": 14,
+   "40,40,54": 14,
+   "16,16,24": 15
+  }
+ },
+ "oog_vrij": [
+  [
+   26,
+   14,
+   43,
+   21
+  ]
+ ]
+}

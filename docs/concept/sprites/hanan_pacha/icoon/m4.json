@@ -1,0 +1,42 @@
+{
+ "model": "docs/concept/sprites/hanan_pacha/af/hanan_pacha.png",
+ "uit": "docs/concept/sprites/hanan_pacha/icoon/m4",
+ "ogen": [
+  [
+   22,
+   22,
+   24,
+   24,
+   "pupil"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5: vleugels goud 7/8, wit 3, crème 2, kop rood 10, vuur oranje 13/10, lijn 14/15; m4: oogvak strak om wit+pupil, oog_vrij",
+  "vast": {
+   "244,240,234": 3,
+   "246,214,124": 7,
+   "206,188,180": 2,
+   "204,192,148": 2,
+   "229,184,79": 8,
+   "196,148,53": 8,
+   "124,76,18": 14,
+   "222,118,50": 13,
+   "186,82,38": 10,
+   "208,99,104": 10,
+   "166,48,63": 10,
+   "128,28,42": 14,
+   "92,80,96": 14,
+   "50,41,52": 15,
+   "26,16,20": 15
+  }
+ },
+ "oog_vrij": [
+  [
+   19,
+   19,
+   27,
+   26
+  ]
+ ]
+}

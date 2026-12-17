@@ -27,7 +27,8 @@ for j in range(h):
         if op.sum() < 2: continue
         vol[j, i] = True
         if cfg.get('ogen') and any(ex0 <= xx + FX < ex1 and ey0 <= yy + FY < ey1 for ex0, ey0, ex1, ey1, _ in cfg['ogen'] for yy in (2*j, 2*j+1) for xx in (2*i, 2*i+1)): pass
-        elif lb.sum() >= cfg.get('lijn_min', 2) or not (op & ~lb).any():
+        elif (lb.sum() >= cfg.get('lijn_min', 2) or not (op & ~lb).any()) and not (any(vx0 <= xx + FX < vx1 and vy0 <= yy + FY < vy1 for vx0, vy0, vx1, vy1 in cfg.get('oog_vrij', []) for yy in (2*j, 2*j+1) for xx in (2*i, 2*i+1)) and (op & ~lb).any()):
+            # oog_vrij (Jordi 17 dec, §0 nr. 29 "De ogen ontbreken telkens"): rond het oog wint de lijn niet maar de deelkleur uit het model, zodat het oog los staat
             c = min((tuple(x[:3]) for x in b[op & lb]), key=lambda t: sum(map(int, t))); idx[j, i] = vast.get(kleur.key(c), 15); continue
         oog = None
         for vi, (ex0, ey0, ex1, ey1, md) in enumerate(cfg.get('ogen', [])):   # oogvak: donkerste (of lichtste) frontpixel van het blok binnen het vak (§0 nr. 6)
@@ -40,9 +41,16 @@ for j in range(h):
                 uit = (max if md == 'glans' else min)(vk, key=som)   # glans: lichtste pixel van het hele oog; pupil: donkerste
                 oog = uit if uit in pts else (min if md == 'glans' else max)(pts, key=som)
             elif pts: oog = (max if md == 'licht' else min)(pts, key=lambda t: int(a[t][:3].astype(int).sum()))
-            if oog and pts: gez.setdefault(vi, []).append((j, i)); break
-        if oog: idx[j, i] = vast.get(kleur.key(a[oog][:3]), 15); continue
-        px = b[op & ~lb][:, :3]; u, n = np.unique(px, axis=0, return_counts=True)
+            if oog and pts: gez.setdefault(vi, []).append((j, i)); oog_vi = vi; break
+        if oog:
+            idx[j, i] = vast.get(kleur.key(a[oog][:3]), 15)
+            if oog_vi in cfg.get('oog_15', []) and md not in ('glans', 'pupil'): idx[j, i] = 15   # oog_15 (17 dec, proef): de donkerste oogtoon wordt lijnkleur 15, zoals de ogen in de officiële iconen
+            continue
+        px = b[op & ~lb][:, :3]
+        if any(vx0 <= xx + FX < vx1 and vy0 <= yy + FY < vy1 for vx0, vy0, vx1, vy1 in cfg.get('oog_vrij', []) for yy in (2*j, 2*j+1) for xx in (2*i, 2*i+1)):
+            ld = np.array([vast.get(kleur.key(c), 15) not in (14, 15) for c in px])   # oog_vrij: tinten die op 14/15 staan (wenkbrauw, ooglijn) winnen hier niet
+            if ld.any(): px = px[ld]
+        u, n = np.unique(px, axis=0, return_counts=True)
         if n.max() == 1: c = u[np.argmin(((u - px.mean(0)) ** 2).sum(1))]
         else: c = u[np.lexsort((u.astype(int).sum(1), -n))[0]]
         idx[j, i] = vast[kleur.key(c)]

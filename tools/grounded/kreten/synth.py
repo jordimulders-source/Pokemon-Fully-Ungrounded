@@ -1,0 +1,145 @@
+"""Bouwstenen voor eigen kreten (synthese, geen opnames; zie docs/concept/KRETEN.md).
+Alles werkt op 44.100 Hz in floats; naar_gba.maak() zet het daarna om naar het kreetformaat.
+Een kreet = som van lagen; elke laag = oscillator of ruis * envelope, eventueel door een filter."""
+import numpy as np
+
+SR = 44100
+
+
+def t(dur):
+    return np.arange(int(dur * SR)) / SR
+
+
+def lijn(punten, dur):
+    """Verloop door (tijd_fractie, waarde)-punten, bijv. toonhoogte of volume."""
+    x = np.linspace(0, 1, int(dur * SR))
+    p = np.array(punten, float)
+    return np.interp(x, p[:, 0], p[:, 1])
+
+
+def fase(freq):
+    return 2 * np.pi * np.cumsum(freq) / SR
+
+
+def osc(freq, vorm='square', duty=0.5):
+    ph = (np.cumsum(freq) / SR) % 1.0
+    if vorm == 'sine':
+        return np.sin(2 * np.pi * ph)
+    if vorm == 'square':
+        return np.where(ph < duty, 1.0, -1.0)
+    if vorm == 'saw':
+        return 2 * ph - 1
+    if vorm == 'tri':
+        return 4 * np.abs(ph - 0.5) - 1
+    raise ValueError(vorm)
+
+
+def vibrato(freq, rate=6.0, diepte=0.03):
+    n = len(freq)
+    return freq * (1 + diepte * np.sin(2 * np.pi * rate * np.arange(n) / SR))
+
+
+def fm(freq, ratio=2.0, index=2.0):
+    """Klokachtig/metalig: draaggolf gemoduleerd door ratio*freq."""
+    mod = np.sin(fase(freq * ratio)) * index
+    return np.sin(fase(freq) + mod)
+
+
+def ruis_gb(n, freq=4000.0, kort=False, seed=1):
+    """Game Boy-achtige LFSR-ruis (kort=True: 7-bit, tonaal/metalig). freq mag een array zijn."""
+    reg = 0x7FFF
+    out = np.empty(n)
+    f = np.broadcast_to(np.asarray(freq, float), (n,))
+    acc = 0.0
+    bit = 1.0
+    for i in range(n):
+        acc += f[i] / SR
+        while acc >= 1.0:
+            acc -= 1.0
+            b = (reg ^ (reg >> 1)) & 1
+            reg = (reg >> 1) | (b << 14)
+            if kort:
+                reg = (reg & ~0x40) | (b << 6)
+            bit = 1.0 if reg & 1 else -1.0
+        out[i] = bit
+    return out
+
+
+def ruis(n, seed=1):
+    return np.random.default_rng(seed).uniform(-1, 1, n)
+
+
+def bandpass(x, f, q=5.0):
+    """Biquad-bandfilter (formant/resonantie); f mag een array zijn (glijdend)."""
+    n = len(x)
+    f = np.broadcast_to(np.asarray(f, float), (n,))
+    y = np.zeros(n)
+    x1 = x2 = y1 = y2 = 0.0
+    for i in range(n):
+        w = 2 * np.pi * min(f[i], SR * 0.45) / SR
+        al = np.sin(w) / (2 * q)
+        a0 = 1 + al
+        b0, b2 = al / a0, -al / a0
+        a1, a2 = -2 * np.cos(w) / a0, (1 - al) / a0
+        yi = b0 * x[i] + b2 * x2 - a1 * y1 - a2 * y2
+        x2, x1, y2, y1 = x1, x[i], y1, yi
+        y[i] = yi
+    return y
+
+
+def lowpass(x, f):
+    """Eenpolig laagdoorlaat (dempt scherpte); f mag een array zijn."""
+    n = len(x)
+    f = np.broadcast_to(np.asarray(f, float), (n,))
+    a = 1 - np.exp(-2 * np.pi * f / SR)
+    y = np.empty(n)
+    s = 0.0
+    for i in range(n):
+        s += a[i] * (x[i] - s)
+        y[i] = s
+    return y
+
+
+def formanten(bron, f1, f2, f3=None, q=6.0):
+    """Klinkerachtige kleur ('aa', 'ie', 'oe') door 2-3 resonanties op een bron."""
+    y = bandpass(bron, f1, q) + 0.7 * bandpass(bron, f2, q)
+    if f3 is not None:
+        y += 0.4 * bandpass(bron, f3, q)
+    return y
+
+
+def adsr(dur, a=0.01, d=0.05, s=0.7, r=0.1):
+    n = int(dur * SR)
+    env = np.full(n, s)
+    na, nd, nr = int(a * SR), int(d * SR), int(r * SR)
+    env[:na] = np.linspace(0, 1, na)
+    env[na:na + nd] = np.linspace(1, s, len(env[na:na + nd]))
+    env[n - nr:] *= np.linspace(1, 0, nr)
+    return env
+
+
+def plak(*delen, stil=0.0):
+    """Lettergrepen achter elkaar, met optionele stilte ertussen."""
+    gap = np.zeros(int(stil * SR))
+    out = []
+    for i, d in enumerate(delen):
+        if i:
+            out.append(gap)
+        out.append(d)
+    return np.concatenate(out)
+
+
+def mix(*lagen):
+    n = max(len(l) for l in lagen)
+    y = np.zeros(n)
+    for l in lagen:
+        y[:len(l)] += l
+    return y
+
+
+def bitcrush(x, stappen=32):
+    return np.round(x * stappen) / stappen
+
+
+def norm(x):
+    return x / (np.abs(x).max() + 1e-9)

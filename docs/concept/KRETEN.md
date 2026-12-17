@@ -33,11 +33,11 @@ Meettool: `python3 tools/grounded/kreten/analyse.py [naam ...]`.
 
 ## 4. Voorstel
 1. **Jordi levert de grondstof (B of C), Claude doet de afwerking**, zoals bij de sprites: Jordi kiest het geluid, Claude maakt er een kreet van en verandert niet meer dan nodig.
-2. **Synthese (A) alleen waar het van nature past:** machines en digitaal (Flytron, Buzzquito, Spoetnik-lijn, glitch-lijn), kosmisch (ster-pseudo), geesten.
+2. **Synthese (A) alleen waar het van nature past:** machines en digitaal (Flytron, Buzzquito, satelliet-lijn (Sputnot), glitch-lijn), kosmisch (ster-pseudo), geesten.
 3. **Vaste afwerking** (`tools/grounded/kreten/naar_gba.py`): mono, stilte eraf, 13.379 Hz, 8-bit, luidheid gelijk aan de bestaande kreten, korte fade-out; met `--dubbel` ook de dubbelgevecht-versie om te controleren.
 4. **Regels per kreet** (uit de meting): 0,4–1,5 s (fase 1 kort, eindvorm ±2× zo lang en donkerder; legendaries mogen tot ±2,5 s); 1–2 lettergrepen, het kenmerk in de eerste 0,3 s; één motief per evolutielijn; ook achterstevoren aanhoren.
 5. **Alle versies aan Jordi**, per soort een paar varianten (wav's + de dubbel-versie); Jordi bepaalt de lat.
-6. **Proef:** drie soorten van verschillende aard: één dier (Zapacha), één machine (Spoetnik) en één legendary (Hanan Pacha). Daarna de werkwijze vastleggen en de rest per lijn doen.
+6. **Proef:** drie soorten van verschillende aard: één dier (Zapacha), één machine (Sputnot) en één legendary (Kunturay). Daarna de werkwijze vastleggen en de rest per lijn doen.
 7. Inbouwen pas als de soorten zelf in de ROM komen (naam/data-fase): wav in `sound/direct_sound_samples/cries/`, label in `direct_sound_data.inc`, `cry_tables.inc` (ook de reverse-tabel), `include/constants/cries.h`, `.cryId` in de soortdata.
 
 ## Jordi (17 dec)
@@ -47,4 +47,21 @@ Meettool: `python3 tools/grounded/kreten/analyse.py [naam ...]`.
 ## Open vragen voor Jordi
 - Welke grondstof: echte dierengeluiden (B), AI-geluid (C), eigen stem (D), of gemengd?
 - Regional forms dezelfde kreet als de gewone vorm (zoals de echte games)?
-- Mag de proef met Zapacha, Spoetnik en Hanan Pacha?
+- Mag de proef met Zapacha, Sputnot en Kunturay?
+
+## Proef synthese (17 dec)
+Jordi: "Ja, maak de proef met synthese". Bestanden in `docs/concept/kreten/proef/` (bouwen: `python3 docs/concept/kreten/proef/maak_proef.py`; bouwstenen `tools/grounded/kreten/synth.py`). Per variant ook `_dubbel.wav` (wat in een dubbelgevecht klinkt). `alles_achter_elkaar.wav` = alle negen in de volgorde hieronder.
+
+| Variant | Wat | Duur | ROM |
+|---|---|---|---|
+| zapacha_a | "pi-tsjuu": korte piep + lange piep die opklimt en wegzakt, met vonkjes | 0,66 s | 4,5 KB |
+| zapacha_b | snelle fluittriller die eindigt in een zap | 0,76 s | 5,2 KB |
+| zapacha_c | "tsjie-tsjie!": twee scherpe fluitjes met geknetter (alarmroep) | 0,60 s | 4,1 KB |
+| sputnot_a | bliep-bliep-bliep zoals het echte Spoetnik-signaal, laatste hoger | 0,41 s | 2,8 KB |
+| sputnot_b | metalige ping die oprijst, met radiokraak | 0,50 s | 3,4 KB |
+| sputnot_c | "boe-diep": twee elektronische tonen die omhoog glijden | 0,53 s | 3,6 KB |
+| kunturay_a | grote roofvogelkrijs "krie-aaah", octaaf eronder, vuurgeknetter | 1,87 s | 12,6 KB |
+| kunturay_b | korte schreeuw + lange dalende roep (tweedelig) | 1,87 s | 12,6 KB |
+| kunturay_c | plechtig, koorachtig in drie lagen, zwelt aan en zakt weg | 2,14 s | 14,5 KB |
+
+Gemeten: luidheid gelijk aan de bestaande kreten (rms ±0,26); duur en helderheid binnen het bereik van vergelijkbare soorten (Pachirisu/Emolga, Klink/Porygon, Lugia/Yveltal). Toon is wat zuiverder dan Gen 1–3 (minder ruis), vergelijkbaar met Gen 4+. Claude kan niet luisteren: het oordeel is aan Jordi.

@@ -4988,4 +4988,10 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1095] - Kretenstudie (17 dec)
 - Studie naar de bestaande kreten en voorstel voor eigen kreten: `docs/concept/KRETEN.md` (±100 nieuwe kreten nodig; Gen 1–3 mediaan 0,73 s, Gen 4+ 1,37 s; eindvorm ±2× zo lang en ±25 % donkerder dan fase 1; dubbelgevecht speelt alleen de eerste ±0,33 s; ±7 KB per seconde, 100 kreten ≈ 0,8 MB; eerst stond hier abusievelijk 3,46 MB vrij, een oud Ungrounded-getal).
 - Nieuwe tools: `tools/grounded/kreten/analyse.py` (meet kreten) en `naar_gba.py` (ruwe opname → kreet in het formaat van de bestaande kreten, met dubbelgevecht-versie).
-- Open voor Jordi: grondstof (dierengeluiden, AI-geluid, eigen stem), regionals dezelfde kreet, proef met Zapacha, Spoetnik en Hanan Pacha.
+- Open voor Jordi: grondstof (dierengeluiden, AI-geluid, eigen stem), regionals dezelfde kreet, proef met Zapacha, Sputnot en Kunturay.
+
+### [v0.0.1096] - Kreten-proef met synthese (17 dec)
+- Negen proefkreten (Zapacha, Sputnot, Kunturay, elk 3 varianten), puur synthese: `docs/concept/kreten/proef/` (+ dubbelgevecht-versies en `alles_achter_elkaar.wav`); uitleg en metingen in `docs/concept/KRETEN.md` → Proef synthese.
+- Bouwstenen `tools/grounded/kreten/synth.py` (blok/zaag/driehoek, FM, Game Boy-ruis, formanten, filters, envelopes); `naar_gba.py` met betere anti-aliasing en zonder opblazen van de piek (blokgolven werden te luid).
+- Namen gecorrigeerd in de kretenstudie: Sputnot (niet Spoetnik), Kunturay (niet Hanan Pacha).
+

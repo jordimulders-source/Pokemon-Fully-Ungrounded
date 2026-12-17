@@ -1,7 +1,7 @@
 """Ruwe opname (wav, elke rate/bitdiepte/stereo) -> kreet in het formaat van de bestaande kreten.
 Gebruik: python3 tools/grounded/kreten/naar_gba.py in.wav uit.wav [--rate 13379] [--dubbel]
 - mono, stilte eraf, resample naar 13379 Hz (Gen 4+-kreten; 10512 = Gen 1-3-korrel),
-- luidheid gelijk aan de mediaan van de bestaande kreten (rms ±0,27 in de klinkende delen, piek 1,0),
+- luidheid gelijk aan de mediaan van de bestaande kreten (rms ±0,27 in de klinkende delen; pieken boven 1 zacht begrensd),
 - korte fade-out, 8-bit unsigned (wat wav2agb -c in de build verwacht).
 --dubbel schrijft ook uit_dubbel.wav: alleen wat in dubbelgevechten klinkt (±0,33 s + uitsterven)."""
 import sys, wave, numpy as np
@@ -16,11 +16,13 @@ def schrijf(f,r,x):
 def maak(x,r,doel):
     a=np.abs(x); k=np.where(a>0.02*a.max())[0]; x=x[k[0]:k[-1]+1]
     n=int(len(x)*doel/r); t=np.linspace(0,len(x)-1,n)
-    # eenvoudige anti-aliasing: gemiddelde over de verhouding, dan lineair resamplen
-    s=max(1,int(round(r/doel))); x=np.convolve(x,np.ones(s)/s,'same') if s>1 else x
+    # anti-aliasing: windowed-sinc laagdoorlaat op 0,45 x de doelrate, dan lineair resamplen
+    if r>doel:
+        fc=0.45*doel/r; k=np.arange(-64,65); h=np.sinc(2*fc*k)*2*fc*np.hamming(len(k)); x=np.convolve(x,h/h.sum(),'same')
     x=np.interp(t,np.arange(len(x)),x)
     act=x[np.abs(x)>0.05*np.abs(x).max()]; x=x*(0.27/np.sqrt(np.mean(act**2)))
-    x=np.tanh(x*1.2)/np.tanh(1.2) if np.abs(x).max()>1 else x/np.abs(x).max()
+    # alleen begrenzen, niet opblazen: blokgolven zijn bij dezelfde rms al even luid
+    if np.abs(x).max()>1: x=np.tanh(x*1.2)/np.tanh(1.2)
     f=int(0.03*doel); x[-f:]*=np.linspace(1,0,f); return x
 if __name__=='__main__':
     a=sys.argv[1:]; doel=int(a[a.index('--rate')+1]) if '--rate' in a else 13379

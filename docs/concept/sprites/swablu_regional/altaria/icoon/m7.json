@@ -1,0 +1,39 @@
+{
+ "model": "docs/concept/sprites/swablu_regional/altaria/af/altaria.png",
+ "uit": "docs/concept/sprites/swablu_regional/altaria/icoon/m7",
+ "ogen": [
+  [
+   22,
+   24,
+   23,
+   26,
+   "donker"
+  ],
+  [
+   30,
+   24,
+   32,
+   26,
+   "donker"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 3,
+  "pal_reden": "pal3: vogel licht 6/5, wolk 5/4, alleen echte lijnen 14, ogen 15",
+  "vast": {
+   "202,208,249": 6,
+   "160,166,239": 6,
+   "128,132,236": 6,
+   "94,98,210": 6,
+   "54,58,124": 5,
+   "36,34,92": 5,
+   "188,224,238": 5,
+   "144,205,223": 5,
+   "87,137,171": 4,
+   "50,82,116": 4,
+   "29,50,81": 4,
+   "20,36,64": 14,
+   "7,12,30": 15
+  }
+ }
+}

@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/lotad_regional/lombre/af/lombre_gaucho.png 21x29 oy1 ox0 pal5 (pal5: als m2 met lijf rood 10 zonder oranje; ogen gf (§0 nr. 30))

@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/swablu_regional/altaria/af/altaria.png 29x29 oy0 ox0 pal0 (pal0: kleurtabel; vogel paars 8/9, wolk blauw 12/13)

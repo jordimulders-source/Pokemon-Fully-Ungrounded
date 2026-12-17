@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/swablu_regional/altaria/af/altaria.png 29x29 oy0 ox1 pal3 (pal3: vogel licht 6/5, wolk 5/4, alleen echte lijnen 14, ogen 15)

@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/lotad_regional/lombre/af/lombre_gaucho.png 22x29 oy1 ox1 pal5 (pal5: rood 13/10, hoedrand/poncho 7/6, gezicht geel 9/8, binnenlijnen 14; m8: Jordi "weer geen pupillen. Wel midden aanhouden": m5 met per oog de pupil als donker vak (15, oog_15) en het wit als licht vak, oog_vrij rond het oog (zoals Mamallpa m15))

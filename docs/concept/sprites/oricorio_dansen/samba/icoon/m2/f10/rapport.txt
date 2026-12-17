@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/oricorio_dansen/samba/af/samba.png 26x30 oy1 ox0 pal1 (pal1: tooi geel 10/9 (verzadigd), veren groen 6/5/4, snavel/poten roze 7, blauw wordt grijs 2/1 (geen blauw in pal1), lijn 15)

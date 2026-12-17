@@ -1,0 +1,41 @@
+{
+ "model": "docs/concept/sprites/lotad_regional/lombre/af/lombre_gaucho.png",
+ "uit": "docs/concept/sprites/lotad_regional/lombre/icoon/m4",
+ "ogen": [
+  [
+   21,
+   25,
+   23,
+   27,
+   "pupil"
+  ],
+  [
+   30,
+   26,
+   35,
+   29,
+   "pupil"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5: rood 13/10 + binnenlijn 14, hoedrand/poncho 8/4 + 14, hoedband 6, gezicht 7/6",
+  "vast": {
+   "230,154,112": 13,
+   "204,114,80": 10,
+   "160,74,50": 10,
+   "194,180,114": 8,
+   "156,142,86": 8,
+   "110,98,58": 4,
+   "128,100,72": 6,
+   "88,68,50": 6,
+   "232,204,124": 7,
+   "180,150,86": 6,
+   "255,255,255": 3,
+   "20,16,18": 14,
+   "108,44,30": 14,
+   "66,56,30": 14
+  }
+ },
+ "lijn_L": 30
+}

@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/lotad_regional/lombre/af/lombre_gaucho.png 22x29 oy0 ox1 pal5 (pal5: rood 13/10 + binnenlijn 14, hoedrand/poncho 8/4 + 14, hoedband 6, gezicht 7/6)

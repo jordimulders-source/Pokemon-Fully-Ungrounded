@@ -1,0 +1,41 @@
+{
+ "model": "docs/concept/sprites/oddish_regional/gloom_sprite/af/gloom.png",
+ "uit": "docs/concept/sprites/oddish_regional/gloom_sprite/icoon/m6",
+ "ogen": [
+  [
+   19,
+   29,
+   23,
+   31,
+   "donker"
+  ],
+  [
+   29,
+   29,
+   34,
+   32,
+   "donker"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0: lijf 10/6, lava 5/7/6, bladeren 4/1, steen 1/14, alleen echte lijnen 14",
+  "vast": {
+   "204,116,120": 10,
+   "166,76,88": 10,
+   "128,48,64": 6,
+   "88,28,40": 6,
+   "252,184,80": 5,
+   "244,124,48": 7,
+   "204,74,40": 6,
+   "150,40,32": 6,
+   "160,148,110": 4,
+   "116,100,70": 1,
+   "78,62,40": 1,
+   "116,114,110": 1,
+   "74,72,74": 14,
+   "44,42,44": 14,
+   "16,12,12": 14
+  }
+ }
+}

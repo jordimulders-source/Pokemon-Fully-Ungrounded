@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/lotad_regional/af/lotad_gaucho.png 22x21 oy1 ox1 pal5 (pal5: hoed rood 13/10, poncho bruin 6, gezicht 7, lijn 15)

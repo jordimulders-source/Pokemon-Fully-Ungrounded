@@ -4599,6 +4599,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Jordi op de rondesvellen: Solclipse af (m1, fase oy0 ox0, `solrock_evo/icoon/af/`). Dustly: "heeft bij geen enkele goede ogen" (niet af). Gengas "de 2e" en Cuychu "de laatste": navraag welk plaatje.
 - Gengas af (m1, rood kader = fase oy0 ox1, `gengas/icoon/af/`). Cuychu m3 = m1 fase oy1 ox1 + rood oogpuntje op Jordi's verzoek; ter goedkeuring (`cuyby_evo/icoon/m3_vs_m1_8x.png`).
 - Jordi: "Cuychu is goed" → `cuyby_evo/icoon/af/` (m1 fase oy1 ox1 + rood oogpuntje). Wachtrij: 45 af. Prompts gesprek 2 (Bandolingo, Coathief, Vigiloot, Nocticue, Moonkey) opnieuw gegenereerd voor Jordi.
+- Dustly af (m7, fase oy1 ox0): oogvakken nagemeten zodat de pupil uit het model komt (Jordi: "Dustly heeft geen pupillen en de oogvormen kloppen niet", daarna "Oy1 ox0 voor dustly is goed"). Les in ICOON_WERKWIJZE §4 stap 7.
+- Jordi: "Frontsprites worden de modellen tenzij het echt niet anders kan" → ICOON_WERKWIJZE §0 nr. 29. Bandolingo, Coathief, Vigiloot, Nocticue, Moonkey en Curiqui ronde 1 op de front (`<soort>/icoon/f1/`).
+- Keurder gesprek 2 (filter): reparaties Vigiloot f2 (lijf grijs 2/1) en Nocticue f2 (pupil 15). Vellen met alle rondes en fasen: `icoon_pijplijn/rondes_{bandolingo,coathief,vigiloot,nocticue,moonkey,curiqui}_16dec.png`.
 
 ### [v0.0.1065] - Iconen: batch achteraan de lijst, frontsprite als model (16 dec)
 - Jordi: "Ga verder met de volgende iconen. We laten Gemini zoveel mogelijk achterwege. Frontsprites als model" en "Pak achterin de sprite lijst" → ICOON_WERKWIJZE §0 nr. 28. Werk van de andere iconensessie (affectionate-cray) samengevoegd; hun §0-punten 18–23 hernummerd tot 22–27.
@@ -4624,3 +4627,28 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1070] - Iconen: Poliwhirl en Mamallpa af (17 dec)
 - Poliwhirl regional (m6 f00) en Mamallpa (m15 f01) af (Jordi: "Poliwhirl m6 f00. Mamallpa m15 f01"). WACHTRIJ: 55 van 137 af.
+
+### [v0.0.1071] - Iconen: Bandolingo, Coathief, Vigiloot, Moonkey af (17 dec)
+- Merge van `main` (Curiqui en Sunperor af in een ander gesprek) en van het iconenwerk achterin de lijst (happy-planck); mijn §0-regel "front is het model" staat nu als nr. 29 naast nr. 28.
+- Jordi op de rondesvellen: "Bandolingo linksboven" (f1 oy0 ox0), "Coathief ook de rood omlijnde" (f1 oy0 ox0), "Vigiloot 2e van links grijs" (f2 oy0 ox1), "Moonkey meest rechtse" (f1 oy1 ox1) → `icoon/af/`.
+- Nocticue: "2e van links, maar moet betere binnenlijnen, zoals andere sprites uit andere gens" → f3–f5 met meer lijnen (lijn_min 1, lijn_L 35, beide); vel `icoon_pijplijn/rondes_nocticue_17dec.png`.
+
+### [v0.0.1072] - Icoon: Nocticue af (17 dec)
+- Jordi op het rondesvel: "2e van boven links perfect" → ronde f2 (front als model, pal2), fase oy0 ox0, in `nachtaap/icoon/af/`. De rondes f3–f5 met meer binnenlijnen zijn niet gekozen. Wachtrij: 53 van 137 af.
+
+### [v0.0.1073] - Iconen gesprek 2: rondes Tillegs, Harvestilt, Kiskiddo, Hummlet, Soulibri (17 dec)
+- Front als model (§0 nr. 28–29), eerste kleurtabel per soort, 4 rasterfasen per ronde. Tillegs f1–f2 (f2 lijn_min 3), Harvestilt f1–f3 (pal5, pal0, crème buik + lijn_min 3), Kiskiddo f1–f2 (f2 geel 9/8 i.p.v. oranje), Hummlet f1, Soulibri f1 (pal2) en f2 (pal0). Vellen `icoon_pijplijn/rondes_<soort>_17dec.png`; Jordi kiest.
+
+### [v0.0.1074] - Icoon: Tillegs af; Kiskiddo en Harvestilt minder effen (17 dec)
+- Tillegs af: f1 fase oy0 ox1 (Jordi: "Tillegs boven 3e van links is de enige die ik goed kan keuren").
+- Jordi: "Kiskiddo is gewoon weer een effen vlak, totaal niet zoals de iconen die we al deden. Zelfde voor harvestilt." Oorzaak: de eerste kleurtabel was niet nagelopen (stap 3: 2–3 tonen per deel). Kiskiddo f3–f5 en Harvestilt f4–f6 met nagelopen tabellen; vellen `rondes_<soort>_17dec_b.png`.
+
+### [v0.0.1075] - Iconen: weer volgens alle stappen (17 dec)
+- Jordi: "Maar ook bij hummlet en soulibri", "Je volgt de goede aanpak niet meer". In ICOON_WERKWIJZE §0 nr. 30: front als model is geen kortere weg, stap 1–9 blijven (ik had NOTITIES, het nalopen van de kleurtabel, zelf kijken naast echte iconen en de keurder overgeslagen).
+- NOTITIES (stap 1) voor Kiskiddo, Harvestilt, Hummlet, Soulibri; nagelopen kleurtabellen Hummlet f2 en Soulibri f3 (pal2) / f4 (pal0); stap-6-vellen `icoon_pijplijn/stap6_<soort>_17dec.png` naast echte iconen; keurder loopt. Kiskiddo (5 rondes) en Harvestilt (6) zitten op of over de grens van 5 rondes: Jordi beslist.
+- Keurder (stap 7): kandidaten Hummlet f2 oy0ox0, Soulibri f3 en f4 (alle fasen); Kiskiddo en Harvestilt geen. Gerichte reparaties van de keurder gemaakt (boven de grens van 5 rondes, dus alleen ter keuze voor Jordi): Kiskiddo f6 (voorste vleugel 7), Harvestilt f7 (donkerrood 6; linkeroog blijft WEG). Eén vel met alle versies: `icoon_pijplijn/vel_gesprek2_alle_rondes_17dec.png`.
+
+### [v0.0.1076] - Iconen: Hummlet en Soulibri af; Kiskiddo en Harvestilt vastgelopen (17 dec)
+- Jordi: "Hummlet en Soulibri linksonder en de rest is gewoon niet goed" → Hummlet f2 oy0 ox0, Soulibri f4 (pal0) oy0 ox0 in `af/`.
+- Kiskiddo ("heeft nergens een goed oog") en Harvestilt ("nog steeds te plat"): vastgelopen met de front als model; staat in hun NOTITIES.
+- Kiskiddo en Harvestilt liggen voorlopig (Jordi: "Laat ze voorlopig liggen"); Stand van zaken bijgewerkt.

@@ -1,0 +1,41 @@
+{
+ "model": "docs/concept/sprites/nachtaap_fase3/af/nachtaap_fase3.png",
+ "uit": "docs/concept/sprites/nachtaap_fase3/icoon/f1",
+ "kleurcfg": {
+  "pal": 2,
+  "pal_reden": "pal2: blauwgrijs lijf 5/4 met schaduw 14, wit masker 3, roze snuit 12/11, lichte ogen 3/5",
+  "vast": {
+   "240,246,250": 3,
+   "170,234,236": 3,
+   "184,192,224": 5,
+   "214,162,190": 12,
+   "92,206,210": 5,
+   "152,160,220": 5,
+   "154,162,194": 5,
+   "116,122,178": 4,
+   "110,116,150": 4,
+   "144,98,130": 11,
+   "44,138,150": 4,
+   "80,84,138": 14,
+   "56,52,96": 14,
+   "48,40,64": 15,
+   "24,16,40": 15
+  }
+ },
+ "ogen": [
+  [
+   5,
+   37,
+   8,
+   39,
+   "licht"
+  ],
+  [
+   12,
+   37,
+   15,
+   39,
+   "licht"
+  ]
+ ]
+}

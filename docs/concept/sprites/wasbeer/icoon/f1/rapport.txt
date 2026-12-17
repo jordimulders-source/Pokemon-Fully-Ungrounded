@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/wasbeer/af/wasbeer.png 27x31 oy0 ox0 pal2 (pal2: grijsbruine vacht 7/6 met schaduw 14, masker 15, zak bruin 6/14, rode ogen 10)

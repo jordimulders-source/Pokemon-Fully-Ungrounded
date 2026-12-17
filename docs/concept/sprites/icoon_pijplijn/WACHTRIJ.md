@@ -1,6 +1,6 @@
 # Wachtrij iconen (gegenereerd door `wachtrij.py`; opnieuw draaien na elk afgerond gesprek)
 
-137 soorten; af: 90; open: 47 in 10 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
+137 soorten; af: 91; open: 46 in 10 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
 
 | Gesprek | Nr | Lijn | Soort | Front | Front h | Icoon h | Vorm | Route | Houding | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -52,6 +52,7 @@
 | – | 82 | Shuppetto (Banette) | Shuppetto (Banette) | `banette_evo/af/shuppetto.png` | 58 | 23 | massief (0.59) | kijkhoek (geen fiche) | zelfde | af |
 | – | 85 | Alphyena (Mightyena) | Alphyena (Mightyena) | `mightyena_evo/af/alphyena.png` | 61 | 24 | slank (0.53) | kijkhoek: viervoeter | zelfde | af |
 | – | 86 | Bibuilder (Bibarel) | Bibuilder (Bibarel) | `bibarel_evo/af/bibarel_evo.png` | 58 | 23 | massief (0.60) | kijkhoek: rechtop | zelfde | af |
+| – | 87 | Sunova (Sunflora) | Sunova (Sunflora) | `sunflora_evo/af/sunflora_evo.png` | 60 | 24 | massief (0.56) | rond | draai | af |
 | – | 88 | Krickestro (Kricketune) | Krickestro (Kricketune) | `kricketune_evo/af/krickestro.png` | 64 | 25 | slank (0.43) | kijkhoek: rechtop | draai | af |
 | – | 89 | Solrock/Lunatone-evoluties | Solclipse (Solrock) | `solrock_evo/af/solrock_evo.png` | 61 | 24 | slank (0.44) | front | voorwerp | af |
 | – | 90 | Solrock/Lunatone-evoluties | Lunacrim (Lunatone) | `lunatone_evo/af/bloedmaan.png` | 57 | 23 | massief (0.58) | front | zelfde | af |
@@ -133,7 +134,6 @@
 | 8 | 81 | Krassault (Octillery) | Krassault (Octillery) | `octillery_evo/af/krassault.png` | 58 | 23 | massief (0.60) | kijkhoek: rechtop | zelfde | open |
 | 8 | 83 | Skinguin (Delibird) | Skinguin (Delibird) | `skinguin/af/skinguin.png` | 61 | 24 | massief (0.56) | kijkhoek: rechtop | zelfde | open |
 | 8 | 84 | Dundragoon (Dunsparce) | Dundragoon (Dunsparce) | `dundragoon/af/dundragoon.png` | 61 | 24 | slank (0.48) | kijkhoek: zwevend | zelfde | open |
-| 9 | 87 | Sunova (Sunflora) | Sunova (Sunflora) | `sunflora_evo/af/sunflora_evo.png` | 60 | 24 | massief (0.56) | rond | draai | open |
 | 9 | 91 | Emolga-evoluties | Volugo (Emolga) | `emolga_evo/af/model.png` | 63 | 25 | slank (0.40) | kijkhoek: zwevend | zelfde | open |
 | 9 | 93 | Ledinaut (Ledian) | Ledinaut (Ledian) | `ledian_evo/af/ledian_evo.png` | 64 | 25 | slank (0.47) | kijkhoek: zwevend | zelfde | open |
 | 9 | 95 | Silicobra-lijn | Salticonda | `salticonda/af/salticonda.png` | 61 | 24 | massief (0.66) | kijkhoek: slang | zelfde | open |

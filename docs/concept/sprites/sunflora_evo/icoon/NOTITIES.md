@@ -9,3 +9,4 @@
 - Keurder 17 dec: kandidaat m1 f00 (6,5), f01/f10/f11 (6); blaadjes onderaan olijf i.p.v. groen (pal3, advies). m2 afgekeurd (4,5): gezicht/geel één toon 10, oranje wordt baksteenrood met rode spikkels op blauw.
 - Jordi 17 dec: "sunova moeten beide ogen zoals de linker linksonderin" (§0 nr. 39). Rechteroog is in het model alleen lijnkleur (24,26,56), geen vak of kleurregel helpt; m3 = m1 f00 en m4 = m2 f00 met het linkeroog uit hetzelfde icoon op de plek van het rechteroog (3 gelogde fixes, op Jordi's verzoek; uitzondering op §0 nr. 2).
 - Keurder 17 dec: m3 kandidaat (7), m4 rode spikkels op blauw (5).
+- Jordi 17 dec: "Sunova rechts" -> m4 in af/.

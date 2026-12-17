@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/gnomini/af/gnomini.png 18x21 oy0 ox1 pal0 (pal0: lavendel muts (hoofdkleur) 8/9, roze lijf 11/10, blauwe broek 12/9 (13 valt weg tegen de achtergrond))

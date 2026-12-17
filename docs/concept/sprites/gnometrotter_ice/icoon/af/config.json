@@ -1,0 +1,30 @@
+{
+ "model": "docs/concept/sprites/gnometrotter_ice/af/gnometrotter_ice.png",
+ "uit": "docs/concept/sprites/gnometrotter_ice/icoon/af",
+ "kleurcfg": {
+  "pal": 4,
+  "pal_reden": "pal4: lichtblauw/wit ijs (hoofdkleur) 3/11/12/6, roze lijf 8/7, blauwe broek 11/12/6",
+  "vast": {
+   "246,249,252": 3,
+   "222,238,250": 3,
+   "214,228,240": 3,
+   "176,206,232": 11,
+   "170,192,214": 11,
+   "124,160,196": 12,
+   "64,88,122": 6,
+   "251,184,202": 8,
+   "244,153,181": 8,
+   "213,102,136": 7,
+   "172,72,102": 7,
+   "122,188,232": 11,
+   "82,148,197": 12,
+   "56,109,142": 6,
+   "24,20,32": 15
+  }
+ },
+ "geen_gezicht": "geen ogen en geen mond: de ogen zitten onder de muts (fiche/SPEC: do not add eyes), de mond is niet zichtbaar; de neus is het gezichtskenmerk en gaat via de gewone reductie",
+ "fase_vast": [
+  0,
+  0
+ ]
+}

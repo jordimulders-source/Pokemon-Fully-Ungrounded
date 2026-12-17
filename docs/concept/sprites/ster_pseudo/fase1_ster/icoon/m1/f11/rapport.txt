@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/ster_pseudo/fase1_ster/af/ster.png 20x18 oy1 ox1 pal3 (pal3: kop/poten blauw 5/4 + lijn 15, buik wit 3 met lichtblauw 6 en schaduw 5, vlies 3/6)

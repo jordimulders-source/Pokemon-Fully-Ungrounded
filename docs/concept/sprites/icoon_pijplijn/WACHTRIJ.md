@@ -1,6 +1,6 @@
 # Wachtrij iconen (gegenereerd door `wachtrij.py`; opnieuw draaien na elk afgerond gesprek)
 
-137 soorten; af: 72; open: 65 in 14 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
+137 soorten; af: 73; open: 64 in 14 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
 
 | Gesprek | Nr | Lijn | Soort | Front | Front h | Icoon h | Vorm | Route | Houding | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -58,6 +58,7 @@
 | – | 114 | Pincurchin (regional) | Pincurchin (regional) | `pincurchin_regional/af/pincurchin_regional.png` | 53 | 22 | slank (0.51) | kijkhoek (geen fiche) | zelfde | af |
 | – | 115 | Staryu-lijn | Staryu (regional) | `staryu_regional/staryu/af/staryu_regional.png` | 42 | 20 | massief (0.58) | 1 | zelfde | af |
 | – | 116 | Staryu-lijn | Starmie (regional) | `staryu_regional/starmie/af/starmie_regional.png` | 52 | 22 | massief (0.63) | 1 | zelfde | af |
+| – | 117 | Lotad-lijn | Lotad (gaucho) | `lotad_regional/af/lotad_gaucho.png` | 41 | 20 | massief (0.65) | kijkhoek: viervoeter | zelfde | af |
 | – | 119 | Lotad-lijn | Ludicolo (gaucho) | `lotad_regional/ludicolo/af/ludicolo_gaucho.png` | 62 | 24 | massief (0.62) | kijkhoek: rechtop | zelfde | af |
 | – | 120 | Mime-lijn | Mr. Mime (regional) | `mrmime_regional/bokser/af/bokser.png` | 64 | 25 | massief (1.00) | 1 | zelfde | af |
 | – | 121 | Mime-lijn | Mr. Prime | `mr_prime/af/mr_prime.png` | 63 | 25 | slank (0.45) | kijkhoek: rechtop | zelfde | af |
@@ -139,5 +140,4 @@
 | 13 | 102 | Rufflet-lijn | Rufflet (regional) | `rufflet_regional/af/rufflet.png` | 46 | 21 | massief (0.56) | kijkhoek: rechtop | zelfde | open |
 | 13 | 103 | Rufflet-lijn | Harpiary | `harpij_braviary/af/harpij.png` | 61 | 24 | massief (0.58) | kijkhoek: rechtop | zelfde | open |
 | 14 | 105 | Oddish-lijn | Gloom (regional) | `oddish_regional/gloom_sprite/af/gloom.png` | 42 | 20 | massief (0.65) | kijkhoek: rechtop | draai | open |
-| 14 | 117 | Lotad-lijn | Lotad (gaucho) | `lotad_regional/af/lotad_gaucho.png` | 41 | 20 | massief (0.65) | kijkhoek: viervoeter | zelfde | open |
 | 14 | 118 | Lotad-lijn | Lombre (gaucho) | `lotad_regional/lombre/af/lombre_gaucho.png` | 57 | 23 | massief (0.64) | kijkhoek: rechtop | zelfde | open |

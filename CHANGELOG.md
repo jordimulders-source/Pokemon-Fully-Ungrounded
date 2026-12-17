@@ -4680,3 +4680,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1083] - Iconen: Ludicolo, Altaria, Swablu, Vileplume af (17 dec)
 - Jordi: "Ludicrous midden links" (Ludicolo m5 f00), "Altaria boven links" (m5 f00), "Swablu boven rechts" (m3 f11), "Vileplume linksboven" (m3 f00) → `icoon/af/`. WACHTRIJ: 72 van 137 af.
 - Lombre en Lotad: "weer geen pupillen. Wel midden aanhouden" → m5 met drie oogvarianten (m7–m9). Gloom: "nog steeds te weinig definitie" → m7/m8 met meer binnenlijnen (lijn_min 1). Alle versies op `icoon_pijplijn/vel_jordi_achteraan2_17dec_f.png`.
+
+### [v0.0.1084] - Iconen: Lotad af, pupil Lombre (17 dec)
+- Lotad (gaucho) m8 f01 → `icoon/af/` (Jordi: "Lotad m8 f01"). WACHTRIJ: 73 van 137 af.
+- Lombre: "m5 f01 ogen zijn goed, er moet alleen een pupil in" → m10 (rechteroogvak zonder de donkere rand, zodat de pupil uit het model in het wit valt) en m11 (zelfde met gf). Vel `icoon_pijplijn/vel_jordi_lombre_pupil_17dec.png`.

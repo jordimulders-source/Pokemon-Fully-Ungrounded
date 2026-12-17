@@ -24,3 +24,4 @@ Check-NEE die bij alle route 2-iconen terugkomt: "omlijning boven donkerder dan 
 - Keurder 17 dec: kandidaat m3 f00 (A/B ja, 6/10).
 - 17 dec, na "effen vlakken zijn nooit goed": rondes met een ladder per deel (v2: donkere tinten als binnenlijn 14, lijn_L 30; v3: alleen echte lijnen 14, donkere tinten op de donkerste trede). Keurder v2: niet effen meer, maar 19-46% index 14 als ruis; configs en reden in m<n>.json. Alle versies op `icoon_pijplijn/vel_jordi_achteraan2_17dec_c/d/e.png`.
 - Jordi 17 dec: "lombre en lotad weer geen pupillen. Wel midden aanhouden" (m5). m7 (andere oogmodus), m8 (pupil als donker vak 15 + wit als licht vak, oog_vrij), m9 (gf + ruime oog_vrij); op `vel_jordi_achteraan2_17dec_f.png`. Oorzaak: het oog is 1-2 px en ligt tussen binnenlijnen in 14.
+- Jordi 17 dec: "Lotad m8 f01" -> af/.

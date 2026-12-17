@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/lotad_regional/lombre/af/lombre_gaucho.png 22x29 oy0 ox1 pal5 (pal5: rood 13/10, hoedrand/poncho 7/6, gezicht geel 9/8, binnenlijnen 14; m11: Jordi "Lombre m5 f01 ogen zijn goed, er moet alleen een pupil in": rechteroogvak zonder de donkere rand links ([31,26,35,29]), zodat de pupil uit het model (32,26) in het wit valt)

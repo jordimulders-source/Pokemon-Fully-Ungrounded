@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/vlieglijn_fase2/af/mug.png 28x32 oy1 ox0 pal0 (pal0: vleugels grijs 3/2/1/14, lijf en poten paars 8/9/14, geel 5/4, LED-vizier 15 met paars 8/9, lijn 15)

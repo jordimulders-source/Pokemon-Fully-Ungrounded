@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/vlieglijn_fase1/af/vlieg.png 25x24 oy1 ox1 pal0 (pal0: vleugels wit/lichtblauw 3/12 met aders 1, kopplaat grijs 2/1/14, zwart lijf 14/15, LED-^ paars 8/9, voetjes oranje 7/6, lijn 15; f2: Jordi "geen goede ogen": licht maakte van elke ^ een blok van 2x2; meest houdt alleen de blokken waar de ^ overheerst, de rest zwart vizier)

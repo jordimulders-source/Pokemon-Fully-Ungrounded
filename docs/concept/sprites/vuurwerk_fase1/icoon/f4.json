@@ -1,0 +1,41 @@
+{
+ "model": "docs/concept/sprites/vuurwerk_fase1/af/vuurwerk_fase1.png",
+ "uit": "docs/concept/sprites/vuurwerk_fase1/icoon/f4",
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0: roze lijf 11/10 met schaduw 14 zoals Clefairy/Jigglypuff; gezicht en pijl wit/grijs 3/2, geel 5/4, rode pijlonderkant 11/6/14, lijn 15; f4: Jordi \"geen goede ogen\": oog zoals Wooper (1 donkere pupil + glans, los van de kaaklijn), modus gf",
+  "vast": {
+   "255,255,255": 3,
+   "250,234,196": 3,
+   "250,222,105": 5,
+   "240,208,162": 2,
+   "222,160,115": 2,
+   "205,150,55": 4,
+   "246,130,170": 11,
+   "236,86,158": 10,
+   "205,58,122": 10,
+   "208,38,154": 10,
+   "173,38,92": 14,
+   "250,128,128": 11,
+   "225,58,73": 6,
+   "150,29,49": 14,
+   "45,18,28": 15
+  }
+ },
+ "ogen": [
+  [
+   33,
+   11,
+   35,
+   13,
+   "gf"
+  ],
+  [
+   39,
+   15,
+   42,
+   18,
+   "gf"
+  ]
+ ]
+}

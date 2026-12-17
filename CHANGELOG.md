@@ -4797,3 +4797,11 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1083] - Iconen: Stellet en Singulord af (17 dec)
 - Jordi: "Stellet linksboven", "Singulord onderste rij 2e van rechts" → Stellet m1 f00, Singulord m3 f10 in `icoon/af/` (config + BRON.md). WACHTRIJ: 79 van 137 af. Supernyx: keuze nagevraagd (3e rij van het vel of 3e Supernyx-rij).
+
+### [v0.0.1088] - Iconen gesprek 10: rondes Glyptot, Glyptitan, Hitmongroove, Krassault, Skinguin, Dundragoon (17 dec)
+- Merge van het iconenwerk uit magical-sagan (Stellet en Singulord af; ICOON_WERKWIJZE §0 nr. 37–38).
+- Front als model (§0 nr. 28, 32, 34), alle stappen 1–9: NOTITIES met gezichtstabel per soort, nagelopen kleurtabel, zelf gekeken (effen.py/lijnen.py), keurder.
+- Paletten: pal5 (Glyptot, Glyptitan, Hitmongroove), pal0 (Krassault, zoals Octillery/Scizor), pal1 (Skinguin, zoals Delibird), pal3 (Dundragoon).
+- Rondes: Glyptot m1–m4 (schild effen tot m4: lijfgrijs 85 op 14), Glyptitan m1–m2 (m2: donkerste schildbruin op 14, zoals Torkoal), Hitmongroove m1, Krassault m1–m3 (m3: binnenlijn 72,16,32 op 14), Skinguin m1–m4 (m2/m4 rode schaduw op 14, m3/m4 strakker oogvak), Dundragoon m1.
+- Keurder: kandidaten Glyptot m4 f00/f11, Glyptitan m2 f11, Hitmongroove m1 f10, Dundragoon m1 f00/f01. Krassault (te druk) en Skinguin (effen rood of grijze vlekken; pal1 heeft geen tweede donkerrood) geen kandidaat.
+- Alle rondes en fasen op `docs/concept/sprites/icoon_pijplijn/vel_gesprek10_alle_rondes_17dec.png`; Jordi kiest.

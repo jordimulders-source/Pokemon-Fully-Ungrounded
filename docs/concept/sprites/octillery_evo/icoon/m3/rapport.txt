@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/octillery_evo/af/krassault.png 32x29 oy0 ox0 pal0 (pal0 (zoals Octillery/Scizor): lijf rood 11/10/6, diepste schaduw 14, oog/stippen geel 5/4, lijn 15 | m3 (keurder): binnenlijn 72,16,32 op 14 i.p.v. 15)

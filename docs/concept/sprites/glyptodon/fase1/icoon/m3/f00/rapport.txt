@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/glyptodon/fase1/af/glyptodon_fase1.png 26x16 oy0 ox0 pal5 (pal5: schild grijs 2/1, lijf 1/14, rand tan 7, staartringen 6, lijn 15 | m3: donkerste schildgrijs 98 op 14 voor schaduw)

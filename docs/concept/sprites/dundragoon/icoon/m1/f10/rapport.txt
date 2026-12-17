@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/dundragoon/af/dundragoon.png 31x31 oy1 ox0 pal3 (pal3: lijf geel 11/12/9, blauw 6/5/4, vleugels 3/6, lijn 15)

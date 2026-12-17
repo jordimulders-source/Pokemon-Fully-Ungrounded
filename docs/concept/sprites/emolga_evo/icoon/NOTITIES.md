@@ -5,3 +5,4 @@
 - Wegvallen: dunne pootjes/klauwtje.
 - Rondes (configs `m<n>.json`, alle rasterfasen in `m<n>/`):
   - m1 pal2 (zoals Emolga): zwart 1/14 met lijn 15, wit 3/2, geel 9/8
+- Keurder 17 dec: kandidaat m1 alle vier (f00/f01/f10 6,5, f11 6); oog wit met pupil, lekt niet; dunne pootjes vallen weg.

@@ -5,3 +5,4 @@
 - Wegvallen: kleine vlekjes kunnen samenvallen.
 - Rondes (configs `m<n>.json`, alle rasterfasen in `m<n>/`):
   - m1 pal2 (zoals Mightyena): lijf 2/1, manen 1/14 met lijn 15 (manen niet op 15: dan effen zwart), oog geel 9 + rood 10, tong 10, tanden 3
+- Keurder 17 dec: kandidaat m1 f01 (7), f00 en f10 (6,5); f11 past niet in 32 px. Manen één toon 14 met veel binnenlijnen: grensgeval, grijzer dan het model. Ogen geel+rood zoals Mightyena, geen lekkend oog.

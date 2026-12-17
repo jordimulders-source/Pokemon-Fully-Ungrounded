@@ -8,3 +8,4 @@
   - m2 pal2 (zoals Kricketune): rood 10 met binnenlijn 14 (rood één toon)
   - m3 pal2: rood 10 met schaduw 13 (magenta: paarse vlekken)
   - m4 pal0: rood 6 met licht zalm 11, binnenlijn 15; grijs 1/14/15, wit 3/2, oog 14 met glans 3
+- Keurder 17 dec: kandidaat m4 f01 en f11 (6); m4 f00 (5) linkeroog gaat op in de omtrek. m1 roze vlekken (5), m2 rood effen (4,5), m3 magenta vlekken (4). f10 past in geen ronde in 32 px.

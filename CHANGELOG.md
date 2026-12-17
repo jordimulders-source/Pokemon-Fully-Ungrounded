@@ -4797,3 +4797,10 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1083] - Iconen: Stellet en Singulord af (17 dec)
 - Jordi: "Stellet linksboven", "Singulord onderste rij 2e van rechts" → Stellet m1 f00, Singulord m3 f10 in `icoon/af/` (config + BRON.md). WACHTRIJ: 79 van 137 af. Supernyx: keuze nagevraagd (3e rij van het vel of 3e Supernyx-rij).
+
+### [v0.0.1088] - Iconen gesprek 11: rondes en keuring Alphyena, Bibuilder, Sunova, Krickestro, Volugo, Batango (17 dec)
+- Merge van main en `magical-sagan` (Stellet, Singulord, gnome-lijn; ICOON_WERKWIJZE §0 nr. 37–38); WACHTRIJ zonder de afgeronde rijen.
+- Per soort stap 1–7 van ICOON_WERKWIJZE met de front als model: NOTITIES (oude route 2-notities bewaard als `NOTITIES_route2_oud.md` bij Alphyena en Bibuilder), palet, nagelopen kleurtabel (geen effen delen: Alphyena-manen 14/1 i.p.v. 15, Bibuilder bruin 7/6/14 zoals Bibarel), ogen per soort zoals het officiële icoon van de pre-evolutie (Mightyena geel+rood, Bibarel wit+pupil, Sunflora dichte ooglijn, Kricketune/Emolga donker oog met glans).
+- Rondes: Alphyena m1, Bibuilder m1, Sunova m1 (pal3) en m2 (pal4), Krickestro m1–m4 (rood: roze, effen, magenta, zalm), Volugo m1, Batango m1–m2 (vleugel 64,64,82 → 14 na keurder).
+- Keurder: kandidaten Alphyena m1 f01/f00/f10, Bibuilder m1 f10/f11, Sunova m1 alle fasen, Krickestro m4 f01/f11, Volugo m1 alle fasen; Batango geen (linkeroog plakt in het model tegen de buitenrand; m2 f01/f11 5,5).
+- Vel voor Jordi met alle rondes en fasen: `icoon_pijplijn/vel_gesprek11_17dec.png` (per soort ook `rondes_<soort>_17dec.png`). Wacht op Jordi's keuze.

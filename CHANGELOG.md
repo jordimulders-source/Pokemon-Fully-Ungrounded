@@ -4975,3 +4975,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Merge van `origin/main` en de iconentak magical-sagan (gnome-lijn, Stellet, Singulord af; ICOON_WERKWIJZE §0 nr. 37 kleurreparaties, nr. 38 effen vlakken). WACHTRIJ: 86 van 137 af.
 - Front als model (§0 nr. 28, 32–34), stap 1–7 per soort, NOTITIES per soort. Rondes: Ledinaut f1 pal0 / f2 pal2 / f3 pal0 rood; Salticonda f1 pal3; Kadabra f1–f4 (ogen `donker`, zwart deel grijs, `oog_vrij`); Alakazam f1–f2; Rufflet f1–f2 (vleugel 12/11); Harpiary f1 pal0, f2 pal3, f3/f4 met borstschaduw.
 - Keurder + herkeuring: kandidaten Ledinaut f1 f00, Salticonda f1 f11, Kadabra f3 f00/f01 (één oog zichtbaar, zoals officieel; linkeroog ligt in het model tegen de omtrek), Alakazam f2 f11, Rufflet f2 f01, Harpiary f1–f4. Alle versies op `icoon_pijplijn/vel_gesprek12_alle_rondes_17dec.png`; Jordi kiest.
+
+### [v0.0.1093] - Iconentakken samengevoegd naar main (17 dec)
+- Gemerged: main, gallant-cannon (gesprek 10), festive-darwin (sneeuwmonster-lijn), confident-bohr (hoatzin-, zandloper-, terreurvogel-lijn), lucid-pascal (gesprek 4), intelligent-babbage (revert dubbel werk), confident-shannon, blissful-goodall (vuurduivel-lijn), beautiful-shannon (Bootoo, Lanymph-lijn), magical-sagan (Supernyx), sleepy-thompson (gesprek 12 rondes).
+- ICOON_WERKWIJZE §0: correcties uit parallelle gesprekken samengevoegd zonder dubbelen en hernummerd 37–46 (gesprek 11: nr. 41–42; factorregel gesprek 10, eerder "nr. 41", is nu nr. 44).
+- `wachtrij.py`: beide conventies voor twee soorten in één map (`icoon_<naam>/af` en `icoon/<frontnaam>/af`). Steenmozaiek heeft de welp dubbel (`icoon_welp/af` en `icoon/welp/af`, twee sessies).
+- WACHTRIJ opnieuw: 131 van 137 af; open alleen gesprek 12 (6 soorten, wacht op Jordi).

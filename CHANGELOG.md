@@ -4660,3 +4660,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Harvestilt f8–f13: rood lijf in drie tonen zoals Scizor/Krabby (pal0 10/6/14, pal5 13/10/14), ogen `gf` of `pupil`.
 - Picapau f1 (pal0) en f2 (pal3), Picaraio f1/f2 (pal0) met front als model, NOTITIES per soort. Vel: `icoon_pijplijn/vel_gesprek3_alle_rondes_17dec.png`; keurder loopt.
 - Keurder: Kiskiddo f7 (alle fasen) en f8 (f00, f10) kandidaat; Picapau f1/f2 alle fasen; Picaraio f1 f00/f01/f11; Harvestilt geen (plat of grijze vlek, linkeroog weg). Reparaties van de keurder: Harvestilt f14/f15 (rood 11/7/6, rechteroogvak breder), Picaraio f3 (vleugel 11/7/6). Alle versies op `vel_gesprek3_alle_rondes_17dec.png`; Jordi kiest.
+
+### [v0.0.1078] - Iconen: Kiskiddo, Harvestilt, Picapau en Picaraio af (17 dec)
+- Jordi: "Kiskiddo 2e van linksboven, harvestilt 2e van linksboven, picapau 3e van linksboven, picaraio linksonder, maar zitten kleine gaten in de voelsprieten en staart" → Kiskiddo f7 oy0 ox0, Harvestilt f8 oy0 ox0, Picapau f1 oy0 ox1, Picaraio f3 oy0 ox0 in `icoon/af/`.
+- Picaraio: gaten in de 1-px krullijnen en het staartkoord dicht met fixes in lijnkleur 15 op de blokken waar het model één lijnpixel had (f4); ICOON_WERKWIJZE §0 nr. 35. Vel: `icoon_pijplijn/af_gesprek3_17dec.png`.

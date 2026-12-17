@@ -27,3 +27,4 @@
 - Oorzaak oog: het zwarte masker (50,50,56) viel onder `lijn_L` en werd lijn 15, net als het oog (32,22,22); het oog verdween in het masker. Nu `geen_lijn` 50,50,56 → 14 (deel), oog 15. Oogvak strak om het zwart van het oog zelf: [18,47,20,49] (x 18–19, y 47–48), wit van de wenkbrauwstreep ernaast.
 - f7: oog `gf` (§0 nr. 30, Game Freak: 1 pupil + wit aan de kant waar het model wit heeft). f8: oog `pupil` + `oog_vrij` [16,46,22,50]. Kleurtabel verder = f5 (nagelopen). Vel: `icoon_pijplijn/vel_gesprek3_alle_rondes_17dec.png`.
 - Keurder (17 dec): f7 alle fasen kandidaat (f00 zwakst, oog raakt masker), f8 f00 en f10 kandidaat (f01 oog wordt streep, f11 lekt). Geen reparatie.
+- 17 dec: **af** = f7 fase oy0 ox0 (Jordi: "Kiskiddo 2e van linksboven"), in `icoon/af/`.

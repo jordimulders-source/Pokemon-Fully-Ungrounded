@@ -1,0 +1,266 @@
+{
+ "model": "docs/concept/sprites/picapau_evo/af/picapau_evo.png",
+ "uit": "docs/concept/sprites/picapau_evo/icoon/f4",
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0 bruin zoals Pidgey/Fearow (keurder): licht 11, midden 7, schaduw 6, donker 14; buik 3/11/2; f4 = f3 fase oy0 ox0 (Jordi: linksonder) + gaten in de 1-px lijnen dicht (\u00a70 nr. 35)",
+  "vast": {
+   "24,20,16": 15,
+   "238,156,88": 11,
+   "204,112,56": 7,
+   "150,72,38": 6,
+   "104,48,24": 14,
+   "252,244,216": 3,
+   "232,210,160": 11,
+   "198,166,116": 2,
+   "84,76,76": 14,
+   "148,138,134": 1,
+   "208,200,196": 2,
+   "250,214,64": 5,
+   "255,246,168": 5,
+   "214,156,36": 4,
+   "234,82,74": 10
+  }
+ },
+ "ogen": [
+  [
+   20,
+   11,
+   23,
+   15,
+   "glans"
+  ]
+ ],
+ "oy": 0,
+ "ox": 0,
+ "fixes": [
+  [
+   11,
+   0,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   17,
+   0,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   11,
+   1,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   17,
+   1,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   8,
+   2,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   22,
+   2,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   31,
+   2,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   13,
+   3,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   30,
+   3,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   21,
+   4,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   4,
+   5,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   31,
+   5,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   4,
+   6,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   31,
+   6,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   4,
+   7,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   29,
+   8,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   27,
+   11,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   25,
+   14,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   26,
+   16,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   21,
+   17,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   4,
+   18,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   18,
+   18,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   20,
+   18,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   7,
+   19,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   8,
+   20,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   4,
+   21,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   9,
+   21,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   16,
+   21,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   5,
+   22,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   18,
+   23,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   11,
+   25,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   12,
+   25,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   16,
+   25,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   6,
+   26,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   7,
+   27,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   16,
+   29,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   9,
+   30,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ],
+  [
+   16,
+   30,
+   15,
+   "gat in 1-px lijn van het model (Jordi: gaten in voelsprieten en staart)"
+  ]
+ ]
+}

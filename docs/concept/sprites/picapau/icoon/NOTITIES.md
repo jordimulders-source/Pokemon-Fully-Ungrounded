@@ -17,3 +17,4 @@
 - Valt weg: de meeste crème vlekjes op de vleugel.
 - Palet: f1 pal0 (geel 5/4, vleugel bruin 7/6/14 zoals Pidgey), f2 pal3 (geel 11/10/12 in drie tonen, vleugel tan 9/14, wang 8).
 - Keurder (17 dec): f1 en f2 alle fasen kandidaat (f2 bleek, vleugel kaki). Geen reparatie.
+- 17 dec: **af** = f1 fase oy0 ox1 (Jordi: "picapau 3e van linksboven"), in `icoon/af/`.

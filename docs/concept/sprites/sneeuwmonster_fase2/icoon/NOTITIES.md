@@ -15,3 +15,6 @@
 - m5 pal5 (keurder-reparatie): als m2 (houten emmer 7/6), sneeuw 208,226,244 op 2, 162,191,222 op 1.
 - Keurder 17 dec (`sneeuwmonster/icoon/KEURING_17dec.md`): top m5 f01 (6,5), m4 f01 (6,5), m5 f11 (6); m1–m3 effen wit; stenen blijven zwak; te hoog (28–29).
 - Vel voor Jordi: `icoon_pijplijn/vel_jordi_gesprek8_17dec.png`, rondes `rondes_saunowman_17dec.png`. Wacht op Jordi.
+- Jordi 17 dec: "bij de yeti lijn alles goed behalve ogen en gezicht, die zijn niet goed naar verhouding geschaald" (§0 nr. 39). Oorzaak: een oogvak dat scheef op het 2×2-raster valt werd 3×3 i.p.v. 2×2, en maak_varianten koos de fase met het grootste oog. Rondes m<n>g = m<n> met `"ogen_raster"` (half_icoon.py): elk gezichtsvak = ceil(maat/2) blokken met de meeste overlap, rest van het oog via oog_vrij. Gemeten: alle ogen nu op doelmaat in alle fasen.
+  Saunowman: `"ogen_raster": [0,1]` (alleen de ogen); de golvende mond over 2 rijen werd vastgezet op 1 blokrij 4–5 px i.p.v. 7.
+- Keurder gezicht (`sneeuwmonster/icoon/KEURING_gezicht_17dec.md`): ogen op maat; beste m4g f10 / m5g f10 (enige fase met golvende mond), m4g f01. f01/f11 g = gelijk aan de oude ronde. Vel: `icoon_pijplijn/vel_jordi_sneeuwmonster_gezicht_17dec.png`.

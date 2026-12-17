@@ -4803,3 +4803,8 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Guaraneye (m1–m5), Guarangle (m1–m6), Sloshie (m1–m3), Saunowman (m1–m5), Yetitowel (m1–m4): front als model, stappen 1–7, NOTITIES en configs per soort in `<soort>/icoon/`; keuringen in `guarana/icoon/KEURING_17dec.md` en `sneeuwmonster/icoon/KEURING_17dec.md`.
 - Oogvakken van de guaraná-lijn strakker gemeten: met de zwarte hoekpixels van de omlijning erin verdween de pupil (zelfde zwart).
 - Alle versies op `icoon_pijplijn/vel_jordi_gesprek8_17dec.png` (per soort ook `rondes_<naam>_17dec.png`); Jordi kiest.
+
+### [v0.0.1089] - Iconen: Guaraneye en Guarangle af; gezicht sneeuwmonster-lijn naar verhouding (17 dec)
+- Jordi: "Guaraneye 4e rij 3, guarangle 4e rij 2" → Guaraneye m4 f10 en Guarangle m4 f01 in `icoon/af/` (wachtrij: 88 van 137 af).
+- Jordi over de sneeuwmonster-lijn: "alles goed behalve ogen en gezicht, die zijn niet goed naar verhouding geschaald" → ICOON_WERKWIJZE §0 nr. 39; `half_icoon.py` kreeg `ogen_raster` (gezichtsvak = halve modelmaat op het 2×2-raster, rest van het oog via oog_vrij). Nieuwe rondes m<n>g voor Sloshie (m1g–m3g), Saunowman (m1g–m5g) en Yetitowel (m1g–m4g); gemeten: ogen op doelmaat in alle fasen.
+- Keurder op de g-rondes; reparatie m<n>h (Sloshie m1h/m3h: glans uit het echte oog; Yetitowel m1h/m3h/m4h: oogvak = pupilrij). Alle versies van de lijn op `icoon_pijplijn/vel_jordi_sneeuwmonster_gezicht_17dec.png`.

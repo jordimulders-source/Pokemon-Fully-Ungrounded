@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/sneeuwmonster_fase3/af/sauna_yeti.png 31x25 oy0 ox0 pal3 (pal3 zoals m1, maar donker hout 100,58,38 op 14 i.p.v. 8 (emmer werd oranjerood in m1); m3g: als m3, gezicht naar verhouding (ogen_raster, §0 nr. 39: Jordi "ogen en gezicht ... niet goed naar verhouding geschaald"))

@@ -15,3 +15,4 @@
 - m5 pal1 (keurder-reparatie): groen op de ladder 6/5/4 zoals Victreebel/Weepinbell.
 - Keurder 17 dec (`KEURING_17dec.md`): top m5 f01 (6,5), m3 f01, m1 f01; f00/f10/f11 ogen versnipperd of hoekig; roze pixels in pal1/pal4 (lichtrood → 7).
 - Vel voor Jordi: `icoon_pijplijn/vel_jordi_gesprek8_17dec.png`, rondes `icoon_pijplijn/rondes_guaraneye_17dec.png`. Wacht op Jordi.
+- Jordi 17 dec: "Guaraneye 4e rij 3" -> m4 f10 in af/.

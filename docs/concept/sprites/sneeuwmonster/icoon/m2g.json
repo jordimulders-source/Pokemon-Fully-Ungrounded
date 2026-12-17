@@ -1,0 +1,36 @@
+{
+ "model": "docs/concept/sprites/sneeuwmonster/af/sneeuwmonster.png",
+ "uit": "docs/concept/sprites/sneeuwmonster/icoon/m2g",
+ "ogen": [
+  [
+   23,
+   22,
+   27,
+   26,
+   "donker"
+  ],
+  [
+   30,
+   23,
+   34,
+   27,
+   "donker"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 3,
+  "pal_reden": "pal3 zoals m1, ogen donker (Snorunt: donker oog zonder glans in icon_gba); m2g: als m2, gezicht naar verhouding (ogen_raster, \u00a70 nr. 39: Jordi \"ogen en gezicht ... niet goed naar verhouding geschaald\")",
+  "vast": {
+   "244,250,255": 3,
+   "208,226,244": 3,
+   "172,200,228": 6,
+   "128,164,198": 5,
+   "62,96,140": 4,
+   "130,132,146": 1,
+   "86,88,102": 14,
+   "48,50,60": 15,
+   "24,32,56": 15
+  }
+ },
+ "ogen_raster": true
+}

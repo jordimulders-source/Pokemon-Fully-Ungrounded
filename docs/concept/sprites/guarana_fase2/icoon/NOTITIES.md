@@ -16,3 +16,4 @@
 - m6 pal1 (keurder-reparatie): als m5, groen op de ladder 6/5/4.
 - Keurder 17 dec (`guarana/icoon/KEURING_17dec.md`): geen fase haalt B; de 13 ogen worden een wit zigzagpatroon (±3–4 als stip, geen pupil). Relatief: m6 f01 (5,5), m5 f01, m1 f01. Ook te groot (C5) door de 2×-reductie van een 63×52 front.
 - Vel voor Jordi: `icoon_pijplijn/vel_jordi_gesprek8_17dec.png`, rondes `rondes_guarangle_17dec.png`. Jordi beslist (§0 nr. 20).
+- Jordi 17 dec: "Guarangle 4e rij 2" -> m4 f01 in af/.

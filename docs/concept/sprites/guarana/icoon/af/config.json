@@ -1,0 +1,47 @@
+{
+ "model": "docs/concept/sprites/guarana/af/guarana.png",
+ "uit": "docs/concept/sprites/guarana/icoon/m4",
+ "ogen": [
+  [
+   17,
+   19,
+   22,
+   22,
+   "gf"
+  ],
+  [
+   25,
+   22,
+   30,
+   25,
+   "gf"
+  ],
+  [
+   15,
+   29,
+   20,
+   32,
+   "gf"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 1,
+  "pal_reden": "pal1 zoals m1, ogen gf (\u00a70 nr. 30: 1 pupil + wit op hun plek)",
+  "vast": {
+   "248,248,248": 3,
+   "166,198,108": 5,
+   "122,160,80": 4,
+   "84,122,64": 4,
+   "58,86,46": 14,
+   "240,136,104": 7,
+   "224,80,56": 13,
+   "176,56,48": 13,
+   "120,28,32": 14,
+   "16,16,16": 15
+  }
+ },
+ "fase_vast": [
+  1,
+  0
+ ]
+}

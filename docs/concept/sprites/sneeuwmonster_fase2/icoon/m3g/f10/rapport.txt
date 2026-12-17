@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/sneeuwmonster_fase2/af/sneeuwmonster2.png 24x29 oy1 ox0 pal3 (pal3 zoals m1, maar donker hout 132,78,42 op 14 i.p.v. 8: in m1 werd de emmer rood (andere familie dan hout); emmer nu 9/14; m3g: als m3, gezicht naar verhouding (ogen_raster, §0 nr. 39: Jordi "ogen en gezicht ... niet goed naar verhouding geschaald"))

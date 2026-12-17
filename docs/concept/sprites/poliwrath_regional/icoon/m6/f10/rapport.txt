@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/poliwrath_regional/af/poliwrath_regional.png 31x31 oy1 ox0 pal3 (pal3 (zoals de regionale Poliwag-icoon): geel 11/10/9, ijs 3/6/5/4, rood 8, zwart lijf 14 met licht 1, lijn 15; m6: als m5, wit naast de pupil (buitenkant))

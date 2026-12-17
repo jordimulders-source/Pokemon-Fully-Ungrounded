@@ -5,3 +5,4 @@
 - Rondes: m1 pal0 (oranje 7, rood 6, zalm 11, gloed 5/3). Configs: `m<n>.json`; alle rasterfasen in `m<n>/varianten_8x.png`.
 - 17 dec, Jordi koos m1 f00 (ogen ontbreken). m2: oogvakken alleen het zwart [19,29,25,30]/[29,26,30,28] + `oog_vrij`; m3: oude vakken + `oog_vrij`.
 - 17 dec, Jordi: "je vertaalt de ogen naar een icoon zoals dat bij andere sprites gebeurt". m5: ogen als `gf` (pupilpixel op de plek van het zwart in het model, witpixel aan de kant van het wit, rest van het vak de kopkleur), zoals de officiële iconen (studie: Poliwrath, Poliwhirl, Hitmonchan, Hitmonlee, Mr. Mime, Jynx). Pogingen m6 (pupil zoals Kunturay) e.d. op `icoon_pijplijn/vel_jordi_pupil_17dec.png`.
+- Af (17 dec): m5 f00 (Jordi: "De hitmons en Mr prime ok").

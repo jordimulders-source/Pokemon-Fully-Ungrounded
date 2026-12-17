@@ -30,17 +30,18 @@ for j in range(h):
         b = a[2*j:2*j+2, 2*i:2*i+2].reshape(-1, 4); lb = lijn[2*j:2*j+2, 2*i:2*i+2].reshape(-1); op = b[:, 3] > 0
         if op.sum() < 2: continue
         vol[j, i] = True
-        if cfg.get('ogen') and any(ex0 <= xx + FX < ex1 and ey0 <= yy + FY < ey1 for ex0, ey0, ex1, ey1, _ in cfg['ogen'] for yy in (2*j, 2*j+1) for xx in (2*i, 2*i+1)): pass
+        if cfg.get('ogen') and any(ex0 <= xx + FX < ex1 and ey0 <= yy + FY < ey1 for ex0, ey0, ex1, ey1, *_ in cfg['ogen'] for yy in (2*j, 2*j+1) for xx in (2*i, 2*i+1)): pass
         elif (lb.sum() >= cfg.get('lijn_min', 2) or not (op & ~lb).any()) and not (any(vx0 <= xx + FX < vx1 and vy0 <= yy + FY < vy1 for vx0, vy0, vx1, vy1 in cfg.get('oog_vrij', []) for yy in (2*j, 2*j+1) for xx in (2*i, 2*i+1)) and (op & ~lb).any()):
             # oog_vrij (Jordi 17 dec, §0 nr. 29 "De ogen ontbreken telkens"): rond het oog wint de lijn niet maar de deelkleur uit het model, zodat het oog los staat
             c = min((tuple(x[:3]) for x in b[op & lb]), key=lambda t: sum(map(int, t))); idx[j, i] = vast.get(kleur.key(c), 15); continue
         oog = None
-        for vi, (ex0, ey0, ex1, ey1, md) in enumerate(cfg.get('ogen', [])):   # oogvak: donkerste (of lichtste) frontpixel van het blok binnen het vak (§0 nr. 6)
+        for vi, (ex0, ey0, ex1, ey1, md, *pk) in enumerate(cfg.get('ogen', [])):   # oogvak: donkerste (of lichtste) frontpixel van het blok binnen het vak (§0 nr. 6)
             pts = [(yy, xx) for yy in (2*j, 2*j+1) for xx in (2*i, 2*i+1) if ex0 <= xx + FX < ex1 and ey0 <= yy + FY < ey1 and a[yy, xx, 3] > 0]
             if pts and md == 'meest':   # meest voorkomende frontkleur binnen het vak (oogring + iris, Lunacrim)
                 ks = [kleur.key(a[t][:3]) for t in pts]; best = max(set(ks), key=lambda q: (ks.count(q), -sum(map(int, q.split(','))))); oog = pts[ks.index(best)]
             elif pts and md in ('glans', 'pupil'):   # opbouw van het oog uit het model (GEZICHT-tabel in ICOON_WERKWIJZE §3)
                 vk = [(yy, xx) for yy in range(H) for xx in range(W) if ex0 <= xx + FX < ex1 and ey0 <= yy + FY < ey1 and a[yy, xx, 3] > 0]
+                if pk and md == 'pupil': vk = [t for t in vk if kleur.key(a[t][:3]) in pk[0]] or vk   # pupilkleuren uit het model (17 dec, §0 nr. 31: omlijning die donkerder is dan de pupil telt niet)
                 som = lambda t: int(a[t][:3].astype(int).sum())
                 uit = (max if md == 'glans' else min)(vk, key=som)   # glans: lichtste pixel van het hele oog; pupil: donkerste
                 oog = uit if uit in pts else (min if md == 'glans' else max)(pts, key=som)
@@ -59,7 +60,7 @@ for j in range(h):
         else: c = u[np.lexsort((u.astype(int).sum(1), -n))[0]]
         idx[j, i] = vast[kleur.key(c)]
 if GF: gez = {ORIG[k]: v for k, v in gez.items()}   # sleutels terug naar de oorspronkelijke vakvolgorde
-for k, (ex0, ey0, ex1, ey1, _) in GF:
+for k, (ex0, ey0, ex1, ey1, *_) in GF:
     pts = [(yy, xx) for yy in range(H) for xx in range(W) if ex0 <= xx + FX < ex1 and ey0 <= yy + FY < ey1 and a[yy, xx, 3] > 0]
     som = {t: int(a[t][:3].astype(int).sum()) for t in pts}
     don = [t for t in pts if vast.get(kleur.key(a[t][:3]), 15) in (14, 15)]   # het zwart van het oog (lijn-/pupiltinten)

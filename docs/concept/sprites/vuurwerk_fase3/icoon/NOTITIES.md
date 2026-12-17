@@ -8,3 +8,6 @@
 - Rondes: f1 pal0 (roze 11/10, karmijn 14), f2 pal2 (kop crème 3/7/6, roze 12/13/14, rood 10/14), f3 pal0 met karmijn 6 (reparatie: f1/f2 gaven grote grijze vlakken in lijf en staart, §0 nr. 14).
 - Keurder 17 dec: alleen grenskandidaat f3 f11 (6; enige fase met twee gloeiende ogen; oranje zone 0,20). f1/f2: karmijn op 14 = grijze vlakte (vlek). Geen palet 0–5 heeft donkerroze; karmijn op 10/13 maakt het lijf effen. Jordi kiest.
 - Vel voor Jordi: `icoon_pijplijn/vel_gesprek4_alle_rondes_17dec.png` (alle rondes en fasen).
+- Jordi 17 dec: "De rest heeft geen goede ogen" (§0 nr. 39).
+- f4 = f3 met ogen `gf`: linkeroog valt op de omtrek en is weg in f00/f01/f11; f10 = f3. Keurder: geen kandidaat (4–5).
+- f5 = f3 met linkeroog `licht`, rechteroog `gf` (voorstel keurder). Pixelvergelijking: f5 f11 en f10 zijn gelijk aan f3 f11/f10; f00/f01 wijken 6–8 px af. Het linkeroog ligt in het model al aan de koprand. Rondegrens (5) bereikt; Jordi beslist op `icoon_pijplijn/vel_gesprek4_ogen_17dec.png`.

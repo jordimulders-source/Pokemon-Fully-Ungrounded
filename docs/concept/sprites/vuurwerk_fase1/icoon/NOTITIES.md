@@ -10,3 +10,5 @@
   - f3 pal0: als f1 maar karmijn (173,38,92) op 6; reparatie na stap 6 (bij Pyrowyrm gaf karmijn op 14 grote grijze vlakken, §0 nr. 14; voor de lijn gelijk gehouden).
 - Keurder 17 dec: kandidaat f1 f10 (6,5); f1 f01/f11 en f2 f10 ook 6. f3: karmijn op 6 geeft oranje spikkels in het roze (5). Ogen: f10 beide leesbaar; f00 geen.
 - Vel voor Jordi: `icoon_pijplijn/vel_gesprek4_alle_rondes_17dec.png` (alle rondes en fasen).
+- Jordi 17 dec: "De rest heeft geen goede ogen" (§0 nr. 39). Oorzaak: met `glans` was het linkeroog weg in de taupe band en het rechteroog een klodder van 3 px aan de kaaklijn; Wooper heeft 1 donkere pupil los in het gezicht.
+- f4 = f1 met ogen `gf` (§0 nr. 30). Keurder: f00 6,5 (beide ogen 1 losse pupil), f01 6,5, f10 5,5, f11 5. Op `icoon_pijplijn/vel_gesprek4_ogen_17dec.png`.

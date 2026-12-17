@@ -4803,3 +4803,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Front als model (§0 nr. 28/32/34), stap 1–7 per soort: NOTITIES, palet, nagelopen kleurtabel, 4 rasterfasen, stap-6-vel naast Wooper/Seviper/Pumpkaboo/Ninjask/Yanmega/Vespiquen (`icoon_pijplijn/stap6_gesprek4_17dec.png`), keurder.
 - Axolaunch f1–f3, Pyrowyrm f1–f3 (f3 = reparatie: karmijn op 14 gaf grijze vlakken), Sipmate f1–f2, Flytron f1, Buzzquito f1–f2. Keurderkandidaten: Axolaunch f1 f10, Pyrowyrm f3 f11 (grens), Sipmate f2 f10, Flytron f1 f10, Buzzquito f2 f10/f11.
 - Alle versies op `icoon_pijplijn/vel_gesprek4_alle_rondes_17dec.png`; Jordi kiest.
+
+### [v0.0.1089] - Iconen gesprek 4: Buzzquito af, oogreparaties (17 dec)
+- Jordi: "Sipmate 2, buzzquito rechtsonder. De rest heeft geen goede ogen". Buzzquito af (f2 oy1 ox1) in `vlieglijn_fase2/icoon/af/`.
+- ICOON_WERKWIJZE §0 nr. 39: ogen per soort nalopen tegen een officieel icoon vóór het vel, ook als script en keurder "ja" zeggen.
+- Oogreparaties: Axolaunch f4 (gf), Pyrowyrm f4 (gf) en f5 (links licht, rechts gf), Flytron f2 (meest). Keurder: Axolaunch f4 f00, Flytron f2 f00; Pyrowyrm geen nieuwe kandidaat (f5 f11 = f3 f11). Vel `icoon_pijplijn/vel_gesprek4_ogen_17dec.png`.
+- Sipmate: wacht op welke fase van ronde 2.

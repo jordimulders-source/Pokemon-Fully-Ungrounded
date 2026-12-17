@@ -7,3 +7,5 @@
 - Rondes: f1 pal0 (vleugels 3/12 met aders 1, kop grijs 2/1/14, lijf 14/15, LED paars 8/9, klauwtjes 7/6). Geen tweede palet: pal0 is het enige met grijs, lichtblauw, paars en oranje samen.
 - Keurder 17 dec: kandidaat f1 f10 (6; beste ^ en klauwtjes); f00 ook 6.
 - Vel voor Jordi: `icoon_pijplijn/vel_gesprek4_alle_rondes_17dec.png` (alle rondes en fasen).
+- Jordi 17 dec: "De rest heeft geen goede ogen" (§0 nr. 39). Oorzaak: `licht` maakte van elke ^ een blok van 2×2.
+- f2 = f1 met ogen `meest`. Keurder: f00 6 (rechts een zuivere ^, links een schuine streep zoals de ^ in driekwart), f01 5,5, f10 4, f11 4,5. Op `icoon_pijplijn/vel_gesprek4_ogen_17dec.png`.

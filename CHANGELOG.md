@@ -4899,3 +4899,5 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1083] - Iconen: Bootoo en de Lanymph-lijn af (17 dec)
 - Jordi: "Bootoo 2e bovenste rij, lanymph eerste onderste rij, pupoodle m3 f10, purrpillar links".
 - Af in `icoon/af/` (icon.png 32×64, icon_anim.gif, config, BRON.md): Bootoo m1 f01 (pal2), Lanymph m3 f00 (pal5), Pupoodle m3 f10 (pal2), Purrpillar m1 f00 (pal2). Wachtrij: 81 van 137 af.
+### [v0.0.1084] - Icoon: Supernyx af; ster-pseudo-lijn klaar (17 dec)
+- Jordi: "M3 f10" → Supernyx m3 f10 in `icoon/af/`. Daarmee hebben Stellet, Supernyx en Singulord alle drie een icoon. WACHTRIJ: 80 van 137 af.

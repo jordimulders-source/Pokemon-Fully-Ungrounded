@@ -1,6 +1,6 @@
 # Wachtrij iconen (gegenereerd door `wachtrij.py`; opnieuw draaien na elk afgerond gesprek)
 
-137 soorten; af: 106; open: 31 in 7 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
+137 soorten; af: 107; open: 30 in 7 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
 
 | Gesprek | Nr | Lijn | Soort | Front | Front h | Icoon h | Vorm | Route | Houding | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -54,6 +54,7 @@
 | – | 52 | Satelliet-lijn | Orbiwatch | `satelliet_fase2/af/satelliet.png` | 48 | 21 | slank (0.52) | front | zelfde | af |
 | – | 53 | Satelliet-lijn | Cosmodome | `satelliet_fase3/af/ruimtestation.png` | 44 | 21 | slank (0.47) | front | zelfde | af |
 | – | 54 | Ster-pseudo | Stellet | `ster_pseudo/fase1_ster/af/ster.png` | 36 | 18 | massief (0.57) | kijkhoek (geen fiche) | zelfde | af |
+| – | 55 | Ster-pseudo | Supernyx | `ster_pseudo/fase2_supernova/af/supernova.png` | 44 | 21 | slank (0.42) | kijkhoek (geen fiche) | zelfde | af |
 | – | 56 | Ster-pseudo | Singulord | `ster_pseudo/fase3_zwart_gat/af/zwart_gat.png` | 59 | 23 | slank (0.36) | kijkhoek (geen fiche) | zelfde | af |
 | – | 57 | Capibara-lijn | Capybarrel | `capybarrel/af/capybarrel.png` | 34 | 18 | massief (0.66) | kijkhoek: viervoeter | zelfde | af |
 | – | 58 | Capibara-lijn | Capykart | `capykart/af/capykart.png` | 61 | 24 | massief (0.61) | front | zelfde | af |
@@ -115,7 +116,6 @@
 | 2 | 40 | Mate-lijn | Sipmate | `mate/af/mate.png` | 48 | 21 | massief (0.63) | rond | draai | open |
 | 2 | 42 | Vlieg-lijn | Flytron | `vlieglijn_fase1/af/vlieg.png` | 46 | 21 | massief (0.59) | kijkhoek: viervoeter | zelfde | open |
 | 2 | 44 | Vuurduivel-lijn | Impyre | `vuurduivel_fase1/af/vuurduivel.png` | 50 | 22 | slank (0.49) | kijkhoek: rechtop | zelfde | open |
-| 2 | 55 | Ster-pseudo | Supernyx | `ster_pseudo/fase2_supernova/af/supernova.png` | 44 | 21 | slank (0.42) | kijkhoek (geen fiche) | zelfde | open |
 | 3 | 66 | Guaraná-lijn | Guaraneye | `guarana/af/guarana.png` | 37 | 19 | slank (0.50) | kijkhoek: slang | zelfde | open |
 | 3 | 67 | Guaraná-lijn | Guarangle | `guarana_fase2/af/guarana_fase2.png` | 51 | 22 | slank (0.54) | kijkhoek: slang | zelfde | open |
 | 3 | 68 | Sneeuwmonster-lijn | Sloshie | `sneeuwmonster/af/sneeuwmonster.png` | 42 | 20 | massief (0.71) | kijkhoek: rechtop | draai | open |

@@ -21,7 +21,7 @@ Meettool: `python3 tools/grounded/kreten/analyse.py [naam ...]`.
 
 - **Evolutielijnen** (20 starters/pseudo's gemeten): fase 3 duurt mediaan **2× zo lang** als fase 1 en is **±25 % donkerder**. Vaak zit hetzelfde motief in de hele lijn (Gen 1 bouwde kreten zelfs uit ±38 basiskreten met andere toonhoogte/lengte).
 - **De engine gebruikt de kreet op meer manieren** (`src/sound.c`): dubbelgevecht = alleen de eerste ±0,33 s, flauwvallen = lager, zwak = iets lager, Growl en Hyper Voice spelen hem **achterstevoren**, Roar knipt hem. Dus: het herkenbare deel moet in de eerste 0,3 s zitten, en achterstevoren mag hij niet raar klinken.
-- **Ruimte:** gecomprimeerd ±7 KB per seconde (Pikachu 4 KB, Garchomp 6 KB, Rillaboom 10 KB). 100 kreten van ±1,2 s ≈ **0,8 MB** van de 3,46 MB vrij. Kreten niet verlagen naar 10.512 Hz (Jordi, `MUZIEK.md`).
+- **Ruimte:** gecomprimeerd ±7 KB per seconde (Pikachu 4 KB, Garchomp 6 KB, Rillaboom 10 KB). 100 kreten van ±1,2 s ≈ **0,8 MB** (laatste meting ±17,9 MB vrij, `STAND_TECHNIEK.md`; ruimte is nu geen punt). Kreten niet verlagen naar 10.512 Hz (Jordi, `MUZIEK.md`).
 
 ## 3. Mogelijke werkwijzen
 | | Hoe | Plus | Min |

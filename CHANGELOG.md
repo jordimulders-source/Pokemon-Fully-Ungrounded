@@ -4986,6 +4986,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Steenjaguar-welp (Chiselcub): oudere `steenmozaiek/icoon_welp/` (r6, 15 dec) verwijderd; `steenmozaiek/icoon/welp/af/` (Jordi's keuze "2.2", gesprek 3) blijft (Jordi: "Rechts uiteraard").
 
 ### [v0.0.1095] - Kretenstudie (17 dec)
-- Studie naar de bestaande kreten en voorstel voor eigen kreten: `docs/concept/KRETEN.md` (±100 nieuwe kreten nodig; Gen 1–3 mediaan 0,73 s, Gen 4+ 1,37 s; eindvorm ±2× zo lang en ±25 % donkerder dan fase 1; dubbelgevecht speelt alleen de eerste ±0,33 s; ±7 KB per seconde, 100 kreten ≈ 0,8 MB).
+- Studie naar de bestaande kreten en voorstel voor eigen kreten: `docs/concept/KRETEN.md` (±100 nieuwe kreten nodig; Gen 1–3 mediaan 0,73 s, Gen 4+ 1,37 s; eindvorm ±2× zo lang en ±25 % donkerder dan fase 1; dubbelgevecht speelt alleen de eerste ±0,33 s; ±7 KB per seconde, 100 kreten ≈ 0,8 MB; eerst stond hier abusievelijk 3,46 MB vrij, een oud Ungrounded-getal).
 - Nieuwe tools: `tools/grounded/kreten/analyse.py` (meet kreten) en `naar_gba.py` (ruwe opname → kreet in het formaat van de bestaande kreten, met dubbelgevecht-versie).
 - Open voor Jordi: grondstof (dierengeluiden, AI-geluid, eigen stem), regionals dezelfde kreet, proef met Zapacha, Spoetnik en Hanan Pacha.

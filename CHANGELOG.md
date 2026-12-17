@@ -4981,3 +4981,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - ICOON_WERKWIJZE §0: correcties uit parallelle gesprekken samengevoegd zonder dubbelen en hernummerd 37–46 (gesprek 11: nr. 41–42; factorregel gesprek 10, eerder "nr. 41", is nu nr. 44).
 - `wachtrij.py`: beide conventies voor twee soorten in één map (`icoon_<naam>/af` en `icoon/<frontnaam>/af`). Steenmozaiek heeft de welp dubbel (`icoon_welp/af` en `icoon/welp/af`, twee sessies).
 - WACHTRIJ opnieuw: 131 van 137 af; open alleen gesprek 12 (6 soorten, wacht op Jordi).
+
+### [v0.0.1094] - Dubbel welp-icoon opgeruimd
+- Steenjaguar-welp (Chiselcub): oudere `steenmozaiek/icoon_welp/` (r6, 15 dec) verwijderd; `steenmozaiek/icoon/welp/af/` (Jordi's keuze "2.2", gesprek 3) blijft (Jordi: "Rechts uiteraard").

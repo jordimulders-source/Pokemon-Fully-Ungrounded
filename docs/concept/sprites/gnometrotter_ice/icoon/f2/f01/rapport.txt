@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/gnometrotter_ice/af/gnometrotter_ice.png 30x30 oy0 ox1 pal4 (pal4: lichtblauw/wit ijs (hoofdkleur) 3/11/12/6, roze lijf 7/13 (keurder f1: 8 is magenta), blauwe broek 11/12/6)

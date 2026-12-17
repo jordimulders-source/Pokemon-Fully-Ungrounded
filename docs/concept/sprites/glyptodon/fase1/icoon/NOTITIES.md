@@ -9,6 +9,7 @@
   - m4: 85→14: schild 2/1/14, lijf los (effen 0,15)
 - Keurder 17 dec: m1–m3 effen schild (4,5–5); kandidaat m4 f00 en m4 f11 (6).
 - Jordi 17 dec: "Glyptot mist een goed oog" (§0 nr. 39). m5 = m4 met oog `gf` [11,47,15,51] (pupil 15 + glans 3 zoals Game Freak). Keurder: m5 beter dan m4; kandidaat m5 f10 (7); f00/f01 pupil boven de glans, zwak. Vel `icoon_pijplijn/vel_glyptot_oog_17dec.png`. Max 5 rondes bereikt.
+- Jordi 17 dec: "Glyptot linksonder moet het witte oog omringd worden deels met zwart, dan is die goed" (§0 nr. 40) -> m6 = m5 f00 + fixes (7,24) en (6,25) in 15 -> af/.
 
 ## Eerder (naslag, route 2, vervallen)
 ## Glyptodon fase 1-icoon (route 2, batch B, 28 nov)

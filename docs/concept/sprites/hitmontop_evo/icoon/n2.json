@@ -1,0 +1,48 @@
+{
+ "front": "docs/concept/sprites/hitmontop_evo/af/hitmongroove.png",
+ "model": "docs/concept/sprites/hitmontop_evo/af/hitmongroove.png",
+ "model_crop": [
+  0,
+  0,
+  64,
+  64
+ ],
+ "uit": "docs/concept/sprites/hitmontop_evo/icoon/n2",
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5: huid bruin 7/6, broek groen 5/4, geel 9/8, wit 3/2, schoenen paars 12/11 (pal5 heeft geen blauw), lijn 15 | n1: opnieuw (Jordi: \"Begin gewoon opnieuw\"), uniforme factor naar de wachtrijhoogte 24 (C5) | n2: verdik uit (verhoudingen exact uit de front)",
+  "vast": {
+   "248,248,248": 3,
+   "255,238,140": 9,
+   "248,212,72": 9,
+   "232,190,158": 7,
+   "184,184,196": 2,
+   "198,150,122": 7,
+   "124,190,76": 5,
+   "184,140,40": 8,
+   "96,140,204": 12,
+   "152,104,80": 6,
+   "64,136,64": 4,
+   "56,88,144": 11,
+   "108,68,48": 6,
+   "36,90,48": 4,
+   "32,24,24": 15
+  }
+ },
+ "omlijn_uniform": true,
+ "verdik": false,
+ "ogen": [
+  [
+   35,
+   9,
+   3,
+   4
+  ],
+  [
+   42,
+   11,
+   4,
+   4
+  ]
+ ]
+}

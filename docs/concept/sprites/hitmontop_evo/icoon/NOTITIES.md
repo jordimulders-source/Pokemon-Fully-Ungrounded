@@ -6,3 +6,9 @@
   - m1 pal5: huid 7/6, broek 5/4, geel 9/8, wit 3/2, voeten paars 12/11 (pal5 heeft geen blauw)
 - Keurder 17 dec: kandidaat m1 f10 (6); benen worden geel door halveren, voeten paars (pal5).
 - Jordi 17 dec: "hitmongroove is uberhaupt niet zo goed" (§0 nr. 39); wacht op wat er precies niet goed is.
+- Jordi 17 dec: "bij hitmongroove klopt het helemaal niet de verhoudingen" (§0 nr. 41). Icoon 31 px hoog, wachtrij vraagt 24 (C5 niet gehaald). Gevraagd wat er precies bedoeld wordt.
+- Jordi 17 dec: "Begin gewoon opnieuw". Opnieuw vanaf stap 1, front als model, maar met één uniforme factor naar de wachtrijhoogte 24 (C5) via `o_naar_icoon.py` (bestaand script; `model_crop` [0,0,64,64], natief = de front zelf). Zelfde kenmerken, palet pal5 en nagelopen kleurtabel als m1. Ogen in natief-coördinaten (bbox front (7,2)): [35,9,3,4] en [42,11,4,4] (pupil + glans).
+  - n1: verdikken aan (standaard): 25 px hoog, poten dikker.
+  - n2: verdikken uit, verhoudingen exact uit de front: 24 px hoog (effen 0,18).
+- Keurder 17 dec (n1/n2): geen kandidaat. Bij 24 px wordt het ronde hoofd een platte wig, de ogen worden losse pupillen zonder wit en de mond valt weg; de broek blijft vooral geel. n1 4/10, n2 3/10. Reparatie van de keurder (oogvak 1 [35,9,4,4]) gaf hetzelfde icoon als n1 (0 px verschil), dus niet getoond. Vel: `icoon_pijplijn/vel_hitmongroove_opnieuw_17dec.png`.
+- Jordi 17 dec: "M1 f11, de nieuwe zijn nog slechter" -> m1 f11 in af/.

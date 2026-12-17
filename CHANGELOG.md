@@ -4926,3 +4926,13 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Jordi: "En al het andere dat af is". Samengevoegd: lucid-pascal (Buzzquito, gnome-lijn, Stellet, Singulord), gallant-cannon (Glyptitan, Krassault, Skinguin, Dundragoon), confident-shannon (pitahaya-lijn, steenjaguar-lijn), blissful-goodall (Blasphlamous), beautiful-shannon (Bootoo, poedelmot-lijn), magical-sagan (Supernyx).
 - Conflicten: changelogsecties van alle branches behouden; `WACHTRIJ.md` opnieuw gegenereerd; ICOON_WERKWIJZE §0: regels van parallelle gesprekken samengevoegd en doorgenummerd (37 effen vlakken, 38 kleurreparaties na f1, 39 ogen nalopen vóór het vel, 40 oog "OK" kan toch geen goed oog zijn; in de branch van gesprek 10 heette 40 nog 39).
 - Wachtrij: 107 van 137 af.
+
+### [v0.0.1090] - Icoon: Glyptot af; Hitmongroove-verhoudingen (17 dec)
+- Jordi: "Glyptot linksonder moet het witte oog omringd worden deels met zwart, dan is die goed" → m6 = m5 f00 + 2 fixes in 15 rechts en onder de glans (waar het model zwart heeft) → `glyptodon/fase1/icoon/af/`. ICOON_WERKWIJZE §0 nr. 40. Vel `icoon_pijplijn/vel_glyptot_m6_17dec.png`.
+- Jordi: "bij hitmongroove klopt het helemaal niet de verhoudingen" → §0 nr. 41. Het icoon is 31 px hoog, de wachtrij vraagt 24 (C5 gemist); gevraagd wat er precies niet klopt.
+
+### [v0.0.1091] - Icoon Hitmongroove opnieuw (17 dec)
+- Jordi: "Begin gewoon opnieuw". Front als model, één uniforme factor naar de wachtrijhoogte 24 via `o_naar_icoon.py`: n1 (verdikt, 25 px) en n2 (24 px). Keurder: geen kandidaat (hoofd wordt een platte wig, ogen zonder wit, geen mond). De oogvakreparatie gaf geen verschil. Alle versies (m1 en n1–n2) op `icoon_pijplijn/vel_hitmongroove_opnieuw_17dec.png`.
+
+### [v0.0.1092] - Icoon: Hitmongroove af (17 dec)
+- Jordi: "M1 f11, de nieuwe zijn nog slechter" → Hitmongroove m1 f11 in `hitmontop_evo/icoon/af/`. Les in ICOON_WERKWIJZE §0 nr. 41: verkleinen van de front met een factor boven 2 kost het gezicht; de exacte 2×-reductie blijft de route. Gesprek 10 is af (alle zes soorten).

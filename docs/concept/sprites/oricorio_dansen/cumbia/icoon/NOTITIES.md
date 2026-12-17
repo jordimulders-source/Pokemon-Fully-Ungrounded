@@ -5,3 +5,4 @@
 - Rondes (configs `m<n>.json`, alle rasterfasen in `m<n>/`):
   - m1 pal3: blauw 6/5/4, wit 3, bloem 10/9, rood 8, roze 7
 - Keurder 17 dec: kandidaat m1 f10.
+- Jordi 17 dec: "Cumbria 3e van links" -> m1 f10 in af/.

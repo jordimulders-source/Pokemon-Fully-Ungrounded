@@ -1,0 +1,33 @@
+{
+ "model": "docs/concept/sprites/oricorio_dansen/tango/af/tango.png",
+ "uit": "docs/concept/sprites/oricorio_dansen/tango/icoon/m1",
+ "ogen": [
+  [
+   30,
+   12,
+   34,
+   17,
+   "glans"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 3,
+  "pal_reden": "pal3: lijf blauwgrijs 5/4, schaduw 15, franje rood 8, snavel/poten roze 7, lijn 15",
+  "vast": {
+   "252,252,252": 3,
+   "255,166,181": 7,
+   "191,105,120": 7,
+   "120,128,160": 5,
+   "216,76,100": 8,
+   "92,100,132": 5,
+   "168,40,72": 8,
+   "115,63,72": 15,
+   "58,64,92": 4,
+   "100,22,62": 8,
+   "34,38,60": 15,
+   "16,16,28": 15
+  }
+ },
+ "oy": 0,
+ "ox": 0
+}

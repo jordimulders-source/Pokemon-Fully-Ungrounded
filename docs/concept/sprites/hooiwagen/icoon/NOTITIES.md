@@ -9,3 +9,4 @@
 - Valt weg: de rode binnenkleur van de dunne poten (2 px in het model) wordt lijn.
 - Rondes: f1–f6; f4–f6 nagelopen. Max 5 rondes overschreden → vastgelopen, Jordi beslist op het vel.
 - 17 dec: vastgelopen. Jordi: "de rest is gewoon niet goed", "Harvestilt is nog steeds te plat". Volgende stap: ander model, Jordi beslist.
+- 17 dec: Jordi: "Laat ze voorlopig liggen".

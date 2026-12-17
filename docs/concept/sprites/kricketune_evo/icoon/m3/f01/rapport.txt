@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/kricketune_evo/af/krickestro.png 29x32 oy0 ox1 pal2 (pal2: rood 10 met schaduw 13 (donkerrood) en binnenlijn 15, grijs 1/14/15, wit 3/2, oog 14 met glans 3)

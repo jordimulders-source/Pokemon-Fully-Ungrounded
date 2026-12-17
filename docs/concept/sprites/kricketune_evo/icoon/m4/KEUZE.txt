@@ -1,0 +1,4 @@
+gekozen fase oy0 ox1
+oy0 ox0: vak0 glans WEG (4 px), vak1 glans OK (4 px)
+oy0 ox1: vak0 glans OK (2 px), vak1 glans OK (4 px)
+oy1 ox1: vak0 glans WEG (2 px), vak1 glans OK (4 px)

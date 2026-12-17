@@ -1,0 +1,39 @@
+{
+ "model": "docs/concept/sprites/kricketune_evo/af/krickestro.png",
+ "uit": "docs/concept/sprites/kricketune_evo/icoon/m3",
+ "ogen": [
+  [
+   25,
+   14,
+   27,
+   17,
+   "glans"
+  ],
+  [
+   32,
+   14,
+   35,
+   17,
+   "glans"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 2,
+  "pal_reden": "pal2: rood 10 met schaduw 13 (donkerrood) en binnenlijn 15, grijs 1/14/15, wit 3/2, oog 14 met glans 3",
+  "vast": {
+   "248,248,248": 3,
+   "184,160,168": 2,
+   "228,98,84": 10,
+   "204,68,60": 10,
+   "176,54,50": 13,
+   "106,31,31": 15,
+   "104,98,118": 1,
+   "74,70,86": 1,
+   "82,74,65": 14,
+   "52,48,62": 14,
+   "16,16,16": 15
+  }
+ },
+ "oy": 0,
+ "ox": 0
+}

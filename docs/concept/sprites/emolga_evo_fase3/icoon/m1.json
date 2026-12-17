@@ -1,0 +1,40 @@
+{
+ "model": "docs/concept/sprites/emolga_evo_fase3/af/fruitvampier.png",
+ "uit": "docs/concept/sprites/emolga_evo_fase3/icoon/m1",
+ "ogen": [
+  [
+   21,
+   44,
+   23,
+   48,
+   "glans"
+  ],
+  [
+   27,
+   44,
+   31,
+   48,
+   "glans"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 2,
+  "pal_reden": "pal2 zoals Emolga: vleugels/kap 1/14 met lijn 15, oogvlek 1, wit 3/2, geel 9/8",
+  "vast": {
+   "240,246,250": 3,
+   "180,194,208": 2,
+   "140,152,172": 2,
+   "248,220,80": 9,
+   "224,184,40": 8,
+   "184,140,24": 8,
+   "106,126,150": 1,
+   "98,96,114": 1,
+   "64,78,98": 14,
+   "64,64,82": 1,
+   "38,38,52": 14,
+   "16,16,24": 15
+  }
+ },
+ "oy": 0,
+ "ox": 0
+}

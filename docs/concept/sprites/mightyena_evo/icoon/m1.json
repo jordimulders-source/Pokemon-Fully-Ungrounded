@@ -1,0 +1,46 @@
+{
+ "model": "docs/concept/sprites/mightyena_evo/af/alphyena.png",
+ "uit": "docs/concept/sprites/mightyena_evo/icoon/m1",
+ "ogen": [
+  [
+   2,
+   15,
+   4,
+   17,
+   "pupil",
+   [
+    "216,48,40"
+   ]
+  ],
+  [
+   10,
+   15,
+   14,
+   17,
+   "pupil",
+   [
+    "216,48,40"
+   ]
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 2,
+  "pal_reden": "pal2 zoals Mightyena: lijf 2/1, manen 1/14 met lijn 15, oog geel 9 + rood 10, tong 10, tanden 3",
+  "vast": {
+   "248,248,248": 3,
+   "248,208,64": 9,
+   "200,200,212": 2,
+   "164,162,178": 2,
+   "128,124,146": 1,
+   "100,106,132": 1,
+   "66,70,92": 14,
+   "40,40,54": 14,
+   "16,16,24": 15,
+   "216,48,40": 10,
+   "160,92,96": 10,
+   "88,36,40": 15
+  }
+ },
+ "oy": 0,
+ "ox": 0
+}

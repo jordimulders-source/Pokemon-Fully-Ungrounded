@@ -1,14 +1,7 @@
-# Icoon Alphyena (route 2, batch C)
-
-- **Status:** af (`af/icon.png`); eigen cijfer 6.
-- **Palet:** pal2 (zoals Mightyena). Manen donker → 14 met 15 als rand (zoals het Mightyena-icoon), lijf 5→1 schaduw, 6/7→2; ogen geel 9 / rood 10; bek 12→rood 10, tanden wit. `.iconPalIndex = 2`.
-- **Factor:** schrappen met één factor in beide richtingen (doelhoogte uit de fronthoogte), fase [0.5, 0.5]. Frame 2: omlaag.
-- **Ogen:** ogen 1-op-1: ver oog [15,1,2,3], nabij oog [15,11,2,3].
-- **Pixelfixes:** geen handmatige.
-- **Check:** 12/17
-- **Rondes:** r1 auto (pal2), r2 eigen ladder (ogen paars: indexfout), r3 ogen geel/rood, r4 donkere rand dicht = af.
-- Config: `config.json` (bouwen: `icoon_proefrit/batch_c_bouw.sh mightyena_evo/icoon <naam>`).
-
-## Werkwijze (batch C, 28 nov)
-Route 2: `icoon_proefrit/route2.py` + eigen naloop `icoon_proefrit/batch_c_naloop.py` (via `batch_c_bouw.sh <icoonmap> <naam>`): omlijning dicht ook voor donkere tinten (index 14) aan de buitenrand, frame 2 opnieuw, en optioneel een deel (kop) apart schrappen en als geheel plaatsen. Niets getekend; geen handmatige pixelfixes (alle ingrepen automatisch: los weg, spikkel, omlijning dicht, oog 1-op-1).
-Check-NEE die bij alle route 2-iconen terugkomt: "omlijning boven donkerder dan onder" (overal index 15, zoals Shuppetto/Pincurchin), "frame 2 10-50% anders" (frame 2 = alleen schuiven, zoals de goedgekeurde voorbeelden), hoekig/rond (komt uit het schrappen, niets rond getekend).
+# Icoon Alphyena (Mightyena-evolutie) (17 dec, gesprek 11)
+- Route: front als model (ICOON_WERKWIJZE §0 nr. 28/32). Model = `mightyena_evo/af/alphyena.png`.
+- Onmisbare kenmerken (SPEC/front): hyenakop met open bek (witte hoektanden, rode tong), geel oogwit met rode pupil (zoals Mightyena), zwarte manen over nek en rug, grijs gevlekt lijf op vier poten.
+- Gezichtstabel: oog `pupil` [2,15,4,17] en [10,15,14,17], pupilkleur rood (216,48,40); open mouth: geen vak (§3). Oogvertaling: Mightyena-icoon = 1 rode + 1 gele pixel.
+- Wegvallen: kleine vlekjes kunnen samenvallen.
+- Rondes (configs `m<n>.json`, alle rasterfasen in `m<n>/`):
+  - m1 pal2 (zoals Mightyena): lijf 2/1, manen 1/14 met lijn 15 (manen niet op 15: dan effen zwart), oog geel 9 + rood 10, tong 10, tanden 3

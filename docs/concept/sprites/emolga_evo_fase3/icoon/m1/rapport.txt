@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/emolga_evo_fase3/af/fruitvampier.png 14x32 oy1 ox1 pal2 (pal2 zoals Emolga: vleugels/kap 1/14 met lijn 15, oogvlek 1, wit 3/2, geel 9/8)

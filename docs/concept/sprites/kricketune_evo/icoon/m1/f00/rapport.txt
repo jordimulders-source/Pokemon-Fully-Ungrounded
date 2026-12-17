@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/kricketune_evo/af/krickestro.png 28x32 oy0 ox0 pal0 (pal0: rood 10/6/6 met binnenlijn 15, grijs 1/14/15, wit 3/2, oog 14 met glans 3)

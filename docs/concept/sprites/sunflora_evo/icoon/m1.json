@@ -1,0 +1,42 @@
+{
+ "model": "docs/concept/sprites/sunflora_evo/af/sunflora_evo.png",
+ "uit": "docs/concept/sprites/sunflora_evo/icoon/m1",
+ "ogen": [
+  [
+   20,
+   25,
+   24,
+   27,
+   "donker"
+  ],
+  [
+   30,
+   25,
+   35,
+   27,
+   "donker"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 3,
+  "pal_reden": "pal3: geel 11/10/9, oranje 13 met 8, navy 5/4/15, mond 8 met binnenkant 7, blad 12/14",
+  "vast": {
+   "248,232,160": 11,
+   "240,196,80": 10,
+   "176,128,40": 9,
+   "224,128,48": 13,
+   "136,72,32": 8,
+   "208,112,80": 7,
+   "64,72,128": 5,
+   "40,48,96": 4,
+   "24,26,56": 15,
+   "16,16,24": 15,
+   "126,190,92": 12,
+   "86,150,66": 12,
+   "56,110,52": 14,
+   "36,70,40": 14
+  }
+ },
+ "oy": 0,
+ "ox": 0
+}

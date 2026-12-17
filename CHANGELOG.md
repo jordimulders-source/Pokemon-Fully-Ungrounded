@@ -4612,3 +4612,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Merge van `main` (Curiqui en Sunperor af in een ander gesprek) en van het iconenwerk achterin de lijst (happy-planck); mijn §0-regel "front is het model" staat nu als nr. 29 naast nr. 28.
 - Jordi op de rondesvellen: "Bandolingo linksboven" (f1 oy0 ox0), "Coathief ook de rood omlijnde" (f1 oy0 ox0), "Vigiloot 2e van links grijs" (f2 oy0 ox1), "Moonkey meest rechtse" (f1 oy1 ox1) → `icoon/af/`.
 - Nocticue: "2e van links, maar moet betere binnenlijnen, zoals andere sprites uit andere gens" → f3–f5 met meer lijnen (lijn_min 1, lijn_L 35, beide); vel `icoon_pijplijn/rondes_nocticue_17dec.png`.
+
+### [v0.0.1067] - Icoon: Nocticue af (17 dec)
+- Jordi op het rondesvel: "2e van boven links perfect" → ronde f2 (front als model, pal2), fase oy0 ox0, in `nachtaap/icoon/af/`. De rondes f3–f5 met meer binnenlijnen zijn niet gekozen. Wachtrij: 53 van 137 af.

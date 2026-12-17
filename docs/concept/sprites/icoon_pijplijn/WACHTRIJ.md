@@ -1,6 +1,6 @@
 # Wachtrij iconen (gegenereerd door `wachtrij.py`; opnieuw draaien na elk afgerond gesprek)
 
-137 soorten; af: 52; open: 85 in 17 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
+137 soorten; af: 53; open: 84 in 17 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
 
 | Gesprek | Nr | Lijn | Soort | Front | Front h | Icoon h | Vorm | Route | Houding | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -10,6 +10,7 @@
 | – | 3 | Olinguito-lijn | Bandolingo | `olinguito_v2/af/olinguito.png` | 60 | 24 | slank (0.45) | kijkhoek: viervoeter | zelfde | af |
 | – | 4 | Olinguito-lijn | Coathief | `coathief/af/coathief.png` | 62 | 24 | slank (0.39) | kijkhoek: viervoeter | zelfde | af |
 | – | 5 | Olinguito-lijn | Vigiloot | `wasbeer/af/wasbeer.png` | 61 | 24 | slank (0.52) | kijkhoek: rechtop | zelfde | af |
+| – | 6 | Nachtaap-lijn | Nocticue | `nachtaap/af/nachtaap.png` | 36 | 18 | massief (0.60) | kijkhoek: liggend | zelfde | af |
 | – | 7 | Nachtaap-lijn | Moonkey | `nachtaap_evo/af/nachtaap_evo.png` | 54 | 22 | slank (0.45) | kijkhoek: viervoeter | zelfde | af |
 | – | 8 | Nachtaap-lijn | Curiqui | `nachtaap_fase3/af/nachtaap_fase3.png` | 59 | 23 | slank (0.50) | kijkhoek: zwevend (model vast) | zelfde | af |
 | – | 9 | Cavia-lijn | Cuyby | `cuyby/ronde4/anim_front.png` | 33 | 17 | massief (0.78) | kijkhoek (geen fiche) | rond | af |
@@ -56,7 +57,6 @@
 | – | 131 | Regi's | Regiaqua | `regiaqua/af/regiaqua.png` | 50 | 22 | massief (0.58) | front | voorwerp | af |
 | – | 132 | Regi's | Regicosmo | `regicosmo/af/regicosmo.png` | 46 | 21 | slank (0.49) | front | voorwerp | af |
 | – | 135 | Pacha-kwartet | Yakuray | `uku_pacha/af/uku_pacha.png` | 62 | 24 | massief (0.62) | kijkhoek: slang (model vast) | zelfde | af |
-| 2 | 6 | Nachtaap-lijn | Nocticue | `nachtaap/af/nachtaap.png` | 36 | 18 | massief (0.60) | kijkhoek: liggend | zelfde | open |
 | 2 | 11 | Langpootmug-lijn | Tillegs | `langpootmug/af/langpootmug.png` | 48 | 21 | slank (0.49) | kijkhoek (geen fiche) | zelfde | open |
 | 2 | 12 | Langpootmug-lijn | Harvestilt | `hooiwagen/af/hooiwagen.png` | 51 | 22 | slank (0.36) | kijkhoek (geen fiche) | zelfde | open |
 | 2 | 13 | Koningstiran-lijn | Kiskiddo | `hatun_runa/af/hatun_runa.png` | 43 | 20 | slank (0.47) | kijkhoek: liggend | zelfde | open |

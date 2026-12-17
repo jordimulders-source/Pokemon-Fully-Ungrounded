@@ -42,6 +42,7 @@ Meettool: `python3 tools/grounded/kreten/analyse.py [naam ...]`.
 
 ## Jordi (17 dec)
 - Over punt 1 van het voorstel: "1 is niet mogelijk", "Ja ik heb geen bronmateriaal". Grondstof aanleveren door Jordi valt af.
+- Jordi: "Daarnaast zijn ze vgm ook niet op bronnen gebaseerd" (over de echte kreten). Klopt met de meting: Gen 1–3 zijn synthese (Game Boy-geluidschip, korrelig, veel ruis); latere kreten zijn sounddesign, geen herkenbare dierenopnames.
 
 ## Open vragen voor Jordi
 - Welke grondstof: echte dierengeluiden (B), AI-geluid (C), eigen stem (D), of gemengd?

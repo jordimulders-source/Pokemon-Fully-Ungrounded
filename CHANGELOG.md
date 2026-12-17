@@ -4806,3 +4806,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Impyre en Blasphlamous met de front als model (§0 nr. 28, 32, 34), NOTITIES, gezichtstabel per soort (Impyre wit oog met pupil zoals Mankey/Sneasel, Blasphlamous rood oog in zwart zoals Absol/Houndoom), pal5 met nagelopen kleurtabel.
 - Impyre m1 (ogen pupil: linkeroog weg), m2 (ogen gf), m3 (links gf). Blasphlamous m1 (lijf effen in lijnkleur, hoorns weg), m2 (lijf geen lijn), m3 (+ hoorns 6/14).
 - Keurder: kandidaten Impyre m2 f00/f01/f11 en m3 f01; Blasphlamous m3 f00/f01/f11. Alle rondes en fasen: `icoon_pijplijn/rondes_vuurduivel_17dec.png`; Jordi kiest.
+
+### [v0.0.1089] - Icoon: Blasphlamous af (17 dec)
+- Jordi: "Blasphlamous rechtsonder" → m3 f11 in `vuurduivel_fase2/icoon/af/` (config + BRON.md).

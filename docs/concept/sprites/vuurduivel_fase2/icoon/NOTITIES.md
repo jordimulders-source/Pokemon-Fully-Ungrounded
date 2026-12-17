@@ -10,3 +10,4 @@
   - m2: 46,44,44 geen lijn → lijf 2/1/14; poten 7/6, hoorns 6. Hoorns bleven lijnkleur (50,40,34 telt als lijn).
   - m3: = m2 + 50,40,34 geen lijn op 14 → hoorns 6/14 met lijn 15.
 - Keurder 17 dec: kandidaten m3 f01 (6,5), m3 f00, m3 f11; m3 f10 mond weg; m1 effen lijf, m2 hoorns effen. Oog = 1-2 rode px in de kleur van de manen; icoon 29-30 px hoog (exacte 2× van 58 px). Alle versies: `icoon_pijplijn/rondes_vuurduivel_17dec.png`; Jordi kiest.
+- Jordi 17 dec: "Blasphlamous rechtsonder" -> m3 f11 in af/.

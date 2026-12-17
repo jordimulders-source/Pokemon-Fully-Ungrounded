@@ -4901,3 +4901,8 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Af in `icoon/af/` (icon.png 32×64, icon_anim.gif, config, BRON.md): Bootoo m1 f01 (pal2), Lanymph m3 f00 (pal5), Pupoodle m3 f10 (pal2), Purrpillar m1 f00 (pal2). Wachtrij: 81 van 137 af.
 ### [v0.0.1084] - Icoon: Supernyx af; ster-pseudo-lijn klaar (17 dec)
 - Jordi: "M3 f10" → Supernyx m3 f10 in `icoon/af/`. Daarmee hebben Stellet, Supernyx en Singulord alle drie een icoon. WACHTRIJ: 80 van 137 af.
+
+### [v0.0.1090] - Iconen: alle afgeronde iconen samen in main (17 dec)
+- Jordi: "En al het andere dat af is". Samengevoegd: lucid-pascal (Buzzquito, gnome-lijn, Stellet, Singulord), gallant-cannon (Glyptitan, Krassault, Skinguin, Dundragoon), confident-shannon (pitahaya-lijn, steenjaguar-lijn), blissful-goodall (Blasphlamous), beautiful-shannon (Bootoo, poedelmot-lijn), magical-sagan (Supernyx).
+- Conflicten: changelogsecties van alle branches behouden; `WACHTRIJ.md` opnieuw gegenereerd; ICOON_WERKWIJZE §0: regels van parallelle gesprekken samengevoegd en doorgenummerd (37 effen vlakken, 38 kleurreparaties na f1, 39 ogen nalopen vóór het vel, 40 oog "OK" kan toch geen goed oog zijn; in de branch van gesprek 10 heette 40 nog 39).
+- Wachtrij: 107 van 137 af.

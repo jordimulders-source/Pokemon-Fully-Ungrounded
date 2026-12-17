@@ -1,0 +1,42 @@
+{
+ "model": "docs/concept/sprites/ster_pseudo/fase3_zwart_gat/af/zwart_gat.png",
+ "uit": "docs/concept/sprites/ster_pseudo/fase3_zwart_gat/icoon/m2",
+ "ogen": [
+  [
+   17,
+   22,
+   20,
+   26,
+   "licht"
+  ],
+  [
+   11,
+   23,
+   13,
+   25,
+   "licht"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 3,
+  "pal_reden": "pal3: lijf/scherven donkerblauw 4 met licht 5/6, kern en lijn 15, spiraal 6/3, oranje 13 > 8 > 15",
+  "vast": {
+   "226,246,250": 3,
+   "158,198,222": 6,
+   "240,146,70": 13,
+   "196,98,40": 8,
+   "112,48,24": 15,
+   "126,150,192": 6,
+   "88,120,156": 5,
+   "76,96,140": 5,
+   "48,60,94": 5,
+   "30,36,58": 4,
+   "10,10,18": 15
+  }
+ },
+ "oy": 0,
+ "ox": 0,
+ "geen_lijn": [
+  "30,36,58"
+ ]
+}

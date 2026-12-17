@@ -32,9 +32,16 @@
 | – | 33 | Spooktrein-lijn | Wagogogon | `spooktrein_fase2/af/spooktrein_fase2.png` | 63 | 25 | massief (0.62) | front | zelfde | af |
 | – | 34 | Spooktrein-lijn | Hexpress | `spooktrein_fase3/af/spooktrein.png` | 64 | 25 | massief (0.63) | kijkhoek (geen fiche) | zelfde | af |
 | – | 41 | Mate-lijn | Rowmate | `mate_fase2/af/mate2.png` | 48 | 21 | massief (0.60) | front | zelfde | af |
+| – | 46 | Gnome-lijn | Gnomini | `gnomini/af/gnomini.png` | 41 | 20 | massief (0.68) | kijkhoek: rechtop | draai | af |
+| – | 47 | Gnome-lijn | Gnomad | `gnomad/af/gnomad.png` | 50 | 22 | massief (0.55) | kijkhoek: rechtop | draai | af |
+| – | 48 | Gnome-lijn | Gnometrotter (Rock) | `gnometrotter_rock/af/gnometrotter_rock.png` | 60 | 24 | massief (0.56) | kijkhoek: rechtop | zelfde | af |
+| – | 49 | Gnome-lijn | Gnometrotter (Ice) | `gnometrotter_ice/af/gnometrotter_ice.png` | 60 | 24 | massief (0.56) | kijkhoek: rechtop | zelfde | af |
+| – | 50 | Gnome-lijn | Gnometrotter (Grass) | `gnometrotter_grass/af/gnometrotter_grass.png` | 64 | 25 | massief (1.00) | kijkhoek: rechtop | zelfde | af |
 | – | 51 | Satelliet-lijn | Sputnot | `satelliet_lijn/fase1/af/satelliet_fase1.png` | 41 | 20 | slank (0.52) | front | voorwerp | af |
 | – | 52 | Satelliet-lijn | Orbiwatch | `satelliet_fase2/af/satelliet.png` | 48 | 21 | slank (0.52) | front | zelfde | af |
 | – | 53 | Satelliet-lijn | Cosmodome | `satelliet_fase3/af/ruimtestation.png` | 44 | 21 | slank (0.47) | front | zelfde | af |
+| – | 54 | Ster-pseudo | Stellet | `ster_pseudo/fase1_ster/af/ster.png` | 36 | 18 | massief (0.57) | kijkhoek (geen fiche) | zelfde | af |
+| – | 56 | Ster-pseudo | Singulord | `ster_pseudo/fase3_zwart_gat/af/zwart_gat.png` | 59 | 23 | slank (0.36) | kijkhoek (geen fiche) | zelfde | af |
 | – | 58 | Capibara-lijn | Capykart | `capykart/af/capykart.png` | 61 | 24 | massief (0.61) | front | zelfde | af |
 | – | 59 | Huacasa | Huacasa | `tempel/af/tempel.png` | 60 | 24 | massief (0.66) | front | zelfde | af |
 | – | 62 | Impala-lijn | Kudoro | `impala_lijn/kudu/af/kudu.png` | 64 | 25 | slank (0.42) | kijkhoek: viervoeter (model vast) | zelfde | af |
@@ -101,14 +108,7 @@
 | 4 | 43 | Vlieg-lijn | Buzzquito | `vlieglijn_fase2/af/mug.png` | 63 | 25 | slank (0.39) | kijkhoek: zwevend | zelfde | open |
 | 5 | 44 | Vuurduivel-lijn | Impyre | `vuurduivel_fase1/af/vuurduivel.png` | 50 | 22 | slank (0.49) | kijkhoek: rechtop | zelfde | open |
 | 5 | 45 | Vuurduivel-lijn | Blasphlamous | `vuurduivel_fase2/af/vuurduivel2.png` | 58 | 23 | massief (0.61) | kijkhoek: rechtop | zelfde | open |
-| 6 | 46 | Gnome-lijn | Gnomini | `gnomini/af/gnomini.png` | 41 | 20 | massief (0.68) | kijkhoek: rechtop | draai | open |
-| 6 | 47 | Gnome-lijn | Gnomad | `gnomad/af/gnomad.png` | 50 | 22 | massief (0.55) | kijkhoek: rechtop | draai | open |
-| 6 | 48 | Gnome-lijn | Gnometrotter (Rock) | `gnometrotter_rock/af/gnometrotter_rock.png` | 60 | 24 | massief (0.56) | kijkhoek: rechtop | zelfde | open |
-| 6 | 49 | Gnome-lijn | Gnometrotter (Ice) | `gnometrotter_ice/af/gnometrotter_ice.png` | 60 | 24 | massief (0.56) | kijkhoek: rechtop | zelfde | open |
-| 6 | 50 | Gnome-lijn | Gnometrotter (Grass) | `gnometrotter_grass/af/gnometrotter_grass.png` | 64 | 25 | massief (1.00) | kijkhoek: rechtop | zelfde | open |
-| 7 | 54 | Ster-pseudo | Stellet | `ster_pseudo/fase1_ster/af/ster.png` | 36 | 18 | massief (0.57) | kijkhoek (geen fiche) | zelfde | open |
 | 7 | 55 | Ster-pseudo | Supernyx | `ster_pseudo/fase2_supernova/af/supernova.png` | 44 | 21 | slank (0.42) | kijkhoek (geen fiche) | zelfde | open |
-| 7 | 56 | Ster-pseudo | Singulord | `ster_pseudo/fase3_zwart_gat/af/zwart_gat.png` | 59 | 23 | slank (0.36) | kijkhoek (geen fiche) | zelfde | open |
 | 7 | 57 | Capibara-lijn | Capybarrel | `capybarrel/af/capybarrel.png` | 34 | 18 | massief (0.66) | kijkhoek: viervoeter | zelfde | open |
 | 7 | 60 | Impala-lijn | Hornlet | `impala_lijn/dikdik/af/dikdik.png` | 52 | 22 | slank (0.51) | kijkhoek: viervoeter | zelfde | open |
 | 7 | 61 | Impala-lijn | Impalar | `impala_lijn/impala/af/impala.png` | 63 | 25 | slank (0.40) | kijkhoek: viervoeter | zelfde | open |

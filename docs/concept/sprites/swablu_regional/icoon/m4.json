@@ -1,0 +1,33 @@
+{
+ "model": "docs/concept/sprites/swablu_regional/af/swablu.png",
+ "uit": "docs/concept/sprites/swablu_regional/icoon/m4",
+ "ogen": [
+  [
+   27,
+   27,
+   30,
+   30,
+   "glans"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 3,
+  "pal_reden": "pal3: wolk 3/2/1, vogel 6/5/4, bliksem 10/9, alleen echte lijnen 14",
+  "vast": {
+   "250,251,253": 3,
+   "214,220,230": 3,
+   "210,216,228": 3,
+   "164,176,192": 2,
+   "126,138,156": 2,
+   "96,108,126": 2,
+   "68,78,96": 1,
+   "150,174,194": 6,
+   "106,130,152": 6,
+   "68,90,110": 5,
+   "46,60,78": 4,
+   "248,214,64": 10,
+   "200,158,40": 9,
+   "13,17,24": 14
+  }
+ }
+}

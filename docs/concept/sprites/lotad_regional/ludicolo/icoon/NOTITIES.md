@@ -22,3 +22,4 @@ Check-NEE die bij alle route 2-iconen terugkomt: "omlijning boven donkerder dan 
   - m2 pal5: kleurtabel, rood 13/10, poncho bruin 6
   - m3 pal5: rood alleen 10 (m1/m2 gaven oranje vlekken), poncho 5/4
 - Keurder 17 dec: kandidaat m3 f00 (snavel valt weg).
+- 17 dec, na "effen vlakken zijn nooit goed": rondes met een ladder per deel (v2: donkere tinten als binnenlijn 14, lijn_L 30; v3: alleen echte lijnen 14, donkere tinten op de donkerste trede). Keurder v2: niet effen meer, maar 19-46% index 14 als ruis; configs en reden in m<n>.json. Alle versies op `icoon_pijplijn/vel_jordi_achteraan2_17dec_c/d/e.png`.

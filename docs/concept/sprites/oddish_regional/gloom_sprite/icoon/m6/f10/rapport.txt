@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/oddish_regional/gloom_sprite/af/gloom.png 21x22 oy1 ox0 pal0 (pal0: lijf 10/6, lava 5/7/6, bladeren 4/1, steen 1/14, alleen echte lijnen 14)

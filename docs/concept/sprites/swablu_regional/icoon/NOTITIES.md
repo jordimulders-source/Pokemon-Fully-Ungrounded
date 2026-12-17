@@ -21,3 +21,4 @@ Check-NEE die bij alle route 2-iconen terugkomt: "omlijning boven donkerder dan 
   - m1 pal3: wolk grijs 2/1/14, vogel 6/5/4, bliksem 10/9
 - m2 (oogvak strak [28,27,30,30]) gaf 0-2 px verschil met m1: niet getoond.
 - Keurder 17 dec: geen kandidaat; gele bliksem valt weg, oog leest als 2 witte pixels.
+- 17 dec, na "effen vlakken zijn nooit goed": rondes met een ladder per deel (v2: donkere tinten als binnenlijn 14, lijn_L 30; v3: alleen echte lijnen 14, donkere tinten op de donkerste trede). Keurder v2: niet effen meer, maar 19-46% index 14 als ruis; configs en reden in m<n>.json. Alle versies op `icoon_pijplijn/vel_jordi_achteraan2_17dec_c/d/e.png`.

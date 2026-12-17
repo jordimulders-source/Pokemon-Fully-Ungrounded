@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/lotad_regional/ludicolo/af/ludicolo_gaucho.png 26x31 oy0 ox1 pal5 (pal5: alleen echte lijnen 14 (rand 15), rood 13/10 (donkere tinten op 10), poncho 8/4, gezicht 7/6)

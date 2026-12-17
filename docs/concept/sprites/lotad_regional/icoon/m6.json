@@ -1,0 +1,39 @@
+{
+ "model": "docs/concept/sprites/lotad_regional/af/lotad_gaucho.png",
+ "uit": "docs/concept/sprites/lotad_regional/icoon/m6",
+ "ogen": [
+  [
+   19,
+   40,
+   21,
+   42,
+   "gf"
+  ],
+  [
+   29,
+   40,
+   32,
+   42,
+   "gf"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5: alleen echte lijnen 14, hoed 13/10, poncho 7/6, gezicht 7; ogen gf",
+  "vast": {
+   "222,152,106": 13,
+   "192,118,80": 13,
+   "156,86,58": 10,
+   "108,52,34": 10,
+   "164,137,92": 7,
+   "124,104,74": 6,
+   "86,62,44": 6,
+   "232,204,124": 7,
+   "223,195,127": 7,
+   "228,180,156": 7,
+   "180,150,86": 7,
+   "255,255,255": 3,
+   "20,16,18": 14
+  }
+ }
+}

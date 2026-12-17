@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/oddish_regional/vileplume_sprite/af/vileplume_regional.png 29x32 oy1 ox1 pal0 (pal0: bloem 7/6 in ladder, lijf 3/2/1, binnenlijnen 14 (zoals Game Freak), rand 15)

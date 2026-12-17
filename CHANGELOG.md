@@ -4671,3 +4671,8 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1081] - Iconen: Oricorio samba af; effen vlakken nooit goed (17 dec)
 - Oricorio samba: m1 f01 in `icoon/af/` (Jordi: "Samba m1 bedoel ik", "Ja"). WACHTRIJ: 68 van 137 af.
 - Nieuwe hoofdregel bovenaan ICOON_WERKWIJZE en in CLAUDE.md (Jordi: "maak als een van de belangrijkste regels dat effen vlakken gewoon nooit goed zijn").
+
+### [v0.0.1082] - Iconen: zeven soorten opnieuw, zonder effen vlakken (17 dec)
+- Ludicolo, Lombre, Lotad, Altaria, Swablu, Gloom en Vileplume opnieuw (Jordi: "Doe allemaal meteen"). Per deel een ladder van 2–3 tonen, verdeeld naar het aantal pixels per tint (`v2.py`-aanpak in de configs). Ronde v2: donkere tinten als binnenlijn 14. De keurder vond dat niet meer effen, maar wel ruis (19–46 % index 14, officieel mediaan 14 %). Ronde v3: alleen echte lijnen 14.
+- Meting tegen 995 officiële iconen: grootste vlak van één kleur mediaan 10 %, p90 22 % van het icoon (vorige afgekeurde ronde: Vileplume m2 49 %, nu 6–11 %).
+- Alle versies op `icoon_pijplijn/vel_jordi_achteraan2_17dec_c.png`, `_d.png` en `_e.png`.

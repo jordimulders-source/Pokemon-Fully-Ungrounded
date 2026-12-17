@@ -1,0 +1,40 @@
+{
+ "model": "docs/concept/sprites/swablu_regional/altaria/af/altaria.png",
+ "uit": "docs/concept/sprites/swablu_regional/altaria/icoon/m5",
+ "ogen": [
+  [
+   22,
+   24,
+   23,
+   26,
+   "donker"
+  ],
+  [
+   30,
+   24,
+   32,
+   26,
+   "donker"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0: vogel paars 8/9, wolk 12/13/1, donkere wolk en lijnen 14",
+  "vast": {
+   "202,208,249": 8,
+   "160,166,239": 8,
+   "128,132,236": 8,
+   "94,98,210": 9,
+   "188,224,238": 12,
+   "144,205,223": 12,
+   "87,137,171": 13,
+   "50,82,116": 1,
+   "54,58,124": 14,
+   "36,34,92": 14,
+   "20,36,64": 14,
+   "7,12,30": 14,
+   "29,50,81": 14
+  }
+ },
+ "lijn_L": 30
+}

@@ -1,0 +1,36 @@
+{
+ "model": "docs/concept/sprites/poesrups/af/poesrups.png",
+ "uit": "docs/concept/sprites/poesrups/icoon/m1",
+ "kleurcfg": {
+  "pal": 2,
+  "pal_reden": "pal2 grijsladder: wit 3, licht 2, schaduw 1 (172/142 samen, genoeg schaduw §0 nr. 22), 14, lijn 15",
+  "vast": {
+   "246,244,234": 3,
+   "224,212,190": 2,
+   "200,186,162": 2,
+   "172,154,130": 1,
+   "142,124,106": 1,
+   "104,88,82": 14,
+   "52,40,36": 15,
+   "16,8,8": 15
+  }
+ },
+ "ogen": [
+  [
+   10,
+   54,
+   13,
+   57,
+   "pupil"
+  ],
+  [
+   15,
+   54,
+   18,
+   57,
+   "pupil"
+  ]
+ ],
+ "oy": 0,
+ "ox": 0
+}

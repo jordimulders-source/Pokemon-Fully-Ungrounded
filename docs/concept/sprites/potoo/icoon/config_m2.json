@@ -1,0 +1,40 @@
+{
+ "model": "docs/concept/sprites/potoo/af/potoo.png",
+ "uit": "docs/concept/sprites/potoo/icoon/m2",
+ "kleurcfg": {
+  "pal": 3,
+  "pal_reden": "pal3: lijf wit/grijs 3/2/1/14, gezichtsvlek blauw 6/5/4 (pal3 heeft een blauwe ladder)",
+  "vast": {
+   "250,250,248": 3,
+   "226,220,200": 3,
+   "194,189,177": 2,
+   "158,154,152": 2,
+   "126,124,132": 1,
+   "94,92,108": 14,
+   "52,50,70": 14,
+   "8,8,24": 15,
+   "104,136,182": 6,
+   "104,92,148": 5,
+   "60,74,134": 4,
+   "44,48,92": 4
+  }
+ },
+ "ogen": [
+  [
+   29,
+   4,
+   38,
+   13,
+   "glans"
+  ],
+  [
+   28,
+   13,
+   36,
+   17,
+   "donker"
+  ]
+ ],
+ "oy": 0,
+ "ox": 0
+}

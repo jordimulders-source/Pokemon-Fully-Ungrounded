@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/poesrups/af/poesrups.png 27x18 oy1 ox0 pal2 (pal2 grijsladder: wit 3, licht 2, schaduw 1 (172/142 samen, genoeg schaduw §0 nr. 22), 14, lijn 15)

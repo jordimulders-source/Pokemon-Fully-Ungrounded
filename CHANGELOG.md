@@ -4723,3 +4723,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1075] - Les: kleurreparaties kosten definitie (17 dec)
 - Jordi bevestigt f1 voor Gnometrotter Ice en Grass: "F1, want per f gaat er steeds meer definitie weg". Vastgelegd als ICOON_WERKWIJZE §0 nr. 35.
+
+### [v0.0.1082] - Iconen: Bootoo en de Lanymph-lijn, rondes voor Jordi (17 dec)
+- Merge van het iconenwerk uit youthful-dijkstra en youthful-johnson; ICOON_WERKWIJZE §0 hernummerd tot nr. 38 (na een samenvatting stoppen = 32, effen vlakken = 36, kleurreparaties na f1 = 38).
+- Bootoo, Lanymph, Pupoodle, Purrpillar: front als model (§0 nr. 33), stap 1–7 (NOTITIES, palet, kleurtabel, 4 fasen, eigen controle, keurder). Rondes: Bootoo m1 (pal2 paars) en m2 (pal3 blauw); Lanymph m1 (grijs), m2 (bruin, vlekken), m3 (oogvakken strak, glimlicht); Pupoodle m1–m3 (glans/pupil/gf); Purrpillar m1.
+- Keurder: kandidaten Bootoo m1 f01/f00, m2 f00/f01; Lanymph m1 f11 (m3 na de reparatie); Pupoodle en Purrpillar geen kandidaat (ogen/neus liggen in het model tegen de omtrek; beste Pupoodle m1 f10, Purrpillar f01).
+- Vel met alle rondes: `docs/concept/sprites/icoon_pijplijn/rondes_bootoo_lanymph_17dec.png`; buren: `buren_bootoo_lanymph_17dec.png`. Wacht op Jordi.

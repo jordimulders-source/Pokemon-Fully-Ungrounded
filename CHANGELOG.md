@@ -4991,3 +4991,8 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Ungrounded-teams als tegenstander (Jordi: Stadium-pool, 113 trainers): `tools/grounded/battle_sim_teams.py`, bron `src/data/battle_sim/ungrounded.party`; ontbrekende soorten vervangen door een vergelijkbare (types + BST), header bij elke build opnieuw uit de huidige data (Cosmic e.d. volgt vanzelf).
 - Getest in mGBA: menu, random gevecht, teambouwer, team tegen RED (vervangingen Roserade/Oricorio/Seismitoad), terug naar het menu na het gevecht. Hoofdgame bouwt ook.
 - Uitleg en volgende stappen: `docs/battle_sim/BATTLE_SIM.md`.
+
+### [v0.0.1095] - Battle sim: testgevecht van begin tot eind (17 dec)
+- Random Singles lv 100 helemaal uitgespeeld in mGBA (Garbodor, Pelipper, Espeon, Garchomp, Conkeldurr, Baxcalibur tegen Cooltrainer Sam): 5 wissels na flauwvallen, uitslag verloren, terug in het sim-menu met "Last battle: lost". Geen crash of assert; FU-mechanics (acid rain, Lager Lagoon, Cold Shoulder) werken.
+- Bevindingen (nog niet aangepast): na verlies "You gave ¥3000 to the winner…" (geld heeft in de sim geen nut); random sets geven onbruikbare moves (Belch zonder bes, statusmoves naast Assault Vest).
+- Testscript `tools/grounded/battle_sim_test.py`; overzicht `docs/battle_sim/testgevecht_17dec.png`.

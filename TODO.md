@@ -1,5 +1,10 @@
 # TODO – Pokémon Fully Ungrounded
 
+## Volgende prioriteit: battle simulator (Jordi, 17 dec)
+- Jordi: "De volgende prioriteit is een battle simulator maken in de engine met test fights, zodat we alle nieuwe pokemon in actie kunnen zien, hier is nog frame 2 en de backsprite voor nodig en daarnaast stats, movesets etc, aka het leuke werk".
+- Stand 17 dec: geen enkele nieuwe soort staat al in de code (geen `SPECIES_*`); fronts en iconen zijn af (137), ruggen alleen batch 01 (8 soorten, `graphics_proef/pakketten/batch_01/af/`), frame 2 deels (`graphics_proef/frame2/`), shiny's wachten.
+- Nodig: soorten in de code (species_info, graphics, kreet-plaatshouder), frame 2, rug, stats, types/abilities, movesets/learnsets, en een manier om test fights te starten.
+
 ## Fase 0: skelet (bezig)
 1. ~~Fork + repo opruimen~~ (bronbestanden weg, Ungrounded-docs naar `docs/ungrounded/`).
 2. ~~Spire, Battle Stadium en Battle Casino eruit~~ (v0.0.2).

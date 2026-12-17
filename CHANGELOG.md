@@ -4995,3 +4995,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Jordi: "Kadabra en alakazam 4. Rufflet 2. Harpiary 1" → Kadabra regional s4 f10, Alakazam regional s4 f11, Rufflet regional s2 f01, Harpiary s1 f01 in `icoon/af/` (config + BRON.md bijgewerkt).
 - Keurder (ter info): Kadabra s4 6,5; Alakazam s3 6,5 (s4 6); Rufflet s3 6,5 (s2 5); Harpiary s3 6,5 (s1 6).
 - Party-iconen: 137 van 137 af.
+
+### [v0.0.1097] - Stand van zaken: iconen voorlopig klaar, volgende prioriteit battle simulator (17 dec)
+- Jordi over de iconen: misschien later nog verder, voor nu genoeg.
+- Nieuwe prioriteit in `TODO.md` bovenaan: battle simulator met test fights voor alle nieuwe Pokémon (frame 2, rug, stats, movesets).

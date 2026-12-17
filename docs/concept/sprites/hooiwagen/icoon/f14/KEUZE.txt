@@ -1,0 +1,3 @@
+gekozen fase oy1 ox0  LET OP: niet elk gezichtsonderdeel is er; zie §3 (model of vak nalopen, niet tekenen)
+oy0 ox0: vak0 pupil WEG (4 px), vak1 pupil OK (6 px)
+oy1 ox0: vak0 pupil WEG (5 px), vak1 pupil OK (9 px)

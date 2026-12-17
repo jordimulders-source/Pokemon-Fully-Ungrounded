@@ -4659,3 +4659,4 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Kiskiddo f7/f8: het zwarte masker telde als lijn en slokte het oog op; masker nu 14 (`geen_lijn`), oog 15 met strak vak (`gf` / `pupil`).
 - Harvestilt f8–f13: rood lijf in drie tonen zoals Scizor/Krabby (pal0 10/6/14, pal5 13/10/14), ogen `gf` of `pupil`.
 - Picapau f1 (pal0) en f2 (pal3), Picaraio f1/f2 (pal0) met front als model, NOTITIES per soort. Vel: `icoon_pijplijn/vel_gesprek3_alle_rondes_17dec.png`; keurder loopt.
+- Keurder: Kiskiddo f7 (alle fasen) en f8 (f00, f10) kandidaat; Picapau f1/f2 alle fasen; Picaraio f1 f00/f01/f11; Harvestilt geen (plat of grijze vlek, linkeroog weg). Reparaties van de keurder: Harvestilt f14/f15 (rood 11/7/6, rechteroogvak breder), Picaraio f3 (vleugel 11/7/6). Alle versies op `vel_gesprek3_alle_rondes_17dec.png`; Jordi kiest.

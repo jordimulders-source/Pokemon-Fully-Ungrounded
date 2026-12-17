@@ -17,3 +17,4 @@
 - Poten: in het model 2 px (lijn + rood), dus in het icoon 1 px = rand 15; `lijn_min` 3 verandert dat niet. Valt onder "valt weg" (C1: dunne delen worden lijn, zoals Ariados-poten).
 - Ogen: f8/f9 `gf`, f10–f13 `pupil` op [21,15,24,19] en [27,15,30,19]. Linkeroog blijft in het script WEG (3×3 in het model).
 - Rondes f8 (pal0), f9 (pal5), f10/f11 (pupil), f12/f13 (+ schaduw 14). Vel: `icoon_pijplijn/vel_gesprek3_alle_rondes_17dec.png`.
+- Keurder (17 dec): f8–f11 plat + linkeroog weg; f12/f13 grijze vlek. Reparatie keurder: f14 (licht 11, linksboven 7, schaduw 6; rechteroogvak [27,15,31,19]), f15 (+ `oog_vrij` [20,14,32,20]). Linkeroog blijft in alle rondes WEG. Grens van 5 rondes ruim over: Jordi kiest op het vel.

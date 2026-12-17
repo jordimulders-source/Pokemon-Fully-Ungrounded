@@ -16,3 +16,4 @@
 - Gezichtstabel: oog zwart met witte glans, vak [24,27,29,32] `glans`. Rode wang: geen vak (gewone reductie). Snavel: geen vak.
 - Valt weg: de meeste crème vlekjes op de vleugel.
 - Palet: f1 pal0 (geel 5/4, vleugel bruin 7/6/14 zoals Pidgey), f2 pal3 (geel 11/10/12 in drie tonen, vleugel tan 9/14, wang 8).
+- Keurder (17 dec): f1 en f2 alle fasen kandidaat (f2 bleek, vleugel kaki). Geen reparatie.

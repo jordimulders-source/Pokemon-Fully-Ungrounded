@@ -1,0 +1,35 @@
+{
+ "model": "docs/concept/sprites/oricorio_dansen/samba/af/samba.png",
+ "uit": "docs/concept/sprites/oricorio_dansen/samba/icoon/m1",
+ "ogen": [
+  [
+   32,
+   27,
+   35,
+   31,
+   "glans"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 4,
+  "pal_reden": "pal4: tooi geel 10/9, veren groen 5/4, blauw 11/6, snavel/poten roze 7, lijn 15",
+  "vast": {
+   "252,252,252": 3,
+   "248,232,96": 10,
+   "255,166,181": 7,
+   "232,184,48": 9,
+   "144,216,104": 5,
+   "192,136,32": 9,
+   "80,176,88": 5,
+   "191,105,120": 7,
+   "80,120,216": 11,
+   "48,128,72": 4,
+   "115,63,72": 15,
+   "40,64,152": 6,
+   "24,80,48": 4,
+   "16,24,16": 15
+  }
+ },
+ "oy": 0,
+ "ox": 1
+}

@@ -4,6 +4,8 @@ Jordi, 16 dec: "Voeg alle icoon methodiek bestanden samen en maak een eenduidige
 Dit bestand vervangt alle eerdere icoonwerkwijzen. Wat daar stond en nog geldt, staat hier. De oude bestanden zijn alleen naslag en hebben bovenaan een vervallen-regel (§8). Spreekt een ander bestand dit bestand tegen, dan geldt dit bestand.
 Werkvoorraad: `docs/concept/sprites/icoon_pijplijn/WACHTRIJ.md` (kolom Route = de bron uit §2). Alle scripts staan in `docs/concept/sprites/icoon_pijplijn/` en worden gedraaid vanuit de repo-root.
 
+**BELANGRIJKSTE REGEL (Jordi, 17 dec: "maak als een van de belangrijkste regels dat effen vlakken gewoon nooit goed zijn"): effen vlakken zijn nooit goed.** Elk deel heeft licht, schaduw en binnenlijnen uit het model (2–3 tonen per deel). Een icoon met een effen vlak is nooit een kandidaat, wat de keurder of een script ook zegt. Claude controleert dit zelf vóór de keurder en vóór Jordi (§0 nr. 7, 22, 35).
+
 ## 0. Nooit (correcties van Jordi; een nieuwe correctie komt hier in dezelfde beurt, vóór de reparatie)
 Letterlijke citaten van alle 43 eerdere correcties: `docs/lessen/naslag/ICOON_WERKWIJZE_tot_16dec.md` §0.
 1. **Niet tekenen.** Elke pixel komt uit een reductie van het model of uit een bestaand Game Freak-icoon. Geen tekstrasters, geen nagetekende vormen. Een paar gelogde pixelfixes aan de omtrek mag ("er is een verschil tussen een paar pixels fixen en tekenen he"); een fix volgt de omtrek van het model.

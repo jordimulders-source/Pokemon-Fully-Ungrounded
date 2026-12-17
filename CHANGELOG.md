@@ -4667,3 +4667,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1080] - Iconen: Oricorio tango en cumbia af; les effen vlakken (17 dec)
 - Jordi: "tango meest linkse, Cumbria 3e van links" → tango m1 f00 en cumbia m1 f10 in `icoon/af/`. WACHTRIJ: 67 van 137 af.
 - Jordi over de rest: "De r3st is weer allemaal de verkeerde methode. Effen vlakken zonder definitie of schaduw." Vastgelegd als ICOON_WERKWIJZE §0 nr. 35: geen deel meer in één toon, en geen binnenlijnen meer weglaten. Heeft een palet geen donkere tint voor de hoofdkleur, dan een ander palet kiezen in plaats van het deel effen te maken.
+
+### [v0.0.1081] - Iconen: Oricorio samba af; effen vlakken nooit goed (17 dec)
+- Oricorio samba: m1 f01 in `icoon/af/` (Jordi: "Samba m1 bedoel ik", "Ja"). WACHTRIJ: 68 van 137 af.
+- Nieuwe hoofdregel bovenaan ICOON_WERKWIJZE en in CLAUDE.md (Jordi: "maak als een van de belangrijkste regels dat effen vlakken gewoon nooit goed zijn").

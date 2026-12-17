@@ -1,6 +1,6 @@
 # Wachtrij iconen (gegenereerd door `wachtrij.py`; opnieuw draaien na elk afgerond gesprek)
 
-137 soorten; af: 67; open: 70 in 15 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
+137 soorten; af: 68; open: 69 in 15 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
 
 | Gesprek | Nr | Lijn | Soort | Front | Front h | Icoon h | Vorm | Route | Houding | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -51,6 +51,7 @@
 | – | 108 | Baltoy-lijn | Claydol (regional) | `baltoy_regional/claydol_af/claydol_regional.png` | 64 | 25 | massief (0.62) | front | voorwerp | af |
 | – | 111 | Oricorio-dansen | Oricorio (cumbia) | `oricorio_dansen/cumbia/af/cumbia.png` | 58 | 23 | massief (0.56) | kijkhoek: rechtop | draai | af |
 | – | 112 | Oricorio-dansen | Oricorio (tango) | `oricorio_dansen/tango/af/tango.png` | 58 | 23 | slank (0.41) | kijkhoek: rechtop | zelfde | af |
+| – | 113 | Oricorio-dansen | Oricorio (samba) | `oricorio_dansen/samba/af/samba.png` | 60 | 24 | slank (0.52) | kijkhoek: rechtop | zelfde | af |
 | – | 114 | Pincurchin (regional) | Pincurchin (regional) | `pincurchin_regional/af/pincurchin_regional.png` | 53 | 22 | slank (0.51) | kijkhoek (geen fiche) | zelfde | af |
 | – | 115 | Staryu-lijn | Staryu (regional) | `staryu_regional/staryu/af/staryu_regional.png` | 42 | 20 | massief (0.58) | 1 | zelfde | af |
 | – | 116 | Staryu-lijn | Starmie (regional) | `staryu_regional/starmie/af/starmie_regional.png` | 52 | 22 | massief (0.63) | 1 | zelfde | af |
@@ -137,7 +138,6 @@
 | 14 | 106 | Oddish-lijn | Vileplume (regional) | `oddish_regional/vileplume_sprite/af/vileplume_regional.png` | 62 | 24 | slank (0.46) | kijkhoek: rechtop | draai | open |
 | 14 | 109 | Swablu-lijn | Swablu (regional) | `swablu_regional/af/swablu.png` | 34 | 18 | massief (0.67) | kijkhoek: zwevend | zelfde | open |
 | 14 | 110 | Swablu-lijn | Altaria (regional) | `swablu_regional/altaria/af/altaria.png` | 58 | 23 | massief (0.59) | kijkhoek: zwevend | zelfde | open |
-| 14 | 113 | Oricorio-dansen | Oricorio (samba) | `oricorio_dansen/samba/af/samba.png` | 60 | 24 | slank (0.52) | kijkhoek: rechtop | zelfde | open |
 | 15 | 117 | Lotad-lijn | Lotad (gaucho) | `lotad_regional/af/lotad_gaucho.png` | 41 | 20 | massief (0.65) | kijkhoek: viervoeter | zelfde | open |
 | 15 | 118 | Lotad-lijn | Lombre (gaucho) | `lotad_regional/lombre/af/lombre_gaucho.png` | 57 | 23 | massief (0.64) | kijkhoek: rechtop | zelfde | open |
 | 15 | 119 | Lotad-lijn | Ludicolo (gaucho) | `lotad_regional/ludicolo/af/ludicolo_gaucho.png` | 62 | 24 | massief (0.62) | kijkhoek: rechtop | zelfde | open |

@@ -4965,3 +4965,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Jordi: "Stinkling linksonder, hoatoxin tweede bovenste rij, brainglass linksbovenin, pecklith linksboven. Dan hebben we ze allemaal he"; na navraag: "Hoatoxin was de tweede van links van de bovenste rij ... terroraxe en mainglass allebei linkse van deze". In `icoon/af/` (resp. `hoatzin/icoon_fase1/af/`): Stinkling m3 f00, Hoatoxin m1 f01, Brainglass m1 f00, Mainglass m2 f11, Pecklith m1 f00, Terroraxe m2 f10.
 - `wachtrij.py`: twee soorten in één map (hoatzin fase 1/2, steenjaguar-welp) krijgen hun status uit de eigen map `icoon_<naam>`; daardoor staat Chiselcub ook goed op af. WACHTRIJ: 93 van 137 af, open 44 in 9 gesprekken (nummering opnieuw berekend).
 - Les in ICOON_WERKWIJZE §5: hoe Jordi's keuze op een rondesvel te lezen.
+
+### [v0.0.1090] - Iconen gesprek 4 af (17 dec)
+- Jordi: "Sipmate 2e van links 2e rij, axolaunch onderste rij f10, pyro 2e rij meest links. Flytron bovenste rij, 2e van rechts" → Sipmate f2 oy0 ox1, Axolaunch f4 oy1 ox0, Pyrowyrm f2 oy0 ox0, Flytron f1 oy1 ox0, in `icoon/af/` met config en BRON.md. Wachtrij bijgewerkt.

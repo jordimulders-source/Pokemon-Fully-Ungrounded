@@ -1,0 +1,43 @@
+{
+ "model": "docs/concept/sprites/vlieglijn_fase1/af/vlieg.png",
+ "uit": "docs/concept/sprites/vlieglijn_fase1/icoon/af",
+ "kleurcfg": {
+  "pal": 0,
+  "pal_reden": "pal0: vleugels wit/lichtblauw 3/12 met aders 1, kopplaat grijs 2/1/14, zwart lijf 14/15, LED-^ paars 8/9, voetjes oranje 7/6, lijn 15",
+  "vast": {
+   "234,248,252": 3,
+   "208,232,240": 12,
+   "132,148,162": 1,
+   "116,146,162": 1,
+   "188,188,192": 2,
+   "156,156,160": 1,
+   "104,104,110": 14,
+   "60,60,66": 14,
+   "32,32,36": 15,
+   "16,16,20": 15,
+   "232,180,255": 8,
+   "160,72,214": 9,
+   "224,116,52": 7,
+   "146,64,34": 6,
+   "92,38,22": 14
+  }
+ },
+ "ogen": [
+  [
+   9,
+   29,
+   13,
+   35,
+   "licht"
+  ],
+  [
+   16,
+   29,
+   21,
+   35,
+   "licht"
+  ]
+ ],
+ "oy": 1,
+ "ox": 0
+}

@@ -9,3 +9,5 @@
 - Rondes: r1 auto (pal0, geen bruin) → r2 pal5 → r3 fase [0,1;0,5] (witte kruinstreep + snavel) → r4 verre vleugel bruin i.p.v. zwart.
 - Opmerking: Gele buik 9/8, vleugels 6/7/14, kop: witte streep, grijs masker 14 met oog 15.
 - Check (af/check.txt): 12 OK; NEE: NEE  omlijning boven donkerder dan onder | boven 70, onder 68; NEE  niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.41; NEE  rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 38.5; NEE  kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 9; NEE  frame 2: 10-50% anders (kleine handeling) | 0.02. Reden NEE: frame 2 is per opdracht alleen schuiven; hoekig/rond/omlijning boven komen uit de schrapreductie zelf (niets bijgetekend).
+
+- 17 dec (gesprek 2, front als model): rondes f* gemaakt met kleurtabel.py + maak_varianten.py; vel `icoon_pijplijn/rondes_*_17dec.png`; wacht op Jordi.

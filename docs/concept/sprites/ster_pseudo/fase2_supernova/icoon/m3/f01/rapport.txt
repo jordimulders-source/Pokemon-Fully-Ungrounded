@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/ster_pseudo/fase2_supernova/af/supernova.png 27x22 oy0 ox1 pal0 (pal0: lijf paars 8/9 + lijn 15, kern wit 3 > geel 5 > oranje 7 > rood 6, donkerrood 15)

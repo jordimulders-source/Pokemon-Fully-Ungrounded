@@ -4725,3 +4725,8 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1081] - Iconen: Oricorio samba af; effen vlakken nooit goed (17 dec)
 - Oricorio samba: m1 f01 in `icoon/af/` (Jordi: "Samba m1 bedoel ik", "Ja"). WACHTRIJ: 68 van 137 af.
 - Nieuwe hoofdregel bovenaan ICOON_WERKWIJZE en in CLAUDE.md (Jordi: "maak als een van de belangrijkste regels dat effen vlakken gewoon nooit goed zijn").
+
+### [v0.0.1082] - Iconen: ster-pseudo-lijn, rondes voor Jordi (17 dec)
+- Merge van het iconenwerk uit relaxed-faraday, youthful-johnson en youthful-dijkstra. ICOON_WERKWIJZE §0 hernummerd: nr. 36 (na een samenvatting stoppen), 37 (kleurreparaties na f1), 38 (effen vlakken). WACHTRIJ: 77 van 137 af.
+- Stellet, Supernyx en Singulord met de front als model, NOTITIES, gezichtstabel (ogen `licht`, zonder pupil volgens de ontwerpregel van de lijn) en nagelopen kleurtabel. Stellet m1 pal3 / m2 pal2; Supernyx m1 pal0 / m2 pal2, m3/m4 met `geen_lijn` op de donkerpaarse hoofdkleur (telde als lijn: grijze klodders); Singulord m1 pal3, m2 `geen_lijn`, m3 + `lijn_min` 3 (spiraal leesbaar).
+- Keurder: kandidaten Stellet m1 f00/f01, Supernyx m4 f00/f10, Singulord m3 f00/f01. Alle rondes en fasen: `icoon_pijplijn/rondes_ster_pseudo_17dec.png`; naast echte draken: `stap6_ster_pseudo_17dec.png`. Jordi kiest.

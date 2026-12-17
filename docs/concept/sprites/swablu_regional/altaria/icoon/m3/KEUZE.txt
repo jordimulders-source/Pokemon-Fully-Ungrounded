@@ -1,0 +1,5 @@
+gekozen fase oy0 ox0
+oy0 ox0: vak0 donker OK (2 px), vak1 donker OK (2 px)
+oy0 ox1: vak0 donker OK (2 px), vak1 donker OK (4 px)
+oy1 ox0: vak0 donker OK (1 px), vak1 donker OK (1 px)
+oy1 ox1: vak0 donker WEG (1 px), vak1 donker OK (2 px)

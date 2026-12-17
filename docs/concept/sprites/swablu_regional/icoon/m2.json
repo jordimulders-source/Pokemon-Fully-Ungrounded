@@ -1,0 +1,33 @@
+{
+ "model": "docs/concept/sprites/swablu_regional/af/swablu.png",
+ "uit": "docs/concept/sprites/swablu_regional/icoon/m2",
+ "ogen": [
+  [
+   28,
+   27,
+   30,
+   30,
+   "glans"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 3,
+  "pal_reden": "pal3: wolk grijs 2/1/14, vogel blauw 6/5/4, bliksem geel 10/9, lijn 15; m2: keurder: oogvak strak om het zwart [28,27,30,30]",
+  "vast": {
+   "250,251,253": 3,
+   "214,220,230": 2,
+   "210,216,228": 2,
+   "248,214,64": 10,
+   "164,176,192": 2,
+   "150,174,194": 6,
+   "200,158,40": 9,
+   "126,138,156": 1,
+   "106,130,152": 5,
+   "96,108,126": 1,
+   "68,90,110": 4,
+   "68,78,96": 14,
+   "46,60,78": 15,
+   "13,17,24": 15
+  }
+ }
+}

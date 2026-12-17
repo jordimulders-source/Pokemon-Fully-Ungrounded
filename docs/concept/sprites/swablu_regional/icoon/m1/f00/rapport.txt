@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/swablu_regional/af/swablu.png 19x17 oy0 ox0 pal3 (pal3: wolk grijs 2/1/14, vogel blauw 6/5/4, bliksem geel 10/9, lijn 15)

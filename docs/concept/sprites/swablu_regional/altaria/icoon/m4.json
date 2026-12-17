@@ -1,0 +1,47 @@
+{
+ "model": "docs/concept/sprites/swablu_regional/altaria/af/altaria.png",
+ "uit": "docs/concept/sprites/swablu_regional/altaria/icoon/m4",
+ "ogen": [
+  [
+   22,
+   24,
+   23,
+   26,
+   "donker"
+  ],
+  [
+   30,
+   24,
+   32,
+   26,
+   "donker"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 3,
+  "pal_reden": "pal3: vogel licht 6 (los van de wolk), wolk 5/4 met lichte strepen 6, lijn 15; m4: keurder: oog_vrij om de ogen (ogen gingen op in de lijnen)",
+  "vast": {
+   "188,224,238": 6,
+   "202,208,249": 6,
+   "144,205,223": 5,
+   "160,166,239": 6,
+   "128,132,236": 6,
+   "87,137,171": 5,
+   "94,98,210": 6,
+   "50,82,116": 4,
+   "54,58,124": 4,
+   "29,50,81": 4,
+   "36,34,92": 4,
+   "20,36,64": 15,
+   "7,12,30": 15
+  }
+ },
+ "oog_vrij": [
+  [
+   21,
+   23,
+   33,
+   27
+  ]
+ ]
+}

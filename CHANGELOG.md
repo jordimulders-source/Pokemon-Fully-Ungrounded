@@ -4658,3 +4658,8 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Jordi: "Hummlet en Soulibri linksonder en de rest is gewoon niet goed" → Hummlet f2 oy0 ox0, Soulibri f4 (pal0) oy0 ox0 in `af/`.
 - Kiskiddo ("heeft nergens een goed oog") en Harvestilt ("nog steeds te plat"): vastgelopen met de front als model; staat in hun NOTITIES.
 - Kiskiddo en Harvestilt liggen voorlopig (Jordi: "Laat ze voorlopig liggen"); Stand van zaken bijgewerkt.
+
+### [v0.0.1079] - Iconen: batch achteraan, deel 2 (17 dec)
+- Merge van het iconenwerk uit happy-planck (Mamallpa, Kunturay en anderen af) en affectionate-cray. Changelogsecties van affectionate-cray hernummerd naar v0.0.1073–1078, en hun §0-regels in ICOON_WERKWIJZE naar nr. 33–34. WACHTRIJ: 65 van 137 af.
+- Volgende 10 soorten achteraan in de lijst, met de front als model: Ludicolo, Lombre en Lotad (gaucho), Oricorio samba, tango en cumbia, Altaria en Swablu (onweerswolk), Vileplume en Gloom (regional). Per soort NOTITIES, gezichtstabel en kleurtabel, plus 1–3 rondes (m1–m3).
+- Keurder: kandidaten Ludicolo m3 f00, Lotad m3 f00, samba m2 f00, tango m1 f00, cumbia m1 f10, Vileplume m2 f00 en Gloom m1 f11. Lombre, Altaria en Swablu hebben geen kandidaat. Alle versies staan op `icoon_pijplijn/vel_jordi_achteraan2_17dec_a.png` en `_b.png` (script `rondes_vel.py`).

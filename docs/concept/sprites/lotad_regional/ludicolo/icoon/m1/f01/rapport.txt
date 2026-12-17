@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/lotad_regional/ludicolo/af/ludicolo_gaucho.png 26x31 oy0 ox1 pal5 (pal5: lijf/hoed rood 13 licht / 10, poncho olijf 5/4 (groene familie, los van het gezicht), gezicht geel 7/6, lijn 15)

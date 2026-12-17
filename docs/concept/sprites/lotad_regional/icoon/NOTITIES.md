@@ -12,3 +12,13 @@
 ## Werkwijze (batch C, 28 nov)
 Route 2: `icoon_proefrit/route2.py` + eigen naloop `icoon_proefrit/batch_c_naloop.py` (via `batch_c_bouw.sh <icoonmap> <naam>`): omlijning dicht ook voor donkere tinten (index 14) aan de buitenrand, frame 2 opnieuw, en optioneel een deel (kop) apart schrappen en als geheel plaatsen. Niets getekend; geen handmatige pixelfixes (alle ingrepen automatisch: los weg, spikkel, omlijning dicht, oog 1-op-1).
 Check-NEE die bij alle route 2-iconen terugkomt: "omlijning boven donkerder dan onder" (overal index 15, zoals Shuppetto/Pincurchin), "frame 2 10-50% anders" (frame 2 = alleen schuiven, zoals de goedgekeurde voorbeelden), hoekig/rond (komt uit het schrappen, niets rond getekend).
+
+## Front als model
+- Route: front als model (ICOON_WERKWIJZE §0 nr. 28 en 33). Model = de goedgekeurde frontsprite.
+- Onmisbare kenmerken (front/SPEC): grote rode hoed die bijna het hele lijf bedekt, bruine poncho met franje, geel snavelgezicht onder de hoedrand.
+- Gezichtstabel: ogen `pupil` [19,40,21,42] en [29,40,32,42]; m2 `gf`.
+- Rondes (configs `m<n>.json`, alle rasterfasen in `m<n>/`):
+  - m1 pal5: kleurtabel (hoed werd bruin 6), pupillen WEG
+  - m2 pal5: hoed rood 10, poncho bruin 6, ogen gf
+  - m3 pal5: m2 + donkerste hoedrood 108,52,34 -> 6 (keurder: rode spikkels in de poncho)
+- Keurder 17 dec: kandidaat m3 f00 (A/B ja, 6/10).

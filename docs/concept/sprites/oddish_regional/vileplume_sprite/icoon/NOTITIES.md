@@ -1,0 +1,8 @@
+# Icoon Vileplume (regional) (17 dec)
+- Route: front als model (ICOON_WERKWIJZE §0 nr. 28 en 33). Model = de goedgekeurde frontsprite.
+- Onmisbare kenmerken (front/SPEC): grote rode rafflesia-bloem met oranje stippen en een donker gat, wit lijfje op lange dunne poten.
+- Gezichtstabel: ogen `donker` [24,34,25,35] en [30,34,31,35] (1-px ogen), mond `donker` [25,35,30,36].
+- Rondes (configs `m<n>.json`, alle rasterfasen in `m<n>/`):
+  - m1 pal0: bloem oranje 7 / rood 6
+  - m2 pal0: bloem rood 6 met oranje stippen 7
+- Keurder 17 dec: kandidaat m2 f00.

@@ -1,0 +1,39 @@
+{
+ "model": "docs/concept/sprites/lotad_regional/ludicolo/af/ludicolo_gaucho.png",
+ "uit": "docs/concept/sprites/lotad_regional/ludicolo/icoon/m3",
+ "ogen": [
+  [
+   20,
+   25,
+   23,
+   28,
+   "pupil"
+  ],
+  [
+   27,
+   25,
+   31,
+   29,
+   "pupil"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5: lijf/hoed rood 10 (geen oranje vlekken), poncho olijf 5/4, gezicht 7/6, lijn 15",
+  "vast": {
+   "255,255,255": 3,
+   "232,204,124": 7,
+   "180,150,86": 6,
+   "214,126,88": 10,
+   "156,142,86": 5,
+   "192,98,66": 10,
+   "110,98,58": 4,
+   "160,74,50": 10,
+   "86,76,44": 4,
+   "128,54,38": 10,
+   "108,44,30": 10,
+   "66,56,30": 15,
+   "20,16,18": 15
+  }
+ }
+}

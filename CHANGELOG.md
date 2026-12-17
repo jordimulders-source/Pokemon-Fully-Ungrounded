@@ -4998,3 +4998,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1097] - Kreten-proef: Kunturay ronde 2 (17 dec)
 - Jordi: "Kunturay is veel te spookachtig". Drie nieuwe varianten zonder vibrato/koorklank/lang wegzakken, rauw en scherp (`kunturay_d–f.wav`, `kunturay_ronde2_achter_elkaar.wav`); uitleg in `docs/concept/KRETEN.md`.
 
+### [v0.0.1098] - Kreten-proef: Kunturay ronde 3 (17 dec)
+- Jordi: "Kunturay mag epischer en voller, beetje glimmend geluid". Drie varianten op ronde 2: lage laag + kwint, langer en grotere sprong, fonkelende belletjes (`kunturay_g–i.wav`, `kunturay_ronde3_achter_elkaar.wav`); uitleg in `docs/concept/KRETEN.md`.
+- `synth.py`: `adsr` crasht niet meer als aanzet/uitsterven langer zijn dan de toon (gehoorde versies ongewijzigd).
+

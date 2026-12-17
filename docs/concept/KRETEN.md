@@ -77,3 +77,16 @@ Oorzaak (vermoedelijk): langzaam vibrato, klinkerachtige/koorachtige klank en la
 | kunturay_f | "kie-kie-KIEEE": drie oplopende roepen, de laatste lang en rauw | 1,25 s |
 
 `kunturay_ronde2_achter_elkaar.wav` = d, e, f. Versies a–c blijven staan.
+
+### Ronde 3 Kunturay (17 dec)
+Jordi: "Kunturay mag epischer en voller, beetje glimmend geluid". Over Zapacha/Sputnot: "Moet ik nog over nadenken."
+Basis = ronde 2 (d → g, e → h, f → i). Voller: laag een octaaf eronder + kwint erboven. Episch: langer, grotere toonsprong. Glimmend: fonkelende hoge belletjes (korte FM-pings) + dunne hoge laag met snelle zweving.
+
+| Variant | Wat | Duur |
+|---|---|---|
+| kunturay_g | d episch: uithaal + lange volle krijs met glans | 1,66 s |
+| kunturay_h | e episch: lage brul-krijs die openbreekt naar boven, glans zwelt mee | 1,90 s |
+| kunturay_i | f episch: drie oplopende roepen, de laatste groot en glimmend | 1,66 s |
+
+`kunturay_ronde3_achter_elkaar.wav` = g, h, i.
+- Les: een gedeelde bouwsteen (`synth.py`) aanpassen kan al gehoorde versies veranderen; na elke wijziging `git status` op de proef-wav's controleren.

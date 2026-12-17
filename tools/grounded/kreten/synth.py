@@ -111,7 +111,7 @@ def formanten(bron, f1, f2, f3=None, q=6.0):
 def adsr(dur, a=0.01, d=0.05, s=0.7, r=0.1):
     n = int(dur * SR)
     env = np.full(n, s)
-    na, nd, nr = int(a * SR), int(d * SR), int(r * SR)
+    na, nd, nr = min(int(a * SR), n), int(d * SR), min(int(r * SR), n)
     env[:na] = np.linspace(0, 1, na)
     env[na:na + nd] = np.linspace(1, s, len(env[na:na + nd]))
     env[n - nr:] *= np.linspace(1, 0, nr)

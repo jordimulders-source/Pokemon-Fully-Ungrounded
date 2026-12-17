@@ -124,9 +124,51 @@ def kunturay_f():  # "kie-kie-KIEEE": drie roepen die oplopen, de laatste lang e
     r3 = krijs(lijn([(0, 1300), (0.2, 1750), (1, 1400)], d), d, drive=5, hz=42, seed=7)
     return plak(r1, r2, r3, stil=0.07)
 
+
+# ---------- Kunturay ronde 3 (Jordi 17 dec: "Kunturay mag epischer en voller, beetje glimmend geluid") ----------
+# Basis = ronde 2 (d, e, f). Voller: lage laag een octaaf eronder + kwint erboven.
+# Episch: iets langer, grotere toonsprong, sterkere opbouw. Glimmend: hoge FM-belletjes die fonkelen
+# (korte pings op willekeurige hoge tonen) + een dunne hoge laag met snelle zweving.
+def glimmer(n, dicht=28, seed=11, lo=2600, hi=5200):
+    rng = np.random.default_rng(seed); y = np.zeros(n); d = int(0.09 * SR)
+    for _ in range(int(dicht * n / SR)):
+        i = rng.integers(0, max(1, n - d)); f = rng.uniform(lo, hi)
+        ping = fm(np.full(d, f), ratio=2.76, index=1.5) * np.exp(-np.arange(d) / (0.022 * SR))
+        y[i:i + d] += ping * rng.uniform(0.4, 1.0)
+    return y
+
+def vol(f, d, drive=4.0, hz=45, seed=1, glans=0.35):
+    kern = krijs(f, d, drive=drive, hz=hz, seed=seed)
+    laag = np.tanh(2.5 * rasp(osc(f * 0.5, 'saw'), hz, 0.4)) * adsr(d, 0.02, 0.1, 0.8, 0.15)
+    kwint = osc(f * 1.5, 'tri') * adsr(d, 0.03, 0.1, 0.6, 0.15) * 0.35
+    hoog = (osc(f * 3, 'saw') + osc(f * 3.012, 'saw')) * 0.5
+    hoog = bandpass(hoog, 3800, 2) * adsr(d, 0.05, 0.1, 0.7, 0.15) * 0.5
+    return kern + lowpass(laag, 1800) * 0.7 + kwint + (hoog + glimmer(len(kern), seed=seed + 20)) * glans
+
+def kunturay_g():  # d, episch: korte uithaal + lange volle krijs met glans
+    a = vol(lijn([(0, 1150), (1, 1450)], 0.2), 0.2, hz=55, seed=2, glans=0.2)
+    d = 1.4
+    b = vol(lijn([(0, 1100), (0.15, 1700), (0.75, 1550), (1, 1150)], d), d, drive=4, hz=44, seed=3)
+    vuur = ruis_gb(len(b), 2500) * (ruis(len(b), 9) > 0.96) * 0.3
+    return plak(a, b + vuur, stil=0.06)
+
+def kunturay_h():  # e, episch: lage brul-krijs die openbreekt naar boven, vol en glimmend
+    d = 1.9
+    f = lijn([(0, 330), (0.12, 520), (0.35, 760), (0.8, 700), (1, 540)], d)
+    x = vol(f, d, drive=5, hz=36, seed=4, glans=lijn([(0, 0.05), (0.35, 0.45), (1, 0.3)], d))
+    vuur = bandpass(ruis_gb(len(x), 3000), 1800, 1.0) * lijn([(0, 0.2), (0.5, 0.45), (1, 0.2)], d)
+    return x + vuur * 0.5
+
+def kunturay_i():  # f, episch: drie oplopende roepen, de laatste groot, vol en glimmend
+    r1 = vol(lijn([(0, 1050), (1, 1200)], 0.14), 0.14, hz=60, seed=5, glans=0.15)
+    r2 = vol(lijn([(0, 1200), (1, 1350)], 0.14), 0.14, hz=60, seed=6, glans=0.2)
+    d = 1.25
+    r3 = vol(lijn([(0, 1250), (0.2, 1800), (0.8, 1600), (1, 1300)], d), d, drive=5, hz=42, seed=7, glans=0.4)
+    return plak(r1, r2, r3, stil=0.07)
+
 SOORTEN = {'zapacha': [zapacha_a, zapacha_b, zapacha_c],
            'sputnot': [sputnot_a, sputnot_b, sputnot_c],
-           'kunturay': [kunturay_a, kunturay_b, kunturay_c, kunturay_d, kunturay_e, kunturay_f]}
+           'kunturay': [kunturay_a, kunturay_b, kunturay_c, kunturay_d, kunturay_e, kunturay_f, kunturay_g, kunturay_h, kunturay_i]}
 
 if __name__ == '__main__':
     alles = []
@@ -143,4 +185,6 @@ if __name__ == '__main__':
         alles.append(stilte)
     naar_gba.schrijf(f'{UIT}/alles_achter_elkaar.wav', 13379, np.concatenate(alles))
     k2 = [naar_gba.maak(norm(fn()), SR, 13379) for fn in (kunturay_d, kunturay_e, kunturay_f)]
+    k3 = [naar_gba.maak(norm(fn()), SR, 13379) for fn in (kunturay_g, kunturay_h, kunturay_i)]
+    naar_gba.schrijf(f'{UIT}/kunturay_ronde3_achter_elkaar.wav', 13379, np.concatenate([v for y in k3 for v in (y, stilte)]))
     naar_gba.schrijf(f'{UIT}/kunturay_ronde2_achter_elkaar.wav', 13379, np.concatenate([v for y in k2 for v in (y, stilte)]))

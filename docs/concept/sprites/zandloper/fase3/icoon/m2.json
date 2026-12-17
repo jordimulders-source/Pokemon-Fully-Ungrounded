@@ -1,0 +1,48 @@
+{
+ "model": "docs/concept/sprites/zandloper/fase3/af/zandloper_fase3.png",
+ "uit": "docs/concept/sprites/zandloper/fase3/icoon/m2",
+ "ogen": [
+  [
+   23,
+   16,
+   26,
+   19,
+   "pupil"
+  ],
+  [
+   29,
+   16,
+   32,
+   19,
+   "pupil"
+  ],
+  [
+   27,
+   22,
+   33,
+   23,
+   "donker"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 2,
+  "pal_reden": "pal2: zand 7/6 (m2: 204,156,70 van 8 naar 6, hoofdkleur werd citroengeel) met bruine binnenlijnen 14 (zelfde als Brainglass), boeien/glas 3/5/4, ogen wit 3 met pupil 15",
+  "vast": {
+   "252,226,150": 7,
+   "232,190,98": 7,
+   "204,156,70": 6,
+   "164,112,52": 6,
+   "138,82,46": 6,
+   "96,58,24": 14,
+   "92,50,30": 14,
+   "16,16,16": 15,
+   "248,248,248": 3,
+   "222,244,250": 3,
+   "160,204,224": 5,
+   "114,160,186": 5,
+   "64,94,122": 4
+  }
+ },
+ "oy": 0,
+ "ox": 0
+}

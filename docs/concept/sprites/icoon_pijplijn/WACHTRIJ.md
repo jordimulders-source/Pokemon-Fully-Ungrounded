@@ -1,6 +1,6 @@
 # Wachtrij iconen (gegenereerd door `wachtrij.py`; opnieuw draaien na elk afgerond gesprek)
 
-137 soorten; af: 120; open: 17 in 4 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
+137 soorten; af: 126; open: 11 in 3 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
 
 | Gesprek | Nr | Lijn | Soort | Front | Front h | Icoon h | Vorm | Route | Houding | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -70,7 +70,13 @@
 | – | 68 | Sneeuwmonster-lijn | Sloshie | `sneeuwmonster/af/sneeuwmonster.png` | 42 | 20 | massief (0.71) | kijkhoek: rechtop | draai | af |
 | – | 69 | Sneeuwmonster-lijn | Saunowman | `sneeuwmonster_fase2/af/sneeuwmonster2.png` | 56 | 23 | massief (0.67) | kijkhoek: rechtop | draai | af |
 | – | 70 | Sneeuwmonster-lijn | Yetitowel | `sneeuwmonster_fase3/af/sauna_yeti.png` | 50 | 22 | massief (0.65) | kijkhoek: rechtop | draai | af |
+| – | 71 | Hoatzin-lijn | Stinkling | `hoatzin/af/hoatzin_fase1.png` | 44 | 21 | slank (0.42) | kijkhoek: liggend | zelfde | af |
+| – | 72 | Hoatzin-lijn | Hoatoxin | `hoatzin/af/hoatzin_fase2.png` | 63 | 25 | slank (0.42) | kijkhoek: rechtop | zelfde | af |
 | – | 73 | Zandloper-lijn | Grainglass | `zandloper/fase1/af/zandloper_fase1.png` | 45 | 21 | slank (0.49) | front | voorwerp | af |
+| – | 74 | Zandloper-lijn | Brainglass | `zandloper/fase2/af/zandloper_fase2.png` | 51 | 22 | slank (0.49) | kijkhoek: zwevend | draai | af |
+| – | 75 | Zandloper-lijn | Mainglass | `zandloper/fase3/af/zandloper_fase3.png` | 63 | 25 | slank (0.50) | kijkhoek: zwevend | draai | af |
+| – | 76 | Terreurvogel-lijn | Pecklith | `terreurvogel/fase1/af/terreurvogel_fase1.png` | 45 | 21 | slank (0.51) | kijkhoek: rechtop | zelfde | af |
+| – | 77 | Terreurvogel-lijn | Terroraxe | `terreurvogel/fase2/af/terreurvogel_fase2.png` | 40 | 20 | slank (0.42) | kijkhoek: liggend | zelfde | af |
 | – | 78 | Glyptodon-lijn | Glyptot | `glyptodon/fase1/af/glyptodon_fase1.png` | 31 | 17 | massief (0.59) | kijkhoek: viervoeter | zelfde | af |
 | – | 79 | Glyptodon-lijn | Glyptitan | `glyptodon/fase2/af/glyptodon_fase2.png` | 56 | 23 | slank (0.54) | kijkhoek: viervoeter | zelfde | af |
 | – | 80 | Hitmongroove (Hitmontop) | Hitmongroove (Hitmontop) | `hitmontop_evo/af/hitmongroove.png` | 61 | 24 | slank (0.40) | kijkhoek: rechtop | zelfde | af |
@@ -129,15 +135,9 @@
 | 2 | 40 | Mate-lijn | Sipmate | `mate/af/mate.png` | 48 | 21 | massief (0.63) | rond | draai | open |
 | 2 | 42 | Vlieg-lijn | Flytron | `vlieglijn_fase1/af/vlieg.png` | 46 | 21 | massief (0.59) | kijkhoek: viervoeter | zelfde | open |
 | 2 | 44 | Vuurduivel-lijn | Impyre | `vuurduivel_fase1/af/vuurduivel.png` | 50 | 22 | slank (0.49) | kijkhoek: rechtop | zelfde | open |
-| 3 | 71 | Hoatzin-lijn | Stinkling | `hoatzin/af/hoatzin_fase1.png` | 44 | 21 | slank (0.42) | kijkhoek: liggend | zelfde | open |
-| 3 | 72 | Hoatzin-lijn | Hoatoxin | `hoatzin/af/hoatzin_fase2.png` | 63 | 25 | slank (0.42) | kijkhoek: rechtop | zelfde | open |
-| 3 | 74 | Zandloper-lijn | Brainglass | `zandloper/fase2/af/zandloper_fase2.png` | 51 | 22 | slank (0.49) | kijkhoek: zwevend | draai | open |
-| 3 | 75 | Zandloper-lijn | Mainglass | `zandloper/fase3/af/zandloper_fase3.png` | 63 | 25 | slank (0.50) | kijkhoek: zwevend | draai | open |
-| 3 | 76 | Terreurvogel-lijn | Pecklith | `terreurvogel/fase1/af/terreurvogel_fase1.png` | 45 | 21 | slank (0.51) | kijkhoek: rechtop | zelfde | open |
-| 3 | 77 | Terreurvogel-lijn | Terroraxe | `terreurvogel/fase2/af/terreurvogel_fase2.png` | 40 | 20 | slank (0.42) | kijkhoek: liggend | zelfde | open |
-| 4 | 93 | Ledinaut (Ledian) | Ledinaut (Ledian) | `ledian_evo/af/ledian_evo.png` | 64 | 25 | slank (0.47) | kijkhoek: zwevend | zelfde | open |
-| 4 | 95 | Silicobra-lijn | Salticonda | `salticonda/af/salticonda.png` | 61 | 24 | massief (0.66) | kijkhoek: slang | zelfde | open |
-| 4 | 97 | Abra-lijn | Kadabra (regional) | `kadabra_regional/af/kadabra_charlatan.png` | 54 | 22 | slank (0.36) | kijkhoek: rechtop | zelfde | open |
-| 4 | 98 | Abra-lijn | Alakazam (regional) | `alakazam_regional/af/alakazam_charlatan.png` | 63 | 25 | slank (0.41) | kijkhoek: rechtop | zelfde | open |
-| 4 | 102 | Rufflet-lijn | Rufflet (regional) | `rufflet_regional/af/rufflet.png` | 46 | 21 | massief (0.56) | kijkhoek: rechtop | zelfde | open |
-| 4 | 103 | Rufflet-lijn | Harpiary | `harpij_braviary/af/harpij.png` | 61 | 24 | massief (0.58) | kijkhoek: rechtop | zelfde | open |
+| 2 | 93 | Ledinaut (Ledian) | Ledinaut (Ledian) | `ledian_evo/af/ledian_evo.png` | 64 | 25 | slank (0.47) | kijkhoek: zwevend | zelfde | open |
+| 3 | 95 | Silicobra-lijn | Salticonda | `salticonda/af/salticonda.png` | 61 | 24 | massief (0.66) | kijkhoek: slang | zelfde | open |
+| 3 | 97 | Abra-lijn | Kadabra (regional) | `kadabra_regional/af/kadabra_charlatan.png` | 54 | 22 | slank (0.36) | kijkhoek: rechtop | zelfde | open |
+| 3 | 98 | Abra-lijn | Alakazam (regional) | `alakazam_regional/af/alakazam_charlatan.png` | 63 | 25 | slank (0.41) | kijkhoek: rechtop | zelfde | open |
+| 3 | 102 | Rufflet-lijn | Rufflet (regional) | `rufflet_regional/af/rufflet.png` | 46 | 21 | massief (0.56) | kijkhoek: rechtop | zelfde | open |
+| 3 | 103 | Rufflet-lijn | Harpiary | `harpij_braviary/af/harpij.png` | 61 | 24 | massief (0.58) | kijkhoek: rechtop | zelfde | open |

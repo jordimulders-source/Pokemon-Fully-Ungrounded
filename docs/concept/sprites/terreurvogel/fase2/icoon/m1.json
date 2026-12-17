@@ -1,0 +1,36 @@
+{
+ "model": "docs/concept/sprites/terreurvogel/fase2/af/terreurvogel_fase2.png",
+ "uit": "docs/concept/sprites/terreurvogel/fase2/icoon/m1",
+ "ogen": [
+  [
+   16,
+   29,
+   19,
+   32,
+   "donker"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5: lijf antraciet 1/14 + donkerste schaduw 15, kop roest 10/6, snavel steen 2/1/14, poten tan 7/6/14, oog Spearow-icoon: donkere pixel",
+  "vast": {
+   "240,236,232": 3,
+   "204,178,138": 7,
+   "172,162,146": 2,
+   "158,146,132": 1,
+   "120,111,108": 1,
+   "106,99,92": 14,
+   "82,78,86": 14,
+   "48,46,55": 15,
+   "16,16,16": 15,
+   "206,128,84": 10,
+   "156,58,50": 10,
+   "160,108,86": 6,
+   "146,124,98": 6,
+   "107,61,51": 6,
+   "84,66,54": 14
+  }
+ },
+ "oy": 0,
+ "ox": 0
+}

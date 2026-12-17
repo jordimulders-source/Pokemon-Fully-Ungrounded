@@ -1,0 +1,62 @@
+[
+ [
+  "Stinkling m1",
+  "docs/concept/sprites/hoatzin/icoon_fase1/m1.json"
+ ],
+ [
+  "Stinkling m2",
+  "docs/concept/sprites/hoatzin/icoon_fase1/m2.json"
+ ],
+ [
+  "Stinkling m3 (oog)",
+  "docs/concept/sprites/hoatzin/icoon_fase1/m3.json"
+ ],
+ [
+  "Hoatoxin m1",
+  "docs/concept/sprites/hoatzin/icoon/m1.json"
+ ],
+ [
+  "Hoatoxin m3 (oog)",
+  "docs/concept/sprites/hoatzin/icoon/m3.json"
+ ],
+ [
+  "Brainglass m1",
+  "docs/concept/sprites/zandloper/fase2/icoon/m1.json"
+ ],
+ [
+  "Brainglass m2",
+  "docs/concept/sprites/zandloper/fase2/icoon/m2.json"
+ ],
+ [
+  "Brainglass m3 (oog)",
+  "docs/concept/sprites/zandloper/fase2/icoon/m3.json"
+ ],
+ [
+  "Brainglass m4 (oog, eigen: oog weg)",
+  "docs/concept/sprites/zandloper/fase2/icoon/m4.json"
+ ],
+ [
+  "Pecklith m1",
+  "docs/concept/sprites/terreurvogel/fase1/icoon/m1.json"
+ ],
+ [
+  "Pecklith m3 (oog)",
+  "docs/concept/sprites/terreurvogel/fase1/icoon/m3.json"
+ ],
+ [
+  "Mainglass m1",
+  "docs/concept/sprites/zandloper/fase3/icoon/m1.json"
+ ],
+ [
+  "Mainglass m2 (2.4 goede ogen)",
+  "docs/concept/sprites/zandloper/fase3/icoon/m2.json"
+ ],
+ [
+  "Terroraxe m1",
+  "docs/concept/sprites/terreurvogel/fase2/icoon/m1.json"
+ ],
+ [
+  "Terroraxe m2 (2.3 goede ogen)",
+  "docs/concept/sprites/terreurvogel/fase2/icoon/m2.json"
+ ]
+]

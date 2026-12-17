@@ -11,3 +11,4 @@
 - f3: alle roze → 7: roze één toon, grijze spikkels (14) in de bladmuts (keurder 4,5/10).
 - f4: f3 + donkerste blad 42,74,44 → 4 (keurder: één regel tegen de spikkels). pal0 kan hier niet: geen groen.
 - Wacht op Jordi (vel `icoon_pijplijn/rondes_gnome_17dec.png`).
+- **Af** (17 dec): f1 f00. Jordi: "de rest linksboven".

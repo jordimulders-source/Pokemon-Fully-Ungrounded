@@ -11,3 +11,4 @@
 - f3: alle roze → 7: geen vlekken, maar het roze is één toon en de neus is vaag (keurder 5/10).
 - f4: pal0 zoals de rest van de lijn (roze 11/10, ijs 3/12/2, barsten 14, broek 12/9): keurder A/B ja, 6/10.
 - Wacht op Jordi (vel `icoon_pijplijn/rondes_gnome_17dec.png`).
+- **Af** (17 dec): f1 f00. Jordi: "de rest linksboven".

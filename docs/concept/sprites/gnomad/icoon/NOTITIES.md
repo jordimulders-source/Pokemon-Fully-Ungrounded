@@ -7,3 +7,4 @@
 - Palet: pal0: lavendel muts (hoofdkleur) 8/9, roze lijf 11/10, crème snor 3/2, bruine riem 4, snorrand 2, blauwe broek 12/9 (13 valt weg tegen de achtergrond).
 - Ronde f1: `maak_varianten.py icoon/f1.json`, alle 4 fasen in `f1/varianten_8x.png`.
 - Keurder f1: A/B ja in alle fasen; geen reparatie. Wacht op Jordi (vel `icoon_pijplijn/rondes_gnome_17dec.png`).
+- **Af** (17 dec): f1 f00. Jordi: "de rest linksboven".

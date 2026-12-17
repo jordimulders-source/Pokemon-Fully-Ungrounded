@@ -4664,3 +4664,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Gnomini, Gnomad, Gnometrotter Rock/Ice/Grass via de front als model (§0 nr. 28/33), `geen_gezicht` (ogen onder de muts, geen mond; de neus gaat via de gewone reductie). Paletten: pal0 voor Gnomini, Gnomad, Rock (lavendel muts, roze lijf 11/10, broek 12/9); pal4 voor Ice en Grass.
 - Keurder: Ice/Grass f1 magenta lijf (pal4 index 8) → f2 (roze 7/13: oranje vlekken) → f3 (alle roze 7: effen) → Ice f4 in pal0, Grass f4 met donkerste blad op 4 tegen grijze spikkels.
 - Alle rondes en fasen op `docs/concept/sprites/icoon_pijplijn/rondes_gnome_17dec.png`; Jordi kiest.
+
+### [v0.0.1074] - Iconen: gnome-lijn af (17 dec)
+- Jordi: "Gnomini helemaal rechts, de rest linksboven". Gnomini f1 oy1 ox1; Gnomad, Gnometrotter Rock, Ice en Grass f1 oy0 ox0 (Ice en Grass dus de pal4-ronde f1). In `icoon/af/` met config en BRON.md; wachtrij bijgewerkt (70 van 137 af).

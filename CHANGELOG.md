@@ -4627,3 +4627,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1071] - Iconen: Kunturay af (17 dec)
 - Kunturay (m4 f00) af (Jordi: "Rechts" bij m1 f00 / m4 f00). Alle soorten achteraan de lijst uit deze sessie zijn af. WACHTRIJ: 56 van 137 af.
+
+### [v0.0.1072] - Les: na een samenvatting stoppen (17 dec)
+- ICOON_WERKWIJZE §0 nr 32: na een samenvatting geen nieuwe soorten beginnen, volgende soorten in een nieuw gesprek (Jordi: "Nee want met een samenvatting gaat het fout"); nieuwe ronde eerst met een pixelvergelijking op verschil controleren.

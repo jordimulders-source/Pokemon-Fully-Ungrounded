@@ -1,0 +1,26 @@
+{
+ "model": "docs/concept/sprites/gnometrotter_grass/icoon/model.png",
+ "uit": "docs/concept/sprites/gnometrotter_grass/icoon/f2",
+ "kleurcfg": {
+  "pal": 4,
+  "pal_reden": "pal4: groene bladeren (hoofdkleur) 5/4/14, roze lijf 7/13 (keurder f1: 8 is magenta), blauwe broek 11/12/6, hout 9/14 (pal4 heeft geen bruin, tan 9 zoals de officiële iconen)",
+  "vast": {
+   "184,214,120": 5,
+   "136,182,92": 4,
+   "80,124,64": 4,
+   "42,74,44": 14,
+   "152,118,84": 9,
+   "112,82,58": 9,
+   "72,50,36": 14,
+   "251,184,202": 7,
+   "244,153,181": 7,
+   "213,102,136": 7,
+   "172,72,102": 13,
+   "122,188,232": 11,
+   "82,148,197": 12,
+   "56,109,142": 6,
+   "24,20,32": 15
+  }
+ },
+ "geen_gezicht": "geen ogen en geen mond: de ogen zitten onder de muts (fiche/SPEC: do not add eyes), de mond is niet zichtbaar; de neus is het gezichtskenmerk en gaat via de gewone reductie"
+}

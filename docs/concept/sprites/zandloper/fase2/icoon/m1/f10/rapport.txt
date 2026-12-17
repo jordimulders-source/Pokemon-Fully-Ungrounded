@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/zandloper/fase2/af/zandloper_fase2.png 25x26 oy1 ox0 pal2 (pal2: zand 7/8/6 met bruine binnenlijnen 14 (tan zoals Eevee), glas 3/5 met donkerblauwe rand 14, oog 15 met gele glans 9)

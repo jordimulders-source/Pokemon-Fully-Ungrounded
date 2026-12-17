@@ -4797,3 +4797,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1083] - Iconen: Stellet en Singulord af (17 dec)
 - Jordi: "Stellet linksboven", "Singulord onderste rij 2e van rechts" → Stellet m1 f00, Singulord m3 f10 in `icoon/af/` (config + BRON.md). WACHTRIJ: 79 van 137 af. Supernyx: keuze nagevraagd (3e rij van het vel of 3e Supernyx-rij).
+
+### [v0.0.1088] - Iconen gesprek 9: hoatzin-, zandloper- en terreurvogel-lijn, rondes voor Jordi (17 dec)
+- Merge van `main` en het iconenwerk uit magical-sagan (Stellet, Singulord, gnome-lijn); WACHTRIJ: rijen die daar af zijn uit de gesprekken gehaald, ICOON_WERKWIJZE met §0 nr. 37 (kleurreparaties) en nr. 38 (effen vlakken); CLAUDE.md verwijst naar nr. 38.
+- Stinkling, Hoatoxin, Brainglass, Mainglass, Pecklith en Terroraxe met de front als model, stappen 1–7: NOTITIES per soort, gezichtstabel per soort naar het officiële icoon van een soort met zo'n oog (Spearow/Pidgeot: donker; Murkrow: rood oog `meest`; Haunter: `pupil`; Brainglass `glans`), kleurtabel nagelopen (Hoatoxin-oog rood 13 i.p.v. roze, Pecklith-lijfschaduw 14 i.p.v. 15).
+- m2 Brainglass/Mainglass: zand 204,156,70 van 8 naar 6 (stap 6: hoofdkleur werd citroengeel). m2 Stinkling (53,56,64 → 14) en Terroraxe (106,99,92 → 1) op aanwijzing van de keurder (lijf/snavel waren effen).
+- Keurder: kandidaten Stinkling m2 f00/f01/f11, Hoatoxin m1 f00/f10, Brainglass m2 f00/f10/f11, Mainglass m2 alle fasen, Pecklith m1 f01/f10/f11, Terroraxe m2 alle fasen. Alle rondes: `icoon_pijplijn/vel_gesprek9_alle_rondes_17dec.png`; rapport `icoon_pijplijn/keurder_gesprek9_17dec.md`. Wacht op Jordi.

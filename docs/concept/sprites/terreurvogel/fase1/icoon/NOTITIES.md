@@ -1,3 +1,15 @@
+# Icoon Pecklith (terreurvogel fase 1) (17 dec, gesprek 9)
+- Route: front als model (ICOON_WERKWIJZE §0 nr. 28/32). Model = `terreurvogel/fase1/af/terreurvogel_fase1.png`.
+- Onmisbare kenmerken (SPEC/front): terreurvogelkuiken: grote okerstenen haaksnavel, lichtbruin gezicht, bruin lijf met witte buik, oranje voeten; Pidgeot-oog (geel met pupil).
+- Gezichtstabel: oog `donker` [29,26,32,30] (Pidgeot-icoon: het oog wordt 1 donkere pixel); geen mond.
+- Wegvallen: niets bewust.
+- Rondes (configs `m<n>.json`, alle rasterfasen in `m<n>/`):
+  - m1 pal5: lijf 6/14 (78,48,44 van 15 naar 14, §0 nr. 14), gezicht/snavel 7/6, buik 3, voeten 13/10, oog geel 9
+- Keurder 17 dec: kandidaat m1 f10 (7), f01 en f11 (6,5); f00 oog donkere streep (5,5). Advies: snavel/rug grijs 14. Rapport: `icoon_pijplijn/keurder_gesprek9_17dec.md`. Vel: `icoon_pijplijn/vel_gesprek9_alle_rondes_17dec.png`.
+
+---
+Oudere pogingen (vervallen routes, naslag):
+
 # Terreurvogel fase 1-icoon (route 2, batch B, 28 nov)
 
 Af: `af/icon.png` (32×64, 2 frames, modus P, index 0 transparant), `af/icon_8x.png`, `af/icon_anim.gif`; config in `af/config.json` (`python3 docs/concept/sprites/icoon_proefrit/route2.py <config> icon`), rondes in `r*/`.

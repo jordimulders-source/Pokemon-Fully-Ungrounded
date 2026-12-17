@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/zandloper/fase3/af/zandloper_fase3.png 22x31 oy0 ox0 pal2 (pal2: zand 7/8/6 met bruine binnenlijnen 14 (zelfde als Brainglass), boeien/glas 3/5/4, ogen wit 3 met pupil 15)

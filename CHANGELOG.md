@@ -4809,3 +4809,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1089] - Iconen: Glyptitan, Krassault, Skinguin, Dundragoon af; Glyptot-oog (17 dec)
 - Jordi: "Glyptitan 1.2, krassault rechtsonder, skinguin 4.3, dundragoon rechtsonder" → Glyptitan m1 f01, Krassault m3 f11, Skinguin m4 f10, Dundragoon m1 f11 in `icoon/af/`. WACHTRIJ: 90 van 137 af.
 - Jordi: "Glyptot mist een goed oog, hitmongroove is uberhaupt niet zo goed" → ICOON_WERKWIJZE §0 nr. 39. Glyptot m5: oog `gf` (pupil + glans zoals Game Freak); keurder: kandidaat m5 f10. Vel `icoon_pijplijn/vel_glyptot_oog_17dec.png`. Hitmongroove wacht op Jordi's punt.
+
+### [v0.0.1090] - Icoon: Glyptot af; Hitmongroove-verhoudingen (17 dec)
+- Jordi: "Glyptot linksonder moet het witte oog omringd worden deels met zwart, dan is die goed" → m6 = m5 f00 + 2 fixes in 15 rechts en onder de glans (waar het model zwart heeft) → `glyptodon/fase1/icoon/af/`. ICOON_WERKWIJZE §0 nr. 40. Vel `icoon_pijplijn/vel_glyptot_m6_17dec.png`.
+- Jordi: "bij hitmongroove klopt het helemaal niet de verhoudingen" → §0 nr. 41. Het icoon is 31 px hoog, de wachtrij vraagt 24 (C5 gemist); gevraagd wat er precies niet klopt.

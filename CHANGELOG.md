@@ -4809,3 +4809,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1089] - Icoon: Blasphlamous af (17 dec)
 - Jordi: "Blasphlamous rechtsonder" → m3 f11 in `vuurduivel_fase2/icoon/af/` (config + BRON.md).
+
+### [v0.0.1090] - Icoon: Impyre af (17 dec)
+- Jordi: "Tweede icoon bovenste rij" → m1 f01 (ogen pupil) in `vuurduivel_fase1/icoon/af/` (config + BRON.md). Vuurduivel-lijn af. WACHTRIJ opnieuw gegenereerd: 88 van 137 af.

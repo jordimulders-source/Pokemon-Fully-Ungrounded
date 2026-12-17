@@ -4684,3 +4684,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1084] - Iconen: Lotad af, pupil Lombre (17 dec)
 - Lotad (gaucho) m8 f01 → `icoon/af/` (Jordi: "Lotad m8 f01"). WACHTRIJ: 73 van 137 af.
 - Lombre: "m5 f01 ogen zijn goed, er moet alleen een pupil in" → m10 (rechteroogvak zonder de donkere rand, zodat de pupil uit het model in het wit valt) en m11 (zelfde met gf). Vel `icoon_pijplijn/vel_jordi_lombre_pupil_17dec.png`.
+
+### [v0.0.1085] - Iconen: Lombre en Gloom af (17 dec)
+- Lombre (gaucho) m10 f01 (Jordi: "Lombre goed") en Gloom (regional) m6 f01 (Jordi: "Gloom m6 f01") → `icoon/af/`. De tien soorten van deze batch zijn af. WACHTRIJ: 75 van 137 af.

@@ -4800,3 +4800,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1083] - Iconen: Stellet en Singulord af (17 dec)
 - Jordi: "Stellet linksboven", "Singulord onderste rij 2e van rechts" → Stellet m1 f00, Singulord m3 f10 in `icoon/af/` (config + BRON.md). WACHTRIJ: 79 van 137 af. Supernyx: keuze nagevraagd (3e rij van het vel of 3e Supernyx-rij).
+
+### [v0.0.1088] - Iconen gesprek 5: Impyre en Blasphlamous, rondes voor Jordi (17 dec)
+- Merge van magical-sagan (Stellet en Singulord af); ICOON_WERKWIJZE §0: "effen vlakken" blijft nr. 37, "kleurreparaties na f1" wordt nr. 38.
+- Impyre en Blasphlamous met de front als model (§0 nr. 28, 32, 34), NOTITIES, gezichtstabel per soort (Impyre wit oog met pupil zoals Mankey/Sneasel, Blasphlamous rood oog in zwart zoals Absol/Houndoom), pal5 met nagelopen kleurtabel.
+- Impyre m1 (ogen pupil: linkeroog weg), m2 (ogen gf), m3 (links gf). Blasphlamous m1 (lijf effen in lijnkleur, hoorns weg), m2 (lijf geen lijn), m3 (+ hoorns 6/14).
+- Keurder: kandidaten Impyre m2 f00/f01/f11 en m3 f01; Blasphlamous m3 f00/f01/f11. Alle rondes en fasen: `icoon_pijplijn/rondes_vuurduivel_17dec.png`; Jordi kiest.

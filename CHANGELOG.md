@@ -4624,3 +4624,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1070] - Iconen: Poliwhirl en Mamallpa af (17 dec)
 - Poliwhirl regional (m6 f00) en Mamallpa (m15 f01) af (Jordi: "Poliwhirl m6 f00. Mamallpa m15 f01"). WACHTRIJ: 55 van 137 af.
+
+### [v0.0.1071] - Iconen: Kunturay af (17 dec)
+- Kunturay (m4 f00) af (Jordi: "Rechts" bij m1 f00 / m4 f00). Alle soorten achteraan de lijst uit deze sessie zijn af. WACHTRIJ: 56 van 137 af.

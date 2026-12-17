@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/mate/af/mate.png 21x24 oy0 ox1 pal5 (pal5: kalebas bruin 7/6 met roestschaduw 10 en binnenlijnen 14, yerba groen 5/4, bombilla grijs 3/2/1, lijn 15)

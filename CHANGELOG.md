@@ -4797,3 +4797,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1083] - Iconen: Stellet en Singulord af (17 dec)
 - Jordi: "Stellet linksboven", "Singulord onderste rij 2e van rechts" → Stellet m1 f00, Singulord m3 f10 in `icoon/af/` (config + BRON.md). WACHTRIJ: 79 van 137 af. Supernyx: keuze nagevraagd (3e rij van het vel of 3e Supernyx-rij).
+
+### [v0.0.1088] - Iconen gesprek 4: rondes Axolaunch, Pyrowyrm, Sipmate, Flytron, Buzzquito (17 dec)
+- Merge van main en het iconenwerk van magical-sagan; ICOON_WERKWIJZE §0: "effen vlakken" blijft nr. 37, "kleurreparaties na f1" wordt nr. 38.
+- Front als model (§0 nr. 28/32/34), stap 1–7 per soort: NOTITIES, palet, nagelopen kleurtabel, 4 rasterfasen, stap-6-vel naast Wooper/Seviper/Pumpkaboo/Ninjask/Yanmega/Vespiquen (`icoon_pijplijn/stap6_gesprek4_17dec.png`), keurder.
+- Axolaunch f1–f3, Pyrowyrm f1–f3 (f3 = reparatie: karmijn op 14 gaf grijze vlakken), Sipmate f1–f2, Flytron f1, Buzzquito f1–f2. Keurderkandidaten: Axolaunch f1 f10, Pyrowyrm f3 f11 (grens), Sipmate f2 f10, Flytron f1 f10, Buzzquito f2 f10/f11.
+- Alle versies op `icoon_pijplijn/vel_gesprek4_alle_rondes_17dec.png`; Jordi kiest.

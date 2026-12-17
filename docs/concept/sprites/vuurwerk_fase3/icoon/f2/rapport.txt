@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/vuurwerk_fase3/af/vuurwerkslang.png 31x31 oy1 ox1 pal2 (pal2: kop crème 3/7/6, geel 9/8, roze lijf lila-magenta 12/13/14, rode vlammen 10/14, koplijnen 14, lijn 15 (zoals Axolaunch f2))

@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/hitmontop_evo/af/hitmongroove.png 25x31 oy1 ox0 pal5 (pal5: huid bruin 7/6, broek groen 5/4, geel 9/8, wit 3/2, schoenen paars 12/11 (pal5 heeft geen blauw), lijn 15)

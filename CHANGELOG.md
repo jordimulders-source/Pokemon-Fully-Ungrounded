@@ -4635,11 +4635,23 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1072] - Les: na een samenvatting stoppen (17 dec)
 - ICOON_WERKWIJZE §0 nr 32: na een samenvatting geen nieuwe soorten beginnen, volgende soorten in een nieuw gesprek (Jordi: "Nee want met een samenvatting gaat het fout"); nieuwe ronde eerst met een pixelvergelijking op verschil controleren.
 
+### [v0.0.1073] - Iconen: Bandolingo, Coathief, Vigiloot, Moonkey af (17 dec)
 ### [v0.0.1066] - Iconen: Bandolingo, Coathief, Vigiloot, Moonkey af (17 dec)
 - Merge van `main` (Curiqui en Sunperor af in een ander gesprek) en van het iconenwerk achterin de lijst (happy-planck); mijn §0-regel "front is het model" staat nu als nr. 29 naast nr. 28.
 - Jordi op de rondesvellen: "Bandolingo linksboven" (f1 oy0 ox0), "Coathief ook de rood omlijnde" (f1 oy0 ox0), "Vigiloot 2e van links grijs" (f2 oy0 ox1), "Moonkey meest rechtse" (f1 oy1 ox1) → `icoon/af/`.
 - Nocticue: "2e van links, maar moet betere binnenlijnen, zoals andere sprites uit andere gens" → f3–f5 met meer lijnen (lijn_min 1, lijn_L 35, beide); vel `icoon_pijplijn/rondes_nocticue_17dec.png`.
 
+### [v0.0.1072] - Icoon: Nocticue af (17 dec)
+- Jordi op het rondesvel: "2e van boven links perfect" → ronde f2 (front als model, pal2), fase oy0 ox0, in `nachtaap/icoon/af/`. De rondes f3–f5 met meer binnenlijnen zijn niet gekozen. Wachtrij: 53 van 137 af.
+
+### [v0.0.1073] - Iconen gesprek 2: rondes Tillegs, Harvestilt, Kiskiddo, Hummlet, Soulibri (17 dec)
+- Front als model (§0 nr. 28–29), eerste kleurtabel per soort, 4 rasterfasen per ronde. Tillegs f1–f2 (f2 lijn_min 3), Harvestilt f1–f3 (pal5, pal0, crème buik + lijn_min 3), Kiskiddo f1–f2 (f2 geel 9/8 i.p.v. oranje), Hummlet f1, Soulibri f1 (pal2) en f2 (pal0). Vellen `icoon_pijplijn/rondes_<soort>_17dec.png`; Jordi kiest.
+
+### [v0.0.1074] - Icoon: Tillegs af; Kiskiddo en Harvestilt minder effen (17 dec)
+- Tillegs af: f1 fase oy0 ox1 (Jordi: "Tillegs boven 3e van links is de enige die ik goed kan keuren").
+- Jordi: "Kiskiddo is gewoon weer een effen vlak, totaal niet zoals de iconen die we al deden. Zelfde voor harvestilt." Oorzaak: de eerste kleurtabel was niet nagelopen (stap 3: 2–3 tonen per deel). Kiskiddo f3–f5 en Harvestilt f4–f6 met nagelopen tabellen; vellen `rondes_<soort>_17dec_b.png`.
+
+### [v0.0.1075] - Iconen: weer volgens alle stappen (17 dec)
 ### [v0.0.1067] - Icoon: Nocticue af (17 dec)
 - Jordi op het rondesvel: "2e van boven links perfect" → ronde f2 (front als model, pal2), fase oy0 ox0, in `nachtaap/icoon/af/`. De rondes f3–f5 met meer binnenlijnen zijn niet gekozen. Wachtrij: 53 van 137 af.
 
@@ -4740,6 +4752,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Keurder (stap 7): kandidaten Hummlet f2 oy0ox0, Soulibri f3 en f4 (alle fasen); Kiskiddo en Harvestilt geen. Gerichte reparaties van de keurder gemaakt (boven de grens van 5 rondes, dus alleen ter keuze voor Jordi): Kiskiddo f6 (voorste vleugel 7), Harvestilt f7 (donkerrood 6; linkeroog blijft WEG). Eén vel met alle versies: `icoon_pijplijn/vel_gesprek2_alle_rondes_17dec.png`.
 
 ### [v0.0.1078] - Iconen: Hummlet en Soulibri af; Kiskiddo en Harvestilt vastgelopen (17 dec)
+### [v0.0.1071] - Iconen: Hummlet en Soulibri af; Kiskiddo en Harvestilt vastgelopen (17 dec)
 - Jordi: "Hummlet en Soulibri linksonder en de rest is gewoon niet goed" → Hummlet f2 oy0 ox0, Soulibri f4 (pal0) oy0 ox0 in `af/`.
 - Kiskiddo ("heeft nergens een goed oog") en Harvestilt ("nog steeds te plat"): vastgelopen met de front als model; staat in hun NOTITIES.
 - Kiskiddo en Harvestilt liggen voorlopig (Jordi: "Laat ze voorlopig liggen"); Stand van zaken bijgewerkt.
@@ -4785,6 +4798,14 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Picaraio: gaten in de 1-px krullijnen en het staartkoord dicht met fixes in lijnkleur 15 op de blokken waar het model één lijnpixel had (f4); ICOON_WERKWIJZE §0 nr. 35. Vel: `icoon_pijplijn/af_gesprek3_17dec.png`.
 ### [v0.0.1075] - Les: kleurreparaties kosten definitie (17 dec)
 - Jordi bevestigt f1 voor Gnometrotter Ice en Grass: "F1, want per f gaat er steeds meer definitie weg". Vastgelegd als ICOON_WERKWIJZE §0 nr. 35.
+### [v0.0.1077] - Iconen gesprek 3: Kiskiddo en Harvestilt opnieuw zonder Gemini, Picapau en Picaraio (17 dec)
+- Merge van het iconenwerk van happy-planck en affectionate-cray; §0-punten van affectionate-cray hernummerd tot 32–33, changelogversies tot 1071–1076.
+- Jordi: "Nee kiskiddo en harvestilt ga je zonder Gemini doen, dat ging fout doordat de methode niet goed werd toegepast" → ICOON_WERKWIJZE §0 nr. 34. Kijkhoekfiche voor Harvestilt teruggedraaid.
+- Kiskiddo f7/f8: het zwarte masker telde als lijn en slokte het oog op; masker nu 14 (`geen_lijn`), oog 15 met strak vak (`gf` / `pupil`).
+- Harvestilt f8–f13: rood lijf in drie tonen zoals Scizor/Krabby (pal0 10/6/14, pal5 13/10/14), ogen `gf` of `pupil`.
+- Picapau f1 (pal0) en f2 (pal3), Picaraio f1/f2 (pal0) met front als model, NOTITIES per soort. Vel: `icoon_pijplijn/vel_gesprek3_alle_rondes_17dec.png`; keurder loopt.
+- Keurder: Kiskiddo f7 (alle fasen) en f8 (f00, f10) kandidaat; Picapau f1/f2 alle fasen; Picaraio f1 f00/f01/f11; Harvestilt geen (plat of grijze vlek, linkeroog weg). Reparaties van de keurder: Harvestilt f14/f15 (rood 11/7/6, rechteroogvak breder), Picaraio f3 (vleugel 11/7/6). Alle versies op `vel_gesprek3_alle_rondes_17dec.png`; Jordi kiest.
+
 ### [v0.0.1079] - Iconen: batch achteraan, deel 2 (17 dec)
 - Merge van het iconenwerk uit happy-planck (Mamallpa, Kunturay en anderen af) en affectionate-cray. Changelogsecties van affectionate-cray hernummerd naar v0.0.1073–1078, en hun §0-regels in ICOON_WERKWIJZE naar nr. 33–34. WACHTRIJ: 65 van 137 af.
 - Volgende 10 soorten achteraan in de lijst, met de front als model: Ludicolo, Lombre en Lotad (gaucho), Oricorio samba, tango en cumbia, Altaria en Swablu (onweerswolk), Vileplume en Gloom (regional). Per soort NOTITIES, gezichtstabel en kleurtabel, plus 1–3 rondes (m1–m3).
@@ -4797,6 +4818,11 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1081] - Iconen: Oricorio samba af; effen vlakken nooit goed (17 dec)
 - Oricorio samba: m1 f01 in `icoon/af/` (Jordi: "Samba m1 bedoel ik", "Ja"). WACHTRIJ: 68 van 137 af.
 - Nieuwe hoofdregel bovenaan ICOON_WERKWIJZE en in CLAUDE.md (Jordi: "maak als een van de belangrijkste regels dat effen vlakken gewoon nooit goed zijn").
+### [v0.0.1073] - Iconen: gnome-lijn, rondes voor Jordi (17 dec)
+- Merge van de iconenbranches happy-planck en affectionate-cray (ICOON_WERKWIJZE §0: hun nr. 29–30 zijn nu nr. 33–34).
+- Gnomini, Gnomad, Gnometrotter Rock/Ice/Grass via de front als model (§0 nr. 28/33), `geen_gezicht` (ogen onder de muts, geen mond; de neus gaat via de gewone reductie). Paletten: pal0 voor Gnomini, Gnomad, Rock (lavendel muts, roze lijf 11/10, broek 12/9); pal4 voor Ice en Grass.
+- Keurder: Ice/Grass f1 magenta lijf (pal4 index 8) → f2 (roze 7/13: oranje vlekken) → f3 (alle roze 7: effen) → Ice f4 in pal0, Grass f4 met donkerste blad op 4 tegen grijze spikkels.
+- Alle rondes en fasen op `docs/concept/sprites/icoon_pijplijn/rondes_gnome_17dec.png`; Jordi kiest.
 
 ### [v0.0.1082] - Iconen: ster-pseudo-lijn, rondes voor Jordi (17 dec)
 - Merge van het iconenwerk uit relaxed-faraday, youthful-johnson en youthful-dijkstra. ICOON_WERKWIJZE §0 hernummerd: nr. 36 (na een samenvatting stoppen), 37 (kleurreparaties na f1), 38 (effen vlakken). WACHTRIJ: 77 van 137 af.
@@ -4861,3 +4887,15 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1089] - Icoon: Blasphlamous af (17 dec)
 - Jordi: "Blasphlamous rechtsonder" → m3 f11 in `vuurduivel_fase2/icoon/af/` (config + BRON.md).
+### [v0.0.1075] - Les: kleurreparaties kosten definitie (17 dec)
+- Jordi bevestigt f1 voor Gnometrotter Ice en Grass: "F1, want per f gaat er steeds meer definitie weg". Vastgelegd als ICOON_WERKWIJZE §0 nr. 35.
+
+### [v0.0.1082] - Iconen: Bootoo en de Lanymph-lijn, rondes voor Jordi (17 dec)
+- Merge van het iconenwerk uit youthful-dijkstra en youthful-johnson; ICOON_WERKWIJZE §0 hernummerd tot nr. 38 (na een samenvatting stoppen = 32, effen vlakken = 36, kleurreparaties na f1 = 38).
+- Bootoo, Lanymph, Pupoodle, Purrpillar: front als model (§0 nr. 33), stap 1–7 (NOTITIES, palet, kleurtabel, 4 fasen, eigen controle, keurder). Rondes: Bootoo m1 (pal2 paars) en m2 (pal3 blauw); Lanymph m1 (grijs), m2 (bruin, vlekken), m3 (oogvakken strak, glimlicht); Pupoodle m1–m3 (glans/pupil/gf); Purrpillar m1.
+- Keurder: kandidaten Bootoo m1 f01/f00, m2 f00/f01; Lanymph m1 f11 (m3 na de reparatie); Pupoodle en Purrpillar geen kandidaat (ogen/neus liggen in het model tegen de omtrek; beste Pupoodle m1 f10, Purrpillar f01).
+- Vel met alle rondes: `docs/concept/sprites/icoon_pijplijn/rondes_bootoo_lanymph_17dec.png`; buren: `buren_bootoo_lanymph_17dec.png`. Wacht op Jordi.
+
+### [v0.0.1083] - Iconen: Bootoo en de Lanymph-lijn af (17 dec)
+- Jordi: "Bootoo 2e bovenste rij, lanymph eerste onderste rij, pupoodle m3 f10, purrpillar links".
+- Af in `icoon/af/` (icon.png 32×64, icon_anim.gif, config, BRON.md): Bootoo m1 f01 (pal2), Lanymph m3 f00 (pal5), Pupoodle m3 f10 (pal2), Purrpillar m1 f00 (pal2). Wachtrij: 81 van 137 af.

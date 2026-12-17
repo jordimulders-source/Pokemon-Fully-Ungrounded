@@ -1,6 +1,6 @@
 # Wachtrij iconen (gegenereerd door `wachtrij.py`; opnieuw draaien na elk afgerond gesprek)
 
-137 soorten; af: 102; open: 35 in 7 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
+137 soorten; af: 106; open: 31 in 7 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
 
 | Gesprek | Nr | Lijn | Soort | Front | Front h | Icoon h | Vorm | Route | Houding | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -25,6 +25,10 @@
 | – | 18 | Kolibrie-lijn | Soulibri | `kolibrie/af/kolibrie.png` | 53 | 22 | slank (0.34) | kijkhoek: zwevend | zelfde | af |
 | – | 19 | Picapau-lijn | Picapau | `picapau/af/picapau.png` | 50 | 22 | slank (0.49) | kijkhoek: rechtop | zelfde | af |
 | – | 20 | Picapau-lijn | Picaraio | `picapau_evo/af/picapau_evo.png` | 62 | 24 | slank (0.42) | kijkhoek: zwevend | zelfde | af |
+| – | 21 | Poedelmot-lijn | Pupoodle | `poedellarve/af/poedellarve.png` | 30 | 16 | massief (0.65) | kijkhoek: liggend | zelfde | af |
+| – | 22 | Poedelmot-lijn | Purrpillar | `poesrups/af/poesrups.png` | 34 | 18 | massief (0.58) | kijkhoek: liggend | zelfde | af |
+| – | 23 | Poedelmot-lijn | Lanymph | `poedelmot/af/poedelmot.png` | 45 | 21 | massief (0.64) | kijkhoek: zwevend | draai | af |
+| – | 24 | Bootoo | Bootoo | `potoo/af/potoo.png` | 64 | 25 | massief (0.64) | kijkhoek: rechtop | zelfde | af |
 | – | 25 | Sneeuwbolslak-lijn | Globsnail | `sneeuwbolslak/af/sneeuwbolslak.png` | 37 | 19 | massief (0.70) | kijkhoek: liggend | zelfde | af |
 | – | 26 | Sneeuwbolslak-lijn | Clionice | `sneeuwbolslak_fase2/af/sneeuwbolslak_fase2.png` | 40 | 20 | massief (0.60) | kijkhoek: zwevend | zelfde | af |
 | – | 27 | Sneeuwbolslak-lijn | Cryomet | `ijskomeet/af/ijskomeet.png` | 59 | 23 | slank (0.54) | front | zelfde | af |
@@ -106,38 +110,34 @@
 | – | 134 | Pacha-kwartet | Pumakay | `kay_pacha/af/kay_pacha.png` | 62 | 24 | slank (0.53) | kijkhoek: viervoeter | zelfde | af |
 | – | 135 | Pacha-kwartet | Yakuray | `uku_pacha/af/uku_pacha.png` | 62 | 24 | massief (0.62) | kijkhoek: slang (model vast) | zelfde | af |
 | – | 136 | Pacha-kwartet | Mamallpa | `pachamama/af/pachamama.png` | 54 | 22 | massief (0.57) | kijkhoek: rechtop | zelfde | af |
-| 2 | 21 | Poedelmot-lijn | Pupoodle | `poedellarve/af/poedellarve.png` | 30 | 16 | massief (0.65) | kijkhoek: liggend | zelfde | open |
-| 2 | 22 | Poedelmot-lijn | Purrpillar | `poesrups/af/poesrups.png` | 34 | 18 | massief (0.58) | kijkhoek: liggend | zelfde | open |
-| 2 | 23 | Poedelmot-lijn | Lanymph | `poedelmot/af/poedelmot.png` | 45 | 21 | massief (0.64) | kijkhoek: zwevend | draai | open |
-| 2 | 24 | Bootoo | Bootoo | `potoo/af/potoo.png` | 64 | 25 | massief (0.64) | kijkhoek: rechtop | zelfde | open |
 | 2 | 38 | Vuurwerk-lijn | Axolaunch | `vuurwerk_fase1/af/vuurwerk_fase1.png` | 62 | 24 | slank (0.43) | kijkhoek: slang | zelfde | open |
 | 2 | 39 | Vuurwerk-lijn | Pyrowyrm | `vuurwerk_fase3/af/vuurwerkslang.png` | 61 | 24 | slank (0.47) | kijkhoek: zwevend | zelfde | open |
-| 3 | 40 | Mate-lijn | Sipmate | `mate/af/mate.png` | 48 | 21 | massief (0.63) | rond | draai | open |
-| 3 | 42 | Vlieg-lijn | Flytron | `vlieglijn_fase1/af/vlieg.png` | 46 | 21 | massief (0.59) | kijkhoek: viervoeter | zelfde | open |
-| 3 | 44 | Vuurduivel-lijn | Impyre | `vuurduivel_fase1/af/vuurduivel.png` | 50 | 22 | slank (0.49) | kijkhoek: rechtop | zelfde | open |
-| 3 | 55 | Ster-pseudo | Supernyx | `ster_pseudo/fase2_supernova/af/supernova.png` | 44 | 21 | slank (0.42) | kijkhoek (geen fiche) | zelfde | open |
+| 2 | 40 | Mate-lijn | Sipmate | `mate/af/mate.png` | 48 | 21 | massief (0.63) | rond | draai | open |
+| 2 | 42 | Vlieg-lijn | Flytron | `vlieglijn_fase1/af/vlieg.png` | 46 | 21 | massief (0.59) | kijkhoek: viervoeter | zelfde | open |
+| 2 | 44 | Vuurduivel-lijn | Impyre | `vuurduivel_fase1/af/vuurduivel.png` | 50 | 22 | slank (0.49) | kijkhoek: rechtop | zelfde | open |
+| 2 | 55 | Ster-pseudo | Supernyx | `ster_pseudo/fase2_supernova/af/supernova.png` | 44 | 21 | slank (0.42) | kijkhoek (geen fiche) | zelfde | open |
 | 3 | 66 | Guaraná-lijn | Guaraneye | `guarana/af/guarana.png` | 37 | 19 | slank (0.50) | kijkhoek: slang | zelfde | open |
 | 3 | 67 | Guaraná-lijn | Guarangle | `guarana_fase2/af/guarana_fase2.png` | 51 | 22 | slank (0.54) | kijkhoek: slang | zelfde | open |
-| 4 | 68 | Sneeuwmonster-lijn | Sloshie | `sneeuwmonster/af/sneeuwmonster.png` | 42 | 20 | massief (0.71) | kijkhoek: rechtop | draai | open |
-| 4 | 69 | Sneeuwmonster-lijn | Saunowman | `sneeuwmonster_fase2/af/sneeuwmonster2.png` | 56 | 23 | massief (0.67) | kijkhoek: rechtop | draai | open |
-| 4 | 70 | Sneeuwmonster-lijn | Yetitowel | `sneeuwmonster_fase3/af/sauna_yeti.png` | 50 | 22 | massief (0.65) | kijkhoek: rechtop | draai | open |
+| 3 | 68 | Sneeuwmonster-lijn | Sloshie | `sneeuwmonster/af/sneeuwmonster.png` | 42 | 20 | massief (0.71) | kijkhoek: rechtop | draai | open |
+| 3 | 69 | Sneeuwmonster-lijn | Saunowman | `sneeuwmonster_fase2/af/sneeuwmonster2.png` | 56 | 23 | massief (0.67) | kijkhoek: rechtop | draai | open |
+| 3 | 70 | Sneeuwmonster-lijn | Yetitowel | `sneeuwmonster_fase3/af/sauna_yeti.png` | 50 | 22 | massief (0.65) | kijkhoek: rechtop | draai | open |
 | 4 | 71 | Hoatzin-lijn | Stinkling | `hoatzin/af/hoatzin_fase1.png` | 44 | 21 | slank (0.42) | kijkhoek: liggend | zelfde | open |
 | 4 | 72 | Hoatzin-lijn | Hoatoxin | `hoatzin/af/hoatzin_fase2.png` | 63 | 25 | slank (0.42) | kijkhoek: rechtop | zelfde | open |
-| 5 | 74 | Zandloper-lijn | Brainglass | `zandloper/fase2/af/zandloper_fase2.png` | 51 | 22 | slank (0.49) | kijkhoek: zwevend | draai | open |
-| 5 | 75 | Zandloper-lijn | Mainglass | `zandloper/fase3/af/zandloper_fase3.png` | 63 | 25 | slank (0.50) | kijkhoek: zwevend | draai | open |
-| 5 | 76 | Terreurvogel-lijn | Pecklith | `terreurvogel/fase1/af/terreurvogel_fase1.png` | 45 | 21 | slank (0.51) | kijkhoek: rechtop | zelfde | open |
-| 5 | 77 | Terreurvogel-lijn | Terroraxe | `terreurvogel/fase2/af/terreurvogel_fase2.png` | 40 | 20 | slank (0.42) | kijkhoek: liggend | zelfde | open |
+| 4 | 74 | Zandloper-lijn | Brainglass | `zandloper/fase2/af/zandloper_fase2.png` | 51 | 22 | slank (0.49) | kijkhoek: zwevend | draai | open |
+| 4 | 75 | Zandloper-lijn | Mainglass | `zandloper/fase3/af/zandloper_fase3.png` | 63 | 25 | slank (0.50) | kijkhoek: zwevend | draai | open |
+| 4 | 76 | Terreurvogel-lijn | Pecklith | `terreurvogel/fase1/af/terreurvogel_fase1.png` | 45 | 21 | slank (0.51) | kijkhoek: rechtop | zelfde | open |
+| 4 | 77 | Terreurvogel-lijn | Terroraxe | `terreurvogel/fase2/af/terreurvogel_fase2.png` | 40 | 20 | slank (0.42) | kijkhoek: liggend | zelfde | open |
 | 5 | 78 | Glyptodon-lijn | Glyptot | `glyptodon/fase1/af/glyptodon_fase1.png` | 31 | 17 | massief (0.59) | kijkhoek: viervoeter | zelfde | open |
 | 5 | 80 | Hitmongroove (Hitmontop) | Hitmongroove (Hitmontop) | `hitmontop_evo/af/hitmongroove.png` | 61 | 24 | slank (0.40) | kijkhoek: rechtop | zelfde | open |
-| 6 | 85 | Alphyena (Mightyena) | Alphyena (Mightyena) | `mightyena_evo/af/alphyena.png` | 61 | 24 | slank (0.53) | kijkhoek: viervoeter | zelfde | open |
-| 6 | 86 | Bibuilder (Bibarel) | Bibuilder (Bibarel) | `bibarel_evo/af/bibarel_evo.png` | 58 | 23 | massief (0.60) | kijkhoek: rechtop | zelfde | open |
-| 6 | 87 | Sunova (Sunflora) | Sunova (Sunflora) | `sunflora_evo/af/sunflora_evo.png` | 60 | 24 | massief (0.56) | rond | draai | open |
-| 6 | 88 | Krickestro (Kricketune) | Krickestro (Kricketune) | `kricketune_evo/af/krickestro.png` | 64 | 25 | slank (0.43) | kijkhoek: rechtop | draai | open |
+| 5 | 85 | Alphyena (Mightyena) | Alphyena (Mightyena) | `mightyena_evo/af/alphyena.png` | 61 | 24 | slank (0.53) | kijkhoek: viervoeter | zelfde | open |
+| 5 | 86 | Bibuilder (Bibarel) | Bibuilder (Bibarel) | `bibarel_evo/af/bibarel_evo.png` | 58 | 23 | massief (0.60) | kijkhoek: rechtop | zelfde | open |
+| 5 | 87 | Sunova (Sunflora) | Sunova (Sunflora) | `sunflora_evo/af/sunflora_evo.png` | 60 | 24 | massief (0.56) | rond | draai | open |
+| 5 | 88 | Krickestro (Kricketune) | Krickestro (Kricketune) | `kricketune_evo/af/krickestro.png` | 64 | 25 | slank (0.43) | kijkhoek: rechtop | draai | open |
 | 6 | 91 | Emolga-evoluties | Volugo (Emolga) | `emolga_evo/af/model.png` | 63 | 25 | slank (0.40) | kijkhoek: zwevend | zelfde | open |
 | 6 | 92 | Emolga-evoluties | Batango (Emolga) | `emolga_evo_fase3/af/fruitvampier.png` | 64 | 25 | massief (0.62) | kijkhoek: zwevend | draai | open |
-| 7 | 93 | Ledinaut (Ledian) | Ledinaut (Ledian) | `ledian_evo/af/ledian_evo.png` | 64 | 25 | slank (0.47) | kijkhoek: zwevend | zelfde | open |
-| 7 | 95 | Silicobra-lijn | Salticonda | `salticonda/af/salticonda.png` | 61 | 24 | massief (0.66) | kijkhoek: slang | zelfde | open |
-| 7 | 97 | Abra-lijn | Kadabra (regional) | `kadabra_regional/af/kadabra_charlatan.png` | 54 | 22 | slank (0.36) | kijkhoek: rechtop | zelfde | open |
-| 7 | 98 | Abra-lijn | Alakazam (regional) | `alakazam_regional/af/alakazam_charlatan.png` | 63 | 25 | slank (0.41) | kijkhoek: rechtop | zelfde | open |
+| 6 | 93 | Ledinaut (Ledian) | Ledinaut (Ledian) | `ledian_evo/af/ledian_evo.png` | 64 | 25 | slank (0.47) | kijkhoek: zwevend | zelfde | open |
+| 6 | 95 | Silicobra-lijn | Salticonda | `salticonda/af/salticonda.png` | 61 | 24 | massief (0.66) | kijkhoek: slang | zelfde | open |
+| 6 | 97 | Abra-lijn | Kadabra (regional) | `kadabra_regional/af/kadabra_charlatan.png` | 54 | 22 | slank (0.36) | kijkhoek: rechtop | zelfde | open |
+| 6 | 98 | Abra-lijn | Alakazam (regional) | `alakazam_regional/af/alakazam_charlatan.png` | 63 | 25 | slank (0.41) | kijkhoek: rechtop | zelfde | open |
 | 7 | 102 | Rufflet-lijn | Rufflet (regional) | `rufflet_regional/af/rufflet.png` | 46 | 21 | massief (0.56) | kijkhoek: rechtop | zelfde | open |
 | 7 | 103 | Rufflet-lijn | Harpiary | `harpij_braviary/af/harpij.png` | 61 | 24 | massief (0.58) | kijkhoek: rechtop | zelfde | open |

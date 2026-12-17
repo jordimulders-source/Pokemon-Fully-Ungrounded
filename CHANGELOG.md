@@ -4652,3 +4652,10 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Jordi: "Hummlet en Soulibri linksonder en de rest is gewoon niet goed" → Hummlet f2 oy0 ox0, Soulibri f4 (pal0) oy0 ox0 in `af/`.
 - Kiskiddo ("heeft nergens een goed oog") en Harvestilt ("nog steeds te plat"): vastgelopen met de front als model; staat in hun NOTITIES.
 - Kiskiddo en Harvestilt liggen voorlopig (Jordi: "Laat ze voorlopig liggen"); Stand van zaken bijgewerkt.
+
+### [v0.0.1077] - Iconen gesprek 3: Kiskiddo en Harvestilt opnieuw zonder Gemini, Picapau en Picaraio (17 dec)
+- Merge van het iconenwerk van happy-planck en affectionate-cray; §0-punten van affectionate-cray hernummerd tot 32–33, changelogversies tot 1071–1076.
+- Jordi: "Nee kiskiddo en harvestilt ga je zonder Gemini doen, dat ging fout doordat de methode niet goed werd toegepast" → ICOON_WERKWIJZE §0 nr. 34. Kijkhoekfiche voor Harvestilt teruggedraaid.
+- Kiskiddo f7/f8: het zwarte masker telde als lijn en slokte het oog op; masker nu 14 (`geen_lijn`), oog 15 met strak vak (`gf` / `pupil`).
+- Harvestilt f8–f13: rood lijf in drie tonen zoals Scizor/Krabby (pal0 10/6/14, pal5 13/10/14), ogen `gf` of `pupil`.
+- Picapau f1 (pal0) en f2 (pal3), Picaraio f1/f2 (pal0) met front als model, NOTITIES per soort. Vel: `icoon_pijplijn/vel_gesprek3_alle_rondes_17dec.png`; keurder loopt.

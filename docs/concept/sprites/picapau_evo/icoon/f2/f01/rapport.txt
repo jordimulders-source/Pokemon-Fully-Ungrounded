@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/picapau_evo/af/picapau_evo.png 31x31 oy0 ox1 pal0 (als f1, maar schaduwbruin 150,72,38 -> 14 (3 tonen 7/6/14 op het lijf))

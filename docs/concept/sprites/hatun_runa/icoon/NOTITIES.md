@@ -21,3 +21,8 @@
 - Rondes: f1 (ruwe tabel), f2 (geel), f3–f5 (nagelopen). Max 5 rondes bereikt → naar keurder, Jordi beslist.
 - 17 dec: vastgelopen. Jordi: "de rest is gewoon niet goed", "Kiskiddo heeft nergens een goed oog". Front als model geeft geen leesbaar oog (zwart masker); volgende stap: ander model (kijkhoek), Jordi beslist.
 - 17 dec: Jordi: "Laat ze voorlopig liggen".
+
+## 17 dec (gesprek 3): opnieuw met de front, zonder Gemini (§0 nr. 34)
+- Jordi: "Nee kiskiddo en harvestilt ga je zonder Gemini doen, dat ging fout doordat de methode niet goed werd toegepast".
+- Oorzaak oog: het zwarte masker (50,50,56) viel onder `lijn_L` en werd lijn 15, net als het oog (32,22,22); het oog verdween in het masker. Nu `geen_lijn` 50,50,56 → 14 (deel), oog 15. Oogvak strak om het zwart van het oog zelf: [18,47,20,49] (x 18–19, y 47–48), wit van de wenkbrauwstreep ernaast.
+- f7: oog `gf` (§0 nr. 30, Game Freak: 1 pupil + wit aan de kant waar het model wit heeft). f8: oog `pupil` + `oog_vrij` [16,46,22,50]. Kleurtabel verder = f5 (nagelopen). Vel: `icoon_pijplijn/vel_gesprek3_alle_rondes_17dec.png`.

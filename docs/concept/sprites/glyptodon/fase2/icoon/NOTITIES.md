@@ -6,6 +6,7 @@
   - m1 pal5: schild bruin 7/6, lijf grijs 2/1/14, hoorn 7/6, oog 13/10 (effen 0,27–0,30)
   - m2: donkerste schildbruin 90→14 als schaduw (zoals Torkoal; effen 0,18–0,22)
 - Keurder 17 dec: m1 effen schild (5); kandidaat m2 f11 (6); m2 f10 oog neigt naar lekkend.
+- Jordi 17 dec: "Glyptitan 1.2" -> m1 f01 in af/.
 
 ## Eerder (naslag, route 2, vervallen)
 ## Glyptodon fase 2-icoon (route 2, batch B, 28 nov)

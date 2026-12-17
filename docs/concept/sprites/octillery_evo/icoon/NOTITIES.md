@@ -7,3 +7,4 @@
   - m2: 96→6 (minder 14; nauwelijks verschil)
   - m3 (keurder): 72,16,32 → 14 (binnen-15 0,37 → 0,23)
 - Keurder 17 dec: geen kandidaat; te druk, kanonnen/rupsbanden onleesbaar (B nee); dichtst bij m3 f01 (5,5).
+- Jordi 17 dec: "krassault rechtsonder" -> m3 f11 in af/.

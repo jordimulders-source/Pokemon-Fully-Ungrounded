@@ -4805,3 +4805,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Rondes: Glyptot m1–m4 (schild effen tot m4: lijfgrijs 85 op 14), Glyptitan m1–m2 (m2: donkerste schildbruin op 14, zoals Torkoal), Hitmongroove m1, Krassault m1–m3 (m3: binnenlijn 72,16,32 op 14), Skinguin m1–m4 (m2/m4 rode schaduw op 14, m3/m4 strakker oogvak), Dundragoon m1.
 - Keurder: kandidaten Glyptot m4 f00/f11, Glyptitan m2 f11, Hitmongroove m1 f10, Dundragoon m1 f00/f01. Krassault (te druk) en Skinguin (effen rood of grijze vlekken; pal1 heeft geen tweede donkerrood) geen kandidaat.
 - Alle rondes en fasen op `docs/concept/sprites/icoon_pijplijn/vel_gesprek10_alle_rondes_17dec.png`; Jordi kiest.
+
+### [v0.0.1089] - Iconen: Glyptitan, Krassault, Skinguin, Dundragoon af; Glyptot-oog (17 dec)
+- Jordi: "Glyptitan 1.2, krassault rechtsonder, skinguin 4.3, dundragoon rechtsonder" → Glyptitan m1 f01, Krassault m3 f11, Skinguin m4 f10, Dundragoon m1 f11 in `icoon/af/`. WACHTRIJ: 90 van 137 af.
+- Jordi: "Glyptot mist een goed oog, hitmongroove is uberhaupt niet zo goed" → ICOON_WERKWIJZE §0 nr. 39. Glyptot m5: oog `gf` (pupil + glans zoals Game Freak); keurder: kandidaat m5 f10. Vel `icoon_pijplijn/vel_glyptot_oog_17dec.png`. Hitmongroove wacht op Jordi's punt.

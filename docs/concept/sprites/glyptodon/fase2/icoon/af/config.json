@@ -1,0 +1,36 @@
+{
+ "model": "docs/concept/sprites/glyptodon/fase2/af/glyptodon_fase2.png",
+ "uit": "docs/concept/sprites/glyptodon/fase2/icoon/m1",
+ "ogen": [
+  [
+   12,
+   41,
+   16,
+   43,
+   "pupil"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 5,
+  "pal_reden": "pal5: schild bruin 7/6, lijf grijs 2/1/14, hoorn cr\u00e8me 7/6, oog oranje 13/10, lijn 15",
+  "vast": {
+   "244,236,172": 7,
+   "228,216,138": 7,
+   "222,204,170": 7,
+   "240,166,104": 13,
+   "178,166,96": 6,
+   "180,154,114": 7,
+   "208,112,60": 10,
+   "128,126,120": 2,
+   "140,118,100": 6,
+   "100,100,96": 1,
+   "116,95,78": 6,
+   "90,71,62": 6,
+   "66,66,66": 14,
+   "46,46,48": 14,
+   "16,14,12": 15
+  }
+ },
+ "oy": 0,
+ "ox": 1
+}

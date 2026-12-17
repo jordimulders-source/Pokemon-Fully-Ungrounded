@@ -4853,3 +4853,11 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1088] - Iconen: Chiselcub, Mosaguar, Pitaling, Pitaleap en Pitarex af (17 dec)
 - Jordi: "2.2, 2.2, 3.4, 3.4, 1.4" (ronde.kolom) → Chiselcub f2 oy0 ox1, Mosaguar f2 oy0 ox1, Pitaling f3 oy1 ox1, Pitaleap f3 oy1 ox1, Pitarex f1 oy1 ox1, in `icoon/af/` (welp en steenjaguar: `steenmozaiek/icoon/{welp,steenjaguar}/af/`). Vel: `icoon_pijplijn/af_gesprek3_jaguar_pitahaya_17dec.png`.
 - Drie keuzes waren door de keurder afgewezen (Mosaguar f2, Pitaleap f3, Pitarex f1): Jordi bepaalt de lat (§0 nr. 20).
+### [v0.0.1088] - Iconen gesprek 5: Impyre en Blasphlamous, rondes voor Jordi (17 dec)
+- Merge van magical-sagan (Stellet en Singulord af); ICOON_WERKWIJZE §0: "effen vlakken" blijft nr. 37, "kleurreparaties na f1" wordt nr. 38.
+- Impyre en Blasphlamous met de front als model (§0 nr. 28, 32, 34), NOTITIES, gezichtstabel per soort (Impyre wit oog met pupil zoals Mankey/Sneasel, Blasphlamous rood oog in zwart zoals Absol/Houndoom), pal5 met nagelopen kleurtabel.
+- Impyre m1 (ogen pupil: linkeroog weg), m2 (ogen gf), m3 (links gf). Blasphlamous m1 (lijf effen in lijnkleur, hoorns weg), m2 (lijf geen lijn), m3 (+ hoorns 6/14).
+- Keurder: kandidaten Impyre m2 f00/f01/f11 en m3 f01; Blasphlamous m3 f00/f01/f11. Alle rondes en fasen: `icoon_pijplijn/rondes_vuurduivel_17dec.png`; Jordi kiest.
+
+### [v0.0.1089] - Icoon: Blasphlamous af (17 dec)
+- Jordi: "Blasphlamous rechtsonder" → m3 f11 in `vuurduivel_fase2/icoon/af/` (config + BRON.md).

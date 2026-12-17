@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/vuurduivel_fase2/af/vuurduivel2.png 28x30 oy1 ox1 pal5 (pal5: kop 3/7, vuur 9/13/10, lijf 2/1/14 (46,44,44 geen lijn: lijf was 50% lijnkleur 15, effen), poten 7/6 en hoorns 6 (hoorns vielen weg in het zwarte lijf), lijn 15)

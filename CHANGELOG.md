@@ -4815,3 +4815,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1090] - Iconen gesprek 11: Sunova af, Volugo-oog als masker (17 dec)
 - Sunova m4 af (Jordi: "Sunova rechts").
 - §0 nr. 40 (Jordi: "volugo nergens ogen. Je moet dat masker met een witte punt erin namaken"): Volugo m4/m5 met het oog als donker masker met witte punt (modus glans). Keurder: m5 f10 het dichtst bij (6), m4 f00 (5,5); 5 rondes bereikt, Jordi beslist. Vel `icoon_pijplijn/rondes_volugo_masker_17dec.png`.
+
+### [v0.0.1091] - Iconen gesprek 11: Volugo-oog naar het model (17 dec)
+- Jordi: "Ik zie geen ogen", "Kijk naar het model": het oog = witte ring met zwart pupilmasker en witte punt. Volugo m6/m7 (glans-vak om het pupilmasker vóór het pupil-vak om de ring). Keurder: m7 f11 (7). Vel `icoon_pijplijn/rondes_volugo_pupilmasker_17dec.png`.

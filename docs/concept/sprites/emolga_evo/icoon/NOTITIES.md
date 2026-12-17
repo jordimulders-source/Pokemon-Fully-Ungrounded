@@ -10,3 +10,5 @@
 - Keurder 17 dec: kandidaat m3 f10 (6,5, pupil linksonder in het wit i.p.v. rechts van het midden) en m2 f11 (6); gf maakte de rest van het vak niet kopkleur (vak vooral wit); klacht niet zeker opgelost.
 - Jordi 17 dec: "volugo nergens ogen. Je moet dat masker met een witte punt erin namaken" (§0 nr. 40). m4: glans [12,53,21,60]; m5: glans [13,54,20,59].
 - Keurder 17 dec: geen fase helemaal "masker met één punt erin"; dichtst bij m5 f10 (6, punt (10,28) in het masker, tweede wit op de rand, kinwit weg), dan m4 f00 (5,5) en m4 f10 (5); f11 (beide) weer een "0"-oog, f01 (beide) losse stippen. Daarmee 5 rondes (max, §5): Jordi beslist.
+- Jordi 17 dec op m4/m5: "Ik zie geen ogen", "Kijk naar het model". In het model is het oog een witte ring met een zwart pupilmasker (x15-18, y54-58) met een witte punt (x17, y57-58). m6: glans [15,54,19,59] + pupil [12,53,21,60]; m7: glans [16,55,19,59] + pupil [12,53,21,60].
+- Keurder 17 dec: m7 f11 (7) de enige met masker + witte punt binnen de ring; m6 f00/f11 (6,5) ring met pupil zonder punt; m6 f10, m7 f00/f10 lekken of wit vlak.

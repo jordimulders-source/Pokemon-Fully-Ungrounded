@@ -12,3 +12,12 @@
 ## Werkwijze (batch C, 28 nov)
 Route 2: `icoon_proefrit/route2.py` + eigen naloop `icoon_proefrit/batch_c_naloop.py` (via `batch_c_bouw.sh <icoonmap> <naam>`): omlijning dicht ook voor donkere tinten (index 14) aan de buitenrand, frame 2 opnieuw, en optioneel een deel (kop) apart schrappen en als geheel plaatsen. Niets getekend; geen handmatige pixelfixes (alle ingrepen automatisch: los weg, spikkel, omlijning dicht, oog 1-op-1).
 Check-NEE die bij alle route 2-iconen terugkomt: "omlijning boven donkerder dan onder" (overal index 15, zoals Shuppetto/Pincurchin), "frame 2 10-50% anders" (frame 2 = alleen schuiven, zoals de goedgekeurde voorbeelden), hoekig/rond (komt uit het schrappen, niets rond getekend).
+
+## Front als model
+- Route: front als model (ICOON_WERKWIJZE §0 nr. 28 en 33). Model = de goedgekeurde frontsprite.
+- Onmisbare kenmerken (front/SPEC): blauw vogeltje op een grijze wolk, gele bliksem op het hoofd.
+- Gezichtstabel: oog `glans` [27,27,30,30].
+- Rondes (configs `m<n>.json`, alle rasterfasen in `m<n>/`):
+  - m1 pal3: wolk grijs 2/1/14, vogel 6/5/4, bliksem 10/9
+- m2 (oogvak strak [28,27,30,30]) gaf 0-2 px verschil met m1: niet getoond.
+- Keurder 17 dec: geen kandidaat; gele bliksem valt weg, oog leest als 2 witte pixels.

@@ -1,0 +1,34 @@
+{
+ "model": "docs/concept/sprites/oricorio_dansen/cumbia/af/cumbia.png",
+ "uit": "docs/concept/sprites/oricorio_dansen/cumbia/icoon/m1",
+ "ogen": [
+  [
+   25,
+   15,
+   29,
+   19,
+   "glans"
+  ]
+ ],
+ "kleurcfg": {
+  "pal": 3,
+  "pal_reden": "pal3: lijf en rok blauw 6/5/4, rok wit 3, bloem geel 10/groen 9, rood 8, roze 7, lijn 15",
+  "vast": {
+   "252,252,252": 3,
+   "204,234,252": 3,
+   "240,219,70": 10,
+   "148,226,252": 6,
+   "255,166,181": 7,
+   "156,204,240": 6,
+   "96,190,238": 5,
+   "116,168,228": 5,
+   "70,182,97": 9,
+   "56,146,212": 5,
+   "80,128,204": 4,
+   "225,67,65": 8,
+   "148,75,92": 7,
+   "40,90,172": 4,
+   "16,20,32": 15
+  }
+ }
+}

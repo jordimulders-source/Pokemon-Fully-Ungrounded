@@ -1,0 +1,46 @@
+# Kreten: studie en voorstel (17 dec)
+
+Jordi (17 dec): "We moeten nog cries gaan maken, doe er studie naar al bestaande cries en kijk hoe we dit het beste kunnen gaan doen."
+Eerder (19 nov, `IDEEEN.md` → Kreten): "Ik wil liever geen bestaande kreten vervormen, maar dat komt op een ander moment. Latere generatie kreten gebruiken soms geluiden die op echte dieren lijken."
+
+## 1. Hoeveel kreten zijn er nodig
+Overzichtsvel (139 soorten): New 80, Evolutions of existing 14, Regional/convergent 37, Legendaries 6.
+- **Regional forms** hebben in de echte games **dezelfde kreet als de gewone vorm** (Alola, Galar, Hisui). Dat is geen vervorming, gewoon hergebruik. Vraag aan Jordi: geldt dat hier ook, of krijgen de convergente lijnen (Dustly-lijn, Uyuni-Silicobra/Salticonda) en de grote regionals een eigen kreet?
+- Zonder regionals: **±100 nieuwe kreten**.
+
+## 2. Wat de bestaande kreten zijn (gemeten, 1.161 bestanden)
+Meettool: `python3 tools/grounded/kreten/analyse.py [naam ...]`.
+
+| | Gen 1–3 (392) | Gen 4+ (665) |
+|---|---|---|
+| Rate | 10.512 Hz, 8-bit | 13.379 Hz, 8-bit |
+| Duur (p10 / mediaan / p90) | 0,39 / 0,73 / 1,21 s | 0,66 / 1,37 / 2,20 s |
+| Lettergrepen (energiepieken) | meestal 1, soms 2 | meestal 1, tot 4 |
+| Helderheid (spectraal zwaartepunt, mediaan) | 1.730 Hz | 2.030 Hz |
+| Ruisigheid (flatness, mediaan) | 0,53 (korrelig, synth + ruis) | 0,41 (meer toon, meer dierachtig) |
+
+- **Evolutielijnen** (20 starters/pseudo's gemeten): fase 3 duurt mediaan **2× zo lang** als fase 1 en is **±25 % donkerder**. Vaak zit hetzelfde motief in de hele lijn (Gen 1 bouwde kreten zelfs uit ±38 basiskreten met andere toonhoogte/lengte).
+- **De engine gebruikt de kreet op meer manieren** (`src/sound.c`): dubbelgevecht = alleen de eerste ±0,33 s, flauwvallen = lager, zwak = iets lager, Growl en Hyper Voice spelen hem **achterstevoren**, Roar knipt hem. Dus: het herkenbare deel moet in de eerste 0,3 s zitten, en achterstevoren mag hij niet raar klinken.
+- **Ruimte:** gecomprimeerd ±7 KB per seconde (Pikachu 4 KB, Garchomp 6 KB, Rillaboom 10 KB). 100 kreten van ±1,2 s ≈ **0,8 MB** van de 3,46 MB vrij. Kreten niet verlagen naar 10.512 Hz (Jordi, `MUZIEK.md`).
+
+## 3. Mogelijke werkwijzen
+| | Hoe | Plus | Min |
+|---|---|---|---|
+| A. Synthese (Claude, Python) | toon + ruis + filters, zoals de oude kreten | vrij van rechten, past bij Gen 3-korrel, per lijn één motief | klinkt snel "nep" bij dieren; Claude kan zelf niet luisteren |
+| B. Echte dierengeluiden + bewerken | opnames (CC0/public domain) lagen, toonhoogte, knippen | precies wat Jordi noemde (latere gens lijken op echte dieren); veel soorten zijn Zuid-Amerikaanse dieren (viscacha, potoo, hoatzin, kolibrie) | rechten per opname nakijken; sites als xeno-canto zijn meestal *NonCommercial/ShareAlike*; downloaden kan hier niet (netwerk) → Jordi levert aan |
+| C. AI-geluid (zoals Gemini bij de sprites) | Jordi genereert in een geluidstool, Claude zet om en knipt | snel, veel varianten, Jordi kiest | voorwaarden van de tool; vaak te "filmisch", moet kort en droog worden |
+| D. Eigen stem | Jordi neemt geluiden op, Claude bewerkt | uniek, gratis | veel bewerking nodig |
+
+## 4. Voorstel
+1. **Jordi levert de grondstof (B of C), Claude doet de afwerking**, zoals bij de sprites: Jordi kiest het geluid, Claude maakt er een kreet van en verandert niet meer dan nodig.
+2. **Synthese (A) alleen waar het van nature past:** machines en digitaal (Flytron, Buzzquito, Spoetnik-lijn, glitch-lijn), kosmisch (ster-pseudo), geesten.
+3. **Vaste afwerking** (`tools/grounded/kreten/naar_gba.py`): mono, stilte eraf, 13.379 Hz, 8-bit, luidheid gelijk aan de bestaande kreten, korte fade-out; met `--dubbel` ook de dubbelgevecht-versie om te controleren.
+4. **Regels per kreet** (uit de meting): 0,4–1,5 s (fase 1 kort, eindvorm ±2× zo lang en donkerder; legendaries mogen tot ±2,5 s); 1–2 lettergrepen, het kenmerk in de eerste 0,3 s; één motief per evolutielijn; ook achterstevoren aanhoren.
+5. **Alle versies aan Jordi**, per soort een paar varianten (wav's + de dubbel-versie); Jordi bepaalt de lat.
+6. **Proef:** drie soorten van verschillende aard: één dier (Zapacha), één machine (Spoetnik) en één legendary (Hanan Pacha). Daarna de werkwijze vastleggen en de rest per lijn doen.
+7. Inbouwen pas als de soorten zelf in de ROM komen (naam/data-fase): wav in `sound/direct_sound_samples/cries/`, label in `direct_sound_data.inc`, `cry_tables.inc` (ook de reverse-tabel), `include/constants/cries.h`, `.cryId` in de soortdata.
+
+## Open vragen voor Jordi
+- Welke grondstof: echte dierengeluiden (B), AI-geluid (C), eigen stem (D), of gemengd?
+- Regional forms dezelfde kreet als de gewone vorm (zoals de echte games)?
+- Mag de proef met Zapacha, Spoetnik en Hanan Pacha?

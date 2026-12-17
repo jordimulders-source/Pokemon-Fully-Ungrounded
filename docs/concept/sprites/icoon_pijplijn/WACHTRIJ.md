@@ -1,6 +1,6 @@
 # Wachtrij iconen (gegenereerd door `wachtrij.py`; opnieuw draaien na elk afgerond gesprek)
 
-137 soorten; af: 82; open: 55 in 12 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
+137 soorten; af: 84; open: 53 in 11 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
 
 | Gesprek | Nr | Lijn | Soort | Front | Front h | Icoon h | Vorm | Route | Houding | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -56,6 +56,7 @@
 | – | 100 | Dustly-lijn | Hauntflare | `hauntflare/af/hauntflare.png` | 54 | 22 | slank (0.53) | front | zelfde | af |
 | – | 101 | Dustly-lijn | Gengas | `gengas/af/gengas.png` | 64 | 25 | massief (1.00) | rond | zelfde | af |
 | – | 104 | Oddish-lijn | Oddish (regional) | `oddish_regional/af/oddish_regional.png` | 35 | 18 | slank (0.54) | 1 | zelfde | af |
+| – | 105 | Oddish-lijn | Gloom (regional) | `oddish_regional/gloom_sprite/af/gloom.png` | 42 | 20 | massief (0.65) | kijkhoek: rechtop | draai | af |
 | – | 106 | Oddish-lijn | Vileplume (regional) | `oddish_regional/vileplume_sprite/af/vileplume_regional.png` | 62 | 24 | slank (0.46) | kijkhoek: rechtop | draai | af |
 | – | 107 | Baltoy-lijn | Baltoy (regional) | `baltoy_regional/af/baltoy_regional.png` | 33 | 17 | massief (0.56) | front | voorwerp | af |
 | – | 108 | Baltoy-lijn | Claydol (regional) | `baltoy_regional/claydol_af/claydol_regional.png` | 64 | 25 | massief (0.62) | front | voorwerp | af |
@@ -68,6 +69,7 @@
 | – | 115 | Staryu-lijn | Staryu (regional) | `staryu_regional/staryu/af/staryu_regional.png` | 42 | 20 | massief (0.58) | 1 | zelfde | af |
 | – | 116 | Staryu-lijn | Starmie (regional) | `staryu_regional/starmie/af/starmie_regional.png` | 52 | 22 | massief (0.63) | 1 | zelfde | af |
 | – | 117 | Lotad-lijn | Lotad (gaucho) | `lotad_regional/af/lotad_gaucho.png` | 41 | 20 | massief (0.65) | kijkhoek: viervoeter | zelfde | af |
+| – | 118 | Lotad-lijn | Lombre (gaucho) | `lotad_regional/lombre/af/lombre_gaucho.png` | 57 | 23 | massief (0.64) | kijkhoek: rechtop | zelfde | af |
 | – | 119 | Lotad-lijn | Ludicolo (gaucho) | `lotad_regional/ludicolo/af/ludicolo_gaucho.png` | 62 | 24 | massief (0.62) | kijkhoek: rechtop | zelfde | af |
 | – | 120 | Mime-lijn | Mr. Mime (regional) | `mrmime_regional/bokser/af/bokser.png` | 64 | 25 | massief (1.00) | 1 | zelfde | af |
 | – | 121 | Mime-lijn | Mr. Prime | `mr_prime/af/mr_prime.png` | 63 | 25 | slank (0.45) | kijkhoek: rechtop | zelfde | af |
@@ -139,5 +141,3 @@
 | 11 | 98 | Abra-lijn | Alakazam (regional) | `alakazam_regional/af/alakazam_charlatan.png` | 63 | 25 | slank (0.41) | kijkhoek: rechtop | zelfde | open |
 | 11 | 102 | Rufflet-lijn | Rufflet (regional) | `rufflet_regional/af/rufflet.png` | 46 | 21 | massief (0.56) | kijkhoek: rechtop | zelfde | open |
 | 11 | 103 | Rufflet-lijn | Harpiary | `harpij_braviary/af/harpij.png` | 61 | 24 | massief (0.58) | kijkhoek: rechtop | zelfde | open |
-| 12 | 105 | Oddish-lijn | Gloom (regional) | `oddish_regional/gloom_sprite/af/gloom.png` | 42 | 20 | massief (0.65) | kijkhoek: rechtop | draai | open |
-| 12 | 118 | Lotad-lijn | Lombre (gaucho) | `lotad_regional/lombre/af/lombre_gaucho.png` | 57 | 23 | massief (0.64) | kijkhoek: rechtop | zelfde | open |

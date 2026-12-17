@@ -1,6 +1,6 @@
 # Wachtrij iconen (gegenereerd door `wachtrij.py`; opnieuw draaien na elk afgerond gesprek)
 
-137 soorten; af: 79; open: 58 in 12 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
+137 soorten; af: 80; open: 57 in 12 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
 
 | Gesprek | Nr | Lijn | Soort | Front | Front h | Icoon h | Vorm | Route | Houding | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -41,6 +41,7 @@
 | – | 52 | Satelliet-lijn | Orbiwatch | `satelliet_fase2/af/satelliet.png` | 48 | 21 | slank (0.52) | front | zelfde | af |
 | – | 53 | Satelliet-lijn | Cosmodome | `satelliet_fase3/af/ruimtestation.png` | 44 | 21 | slank (0.47) | front | zelfde | af |
 | – | 54 | Ster-pseudo | Stellet | `ster_pseudo/fase1_ster/af/ster.png` | 36 | 18 | massief (0.57) | kijkhoek (geen fiche) | zelfde | af |
+| – | 55 | Ster-pseudo | Supernyx | `ster_pseudo/fase2_supernova/af/supernova.png` | 44 | 21 | slank (0.42) | kijkhoek (geen fiche) | zelfde | af |
 | – | 56 | Ster-pseudo | Singulord | `ster_pseudo/fase3_zwart_gat/af/zwart_gat.png` | 59 | 23 | slank (0.36) | kijkhoek (geen fiche) | zelfde | af |
 | – | 58 | Capibara-lijn | Capykart | `capykart/af/capykart.png` | 61 | 24 | massief (0.61) | front | zelfde | af |
 | – | 59 | Huacasa | Huacasa | `tempel/af/tempel.png` | 60 | 24 | massief (0.66) | front | zelfde | af |
@@ -101,7 +102,6 @@
 | 4 | 43 | Vlieg-lijn | Buzzquito | `vlieglijn_fase2/af/mug.png` | 63 | 25 | slank (0.39) | kijkhoek: zwevend | zelfde | open |
 | 5 | 44 | Vuurduivel-lijn | Impyre | `vuurduivel_fase1/af/vuurduivel.png` | 50 | 22 | slank (0.49) | kijkhoek: rechtop | zelfde | open |
 | 5 | 45 | Vuurduivel-lijn | Blasphlamous | `vuurduivel_fase2/af/vuurduivel2.png` | 58 | 23 | massief (0.61) | kijkhoek: rechtop | zelfde | open |
-| 5 | 55 | Ster-pseudo | Supernyx | `ster_pseudo/fase2_supernova/af/supernova.png` | 44 | 21 | slank (0.42) | kijkhoek (geen fiche) | zelfde | open |
 | 5 | 57 | Capibara-lijn | Capybarrel | `capybarrel/af/capybarrel.png` | 34 | 18 | massief (0.66) | kijkhoek: viervoeter | zelfde | open |
 | 5 | 60 | Impala-lijn | Hornlet | `impala_lijn/dikdik/af/dikdik.png` | 52 | 22 | slank (0.51) | kijkhoek: viervoeter | zelfde | open |
 | 5 | 61 | Impala-lijn | Impalar | `impala_lijn/impala/af/impala.png` | 63 | 25 | slank (0.40) | kijkhoek: viervoeter | zelfde | open |

@@ -9,3 +9,4 @@
   - m3 = m1 + `geen_lijn` 60,32,100 (de hoofdkleur van het lijf, L 19,7, telde als lijn: grijze klodders in het lijf)
   - m4 = m2 + `geen_lijn` 60,32,100
 - Keurder 17 dec: kandidaat m4 f10 (6,5) en m4 f00 (6). m1/m2 grijze klodders (4,5); m3 effen vlak (vleugel/onderlijf bijna alles 9, 5,5); m4 f01/f11 oog klodder/blok (5,5). m4 is lichter lila dan het model.
+- Jordi 17 dec: "supernyx 2e van rechts 3e rij", daarna "M3 f10" -> m3 f10 in af/.

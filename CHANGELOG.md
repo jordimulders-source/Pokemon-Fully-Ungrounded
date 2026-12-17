@@ -4733,3 +4733,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1083] - Iconen: Stellet en Singulord af (17 dec)
 - Jordi: "Stellet linksboven", "Singulord onderste rij 2e van rechts" → Stellet m1 f00, Singulord m3 f10 in `icoon/af/` (config + BRON.md). WACHTRIJ: 79 van 137 af. Supernyx: keuze nagevraagd (3e rij van het vel of 3e Supernyx-rij).
+
+### [v0.0.1084] - Icoon: Supernyx af; ster-pseudo-lijn klaar (17 dec)
+- Jordi: "M3 f10" → Supernyx m3 f10 in `icoon/af/`. Daarmee hebben Stellet, Supernyx en Singulord alle drie een icoon. WACHTRIJ: 80 van 137 af.

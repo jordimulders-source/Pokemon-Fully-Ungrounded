@@ -8,3 +8,4 @@
 - Keurder 17 dec op m1: geen kandidaat (4,5–5): linkervleugel effen (64,64,82 en 98,96,114 beide 1); linkeroog WEG in alle fasen omdat het in het model tegen de buitenrand van de kop ligt (vak klopt; §3: zo naar Jordi met deze opmerking). Reparatie: 64,64,82 → 14.
   - m2 pal2: = m1 met 64,64,82 op 14 (vleugel 14 met hooglicht 1)
 - Keurder 17 dec op m2: vleugels beter (14 met licht 1), geen volle kandidaat: linkeroog weg (plakt in het model tegen de buitenrand); f11/f01 5,5 (beide ogen als glans te zien), f00/f10 5. Zo naar Jordi (§3).
+- Jordi 17 dec: "batango rechtsonder" -> m2 f11 in af/.

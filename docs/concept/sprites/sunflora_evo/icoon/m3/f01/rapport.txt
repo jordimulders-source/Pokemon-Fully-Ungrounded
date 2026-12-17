@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/sunflora_evo/af/sunflora_evo.png 27x30 oy0 ox1 pal3 (pal3: geel 11/10/9, oranje 13 met 8, navy 5/4/15, mond 8 met binnenkant 7, blad 12/14; m1 f00 met rechteroog als het linker)

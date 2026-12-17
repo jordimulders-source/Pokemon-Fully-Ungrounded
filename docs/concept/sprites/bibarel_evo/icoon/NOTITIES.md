@@ -6,3 +6,4 @@
 - Rondes (configs `m<n>.json`, alle rasterfasen in `m<n>/`):
   - m1 pal5: bruin 7/6/14 (zoals Bibarel-icoon), crème 3/7, staart oranje 13 + rood 10 + wit 3, neus 10, tanden 3/2
 - Keurder 17 dec: kandidaat m1 f10 en f11 (6,5). f00/f01 (5,5): rode neus ontbreekt. Bruin 7/6/14, staart 3 tonen; ogen wit + pupil.
+- Jordi 17 dec: "bibuilder 1" -> m1 f00 in af/.

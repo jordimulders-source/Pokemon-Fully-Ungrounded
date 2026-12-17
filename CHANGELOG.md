@@ -4804,3 +4804,10 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Rondes: Alphyena m1, Bibuilder m1, Sunova m1 (pal3) en m2 (pal4), Krickestro m1–m4 (rood: roze, effen, magenta, zalm), Volugo m1, Batango m1–m2 (vleugel 64,64,82 → 14 na keurder).
 - Keurder: kandidaten Alphyena m1 f01/f00/f10, Bibuilder m1 f10/f11, Sunova m1 alle fasen, Krickestro m4 f01/f11, Volugo m1 alle fasen; Batango geen (linkeroog plakt in het model tegen de buitenrand; m2 f01/f11 5,5).
 - Vel voor Jordi met alle rondes en fasen: `icoon_pijplijn/vel_gesprek11_17dec.png` (per soort ook `rondes_<soort>_17dec.png`). Wacht op Jordi's keuze.
+
+### [v0.0.1089] - Iconen gesprek 11: keuzes Jordi, Volugo en Sunova gerepareerd (17 dec)
+- Af (Jordi: "Alphyena 2, bibuilder 1, krickestro 2e van links onderste rij, batango rechtsonder"): Alphyena m1 f01, Bibuilder m1 f00, Krickestro m4 f01, Batango m2 f11 in `icoon/af/` (config + BRON.md). WACHTRIJ opnieuw gegenereerd (90 van 137 af).
+- §0 nr. 39 (Jordi: "volugo zie je geen ogen"; "sunova moeten beide ogen zoals de linker linksonderin").
+- Volugo m2 (strak pupilvak) en m3 (modus gf); keurder: m3 f10 en m2 f11, klacht niet zeker opgelost.
+- Sunova m3 (= m1 f00) en m4 (= m2 f00) met het linkeroog op de plek van het rechteroog (3 gelogde fixes; het rechteroog is in het model alleen lijnkleur); keurder: m3 (7).
+- Vel: `icoon_pijplijn/vel_gesprek11_reparaties_17dec.png`.

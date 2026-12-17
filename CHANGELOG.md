@@ -4618,3 +4618,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1068] - Iconen gesprek 2: rondes Tillegs, Harvestilt, Kiskiddo, Hummlet, Soulibri (17 dec)
 - Front als model (§0 nr. 28–29), eerste kleurtabel per soort, 4 rasterfasen per ronde. Tillegs f1–f2 (f2 lijn_min 3), Harvestilt f1–f3 (pal5, pal0, crème buik + lijn_min 3), Kiskiddo f1–f2 (f2 geel 9/8 i.p.v. oranje), Hummlet f1, Soulibri f1 (pal2) en f2 (pal0). Vellen `icoon_pijplijn/rondes_<soort>_17dec.png`; Jordi kiest.
+
+### [v0.0.1069] - Icoon: Tillegs af; Kiskiddo en Harvestilt minder effen (17 dec)
+- Tillegs af: f1 fase oy0 ox1 (Jordi: "Tillegs boven 3e van links is de enige die ik goed kan keuren").
+- Jordi: "Kiskiddo is gewoon weer een effen vlak, totaal niet zoals de iconen die we al deden. Zelfde voor harvestilt." Oorzaak: de eerste kleurtabel was niet nagelopen (stap 3: 2–3 tonen per deel). Kiskiddo f3–f5 en Harvestilt f4–f6 met nagelopen tabellen; vellen `rondes_<soort>_17dec_b.png`.

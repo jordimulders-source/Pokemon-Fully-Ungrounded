@@ -11,3 +11,4 @@
 - Check (af/check.txt): 12 OK; NEE: NEE  omlijning boven donkerder dan onder | boven 70, onder 68; NEE  niet hoekig: rechte randstukken <= 0.27 (in-game mediaan 0.12) | 0.41; NEE  rond: trapjes >= 46 per 100 rand (in-game mediaan 55) | 38.5; NEE  kleurvlakken 10-42 (in-game mediaan 20, Gen 9 25) | 9; NEE  frame 2: 10-50% anders (kleine handeling) | 0.02. Reden NEE: frame 2 is per opdracht alleen schuiven; hoekig/rond/omlijning boven komen uit de schrapreductie zelf (niets bijgetekend).
 
 - 17 dec (gesprek 2, front als model): rondes f* gemaakt met kleurtabel.py + maak_varianten.py; vel `icoon_pijplijn/rondes_*_17dec.png`; wacht op Jordi.
+- 17 dec: Jordi over f1/f2: "gewoon weer een effen vlak" → kleurtabel nagelopen (2-3 tonen per deel, §0 nr. 7/22): f3–f5, vel rondes_kiskiddo_17dec_b.png.

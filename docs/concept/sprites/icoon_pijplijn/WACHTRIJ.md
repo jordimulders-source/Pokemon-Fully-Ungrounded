@@ -1,6 +1,6 @@
 # Wachtrij iconen (gegenereerd door `wachtrij.py`; opnieuw draaien na elk afgerond gesprek)
 
-137 soorten; af: 53; open: 84 in 17 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
+137 soorten; af: 54; open: 83 in 17 gesprekken. Werkwijze: `docs/lessen/ICOON_WERKWIJZE.md`; opdracht per gesprek: `SESSIE.md`.
 
 | Gesprek | Nr | Lijn | Soort | Front | Front h | Icoon h | Vorm | Route | Houding | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -15,6 +15,7 @@
 | – | 8 | Nachtaap-lijn | Curiqui | `nachtaap_fase3/af/nachtaap_fase3.png` | 59 | 23 | slank (0.50) | kijkhoek: zwevend (model vast) | zelfde | af |
 | – | 9 | Cavia-lijn | Cuyby | `cuyby/ronde4/anim_front.png` | 33 | 17 | massief (0.78) | kijkhoek (geen fiche) | rond | af |
 | – | 10 | Cavia-lijn | Cuychu | `cuyby_evo/ronde6/anim_front.png` | 44 | 21 | massief (0.67) | rond | rond | af |
+| – | 11 | Langpootmug-lijn | Tillegs | `langpootmug/af/langpootmug.png` | 48 | 21 | slank (0.49) | kijkhoek (geen fiche) | zelfde | af |
 | – | 14 | Koningstiran-lijn | Princadee | `awki/af/awki.png` | 59 | 23 | slank (0.42) | kijkhoek: liggend (model vast) | zelfde | af |
 | – | 15 | Koningstiran-lijn | Sunperor | `koningstiran/af/sapa_inca.png` | 62 | 24 | massief (0.57) | kijkhoek: rechtop (model vast) | zelfde | af |
 | – | 16 | Zapacha | Zapacha | `viscacha/af/viscacha.png` | 49 | 21 | slank (0.47) | kijkhoek (geen fiche) | zelfde | af |
@@ -57,29 +58,28 @@
 | – | 131 | Regi's | Regiaqua | `regiaqua/af/regiaqua.png` | 50 | 22 | massief (0.58) | front | voorwerp | af |
 | – | 132 | Regi's | Regicosmo | `regicosmo/af/regicosmo.png` | 46 | 21 | slank (0.49) | front | voorwerp | af |
 | – | 135 | Pacha-kwartet | Yakuray | `uku_pacha/af/uku_pacha.png` | 62 | 24 | massief (0.62) | kijkhoek: slang (model vast) | zelfde | af |
-| 2 | 11 | Langpootmug-lijn | Tillegs | `langpootmug/af/langpootmug.png` | 48 | 21 | slank (0.49) | kijkhoek (geen fiche) | zelfde | open |
 | 2 | 12 | Langpootmug-lijn | Harvestilt | `hooiwagen/af/hooiwagen.png` | 51 | 22 | slank (0.36) | kijkhoek (geen fiche) | zelfde | open |
 | 2 | 13 | Koningstiran-lijn | Kiskiddo | `hatun_runa/af/hatun_runa.png` | 43 | 20 | slank (0.47) | kijkhoek: liggend | zelfde | open |
 | 2 | 17 | Kolibrie-lijn | Hummlet | `kolibrie_pre/af/kolibrie_pre.png` | 35 | 18 | slank (0.49) | kijkhoek: liggend | zelfde | open |
 | 2 | 18 | Kolibrie-lijn | Soulibri | `kolibrie/af/kolibrie.png` | 53 | 22 | slank (0.34) | kijkhoek: zwevend | zelfde | open |
-| 3 | 19 | Picapau-lijn | Picapau | `picapau/af/picapau.png` | 50 | 22 | slank (0.49) | kijkhoek: rechtop | zelfde | open |
-| 3 | 20 | Picapau-lijn | Picaraio | `picapau_evo/af/picapau_evo.png` | 62 | 24 | slank (0.42) | kijkhoek: zwevend | zelfde | open |
+| 2 | 19 | Picapau-lijn | Picapau | `picapau/af/picapau.png` | 50 | 22 | slank (0.49) | kijkhoek: rechtop | zelfde | open |
+| 2 | 20 | Picapau-lijn | Picaraio | `picapau_evo/af/picapau_evo.png` | 62 | 24 | slank (0.42) | kijkhoek: zwevend | zelfde | open |
 | 3 | 21 | Poedelmot-lijn | Pupoodle | `poedellarve/af/poedellarve.png` | 30 | 16 | massief (0.65) | kijkhoek: liggend | zelfde | open |
 | 3 | 22 | Poedelmot-lijn | Purrpillar | `poesrups/af/poesrups.png` | 34 | 18 | massief (0.58) | kijkhoek: liggend | zelfde | open |
 | 3 | 23 | Poedelmot-lijn | Lanymph | `poedelmot/af/poedelmot.png` | 45 | 21 | massief (0.64) | kijkhoek: zwevend | draai | open |
 | 3 | 24 | Bootoo | Bootoo | `potoo/af/potoo.png` | 64 | 25 | massief (0.64) | kijkhoek: rechtop | zelfde | open |
-| 4 | 25 | Sneeuwbolslak-lijn | Globsnail | `sneeuwbolslak/af/sneeuwbolslak.png` | 37 | 19 | massief (0.70) | kijkhoek: liggend | zelfde | open |
-| 4 | 26 | Sneeuwbolslak-lijn | Clionice | `sneeuwbolslak_fase2/af/sneeuwbolslak_fase2.png` | 40 | 20 | massief (0.60) | kijkhoek: zwevend | zelfde | open |
+| 3 | 25 | Sneeuwbolslak-lijn | Globsnail | `sneeuwbolslak/af/sneeuwbolslak.png` | 37 | 19 | massief (0.70) | kijkhoek: liggend | zelfde | open |
+| 3 | 26 | Sneeuwbolslak-lijn | Clionice | `sneeuwbolslak_fase2/af/sneeuwbolslak_fase2.png` | 40 | 20 | massief (0.60) | kijkhoek: zwevend | zelfde | open |
 | 4 | 28 | Steenjaguar-lijn | Chiselcub | `steenmozaiek/af/welp.png` | 45 | 21 | massief (0.55) | kijkhoek: liggend | zelfde | open |
 | 4 | 29 | Steenjaguar-lijn | Mosaguar | `steenmozaiek/af/steenjaguar.png` | 48 | 21 | slank (0.54) | kijkhoek: viervoeter | zelfde | open |
-| 5 | 35 | Pitahaya-draak-lijn | Pitaling | `pitahaya_draak/af/pitahaya_draak.png` | 49 | 21 | massief (0.71) | kijkhoek: rechtop | zelfde | open |
-| 5 | 36 | Pitahaya-draak-lijn | Pitaleap | `pitahaya_draak_fase2/af/pitahaya_draak_fase2.png` | 33 | 17 | massief (0.63) | kijkhoek: viervoeter | zelfde | open |
-| 5 | 37 | Pitahaya-draak-lijn | Pitarex | `pitahaya_draak_fase3/af/pitahaya_draak_fase3.png` | 50 | 22 | massief (0.58) | kijkhoek: rechtop | zelfde | open |
+| 4 | 35 | Pitahaya-draak-lijn | Pitaling | `pitahaya_draak/af/pitahaya_draak.png` | 49 | 21 | massief (0.71) | kijkhoek: rechtop | zelfde | open |
+| 4 | 36 | Pitahaya-draak-lijn | Pitaleap | `pitahaya_draak_fase2/af/pitahaya_draak_fase2.png` | 33 | 17 | massief (0.63) | kijkhoek: viervoeter | zelfde | open |
+| 4 | 37 | Pitahaya-draak-lijn | Pitarex | `pitahaya_draak_fase3/af/pitahaya_draak_fase3.png` | 50 | 22 | massief (0.58) | kijkhoek: rechtop | zelfde | open |
 | 5 | 38 | Vuurwerk-lijn | Axolaunch | `vuurwerk_fase1/af/vuurwerk_fase1.png` | 62 | 24 | slank (0.43) | kijkhoek: slang | zelfde | open |
 | 5 | 39 | Vuurwerk-lijn | Pyrowyrm | `vuurwerk_fase3/af/vuurwerkslang.png` | 61 | 24 | slank (0.47) | kijkhoek: zwevend | zelfde | open |
 | 5 | 40 | Mate-lijn | Sipmate | `mate/af/mate.png` | 48 | 21 | massief (0.63) | rond | draai | open |
-| 6 | 42 | Vlieg-lijn | Flytron | `vlieglijn_fase1/af/vlieg.png` | 46 | 21 | massief (0.59) | kijkhoek: viervoeter | zelfde | open |
-| 6 | 43 | Vlieg-lijn | Buzzquito | `vlieglijn_fase2/af/mug.png` | 63 | 25 | slank (0.39) | kijkhoek: zwevend | zelfde | open |
+| 5 | 42 | Vlieg-lijn | Flytron | `vlieglijn_fase1/af/vlieg.png` | 46 | 21 | massief (0.59) | kijkhoek: viervoeter | zelfde | open |
+| 5 | 43 | Vlieg-lijn | Buzzquito | `vlieglijn_fase2/af/mug.png` | 63 | 25 | slank (0.39) | kijkhoek: zwevend | zelfde | open |
 | 6 | 44 | Vuurduivel-lijn | Impyre | `vuurduivel_fase1/af/vuurduivel.png` | 50 | 22 | slank (0.49) | kijkhoek: rechtop | zelfde | open |
 | 6 | 45 | Vuurduivel-lijn | Blasphlamous | `vuurduivel_fase2/af/vuurduivel2.png` | 58 | 23 | massief (0.61) | kijkhoek: rechtop | zelfde | open |
 | 7 | 46 | Gnome-lijn | Gnomini | `gnomini/af/gnomini.png` | 41 | 20 | massief (0.68) | kijkhoek: rechtop | draai | open |

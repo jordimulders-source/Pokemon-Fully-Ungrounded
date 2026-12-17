@@ -1,3 +1,5 @@
+> **Naam: Cryomet** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # IJskomeet (fase 3 sneeuwbolslak-lijn, Ice/Cosmic): SPEC
 
 Model: `referenties/gemini_gekozen_r7.png` (Gemini ronde 7). Rondes en prompts: `gemini/PROMPT.md`. Lijn: `docs/concept/IDEEEN.md` (Sneeuwbol-Pokémon); fase 1: `../sneeuwbolslak/af/`.

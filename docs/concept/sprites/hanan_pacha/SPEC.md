@@ -1,3 +1,5 @@
+> **Naam: Kunturay** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Hanan Pacha – condor-legendary (Fire/Flying)
 
 Trio van de drie Inca-werelden (zie `docs/concept/POKEMON.md` → Legendaries). Wezen, geen godenbeeld (Jordi: "net als dat groudon een behemoth is en kyogre een leviathan"). Moet ogen als een box legendary.

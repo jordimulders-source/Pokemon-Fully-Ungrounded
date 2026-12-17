@@ -1,3 +1,5 @@
+> **Naam: Volugo (Emolga)** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Emolga-evolutie (wingsuit)
 
 ## Besloten (Jordi, 22 nov)

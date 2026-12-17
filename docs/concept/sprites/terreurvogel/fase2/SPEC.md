@@ -1,3 +1,5 @@
+> **Naam: Terroraxe** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Terreurvogel-lijn – SPEC
 
 Regionaal fossiel, **Rock/Fighting**, 2 fases. Tegenhanger van de glyptodon (Rock/Normal, wall). Achtergrond: `docs/concept/IDEEEN.md` → "Regionale fossielen".

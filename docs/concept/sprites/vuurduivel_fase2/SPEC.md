@@ -1,3 +1,5 @@
+> **Naam: Blasphlamous** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Vuurduivel fase 2 (Fire/Dark), evolutie van vuurduivel fase 1
 
 ## Jordi (letterlijk)

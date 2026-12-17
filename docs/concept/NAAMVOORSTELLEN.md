@@ -1,4 +1,8 @@
-# Naamvoorstellen soorten zonder naam (28 nov, Claude)
+# Naamvoorstellen en naamgeschiedenis
+
+**De geldende namen staan in `NAMEN.md`** (enige naamlijst). Dit bestand is naslag: voorstellen en hoe de namen gekozen zijn.
+
+## Voorstellen 28 nov (Claude)
 
 Jordi: "laatste nog, laten we de namen van de pokemon vast leggen die er nog geen hebben". Voorstellen, Jordi kiest. Gecontroleerd: geen bestaande soortnaam in de repo, max 12 tekens. Eerste optie = voorkeur Claude. Regionale vormen houden hun naam (Kadabra, Alakazam, Oricorio enz.).
 
@@ -118,3 +122,31 @@ Gecontroleerd: geen bestaande soortnaam in de repo, max 12 tekens. Open.
 | C, karakter | Peekafly (peek-a-boo + fly: gluurt achter zijn vleugels) | Plowpa (plow + pa: "daddy longlegs" als boer) |
 Losse reserves fase 2: Tillegs (till + legs), Furrowleg (furrow + leg).
 - **Gekozen (Jordi, 8 dec: "Tillegs en Harvestilt"; bevestigd: "Ja. Ik vind Tillegs het beste passen. Zelfs passend bij tipula"):** **Tillegs** (langpootmug), **Harvestilt** (hooiwagen).
+
+## Geschiedenis (uit POKEMON.md → Werknamen, verplaatst 17 dec)
+- "voor nu allemaal goed, dat worden de working names": **Picaraio** (Picapau-evolutie), **Hummlet** (kolibrie fase 1), **Cholucha** (cholita-lama), **Pupoodle** (poedellarve).
+- Werknamen 8 nov: **Bandolingo** (olinguito; vervangt Bandingo, dat te veel op "Mandingo" lijkt; Jordi: lang, "maar bulbasaur en charmander ook"), **Zapacha** (viscacha; "geniaal, bekt lekker"), **Bootoo** (great potoo; "het meest pokemon").
+- **Krickestro** (Kricketune-evolutie, Bug/Fairy, dirigent): Jordi "Krickestra klinkt wat beter, maar krickestro past beter. Doe maar stro voor nu." (22 nov).
+- **Alphyena** (Mightyena-evolutie, Dark/Fighting, female only): Jordi "alphyena vind ik ook wel een goede", "nee doe maar alphyena" (22 nov).
+- **Shuppetto** (Banette-evolutie, Ghost/Dark puppetmaster): Jordi "Naam wordt Shuppetto" (17 nov).
+- **Werknamen 28 nov (Jordi, drie rondes; alles in `NAAMVOORSTELLEN.md`):** Chiselcub (steenjaguar-welp), Blobble (blobfish fase 2), Pitaleap (pitahaya fase 2, vervangt Tejuice), Pitarex (pitahaya fase 3), Sipmate (mate-kalebas), Blasphlamous (vuurduivel fase 2), Sputnot / Orbiwatch / Cosmodome (satelliet-lijn), Huacasa (levende tempel), Hornlet / Kudoro (dikdik, kudu), Errorlog / Malhydra (glitch fase 2 en 3; Malwyrm vervallen wegens Pyrowyrm), Guaraneye / Guarangle, Sloshie / Saunowman / Yetitowel (sneeuwmonster-lijn), Stinkling / Hoatoxin (hoatzin), Grainglass / Brainglass / Mainglass (zandloper), Pecklith / Terroraxe (terreurvogel), Glyptot / Glyptitan, Sunova (Sunflora-evo), Solclipse (Solrock-evo), Lunacrim (Lunatone-evo), Volugo / Batango (Emolga-lijn), Ledinaut (Ledian-evo); Pacha-kwartet: Kunturay (Hanan Pacha), Pumakay (Kay Pacha), Yakuray (Uku Pacha), Mamallpa (Pachamama).
+- **Werknamen 21 nov (Jordi: "Ik ben fan van ...")**: **Flytron** (robotvlieg), **Purrpillar** (poesrups), **Globsnail** (sneeuwbolslak fase 1), **Clionice** (fase 2), **Cryomet** (ijskomeet), **Mosaguar** (steenjaguar), **Axolaunch** (vuurwerk fase 1), **Pyrowyrm** (vuurwerkslang; sinds 27 nov fase 2, Jordi, 27 nov: "fase 2 is geschrapt en fase 3 is fase 2 geworden"), **Pitaling** (pitahaya-draak fase 1). Tweede ronde: **Rowmate** (mate-kano; "hilarisch goed") en **Tejuice** (pitahaya-draak fase 2). Gepauzeerd ("pauzeer de rest voor nu, misschien bedenk ik nog wat leuks"): steenjaguar-welp (voorstellen Mosaicub, Chavicub, Tessercub), blobfish (Gumblob/Flanguish, Gummope/Mopudding, Jellump/Flanslump), spooktrein fase 1 (Rustcart, Scrapuff, Chuggle) en 3 (Ghoulomotive, Phantomotive, Choochoul), pitahaya fase 3 (Pitahadrake, Pitarannos, Komodrupe), mate-kalebas (Gourdito, Matebash), mug: **Buzzquito** (Jordi 22 nov: "Buzzquito neig ik naar", daarna "ja" als werknaam; Mosquitesla/Voltquito vervallen).
+- **Wagogogon** (spooktrein fase 2, Steel/Ghost): Jordi "spooktrein fase 2 heet Wagogogon" (21 nov).
+- **Hexpress** (spooktrein fase 3, Steel/Ghost): Jordi "Hexpress is geniaal" (21 nov; hex + express; idee van Jordi: "iets met het woord express").
+- **Kiskiddo** (hatun runa, fase 1 koningstiran-lijn): Jordi "Kiskiddo akkoord" (8 nov).
+- **Rollen (Jordi, 8 nov):** de Inca-vogellijn (Kiskiddo → awki → Sapa Inca) wordt de regional birds, "de pidgey van deze regio"; de viscacha (Zapacha) wordt de electric rodent. De early route insect komt nog; Pupoodle is dat niet. (Jordi, 27 nov: "early route insect komt misschien nog later maar heb geen inspiratie meer voor nu. Er kan idd altijd nog een bestaande soort in de tussentijd.")
+- **Moonkey** (nachtaap fase 2): Jordi "Moonkey is echt heel geniaal, die doen we" (8 nov).
+- Werknamen 8 nov (Jordi): **Llamauler** (lama fase 2; "toch het beste"), **Vigiloot** (wasbeer; "voor nu"), **Nocticue** (nachtaap fase 1), **Princadee** (awki; koningstiran, geen kiskadie: "wil wel qua immersie goed blijven zitten").
+- **Sunperor** (Sapa Inca): Jordi "voorlopig toch voor Sunperor, maar houd intirano in gedachten mocht ik in de toekomst weer gaan twijfelen" (8 nov). Reserve: **Intirano** (Inti + tirano; traditie van Entei/Raikou/Suicune/Tapu).
+- **Soulibri** (kolibrie, Ghost/Flying; na Hummlet): Jordi "Soulibri is goed" (8 nov).
+- **Curiqui** (muriqui, nachtaap fase 3) en **Lanymph** (poedelmot): Jordi (8 nov); Lunurse afgewezen ("nurse heeft in de pokemon franchise toch teveel een link met nurse joy"). Daarmee heeft elke afgemaakte frontsprite een (werk)naam.
+- Picaraio of Raiopau (8 nov): Jordi "Picaraio dan!" (*pica* = pikken blijft hoorbaar, zoals in Picapau).
+- Alpaca: Jordi denkt aan **Palpaca** (pal + alpaca; "klinkt als een pokemon naam, want flamigo bestaat ook"), nog niet helemaal tevreden, wel beter dan Alpunch/Fluffist/Paqucha.
+- **Palpaca** is ook werknaam (Jordi, 7 nov: "Palpaca mag je ook doen"). Werknamen zijn rond "totdat ze ooit aangepast worden" (Jordi).
+- **Werknamen 26 nov (Jordi):** "spooktrein fase 1 heet scrapstack, vuurduivel fase 1 impyre, bibarel evo wordt bibuilder en de impala wordt impalar": **Scrapstack** (spooktrein fase 1), **Impyre** (vuurduivel fase 1), **Bibuilder** (Bibarel-evolutie), **Impalar** (impala, fase 2 impala-lijn).
+- **Werknamen 8 dec (Jordi: "Stellet, Supernyx en Singulord, zet ze maar vast"):** **Stellet** (ster, fase 1), **Supernyx** (supernova, fase 2), **Singulord** (zwart gat, fase 3), ster-pseudo-lijn Dragon/Cosmic; voorstellen in `NAAMVOORSTELLEN.md`.
+- **Werknamen 8 dec (Jordi, 8 dec: "Tillegs en Harvestilt"; bevestigd: "Ja. Ik vind Tillegs het beste passen. Zelfs passend bij tipula"):** **Tillegs** (langpootmug, fase 1), **Harvestilt** (hooiwagen, fase 2); voorstellen in `NAAMVOORSTELLEN.md`.
+- **Werknaam 26 nov (Jordi):** "blobfish fase 1 mag gumfish heten" → **Gumfish** (blobfish fase 1, winegum).
+- **Werknaam 26 nov (Jordi):** "glitch fase 1 mag Missingraph. heten" → **Missingraph.** (glitch-lijn fase 1, met punt; 12 tekens = precies `POKEMON_NAME_LENGTH` 12).
+- **Overzichtsvel:** ronde namen tussen aanhalingstekens (Jordi, 7 nov), ook "DJ Rotom" en "Silicobra" (regional). Script: `docs/concept/sprites/showcase/maak_vel.py`.
+- Niet gekozen voorstellen van Claude (7 nov): lama Brawllama/Llamauler/Cargallama; wasbeer Vigilacoon/Clawstice/Mascarón; nachtaap 1 Aotiny/Tutito/Nocticue; nachtaap 2 Killamono/Lunaotus/Vigilune; muriqui Kallamuri/Muriquilla/Yatiriqui; kolibrie Mainumby/Soulibri/Animibri; Sapa Inca Intirano/Sapainca/Mascaypacha; poedelmot Moodle/Tepuffle/Poodlemoth.

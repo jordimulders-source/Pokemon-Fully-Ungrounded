@@ -1,3 +1,5 @@
+> **Naam: Pumakay** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Kay Pacha (werknaam) – poema van het legendary-trio
 
 Trio: Hanan Pacha (condor), Kay Pacha (poema, deze wereld), Uku Pacha (slang); Pachamama erboven.

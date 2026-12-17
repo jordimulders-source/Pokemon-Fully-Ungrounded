@@ -1,3 +1,5 @@
+> **Namen:** **Staryu (regional)** = chocolate chip-koekje; **Starmie (regional)** = versierd koekje (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze namen)
+
 # Regionale Staryu/Starmie: koekjes (27 nov)
 
 ## Jordi letterlijk

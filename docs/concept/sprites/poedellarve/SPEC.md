@@ -1,3 +1,5 @@
+> **Naam: Pupoodle** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Poedellarve (voorvorm van de poedelmot): SPEC
 
 Werkwijze: `docs/lessen/SPRITE_WERKWIJZE.md` (Gemini-model namaken) + `docs/lessen/SPRITE_KERN.md` (BELANGRIJKSTE REGEL: alleen (1) heel accuraat op het model, (2) Gen 3 volgens onze eisen). Eindvorm: `../poedelmot/` (fase 2 van 2; deze larve is fase 1).

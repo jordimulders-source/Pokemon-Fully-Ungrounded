@@ -1,3 +1,5 @@
+> **Naam: Cosmodome** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Ruimtestation (Cosmic/Steel-lijn, fase 3), SPEC
 
 Basis (eerdere besluiten, `satelliet_lijn/SPEC.md`): fase 3 = ruimtestation uit gekoppelde modules waarin de satellieten herkenbaar blijven, groter en complexer (zoals Magneton); pure machine; fase 1 (bol met oog) is onderdeel van fase 2 en 3 en wordt een steeds kleiner deel van het geheel; hele lijn Cosmic/Steel; wit/paars à la Mewtwo, cyber.

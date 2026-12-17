@@ -1,3 +1,5 @@
+> **Naam: Blobble** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Blobfish fase 2 (eindvorm blobfish-lijn) – SPEC
 Naam, type en fase 1: nog open.
 

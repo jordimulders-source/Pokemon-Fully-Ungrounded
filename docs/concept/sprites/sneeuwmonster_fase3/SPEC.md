@@ -1,3 +1,5 @@
+> **Naam: Yetitowel** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Sneeuwmonster fase 3 / sauna-yeti (Ice/Fire; lijn Ice → Ice/Fire → Ice/Fire): SPEC
 Besluiten lijn: `docs/concept/IDEEEN.md` → "Extra Ice-lijn: Ice/Fire". Fase 1: `sneeuwmonster/af/`, fase 2: `sneeuwmonster_fase2/af/`. Prompts: `gemini/PROMPTS.md`.
 

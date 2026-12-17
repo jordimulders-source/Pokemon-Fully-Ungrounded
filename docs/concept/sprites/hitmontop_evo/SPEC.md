@@ -1,3 +1,5 @@
+> **Naam: Hitmongroove (Hitmontop)** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Hitmontop-evolutie (capoeira): SPEC
 
 ## Besloten (Jordi, 5 nov)

@@ -1,3 +1,5 @@
+> **Naam: Alphyena (Mightyena)** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Mightyena-evolutie (Dark/Fighting)
 
 ## Jordi, letterlijk

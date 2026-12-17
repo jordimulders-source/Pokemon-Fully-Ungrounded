@@ -1,3 +1,5 @@
+> **Naam: Curiqui** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Nachtaap fase 3 (Psychic-starter, eindvorm): SPEC
 
 Werkwijze: `docs/lessen/SPRITE_WERKWIJZE.md`. Opdrachten aan agents altijd met `SPRITE_NORM.md` + `SPRITE_OPDRACHT.md` + deze SPEC. Vorige fasen: `../nachtaap/ronde12/variant_spiraal/anim_front.png` (fase 1), `../nachtaap_evo/af/nachtaap_evo.png` (fase 2, SPEC in `../nachtaap_evo/SPEC.md`).

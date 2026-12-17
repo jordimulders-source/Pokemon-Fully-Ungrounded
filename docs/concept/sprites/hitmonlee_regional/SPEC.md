@@ -1,3 +1,5 @@
+> **Naam: Hitmonlee (regional)** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Regionale Hitmonlee (glas, voetbal) – SPEC
 
 ## Besluiten (Jordi, 27 nov; letterlijk)

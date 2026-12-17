@@ -1,3 +1,5 @@
+> **Namen:** **Baltoy (regional)** = Tiwanaku-Baltoy; **Claydol (regional)** = Tiwanaku-Claydol (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze namen)
+
 # Regional Baltoy-lijn (Baltoy → Claydol, Rock/Psychic)
 
 ## Jordi, letterlijk

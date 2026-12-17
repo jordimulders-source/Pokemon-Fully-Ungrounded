@@ -1,3 +1,5 @@
+> **Naam: Capykart** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Capykart (fase 2 van 2, Normal; evolutie van Capybarrel)
 Lijnbesluiten: `docs/concept/IDEEEN.md` → "Capybarrel"; fase 1: `docs/concept/sprites/capybarrel/SPEC.md`. Prompts en rondes: `gemini/PROMPTS.md`.
 

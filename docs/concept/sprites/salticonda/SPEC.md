@@ -1,3 +1,5 @@
+> **Naam: Salticonda** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Salticonda – SPEC
 
 Nieuwe regionale evolutie van de Uyuni-Silicobra (frontsprite: `../silicobra_uyuni/af/`). Achtergrond: `../silicobra_uyuni/ONTWERP.md` (evolutie en naam).

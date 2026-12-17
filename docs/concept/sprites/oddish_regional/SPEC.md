@@ -1,3 +1,5 @@
+> **Namen:** **Oddish (regional)** = onderwater-Oddish; **Gloom (regional)** = onderwater-Gloom; **Vileplume (regional)** = onderwater-Vileplume (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze namen)
+
 # Onderwater-Oddish-lijn (Galápagos, regional form) — opnieuw (20 nov)
 
 **Kokerworm-richting geschrapt (Jordi, 20 nov):** "ja hier doen we een streep doorheen": de hele lijn, ook de kokerworm-Oddish. Bestanden blijven als naslag.

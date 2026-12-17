@@ -1,3 +1,5 @@
+> **Naam: Gengas** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Gengas (SPEC)
 Eindvorm van de convergente Gastly-lijn: Dustly → Hauntflare → Gengas. Cosmic/Poison (Jordi, 15 nov: "cosmic/poison is goed").
 

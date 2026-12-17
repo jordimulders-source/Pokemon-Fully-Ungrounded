@@ -1,3 +1,5 @@
+> **Naam: Guarangle** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Creepy guaraná fase 2 (Grass/Ghost)
 Fase 1 (af): `../guarana/` (SPEC daar = alle eerdere besluiten).
 

@@ -1,3 +1,5 @@
+> **Naam: Silicobra (regional)** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Silicobra (Uyuni) – SPEC
 
 Eerste regional form van Fully Ungrounded. Achtergrond: `docs/concept/IDEEEN.md` (brainstorm 3 nov), `docs/concept/POKEMON.md` (Regional forms).

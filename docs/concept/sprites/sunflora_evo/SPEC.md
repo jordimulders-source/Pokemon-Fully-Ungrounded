@@ -1,3 +1,5 @@
+> **Naam: Sunova (Sunflora)** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Sunflora-evolutie (Grass/Cosmic)
 
 Alleen Jordi's woorden (22 nov); niets anders is besloten.

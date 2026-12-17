@@ -1,3 +1,5 @@
+> **Naam: Hornlet** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Dikdik (fase 1 van 3, impala-lijn, puur Normal)
 Alle citaten en lijnbesluiten: `docs/concept/IDEEEN.md` → "Impala-lijn"; samenvatting `POKEMON.md` → Impala-lijn. Prompts/rondes: `gemini/PROMPTS.md`.
 

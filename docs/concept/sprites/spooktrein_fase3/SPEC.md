@@ -1,3 +1,5 @@
+> **Naam: Hexpress** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Spooktrein fase 3 (Steel/Ghost), frontsprite
 
 Model: `model/model.webp` (= `gemini/r9/v11.webp`, prompt v11). Lijn, besluiten en alle citaten: `docs/concept/IDEEEN.md` (Trein-/spooktrein-Pokémon); prompts en rondes: `gemini/`.

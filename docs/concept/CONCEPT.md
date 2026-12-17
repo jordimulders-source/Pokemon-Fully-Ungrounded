@@ -7,6 +7,8 @@ Wat in de conceptdocumenten staat, is **besloten** door Jordi. Losse ideeën sta
 | `CONCEPT.md` | dit overzicht: basis, structuur, gyms |
 | `REGIO.md` | regio, kaart, steden, gebieden, landmarks |
 | `VERHAAL.md` | toon, verhaal, protagonist, Keccles, tegenstanders, mythologie |
+| `NAMEN.md` | **de enige naamlijst**: alle vastgelegde namen met type en spritepad (altijd deze namen gebruiken); bron van het overzichtsvel |
+| `NAAMVOORSTELLEN.md` | naslag: naamvoorstellen en hoe de namen gekozen zijn |
 | `POKEMON.md` | starters, legendaries, fakemon en regional forms, met per Pokémon de inspiratie (los van de plek in de regio) |
 | `SPRITE_PLAN.md` | hoe we sprites maken (Hoenn-sprites als leidraad) |
 | `MUZIEK.md` | soundtrack: Zuid-Amerikaanse en Latijns-Amerikaanse stijlen |
@@ -15,6 +17,9 @@ Wat in de conceptdocumenten staat, is **besloten** door Jordi. Losse ideeën sta
 | `DUNGEONS.md` | originele dungeons (natuurverschijnselen met een eigen mechaniek, à la Chargestone) |
 | `MYTHOLOGIE.md` | legendes en mythen uit Zuid-Amerika als bron voor plekken en Pokémon (opties) |
 | `IDEEEN.md` | ruwe verzameling van alle ideeën |
+| `DEX_IN_ROM.md`, `DEX_NOMINATIES.md` | welke bestaande soorten in de dex/ROM zitten, en de nominaties |
+| `STAND_TECHNIEK.md`, `PLAN_HOENN_ERUIT.md` | technische stand van het skelet |
+| `sprites/` | per soort een map met `SPEC.md` (naam bovenaan) en `af/`; overzichtsvel in `sprites/showcase/`; oude lange stand in `sprites/STAND_ARCHIEF.md` |
 | `regiokaart*.png` | schetsen van de regiokaart (`tools/concept/regiokaart*.py`) |
 
 ## Basis

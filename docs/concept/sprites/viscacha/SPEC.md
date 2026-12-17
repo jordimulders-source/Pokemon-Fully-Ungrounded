@@ -1,3 +1,5 @@
+> **Naam: Zapacha** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Viscacha (Electric, single stage): SPEC
 
 **AF (7 nov): `af/viscacha.png` (+ `viscacha_8x.png`, `normal.pal`)** = kleur_r10. r8: keuring twee eisen PASS + eindkeuring Dragonfly Cave PASS ("ik vind hem erg goed ja!"); r9 bollere rug + Gen 3-kleur/schaduw (keuring PASS); r10 rug als bolle boog naar Jordi's krabbel. Jordi: "nee ik vind hem goed, keurder niet nodig". Later (voor alle soorten): frame 2, rug, icoon, shiny, naam/data.

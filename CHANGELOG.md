@@ -4984,3 +4984,11 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1094] - Dubbel welp-icoon opgeruimd
 - Steenjaguar-welp (Chiselcub): oudere `steenmozaiek/icoon_welp/` (r6, 15 dec) verwijderd; `steenmozaiek/icoon/welp/af/` (Jordi's keuze "2.2", gesprek 3) blijft (Jordi: "Rechts uiteraard").
+
+### [v0.0.1095] - Eén naamlijst; overzichten compacter
+- Aanleiding (Jordi, 17 dec): "Hoe kan het dat sommige gesprekken nog steeds niet de committed pokemon namen gebruiken?" en "Ik probeer zelf de namen ook te onthouden, dus wil die 100% blijven gebruiken vanaf nu". Oorzaak: CLAUDE.md zei nog 41 keer "naam open", de namen stonden verspreid over gedateerde blokken in POKEMON.md en 17 SPEC's waren verouderd.
+- Nieuw: `docs/concept/NAMEN.md`, de enige naamlijst (137 soorten: naam, type, werkomschrijving, spritepad; vier secties zoals het overzichtsvel). `sprites/showcase/maak_vel.py` leest die lijst nu in (het vel komt pixel voor pixel gelijk uit).
+- 117 SPEC's beginnen met de naam (of namen van de lijn); alle "naam open"/"werknaam open" bij benoemde soorten vervangen (SPEC's, POKEMON.md, IDEEEN.md). Uitzondering: de ability-naam van Silicobra (regional) is echt nog open.
+- CLAUDE.md: nieuwe vaste regel "Namen: 100% de vastgelegde namen"; Stand van zaken van ±37 KB naar een korte versie met namen en rollen (starters, regional birds, pseudo's, legendaries) en verwijzingen. De oude tekst staat als naslag in `docs/concept/sprites/STAND_ARCHIEF.md`. Twee Gemini-lessen daaruit naar `docs/lessen/GEMINI.md`.
+- POKEMON.md: de werknamen-blokken (7 nov–8 dec) zijn verplaatst naar `NAAMVOORSTELLEN.md` → "Geschiedenis"; POKEMON.md verwijst naar NAMEN.md.
+- TODO.md → Ontwerpen: afgeronde lijnen eruit (met namen in één regel), verouderde "namen open"/"fase 2 open" weg. CONCEPT.md-index: NAMEN, NAAMVOORSTELLEN, DEX-, techniek- en spritebestanden erbij. AGENTS.md: noem de soort in elke opdracht bij de naam uit NAMEN.md.

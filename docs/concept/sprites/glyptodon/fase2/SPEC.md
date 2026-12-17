@@ -1,3 +1,5 @@
+> **Naam: Glyptitan** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Glyptodon-lijn fase 2 (eindvorm) – SPEC
 
 Regionaal fossiel, **Rock/Normal**, wall, eigen ability (later). 2 fases; fase 1 = "gewoon een kleinere variant, minder ontwikkeld, beetje cranidos/rampardos, shieldon/bastiodon idee". Tegenhanger: terreurvogel (Rock/Fighting). Achtergrond: `docs/concept/IDEEEN.md` → "Regionale fossielen".

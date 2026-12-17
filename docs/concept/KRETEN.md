@@ -40,6 +40,9 @@ Meettool: `python3 tools/grounded/kreten/analyse.py [naam ...]`.
 6. **Proef:** drie soorten van verschillende aard: één dier (Zapacha), één machine (Spoetnik) en één legendary (Hanan Pacha). Daarna de werkwijze vastleggen en de rest per lijn doen.
 7. Inbouwen pas als de soorten zelf in de ROM komen (naam/data-fase): wav in `sound/direct_sound_samples/cries/`, label in `direct_sound_data.inc`, `cry_tables.inc` (ook de reverse-tabel), `include/constants/cries.h`, `.cryId` in de soortdata.
 
+## Jordi (17 dec)
+- Over punt 1 van het voorstel: "1 is niet mogelijk", "Ja ik heb geen bronmateriaal". Grondstof aanleveren door Jordi valt af.
+
 ## Open vragen voor Jordi
 - Welke grondstof: echte dierengeluiden (B), AI-geluid (C), eigen stem (D), of gemengd?
 - Regional forms dezelfde kreet als de gewone vorm (zoals de echte games)?

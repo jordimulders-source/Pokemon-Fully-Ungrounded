@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/harpij_braviary/af/harpij.png 19x30 oy0 ox1 pal0 (pal0 zoals Braviary: kop wit 3 > 2 > 1, donker lijf 1 > 14 > 15, poten lichtblauw 12, oog oranje 7; borstschaduw 224,224,236 op 2 (keurder); s1: schaduw (Jordi 17 dec: 'te plat'): 224,224,236->3, 184,182,200->2, 136,134,156->1, 40,44,58->14)

@@ -4986,3 +4986,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Jordi op `icoon_pijplijn/vel_gesprek12_alle_rondes_17dec.png`: "Ledinaut linksmidden, salticonda 2e, kadabra 3e 2e rij, alakazam laatste middelste rij, rufflet 2e 2e rij, harpiary 2e laatste rij. Fix nog wel ff de schaduwen etc" → Ledinaut f2 f00, Salticonda f1 f01, Kadabra regional f2 f10, Rufflet regional f2 f01, Harpiary f4 f01 in `icoon/af/` (config + BRON.md; kolom met de front telt niet mee).
 - Alakazam regional nog open: het vel heeft maar twee Alakazam-rijen (f1, f2), "middelste rij" is navragen. Schaduwreparatie: §0 nr. 47, eerst navragen wat Jordi bedoelt.
 - WACHTRIJ: 136 van 137 af.
+
+### [v0.0.1095] - Iconen: Alakazam regional af, schaduwrondes (17 dec)
+- Jordi: "Alakazam is de onderste" → Alakazam regional f2 f11 in `icoon/af/`. WACHTRIJ: 137 van 137 af.
+- Jordi: "Bij ledinaut en salticonda zijn de kleuren/schaduwen goed. De rest is te plat." → ICOON_WERKWIJZE §0 nr. 47. Schaduwrondes s1–s4 (alleen de kleurtabel, zelfde fase als gekozen) voor Kadabra, Alakazam, Rufflet (regional) en Harpiary (s1–s3); vel `icoon_pijplijn/vel_gesprek12_schaduw_17dec.png`. Wacht op Jordi.

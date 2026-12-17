@@ -1,0 +1,37 @@
+{
+ "model": "docs/concept/sprites/alakazam_regional/af/alakazam_charlatan.png",
+ "uit": "docs/concept/sprites/alakazam_regional/icoon/s1",
+ "kleurcfg": {
+  "pal": 2,
+  "pal_reden": "pal2 zoals Kadabra/Alakazam: grijs lijf 2 > lavendel 12 (schaduw), zwart deel 11 > 14 > 15, wit 3, rode ruit/wam 10 > 13; zwart deel 1 > 14 > 15 (grijs i.p.v. paars 11, zoals het zwart van het model); s1: schaduw (Jordi 17 dec: 'te plat'): 220,220,230->2, 184,184,196->12, 146,140,170->11, 96,88,124->1, 66,64,86->14, 42,40,56->14",
+  "vast": {
+   "252,252,252": 3,
+   "220,220,230": 2,
+   "184,184,196": 12,
+   "146,140,170": 11,
+   "96,88,124": 1,
+   "66,64,86": 14,
+   "42,40,56": 14,
+   "16,14,22": 15,
+   "232,88,88": 10,
+   "208,48,56": 10,
+   "128,24,40": 13
+  }
+ },
+ "ogen": [
+  [
+   32,
+   17,
+   36,
+   19,
+   "pupil"
+  ],
+  [
+   39,
+   17,
+   42,
+   19,
+   "donker"
+  ]
+ ]
+}

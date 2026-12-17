@@ -89,9 +89,44 @@ def kunturay_c():  # plechtig: drie licht ontstemde lagen (koorachtig), langzaam
     hoog = osc(vibrato(f * 2, 4.5, 0.03), 'tri') * lijn([(0, 0), (0.2, 0.25), (1, 0)], d)
     return (lagen + hoog) * adsr(d, 0.15, 0.3, 0.8, 0.8)
 
+
+# ---------- Kunturay ronde 2 (Jordi 17 dec: "Kunturay is veel te spookachtig") ----------
+# Weg: langzaam vibrato, klinker-/koorklank, lang wegzakken. Erbij: scherpe aanzet, rauwe raspklank
+# (snelle amplitudemodulatie + vervorming), sis en geknetter, kort afgebroken einde.
+def rasp(x, hz=48, diepte=0.6):
+    return x * (1 - diepte * 0.5 * (1 + np.sign(np.sin(2 * np.pi * hz * np.arange(len(x)) / SR))))
+
+def krijs(f, d, drive=3.0, hz=48, sis=0.5, seed=1):
+    bron = osc(f, 'saw') + 0.5 * osc(f * 1.5, 'square', 0.3)
+    x = np.tanh(drive * rasp(bron, hz)) / np.tanh(drive)
+    x = lowpass(x, 5200)
+    h = bandpass(ruis(len(x), seed), lijn([(0, 4500), (1, 3000)], d), 1.5) * sis
+    return (x + h) * adsr(d, 0.004, 0.06, 0.85, 0.12)
+
+def kunturay_d():  # roofvogelkrijs "krii-èh": korte uithaal + langere rauwe krijs, hard afgebroken
+    a = krijs(lijn([(0, 1250), (1, 1500)], 0.18), 0.18, hz=55, seed=2)
+    d = 1.0
+    b = krijs(lijn([(0, 1350), (0.15, 1650), (0.8, 1500), (1, 1150)], d), d, drive=4, hz=45, seed=3)
+    vuur = ruis_gb(len(b), 2500) * (ruis(len(b), 9) > 0.96) * 0.35
+    return plak(a, b + vuur, stil=0.06)
+
+def kunturay_e():  # krachtige, korrelige brul-krijs (lager, veel ruis, zoals Moltres/Ho-Oh)
+    d = 1.5
+    f = lijn([(0, 380), (0.1, 620), (0.7, 580), (1, 480)], d)
+    x = krijs(f, d, drive=6, hz=36, sis=0.9, seed=4)
+    vuur = bandpass(ruis_gb(len(x), 3000), 1800, 1.0) * lijn([(0, 0.2), (0.5, 0.5), (1, 0.2)], d)
+    return x + vuur * 0.6
+
+def kunturay_f():  # "kie-kie-KIEEE": drie roepen die oplopen, de laatste lang en rauw
+    r1 = krijs(lijn([(0, 1100), (1, 1250)], 0.13), 0.13, hz=60, seed=5)
+    r2 = krijs(lijn([(0, 1200), (1, 1350)], 0.13), 0.13, hz=60, seed=6)
+    d = 0.85
+    r3 = krijs(lijn([(0, 1300), (0.2, 1750), (1, 1400)], d), d, drive=5, hz=42, seed=7)
+    return plak(r1, r2, r3, stil=0.07)
+
 SOORTEN = {'zapacha': [zapacha_a, zapacha_b, zapacha_c],
            'sputnot': [sputnot_a, sputnot_b, sputnot_c],
-           'kunturay': [kunturay_a, kunturay_b, kunturay_c]}
+           'kunturay': [kunturay_a, kunturay_b, kunturay_c, kunturay_d, kunturay_e, kunturay_f]}
 
 if __name__ == '__main__':
     alles = []
@@ -107,3 +142,5 @@ if __name__ == '__main__':
             print(naam, f'{len(y)/13379:.2f} s')
         alles.append(stilte)
     naar_gba.schrijf(f'{UIT}/alles_achter_elkaar.wav', 13379, np.concatenate(alles))
+    k2 = [naar_gba.maak(norm(fn()), SR, 13379) for fn in (kunturay_d, kunturay_e, kunturay_f)]
+    naar_gba.schrijf(f'{UIT}/kunturay_ronde2_achter_elkaar.wav', 13379, np.concatenate([v for y in k2 for v in (y, stilte)]))

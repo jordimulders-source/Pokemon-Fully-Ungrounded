@@ -65,3 +65,15 @@ Jordi: "Ja, maak de proef met synthese". Bestanden in `docs/concept/kreten/proef
 | kunturay_c | plechtig, koorachtig in drie lagen, zwelt aan en zakt weg | 2,14 s | 14,5 KB |
 
 Gemeten: luidheid gelijk aan de bestaande kreten (rms ±0,26); duur en helderheid binnen het bereik van vergelijkbare soorten (Pachirisu/Emolga, Klink/Porygon, Lugia/Yveltal). Toon is wat zuiverder dan Gen 1–3 (minder ruis), vergelijkbaar met Gen 4+. Claude kan niet luisteren: het oordeel is aan Jordi.
+
+### Ronde 2 Kunturay (17 dec)
+Jordi: "Ok dit gaat wel lukken, zitten al wat goede tussen. Kunturay is veel te spookachtig alleen."
+Oorzaak (vermoedelijk): langzaam vibrato, klinkerachtige/koorachtige klank en lang wegzakken. Ronde 2 zonder die drie: scherpe aanzet, rauwe raspklank, sis en geknetter, kort afgebroken. Zapacha en Sputnot ongewijzigd.
+
+| Variant | Wat | Duur |
+|---|---|---|
+| kunturay_d | roofvogelkrijs "krii-èh": korte uithaal + langere rauwe krijs | 1,24 s |
+| kunturay_e | lagere, korrelige brul-krijs (richting Moltres/Ho-Oh) | 1,50 s |
+| kunturay_f | "kie-kie-KIEEE": drie oplopende roepen, de laatste lang en rauw | 1,25 s |
+
+`kunturay_ronde2_achter_elkaar.wav` = d, e, f. Versies a–c blijven staan.

@@ -4995,3 +4995,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Bouwstenen `tools/grounded/kreten/synth.py` (blok/zaag/driehoek, FM, Game Boy-ruis, formanten, filters, envelopes); `naar_gba.py` met betere anti-aliasing en zonder opblazen van de piek (blokgolven werden te luid).
 - Namen gecorrigeerd in de kretenstudie: Sputnot (niet Spoetnik), Kunturay (niet Hanan Pacha).
 
+### [v0.0.1097] - Kreten-proef: Kunturay ronde 2 (17 dec)
+- Jordi: "Kunturay is veel te spookachtig". Drie nieuwe varianten zonder vibrato/koorklank/lang wegzakken, rauw en scherp (`kunturay_d–f.wav`, `kunturay_ronde2_achter_elkaar.wav`); uitleg in `docs/concept/KRETEN.md`.
+

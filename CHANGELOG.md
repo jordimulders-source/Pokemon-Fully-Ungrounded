@@ -4981,3 +4981,8 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - ICOON_WERKWIJZE §0: correcties uit parallelle gesprekken samengevoegd zonder dubbelen en hernummerd 37–46 (gesprek 11: nr. 41–42; factorregel gesprek 10, eerder "nr. 41", is nu nr. 44).
 - `wachtrij.py`: beide conventies voor twee soorten in één map (`icoon_<naam>/af` en `icoon/<frontnaam>/af`). Steenmozaiek heeft de welp dubbel (`icoon_welp/af` en `icoon/welp/af`, twee sessies).
 - WACHTRIJ opnieuw: 131 van 137 af; open alleen gesprek 12 (6 soorten, wacht op Jordi).
+
+### [v0.0.1094] - Iconen gesprek 12: vijf keuzes van Jordi af (17 dec)
+- Jordi op `icoon_pijplijn/vel_gesprek12_alle_rondes_17dec.png`: "Ledinaut linksmidden, salticonda 2e, kadabra 3e 2e rij, alakazam laatste middelste rij, rufflet 2e 2e rij, harpiary 2e laatste rij. Fix nog wel ff de schaduwen etc" → Ledinaut f2 f00, Salticonda f1 f01, Kadabra regional f2 f10, Rufflet regional f2 f01, Harpiary f4 f01 in `icoon/af/` (config + BRON.md; kolom met de front telt niet mee).
+- Alakazam regional nog open: het vel heeft maar twee Alakazam-rijen (f1, f2), "middelste rij" is navragen. Schaduwreparatie: §0 nr. 47, eerst navragen wat Jordi bedoelt.
+- WACHTRIJ: 136 van 137 af.

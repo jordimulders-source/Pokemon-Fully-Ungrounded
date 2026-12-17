@@ -1,0 +1,36 @@
+{
+ "model": "docs/concept/sprites/ledian_evo/af/ledian_evo.png",
+ "uit": "docs/concept/sprites/ledian_evo/icoon/f2",
+ "kleurcfg": {
+  "pal": 2,
+  "pal_reden": "pal2: rood 7 (licht) > 10 > 13 (donkerrood als magenta, enige donkere roodtint), grijs 1/14/15, wit 3/2, geel 9/8",
+  "vast": {
+   "16,16,16": 15,
+   "57,57,57": 14,
+   "106,106,106": 1,
+   "131,28,16": 13,
+   "197,24,16": 10,
+   "255,49,32": 10,
+   "255,174,131": 7,
+   "164,123,0": 8,
+   "205,180,57": 8,
+   "246,230,115": 9,
+   "180,180,180": 2,
+   "213,213,213": 2,
+   "255,255,255": 3
+  }
+ },
+ "ogen": [
+  [
+   22,
+   23,
+   27,
+   26,
+   "glans"
+  ]
+ ],
+ "fase_vast": [
+  0,
+  0
+ ]
+}

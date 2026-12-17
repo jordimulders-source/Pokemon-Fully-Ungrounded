@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/gnometrotter_grass/icoon/model.png 30x31 oy1 ox0 pal4 (pal4: groene bladeren (hoofdkleur) 5/4/14, roze lijf 8/7, blauwe broek 11/12/6, hout 9/14 (pal4 heeft geen bruin, tan 9 zoals de officiële iconen))

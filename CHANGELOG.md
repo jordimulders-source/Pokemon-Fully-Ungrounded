@@ -5123,3 +5123,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Lombre (gaucho): "2 keer zijn vuisten tegen elkaar slaat voordat die dus naar frame 1 terug gaat": eigen frametabel `FRAME(0,6) FRAME(1,10) FRAME(0,6) FRAME(1,10) FRAME(0,1)` (staat in `af/animids.txt`); `f2lib.render_gif` kreeg de optie `reeks` om zo'n frametabel als gif te tonen.
 - Kunturay: Jordi vroeg "rood en daarna goud laten gloeien"; proef-gifs (alleen gloeien, en gloeien + waggelen) gestuurd. Kan alleen met een eigen animatie (`GlowColor` twee keer na elkaar); inbouwen zodra Kunturay in de ROM zit.
 - Stand: 48 van 54 af; open: Alakazam (regional), Oricorio (cumbia), Mr. Prime, Jynx (regional), Hitmonchan (regional), Kunturay.
+
+### [v0.0.1123] - Frame 2: Gemini batch 09, Hitmonchan-shoryuken, nieuwe prompts Alakazam en Oricorio (cumbia) (18 dec)
+- In `frame2/af/`: Mr. Prime, Jynx (regional), Hitmonchan (regional), Kunturay. Omzetting in `frame2/gemini/batch_09/`.
+- Hitmonchan (regional), Jordi: "mag je een soort van shoryuken animatie van maken, dat die ook echt draait en hoger gaat (deels uit beeld) met sneeuwvlokken (indien dat kan)". Proef: frame 2 draait één keer om de lengteas (spiegelt halverwege, kan met affine zoals Figure8), stijgt 52 px tot deels boven de schermrand en valt terug; versie met en zonder sneeuwvlokken (`hitmonchan_regional_shoryuken*.gif`, script `batch_09/hitmonchan_shoryuken.py`). Vlokken = eigen sprites in eigen code; inbouwen zodra de soort in de ROM zit.
+- Nieuwe prompts in `pakketten/FRAME2_GEMINI.md`: Alakazam (regional) ("die blijft teveel in dezelfde pose, die mag veel meer met zijn lichaam richting camera") en Oricorio (cumbia) ("mag ook een meer gedraaide pose, zodat het een echte danspas is").
+- Stand: 52 van 54 af; open: Alakazam (regional), Oricorio (cumbia); animatiekeuzes Kunturay en Hitmonchan.

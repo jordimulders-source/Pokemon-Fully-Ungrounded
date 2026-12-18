@@ -352,7 +352,7 @@ Plain white background, no ground, no shadow, no effects, no text.
 ```
 Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
 
-Change the pose, as a second animation frame of a Pokémon battle sprite: the mouth stays closed. The body stands more frontal and shows the card in the right hand clearly. The card held behind the back is hidden better behind the back, so it is not visible in this frame. The pose must look clearly different from the original.
+Change the pose, as a second animation frame of a Pokémon battle sprite: the mouth stays closed. The whole body turns much more towards the camera, the chest, shoulders and head face the viewer almost straight on, a clearly different pose from the original. It shows the card in the right hand clearly. The card held behind the back is hidden better behind the back, so it is not visible in this frame. The pose must look clearly different from the original.
 
 Plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -379,7 +379,7 @@ Plain white background, no ground, no shadow, no effects, no text.
 ```
 Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
 
-Change the pose, as a second animation frame of a Pokémon battle sprite: a cumbia dance move, the hips sway to one side and the skirt swings with them, one small wing lifted. The pose must look clearly different from the original.
+Change the pose, as a second animation frame of a Pokémon battle sprite: a real cumbia dance step, the body turns clearly to one side in a twisting pose, the hips sway and the skirt swings with the turn, one small wing lifted. The pose must look clearly different from the original.
 
 Plain white background, no ground, no shadow, no effects, no text.
 ```

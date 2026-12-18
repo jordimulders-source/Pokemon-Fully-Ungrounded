@@ -31,6 +31,8 @@ def affine(src, sx=256, sy=256, rot=0):
 def geen(t): return (0, 0, 256, 256, 0)
 def v_slide(t):  # Anim_VerticalSlide, data0=40
     return (0, -sinv((t*384//40) % 256, 6) if t <= 40 else 0, 256, 256, 0)
+def v_slide_slow(t):  # Anim_VerticalSlide_Slow, data0=80
+    return (0, -sinv((t*384//80) % 256, 6) if t <= 80 else 0, 256, 256, 0)
 def h_slide(t):  # Anim_HorizontalSlide, data0=40
     return (sinv((t*384//40) % 256, 6) if t <= 40 else 0, 0, 256, 256, 0)
 def v_shake(t):  # Anim_VerticalShake, data0=60, tot 2304
@@ -91,7 +93,7 @@ def bounce_rotate(t): return _bounce_rot(t, 4096)         # Anim_BounceRotateToS
 ANIMS = {'ANIM_V_SLIDE': v_slide, 'ANIM_H_SLIDE': h_slide, 'ANIM_V_SHAKE': v_shake, 'ANIM_H_SHAKE': h_shake,
          'ANIM_V_SHAKE_H_SLIDE': v_shake_h_slide, 'ANIM_V_SQUISH_AND_BOUNCE': v_squish_bounce,
          'ANIM_H_SLIDE_WOBBLE': h_slide_wobble, 'ANIM_V_JUMPS_SMALL': v_jumps_small,
-         'ANIM_V_JUMPS_BIG': v_jumps_big, 'ANIM_V_SLIDE_WOBBLE': v_slide_wobble, 'ANIM_FIGURE_8': figure_8, 'ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL': bounce_rotate_small,
+         'ANIM_V_JUMPS_BIG': v_jumps_big, 'ANIM_V_SLIDE_WOBBLE': v_slide_wobble, 'ANIM_V_SLIDE_SLOW': v_slide_slow, 'ANIM_FIGURE_8': figure_8, 'ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL': bounce_rotate_small,
          'ANIM_BOUNCE_ROTATE_TO_SIDES': bounce_rotate, 'geen': geen}
 
 def render_gif(f1, f2, pal, anim, pad, start=6, eind=40, Z=5, tot=110):

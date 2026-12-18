@@ -5371,3 +5371,6 @@ helemaal opnieuw: D-mineur (Eb als bII), 188 bpm, nieuwe melodieën, akkoorden, 
 melodie** (basriff, pauken, koperstoten, PSG-riff); D PSG-duet + piano; E hoorn, trompet erbij als climax.
 Songs 624–626 (A percussie, B Andes, C latin rock). Metingen: 0 overlopen, piek 79–81/127, RMS ±2200–2650.
 Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TRAINER_BATTLE.md` §12; les in `docs/lessen/MUZIEK.md`.
+
+### [v0.0.1173] - Cries starters, ronde 2: elke soort een eigen klankbron (18 dec)
+- Jordi over r1: "allemaal slecht ... waardoor vrijwel elke cry hetzelfde klinkt". Ronde 2 in `docs/concept/cries/starters/r2/` (`r2`-functies in `tools/grounded/fu_cries_starters.py`): per soort een eigen bron (wah-zaag, balk met rasp, koper-FM, piepjes, snuif + squeal, purr-snauw, fluit-hoot, ringmod-woo, hinnik-trilling). Les in `docs/lessen/CRIES.md`.

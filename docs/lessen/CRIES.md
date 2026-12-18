@@ -14,6 +14,8 @@ Bron en voorbeeld: Gnome-lijn (18 dec), `docs/concept/cries/README.md` (alle ron
 - **Ruis als galm of ademlaag:** "teveel ruis klinkend". Galm = een paar korte echo's.
 - **Bestaande cries knippen/stapelen:** "tja dit is gewoon makuhita", "nee stop met deze methode". Noemt Jordi een bestaande cry, dan is dat een richting, geen bron.
 
+- **Eén generator voor een hele batch:** starters r1 (18 dec) gebruikten allemaal dezelfde pulsgolf-`tone()` met andere melodietjes. Jordi: "allemaal slecht. Het lijkt nu alsof je voor elke pokemon een soort muffled synth stem UHUHU sound gaat maken waardoor vrijwel elke cry hetzelfde klinkt". Wat bij de Gnome-lijn werkte is geen sjabloon: elke soort een eigen klankbron/klankkleur, niet alleen een ander motief.
+
 ## Werkwijze
 - Ik kan niet luisteren: controleer met een spectrogram (PIL, geen matplotlib/scipy in de container) op overmatige ruis of scherpte; zeg Jordi eerlijk dat het niet beluisterd is.
 - Elke ronde in eigen map `cries/<lijn>/rN/`, oude rondes laten staan; eindversies in `cries/<lijn>/af/<naam>.wav`.

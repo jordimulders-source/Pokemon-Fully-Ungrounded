@@ -10,6 +10,19 @@ Ronde 1 (`starters/r1/`, voorstel Claude): per lijn één motief, elke evolutie 
 - Bandolingo → Coathief → Vigiloot (Dark): snel gekwetter, dan een sluwe glijder omlaag; lage brom eronder vanaf Coathief; Vigiloot met laag nagrommetje.
 - Nocticue → Moonkey → Curiqui (Psychic): hoe-oe met vibrato dat omhoog glijdt, zweverige belletjes; Curiqui hoe-hoe-hoe-oeh met octaaf erboven en sterrenfonkeling (Cosmic).
 
+Jordi over r1: "allemaal slecht. Het lijkt nu alsof je voor elke pokemon een soort muffled synth stem UHUHU sound gaat maken waardoor vrijwel elke cry hetzelfde klinkt". (Meting bevestigt: zwaartepunt van alle negen 190–475 Hz.)
+
+Ronde 2 (`starters/r2/`, voorstel Claude): geen gedeelde generator meer; elke soort een eigen klankbron, geïnspireerd op het geluid van het echte dier, synthetisch (geen opnames, geen stem). Zwaartepunten nu 600–2100 Hz, onderlinge spectrale gelijkenis 0,67 → 0,46.
+- Palpaca: nasale, piepende alpaca-"hmm" die omhoog schiet (zaag door een smal, bewegend wah-filter).
+- Llamauler: rauwe balk-schreeuw (blokgolf, raspende trilling, ringmodulatie) die zakt, met een stoot.
+- Cholucha: trompetterende koperachtige FM-brul met zware onderlaag, twee stoten, eindigt hoog.
+- Bandolingo: hoge vogelachtige piepjes die omhoog vegen.
+- Coathief: twee korte neussnuifjes + een schelle, krullende squeal.
+- Vigiloot: lage purr-triller die overslaat in een snauw met korte sis.
+- Nocticue: heldere fluit-hoot die omhoog glijdt, met een glans.
+- Moonkey: wiebelende, zwevende "woo-oo" in twee bogen (ringmodulatie).
+- Curiqui: hinnikende trilling omlaag (muriqui's hinniken als paarden) + sterrenfonkeling (Cosmic).
+
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"
 

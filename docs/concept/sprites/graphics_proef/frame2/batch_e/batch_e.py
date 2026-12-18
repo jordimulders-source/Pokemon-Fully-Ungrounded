@@ -24,6 +24,8 @@ SOORTEN = {
     'gnomad': 'gnomad/af/gnomad.png',
     'pecklith': 'terreurvogel/fase1/af/pecklith.png',
     'terroraxe': 'terreurvogel/fase2/af/terroraxe.png',
+    # 18 dec, Jordi: "Poliwag kan je zelf doen, op en neer laten bewegen"
+    'poliwag_regional': 'poliwag_regional/af/poliwag_regional.png',
 }
 
 def laad(p):
@@ -125,7 +127,11 @@ def gnomini(a):
 def gnomad(a):
     return til(a, (a > 0) & (XX >= 35) & (YY >= 55), -2), 'ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL'
 
-FUN = dict(picapau=picapau, pecklith=pecklith, terroraxe=terroraxe, gnomini=gnomini, gnomad=gnomad, tillegs=tillegs, harvestilt=harvestilt, stellet=stellet, supernyx=supernyx, singulord=singulord,
+def poliwag_regional(a):
+    # lijf zakt 2 px in (twee rijen midden in het lijf vallen weg), engine veert op en neer
+    return knijp(a, 40, 2), 'ANIM_V_SQUISH_AND_BOUNCE'
+
+FUN = dict(poliwag_regional=poliwag_regional, picapau=picapau, pecklith=pecklith, terroraxe=terroraxe, gnomini=gnomini, gnomad=gnomad, tillegs=tillegs, harvestilt=harvestilt, stellet=stellet, supernyx=supernyx, singulord=singulord,
            pumakay=pumakay, yakuray=yakuray, mamallpa=mamallpa)
 
 def stofjes_weg(f2, a):

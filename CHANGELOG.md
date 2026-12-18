@@ -5107,3 +5107,11 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1120] - Frame 2: nieuwe prompt Krickestro (18 dec)
 - Jordi: "Krickestro mag ook een nieuwe prompt, die moet een dirigenten beweging maken, dus dat stokje zijwaarts bewegen en met het lichaam ook mee zoals een echte dirigent". Prompt in `pakketten/FRAME2_GEMINI.md` herschreven.
+
+### [v0.0.1121] - Frame 2: Gemini batch 07, Poliwag per script, 14 nieuwe prompts (18 dec)
+- Jordi: "Ok ik heb de rest nu volledig gedaan. Ik stuur de afbeeldingen mee die goed zijn". Omgezet en in `frame2/af/` (`ANIM_V_SLIDE`): Ludicolo (gaucho), Bibuilder, Alphyena, Silicobra (regional), Krickestro, Salticonda, Poliwhirl (regional), Poliwrath (regional). Omzetting in `frame2/gemini/batch_07/`.
+- Harpiary zat bij de bijlagen, maar Jordi vraagt er een nieuwe prompt voor ("spreidt beide vleugels. De linker was niet goed duidelijk in de Gemini optie"); niet in `af/`.
+- Poliwag (regional) per script (Jordi: "Poliwag kan je zelf doen, op en neer laten bewegen"): lijf zakt 2 px, `ANIM_V_SQUISH_AND_BOUNCE` (`frame2/batch_e/batch_e.py`).
+- Nieuwe prompts in `pakketten/FRAME2_GEMINI.md` naar Jordi's suggesties: Abra (possum), Kadabra en Alakazam (mond dicht, kaart), Rufflet (huppeltje), Harpiary (beide vleugels), Oricorio cumbia/tango/samba (dansmove), Lombre (knokkels kraken), Mr. Mime (jab met lijf mee), Mr. Prime (bartitsu), Jynx (vleugels laag), Hitmonchan (Shoryuken), Kunturay (flappen).
+- Kunturay: de legendary birds in de repo gebruiken geen waggel-animatie (Articuno/Ho-Oh `ANIM_GROW_VIBRATE`, Zapdos `ANIM_FLASH_YELLOW`, Moltres `ANIM_V_SQUISH_AND_BOUNCE_SLOW`, Lugia `ANIM_GROW_IN_STAGES`); keuze zodra frame 2 er is.
+- Stand: 40 van 54 Gemini-soorten af, 14 open.

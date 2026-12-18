@@ -334,7 +334,7 @@ Plain white background, no ground, no shadow, no effects, no text.
 ```
 Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
 
-Change only the pose, as a second animation frame of a Pokémon battle sprite: one arm lifts limply and the head droops a little lower. The eyes stay closed and there is no mouth. The legs and the tail stay exactly where they are.
+Change the pose, as a second animation frame of a Pokémon battle sprite: the creature stays sitting, but in this frame it is a bit more active and alert, so that it becomes clear that the original pose is playing possum. The eyes stay closed and there is no mouth. The pose must look clearly different from the original.
 
 Plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -343,7 +343,7 @@ Plain white background, no ground, no shadow, no effects, no text.
 ```
 Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
 
-Change only the pose, as a second animation frame of a Pokémon battle sprite: the mouth is open and one arm holding a card is raised. The legs and the tail stay exactly where they are.
+Change the pose, as a second animation frame of a Pokémon battle sprite: the mouth stays closed. The body turns a little more frontal and the card is shown a little more frontal and larger, held closer towards the viewer, as if zoomed in. The pose must look clearly different from the original.
 
 Plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -352,7 +352,7 @@ Plain white background, no ground, no shadow, no effects, no text.
 ```
 Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
 
-Change only the pose, as a second animation frame of a Pokémon battle sprite: the mouth is open and one arm holding a card is raised. The legs and the tail stay exactly where they are.
+Change the pose, as a second animation frame of a Pokémon battle sprite: the mouth stays closed. The body stands more frontal and shows the card in the right hand clearly. The card held behind the back is hidden better behind the back, so it is not visible in this frame. The pose must look clearly different from the original.
 
 Plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -361,7 +361,7 @@ Plain white background, no ground, no shadow, no effects, no text.
 ```
 Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
 
-Change only the pose, as a second animation frame of a Pokémon battle sprite: the beak is open in a cry and one wing lifts away from the body. The legs and the tail stay exactly where they are.
+Change the pose, as a second animation frame of a Pokémon battle sprite: a tiny, slightly clumsy hop, both wings raised halfway from the body. The pose must look clearly different from the original.
 
 Plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -370,7 +370,7 @@ Plain white background, no ground, no shadow, no effects, no text.
 ```
 Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
 
-Change only the pose, as a second animation frame of a Pokémon battle sprite: the beak is open in a cry and one wing lifts away from the body. The legs stay exactly where they are.
+Change the pose, as a second animation frame of a Pokémon battle sprite: both wings are spread wide. The left wing must be clearly and fully visible, spread just as clearly as the right wing. The pose must look clearly different from the original.
 
 Plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -379,7 +379,7 @@ Plain white background, no ground, no shadow, no effects, no text.
 ```
 Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
 
-Change only the pose, as a second animation frame of a Pokémon battle sprite: the beak is open and one small wing lifts. The legs and the skirt stay exactly where they are.
+Change the pose, as a second animation frame of a Pokémon battle sprite: a cumbia dance move, the hips sway to one side and the skirt swings with them, one small wing lifted. The pose must look clearly different from the original.
 
 Plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -388,7 +388,7 @@ Plain white background, no ground, no shadow, no effects, no text.
 ```
 Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
 
-Change only the pose, as a second animation frame of a Pokémon battle sprite: the beak is open and the raised wing lifts higher. The legs and the red fringe stay exactly where they are.
+Change the pose, as a second animation frame of a Pokémon battle sprite: a tango dance move, a dramatic lean to the side with the head held high and the wings drawn in a sharp line. The pose must look clearly different from the original.
 
 Plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -397,7 +397,7 @@ Plain white background, no ground, no shadow, no effects, no text.
 ```
 Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
 
-Change only the pose, as a second animation frame of a Pokémon battle sprite: the beak is open and the spread wings lift higher. The legs stay exactly where they are.
+Change the pose, as a second animation frame of a Pokémon battle sprite: a samba dance move, a quick step with the hips shaking and both wings thrown up high. The pose must look clearly different from the original.
 
 Plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -406,7 +406,7 @@ Plain white background, no ground, no shadow, no effects, no text.
 ```
 Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
 
-Change only the pose, as a second animation frame of a Pokémon battle sprite: the mouth is open and one fist is raised. The legs and the hat stay exactly where they are.
+Change the pose, as a second animation frame of a Pokémon battle sprite: the mouth stays closed. The hands are pressed together in front of the body, as if cracking its knuckles. The pose must look clearly different from the original.
 
 Plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -424,7 +424,7 @@ Plain white background, no ground, no shadow, no effects, no text.
 ```
 Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
 
-Change only the pose, as a second animation frame of a Pokémon battle sprite: the mouth is open and one gloved fist punches forward. The legs and the other arm stay exactly where they are.
+Change the pose, as a second animation frame of a Pokémon battle sprite: a jab, one gloved fist punches forward and the whole body moves with the punch, the shoulders turn and the weight shifts forward. The pose must look clearly different from the original.
 
 Plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -433,7 +433,7 @@ Plain white background, no ground, no shadow, no effects, no text.
 ```
 Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
 
-Change only the pose, as a second animation frame of a Pokémon battle sprite: the mouth is open and the arm holding the cane lifts. The legs stay exactly where they are.
+Change the pose, as a second animation frame of a Pokémon battle sprite: a typical bartitsu stance with the cane/staff, held as a weapon in a guard position. The pose must look clearly different from the original.
 
 Plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -442,7 +442,7 @@ Plain white background, no ground, no shadow, no effects, no text.
 ```
 Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
 
-Change only the pose, as a second animation frame of a Pokémon battle sprite: the mouth is open in a song and both arms are raised higher. The feet stay exactly where they are.
+Change the pose, as a second animation frame of a Pokémon battle sprite: the wings are held low. The pose must look clearly different from the original.
 
 Plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -478,7 +478,7 @@ Plain white background, no ground, no shadow, no effects, no text.
 ```
 Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
 
-Change only the pose, as a second animation frame of a Pokémon battle sprite: the mouth is open and the raised cube fist punches higher. The legs stay exactly where they are.
+Change the pose, as a second animation frame of a Pokémon battle sprite: a rising uppercut like a Shoryuken, the cube fist punches straight up and the whole body rises and twists with it, the knees bent. The pose must look clearly different from the original.
 
 Plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -487,7 +487,7 @@ Plain white background, no ground, no shadow, no effects, no text.
 ```
 Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
 
-Change only the pose, as a second animation frame of a Pokémon battle sprite: the beak is wide open in a cry and both wings lift higher. The tail stays exactly where it is.
+Change the pose, as a second animation frame of a Pokémon battle sprite: a flapping motion, both wings beat down/up into a clearly different wing position than in the original. The pose must look clearly different from the original.
 
 Plain white background, no ground, no shadow, no effects, no text.
 ```

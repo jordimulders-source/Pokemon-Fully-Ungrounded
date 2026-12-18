@@ -114,3 +114,8 @@ de gitaarsample samenvallen. Gemeten: 0 overlopen, piek 84/127, max −7,4 dB.
 Eén nieuw nummer, 90 s opgenomen (5 s intro + 40 s loop, ruim twee keer rond). De melodie wisselt elke frase van
 instrument (strijkers, orgel, trompet, hoorn, piano). De varianten verschillen alleen in de lichte kleur:
 **A** percussie, **B** Andes (charango + bombo), **C** latin rock (gitaar). Details: `docs/concept/muziek/TRAINER_BATTLE.md` §8.
+
+## Battle! Trainer, ronde 3 (18 dec): fu_vs_trainer_a/b/c.mp3 (vervangen ronde 2)
+Zelfde melodie, nieuw gelaagd arrangement: melodie op trompet + hoorn, tegelijk een tweede melodie op strijkers,
+orgel/piano op momenten, lopende bas, pauken + toms + snare met ghost notes. Kleuren: **A** percussie, **B** Andes,
+**C** latin rock. Details: `docs/concept/muziek/TRAINER_BATTLE.md` §10.

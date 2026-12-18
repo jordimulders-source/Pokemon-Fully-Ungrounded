@@ -5007,3 +5007,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Jordi: "Ja, Sunperor goedgekeurd" → proefserie-kandidaat naar `graphics_proef/frame2/af/sunperor_anim_front.png` (frame 1 = huidige front); animatie voorlopig `ANIM_V_SLIDE`.
 - Jordi: "Die andere kan je alvast maken toch? Picapau enzo" → per script in `frame2/batch_e/`: Picapau (afzet: lijf 2 px gestrekt, staart mee) en Pecklith (lijf 2 px gestrekt) met `ANIM_V_JUMPS_SMALL`; Terroraxe (poten 2 px opgetrokken) met `ANIM_V_JUMPS_BIG`; Gnomini en Gnomad (rechtervoet 2 px van de grond) met `ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL` (hupsend kantelen).
 - `frame2/f2lib.py`: engine-simulatie van `ANIM_V_JUMPS_SMALL/BIG` en `ANIM_BOUNCE_ROTATE_TO_SIDES(_SMALL)` erbij (nagerekend uit `src/pokemon_animation.c`).
+
+### [v0.0.1099] - Frame 2: batch E goedgekeurd, Gemini-prompts voor de rest (18 dec)
+- Jordi: "Goedgekeurd" (Picapau, Pecklith, Terroraxe, Gnomini, Gnomad). Alle frame 2's per script zijn af.
+- `graphics_proef/pakketten/FRAME2_GEMINI.md`: de frame 2-prompts van de 55 open soorten op één plek (uit de pakketten, met bijlagepad; bijlagen gecontroleerd tegen de huidige fronts). Prompts in de chat gegeven.

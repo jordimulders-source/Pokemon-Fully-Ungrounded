@@ -58,6 +58,16 @@ def h_slide_wobble(t):  # Anim_HorizontalSlideWobble, 100 tikken
     idx = t*256//100; var = (t*512//100) & 0xFF
     return (sinv(idx, 8), 0, 256, 256, sinv(var, 3276) & 0xFFFF)
 
+def v_slide_wobble(t):  # Anim_VerticalSlideWobble (Pelipper), data0=10, 100 tikken
+    if t > 100: return geen(t)
+    idx = t*256//100; var = (t*512//100) & 0xFF
+    return (0, sinv(idx, 10), 256, 256, sinv(var, 3276) & 0xFFFF)
+def figure_8(t):  # Anim_Figure8 (Fearow): liggende acht, spiegelt halverwege
+    c = t*4
+    if c > 255: return geen(t)
+    sx = -256 if 64 < c <= 192 else 256
+    return (-sinv(c, 16), -sinv((c*2) & 0xFF, 8), sx, 256, 0)
+
 def _v_jumps(t, d0):  # VerticalJumps: data[2] += 12 per tik, klaar na 384
     c = t*12
     if c > 384: return geen(t)
@@ -81,7 +91,7 @@ def bounce_rotate(t): return _bounce_rot(t, 4096)         # Anim_BounceRotateToS
 ANIMS = {'ANIM_V_SLIDE': v_slide, 'ANIM_H_SLIDE': h_slide, 'ANIM_V_SHAKE': v_shake, 'ANIM_H_SHAKE': h_shake,
          'ANIM_V_SHAKE_H_SLIDE': v_shake_h_slide, 'ANIM_V_SQUISH_AND_BOUNCE': v_squish_bounce,
          'ANIM_H_SLIDE_WOBBLE': h_slide_wobble, 'ANIM_V_JUMPS_SMALL': v_jumps_small,
-         'ANIM_V_JUMPS_BIG': v_jumps_big, 'ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL': bounce_rotate_small,
+         'ANIM_V_JUMPS_BIG': v_jumps_big, 'ANIM_V_SLIDE_WOBBLE': v_slide_wobble, 'ANIM_FIGURE_8': figure_8, 'ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL': bounce_rotate_small,
          'ANIM_BOUNCE_ROTATE_TO_SIDES': bounce_rotate, 'geen': geen}
 
 def render_gif(f1, f2, pal, anim, pad, start=6, eind=40, Z=5, tot=110):

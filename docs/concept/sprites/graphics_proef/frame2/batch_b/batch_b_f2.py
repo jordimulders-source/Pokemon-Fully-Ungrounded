@@ -154,11 +154,13 @@ def dj_rotom(a):
     return o, 'ANIM_V_SHAKE'
 
 def regiaqua(a):
-    lijf, los = groot_klein(a)
-    o = a.copy(); [o.__setitem__(m, 0) for m in los]
-    o = rijschuif(o, lijf, lambda y: int(round(-2+3*(y-12)/49)))   # wervel zwiept: top 2 links
+    # Jordi 18 dec: "1 voor aqua" = variant 'omhoog' uit regis_creatief.py: beide armen 8 px omhoog, 25 graden gedraaid
+    # (punten naar buiten), vóór het lijf; frametabel 2x wisselen (zie animids)
+    lijf, los = groot_klein(a); o = a.copy()
+    for m in los: o[m] = 0
     for m in los:
-        ys, xs = np.where(m); o[ys-2, xs] = a[ys, xs]                # armen 2 omhoog
+        ys, xs = np.where(m); g, dy, dx = (-25, -8, -1) if xs.mean() < 32 else (25, -8, 1)
+        r = np.roll(np.roll(rotsprite(a*m, m, g, xs.mean(), ys.mean()), dy, 0), dx, 1); o[r > 0] = r[r > 0]
     return o, 'ANIM_H_SLIDE'
 
 def regicosmo(a):

@@ -279,8 +279,67 @@ def ice2(n):
         place(out, 0.6 * (np.sin(2 * np.pi * fr * tt) + 0.4 * np.sin(2 * np.pi * fr * 2.76 * tt)) * np.exp(-tt / 0.07), t)
     return out
 
+# ---------- ronde 3: uit bestaande cries (knippen, toonhoogte, stapelen) ----------
+CRIES = 'sound/direct_sound_samples/cries'
+
+def cry(name, start=0.0, end=None, pitch=1.0, fade=0.02):
+    """Stuk uit een bestaande cry; pitch > 1 = hoger en korter (zoals de GBA een cry afspeelt)."""
+    w = wave.open(f'{CRIES}/{name}.wav')
+    sr = w.getframerate()
+    x = np.frombuffer(w.readframes(w.getnframes()), np.uint8).astype(float) / 128 - 1
+    x = x[int(start * sr):int(end * sr) if end else None]
+    x = x - x.mean()
+    n = int(len(x) / sr / pitch * SR)
+    y = np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x)
+    f = min(int(fade * SR), n // 4)
+    y[:f] *= np.linspace(0, 1, f); y[-f:] *= np.linspace(1, 0, f)
+    return y / (np.abs(y).max() + 1e-9)
+
+def finish3(x, under=None, mix=0.0):
+    x = x / np.abs(x).max()
+    if under is not None:
+        u = under[:len(x)] if len(under) >= len(x) else np.pad(under, (0, len(x) - len(under)))
+        x = x + mix * u / (np.abs(u).max() + 1e-9)
+    fade = int(0.02 * SR)
+    x[-fade:] *= np.linspace(1, 0, fade)
+    return x / np.abs(x).max() * 0.97
+
+def mixdown(parts, length):
+    out = np.zeros(int(length * SR))
+    for g, t, y in parts:
+        place(out, g * y, t)
+    return out
+
+def r3(outdir):
+    # Gnomini A: Makuhita iets omhoog + Impidimp-kern als 'nieuwe gen'-laag
+    a = mixdown([(1.0, 0, cry('makuhita', pitch=1.08)),
+                 (0.35, 0.02, cry('impidimp', 0.25, 0.7, pitch=0.95))], 0.55)
+    write(f'{outdir}/gnomini_A.wav', finish3(a))
+    # Gnomini B: Makuhita + begin van Hatenna
+    b = mixdown([(1.0, 0, cry('makuhita', pitch=1.05)),
+                 (0.4, 0.0, cry('hatenna', 0.0, 0.45, pitch=0.85))], 0.6)
+    write(f'{outdir}/gnomini_B.wav', finish3(b))
+    # Gnomad: lager en langer; Makuhita omlaag + Morgrem eronder
+    g = mixdown([(1.0, 0, cry('makuhita', pitch=0.82)),
+                 (0.45, 0.03, cry('morgrem', 0.0, 0.55, pitch=0.85))], 0.75)
+    write(f'{outdir}/gnomad.wav', finish3(g))
+    # Gnometrotter: hu-hu (Bonsly), hey (Makuhita hoog), ho (Hariyama omlaag), Grimmsnarl eronder
+    hu1 = cry('bonsly', 0.0, 0.17, pitch=0.8)
+    hu2 = cry('bonsly', 0.2, 0.36, pitch=0.8)
+    hey = cry('makuhita', 0.0, 0.3, pitch=1.18)
+    ho = cry('hariyama', 0.1, 0.62, pitch=0.85)
+    under = cry('grimmsnarl', 0.03, 1.2, pitch=0.9)
+    parts = [(0.9, 0.0, hu1), (0.9, 0.21, hu2), (1.0, 0.44, hey), (1.0, 0.72, ho), (0.25, 0.02, under)]
+    tro = mixdown(parts, 1.45)
+    n = len(tro)
+    write(f'{outdir}/gnometrotter_rock.wav', finish3(tro, rock2(n), 0.4))
+    write(f'{outdir}/gnometrotter_grass.wav', finish3(tro, grass2(n), 0.2))
+    write(f'{outdir}/gnometrotter_ice.wav', finish3(tro, ice2(n), 0.3))
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
+    if outdir.endswith('r3'):
+        return r3(outdir)
     if outdir.endswith('r2'):
         write(f'{outdir}/gnomini.wav', finish2(gnome2(230, 0.0)))
         write(f'{outdir}/gnomad.wav', finish2(gnome2(180, 1.0)))
@@ -298,4 +357,4 @@ def main(outdir):
     write(f'{outdir}/gnometrotter_ice.wav', finish(base, ice_layer(n), 0.5, rev=0.24))
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/gnome/r2')
+    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/gnome/r3')

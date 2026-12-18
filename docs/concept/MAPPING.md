@@ -1,0 +1,179 @@
+# Mapping en routeplanning: stand en voorstellen (9 dec)
+
+Start van de mappingfase. Uitgangspunt (Jordi, 9 dec): **"we moeten niet Zuid-Amerika namaken, het moet een inspiratie zijn, zoals Hoenn en Kyushu, Unova en NYC"**: steden en locaties mogen inspiratie hebben, maar we bouwen niet alles waarheidsgetrouw na.
+Besloten punten blijven in `REGIO.md`, `ROUTEPLAN.md`, `DUNGEONS.md`; dit bestand is het overzicht plus **voorstellen van Claude (niets besloten)**.
+
+## Besluit (Jordi, 9 dec)
+"Vanaf nu gaan we alles wat geen gym stad is niet per direct meer naar een stad vernoemen. Er komt wel een enorme waterval geïnspireerd door Iguazu en er komt idd galapagos. De rest gaan we gewoon doen waar we zelf zin in hebben"
+- Vast: de gymsteden (+ League), een enorme waterval (inspiratie Iguazú), de Galápagos.
+- Al het andere (Salta, Mendoza, Patagonië, Colombia, Oruro, Arequipa, …) is geen vaste plek meer; §3 (samensmelttabel) en de plaatsnamen in §1 en §6a zijn daarmee achterhaald.
+
+## Ontwerpprincipes mapping (Jordi, 9 dec)
+"Ik wil graag de goede dingen uit al bestaande pokemon games halen en daar ook nieuwe dingen bij bedenken."
+- **Goed:** "optionele routes in Hoenn en Unova. Originele dungeons zoals Chargestone en Fiery Path, Shoal Cave, plekken off the beaten path"
+- **Niet goed:** "Sun/Moon stijl. Dungeons met 1 rechte lijn, niet hoeven nadenken waar je heen loopt, gebouwen waar je niet in kan etc"
+
+## 0. Jordi's schets van het begin (9 dec, "niet definitief", "in het algemeen")
+Letterlijk Jordi's woorden, per stuk:
+- **Beginstad:** "Het begin stadje is gebaseerd op La Paz. Hoog in de bergen, groot, met telerificos (kunnen we uit Emerald jatten denk ik wel), om zo van niveau naar niveau te gaan. Optie om toegang er tot pas later te geven wanneer je terugkomt, want dat zal meermaals zijn."
+- **Eromheen:** "Daaromheen heb je oa sneeuwbergen, een route bergafwaarts de jungle in en richting zoutvlaktes."
+- **Treinkerkhof:** "Treinkerkhof wil ik wat breder trekken naar een schroothoop oid."
+- "Dan heb je meren, droogte etc."
+- **Atacama-stadje en de ruimte:** "Je hebt een kleiner stadje gebaseerd op Atacama en daar komen de eerste hints naar de ruimte, dus een soort krater vallei en een dungeon waar lichte hints naar Cosmic gegeven worden en dat je late game de ruimte in gaat. Beetje Earthbound stijl waar heel geleidelijk de Starmen worden geïntroduceerd."
+- **Later bereikbaar:** "Ja kan dan nog richting nog meer besneeuwde bergen en er is nog een verdere met cactus omringde woestijn route, maar daar moet je eerst verder voor komen."
+- **Cuzco-stad:** "Dan ga je terug naar het begin en kan je richting een stad gebaseerd op Cuzco. Daar heb je allerlei ruïnes en leeft men tussen stad en het mystieke in. Hier komt uiteindelijk de route richting Victory Road ook (machu picchu), maar die is nog deels geblokkeerd."
+- Antwoord op de vraag of besloten plekken losser moeten: "1 ja" (zie open vraag hieronder).
+
+Techniek (Claude): de Emerald-kabelbaan staat nog in de repo (`src/cable_car.c`, `graphics/cable_car/`); dat is een gescripte rit-scène met eigen achtergrond, en de La Paz-tileset r2 heeft al masten, kabels en een station.
+
+Open vragen aan Jordi (nog niet beantwoord):
+- ~~"1 ja" op een of-vraag~~: beantwoord, de vaste plekken worden losser (zie hieronder).
+- ~~Waar liggen de gyms?~~ Jordi (9 dec): "Ja de gym planning blijft vergelijkbaar. Zoals je ziet is het backtracken, dus dat moeten we leuk houden en ervoor zorgen dat het niet te lineair gaat voelen." (Cordillera Real = de sneeuwbergen naast de beginstad, Jordi kende de naam niet.)
+
+### Backtracken leuk houden: voorstellen Claude (open)
+~~De beginstad is in deze schets een hub met spaken.~~ Jordi (9 dec) op de vraag of de beginstad de hub is: "Nee dat is niet zo."
+1. **Teleférico-lijnen gaan per terugkeer open** (sluit aan op Jordi's "toegang pas later"): elke keer dat je terugkomt, gaat er een lijn naar een nieuw niveau van de stad open, met nieuwe wijken, winkels en trainers. Terugkomen = een stukje nieuwe stad.
+2. **Nooit dezelfde weg terug:** heen over de ene route, terug via een andere (trein, afdaling, grot, kortere weg die je van de andere kant opent). Eenmaal open blijft die verkorting.
+3. **Zichtbaar maar onbereikbaar:** op elke route paden, items en grotingangen die je ziet maar pas later kunt bereiken (de "nog meer besneeuwde bergen" en de cactuswoestijn uit de schets). Bij terugkeer heb je het middel.
+4. **De wereld verandert tussendoor:** nieuwe NPC's en gebeurtenissen in de stad, de schroothoop die groeit of verandert, andere wilde Pokémon op een route die je al kent (hogere levels, nieuwe soorten), Keccles of het verhaal die iets op een oude plek laten gebeuren.
+5. **Doelen die meerdere bezoeken overspannen:** een zijquest of de Cosmic-hints in het Atacama-stadje die bij elke terugkeer een stap verder komen.
+- **Reactie Jordi op 1–6 (9 dec):**
+  1. "ja, zoals Lumiose City, maar leuker."
+  2. "nooit is een groot woord, maar het moet interessant blijven"
+  3. "niet op elke route, maar ja dat is wel het idee"
+  4. "indien dat mogelijk is"
+  5. "nee dat is niet het geleidelijke starmen idee, maar het kan wel zo zijn dat je plekken meermaals moet bezoeken voor de essentie"
+  6. "bedoel je met hub het begin stadje? Nee dat is niet zo. Maar bijv wel dat je na gym 3 via een andere route terug gaat dan je heen kwam"
+- **Vaste plekken (Jordi, 9 dec):** "Ja de vaste plekken moeten losser worden" (antwoord op de open vraag over "1 ja").
+- **Jordi (9 dec):** "Het kan ook zijn dat we meerdere routes gaan maken om op een plek te komen, dat je niet 80% dezelfde route hoeft af te leggen voor 20% nieuw."
+6. **Korte stukken:** terug naar de hub kost hooguit één of twee kaarten (Fly komt pas na gym 4), dus verkortingen en een hub in het midden.
+
+## 1. Wat er al gepland is (kort)
+- **Gyms:** 1 Ground Uyuni · 2 Ice Cordillera Real · 3 Fire San Pedro (Atacama) · 4 Dragon Cuzco · 5 Poison Buenos Aires · 6 Dark Rio · 7 Grass Paramaribo · 8 Bug diepe jungle · League Machu Picchu (Inca Trail = Victory Road). Fly na gym 4.
+- **Hoofdpad (regiokaart v3):** La Paz → altiplano → Uyuni → trein via Oruro → La Paz → Cordillera Real → Lípez → San Pedro → kustwoestijn → Arequipa → Nazca → Cuzco → Atacama (Valle de la Luna) → Humahuaca → Salta → Cafayate → Mendoza → Patagonië → Valdés → Buenos Aires → Iguazú → Florianópolis → Rio → (Fly) Chavín → Quito → Galápagos → Salento → Medellín → Cartagena → Paramaribo → Amazone af (gym 8) · Cuzco → Inca Trail → Machu Picchu.
+- **Vaste plekken:** treinkerkhof, Isla Incahuasi, mijn van Potosí (El Tío), Laguna Colorada, Titicaca (Isla del Sol, Uros-puzzel, Wanaku, Tiwanaku), Rainbow Mountain (kleurpuzzel), Iguazú, Galápagos (vangen zonder gevecht), Mew-tepui (Guyana), verdronken woud (twee toestanden), Perito Moreno, Patagonische grotten, Catatumbo.
+- **Legendary-plekken:** Inca-trio en Pachamama in het Andes-hart (La Paz/Titicaca/Cuzco); Zarude diep in de jungle.
+- **Open vragen uit ROUTEPLAN:** Chavín bij Cuzco of noord, Nazca waar, Galápagos vóór/na Colombia, Patagonische ijsgrotten post-game of niet.
+
+## 2. Het probleem met de huidige kaart
+Regiokaart v3 heeft **±45 echte plaatsnamen** en volgt de echte landkaart vrij letterlijk (Nazca, Arequipa, Chavín, Quito, Salento, Medellín, Cartagena, Florianópolis, Salvador, Belém…). Dat is precies het "namaken".
+Ter vergelijking: **Hoenn heeft 16 steden/dorpen, 34 routes en ±25 dungeons**. Kyushu zit erin als gevoel (vulkaan, subtropisch eiland, haven), niet als stadsplattegrond. Unova = NYC + omgeving, maar Castelia is "een" wereldstad, niet Manhattan na.
+
+## 3. ~~Voorstel: werkwijze "samensmelten"~~ (achterhaald door het besluit van 9 dec)
+- **Elke plek = een eigen, verzonnen plek met 1–3 inspiratiebronnen**, met een eigen (Pokémon-achtige) naam. Echte namen alleen als inspiratielabel in de documenten.
+- **Minder nederzettingen, meer natuur** (sluit aan op "veel natuur, minder grote steden"): doel ±20 steden/dorpen/hubs i.p.v. ±45 iconen. Wat wegvalt als stad, wordt een route, dungeon of uitkijkpunt.
+- **De geografie mag liegen:** afstanden en volgorde volgen de game (levelcurve, gymvolgorde), niet de echte kaart. Kenmerken worden overdreven of verplaatst zoals in Hoenn.
+- **Landsgrenzen bestaan niet** in de game: één regio, geen "Bolivia/Peru". (Gaat ook in tegen de huidige formulering "na Cuzco verlaat je Bolivia/Peru".)
+
+### Concrete samensmeltingen (voorstel)
+| Nieuwe plek (werktitel) | Inspiratie | Rol |
+|---|---|---|
+| Hoge hoofdstad (start) | La Paz + El Alto | blijft zoals besloten: enorm, teleférico |
+| Zoutvlaktedorp (gym 1) | Uyuni (+ treinkerkhof, Incahuasi) | blijft |
+| **Mijn- en carnavalsstad** | Oruro + Potosí | samen: de Diablada komt echt uit de mijnwerkerstraditie van Oruro (El Tío), dus één stad met mijn én carnaval op de treinlijn |
+| IJsgym-dorp / berghut | Cordillera Real, Chacaltaya | blijft (hub, geen grote stad) |
+| Woestijnoase (gym 3) | San Pedro de Atacama | blijft |
+| **Witte vulkaanstad aan de geoglyfen** | Arequipa + Nazca (+ Huacachina-oase) | één tussenstop op weg naar de Dragon-gym; Nazca-lijnen als dungeon ernaast |
+| Inca-hoofdstad (gym 4) | Cuzco | blijft, maar vrij ontworpen |
+| **Kloofstad** | Salta + Humahuaca + Cafayate | koloniaal stadje in een gekleurde kloof; één stad i.p.v. drie |
+| Wijnstad aan de reuzenberg | Mendoza + Aconcagua | blijft (wijnkelder-tilesets liggen klaar) |
+| **Merenstad** | Bariloche (+ Chiloé-sfeer aan de kust) | chalets, meren; Chiloé als eiland/post-game |
+| Havenmetropool (gym 5) | Buenos Aires (+ Montevideo) | blijft |
+| Watervaldorp | Iguazú | waterval = kaart, dorp = kleine hub |
+| Strand-metropool (gym 6) | Rio (+ Salvador, Florianópolis) | Salvador en Florianópolis vervallen als stad; worden kust-routes |
+| **Evenaarsstad in het nevelwoud** | Quito + Salento | koffie, waspalmen, "midden van de wereld"; haven naar de Galápagos |
+| **Lentestad in het dal** | Medellín | optioneel: weglaten of samenvoegen met de Caribische haven |
+| Caribische vestingstad | Cartagena | blijft (felle koloniale gevels) |
+| Smeltkroesstad (gym 7) | Paramaribo | blijft |
+| Riviermondingsdorp | Belém | post-game-haven |
+| Jungle-hubs | rest houses (gym 8-tocht) | blijft |
+
+Dat komt op ±18 nederzettingen plus de eilanden (Galápagos, Titicaca, Chiloé).
+
+## 4. Tilesets per gebied: wat er ligt
+Bronnen: eigen sets (`tilesets/eigen/`: Andes-primary, La Paz r2, altiplano r2), Hoenn-secondaries (`bestaand/`), Ekat (`nieuw/ekat/`), DeviantArt (`nieuw/deviantart/`, deels zonder maker).
+
+| Gebied | Gedekt door | Nog nodig |
+|---|---|---|
+| Hoge hoofdstad | **La Paz r2** (huizen, markt, cholets, kabelbaan, Illimani) | ronde 2 wacht op Jordi; tweede huismodel |
+| Altiplano, Lípez | **altiplano r2**, Andes-primary; Lavaridge (hot springs), Fallarbor (as/droog) | geisers, rood lagunewater (palet) |
+| Zoutvlakte, treinkerkhof | Ekat *Cattle Car* (wagon), Hoenn-spoor ontbreekt | **zoutkorst + spiegel, rails, locomotief: zelf** |
+| Mijnstad | Hoenn-grotten, Rusturf; Ekat *Volcano Set* | mijnbalken/rails/karretjes; carnavalsversiering |
+| IJsgym, gletsjers | Ungrounded-sneeuwsets, *Gen 3 Snow*, *Snowpoint Temple*, snow_temple, ruin_ice | gletsjerwand (ook Perito Moreno) |
+| Atacama, woestijnen | sandstream desert, *Cacti*, *Wild West*, *Egypt*, scorched_slab | maanlandschap (zoutrotsen): omkleuren |
+| Inca: Cuzco, Machu Picchu, Inca Trail | *Fall Ruins*, *More Ruins*, ruin_earth/moss, terraces (DeviantArt) | **Inca-muren (veelhoekig), terrassen, trapeziumpoorten: zelf** (grootste gat na koloniaal) |
+| Koloniale steden (Cuzco-centrum, kloofstad, Cartagena) | Lavaridge-pannendak als basis | **koloniale gevels/kerk/plein: zelf, één keer, varianten via palet** |
+| Wijnstad | *Fall Harvest* (akkers, schuur), *Wine Cellar* (vaten, kelder) | wijngaardrijen (eenvoudig) |
+| Patagonië, merenstad | rode herfstbos (DeviantArt), *Outdoor Collection pine trees*, *Buttercup Cottage* | araucaria |
+| Grote steden (Buenos Aires, Rio) | *Brick City*, *Skyscraper*, *Idilio*, *Silph City*, *Speakeasy* (tangozaal), coastal city (foxowl23) | Suikerbrood/Christus-achtig landmark (eigen, origineel) |
+| Kust, stranden, eilanden | summer beach, *Beach Houses*, tropical mishmash, island_harbor, uncharted_isle, yoshi_beach | — |
+| Galápagos, zee | *Coral Tiles*, *Deep Sea*, underwater, shipwreck_shoals | lavastrand met zwarte rotsen (omkleuren) |
+| Titicaca | pacifidlog (drijvende huizen → Uros-basis), underwater (Wanaku) | totora-riet, rietboten |
+| Jungle, Amazone, verdronken woud | fortree_jungle, mangrove_mire, yoshi_jungle, *Swamp Tiles*, haunted swamp (DeviantArt) | kapokboom, paalwoningen |
+| Tepui, Mew-dungeon | *Floating Cliffs*, area_zero_crystal (kristallen), renewal falls | tepuiwand (op kliffen) |
+| Psychic/Ghost-dungeons (Chavín, Catatumbo) | ruin-sets, glimwood, chargestone (als basis voor flitsen) | — |
+| Interieurs | ruim (Ekat, Hoenn) | — |
+
+**Conclusie:** de natuur is voor ±80 % gedekt; de drie grote zelfbouwklussen zijn **koloniaal**, **Inca-steen** en **zoutvlakte/spoor**. Koloniaal en Inca hebben we elk in 3–4 plaatsen nodig, dus één keer goed maken loont.
+
+## 4b. Originele plekken die de tilesets toelaten (voorstellen Claude, 9 dec, open)
+Op vraag van Jordi ("Wat voor originele plekken maken staan onze tilesets toe?"). Sets: Hoenn/Ungrounded-secondaries (`tilesets/bestaand/`), Ekat en DeviantArt (`tilesets/nieuw/`), eigen Andes-sets.
+| Plek | Tilesets | Mechaniek/idee |
+|---|---|---|
+| Lichtgevend paddenstoelenbos | toadstool_hollow, glimwood + glimwood_dying | twee toestanden (levend/stervend): verandert tussen bezoeken |
+| Meteorietkrater met kristallen | meteor_space, spacetime_cave/scorched_slab (omkleuren), crystal caverns | Cosmic-hints; kristallen die oplichten |
+| De ruimte (late game) | meteor_space (sterrenhemel), ultra_world-/ultra_b-sets, nightmare_facility (paars sci-fi-interieur), area_zero-sets | buitenaards gebied + basis/schip |
+| Kristalgrot | area_zero_crystal, crystal cavern (elinthind) | lichtstraal-puzzel |
+| Lavapad / hete grot | Volcano Set, scorched_slab, lavaridge | Fiery Path-achtig, later pas helemaal open |
+| IJstempel / gletsjergrot | snow, snow_temple, ruin_ice, coronet_snow, Gen 3 Snow, Snowpoint Temple | glijpuzzel op ijs |
+| Ruïnes tussen stad en mystiek | ruin_earth/fire/ice/moss, Fall Ruins, More Ruins, Egypt | ruïnedungeons met puzzels |
+| Boven de wolken | Clouds (Ekat), sky_pillar_reverse | bergtop boven de wolkengrens |
+| Cactuswoestijn + spookdorp | sandstream desert, Cacti, Wild West | zandstorm, verlaten dorp |
+| Moerasdoolhof in de jungle | mangrove_mire, Swamp Tiles, haunted swamp | waterstand die paden opent/sluit |
+| Getijdengrot | underwater, Deep Sea, Coral Tiles, shipwreck_shoals, Costal Cave | Shoal Cave-achtig: eb en vloed |
+| Boomtoppendorp / drijvend dorp | fortree_jungle, flower_paradise, pacifidlog | huizen op palen/vlotten, in te gaan |
+| Spookbos | Haunted Woods, lavender_haunt | Ghost-gebied |
+| Thema-safari's | safari_thunder/fairy/spook | gebied per type |
+Ontbreekt nog: schroothoop (alleen Ekat *Cattle Car*-wagons en machines uit rocket/facility), zoutvlakte, koloniaal, Inca-steen.
+
+## 5. Suggesties voor extra locaties: vervallen
+Jordi (9 dec): "We gaan niet zuid Amerika nabouwen. Dus die suggesties kunnen we niks mee, want dan gaan we juist meer zuid Amerika nabouwen." Geen extra echte plekken voorstellen.
+
+## 6a. Omvang (schatting Claude, 9 dec; achterhaald: steden = de gymsteden + League, zie Besluit)
+Telling op wat besloten of positief ontvangen is (`REGIO.md`, `DUNGEONS.md`, `IDEEEN.md`, §0), vóór samensmelten:
+- **Steden/dorpen ±19–25**: begin t/m gym 4 ±6–7, middenstuk naar gym 5 ±4–7, Iguazú–Rio ±2–3, noord t/m Paramaribo ±5–6, jungle 1 + rest houses, League 1.
+- **Routes ±40–55**: nergens vastgelegd; geschat op de Hoenn-verhouding (±2 per stad) plus het lange middenstuk.
+- **Dungeons/bijzondere gebieden ±30** (waarvan ±3 post-game).
+- Vergelijking (bij benadering): Kanto 10 steden/25 routes/±10 dungeons · Johto 10/20/±13 · Hoenn 16/34/±25 · Sinnoh 14/30/±20 · Unova (BW) 14/18/±16.
+
+## 6. Techniek en ruimte
+- ±18 nederzettingen + ±45 routes + ±30 dungeons + interieurs ≈ 250–350 kaarten. Max. 128 kaarten per kaartgroep (meer groepen gebruiken).
+- 5–15 KB per kaart → ±2–4 MB; er is ±18,4 MB vrij (techniekstand v0.0.9). Ruim genoeg, maar tilesets hergebruiken blijft de regel.
+
+## 7. Voorgestelde volgorde
+1. Jordi beslist over §3 (samensmelten, minder iconen).
+2. Regiokaart v4 met de nieuwe plekken (`tools/concept/regiokaart3.py` als basis).
+3. Per segment een routeplan op kaartniveau (welke kaarten, verbindingen, obstakels), te beginnen met **segment 0–2** (hoofdstad, altiplano, zoutvlakte, mijnstad, Cordillera): daarvoor liggen de meeste tilesets al klaar.
+4. Zelfbouw-tilesets in de volgorde waarin ze nodig zijn: zoutvlakte/spoor → Inca → koloniaal.
+
+## 8. Regioschets v1 (9 dec, voorstel Claude)
+`regioschets1.png` (`tools/concept/regioschets.py`): schema met blokjes en lijnen van de hele regio; werktitels, geen echte namen. Jordi: "Doe maar de gehele map schetsen. Ook na gym 4".
+**Van Jordi (besloten of uit zijn schets):** de gyms en hun volgorde (6 Bug, 8 Cosmic), hoge beginstad met teleféricos, sneeuwbergen/jungle-afdaling/zoutvlaktes eromheen, schroothoop, meren en droogte, Atacama-stadje met kratervallei + Cosmic-hint-dungeon, later de ruimte, later meer sneeuw en een cactuswoestijn, na gym 3 via een andere route terug, Cuzco-stad met ruïnes en de deels geblokkeerde Victory Road, Fly na gym 4, lang middenstuk naar gym 5, enorme waterval oversteken, Galápagos, Mew na gym 7, de jungle in naar gym 8, verdronken woud (twee toestanden), meer met verzonken stad, wolkendungeon, industriële facility, psychic tempel, Magicant-achtige fairy wereld, glitch city, spooktrein, krimpwereld.
+**Van Claude (plaatsing, verbindingen):**
+- Begin als ring: start → hoogvlakte → gym 1 → rode lagune → gym 3 → terug via een hoge pas (andere route) → start → gym 2. Wolkendungeon boven de Ice-gym, later open.
+- Hoog meer (verzonken stad, drijvende eilanden) en een kleurenberg tussen start en Cuzco-stad; psychic tempel en ruïnes bij Cuzco.
+- Middenstuk: cactuswoestijn (gaat na gym 4 open) → gekleurde kloven (met een verbinding terug naar de schroothoop: lus) → wijnvallei → zuidelijke meren → bewegende gletsjer / grotten → kust → gym 5. De industriële facility bij de Poison-gym.
+- Na gym 5: waterval → krimpwereld in het subtropisch bos (past bij de Bug-gym) → gym 6; glitch city off the beaten path bij de strandmetropool; spooktrein over een verlaten spoor van de schroothoop naar de waterval (later open, verbindt begin en midden).
+- Na gym 6 met Fly naar het noorden: nevelwoud → onweersmoeras → haven (boot naar de Galápagos) → gym 7; fairy wereld als zijpad in het nevelwoud; tafelberg (Mew) na gym 7.
+- Jungle: rivier → rest houses → verdronken woud → gym 8; de jungle-afdaling vanaf de beginstad gaat dan open als verkorting terug (lus); kustroute gym 6 – gym 7 pas post-game.
+- Open: waar en hoe je de ruimte in gaat; Dark.
+
+## 9. Regiokaart v4 (9 dec)
+`regiokaart4_namen.png` / `regiokaart4.png` (`tools/concept/regiokaart4.py`): vorm van v3, plaatsen en routes volgens §8, korte werktitels in plaats van echte namen (Jordi: "Ja, maak regiokaart v4. De nieuwe dungeons mag je ergens neerzetten maar zijn eigenlijk nog onbepaald. Stedennamen aanpassen maar houd het kort"). Nieuwe dungeons met * = voorlopig neergezet. Gyms: Startstad (geen gym), 1 Zoutvlakte, 2 Sneeuwbergen, 3 Woestijndorp, 4 Ruïnestad, 5 Havenstad, 6 Strandstad, 7 Smeltkroes, 8 Diepe jungle, League. De spooktrein rijdt over het oude spoor (rails); de trein Uyuni–Oruro–La Paz uit v3 is eruit.
+
+Reactie Jordi (15 dec): "Ik vind dit een best goede basis, mooie startlocatie ook" ("als in waar op de map"): Startstad op (20,9), midden op de hoogvlakte.
+
+## 10. Regiokaart v5: maat van de game (15 dec)
+- Kan v4 zo naar de game? Nee: de regiokaart in de game toont 28×15 vakken van 8×8 px (`src/region_map.c`, `MAP_WIDTH`/`MAP_HEIGHT`); v4 is 48×28 en past niet op het GBA-scherm (240×160). Keuze tussen krimpen of scrollen; Jordi: "liever krimpen voor het overzicht".
+- `regiokaart5.png` / `regiokaart5_namen.png` (`tools/concept/regiokaart5.py`): v4 gekrompen naar 28×15. Niet gelijkmatig: de hoogvlakte (het begin) houdt meer ruimte, zee en randen krimpen meer (`VXP/NXP`, `VYP/NYP` in het script). Zelfde plekken, routes en hoofdpad als v4; plaatsen met de hand op het kleine raster gezet; Galápagos-eilanden vergroot zodat ze blijven bestaan.
+- Nog te doen voor de game (later, als de eerste kaarten gebouwd worden): land/kust/routes uit tegels van 8×8 opbouwen (max. 256 verschillende) en `map.bin` laten wegschrijven; `region_map_layout.h` (plek per vak) en `region_map_sections.json` (namen, Fly-punten).

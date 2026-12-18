@@ -5145,3 +5145,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1128] - Frame 2: proef-animaties Pumakay en Yakuray (18 dec)
 - Jordi: "Voor de front sprite zou ik Pumakay een groene en daarna paarse gloed willen geven en wat rondvliegende blaadjes. Yakuray krijgt een blauwe gloed en daarna een grijze met een grijs mistig effect daarna". Proef-gifs in `frame2/legendaries/` (`pumakay_legend.gif`, `yakuray_legend.gif`, script `legend_anim.py`): gloed zoals de engine (`GlowColor`), 7 blaadjes die om Pumakay cirkelen (achterlangs achter de sprite), mist als geditherde grijze wolkjes rond het onderlijf die opkomen en wegtrekken. Effecten = eigen code; inbouwen zodra de soorten in de ROM zitten.
+
+### [v0.0.1129] - Frame 2: Yakuray-mist dikker, Mamallpa open (18 dec)
+- Jordi: "De mist bedekt heel het lichaam en dikker. Mogelijk dat ik frame 2 nog anders wil later." Mist in `frame2/legendaries/legend_anim.py`: 22 wolken over het hele lijf, op het hoogtepunt dicht (alleen bij opkomen/wegtrekken geditherd).
+- Mamallpa: "moeten we ook iets mee maar geen inspiratie"; voorstellen in de chat, keuze open (`frame2/af/animids.txt`).

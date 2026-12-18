@@ -55,4 +55,5 @@ hitmonchan_regional EIGEN (gekozen, Jordi 18 dec "Hitmonchan met sneeuwvlokken")
 kunturay EIGEN (gekozen, Jordi 18 dec "Achter met waggel"): rood daarna goud gloeien (GlowColor 2x) + rode cirkel met gouden rand die vanuit het midden groeit ACHTER de vogel (zonneflits), met waggel ANIM_H_SLIDE_WOBBLE; kunturay_zon_achter_waggel.gif
 kunturay RUG (Jordi 18 dec, legendaries uitzondering): ook rood daarna goud gloeien + zonneflits
 pumakay EIGEN (voorstel, Jordi 18 dec): groene daarna paarse gloed + rondvliegende blaadjes; legendaries/pumakay_legend.gif
-yakuray EIGEN (voorstel, Jordi 18 dec): blauwe daarna grijze gloed, daarna grijs mistig effect; legendaries/yakuray_legend.gif
+yakuray EIGEN (voorstel, Jordi 18 dec): blauwe daarna grijze gloed, daarna dikke grijze mist over het hele lijf ("De mist bedekt heel het lichaam en dikker"); frame 2 misschien later anders (Jordi); legendaries/yakuray_legend.gif
+mamallpa EIGEN: open, Jordi 18 dec "moeten we ook iets mee maar geen inspiratie"

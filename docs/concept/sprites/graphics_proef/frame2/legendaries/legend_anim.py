@@ -30,16 +30,19 @@ def blaadjes(cv, t):
             if 0 <= X < 128 and 0 <= Y < 128 and (voor or d[Y, X, 3] < 255 or tuple(d[Y, X, :3]) == (255, 255, 255)):
                 d[Y, X, :3] = kl; d[Y, X, 3] = 255
     cv.paste(Image.fromarray(d))
-def mist(cv, t):
+def mist(cv, t, a_spr):
+    # Jordi 18 dec: "De mist bedekt heel het lichaam en dikker"
     if not 120 <= t < 200: return None
     p = (t-120)/80; a = math.sin(p*math.pi)        # komt op en trekt weg
     rng = np.random.default_rng(7)
     o = np.zeros((128, 128, 4), np.uint8); yy, xx = np.mgrid[0:128, 0:128]
-    for i in range(9):            # wolkjes rond het onderlijf, drijven zijwaarts
-        cx = 24+i*10+int(10*p*(1 if i % 2 else -1)); cy = 78+rng.integers(-10, 12); r = 9+rng.integers(0, 6)
-        m = (xx-cx)**2+((yy-cy)*1.4)**2 <= r*r
-        o[m] = (170, 170, 176, int(150*a))
-    o[(yy+xx) % 2 == 1] = 0      # dithering zoals Gen 3 (half doorzichtig)
+    ys, xs = np.where(a_spr > 0); y0, y1, x0, x1 = ys.min()+32, ys.max()+32, xs.min()+32, xs.max()+32
+    m = np.zeros((128, 128), bool)
+    for i in range(22):           # wolken over het hele lijf, drijven zijwaarts
+        cx = rng.integers(x0, x1+1)+int(8*p*(1 if i % 2 else -1)); cy = rng.integers(y0, y1+1); r = 10+rng.integers(0, 7)
+        m |= (xx-cx)**2+((yy-cy)*1.3)**2 <= r*r
+    o[m] = (176, 176, 184, 255)
+    if a < 0.55: o[(yy+xx) % 2 == 1] = 0           # dik in het midden, geditherd bij opkomen/wegtrekken
     return Image.fromarray(o)
 def maak(naam, k1, k2, effect, voor=None, Z=4, tot=210):
     a, pal = laad(f'../batch_e/{naam}_anim_front.png')
@@ -50,7 +53,7 @@ def maak(naam, k1, k2, effect, voor=None, Z=4, tot=210):
         cv.alpha_composite(kleur(a[64:] if f else a[:64], pal, kl, c), (32, 32))
         if effect == 'blad': blaadjes(cv, t)
         if effect == 'mist':
-            m = mist(cv, t)
+            m = mist(cv, t, a[:64])
             if m is not None: cv.alpha_composite(m)
         imgs.append(cv.crop((8, 8, 120, 120)).convert('RGB').resize((112*Z, 112*Z), Image.NEAREST))
     imgs[0].save(f'{naam}_legend.gif', save_all=True, append_images=imgs[1:], duration=[33]*(len(imgs)-1)+[1000], loop=0)

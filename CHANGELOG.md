@@ -5021,3 +5021,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Pakket volgt nu toonhoogte en luidheid van de "Ka-whuuuu-huu"-stem (`kunturay_s–u.wav`); A/B-test t vs. nog voller v (`kunturay_ab_t_v.wav`); uitleg in `docs/concept/KRETEN.md`.
 - `synth.py`: `ensemble(..., t_start=)` (inzwiep op een lettergreep). Gehoorde versies ongewijzigd.
 
+### [v0.0.1104] - Kreten: varianten op Kunturay V (18 dec)
+- V bewaard; vijf varianten erop: voller, glans, laag, ruimte, stem (`kunturay_v_*.wav`, `kunturay_v_varianten_achter_elkaar.wav`); uitleg in `docs/concept/KRETEN.md`.
+

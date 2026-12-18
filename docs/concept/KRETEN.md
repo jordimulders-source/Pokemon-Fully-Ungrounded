@@ -163,3 +163,17 @@ Oorzaak in Q: het pakket had een eigen toonverloop en een eigen vlakke luidheid.
 | kunturay_v | **A/B met t**: zelfde sync, nog voller (2× stemmen, 2× spreiding, 4e/5e boventoonlaag, iets meer galm) | 68 |
 
 `kunturay_ronde7_achter_elkaar.wav` = s, t, u; `kunturay_ab_t_v.wav` = t, dan v. Spectrogrammen: `spectrogrammen_ronde7.png`.
+
+### Varianten op V (18 dec)
+Jordi: "V is voller, ga daarop verder, behoud deze versie ook en maak nog een paar varianten". V blijft ongewijzigd (`kunturay_v.wav`).
+
+| Variant | Wat | Pieken |
+|---|---|---|
+| kunturay_v | het origineel (bewaard) | 68 |
+| kunturay_v_voller | 1,5× stemmen, meer spreiding, 6e/7e boventoonlaag | 81 |
+| kunturay_v_glans | heldere banden sterker | 71 |
+| kunturay_v_laag | laag pakket een octaaf onder de stem erbij (lijf) | 49 |
+| kunturay_v_ruimte | langere, sterkere galm (2,48 s) | 71 |
+| kunturay_v_stem | "Ka-whuuuu-huu" duidelijker vooraan | 53 |
+
+`kunturay_v_varianten_achter_elkaar.wav` = in deze volgorde.

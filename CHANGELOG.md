@@ -5193,3 +5193,17 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Muziek weer opgepakt voor het thema van Kunturay, Pumakay en Yakuray: folk/power metal met elektrische gitaar voorop en Andes-fluiten (quena, zampoña) en bombo eronder, 168 bpm, E-mineur. Schets van 30 s: intro van 11,4 s voor de cutscene (wind en quena, ruimte voor de kreet, gitaar van ver, zampoña-hoquetus, C–D–Em-klappen, invliegen) en de hoofdmelodie. Song 617 `MUS_FU_VS_TRIO` (`tools/grounded/fu_themes.py trio`), preview `docs/concept/muziek/previews/fu_vs_trio.mp3`.
 - Gedeelde instrumentenset `fu`: elektrische gitaren op 29 (overdrive-lead), 30/31 (distortion hoog/laag) en rock-kick/-snare op drumnoot 63/64, allemaal vanilla Emerald-samples (geen extra ROM).
 - Jordi's wensen letterlijk in `docs/concept/MUZIEK.md` (Besloten). Trionaam: voorstellen in de chat, nog niet gekozen.
+
+### [v0.0.1141] - Eigen send-out-animaties in de game en de battle sim (18 dec)
+- Jordi: "Alle animaties mag je gaan toevoegen in de game en de battle simulator. Sowieso lopen deze altijd parallel." De battle sim is dezelfde bron (`make battlesim -j8`), dus alles zit in beide ROM's.
+- Nieuwe animatie-id's in `include/pokemon_animation.h` / `src/pokemon_animation.c` (onderaan, blok "Fully Ungrounded"):
+  - `ANIM_FU_KUNTURAY`: rood daarna goud gloeien (64 tikken per kleur), zonneflits (rode schijf met gouden rand, affine van straal 4 tot 64) achter de vogel, met waggel (H_SLIDE_WOBBLE). Ook als rug: `BACK_ANIM_FU_KUNTURAY` (legendaries-uitzondering).
+  - `ANIM_FU_PUMAKAY`: groen daarna paars gloeien + 7 blaadjes die in een ellips om de Pokémon vliegen (voor/achter wisselt).
+  - `ANIM_FU_YAKURAY`: blauw daarna grijs gloeien met schudden, daarna dikke grijze mist (14 wolken over het hele lijf, geditherd bij opkomen/wegtrekken).
+  - `ANIM_FU_MAMALLPA`: goud, groen, blauw gloeien; bij blauw trilt de grond en schieten 11 sprieten op met gele bloempjes.
+  - `ANIM_FU_REGICOSMO`: manen draaien een heel rondje om de planeet (3 s), met V_SLIDE; tijdens de baan staan planeet en manen als losse sprites op de plek van de Pokémon.
+  - `ANIM_FU_SHORYUKEN` (Hitmonchan regional): draait om de lengteas en gaat omhoog tot deels uit beeld, met sneeuwvlokken.
+- Effectsprites in `graphics/pokemon_anim_fx/` (gemaakt met `docs/concept/sprites/graphics_proef/frame2/maak_fx.py`, kleuren/getallen uit de goedgekeurde proefscripts). Effecten alleen in gevechten; in het summary-scherm alleen gloed/beweging. Eén eigen OBJ-palet, tiles en palet worden vrijgegeven als het laatste effect weg is.
+- Getest in echte wilde gevechten met tijdelijke stand-ins (Mew, Machamp, Alakazam, Pikachu, Gengar, Dragonite; Mewtwo voor de rug): alle zes werken. Stand-ins niet gecommit.
+- Pokémon Sprite Visualizer (debug) kent de nieuwe id's.
+- **Nog te doen zodra de soorten in de ROM staan** (Kunturay, Pumakay, Yakuray, Mamallpa, Regicosmo, Hitmonchan regional, Lombre, Regiaqua bestaan nog niet als soort): per soort `.frontAnimId`, `.backAnimId` (Kunturay `BACK_ANIM_FU_KUNTURAY`) en de frametabellen uit `frame2/af/animids.txt` en `frame2/batch_b/animids.txt` (Hitmonchan: `FRAME(0,6) FRAME(1,36) FRAME(0,1)`). Regicosmo's planeet/manen komen uit `regicosmo/af/regicosmo.png`: na een wijziging van die sprite `maak_fx.py` opnieuw draaien.

@@ -30,7 +30,9 @@ enum BackAnim
     BACK_ANIM_SHAKE_GLOW_RED,
     BACK_ANIM_SHAKE_GLOW_GREEN,
     BACK_ANIM_SHAKE_GLOW_BLUE,
+    BACK_ANIM_FU_KUNTURAY,  // Fully Ungrounded: rood-goud gloed + zonneflits (legendaries-uitzondering op simpele rugsprites)
 };
+#define BACK_ANIM_LAST BACK_ANIM_FU_KUNTURAY
 
 // Pokémon animation function ids (for front and back)
 // Each front anim uses 1, and each back anim uses a set of 3
@@ -190,6 +192,13 @@ enum AnimFunctionIDs
     ANIM_SHAKE_GLOW_BLACK_SLOW,
     ANIM_SHAKE_GLOW_WHITE_SLOW,
     ANIM_SHAKE_GLOW_PURPLE_SLOW,
+    // Fully Ungrounded: eigen send-out-animaties met effectsprites (effecten alleen in gevechten)
+    ANIM_FU_KUNTURAY,   // rood daarna goud gloeien + zonneflits achter de vogel, met waggel
+    ANIM_FU_PUMAKAY,    // groen daarna paars gloeien + rondvliegende blaadjes
+    ANIM_FU_YAKURAY,    // blauw daarna grijs gloeien met schudden, daarna dikke grijze mist
+    ANIM_FU_MAMALLPA,   // goud, groen, blauw gloeien; bij blauw trilt de grond en schieten sprieten en bloempjes op
+    ANIM_FU_REGICOSMO,  // manen draaien een rondje om de planeet (losse sprites) + V_SLIDE
+    ANIM_FU_SHORYUKEN,  // Hitmonchan (regional): shoryuken, draait om de lengteas, omhoog, met sneeuwvlokken
     ANIM_COUNT,
 };
 

@@ -59,3 +59,4 @@ yakuray EIGEN (goedgekeurd, Jordi 18 dec): blauwe daarna grijze gloed met schudd
 mamallpa EIGEN (goedgekeurd, Jordi 18 dec "1 en 2 samen"): gloed goud, groen, blauw (de kleuren van het trio); bij de laatste trilt de grond en schieten sprieten en bloempjes op rond de voeten; legendaries/mamallpa_legend.gif
 alakazam_regional ANIM_V_SLIDE
 oricorio_cumbia ANIM_V_SLIDE
+# 18 dec: eigen animaties zitten als ANIM_FU_* in de ROM (v0.0.1141): kunturay ANIM_FU_KUNTURAY + BACK_ANIM_FU_KUNTURAY, pumakay ANIM_FU_PUMAKAY, yakuray ANIM_FU_YAKURAY, mamallpa ANIM_FU_MAMALLPA, regicosmo ANIM_FU_REGICOSMO, hitmonchan_regional ANIM_FU_SHORYUKEN met FRAME(0,6) FRAME(1,36) FRAME(0,1)

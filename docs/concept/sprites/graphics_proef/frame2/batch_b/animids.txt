@@ -15,3 +15,4 @@ muk_regional ANIM_V_SQUISH_AND_BOUNCE
 dj_rotom ANIM_V_SHAKE
 regiaqua ANIM_H_SLIDE frametabel: FRAME(0,6) FRAME(1,12) FRAME(0,8) FRAME(1,12) FRAME(0,1) (Jordi 18 dec: armen omhoog, variant 1)
 regicosmo EIGEN (Jordi 18 dec, variant 2): manen draaien doorlopend een rondje om de planeet (losse sprites, eigen code), V_SLIDE; legendaries/regicosmo_baan.gif
+# 18 dec: eigen animaties zitten als ANIM_FU_* in de ROM (v0.0.1141): kunturay ANIM_FU_KUNTURAY + BACK_ANIM_FU_KUNTURAY, pumakay ANIM_FU_PUMAKAY, yakuray ANIM_FU_YAKURAY, mamallpa ANIM_FU_MAMALLPA, regicosmo ANIM_FU_REGICOSMO, hitmonchan_regional ANIM_FU_SHORYUKEN met FRAME(0,6) FRAME(1,36) FRAME(0,1)

@@ -58,5 +58,39 @@ def maak(naam, k1, k2, effect, voor=None, Z=4, tot=210, beweging=None):
             if m is not None: cv.alpha_composite(m)
         imgs.append(cv.crop((8, 8, 120, 120)).convert('RGB').resize((112*Z, 112*Z), Image.NEAREST))
     imgs[0].save(f'{naam}_legend.gif', save_all=True, append_images=imgs[1:], duration=[33]*(len(imgs)-1)+[1000], loop=0)
+GOUD3, GROEN3, BLAUW3 = (255, 206, 33), (0, 255, 0), (0, 0, 255)
+def bloemen(cv, t, a_spr, t0=128):
+    # Mamallpa: bij de laatste gloed trilt de grond en schiet groen op rond de voeten
+    if t < t0: return
+    p = min(1, (t-t0)/30); d = np.array(cv)
+    ys, xs = np.where(a_spr > 0); grond = ys.max()+32
+    rng = np.random.default_rng(5)
+    for i in range(11):
+        x = int(xs.min()+32-6+i*(xs.max()-xs.min()+12)/10); h = int((5+rng.integers(0, 6))*p)
+        for k in range(h):                                   # spriet
+            Y = grond-k; X = x+(1 if k > 3 and i % 2 else 0)
+            if 0 <= Y < 128 and 0 <= X < 128: d[Y, X] = (40, 140, 40, 255) if k % 2 else (80, 190, 60, 255)
+        if i % 3 == 1 and p >= 1:                            # bloempje op de spriet
+            Y = grond-h; kl = [(240, 120, 170), (250, 210, 60), (255, 255, 255)][i % 3 if i % 3 else 0]
+            for dx, dy in [(0, -1), (-1, 0), (1, 0), (0, 1)]:
+                if 0 <= Y+dy < 128: d[Y+dy, x+dx] = (*kl, 255)
+            d[Y, x] = (250, 210, 60, 255)
+    cv.paste(Image.fromarray(d))
+def maak_mamallpa(Z=4):
+    a, pal = laad('../batch_e/mamallpa_anim_front.png')
+    imgs = []
+    for t in range(0, 240, 2):
+        k = [GOUD3, GROEN3, BLAUW3][min(t//64, 2)] if t < 192 else GOUD3
+        c = max(sinv((t % 64)*2, 12), 0) if t < 192 else 0
+        f = 1 if 6 <= t < 40 else 0
+        y2 = sinv((t*40) % 256, 2) if 128 <= t < 176 else 0    # grond trilt (zoals ANIM_V_SHAKE)
+        cv = Image.new('RGBA', (128, 128), (255, 255, 255, 255))
+        cv.alpha_composite(kleur(a[64:] if f else a[:64], pal, k, c), (32, 32+y2))
+        bloemen(cv, t, a[:64])
+        imgs.append(cv.crop((8, 8, 120, 120)).convert('RGB').resize((112*Z, 112*Z), Image.NEAREST))
+    imgs[0].save('mamallpa_legend.gif', save_all=True, append_images=imgs[1:], duration=[33]*(len(imgs)-1)+[1000], loop=0)
 maak('pumakay', GROEN, PAARS, 'blad', tot=150)
 maak('yakuray', BLAUW, GRIJS, 'mist', beweging='schud_lang')   # schudt zolang de gloed duurt (eigen code; ANIM_H_SHAKE stopt na ±38 tikken)   # Jordi: "Yakuray mag ook schudden"
+
+# Jordi 18 dec: "1 en 2 samen voor Mamallpa" = gloed goud (Kunturay), groen (Pumakay), blauw (Yakuray); bij de laatste trilt de grond en schiet groen op
+maak_mamallpa()

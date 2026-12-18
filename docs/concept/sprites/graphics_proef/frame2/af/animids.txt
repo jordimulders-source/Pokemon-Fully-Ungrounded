@@ -56,4 +56,6 @@ kunturay EIGEN (gekozen, Jordi 18 dec "Achter met waggel"): rood daarna goud glo
 kunturay RUG (Jordi 18 dec, legendaries uitzondering): ook rood daarna goud gloeien + zonneflits
 pumakay EIGEN (voorstel, Jordi 18 dec): groene daarna paarse gloed + rondvliegende blaadjes; legendaries/pumakay_legend.gif
 yakuray EIGEN (voorstel, Jordi 18 dec): blauwe daarna grijze gloed met schudden ("Yakuray mag ook schudden"), daarna dikke grijze mist over het hele lijf ("De mist bedekt heel het lichaam en dikker"); frame 2 misschien later anders (Jordi); legendaries/yakuray_legend.gif
-mamallpa EIGEN: open, Jordi 18 dec "moeten we ook iets mee maar geen inspiratie"
+mamallpa EIGEN (voorstel, Jordi 18 dec "1 en 2 samen"): gloed goud, groen, blauw (de kleuren van het trio); bij de laatste trilt de grond en schieten sprieten en bloempjes op rond de voeten; legendaries/mamallpa_legend.gif
+alakazam_regional ANIM_V_SLIDE
+oricorio_cumbia ANIM_V_SLIDE

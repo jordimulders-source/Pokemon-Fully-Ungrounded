@@ -1,0 +1,33 @@
+{
+ "model": "docs/concept/sprites/rufflet_regional/af/rufflet.png",
+ "uit": "docs/concept/sprites/rufflet_regional/icoon/s3",
+ "kleurcfg": {
+  "pal": 2,
+  "pal_reden": "pal2 zoals Rufflet: wit 3 > 2, vleugel 2 > 1 > 14, kuif rood 10, snavel/poten geel 9 > 8 > 6; vleugel eigen familie 12 > 11 > 1 > 14 (keurder); s3: schaduw (Jordi 17 dec: 'te plat'): 204,208,220->2, 156,160,178->1, 140,140,148->1, 110,112,132->14, 68,66,86->14",
+  "vast": {
+   "248,248,240": 3,
+   "220,220,208": 2,
+   "204,208,220": 2,
+   "178,176,170": 2,
+   "156,160,178": 1,
+   "140,140,148": 1,
+   "110,112,132": 14,
+   "68,66,86": 14,
+   "24,22,32": 15,
+   "216,88,88": 10,
+   "160,64,64": 10,
+   "240,212,112": 9,
+   "206,168,72": 8,
+   "140,104,40": 6
+  }
+ },
+ "ogen": [
+  [
+   26,
+   30,
+   29,
+   32,
+   "donker"
+  ]
+ ]
+}

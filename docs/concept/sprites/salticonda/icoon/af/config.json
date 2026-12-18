@@ -1,0 +1,51 @@
+{
+ "model": "docs/concept/sprites/salticonda/af/salticonda.png",
+ "uit": "docs/concept/sprites/salticonda/icoon/f1",
+ "kleurcfg": {
+  "pal": 3,
+  "pal_reden": "pal3: cr\u00e8me lijf als grijsladder 3 > 2 > 1 > 14 (geen cr\u00e8mefamilie naast turquoise in \u00e9\u00e9n palet), turquoise strepen 6 > 5 > 4, vonkje geel 10",
+  "vast": {
+   "248,244,232": 3,
+   "228,220,202": 3,
+   "220,204,170": 2,
+   "204,192,170": 2,
+   "186,164,126": 2,
+   "176,160,136": 2,
+   "146,128,104": 1,
+   "124,108,90": 1,
+   "100,86,76": 14,
+   "54,44,42": 15,
+   "184,244,228": 6,
+   "96,204,192": 5,
+   "44,148,152": 5,
+   "24,92,104": 4,
+   "252,232,96": 10
+  }
+ },
+ "ogen": [
+  [
+   20,
+   12,
+   24,
+   17,
+   "pupil",
+   [
+    "24,92,104"
+   ]
+  ],
+  [
+   29,
+   12,
+   34,
+   17,
+   "pupil",
+   [
+    "24,92,104"
+   ]
+  ]
+ ],
+ "fase_vast": [
+  0,
+  1
+ ]
+}

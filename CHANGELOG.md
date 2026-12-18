@@ -5171,8 +5171,25 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1135] - Frame 2 helemaal af (18 dec)
 - Jordi: "Pumakay, Yakuray en Mamallpa zijn goed zo". Hun eigen animaties zijn goedgekeurd (`frame2/af/animids.txt`). Daarmee heeft elke soort een frame 2 en is elke animatie gekozen. Eigen code (gloed, zonneflits, blaadjes, mist, bloemen, baan van de manen, shoryuken met sneeuwvlokken) komt erin zodra de soorten in de ROM zitten.
 
-### [v0.0.1136] - Legendary-trio-thema: schets 1 (18 dec)
+### [v0.0.1136] - Iconen gesprek 12: vijf keuzes van Jordi af (17 dec)
+- Jordi op `icoon_pijplijn/vel_gesprek12_alle_rondes_17dec.png`: "Ledinaut linksmidden, salticonda 2e, kadabra 3e 2e rij, alakazam laatste middelste rij, rufflet 2e 2e rij, harpiary 2e laatste rij. Fix nog wel ff de schaduwen etc" → Ledinaut f2 f00, Salticonda f1 f01, Kadabra regional f2 f10, Rufflet regional f2 f01, Harpiary f4 f01 in `icoon/af/` (config + BRON.md; kolom met de front telt niet mee).
+- Alakazam regional nog open: het vel heeft maar twee Alakazam-rijen (f1, f2), "middelste rij" is navragen. Schaduwreparatie: §0 nr. 47, eerst navragen wat Jordi bedoelt.
+- WACHTRIJ: 136 van 137 af.
+
+### [v0.0.1137] - Iconen: Alakazam regional af, schaduwrondes (17 dec)
+- Jordi: "Alakazam is de onderste" → Alakazam regional f2 f11 in `icoon/af/`. WACHTRIJ: 137 van 137 af.
+- Jordi: "Bij ledinaut en salticonda zijn de kleuren/schaduwen goed. De rest is te plat." → ICOON_WERKWIJZE §0 nr. 47. Schaduwrondes s1–s4 (alleen de kleurtabel, zelfde fase als gekozen) voor Kadabra, Alakazam, Rufflet (regional) en Harpiary (s1–s3); vel `icoon_pijplijn/vel_gesprek12_schaduw_17dec.png`. Wacht op Jordi.
+
+### [v0.0.1138] - Iconen: schaduwrondes gekozen; alle 137 iconen af (17 dec)
+- Jordi: "Kadabra en alakazam 4. Rufflet 2. Harpiary 1" → Kadabra regional s4 f10, Alakazam regional s4 f11, Rufflet regional s2 f01, Harpiary s1 f01 in `icoon/af/` (config + BRON.md bijgewerkt).
+- Keurder (ter info): Kadabra s4 6,5; Alakazam s3 6,5 (s4 6); Rufflet s3 6,5 (s2 5); Harpiary s3 6,5 (s1 6).
+- Party-iconen: 137 van 137 af.
+
+### [v0.0.1139] - Stand van zaken: iconen voorlopig klaar, volgende prioriteit battle simulator (17 dec)
+- Jordi over de iconen: misschien later nog verder, voor nu genoeg.
+- Nieuwe prioriteit in `TODO.md` bovenaan: battle simulator met test fights voor alle nieuwe Pokémon (frame 2, rug, stats, movesets).
+
+### [v0.0.1140] - Legendary-trio-thema: schets 1 (18 dec)
 - Muziek weer opgepakt voor het thema van Kunturay, Pumakay en Yakuray: folk/power metal met elektrische gitaar voorop en Andes-fluiten (quena, zampoña) en bombo eronder, 168 bpm, E-mineur. Schets van 30 s: intro van 11,4 s voor de cutscene (wind en quena, ruimte voor de kreet, gitaar van ver, zampoña-hoquetus, C–D–Em-klappen, invliegen) en de hoofdmelodie. Song 617 `MUS_FU_VS_TRIO` (`tools/grounded/fu_themes.py trio`), preview `docs/concept/muziek/previews/fu_vs_trio.mp3`.
 - Gedeelde instrumentenset `fu`: elektrische gitaren op 29 (overdrive-lead), 30/31 (distortion hoog/laag) en rock-kick/-snare op drumnoot 63/64, allemaal vanilla Emerald-samples (geen extra ROM).
 - Jordi's wensen letterlijk in `docs/concept/MUZIEK.md` (Besloten). Trionaam: voorstellen in de chat, nog niet gekozen.
-

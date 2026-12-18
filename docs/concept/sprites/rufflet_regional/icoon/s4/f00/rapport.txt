@@ -1,0 +1,1 @@
+half_icoon: docs/concept/sprites/rufflet_regional/af/rufflet.png 17x23 oy0 ox0 pal2 (pal2 zoals Rufflet: wit 3 > 2, vleugel 2 > 1 > 14, kuif rood 10, snavel/poten geel 9 > 8 > 6; vleugel eigen familie 12 > 11 > 1 > 14 (keurder); s4: schaduw (Jordi 17 dec: 'te plat'): 204,208,220->12, 156,160,178->12, 140,140,148->11, 110,112,132->11, 68,66,86->14)

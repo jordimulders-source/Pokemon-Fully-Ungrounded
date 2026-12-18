@@ -5244,3 +5244,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1150] - Realm Trio-thema: schets 3 (18 dec)
 - Jordi over v2: "wat je eigenlijk consistent heel vaak met dit soort nummers doet is de melodie laten bepalen door 1 enkel instrument, bijvoorbeeld door een fluitje eerder, nu door een gitaar achtige synth die daardoor helemaal niet meer als gitaar klinkt, waardoor het teveel chiptune is en niet goed een muzikaal nummer, de intro tot aan 12 seconden vind ik wel vet".
 - Intro (0–12 s) ongewijzigd. Vanaf de hoofdmelodie een band: gitaar + zampoña samen op de melodie, twee gitaren in tertsen, powerchords uit twee gitaren, slot tutti; geen gitaarvibrato meer; zampoña's 6 cent lager gestemd (pitch bend) tegen zweving. Preview `fu_vs_trio_v3.mp3`. Les in `docs/lessen/MUZIEK.md`.
+
+### [v0.0.1151] - Werkbank ruggen: goedgekeurde eruit, 12 nieuwe prompts (18 dec)
+- Jordi: "ruggen die al goedgekeurd zijn hoeven niet nog eens opnieuw, die mogen weg uit de werkbank. Tillegs etc die nog geen rug hebben moeten er wel in". Batch 01 (Palpaca, Llamauler, Cholucha, Bandolingo, Coathief, Vigiloot, Nocticue, Moonkey) uit de werkbank; nu 129 soorten.
+- Rugprompts (sjabloon v3) geschreven voor Tillegs, Harvestilt, Sunperor, Zapacha, Gumfish, Hexpress, Stellet, Supernyx () en Singulord, Pumakay, Yakuray, Mamallpa (), met 8×-fronts. Sunperor, Gumfish en Hexpress hadden alleen een proefrug volgens het oude sjabloon (), niet goedgekeurd.

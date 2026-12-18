@@ -16,19 +16,23 @@ for n,p in rows:
     for part in p.split('/'): byfolder.setdefault(part.replace('.png',''),n)
 fn={n:os.path.basename(p)[:-4] for n,p in rows}
 d=[]
+# Ruggen die al goedgekeurd zijn gaan uit de werkbank (Jordi, 18 dec)
+GOEDGEKEURD={'Palpaca','Llamauler','Cholucha','Bandolingo','Coathief','Vigiloot','Nocticue','Moonkey'}
 for b in sorted(glob.glob(S+'graphics_proef/pakketten/batch_*')):
+    if not glob.glob(b+'/PROMPTS.md'): continue
     t=open(b+'/PROMPTS.md').read()
     for m in re.finditer(r'^## (.+?): bijlage `(.+?)`\n(.*?)(?=^## |\Z)',t,re.S|re.M):
         old,img,body=m.groups(); k=img.replace('_front_8x.png','')
         r=re.search(r'### Rug\n```\n(.*?)```',body,re.S)
         nm=manual.get(k) or next((n for n,f in fn.items() if f==k or f==k+'_regional'),None) or byfolder.get(k)
         assert nm,(k,old)
+        if nm in GOEDGEKEURD: continue
         shutil.copy(f'{b}/{img}',D+'f/'+fn[nm]+'.png')
         d.append(dict(k=fn[nm],n=nm,b=int(b[-2:]),p=r.group(1).strip() if r else ''))
 have={o['n'] for o in d}; order=[n for n,p in rows]
 assert len(have)==len(d)
 for n,p in rows:
-    if n in have: continue
+    if n in have or n in GOEDGEKEURD: continue
     k=fn[n]; im=Image.open(S+p)
     if im.mode=='P':
         pal=im.getpalette(); pal[0:3]=[255,255,255]; im.putpalette(pal)

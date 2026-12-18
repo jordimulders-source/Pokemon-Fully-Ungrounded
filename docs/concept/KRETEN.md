@@ -112,3 +112,23 @@ Opbouw: "Ka" (klik + korte a) → "whuuuu" (glijdt vanuit u omhoog, houdt, zwelt
 
 Was ronde 3: 9 pieken; referenties 18 (Decidueye) tot 90 (Lunala). Meten: `tools/grounded/kreten/volheid.py`.
 - Les: lagen eerst op eigen luidheid zetten en dan mengen; zonder dat overstemde het laag alles (eerste poging: 69–78 % onder 300 Hz, 4–7 pieken).
+
+### Analyse legendary-kreten + ronde 5 Kunturay (18 dec)
+Jordi: "Nee ik vind het nog niet vol genoeg. K komt in de buurt ja. Analyseer de legendary cries nog wat meer. Voor mn gevoel gebeurt daar echt veel meer nog".
+Spectrogrammen: `docs/concept/kreten/spectrogrammen_ronde5.png` (tool `tools/grounded/kreten/spectrogram.py`). Wat er gebeurt:
+- **Ruisbed onder alles** (Yveltal, Lunala, Eternatus): het hele spectrum staat vol "lucht", de tonen steken erbovenuit.
+- **Lagen die los van elkaar bewegen** (Yveltal): hoge lijnen dalen terwijl andere stijgen. Bij K bewoog alles evenwijdig, als één stem.
+- **Snelle glijders bij de inzet** (Lunala, Dialga): een schuine streep omhoog door het hele spectrum.
+- **Schuine strepen / schuivende boventonen** (Solgaleo): niet-harmonische lagen die meeschuiven.
+- **Korrelige textuur** (Eternatus) en **omslagen halverwege** (Dialga: plots een ander geluid).
+- Zacian en Calyrex zijn juist schoon (weinig lagen, sterke grondtoon + vibrato).
+
+Ronde 5 = K + die vijf dingen (ruisbed, tegenbewegende lijnen, glijder bij "whuu", frequentieverschoven kopie, korrels) + extra laag (anders ±7 % onder 300 Hz).
+
+| Variant | Wat | Duur | Banden % | Pieken |
+|---|---|---|---|---|
+| kunturay_m | K + alles in balans; stem blijft boven het ruisbed | 2,28 s | 30 / 25 / 34 / 11 | 28 |
+| kunturay_n | meer lucht en glijders (richting Lunala) | 2,26 s | 23 / 18 / 39 / 21 | 44 |
+| kunturay_o | meer schuivende lagen en tegenbeweging (richting Solgaleo/Yveltal) | 2,34 s | 28 / 21 / 40 / 11 | 30 |
+
+Ter vergelijking K: 16 / 30 / 45 / 10, 22 pieken; Yveltal 20 / 42 / 29 / 8, 48 pieken.

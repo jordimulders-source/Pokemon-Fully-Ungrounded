@@ -5009,3 +5009,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - "Ka-whuuuu-huu", voller en glimmend zonder vuur: `kunturay_j–l.wav`, `kunturay_ronde4_achter_elkaar.wav`; opbouw en metingen in `docs/concept/KRETEN.md`.
 - `synth.py`: galm (Schroeder), supersaw, glans (fonkelende klokboventonen); nieuwe meettool `volheid.py`. Eerder gehoorde versies ongewijzigd.
 
+### [v0.0.1101] - Kreten: analyse legendaries + Kunturay ronde 5 (18 dec)
+- Spectrogrammen van Yveltal, Lunala, Solgaleo, Eternatus, Zacian, Calyrex, Dialga naast Kunturay K (`docs/concept/kreten/spectrogrammen_ronde5.png`, tool `spectrogram.py`); bevindingen in `docs/concept/KRETEN.md`.
+- Ronde 5: K + ruisbed, tegenbewegende lijnen, glijder, frequentieverschoven kopie, korrels, extra laag (`kunturay_m–o.wav`, `kunturay_ronde5_achter_elkaar.wav`). `synth.py`: `freqshift`, `ruisbed`, `korrels`. Gehoorde versies ongewijzigd.
+

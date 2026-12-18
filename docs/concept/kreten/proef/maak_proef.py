@@ -193,7 +193,7 @@ def greep(f, d, v0, v1, env, seed, glim=0.5, rauw=0.0, adem=0.0):
          + 0.45 * hoog / _rms(hoog))
     return y * env
 
-def kunturay_ronde4(schaal=1.0, glim=0.9, laag=1.0, seed=40):
+def kunturay_ronde4(schaal=1.0, glim=0.9, laag=1.0, seed=40, met_galm=True):
     # "Ka": korte klik (k) + korte a
     dk = 0.16
     fk = lijn([(0, 300), (1, 340)], dk) * schaal
@@ -213,7 +213,7 @@ def kunturay_ronde4(schaal=1.0, glim=0.9, laag=1.0, seed=40):
     x = plak(ka, wh, hu, stil=0.02)
     lg = lowpass(np.tanh(2 * x), 300)
     x = x + laag * 0.35 * lg * (_rms(x) / _rms(lg))
-    return galm(x, mix=0.28, lang=1.0, staart=0.45)
+    return galm(x, mix=0.28, lang=1.0, staart=0.45) if met_galm else x
 
 def kunturay_j():  # Ka-whuuuu-huu, midden
     return kunturay_ronde4()
@@ -224,10 +224,54 @@ def kunturay_k():  # hoger en meer glans (vogeliger)
 def kunturay_l():  # lager en zwaarder (meer laag, à la Koraidon), glans iets minder
     return kunturay_ronde4(schaal=0.78, glim=0.7, laag=1.6, seed=60)
 
+
+# ---------- Kunturay ronde 5 (Jordi 18 dec: "Nee ik vind het nog niet vol genoeg. K komt in de buurt ja. Analyseer de
+# legendary cries nog wat meer. Voor mn gevoel gebeurt daar echt veel meer nog") ----------
+# Basis = K. Erbij uit de spectrogrammen: (1) ruisbed onder alles, (2) lagen die tegen elkaar in bewegen,
+# (3) snelle glijder bij de inzet, (4) frequentieverschoven kopie (schuine strepen), (5) korrels.
+def kunturay_ronde5(schaal=1.35, glim=1.3, laag=0.6, body=0.8, seed=50, bed=0.7, schuif=0.45, tegen=0.5, korrel=0.35, glij=0.6):
+    droog = kunturay_ronde4(schaal, glim, laag, seed, met_galm=False)
+    n = len(droog)
+    d = n / SR
+    env = np.abs(droog)
+    env = lowpass(env, 15) / (lowpass(env, 15).max() + 1e-9)
+    # (1) ruisbed, gekleurd door twee glijdende banden, volgt de luidheid maar zwelt iets later aan
+    b1 = lijn([(0, 900), (0.3, 1400), (1, 700)], d) * schaal
+    b2 = lijn([(0, 2600), (0.4, 3600), (1, 2200)], d) * schaal
+    rb = ruisbed(n, [b1, b2], np.roll(env, int(0.04 * SR)), seed + 1)
+    # (2) tegenbewegingen: hoge lijn die daalt terwijl de stem stijgt, en een die langzaam klimt
+    fa = lijn([(0, 3600), (0.25, 4300), (1, 2400)], d) * schaal ** 0.5
+    fb = lijn([(0, 1500), (0.6, 2100), (1, 2300)], d) * schaal ** 0.5
+    tg = (osc(fa, 'saw') * 0.6 + osc(fb, 'tri')) * env
+    tg = bandpass(tg, 2800, 0.8)
+    # (3) glijder bij de inzet van 'whuu' (±0,17 s): snel omhoog
+    i0 = int(0.17 * SR); gd = 0.16
+    gl = np.zeros(n)
+    gf = lijn([(0, 350), (1, 3000)], gd) * schaal ** 0.5
+    gl[i0:i0 + len(gf)] = (osc(gf, 'saw') + 0.5 * osc(gf * 1.5, 'saw')) * lijn([(0, 0), (0.2, 1), (1, 0)], gd)
+    # (4) frequentieverschoven kopie van de stem
+    fs = freqshift(droog, lijn([(0, 0), (0.3, 120), (1, 260)], d))
+    # (5) korrels
+    kr = korrels(n, 160, 1200, 5800, 0.03, seed + 3) * env
+    r = lambda x: x / (np.sqrt(np.mean(x * x)) + 1e-9)
+    # extra laag/lijf: sub-octaaf van de stem (meting: na stap 1-5 maar ±7 % onder 300 Hz, Yveltal 20 %)
+    lg = lowpass(np.tanh(3 * lowpass(droog, 500)), 350)
+    y = r(droog) + body * r(lg) + bed * r(rb) + tegen * r(tg) + glij * r(gl) + schuif * r(fs) + korrel * r(kr)
+    return galm(y, mix=0.32, lang=1.05, staart=0.55)
+
+def kunturay_m():  # K + alles in balans; stem blijft duidelijk boven het ruisbed (zoals de lijnen bij Yveltal)
+    return kunturay_ronde5(bed=0.45, korrel=0.25)
+
+def kunturay_n():  # K + meer lucht en glijders (richting Lunala)
+    return kunturay_ronde5(bed=1.1, glij=0.9, korrel=0.55, schuif=0.35, seed=51)
+
+def kunturay_o():  # K + meer schuivende lagen en tegenbeweging (richting Solgaleo/Yveltal)
+    return kunturay_ronde5(bed=0.6, schuif=0.8, tegen=0.8, korrel=0.3, seed=52)
+
 SOORTEN = {'zapacha': [zapacha_a, zapacha_b, zapacha_c],
            'sputnot': [sputnot_a, sputnot_b, sputnot_c],
            'kunturay': [kunturay_a, kunturay_b, kunturay_c, kunturay_d, kunturay_e, kunturay_f, kunturay_g, kunturay_h, kunturay_i,
-                        kunturay_j, kunturay_k, kunturay_l]}
+                        kunturay_j, kunturay_k, kunturay_l, kunturay_m, kunturay_n, kunturay_o]}
 
 if __name__ == '__main__':
     alles = []
@@ -244,6 +288,8 @@ if __name__ == '__main__':
         alles.append(stilte)
     naar_gba.schrijf(f'{UIT}/alles_achter_elkaar.wav', 13379, np.concatenate(alles))
     k2 = [naar_gba.maak(norm(fn()), SR, 13379) for fn in (kunturay_d, kunturay_e, kunturay_f)]
+    k5 = [naar_gba.maak(norm(fn()), SR, 13379) for fn in (kunturay_m, kunturay_n, kunturay_o)]
+    naar_gba.schrijf(f'{UIT}/kunturay_ronde5_achter_elkaar.wav', 13379, np.concatenate([v for y in k5 for v in (y, stilte)]))
     k4 = [naar_gba.maak(norm(fn()), SR, 13379) for fn in (kunturay_j, kunturay_k, kunturay_l)]
     naar_gba.schrijf(f'{UIT}/kunturay_ronde4_achter_elkaar.wav', 13379, np.concatenate([v for y in k4 for v in (y, stilte)]))
     k3 = [naar_gba.maak(norm(fn()), SR, 13379) for fn in (kunturay_g, kunturay_h, kunturay_i)]

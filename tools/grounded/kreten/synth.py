@@ -201,3 +201,39 @@ def glans(f, dur, sterkte=1.0, seed=3):
             twinkle = 0.5 + 0.5 * np.sin(2 * np.pi * rng.uniform(5, 13) * tt + rng.uniform(0, 6.3))
             y += np.sin(fase(fr)) * twinkle ** 2 * rng.uniform(0.3, 1.0) / ratio
     return y * sterkte
+
+
+# ---------- Ronde 5 (18 dec): wat de legendary-kreten meer doen (spectrogrammen, KRETEN.md) ----------
+def freqshift(x, shift):
+    """Verschuif alle frequenties met een vast aantal Hz (niet een verhouding): boventonen worden
+    niet-harmonisch en schuiven als schuine strepen (Solgaleo). shift mag een array zijn."""
+    n = len(x)
+    X = np.fft.fft(x)
+    h = np.zeros(n)
+    h[0] = 1
+    h[1:(n + 1) // 2] = 2
+    if n % 2 == 0:
+        h[n // 2] = 1
+    a = np.fft.ifft(X * h)
+    sh = np.broadcast_to(np.asarray(shift, float), (n,))
+    return np.real(a * np.exp(1j * 2 * np.pi * np.cumsum(sh) / SR))
+
+
+def ruisbed(n, banden, env, seed=1, q=1.5):
+    """Breedbandige ruislaag die door (glijdende) banden gekleurd wordt: de 'lucht' onder Yveltal/Lunala/Eternatus."""
+    r = ruis(n, seed)
+    y = sum(bandpass(r, b, q) for b in banden)
+    return y * env
+
+
+def korrels(n, dicht=120, lo=900, hi=5500, lengte=0.025, seed=1):
+    """Dichte korrels van korte toontjes (granulaire textuur, Eternatus/Lunala)."""
+    rng = np.random.default_rng(seed)
+    y = np.zeros(n)
+    d = int(lengte * SR)
+    w = np.hanning(d)
+    for _ in range(int(dicht * n / SR)):
+        i = rng.integers(0, max(1, n - d))
+        f = rng.uniform(lo, hi)
+        y[i:i + d] += np.sin(2 * np.pi * f * np.arange(d) / SR + rng.uniform(0, 6.3)) * w * rng.uniform(0.2, 1)
+    return y

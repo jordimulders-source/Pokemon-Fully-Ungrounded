@@ -12,6 +12,8 @@
 #include "data.h"
 #include "constants/battle_anim.h"
 #include "constants/rgb.h"
+#include "main.h"
+#include "random.h"
 
 /*
     This file handles the movements of the Pokémon intro animations.
@@ -206,6 +208,12 @@ static void Anim_ShakeGlowBlue_Slow(struct Sprite *sprite);
 static void Anim_ShakeGlowBlack_Slow(struct Sprite *sprite);
 static void Anim_ShakeGlowWhite_Slow(struct Sprite *sprite);
 static void Anim_ShakeGlowPurple_Slow(struct Sprite *sprite);
+static void Anim_FuKunturay(struct Sprite *sprite);
+static void Anim_FuPumakay(struct Sprite *sprite);
+static void Anim_FuYakuray(struct Sprite *sprite);
+static void Anim_FuMamallpa(struct Sprite *sprite);
+static void Anim_FuRegicosmo(struct Sprite *sprite);
+static void Anim_FuShoryuken(struct Sprite *sprite);
 
 static void WaitAnimEnd(struct Sprite *sprite);
 
@@ -395,7 +403,13 @@ static void (*const sMonAnimFunctions[])(struct Sprite *sprite) =
     [ANIM_SHAKE_GLOW_BLUE_SLOW]              = Anim_ShakeGlowBlue_Slow,
     [ANIM_SHAKE_GLOW_BLACK_SLOW]             = Anim_ShakeGlowBlack_Slow,
     [ANIM_SHAKE_GLOW_WHITE_SLOW]             = Anim_ShakeGlowWhite_Slow,
-    [ANIM_SHAKE_GLOW_PURPLE_SLOW]            = Anim_ShakeGlowPurple_Slow
+    [ANIM_SHAKE_GLOW_PURPLE_SLOW]            = Anim_ShakeGlowPurple_Slow,
+    [ANIM_FU_KUNTURAY]                       = Anim_FuKunturay,
+    [ANIM_FU_PUMAKAY]                        = Anim_FuPumakay,
+    [ANIM_FU_YAKURAY]                        = Anim_FuYakuray,
+    [ANIM_FU_MAMALLPA]                       = Anim_FuMamallpa,
+    [ANIM_FU_REGICOSMO]                      = Anim_FuRegicosmo,
+    [ANIM_FU_SHORYUKEN]                      = Anim_FuShoryuken,
 };
 
 // Each back anim set has 3 possible animations depending on nature
@@ -428,6 +442,7 @@ static const u8 sBackAnimationIds[] =
     [(BACK_ANIM_SHAKE_GLOW_RED - 1) * 3]          = ANIM_SHAKE_GLOW_RED_FAST, ANIM_SHAKE_GLOW_RED, ANIM_SHAKE_GLOW_RED_SLOW,
     [(BACK_ANIM_SHAKE_GLOW_GREEN - 1) * 3]        = ANIM_SHAKE_GLOW_GREEN_FAST, ANIM_SHAKE_GLOW_GREEN, ANIM_SHAKE_GLOW_GREEN_SLOW,
     [(BACK_ANIM_SHAKE_GLOW_BLUE - 1) * 3]         = ANIM_SHAKE_GLOW_BLUE_FAST, ANIM_SHAKE_GLOW_BLUE, ANIM_SHAKE_GLOW_BLUE_SLOW,
+    [(BACK_ANIM_FU_KUNTURAY - 1) * 3]             = ANIM_FU_KUNTURAY, ANIM_FU_KUNTURAY, ANIM_FU_KUNTURAY,
 };
 
 static const union AffineAnimCmd sMonAffineAnim_0[] =
@@ -5207,3 +5222,508 @@ static void WaitAnimEnd(struct Sprite *sprite)
     if (sprite->animEnded)
         sprite->callback = SpriteCallbackDummy;
 }
+
+// ---------------------------------------------------------------------------
+// Fully Ungrounded: eigen send-out-animaties (Jordi, 18 dec). Bewegingen en gloed gelden overal; de effectsprites
+// (zon, blaadjes, mist, sprieten, vlokken, manen) alleen in gevechten. Proefscripts met dezelfde getallen:
+// docs/concept/sprites/graphics_proef/frame2/ (gemini/batch_09/kunturay_zon.py, hitmonchan_shoryuken.py,
+// legendaries/legend_anim.py, batch_b/regis_creatief.py); effectsprites uit maak_fx.py.
+// ---------------------------------------------------------------------------
+
+enum
+{
+    FU_FX_SUN,
+    FU_FX_SMALL,   // 0 blad, 1-2 sneeuwvlok, 3 bloempje
+    FU_FX_MIST,    // 0 dicht, 1 geditherd
+    FU_FX_SPROUT,  // 0-9 hoogte 1-10, 10-19 idem met knik
+    FU_FX_PLANET,  // Regicosmo zonder manen (palet van de Pokémon zelf)
+    FU_FX_MOONS,   // Regicosmo's zes manen
+};
+
+#define FU_TAG_PAL 0xFD10
+
+static const u32 sFuSunGfx[]    = INCBIN_U32("graphics/pokemon_anim_fx/sun.4bpp");
+static const u32 sFuSmallGfx[]  = INCBIN_U32("graphics/pokemon_anim_fx/small.4bpp");
+static const u32 sFuMistGfx[]   = INCBIN_U32("graphics/pokemon_anim_fx/mist.4bpp");
+static const u32 sFuSproutGfx[] = INCBIN_U32("graphics/pokemon_anim_fx/sprout.4bpp");
+static const u32 sFuPlanetGfx[] = INCBIN_U32("graphics/pokemon_anim_fx/regicosmo_planet.4bpp");
+static const u32 sFuMoonsGfx[]  = INCBIN_U32("graphics/pokemon_anim_fx/regicosmo_moons.4bpp");
+static const u16 sFuFxPal[]     = INCBIN_U16("graphics/pokemon_anim_fx/sun.gbapal");
+
+static const struct SpriteSheet sFuSheets[] =
+{
+    [FU_FX_SUN]    = {sFuSunGfx,    sizeof(sFuSunGfx),    0xFD10},
+    [FU_FX_SMALL]  = {sFuSmallGfx,  sizeof(sFuSmallGfx),  0xFD11},
+    [FU_FX_MIST]   = {sFuMistGfx,   sizeof(sFuMistGfx),   0xFD12},
+    [FU_FX_SPROUT] = {sFuSproutGfx, sizeof(sFuSproutGfx), 0xFD13},
+    [FU_FX_PLANET] = {sFuPlanetGfx, sizeof(sFuPlanetGfx), 0xFD14},
+    [FU_FX_MOONS]  = {sFuMoonsGfx,  sizeof(sFuMoonsGfx),  0xFD15},
+};
+static const struct SpritePalette sFuFxPalette = {sFuFxPal, FU_TAG_PAL};
+static const u8 sFuTilesPerFrame[] = {[FU_FX_SUN] = 64, [FU_FX_SMALL] = 1, [FU_FX_MIST] = 16, [FU_FX_SPROUT] = 2, [FU_FX_PLANET] = 64, [FU_FX_MOONS] = 4};
+
+static const struct OamData sFuOam_Sun    = {.affineMode = ST_OAM_AFFINE_DOUBLE, .shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64)};
+static const struct OamData sFuOam_8x8    = {.shape = SPRITE_SHAPE(8x8),   .size = SPRITE_SIZE(8x8)};
+static const struct OamData sFuOam_32x32  = {.shape = SPRITE_SHAPE(32x32), .size = SPRITE_SIZE(32x32)};
+static const struct OamData sFuOam_8x16   = {.shape = SPRITE_SHAPE(8x16),  .size = SPRITE_SIZE(8x16)};
+static const struct OamData sFuOam_64x64  = {.shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64)};
+static const struct OamData sFuOam_16x16  = {.shape = SPRITE_SHAPE(16x16), .size = SPRITE_SIZE(16x16)};
+
+#define FU_TEMPLATE(kind, pal, oamData) {.tileTag = 0xFD10 + (kind), .paletteTag = (pal), .oam = (oamData), .anims = gDummySpriteAnimTable, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy}
+static const struct SpriteTemplate sFuTemplates[] =
+{
+    [FU_FX_SUN]    = FU_TEMPLATE(FU_FX_SUN,    FU_TAG_PAL, &sFuOam_Sun),
+    [FU_FX_SMALL]  = FU_TEMPLATE(FU_FX_SMALL,  FU_TAG_PAL, &sFuOam_8x8),
+    [FU_FX_MIST]   = FU_TEMPLATE(FU_FX_MIST,   FU_TAG_PAL, &sFuOam_32x32),
+    [FU_FX_SPROUT] = FU_TEMPLATE(FU_FX_SPROUT, FU_TAG_PAL, &sFuOam_8x16),
+    [FU_FX_PLANET] = FU_TEMPLATE(FU_FX_PLANET, TAG_NONE,   &sFuOam_64x64),
+    [FU_FX_MOONS]  = FU_TEMPLATE(FU_FX_MOONS,  TAG_NONE,   &sFuOam_16x16),
+};
+
+// Gegevens van een effectsprite
+#define sFxMon   data[0]  // sprite-id van de Pokémon
+#define sFxIndex data[1]
+#define sFxTime  data[2]
+#define sFxX     data[3]  // vaste plek t.o.v. het midden van de Pokémon
+#define sFxY     data[4]
+#define sFxEnd   data[5]
+#define sFxKind  data[7]
+
+static bool32 FuFxAllowed(void)
+{
+    return gMain.inBattle && !sIsSummaryAnim && !gTestRunnerHeadless;
+}
+
+static void FuFx_SetFrame(struct Sprite *fx, u32 frame)
+{
+    fx->oam.tileNum = GetSpriteTileStartByTag(sFuSheets[fx->sFxKind].tag) + frame * sFuTilesPerFrame[fx->sFxKind];
+}
+
+static void FuFx_SetLayer(struct Sprite *fx, bool32 behind)
+{
+    u32 sub = gSprites[fx->sFxMon].subpriority;
+    fx->subpriority = behind ? (sub < 255 ? sub + 1 : 255) : (sub > 0 ? sub - 1 : 0);
+}
+
+static void FuFx_Destroy(struct Sprite *fx)
+{
+    u32 i;
+    u16 tileTag = fx->template->tileTag, palTag = fx->template->paletteTag;
+    bool32 tilesInUse = FALSE, palInUse = FALSE;
+
+    if (fx->oam.affineMode != ST_OAM_AFFINE_OFF)
+        FreeSpriteOamMatrix(fx);
+    DestroySprite(fx);
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        if (!gSprites[i].inUse)
+            continue;
+        if (gSprites[i].template->tileTag == tileTag)
+            tilesInUse = TRUE;
+        if (palTag != TAG_NONE && gSprites[i].template->paletteTag == palTag)
+            palInUse = TRUE;
+    }
+    if (!tilesInUse)
+        FreeSpriteTilesByTag(tileTag);
+    if (palTag != TAG_NONE && !palInUse)
+        FreeSpritePaletteByTag(palTag);
+}
+
+// Maakt een effectsprite op (x, y) t.o.v. het midden van de Pokémon; MAX_SPRITES als het niet lukt.
+static u8 FuFx_Create(struct Sprite *mon, u32 kind, u32 frame, s16 x, s16 y, bool32 behind, SpriteCallback callback)
+{
+    u8 id;
+    struct Sprite *fx;
+
+    if (GetSpriteTileStartByTag(sFuSheets[kind].tag) == TAG_NONE)
+    {
+        LoadSpriteSheet(&sFuSheets[kind]);
+        if (GetSpriteTileStartByTag(sFuSheets[kind].tag) == TAG_NONE)
+            return MAX_SPRITES;
+    }
+    if (sFuTemplates[kind].paletteTag != TAG_NONE && LoadSpritePalette(&sFuFxPalette) == 0xFF)
+        return MAX_SPRITES;
+
+    id = CreateSprite(&sFuTemplates[kind], mon->x + x, mon->y + y, 0);
+    if (id == MAX_SPRITES)
+        return MAX_SPRITES;
+    fx = &gSprites[id];
+    fx->sFxMon = mon - gSprites;
+    fx->sFxKind = kind;
+    fx->sFxX = x;
+    fx->sFxY = y;
+    fx->oam.priority = mon->oam.priority;
+    if (sFuTemplates[kind].paletteTag == TAG_NONE)
+        fx->oam.paletteNum = mon->oam.paletteNum;
+    FuFx_SetLayer(fx, behind);
+    FuFx_SetFrame(fx, frame);
+    fx->callback = callback;
+    return id;
+}
+
+// Gloed zoals GlowColor/ShakeGlow (sinus tot 12/16), 64 tikken per kleur, kleuren na elkaar
+static void FuGlow(struct Sprite *sprite, s32 t, const u16 *colors, u32 count)
+{
+    if (t == 0)
+        sprite->data[7] = OBJ_PLTT_ID(sprite->oam.paletteNum);
+    if (t < 64 * (s32)count)
+        BlendPalette(sprite->data[7], 16, Sin((t % 64) * 2, 12), colors[t / 64]);
+    else if (t == 64 * (s32)count)
+        BlendPalette(sprite->data[7], 16, 0, colors[0]);
+}
+
+static void FuEndAnim(struct Sprite *sprite)
+{
+    sprite->x2 = 0;
+    sprite->y2 = 0;
+    sprite->callback = WaitAnimEnd;
+}
+
+// --- Kunturay: rood daarna goud gloeien + zonneflits achter de vogel, met waggel (ook voor de rugsprite) ---
+static void FuSun_Callback(struct Sprite *fx)
+{
+    s32 t = fx->sFxTime++;
+    s32 scale;
+
+    if (t >= 48)
+    {
+        FuFx_Destroy(fx);
+        return;
+    }
+    // straal 4 + p * 60 (p = t / 48) op een schijf met straal 31.5
+    scale = ((4 * 48 + 60 * t) * 512) / (48 * 63);
+    SetOamMatrixRotationScaling(fx->oam.matrixNum, scale, scale, 0);
+    fx->invisible = (t > 36 && (t & 1));  // vervaagt aan het eind
+}
+
+static void Anim_FuKunturay(struct Sprite *sprite)
+{
+    static const u16 sColors[] = {RGB_RED, RGB(31, 25, 4)};
+    s32 t = sprite->data[2];
+
+    if (t == 0)
+        HandleStartAffineAnim(sprite);
+    FuGlow(sprite, t, sColors, ARRAY_COUNT(sColors));
+
+    if (t <= 100)  // waggel = ANIM_H_SLIDE_WOBBLE
+    {
+        sprite->x2 = Sin((t * 256) / 100, 8);
+        HandleSetAffineData(sprite, 256, 256, Sin(((t * 512) / 100) & 0xFF, 3276));
+        TryFlipX(sprite);
+    }
+    else if (t == 101)
+    {
+        HandleSetAffineData(sprite, 256, 256, 0);
+        sprite->x2 = 0;
+        ResetSpriteAfterAnim(sprite);
+    }
+
+    if (t == 70 && FuFxAllowed())
+    {
+        u8 id = FuFx_Create(sprite, FU_FX_SUN, 0, 0, 0, TRUE, FuSun_Callback);
+        if (id != MAX_SPRITES)
+        {
+            gSprites[id].affineAnimPaused = TRUE;
+            FuSun_Callback(&gSprites[id]);
+        }
+    }
+
+    if (t >= 130)
+        FuEndAnim(sprite);
+    else
+        sprite->data[2]++;
+}
+
+// --- Pumakay: groen daarna paars gloeien + zeven rondvliegende blaadjes ---
+static void FuLeaf_Callback(struct Sprite *fx)
+{
+    s32 lt = fx->sFxTime++, i = fx->sFxIndex;
+    u8 h = (i * 256) / 7 + (lt * 5) / 2;   // 0,06 rad per tik
+
+    if (lt >= 130)
+    {
+        FuFx_Destroy(fx);
+        return;
+    }
+    fx->x = gSprites[fx->sFxMon].x + Cos(h, 40);
+    fx->y = gSprites[fx->sFxMon].y + Sin(h, 18) + Sin(((lt + 10) * 4 + i * 41) & 0xFF, 8);
+    FuFx_SetLayer(fx, Sin(h, 64) <= 0);   // achterlangs als hij "boven" de ellips zit
+}
+
+static void Anim_FuPumakay(struct Sprite *sprite)
+{
+    static const u16 sColors[] = {RGB_GREEN, RGB_PURPLE};
+    s32 t = sprite->data[2];
+
+    FuGlow(sprite, t, sColors, ARRAY_COUNT(sColors));
+    if (t == 10 && FuFxAllowed())
+    {
+        u32 i;
+        for (i = 0; i < 7; i++)
+        {
+            u8 id = FuFx_Create(sprite, FU_FX_SMALL, 0, 0, 0, FALSE, FuLeaf_Callback);
+            if (id == MAX_SPRITES)
+                break;
+            gSprites[id].sFxIndex = i;
+            FuLeaf_Callback(&gSprites[id]);
+        }
+    }
+    if (t >= 150)
+        FuEndAnim(sprite);
+    else
+        sprite->data[2]++;
+}
+
+// --- Yakuray: blauw daarna grijs gloeien met schudden, daarna dikke grijze mist over het hele lijf ---
+static const s8 sFuMistPuffs[][2] =  // middens t.o.v. het midden van de sprite (uit legend_anim.py)
+{
+    {28, 8}, {25, 5}, {21, -17}, {-13, -13}, {26, -30}, {20, -22}, {-25, -1},
+    {-13, -9}, {14, -15}, {-4, -1}, {5, 4}, {31, 20}, {12, 8}, {31, -2},
+};
+
+static void FuMist_Callback(struct Sprite *fx)
+{
+    s32 mt = fx->sFxTime++;
+
+    if (mt >= 80)
+    {
+        FuFx_Destroy(fx);
+        return;
+    }
+    // drijft 8 px zijwaarts (om en om), dicht in het midden, geditherd bij opkomen en wegtrekken
+    fx->x2 = ((fx->sFxIndex & 1) ? 1 : -1) * (mt * 8) / 80;
+    FuFx_SetFrame(fx, Sin((mt * 128) / 80, 100) < 55);
+}
+
+static void Anim_FuYakuray(struct Sprite *sprite)
+{
+    static const u16 sColors[] = {RGB_BLUE, RGB(16, 16, 16)};
+    s32 t = sprite->data[2];
+
+    FuGlow(sprite, t, sColors, ARRAY_COUNT(sColors));
+    sprite->x2 = (t < 128) ? Sin((t * 60) & 0xFF, 3) : 0;
+    if (t == 120 && FuFxAllowed())
+    {
+        u32 i;
+        for (i = 0; i < ARRAY_COUNT(sFuMistPuffs); i++)
+        {
+            u8 id = FuFx_Create(sprite, FU_FX_MIST, 1, sFuMistPuffs[i][0], sFuMistPuffs[i][1], FALSE, FuMist_Callback);
+            if (id == MAX_SPRITES)
+                break;
+            gSprites[id].sFxIndex = i;
+        }
+    }
+    if (t >= 200)
+        FuEndAnim(sprite);
+    else
+        sprite->data[2]++;
+}
+
+// --- Mamallpa: goud, groen, blauw gloeien; bij de laatste trilt de grond en schieten sprieten en bloempjes op ---
+static const u8 sFuSproutHeights[] = {9, 9, 5, 9, 7, 8, 8, 6, 10, 5, 6};
+#define FU_MAMALLPA_GROUND 30  // onderste rij van Mamallpa t.o.v. het midden
+
+static void FuSprout_Callback(struct Sprite *fx)
+{
+    s32 st = fx->sFxTime++, i = fx->sFxIndex;
+    s32 h = (sFuSproutHeights[i] * min(st, 30)) / 30;
+
+    if (st >= fx->sFxEnd)
+    {
+        FuFx_Destroy(fx);
+        return;
+    }
+    if (fx->sFxKind == FU_FX_SMALL)  // bloempje: pas als de spriet volgroeid is
+    {
+        fx->invisible = (st < 30);
+        return;
+    }
+    fx->invisible = (h == 0);
+    if (h > 0)
+        FuFx_SetFrame(fx, h - 1 + ((i & 1) ? 10 : 0));
+}
+
+static void Anim_FuMamallpa(struct Sprite *sprite)
+{
+    static const u16 sColors[] = {RGB(31, 25, 4), RGB_GREEN, RGB_BLUE};
+    s32 t = sprite->data[2];
+
+    FuGlow(sprite, t, sColors, ARRAY_COUNT(sColors));
+    sprite->y2 = (t >= 128 && t < 176) ? Sin((t * 40) & 0xFF, 2) : 0;
+    if (t == 128 && FuFxAllowed())
+    {
+        u32 i;
+        for (i = 0; i < ARRAY_COUNT(sFuSproutHeights); i++)
+        {
+            s16 x = (28 * 10 + i * 71) / 10 - 64;  // 11 sprieten over de breedte van de voeten + 6 px
+            u8 id = FuFx_Create(sprite, FU_FX_SPROUT, 0, x + 1, FU_MAMALLPA_GROUND - 7, FALSE, FuSprout_Callback);
+            if (id == MAX_SPRITES)
+                break;
+            gSprites[id].sFxIndex = i;
+            gSprites[id].sFxEnd = 240 - 128;
+            FuSprout_Callback(&gSprites[id]);
+            if (i % 3 == 1)
+            {
+                id = FuFx_Create(sprite, FU_FX_SMALL, 3, x, FU_MAMALLPA_GROUND - sFuSproutHeights[i], FALSE, FuSprout_Callback);
+                if (id == MAX_SPRITES)
+                    break;
+                gSprites[id].sFxIndex = i;
+                gSprites[id].sFxEnd = 240 - 128;
+                FuSprout_Callback(&gSprites[id]);
+            }
+        }
+    }
+    if (t >= 240)
+        FuEndAnim(sprite);
+    else
+        sprite->data[2]++;
+}
+
+// --- Regicosmo: de manen draaien doorlopend een rondje om de planeet (1 rondje in 180 tikken), met V_SLIDE ---
+// Tijdens de baan is de Pokémon zelf onzichtbaar en staan planeet en manen als losse sprites op zijn plek.
+static const s8 sFuMoons[][2] =  // middens van de manen in het 64x64-vak (uit maak_fx.py)
+{
+    {54, 31}, {5, 45}, {6, 31}, {50, 44}, {19, 55}, {36, 57},
+};
+#define FU_PLANET_X 28  // middelpunt van de planeet in het 64x64-vak
+#define FU_PLANET_Y 32
+#define FU_ORBIT_TIME 180
+
+static void FuOrbit_Callback(struct Sprite *fx)
+{
+    struct Sprite *mon = &gSprites[fx->sFxMon];
+    s32 t = fx->sFxTime++;
+
+    if (t >= FU_ORBIT_TIME)
+    {
+        FuFx_Destroy(fx);
+        return;
+    }
+    fx->x = mon->x + mon->x2;
+    fx->y = mon->y + mon->y2;
+    if (fx->sFxKind == FU_FX_MOONS)
+    {
+        u8 a = (t * 256) / FU_ORBIT_TIME;
+        s16 mx = sFuMoons[fx->sFxIndex][0] - FU_PLANET_X, my = sFuMoons[fx->sFxIndex][1] - FU_PLANET_Y;
+        fx->x += FU_PLANET_X - 32 + Cos(a, mx) + Sin(a, my);
+        fx->y += FU_PLANET_Y - 32 - Sin(a, mx) + Cos(a, my);
+    }
+}
+
+static void Anim_FuRegicosmo(struct Sprite *sprite)
+{
+    s32 t = sprite->data[2];
+
+    if (t == 0 && FuFxAllowed())
+    {
+        u8 ids[1 + ARRAY_COUNT(sFuMoons)];
+        u32 i, n = 0;
+
+        ids[n] = FuFx_Create(sprite, FU_FX_PLANET, 0, 0, 0, FALSE, FuOrbit_Callback);
+        if (ids[n] != MAX_SPRITES)
+        {
+            gSprites[ids[n]].subpriority = sprite->subpriority;
+            for (n = 1; n < ARRAY_COUNT(ids); n++)
+            {
+                ids[n] = FuFx_Create(sprite, FU_FX_MOONS, n - 1, 0, 0, FALSE, FuOrbit_Callback);
+                if (ids[n] == MAX_SPRITES)
+                    break;
+                gSprites[ids[n]].sFxIndex = n - 1;
+                FuOrbit_Callback(&gSprites[ids[n]]);
+                gSprites[ids[n]].sFxTime = 0;
+            }
+            if (n < ARRAY_COUNT(ids))  // niet alles gelukt: geen baan
+            {
+                for (i = 0; i < n; i++)
+                    FuFx_Destroy(&gSprites[ids[i]]);
+            }
+            else
+            {
+                sprite->invisible = TRUE;
+                sprite->data[3] = TRUE;
+            }
+        }
+    }
+
+    sprite->y2 = (t <= 40) ? -Sin(((t * 384) / 40) % 256, 6) : 0;  // ANIM_V_SLIDE
+    if (t >= (sprite->data[3] ? FU_ORBIT_TIME : 41))
+    {
+        sprite->invisible = FALSE;
+        FuEndAnim(sprite);
+    }
+    else
+    {
+        sprite->data[2]++;
+    }
+}
+
+// --- Hitmonchan (regional): shoryuken, draait om de lengteas, omhoog tot deels uit beeld, met sneeuwvlokken ---
+static void FuSnow_Callback(struct Sprite *fx)
+{
+    if (fx->sFxTime++ >= fx->sFxEnd || fx->y > DISPLAY_HEIGHT + 8)
+    {
+        FuFx_Destroy(fx);
+        return;
+    }
+    fx->y += 2;
+}
+
+static void Anim_FuShoryuken(struct Sprite *sprite)
+{
+    s32 t = sprite->data[2];
+    s32 k, xScale;
+
+    if (t == 0)
+        HandleStartAffineAnim(sprite);
+
+    if (t >= 6 && t < 42)  // omhoog + een hele draai
+    {
+        if (!sIsSummaryAnim)
+            sprite->y2 = -Sin(((t - 6) * 64) / 36, 52);
+        k = Cos(((t - 6) * 256) / 36, 256);
+        if (k >= 0 && k < 16)
+            k = 16;
+        else if (k < 0 && k > -16)
+            k = -16;
+        xScale = (256 * 256) / k;  // negatief = gespiegeld (halverwege de draai)
+        HandleSetAffineData(sprite, xScale, 256, 0);
+    }
+    else if (t >= 42 && t < 60)  // terugvallen
+    {
+        HandleSetAffineData(sprite, 256, 256, 0);
+        if (!sIsSummaryAnim)
+            sprite->y2 = -(52 * (18 * 18 - (t - 42) * (t - 42))) / (18 * 18);
+    }
+    else if (t == 60)
+    {
+        sprite->y2 = 0;
+        HandleSetAffineData(sprite, 256, 256, 0);
+        ResetSpriteAfterAnim(sprite);
+    }
+
+    if (t >= 8 && t < 50 && (t % 4) == 0 && FuFxAllowed())
+    {
+        u32 i;
+        for (i = 0; i < 2; i++)
+        {
+            s16 x = (Random() % 56) - 28, y = sprite->y2 - 22 + (Random() % 40);
+            u8 id = FuFx_Create(sprite, FU_FX_SMALL, 1 + (Random() & 1), x, y, FALSE, FuSnow_Callback);
+            if (id == MAX_SPRITES)
+                break;
+            gSprites[id].sFxEnd = 96 - t;
+        }
+    }
+
+    if (t >= 96)
+        FuEndAnim(sprite);
+    else
+        sprite->data[2]++;
+}
+
+#undef sFxMon
+#undef sFxIndex
+#undef sFxTime
+#undef sFxX
+#undef sFxY
+#undef sFxEnd
+#undef sFxKind

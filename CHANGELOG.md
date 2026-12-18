@@ -5156,3 +5156,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1131] - Frame 2: Gemini batch 10 (alle 54 af), proef Mamallpa (18 dec)
 - Jordi: "hier de laatste twee": Alakazam (regional) en Oricorio (cumbia) omgezet (`frame2/gemini/batch_10/`) en in `frame2/af/`. Frame 2 is nu af voor alle 54 Gemini-soorten (en alle script-soorten).
 - Mamallpa, Jordi: "1 en 2 samen voor Mamallpa": proef-gif `frame2/legendaries/mamallpa_legend.gif` (script `legend_anim.py`): gloed in goud, groen en blauw (de kleuren van Kunturay, Pumakay en Yakuray); bij de laatste trilt de grond en schieten sprieten met bloempjes op rond de voeten. Eigen code; inbouwen zodra Mamallpa in de ROM zit.
+
+### [v0.0.1132] - Vergelijking regi-animaties (18 dec)
+- Jordi: "Toon ook zo de gifs van alle regis naast elkaar, incl de onze, ter vergelijking". `frame2/legendaries/regis_vergelijk.gif` (script `regis_vergelijk.py`): Regirock, Regice, Registeel, Regigigas, Regieleki, Regidrago met hun engine-animatie en frametabel uit species_info (niet-GBA sprites, zoals onze ROM), naast Regiaqua en Regicosmo (frame 2 uit batch B). Regigigas, Regieleki en Regidrago staan uit in `species_enabled.h`; Regieleki en Regidrago hebben in de expansion maar één frame.
+- `f2lib.py`: animaties `ANIM_CIRCULAR_STRETCH_TWICE`, `ANIM_GROW_VIBRATE`, `ANIM_H_SLIDE_SLOW` toegevoegd.

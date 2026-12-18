@@ -138,3 +138,15 @@ Jordi: "Nee dit wordt er niet beter op. Dat druppel geluid past ook niet helemaa
 - Klopt: een kreet is één gemengde opname (zoals een mp3), geen losse sporen/noten zoals een midi. Lagen eruit halen kan niet; alleen afleiden uit het spectrum.
 - "Druppel geluid" = de korrels uit ronde 5 (vervallen).
 - Lunala groot bekeken (`lunala_spectrogram_groot.png`): het volle zit niet in ruis maar in **heel veel dicht op elkaar liggende tonen** over het hele spectrum (fijne horizontale streepjes van laag tot hoog), met heldere banden rond 2–3 kHz en 4–5 kHz; een zwiepende glijder aan het begin; ±1,2 s even luid, dan ±0,4 s uitsterven. Ronde 5 ging met het ruisbed dus de verkeerde kant op.
+
+### Ronde 6 Kunturay: Lunala-aanpak (18 dec)
+Jordi: "Ja, maak een nieuwe ronde zoals Lunala".
+Stem van K ("Ka-whuuuu-huu") + een dicht tonenpakket: 28–48 licht ontstemde stemmen op grondtoon, octaaf en duodecime, die elk in hun eigen tempo naar binnen zwiepen (de gebogen strepen aan het begin van Lunala); heldere banden 2,3–2,8 kHz en 4,2–4,8 kHz; snel erin, vlak, 0,4 s uitsterven. Geen ruisbed, geen korrels (druppels). Eerste poging was te donker (pakket op 105–185 Hz, het volle zat onder 1 kHz); p en q daarna omhoog gezet en het laag eruit gefilterd zoals bij Lunala.
+
+| Variant | Wat | Banden % (<300/–1k/–3k/>3k) | Pieken |
+|---|---|---|---|
+| kunturay_p | dicht pakket in het midden-hoog, in balans | 4 / 24 / 57 / 15 | 41 |
+| kunturay_q | nog dichter en helderder, pakket hoger | 3 / 19 / 61 / 17 | 38 |
+| kunturay_r | zelfde aanpak maar mét laag (alternatief) | 44 / 23 / 27 / 7 | 24 |
+
+Lunala: 1 / 9 / 60 / 29, 90 pieken. Spectrogrammen: `spectrogrammen_ronde6.png`. Verschil dat overblijft: bij Lunala lopen de streepjes meer door elkaar (meer spreiding), bij ons zijn het nog nette evenwijdige reeksen.

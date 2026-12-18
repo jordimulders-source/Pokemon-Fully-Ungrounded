@@ -237,3 +237,27 @@ def korrels(n, dicht=120, lo=900, hi=5500, lengte=0.025, seed=1):
         f = rng.uniform(lo, hi)
         y[i:i + d] += np.sin(2 * np.pi * f * np.arange(d) / SR + rng.uniform(0, 6.3)) * w * rng.uniform(0.2, 1)
     return y
+
+
+# ---------- Ronde 6 (18 dec): Lunala-aanpak, dicht tonenpakket ----------
+def ensemble(f, n=24, cents=22, harm_root=None, inzwiep=0.2, seed=1, vorm='saw'):
+    """n stemmen, elk licht ontstemd, die elk vanaf een lagere toon in hun eigen tempo naar binnen zwiepen
+    (de gebogen strepen aan het begin van Lunala). f = verloop (Hz) van het pakket."""
+    rng = np.random.default_rng(seed)
+    N = len(f)
+    tt = np.arange(N) / SR
+    y = np.zeros(N)
+    for i in range(n):
+        c = rng.uniform(-cents, cents)
+        t0 = rng.uniform(0.05, inzwiep) if inzwiep else 1e-3
+        start = rng.uniform(0.3, 0.7)
+        glij = np.where(tt < t0, start + (1 - start) * (tt / t0) ** rng.uniform(0.5, 1.5), 1.0)
+        fi = f * 2 ** (c / 1200) * glij
+        ph = (np.cumsum(fi) / SR + rng.uniform(0, 1)) % 1.0
+        y += (2 * ph - 1) if vorm == 'saw' else np.where(ph < 0.5, 1.0, -1.0)
+    return y / np.sqrt(n)
+
+
+def banden_boost(x, banden, q=2.5, sterkte=1.0):
+    """Heldere banden erbij (zoals Lunala rond 2-3 kHz en 4-5 kHz); banden = lijst van Hz of arrays."""
+    return x + sterkte * sum(bandpass(x, b, q) for b in banden)

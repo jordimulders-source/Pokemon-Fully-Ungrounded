@@ -268,10 +268,43 @@ def kunturay_n():  # K + meer lucht en glijders (richting Lunala)
 def kunturay_o():  # K + meer schuivende lagen en tegenbeweging (richting Solgaleo/Yveltal)
     return kunturay_ronde5(bed=0.6, schuif=0.8, tegen=0.8, korrel=0.3, seed=52)
 
+
+# ---------- Kunturay ronde 6 (Jordi 18 dec: "Ja, maak een nieuwe ronde zoals Lunala") ----------
+# Analyse Lunala: het volle = heel veel dicht op elkaar liggende tonen over het hele spectrum (geen ruis),
+# heldere banden 2-3 kHz en 4-5 kHz, zwiepende glijders aan het begin, ±1,2 s vlak en ±0,4 s uitsterven.
+# Basis = de stem van K ("Ka-whuuuu-huu", zonder galm); geen ruisbed, geen korrels (druppels).
+def kunturay_ronde6(root=140, n=28, glans_b=1.0, stem_w=1.0, pakket_w=1.1, seed=60, schaal=1.35, hp=0):
+    stem = kunturay_ronde4(schaal, 1.3, 0.6, 50, met_galm=False)
+    N = len(stem); d = N / SR
+    # pakket: grondtoon laag, beweegt een beetje mee met de stem (whuu omhoog, huu omlaag)
+    fr = lijn([(0, root), (0.12, root * 1.25), (0.6, root * 1.3), (1, root * 1.1)], d)
+    pk = ensemble(fr, n, 20, seed=seed, inzwiep=0.25) + 0.7 * ensemble(fr * 2, n // 2, 25, seed=seed + 1, inzwiep=0.3) \
+        + 0.5 * ensemble(fr * 3, n // 2, 30, seed=seed + 2, inzwiep=0.35)
+    pk = np.tanh(1.2 * pk)
+    pk = banden_boost(pk, [lijn([(0, 2300), (1, 2800)], d), lijn([(0, 4200), (1, 4800)], d)], q=2.5, sterkte=1.6 * glans_b)
+    pk = lowpass(pk, 6000)
+    if hp:  # Lunala: weinig laag, het volle zit tussen 1 en 6 kHz (eerste meting: ons pakket te donker)
+        pk = pk - lowpass(lowpass(pk, hp), hp)
+        stem = stem - 0.6 * lowpass(stem, hp * 0.5)
+    # luidheid: snel erin, vlak, 0,4 s uitsterven (Lunala)
+    env = lijn([(0, 0), (0.04, 0.8), (0.12, 1.0), (max(0.13, 1 - 0.4 / d), 1.0), (1, 0)], d)
+    r = lambda x: x / (np.sqrt(np.mean(x * x)) + 1e-9)
+    y = stem_w * r(stem) + pakket_w * r(pk) * env
+    return galm(y, mix=0.22, lang=0.95, staart=0.45)
+
+def kunturay_p():  # K-stem + dicht pakket in het midden-hoog (zoals Lunala), in balans
+    return kunturay_ronde6(root=260, n=36, glans_b=1.6, hp=900)
+
+def kunturay_q():  # nog dichter en helderder: meer stemmen, sterkere glansbanden, pakket hoger
+    return kunturay_ronde6(root=330, n=48, glans_b=2.2, pakket_w=1.3, seed=61, hp=1100)
+
+def kunturay_r():  # zelfde aanpak maar mét laag (Lunala heeft weinig laag; dit is het alternatief)
+    return kunturay_ronde6(root=105, n=34, glans_b=0.9, pakket_w=1.4, stem_w=0.9, seed=62)
+
 SOORTEN = {'zapacha': [zapacha_a, zapacha_b, zapacha_c],
            'sputnot': [sputnot_a, sputnot_b, sputnot_c],
            'kunturay': [kunturay_a, kunturay_b, kunturay_c, kunturay_d, kunturay_e, kunturay_f, kunturay_g, kunturay_h, kunturay_i,
-                        kunturay_j, kunturay_k, kunturay_l, kunturay_m, kunturay_n, kunturay_o]}
+                        kunturay_j, kunturay_k, kunturay_l, kunturay_m, kunturay_n, kunturay_o, kunturay_p, kunturay_q, kunturay_r]}
 
 if __name__ == '__main__':
     alles = []
@@ -288,6 +321,8 @@ if __name__ == '__main__':
         alles.append(stilte)
     naar_gba.schrijf(f'{UIT}/alles_achter_elkaar.wav', 13379, np.concatenate(alles))
     k2 = [naar_gba.maak(norm(fn()), SR, 13379) for fn in (kunturay_d, kunturay_e, kunturay_f)]
+    k6 = [naar_gba.maak(norm(fn()), SR, 13379) for fn in (kunturay_p, kunturay_q, kunturay_r)]
+    naar_gba.schrijf(f'{UIT}/kunturay_ronde6_achter_elkaar.wav', 13379, np.concatenate([v for y in k6 for v in (y, stilte)]))
     k5 = [naar_gba.maak(norm(fn()), SR, 13379) for fn in (kunturay_m, kunturay_n, kunturay_o)]
     naar_gba.schrijf(f'{UIT}/kunturay_ronde5_achter_elkaar.wav', 13379, np.concatenate([v for y in k5 for v in (y, stilte)]))
     k4 = [naar_gba.maak(norm(fn()), SR, 13379) for fn in (kunturay_j, kunturay_k, kunturay_l)]

@@ -26,3 +26,4 @@ Lees vóór componeren, samples, muziekagents of muziekmerges (en `tools/grounde
 - **Kreten-synthese:** na een wijziging in `tools/grounded/kreten/synth.py` met `git status` checken dat al gehoorde proef-wav's niet veranderd zijn (een adsr-fix veranderde ongemerkt drie versies).
 - **Volle kreten:** volheid = veel gelijktijdige tonen + dynamiek + galm (meten met `tools/grounded/kreten/volheid.py` tegen Yveltal/Lunala/Eternatus); lagen eerst elk op eigen rms zetten en dan mengen, anders overstemt de sub-laag alles.
 - **Kreten vergelijken:** spectrogrammen naast elkaar (`tools/grounded/kreten/spectrogram.py`) zeggen meer dan getallen; legendaries = ruisbed + los bewegende lagen + glijders, onze eerste versies waren één evenwijdige boventonenreeks.
+- **Vol ≠ ruis:** Lunala is vol door heel veel dichte tonen in 1–6 kHz, niet door ruis (ruisbed + korrels in ronde 5 werkten averechts: "druppels"). Eerst de referentie groot bekijken vóór je lagen toevoegt.

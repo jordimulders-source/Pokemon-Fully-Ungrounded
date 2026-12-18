@@ -5013,3 +5013,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Spectrogrammen van Yveltal, Lunala, Solgaleo, Eternatus, Zacian, Calyrex, Dialga naast Kunturay K (`docs/concept/kreten/spectrogrammen_ronde5.png`, tool `spectrogram.py`); bevindingen in `docs/concept/KRETEN.md`.
 - Ronde 5: K + ruisbed, tegenbewegende lijnen, glijder, frequentieverschoven kopie, korrels, extra laag (`kunturay_m–o.wav`, `kunturay_ronde5_achter_elkaar.wav`). `synth.py`: `freqshift`, `ruisbed`, `korrels`. Gehoorde versies ongewijzigd.
 
+### [v0.0.1102] - Kreten: Kunturay ronde 6, Lunala-aanpak (18 dec)
+- Stem van K + dicht tonenpakket (tientallen ontstemde stemmen die naar binnen zwiepen, glansbanden 2–3 en 4–5 kHz, vlak + 0,4 s uitsterven); geen ruis of druppels: `kunturay_p–r.wav`, `kunturay_ronde6_achter_elkaar.wav`, `spectrogrammen_ronde6.png`; uitleg in `docs/concept/KRETEN.md`.
+- `synth.py`: `ensemble`, `banden_boost`. Gehoorde versies ongewijzigd.
+

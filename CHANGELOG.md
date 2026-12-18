@@ -5101,3 +5101,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1118] - Frame 2: nieuwe prompt Alphyena (18 dec)
 - Jordi: "Alphyena wil ik een prompt waar die op beide voorpoten staat en een typische hyena giechel doet qua gelaat". Prompt in `pakketten/FRAME2_GEMINI.md` herschreven.
 - PLAN.md: Capybarrel, Hornlet, Impalar en Kudoro (subtiel) later eventueel meer beweging (Jordi: "Kunnen altijd nog in de toekomst aangepast worden").
+
+### [v0.0.1119] - Frame 2: nieuwe prompt Bibuilder (18 dec)
+- Jordi: "Bibuilder mag een prompt waar die het potlood de lucht in gooit, indien mogelijk". Prompt in `pakketten/FRAME2_GEMINI.md` herschreven (de oude sprak van een "wooden beam").

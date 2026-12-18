@@ -298,7 +298,7 @@ Plain white background, no ground, no shadow, no effects, no text.
 ```
 Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
 
-Change only the pose, as a second animation frame of a Pokémon battle sprite: the mouth is open and the free arm is raised. The legs, the tail and the wooden beam stay exactly where they are.
+Change the pose, as a second animation frame of a Pokémon battle sprite: the creature tosses its pencil up into the air. The pencil keeps exactly the same shape and colors and stays fully inside the canvas. The pose must look clearly different from the original.
 
 Plain white background, no ground, no shadow, no effects, no text.
 ```

@@ -4,7 +4,7 @@
 # Effecten (blaadjes, mist) zijn in de game eigen sprites/BG-effect, eigen code.
 import sys, os, math, numpy as np
 HIER = os.path.dirname(os.path.abspath(__file__)); os.chdir(HIER); sys.path.insert(0, '..')
-from f2lib import sinv
+from f2lib import sinv, ANIMS
 from PIL import Image
 def laad(p):
     im = Image.open(p); return np.array(im), np.array(im.getpalette()[:48]).reshape(16, 3)
@@ -44,13 +44,14 @@ def mist(cv, t, a_spr):
     o[m] = (176, 176, 184, 255)
     if a < 0.55: o[(yy+xx) % 2 == 1] = 0           # dik in het midden, geditherd bij opkomen/wegtrekken
     return Image.fromarray(o)
-def maak(naam, k1, k2, effect, voor=None, Z=4, tot=210):
+def maak(naam, k1, k2, effect, voor=None, Z=4, tot=210, beweging=None):
     a, pal = laad(f'../batch_e/{naam}_anim_front.png')
     imgs = []
     for t in range(0, tot, 2):
         kl, c = gloed(t, k1, k2); f = 1 if 6 <= t < 40 else 0
         cv = Image.new('RGBA', (128, 128), (255, 255, 255, 255))
-        cv.alpha_composite(kleur(a[64:] if f else a[:64], pal, kl, c), (32, 32))
+        x2, y2 = (ANIMS[beweging](t)[:2] if beweging in ANIMS else (sinv((t*60) % 256, 3) if t < 128 else 0, 0) if beweging else (0, 0))
+        cv.alpha_composite(kleur(a[64:] if f else a[:64], pal, kl, c), (32+x2, 32+y2))
         if effect == 'blad': blaadjes(cv, t)
         if effect == 'mist':
             m = mist(cv, t, a[:64])
@@ -58,4 +59,4 @@ def maak(naam, k1, k2, effect, voor=None, Z=4, tot=210):
         imgs.append(cv.crop((8, 8, 120, 120)).convert('RGB').resize((112*Z, 112*Z), Image.NEAREST))
     imgs[0].save(f'{naam}_legend.gif', save_all=True, append_images=imgs[1:], duration=[33]*(len(imgs)-1)+[1000], loop=0)
 maak('pumakay', GROEN, PAARS, 'blad', tot=150)
-maak('yakuray', BLAUW, GRIJS, 'mist')
+maak('yakuray', BLAUW, GRIJS, 'mist', beweging='schud_lang')   # schudt zolang de gloed duurt (eigen code; ANIM_H_SHAKE stopt na ±38 tikken)   # Jordi: "Yakuray mag ook schudden"

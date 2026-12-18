@@ -5149,3 +5149,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1129] - Frame 2: Yakuray-mist dikker, Mamallpa open (18 dec)
 - Jordi: "De mist bedekt heel het lichaam en dikker. Mogelijk dat ik frame 2 nog anders wil later." Mist in `frame2/legendaries/legend_anim.py`: 22 wolken over het hele lijf, op het hoogtepunt dicht (alleen bij opkomen/wegtrekken geditherd).
 - Mamallpa: "moeten we ook iets mee maar geen inspiratie"; voorstellen in de chat, keuze open (`frame2/af/animids.txt`).
+
+### [v0.0.1130] - Frame 2: Yakuray schudt (18 dec)
+- Jordi: "Yakuray mag ook schudden". In de proef schudt Yakuray zijwaarts (3 px, het tempo van `ANIM_H_SHAKE`) zolang de blauwe en grijze gloed duren; daarna komt de mist (`frame2/legendaries/legend_anim.py`).

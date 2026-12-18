@@ -5355,3 +5355,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1169] - Lessen cries vastgelegd (18 dec)
 - Jordi: "ja doe maar". Nieuw `docs/lessen/CRIES.md` (wat werkt/niet werkt uit de Gnome-rondes, werkwijze); rij in de lessentabel van CLAUDE.md.
+
+### [v0.0.1170] - Cries starters, ronde 1 (prototype-batch) (18 dec)
+- Jordi: "ik stel voor dat jij er een batch maakt als prototype en dat ik ga kijken wat ik ervan vind". Cries voor de drie starterlijnen (Palpaca, Llamauler, Cholucha, Bandolingo, Coathief, Vigiloot, Nocticue, Moonkey, Curiqui) in `docs/concept/cries/starters/r1/`, nieuw script `tools/grounded/fu_cries_starters.py` (synth-motiefje zoals de Gnome-lijn, typelaag erachter). Luisterpagina https://claude.ai/artifact/AtdwbWtuv9vdCFDzqU2KgU. Nog niet in de ROM.

@@ -2,6 +2,14 @@
 
 Gemaakt met `tools/grounded/fu_cries.py` (synthese: stem uit harmonischen onder klinkerformanten + gevormde ruis, korte galm). Formaat zoals de latere-gen-cries in de expansion: 8-bit mono 13379 Hz. Nog niet in de ROM. Eindversies per lijn in `<lijn>/af/`.
 
+## Starters (`starters/`, 18 dec, prototype-batch)
+Jordi: "ik stel voor dat jij er een batch maakt als prototype en dat ik ga kijken wat ik ervan vind en waar nodig feedback geef". Script `tools/grounded/fu_cries_starters.py` (bouwstenen uit `fu_cries.py`, aanpak van de goedgekeurde Gnome-lijn). Luisterpagina: https://claude.ai/artifact/AtdwbWtuv9vdCFDzqU2KgU
+
+Ronde 1 (`starters/r1/`, voorstel Claude): per lijn één motief, elke evolutie lager, zwaarder en een stap langer.
+- Palpaca → Llamauler → Cholucha (Fighting): stuiterend "meh-HEH!" met een vuiststoot (kick + klapje) op de klemtoon; Cholucha "ha-ha-HA-haah!".
+- Bandolingo → Coathief → Vigiloot (Dark): snel gekwetter, dan een sluwe glijder omlaag; lage brom eronder vanaf Coathief; Vigiloot met laag nagrommetje.
+- Nocticue → Moonkey → Curiqui (Psychic): hoe-oe met vibrato dat omhoog glijdt, zweverige belletjes; Curiqui hoe-hoe-hoe-oeh met octaaf erboven en sterrenfonkeling (Cosmic).
+
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"
 

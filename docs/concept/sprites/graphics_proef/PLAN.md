@@ -30,3 +30,4 @@ Overworld: pas na rug (prompt heeft front + rug nodig); voor welke soorten is no
 - Jordi: "ik heb nu al voldoende geprobeerd om te weten dat het elke keer hit or miss gaat zijn". Batch 01: 5/8 in één keer, 1 bij de tweede, 2 na 3–5 pogingen nog niet.
 - Per batch: elke prompt 2× draaien, alles in één keer sturen; Claude kiest de beste per soort en controleert per onderdeel (kop, gezicht/mond/neus, staart, attributen) tegen de front; Jordi ziet één vel. Twee keer mis → lijst "lastig", aan het eind samen beslissen.
 - Lijst lastig: Cholucha (gezicht/vlechten), Nocticue (v5 ook mis: gezicht weg, kopvorm).
+- Rug-animaties (Jordi, 18 dec): "Voor de backsprites laten we het simpel houden" (standaard `backAnimId`); "Legendaries uitzondering. Dus Kunturay krijgt wederom de rood goud gloed met het zon effect": Kunturay-rug = rood daarna goud gloeien + zonneflits (zelfde eigen code als de front, `frame2/af/animids.txt`). Rugsprite van Kunturay bestaat nog niet.

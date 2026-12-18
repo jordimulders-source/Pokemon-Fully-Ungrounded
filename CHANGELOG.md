@@ -5139,3 +5139,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1126] - Frame 2: animatie Hitmonchan gekozen, rugsprites simpel (18 dec)
 - Jordi: "Hitmonchan met sneeuwvlokken". Hitmonchan (regional): shoryuken met sneeuwvlokken (`frame2/af/hitmonchan_regional_shoryuken_vlokken.gif`), vastgelegd in `frame2/af/animids.txt`; inbouwen (eigen code) zodra de soort in de ROM zit.
 - Jordi: "Voor de backsprites laten we het simpel houden": rugsprites alleen met de standaard `backAnimId`-bewegingen (drie varianten per nature), geen eigen effecten. Kyogre heeft in de repo al `BACK_ANIM_SHAKE_GLOW_BLUE`.
+
+### [v0.0.1127] - Rug-animatie Kunturay (18 dec)
+- Jordi: "Legendaries uitzondering. Dus Kunturay krijgt wederom de rood goud gloed met het zon effect". Rugsprites blijven simpel, behalve legendaries; Kunturay krijgt op de rug dezelfde rood-goud gloed met zonneflits als op de front (vastgelegd in `graphics_proef/PLAN.md` en `frame2/af/animids.txt`). Inbouwen zodra Kunturay en zijn rugsprite in de ROM zitten.

@@ -50,6 +50,10 @@ Ronde 5 (`starters/r5/`):
 - Coathief, twee snatch-geluiden: **A** = "yoink" (snelle fluit omhoog + plop), **B** = harde zwiep (ruis die snel omhoog veegt) + grijpklikjes; de gil komt pas na een korte stilte. Oorzaak gevonden: het filter van de zwiep werd boven ±3 kHz numeriek instabiel (zie `docs/lessen/CRIES.md`).
 - Curiqui: fonkeling hoger en luider, vanaf het begin (eerste 0,6 s) i.p.v. willekeurig verspreid; space-laag zwelt meteen aan.
 
+Jordi over r5: "ja de zwiep, curiqui cry is nog wat te kort, cholucha prima". Gekozen: Coathief B (zwiep), Cholucha r5.
+
+Ronde 6 (`starters/r6/`, alleen Curiqui): hinnik 1,1 → 1,7 s (geheel met galm 2,0 s), space-laag en vroege fonkeling als r5.
+
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"
 

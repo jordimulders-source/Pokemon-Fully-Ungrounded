@@ -538,11 +538,36 @@ def curiqui5():
 
 SOORTEN5 = [('cholucha', cholucha5), ('coathief_A', lambda: coathief5('A')), ('coathief_B', lambda: coathief5('B')), ('curiqui', curiqui5)]
 
+# ======================= ronde 6: alleen Curiqui, langer =======================
+def hinnik(L):
+    n = int(L * SR); t = np.arange(n) / SR
+    base = curve([(0, 700), (0.08, 950), (0.45, 780), (1, 380)], n)
+    rate = curve([(0, 13), (1, 7)], n)
+    f = base * (1 + 0.09 * np.sin(2 * np.pi * np.cumsum(rate) / SR))
+    x = saw(phase(f)) + 0.4 * saw(phase(f * 1.003))
+    x = reso(x, curve([(0, 1600), (0.1, 2200), (1, 900)], n), q=3)
+    x *= 0.8 + 0.2 * np.sin(2 * np.pi * np.cumsum(rate) / SR)
+    x *= env([(0, 0), (0.03, 1), (0.65, 0.8), (1, 0)], n)
+    out = norm(x); place(out, 0.3 * burst(0.12, 300, 1200, 0.05), L - 0.15)   # proestje aan het eind
+    return eind(out, echo_d=0.07, g=0.2)
+
+def curiqui6():
+    h = hinnik(1.7)
+    n = len(h); t = np.arange(n) / SR
+    f = curve([(0, 1400), (0.5, 900), (1, 1600)], n)
+    pad = np.sin(phase(f)) * np.sin(2 * np.pi * curve([(0, 180), (1, 420)], n) * t)
+    pad += 0.5 * np.sin(phase(f * 1.5 * (1 + 0.01 * np.sin(2 * np.pi * 3 * t))))
+    pad = norm(pad) * env([(0, 0), (0.03, 1), (0.7, 0.8), (1, 0)], n)
+    laag = norm(pad + 0.9 * norm(fonkel_vroeg(n)))
+    return eind(norm(h) + 0.5 * laag, echo_d=0.09, g=0.25)
+
+SOORTEN6 = [('curiqui', curiqui6)]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5}.get(outdir.rstrip('/')[-2:], SOORTEN):
+    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5, 'r6': SOORTEN6}.get(outdir.rstrip('/')[-2:], SOORTEN):
         write(f'{outdir}/{naam}.wav', f())
         print(naam)
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/starters/r5')
+    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/starters/r6')

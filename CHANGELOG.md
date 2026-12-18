@@ -5383,3 +5383,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1176] - Cries starters, ronde 5: Cholucha, Coathief A/B, Curiqui (18 dec)
 - Jordi over r4: "cholucha cry wordt iets te zwaar en net te vroeg afgekapt, ik hoor geen snatch (misschien gebruik je het verkeerde geluid) en het gefonkel komt te laat". `docs/concept/cries/starters/r5/`: Cholucha minder zwaar en langer, Coathief A (yoink) en B (zwiep, met stabiel filter: het oude filter ontplofte boven ±3 kHz), Curiqui fonkeling vanaf het begin.
+
+### [v0.0.1177] - Cries starters, ronde 6: Curiqui langer (18 dec)
+- Jordi: "ja de zwiep, curiqui cry is nog wat te kort, cholucha prima". Gekozen: Coathief B (r5), Cholucha r5. `docs/concept/cries/starters/r6/curiqui.wav`: hinnik 1,7 s i.p.v. 1,1 s.

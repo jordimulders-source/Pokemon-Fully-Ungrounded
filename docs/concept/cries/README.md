@@ -11,6 +11,10 @@ Jordi over r1: "Ik vind ze een beetje teveel ruis klinkend, plus de stemmen zijn
 
 Ronde 2 (`gnome/r2/`): FM-synthese (creature-stem met grommende onderboon, lichte vervorming), geen ademruis, galm = 3 korte echo's; Rock = getoonde steenkloppen, Grass = korte ritselstootjes (zachter), Ice = getoonde krakjes + ijstinkels. Zelfde lettergrepen en toonverloop.
 
+Jordi over r2: "ik ben geen fan van de stem sample, klinkt echt uncanny, nog steeds te menselijk, niet als andere pokemon cries"
+
+Ronde 3 (`gnome/r3/`): geen zelfgemaakte stem meer, maar bestaande cries geknipt, in toonhoogte verschoven en gestapeld (`r3()` in het script). Gnomini A = Makuhita (iets hoger) + Impidimp-laag; B = Makuhita + begin van Hatenna. Gnomad = Makuhita lager/langer + Morgrem. Gnometrotter = hu-hu (Bonsly, lager) + hey (Makuhita hoog) + ho (Hariyama lager), Grimmsnarl zacht eronder; lagen Rock/Grass/Ice uit r2.
+
 Ronde 1:
 
 | Soort | Bestand | Wat |

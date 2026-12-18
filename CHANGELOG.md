@@ -5065,3 +5065,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1109] - Cries Gnome-lijn, ronde 2 (18 dec)
 - Jordi over r1: "Ik vind ze een beetje teveel ruis klinkend, plus de stemmen zijn echt mensen stemmen en niet genoeg pokemon cries". r1 naar `cries/gnome/r1/`; r2 in `cries/gnome/r2/`: FM-creature-stem in plaats van klinkerformanten, geen ademruis of ruisgalm, getoonde lagen (steenkloppen, krakjes/tinkels; bladgeritsel korter en zachter).
+
+### [v0.0.1110] - Cries Gnome-lijn, ronde 3 (18 dec)
+- Jordi over r2: "ik ben geen fan van de stem sample, klinkt echt uncanny, nog steeds te menselijk, niet als andere pokemon cries". r3 (`cries/gnome/r3/`) bouwt de stemmen uit bestaande cries (Makuhita, Impidimp, Hatenna, Morgrem, Bonsly, Hariyama, Grimmsnarl): knippen, toonhoogte, stapelen. Gnomini in A/B. Lagen Rock/Grass/Ice uit r2.

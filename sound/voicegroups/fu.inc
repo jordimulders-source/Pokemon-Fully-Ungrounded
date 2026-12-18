@@ -1,5 +1,5 @@
 @ Fully Ungrounded: de gedeelde instrumentenset (gegenereerd door tools/grounded/fu_samples.py).
-@ 4/6 PSG (Emerald-gevecht), 17 orgel, 47 pauken, 48 strijkers, 60 hoorn (vanilla), 21 accordeon, 24 nylongitaar, 25 charango, 26 charango-rasgueo (kwintakkoord), 29-31 elektrische gitaar, 33 bas, 38 808,
+@ 4/6 PSG (Emerald-gevecht), 17 orgel, 47 pauken, 48 strijkers, 52 koor, 60 hoorn (vanilla), 21 accordeon, 24 nylongitaar, 25 charango, 26 charango-rasgueo (kwintakkoord), 29-31 elektrische gitaar, 33 bas, 38 808,
 @ 56 trompet, 57 trombone, 58 tuba, 73 quena, 75 zampona, 78 cuica, 80/82/83 PSG-blokgolven, 81 supersaw,
 @ 121/122 PSG-ruis, 127 drumkit (drumsets/fu.inc).
 voice_group fu
@@ -55,7 +55,7 @@ voice_group fu
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 49
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 50
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 51
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 52
+	voice_directsound 60, 0, DirectSoundWaveData_classical_choir_voice_ahhs, 255, 0, 255, 165  @ 52
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 53
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 54
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 55

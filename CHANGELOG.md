@@ -5218,6 +5218,39 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Drie schetsen (`tools/grounded/fu_trainer_battle.py`, songs 624–626 `MUS_FU_VS_TRAINER_A/B/C`, previews `docs/concept/muziek/previews/fu_vs_trainer_*.mp3`): A D-mineur 192 bpm (Pokémon-drums + salsapercussie), B A-mineur 188 bpm (puurder salsa, mambo), C F-majeur 196 bpm (Gen 3-drive, salsa-break).
 - Gedeelde set `fu`: vanilla hoorn (60), strijkers (48), pauken (47) en de Emerald-PSG-blokgolven (4, 6) erbij (geen extra ruimte).
 
+### [v0.0.1144] - Volgorde na frame 2 vastgelegd (18 dec)
+- Jordi: "Eerst cries, ruggen en dan stats, movesets, abilities etc". In `TODO.md` (bovenaan) en Stand van zaken. Eigen animaties per soort aanzetten komt daarna.
+
+### [v0.0.1145] - Trionaam: Realm Trio (18 dec)
+- Jordi kiest "Realm Trio" voor Kunturay, Pumakay en Yakuray (Mamallpa los). In NAMEN.md (Groepsnamen), POKEMON.md en de Stand van zaken.
+
+### [v0.0.1146] - Realm Trio-thema: schets 2 + quena zonder vibrato (18 dec)
+- Jordi over schets 1: "Het is niet mooi. Ik hoor er geen andes in. De fluiten zijn vals en het deuntje klinkt best wel vergelijkbaar met alles uit ungrounded".
+- Oorzaak vals gemeten: de quena-sample (FluidR3-dwarsfluit + shakuhachi) had ingebouwde vibrato van ±10–14 cent. Nieuwe quena op de panfluitklank (±2 cent). Dit verandert ook de quena in Altiplano, Wild gevecht, La Paz en de Mamallpa-schetsen.
+- Schets 2 (`fu_themes.py trio`, song 617): melodie E-mineur-pentatonisch met huayno-frasering, akkoorden alleen uit natuurlijk mineur, charango-rasgueo, bombo legüero, chajchas, zampoña's in kwarten (sikuri), minder power metal; fluiten verdubbelen de gitaar niet meer. Previews `fu_vs_trio_v1.mp3` en `fu_vs_trio_v2.mp3`.
+
+### [v0.0.1147] - Ruggen: legendary-animaties en Gemini-werkbank (18 dec)
+- Jordi: "De andere non regi legendaries krijgen hetzelfde effect bij de rug als bij de voorkant, zoals kunturay". Nieuwe rug-animaties `BACK_ANIM_FU_PUMAKAY`, `BACK_ANIM_FU_YAKURAY` en `BACK_ANIM_FU_MAMALLPA` (gebruiken dezelfde functie als de front; ook in de sprite-visualizer). Aanzetten per soort zodra de soort in de ROM zit; posities van de effecten dan nakijken. Regiaqua en Regicosmo houden een simpele rug.
+- Werkbank voor de ruggen (Jordi: "een in app applicatie ... waar ik makkelijk de afbeeldingen en prompts per soort kan copy pasten heen en terug"): https://claude.ai/artifact/BN2R9rgnEVmdzYsTcvvkQb. Alle 137 soorten per batch, front en prompt kopiëren, Gemini-resultaten per soort terugplakken (opslag in de pagina, Claude leest ze uit), status en notitie per soort. Bron in `graphics_proef/gereedschap/rug_werkbank/`. 12 soorten hebben nog geen rugprompt (lijst in `OVERDRACHT.md`).
+
+### [v0.0.1148] - Battle! Mamallpa v2: sikuri, zonder synths (18 dec)
+- Jordi: "Sikuri klinkt het beste. Maar mag nog iets gepolijster, iets natuurlijker, wat minder synths op de achtergrond. Het ritme is uitstekend".
+- `mamallpa_theme.py` maakt alleen nog de sikuri-varianten (618–619): PSG-arpeggio en -wind weg, chajchas als shaker-sample, zampoña's met frase-boog, kleine verschillen in sterkte en aanzet; slagwerk ongewijzigd. Previews `fu_mamallpa_sikuri_{b,eind}_v2.mp3`.
+
+### [v0.0.1149] - Battle! Mamallpa v3: zonder crashes, climax met koor (18 dec)
+- Jordi: "de trillingen op bijv 8-9 sec, 12 sec en daarna 28-29 seconden zijn vervelend. Hij mag ook nog wat meer opbouwen naar een climax vanaf ongeveer 40 seconden, met wat meer koren, wat epischer, dat stuk is iets te stil".
+- De trillingen waren de crash-bekkens: weg. Koor (vanilla 'aah', nieuw in de fu-set als programma 52) zwelt aan vanaf 36 s; C-deel met koor, sterkere zampoña's en vanaf 52 s de volle huayno-puls als climax. Previews `fu_mamallpa_sikuri_{b,eind}_v3.mp3`.
+
+### [v0.0.1150] - Realm Trio-thema: schets 3 (18 dec)
+- Jordi over v2: "wat je eigenlijk consistent heel vaak met dit soort nummers doet is de melodie laten bepalen door 1 enkel instrument, bijvoorbeeld door een fluitje eerder, nu door een gitaar achtige synth die daardoor helemaal niet meer als gitaar klinkt, waardoor het teveel chiptune is en niet goed een muzikaal nummer, de intro tot aan 12 seconden vind ik wel vet".
+- Intro (0–12 s) ongewijzigd. Vanaf de hoofdmelodie een band: gitaar + zampoña samen op de melodie, twee gitaren in tertsen, powerchords uit twee gitaren, slot tutti; geen gitaarvibrato meer; zampoña's 6 cent lager gestemd (pitch bend) tegen zweving. Preview `fu_vs_trio_v3.mp3`. Les in `docs/lessen/MUZIEK.md`.
+
+### [v0.0.1151] - Werkbank ruggen: goedgekeurde eruit, 12 nieuwe prompts (18 dec)
+- Jordi: "ruggen die al goedgekeurd zijn hoeven niet nog eens opnieuw, die mogen weg uit de werkbank. Tillegs etc die nog geen rug hebben moeten er wel in". Batch 01 (Palpaca, Llamauler, Cholucha, Bandolingo, Coathief, Vigiloot, Nocticue, Moonkey) uit de werkbank; nu 129 soorten.
+- Rugprompts (sjabloon v3) geschreven voor Tillegs, Harvestilt, Sunperor, Zapacha, Gumfish, Hexpress, Stellet, Supernyx (`pakketten/batch_17/`) en Singulord, Pumakay, Yakuray, Mamallpa (`pakketten/batch_18/`), met 8×-fronts. Sunperor, Gumfish en Hexpress hadden alleen een proefrug volgens het oude sjabloon (`graphics_proef/kandidaat/`), niet goedgekeurd.
+
+### [v0.0.1152] - Rugprompts alleen in de werkbank (18 dec)
+- Jordi: "zet de prompts in de werkbank, niet hier". Uitzondering op "prompts altijd in de chat" vastgelegd in CLAUDE.md en `graphics_proef/OVERDRACHT.md`.
 ### [v0.0.1153] - Battle! Trainer ronde 2 (18 dec)
 - Jordi over ronde 1: "ik vind eigenlijk geen enkele goed. Je doet eigenlijk consistent nummers maken waar 1 toon vrijwel de hele melodie bepaalt waardoor het heel eentonig en chiptune achtig klinkt, de salsa variant klinkt vrijwel volledig als Keccles zn theme, dus dat moeten we niet doen". Latijnse kleur: "maak een paar variaties, het moet heel licht zijn, zodat het wel een battle theme achtig iets blijft".
 - Gemeten: in `mus_vs_trainer` wisselen de twee melodiesporen elke 4–8 maten van instrument en spelen ze de melodie in twee klanken tegelijk (les in `docs/lessen/MUZIEK.md`).

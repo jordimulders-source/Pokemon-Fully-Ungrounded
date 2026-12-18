@@ -164,3 +164,5 @@
 | "Pumakay" | Grass/Psychic | Kay Pacha, poema | `kay_pacha/af/pumakay.png` |
 | "Yakuray" | Water/Ghost | Uku Pacha, slang | `uku_pacha/af/yakuray.png` |
 | "Mamallpa" | Ground/Fairy | Pachamama, opper-legendary | `pachamama/af/mamallpa.png` |
+
+**Groepsnamen:** Kunturay, Pumakay en Yakuray heten samen het **"Realm Trio"** (Jordi, 18 dec; zoals het Tao Trio, voor ons, niet per se in de game). Mamallpa hoort er niet bij.

@@ -59,7 +59,7 @@ cavaquinho, 7-snarige baslijn, fluitmelodie · 20 s paradinha (surdo's stil, tam
 **Beoordelen:** de proef uit `docs/concept/MUZIEK.md` (samba op de GBA): klinkt de batucada als een échte bateria of als
 rommel? Welke trommel mist of is te veel? (Agogô en cuíca vallen in de volste stukken soms even weg: stemverdeler.)
 
-## fu_vs_trio.mp3: Battle! legendary trio, schets 1 (617, 18 dec, 168 bpm, E-mineur, 29 s)
+## fu_vs_trio.mp3: Battle! Realm Trio, schets 1 (617, 18 dec, 168 bpm, E-mineur, 29 s)
 Kunturay, Pumakay en Yakuray: één thema voor alle drie, folk/power metal (richting Tierra Mystica, iets minder power
 metal), gitaar voorop, Andes-fluiten steunen. Alleen intro + hoofdmelodie; het octaaf-hogere laatste refrein komt later.
 0 s intro: wind, quena-roep, bombo als hartslag (de omgeving) · 2,3–3 s ruimte voor de kreet · 2,9 s gitaar van ver

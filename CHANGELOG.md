@@ -5217,3 +5217,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Onderzoek in `docs/concept/muziek/TRAINER_BATTLE.md`: gemeten aan de vanilla-MIDI's (Emerald-trainer 198 bpm, intro 10 maten, loop 64 maten ±78 s, bas in doorlopende 8en, melodie maar ±0,7 aanslag per tel = halve tijd; alles rond C met bII), kenmerken per generatie, eisen om het nummer na honderden gevechten nog leuk te vinden.
 - Drie schetsen (`tools/grounded/fu_trainer_battle.py`, songs 624–626 `MUS_FU_VS_TRAINER_A/B/C`, previews `docs/concept/muziek/previews/fu_vs_trainer_*.mp3`): A D-mineur 192 bpm (Pokémon-drums + salsapercussie), B A-mineur 188 bpm (puurder salsa, mambo), C F-majeur 196 bpm (Gen 3-drive, salsa-break).
 - Gedeelde set `fu`: vanilla hoorn (60), strijkers (48), pauken (47) en de Emerald-PSG-blokgolven (4, 6) erbij (geen extra ruimte).
+
+### [v0.0.1141] - Trionaam: Realm Trio (18 dec)
+- Jordi kiest "Realm Trio" voor Kunturay, Pumakay en Yakuray (Mamallpa los). In NAMEN.md (Groepsnamen), POKEMON.md en de Stand van zaken.

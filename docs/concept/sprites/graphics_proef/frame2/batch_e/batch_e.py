@@ -18,6 +18,12 @@ SOORTEN = {
     'pumakay': 'kay_pacha/af/kay_pacha.png',
     'yakuray': 'uku_pacha/af/uku_pacha.png',
     'mamallpa': 'pachamama/af/pachamama.png',
+    # 18 dec, Jordi: "Picapau kan je laten springen, gnomini en gnomad op en neer laten waggelen. Terroraxe lijn ook een soort sprong"
+    'picapau': 'picapau/af/picapau.png',
+    'gnomini': 'gnomini/af/gnomini.png',
+    'gnomad': 'gnomad/af/gnomad.png',
+    'pecklith': 'terreurvogel/fase1/af/terreurvogel_fase1.png',
+    'terroraxe': 'terreurvogel/fase2/af/terreurvogel_fase2.png',
 }
 
 def laad(p):
@@ -92,7 +98,34 @@ def mamallpa(a):
     # de berg rijst op: alles boven de rokbanden 2 px omhoog (rijen verdubbeld), daarna rommelen
     return rek(a, 48, 2), 'ANIM_V_SHAKE'
 
-FUN = dict(tillegs=tillegs, harvestilt=harvestilt, stellet=stellet, supernyx=supernyx, singulord=singulord,
+def til(a, m, dy):
+    # deel dy px verplaatsen en bovenop de rest leggen; wat het deel achterlaat wordt leeg
+    o = a.copy(); o[m] = 0
+    ys, xs = np.where(m); o[ys+dy, xs] = a[ys, xs]
+    return o
+
+def picapau(a):
+    # afzet: lijf strekt 2 px omhoog (rijen boven de voeten dubbel), voeten blijven staan
+    o = rek(a, 54, 2, XX < 37)
+    st = (a > 0) & (XX >= 37)          # vleugelpunt + staart als één stuk mee, anders knikt de staart
+    o[XX >= 37] = 0; ys, xs = np.where(st); o[ys-2, xs] = a[ys, xs]
+    return o, 'ANIM_V_JUMPS_SMALL'
+
+def pecklith(a):
+    return rek(a, 55, 2), 'ANIM_V_JUMPS_SMALL'
+
+def terroraxe(a):
+    # in de lucht: beide poten 2 px opgetrokken
+    return til(a, (a > 0) & (YY >= 50), -2), 'ANIM_V_JUMPS_BIG'
+
+def gnomini(a):
+    # waggel: rechtervoet 2 px van de grond
+    return til(a, (a > 0) & (XX >= 37) & (YY >= 54), -2), 'ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL'
+
+def gnomad(a):
+    return til(a, (a > 0) & (XX >= 35) & (YY >= 55), -2), 'ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL'
+
+FUN = dict(picapau=picapau, pecklith=pecklith, terroraxe=terroraxe, gnomini=gnomini, gnomad=gnomad, tillegs=tillegs, harvestilt=harvestilt, stellet=stellet, supernyx=supernyx, singulord=singulord,
            pumakay=pumakay, yakuray=yakuray, mamallpa=mamallpa)
 
 def stofjes_weg(f2, a):

@@ -58,9 +58,31 @@ def h_slide_wobble(t):  # Anim_HorizontalSlideWobble, 100 tikken
     idx = t*256//100; var = (t*512//100) & 0xFF
     return (sinv(idx, 8), 0, 256, 256, sinv(var, 3276) & 0xFFFF)
 
+def _v_jumps(t, d0):  # VerticalJumps: data[2] += 12 per tik, klaar na 384
+    c = t*12
+    if c > 384: return geen(t)
+    y = -sinv(c % 128, d0*2) if c//128 < 2 else -sinv(c-256, d0*3)
+    return (0, y, 256, 256, 0)
+def v_jumps_small(t): return _v_jumps(t, 3)   # Anim_VerticalJumps_Small
+def v_jumps_big(t): return _v_jumps(t, 4)     # Anim_VerticalJumps_Big
+_BRS = [(0, 8, 8), (8, -8, 12), (-8, 8, 12), (8, -8, 12), (-8, 8, 12), (8, -8, 12), (-8, 0, 12)]
+def _bounce_rot(t, var):  # BounceRotateToSides (snelle tabel): hupjes, x heen en weer, kantelen met x
+    t -= 1
+    if t < 0: return geen(t)
+    for r9, eind, n in _BRS:
+        if t <= n:
+            x = (eind-r9)*t//n+r9 if (eind-r9)*t >= 0 else -((-(eind-r9)*t)//n)+r9
+            return (x, -sinv(t*128//n, 10), 256, 256, (-(var*x)//8) & 0xFFFF)
+        t -= n+1
+    return geen(t)
+def bounce_rotate_small(t): return _bounce_rot(t, 2048)   # Anim_BounceRotateToSides_Small
+def bounce_rotate(t): return _bounce_rot(t, 4096)         # Anim_BounceRotateToSides
+
 ANIMS = {'ANIM_V_SLIDE': v_slide, 'ANIM_H_SLIDE': h_slide, 'ANIM_V_SHAKE': v_shake, 'ANIM_H_SHAKE': h_shake,
          'ANIM_V_SHAKE_H_SLIDE': v_shake_h_slide, 'ANIM_V_SQUISH_AND_BOUNCE': v_squish_bounce,
-         'ANIM_H_SLIDE_WOBBLE': h_slide_wobble, 'geen': geen}
+         'ANIM_H_SLIDE_WOBBLE': h_slide_wobble, 'ANIM_V_JUMPS_SMALL': v_jumps_small,
+         'ANIM_V_JUMPS_BIG': v_jumps_big, 'ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL': bounce_rotate_small,
+         'ANIM_BOUNCE_ROTATE_TO_SIDES': bounce_rotate, 'geen': geen}
 
 def render_gif(f1, f2, pal, anim, pad, start=6, eind=40, Z=5, tot=110):
     F = [rgba(f1, pal), rgba(f2, pal)]

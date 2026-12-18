@@ -5002,3 +5002,8 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1097] - Frame 2: bewegingswensen voor Gemini (18 dec)
 - Jordi: "Picapau kan je laten springen, gnomini en gnomad op en neer laten waggelen. Terroraxe lijn ook een soort sprong. De rest eens dat die vetter kunnen" en "Met Gemini, dus die komen nog". Vastgelegd in `graphics_proef/PLAN.md` voor de frame 2-prompts.
+
+### [v0.0.1098] - Frame 2: Sunperor goedgekeurd, sprongen en waggelen per script (18 dec)
+- Jordi: "Ja, Sunperor goedgekeurd" → proefserie-kandidaat naar `graphics_proef/frame2/af/sunperor_anim_front.png` (frame 1 = huidige front); animatie voorlopig `ANIM_V_SLIDE`.
+- Jordi: "Die andere kan je alvast maken toch? Picapau enzo" → per script in `frame2/batch_e/`: Picapau (afzet: lijf 2 px gestrekt, staart mee) en Pecklith (lijf 2 px gestrekt) met `ANIM_V_JUMPS_SMALL`; Terroraxe (poten 2 px opgetrokken) met `ANIM_V_JUMPS_BIG`; Gnomini en Gnomad (rechtervoet 2 px van de grond) met `ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL` (hupsend kantelen).
+- `frame2/f2lib.py`: engine-simulatie van `ANIM_V_JUMPS_SMALL/BIG` en `ANIM_BOUNCE_ROTATE_TO_SIDES(_SMALL)` erbij (nagerekend uit `src/pokemon_animation.c`).

@@ -5093,3 +5093,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1116] - Frame 2: Impyre en Blasphlamous goedgekeurd (18 dec)
 - Gemini-resultaten van de nieuwe prompts omgezet in `frame2/gemini/batch_05/`. Impyre buigt voorover, met in het spel twee kleine sprongen (`ANIM_V_JUMPS_SMALL`); Blasphlamous speelt met de vlam en zweeft langzaam op en neer (`ANIM_V_SLIDE_SLOW`, nu ook nagebootst in `f2lib.py`).
 - Goedgekeurd (Jordi: "Ja"); naar `frame2/af/`. Stand: 23 van de 54 af, 31 open.
+
+### [v0.0.1117] - Frame 2: Capybarrel, Hornlet, Impalar, Kudoro, Yetitowel, Stinkling, Hoatoxin, Skinguin goedgekeurd (18 dec)
+- Gemini-frame 2's omgezet in `frame2/gemini/batch_06/` (Skinguin herkend door vergelijking met alle fronts). Capybarrel, Hornlet, Impalar en Kudoro zijn subtiel (alleen de mond).
+- Goedgekeurd (Jordi: "Alle acht goedgekeurd"); naar `frame2/af/`. Stand: 31 van de 54 af, 23 open.

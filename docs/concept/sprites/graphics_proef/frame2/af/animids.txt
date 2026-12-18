@@ -24,3 +24,11 @@ gnometrotter_grass ANIM_V_SLIDE
 gnometrotter_rock ANIM_V_SLIDE
 impyre ANIM_V_JUMPS_SMALL
 blasphlamous ANIM_V_SLIDE_SLOW
+capybarrel ANIM_V_SLIDE
+hornlet ANIM_V_SLIDE
+impalar ANIM_V_SLIDE
+kudoro ANIM_V_SLIDE
+yetitowel ANIM_V_SLIDE
+stinkling ANIM_V_SLIDE
+hoatoxin ANIM_V_SLIDE
+skinguin ANIM_V_SLIDE

@@ -19,7 +19,7 @@ Vervolg op **Pokémon Ungrounded** (Project Grounded), gebouwd als fork daarvan 
 ## Vaste regels
 - **Namen: 100% de vastgelegde namen (Jordi, 17 dec: "Ik probeer zelf de namen ook te onthouden, dus wil die 100% blijven gebruiken vanaf nu"):** enige bron `docs/concept/NAMEN.md`. Gebruik ze in de chat, documenten, SPEC's, makeropdrachten en commits ("Hoatoxin", niet "hoatzin fase 2"); staat ergens "naam open" bij een soort uit die lijst, dan is dat verouderd. Een nieuwe of gewijzigde naam eerst in NAMEN.md (en de kop van de SPEC), daarna pas elders.
 - **Niet interpreteren (Jordi, 5 nov: "vanaf nu ga je niet meer dingen interpreteren die ik niet zeg"):** geef Jordi's woorden letterlijk door; vul niets in wat hij niet zei (geen eigen kenmerken, geen versmalde of verbrede lezing). Is iets onduidelijk: vragen, niet invullen.
-- **Changelog:** zet elke wijziging onderaan in `CHANGELOG.md`, als een nieuwe `### [v.x.y.z] - ...`-sectie. Versies: 0.8.x tot de laatste fase vóór de beta; 0.9 = die laatste fase; 1.0 = de beta. Dit is Jordi's eigen logboek; het mag "vervuild" zijn (codeblokken, learnsets). Niet opschonen of herstructureren.
+- **Changelog:** zet elke wijziging onderaan in `CHANGELOG.md`, als een nieuwe `### [v.x.y.z] - ...`-sectie. Versies: nu 0.0.x (skelet); daarna 0.8.x tot de laatste fase vóór de beta; 0.9 = die laatste fase; 1.0 = de beta. Dit is Jordi's eigen logboek; het mag "vervuild" zijn (codeblokken, learnsets). Niet opschonen of herstructureren.
 - **Debugmenu blijft aan** (`DEBUG_OVERWORLD_MENU` en `DEBUG_BATTLE_MENU` in `include/config/debug.h`).
 - **Mail en Magikarp-levels** niet aanpassen.
 - **Grap-trainers blijven een grap:** extreem lage levels op sterke Pokémon zijn bewust (bijv. Ivan's Gyarados lv 3, Lyle's Scizor/Yanmega lv 6). Ze moeten schrikken, niet onverslaanbaar zijn. Alleen **vroeg in de game** (Jordi, 6 okt: "die Gyarados zo laag aan het begin is omdat die anders niet te verslaan is"); laat in de game is een laag level tijdverspilling: daar krijgen grap-trainers een echt team.
@@ -66,7 +66,7 @@ Algemene lessen staan hieronder; de rest is per onderwerp opgesplitst. **Lees he
 |---|---|
 | Kaarten, tilesets, events, routes/grotten/steden bouwen | `docs/lessen/KAARTEN.md` |
 | Sprites, trainerfoto's, vormen, kleurvarianten | `docs/lessen/GRAPHICS.md` |
-| Stappen + commando's / naslag sprites | `SPRITE_WERKWIJZE.md` (compact: Checklist, stappentabel en commando's); naslag alleen bij twijfel: `SPRITE_NORM.md`, `SPRITE_OPDRACHT.md`, `SPRITING.md`, `FAKEMON_DESIGN.md`, `FAKEMON_CHECKLIST.md`, `RETRO_*.md`, `SPRITE_REVIEW.md`, `naslag/SPRITE_WERKWIJZE_oud.md` |
+| Stappen + commando's / naslag sprites | `SPRITE_WERKWIJZE.md` (compact: Checklist, stappentabel en commando's); naslag alleen bij twijfel: `SPRITE_NORM.md`, `SPRITE_OPDRACHT.md`, `SPRITING.md`, `FAKEMON_DESIGN.md`, `FAKEMON_CHECKLIST.md`, `naslag/RETRO_*.md`, `SPRITE_REVIEW.md`, `naslag/SPRITE_WERKWIJZE_oud.md` |
 | **Pokémon-sprites en -ontwerp (ALTIJD EERST)** | **`docs/lessen/SPRITE_KERN.md`** (één pagina; meegeven aan elke sprite-agent); ontwerp uit Gemini: ook `GEMINI.md` |
 | **Party-iconen bouwen (verplicht volgen)** | **`docs/lessen/ICOON_WERKWIJZE.md`** (enige bron, 16 dec; alle andere icoonbestanden zijn naslag); werkvoorraad `docs/concept/sprites/icoon_pijplijn/WACHTRIJ.md` |
 | **Overworldsprites bouwen (verplicht volgen)** | **`docs/lessen/OVERWORLD_WERKWIJZE.md`** (Gemini-route) |
@@ -79,17 +79,17 @@ Algemene lessen staan hieronder; de rest is per onderwerp opgesplitst. **Lees he
 | Ungrounded-systemen die eruit zijn (Spire, Stadium, Spacetime) | `docs/lessen/NAASLAG.md` |
 
 - **Immersie telt voor Jordi:** alleen dingen die in de wereld kloppen (geen Reshiram-beeld als Reshiram niet in de game zit; dieren die echt in koud zoet water leven; bloemen alleen waar het plausibel is). Bij twijfel kort uitleggen of voorleggen.
-- **ROM-ruimte (v0.9.234: 3,46 MB vrij; ongebruikte Mega/Gmax-vormen wijzen naar de basisvorm (cry_tables.inc, graphics/pokemon.h); verdeling: samples 12,8 MB waarvan kreten 8,2 MB (al gecomprimeerd), Pokémon-sprites ±2,3 MB, films ±1,1 MB, tilesets 1,4 MB; graphics zijn al `smol`).** Was 3,25 MB vrij in v0.9.105 (meten: `grep "__rom_end = " pokeemerald.map`, vrij = 0x0A000000 − dat); gebieden kosten 5–15 KB per kaart, muziek op stock-instrumenten 20–50 KB, met eigen samples 100–400 KB; een filmintro kost ±180–220 KB (20 fps). Grover (STEP 4–6, lagere `budget`) of eerst ongebruikte samples opruimen. INCBIN-paden voluit schrijven (geen stringconcatenatie in macro's).
+- **ROM-ruimte: nu ±17,9 MB vrij** (laatste meting in `docs/concept/STAND_TECHNIEK.md`; meten: `grep "__rom_end = " pokeemerald.map`, vrij = 0x0A000000 − dat). Ongebruikte Mega/Gmax-vormen wijzen naar de basisvorm (cry_tables.inc, graphics/pokemon.h); graphics zijn al `smol`. Kosten (uit Ungrounded): gebieden 5–15 KB per kaart, muziek op stock-instrumenten 20–50 KB, met eigen samples 100–400 KB; een filmintro kost ±180–220 KB (20 fps). Grover (STEP 4–6, lagere `budget`) of eerst ongebruikte samples opruimen. INCBIN-paden voluit schrijven (geen stringconcatenatie in macro's).
 - **Types, abilities en evoluties altijd uit de repo** (`src/data/pokemon/species_info/`, `types_info.h`), nooit uit het geheugen of van internet: veel soorten zijn herzien (Parasect is Ghost/Grass, Toxicroak evolueert tot Lumineon, Ludicolo heeft geen Swift Swim). Jordi 18 okt: "gebruik de repo-documentatie".
 - **Compat-voorstellen van agents** controleren tegen de repo-types vóór je ze aan Jordi voorlegt (Gyarados "Dark", Clefable "Flying" waren fout).
 - **Max. 3–4 agents tegelijk** en geef agents het relevante lessenbestand mee in hun opdracht (zie AGENTS.md).
 
 ## Bouwen en testen
 - Bouwen: `make -j4` (moet zonder fouten slagen vóór elke push).
-- `make check` (CI-job `build`) faalt ook op `master`, met honderd-en-zoveel tests die de bewust gewijzigde mechanics en soorten niet meer verwachten. Nieuwe failures ten opzichte van master zijn wel een probleem; meld de bekende failures niet aan Jordi.
-- Werk op een branch en open een PR naar `master`.
+- `make check` (CI-job `build`) faalt ook op `main`, met honderd-en-zoveel tests die de bewust gewijzigde mechanics en soorten niet meer verwachten. Nieuwe failures ten opzichte van `main` zijn wel een probleem; meld de bekende failures niet aan Jordi.
+- **Klaar = naar `main` (Jordi, 18 dec: "zorg er ook voor dat ik niet meer handmatig hoef te zeggen telkens dat het naar main gaat als iets klaar is"):** werk op een branch; is een stuk werk af (bouwt, changelog, Stand van zaken), merge het dan zelf naar `main` en push, zonder te vragen en zonder PR. Haal eerst `main` binnen (`git fetch origin main` + merge); conflicten oplossen en melden, nooit force-pushen.
 - Testen: `python3 tools/grounded/maptools/testrom.py` (zie `docs/lessen/TESTEN.md`); testkaart `warp MAP_TEST_MAP, x, y`; testmon Mewtwo lv 100 met Dark Pulse/Psychic/Thunderbolt/Ice Beam en alle badges. `data/scripts/debug.inc` nooit committen.
-- Afronden: `make -j4` slaagt → changelogsectie → Stand van zaken bijwerken (kort) → commit en push. Geen ROM tenzij gevraagd.
+- Afronden: `make -j4` slaagt (bij alleen documenten mag dit over) → changelogsectie → Stand van zaken bijwerken (kort) → commit, merge naar `main` en push. Geen ROM tenzij gevraagd.
 
 ## Dialogen (Dialoogstudio)
 - Jordi's Dialoogstudio: https://claude.ai/artifact/LP3qyGyvhaj6p5GS32Gjxz. Werkwijze ('verwerk de dialogen', import/export): `docs/lessen/NAASLAG.md` (onderaan). Na de Hoenn-opruiming verwijst hij naar verdwenen labels; niet automatisch bijwerken.
@@ -97,7 +97,7 @@ Algemene lessen staan hieronder; de rest is per onderwerp opgesplitst. **Lees he
 ## Sessies en overdracht
 - **Takenlijst:** `TODO.md` (fases van het skelet en daarna). Afgeronde taken daar weghalen en in de changelog zetten.
 - Elke sessie begint vers; dit bestand is het geheugen. Werk **Stand van zaken** bij aan het eind van elk afgerond stuk werk (in dezelfde commit).
-- Commit en push na elk afgerond stuk, met een changelogsectie in `CHANGELOG.md` (nieuw project: versies 0.0.x tijdens het skelet).
+- Commit, merge naar `main` en push na elk afgerond stuk, met een changelogsectie in `CHANGELOG.md` (nieuw project: versies 0.0.x tijdens het skelet).
 
 ## Stand van zaken
 Kort houden; details per soort in de SPEC's, oude lange versie in `docs/concept/sprites/STAND_ARCHIEF.md` (naslag).
@@ -113,6 +113,6 @@ Kort houden; details per soort in de SPEC's, oude lange versie in `docs/concept/
 - **Ideeënronde 8–10 nov:** besluiten in `POKEMON.md` → "Besloten in de ideeënronde"; overzicht bovenaan `IDEEEN.md`. Dudunsparce uit de ROM (`FU_DUDUNSPARCE`), Pincurchin terug in de dex.
 - **Muziek staat op pauze** (feedback in `docs/concept/MUZIEK.md`; instrumentenset `fu_samples.py`, schetsen songs 611–616).
 - **Tilesets:** `tilesets/` (assetbibliotheek); La Paz + altiplano ronde 2 wacht op Jordi.
-- **Techniek (v0.0.9, ±18,4 MB vrij):** Ungrounded-muziek, intro's/films, Hoenn-wereld en Pokémon buiten de dex zijn eruit (`docs/concept/STAND_TECHNIEK.md`, `PLAN_HOENN_ERUIT.md`). Skelet: StartTown, Pokémon Center, Mart, stock-huizen, TestMap; overgangsheader `map_compat.h` + stubs. **Stap 8 (Frontier/Union Room/Contests/Secret Bases/Trainer Hill weg?) wacht op Jordi.** Expansion **1.17.1** (v0.0.10). Soorten aan/uit: `include/config/species_enabled.h`.
+- **Techniek (±17,9 MB vrij):** Ungrounded-muziek, intro's/films, Hoenn-wereld en Pokémon buiten de dex zijn eruit (`docs/concept/STAND_TECHNIEK.md`, `PLAN_HOENN_ERUIT.md`). Skelet: StartTown, Pokémon Center, Mart, stock-huizen, TestMap; overgangsheader `map_compat.h` + stubs. **Stap 8 (Frontier/Union Room/Contests/Secret Bases/Trainer Hill weg?) wacht op Jordi.** Expansion **1.17.1** (v0.0.10). Soorten aan/uit: `include/config/species_enabled.h`.
 - **Save-data:** nieuwe velden alleen achteraan SaveBlock1 (na `bagItems`). Oude saves werken niet meer.
 - **Grenzen:** flags via `FLAG_GROUNDED(n)`, trainer-id's max 1199, max 128 kaarten per kaartgroep (zie `docs/lessen/TRAINERS.md`, `KAARTEN.md`). Emulator: `python3.11` (mgba).

@@ -4992,3 +4992,10 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - CLAUDE.md: nieuwe vaste regel "Namen: 100% de vastgelegde namen"; Stand van zaken van ±37 KB naar een korte versie met namen en rollen (starters, regional birds, pseudo's, legendaries) en verwijzingen. De oude tekst staat als naslag in `docs/concept/sprites/STAND_ARCHIEF.md`. Twee Gemini-lessen daaruit naar `docs/lessen/GEMINI.md`.
 - POKEMON.md: de werknamen-blokken (7 nov–8 dec) zijn verplaatst naar `NAAMVOORSTELLEN.md` → "Geschiedenis"; POKEMON.md verwijst naar NAMEN.md.
 - TODO.md → Ontwerpen: afgeronde lijnen eruit (met namen in één regel), verouderde "namen open"/"fase 2 open" weg. CONCEPT.md-index: NAMEN, NAAMVOORSTELLEN, DEX-, techniek- en spritebestanden erbij. AGENTS.md: noem de soort in elke opdracht bij de naam uit NAMEN.md.
+
+### [v0.0.1096] - Klaar = naar main; documentatie gelijkgetrokken
+- Jordi (18 dec): "merge naar main en doe alle drie de punten, zorg er ook voor dat ik niet meer handmatig hoef te zeggen telkens dat het naar main gaat als iets klaar is". v0.0.1095 (NAMEN.md) staat op `main`.
+- CLAUDE.md → Bouwen en testen: nieuwe regel "Klaar = naar `main`": afgerond werk zelf mergen naar `main` en pushen, zonder te vragen en zonder PR (eerst `main` binnenhalen, nooit force-pushen). Afronden en Sessies aangepast; AGENTS.md: `main` is de bron (oude `master`-lessen uit Ungrounded samengevoegd).
+- CLAUDE.md gelijkgetrokken: `master` → `main` (bestaat alleen nog); versies "nu 0.0.x (skelet), daarna 0.8.x …"; ROM-ruimte nu ±17,9 MB vrij (laatste meting in STAND_TECHNIEK) in plaats van de Ungrounded-cijfers (kostenregels blijven).
+- Naslag apart: `KRITIEK_RONDE1`, `KEURING_RONDE5`, `BLINDTEST_RONDE7`, `PROMPT_NACHTAAP_FASE3` → `docs/concept/sprites/naslag/`; `RETRO_*` → `docs/lessen/naslag/`; verwijzingen bijgewerkt. `SPRITE_PLAN.md` heeft een naslagkop (geldend: SPRITE_KERN + SPRITE_WERKWIJZE).
+- Korte SPEC (wegwijzer met naam bovenaan) voor de mappen zonder SPEC: Palpaca, Nocticue, Cuyby, Cuychu, glitch-lijn (Missingraph., Errorlog, Malhydra), Grimer (regional), Muk (regional).

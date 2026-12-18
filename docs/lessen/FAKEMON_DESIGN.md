@@ -1,6 +1,6 @@
 # Fakemon-ontwerp: principes
 
-Aangeleverd door Jordi (23 okt), samengevat uit fakemon-gidsen (o.a. YouTube-video's over Sugimori's werkwijze, r/fakemon, en een klassieke fakemon-gids). Lees dit **vóór elke ontwerp- of spriteronde** van een nieuwe Pokémon. Zie ook `docs/concept/sprites/KEURING_RONDE5.md`.
+Aangeleverd door Jordi (23 okt), samengevat uit fakemon-gidsen (o.a. YouTube-video's over Sugimori's werkwijze, r/fakemon, en een klassieke fakemon-gids). Lees dit **vóór elke ontwerp- of spriteronde** van een nieuwe Pokémon. Zie ook `docs/concept/sprites/naslag/KEURING_RONDE5.md`.
 
 ## Vaste werkwijze per fakemon (Jordi akkoord, 23 okt; doel ≤ ±5 rondes)
 **Vervangen door `SPRITE_WERKWIJZE.md` (Jordi, 25 okt) waar die verschilt** (o.a. silhouet uit een foto of het 3D-poppetje i.p.v. een andere Pokémon als skelet).

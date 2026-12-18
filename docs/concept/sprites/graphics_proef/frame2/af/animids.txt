@@ -22,3 +22,5 @@ pitarex ANIM_V_SLIDE
 gnometrotter_ice ANIM_V_SLIDE
 gnometrotter_grass ANIM_V_SLIDE
 gnometrotter_rock ANIM_V_SLIDE
+impyre ANIM_V_JUMPS_SMALL
+blasphlamous ANIM_V_SLIDE_SLOW

@@ -5089,3 +5089,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1115] - Frame 2: Pitaling-lijn en Gnometrotter (3 vormen) goedgekeurd (18 dec)
 - Gemini-frame 2's van Pitaling, Pitaleap, Pitarex en Gnometrotter (Ice, Grass, Rock) omgezet in `frame2/gemini/batch_04/`; alle zes op het raster van de front, geen losse pixels.
 - Goedgekeurd (Jordi: "Deze zijn goed imo"); naar `frame2/af/`. Stand: 21 van de 54 Gemini-soorten af, 33 open.
+
+### [v0.0.1116] - Frame 2: Impyre en Blasphlamous goedgekeurd (18 dec)
+- Gemini-resultaten van de nieuwe prompts omgezet in `frame2/gemini/batch_05/`. Impyre buigt voorover, met in het spel twee kleine sprongen (`ANIM_V_JUMPS_SMALL`); Blasphlamous speelt met de vlam en zweeft langzaam op en neer (`ANIM_V_SLIDE_SLOW`, nu ook nagebootst in `f2lib.py`).
+- Goedgekeurd (Jordi: "Ja"); naar `frame2/af/`. Stand: 23 van de 54 af, 31 open.

@@ -5338,5 +5338,5 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1163] - Bron: battle theme-tutorial (18 dec)
 - Door Jordi aangeleverde MuseScore-tutorial (DaforLynx, deel 1: opbouw) als tekst in `docs/concept/muziek/bronnen/battle_theme_tutorial_musescore.txt`.
 
-### [v0.0.1163] - Cries Gnome-lijn: knipmethode gestopt (18 dec)
+### [v0.0.1164] - Cries Gnome-lijn: knipmethode gestopt (18 dec)
 - Jordi over r3: "tja dit is gewoon makuhita"; over bestaande cries knippen en stapelen: "nee stop met deze methode". Vastgelegd in `docs/concept/cries/README.md`; volgende aanpak open.

@@ -5072,3 +5072,8 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1111] - Frame 2: nieuwe prompts Vigiloot, Kiskiddo, Princadee (18 dec)
 - Jordi: "Ja die was teveel hetzelfde" (de stand van Vigiloot) en "Kiskiddo en Princadee hebben ook een nieuwe prompt nodig. Daar verandert alleen de snavel". De drie prompts in `pakketten/FRAME2_GEMINI.md` vragen nu om beweging door het hele lijf (geen "stay exactly where they are" meer); bij Vigiloot staan de koevoetklauwen er met naam in.
+
+### [v0.0.1112] - Frame 2: Hummlet, Picaraio, Lanymph, Chiselcub, Mosaguar goedgekeurd (18 dec)
+- Gemini-frame 2's omgezet in `frame2/gemini/batch_02/` (zelfde `rooster64.py` + `omzet.py`); alle vijf op het raster van de front.
+- Goedgekeurd (Jordi: "de andere vier goedgekeurd"; Picaraio na de animatiekeuze); naar `frame2/af/`.
+- Picaraio (Jordi: "Picaraio mag ook bewegen in de animatie", "Picaraio mag meer golven zoals vliegende pokemon doen"): `ANIM_V_SLIDE_WOBBLE` (de animatie van Pelipper: op en neer deinen en kantelen). Gekozen uit twee (Jordi: "die eerste het beste"); de andere was `ANIM_FIGURE_8` (Fearow, liggende acht met spiegelen). Beide nu nagebootst in `f2lib.py`.

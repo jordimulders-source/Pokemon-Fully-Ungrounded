@@ -7,7 +7,7 @@ sys.path.insert(0, '../..'); from f2lib import save_anim_front, render_gif
 S = '../../../../'
 F = dict(hummlet='kolibrie_pre/af/hummlet.png', picaraio='picapau_evo/af/picaraio.png', lanymph='poedelmot/af/lanymph.png',
          chiselcub='steenmozaiek/af/chiselcub.png', mosaguar='steenmozaiek/af/mosaguar.png')
-ANIMS = dict(picaraio='ANIM_V_JUMPS_SMALL')
+ANIMS = dict(picaraio='ANIM_V_SLIDE_WOBBLE')
 for n, p in F.items():
     im = Image.open(S+p); a = np.array(im)[:64]; pal = im.getpalette()
     t = im.info.get('transparency', None)

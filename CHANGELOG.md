@@ -5069,3 +5069,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Jordi stuurde de eerste Gemini-frame 2's (batch 01, de starterlijnen). Omgezet met `frame2/gemini/batch_01/rooster64.py` (vast raster van 64 cellen op de 2000 px-uitvoer) en `omzet.py` (kleuren naar het palet van de front, witte achtergrond naar index 0); frame 1 blijft de huidige front.
 - Goedgekeurd (Jordi: "Ja, de andere zeven zijn goedgekeurd"): Palpaca, Llamauler, Cholucha, Bandolingo, Coathief, Nocticue, Moonkey; naar `frame2/af/` (animatie voorlopig `ANIM_V_SLIDE`).
 - Vigiloot: eerste versie te statisch (Jordi: "Ik vind eigenlijk alleen vigiloot te statisch, misschien moet meer bewegen dan alleen zijn arm"); vergelijkingsvel met echte Gen 3-frame 2's in `batch_01/gen3_voorbeelden.png`. Tweede versie afgekeurd (Jordi: "Nu zijn de klauwen geen koevoeten meer en blijft de staande pose toch hetzelfde. Dit vind ik niks"); nieuwe prompt volgt.
+
+### [v0.0.1111] - Frame 2: nieuwe prompts Vigiloot, Kiskiddo, Princadee (18 dec)
+- Jordi: "Ja die was teveel hetzelfde" (de stand van Vigiloot) en "Kiskiddo en Princadee hebben ook een nieuwe prompt nodig. Daar verandert alleen de snavel". De drie prompts in `pakketten/FRAME2_GEMINI.md` vragen nu om beweging door het hele lijf (geen "stay exactly where they are" meer); bij Vigiloot staan de koevoetklauwen er met naam in.

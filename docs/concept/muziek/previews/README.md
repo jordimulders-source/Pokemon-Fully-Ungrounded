@@ -110,3 +110,13 @@ samen, ritmegitaar als powerchord (twee gitaren: grondtoon + kwint), bas, bombo 
 18 s twee gitaren in tertsen (twin guitars) · 24 s tutti: twee gitaren in tertsen, zampoña op de lange tonen ·
 30 s terug. Geen vibrato meer op de gitaar (klonk als synth); zampoña's vanaf 12 s 6 cent lager gestemd zodat ze met
 de gitaarsample samenvallen. Gemeten: 0 overlopen, piek 84/127, max −7,4 dB.
+
+Jordi over v3: "ik vind nog steeds dat 1 toon teveel de melodie bepaalt, er komt uiteindelijk wel meer in, maar het is bij veel van de nummers die je maakt hetzelfde, bestudeer hoe andere originele legendary themes dat doen, zoals de dogs, groudon, deoxys etc". Studie: `docs/concept/muziek/LEGENDARY_STUDIE.md`.
+
+## fu_vs_trio_v4.mp3: Battle! Realm Trio, schets 4 (617, 18 dec, 31 s)
+Intro (0–12 s) ongewijzigd (MIDI-vergelijking: identiek). Vanaf 12 s naar het voorbeeld van Super-Ancient, Deoxys,
+Regi en de Beasts: melodie traag (2–3 noten per maat, lange tonen) als blok van quena + gitaar (octaaf lager) + tweede
+gitaar in parallelle kwarten; de beweging zit in een zampoña-hoquetus in 16en (arpeggio-ostinato, links/rechts); bas als
+ostinato grondtoon-kwint, bombo en rand om en om als pauken, gedempte gitaar op de tel, snare 2 en 4, chajchas.
+24 s herhaling, ostinato iets luider. Gemeten: 0 overlopen, piek 89/127, max −6,8 dB.
+

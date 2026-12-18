@@ -5244,3 +5244,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1150] - Realm Trio-thema: schets 3 (18 dec)
 - Jordi over v2: "wat je eigenlijk consistent heel vaak met dit soort nummers doet is de melodie laten bepalen door 1 enkel instrument, bijvoorbeeld door een fluitje eerder, nu door een gitaar achtige synth die daardoor helemaal niet meer als gitaar klinkt, waardoor het teveel chiptune is en niet goed een muzikaal nummer, de intro tot aan 12 seconden vind ik wel vet".
 - Intro (0–12 s) ongewijzigd. Vanaf de hoofdmelodie een band: gitaar + zampoña samen op de melodie, twee gitaren in tertsen, powerchords uit twee gitaren, slot tutti; geen gitaarvibrato meer; zampoña's 6 cent lager gestemd (pitch bend) tegen zweving. Preview `fu_vs_trio_v3.mp3`. Les in `docs/lessen/MUZIEK.md`.
+
+### [v0.0.1151] - Realm Trio-thema: studie legendary-thema's + schets 4 (18 dec)
+- Jordi over v3: "ik vind nog steeds dat 1 toon teveel de melodie bepaalt, er komt uiteindelijk wel meer in, maar het is bij veel van de nummers die je maakt hetzelfde, bestudeer hoe andere originele legendary themes dat doen, zoals de dogs, groudon, deoxys etc". Kanto-vogels niet; Rayquaza en Groudon zijn hetzelfde nummer (Jordi).
+- Studie `docs/concept/muziek/LEGENDARY_STUDIE.md` + meetscript `tools/grounded/legendary_studie.py`: melodie traag in 2–4 sporen tegelijk, beweging in ostinato's/arpeggio's; bij ons was de melodie het drukste spoor.
+- Schets 4 (`fu_themes.py trio`): intro identiek; daarna melodie als blok (quena + 2 gitaren in kwarten), zampoña-hoquetus als ostinato, bas-/bombo-ostinato. Preview `fu_vs_trio_v4.mp3`.
+

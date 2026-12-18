@@ -78,6 +78,10 @@ Ronde 2 (`batch2/r2/`): elk een eigen ritme/toonverloop; Kiskiddo ("kis-ka-DEE",
 - Sunperor: één doorlopende ratel-kakel als boog (omhoog, dan zakken), ratelen vertraagt naar het eind.
 - Zapacha: eerst één lange, vallende "KWIEEEK", dan een struikelend "kwi-kwi-kwi-kwi" steeds lager.
 
+Jordi over r2: "allemaal prima, al vind ik cuyby en cuychu iets teveel als vogels klinken". Princadee, Sunperor, Zapacha uit r2 en Kiskiddo, Tillegs, Harvestilt uit r1 zijn dus prima.
+
+Ronde 3 (`batch2/r3/`, alleen Cuyby en Cuychu): melodie van r2, maar knaagdier-piep i.p.v. fluit: zaag met ruwe ondertoon (halve toon die aan- en uitgaat), vaste nasale resonantie ("ie"), kleine haperingen in de toon.
+
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"
 

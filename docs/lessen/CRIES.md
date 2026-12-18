@@ -23,6 +23,8 @@ Bron en voorbeeld: Gnome-lijn (18 dec), `docs/concept/cries/README.md` (alle ron
 
 - **Eén melodiesjabloon voor een batch:** batch 2 r1 (18 dec) had verschillende klankbronnen, maar zes van de acht volgden kort-kort-LANG omhoog. Jordi: "ze maken bijna allemaal dezelfde melodie?". Per soort ook een eigen ritme en toonverloop (één doorlopende kreet, dalend, eerst lang dan kort, ratel...); vergelijk de ritmes van de hele batch vóór je ze laat horen.
 
+- **Schone sinus/FM-fluit = vogel:** Cuyby/Cuychu r2 (cavia-wheek als fluit) klonken "teveel als vogels". Zoogdier-piep: zaag met ruwe ondertoon, vaste nasale resonantie, haperingen (`piep_knaag()` in `fu_cries_batch2.py`).
+
 ## Werkwijze
 - **`reso()` (Chamberlin-filter in `fu_cries_starters.py`) ontploft bij hoge frequentie + lage q** (bijv. 4,5 kHz bij q 1,5): na normaliseren blijft er bijna stilte over. Gebruik `reso_stabiel()` boven ±3 kHz; controleer elke cry op een piek die het hele bestand domineert (energie in 20 ms).
 - Ik kan niet luisteren: controleer met een spectrogram (PIL, geen matplotlib/scipy in de container) op overmatige ruis of scherpte; zeg Jordi eerlijk dat het niet beluisterd is.

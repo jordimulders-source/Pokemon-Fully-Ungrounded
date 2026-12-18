@@ -5395,3 +5395,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1180] - Cries batch 2, ronde 2: eigen melodie per soort (18 dec)
 - Jordi: "op zich prima, maar ze maken bijna allemaal dezelfde melodie?". `docs/concept/cries/batch2/r2/`: Cuyby, Cuychu, Princadee, Sunperor, Zapacha met elk een eigen ritme en toonverloop; Kiskiddo, Tillegs, Harvestilt blijven r1. Les in `docs/lessen/CRIES.md`.
+
+### [v0.0.1181] - Cries batch 2, ronde 3: Cuyby en Cuychu minder vogel (18 dec)
+- Jordi: "allemaal prima, al vind ik cuyby en cuychu iets teveel als vogels klinken". `docs/concept/cries/batch2/r3/`: zelfde melodie, nu een nasale knaagdier-piep met ruwe ondertoon i.p.v. een fluit. Les in `docs/lessen/CRIES.md`.

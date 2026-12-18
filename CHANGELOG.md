@@ -5352,3 +5352,8 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1168] - Cries Gnome-lijn goedgekeurd (18 dec)
 - Jordi: "goedgekeurd"; "zet ze nog niet in de rom", "maar wel goed in de repo". Eindversies in `docs/concept/cries/gnome/af/` (Gnomini, Gnomad, Gnometrotter Grass/Ice uit r5, Rock uit r6). Stappen om ze later in de ROM te zetten staan in `docs/concept/cries/README.md`.
+
+### [v0.0.1169] - Battle! Mamallpa v4: melodie wisselt van instrument (18 dec)
+- Jordi: "de fluit draagt de hele melodie, dat lijkt een typisch claude dingetje te zijn, want dat is niet iets dat pokemon themes normaal hebben".
+- Gemeten in de Emerald-legendary- en gevechtsthema's: de melodie wisselt elke 4–8 maten van instrument, fluit hooguit ±10%. Nieuw: `tools/grounded/melodie_check.py` (wie draagt de melodie) en een les bovenaan `docs/lessen/MUZIEK.md`.
+- v4: A hoorn + strijkers (hoorn en strijkers nu ook in de sikuri-versie), A2 zampoña's, C koor + strijkers, warm deel charango-tremolo; zampoña's verder als hoquetus-begeleiding. Ritme en slagwerk ongewijzigd. Previews `fu_mamallpa_sikuri_{b,eind}_v4.mp3`.

@@ -23,3 +23,5 @@ Project Grounded is een Pokémon Emerald-romhack (pokeemerald-expansion). Eigena
 **Inhakingspunten:** song-constante in `include/constants/songs.h` (het nummer dat je opdracht noemt), regel in `sound/song_table.inc`, `sound/songs/midi/midi.cfg` (zie hoe 631–635 het doen). Trainer-muziek: `GetTrainerBattleBGM` in `src/pokemon.c`; wilde/legendary muziek: zoek hoe Mewtwo (`MUS_GROUNDED_VS_MEWTWO`) of de beasts (`MUS_GROUNDED_VS_SUICUNE`) gekoppeld zijn (`grep -rn MUS_GROUNDED_VS_MEWTWO src`).
 
 **Eindrapport (Nederlands, beknopt):** branch + commit, tempo/toonsoort/structuur, instrumenten per spoor (en eigen samples), wat er wegvalt in de stemverdeler, metingen (overlopen/piek, RMS, max_volume), pad van de preview-mp3, en waar het nummer klinkt in de game.
+
+- **Melodie verdelen (Jordi, 18 dec):** laat nooit één instrument (zeker geen fluit) de hele melodie dragen; wissel per 4–8 maten van melodie-instrument zoals in de Emerald-thema's en controleer met `python3 tools/grounded/melodie_check.py <song>`.

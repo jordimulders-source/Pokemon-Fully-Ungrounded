@@ -5249,7 +5249,20 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Jordi: "ruggen die al goedgekeurd zijn hoeven niet nog eens opnieuw, die mogen weg uit de werkbank. Tillegs etc die nog geen rug hebben moeten er wel in". Batch 01 (Palpaca, Llamauler, Cholucha, Bandolingo, Coathief, Vigiloot, Nocticue, Moonkey) uit de werkbank; nu 129 soorten.
 - Rugprompts (sjabloon v3) geschreven voor Tillegs, Harvestilt, Sunperor, Zapacha, Gumfish, Hexpress, Stellet, Supernyx (`pakketten/batch_17/`) en Singulord, Pumakay, Yakuray, Mamallpa (`pakketten/batch_18/`), met 8×-fronts. Sunperor, Gumfish en Hexpress hadden alleen een proefrug volgens het oude sjabloon (`graphics_proef/kandidaat/`), niet goedgekeurd.
 
-### [v0.0.1152] - Cosmic-werk van 4–8 dec alsnog op main (18 dec)
+### [v0.0.1152] - Rugprompts alleen in de werkbank (18 dec)
+- Jordi: "zet de prompts in de werkbank, niet hier". Uitzondering op "prompts altijd in de chat" vastgelegd in CLAUDE.md en `graphics_proef/OVERDRACHT.md`.
+### [v0.0.1153] - Battle! Trainer ronde 2 (18 dec)
+- Jordi over ronde 1: "ik vind eigenlijk geen enkele goed. Je doet eigenlijk consistent nummers maken waar 1 toon vrijwel de hele melodie bepaalt waardoor het heel eentonig en chiptune achtig klinkt, de salsa variant klinkt vrijwel volledig als Keccles zn theme, dus dat moeten we niet doen". Latijnse kleur: "maak een paar variaties, het moet heel licht zijn, zodat het wel een battle theme achtig iets blijft".
+- Gemeten: in `mus_vs_trainer` wisselen de twee melodiesporen elke 4–8 maten van instrument en spelen ze de melodie in twee klanken tegelijk (les in `docs/lessen/MUZIEK.md`).
+- Ronde 2 (`tools/grounded/fu_trainer_battle.py`, songs 624–626, previews `docs/concept/muziek/previews/fu_vs_trainer_*.mp3`): één nieuw nummer (E-mineur + bII, 192 bpm, 40 s loop), melodie per frase op strijkers/orgel/trompet/hoorn/piano, in drie lichte kleuren: A percussie, B Andes (charango + bombo), C latin rock (gitaar).
+- Vanilla orgel (17) toegevoegd aan de `fu`-set.
+
+### [v0.0.1154] - Realm Trio-thema: studie legendary-thema's + schets 4 (18 dec)
+- Jordi over v3: "ik vind nog steeds dat 1 toon teveel de melodie bepaalt, er komt uiteindelijk wel meer in, maar het is bij veel van de nummers die je maakt hetzelfde, bestudeer hoe andere originele legendary themes dat doen, zoals de dogs, groudon, deoxys etc". Kanto-vogels niet; Rayquaza en Groudon zijn hetzelfde nummer (Jordi).
+- Studie `docs/concept/muziek/LEGENDARY_STUDIE.md` + meetscript `tools/grounded/legendary_studie.py`: melodie traag in 2–4 sporen tegelijk, beweging in ostinato's/arpeggio's; bij ons was de melodie het drukste spoor.
+- Schets 4 (`fu_themes.py trio`): intro identiek; daarna melodie als blok (quena + 2 gitaren in kwarten), zampoña-hoquetus als ostinato, bas-/bombo-ostinato. Preview `fu_vs_trio_v4.mp3`.
+
+### [v0.0.1155] - Cosmic-werk van 4–8 dec alsnog op main (18 dec)
 - Jordi: "Ja, zet het op main". Het Cosmic-werk stond alleen op de branch `claude/focused-planck-h4qh4b` (daar v0.0.1022–1027, nummers die op main voor ander werk gebruikt zijn); git weigerde te mergen (geschiedenis niet meer verbonden), dus per commit overgezet. Wat nu op main staat:
   - `TYPE_COSMIC` (20; Stellar → 21), typetabel zoals besloten (andere matchups onveranderd), typeblokje/badge (eigen palet OBJ 12), TM-schijf; soorten Clefairy-lijn, Staryu/Starmie, Lunatone/Solrock, Baltoy/Claydol, Beldum-lijn, Deoxys, Sigilyph, Elgyem-lijn, Minior, Dottler/Orbeetle; 13 moves naar Cosmic (Swift, Moonblast, Meteor Mash, Meteor Beam, Implosion, Laser Beam, Gravity, Lunar Dance, Moonlight, Lunar Blessing, Trick Room, Cosmic Power, Comet Punch); Cosmic Gem, Cosmic Plate, Arceus-Cosmic.
   - Deoxys en Arceus aan (`species_enabled.h`).

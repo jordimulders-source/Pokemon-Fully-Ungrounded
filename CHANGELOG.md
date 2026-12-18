@@ -5334,5 +5334,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Ronde 3 (`tools/grounded/fu_trainer_battle.py`, songs 624–626, previews `fu_vs_trainer_*.mp3`): zelfde melodie (nu met meer beweging), nieuw arrangement: melodie trompet + hoorn, tweede melodie strijkers, orgel/piano op momenten, lopende bas, pauken/toms/snare met ghost notes, PSG-arpeggio en -pad; in elke maat ≥ 6 lagen. Elk instrument een eigen spoor. Kleuren A percussie, B Andes, C latin rock.
 - `fu`-set: vanilla tom (117) erbij. Lessen in `docs/lessen/MUZIEK.md` (gelaagde textuur; melodie = meerdere instrumenten).
 
+
+### [v0.0.1162] - Bron: battle theme-tutorial (18 dec)
+- Door Jordi aangeleverde MuseScore-tutorial (DaforLynx, deel 1: opbouw) als tekst in `docs/concept/muziek/bronnen/battle_theme_tutorial_musescore.txt`.
+
 ### [v0.0.1163] - Cries Gnome-lijn: knipmethode gestopt (18 dec)
 - Jordi over r3: "tja dit is gewoon makuhita"; over bestaande cries knippen en stapelen: "nee stop met deze methode". Vastgelegd in `docs/concept/cries/README.md`; volgende aanpak open.

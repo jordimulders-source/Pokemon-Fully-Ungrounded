@@ -469,11 +469,80 @@ def coathief4():
 
 SOORTEN4 = [('cholucha', cholucha4), ('coathief', coathief4), ('curiqui', curiqui4)]
 
+# ======================= ronde 5: Cholucha, Coathief (A/B), Curiqui =======================
+# Cholucha: zwaarder worden zoals r4, maar minder ver (eindtoon 250 i.p.v. 200, minder onderoctaaf/drive) en langer uitklinken.
+def reso_stabiel(x, fcur, q=2.0):
+    """Zelfde bandfilter als reso(), maar stabiel bij hoge frequenties (TPT/Simper). reso() ontplofte boven ±3 kHz bij lage q."""
+    k = 1.0 / q; ic1 = ic2 = 0.0; out = np.empty_like(x)
+    for i in range(len(x)):
+        g = np.tan(np.pi * min(fcur[i], SR * 0.45) / SR)
+        a1 = 1 / (1 + g * (g + k)); a2 = g * a1; a3 = g * a2
+        v3 = x[i] - ic2; v1 = a1 * ic1 + a2 * v3; v2 = ic2 + a2 * ic1 + a3 * v3
+        ic1 = 2 * v1 - ic1; ic2 = 2 * v2 - ic2
+        out[i] = v1
+    return out
+
+def cholucha5():
+    n = int(1.65 * SR); t = np.arange(n) / SR
+    f = curve([(0, 230), (0.1, 300), (0.2, 340), (0.5, 320), (0.8, 280), (1, 255)], n)
+    f = f * (1 + 0.02 * np.sin(2 * np.pi * 5.5 * t) * curve([(0, 0), (0.25, 1), (1, 1)], n))
+    x = wah_saw(n, f, curve([(0, 800), (0.12, 1100), (0.25, 2200), (0.6, 1900), (1, 1400)], n), q=5)
+    sub = saw(phase(f * 0.5)) * curve([(0, 0), (0.3, 0.05), (1, 0.45)], n)
+    x = norm(x) + 0.5 * lowpass(sub, 900)
+    x = np.tanh(curve([(0, 1.5), (1, 2.2)], n) * norm(x))
+    x *= env([(0, 0), (0.05, 0.8), (0.16, 0.7), (0.24, 1), (0.7, 0.9), (0.88, 0.6), (1, 0)], n)   # rustig uitklinken
+    out = norm(x); place(out, 0.55 * stoot(55, 0.2), 0.0)
+    return eind(out, echo_d=0.08)
+
+def yoink(L=0.16):
+    """Tekenfilm-'yoink': snelle fluit omhoog (sinus, helder) die in een plop eindigt."""
+    n = int(L * SR)
+    f = curve([(0, 500), (0.8, 2400), (1, 2600)], n)
+    ph = phase(f)
+    return (np.sin(ph) + 0.3 * np.sin(2 * ph)) * env([(0, 0), (0.1, 1), (0.85, 1), (1, 0)], n)
+
+def coathief5(variant):
+    out = np.zeros(int(1.15 * SR))
+    for i, t0 in enumerate((0.0, 0.08, 0.16, 0.24)):            # tipteentjes
+        place(out, 0.35 * tik(700 + 60 * i, 0.04), t0)
+    if variant == 'A':                                          # yoink + plop, los van al het andere
+        place(out, 1.0 * yoink(), 0.34)
+        place(out, 0.9 * tik(1100, 0.05), 0.5)
+    else:                                                       # harde zwiep: breedbandig, snel omhoog, luid
+        n = int(0.18 * SR)
+        z = reso_stabiel(rng.normal(0, 1, n), curve([(0, 800), (1, 4500)], n), q=1.5)
+        place(out, 1.3 * norm(z) * env([(0, 0), (0.75, 1), (1, 0)], n), 0.33)
+        place(out, 0.9 * tik(1500, 0.05), 0.51); place(out, 0.7 * tik(1900, 0.04), 0.525)
+    m = int(0.3 * SR); t = np.arange(m) / SR                    # giechelende squeal, pas na een stilte
+    f = curve([(0, 900), (0.4, 1300), (0.6, 1150), (1, 1450)], m)
+    sq = lowpass(np.sin(phase(f) + 1.4 * np.sin(1.5 * phase(f))), 3000) * (0.75 + 0.25 * np.sign(np.sin(2 * np.pi * 16 * t)))
+    place(out, 0.7 * sq * env([(0, 0), (0.05, 1), (0.8, 0.8), (1, 0)], m), 0.7)
+    return eind(out)
+
+# Curiqui: space-laag en fonkeling vanaf het begin (r4: willekeurig verspreid en traag in).
+def fonkel_vroeg(n, aantal=14):
+    out = np.zeros(n)
+    for i in range(aantal):
+        place(out, rng.uniform(0.6, 1.0) * bel(rng.uniform(3200, 4600), 0.15), 0.01 + i * 0.045 + rng.uniform(0, 0.02))
+    return out
+
+def curiqui5():
+    h = curiqui3()
+    n = len(h); t = np.arange(n) / SR
+    f = curve([(0, 1400), (0.5, 900), (1, 1600)], n)
+    pad = np.sin(phase(f)) * np.sin(2 * np.pi * curve([(0, 180), (1, 420)], n) * t)
+    pad += 0.5 * np.sin(phase(f * 1.5 * (1 + 0.01 * np.sin(2 * np.pi * 3 * t))))
+    pad = norm(pad) * env([(0, 0), (0.03, 1), (0.7, 0.8), (1, 0)], n)
+    laag = norm(pad + 0.9 * norm(fonkel_vroeg(n)))
+    return eind(norm(h) + 0.5 * laag, echo_d=0.09, g=0.25)
+
+SOORTEN5 = [('cholucha', cholucha5), ('coathief_A', lambda: coathief5('A')), ('coathief_B', lambda: coathief5('B')), ('curiqui', curiqui5)]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4}.get(outdir.rstrip('/')[-2:], SOORTEN):
+    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5}.get(outdir.rstrip('/')[-2:], SOORTEN):
         write(f'{outdir}/{naam}.wav', f())
         print(naam)
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/starters/r4')
+    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/starters/r5')

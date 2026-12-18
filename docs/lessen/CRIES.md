@@ -21,6 +21,7 @@ Bron en voorbeeld: Gnome-lijn (18 dec), `docs/concept/cries/README.md` (alle ron
 - **Eén generator voor een hele batch:** starters r1 (18 dec) gebruikten allemaal dezelfde pulsgolf-`tone()` met andere melodietjes. Jordi: "allemaal slecht. Het lijkt nu alsof je voor elke pokemon een soort muffled synth stem UHUHU sound gaat maken waardoor vrijwel elke cry hetzelfde klinkt". Wat bij de Gnome-lijn werkte is geen sjabloon: elke soort een eigen klankbron/klankkleur, niet alleen een ander motief.
 
 ## Werkwijze
+- **`reso()` (Chamberlin-filter in `fu_cries_starters.py`) ontploft bij hoge frequentie + lage q** (bijv. 4,5 kHz bij q 1,5): na normaliseren blijft er bijna stilte over. Gebruik `reso_stabiel()` boven ±3 kHz; controleer elke cry op een piek die het hele bestand domineert (energie in 20 ms).
 - Ik kan niet luisteren: controleer met een spectrogram (PIL, geen matplotlib/scipy in de container) op overmatige ruis of scherpte; zeg Jordi eerlijk dat het niet beluisterd is.
 - Elke ronde in eigen map `cries/<lijn>/rN/`, oude rondes laten staan; eindversies in `cries/<lijn>/af/<naam>.wav`.
 - **Niet in de ROM tot Jordi het zegt** (18 dec: "zet ze nog niet in de rom"). Stappen voor later in de README.

@@ -43,6 +43,13 @@ Ronde 4 (`starters/r4/`, alleen deze drie; de rest blijft r3):
 - Cholucha: r3, maar wordt zwaarder in de loop van de cry: toon zakt (340 → 200 Hz), wah sluit, onderoctaaf en vervorming groeien (zwaartepunt per derde 1529 → 1276 → 664 Hz).
 - Coathief: snatch luider en langer (zwiep + "fwip"-glijder + harde "tsjak"), nu even luid als de gil (r3: een derde).
 
+Jordi over r4: "zelfde issues nog, cholucha cry wordt iets te zwaar en net te vroeg afgekapt, ik hoor geen snatch (misschien gebruik je het verkeerde geluid) en het gefonkel komt te laat"
+
+Ronde 5 (`starters/r5/`):
+- Cholucha: wordt nog steeds zwaarder, maar minder ver (eindtoon ±255 i.p.v. 200 Hz, half zoveel onderoctaaf, minder vervorming) en langer (1,8 s) met een rustige uitklank.
+- Coathief, twee snatch-geluiden: **A** = "yoink" (snelle fluit omhoog + plop), **B** = harde zwiep (ruis die snel omhoog veegt) + grijpklikjes; de gil komt pas na een korte stilte. Oorzaak gevonden: het filter van de zwiep werd boven ±3 kHz numeriek instabiel (zie `docs/lessen/CRIES.md`).
+- Curiqui: fonkeling hoger en luider, vanaf het begin (eerste 0,6 s) i.p.v. willekeurig verspreid; space-laag zwelt meteen aan.
+
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"
 

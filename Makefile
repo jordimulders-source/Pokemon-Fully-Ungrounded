@@ -59,6 +59,11 @@ endif
 ifneq (,$(filter release tidyrelease,$(MAKECMDGOALS)))
   RELEASE := 1
 endif
+# Fully Ungrounded: battle sim, een aparte ROM uit dezelfde bron (zelfde data en gevechtsmotor)
+BATTLE_SIM ?= 0
+ifneq (,$(filter battlesim tidysim,$(MAKECMDGOALS)))
+  BATTLE_SIM := 1
+endif
 
 include config.mk
 
@@ -94,6 +99,10 @@ CPP := $(PREFIX)cpp
 
 ifeq ($(RELEASE),1)
 	FILE_NAME := $(FILE_NAME)-release
+endif
+ifeq ($(BATTLE_SIM),1)
+	FILE_NAME := $(FILE_NAME)-sim
+	BUILD_NAME := $(BUILD_NAME)-sim
 endif
 
 ROM_NAME := $(FILE_NAME).gba
@@ -156,7 +165,7 @@ O_LEVEL ?= g
 else
 O_LEVEL ?= 2
 endif
-CPPFLAGS := $(INCLUDE_CPP_ARGS) -Wno-trigraphs -DMODERN=1 -DTESTING=$(TEST) -D$(GAME_VERSION) -std=gnu17
+CPPFLAGS := $(INCLUDE_CPP_ARGS) -Wno-trigraphs -DMODERN=1 -DTESTING=$(TEST) -DBATTLE_SIM=$(BATTLE_SIM) -D$(GAME_VERSION) -std=gnu17
 ifeq ($(RELEASE),1)
 	override CPPFLAGS += -DRELEASE
 	ifeq ($(USE_LTO_ON_RELEASE),1)
@@ -268,6 +277,14 @@ $(OW_KEEP_STAMP): tools/grounded/ow_species_keep.py $(OW_KEEP_DEPS)
 	python3 tools/grounded/ow_species_keep.py
 	@touch $@
 
+# Fully Ungrounded: battle sim, Ungrounded-teams als tegenstander. De header wordt bij elke build opnieuw
+# gemaakt uit de bewaarde ungrounded.party, zodat types/BST van de vervangingshints die van de huidige data zijn.
+SIM_TEAMS_HEADER := $(DATA_SRC_SUBDIR)/battle_sim/ungrounded_teams.h
+AUTO_GEN_TARGETS += $(SIM_TEAMS_HEADER)
+$(SIM_TEAMS_HEADER): $(DATA_SRC_SUBDIR)/battle_sim/ungrounded.party tools/grounded/battle_sim_teams.py $(wildcard $(DATA_SRC_SUBDIR)/pokemon/species_info/*.h) $(TRAINERPROC)
+	VERBOSE=0 python3 tools/grounded/battle_sim_teams.py
+	@touch $@
+
 PERL := perl
 SHA1 := $(shell { command -v sha1sum || command -v shasum; } 2>/dev/null) -c
 
@@ -347,6 +364,7 @@ modern: all
 compare: all
 debug: all
 release: all
+battlesim: all
 # Uncomment the next line, and then comment the 4 lines after it to reenable agbcc.
 #agbcc: all
 agbcc:
@@ -409,6 +427,10 @@ tidycheck:
 
 tidydebug:
 	rm -rf $(OBJ_DIR_NAME_DEBUG)
+
+tidysim:
+	rm -f $(ROM_NAME) $(ELF_NAME) $(MAP_NAME)
+	rm -rf $(OBJ_DIR_NAME)
 
 tidyrelease:
 ifeq ($(RELEASE),1)

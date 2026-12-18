@@ -1,3 +1,5 @@
+> **Naam: Skinguin (Delibird)** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Skinguin – SPEC
 
 Delibird-evolutie, Ice/Water. Werknaam Skinguin ("s-kinguin"). Alle besluiten en citaten: `docs/concept/IDEEEN.md` → Delibird-evolutie → Skinguin.

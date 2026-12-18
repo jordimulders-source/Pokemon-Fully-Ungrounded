@@ -1,3 +1,5 @@
+> **Naslag (18 dec):** de geldende spritewerkwijze staat in `docs/lessen/SPRITE_KERN.md` en `SPRITE_WERKWIJZE.md`; dit plan is de oorspronkelijke studie van 22 okt–5 nov. Namen: `docs/concept/NAMEN.md`.
+
 > **Werkwijze vanaf 5 nov (Jordi):** "Ik wil eerst gewoon een pokedex maken met alleen een 1e frontsprite". Eerst krijgt elke nieuwe Pokémon en regional form alleen een goedgekeurde frontsprite (frame 1); frame 2, rug, icoon en shiny volgen later in één ronde voor de hele dex.
 
 # Spriteplan: fakemon en regional forms in Hoenn-stijl
@@ -11,7 +13,7 @@ Illustraties: `docs/concept/sprite_studie/` (1 t/m 6).
 
 ## Pokémon-design (niet alleen pixeltechniek)
 
-*Toegevoegd na kritiekronde 1 (22 okt, zie `sprites/KRITIEK_RONDE1.md`). Jordi: "Het zijn gewoon dieren en geen Pokémon."* De rest van dit plan gaat over **hoe** je pixelt. Deze sectie gaat over **wat** je tekent, en komt dus eerst: een technisch perfecte sprite van een gewoon dier is nog geen Pokémon.
+*Toegevoegd na kritiekronde 1 (22 okt, zie `sprites/naslag/KRITIEK_RONDE1.md`). Jordi: "Het zijn gewoon dieren en geen Pokémon."* De rest van dit plan gaat over **hoe** je pixelt. Deze sectie gaat over **wat** je tekent, en komt dus eerst: een technisch perfecte sprite van een gewoon dier is nog geen Pokémon.
 
 ### Een Pokémon is dier × idee × type
 - **Dier:** het echte dier (alpaca, olinguito, nachtaap).

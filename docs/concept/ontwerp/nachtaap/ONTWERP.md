@@ -1,6 +1,6 @@
 # Nachtaap fase 1: ontwerpronde (geen sprite)
 
-Modeltekeningen in vlakke kleuren met een donkere omlijning, opgebouwd uit bollen, peren en buizen (256×256, 3/4-pose). Na de keuring van ronde 5 (`../../sprites/KEURING_RONDE5.md`) blijft het lijfconcept van ronde 3–5 staan: een grote bolkop met tarsierogen, het nachtaapmasker, een klein lijf en een krulstaart (in fase 1 een krulletje; de volle Nazca-spiraal komt in de eindvorm). Wat in alle drie is opgelost:
+Modeltekeningen in vlakke kleuren met een donkere omlijning, opgebouwd uit bollen, peren en buizen (256×256, 3/4-pose). Na de keuring van ronde 5 (`../../sprites/naslag/KEURING_RONDE5.md`) blijft het lijfconcept van ronde 3–5 staan: een grote bolkop met tarsierogen, het nachtaapmasker, een klein lijf en een krulstaart (in fase 1 een krulletje; de volle Nazca-spiraal komt in de eindvorm). Wat in alle drie is opgelost:
 
 - **Licht gezicht in een donkere vacht** in plaats van eenkleurig pastel.
 - **Egaal gloeiende ogen**: één irisvlak, een kleine pupil, één glanspunt en een zwaarder bovenooglid. Ze kijken mysterieus, niet verveeld. De vorm is die van ronde 2/3: groot en rond.

@@ -1,3 +1,5 @@
+> **Naam: Picapau** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Picapau (Electric/Flying, middelste/hoofdvorm): SPEC
 
 **AF v3 (19 nov): frontsprite `af/picapau.png` (+ `normal.pal`, `vel.png` oud|nieuw) = `sprite_v3/kleur/r2`: opgeknapt via Gemini (r5, driekwart), vorm r17 na Jordi's punten, kleur/schaduw met keurder-PASS; Jordi: "nee ik vind het wel prima zo". Oude versie: `af/oud_v2/`. Geschiedenis: `gemini/PROMPT.md`.**

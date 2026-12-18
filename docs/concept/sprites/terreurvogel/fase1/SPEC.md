@@ -1,3 +1,5 @@
+> **Naam: Pecklith** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Terreurvogel fase 1 (kuiken) – SPEC
 Lijn: zie `../fase2/SPEC.md`. Jordi (27 nov): "ja een kuiken met een enorme kop en snavel lijkt me wel humor, die dan heel uncanny cute is en heel onhandig erbij zit".
 

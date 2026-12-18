@@ -1,3 +1,5 @@
+> **Naam: Swablu (regional)** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Onweerswolk-Swablu (regional form, Electric/Flying): SPEC
 Besluiten en citaten (volledig): `docs/concept/IDEEEN.md` → "Onweerswolk-Swablu-lijn".
 

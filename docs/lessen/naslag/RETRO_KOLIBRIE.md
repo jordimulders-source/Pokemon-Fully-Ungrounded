@@ -1,6 +1,6 @@
 # Retrospectief: de kolibrie naast de olinguito (25 okt)
 
-Kolibrie (Ghost/Flying, eindvorm), 24–25 okt. Jordi: "dit is een smooth proces geweest, veel beter dan sommige andere sprites". Ter vergelijking: `RETRO_OLINGUITO.md` (23+ rondes, finale met 33 fails, ontwerp geschrapt) en `docs/concept/sprites/KEURING_RONDE5.md`.
+Kolibrie (Ghost/Flying, eindvorm), 24–25 okt. Jordi: "dit is een smooth proces geweest, veel beter dan sommige andere sprites". Ter vergelijking: `RETRO_OLINGUITO.md` (23+ rondes, finale met 33 fails, ontwerp geschrapt) en `docs/concept/sprites/naslag/KEURING_RONDE5.md`.
 
 ## De cijfers
 | | olinguito | kolibrie |

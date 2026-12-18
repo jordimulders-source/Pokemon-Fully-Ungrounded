@@ -1,3 +1,5 @@
+> **Naam: Bandolingo** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Olinguito v2 (Dark-starter, fase 1): SPEC
 
 Ontwerp en Jordi's woorden per ronde: `referenties/ONTWERP.md` (uit de tak `claude/awesome-dirac-c7l6xv`); gekozen ontwerp `referenties/ONTWERP_GEKOZEN.png` ("ja dit vind ik uitstekend").

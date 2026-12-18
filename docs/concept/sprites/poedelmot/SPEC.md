@@ -1,3 +1,5 @@
+> **Naam: Lanymph** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Venezolaanse poedelmot (eindvorm, Bug/Fairy): SPEC
 
 Werkwijze: `docs/lessen/SPRITE_KERN.md` (verplicht meegeven) + `SPRITE_WERKWIJZE.md`. Eerst alleen ontwerp + frontsprite van de **eindvorm** (Jordi, 5 nov: "we maken eerst de eind versie"); de poedel-larve later.

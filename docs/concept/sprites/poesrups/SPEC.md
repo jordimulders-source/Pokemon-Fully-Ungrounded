@@ -1,3 +1,5 @@
+> **Naam: Purrpillar** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Poesrups (tussenvorm Pupoodle → Lanymph): SPEC
 
 Werkwijze: `docs/lessen/SPRITE_WERKWIJZE.md` (Gemini-model namaken) + `docs/lessen/SPRITE_KERN.md` (BELANGRIJKSTE REGEL: alleen (1) heel accuraat op het model, (2) Gen 3 volgens onze eisen) + `docs/lessen/GEMINI.md`. Lijn: Pupoodle (`../poedellarve/`) → **poesrups (fase 2 van 3)** → Lanymph (`../poedelmot/`). Echte soort: puss caterpillar, rups van de flanelmot (Megalopyge). Gemini-rondes: `gemini/README.md`.

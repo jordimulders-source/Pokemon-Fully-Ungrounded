@@ -1,6 +1,6 @@
 # Olinguito ronde 6: Gen 3-frontsprite van fase 1 (concept B, Haakstaart)
 
-Eerste pixelronde volgens de nieuwe werkwijze (`../../KEURING_RONDE5.md` §3) op het goedgekeurde ontwerp `docs/concept/ontwerp/olinguito/concept_B.png`.
+Eerste pixelronde volgens de nieuwe werkwijze (`../../naslag/KEURING_RONDE5.md` §3) op het goedgekeurde ontwerp `docs/concept/ontwerp/olinguito/concept_B.png`.
 
 ## Bestanden
 - `anim_front.png`: 64×128, 4bpp geïndexeerd, 16 kleuren, index 0 transparant. Frame 1 boven, frame 2 onder.

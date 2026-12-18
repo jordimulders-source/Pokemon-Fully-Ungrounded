@@ -1,6 +1,8 @@
+> **Naam: Ledinaut (Ledian)** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Ledian-evolutie (fase 3, Bug/Cosmic) – SPEC
 
-Lijn: Ledyba → Ledian → deze. Naam open. Ideeën en alle citaten: `docs/concept/IDEEEN.md` → "Ledian-evolutie: ruimtesuperheld".
+Lijn: Ledyba → Ledian → deze. Naam: Ledinaut (Ledian). Ideeën en alle citaten: `docs/concept/IDEEEN.md` → "Ledian-evolutie: ruimtesuperheld".
 
 ## Jordi letterlijk
 - "Ik denk aan een Ledian evolutie. Bug/cosmic, zelfde inspiratie maar een superheld die door de ruimte kan vliegen"

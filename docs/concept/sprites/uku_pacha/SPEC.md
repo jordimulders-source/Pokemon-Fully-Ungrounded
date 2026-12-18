@@ -1,3 +1,5 @@
+> **Naam: Yakuray** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Uku Pacha – slang-legendary (Water/Ghost)
 
 Pacha-kwartet (zie `docs/concept/POKEMON.md` → Legendaries; condor `../hanan_pacha/SPEC.md`). Wezen, geen godenbeeld (Jordi: "net als dat groudon een behemoth is en kyogre een leviathan"). Moet ogen als een box legendary. Geen Cosmic ("ze zijn juist aards").

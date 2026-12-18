@@ -1,3 +1,5 @@
+> **Naam: Guaraneye** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Creepy guaraná-lijn (Grass/Ghost, 2 fases)
 
 ## Besluiten (Jordi, 25 nov)

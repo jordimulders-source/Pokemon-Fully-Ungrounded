@@ -4985,7 +4985,42 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1094] - Dubbel welp-icoon opgeruimd
 - Steenjaguar-welp (Chiselcub): oudere `steenmozaiek/icoon_welp/` (r6, 15 dec) verwijderd; `steenmozaiek/icoon/welp/af/` (Jordi's keuze "2.2", gesprek 3) blijft (Jordi: "Rechts uiteraard").
 
-### [v0.0.1095] - Frame 2 per script: batch E (18 dec)
+### [v0.0.1095] - Eén naamlijst; overzichten compacter
+- Aanleiding (Jordi, 17 dec): "Hoe kan het dat sommige gesprekken nog steeds niet de committed pokemon namen gebruiken?" en "Ik probeer zelf de namen ook te onthouden, dus wil die 100% blijven gebruiken vanaf nu". Oorzaak: CLAUDE.md zei nog 41 keer "naam open", de namen stonden verspreid over gedateerde blokken in POKEMON.md en 17 SPEC's waren verouderd.
+- Nieuw: `docs/concept/NAMEN.md`, de enige naamlijst (137 soorten: naam, type, werkomschrijving, spritepad; vier secties zoals het overzichtsvel). `sprites/showcase/maak_vel.py` leest die lijst nu in (het vel komt pixel voor pixel gelijk uit).
+- 117 SPEC's beginnen met de naam (of namen van de lijn); alle "naam open"/"werknaam open" bij benoemde soorten vervangen (SPEC's, POKEMON.md, IDEEEN.md). Uitzondering: de ability-naam van Silicobra (regional) is echt nog open.
+- CLAUDE.md: nieuwe vaste regel "Namen: 100% de vastgelegde namen"; Stand van zaken van ±37 KB naar een korte versie met namen en rollen (starters, regional birds, pseudo's, legendaries) en verwijzingen. De oude tekst staat als naslag in `docs/concept/sprites/STAND_ARCHIEF.md`. Twee Gemini-lessen daaruit naar `docs/lessen/GEMINI.md`.
+- POKEMON.md: de werknamen-blokken (7 nov–8 dec) zijn verplaatst naar `NAAMVOORSTELLEN.md` → "Geschiedenis"; POKEMON.md verwijst naar NAMEN.md.
+- TODO.md → Ontwerpen: afgeronde lijnen eruit (met namen in één regel), verouderde "namen open"/"fase 2 open" weg. CONCEPT.md-index: NAMEN, NAAMVOORSTELLEN, DEX-, techniek- en spritebestanden erbij. AGENTS.md: noem de soort in elke opdracht bij de naam uit NAMEN.md.
+
+### [v0.0.1096] - Battle sim: raamwerk als aparte ROM (17 dec)
+- Jordi: "Ga het raamwerk voor een battle Sim bouwen. Beetje pokemon showdown achtig, maar volledig vanuit de emerald engine. Dit wordt een aparte rom, maar de data van de pokemon, battle engine etc is altijd volledig gelijk aan de main game."
+- `make battlesim -j8` → `pokeemerald-sim.gba` uit dezelfde bron (`-DBATTLE_SIM=1`, eigen objectmap `build/emerald-sim`, `make tidysim`). Alles van de sim in `src/battle_sim.c`; haakjes in `main_menu.c` (na de titel naar het sim-menu), `title_screen.c` (geen Quickstart), `debug.c` (`GetDebugAiTrainer` geeft de sim-tegenstander; de sim gebruikt de debug-gevechtsroute) en `battle_script_commands.c` (geen EXP in de sim).
+- Hoofdmenu: Random Singles/Doubles, Team Singles/Doubles, Play again, Team Builder, Level (As built/50/100), AI (Smart/Smart+Predict/Basic), Save. Random teams: 6 eindvormen (zonder restricted/mythical), 2 STAB-aanvallen, competitief item, 84 EV's.
+- Team Builder: 6 teams in pc-box 1–6 (geen nieuwe save-data). Soort, level, item, ability, nature, 4 moves (alleen leerbaar), EV's/IV's per stat, shiny; frontsprite, typeblokjes, BST, move-info en berekende stats in het infovak.
+- Types als gekleurde typeblokjes zoals in de game-menu's (Jordi).
+- Ungrounded-teams als tegenstander (Jordi: Stadium-pool, 113 trainers): `tools/grounded/battle_sim_teams.py`, bron `src/data/battle_sim/ungrounded.party`; ontbrekende soorten vervangen door een vergelijkbare (types + BST), header bij elke build opnieuw uit de huidige data (Cosmic e.d. volgt vanzelf).
+- Getest in mGBA: menu, random gevecht, teambouwer, team tegen RED (vervangingen Roserade/Oricorio/Seismitoad), terug naar het menu na het gevecht. Hoofdgame bouwt ook.
+- Uitleg en volgende stappen: `docs/battle_sim/BATTLE_SIM.md`.
+
+### [v0.0.1097] - Battle sim: testgevecht van begin tot eind (17 dec)
+- Random Singles lv 100 helemaal uitgespeeld in mGBA (Garbodor, Pelipper, Espeon, Garchomp, Conkeldurr, Baxcalibur tegen Cooltrainer Sam): 5 wissels na flauwvallen, uitslag verloren, terug in het sim-menu met "Last battle: lost". Geen crash of assert; FU-mechanics (acid rain, Lager Lagoon, Cold Shoulder) werken.
+- Bevindingen (nog niet aangepast): na verlies "You gave ¥3000 to the winner…" (geld heeft in de sim geen nut); random sets geven onbruikbare moves (Belch zonder bes, statusmoves naast Assault Vest).
+- Testscript `tools/grounded/battle_sim_test.py`; overzicht `docs/battle_sim/testgevecht_17dec.png`.
+
+### [v0.0.1098] - Battle sim: geen geld, nettere random sets (18 dec)
+- Geen geld meer in de sim (Jordi: "Prima"): bij winst geen "You got ¥…", bij verlies geen "You gave ¥…" en geen whiteouttekst (`Cmd_getmoneyreward` en `BS_JumpIfNoWhiteOut` met `BATTLE_SIM`). Na winst zegt de tegenstander "Good battle!" in plaats van een leeg tekstvak.
+- Random sets: geen moves die zonder voorwaarde of partner niet werken (Belch, Last Resort, Snore, Sleep Talk, Dream Eater, Natural Gift, Spit Up/Swallow, Synchronoise, Helping Hand, Ally Switch, After You, Fling, Steel Roller, Aurora Veil, Burn Up-achtigen, Shell Trap, Recycle, Stuff Cheeks, Teatime); een set met statusmoves krijgt geen Assault Vest of Choice-item.
+- Getest: 2 gevechten verloren en 2 gewonnen (HP van de tegenstander op 1 gezet), telkens zonder geldtekst terug in het menu. Hoofdgame bouwt ook.
+
+### [v0.0.1099] - Klaar = naar main; documentatie gelijkgetrokken
+- Jordi (18 dec): "merge naar main en doe alle drie de punten, zorg er ook voor dat ik niet meer handmatig hoef te zeggen telkens dat het naar main gaat als iets klaar is". v0.0.1095 (NAMEN.md) staat op `main`.
+- CLAUDE.md → Bouwen en testen: nieuwe regel "Klaar = naar `main`": afgerond werk zelf mergen naar `main` en pushen, zonder te vragen en zonder PR (eerst `main` binnenhalen, nooit force-pushen). Afronden en Sessies aangepast; AGENTS.md: `main` is de bron (oude `master`-lessen uit Ungrounded samengevoegd).
+- CLAUDE.md gelijkgetrokken: `master` → `main` (bestaat alleen nog); versies "nu 0.0.x (skelet), daarna 0.8.x …"; ROM-ruimte nu ±17,9 MB vrij (laatste meting in STAND_TECHNIEK) in plaats van de Ungrounded-cijfers (kostenregels blijven).
+- Naslag apart: `KRITIEK_RONDE1`, `KEURING_RONDE5`, `BLINDTEST_RONDE7`, `PROMPT_NACHTAAP_FASE3` → `docs/concept/sprites/naslag/`; `RETRO_*` → `docs/lessen/naslag/`; verwijzingen bijgewerkt. `SPRITE_PLAN.md` heeft een naslagkop (geldend: SPRITE_KERN + SPRITE_WERKWIJZE).
+- Korte SPEC (wegwijzer met naam bovenaan) voor de mappen zonder SPEC: Palpaca, Nocticue, Cuyby, Cuychu, glitch-lijn (Missingraph., Errorlog, Malhydra), Grimer (regional), Muk (regional).
+
+### [v0.0.1100] - Frame 2 per script: batch E (18 dec)
 - Jordi: "Ga werken aan de frame 2 voor alle pokemon waarvan je denkt geen Gemini nodig te hebben". Controle: alle 64 bestaande script-frame 2's (batch A–D, Gumfish, Hexpress) hebben nog exact de huidige front als frame 1. Ontbraken: de 8 soorten die na 27 nov af kwamen; alle 8 per script gedaan.
 - `graphics_proef/frame2/batch_e/` (script `batch_e.py`, `animids.txt`, vel `batch_e_vel.png`, per soort anim_front 64×128 + gif; `raster.py` = front op 10× met coördinaten):
   - Tillegs: voorvleugel slaat omhoog (achtervleugel niet: draaien kostte zijn binnenlijn), `ANIM_V_SLIDE`.
@@ -4996,18 +5031,18 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
   - Mamallpa: alles boven de rokbanden 2 px omhoog (rek op rij 48; rij 45 gaf strepen onder de hand), `ANIM_V_SHAKE`.
 - Daarmee heeft elke soort die per script kan een frame 2; de rest (G) wacht op de Gemini-pakketten.
 
-### [v0.0.1096] - Frame 2 per script goedgekeurd (18 dec)
+### [v0.0.1101] - Frame 2 per script goedgekeurd (18 dec)
 - Jordi keurde per animatiesoort één gif ("Als ik 1 soort goed keur is de hele batch goed"; "alle 7 goedgekeurd. Top."): alle script-frame 2's in `graphics_proef/frame2/batch_a`–`batch_e` zijn af (72 soorten), ook de soorten die eerder als zwak golden.
 - Nog zonder frame 2: 60 soorten (categorie G, via Gemini) + Sunperor (alleen een kandidaat uit de proefserie; gaat via de opknapronde).
 
-### [v0.0.1097] - Frame 2: bewegingswensen voor Gemini (18 dec)
+### [v0.0.1102] - Frame 2: bewegingswensen voor Gemini (18 dec)
 - Jordi: "Picapau kan je laten springen, gnomini en gnomad op en neer laten waggelen. Terroraxe lijn ook een soort sprong. De rest eens dat die vetter kunnen" en "Met Gemini, dus die komen nog". Vastgelegd in `graphics_proef/PLAN.md` voor de frame 2-prompts.
 
-### [v0.0.1098] - Frame 2: Sunperor goedgekeurd, sprongen en waggelen per script (18 dec)
+### [v0.0.1103] - Frame 2: Sunperor goedgekeurd, sprongen en waggelen per script (18 dec)
 - Jordi: "Ja, Sunperor goedgekeurd" → proefserie-kandidaat naar `graphics_proef/frame2/af/sunperor_anim_front.png` (frame 1 = huidige front); animatie voorlopig `ANIM_V_SLIDE`.
 - Jordi: "Die andere kan je alvast maken toch? Picapau enzo" → per script in `frame2/batch_e/`: Picapau (afzet: lijf 2 px gestrekt, staart mee) en Pecklith (lijf 2 px gestrekt) met `ANIM_V_JUMPS_SMALL`; Terroraxe (poten 2 px opgetrokken) met `ANIM_V_JUMPS_BIG`; Gnomini en Gnomad (rechtervoet 2 px van de grond) met `ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL` (hupsend kantelen).
 - `frame2/f2lib.py`: engine-simulatie van `ANIM_V_JUMPS_SMALL/BIG` en `ANIM_BOUNCE_ROTATE_TO_SIDES(_SMALL)` erbij (nagerekend uit `src/pokemon_animation.c`).
 
-### [v0.0.1099] - Frame 2: batch E goedgekeurd, Gemini-prompts voor de rest (18 dec)
+### [v0.0.1104] - Frame 2: batch E goedgekeurd, Gemini-prompts voor de rest (18 dec)
 - Jordi: "Goedgekeurd" (Picapau, Pecklith, Terroraxe, Gnomini, Gnomad). Alle frame 2's per script zijn af.
 - `graphics_proef/pakketten/FRAME2_GEMINI.md`: de frame 2-prompts van de 55 open soorten op één plek (uit de pakketten, met bijlagepad; bijlagen gecontroleerd tegen de huidige fronts). Prompts in de chat gegeven.

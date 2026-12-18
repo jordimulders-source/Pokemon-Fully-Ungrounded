@@ -1,3 +1,5 @@
+> **Namen:** **Chiselcub** = steenjaguar-welp fase 1; **Mosaguar** = steenmozaïek-jaguar fase 2 (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze namen)
+
 # Steenmozaïek-jaguar (eigen lijn, 2 fases): SPEC
 
 Werkwijze: `docs/lessen/GEMINI.md` + `docs/lessen/SPRITE_WERKWIJZE.md` (Gemini-model namaken) + `docs/lessen/SPRITE_KERN.md`. Idee: `docs/concept/IDEEEN.md` (Steenmozaïek-katachtige). Gemini-rondes: `gemini/README.md`.

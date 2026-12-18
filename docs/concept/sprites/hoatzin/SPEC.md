@@ -1,3 +1,5 @@
+> **Namen:** **Stinkling** = hoatzin fase 1 (kuiken); **Hoatoxin** = hoatzin fase 2 (pestmasker) (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze namen)
+
 # Hoatzin-lijn (Poison/Dark, 2 fases)
 
 Alle citaten van Jordi (26 nov) staan in `docs/concept/IDEEEN.md` → "Originele Poison-lijn". Samengevat (citaten, niet aanvullen):

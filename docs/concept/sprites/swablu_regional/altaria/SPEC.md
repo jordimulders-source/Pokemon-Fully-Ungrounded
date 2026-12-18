@@ -1,3 +1,5 @@
+> **Naam: Altaria (regional)** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Onweerswolk-Altaria (regional form, Electric/Dragon): SPEC
 Citaten en besluiten: `docs/concept/IDEEEN.md` → "Onweerswolk-Swablu-lijn"; prompts en rondes: `../gemini/PROMPTS.md`.
 

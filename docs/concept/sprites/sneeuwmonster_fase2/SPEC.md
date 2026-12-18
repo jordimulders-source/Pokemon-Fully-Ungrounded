@@ -1,3 +1,5 @@
+> **Naam: Saunowman** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Sneeuwmonster fase 2 (Ice/Fire; lijn Ice → Ice/Fire → Ice/Fire): SPEC
 Besluiten lijn: `docs/concept/IDEEEN.md` → "Extra Ice-lijn: Ice/Fire". Fase 1: `sneeuwmonster/af/`. Prompts: `gemini/PROMPTS.md`.
 

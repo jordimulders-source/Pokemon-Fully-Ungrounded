@@ -1,3 +1,5 @@
+> **Naam: Tillegs** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Langpootmug (fase 1 van langpootmug → hooiwagen)
 
 Besluiten en citaten: `docs/concept/IDEEEN.md` → "Early route bug + tweede Dragon-lijn" (29 nov).

@@ -1,3 +1,5 @@
+> **Naam: Princadee** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Awki (koningstiran fase 2) – SPEC
 
 Lijn: hatun runa (Normal/Flying, `../hatun_runa/af/`) → **awki** (Fire/Flying) → Sapa Inca (Fire/Psychic, `../koningstiran/af/sapa_inca.png`). Zie `docs/concept/POKEMON.md` (Koningstiran-lijn). Werkwijze: **Gemini-model namaken** (`docs/lessen/SPRITE_WERKWIJZE.md`, poedelmot-regels) + `docs/lessen/GEMINI.md` + `docs/lessen/SPRITE_KERN.md`. Voorbeeld van een geslaagde vertaling in deze lijn: `../hatun_runa/` (kleur_r1–r5, gereedschap in `kleur_r1/stappen/`).

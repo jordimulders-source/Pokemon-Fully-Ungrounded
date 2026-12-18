@@ -1,3 +1,5 @@
+> **Naam: Krickestro (Kricketune)** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Kricketune-evolutie (Bug/Fairy)
 
 ## Jordi, letterlijk

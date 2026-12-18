@@ -1,3 +1,5 @@
+> **Naam: Harpiary** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Harpij (Rufflet-splitevolutie) – SPEC
 
 **20 nov gewijzigd:** geen Braviary-vorm meer maar een **nieuwe soort volgens het Perrserker-idee**: regionale Rufflet → harpij, gewone Rufflet → Braviary (zoals Galar-Meowth → Perrserker), gebaseerd op de harpij-arend (Amazone). Map heet nog `harpij_braviary`. Achtergrond: `docs/concept/IDEEEN.md` → Harpij-arend.

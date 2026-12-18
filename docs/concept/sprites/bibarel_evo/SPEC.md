@@ -1,3 +1,5 @@
+> **Naam: Bibuilder (Bibarel)** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Bibarel-evolutie (Water/Fighting)
 
 ## Jordi, letterlijk

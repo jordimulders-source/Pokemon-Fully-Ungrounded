@@ -1,3 +1,5 @@
+> **Naam: Mamallpa** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Pachamama (opper-legendary, Ground/Fairy)
 
 ## Jordi letterlijk

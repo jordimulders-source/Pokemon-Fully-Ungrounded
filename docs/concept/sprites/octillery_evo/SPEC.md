@@ -1,3 +1,5 @@
+> **Naam: Krassault (Octillery)** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Octillery-evolutie (Water/Steel, Humboldtinktvis) – SPEC
 
 Bevroren ontwerp: `referenties/gemini_gekozen_r5.png` (Gemini r5). Kanonpositie-voorbeeld: `referenties/gemini_r9_kanonpositie.png`. Schets van de indeling: `schets_tentakels.png`.

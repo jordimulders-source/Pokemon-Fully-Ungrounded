@@ -1,7 +1,7 @@
 # Olinguito-lijn: ontwerpronde (zonder pixels)
 
 Dark-starter: olinguito → coati → krabbenetende wasbeer (van kleine dief naar Robin Hood, lange klauwen in elke vorm; zie `POKEMON.md`).
-Werkwijze volgens `sprites/KEURING_RONDE5.md` §3: eerst drie ontwerpen als modeltekening, Jordi kiest er één, en dat ontwerp ligt daarna vast voor de pixelrondes.
+Werkwijze volgens `sprites/naslag/KEURING_RONDE5.md` §3: eerst drie ontwerpen als modeltekening, Jordi kiest er één, en dat ontwerp ligt daarna vast voor de pixelrondes.
 
 Bestanden:
 - `concept_A.png`, `concept_B.png`, `concept_C.png`: fase 1 als modeltekening (256×256, vlakke kleuren, donkere omlijning, 3/4-pose naar links) met een ruwe silhouetschets van fase 2 en 3 ernaast.

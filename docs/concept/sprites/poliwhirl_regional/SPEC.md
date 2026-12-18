@@ -1,3 +1,5 @@
+> **Naam: Poliwhirl (regional)** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Regionale Poliwhirl (Ice/Poison)
 
 Fase 2 van de regionale Poliwag-lijn (harlekijnpad, ijs met cinnaber); pre-evolutie `../poliwag_regional/` (af). Eindvorm: regionale Poliwrath; Politoed blijft gewoon.

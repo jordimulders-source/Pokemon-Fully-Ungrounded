@@ -1,3 +1,5 @@
+> **Naam: Sunperor** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Koningstiran (eindvorm "Sapa Inca") – SPEC
 
 Werkwijze: `docs/lessen/SPRITE_WERKWIJZE.md`. Lijn en inspiratie: `docs/concept/POKEMON.md` (Koningstiran-lijn), brainstorm in `IDEEEN.md`, richtingsschetsen in `docs/concept/ontwerp/koningstiran/`.

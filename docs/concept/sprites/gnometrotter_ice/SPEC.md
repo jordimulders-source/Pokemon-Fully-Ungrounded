@@ -1,3 +1,5 @@
+> **Naam: Gnometrotter (Ice)** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Gnometrotter (Ice-vorm (gletsjer/sneeuw)), fase 3 van de gnome-lijn
 
 ## Jordi (letterlijk)

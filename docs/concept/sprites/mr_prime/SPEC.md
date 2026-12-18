@@ -1,3 +1,5 @@
+> **Naam: Mr. Prime** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Mr. Prime (eindvorm Mime-lijn: Mime Jr. → bokser-Mr. Mime → Mr. Prime)
 
 Middenfase en alle rondes daarvan: `docs/concept/sprites/mrmime_regional/SPEC.md` (branch `claude/funny-ptolemy-meuol6`), frontsprite `mrmime_regional/bokser/sprite_r23/`, model `bokser/r12.png` (prompt `bokser/PROMPT_r11.md`).

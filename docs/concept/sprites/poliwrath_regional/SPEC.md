@@ -1,3 +1,5 @@
+> **Naam: Poliwrath (regional)** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Regionale Poliwrath (Ice/Poison)
 
 Eindvorm van de regionale Poliwag-lijn (harlekijnpad, ijs met cinnaber); pre-evoluties `../poliwag_regional/` en `../poliwhirl_regional/` (beide af). Politoed blijft gewoon. Type en besluit: `../../IDEEEN.md` (Jordi, 25 nov).

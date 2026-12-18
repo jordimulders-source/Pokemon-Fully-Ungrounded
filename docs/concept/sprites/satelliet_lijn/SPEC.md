@@ -1,3 +1,5 @@
+> **Naam: Sputnot** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Steel/Cosmic-lijn (satelliet) – ontwerp
 Citaten en besluiten (Jordi, 23 nov); het overzicht staat ook in `docs/concept/IDEEEN.md`.
 - 17 nov: "een Steel/Cosmic lijn met o.a. een satelliet erin" · 20 nov: "Steel/Cosmic-lijn waarin één Pokémon een satelliet is".

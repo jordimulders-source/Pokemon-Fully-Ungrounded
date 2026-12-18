@@ -359,6 +359,11 @@ PROGRAMS = {
     24: '\tvoice_keysplit voicegroup_fu_nylon_keysplit, keysplit_fu_s58',
     25: '\tvoice_keysplit voicegroup_fu_charango_keysplit, keysplit_fu_s70',
     26: '\tvoice_directsound 60, 0, DirectSoundWaveData_fu_charango_strum, 255, 0, 255, 170',
+    # elektrische gitaren (vanilla Emerald-samples, geen extra ROM): 29 overdrive-lead, 30 distortion hoog (C4 op 60),
+    # 31 distortion laag (klinkt C3 op toets 60, dus een octaaf lager dan genoteerd); korte release = strak (MUZIEK.md)
+    29: '\tvoice_directsound 60, 0, DirectSoundWaveData_sd90_classical_overdrive_guitar, 255, 0, 255, 200',
+    30: '\tvoice_directsound 60, 0, DirectSoundWaveData_sd90_classical_distortion_guitar_high, 255, 0, 255, 165',
+    31: '\tvoice_directsound 60, 0, DirectSoundWaveData_sd90_classical_distortion_guitar_low, 255, 0, 255, 165',
     33: '\tvoice_directsound 60, 0, DirectSoundWaveData_sc88pro_fingered_bass, 255, 253, 0, 149',
     38: '\tvoice_directsound 60, 0, DirectSoundWaveData_fu_808, 255, 0, 255, 200',
     56: '\tvoice_keysplit voicegroup_trumpet_keysplit, keysplit_trumpet',
@@ -399,16 +404,17 @@ DRUMKIT = [
     ('fu_surdo', 60, 60, 140), ('fu_surdo', 64, 68, 140),                                                  # 57-58
     ('fu_tamborim', 60, 86, 40), ('fu_agogo_hi', 60, 44, 100), ('fu_agogo_lo', 60, 44, 100),               # 59-61
     ('fu_apito', 60, 64, 60),                                                                              # 62
+    ('stock:sc88pro_taiko', 60, 64, 0), ('stock:sd90_solo_snare', 64, 64, 120),                            # 63-64 rock
 ]
 DRUM_NAMES = ('36 dembow-kick, 37 dembow-snare, 38 clap, 39 bombo, 40 bombo-aro (rand), 41 cajón-bas, 42 cajón-slap,\n'
               '@ 43/44 bongó hoog/laag, 45 conga slap, 46 conga open, 47 tumba, 48/49 güiro lang/kort, 50 shaker,\n'
               '@ 51 claves, 52 cowbell, 53 crash, 54 caixa (snare), 55/56 hihat dicht/open, 57/58 surdo laag/hoog,\n'
-              '@ 59 tamborim, 60/61 agogô hoog/laag, 62 apito')
+              '@ 59 tamborim, 60/61 agogô hoog/laag, 62 apito, 63 rock-kick (Emerald), 64 rock-snare (Emerald)')
 
 
 def write_voicegroup():
     lines = ['@ Fully Ungrounded: de gedeelde instrumentenset (gegenereerd door tools/grounded/fu_samples.py).',
-             '@ 21 accordeon, 24 nylongitaar, 25 charango, 26 charango-rasgueo (kwintakkoord), 33 bas, 38 808,',
+             '@ 21 accordeon, 24 nylongitaar, 25 charango, 26 charango-rasgueo (kwintakkoord), 29-31 elektrische gitaar, 33 bas, 38 808,',
              '@ 56 trompet, 57 trombone, 58 tuba, 73 quena, 75 zampona, 78 cuica, 80/82/83 PSG-blokgolven, 81 supersaw,',
              '@ 121/122 PSG-ruis, 127 drumkit (drumsets/fu.inc).',
              'voice_group fu']

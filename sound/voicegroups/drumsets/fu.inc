@@ -2,7 +2,7 @@
 @ 36 dembow-kick, 37 dembow-snare, 38 clap, 39 bombo, 40 bombo-aro (rand), 41 cajón-bas, 42 cajón-slap,
 @ 43/44 bongó hoog/laag, 45 conga slap, 46 conga open, 47 tumba, 48/49 güiro lang/kort, 50 shaker,
 @ 51 claves, 52 cowbell, 53 crash, 54 caixa (snare), 55/56 hihat dicht/open, 57/58 surdo laag/hoog,
-@ 59 tamborim, 60/61 agogô hoog/laag, 62 apito
+@ 59 tamborim, 60/61 agogô hoog/laag, 62 apito, 63 rock-kick (Emerald), 64 rock-snare (Emerald)
 voice_group fu_drumset, 36
 	voice_directsound 60, 64, DirectSoundWaveData_fu_kick, 255, 0, 255, 0
 	voice_directsound 60, 64, DirectSoundWaveData_fu_snare_rg, 255, 0, 255, 60
@@ -31,4 +31,6 @@ voice_group fu_drumset, 36
 	voice_directsound 60, 44, DirectSoundWaveData_fu_agogo_hi, 255, 0, 255, 100
 	voice_directsound 60, 44, DirectSoundWaveData_fu_agogo_lo, 255, 0, 255, 100
 	voice_directsound 60, 64, DirectSoundWaveData_fu_apito, 255, 0, 255, 60
+	voice_directsound_no_resample 60, 64, DirectSoundWaveData_sc88pro_taiko, 255, 0, 255, 0
+	voice_directsound_no_resample 64, 64, DirectSoundWaveData_sd90_solo_snare, 255, 0, 255, 120
 

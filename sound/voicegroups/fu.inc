@@ -1,5 +1,5 @@
 @ Fully Ungrounded: de gedeelde instrumentenset (gegenereerd door tools/grounded/fu_samples.py).
-@ 21 accordeon, 24 nylongitaar, 25 charango, 26 charango-rasgueo (kwintakkoord), 33 bas, 38 808,
+@ 21 accordeon, 24 nylongitaar, 25 charango, 26 charango-rasgueo (kwintakkoord), 29-31 elektrische gitaar, 33 bas, 38 808,
 @ 56 trompet, 57 trombone, 58 tuba, 73 quena, 75 zampona, 78 cuica, 80/82/83 PSG-blokgolven, 81 supersaw,
 @ 121/122 PSG-ruis, 127 drumkit (drumsets/fu.inc).
 voice_group fu
@@ -32,9 +32,9 @@ voice_group fu
 	voice_directsound 60, 0, DirectSoundWaveData_fu_charango_strum, 255, 0, 255, 170  @ 26
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 27
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 28
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 29
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 30
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 31
+	voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_overdrive_guitar, 255, 0, 255, 200  @ 29
+	voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_distortion_guitar_high, 255, 0, 255, 165  @ 30
+	voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_distortion_guitar_low, 255, 0, 255, 165  @ 31
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 32
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_fingered_bass, 255, 253, 0, 149  @ 33
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 34

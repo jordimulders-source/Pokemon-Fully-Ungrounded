@@ -553,6 +553,7 @@
 #define MUS_FU_LA_PAZ                 614 // Fully Ungrounded: schets: La Paz (caporales/saya-fanfare) (tools/grounded/fu_themes.py)
 #define MUS_FU_BENDE                  615 // Fully Ungrounded: schets: reggaeton-bende (tools/grounded/fu_themes.py)
 #define MUS_FU_SAMBA                  616 // Fully Ungrounded: schets: samba/batucada (tools/grounded/fu_themes.py)
+#define MUS_FU_VS_TRIO                617 // Fully Ungrounded: schets: Battle! legendary trio (Kunturay, Pumakay, Yakuray), folk/power metal (tools/grounded/fu_themes.py)
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

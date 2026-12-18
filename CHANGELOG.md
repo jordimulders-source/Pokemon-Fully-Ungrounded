@@ -5170,3 +5170,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1135] - Frame 2 helemaal af (18 dec)
 - Jordi: "Pumakay, Yakuray en Mamallpa zijn goed zo". Hun eigen animaties zijn goedgekeurd (`frame2/af/animids.txt`). Daarmee heeft elke soort een frame 2 en is elke animatie gekozen. Eigen code (gloed, zonneflits, blaadjes, mist, bloemen, baan van de manen, shoryuken met sneeuwvlokken) komt erin zodra de soorten in de ROM zitten.
+
+### [v0.0.1136] - Legendary-trio-thema: schets 1 (18 dec)
+- Muziek weer opgepakt voor het thema van Kunturay, Pumakay en Yakuray: folk/power metal met elektrische gitaar voorop en Andes-fluiten (quena, zampoña) en bombo eronder, 168 bpm, E-mineur. Schets van 30 s: intro van 11,4 s voor de cutscene (wind en quena, ruimte voor de kreet, gitaar van ver, zampoña-hoquetus, C–D–Em-klappen, invliegen) en de hoofdmelodie. Song 617 `MUS_FU_VS_TRIO` (`tools/grounded/fu_themes.py trio`), preview `docs/concept/muziek/previews/fu_vs_trio.mp3`.
+- Gedeelde instrumentenset `fu`: elektrische gitaren op 29 (overdrive-lead), 30/31 (distortion hoog/laag) en rock-kick/-snare op drumnoot 63/64, allemaal vanilla Emerald-samples (geen extra ROM).
+- Jordi's wensen letterlijk in `docs/concept/MUZIEK.md` (Besloten). Trionaam: voorstellen in de chat, nog niet gekozen.
+

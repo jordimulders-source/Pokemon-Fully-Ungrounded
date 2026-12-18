@@ -58,3 +58,16 @@ cavaquinho, 7-snarige baslijn, fluitmelodie · 20 s paradinha (surdo's stil, tam
 26 s virada · 28 s A2: fluit + trompet in tertsen · 44 s C: bateria met trompetriff (gafieira) · 60 s terug naar A.
 **Beoordelen:** de proef uit `docs/concept/MUZIEK.md` (samba op de GBA): klinkt de batucada als een échte bateria of als
 rommel? Welke trommel mist of is te veel? (Agogô en cuíca vallen in de volste stukken soms even weg: stemverdeler.)
+
+## fu_vs_trio.mp3: Battle! legendary trio, schets 1 (617, 18 dec, 168 bpm, E-mineur, 29 s)
+Kunturay, Pumakay en Yakuray: één thema voor alle drie, folk/power metal (richting Tierra Mystica, iets minder power
+metal), gitaar voorop, Andes-fluiten steunen. Alleen intro + hoofdmelodie; het octaaf-hogere laatste refrein komt later.
+0 s intro: wind, quena-roep, bombo als hartslag (de omgeving) · 2,3–3 s ruimte voor de kreet · 2,9 s gitaar van ver
+(aangehouden E) · 5,7 s zampoña-hoquetus links/rechts, palm-mute-gitaar, bombo op elke tel (de Pokémon komt in beeld) ·
+8,6 s drie klappen C–D–Em met quena erboven · 10 s galop + roffel + gitaarloopje omlaag (het invliegen) · 11,4 s
+hoofdmelodie op de overdrive-gitaar met dubbele kick, ritmegitaar en bombo · 17,1 s zampoña-hoquetus eronder ·
+22,9 s quena verdubbelt de gitaar een octaaf hoger · 28,6 s terug naar de hoofdmelodie.
+Instrumenten: Emerald-gitaren (overdrive-lead, distortion hoog/laag), bas, quena, 2 zampoña's, Emerald-kick/-snare,
+bombo, crash, PSG-hihat en -wind. Gemeten: 0 overlopen, piek 82/127, max −7,2 dB.
+**Beoordelen:** klinkt het als folk metal met Andes-fluiten? Melodie pakkend en past hij bij alle drie? Intro-lengte en
+opbouw goed voor de cutscene? Gitaarklank (Gen 3-gitaren) vet genoeg?

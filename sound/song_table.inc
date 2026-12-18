@@ -623,6 +623,7 @@ gSongTable::
 	song mus_fu_la_paz, MUSIC_PLAYER_BGM, 0 @ 614
 	song mus_fu_bende, MUSIC_PLAYER_BGM, 0 @ 615
 	song mus_fu_samba, MUSIC_PLAYER_BGM, 0 @ 616
+	song mus_fu_vs_trio, MUSIC_PLAYER_BGM, 0 @ 617
 
 	.align 2
 dummy_song_header:

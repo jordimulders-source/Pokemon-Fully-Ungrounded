@@ -90,3 +90,6 @@ Basis = ronde 2 (d → g, e → h, f → i). Voller: laag een octaaf eronder + k
 
 `kunturay_ronde3_achter_elkaar.wav` = g, h, i.
 - Les: een gedeelde bouwsteen (`synth.py`) aanpassen kan al gehoorde versies veranderen; na elke wijziging `git status` op de proef-wav's controleren.
+
+### Referentie latere gens (18 dec)
+Jordi: "Hmm ben nog niet tevreden. Laat eens wat cries uit de latere gens horen, zodat ik weet wat er mogelijk is. Bij voorkeur een paar langere". `referentie_latere_gens.wav` (`docs/concept/kreten/`): Yveltal, Lunala, Solgaleo, Dialga, Zacian, Koraidon, Miraidon, Eternatus, Calyrex, Corviknight, Talonflame, Decidueye, Cetitan (1,4–4,0 s, uit de repo).

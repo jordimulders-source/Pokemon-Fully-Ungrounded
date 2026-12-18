@@ -5002,3 +5002,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Jordi: "Kunturay mag epischer en voller, beetje glimmend geluid". Drie varianten op ronde 2: lage laag + kwint, langer en grotere sprong, fonkelende belletjes (`kunturay_g–i.wav`, `kunturay_ronde3_achter_elkaar.wav`); uitleg in `docs/concept/KRETEN.md`.
 - `synth.py`: `adsr` crasht niet meer als aanzet/uitsterven langer zijn dan de toon (gehoorde versies ongewijzigd).
 
+### [v0.0.1099] - Kreten: referentie latere gens (18 dec)
+- Op Jordi's vraag 13 langere kreten uit Gen 4+ (repo) bij elkaar gezet: `docs/concept/kreten/referentie_latere_gens.wav`; lijst in `docs/concept/KRETEN.md`.
+

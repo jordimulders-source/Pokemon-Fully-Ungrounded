@@ -630,6 +630,9 @@ gSongTable::
 	song mus_fu_vs_mamallpa_koper_eind, MUSIC_PLAYER_BGM, 0 @ 621
 	song mus_fu_vs_mamallpa_quena_b, MUSIC_PLAYER_BGM, 0 @ 622
 	song mus_fu_vs_mamallpa_quena_eind, MUSIC_PLAYER_BGM, 0 @ 623
+	song mus_fu_vs_trainer_a, MUSIC_PLAYER_BGM, 0 @ 624
+	song mus_fu_vs_trainer_b, MUSIC_PLAYER_BGM, 0 @ 625
+	song mus_fu_vs_trainer_c, MUSIC_PLAYER_BGM, 0 @ 626
 
 	.align 2
 dummy_song_header:

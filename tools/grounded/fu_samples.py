@@ -355,6 +355,8 @@ def main(only=()):
 # Eén voicegroup `fu` voor alle nummers. Programma's (GM-nummering waar het kan):
 PROGRAMS = {
     0: '\tvoice_keysplit voicegroup_piano_keysplit, keysplit_piano',
+    4: '\tvoice_square_2 60, 0, 0, 0, 2, 4, 1',                     # PSG-lead uit Emerald-gevechten (blokgolf 12,5%)
+    6: '\tvoice_square_2 60, 0, 3, 0, 1, 7, 1',                     # PSG-tegenstem uit Emerald-gevechten (75%)
     21: '\tvoice_keysplit voicegroup_fu_accordion_keysplit, keysplit_fu_s66',
     24: '\tvoice_keysplit voicegroup_fu_nylon_keysplit, keysplit_fu_s58',
     25: '\tvoice_keysplit voicegroup_fu_charango_keysplit, keysplit_fu_s70',
@@ -366,9 +368,12 @@ PROGRAMS = {
     31: '\tvoice_directsound 60, 0, DirectSoundWaveData_sd90_classical_distortion_guitar_low, 255, 0, 255, 165',
     33: '\tvoice_directsound 60, 0, DirectSoundWaveData_sc88pro_fingered_bass, 255, 253, 0, 149',
     38: '\tvoice_directsound 60, 0, DirectSoundWaveData_fu_808, 255, 0, 255, 200',
+    47: '\tvoice_directsound 60, 0, DirectSoundWaveData_sc88pro_timpani, 255, 246, 0, 226',   # vanilla
+    48: '\tvoice_keysplit voicegroup_strings_keysplit, keysplit_strings',                   # vanilla
     56: '\tvoice_keysplit voicegroup_trumpet_keysplit, keysplit_trumpet',
     57: '\tvoice_keysplit voicegroup_fu_trombone_keysplit, keysplit_fu_s61',
     58: '\tvoice_keysplit voicegroup_tuba_keysplit, keysplit_tuba',
+    60: '\tvoice_keysplit voicegroup_french_horn_keysplit, keysplit_french_horn',           # vanilla
     73: '\tvoice_keysplit voicegroup_fu_quena_keysplit, keysplit_fu_s75',
     75: '\tvoice_keysplit voicegroup_fu_zampona_keysplit, keysplit_fu_s73',
     78: '\tvoice_directsound 60, 0, DirectSoundWaveData_fu_cuica, 255, 0, 255, 150',
@@ -414,7 +419,7 @@ DRUM_NAMES = ('36 dembow-kick, 37 dembow-snare, 38 clap, 39 bombo, 40 bombo-aro 
 
 def write_voicegroup():
     lines = ['@ Fully Ungrounded: de gedeelde instrumentenset (gegenereerd door tools/grounded/fu_samples.py).',
-             '@ 21 accordeon, 24 nylongitaar, 25 charango, 26 charango-rasgueo (kwintakkoord), 29-31 elektrische gitaar, 33 bas, 38 808,',
+             '@ 4/6 PSG (Emerald-gevecht), 47 pauken, 48 strijkers, 60 hoorn (vanilla), 21 accordeon, 24 nylongitaar, 25 charango, 26 charango-rasgueo (kwintakkoord), 29-31 elektrische gitaar, 33 bas, 38 808,',
              '@ 56 trompet, 57 trombone, 58 tuba, 73 quena, 75 zampona, 78 cuica, 80/82/83 PSG-blokgolven, 81 supersaw,',
              '@ 121/122 PSG-ruis, 127 drumkit (drumsets/fu.inc).',
              'voice_group fu']

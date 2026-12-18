@@ -77,3 +77,10 @@ Zes varianten: bezetting `sikuri` (alleen zampoña's) / `koper` (+ fanfare) / `q
 B-deel (`_b`) of als korte overgang vlak voor de loop (`_eind`). Tijden: 0 s zampoña-roep alleen · 8 s puls erbij ·
 12 s A hymne · 28 s A2 · 44 s C mysterieus · 60 s warm B-deel (`_b`, loop op 76 s) of A3 tutti + 76 s warme overgang
 (`_eind`, loop op 84 s). Details en Jordi's woorden: `docs/concept/MUZIEK.md` → Battle! Mamallpa.
+## Battle! Trainer, schetsronde 1 (18 dec): fu_vs_trainer_a/b/c.mp3 (songs 624–626)
+Elk ±32 s loop + 2,5 s intro, 65 s opgenomen (de loop gaat dus twee keer rond). Plan en onderzoek:
+`docs/concept/muziek/TRAINER_BATTLE.md`; noten in `tools/grounded/fu_trainer_battle.py`.
+Metingen: 0 overlopen, piek 100–102/127, max. −5,3 tot −5,5 dB, energie boven 4 kHz 0,6–0,9% (niet schel).
+- **A**: D-mineur, 192 bpm: Pokémon-drums mét salsapercussie; B-deel (±16 s) op strijkers.
+- **B**: A-mineur, 188 bpm: puurder salsa, lead en trombones in vraag-antwoord; B = mambo.
+- **C**: F-majeur/mixolydisch, 196 bpm: klassieke Gen 3-drive; B = salsa-break.

@@ -98,7 +98,10 @@ de valse klank), in deze versie geen quena.
 9 s band erbij (C, D), roffel, gitaarloopje · 12 s hoofdmelodie op de gitaar, zampoña's antwoorden in de rusten ·
 24 s herhaling met zampoña's als lange tonen in kwarten eronder · 30 s terug naar de hoofdmelodie.
 Gemeten: 0 overlopen, piek 79/127, max −8,5 dB.
-
+- **v2** (`fu_mamallpa_sikuri_b_v2.mp3`, `fu_mamallpa_sikuri_eind_v2.mp3`): alleen sikuri; zonder synths, natuurlijker
+  gespeeld. Tijden gelijk aan v1.
+- **v3** (`fu_mamallpa_sikuri_b_v3.mp3`, `fu_mamallpa_sikuri_eind_v3.mp3`): zonder crash-bekkens; opbouw met koor vanaf
+  36 s, climax in C (44–60 s, volle puls vanaf 52 s).
 Jordi over v2: "wat je eigenlijk consistent heel vaak met dit soort nummers doet is de melodie laten bepalen door 1 enkel instrument, bijvoorbeeld door een fluitje eerder, nu door een gitaar achtige synth die daardoor helemaal niet meer als gitaar klinkt, waardoor het teveel chiptune is en niet goed een muzikaal nummer, de intro tot aan 12 seconden vind ik wel vet".
 
 ## fu_vs_trio_v3.mp3: Battle! Realm Trio, schets 3 (617, 18 dec, 31 s)

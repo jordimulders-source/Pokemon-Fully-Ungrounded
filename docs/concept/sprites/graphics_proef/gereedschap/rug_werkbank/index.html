@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruggen: Gemini-werkbank</title>
+<meta name="claude:search" content="Werkbank voor rugsprites van Pokémon-soorten: per soort de frontsprite en de Gemini-prompt om te kopiëren, en een plakvak om de Gemini-resultaten terug te zetten. Kaarten per batch met status, notities en voortgangsbalk, in een donkerblauwe band met oranje accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f5fb,#12132a);--card:light-dark(#fff,#1d1f40);--ink:light-dark(#171930,#eceefe);--mut:light-dark(#5b5f80,#a7abd0);--line:light-dark(#d9dcef,#33366a);--band:#2b2d6e;--acc:#f08030;--ok:#2f9e5a;--warn:#c8402f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:20px 16px 14px}
+.w{max-width:1240px;margin:0 auto}
+h1{font:600 clamp(32px,5vw,48px)/1.05 "Pixelify Sans",system-ui,sans-serif;margin:0 0 6px}
+header p{margin:0;color:#c9cbf5;max-width:70ch}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#45478f;margin:14px 0 6px}
+.bar i{display:block}
+.legend{font-size:13px;color:#c9cbf5;display:flex;gap:14px;flex-wrap:wrap}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+nav button{flex:none}
+button,select{font:inherit;font-size:15px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;cursor:pointer}
+button:focus-visible,select:focus-visible,textarea:focus-visible,.drop:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+nav button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+button.p{background:var(--band);color:#fff;border-color:var(--band)}
+main{padding:16px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:12px}
+.c.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.top h2{font:600 22px/1.1 "Pixelify Sans",system-ui,sans-serif;margin:0;flex:1}
+.top small{color:var(--mut)}
+.row{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:12px}
+.fr{display:grid;gap:6px;align-content:start}
+.fr img{width:100%;aspect-ratio:1;image-rendering:pixelated;background:#fff;border:1px solid var(--line);border-radius:8px}
+textarea{width:100%;font:13px/1.45 ui-monospace,Menlo,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;resize:vertical}
+.pr textarea{height:150px}
+.pr{display:grid;gap:6px}
+.none{color:var(--mut);font-size:14px;margin:0}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:12px;display:grid;gap:10px;cursor:pointer}
+.drop.hot{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.drop p{margin:0;font-size:14px;color:var(--mut)}
+.th{display:flex;gap:8px;flex-wrap:wrap}
+.th figure{margin:0;position:relative;width:110px}
+.th img{width:110px;height:110px;object-fit:contain;image-rendering:pixelated;background:#fff;border:1px solid var(--line);border-radius:6px;display:block}
+.th figcaption{font-size:13px;color:var(--mut)}
+.th button{position:absolute;top:4px;right:4px;min-height:32px;padding:0 8px;font-size:13px}
+.lbl{font-size:13px;font-weight:600;margin:0}
+.st-open{color:var(--mut)}.st-af{color:var(--ok)}.st-lastig{color:var(--warn)}
+#msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--band);color:#fff;padding:10px 16px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+#msg.s{opacity:1}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.fr img{max-width:200px}}
+@media(prefers-reduced-motion:reduce){#msg{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Ruggen</h1>
+<p>Per soort: kopieer de front en de prompt naar Gemini, en plak de resultaten terug in het vak van die soort (Ctrl+V na een klik op het vak, slepen, of kiezen). Claude leest ze hier uit.</p>
+<div class="bar" id="bar"></div>
+<div class="legend" id="leg"></div>
+</div></header>
+<nav><div class="w" id="nav"></div></nav>
+<main><div class="w"><div class="grid" id="grid"><p class="none">Laden…</p></div></div></main>
+<div id="msg" role="status"></div>
+<script>
+{
+const ST={open:'open',bezig:'resultaten binnen',af:'af',lastig:'lastig'};
+const COL={af:'var(--ok)',bezig:'var(--acc)',lastig:'var(--warn)',open:'#45478f'};
+let D=[],S={},db=null,assets=null,active=null,filt=location.hash.slice(1)||'';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const msg=t=>{const m=$('#msg');m.textContent=t;m.classList.add('s');clearTimeout(msg.t);msg.t=setTimeout(()=>m.classList.remove('s'),2200)};
+const st=k=>S[k]||{};
+const status=o=>st(o.k).status||(o.b===1?'af':(st(o.k).results||[]).length?'bezig':'open');
+
+function nav(){
+  const bs=[...new Set(D.map(o=>o.b))].sort((a,b)=>a-b);
+  const it=[['','Alles'],...bs.map(b=>[b?'batch-'+String(b).padStart(2,'0'):'zonder-prompt',b?'Batch '+String(b).padStart(2,'0'):'Zonder prompt']),['lastig','Lastig']];
+  $('#nav').innerHTML=it.map(([h,t])=>`<button data-h="${h}" aria-pressed="${h===filt}">${t}</button>`).join('');
+}
+function shown(){
+  if(!filt)return D;
+  if(filt==='lastig')return D.filter(o=>status(o)==='lastig');
+  if(filt==='zonder-prompt')return D.filter(o=>!o.b);
+  const n=+filt.replace('batch-','');return D.filter(o=>o.b===n);
+}
+function prog(){
+  const c={af:0,bezig:0,lastig:0,open:0};D.forEach(o=>c[status(o)]++);
+  $('#bar').innerHTML=Object.keys(COL).map(k=>`<i style="width:${c[k]/D.length*100}%;background:${COL[k]}"></i>`).join('');
+  $('#leg').innerHTML=Object.keys(COL).map(k=>`<span>${ST[k]}: ${c[k]}</span>`).join('')+`<span>totaal ${D.length}</span>`;
+}
+function thumbs(o){
+  const s=st(o.k),r=s.results||[],c=s.claude||[];
+  return (r.length?`<p class="lbl">Gemini-resultaten (${r.length})</p><div class="th">${r.map((x,i)=>`<figure><img src="/_blob/${esc(x.id)}" alt="Resultaat ${i+1} van ${esc(o.n)}"><figcaption>p${i+1}</figcaption><button data-del="${i}" aria-label="Verwijder p${i+1}">✕</button></figure>`).join('')}</div>`:'')+
+   (c.length?`<p class="lbl">Verwerkt door Claude</p><div class="th">${c.map((x,i)=>`<figure><img src="/_blob/${esc(x.id)}" alt="Verwerkte rug ${i+1}"><figcaption>${esc(x.label||'v'+(i+1))}</figcaption></figure>`).join('')}</div>`:'');
+}
+function card(o){
+  const s=st(o.k),stt=status(o);
+  return `<article class="c" data-k="${o.k}" id="k-${o.k}">
+  <div class="top"><h2>${esc(o.n)}</h2><small>${o.b?'batch '+String(o.b).padStart(2,'0'):'nog geen prompt'}</small>
+  <select data-st aria-label="Status ${esc(o.n)}">${Object.keys(ST).map(k=>`<option value="${k}" ${k===stt?'selected':''}>${ST[k]}</option>`).join('')}</select></div>
+  <div class="row"><div class="fr"><img src="f/${o.k}.png" alt="Front van ${esc(o.n)}"><button class="p" data-ci>Kopieer front</button></div>
+  <div class="pr">${o.p?`<textarea readonly aria-label="Prompt ${esc(o.n)}">${esc(o.p)}</textarea><button class="p" data-cp>Kopieer prompt</button>`:'<p class="none">Prompt volgt (Claude schrijft hem nog).</p>'}</div></div>
+  <div class="drop" tabindex="0" data-drop><p>Klik hier en plak (Ctrl+V), sleep afbeeldingen hierheen of <u>kies bestanden</u>.</p><input type="file" accept="image/*" multiple hidden>
+  <div data-th>${thumbs(o)}</div></div>
+  <textarea data-note rows="2" placeholder="Notitie voor Claude (optioneel)" aria-label="Notitie ${esc(o.n)}">${esc(s.note||'')}</textarea>
+  </article>`;
+}
+function render(){nav();prog();const l=shown();$('#grid').innerHTML=l.length?l.map(card).join(''):'<p class="none">Niets in deze lijst.</p>'}
+function patch(k){const el=document.getElementById('k-'+k),o=D.find(x=>x.k===k);if(!el)return;el.querySelector('[data-th]').innerHTML=thumbs(o);el.querySelector('[data-st]').value=status(o);const n=el.querySelector('[data-note]');if(document.activeElement!==n)n.value=st(k).note||'';prog()}
+
+async function save(k,ch){
+  if(!db){msg('Opslaan werkt hier niet (niet ingelogd?)');return}
+  S[k]={...st(k),...ch,updated:new Date().toLocaleString('nl-NL')};patch(k);
+  try{await db.doc('rug/'+k).set(S[k])}catch(e){msg('Opslaan mislukt: '+e.message)}
+}
+async function upload(k,files){
+  files=[...files].filter(f=>f.type.startsWith('image/'));
+  if(!files.length)return;
+  if(!assets){msg('Uploaden werkt hier niet');return}
+  msg('Uploaden…');
+  const r=[...(st(k).results||[])];
+  for(const f of files){try{const a=await assets.upload(f);r.push({id:a.id,at:new Date().toLocaleString('nl-NL')})}catch(e){msg('Upload mislukt: '+e.message);return}}
+  await save(k,{results:r,status:st(k).status&&st(k).status!=='open'?st(k).status:'bezig'});
+  msg(files.length+' afbeelding(en) bij '+D.find(o=>o.k===k).n);
+}
+function setActive(el){document.querySelectorAll('.c.on').forEach(c=>c.classList.remove('on'));active=el?.dataset.k||null;el?.classList.add('on')}
+
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button,[data-drop]');if(!b)return;
+  if(b.dataset.h!==undefined){filt=b.dataset.h;history.replaceState(null,'',filt?'#'+filt:location.pathname);render();return}
+  const c=b.closest('.c');if(!c)return;const k=c.dataset.k,o=D.find(x=>x.k===k);
+  if(b.hasAttribute('data-cp')){try{await navigator.clipboard.writeText(o.p);msg('Prompt gekopieerd')}catch{c.querySelector('.pr textarea').select();msg('Kopiëren geweigerd: tekst is geselecteerd, druk Ctrl+C')}return}
+  if(b.hasAttribute('data-ci')){try{const bl=await (await fetch('f/'+k+'.png')).blob();await navigator.clipboard.write([new ClipboardItem({'image/png':bl})]);msg('Front gekopieerd')}catch{msg('Kopiëren geweigerd: rechtsklik op de afbeelding → Afbeelding kopiëren')}return}
+  if(b.dataset.del!==undefined){e.stopPropagation();const r=[...(st(k).results||[])];r.splice(+b.dataset.del,1);await save(k,{results:r});return}
+  if(b.hasAttribute('data-drop')){setActive(c);if(e.target.closest('u'))b.querySelector('input').click()}
+});
+document.addEventListener('focusin',e=>{const c=e.target.closest('.c');if(c&&e.target.closest('[data-drop]'))setActive(c)});
+document.addEventListener('change',e=>{
+  const c=e.target.closest('.c');if(!c)return;const k=c.dataset.k;
+  if(e.target.matches('[data-st]'))save(k,{status:e.target.value});
+  else if(e.target.matches('[data-note]'))save(k,{note:e.target.value});
+  else if(e.target.type==='file'){upload(k,e.target.files);e.target.value=''}
+});
+document.addEventListener('paste',e=>{
+  if(e.target.closest('textarea'))return;
+  const f=[...(e.clipboardData?.files||[])];if(!f.length)return;
+  if(!active){msg('Klik eerst op het plakvak van een soort');return}
+  e.preventDefault();upload(active,f);
+});
+for(const t of['dragover','dragenter'])document.addEventListener(t,e=>{const d=e.target.closest('[data-drop]');if(d){e.preventDefault();d.classList.add('hot')}});
+document.addEventListener('dragleave',e=>e.target.closest('[data-drop]')?.classList.remove('hot'));
+document.addEventListener('drop',e=>{const d=e.target.closest('[data-drop]');if(!d)return;e.preventDefault();d.classList.remove('hot');const c=d.closest('.c');setActive(c);upload(c.dataset.k,e.dataTransfer.files)});
+addEventListener('hashchange',()=>{filt=location.hash.slice(1);render()});
+
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;render()}).catch(()=>$('#grid').innerHTML='<p class="none">Kon de soortenlijst niet laden.</p>');
+(async()=>{
+  const u=window.claude?.use;if(!u)return;
+  [db,assets]=await Promise.all([u('db'),u('assets')]);
+  if(!db){msg('Opslaan niet beschikbaar');return}
+  const t=setTimeout(()=>msg('Opgeslagen gegevens laden duurt lang…'),10000);
+  db.collection('rug').onSnapshot(q=>{clearTimeout(t);q.docs.forEach(s=>{S[s.id]=s.data()});if(D.length){prog();D.forEach(o=>patch(o.k))}},e=>{clearTimeout(t);msg('Laden mislukt: '+e.message)});
+})();
+}
+</script>
+</body>
+</html>

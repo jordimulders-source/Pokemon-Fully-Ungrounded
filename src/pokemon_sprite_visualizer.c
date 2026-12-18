@@ -188,6 +188,9 @@ const u8 gBackAnimNames[][23 + 1] =
     [BACK_ANIM_SHAKE_GLOW_GREEN]        = _("SHAKE GLOW GREEN"),
     [BACK_ANIM_SHAKE_GLOW_BLUE]         = _("SHAKE GLOW BLUE"),
     [BACK_ANIM_FU_KUNTURAY]             = _("FU KUNTURAY"),
+    [BACK_ANIM_FU_PUMAKAY]         = _("FU PUMAKAY"),
+    [BACK_ANIM_FU_YAKURAY]         = _("FU YAKURAY"),
+    [BACK_ANIM_FU_MAMALLPA]        = _("FU MAMALLPA"),
 };
 const u8 gFrontAnimNames[][34] =
 {

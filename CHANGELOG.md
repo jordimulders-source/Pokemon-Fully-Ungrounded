@@ -5097,3 +5097,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1117] - Frame 2: Capybarrel, Hornlet, Impalar, Kudoro, Yetitowel, Stinkling, Hoatoxin, Skinguin goedgekeurd (18 dec)
 - Gemini-frame 2's omgezet in `frame2/gemini/batch_06/` (Skinguin herkend door vergelijking met alle fronts). Capybarrel, Hornlet, Impalar en Kudoro zijn subtiel (alleen de mond).
 - Goedgekeurd (Jordi: "Alle acht goedgekeurd"); naar `frame2/af/`. Stand: 31 van de 54 af, 23 open.
+
+### [v0.0.1118] - Frame 2: nieuwe prompt Alphyena (18 dec)
+- Jordi: "Alphyena wil ik een prompt waar die op beide voorpoten staat en een typische hyena giechel doet qua gelaat". Prompt in `pakketten/FRAME2_GEMINI.md` herschreven.
+- PLAN.md: Capybarrel, Hornlet, Impalar en Kudoro (subtiel) later eventueel meer beweging (Jordi: "Kunnen altijd nog in de toekomst aangepast worden").

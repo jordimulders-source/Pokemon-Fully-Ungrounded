@@ -2141,6 +2141,8 @@ FEATURE_FLAG_ASSERT(I_EXP_SHARE_FLAG, YouNeedToSetTheExpShareFlagToAnUnusedFlag)
 
 static bool32 BattleTypeAllowsExp(void)
 {
+    if (BATTLE_SIM) // Fully Ungrounded: in de battle sim krijgt niemand EXP (teams blijven zoals gebouwd)
+        return FALSE;
     if (RECORDED_WILD_BATTLE)
         return TRUE;
     else if (gBattleTypeFlags &
@@ -4130,6 +4132,18 @@ static void Cmd_getmoneyreward(void)
 
     u32 money;
     u8 sPartyLevel = 1;
+
+    if (BATTLE_SIM) // battle sim: geen geld winnen of verliezen, geen geldtekst bij winst
+    {
+        if (gBattleOutcome == B_OUTCOME_WON)
+        {
+            gBattlescriptCurrInstr = BattleScript_PayDayMoneyAndPickUpItems;
+            return;
+        }
+        PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff1, 5, 0);
+        gBattlescriptCurrInstr = cmd->nextInstr;
+        return;
+    }
 
     if (gBattleOutcome == B_OUTCOME_WON)
     {
@@ -10528,7 +10542,7 @@ void BS_JumpIfNoWhiteOut(void)
 {
     NATIVE_ARGS(const u8 *jumpInstr);
 
-    if (FlagGet(B_FLAG_NO_WHITEOUT))
+    if (BATTLE_SIM || FlagGet(B_FLAG_NO_WHITEOUT)) // battle sim: geen geld- en whiteouttekst
         gBattlescriptCurrInstr = cmd->jumpInstr;
     else
         gBattlescriptCurrInstr = cmd->nextInstr;

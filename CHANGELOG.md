@@ -5223,3 +5223,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1145] - Trionaam: Realm Trio (18 dec)
 - Jordi kiest "Realm Trio" voor Kunturay, Pumakay en Yakuray (Mamallpa los). In NAMEN.md (Groepsnamen), POKEMON.md en de Stand van zaken.
+
+### [v0.0.1146] - Realm Trio-thema: schets 2 + quena zonder vibrato (18 dec)
+- Jordi over schets 1: "Het is niet mooi. Ik hoor er geen andes in. De fluiten zijn vals en het deuntje klinkt best wel vergelijkbaar met alles uit ungrounded".
+- Oorzaak vals gemeten: de quena-sample (FluidR3-dwarsfluit + shakuhachi) had ingebouwde vibrato van ±10–14 cent. Nieuwe quena op de panfluitklank (±2 cent). Dit verandert ook de quena in Altiplano, Wild gevecht, La Paz en de Mamallpa-schetsen.
+- Schets 2 (`fu_themes.py trio`, song 617): melodie E-mineur-pentatonisch met huayno-frasering, akkoorden alleen uit natuurlijk mineur, charango-rasgueo, bombo legüero, chajchas, zampoña's in kwarten (sikuri), minder power metal; fluiten verdubbelen de gitaar niet meer. Previews `fu_vs_trio_v1.mp3` en `fu_vs_trio_v2.mp3`.
+

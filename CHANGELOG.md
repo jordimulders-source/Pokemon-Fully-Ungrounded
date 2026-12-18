@@ -5082,3 +5082,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Gemini-resultaten van de nieuwe prompts (beweging door het hele lijf) omgezet in `frame2/gemini/batch_03/`.
 - Princadee: oog en het stuk boven het oog uit frame 1 teruggezet, 1 rij lager zoals de kop (Jordi: "Princadee heeft een ander oog"; "kan je de onderkant van de kuif ook fixen?" / "Dus boven het oog dat stuk"); `oog_princadee.py`.
 - Goedgekeurd (Jordi: "Alle drie goedgekeurd"); naar `frame2/af/`. Stand: 15 van de 54 Gemini-soorten af, 39 open.
+
+### [v0.0.1114] - Frame 2: nieuwe prompts Impyre en Blasphlamous (18 dec)
+- Jordi: "De eerste mag wat meer voorover gebogen, zodat het lijkt alsof die een sprongetje maakt. Blasphlamous speelt met de vlam in zijn hand en zweeft op en neer". Beide prompts in `pakketten/FRAME2_GEMINI.md` herschreven.

@@ -172,7 +172,7 @@ Plain white background, no ground, no shadow, no effects, no text.
 ```
 Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
 
-Change only the pose, as a second animation frame of a Pokémon battle sprite: the mouth is open in a laugh and one arm is raised. The legs and the tail stay exactly where they are.
+Change the whole pose, as a second animation frame of a Pokémon battle sprite, with clear movement through the entire body: the creature bends further forward, as if it makes a little hop. The pose must look clearly different from the original.
 
 Plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -181,7 +181,7 @@ Plain white background, no ground, no shadow, no effects, no text.
 ```
 Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
 
-Change only the pose, as a second animation frame of a Pokémon battle sprite: the mouth is open and the raised hand holding a small flame lifts higher. The legs and the tail stay exactly where they are.
+Change the pose, as a second animation frame of a Pokémon battle sprite: the creature plays with the flame in its hand, and its whole body floats a little higher on the canvas. The pose must look clearly different from the original.
 
 Plain white background, no ground, no shadow, no effects, no text.
 ```

@@ -110,3 +110,42 @@ PSG alleen als zachte kleur (arpeggio, terts onder de melodie), nooit als lead. 
 kleurspoor: **A** percussie (conga's op de offbeats, bongó-opmaten, shaker), **B** Andes (zachte charango-slagen op
 de offbeats, bombo onder de kick), **C** latin rock (gedempte gitaarslagen in 8en).
 Metingen: 0 overlopen, piek 93–99/127, RMS ±2300 (-V086), energie boven 4 kHz 0,4%.
+
+## 9. Feedback Jordi op ronde 2 (18 dec)
+"Elk nummer dat je maakt blijft telkens hetzelfde doen, 1 toon die de hele melodie bepaalt en continu aanwezig is. Dat
+is niet zo bij andere battle themes, zelfs niet in red blue, waar die een beetje op en neer gaat. Johto is bijv wel 1
+synth geluid, maar het klinkt bijna alsof die door een keyboard gespeeld is, met meerdere tempowisselingen op de
+achtergrond. in de hoenn battle theme, zijn er de hoorns die 1 melodie spelen, maar die worden telkens ondersteund door
+een lekkere percussie, 1 andere melodie op de achtergrond en op momenten zelfs keyboards, een baslijn, wat jij doet
+vanaf 5 seconden is telkens 1 dominante lijn aan geluid, met wat lichte percussie, dan stopt die, de volgende dominante
+lijn met wat lichte percussie, dat maakt het heel erg budget"
+- Gemeten in `mus_vs_trainer` (per 4 maten): steeds 5–7 sporen tegelijk actief. Twee melodiesporen samen (71% dezelfde
+  aanslagen, meestal octaaf of kwart/kwint uit elkaar); bas altijd 8 noten per maat (grondtoon-kwint, schuift chromatisch
+  mee, ook naar bII); pauken ±2,5 slagen per maat als ritmische percussie; PSG-sporen als tweede lijn of aangehouden
+  akkoordpad; orgel/piano op momenten.
+- Ronde 3: de textuur moet in elke maat gelaagd zijn (melodie + tweede melodie op de achtergrond + bas + volle percussie
+  met pauken, en op momenten keyboards), niet één lijn na de andere.
+- Aanvulling Jordi: "en in de moderne games zijn het gewoon meerdere instrumenten die samen een melodie spelen, vaak een
+  gitaar of complexe synth ondersteund door bijv xylofoon, drums etc"
+- En daarna: "nou dat hoeft niet eens per se, gezien je met gen 3 geluiden werkt". Ronde 3 volgt dus de Hoenn-opbouw
+  zoals Jordi die beschreef: hoorns op de melodie, tegelijk een tweede melodie op de achtergrond, baslijn, volle
+  percussie met pauken, op momenten keyboards.
+- En: "dan heb je meer aan mijn gen 1 t/m 3 feedback, tenzij dat echt niet lukt, dan moeten we gaan samplen".
+  Ronde 3 dus: melodie die op en neer beweegt (Red/Blue), keyboardachtig spel met ritmewisselingen eronder (Johto),
+  Hoenn-opbouw (hoorns, tweede melodie, keyboards, baslijn, lekkere percussie). Lukt het niet met Gen 3-klanken: melden,
+  dan samplen.
+
+## 10. Ronde 3 (18 dec): gelaagd (songs 624–626, zelfde bestand en melodie als ronde 2, nieuw arrangement)
+In elke maat klinken tegelijk (gecontroleerd: geen maat met minder dan 6 actieve lagen):
+| Laag | A (16 maten) | B (8, lyrisch) | C (8, opbouw) |
+|---|---|---|---|
+| Melodie | trompet + hoorn (octaaf lager); beweegt op en neer (opmaten, omspelingen) | strijkers | koper vraagt (trompet + hoorn) |
+| Tweede melodie | strijkers, eigen ritme, beweegt waar de melodie aanhoudt | hoorn | strijkers + orgel antwoorden |
+| Keyboards | orgel op momenten (A2 offbeats, A4 gesyncopeerd) | piano-arpeggio in 8en | orgelstoten |
+| Bas | 8en grondtoon-kwint-octaaf, naderingsnoot naar het volgende akkoord | kwarten/8en, lopend | 8en |
+| Percussie | kick, snare met ghost notes, pauken als ritme, tom-fills elke 4 maten, crash, hihat | halve tijd + pauk | als A |
+| PSG | arpeggio in 16en + aangehouden akkoordpad | idem, zachter | idem |
+Kleuren als ronde 2: A percussie (conga's, bongó; shaker = PSG-hihat), B Andes (charango + bombo), C latin rock.
+Elk instrument een eigen spoor (geen programmawissels). Metingen: 0 overlopen, piek 85–91/127, RMS ±2700 (-V076).
+Hoofdpartijen 0% wegvallende noten; orgel/kleur 3–12% in de volste maten. Volume -V076 (ronde 2: -V086).
+Vanilla tom (117) toegevoegd aan de `fu`-set voor de fills.

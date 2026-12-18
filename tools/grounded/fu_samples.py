@@ -360,6 +360,7 @@ PROGRAMS = {
     0: '\tvoice_keysplit voicegroup_piano_keysplit, keysplit_piano',
     4: '\tvoice_square_2 60, 0, 0, 0, 2, 4, 1',                     # PSG-lead uit Emerald-gevechten (blokgolf 12,5%)
     6: '\tvoice_square_2 60, 0, 3, 0, 1, 7, 1',                     # PSG-tegenstem uit Emerald-gevechten (75%)
+    117: '\tvoice_directsound 60, 0, DirectSoundWaveData_unused_sc55_tom, 255, 210, 77, 204',   # tom (vanilla, melodisch: fills)
     17: '\tvoice_directsound 60, 0, DirectSoundWaveData_sc88pro_organ2, 255, 0, 255, 127',   # vanilla orgel (Emerald-gevecht)
     21: '\tvoice_keysplit voicegroup_fu_accordion_keysplit, keysplit_fu_s66',
     24: '\tvoice_keysplit voicegroup_fu_nylon_keysplit, keysplit_fu_s58',
@@ -427,7 +428,7 @@ DRUM_NAMES = ('36 dembow-kick, 37 dembow-snare, 38 clap, 39 bombo, 40 bombo-aro 
 
 def write_voicegroup():
     lines = ['@ Fully Ungrounded: de gedeelde instrumentenset (gegenereerd door tools/grounded/fu_samples.py).',
-             '@ 4/6 PSG (Emerald-gevecht), 17 orgel, 47 pauken, 48 strijkers, 52 koor, 60 hoorn (vanilla), 21 accordeon, 24 nylongitaar, 25 charango, 26 charango-rasgueo (kwintakkoord), 29-31 elektrische gitaar, 33 bas, 38 808,',
+             '@ 4/6 PSG (Emerald-gevecht), 17 orgel, 47 pauken, 117 tom, 48 strijkers, 52 koor, 60 hoorn (vanilla), 21 accordeon, 24 nylongitaar, 25 charango, 26 charango-rasgueo (kwintakkoord), 29-31 elektrische gitaar, 33 bas, 38 808,',
              '@ 56 trompet, 57 trombone, 58 tuba, 73 quena, 75 zampona, 78 cuica, 80/82/83 PSG-blokgolven, 81 supersaw,',
              '@ 121/122 PSG-ruis, 127 drumkit (drumsets/fu.inc).',
              'voice_group fu']

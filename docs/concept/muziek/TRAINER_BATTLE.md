@@ -79,3 +79,34 @@ montuno, conga-tumbao, clave 2-3, campana, shaker op PSG-ruis. Elk: 2 maten intr
 | C (626) | F-majeur/mixolydisch + bII (Gb) | 196 | klassiek Gen 3: bas in 8en + PSG-arpeggio's in A; B = salsa-break (montuno, conga's, clave), dan strijkers |
 - Vanilla-instrumenten toegevoegd aan de `fu`-set (geen extra ROM-ruimte): 4/6 PSG (Emerald-gevecht), 47 pauken,
   48 strijkers, 60 hoorn.
+
+## 7. Feedback Jordi op ronde 1 (18 dec)
+"ik vind eigenlijk geen enkele goed. Je doet eigenlijk consistent nummers maken waar 1 toon vrijwel de hele melodie
+bepaalt waardoor het heel eentonig en chiptune achtig klinkt, de salsa variant klinkt vrijwel volledig als Keccles zn
+theme, dus dat moeten we niet doen"
+- Alle drie afgekeurd. Salsa valt af (te dicht bij Battle! Keccles).
+- Gemeten wat vanilla anders doet: de twee melodiesporen van Emerald-trainer **wisselen elke 4–8 maten van
+  instrument** (spoor 1: orgel → strijkers → pauken → hoorn → orgel; spoor 2: orgel → hoorn → trompet → strijkers →
+  orgel → piano → hoorn), en de twee sporen spelen de melodie tegelijk in **verschillende klanken** (orgel + hoorn,
+  strijkers + trompet). Gym leader idem (strijkers, trompet, hoorn, piano wisselen af); FRLG-trainer wisselt orgel,
+  gitaar, accordeon, trompet. Onze schetsen hadden de hele melodie op één klank (trompet + blokgolf).
+- Jordi op de vraag of hij één klank bedoelt: "precies wat jij nu zegt hierboven". Latijnse kleur: "maak een paar
+  variaties, het moet heel licht zijn, zodat het wel een battle theme achtig iets blijft".
+
+## 8. Ronde 2 (18 dec): één nieuw nummer in drie lichte kleuren (songs 624–626, zelfde bestand)
+Nieuwe melodie, E-mineur met bII (F), 192 bpm. Intro 4 maten, A 16 (vier frasen), B 8 (lyrisch, halve tijd), C 8
+(koper vraagt, strijkers + orgel antwoorden, chromatische loop terug). Loop 40 s, intro 5 s.
+**Melodie wisselt elke frase van klank en ligt steeds in twee instrumenten tegelijk:**
+| Frase | Melodie | Tweede klank | Tegenstem |
+|---|---|---|---|
+| A1 | strijkers | hoorn (octaaf lager) | – |
+| A2 | orgel | trompet (octaaf lager) | hoorn |
+| A3 | trompet | strijkers (unisono) | trombone |
+| A4 | strijkers | orgel (unisono) | koperstoten |
+| B1 | piano | strijkers (octaaf lager) | – |
+| B2 | orgel | hoorn (octaaf lager) | trombone |
+| C | trompet + trombone (vraag) | strijkers + orgel (antwoord) | – |
+PSG alleen als zachte kleur (arpeggio, terts onder de melodie), nooit als lead. Varianten verschillen alleen in het
+kleurspoor: **A** percussie (conga's op de offbeats, bongó-opmaten, shaker), **B** Andes (zachte charango-slagen op
+de offbeats, bombo onder de kick), **C** latin rock (gedempte gitaarslagen in 8en).
+Metingen: 0 overlopen, piek 93–99/127, RMS ±2300 (-V086), energie boven 4 kHz 0,4%.

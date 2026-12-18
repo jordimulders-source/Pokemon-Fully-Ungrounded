@@ -84,3 +84,8 @@ Metingen: 0 overlopen, piek 100–102/127, max. −5,3 tot −5,5 dB, energie bo
 - **A**: D-mineur, 192 bpm: Pokémon-drums mét salsapercussie; B-deel (±16 s) op strijkers.
 - **B**: A-mineur, 188 bpm: puurder salsa, lead en trombones in vraag-antwoord; B = mambo.
 - **C**: F-majeur/mixolydisch, 196 bpm: klassieke Gen 3-drive; B = salsa-break.
+
+## Battle! Trainer, ronde 2 (18 dec): fu_vs_trainer_a/b/c.mp3 (vervangen ronde 1)
+Eén nieuw nummer, 90 s opgenomen (5 s intro + 40 s loop, ruim twee keer rond). De melodie wisselt elke frase van
+instrument (strijkers, orgel, trompet, hoorn, piano). De varianten verschillen alleen in de lichte kleur:
+**A** percussie, **B** Andes (charango + bombo), **C** latin rock (gitaar). Details: `docs/concept/muziek/TRAINER_BATTLE.md` §8.

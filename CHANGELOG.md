@@ -5217,3 +5217,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Onderzoek in `docs/concept/muziek/TRAINER_BATTLE.md`: gemeten aan de vanilla-MIDI's (Emerald-trainer 198 bpm, intro 10 maten, loop 64 maten ±78 s, bas in doorlopende 8en, melodie maar ±0,7 aanslag per tel = halve tijd; alles rond C met bII), kenmerken per generatie, eisen om het nummer na honderden gevechten nog leuk te vinden.
 - Drie schetsen (`tools/grounded/fu_trainer_battle.py`, songs 624–626 `MUS_FU_VS_TRAINER_A/B/C`, previews `docs/concept/muziek/previews/fu_vs_trainer_*.mp3`): A D-mineur 192 bpm (Pokémon-drums + salsapercussie), B A-mineur 188 bpm (puurder salsa, mambo), C F-majeur 196 bpm (Gen 3-drive, salsa-break).
 - Gedeelde set `fu`: vanilla hoorn (60), strijkers (48), pauken (47) en de Emerald-PSG-blokgolven (4, 6) erbij (geen extra ruimte).
+
+### [v0.0.1153] - Battle! Trainer ronde 2 (18 dec)
+- Jordi over ronde 1: "ik vind eigenlijk geen enkele goed. Je doet eigenlijk consistent nummers maken waar 1 toon vrijwel de hele melodie bepaalt waardoor het heel eentonig en chiptune achtig klinkt, de salsa variant klinkt vrijwel volledig als Keccles zn theme, dus dat moeten we niet doen". Latijnse kleur: "maak een paar variaties, het moet heel licht zijn, zodat het wel een battle theme achtig iets blijft".
+- Gemeten: in `mus_vs_trainer` wisselen de twee melodiesporen elke 4–8 maten van instrument en spelen ze de melodie in twee klanken tegelijk (les in `docs/lessen/MUZIEK.md`).
+- Ronde 2 (`tools/grounded/fu_trainer_battle.py`, songs 624–626, previews `docs/concept/muziek/previews/fu_vs_trainer_*.mp3`): één nieuw nummer (E-mineur + bII, 192 bpm, 40 s loop), melodie per frase op strijkers/orgel/trompet/hoorn/piano, in drie lichte kleuren: A percussie, B Andes (charango + bombo), C latin rock (gitaar).
+- Vanilla orgel (17) toegevoegd aan de `fu`-set.

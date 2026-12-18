@@ -2,6 +2,10 @@
 
 Bron en voorbeeld: Gnome-lijn (18 dec), `docs/concept/cries/README.md` (alle rondes + Jordi letterlijk), script `tools/grounded/fu_cries.py` (`r4()`–`r6()` = de goedgekeurde aanpak).
 
+## Kern (Jordi, 18 dec)
+- **Het geluid van de inspiratie namaken, overdreven:** "wat pokemon doet is vaak een beetje geluiden namaken als de inspiratie. Bijvoorbeeld, meowscarada is een soort kat, dus heeft een soort overdreven miauwwwww, quaquaval heeft een aantal kwak achtige geluiden met wat gespetter". Eerst uitzoeken hoe het echte dier klinkt; de synthese (eigen klankbron per soort, r2-bouwstenen in `fu_cries_starters.py`) is goed: "De manier waarop je de geluiden genereert is goed".
+- Type-effecten niet laten overheersen: Curiqui r2 klonk "bijna materiaal achtig hoe space-achtig", meer iets voor de Sputnot-lijn.
+
 ## Wat werkt (goedgekeurd)
 - **Synth-motiefje, geen stem:** een kort melodietje per soort (Gnomini "bwo-HUP!" = laag-hoog hupje). Pulsgolf met pulsbreedte-modulatie, snelle toonbuiging bij de aanzet, lichte grom (AM ±30 Hz), octaaf eronder, twee iets ontstemde lagen; de "klinker" zit in het toonverloop, niet in formanten.
 - **Helder filteren** (±3,5 kHz, `helder=True`); ±1,9 kHz was "te dof".

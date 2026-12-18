@@ -5374,3 +5374,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1173] - Cries starters, ronde 2: elke soort een eigen klankbron (18 dec)
 - Jordi over r1: "allemaal slecht ... waardoor vrijwel elke cry hetzelfde klinkt". Ronde 2 in `docs/concept/cries/starters/r2/` (`r2`-functies in `tools/grounded/fu_cries_starters.py`): per soort een eigen bron (wah-zaag, balk met rasp, koper-FM, piepjes, snuif + squeal, purr-snauw, fluit-hoot, ringmod-woo, hinnik-trilling). Les in `docs/lessen/CRIES.md`.
+
+### [v0.0.1174] - Cries starters, ronde 3: het geluid van het dier (18 dec)
+- Jordi: "wat pokemon doet is vaak een beetje geluiden namaken als de inspiratie" (les bovenaan `docs/lessen/CRIES.md`). Ronde 3 in `docs/concept/cries/starters/r3/` met Jordi's punten per soort (`docs/concept/cries/README.md`); Moonkey ongewijzigd.

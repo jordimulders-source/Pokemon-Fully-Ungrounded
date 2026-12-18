@@ -287,11 +287,143 @@ SOORTEN2 = [('palpaca', palpaca2), ('llamauler', llamauler2), ('cholucha', cholu
             ('bandolingo', bandolingo2), ('coathief', coathief2), ('vigiloot', vigiloot2),
             ('nocticue', nocticue2), ('moonkey', moonkey2), ('curiqui', curiqui2)]
 
+# ======================= ronde 3: het geluid van het echte dier, overdreven =======================
+# Jordi: "wat pokemon doet is vaak een beetje geluiden namaken als de inspiratie" (Meowscarada = overdreven miauw).
+
+def wah_saw(n, f, wah, q=8, det=1.004):
+    x = saw(phase(f)) + 0.5 * saw(phase(f * det))
+    return reso(x, wah, q=q)
+
+# Palpaca: alpaca-hum ("mmm?") met een licht rare, wiebelende piep erachter; lager dan r2.
+def palpaca3():
+    n = int(0.7 * SR); t = np.arange(n) / SR
+    f = curve([(0, 380), (0.3, 410), (0.55, 400), (0.7, 640), (0.85, 600), (1, 540)], n)
+    f = f * (1 + 0.035 * np.sin(2 * np.pi * 11 * t) * curve([(0, 0), (0.6, 0), (0.75, 1), (1, 1)], n))  # rare wiebel
+    x = wah_saw(n, f, curve([(0, 700), (0.5, 900), (0.72, 2000), (1, 1600)], n))
+    x *= env([(0, 0), (0.1, 0.6), (0.55, 0.65), (0.66, 0.3), (0.72, 1), (1, 0)], n)
+    return eind(x)
+
+# Llamauler: zelfde toonhoogte als r2, maar lama-'lach': herhaalde balkstootjes mwa-ha-ha-ha.
+def balk(L, f0, f1):
+    n = int(L * SR); t = np.arange(n) / SR
+    f = curve([(0, f0), (0.2, f0 * 1.08), (1, f1)], n)
+    x = np.sign(np.sin(phase(f))) * 0.6 + saw(phase(f * 2.01)) * 0.4
+    x *= 0.55 + 0.45 * np.sin(2 * np.pi * 62 * t)
+    x = 0.7 * x + 0.3 * x * np.sin(2 * np.pi * 173 * t)
+    x = reso(x, curve([(0, 1300), (0.3, 2000), (1, 1000)], n), q=3)
+    return norm(x) * env([(0, 0), (0.08, 1), (0.6, 0.8), (1, 0)], n)
+
+def llamauler3():
+    out = np.zeros(int(1.05 * SR))
+    place(out, balk(0.24, 330, 380), 0.0)                       # mwa
+    for i, (a, b) in enumerate(((420, 360), (400, 340), (380, 320), (350, 260))):
+        place(out, (0.95 - 0.1 * i) * balk(0.12 if i < 3 else 0.22, a, b), 0.26 + i * 0.15)   # ha-ha-ha-haa
+    place(out, 0.7 * stoot(60), 0.0)
+    return eind(out)
+
+# Cholucha: lang lama-"uhuuuuuu" (hum/alarmroep), helderder dan r2: open wah-zaag, langzaam vibrato.
+def cholucha3():
+    n = int(1.3 * SR); t = np.arange(n) / SR
+    f = curve([(0, 230), (0.12, 300), (0.25, 340), (0.85, 330), (1, 270)], n)
+    f = f * (1 + 0.02 * np.sin(2 * np.pi * 5.5 * t) * curve([(0, 0), (0.3, 1), (1, 1)], n))
+    x = wah_saw(n, f, curve([(0, 800), (0.15, 1100), (0.3, 2200), (0.85, 2000), (1, 1300)], n), q=5)
+    x = np.tanh(1.5 * norm(x))
+    x *= env([(0, 0), (0.06, 0.8), (0.2, 0.7), (0.3, 1), (0.85, 0.9), (1, 0)], n)
+    out = norm(x); place(out, 0.55 * stoot(55, 0.2), 0.0)
+    return eind(out, echo_d=0.08)
+
+# Bandolingo: olingo/kinkajou-geluiden = piepen, schreeuwtjes en korte blafjes. Zoogdier-piep i.p.v. vogel:
+# lager, met een neus-'huff' en een kort schorrig blafje.
+def bandolingo3():
+    out = np.zeros(int(0.7 * SR))
+    place(out, 0.35 * burst(0.06, 400, 1400, 0.02), 0.0)       # huff
+    m = int(0.09 * SR)
+    for t0, a, b in ((0.07, 1000, 1500), (0.2, 1100, 1700)):
+        f = curve([(0, a), (1, b)], m)
+        sq = np.sin(phase(f) + 0.8 * np.sin(phase(2 * f))) * env([(0, 0), (0.2, 1), (1, 0)], m)
+        place(out, sq, t0)
+    k = int(0.2 * SR); t = np.arange(k) / SR                      # blafje
+    f = curve([(0, 900), (0.3, 1100), (1, 600)], k)
+    bl = (saw(phase(f)) * (0.6 + 0.4 * np.sin(2 * np.pi * 70 * t)))
+    bl = reso(bl, curve([(0, 1500), (1, 900)], k), q=3) * env([(0, 0), (0.05, 1), (1, 0)], k)
+    place(out, norm(bl), 0.36)
+    return eind(out, echo_d=0.05, g=0.18)
+
+# Coathief: sneaky: sluipende tipteentjes, dan een 'snatch' (snelle zwiep + grijptik), dan een brutaal snuif-piepje.
+def zwiep(L=0.14):
+    n = int(L * SR)
+    x = rng.normal(0, 1, n)
+    x = reso(x, curve([(0, 600), (1, 3000)], n), q=4)
+    return norm(x) * env([(0, 0), (0.7, 1), (1, 0)], n)
+
+def coathief3():
+    out = np.zeros(int(0.95 * SR))
+    for i, t0 in enumerate((0.0, 0.08, 0.16, 0.24)):            # tipteentjes
+        place(out, 0.35 * tik(700 + 60 * i, 0.04), t0)
+    place(out, 0.6 * zwiep(), 0.32)                             # snatch
+    place(out, 0.8 * tik(1300, 0.05), 0.46)                     # grijp!
+    m = int(0.3 * SR); t = np.arange(m) / SR                    # giechelende squeal, omhoog
+    f = curve([(0, 900), (0.4, 1300), (0.6, 1150), (1, 1450)], m)
+    sq = lowpass(np.sin(phase(f) + 1.4 * np.sin(1.5 * phase(f))), 3000) * (0.75 + 0.25 * np.sign(np.sin(2 * np.pi * 16 * t)))
+    place(out, sq * env([(0, 0), (0.05, 1), (0.8, 0.8), (1, 0)], m), 0.55)
+    place(out, 0.3 * burst(0.05, 500, 1600, 0.02), 0.52)
+    return eind(out)
+
+# Vigiloot: wasbeer: purr-triller, dan schel gekwetter (chitter), dan grom-sis; zelfde toonhoogte, langer.
+def vigiloot3():
+    n = int(1.45 * SR); t = np.arange(n) / SR
+    f = curve([(0, 110), (0.3, 120), (0.42, 120), (0.62, 200), (0.8, 240), (1, 150)], n)
+    x = saw(phase(f)) + 0.6 * saw(phase(f * 1.5))
+    trill = np.where(t < 0.42, 0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 22 * t)), 1.0)
+    x = np.tanh(3 * x) * trill
+    x = reso(x, curve([(0, 500), (0.3, 700), (0.62, 2200), (1, 1200)], n), q=2.5)
+    x *= env([(0, 0), (0.03, 0.6), (0.3, 0.6), (0.33, 0.1), (0.58, 0.1), (0.64, 1), (0.88, 0.8), (1, 0)], n)
+    out = norm(x)
+    for i in range(7):                                          # chitter tussen purr en snauw
+        k = int(0.035 * SR); fr = curve([(0, 950 - 40 * i), (1, 750 - 40 * i)], k)
+        c = np.sign(np.sin(phase(fr))) * env([(0, 0), (0.15, 1), (1, 0)], k)
+        place(out, 0.55 * lowpass(c, 3000), 0.47 + i * 0.05)
+    place(out, 0.3 * burst(0.25, 2000, 5500, 0.08), 0.92)
+    return eind(out)
+
+# Nocticue: nachtaap = lage, ronde hoots ("hoo-HOOP"), niet de hoge fluit van r2 (te Sentret).
+def hoot(L, f0, f1, f2):
+    n = int(L * SR)
+    f = curve([(0, f0), (0.35, f1), (1, f2)], n)
+    ph = phase(f)
+    x = np.sin(ph) + 0.45 * np.sin(2 * ph) + 0.25 * np.sin(3 * ph) + 0.1 * np.sin(4 * ph)
+    x = reso(x, curve([(0, 600), (0.4, 1100), (1, 700)], n), q=1.5) + 0.6 * x
+    return norm(x) * env([(0, 0), (0.15, 1), (0.6, 0.85), (1, 0)], n)
+
+def nocticue3():
+    out = np.zeros(int(0.75 * SR))
+    place(out, 0.7 * hoot(0.2, 270, 300, 280), 0.0)
+    place(out, hoot(0.42, 280, 380, 330), 0.24)
+    place(out, 0.18 * glans(len(out), 0.3, 2, 1300, 1700), 0.0)
+    return eind(out, echo_d=0.09, g=0.28)
+
+# Curiqui: muriqui's hinniken echt als paarden: aardse paarden-hinnik (zaag + snelle trilling omlaag), geen ruimte-effecten.
+def curiqui3():
+    n = int(1.1 * SR); t = np.arange(n) / SR
+    base = curve([(0, 700), (0.12, 950), (0.5, 760), (1, 380)], n)
+    rate = curve([(0, 13), (1, 8)], n)
+    f = base * (1 + 0.09 * np.sin(2 * np.pi * np.cumsum(rate) / SR))
+    x = saw(phase(f)) + 0.4 * saw(phase(f * 1.003))
+    x = reso(x, curve([(0, 1600), (0.15, 2200), (1, 900)], n), q=3)
+    x *= 0.8 + 0.2 * np.sin(2 * np.pi * np.cumsum(rate) / SR)
+    x *= env([(0, 0), (0.04, 1), (0.6, 0.8), (1, 0)], n)
+    out = norm(x); place(out, 0.3 * burst(0.12, 300, 1200, 0.05), 0.95)   # korte proest aan het eind
+    return eind(out, echo_d=0.07, g=0.2)
+
+SOORTEN3 = [('palpaca', palpaca3), ('llamauler', llamauler3), ('cholucha', cholucha3),
+            ('bandolingo', bandolingo3), ('coathief', coathief3), ('vigiloot', vigiloot3),
+            ('nocticue', nocticue3), ('moonkey', moonkey2), ('curiqui', curiqui3)]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in (SOORTEN2 if outdir.rstrip('/').endswith('r2') else SOORTEN):
+    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3}.get(outdir.rstrip('/')[-2:], SOORTEN):
         write(f'{outdir}/{naam}.wav', f())
         print(naam)
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/starters/r2')
+    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/starters/r3')

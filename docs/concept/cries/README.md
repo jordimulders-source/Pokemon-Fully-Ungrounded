@@ -23,6 +23,19 @@ Ronde 2 (`starters/r2/`, voorstel Claude): geen gedeelde generator meer; elke so
 - Moonkey: wiebelende, zwevende "woo-oo" in twee bogen (ringmodulatie).
 - Curiqui: hinnikende trilling omlaag (muriqui's hinniken als paarden) + sterrenfonkeling (Cosmic).
 
+Jordi over r2: "wat pokemon doet is vaak een beetje geluiden namaken als de inspiratie. Bijvoorbeeld, meowscarada is een soort kat, dus heeft een soort overdreven miauwwwww, quaquaval heeft een aantal kwak achtige geluiden met wat gespetter" · "De manier waarop je de geluiden genereert is goed, maar ik vind de geluiden niet echt bij de pokemon passen." · "Palpaca moet idd een cute alpaca geluid maken, maar alpacas maken een beetje rare geluiden, dus dat mag ook licht raar zijn, palpaca zit in de buurt, maar is iets te hoog, llamauler zit qua toon hoogte goed, maar mag iets meer zo'n lachend herhalend geluid maken dat lamas doen, cholucha is iets te donker en muffled denk ik, dat kan meer een uhuuuuuu geluid zijn dat een lama maakt" · "Bandolingo klinkt bijna als een vogel, klinkt dat dier echt zo? Coathief mag wat sneakier met een soort snatch geluid alsof die iets steelt op de achtergrond, vigiloot, mag ook net wat meer op het dier lijken qua geluid en ietsje langere cry, de toon is goed. Nocticue klinkt iets teveel als een sentret oid, moonkey zit in de richting met dat zweverige, maar curiqui is bijna materiaal achtig hoe space-achtig die klinkt, dat had ook bijv in de sputnot lijn kunnen zitten, maar ik weet niet hoe de dieren in deze lijn echt klinken normaal"
+
+Ronde 3 (`starters/r3/`): alleen het genoemde aangepast.
+- Palpaca: lager; alpaca-hum met een licht rare, wiebelende piep erachter.
+- Llamauler: toonhoogte gelijk; herhaalde balkstootjes "mwa-ha-ha-ha" (lama-lach).
+- Cholucha: lang "uhuuuuuu" (lama-hum/alarmroep), helderder en open.
+- Bandolingo: olingo's/kinkajoes piepen, schreeuwen en blaffen kort; nu zoogdier-piepjes + neus-huff + kort blafje i.p.v. vogel.
+- Coathief: sluipende tipteentjes, snatch (zwiep + grijptik), dan een giechelende squeal.
+- Vigiloot: zelfde toon, langer (1,6 s); purr-triller → wasbeer-gekwetter (chitter) → grom-sis.
+- Nocticue: nachtaap-hoots, laag en rond ("hoo-HOOP") i.p.v. de hoge fluit.
+- Moonkey: ongewijzigd (r2).
+- Curiqui: aardse paarden-hinnik zonder ruimte-effecten, kort proestje aan het eind.
+
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"
 

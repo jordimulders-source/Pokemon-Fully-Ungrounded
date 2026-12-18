@@ -5392,3 +5392,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1179] - Cries batch 2, ronde 1 (18 dec)
 - Jordi: "volgende batch cries". Cuyby, Cuychu, Tillegs, Harvestilt, Kiskiddo, Princadee, Sunperor, Zapacha in `docs/concept/cries/batch2/r1/` (script `tools/grounded/fu_cries_batch2.py`, per soort het geluid van het echte dier + typelaag; beschrijving in `docs/concept/cries/README.md`). Luisterpagina: https://claude.ai/artifact/S7Qd6MZQD9h7moCrrHdLep. Nog niet in de ROM.
+
+### [v0.0.1180] - Cries batch 2, ronde 2: eigen melodie per soort (18 dec)
+- Jordi: "op zich prima, maar ze maken bijna allemaal dezelfde melodie?". `docs/concept/cries/batch2/r2/`: Cuyby, Cuychu, Princadee, Sunperor, Zapacha met elk een eigen ritme en toonverloop; Kiskiddo, Tillegs, Harvestilt blijven r1. Les in `docs/lessen/CRIES.md`.

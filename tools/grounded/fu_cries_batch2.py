@@ -201,12 +201,74 @@ def zapacha():
 SOORTEN = [('cuyby', cuyby), ('cuychu', cuychu), ('tillegs', tillegs), ('harvestilt', harvestilt),
            ('kiskiddo', kiskiddo), ('princadee', princadee), ('sunperor', sunperor), ('zapacha', zapacha)]
 
+# ======================= ronde 2: elk een eigen melodie =======================
+# Jordi over r1: "op zich prima, maar ze maken bijna allemaal dezelfde melodie?" (zes van de acht: kort-kort-LANG omhoog).
+# Nu per soort een eigen ritme en toonverloop. Kiskiddo houdt "kis-ka-DEE" (de echte roep), Tillegs en Harvestilt blijven r1.
+
+def cuyby2():
+    # één doorlopende gil die in drie traptreden omhoog springt: "wieee-EEE-IEEEK!" (opgewonden cavia)
+    n = int(0.85 * SR); t = np.arange(n) / SR
+    f = curve([(0, 950), (0.08, 1350), (0.3, 1380), (0.36, 1650), (0.6, 1680), (0.66, 2000), (0.9, 2050), (1, 1850)], n)
+    f = f * (1 + 0.02 * np.sin(2 * np.pi * 10 * t))
+    ph = phase(f)
+    x = np.sin(ph + 0.6 * np.sin(2 * ph)) + 0.25 * np.sin(2 * ph)
+    x = norm(x) * env([(0, 0), (0.05, 0.8), (0.33, 0.75), (0.37, 0.95), (0.63, 0.9), (0.67, 1), (0.92, 0.9), (1, 0)], n)
+    return eind(x, echo_d=0.06, g=0.2)
+
+def cuychu2():
+    # zware cavia: rumble, dan één lange gil die hoog inzet en langzaam omlaag zakt (moe, vol), rumble eronder door
+    out = np.zeros(int(1.45 * SR))
+    place(out, 0.55 * rommel(0.35, 34), 0.0)
+    n = int(0.85 * SR); t = np.arange(n) / SR
+    f = curve([(0, 900), (0.1, 1500), (0.3, 1450), (0.75, 1050), (1, 800)], n) * (1 + 0.035 * np.sin(2 * np.pi * 7 * t))
+    ph = phase(f)
+    g = norm(np.sin(ph + 0.8 * np.sin(2 * ph)) + 0.3 * np.sin(2 * ph)) * env([(0, 0), (0.06, 1), (0.7, 0.85), (1, 0)], n)
+    place(out, g, 0.3)
+    place(out, 0.35 * rommel(0.7, 30), 0.65)
+    return eind(norm(out) + 0.16 * hooi(1.45), echo_d=0.07, g=0.22)
+
+def princadee2():
+    # omgekeerd: eerst een lange, felle triller die van hoog omlaag duikt (als een duikvlucht naar een insect), dan twee harde "pip! pip!"
+    out = np.zeros(int(1.2 * SR))
+    tr = fluit(0.65, [(0, 3000), (0.3, 2700), (0.8, 1800), (1, 1600)], scherp=1.2, trill=0.08, trate=30)
+    place(out, tr, 0.0)
+    place(out, 0.9 * fluit(0.07, [(0, 2200), (1, 2700)], scherp=1.4), 0.72)
+    place(out, 1.0 * fluit(0.08, [(0, 2300), (1, 2900)], scherp=1.4), 0.86)
+    laag = np.zeros(len(out)); place(laag, vlam(0.7), 0.1)
+    laag = norm(laag + 0.8 * knetter(1.2, 35))
+    return eind(norm(out) + 0.3 * laag, echo_d=0.06, g=0.2)
+
+def sunperor2():
+    # bergcaracara gooit de kop in de nek: één lange, doorlopende ratel-kakel ("krrrrraaaaaaa") die als een boog
+    # omhoog gaat en zakt, het ratelen vertraagt naar het eind; zonnegloed en vlam erachter
+    n = int(1.4 * SR); t = np.arange(n) / SR
+    k = kras(1.4, [(0, 380), (0.3, 560), (0.55, 600), (1, 330)], rasp=1.2)
+    rate = curve([(0, 16), (0.6, 12), (1, 6)], n)
+    puls = 0.35 + 0.65 * (0.5 + 0.5 * np.sin(2 * np.pi * np.cumsum(rate) / SR)) ** 2
+    out = np.zeros(int(1.75 * SR))
+    place(out, k * puls, 0.0)
+    laag = np.zeros(len(out)); place(laag, zonneglans(1.4), 0.15); place(laag, 0.5 * vlam(0.6), 0.1)
+    return eind(norm(out) + 0.3 * norm(laag), echo_d=0.09, g=0.25)
+
+def zapacha2():
+    # alarm: eerst één scherpe, lange "KWIEEEK" die omlaag valt, dan een snel struikelend "kwi-kwi-kwi" steeds lager (wegrennen)
+    out = np.zeros(int(1.05 * SR))
+    place(out, 1.0 * kwiek(0.38, [(0, 1500), (0.15, 1600), (1, 900)]), 0.0)
+    for i, t0 in enumerate((0.48, 0.58, 0.68, 0.78)):
+        place(out, (0.8 - 0.1 * i) * kwiek(0.06, [(0, 1200 - 80 * i), (1, 1000 - 80 * i)]), t0)
+    laag = np.zeros(len(out))
+    for t0 in (0.05, 0.3, 0.55, 0.75):
+        place(laag, rng.uniform(0.6, 1) * zap(0.07), t0)
+    return eind(norm(out) + 0.28 * norm(laag), echo_d=0.06, g=0.2)
+
+SOORTEN2 = [('cuyby', cuyby2), ('cuychu', cuychu2), ('princadee', princadee2), ('sunperor', sunperor2), ('zapacha', zapacha2)]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in SOORTEN:
+    for naam, f in (SOORTEN2 if outdir.rstrip('/').endswith('r2') else SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         print(f'{naam}: {len(x) / SR:.2f} s')
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch2/r1')
+    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch2/r2')

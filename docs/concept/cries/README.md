@@ -69,6 +69,15 @@ Ronde 1 (`batch2/r1/`, voorstel Claude, niet beluisterd, alleen spectrogram):
 - Sunperor: bergcaracara: schorre kakel-reeks "kra-kra-kra-KRAAAH" (blokgolf met raspende ruis-AM); zonnegloed (warm zwevend akkoord, Psychic) + vlam, 1,9 s.
 - Zapacha: viscacha-alarmroep: nasale "kwiek!"-piepjes (smalle pulsgolf, eigen bron, geen fluit), laatste lang met een hikje; vonkjes (Electric), 1,1 s.
 
+Jordi over r1: "op zich prima, maar ze maken bijna allemaal dezelfde melodie?" (zes van de acht: kort-kort-LANG omhoog).
+
+Ronde 2 (`batch2/r2/`): elk een eigen ritme/toonverloop; Kiskiddo ("kis-ka-DEE", de echte roep), Tillegs en Harvestilt blijven r1.
+- Cuyby: één doorlopende gil die in drie traptreden omhoog springt ("wieee-EEE-IEEEK!").
+- Cuychu: rumble → één lange gil die hoog inzet en langzaam omlaag zakt → rumble eronder door.
+- Princadee: omgekeerd: eerst een lange triller die omlaag duikt, dan twee harde "pip! pip!".
+- Sunperor: één doorlopende ratel-kakel als boog (omhoog, dan zakken), ratelen vertraagt naar het eind.
+- Zapacha: eerst één lange, vallende "KWIEEEK", dan een struikelend "kwi-kwi-kwi-kwi" steeds lager.
+
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"
 

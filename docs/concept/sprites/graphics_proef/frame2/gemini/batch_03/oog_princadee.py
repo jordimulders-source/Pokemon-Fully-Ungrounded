@@ -8,3 +8,7 @@ f2[18:23, 28:35] = f1[17:22, 28:35]
 o = Image.fromarray(np.vstack([f1, f2]), 'P'); o.putpalette(pal); o.save('princadee_anim_front.png', transparency=0)
 render_gif(f1, f2, pal, 'ANIM_V_SLIDE', 'princadee_anim.gif')
 for y in range(14, 25): print(y, ''.join('%x' % v if v else '.' for v in f2[y, 24:42]))
+# Jordi: "kan je de onderkant van de kuif ook fixen?" / "Dus boven het oog dat stuk": rijen boven het oog ook uit frame 1 (1 rij lager)
+f2[14:18, 30:38] = f1[13:17, 30:38]
+o = Image.fromarray(np.vstack([f1, f2]), 'P'); o.putpalette(pal); o.save('princadee_anim_front.png', transparency=0)
+render_gif(f1, f2, pal, 'ANIM_V_SLIDE', 'princadee_anim.gif')

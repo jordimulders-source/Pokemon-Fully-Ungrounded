@@ -21,6 +21,8 @@ Jordi: "doe eens een suggestie, je kan prima geluiden maken, maar misschien stuu
 
 Jordi over r4: "stuk beter, misschien iets te dof nog? En bij rock hoor je iets te weinig gebrokkel". Ronde 5 (`gnome/r5/`): zelfde motiefjes, helderder (filters ±3,5 kHz i.p.v. ±1,9 kHz, iets meer drive); Rock: kloppen + gebrokkel (veel kleine vallende steentjes), laag harder.
 
+Jordi over r5-Rock: "het gebrokkel bij rock mag afwijken van het ritme, gewoon wat gebrokkel los op de achtergrond van rotsen die breken". Ronde 6 (`gnome/r6/`, alleen Rock): ritmische kloppen weg; willekeurig vallende steentjes + drie losse breuken (krak + lage rommel), niet op de tel. Overige vier: r5.
+
 Ronde 1:
 
 | Soort | Bestand | Wat |

@@ -5346,3 +5346,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1166] - Cries Gnome-lijn, ronde 5: helderder, Rock met gebrokkel (18 dec)
 - Jordi over r4: "stuk beter, misschien iets te dof nog? En bij rock hoor je iets te weinig gebrokkel". r5 (`cries/gnome/r5/`): helderder filter, Rock-laag met vallende steentjes erbij en harder gemengd.
+
+### [v0.0.1167] - Cries Gnome-lijn, ronde 6: Rock-gebrokkel los van het ritme (18 dec)
+- Jordi: "het gebrokkel bij rock mag afwijken van het ritme, gewoon wat gebrokkel los op de achtergrond van rotsen die breken". `cries/gnome/r6/gnometrotter_rock.wav`: willekeurig gebrokkel + losse breuken, geen kloppen op de tel.

@@ -413,8 +413,36 @@ def _mars():
                     (1.0, 0.72, tone(0.45, [(0, 190), (0.3, 180), (1, 120)], ENV, bend=0.2, growl=0.45)),
                     (0.45, 0.36, tik(700)), (0.45, 0.72, tik(650))], 1.25)
 
+# ---------- ronde 6: Rock = los gebrokkel van brekende rotsen, niet op het ritme ----------
+def breuk(L=0.18):
+    """Rots die breekt: scherpe krak + korte lage rommel."""
+    n = int(L * SR); t = np.arange(n) / SR
+    krak = knock(rng.uniform(250, 450), L=0.04, decay=0.006)
+    rommel = lowpass(rng.normal(0, 1, n), 300) * np.exp(-t / 0.06)
+    out = 0.8 * rommel / (np.abs(rommel).max() + 1e-9)
+    out[:len(krak)] += krak
+    return out
+
+def brokkel(n):
+    out = 0.9 * gruis(n, dichtheid=70)                         # steentjes, willekeurig in de tijd
+    for t in rng.uniform(0.05, n / SR - 0.2, 3):                # een paar losse breuken, niet op de tel
+        place(out, rng.uniform(0.6, 1.0) * breuk(), t)
+    return out * interp([(0, 0.6), (0.4, 1), (1, 0.7)], n)
+
+def r6(outdir):
+    global tone
+    oud = tone
+    tone = lambda *a, **k: oud(*a, helder=True, **k)
+    try:
+        m = _mars()
+        write(f'{outdir}/gnometrotter_rock.wav', finish2(m, brokkel(len(m)), 0.55))
+    finally:
+        tone = oud
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
+    if outdir.endswith('r6'):
+        return r6(outdir)
     if outdir.endswith('r5'):
         return r5(outdir)
     if outdir.endswith('r4'):
@@ -438,4 +466,4 @@ def main(outdir):
     write(f'{outdir}/gnometrotter_ice.wav', finish(base, ice_layer(n), 0.5, rev=0.24))
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/gnome/r5')
+    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/gnome/r6')

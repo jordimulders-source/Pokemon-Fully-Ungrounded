@@ -419,11 +419,61 @@ SOORTEN3 = [('palpaca', palpaca3), ('llamauler', llamauler3), ('cholucha', cholu
             ('bandolingo', bandolingo3), ('coathief', coathief3), ('vigiloot', vigiloot3),
             ('nocticue', nocticue3), ('moonkey', moonkey2), ('curiqui', curiqui3)]
 
+# ======================= ronde 4: alleen Curiqui, Cholucha, Coathief =======================
+# Curiqui: hinnik van r3 vooraan, space-geluiden erachter (zwevende ringmod-zweep + fonkeling).
+def ruimte(n):
+    t = np.arange(n) / SR
+    f = curve([(0, 1400), (0.5, 900), (1, 1600)], n)
+    pad = np.sin(phase(f)) * np.sin(2 * np.pi * curve([(0, 180), (1, 420)], n) * t)   # ringmod = 'buitenaards'
+    pad += 0.5 * np.sin(phase(f * 1.5 * (1 + 0.01 * np.sin(2 * np.pi * 3 * t))))
+    pad = norm(pad) * env([(0, 0), (0.2, 1), (0.8, 1), (1, 0)], n)
+    return norm(pad + 0.8 * norm(sterren(n, 35)))
+
+def curiqui4():
+    h = curiqui3()
+    n = len(h)
+    return eind(norm(h) + 0.35 * ruimte(n), echo_d=0.09, g=0.25)
+
+# Cholucha: r3 "uhuuuuuu", maar wordt in de loop van de cry zwaarder: toon zakt, wah sluit, onderoctaaf en drive groeien.
+def cholucha4():
+    n = int(1.3 * SR); t = np.arange(n) / SR
+    f = curve([(0, 230), (0.12, 300), (0.25, 340), (0.6, 300), (0.85, 245), (1, 200)], n)
+    f = f * (1 + 0.02 * np.sin(2 * np.pi * 5.5 * t) * curve([(0, 0), (0.3, 1), (1, 1)], n))
+    x = wah_saw(n, f, curve([(0, 800), (0.15, 1100), (0.3, 2200), (0.65, 1700), (1, 1000)], n), q=5)
+    sub = saw(phase(f * 0.5)) * curve([(0, 0), (0.3, 0.1), (1, 0.9)], n)       # zwaarte groeit
+    x = norm(x) + 0.6 * lowpass(sub, 900)
+    drive = curve([(0, 1.5), (1, 3.0)], n)
+    x = np.tanh(drive * norm(x))
+    x *= env([(0, 0), (0.06, 0.8), (0.2, 0.7), (0.3, 1), (0.85, 0.95), (1, 0)], n)
+    out = norm(x); place(out, 0.55 * stoot(55, 0.2), 0.0)
+    return eind(out, echo_d=0.08)
+
+# Coathief: snatch duidelijk hoorbaar: luidere, langere zwiep + 'fwip'-glijder + harde grijp ("tsjak").
+def coathief4():
+    out = np.zeros(int(1.05 * SR))
+    for i, t0 in enumerate((0.0, 0.08, 0.16, 0.24)):            # tipteentjes
+        place(out, 0.35 * tik(700 + 60 * i, 0.04), t0)
+    place(out, 1.0 * zwiep(0.2), 0.3)                           # zwiep
+    m = int(0.16 * SR)
+    fw = np.sin(phase(curve([(0, 400), (1, 2600)], m))) * env([(0, 0), (0.6, 1), (1, 0)], m)
+    place(out, 0.7 * fw, 0.34)                                  # fwip
+    tsj = np.zeros(int(0.12 * SR))                               # tsjak: twee klikken + doffe tik
+    place(tsj, tik(1500, 0.05), 0.0); place(tsj, 0.8 * tik(1900, 0.04), 0.015)
+    place(tsj, 0.8 * stoot(110, 0.1), 0.0)
+    place(out, tsj, 0.5)
+    m = int(0.3 * SR); t = np.arange(m) / SR                    # giechelende squeal (r3)
+    f = curve([(0, 900), (0.4, 1300), (0.6, 1150), (1, 1450)], m)
+    sq = lowpass(np.sin(phase(f) + 1.4 * np.sin(1.5 * phase(f))), 3000) * (0.75 + 0.25 * np.sign(np.sin(2 * np.pi * 16 * t)))
+    place(out, 0.75 * sq * env([(0, 0), (0.05, 1), (0.8, 0.8), (1, 0)], m), 0.66)
+    return eind(out)
+
+SOORTEN4 = [('cholucha', cholucha4), ('coathief', coathief4), ('curiqui', curiqui4)]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3}.get(outdir.rstrip('/')[-2:], SOORTEN):
+    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4}.get(outdir.rstrip('/')[-2:], SOORTEN):
         write(f'{outdir}/{naam}.wav', f())
         print(naam)
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/starters/r3')
+    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/starters/r4')

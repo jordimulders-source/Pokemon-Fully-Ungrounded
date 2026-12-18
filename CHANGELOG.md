@@ -5377,3 +5377,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1174] - Cries starters, ronde 3: het geluid van het dier (18 dec)
 - Jordi: "wat pokemon doet is vaak een beetje geluiden namaken als de inspiratie" (les bovenaan `docs/lessen/CRIES.md`). Ronde 3 in `docs/concept/cries/starters/r3/` met Jordi's punten per soort (`docs/concept/cries/README.md`); Moonkey ongewijzigd.
+
+### [v0.0.1175] - Cries starters, ronde 4: Curiqui, Cholucha, Coathief (18 dec)
+- Jordi over r3: "de rest vind ik prima". `docs/concept/cries/starters/r4/`: Curiqui hinnik + space-laag erachter, Cholucha wordt gedurende de cry zwaarder, Coathief met hoorbare snatch.

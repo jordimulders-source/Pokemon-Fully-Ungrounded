@@ -36,6 +36,13 @@ Ronde 3 (`starters/r3/`): alleen het genoemde aangepast.
 - Moonkey: ongewijzigd (r2).
 - Curiqui: aardse paarden-hinnik zonder ruimte-effecten, kort proestje aan het eind.
 
+Jordi over r3: "curiqui mag best dat paard gehinnik met wat space geluiden erachter, maar dat was het net niet, dus doe dat nu wel, cholucha prima, maar mag wat zwaarder in toon worden, dus niet 1 consistente toon de hele tijd, maar dat die gedurende de cry iets zwaarder wordt, coathief tof maar ik hoor de snatch niet, de rest vind ik prima"
+
+Ronde 4 (`starters/r4/`, alleen deze drie; de rest blijft r3):
+- Curiqui: hinnik van r3 vooraan + space-laag erachter (zwevende ringmodulatie en fonkeling, ±35%).
+- Cholucha: r3, maar wordt zwaarder in de loop van de cry: toon zakt (340 → 200 Hz), wah sluit, onderoctaaf en vervorming groeien (zwaartepunt per derde 1529 → 1276 → 664 Hz).
+- Coathief: snatch luider en langer (zwiep + "fwip"-glijder + harde "tsjak"), nu even luid als de gil (r3: een derde).
+
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"
 

@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/hooiwagen/af/hooiwagen.png 32x26 oy1 ox0 pal5 (als f9, ogen pupil; schaduwrood 176,32,48 -> 14 (schaduwkant lijf donkerder, Scizor))
+half_icoon: docs/concept/sprites/hooiwagen/af/harvestilt.png 32x26 oy1 ox0 pal5 (als f9, ogen pupil; schaduwrood 176,32,48 -> 14 (schaduwkant lijf donkerder, Scizor))

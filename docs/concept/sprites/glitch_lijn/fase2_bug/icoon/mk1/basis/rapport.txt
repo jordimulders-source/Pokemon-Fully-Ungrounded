@@ -1,4 +1,4 @@
-Errorlog: icoon uit de front docs/concept/sprites/glitch_lijn/fase2_bug/af/glitch_fase2.png
+Errorlog: icoon uit de front docs/concept/sprites/glitch_lijn/fase2_bug/af/errorlog.png
 Script: docs/concept/sprites/icoon_pijplijn/onderzoek_um1.py (onderzoek, geen productie). Niets getekend, geen Gemini.
 Kop-lens m 1.4 op [34, 29, 9] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 29x20, doel 20
 Palet pal0: pal0 (glitch-lijn): grijs/zwart 1/2/14, cyaan 13, gele grijns geel 4/5, rode ogen roze 10

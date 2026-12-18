@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Viscacha (Zapacha) frame 2: Gemini-bewerking overnemen, snorharen van frame 1 terugzetten.
-Uitvoer in deze map. Frame 1 (af/viscacha.png) wordt alleen gelezen."""
+Uitvoer in deze map. Frame 1 (af/zapacha.png) wordt alleen gelezen."""
 import os, hashlib
 import numpy as np
 from PIL import Image

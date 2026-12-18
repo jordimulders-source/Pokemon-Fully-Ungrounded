@@ -7,7 +7,7 @@ def on(p,col=(255,255,255)):
 def ref(n):
     p=Image.open(R+f'graphics/pokemon/{n}/anim_front_gba.png').crop((0,0,64,64)); a=np.array(p)
     rgb=np.array(p.convert('RGB')); rgb[a==0]=255; return Image.fromarray(rgb)
-r5,r4,old=G+'gemini_samen/olinguito_r5.png',G+'gemini_samen/olinguito_r4.png',G+'af/olinguito.png'
+r5,r4,old=G+'gemini_samen/olinguito_r5.png',G+'gemini_samen/olinguito_r4.png',G+'af/bandolingo.png'
 model=Image.open(G+'gemini_samen/stappen/model_512.png').convert('RGB')
 z=12; kb=(9,18,35,47); W=(kb[2]-kb[0])*z; H=(kb[3]-kb[1])*z
 o=Image.new('RGB',(4*532,512+20+H+20+90+256+20),(235,235,235)); d=ImageDraw.Draw(o)

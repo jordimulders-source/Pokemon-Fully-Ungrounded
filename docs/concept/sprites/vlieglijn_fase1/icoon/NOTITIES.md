@@ -1,5 +1,5 @@
 # Icoon Flytron (vlieg-lijn fase 1) (17 dec, gesprek 4)
-- Route: front als model (§0 nr. 28/32; wachtrij `kijkhoek: viervoeter`, geen Gemini). Model = `vlieglijn_fase1/af/vlieg.png`.
+- Route: front als model (§0 nr. 28/32; wachtrij `kijkhoek: viervoeter`, geen Gemini). Model = `vlieglijn_fase1/af/flytron.png`.
 - Onmisbare kenmerken (SPEC/front): grijze ronde kop zonder mond met zwart LED-vizier en een lichtpaarse ^ per oog, zwart gestreept lijf, lichte vleugels plat naar achteren, kabelpoten met oranje koperklauwtjes.
 - Gezichtstabel: LED-^ (licht op zwart, geen pupil) `licht`: links [9,29,13,35], rechts [16,29,21,35]. Geen mond (SPEC: "hij hoort geen mond te hebben").
 - Valt weg: de ringen op de kabelpoten.

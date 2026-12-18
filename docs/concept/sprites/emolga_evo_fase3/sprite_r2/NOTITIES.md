@@ -16,7 +16,7 @@ Silhouet: alleen +2 px, beide in de wang (38,44 en 38,47). Vleugel: silhouet, K-
 dat alleen D/E-pixels zijn veranderd).
 
 ## 1 Vleugelpakket: volume (108 px, alleen D/E → D/E/G, geen nieuwe kleur)
-Ramp = die van fase 2 (D 38/38/52, E 64/64/82, G 98/96/114 + K). Studie: fase 2 (`emolga_evo/af/model.png`), Honchkrow/Murkrow/Umbreon.
+Ramp = die van fase 2 (D 38/38/52, E 64/64/82, G 98/96/114 + K). Studie: fase 2 (`emolga_evo/af/volugo.png`), Honchkrow/Murkrow/Umbreon.
 Vouwen op de modelplekken (gemeten met K-dekking per spritepixel op `model.png`): de diagonale vouw (rij 16→37), de bovenrand van het
 voorpaneel (rij 15–16), de binnenlijn op rij 19 (x24–26) en de lijnen in de linkerstrook bestonden al in r1 en zijn niet aangeraakt.
 De tinten volgen nu de vlakken tussen die vouwen:

@@ -4,7 +4,7 @@ Palet pal0: pal0: ijs wit 3 / lichtblauw 12 / grijs 1, paarse staart violet 9/8,
 Start recht/trapjes 0.29/39, eind 0.27/44
 
 --- basis (onderzoek_um1.py) ---
-Cryomet: icoon uit de front docs/concept/sprites/ijskomeet/af/ijskomeet.png
+Cryomet: icoon uit de front docs/concept/sprites/ijskomeet/af/cryomet.png
 Script: docs/concept/sprites/icoon_pijplijn/onderzoek_um1.py (onderzoek, geen productie). Niets getekend, geen Gemini.
 Kop-lens m 1.35 op [13, 40, 15] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 25x23, doel 23
 Palet pal0: pal0: ijs wit 3 / lichtblauw 12 / grijs 1, paarse staart violet 9/8, ogen teal 13; um2: staartrand (208,206,242) naar 12 lichtblauw (dichtstbijzijnde, was 2 grijs)

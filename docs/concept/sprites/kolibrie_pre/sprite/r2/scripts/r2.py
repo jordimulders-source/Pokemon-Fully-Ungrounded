@@ -35,7 +35,7 @@ for y in range(21,TH-1):
 zet(29,24,4,'4 volume buik')
 # 5 oog (a): modeloog afgerond (hoeken weg), iris 14 onder de glans, lichte onderrand 5
 OOG_A={(5,18):4,(5,19):1,(5,20):1,(5,21):4,(6,18):1,(6,19):7,(6,20):14,(6,21):1,(7,18):1,(7,19):14,(7,20):14,(7,21):1,(8,18):4,(8,19):1,(8,20):1,(8,21):5,(9,19):5,(9,20):5}
-# (b): Starly-oog uit af/kolibrie_pre.png, pixel voor pixel (glans op dezelfde plek), rest van het oude oogvak -> lila 4
+# (b): Starly-oog uit af/hummlet.png, pixel voor pixel (glans op dezelfde plek), rest van het oude oogvak -> lila 4
 OOG_B={(5,18):1,(5,19):1,(5,20):1,(6,17):2,(6,18):1,(6,19):7,(6,20):1,(6,21):2,(7,17):2,(7,18):1,(7,19):5,(7,20):1,(7,21):2,(8,18):1,(8,19):1,(8,20):1,(5,21):4,(8,21):4}
 # 6 staart: lichte bovenrand 1 px (5) op de bovenste veer, middentint 4, scheidingslijn 10 schuin naar de onderste (blauwe) veer
 TAIL={(20,35):5,(20,36):5,(20,37):5,(20,38):5,(21,35):4,(21,36):4,(21,37):10,(21,38):10,(22,35):10,(22,36):10,(22,37):8,(22,38):8,(23,35):8,(23,36):8,(23,37):10}

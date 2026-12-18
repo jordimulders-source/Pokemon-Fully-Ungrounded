@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/emolga_evo/af/model.png 29x32 oy0 ox1 pal2 (pal2 zoals Emolga: zwart 1/14 met lijn 15, wit 3/2, geel 9/8; oog als donker masker met witte punt (glans [13, 54, 20, 59], Jordi 17 dec))
+half_icoon: docs/concept/sprites/emolga_evo/af/volugo.png 29x32 oy0 ox1 pal2 (pal2 zoals Emolga: zwart 1/14 met lijn 15, wit 3/2, geel 9/8; oog als donker masker met witte punt (glans [13, 54, 20, 59], Jordi 17 dec))

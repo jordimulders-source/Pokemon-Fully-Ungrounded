@@ -116,4 +116,4 @@ Jordi over 4g (letterlijk): "ik denk dat het hem vooral zit in de nek aan de bin
 Precies 6 px gewijzigd t.o.v. ronde 4h; verder niets. Resultaat staat in `../../af/` (`lama.png`, `normal.pal`, `vel.png`).
 - Nagels: `v` (index 15) → `n` (index 10) op (14,62), (16,62) en (24,61). Ze vormden een open rand aan de onderkant en lazen als stofjes.
 - Nabije handschoen, linkerkant: `k` (index 1) → `m` (index 9) op (15,58), (14,59) en (14,60). De zwarte scheiding tussen de handschoenen en de onderrand blijft.
-- Bewijs: een pixeldiff tussen `af/lama.png` en `ronde4h/lama.png` geeft precies deze 6 px.
+- Bewijs: een pixeldiff tussen `af/llamauler.png` en `ronde4h/lama.png` geeft precies deze 6 px.

@@ -7,7 +7,7 @@ def op(im,bg,z):
 r6=rgba('samba.png'); r5=rgba('r5_ref.png')
 m=Image.open('../model/gemini_r10.png').convert('RGB'); x0,y0,s=19.3344,29.216,950.272
 mc=m.crop((int(x0),int(y0),int(x0+s),int(y0+s))).resize((512,512),Image.LANCZOS)
-cum=rgba('../../cumbia/af/cumbia.png'); tan=rgba('../../tango/af/tango.png')
+cum=rgba('../../cumbia/af/oricorio_cumbia.png'); tan=rgba('../../tango/af/oricorio_tango.png')
 P=poten(['samba.png','variant_B.png','r5_ref.png'],'poten_12x.png')
 W=Image.new('RGB',(max(3*532,P.width)+10,30+512+40+P.height+40+140),(232,232,232)); d=ImageDraw.Draw(W)
 for i,(im,t) in enumerate([(op(r6,'white',8),'samba r6 (8x)'),(op(r5,'white',8),'samba r5 (8x)'),(mc,'model gemini_r10 (zelfde schaal en plaats)')]):

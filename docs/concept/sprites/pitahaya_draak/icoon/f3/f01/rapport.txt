@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/pitahaya_draak/af/pitahaya_draak.png 16x24 oy0 ox1 pal1 (pal1: roze 8/7/14, groen 5/4/14, amber oog 12/9; groen 4 tonen 6/5/4/14; oog gf)
+half_icoon: docs/concept/sprites/pitahaya_draak/af/pitaling.png 16x24 oy0 ox1 pal1 (pal1: roze 8/7/14, groen 5/4/14, amber oog 12/9; groen 4 tonen 6/5/4/14; oog gf)

@@ -18,7 +18,7 @@
 Bij een model (Gemini of ander) is de sprite de **verkleining van het model zelf**: natief raster terughalen → verkleinen met vlakgemiddelde + dichtstbijzijnde kleur uit het model → alleen technisch opschonen (buitenlijn, ruis, ≤3 tinten) en per pixel repareren wat de reductie kapotmaakt (oog, neus, mond), steeds naar het model. Gezicht, vlakken, schaduw en poten komen uit het model, niet uit de hand van de maker. Een toegestane afwijking van Jordi komt als laatste, als bovenlaag. De maker meldt per zone hoeveel pixels afwijken van de kale reductie. **Kleur mag altijd afwijken van het model**: vorm/silhouet/onderdelen uit het model, kleur, schaduw en volume naar Gen 3.
 
 ## Toegestane afwijkingen (bovenlaag)
-1. **Formaat:** zoals de huidige Llamauler (`../af/lama.png`: box 41×62, 1184 px): ±62 px hoog (oren t/m voeten), breedte volgt uit het model; onderaan in 64×64, ongeveer gecentreerd.
+1. **Formaat:** zoals de huidige Llamauler (`../af/llamauler.png`: box 41×62, 1184 px): ±62 px hoog (oren t/m voeten), breedte volgt uit het model; onderaan in 64×64, ongeveer gecentreerd.
 2. **Kleuren:** uit het model, ≤16 kleuren totaal (index 0 transparant). Ter vergelijking het oude palet `../af/normal.pal`.
 3. **Licht en schaduw naar Gen 3:** licht linksboven, schaduw die de ronde wolvormen volgt, gekleurde selout aan de lichtkant, donker aan de schaduwkant. Wol als enkele duidelijke bollen (Mareep/Flaaffy), geen ruis of dambord.
 4. **Gezicht:** uit het model (droog oog met zwaar vlak ooglid, platte mond); leest het na de reductie niet, per pixel repareren naar het model.

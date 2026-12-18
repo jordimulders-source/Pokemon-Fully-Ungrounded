@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/poedelmot/af/poedelmot.png 31x23 oy0 ox0 pal5 (pal5 met bruin (Jordi's leidraad: 'wit, bruin voor de oren, plus het patroon in de vleugels'): wit 3/2, bruine familie 7/6/14 voor oren en vleugelpatroon)
+half_icoon: docs/concept/sprites/poedelmot/af/lanymph.png 31x23 oy0 ox0 pal5 (pal5 met bruin (Jordi's leidraad: 'wit, bruin voor de oren, plus het patroon in de vleugels'): wit 3/2, bruine familie 7/6/14 voor oren en vleugelpatroon)

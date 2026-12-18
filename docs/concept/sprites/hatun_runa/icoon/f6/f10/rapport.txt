@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/hatun_runa/af/hatun_runa.png 24x22 oy1 ox0 pal5 (pal5 nagelopen: geel 9/8/6, vleugel 7/6/14, kop wit 3 + masker 14, lijn 15)
+half_icoon: docs/concept/sprites/hatun_runa/af/kiskiddo.png 24x22 oy1 ox0 pal5 (pal5 nagelopen: geel 9/8/6, vleugel 7/6/14, kop wit 3 + masker 14, lijn 15)

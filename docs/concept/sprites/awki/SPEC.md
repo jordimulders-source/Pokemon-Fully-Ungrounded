@@ -2,7 +2,7 @@
 
 # Awki (koningstiran fase 2) – SPEC
 
-Lijn: hatun runa (Normal/Flying, `../hatun_runa/af/`) → **awki** (Fire/Flying) → Sapa Inca (Fire/Psychic, `../koningstiran/af/sapa_inca.png`). Zie `docs/concept/POKEMON.md` (Koningstiran-lijn). Werkwijze: **Gemini-model namaken** (`docs/lessen/SPRITE_WERKWIJZE.md`, poedelmot-regels) + `docs/lessen/GEMINI.md` + `docs/lessen/SPRITE_KERN.md`. Voorbeeld van een geslaagde vertaling in deze lijn: `../hatun_runa/` (kleur_r1–r5, gereedschap in `kleur_r1/stappen/`).
+Lijn: hatun runa (Normal/Flying, `../hatun_runa/af/`) → **awki** (Fire/Flying) → Sapa Inca (Fire/Psychic, `../koningstiran/af/sunperor.png`). Zie `docs/concept/POKEMON.md` (Koningstiran-lijn). Werkwijze: **Gemini-model namaken** (`docs/lessen/SPRITE_WERKWIJZE.md`, poedelmot-regels) + `docs/lessen/GEMINI.md` + `docs/lessen/SPRITE_KERN.md`. Voorbeeld van een geslaagde vertaling in deze lijn: `../hatun_runa/` (kleur_r1–r5, gereedschap in `kleur_r1/stappen/`).
 
 ## Model (bevroren)
 `referenties/model_gekozen.png` = Gemini-ronde 4 (`../koningstiran/gemini/awki_r4_v6.png`) met Claude's kleuraccenten (door Jordi goedgekeurd): lavendel punt aan de kuif en een rood vlakje tussen snavel en oog. Origineel zonder accenten: `referenties/gemini_r4_origineel.png`. Kijkt al naar links: niet spiegelen.

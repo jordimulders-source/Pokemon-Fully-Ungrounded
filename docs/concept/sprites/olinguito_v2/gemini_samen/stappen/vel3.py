@@ -3,7 +3,7 @@ from PIL import Image, ImageDraw
 G='/home/user/Pokemon-Fully-Ungrounded/docs/concept/sprites/olinguito_v2/'
 def on(p,col=(255,255,255)):
     im=Image.open(p).convert('RGBA'); b=Image.new('RGBA',im.size,col); b.alpha_composite(im); return b.convert('RGB')
-r3,r2,old=G+'gemini_samen/olinguito_r3.png',G+'gemini_samen/olinguito_r2.png',G+'af/olinguito.png'
+r3,r2,old=G+'gemini_samen/olinguito_r3.png',G+'gemini_samen/olinguito_r2.png',G+'af/bandolingo.png'
 model=Image.open(G+'gemini_samen/stappen/model_512.png').convert('RGB')
 o=Image.new('RGB',(4*512+60,512+20+360+20+80),(235,235,235)); d=ImageDraw.Draw(o)
 for i,(im,t) in enumerate([(on(r3),'r3'),(on(r2),'r2'),(on(old),'oud (af)'),(model,'Gemini v4')]):

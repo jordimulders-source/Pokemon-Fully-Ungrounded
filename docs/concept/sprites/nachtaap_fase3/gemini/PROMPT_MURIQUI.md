@@ -1,6 +1,6 @@
 # Gemini-prompt: muriqui (nachtaap fase 3) mooier en natuurlijker (8 nov)
 
-Regels: `docs/lessen/GEMINI.md`. SPEC: `../SPEC.md`. Huidige frontsprite (beta): `../af/nachtaap_fase3.png`.
+Regels: `docs/lessen/GEMINI.md`. SPEC: `../SPEC.md`. Huidige frontsprite (beta): `../af/curiqui.png`.
 
 ## Jordi (8 nov, letterlijk)
 "de muriqui sprite vind ik toch nog wel slordig, dat zouden we gemini nog beter kunnen doen. het idee en concept houden we hetzelfde, maar de pose mag er iets natuurlijker uit zien, hoe lichaam aansluit op benen, armen etc. de healer hand ook, daar blijf ik toch niet helemaal tevreden over, de nazca spiraal staart en hoe de staart toch wel een takje met wat typische andes healing bladeren vast houdt, voor de rest houden we het concept en model, maar maken we het gewoon net wat mooier, passender en natuurlijker."

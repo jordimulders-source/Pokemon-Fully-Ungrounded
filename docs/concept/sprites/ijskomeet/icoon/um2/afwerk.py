@@ -165,7 +165,7 @@ fr = [im.crop((0, 0, 32, 32)).convert('RGBA'), im.crop((0, 32, 32, 64)).convert(
 fr = [f.resize((128, 128), Image.NEAREST) for f in fr]
 fr[0].save(U + 'icon_anim.gif', save_all=True, append_images=[fr[1]], duration=250, loop=0, disposal=2)
 import subprocess
-chk = subprocess.run(['python3', R + 'docs/concept/sprites/rug_icoon_studie/icoon_check.py', U + 'icon.png', R + 'docs/concept/sprites/ijskomeet/af/ijskomeet.png'], cwd=R, capture_output=True, text=True).stdout
+chk = subprocess.run(['python3', R + 'docs/concept/sprites/rug_icoon_studie/icoon_check.py', U + 'icon.png', R + 'docs/concept/sprites/ijskomeet/af/cryomet.png'], cwd=R, capture_output=True, text=True).stdout
 rap = ('Cryomet um2: proeficoon um1 netjes afgewerkt (afwerk.py). Niets getekend, geen Gemini.\n'
        'Basis: onderzoek_um1.py, zelfde instellingen als um1; enige wijziging staartrand (208,206,242) -> 12 lichtblauw (dichtstbijzijnde paletkleur, was 2 grijs).\n'
        f'Start recht/trapjes {start[0]:.2f}/{start[1]:.0f}, eind {hk.maat(f1)[0]:.2f}/{hk.maat(f1)[1]:.0f}\n\n'

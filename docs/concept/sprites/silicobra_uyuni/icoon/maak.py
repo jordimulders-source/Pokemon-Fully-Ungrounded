@@ -20,4 +20,4 @@ def kleur(x,y,v):
     if v==5: return 5                                     # oog: groen -> turquoise iris (front (96,204,192)), lid en opbouw blijven
     c=11 if r.endswith('a') else 2                        # kap licht: front (228,220,202): 11 (afstand 44) of 2 (51), bijna gelijk
     return {12:c,9:9,3:3,11:2,1:1,14:14}[v]
-R.bouw('graphics/pokemon/silicobra/icon.png','docs/concept/sprites/silicobra_uyuni/af/silicobra_uyuni.png',3,kleur,D+r,orig_pal=1)
+R.bouw('graphics/pokemon/silicobra/icon.png','docs/concept/sprites/silicobra_uyuni/af/silicobra_regional.png',3,kleur,D+r,orig_pal=1)

@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/vuurwerk_fase1/af/vuurwerk_fase1.png 16x31 oy0 ox1 pal2 (pal2: gezicht en pijl crème 3/7/6, geel 9/8, roze lijf lila-magenta 12/13/14, rode pijlonderkant 10/14, lijn 15)
+half_icoon: docs/concept/sprites/vuurwerk_fase1/af/axolaunch.png 16x31 oy0 ox1 pal2 (pal2: gezicht en pijl crème 3/7/6, geel 9/8, roze lijf lila-magenta 12/13/14, rode pijlonderkant 10/14, lijn 15)

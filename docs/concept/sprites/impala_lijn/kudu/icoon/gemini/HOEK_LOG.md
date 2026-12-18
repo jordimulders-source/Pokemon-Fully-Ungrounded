@@ -1,7 +1,7 @@
 # Test H3: blinde proef sjabloon v2 (Kudoro), log
 
 Opdracht (Jordi, 29 nov): "Iconen, test H3: blinde proef van sjabloon v2 (icoon_pijplijn/RAPPORT_TEST_H2.md) op Kudoro, Sputnot en Yakuray. Alleen de kijkhoek, nog geen icoon bouwen." · "Per soort één prompt uit sjabloon v2 ... Ik draai elke prompt 2–3 keer. Geen tweede ronde: de uitkomst per soort is \"lukt in één prompt\" of \"lukt niet, omdat ...\"."
-Bijlage: alleen `front_8x.png` (`impala_lijn/kudu/af/kudu.png` op 8×, wit), nieuw Gemini-gesprek per poging. Resultaten: `h3_a.png`, `h3_b.png`, `h3_c.png`. Referentievel `h_ref.png` (Sawsbuck, Stantler, Wyrdeer; `icoon_pijplijn/h2_ref.py`).
+Bijlage: alleen `front_8x.png` (`impala_lijn/kudu/af/kudoro.png` op 8×, wit), nieuw Gemini-gesprek per poging. Resultaten: `h3_a.png`, `h3_b.png`, `h3_c.png`. Referentievel `h_ref.png` (Sawsbuck, Stantler, Wyrdeer; `icoon_pijplijn/h2_ref.py`).
 
 ## Bouw en blok
 Bouw: **staande viervoeter** (hert-type, lange poten, grote hoorns). Geen van de twee blokken past: LIGGEND laat het dier liggen (hert-iconen blijven op vier poten staan), RECHTOP zegt "only its feet show" (bij hert-iconen blijven de poten zichtbaar, alleen korter). Ingevuld: een eigen viervoeterblok (rug van boven, kop vóór met de nek erachter, poten korter in perspectief: de Curiqui-zin uit H2).

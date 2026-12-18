@@ -9,7 +9,7 @@ def rgb_from(path,bg=(255,255,255)):
     img=np.zeros((64,64,3),'uint8'); img[:]=bg
     for k in range(1,len(pal)): img[o==k]=pal[k]
     return Image.fromarray(img)
-src=[('r17',UIT_:= 'sprite/r17/capykart.png'),('kaal','sprite/r17/kaal16.png'),('model',None),('Dundragoon',SP+'dundragoon/af/dundragoon.png'),('Zapacha',SP+'viscacha/af/viscacha.png'),('Skinguin',SP+'skinguin/af/skinguin.png'),('r15b','sprite/r15b/capykart_creme.png')]
+src=[('r17',UIT_:= 'sprite/r17/capykart.png'),('kaal','sprite/r17/kaal16.png'),('model',None),('Dundragoon',SP+'dundragoon/af/dundragoon.png'),('Zapacha',SP+'viscacha/af/zapacha.png'),('Skinguin',SP+'skinguin/af/skinguin.png'),('r15b','sprite/r15b/capykart_creme.png')]
 m=model_op_schaal()
 pan=[]
 for n,p in src:

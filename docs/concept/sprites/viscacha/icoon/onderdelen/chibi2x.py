@@ -9,7 +9,7 @@ from PIL import Image
 sys.path.insert(0,'docs/concept/sprites/viscacha/icoon/onderdelen'); import delen as Dl
 D='docs/concept/sprites/viscacha/'
 naam=sys.argv[1]; s_l=float(sys.argv[2]); f=s_l/0.5
-fr=np.array(Image.open(D+'af/viscacha.png'))[:64]; lab=np.load(D+'icoon/onderdelen/delen.npy'); names=[d[0] for d in Dl.DELEN]
+fr=np.array(Image.open(D+'af/zapacha.png'))[:64]; lab=np.load(D+'icoon/onderdelen/delen.npy'); names=[d[0] for d in Dl.DELEN]
 KOP={'kop','verre oor','nabije oor','elektrisch motief'}
 kopm=np.isin(lab,[i for i,n in enumerate(names) if n in KOP])
 NEK=np.array([21,38]); H=W=96; O=np.array([20,20])

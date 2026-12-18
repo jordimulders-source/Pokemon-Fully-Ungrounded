@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/picapau_evo/af/picapau_evo.png 32x31 oy0 ox0 pal0 (pal0 bruin zoals Pidgey/Fearow (keurder): licht 11, midden 7, schaduw 6, donker 14; buik 3/11/2; f4 = f3 fase oy0 ox0 (Jordi: linksonder) + gaten in de 1-px lijnen dicht (§0 nr. 35))
+half_icoon: docs/concept/sprites/picapau_evo/af/picaraio.png 32x31 oy0 ox0 pal0 (pal0 bruin zoals Pidgey/Fearow (keurder): licht 11, midden 7, schaduw 6, donker 14; buik 3/11/2; f4 = f3 fase oy0 ox0 (Jordi: linksonder) + gaten in de 1-px lijnen dicht (§0 nr. 35))

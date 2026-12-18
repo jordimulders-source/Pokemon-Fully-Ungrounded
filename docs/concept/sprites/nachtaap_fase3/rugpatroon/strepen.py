@@ -49,7 +49,7 @@ for i, (lab, arr) in enumerate([('zonder (v7)', idx0)] + list(var.items())):
     vel.paste(t.resize((192, 192), Image.NEAREST), (x, 26)); vel.paste(t, (x, 226))
     vel.paste(t.crop((14, 22, 50, 50)).resize((108, 84), Image.NEAREST), (x + 76, 226)); d.text((x, 6), lab, font=F, fill='black')
 d.text((10, 322), 'Referenties (Gen 3, 2x): strepen over de rug', font=F, fill='black')
-fase2 = Image.open(os.path.join(H, '../../nachtaap_evo/af/nachtaap_evo.png')).convert('RGBA'); b2 = Image.new('RGBA', (64, 64), 'white'); b2.alpha_composite(fase2)
+fase2 = Image.open(os.path.join(H, '../../nachtaap_evo/af/moonkey.png')).convert('RGBA'); b2 = Image.new('RGBA', (64, 64), 'white'); b2.alpha_composite(fase2)
 for i, (n, t) in enumerate([('fase 2', b2.convert('RGB'))] + [(n, gba(n)) for n in ('raikou', 'linoone', 'zigzagoon', 'furret')]):
     x = 10 + i * 130; vel.paste(t.resize((128, 128), Image.NEAREST), (x, 340)); d.text((x, 455), n, font=f, fill='black')
 vel.save(os.path.join(H, 'vel_strepen.png'))

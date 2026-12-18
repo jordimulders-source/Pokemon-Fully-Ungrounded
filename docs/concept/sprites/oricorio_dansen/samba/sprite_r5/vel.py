@@ -8,7 +8,7 @@ r5=rgba('samba.png'); r4=rgba('r4_ref.png')
 m=Image.open('../model/gemini_r10.png').convert('RGB'); x0,y0,s=19.3344,29.216,950.272
 mc=m.crop((int(x0),int(y0),int(x0+s),int(y0+s))).resize((512,512),Image.LANCZOS)
 baile=rgba('../../../../../../graphics/pokemon/oricorio/anim_front.png').crop((0,0,64,64))
-cum=rgba('../../cumbia/af/cumbia.png'); tan=rgba('../../tango/af/tango.png')
+cum=rgba('../../cumbia/af/oricorio_cumbia.png'); tan=rgba('../../tango/af/oricorio_tango.png')
 W=Image.new('RGB',(3*532+10,30+512+40+228+40+256+40+90),(232,232,232)); d=ImageDraw.Draw(W)
 for i,(im,t) in enumerate([(op(r5,'white',8),'samba r5 (8x)'),(op(r4,'white',8),'samba r4 (8x)'),(mc,'model gemini_r10 (zelfde schaal en plaats)')]):
     W.paste(im,(i*532,30)); d.text((i*532+4,10),t,fill='black')

@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/rufflet_regional/af/rufflet.png 17x23 oy0 ox1 pal2 (pal2 zoals Rufflet: wit 3 > 2, vleugel 2 > 1 > 14, kuif rood 10, snavel/poten geel 9 > 8 > 6)
+half_icoon: docs/concept/sprites/rufflet_regional/af/rufflet_regional_regional.png 17x23 oy0 ox1 pal2 (pal2 zoals Rufflet: wit 3 > 2, vleugel 2 > 1 > 14, kuif rood 10, snavel/poten geel 9 > 8 > 6)

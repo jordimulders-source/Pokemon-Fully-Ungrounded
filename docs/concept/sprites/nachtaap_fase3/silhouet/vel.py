@@ -28,7 +28,7 @@ def eigen(p):
     a = Image.open(os.path.join(HERE, p)).convert('RGBA'); b = Image.new('RGBA', (64, 64), 'white'); b.alpha_composite(a)
     return b.convert('RGB'), int((np.array(a)[:64, :, 3] > 0).sum())
 refs = [(sil(S), f'fase 3: {int(S.sum())}')]
-for p, lab in (('../../nachtaap/ronde12/variant_spiraal/anim_front.png', 'fase 1'), ('../../nachtaap_evo/af/nachtaap_evo.png', 'fase 2')):
+for p, lab in (('../../nachtaap/ronde12/variant_spiraal/anim_front.png', 'fase 1'), ('../../nachtaap_evo/af/moonkey.png', 'fase 2')):
     try:
         t, n = eigen(p); refs.append((t.crop((0, 0, 64, 64)), f'{lab}: {n}'))
     except Exception as e: pass

@@ -5,7 +5,7 @@
 import sys; from PIL import Image; import numpy as np
 IN, OUT = sys.argv[1], sys.argv[2]
 R, Y, B = (74, 24, 27), (221, 252, 70), (137, 84, 59)
-f2 = np.asarray(Image.open('fase2_bug/af/glitch_fase2.png').convert('RGBA')).astype(int)
+f2 = np.asarray(Image.open('fase2_bug/af/errorlog.png').convert('RGBA')).astype(int)
 a = np.asarray(Image.open(IN).convert('RGBA')).astype(int).copy(); H, W = a.shape[:2]
 def is_(arr, c): return (arr[..., :3] == c).all(-1) & (arr[..., 3] > 0)
 def oogblok(x0, x1, y0, y1):

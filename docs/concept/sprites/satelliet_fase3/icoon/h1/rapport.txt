@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/satelliet_fase3/af/ruimtestation.png 30x23 oy1 ox0 pal2 (pal2: witte buizen 3, lila 12/11, blauw 4, lijnen 15 (handmatige tabel))
+half_icoon: docs/concept/sprites/satelliet_fase3/af/cosmodome.png 30x23 oy1 ox0 pal2 (pal2: witte buizen 3, lila 12/11, blauw 4, lijnen 15 (handmatige tabel))

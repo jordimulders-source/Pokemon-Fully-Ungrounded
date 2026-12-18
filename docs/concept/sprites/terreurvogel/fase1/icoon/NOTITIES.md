@@ -1,5 +1,5 @@
 # Icoon Pecklith (terreurvogel fase 1) (17 dec, gesprek 9)
-- Route: front als model (ICOON_WERKWIJZE §0 nr. 28/32). Model = `terreurvogel/fase1/af/terreurvogel_fase1.png`.
+- Route: front als model (ICOON_WERKWIJZE §0 nr. 28/32). Model = `terreurvogel/fase1/af/pecklith.png`.
 - Onmisbare kenmerken (SPEC/front): terreurvogelkuiken: grote okerstenen haaksnavel, lichtbruin gezicht, bruin lijf met witte buik, oranje voeten; Pidgeot-oog (geel met pupil).
 - Gezichtstabel: oog `donker` [29,26,32,30] (Pidgeot-icoon: het oog wordt 1 donkere pixel); geen mond.
 - Wegvallen: niets bewust.

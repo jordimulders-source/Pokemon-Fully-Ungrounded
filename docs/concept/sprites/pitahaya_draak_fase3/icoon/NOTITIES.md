@@ -1,7 +1,7 @@
 # Pitarex: party-icoon (gesprek 3, 17 dec)
 
 ## Stap 1
-- Route: front `pitahaya_draak_fase3/af/pitahaya_draak_fase3.png` (§0 nr. 28, 32).
+- Route: front `pitahaya_draak_fase3/af/pitarex.png` (§0 nr. 28, 32).
 - Onmisbaar (SPEC): komododraak op twee poten, voorover leunend; dragonfruit-knotsen (roze) op kop, rug en staartpunt; witte buik met pitjes; groen lijf met cactusribben; lange staart in een boog.
 - Gezichtstabel: oog wit met zwart ervoor [9,22,11,24] (f1/f2 `pupil`, f3/f4 `gf`). Bek met tanden: geen vak.
 

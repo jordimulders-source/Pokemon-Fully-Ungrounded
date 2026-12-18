@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/oricorio_dansen/tango/af/tango.png 31x29 oy0 ox0 pal3 (pal3: lijf blauwgrijs 5/4, schaduw 15, franje rood 8, snavel/poten roze 7, lijn 15)
+half_icoon: docs/concept/sprites/oricorio_dansen/tango/af/oricorio_tango.png 31x29 oy0 ox0 pal3 (pal3: lijf blauwgrijs 5/4, schaduw 15, franje rood 8, snavel/poten roze 7, lijn 15)

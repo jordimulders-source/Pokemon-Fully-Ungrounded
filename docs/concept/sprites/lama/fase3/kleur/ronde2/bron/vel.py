@@ -22,7 +22,7 @@ W.paste(on(spr, LICHT, 4), (280, 30)); W.paste(on(spr, DONKER, 4), (550, 30))
 d.text((280, 290), 'ronde 2, 4x licht', fill=(0, 0, 0), font=F); d.text((550, 290), 'ronde 2, 4x donker', fill=(0, 0, 0), font=F)
 W.paste(on(spr, LICHT), (830, 40)); W.paste(on(spr, DONKER), (910, 40)); d.text((830, 110), '1x licht / donker', fill=(0, 0, 0), font=F)
 refs = [('ronde 2', spr), ('ronde 1b', load('docs/concept/sprites/lama/fase3/kleur/ronde1b/lama3.png')),
-        ('lama fase 2', load('docs/concept/sprites/lama/fase2/af/lama.png')), ('girafarig', load('graphics/pokemon/girafarig/anim_front.png')),
+        ('lama fase 2', load('docs/concept/sprites/lama/fase2/af/llamauler.png')), ('girafarig', load('graphics/pokemon/girafarig/anim_front.png')),
         ('stantler', load('graphics/pokemon/stantler/anim_front.png')), ('entei', load('graphics/pokemon/entei/anim_front.png')),
         ('tauros', load('graphics/pokemon/tauros/anim_front.png'))]
 x = 10

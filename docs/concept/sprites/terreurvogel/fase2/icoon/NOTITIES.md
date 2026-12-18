@@ -1,5 +1,5 @@
 # Icoon Terroraxe (terreurvogel fase 2) (17 dec, gesprek 9)
-- Route: front als model (ICOON_WERKWIJZE §0 nr. 28/32). Model = `terreurvogel/fase2/af/terreurvogel_fase2.png`.
+- Route: front als model (ICOON_WERKWIJZE §0 nr. 28/32). Model = `terreurvogel/fase2/af/terroraxe.png`.
 - Onmisbare kenmerken (SPEC/front): liggend/rennend terreurvogel met grote stenen bijlsnavel, antraciet lijf met roest, roestrode kop, lichte poten; Spearow-oog.
 - Gezichtstabel: oog `donker` [16,29,19,32] (Spearow-icoon: 1 donkere pixel); open snavel via gewone reductie; geen mondvak.
 - Wegvallen: niets bewust.

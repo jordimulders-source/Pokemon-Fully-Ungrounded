@@ -14,7 +14,7 @@ if vr.shape==sr.shape:
 def on(fn,bgc,z):
     x=Image.open(fn).convert('RGBA'); g=Image.new('RGBA',x.size,bgc+(255,)); g.alpha_composite(x); return g.resize((x.width*z,x.height*z),Image.NEAREST).convert('RGB')
 on('sprite.png',(255,255,255),8).save('sprite_8x.png')
-F3='../../../vuurwerk_fase3/af/vuurwerkslang.png'
+F3='../../../vuurwerk_fase3/af/pyrowyrm.png'
 V=Image.new('RGB',(2*522+10,512+20+128+20),'white')
 for k,f in enumerate(['sprite.png',F3]):
     x=10+k*522; V.paste(on(f,(255,255,255),8),(x,10)); y=512+20

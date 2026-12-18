@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/picapau_evo/af/picapau_evo.png 31x31 oy0 ox1 pal0 (pal0 bruin zoals Pidgey/Fearow (keurder): licht 11, midden 7, schaduw 6, donker 14; buik 3/11/2)
+half_icoon: docs/concept/sprites/picapau_evo/af/picaraio.png 31x31 oy0 ox1 pal0 (pal0 bruin zoals Pidgey/Fearow (keurder): licht 11, midden 7, schaduw 6, donker 14; buik 3/11/2)

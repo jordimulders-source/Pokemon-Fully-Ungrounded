@@ -10,20 +10,20 @@ from f2b import *
 B = '../../../'
 
 SOORTEN = {
-    'tillegs': 'langpootmug/af/langpootmug.png',
-    'harvestilt': 'hooiwagen/af/hooiwagen.png',
-    'stellet': 'ster_pseudo/fase1_ster/af/ster.png',
-    'supernyx': 'ster_pseudo/fase2_supernova/af/supernova.png',
-    'singulord': 'ster_pseudo/fase3_zwart_gat/af/zwart_gat.png',
-    'pumakay': 'kay_pacha/af/kay_pacha.png',
-    'yakuray': 'uku_pacha/af/uku_pacha.png',
-    'mamallpa': 'pachamama/af/pachamama.png',
+    'tillegs': 'langpootmug/af/tillegs.png',
+    'harvestilt': 'hooiwagen/af/harvestilt.png',
+    'stellet': 'ster_pseudo/fase1_ster/af/stellet.png',
+    'supernyx': 'ster_pseudo/fase2_supernova/af/supernyx.png',
+    'singulord': 'ster_pseudo/fase3_zwart_gat/af/singulord.png',
+    'pumakay': 'kay_pacha/af/pumakay.png',
+    'yakuray': 'uku_pacha/af/yakuray.png',
+    'mamallpa': 'pachamama/af/mamallpa.png',
     # 18 dec, Jordi: "Picapau kan je laten springen, gnomini en gnomad op en neer laten waggelen. Terroraxe lijn ook een soort sprong"
     'picapau': 'picapau/af/picapau.png',
     'gnomini': 'gnomini/af/gnomini.png',
     'gnomad': 'gnomad/af/gnomad.png',
-    'pecklith': 'terreurvogel/fase1/af/terreurvogel_fase1.png',
-    'terroraxe': 'terreurvogel/fase2/af/terreurvogel_fase2.png',
+    'pecklith': 'terreurvogel/fase1/af/pecklith.png',
+    'terroraxe': 'terreurvogel/fase2/af/terroraxe.png',
 }
 
 def laad(p):

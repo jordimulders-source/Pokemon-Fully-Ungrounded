@@ -1,6 +1,6 @@
 import numpy as np; from PIL import Image; from scipy import ndimage
 S='/tmp/claude-0/-home-user-Pokemon-Fully-Ungrounded/baa723ca-9a59-57cb-a7fa-8bc38c6c4272/scratchpad/v4'; SP='../../../../'
-FR={'cholucha':'lama/fase3/af/lama3.png','nocticue':'nachtaap/af/nachtaap.png'}
+FR={'cholucha':'lama/fase3/af/cholucha.png','nocticue':'nachtaap/af/nocticue.png'}
 SRC={'cholucha':S+'/chol_o2.npy','nocticue':S+'/noc_idx.npy'}
 CUT={'cholucha':47,'nocticue':60}
 out={}

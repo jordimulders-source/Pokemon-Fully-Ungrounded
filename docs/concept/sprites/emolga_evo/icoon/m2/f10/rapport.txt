@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/emolga_evo/af/model.png 28x32 oy1 ox0 pal2 (pal2 zoals Emolga: zwart 1/14 met lijn 15, wit 3/2, geel 9/8; oogvak strak om pupil + wit (x14-19, y54-58), vizier via de gewone reductie)
+half_icoon: docs/concept/sprites/emolga_evo/af/volugo.png 28x32 oy1 ox0 pal2 (pal2 zoals Emolga: zwart 1/14 met lijn 15, wit 3/2, geel 9/8; oogvak strak om pupil + wit (x14-19, y54-58), vizier via de gewone reductie)

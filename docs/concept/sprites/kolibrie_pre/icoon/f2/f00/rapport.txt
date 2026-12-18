@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/kolibrie_pre/af/kolibrie_pre.png 20x18 oy0 ox0 pal2 (pal2 nagelopen: lila 12/11/4/14 (licht linksboven), buik 3, pootjes 7/6, lijn 15)
+half_icoon: docs/concept/sprites/kolibrie_pre/af/hummlet.png 20x18 oy0 ox0 pal2 (pal2 nagelopen: lila 12/11/4/14 (licht linksboven), buik 3, pootjes 7/6, lijn 15)

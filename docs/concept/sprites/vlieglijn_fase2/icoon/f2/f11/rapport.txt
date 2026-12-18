@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/vlieglijn_fase2/af/mug.png 29x32 oy1 ox1 pal2 (pal2: vleugels grijs 3/2/1/14, lijf lila/magenta/paars 12/13/11/14, poten 11/14, geel 9/8, LED 12/13, lijn 15)
+half_icoon: docs/concept/sprites/vlieglijn_fase2/af/buzzquito.png 29x32 oy1 ox1 pal2 (pal2: vleugels grijs 3/2/1/14, lijf lila/magenta/paars 12/13/11/14, poten 11/14, geel 9/8, LED 12/13, lijn 15)

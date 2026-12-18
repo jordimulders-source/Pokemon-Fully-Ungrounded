@@ -1,6 +1,6 @@
 # sprite_8x.png + vel.png: r14 | B | fase 3 op 8x; palet voor/na met luma; 1x/2x licht/donker
 from PIL import Image, ImageDraw
-F3='../../../vuurwerk_fase3/af/vuurwerkslang.png'
+F3='../../../vuurwerk_fase3/af/pyrowyrm.png'
 def on(fn,bgc,z):
     a=Image.open(fn).convert('RGBA'); bg=Image.new('RGBA',a.size,bgc+(255,)); bg.alpha_composite(a)
     return bg.resize((a.width*z,a.height*z),Image.NEAREST).convert('RGB')

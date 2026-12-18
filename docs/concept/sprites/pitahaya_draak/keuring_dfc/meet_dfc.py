@@ -31,7 +31,7 @@ def zwak_paren(f):
             if abs(L[i]-L[j])<20: C[tuple(sorted((int(i),int(j))))]+=1
     return C
 if __name__=='__main__':
-    fs=sys.argv[1:] or ['../af/pitahaya_draak.png']
+    fs=sys.argv[1:] or ['../af/pitaling.png']
     if '--ref' in fs: fs=[R+n+'/anim_front.png' for n in('treecko','cacnea','bagon','oddish','larvitar')]
     for f in fs:
         s=stats(f);r=meet(f)

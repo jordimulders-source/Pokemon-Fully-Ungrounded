@@ -60,7 +60,7 @@ def main():
     for t, lst in uit:
         rijen.append((t + ' (8x)', [op(im, LICHT, 8, box, raster=True) for im, box in lst]))
     # 3. geheel 1x en 2x naast de lijn en 6 Gen 3-sprites
-    lijn = [eigen(os.path.join(SP, 'olinguito_v2/af/olinguito.png')), eigen(os.path.join(SP, 'coathief/af/coathief.png')), r8]
+    lijn = [eigen(os.path.join(SP, 'olinguito_v2/af/bandolingo.png')), eigen(os.path.join(SP, 'coathief/af/coathief.png')), r8]
     lijn += [echt(n) for n in ('zangoose', 'sneasel', 'linoone', 'mightyena', 'ursaring', 'furret')]
     rijen.append(('1x: olinguito, coathief, ronde 8, zangoose, sneasel, linoone, mightyena, ursaring, furret',
                   [op(i, LICHT, 1) for i in lijn]))

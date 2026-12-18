@@ -2,7 +2,7 @@
 import sys, numpy as np; sys.path.insert(0,'sprite_r5'); from gemeen2 import *; from PIL import Image, ImageDraw
 W=(255,255,255)
 a=np.array(Image.open('sprite_r5/guarana2_r5_A.png')); b=np.array(Image.open('sprite_r4/guarana2_r4_A.png'))
-f1=Image.open('../guarana/af/guarana.png').convert('RGBA')
+f1=Image.open('../guarana/af/guaraneye.png').convert('RGBA')
 V=Image.new('RGB',(1584,1000),'white'); d=ImageDraw.Draw(V)
 V.paste(rgb(a,W).resize((512,512),0),(0,20)); V.paste(rgb(b,W).resize((512,512),0),(528,20))
 f8=f1.resize((512,512),0); V.paste(f8,(1056,20),f8)

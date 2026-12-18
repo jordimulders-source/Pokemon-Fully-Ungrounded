@@ -26,7 +26,7 @@ for i,s in enumerate(NAMES): d.text((14+i*522,12),s,fill=(200,0,0))
 yy=532; xx=10
 for bg in [(248,248,248,255),(40,40,48,255)]:
     t=Image.new('RGBA',(72,72),bg); t.paste(sp,(4,4),sp); V.paste(t,(xx,yy)); xx+=80
-refs=[rgba(S+'skinguin/af/skinguin.png'),rgba(S+'dundragoon/af/dundragoon.png'),rgba(S+'viscacha/af/viscacha.png'),gba('stantler'),gba('girafarig')]
+refs=[rgba(S+'skinguin/af/skinguin.png'),rgba(S+'dundragoon/af/dundragoon.png'),rgba(S+'viscacha/af/zapacha.png'),gba('stantler'),gba('girafarig')]
 for r in refs:
     t=Image.new('RGBA',(72,72),(248,248,248,255)); t.paste(r,(4,4),r); V.paste(t,(xx,yy)); xx+=80
 yy+=82; xx=10

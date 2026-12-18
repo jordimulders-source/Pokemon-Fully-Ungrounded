@@ -3,7 +3,7 @@
 Normen: ICOON_WERKWIJZE bovenste regel, §0, §1, §3, §3b. Gekeken op 1× en vergroot (per pixel, indexdump), naast murkrow, spearow, fearow, doduo, dodrio, pidgeot, natu, honchkrow, haunter, gastly, alakazam, claydol, machamp, sandslash, torchic.
 Kolommen: A herkenbaar / B niet negatief / vlek / effen vlak / kenmerken / oog (en mond) als oog te zien / cijfer.
 
-## 1. Stinkling (hoatzin/icoon_fase1/m1)
+## 1. Stinkling (hoatzin/icoon_stinkling/m1)
 | fase | A | B | vlek | effen | kenmerken | oog | cijfer |
 |---|---|---|---|---|---|---|---|
 | f00 | ja | nee | nee | **ja** | poten, vleugel, snavel ja; zwart lijf zonder tonen; gelige dons weg | zwak (2 px 15 naast 14) | 4 |

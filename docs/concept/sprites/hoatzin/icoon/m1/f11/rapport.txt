@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/hoatzin/af/hoatzin_fase2.png 25x32 oy1 ox1 pal4 (pal4: lijf grijs 2/1/14 + donkerste schaduw 15, zuur geelgroen 5/4, blauwe gezichtshuid 12/6, rood oog 13)
+half_icoon: docs/concept/sprites/hoatzin/af/hoatoxin.png 25x32 oy1 ox1 pal4 (pal4: lijf grijs 2/1/14 + donkerste schaduw 15, zuur geelgroen 5/4, blauwe gezichtshuid 12/6, rood oog 13)

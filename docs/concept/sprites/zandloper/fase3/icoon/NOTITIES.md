@@ -1,5 +1,5 @@
 # Icoon Mainglass (zandloper fase 3) (17 dec, gesprek 9)
-- Route: front als model (ICOON_WERKWIJZE §0 nr. 28/32). Model = `zandloper/fase3/af/zandloper_fase3.png`.
+- Route: front als model (ICOON_WERKWIJZE §0 nr. 28/32). Model = `zandloper/fase3/af/mainglass.png`.
 - Onmisbare kenmerken (SPEC/front): zand-djinn met brein-hoofd, gespierde armen met lichtblauwe boeien, gebroken zandloper onder de staart; ogen wit met pupil (r8), mond r5.
 - Gezichtstabel: ogen `pupil` [23,16,26,19] en [29,16,32,19] (wit met zwarte pupil; zoals Haunter/Gastly-icoon); mond `donker` [27,22,33,23].
 - Wegvallen: niets bewust.

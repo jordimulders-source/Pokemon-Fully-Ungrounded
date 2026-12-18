@@ -11,7 +11,7 @@ def kleur(x,y,v):
     if r=='r3x': return {12:6,11:14,14:15,4:15,3:3,5:2,2:2,1:1,15:15}[v]   # proef: c 6 / b 14 / e 15
     if r>='r3': return {12:7,11:6,14:14,4:14,3:3,5:2,2:2,1:1,15:15}[v]   # r3: c 7 / b 6 / e+4 14
     return {12:6,11:b,14:14,4:14,3:3,5:2,2:2,1:1,15:15}[v]
-fr=Image.open(R.RT+'docs/concept/sprites/muk_hoenn/af/muk_hoenn.png')
+fr=Image.open(R.RT+'docs/concept/sprites/muk_hoenn/af/muk_regional.png')
 A=[[fr.getpixel((x,y)) for x in range(13,31)] for y in range(10,22)]
 ROWS=[1,3,5,6,9,10] if r<'r2' else [1,3,4,6,8,10]; COLS=[0,3,6,9,12,15]   # elke 3e kolom (factor 1/3 in x en y); r2: rijen 4 en 8 (met de lichte bovenkant van elke laag, zoals de front)
 red=[[A[y][x] for x in COLS] for y in ROWS]
@@ -26,4 +26,4 @@ def drol(dy):
     for p in fix: d[(p[0],p[1]+dy)]=15
     return d
 print('drol geschrapt:'); [print(' '+''.join('.' if v==0 else '%x'%v for v in rij)) for rij in red]
-R.bouw('graphics/pokemon/muk/icon.png','docs/concept/sprites/muk_hoenn/af/muk_hoenn.png',5,kleur,D+r,f1_extra=drol(0),f2_extra=drol(1),orig_pal=2)
+R.bouw('graphics/pokemon/muk/icon.png','docs/concept/sprites/muk_hoenn/af/muk_regional.png',5,kleur,D+r,f1_extra=drol(0),f2_extra=drol(1),orig_pal=2)

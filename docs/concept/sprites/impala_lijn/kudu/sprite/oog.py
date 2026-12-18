@@ -18,6 +18,6 @@ def box(pad,bx0,by0,bx1,by1,mid,kaart):
 IMP={1:'0',2:'K',3:'D',4:'D',5:'M',6:'M',7:'L',8:'W',9:'A',10:'A',11:'3',12:'4'}
 STA={1:'W',2:'L',3:'M',4:'D',5:'0',7:'L',8:'L',9:'L',10:'M',12:'4',13:'3',14:'K',15:'0'}
 def variant(v):
-    if v=='a': return box(R+'docs/concept/sprites/impala_lijn/impala/af/impala.png',18,22,24,26,(21,24),IMP)
+    if v=='a': return box(R+'docs/concept/sprites/impala_lijn/impala/af/impalar.png',18,22,24,26,(21,24),IMP)
     if v=='b': return box(R+'graphics/pokemon/stantler/anim_front_gba.png',23,23,29,27,(26,26),STA)
     return [(x,22,'0','oog c: lidlijn uit het model') for x in range(10,14)]+[(10,23,'W','oog c: oogwit'),(11,23,'0','oog c: pupil'),(12,23,'W','oog c: oogwit'),(13,23,'0','oog c: ooghoek')]

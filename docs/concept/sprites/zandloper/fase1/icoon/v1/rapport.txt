@@ -1,4 +1,4 @@
-vlak_naar_icoon: model docs/concept/sprites/zandloper/fase1/af/zandloper_fase1.png, 21x21, pal3 (pal3: oranje zand 13/10, blauw glas 5/6, hout)
+vlak_naar_icoon: model docs/concept/sprites/zandloper/fase1/af/grainglass.png, 21x21, pal3 (pal3: oranje zand 13/10, blauw glas 5/6, hout)
 palet pal3; fout per palet: pal0=0.0 pal1=0.0 pal2=0.0 pal3=0.0 pal4=0.0 pal5=0.0
     248,248,248 (  2 px) -> vast       idx  3 255,255,255
     222,244,250 ( 14 px) -> vast       idx  3 255,255,255

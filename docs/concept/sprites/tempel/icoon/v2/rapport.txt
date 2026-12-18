@@ -1,4 +1,4 @@
-vlak_naar_icoon: model docs/concept/sprites/tempel/af/tempel.png, 25x24, pal5 (pal5: steen 3/2/1/14, mos 5/4, goud licht 9/13 (handmatige tabel))
+vlak_naar_icoon: model docs/concept/sprites/tempel/af/huacasa.png, 25x24, pal5 (pal5: steen 3/2/1/14, mos 5/4, goud licht 9/13 (handmatige tabel))
 palet pal5; fout per palet: pal0=0.0 pal1=0.0 pal2=0.0 pal3=0.0 pal4=0.0 pal5=0.0
     222,214,186 ( 19 px) -> vast       idx  3 255,255,255
     180,176,156 ( 75 px) -> vast       idx  2 189,189,180

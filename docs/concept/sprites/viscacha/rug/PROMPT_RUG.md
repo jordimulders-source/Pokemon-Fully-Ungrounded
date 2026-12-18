@@ -1,7 +1,7 @@
 # Gemini-prompt: viscacha, rugsprite (18 nov)
 
 Werkwijze: `../../rug_icoon_studie/STUDIE.md` §5A. Nieuw gesprek in Gemini, twee bijlagen:
-1. `../af/viscacha_8x.png` (onze goedgekeurde front)
+1. `../af/zapacha_8x.png` (onze goedgekeurde front)
 2. `rugbuur_raticate_8x.png` (Raticate's echte Gen 3-rugsprite, alleen als voorbeeld van het standpunt)
 
 ## Prompt
@@ -35,7 +35,7 @@ Prompt r2 (hetzelfde gesprek, één bijsturing):
 - `gemini_p3_met_raticate.png` (met Raticate): Raticate's bruin, vachttextuur en oren lopen erin.
 - Jordi: "Het lijkt dat de raticate sprite eerder in de weg zit dan helpt, misschien nog 1 nieuwe prompt waar je raticate helemaal weglaat?"
 
-## Prompt r4 (nieuw gesprek, alleen bijlage `../af/viscacha_8x.png`)
+## Prompt r4 (nieuw gesprek, alleen bijlage `../af/zapacha_8x.png`)
 > This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 >
 > Viewpoint: seen from behind and slightly above on the left. The body faces away from the viewer, toward the upper right. The head is turned in profile over its shoulder at the right side, so we see one eye, the yellow cheek tuft and the whiskers. Zoomed in: the creature is a bit larger than in my image and the bottom is cut off by a straight horizontal line, with nothing below it.

@@ -15,7 +15,7 @@ def save(arr,pal,name):
     w.convert('RGB').resize((arr.shape[1]*8,arr.shape[0]*8),Image.NEAREST).save(K+name.replace('.png','_8x.png'))
 log=[]
 # ================= 1. Sunperor rug v2 =================
-fr=Image.open(SP+'koningstiran/af/sapa_inca.png'); sp=fr.getpalette(); sf=np.array(fr)
+fr=Image.open(SP+'koningstiran/af/sunperor.png'); sp=fr.getpalette(); sf=np.array(fr)
 base=np.array(Image.open(K+'sunperor_rug_A_gaten_open.png')).astype(int)   # p1, gaten open; natief y -> y+9, x gelijk
 DY=9
 p3=mapc('nat_sunperor_rug_p3.png',sp,list(range(1,16)))
@@ -36,7 +36,7 @@ for y,xs in KOP.items():
 log.append('sunperor v2: %d px anders dan versie A'%(v2!=base).sum())
 save(v2,sp,'sunperor_rug_v2.png')
 # ================= 2. Hexpress rug =================
-fr=Image.open(SP+'spooktrein_fase3/af/spooktrein.png'); hp=fr.getpalette(); hf=np.array(fr)
+fr=Image.open(SP+'spooktrein_fase3/af/hexpress.png'); hp=fr.getpalette(); hf=np.array(fr)
 h=mapc('nat_hexpress_rug_p4.png',hp,list(range(1,16)))
 GROEN={2,3,4,5,6,13}
 def vul(a,punten):

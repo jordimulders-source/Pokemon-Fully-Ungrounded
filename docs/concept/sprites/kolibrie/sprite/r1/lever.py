@@ -48,7 +48,7 @@ m1=model_op_schaal(M1,15.5,(14.5,14.0),natbbox('f1'),P['f1'])
 m2=model_op_schaal(M2,10.24,(5.25,5.5),natbbox('f2'),P['f2'],B.S2)
 tiles=[('frame 1 (8x)',p2rgba('frame1.png').resize((W,W),0),'g'),('model frame 1 (zelfde schaal)',m1,'w'),
        ('frame 2 (8x)',p2rgba('frame2.png').resize((W,W),0),'g'),('model frame 2 (x%.2f)'%B.S2,m2,'w'),
-       ('oude Soulibri (af/)',p2rgba('../../af/kolibrie.png').resize((W,W),0),'g')]
+       ('oude Soulibri (af/)',p2rgba('../../af/soulibri.png').resize((W,W),0),'g')]
 for s in ['crobat','ninjask','beautifly']:
     tiles.append((s+' (Gen 3)',p2rgba(R+'graphics/pokemon/%s/anim_front.png'%s,(0,0,64,64)).resize((W,W),0),'g'))
 cols=4; rows=(len(tiles)+cols-1)//cols

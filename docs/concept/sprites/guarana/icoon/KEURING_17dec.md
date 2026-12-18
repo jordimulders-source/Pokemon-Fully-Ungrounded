@@ -13,7 +13,7 @@ Jordi kiest. Ik filter alleen.
 - **C4:** Guaraneye f10 is te hoekig (rechte randstukken 0,34) en f11 ook, met te weinig trapjes (44). Guarangle f00/f01 zijn in de meeste rondes te hoekig (0,33).
 - Losse pixels: geen. Alle iconen zijn één samenhangend geheel.
 
-## 1. Guaraneye (model `guarana/af/guarana.png`)
+## 1. Guaraneye (model `guarana/af/guaraneye.png`)
 Kenmerken uit de NOTITIES: S-krul-rank met grijpranken, tros rode vruchten, 3 ogen (wit + pupil).
 De rank en de S-krul zijn in alle fasen goed. De grijpranken zijn stompjes in lijnkleur, wat mag (C1). Het verschil tussen de fasen zit in de kop.
 
@@ -43,7 +43,7 @@ De rank en de S-krul zijn in alle fasen goed. De grijpranken zijn stompjes in li
 
 Geen enkele fase heeft drie ogen met een losse pupil. Zelfs in de beste fase plakken twee pupillen aan de omtrek (§0 nr. 16 en 29).
 
-## 2. Guarangle (model `guarana_fase2/af/guarana_fase2.png`)
+## 2. Guarangle (model `guarana_fase2/af/guaraneye_fase2.png`)
 Kenmerken uit de NOTITIES: vertakte liaan met lussen en blad, drie trossen, veel ogen (13).
 Lussen, drie trossen en de liaan zijn in alle fasen aanwezig. De ogen worden in alle fasen een wit zigzagpatroon zonder leesbare pupil. De maat haalt C5 niet (zie boven).
 

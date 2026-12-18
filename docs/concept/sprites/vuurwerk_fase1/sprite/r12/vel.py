@@ -4,7 +4,7 @@ def rgba(fn): return Image.open(fn).convert('RGBA')   # bestanden zijn opgeslage
 def on(fn,bgc,z):
     a=rgba(fn); bg=Image.new('RGBA',a.size,bgc+(255,)); bg.alpha_composite(a); return bg.resize((a.width*z,a.height*z),Image.NEAREST).convert('RGB')
 for f in ['stap1','A','B']: on(f+'.png',(255,255,255),8).save(f+'_8x.png')
-F=[('r11','../r11/sprite.png'),('stap1','stap1.png'),('A','A.png'),('B','B.png'),('fase 3','../../../vuurwerk_fase3/af/vuurwerkslang.png')]
+F=[('r11','../r11/sprite.png'),('stap1','stap1.png'),('A','A.png'),('B','B.png'),('fase 3','../../../vuurwerk_fase3/af/pyrowyrm.png')]
 W=len(F)*(512+10)+10; Hh=20+512+10+64*2+20+10
 V=Image.new('RGB',(W,Hh),(255,255,255)); d=ImageDraw.Draw(V)
 for k,(n,f) in enumerate(F):

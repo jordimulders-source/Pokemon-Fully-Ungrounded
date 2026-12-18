@@ -11,7 +11,7 @@ for i,(f,t) in enumerate([('r3/kudu_r3.png','a: oog impala (af, B3) 1-op-1, omge
     V.paste(s,(x,30),s); d.text((x,8),t,fill=(0,0,0,255))
 V.save('r3/oog_varianten.png')
 S=512; V=Image.new('RGBA',(3*(S+10)+200,S+40+170),(255,255,255,255)); d=ImageDraw.Draw(V)
-r3=rgba('r3/kudu_r3.png'); r2=rgba('r2/kudu_r2.png'); imp=rgba('../../impala/af/impala.png')
+r3=rgba('r3/kudu_r3.png'); r2=rgba('r2/kudu_r2.png'); imp=rgba('../../impala/af/impalar.png')
 m=Image.open('r3/model_A3.png').convert('RGBA').crop((91-6*16,0,91-6*16+1024,1024)).resize((S,S),Image.LANCZOS)
 for i,(t,im) in enumerate([('r3 8x',r3),('r2 8x',r2)]):
     b=im.resize((S,S),Image.NEAREST); V.paste(b,(i*(S+10),20),b); d.text((i*(S+10),4),t,fill=(0,0,0,255))

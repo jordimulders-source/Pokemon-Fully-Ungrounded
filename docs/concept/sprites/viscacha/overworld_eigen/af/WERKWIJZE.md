@@ -1,6 +1,6 @@
 # Overworldsprite viscacha, eigen methode zonder Gemini (19 nov)
 
-Bronnen (bevroren): front `viscacha/af/viscacha.png` + `normal.pal`, rug `viscacha/rug/af/rug.png`, icoon `viscacha/icoon/af/icon.png`.
+Bronnen (bevroren): front `viscacha/af/zapacha.png` + `normal.pal`, rug `viscacha/rug/af/rug.png`, icoon `viscacha/icoon/af/icon.png`.
 Regels: OW-meetstudie `rug_icoon_studie/overworld/meting_onderdelen/RESULTAAT.md`. Scripts: `../scripts/`, bronrasters: `../bron/`, rondes: `../werk/`.
 Alles draaien vanuit de repo-root.
 

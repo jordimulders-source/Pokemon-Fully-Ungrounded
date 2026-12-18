@@ -2,7 +2,7 @@
 
 **Oordeel: FAIL** (dicht bij af; lijf, poot, staart en band zijn nu netjes, maar het gezicht haalt het model nog niet: de mond leest als zwarte haak, de tong als staafje, en het oog heeft twee glansjes).
 
-Werkwijze: eerst blind; daarna `r7/keuring.md` gelezen en r7→r8 gedifft (49 px). Vergelijkingen: sprite 8× naast het model (bbox model x 97–942 / y 194–942 → sprite x 7–57 / y 18–63); kop op 12× naast het model, ook het model box-verkleind op het 64-raster; 1× en 3× naast Growlithe, Vulpix, Skitty (`anim_front_gba`) en `af/steenjaguar.png`; clusterscript (vlakjes ≤ 2 px).
+Werkwijze: eerst blind; daarna `r7/keuring.md` gelezen en r7→r8 gedifft (49 px). Vergelijkingen: sprite 8× naast het model (bbox model x 97–942 / y 194–942 → sprite x 7–57 / y 18–63); kop op 12× naast het model, ook het model box-verkleind op het 64-raster; 1× en 3× naast Growlithe, Vulpix, Skitty (`anim_front_gba`) en `af/mosaguar.png`; clusterscript (vlakjes ≤ 2 px).
 
 Palet-letters hieronder: A zwart (22,11,17), B (59,34,36), C (98,64,60), E (136,96,88), H (170,128,114), K (204,166,148), D lila-donker (113,86,97), J lila (174,152,181), L oog (188,178,164), N wit, F tong-donker (186,96,98), I tong-licht (230,140,134).
 

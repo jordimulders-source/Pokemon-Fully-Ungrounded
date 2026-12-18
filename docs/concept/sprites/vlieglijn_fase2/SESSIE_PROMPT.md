@@ -8,7 +8,7 @@ Alles over fase 1 staat op branch claude/peaceful-cori-756ovj (nog niet in main)
 Lees eerst:
 - CLAUDE.md (werkafspraken; vooral "Niet interpreteren", de spriteregels en de volgorde: eerst ontwerp + frontsprite).
 - docs/lessen/SPRITE_KERN.md, docs/lessen/GEMINI.md (ook de lessen onderaan van de robotvlieg, 20 nov) en docs/lessen/FAKEMON_DESIGN.md.
-- docs/concept/sprites/vlieglijn_fase1/SPEC.md: de hele ontwerpgeschiedenis van fase 1 met mijn letterlijke woorden; de fase-1-sprite staat in docs/concept/sprites/vlieglijn_fase1/af/vlieg.png (8×: vlieg_8x.png).
+- docs/concept/sprites/vlieglijn_fase1/SPEC.md: de hele ontwerpgeschiedenis van fase 1 met mijn letterlijke woorden; de fase-1-sprite staat in docs/concept/sprites/vlieglijn_fase1/af/flytron.png (8×: vlieg_8x.png).
 - docs/concept/POKEMON.md (zoek "Mug" en "Vlieg → mug") en docs/concept/IDEEEN.md (zoek "mug" en "Vlieg → mug").
 
 Wat vastligt:

@@ -20,7 +20,7 @@ def first(fn):
         import numpy as np
         a=np.array(im); r=np.array(im.convert('RGBA')); r[a==0,3]=0; return Image.fromarray(r)
     return im.convert('RGBA')
-refs=[s,first(S+'dundragoon/af/dundragoon.png'),first(S+'skinguin/af/skinguin.png'),first(S+'awki/af/awki.png'),first('graphics/pokemon/ledian/anim_front_gba.png'),first('graphics/pokemon/scizor/anim_front_gba.png')]
+refs=[s,first(S+'dundragoon/af/dundragoon.png'),first(S+'skinguin/af/skinguin.png'),first(S+'awki/af/princadee.png'),first('graphics/pokemon/ledian/anim_front_gba.png'),first('graphics/pokemon/scizor/anim_front_gba.png')]
 c=Image.new('RGB',(6*520,520),(240,240,232))
 for i,r in enumerate(refs): c.paste(op(r.resize((512,512),Image.NEAREST),L),(i*520,0))
 c.save(D+'vergelijk.png')

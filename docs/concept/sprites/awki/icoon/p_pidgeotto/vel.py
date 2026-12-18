@@ -16,7 +16,7 @@ top=[('Pidgeotto icoon',up(rgba('graphics/pokemon/pidgeotto/icon.png'),8)),
      ('Princadee (p_pidgeotto)',up(rgba(D+'p_pidgeotto/icon.png'),8)),
      ('huidig p1',up(rgba(D+'p1/icon.png'),8)),
      ('model r1_compact',rgba(D+'gemini/r1_compact.png').resize((256,256),Image.LANCZOS)),
-     ('front awki',up(rgba('docs/concept/sprites/awki/af/awki.png'),4))]
+     ('front awki',up(rgba('docs/concept/sprites/awki/af/princadee.png'),4))]
 W=sum(t[1].width for t in top)+12*len(top)+12
 rij=['pidgey','pidgeotto','spearow','taillow','swellow','starly','fletchling','pikipek','trumbeak','P','p1']
 def ic(n):

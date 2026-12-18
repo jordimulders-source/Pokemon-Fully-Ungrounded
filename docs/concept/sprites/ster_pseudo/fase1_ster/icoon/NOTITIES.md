@@ -1,5 +1,5 @@
 # Icoon Stellet (ster-pseudo fase 1) (17 dec)
-- Route: front als model (ICOON_WERKWIJZE §0 nr. 28/32). Model = `fase1_ster/af/ster.png`.
+- Route: front als model (ICOON_WERKWIJZE §0 nr. 28/32). Model = `fase1_ster/af/stellet.png`.
 - Onmisbare kenmerken (SPEC/front): blauw-witte sterbol met blauwe drakenkop, lichtblauw vlies als vleugel, blauwe pootjes; ogen zonder pupil, geen mond (SPEC: buitenaards).
 - Gezichtstabel: oog `licht` [21,28,25,32] (lichtblauw oog zonder pupil); geen mond.
 - Wegvallen: niets bewust.

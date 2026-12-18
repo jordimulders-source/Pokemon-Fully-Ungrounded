@@ -1,5 +1,5 @@
 # Icoon Sunova (Sunflora-evolutie) (17 dec, gesprek 11)
-- Route: front als model (ICOON_WERKWIJZE §0 nr. 28/32). Model = `sunflora_evo/af/sunflora_evo.png`.
+- Route: front als model (ICOON_WERKWIJZE §0 nr. 28/32). Model = `sunflora_evo/af/sunova.png`.
 - Onmisbare kenmerken (SPEC/front): zonnegezicht (blij, ogen dicht, open lachmond), kroon van gele/oranje en nachtblauwe (kosmische) bloemblaadjes, groene blaadjes onderaan, zwevend.
 - Gezichtstabel: ogen `donker` [20,25,24,27] en [30,25,35,27] (dichte ogen, navy lijn; Sunflora-icoon: dichte ooglijnen); mond open: geen vak (§3).
 - Wegvallen: puntjes van de bloemblaadjes.

@@ -5,9 +5,9 @@ from scipy import ndimage as nd
 D='/home/user/Pokemon-Fully-Ungrounded/'
 REF={
  'gnomad':(D+'docs/concept/sprites/gnomad/af/gnomad.png',{'muts':{2:'L',3:'S',4:'M',5:'H'},'roze':{6:'L',7:'S',8:'M'},'blauw':{9:'L',10:'S',11:'M'},'snor':{12:'S',13:'H'}}),
- 'welp':(D+'docs/concept/sprites/steenmozaiek/af/welp.png',{'steen':{2:'L',3:'S',4:'M',5:'H',14:'H',9:'H',10:'H'}}),
- 'steenjaguar':(D+'docs/concept/sprites/steenmozaiek/af/steenjaguar.png',{'blauwsteen':{2:'L',6:'S',7:'M',8:'H'},'bruinsteen':{3:'L',9:'S',10:'M',11:'H'}}),
- 'bloedmaan':(D+'docs/concept/sprites/lunatone_evo/af/bloedmaan.png',{'maan':{2:'S',3:'S',4:'M',5:'M',7:'H'}}),
+ 'welp':(D+'docs/concept/sprites/steenmozaiek/af/chiselcub.png',{'steen':{2:'L',3:'S',4:'M',5:'H',14:'H',9:'H',10:'H'}}),
+ 'steenjaguar':(D+'docs/concept/sprites/steenmozaiek/af/mosaguar.png',{'blauwsteen':{2:'L',6:'S',7:'M',8:'H'},'bruinsteen':{3:'L',9:'S',10:'M',11:'H'}}),
+ 'bloedmaan':(D+'docs/concept/sprites/lunatone_evo/af/lunacrim.png',{'maan':{2:'S',3:'S',4:'M',5:'M',7:'H'}}),
  'regirock':(D+'graphics/pokemon/regirock/anim_front.png',{'grijs':{6:'L',8:'S',10:'M',9:'M',12:'H',7:'H'},'oranje':{2:'L',5:'S',3:'M',4:'H',11:'H'}}),
 }
 def meet(a,groups,mask=None):

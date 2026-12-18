@@ -4,7 +4,7 @@ Palet pal5: pal5: hoofdkleur bruine kalebas-kano 6/7 + groene yerba 4/5, bombill
 Start recht/trapjes 0.20/45, eind 0.20/45
 
 --- basis (onderzoek_um1.py) ---
-Rowmate: icoon uit de front docs/concept/sprites/mate_fase2/af/mate2.png
+Rowmate: icoon uit de front docs/concept/sprites/mate_fase2/af/rowmate.png
 Script: docs/concept/sprites/icoon_pijplijn/onderzoek_um1.py (onderzoek, geen productie). Niets getekend, geen Gemini.
 Kop-lens m 1.0 op [38, 26, 8] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 29x23, doel 21
 Palet pal5: pal5: hoofdkleur bruine kalebas-kano 6/7 + groene yerba 4/5, bombilla grijs

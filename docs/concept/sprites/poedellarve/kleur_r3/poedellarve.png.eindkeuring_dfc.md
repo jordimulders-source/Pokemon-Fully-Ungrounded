@@ -1,6 +1,6 @@
 # Herkeuring poedellarve kleur r3: kleuren en schaduwen (Dragonfly Cave + Gen 3, 7 nov)
 
-Alleen kleur en schaduw, zoals de eindkeuring van `af/` (`../af/poedellarve.png.eindkeuring_dfc.md`). Vorm en ontwerp niet gekeurd.
+Alleen kleur en schaduw, zoals de eindkeuring van `af/` (`../af/pupoodle.png.eindkeuring_dfc.md`). Vorm en ontwerp niet gekeurd.
 Sprite `kleur_r3/poedellarve.png`. Zelf nagemeten tegen `af/`: alpha-diff 0; 21 px anders, precies de lijst in NOTITIES.md; palet 7 = 226,216,200. Vellen (scratch): `eindkeurder/vel_r3.png` (8× + 1× licht/donker naast af/, poedelmot, Altaria en Wurmple) en `eindkeurder/r3_vs_af.png` (12×, af links, r3 rechts).
 
 ## Controles

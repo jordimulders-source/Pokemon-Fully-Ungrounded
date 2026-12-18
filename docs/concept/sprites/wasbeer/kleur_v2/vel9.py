@@ -6,7 +6,7 @@ from vel8 import echt, eigen, op, LICHT, DONKER, HERE, SP
 
 def main():
     r9, r9b, r8 = (eigen(os.path.join(HERE, n + '.png')) for n in ('ronde9', 'ronde9b', 'ronde8'))
-    oli = eigen(os.path.join(SP, 'olinguito_v2/af/olinguito.png'))
+    oli = eigen(os.path.join(SP, 'olinguito_v2/af/bandolingo.png'))
     coa = eigen(os.path.join(SP, 'coathief/af/coathief.png'))
     rijen = [
         ('ronde 9 | 9b | 8 (4x, licht)', [op(i, LICHT, 4) for i in (r9, r9b, r8)]),

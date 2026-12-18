@@ -1,11 +1,11 @@
-"""Controle poedellarve kleur_r3 (alpha tegen af/poedellarve.png): alpha-diff met silhouet.png (pixellijst), open randen,
+"""Controle poedellarve kleur_r3 (alpha tegen af/pupoodle.png): alpha-diff met silhouet.png (pixellijst), open randen,
 losse pixels en tintclusters < 3 px (4-samenhangend, vlaktinten 3-8; glans uitgezonderd).
 Gebruik: python3 controle.py [raster.txt]"""
 import sys, os
 import numpy as np
 from PIL import Image
 HIER = os.path.dirname(os.path.abspath(__file__))
-SIL = '/home/user/Pokemon-Fully-Ungrounded/docs/concept/sprites/poedellarve/af/poedellarve.png'
+SIL = '/home/user/Pokemon-Fully-Ungrounded/docs/concept/sprites/poedellarve/af/pupoodle.png'
 f = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HIER, 'raster.txt')
 r = [l.rstrip('\n') for l in open(f)][:64]
 assert len(r) == 64 and all(len(l) == 64 for l in r), 'raster moet 64x64 zijn'

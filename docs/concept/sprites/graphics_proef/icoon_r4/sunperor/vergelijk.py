@@ -7,7 +7,7 @@ def rgba(im):
     a=np.array(im); r=im.convert('RGBA'); r.putalpha(Image.fromarray(((a>0)*255).astype('uint8'))); return r
 def buur(n,k):
     a=np.array(Image.open(R+f'graphics/pokemon/{n}/icon.png'))[:32]; p=Image.fromarray(a,'P'); p.putpalette(ipal(k)); return rgba(p)
-F=rgba(Image.open('../../../koningstiran/af/sapa_inca.png').crop((0,0,64,64)))
+F=rgba(Image.open('../../../koningstiran/af/sunperor.png').crop((0,0,64,64)))
 r3=rgba(Image.open('../../icoon_r3/sunperor/icon.png').crop((0,0,32,32)))
 I=Image.open('icon.png'); f1=rgba(I.crop((0,0,32,32))); f2=rgba(I.crop((0,32,32,64)))
 T=[('front (4x)',F),('r3',r3),('r4 f1',f1),('r4 f2',f2),('Xatu (pal0)',buur('xatu',0)),('Noctowl (pal2)',buur('noctowl',2))]

@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/sneeuwmonster_fase2/af/sneeuwmonster2.png 24x28 oy0 ox0 pal5 (keurder-reparatie (stap 7): als m2 (pal5, houten emmer 7/6), sneeuwladder een trede donkerder (208,226,244 op 2, 162,191,222 op 1) zoals m4)
+half_icoon: docs/concept/sprites/sneeuwmonster_fase2/af/saunowman.png 24x28 oy0 ox0 pal5 (keurder-reparatie (stap 7): als m2 (pal5, houten emmer 7/6), sneeuwladder een trede donkerder (208,226,244 op 2, 162,191,222 op 1) zoals m4)

@@ -1,5 +1,5 @@
 # Pitahaya-draak fase 3, r10 (maker): Jordi op r9 (knots los van het been, bek slordig) + controle schaduw/lijn/kleur.
-# Basis = ../sprite_r9/pitahaya3_r9.png (= ../af/pitahaya_draak_fase3.png), palet ongewijzigd (index 13 'q' wordt in B grijs i).
+# Basis = ../sprite_r9/pitahaya3_r9.png (= ../af/pitarex.png), palet ongewijzigd (index 13 'q' wordt in B grijs i).
 # Gebruik: python3 maak_r10.py   (schrijft pitahaya3_r10_A.png, pitahaya3_r10_B.png en pitahaya3_r10_afwijkingen.txt)
 import sys, numpy as np; from PIL import Image
 CH = '.#drpPgGhHwWkqQs'

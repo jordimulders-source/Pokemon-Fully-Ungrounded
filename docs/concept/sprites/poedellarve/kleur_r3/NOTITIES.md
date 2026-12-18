@@ -1,6 +1,6 @@
 # Poedellarve: kleur r3 (alleen kleur, licht linksboven)
 
-Basis is `../af/poedellarve.png` (r2 gespiegeld). `stappen/af_raster.txt` is dat bestand als raster; `raster.txt` is r3. Coördinaten in de gespiegelde stand. Vorm, alpha en lijnplaatsing zijn ongewijzigd: alpha-diff 0 tegen af/.
+Basis is `../af/pupoodle.png` (r2 gespiegeld). `stappen/af_raster.txt` is dat bestand als raster; `raster.txt` is r3. Coördinaten in de gespiegelde stand. Vorm, alpha en lijnplaatsing zijn ongewijzigd: alpha-diff 0 tegen af/.
 
 ## Reparaties (eindkeuring Dragonfly Cave)
 1. 2 → 3: (35,44), (40,46), (44,49), de selout aan de linkerkant van de rugbulten.

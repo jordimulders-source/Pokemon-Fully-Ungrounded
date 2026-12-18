@@ -68,7 +68,7 @@ for i,(t,img) in enumerate(ims+[('model',None)]):
     x=10+i*(min(512,(V.width-20)//4)); s=min(512,(V.width-20)//4-10)
     V.paste(op(img,(255,255,255)).resize((s,s),0) if img else modelcrop(0,0,64,64,(s,s)),(x,y)); d.text((x,y-14),t+' 8x',fill='black'); hs=s
 y+=hs+20
-rij=ims+[('fase 1',Image.open('../sneeuwmonster/af/sneeuwmonster.png')),('Skinguin',Image.open('../skinguin/af/skinguin.png')),('Zapacha',Image.open('../viscacha/af/viscacha.png'))]
+rij=ims+[('fase 1',Image.open('../sneeuwmonster/af/sloshie.png')),('Skinguin',Image.open('../skinguin/af/skinguin.png')),('Zapacha',Image.open('../viscacha/af/zapacha.png'))]
 for j,bg in enumerate(((246,244,236),(40,44,56))):
     V.paste(Image.new('RGB',(V.width,146),bg),(0,y))
     for i,(t,img) in enumerate(rij):

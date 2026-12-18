@@ -1,7 +1,7 @@
 # Pitaleap: party-icoon (gesprek 3, 17 dec; oude route2-notities in NOTITIES.md)
 
 ## Stap 1
-- Route: front `pitahaya_draak_fase2/af/pitahaya_draak_fase2.png` (§0 nr. 28, 32).
+- Route: front `pitahaya_draak_fase2/af/pitaleap.png` (§0 nr. 28, 32).
 - Onmisbaar (SPEC): teju laag op vier poten; bek groot open met wit vruchtvlees en pitjes; roze dragonfruit-rug met groene punten; groene poten en krulstaart.
 - Gezichtstabel: oog wit met zwarte pupil [14,39,18,41] (f1/f2 `pupil` op rij 40; f3/f4 `gf`). Open bek: geen vak.
 

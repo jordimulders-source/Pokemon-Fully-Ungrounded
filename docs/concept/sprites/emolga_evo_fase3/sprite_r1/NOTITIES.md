@@ -33,7 +33,7 @@ Scripts in `gereedschap/`, in deze volgorde: `natief.py` → `rek.py` → `bouw0
   buitenste pixel de zwarte omlijning werd (silhouet blijft gelijk). Rij 7–8 (begin van de rand op de poot) is donkergeel op de rand.
 - Zwarte punt op 21,18 (begin lijn A): omlijning om de vleugelpunt; het model heeft daar zwart om het geel.
 - 27,51 zwart i.p.v. de staart van de gele voorhoofdstreep (de streep ligt daar op de buitenrand; model heeft er een zwarte rand om).
-- Kleuren zijn Gen 3/fase 2-tinten (lijf D/E/K, geel y/Y/L, wit B/W/w uit `emolga_evo/af/model.png`; masker in staalblauw M/N/O naar
+- Kleuren zijn Gen 3/fase 2-tinten (lijf D/E/K, geel y/Y/L, wit B/W/w uit `emolga_evo/af/volugo.png`; masker in staalblauw M/N/O naar
   het model), niet de modelkleuren zelf.
 - Niets getekend: geen eigen ogen, mond of vormen. Ogen zijn uit het model gemeten (nabij 4×4 met glans op 28,46; ver 2×4 met glans op
   22,46); leesbaar, dus geen Gen 3-oog geleend.

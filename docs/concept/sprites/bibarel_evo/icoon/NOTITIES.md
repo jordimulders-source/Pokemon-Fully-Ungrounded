@@ -1,5 +1,5 @@
 # Icoon Bibuilder (Bibarel-evolutie) (17 dec, gesprek 11)
-- Route: front als model (ICOON_WERKWIJZE §0 nr. 28/32). Model = `bibarel_evo/af/bibarel_evo.png`.
+- Route: front als model (ICOON_WERKWIJZE §0 nr. 28/32). Model = `bibarel_evo/af/bibuilder.png`.
 - Onmisbare kenmerken (SPEC/front): bouwvakker-bever: kop = helm van vacht met klep, crème tuinbroekvlak op de buik, witte beiteltanden, rode neus, potloodstam over de schouder, pylonstaart oranje/wit.
 - Gezichtstabel: oog `pupil` [22,15,24,19] en [30,15,33,19], pupilkleur (40,20,12); tanden en neus: geen vak (snuit, §3). Oogvertaling: Bibarel-icoon = donkere pixel; model heeft wit oog met pupil.
 - Wegvallen: fijne helmranden.

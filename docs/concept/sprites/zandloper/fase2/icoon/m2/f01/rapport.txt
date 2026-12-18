@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/zandloper/fase2/af/zandloper_fase2.png 26x26 oy0 ox1 pal2 (pal2: zand 7/6 (m2: 204,156,70 van 8 naar 6, hoofdkleur werd citroengeel) met bruine binnenlijnen 14 (tan zoals Eevee), glas 3/5 met donkerblauwe rand 14, oog 15 met gele glans 9)
+half_icoon: docs/concept/sprites/zandloper/fase2/af/brainglass.png 26x26 oy0 ox1 pal2 (pal2: zand 7/6 (m2: 204,156,70 van 8 naar 6, hoofdkleur werd citroengeel) met bruine binnenlijnen 14 (tan zoals Eevee), glas 3/5 met donkerblauwe rand 14, oog 15 met gele glans 9)

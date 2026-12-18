@@ -4,7 +4,7 @@ Alleen Claude's benoemde reparaties 1–7 op r1, steeds naar het model (`natief.
 
 ## Resultaat
 - `hummlet.png`: hoofdversie (oog a), 64×64, P, index 0 transparant, 14 kleuren in gebruik, 679 px, figuur x 12–51, y 24–58 (40 px breed).
-- `hummlet_oogB.png`: zelfde sprite met het Starly-oog uit `../../af/kolibrie_pre.png` (pixel voor pixel).
+- `hummlet_oogB.png`: zelfde sprite met het Starly-oog uit `../../af/hummlet.png` (pixel voor pixel).
 - `onderlaag.png` (= r1), `normal.pal` (oude palet), `vel.png`: r2a | r2b | r1 | onderlaag | oud | Taillow | Starly (8×), 1×/2× op licht/donker/wit, kop 12× (oog a | oog b | model).
 
 ## Diff r2 ↔ r1 per reparatiezone (`scripts/controle.py`; buiten de zones: 0 px)

@@ -1,7 +1,7 @@
 # Test H3: blinde proef sjabloon v2 (Sputnot), log
 
 Opdracht: zie `impala_lijn/kudu/icoon/gemini/HOEK_LOG.md` (test H3).
-Bijlage: alleen `front_8x.png` (`satelliet_lijn/fase1/af/satelliet_fase1.png` op 8×, wit), nieuw Gemini-gesprek per poging. Resultaten: `h3_a.png`, `h3_b.png`, `h3_c.png`. Referentievel `h_ref.png` (Magnemite, Beldum, Bronzor).
+Bijlage: alleen `front_8x.png` (`satelliet_lijn/fase1/af/sputnot.png` op 8×, wit), nieuw Gemini-gesprek per poging. Resultaten: `h3_a.png`, `h3_b.png`, `h3_c.png`. Referentievel `h_ref.png` (Magnemite, Beldum, Bronzor).
 
 ## Bouw en blok
 Bouw: **voorwerp** (bol met oog en vier antennes, zwevend). Geen blok past: er is geen kop, rug, buik of poten. Op het vel kantelen voorwerp-iconen nauwelijks (Magnemite en Bronzor staan zoals in de front, Beldum ligt iets vlakker); uitsteeksels (magneten) blijven. Ingevuld: een eigen voorwerpblok dat alleen iets meer van de bovenkant vraagt en verder alles laat staan.

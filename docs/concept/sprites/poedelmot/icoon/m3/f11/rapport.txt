@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/poedelmot/af/poedelmot.png 31x23 oy1 ox1 pal5 (pal5 grijsladder: wit 3, schaduw 2/1, donkerbruin 14/15 (kleurtabel nagelopen: crème 232,212,184 wit i.p.v. grijs, anders te grauw))
+half_icoon: docs/concept/sprites/poedelmot/af/lanymph.png 31x23 oy1 ox1 pal5 (pal5 grijsladder: wit 3, schaduw 2/1, donkerbruin 14/15 (kleurtabel nagelopen: crème 232,212,184 wit i.p.v. grijs, anders te grauw))

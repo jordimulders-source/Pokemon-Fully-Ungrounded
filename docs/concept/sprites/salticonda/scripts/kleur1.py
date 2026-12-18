@@ -12,7 +12,7 @@ R='/home/user/Pokemon-Fully-Ungrounded/'
 D=R+'docs/concept/sprites/salticonda/'
 sys.path.insert(0,D+'scripts')
 CH='.OKhedcbafgqrst'
-PAL=Image.open(D+'../silicobra_uyuni/af/silicobra_uyuni.png').getpalette()[:48]
+PAL=Image.open(D+'../silicobra_uyuni/af/silicobra_regional.png').getpalette()[:48]
 
 KOP = [
 "..............hhhhhh.......",

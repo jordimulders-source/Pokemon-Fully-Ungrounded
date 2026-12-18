@@ -43,7 +43,7 @@ def tros(naam,sp,sr,dx=0,dy=0):
         x=np.floor(x)+0.5; y=np.floor(y)+0.5
         out.append(dict(n=n,cx=x,cy=y,rx=a,ry=b,soort=soort,pup=pup,F=vorm(x,y,a,b,soort=='p')))
     return out
-# ogen als sjablonen (rij voor rij). F1A/F1B = fase 1-oog pixel voor pixel gekopieerd uit guarana/af/guarana.png:
+# ogen als sjablonen (rij voor rij). F1A/F1B = fase 1-oog pixel voor pixel gekopieerd uit guarana/af/guaraneye.png:
 # F1A = bovenste oog (x16-22, y17-23), F1B = onderste oog (x14-20, y27-33); wit, pupil en schil exact (schil daar lijnrood links/boven, zwart rechts/onder).
 # De andere ogen volgens SPEC-regel 5/6 (schil lijnrood rondom). W wit, K zwart (pupil of fase 1-schil), L lijnrood, '.' = vrucht blijft.
 OOG={

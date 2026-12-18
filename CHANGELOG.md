@@ -5052,3 +5052,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1106] - Frame 2: Soulibri was al af (18 dec)
 - Jordi: "Soulibri was al af toch?" Ja: `kolibrie/af/anim_front.png` (19 nov, "uitstekend, frame 1 en 2 zijn klaar"). Van de Gemini-lijst en de telefoonpagina gehaald; nog 54 soorten open. Gecontroleerd: geen andere open soort heeft al een frame 2 bij de huidige front (alleen oude rondes en referenties).
+
+### [v0.0.1107] - Spritebestanden heten naar de Pokémon (18 dec)
+- Jordi: "De namen van de images zijn ook nog niet allemaal de pokemon namen". De eindsprites in `af/` van 95 soorten zijn hernoemd naar de naam uit `NAMEN.md` (198 bestanden met hun `_8x`/keuring-bijbestanden, bv. `hoatzin/af/hoatzin_fase2.png` → `hoatoxin.png`, `pachamama/af/pachamama.png` → `mamallpa.png`, `oricorio_dansen/samba/af/samba.png` → `oricorio_samba.png`). Cuyby en Cuychu hadden hun eindsprite alleen in een rondemap: kopie als `cuyby/af/cuyby.png` en `cuyby_evo/af/cuychu.png`. Icoonsubmappen mee: `hoatzin/icoon_fase1` → `icoon_stinkling`, `steenmozaiek/icoon/welp` → `icoon/chiselcub`, `icoon/steenjaguar` → `icoon/mosaguar`.
+- Alle verwijzingen bijgewerkt (NAMEN.md, SPEC's, icoonconfigs en -rapporten, frame 2-lijsten, scripts); CHANGELOG en `docs/ungrounded/` niet. Controle: geen verwijzing meer naar een oude naam; overzichtsvel gelijk aan vóór het hernoemen (opnieuw opgeslagen, de oude versie liep een paar pixels achter); WACHTRIJ per soort gelijk (131 van 137).
+- Fout uit v0.0.1095 hersteld: `icoon_pijplijn/wachtrij.py` las de soorten nog uit `maak_vel.py` en crashte; leest nu NAMEN.md.
+- Regel in NAMEN.md + CLAUDE.md: eindsprite heet `<naam>.png` (kleine letters, `_`; regionale vormen `<soort>_regional.png`); mapnamen blijven werknamen.

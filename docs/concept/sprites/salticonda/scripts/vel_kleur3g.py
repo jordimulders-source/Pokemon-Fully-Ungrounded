@@ -1,7 +1,7 @@
 """Vel 3f vs 3g: 4x en 1x op licht/donker, pre-evolutie, 8x-uitsneden (ringen, onderrand, staart, Electric-glans)."""
 from PIL import Image, ImageDraw
 D='/home/user/Pokemon-Fully-Ungrounded/docs/concept/sprites/'
-f=Image.open(D+'salticonda/kleur3f/salticonda.png'); g=Image.open(D+'salticonda/kleur3g/salticonda.png'); p=Image.open(D+'silicobra_uyuni/af/silicobra_uyuni.png')
+f=Image.open(D+'salticonda/kleur3f/salticonda.png'); g=Image.open(D+'salticonda/kleur3g/salticonda.png'); p=Image.open(D+'silicobra_uyuni/af/silicobra_regional.png')
 def rgba(im):
     a=im.convert('RGBA'); px=a.load(); src=im.load()
     for y in range(64):

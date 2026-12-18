@@ -4,7 +4,7 @@ R='/home/user/Pokemon-Fully-Ungrounded/docs/concept/sprites/viscacha/'
 icon=Image.open(sys.argv[1]).convert('RGBA'); out=sys.argv[2]; lines=len(sys.argv)>3 and sys.argv[3]=='lijnen'
 K=np.array(Image.open(R+'icoon/krabbel_jordi_v8.png').convert('RGB')).astype(int)
 blk=K.sum(2)<60; blk[:,:430]=0; blk[:,820:]=0; ky,kx=np.nonzero(blk)
-front=Image.open(R+'af/viscacha.png').convert('RGBA').crop((0,0,64,64))
+front=Image.open(R+'af/zapacha.png').convert('RGBA').crop((0,0,64,64))
 def on_white(im):
     w=Image.new('RGBA',im.size,(255,255,255,255)); w.alpha_composite(im); return w
 fr=on_white(front).resize((384,384),Image.NEAREST)

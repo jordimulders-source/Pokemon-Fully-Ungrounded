@@ -1,6 +1,6 @@
 # Strenge Gen 3-keuring r24 → r25 (16 nov, verse eindkeurder)
 
-Gekeurd: `af/spooktrein.png` (= `sprite_r24/sprite.png`). Model: `model/model.webp` en `model/natief.png`. Gelezen: SPRITE_KERN, FAKEMON_CHECKLIST, SPRITING, de DFC Spriting Guide (txt) en GEMINI.md vanaf Octillery. Vergeleken met Forretress, Skarmory, Steelix, Magcargo, Claydol, Gengar, Haunter en Koffing (bovenste 64×64); als extra maatstaf voor de zwartmeting ook Metang, Aggron, Golem en Dusclops.
+Gekeurd: `af/hexpress.png` (= `sprite_r24/sprite.png`). Model: `model/model.webp` en `model/natief.png`. Gelezen: SPRITE_KERN, FAKEMON_CHECKLIST, SPRITING, de DFC Spriting Guide (txt) en GEMINI.md vanaf Octillery. Vergeleken met Forretress, Skarmory, Steelix, Magcargo, Claydol, Gengar, Haunter en Koffing (bovenste 64×64); als extra maatstaf voor de zwartmeting ook Metang, Aggron, Golem en Dusclops.
 Vel: `keuring_vel.png`. Bovenaan op 8×: r25 | r24 | model. Daaronder op 2× en op 1× (licht en donker): beide naast de acht soorten. Onderaan op 16×: de drie reparatiezones (r25 boven, r24 onder).
 Coördinaten zijn (x,y). Paletindexen: 1 zwart, 7 plaatlicht, 8 roest, 9 roestdonker, 10 plaatgrijs, 11 donkergrijs, 12 donkerst grijs, 14 lichtbruin; 2–6 en 13 zijn groen/wit (bevroren).
 

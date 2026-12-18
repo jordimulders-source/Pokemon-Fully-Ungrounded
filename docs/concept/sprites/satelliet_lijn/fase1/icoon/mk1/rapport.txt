@@ -4,7 +4,7 @@ Palet pal0: pal0: hoofdkleur wit/lichtgrijs bol 3/2 + violette antennes 8/9, tea
 Start recht/trapjes 0.30/47, eind 0.30/47
 
 --- basis (onderzoek_um1.py) ---
-Sputnot: icoon uit de front docs/concept/sprites/satelliet_lijn/fase1/af/satelliet_fase1.png
+Sputnot: icoon uit de front docs/concept/sprites/satelliet_lijn/fase1/af/sputnot.png
 Script: docs/concept/sprites/icoon_pijplijn/onderzoek_um1.py (onderzoek, geen productie). Niets getekend, geen Gemini.
 Kop-lens m 1.2 op [17, 35, 9] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 23x22, doel 20
 Palet pal0: pal0: hoofdkleur wit/lichtgrijs bol 3/2 + violette antennes 8/9, teal oog 13

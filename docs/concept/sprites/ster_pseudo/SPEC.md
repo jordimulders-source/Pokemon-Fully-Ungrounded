@@ -38,7 +38,7 @@ Fase 3 eerst (voorstel Claude), dan fase 1 en 2 ernaartoe laten groeien.
 - Les fase 3 meteen toepassen: "De vormen in het model zijn leidend, dat het niet pixel voor pixel overgenomen kan worden is niet erg" → vormen als vloeiende pixellijnen naar de modelcontour, geen trapjes of hoekige stukken.
 
 ## Fase 2: af (1 dec)
-- Jordi over ek1: "vind hem best oke, alleen ogen en mond hebben een hele andere vorm" → gezicht uit het model (g1/g2). Jordi: "doe maar g2 en ek1 qua kleur" → `fase2_supernova/af/supernova.png`.
+- Jordi over ek1: "vind hem best oke, alleen ogen en mond hebben een hele andere vorm" → gezicht uit het model (g1/g2). Jordi: "doe maar g2 en ek1 qua kleur" → `fase2_supernova/af/supernyx.png`.
 
 ## Fase 1 (ster): richting (Jordi, 4 dec)
 - Jordi koos uit de voorgestelde opties: romp "heldere bol" (gladde blauw-witte bol die van binnenuit straalt, nog zonder barsten); houding "op twee poten" (zelfde bouw als fase 2 en 3, kleiner en jonger); vleugels "kleine vliezen aan voorpoten"; kop "gladde kop".
@@ -53,5 +53,5 @@ Fase 3 eerst (voorstel Claude), dan fase 1 en 2 ernaartoe laten groeien.
 - Sprite r1–r3 (maker; r3 keurder PASS, `keuring_r3/KEURING.md`), naar Jordi.
 - Jordi over r3 (7 dec): "ja er zijn nog iets teveel rechte lijnen en de bol is niet netjes helemaal recht, wijkt soms een beetje af. Plus de onderkant van de vleugel klopt qua kleur niet helemaal met de bol. Het model gaat daar iets geleidelijker qua kleur over, staart heeft een iets te rechte lijn, plus het hoofd is net iets teveel ingedeukt, maar dit zijn allemaal hele kleine wijzigingen nog maar. Let ook op de nek, die gaat nog niet helemaal netjes over" → r4.
 - Jordi over r4: "In de staart zit nog een rechte lijn bovenop wat niet moet. Het hoofd is ook te rechthoekig" → r5.
-- Jordi over r5: "Ja doe maar naar main, vind hem zo wel leuk" → `fase1_ster/af/ster.png` (= r5). Naam: Stellet.
+- Jordi over r5: "Ja doe maar naar main, vind hem zo wel leuk" → `fase1_ster/af/stellet.png` (= r5). Naam: Stellet.
 - Namen (Jordi, 8 dec): Stellet → Supernyx → Singulord.

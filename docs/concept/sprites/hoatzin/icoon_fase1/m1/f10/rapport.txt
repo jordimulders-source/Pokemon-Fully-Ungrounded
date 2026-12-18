@@ -1,1 +1,0 @@
-half_icoon: docs/concept/sprites/hoatzin/af/hoatzin_fase1.png 20x22 oy1 ox0 pal0 (pal0: grijs 2/1 (vleugels, poten, snavel), lijf 1/14 met donkerste schaduw 15 (zoals GF donkere vogels), olijf dons 4)

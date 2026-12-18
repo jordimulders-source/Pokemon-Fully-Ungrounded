@@ -1,6 +1,6 @@
 # Keuring welp c7 (onafhankelijke keurder, 15 nov)
 
-Gekeurd: `welp_c7_a.png` en `welp_c7_a_grijs.png`, naast `../c5/welp_c5.png`, de foto (`referenties/chavin_jaguar_beeld_jordi.png`), de volwassen vorm (`af/steenjaguar.png`) en Golem/Graveler/Regirock op 8×, 3× en 1×; koppen op 12×. Eigen vellen, eerst blind.
+Gekeurd: `welp_c7_a.png` en `welp_c7_a_grijs.png`, naast `../c5/welp_c5.png`, de foto (`referenties/chavin_jaguar_beeld_jordi.png`), de volwassen vorm (`af/mosaguar.png`) en Golem/Graveler/Regirock op 8×, 3× en 1×; koppen op 12×. Eigen vellen, eerst blind.
 
 ## Beste kopvariant
 Blind gekeurd vóór het bericht van de coördinator: c (voluut boven het oog) las voor mij het meest als Chavín-gravure (de foto heeft zo'n voluut op de kop), a tweede, b het zwakst (twee parallelle verticale strepen lezen als tabbystreep). **Jordi koos A** ("A heeft de lijnen die ik wil"): de koplijnen van A zijn bevroren. Technisch bij A geen MOET: geen rastertje, geen bril, geen frons (de balk y23 x18–21 ligt horizontaal en loopt naar buiten niet omlaag). De 5'jes op y25 (x15, x17) onder de lijnpixels zijn de lichte groefrand, geen dither.

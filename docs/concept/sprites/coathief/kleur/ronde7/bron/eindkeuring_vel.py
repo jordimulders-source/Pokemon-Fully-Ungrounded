@@ -3,7 +3,7 @@ import sys
 R='/home/user/Pokemon-Fully-Ungrounded/'
 C=R+'docs/concept/sprites/coathief/'
 sp=Image.open(C+'kleur/ronde7/coathief.png').convert('RGBA')
-ol=Image.open(R+'docs/concept/sprites/olinguito_v2/af/olinguito.png').convert('RGBA')
+ol=Image.open(R+'docs/concept/sprites/olinguito_v2/af/bandolingo.png').convert('RGBA')
 names=['linoone','zigzagoon','mightyena','poochyena','zangoose','sandslash','raticate','furret','persian','houndoom','absol','sneasel','ninetales']
 refs=[]
 for n in names:

@@ -1,7 +1,7 @@
 # Gemini-prompt: pitahaya-draak fase 2 (teju), startprompt v1 (16 nov)
 
 Regels: `docs/lessen/GEMINI.md`. Lijn en besluiten: `docs/concept/IDEEEN.md` (Pseudo-legendary draak: pitahaya).
-Bijlagen (Jordi zelf toevoegen): (1) de fase 1-sprite `../../pitahaya_draak/af/pitahaya_draak_8x.png`, (2) een foto van een teju met open bek (Argentijnse teju, *Salvator merianae*), (3) een foto van een doorgesneden roze pitahaya (wit vruchtvlees met zwarte pitjes).
+Bijlagen (Jordi zelf toevoegen): (1) de fase 1-sprite `../../pitahaya_draak/af/pitaling_8x.png`, (2) een foto van een teju met open bek (Argentijnse teju, *Salvator merianae*), (3) een foto van een doorgesneden roze pitahaya (wit vruchtvlees met zwarte pitjes).
 
 ## Jordi (letterlijk, 16 nov)
 - "dan is fase 2 een teju en fase 3 mag op 2 poten staan, maar voorover leunend, komodo draak"

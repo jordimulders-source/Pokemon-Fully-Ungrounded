@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/mate/af/mate.png 20x24 oy0 ox0 pal5 (pal5 zoals f1, maar de schaduwkant van de kalebas 14 en de donkere binnenlijnen 15)
+half_icoon: docs/concept/sprites/mate/af/sipmate.png 20x24 oy0 ox0 pal5 (pal5 zoals f1, maar de schaduwkant van de kalebas 14 en de donkere binnenlijnen 15)

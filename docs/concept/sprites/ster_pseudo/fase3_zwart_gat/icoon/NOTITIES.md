@@ -1,5 +1,5 @@
 # Icoon Singulord (ster-pseudo fase 3) (17 dec)
-- Route: front als model (§0 nr. 28/32). Model = `fase3_zwart_gat/af/zwart_gat.png`.
+- Route: front als model (§0 nr. 28/32). Model = `fase3_zwart_gat/af/singulord.png`.
 - Onmisbare kenmerken (SPEC/front): zwarte bol als romp met spiraal (oranje > blauw-wit) naar de kern, oranje kraag/banden, donkerblauwe drakenkop met oranje ogen zonder pupil, zwevende scherven als vleugels en achter de kop, staart met lichtblauwe spies.
 - Gezichtstabel: oog `licht` [17,22,20,26] (achterste oog), oog `licht` [11,23,13,25] (voorste oog bij de snuit); geen mond. Het voorste oog ligt in het model tegen de omtrek van de snuit: in alle fasen WEG volgens het script.
 - Wegvallen: de dunne scherven worden streepjes van 1–2 px.

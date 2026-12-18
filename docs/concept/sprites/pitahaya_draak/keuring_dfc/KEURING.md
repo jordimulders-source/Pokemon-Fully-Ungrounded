@@ -1,6 +1,6 @@
 # Eindkeuring Dragonfly Cave, pitahaya-draak fase 1, r8 (16 nov)
 
-Gekeurd: `af/pitahaya_draak.png` (= `sprite_r8/pitahaya_r8.png` = de r7-simulatie, diff 0). Vergeleken met het model (`model/model.png`, natief raster `sprite_r7/natief.png`, spritepixel (X,Y) = natief blok (3X+4..3X+6, 3Y+6..3Y+8)) en met Treecko, Cacnea, Bagon, Oddish en Larvitar (bovenste 64×64, op 8×). Eerst zelf geoordeeld, daarna pas `keuring_r7/KEURING.md` gelezen.
+Gekeurd: `af/pitaling.png` (= `sprite_r8/pitahaya_r8.png` = de r7-simulatie, diff 0). Vergeleken met het model (`model/model.png`, natief raster `sprite_r7/natief.png`, spritepixel (X,Y) = natief blok (3X+4..3X+6, 3Y+6..3Y+8)) en met Treecko, Cacnea, Bagon, Oddish en Larvitar (bovenste 64×64, op 8×). Eerst zelf geoordeeld, daarna pas `keuring_r7/KEURING.md` gelezen.
 
 - **Vel:** `vel.png`. Bovenaan r8, de simulatie en het natieve model op 8×. Rood = MOET, blauw = KAN, oranje = ter info. Rechts staan r8 en de simulatie op 2× en 1×, op licht en donker. Onderaan de Gen 3-refs op 8×.
 - **Scripts:**

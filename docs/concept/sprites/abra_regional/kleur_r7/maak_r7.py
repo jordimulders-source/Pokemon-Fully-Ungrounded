@@ -35,7 +35,7 @@ for (x,y),v,why in EDITS:
     assert a0[y,x]>0, (x,y)
     a[y,x]=v
 PAL_A=[(255,0,255),(14,13,22),(60,54,80),(49,48,61),(71,68,87),(89,88,103),(104,98,126),(130,126,150),(161,158,174),(180,179,191),(209,206,219),(92,86,114)]
-# B: huidreeks van de regionale Kadabra (kadabra_regional/af/kadabra_charlatan.png): licht 220, 185, schaduw 145, donker/selout 94, lijn 67
+# B: huidreeks van de regionale Kadabra (kadabra_regional/af/kadabra_regional.png): licht 220, 185, schaduw 145, donker/selout 94, lijn 67
 PAL_B=list(PAL_A); PAL_B[H]=(220,220,230); PAL_B[B]=(184,184,196); PAL_B[S]=(146,140,170); PAL_B[T]=(96,88,124); PAL_B[L]=(66,64,86)
 def bewaar(arr,pal,naam):
     im=Image.fromarray(arr.astype('uint8'),'P'); flat=[c for p in pal for c in p]; im.putpalette(flat+[0]*(768-len(flat))); im.save(naam,transparency=0)

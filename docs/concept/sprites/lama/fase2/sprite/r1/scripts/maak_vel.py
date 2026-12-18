@@ -9,7 +9,7 @@ def rgba(p):
     return im.convert('RGBA')
 def op(im, bg=(255, 255, 255)):
     b = Image.new('RGBA', im.size, bg + (255,)); b.alpha_composite(im); return b.convert('RGB')
-lama = rgba(os.path.join(R1D, 'lama.png')); oud = rgba(os.path.join(FASE2, 'af/lama.png'))
+lama = rgba(os.path.join(R1D, 'lama.png')); oud = rgba(os.path.join(FASE2, 'af/llamauler.png'))
 ox = (64 - COLS) // 2; xl = X0 - ox * S; yt = Y0 - 1 * S
 _src = Image.open(os.path.join(FASE2, 'gemini/poten/r4_poten_r12.png')).convert('RGB'); _w = Image.new('RGB', (1400, 1400), (255, 255, 255)); _w.paste(_src, (200, 200)); xl += 200; yt += 200
 mdl = _w.crop((int(xl), int(yt), int(xl + 64 * S), int(yt + 64 * S))).resize((512, 512), Image.LANCZOS)

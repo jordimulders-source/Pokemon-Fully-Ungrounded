@@ -1,6 +1,6 @@
 # Gemini-prompt: koningstiran fase 1 "hatun runa" (7 nov)
 
-Regels: `docs/lessen/GEMINI.md`. Lijn: `docs/concept/POKEMON.md` (Koningstiran-lijn), eindvorm `../af/sapa_inca.png`, richting `docs/concept/ontwerp/koningstiran/schets_v2.png` (fase 1 links).
+Regels: `docs/lessen/GEMINI.md`. Lijn: `docs/concept/POKEMON.md` (Koningstiran-lijn), eindvorm `../af/sunperor.png`, richting `docs/concept/ontwerp/koningstiran/schets_v2.png` (fase 1 links).
 
 ## Bijlagen (in deze volgorde)
 1. Een foto van een **grote kiskadie** (*Pitangus sulphuratus*, Great kiskadee), staand, liefst van schuin voren (Jordi zoekt er een; zet hem daarna in `../referenties/kiskadie_foto.*`).

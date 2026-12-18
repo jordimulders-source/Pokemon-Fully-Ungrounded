@@ -1,7 +1,7 @@
 # Icoon Kadabra (regional, charlatan)
 
 ## 17 dec (gesprek 12): front als model (§0 nr. 28, 32–34), stap 1
-- Soort: Kadabra (regional, charlatan). Route: front `kadabra_regional/af/kadabra_charlatan.png`.
+- Soort: Kadabra (regional, charlatan). Route: front `kadabra_regional/af/kadabra_regional.png`.
 - Onmisbaar (SPEC/front): grijs Kadabra-hoofd met puntoren en rode ruit op het voorhoofd, zwarte zijkanten/rug, witte borst, één kaart in de hand, staart, Kadabra-houding.
 - Gezichtstabel: oog links [22,22,24,24] en rechts [28,22,31,23]: wit/zwart van 2×2 en 3×1; f1 `pupil` (WEG in alle fasen: te klein voor wit + pupil), vanaf f2 `donker` (§3: oog kleiner dan 2×2 houdt 1 px; officieel Kadabra-icoon: oog = donker streepje). Linkeroog ligt in het model tegen de omtrek van het hoofd: script zegt WEG. Geen mond..
 - Valt weg: vingers en kaart worden klein.

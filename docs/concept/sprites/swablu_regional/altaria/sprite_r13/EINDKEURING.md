@@ -1,7 +1,7 @@
 # Onweerswolk-Altaria r13: eindkeuring (21 nov)
 
 Jordi: "Als je dat gedaan hebt mag die naar de eindkeuring, zorg er ook voor dat de nek netjes aansluit op de wolk en dan lijnen, kleurtinten, schaduw eindkeuring".
-Getoetst: `altaria_r13.png` tegen r11A (kop "perfect"), r9 (wolk bevroren), de Gen 3-Altaria-kop en de Swablu (`../../af/swablu.png`). Geen herontwerp: kop, kuifvorm en wolkvormen blijven.
+Getoetst: `altaria_r13.png` tegen r11A (kop "perfect"), r9 (wolk bevroren), de Gen 3-Altaria-kop en de Swablu (`../../af/swablu_regional.png`). Geen herontwerp: kop, kuifvorm en wolkvormen blijven.
 
 ## Bevindingen r13
 - **Kop en kuif** zijn foutloos 2 px verschoven (alle violette pixels van r11A staan op x+2; diff 0 binnen de laag).

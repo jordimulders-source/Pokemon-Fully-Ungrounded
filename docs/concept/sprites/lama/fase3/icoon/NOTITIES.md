@@ -1,6 +1,6 @@
 # Cholucha: party-icoon route 2 (batch A, 28 nov)
 
-- Status: **kandidaat**; eigen cijfer 5. Front: `docs/concept/sprites/lama/fase3/af/lama3.png`.
+- Status: **kandidaat**; eigen cijfer 5. Front: `docs/concept/sprites/lama/fase3/af/cholucha.png`.
 - Werkwijze: `icoon_proefrit/route2.py` met `config.json` (hier; `af/config.json` = de definitieve). Script niet aangepast, geen eigen extra stap.
 - Palet 2 (`.iconPalIndex = 2`); factor 0.43; fase [0.1, 0.3].
 - Kleur (frontindex → icoonindex, kleurtoon/ladder licht-midden-schaduw): {'1': 15, '2': 3, '3': 3, '4': 2, '5': 14, '6': 10, '7': 5, '8': 4, '9': 14, '10': 10, '11': 14, '12': 13, '13': 8, '14': 5, '15': 14}.

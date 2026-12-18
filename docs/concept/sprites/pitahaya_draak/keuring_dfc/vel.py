@@ -11,7 +11,7 @@ def on(im,bg,z):
     b=Image.new('RGBA',(im.width*z,im.height*z),bg);b.alpha_composite(im.resize(b.size,Image.NEAREST));return b
 X0,Y0,X1,Y1=14,4,50,58;Z=8
 MOET=[(26,37),(29,37),(32,37)];KAN=[(17,45),(44,47)];INFO=[(39,33),(36,34),(35,35)]
-r8=t('../af/pitahaya_draak.png');sim=t('sim_moet_sprite.png')
+r8=t('../af/pitaling.png');sim=t('sim_moet_sprite.png')
 nat=Image.open('../sprite_r7/natief.png').convert('RGBA').crop((3*X0+4,3*Y0+6,3*X1+4,3*Y1+6)).resize(((X1-X0)*Z,(Y1-Y0)*Z),Image.NEAREST)
 refs=[t(R+n+'/anim_front.png') for n in('treecko','cacnea','bagon','oddish','larvitar')]
 W=Image.new('RGBA',(2400,1400),(255,255,255,255));d=ImageDraw.Draw(W)

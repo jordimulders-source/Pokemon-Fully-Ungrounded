@@ -28,8 +28,8 @@ Werkwijze: `docs/lessen/SPRITE_WERKWIJZE.md` (Gemini-model namaken) + `docs/less
 
 ## Af (13 nov)
 - Rondes: r1 (stekelkam), **r2 (Jordi: "Ik vind ronde 2 al uitstekend")**, r3 (kam groter: "te overdreven", vervalt), r2b (variant, niet gekozen: "ik vind links mooier"), r4 = kleurronde op r2 (alpha-diff 0, ogen diff 0, 118 px van tint gewisseld, palet iets contrastrijker en warmer).
-- Eindkeuring Dragonfly Cave + Gen 3 (`af/poesrups.png.eindkeuring_dfc.md`): **PASS**, met 2 optionele tintreparaties (wit eilandje achterste segment A→7, 6 px; onderrand midden 6→5, 14 px); beide toegepast door Claude (20 px, alpha-diff 0).
-- **`af/poesrups.png`** (+ `poesrups_8x.png`, `normal.pal`). Oog: Weedle 2×2 (`graphics/pokemon/weedle/anim_front_gba.png`), ver oog 1×2. Type **Bug/Fairy** (Jordi).
+- Eindkeuring Dragonfly Cave + Gen 3 (`af/purrpillar.png.eindkeuring_dfc.md`): **PASS**, met 2 optionele tintreparaties (wit eilandje achterste segment A→7, 6 px; onderrand midden 6→5, 14 px); beide toegepast door Claude (20 px, alpha-diff 0).
+- **`af/purrpillar.png`** (+ `poesrups_8x.png`, `normal.pal`). Oog: Weedle 2×2 (`graphics/pokemon/weedle/anim_front_gba.png`), ver oog 1×2. Type **Bug/Fairy** (Jordi).
 
 ## Open
 - Naam en data later (Jordi, 5 nov).

@@ -10,7 +10,7 @@ Bouwen vanuit `guarana_fase2/`: `python3 sprite_r6/fid.py && python3 sprite_r6/e
 Meten: `strepen.py SPRITE` (horizontale donkere rijen), `ruis.py SPRITE...` (losse pixels), `dump.py SPRITE x0 x1 y0 y1` (raster + oog + eigenaar),
 `zoomc.py` (uitsneden). Hergebruikt uit r5: `gemeen2.py`, `klassen2.py`, `kaal.py`, `schaduw.py`, `vrucht.py`, `vruchtseg.py` (vruchtellipsen = dezelfde vormen als r3–r5).
 
-## 1. Hoe fase 1 het doet (gemeten op `guarana/af/guarana.png`)
+## 1. Hoe fase 1 het doet (gemeten op `guarana/af/guaraneye.png`)
 Palet fase 1 = index 0–11: rood lijn (120,28,32) / schaduw (176,56,48) / midden (224,80,56) / licht (240,136,104); groen lijn (58,86,46) /
 schaduw (84,122,64) / midden (122,160,80) / licht (166,198,108); zwart; oogwit. Per materiaal 3 tinten + 1 lijn, geen 4e tint, geen glans apart.
 - **Rode vrucht** (vruchten ±5 px): vulling 55 % midden, 28 % schaduw, 17 % licht. Midden is de basis. Licht = één blokje van 2–4 px in de

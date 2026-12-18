@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/oricorio_dansen/cumbia/af/cumbia.png 29x29 oy0 ox1 pal3 (pal3: lijf en rok blauw 6/5/4, rok wit 3, bloem geel 10/groen 9, rood 8, roze 7, lijn 15)
+half_icoon: docs/concept/sprites/oricorio_dansen/cumbia/af/oricorio_cumbia.png 29x29 oy0 ox1 pal3 (pal3: lijf en rok blauw 6/5/4, rok wit 3, bloem geel 10/groen 9, rood 8, roze 7, lijn 15)

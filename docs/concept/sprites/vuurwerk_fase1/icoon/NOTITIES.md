@@ -1,5 +1,5 @@
 # Icoon Axolaunch (vuurwerk-lijn fase 1) (17 dec, gesprek 4)
-- Route: front als model (ICOON_WERKWIJZE §0 nr. 28/32/34; wachtrij zegt `kijkhoek: slang`, geen Gemini). Model = `vuurwerk_fase1/af/vuurwerk_fase1.png`.
+- Route: front als model (ICOON_WERKWIJZE §0 nr. 28/32/34; wachtrij zegt `kijkhoek: slang`, geen Gemini). Model = `vuurwerk_fase1/af/axolaunch.png`.
 - Onmisbare kenmerken (SPEC/front): roze vuuraxolotl die om een rechtopstaande vuurpijl krult; crème kop met kieuwen; gele vlamstreep in de pijl; rode onderkant van de pijl.
 - Gezichtstabel: linkeroog `glans` [33,11,35,13] (zwart met witte glans), rechteroog `glans` [39,15,42,18]; mond: geen vak (in het model niet zichtbaar, SPEC r7: "mond is niet echt zichtbaar").
 - Valt weg: de losse vlamkrulletjes worden kleiner; sterretjes waren al weg.

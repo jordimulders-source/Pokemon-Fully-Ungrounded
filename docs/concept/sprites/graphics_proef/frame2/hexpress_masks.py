@@ -2,7 +2,7 @@
 import numpy as np
 from PIL import Image
 B = '../../'
-im = Image.open(B+'spooktrein_fase3/af/spooktrein.png'); a = np.array(im); pal = im.getpalette()
+im = Image.open(B+'spooktrein_fase3/af/hexpress.png'); a = np.array(im); pal = im.getpalette()
 yy, xx = np.mgrid[0:64, 0:64]
 GROEN = np.isin(a, [2, 3, 4, 5, 6, 13])
 GEEST = (a > 0) & (yy <= 13)                                   # kleine geest uit de schoorsteen

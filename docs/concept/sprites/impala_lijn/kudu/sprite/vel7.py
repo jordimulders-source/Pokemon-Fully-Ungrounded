@@ -6,7 +6,7 @@ def rgba(p):
     im=Image.open(p).convert('RGBA'); return im
 # ---------- vel
 Z=512; V=Image.new('RGBA',(3*(Z+10),Z+40+170),(255,255,255,255)); d=ImageDraw.Draw(V)
-r7=rgba('r7/kudu_r7.png'); r6=rgba('r6/kudu_r6.png'); imp=rgba('../../impala/af/impala.png')
+r7=rgba('r7/kudu_r7.png'); r6=rgba('r6/kudu_r6.png'); imp=rgba('../../impala/af/impalar.png')
 mm=Image.open('r3/model_A3.png').convert('RGBA').crop((91-6*16,0,91-6*16+1024,1024)).resize((Z,Z),Image.LANCZOS)
 for i,(t,im) in enumerate([('r7 8x (manen als losse lokken)',r7),('r6 8x',r6)]):
     b=im.resize((Z,Z),Image.NEAREST); V.paste(b,(i*(Z+10),20),b); d.text((i*(Z+10),4),t,fill=(0,0,0))

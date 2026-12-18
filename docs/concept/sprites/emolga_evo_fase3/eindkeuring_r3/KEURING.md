@@ -1,7 +1,7 @@
 # Eindkeuring r3 (Dragonfly Cave + omlijningsronde): fruitvampier, alleen `A_geel`
 
 Jordi koos A_geel ("A_geel naar de eindkeuring"); A0 en A zijn niet gekeurd.
-Getoetst: alleen de uitvoering (trouw aan `model/model.png` + Gen 3), geen herontwerp. Maatstaf: de goedgekeurde fase 2 (`emolga_evo/af/model.png`, zelfde palet) en echte Gen 3-sprites, **gemeten** met `meet_rand.py` (kleur van elke buitenrandpixel per kant).
+Getoetst: alleen de uitvoering (trouw aan `model/model.png` + Gen 3), geen herontwerp. Maatstaf: de goedgekeurde fase 2 (`emolga_evo/af/volugo.png`, zelfde palet) en echte Gen 3-sprites, **gemeten** met `meet_rand.py` (kleur van elke buitenrandpixel per kant).
 Vel: `vel.png` (A_geel 8× met gemarkeerde pixels + 1×/3× op licht en donker naast fase 2, Murkrow, Golbat, Sableye, Gligar, Taillow, Umbreon). Script: `vel.py`.
 
 ## Oordeel

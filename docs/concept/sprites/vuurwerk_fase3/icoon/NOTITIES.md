@@ -1,5 +1,5 @@
 # Icoon Pyrowyrm (vuurwerk-lijn fase 2) (17 dec, gesprek 4)
-- Route: front als model (§0 nr. 28/32/34; wachtrij `kijkhoek: zwevend`, geen Gemini). Model = `vuurwerk_fase3/af/vuurwerkslang.png` (64 px breed).
+- Route: front als model (§0 nr. 28/32/34; wachtrij `kijkhoek: zwevend`, geen Gemini). Model = `vuurwerk_fase3/af/pyrowyrm.png` (64 px breed).
 - Onmisbare kenmerken (SPEC/front): crème vlammenkop met gloeiende ogen links, roze slangenlijf in een S-bocht, rode staartkrul rechts, vuurpijlpunt onderaan met gele vlam.
 - Gezichtstabel: linkeroog [5,22,6,24] en rechteroog [12,21,14,23]: geel gloeiend oog met donkere pupil, beide kleiner dan of gelijk aan 2×2 → `donker` (§3: houdt 1 px). Eerst `pupil` geprobeerd voor het rechteroog: WEG in alle fasen (2×2 geeft geen wit aan 2 kanten). Mond: geen vak (de bruine lijnen in de kop gaan via de gewone reductie).
 - Linkeroog blijft WEG in elke fase: het ligt 2 px van de koprand en plakt na halveren tegen de omtrek (§3: niet met de hand plaatsen; zo naar de keurder).

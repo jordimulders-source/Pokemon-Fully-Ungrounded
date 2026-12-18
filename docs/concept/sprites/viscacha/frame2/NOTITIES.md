@@ -1,6 +1,6 @@
 # Viscacha (Zapacha) frame 2: notities (16 nov)
 
-Bron: `../gemini/frame2_ronde1.png` (Gemini-bewerking van de 8×-sprite), frame 1 `../af/viscacha.png` (bevroren, alleen gelezen; sha256 voor en na gelijk, assert). Script: `maak_frame2.py` (draait opnieuw met `python3 maak_frame2.py`).
+Bron: `../gemini/frame2_ronde1.png` (Gemini-bewerking van de 8×-sprite), frame 1 `../af/zapacha.png` (bevroren, alleen gelezen; sha256 voor en na gelijk, assert). Script: `maak_frame2.py` (draait opnieuw met `python3 maak_frame2.py`).
 
 ## Werkwijze
 1. **Overnemen:** middelste pixel per 16×16-vak (`a[8::16, 8::16]`), dichtstbijzijnde kleur uit het palet van frame 1, wit → index 0 → `gemini64_ruw.png`. Controle: de modus van het binnenste 8×8 per vak wijkt maar op 10 vakken af van de middelste pixel; middelste pixel aangehouden.

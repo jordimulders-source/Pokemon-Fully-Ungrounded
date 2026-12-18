@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/kolibrie/af/kolibrie.png 32x27 oy0 ox1 pal0 (pal0 nagelopen: vleugels 3/12/2/1, lijf 8/9, kop 14, keelvlek teal 13/14, lijn 15)
+half_icoon: docs/concept/sprites/kolibrie/af/soulibri.png 32x27 oy0 ox1 pal0 (pal0 nagelopen: vleugels 3/12/2/1, lijf 8/9, kop 14, keelvlek teal 13/14, lijn 15)

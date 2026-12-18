@@ -7,7 +7,7 @@ def rgba(p):
     return im.convert('RGBA')
 # vel: r4 | r3 | model, 8x; 1x op licht en donker naast de impala
 Z=512; V=Image.new('RGBA',(3*(Z+10),Z+40+170),(255,255,255,255)); d=ImageDraw.Draw(V)
-r5=rgba('r5/kudu_r5.png'); r4=rgba('r4/kudu_r4.png'); imp=rgba('../../impala/af/impala.png')
+r5=rgba('r5/kudu_r5.png'); r4=rgba('r4/kudu_r4.png'); imp=rgba('../../impala/af/impalar.png')
 mm=Image.open('r3/model_A3.png').convert('RGBA').crop((91-6*16,0,91-6*16+1024,1024)).resize((Z,Z),Image.LANCZOS)
 for i,(t,im) in enumerate([('r5 8x (oog B, wisselen: python3 r5.py A|B|C|D)',r5),('r4 8x',r4)]):
     b=im.resize((Z,Z),Image.NEAREST); V.paste(b,(i*(Z+10),20),b); d.text((i*(Z+10),4),t,fill=(0,0,0))

@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw
 D=os.path.dirname(os.path.abspath(__file__)); S=os.path.join(D,'../../../')
 P=lambda p: Image.open(os.path.join(D,p)).convert('RGBA')
 r13c=P('capykart_creme.png'); r13w=P('capykart_wit.png'); r12=P('../r12/r12_creme.png'); r7=P('../../eindkeuring/capykart_r7.png')
-vis=Image.open(os.path.join(S,'viscacha/af/viscacha.png')).convert('RGBA'); dun=Image.open(os.path.join(S,'dundragoon/af/dundragoon.png')).convert('RGBA')
+vis=Image.open(os.path.join(S,'viscacha/af/zapacha.png')).convert('RGBA'); dun=Image.open(os.path.join(S,'dundragoon/af/dundragoon.png')).convert('RGBA')
 BG=(200,210,200,255)
 def tile(im,sc,box=None):
     if box: im=im.crop(box)

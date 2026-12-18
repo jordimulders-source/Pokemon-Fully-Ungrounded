@@ -1,6 +1,6 @@
 # Gemini-prompt: mate-lijn fase 2 (kano), v6 (16 nov)
 
-Nieuw gesprek. Bijlagen: (1) `r3/gemini_r3.png` (kano en stijl), (2) `r4/gemini_r4.png` (roeihouding + peddels), (3) `../../mate/af/mate_8x.png` (fase 1: ogen).
+Nieuw gesprek. Bijlagen: (1) `r3/gemini_r3.png` (kano en stijl), (2) `r4/gemini_r4.png` (roeihouding + peddels), (3) `../../mate/af/sipmate_8x.png` (fase 1: ogen).
 
 ## Jordi over r4 (letterlijk, 16 nov)
 "beter, maar de kano is veel minder mooi dan eerst, geen fatsoenlijke ogen ook"; "vond zelfs de vorige meer stijl hebben"

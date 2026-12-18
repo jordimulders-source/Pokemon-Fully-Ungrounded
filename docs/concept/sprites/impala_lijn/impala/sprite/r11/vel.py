@@ -26,7 +26,7 @@ for i, im in enumerate([wit(r11), wit(r9), modcrop(0, 0, 64, 64, (512, 512)).con
     V.paste(im, (10 + i * 522, 10))
 for i, s in enumerate(['r11', 'r9 (= r10)', 'model r5']): d.text((14 + i * 522, 12), s, fill=(200, 0, 0))
 # 1x licht/donker + maatstaf
-refs = [rgba(S + 'skinguin/af/skinguin.png'), rgba(S + 'dundragoon/af/dundragoon.png'), rgba(S + 'viscacha/af/viscacha.png'), rgba(S + 'awki/af/awki.png')] + [gba(n) for n in ('stantler', 'rapidash', 'ponyta', 'girafarig', 'absol')]
+refs = [rgba(S + 'skinguin/af/skinguin.png'), rgba(S + 'dundragoon/af/dundragoon.png'), rgba(S + 'viscacha/af/zapacha.png'), rgba(S + 'awki/af/princadee.png')] + [gba(n) for n in ('stantler', 'rapidash', 'ponyta', 'girafarig', 'absol')]
 R1 = Image.new('RGBA', (V.width, 2 * 76 + 10), BG); xx = 10
 for bg in [(248, 248, 248, 255), (40, 40, 48, 255)]:
     for j, r in enumerate([r11, r9] + refs):

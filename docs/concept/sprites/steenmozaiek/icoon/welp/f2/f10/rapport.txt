@@ -1,1 +1,0 @@
-half_icoon: docs/concept/sprites/steenmozaiek/af/welp.png 25x23 oy1 ox0 pal0 (pal0: grijs steen 3/2/1/14, roze tong 11/10; steen licht 196->2, midden 162 en schaduw 126 -> 1, voegen 84 -> 14; schaduw 126 -> 14, voegen 84 -> 15 (meer diepte))

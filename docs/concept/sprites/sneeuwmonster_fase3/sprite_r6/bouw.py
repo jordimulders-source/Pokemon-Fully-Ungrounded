@@ -111,7 +111,7 @@ for x0,x1,y0,y1 in ((27,44,9,22),(40,51,30,51),(10,35,51,58),(22,35,33,43)):   #
                   raster(s2.crop(b).resize(((x1+1-x0)*z,(y1+1-y0)*z),Image.NEAREST),z),raster(model(x0,y0,x1+1,y1+1,z),z,(255,120,120))])
 klein=[]
 for bg in ((255,255,255),(248,248,232),(40,48,56),(24,24,24)):
-    t=Image.new('RGB',(140,70),bg); t.paste(rgbp('sprite_r6/sauna_yeti_r6.png',bg),(2,3)); t.paste(rgbp('../sneeuwmonster_fase2/af/sneeuwmonster2.png',bg),(72,3)); klein.append(t)
+    t=Image.new('RGB',(140,70),bg); t.paste(rgbp('sprite_r6/sauna_yeti_r6.png',bg),(2,3)); t.paste(rgbp('../sneeuwmonster_fase2/af/saunowman.png',bg),(72,3)); klein.append(t)
 rijen.append(klein)
 Wd=max(sum(p.width+8 for p in r) for r in rijen); Hd=sum(max(p.height for p in r)+8 for r in rijen)
 vel=Image.new('RGB',(Wd,Hd),'white'); y=0

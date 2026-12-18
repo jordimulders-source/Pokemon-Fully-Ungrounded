@@ -16,7 +16,7 @@ M=Image.new('RGB',(512,512),(255,255,255)); M.paste(mc,(xs.min()*8,ys.min()*8))
 s,ox,oy=10.3,235,259; X0,X1,Y0,Y1=8,32,13,31; Z=12
 mk=m.crop(tuple(int(round(v)) for v in (ox-(10-X0)*s,oy-(16-Y0)*s,ox-(10-X0)*s+(X1-X0)*s,oy-(16-Y0)*s+(Y1-Y0)*s))).resize(((X1-X0)*Z,(Y1-Y0)*Z),Image.LANCZOS)
 kop=[op(rgba(p).crop((X0,Y0,X1,Y1)),(255,255,255,255),Z) for _,p in F]+[mk]
-maat=[('Dundragoon (maatstaf)',S+'dundragoon/af/dundragoon.png'),('Princadee/awki (maatstaf)',S+'awki/af/awki.png')]
+maat=[('Dundragoon (maatstaf)',S+'dundragoon/af/dundragoon.png'),('Princadee/awki (maatstaf)',S+'awki/af/princadee.png')]
 W=Image.new('RGB',(3*520+2*360,18+512+30+kop[0].height+30+150),(255,255,255)); d=ImageDraw.Draw(W)
 for i,(t,p) in enumerate([(n+' (8x)',op(rgba(p),LICHT,8)) for n,p in F]+[('model (zelfde maat)',M)]):
     W.paste(p,(i*520,18)); d.text((i*520+2,3),t,fill=(0,0,0))

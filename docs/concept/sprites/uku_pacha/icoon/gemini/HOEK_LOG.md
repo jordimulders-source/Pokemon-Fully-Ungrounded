@@ -1,7 +1,7 @@
 # Test H3: blinde proef sjabloon v2 (Yakuray), log
 
 Opdracht: zie `impala_lijn/kudu/icoon/gemini/HOEK_LOG.md` (test H3).
-Bijlage: alleen `front_8x.png` (`uku_pacha/af/uku_pacha.png` op 8×, wit), nieuw Gemini-gesprek per poging. Resultaten: `h3_a.png`, `h3_b.png`, `h3_c.png`. Referentievel `h_ref.png` (Arbok, Zweilous, Seviper).
+Bijlage: alleen `front_8x.png` (`uku_pacha/af/yakuray.png` op 8×, wit), nieuw Gemini-gesprek per poging. Resultaten: `h3_a.png`, `h3_b.png`, `h3_c.png`. Referentievel `h_ref.png` (Arbok, Zweilous, Seviper).
 
 ## Bouw en blok
 Bouw: **opgerichte slang** (koppen op een hoge nek boven kronkels). Blok: **RECHTOP**, aangepast: de zin over schouders/rug en "only its feet show" vervallen (geen schouders, geen poten); in de plaats: de bovenkant van de kronkels. Arbok-icoon: kop zakt op de kronkels, nek bijna weg; Zweilous: twee koppen naast elkaar bovenaan.

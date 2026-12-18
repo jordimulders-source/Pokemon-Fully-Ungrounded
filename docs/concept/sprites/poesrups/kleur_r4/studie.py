@@ -7,7 +7,7 @@ H=os.path.dirname(os.path.abspath(__file__))
 L=[('swablu',G+'swablu/anim_front_gba.png'),('altaria',G+'altaria/anim_front_gba.png'),('mareep',G+'mareep/anim_front_gba.png'),
    ('seel',G+'seel/anim_front_gba.png'),('dewgong',G+'dewgong/anim_front_gba.png'),('silcoon',G+'silcoon/anim_front_gba.png'),
    ('cascoon',G+'cascoon/anim_front_gba.png'),('wurmple',G+'wurmple/anim_front_gba.png'),('swinub',G+'swinub/anim_front_gba.png'),
-   ('castform',G+'castform/front_gba.png'),('poedellarve',S+'poedellarve/af/poedellarve.png'),('poedelmot',S+'poedelmot/af/poedelmot.png')]
+   ('castform',G+'castform/front_gba.png'),('poedellarve',S+'poedellarve/af/pupoodle.png'),('poedelmot',S+'poedelmot/af/lanymph.png')]
 def fr(p):
     im=Image.open(p); return im.crop((0,0,64,64))
 if __name__=='__main__':

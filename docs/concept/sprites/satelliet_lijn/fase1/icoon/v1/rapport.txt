@@ -1,4 +1,4 @@
-vlak_naar_icoon: model docs/concept/sprites/satelliet_lijn/fase1/af/satelliet_fase1.png, 22x20, pal2 (pal2: paars/blauw metaal -> blauw 4/5, lila 11/12, magenta 13, grijs)
+vlak_naar_icoon: model docs/concept/sprites/satelliet_lijn/fase1/af/sputnot.png, 22x20, pal2 (pal2: paars/blauw metaal -> blauw 4/5, lila 11/12, magenta 13, grijs)
 palet pal2; fout per palet: pal0=0.0 pal1=0.0 pal2=0.0 pal3=0.0 pal4=0.0 pal5=0.0
     255,255,255 ( 17 px) -> vast       idx  3 255,255,255
     226,220,244 ( 29 px) -> vast       idx  3 255,255,255

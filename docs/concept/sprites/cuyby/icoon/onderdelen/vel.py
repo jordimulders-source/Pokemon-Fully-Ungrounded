@@ -8,7 +8,7 @@ def rgba(a,P):
     for k in range(1,16): o[a==k]=P[k]+(255,)
     return Image.fromarray(o)
 ic=Image.open(sys.argv[1]); ia=np.array(ic); IP=[tuple(ic.getpalette()[3*k:3*k+3]) for k in range(16)]
-fr=Image.open('docs/concept/sprites/cuyby/ronde4/anim_front.png'); FP=[tuple(fr.getpalette()[3*k:3*k+3]) for k in range(16)]
+fr=Image.open('docs/concept/sprites/cuyby/af/cuyby.png'); FP=[tuple(fr.getpalette()[3*k:3*k+3]) for k in range(16)]
 f=rgba(np.array(fr)[:64],FP).resize((256,256),Image.NEAREST)
 W=Image.new('RGB',(256+20+256*2+20+300,300),(115,197,164))
 W.paste(f,(0,20),f)

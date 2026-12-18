@@ -2,7 +2,7 @@
 python3 bouw.py naam fk fl fpy pal"""
 import sys,numpy as np; from PIL import Image
 R='/home/user/Pokemon-Fully-Ungrounded/'
-fr=Image.open(R+'docs/concept/sprites/lama/fase3/af/lama3.png'); A=np.array(fr)[:64]; FP=np.array(fr.getpalette()[:48]).reshape(16,3)
+fr=Image.open(R+'docs/concept/sprites/lama/fase3/af/cholucha.png'); A=np.array(fr)[:64]; FP=np.array(fr.getpalette()[:48]).reshape(16,3)
 naam=sys.argv[1]; fk,fl,fpy=map(float,sys.argv[2:5]); PAL=int(sys.argv[5])
 IP=np.array([[int(v) for v in l.split()[:3]] for l in open(R+f'graphics/pokemon/icon_palettes/pal{PAL}.pal').read().split('\n')[3:19]])
 NEAR={0:0}|{k:int(((IP[1:]-FP[k])**2).sum(1).argmin()+1) for k in range(1,16)}

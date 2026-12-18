@@ -5,7 +5,7 @@ def rgba(p):
     return im.convert('RGBA')
 def op(bg,im,z):
     c=Image.new('RGBA',im.size,bg); c.alpha_composite(im); return c.resize((im.width*z,im.height*z),Image.NEAREST)
-S=[('fase 1','../guarana/af/guarana.png'),('EK','eindkeuring/guarana2_ek.png'),('r16','sprite_r16/guarana2_r16.png')]
+S=[('fase 1','../guarana/af/guaraneye.png'),('EK','eindkeuring/guarana2_ek.png'),('r16','sprite_r16/guarana2_r16.png')]
 ims=[(n,rgba(p)) for n,p in S]
 z=8; pad=16
 v=Image.new('RGB',(len(ims)*(64*z+pad)+pad,64*z+40),'white'); d=ImageDraw.Draw(v)

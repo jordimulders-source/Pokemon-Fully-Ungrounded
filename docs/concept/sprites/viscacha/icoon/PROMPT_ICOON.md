@@ -1,7 +1,7 @@
 # Gemini-prompt: viscacha, party-icoon (18 nov)
 
 Jordi: "laten we de viscacha blijven gebruiken als voorbeeld, de versie in het pokemon menu, zullen we die met gemini testen? Het icoontje". Werkwijze: `../../rug_icoon_studie/STUDIE.md` §3 (icoon = mini-ontwerp) en §5B; Jordi: pose mag afwijken, "volg vooral game freak daarin".
-Nieuw gesprek, alleen bijlage `../af/viscacha_8x.png` (geen voorbeeld-icoon: bij de rug zat Raticate in de weg).
+Nieuw gesprek, alleen bijlage `../af/zapacha_8x.png` (geen voorbeeld-icoon: bij de rug zat Raticate in de weg).
 
 ## Prompt r1
 > This is a Pokémon battle sprite of my creature. Draw its party menu icon, the tiny 32×32 pixel icon that Pokémon Ruby/Sapphire/Emerald show in the party screen and the PC boxes.
@@ -19,7 +19,7 @@ Terug naar 32×32 (natief raster), in het best passende icoonpalet (`../../rug_i
 `gemini_r1.png` (32-px raster, kaal terug: `r1_kaal_32.png`, 24×21, past in de maat; vergelijking `r1_vs_echte_iconen.png`). Goed: grote kop, lange oren, wangpluk, snorharen, zittend van opzij naar links, getande staartpluk. Zwak: donkerbruine vlekken op de rug (staan niet in de front), staartpluk erg groot, omlijning overal even grijs (Gen 3: boven bijna zwart, onder grijs).
 Jordi: "misschien een voorbeeld icoon erbij doen?"
 
-## Prompt r2 (nieuw gesprek; bijlagen: 1 `../af/viscacha_8x.png`, 2 `voorbeeld_zigzagoon_icoon_8x.png`)
+## Prompt r2 (nieuw gesprek; bijlagen: 1 `../af/zapacha_8x.png`, 2 `voorbeeld_zigzagoon_icoon_8x.png`)
 > The first image is a Pokémon battle sprite of my creature. The second image is the official Gen 3 (Ruby/Sapphire/Emerald) party menu icon of Zigzagoon, only as an example of the drawing style of these icons: pixel size, outline (near-black at the top, grey at the bottom for depth), few flat colors, chibi proportions.
 >
 > Draw the party menu icon of MY creature in that style. Big head, short compact body, seen from the side, facing left, sitting or on all fours. Keep my creature recognizable: same colors, the two long upright ears, the yellow cheek tuft, a few whiskers, and the tail with the spiky jagged yellow tuft at the end. No dark patches on the back. Do not add anything new and do not copy Zigzagoon's shape, fur or colors.
@@ -35,7 +35,7 @@ Jordi: "zigzagoon heeft een perspectief" · "de viscacha niet" → het icoon moe
 
 ## Optie 1: Gemini laat ons icoon bewerken (18 nov)
 Jordi: "2 gaat hem niet worden want dar ben ik niet goed genoeg in. WE kunnen optie 1 proberen ... het is nog puur testen allemaal".
-Nieuw gesprek. Bijlage 1: `bewerk_bijlage_v1_32x.png` (ons icoon v1, frame 1, 32× op wit, exact raster); bijlage 2: `../af/viscacha_8x.png` (front, voor de details).
+Nieuw gesprek. Bijlage 1: `bewerk_bijlage_v1_32x.png` (ons icoon v1, frame 1, 32× op wit, exact raster); bijlage 2: `../af/zapacha_8x.png` (front, voor de details).
 
 > Edit the first image. It is a 32×32 pixel party menu icon of my creature, shown enlarged (every pixel is a square). The second image is the full battle sprite of the same creature, only as a reference for its details.
 >
@@ -55,7 +55,7 @@ Jordi over v5: "v5 is echt verschrikkelijk". Handwerk-route gestopt na v5; v4 bl
 Jordi: "de oren zijn prima, maar de rest van het hoofd is volledig verknald, vergelijk het maar met het model qua vorm, totaal anders". Les: koppen nooit vrij opbouwen; de kopvorm komt uit de front (verkleind), alleen de maat mag chibi.
 
 ## Stap terug (18 nov): chibi-model via Gemini
-Jordi over v6: "ik vind het hoofd qua vorm nog steeds niet kloppend, laten we even een stapje terug doen en kijken hoe we dit kunnen oplossen. Misschien moet ik ook van de viscacha een chibi vorm laten maken?" Krassault-chibi gaf een goed silhouet ("je haalt er echt krassault uit"). Nieuw gesprek, alleen bijlage `../af/viscacha_8x.png`.
+Jordi over v6: "ik vind het hoofd qua vorm nog steeds niet kloppend, laten we even een stapje terug doen en kijken hoe we dit kunnen oplossen. Misschien moet ik ook van de viscacha een chibi vorm laten maken?" Krassault-chibi gaf een goed silhouet ("je haalt er echt krassault uit"). Nieuw gesprek, alleen bijlage `../af/zapacha_8x.png`.
 
 > This is a Pokémon battle sprite of my creature. Draw a chibi version of it, the way its tiny party menu icon would simplify it.
 >
@@ -79,7 +79,7 @@ Krabbel Jordi over de kop van icon_a2_af (`onderdelen/krabbel_jordi_kop.png`): "
 
 ## Route "Gemini bewerkt de front naar chibi-verhoudingen, wij halveren exact" (18 nov)
 Jordi: "nee door een mens is out of the question, ik kan dat niet en het netwerk daarvoor heb ik niet". Nog niet geprobeerd: een BEWERKING (geen nieuwe tekening) van onze front op volle grootte, alleen de verhoudingen veranderen (zoals frame 2 bij de viscacha slaagde), en daarna exact 2× halveren met regels (Krassault-methode, `onderdelen/chibi2x.py`-regels). Stopregel: werkt de eerste poging niet voor het hoofd, dan stoppen met deze route.
-Nieuw gesprek, alleen bijlage `../af/viscacha_8x.png`.
+Nieuw gesprek, alleen bijlage `../af/zapacha_8x.png`.
 > Edit the attached image. Keep this exact same creature: identical art style, colors, outline, face, eye, ears, whiskers, yellow cheek tuft, yellow tuft behind the eye, tail and pose. Do not redraw the face and do not redesign anything.
 > Change only the proportions, like a party menu icon of this Pokémon: the head bigger (about one and a half times), the body, legs and tail a bit shorter and more compact. Keep the same pixel size and the same pixel art style as the attached image.
 > Plain white background, no ground, no shadow, no effects, no text.

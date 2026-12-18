@@ -1,6 +1,6 @@
 # Retro Sapa Inca (5–7 nov)
 
-Eindvorm koningstiran × bergcaracara (Fire/Psychic), af: `docs/concept/sprites/koningstiran/af/sapa_inca.png`. Jordi: "dit is de eindversie, is evident dat we het niet meer beter kunnen maken".
+Eindvorm koningstiran × bergcaracara (Fire/Psychic), af: `docs/concept/sprites/koningstiran/af/sunperor.png`. Jordi: "dit is de eindversie, is evident dat we het niet meer beter kunnen maken".
 
 ## Wat werkte
 - Jordi's eigen bronnen: het Pachacútec-beeld voor de pose, en krabbels over de render heen (uitgelijnd met een script) voor de staart/staf en de omtrek.

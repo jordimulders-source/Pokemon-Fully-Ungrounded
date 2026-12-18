@@ -7,7 +7,7 @@ R=os.path.abspath(os.path.join(H,'../../../../../..')); V=R+'/docs/concept/sprit
 BG=(152,208,160)
 def pal(p): return [tuple(int(v) for v in l.split()[:3]) for l in open(p).read().split('\n')[3:19]]
 def img(a,P,z): return rgba(a,P,BG).resize((a.shape[1]*z,a.shape[0]*z),Image.NEAREST)
-fr=np.array(Image.open(V+'af/viscacha.png'))[:64]; front=img(fr,pal(V+'af/normal.pal'),4)
+fr=np.array(Image.open(V+'af/zapacha.png'))[:64]; front=img(fr,pal(V+'af/normal.pal'),4)
 ic=np.array(Image.open(V+'icoon/af/icon.png'))[:32]; icp=Image.open(V+'icoon/af/icon.png').getpalette()[:48]
 icon=img(ic,[tuple(icp[i*3:i*3+3]) for i in range(16)],8)
 ow=np.array(Image.open(V+'overworld_eigen/af/overworld.png'))

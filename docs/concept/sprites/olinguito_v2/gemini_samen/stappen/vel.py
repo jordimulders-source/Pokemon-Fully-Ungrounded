@@ -2,7 +2,7 @@
 import sys
 from PIL import Image, ImageDraw
 D='/home/user/Pokemon-Fully-Ungrounded/docs/concept/sprites/olinguito_v2/'
-new=Image.open(sys.argv[1]).convert('RGBA'); old=Image.open(D+'af/olinguito.png').convert('RGBA')
+new=Image.open(sys.argv[1]).convert('RGBA'); old=Image.open(D+'af/bandolingo.png').convert('RGBA')
 model=Image.open(D+'gemini_samen/stappen/model_512.png').convert('RGBA')
 def on(im,col):
     b=Image.new('RGBA',im.size,col); b.alpha_composite(im); return b.convert('RGB')

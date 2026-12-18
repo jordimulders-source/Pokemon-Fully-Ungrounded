@@ -18,7 +18,7 @@ def model64(z=8):
 S=['welp_p1_A.png','welp_p1_B.png','welp_p1_C.png','../r11/welp_r11.png']
 L=['A','B','C','r11','model']
 z=8; top=[rgba(f).resize((512,512),Image.NEAREST) for f in S]+[model64()]
-ref=[rgba(G+'growlithe/anim_front_gba.png',(0,0,64,64)),rgba(G+'vulpix/anim_front_gba.png',(0,0,64,64)),rgba('../../af/steenjaguar.png')]
+ref=[rgba(G+'growlithe/anim_front_gba.png',(0,0,64,64)),rgba(G+'vulpix/anim_front_gba.png',(0,0,64,64)),rgba('../../af/mosaguar.png')]
 een=[rgba(f) for f in S[:3]]+ref
 W=5*520+10; H=512+30+80+64*3+40
 V=Image.new('RGBA',(W,H),(255,255,255,255)); d=ImageDraw.Draw(V)

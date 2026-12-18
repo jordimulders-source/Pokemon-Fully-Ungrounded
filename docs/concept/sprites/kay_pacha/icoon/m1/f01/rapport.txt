@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/kay_pacha/af/kay_pacha.png 28x31 oy0 ox1 pal1 (pal1: kat groen 5/4, ichu-mantel goud 10/9, crème masker 3/11/12, paarse strepen 8, lijn 14/15)
+half_icoon: docs/concept/sprites/kay_pacha/af/pumakay.png 28x31 oy0 ox1 pal1 (pal1: kat groen 5/4, ichu-mantel goud 10/9, crème masker 3/11/12, paarse strepen 8, lijn 14/15)

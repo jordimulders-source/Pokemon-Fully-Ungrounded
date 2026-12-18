@@ -35,7 +35,7 @@ y=610
 txt(10,y-14,'Vergelijking 1x en 2x')
 G=R+'graphics/pokemon/%s/anim_front.png'
 cmp=[(n,mask(G%n)) for n in ['torkoal','hippowdon','camerupt','sandaconda','wailord']]
-cmp=[('silicobra-U',mask(D+'../silicobra_uyuni/af/silicobra_uyuni.png'))]+cmp+V
+cmp=[('silicobra-U',mask(D+'../silicobra_uyuni/af/silicobra_regional.png'))]+cmp+V
 x=10
 for lab,p in cmp:
     vel.alpha_composite(sil(p),(x,y)); txt(x,y+66,'%s %d'%(lab.split(' ')[0].rstrip(':'),len(p))); x+=80

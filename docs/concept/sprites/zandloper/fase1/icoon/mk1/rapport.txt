@@ -4,7 +4,7 @@ Palet pal2: pal2: hoofdkleur bruin hout 6/7 + zandgeel 8/9, glas lichtblauw 5
 Start recht/trapjes 0.14/43, eind 0.14/43
 
 --- basis (onderzoek_um1.py) ---
-Grainglass: icoon uit de front docs/concept/sprites/zandloper/fase1/af/zandloper_fase1.png
+Grainglass: icoon uit de front docs/concept/sprites/zandloper/fase1/af/grainglass.png
 Script: docs/concept/sprites/icoon_pijplijn/onderzoek_um1.py (onderzoek, geen productie). Niets getekend, geen Gemini.
 Kop-lens m 1.2 op [33, 27, 8] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 21x20, doel 21
 Palet pal2: pal2: hoofdkleur bruin hout 6/7 + zandgeel 8/9, glas lichtblauw 5

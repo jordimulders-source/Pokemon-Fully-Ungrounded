@@ -1,9 +1,9 @@
-"""Onderdelen van de Sunperor-front (koningstiran/af/sapa_inca.png, 64x64) als polygonen; eerste match wint.
+"""Onderdelen van de Sunperor-front (koningstiran/af/sunperor.png, 64x64) als polygonen; eerste match wint.
 Kopie van viscacha/icoon/onderdelen/delen.py, aangepast. python3 delen.py -> delen_vel.png + delen.npy"""
 import os,numpy as np
 from PIL import Image,ImageDraw
 H=os.path.dirname(os.path.abspath(__file__))+'/'
-FRONT=H+'../../../koningstiran/af/sapa_inca.png'
+FRONT=H+'../../../koningstiran/af/sunperor.png'
 DELEN=[  # naam, kleur, polygoon (x,y)
  ('hand',(140,0,200),[(11,40),(21,40),(21,47),(11,47)]),
  ('staf',(240,200,0),[(13,18),(19,18),(19,49),(13,49)]),

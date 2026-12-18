@@ -16,7 +16,7 @@ def sil(p):
     m = mask(p); s = Image.new('RGB', (64, 64), BG); s.paste(INK, mask=m); return s, sum(1 for v in m.getdata() if v)
 items = [('pre-evo r1', 'silhouet_1x.png'), ('natu', R + 'natu/anim_front.png'), ('togepi', R + 'togepi/anim_front.png'),
          ('pichu', R + 'pichu/anim_front.png'), ('fletchling', R + 'fletchling/anim_front.png'), ('taillow', R + 'taillow/anim_front.png'),
-         ('eindvorm', '../../../kolibrie/af/kolibrie.png')]
+         ('eindvorm', '../../../kolibrie/af/soulibri.png')]
 out = Image.new('RGB', (64 * 4 + 40 + 6 * 210, 64 * 4 + 120), 'white'); d = ImageDraw.Draw(out)
 s, n = sil(items[0][1])
 out.paste(s.resize((256, 256), Image.NEAREST), (20, 40)); d.text((20, 10), f'pre-evo silhouet r1, 4x ({n} px)', fill='black', font=FB)

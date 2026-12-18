@@ -3,7 +3,7 @@
 Opdracht Jordi (2 nov): "laten we met de pre-evo van de kolibrie beginnen. Gebruik de design werkwijze van coathief en de kolibrie" → `docs/lessen/SPRITE_WERKWIJZE.md` (foto/echte bron → silhouet op 64, Jordi keurt → kleur door één maker-agent na een Game Freak-studie → Claude + onafhankelijke keurder → Jordi).
 
 ## Wat vastligt (uit de eindvorm)
-- Eindvorm: Ghost/Flying zielenbode, `docs/concept/sprites/kolibrie/af/kolibrie.png` (zijaanzicht, ±1000 px, fluweelpaars/violet, blauwgroene schouderglans, kuif = jeguaka met drie veren, staart van slierten met bleke zielvlammetjes als racketpunten, klein oog).
+- Eindvorm: Ghost/Flying zielenbode, `docs/concept/sprites/kolibrie/af/soulibri.png` (zijaanzicht, ±1000 px, fluweelpaars/violet, blauwgroene schouderglans, kuif = jeguaka met drie veren, staart van slierten met bleke zielvlammetjes als racketpunten, klein oog).
 - Pre-evo = **eindvorm vereenvoudigd en verkleind** (FAKEMON_DESIGN regel 1): dezelfde kleurfamilie, dezelfde 2–3 kenmerken in kleine vorm, kop relatief groter (checklist D2).
 - **Formaat:** de eindvorm is slank en klein (±1000 px), dus de pre-evo ±450–650 px (baby/fase 1-maat, Cutiefly/Natu/Swablu-niveau). Formaat volgt de vorm.
 - Types: de kolibrie heeft nog geen data in de repo; type van de pre-evo is een keuze (zie onder).

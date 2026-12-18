@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/swablu_regional/altaria/af/altaria.png 29x29 oy1 ox1 pal3 (pal3: vogel licht 6 (los van de wolk), wolk 5/4 met lichte strepen 6, lijn 15)
+half_icoon: docs/concept/sprites/swablu_regional/altaria/af/altaria_regional_regional.png 29x29 oy1 ox1 pal3 (pal3: vogel licht 6 (los van de wolk), wolk 5/4 met lichte strepen 6, lijn 15)

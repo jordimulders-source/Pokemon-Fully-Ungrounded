@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/ster_pseudo/fase3_zwart_gat/af/zwart_gat.png 31x28 oy0 ox1 pal3 (pal3: lijf/scherven donkerblauw 4 met licht 5/6, kern en lijn 15, spiraal 6/3, oranje 13 > 8 > 15)
+half_icoon: docs/concept/sprites/ster_pseudo/fase3_zwart_gat/af/singulord.png 31x28 oy0 ox1 pal3 (pal3: lijf/scherven donkerblauw 4 met licht 5/6, kern en lijn 15, spiraal 6/3, oranje 13 > 8 > 15)

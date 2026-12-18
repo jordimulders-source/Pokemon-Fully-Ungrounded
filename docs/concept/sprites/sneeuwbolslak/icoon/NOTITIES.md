@@ -9,7 +9,7 @@ Af: `af/icon.png` (32×64, 2 frames, modus P, index 0 transparant), `af/icon_8x.
 - Eigen cijfer: 6.
 
 ## 17 dec: front als model (§0 nr. 28, 32–34)
-- Route: front `sneeuwbolslak/af/sneeuwbolslak.png`.
+- Route: front `sneeuwbolslak/af/globsnail.png`.
 - Onmisbaar (SPEC): sneeuwbol als huisje met een huisje en vlokken erin; rode sjaal/voet; slakkenlijf; ogen op steeltjes (Surskit-oog).
 - Gezichtstabel: twee ogen op steeltjes (zwarte bal met wit). f1 `glans` [9,32,14,36]/[18,32,23,36]; f2 `pupil` [10,32,14,36]/[18,32,22,36]; f3 `gf`; f4 `licht`. Alle WEG volgens script: de ogen zitten op de omtrek (steeltjes); per §3 zo naar de keurder. Geen mond.
 - Palet pal3. f1: kop 2 (grijze vlek), sjaal 7/8 (roze/rood); f2–f4: kop 3, sjaal 8.

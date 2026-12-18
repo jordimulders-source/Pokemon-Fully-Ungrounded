@@ -1,4 +1,4 @@
-vlak_naar_icoon: model docs/concept/sprites/lunatone_evo/af/bloedmaan.png, 24x23, pal0 (pal0: bloedrode maan -> rood 6, roze 10, perzik 11)
+vlak_naar_icoon: model docs/concept/sprites/lunatone_evo/af/lunacrim.png, 24x23, pal0 (pal0: bloedrode maan -> rood 6, roze 10, perzik 11)
 palet pal0; fout per palet: pal0=0.0 pal1=0.0 pal2=0.0 pal3=0.0 pal4=0.0 pal5=0.0
     214,122,102 ( 23 px) -> vast       idx 11 255,180,164
      214,92,100 (  2 px) -> vast       idx 10 238,115,156

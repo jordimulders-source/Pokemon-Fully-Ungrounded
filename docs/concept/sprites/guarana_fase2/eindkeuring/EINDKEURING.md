@@ -1,6 +1,6 @@
 # Eindkeuring guaraná fase 2 (Dragonfly Cave: schaduw + belijning + kleurtinten), 27 nov
 
-Getoetst: `sprite_r16/guarana2_r16.png` (door Jordi goedgekeurd: "kijk eindelijk, eindkeuring"), naast fase 1 (`../guarana/af/guarana.png`) en de fase 1-eindkeuring (`../guarana/eindkeuring/EINDKEURING.md`).
+Getoetst: `sprite_r16/guarana2_r16.png` (door Jordi goedgekeurd: "kijk eindelijk, eindkeuring"), naast fase 1 (`../guarana/af/guaraneye.png`) en de fase 1-eindkeuring (`../guarana/eindkeuring/EINDKEURING.md`).
 Alleen uitvoering; geen herontwerp.
 
 Oogrand: Jordi (via coördinator): "geen idee waar je op doelt maar dit is prima" → oogranden blijven zoals in r16; alleen één versie (EK_B vervalt).

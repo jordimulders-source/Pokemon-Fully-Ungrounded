@@ -8,7 +8,7 @@ def gba(s):
 def png(f): return wit(Image.open(f))
 eigen=[('c2 greige',png('welp_c2.png')),('c2 grijs',png('welp_c2_grijs.png')),('c1 A (vorige)',png('../c1/welp_c1_A.png')),('p8',png('../p8/welp_p8.png'))]
 foto=Image.open('foto_uitsnede.png').convert('RGB'); foto=foto.resize((int(foto.width*384/foto.height),384),Image.LANCZOS)
-ref=[('Regirock',gba('regirock')),('Golem',gba('golem')),('Claydol',gba('claydol')),('Growlithe',gba('growlithe')),('volwassen',png('../../af/steenjaguar.png'))]
+ref=[('Regirock',gba('regirock')),('Golem',gba('golem')),('Claydol',gba('claydol')),('Growlithe',gba('growlithe')),('volwassen',png('../../af/mosaguar.png'))]
 W=4*394+foto.width+10; H=20+384+30+192+30+64+20
 o=Image.new('RGB',(W,H),'white'); d=ImageDraw.Draw(o)
 for i,(n,m) in enumerate(eigen):

@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/vlieglijn_fase1/af/vlieg.png 25x23 oy0 ox0 pal0 (pal0: vleugels wit/lichtblauw 3/12 met aders 1, kopplaat grijs 2/1/14, zwart lijf 14/15, LED-^ paars 8/9, voetjes oranje 7/6, lijn 15)
+half_icoon: docs/concept/sprites/vlieglijn_fase1/af/flytron.png 25x23 oy0 ox0 pal0 (pal0: vleugels wit/lichtblauw 3/12 met aders 1, kopplaat grijs 2/1/14, zwart lijf 14/15, LED-^ paars 8/9, voetjes oranje 7/6, lijn 15)

@@ -2,7 +2,7 @@
 
 **Oordeel: FAIL, nipt.** Eén MOET van 4 px (neuspunt). Daarna PASS voor de basis; geen nieuwe keurder nodig als alleen die 4 px wijzigen en Claude de kop op 12× naast het model bekijkt.
 
-Werkwijze: eerst blind (8× naast het model, BOX/Lanczos-verkleind naar de sprite-bbox x 7–56 / y 18–62; kop op 12× naast de modeluitsnede; oog per spritecel nagemeten in het model; silhouet-overlay en toonkaart model vs sprite; 1× en 3× naast Growlithe, Vulpix, Skitty (`anim_front_gba`) en `af/steenjaguar.png`; clusterscan per paletindex). Daarna `r10/keuring.md` gelezen en r10→r11 gedifft: 12 px, precies de benoemde.
+Werkwijze: eerst blind (8× naast het model, BOX/Lanczos-verkleind naar de sprite-bbox x 7–56 / y 18–62; kop op 12× naast de modeluitsnede; oog per spritecel nagemeten in het model; silhouet-overlay en toonkaart model vs sprite; 1× en 3× naast Growlithe, Vulpix, Skitty (`anim_front_gba`) en `af/mosaguar.png`; clusterscan per paletindex). Daarna `r10/keuring.md` gelezen en r10→r11 gedifft: 12 px, precies de benoemde.
 
 Paletindex: 1 zwart, 2 (59,34,36), 3 (98,64,60), 4 (136,96,88), 5 (170,128,114), e (204,166,148), 6 lila-donker, 7 lila-mid, 8 lila, 9 oog-licht, a wit, b beige, c/d/f tong.
 

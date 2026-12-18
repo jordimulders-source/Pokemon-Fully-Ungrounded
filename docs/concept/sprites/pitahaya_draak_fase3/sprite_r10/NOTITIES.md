@@ -1,6 +1,6 @@
 # Pitahaya-draak fase 3, sprite r10 (maker): Jordi op r9
 
-- **Basis:** `../sprite_r9/pitahaya3_r9.png` (= `../af/pitahaya_draak_fase3.png`). Palet gelijk; in B wordt de ongebruikte dubbele zwart-index 13 (`q`) het teju-grijs (155,154,159).
+- **Basis:** `../sprite_r9/pitahaya3_r9.png` (= `../af/pitarex.png`). Palet gelijk; in B wordt de ongebruikte dubbele zwart-index 13 (`q`) het teju-grijs (155,154,159).
 - **Script:** `python3 maak_r10.py` schrijft `pitahaya3_r10_A.png`, `pitahaya3_r10_B.png` en `pitahaya3_r10_afwijkingen.txt` (elke pixel met assert op de oude kleur). `python3 vel.py <tijdelijke map>` maakt `vel.png`.
 - **Vel:** A | B | r9 | model op 8×; close-ups 12× van knots + been (r10 | r9 | model) en kop (A | B | r9 | model); 1× en 2× op licht en donker naast Salamence, Tyranitar, Sceptile.
 

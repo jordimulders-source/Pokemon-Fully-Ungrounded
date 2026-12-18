@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 F = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 13)
 FB = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 16)
 M = np.array([[c == '#' for c in l.rstrip('\n')] for l in open(os.path.join(HERE, 'model50.txt')) if l.strip()])
-f2 = np.array(Image.open(os.path.join(HERE, '../../fase2/af/lama.png')).convert('RGBA'))
+f2 = np.array(Image.open(os.path.join(HERE, '../../fase2/af/llamauler.png')).convert('RGBA'))
 A2 = f2[..., 3] > 0
 def sil(m, col=(40, 30, 30)):
     im = np.full((64, 64, 3), 255, np.uint8); im[m] = col; return Image.fromarray(im)

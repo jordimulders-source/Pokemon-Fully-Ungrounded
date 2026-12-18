@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/zandloper/fase3/af/zandloper_fase3.png 22x31 oy0 ox0 pal2 (pal2: zand 7/6 (m2: 204,156,70 van 8 naar 6, hoofdkleur werd citroengeel) met bruine binnenlijnen 14 (zelfde als Brainglass), boeien/glas 3/5/4, ogen wit 3 met pupil 15)
+half_icoon: docs/concept/sprites/zandloper/fase3/af/mainglass.png 22x31 oy0 ox0 pal2 (pal2: zand 7/6 (m2: 204,156,70 van 8 naar 6, hoofdkleur werd citroengeel) met bruine binnenlijnen 14 (zelfde als Brainglass), boeien/glas 3/5/4, ogen wit 3 met pupil 15)

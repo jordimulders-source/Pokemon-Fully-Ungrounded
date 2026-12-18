@@ -11,6 +11,6 @@ Bijlage: `../referenties/gemini_gekozen_ronde6.png` (het gekozen model). Gemini 
 > Plain white background, no ground, no shadow, no electricity effects, no text.
 
 ## Wat we daarna doen
-- Alleen de kop met open bek, de voorpoten en de staart uit dit beeld overnemen; de rest blijft frame 1 (`af/viscacha.png`). Werkwijze in `../../frame2_studie/STUDIE.md`.
+- Alleen de kop met open bek, de voorpoten en de staart uit dit beeld overnemen; de rest blijft frame 1 (`af/zapacha.png`). Werkwijze in `../../frame2_studie/STUDIE.md`.
 - Wijkt Gemini af van het model (andere oren, kleuren, staart): opnieuw genereren, niet laten repareren (README: "Gemini is slecht in verbeteringen maken").
 - De pose in de prompt is een voorstel naar het patroon bij Game Freak (bek open en een voorpoot beweegt mee, zoals Raticate, Rattata en Patrat). Jordi kiest; pas de tweede alinea aan als je een andere beweging wilt.

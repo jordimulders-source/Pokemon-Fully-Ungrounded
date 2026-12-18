@@ -1,4 +1,4 @@
-> **Afgerond (7 nov):** frontsprite af in `af/potoo.png` via het Gemini-model; deze overdracht is naslag.
+> **Afgerond (7 nov):** frontsprite af in `af/bootoo.png` via het Gemini-model; deze overdracht is naslag.
 
 # Overdracht great potoo (7 nov) — prompt voor een nieuw gesprek
 

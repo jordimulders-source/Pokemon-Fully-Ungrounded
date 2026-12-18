@@ -76,8 +76,8 @@ def stats(path,label):
     mean=sum(l*n for l,_,n in cols)/tot
     print('%-12s %2d kl. gem.luma %.0f  donkerste %.0f  | '%(label,len(c),mean,cols[-1][0])+' '.join('%.0f(%d)'%(l,n) for l,_,n in cols))
 stats(S+'poesrups/kleur_r4/poesrups.png','POESRUPS')
-stats(S+'poedellarve/af/poedellarve.png','poedellarve')
-stats(S+'poedelmot/af/poedelmot.png','poedelmot')
+stats(S+'poedellarve/af/pupoodle.png','poedellarve')
+stats(S+'poedelmot/af/lanymph.png','poedelmot')
 for n in['silcoon','cascoon','wurmple','swablu','altaria','mareep','seel','dewgong','swinub','castform']:
     for f in('anim_front.png','front.png'):
         pth=R+'graphics/pokemon/%s/%s'%(n,f)

@@ -1,7 +1,7 @@
 # Lunacrim-icoon (bloedmaan)
 
 ## m1 (16 dec, ICOON_WERKWIJZE; vervangt alles hieronder)
-- Route: `front`, model = `lunatone_evo/af/bloedmaan.png`.
+- Route: `front`, model = `lunatone_evo/af/lunacrim.png`.
 - Onmisbare kenmerken (SPEC): bloedrode maan in driekwart met puntige neus links; één groot rood oog met zwarte ring en pupil; donkere rechterkant; losse brokken eromheen.
 - Gezichtstabel: één oog, gekleurd oog (iris met ring) → `meest` [30,24,37,34]. Geen mond.
 - Palet pal0: lijf rood 6 met licht 11 (Jordi batch H: rechterkant rood i.p.v. zwart; `geen_lijn` 88,32,34 zodat de donkere kant niet lijn wordt), iris roze 10/11 (rood oog valt anders weg in het rode lijf), lijn 15.

@@ -14,7 +14,7 @@ d.text((250,252),f'A rechtop (foto 1)  {A.sum()} px',fill=0)
 V.paste(f5,(10,290)); V.paste(vel.render(B,4).crop((0,48,256,256)),(310,300)); V.paste(vel.render(B,1),(575,300)); V.paste(vel.render(B,2),(575,380))
 d.text((310,512),f'B bolletje (foto 5)  {B.sum()} px',fill=0)
 V.paste(f3,(800,30)); d.text((800,276),'bek: foto 3',fill=0)
-kol=vel.sil_of(R+'docs/concept/sprites/kolibrie/af/kolibrie.png',False)
+kol=vel.sil_of(R+'docs/concept/sprites/kolibrie/af/soulibri.png',False)
 V.paste(vel.render(kol,2),(800,320)); d.text((800,452),'eindvorm (2x)',fill=0)
 x=10
 for n in ['natu','togepi','pichu','fletchling','pikipek','taillow']:

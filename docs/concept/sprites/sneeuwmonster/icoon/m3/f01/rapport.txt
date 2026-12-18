@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/sneeuwmonster/af/sneeuwmonster.png 15x21 oy0 ox1 pal3 (pal3 zoals m1, maar 208,226,244 naar 6 (meer schaduw in de sneeuw, §0 nr. 22))
+half_icoon: docs/concept/sprites/sneeuwmonster/af/sloshie.png 15x21 oy0 ox1 pal3 (pal3 zoals m1, maar 208,226,244 naar 6 (meer schaduw in de sneeuw, §0 nr. 22))

@@ -1,4 +1,4 @@
-Wagogogon: icoon uit de front docs/concept/sprites/spooktrein_fase2/af/spooktrein_fase2.png
+Wagogogon: icoon uit de front docs/concept/sprites/spooktrein_fase2/af/wagogogon.png
 Script: docs/concept/sprites/icoon_pijplijn/onderzoek_um1.py (onderzoek, geen productie). Niets getekend, geen Gemini.
 Kop-lens m 1.4 op [38, 14, 9] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 25x25, doel 25
 Palet pal5: pal5 (zelfde als Hexpress): hoofdkleur groene geest 4/5 + bruine wagon 6/7

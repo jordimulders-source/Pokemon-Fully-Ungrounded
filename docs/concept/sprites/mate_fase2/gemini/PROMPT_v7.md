@@ -1,6 +1,6 @@
 # Gemini-prompt: mate-lijn fase 2 (kano), v7 (16 nov): r2 als basis
 
-Nieuw gesprek. Bijlage: `r2/gemini_r2.png` (Jordi: "Dit is de beste tot nu toe"). Optioneel (2): `../../mate/af/mate_8x.png` voor de ogen en de rand.
+Nieuw gesprek. Bijlage: `r2/gemini_r2.png` (Jordi: "Dit is de beste tot nu toe"). Optioneel (2): `../../mate/af/sipmate_8x.png` voor de ogen en de rand.
 
 ## Jordi (letterlijk, 16 nov)
 "Dit is de beste tot nu toe. De ogen mogen echt uitgekerfd zijn, zodat je de mate kan zien door de ogen heen, het ventje mag iets minder boos kijken en er moet nog een zilveren rand om het hoofd van de kano heen"

@@ -88,7 +88,7 @@ rijen.append([raster(s4.crop((x0,y0,x1,y1)).resize(sz,Image.NEAREST),z),raster(m
 for (a0,b0,a1,b1) in ((10,16,26,28),(42,16,58,30),(10,33,47,51)):
     z=12; sz=((a1-a0)*z,(b1-b0)*z)
     rijen.append([raster(s4.crop((a0,b0,a1,b1)).resize(sz,Image.NEAREST),z),mod(a0,b0,a1,b1,sz)])
-f2='../sneeuwmonster_fase2/af/sneeuwmonster2.png'; klein=[]
+f2='../sneeuwmonster_fase2/af/saunowman.png'; klein=[]
 for bg in ((255,255,255),(248,248,232),(40,48,56),(24,24,24)):
     t=Image.new('RGB',(140,70),bg); t.paste(rgbp('sprite_r4/sauna_yeti_r4.png',bg),(2,3)); t.paste(rgbp(f2,bg),(72,3)); klein.append(t)
 klein.append(mod(0,0,64,64,(64,64)))

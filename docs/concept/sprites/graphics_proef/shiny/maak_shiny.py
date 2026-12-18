@@ -35,8 +35,8 @@ def secties():
 
 def slug_van(pad):
     stem = os.path.splitext(os.path.basename(pad))[0]
-    return {'cuyby/ronde4/anim_front.png': 'cuyby', 'cuyby_evo/ronde6/anim_front.png': 'cuychu',
-            'emolga_evo/af/model.png': 'colugo'}.get(pad, stem)
+    return {'cuyby/af/cuyby.png': 'cuyby', 'cuyby_evo/af/cuychu.png': 'cuychu',
+            'emolga_evo/af/volugo.png': 'colugo'}.get(pad, stem)
 
 
 def laad(pad):

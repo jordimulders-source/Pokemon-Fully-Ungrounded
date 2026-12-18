@@ -2,7 +2,7 @@
 import sys
 from PIL import Image
 R='/home/user/Pokemon-Fully-Ungrounded/'
-fr=Image.open(R+'docs/concept/sprites/viscacha/af/viscacha.png').convert('RGBA').crop((0,0,64,64))
+fr=Image.open(R+'docs/concept/sprites/viscacha/af/zapacha.png').convert('RGBA').crop((0,0,64,64))
 ics=[Image.open(p).convert('RGBA').crop((0,0,32,32)) for p in sys.argv[2:]]
 bur=[Image.open(R+f'graphics/pokemon/{s}/icon.png').convert('RGBA').crop((0,0,32,32)) for s in ('rattata','eevee','raichu','dedenne')]
 Z=8; W=256+20+len(ics)*(32*Z+12); H=32*Z+60

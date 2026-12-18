@@ -1,4 +1,4 @@
-front docs/concept/sprites/blobfish/af/blobfish.png
+front docs/concept/sprites/blobfish/af/gumfish.png
 fronthoogte 29 -> doelhoogte 16.2; S 0.472 (bijgestuurd x0.96)
 factoren {'kop': 1.25, 'lijf': 0.95, 'overig': 1.0}
 icoon 27x16 (onderkant y29, midden x15.5)

@@ -1,4 +1,4 @@
-# Pitahaya-draak r6 op af/pitahaya_draak.png. Niets getekend; elke wijziging met modelmeting.
+# Pitahaya-draak r6 op af/pitaling.png. Niets getekend; elke wijziging met modelmeting.
 #  1 ARM: gat tussen rechterarm en romp uit het model (natieve pixels van de achtergrondkleur, ingesloten door zwart,
 #    in de groep 'wit' van groepen.py) -> transparant bij >= 3/9 zulke px; randpixels eromheen -> lijn
 #    (zwart waar het model >= 2 zwarte px heeft, anders donkerste groen); lijnstuk (38,45) uit het model.

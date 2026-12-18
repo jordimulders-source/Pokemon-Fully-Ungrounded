@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/poedellarve/af/poedellarve.png 21x16 oy1 ox1 pal2 (pal2 grijsladder: wit 3, crème/schaduw 2, 1, 14; sprieten grijs)
+half_icoon: docs/concept/sprites/poedellarve/af/pupoodle.png 21x16 oy1 ox1 pal2 (pal2 grijsladder: wit 3, crème/schaduw 2, 1, 14; sprieten grijs)

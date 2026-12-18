@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/ledian_evo/af/ledian_evo.png 32x32 oy0 ox0 pal0 (pal0 zoals Ledian: rood 11 > 7 > 6 (Ledian-icoon gebruikt oranje 7 als licht op rood), grijs 1/14/15, wit 3/2, geel 5/4)
+half_icoon: docs/concept/sprites/ledian_evo/af/ledinaut.png 32x32 oy0 ox0 pal0 (pal0 zoals Ledian: rood 11 > 7 > 6 (Ledian-icoon gebruikt oranje 7 als licht op rood), grijs 1/14/15, wit 3/2, geel 5/4)

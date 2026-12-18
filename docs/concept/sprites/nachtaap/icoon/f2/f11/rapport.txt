@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/nachtaap/af/nachtaap.png 19x19 oy1 ox1 pal2 (pal2: paarse vacht 12/11/4 met schaduw 14, crème gezicht en buik 3/7, roze ogen 13 met glans 3)
+half_icoon: docs/concept/sprites/nachtaap/af/nocticue.png 19x19 oy1 ox1 pal2 (pal2: paarse vacht 12/11/4 met schaduw 14, crème gezicht en buik 3/7, roze ogen 13 met glans 3)

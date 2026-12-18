@@ -1,6 +1,6 @@
 # Eindkeuring af (r10A) – sneeuwbolslak fase 2
 
-Getoetst: `af/sneeuwbolslak_fase2.png` / `sprite/maker/raster_af.txt` (palet `pal6.py`) tegen het model `sprite/r8_bol_r7.png` (`meet/model_1x.png`, `model_raster_8x.png`). Gemeten met `meet/px.py`, `meet/recht.py`, `bewaak.py`, een clusterscan (4-verbonden vlakjes < 3 px) en een scan op `#` zonder transparante buur. Naast Glalie, Regice, Snorunt, Walrein, Sealeo en fase 1 gelegd. Eerdere keuringen pas na de blinde indruk gelezen.
+Getoetst: `af/clionice.png` / `sprite/maker/raster_af.txt` (palet `pal6.py`) tegen het model `sprite/r8_bol_r7.png` (`meet/model_1x.png`, `model_raster_8x.png`). Gemeten met `meet/px.py`, `meet/recht.py`, `bewaak.py`, een clusterscan (4-verbonden vlakjes < 3 px) en een scan op `#` zonder transparante buur. Naast Glalie, Regice, Snorunt, Walrein, Sealeo en fase 1 gelegd. Eerdere keuringen pas na de blinde indruk gelezen.
 
 **Oordeel: PASS na 1 MOET-pixel** (buiten de opdrachtzone van r8–r10; de bol en de mond zelf zijn in orde).
 

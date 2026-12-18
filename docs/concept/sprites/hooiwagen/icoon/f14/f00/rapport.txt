@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/hooiwagen/af/hooiwagen.png 32x26 oy0 ox0 pal0 (pal0 rood zoals Krabby (keurder): licht 11, linksboven 7, schaduw 6 (hoofdkleur), donkerrood 14 alleen lijnstukjes; buik 3/2; rechteroogvak tot x 31)
+half_icoon: docs/concept/sprites/hooiwagen/af/harvestilt.png 32x26 oy0 ox0 pal0 (pal0 rood zoals Krabby (keurder): licht 11, linksboven 7, schaduw 6 (hoofdkleur), donkerrood 14 alleen lijnstukjes; buik 3/2; rechteroogvak tot x 31)

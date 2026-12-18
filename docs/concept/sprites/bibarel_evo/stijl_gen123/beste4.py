@@ -4,7 +4,7 @@ import numpy as np, colorsys
 from PIL import Image, ImageDraw
 from collections import Counter
 S = '/home/user/Pokemon-Fully-Ungrounded/docs/concept/sprites/'
-P = [('Dundragoon', S+'dundragoon/af/dundragoon.png'), ('Princadee', S+'awki/af/awki.png'), ('Zapacha', S+'viscacha/af/viscacha.png'),
+P = [('Dundragoon', S+'dundragoon/af/dundragoon.png'), ('Princadee', S+'awki/af/princadee.png'), ('Zapacha', S+'viscacha/af/zapacha.png'),
      ('Skinguin', S+'skinguin/af/skinguin.png'), ('ons r17', S+'bibarel_evo/sprite_r17/sprite.png'), ('r18', S+'bibarel_evo/sprite_r18/sprite.png')]
 Lf = lambda c: .299*c[0]+.587*c[1]+.114*c[2]
 V = Image.new('RGB', (6*270+10, 22+256+16+16*44+10), 'white'); d = ImageDraw.Draw(V)

@@ -25,8 +25,8 @@ for j,bg in enumerate(((255,255,255),(24,24,32))):
 # 4x rij
 refs=[(ek,'ek'),(rgba(R+'docs/concept/sprites/poliwag_regional/af/poliwag_regional.png'),'Poliwag reg.'),
  (rgba(R+'graphics/pokemon/poliwhirl/anim_front_gba.png',True),'Poliwhirl gba'),(rgba(R+'graphics/pokemon/poliwrath/anim_front_gba.png',True),'Poliwrath gba'),
- (rgba(R+'docs/concept/sprites/dundragoon/af/dundragoon.png'),'Dundragoon'),(rgba(R+'docs/concept/sprites/awki/af/awki.png'),'Princadee'),
- (rgba(R+'docs/concept/sprites/viscacha/af/viscacha.png'),'Zapacha'),(rgba(R+'docs/concept/sprites/skinguin/af/skinguin.png'),'Skinguin')]
+ (rgba(R+'docs/concept/sprites/dundragoon/af/dundragoon.png'),'Dundragoon'),(rgba(R+'docs/concept/sprites/awki/af/princadee.png'),'Princadee'),
+ (rgba(R+'docs/concept/sprites/viscacha/af/zapacha.png'),'Zapacha'),(rgba(R+'docs/concept/sprites/skinguin/af/skinguin.png'),'Skinguin')]
 y=650
 W2=Image.new('RGB',(16+8*260,y+290),'white'); W2.paste(W.crop((0,0,W.width,y)),(0,0)); D=ImageDraw.Draw(W2)
 for k,(im,n) in enumerate(refs):

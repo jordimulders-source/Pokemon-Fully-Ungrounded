@@ -1,6 +1,6 @@
 # Kiskiddo: party-icoon route 2 (batch A, 28 nov)
 
-- Status: **af**; eigen cijfer 6. Front: `docs/concept/sprites/hatun_runa/af/hatun_runa.png`.
+- Status: **af**; eigen cijfer 6. Front: `docs/concept/sprites/hatun_runa/af/kiskiddo.png`.
 - Werkwijze: `icoon_proefrit/route2.py` met `config.json` (hier; `af/config.json` = de definitieve). Script niet aangepast, geen eigen extra stap.
 - Palet 5 (`.iconPalIndex = 5`); factor 0.5; fase [0.1, 0.5].
 - Kleur (frontindex → icoonindex, kleurtoon/ladder licht-midden-schaduw): {'1': 15, '2': 14, '3': 6, '4': 6, '5': 7, '6': 6, '7': 8, '8': 9, '9': 3, '10': 2, '11': 14, '12': 1, '13': 10, '14': 6, '15': 14}.
@@ -14,7 +14,7 @@
 - 17 dec: Jordi over f1/f2: "gewoon weer een effen vlak" → kleurtabel nagelopen (2-3 tonen per deel, §0 nr. 7/22): f3–f5, vel rondes_kiskiddo_17dec_b.png.
 
 ## 17 dec: front als model (§0 nr. 28–30), stap 1
-- Route: front `hatun_runa/af/hatun_runa.png` (wachtrij zegt kijkhoek: liggend; front eerst, §2).
+- Route: front `hatun_runa/af/kiskiddo.png` (wachtrij zegt kijkhoek: liggend; front eerst, §2).
 - Onmisbaar (SPEC): kop met zwarte kruin, brede witte wenkbrauwstreep en zwart masker; snavel wijd open; gele buik; nabije vleugel hoog in de opslag (goud/bruin), verre vleugel links achter de kop; roestbruine staart.
 - Gezichtstabel: oog = zwarte vlek in het witte masker, vak [17,46,20,49] `pupil`. Snavel: geen vak (gewone reductie).
 - Valt weg: veertekening in de slagpennen wordt 1-px streepjes.

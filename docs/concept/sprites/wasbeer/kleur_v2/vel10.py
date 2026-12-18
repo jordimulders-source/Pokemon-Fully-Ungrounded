@@ -26,7 +26,7 @@ def main():
         ('hele sprite 4x: ronde 10 | 10b | 9 (licht) | ronde 10 | 10b (donker)',
          [op(r10, LICHT, 4), op(r10b, LICHT, 4), op(r9, LICHT, 4), op(r10, DONKER, 4), op(r10b, DONKER, 4)]),
     ]
-    lijn = [eigen(os.path.join(SP, 'olinguito_v2/af/olinguito.png')), eigen(os.path.join(SP, 'coathief/af/coathief.png')), r10, r10b]
+    lijn = [eigen(os.path.join(SP, 'olinguito_v2/af/bandolingo.png')), eigen(os.path.join(SP, 'coathief/af/coathief.png')), r10, r10b]
     lijn += [echt(n) for n in ('zangoose', 'sneasel', 'linoone', 'mightyena', 'ursaring', 'furret')]
     t = 'olinguito, coathief, ronde 10, 10b, zangoose, sneasel, linoone, mightyena, ursaring, furret'
     rijen += [('1x: ' + t, [op(i, LICHT, 1) for i in lijn]), ('2x licht', [op(i, LICHT, 2) for i in lijn]),

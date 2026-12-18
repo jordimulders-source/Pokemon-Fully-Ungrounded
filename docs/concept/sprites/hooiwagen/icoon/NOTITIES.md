@@ -3,7 +3,7 @@
 - 17 dec: Jordi over f1–f3: effen vlak → f4 (pal0), f5 (pal3), f6 (f4 + lijn_min 1), vel rondes_harvestilt_17dec_b.png.
 
 ## 17 dec: front als model (§0 nr. 28–30), stap 1
-- Route: front `hooiwagen/af/hooiwagen.png` (64 breed: alleen fasen ox0).
+- Route: front `hooiwagen/af/harvestilt.png` (64 breed: alleen fasen ox0).
 - Onmisbaar (SPEC): groot rood lijf met crème buik; twee leesbare ogen bovenop ("je de ogen kan lezen"); lange poten als een portaal, met aarde (bruin) onderaan.
 - Gezichtstabel: twee ogen wit met zwarte pupil: [21,16,24,19] `pupil` en [27,15,30,19] `pupil`. Linkeroog is in het model 3×3 → in het icoon 1–2 px; KEUZE zegt WEG in elke ronde.
 - Valt weg: de rode binnenkleur van de dunne poten (2 px in het model) wordt lijn.

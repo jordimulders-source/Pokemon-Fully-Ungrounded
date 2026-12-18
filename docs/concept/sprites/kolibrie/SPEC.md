@@ -2,7 +2,7 @@
 
 # Kolibrie (Ghost/Flying, eindvorm): SPEC
 
-**OPKNAPRONDE AF (19 nov): frame 1 én frame 2 via Gemini** (Jordi: "uitstekend, frame 1 en 2 zijn klaar"). `af/kolibrie.png` (frame 1, Gemini r4 met snavel +2), `af/kolibrie_frame2.png` (Gemini r3, ×0,76, vleugellijn van Jordi, variant a), `af/anim_front.png`, `af/normal.pal`, `af/soulibri_uit_de_bal.gif` (ANIM_V_SLIDE, frame 2 één keer lang). Oud: `af/oud_voor_gemini/`. Rondes en citaten: `gemini/PROMPT.md`, `sprite/OPDRACHT.md`.
+**OPKNAPRONDE AF (19 nov): frame 1 én frame 2 via Gemini** (Jordi: "uitstekend, frame 1 en 2 zijn klaar"). `af/soulibri.png` (frame 1, Gemini r4 met snavel +2), `af/soulibri_frame2.png` (Gemini r3, ×0,76, vleugellijn van Jordi, variant a), `af/anim_front.png`, `af/normal.pal`, `af/soulibri_uit_de_bal.gif` (ANIM_V_SLIDE, frame 2 één keer lang). Oud: `af/oud_voor_gemini/`. Rondes en citaten: `gemini/PROMPT.md`, `sprite/OPDRACHT.md`.
 
 **Bevroren (Jordi, 24 okt "ja prima"):** het silhouet `silhouet/silhouet_v6_1x.png` (script `silhouet/silhouet_v6.py`). De omtrek komt uit Jordi's foto van een drinkende kolibrie: kop links, snavel schuin omlaag, vleugels als V omhoog, staart naar rechts, 3/4. De sprite volgt dit silhouet; afwijkingen alleen ±1 px voor omlijning/anti-kartel, en altijd melden.
 
@@ -28,5 +28,5 @@
 - Kleursprite ronde 4 + 1 px = `eind/kolibrie.png`: onafhankelijke keuring GOED (`ronde4/KEURING.md`). Staart = variant sleep (naar achteren), wijkt af van silhouet v6; de versie op het bevroren silhouet (`ronde3/kolibrie.png`) las als poten. Open voor Jordi: staart, kuif (één steel), formaat (dichtheid gelijk aan Crobat), staartlengte.
 - **Jordi (eind, 24 okt):** "Middelste versie erg mooi. Alleen het is nog net iets te 2d qua shading. Plus het oog is nog niet helemaal pokemon. Vergelijken met wat andere Sprites? Oog moet wel klein blijven". De middelste versie = `eind/kolibrie.png` (variant sleep) op donker; staart sleept naar achteren is daarmee goedgekeurd. Silhouet/omtrek van `eind/kolibrie.png` bevroren; open: shading (volume) en oog.
 - Ronde 5 (volume + minimaal oog) keuring GOED (`ronde5/KEURING.md`); wacht op Jordi. Open keuzes: oogkleur (blauwgroen geadviseerd), kop 1 px boller.
-- **Eindkeuring (25 okt):** alles PASS na 4 px aan de kuiftoppen → `af/kolibrie.png`. Open voor Jordi: formaat (1000 px, Crobat-niveau; advies zo laten), lichte rand om de kop, middelste vlammetje leest als sterretje, oogkleur.
+- **Eindkeuring (25 okt):** alles PASS na 4 px aan de kuiftoppen → `af/soulibri.png`. Open voor Jordi: formaat (1000 px, Crobat-niveau; advies zo laten), lichte rand om de kop, middelste vlammetje leest als sterretje, oogkleur.
 - **Officieel goedgekeurd (Jordi, 25 okt):** "ik vind het hele design goed"; zijaanzicht akkoord nadat er genoeg Pokémon met een zijaanzicht bleken te zijn (`af/zijaanzicht_vergelijking.png`: Yanma, Ninjask, Swellow, Taillow, Wingull, Skarmory, Farfetch'd, Latias, Magikarp, Goldeen, Wailord, Relicanth, Horsea, Kingdra, Dunsparce, Seviper, Gorebyss). Volgende: frame 2, rug, icoon, shiny.

@@ -13,7 +13,7 @@ x0,y0,p,W,H=196,39,15.126984126984127,43,63
 mc=m.crop((int(x0),int(y0),int(x0+p*W),int(y0+p*H))).resize((W,H),Image.LANCZOS)
 mo=Image.new('RGBA',(64,64),(255,255,255,0)); mo.paste(mc,(xs.min(),ys.min()))
 mo.save(f'{D}/keuring/model_64.png')
-refs=['../../../graphics/pokemon/stantler/anim_front_gba.png','../../../graphics/pokemon/rapidash/anim_front_gba.png','../../../graphics/pokemon/girafarig/anim_front_gba.png','../../../graphics/pokemon/absol/anim_front_gba.png','skinguin/af/skinguin.png','dundragoon/af/dundragoon.png','viscacha/af/viscacha.png','awki/af/awki.png']
+refs=['../../../graphics/pokemon/stantler/anim_front_gba.png','../../../graphics/pokemon/rapidash/anim_front_gba.png','../../../graphics/pokemon/girafarig/anim_front_gba.png','../../../graphics/pokemon/absol/anim_front_gba.png','skinguin/af/skinguin.png','dundragoon/af/dundragoon.png','viscacha/af/zapacha.png','awki/af/princadee.png']
 ims=[mo,ka,sp]
 for r in refs:
     im=Image.open(r)

@@ -1,4 +1,4 @@
-# r25 = r24 (af/spooktrein.png) + strenge-keuring-reparaties (16 nov).
+# r25 = r24 (af/hexpress.png) + strenge-keuring-reparaties (16 nov).
 # Alleen bestaande paletindexen; 8 px + 1 paletwaarde (index 7 lichter: contraststap).
 # Bevroren (assert): groen (2-6, 13), silhouet, koeienvanger-zone x0-30/y44-60, buiten de lijst diff 0.
 import numpy as np

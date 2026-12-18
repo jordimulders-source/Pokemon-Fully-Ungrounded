@@ -4,7 +4,7 @@
 - Voorstel latere aanpak: onderdelen-methode zoals de viscacha (kop/oren groter dan het lijf, poten als stompjes van 2–3 px).
 
 ## 17 dec: front als model (§0 nr. 28, 32–34)
-- Route: front `impala_lijn/dikdik/af/dikdik.png`.
+- Route: front `impala_lijn/dikdik/af/hornlet.png`.
 - Onmisbaar (SPEC): grote oren; korte houten speerhoorns met metalen punt; groot oog met crème ring en glimlicht; donkere snuit; crème borstvlek; dunne pootjes.
 - Gezichtstabel: oog = crème ring + zwarte pupil, vak [22,25,29,32] `pupil` (pupilkleuren 24,16,20 / 66,34,18). Geen mond.
 - Valt weg: dunne pootjes worden 1–2 px.

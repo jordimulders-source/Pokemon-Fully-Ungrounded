@@ -11,7 +11,7 @@ sys.path.insert(0,'/home/user/Pokemon-Fully-Ungrounded/docs/concept/sprites/salt
 import onderlaag2
 D='/home/user/Pokemon-Fully-Ungrounded/docs/concept/sprites/salticonda/'
 CH='.OKhedcbafgqrst'
-PAL=Image.open(D+'../silicobra_uyuni/af/silicobra_uyuni.png').getpalette()[:48]
+PAL=Image.open(D+'../silicobra_uyuni/af/silicobra_regional.png').getpalette()[:48]
 
 def body():
     px=onderlaag2.render()

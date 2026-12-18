@@ -27,7 +27,7 @@ v.paste(g3.crop((2,2,62,62)).resize((360,360),Image.NEAREST),(len(sps)*372,y)); 
 y+=390
 ones=[]
 for s in sps: ones+=[rgb_from(s),rgb_from(s,(40,48,56))]
-ones+=[m,g3,SY]+[pal_png(R+f) for f in ('skinguin/af/skinguin.png','dundragoon/af/dundragoon.png','viscacha/af/viscacha.png','awki/af/awki.png')]
+ones+=[m,g3,SY]+[pal_png(R+f) for f in ('skinguin/af/skinguin.png','dundragoon/af/dundragoon.png','viscacha/af/zapacha.png','awki/af/princadee.png')]
 for i,im in enumerate(ones): v.paste(im,(i*72,y))
 d.text((0,y+68),'1x: per sprite wit+donker ('+', '.join(nam[:len(sps)])+') | model | Gen 3 Starmie | Staryu | skinguin | dundragoon | zapacha | princadee',fill=(0,0,0))
 y+=90

@@ -14,7 +14,7 @@ Route 2: `icoon_proefrit/route2.py` + eigen naloop `icoon_proefrit/batch_c_naloo
 Check-NEE die bij alle route 2-iconen terugkomt: "omlijning boven donkerder dan onder" (overal index 15, zoals Shuppetto/Pincurchin), "frame 2 10-50% anders" (frame 2 = alleen schuiven, zoals de goedgekeurde voorbeelden), hoekig/rond (komt uit het schrappen, niets rond getekend).
 
 ## 17 dec (gesprek 12): front als model (§0 nr. 28, 32–34), stap 1
-- Soort: Harpiary. Route: front `harpij_braviary/af/harpij.png`.
+- Soort: Harpiary. Route: front `harpij_braviary/af/harpiary.png`.
 - Onmisbaar (SPEC/front): harpij-arend rechtop: donker leisteen lijf en vleugels, lichtgrijze kop met kuif van punten, witte borst, oranje oog, blauwgrijze poten.
 - Gezichtstabel: oog `meest` [23,18,25,20] (oranje iris met witte glans: de oranje kleur blijft); geen mond (snavel via de gewone reductie).
 - Valt weg: kuifpunten worden stompjes.

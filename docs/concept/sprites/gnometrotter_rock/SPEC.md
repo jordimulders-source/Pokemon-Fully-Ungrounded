@@ -1,3 +1,5 @@
+> **Naam: Gnometrotter (Rock)** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Gnometrotter (Rock-vorm, Fairy/Rock, grot), fase 3 van de gnome-lijn (Gnomini → Gnomad → Gnometrotter)
 
 ## Jordi (letterlijk)

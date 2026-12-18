@@ -5,7 +5,7 @@ def rgba(p):
     if im.mode=='P': im.save('/tmp/_v.png',transparency=0); im=Image.open('/tmp/_v.png')
     return im.convert('RGBA')
 S=512; V=Image.new('RGBA',(4*S+50,S+40+150+40+460),(255,255,255,255)); d=ImageDraw.Draw(V)
-tiles=[('r2',rgba('r2/kudu_r2.png')),('r1-A',rgba('r1/kudu_r1_A.png')),('impala (af)',rgba('../../impala/af/impala.png'))]
+tiles=[('r2',rgba('r2/kudu_r2.png')),('r1-A',rgba('r1/kudu_r1_A.png')),('impala (af)',rgba('../../impala/af/impalar.png'))]
 m=Image.open('r2/model_A2a.png').convert('RGBA').crop((91-6*16,0,91-6*16+1024,1024)).resize((S,S),Image.LANCZOS)
 for i,(t,im) in enumerate(tiles[:2]):
     V.paste(im.resize((S,S),Image.NEAREST),(i*(S+10),20),im.resize((S,S),Image.NEAREST)); d.text((i*(S+10),4),t+' 8x',fill=(0,0,0,255))

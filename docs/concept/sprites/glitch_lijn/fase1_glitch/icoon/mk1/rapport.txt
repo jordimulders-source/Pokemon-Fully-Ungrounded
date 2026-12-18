@@ -4,7 +4,7 @@ Palet pal0: pal0: hoofdkleur grijs/zwart 1/2/14, cyaan foutpixels teal 13/lichtb
 Start recht/trapjes 0.30/38, eind 0.30/38
 
 --- basis (onderzoek_um1.py) ---
-Missingraph.: icoon uit de front docs/concept/sprites/glitch_lijn/fase1_glitch/af/glitch_fase1.png
+Missingraph.: icoon uit de front docs/concept/sprites/glitch_lijn/fase1_glitch/af/missingraph.png
 Script: docs/concept/sprites/icoon_pijplijn/onderzoek_um1.py (onderzoek, geen productie). Niets getekend, geen Gemini.
 Kop-lens m 1.0 op [32, 32, 8] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 22x21, doel 21
 Palet pal0: pal0: hoofdkleur grijs/zwart 1/2/14, cyaan foutpixels teal 13/lichtblauw 12, geel/magenta stipjes

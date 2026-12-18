@@ -1,4 +1,4 @@
-**Af (3 nov): frontsprite `af/wasbeer.png` goedgekeurd; zie SPEC.md onderaan.** Hieronder de oude overdracht als naslag.
+**Af (3 nov): frontsprite `af/vigiloot.png` goedgekeurd; zie SPEC.md onderaan.** Hieronder de oude overdracht als naslag.
 
 # Overdracht wasbeer (Dark-starter fase 3) voor een nieuwe sessie
 Start hier. Lees `SPEC.md` (Jordi's woorden letterlijk, bevroren, afgekeurd), `AFGEKEURD.md`, `docs/lessen/SPRITE_WERKWIJZE.md` (blok "Verplicht") en hoe Coathief ging (`../coathief/SPEC.md`).

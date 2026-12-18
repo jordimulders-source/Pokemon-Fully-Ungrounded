@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/satelliet_lijn/fase1/af/satelliet_fase1.png 23x21 oy0 ox0 pal2 (pal2: wit 3, lila 12/11, paars 4, oog 5)
+half_icoon: docs/concept/sprites/satelliet_lijn/fase1/af/sputnot.png 23x21 oy0 ox0 pal2 (pal2: wit 3, lila 12/11, paars 4, oog 5)

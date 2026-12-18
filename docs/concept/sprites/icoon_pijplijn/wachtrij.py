@@ -1,11 +1,14 @@
 """Werkvoorraad iconen: lijnen, route, houding, status en indeling in gesprekken.
 python3 docs/concept/sprites/icoon_pijplijn/wachtrij.py  -> WACHTRIJ.md (in deze map)
-Soorten komen uit showcase/maak_vel.py (SECTIES, volgorde = nummers van ROUTES.md). Status: af = er staat <soort>/icoon/af/.
-Nieuwe soort? In maak_vel.py zetten, zo nodig in LIJNEN hieronder, en opnieuw draaien."""
+Soorten komen uit docs/concept/NAMEN.md (de enige naamlijst, volgorde = overzichtsvel). Status: af = er staat <soort>/icoon/af/.
+Nieuwe soort? In NAMEN.md zetten, zo nodig in LIJNEN hieronder, en opnieuw draaien."""
 import os,re,numpy as np
 from PIL import Image
 H=os.path.dirname(os.path.abspath(__file__)); SP=os.path.dirname(H)
-IT=re.findall(r"\(\s*[\"']([^\"']+\.png)[\"']\s*,\s*(.*?)\s*,\s*[\"']([a-z/]+)[\"']\s*\)",open(SP+'/showcase/maak_vel.py').read())
+IT=[]   # (pad, naam, type) uit NAMEN.md
+for r in open(os.path.dirname(SP)+'/NAMEN.md',encoding='utf-8'):
+    if r.startswith('| ') and not r.startswith('| Naam'):
+        c=[x.strip() for x in r.strip().strip('|').split('|')]; IT.append((c[3].strip('`'),c[0],c[1].lower()))
 naam=lambda s:s.strip('\'"').replace('"','')
 # lijnen: (titel, eerste en laatste nummer) — aaneengesloten op het overzichtsvel; wat er niet in staat is een eigen groep
 # lijnen: (titel, namen) — wat er niet in staat is een eigen groep
@@ -36,7 +39,7 @@ PROEF=[]                                             # nieuw recept? eerst de ij
 def af(p):
     b=SP+'/'+(p.split('/af/')[0] if '/af/' in p else p.split('/')[0])
     st=os.path.splitext(os.path.basename(p))[0]
-    # twee soorten in één map: eigen map icoon_<naam> (hoatzin_fase1) of submap icoon/<frontnaam> (steenmozaiek: welp + steenjaguar)
+    # twee soorten in één map: eigen map icoon_<naam> (hoatzin: icoon_stinkling) of submap icoon/<naam> (steenmozaiek: chiselcub + mosaguar)
     for e in (st, st.split('_')[-1]):
         if os.path.isdir(b+'/icoon_'+e): return os.path.isdir(b+'/icoon_'+e+'/af')
     return os.path.isdir(b+'/icoon/af') or os.path.isdir(b+'/icoon/'+st+'/af')

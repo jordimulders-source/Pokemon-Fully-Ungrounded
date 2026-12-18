@@ -1,3 +1,5 @@
+> **Naam: Bootoo** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Great potoo (Ghost/Normal, losse soort): SPEC
 
 Werkwijze: `docs/lessen/SPRITE_WERKWIJZE.md`. Stand: **opnieuw beginnen** (Jordi, 5 nov: "begin maar helemaal opnieuw"). Het 3D-werk in `model3d/`, `model3d_v2/` en `model3d_v3/` is afgekeurd; geen Blender/3D meer voor de potoo (Jordi, 5 nov).
@@ -133,10 +135,10 @@ Verder alles precies zoals het model (ook de kuif, het verenpatroon, de spikkels
 - (7 nov) "prima zo, ga maar naar eindkeuring, tov andere pokemon en dragonflycave" → `eindkeuring2/RAPPORT.md` (REPARATIES, 16 px) → `eind_r2/potoo.png`. Ter info: rechtervleugelrand x45 y31–48 kaarsrecht (vormkeuze Jordi).
 - (7 nov) vleugelrand licht bol ("die mag wat minder kaarsrecht nog") → `eind_r3/`; laatste keurder (`eindkeuring3/RAPPORT.md`): schaduw/kleur en passen tussen Gen 3-sprites PASS.
 - (7 nov) "het valt mij op dat de bovenkant een rechte lijn is, dat moet wat meer boller" (bovenkant van zijn hoofd) → `eind_r4/`.
-- (7 nov) 4 rood gestipte pixels (haarsliert linksboven) weg: "dan is die klaar en mag je pushen naar main, geen keuring meer nodig" → **`af/potoo.png`** (+ `potoo_8x.png`, `maak.py`).
+- (7 nov) 4 rood gestipte pixels (haarsliert linksboven) weg: "dan is die klaar en mag je pushen naar main, geen keuring meer nodig" → **`af/bootoo.png`** (+ `potoo_8x.png`, `maak.py`).
 
 ## AF (7 nov)
-- Frontsprite: `af/potoo.png` (64×64, 12 kleuren + transparant).
+- Frontsprite: `af/bootoo.png` (64×64, 12 kleuren + transparant).
 
 ## Open
 - Naam, type en data later.

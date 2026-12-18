@@ -7,7 +7,7 @@ def rgba8(path,s=8,bg=W):
     a=Image.open(path)
     if a.mode=='P': a.info['transparency']=0
     a=a.convert('RGBA'); B=Image.new('RGBA',a.size,bg+(255,)); B.alpha_composite(a); return B.convert('RGB').resize((a.width*s,a.height*s),0)
-r6='sprite_r6/guarana2_r6.png'; r5='sprite_r5/guarana2_r5_A.png'; f1='../guarana/af/guarana.png'
+r6='sprite_r6/guarana2_r6.png'; r5='sprite_r5/guarana2_r5_A.png'; f1='../guarana/af/guaraneye.png'
 M=Image.fromarray(np.load('sprite_r6/model64.npy').astype('uint8'))
 V=Image.new('RGB',(1584,1260),'white'); d=ImageDraw.Draw(V)
 for i,(p,t) in enumerate(((r6,'r6 (8x)'),(r5,'r5 A (8x)'),(f1,'fase 1 af (8x)'))):

@@ -1,3 +1,5 @@
+> **Naam: Coathief** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Coathief (coati, Dark-starter fase 2): SPEC
 
 Werkwijze: `docs/lessen/SPRITE_WERKWIJZE.md`. Basis en stijl: de goedgekeurde olinguito v2 (`../olinguito_v2/`: SPEC, referenties, `af/olinguito.png`, 3D-poppetje in `silhouet_kolibriemethode/`). Kopie van fase 1: `referenties/fase1_olinguito.png`.

@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/nachtaap_evo/af/nachtaap_evo.png 29x27 oy0 ox0 pal2 (pal2: indigo vacht 11/4 met schaduw 14, lichtblauwe strepen 5, wit gezicht 3, rode ogen 10)
+half_icoon: docs/concept/sprites/nachtaap_evo/af/moonkey.png 29x27 oy0 ox0 pal2 (pal2: indigo vacht 11/4 met schaduw 14, lichtblauwe strepen 5, wit gezicht 3, rode ogen 10)

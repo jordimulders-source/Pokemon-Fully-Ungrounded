@@ -46,7 +46,7 @@ for p in paren:
     y+=max(r.height for r in p)+8
 y+=8
 ones=[rgb_from(sp,bg) for bg in [(255,255,255),(248,248,232),(40,48,56),(24,24,24)]]+[m,g3,sy]
-for f in ('skinguin/af/skinguin.png','dundragoon/af/dundragoon.png','viscacha/af/viscacha.png','awki/af/awki.png'): ones.append(pal_png(R+f))
+for f in ('skinguin/af/skinguin.png','dundragoon/af/dundragoon.png','viscacha/af/zapacha.png','awki/af/princadee.png'): ones.append(pal_png(R+f))
 for i,im in enumerate(ones): v.paste(im,(i*72,y))
 ImageDraw.Draw(v).text((0,y+68),'1x: sprite wit/creme/donker/zwart | model | Gen 3 Starmie | Staryu | skinguin | dundragoon | zapacha | princadee',fill=(0,0,0))
 # 2x rij

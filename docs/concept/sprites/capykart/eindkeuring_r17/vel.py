@@ -12,7 +12,7 @@ op(eind,(255,255,255),8).convert('RGB').save(D+'capykart_8x.png')
 nat=Image.open('sprite/r17/natief.png').convert('RGBA'); n=round(99*S*Z)
 m=Image.new('RGBA',(64*Z,64*Z),(255,255,255,255)); m.paste(nat.resize((n,n),Image.NEAREST),(round((1-12*S)*Z),round((2-11*S)*Z)))
 mt=['sprite/r17b','eind (DC)','model_r5 zelfde schaal','Dundragoon (maatstaf)']
-maat={'dundragoon':'../dundragoon/af/dundragoon.png','skinguin':'../skinguin/af/skinguin.png','viscacha':'../viscacha/af/viscacha.png','awki':'../awki/af/awki.png'}
+maat={'dundragoon':'../dundragoon/af/dundragoon.png','skinguin':'../skinguin/af/skinguin.png','viscacha':'../viscacha/af/zapacha.png','awki':'../awki/af/princadee.png'}
 mm={k:rgba(v) for k,v in maat.items()}
 dun=mm['dundragoon']
 panelen=[op(r17b,(255,255,255),Z),op(eind,(255,255,255),Z),m.convert('RGBA'),op(dun.resize((64,64)) if dun.size!=(64,64) else dun,(255,255,255),Z)]

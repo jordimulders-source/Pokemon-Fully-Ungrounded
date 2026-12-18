@@ -1,6 +1,6 @@
 # Keuring olinguito r5 (onafhankelijke keurder, 8 nov)
 
-Sprite: `olinguito_r5.png`. Getoetst tegen Jordi's opdracht (SPEC r2/r4): **kopvorm = Gemini** (`gemini/ronde2_v4_pose.png`, mag gladder), **kopinkleuring = oude sprite** (`af/olinguito.png`: masker, klein rood oog met glans, patroon rond oog en neus, oor- en hoofdpatroon, géén mond), pose lijf/poten/klauwen (2 per poot)/staart = Gemini, lijf = gewone Gen 3/Dragonfly Cave-keuring.
+Sprite: `olinguito_r5.png`. Getoetst tegen Jordi's opdracht (SPEC r2/r4): **kopvorm = Gemini** (`gemini/ronde2_v4_pose.png`, mag gladder), **kopinkleuring = oude sprite** (`af/bandolingo.png`: masker, klein rood oog met glans, patroon rond oog en neus, oor- en hoofdpatroon, géén mond), pose lijf/poten/klauwen (2 per poot)/staart = Gemini, lijf = gewone Gen 3/Dragonfly Cave-keuring.
 
 Vellen (allemaal in `keuring_r5/`):
 - `vgl_8x_oud_r5_gemini.png`: oud | r5 | Gemini, 8×

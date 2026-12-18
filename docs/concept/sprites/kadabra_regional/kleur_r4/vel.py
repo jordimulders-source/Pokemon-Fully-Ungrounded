@@ -5,7 +5,7 @@ from zij import model, sprite
 L=(248,248,240); Dk=(40,40,56); BG=(152,208,160); LIJN=(0,160,255)
 R2=pal.load('basis_r2.txt'); BEST=pal.load('raster.txt')
 V=Image.new('RGB',(2100,3000),'white'); D=ImageDraw.Draw(V)
-KAD='/home/user/Pokemon-Fully-Ungrounded/graphics/pokemon/kadabra/anim_front_gba.png'; ALA='../../alakazam_regional/af/alakazam_charlatan.png'
+KAD='/home/user/Pokemon-Fully-Ungrounded/graphics/pokemon/kadabra/anim_front_gba.png'; ALA='../../alakazam_regional/af/alakazam_regional.png'
 def echt(fn,bg):
     q=Image.open(fn).crop((0,0,64,64)); p=q.convert('RGBA'); arr=np.asarray(q)
     if q.mode=='P' and 'transparency' not in q.info: p.putalpha(Image.fromarray(((arr!=arr[0,0])*255).astype('uint8')))

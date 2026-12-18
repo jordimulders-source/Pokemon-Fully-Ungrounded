@@ -18,4 +18,4 @@
 - Volgende stap: nieuw kijkhoekmodel met het gezicht uit grote vlakken en de figuur op 2× icoonmaat: `icoon_pijplijn/prompts/CURIQUI_SUNPEROR_16dec.md`. Wacht op Jordi (Gemini).
 
 ## Front als model (16 dec, §0 nr. 24)
-- Ronde f1: front `docs/concept/sprites/nachtaap_fase3/af/nachtaap_fase3.png` via maak_varianten, pal2, gezichtsvakken zie `f1.json`.
+- Ronde f1: front `docs/concept/sprites/nachtaap_fase3/af/curiqui.png` via maak_varianten, pal2, gezichtsvakken zie `f1.json`.

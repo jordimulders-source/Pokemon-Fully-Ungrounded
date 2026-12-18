@@ -114,7 +114,7 @@ def vel():
         s = s.resize((int(s.width * k), int(s.height * k)), Image.NEAREST)
         bg = Image.new('RGBA', s.size, 'white'); bg.alpha_composite(s); return bg.convert('RGB')
     tegel(sprite(os.path.join(ref, 'fase1_alpaca.png'), 160), 0, 1, 'fase 1: alpaca (af)')
-    tegel(sprite(os.path.join(HERE, '../fase2/af/lama.png'), 200), 1, 1, 'fase 2: lama (af, 4 nov)')
+    tegel(sprite(os.path.join(HERE, '../fase2/af/llamauler.png'), 200), 1, 1, 'fase 2: lama (af, 4 nov)')
     m = fase3_r3(KEUS[0], borst=KEUS[1], head_yaw=KEUS[3]); img, a = L.view(m, KEUS[2])
     bb = Image.fromarray((a * 255).astype(np.uint8)).resize(img.size).getbbox(); f3 = img.crop(bb)
     k = 236 / max(f3.size); f3 = f3.resize((int(f3.width * k), int(f3.height * k)), Image.LANCZOS)

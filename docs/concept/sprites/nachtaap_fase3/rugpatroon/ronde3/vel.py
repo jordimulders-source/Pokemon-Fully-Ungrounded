@@ -1,6 +1,6 @@
 from PIL import Image, ImageDraw
 G='/home/user/Pokemon-Fully-Ungrounded/graphics/pokemon/'
-F2='/home/user/Pokemon-Fully-Ungrounded/docs/concept/sprites/nachtaap_evo/af/nachtaap_evo.png'
+F2='/home/user/Pokemon-Fully-Ungrounded/docs/concept/sprites/nachtaap_evo/af/moonkey.png'
 L=(255,255,255,255); D=(40,40,52,255)
 def op(p,bg):
     im=Image.open(p).convert('RGBA')

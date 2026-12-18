@@ -21,7 +21,7 @@ def plak(V,im,x,y,s,bg=None):
     V.alpha_composite(im.resize((im.width*s,im.height*s),Image.NEAREST),(x,y))
 # --- studie ---
 REF=[('stantler',gba('stantler')),('tauros',gba('tauros')),('girafarig',gba('girafarig')),('ponyta',gba('ponyta')),
-     ('arcanine',gba('arcanine')),('impala (lijn)',eigen('../../impala/af/impala.png')),('viscacha',eigen('../../../viscacha/af/viscacha.png'))]
+     ('arcanine',gba('arcanine')),('impala (lijn)',eigen('../../impala/af/impalar.png')),('viscacha',eigen('../../../viscacha/af/zapacha.png'))]
 S=4; V=Image.new('RGBA',(2*(64*S+10)*4+10,(64*S+24)*2+150),BG); d=ImageDraw.Draw(V)
 for i,(n,im) in enumerate(REF):
     x=10+(i%4)*2*(64*S+10); y=10+(i//4)*(64*S+24)
@@ -38,7 +38,7 @@ y=10+2*(64*S+24)
 for t in T: d.text((10,y),t,fill=(0,0,0,255)); y+=16
 V.save('r16/studie.png')
 # --- vel ---
-A=eigen('r16/kudu_r16A.png'); B=eigen('r16/kudu_r16B.png'); O=eigen('r15/kudu_r15.png'); IMP=eigen('../../impala/af/impala.png'); ST=gba('stantler')
+A=eigen('r16/kudu_r16A.png'); B=eigen('r16/kudu_r16B.png'); O=eigen('r15/kudu_r15.png'); IMP=eigen('../../impala/af/impalar.png'); ST=gba('stantler')
 V=Image.new('RGBA',(3*(512+10)+10,512+40+2*140),BG); d=ImageDraw.Draw(V)
 for i,(n,im) in enumerate([('r16 A (subtiel)',A),('r16 B (duidelijk)',B),('r15',O)]):
     d.text((10+i*522,4),n,fill=(0,0,0,255)); plak(V,im,10+i*522,20,8)

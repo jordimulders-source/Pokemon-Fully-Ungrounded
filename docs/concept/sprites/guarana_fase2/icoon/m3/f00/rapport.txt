@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/guarana_fase2/af/guarana_fase2.png 31x26 oy0 ox0 pal5 (pal5: rank 5/4/14, vrucht oranje 13 (licht) / rood 10 / 14)
+half_icoon: docs/concept/sprites/guarana_fase2/af/guarangle.png 31x26 oy0 ox0 pal5 (pal5: rank 5/4/14, vrucht oranje 13 (licht) / rood 10 / 14)

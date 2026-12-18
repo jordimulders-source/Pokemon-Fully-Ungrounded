@@ -1,3 +1,5 @@
+> **Namen:** **Lotad (gaucho)** = gaucho; **Lombre (gaucho)** = gaucho; **Ludicolo (gaucho)** = gaucho (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze namen)
+
 # Gaucho-Lotad-lijn (regional form)
 
 Lijn: Lotad → Lombre → Ludicolo (drie fases, geen vierde).

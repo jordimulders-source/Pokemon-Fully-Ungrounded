@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/guarana/af/guarana.png 22x19 oy0 ox0 pal5 (pal5: rank 5/4/14, vrucht oranje 13 (licht) / rood 10 / 14)
+half_icoon: docs/concept/sprites/guarana/af/guaraneye.png 22x19 oy0 ox0 pal5 (pal5: rank 5/4/14, vrucht oranje 13 (licht) / rood 10 / 14)

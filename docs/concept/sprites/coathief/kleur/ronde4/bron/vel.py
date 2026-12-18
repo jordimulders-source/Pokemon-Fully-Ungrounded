@@ -5,7 +5,7 @@ H = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(H, '../../../../../../..')
 S = os.path.join(H, '../../..')
 co = Image.open(os.path.join(H, '../coathief.png')).convert('RGBA')
-ol = Image.open(os.path.join(S, '../olinguito_v2/af/olinguito.png')).convert('RGBA')
+ol = Image.open(os.path.join(S, '../olinguito_v2/af/bandolingo.png')).convert('RGBA')
 ond = Image.open(os.path.join(S, 'silhouet/onderlaag_b1c_256.png')).convert('RGBA')
 refs = ['linoone', 'furret', 'mightyena', 'houndour', 'zigzagoon']
 def tr(n):

@@ -188,7 +188,7 @@ def vel():
         sm = img.resize((64, 64), Image.LANCZOS).resize((256, 256), Image.NEAREST)
         tegel(sm, 1 + i, 1, f'{lab} op 64 px (ruwe verkleining)')
     ref = os.path.join(HERE, '../referenties')
-    s = Image.open(os.path.join(HERE, '../fase2/af/lama.png')).convert('RGBA'); s = s.resize((256, 256), Image.NEAREST)
+    s = Image.open(os.path.join(HERE, '../fase2/af/llamauler.png')).convert('RGBA'); s = s.resize((256, 256), Image.NEAREST)
     bg = Image.new('RGBA', s.size, 'white'); bg.alpha_composite(s); tegel(bg.convert('RGB'), 3, 1, 'fase 2 (af), ter vergelijking')
     im.save(os.path.join(HERE, 'vel_fase3_ronde4.png'))
 
@@ -215,7 +215,7 @@ def vel5():
     for i, uit in enumerate('XY'):
         img, _ = L.view(fase3_r4(uit, franje='beide'), YAW, size=250)
         tegel(img.resize((64, 64), Image.LANCZOS).resize((256, 256), Image.NEAREST), i, 2, f'{uit} F3 op 64 px (ruw)')
-    s = Image.open(os.path.join(HERE, '../fase2/af/lama.png')).convert('RGBA').resize((256, 256), Image.NEAREST)
+    s = Image.open(os.path.join(HERE, '../fase2/af/llamauler.png')).convert('RGBA').resize((256, 256), Image.NEAREST)
     bg = Image.new('RGBA', s.size, 'white'); bg.alpha_composite(s); tegel(bg.convert('RGB'), 2, 2, 'fase 2 (af)')
     im.save(os.path.join(HERE, 'vel_fase3_ronde5.png'))
 

@@ -1,7 +1,7 @@
 # Studievel: banden in echte Gen 3-sprites (3x) + close-ups 8x.
 from PIL import Image, ImageDraw
 G='/home/user/Pokemon-Fully-Ungrounded/graphics/pokemon/'
-F2='/home/user/Pokemon-Fully-Ungrounded/docs/concept/sprites/nachtaap_evo/af/nachtaap_evo.png'
+F2='/home/user/Pokemon-Fully-Ungrounded/docs/concept/sprites/nachtaap_evo/af/moonkey.png'
 def load(p,back=False):
     im=Image.open(p).convert('RGBA')
     if im.size[1]==128: im=im.crop((0,0,64,64))

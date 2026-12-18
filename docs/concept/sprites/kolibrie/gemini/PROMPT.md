@@ -1,6 +1,6 @@
 # Gemini-prompt: Soulibri opknappen (opknapronde, 19 nov)
 
-Regels: `docs/lessen/GEMINI.md`. Stand: `../../OPKNAPRONDE_GEMINI.md`. Huidige sprite: `../af/kolibrie.png`. SPEC: `../SPEC.md`.
+Regels: `docs/lessen/GEMINI.md`. Stand: `../../OPKNAPRONDE_GEMINI.md`. Huidige sprite: `../af/soulibri.png`. SPEC: `../SPEC.md`.
 
 ## Jordi (19 nov, letterlijk)
 - "het model blijft, in tegenstelling tot curiqui ben ik volledig tevreden met het design van soulibri en picapau."

@@ -1,4 +1,4 @@
-Cosmodome: icoon uit de front docs/concept/sprites/satelliet_fase3/af/ruimtestation.png
+Cosmodome: icoon uit de front docs/concept/sprites/satelliet_fase3/af/cosmodome.png
 Script: docs/concept/sprites/icoon_pijplijn/onderzoek_um1.py (onderzoek, geen productie). Niets getekend, geen Gemini.
 Kop-lens m 1.0 op [32, 36, 8] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 28x20, doel 21
 Palet pal0: pal0 (satelliet-lijn): wit station 3/2, violette panelen 8/9, teal ogen 13

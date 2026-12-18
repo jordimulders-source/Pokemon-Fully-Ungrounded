@@ -64,7 +64,7 @@ for i,(n,img) in enumerate((('ek5',ek5),('ek6',ek6),('model',None))):
     x=10+i*522; V.paste(op(img,(255,255,255)).resize((512,512),0) if img else mw.resize((512,512),Image.LANCZOS),(x,20)); d.text((x,4),n+' 8x (rood = gewijzigde zones)',fill='black')
     for x0,y0,x1,y1 in ZONES.values(): d.rectangle([x+x0*8-1,20+y0*8-1,x+(x1+1)*8,20+(y1+1)*8],outline=(230,0,0),width=2)
 y=540
-rij=[('ek5',ek5),('ek6',ek6),('fase 1',Image.open('../sneeuwmonster/af/sneeuwmonster.png')),('Skinguin',Image.open('../skinguin/af/skinguin.png')),('Dundragoon',Image.open('../dundragoon/af/dundragoon.png'))]
+rij=[('ek5',ek5),('ek6',ek6),('fase 1',Image.open('../sneeuwmonster/af/sloshie.png')),('Skinguin',Image.open('../skinguin/af/skinguin.png')),('Dundragoon',Image.open('../dundragoon/af/dundragoon.png'))]
 for j,bg in enumerate(((246,244,236),(40,44,56))):
     V.paste(Image.new('RGB',(V.width,150),bg),(0,y))
     for i,(n,img) in enumerate(rij):

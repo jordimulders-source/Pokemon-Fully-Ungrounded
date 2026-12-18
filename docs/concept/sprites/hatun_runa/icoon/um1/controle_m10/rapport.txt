@@ -1,4 +1,4 @@
-Kiskiddo: icoon uit de front docs/concept/sprites/hatun_runa/af/hatun_runa.png
+Kiskiddo: icoon uit de front docs/concept/sprites/hatun_runa/af/kiskiddo.png
 Script: docs/concept/sprites/icoon_pijplijn/onderzoek_um1.py (onderzoek, geen productie). Niets getekend, geen Gemini.
 Kop-lens m 1.0 op [17, 50, 8] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 24x22, doel 20
 Palet pal5: pal5: bruine vleugels 6/14, gele buik geel 9/8, wit masker 3, rode bek 10

@@ -10,20 +10,20 @@ from f2b import *
 B = '../../../'
 
 SOORTEN = {
-    'zandloper2': 'zandloper/fase2/af/zandloper_fase2.png',
+    'zandloper2': 'zandloper/fase2/af/brainglass.png',
     'shuppetto': 'banette_evo/af/shuppetto.png',
-    'sunflora_evo': 'sunflora_evo/af/sunflora_evo.png',
-    'solrock_evo': 'solrock_evo/af/solrock_evo.png',
-    'bloedmaan': 'lunatone_evo/af/bloedmaan.png',
+    'sunflora_evo': 'sunflora_evo/af/sunova.png',
+    'solrock_evo': 'solrock_evo/af/solclipse.png',
+    'bloedmaan': 'lunatone_evo/af/lunacrim.png',
     'dustly': 'dustly/af/dustly.png',
     'hauntflare': 'hauntflare/af/hauntflare.png',
     'claydol_regional': 'baltoy_regional/claydol_af/claydol_regional.png',
-    'swablu_regional': 'swablu_regional/af/swablu.png',
-    'altaria_regional': 'swablu_regional/altaria/af/altaria.png',
+    'swablu_regional': 'swablu_regional/af/swablu_regional.png',
+    'altaria_regional': 'swablu_regional/altaria/af/altaria_regional.png',
     'pincurchin_regional': 'pincurchin_regional/af/pincurchin_regional.png',
     'staryu_regional': 'staryu_regional/staryu/af/staryu_regional.png',
     'starmie_regional': 'staryu_regional/starmie/af/starmie_regional.png',
-    'muk_regional': 'muk_hoenn/af/muk_hoenn.png',
+    'muk_regional': 'muk_hoenn/af/muk_regional.png',
     'dj_rotom': 'dj_rotom/af/dj_rotom.png',
     'regiaqua': 'regiaqua/af/regiaqua.png',
     'regicosmo': 'regicosmo/af/regicosmo.png',
@@ -154,11 +154,13 @@ def dj_rotom(a):
     return o, 'ANIM_V_SHAKE'
 
 def regiaqua(a):
-    lijf, los = groot_klein(a)
-    o = a.copy(); [o.__setitem__(m, 0) for m in los]
-    o = rijschuif(o, lijf, lambda y: int(round(-2+3*(y-12)/49)))   # wervel zwiept: top 2 links
+    # Jordi 18 dec: "1 voor aqua" = variant 'omhoog' uit regis_creatief.py: beide armen 8 px omhoog, 25 graden gedraaid
+    # (punten naar buiten), vóór het lijf; frametabel 2x wisselen (zie animids)
+    lijf, los = groot_klein(a); o = a.copy()
+    for m in los: o[m] = 0
     for m in los:
-        ys, xs = np.where(m); o[ys-2, xs] = a[ys, xs]                # armen 2 omhoog
+        ys, xs = np.where(m); g, dy, dx = (-25, -8, -1) if xs.mean() < 32 else (25, -8, 1)
+        r = np.roll(np.roll(rotsprite(a*m, m, g, xs.mean(), ys.mean()), dy, 0), dx, 1); o[r > 0] = r[r > 0]
     return o, 'ANIM_H_SLIDE'
 
 def regicosmo(a):

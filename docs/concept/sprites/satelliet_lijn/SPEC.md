@@ -1,3 +1,5 @@
+> **Naam: Sputnot** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Steel/Cosmic-lijn (satelliet) – ontwerp
 Citaten en besluiten (Jordi, 23 nov); het overzicht staat ook in `docs/concept/IDEEEN.md`.
 - 17 nov: "een Steel/Cosmic lijn met o.a. een satelliet erin" · 20 nov: "Steel/Cosmic-lijn waarin één Pokémon een satelliet is".
@@ -42,5 +44,5 @@ Citaten en besluiten (Jordi, 23 nov); het overzicht staat ook in `docs/concept/I
 - Keuze Claude (voor te leggen): oog van fase 2 = het oog van fase 1 in de kernbol (fase 1 is onderdeel), i.p.v. het "telescoopoog" uit het eerdere voorstel.
 
 ## Fase 2 (andere sessie, 23–25 nov)
-Fase 2 is in een parallelle sessie ontworpen en af: `docs/concept/sprites/satelliet_fase2/` (model = Gemini r1 gespiegeld, oog 1,5×, panelen 80 %; sprite `satelliet_fase2/af/satelliet.png`; alle citaten in `satelliet_fase2/SPEC.md`). De startprompt `fase2/gemini/PROMPT_r1.md` hieronder is daarmee niet meer nodig. Palet t.o.v. fase 1: Jordi (25 nov) "nee het verschil is amper te zien en niet erg"; niet afgestemd.
+Fase 2 is in een parallelle sessie ontworpen en af: `docs/concept/sprites/satelliet_fase2/` (model = Gemini r1 gespiegeld, oog 1,5×, panelen 80 %; sprite `satelliet_fase2/af/orbiwatch.png`; alle citaten in `satelliet_fase2/SPEC.md`). De startprompt `fase2/gemini/PROMPT_r1.md` hieronder is daarmee niet meer nodig. Palet t.o.v. fase 1: Jordi (25 nov) "nee het verschil is amper te zien en niet erg"; niet afgestemd.
 - Type (Jordi, 25 nov): "hele lijn cosmic/steel he" (alle fases Cosmic/Steel).

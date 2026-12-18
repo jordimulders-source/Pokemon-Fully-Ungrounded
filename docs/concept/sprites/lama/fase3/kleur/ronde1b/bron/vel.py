@@ -17,7 +17,7 @@ d.text((10, 290), 'onderlaag (poppetje W3)', fill=(0, 0, 0), font=F)
 W.paste(on(spr, LICHT, 4), (280, 30)); W.paste(on(spr, DONKER, 4), (550, 30))
 d.text((280, 290), 'ronde 1b, 4x licht', fill=(0, 0, 0), font=F); d.text((550, 290), 'ronde 1b, 4x donker', fill=(0, 0, 0), font=F)
 W.paste(on(spr, LICHT), (830, 40)); W.paste(on(spr, DONKER), (910, 40)); d.text((830, 110), '1x licht / donker', fill=(0, 0, 0), font=F)
-refs = [('ronde 1', 'docs/concept/sprites/lama/fase3/kleur/ronde1/lama3.png'), ('lama fase 2', 'docs/concept/sprites/lama/fase2/af/lama.png'), ('entei', 'graphics/pokemon/entei/anim_front.png'),
+refs = [('ronde 1', 'docs/concept/sprites/lama/fase3/kleur/ronde1/lama3.png'), ('lama fase 2', 'docs/concept/sprites/lama/fase2/af/llamauler.png'), ('entei', 'graphics/pokemon/entei/anim_front.png'),
         ('arcanine', 'graphics/pokemon/arcanine/anim_front.png'), ('tauros', 'graphics/pokemon/tauros/anim_front.png'),
         ('hariyama', 'graphics/pokemon/hariyama/anim_front.png'), ('machamp', 'graphics/pokemon/machamp/anim_front.png')]
 x = 10

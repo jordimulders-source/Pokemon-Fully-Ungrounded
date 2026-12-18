@@ -1,3 +1,5 @@
+> **Naam: Jynx (regional)** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Regionale Jynx (sirene) – SPEC
 
 ## Besluiten Jordi (letterlijk, 25 nov)

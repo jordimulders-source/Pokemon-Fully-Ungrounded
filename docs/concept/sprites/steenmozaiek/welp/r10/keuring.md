@@ -2,7 +2,7 @@
 
 **Oordeel: FAIL** (dichtbij; oog en ver oog zijn nu goed, lijf staat, maar de snuitpunt leest als uitstekend donker balkje en de tong is nog steeds een rechte staaf met een open rand; precies de gezichtsonderdelen waar Jordi op let).
 
-Werkwijze: eerst blind; daarna `r8/keuring.md` gelezen en r9→r10 gedifft (93 px, allemaal in de kop). Vergelijkingen: sprite 8× naast het model (bbox model x 97–942 / y 194–942 → sprite x 7–57 / y 18–63); kop op 12–24× naast uitsnedes van het model (oog, ver oog, snuit); 1× en 3× naast Growlithe, Vulpix, Skitty (`anim_front_gba` + `normal_gba.pal`) en `af/steenjaguar.png`.
+Werkwijze: eerst blind; daarna `r8/keuring.md` gelezen en r9→r10 gedifft (93 px, allemaal in de kop). Vergelijkingen: sprite 8× naast het model (bbox model x 97–942 / y 194–942 → sprite x 7–57 / y 18–63); kop op 12–24× naast uitsnedes van het model (oog, ver oog, snuit); 1× en 3× naast Growlithe, Vulpix, Skitty (`anim_front_gba` + `normal_gba.pal`) en `af/mosaguar.png`.
 
 Paletindex (r10): 1 zwart (22,11,17), 2 (59,34,36), 3 (98,64,60), 4 (136,96,88), 5 (170,128,114), e (204,166,148), 6 lila-donker, 8 lila, 9 oog-licht (188,178,164), a wit, b beige, c tong (230,140,134), d tong-licht, f tong-donker.
 

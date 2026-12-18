@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/kay_pacha/af/kay_pacha.png 29x32 oy1 ox0 pal5 (pal5: kat groen 5/4, ichu-mantel goud 8 met licht 9, crème masker 3/7/6, paarse strepen 11 (m1 pal1: strepen werden roze vlekken, goud te fel))
+half_icoon: docs/concept/sprites/kay_pacha/af/pumakay.png 29x32 oy1 ox0 pal5 (pal5: kat groen 5/4, ichu-mantel goud 8 met licht 9, crème masker 3/7/6, paarse strepen 11 (m1 pal1: strepen werden roze vlekken, goud te fel))

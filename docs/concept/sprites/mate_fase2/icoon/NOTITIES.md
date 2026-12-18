@@ -1,7 +1,7 @@
 # Rowmate-icoon
 
 ## m1–m2 (16 dec, ICOON_WERKWIJZE)
-- Route: `front`, model = `mate_fase2/af/mate2.png`.
+- Route: `front`, model = `mate_fase2/af/rowmate.png`.
 - Onmisbare kenmerken (SPEC): kano van kalebas (bruin) met puntige voorsteven; boos yerba-ventje (olijfgroen, puntig) dat roeit; twee bombilla-peddels (zilver); groene yerba voorin met zilveren rand; groen ooggat in de kano.
 - Gezichtstabel: ventje-ogen zijn 1 px wit + 1 px pupil (kleiner dan 2×2 na halveren) → m1 `donker`, m2 `licht` [34,28,36,30] en [40,28,42,30] (het wit valt op tegen het donkere yerba); kano-oog = groen gevuld ooggat met ring → `meest` [14,45,19,51]; mond = korte donkere lijn → `donker` [36,31,40,32] (laatste).
 - Palet pal5: kano 7/6 (Jordi batch H: "kalebas 7/6"), yerba 5/4, water/bombilla grijs 3/2/1, lijn 15. Donkere yerba 66,76,35 → 4 en donkere kano 90,53,26 → 6 (niet 14: §0 nr. 14).

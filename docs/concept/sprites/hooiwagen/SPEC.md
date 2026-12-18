@@ -1,3 +1,5 @@
+> **Naam: Harvestilt** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Hooiwagen (fase 2 van langpootmug → hooiwagen)
 
 Besluiten en citaten: `docs/concept/IDEEEN.md` → "Early route bug + tweede Dragon-lijn" (29 nov – 1 dec). Overdracht: `langpootmug/OVERDRACHT_HOOIWAGEN.md`.
@@ -19,4 +21,4 @@ Besluiten en citaten: `docs/concept/IDEEEN.md` → "Early route bug + tweede Dra
 - **Jordi over r8 (8 dec):** "Niks verbeterd". Claude las "onderkant poten" als de voetzolen; vermoedelijk bedoeld: de onderpoten (aardedeel) zijn rechte kolommen van gelijke breedte, terwijl ze in het model naar onderen breder uitlopen (stammetjes/laarzen). r9 werkt daarop.
 - **Jordi over r9 (8 dec):** "Het is zeker niet mogelijk om de poten wat minder korrelig te maken? Hoe doen andere sprites dat met hele korte benen of sprieten oid" → voorstel Claude (Gen 3: weinig tinten, geen textuur op dunne delen, strakke kleurgrens). Jordi: "Ja maar geen lijnen opnieuw hertekenen, alleen pixel fixes".
 - **Jordi over r10 (8 dec):** "R9 is netter gek genoeg. Maar de lijnen van de poten zijn een beetje schokkerig. Nu ben ik mogelijk gewoon te kritisch, want het lijkt erop dat andere lijnen van een paar pixels breed hetzelfde hebben" → r9 is de basis; eindkeuring op r9 (incl. gelijkmatige pootstappen, alleen pixel fixes).
-- **AF (8 dec): `af/hooiwagen.png` = eindkeuring op r9** (pootranden gelijkmatig, omlijning per Dragonfly Cave, 74 px pixel fixes). Jordi: "ja zet in af en push naar main, laten we namen voor de lijn bedenken". Op het overzichtsvel na de langpootmug.
+- **AF (8 dec): `af/harvestilt.png` = eindkeuring op r9** (pootranden gelijkmatig, omlijning per Dragonfly Cave, 74 px pixel fixes). Jordi: "ja zet in af en push naar main, laten we namen voor de lijn bedenken". Op het overzichtsvel na de langpootmug.

@@ -12,7 +12,7 @@ def gba(n):
     return Image.fromarray(A)
 ek=Image.open('ledian_evo_ek.png').convert('RGBA'); r2=Image.open('../sprite_r2/rood_c.png').convert('RGBA')
 refs=[('Ledian G3',gba('ledian')),('Scizor G3',gba('scizor'))]+[(n,Image.open(f'../../{p}').convert('RGBA')) for n,p in
-      [('Dundragoon','dundragoon/af/dundragoon.png'),('Skinguin','skinguin/af/skinguin.png'),('Princadee','awki/af/awki.png'),('Zapacha','viscacha/af/viscacha.png')]]
+      [('Dundragoon','dundragoon/af/dundragoon.png'),('Skinguin','skinguin/af/skinguin.png'),('Princadee','awki/af/princadee.png'),('Zapacha','viscacha/af/zapacha.png')]]
 BG=(200,200,200,255)
 def on(im,S,bg=BG):
     b=Image.new('RGBA',im.size,bg); b.alpha_composite(im); return b.resize((im.width*S,im.height*S),Image.NEAREST)

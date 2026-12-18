@@ -1,6 +1,8 @@
+> **Naam: Axolaunch** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Vuurwerklijn fase 1 (Fire/Fairy): vuuraxolotl om de vuurpijl
 
-Lijn: fase 1 (deze) → fase 2 (houdt de pijl vast, nog open) → fase 3 vuurwerkslang (`../vuurwerk_fase3/af/`). Naam open. Ontwerpgeschiedenis en alle citaten: `docs/concept/IDEEEN.md` → Vuurwerk; prompts `gemini/`, rondes `r1/`–`r10/`.
+Lijn: fase 1 (deze) → fase 2 (houdt de pijl vast, nog open) → fase 3 vuurwerkslang (`../vuurwerk_fase3/af/`). Naam: Axolaunch. Ontwerpgeschiedenis en alle citaten: `docs/concept/IDEEEN.md` → Vuurwerk; prompts `gemini/`, rondes `r1/`–`r10/`.
 
 ## Model (bevroren)
 `referenties/model.png` = Gemini r10 (`r10/gemini_axolotl.png`).
@@ -35,7 +37,7 @@ Fase 1: 29×62 px (r2; op ±50 px las de kop niet). Oppervlak ±810 px, gelijk a
 - Jordi over r9 (19 nov): "de krullen hebben teveel rechte lijnen, kijk of je dat kan oplossen, anders doen we ze gewoon weg".
 - Jordi over r10 (19 nov): "laat de krullen maar weg, maar hij lijkt dan wat kaal. Misschien kunnen we in plaats daarvan de sprieten die de axolotl op de zijkant van het hoofd heeft toevoegen? Laten we gemini dat maken, maak een prompt met deze sprite als bron" → basis r10 B; prompt `gemini/PROMPT_v11_sprieten.md`.
 - Jordi over Gemini r12 (handen, 19 nov): "dit lukt niet helemaal he, niet echt sprite achtig meer"; "plus dingen overlappen elkaar nu" → niet gebruikt. Sprite r11 = r10 B + alleen de sprieten uit Gemini r11 (`sprite/r11/sprieten.py`).
-- Jordi (19 nov): "doe maar 2 [maker-ronde alleen handen], daarnaast moeten we misschien kijken naar kleur etc, want de axolotl is nu niet duidelijk meer een vlam waar fase 3 dat wel is, kan jij dat of wil je dat bij gemini neerleggen?" → Claude/maker (Gemini poetst slecht), met fase 3 (`../vuurwerk_fase3/af/vuurwerkslang.png`) als voorbeeld.
+- Jordi (19 nov): "doe maar 2 [maker-ronde alleen handen], daarnaast moeten we misschien kijken naar kleur etc, want de axolotl is nu niet duidelijk meer een vlam waar fase 3 dat wel is, kan jij dat of wil je dat bij gemini neerleggen?" → Claude/maker (Gemini poetst slecht), met fase 3 (`../vuurwerk_fase3/af/pyrowyrm.png`) als voorbeeld.
 - Jordi (19 nov): "je zou de gills misschien iets meer als vlam eruit kunnen laten zien". "die lenen zich daar goed voor".
 - Jordi over r12 (19 nov): "B gaat de goede kant op ja, je ziet er veel meer vlammen in nu, kan je nog iets meer met het hoofd doen qua vlam vorm? Als extra optie naast B".
 - Jordi over r13 (19 nov): "C maakt de kop niet meer als vlam, houd B aan en ga naar de kleur en schaduwronde. Probeer de kleuren van fase 3 een beetje aan te houden ook als motief. En trek het vuurpijl patroon nog wat verder door naar boven, want daar stopt die op een gegeven moment".

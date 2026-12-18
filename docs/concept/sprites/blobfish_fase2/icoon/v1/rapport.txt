@@ -1,4 +1,4 @@
-vlak_naar_icoon: model docs/concept/sprites/blobfish_fase2/af/blobfish_fase2.png, 28x21, pal0 (pal0: rood/roze lijf -> rood 6, roze 10, perzik 11)
+vlak_naar_icoon: model docs/concept/sprites/blobfish_fase2/af/blobble.png, 28x21, pal0 (pal0: rood/roze lijf -> rood 6, roze 10, perzik 11)
 palet pal0; fout per palet: pal0=0.0 pal1=0.0 pal2=0.0 pal3=0.0 pal4=0.0 pal5=0.0
     237,216,218 ( 22 px) -> vast       idx  2 189,189,189
     228,191,195 ( 56 px) -> vast       idx  2 189,189,189

@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw
 R='/home/user/Pokemon-Fully-Ungrounded/'
 D=R+'docs/concept/sprites/salticonda/'
 L=lambda p: Image.open(p).convert('RGBA')
-ims=[L(D+'../silicobra_uyuni/af/silicobra_uyuni.png'),L(D+'kleur1/salticonda_E.png'),L(D+'kleur3/salticonda.png'),L(D+'kleur3b/salticonda.png')]
+ims=[L(D+'../silicobra_uyuni/af/silicobra_regional.png'),L(D+'kleur1/salticonda_E.png'),L(D+'kleur3/salticonda.png'),L(D+'kleur3b/salticonda.png')]
 names=['Silicobra-Uyuni (af)','kleur1-E','kleur3','kleur3b']
 sand=L(R+'graphics/pokemon/sandaconda/anim_front.png').crop((0,0,64,64))
 bgc=sand.getpixel((0,0)); sand.putdata([(0,0,0,0) if p==bgc else p for p in list(sand.getdata())])

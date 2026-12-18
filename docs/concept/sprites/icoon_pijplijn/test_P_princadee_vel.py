@@ -14,7 +14,7 @@ def ic(p,f=0):
 V=[('p1','awki/icoon/p1/icon.png'),('p1_net','awki/icoon/p1_net/icon.png'),('p_pidgeotto','awki/icoon/p_pidgeotto/icon.png')]
 v=Image.new('RGB',(G+5*(C+G),40+2*(C+30)+260),BG); d=ImageDraw.Draw(v)
 for i,k in enumerate(['front','compact model']+[n for n,_ in V]): d.text((G+i*(C+G),12),k,fill=(0,0,0))
-v.paste(Image.open(S+'awki/af/awki.png').convert('RGBA').crop((0,0,64,64)).resize((C,C),Image.NEAREST),(G,34))
+v.paste(Image.open(S+'awki/af/princadee.png').convert('RGBA').crop((0,0,64,64)).resize((C,C),Image.NEAREST),(G,34))
 m=Image.open(S+'awki/icoon/gemini/r1_compact.png').convert('RGBA').resize((C,C),Image.LANCZOS); v.paste(m,(G+C+G,34))
 for f in (0,1):
     for i,(n,p) in enumerate(V):

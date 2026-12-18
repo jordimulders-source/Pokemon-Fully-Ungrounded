@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw
 import math, os
 R='/home/user/Pokemon-Fully-Ungrounded/'
 OUT=R+'docs/concept/sprites/salticonda/silhouet1/'
-SIL=[l.rstrip('\n') for l in open(R+'docs/concept/sprites/silicobra_uyuni/af/silicobra_uyuni_raster.txt')]
+SIL=[l.rstrip('\n') for l in open(R+'docs/concept/sprites/silicobra_uyuni/af/silicobra_regional_raster.txt')]
 
 def head_mask(y0, y1):
     pts=set()

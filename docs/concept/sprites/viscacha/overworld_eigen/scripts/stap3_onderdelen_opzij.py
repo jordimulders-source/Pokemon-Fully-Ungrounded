@@ -13,7 +13,7 @@ R=os.path.abspath(os.path.join(H,'../../../../../..')); D=R+'/docs/concept/sprit
 sys.path.insert(0,D+'icoon/onderdelen'); import delen as Dl
 v=[float(x) for x in sys.argv[1:6]] if len(sys.argv)>5 else [0.45,0.39,0.43,0.60,0.40]
 sxl,syl,sxk,syk,so=v
-fr=np.array(Image.open(D+'af/viscacha.png'))[:64]; lab=np.load(D+'icoon/onderdelen/delen.npy'); names=[d[0] for d in Dl.DELEN]
+fr=np.array(Image.open(D+'af/zapacha.png'))[:64]; lab=np.load(D+'icoon/onderdelen/delen.npy'); names=[d[0] for d in Dl.DELEN]
 # frontindex -> OW-index (zelfde kleur; omlijning 1 -> 2)
 F2O={1:2,2:3,3:4,4:5,5:6,6:8,7:9,8:10,9:11,10:12,11:7,12:13,13:14,14:4,15:15}
 NEK=np.array([24.0,36.0])

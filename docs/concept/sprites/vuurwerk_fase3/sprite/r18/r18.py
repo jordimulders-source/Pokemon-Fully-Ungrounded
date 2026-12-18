@@ -2,7 +2,7 @@
 from PIL import Image, ImageDraw
 import numpy as np
 from scipy import ndimage
-src=Image.open('../../af/vuurwerkslang.png'); a0=np.array(src); pal=src.getpalette()
+src=Image.open('../../af/pyrowyrm.png'); a0=np.array(src); pal=src.getpalette()
 lab,n=ndimage.label(a0>0)                      # 4-buren
 main=np.bincount(lab.ravel())[1:].argmax()+1
 SP={6,7,8}
@@ -25,7 +25,7 @@ for y,x in zip(ys,xs):
     if a2[y,x+2]==0: a2[y,x+2]=a0[y,x]
 save(a2,'2_ook_linksonder_verschoven')
 print('linksboven weg',tl.sum(),'px; linksonder',bl.sum(),'px, botsingsvrij:',ok, '; x=0 nog bezet:',np.nonzero(a2[:,0])[0])
-outs=[('af (nu)','../../af/vuurwerkslang.png'),('1 linksboven weg','sprite_1_linksboven_weg.png'),('2 + linksonder 2px naar rechts','sprite_2_ook_linksonder_verschoven.png')]
+outs=[('af (nu)','../../af/pyrowyrm.png'),('1 linksboven weg','sprite_1_linksboven_weg.png'),('2 + linksonder 2px naar rechts','sprite_2_ook_linksonder_verschoven.png')]
 S=6; W=Image.new('RGB',(16+3*(64*S+20),64*S+60+140),(235,235,235)); d=ImageDraw.Draw(W)
 for i,(k,f) in enumerate(outs):
     r=Image.open(f).convert('RGBA'); x=16+i*(64*S+20); d.text((x,4),k,fill=(0,0,0))

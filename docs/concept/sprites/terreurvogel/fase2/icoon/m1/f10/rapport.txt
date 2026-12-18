@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/terreurvogel/fase2/af/terreurvogel_fase2.png 31x20 oy1 ox0 pal5 (pal5: lijf antraciet 1/14 + donkerste schaduw 15, kop roest 10/6, snavel steen 2/1/14, poten tan 7/6/14, oog Spearow-icoon: donkere pixel)
+half_icoon: docs/concept/sprites/terreurvogel/fase2/af/terroraxe.png 31x20 oy1 ox0 pal5 (pal5: lijf antraciet 1/14 + donkerste schaduw 15, kop roest 10/6, snavel steen 2/1/14, poten tan 7/6/14, oog Spearow-icoon: donkere pixel)

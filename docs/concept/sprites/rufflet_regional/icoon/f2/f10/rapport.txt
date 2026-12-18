@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/rufflet_regional/af/rufflet.png 16x24 oy1 ox0 pal2 (pal2 zoals Rufflet: wit 3 > 2, vleugel 2 > 1 > 14, kuif rood 10, snavel/poten geel 9 > 8 > 6; vleugel eigen familie 12 > 11 > 1 > 14 (keurder))
+half_icoon: docs/concept/sprites/rufflet_regional/af/rufflet_regional_regional.png 16x24 oy1 ox0 pal2 (pal2 zoals Rufflet: wit 3 > 2, vleugel 2 > 1 > 14, kuif rood 10, snavel/poten geel 9 > 8 > 6; vleugel eigen familie 12 > 11 > 1 > 14 (keurder))

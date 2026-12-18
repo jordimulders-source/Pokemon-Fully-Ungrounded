@@ -12,7 +12,7 @@ def ld(f):
     return im
 names=sys.argv[1:] or ['salticonda_A','salticonda_B']
 new=[(n.replace('salticonda_','kop '),ld(D+'kleur2/%s.png'%n)) for n in names]
-pre=('Silicobra-U',ld(D+'../silicobra_uyuni/af/silicobra_uyuni.png'))
+pre=('Silicobra-U',ld(D+'../silicobra_uyuni/af/silicobra_regional.png'))
 E=('kleur1 E',ld(D+'kleur1/salticonda_E.png'))
 refs=[(n.capitalize(),ld(R+'graphics/pokemon/%s/anim_front.png'%n)) for n in ['ekans','sandaconda','hippowdon']]
 LIGHT=(236,232,222,255); DARK=(44,44,52,255)

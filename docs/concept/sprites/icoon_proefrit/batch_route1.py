@@ -7,11 +7,11 @@ S='docs/concept/sprites/'
 L=[('Oddish (reg.)','oddish',4,S+'oddish_regional/af/oddish_regional.png',S+'oddish_regional/icoon/af/icon.png',3),
    ('Staryu (reg.)','staryu',2,S+'staryu_regional/staryu/af/staryu_regional.png',S+'staryu_regional/staryu/icoon/af/icon.png',5),
    ('Starmie (reg.)','starmie',2,S+'staryu_regional/starmie/af/starmie_regional.png',S+'staryu_regional/starmie/icoon/af/icon.png',5),
-   ('Grimer (reg.)','grimer',2,S+'grimer_hoenn/af/grimer_hoenn.png',S+'grimer_hoenn/icoon/af/icon.png',5),
-   ('Muk (reg.)','muk',2,S+'muk_hoenn/af/muk_hoenn.png',S+'muk_hoenn/icoon/af/icon.png',5),
+   ('Grimer (reg.)','grimer',2,S+'grimer_hoenn/af/grimer_regional.png',S+'grimer_hoenn/icoon/af/icon.png',5),
+   ('Muk (reg.)','muk',2,S+'muk_hoenn/af/muk_regional.png',S+'muk_hoenn/icoon/af/icon.png',5),
    ('Abra (reg.)','abra',2,S+'abra_regional/af/abra_regional.png',S+'abra_regional/icoon/af/icon.png',2),
-   ('Mr. Mime bokser','mr_mime',0,S+'mrmime_regional/bokser/af/bokser.png',S+'mrmime_regional/bokser/icoon/af/icon.png',0),
-   ('Silicobra Uyuni','silicobra',1,S+'silicobra_uyuni/af/silicobra_uyuni.png',S+'silicobra_uyuni/icoon/af/icon.png',3)]
+   ('Mr. Mime bokser','mr_mime',0,S+'mrmime_regional/bokser/af/mr_mime_regional.png',S+'mrmime_regional/bokser/icoon/af/icon.png',0),
+   ('Silicobra Uyuni','silicobra',1,S+'silicobra_uyuni/af/silicobra_regional.png',S+'silicobra_uyuni/icoon/af/icon.png',3)]
 def ic(path,pk):
     im=Image.open(R.RT+path).copy(); return R.rgba(im,R.pal(pk))
 RH=140; W=Image.new('RGB',(130+148*6+10,len(L)*RH+30+130+20+100),R.BG); d=ImageDraw.Draw(W)

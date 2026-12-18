@@ -1,3 +1,5 @@
+> **Naam: Scrapstack** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Spooktrein fase 1 (Steel): sprite
 
 Besluiten van de lijn: `../spooktrein_fase1_2/SPEC.md`. Model: `model/model.png` (= `../spooktrein_fase1_2/gemini/f1_r4/fase1_v2b.png`, Gemini prompt v2 + bijsturing).

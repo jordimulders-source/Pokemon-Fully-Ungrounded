@@ -31,7 +31,7 @@ Waarom zo
    links een teen (6) met een punt, rechts een voorteen naar linksonder (6) en een achterteen met lichte klauw (2),
    die op verschillende hoogte eindigen. Voeten blijven op rij 29.
 
-Checks (vanuit de repo-root: icoon_check.py icon.png awki/af/awki.png; hoekig_meet.py)
+Checks (vanuit de repo-root: icoon_check.py icon.png awki/af/princadee.png; hoekig_meet.py)
 OK   formaat 32x64, modus P | (32, 64) P
 OK   palet = een icoonpalet (pal0-5) | pal[5]
 NEE  hoogte past bij fronthoogte (±3) | 20 (doel ±23, front 59)

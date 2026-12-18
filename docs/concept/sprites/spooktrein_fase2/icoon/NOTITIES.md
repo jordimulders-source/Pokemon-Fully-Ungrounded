@@ -1,7 +1,7 @@
 # Wagogogon-icoon
 
 ## m1–m2 (16 dec, ICOON_WERKWIJZE)
-- Route: `front` (half_icoon via maak_varianten), model = `spooktrein_fase2/af/spooktrein_fase2.png`.
+- Route: `front` (half_icoon via maak_varianten), model = `spooktrein_fase2/af/wagogogon.png`.
 - Onmisbare kenmerken (SPEC): juichende groene stoomgeest met D-lachmond en boogjesogen; roestige wagon; groene slijm/stoom onder de wagon; geheven arm rechtsboven.
 - Gezichtstabel: linkeroog = boogje (ooglijn) → `donker` [25,10,30,14]; rechteroog → `donker` [34,10,40,14]; mond = open D-mond met donkere binnenkant → geen vak (gewone reductie).
 - Palet pal5: geest groen 5/4 (hoofdkleur), wagon bruin 7/6, grijs 2/1 (wieltjes), lijn 15. Jordi (batch H): "groen hoofd" → m1 gaf de lichtste geesttint wit (hoofd wit), m2 lichtste tint naar 5. Donkere wagontint 78,74,68 naar 6 (niet 14: §0 nr. 14).

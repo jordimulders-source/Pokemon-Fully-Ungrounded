@@ -1,7 +1,7 @@
 # Icoon Ledinaut (Ledian-evolutie)
 
 ## 17 dec (gesprek 12): front als model (§0 nr. 28, 32–34), stap 1
-- Soort: Ledinaut (Ledian-evolutie). Route: front `ledian_evo/af/ledian_evo.png`.
+- Soort: Ledinaut (Ledian-evolutie). Route: front `ledian_evo/af/ledinaut.png`.
 - Onmisbaar (SPEC/front): rood stervormig hoofd met groot donker oog met witte glans, twee zwarte antennes met gele punt, grijze ruimtevliegtuigvleugel naar rechts, vier witte vuisten, gele voeten; vliegend met arm vooruit.
 - Gezichtstabel: oog `glans` [22,23,27,26] (donker oog met witte glans); geen mond.
 - Valt weg: dunne antennes worden 1-px stompjes; vleugeldetails.

@@ -1,6 +1,6 @@
 # Gemini-prompt: mate-lijn fase 2 (kano), v1 (16 nov)
 
-Nieuw gesprek. Bijlage (optioneel, alleen als kleurbron): `../../mate/af/mate_8x.png` (fase 1). Gemini kopieert een bijlage graag; staat de kano te veel op fase 1, dan zonder bijlage opnieuw.
+Nieuw gesprek. Bijlage (optioneel, alleen als kleurbron): `../../mate/af/sipmate_8x.png` (fase 1). Gemini kopieert een bijlage graag; staat de kano te veel op fase 1, dan zonder bijlage opnieuw.
 
 ## Jordi (letterlijk, 16 nov)
 - "Dan evolved die naar een kano waar een bladerventje in zit die roeit, de afgesloten voorkant van de kano draagt het poeder/de kruiden waar uitgedronken zou moeten worden en achterin zit warm water, dat deels eruit valt ook. Hij roeit met twee rietjes uit de mate kalebas"

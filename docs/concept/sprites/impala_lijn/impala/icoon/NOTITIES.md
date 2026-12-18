@@ -1,7 +1,7 @@
 # Impalar-icoon
 
 ## 17 dec: front als model (§0 nr. 28, 32–34)
-- Route: front `impala_lijn/impala/af/impala.png` (wachtrij: kijkhoek viervoeter; front eerst).
+- Route: front `impala_lijn/impala/af/impalar.png` (wachtrij: kijkhoek viervoeter; front eerst).
 - Onmisbaar (SPEC): liervormige stalen hoorns; zilver lijf; kuif + manen; witte borst; lange poten.
 - Gezichtstabel: oog = zwarte pupil (28,26,34) met wit erboven/naast (B3), vak [19,23,24,26] `pupil`. Geen mond.
 - Valt weg: dunne hoornspiralen breken op plekken (1-px lijn), §0 nr. 35 als Jordi dat noemt.

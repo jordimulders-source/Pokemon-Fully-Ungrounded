@@ -5,7 +5,7 @@ python3 bouw.py [naam]"""
 import sys,numpy as np; from PIL import Image
 R='/home/user/Pokemon-Fully-Ungrounded/'
 q=np.load('q.npy')
-fr=Image.open(R+'docs/concept/sprites/cuyby/ronde4/anim_front.png'); FP=np.array(fr.getpalette()[:48]).reshape(16,3)
+fr=Image.open(R+'docs/concept/sprites/cuyby/af/cuyby.png'); FP=np.array(fr.getpalette()[:48]).reshape(16,3)
 PAL=3; IP=np.array([[int(v) for v in l.split()[:3]] for l in open(R+f'graphics/pokemon/icon_palettes/pal{PAL}.pal').read().split('\n')[3:19]])
 NEAR={0:0}|{k:int(((IP[1:]-FP[k])**2).sum(1).argmin()+1) for k in range(1,16)}
 # bijna-gelijke afstanden: kies de tint met dezelfde kleurtoon (crèmeschaduw 2434 grijs vs 2645 geelcrème; oogbruin 3330 rood vs 3620 donker)

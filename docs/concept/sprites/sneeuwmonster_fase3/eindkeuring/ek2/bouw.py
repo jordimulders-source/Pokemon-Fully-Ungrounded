@@ -57,10 +57,10 @@ for i,(t,img) in enumerate((('ek',op(im).resize((512,512),0)),('ek2',op(e2).resi
 y=24+512+30; d.text((10,y-16),'gezicht 16x: ek | ek2 | model',fill='black')
 for i,z in enumerate(zs): V.paste(z,(10+i*(z.width+16),y))
 y+=zs[0].height+30
-f2=Image.open('../sneeuwmonster_fase2/af/sneeuwmonster2.png')
+f2=Image.open('../sneeuwmonster_fase2/af/saunowman.png')
 for j,bg in enumerate(((246,244,236),(40,44,56))):
     V.paste(Image.new('RGB',(V.width,64+30),bg),(0,y-6))
-    for i,(t,img) in enumerate((('ek',im),('ek2',e2),('fase 2',f2),('Skinguin',Image.open('../skinguin/af/skinguin.png')),('Zapacha',Image.open('../viscacha/af/viscacha.png')))):
+    for i,(t,img) in enumerate((('ek',im),('ek2',e2),('fase 2',f2),('Skinguin',Image.open('../skinguin/af/skinguin.png')),('Zapacha',Image.open('../viscacha/af/zapacha.png')))):
         V.paste(op(img,bg),(10+i*120,y)); d.text((10+i*120,y+66),t,fill=(0,0,0) if j==0 else (230,230,230))
     y+=64+40
 V.save(U+'vel.png'); print('vel',V.size)

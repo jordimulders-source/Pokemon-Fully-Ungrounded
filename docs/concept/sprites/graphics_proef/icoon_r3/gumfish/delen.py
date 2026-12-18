@@ -1,9 +1,9 @@
-"""Onderdelen van de Gumfish-front (blobfish/af/blobfish.png, 64x64) als polygonen; eerste match wint.
+"""Onderdelen van de Gumfish-front (blobfish/af/gumfish.png, 64x64) als polygonen; eerste match wint.
 Kopie van viscacha/icoon/onderdelen/delen.py, aangepast. python3 delen.py -> delen_vel.png + delen.npy"""
 import os,numpy as np
 from PIL import Image,ImageDraw
 H=os.path.dirname(os.path.abspath(__file__))+'/'
-FRONT=H+'../../../blobfish/af/blobfish.png'
+FRONT=H+'../../../blobfish/af/gumfish.png'
 DELEN=[  # naam, kleur, polygoon (x,y)
  ('staartvin',(230,60,60),[(44,25),(59,25),(59,38),(49,38),(46,33),(44,31)]),
  ('borstvin',(240,200,0),[(28,39),(40,39),(40,52),(28,52)]),

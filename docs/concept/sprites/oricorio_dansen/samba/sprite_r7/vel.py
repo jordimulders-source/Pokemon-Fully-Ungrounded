@@ -7,7 +7,7 @@ m=Image.open('../model/gemini_r10.png').convert('RGB'); x0,y0,s=19.3344,29.216,9
 def mcrop(box,z):
     return m.crop((int(x0+box[0]*k),int(y0+box[1]*k),int(x0+box[2]*k),int(y0+box[3]*k))).resize(((box[2]-box[0])*z,(box[3]-box[1])*z),Image.LANCZOS)
 r7=rgba('samba.png'); r6=rgba('r6_ref.png'); B=rgba('variant_B.png')
-cum=rgba('../../cumbia/af/cumbia.png'); tan=rgba('../../tango/af/tango.png')
+cum=rgba('../../cumbia/af/oricorio_cumbia.png'); tan=rgba('../../tango/af/oricorio_tango.png')
 W=Image.new('RGB',(1606,30+512+40+228+40+204+40+140),(232,232,232)); d=ImageDraw.Draw(W)
 for i,(im,t) in enumerate([(op(r7,'white',8),'samba r7 (8x)'),(op(r6,'white',8),'samba r6 (8x)'),(mcrop((0,0,64,64),8),'model gemini_r10 (zelfde schaal en plaats)')]):
     W.paste(im,(i*532,30)); d.text((i*532+4,10),t,fill='black')

@@ -1,3 +1,5 @@
+> **Naam: Shuppetto (Banette)** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Banette-evolutie: Shuppetto (Jordi, 17 nov)
 
 Naam (Jordi, 17 nov): "Naam wordt Shuppetto".

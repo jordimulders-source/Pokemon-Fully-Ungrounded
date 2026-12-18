@@ -1,5 +1,5 @@
 # Icoon Batango (Emolga-lijn fase 3, fruitvampier) (17 dec, gesprek 11)
-- Route: front als model (ICOON_WERKWIJZE §0 nr. 28/32). Model = `emolga_evo_fase3/af/fruitvampier.png`.
+- Route: front als model (ICOON_WERKWIJZE §0 nr. 28/32). Model = `emolga_evo_fase3/af/batango.png`.
 - Onmisbare kenmerken (SPEC/front): ondersteboven hangende vleermuis met gesloten vleugels (geel randje), voetjes boven, wit borstje, zwarte V-kap, leigrijze oogvlek, geel voorhoofdvlekje, oren onderaan.
 - Gezichtstabel: ogen `glans` [21,44,23,48] en [27,44,31,48] (donker oog met witte glans); geen mond zichtbaar.
 - Wegvallen: niets bewust.

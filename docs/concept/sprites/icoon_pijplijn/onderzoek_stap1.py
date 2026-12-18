@@ -4,22 +4,22 @@ from PIL import Image
 R='/home/user/Pokemon-Fully-Ungrounded/'; S=R+'docs/concept/sprites/'
 sys.path.insert(0,S+'rug_icoon_studie'); import hoekig_meet as hk
 # soort, front, icoon-map, bron (model), route
-A=[('Zapacha','viscacha/af/viscacha.png','viscacha','—','hand'),
-('Cuyby','cuyby/ronde4/anim_front.png','cuyby','cuyby/icoon/r3/natief.png','3: Gemini-driekwart, schrap 0,55'),
-('Princadee','awki/af/awki.png','awki','awki/icoon/h_ijk/natief.png','H: kijkhoekmodel, k 2,07 + 13 fixes'),
-('Cholucha','lama/fase3/af/lama3.png','lama/fase3','lama/fase3/icoon/a2/natief.png','G+: Gemini-icoonmodel, k 2,36'),
-('Hexpress','spooktrein_fase3/af/spooktrein.png','spooktrein_fase3','spooktrein_fase3/icoon/a2/natief.png','G+: Gemini-icoonmodel'),
+A=[('Zapacha','viscacha/af/zapacha.png','viscacha','—','hand'),
+('Cuyby','cuyby/af/cuyby.png','cuyby','cuyby/icoon/r3/natief.png','3: Gemini-driekwart, schrap 0,55'),
+('Princadee','awki/af/princadee.png','awki','awki/icoon/h_ijk/natief.png','H: kijkhoekmodel, k 2,07 + 13 fixes'),
+('Cholucha','lama/fase3/af/cholucha.png','lama/fase3','lama/fase3/icoon/a2/natief.png','G+: Gemini-icoonmodel, k 2,36'),
+('Hexpress','spooktrein_fase3/af/hexpress.png','spooktrein_fase3','spooktrein_fase3/icoon/a2/natief.png','G+: Gemini-icoonmodel'),
 ('Shuppetto','banette_evo/af/shuppetto.png','banette_evo','—','hand (tekstraster, vóór het verbod)'),
 ('Pincurchin','pincurchin_regional/af/pincurchin_regional.png','pincurchin_regional','front','2: front 2x + schrap 0,9, gezicht uit orig.'),
-('Gumfish','blobfish/af/blobfish.png','blobfish','front','2: front x0,54'),
+('Gumfish','blobfish/af/gumfish.png','blobfish','front','2: front x0,54'),
 ('Staryu r.','staryu_regional/staryu/af/staryu_regional.png','staryu_regional/staryu','orig','1'),
 ('Starmie r.','staryu_regional/starmie/af/starmie_regional.png','staryu_regional/starmie','orig','1'),
 ('Oddish r.','oddish_regional/af/oddish_regional.png','oddish_regional','orig','1'),
-('Grimer r.','grimer_hoenn/af/grimer_hoenn.png','grimer_hoenn','orig','1'),
-('Muk r.','muk_hoenn/af/muk_hoenn.png','muk_hoenn','orig','1'),
+('Grimer r.','grimer_hoenn/af/grimer_regional.png','grimer_hoenn','orig','1'),
+('Muk r.','muk_hoenn/af/muk_regional.png','muk_hoenn','orig','1'),
 ('Abra r.','abra_regional/af/abra_regional.png','abra_regional','orig','1'),
-('Mr. Mime r.','mrmime_regional/bokser/af/bokser.png','mrmime_regional/bokser','orig','1'),
-('Silicobra r.','silicobra_uyuni/af/silicobra_uyuni.png','silicobra_uyuni','orig','1'),
+('Mr. Mime r.','mrmime_regional/bokser/af/mr_mime_regional.png','mrmime_regional/bokser','orig','1'),
+('Silicobra r.','silicobra_uyuni/af/silicobra_regional.png','silicobra_uyuni','orig','1'),
 ('Poliwag r.','poliwag_regional/af/poliwag_regional.png','poliwag_regional','orig','1')]
 def fmask(p):
     im=Image.open(S+p).convert('RGBA'); a=np.array(im)

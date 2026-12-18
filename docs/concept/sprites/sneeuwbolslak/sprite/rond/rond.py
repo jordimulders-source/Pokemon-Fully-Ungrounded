@@ -1,6 +1,6 @@
 # Jordi (13 nov, na af): "de bovenkant van de bol is niet rond genoeg". Alleen de bovenrand van de bol (rijen 22-31) volgt een cirkel; binnenkant aangevuld met de bolkleur (14), buitenrand zwart (1). Rest diff 0.
 from PIL import Image; import numpy as np
-src=Image.open('af/sneeuwbolslak.png'); O=np.array(src); pal=np.array(src.getpalette()[:48]).reshape(16,3).astype(np.uint8)
+src=Image.open('af/globsnail.png'); O=np.array(src); pal=np.array(src.getpalette()[:48]).reshape(16,3).astype(np.uint8)
 def maak(cx,cy,R):
     o=O.copy()
     inside=lambda x,y:(x-cx)**2+(y-cy)**2<=R*R

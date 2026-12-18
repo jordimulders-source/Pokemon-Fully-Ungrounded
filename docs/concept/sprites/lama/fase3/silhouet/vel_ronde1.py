@@ -33,7 +33,7 @@ u = U.copy(); outline(u, S, 4); W.paste(u, (550, 30)); d.text((550, 290), 'ronde
 W.paste(sil(S), (820, 60)); W.paste(sil(S, (120, 160, 120)), (900, 60)); d.text((820, 130), 'ronde 1, 1x', fill=0, font=F)
 refs = [('camerupt', 'graphics/pokemon/camerupt/anim_front_gba.png', True), ('tauros', 'graphics/pokemon/tauros/anim_front_gba.png', True),
         ('donphan', 'graphics/pokemon/donphan/anim_front_gba.png', True), ('rhyhorn', 'graphics/pokemon/rhyhorn/anim_front_gba.png', True),
-        ('lama fase 2', 'docs/concept/sprites/lama/fase2/af/lama.png', False)]
+        ('lama fase 2', 'docs/concept/sprites/lama/fase2/af/llamauler.png', False)]
 x = 10
 for n, p, fr in refs:
     m = mask(os.path.join(ROOT, p), fr)

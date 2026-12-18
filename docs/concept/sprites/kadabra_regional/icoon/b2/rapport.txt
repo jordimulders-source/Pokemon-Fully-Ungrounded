@@ -1,4 +1,4 @@
-front docs/concept/sprites/kadabra_regional/af/kadabra_charlatan.png hoogte 54, doel icoon 22.0; bouw tweevoeter: {'kop': 1.35, 'oor': 1.35, 'lijf': 0.95, 'arm': 0.9, 'been': 0.7, 'staart': 0.9, 'draad': 1.0}
+front docs/concept/sprites/kadabra_regional/af/kadabra_regional.png hoogte 54, doel icoon 22.0; bouw tweevoeter: {'kop': 1.35, 'oor': 1.35, 'lijf': 0.95, 'arm': 0.9, 'been': 0.7, 'staart': 0.9, 'draad': 1.0}
 palet pal2: pal2: hoofdkleur zilvergrijs (vast op grijs 2/1/14, niet paars) met wit; rood 10 voor de ruit
 palet pal2; fout per palet: pal0=0.3 pal1=0.2 pal2=0.1 pal3=0.2 pal4=0.5 pal5=0.2
     252,252,252 ( 67 px) -> grijs      idx  3 255,255,255

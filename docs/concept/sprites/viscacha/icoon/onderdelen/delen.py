@@ -17,7 +17,7 @@ DELEN=[  # naam, kleur, polygoon (x,y)
  ('dij en achtervoet',(255,150,40),[(34,38),(48,38),(51,50),(51,63),(42,63),(36,53),(34,50)]),
  ('romp',(170,120,70),[(22,27),(48,27),(48,52),(22,52)]),
 ]
-fr=np.array(Image.open(D+'af/viscacha.png'))[:64]; lab=np.zeros((64,64),np.int8)-1
+fr=np.array(Image.open(D+'af/zapacha.png'))[:64]; lab=np.zeros((64,64),np.int8)-1
 for i,(n,c,poly) in reversed(list(enumerate(DELEN))):
     m=Image.new('L',(64,64),0); ImageDraw.Draw(m).polygon(poly,fill=1,outline=1); m=np.array(m)>0
     lab[m&(fr>0)]=i

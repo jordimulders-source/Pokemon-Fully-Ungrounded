@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/blobfish_fase2/af/blobfish_fase2.png 31x23 oy0 ox1 pal0 (pal0: roze 3/11/10, rood 6, donker 14/15)
+half_icoon: docs/concept/sprites/blobfish_fase2/af/blobble.png 31x23 oy0 ox1 pal0 (pal0: roze 3/11/10, rood 6, donker 14/15)

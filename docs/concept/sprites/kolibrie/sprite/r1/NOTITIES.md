@@ -26,7 +26,7 @@ Gemeten op de natieve rasters (frame 1 = spritepixels):
 Snavel (0,62) is bewust niet meegeteld: in frame 2 is hij langer getekend (en Jordi wilde een langere snavel). Mediaan ≈ 0,76 → frame 2 = 57×41 px; past binnen 64×64. Verkleinen door **hele natieve rijen/kolommen te schrappen** (Gengas-methode, `schrap.py`: steeds de rij/kolom die het minst van haar buur verschilt, straf voor clusters; geschrapt x 18 kolommen, y 13 rijen, lijst wordt door `bron.py` geprint). Elke spritepixel is zo een echte modelpixel; oppervlakgemiddelde gaf pap (oog weg, lijnen gebroken). Plaatsing (1,7): kop horizontaal gelijk aan frame 1, lijfzwaartepunt verticaal gelijk (35,0 vs 34,7); de kop zakt 8 px en het lijf schuift 3–4 px naar rechts = de bedoelde duik/krul, geen sprong.
 
 ## Palet (gedeeld, 15 kleuren + transparant)
-Palet van `af/kolibrie.png`, met één wijziging: index 15 (96,80,140; viel samen met index 11) → **donker blauwgroen (34,86,104)**, de schaduwkant van de schouderglans die in beide modellen staat. Tealgroep is nu 3 tinten (72/123/181 helderheid). Beide frames gebruiken alle 15.
+Palet van `af/soulibri.png`, met één wijziging: index 15 (96,80,140; viel samen met index 11) → **donker blauwgroen (34,86,104)**, de schaduwkant van de schouderglans die in beide modellen staat. Tealgroep is nu 3 tinten (72/123/181 helderheid). Beide frames gebruiken alle 15.
 
 ## Afwijkingen van de kale reductie (px)
 | zone | frame 1 | frame 2 | wat |

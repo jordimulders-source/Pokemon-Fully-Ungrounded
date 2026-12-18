@@ -1,7 +1,7 @@
 Princadee party-icoon, h_ijk (recept G+ op het test H-model) - 29 nov
 =====================================================================
 Bron: docs/concept/sprites/awki/icoon/gemini/h_r2b.png (Gemini, test H r2b, van bovenaf: kop links, rug, staart rechtsboven).
-Front ter herkenning: awki/af/awki.png. Vergelijk: graphics/pokemon/pidgeotto/icon.png (vel.png).
+Front ter herkenning: awki/af/princadee.png. Vergelijk: graphics/pokemon/pidgeotto/icon.png (vel.png).
 
 Stappen
 1. o_naar_icoon.py (recept G+) zonder kleurconfig gedraaid -> natief raster 46x38 (pitch 16,00 x 16,00, schoon).

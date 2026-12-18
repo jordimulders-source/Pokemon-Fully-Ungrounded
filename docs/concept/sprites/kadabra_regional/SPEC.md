@@ -1,3 +1,5 @@
+> **Naam: Kadabra (regional)** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # SPEC regionale Kadabra (charlatan-leerling, Dark/Psychic), frontsprite
 
 Werkwijze: `docs/lessen/SPRITE_WERKWIJZE.md` → "Gemini-model namaken" + `GEMINI.md` + `SPRITE_KERN.md`. Gemini-rondes: `gemini/README.md`.

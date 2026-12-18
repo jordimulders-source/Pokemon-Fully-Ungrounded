@@ -16,10 +16,10 @@ def echt(sp):
     try: P = np.array([[int(v) for v in l.split()[:3]] for l in open(R + f'graphics/pokemon/icon_palettes/pal{pal_van(sp)}.pal').read().split('\n')[3:19]], np.uint8)
     except Exception: P = np.array(im.getpalette()[:48]).reshape(16, 3).astype(np.uint8)
     o = np.zeros((32, 32, 3), np.uint8) + G; o[a > 0] = P[a[a > 0]]; return Image.fromarray(o)
-SOORTEN = [('Zapacha', 'viscacha/af/viscacha.png', 'viscacha/icoon/b2', 'viscacha/icoon/af/icon.png'),
+SOORTEN = [('Zapacha', 'viscacha/af/zapacha.png', 'viscacha/icoon/b2', 'viscacha/icoon/af/icon.png'),
            ('Coathief', 'coathief/af/coathief.png', 'coathief/icoon/b2', None),
-           ('Princadee', 'awki/af/awki.png', 'awki/icoon/b2', None),
-           ('Kadabra (regional)', 'kadabra_regional/af/kadabra_charlatan.png', 'kadabra_regional/icoon/b2', None)]
+           ('Princadee', 'awki/af/princadee.png', 'awki/icoon/b2', None),
+           ('Kadabra (regional)', 'kadabra_regional/af/kadabra_regional.png', 'kadabra_regional/icoon/b2', None)]
 W = 1200; RH = 300; vel = Image.new('RGB', (W, 20 + RH * 4 + 260), 'white'); d = ImageDraw.Draw(vel)
 for k, (naam, fr, b2, af) in enumerate(SOORTEN):
     y = 10 + k * RH; rap = open(S + b2 + '/rapport.txt').read()

@@ -106,7 +106,7 @@ def zoom(X0,Y0,X1,Y1,s):
         out.append(op(img.crop((X0,Y0,X1,Y1)),(255,255,255)).resize(((X1-X0)*s,(Y1-Y0)*s),0))
     out.append(modelcrop(X0,Y0,X1,Y1,s)); return out
 Z1=zoom(25,10,44,21,16); Z2=zoom(20,18,42,34,16)
-fase2=Image.open('../sneeuwmonster_fase2/af/sneeuwmonster2.png')
+fase2=Image.open('../sneeuwmonster_fase2/af/saunowman.png')
 rij=[('r6',r6),('ek',ek),('fase 2',fase2),('Skinguin',Image.open('../skinguin/af/skinguin.png')),('Dundragoon',Image.open('../dundragoon/af/dundragoon.png'))]
 Wd=3*512+2*20+20; Hh=24+512+30+Z1[0].height+30+Z2[0].height+30+2*(64+40)+20
 V=Image.new('RGB',(Wd,Hh),(255,255,255)); d=ImageDraw.Draw(V)

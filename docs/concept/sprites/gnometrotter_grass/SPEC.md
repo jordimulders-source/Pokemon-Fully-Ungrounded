@@ -1,3 +1,5 @@
+> **Naam: Gnometrotter (Grass)** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Gnometrotter (Grass-vorm (bos)), fase 3 van de gnome-lijn
 
 ## Jordi (letterlijk)

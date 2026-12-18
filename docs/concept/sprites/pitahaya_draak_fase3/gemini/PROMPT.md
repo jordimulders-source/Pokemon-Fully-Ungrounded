@@ -2,7 +2,7 @@
 
 Regels: `docs/lessen/GEMINI.md`. Lijn en besluiten: `docs/concept/IDEEEN.md` (Pseudo-legendary draak: pitahaya).
 Fase 1: `sprites/pitahaya_draak/af/` · Fase 2 (teju): `sprites/pitahaya_draak_fase2/af/` (model `model/model.png`, keuzes in `SPEC.md`).
-Bijlagen (Jordi zelf): fase 1-sprite (`pitahaya_draak/af/pitahaya_draak_8x.png`), fase 2-sprite (`pitahaya_draak_fase2/af/pitahaya_draak_fase2_8x.png`) en een foto van een komodovaraan.
+Bijlagen (Jordi zelf): fase 1-sprite (`pitahaya_draak/af/pitaling_8x.png`), fase 2-sprite (`pitahaya_draak_fase2/af/pitaleap_8x.png`) en een foto van een komodovaraan.
 
 ## Jordi (letterlijk)
 - 16 nov: "dan is fase 2 een teju en fase 3 mag op 2 poten staan, maar voorover leunend, komodo draak"

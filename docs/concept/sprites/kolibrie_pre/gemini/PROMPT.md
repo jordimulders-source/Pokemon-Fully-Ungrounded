@@ -1,6 +1,6 @@
 # Gemini-prompt: Hummlet opknappen (opknapronde, 19 nov)
 
-Regels: `docs/lessen/GEMINI.md`. Stand van de ronde: `../../OPKNAPRONDE_GEMINI.md`. Huidige sprite: `../af/kolibrie_pre.png`. Eindvorm Soulibri: `../../kolibrie/af/kolibrie.png` (niet als bijlage).
+Regels: `docs/lessen/GEMINI.md`. Stand van de ronde: `../../OPKNAPRONDE_GEMINI.md`. Huidige sprite: `../af/hummlet.png`. Eindvorm Soulibri: `../../kolibrie/af/soulibri.png` (niet als bijlage).
 
 ## Jordi (19 nov, letterlijk)
 - "hummlet is net niet genoeg een hummingbird chick, maar heb ik toen maar opgegeven zodat we resultaat konden boeken."

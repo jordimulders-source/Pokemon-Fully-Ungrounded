@@ -13,9 +13,9 @@ print('gewijzigd', int((a != b).sum()), '| alpha-diff', int(((b > 0) != sil).sum
 o = Image.open('af/coathief.png')
 W = Image.new('RGBA', (4 * 266 + 10, 350), (236, 236, 230, 255))
 W.alpha_composite(Image.open('silhouet/onderlaag_b1c_256.png').convert('RGBA'), (5, 5))
-W.alpha_composite(Image.open('../olinguito_v2/af/olinguito.png').convert('RGBA').resize((256, 256), Image.NEAREST), (271, 5))
+W.alpha_composite(Image.open('../olinguito_v2/af/bandolingo.png').convert('RGBA').resize((256, 256), Image.NEAREST), (271, 5))
 W.alpha_composite(o.convert('RGBA').resize((256, 256), Image.NEAREST), (537, 5))
 D = Image.new('RGBA', (256, 256), (36, 38, 52, 255)); D.alpha_composite(o.convert('RGBA').resize((256, 256), Image.NEAREST)); W.alpha_composite(D, (803, 5))
-for i, (im, bgc) in enumerate(((Image.open('../olinguito_v2/af/olinguito.png'), (236, 236, 230, 255)), (o, (236, 236, 230, 255)), (o, (36, 38, 52, 255)))):
+for i, (im, bgc) in enumerate(((Image.open('../olinguito_v2/af/bandolingo.png'), (236, 236, 230, 255)), (o, (236, 236, 230, 255)), (o, (36, 38, 52, 255)))):
     s = Image.new('RGBA', (64, 64), bgc); s.alpha_composite(im.convert('RGBA')); W.alpha_composite(s, (271 + 266 * i + 96, 275))
 W.convert('RGB').save('af/vel.png')

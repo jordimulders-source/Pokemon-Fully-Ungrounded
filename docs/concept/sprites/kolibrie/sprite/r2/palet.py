@@ -1,7 +1,7 @@
-# Gedeeld palet (index 0 transparant) = palet van af/kolibrie.png; zie NOTITIES voor wijzigingen
+# Gedeeld palet (index 0 transparant) = palet van af/soulibri.png; zie NOTITIES voor wijzigingen
 import numpy as np
 from PIL import Image
-_old=Image.open('../../af/kolibrie.png').getpalette()[:48]
+_old=Image.open('../../af/soulibri.png').getpalette()[:48]
 PAL=[tuple(_old[i*3:i*3+3]) for i in range(16)]
 # enige wijziging: index 15 (96,80,140; 18 px in de oude sprite, valt samen met 11) wordt donker blauwgroen
 # voor de schaduwkant van de schouderglans (staat zo in beide modellen; derde tint van de tealgroep)

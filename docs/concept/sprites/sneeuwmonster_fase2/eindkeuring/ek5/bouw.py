@@ -47,7 +47,7 @@ V=Image.new('RGB',(3*522+10,512+30+2*150),(255,255,255)); d=ImageDraw.Draw(V)
 for i,(n,img) in enumerate((('ek4A',ek4),('ek5',ek5),('model',None))):
     x=10+i*522; V.paste(op(img,(255,255,255)).resize((512,512),0) if img else mw.resize((512,512),Image.LANCZOS),(x,20)); d.text((x,4),n+' 8x',fill='black')
 y=540
-rij=[('ek4A',ek4),('ek5',ek5),('fase 1',Image.open('../sneeuwmonster/af/sneeuwmonster.png')),('Skinguin',Image.open('../skinguin/af/skinguin.png')),('Dundragoon',Image.open('../dundragoon/af/dundragoon.png'))]
+rij=[('ek4A',ek4),('ek5',ek5),('fase 1',Image.open('../sneeuwmonster/af/sloshie.png')),('Skinguin',Image.open('../skinguin/af/skinguin.png')),('Dundragoon',Image.open('../dundragoon/af/dundragoon.png'))]
 for j,bg in enumerate(((246,244,236),(40,44,56))):
     V.paste(Image.new('RGB',(V.width,150),bg),(0,y))
     for i,(n,img) in enumerate(rij):

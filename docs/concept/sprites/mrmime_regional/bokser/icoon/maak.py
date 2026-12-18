@@ -14,4 +14,4 @@ def kleur(x,y,v):
     # haar en schoenen blauw 9 -> 14 (front zwart/donkergrijs), lichtblauw 8 -> 1;
     # gezicht/benen roze b -> wit 3, roze schaduw a -> 2 (front (208,208,208)); rood (schouders/lijf) 6 -> 1 (front (112-144));
     return {9:14,8:1,11:3,10:2,6:1,3:3,2:2,1:1,14:14}[v]
-R.bouw('graphics/pokemon/mr_mime/icon.png','docs/concept/sprites/mrmime_regional/bokser/af/bokser.png',0,kleur,D+r,orig_pal=0)
+R.bouw('graphics/pokemon/mr_mime/icon.png','docs/concept/sprites/mrmime_regional/bokser/af/mr_mime_regional.png',0,kleur,D+r,orig_pal=0)

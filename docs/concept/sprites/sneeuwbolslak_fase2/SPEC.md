@@ -1,3 +1,5 @@
+> **Naam: Clionice** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Sneeuwbolslak fase 2 (Ice) – SPEC
 
 Lijn: sneeuwbolslak (fase 1, `sneeuwbolslak/`) → fase 2 → komeet (fase 3, Ice/Cosmic, langwerpig à la Interloper). Alle citaten en rondes: `gemini/PROMPT.md`.
@@ -24,11 +26,11 @@ Lijn: sneeuwbolslak (fase 1, `sneeuwbolslak/`) → fase 2 → komeet (fase 3, Ic
 - Jordi (tijdens r6): "kijk ook naar bolinhoud, de binnenkant is niks uit te halen momenteel"
 - Jordi: "het lijkt nu gewoon op een bevroren bol, je ziet niet meer wat er binnenin gebeurt"
 - r5–r7b: keurder → MOET-lijst → maker (r5 kleur cyaan/rood, r6 ring/aansluiting/kopschaduw, r7–r7b bolinhoud: glas met lichte rand, witte krullende storm, Y-barst als enige donkere lijn). Eindkeuring r7b PASS met 8 MOET-pixels (Claude, `sprite/eind.py`).
-- **Af: `af/sneeuwbolslak_fase2.png` + `af/sneeuwbolslak_fase2_8x.png`** (raster `sprite/maker/raster_af.txt`), op het overzichtsvel. Naam open.
+- **Af: `af/clionice.png` + `af/clionice_8x.png`** (raster `sprite/maker/raster_af.txt`), op het overzichtsvel. Naam: Clionice.
 - Jordi op het eindresultaat: "binnenkant bol is nog net niet goed genoeg, wel beter, maar mag nog meer een sneeuwstorm lijken" → r8 met twee varianten (A dichte sneeuwjacht, B plusvlokken zoals fase 1).
 - Jordi op r8 A/B (`sprite/voor_jordi_r8.png`): "hybride van a en b, vlokken met sneeuwstorm" → r8C.
-- **Af (r8C, hybride): `af/sneeuwbolslak_fase2.png` + `_8x.png`** (raster `sprite/maker/raster_af.txt` = raster_r8C).
+- **Af (r8C, hybride): `af/clionice.png` + `_8x.png`** (raster `sprite/maker/raster_af.txt` = raster_r8C).
 - Jordi op de af-versie r8C: "de mond is ook niet goed gelukt, is nu gewoon 3 pixels diagonaal op een willekeurige plek" → r9: mondlijn naar het model.
 - Jordi: "en de sneeuwvlokken zijn prima maar het is nog te weinig sneeuwstorm in de bal" → r9: plusvlokken blijven, storm sterker.
-- Jordi op mondvarianten r10: "a is wel prima" → **af = r10A** (storm r9 + mond A in d). `af/sneeuwbolslak_fase2.png` + `_8x.png`, raster `sprite/maker/raster_af.txt`.
+- Jordi op mondvarianten r10: "a is wel prima" → **af = r10A** (storm r9 + mond A in d). `af/clionice.png` + `_8x.png`, raster `sprite/maker/raster_af.txt`.
 - Strenge eindkeuring op de af-versie (`sprite/keuring/EINDKEURING_af.md`): PASS met 1 MOET-pixel, (22,39) c→a, door Claude toegepast.

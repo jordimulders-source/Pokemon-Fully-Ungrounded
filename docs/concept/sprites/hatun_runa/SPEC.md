@@ -1,6 +1,8 @@
+> **Naam: Kiskiddo** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Hatun runa (koningstiran fase 1) – SPEC
 
-Lijn: hatun runa (Normal/Flying) → awki (Fire/Flying) → Sapa Inca (Fire/Psychic, af: `../koningstiran/af/sapa_inca.png`). Zie `docs/concept/POKEMON.md` (Koningstiran-lijn). Werkwijze: **Gemini-model namaken** (`docs/lessen/SPRITE_WERKWIJZE.md`, poedelmot/poedellarve) + `docs/lessen/GEMINI.md` + `docs/lessen/SPRITE_KERN.md`.
+Lijn: hatun runa (Normal/Flying) → awki (Fire/Flying) → Sapa Inca (Fire/Psychic, af: `../koningstiran/af/sunperor.png`). Zie `docs/concept/POKEMON.md` (Koningstiran-lijn). Werkwijze: **Gemini-model namaken** (`docs/lessen/SPRITE_WERKWIJZE.md`, poedelmot/poedellarve) + `docs/lessen/GEMINI.md` + `docs/lessen/SPRITE_KERN.md`.
 
 ## Model (bevroren)
 `referenties/model_gekozen.png` = Gemini-ronde 4 (`../koningstiran/gemini/ronde4_startprompt_v3.png`). Kijkt al naar links: niet spiegelen.

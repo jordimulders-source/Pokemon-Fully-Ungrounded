@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/harpij_braviary/af/harpij.png 19x31 oy0 ox0 pal0 (pal0 zoals Braviary: kop wit 3 > 2 > 1, donker lijf 1 > 14 > 15, poten lichtblauw 12, oog oranje 7; borstschaduw 224,224,236 op 2 (keurder))
+half_icoon: docs/concept/sprites/harpij_braviary/af/harpiary.png 19x31 oy0 ox0 pal0 (pal0 zoals Braviary: kop wit 3 > 2 > 1, donker lijf 1 > 14 > 15, poten lichtblauw 12, oog oranje 7; borstschaduw 224,224,236 op 2 (keurder))

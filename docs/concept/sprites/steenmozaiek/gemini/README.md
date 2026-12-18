@@ -117,7 +117,7 @@ AVOID: a copy of the adult made smaller, chibi or buff proportions, a smooth dig
 
 ## Fase 1 (welp), prompt v3: eigen patroon (15 nov; vervangt v2)
 Jordi (15 nov, letterlijk): "Ik wil daar niet een kleinere versie van maken, hij moet er wat anders uit zien en ook een ander soort patroon hebben. Liever niet dezelfde mozaiek stijl, maar een ander leuk patroon met een idee erachter" · "het wordt een soort cub". Suggesties Claude; Jordi: "1 en 2 wil ik allebei proberen" · "ik ga niet 4 bijlagen erbij doen, gewoon alleen onze sprite".
-Beide in een **nieuw gesprek**, met als enige bijlage `../af/steenjaguar.png` (de afgemaakte sprite van fase 2).
+Beide in een **nieuw gesprek**, met als enige bijlage `../af/mosaguar.png` (de afgemaakte sprite van fase 2).
 
 ### A: ruwe luipaardjaspis (welp = het ruwe materiaal, bij de evolutie geslepen en ingelegd tot mozaïek)
 ```

@@ -2,7 +2,7 @@
 
 **Oordeel: FAIL** (dichtbij; vorm en pose kloppen, maar kleur, neus, tong, oog en korrels zijn nog niet op het niveau dat Jordi wil zien).
 
-Werkwijze: blind beoordeeld vóór het lezen van iets anders in de map (er waren geen eerdere rapporten). Vergelijkingen: sprite 8× naast het model, uitgelijnd op de bbox (model x 97–942 / y 194–942 → sprite x 7–57 / y 18–63); gezicht op 20×; 1× (3×) naast Growlithe, Vulpix, Skitty en de afgemaakte `af/steenjaguar.png`. Kleurmeting: per sprite-tint de gemiddelde modelkleur op dezelfde pixels.
+Werkwijze: blind beoordeeld vóór het lezen van iets anders in de map (er waren geen eerdere rapporten). Vergelijkingen: sprite 8× naast het model, uitgelijnd op de bbox (model x 97–942 / y 194–942 → sprite x 7–57 / y 18–63); gezicht op 20×; 1× (3×) naast Growlithe, Vulpix, Skitty en de afgemaakte `af/mosaguar.png`. Kleurmeting: per sprite-tint de gemiddelde modelkleur op dezelfde pixels.
 
 ## Hoofdvraag
 Pose, massa en silhouet zijn trouw (voeten, staart, opgeheven poot en kop liggen op de modelplek, x/y-meting klopt binnen ±1 px). De facetten (gehakte steen) zijn er en het 3D-idee is niet weg. Maar naast het model is hij duidelijk **te licht en te perzikkleurig**: het model is koel chocoladebruin, de sprite is zalm/zandbruin, en naast de volwassen vorm valt hij flets weg. Het gezicht is minder mooi dan het model (holle neus, platte tong, oog zonder onderrand). Met ±30 losse korrels leest hij op 8× rommelig. Zo zou ik hem Jordi nog niet sturen.

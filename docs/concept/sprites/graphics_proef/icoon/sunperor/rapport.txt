@@ -1,4 +1,4 @@
-front docs/concept/sprites/koningstiran/af/sapa_inca.png
+front docs/concept/sprites/koningstiran/af/sunperor.png
 fronthoogte 62 -> doelhoogte 24.3; S 0.360 (bijgestuurd x1.00)
 factoren {'kop': 1.25, 'lijf': 0.95, 'overig': 1.0}
 icoon 20x25 (onderkant y29, midden x15.5)

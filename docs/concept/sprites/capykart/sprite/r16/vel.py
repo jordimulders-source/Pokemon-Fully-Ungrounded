@@ -10,9 +10,9 @@ def op(im,k,bg=BG):
     b=Image.new('RGBA',im.size,bg+(255,)); b.alpha_composite(im); return b.convert('RGB').resize((im.size[0]*k,im.size[1]*k),Image.NEAREST)
 r16=rgba('capykart.png'); r15=rgba('../r15b/capykart_creme.png')
 kaal=rgba('../kaal.png'); kk=Image.new('RGBA',(64,64)); kk.paste(kaal,(1,64-kaal.size[1]))
-rij1=[r16,r15,kk,rgba(S+'viscacha/af/viscacha.png'),rgba(S+'skinguin/af/skinguin.png')]
+rij1=[r16,r15,kk,rgba(S+'viscacha/af/zapacha.png'),rgba(S+'skinguin/af/skinguin.png')]
 lab1=['r16','r15b','model (kale reductie)','viscacha (Zapacha)','skinguin']
-kop16=r16.crop((12,8,44,36)); rat=rgba(G+'raticate/anim_front.png',(4,18,36,46)); vis=rgba(S+'viscacha/af/viscacha.png',(2,12,34,40))
+kop16=r16.crop((12,8,44,36)); rat=rgba(G+'raticate/anim_front.png',(4,18,36,46)); vis=rgba(S+'viscacha/af/zapacha.png',(2,12,34,40))
 tor=r16.crop((42,0,64,34)); pory=rgba(G+'porygon/anim_front.png',(8,16,52,50))
 W=5*512+6*8; H=40+512+40+max(28*12,34*12)+40+140
 V=Image.new('RGB',(W,H),(40,40,48)); d=ImageDraw.Draw(V)

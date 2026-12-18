@@ -17,7 +17,7 @@ Reproduceren: `python3 maak_r7.py -v` (edits als data, met reden; controleert si
 | 9 | b | (180,179,191) | (184,184,196) | huid licht |
 | 10 | h | (209,206,219) | (220,220,230) | huid hooglicht |
 | 8, 11 | m, I | ongebruikt | | blijven in het palet zodat de indexen gelijk blijven aan r2–r6 |
-A = modeltonen (gemeten onder elke index, mediaan klopt binnen ±5). B = huidreeks van `../../kadabra_regional/af/kadabra_charlatan.png`; platen en zwart gelijk aan A.
+A = modeltonen (gemeten onder elke index, mediaan klopt binnen ±5). B = huidreeks van `../../kadabra_regional/af/kadabra_regional.png`; platen en zwart gelijk aan A.
 
 ## Gewijzigde pixels (37, identiek in A en B)
 | pixel | oud → nieuw | reden |

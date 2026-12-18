@@ -3,7 +3,7 @@
 #  1 lijnkleur: zwart binnenin -> donkerste eigen tint (rood 2 / groen 6); buitenlijn zwart alleen waar de achtergrond rechts/onder ligt,
 #    aan de lichtkant (achtergrond links/boven) de eigen lijntint (selout). Vlakpixels op de buitenrand met een binnenbuur worden lijn
 #    (zwart/selout volgens dezelfde regel); dunne delen (geen binnenbuur) blijven zoals de reductie.
-#  2 ogen: het fase 1-oog (guarana/af/guarana.png y16-23 x16-22, Weepinbell-patroon) op de oogplekken van het model, pupil op de kijkkant.
+#  2 ogen: het fase 1-oog (guarana/af/guaraneye.png y16-23 x16-22, Weepinbell-patroon) op de oogplekken van het model, pupil op de kijkkant.
 import sys, os, numpy as np; sys.path.insert(0,'sprite_r3')
 ZW=os.environ.get('ZWARTRAND')=='1'; UIT='sprite_r3/guarana2_r3_'+('B' if ZW else 'A')+'.png'
 from gemeen2 import *; import kaal
@@ -74,7 +74,7 @@ for Y in range(64):
                 if LD[Y,X]>=LD[Y2,X2]: o[Y,X]=2
                 else: o[Y2,X2]=2
 stap('vruchtgrenzen',v,o)
-# --- 2. ogen: fase 1-oog (guarana/af/guarana.png, x16-22 y17-23) 1-op-1; O = lijnrood 2 (lichtkant), K = zwart, W = oogwit 10 ---
+# --- 2. ogen: fase 1-oog (guarana/af/guaraneye.png, x16-22 y17-23) 1-op-1; O = lijnrood 2 (lichtkant), K = zwart, W = oogwit 10 ---
 FASE1=['..OOO..','.OWWWK.','OWWWWWK','OWKKWWK','OWKKWWK','.KWWWK.','..KKK..']   # pupil links-onder (zoals fase 1)
 # Oogplekken afgelezen op het natieve model met het spriteraster erover (rooster.py; positie = linkerbovenhoek van de oogrand in het model).
 # Maat per oog = de maat in het model. Grote ogen (model 7x6 incl. rand) = het fase 1-oog min één pupilrij (pupil 2x2 blijft);

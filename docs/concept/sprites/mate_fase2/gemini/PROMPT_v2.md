@@ -1,6 +1,6 @@
 # Gemini-prompt: mate-lijn fase 2 (kano), v2 (16 nov)
 
-Nieuw gesprek (Gemini verbetert slecht). Bijlagen: `../../mate/af/mate_8x.png` (fase 1) en `r1/gemini_r1.png` (concept). Optioneel: een foto van een echte bombilla (lepelvormig zeefje onderaan, gebogen mondstuk).
+Nieuw gesprek (Gemini verbetert slecht). Bijlagen: `../../mate/af/sipmate_8x.png` (fase 1) en `r1/gemini_r1.png` (concept). Optioneel: een foto van een echte bombilla (lepelvormig zeefje onderaan, gebogen mondstuk).
 
 ## Jordi over r1 (letterlijk, 16 nov)
 "conceptueel klopt die, maar dit is geen pokemon sprite. de kano heeft ook niks meer weg van de kalebas, de roeispanen moeten echt bombillos zijn"

@@ -27,7 +27,7 @@ def vel(versie, out, kopschaal=1.3):
     for n in refs:
         r=sil_of(R+f'graphics/pokemon/{n}/anim_front.png')
         V.paste(render(r,2),(x,340)); d.text((x,470),f'{n} {r.sum()}',fill=0); x+=130
-    kol=sil_of(R+'docs/concept/sprites/kolibrie/af/kolibrie.png',False)
+    kol=sil_of(R+'docs/concept/sprites/kolibrie/af/soulibri.png',False)
     V.paste(render(kol,1),(580,120)); d.text((580,186),'eindvorm 1x',fill=0)
     V.save(out)
 if __name__=='__main__': vel('v1','vel_v1.png')

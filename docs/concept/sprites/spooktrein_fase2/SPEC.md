@@ -1,3 +1,5 @@
+> **Naam: Wagogogon** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Spooktrein fase 2 (Steel/Ghost), frontsprite
 
 Model: `model/model_r5.png` (= `../spooktrein_fase1_2/gemini/r5/fase2_v6.png`, prompt v6). Lijn, besluiten en alle citaten: `../spooktrein_fase1_2/SPEC.md`; rondes en prompts: `../spooktrein_fase1_2/gemini/`.

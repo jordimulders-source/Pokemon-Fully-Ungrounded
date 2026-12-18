@@ -1,2 +1,61 @@
 gumfish ANIM_V_SQUISH_AND_BOUNCE
 hexpress ANIM_V_SHAKE_H_SLIDE
+sunperor ANIM_V_SLIDE
+palpaca ANIM_V_SLIDE
+llamauler ANIM_V_SLIDE
+cholucha ANIM_V_SLIDE
+bandolingo ANIM_V_SLIDE
+coathief ANIM_V_SLIDE
+nocticue ANIM_V_SLIDE
+moonkey ANIM_V_SLIDE
+hummlet ANIM_V_SLIDE
+picaraio ANIM_V_SLIDE_WOBBLE
+lanymph ANIM_V_SLIDE
+chiselcub ANIM_V_SLIDE
+mosaguar ANIM_V_SLIDE
+kiskiddo ANIM_V_SLIDE
+princadee ANIM_V_SLIDE
+vigiloot ANIM_V_SLIDE
+pitaling ANIM_V_SLIDE
+pitaleap ANIM_V_SLIDE
+pitarex ANIM_V_SLIDE
+gnometrotter_ice ANIM_V_SLIDE
+gnometrotter_grass ANIM_V_SLIDE
+gnometrotter_rock ANIM_V_SLIDE
+impyre ANIM_V_JUMPS_SMALL
+blasphlamous ANIM_V_SLIDE_SLOW
+capybarrel ANIM_V_SLIDE
+hornlet ANIM_V_SLIDE
+impalar ANIM_V_SLIDE
+kudoro ANIM_V_SLIDE
+yetitowel ANIM_V_SLIDE
+stinkling ANIM_V_SLIDE
+hoatoxin ANIM_V_SLIDE
+skinguin ANIM_V_SLIDE
+ludicolo_gaucho ANIM_V_SLIDE
+bibuilder ANIM_V_SLIDE
+alphyena ANIM_V_SLIDE
+silicobra_regional ANIM_V_SLIDE
+krickestro ANIM_V_SLIDE
+salticonda ANIM_V_SLIDE
+poliwhirl_regional ANIM_V_SLIDE
+poliwrath_regional ANIM_V_SLIDE
+poliwag_regional ANIM_V_SQUISH_AND_BOUNCE
+abra_regional ANIM_V_SLIDE
+kadabra_regional ANIM_V_SLIDE
+rufflet_regional ANIM_V_SLIDE
+harpiary ANIM_V_SLIDE
+oricorio_tango ANIM_V_SLIDE
+oricorio_samba ANIM_V_SLIDE
+lombre_gaucho ANIM_V_SLIDE frametabel: FRAME(0,6) FRAME(1,10) FRAME(0,6) FRAME(1,10) FRAME(0,1) (Jordi: 2 keer vuisten tegen elkaar)
+mr_mime_regional ANIM_V_SLIDE
+mr_prime ANIM_V_SLIDE
+jynx_regional ANIM_V_SLIDE
+hitmonchan_regional EIGEN (gekozen, Jordi 18 dec "Hitmonchan met sneeuwvlokken"): shoryuken, draait om de lengteas, omhoog tot deels uit beeld, met sneeuwvlokken; hitmonchan_regional_shoryuken_vlokken.gif
+kunturay EIGEN (gekozen, Jordi 18 dec "Achter met waggel"): rood daarna goud gloeien (GlowColor 2x) + rode cirkel met gouden rand die vanuit het midden groeit ACHTER de vogel (zonneflits), met waggel ANIM_H_SLIDE_WOBBLE; kunturay_zon_achter_waggel.gif
+kunturay RUG (Jordi 18 dec, legendaries uitzondering): ook rood daarna goud gloeien + zonneflits
+pumakay EIGEN (goedgekeurd, Jordi 18 dec): groene daarna paarse gloed + rondvliegende blaadjes; legendaries/pumakay_legend.gif
+yakuray EIGEN (goedgekeurd, Jordi 18 dec): blauwe daarna grijze gloed met schudden ("Yakuray mag ook schudden"), daarna dikke grijze mist over het hele lijf ("De mist bedekt heel het lichaam en dikker"); frame 2 misschien later anders (Jordi); legendaries/yakuray_legend.gif
+mamallpa EIGEN (goedgekeurd, Jordi 18 dec "1 en 2 samen"): gloed goud, groen, blauw (de kleuren van het trio); bij de laatste trilt de grond en schieten sprieten en bloempjes op rond de voeten; legendaries/mamallpa_legend.gif
+alakazam_regional ANIM_V_SLIDE
+oricorio_cumbia ANIM_V_SLIDE

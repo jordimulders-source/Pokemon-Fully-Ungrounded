@@ -185,7 +185,7 @@ def lijn():
     set_palet('fluweel (als eindvorm)')
     img, a = view(kuiken(**VARIANTEN['B']), YAW)
     bb = Image.fromarray((a * 255).astype(np.uint8)).resize(img.size).getbbox(); img = img.crop(bb)
-    eind = Image.open(os.path.join(HERE, '../../kolibrie/af/kolibrie.png')).convert('RGBA'); eind = eind.crop(eind.getbbox())
+    eind = Image.open(os.path.join(HERE, '../../kolibrie/af/soulibri.png')).convert('RGBA'); eind = eind.crop(eind.getbbox())
     k = 4.0   # sprites op 4x; pre-evo hoogte uit het silhouet v3A (36 px) op dezelfde schaal
     eind = eind.resize((eind.width * 4, eind.height * 4), Image.NEAREST)
     h = 36 * 4 * 0.9; img = img.resize((int(img.width * h / img.height), int(h)), Image.LANCZOS)

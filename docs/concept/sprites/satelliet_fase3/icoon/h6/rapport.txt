@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/satelliet_fase3/af/ruimtestation.png 31x23 oy1 ox1 pal2 (pal2: wit 3, lila schaduw 12, paarse ring 11, blauwe panelen 4, oog 5, lijnen 15/14)
+half_icoon: docs/concept/sprites/satelliet_fase3/af/cosmodome.png 31x23 oy1 ox1 pal2 (pal2: wit 3, lila schaduw 12, paarse ring 11, blauwe panelen 4, oog 5, lijnen 15/14)

@@ -27,7 +27,7 @@ y=14+512+30
 WIT=(255,255,255); DONK=(40,48,56)
 for bg,lab in ((WIT,'wit'),(DONK,'donker')):
     ims=[rgb(r7,bg),rgb(r6,bg),m,g3('starmie',bg),png(R+'staryu_regional/staryu/af/staryu_regional.png',bg)]+\
-        [png(R+f,bg) for f in ('skinguin/af/skinguin.png','dundragoon/af/dundragoon.png','viscacha/af/viscacha.png','awki/af/awki.png')]
+        [png(R+f,bg) for f in ('skinguin/af/skinguin.png','dundragoon/af/dundragoon.png','viscacha/af/zapacha.png','awki/af/princadee.png')]
     for i,im in enumerate(ims):
         v.paste(Image.new('RGB',(136,140),bg),(i*136,y)); v.paste(im.resize((128,128),Image.NEAREST),(i*136+4,y+6))
     y+=140

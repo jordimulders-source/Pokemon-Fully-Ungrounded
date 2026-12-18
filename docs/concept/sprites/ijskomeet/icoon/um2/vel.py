@@ -11,7 +11,7 @@ def rgba(pad, box):
     if m is not None:
         import numpy as np; mk = Image.fromarray(((np.array(m.crop(box)) > 0) * 255).astype('uint8'), 'L'); a.putalpha(mk)
     return a
-fr = Image.open(D + 'af/ijskomeet.png').convert('RGBA')
+fr = Image.open(D + 'af/cryomet.png').convert('RGBA')
 u1 = rgba(D + 'icoon/um1/icon.png', (0, 0, 32, 64)); u2 = rgba(D + 'icoon/um2/icon.png', (0, 0, 32, 64))
 tegels = [('front', fr.resize((256, 256), 0)), ('um1', u1.crop((0, 0, 32, 32)).resize((256, 256), 0)),
           ('afgewerkt frame 1', u2.crop((0, 0, 32, 32)).resize((256, 256), 0)), ('afgewerkt frame 2', u2.crop((0, 32, 32, 64)).resize((256, 256), 0))]

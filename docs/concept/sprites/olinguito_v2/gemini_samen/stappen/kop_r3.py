@@ -1,7 +1,7 @@
-# ronde 3: oude kop (af/olinguito.png) 1-op-1 op r2-lijf, verschuiving +2,+3 (oog op oog)
+# ronde 3: oude kop (af/bandolingo.png) 1-op-1 op r2-lijf, verschuiving +2,+3 (oog op oog)
 import numpy as np
 from PIL import Image
-old=np.array(Image.open('/home/user/Pokemon-Fully-Ungrounded/docs/concept/sprites/olinguito_v2/af/olinguito.png'))
+old=np.array(Image.open('/home/user/Pokemon-Fully-Ungrounded/docs/concept/sprites/olinguito_v2/af/bandolingo.png'))
 g=[list(l.rstrip('\n')) for l in open('raster_r2.txt')]
 hb={**{y:32 for y in range(20,38)},38:30,39:30,40:29,41:28,42:27,43:24,44:21,45:17}
 was=set()

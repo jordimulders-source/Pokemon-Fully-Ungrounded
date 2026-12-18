@@ -5,7 +5,7 @@ sys.path.insert(0,os.path.dirname(__file__)); from ow_pal import *
 R=os.path.abspath(os.path.join(os.path.dirname(__file__),'../../../../../..'))
 BG=(200,220,200)
 out_p=sys.argv[1]; ras=[parse(open(p).read()) for p in sys.argv[2:]]
-f,_=front_rgba(R+'/docs/concept/sprites/viscacha/af/viscacha.png',R+'/docs/concept/sprites/viscacha/af/normal.pal')
+f,_=front_rgba(R+'/docs/concept/sprites/viscacha/af/zapacha.png',R+'/docs/concept/sprites/viscacha/af/normal.pal')
 tiles=[f.resize((192,192),Image.NEAREST)]
 for a in ras: tiles.append(rgba(a).resize((256,256),Image.NEAREST))
 for a in ras: tiles.append(rgba(a).resize((32,32),Image.NEAREST))

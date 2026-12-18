@@ -1,5 +1,5 @@
 # Icoon Hoatoxin (hoatzin fase 2) (17 dec, gesprek 9)
-- Route: front als model (ICOON_WERKWIJZE §0 nr. 28/32). Model = `hoatzin/af/hoatzin_fase2.png`.
+- Route: front als model (ICOON_WERKWIJZE §0 nr. 28/32). Model = `hoatzin/af/hoatoxin.png`.
 - Onmisbare kenmerken (SPEC/front): zwartig blauwgrijze vogel, kop = pestmasker met lange snavel; rood oog in blauwe gezichtshuid ("Belangrijk is het rode oog"); kuif en veerpunten geelgroen (zuur); één vleugel aanvallend gespreid.
 - Gezichtstabel: oog `meest` [18,14,21,17] (rood oog met zwarte spleet; Murkrow-icoon: rood oog als kleur); blauwe huid via gewone reductie; geen mond.
 - Wegvallen: niets bewust.

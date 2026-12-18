@@ -1,4 +1,4 @@
-vlak_naar_icoon: model docs/concept/sprites/satelliet_fase3/af/ruimtestation.png, 28x21, pal2 (pal2: blauw 4/5 + paars, zelfde palet als de lijn)
+vlak_naar_icoon: model docs/concept/sprites/satelliet_fase3/af/cosmodome.png, 28x21, pal2 (pal2: blauw 4/5 + paars, zelfde palet als de lijn)
 palet pal2; fout per palet: pal0=0.0 pal1=0.0 pal2=0.0 pal3=0.0 pal4=0.0 pal5=0.0
     248,248,252 ( 21 px) -> vast       idx  3 255,255,255
     206,198,228 ( 38 px) -> vast       idx 12 197,164,205

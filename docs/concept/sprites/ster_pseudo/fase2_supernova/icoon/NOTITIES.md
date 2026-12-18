@@ -1,5 +1,5 @@
 # Icoon Supernyx (ster-pseudo fase 2) (17 dec)
-- Route: front als model (§0 nr. 28/32). Model = `fase2_supernova/af/supernova.png`.
+- Route: front als model (§0 nr. 28/32). Model = `fase2_supernova/af/supernyx.png`.
 - Onmisbare kenmerken (SPEC/front): paarse wyvern met bolle romp, gloeiende kern in het midden (witgeel > oranje > rood), spitse vleugels met rode onderrand en losse scherven aan de punt, staart omhoog; witgele ogen zonder pupil, oranje mondlijn.
 - Gezichtstabel: oog `licht` [20,29,23,32] (voorste oog), oog `licht` [15,29,16,31] (achterste oog, klein); mond (oranje lijn) geen vak: gewone reductie (een `donker`-vak zou er een donkerrode streep van maken).
 - Wegvallen: de losse scherven naast de vleugels vallen deels in losse pixels.

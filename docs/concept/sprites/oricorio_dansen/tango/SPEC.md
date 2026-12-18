@@ -1,3 +1,5 @@
+> **Naam: Oricorio (tango)** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Oricorio Tango (Dark/Flying) – frontsprite
 
 Model: `model/gemini_r7.png` (Gemini r7, 21 nov; vervangt r5). Prompt: `../gemini/PROMPT_tango.md` (r7). Oude sprite-rondes r1–r4 (op model r5) zijn naslag.

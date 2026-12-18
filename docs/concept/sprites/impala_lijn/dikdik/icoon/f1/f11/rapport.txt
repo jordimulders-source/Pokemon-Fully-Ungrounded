@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/impala_lijn/dikdik/af/dikdik.png 22x26 oy1 ox1 pal5 (pal5: bruin lijf 7/6/14 (hoofdkleur), crème oogring/buik 3, snuit grijsbruin 1/14, speerpunten grijs 1/14)
+half_icoon: docs/concept/sprites/impala_lijn/dikdik/af/hornlet.png 22x26 oy1 ox1 pal5 (pal5: bruin lijf 7/6/14 (hoofdkleur), crème oogring/buik 3, snuit grijsbruin 1/14, speerpunten grijs 1/14)

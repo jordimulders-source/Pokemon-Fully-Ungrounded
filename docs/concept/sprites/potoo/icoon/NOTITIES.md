@@ -9,7 +9,7 @@ Af: `af/icon.png` (32×64, 2 frames, modus P, index 0 transparant), `af/icon_8x.
 - Eigen cijfer: 6.
 
 ## 17 dec: front als model (§0 nr. 33–34), stap 1
-- Route: front `potoo/af/potoo.png` (wachtrij: kijkhoek rechtop; front eerst, §2/§0 nr. 33). Oude route2-poging hierboven is vervallen.
+- Route: front `potoo/af/bootoo.png` (wachtrij: kijkhoek rechtop; front eerst, §2/§0 nr. 33). Oude route2-poging hierboven is vervallen.
 - Onmisbaar (SPEC): grote ronde kop met enorm zwart kraaloog; blauwpaarse vlek opzij van de kop; licht grijswit lijf met gespikkeld schorspatroon; rechtop, peervormig, lange vleugels/staart omlaag.
 - Gezichtstabel: oog = zwart met donkergrijze glans (52,50,70), vak [29,4,38,13] `glans`; snavel/bekspleet als zwarte lijn onder het oog, vak [28,13,36,17] `donker` (laatste).
 - Valt weg: pootjes op de tak (onderaan), snorveertjes.

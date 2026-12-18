@@ -23,7 +23,7 @@ for i,(n,f) in enumerate(V):
 y=20+512+40; d.text((4,y-14),'kop 12x: A (boog naar oorbasis) | B (boog om het oog) | foto',fill='black')
 o.paste(png('welp_c4_A.png').crop(kb).resize((kw,kh),Image.NEAREST),(0,y)); o.paste(png('welp_c4_B.png').crop(kb).resize((kw,kh),Image.NEAREST),(kw+10,y)); o.paste(foto,(2*kw+20,y))
 y+=kh+40; d.text((4,y-14),'3x en 1x',fill='black')
-rij=[png(f) for _,f in V]+[gba('growlithe'),gba('regirock'),png('../../af/steenjaguar.png')]
+rij=[png(f) for _,f in V]+[gba('growlithe'),gba('regirock'),png('../../af/mosaguar.png')]
 for i,m in enumerate(rij):
     o.paste(m.resize((192,192),Image.NEAREST),(i*200,y)); o.paste(m,(i*200+64,y+192+10))
 y+=192+10+64+40; d.text((4,y-14),'lichtcheck (lijn / schaduw 3 / midden 4 / licht 5+): A, B, A grijs',fill='black')

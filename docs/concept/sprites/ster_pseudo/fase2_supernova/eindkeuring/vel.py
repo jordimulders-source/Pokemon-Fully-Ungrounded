@@ -19,7 +19,7 @@ for i,(im,t) in enumerate([(r3,'r3'),(e1,'ek1'),(None,'model')]):
     if im: b=im.resize((512,512),Image.NEAREST); top.paste(b,(x,24),b)
     else: top.paste(mc,(x,24))
     d.text((x+4,6),t,fill=(0,0,0))
-refs=[r3,e1,e1d,own(R+'docs/concept/sprites/dundragoon/af/dundragoon.png'),own(R+'docs/concept/sprites/awki/af/awki.png'),gba('salamence')]
+refs=[r3,e1,e1d,own(R+'docs/concept/sprites/dundragoon/af/dundragoon.png'),own(R+'docs/concept/sprites/awki/af/princadee.png'),gba('salamence')]
 nm=['r3','ek1','ek1_donker','Dundragoon','Princadee','Salamence']
 rij=Image.new('RGB',(W,2*(128+40)),(230,230,230)); d2=ImageDraw.Draw(rij)
 for r,bg in enumerate([(232,232,232),(36,36,44)]):

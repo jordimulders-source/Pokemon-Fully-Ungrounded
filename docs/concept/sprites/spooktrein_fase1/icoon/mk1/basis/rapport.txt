@@ -1,4 +1,4 @@
-Scrapstack: icoon uit de front docs/concept/sprites/spooktrein_fase1/af/spooktrein_fase1.png
+Scrapstack: icoon uit de front docs/concept/sprites/spooktrein_fase1/af/scrapstack.png
 Script: docs/concept/sprites/icoon_pijplijn/onderzoek_um1.py (onderzoek, geen productie). Niets getekend, geen Gemini.
 Kop-lens m 1.5 op [22, 25, 6] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 25x22, doel 21
 Palet pal5: pal5 (zelfde als Hexpress, spooktrein-lijn): hoofdkleur roestbruin 6/7 + grijs staal 1/2, oog wit

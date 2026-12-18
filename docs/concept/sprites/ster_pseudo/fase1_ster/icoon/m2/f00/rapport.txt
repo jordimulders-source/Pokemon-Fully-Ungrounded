@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/ster_pseudo/fase1_ster/af/ster.png 20x18 oy0 ox0 pal2 (pal2: kop/poten koningsblauw 5/4 + lijn 15, buik wit 3 met schaduw 2)
+half_icoon: docs/concept/sprites/ster_pseudo/fase1_ster/af/stellet.png 20x18 oy0 ox0 pal2 (pal2: kop/poten koningsblauw 5/4 + lijn 15, buik wit 3 met schaduw 2)

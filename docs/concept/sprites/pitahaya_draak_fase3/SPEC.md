@@ -1,4 +1,6 @@
-# Pitahaya-draak fase 3 (komododraak; werknaam open), frontsprite naar Gemini-model
+> **Naam: Pitarex** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
+# Pitahaya-draak fase 3 (komododraak; Naam: Pitarex), frontsprite naar Gemini-model
 
 - Lijn: pitahayahoofd met cactusrank-lijf (fase 1, `../pitahaya_draak/af/`) → teju (fase 2, `../pitahaya_draak_fase2/af/`) → **komododraak (deze)**. Pseudo-legendary eindvorm, waarschijnlijk Grass/Dragon.
 - **Model (bevroren ontwerp):** `model/model.png` (= `gemini/r4a_tong.png`, met tong). Zonder tong: `model/model_zonder_tong.png` (= `gemini/r4b_zonder_tong.png`, verder pixel-gelijk). Kijkt al naar links, niet spiegelen. Prompts: `gemini/PROMPT.md` v1–v4.
@@ -16,7 +18,7 @@
 - Over de sprite (17 nov): "Maak nog een extra versie ernaast waar de buik de kleur krijgt van het vruchtvlees. Dus wit met zwarte spikkels" → variant `_buik` (op de versie met tong).
 
 ## Af (18 nov), ronde 6
-- `af/pitahaya_draak_fase3.png` (A, met tong), `_zonder_tong.png` (B), `_buik.png` (C: buik in vruchtvlees wit met pitjes, op A); elk ook `_8x`; samen `af/keuze_8x.png`. Keuze A/B/C aan Jordi.
+- `af/pitarex.png` (A, met tong), `_zonder_tong.png` (B), `_buik.png` (C: buik in vruchtvlees wit met pitjes, op A); elk ook `_8x`; samen `af/keuze_8x.png`. Keuze A/B/C aan Jordi.
 - Rondes in `sprite_r1/`–`sprite_r6/` (3 makers; keurder na r4: arm/keel FAIL; keurder + Dragonfly Cave na r5: A en B PASS, C 3 technische punten → r6 gerepareerd). Palet = teju (fase 2). 61×50 px.
 - Buikzone door de maker vastgesteld (model heeft geen buikkleur); keurder ter info: leest op 1× ook als witte bef/sjerp omdat de nabije arm de onderbuik bedekt.
 
@@ -27,7 +29,7 @@
 - Jordi (18 nov): "degene aan het uiteinde is te groot en aan de beenzijde zijn ze verdwenen" (rafels knots)
 
 ## Af (18 nov), ronde 9
-- `af/pitahaya_draak_fase3.png` (+ `_8x`) = r9: buik vruchtvlees, zonder tong; lijn achterpoot/staart, contrast op Sceptile-niveau, rafels knots naar het model. Keurder r8 FAIL (klein) → r9 PASS. Vergelijking `af/af_vs_r6_8x.png`; de drie r6-versies in `af/oud_r6/`.
+- `af/pitarex.png` (+ `_8x`) = r9: buik vruchtvlees, zonder tong; lijn achterpoot/staart, contrast op Sceptile-niveau, rafels knots naar het model. Keurder r8 FAIL (klein) → r9 PASS. Vergelijking `af/af_vs_r6_8x.png`; de drie r6-versies in `af/oud_r6/`.
 - Ter info (keurder, optioneel): verre achterbeen staat twee tintstappen onder de verre arm (Gen 3-norm één stap).
 
 ## Jordi (18 nov), reactie op r9
@@ -39,6 +41,6 @@
 - Jordi (18 nov) over r13: "F is juist weer helemaal fout, welke vind jij het best consistent qua schaduw" → Claude: G (schaduw alleen onder de bovenkaak en achterin, ondertanden in schaduw van de onderlip zoals het model). G gaat naar de eindkeuring.
 
 ## Af (18 nov), ronde 14
-- `af/pitahaya_draak_fase3.png` (+ `_8x`) = r14 = r13 G + 7 px van de eindkeuring (schaduw achterin de bek, banding staartlus, knots rechtsonder donkerst, rafels lichtkant). Vergelijking `af/af_vs_r9_8x.png`; r9 in `af/oud_r9/`.
+- `af/pitarex.png` (+ `_8x`) = r14 = r13 G + 7 px van de eindkeuring (schaduw achterin de bek, banding staartlus, knots rechtsonder donkerst, rafels lichtkant). Vergelijking `af/af_vs_r9_8x.png`; r9 in `af/oud_r9/`.
 - Kaak buiten de bek: Jordi (18 nov) "de kaak is nu goed door beter kleurgebruik" → geen open punt meer.
 - Jordi (18 nov): "de stippen op de buik waren eerst beter, kopieer de buik van eerder en dan is die klaar" → r15 = r14 + buikpitjes van r10A (17 px, `sprite_r15/maak_r15.py`). **Af.**

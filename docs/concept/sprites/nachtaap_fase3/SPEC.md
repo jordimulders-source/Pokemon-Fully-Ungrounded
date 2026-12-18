@@ -1,6 +1,8 @@
+> **Naam: Curiqui** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Nachtaap fase 3 (Psychic-starter, eindvorm): SPEC
 
-Werkwijze: `docs/lessen/SPRITE_WERKWIJZE.md`. Opdrachten aan agents altijd met `SPRITE_NORM.md` + `SPRITE_OPDRACHT.md` + deze SPEC. Vorige fasen: `../nachtaap/ronde12/variant_spiraal/anim_front.png` (fase 1), `../nachtaap_evo/af/nachtaap_evo.png` (fase 2, SPEC in `../nachtaap_evo/SPEC.md`).
+Werkwijze: `docs/lessen/SPRITE_WERKWIJZE.md`. Opdrachten aan agents altijd met `SPRITE_NORM.md` + `SPRITE_OPDRACHT.md` + deze SPEC. Vorige fasen: `../nachtaap/ronde12/variant_spiraal/anim_front.png` (fase 1), `../nachtaap_evo/af/moonkey.png` (fase 2, SPEC in `../nachtaap_evo/SPEC.md`).
 
 ## Lijn (uit `docs/concept/POKEMON.md`)
 - Tarsier-achtige baby → nachtaap (nachtwaker met maangezicht) → **muriqui** met de grote ogen van de eerdere fasen. Lijkt gevaarlijk, maar is zachtaardig en een healer. Healer-outfit (kallawaya/yatiri) uit de anatomie, geen Inca-god; subtiel zilveren maanmotief (Mama Killa). Volle Nazca-spiraal in de staart.
@@ -145,7 +147,7 @@ Jordi 5 nov: "de bladeren moeten helemaal weg uit het ontwerp" · "zijn dit ding
 - Jordi's krabbel (`referenties/jordi_krabbel_rugbanden.png`, drie gebogen ')'-banden midden op de romp): "wat dacht je van zoiets maar dan wat netter en met goede shading" → ronde 5 (`rugpatroon/ronde5/`) trok de krabbel letterlijk over; Jordi: "mijn krabbel is dus niet perfect he, het is een krabbel".
 - Rugpatroon ronde 6 (`rugpatroon/ronde6/`): krabbel als richting. Eén vaste bandvorm (11 rijen, 3 px midden, smal aan de uiteinden, ronde ')'), drie keer op gelijke afstand (x23/29/35, top y32/31/30, mee met de rug omhoog). Shading per rij: wit links (bovenste 60%), lichtblauw midden, grijsblauw rechts en onderaan.
 - Jordi: "de strepen mogen een klein beetje counterclockwise draaien, probeer verschillende standen en laat mij keuren" → `rugpatroon/ronde7/` A 0° (ronde 6), B 8°, C 15°, D 22° (30° gaf trappetjes).
-- Jordi: "D" → `af/nachtaap_fase3.png` = `rugpatroon/ronde7/stand_D.png`. Eindkeuring (`af/EINDKEURING.md`): GOED, geen harde fouten.
+- Jordi: "D" → `af/curiqui.png` = `rugpatroon/ronde7/stand_D.png`. Eindkeuring (`af/EINDKEURING.md`): GOED, geen harde fouten.
 - Jordi: "kijk vooral ook naar het linkeroog nog" → linkeroog (x5–6, y37–38) mist de glans van het rechteroog en heeft het donkerste teal linksboven, leest dof. Opties `af/oog/` A (glans linksboven, advies), B (glans + 1 px breder), C (glans naar de neus).
 - Eindkeurder na Jordi's aanvulling: TERUG op 2 px linkeroog (geen glans, iris donker links i.p.v. boven) → optie D in `af/oog/` (F C / B A).
 - Jordi: "D uiteraard, maar stop aub met dingen als B voorstellen, dat kan echt niet" → oog D in `af/`; frontsprite af. Nog te doen: frame 2, rug, icoon, shiny, naam/data.
@@ -153,6 +155,6 @@ Jordi 5 nov: "de bladeren moeten helemaal weg uit het ontwerp" · "zijn dit ding
 ## Gemini-herontwerp (8 nov)
 - Jordi: "de muriqui sprite vind ik toch nog wel slordig, dat zouden we gemini nog beter kunnen doen" (letterlijk + uitwerking in `gemini/PROMPT_MURIQUI.md`): concept en model blijven; pose natuurlijker (aansluiting lijf/benen/armen), healerhand, Nazca-spiraalstaart, **de staart houdt een takje met Andes-healingbladeren vast** (bladeren terug). Prompt + bijlage `gemini/bijlage1_huidige_sprite_8x.png`; wacht op Jordi's Gemini-resultaat.
 - **Gemini ronde 4 gekozen** (`gemini/gekozen_r4.png`, Jordi letterlijk in `gemini/PROMPT_MURIQUI.md`): sprite volledig overnemen; alleen ogen neutraler ("wat te vrolijk") en rugpatroon: 3 bogen van het Gemini-type, ongeveer als het origineel (`af/`), meeschalend met de rugvorm. Werk in `gemini_sprite/`.
-- **Af (8 nov):** Gemini-versie met ogen O3 (Absol), rugbogen R2 (langs de romp-as) en Gen 3-lichtronde → `af/nachtaap_fase3.png`; oude versie in `af/oud_voor_gemini/`.
+- **Af (8 nov):** Gemini-versie met ogen O3 (Absol), rugbogen R2 (langs de romp-as) en Gen 3-lichtronde → `af/curiqui.png`; oude versie in `af/oud_voor_gemini/`.
 - **Definitief (8 nov):** ogen van de oude sprite 1-op-1 (`gemini_sprite/r9/V1.png`) i.p.v. O3; Jordi: "wordt dit het ontwerp".
 - Healerhand: hoek rechtsonder rond (r10 optie A, Jordi 8 nov).

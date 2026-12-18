@@ -1,7 +1,7 @@
 # Gemini-prompt: viscacha, overworldsprite (18 nov)
 
 Jordi: "dan moeten we alleen nog naar de overworld sprite kijken, laten we dat ook nog met Gemini proberen eerst". Eisen: `../../rug_icoon_studie/STUDIE.md` §1 en §3 (Overworld): HGSS-stijl zoals alle bestaande overworldsprites in de game; 32×32 per frame; drie aanzichten (naar beneden = recht van voren, naar boven = recht van achteren, naar links = profiel), elk stilstaan + lopen; figuur ±20 px hoog (front 49 → ±0,43×), onderkant y 29; eigen palet (≤15 kleuren + transparant).
-Nieuw gesprek, alleen bijlage `../af/viscacha_8x.png` (geen voorbeeld: bij rug en icoon werkten voorbeelden tegen). Eerst alleen de drie stilstaande aanzichten; loopframes daarna.
+Nieuw gesprek, alleen bijlage `../af/zapacha_8x.png` (geen voorbeeld: bij rug en icoon werkten voorbeelden tegen). Eerst alleen de drie stilstaande aanzichten; loopframes daarna.
 
 ## Prompt r1
 > This is a Pokémon battle sprite of my creature. Draw its overworld walking sprite, in the style of the Pokémon that follow the player in Pokémon HeartGold/SoulSilver: a small chibi figure that walks around on the map.

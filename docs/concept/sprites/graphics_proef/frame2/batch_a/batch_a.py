@@ -87,49 +87,49 @@ def soort(slug, pad, anim, naam):
     def deco(f): S[slug] = (pad, anim, naam, f); return f
     return deco
 
-@soort('pupoodle', 'poedellarve/af/poedellarve.png', 'ANIM_H_SLIDE', 'Pupoodle')
+@soort('pupoodle', 'poedellarve/af/pupoodle.png', 'ANIM_H_SLIDE', 'Pupoodle')
 def _(a):  # rupsbult: middenlijf 2 px omhoog, kop 1 px op
     fy = np.where(XX < 30, -1, -np.round(2*np.sin(np.pi*clip(XX-30, 0, 22)/22)))
     return warp(a, 0, fy)
 
-@soort('purrpillar', 'poesrups/af/poesrups.png', 'ANIM_H_SLIDE', 'Purrpillar')
+@soort('purrpillar', 'poesrups/af/purrpillar.png', 'ANIM_H_SLIDE', 'Purrpillar')
 def _(a):
     fy = -np.round(2*np.sin(np.pi*clip(XX-22, 0, 34)/34))
     return warp(a, 0, fy)
 
-@soort('cryomet', 'ijskomeet/af/ijskomeet.png', 'ANIM_V_SLIDE', 'Cryomet')
+@soort('cryomet', 'ijskomeet/af/cryomet.png', 'ANIM_V_SLIDE', 'Cryomet')
 def _(a):  # staart flakkert: staartpunt 2 naar binnen en 1 opzij, kern blijft
     s = clip(((XX-16)-(YY-46))/2 - 14, 0, 30)/30      # afstand langs de staart vanaf de kern
     w = np.round(1.5*np.sin(np.pi*s))
     return warp(a, -3*s + w, 3*s + w)
 
-@soort('blobpudding', 'blobfish_fase2/af/blobfish_fase2.png', 'ANIM_V_SQUISH_AND_BOUNCE', 'blobfish pudding')
+@soort('blobpudding', 'blobfish_fase2/af/blobble.png', 'ANIM_V_SQUISH_AND_BOUNCE', 'blobfish pudding')
 def _(a):  # pudding zakt 2 rijen in (voorhoofd), bovenkant waggelt 1 naar rechts, lagen blijven
     v = rij_weg(rij_weg(a, 20), 24)
     return warp(v, np.where(YY < 30, 1, 0), 0)
 
-@soort('scrapstack', 'spooktrein_fase1/af/spooktrein_fase1.png', 'ANIM_V_SHAKE', 'Scrapstack')
+@soort('scrapstack', 'spooktrein_fase1/af/scrapstack.png', 'ANIM_V_SHAKE', 'Scrapstack')
 def _(a):  # schoorsteen-kop rekt 2 omhoog en 1 naar links, wagen zakt 1, wiel halve slag
     v = rij_weg(a, 48)
     kop = (v > 0) & (YY <= 31) & (XX <= 30)
     v = schuif(v, kop, -1, -2, 'rek')
     return wiel(v, 49.5, 45.5, 6, 6)
 
-@soort('pyrowyrm', 'vuurwerk_fase3/af/vuurwerkslang.png', 'ANIM_H_SLIDE_WOBBLE', 'Pyrowyrm')
+@soort('pyrowyrm', 'vuurwerk_fase3/af/pyrowyrm.png', 'ANIM_H_SLIDE_WOBBLE', 'Pyrowyrm')
 def _(a):  # slingerende golf door het lijf
     return warp(a, np.round(1.4*np.sin(2*np.pi*YY/26)), 0)
 
-@soort('spoetnik', 'satelliet_lijn/fase1/af/satelliet_fase1.png', 'ANIM_H_SLIDE_WOBBLE', 'Spoetnik')
+@soort('spoetnik', 'satelliet_lijn/fase1/af/sputnot.png', 'ANIM_H_SLIDE_WOBBLE', 'Spoetnik')
 def _(a):  # bol 1 naar links, antennes schuiven 2 uit (telescoop)
     fx = np.where(XX < 33, -1, -1 + 3*clip(XX-33, 0, 22)/22)
     return warp(a, fx, 0)
 
-@soort('satelliet', 'satelliet_fase2/af/satelliet.png', 'ANIM_V_SLIDE', 'satelliet')
+@soort('satelliet', 'satelliet_fase2/af/orbiwatch.png', 'ANIM_V_SLIDE', 'satelliet')
 def _(a):  # beide panelen klappen op: punten 2 omhoog
     fy = np.where(XX > 38, -2*clip(XX-38, 0, 24)/24, np.where(XX < 14, -2*clip(14-XX, 0, 14)/14, 0))
     return warp(a, 0, fy)
 
-@soort('ruimtestation', 'satelliet_fase3/af/ruimtestation.png', 'ANIM_H_SLIDE_WOBBLE', 'ruimtestation')
+@soort('ruimtestation', 'satelliet_fase3/af/cosmodome.png', 'ANIM_H_SLIDE_WOBBLE', 'ruimtestation')
 def _(a):  # de vier oogbollen schuiven 1-2 px naar buiten (station zet uit), armen blijven
     v = a.copy()
     for cx, cy, r, dx, dy in ((17, 31, 6.5, -1, -1), (15, 50, 8.5, -1, 1), (51, 39, 7.5, 2, 1), (53, 22, 6, 1, -2)):
@@ -137,28 +137,28 @@ def _(a):  # de vier oogbollen schuiven 1-2 px naar buiten (station zet uit), ar
         v = schuif(v, bol, dx, dy, 'rek')
     return v
 
-@soort('tempel', 'tempel/af/tempel.png', 'ANIM_V_SHAKE', 'levende tempel')
+@soort('tempel', 'tempel/af/huacasa.png', 'ANIM_V_SHAKE', 'levende tempel')
 def _(a):  # tempel ademt: bovenkant 2 rijen omlaag, voet 1 breder
     v = rij_weg(rij_weg(a, 14), 24)
     return kol_dubbel_r(kol_dubbel_l(v, 14), 50)
 
-@soort('missingraph', 'glitch_lijn/fase1_glitch/af/glitch_fase1.png', 'ANIM_H_SHAKE', 'Missingraph')
+@soort('missingraph', 'glitch_lijn/fase1_glitch/af/missingraph.png', 'ANIM_H_SHAKE', 'Missingraph')
 def _(a):
     return glitch(a, [(20, 22, 4), (29, 29, -3), (36, 38, 3), (44, 45, -4), (51, 51, 2)])
 
-@soort('glitch2', 'glitch_lijn/fase2_bug/af/glitch_fase2.png', 'ANIM_V_SHAKE_H_SLIDE', 'glitch fase 2')
+@soort('glitch2', 'glitch_lijn/fase2_bug/af/errorlog.png', 'ANIM_V_SHAKE_H_SLIDE', 'glitch fase 2')
 def _(a):
     return glitch(a, [(22, 23, -3), (30, 30, 2), (38, 39, 3), (46, 47, -4), (53, 53, 3)])
 
-@soort('glitch3', 'glitch_lijn/fase3_virus/af/glitch_fase3.png', 'ANIM_H_SHAKE', 'glitch fase 3')
+@soort('glitch3', 'glitch_lijn/fase3_virus/af/malhydra.png', 'ANIM_H_SHAKE', 'glitch fase 3')
 def _(a):
     return glitch(a, [(12, 13, 3), (21, 22, -4), (31, 31, 3), (40, 42, -3), (50, 51, 4), (57, 57, -2)])
 
-@soort('guarana1', 'guarana/af/guarana.png', 'ANIM_H_SLIDE_WOBBLE', 'guarana fase 1')
+@soort('guarana1', 'guarana/af/guaraneye.png', 'ANIM_H_SLIDE_WOBBLE', 'guarana fase 1')
 def _(a):  # liaan zwiept: kop 2 naar links, voet blijft
     return warp(a, -np.round(2*clip(46-YY, 0, 30)/30), 0)
 
-@soort('guarana2', 'guarana_fase2/af/guarana_fase2.png', 'ANIM_H_SLIDE', 'guarana fase 2')
+@soort('guarana2', 'guarana_fase2/af/guarangle.png', 'ANIM_H_SLIDE', 'guarana fase 2')
 def _(a):  # ranken 1 naar links, trossen in tegenbeweging 1 naar rechts en 1 omlaag
     v = warp(a, -np.round(clip(48-YY, 0, 40)/40), 0)
     tros = np.isin(v, [1, 2, 3, 4, 5, 10])
@@ -173,21 +173,21 @@ def _(a):  # ranken 1 naar links, trossen in tegenbeweging 1 naar rechts en 1 om
     tros &= rood | nb
     return schuif(v, tros, 1, 1, 'buur')
 
-@soort('sneeuw1', 'sneeuwmonster/af/sneeuwmonster.png', 'ANIM_V_SQUISH_AND_BOUNCE', 'sneeuwmonster fase 1')
+@soort('sneeuw1', 'sneeuwmonster/af/sloshie.png', 'ANIM_V_SQUISH_AND_BOUNCE', 'sneeuwmonster fase 1')
 def _(a):  # zakt in: 2 rijen weg, 2 kolommen breder
     v = rij_weg(rij_weg(a, 30), 46)
     w = kol_dubbel_r(kol_dubbel_l(v, 20), 40)
     v[31:] = w[31:]          # alleen het lijf breder, kop (gezicht) blijft gelijk
     return v
 
-@soort('sneeuw2', 'sneeuwmonster_fase2/af/sneeuwmonster2.png', 'ANIM_V_SLIDE', 'sneeuwmonster fase 2')
+@soort('sneeuw2', 'sneeuwmonster_fase2/af/saunowman.png', 'ANIM_V_SLIDE', 'sneeuwmonster fase 2')
 def _(a):  # lijf zakt 1, emmer blijft hangen (1 omhoog t.o.v. de kop); wat vrijkomt = de sneeuw van de kop eronder
     v = rij_weg(a, 42)
     emmer = np.isin(v, [7, 8, 9, 10, 11, 12]) & (YY <= 20)
     emmer |= (v == 1) & (YY <= 20) & (XX >= 22) & (XX <= 50) & ~np.isin(np.roll(v, 1, 0), [5, 6, 4, 3, 2])
     return schuif(v, emmer, 0, -1, 'buur')
 
-@soort('zandloper1', 'zandloper/fase1/af/zandloper_fase1.png', 'ANIM_V_SLIDE', 'zandloper fase 1')
+@soort('zandloper1', 'zandloper/fase1/af/grainglass.png', 'ANIM_V_SLIDE', 'zandloper fase 1')
 def _(a):  # zandloper 1 omhoog, losse handen in tegenbeweging 2 omlaag en 1 naar buiten
     from scipy.ndimage import label
     lab, n = label(a > 0, np.ones((3, 3)))

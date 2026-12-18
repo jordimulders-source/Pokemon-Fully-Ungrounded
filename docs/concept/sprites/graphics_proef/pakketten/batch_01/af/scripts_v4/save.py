@@ -1,6 +1,6 @@
 import numpy as np; from PIL import Image
 S='/tmp/claude-0/-home-user-Pokemon-Fully-Ungrounded/baa723ca-9a59-57cb-a7fa-8bc38c6c4272/scratchpad/v4'; SP='../../../../'
-FR={'cholucha':'lama/fase3/af/lama3.png','nocticue':'nachtaap/af/nachtaap.png'}
+FR={'cholucha':'lama/fase3/af/cholucha.png','nocticue':'nachtaap/af/nocticue.png'}
 RAND={'cholucha':{(34,21):1,(34,22):1},   # open oorrand dicht (zelfde als v3)
  'nocticue':{(33,29):13,(34,31):13,(34,32):13,(35,35):13,(18,24):3,(16,25):3,(48,44):3}}  # crème gezichtsrand -> eigen bruine selout; lichte paars op rand -> selout 3
 def rgb(a,pal):

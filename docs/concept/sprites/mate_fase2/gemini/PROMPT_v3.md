@@ -1,6 +1,6 @@
 # Gemini-prompt: mate-lijn fase 2 (kano), v3 (16 nov)
 
-Nieuw gesprek. Bijlagen: (1) `r2/gemini_r2.png` (basis, vorm blijft), (2) `../../mate/af/mate_8x.png` (fase 1, voor de bombilla en de rand). Een foto van een echte bombilla en van een mate met zilveren rand (virola) helpt.
+Nieuw gesprek. Bijlagen: (1) `r2/gemini_r2.png` (basis, vorm blijft), (2) `../../mate/af/sipmate_8x.png` (fase 1, voor de bombilla en de rand). Een foto van een echte bombilla en van een mate met zilveren rand (virola) helpt.
 
 ## Jordi over r2 (letterlijk, 16 nov)
 "de roeispanen kloppen nog steeds niet en hij heeft nu teveel een octillery mond, de kano, de vorm mag natuurlijk blijven, plus de rand van de boot moet de rand hebben van een kalebas"

@@ -1,5 +1,5 @@
 # varianten.py: Jordi's twee goedgekeurde afwijkingen als bovenlaag op A0 (alleen kleur/kap, silhouet gelijk):
-#  C: oogvlek (masker) in het donkere leigrijs van het vizier van fase 2 (emolga_evo/af/model.png: E 64/64/82, G 98/96/114,
+#  C: oogvlek (masker) in het donkere leigrijs van het vizier van fase 2 (emolga_evo/af/volugo.png: E 64/64/82, G 98/96/114,
 #     D 38/38/52): masker licht O en N -> G, omlijning M -> E (de variant N -> E, M -> D maakte het oog onleesbaar: zwart op 64/64/82). Vorm uit het model; mond en wangplukken blijven.
 #  A: zwarte kap op de kruin (onderaan tussen de oren) met een V-punt omhoog naar de ogen (vorm-voorbeeld gemini/r7.png, Emolga):
 #     v=2 (gekozen): punt op 25,49, rij 50 x24-30 (kruin); het witte voorhoofd (rij 48 x24-26, rij 49 x23-24 en 26-28) blijft als witte band.

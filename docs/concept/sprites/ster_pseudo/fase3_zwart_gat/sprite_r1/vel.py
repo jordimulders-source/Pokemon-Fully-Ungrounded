@@ -22,7 +22,7 @@ x=0; y=548
 for bg in (LICHT,DONK):
     for s in (1,2):
         W.paste(op(sp,bg,s),(x,y)); x+=64*s+10
-for t,im in (('salamence',gba('salamence')),('aerodactyl',gba('aerodactyl')),('dundragoon',rgba(S+'dundragoon/af/dundragoon.png')),('awki',rgba(S+'awki/af/awki.png'))):
+for t,im in (('salamence',gba('salamence')),('aerodactyl',gba('aerodactyl')),('dundragoon',rgba(S+'dundragoon/af/dundragoon.png')),('awki',rgba(S+'awki/af/princadee.png'))):
     W.paste(op(im,LICHT,2),(x,y)); d.text((x,y-14),t,fill=(0,0,0)); x+=138
 d.text((2,y-14),'1x en 2x op licht en donker',fill=(0,0,0))
 W.save('vel.png'); print('vel.png',W.size,'silhouet',xs.max()-xs.min()+1,'x',ys.max()-ys.min()+1,'bbox x',xs.min(),xs.max(),'y',ys.min(),ys.max(),'px',(a>0).sum())

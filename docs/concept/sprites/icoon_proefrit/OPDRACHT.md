@@ -15,7 +15,7 @@ Doel: per moeilijkheidsbak één icoon maken en meten hoeveel werk het kost, vó
 |---|---|---|---|
 | A (regional form) | regionale Poliwag (Ice/Poison) | `poliwag_regional/af/poliwag_regional.png` | bestaand icoon `graphics/pokemon/poliwag/icon.png` (pal 0): vorm overnemen, kleuren/kenmerken naar onze front |
 | B (evolutie bestaande soort) | Shuppetto (Banette-evolutie) | `banette_evo/af/shuppetto.png` | stijlanker: `graphics/pokemon/banette/icon.png` en `shuppet/icon.png` (oog, tinten, maat); verder onderdelen-methode |
-| C (volledig nieuw) | Cuyby | `cuyby/ronde4/anim_front.png` (bovenste 64 rijen = frame 1) | onderdelen-methode zoals de viscacha |
+| C (volledig nieuw) | Cuyby | `cuyby/af/cuyby.png` (bovenste 64 rijen = frame 1) | onderdelen-methode zoals de viscacha |
 
 Uitvoer per soort: `<soort>/icoon/` (werkbestanden) en `<soort>/icoon/af/icon.png` + `icon_8x.png` + `icon_anim.gif`, plus `NOTITIES.md` met: onmisbare kenmerken, paletnummer, aantal rondes, wat moeite kostte.
 

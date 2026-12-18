@@ -1,6 +1,6 @@
 # C_8x.png + vel.png: B | C | fase 3 op 8x; kop-close-ups 12x B/C/fase 3; 1x/2x licht/donker
 from PIL import Image, ImageDraw
-F3='../../../vuurwerk_fase3/af/vuurwerkslang.png'
+F3='../../../vuurwerk_fase3/af/pyrowyrm.png'
 def on(fn,bgc,z,box=None):
     a=Image.open(fn).convert('RGBA'); bg=Image.new('RGBA',a.size,bgc+(255,)); bg.alpha_composite(a)
     if box: bg=bg.crop(box)

@@ -13,7 +13,7 @@ def load(p):
     if raw.mode == 'P': im.putalpha(Image.fromarray(((np.array(raw) != 0) * 255).astype('uint8')))
     return im
 A = load(os.path.join(K, 'ronde5A/lama3.png')); B = load(os.path.join(K, 'ronde5B/lama3.png'))
-r4b = load(os.path.join(K, 'ronde4b/lama3.png')); f2 = load(os.path.join(ROOT, 'docs/concept/sprites/lama/fase2/af/lama.png'))
+r4b = load(os.path.join(K, 'ronde4b/lama3.png')); f2 = load(os.path.join(ROOT, 'docs/concept/sprites/lama/fase2/af/llamauler.png'))
 W = Image.new('RGBA', (1460, 1120), LICHT); d = ImageDraw.Draw(W)
 d.text((10, 6), 'Lama fase 3, kleur ronde 5: A (kop 1,25x, lijf op silhouet A) en B (kop 1,1x, lijf = 2b); oog: zichtbaar bovenlid, oogwit, kleine pupil', fill=(0, 0, 0), font=F)
 x = 10

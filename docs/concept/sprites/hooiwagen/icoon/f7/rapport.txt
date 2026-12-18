@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/hooiwagen/af/hooiwagen.png 32x26 oy0 ox0 pal0 (pal0 nagelopen: rood 11/6/14, buik 3/2, poten 1/14, lijn 15)
+half_icoon: docs/concept/sprites/hooiwagen/af/harvestilt.png 32x26 oy0 ox0 pal0 (pal0 nagelopen: rood 11/6/14, buik 3/2, poten 1/14, lijn 15)

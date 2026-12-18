@@ -4,7 +4,7 @@ Palet pal1: pal1: hoofdkleur grijze/beige steen grijs 1/2/3 + khaki 9/12, mos gr
 Start recht/trapjes 0.38/39, eind 0.27/44
 
 --- basis (onderzoek_um1.py) ---
-Huacasa: icoon uit de front docs/concept/sprites/tempel/af/tempel.png
+Huacasa: icoon uit de front docs/concept/sprites/tempel/af/huacasa.png
 Script: docs/concept/sprites/icoon_pijplijn/onderzoek_um1.py (onderzoek, geen productie). Niets getekend, geen Gemini.
 Kop-lens m 1.2 op [30, 40, 8] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 26x25, doel 24
 Palet pal1: pal1: hoofdkleur grijze/beige steen grijs 1/2/3 + khaki 9/12, mos groen 4/5, gouden ramen geel 10

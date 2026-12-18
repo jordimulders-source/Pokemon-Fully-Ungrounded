@@ -1,9 +1,11 @@
+> **Naam: Hummlet** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Kolibrie pre-evo: SPEC
 
-**AF (5 nov): frontsprite `af/kolibrie_pre.png` (+ `normal.pal`, `vel.png`)** = kleur r10 + de 8 px uit de allerlaatste keuring (`blender/A/kleur_r10/EINDKEURING.md`: banding onderbuik 7 px, pootje 1 px; door Claude mechanisch toegepast, oude waarden gecontroleerd, alpha-diff 0; keurder: "Na die 8 pixels is hij GOED"). Nog te doen: frame 2, rug, icoon, shiny, naam/data (y-offset instellen: staat 4–6 px hoog). Open opties van de keurder (niet uitgevoerd): oog (23,20) 5→1, snavel (14,16) → 0, paletdubbelingen samenvoegen.
+**AF (5 nov): frontsprite `af/hummlet.png` (+ `normal.pal`, `vel.png`)** = kleur r10 + de 8 px uit de allerlaatste keuring (`blender/A/kleur_r10/EINDKEURING.md`: banding onderbuik 7 px, pootje 1 px; door Claude mechanisch toegepast, oude waarden gecontroleerd, alpha-diff 0; keurder: "Na die 8 pixels is hij GOED"). Nog te doen: frame 2, rug, icoon, shiny, naam/data (y-offset instellen: staat 4–6 px hoog). Open opties van de keurder (niet uitgevoerd): oog (23,20) 5→1, snavel (14,16) → 0, paletdubbelingen samenvoegen.
 
 ## Opknapronde via Gemini (19 nov) — AF
-**Jordi (19 nov): "Akkoord, commit en push naar main"** → `af/kolibrie_pre.png` = `sprite/r3/hummlet.png` (oog a, advies keurder; Starly-oog als `af/kolibrie_pre_oogB.png`); keuring `sprite/r2/KEURING.md`. Oude sprite in `af/oud_voor_gemini/`. Kopje "AF (5 nov)" hieronder is daarmee historie.
+**Jordi (19 nov): "Akkoord, commit en push naar main"** → `af/hummlet.png` = `sprite/r3/hummlet.png` (oog a, advies keurder; Starly-oog als `af/hummlet_oogB.png`); keuring `sprite/r2/KEURING.md`. Oude sprite in `af/oud_voor_gemini/`. Kopje "AF (5 nov)" hieronder is daarmee historie.
 
 Jordi: "hummlet is net niet genoeg een hummingbird chick, maar heb ik toen maar opgegeven zodat we resultaat konden boeken." Het model en design van de lijn blijven; Hummlet moet duidelijker een kolibriekuiken worden.
 Antwoorden van Jordi op de vragen van Claude (19 nov): wat mist er: "wat betreft vraag 1 alles, maar wat wel goed vertaalt naar een sprite" (snavel, verhoudingen, vleugels, dons/veren); snavel: "Langer en dun, dicht" (vervangt het korte open bekje); kleuren: "Ja, kleuren blijven"; pose: "Bolletje zoals foto 5".
@@ -48,7 +50,7 @@ Prompt + bijlagen + rondes: `gemini/PROMPT.md`. **Gekozen (19 nov): Gemini r5** 
 | richting/concept | `ONTWERP.md` (A jong vogeltje, B nestje, C kantuta) | "laten we met de pre-evo van de kolibrie beginnen" | besloten: A (jonge kolibrie) |
 | type | puur Flying; eindvorm Ghost/Flying | "pure flying type die pas per evolutie ghost wordt" | besloten |
 | pose | foto van Jordi (nog nodig) | — | open |
-| kleurfamilie | eindvorm `kolibrie/af/kolibrie.png` | "fluweel als kleur" | besloten: fluweel |
+| kleurfamilie | eindvorm `kolibrie/af/soulibri.png` | "fluweel als kleur" | besloten: fluweel |
 | formaat | ±450–650 px (eindvorm ±1000 px) | — | richtlijn |
 
 ## Afgekeurd (niet herhalen)

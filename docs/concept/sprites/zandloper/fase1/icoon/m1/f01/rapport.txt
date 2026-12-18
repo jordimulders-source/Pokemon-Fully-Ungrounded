@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/zandloper/fase1/af/zandloper_fase1.png 23x23 oy0 ox1 pal2 (pal2: zand geel 9/8, hout bruin 7/6, glas grijs 3/2/1, lijn 14/15)
+half_icoon: docs/concept/sprites/zandloper/fase1/af/grainglass.png 23x23 oy0 ox1 pal2 (pal2: zand geel 9/8, hout bruin 7/6, glas grijs 3/2/1, lijn 14/15)

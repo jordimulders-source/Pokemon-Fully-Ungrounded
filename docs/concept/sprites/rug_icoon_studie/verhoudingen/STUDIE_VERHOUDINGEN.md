@@ -76,7 +76,7 @@ Het patroon achter alle regels: **kleine onderdelen krijgen een minimummaat (2�
 ## 4. Controle: viscacha
 Script: `viscacha_controle.py`; vel: `vel_viscacha.png` (front 4× | `icon_a2_af` 8×; paars = kop, rood kruis = oog nu, blauwe cirkel = voorspeld oogmidden, blauw kader = p25–p75).
 
-**Frontpunten uit `gelijkenis.py` → FRONT['viscacha'] gecontroleerd** tegen de pixels van `viscacha/af/viscacha.png`: snuit (8,5; 34), wangpluk (7,5; 30,5), kraag (22,5; 32), kin 38,5, oor_ver (12; 15) en oor_nabij (25; 16) kloppen binnen een halve pixel. Twee afwijkingen: het oog (zwart blok x 14–18, y 29–31, glans (16,30)) heeft zijn midden een halve pixel verder rechtsonder dan (16,0; 30,0); en **kopboven 25,5 is de oorbasis van het nabije oor, niet de schedel**: tussen de oren (x 15–17) ligt de bovenrand op y 23. In deze studie geldt y 23 (dezelfde afspraak als bij alle 31 soorten).
+**Frontpunten uit `gelijkenis.py` → FRONT['viscacha'] gecontroleerd** tegen de pixels van `viscacha/af/zapacha.png`: snuit (8,5; 34), wangpluk (7,5; 30,5), kraag (22,5; 32), kin 38,5, oor_ver (12; 15) en oor_nabij (25; 16) kloppen binnen een halve pixel. Twee afwijkingen: het oog (zwart blok x 14–18, y 29–31, glans (16,30)) heeft zijn midden een halve pixel verder rechtsonder dan (16,0; 30,0); en **kopboven 25,5 is de oorbasis van het nabije oor, niet de schedel**: tussen de oren (x 15–17) ligt de bovenrand op y 23. In deze studie geldt y 23 (dezelfde afspraak als bij alle 31 soorten).
 
 Gebruikte front-maten: kop x 7–24, y 23–39 (18 × 17), oog midden (16; 30), 4×3, oortop y 15 (oor 8 px), voorpoot 7 px, achterpoot 11 px, staart 36 px, fronthoogte 49.
 

@@ -27,7 +27,7 @@ for im in [r2,var['a'],var['c'],r1,led]:
 for im in [r2,led]:
     v.paste(op(im.resize((128,128),Image.NEAREST),L),(x,y)); v.paste(op(im.resize((128,128),Image.NEAREST),Dk),(x+136,y)); x+=280
 v.save(D+'vel.png')
-refs=[r2,first(S+'dundragoon/af/dundragoon.png'),first(S+'skinguin/af/skinguin.png'),first(S+'awki/af/awki.png'),led]
+refs=[r2,first(S+'dundragoon/af/dundragoon.png'),first(S+'skinguin/af/skinguin.png'),first(S+'awki/af/princadee.png'),led]
 c=Image.new('RGB',(5*520,520),(240,240,232))
 for i,r in enumerate(refs): c.paste(op(x8(r),L),(i*520,0))
 c.save(D+'vergelijk.png')

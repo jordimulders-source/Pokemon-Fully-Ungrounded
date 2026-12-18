@@ -1,4 +1,4 @@
-Blobble: icoon uit de front docs/concept/sprites/blobfish_fase2/af/blobfish_fase2.png
+Blobble: icoon uit de front docs/concept/sprites/blobfish_fase2/af/blobble.png
 Script: docs/concept/sprites/icoon_pijplijn/onderzoek_um1.py (onderzoek, geen productie). Niets getekend, geen Gemini.
 Kop-lens m 1.3 op [24, 35, 12] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 30x22, doel 21
 Palet pal0: pal0 (zelfde als Gumfish, blobfish-lijn): hoofdkleur roze 10/11, bordeaux lagen naar roze/14

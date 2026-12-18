@@ -1,3 +1,5 @@
+> **Naam: Hitmonchan (regional)** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Regionale Hitmonchan (ijssculptuur) – SPEC
 
 ## Besluiten (Jordi, 27 nov; letterlijk)

@@ -8,6 +8,7 @@
 #include "data.h"
 #include "daycare.h"
 #include "debug.h"
+#include "battle_sim.h"
 #include "decoration.h"
 #include "decoration_inventory.h"
 #include "event_data.h"
@@ -4673,6 +4674,9 @@ const struct Trainer sDebugTrainers[DIFFICULTY_COUNT][DEBUG_TRAINERS_COUNT] =
 
 const struct Trainer* GetDebugAiTrainer(void)
 {
+#if BATTLE_SIM
+    return BattleSim_GetOpponent(); // Fully Ungrounded: tegenstander van de battle sim
+#endif
     return &sDebugTrainers[DIFFICULTY_NORMAL][DEBUG_TRAINER_AI];
 }
 

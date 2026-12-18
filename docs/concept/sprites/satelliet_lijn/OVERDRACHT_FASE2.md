@@ -3,7 +3,7 @@
 Start hier. Lees eerst `CLAUDE.md`, dan `docs/lessen/SPRITE_KERN.md`, `docs/lessen/GEMINI.md` en `satelliet_lijn/SPEC.md` (alle besluiten van Jordi letterlijk).
 
 ## Stand (23 nov)
-- Lijn: Steel/Cosmic, pure machines met één oog, wit/paars à la Mewtwo, cyber. Fase 1 Spoetnik-bolletje **af** (`fase1/af/satelliet_fase1.png`, ±985 px, klein gekozen). Fase 2 = satelliet, fase 3 = ruimtestation (misschien). Jordi: fase 1 wordt onderdeel van fase 2 en 3, steeds kleiner deel van het geheel.
+- Lijn: Steel/Cosmic, pure machines met één oog, wit/paars à la Mewtwo, cyber. Fase 1 Spoetnik-bolletje **af** (`fase1/af/sputnot.png`, ±985 px, klein gekozen). Fase 2 = satelliet, fase 3 = ruimtestation (misschien). Jordi: fase 1 wordt onderdeel van fase 2 en 3, steeds kleiner deel van het geheel.
 - Alleen designs (geen methode, lore, namen). Type per fase nog open.
 - Fase 2 startprompt: `fase2/gemini/PROMPT_r1.md` (Jordi plakt in Gemini, nieuw gesprek, geen bijlage).
 

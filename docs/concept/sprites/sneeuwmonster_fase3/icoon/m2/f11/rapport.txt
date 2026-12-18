@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/sneeuwmonster_fase3/af/sauna_yeti.png 32x26 oy1 ox1 pal3 (pal3 zoals m1, ogen gf (§0 nr. 30: 1 pupilpixel op de plek uit het model, Slaking-achtig klein oog))
+half_icoon: docs/concept/sprites/sneeuwmonster_fase3/af/yetitowel.png 32x26 oy1 ox1 pal3 (pal3 zoals m1, ogen gf (§0 nr. 30: 1 pupilpixel op de plek uit het model, Slaking-achtig klein oog))

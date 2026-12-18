@@ -1,6 +1,6 @@
 # Olinguito v2: schets (24 okt)
 
-Nieuwe start na het schrappen van het oude ontwerp (zie `../olinguito/` en `docs/lessen/RETRO_OLINGUITO.md`). Eerst schetsen, geen pixels.
+Nieuwe start na het schrappen van het oude ontwerp (zie `../olinguito/` en `docs/lessen/naslag/RETRO_OLINGUITO.md`). Eerst schetsen, geen pixels.
 
 **Jordi (24 okt, letterlijk):** "we gaan er meer een olinguito van maken. [...] Het is best een sinister diertje, zie de ogen, de snuit die we ietsje langer maken, de staart is een belangrijk kenmerk. Het grootste verschil met de echte olinguito wordt een langere neus en 2 langere klauwen, zoals sandslash. De foto in de boom komt in de buurt van de pose die ik wil. Deze linoone sprite ook, eigenlijk zijn linoones klauwen bij nader inzien nog passender. We doen een donkerder masker om de ogen heen en een goede donkerbruine tint. [...] Ik twijfel wel nog of we de staart naar boven moeten doen of naar beneden. [...] ik vind de foto in de boom eigenlijk veel beter dan mijn schets."
 

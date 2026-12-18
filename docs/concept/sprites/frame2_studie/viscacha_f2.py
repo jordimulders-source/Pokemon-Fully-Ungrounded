@@ -2,7 +2,7 @@
 # Alleen rijen verschuiven van onderdelen die aan lucht grenzen: geen verborgen stukken, geen nieuwe pixels.
 import sys,numpy as np
 from PIL import Image
-src='docs/concept/sprites/viscacha/af/viscacha.png'
+src='docs/concept/sprites/viscacha/af/zapacha.png'
 im=Image.open(src);a=np.array(im);pal=im.getpalette();b=a.copy()
 def shift_rows(y0,y1,x0,x1,dx):
     for y in range(y0,y1+1):

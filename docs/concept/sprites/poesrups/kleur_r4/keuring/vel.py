@@ -17,7 +17,7 @@ def load(p):
                 if px[x,y]==0:o[x,y]=(0,0,0,0)
         return im2
     return im.convert('RGBA').crop((0,0,64,64))
-items=[('poedellarve',S+'poedellarve/af/poedellarve.png'),('POESRUPS',S+'poesrups/kleur_r4/poesrups.png'),('poedelmot',S+'poedelmot/af/poedelmot.png')]
+items=[('poedellarve',S+'poedellarve/af/pupoodle.png'),('POESRUPS',S+'poesrups/kleur_r4/poesrups.png'),('poedelmot',S+'poedelmot/af/lanymph.png')]
 for n in['silcoon','cascoon','wurmple','swablu','altaria','mareep','seel','dewgong','swinub','castform']:
     items.append((n,gen3(n)))
 ims=[load(p) for n,p in items]

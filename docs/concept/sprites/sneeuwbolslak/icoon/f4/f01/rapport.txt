@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/sneeuwbolslak/af/sneeuwbolslak.png 24x19 oy0 ox1 pal3 (pal3: ijsblauw. Lijf wit/grijs 3/2 + schaduw 5; bol lichtblauw 6 + rand 4; huisje tan 9 + grijs 1; sjaal/voet roze-rood 7/8; f4: als f2, ogen licht (witte stip in zwarte oogbal))
+half_icoon: docs/concept/sprites/sneeuwbolslak/af/globsnail.png 24x19 oy0 ox1 pal3 (pal3: ijsblauw. Lijf wit/grijs 3/2 + schaduw 5; bol lichtblauw 6 + rand 4; huisje tan 9 + grijs 1; sjaal/voet roze-rood 7/8; f4: als f2, ogen licht (witte stip in zwarte oogbal))

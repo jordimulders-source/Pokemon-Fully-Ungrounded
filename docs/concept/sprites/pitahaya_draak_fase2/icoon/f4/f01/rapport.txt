@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/pitahaya_draak_fase2/af/pitahaya_draak_fase2.png 30x16 oy0 ox1 pal1 (pal1: roze 8/7/14, groen 5/4/14, bek grijs 2/1 + wit 3; groen 4 tonen 6/5/4/14; donkerste groen 48,88,48 -> 4 i.p.v. 14 (geen grijze gaten in het groen, §0 nr. 37); oog gf)
+half_icoon: docs/concept/sprites/pitahaya_draak_fase2/af/pitaleap.png 30x16 oy0 ox1 pal1 (pal1: roze 8/7/14, groen 5/4/14, bek grijs 2/1 + wit 3; groen 4 tonen 6/5/4/14; donkerste groen 48,88,48 -> 4 i.p.v. 14 (geen grijze gaten in het groen, §0 nr. 37); oog gf)

@@ -10,7 +10,7 @@ def ld(f):
             if P[x,y]==0: Q[x,y]=(0,0,0,0)
     return im
 A=ld(D+'kleur1/salticonda_A.png'); E=ld(D+'kleur1/salticonda_E.png')
-pre=ld(D+'../silicobra_uyuni/af/silicobra_uyuni.png')
+pre=ld(D+'../silicobra_uyuni/af/silicobra_regional.png')
 refs=[(n,ld(R+'graphics/pokemon/%s/anim_front.png'%n)) for n in ['hippowdon','torkoal','camerupt','sandaconda','wailord']]
 LIGHT=(236,232,222,255); DARK=(44,44,52,255)
 W,H=1320,900

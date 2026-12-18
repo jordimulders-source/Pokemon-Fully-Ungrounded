@@ -1,6 +1,6 @@
 {
  "soort": "Sputnot",
- "front": "docs/concept/sprites/satelliet_lijn/fase1/af/satelliet_fase1.png",
+ "front": "docs/concept/sprites/satelliet_lijn/fase1/af/sputnot.png",
  "model": "docs/concept/sprites/satelliet_lijn/fase1/icoon/gemini/h3_v2_a.png",
  "uit": "docs/concept/sprites/satelliet_lijn/fase1/icoon/mk1_model",
  "kleurcfg": {

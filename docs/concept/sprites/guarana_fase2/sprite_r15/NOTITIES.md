@@ -11,7 +11,7 @@ Bouwen vanuit `guarana_fase2/`: `python3 sprite_r15/bouw15.py && python3 sprite_
 
 ## Wat er veranderd is t.o.v. r14
 1. **Ogen fase 1, pixel voor pixel** (sjablonen `OOG` in bouw15.py; `P` = pupil):
-   - `F1A` = bovenste oog fase 1 (guarana/af/guarana.png x16–22, y17–23), `F1B` = onderste oog fase 1 (x14–20, y27–33): wit, pupil en schil exact
+   - `F1A` = bovenste oog fase 1 (guarana/af/guaraneye.png x16–22, y17–23), `F1B` = onderste oog fase 1 (x14–20, y27–33): wit, pupil en schil exact
      gekopieerd (ook het zwart rechts/onder van de fase 1-schil). **F1A: D (linkertros) en RT (rechtertros); F1B: M1 (midden) en R5 (rechtertros).**
    - De andere open ogen volgens regel 5/6 (schil lijnrood rondom): L2 en R2 `MIDDEN` (wit 2-4-4-2, pupil 2×2 precies in het midden);
      F `O45` (0 links, ½ onder); e `O54` (½ links, 0 onder); andere kant zoals fase 1: s rechtsonder, C (klein) links, R1 (klein) rechts.

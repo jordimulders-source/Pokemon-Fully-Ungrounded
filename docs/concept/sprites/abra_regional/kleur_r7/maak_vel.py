@@ -9,7 +9,7 @@ def rgba(p):
 def op(img,kl=(255,255,255,255)):
     b=Image.new('RGBA',img.size,kl); b.alpha_composite(img); return b.convert('RGB')
 A=rgba('abra_r7_A.png'); B=rgba('abra_r7_B.png'); F=rgba('basis_F.png')
-kd=Image.open('../../kadabra_regional/af/kadabra_charlatan.png'); kd.save(S+'_k.png',transparency=0); kd=Image.open(S+'_k.png').convert('RGBA')
+kd=Image.open('../../kadabra_regional/af/kadabra_regional.png'); kd.save(S+'_k.png',transparency=0); kd=Image.open(S+'_k.png').convert('RGBA')
 op(A).resize((512,512),Image.NEAREST).save('abra_r7_A_8x.png'); op(B).resize((512,512),Image.NEAREST).save('abra_r7_B_8x.png')
 nat=Image.open('../kleur_r1/natief.png').convert('RGB')
 mod=Image.new('RGB',(128,128),'white'); mod.paste(nat,(1,14)); mod=mod.resize((512,512),Image.NEAREST)

@@ -1,7 +1,7 @@
 # Gemini-prompt: Moonkey opknappen (19 nov)
 
 Jordi (19 nov, letterlijk): "ook prima model en design, maar iets betere pose." · "driekwart hoek en iets meer kloppend qua perspectief".
-Design = bevroren (`../af/nachtaap_evo.png`). Les van Nocticue: een echte Gen 3-sprite als hoekvoorbeeld werkt beter dan graden; bij driekwart naar links staat het verre oog/oor/ledemaat links.
+Design = bevroren (`../af/moonkey.png`). Les van Nocticue: een echte Gen 3-sprite als hoekvoorbeeld werkt beter dan graden; bij driekwart naar links staat het verre oog/oor/ledemaat links.
 
 ## Bijlagen
 1. `bijlage1_huidige_sprite_8x.png`: huidige sprite (design, kleuren, kenmerken, pose).

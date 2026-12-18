@@ -1,6 +1,6 @@
 # Eindkeuring olinguito v2 (Dark-starter, fase 1)
 
-Gekeurd: `af/olinguito.png` (64×64, geïndexeerd). Dit bestand is pixel voor pixel gelijk aan `kleur/ronde4/olinguito.png` (0 px verschil). De alpha-diff met het silhouet van ronde 5 is ook 0.
+Gekeurd: `af/bandolingo.png` (64×64, geïndexeerd). Dit bestand is pixel voor pixel gelijk aan `kleur/ronde4/olinguito.png` (0 px verschil). De alpha-diff met het silhouet van ronde 5 is ook 0.
 
 Keurder: vers en onafhankelijk. Ik heb eerst zelf geoordeeld en daarna pas `kleur/ronde3/KEURING.md` gelezen.
 

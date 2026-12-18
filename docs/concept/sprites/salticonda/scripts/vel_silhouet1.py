@@ -11,7 +11,7 @@ def sil(pts,col=DARK,sc=1):
     im=Image.new('RGBA',(64*sc,64*sc),(0,0,0,0)); d=ImageDraw.Draw(im)
     for x,y in pts: d.rectangle([x*sc,y*sc,x*sc+sc-1,y*sc+sc-1],fill=col)
     return im
-pre=mask(Image.open(D+'../silicobra_uyuni/af/silicobra_uyuni.png').convert('P') if False else Image.open(D+'../silicobra_uyuni/af/silicobra_uyuni.png'))
+pre=mask(Image.open(D+'../silicobra_uyuni/af/silicobra_regional.png').convert('P') if False else Image.open(D+'../silicobra_uyuni/af/silicobra_regional.png'))
 ek=gen3('ekans')
 V={k:mask(Image.open(D+'silhouet1/variant_%s.png'%k)) for k in 'ABC'}
 names={'A':'A: 4 windingen, kop bovenop, staartspits rechtsonder','B':'B: 3 windingen, laag en breed, kop hangt links-voor','C':'C: 4 windingen, staart als spits omhoog (Ekans)'}

@@ -50,7 +50,7 @@
 ## Bestanden
 - `ronde1.txt`, `ronde1_1x.png` (zwart op wit), `diff_model.py` / `diff_model.txt`, `korrel_uitvoer.txt`,
   `vel_ronde1.py` → `vel_ronde1.png` (onderlaag | ronde 1 4× | omtrek over de onderlaag | 1×; onder: Camerupt, Tauros, Donphan,
-  Rhyhorn (Gen 3 `anim_front_gba.png`, frame 1), lama fase 2 (`fase2/af/lama.png`) en ronde 1 op 1× en 2×).
+  Rhyhorn (Gen 3 `anim_front_gba.png`, frame 1), lama fase 2 (`fase2/af/llamauler.png`) en ronde 1 op 1× en 2×).
 
 ## Lessen
 - Korrels weghalen kan met een klein zoekscript: alle 1- en 2-px-flips naast de 50%-grens rond elke korrel proberen, kiezen op

@@ -10,7 +10,7 @@ def spr(p, frame=True):
     return im
 items = [('pre-evo r5', spr('kolibrie_pre.png', False)), ('r4', spr('../kleur_r4/kolibrie_pre.png', False))] + \
         [(n, spr(R + f'graphics/pokemon/{n}/anim_front.png')) for n in ('taillow', 'swablu', 'natu', 'pidgey')] + \
-        [('eindvorm', spr('../../../kolibrie/af/kolibrie.png', False))]
+        [('eindvorm', spr('../../../kolibrie/af/soulibri.png', False))]
 LIGHT, DARK = (236, 236, 230, 255), (40, 40, 50, 255)
 V = Image.new('RGBA', (20 + 2 * 276 + len(items) * 140, 600), (255, 255, 255, 255)); d = ImageDraw.Draw(V)
 for i, bg in enumerate((LIGHT, DARK)):

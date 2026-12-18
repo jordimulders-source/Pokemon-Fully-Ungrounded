@@ -13,7 +13,7 @@ def on(p, bg):
                 if idx[x, y] == 0: px[x, y] = (0, 0, 0, 0)
     b = Image.new('RGBA', (64, 64), bg + (255,)); b.alpha_composite(a); return b.convert('RGB')
 refs = [('kolibrie pre r2', 'kolibrie_pre.png'), ('r1', '../kleur_r1/kolibrie_pre.png'), ('fletchling', G + 'fletchling/anim_front.png'), ('taillow', G + 'taillow/anim_front.png'),
-        ('natu', G + 'natu/anim_front.png'), ('eindvorm', '../../../kolibrie/af/kolibrie.png')]
+        ('natu', G + 'natu/anim_front.png'), ('eindvorm', '../../../kolibrie/af/soulibri.png')]
 out = Image.new('RGB', (2 * 276 + 6 * 150 + 40, 600), 'white'); d = ImageDraw.Draw(out)
 for i, bg in enumerate((L, D)):
     out.paste(on('kolibrie_pre.png', bg).resize((256, 256), Image.NEAREST), (10 + i * 276, 30))

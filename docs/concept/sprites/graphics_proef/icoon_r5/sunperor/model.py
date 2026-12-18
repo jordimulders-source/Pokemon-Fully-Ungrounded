@@ -1,10 +1,10 @@
 """r5: model = Gemini-driekwart nat_sunperor_icoon_p2.png (63x63 RGB, witte achtergrond), gekwantiseerd naar het frontpalet
-(koningstiran/af/sapa_inca.png) -> model_idx.npy (63x63, 0 = transparant). Niets hertekend."""
+(koningstiran/af/sunperor.png) -> model_idx.npy (63x63, 0 = transparant). Niets hertekend."""
 import os,numpy as np
 from PIL import Image
 from scipy import ndimage as nd
 H=os.path.dirname(os.path.abspath(__file__))+'/'
-SRC=H+'../../nat_sunperor_icoon_p2.png'; FRONT=H+'../../../koningstiran/af/sapa_inca.png'
+SRC=H+'../../nat_sunperor_icoon_p2.png'; FRONT=H+'../../../koningstiran/af/sunperor.png'
 a=np.array(Image.open(SRC).convert('RGB')).astype(int)
 P=np.array(Image.open(FRONT).getpalette()[:48]).reshape(16,3)
 wit=(a.min(2)>=240)

@@ -49,7 +49,7 @@ x=0
 for p in panels: top.alpha_composite(p,(x,0)); x+=p.size[0]+10
 top.alpha_composite(leg,(x,0))
 # vergelijkingsstrook
-refs=[('A_geel',E+'sprite_r3/A_geel.png'),('fase 2',E+'../emolga_evo/af/model.png')]+[(n,G%n) for n in ['murkrow','golbat','sableye','gligar','taillow','umbreon']]
+refs=[('A_geel',E+'sprite_r3/A_geel.png'),('fase 2',E+'../emolga_evo/af/volugo.png')]+[(n,G%n) for n in ['murkrow','golbat','sableye','gligar','taillow','umbreon']]
 cw=64*3+8
 strip=Image.new('RGBA',(len(refs)*cw,64*3+64+40),(255,255,255,255)); d=ImageDraw.Draw(strip)
 for i,(n,f) in enumerate(refs):

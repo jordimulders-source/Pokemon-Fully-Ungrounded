@@ -1,7 +1,7 @@
 # Clionice-icoon
 
 ## 17 dec: front als model (§0 nr. 28, 32–34)
-- Route: front `sneeuwbolslak_fase2/af/sneeuwbolslak_fase2.png`.
+- Route: front `sneeuwbolslak_fase2/af/clionice.png`.
 - Onmisbaar (SPEC): Clione-vorm van ijs; bevriezende bol met sneeuwstorm op de rug; rode kraag; vleugelflap/staart omhoog.
 - Gezichtstabel: één oog links, zwart met glans, vak [11,45,14,48] `glans`. Geen mond.
 - Palet pal3: ijs 3/6/5/4, kraag 8. f1: lichtste ijs 3 (veel witte spikkels zoals de front), f2: 214,238,244 → 6.

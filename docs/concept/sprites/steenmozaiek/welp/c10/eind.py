@@ -8,5 +8,5 @@ for t,n in [('','welp'),('_grijs','welp_grijs')]:
         px[k]=c
     im.save(f'af/{n}.png',transparency=0)
     Image.open(f'af/{n}.png').convert('RGBA').resize((512,512),Image.NEAREST).save(f'af/{n}_8x.png')
-im=Image.open('af/welp.png'); p=im.getpalette()[:48]
-open('af/welp_normal.pal','w').write('JASC-PAL\r\n0100\r\n16\r\n'+''.join(f'{p[i*3]} {p[i*3+1]} {p[i*3+2]}\r\n' for i in range(16)))
+im=Image.open('af/chiselcub.png'); p=im.getpalette()[:48]
+open('af/chiselcub_normal.pal','w').write('JASC-PAL\r\n0100\r\n16\r\n'+''.join(f'{p[i*3]} {p[i*3+1]} {p[i*3+2]}\r\n' for i in range(16)))

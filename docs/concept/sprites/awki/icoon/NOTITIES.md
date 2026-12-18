@@ -1,6 +1,6 @@
 # Princadee: party-icoon route 2 (batch A, 28 nov)
 
-- Status: **af**; eigen cijfer 7. Front: `docs/concept/sprites/awki/af/awki.png`.
+- Status: **af**; eigen cijfer 7. Front: `docs/concept/sprites/awki/af/princadee.png`.
 - Werkwijze: `icoon_proefrit/route2.py` met `config.json` (hier; `af/config.json` = de definitieve). Script niet aangepast, geen eigen extra stap.
 - Palet 5 (`.iconPalIndex = 5`); factor 0.43; fase [0.5, 0.5].
 - Kleur (frontindex → icoonindex, kleurtoon/ladder licht-midden-schaduw): {'1': 15, '2': 15, '3': 14, '4': 6, '5': 14, '6': 10, '7': 13, '8': 6, '9': 7, '10': 9, '11': 3, '12': 2, '13': 10, '14': 12, '15': 11}.

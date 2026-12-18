@@ -1,6 +1,6 @@
 # Eindkeuring onweerswolk-Altaria r5 (Dragonfly Cave-stijl, 21 nov)
 
-Getoetst: `altaria_r5.png` tegen het model (`model_kop/natief_kop15_dy10.png`, 3×3 natief per spritepixel, blok (X,Y) = natief x 3X+4, y 3Y−13), de goedgekeurde Swablu (`../af/swablu.png`) en Gen 3 Altaria/Swablu/Castform/Salamence/Flygon. Proefkopie met alle MOETEN: `proef_eindkeuring.png` (94 px anders dan r5, alpha +1/−1).
+Getoetst: `altaria_r5.png` tegen het model (`model_kop/natief_kop15_dy10.png`, 3×3 natief per spritepixel, blok (X,Y) = natief x 3X+4, y 3Y−13), de goedgekeurde Swablu (`../af/swablu_regional.png`) en Gen 3 Altaria/Swablu/Castform/Salamence/Flygon. Proefkopie met alle MOETEN: `proef_eindkeuring.png` (94 px anders dan r5, alpha +1/−1).
 
 ## Oordeel per punt
 - **Kop, ogen, snavel:** goed. Linkeroog (22,22–23) en rechteroog met glans (27–28,22–23) lezen beide op 1×; zwart alleen in de pupillen; snavel + wang volgen het model. Bevriezen.

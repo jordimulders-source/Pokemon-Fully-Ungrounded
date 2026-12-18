@@ -4,7 +4,7 @@ def rgba(p): return Image.open(p).convert('RGBA')
 def op(im,bg,f):
     b=Image.new('RGBA',im.size,bg+(255,)); b.alpha_composite(im); return b.resize((im.width*f,im.height*f),Image.NEAREST)
 e4,dj,e3=rgba('ek4.png'),rgba('ek4_dij.png'),rgba('../ek3/ek3.png')
-dun=rgba('../../../../dundragoon/af/dundragoon.png'); awk=rgba('../../../../awki/af/awki.png')
+dun=rgba('../../../../dundragoon/af/dundragoon.png'); awk=rgba('../../../../awki/af/princadee.png')
 m=Image.open('../../model/model.png').convert('RGB')
 W=3*520+8; vel=Image.new('RGB',(W,1700),(255,255,255)); d=ImageDraw.Draw(vel)
 y=4; d.text((4,y),'8x: ek4 (DC-eindkeuring) | ek4_dij (variant ronde voorste dij) | ek3 (Jordi: "ne edit is hem!")',fill=(0,0,0)); y+=14

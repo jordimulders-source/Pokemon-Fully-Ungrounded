@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/hatun_runa/af/hatun_runa.png 25x21 oy1 ox1 pal5 (eerste tabel kleurtabel.py)
+half_icoon: docs/concept/sprites/hatun_runa/af/kiskiddo.png 25x21 oy1 ox1 pal5 (eerste tabel kleurtabel.py)

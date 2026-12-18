@@ -1,3 +1,5 @@
+> **Naam: Saunowman** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Sneeuwmonster fase 2 (Ice/Fire; lijn Ice → Ice/Fire → Ice/Fire): SPEC
 Besluiten lijn: `docs/concept/IDEEEN.md` → "Extra Ice-lijn: Ice/Fire". Fase 1: `sneeuwmonster/af/`. Prompts: `gemini/PROMPTS.md`.
 
@@ -19,5 +21,5 @@ Besluiten lijn: `docs/concept/IDEEEN.md` → "Extra Ice-lijn: Ice/Fire". Fase 1:
 - r1a wijkt af van de prompt (mondje, dichte ogen, één band, bijna frontaal); Jordi koos r1a zo.
 
 ## Af (26 nov)
-- `af/sneeuwmonster2.png` (+ `_8x`) = `eindkeuring/ek6`. Rondes: maker r1–r4 (mond golvend, emmerduigen doorlopend, stenen), eindkeuring ek–ek6 (`eindkeuring/KEURING.md`).
+- `af/saunowman.png` (+ `_8x`) = `eindkeuring/ek6`. Rondes: maker r1–r4 (mond golvend, emmerduigen doorlopend, stenen), eindkeuring ek–ek6 (`eindkeuring/KEURING.md`).
 - Jordi: ooglid gebogen en stenen herkenbaar als steen (ek2–ek3); "ek4 leest het beste", variant A (ronde steenomtrek); gloed ook links, rechteroog boven rond (ek4); "alles wat rood is mag iets smoother, kijk naar hoe het model dat doet" (ek6, `referenties/jordi_ek5_rechte_lijnen.png`); "commit en push naar main".

@@ -1,3 +1,5 @@
+> **Naam: DJ Rotom** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # DJ Rotom (Electric/Steel, Rotom-vorm): SPEC
 
 Werkwijze: `docs/lessen/SPRITE_WERKWIJZE.md`.

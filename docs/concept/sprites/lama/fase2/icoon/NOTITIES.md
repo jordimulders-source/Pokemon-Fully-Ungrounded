@@ -1,6 +1,6 @@
 # Llamauler: party-icoon route 2 (batch A, 28 nov)
 
-- Status: **af**; eigen cijfer 6. Front: `docs/concept/sprites/lama/fase2/af/lama.png`.
+- Status: **af**; eigen cijfer 6. Front: `docs/concept/sprites/lama/fase2/af/llamauler.png`.
 - Werkwijze: `icoon_proefrit/route2.py` met `config.json` (hier; `af/config.json` = de definitieve). Script niet aangepast, geen eigen extra stap.
 - Palet 5 (`.iconPalIndex = 5`); factor 0.43; fase [0.5, 0.5].
 - Kleur (frontindex → icoonindex, kleurtoon/ladder licht-midden-schaduw): {'1': 15, '2': 15, '3': 14, '4': 6, '5': 6, '6': 7, '7': 3, '9': 10, '10': 10, '11': 13, '12': 9, '13': 4, '14': 11}.

@@ -1,3 +1,5 @@
+> **Namen:** **Oddish (regional)** = onderwater-Oddish; **Gloom (regional)** = onderwater-Gloom; **Vileplume (regional)** = onderwater-Vileplume (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze namen)
+
 # Onderwater-Oddish-lijn (Galápagos, regional form) — opnieuw (20 nov)
 
 **Kokerworm-richting geschrapt (Jordi, 20 nov):** "ja hier doen we een streep doorheen": de hele lijn, ook de kokerworm-Oddish. Bestanden blijven als naslag.
@@ -56,7 +58,7 @@
 - r2 naar Jordi (20 nov): "best netjes al, in het hoofd mag je wat meer kleurtinten/schaduw gebruiken voor de lava, voor de rest is het alleen afwerking".
 - r3 (lava: donkere randen, felle kruisingen, schaduwkant een tint donkerder), Jordi (20 nov): "ja fenomenaal werk wat betreft die lava" → lava in de brok bevroren.
 - r3 → Jordi: "ja graag wat meer bolling, schaduw, tinten etc, doe dat in een eindkeuring" → r4. Jordi vroeg ook of dit een duidelijke Water/Fire is: "Dat kunnen we wel wijsmaken toch, dat die onderwater leeft" (Claude: dieprood = diepzeekleur, vinnen, kelp, lavabrok = pillow lava).
-- r4 → Jordi: "commit en push naar main" → `af/gloom.png`.
+- r4 → Jordi: "commit en push naar main" → `af/gloom_regional.png`.
 
 ## Vileplume-sprite: feedback Jordi (20 nov, op r3)
 "best al een aardige start, het moet wat netter afgewerkt worden. Je mag qua gelaat afwerken van het model, het zou leuk zijn als we de ogen wel goed kunnen zien. Linkerpoot is te recht en de anemonen zijn niet allemaal even netjes"

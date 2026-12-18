@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/harpij_braviary/af/harpij.png 19x30 oy0 ox1 pal3 (pal3: donker leisteenblauw lijf als ladder 5 > 4 > 14 (pal0 heeft alleen 14/15 voor het lijf), kop wit 3 > 2 > 1, poten 6/5, oog oranje 13)
+half_icoon: docs/concept/sprites/harpij_braviary/af/harpiary.png 19x30 oy0 ox1 pal3 (pal3: donker leisteenblauw lijf als ladder 5 > 4 > 14 (pal0 heeft alleen 14/15 voor het lijf), kop wit 3 > 2 > 1, poten 6/5, oog oranje 13)

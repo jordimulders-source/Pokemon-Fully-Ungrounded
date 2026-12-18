@@ -1,3 +1,5 @@
+> **Naam: Cosmodome** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Ruimtestation (Cosmic/Steel-lijn, fase 3), SPEC
 
 Basis (eerdere besluiten, `satelliet_lijn/SPEC.md`): fase 3 = ruimtestation uit gekoppelde modules waarin de satellieten herkenbaar blijven, groter en complexer (zoals Magneton); pure machine; fase 1 (bol met oog) is onderdeel van fase 2 en 3 en wordt een steeds kleiner deel van het geheel; hele lijn Cosmic/Steel; wit/paars à la Mewtwo, cyber.
@@ -77,4 +79,4 @@ Open: aantal ogen, naam, evolutiemethode.
 - Eindkeuring r15 (`eindkeuring_r15/`): **PASS** na 36 indexwissels (PB/PF-rasterlijnen gelijk trapje, PE-bovenrand, buisrand 1 px, ruis, zwart lichtkant 0). Mastvakken: 3 px tussen de lijnen (lijnafstand 4); voorgelegd aan Jordi. Naar Jordi.
 - Jordi over eindkeuring r15: "nu is de onderste weer te lang, kom op zeg" · "wat een prutswerk de hele tijd" · "we hadden toch 3 vlakken afgesproken voor boven en onder?" · "het vergroot de hele sprite ook" · "zo slecht" → r16 (`sprite/r16/`): PF terug naar 3 vakken, eindigt achter PE (onder PE = r12), sprite weer tot rij 55.
 - Jordi: "ja maar dat soort shit zorgt ervoor dat je telkens op en neer gaat en je tig rondes nodig hebt om iets simpels voor elkaar te krijgen. Stuur deze maar naar de eindkeuring, heb geen zin meer om verder te nitpicken" → eindkeuring r16 (alleen uitvoering, vaste maten als harde eis).
-- **Af (26 nov):** `af/ruimtestation.png` (= eindkeuring_r16, PASS). Ter info, niet aangeraakt: twee paarse pixels op (25–26,47).
+- **Af (26 nov):** `af/cosmodome.png` (= eindkeuring_r16, PASS). Ter info, niet aangeraakt: twee paarse pixels op (25–26,47).

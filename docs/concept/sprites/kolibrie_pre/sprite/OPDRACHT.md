@@ -14,9 +14,9 @@ Bij een model (Gemini of ander) is de sprite de **verkleining van het model zelf
 
 ## Toegestane afwijkingen (bovenlaag, na de onderlaag)
 1. **Formaat (voorstel Claude, door Jordi niet afgewezen, "ga maar bouwen"):** pre-evo blijft klein, rond de maat van de oude sprite: totale breedte incl. snavel ±42 px (40–44), hoogte volgt uit het model. Op 64×64, onderaan geplaatst zoals andere Gen 3-sprites (pootjes ±onderste rij 56–60), horizontaal ongeveer gecentreerd.
-2. **Kleuren = het oude palet** ("kleuren blijven"): `../af/normal.pal` / `../af/kolibrie_pre.png` (lila/grijsviolet lijf, lichte lavendelwitte buik, donkerder blauwviolette vleugel, oranje pootjes, gele mondhoek, donkere omlijning #140E1E). Map de modelzones op deze tinten; het model is fletser/grijzer.
+2. **Kleuren = het oude palet** ("kleuren blijven"): `../af/normal.pal` / `../af/hummlet.png` (lila/grijsviolet lijf, lichte lavendelwitte buik, donkerder blauwviolette vleugel, oranje pootjes, gele mondhoek, donkere omlijning #140E1E). Map de modelzones op deze tinten; het model is fletser/grijzer.
 3. **Licht en schaduw naar Gen 3** (Jordi: "perspectief ... door slim kleur en schaduwgebruik"): licht linksboven, sikkelschaduw die de ronde vormen volgt (onder de buik, onder de kop/kin, achter op het lijf, verre kant), hooglicht linksboven op kop en borst; stappen ±30–40 helderheid zoals Taillow; gekleurde selout aan de lichtkant, donker aan de schaduwkant. Vorm/silhouet blijft van het model.
-4. **Oog:** neem het oog uit het model; leest het na de reductie niet, dan het Starly-oog van de oude sprite (`../af/kolibrie_pre.png`, zwart met witte glans, geen iris) pixel voor pixel.
+4. **Oog:** neem het oog uit het model; leest het na de reductie niet, dan het Starly-oog van de oude sprite (`../af/hummlet.png`, zwart met witte glans, geen iris) pixel voor pixel.
 5. **Pootjes:** in perspectief (verre poot iets hoger en verder naar achter), klein, omlijnd (SPRITE_KERN). Verder uit het model.
 6. Spikkels: alleen enkele duidelijke pixels op de modelplekken, geen ruis/dambord.
 

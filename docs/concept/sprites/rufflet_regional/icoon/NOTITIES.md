@@ -14,7 +14,7 @@ Route 2: `icoon_proefrit/route2.py` + eigen naloop `icoon_proefrit/batch_c_naloo
 Check-NEE die bij alle route 2-iconen terugkomt: "omlijning boven donkerder dan onder" (overal index 15, zoals Shuppetto/Pincurchin), "frame 2 10-50% anders" (frame 2 = alleen schuiven, zoals de goedgekeurde voorbeelden), hoekig/rond (komt uit het schrappen, niets rond getekend).
 
 ## 17 dec (gesprek 12): front als model (§0 nr. 28, 32–34), stap 1
-- Soort: Rufflet (regional). Route: front `rufflet_regional/af/rufflet.png`.
+- Soort: Rufflet (regional). Route: front `rufflet_regional/af/rufflet_regional_regional.png`.
 - Onmisbaar (SPEC/front): wit harpijkuiken rechtop, rode kuifveer, grijze vleugels, gele snavel en poten.
 - Gezichtstabel: oog `donker` [26,30,29,32] (zwart oog zonder glans); geen mond (snavel via de gewone reductie).
 - Valt weg: —.

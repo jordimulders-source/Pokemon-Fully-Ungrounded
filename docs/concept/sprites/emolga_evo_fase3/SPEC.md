@@ -1,3 +1,5 @@
+> **Naam: Batango (Emolga)** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Emolga-lijn fase 3: fruitvampier
 - Jordi (23 nov): "ik heb stiekem nu wel inspiratie gekregen hoe we de fruitvampier in het hele verhaal kunnen betrekken, dat kan misschien een 3e vorm in de emolga lijn worden" · "En als we voor een fase 3 fruitvampier gaan die op zijn kop hangt met de vleugels gesloten?"
 - Open: naam, methode, design interessanter maken.
@@ -12,7 +14,7 @@
 - Jordi "akkoord" → r5 bijsturen (`gemini/PROMPT_r5_bijsturen.md`): breder ±2,3:1, geel weg van snuit/kin (voorhoofdgeel blijft).
 - Over r5: "slechter geworden" (Claude: niet breder geworden, ±23 px; grijsblauwe oogvlek verdwenen; geel kin nu een driehoekje). r4 blijft de beste.
 - Jordi "akkoord" → r6 nieuwe startprompt (`gemini/PROMPT_r6.md`): r3 + 2,3:1 + gezicht van r4 (kin wit). Lukt het niet: r4 als model, breedte in de spritefase.
-- Over r6: "weer stapje beter, al twijfel ik over de kleur van het 'masker'". Claude: breedte weer ±23 px (Gemini negeert de maat); masker r6 lichter staalblauw (±111,132,154) dan het vizier van fase 2 (donker leigrijs uit de zwarte ramp, `emolga_evo/af/model.png`). Kleur kan in de spritefase zonder nieuwe Gemini-ronde.
+- Over r6: "weer stapje beter, al twijfel ik over de kleur van het 'masker'". Claude: breedte weer ±23 px (Gemini negeert de maat); masker r6 lichter staalblauw (±111,132,154) dan het vizier van fase 2 (donker leigrijs uit de zwarte ramp, `emolga_evo/af/volugo.png`). Kleur kan in de spritefase zonder nieuwe Gemini-ronde.
 - Jordi: "leest die voldoende als een evo?" → Claude: half (geen zwarte kap, bijna geen geel). Jordi "Alle 3 akkoord": A kap met V, B vleugels iets open met geel vlak, C oogvlek leigrijs → r7 nieuwe startprompt (`gemini/PROMPT_r7.md`).
 - r7: ±27,5 px breed (opgelost), kap-V en leigrijs goed. Jordi: "klopt de vleugelvorm nog?" → Claude: nee, vlakke panelen/revers; voorstel r8 bijsturen (`gemini/PROMPT_r8_bijsturen.md`): vingerbotten + geschulpte rand, duimklauw. Takje bovenaan weghalen in de spritefase.
 - r8 (bijsturen): "dit gaat fout" — Gemini plakte twee uitgespreide halloweenvleugels op de zijkanten bovenop de gesloten vleugels (4 vleugels). r7 blijft de beste.
@@ -30,4 +32,4 @@
 - r3 (maker): 8 keurderreparaties, diff alleen benoemde px. Volgende: eindkeuring Dragonfly Cave + omlijningsronde.
 - **Jordi (23 nov): "A_geel naar de eindkeuring"** (kap met V + geel voorhoofdvlekje + leigrijze oogvlek).
 - Eindkeuring r3 (A_geel): BIJNA, 5 reparaties (35 px; outline base lichtkant tint 2, binnenlijn, open rand, losse px, kruinlijn). Claude voerde ze per script exact uit → `sprite_r4/A_geel.png` (+ `_8x`, `vergelijk.png`). Ter info: 1024 px (checklist fase 3 1700–2600; komt door het smalle hangmodel). Aan Jordi.
-- **Af (Jordi, 23 nov): "de designs zijn tof"** → `af/fruitvampier.png` (= sprite_r4/A_geel), `af/lijn.png`. Open (Jordi): "of fase 2 evolved in 3 of naast elkar komen te staan, maar dat is iets voor mij om te bedenken."
+- **Af (Jordi, 23 nov): "de designs zijn tof"** → `af/batango.png` (= sprite_r4/A_geel), `af/lijn.png`. Open (Jordi): "of fase 2 evolved in 3 of naast elkar komen te staan, maar dat is iets voor mij om te bedenken."

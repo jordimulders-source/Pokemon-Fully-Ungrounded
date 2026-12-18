@@ -4982,20 +4982,209 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - `wachtrij.py`: beide conventies voor twee soorten in één map (`icoon_<naam>/af` en `icoon/<frontnaam>/af`). Steenmozaiek heeft de welp dubbel (`icoon_welp/af` en `icoon/welp/af`, twee sessies).
 - WACHTRIJ opnieuw: 131 van 137 af; open alleen gesprek 12 (6 soorten, wacht op Jordi).
 
-### [v0.0.1094] - Iconen gesprek 12: vijf keuzes van Jordi af (17 dec)
+### [v0.0.1094] - Dubbel welp-icoon opgeruimd
+- Steenjaguar-welp (Chiselcub): oudere `steenmozaiek/icoon_welp/` (r6, 15 dec) verwijderd; `steenmozaiek/icoon/welp/af/` (Jordi's keuze "2.2", gesprek 3) blijft (Jordi: "Rechts uiteraard").
+
+### [v0.0.1095] - Eén naamlijst; overzichten compacter
+- Aanleiding (Jordi, 17 dec): "Hoe kan het dat sommige gesprekken nog steeds niet de committed pokemon namen gebruiken?" en "Ik probeer zelf de namen ook te onthouden, dus wil die 100% blijven gebruiken vanaf nu". Oorzaak: CLAUDE.md zei nog 41 keer "naam open", de namen stonden verspreid over gedateerde blokken in POKEMON.md en 17 SPEC's waren verouderd.
+- Nieuw: `docs/concept/NAMEN.md`, de enige naamlijst (137 soorten: naam, type, werkomschrijving, spritepad; vier secties zoals het overzichtsvel). `sprites/showcase/maak_vel.py` leest die lijst nu in (het vel komt pixel voor pixel gelijk uit).
+- 117 SPEC's beginnen met de naam (of namen van de lijn); alle "naam open"/"werknaam open" bij benoemde soorten vervangen (SPEC's, POKEMON.md, IDEEEN.md). Uitzondering: de ability-naam van Silicobra (regional) is echt nog open.
+- CLAUDE.md: nieuwe vaste regel "Namen: 100% de vastgelegde namen"; Stand van zaken van ±37 KB naar een korte versie met namen en rollen (starters, regional birds, pseudo's, legendaries) en verwijzingen. De oude tekst staat als naslag in `docs/concept/sprites/STAND_ARCHIEF.md`. Twee Gemini-lessen daaruit naar `docs/lessen/GEMINI.md`.
+- POKEMON.md: de werknamen-blokken (7 nov–8 dec) zijn verplaatst naar `NAAMVOORSTELLEN.md` → "Geschiedenis"; POKEMON.md verwijst naar NAMEN.md.
+- TODO.md → Ontwerpen: afgeronde lijnen eruit (met namen in één regel), verouderde "namen open"/"fase 2 open" weg. CONCEPT.md-index: NAMEN, NAAMVOORSTELLEN, DEX-, techniek- en spritebestanden erbij. AGENTS.md: noem de soort in elke opdracht bij de naam uit NAMEN.md.
+
+### [v0.0.1096] - Battle sim: raamwerk als aparte ROM (17 dec)
+- Jordi: "Ga het raamwerk voor een battle Sim bouwen. Beetje pokemon showdown achtig, maar volledig vanuit de emerald engine. Dit wordt een aparte rom, maar de data van de pokemon, battle engine etc is altijd volledig gelijk aan de main game."
+- `make battlesim -j8` → `pokeemerald-sim.gba` uit dezelfde bron (`-DBATTLE_SIM=1`, eigen objectmap `build/emerald-sim`, `make tidysim`). Alles van de sim in `src/battle_sim.c`; haakjes in `main_menu.c` (na de titel naar het sim-menu), `title_screen.c` (geen Quickstart), `debug.c` (`GetDebugAiTrainer` geeft de sim-tegenstander; de sim gebruikt de debug-gevechtsroute) en `battle_script_commands.c` (geen EXP in de sim).
+- Hoofdmenu: Random Singles/Doubles, Team Singles/Doubles, Play again, Team Builder, Level (As built/50/100), AI (Smart/Smart+Predict/Basic), Save. Random teams: 6 eindvormen (zonder restricted/mythical), 2 STAB-aanvallen, competitief item, 84 EV's.
+- Team Builder: 6 teams in pc-box 1–6 (geen nieuwe save-data). Soort, level, item, ability, nature, 4 moves (alleen leerbaar), EV's/IV's per stat, shiny; frontsprite, typeblokjes, BST, move-info en berekende stats in het infovak.
+- Types als gekleurde typeblokjes zoals in de game-menu's (Jordi).
+- Ungrounded-teams als tegenstander (Jordi: Stadium-pool, 113 trainers): `tools/grounded/battle_sim_teams.py`, bron `src/data/battle_sim/ungrounded.party`; ontbrekende soorten vervangen door een vergelijkbare (types + BST), header bij elke build opnieuw uit de huidige data (Cosmic e.d. volgt vanzelf).
+- Getest in mGBA: menu, random gevecht, teambouwer, team tegen RED (vervangingen Roserade/Oricorio/Seismitoad), terug naar het menu na het gevecht. Hoofdgame bouwt ook.
+- Uitleg en volgende stappen: `docs/battle_sim/BATTLE_SIM.md`.
+
+### [v0.0.1097] - Battle sim: testgevecht van begin tot eind (17 dec)
+- Random Singles lv 100 helemaal uitgespeeld in mGBA (Garbodor, Pelipper, Espeon, Garchomp, Conkeldurr, Baxcalibur tegen Cooltrainer Sam): 5 wissels na flauwvallen, uitslag verloren, terug in het sim-menu met "Last battle: lost". Geen crash of assert; FU-mechanics (acid rain, Lager Lagoon, Cold Shoulder) werken.
+- Bevindingen (nog niet aangepast): na verlies "You gave ¥3000 to the winner…" (geld heeft in de sim geen nut); random sets geven onbruikbare moves (Belch zonder bes, statusmoves naast Assault Vest).
+- Testscript `tools/grounded/battle_sim_test.py`; overzicht `docs/battle_sim/testgevecht_17dec.png`.
+
+### [v0.0.1098] - Battle sim: geen geld, nettere random sets (18 dec)
+- Geen geld meer in de sim (Jordi: "Prima"): bij winst geen "You got ¥…", bij verlies geen "You gave ¥…" en geen whiteouttekst (`Cmd_getmoneyreward` en `BS_JumpIfNoWhiteOut` met `BATTLE_SIM`). Na winst zegt de tegenstander "Good battle!" in plaats van een leeg tekstvak.
+- Random sets: geen moves die zonder voorwaarde of partner niet werken (Belch, Last Resort, Snore, Sleep Talk, Dream Eater, Natural Gift, Spit Up/Swallow, Synchronoise, Helping Hand, Ally Switch, After You, Fling, Steel Roller, Aurora Veil, Burn Up-achtigen, Shell Trap, Recycle, Stuff Cheeks, Teatime); een set met statusmoves krijgt geen Assault Vest of Choice-item.
+- Getest: 2 gevechten verloren en 2 gewonnen (HP van de tegenstander op 1 gezet), telkens zonder geldtekst terug in het menu. Hoofdgame bouwt ook.
+
+### [v0.0.1099] - Klaar = naar main; documentatie gelijkgetrokken
+- Jordi (18 dec): "merge naar main en doe alle drie de punten, zorg er ook voor dat ik niet meer handmatig hoef te zeggen telkens dat het naar main gaat als iets klaar is". v0.0.1095 (NAMEN.md) staat op `main`.
+- CLAUDE.md → Bouwen en testen: nieuwe regel "Klaar = naar `main`": afgerond werk zelf mergen naar `main` en pushen, zonder te vragen en zonder PR (eerst `main` binnenhalen, nooit force-pushen). Afronden en Sessies aangepast; AGENTS.md: `main` is de bron (oude `master`-lessen uit Ungrounded samengevoegd).
+- CLAUDE.md gelijkgetrokken: `master` → `main` (bestaat alleen nog); versies "nu 0.0.x (skelet), daarna 0.8.x …"; ROM-ruimte nu ±17,9 MB vrij (laatste meting in STAND_TECHNIEK) in plaats van de Ungrounded-cijfers (kostenregels blijven).
+- Naslag apart: `KRITIEK_RONDE1`, `KEURING_RONDE5`, `BLINDTEST_RONDE7`, `PROMPT_NACHTAAP_FASE3` → `docs/concept/sprites/naslag/`; `RETRO_*` → `docs/lessen/naslag/`; verwijzingen bijgewerkt. `SPRITE_PLAN.md` heeft een naslagkop (geldend: SPRITE_KERN + SPRITE_WERKWIJZE).
+- Korte SPEC (wegwijzer met naam bovenaan) voor de mappen zonder SPEC: Palpaca, Nocticue, Cuyby, Cuychu, glitch-lijn (Missingraph., Errorlog, Malhydra), Grimer (regional), Muk (regional).
+
+### [v0.0.1100] - Frame 2 per script: batch E (18 dec)
+- Jordi: "Ga werken aan de frame 2 voor alle pokemon waarvan je denkt geen Gemini nodig te hebben". Controle: alle 64 bestaande script-frame 2's (batch A–D, Gumfish, Hexpress) hebben nog exact de huidige front als frame 1. Ontbraken: de 8 soorten die na 27 nov af kwamen; alle 8 per script gedaan.
+- `graphics_proef/frame2/batch_e/` (script `batch_e.py`, `animids.txt`, vel `batch_e_vel.png`, per soort anim_front 64×128 + gif; `raster.py` = front op 10× met coördinaten):
+  - Tillegs: voorvleugel slaat omhoog (achtervleugel niet: draaien kostte zijn binnenlijn), `ANIM_V_SLIDE`.
+  - Harvestilt: lijf zakt 2 px door de knieën, `ANIM_V_SQUISH_AND_BOUNCE`.
+  - Stellet: vliesvleugel slaat omhoog, `ANIM_V_SLIDE`. Supernyx: vleugels omhoog + vonken naar buiten, `ANIM_V_SLIDE`. Singulord: scherven 1 px naar buiten, `ANIM_V_SHAKE`.
+  - Pumakay: alleen de staarten zwiepen (twijfel: viervoeter; een echte pose wordt Gemini), `ANIM_V_SLIDE`.
+  - Yakuray: beide koppen 1 px omhoog, geestenstaart wappert, `ANIM_V_SLIDE`.
+  - Mamallpa: alles boven de rokbanden 2 px omhoog (rek op rij 48; rij 45 gaf strepen onder de hand), `ANIM_V_SHAKE`.
+- Daarmee heeft elke soort die per script kan een frame 2; de rest (G) wacht op de Gemini-pakketten.
+
+### [v0.0.1101] - Frame 2 per script goedgekeurd (18 dec)
+- Jordi keurde per animatiesoort één gif ("Als ik 1 soort goed keur is de hele batch goed"; "alle 7 goedgekeurd. Top."): alle script-frame 2's in `graphics_proef/frame2/batch_a`–`batch_e` zijn af (72 soorten), ook de soorten die eerder als zwak golden.
+- Nog zonder frame 2: 60 soorten (categorie G, via Gemini) + Sunperor (alleen een kandidaat uit de proefserie; gaat via de opknapronde).
+
+### [v0.0.1102] - Frame 2: bewegingswensen voor Gemini (18 dec)
+- Jordi: "Picapau kan je laten springen, gnomini en gnomad op en neer laten waggelen. Terroraxe lijn ook een soort sprong. De rest eens dat die vetter kunnen" en "Met Gemini, dus die komen nog". Vastgelegd in `graphics_proef/PLAN.md` voor de frame 2-prompts.
+
+### [v0.0.1103] - Frame 2: Sunperor goedgekeurd, sprongen en waggelen per script (18 dec)
+- Jordi: "Ja, Sunperor goedgekeurd" → proefserie-kandidaat naar `graphics_proef/frame2/af/sunperor_anim_front.png` (frame 1 = huidige front); animatie voorlopig `ANIM_V_SLIDE`.
+- Jordi: "Die andere kan je alvast maken toch? Picapau enzo" → per script in `frame2/batch_e/`: Picapau (afzet: lijf 2 px gestrekt, staart mee) en Pecklith (lijf 2 px gestrekt) met `ANIM_V_JUMPS_SMALL`; Terroraxe (poten 2 px opgetrokken) met `ANIM_V_JUMPS_BIG`; Gnomini en Gnomad (rechtervoet 2 px van de grond) met `ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL` (hupsend kantelen).
+- `frame2/f2lib.py`: engine-simulatie van `ANIM_V_JUMPS_SMALL/BIG` en `ANIM_BOUNCE_ROTATE_TO_SIDES(_SMALL)` erbij (nagerekend uit `src/pokemon_animation.c`).
+
+### [v0.0.1104] - Frame 2: batch E goedgekeurd, Gemini-prompts voor de rest (18 dec)
+- Jordi: "Goedgekeurd" (Picapau, Pecklith, Terroraxe, Gnomini, Gnomad). Alle frame 2's per script zijn af.
+- `graphics_proef/pakketten/FRAME2_GEMINI.md`: de frame 2-prompts van de 55 open soorten op één plek (uit de pakketten, met bijlagepad; bijlagen gecontroleerd tegen de huidige fronts; Abra regional zonder open mond, want het ontwerp heeft geen mond). Prompts in de chat gegeven.
+
+### [v0.0.1105] - Frame 2: werkpagina voor de telefoon (18 dec)
+- Jordi werkt vanaf zijn telefoon en heeft de bijlagen nodig: pagina https://claude.ai/artifact/HMPWWuqrgTrXTC3ckawBZu met per soort de 8×-bijlage, de prompt (kopieerknop) en een vinkje "af" (de 55 soorten uit `pakketten/FRAME2_GEMINI.md`).
+
+### [v0.0.1106] - Frame 2: Soulibri was al af (18 dec)
+- Jordi: "Soulibri was al af toch?" Ja: `kolibrie/af/anim_front.png` (19 nov, "uitstekend, frame 1 en 2 zijn klaar"). Van de Gemini-lijst en de telefoonpagina gehaald; nog 54 soorten open. Gecontroleerd: geen andere open soort heeft al een frame 2 bij de huidige front (alleen oude rondes en referenties).
+
+### [v0.0.1107] - Spritebestanden heten naar de Pokémon (18 dec)
+- Jordi: "De namen van de images zijn ook nog niet allemaal de pokemon namen". De eindsprites in `af/` van 95 soorten zijn hernoemd naar de naam uit `NAMEN.md` (198 bestanden met hun `_8x`/keuring-bijbestanden, bv. `hoatzin/af/hoatzin_fase2.png` → `hoatoxin.png`, `pachamama/af/pachamama.png` → `mamallpa.png`, `oricorio_dansen/samba/af/samba.png` → `oricorio_samba.png`). Cuyby en Cuychu hadden hun eindsprite alleen in een rondemap: kopie als `cuyby/af/cuyby.png` en `cuyby_evo/af/cuychu.png`. Icoonsubmappen mee: `hoatzin/icoon_fase1` → `icoon_stinkling`, `steenmozaiek/icoon/welp` → `icoon/chiselcub`, `icoon/steenjaguar` → `icoon/mosaguar`.
+- Alle verwijzingen bijgewerkt (NAMEN.md, SPEC's, icoonconfigs en -rapporten, frame 2-lijsten, scripts); CHANGELOG en `docs/ungrounded/` niet. Controle: geen verwijzing meer naar een oude naam; overzichtsvel gelijk aan vóór het hernoemen (opnieuw opgeslagen, de oude versie liep een paar pixels achter); WACHTRIJ per soort gelijk (131 van 137).
+- Fout uit v0.0.1095 hersteld: `icoon_pijplijn/wachtrij.py` las de soorten nog uit `maak_vel.py` en crashte; leest nu NAMEN.md.
+- Regel in NAMEN.md + CLAUDE.md: eindsprite heet `<naam>.png` (kleine letters, `_`; regionale vormen `<soort>_regional.png`); mapnamen blijven werknamen.
+
+### [v0.0.1108] - Cries Gnome-lijn, ronde 1 (18 dec)
+- Jordi: "Late we cries maken voor de Gnomini lijn." Vijf cries in `docs/concept/cries/gnome/` (Gnomini, Gnomad, Gnometrotter Rock/Grass/Ice), Jordi's woorden en de opbouw in `docs/concept/cries/README.md`.
+- Nieuw: `tools/grounded/fu_cries.py` (cries synthetiseren: harmonischen onder klinkerformanten, gevormde ruis, galm; 8-bit 13379 Hz). Nog niet in de ROM.
+
+### [v0.0.1109] - Cries Gnome-lijn, ronde 2 (18 dec)
+- Jordi over r1: "Ik vind ze een beetje teveel ruis klinkend, plus de stemmen zijn echt mensen stemmen en niet genoeg pokemon cries". r1 naar `cries/gnome/r1/`; r2 in `cries/gnome/r2/`: FM-creature-stem in plaats van klinkerformanten, geen ademruis of ruisgalm, getoonde lagen (steenkloppen, krakjes/tinkels; bladgeritsel korter en zachter).
+### [v0.0.1110] - Frame 2: Gemini batch 01 (starterlijnen) goedgekeurd (18 dec)
+- Jordi stuurde de eerste Gemini-frame 2's (batch 01, de starterlijnen). Omgezet met `frame2/gemini/batch_01/rooster64.py` (vast raster van 64 cellen op de 2000 px-uitvoer) en `omzet.py` (kleuren naar het palet van de front, witte achtergrond naar index 0); frame 1 blijft de huidige front.
+- Goedgekeurd (Jordi: "Ja, de andere zeven zijn goedgekeurd"): Palpaca, Llamauler, Cholucha, Bandolingo, Coathief, Nocticue, Moonkey; naar `frame2/af/` (animatie voorlopig `ANIM_V_SLIDE`).
+- Vigiloot: eerste versie te statisch (Jordi: "Ik vind eigenlijk alleen vigiloot te statisch, misschien moet meer bewegen dan alleen zijn arm"); vergelijkingsvel met echte Gen 3-frame 2's in `batch_01/gen3_voorbeelden.png`. Tweede versie afgekeurd (Jordi: "Nu zijn de klauwen geen koevoeten meer en blijft de staande pose toch hetzelfde. Dit vind ik niks"); nieuwe prompt volgt.
+
+### [v0.0.1111] - Frame 2: nieuwe prompts Vigiloot, Kiskiddo, Princadee (18 dec)
+- Jordi: "Ja die was teveel hetzelfde" (de stand van Vigiloot) en "Kiskiddo en Princadee hebben ook een nieuwe prompt nodig. Daar verandert alleen de snavel". De drie prompts in `pakketten/FRAME2_GEMINI.md` vragen nu om beweging door het hele lijf (geen "stay exactly where they are" meer); bij Vigiloot staan de koevoetklauwen er met naam in.
+
+### [v0.0.1112] - Frame 2: Hummlet, Picaraio, Lanymph, Chiselcub, Mosaguar goedgekeurd (18 dec)
+- Gemini-frame 2's omgezet in `frame2/gemini/batch_02/` (zelfde `rooster64.py` + `omzet.py`); alle vijf op het raster van de front.
+- Goedgekeurd (Jordi: "de andere vier goedgekeurd"; Picaraio na de animatiekeuze); naar `frame2/af/`.
+- Picaraio (Jordi: "Picaraio mag ook bewegen in de animatie", "Picaraio mag meer golven zoals vliegende pokemon doen"): `ANIM_V_SLIDE_WOBBLE` (de animatie van Pelipper: op en neer deinen en kantelen). Gekozen uit twee (Jordi: "die eerste het beste"); de andere was `ANIM_FIGURE_8` (Fearow, liggende acht met spiegelen). Beide nu nagebootst in `f2lib.py`.
+
+### [v0.0.1113] - Frame 2: Kiskiddo, Princadee, Vigiloot goedgekeurd (18 dec)
+- Gemini-resultaten van de nieuwe prompts (beweging door het hele lijf) omgezet in `frame2/gemini/batch_03/`.
+- Princadee: oog en het stuk boven het oog uit frame 1 teruggezet, 1 rij lager zoals de kop (Jordi: "Princadee heeft een ander oog"; "kan je de onderkant van de kuif ook fixen?" / "Dus boven het oog dat stuk"); `oog_princadee.py`.
+- Goedgekeurd (Jordi: "Alle drie goedgekeurd"); naar `frame2/af/`. Stand: 15 van de 54 Gemini-soorten af, 39 open.
+
+### [v0.0.1114] - Frame 2: nieuwe prompts Impyre en Blasphlamous (18 dec)
+- Jordi: "De eerste mag wat meer voorover gebogen, zodat het lijkt alsof die een sprongetje maakt. Blasphlamous speelt met de vlam in zijn hand en zweeft op en neer". Beide prompts in `pakketten/FRAME2_GEMINI.md` herschreven.
+
+### [v0.0.1115] - Frame 2: Pitaling-lijn en Gnometrotter (3 vormen) goedgekeurd (18 dec)
+- Gemini-frame 2's van Pitaling, Pitaleap, Pitarex en Gnometrotter (Ice, Grass, Rock) omgezet in `frame2/gemini/batch_04/`; alle zes op het raster van de front, geen losse pixels.
+- Goedgekeurd (Jordi: "Deze zijn goed imo"); naar `frame2/af/`. Stand: 21 van de 54 Gemini-soorten af, 33 open.
+
+### [v0.0.1116] - Frame 2: Impyre en Blasphlamous goedgekeurd (18 dec)
+- Gemini-resultaten van de nieuwe prompts omgezet in `frame2/gemini/batch_05/`. Impyre buigt voorover, met in het spel twee kleine sprongen (`ANIM_V_JUMPS_SMALL`); Blasphlamous speelt met de vlam en zweeft langzaam op en neer (`ANIM_V_SLIDE_SLOW`, nu ook nagebootst in `f2lib.py`).
+- Goedgekeurd (Jordi: "Ja"); naar `frame2/af/`. Stand: 23 van de 54 af, 31 open.
+
+### [v0.0.1117] - Frame 2: Capybarrel, Hornlet, Impalar, Kudoro, Yetitowel, Stinkling, Hoatoxin, Skinguin goedgekeurd (18 dec)
+- Gemini-frame 2's omgezet in `frame2/gemini/batch_06/` (Skinguin herkend door vergelijking met alle fronts). Capybarrel, Hornlet, Impalar en Kudoro zijn subtiel (alleen de mond).
+- Goedgekeurd (Jordi: "Alle acht goedgekeurd"); naar `frame2/af/`. Stand: 31 van de 54 af, 23 open.
+
+### [v0.0.1118] - Frame 2: nieuwe prompt Alphyena (18 dec)
+- Jordi: "Alphyena wil ik een prompt waar die op beide voorpoten staat en een typische hyena giechel doet qua gelaat". Prompt in `pakketten/FRAME2_GEMINI.md` herschreven.
+- PLAN.md: Capybarrel, Hornlet, Impalar en Kudoro (subtiel) later eventueel meer beweging (Jordi: "Kunnen altijd nog in de toekomst aangepast worden").
+
+### [v0.0.1119] - Frame 2: nieuwe prompt Bibuilder (18 dec)
+- Jordi: "Bibuilder mag een prompt waar die het potlood de lucht in gooit, indien mogelijk". Prompt in `pakketten/FRAME2_GEMINI.md` herschreven (de oude sprak van een "wooden beam").
+
+### [v0.0.1120] - Frame 2: nieuwe prompt Krickestro (18 dec)
+- Jordi: "Krickestro mag ook een nieuwe prompt, die moet een dirigenten beweging maken, dus dat stokje zijwaarts bewegen en met het lichaam ook mee zoals een echte dirigent". Prompt in `pakketten/FRAME2_GEMINI.md` herschreven.
+
+### [v0.0.1121] - Frame 2: Gemini batch 07, Poliwag per script, 14 nieuwe prompts (18 dec)
+- Jordi: "Ok ik heb de rest nu volledig gedaan. Ik stuur de afbeeldingen mee die goed zijn". Omgezet en in `frame2/af/` (`ANIM_V_SLIDE`): Ludicolo (gaucho), Bibuilder, Alphyena, Silicobra (regional), Krickestro, Salticonda, Poliwhirl (regional), Poliwrath (regional). Omzetting in `frame2/gemini/batch_07/`.
+- Harpiary zat bij de bijlagen, maar Jordi vraagt er een nieuwe prompt voor ("spreidt beide vleugels. De linker was niet goed duidelijk in de Gemini optie"); niet in `af/`.
+- Poliwag (regional) per script (Jordi: "Poliwag kan je zelf doen, op en neer laten bewegen"): lijf zakt 2 px, `ANIM_V_SQUISH_AND_BOUNCE` (`frame2/batch_e/batch_e.py`).
+- Nieuwe prompts in `pakketten/FRAME2_GEMINI.md` naar Jordi's suggesties: Abra (possum), Kadabra en Alakazam (mond dicht, kaart), Rufflet (huppeltje), Harpiary (beide vleugels), Oricorio cumbia/tango/samba (dansmove), Lombre (knokkels kraken), Mr. Mime (jab met lijf mee), Mr. Prime (bartitsu), Jynx (vleugels laag), Hitmonchan (Shoryuken), Kunturay (flappen).
+- Kunturay: de legendary birds in de repo gebruiken geen waggel-animatie (Articuno/Ho-Oh `ANIM_GROW_VIBRATE`, Zapdos `ANIM_FLASH_YELLOW`, Moltres `ANIM_V_SQUISH_AND_BOUNCE_SLOW`, Lugia `ANIM_GROW_IN_STAGES`); keuze zodra frame 2 er is.
+- Stand: 40 van 54 Gemini-soorten af, 14 open.
+
+### [v0.0.1122] - Frame 2: Gemini batch 08 (18 dec)
+- Jordi: "Deze zijn goed". In `frame2/af/`: Abra (regional), Kadabra (regional), Rufflet (regional), Harpiary, Oricorio (tango), Oricorio (samba), Lombre (gaucho), Mr. Mime (regional). Omzetting in `frame2/gemini/batch_08/`.
+- Abra: "Abras staart moet het uiteinde alleen een punt zijn": de krul loopt nu uit in één pixel (oude versie `abra_regional_stompe_staart.png`).
+- Kadabra: "Kadabras snor is weg": snuit met snor (rijen 23–29) uit frame 1 teruggezet, 2 px naar rechts zoals de kop (oude versie `kadabra_regional_zonder_snor.png`).
+- Lombre (gaucho): "2 keer zijn vuisten tegen elkaar slaat voordat die dus naar frame 1 terug gaat": eigen frametabel `FRAME(0,6) FRAME(1,10) FRAME(0,6) FRAME(1,10) FRAME(0,1)` (staat in `af/animids.txt`); `f2lib.render_gif` kreeg de optie `reeks` om zo'n frametabel als gif te tonen.
+- Kunturay: Jordi vroeg "rood en daarna goud laten gloeien"; proef-gifs (alleen gloeien, en gloeien + waggelen) gestuurd. Kan alleen met een eigen animatie (`GlowColor` twee keer na elkaar); inbouwen zodra Kunturay in de ROM zit.
+- Stand: 48 van 54 af; open: Alakazam (regional), Oricorio (cumbia), Mr. Prime, Jynx (regional), Hitmonchan (regional), Kunturay.
+
+### [v0.0.1123] - Frame 2: Gemini batch 09, Hitmonchan-shoryuken, nieuwe prompts Alakazam en Oricorio (cumbia) (18 dec)
+- In `frame2/af/`: Mr. Prime, Jynx (regional), Hitmonchan (regional), Kunturay. Omzetting in `frame2/gemini/batch_09/`.
+- Hitmonchan (regional), Jordi: "mag je een soort van shoryuken animatie van maken, dat die ook echt draait en hoger gaat (deels uit beeld) met sneeuwvlokken (indien dat kan)". Proef: frame 2 draait één keer om de lengteas (spiegelt halverwege, kan met affine zoals Figure8), stijgt 52 px tot deels boven de schermrand en valt terug; versie met en zonder sneeuwvlokken (`hitmonchan_regional_shoryuken*.gif`, script `batch_09/hitmonchan_shoryuken.py`). Vlokken = eigen sprites in eigen code; inbouwen zodra de soort in de ROM zit.
+- Nieuwe prompts in `pakketten/FRAME2_GEMINI.md`: Alakazam (regional) ("die blijft teveel in dezelfde pose, die mag veel meer met zijn lichaam richting camera") en Oricorio (cumbia) ("mag ook een meer gedraaide pose, zodat het een echte danspas is").
+- Stand: 52 van 54 af; open: Alakazam (regional), Oricorio (cumbia); animatiekeuzes Kunturay en Hitmonchan.
+
+### [v0.0.1124] - Frame 2: zonneflits-proef Kunturay (18 dec)
+- Jordi: "Bij Kunturay vind ik de kleuren goed, is het mogelijk om er nog een soort gouden cirkel met rood erin vanuit het midden te laten vergroten als een soort van zonne flash". Proef: tijdens de gouden gloed groeit een rode schijf met gouden rand vanuit het midden en vervaagt; versie achter en voor de vogel (`frame2/af/kunturay_zon_achter.gif`, `kunturay_zon_voor.gif`, script `batch_09/kunturay_zon.py`). In de game: eigen sprite of BG-effect, eigen code; inbouwen zodra Kunturay in de ROM zit.
+
+### [v0.0.1125] - Frame 2: animatie Kunturay gekozen (18 dec)
+- Jordi: "Achter met waggel". Kunturay: rood en daarna goud gloeien, zonneflits (rode cirkel met gouden rand) groeit achter de vogel, met waggel (`ANIM_H_SLIDE_WOBBLE`). Gif `frame2/af/kunturay_zon_achter_waggel.gif`, vastgelegd in `frame2/af/animids.txt`; inbouwen (eigen code) zodra Kunturay in de ROM zit.
+
+### [v0.0.1126] - Frame 2: animatie Hitmonchan gekozen, rugsprites simpel (18 dec)
+- Jordi: "Hitmonchan met sneeuwvlokken". Hitmonchan (regional): shoryuken met sneeuwvlokken (`frame2/af/hitmonchan_regional_shoryuken_vlokken.gif`), vastgelegd in `frame2/af/animids.txt`; inbouwen (eigen code) zodra de soort in de ROM zit.
+- Jordi: "Voor de backsprites laten we het simpel houden": rugsprites alleen met de standaard `backAnimId`-bewegingen (drie varianten per nature), geen eigen effecten. Kyogre heeft in de repo al `BACK_ANIM_SHAKE_GLOW_BLUE`.
+
+### [v0.0.1127] - Rug-animatie Kunturay (18 dec)
+- Jordi: "Legendaries uitzondering. Dus Kunturay krijgt wederom de rood goud gloed met het zon effect". Rugsprites blijven simpel, behalve legendaries; Kunturay krijgt op de rug dezelfde rood-goud gloed met zonneflits als op de front (vastgelegd in `graphics_proef/PLAN.md` en `frame2/af/animids.txt`). Inbouwen zodra Kunturay en zijn rugsprite in de ROM zitten.
+
+### [v0.0.1128] - Frame 2: proef-animaties Pumakay en Yakuray (18 dec)
+- Jordi: "Voor de front sprite zou ik Pumakay een groene en daarna paarse gloed willen geven en wat rondvliegende blaadjes. Yakuray krijgt een blauwe gloed en daarna een grijze met een grijs mistig effect daarna". Proef-gifs in `frame2/legendaries/` (`pumakay_legend.gif`, `yakuray_legend.gif`, script `legend_anim.py`): gloed zoals de engine (`GlowColor`), 7 blaadjes die om Pumakay cirkelen (achterlangs achter de sprite), mist als geditherde grijze wolkjes rond het onderlijf die opkomen en wegtrekken. Effecten = eigen code; inbouwen zodra de soorten in de ROM zitten.
+
+### [v0.0.1129] - Frame 2: Yakuray-mist dikker, Mamallpa open (18 dec)
+- Jordi: "De mist bedekt heel het lichaam en dikker. Mogelijk dat ik frame 2 nog anders wil later." Mist in `frame2/legendaries/legend_anim.py`: 22 wolken over het hele lijf, op het hoogtepunt dicht (alleen bij opkomen/wegtrekken geditherd).
+- Mamallpa: "moeten we ook iets mee maar geen inspiratie"; voorstellen in de chat, keuze open (`frame2/af/animids.txt`).
+
+### [v0.0.1130] - Frame 2: Yakuray schudt (18 dec)
+- Jordi: "Yakuray mag ook schudden". In de proef schudt Yakuray zijwaarts (3 px, het tempo van `ANIM_H_SHAKE`) zolang de blauwe en grijze gloed duren; daarna komt de mist (`frame2/legendaries/legend_anim.py`).
+
+### [v0.0.1131] - Frame 2: Gemini batch 10 (alle 54 af), proef Mamallpa (18 dec)
+- Jordi: "hier de laatste twee": Alakazam (regional) en Oricorio (cumbia) omgezet (`frame2/gemini/batch_10/`) en in `frame2/af/`. Frame 2 is nu af voor alle 54 Gemini-soorten (en alle script-soorten).
+- Mamallpa, Jordi: "1 en 2 samen voor Mamallpa": proef-gif `frame2/legendaries/mamallpa_legend.gif` (script `legend_anim.py`): gloed in goud, groen en blauw (de kleuren van Kunturay, Pumakay en Yakuray); bij de laatste trilt de grond en schieten sprieten met bloempjes op rond de voeten. Eigen code; inbouwen zodra Mamallpa in de ROM zit.
+
+### [v0.0.1132] - Vergelijking regi-animaties (18 dec)
+- Jordi: "Toon ook zo de gifs van alle regis naast elkaar, incl de onze, ter vergelijking". `frame2/legendaries/regis_vergelijk.gif` (script `regis_vergelijk.py`): Regirock, Regice, Registeel, Regigigas, Regieleki, Regidrago met hun engine-animatie en frametabel uit species_info (niet-GBA sprites, zoals onze ROM), naast Regiaqua en Regicosmo (frame 2 uit batch B). Regigigas, Regieleki en Regidrago staan uit in `species_enabled.h`; Regieleki en Regidrago hebben in de expansion maar één frame.
+- `f2lib.py`: animaties `ANIM_CIRCULAR_STRETCH_TWICE`, `ANIM_GROW_VIBRATE`, `ANIM_H_SLIDE_SLOW` toegevoegd.
+
+### [v0.0.1133] - Regiaqua en Regicosmo: creatievere beweging (proef) (18 dec)
+- Jordi: "Akkoord, doen we voor nu nog geen gloed" (regi's) en "Onze regis kan je misschien wel nog iets creatiever de armen bij Aqua en de planeten bij Cosmo laten bewegen". Ook genoteerd: later misschien andere poses voor bestaande Pokémon via Gemini ("nu niet aan de orde").
+- Proeven in `frame2/legendaries/` (script `frame2/batch_b/regis_creatief.py`, frametabel 2x wisselen zoals Regirock/Registeel): Regiaqua met drie armvarianten (`regiaqua_omhoog`, `regiaqua_wervel` (linker arm omhoog, rechter omlaag, mee met de wervel), `regiaqua_binnen`); Regicosmo A: manen 30 graden verder in frame 2 (`regicosmo_30`), B: doorlopende baan rond de planeet (`regicosmo_baan.gif`, eigen code met de manen als losse sprites). Keuze bij Jordi.
+
+### [v0.0.1134] - Keuze Regiaqua en Regicosmo (18 dec)
+- Jordi: "1 voor aqua en 2 voor cosmo". Regiaqua: frame 2 = armen omhoog (beide armen 8 px hoger, 25 graden naar buiten), frametabel 2x wisselen; `batch_b/batch_b_f2.py` (functie `regiaqua`) maakt nu deze versie, `batch_b/regiaqua_anim_front.png` + gif bijgewerkt. Regicosmo: de manen draaien doorlopend om de planeet (eigen code, losse sprites; `legendaries/regicosmo_baan.gif`). Beide vastgelegd in `batch_b/animids.txt`.
+
+### [v0.0.1135] - Frame 2 helemaal af (18 dec)
+- Jordi: "Pumakay, Yakuray en Mamallpa zijn goed zo". Hun eigen animaties zijn goedgekeurd (`frame2/af/animids.txt`). Daarmee heeft elke soort een frame 2 en is elke animatie gekozen. Eigen code (gloed, zonneflits, blaadjes, mist, bloemen, baan van de manen, shoryuken met sneeuwvlokken) komt erin zodra de soorten in de ROM zitten.
+
+### [v0.0.1136] - Iconen gesprek 12: vijf keuzes van Jordi af (17 dec)
 - Jordi op `icoon_pijplijn/vel_gesprek12_alle_rondes_17dec.png`: "Ledinaut linksmidden, salticonda 2e, kadabra 3e 2e rij, alakazam laatste middelste rij, rufflet 2e 2e rij, harpiary 2e laatste rij. Fix nog wel ff de schaduwen etc" → Ledinaut f2 f00, Salticonda f1 f01, Kadabra regional f2 f10, Rufflet regional f2 f01, Harpiary f4 f01 in `icoon/af/` (config + BRON.md; kolom met de front telt niet mee).
 - Alakazam regional nog open: het vel heeft maar twee Alakazam-rijen (f1, f2), "middelste rij" is navragen. Schaduwreparatie: §0 nr. 47, eerst navragen wat Jordi bedoelt.
 - WACHTRIJ: 136 van 137 af.
 
-### [v0.0.1095] - Iconen: Alakazam regional af, schaduwrondes (17 dec)
+### [v0.0.1137] - Iconen: Alakazam regional af, schaduwrondes (17 dec)
 - Jordi: "Alakazam is de onderste" → Alakazam regional f2 f11 in `icoon/af/`. WACHTRIJ: 137 van 137 af.
 - Jordi: "Bij ledinaut en salticonda zijn de kleuren/schaduwen goed. De rest is te plat." → ICOON_WERKWIJZE §0 nr. 47. Schaduwrondes s1–s4 (alleen de kleurtabel, zelfde fase als gekozen) voor Kadabra, Alakazam, Rufflet (regional) en Harpiary (s1–s3); vel `icoon_pijplijn/vel_gesprek12_schaduw_17dec.png`. Wacht op Jordi.
 
-### [v0.0.1096] - Iconen: schaduwrondes gekozen; alle 137 iconen af (17 dec)
+### [v0.0.1138] - Iconen: schaduwrondes gekozen; alle 137 iconen af (17 dec)
 - Jordi: "Kadabra en alakazam 4. Rufflet 2. Harpiary 1" → Kadabra regional s4 f10, Alakazam regional s4 f11, Rufflet regional s2 f01, Harpiary s1 f01 in `icoon/af/` (config + BRON.md bijgewerkt).
 - Keurder (ter info): Kadabra s4 6,5; Alakazam s3 6,5 (s4 6); Rufflet s3 6,5 (s2 5); Harpiary s3 6,5 (s1 6).
 - Party-iconen: 137 van 137 af.
 
-### [v0.0.1097] - Stand van zaken: iconen voorlopig klaar, volgende prioriteit battle simulator (17 dec)
+### [v0.0.1139] - Stand van zaken: iconen voorlopig klaar, volgende prioriteit battle simulator (17 dec)
 - Jordi over de iconen: misschien later nog verder, voor nu genoeg.
 - Nieuwe prioriteit in `TODO.md` bovenaan: battle simulator met test fights voor alle nieuwe Pokémon (frame 2, rug, stats, movesets).

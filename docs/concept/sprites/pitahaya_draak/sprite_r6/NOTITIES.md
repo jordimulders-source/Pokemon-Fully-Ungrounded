@@ -1,4 +1,4 @@
-# Pitahaya-draak r6 (op af/pitahaya_draak.png)
+# Pitahaya-draak r6 (op af/pitaling.png)
 
 Jordi: "rechterarm zit vast aan het lichaam, kijk nog beter naar schaduw, kleur, belijning".
 

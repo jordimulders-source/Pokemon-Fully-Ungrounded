@@ -7,7 +7,7 @@ def pal(k):
 a=np.array(Image.open(D+'gemini_chibi_r1.png').convert('RGB')).astype(float)
 m=(a.sum(2)<720)
 ys,xs=np.nonzero(m); a=a[ys.min():ys.max()+1,xs.min():xs.max()+1]; m=m[ys.min():ys.max()+1,xs.min():xs.max()+1]
-fr=np.array(Image.open('docs/concept/sprites/viscacha/af/viscacha.png'))[:64]; fy,_=np.nonzero(fr>0); fh=fy.max()-fy.min()+1
+fr=np.array(Image.open('docs/concept/sprites/viscacha/af/zapacha.png'))[:64]; fy,_=np.nonzero(fr>0); fh=fy.max()-fy.min()+1
 T=[(25,15),(35,18),(45,21),(54,22),(61,24),(64,25)]; h=int(sys.argv[1]) if len(sys.argv)>1 else round(np.interp(fh,[t[0] for t in T],[t[1] for t in T]))
 w=round(a.shape[1]*h/a.shape[0])
 # donkere lijnen niet laten meetellen in de kleur: kleur = gemiddelde van niet-zwarte pixels per vak

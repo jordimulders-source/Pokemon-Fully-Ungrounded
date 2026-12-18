@@ -9,7 +9,7 @@ def spr(p,i0,j0,i1,j1,z):
     im=Image.open(p); im.save('/tmp/_v.png',transparency=im.info.get('transparency',0)) if False else None
     a=im.convert('RGBA'); bg=Image.new('RGBA',a.size,(200,230,200,255)); bg.alpha_composite(a)
     return bg.crop((i0,j0,i1,j1)).resize(((i1-i0)*z,(j1-j0)*z),Image.NEAREST).convert('RGB')
-P=[None,os.path.join(H,'../maten/kaal_0.80.png'),os.path.join(H,'../r1/zandloper_fase2_r1.png'),os.path.join(H,'zandloper_fase2_r2.png'),os.path.join(H,'../../../fase3/af/zandloper_fase3.png')]
+P=[None,os.path.join(H,'../maten/kaal_0.80.png'),os.path.join(H,'../r1/zandloper_fase2_r1.png'),os.path.join(H,'zandloper_fase2_r2.png'),os.path.join(H,'../../../fase3/af/mainglass.png')]
 T=['model (spriteschaal)','kale reductie 0,80','r1','r2','fase 3 af']
 W=5*520; out=Image.new('RGB',(W,512+30+20*16+30),(255,255,255)); d=ImageDraw.Draw(out)
 for k,p in enumerate(P):

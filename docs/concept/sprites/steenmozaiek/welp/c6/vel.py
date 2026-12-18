@@ -25,7 +25,7 @@ y=20+512+40; d.text((4,y-14),'kop 12x: a | b | c | foto',fill='black')
 for i,(_,f) in enumerate(V[:3]): o.paste(png(f).crop(kb).resize((kw,kh),Image.NEAREST),(i*(kw+10),y))
 o.paste(foto,(3*(kw+10),y))
 y+=kh+40; d.text((4,y-14),'3x en 1x: a, b, c (greige), a, b, c (grijs), Regirock, Golem, Growlithe, volwassen',fill='black')
-rij=[png(f) for _,f in V[:3]]+[png(f'welp_c6_{v}_grijs.png') for v in 'abc']+[gba('regirock'),gba('golem'),gba('growlithe'),png('../../af/steenjaguar.png')]
+rij=[png(f) for _,f in V[:3]]+[png(f'welp_c6_{v}_grijs.png') for v in 'abc']+[gba('regirock'),gba('golem'),gba('growlithe'),png('../../af/mosaguar.png')]
 for i,m in enumerate(rij):
     o.paste(m.resize((192,192),Image.NEAREST),(i*205,y)); o.paste(m,(i*205+64,y+192+10))
 y+=192+10+64+40; d.text((4,y-14),'lichtcheck (lijn / schaduw 3 / midden 4 / licht 5+): a, b, c, c grijs',fill='black')

@@ -2,7 +2,7 @@
 from PIL import Image, ImageDraw
 R='/home/user/Pokemon-Fully-Ungrounded/'
 D=R+'docs/concept/sprites/salticonda/'
-ims=[Image.open(D+'../silicobra_uyuni/af/silicobra_uyuni.png').convert('RGBA'),
+ims=[Image.open(D+'../silicobra_uyuni/af/silicobra_regional.png').convert('RGBA'),
      Image.open(D+'kleur1/salticonda_E.png').convert('RGBA'),
      Image.open(D+'kleur3/salticonda.png').convert('RGBA')]
 names=['Silicobra-Uyuni (af)','Salticonda kleur1-E','Salticonda kleur3']

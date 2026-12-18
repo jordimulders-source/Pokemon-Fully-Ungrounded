@@ -1,3 +1,5 @@
+> **Naam: Lanymph** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Venezolaanse poedelmot (eindvorm, Bug/Fairy): SPEC
 
 Werkwijze: `docs/lessen/SPRITE_KERN.md` (verplicht meegeven) + `SPRITE_WERKWIJZE.md`. Eerst alleen ontwerp + frontsprite van de **eindvorm** (Jordi, 5 nov: "we maken eerst de eind versie"); de poedel-larve later.
@@ -135,7 +137,7 @@ Werkwijze: `docs/lessen/SPRITE_WERKWIJZE.md` + `docs/lessen/SPRITE_KERN.md`. Ach
   → **Eigen soort** (niet de Venomoth-regional form), **laatste evolutie** (fase 2 van 2; formaat 62×45, 1782 px is goed). Voorvorm: een **larve met poedelkenmerken** (ontwerp later, eigen SPEC).
 
 ## Af (6 nov)
-- `af/poedelmot.png` = kleur_r21: keuring PASS (twee eisen) + eindkeuring Dragonfly Cave PASS; Jordi: "ik vind hem goed gelukt".
+- `af/lanymph.png` = kleur_r21: keuring PASS (twee eisen) + eindkeuring Dragonfly Cave PASS; Jordi: "ik vind hem goed gelukt".
 
 ## Open
 - Naam, type en data komen later (Jordi, 5 nov). Ontwerp van de larve.

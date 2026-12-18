@@ -1,7 +1,7 @@
 # Test H2: kijkhoek van bovenaf (Sunperor), log
 
 Opdracht (Jordi, 29 nov): "Iconen, test H2: kan Gemini ook Sunperor en Curiqui in de icoonhoek zetten? Alleen de kijkhoek; het icoon bouwen pas als ik daarom vraag." Werkwijze = test H (`awki/icoon/gemini/HOEK_LOG.md`, sjabloon h_r2b), niet aangepast.
-Bijlage bij elke prompt: alleen `front_8x.png` (front `koningstiran/af/sapa_inca.png` op 8×), elk in een nieuw Gemini-gesprek. Resultaten: `h_r<ronde><letter>.png`. Referentievel: `h_ref.png` (front 4×, icoon 8×, 1×-strook; `icoon_pijplijn/h2_ref.py`).
+Bijlage bij elke prompt: alleen `front_8x.png` (front `koningstiran/af/sunperor.png` op 8×), elk in een nieuw Gemini-gesprek. Resultaten: `h_r<ronde><letter>.png`. Referentievel: `h_ref.png` (front 4×, icoon 8×, 1×-strook; `icoon_pijplijn/h2_ref.py`).
 Eerdere icoonpogingen (`graphics_proef/icoon_r3–r5`): kroon overheerst, gezicht te klein.
 
 ## Stap 1: vergelijkingspunt (rechtopstaande vogels met kroon/kuif)

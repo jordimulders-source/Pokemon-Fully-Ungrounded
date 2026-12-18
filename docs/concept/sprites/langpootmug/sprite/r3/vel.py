@@ -12,7 +12,7 @@ N=np.load('../r2/natief.npy'); NP=np.load('../r2/natief_pal.npy')
 m=np.full(N.shape+(3,),240,'uint8'); m[N>=0]=NP[N[N>=0]]; M=Image.fromarray(m).resize((99*4,109*4),Image.NEAREST)
 crop=(4,4,60,58)
 A=op(r3.crop(crop),8,L); B=op(r2.crop(crop),8,L)
-S1=op(rgba('../../../skinguin/af/skinguin.png'),5,L); S2=op(rgba('../../../awki/af/awki.png'),5,L)
+S1=op(rgba('../../../skinguin/af/skinguin.png'),5,L); S2=op(rgba('../../../awki/af/princadee.png'),5,L)
 W=Image.new('RGB',(A.width*2+M.width+S1.width+S2.width+100,A.height+200),(255,255,255)); d=ImageDraw.Draw(W)
 x=0
 for im,t in ((A,'r3 (8x)'),(B,'r2 (8x)'),(M,'model (natief raster)'),(S1,'maatstaf Skinguin (5x)'),(S2,'maatstaf Princadee (5x)')):

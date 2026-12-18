@@ -75,8 +75,8 @@ for t,box in (('ogen 12x',(19,18,37,26)),('stenen 12x',(17,32,31,51))):
     ims=[op(ek,(255,255,255)).crop(box).resize(sz,0),op(ek2,(255,255,255)).crop(box).resize(sz,0),modelcrop(*box,sz)]
     for i,img in enumerate(ims): V.paste(img,(i*532,y+14))
     d.text((4,y),t+': ek | ek2 | model',fill='black'); y+=sz[1]+30
-fase1=Image.open('../sneeuwmonster/af/sneeuwmonster.png')
-rij=[('ek',ek),('ek2',ek2),('fase 1',fase1),('Skinguin',Image.open('../skinguin/af/skinguin.png')),('Dundragoon',Image.open('../dundragoon/af/dundragoon.png')),('Zapacha',Image.open('../viscacha/af/viscacha.png'))]
+fase1=Image.open('../sneeuwmonster/af/sloshie.png')
+rij=[('ek',ek),('ek2',ek2),('fase 1',fase1),('Skinguin',Image.open('../skinguin/af/skinguin.png')),('Dundragoon',Image.open('../dundragoon/af/dundragoon.png')),('Zapacha',Image.open('../viscacha/af/zapacha.png'))]
 for j,bg in enumerate(((246,244,236),(40,44,56))):
     V.paste(Image.new('RGB',(V.width,146),bg),(0,y)); 
     for i,(t,img) in enumerate(rij):

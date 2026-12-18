@@ -21,7 +21,7 @@ def echt(fn,bg):
     q=Image.open(fn).crop((0,0,64,64)); p=q.convert('RGBA'); arr=np.asarray(q)
     if q.mode=='P' and 'transparency' not in q.info: p.putalpha(Image.fromarray(((arr!=arr[0,0])*255).astype('uint8')))
     c=Image.new('RGBA',(64,64),bg+(255,)); c.alpha_composite(p); return c.convert('RGB')
-KAD='/home/user/Pokemon-Fully-Ungrounded/graphics/pokemon/kadabra/anim_front_gba.png'; ALA='../../alakazam_regional/af/alakazam_charlatan.png'
+KAD='/home/user/Pokemon-Fully-Ungrounded/graphics/pokemon/kadabra/anim_front_gba.png'; ALA='../../alakazam_regional/af/alakazam_regional.png'
 D.text((8,y),'BESTE COMBINATIE (schoppen_3 + oog_3 + kaart_B), 8x | r2, 8x',fill=(0,0,0)); y+=16
 V.paste(pal.rgb(BEST,BG).resize((512,512),0),(8,y)); V.paste(pal.rgb(R2,BG).resize((512,512),0),(530,y))
 x0=1060

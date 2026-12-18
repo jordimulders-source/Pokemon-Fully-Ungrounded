@@ -2,7 +2,7 @@
 from PIL import Image
 def w(f):
     a=Image.open(f); a.info['transparency']=0; a=a.convert('RGBA'); B=Image.new('RGBA',a.size,(255,255,255,255)); B.alpha_composite(a); return B.convert('RGB')
-F=[w('../guarana/af/guarana.png'),w('sprite_r14/guarana2_r14.png'),w('sprite_r13/guarana2_r13.png')]
+F=[w('../guarana/af/guaraneye.png'),w('sprite_r14/guarana2_r14.png'),w('sprite_r13/guarana2_r13.png')]
 T=Image.new('RGB',(3*512+32,512),'white')
 for i,im in enumerate(F): T.paste(im.resize((512,512),0),(i*528,0))
 T.save('sprite_r14/voor_jordi_r14_8x.png')

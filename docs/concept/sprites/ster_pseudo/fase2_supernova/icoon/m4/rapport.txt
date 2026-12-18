@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/ster_pseudo/fase2_supernova/af/supernova.png 27x23 oy1 ox0 pal2 (pal2: lijf lila 12 > paars 11 > blauwpaars 4 + lijn 15, kern wit 3 > geel 9 > perzik 7 > rood 10)
+half_icoon: docs/concept/sprites/ster_pseudo/fase2_supernova/af/supernyx.png 27x23 oy1 ox0 pal2 (pal2: lijf lila 12 > paars 11 > blauwpaars 4 + lijn 15, kern wit 3 > geel 9 > perzik 7 > rood 10)

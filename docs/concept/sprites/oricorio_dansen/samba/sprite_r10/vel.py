@@ -3,7 +3,7 @@ from PIL import Image, ImageDraw
 def rgba(p): return Image.open(p).convert('RGBA')
 def op(im,bg,z):
     b=Image.new('RGB',(im.width*z,im.height*z),bg); r=im.resize(b.size,Image.NEAREST); b.paste(r,(0,0),r); return b
-r10=rgba('samba.png'); r9=rgba('r9_ref.png'); cum=rgba('../../cumbia/af/cumbia.png'); tan=rgba('../../tango/af/tango.png')
+r10=rgba('samba.png'); r9=rgba('r9_ref.png'); cum=rgba('../../cumbia/af/oricorio_cumbia.png'); tan=rgba('../../tango/af/oricorio_tango.png')
 A=np.array(Image.open('samba.png')); B=np.array(Image.open('r9_ref.png'))
 D=np.zeros((64,64,3),np.uint8)+235; D[B>0]=(200,200,200); D[A!=B]=(240,200,0)
 W=Image.new('RGB',(3*532,30+512+40+70),(232,232,232)); d=ImageDraw.Draw(W)

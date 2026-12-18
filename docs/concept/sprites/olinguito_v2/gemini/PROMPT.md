@@ -2,7 +2,7 @@
 
 Jordi (7 nov): "ik wil kijken of we bandingo kunnen verbeteren, toon me de sprite en schrijf een prompt voor gemini, om te kijken of hij er iets mooiers van kan maken" (bandingo = de olinguito).
 
-Regels: `docs/lessen/GEMINI.md`. Huidige sprite: `../af/olinguito.png`; ontwerp: `../referenties/ONTWERP_GEKOZEN.png`; kenmerken: `../SPEC.md`.
+Regels: `docs/lessen/GEMINI.md`. Huidige sprite: `../af/bandolingo.png`; ontwerp: `../referenties/ONTWERP_GEKOZEN.png`; kenmerken: `../SPEC.md`.
 
 ## Bijlagen (in deze volgorde)
 1. `bijlage_olinguito_6x.png` (de huidige sprite, 6×)

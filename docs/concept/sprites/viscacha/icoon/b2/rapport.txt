@@ -1,4 +1,4 @@
-front docs/concept/sprites/viscacha/af/viscacha.png hoogte 49, doel icoon 21.4; bouw viervoeter: {'kop': 1.25, 'oor': 1.25, 'lijf': 0.95, 'staart': 1.05, 'voorpoot': 1.0, 'achterpoot': 0.8, 'draad': 1.0}
+front docs/concept/sprites/viscacha/af/zapacha.png hoogte 49, doel icoon 21.4; bouw viervoeter: {'kop': 1.25, 'oor': 1.25, 'lijf': 0.95, 'staart': 1.05, 'voorpoot': 1.0, 'achterpoot': 0.8, 'draad': 1.0}
 palet pal2: pal2: hoofdkleur geel (staartpunt, wang) + zandbruin lijf; pal2 heeft geel 8/9 en bruin 6/7, zoals het goedgekeurde icoon
 palet pal2; fout per palet: pal0=47.6 pal1=49.9 pal2=24.4 pal3=49.9 pal4=48.0 pal5=24.4
     244,232,196 ( 37 px) -> bruin      idx  3 255,255,255

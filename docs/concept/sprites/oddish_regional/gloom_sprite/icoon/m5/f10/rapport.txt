@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/oddish_regional/gloom_sprite/af/gloom.png 21x22 oy1 ox0 pal0 (pal0: lijf roziger 10/6, lava 7/6, bladeren 4/1, binnenlijnen 14)
+half_icoon: docs/concept/sprites/oddish_regional/gloom_sprite/af/gloom_regional_regional.png 21x22 oy1 ox0 pal0 (pal0: lijf roziger 10/6, lava 7/6, bladeren 4/1, binnenlijnen 14)

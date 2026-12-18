@@ -29,7 +29,7 @@ for i,(im,(x0,y0),n) in enumerate(uit):
 y+=16*12+30
 ones=[]
 for s in sps: ones+=[rgb_from(s),rgb_from(s,(40,48,56))]
-ones+=[m,g3]+[pal_png(R+f) for f in ('skinguin/af/skinguin.png','dundragoon/af/dundragoon.png','viscacha/af/viscacha.png','awki/af/awki.png')]
+ones+=[m,g3]+[pal_png(R+f) for f in ('skinguin/af/skinguin.png','dundragoon/af/dundragoon.png','viscacha/af/zapacha.png','awki/af/princadee.png')]
 for i,im in enumerate(ones): v.paste(im,(i*72,y))
 d.text((0,y+68),'1x: wit+donker per sprite (r6 licht, r6 sterk, r6 jordi, r5 licht) | model | Gen 3 | skinguin | dundragoon | zapacha | princadee',fill=(0,0,0))
 y+=90

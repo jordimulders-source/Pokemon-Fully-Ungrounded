@@ -2,7 +2,7 @@
 
 Basis: `sprite_r7b/gnometrotter_rock.png` (kopie: `r7b_basis.png`). Jordi: "het gaat nu echt om belijning, kleuren en schaduwen" · "de vorm laat je intact vanaf nu".
 Werkwijze: met de hand per pixel in `grid.txt` (hex per pixel); de stappen per onderdeel staan in `stappen/*.txt` (regel = `y x0 pixels`). `zet.py` weigert elke wijziging aan het silhouet, `bouw.py` maakt de png, `scan.py` en `tinten.py` zijn de controles, `vel.py` maakt het vel.
-Bestudeerd op 8×/12×: Gnomad, Gnomini, welp (`steenmozaiek/af/welp.png` + eindkeuring), steenjaguar, bloedmaan, Solrock-corona, Regirock, Golem, Graveler.
+Bestudeerd op 8×/12×: Gnomad, Gnomini, welp (`steenmozaiek/af/chiselcub.png` + eindkeuring), steenjaguar, bloedmaan, Solrock-corona, Regirock, Golem, Graveler.
 
 ## Controles (scan.py, tinten.py)
 - Silhouet (alpha) diff met r7b: **0**.

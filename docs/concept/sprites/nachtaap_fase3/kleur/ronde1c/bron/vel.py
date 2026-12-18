@@ -16,7 +16,7 @@ def op(im,bg,s):
 LICHT=(255,255,255,255); DONKER=(36,36,44,255)
 werk=laad(os.path.join(R,'nachtaap_fase3.png'))
 model=Image.open(os.path.join(H,'../../../silhouet/onderlaag_256.png')).convert('RGBA')
-f2=laad(os.path.join(H,'../../../../nachtaap_evo/af/nachtaap_evo.png'))
+f2=laad(os.path.join(H,'../../../../nachtaap_evo/af/moonkey.png'))
 G=os.path.join(REPO,'graphics/pokemon')
 refs=[(n,laad(os.path.join(G,n,'anim_front_gba.png' if os.path.exists(os.path.join(G,n,'anim_front_gba.png')) else 'anim_front.png')))
       for n in ['primeape','medicham','alakazam','slaking','aipom','reuniclus']]

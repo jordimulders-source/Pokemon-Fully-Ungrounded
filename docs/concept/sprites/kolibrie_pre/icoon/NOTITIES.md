@@ -1,6 +1,6 @@
 # Hummlet: party-icoon route 2 (batch A, 28 nov)
 
-- Status: **af**; eigen cijfer 7. Front: `docs/concept/sprites/kolibrie_pre/af/kolibrie_pre.png`.
+- Status: **af**; eigen cijfer 7. Front: `docs/concept/sprites/kolibrie_pre/af/hummlet.png`.
 - Werkwijze: `icoon_proefrit/route2.py` met `config.json` (hier; `af/config.json` = de definitieve). Script niet aangepast, geen eigen extra stap.
 - Palet 2 (`.iconPalIndex = 2`); factor 0.55; fase [0.5, 0.5].
 - Kleur (frontindex → icoonindex, kleurtoon/ladder licht-midden-schaduw): {'1': 15, '2': 14, '3': 4, '4': 11, '5': 12, '6': 3, '7': 3, '8': 4, '9': 6, '10': 15, '11': 4, '12': 9, '13': 8, '14': 15, '15': 14}.
@@ -13,7 +13,7 @@
 - 17 dec (gesprek 2, front als model): rondes f* gemaakt met kleurtabel.py + maak_varianten.py; vel `icoon_pijplijn/rondes_*_17dec.png`; wacht op Jordi.
 
 ## 17 dec: front als model (§0 nr. 28–30), stap 1
-- Route: front `kolibrie_pre/af/kolibrie_pre.png`.
+- Route: front `kolibrie_pre/af/hummlet.png`.
 - Onmisbaar (SPEC): bolletje-kuiken, lange dunne dichte snavel, lila rug/vleugel, witte gespikkelde buik, oranje pootjes.
 - Gezichtstabel: oog donker met witte glans en blauwe ring, vak [31,29,35,33] `pupil`.
 - Valt weg: de spikkels op de buik (1 px) grotendeels.

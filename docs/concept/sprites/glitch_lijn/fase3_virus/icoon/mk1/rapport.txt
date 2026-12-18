@@ -4,7 +4,7 @@ Palet pal0: pal0 (glitch-lijn): grijs/zwart 1/2/14, cyaan 13, gele grijnzen geel
 Start recht/trapjes 0.15/58, eind 0.15/58
 
 --- basis (onderzoek_um1.py) ---
-Malhydra: icoon uit de front docs/concept/sprites/glitch_lijn/fase3_virus/af/glitch_fase3.png
+Malhydra: icoon uit de front docs/concept/sprites/glitch_lijn/fase3_virus/af/malhydra.png
 Script: docs/concept/sprites/icoon_pijplijn/onderzoek_um1.py (onderzoek, geen productie). Niets getekend, geen Gemini.
 Kop-lens m 1.0 op [32, 32, 8] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 27x23, doel 24
 Palet pal0: pal0 (glitch-lijn): grijs/zwart 1/2/14, cyaan 13, gele grijnzen geel 4/5, rode ogen roze 10

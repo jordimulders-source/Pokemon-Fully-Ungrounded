@@ -14,7 +14,7 @@ def save(arr,pal,name):
     w.convert('RGB').resize((arr.shape[1]*8,arr.shape[0]*8),Image.NEAREST).save(K+name.replace('.png','_8x.png'))
 log=[]
 # ---- 1. Gumfish rug
-fr=Image.open(SP+'blobfish/af/blobfish.png'); gp=fr.getpalette(); f=np.array(fr)
+fr=Image.open(SP+'blobfish/af/gumfish.png'); gp=fr.getpalette(); f=np.array(fr)
 used=sorted(set(np.unique(f))-{0})
 g=mapc('nat_gumfish_rug_p1.png',gp,used)
 G=[(x,y,f[y,x]) for y in range(31,39) for x in range(9,20) if f[y,x] in (10,11,13)]  # glans van de front
@@ -27,7 +27,7 @@ for y,x in zip(ys,xs): out[y+dy,x+dx]=gl[y,x]
 save(out,gp,'gumfish_rug.png')
 gum=(g,out,dx,dy)
 # ---- 2. Sunperor rug
-fr=Image.open(SP+'koningstiran/af/sapa_inca.png'); sp=fr.getpalette(); sf=np.array(fr)
+fr=Image.open(SP+'koningstiran/af/sunperor.png'); sp=fr.getpalette(); sf=np.array(fr)
 s=mapc('nat_sunperor_rug_p1.png',sp,list(range(1,16))); r=s.copy()
 # gezichtsblauw dat op lila (9) viel -> binnen beakgroep 13/14
 r[23,35]=14; r[25,36]=13

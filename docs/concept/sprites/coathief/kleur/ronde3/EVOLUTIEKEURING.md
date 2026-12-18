@@ -2,7 +2,7 @@
 
 Vraag van Jordi (25 okt): "we moeten kijken of de sprite sterker lijkt dan de olinguito, of het logisch is dat die in coathief evolved".
 
-Gekeurd: `../../../olinguito_v2/af/olinguito.png` (goedgekeurd) en `coathief.png` (ronde 3). De lichtere klauwen van ronde 3b zijn niet meegekeurd. Het vel staat in `evolutie_vel.png`: bovenaan het paar op 4×, 2× en 1×, op licht en donker, en daaronder 12 echte paren, elk op 2× en 1× met hun oppervlak.
+Gekeurd: `../../../olinguito_v2/af/bandolingo.png` (goedgekeurd) en `coathief.png` (ronde 3). De lichtere klauwen van ronde 3b zijn niet meegekeurd. Het vel staat in `evolutie_vel.png`: bovenaan het paar op 4×, 2× en 1×, op licht en donker, en daaronder 12 echte paren, elk op 2× en 1× met hun oppervlak.
 
 ## Eindoordeel: TWIJFEL
 

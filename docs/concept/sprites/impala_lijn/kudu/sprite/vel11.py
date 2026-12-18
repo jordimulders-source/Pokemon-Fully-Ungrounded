@@ -16,7 +16,7 @@ with open('r11/telling.txt','w') as f:
     f.write('Kleuren incl. transparant: %d\n'%len(set(c for r in G for c in r)))
     for p in sorted(r11.LOG,key=lambda p:(p[1],p[0])):
         if p in d10: f.write('  (%d,%d) %s -> %s  %s\n'%(p[0],p[1],B6B[p[1]][p[0]],G[p[1]][p[0]],r11.LOG[p]))
-imp=Image.open('../../impala/af/impala.png').convert('RGBA')
+imp=Image.open('../../impala/af/impalar.png').convert('RGBA')
 Z8=512; V=Image.new('RGB',(2*Z8+30,Z8+200),'white'); d=ImageDraw.Draw(V)
 for i,(t,g) in enumerate([('r11 (8x)',G),('r10 B6b (8x)',B6B)]):
     V.paste(L.rgba8(g).resize((Z8,Z8),0),(10+i*(Z8+10),24)); d.text((10+i*(Z8+10),6),t,fill=(0,0,0))

@@ -2,7 +2,7 @@
 
 **Oordeel: FAIL** (dichtbij; kleur, oog en korrels zijn opgelost, maar het gezicht heeft nog twee storende fouten: neus en voorhoofdsband, plus de pootteentjes en de elleboog).
 
-Werkwijze: eerst blind beoordeeld; pas daarna `r6/keuring.md` gelezen. Vergelijkingen: sprite 8× naast het model, op bbox uitgelijnd (model x 97–942 / y 194–942 → sprite x 7–57 / y 18–63, schaal 0,059); kop en poot op 14×; 1× en 3× naast Growlithe, Vulpix, Skitty, Eevee (`anim_front_gba` + `normal_gba.pal`) en `af/steenjaguar.png`; clusterscript (vlakjes ≤ 2 px).
+Werkwijze: eerst blind beoordeeld; pas daarna `r6/keuring.md` gelezen. Vergelijkingen: sprite 8× naast het model, op bbox uitgelijnd (model x 97–942 / y 194–942 → sprite x 7–57 / y 18–63, schaal 0,059); kop en poot op 14×; 1× en 3× naast Growlithe, Vulpix, Skitty, Eevee (`anim_front_gba` + `normal_gba.pal`) en `af/mosaguar.png`; clusterscript (vlakjes ≤ 2 px).
 
 ## Hoofdvraag
 Pose, massa, facetten (gehakte steen, geen kussen) en de chocoladebruine ladder kloppen nu met het model; het 3D-idee staat er. Op 1× leest hij als een zittende welp die zijn poot likt. Maar wie op de kop inzoomt ziet een **neus die als een donkere balk naar links uitsteekt** (snavelachtig) en een **voorhoofdsband die rechts uiteenvalt in losse stippen**. Dat zijn precies de gezichtspunten waarop Jordi eerder afkeurde. Zo nog niet naar Jordi.

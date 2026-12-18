@@ -26,7 +26,7 @@ y=20+512+40; d.text((4,y-14),'kop 12x: a (wenkbrauwvoluut + middenlijn) | b (U n
 for i,(_,f) in enumerate(K): o.paste(png(f).crop(kb).resize((kw,kh),Image.NEAREST),(i*(kw+10),y))
 o.paste(foto,(3*(kw+10),y))
 y+=kh+40; d.text((4,y-14),'3x en 1x: c7 a, b, c (greige), c (grijs), c5, Golem, Graveler, Regirock, volwassen',fill='black')
-rij=[png(f) for _,f in K]+[png('welp_c7_c_grijs.png'),png('../c5/welp_c5.png'),gba('golem'),gba('graveler'),gba('regirock'),png('../../af/steenjaguar.png')]
+rij=[png(f) for _,f in K]+[png('welp_c7_c_grijs.png'),png('../c5/welp_c5.png'),gba('golem'),gba('graveler'),gba('regirock'),png('../../af/mosaguar.png')]
 for i,m in enumerate(rij):
     o.paste(m.resize((192,192),Image.NEAREST),(i*205,y)); o.paste(m,(i*205+64,y+192+10))
 y+=192+10+64+40; d.text((4,y-14),'lichtcheck (lijn / schaduw 3 / midden 4 / licht 5+): c7 c, c7 c grijs, c5',fill='black')

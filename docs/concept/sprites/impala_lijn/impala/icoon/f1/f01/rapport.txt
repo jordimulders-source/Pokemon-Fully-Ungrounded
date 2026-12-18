@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/impala_lijn/impala/af/impala.png 21x32 oy0 ox1 pal3 (pal3: zilver lijf grijs 2/1/14 (hoofdkleur), witte borst 3, stalen hoorns blauw 6/5/4 (eigen familie))
+half_icoon: docs/concept/sprites/impala_lijn/impala/af/impalar.png 21x32 oy0 ox1 pal3 (pal3: zilver lijf grijs 2/1/14 (hoofdkleur), witte borst 3, stalen hoorns blauw 6/5/4 (eigen familie))

@@ -20,7 +20,7 @@ def ref(n):
         if os.path.exists(G+n+'/'+f): return rgba(G+n+'/'+f)
 ons=rgba(AF+'nachtaap_fase3.png')
 basis=rgba(R+'docs/concept/sprites/nachtaap_fase3/kleur/ronde7c/nachtaap_fase3.png')
-fase2=rgba(R+'docs/concept/sprites/nachtaap_evo/af/nachtaap_evo.png')
+fase2=rgba(R+'docs/concept/sprites/nachtaap_evo/af/moonkey.png')
 refs=['primeape','slaking','vigoroth','grumpig','aipom','ambipom','monferno','infernape','furret','dusclops','alakazam','medicham']
 row=[('fase3',ons),('fase2',fase2)]+[(n,ref(n)) for n in refs]
 BG=[(248,248,248),(40,44,52)]

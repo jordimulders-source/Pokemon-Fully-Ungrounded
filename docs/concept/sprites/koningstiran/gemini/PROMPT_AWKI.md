@@ -1,6 +1,6 @@
 # Gemini-prompts: koningstiran fase 2 "awki" (7 nov)
 
-Regels: `docs/lessen/GEMINI.md`. Lijn: `docs/concept/POKEMON.md` (Koningstiran-lijn). Fase 1: `../../hatun_runa/af/hatun_runa_8x.png`, fase 3: `bijlage_sapa_inca_6x.png`.
+Regels: `docs/lessen/GEMINI.md`. Lijn: `docs/concept/POKEMON.md` (Koningstiran-lijn). Fase 1: `../../hatun_runa/af/kiskiddo_8x.png`, fase 3: `bijlage_sapa_inca_6x.png`.
 
 ## Besloten (Jordi, 7 nov)
 - Vogel: **koningstiran met gesloten kuif** (de "hamerkop"). Niet de vuurtiran: "vuurtiran is wat kleiner dan de koningstiran, al heeft die niet de kuif die ik juist een heel goed idee vind".
@@ -9,7 +9,7 @@ Regels: `docs/lessen/GEMINI.md`. Lijn: `docs/concept/POKEMON.md` (Koningstiran-l
 - Pose (keuze Claude, Jordi kan bijsturen): net geland, nabije vleugel nog half open; kop driekwart naar de kijker. Gelijk in A en B zodat ze vergelijkbaar zijn; B heeft de open vleugel nodig om het patroon te tonen.
 
 ## Bijlagen (beide prompts, in deze volgorde)
-1. `../../hatun_runa/af/hatun_runa_8x.png` (fase 1)
+1. `../../hatun_runa/af/kiskiddo_8x.png` (fase 1)
 2. `bijlage_sapa_inca_6x.png` (fase 3)
 3. Een foto van een **koningstiran met gesloten kuif** (*Onychorhynchus coronatus*, Royal flycatcher). Jordi zoekt er een; daarna opslaan als `../referenties/koningstiran_dicht_foto.*`.
 
@@ -106,7 +106,7 @@ Bijsturen (max. 1–2 keer, één zin), bijv. `same design, make the closed cres
 
 ## Startprompts v2 (7 nov, nieuw gesprek per prompt; vervangen A en B hierboven)
 Na ronde 1 (Jordi: "heel rare kop" / "net pidgeot met een heel matig patroontje"; "de kuif moet verticaler en korter"). Wijzigingen: kuif ±kop-lang, vast uit de kruin, schuin naar achteren-boven (30–45°) als gesloten waaier; gezicht van fase 1 (zwart masker, witte keel) blijft; gewone snavel; kop meer naar de kijker; trapdriehoeken uitgelegd als blokpiramides; Pidgeot met name vermeden.
-Bijlagen: 1 = `../../hatun_runa/af/hatun_runa_8x.png`, 2 = `bijlage_sapa_inca_6x.png` (eventueel 3 = foto koningstiran).
+Bijlagen: 1 = `../../hatun_runa/af/kiskiddo_8x.png`, 2 = `bijlage_sapa_inca_6x.png` (eventueel 3 = foto koningstiran).
 
 ### Prompt A v2: vuur in de kuif
 ```

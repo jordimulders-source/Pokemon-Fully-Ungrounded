@@ -4,7 +4,7 @@ def rgba(f):
     im=Image.open(f)
     if im.mode=='P': im.save('_tmp/tmp.png',transparency=0); im=Image.open('_tmp/tmp.png')
     return im.convert('RGBA')
-cur=rgba('picaraio.png'); prev=rgba(sys.argv[1] if len(sys.argv)>1 else '../../af/picapau_evo.png')
+cur=rgba('picaraio.png'); prev=rgba(sys.argv[1] if len(sys.argv)>1 else '../../af/picaraio.png')
 o=np.load('r2.npy'); ys,xs=np.where(o>0); h=ys.max()-ys.min()+1; w=xs.max()-xs.min()+1; dx=(64-w)//2-xs.min(); dy=63-h-ys.min()
 # model op spriteformaat: 1024 -> zelfde raster (cel 15.36 px, oorsprong 4*5.12 / 5.12), oppervlakgemiddelde
 mi=Image.open('../../gemini/r9_prompt_v6.png').convert('RGB')

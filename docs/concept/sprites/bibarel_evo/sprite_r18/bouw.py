@@ -144,8 +144,8 @@ def rgba(p, bg=BG):
 ka = np.asarray(Image.open(R + 'graphics/pokemon/kangaskhan/anim_front_gba.png'))[:64].astype(int)
 kp = jasc(R + 'graphics/pokemon/kangaskhan/normal_gba.pal')
 items = [('r18', lambda bg=BG: rgb(o, PAL, bg)), ('r17', lambda bg=BG: rgb(a, PAL17, bg)), ('Kangaskhan Gen 3 (GBA)', lambda bg=BG: rgb(ka, kp, bg))]
-extra = [('Dundragoon', 'docs/concept/sprites/dundragoon/af/dundragoon.png'), ('Princadee', 'docs/concept/sprites/awki/af/awki.png'),
-         ('Zapacha', 'docs/concept/sprites/viscacha/af/viscacha.png'), ('Skinguin', 'docs/concept/sprites/skinguin/af/skinguin.png')]
+extra = [('Dundragoon', 'docs/concept/sprites/dundragoon/af/dundragoon.png'), ('Princadee', 'docs/concept/sprites/awki/af/princadee.png'),
+         ('Zapacha', 'docs/concept/sprites/viscacha/af/zapacha.png'), ('Skinguin', 'docs/concept/sprites/skinguin/af/skinguin.png')]
 V = Image.new('RGB', (3 * 522 + 10, 22 + 256 + 34 + 512 + 34 + 64 + 34 + 256 + 10), 'white'); d = ImageDraw.Draw(V)
 for i, (t, f) in enumerate(items):
     V.paste(f().resize((256, 256), Image.NEAREST), (10 + i * 266, 22)); d.text((10 + i * 266, 6), t + ' 4x', fill='black')

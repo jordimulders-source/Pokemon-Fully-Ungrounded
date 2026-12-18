@@ -28,7 +28,7 @@ for p in (A, G+'silcoon/anim_front_gba.png', G+'dewgong/anim_front_gba.png', G+'
           G+'swablu/anim_front_gba.png', G+'castform/front_gba.png'):
     V.paste(up(spr(p), 2), (x, y)); x += 134
 y += 140; x = 0
-for p in (os.path.join(S, 'poedellarve/af/poedellarve.png'), A, os.path.join(S, 'poedelmot/af/poedelmot.png')):
+for p in (os.path.join(S, 'poedellarve/af/pupoodle.png'), A, os.path.join(S, 'poedelmot/af/lanymph.png')):
     for c in (LI, DO): V.paste(up(spr(p, c), 2), (x, y)); x += 134
 y += 134
 V.crop((0, 0, 1470, y)).save(os.path.join(H, 'vel.png'))

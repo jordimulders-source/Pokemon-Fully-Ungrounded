@@ -30,7 +30,7 @@ if __name__ == '__main__':
     cell = 262; n = len(VARS) + 1
     im = Image.new('RGB', (12 + cell * n, 44 + 290 + 290 + 100), 'white'); d = ImageDraw.Draw(im)
     d.text((12, 12), 'Lama fase 3: breder zonder de verhoudingen te veranderen (lengtes gelijk, alleen dikte) naast fase 2', font=FB, fill=(30, 30, 30))
-    f2 = np.array(Image.open(os.path.join(HERE, '../../fase2/af/lama.png')).convert('RGBA'))
+    f2 = np.array(Image.open(os.path.join(HERE, '../../fase2/af/llamauler.png')).convert('RGBA'))
     bg = Image.new('RGBA', (64, 64), 'white'); bg.alpha_composite(Image.fromarray(f2))
     A2 = f2[..., 3] > 0
     im.paste(bg.convert('RGB').resize((256, 256), Image.NEAREST), (12, 44)); d.text((16, 304), 'fase 2 (af)', font=F, fill=(60, 60, 60))

@@ -4,7 +4,7 @@ Keurder-agent. Ik heb niets getekend of gewijzigd. Ik heb gekeurd op ICOON_WERKW
 Bekeken: alle 44 `icon.png` (frame 1) op 12× met raster en op 3×, naast het model en naast Snorunt/Glalie/Slaking/Snorlax/Abomasnow. Gemeten met PIL: `gezicht.json` per fase (oogpixels en of ze tegen 14/15 aan liggen), het aandeel per kleur, de bbox en de modelkleuren per plek.
 Kolommen: A = herkenbaar, B = valt niet negatief op, Vl = vlekken (nr. 14), Ef = effen vlak (nr. 38), Oog = als oog te zien, Mond = mond/neus, Kenm. = kenmerken uit NOTITIES, Cijfer = cijfer op 10.
 
-## 1. Sloshie (model `sneeuwmonster/af/sneeuwmonster.png`, hoogte 21–22, wachtrij 20: C5 ok)
+## 1. Sloshie (model `sneeuwmonster/af/sloshie.png`, hoogte 21–22, wachtrij 20: C5 ok)
 Voor alle fasen geldt:
 - Twee knopen zichtbaar als donkere klompjes. Het onderste klompje hangt aan de beenlijn.
 - De kuifpunt wordt een spitse top.
@@ -36,7 +36,7 @@ Voor alle fasen geldt:
 
 **Gerichte reparatie:** geen binnen de regels. De fasekeuze lost het kruisoog op.
 
-## 2. Saunowman (model `sneeuwmonster_fase2/af/sneeuwmonster2.png`)
+## 2. Saunowman (model `sneeuwmonster_fase2/af/saunowman.png`)
 Voor alle fasen geldt:
 - **C5:** hoogte 28–29, terwijl de wachtrij 23 ±3 noemt. Alle fasen liggen boven de norm, door de vaste halvering van een model van 56 px.
 - **Linkeroog:** in f00/f10 een rij FFFF die vastzit aan de kopomtrek; in f01/f11 is het los met 1 witte px.
@@ -68,7 +68,7 @@ Voor alle fasen geldt:
 Voor Jordi: **m2 f01** is de enige met een herkenbaar houten emmer, maar is afgekeurd op effen wit en vlekjes.
 **Gerichte reparatie (binnen de regels):** er is geen reparatie van één tint die emmer en sneeuw samen goed maakt. Pal3 heeft geen bruin; pal5 heeft geen blauwe sneeuw. Wel kan de m4-sneeuwladderstap op m2 (pal5): 208,226,244 → 2 en 162,191,222 → 1 (120,156,190 staat al op 1). Dat is dezelfde stap die m4 van effen 0,31–0,40 naar 0,17–0,24 bracht, en de houten emmer blijft. De paletkeuze (blauwe sneeuw of houten emmer) is aan Jordi.
 
-## 3. Yetitowel (model `sneeuwmonster_fase3/af/sauna_yeti.png`)
+## 3. Yetitowel (model `sneeuwmonster_fase3/af/yetitowel.png`)
 Voor alle fasen geldt:
 - **C5:** hoogte 25 (f00/f01) of 26 (f10/f11), terwijl de wachtrij 22 ±3 noemt. f10/f11 zitten 1 px boven de norm.
 - **Breedte:** 31–32. f01/f11 lopen van x 0 tot en met 31 en raken dus beide randen.

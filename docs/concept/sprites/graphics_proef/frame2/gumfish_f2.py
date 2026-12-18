@@ -5,7 +5,7 @@ from PIL import Image
 sys.path.insert(0, '.')
 from f2lib import *
 B = '../../'
-im = Image.open(B+'blobfish/af/blobfish.png'); a = np.array(im); pal = im.getpalette()
+im = Image.open(B+'blobfish/af/gumfish.png'); a = np.array(im); pal = im.getpalette()
 H, W = a.shape
 yy, xx = np.mgrid[0:H, 0:W]
 # Onderdelen

@@ -1,5 +1,5 @@
 # Icoon Brainglass (zandloper fase 2) (17 dec, gesprek 9)
-- Route: front als model (ICOON_WERKWIJZE §0 nr. 28/32). Model = `zandloper/fase2/af/zandloper_fase2.png`.
+- Route: front als model (ICOON_WERKWIJZE §0 nr. 28/32). Model = `zandloper/fase2/af/brainglass.png`.
 - Onmisbare kenmerken (SPEC/front): gebroken zandloper (glas, onderaan) met zandstroom; groot zandbrein; djinn-ogen onder het brein; ? en ! als handen.
 - Gezichtstabel: ogen `glans` [24,22,28,27] en [30,22,36,27] (zwart oog met gele/lichte glans); geen mond.
 - Wegvallen: niets bewust.

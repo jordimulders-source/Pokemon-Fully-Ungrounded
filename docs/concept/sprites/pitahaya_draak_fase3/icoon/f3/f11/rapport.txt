@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/pitahaya_draak_fase3/af/pitahaya_draak_fase3.png 30x26 oy1 ox1 pal1 (pal1: groen 5/4/14, roze 8/7/14, tanden 2/3; groen 4 tonen 6/5/4/14; oog gf)
+half_icoon: docs/concept/sprites/pitahaya_draak_fase3/af/pitarex.png 30x26 oy1 ox1 pal1 (pal1: groen 5/4/14, roze 8/7/14, tanden 2/3; groen 4 tonen 6/5/4/14; oog gf)

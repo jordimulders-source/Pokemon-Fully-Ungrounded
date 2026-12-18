@@ -39,7 +39,7 @@ for y,r in runs.items():
         if x+8<=40 or y>16: o[y,x+8]=a4[y,x]
 o[25,30:33]=a3[25,30:33]  # cape-omlijning/trim onder vlecht 2 terug
 np.save(S+'/chol_o2.npy',o)
-fr=Image.open('../../../../lama/fase3/af/lama3.png'); pal=list(fr.getpalette()[:48]); pal[0:3]=[255,255,255]
+fr=Image.open('../../../../lama/fase3/af/cholucha.png'); pal=list(fr.getpalette()[:48]); pal[0:3]=[255,255,255]
 def r(arr,z=8):
     im=Image.fromarray(arr.astype('uint8'),'P'); im.putpalette(pal); return im.convert('RGB').resize((arr.shape[1]*z,arr.shape[0]*z),0)
 V=Image.new('RGB',(3*504+40,504),'white')

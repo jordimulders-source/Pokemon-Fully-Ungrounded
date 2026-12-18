@@ -1,4 +1,4 @@
-front docs/concept/sprites/viscacha/af/viscacha.png hoogte 49, doel icoon 21.4
+front docs/concept/sprites/viscacha/af/zapacha.png hoogte 49, doel icoon 21.4
 palet pal2; fout per palet: pal0=47.6 pal1=49.9 pal2=24.4 pal3=49.9 pal4=48.0 pal5=24.4
     244,232,196 ( 37 px) -> bruin      idx  3 255,255,255
     252,222,150 ( 22 px) -> bruin      idx  7 238,197,139

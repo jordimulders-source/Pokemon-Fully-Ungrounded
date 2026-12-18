@@ -3,9 +3,9 @@
 from PIL import Image, ImageDraw
 SP='../../../'
 r14=Image.open('r14/kudu_r14.png').convert('RGBA'); r13=Image.open('r13/kudu_r13.png').convert('RGBA')
-imp=Image.open('../../impala/af/impala.png').convert('RGBA')
+imp=Image.open('../../impala/af/impalar.png').convert('RGBA')
 sk=Image.open(SP+'skinguin/af/skinguin.png').convert('RGBA').crop((0,0,64,64))
-vi=Image.open(SP+'viscacha/af/viscacha.png').convert('RGBA').crop((0,0,64,64))
+vi=Image.open(SP+'viscacha/af/zapacha.png').convert('RGBA').crop((0,0,64,64))
 BG=(196,206,218,255); V=Image.new("RGBA",(1100,1800),BG); d=ImageDraw.Draw(V)
 def plak(im,x,y,s,bg=None):
     if bg: V.paste(Image.new('RGBA',(im.width*s,im.height*s),bg),(x,y))

@@ -1,3 +1,5 @@
+> **Naam: Volugo (Emolga)** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Emolga-evolutie (wingsuit)
 
 ## Besloten (Jordi, 22 nov)
@@ -44,17 +46,17 @@
 - Bouw: model = r6b (`model/model.png`), Gengas-methode: model verkleinen door te schrappen (niets hertekenen), gezicht = Emolga's eigen spritepixels (`graphics/pokemon/emolga/anim_front.png`) 1-op-1 als blok, geschaald (±125%), op de kop van het model; visortekening uit het model, geen wangen (Jordi eerder: visor "ipv de wangen"). Maker-agent, sprite_r1/.
 - Jordi: "en net als met de sunflora evolutie eerder, het is dan niet erg dat het hoofd een stuk lichaam overlapt" → kopopties `model/kop_opties/` (A: r6b-kop 1,4×, B: r6c-kop 1,15×, beide op het r6b-lijf; ruwe schets).
 - Bouw r1 (maker): A0 = model, A = kop 1,4× (diff 0 buiten kopzone). Keurder r1: A0 BIJNA (zebra in gezicht 10–13,55–57), A PASS; optioneel vacht D lichter. r2 (Claude): zebra uit de kale reductie overgenomen, D (36,36,44) → (44,44,54).
-- Eindkeuring (Dragonfly Cave) r2: A PASS, A0 BIJNA (oog); r3 met de reparaties (oog/pupil naar zwart, hand 1 px, tint d (68,68,80)): **beide PASS**. Af: `af/model.png` (A0) en `af/kop14.png` (A), met 8× en `af/vergelijk.png`. Keuze A0/A aan Jordi.
-- Jordi (23 nov): "we gaan voor links" → `af/model.png` (A0) gekozen; vergelijking met het model in `af/naast_model.png`.
-- Jordi: "ja het is puur dat de buik in onze sprite net wat teveel een diagonale lijn is, maak dat iets smoother" · "baseer je op het model" · "dus hele subtiele wijzigingen" → r4: 5 px buikonderrand naar het model (rij 44, 48, 49), diff 0 elders; `af/model.png` = r4.
+- Eindkeuring (Dragonfly Cave) r2: A PASS, A0 BIJNA (oog); r3 met de reparaties (oog/pupil naar zwart, hand 1 px, tint d (68,68,80)): **beide PASS**. Af: `af/volugo.png` (A0) en `af/kop14.png` (A), met 8× en `af/vergelijk.png`. Keuze A0/A aan Jordi.
+- Jordi (23 nov): "we gaan voor links" → `af/volugo.png` (A0) gekozen; vergelijking met het model in `af/naast_model.png`.
+- Jordi: "ja het is puur dat de buik in onze sprite net wat teveel een diagonale lijn is, maak dat iets smoother" · "baseer je op het model" · "dus hele subtiele wijzigingen" → r4: 5 px buikonderrand naar het model (rij 44, 48, 49), diff 0 elders; `af/volugo.png` = r4.
 - Jordi over r4: "nog niet goed, leg ze allebei op een raster" · "nu heb je sommige hoekjes te dik gepixeld" → raster `sprite_r5/raster_buik.png`; terug naar r3 ("prima aanpak"); Jordi wijst op het raster aan wat te recht is.
-- Jordi (raster): "41, 40 mag zwart worden, 50, 31 lichtgrijs zoals in het model en 52, 28 donkergrijs zoals in het model, dus donkerder dan door wat die omringd wordt" (rij, kolom) → r6: (x40,y41) zwart, (x31,y50) zilver (8), (x28,y52) index 4; `af/model.png` = r6.
+- Jordi (raster): "41, 40 mag zwart worden, 50, 31 lichtgrijs zoals in het model en 52, 28 donkergrijs zoals in het model, dus donkerder dan door wat die omringd wordt" (rij, kolom) → r6: (x40,y41) zwart, (x31,y50) zilver (8), (x28,y52) index 4; `af/volugo.png` = r6.
 - Jordi (na r6): "ik denk dat onder de lichtgrijze pixel die ik heb toegevoegd nog een zwarte moet, maar die kan goed daarna weer verkleurd moeten worden, dus doe eerst maar de eindkeuring" → na de eindkeuring: (x31,y51) zwart overwegen.
-- Eindkeuring r6: BIJNA (open rand onder (31,50)); reparatie = Jordi's eigen voorstel (31,51) zwart → r7, daarmee PASS. Ter info: L-hoek bij (40,41) (lijn daar 2 px; optie (41,41) → 8), keuze Jordi. `af/model.png` = r7.
+- Eindkeuring r6: BIJNA (open rand onder (31,50)); reparatie = Jordi's eigen voorstel (31,51) zwart → r7, daarmee PASS. Ter info: L-hoek bij (40,41) (lijn daar 2 px; optie (41,41) → 8), keuze Jordi. `af/volugo.png` = r7.
 - Jordi (na r7): "hijj lijkt nog steeds open te zijn? daarnaast klopt die echt al aan de kleurtinten? je mag afwijken van het model he" · "niet overfixen, gewoon eerlijk zijn" · "zwarte gedeelte van het hoofd en stuk waar de poten uit komen lijkt erg effen". Rand is dicht (`sprite_r8/rand_closeup.png`); kleur: grijze ramp te dicht op elkaar en zwarte zones vlak → kleurronde (alleen kop-zwart en lijf/schouder), silhouet bevroren.
 - r8 (kleurronde, maker): donkere ramp 38/64/98 koel, kop + linkeroor + schouder verdeeld (56 px), rest niet aangeraakt; zwak volgens maker: onderkant lijf egaal, oor streperig, nabije gele vleugel 1 tint, donkere band boven buik egaal. Aan Jordi.
 - Jordi: "ja totdat het goed is" → r9 (maker): punt 1–4 aangepakt, 39 px, palet = r8. Volgende: verse eindkeuring.
 - Jordi over r9: bovenbuik "dit is nog steeds een effen vlak" (uitsnede). Eindkeuring r9 BIJNA (zilveren bovenbuik + gele vleugel effen, buikrand, flap, losse pixel); r10 = die 48 px, index 10 = (140,152,172). Close-up `sprite_r10/buik_closeup.png`.
 - Jordi over r10: "ja het wit is nog iets teveel een streep, daar kan misschien nog iets beter met schaduw en tinten gespeeld worden, hij is wel al beter" → r11: korte brede glans + sikkel 10 rechts (31 px, alleen bovenbuik).
 - Jordi over r11: "nu overlapt de bovenste poot wel iets teveel met de vleugel, dat was eerst niet toch" → vorm was gelijk (masker identiek sinds r3); oorzaak = donker zilver (10) onder het handje. r12: die 12 px 10→8.
-- Jordi: "nee prima, commit r12 maar en push naar main" → `af/model.png` = r12, op het overzichtsvel ("Wingsuit-colugo (Emolga)"). Fase 3 in een nieuw gesprek.
+- Jordi: "nee prima, commit r12 maar en push naar main" → `af/volugo.png` = r12, op het overzichtsvel ("Wingsuit-colugo (Emolga)"). Fase 3 in een nieuw gesprek.

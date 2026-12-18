@@ -31,7 +31,7 @@ for y in range(27,32):
         if hair[y,x]: o[y,x]=o[y,x-1]
 o[br]=a4[br]
 np.save(S+'/chol_o.npy',o); print(log)
-fr=Image.open('../../../../lama/fase3/af/lama3.png'); pal=list(fr.getpalette()[:48]); pal[0:3]=[255,255,255]
+fr=Image.open('../../../../lama/fase3/af/cholucha.png'); pal=list(fr.getpalette()[:48]); pal[0:3]=[255,255,255]
 for n,arr in [('v3',a3),('v4',a4),('new',o)]:
     im=Image.fromarray(arr.astype('uint8'),'P'); im.putpalette(pal); im.convert('RGB').resize((63*8,63*8),0).save(S+'/c_%s.png'%n)
 V=Image.new('RGB',(3*504+40,504),'white')

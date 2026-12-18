@@ -1,4 +1,4 @@
-vlak_naar_icoon: model docs/concept/sprites/spooktrein_fase2/af/spooktrein_fase2.png, 25x25, pal5 (pal5: groene stoomgeest 4/5 + roestige wagon bruin 6 / oranje 13)
+vlak_naar_icoon: model docs/concept/sprites/spooktrein_fase2/af/wagogogon.png, 25x25, pal5 (pal5: groene stoomgeest 4/5 + roestige wagon bruin 6 / oranje 13)
 palet pal5; fout per palet: pal0=0.0 pal1=0.0 pal2=0.0 pal3=0.0 pal4=0.0 pal5=0.0
     181,243,182 ( 36 px) -> vast       idx  4 123,156,74
     156,240,141 (  9 px) -> vast       idx  5 156,205,74

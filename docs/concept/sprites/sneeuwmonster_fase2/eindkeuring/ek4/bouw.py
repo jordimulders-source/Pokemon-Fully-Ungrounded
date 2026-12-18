@@ -50,7 +50,7 @@ s=(V.width-20)//5-10
 for i,(n,img) in enumerate(kol):
     x=10+i*(s+10); V.paste(op(img,(255,255,255)).resize((s,s),0) if img else modelcrop(0,0,64,64,(s,s)),(x,y+16)); d.text((x,y),n+' 8x',fill='black')
 y+=s+30
-rij=kol[:4]+[('fase 1',Image.open('../sneeuwmonster/af/sneeuwmonster.png')),('Skinguin',Image.open('../skinguin/af/skinguin.png'))]
+rij=kol[:4]+[('fase 1',Image.open('../sneeuwmonster/af/sloshie.png')),('Skinguin',Image.open('../skinguin/af/skinguin.png'))]
 for j,bg in enumerate(((246,244,236),(40,44,56))):
     V.paste(Image.new('RGB',(V.width,110),bg),(0,y))
     for i,(n,img) in enumerate(rij):

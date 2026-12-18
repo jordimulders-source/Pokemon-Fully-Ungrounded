@@ -1,3 +1,5 @@
+> **Naam: Vigiloot** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Dark-starter fase 3 (eindvorm, krabbenetende wasbeer): SPEC
 
 Werkwijze: `docs/lessen/SPRITE_WERKWIJZE.md`. Basis en stijl: de goedgekeurde fase 1 en 2 (`referenties/fase1_olinguito.png`, `referenties/fase2_coathief.png`; SPEC's in `../olinguito_v2/` en `../coathief/`). Mapnaam voorlopig `wasbeer/`; het dier en de naam volgen (Jordi).
@@ -83,7 +85,7 @@ Pose (eerste voorstel, vervangen door Jordi's keuze):
 - **A. Op de uitkijk** (foto 5 rechtsonder): op vier poten op een rots, voorpoten samen op de rand, klauwen over de rand, kop gedraaid naar de speler, staart in een haak omlaag (de haakstaart van de olinguito-concepten en een knik naar Sly's wandelstok). De vigilante die over zijn wijk waakt. Leest anders dan Coathief (die loopt op je af).
 - **B. Sluipen** (foto 5 linksboven): laag op tenen, één klauwhand vooruit, kop laag, blik naar de speler. Meer Sly, maar dicht bij de looppose van Coathief.
 - Kleur: grijsbruin lijf met geelbruine borst, donkere poten, zwart masker met witte wenkbrauwvlek en witte snuitrand, crème klauwen (lijnkenmerk). Donker houden (Dark).
-- Naam: open.
+- Naam: Vigiloot.
 
 Kandidaat-dieren (eerdere ronde, vervallen):
 **Evolutielogica (2 nov, na Jordi's vraag):** miereneter, gordeldier en manenwolf zijn geen logische opvolgers van een coati (andere orde of familie); de brillenbeer is hooguit een verre verwant. Wasbeerachtigen in Zuid-Amerika: olinguito, olingo, kinkajoe, coati, bergcoati, krabbenetende wasbeer; alleen de wasbeer is groter dan de coati. Starters blijven meestal hetzelfde dier, groter en extremer (Chimchar → Infernape, Zigzagoon → Linoone). Nieuwe richting: **(a) volwassen, solitaire coati** (mannetjes verlaten rond 2 jaar de bende en leven alleen; 'coatimundi' zou op die mannetjes slaan, nog te controleren), **(b) krabbenetende wasbeer**, **(c) coati met één geleend kenmerk** (bv. miereneterklauwen), maar het blijft een coati.
@@ -189,6 +191,6 @@ Eerdere kandidaat-dieren (Claude, 2 nov), vervallen als zelfstandige keuze:
 - Eindkeuring 10b (`EINDKEURING_ronde10b.md`): 8/10 PASS; 8 px kleur (verre oorvoet, dubbele zwarte rand poot/staart). Ronde 11 (`vel_ronde11.png`): die 8 px + (23,25) zachter begin klauwlijn; kinschaduw niet (zou een losse pixel maken). Kandidaat-eindversie, wacht op Jordi (open: mondje, rechte silhouetranden borst x 15 / kop x 12).
 
 ## Af (3 nov)
-- **Frontsprite goedgekeurd** (Jordi: "nee ik ben tevreden zo"; geen mondje, rechte silhouetranden blijven): `af/wasbeer.png` (= kleur_v2/ronde11.png, palet `af/wasbeer.pal`), vel `af/vel.png`. Sluipend op 2 poten (S1a), warm grijsbruin, zwart masker in 2 lobben met brug, witte wenkbrauwboog en snuit, oog met pupil, ronde neus, klauwpaar met inkeping (verre + nabije klauw), roodbruine buidel met zakmond, geringde haakstaart.
+- **Frontsprite goedgekeurd** (Jordi: "nee ik ben tevreden zo"; geen mondje, rechte silhouetranden blijven): `af/vigiloot.png` (= kleur_v2/ronde11.png, palet `af/vigiloot.pal`), vel `af/vel.png`. Sluipend op 2 poten (S1a), warm grijsbruin, zwart masker in 2 lobben met brug, witte wenkbrauwboog en snuit, oog met pupil, ronde neus, klauwpaar met inkeping (verre + nabije klauw), roodbruine buidel met zakmond, geringde haakstaart.
 - Nog te doen (aparte taak): frame 2, rugsprite, icoon, shiny-palet, naam en data (puur Dark).
 

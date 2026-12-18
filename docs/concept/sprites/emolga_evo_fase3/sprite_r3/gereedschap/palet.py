@@ -1,4 +1,4 @@
-# Sprite-palet fruitvampier (Emolga-lijn fase 3). Lijf/geel/wit = tinten van fase 2 (emolga_evo/af/model.png, index 1-10 gelijk),
+# Sprite-palet fruitvampier (Emolga-lijn fase 3). Lijf/geel/wit = tinten van fase 2 (emolga_evo/af/volugo.png, index 1-10 gelijk),
 # masker in de modeltinten (staalblauw, model 66/76/86 - 109/128/148 - 149/160/169) naar Gen 3-stappen.
 from PIL import Image; import numpy as np
 PAL=[(152,208,160),   # 0 transparant

@@ -1,1 +1,1 @@
-half_icoon: docs/concept/sprites/guarana_fase2/af/guarana_fase2.png 32x25 oy0 ox1 pal1 (keurder-reparatie (stap 7): pal1 als m5, groen op de ladder 6/5/4 zoals Victreebel/Weepinbell (m5: liaan bijna één toon))
+half_icoon: docs/concept/sprites/guarana_fase2/af/guarangle.png 32x25 oy0 ox1 pal1 (keurder-reparatie (stap 7): pal1 als m5, groen op de ladder 6/5/4 zoals Victreebel/Weepinbell (m5: liaan bijna één toon))

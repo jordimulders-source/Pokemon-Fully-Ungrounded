@@ -1,5 +1,5 @@
 # Icoon Sipmate (mate-lijn fase 1) (17 dec, gesprek 4)
-- Route: front als model (§0 nr. 28/32; wachtrij `rond`, front staat al in driekwart). Model = `mate/af/mate.png`.
+- Route: front als model (§0 nr. 28/32; wachtrij `rond`, front staat al in driekwart). Model = `mate/af/sipmate.png`.
 - Onmisbare kenmerken (SPEC/front): bruine mate-kalebas met aña-aña-hoorntjes, ooggaten waardoor groene yerba te zien is, open mond, metalen rand met yerba en bombilla schuin omhoog.
 - Gezichtstabel: ooggaten (donkere rand met groen erin, "iris met ring") `meest`: links [19,35,23,40], rechts [29,36,35,41]. Mond: open mond met donkere binnenkant → geen vak (gewone reductie).
 - Valt weg: niets bewust; bombilla wordt een dunne lijn.

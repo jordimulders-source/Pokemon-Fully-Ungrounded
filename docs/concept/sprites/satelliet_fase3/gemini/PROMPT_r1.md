@@ -1,5 +1,5 @@
 # Ruimtestation (fase 3), Gemini-prompt r1 – NIEUW gesprek, geen bijlage
-Basis: SPEC.md. Fase 1/2 niet bij naam en niet als bijlage (GEMINI.md: pre-evolutie trekt Gemini terug); hun uiterlijk in woorden (kernbol met oog uit fase 1; capsule met zonnepanelen uit fase 2, afgelezen uit `satelliet_fase2/af/satelliet.png`).
+Basis: SPEC.md. Fase 1/2 niet bij naam en niet als bijlage (GEMINI.md: pre-evolutie trekt Gemini terug); hun uiterlijk in woorden (kernbol met oog uit fase 1; capsule met zonnepanelen uit fase 2, afgelezen uit `satelliet_fase2/af/orbiwatch.png`).
 Eigen keuzes van Claude in deze prompt (Jordi niet gevraagd): ring als dikke witte buis met spaken (les Solrock-corona: "ring at an angle" gaf een Saturnusring), 2–3 satellietmodules op de ring, kleuren van fase 2. Jordi daarna: "belangrijk is dat het echt als een evolutie leest en goed te vertalen is naar een sprite ook" → kern = de capsule met lensoog van fase 2 (niet de kale bol), 2 modules, dikke spaken/ring, niets dunner dan de antennes. Ogen op de modules bewust NIET genoemd (Jordi: "eerst de vorm van het ruimtestation zien").
 
 ```

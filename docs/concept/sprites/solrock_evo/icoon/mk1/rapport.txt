@@ -4,7 +4,7 @@ Palet pal5: pal5: hoofdkleur donkere stenen bol/stralen 14/paars 11/12, oranje g
 Start recht/trapjes 0.05/65, eind 0.05/65
 
 --- basis (onderzoek_um1.py) ---
-Solclipse (Solrock): icoon uit de front docs/concept/sprites/solrock_evo/af/solrock_evo.png
+Solclipse (Solrock): icoon uit de front docs/concept/sprites/solrock_evo/af/solclipse.png
 Script: docs/concept/sprites/icoon_pijplijn/onderzoek_um1.py (onderzoek, geen productie). Niets getekend, geen Gemini.
 Kop-lens m 1.3 op [24, 34, 8] (R = 2.0 x r); dekking 0.4; donker_deel 0.28; icoon 24x24, doel 24
 Palet pal5: pal5: hoofdkleur donkere stenen bol/stralen 14/paars 11/12, oranje gezicht 13, gouden ring geel 8/9

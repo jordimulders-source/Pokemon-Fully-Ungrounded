@@ -1,4 +1,4 @@
-vlak_naar_icoon: model docs/concept/sprites/glitch_lijn/fase2_bug/af/glitch_fase2.png, 30x20, pal0 (pal0: grijs + foutkleuren rood 6, geel 5, teal 13)
+vlak_naar_icoon: model docs/concept/sprites/glitch_lijn/fase2_bug/af/errorlog.png, 30x20, pal0 (pal0: grijs + foutkleuren rood 6, geel 5, teal 13)
 palet pal0; fout per palet: pal0=0.0 pal1=0.0 pal2=0.0 pal3=0.0 pal4=0.0 pal5=0.0
      221,252,70 (  2 px) -> vast       idx  5 246,246,41
     196,198,203 ( 22 px) -> vast       idx  2 189,189,189

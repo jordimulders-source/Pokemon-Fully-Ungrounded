@@ -1,6 +1,6 @@
 # Gemini-prompt: mate-lijn fase 2 (kano), v5 (16 nov), nieuwe startprompt
 
-Nieuw gesprek. Bijlagen: (1) `../../mate/af/mate_8x.png` (fase 1: kerfwerk, zilveren rand, bombilla), (2) `r3/gemini_r3.png` (alleen voor het bladerventje).
+Nieuw gesprek. Bijlagen: (1) `../../mate/af/sipmate_8x.png` (fase 1: kerfwerk, zilveren rand, bombilla), (2) `r3/gemini_r3.png` (alleen voor het bladerventje).
 
 ## Jordi (letterlijk, 16 nov)
 "de kano moet geen getuite mond hebben, hij moet een gekerfde mond hebben zoals in fase 1 hooguit. de metalen rand moet erin. De vorm van de kano mag wat scherper, zoals in het echt. Hij moet echt als een soort kalebas dienen, alsof deze pokemon de wereldkampioen mate maker is"

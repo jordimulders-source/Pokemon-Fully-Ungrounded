@@ -1,4 +1,4 @@
-vlak_naar_icoon: model docs/concept/sprites/glitch_lijn/fase1_glitch/af/glitch_fase1.png, 30x26, pal0 (pal0: grijsladder 3/2/1/14, accenten cyaan 12, magenta 10, geel 5 (handmatige tabel))
+vlak_naar_icoon: model docs/concept/sprites/glitch_lijn/fase1_glitch/af/missingraph.png, 30x26, pal0 (pal0: grijsladder 3/2/1/14, accenten cyaan 12, magenta 10, geel 5 (handmatige tabel))
 palet pal0; fout per palet: pal0=0.0 pal1=0.0 pal2=0.0 pal3=0.0 pal4=0.0 pal5=0.0
      248,240,64 (  2 px) -> vast       idx  5 246,246,41
     140,246,246 (  1 px) -> vast       idx 12 164,197,255

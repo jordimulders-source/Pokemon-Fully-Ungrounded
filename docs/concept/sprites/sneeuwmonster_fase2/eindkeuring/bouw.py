@@ -94,8 +94,8 @@ _m=Image.open('model.png').convert('RGB'); _w=Image.new('RGB',(int(64*F),int(64*
 V=Image.new('RGB',(3*512+40,512+30+2*(128+20)+20),(255,255,255)); d=ImageDraw.Draw(V)
 for i,(t,img) in enumerate((('r4',op(r4,(255,255,255)).resize((512,512),0)),('eindkeuring',op(ek,(255,255,255)).resize((512,512),0)),('model',mod))):
     V.paste(img,(i*532,24)); d.text((i*532+4,6),t,fill='black')
-fase1=Image.open('../sneeuwmonster/af/sneeuwmonster.png')
-rij=[('r4',r4),('ek',ek),('fase 1',fase1),('Skinguin',Image.open('../skinguin/af/skinguin.png')),('Dundragoon',Image.open('../dundragoon/af/dundragoon.png')),('Zapacha',Image.open('../viscacha/af/viscacha.png')),('Glalie gba',Image.open('../../../../graphics/pokemon/glalie/anim_front_gba.png').crop((0,0,64,64)))]
+fase1=Image.open('../sneeuwmonster/af/sloshie.png')
+rij=[('r4',r4),('ek',ek),('fase 1',fase1),('Skinguin',Image.open('../skinguin/af/skinguin.png')),('Dundragoon',Image.open('../dundragoon/af/dundragoon.png')),('Zapacha',Image.open('../viscacha/af/zapacha.png')),('Glalie gba',Image.open('../../../../graphics/pokemon/glalie/anim_front_gba.png').crop((0,0,64,64)))]
 for j,bg in enumerate(((246,244,236),(40,44,56))):
     y=24+512+20+j*(128+20)
     V.paste(Image.new('RGB',(V.width,128+16),bg),(0,y-8))

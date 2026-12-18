@@ -11,7 +11,7 @@ Start een nieuw gesprek met: "Lees `docs/concept/sprites/langpootmug/OVERDRACHT_
 - Overzichtsvel: hooiwagen komt na de langpootmug (na Cuychu).
 
 ## Nog open
-- Ontwerp (wat maakt hem uniek: hook kiezen vóór de Gemini-prompt, zie les in `GEMINI.md` "Zonder design-hook ..."), en hoe hij aansluit op de langpootmug (vals oog op de vleugel, bange ogen, handjes voor de mond, grijsbeige met bruine poten). Langpootmug-model: `langpootmug/model/model.png`; sprite: `langpootmug/af/langpootmug.png` (48 px).
+- Ontwerp (wat maakt hem uniek: hook kiezen vóór de Gemini-prompt, zie les in `GEMINI.md` "Zonder design-hook ..."), en hoe hij aansluit op de langpootmug (vals oog op de vleugel, bange ogen, handjes voor de mond, grijsbeige met bruine poten). Langpootmug-model: `langpootmug/model/model.png`; sprite: `langpootmug/af/tillegs.png` (48 px).
 - Maat (eindvorm), kleur, naam.
 
 ## Feiten (Claude, uit het gesprek)

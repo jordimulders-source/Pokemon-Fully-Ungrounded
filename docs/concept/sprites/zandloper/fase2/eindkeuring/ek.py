@@ -69,7 +69,7 @@ mdl=Image.open(os.path.join(H,'../model.png')).convert('RGB')
 x0=(0-G['ox'])*G['T']+G['cx']-G['T']/2; y0=(0-G['oy'])*G['T']+G['cy']-G['T']/2
 mcrop=mdl.crop((int(x0),int(y0),int(x0+64*G['T']),int(y0+64*G['T']))).resize((512,512),Image.LANCZOS)
 paden=[os.path.join(H,'../sprite/r4/zandloper_fase2_r4.png'),os.path.join(H,'zandloper_fase2_ek.png'),
-       os.path.join(H,'../../fase3/af/zandloper_fase3.png'),os.path.join(H,'../../fase1/af/zandloper_fase1.png')]
+       os.path.join(H,'../../fase3/af/mainglass.png'),os.path.join(H,'../../fase1/af/grainglass.png')]
 titels=['model (spriteschaal)','r4','eindkeuring','fase 3 af','fase 1 af']
 def opbg(p,bg,z):
     r=Image.open(p).convert('RGBA'); b=Image.new('RGBA',r.size,bg); b.alpha_composite(r)

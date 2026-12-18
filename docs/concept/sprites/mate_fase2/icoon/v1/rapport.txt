@@ -1,4 +1,4 @@
-vlak_naar_icoon: model docs/concept/sprites/mate_fase2/af/mate2.png, 28x21, pal3 (pal3: oranje kalebas 13, geel 10/11, blauw water 4/5/6)
+vlak_naar_icoon: model docs/concept/sprites/mate_fase2/af/rowmate.png, 28x21, pal3 (pal3: oranje kalebas 13, geel 10/11, blauw water 4/5/6)
 palet pal3; fout per palet: pal0=0.0 pal1=0.0 pal2=0.0 pal3=0.0 pal4=0.0 pal5=0.0
     225,227,228 (  5 px) -> vast       idx  3 255,255,255
     171,200,226 (  4 px) -> vast       idx  5 98,148,164

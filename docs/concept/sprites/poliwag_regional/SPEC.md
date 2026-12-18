@@ -1,3 +1,5 @@
+> **Naam: Poliwag (regional)** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Regionale Poliwag (Ice/Poison)
 
 Lijn: regionale Poliwag → regionale Poliwhirl → regionale Poliwrath, alle Ice/Poison; Politoed blijft gewoon (Jordi, 25 nov). Achtergrond en eerdere citaten: `docs/concept/IDEEEN.md` (Ice/Poison-lijn, 9 nov).

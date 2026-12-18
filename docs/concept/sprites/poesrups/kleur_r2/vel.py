@@ -24,7 +24,7 @@ for c in (LI, DO): V.paste(up(spr(A, c), 2), (x, y)); x += 134
 V.paste(up(mod1, 2), (x, y))
 y += 140; d.text((4, y), 'familie op 2x: poedellarve | poesrups | poedelmot', fill=0); y += 16
 x = 0
-for p in (os.path.join(S, 'poedellarve/af/poedellarve.png'), A, os.path.join(S, 'poedelmot/af/poedelmot.png')):
+for p in (os.path.join(S, 'poedellarve/af/pupoodle.png'), A, os.path.join(S, 'poedelmot/af/lanymph.png')):
     V.paste(up(spr(p), 2), (x, y)); x += 134
 y += 140
 for nm, p, t in (('A', A, 'A (in de sprite): Weedle 2x2, witte glans; ver oog 1x2 zwart'),

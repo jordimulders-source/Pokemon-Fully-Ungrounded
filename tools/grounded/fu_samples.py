@@ -247,8 +247,11 @@ def bank():
     B['fu_charango_64'] = ('pluck', 64, lambda: charango(64))
     B['fu_charango_76'] = ('pluck', 76, lambda: charango(76))
     B['fu_charango_strum'] = ('pluck', 64, lambda: charango_strum(64))
-    B['fu_quena_69'] = ('wind', 69, lambda: windy(69, ((73, 1.0), (77, 0.45)), 1.3, breath=0.22))
-    B['fu_quena_81'] = ('wind', 81, lambda: windy(81, ((73, 1.0), (77, 0.35)), 1.3, breath=0.18))
+    # quena v2 (18 dec): FluidR3-dwarsfluit (73) heeft ingebouwde vibrato (±10-14 cent, gemeten) en 73+77 samen zweefden:
+    # Jordi hoorde 'valse fluiten' (Altiplano-intro, La Paz, Realm Trio). Nu de stabiele panfluit (75, ±2 cent) als kern,
+    # een octaafboventoon voor de scherpere quena-klank en meer lucht; vibrato alleen nog via CC1 in het nummer (klein).
+    B['fu_quena_69'] = ('wind', 69, lambda: windy(69, ((75, 1.0),), 1.3, breath=0.26))
+    B['fu_quena_81'] = ('wind', 81, lambda: windy(81, ((75, 1.0),), 1.3, breath=0.22))
     B['fu_zampona_67'] = ('wind', 67, lambda: windy(67, ((75, 1.0),), 1.3, breath=0.28))
     B['fu_zampona_79'] = ('wind', 79, lambda: windy(79, ((75, 1.0),), 1.3, breath=0.22))
     B['fu_accordion_60'] = ('reed', 60, lambda: accordion(60))

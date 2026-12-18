@@ -41,3 +41,11 @@ salticonda ANIM_V_SLIDE
 poliwhirl_regional ANIM_V_SLIDE
 poliwrath_regional ANIM_V_SLIDE
 poliwag_regional ANIM_V_SQUISH_AND_BOUNCE
+abra_regional ANIM_V_SLIDE
+kadabra_regional ANIM_V_SLIDE
+rufflet_regional ANIM_V_SLIDE
+harpiary ANIM_V_SLIDE
+oricorio_tango ANIM_V_SLIDE
+oricorio_samba ANIM_V_SLIDE
+lombre_gaucho ANIM_V_SLIDE frametabel: FRAME(0,6) FRAME(1,10) FRAME(0,6) FRAME(1,10) FRAME(0,1) (Jordi: 2 keer vuisten tegen elkaar)
+mr_mime_regional ANIM_V_SLIDE

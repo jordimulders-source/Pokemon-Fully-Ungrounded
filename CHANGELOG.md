@@ -5115,3 +5115,11 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Nieuwe prompts in `pakketten/FRAME2_GEMINI.md` naar Jordi's suggesties: Abra (possum), Kadabra en Alakazam (mond dicht, kaart), Rufflet (huppeltje), Harpiary (beide vleugels), Oricorio cumbia/tango/samba (dansmove), Lombre (knokkels kraken), Mr. Mime (jab met lijf mee), Mr. Prime (bartitsu), Jynx (vleugels laag), Hitmonchan (Shoryuken), Kunturay (flappen).
 - Kunturay: de legendary birds in de repo gebruiken geen waggel-animatie (Articuno/Ho-Oh `ANIM_GROW_VIBRATE`, Zapdos `ANIM_FLASH_YELLOW`, Moltres `ANIM_V_SQUISH_AND_BOUNCE_SLOW`, Lugia `ANIM_GROW_IN_STAGES`); keuze zodra frame 2 er is.
 - Stand: 40 van 54 Gemini-soorten af, 14 open.
+
+### [v0.0.1122] - Frame 2: Gemini batch 08 (18 dec)
+- Jordi: "Deze zijn goed". In `frame2/af/`: Abra (regional), Kadabra (regional), Rufflet (regional), Harpiary, Oricorio (tango), Oricorio (samba), Lombre (gaucho), Mr. Mime (regional). Omzetting in `frame2/gemini/batch_08/`.
+- Abra: "Abras staart moet het uiteinde alleen een punt zijn": de krul loopt nu uit in één pixel (oude versie `abra_regional_stompe_staart.png`).
+- Kadabra: "Kadabras snor is weg": snuit met snor (rijen 23–29) uit frame 1 teruggezet, 2 px naar rechts zoals de kop (oude versie `kadabra_regional_zonder_snor.png`).
+- Lombre (gaucho): "2 keer zijn vuisten tegen elkaar slaat voordat die dus naar frame 1 terug gaat": eigen frametabel `FRAME(0,6) FRAME(1,10) FRAME(0,6) FRAME(1,10) FRAME(0,1)` (staat in `af/animids.txt`); `f2lib.render_gif` kreeg de optie `reeks` om zo'n frametabel als gif te tonen.
+- Kunturay: Jordi vroeg "rood en daarna goud laten gloeien"; proef-gifs (alleen gloeien, en gloeien + waggelen) gestuurd. Kan alleen met een eigen animatie (`GlowColor` twee keer na elkaar); inbouwen zodra Kunturay in de ROM zit.
+- Stand: 48 van 54 af; open: Alakazam (regional), Oricorio (cumbia), Mr. Prime, Jynx (regional), Hitmonchan (regional), Kunturay.

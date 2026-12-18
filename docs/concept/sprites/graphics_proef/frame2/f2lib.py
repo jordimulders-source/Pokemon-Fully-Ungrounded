@@ -96,12 +96,15 @@ ANIMS = {'ANIM_V_SLIDE': v_slide, 'ANIM_H_SLIDE': h_slide, 'ANIM_V_SHAKE': v_sha
          'ANIM_V_JUMPS_BIG': v_jumps_big, 'ANIM_V_SLIDE_WOBBLE': v_slide_wobble, 'ANIM_V_SLIDE_SLOW': v_slide_slow, 'ANIM_FIGURE_8': figure_8, 'ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL': bounce_rotate_small,
          'ANIM_BOUNCE_ROTATE_TO_SIDES': bounce_rotate, 'geen': geen}
 
-def render_gif(f1, f2, pal, anim, pad, start=6, eind=40, Z=5, tot=110):
+def render_gif(f1, f2, pal, anim, pad, start=6, eind=40, Z=5, tot=110, reeks=None):
+    """reeks: eigen frametabel [(frame, tikken), ...] zoals ANIMCMD_FRAME in species_info (bijv. Lombre (gaucho) 2x slaan)."""
     F = [rgba(f1, pal), rgba(f2, pal)]
+    if reeks:
+        fr = [f for f, n in reeks for _ in range(n)]
     imgs, dur = [], []
     for t in range(0, tot, 2):
         x2, y2, sx, sy, rot = ANIMS[anim](t)
-        f = 1 if start <= t < eind else 0
+        f = (fr[t] if t < len(fr) else fr[-1]) if reeks else (1 if start <= t < eind else 0)
         s = Image.fromarray(affine(F[f], sx, sy, rot) if (sx, sy, rot) != (256, 256, 0) else np.pad(F[f], ((32, 32), (32, 32), (0, 0))))
         c = Image.new('RGBA', (128, 128), (255, 255, 255, 255)); c.alpha_composite(s, (x2, y2))
         c = c.crop((16, 16, 112, 112))

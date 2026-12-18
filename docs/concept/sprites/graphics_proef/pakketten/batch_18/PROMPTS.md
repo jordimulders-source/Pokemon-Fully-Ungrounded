@@ -1,0 +1,79 @@
+# Batch 18: Gemini-pakket rug (18 dec)
+
+Soorten die na 27 nov af kwamen of nog een rug volgens v3 nodig hebben. Sjabloon v3. Werkbank: https://claude.ai/artifact/BN2R9rgnEVmdzYsTcvvkQb
+
+## Singulord: bijlage `singulord_front_8x.png`
+
+### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+
+Body plan (keep it): a dark navy dragon with orange markings whose round belly is a black hole (a swirling light blue and black spiral) ringed in orange, a halo of many sharp dark shards fanning out behind its head and shoulders, a long thin tail ending in a pale crackling streak, and small clawed feet; we see its dark back, the fan of sharp shards spreading behind it and the long tail; the head is turned in profile over its shoulder at the right side so the orange markings and one eye are visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature with empty space around it; feathered wings; the shards missing; a smiling or open mouth.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+## Pumakay: bijlage `pumakay_front_8x.png`
+
+### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+
+Body plan (keep it): a lean green puma with purple spots, a cream stone-like Inca headdress over its head, a large golden-yellow mantle with darker stepped Inca bands draped over its shoulders and back, and two long green vines rising from its rump as tails; we see the golden mantle covering its back, the green hind legs and the two vine tails rising up; the head is turned in profile over its shoulder at the right side so the cream headdress and one purple eye are visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature with empty space around it; a plain puma; leaves or a collar; one tail; a smiling or open mouth.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+## Yakuray: bijlage `yakuray_front_8x.png`
+
+### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+
+Body plan (keep it): a huge blue-grey anaconda with two heads on a forked neck, yellow eyes, small dark blue bat-like wings where the neck splits, the long body coiled in a thick pile at the bottom with dark blue-grey scales and a pale belly, and the end of the body fading into pale icy-blue ghostly mist; we see the thick coils from behind, the back of the forked neck rising with the two heads and the small wings; both heads are turned in profile at the right side so their yellow eyes are visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature with empty space around it; one head; big wings; legs; the ghostly mist missing.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+## Mamallpa: bijlage `mamallpa_front_8x.png`
+
+### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+
+Body plan (keep it): a living mountain mother: a mountain-shaped body like a wide mantle in earthy layers of red-brown, ochre-yellow and green, a snow-white cap like a hood on top, a calm grey-brown stone face inside the hood, and one ridge-like arm reaching forward; we see the mountain-shaped back with the same layered earth colors and the snow cap on top; the side of the face is just visible at the right edge of the hood.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature with empty space around it; a human woman in a dress; legs; a mountain without the snow cap; a smiling or open mouth.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 

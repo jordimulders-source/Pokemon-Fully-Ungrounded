@@ -5245,8 +5245,19 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Jordi over v2: "wat je eigenlijk consistent heel vaak met dit soort nummers doet is de melodie laten bepalen door 1 enkel instrument, bijvoorbeeld door een fluitje eerder, nu door een gitaar achtige synth die daardoor helemaal niet meer als gitaar klinkt, waardoor het teveel chiptune is en niet goed een muzikaal nummer, de intro tot aan 12 seconden vind ik wel vet".
 - Intro (0–12 s) ongewijzigd. Vanaf de hoofdmelodie een band: gitaar + zampoña samen op de melodie, twee gitaren in tertsen, powerchords uit twee gitaren, slot tutti; geen gitaarvibrato meer; zampoña's 6 cent lager gestemd (pitch bend) tegen zweving. Preview `fu_vs_trio_v3.mp3`. Les in `docs/lessen/MUZIEK.md`.
 
-### [v0.0.1151] - Realm Trio-thema: studie legendary-thema's + schets 4 (18 dec)
+### [v0.0.1151] - Werkbank ruggen: goedgekeurde eruit, 12 nieuwe prompts (18 dec)
+- Jordi: "ruggen die al goedgekeurd zijn hoeven niet nog eens opnieuw, die mogen weg uit de werkbank. Tillegs etc die nog geen rug hebben moeten er wel in". Batch 01 (Palpaca, Llamauler, Cholucha, Bandolingo, Coathief, Vigiloot, Nocticue, Moonkey) uit de werkbank; nu 129 soorten.
+- Rugprompts (sjabloon v3) geschreven voor Tillegs, Harvestilt, Sunperor, Zapacha, Gumfish, Hexpress, Stellet, Supernyx (`pakketten/batch_17/`) en Singulord, Pumakay, Yakuray, Mamallpa (`pakketten/batch_18/`), met 8×-fronts. Sunperor, Gumfish en Hexpress hadden alleen een proefrug volgens het oude sjabloon (`graphics_proef/kandidaat/`), niet goedgekeurd.
+
+### [v0.0.1152] - Rugprompts alleen in de werkbank (18 dec)
+- Jordi: "zet de prompts in de werkbank, niet hier". Uitzondering op "prompts altijd in de chat" vastgelegd in CLAUDE.md en `graphics_proef/OVERDRACHT.md`.
+### [v0.0.1153] - Battle! Trainer ronde 2 (18 dec)
+- Jordi over ronde 1: "ik vind eigenlijk geen enkele goed. Je doet eigenlijk consistent nummers maken waar 1 toon vrijwel de hele melodie bepaalt waardoor het heel eentonig en chiptune achtig klinkt, de salsa variant klinkt vrijwel volledig als Keccles zn theme, dus dat moeten we niet doen". Latijnse kleur: "maak een paar variaties, het moet heel licht zijn, zodat het wel een battle theme achtig iets blijft".
+- Gemeten: in `mus_vs_trainer` wisselen de twee melodiesporen elke 4–8 maten van instrument en spelen ze de melodie in twee klanken tegelijk (les in `docs/lessen/MUZIEK.md`).
+- Ronde 2 (`tools/grounded/fu_trainer_battle.py`, songs 624–626, previews `docs/concept/muziek/previews/fu_vs_trainer_*.mp3`): één nieuw nummer (E-mineur + bII, 192 bpm, 40 s loop), melodie per frase op strijkers/orgel/trompet/hoorn/piano, in drie lichte kleuren: A percussie, B Andes (charango + bombo), C latin rock (gitaar).
+- Vanilla orgel (17) toegevoegd aan de `fu`-set.
+
+### [v0.0.1154] - Realm Trio-thema: studie legendary-thema's + schets 4 (18 dec)
 - Jordi over v3: "ik vind nog steeds dat 1 toon teveel de melodie bepaalt, er komt uiteindelijk wel meer in, maar het is bij veel van de nummers die je maakt hetzelfde, bestudeer hoe andere originele legendary themes dat doen, zoals de dogs, groudon, deoxys etc". Kanto-vogels niet; Rayquaza en Groudon zijn hetzelfde nummer (Jordi).
 - Studie `docs/concept/muziek/LEGENDARY_STUDIE.md` + meetscript `tools/grounded/legendary_studie.py`: melodie traag in 2–4 sporen tegelijk, beweging in ostinato's/arpeggio's; bij ons was de melodie het drukste spoor.
 - Schets 4 (`fu_themes.py trio`): intro identiek; daarna melodie als blok (quena + 2 gitaren in kwarten), zampoña-hoquetus als ostinato, bas-/bombo-ostinato. Preview `fu_vs_trio_v4.mp3`.
-

@@ -75,7 +75,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const msg=t=>{const m=$('#msg');m.textContent=t;m.classList.add('s');clearTimeout(msg.t);msg.t=setTimeout(()=>m.classList.remove('s'),2200)};
 const st=k=>S[k]||{};
-const status=o=>st(o.k).status||(o.b===1?'af':(st(o.k).results||[]).length?'bezig':'open');
+const status=o=>st(o.k).status||((st(o.k).results||[]).length?'bezig':'open');
 
 function nav(){
   const bs=[...new Set(D.map(o=>o.b))].sort((a,b)=>a-b);

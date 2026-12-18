@@ -110,7 +110,10 @@ samen, ritmegitaar als powerchord (twee gitaren: grondtoon + kwint), bas, bombo 
 18 s twee gitaren in tertsen (twin guitars) · 24 s tutti: twee gitaren in tertsen, zampoña op de lange tonen ·
 30 s terug. Geen vibrato meer op de gitaar (klonk als synth); zampoña's vanaf 12 s 6 cent lager gestemd zodat ze met
 de gitaarsample samenvallen. Gemeten: 0 overlopen, piek 84/127, max −7,4 dB.
-
+## Battle! Trainer, ronde 2 (18 dec): fu_vs_trainer_a/b/c.mp3 (vervangen ronde 1)
+Eén nieuw nummer, 90 s opgenomen (5 s intro + 40 s loop, ruim twee keer rond). De melodie wisselt elke frase van
+instrument (strijkers, orgel, trompet, hoorn, piano). De varianten verschillen alleen in de lichte kleur:
+**A** percussie, **B** Andes (charango + bombo), **C** latin rock (gitaar). Details: `docs/concept/muziek/TRAINER_BATTLE.md` §8.
 Jordi over v3: "ik vind nog steeds dat 1 toon teveel de melodie bepaalt, er komt uiteindelijk wel meer in, maar het is bij veel van de nummers die je maakt hetzelfde, bestudeer hoe andere originele legendary themes dat doen, zoals de dogs, groudon, deoxys etc". Studie: `docs/concept/muziek/LEGENDARY_STUDIE.md`.
 
 ## fu_vs_trio_v4.mp3: Battle! Realm Trio, schets 4 (617, 18 dec, 31 s)

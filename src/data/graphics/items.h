@@ -674,6 +674,7 @@ const u16 gItemIconPalette_DracoPlate[] = INCGFX_U16("graphics/items/icon_palett
 const u16 gItemIconPalette_DreadPlate[] = INCGFX_U16("graphics/items/icon_palettes/dread_plate.pal", ".gbapal");
 const u16 gItemIconPalette_IronPlate[] = INCGFX_U16("graphics/items/icon_palettes/iron_plate.pal", ".gbapal");
 const u16 gItemIconPalette_PixiePlate[] = INCGFX_U16("graphics/items/icon_palettes/pixie_plate.pal", ".gbapal");
+const u16 gItemIconPalette_CosmicPlate[] = INCGFX_U16("graphics/items/icon_palettes/cosmic_plate.pal", ".gbapal");
 
 // Drives
 
@@ -1047,6 +1048,7 @@ const u16 gItemIconPalette_DragonGem[] = INCGFX_U16("graphics/items/icon_palette
 const u16 gItemIconPalette_DarkGem[] = INCGFX_U16("graphics/items/icon_palettes/dark_gem.pal", ".gbapal");
 const u16 gItemIconPalette_SteelGem[] = INCGFX_U16("graphics/items/icon_palettes/steel_gem.pal", ".gbapal");
 const u16 gItemIconPalette_FairyGem[] = INCGFX_U16("graphics/items/icon_palettes/fairy_gem.pal", ".gbapal");
+const u16 gItemIconPalette_CosmicGem[] = INCGFX_U16("graphics/items/icon_palettes/cosmic_gem.pal", ".gbapal");
 
 // Z-Crystals
 
@@ -1688,6 +1690,9 @@ const u16 gItemIconPalette_BabiriBerry[] = INCGFX_U16("graphics/items/icon_palet
 
 const u32 gItemIcon_RoseliBerry[] = INCGFX_U32("graphics/items/icons/roseli_berry.png", ".4bpp.smol");
 const u16 gItemIconPalette_RoseliBerry[] = INCGFX_U16("graphics/items/icon_palettes/roseli_berry.pal", ".gbapal");
+// Fully Ungrounded: Datol Berry (dadel)
+const u32 gItemIcon_DatolBerry[] = INCGFX_U32("graphics/items/icons/datol_berry.png", ".4bpp.smol");
+const u16 gItemIconPalette_DatolBerry[] = INCGFX_U16("graphics/items/icon_palettes/datol_berry.pal", ".gbapal");
 
 const u32 gItemIcon_LiechiBerry[] = INCGFX_U32("graphics/items/icons/liechi_berry.png", ".4bpp.smol");
 const u16 gItemIconPalette_LiechiBerry[] = INCGFX_U16("graphics/items/icon_palettes/liechi_berry.pal", ".gbapal");
@@ -1774,6 +1779,8 @@ const u16 gItemIconPalette_SteelTMHM[] = INCGFX_U16("graphics/items/icon_palette
 const u16 gItemIconPalette_MysteryTMHM[] = INCGFX_U16("graphics/items/icon_palettes/mystery_tm_hm.pal", ".gbapal");
 
 const u16 gItemIconPalette_FairyTMHM[] = INCGFX_U16("graphics/items/icon_palettes/fairy_tm_hm.pal", ".gbapal");
+
+const u16 gItemIconPalette_CosmicTMHM[] = INCGFX_U16("graphics/items/icon_palettes/cosmic_tm_hm.pal", ".gbapal");
 
 // Charms
 

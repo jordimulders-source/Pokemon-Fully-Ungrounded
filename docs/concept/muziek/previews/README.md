@@ -114,6 +114,29 @@ de gitaarsample samenvallen. Gemeten: 0 overlopen, piek 84/127, max −7,4 dB.
 Eén nieuw nummer, 90 s opgenomen (5 s intro + 40 s loop, ruim twee keer rond). De melodie wisselt elke frase van
 instrument (strijkers, orgel, trompet, hoorn, piano). De varianten verschillen alleen in de lichte kleur:
 **A** percussie, **B** Andes (charango + bombo), **C** latin rock (gitaar). Details: `docs/concept/muziek/TRAINER_BATTLE.md` §8.
+Jordi over v3: "ik vind nog steeds dat 1 toon teveel de melodie bepaalt, er komt uiteindelijk wel meer in, maar het is bij veel van de nummers die je maakt hetzelfde, bestudeer hoe andere originele legendary themes dat doen, zoals de dogs, groudon, deoxys etc". Studie: `docs/concept/muziek/LEGENDARY_STUDIE.md`.
+
+## fu_vs_trio_v4.mp3: Battle! Realm Trio, schets 4 (617, 18 dec, 31 s)
+Intro (0–12 s) ongewijzigd (MIDI-vergelijking: identiek). Vanaf 12 s naar het voorbeeld van Super-Ancient, Deoxys,
+Regi en de Beasts: melodie traag (2–3 noten per maat, lange tonen) als blok van quena + gitaar (octaaf lager) + tweede
+gitaar in parallelle kwarten; de beweging zit in een zampoña-hoquetus in 16en (arpeggio-ostinato, links/rechts); bas als
+ostinato grondtoon-kwint, bombo en rand om en om als pauken, gedempte gitaar op de tel, snare 2 en 4, chajchas.
+24 s herhaling, ostinato iets luider. Gemeten: 0 overlopen, piek 89/127, max −6,8 dB.
+
+Jordi over v4: "Het blijft wel nog steeds 1 toon die de hoofdmoot voert, al is het iets beter, maar het is geen rock, het is geen metal, het is gewoon 1 toon met wat instrumentatie erachter, dus nog keihard chiptune. Kijk het kan ook zo zijn dat we de conclusie moeten trekken dat het vetter wordt als we gaan samplen, zoals we eerder deden met area zero en een aantal andere themes bijv. Het tempo was niet per se het issue, vind ik nu iets aan de lage kant."
+
+## fu_vs_trio_v5.mp3: Battle! Realm Trio, schets 5 (617, 18 dec, 31 s)
+Intro (0–12 s) ongewijzigd als noten (160 bpm). Vanaf 12 s gesampled, zoals Area Zero: de band is buiten de ROM
+opgenomen (`tools/grounded/trio_mix.py`: FluidR3 + versterker-effecten) en speelt als 2×3 samples van 4 maten
+(links/rechts, 11 kHz), tempo 172 bpm. Erin: dubbel opgenomen powerchord-gitaren links en rechts, twee leadgitaren in
+tertsen met delay, bas, echt drumstel (dubbele bassdrum, ride, crash, tomroffels), taiko, panfluit op de melodie,
+zampoña-ostinato. Gemeten: 0 overlopen, piek 78/127, max −9,1 dB.
+`fu_vs_trio_v5_bandmix_hifi.mp3`: dezelfde bandmix in hoge kwaliteit (44 kHz, buiten de ROM), ter vergelijking.
+Jordi over v5: "ok dit is erg clunky, want de geluidskwaliteit zakt meteen enorm vanaf de sample, en vanaf dan is het gewoon heel saai een elektrische gitaar, er zit allemaal maar weinig idee in wat je aan het doen bent, in het hifi gedeelte klinkt het wel goed qua kwaliteit, al is het wel super generiek, maar die soundkwaliteit zakt compleet weg in v5"
+
+## fu_vs_trio_v5b.mp3: schets 5, alleen kwaliteitstest (18 dec)
+Zelfde muziek als v5, maar de bandsamples op 21 kHz (de mixersnelheid) en zonder DPCM-compressie (v5: 11 kHz + DPCM).
+Gemeten in het bereik 2–10 kHz: v5 13,8 %, v5b 17,9 %, hifi 23,1 % van de energie. Ruimte: ±700 KB voor 12 maten.
 
 ## Battle! Trainer, ronde 3 (18 dec): fu_vs_trainer_a/b/c.mp3 (vervangen ronde 2)
 Zelfde melodie, nieuw gelaagd arrangement: melodie op trompet + hoorn, tegelijk een tweede melodie op strijkers,

@@ -1221,7 +1221,7 @@ static void SimCreateTypeSprites(void)
 {
     u32 i;
     LoadCompressedSpriteSheet(&gSpriteSheet_MoveTypes);
-    LoadPalette(gMoveTypes_Pal, OBJ_PLTT_ID(13), 3 * PLTT_SIZE_4BPP);
+    LoadPalette(gMoveTypes_Pal, OBJ_PLTT_ID(12), 4 * PLTT_SIZE_4BPP); // 12 = Cosmic, 13-15 = de rest
     for (i = 0; i < ARRAY_COUNT(sSim.typeSpriteIds); i++)
     {
         sSim.typeSpriteIds[i] = CreateSprite(&gSpriteTemplate_MoveTypes, 0, 0, 0);

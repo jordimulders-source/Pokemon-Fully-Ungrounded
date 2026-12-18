@@ -120,7 +120,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "2 to 5 times."),
         .effect = EFFECT_HIT,
         .power = 25,
-        .type = TYPE_NORMAL,
+        .type = TYPE_COSMIC, // FU: Cosmic (Jordi)
         .accuracy = 85,
         .pp = 15,
         .target = TARGET_SELECTED,
@@ -3540,7 +3540,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "that never miss."),
         .effect = EFFECT_HIT,
         .power = 60,
-        .type = TYPE_NORMAL,
+        .type = TYPE_COSMIC, // FU: Cosmic (Jordi)
         .accuracy = 0,
         .pp = 20,
         .target = TARGET_BOTH,
@@ -6503,7 +6503,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "varies with the weather."),
         .effect = EFFECT_MOONLIGHT,
         .power = 0,
-        .type = B_UPDATED_MOVE_TYPES >= GEN_6 ? TYPE_FAIRY : TYPE_NORMAL,
+        .type = TYPE_COSMIC, // FU: Cosmic (Jordi)
         .accuracy = 0,
         .pp = 5,
         .target = TARGET_USER,
@@ -8542,7 +8542,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "May raise Attack."),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 90 : 100,
-        .type = TYPE_STEEL,
+        .type = TYPE_COSMIC, // FU: Cosmic (Jordi)
         .accuracy = B_UPDATED_MOVE_DATA >= GEN_6 ? 90 : 85,
         .pp = 10,
         .target = TARGET_SELECTED,
@@ -8904,7 +8904,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "with a mystic power."),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
-        .type = TYPE_PSYCHIC,
+        .type = TYPE_COSMIC, // FU: Cosmic (Jordi)
         .accuracy = 0,
         .pp = 20,
         .target = TARGET_USER,
@@ -9827,7 +9827,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "negating levitation."),
         .effect = EFFECT_GRAVITY,
         .power = 0,
-        .type = TYPE_PSYCHIC,
+        .type = TYPE_COSMIC, // FU: Cosmic (Jordi)
         .accuracy = 0,
         .pp = 5,
         .target = TARGET_FIELD,
@@ -11768,7 +11768,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "first for 5 turns."),
         .effect = EFFECT_TRICK_ROOM,
         .power = 0,
-        .type = TYPE_PSYCHIC,
+        .type = TYPE_COSMIC, // FU: Cosmic (Jordi)
         .accuracy = 0,
         .pp = 5,
         .target = TARGET_FIELD,
@@ -12481,7 +12481,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "status of the next Pokémon."),
         .effect = EFFECT_LUNAR_DANCE,
         .power = 0,
-        .type = TYPE_PSYCHIC,
+        .type = TYPE_COSMIC, // FU: Cosmic (Jordi)
         .accuracy = 0,
         .pp = 10,
         .target = TARGET_USER,
@@ -15677,7 +15677,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "the moon. May lower Sp. Atk."),
         .effect = EFFECT_HIT,
         .power = 95,
-        .type = TYPE_FAIRY,
+        .type = TYPE_COSMIC, // FU: Cosmic (Jordi)
         .accuracy = 100,
         .pp = 15,
         .target = TARGET_SELECTED,
@@ -19366,7 +19366,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Sp. Atk before attacking."),
         .effect = EFFECT_TWO_TURNS_ATTACK,
         .power = 120,
-        .type = TYPE_ROCK,
+        .type = TYPE_COSMIC, // FU: Cosmic (Jordi)
         .accuracy = 90,
         .pp = 10,
         .target = TARGET_SELECTED,
@@ -20558,7 +20558,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "itself and its ally."),
         .effect = EFFECT_JUNGLE_HEALING,
         .power = 0,
-        .type = TYPE_PSYCHIC,
+        .type = TYPE_COSMIC, // FU: Cosmic (Jordi)
         .accuracy = 0,
         .pp = B_UPDATED_MOVE_DATA >= GEN_9 ? 5 : 10,
         .target = TARGET_USER,
@@ -24003,7 +24003,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .effect = EFFECT_HIT,
         .explosion = TRUE,
         .power = 200,
-        .type = TYPE_DARK,
+        .type = TYPE_COSMIC, // FU: Cosmic (Jordi)
         .accuracy = 100,
         .pp = 5,
         .target = TARGET_FOES_AND_ALLY,
@@ -24026,7 +24026,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Protect, screens and boosts."),
         .effect = EFFECT_HIT,
         .power = 75,
-        .type = TYPE_PSYCHIC,
+        .type = TYPE_COSMIC, // FU: Cosmic (Jordi)
         .accuracy = 100,
         .pp = 10,
         .target = TARGET_SELECTED,

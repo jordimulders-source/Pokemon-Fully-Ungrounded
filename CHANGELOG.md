@@ -5328,6 +5328,11 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1161] - Cries Gnome-lijn, ronde 3 (18 dec)
 - Jordi over r2: "ik ben geen fan van de stem sample, klinkt echt uncanny, nog steeds te menselijk, niet als andere pokemon cries". r3 (`cries/gnome/r3/`) bouwt de stemmen uit bestaande cries (Makuhita, Impidimp, Hatenna, Morgrem, Bonsly, Hariyama, Grimmsnarl): knippen, toonhoogte, stapelen. Gnomini in A/B. Lagen Rock/Grass/Ice uit r2.
+### [v0.0.1162] - Battle! Trainer ronde 3: gelaagd (18 dec)
+- Jordi over ronde 2: "Elk nummer dat je maakt blijft telkens hetzelfde doen, 1 toon die de hele melodie bepaalt en continu aanwezig is. [...] in de hoenn battle theme, zijn er de hoorns die 1 melodie spelen, maar die worden telkens ondersteund door een lekkere percussie, 1 andere melodie op de achtergrond en op momenten zelfs keyboards, een baslijn, wat jij doet vanaf 5 seconden is telkens 1 dominante lijn aan geluid, met wat lichte percussie, dan stopt die, de volgende dominante lijn met wat lichte percussie, dat maakt het heel erg budget". Verder: moderne games = meerdere instrumenten samen op de melodie, maar "dat hoeft niet eens per se, gezien je met gen 3 geluiden werkt"; "dan heb je meer aan mijn gen 1 t/m 3 feedback, tenzij dat echt niet lukt, dan moeten we gaan samplen". Volledig in `docs/concept/muziek/TRAINER_BATTLE.md` §9.
+- Gemeten in `mus_vs_trainer`: 5–7 sporen tegelijk actief; bas altijd 8 noten per maat; pauken ±2,5 per maat; PSG als tweede lijn/pad.
+- Ronde 3 (`tools/grounded/fu_trainer_battle.py`, songs 624–626, previews `fu_vs_trainer_*.mp3`): zelfde melodie (nu met meer beweging), nieuw arrangement: melodie trompet + hoorn, tweede melodie strijkers, orgel/piano op momenten, lopende bas, pauken/toms/snare met ghost notes, PSG-arpeggio en -pad; in elke maat ≥ 6 lagen. Elk instrument een eigen spoor. Kleuren A percussie, B Andes, C latin rock.
+- `fu`-set: vanilla tom (117) erbij. Lessen in `docs/lessen/MUZIEK.md` (gelaagde textuur; melodie = meerdere instrumenten).
 
-### [v0.0.1162] - Cries Gnome-lijn: knipmethode gestopt (18 dec)
+### [v0.0.1163] - Cries Gnome-lijn: knipmethode gestopt (18 dec)
 - Jordi over r3: "tja dit is gewoon makuhita"; over bestaande cries knippen en stapelen: "nee stop met deze methode". Vastgelegd in `docs/concept/cries/README.md`; volgende aanpak open.

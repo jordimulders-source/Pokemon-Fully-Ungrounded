@@ -337,7 +337,7 @@ def r3(outdir):
     write(f'{outdir}/gnometrotter_ice.wav', finish3(tro, ice2(n), 0.3))
 
 # ---------- ronde 4: geen stem; synth-motiefje (hupje) + houten tik ----------
-def tone(dur, f0, amp, duty=((0, 0.3), (1, 0.45)), bend=0.0, growl=0.25, grate=34, detune=0.006):
+def tone(dur, f0, amp, duty=((0, 0.3), (1, 0.45)), bend=0.0, growl=0.25, grate=34, detune=0.006, helder=False):
     """Pulsgolf met pulsbreedtemodulatie, snelle aanzet-buiging, lichte grom, twee iets ontstemde lagen."""
     n = int(dur * SR); t = np.arange(n) / SR
     f = interp(f0, n) * (1 + bend * np.exp(-t / 0.018))
@@ -346,8 +346,8 @@ def tone(dur, f0, amp, duty=((0, 0.3), (1, 0.45)), bend=0.0, growl=0.25, grate=3
     for det, g in ((1 - detune, 0.5), (1 + detune, 0.5), (0.5, 0.35)):   # chorus + octaaf eronder
         ph = np.cumsum(f * det) / SR % 1
         sq = np.where(ph < d, 1.0, -1.0)
-        out += g * lowpass(sq, 1800)
-    out = lowpass(np.tanh(0.8 * out), 2000)
+        out += g * lowpass(sq, 3400 if helder else 1800)
+    out = lowpass(np.tanh((1.0 if helder else 0.8) * out), 3800 if helder else 2000)
     out *= 1 - growl * (0.5 + 0.5 * np.sin(2 * np.pi * grate * t))
     return out / (np.abs(out).max() + 1e-9) * interp(amp, n)
 
@@ -381,8 +381,42 @@ def r4(outdir):
     write(f'{outdir}/gnometrotter_grass.wav', finish2(m, grass2(n), 0.2))
     write(f'{outdir}/gnometrotter_ice.wav', finish2(m, ice2(n), 0.3))
 
+# ---------- ronde 5: helderder; Rock met gebrokkel ----------
+def gruis(n, dichtheid=55):
+    """Gebrokkel: veel kleine steentjes (getoonde tikjes) die vallen, in klonten."""
+    out = np.zeros(n)
+    for _ in range(int(n / SR * dichtheid)):
+        t = rng.uniform(0.02, n / SR - 0.04)
+        fr = rng.uniform(350, 1600)
+        L = rng.uniform(0.01, 0.025)
+        place(out, rng.uniform(0.2, 0.7) * knock(fr, L=L, decay=L / 4), t)
+    return out
+
+def r5(outdir):
+    global tone
+    oud = tone
+    tone = lambda *a, **k: oud(*a, helder=True, **k)
+    try:
+        r4(outdir)
+        # Rock opnieuw: kloppen + gebrokkel
+        m = _mars()
+        L = len(m)
+        laag = rock2(L) + 0.8 * gruis(L)
+        write(f'{outdir}/gnometrotter_rock.wav', finish2(m, laag, 0.6))
+    finally:
+        tone = oud
+
+def _mars():
+    return mixdown([(0.75, 0.00, tone(0.12, [(0, 140), (1, 130)], ENV, bend=-0.3, growl=0.4)),
+                    (0.75, 0.17, tone(0.12, [(0, 140), (1, 130)], ENV, bend=-0.3, growl=0.4)),
+                    (1.0, 0.36, tone(0.32, [(0, 210), (0.3, 235), (1, 225)], ENV, bend=0.3, growl=0.4)),
+                    (1.0, 0.72, tone(0.45, [(0, 190), (0.3, 180), (1, 120)], ENV, bend=0.2, growl=0.45)),
+                    (0.45, 0.36, tik(700)), (0.45, 0.72, tik(650))], 1.25)
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
+    if outdir.endswith('r5'):
+        return r5(outdir)
     if outdir.endswith('r4'):
         return r4(outdir)
     if outdir.endswith('r3'):
@@ -404,4 +438,4 @@ def main(outdir):
     write(f'{outdir}/gnometrotter_ice.wav', finish(base, ice_layer(n), 0.5, rev=0.24))
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/gnome/r4')
+    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/gnome/r5')

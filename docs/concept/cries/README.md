@@ -19,6 +19,8 @@ Jordi over r3: "tja dit is gewoon makuhita"; daarna, over bestaande cries knippe
 
 Jordi: "doe eens een suggestie, je kan prima geluiden maken, maar misschien stuur ik je een verkeerde kant op". Ronde 4 (`gnome/r4/`, voorstel Claude): geen stem, een synth-motiefje. Gnomini "bwo-HUP!" (laag-hoog hupje = waggelstap), Gnomad lager met een extra stapje, Gnometrotter het hu-hu-hey-ho-ritme als marsje; pulsgolf met snelle aanzet-buiging, lichte grom, octaaf eronder, houten/aardewerk tikje op de hoofdtel. Lagen Rock/Grass/Ice uit r2.
 
+Jordi over r4: "stuk beter, misschien iets te dof nog? En bij rock hoor je iets te weinig gebrokkel". Ronde 5 (`gnome/r5/`): zelfde motiefjes, helderder (filters ±3,5 kHz i.p.v. ±1,9 kHz, iets meer drive); Rock: kloppen + gebrokkel (veel kleine vallende steentjes), laag harder.
+
 Ronde 1:
 
 | Soort | Bestand | Wat |

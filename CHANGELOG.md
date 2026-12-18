@@ -5052,3 +5052,8 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1106] - Frame 2: Soulibri was al af (18 dec)
 - Jordi: "Soulibri was al af toch?" Ja: `kolibrie/af/anim_front.png` (19 nov, "uitstekend, frame 1 en 2 zijn klaar"). Van de Gemini-lijst en de telefoonpagina gehaald; nog 54 soorten open. Gecontroleerd: geen andere open soort heeft al een frame 2 bij de huidige front (alleen oude rondes en referenties).
+
+### [v0.0.1107] - Frame 2: Gemini batch 01 (starterlijnen) goedgekeurd (18 dec)
+- Jordi stuurde de eerste Gemini-frame 2's (batch 01, de starterlijnen). Omgezet met `frame2/gemini/batch_01/rooster64.py` (vast raster van 64 cellen op de 2000 px-uitvoer) en `omzet.py` (kleuren naar het palet van de front, witte achtergrond naar index 0); frame 1 blijft de huidige front.
+- Goedgekeurd (Jordi: "Ja, de andere zeven zijn goedgekeurd"): Palpaca, Llamauler, Cholucha, Bandolingo, Coathief, Nocticue, Moonkey; naar `frame2/af/` (animatie voorlopig `ANIM_V_SLIDE`).
+- Vigiloot: eerste versie te statisch (Jordi: "Ik vind eigenlijk alleen vigiloot te statisch, misschien moet meer bewegen dan alleen zijn arm"); vergelijkingsvel met echte Gen 3-frame 2's in `batch_01/gen3_voorbeelden.png`. Tweede versie afgekeurd (Jordi: "Nu zijn de klauwen geen koevoeten meer en blijft de staande pose toch hetzelfde. Dit vind ik niks"); nieuwe prompt volgt.

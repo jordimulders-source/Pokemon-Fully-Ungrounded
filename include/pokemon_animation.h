@@ -31,8 +31,11 @@ enum BackAnim
     BACK_ANIM_SHAKE_GLOW_GREEN,
     BACK_ANIM_SHAKE_GLOW_BLUE,
     BACK_ANIM_FU_KUNTURAY,  // Fully Ungrounded: rood-goud gloed + zonneflits (legendaries-uitzondering op simpele rugsprites)
+    BACK_ANIM_FU_PUMAKAY,   // zelfde effect als de front (niet-Regi-legendaries, Jordi 18 dec)
+    BACK_ANIM_FU_YAKURAY,
+    BACK_ANIM_FU_MAMALLPA,
 };
-#define BACK_ANIM_LAST BACK_ANIM_FU_KUNTURAY
+#define BACK_ANIM_LAST BACK_ANIM_FU_MAMALLPA
 
 // Pokémon animation function ids (for front and back)
 // Each front anim uses 1, and each back anim uses a set of 3

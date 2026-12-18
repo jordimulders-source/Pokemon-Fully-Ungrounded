@@ -5223,3 +5223,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1145] - Trionaam: Realm Trio (18 dec)
 - Jordi kiest "Realm Trio" voor Kunturay, Pumakay en Yakuray (Mamallpa los). In NAMEN.md (Groepsnamen), POKEMON.md en de Stand van zaken.
+
+### [v0.0.1146] - Ruggen: legendary-animaties en Gemini-werkbank (18 dec)
+- Jordi: "De andere non regi legendaries krijgen hetzelfde effect bij de rug als bij de voorkant, zoals kunturay". Nieuwe rug-animaties `BACK_ANIM_FU_PUMAKAY`, `BACK_ANIM_FU_YAKURAY` en `BACK_ANIM_FU_MAMALLPA` (gebruiken dezelfde functie als de front; ook in de sprite-visualizer). Aanzetten per soort zodra de soort in de ROM zit; posities van de effecten dan nakijken. Regiaqua en Regicosmo houden een simpele rug.
+- Werkbank voor de ruggen (Jordi: "een in app applicatie ... waar ik makkelijk de afbeeldingen en prompts per soort kan copy pasten heen en terug"): https://claude.ai/artifact/BN2R9rgnEVmdzYsTcvvkQb. Alle 137 soorten per batch, front en prompt kopiëren, Gemini-resultaten per soort terugplakken (opslag in de pagina, Claude leest ze uit), status en notitie per soort. Bron in `graphics_proef/gereedschap/rug_werkbank/`. 12 soorten hebben nog geen rugprompt (lijst in `OVERDRACHT.md`).

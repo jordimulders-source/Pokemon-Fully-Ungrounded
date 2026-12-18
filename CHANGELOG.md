@@ -5349,3 +5349,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1167] - Cries Gnome-lijn, ronde 6: Rock-gebrokkel los van het ritme (18 dec)
 - Jordi: "het gebrokkel bij rock mag afwijken van het ritme, gewoon wat gebrokkel los op de achtergrond van rotsen die breken". `cries/gnome/r6/gnometrotter_rock.wav`: willekeurig gebrokkel + losse breuken, geen kloppen op de tel.
+
+### [v0.0.1168] - Cries Gnome-lijn goedgekeurd (18 dec)
+- Jordi: "goedgekeurd"; "zet ze nog niet in de rom", "maar wel goed in de repo". Eindversies in `docs/concept/cries/gnome/af/` (Gnomini, Gnomad, Gnometrotter Grass/Ice uit r5, Rock uit r6). Stappen om ze later in de ROM te zetten staan in `docs/concept/cries/README.md`.

@@ -1,6 +1,6 @@
 # Cries van eigen soorten
 
-Gemaakt met `tools/grounded/fu_cries.py` (synthese: stem uit harmonischen onder klinkerformanten + gevormde ruis, korte galm). Formaat zoals de latere-gen-cries in de expansion: 8-bit mono 13379 Hz. Nog niet in de ROM (de soorten zitten er nog niet in; komt bij "naam en data").
+Gemaakt met `tools/grounded/fu_cries.py` (synthese: stem uit harmonischen onder klinkerformanten + gevormde ruis, korte galm). Formaat zoals de latere-gen-cries in de expansion: 8-bit mono 13379 Hz. Nog niet in de ROM. Eindversies per lijn in `<lijn>/af/`.
 
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"
@@ -22,6 +22,10 @@ Jordi: "doe eens een suggestie, je kan prima geluiden maken, maar misschien stuu
 Jordi over r4: "stuk beter, misschien iets te dof nog? En bij rock hoor je iets te weinig gebrokkel". Ronde 5 (`gnome/r5/`): zelfde motiefjes, helderder (filters ±3,5 kHz i.p.v. ±1,9 kHz, iets meer drive); Rock: kloppen + gebrokkel (veel kleine vallende steentjes), laag harder.
 
 Jordi over r5-Rock: "het gebrokkel bij rock mag afwijken van het ritme, gewoon wat gebrokkel los op de achtergrond van rotsen die breken". Ronde 6 (`gnome/r6/`, alleen Rock): ritmische kloppen weg; willekeurig vallende steentjes + drie losse breuken (krak + lage rommel), niet op de tel. Overige vier: r5.
+
+**Goedgekeurd (Jordi, 18 dec: "goedgekeurd"; "zet ze nog niet in de rom", "maar wel goed in de repo"): `gnome/af/`** = Gnomini, Gnomad, Gnometrotter (Grass), Gnometrotter (Ice) uit r5 + Gnometrotter (Rock) uit r6. Nog niet in de ROM.
+
+**Later in de ROM (zodra de soorten erin staan):** wav naar `sound/direct_sound_samples/cries/<naam>.wav`; `CRY_<NAAM>` in `include/constants/cries.h` vóór `CRY_COUNT`; `cry Cry_<Naam>` en `cry_reverse Cry_<Naam>` in `sound/cry_tables.inc` (na Pecharunt, binnen `P_CRIES_ENABLED`); label + `.incbin` in `sound/direct_sound_data.inc`; `.cryId = CRY_<NAAM>` in de soortdata.
 
 Ronde 1:
 

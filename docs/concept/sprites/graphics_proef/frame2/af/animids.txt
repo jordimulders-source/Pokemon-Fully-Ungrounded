@@ -16,3 +16,9 @@ mosaguar ANIM_V_SLIDE
 kiskiddo ANIM_V_SLIDE
 princadee ANIM_V_SLIDE
 vigiloot ANIM_V_SLIDE
+pitaling ANIM_V_SLIDE
+pitaleap ANIM_V_SLIDE
+pitarex ANIM_V_SLIDE
+gnometrotter_ice ANIM_V_SLIDE
+gnometrotter_grass ANIM_V_SLIDE
+gnometrotter_rock ANIM_V_SLIDE

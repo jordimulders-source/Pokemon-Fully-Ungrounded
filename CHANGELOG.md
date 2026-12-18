@@ -5142,3 +5142,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1127] - Rug-animatie Kunturay (18 dec)
 - Jordi: "Legendaries uitzondering. Dus Kunturay krijgt wederom de rood goud gloed met het zon effect". Rugsprites blijven simpel, behalve legendaries; Kunturay krijgt op de rug dezelfde rood-goud gloed met zonneflits als op de front (vastgelegd in `graphics_proef/PLAN.md` en `frame2/af/animids.txt`). Inbouwen zodra Kunturay en zijn rugsprite in de ROM zitten.
+
+### [v0.0.1128] - Frame 2: proef-animaties Pumakay en Yakuray (18 dec)
+- Jordi: "Voor de front sprite zou ik Pumakay een groene en daarna paarse gloed willen geven en wat rondvliegende blaadjes. Yakuray krijgt een blauwe gloed en daarna een grijze met een grijs mistig effect daarna". Proef-gifs in `frame2/legendaries/` (`pumakay_legend.gif`, `yakuray_legend.gif`, script `legend_anim.py`): gloed zoals de engine (`GlowColor`), 7 blaadjes die om Pumakay cirkelen (achterlangs achter de sprite), mist als geditherde grijze wolkjes rond het onderlijf die opkomen en wegtrekken. Effecten = eigen code; inbouwen zodra de soorten in de ROM zitten.

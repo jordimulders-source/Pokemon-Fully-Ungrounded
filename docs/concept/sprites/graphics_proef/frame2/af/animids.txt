@@ -54,3 +54,5 @@ jynx_regional ANIM_V_SLIDE
 hitmonchan_regional EIGEN (gekozen, Jordi 18 dec "Hitmonchan met sneeuwvlokken"): shoryuken, draait om de lengteas, omhoog tot deels uit beeld, met sneeuwvlokken; hitmonchan_regional_shoryuken_vlokken.gif
 kunturay EIGEN (gekozen, Jordi 18 dec "Achter met waggel"): rood daarna goud gloeien (GlowColor 2x) + rode cirkel met gouden rand die vanuit het midden groeit ACHTER de vogel (zonneflits), met waggel ANIM_H_SLIDE_WOBBLE; kunturay_zon_achter_waggel.gif
 kunturay RUG (Jordi 18 dec, legendaries uitzondering): ook rood daarna goud gloeien + zonneflits
+pumakay EIGEN (voorstel, Jordi 18 dec): groene daarna paarse gloed + rondvliegende blaadjes; legendaries/pumakay_legend.gif
+yakuray EIGEN (voorstel, Jordi 18 dec): blauwe daarna grijze gloed, daarna grijs mistig effect; legendaries/yakuray_legend.gif

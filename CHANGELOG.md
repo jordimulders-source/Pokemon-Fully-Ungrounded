@@ -5286,3 +5286,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1158] - Realm Trio schets 5b: kwaliteitstest samples (18 dec)
 - Jordi over v5: de geluidskwaliteit "zakt compleet weg" vanaf de sample. Bandsamples nu op 21024 Hz en zonder DPCM (`trio_mix.py` `OUT_RATE`, `fu_samples.py` slaat `fu_trio_mix*` over in de DPCM-lijst). Preview `fu_vs_trio_v5b.mp3`. Muziek ongewijzigd; Jordi vond die "super generiek", nieuwe richting wacht op hem.
 
+### [v0.0.1159] - Muziekles: nooit 1 geluid de hele melodie (18 dec)
+- Jordi: "in elk gesprek gaat telkens hetzelfde fout, elke keer als je een nummer genereert laat je 1 stuk geluid de hele melodie bepalen". Letterlijk bovenaan `docs/lessen/MUZIEK.md` gezet, met verwijzing in de lessentabel van CLAUDE.md.
+

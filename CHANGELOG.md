@@ -5024,3 +5024,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1104] - Kreten: varianten op Kunturay V (18 dec)
 - V bewaard; vijf varianten erop: voller, glans, laag, ruimte, stem (`kunturay_v_*.wav`, `kunturay_v_varianten_achter_elkaar.wav`); uitleg in `docs/concept/KRETEN.md`.
 
+### [v0.0.1105] - Kreten: Kunturay af (18 dec)
+- Jordi koos de variant "ruimte" (V met langere, sterkere galm): `docs/concept/kreten/af/kunturay.wav` (+ dubbelgevecht-versie). Werkwijze voor de andere legendaries vastgelegd in `docs/concept/KRETEN.md` → Kunturay af.
+

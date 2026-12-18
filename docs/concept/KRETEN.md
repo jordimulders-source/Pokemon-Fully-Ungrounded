@@ -177,3 +177,7 @@ Jordi: "V is voller, ga daarop verder, behoud deze versie ook en maak nog een pa
 | kunturay_v_stem | "Ka-whuuuu-huu" duidelijker vooraan | 53 |
 
 `kunturay_v_varianten_achter_elkaar.wav` = in deze volgorde.
+
+### Kunturay af (18 dec)
+Jordi: "Doe maar ruimte committen". Gekozen: `kunturay_v_ruimte` → `docs/concept/kreten/af/kunturay.wav` (+ `kunturay_dubbel.wav`). Bouwen: `kunturay_v_ruimte()` in `proef/maak_proef.py`. Inbouwen in de ROM pas als Kunturay zelf in de ROM komt (stappen: §4 punt 7).
+- **Werkwijze die werkte (voor de andere legendaries):** stem met lettergrepen ("Ka-whuuuu-huu") + dicht pakket van ±100 licht ontstemde stemmen dat de toonhoogte en luidheid van de stem volgt (octaaf eronder, boventoonlagen 1–5), heldere banden 2–3 en 4–5 kHz, laag eruit gefilterd zoals Lunala, galm 0,4 / staart 0,8 s. Niet: ruisbed, korrels (druppels), vibrato/koorklank (spookachtig), pakket met een eigen verloop (twee cries langs elkaar).

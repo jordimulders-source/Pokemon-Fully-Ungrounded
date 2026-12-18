@@ -59,7 +59,7 @@ cavaquinho, 7-snarige baslijn, fluitmelodie · 20 s paradinha (surdo's stil, tam
 **Beoordelen:** de proef uit `docs/concept/MUZIEK.md` (samba op de GBA): klinkt de batucada als een échte bateria of als
 rommel? Welke trommel mist of is te veel? (Agogô en cuíca vallen in de volste stukken soms even weg: stemverdeler.)
 
-## fu_vs_trio.mp3: Battle! Realm Trio, schets 1 (617, 18 dec, 168 bpm, E-mineur, 29 s)
+## fu_vs_trio_v1.mp3: Battle! Realm Trio, schets 1 (617, 18 dec, 168 bpm, E-mineur, 29 s)
 Kunturay, Pumakay en Yakuray: één thema voor alle drie, folk/power metal (richting Tierra Mystica, iets minder power
 metal), gitaar voorop, Andes-fluiten steunen. Alleen intro + hoofdmelodie; het octaaf-hogere laatste refrein komt later.
 0 s intro: wind, quena-roep, bombo als hartslag (de omgeving) · 2,3–3 s ruimte voor de kreet · 2,9 s gitaar van ver
@@ -84,3 +84,29 @@ Metingen: 0 overlopen, piek 100–102/127, max. −5,3 tot −5,5 dB, energie bo
 - **A**: D-mineur, 192 bpm: Pokémon-drums mét salsapercussie; B-deel (±16 s) op strijkers.
 - **B**: A-mineur, 188 bpm: puurder salsa, lead en trombones in vraag-antwoord; B = mambo.
 - **C**: F-majeur/mixolydisch, 196 bpm: klassieke Gen 3-drive; B = salsa-break.
+
+Jordi over v1: "Het is niet mooi. Ik hoor er geen andes in. De fluiten zijn vals en het deuntje klinkt best wel
+vergelijkbaar met alles uit ungrounded".
+
+## fu_vs_trio_v2.mp3: Battle! Realm Trio, schets 2 (617, 18 dec, 160 bpm, E-mineur-pentatonisch, 31 s)
+Wat anders is: melodie alleen op E G A B D met huayno-frasering (lang-kort-kort, zinnen in paren, slot D → Em op de
+herhaalde grondtoon); akkoorden alleen Em, D, G, C, Am (geen B-groot); charango-rasgueo en bombo legüero (met rand) in
+huayno-ritme, chajchas; zampoña's als sikuri in kwarten; minder power metal (geen doorlopende dubbele kick); de fluiten
+spelen nooit dezelfde noten als de gitaar; quena-sample opnieuw (de oude had ingebouwde vibrato van ±10–14 cent:
+de valse klank), in deze versie geen quena.
+0 s sikuri-roep met wind en bombo (lange E5 over de kreet) · 6 s charango + bombo in huayno, zampoña-antwoord ·
+9 s band erbij (C, D), roffel, gitaarloopje · 12 s hoofdmelodie op de gitaar, zampoña's antwoorden in de rusten ·
+24 s herhaling met zampoña's als lange tonen in kwarten eronder · 30 s terug naar de hoofdmelodie.
+Gemeten: 0 overlopen, piek 79/127, max −8,5 dB.
+- **v2** (`fu_mamallpa_sikuri_b_v2.mp3`, `fu_mamallpa_sikuri_eind_v2.mp3`): alleen sikuri; zonder synths, natuurlijker
+  gespeeld. Tijden gelijk aan v1.
+- **v3** (`fu_mamallpa_sikuri_b_v3.mp3`, `fu_mamallpa_sikuri_eind_v3.mp3`): zonder crash-bekkens; opbouw met koor vanaf
+  36 s, climax in C (44–60 s, volle puls vanaf 52 s).
+Jordi over v2: "wat je eigenlijk consistent heel vaak met dit soort nummers doet is de melodie laten bepalen door 1 enkel instrument, bijvoorbeeld door een fluitje eerder, nu door een gitaar achtige synth die daardoor helemaal niet meer als gitaar klinkt, waardoor het teveel chiptune is en niet goed een muzikaal nummer, de intro tot aan 12 seconden vind ik wel vet".
+
+## fu_vs_trio_v3.mp3: Battle! Realm Trio, schets 3 (617, 18 dec, 31 s)
+Intro (0–12 s) ongewijzigd. Vanaf 12 s een band in plaats van één melodie-instrument: 12 s melodie op gitaar én zampoña
+samen, ritmegitaar als powerchord (twee gitaren: grondtoon + kwint), bas, bombo met rand, rock-snare, chajchas ·
+18 s twee gitaren in tertsen (twin guitars) · 24 s tutti: twee gitaren in tertsen, zampoña op de lange tonen ·
+30 s terug. Geen vibrato meer op de gitaar (klonk als synth); zampoña's vanaf 12 s 6 cent lager gestemd zodat ze met
+de gitaarsample samenvallen. Gemeten: 0 overlopen, piek 84/127, max −7,4 dB.

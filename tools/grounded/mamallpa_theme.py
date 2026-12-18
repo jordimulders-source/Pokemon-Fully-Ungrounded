@@ -16,9 +16,9 @@ Zes varianten (bezetting x plek van het warme deel), songs 617-622:
 Vorm: intro (4 maten fluiten alleen, 2 maten puls erbij) | A hymne (Em) | A2 voller | C mysterieus (E-frygisch,
 halve puls) | B warm of A3 + warm | loop naar A.
 Gebruik: python3 tools/grounded/mamallpa_theme.py"""
-import os, sys
+import os, sys, random, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from fu_themes import Arr, p, place, drums, strum, CHORD, BOMBO, ARO, CRASH
+from fu_themes import Arr, p, place, drums, strum, CHORD, BOMBO, ARO, SHAKER
 
 # A: hymne in E-mineur (16en)
 M_A = ['E5:4 G5:2 A5:2 B5:6 A5:2', 'G5:2 A5:2 G5:2 E5:2 D5:8', 'E5:4 G5:2 A5:2 B5:4 D6:4', 'E6:8 D6:4 B5:4',
@@ -63,9 +63,8 @@ def make(orch, form):
         tr += [('tpt', 56, 92, 76, 'ds'), ('trb', 57, 96, 52, 'ds'), ('tuba', 58, 96, 64, 'ds')]
     if orch == 'quena':
         tr += [('quena', 73, 96, 70, 'ds')]
-    tr += [('strum', 26, 76, 84, 'ds'), ('pluck', 25, 72, 44, 'ds'), ('bass', 33, 100, 64, 'ds'),
-           ('bombo', 127, 108, 64, 'drum'), ('wind', 123, 40, 64, 'psg'), ('shk', 122, 42, 70, 'psg'),
-           ('arp', 82, 40, 64, 'psg')]
+    tr += [('koor', 52, 92, 64, 'ds'), ('strum', 26, 76, 84, 'ds'), ('pluck', 25, 72, 44, 'ds'), ('bass', 33, 100, 64, 'ds'),
+           ('bombo', 127, 108, 64, 'drum'), ('chaj', 127, 84, 72, 'drum')]   # v2: geen PSG meer (Jordi: minder synths)
     a = Arr('vs_mamallpa_%s_%s' % (orch, form), bpm, tr)
     has = {t[0] for t in tr}
     I, A1 = 0, 6
@@ -78,6 +77,7 @@ def make(orch, form):
         for k, (pos, d, n) in enumerate(parse(text)):
             l = ln if ln is not None else (d * 0.9 if d >= 2 else 0.85)
             v = vel + (8 if pos % 4 == 0 else 0)
+            v += round(4 * math.sin(math.pi * ((bar % 2) * 16 + pos) / 32)) - 2      # v2: frase-boog over 2 maten
             a.n('ira' if k % 2 == 0 else 'arca', bar, pos, l, n, v)
             if toyo:
                 a.n('toyo', bar, pos, l, n - 12, v - 12)
@@ -117,7 +117,7 @@ def make(orch, form):
                     continue
                 a.n('bombo', b, half + pos, 2.5 if nt == BOMBO else 0.75, nt, v - (14 if mode == 'light' else 0))
         for k in range(8):                                   # chajchas
-            a.n('shk', b, k * 2, 0.5, 86, (66 if k % 2 == 0 else 44) - (12 if mode == 'light' else 0))
+            a.n('chaj', b, k * 2, 0.5, SHAKER, (78 if k % 2 == 0 else 56) - (14 if mode == 'light' else 0))
 
     def tremolo(b, spec, lo=64, vel=86):
         for ch, s0, ln in chords_of(spec):
@@ -125,6 +125,13 @@ def make(orch, form):
             arp += [arp[0] + 12]
             for k in range(ln):
                 a.n('pluck', b, s0 + k, 0.8, arp[[0, 1, 2, 3, 2, 1, 2, 1][k % 8]], vel if k % 4 == 0 else vel - 20)
+
+    def choir(b, spec, vel):
+        """v3: koor (vanilla 'aah'), twee stemmen per akkoord: grondtoon en terts/kwint, rond G3-G4."""
+        for ch, s0, ln in chords_of(spec):
+            root, tones = CHORD[ch]
+            for t in (root, tones[1]):
+                a.n('koor', b, s0, ln - 0.3, place(t, 55), vel)
 
     def brass_pad(b, spec, vel=84, top=False):
         """koper: lange akkoorden (trombone terts/kwint, tuba grondtoon), optioneel trompet bovenop."""
@@ -144,7 +151,6 @@ def make(orch, form):
             for pos, d, n in parse(M_I[i]):
                 if d >= 4:
                     a.n('quena', I + i, pos, d * 0.92, n + 12, 92)
-    a.n('wind', I, 0, 63, 52, 90)
     for k in range(8):                                       # bombo-roffel naar de puls
         a.n('bombo', I + 3, 8 + k, 1.5 if k < 7 else 3, BOMBO, 60 + k * 8)
     for i in range(2):                                       # puls erbij: hoquetus-riff
@@ -152,13 +158,12 @@ def make(orch, form):
         groove(I + 4 + i, I_RIFF_CH[i])
         if orch == 'koper':
             brass_pad(I + 4 + i, I_RIFF_CH[i], vel=86)
-    a.n('bombo', I + 4, 0, 6, CRASH, 100)
 
     # ---------------- A: hymne; A2: voller (chuli + variant) ----------------
-    def section_a(b0, full=False):
+    def section_a(b0, full=False, koor=False):
         for i in range(8):
             hock(b0 + i, M_A[i] if i != 7 or full else 'E5:8', vel=106 if full else 102,
-                 toyo=not (full and orch == 'koper'), chuli=full and i >= 4 and orch != 'koper')
+                 toyo=not (full and orch == 'koper') and not (koor and i >= 4), chuli=full and i >= 4 and orch != 'koper')
             groove(b0 + i, M_A_CH[i])
             if orch == 'koper' and full:
                 for pos, d, n in parse(M_A[i]):
@@ -172,21 +177,27 @@ def make(orch, form):
                         a.n('quena', b0 + i, pos + 1, d * 0.85 - 1, n + 12, 90)
         if not full:
             run16(b0 + 7, FILL, start=8, vel=96)
-        a.n('bombo', b0, 0, 6, CRASH, 104)
     section_a(A1)
-    section_a(A2, full=True)
+    section_a(A2, full=True, koor=True)                  # v3: waar het koor zingt, valt de toyo weg (kanalen)
+    for i, v in ((4, 58), (5, 66), (6, 76), (7, 86)):        # v3: opbouw vanaf ±36-40 s
+        choir(A2 + i, M_A_CH[i], v)
+    for k in range(8):
+        a.n('bombo', A2 + 7, 8 + k, 1.5, BOMBO, 64 + k * 7)
 
     # ---------------- C: mysterieus (E-frygisch, halve puls, toyo + chuli wijd, wind) ----------------
+    # v3 (Jordi: "meer opbouwen naar een climax [...] met wat meer koren, wat epischer, dat stuk is iets te stil"):
+    # koor door het hele deel, eerste helft halve puls met zware bombo, tweede helft volle huayno-puls als climax
     for i in range(8):
-        hock(C + i, M_C[i], vel=96, chuli=i >= 4 and orch != 'koper')
-        groove(C + i, M_C_CH[i], mode='half')
-        if i >= 4:
-            tremolo(C + i, M_C_CH[i], lo=60, vel=60)
+        hock(C + i, M_C[i], vel=104 if i < 4 else 114, toyo=False, chuli=orch != 'koper')
+        groove(C + i, M_C_CH[i], mode='half' if i < 4 else 'full')
+        choir(C + i, M_C_CH[i], 92 + i * 3)
+        if i < 4:
+            drums(a, 'bombo', C + i, [(4, 92), (12, 92)], BOMBO, ln=2.5)
+            drums(a, 'bombo', C + i, [(2, 56), (10, 56)], ARO)
         if orch == 'koper':
             brass_pad(C + i, M_C_CH[i], vel=72)
         if orch == 'quena' and i in (3, 7):                  # quena als echo uit de verte
             a.n('quena', C + i, 4, 10, p('B5') if i == 3 else p('D#6'), 78)
-    a.n('wind', C, 0, 127, 50, 90)
     for k in range(8):
         a.n('bombo', C + 7, 8 + k, 1.5, BOMBO, 56 + k * 9)
 
@@ -204,7 +215,6 @@ def make(orch, form):
                 brass_pad(b, M_W_CH[i], vel=66)
             groove(b, M_W_CH[i], mode='light')
             tremolo(b, M_W_CH[i])
-        a.n('bombo', b0, 0, 6, CRASH, 80)
 
     if form == 'b':
         warm(X, range(8))
@@ -218,12 +228,23 @@ def make(orch, form):
         a.vibrato('quena', depth=12, speed=44, min_len=5, delay=3)
     if 'tpt' in has:
         a.vibrato('tpt', depth=8, speed=50, min_len=6, delay=3)
-    order = ['ira', 'arca', 'bass', 'bombo', 'toyo'] + (['quena'] if 'quena' in has else []) + \
-        (['tpt', 'trb', 'tuba'] if 'tpt' in has else []) + ['strum', 'chuli', 'pluck']
+    # v2: natuurlijker: kleine verschillen in sterkte (alle melodische partijen) en in aanzet (arca/toyo/chuli
+    # spelen 0-1 tick na ira, zoals een groep blazers); slagwerk blijft strak (Jordi: ritme uitstekend)
+    rnd = random.Random(1)
+    for part in ('ira', 'arca', 'toyo', 'chuli', 'strum', 'pluck', 'quena'):
+        for ev in a.parts.get(part, []):
+            ev[3] = max(1, min(127, ev[3] + rnd.randint(-5, 5)))
+            if part in ('arca', 'toyo', 'chuli'):
+                d = rnd.randint(0, 1)
+                ev[0] += d
+                ev[1] += d
+    order = ['ira', 'arca', 'bass', 'bombo', 'chaj', 'chuli', 'koor', 'toyo'] + (['quena'] if 'quena' in has else []) + \
+        (['tpt', 'trb', 'tuba'] if 'tpt' in has else []) + ['strum', 'pluck']
     a.build(A1, END, order)
 
 
-SONGS = [(o, f) for o in ('sikuri', 'koper', 'quena') for f in ('b', 'eind')]
+# v2 (18 dec): Jordi koos de sikuri-bezetting; koper en quena vervallen (v1-previews blijven in docs/concept/muziek)
+SONGS = [('sikuri', 'b'), ('sikuri', 'eind')]
 
 if __name__ == '__main__':
     for o, f in SONGS:

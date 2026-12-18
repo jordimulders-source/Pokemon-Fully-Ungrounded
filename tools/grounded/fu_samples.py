@@ -247,8 +247,11 @@ def bank():
     B['fu_charango_64'] = ('pluck', 64, lambda: charango(64))
     B['fu_charango_76'] = ('pluck', 76, lambda: charango(76))
     B['fu_charango_strum'] = ('pluck', 64, lambda: charango_strum(64))
-    B['fu_quena_69'] = ('wind', 69, lambda: windy(69, ((73, 1.0), (77, 0.45)), 1.3, breath=0.22))
-    B['fu_quena_81'] = ('wind', 81, lambda: windy(81, ((73, 1.0), (77, 0.35)), 1.3, breath=0.18))
+    # quena v2 (18 dec): FluidR3-dwarsfluit (73) heeft ingebouwde vibrato (±10-14 cent, gemeten) en 73+77 samen zweefden:
+    # Jordi hoorde 'valse fluiten' (Altiplano-intro, La Paz, Realm Trio). Nu de stabiele panfluit (75, ±2 cent) als kern,
+    # een octaafboventoon voor de scherpere quena-klank en meer lucht; vibrato alleen nog via CC1 in het nummer (klein).
+    B['fu_quena_69'] = ('wind', 69, lambda: windy(69, ((75, 1.0),), 1.3, breath=0.26))
+    B['fu_quena_81'] = ('wind', 81, lambda: windy(81, ((75, 1.0),), 1.3, breath=0.22))
     B['fu_zampona_67'] = ('wind', 67, lambda: windy(67, ((75, 1.0),), 1.3, breath=0.28))
     B['fu_zampona_79'] = ('wind', 79, lambda: windy(79, ((75, 1.0),), 1.3, breath=0.22))
     B['fu_accordion_60'] = ('reed', 60, lambda: accordion(60))
@@ -373,6 +376,7 @@ PROGRAMS = {
     56: '\tvoice_keysplit voicegroup_trumpet_keysplit, keysplit_trumpet',
     57: '\tvoice_keysplit voicegroup_fu_trombone_keysplit, keysplit_fu_s61',
     58: '\tvoice_keysplit voicegroup_tuba_keysplit, keysplit_tuba',
+    52: '\tvoice_directsound 60, 0, DirectSoundWaveData_classical_choir_voice_ahhs, 255, 0, 255, 165',  # koor (vanilla)
     60: '\tvoice_keysplit voicegroup_french_horn_keysplit, keysplit_french_horn',           # vanilla
     73: '\tvoice_keysplit voicegroup_fu_quena_keysplit, keysplit_fu_s75',
     75: '\tvoice_keysplit voicegroup_fu_zampona_keysplit, keysplit_fu_s73',
@@ -419,7 +423,7 @@ DRUM_NAMES = ('36 dembow-kick, 37 dembow-snare, 38 clap, 39 bombo, 40 bombo-aro 
 
 def write_voicegroup():
     lines = ['@ Fully Ungrounded: de gedeelde instrumentenset (gegenereerd door tools/grounded/fu_samples.py).',
-             '@ 4/6 PSG (Emerald-gevecht), 47 pauken, 48 strijkers, 60 hoorn (vanilla), 21 accordeon, 24 nylongitaar, 25 charango, 26 charango-rasgueo (kwintakkoord), 29-31 elektrische gitaar, 33 bas, 38 808,',
+             '@ 4/6 PSG (Emerald-gevecht), 47 pauken, 48 strijkers, 52 koor, 60 hoorn (vanilla), 21 accordeon, 24 nylongitaar, 25 charango, 26 charango-rasgueo (kwintakkoord), 29-31 elektrische gitaar, 33 bas, 38 808,',
              '@ 56 trompet, 57 trombone, 58 tuba, 73 quena, 75 zampona, 78 cuica, 80/82/83 PSG-blokgolven, 81 supersaw,',
              '@ 121/122 PSG-ruis, 127 drumkit (drumsets/fu.inc).',
              'voice_group fu']

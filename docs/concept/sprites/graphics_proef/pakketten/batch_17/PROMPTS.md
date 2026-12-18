@@ -1,0 +1,155 @@
+# Batch 17: Gemini-pakket rug (18 dec)
+
+Soorten die na 27 nov af kwamen of nog een rug volgens v3 nodig hebben. Sjabloon v3. Werkbank: https://claude.ai/artifact/BN2R9rgnEVmdzYsTcvvkQb
+
+## Tillegs: bijlage `tillegs_front_8x.png`
+
+### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+
+Body plan (keep it): a crane fly creature that hides under its own wings: large pale grey-brown wings wrapped around its body like a blanket, each wing with a scary false-eye pattern (an orange-red eye with a black center and a dark ring) on the outside; a big round pale head with large shy dark eyes peeking out, two thin antennae, and many long thin brown jointed legs with knobby knees dangling below in all directions; we see the outside of the folded wings with the false-eye pattern covering its back and the long dangling legs below; the head is turned in profile over its shoulder at the right side so one shy eye and an antenna are visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature with empty space around it; a bee or fly body; short legs; the false-eye pattern missing; open wings; a smiling or open mouth.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+## Harvestilt: bijlage `harvestilt_front_8x.png`
+
+### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+
+Body plan (keep it): a round red dome-shaped body like a farm machine with a cream underside, standing on eight very long thin legs: red legs with cream knees and brown earth-covered feet, the far legs dark; we see the smooth red dome from behind with the cream rim below and the eight long legs spreading out to the sides and down to the bottom edge; one big round eye is just visible over the top of the dome at the right side.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature with empty space around it; a white tower or bump on top of the dome; fewer than eight legs; a hairy spider with fangs; a small body on long legs.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+## Sunperor: bijlage `sunperor_front_8x.png`
+
+### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+
+Body plan (keep it): a large dark brown caracara-like bird standing upright, with a golden-yellow belly and yellow legs, a huge semicircular Inca sun crown of red-orange feathers with a purple rim and golden dots fanned out behind its head, and a golden staff held in one wing while the other wing is raised; we see its dark brown back and the back of the big fan crown spread wide, the raised wing and the golden staff; the head is turned in profile over its shoulder at the right side so the hooked beak and one eye are visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature with empty space around it; a small crown; the staff missing; a parrot or an eagle; a smiling or open beak.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+## Zapacha: bijlage `zapacha_front_8x.png`
+
+### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+
+Body plan (keep it): a sand-colored viscacha with a long body, big upright rounded ears, long whiskers, a cream belly, golden-yellow tufts at the cheek and at the tip of its long curled tail, in an active crouching pose; we see its sandy back and rump, the long tail curling up with the yellow tuft at the tip, and the two big ears; the head is turned in profile over its shoulder at the right side so one eye, the whiskers and the yellow cheek tuft are visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature with empty space around it; a rabbit look; electric sparks; a lazy pose; a rock; blue fur; a smiling or open mouth.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+## Gumfish: bijlage `gumfish_front_8x.png`
+
+### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+
+Body plan (keep it): a glossy red wine-gum blobfish lying flat on its belly, with a soft rounded body, big lips at the front, small dot eyes, a small tail fin at the back and pale glossy highlights; we see the smooth glossy red back and the tail fin; the head end is at the right side so the big lips and one dot eye are just visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature with empty space around it; a hanging nose; arms or legs; a matte texture; a smiling open mouth.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+## Hexpress: bijlage `hexpress_front_8x.png`
+
+### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+
+Body plan (keep it): a rusty brown scrap wagon held together by a green ghost: rust-brown and dark grey metal plates, wooden wheels wrapped in green ghost fire, green ghost clouds streaming backwards and a small green ghost riding on top; we see the back of the scrap wagon with its rusty plates, the wheels and the green ghost clouds; the green ghost face at the front is seen from the side at the right side so its wide grinning mouth is visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature with empty space around it; a steam locomotive with a chimney; clean shiny metal; the ghost missing.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+## Stellet: bijlage `stellet_front_8x.png`
+
+### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+
+Body plan (keep it): a small round dragon: a bright blue head with a big rounded snout and a white star-like eye, a round pale white-blue body, small blue spike plates on the body, a blue split tail fin and small blue feet; we see its round pale body from behind with the blue spike plates and the split tail fin; the head is turned in profile over its shoulder at the right side so the blue snout and the white eye are visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature with empty space around it; wings; a long neck; a smiling or open mouth; horns.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 
+
+## Supernyx: bijlage `supernyx_front_8x.png`
+
+### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+
+Body plan (keep it): a purple dragon with a round body that has a bright exploding star (an orange-yellow burst with cracks) glowing in its chest, glowing red-orange cracks over the body, two purple wings with fiery red-orange edges spread wide with small sparks flying off the tips, a curled purple tail and short legs; we see its purple back with the glowing cracks and the two fiery wings spread wide; the head is turned in profile over its shoulder at the right side so one orange eye is visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature with empty space around it; feathers; closed wings; a smiling or open mouth; horns.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Resultaat: 

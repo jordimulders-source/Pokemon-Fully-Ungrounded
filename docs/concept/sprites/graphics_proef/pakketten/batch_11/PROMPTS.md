@@ -228,7 +228,7 @@ Resultaat:
 ```
 Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
 
-Change only the pose, as a second animation frame of a Pokémon battle sprite: the mouth is open and one arm lifts. The legs and the tail stay exactly where they are.
+Change only the pose, as a second animation frame of a Pokémon battle sprite: one arm lifts limply and the head droops a little lower. The eyes stay closed and there is no mouth. The legs and the tail stay exactly where they are.
 
 Plain white background, no ground, no shadow, no effects, no text.
 ```

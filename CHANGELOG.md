@@ -5325,3 +5325,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
   - v4 (48×28) past niet op het GBA-scherm; de kaart in de game is 28×15 vakken. Jordi: "liever krimpen voor het overzicht".
   - `tools/concept/regiokaart5.py` → `docs/concept/regiokaart5.png` en `regiokaart5_namen.png`: vormen blijven in v4-coördinaten en worden ongelijkmatig omgerekend (begin houdt meer ruimte); plekken en routes met de hand op het raster; Galápagos vergroot; legenda v5.
   - `MAPPING.md` §10 (wat nog nodig is voor de game), `REGIO.md`, Stand van zaken.
+
+### [v0.0.1161] - Cries Gnome-lijn, ronde 3 (18 dec)
+- Jordi over r2: "ik ben geen fan van de stem sample, klinkt echt uncanny, nog steeds te menselijk, niet als andere pokemon cries". r3 (`cries/gnome/r3/`) bouwt de stemmen uit bestaande cries (Makuhita, Impidimp, Hatenna, Morgrem, Bonsly, Hariyama, Grimmsnarl): knippen, toonhoogte, stapelen. Gnomini in A/B. Lagen Rock/Grass/Ice uit r2.

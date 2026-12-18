@@ -99,3 +99,16 @@ Jordi: "Ja deze zijn echt veel voller dan Kunturay. Denk je dat het ook mogelijk
 - Alle kreten zijn samples (8-bit PCM die de GBA afspeelt), net als de Area Zero-aria. Gen 4+ zijn studiogeluiden van DS/Switch, verkleind naar 13.379 Hz. De GBA is dus niet de grens; de bron is dat.
 - Gemeten (gelijktijdige pieken in het spectrum, mediaan per frame): Kunturay g/h 9; Decidueye 18, Eternatus 32, Yveltal 48, Corviknight 74, Lunala 90 (Koraidon 10, maar 76 % energie onder 300 Hz). Onze kreten zijn ook constant luid (92–98 % van de tijd binnen 10 dB van de piek), de echte bewegen meer (47–88 %).
 - Dus voor voller: veel meer lagen tegelijk (ontstemde en niet-harmonische boventonen, ruisbanden), meer dynamiek (aanzwellen, stoten), galm en meer laag.
+
+### Ronde 4 Kunturay (18 dec)
+Jordi: "Ja, maak een nieuwe ronde Kunturay. Ik zou een beetje een Ka-whuuuu-huu geluid willen. Echt zoals de legendaries die je stuurt, maar dan niet per se een focus op de vuur geluiden van een talonflame oid, maar wat meer glimmend if that makes sense".
+Opbouw: "Ka" (klik + korte a) → "whuuuu" (glijdt vanuit u omhoog, houdt, zwelt aan) → "huu" (adem + dalende u). Per lettergreep: 7 ontstemde zaagtanden + octaaf eronder + kwint, klinkerformanten, sub-laag, glans (fonkelende klokboventonen), helderheid, galm. Geen vuur.
+
+| Variant | Wat | Duur | Bandverdeling % (<300/–1k/–3k/>3k) | Pieken |
+|---|---|---|---|---|
+| kunturay_j | midden | 2,11 s | 15 / 56 / 27 / 2 | 18 |
+| kunturay_k | hoger, meer glans (vogeliger) | 2,13 s | 16 / 30 / 45 / 10 | 22 |
+| kunturay_l | lager en zwaarder, meer laag | 2,12 s | 17 / 72 / 10 / 1 | 16 |
+
+Was ronde 3: 9 pieken; referenties 18 (Decidueye) tot 90 (Lunala). Meten: `tools/grounded/kreten/volheid.py`.
+- Les: lagen eerst op eigen luidheid zetten en dan mengen; zonder dat overstemde het laag alles (eerste poging: 69–78 % onder 300 Hz, 4–7 pieken).

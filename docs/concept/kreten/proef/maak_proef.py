@@ -166,9 +166,68 @@ def kunturay_i():  # f, episch: drie oplopende roepen, de laatste groot, vol en 
     r3 = vol(lijn([(0, 1250), (0.2, 1800), (0.8, 1600), (1, 1300)], d), d, drive=5, hz=42, seed=7, glans=0.4)
     return plak(r1, r2, r3, stil=0.07)
 
+
+# ---------- Kunturay ronde 4 (Jordi 18 dec: "een beetje een Ka-whuuuu-huu geluid ... Echt zoals de legendaries
+# die je stuurt, maar dan niet per se een focus op de vuur geluiden van een talonflame oid, maar wat meer glimmend") ----------
+# Voller volgens de meting (KRETEN.md): veel lagen tegelijk (supersaw + octaaf onder + kwint), glans van klokboventonen,
+# dynamiek per lettergreep, galm, meer laag. Geen vuurgeknetter.
+KLINKER = {'a': (800, 1250, 2600), 'u': (350, 750, 2400), 'o': (500, 900, 2500)}
+
+def _rms(x):
+    return np.sqrt(np.mean(x * x)) + 1e-9
+
+def greep(f, d, v0, v1, env, seed, glim=0.5, rauw=0.0, adem=0.0):
+    # elke laag eerst op eigen luidheid gezet, dan in verhouding gemengd (anders overstemt het laag alles)
+    F = [lijn([(0, KLINKER[v0][i]), (1, KLINKER[v1][i])], d) for i in range(3)]
+    bron = supersaw(f, 7, 16, seed) + 0.6 * supersaw(f * 0.5, 5, 10, seed + 1) + 0.35 * supersaw(f * 1.5, 5, 12, seed + 2)
+    if rauw:
+        bron = rasp(bron, 40, rauw)
+    bron = np.tanh(1.8 * bron)
+    stem = bandpass(bron, F[0], 3.5) + 0.8 * bandpass(bron, F[1], 4) + 0.6 * bandpass(bron, F[2], 5)
+    stem = stem / _rms(stem) + 0.5 * bron / _rms(bron)          # klinkerkleur + de volle bron zelf
+    sub = np.tanh(1.5 * np.sin(fase(f * 0.5)))
+    gl = glans(f, d, 1.0, seed + 5)
+    h = bandpass(ruis(len(f), seed + 9), F[1] * 1.2, 1.2)
+    hoog = bron - lowpass(bron, 2500)                            # helderheid (boventonen van de bron zelf)
+    y = (stem / _rms(stem) + 0.3 * sub / _rms(sub) + glim * gl / _rms(gl) + adem * h / _rms(h)
+         + 0.45 * hoog / _rms(hoog))
+    return y * env
+
+def kunturay_ronde4(schaal=1.0, glim=0.9, laag=1.0, seed=40):
+    # "Ka": korte klik (k) + korte a
+    dk = 0.16
+    fk = lijn([(0, 300), (1, 340)], dk) * schaal
+    klik = bandpass(ruis(int(0.03 * SR), seed), 2200, 1.5) * np.linspace(1, 0, int(0.03 * SR)) * 1.5
+    ka = greep(fk, dk, 'a', 'a', adsr(dk, 0.005, 0.05, 0.8, 0.05), seed, glim * 0.5, rauw=0.3)
+    ka = mix(klik, ka)
+    # "whuuuu": w = glijden vanuit u, toon klimt en houdt, zwelt aan
+    dw = 1.15
+    fw = vibrato(lijn([(0, 250), (0.22, 430), (0.7, 445), (1, 420)], dw), 5.0, 0.008) * schaal
+    ew = lijn([(0, 0.0), (0.08, 0.7), (0.25, 1.0), (0.75, 0.9), (1, 0.0)], dw)
+    wh = greep(fw, dw, 'u', 'o', ew, seed + 10, glim, adem=0.15)
+    # "huu": h-adem + kortere u die daalt
+    dh = 0.6
+    fh = vibrato(lijn([(0, 400), (0.3, 380), (1, 290)], dh), 5.0, 0.008) * schaal
+    eh = lijn([(0, 0.0), (0.1, 0.8), (0.4, 0.75), (1, 0.0)], dh)
+    hu = greep(fh, dh, 'o', 'u', eh, seed + 20, glim * 0.8, adem=0.35)
+    x = plak(ka, wh, hu, stil=0.02)
+    lg = lowpass(np.tanh(2 * x), 300)
+    x = x + laag * 0.35 * lg * (_rms(x) / _rms(lg))
+    return galm(x, mix=0.28, lang=1.0, staart=0.45)
+
+def kunturay_j():  # Ka-whuuuu-huu, midden
+    return kunturay_ronde4()
+
+def kunturay_k():  # hoger en meer glans (vogeliger)
+    return kunturay_ronde4(schaal=1.35, glim=1.3, laag=0.6, seed=50)
+
+def kunturay_l():  # lager en zwaarder (meer laag, à la Koraidon), glans iets minder
+    return kunturay_ronde4(schaal=0.78, glim=0.7, laag=1.6, seed=60)
+
 SOORTEN = {'zapacha': [zapacha_a, zapacha_b, zapacha_c],
            'sputnot': [sputnot_a, sputnot_b, sputnot_c],
-           'kunturay': [kunturay_a, kunturay_b, kunturay_c, kunturay_d, kunturay_e, kunturay_f, kunturay_g, kunturay_h, kunturay_i]}
+           'kunturay': [kunturay_a, kunturay_b, kunturay_c, kunturay_d, kunturay_e, kunturay_f, kunturay_g, kunturay_h, kunturay_i,
+                        kunturay_j, kunturay_k, kunturay_l]}
 
 if __name__ == '__main__':
     alles = []
@@ -185,6 +244,8 @@ if __name__ == '__main__':
         alles.append(stilte)
     naar_gba.schrijf(f'{UIT}/alles_achter_elkaar.wav', 13379, np.concatenate(alles))
     k2 = [naar_gba.maak(norm(fn()), SR, 13379) for fn in (kunturay_d, kunturay_e, kunturay_f)]
+    k4 = [naar_gba.maak(norm(fn()), SR, 13379) for fn in (kunturay_j, kunturay_k, kunturay_l)]
+    naar_gba.schrijf(f'{UIT}/kunturay_ronde4_achter_elkaar.wav', 13379, np.concatenate([v for y in k4 for v in (y, stilte)]))
     k3 = [naar_gba.maak(norm(fn()), SR, 13379) for fn in (kunturay_g, kunturay_h, kunturay_i)]
     naar_gba.schrijf(f'{UIT}/kunturay_ronde3_achter_elkaar.wav', 13379, np.concatenate([v for y in k3 for v in (y, stilte)]))
     naar_gba.schrijf(f'{UIT}/kunturay_ronde2_achter_elkaar.wav', 13379, np.concatenate([v for y in k2 for v in (y, stilte)]))

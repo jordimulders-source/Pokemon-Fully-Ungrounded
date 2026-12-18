@@ -143,3 +143,61 @@ def bitcrush(x, stappen=32):
 
 def norm(x):
     return x / (np.abs(x).max() + 1e-9)
+
+
+# ---------- Ronde 4 (18 dec): bouwstenen voor vollere kreten ----------
+def comb(x, D, g):
+    """y[n] = x[n] + g*y[n-D], per blok van D samples (snel)."""
+    y = x.copy()
+    for s in range(D, len(y), D):
+        e = min(s + D, len(y))
+        y[s:e] += g * y[s - D:e - D]
+    return y
+
+
+def allpass(x, D, g):
+    y = np.zeros_like(x)
+    xb = np.concatenate([np.zeros(D), x])
+    for s in range(0, len(x), D):
+        e = min(s + D, len(x))
+        yprev = np.concatenate([np.zeros(D), y])[s:e]
+        y[s:e] = -g * x[s:e] + xb[s:e] + g * yprev
+    return y
+
+
+def galm(x, mix=0.25, lang=1.0, staart=0.6):
+    """Eenvoudige Schroeder-galm (4 combs + 2 allpass); staart in seconden erbij."""
+    x = np.concatenate([x, np.zeros(int(staart * SR))])
+    combs = [1557, 1617, 1491, 1422]
+    w = sum(comb(x, d, 0.80 * lang) for d in combs) / 4
+    for d in (225, 556):
+        w = allpass(w, d, 0.5)
+    w = lowpass(w, 4500)
+    return x * (1 - mix) + w * mix * 2.2
+
+
+def supersaw(f, n=7, cents=18, seed=1):
+    """n licht ontstemde zaagtanden: vol, breed."""
+    rng = np.random.default_rng(seed)
+    y = np.zeros(len(f))
+    for i in range(n):
+        c = (i - (n - 1) / 2) / ((n - 1) / 2) * cents
+        ph0 = rng.uniform(0, 1)
+        ph = (np.cumsum(f * 2 ** (c / 1200)) / SR + ph0) % 1.0
+        y += 2 * ph - 1
+    return y / n
+
+
+def glans(f, dur, sterkte=1.0, seed=3):
+    """Glimmende laag: niet-harmonische klokboventonen die fonkelen (eigen trillingssnelheid per toon)."""
+    rng = np.random.default_rng(seed)
+    n = len(f)
+    tt = np.arange(n) / SR
+    y = np.zeros(n)
+    for ratio in (2.76, 3.0, 4.07, 5.40, 6.27, 8.93):
+        for _ in range(2):
+            fr = f * ratio * (1 + rng.uniform(-0.006, 0.006))
+            fr = np.minimum(fr, 6200)
+            twinkle = 0.5 + 0.5 * np.sin(2 * np.pi * rng.uniform(5, 13) * tt + rng.uniform(0, 6.3))
+            y += np.sin(fase(fr)) * twinkle ** 2 * rng.uniform(0.3, 1.0) / ratio
+    return y * sterkte

@@ -5005,3 +5005,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1099] - Kreten: referentie latere gens (18 dec)
 - Op Jordi's vraag 13 langere kreten uit Gen 4+ (repo) bij elkaar gezet: `docs/concept/kreten/referentie_latere_gens.wav`; lijst in `docs/concept/KRETEN.md`.
 
+### [v0.0.1100] - Kreten-proef: Kunturay ronde 4 (18 dec)
+- "Ka-whuuuu-huu", voller en glimmend zonder vuur: `kunturay_j–l.wav`, `kunturay_ronde4_achter_elkaar.wav`; opbouw en metingen in `docs/concept/KRETEN.md`.
+- `synth.py`: galm (Schroeder), supersaw, glans (fonkelende klokboventonen); nieuwe meettool `volheid.py`. Eerder gehoorde versies ongewijzigd.
+

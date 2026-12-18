@@ -23,7 +23,7 @@
 - Volgende stappen staan in BATTLE_SIM.md → "Nog niet" (link-gevechten, formats/clausules, team preview, zoeken in de bouwer, slimmere random sets, statistieken, eigen titel).
 
 ## Fase 1: concept
-- **Cosmic-type uitwerken** (besloten 12 nov, zie `docs/concept/CONCEPT.md` en `COSMIC.md` voor soorten en moves): welke soorten Cosmic worden (kandidaten van Jordi definitief, 21 nov; Elgyem-lijn puur Cosmic), Cosmic-moves, welke gym of welk E4-lid, Minior in de dex en **Cosmic/Flying** (Jordi, 27 nov; in de code nog Rock/Flying tot TYPE_COSMIC bestaat; geen evolutie, **Minior buffen**, hoe nog te bespreken), Fairy-nerf; daarna in de code (typetabel, icoon, Hidden Power/Gem/berry). Jordi gaat hiermee verder in een nieuw gesprek.
+- **Cosmic-type uitwerken** (besloten 12 nov; soorten, moves en besluiten in `docs/concept/COSMIC.md`): type, typetabel, iconen, soorten, moves, Gem/Plate, Arceus-Cosmic en Datol Berry zitten in de code (v0.0.1146). Nog open: nieuwe Cosmic-moves ontwerpen (fase moves), welke gym (op branch `ccr-63151573-50vfx8` staat "Besloten: Bug gym 6, Cosmic gym 8", nog niet op main).
 - `docs/concept/CONCEPT.md`: regiokaart, steden, gyms, E4, verhaal, starters (Fighting → Dark → Psychic), dex-lijst, fakemon-lijst.
 - Proefronde fakemon-sprites (±5 soorten) om het spritewerk te oefenen.
 - **Afronding goedgekeurde frontsprites** (Soulibri, Bandolingo, Coathief, Vigiloot): frame 2, rugsprite, icoon, shiny-palet (skins-regel), naam/data. Coathief daarnaast: A/B-test kleine kleurreparaties (zie `docs/concept/sprites/coathief/SPEC.md`). Frame 2/icoon/shiny bouwen op het goedgekeurde frame 1; de rugsprite is een nieuwe pose (overtrekvel gebruiken).

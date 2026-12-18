@@ -5223,3 +5223,13 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1145] - Trionaam: Realm Trio (18 dec)
 - Jordi kiest "Realm Trio" voor Kunturay, Pumakay en Yakuray (Mamallpa los). In NAMEN.md (Groepsnamen), POKEMON.md en de Stand van zaken.
+
+### [v0.0.1146] - Cosmic-werk van 4–8 dec alsnog op main (18 dec)
+- Jordi: "Ja, zet het op main". Het Cosmic-werk stond alleen op de branch `claude/focused-planck-h4qh4b` (daar v0.0.1022–1027, nummers die op main voor ander werk gebruikt zijn); git weigerde te mergen (geschiedenis niet meer verbonden), dus per commit overgezet. Wat nu op main staat:
+  - `TYPE_COSMIC` (20; Stellar → 21), typetabel zoals besloten (andere matchups onveranderd), typeblokje/badge (eigen palet OBJ 12), TM-schijf; soorten Clefairy-lijn, Staryu/Starmie, Lunatone/Solrock, Baltoy/Claydol, Beldum-lijn, Deoxys, Sigilyph, Elgyem-lijn, Minior, Dottler/Orbeetle; 13 moves naar Cosmic (Swift, Moonblast, Meteor Mash, Meteor Beam, Implosion, Laser Beam, Gravity, Lunar Dance, Moonlight, Lunar Blessing, Trick Room, Cosmic Power, Comet Punch); Cosmic Gem, Cosmic Plate, Arceus-Cosmic.
+  - Deoxys en Arceus aan (`species_enabled.h`).
+  - Datol Berry (`ITEM_DATOL_BERRY`, Cosmic-resistberry) met eigen dadelpalm-boom; resistberry-popupje toont de berrynaam (fix in `battle_move_resolution.c`).
+  - `docs/concept/COSMIC.md` met alle besluiten (o.a. geen Z-/Max-moves, Megas of Tera; Fairy-nerf en Minior-buff van de takenlijst).
+- Battle sim: typeblokjes laden nu ook het Cosmic-palet (`OBJ_PLTT_ID(12)`, 4 paletten, zoals summary/dexnav). Getest in de sim: Clefairy toont Fairy + Cosmic, andere blokjes ongewijzigd; random battle loopt.
+- Niet meegenomen van die branch: stap 8 (Frontier, Contests, Union Room enz. eruit), volgers en de zes slapende systemen eruit, ruilen. Die wachten op main nog op Jordi.
+- `make -j8` en `make battlesim -j8` bouwen. ROM vrij ±17,7 MB.

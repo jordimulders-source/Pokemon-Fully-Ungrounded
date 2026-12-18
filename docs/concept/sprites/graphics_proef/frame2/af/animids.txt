@@ -1,3 +1,10 @@
 gumfish ANIM_V_SQUISH_AND_BOUNCE
 hexpress ANIM_V_SHAKE_H_SLIDE
 sunperor ANIM_V_SLIDE
+palpaca ANIM_V_SLIDE
+llamauler ANIM_V_SLIDE
+cholucha ANIM_V_SLIDE
+bandolingo ANIM_V_SLIDE
+coathief ANIM_V_SLIDE
+nocticue ANIM_V_SLIDE
+moonkey ANIM_V_SLIDE

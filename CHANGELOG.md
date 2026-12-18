@@ -5289,3 +5289,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1159] - Muziekles: nooit 1 geluid de hele melodie (18 dec)
 - Jordi: "in elk gesprek gaat telkens hetzelfde fout, elke keer als je een nummer genereert laat je 1 stuk geluid de hele melodie bepalen". Letterlijk bovenaan `docs/lessen/MUZIEK.md` gezet, met verwijzing in de lessentabel van CLAUDE.md.
 
+### [v0.0.1160] - Bron: battle theme-tutorial (18 dec)
+- Door Jordi aangeleverde MuseScore-tutorial (DaforLynx, deel 1: opbouw) als tekst in `docs/concept/muziek/bronnen/battle_theme_tutorial_musescore.txt`.
+

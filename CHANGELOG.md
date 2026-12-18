@@ -5386,3 +5386,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1177] - Cries starters, ronde 6: Curiqui langer (18 dec)
 - Jordi: "ja de zwiep, curiqui cry is nog wat te kort, cholucha prima". Gekozen: Coathief B (r5), Cholucha r5. `docs/concept/cries/starters/r6/curiqui.wav`: hinnik 1,7 s i.p.v. 1,1 s.
+
+### [v0.0.1178] - Cries starters goedgekeurd (18 dec)
+- Jordi: "Ja naar af". Eindversies in `docs/concept/cries/starters/af/` (Palpaca, Llamauler, Bandolingo, Vigiloot, Nocticue, Moonkey uit r3; Cholucha r5; Coathief r5-B; Curiqui r6). Nog niet in de ROM. Les in `docs/lessen/CRIES.md`.

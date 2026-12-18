@@ -54,6 +54,8 @@ Jordi over r5: "ja de zwiep, curiqui cry is nog wat te kort, cholucha prima". Ge
 
 Ronde 6 (`starters/r6/`, alleen Curiqui): hinnik 1,1 → 1,7 s (geheel met galm 2,0 s), space-laag en vroege fonkeling als r5.
 
+**Goedgekeurd (Jordi, 18 dec: "Ja naar af"): `starters/af/`** = Palpaca, Llamauler, Bandolingo, Vigiloot, Nocticue, Moonkey uit r3; Cholucha uit r5; Coathief = r5-B (zwiep); Curiqui uit r6. Nog niet in de ROM (stappen onder de Gnome-lijn).
+
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"
 

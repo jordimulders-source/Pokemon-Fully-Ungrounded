@@ -7,6 +7,7 @@ Bron en voorbeeld: Gnome-lijn (18 dec), `docs/concept/cries/README.md` (alle ron
 - Type-effecten niet laten overheersen: Curiqui r2 klonk "bijna materiaal achtig hoe space-achtig", meer iets voor de Sputnot-lijn.
 
 ## Wat werkt (goedgekeurd)
+- **Starters (18 dec, 6 rondes):** per soort een eigen klankbron die het echte dier overdreven nadoet (alpaca-hum, lama-lach, paardenhinnik voor de muriqui, wasbeer-gekwetter, nachtaap-hoots); typelaag erachter mag (Curiqui: space-laag + fonkeling vanaf het begin). Jordi's punten gingen vaak over lengte (Vigiloot, Curiqui, Cholucha "te vroeg afgekapt"): liever iets te lang dan te kort. Script: `fu_cries_starters.py` (`r3()`–`r6()`-functies).
 - **Synth-motiefje, geen stem:** een kort melodietje per soort (Gnomini "bwo-HUP!" = laag-hoog hupje). Pulsgolf met pulsbreedte-modulatie, snelle toonbuiging bij de aanzet, lichte grom (AM ±30 Hz), octaaf eronder, twee iets ontstemde lagen; de "klinker" zit in het toonverloop, niet in formanten.
 - **Helder filteren** (±3,5 kHz, `helder=True`); ±1,9 kHz was "te dof".
 - **Evolutielijn:** zelfde motief, lager en met een extra stap per fase; fase 3 mag Jordi's woorden als ritme volgen ("hu-hu-hey-ho" als marsje).

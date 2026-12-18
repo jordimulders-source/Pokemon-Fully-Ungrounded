@@ -5262,7 +5262,22 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Studie `docs/concept/muziek/LEGENDARY_STUDIE.md` + meetscript `tools/grounded/legendary_studie.py`: melodie traag in 2–4 sporen tegelijk, beweging in ostinato's/arpeggio's; bij ons was de melodie het drukste spoor.
 - Schets 4 (`fu_themes.py trio`): intro identiek; daarna melodie als blok (quena + 2 gitaren in kwarten), zampoña-hoquetus als ostinato, bas-/bombo-ostinato. Preview `fu_vs_trio_v4.mp3`.
 
-### [v0.0.1155] - Realm Trio-thema: schets 5, gesampelde band (18 dec)
+### [v0.0.1155] - Cosmic-werk van 4–8 dec alsnog op main (18 dec)
+- Jordi: "Ja, zet het op main". Het Cosmic-werk stond alleen op de branch `claude/focused-planck-h4qh4b` (daar v0.0.1022–1027, nummers die op main voor ander werk gebruikt zijn); git weigerde te mergen (geschiedenis niet meer verbonden), dus per commit overgezet. Wat nu op main staat:
+  - `TYPE_COSMIC` (20; Stellar → 21), typetabel zoals besloten (andere matchups onveranderd), typeblokje/badge (eigen palet OBJ 12), TM-schijf; soorten Clefairy-lijn, Staryu/Starmie, Lunatone/Solrock, Baltoy/Claydol, Beldum-lijn, Deoxys, Sigilyph, Elgyem-lijn, Minior, Dottler/Orbeetle; 13 moves naar Cosmic (Swift, Moonblast, Meteor Mash, Meteor Beam, Implosion, Laser Beam, Gravity, Lunar Dance, Moonlight, Lunar Blessing, Trick Room, Cosmic Power, Comet Punch); Cosmic Gem, Cosmic Plate, Arceus-Cosmic.
+  - Deoxys en Arceus aan (`species_enabled.h`).
+  - Datol Berry (`ITEM_DATOL_BERRY`, Cosmic-resistberry) met eigen dadelpalm-boom; resistberry-popupje toont de berrynaam (fix in `battle_move_resolution.c`).
+  - `docs/concept/COSMIC.md` met alle besluiten (o.a. geen Z-/Max-moves, Megas of Tera; Fairy-nerf en Minior-buff van de takenlijst).
+- Battle sim: typeblokjes laden nu ook het Cosmic-palet (`OBJ_PLTT_ID(12)`, 4 paletten, zoals summary/dexnav). Getest in de sim: Clefairy toont Fairy + Cosmic, andere blokjes ongewijzigd; random battle loopt.
+- Niet meegenomen van die branch: stap 8 (Frontier, Contests, Union Room enz. eruit), volgers en de zes slapende systemen eruit, ruilen. Die wachten op main nog op Jordi.
+- `make -j8` en `make battlesim -j8` bouwen. ROM vrij ±17,7 MB.
+- Jordi: "test ook of alle cosmic moves het gewenste effect hebben". Nieuw testbestand `test/battle/grounded/cosmic_moves.c` (17 tests): alle 13 moves zijn Cosmic; typetabel (4x tegen Beldum, SE/NVE, Fairy-immuniteit, resists en zwaktes van Cosmic), STAB 1,5x; per move het effect (Swift mist niet tegen +6 ontwijking, Moonblast Sp. Atk omlaag, Meteor Mash Attack omhoog, Meteor Beam laden + Sp. Atk, Comet Punch 2–5 keer, Cosmic Power, Moonlight, Lunar Blessing, Lunar Dance, Trick Room, Gravity). ASSUME's in `laser_beam.c` en `implosion.c` op Cosmic gezet (anders werden ze overgeslagen). Alles PASS: eigen 17 + Cosmic Power, Laser Beam 3, Implosion 3, Moonlight 3, Trick Room 4, Lunar Dance 4, Swift 3, Gravity 1 (3 upstream-TO_DO's).
+
+### [v0.0.1156] - Gymbesluit van 9 dec alsnog op main: Bug gym 6, Cosmic gym 8 (18 dec)
+- Jordi: "gymbesluit mag naar main". Het besluit stond alleen op branch `ccr-63151573-50vfx8` (daar v0.0.1046/1048/1050). Overgenomen in `CONCEPT.md` (Cosmic krijgt een gym + huidige gymvolgorde: 1 Ground, 2 Ice, 3 Fire, 4 Dragon, 5 Poison, 6 Bug, 7 Grass, 8 Cosmic; Dark zonder gym, plek open), een kopnotitie in `REGIO.md` en `ROUTEPLAN.md`, TODO en Stand van zaken.
+- Stap 8 van branch `claude/focused-planck-h4qh4b` blijft eraf (Jordi: "stap 8 is niet boeiend voor nu").
+
+### [v0.0.1157] - Realm Trio-thema: schets 5, gesampelde band (18 dec)
 - Op voorstel van Jordi ("misschien ... vetter ... als we gaan samplen, zoals ... area zero"; tempo "iets aan de lage kant"): na de intro (0–12 s, ongewijzigd) speelt een buiten de ROM gerenderde band als samples, 172 bpm (intro 160).
 - Nieuw: `tools/grounded/trio_mix.py` (rendert 12 maten met fluidsynth/FluidR3 + pedalboard: dubbele ritmegitaren L/R, twin lead in tertsen, bas, drumstel, taiko, panfluit, zampoña; knipt in 6 samples `fu_trio_mix_l0..2`/`r0..2`, 11025 Hz; `--preview` voor een hifi-wav).
 - `fu_samples.py`: programma's 100–105 (de mix-samples). `fu_themes.py`: `Arr.tempo_changes` (tempowissel midden in een nummer); hook van schets 4 vervangen (staat in git).

@@ -5283,3 +5283,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - `fu_samples.py`: programma's 100–105 (de mix-samples). `fu_themes.py`: `Arr.tempo_changes` (tempowissel midden in een nummer); hook van schets 4 vervangen (staat in git).
 - Previews `fu_vs_trio_v5.mp3` en `fu_vs_trio_v5_bandmix_hifi.mp3`. Gemeten: 0 overlopen, piek 78/127, max −9,1 dB.
 
+### [v0.0.1158] - Realm Trio schets 5b: kwaliteitstest samples (18 dec)
+- Jordi over v5: de geluidskwaliteit "zakt compleet weg" vanaf de sample. Bandsamples nu op 21024 Hz en zonder DPCM (`trio_mix.py` `OUT_RATE`, `fu_samples.py` slaat `fu_trio_mix*` over in de DPCM-lijst). Preview `fu_vs_trio_v5b.mp3`. Muziek ongewijzigd; Jordi vond die "super generiek", nieuwe richting wacht op hem.
+

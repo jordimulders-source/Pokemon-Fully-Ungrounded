@@ -21,7 +21,7 @@ from sample_utils import resample, write_wav
 
 SF2 = '/usr/share/sounds/sf2/FluidR3_GM.sf2'
 SR = 44100
-OUT_RATE = 11025
+OUT_RATE = 21024   # mixersnelheid, geen DPCM (v5b: 11 kHz + DPCM klonk te dof)
 BPM = 172
 BARS = 12
 CHUNK = 4                                   # maten per sample

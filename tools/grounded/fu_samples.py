@@ -458,7 +458,7 @@ def write_voicegroup():
     # DPCM-lijst: melodische samples (niet in de drumkit) vanaf 4 KB
     drums = {d[0] for d in DRUMKIT}
     big = sorted(n for n in [os.path.basename(f)[:-4] for f in sorted(os.listdir(OUT)) if f.endswith('.wav')]
-                 if n not in drums and os.path.getsize(OUT + n + '.wav') >= COMPRESS_MIN + 100)
+                 if n not in drums and not n.startswith('fu_trio_mix') and os.path.getsize(OUT + n + '.wav') >= COMPRESS_MIN + 100)
     mk = open('sound/compressed_samples.mk').read()
     i = mk.find('\n# Fully Ungrounded: gedeelde instrumentenset')
     if i >= 0:

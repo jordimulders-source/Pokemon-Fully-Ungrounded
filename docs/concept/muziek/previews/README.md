@@ -132,3 +132,8 @@ opgenomen (`tools/grounded/trio_mix.py`: FluidR3 + versterker-effecten) en speel
 tertsen met delay, bas, echt drumstel (dubbele bassdrum, ride, crash, tomroffels), taiko, panfluit op de melodie,
 zampoña-ostinato. Gemeten: 0 overlopen, piek 78/127, max −9,1 dB.
 `fu_vs_trio_v5_bandmix_hifi.mp3`: dezelfde bandmix in hoge kwaliteit (44 kHz, buiten de ROM), ter vergelijking.
+Jordi over v5: "ok dit is erg clunky, want de geluidskwaliteit zakt meteen enorm vanaf de sample, en vanaf dan is het gewoon heel saai een elektrische gitaar, er zit allemaal maar weinig idee in wat je aan het doen bent, in het hifi gedeelte klinkt het wel goed qua kwaliteit, al is het wel super generiek, maar die soundkwaliteit zakt compleet weg in v5"
+
+## fu_vs_trio_v5b.mp3: schets 5, alleen kwaliteitstest (18 dec)
+Zelfde muziek als v5, maar de bandsamples op 21 kHz (de mixersnelheid) en zonder DPCM-compressie (v5: 11 kHz + DPCM).
+Gemeten in het bereik 2–10 kHz: v5 13,8 %, v5b 17,9 %, hifi 23,1 % van de energie. Ruimte: ±700 KB voor 12 maten.

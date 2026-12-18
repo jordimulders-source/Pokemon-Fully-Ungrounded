@@ -5,7 +5,7 @@
 // en negeert de defense-boosts van het doelwit.
 ASSUMPTIONS
 {
-    ASSUME(GetMoveType(MOVE_LASER_BEAM) == TYPE_PSYCHIC);
+    ASSUME(GetMoveType(MOVE_LASER_BEAM) == TYPE_COSMIC); // FU: Cosmic
     ASSUME(GetMovePower(MOVE_LASER_BEAM) == 75);
 }
 

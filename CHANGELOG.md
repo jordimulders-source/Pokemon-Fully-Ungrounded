@@ -5335,6 +5335,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - `fu`-set: vanilla tom (117) erbij. Lessen in `docs/lessen/MUZIEK.md` (gelaagde textuur; melodie = meerdere instrumenten).
 
 
-### [v0.0.1162] - Bron: battle theme-tutorial (18 dec)
+### [v0.0.1163] - Bron: battle theme-tutorial (18 dec)
 - Door Jordi aangeleverde MuseScore-tutorial (DaforLynx, deel 1: opbouw) als tekst in `docs/concept/muziek/bronnen/battle_theme_tutorial_musescore.txt`.
 

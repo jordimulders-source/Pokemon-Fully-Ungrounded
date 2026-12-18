@@ -103,12 +103,12 @@ voice_group fu
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 97
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 98
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 99
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 100
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 101
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 102
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 103
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 104
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 105
+	voice_directsound 60, 0, DirectSoundWaveData_fu_trio_mix_l0, 255, 0, 255, 0  @ 100
+	voice_directsound 60, 0, DirectSoundWaveData_fu_trio_mix_l1, 255, 0, 255, 0  @ 101
+	voice_directsound 60, 0, DirectSoundWaveData_fu_trio_mix_l2, 255, 0, 255, 0  @ 102
+	voice_directsound 60, 0, DirectSoundWaveData_fu_trio_mix_r0, 255, 0, 255, 0  @ 103
+	voice_directsound 60, 0, DirectSoundWaveData_fu_trio_mix_r1, 255, 0, 255, 0  @ 104
+	voice_directsound 60, 0, DirectSoundWaveData_fu_trio_mix_r2, 255, 0, 255, 0  @ 105
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 106
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 107
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 108

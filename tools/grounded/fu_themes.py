@@ -149,6 +149,8 @@ class Arr:
             self.parts[k] = kept[k]
         song = Song(TPB, 500000)
         song.tempo(0, self.bpm / 120)
+        for bar_, bpm_ in getattr(self, 'tempo_changes', []):
+            song.tempo(bar_ * BAR, bpm_ / 120)
         song.loop = (loop * BAR, end * BAR)
         assert len(self.tracks) <= 16
         for ch, (name, prog, vol, pan, kind) in enumerate(self.tracks):
@@ -800,7 +802,7 @@ def fourth_below(text):
 def trio():
     bpm = 160
     a = Arr('vs_trio', bpm, [
-        ('quena', 73, 100, 64, 'ds'), ('lead', 29, 104, 50, 'ds'), ('lead2', 29, 92, 80, 'ds'), ('zamp', 75, 100, 34, 'ds'),
+        ('mixl', 100, 120, 0, 'ds'), ('mixr', 103, 120, 127, 'ds'), ('lead', 29, 104, 50, 'ds'), ('zamp', 75, 100, 34, 'ds'),
         ('zamp2', 75, 96, 94, 'ds'), ('strum', 26, 84, 52, 'ds'), ('rl', 31, 90, 40, 'ds'), ('bass', 33, 108, 64, 'ds'),
         ('kick', 127, 100, 64, 'drum'), ('snare', 127, 96, 64, 'drum'), ('bombo', 127, 110, 58, 'drum'),
         ('crash', 127, 80, 64, 'drum'), ('chaj', 122, 46, 80, 'psg'), ('wind', 123, 44, 64, 'psg')])
@@ -851,54 +853,18 @@ def trio():
     drums(a, 'snare', I + 7, [(k, 64 + k * 6) for k in range(8, 16)], ROCK_SNARE)
     drums(a, 'bombo', I + 7, [(8, 110), (10, 112), (12, 116), (14, 120)], BOMBO, ln=2)
     a.line('lead', I + 7, 'r:8 D5:1 B4:1 A4:1 G4:1 E4:1 D4:1 E4:1 G4:1', vel=110)
-    # ---- v4 (Jordi over v3: "ik vind nog steeds dat 1 toon teveel de melodie bepaalt [...] bestudeer hoe andere
-    #      originele legendary themes dat doen, zoals de dogs, groudon, deoxys etc"; studie in
-    #      docs/concept/muziek/LEGENDARY_STUDIE.md). Intro (maat 0-7) ongewijzigd. Vanaf maat 8:
-    #      - melodie traag (2-3 noten per maat, lange tonen) als blok: quena + gitaar een octaaf lager + tweede gitaar
-    #        een kwart onder de gitaar (parallelle kwarten zoals het Super-Ancient-blok en sikuri);
-    #      - beweging: zampoña-hoquetus in 16en (links/rechts) als arpeggio-ostinato op de akkoorden (Deoxys, Beasts);
-    #      - puls: bas als ostinato grondtoon-kwint, bombo en rand om en om (pauken), gedempte ritmegitaar, snare 2 en 4.
-    #      Quena en zampoña's vanaf maat 8 6 cent lager (pitch bend) zodat ze met de gitaarsample samenvallen. ----
-    MEL = ['E5:8 G5:4 A5:4', 'B5:12 A5:2 G5:2', 'A5:8 G5:4 D5:4', 'E5:16',
-           'G5:8 B5:4 D6:4', 'E6:12 D6:2 B5:2', 'C6:8 B5:4 A5:4', 'B5:6 G5:2 E5:8']
-    MEL_CH = ['Em', 'G', 'D', 'Em', 'G', 'C', ('Am', 'D'), 'Em']
-
-    def ostinato(b, spec, vel=78):
-        for ch, s0, ln in chords_of(spec):
-            tones = sorted(place(t, 64) for t in CHORD[ch][1][:3])
-            tones = tones + [tones[0] + 12]
-            for k in range(ln):
-                n = tones[[0, 1, 2, 3, 2, 1, 2, 1][k % 8]] + 12
-                a.n('zamp' if k % 2 == 0 else 'zamp2', b, s0 + k, 0.8, n, vel + (10 if k % 4 == 0 else 0))
-
-    def pulse(b, spec):
-        for ch, s0, ln in chords_of(spec):
-            root = CHORD[ch][0]
-            r = place(root, 28)
-            for k in range(ln // 2):                                     # bas: grondtoon-kwint-ostinato in 8en
-                a.n('bass', b, s0 + k * 2, 1.0, r + (7 if k % 2 else 0), 112 if k % 2 == 0 else 98)
-            for k in range(ln // 4):                                     # gedempte ritmegitaar op de tel
-                a.n('rl', b, s0 + k * 4, 0.7, place(root, 52), 100)
-        for k in range(8):                                               # bombo als pauken: vel en rand om en om
-            a.n('bombo', b, k * 2, 1.5 if k % 2 == 0 else 0.75, BOMBO if k % 2 == 0 else ARO, 118 if k % 4 == 0 else 96)
-        drums(a, 'snare', b, [(4, 110), (12, 110)], ROCK_SNARE)
-        for k in range(8):
-            a.n('chaj', b, k * 2 + 1, 0.5, 88, 56)
-
-    for rep, b0 in ((0, H), (1, H2)):
-        for i in range(8 if rep == 0 else 4):
-            b = b0 + i
-            a.line('quena', b, MEL[i], vel=108, legato=0.97)
-            a.line('lead', b, MEL[i], vel=110, shift=-12, legato=0.97)
-            a.line('lead2', b, fourth_below(MEL[i]), vel=96, shift=-12, legato=0.97)
-            ostinato(b, MEL_CH[i], vel=74 if rep == 0 else 80)
-            pulse(b, MEL_CH[i])
-    for b in (H, H + 4, H2):
-        a.n('crash', b, 0, 6, CRASH, 108)
-    for part in ('quena', 'zamp', 'zamp2'):
-        a.extra[part] += [(0, mido.Message('control_change', control=20, value=1)),
-                          (H * BAR, mido.Message('pitchwheel', pitch=-492))]   # -6 cent bij bereik 1 halve toon
-    a.build(H, END, ['quena', 'lead', 'lead2', 'kick', 'snare', 'bombo', 'bass', 'strum', 'crash', 'zamp', 'zamp2', 'rl'])
+    # ---- v5 (Jordi over v4: "Het blijft wel nog steeds 1 toon die de hoofdmoot voert [...] het is geen rock, het is
+    #      geen metal [...] Kijk het kan ook zo zijn dat we de conclusie moeten trekken dat het vetter wordt als we gaan
+    #      samplen, zoals we eerder deden met area zero [...] Het tempo was niet per se het issue, vind ik nu iets aan de
+    #      lage kant."): intro (maat 0-7) blijft noten; vanaf maat 8 de gesampelde band uit trio_mix.py (172 bpm,
+    #      3 stukken van 4 maten, links = programma 100-102, rechts = 103-105). v4 staat in git. ----
+    a.tempo_changes = [(H, 172)]
+    for k in range(3):
+        a.n('mixl', H + 4 * k, 0, 64, 60, 127)
+        a.n('mixr', H + 4 * k, 0, 64, 60, 127)
+        a.extra['mixl'].append(((H + 4 * k) * BAR, mido.Message('program_change', program=100 + k)))
+        a.extra['mixr'].append(((H + 4 * k) * BAR, mido.Message('program_change', program=103 + k)))
+    a.build(H, END, ['mixl', 'mixr', 'lead', 'kick', 'snare', 'bombo', 'bass', 'strum', 'crash', 'zamp', 'zamp2', 'rl'])
 
 
 SONGS = {'demo': demo, 'altiplano': altiplano, 'wild': wild, 'lapaz': lapaz, 'bende': bende, 'samba': samba, 'trio': trio}

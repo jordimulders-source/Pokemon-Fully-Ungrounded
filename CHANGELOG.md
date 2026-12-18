@@ -5261,3 +5261,10 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Jordi over v3: "ik vind nog steeds dat 1 toon teveel de melodie bepaalt, er komt uiteindelijk wel meer in, maar het is bij veel van de nummers die je maakt hetzelfde, bestudeer hoe andere originele legendary themes dat doen, zoals de dogs, groudon, deoxys etc". Kanto-vogels niet; Rayquaza en Groudon zijn hetzelfde nummer (Jordi).
 - Studie `docs/concept/muziek/LEGENDARY_STUDIE.md` + meetscript `tools/grounded/legendary_studie.py`: melodie traag in 2–4 sporen tegelijk, beweging in ostinato's/arpeggio's; bij ons was de melodie het drukste spoor.
 - Schets 4 (`fu_themes.py trio`): intro identiek; daarna melodie als blok (quena + 2 gitaren in kwarten), zampoña-hoquetus als ostinato, bas-/bombo-ostinato. Preview `fu_vs_trio_v4.mp3`.
+
+### [v0.0.1155] - Realm Trio-thema: schets 5, gesampelde band (18 dec)
+- Op voorstel van Jordi ("misschien ... vetter ... als we gaan samplen, zoals ... area zero"; tempo "iets aan de lage kant"): na de intro (0–12 s, ongewijzigd) speelt een buiten de ROM gerenderde band als samples, 172 bpm (intro 160).
+- Nieuw: `tools/grounded/trio_mix.py` (rendert 12 maten met fluidsynth/FluidR3 + pedalboard: dubbele ritmegitaren L/R, twin lead in tertsen, bas, drumstel, taiko, panfluit, zampoña; knipt in 6 samples `fu_trio_mix_l0..2`/`r0..2`, 11025 Hz; `--preview` voor een hifi-wav).
+- `fu_samples.py`: programma's 100–105 (de mix-samples). `fu_themes.py`: `Arr.tempo_changes` (tempowissel midden in een nummer); hook van schets 4 vervangen (staat in git).
+- Previews `fu_vs_trio_v5.mp3` en `fu_vs_trio_v5_bandmix_hifi.mp3`. Gemeten: 0 overlopen, piek 78/127, max −9,1 dB.
+

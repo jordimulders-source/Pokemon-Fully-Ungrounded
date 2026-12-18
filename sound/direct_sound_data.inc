@@ -9411,3 +9411,27 @@ DirectSoundWaveData_fu_808::
 	.align 2
 DirectSoundWaveData_fu_supersaw::
 	.incbin "sound/direct_sound_samples/fu/fu_supersaw.bin"
+
+	.align 2
+DirectSoundWaveData_fu_trio_mix_l0::
+	.incbin "sound/direct_sound_samples/fu/fu_trio_mix_l0.bin"
+
+	.align 2
+DirectSoundWaveData_fu_trio_mix_l1::
+	.incbin "sound/direct_sound_samples/fu/fu_trio_mix_l1.bin"
+
+	.align 2
+DirectSoundWaveData_fu_trio_mix_l2::
+	.incbin "sound/direct_sound_samples/fu/fu_trio_mix_l2.bin"
+
+	.align 2
+DirectSoundWaveData_fu_trio_mix_r0::
+	.incbin "sound/direct_sound_samples/fu/fu_trio_mix_r0.bin"
+
+	.align 2
+DirectSoundWaveData_fu_trio_mix_r1::
+	.incbin "sound/direct_sound_samples/fu/fu_trio_mix_r1.bin"
+
+	.align 2
+DirectSoundWaveData_fu_trio_mix_r2::
+	.incbin "sound/direct_sound_samples/fu/fu_trio_mix_r2.bin"

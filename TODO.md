@@ -5,6 +5,7 @@
 - Stand 17 dec: geen enkele nieuwe soort staat al in de code (geen `SPECIES_*`); fronts en iconen zijn af (137), ruggen alleen batch 01 (8 soorten, `graphics_proef/pakketten/batch_01/af/`), frame 2 deels (`graphics_proef/frame2/`), shiny's wachten.
 - **Besluiten (Jordi, 17 dec):** (1) "Dit wordt gewoon een losse rom. We gebruiken de romcode, maar we doen geen overworld. Puur vanuit een menu. Met een aantal pre made teams en de mogelijkheid om zelf teams te maken." (2) "Eerst graphics af" (rug en frame 2 vóór de soorten in de engine komen). (3) Stats/abilities/movesets: "Combinatie van 2 en 3" = Jordi levert zelf en/of geeft per lijn de richting; Claude werkt uit en zet het in de code.
 - Techniek: het raamwerk bestaat al (aparte ROM `make battlesim`, zie "Battle sim" hieronder en `docs/battle_sim/BATTLE_SIM.md`); daarop verder bouwen.
+- **Volgorde (Jordi, 18 dec):** "Eerst cries, ruggen en dan stats, movesets, abilities etc". De eigen animaties (`ANIM_FU_*`, zit al in de ROM) per soort aanzetten komt daarna ("Dat komt nog").
 - Nodig: soorten in de code (species_info, graphics, kreet-plaatshouder), frame 2, rug, stats, types/abilities, movesets/learnsets, en een manier om test fights te starten.
 
 ## Fase 0: skelet (bezig)

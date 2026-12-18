@@ -4996,3 +4996,8 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Random Singles lv 100 helemaal uitgespeeld in mGBA (Garbodor, Pelipper, Espeon, Garchomp, Conkeldurr, Baxcalibur tegen Cooltrainer Sam): 5 wissels na flauwvallen, uitslag verloren, terug in het sim-menu met "Last battle: lost". Geen crash of assert; FU-mechanics (acid rain, Lager Lagoon, Cold Shoulder) werken.
 - Bevindingen (nog niet aangepast): na verlies "You gave ¥3000 to the winner…" (geld heeft in de sim geen nut); random sets geven onbruikbare moves (Belch zonder bes, statusmoves naast Assault Vest).
 - Testscript `tools/grounded/battle_sim_test.py`; overzicht `docs/battle_sim/testgevecht_17dec.png`.
+
+### [v0.0.1096] - Battle sim: geen geld, nettere random sets (18 dec)
+- Geen geld meer in de sim (Jordi: "Prima"): bij winst geen "You got ¥…", bij verlies geen "You gave ¥…" en geen whiteouttekst (`Cmd_getmoneyreward` en `BS_JumpIfNoWhiteOut` met `BATTLE_SIM`). Na winst zegt de tegenstander "Good battle!" in plaats van een leeg tekstvak.
+- Random sets: geen moves die zonder voorwaarde of partner niet werken (Belch, Last Resort, Snore, Sleep Talk, Dream Eater, Natural Gift, Spit Up/Swallow, Synchronoise, Helping Hand, Ally Switch, After You, Fling, Steel Roller, Aurora Veil, Burn Up-achtigen, Shell Trap, Recycle, Stuff Cheeks, Teatime); een set met statusmoves krijgt geen Assault Vest of Choice-item.
+- Getest: 2 gevechten verloren en 2 gewonnen (HP van de tegenstander op 1 gezet), telkens zonder geldtekst terug in het menu. Hoofdgame bouwt ook.

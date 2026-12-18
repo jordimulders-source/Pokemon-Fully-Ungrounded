@@ -195,6 +195,7 @@ static void CB2_BattleSim_AfterBattle(void);
 // ---------------------------------------------------------------------------
 
 static const u8 sText_Title[] = _("Battle Sim");
+static const u8 sText_OpponentLost[] = _("Good battle!");
 static const u8 sText_Teams[] = _("Team Builder");
 static const u8 sText_ChooseTeam[] = _("Choose your team");
 static const u8 sText_Opponent[] = _("Choose the opponent");
@@ -591,6 +592,43 @@ static void SimNewSet(struct SimSet *set, u32 species)
 // Random teams
 // ---------------------------------------------------------------------------
 
+// Moves die in een willekeurige set (bijna) nooit werken: voorwaarde of partner nodig.
+static bool32 SimMoveUselessInRandomSet(u32 move)
+{
+    switch (GetMoveEffect(move))
+    {
+    case EFFECT_BELCH:
+    case EFFECT_LAST_RESORT:
+    case EFFECT_SNORE:
+    case EFFECT_SLEEP_TALK:
+    case EFFECT_DREAM_EATER:
+    case EFFECT_NATURAL_GIFT:
+    case EFFECT_SPIT_UP:
+    case EFFECT_SWALLOW:
+    case EFFECT_SYNCHRONOISE:
+    case EFFECT_HELPING_HAND:
+    case EFFECT_ALLY_SWITCH:
+    case EFFECT_AFTER_YOU:
+    case EFFECT_FLING:
+    case EFFECT_STEEL_ROLLER:
+    case EFFECT_AURORA_VEIL:
+    case EFFECT_FAIL_IF_NOT_ARG_TYPE:
+    case EFFECT_SHELL_TRAP:
+    case EFFECT_RECYCLE:
+    case EFFECT_STUFF_CHEEKS:
+    case EFFECT_TEATIME:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
+static bool32 SimItemBlocksStatusMoves(u32 item)
+{
+    return item == ITEM_ASSAULT_VEST || item == ITEM_CHOICE_BAND
+        || item == ITEM_CHOICE_SPECS || item == ITEM_CHOICE_SCARF;
+}
+
 static void SimRandomSet(struct SimSet *set, u32 species, u16 *moveBuf)
 {
     u32 count, i, j, tries, move;
@@ -618,6 +656,8 @@ static void SimRandomSet(struct SimSet *set, u32 species, u16 *moveBuf)
     {
         bool32 dup = FALSE;
         move = moveBuf[Random() % count];
+        if (SimMoveUselessInRandomSet(move))
+            continue;
         if (picked < 2 && (GetMovePower(move) < 60
                            || (GetMoveType(move) != type1 && GetMoveType(move) != type2)))
             continue;
@@ -631,12 +671,22 @@ static void SimRandomSet(struct SimSet *set, u32 species, u16 *moveBuf)
     }
     for (i = 0; i < count && picked < MAX_MON_MOVES; i++)
     {
-        bool32 dup = FALSE;
+        bool32 dup = SimMoveUselessInRandomSet(moveBuf[i]);
         for (j = 0; j < picked; j++)
             if (set->moves[j] == moveBuf[i])
                 dup = TRUE;
         if (!dup)
             set->moves[picked++] = moveBuf[i];
+    }
+    // statusmoves + Assault Vest of Choice-item gaat niet samen: ander item kiezen
+    for (i = 0; i < picked; i++)
+    {
+        if (GetMoveCategory(set->moves[i]) == DAMAGE_CATEGORY_STATUS)
+        {
+            while (SimItemBlocksStatusMoves(set->item))
+                set->item = sRandomItems[Random() % ARRAY_COUNT(sRandomItems)];
+            break;
+        }
     }
 }
 
@@ -897,6 +947,7 @@ static void SimStartBattle(void)
 
     gBattleTypeFlags = BATTLE_TYPE_TRAINER | (doubles ? BATTLE_TYPE_DOUBLE : 0);
     TRAINER_BATTLE_PARAM.opponentA = 1; // alleen niet-nul; de gegevens komen uit sSimOpponent
+    TRAINER_BATTLE_PARAM.defeatTextA = (u8 *)sText_OpponentLost; // anders een leeg tekstvak na winst
     gIsDebugBattle = TRUE;              // laat GetTrainerStructFromId en de AI naar de sim kijken
     gDebugAIFlags = sSimOpponent.aiFlags;
     gBattleEnvironment = sEnvironments[Random() % ARRAY_COUNT(sEnvironments)];

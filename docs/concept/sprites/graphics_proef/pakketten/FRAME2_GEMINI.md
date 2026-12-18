@@ -307,7 +307,7 @@ Plain white background, no ground, no shadow, no effects, no text.
 ```
 Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
 
-Change only the pose, as a second animation frame of a Pokémon battle sprite: the mouth is open and the arm holding the baton lifts higher. The legs and the tailcoat stay exactly where they are.
+Change the pose, as a second animation frame of a Pokémon battle sprite: the creature makes a conductor's movement. The baton swings sideways and the body moves along with it, like a real conductor. The pose must look clearly different from the original.
 
 Plain white background, no ground, no shadow, no effects, no text.
 ```

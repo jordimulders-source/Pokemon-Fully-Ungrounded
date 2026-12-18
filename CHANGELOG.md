@@ -5104,3 +5104,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1119] - Frame 2: nieuwe prompt Bibuilder (18 dec)
 - Jordi: "Bibuilder mag een prompt waar die het potlood de lucht in gooit, indien mogelijk". Prompt in `pakketten/FRAME2_GEMINI.md` herschreven (de oude sprak van een "wooden beam").
+
+### [v0.0.1120] - Frame 2: nieuwe prompt Krickestro (18 dec)
+- Jordi: "Krickestro mag ook een nieuwe prompt, die moet een dirigenten beweging maken, dus dat stokje zijwaarts bewegen en met het lichaam ook mee zoals een echte dirigent". Prompt in `pakketten/FRAME2_GEMINI.md` herschreven.

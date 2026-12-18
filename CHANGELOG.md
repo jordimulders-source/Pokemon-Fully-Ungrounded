@@ -5049,3 +5049,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1105] - Frame 2: werkpagina voor de telefoon (18 dec)
 - Jordi werkt vanaf zijn telefoon en heeft de bijlagen nodig: pagina https://claude.ai/artifact/HMPWWuqrgTrXTC3ckawBZu met per soort de 8×-bijlage, de prompt (kopieerknop) en een vinkje "af" (de 55 soorten uit `pakketten/FRAME2_GEMINI.md`).
+
+### [v0.0.1106] - Frame 2: Soulibri was al af (18 dec)
+- Jordi: "Soulibri was al af toch?" Ja: `kolibrie/af/anim_front.png` (19 nov, "uitstekend, frame 1 en 2 zijn klaar"). Van de Gemini-lijst en de telefoonpagina gehaald; nog 54 soorten open. Gecontroleerd: geen andere open soort heeft al een frame 2 bij de huidige front (alleen oude rondes en referenties).

@@ -1,4 +1,6 @@
 # Frame 2 via Gemini: de open soorten (18 dec)
+
+Soulibri (nr. 12) staat er niet meer in: frame 2 is al af (`kolibrie/af/anim_front.png`, 19 nov). De nummers blijven gelijk aan de bijlagen.
 Per soort: bijlage = de `*_front_8x.png` in de genoemde pakketmap. Uit `batch_NN/PROMPTS.md` (### Frame 2) verzameld.
 
 ## 1. Palpaca (batch_01/palpaca_front_8x.png)
@@ -100,14 +102,6 @@ Change only the pose, as a second animation frame of a Pokémon battle sprite: t
 Plain white background, no ground, no shadow, no effects, no text.
 ```
 
-## 12. Soulibri (batch_02/soulibri_front_8x.png)
-```
-Edit the attached image. Keep this exact same creature: identical art style, colors, line work, proportions, size, camera angle and position on the canvas. Do not add anything new and do not redesign it.
-
-Change only the pose, as a second animation frame of a Pokémon battle sprite: the beak is open and the wings are raised higher. The tail and the body stay exactly where they are.
-
-Plain white background, no ground, no shadow, no effects, no text.
-```
 
 ## 13. Picaraio (batch_03/picaraio_front_8x.png)
 ```

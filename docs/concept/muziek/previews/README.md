@@ -98,3 +98,5 @@ de valse klank), in deze versie geen quena.
 9 s band erbij (C, D), roffel, gitaarloopje · 12 s hoofdmelodie op de gitaar, zampoña's antwoorden in de rusten ·
 24 s herhaling met zampoña's als lange tonen in kwarten eronder · 30 s terug naar de hoofdmelodie.
 Gemeten: 0 overlopen, piek 79/127, max −8,5 dB.
+- **v2** (`fu_mamallpa_sikuri_b_v2.mp3`, `fu_mamallpa_sikuri_eind_v2.mp3`): alleen sikuri; zonder synths, natuurlijker
+  gespeeld. Tijden gelijk aan v1.

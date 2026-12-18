@@ -91,3 +91,9 @@ Varianten: `sikuri` (alleen zampoña's), `koper` (+ trompet/trombone/tuba), `que
 Eigen invulling Claude (schrappen als Jordi het niet wil): charango-rasgueo en -tremolo, bas, chajchas en een zacht
 PSG-arpeggio als begeleiding in alle varianten; toonsoorten; vibrato bewust klein (diepte 8) tegen 'valse fluiten'
 (eerdere feedback; de samples zelf zitten op ±10 cent).
+- **Jordi over v1 (18 dec):** "Uitstekende basis. Sikuri klinkt het beste. Maar mag nog iets gepolijster, iets
+  natuurlijker, wat minder synths op de achtergrond. Het ritme is uitstekend". Koper en quena vervallen (songs 620–623
+  blijven als v1 in de ROM staan, zodat de nummers erna niet verschuiven).
+- **v2** (`fu_mamallpa_sikuri_{b,eind}_v2.mp3`, songs 618–619): geen PSG meer (arpeggio en wind weg; chajchas nu de
+  shaker-sample uit de drumkit, zelfde patroon); zampoña's met een frase-boog over 2 maten, kleine verschillen in
+  sterkte en arca/toyo/chuli 0–1 tick na ira (een groep blazers); slagwerk ongewijzigd. Warm deel (`_b`/`_eind`) nog open.

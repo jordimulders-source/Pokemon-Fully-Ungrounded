@@ -5229,3 +5229,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Oorzaak vals gemeten: de quena-sample (FluidR3-dwarsfluit + shakuhachi) had ingebouwde vibrato van ±10–14 cent. Nieuwe quena op de panfluitklank (±2 cent). Dit verandert ook de quena in Altiplano, Wild gevecht, La Paz en de Mamallpa-schetsen.
 - Schets 2 (`fu_themes.py trio`, song 617): melodie E-mineur-pentatonisch met huayno-frasering, akkoorden alleen uit natuurlijk mineur, charango-rasgueo, bombo legüero, chajchas, zampoña's in kwarten (sikuri), minder power metal; fluiten verdubbelen de gitaar niet meer. Previews `fu_vs_trio_v1.mp3` en `fu_vs_trio_v2.mp3`.
 
+
+### [v0.0.1147] - Battle! Mamallpa v2: sikuri, zonder synths (18 dec)
+- Jordi: "Sikuri klinkt het beste. Maar mag nog iets gepolijster, iets natuurlijker, wat minder synths op de achtergrond. Het ritme is uitstekend".
+- `mamallpa_theme.py` maakt alleen nog de sikuri-varianten (618–619): PSG-arpeggio en -wind weg, chajchas als shaker-sample, zampoña's met frase-boog, kleine verschillen in sterkte en aanzet; slagwerk ongewijzigd. Previews `fu_mamallpa_sikuri_{b,eind}_v2.mp3`.

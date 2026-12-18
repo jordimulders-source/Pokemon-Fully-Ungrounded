@@ -16,9 +16,9 @@ Zes varianten (bezetting x plek van het warme deel), songs 617-622:
 Vorm: intro (4 maten fluiten alleen, 2 maten puls erbij) | A hymne (Em) | A2 voller | C mysterieus (E-frygisch,
 halve puls) | B warm of A3 + warm | loop naar A.
 Gebruik: python3 tools/grounded/mamallpa_theme.py"""
-import os, sys
+import os, sys, random, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from fu_themes import Arr, p, place, drums, strum, CHORD, BOMBO, ARO, CRASH
+from fu_themes import Arr, p, place, drums, strum, CHORD, BOMBO, ARO, CRASH, SHAKER
 
 # A: hymne in E-mineur (16en)
 M_A = ['E5:4 G5:2 A5:2 B5:6 A5:2', 'G5:2 A5:2 G5:2 E5:2 D5:8', 'E5:4 G5:2 A5:2 B5:4 D6:4', 'E6:8 D6:4 B5:4',
@@ -64,8 +64,7 @@ def make(orch, form):
     if orch == 'quena':
         tr += [('quena', 73, 96, 70, 'ds')]
     tr += [('strum', 26, 76, 84, 'ds'), ('pluck', 25, 72, 44, 'ds'), ('bass', 33, 100, 64, 'ds'),
-           ('bombo', 127, 108, 64, 'drum'), ('wind', 123, 40, 64, 'psg'), ('shk', 122, 42, 70, 'psg'),
-           ('arp', 82, 40, 64, 'psg')]
+           ('bombo', 127, 108, 64, 'drum'), ('chaj', 127, 84, 72, 'drum')]   # v2: geen PSG meer (Jordi: minder synths)
     a = Arr('vs_mamallpa_%s_%s' % (orch, form), bpm, tr)
     has = {t[0] for t in tr}
     I, A1 = 0, 6
@@ -78,6 +77,7 @@ def make(orch, form):
         for k, (pos, d, n) in enumerate(parse(text)):
             l = ln if ln is not None else (d * 0.9 if d >= 2 else 0.85)
             v = vel + (8 if pos % 4 == 0 else 0)
+            v += round(4 * math.sin(math.pi * ((bar % 2) * 16 + pos) / 32)) - 2      # v2: frase-boog over 2 maten
             a.n('ira' if k % 2 == 0 else 'arca', bar, pos, l, n, v)
             if toyo:
                 a.n('toyo', bar, pos, l, n - 12, v - 12)
@@ -117,7 +117,7 @@ def make(orch, form):
                     continue
                 a.n('bombo', b, half + pos, 2.5 if nt == BOMBO else 0.75, nt, v - (14 if mode == 'light' else 0))
         for k in range(8):                                   # chajchas
-            a.n('shk', b, k * 2, 0.5, 86, (66 if k % 2 == 0 else 44) - (12 if mode == 'light' else 0))
+            a.n('chaj', b, k * 2, 0.5, SHAKER, (78 if k % 2 == 0 else 56) - (14 if mode == 'light' else 0))
 
     def tremolo(b, spec, lo=64, vel=86):
         for ch, s0, ln in chords_of(spec):
@@ -144,7 +144,6 @@ def make(orch, form):
             for pos, d, n in parse(M_I[i]):
                 if d >= 4:
                     a.n('quena', I + i, pos, d * 0.92, n + 12, 92)
-    a.n('wind', I, 0, 63, 52, 90)
     for k in range(8):                                       # bombo-roffel naar de puls
         a.n('bombo', I + 3, 8 + k, 1.5 if k < 7 else 3, BOMBO, 60 + k * 8)
     for i in range(2):                                       # puls erbij: hoquetus-riff
@@ -186,7 +185,6 @@ def make(orch, form):
             brass_pad(C + i, M_C_CH[i], vel=72)
         if orch == 'quena' and i in (3, 7):                  # quena als echo uit de verte
             a.n('quena', C + i, 4, 10, p('B5') if i == 3 else p('D#6'), 78)
-    a.n('wind', C, 0, 127, 50, 90)
     for k in range(8):
         a.n('bombo', C + 7, 8 + k, 1.5, BOMBO, 56 + k * 9)
 
@@ -218,12 +216,23 @@ def make(orch, form):
         a.vibrato('quena', depth=12, speed=44, min_len=5, delay=3)
     if 'tpt' in has:
         a.vibrato('tpt', depth=8, speed=50, min_len=6, delay=3)
-    order = ['ira', 'arca', 'bass', 'bombo', 'toyo'] + (['quena'] if 'quena' in has else []) + \
+    # v2: natuurlijker: kleine verschillen in sterkte (alle melodische partijen) en in aanzet (arca/toyo/chuli
+    # spelen 0-1 tick na ira, zoals een groep blazers); slagwerk blijft strak (Jordi: ritme uitstekend)
+    rnd = random.Random(1)
+    for part in ('ira', 'arca', 'toyo', 'chuli', 'strum', 'pluck', 'quena'):
+        for ev in a.parts.get(part, []):
+            ev[3] = max(1, min(127, ev[3] + rnd.randint(-5, 5)))
+            if part in ('arca', 'toyo', 'chuli'):
+                d = rnd.randint(0, 1)
+                ev[0] += d
+                ev[1] += d
+    order = ['ira', 'arca', 'bass', 'bombo', 'chaj', 'toyo'] + (['quena'] if 'quena' in has else []) + \
         (['tpt', 'trb', 'tuba'] if 'tpt' in has else []) + ['strum', 'chuli', 'pluck']
     a.build(A1, END, order)
 
 
-SONGS = [(o, f) for o in ('sikuri', 'koper', 'quena') for f in ('b', 'eind')]
+# v2 (18 dec): Jordi koos de sikuri-bezetting; koper en quena vervallen (v1-previews blijven in docs/concept/muziek)
+SONGS = [('sikuri', 'b'), ('sikuri', 'eind')]
 
 if __name__ == '__main__':
     for o, f in SONGS:

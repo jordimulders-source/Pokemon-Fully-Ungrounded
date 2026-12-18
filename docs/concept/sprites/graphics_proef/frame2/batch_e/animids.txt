@@ -1,0 +1,8 @@
+tillegs ANIM_V_SLIDE
+harvestilt ANIM_V_SQUISH_AND_BOUNCE
+stellet ANIM_V_SLIDE
+supernyx ANIM_V_SLIDE
+singulord ANIM_V_SHAKE
+pumakay ANIM_V_SLIDE
+yakuray ANIM_V_SLIDE
+mamallpa ANIM_V_SHAKE

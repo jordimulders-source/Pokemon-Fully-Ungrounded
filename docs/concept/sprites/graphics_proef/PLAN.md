@@ -17,6 +17,8 @@ Overworld: pas na rug (prompt heeft front + rug nodig); voor welke soorten is no
 
 - Jordi (27 nov): "Je kan gifs gaan maken voor designs waarbij dat goed past. Maar weet dat Gemini heel goed is in frame 2 maken dus dat wordt het issue niet" → zwakke script-soorten (+ Muk, Shuppetto) krijgen een Gemini frame 2-prompt in de pakketten.
 
+- Batch E (18 dec): de 8 soorten van na 27 nov (Tillegs, Harvestilt, Stellet, Supernyx, Singulord, Pumakay, Yakuray, Mamallpa) per script in `frame2/batch_e/`; Pumakay is twijfel (alleen staarten). Alle script-soorten hebben nu een frame 2; vel wacht op Jordi.
+
 ## Overworld
 - Jordi, 27 nov: "Voor overworld sprite moet je sowieso de legendaries en de ghost tempel. Rayquaza is vgm ook groter dan een normale sprite dus dat mag je met deze ook doen. De tempel mag zelfs zeer groot, dat men erin zou trappen alsof het een echte poort is naar een gebouw".
 - Jordi: "We gaan toch geen following pokemon doen" → overworldsprites alleen voor wat in de wereld staat (legendaries, tempel, eventuele andere statics); niet voor alle soorten. Rayquaza-OW is 64×64 (gewoon 32×32).

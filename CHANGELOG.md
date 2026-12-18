@@ -4984,3 +4984,14 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1094] - Dubbel welp-icoon opgeruimd
 - Steenjaguar-welp (Chiselcub): oudere `steenmozaiek/icoon_welp/` (r6, 15 dec) verwijderd; `steenmozaiek/icoon/welp/af/` (Jordi's keuze "2.2", gesprek 3) blijft (Jordi: "Rechts uiteraard").
+
+### [v0.0.1095] - Frame 2 per script: batch E (18 dec)
+- Jordi: "Ga werken aan de frame 2 voor alle pokemon waarvan je denkt geen Gemini nodig te hebben". Controle: alle 64 bestaande script-frame 2's (batch A–D, Gumfish, Hexpress) hebben nog exact de huidige front als frame 1. Ontbraken: de 8 soorten die na 27 nov af kwamen; alle 8 per script gedaan.
+- `graphics_proef/frame2/batch_e/` (script `batch_e.py`, `animids.txt`, vel `batch_e_vel.png`, per soort anim_front 64×128 + gif; `raster.py` = front op 10× met coördinaten):
+  - Tillegs: voorvleugel slaat omhoog (achtervleugel niet: draaien kostte zijn binnenlijn), `ANIM_V_SLIDE`.
+  - Harvestilt: lijf zakt 2 px door de knieën, `ANIM_V_SQUISH_AND_BOUNCE`.
+  - Stellet: vliesvleugel slaat omhoog, `ANIM_V_SLIDE`. Supernyx: vleugels omhoog + vonken naar buiten, `ANIM_V_SLIDE`. Singulord: scherven 1 px naar buiten, `ANIM_V_SHAKE`.
+  - Pumakay: alleen de staarten zwiepen (twijfel: viervoeter; een echte pose wordt Gemini), `ANIM_V_SLIDE`.
+  - Yakuray: beide koppen 1 px omhoog, geestenstaart wappert, `ANIM_V_SLIDE`.
+  - Mamallpa: alles boven de rokbanden 2 px omhoog (rek op rij 48; rij 45 gaf strepen onder de hand), `ANIM_V_SHAKE`.
+- Daarmee heeft elke soort die per script kan een frame 2; de rest (G) wacht op de Gemini-pakketten.

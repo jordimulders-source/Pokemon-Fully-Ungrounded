@@ -5017,3 +5017,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Stem van K + dicht tonenpakket (tientallen ontstemde stemmen die naar binnen zwiepen, glansbanden 2–3 en 4–5 kHz, vlak + 0,4 s uitsterven); geen ruis of druppels: `kunturay_p–r.wav`, `kunturay_ronde6_achter_elkaar.wav`, `spectrogrammen_ronde6.png`; uitleg in `docs/concept/KRETEN.md`.
 - `synth.py`: `ensemble`, `banden_boost`. Gehoorde versies ongewijzigd.
 
+### [v0.0.1103] - Kreten: Kunturay ronde 7, stem en pakket in sync + A/B voller (18 dec)
+- Pakket volgt nu toonhoogte en luidheid van de "Ka-whuuuu-huu"-stem (`kunturay_s–u.wav`); A/B-test t vs. nog voller v (`kunturay_ab_t_v.wav`); uitleg in `docs/concept/KRETEN.md`.
+- `synth.py`: `ensemble(..., t_start=)` (inzwiep op een lettergreep). Gehoorde versies ongewijzigd.
+

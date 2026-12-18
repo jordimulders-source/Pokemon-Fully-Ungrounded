@@ -240,7 +240,7 @@ def korrels(n, dicht=120, lo=900, hi=5500, lengte=0.025, seed=1):
 
 
 # ---------- Ronde 6 (18 dec): Lunala-aanpak, dicht tonenpakket ----------
-def ensemble(f, n=24, cents=22, harm_root=None, inzwiep=0.2, seed=1, vorm='saw'):
+def ensemble(f, n=24, cents=22, harm_root=None, inzwiep=0.2, seed=1, vorm='saw', t_start=0.0):
     """n stemmen, elk licht ontstemd, die elk vanaf een lagere toon in hun eigen tempo naar binnen zwiepen
     (de gebogen strepen aan het begin van Lunala). f = verloop (Hz) van het pakket."""
     rng = np.random.default_rng(seed)
@@ -251,7 +251,8 @@ def ensemble(f, n=24, cents=22, harm_root=None, inzwiep=0.2, seed=1, vorm='saw')
         c = rng.uniform(-cents, cents)
         t0 = rng.uniform(0.05, inzwiep) if inzwiep else 1e-3
         start = rng.uniform(0.3, 0.7)
-        glij = np.where(tt < t0, start + (1 - start) * (tt / t0) ** rng.uniform(0.5, 1.5), 1.0)
+        tr = np.maximum(tt - t_start, 0)  # zwiep pas vanaf t_start (bijv. de inzet van een lettergreep)
+        glij = np.where(tr < t0, start + (1 - start) * (tr / t0) ** rng.uniform(0.5, 1.5), 1.0)
         fi = f * 2 ** (c / 1200) * glij
         ph = (np.cumsum(fi) / SR + rng.uniform(0, 1)) % 1.0
         y += (2 * ph - 1) if vorm == 'saw' else np.where(ph < 0.5, 1.0, -1.0)

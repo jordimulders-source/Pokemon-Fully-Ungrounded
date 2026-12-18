@@ -150,3 +150,16 @@ Stem van K ("Ka-whuuuu-huu") + een dicht tonenpakket: 28–48 licht ontstemde st
 | kunturay_r | zelfde aanpak maar mét laag (alternatief) | 44 / 23 / 27 / 7 | 24 |
 
 Lunala: 1 / 9 / 60 / 29, 90 pieken. Spectrogrammen: `spectrogrammen_ronde6.png`. Verschil dat overblijft: bij Lunala lopen de streepjes meer door elkaar (meer spreiding), bij ons zijn het nog nette evenwijdige reeksen.
+
+### Ronde 7 Kunturay: stem en pakket in sync (18 dec)
+Jordi: "Q komt in de buurt, maar het lijken nu net iets teveel twee cries langs elkaar heen, misschien de twee geluiden iets meer in sync?" Daarna: "En probeer toch nog een variant die nog voller is ook", "Als a/b test".
+Oorzaak in Q: het pakket had een eigen toonverloop en een eigen vlakke luidheid. Nu volgt het de stem (octaaf eronder; grondtoon/octaaf/duodecime vallen samen met de tonen van de stem) en zwiept het in bij "whuu".
+
+| Variant | Wat | Pieken |
+|---|---|---|
+| kunturay_s | pakket volgt alleen de toonhoogte van de stem | 48 |
+| kunturay_t | volgt toonhoogte én luidheid per lettergreep (Ka / whuu / huu) | 51 |
+| kunturay_u | als t, pakket sterker dan de stem (smelt meer samen) | 52 |
+| kunturay_v | **A/B met t**: zelfde sync, nog voller (2× stemmen, 2× spreiding, 4e/5e boventoonlaag, iets meer galm) | 68 |
+
+`kunturay_ronde7_achter_elkaar.wav` = s, t, u; `kunturay_ab_t_v.wav` = t, dan v. Spectrogrammen: `spectrogrammen_ronde7.png`.

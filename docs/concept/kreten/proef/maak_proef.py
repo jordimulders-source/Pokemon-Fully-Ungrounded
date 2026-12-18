@@ -301,10 +301,66 @@ def kunturay_q():  # nog dichter en helderder: meer stemmen, sterkere glansbande
 def kunturay_r():  # zelfde aanpak maar mét laag (Lunala heeft weinig laag; dit is het alternatief)
     return kunturay_ronde6(root=105, n=34, glans_b=0.9, pakket_w=1.4, stem_w=0.9, seed=62)
 
+
+# ---------- Kunturay ronde 7 (Jordi 18 dec: "Q komt in de buurt, maar het lijken nu net iets teveel twee cries langs
+# elkaar heen, misschien de twee geluiden iets meer in sync?") ----------
+# Basis = Q. In Q had het pakket een eigen toonverloop en een eigen (vlakke) luidheid. Nu volgt het pakket
+# de stem: zelfde toonverloop (octaaf eronder, met grondtoon/octaaf/duodecime vallen de tonen samen met die
+# van de stem), en/of dezelfde luidheid per lettergreep, en de inzwiep valt op de inzet van "whuu".
+def stem_verloop(schaal=1.35):
+    """Toonhoogte- en luidheidsverloop van de K-stem (zelfde getallen als kunturay_ronde4, zonder vibrato)."""
+    dk, dw, dh, g = 0.16, 1.15, 0.6, np.zeros(int(0.02 * SR))
+    f = np.concatenate([lijn([(0, 300), (1, 340)], dk), np.full(len(g), 340.0),
+                        lijn([(0, 250), (0.22, 430), (0.7, 445), (1, 420)], dw), np.full(len(g), 420.0),
+                        lijn([(0, 400), (0.3, 380), (1, 290)], dh)]) * schaal
+    e = np.concatenate([adsr(dk, 0.005, 0.05, 0.8, 0.05), g,
+                        lijn([(0, 0.0), (0.08, 0.7), (0.25, 1.0), (0.75, 0.9), (1, 0.0)], dw), g,
+                        lijn([(0, 0.0), (0.1, 0.8), (0.4, 0.75), (1, 0.0)], dh)])
+    return f, e
+
+def kunturay_ronde7(toon_sync=True, luid_sync=True, pakket_w=1.3, stem_w=1.0, n=48, glans_b=2.2, hp=1100, seed=61, schaal=1.35,
+                    spreid=1.0, extra=False, galm_mix=0.22):
+    stem = kunturay_ronde4(schaal, 1.3, 0.6, 50, met_galm=False)
+    N = len(stem); d = N / SR
+    fs, es = stem_verloop(schaal)
+    fs = np.pad(fs, (0, max(0, N - len(fs))), mode='edge')[:N]
+    es = np.pad(es, (0, max(0, N - len(es))))[:N]
+    fr = fs * 0.5 if toon_sync else lijn([(0, 330), (0.12, 412), (0.6, 429), (1, 363)], d)
+    t0 = 0.18 if toon_sync else 0.0
+    pk = ensemble(fr, n, 20 * spreid, seed=seed, inzwiep=0.25, t_start=t0) + 0.7 * ensemble(fr * 2, n // 2, 25 * spreid, seed=seed + 1, inzwiep=0.3, t_start=t0) \
+        + 0.5 * ensemble(fr * 3, n // 2, 30 * spreid, seed=seed + 2, inzwiep=0.35, t_start=t0)
+    if extra:  # nog voller: meer boventoonlagen (4e en 5e) met eigen stemmen
+        pk = pk + 0.4 * ensemble(fr * 4, n // 2, 35 * spreid, seed=seed + 3, inzwiep=0.4, t_start=t0) \
+            + 0.3 * ensemble(fr * 5, n // 2, 40 * spreid, seed=seed + 4, inzwiep=0.45, t_start=t0)
+    pk = np.tanh(1.2 * pk)
+    pk = banden_boost(pk, [lijn([(0, 2300), (1, 2800)], d), lijn([(0, 4200), (1, 4800)], d)], q=2.5, sterkte=1.6 * glans_b)
+    pk = lowpass(pk, 6000)
+    pk = pk - lowpass(lowpass(pk, hp), hp)
+    stem = stem - 0.6 * lowpass(stem, hp * 0.5)
+    env = lowpass(es, 25) if luid_sync else lijn([(0, 0), (0.04, 0.8), (0.12, 1.0), (max(0.13, 1 - 0.4 / d), 1.0), (1, 0)], d)
+    r = lambda x: x / (np.sqrt(np.mean(x * x)) + 1e-9)
+    y = stem_w * r(stem) + pakket_w * r(pk * env)
+    return galm(y, mix=galm_mix, lang=0.95, staart=0.45)
+
+def kunturay_s():  # Q, pakket volgt alleen de toonhoogte van de stem
+    return kunturay_ronde7(toon_sync=True, luid_sync=False)
+
+def kunturay_t():  # Q, pakket volgt toonhoogte én luidheid per lettergreep (Ka / whuu / huu)
+    return kunturay_ronde7(toon_sync=True, luid_sync=True)
+
+def kunturay_u():  # als t, maar pakket sterker dan de stem: smelten meer tot één geluid
+    return kunturay_ronde7(toon_sync=True, luid_sync=True, pakket_w=1.7, stem_w=0.8)
+
+def kunturay_v():  # A/B met t: zelfde synchronisatie, maar nog voller (Jordi: "probeer toch nog een variant die nog
+    # voller is ook", "Als a/b test"): 2x zoveel stemmen, 2x meer spreiding (strepen lopen door elkaar zoals bij
+    # Lunala), extra boventoonlagen, iets meer galm
+    return kunturay_ronde7(toon_sync=True, luid_sync=True, n=96, spreid=2.0, extra=True, pakket_w=1.5, galm_mix=0.28)
+
 SOORTEN = {'zapacha': [zapacha_a, zapacha_b, zapacha_c],
            'sputnot': [sputnot_a, sputnot_b, sputnot_c],
            'kunturay': [kunturay_a, kunturay_b, kunturay_c, kunturay_d, kunturay_e, kunturay_f, kunturay_g, kunturay_h, kunturay_i,
-                        kunturay_j, kunturay_k, kunturay_l, kunturay_m, kunturay_n, kunturay_o, kunturay_p, kunturay_q, kunturay_r]}
+                        kunturay_j, kunturay_k, kunturay_l, kunturay_m, kunturay_n, kunturay_o, kunturay_p, kunturay_q, kunturay_r,
+                        kunturay_s, kunturay_t, kunturay_u, kunturay_v]}
 
 if __name__ == '__main__':
     alles = []
@@ -321,6 +377,10 @@ if __name__ == '__main__':
         alles.append(stilte)
     naar_gba.schrijf(f'{UIT}/alles_achter_elkaar.wav', 13379, np.concatenate(alles))
     k2 = [naar_gba.maak(norm(fn()), SR, 13379) for fn in (kunturay_d, kunturay_e, kunturay_f)]
+    k7 = [naar_gba.maak(norm(fn()), SR, 13379) for fn in (kunturay_s, kunturay_t, kunturay_u)]
+    naar_gba.schrijf(f'{UIT}/kunturay_ronde7_achter_elkaar.wav', 13379, np.concatenate([v for y in k7 for v in (y, stilte)]))
+    ab = [naar_gba.maak(norm(fn()), SR, 13379) for fn in (kunturay_t, kunturay_v)]
+    naar_gba.schrijf(f'{UIT}/kunturay_ab_t_v.wav', 13379, np.concatenate([v for y in ab for v in (y, stilte)]))
     k6 = [naar_gba.maak(norm(fn()), SR, 13379) for fn in (kunturay_p, kunturay_q, kunturay_r)]
     naar_gba.schrijf(f'{UIT}/kunturay_ronde6_achter_elkaar.wav', 13379, np.concatenate([v for y in k6 for v in (y, stilte)]))
     k5 = [naar_gba.maak(norm(fn()), SR, 13379) for fn in (kunturay_m, kunturay_n, kunturay_o)]

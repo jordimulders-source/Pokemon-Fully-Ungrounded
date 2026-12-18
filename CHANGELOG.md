@@ -5160,3 +5160,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1132] - Vergelijking regi-animaties (18 dec)
 - Jordi: "Toon ook zo de gifs van alle regis naast elkaar, incl de onze, ter vergelijking". `frame2/legendaries/regis_vergelijk.gif` (script `regis_vergelijk.py`): Regirock, Regice, Registeel, Regigigas, Regieleki, Regidrago met hun engine-animatie en frametabel uit species_info (niet-GBA sprites, zoals onze ROM), naast Regiaqua en Regicosmo (frame 2 uit batch B). Regigigas, Regieleki en Regidrago staan uit in `species_enabled.h`; Regieleki en Regidrago hebben in de expansion maar één frame.
 - `f2lib.py`: animaties `ANIM_CIRCULAR_STRETCH_TWICE`, `ANIM_GROW_VIBRATE`, `ANIM_H_SLIDE_SLOW` toegevoegd.
+
+### [v0.0.1133] - Regiaqua en Regicosmo: creatievere beweging (proef) (18 dec)
+- Jordi: "Akkoord, doen we voor nu nog geen gloed" (regi's) en "Onze regis kan je misschien wel nog iets creatiever de armen bij Aqua en de planeten bij Cosmo laten bewegen". Ook genoteerd: later misschien andere poses voor bestaande Pokémon via Gemini ("nu niet aan de orde").
+- Proeven in `frame2/legendaries/` (script `frame2/batch_b/regis_creatief.py`, frametabel 2x wisselen zoals Regirock/Registeel): Regiaqua met drie armvarianten (`regiaqua_omhoog`, `regiaqua_wervel` (linker arm omhoog, rechter omlaag, mee met de wervel), `regiaqua_binnen`); Regicosmo A: manen 30 graden verder in frame 2 (`regicosmo_30`), B: doorlopende baan rond de planeet (`regicosmo_baan.gif`, eigen code met de manen als losse sprites). Keuze bij Jordi.

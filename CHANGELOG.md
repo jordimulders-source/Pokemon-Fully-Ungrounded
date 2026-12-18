@@ -5207,3 +5207,8 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Getest in echte wilde gevechten met tijdelijke stand-ins (Mew, Machamp, Alakazam, Pikachu, Gengar, Dragonite; Mewtwo voor de rug): alle zes werken. Stand-ins niet gecommit.
 - Pokémon Sprite Visualizer (debug) kent de nieuwe id's.
 - **Nog te doen zodra de soorten in de ROM staan** (Kunturay, Pumakay, Yakuray, Mamallpa, Regicosmo, Hitmonchan regional, Lombre, Regiaqua bestaan nog niet als soort): per soort `.frontAnimId`, `.backAnimId` (Kunturay `BACK_ANIM_FU_KUNTURAY`) en de frametabellen uit `frame2/af/animids.txt` en `frame2/batch_b/animids.txt` (Hitmonchan: `FRAME(0,6) FRAME(1,36) FRAME(0,1)`). Regicosmo's planeet/manen komen uit `regicosmo/af/regicosmo.png`: na een wijziging van die sprite `maak_fx.py` opnieuw draaien.
+### [v0.0.1142] - Battle! Mamallpa: schets v1 in zes varianten (18 dec)
+- Richting met Jordi bepaald (plechtig + mysterieus, later een beetje warm; huayno-puls; zampoña's/sikuri voorop;
+  fluitintro zoals Ho-Oh's thema): `docs/concept/MUZIEK.md` → Battle! Mamallpa.
+- `tools/grounded/mamallpa_theme.py`: songs 618–623 (`MUS_FU_VS_MAMALLPA_{SIKURI,KOPER,QUENA}_{B,EIND}`), voicegroup `fu`.
+  Opgenomen met batchrec: 0 overlopen, piek 94–101. Previews: `docs/concept/muziek/previews/fu_mamallpa_*.mp3`.

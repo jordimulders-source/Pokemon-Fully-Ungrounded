@@ -554,6 +554,12 @@
 #define MUS_FU_BENDE                  615 // Fully Ungrounded: schets: reggaeton-bende (tools/grounded/fu_themes.py)
 #define MUS_FU_SAMBA                  616 // Fully Ungrounded: schets: samba/batucada (tools/grounded/fu_themes.py)
 #define MUS_FU_VS_TRIO                617 // Fully Ungrounded: schets: Battle! legendary trio (Kunturay, Pumakay, Yakuray), folk/power metal (tools/grounded/fu_themes.py)
+#define MUS_FU_VS_MAMALLPA_SIKURI_B   618 // Fully Ungrounded: schets Battle! Mamallpa, alleen zampoña's (sikuri), warm B-deel (tools/grounded/mamallpa_theme.py)
+#define MUS_FU_VS_MAMALLPA_SIKURI_EIND 619 // Fully Ungrounded: schets Battle! Mamallpa, alleen zampoña's (sikuri), warme overgang vóór de loop (tools/grounded/mamallpa_theme.py)
+#define MUS_FU_VS_MAMALLPA_KOPER_B    620 // Fully Ungrounded: schets Battle! Mamallpa, zampoña's + koper, warm B-deel (tools/grounded/mamallpa_theme.py)
+#define MUS_FU_VS_MAMALLPA_KOPER_EIND 621 // Fully Ungrounded: schets Battle! Mamallpa, zampoña's + koper, warme overgang vóór de loop (tools/grounded/mamallpa_theme.py)
+#define MUS_FU_VS_MAMALLPA_QUENA_B    622 // Fully Ungrounded: schets Battle! Mamallpa, zampoña's + quena, warm B-deel (tools/grounded/mamallpa_theme.py)
+#define MUS_FU_VS_MAMALLPA_QUENA_EIND 623 // Fully Ungrounded: schets Battle! Mamallpa, zampoña's + quena, warme overgang vóór de loop (tools/grounded/mamallpa_theme.py)
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

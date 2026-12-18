@@ -93,3 +93,9 @@ Basis = ronde 2 (d → g, e → h, f → i). Voller: laag een octaaf eronder + k
 
 ### Referentie latere gens (18 dec)
 Jordi: "Hmm ben nog niet tevreden. Laat eens wat cries uit de latere gens horen, zodat ik weet wat er mogelijk is. Bij voorkeur een paar langere". `referentie_latere_gens.wav` (`docs/concept/kreten/`): Yveltal, Lunala, Solgaleo, Dialga, Zacian, Koraidon, Miraidon, Eternatus, Calyrex, Corviknight, Talonflame, Decidueye, Cetitan (1,4–4,0 s, uit de repo).
+
+### Waarom de latere kreten voller klinken (18 dec)
+Jordi: "Ja deze zijn echt veel voller dan Kunturay. Denk je dat het ook mogelijk is om dit soort geluiden te maken? Ik neem aan dat dit vergelijkbaar is met ons area zero theme uit ungrounded, samples? Of is het wel echt native gba geluid."
+- Alle kreten zijn samples (8-bit PCM die de GBA afspeelt), net als de Area Zero-aria. Gen 4+ zijn studiogeluiden van DS/Switch, verkleind naar 13.379 Hz. De GBA is dus niet de grens; de bron is dat.
+- Gemeten (gelijktijdige pieken in het spectrum, mediaan per frame): Kunturay g/h 9; Decidueye 18, Eternatus 32, Yveltal 48, Corviknight 74, Lunala 90 (Koraidon 10, maar 76 % energie onder 300 Hz). Onze kreten zijn ook constant luid (92–98 % van de tijd binnen 10 dB van de piek), de echte bewegen meer (47–88 %).
+- Dus voor voller: veel meer lagen tegelijk (ontstemde en niet-harmonische boventonen, ruisbanden), meer dynamiek (aanzwellen, stoten), galm en meer laag.

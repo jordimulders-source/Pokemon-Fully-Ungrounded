@@ -4995,3 +4995,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
   - Yakuray: beide koppen 1 px omhoog, geestenstaart wappert, `ANIM_V_SLIDE`.
   - Mamallpa: alles boven de rokbanden 2 px omhoog (rek op rij 48; rij 45 gaf strepen onder de hand), `ANIM_V_SHAKE`.
 - Daarmee heeft elke soort die per script kan een frame 2; de rest (G) wacht op de Gemini-pakketten.
+
+### [v0.0.1096] - Frame 2 per script goedgekeurd (18 dec)
+- Jordi keurde per animatiesoort één gif ("Als ik 1 soort goed keur is de hele batch goed"; "alle 7 goedgekeurd. Top."): alle script-frame 2's in `graphics_proef/frame2/batch_a`–`batch_e` zijn af (72 soorten), ook de soorten die eerder als zwak golden.
+- Nog zonder frame 2: 60 soorten (categorie G, via Gemini) + Sunperor (alleen een kandidaat uit de proefserie; gaat via de opknapronde).

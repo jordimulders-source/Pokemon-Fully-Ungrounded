@@ -132,3 +132,9 @@ Ronde 5 = K + die vijf dingen (ruisbed, tegenbewegende lijnen, glijder bij "whuu
 | kunturay_o | meer schuivende lagen en tegenbeweging (richting Solgaleo/Yveltal) | 2,34 s | 28 / 21 / 40 / 11 | 30 |
 
 Ter vergelijking K: 16 / 30 / 45 / 10, 22 pieken; Yveltal 20 / 42 / 29 / 8, 48 pieken.
+
+### Terug naar de tekentafel (18 dec)
+Jordi: "Nee dit wordt er niet beter op. Dat druppel geluid past ook niet helemaal. Even terug naar de tekentafel. Het nadeel is dat je met deze cries zeker niet geluiden kan onderscheiden zoals dat met een midi wel kan? Bijv Lunala heeft veel meer dat volle geluid waar ik naar op zoek ben".
+- Klopt: een kreet is één gemengde opname (zoals een mp3), geen losse sporen/noten zoals een midi. Lagen eruit halen kan niet; alleen afleiden uit het spectrum.
+- "Druppel geluid" = de korrels uit ronde 5 (vervallen).
+- Lunala groot bekeken (`lunala_spectrogram_groot.png`): het volle zit niet in ruis maar in **heel veel dicht op elkaar liggende tonen** over het hele spectrum (fijne horizontale streepjes van laag tot hoog), met heldere banden rond 2–3 kHz en 4–5 kHz; een zwiepende glijder aan het begin; ±1,2 s even luid, dan ±0,4 s uitsterven. Ronde 5 ging met het ruisbed dus de verkeerde kant op.

@@ -189,8 +189,106 @@ def write(path, x):
         w.setnchannels(1); w.setsampwidth(1); w.setframerate(SR)
         w.writeframes(q.tobytes())
 
+# ---------- ronde 2: creature-stem (FM), geen ademruis, geen ruisgalm ----------
+def creature(dur, f0, bright, amp, ratio=0.5, growl=0.3, grate=38):
+    """FM-stem: draaggolf + modulator (ratio 0.5 = grommerige onderboon).
+    bright = curve van de modulatie-index: laag = 'oe', hoog = 'a'."""
+    n = int(dur * SR)
+    f = interp(f0, n)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    idx = interp(bright, n)
+    x = np.sin(ph + idx * np.sin(ratio * ph))
+    x += 0.35 * np.sin(2 * ph + 0.6 * idx * np.sin(ratio * ph))      # boventoon
+    x = np.tanh(1.8 * x)                                              # lichte vervorming = 'cry'-randje
+    if growl:
+        x *= 1 - growl * (0.5 + 0.5 * np.sin(2 * np.pi * grate * np.arange(n) / SR))
+    return x / (np.abs(x).max() + 1e-9) * interp(amp, n)
+
+def echo(x, d=0.07, g=0.25, k=3):
+    y = np.concatenate([x, np.zeros(int(d * SR * k))])
+    for i in range(1, k + 1):
+        o = int(d * SR * i)
+        y[o:o + len(x)] += x * g ** i
+    return y
+
+def finish2(x, under=None, mix=0.0):
+    x = x / np.abs(x).max()
+    if under is not None:
+        u = under[:len(x)] if len(under) >= len(x) else np.pad(under, (0, len(x) - len(under)))
+        x = x + mix * u / (np.abs(u).max() + 1e-9)
+    x = echo(x)
+    x = lowpass(x, 4500)
+    fade = int(0.03 * SR)
+    x[-fade:] *= np.linspace(1, 0, fade)
+    return x / np.abs(x).max() * 0.97
+
+def gnome2(f0, heavy):
+    d = 0.4 + 0.2 * heavy
+    out = np.zeros(int((d + 0.05) * SR))
+    v = creature(d, [(0, f0 * 0.8), (0.12, f0 * 1.15), (0.45, f0 * 1.08), (1, f0 * 0.7)],
+                 [(0, 0.3), (0.25, 0.6), (0.55, 2.6), (1, 1.6)],
+                 [(0, 0), (0.05, 1), (0.6, 0.85), (1, 0)], growl=0.25 + 0.2 * heavy)
+    place(out, v, 0.0)
+    if heavy:
+        place(out, 0.45 * creature(d, [(0, f0 * 0.4), (0.12, f0 * 0.57), (1, f0 * 0.35)],
+                                   [(0, 0.5), (1, 1.5)], [(0, 0), (0.08, 1), (1, 0)], ratio=0.5, growl=0.5, grate=30), 0.0)
+    return out
+
+def heyho2(f0):
+    out = np.zeros(int(1.4 * SR))
+    for t in (0.0, 0.17):   # hu, hu
+        place(out, 0.75 * creature(0.13, [(0, f0 * 0.85), (0.3, f0 * 1.05), (1, f0 * 0.9)],
+                                   [(0, 0.3), (1, 0.6)], [(0, 0), (0.1, 1), (0.7, 0.7), (1, 0)], growl=0.3), t)
+    place(out, creature(0.34, [(0, f0 * 1.1), (0.25, f0 * 1.5), (1, f0 * 1.42)],     # hey
+                        [(0, 1.2), (0.3, 3.0), (1, 2.4)], [(0, 0), (0.08, 1), (0.8, 0.9), (1, 0)], growl=0.3), 0.36)
+    place(out, creature(0.5, [(0, f0 * 1.35), (0.2, f0 * 1.25), (1, f0 * 0.78)],      # ho
+                        [(0, 1.0), (1, 0.4)], [(0, 0), (0.06, 1), (0.6, 0.85), (1, 0)], growl=0.35), 0.74)
+    place(out, 0.35 * creature(1.2, [(0, f0 * 0.5), (0.35, f0 * 0.72), (1, f0 * 0.4)],  # zware onderlaag
+                               [(0, 0.5), (1, 1.2)], [(0, 0), (0.05, 1), (0.9, 1), (1, 0)], growl=0.5, grate=28), 0.02)
+    return out
+
+def knock(fr, L=0.06, decay=0.015):
+    n = int(L * SR); t = np.arange(n) / SR
+    f = fr * (1 + 0.6 * np.exp(-t / 0.004))
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / decay) + 0.3 * np.sin(2 * np.pi * 2.7 * fr * t) * np.exp(-t / (decay / 2))
+
+def rock2(n):
+    """Steenblokken: getoonde kloppen (geen ruis), hobbelig ritme."""
+    out = np.zeros(n); t = 0.04
+    while t < n / SR - 0.1:
+        place(out, rng.uniform(0.6, 1) * knock(rng.choice([95, 120, 150, 190])), t)
+        t += rng.choice([0.08, 0.1, 0.14])
+    return out
+
+def grass2(n):
+    """Bladeren: korte zachte ritselstootjes, minder ruis dan r1."""
+    out = np.zeros(n)
+    for t in np.arange(0.05, n / SR - 0.1, 0.11):
+        L = int(0.07 * SR)
+        r = shaped_noise(L, band=(2500, 5500)) * np.hanning(L)
+        place(out, rng.uniform(0.4, 1) * r, t + rng.uniform(0, 0.03))
+    return out
+
+def ice2(n):
+    """IJs: getoonde krakjes en tinkels, een paar kleine knispers."""
+    out = np.zeros(n)
+    for _ in range(int(n / SR * 10)):
+        place(out, rng.uniform(0.3, 0.8) * knock(rng.uniform(1800, 3200), L=0.02, decay=0.003), rng.uniform(0.02, n / SR - 0.05))
+    for t, fr in ((0.37, 2900), (0.76, 2400), (1.05, 3300)):
+        L = int(0.3 * SR); tt = np.arange(L) / SR
+        place(out, 0.6 * (np.sin(2 * np.pi * fr * tt) + 0.4 * np.sin(2 * np.pi * fr * 2.76 * tt)) * np.exp(-tt / 0.07), t)
+    return out
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
+    if outdir.endswith('r2'):
+        write(f'{outdir}/gnomini.wav', finish2(gnome2(230, 0.0)))
+        write(f'{outdir}/gnomad.wav', finish2(gnome2(180, 1.0)))
+        b = heyho2(150); n = len(b)
+        write(f'{outdir}/gnometrotter_rock.wav', finish2(b, rock2(n), 0.45))
+        write(f'{outdir}/gnometrotter_grass.wav', finish2(b, grass2(n), 0.22))
+        write(f'{outdir}/gnometrotter_ice.wav', finish2(b, ice2(n), 0.35))
+        return
     write(f'{outdir}/gnomini.wav', finish(gnome_voice(205, 0.0)))
     write(f'{outdir}/gnomad.wav', finish(gnome_voice(165, 1.0), rev=0.22))
     base = heyho(140)
@@ -200,4 +298,4 @@ def main(outdir):
     write(f'{outdir}/gnometrotter_ice.wav', finish(base, ice_layer(n), 0.5, rev=0.24))
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/gnome')
+    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/gnome/r2')

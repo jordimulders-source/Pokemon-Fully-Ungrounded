@@ -5062,3 +5062,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1108] - Cries Gnome-lijn, ronde 1 (18 dec)
 - Jordi: "Late we cries maken voor de Gnomini lijn." Vijf cries in `docs/concept/cries/gnome/` (Gnomini, Gnomad, Gnometrotter Rock/Grass/Ice), Jordi's woorden en de opbouw in `docs/concept/cries/README.md`.
 - Nieuw: `tools/grounded/fu_cries.py` (cries synthetiseren: harmonischen onder klinkerformanten, gevormde ruis, galm; 8-bit 13379 Hz). Nog niet in de ROM.
+
+### [v0.0.1109] - Cries Gnome-lijn, ronde 2 (18 dec)
+- Jordi over r1: "Ik vind ze een beetje teveel ruis klinkend, plus de stemmen zijn echt mensen stemmen en niet genoeg pokemon cries". r1 naar `cries/gnome/r1/`; r2 in `cries/gnome/r2/`: FM-creature-stem in plaats van klinkerformanten, geen ademruis of ruisgalm, getoonde lagen (steenkloppen, krakjes/tinkels; bladgeritsel korter en zachter).

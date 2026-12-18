@@ -2,8 +2,16 @@
 
 Gemaakt met `tools/grounded/fu_cries.py` (synthese: stem uit harmonischen onder klinkerformanten + gevormde ruis, korte galm). Formaat zoals de latere-gen-cries in de expansion: 8-bit mono 13379 Hz. Nog niet in de ROM (de soorten zitten er nog niet in; komt bij "naam en data").
 
-## Gnome-lijn (`gnome/`, 18 dec, ronde 1)
+## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"
+
+Ronde 1 (`gnome/r1/`): stem met menselijke klinkers, ademruis, ruisgalm.
+
+Jordi over r1: "Ik vind ze een beetje teveel ruis klinkend, plus de stemmen zijn echt mensen stemmen en niet genoeg pokemon cries"
+
+Ronde 2 (`gnome/r2/`): FM-synthese (creature-stem met grommende onderboon, lichte vervorming), geen ademruis, galm = 3 korte echo's; Rock = getoonde steenkloppen, Grass = korte ritselstootjes (zachter), Ice = getoonde krakjes + ijstinkels. Zelfde lettergrepen en toonverloop.
+
+Ronde 1:
 
 | Soort | Bestand | Wat |
 |---|---|---|

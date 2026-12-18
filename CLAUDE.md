@@ -72,7 +72,7 @@ Algemene lessen staan hieronder; de rest is per onderwerp opgesplitst. **Lees he
 | **Overworldsprites bouwen (verplicht volgen)** | **`docs/lessen/OVERWORLD_WERKWIJZE.md`** (Gemini-route) |
 | C-code: gevechten, UI, eigen schermen, scripts | `docs/lessen/CODE.md` |
 | Transities, klasse-intro's, films | `docs/lessen/INTROS.md` |
-| Muziek en samples | `docs/lessen/MUZIEK.md` (+ `tools/grounded/MUZIEK.md`) |
+| Muziek en samples | `docs/lessen/MUZIEK.md` (+ `tools/grounded/MUZIEK.md`); **bovenaan de terugkerende fout: nooit 1 geluid de hele melodie laten bepalen (Jordi, 18 dec)** |
 | Emulatortests, saves | `docs/lessen/TESTEN.md` |
 | Agents, git, merges | `docs/lessen/AGENTS.md` |
 | Trainers, wilde Pokémon, revisies, moves, flags, levelcurve | `docs/lessen/TRAINERS.md` |

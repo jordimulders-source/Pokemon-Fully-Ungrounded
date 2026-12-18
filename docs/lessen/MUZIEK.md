@@ -2,6 +2,8 @@
 
 Lees vóór componeren, samples, muziekagents of muziekmerges (en `tools/grounded/MUZIEK.md`). Opgesplitst uit CLAUDE.md (23 okt); nieuwe lessen hier toevoegen.
 
+- **TERUGKERENDE FOUT, ALTIJD EERST LEZEN (Jordi, 18 dec): "in elk gesprek gaat telkens hetzelfde fout, elke keer als je een nummer genereert laat je 1 stuk geluid de hele melodie bepalen".** Eerder: "de melodie laten bepalen door 1 enkel instrument" (v2), "1 toon teveel" (v3), "gewoon 1 toon met wat instrumentatie erachter, dus nog keihard chiptune" (v4). Een melodie verdubbelen, harmoniseren of van instrument laten wisselen loste het niet op (Realm Trio v1–v5).
+
 - **Muziekagents starten:** geef ze `tools/grounded/MUZIEK_AGENT_BRIEF.md` (werkafspraken, controles; `<scratchpad>` = jouw scratchpad) en Jordi's feedback letterlijk. Samenvoegen: `git merge <commit>`, dan `python3 tools/grounded/merge_music.py`, songs.h/song_table op volgorde, alle `*_samples.py`/`*_theme.py`/`gym_remixes*.py` opnieuw draaien, includes/labels/wav's controleren, `make`.
 - **Muziek in batches controleren** (Jordi): agents leveren lint-schone MIDI's zonder eigen test-ROM; de hoofdsessie neemt ze samen op met `tools/grounded/maptools/batchrec.py` (8 nummers per ROM) en stuurt de previews in één keer.
 - **Muziekspeler: max. 16 sporen per nummer** (`NUM_TRACKS_BGM`, was 10; daarboven speelt niets, zonder foutmelding). De lint controleert het. De BGM-sporen staan in IWRAM; de ruimte kwam vrij door `gRfu` (draadloze adapter, ongebruikt) naar EWRAM te verplaatsen.

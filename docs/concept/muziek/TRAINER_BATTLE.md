@@ -149,3 +149,28 @@ Kleuren als ronde 2: A percussie (conga's, bongó; shaker = PSG-hihat), B Andes 
 Elk instrument een eigen spoor (geen programmawissels). Metingen: 0 overlopen, piek 85–91/127, RMS ±2700 (-V076).
 Hoofdpartijen 0% wegvallende noten; orgel/kleur 3–12% in de volste maten. Volume -V076 (ronde 2: -V086).
 Vanilla tom (117) toegevoegd aan de `fu`-set voor de fills.
+
+## 11. Feedback Jordi op ronde 3 (18 dec) + meting
+"het probleem is nog steeds precies hetzelfde, de hoorn bepaalt de hele melodie en gaat van begin tot eind niet weg"
+- Gemeten (solo-opnames uit de game, `solo_rms.py`): niet de luidheid. Melodie/rest-RMS Emerald 0,82, ronde 3 0,53.
+- Rolkaart `mus_vs_trainer` per maat (loop vanaf maat 10): 10–13 strijkers melodie, hoorn antwoordt; 14–19 trompet
+  melodie, strijkers pad; 20–27 strijkers-duet; 28–35 orgel melodie + PSG-duet als tegenmelodie; 36–43 piano melodie +
+  PSG; **44–57 geen melodie**: pauken-patroon, hoorn aangehouden, PSG-riff; 58–65 hoorn/trompet + PSG; 66–73 orgel.
+  De melodie verhuist elke 4–8 maten naar een ander instrument en het vorige gaat naar de achtergrond (pad); 14 maten
+  zonder melodie. Ronde 3 had trompet + hoorn het hele A- en C-deel op de melodie.
+- Jordi bevestigt de lezing ("ja exact"): de melodie komt en gaat, andere partijen nemen om beurten het voortouw,
+  soms even geen melodie; geen instrument van begin tot eind.
+
+## 12. Ronde 4 (18 dec): van scratch, rond de rolkaart (songs 624–626, zelfde bestand)
+Jordi: "en begin gewoon van scratch he" / "dat werkt beter dan aanpassen". Niets uit ronde 1–3 hergebruikt: D-mineur (Eb
+als bII), 188 bpm, nieuwe melodieën, akkoorden, baslijn en intro. Intro 4 maten (5 s), loop 40 maten (51 s).
+| Maten (loop) | Melodie | Daaronder |
+|---|---|---|
+| A 1–4 | trompet | hoorn antwoordt in de lange noten, strijkers pad, bas in 8en, volle drums + pauken |
+| A 5–8 | strijkers | koperstoten als ritme, orgel |
+| B 9–16 | strijkers (lange noten, F-majeur-kant) | PSG tegenmelodie in 8en, orgel offbeats, hoorn pad, halve tijd |
+| C 17–24 | **geen melodie** | gesyncopeerde basriff, pauken-patroon, koperstoten, PSG-riff vanaf maat 21, snareroffel + strijkersloopje naar D |
+| D 25–32 | PSG-duet (tertsen) | piano comping, strijkers pad |
+| E 33–40 | hoorn (laatste 4 maten trompet een octaaf erboven) | strijkers lopende 8en, orgel |
+Kleuren als eerder: A percussie, B Andes (charango + bombo), C latin rock. Hoofdpartijen 0% wegvallende noten; pauken,
+toms en kleur 2–10% in de volste maten.

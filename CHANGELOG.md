@@ -5333,3 +5333,11 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Gemeten in `mus_vs_trainer`: 5–7 sporen tegelijk actief; bas altijd 8 noten per maat; pauken ±2,5 per maat; PSG als tweede lijn/pad.
 - Ronde 3 (`tools/grounded/fu_trainer_battle.py`, songs 624–626, previews `fu_vs_trainer_*.mp3`): zelfde melodie (nu met meer beweging), nieuw arrangement: melodie trompet + hoorn, tweede melodie strijkers, orgel/piano op momenten, lopende bas, pauken/toms/snare met ghost notes, PSG-arpeggio en -pad; in elke maat ≥ 6 lagen. Elk instrument een eigen spoor. Kleuren A percussie, B Andes, C latin rock.
 - `fu`-set: vanilla tom (117) erbij. Lessen in `docs/lessen/MUZIEK.md` (gelaagde textuur; melodie = meerdere instrumenten).
+
+### [v0.0.1163] - Battle! Trainer ronde 4: van scratch, rond een rolkaart (18 dec)
+Jordi: "en begin gewoon van scratch he" / "dat werkt beter dan aanpassen". `tools/grounded/fu_trainer_battle.py`
+helemaal opnieuw: D-mineur (Eb als bII), 188 bpm, nieuwe melodieën, akkoorden, baslijn en intro (4 maten), loop 40 maten
+(51 s). De melodie verhuist: A trompet (hoorn antwoordt) → strijkers; B strijkers lang + PSG tegenmelodie; C **geen
+melodie** (basriff, pauken, koperstoten, PSG-riff); D PSG-duet + piano; E hoorn, trompet erbij als climax.
+Songs 624–626 (A percussie, B Andes, C latin rock). Metingen: 0 overlopen, piek 79–81/127, RMS ±2200–2650.
+Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TRAINER_BATTLE.md` §12; les in `docs/lessen/MUZIEK.md`.

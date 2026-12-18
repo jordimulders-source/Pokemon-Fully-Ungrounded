@@ -1,75 +1,65 @@
 #!/usr/bin/env python3
-"""Fully Ungrounded: Battle! Trainer, ronde 3 (gelaagd, in drie lichte Latijnse kleuren).
+"""Fully Ungrounded: Battle! Trainer, ronde 4 (van scratch, rond een rolverdeling).
 
-Ronde 1 (salsa) en ronde 2 (één lijn per frase) zijn afgekeurd; alle feedback letterlijk in
-docs/concept/muziek/TRAINER_BATTLE.md §7-9. Kern (Jordi, 18 dec): "in de hoenn battle theme, zijn er de hoorns die 1
-melodie spelen, maar die worden telkens ondersteund door een lekkere percussie, 1 andere melodie op de achtergrond en op
-momenten zelfs keyboards, een baslijn, wat jij doet vanaf 5 seconden is telkens 1 dominante lijn aan geluid [...] dat
-maakt het heel erg budget"; Red/Blue: melodie "die een beetje op en neer gaat"; Johto: "bijna alsof die door een
-keyboard gespeeld is, met meerdere tempowisselingen op de achtergrond".
+Ronde 1-3 zijn afgekeurd; alle feedback letterlijk in docs/concept/muziek/TRAINER_BATTLE.md. Ronde 3: "de hoorn bepaalt
+de hele melodie en gaat van begin tot eind niet weg". Jordi (18 dec): "en begin gewoon van scratch he" / "dat werkt beter
+dan aanpassen": niets uit ronde 1-3 hergebruikt (nieuwe toonsoort, melodieën, akkoorden, baslijn, intro).
 
-Opzet (gemeten in mus_vs_trainer: 5-7 sporen tegelijk actief): in elke maat klinken tegelijk
-  melodie      trompet + hoorn (octaaf lager), zoals de Emerald-melodiesporen; melodie beweegt (opmaten, omspelingen)
-  2e melodie   strijkers: eigen lijn met eigen ritme, beweegt waar de melodie aanhoudt (B: hoorn)
-  keyboards    orgel (A2, A4, C) / piano (B), met per frase een ander ritmepatroon (Johto)
-  bas          8en grondtoon-kwint met naderingsnoten naar het volgende akkoord
-  percussie    kick, snare met ghost notes, pauken als ritme (±2,5 per maat), toms in de fills, crash, hihat (PSG)
-  PSG          arpeggio in 16en + aangehouden akkoordpad (achtergrond, nooit lead)
-E-mineur met bII (F), 192 bpm. Intro 4 maten, A 16, B 8, C 8; loop A-C (40 s).
+Uitgangspunt is de gemeten rolkaart van mus_vs_trainer (TRAINER_BATTLE.md §11): de melodie verhuist tussen instrumenten,
+het vorige instrument wordt begeleiding, en er is een stuk zonder melodie. D-mineur (met Eb als bII), 188 bpm.
+  intro  4 maten  loopje op strijkers + orgel, koperstoten, groove
+  A      8 maten  trompet melodie, hoorn antwoordt (1-4); strijkers nemen over, koper stoot mee (5-8)
+  B      8 maten  F-majeur-kant: strijkers lange melodie, PSG tegenmelodie in 8en, orgel en hoorn begeleiden
+  C      8 maten  geen melodie: basriff + pauken, koperstoten als ritme, PSG-riff, opbouw
+  D      8 maten  PSG-duet melodie (Gen 3-kleur), piano comping, strijkers pad
+  E      8 maten  climax: hoorn melodie, strijkers lopende 8en, trompet erbij in de laatste vier maten
 Kleuren (alleen het spoor 'tint' verschilt):
-  624 MUS_FU_VS_TRAINER_A  percussie (conga's op de offbeats, bongó-opmaten, shaker)
-  625 MUS_FU_VS_TRAINER_B  Andes (zachte charango-slagen op de offbeats, bombo onder de kick)
-  626 MUS_FU_VS_TRAINER_C  latin rock (gedempte gitaarslagen in 8en)
+  624 MUS_FU_VS_TRAINER_A  percussie (conga's, bongó)
+  625 MUS_FU_VS_TRAINER_B  Andes (zachte charango-slagen, bombo)
+  626 MUS_FU_VS_TRAINER_C  latin rock (gedempte gitaar)
 Gebruik: python3 tools/grounded/fu_trainer_battle.py [perc andes rock]"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from fu_themes import Arr, p, place, drums, BAR, S, KICK, SNARE, CRASH, CONGA_S, CONGA_O, BONGO_H, BONGO_L, BOMBO
+from fu_themes import Arr, p, place, drums, BAR, KICK, SNARE, CRASH, CONGA_S, CONGA_O, BONGO_H, BOMBO
 
-STRINGS, HORN, TRUMPET, TROMBONE, ORGAN, PIANO, TOM = 48, 60, 56, 57, 17, 0, 117
+STRINGS, HORN, TRUMPET, ORGAN, PIANO, TOM = 48, 60, 56, 17, 0, 117
 CH = {
-    'Em': (4, (4, 7, 11)), 'F': (5, (5, 9, 0)), 'D': (2, (2, 6, 9)), 'C': (0, (0, 4, 7)), 'B7': (11, (11, 3, 6, 9)),
-    'G': (7, (7, 11, 2)), 'Am': (9, (9, 0, 4)),
+    'Dm': (2, (2, 5, 9)), 'Bb': (10, (10, 2, 5)), 'C': (0, (0, 4, 7)), 'A7': (9, (9, 1, 4, 7)),
+    'Eb': (3, (3, 7, 10)), 'Gm': (7, (7, 10, 2)), 'F': (5, (5, 9, 0)),
 }
+D_MIN = {2, 4, 5, 7, 9, 10, 0, 1, 3}
 
-# ---- melodie (beweegt op en neer: opmaten en omspelingen in de lange noten) ----------------------------------------
-A_MEL = [
-    ['B4:4 E5:4 G5:6 F#5:2', 'A5:6 B5:2 A5:2 G5:2 F5:4', 'E5:6 G5:2 B5:4 A5:2 G5:2', 'F#5:6 E5:2 F#5:2 A5:2 D5:4'],
-    ['E5:4 G5:4 C6:6 B5:2', 'A5:6 G5:2 F#5:4 D5:4', 'G5:6 F#5:2 E5:4 G5:4', 'F#5:6 G5:2 F#5:2 E5:2 D#5:2 B4:2'],
-    ['B4:4 E5:4 G5:6 F#5:2', 'A5:6 B5:2 C6:2 B5:2 A5:4', 'E5:6 G5:2 B5:4 A5:2 G5:2', 'F#5:4 A5:4 D6:6 C6:2'],
-    ['E6:6 D6:2 C6:4 B5:4', 'A5:6 B5:2 C6:4 D6:4', 'D#6:6 C6:2 B5:2 A5:2 F#5:4', 'B5:4 A5:2 G5:2 F#5:4 D#5:4'],
-]
-A_CH = [['Em', 'F', 'Em', 'D'], ['C', 'D', 'Em', 'B7'], ['Em', 'F', 'Em', 'D'], ['C', 'D', 'B7', 'B7']]
-# tweede melodie (strijkers): beweegt waar de melodie aanhoudt, eigen ritme
-A_CNT = [
-    ['E4:2 B3:2 G3:2 B3:2 E4:2 F#4:2 G4:4', 'C4:4 A3:2 C4:2 F4:4 E4:2 C4:2', 'G4:4 E4:4 B3:2 E4:2 G4:4',
-     'A3:2 D4:2 F#4:2 A4:2 G4:2 F#4:2 E4:2 D4:2'],
-    ['G4:2 E4:2 C4:2 E4:2 G4:4 E4:4', 'F#4:2 D4:2 A3:2 D4:2 F#4:4 A4:4', 'B4:4 G4:2 E4:2 B3:4 E4:4',
-     'D#4:2 F#4:2 A4:2 F#4:2 B4:4 A4:4'],
-    ['G4:6 F#4:2 E4:4 B3:4', 'A3:4 C4:4 F4:6 E4:2', 'E4:2 G4:2 B4:2 G4:2 E4:4 G4:4', 'D4:4 F#4:4 A4:6 F#4:2'],
-    ['G4:4 E4:4 C5:4 G4:4', 'F#4:4 A4:4 D5:4 A4:4', 'D#4:2 F#4:2 A4:2 B4:2 D#5:4 B4:4', 'A4:2 F#4:2 D#4:2 B3:2 F#4:4 D#4:4'],
-]
-# keyboards: per frase een ander ritme (16e-posities, lengte) - 'op momenten'
-KEYS_A = {1: [(2, 1.5), (6, 1.5), (10, 1.5), (14, 1.5)],                         # A2: offbeats
-          3: [(0, 2.5), (3, 1.5), (6, 2.5), (10, 1.5), (12, 3.5)]}               # A4: gesyncopeerd
-B_MEL = [['G5:12 E5:2 F#5:2', 'G5:4 F#5:4 D5:8', 'C5:6 D5:2 E5:4 G5:4', 'B4:12 r:4'],
-         ['E5:6 F#5:2 G5:8', 'F#5:4 A5:4 D6:8', 'B5:6 C6:2 B5:4 A5:4', 'F#5:8 D#5:4 B4:4']]
-B_CNT = [['E4:8 G4:8', 'D4:8 B3:8', 'E4:8 C4:8', 'G4:8 B4:4 A4:4'],
-         ['G4:8 C5:8', 'A4:8 F#4:8', 'D#4:8 F#4:8', 'A4:4 B4:4 D#5:4 F#4:4']]
-B_CH = [['C', 'G', 'Am', 'Em'], ['C', 'D', 'B7', 'B7']]
-C_CALL = ['E5:2 r:1 E5:1 G5:2 B5:4 r:6', 'F5:2 r:1 F5:1 A5:2 C6:4 r:6', 'G5:2 r:1 G5:1 B5:2 D6:4 r:6',
-          'A5:2 r:1 A5:1 C6:2 E6:4 r:6']
-C_ANS = ['r:10 B4:2 A4:2 G4:2', 'r:10 C5:2 B4:2 A4:2', 'r:10 D5:2 C5:2 B4:2', 'r:10 E5:2 D5:2 C5:2']
-C_CH = ['Em', 'F', 'G', 'Am', 'Em', 'F', 'B7', 'B7']
+A_CH = ['Dm', 'Bb', 'Gm', 'A7', 'Dm', 'Eb', 'C', 'A7']
+A_MEL = ['D5:3 A4:1 D5:2 F5:2 E5:2 D5:2 A5:4', 'Bb5:6 A5:2 G5:2 F5:2 D5:4',
+         'r:2 G5:2 Bb5:2 D6:4 C6:2 Bb5:2 A5:2', 'A5:8 r:2 C#5:2 E5:2 G5:2',
+         'F5:4 E5:2 D5:2 A5:6 G5:2', 'G5:4 F5:2 Eb5:2 Bb5:6 A5:2',
+         'G5:2 E5:2 C5:2 E5:2 G5:4 C6:4', 'C#6:6 A5:2 E5:4 C#5:4']
+B_CH = ['Bb', 'F', 'C', 'Dm', 'Bb', 'F', 'Gm', 'A7']
+B_MEL = ['D6:8 C6:4 Bb5:4', 'A5:12 F5:4', 'G5:8 A5:4 Bb5:4', 'A5:16',
+         'D6:8 C6:4 D6:4', 'F6:8 E6:4 C6:4', 'D6:6 C6:2 Bb5:4 G5:4', 'A5:8 C#6:8']
+C_CH = ['Dm', 'Dm', 'Bb', 'Bb', 'Gm', 'Gm', 'A7', 'A7']
+D_CH = ['Gm', 'C', 'F', 'Bb', 'Eb', 'Bb', 'A7', 'A7']
+D_MEL = ['G5:2 A5:2 Bb5:4 D6:4 C6:2 Bb5:2', 'C6:2 Bb5:2 A5:2 G5:2 E5:4 C5:4',
+         'F5:2 G5:2 A5:4 C6:4 Bb5:2 A5:2', 'Bb5:6 A5:2 F5:4 D5:4',
+         'G5:2 Bb5:2 Eb6:4 D6:2 C6:2 Bb5:4', 'D6:2 C6:2 Bb5:2 A5:2 F5:4 D5:4',
+         'E5:2 G5:2 A5:2 C#6:2 E6:4 G6:4', 'F6:2 E6:2 D6:2 C#6:2 A5:4 E5:4']
+E_CH = ['Dm', 'Bb', 'C', 'F', 'Gm', 'Eb', 'A7', 'A7']
+E_MEL = ['A4:4 D5:4 F5:6 E5:2', 'D5:4 F5:2 D5:2 Bb4:8', 'C5:4 E5:4 G5:6 F5:2', 'F5:2 E5:2 F5:4 A5:8',
+         'G5:4 F5:2 D5:2 Bb4:4 D5:4', 'Eb5:4 G5:4 Bb5:6 A5:2', 'A5:6 G5:2 E5:4 C#5:4', 'E5:4 F5:2 G5:2 A5:4 C#5:4']
 
-TRACKS = [   # elk instrument een eigen spoor (geen programmawissels: de stemverdeler kent dan de juiste uitklinktijd)
-    ('tpt', TRUMPET, 104, 70, 'ds'), ('horn', HORN, 104, 58, 'ds'), ('str', STRINGS, 96, 40, 'ds'),
-    ('horn2', HORN, 92, 80, 'ds'), ('organ', ORGAN, 76, 88, 'ds'), ('piano', PIANO, 80, 84, 'ds'),
+TRACKS = [   # elk instrument een eigen spoor (geen programmawissels)
+    ('tpt', TRUMPET, 104, 70, 'ds'), ('horn', HORN, 100, 58, 'ds'), ('str', STRINGS, 96, 40, 'ds'),
+    ('str2', STRINGS, 86, 84, 'ds'), ('organ', ORGAN, 72, 88, 'ds'), ('piano', PIANO, 80, 76, 'ds'),
     ('bass', 33, 114, 64, 'ds'), ('kit', 127, 100, 64, 'drum'),
-    ('timp', 47, 96, 60, 'ds'), ('tom', TOM, 90, 70, 'ds'), ('tint', 127, 70, 64, 'drum'),
-    ('sqA', 82, 26, 84, 'psg'), ('sqB', 83, 24, 44, 'psg'), ('hat', 122, 34, 64, 'psg'),
+    ('timp', 47, 96, 60, 'ds'), ('tom', TOM, 88, 70, 'ds'), ('tint', 127, 70, 64, 'drum'),
+    ('sqA', 4, 36, 84, 'psg'), ('sqB', 6, 30, 44, 'psg'), ('hat', 122, 32, 64, 'psg'),
 ]
-ORDER = ['tpt', 'horn', 'str', 'bass', 'kit', 'tom', 'horn2', 'timp', 'piano', 'tint', 'organ']
-LAYERS = ['tpt', 'str', 'horn2', 'organ', 'piano', 'bass', 'kit', 'timp', 'sqA', 'sqB', 'tint']
+ORDER = ['tpt', 'horn', 'str', 'piano', 'organ', 'bass', 'kit', 'timp', 'tom', 'str2', 'tint']
+LAYERS = ['tpt', 'horn', 'str', 'str2', 'organ', 'piano', 'bass', 'kit', 'timp', 'sqA', 'sqB', 'tint']
+
+
+def third_below(n):
+    return n - (3 if (n - 3) % 12 in D_MIN else 4)
 
 
 def build(tint):
@@ -80,174 +70,234 @@ def build(tint):
     if tint == 'andes':
         tracks.append(('tint2', 127, 72, 64, 'drum'))
     name = {'perc': 'vs_trainer_a', 'andes': 'vs_trainer_b', 'rock': 'vs_trainer_c'}[tint]
-    a = Arr(name, 192, tracks)
-    I, A0, B0, C0, END = 0, 4, 20, 28, 36
+    a = Arr(name, 188, tracks)
 
-    def nxt_root(ch_next):
-        return place(CH[ch_next][0], 28)
+    def root(ch, lo=26):
+        return place(CH[ch][0], lo)
+
+    def tones(ch, lo):
+        return sorted(place(t, lo) for t in CH[ch][1][:3])
 
     # ---- ritmesectie -------------------------------------------------------------------------------------------------
-    def bass_a(b, ch, nxt):
-        r = place(CH[ch][0], 28)
-        line = [r, r + 7, r + 12, r + 7, r, r + 7, r + 12, None]
-        tgt = nxt_root(nxt)
-        line[7] = tgt - 1 if tgt - 1 >= 28 and tgt - 1 != r else tgt + 1   # naderingsnoot (halve toon, nooit onder E1)
+    def bass_drive(b, ch, nxt):
+        """8en: grondtoon, octaaf, kwint; laatste 8e nadert het volgende akkoord."""
+        r = root(ch)
+        line = [r, r, r + 12, r, r + 7, r, r + 12 if ch != 'A7' else r + 10, None]
+        t = root(nxt) if nxt else r
+        line[7] = t + 1 if t + 1 != r else r + 7
         for k, n in enumerate(line):
-            a.n('bass', b, k * 2, 1.6, n, 116 if k % 2 == 0 else 100)
+            a.n('bass', b, k * 2, 1.5, n, 118 if k in (0, 4) else 100)
 
-    def bass_b(b, ch, nxt):
-        r = place(CH[ch][0], 28)
-        for k, (pos, n) in enumerate(((0, r), (4, r + 7), (6, r + 12), (8, r + 7), (12, r + 10 if ch == 'B7' else r + 12),
-                                      (14, nxt_root(nxt) - 1 if nxt_root(nxt) > 28 else nxt_root(nxt) + 1))):
-            a.n('bass', b, pos, 1.8 if pos % 4 else 3, n, 108)
+    def bass_half(b, ch, nxt):
+        r = root(ch)
+        t = root(nxt) if nxt else r
+        for pos, n, ln in ((0, r, 5), (6, r + 7, 1.6), (8, r + 12, 3.6), (12, r + 7, 1.6),
+                           (14, t - 1 if t - 1 >= 26 else t + 2, 1.6)):
+            a.n('bass', b, pos, ln, n, 108)
 
-    def drums_a(b, ch, i, fill=False, crash=False):
-        drums(a, 'kit', b, [(0, 118), (6, 92), (8, 112), (11, 80)], KICK, ln=1)
-        drums(a, 'kit', b, [(4, 110), (12, 112)], SNARE)
-        drums(a, 'kit', b, [(7, 40), (15, 44)] if not fill else [], SNARE)      # ghost notes
-        r = place(CH[ch][0], 40)
-        for pos, iv, v in ((0, 0, 112), (6, 7, 92), (10, 0, 96)) if i % 2 == 0 else ((0, 0, 112), (8, 7, 100)):
-            a.n('timp', b, pos, 1, r + iv - (12 if r + iv > 52 else 0), v)
-        if fill:                                                            # tom-fill + snare-roffel
-            for k, (pos, n) in enumerate(((8, 55), (9, 52), (10, 50), (11, 47))):
-                a.n('tom', b, pos, 0.9, n, 104 + k * 4)
-            drums(a, 'kit', b, [(12, 96), (13, 104), (14, 112), (15, 120)], SNARE)
+    def bass_riff(b, ch, k):
+        """Stuk C: gesyncopeerde riff (de motor van het melodieloze stuk)."""
+        r = root(ch)
+        pat = [(0, 0), (2, 0), (3, 12), (5, 0), (6, 10), (8, 0), (10, 0), (11, 12), (13, 7), (14, 5 if k % 2 else 3)]
+        for pos, iv in pat:
+            a.n('bass', b, pos, 1.2 if pos % 2 else 1.6, r + iv, 116 if pos in (0, 8) else 98)
+
+    def drums_drive(b, fill=False, crash=False):
+        drums(a, 'kit', b, [(0, 118), (3, 84), (8, 110), (10, 90)], KICK, ln=1)
+        drums(a, 'kit', b, [(4, 112), (12, 112)], SNARE)
+        if not fill:
+            drums(a, 'kit', b, [(9, 38), (15, 46)], SNARE)
+        else:
+            for k, (pos, n) in enumerate(((8, 57), (10, 53), (11, 50), (12, 47))):
+                a.n('tom', b, pos, 0.9, n, 100 + k * 5)
+            drums(a, 'kit', b, [(13, 100), (14, 110), (15, 120)], SNARE)
         if crash:
             a.n('kit', b, 0, 2, CRASH, 96)
-        for k in range(8):                                                  # hihat/shaker op PSG-ruis
-            a.n('hat', b, k * 2 + 1, 0.5, 88, 56)
+        for k in range(8):
+            a.n('hat', b, k * 2 + 1, 0.5, 88, 54 if k % 2 else 44)
 
-    def drums_b(b, ch, fill=False):
-        drums(a, 'kit', b, [(0, 108), (10, 90)], KICK, ln=1)
-        drums(a, 'kit', b, [(8, 102)], SNARE)
-        drums(a, 'kit', b, [(3, 36), (7, 40), (14, 42)], SNARE)
-        a.n('timp', b, 0, 1, place(CH[ch][0], 40) - (12 if place(CH[ch][0], 40) > 52 else 0), 100)
+    def drums_half(b, fill=False):
+        drums(a, 'kit', b, [(0, 108), (6, 80), (10, 88)], KICK, ln=1)
+        drums(a, 'kit', b, [(8, 104)], SNARE)
+        drums(a, 'kit', b, [(14, 38)], SNARE)
         if fill:
-            for k, (pos, n) in enumerate(((12, 55), (13, 52), (14, 50), (15, 47))):
-                a.n('tom', b, pos, 0.9, n, 100 + k * 5)
-        if True:
-            for k in range(4):
-                a.n('hat', b, k * 4 + 2, 0.5, 88, 50)
+            for k, (pos, n) in enumerate(((12, 57), (13, 53), (14, 50), (15, 47))):
+                a.n('tom', b, pos, 0.9, n, 98 + k * 6)
+        for k in range(4):
+            a.n('hat', b, k * 4 + 2, 0.5, 88, 48)
+
+    def timp(b, ch, pat=((0, 0, 112), (8, 7, 96))):
+        r = root(ch, 38)
+        r = r - 12 if r > 49 else r
+        for pos, iv, v in pat:
+            a.n('timp', b, pos, 1, r + iv, v)
 
     def tint_bar(b, ch, mode):
         if tint == 'perc':
-            hits = [(6, CONGA_O, 92), (14, CONGA_O, 86), (11, BONGO_H, 60), (15, BONGO_L, 64)] if mode == 'A' \
-                else [(6, CONGA_S, 66), (14, CONGA_O, 70)]
+            hits = [(2, CONGA_S, 70), (6, CONGA_O, 90), (10, CONGA_S, 66), (14, CONGA_O, 84), (15, BONGO_H, 58)] \
+                if mode == 'A' else [(6, CONGA_O, 72), (14, CONGA_O, 66)]
             for pos, n, v in hits:
                 a.n('tint', b, pos, 0.75, n, v)
         elif tint == 'andes':
-            root = place(CH[ch][0], 57)
-            for pos in ((2, 6, 10, 14) if mode == 'A' else (6,)):
-                a.n('tint', b, pos, 0.8, root, 92)
+            r = place(CH[ch][0], 57)
+            for pos in ((2, 6, 10, 14) if mode == 'A' else (6, 14)):
+                a.n('tint', b, pos, 0.8, r, 90)
             if mode == 'A':
-                drums(a, 'tint2', b, [(0, 104)], BOMBO, ln=1)
+                drums(a, 'tint2', b, [(0, 104), (10, 80)], BOMBO, ln=1)
         elif tint == 'rock':
-            root = place(CH[ch][0], 52)
+            r = place(CH[ch][0], 50)
             step = 2 if mode == 'A' else 8
             for k in range(16 // step):
-                a.n('tint', b, k * step, 1.1 if mode == 'A' else 2, root, 96 if k % 2 == 0 else 80)
+                a.n('tint', b, k * step, 1.1 if mode == 'A' else 2, r, 96 if k % 2 == 0 else 78)
 
-    def pads(b, ch, arp_oct=0, arp_vel=68, pad=True):
-        tones = sorted(place(t, 64) for t in CH[ch][1][:3])
-        for j in range(16):
-            a.n('sqA', b, j, 0.7, tones[[0, 1, 2, 1][j % 4]] + 12 * arp_oct, arp_vel if j % 4 == 0 else arp_vel - 14)
-        if pad:
-            for half in (0, 8):
-                a.n('sqB', b, half, 7.6, place(CH[ch][1][1], 67), 76)
+    def pad(b, ch, part='str', part2='str2', vel=70, lo=60):
+        t = tones(ch, lo)
+        a.n(part, b, 0, 15.4, t[1], vel)
+        if part2:
+            a.n(part2, b, 0, 15.4, t[2], vel - 6)
 
-    def keys(b, ch, pattern, vel=84, inst_low=60, part='organ'):
-        tones = sorted(place(t, inst_low) for t in CH[ch][1][:3])
-        for pos, ln in pattern:
-            for n in tones[1:]:                                              # twee noten (terts + kwint/grondtoon)
+    def comp(b, ch, part, pat, vel=80, lo=60):
+        t = tones(ch, lo)
+        for pos, ln in pat:
+            for n in t[1:]:
                 a.n(part, b, pos, ln, n, vel)
 
-    # ---- intro: chromatische loop op strijkers + orgel, paukenroffel, dan stoten met de hele band ----------------
-    for j in range(16):
-        a.n('str', I, j, 0.9, p('B5') - j, 100 + j)
-        a.n('organ', I, j, 0.9, p('B4') - j, 84)
-        a.n('timp', I, j, 0.9, p('E2') + 12, 64 + j * 3)
-    a.n('kit', I, 0, 2, CRASH, 100)
-    for j, nm in enumerate(['E4', 'G4', 'B4', 'E5', 'F5', 'E5', 'B4', 'G4', 'F4', 'A4', 'C5', 'F5', 'G5', 'F5', 'E5', 'D#5']):
-        a.n('str', I + 1, j, 0.9, p(nm), 104)
-        a.n('sqA', I + 1, j, 0.7, p(nm) + 12, 70)
-    for k, (pos, n) in enumerate(((8, 55), (10, 52), (12, 50), (14, 47))):
-        a.n('tom', I + 1, pos, 1.5, n, 104 + k * 5)
-    drums(a, 'kit', I + 1, [(12, 84), (13, 96), (14, 106), (15, 118)], SNARE)
-    for b in (I + 2, I + 3):
-        for pos, nm in ((0, 'E'), (3, 'E'), (6, 'E'), (10, 'F'), (12, 'E')):
-            n = place(p(nm + '4') % 12, 64)
-            a.n('tpt', b, pos, 1.4, n + 12, 112)
-            a.n('horn', b, pos, 1.4, n, 108)
-            a.n('organ', b, pos, 1.4, n - 5 if nm == 'E' else n - 4, 90)
-        bass_a(b, 'Em', 'Em')
-        drums_a(b, 'Em', b, fill=(b == I + 3), crash=(b == I + 2))
-        pads(b, 'Em')
-        tint_bar(b, 'Em', 'A')
+    def stabs(b, ch, pat, vel=96):
+        """Korte koperstoten (ritme, geen melodie)."""
+        t = tones(ch, 62)
+        for pos in pat:
+            a.n('tpt', b, pos, 1.2, t[2], vel)
+            a.n('horn', b, pos, 1.2, t[0], vel - 6)
 
-    # ---- A: melodie trompet + hoorn, strijkers tweede melodie, orgel op momenten ---------------------------------
-    flat = [(ph, i) for ph in range(4) for i in range(4)]
-    for k, (ph, i) in enumerate(flat):
-        b = A0 + k
-        ch = A_CH[ph][i]
-        nxt = A_CH[flat[(k + 1) % 16][0]][flat[(k + 1) % 16][1]]
-        ev = a.line('tpt', b, A_MEL[ph][i], vel=112, legato=0.9)
-        a.copy_to('horn', ev, -12, -4)
-        a.line('str', b, A_CNT[ph][i], vel=100 if ph != 3 else 106, legato=0.9)
-        bass_a(b, ch, nxt)
-        drums_a(b, ch, i, fill=(i == 3), crash=(i == 0))
-        pads(b, ch, arp_oct=1 if ph == 3 else 0, pad=ph != 1)
+    # ---- intro ---------------------------------------------------------------------------------------------------
+    run = ['D6', 'C#6', 'Bb5', 'A5', 'G5', 'F5', 'E5', 'D5', 'C#5', 'D5', 'E5', 'F5', 'G5', 'A5', 'Bb5', 'C#6']
+    for j, nm in enumerate(run):
+        a.n('str', 0, j, 0.9, p(nm), 98 + j)
+        if j % 2 == 0:
+            a.n('organ', 0, j, 0.9, p(nm) - 12, 80)
+        a.n('timp', 0, j, 0.9, p('A1'), 60 + j * 3)
+    a.n('kit', 0, 0, 2, CRASH, 100)
+    for part, sh, v in (('tpt', 0, 114), ('horn', -12, 108), ('str', 12, 100)):
+        a.line(part, 1, 'D5:2 D5:2 D5:2 r:2 F5:2 E5:1 Eb5:1 D5:4', vel=v, shift=sh, legato=0.7)
+    for pos in (0, 2, 4, 12):
+        a.n('timp', 1, pos, 1, p('D2'), 112)
+    drums(a, 'kit', 1, [(0, 116), (2, 110), (4, 116), (12, 116)], KICK, ln=1)
+    a.n('kit', 1, 12, 2, CRASH, 96)
+    for b in (2, 3):
+        bass_drive(b, 'Dm', 'Dm')
+        drums_drive(b, fill=(b == 3))
+        timp(b, 'Dm')
+        comp(b, 'Dm', 'organ', ((2, 1), (6, 1), (10, 1), (14, 1)), vel=76)
+        tint_bar(b, 'Dm', 'A')
+    stabs(2, 'Bb', (12,)); stabs(2, 'C', (14,)); stabs(3, 'Dm', (0, 3, 6))
+
+    # ---- loop ----------------------------------------------------------------------------------------------------
+    A0, B0, C0, D0, E0, END = 4, 12, 20, 28, 36, 44
+    chords = A_CH + B_CH + C_CH + D_CH + E_CH
+    def nxt(b):
+        return chords[(b - A0 + 1) % len(chords)]
+    roles = {}
+
+    # A: trompet melodie, hoorn antwoordt; daarna strijkers melodie, koper stoot mee
+    for k in range(8):
+        b, ch = A0 + k, A_CH[k]
+        if k < 4:
+            a.line('tpt', b, A_MEL[k], vel=112, legato=0.88)
+            if k % 2 == 1:                                     # hoorn antwoordt in de lange noten
+                t = tones(ch, 55)
+                for pos, n in ((8, t[0]), (10, t[1]), (12, t[2])):
+                    a.n('horn', b, pos, 1.8 if pos < 12 else 3.4, n, 98)
+            pad(b, ch, vel=64)
+            roles[b] = 'trompet melodie, hoorn antwoordt, strijkers pad'
+        else:
+            a.line('str', b, A_MEL[k], vel=112, legato=0.92)
+            stabs(b, ch, (6, 14), vel=88)
+            comp(b, ch, 'organ', ((0, 7.4), (8, 7.4)), vel=64, lo=55)
+            roles[b] = 'strijkers melodie, koperstoten, orgel'
+        bass_drive(b, ch, nxt(b)); drums_drive(b, fill=(k % 4 == 3), crash=(k % 4 == 0)); timp(b, ch)
         tint_bar(b, ch, 'A')
-        if ph in KEYS_A and i != 3:                                         # niet in de fill-maat (toms)
-            keys(b, ch, KEYS_A[ph], vel=86)
-    # ---- B: strijkers op de melodie, hoorn tweede melodie, piano-arpeggio (keyboard), halve-tijd-drums ---------------
-    bflat = [(ph, i) for ph in range(2) for i in range(4)]
-    for k, (ph, i) in enumerate(bflat):
-        b = B0 + k
-        ch = B_CH[ph][i]
-        nxt = B_CH[bflat[k + 1][0]][bflat[k + 1][1]] if k < 7 else 'Em'
-        ev = a.line('str', b, B_MEL[ph][i], vel=110, legato=0.95)
 
-        a.line('horn2', b, B_CNT[ph][i], vel=96, legato=0.95)
-        tones = sorted(place(t, 60) for t in CH[ch][1][:3])
-        figure = [tones[0], tones[1], tones[2], tones[1] + 12 - 12, tones[2], tones[1], tones[0] + 12, tones[2]]
-        for j, n in enumerate(figure):                                       # piano: 8en-arpeggio, in B2 16en
-            a.n('piano', b, j * 2, 0.9, n, 80)
-        bass_b(b, ch, nxt)
-        drums_b(b, ch, fill=(k == 7))
-        if ph == 1:
-            pads(b, ch, arp_vel=56)
+    # B: majeur-kant, halve tijd: strijkers lange melodie, PSG tegenmelodie in 8en, orgel offbeats, hoorn pad
+    for k in range(8):
+        b, ch = B0 + k, B_CH[k]
+        a.line('str', b, B_MEL[k], vel=108, legato=0.95)
+        t = tones(ch, 67)
+        cm = [t[0], t[1], t[2], t[1], t[0] + 12, t[2], t[1], t[0]] if k % 2 == 0 else \
+             [t[2], t[1], t[0], t[1], t[2], t[0] + 12, t[1] + 12, t[0] + 12]
+        for j, n in enumerate(cm):
+            a.n('sqA', b, j * 2, 1.6, n, 70 if j % 2 == 0 else 60)
+        comp(b, ch, 'organ', ((2, 1), (6, 1), (10, 1), (14, 1)), vel=70)
+        pad(b, ch, part='horn', part2=None, vel=66, lo=50)
+        bass_half(b, ch, nxt(b)); drums_half(b, fill=(k == 7))
+        if k % 2 == 0:
+            timp(b, ch, ((0, 0, 104),))
         tint_bar(b, ch, 'B')
-    # ---- C: koper vraagt, strijkers + orgel antwoorden, alles loopt door, opbouw -----------------------------------
-    for i in range(8):
-        b = C0 + i
-        ch = C_CH[i]
-        nxt = C_CH[i + 1] if i < 7 else 'Em'
-        if i < 6:
-            call = a.line('tpt', b, C_CALL[i % 4], vel=114)
-            a.copy_to('horn', call, -12, -4)
-            ans = a.line('str', b, C_ANS[i % 4], vel=106)
-            if i != 3:
-                keys(b, ch, [(0, 1.5), (3, 1.5), (6, 1.5)], vel=88)
-            a.copy_to('organ', ans, 0, -14)
-        bass_a(b, ch, nxt)
-        drums_a(b, ch, i, fill=(i in (3, 7)), crash=(i in (0, 4)))
-        pads(b, ch, arp_oct=1 if i >= 4 else 0)
+        roles[b] = 'strijkers melodie, PSG tegenmelodie, orgel, hoorn pad'
+
+    # C: geen melodie: basriff, pauken, koperstoten als ritme, PSG-riff vanaf maat 5, opbouw
+    for k in range(8):
+        b, ch = C0 + k, C_CH[k]
+        bass_riff(b, ch, k)
+        timp(b, ch, ((0, 0, 112), (3, 0, 90), (6, 7, 96), (8, 0, 108), (11, 0, 88), (14, 7, 100)))
+        stabs(b, ch, (0, 3, 6) if k % 2 == 0 else (14,), vel=94)
+        a.n('organ', b, 0, 15.4, tones(ch, 50)[2], 62)
+        if k >= 4:
+            t = tones(ch, 62)
+            for j in range(16):
+                a.n('sqA', b, j, 0.6, [t[0], t[2], t[0] + 12, t[2]][j % 4], 74 if j % 4 == 0 else 58)
+        if k >= 2:
+            a.n('str2', b, 0, 15.4, tones(ch, 55)[1], 60 + k * 3)
+        drums(a, 'kit', b, [(0, 112), (8, 104)], KICK, ln=1)
+        drums(a, 'kit', b, [(12, 100)] if k < 4 else [(4, 100), (12, 106)], SNARE)
+        for j in range(8 if k >= 4 else 4):
+            a.n('hat', b, j * (2 if k >= 4 else 4) + (1 if k >= 4 else 2), 0.5, 88, 50)
+        tint_bar(b, ch, 'B' if k < 4 else 'A')
+        roles[b] = 'geen melodie: basriff, pauken, koperstoten' + (', PSG-riff' if k >= 4 else '')
+    a.n('kit', C0, 0, 2, CRASH, 100)
+    drums(a, 'kit', C0 + 7, [(8, 88), (9, 94), (10, 100), (11, 106), (12, 110), (13, 114), (14, 118), (15, 124)], SNARE)
+    for j, nm in enumerate(['A4', 'Bb4', 'B4', 'C5', 'C#5', 'D5', 'D#5', 'E5']):
+        a.n('str', C0 + 7, j * 2, 1.8, p(nm), 96 + j * 3)
+
+    # D: PSG-duet melodie, piano comping, strijkers pad
+    for k in range(8):
+        b, ch = D0 + k, D_CH[k]
+        ev = a.line('sqA', b, D_MEL[k], vel=80, legato=0.85)
+        for s, e, n, v in ev:
+            a.parts['sqB'].append([s, e, third_below(n), v - 8])
+        comp(b, ch, 'piano', ((0, 1), (6, 1), (10, 1)), vel=86, lo=58)
+        pad(b, ch, part2=None, vel=62, lo=55)
+        bass_drive(b, ch, nxt(b)); drums_drive(b, fill=(k % 4 == 3), crash=(k == 0)); timp(b, ch)
         tint_bar(b, ch, 'A')
-    run_up = ['B3', 'C4', 'C#4', 'D4', 'D#4', 'E4', 'F4', 'F#4', 'G4', 'G#4', 'A4', 'A#4', 'B4', 'C5', 'C#5', 'D#5']
-    for j, nm in enumerate(run_up):
-        a.n('tpt', C0 + 6 + j // 8, (j % 8) * 2, 1.8, p(nm) + 12, 100 + j)
-        a.n('horn', C0 + 6 + j // 8, (j % 8) * 2, 1.8, p(nm), 96 + j)
-        a.n('str', C0 + 6 + j // 8, (j % 8) * 2, 1.8, p(nm) - 5, 90 + j)
+        roles[b] = 'PSG-duet melodie, piano, strijkers pad'
+
+    # E: climax: hoorn melodie, strijkers lopende 8en; trompet erbij (octaaf boven) in de laatste vier maten
+    for k in range(8):
+        b, ch = E0 + k, E_CH[k]
+        ev = a.line('horn', b, E_MEL[k], vel=112, legato=0.9)
+        if k >= 4:
+            a.copy_to('tpt', ev, shift=12, vel=-4)
+        t = tones(ch, 62)
+        run8 = [t[0], t[1], t[2], t[0] + 12, t[2], t[1], t[0], t[1]] if k % 2 == 0 else \
+               [t[2], t[0] + 12, t[1] + 12, t[0] + 12, t[2], t[1], t[2], t[0] + 12]
+        for j, n in enumerate(run8):
+            a.n('str', b, j * 2, 1.6, n, 84 if j % 2 == 0 else 72)
+        if k < 4:
+            comp(b, ch, 'organ', ((2, 1), (6, 1), (10, 1), (14, 1)), vel=68)
+        bass_drive(b, ch, nxt(b)); drums_drive(b, fill=(k % 4 == 3), crash=(k % 4 == 0)); timp(b, ch)
+        tint_bar(b, ch, 'A')
+        roles[b] = 'hoorn melodie, strijkers lopende 8en' + (' + trompet' if k >= 4 else ', orgel')
 
     order = ORDER[:-1] + (['tint2'] if tint == 'andes' else []) + ORDER[-1:]
     a.build(A0, END, order)
-    # controle: aantal tegelijk actieve lagen per maat (Jordi: nooit één dominante lijn met wat percussie)
+    for b in range(A0, END):
+        if b == A0 or roles.get(b) != roles.get(b - 1):
+            print('  maat %2d: %s' % (b, roles.get(b)))
     low = []
     for b in range(A0, END):
         act = [l for l in LAYERS if any(b * BAR <= e[0] < (b + 1) * BAR for e in a.parts.get(l, []))]
-        if len(act) < 6:
+        if len(act) < 5:
             low.append((b, len(act)))
-    print('  maten met < 6 actieve lagen:', low or 'geen')
+    print('  maten met < 5 actieve lagen:', low or 'geen')
 
 
 SONGS = {'perc': lambda: build('perc'), 'andes': lambda: build('andes'), 'rock': lambda: build('rock')}

@@ -293,7 +293,7 @@ def altiplano():
     I, A1, A2, B, A3, END = 0, 4, 12, 20, 28, 36
 
     # intro: wind, bas-drone, quena solo (rubato-achtig: lange noten met vibrato), charango-opmaat
-    a.line('quena', I, 'r:4 E5:12 D5:4 E5:4 G5:8 A5:12 G5:2 E5:2 D5:6 C5:2 A4:8', vel=96, legato=0.95)
+    a.line('quena', I, 'r:4 E5:12 D5:4 E5:4 G5:8 A5:12 G5:2 E5:2 D5:6 C5:2 A4:8', vel=96)
     for k in range(4):
         a.n('bass', I + k, 0, 15, p('A1'), 84)
     strum(a, 'strum', I + 3, 'Am', [(12, 2, 96), (14, 1, 76), (15, 1, 88)])
@@ -527,7 +527,7 @@ def lapaz():
     for b in range(4):
         for k in range(16):
             a.n('pluck', I + b, k, 0.8, p(up[k % 8]) + (0, 0, -2, 2)[b] * 0 + ((-7) if b == 2 else 0), 92 if k % 4 == 0 else 72)
-    a.line('quena', I, 'D6:16 C6:8 B5:8 A5:16 F#5:12 r:4', vel=92, legato=0.95)
+    a.line('quena', I, 'D6:16 C6:8 B5:8 A5:16 F#5:12 r:4', vel=92)
     for b in range(4):
         a.n('tuba', I + b, 0, 12, p(('G2', 'G2', 'C2', 'D2')[b]), 96)
     for k, (pos, v) in enumerate(((0, 80), (4, 84), (8, 88), (12, 92), (14, 100), (15, 110))):
@@ -800,8 +800,8 @@ def fourth_below(text):
 def trio():
     bpm = 160
     a = Arr('vs_trio', bpm, [
-        ('lead', 29, 112, 64, 'ds'), ('zamp', 75, 100, 34, 'ds'), ('zamp2', 75, 96, 94, 'ds'),
-        ('strum', 26, 88, 52, 'ds'), ('rl', 31, 96, 40, 'ds'), ('bass', 33, 108, 64, 'ds'),
+        ('lead', 29, 112, 56, 'ds'), ('lead2', 29, 96, 76, 'ds'), ('zamp', 75, 100, 34, 'ds'), ('zamp2', 75, 96, 94, 'ds'),
+        ('strum', 26, 84, 52, 'ds'), ('rl', 31, 96, 36, 'ds'), ('rh', 30, 84, 92, 'ds'), ('bass', 33, 108, 64, 'ds'),
         ('kick', 127, 100, 64, 'drum'), ('snare', 127, 96, 64, 'drum'), ('bombo', 127, 110, 58, 'drum'),
         ('crash', 127, 80, 64, 'drum'), ('chaj', 122, 46, 80, 'psg'), ('wind', 123, 44, 64, 'psg')])
     I, H, H2, END = 0, 8, 16, 20
@@ -851,24 +851,66 @@ def trio():
     drums(a, 'snare', I + 7, [(k, 64 + k * 6) for k in range(8, 16)], ROCK_SNARE)
     drums(a, 'bombo', I + 7, [(8, 110), (10, 112), (12, 116), (14, 120)], BOMBO, ln=2)
     a.line('lead', I + 7, 'r:8 D5:1 B4:1 A4:1 G4:1 E4:1 D4:1 E4:1 G4:1', vel=110)
-    # ---- 8-15: hoofdmelodie op de gitaar, zampoña's antwoorden in de rusten; 16-19: herhaling, zampoña's in kwarten
-    #      als lange tonen eronder (sikuri-akkoorden), geen verdubbeling van de gitaar ----
-    for i in range(8):
-        a.line('lead', H + i, TR_HOOK[i], vel=114, shift=-12)
-        huayno(H + i, TR_HOOK_CH[i])
-    a.line('zamp', H + 7, 'r:8 B5:2 A5:1 G5:1 E5:2 D5:1 E5:1', vel=102)    # antwoord in de lange slottoon
-    a.line('zamp2', H + 7, 'r:8 F#5:2 E5:1 D5:1 B4:2 A4:1 B4:1', vel=90)
-    a.line('zamp', H + 3, 'r:12 B5:1 A5:1 G5:1 A5:1', vel=96)
-    PADS = ['B5:16', 'A5:8 B5:8', 'D6:16', 'A5:8 B5:8']
-    for i in range(4):
-        a.line('lead', H2 + i, TR_HOOK[i], vel=116, shift=-12)
-        huayno(H2 + i, TR_HOOK_CH[i])
-        a.line('zamp', H2 + i, PADS[i], vel=80, legato=0.95)
-        a.line('zamp2', H2 + i, fourth_below(PADS[i]), vel=72, legato=0.95)
+    # ---- v3 (Jordi over v2: de melodie wordt "bepaald door 1 enkel instrument [...] een gitaar achtige synth die
+    #      daardoor helemaal niet meer als gitaar klinkt, waardoor het teveel chiptune is en niet goed een muzikaal
+    #      nummer, de intro tot aan 12 seconden vind ik wel vet"): intro (maat 0-7) ongewijzigd. Vanaf maat 8 een band:
+    #      melodie op gitaar + zampoña samen, daarna twee gitaren in tertsen, slot tutti;
+    #      ritmegitaar als powerchord (grondtoon + kwint, 2 gitaren), geen vibrato op de gitaar; de zampoña's vanaf
+    #      maat 8 6 cent lager gestemd (pitch bend), zodat ze met de gitaarsample (-5 cent) samenvallen i.p.v. zweven ----
+    def band(b, spec, wall=True):
+        for ch, s0, ln in chords_of(spec):
+            root = CHORD[ch][0]
+            for beat in range(s0, s0 + ln, 4):
+                for x, l, v in ((0, 1.2, 114), (2, 0.8, 96)):
+                    a.n('rl', b, beat + x, l, place(root, 52), v)                    # klinkt E2-D#3
+                    if x == 0 and wall:
+                        a.n('rh', b, beat, 2.5, place((root + 7) % 12, 47), v - 8)   # kwint erboven, per tel
+            for k in range(ln // 2):
+                a.n('bass', b, s0 + k * 2, 1.0, place(root, 28) + (12 if k % 4 == 3 else 0), 112 if k % 2 == 0 else 96)
+        drums(a, 'bombo', b, [(0, 122), (8, 116)], BOMBO, ln=2.5)
+        drums(a, 'bombo', b, [(6, 80), (14, 80)], ARO)
+        drums(a, 'snare', b, [(4, 114), (12, 114)], ROCK_SNARE)
+        for k in range(8):
+            a.n('chaj', b, k * 2 + 1, 0.5, 88, 60)
+
+    THIRD_BELOW = {'E': 'C', 'F#': 'D', 'G': 'E', 'A': 'F#', 'B': 'G', 'C': 'A', 'D': 'B'}
+
+    def third_below(text):
+        out = []
+        for tok in text.split():
+            nm, d = tok.split(':')
+            if nm == 'r':
+                out.append(tok)
+                continue
+            pc, octv = nm[:-1], int(nm[-1])
+            lo = THIRD_BELOW[pc]
+            o = octv if NOTE[lo[0]] < NOTE[pc[0]] else octv - 1
+            out.append('%s%d:%s' % (lo, o, d))
+        return ' '.join(out)
+
+    for i in range(8):                                                   # A: gitaar + sikuri samen
+        a.line('lead', H + i, TR_HOOK[i], vel=112, shift=-12)
+        band(H + i, TR_HOOK_CH[i])
+        if i < 4:
+            a.line('zamp', H + i, TR_HOOK[i], vel=102)
+        else:                                                            # A2: twee gitaren in tertsen
+            a.line('lead2', H + i, third_below(TR_HOOK[i]), vel=100, shift=-12)
+    a.line('zamp', H + 7, 'r:8 B5:2 A5:1 G5:1 E5:2 D5:1 E5:1', vel=104)    # sikuri-antwoord in de slottoon
+    a.line('zamp2', H + 7, 'r:8 F#5:2 E5:1 D5:1 B4:2 A4:1 B4:1', vel=92)
+    for i in range(4):                                                   # B: tutti (gitaren in tertsen + zampoña)
+        a.line('lead', H2 + i, TR_HOOK[i], vel=114, shift=-12)
+        a.line('lead2', H2 + i, third_below(TR_HOOK[i]), vel=100, shift=-12)
+        z = a.line('zamp', H2 + i, TR_HOOK[i], vel=100)
+        for e in z:                                                      # zampoña alleen op de lange tonen
+            if e[1] - e[0] < 3 * S:
+                a.parts['zamp'].remove(e)
+        band(H2 + i, TR_HOOK_CH[i], wall=False)
     for b in (H, H + 4, H2):
         a.n('crash', b, 0, 6, CRASH, 108)
-    a.vibrato('lead', depth=10, speed=56, min_len=6, delay=3)
-    a.build(H, END, ['lead', 'zamp', 'zamp2', 'kick', 'snare', 'bombo', 'crash', 'strum', 'bass', 'rl'])
+    for part in ('zamp', 'zamp2'):
+        a.extra[part] += [(0, mido.Message('control_change', control=20, value=1)),
+                          (H * BAR, mido.Message('pitchwheel', pitch=-492))]   # -6 cent bij bereik 1 halve toon
+    a.build(H, END, ['lead', 'lead2', 'zamp', 'bass', 'snare', 'bombo', 'crash', 'rl', 'zamp2', 'kick', 'strum', 'rh'])
 
 
 SONGS = {'demo': demo, 'altiplano': altiplano, 'wild': wild, 'lapaz': lapaz, 'bende': bende, 'samba': samba, 'trio': trio}

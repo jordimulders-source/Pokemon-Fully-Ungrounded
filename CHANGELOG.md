@@ -5229,3 +5229,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Oorzaak vals gemeten: de quena-sample (FluidR3-dwarsfluit + shakuhachi) had ingebouwde vibrato van ±10–14 cent. Nieuwe quena op de panfluitklank (±2 cent). Dit verandert ook de quena in Altiplano, Wild gevecht, La Paz en de Mamallpa-schetsen.
 - Schets 2 (`fu_themes.py trio`, song 617): melodie E-mineur-pentatonisch met huayno-frasering, akkoorden alleen uit natuurlijk mineur, charango-rasgueo, bombo legüero, chajchas, zampoña's in kwarten (sikuri), minder power metal; fluiten verdubbelen de gitaar niet meer. Previews `fu_vs_trio_v1.mp3` en `fu_vs_trio_v2.mp3`.
 
+### [v0.0.1147] - Realm Trio-thema: schets 3 (18 dec)
+- Jordi over v2: "wat je eigenlijk consistent heel vaak met dit soort nummers doet is de melodie laten bepalen door 1 enkel instrument, bijvoorbeeld door een fluitje eerder, nu door een gitaar achtige synth die daardoor helemaal niet meer als gitaar klinkt, waardoor het teveel chiptune is en niet goed een muzikaal nummer, de intro tot aan 12 seconden vind ik wel vet".
+- Intro (0–12 s) ongewijzigd. Vanaf de hoofdmelodie een band: gitaar + zampoña samen op de melodie, twee gitaren in tertsen, powerchords uit twee gitaren, slot tutti; geen gitaarvibrato meer; zampoña's 6 cent lager gestemd (pitch bend) tegen zweving. Preview `fu_vs_trio_v3.mp3`. Les in `docs/lessen/MUZIEK.md`.
+

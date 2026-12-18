@@ -98,3 +98,12 @@ de valse klank), in deze versie geen quena.
 9 s band erbij (C, D), roffel, gitaarloopje · 12 s hoofdmelodie op de gitaar, zampoña's antwoorden in de rusten ·
 24 s herhaling met zampoña's als lange tonen in kwarten eronder · 30 s terug naar de hoofdmelodie.
 Gemeten: 0 overlopen, piek 79/127, max −8,5 dB.
+
+Jordi over v2: "wat je eigenlijk consistent heel vaak met dit soort nummers doet is de melodie laten bepalen door 1 enkel instrument, bijvoorbeeld door een fluitje eerder, nu door een gitaar achtige synth die daardoor helemaal niet meer als gitaar klinkt, waardoor het teveel chiptune is en niet goed een muzikaal nummer, de intro tot aan 12 seconden vind ik wel vet".
+
+## fu_vs_trio_v3.mp3: Battle! Realm Trio, schets 3 (617, 18 dec, 31 s)
+Intro (0–12 s) ongewijzigd. Vanaf 12 s een band in plaats van één melodie-instrument: 12 s melodie op gitaar én zampoña
+samen, ritmegitaar als powerchord (twee gitaren: grondtoon + kwint), bas, bombo met rand, rock-snare, chajchas ·
+18 s twee gitaren in tertsen (twin guitars) · 24 s tutti: twee gitaren in tertsen, zampoña op de lange tonen ·
+30 s terug. Geen vibrato meer op de gitaar (klonk als synth); zampoña's vanaf 12 s 6 cent lager gestemd zodat ze met
+de gitaarsample samenvallen. Gemeten: 0 overlopen, piek 84/127, max −7,4 dB.

@@ -13,3 +13,6 @@ picaraio ANIM_V_SLIDE_WOBBLE
 lanymph ANIM_V_SLIDE
 chiselcub ANIM_V_SLIDE
 mosaguar ANIM_V_SLIDE
+kiskiddo ANIM_V_SLIDE
+princadee ANIM_V_SLIDE
+vigiloot ANIM_V_SLIDE

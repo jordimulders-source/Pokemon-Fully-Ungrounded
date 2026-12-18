@@ -5077,3 +5077,8 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Gemini-frame 2's omgezet in `frame2/gemini/batch_02/` (zelfde `rooster64.py` + `omzet.py`); alle vijf op het raster van de front.
 - Goedgekeurd (Jordi: "de andere vier goedgekeurd"; Picaraio na de animatiekeuze); naar `frame2/af/`.
 - Picaraio (Jordi: "Picaraio mag ook bewegen in de animatie", "Picaraio mag meer golven zoals vliegende pokemon doen"): `ANIM_V_SLIDE_WOBBLE` (de animatie van Pelipper: op en neer deinen en kantelen). Gekozen uit twee (Jordi: "die eerste het beste"); de andere was `ANIM_FIGURE_8` (Fearow, liggende acht met spiegelen). Beide nu nagebootst in `f2lib.py`.
+
+### [v0.0.1113] - Frame 2: Kiskiddo, Princadee, Vigiloot goedgekeurd (18 dec)
+- Gemini-resultaten van de nieuwe prompts (beweging door het hele lijf) omgezet in `frame2/gemini/batch_03/`.
+- Princadee: oog en het stuk boven het oog uit frame 1 teruggezet, 1 rij lager zoals de kop (Jordi: "Princadee heeft een ander oog"; "kan je de onderkant van de kuif ook fixen?" / "Dus boven het oog dat stuk"); `oog_princadee.py`.
+- Goedgekeurd (Jordi: "Alle drie goedgekeurd"); naar `frame2/af/`. Stand: 15 van de 54 Gemini-soorten af, 39 open.

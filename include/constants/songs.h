@@ -553,6 +553,9 @@
 #define MUS_FU_LA_PAZ                 614 // Fully Ungrounded: schets: La Paz (caporales/saya-fanfare) (tools/grounded/fu_themes.py)
 #define MUS_FU_BENDE                  615 // Fully Ungrounded: schets: reggaeton-bende (tools/grounded/fu_themes.py)
 #define MUS_FU_SAMBA                  616 // Fully Ungrounded: schets: samba/batucada (tools/grounded/fu_themes.py)
+#define MUS_FU_VS_TRAINER_A           617 // Fully Ungrounded: schets Battle! Trainer A (tools/grounded/fu_trainer_battle.py)
+#define MUS_FU_VS_TRAINER_B           618 // Fully Ungrounded: schets Battle! Trainer B (tools/grounded/fu_trainer_battle.py)
+#define MUS_FU_VS_TRAINER_C           619 // Fully Ungrounded: schets Battle! Trainer C (tools/grounded/fu_trainer_battle.py)
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

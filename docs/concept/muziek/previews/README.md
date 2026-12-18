@@ -58,3 +58,11 @@ cavaquinho, 7-snarige baslijn, fluitmelodie · 20 s paradinha (surdo's stil, tam
 26 s virada · 28 s A2: fluit + trompet in tertsen · 44 s C: bateria met trompetriff (gafieira) · 60 s terug naar A.
 **Beoordelen:** de proef uit `docs/concept/MUZIEK.md` (samba op de GBA): klinkt de batucada als een échte bateria of als
 rommel? Welke trommel mist of is te veel? (Agogô en cuíca vallen in de volste stukken soms even weg: stemverdeler.)
+
+## Battle! Trainer, schetsronde 1 (18 dec): fu_vs_trainer_a/b/c.mp3 (songs 617–619)
+Elk ±32 s loop + 2,5 s intro, 65 s opgenomen (de loop gaat dus twee keer rond). Plan en onderzoek:
+`docs/concept/muziek/TRAINER_BATTLE.md`; noten in `tools/grounded/fu_trainer_battle.py`.
+Metingen: 0 overlopen, piek 100–102/127, max. −5,3 tot −5,5 dB, energie boven 4 kHz 0,6–0,9% (niet schel).
+- **A**: D-mineur, 192 bpm: Pokémon-drums mét salsapercussie; B-deel (±16 s) op strijkers.
+- **B**: A-mineur, 188 bpm: puurder salsa, lead en trombones in vraag-antwoord; B = mambo.
+- **C**: F-majeur/mixolydisch, 196 bpm: klassieke Gen 3-drive; B = salsa-break.

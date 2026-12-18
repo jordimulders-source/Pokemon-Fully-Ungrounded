@@ -1,5 +1,5 @@
 @ Fully Ungrounded: de gedeelde instrumentenset (gegenereerd door tools/grounded/fu_samples.py).
-@ 21 accordeon, 24 nylongitaar, 25 charango, 26 charango-rasgueo (kwintakkoord), 33 bas, 38 808,
+@ 4/6 PSG (Emerald-gevecht), 47 pauken, 48 strijkers, 60 hoorn (vanilla), 21 accordeon, 24 nylongitaar, 25 charango, 26 charango-rasgueo (kwintakkoord), 33 bas, 38 808,
 @ 56 trompet, 57 trombone, 58 tuba, 73 quena, 75 zampona, 78 cuica, 80/82/83 PSG-blokgolven, 81 supersaw,
 @ 121/122 PSG-ruis, 127 drumkit (drumsets/fu.inc).
 voice_group fu
@@ -7,9 +7,9 @@ voice_group fu
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 1
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 2
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 3
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 4
+	voice_square_2 60, 0, 0, 0, 2, 4, 1  @ 4
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 5
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 6
+	voice_square_2 60, 0, 3, 0, 1, 7, 1  @ 6
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 7
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 8
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 9
@@ -50,8 +50,8 @@ voice_group fu
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 44
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 45
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 46
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 47
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 48
+	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_timpani, 255, 246, 0, 226  @ 47
+	voice_keysplit voicegroup_strings_keysplit, keysplit_strings  @ 48
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 49
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 50
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 51
@@ -63,7 +63,7 @@ voice_group fu
 	voice_keysplit voicegroup_fu_trombone_keysplit, keysplit_fu_s61  @ 57
 	voice_keysplit voicegroup_tuba_keysplit, keysplit_tuba  @ 58
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 59
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 60
+	voice_keysplit voicegroup_french_horn_keysplit, keysplit_french_horn  @ 60
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 61
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 62
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 63

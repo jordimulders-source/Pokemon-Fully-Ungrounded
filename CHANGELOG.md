@@ -5170,3 +5170,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1135] - Frame 2 helemaal af (18 dec)
 - Jordi: "Pumakay, Yakuray en Mamallpa zijn goed zo". Hun eigen animaties zijn goedgekeurd (`frame2/af/animids.txt`). Daarmee heeft elke soort een frame 2 en is elke animatie gekozen. Eigen code (gloed, zonneflits, blaadjes, mist, bloemen, baan van de manen, shoryuken met sneeuwvlokken) komt erin zodra de soorten in de ROM zitten.
+
+### [v0.0.1136] - Battle! Trainer: onderzoek + drie schetsen (18 dec)
+- Jordi: "Tijd voor de eerste reguliere trainer battle theme van de nieuwe game. Doe research naar kenmerken van battle themes over de jaren heen in alle pokemon games. We doen licht pan Latino invloeden qua instrumentatie, maar echt heel licht [...]". Antwoorden op de vragen: up-tempo salsaritme ("Beetje zoals Mario kart heeft gedaan in Dry Bones Burnout"), lead op synth-koper, heldhaftig-dreigend, eerst 2–3 korte schetsen.
+- Onderzoek in `docs/concept/muziek/TRAINER_BATTLE.md`: gemeten aan de vanilla-MIDI's (Emerald-trainer 198 bpm, intro 10 maten, loop 64 maten ±78 s, bas in doorlopende 8en, melodie maar ±0,7 aanslag per tel = halve tijd; alles rond C met bII), kenmerken per generatie, eisen om het nummer na honderden gevechten nog leuk te vinden.
+- Drie schetsen (`tools/grounded/fu_trainer_battle.py`, songs 617–619 `MUS_FU_VS_TRAINER_A/B/C`, previews `docs/concept/muziek/previews/fu_vs_trainer_*.mp3`): A D-mineur 192 bpm (Pokémon-drums + salsapercussie), B A-mineur 188 bpm (puurder salsa, mambo), C F-majeur 196 bpm (Gen 3-drive, salsa-break).
+- Gedeelde set `fu`: vanilla hoorn (60), strijkers (48), pauken (47) en de Emerald-PSG-blokgolven (4, 6) erbij (geen extra ruimte).

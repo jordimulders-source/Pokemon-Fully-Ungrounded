@@ -104,3 +104,13 @@ PSG-arpeggio als begeleiding in alle varianten; toonsoorten; vibrato bewust klei
   fu-set als programma 52, twee stemmen) zwelt vanaf 36 s aan, met een bombo-roffel naar C; C (44–60 s) heeft het koor
   door het hele deel, zampoña's sterker met chuli; eerste helft halve puls met zware bombo, tweede helft (52 s) de volle
   huayno-puls als climax. Waar het koor zingt valt de toyo weg (kanalen). Gemeten: C nu ±35–60% luider dan in v2.
+- **Jordi over v3 (18 dec):** "de fluit draagt de hele melodie, dat lijkt een typisch claude dingetje te zijn, want dat
+  is niet iets dat pokemon themes normaal hebben. Het ritme en de percussie is echt goed, maar dit stoort me wel, kan je
+  niet online zoeken naar wat muziektheorie over pokemon games". Online weinig echte analyse; wel gemeten in de
+  Emerald-MIDI's zelf (`melodie_check.py`, zie `docs/lessen/MUZIEK.md`). Welke instrumenten het overnemen: "geen
+  voorkeur", "doe maar wat".
+- **v4** (`fu_mamallpa_sikuri_{b,eind}_v4.mp3`): ritme en slagwerk ongewijzigd. Intro: zampoña-roep (zoals Ho-Oh) ·
+  A (12 s): melodie op hoorn + strijkers, zampoña-hoquetus als begeleiding eronder · A2 (28 s): zampoña's nemen de
+  melodie over (sikuri), strijkers tegenstem, koor zwelt aan · C (44 s): koor + strijkers zingen de melodie, zampoña-
+  ostinato · warm (60 s, `_b`): charango-tremolo draagt de melodie · `_eind`: A3 tutti (zampoña's + hoorn + strijkers).
+  Gemeten melodie-aandeel (`_b`): zampoña 34%, strijkers 33%, charango 20%, hoorn/koor de rest.

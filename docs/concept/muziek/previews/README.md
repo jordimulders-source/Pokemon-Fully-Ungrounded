@@ -142,6 +142,9 @@ Gemeten in het bereik 2–10 kHz: v5 13,8 %, v5b 17,9 %, hifi 23,1 % van de ener
 Zelfde melodie, nieuw gelaagd arrangement: melodie op trompet + hoorn, tegelijk een tweede melodie op strijkers,
 orgel/piano op momenten, lopende bas, pauken + toms + snare met ghost notes. Kleuren: **A** percussie, **B** Andes,
 **C** latin rock. Details: `docs/concept/muziek/TRAINER_BATTLE.md` §10.
+- **v4** (`fu_mamallpa_sikuri_b_v4.mp3`, `fu_mamallpa_sikuri_eind_v4.mp3`): de melodie wisselt van instrument zoals in
+  de Emerald-thema's: A hoorn + strijkers, A2 zampoña's, C koor + strijkers, warm deel charango; zampoña's verder als
+  hoquetus-begeleiding.
 
 ## Battle! Trainer, ronde 4 (18 dec): fu_vs_trainer_a/b/c.mp3 (vervangen ronde 3)
 Van scratch (D-mineur, 188 bpm), rond een rolkaart: de melodie verhuist (trompet → strijkers → strijkers lang →

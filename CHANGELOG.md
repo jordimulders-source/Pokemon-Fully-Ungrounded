@@ -5334,7 +5334,37 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Ronde 3 (`tools/grounded/fu_trainer_battle.py`, songs 624–626, previews `fu_vs_trainer_*.mp3`): zelfde melodie (nu met meer beweging), nieuw arrangement: melodie trompet + hoorn, tweede melodie strijkers, orgel/piano op momenten, lopende bas, pauken/toms/snare met ghost notes, PSG-arpeggio en -pad; in elke maat ≥ 6 lagen. Elk instrument een eigen spoor. Kleuren A percussie, B Andes, C latin rock.
 - `fu`-set: vanilla tom (117) erbij. Lessen in `docs/lessen/MUZIEK.md` (gelaagde textuur; melodie = meerdere instrumenten).
 
-### [v0.0.1163] - Battle! Trainer ronde 4: van scratch, rond een rolkaart (18 dec)
+
+### [v0.0.1163] - Bron: battle theme-tutorial (18 dec)
+- Door Jordi aangeleverde MuseScore-tutorial (DaforLynx, deel 1: opbouw) als tekst in `docs/concept/muziek/bronnen/battle_theme_tutorial_musescore.txt`.
+
+### [v0.0.1164] - Cries Gnome-lijn: knipmethode gestopt (18 dec)
+- Jordi over r3: "tja dit is gewoon makuhita"; over bestaande cries knippen en stapelen: "nee stop met deze methode". Vastgelegd in `docs/concept/cries/README.md`; volgende aanpak open.
+
+### [v0.0.1165] - Cries Gnome-lijn, ronde 4: synth-motiefje (18 dec)
+- Op Jordi's vraag om een eigen suggestie: geen stem meer, maar een kort synth-motiefje per soort (Gnomini "bwo-HUP!", Gnomad lager met extra stap, Gnometrotter hu-hu-hey-ho als marsje) met houten tikje; `cries/gnome/r4/`, `r4()` in `fu_cries.py`.
+
+### [v0.0.1166] - Cries Gnome-lijn, ronde 5: helderder, Rock met gebrokkel (18 dec)
+- Jordi over r4: "stuk beter, misschien iets te dof nog? En bij rock hoor je iets te weinig gebrokkel". r5 (`cries/gnome/r5/`): helderder filter, Rock-laag met vallende steentjes erbij en harder gemengd.
+
+### [v0.0.1167] - Cries Gnome-lijn, ronde 6: Rock-gebrokkel los van het ritme (18 dec)
+- Jordi: "het gebrokkel bij rock mag afwijken van het ritme, gewoon wat gebrokkel los op de achtergrond van rotsen die breken". `cries/gnome/r6/gnometrotter_rock.wav`: willekeurig gebrokkel + losse breuken, geen kloppen op de tel.
+
+### [v0.0.1168] - Cries Gnome-lijn goedgekeurd (18 dec)
+- Jordi: "goedgekeurd"; "zet ze nog niet in de rom", "maar wel goed in de repo". Eindversies in `docs/concept/cries/gnome/af/` (Gnomini, Gnomad, Gnometrotter Grass/Ice uit r5, Rock uit r6). Stappen om ze later in de ROM te zetten staan in `docs/concept/cries/README.md`.
+
+### [v0.0.1169] - Lessen cries vastgelegd (18 dec)
+- Jordi: "ja doe maar". Nieuw `docs/lessen/CRIES.md` (wat werkt/niet werkt uit de Gnome-rondes, werkwijze); rij in de lessentabel van CLAUDE.md.
+
+### [v0.0.1170] - Cries starters, ronde 1 (prototype-batch) (18 dec)
+- Jordi: "ik stel voor dat jij er een batch maakt als prototype en dat ik ga kijken wat ik ervan vind". Cries voor de drie starterlijnen (Palpaca, Llamauler, Cholucha, Bandolingo, Coathief, Vigiloot, Nocticue, Moonkey, Curiqui) in `docs/concept/cries/starters/r1/`, nieuw script `tools/grounded/fu_cries_starters.py` (synth-motiefje zoals de Gnome-lijn, typelaag erachter). Luisterpagina https://claude.ai/artifact/AtdwbWtuv9vdCFDzqU2KgU. Nog niet in de ROM.
+
+### [v0.0.1171] - Battle! Mamallpa v4: melodie wisselt van instrument (18 dec)
+- Jordi: "de fluit draagt de hele melodie, dat lijkt een typisch claude dingetje te zijn, want dat is niet iets dat pokemon themes normaal hebben".
+- Gemeten in de Emerald-legendary- en gevechtsthema's: de melodie wisselt elke 4–8 maten van instrument, fluit hooguit ±10%. Nieuw: `tools/grounded/melodie_check.py` (wie draagt de melodie) en een les bovenaan `docs/lessen/MUZIEK.md`.
+- v4: A hoorn + strijkers (hoorn en strijkers nu ook in de sikuri-versie), A2 zampoña's, C koor + strijkers, warm deel charango-tremolo; zampoña's verder als hoquetus-begeleiding. Ritme en slagwerk ongewijzigd. Previews `fu_mamallpa_sikuri_{b,eind}_v4.mp3`.
+
+### [v0.0.1172] - Battle! Trainer ronde 4: van scratch, rond een rolkaart (18 dec)
 Jordi: "en begin gewoon van scratch he" / "dat werkt beter dan aanpassen". `tools/grounded/fu_trainer_battle.py`
 helemaal opnieuw: D-mineur (Eb als bII), 188 bpm, nieuwe melodieën, akkoorden, baslijn en intro (4 maten), loop 40 maten
 (51 s). De melodie verhuist: A trompet (hoorn antwoordt) → strijkers; B strijkers lang + PSG tegenmelodie; C **geen

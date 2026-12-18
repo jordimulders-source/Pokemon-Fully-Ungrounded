@@ -63,6 +63,9 @@ def make(orch, form):
         tr += [('tpt', 56, 92, 76, 'ds'), ('trb', 57, 96, 52, 'ds'), ('tuba', 58, 96, 64, 'ds')]
     if orch == 'quena':
         tr += [('quena', 73, 96, 70, 'ds')]
+    V4 = orch == 'sikuri'                                    # v4: melodie wisselt van instrument (Gen 3-praktijk)
+    if V4:
+        tr += [('hoorn', 60, 96, 52, 'ds'), ('str', 48, 86, 78, 'ds')]
     tr += [('koor', 52, 92, 64, 'ds'), ('strum', 26, 76, 84, 'ds'), ('pluck', 25, 72, 44, 'ds'), ('bass', 33, 100, 64, 'ds'),
            ('bombo', 127, 108, 64, 'drum'), ('chaj', 127, 84, 72, 'drum')]   # v2: geen PSG meer (Jordi: minder synths)
     a = Arr('vs_mamallpa_%s_%s' % (orch, form), bpm, tr)
@@ -133,6 +136,26 @@ def make(orch, form):
             for t in (root, tones[1]):
                 a.n('koor', b, s0, ln - 0.3, place(t, 55), vel)
 
+    def lead(part, bar, text, vel, shift=0):
+        """v4: een melodie op een niet-fluit (hoorn, strijkers, koor): legato, accent op de tel."""
+        for pos, d, n in parse(text):
+            a.n(part, bar, pos, d * 0.95 if d >= 2 else 0.85, n + shift, vel + (6 if pos % 4 == 0 else 0))
+
+    def ostinato(bar, spec, vel=78):
+        """v4: zampoña-hoquetus als begeleiding (16en, ira/arca om en om) uit de akkoordtonen."""
+        for ch, s0, ln in chords_of(spec):
+            t = sorted(place(x, 57) for x in CHORD[ch][1][:3])     # onder de melodie (A3-A4)
+            t += [t[0] + 12]
+            for k in range(ln):
+                n = t[[0, 2, 1, 2, 3, 2, 1, 2][k % 8]]
+                a.n('ira' if k % 2 == 0 else 'arca', bar, s0 + k, 0.8, n, vel + (10 if k % 4 in (0, 3) else 0))
+
+    def charango_melody(bar, text, vel=92):
+        """v4: de charango speelt de melodie als tremolo (elke 16e opnieuw aangeslagen)."""
+        for pos, d, n in parse(text):
+            for k in range(int(d)):
+                a.n('pluck', bar, pos + k, 0.8, n, vel if k == 0 else vel - 22 + (6 if k % 2 == 0 else 0))
+
     def brass_pad(b, spec, vel=84, top=False):
         """koper: lange akkoorden (trombone terts/kwint, tuba grondtoon), optioneel trompet bovenop."""
         for ch, s0, ln in chords_of(spec):
@@ -163,7 +186,8 @@ def make(orch, form):
     def section_a(b0, full=False, koor=False):
         for i in range(8):
             hock(b0 + i, M_A[i] if i != 7 or full else 'E5:8', vel=106 if full else 102,
-                 toyo=not (full and orch == 'koper') and not (koor and i >= 4), chuli=full and i >= 4 and orch != 'koper')
+                 toyo=not (full and orch in ('koper', 'sikuri')) and not (koor and i >= 4),
+                 chuli=full and i >= 4 and orch not in ('koper', 'sikuri'))   # v4 (sikuri): hoorn draagt het laag
             groove(b0 + i, M_A_CH[i])
             if orch == 'koper' and full:
                 for pos, d, n in parse(M_A[i]):
@@ -177,8 +201,24 @@ def make(orch, form):
                         a.n('quena', b0 + i, pos + 1, d * 0.85 - 1, n + 12, 90)
         if not full:
             run16(b0 + 7, FILL, start=8, vel=96)
-    section_a(A1)
-    section_a(A2, full=True, koor=True)                  # v3: waar het koor zingt, valt de toyo weg (kanalen)
+    if V4:
+        # A: melodie op hoorn, strijkers verdubbelen zacht; zampoña's als hoquetus-ostinato eronder
+        for i in range(8):
+            lead('hoorn', A1 + i, M_A[i] if i != 7 else 'E5:8', 100, -12)
+            lead('str', A1 + i, M_A[i] if i != 7 else 'E5:8', 74)
+            if i != 7:
+                ostinato(A1 + i, M_A_CH[i], 74)
+            groove(A1 + i, M_A_CH[i])
+        run16(A1 + 7, FILL, start=8, vel=96)
+        # A2: de zampoña's nemen de melodie over (sikuri), strijkers spelen een lange tegenstem eronder
+        for i in range(8):
+            hock(A2 + i, M_A[i], vel=106, toyo=i < 4)
+            groove(A2 + i, M_A_CH[i])
+            for ch, s0, ln in chords_of(M_A_CH[i]) if i < 4 else ():   # maat 5-8: het koor neemt het over
+                a.n('str', A2 + i, s0, ln - 0.3, place(CHORD[ch][1][1], 60), 80)
+    else:
+        section_a(A1)
+        section_a(A2, full=True, koor=True)              # v3: waar het koor zingt, valt de toyo weg (kanalen)
     for i, v in ((4, 58), (5, 66), (6, 76), (7, 86)):        # v3: opbouw vanaf ±36-40 s
         choir(A2 + i, M_A_CH[i], v)
     for k in range(8):
@@ -188,9 +228,14 @@ def make(orch, form):
     # v3 (Jordi: "meer opbouwen naar een climax [...] met wat meer koren, wat epischer, dat stuk is iets te stil"):
     # koor door het hele deel, eerste helft halve puls met zware bombo, tweede helft volle huayno-puls als climax
     for i in range(8):
-        hock(C + i, M_C[i], vel=104 if i < 4 else 114, toyo=False, chuli=orch != 'koper')
+        if V4:                                           # v4: koor + strijkers zingen de melodie, zampoña's als ostinato
+            lead('koor', C + i, M_C[i], 96 + i * 3, -12)
+            lead('str', C + i, M_C[i], 84 + i * 3)
+            ostinato(C + i, M_C_CH[i], 80 if i < 4 else 92)
+        else:
+            hock(C + i, M_C[i], vel=104 if i < 4 else 114, toyo=False, chuli=orch != 'koper')
+            choir(C + i, M_C_CH[i], 92 + i * 3)
         groove(C + i, M_C_CH[i], mode='half' if i < 4 else 'full')
-        choir(C + i, M_C_CH[i], 92 + i * 3)
         if i < 4:
             drums(a, 'bombo', C + i, [(4, 92), (12, 92)], BOMBO, ln=2.5)
             drums(a, 'bombo', C + i, [(2, 56), (10, 56)], ARO)
@@ -209,17 +254,28 @@ def make(orch, form):
                 for pos, d, n in parse(M_W[i]):
                     a.n('quena', b, pos, d * 0.92 if d >= 2 else 0.8, n + 12, 96 + (6 if pos % 4 == 0 else 0))
                 hock(b, M_W[i], vel=88, toyo=False)
+            elif V4:                                     # v4: charango-tremolo draagt de melodie, zampoña's houden akkoorden
+                charango_melody(b, M_W[i])
+                for ch, s0, ln in chords_of(M_W_CH[i]):
+                    a.n('ira', b, s0, ln - 0.5, place(CHORD[ch][0], 55), 70)
+                    a.n('arca', b, s0, ln - 0.5, place(CHORD[ch][1][1], 59), 66)
+                    a.n('str', b, s0, ln - 0.3, place(CHORD[ch][1][2], 64), 66)
             else:
                 hock(b, M_W[i], vel=100, toyo=orch != 'koper')
             if orch == 'koper':
                 brass_pad(b, M_W_CH[i], vel=66)
             groove(b, M_W_CH[i], mode='light')
-            tremolo(b, M_W_CH[i])
+            if not V4:
+                tremolo(b, M_W_CH[i])
 
     if form == 'b':
         warm(X, range(8))
     else:
         section_a(X, full=True)                              # A3: tutti
+        if V4:                                           # v4: hoorn + strijkers mee met de zampoña's
+            for i in range(8):
+                lead('hoorn', X + i, M_A[i], 100, -12)
+                lead('str', X + i, M_A[i], 80)
         warm(X + 8, W_SHORT)
 
     a.vibrato('ira', depth=8, speed=40, min_len=6, delay=4)
@@ -231,15 +287,15 @@ def make(orch, form):
     # v2: natuurlijker: kleine verschillen in sterkte (alle melodische partijen) en in aanzet (arca/toyo/chuli
     # spelen 0-1 tick na ira, zoals een groep blazers); slagwerk blijft strak (Jordi: ritme uitstekend)
     rnd = random.Random(1)
-    for part in ('ira', 'arca', 'toyo', 'chuli', 'strum', 'pluck', 'quena'):
+    for part in ('ira', 'arca', 'toyo', 'chuli', 'strum', 'pluck', 'quena', 'hoorn', 'str'):
         for ev in a.parts.get(part, []):
             ev[3] = max(1, min(127, ev[3] + rnd.randint(-5, 5)))
             if part in ('arca', 'toyo', 'chuli'):
                 d = rnd.randint(0, 1)
                 ev[0] += d
                 ev[1] += d
-    order = ['ira', 'arca', 'bass', 'bombo', 'chaj', 'chuli', 'koor', 'toyo'] + (['quena'] if 'quena' in has else []) + \
-        (['tpt', 'trb', 'tuba'] if 'tpt' in has else []) + ['strum', 'pluck']
+    order = ['ira', 'arca', 'bass', 'bombo', 'chaj'] + (['hoorn', 'str', 'strum'] if V4 else []) + ['chuli', 'koor', 'toyo'] + (['quena'] if 'quena' in has else []) + \
+        (['tpt', 'trb', 'tuba'] if 'tpt' in has else []) + ([] if V4 else ['strum']) + ['pluck']
     a.build(A1, END, order)
 
 

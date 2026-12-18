@@ -1,6 +1,14 @@
 # Cries van eigen soorten
 
-Gemaakt met `tools/grounded/fu_cries.py` (synthese: stem uit harmonischen onder klinkerformanten + gevormde ruis, korte galm). Formaat zoals de latere-gen-cries in de expansion: 8-bit mono 13379 Hz. Nog niet in de ROM (de soorten zitten er nog niet in; komt bij "naam en data").
+Gemaakt met `tools/grounded/fu_cries.py` (synthese: stem uit harmonischen onder klinkerformanten + gevormde ruis, korte galm). Formaat zoals de latere-gen-cries in de expansion: 8-bit mono 13379 Hz. Nog niet in de ROM. Eindversies per lijn in `<lijn>/af/`.
+
+## Starters (`starters/`, 18 dec, prototype-batch)
+Jordi: "ik stel voor dat jij er een batch maakt als prototype en dat ik ga kijken wat ik ervan vind en waar nodig feedback geef". Script `tools/grounded/fu_cries_starters.py` (bouwstenen uit `fu_cries.py`, aanpak van de goedgekeurde Gnome-lijn). Luisterpagina: https://claude.ai/artifact/AtdwbWtuv9vdCFDzqU2KgU
+
+Ronde 1 (`starters/r1/`, voorstel Claude): per lijn één motief, elke evolutie lager, zwaarder en een stap langer.
+- Palpaca → Llamauler → Cholucha (Fighting): stuiterend "meh-HEH!" met een vuiststoot (kick + klapje) op de klemtoon; Cholucha "ha-ha-HA-haah!".
+- Bandolingo → Coathief → Vigiloot (Dark): snel gekwetter, dan een sluwe glijder omlaag; lage brom eronder vanaf Coathief; Vigiloot met laag nagrommetje.
+- Nocticue → Moonkey → Curiqui (Psychic): hoe-oe met vibrato dat omhoog glijdt, zweverige belletjes; Curiqui hoe-hoe-hoe-oeh met octaaf erboven en sterrenfonkeling (Cosmic).
 
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"
@@ -14,6 +22,18 @@ Ronde 2 (`gnome/r2/`): FM-synthese (creature-stem met grommende onderboon, licht
 Jordi over r2: "ik ben geen fan van de stem sample, klinkt echt uncanny, nog steeds te menselijk, niet als andere pokemon cries"
 
 Ronde 3 (`gnome/r3/`): geen zelfgemaakte stem meer, maar bestaande cries geknipt, in toonhoogte verschoven en gestapeld (`r3()` in het script). Gnomini A = Makuhita (iets hoger) + Impidimp-laag; B = Makuhita + begin van Hatenna. Gnomad = Makuhita lager/langer + Morgrem. Gnometrotter = hu-hu (Bonsly, lager) + hey (Makuhita hoog) + ho (Hariyama lager), Grimmsnarl zacht eronder; lagen Rock/Grass/Ice uit r2.
+
+Jordi over r3: "tja dit is gewoon makuhita"; daarna, over bestaande cries knippen en stapelen: "nee stop met deze methode". Die methode niet meer gebruiken. Volgende aanpak: nog open bij Jordi.
+
+Jordi: "doe eens een suggestie, je kan prima geluiden maken, maar misschien stuur ik je een verkeerde kant op". Ronde 4 (`gnome/r4/`, voorstel Claude): geen stem, een synth-motiefje. Gnomini "bwo-HUP!" (laag-hoog hupje = waggelstap), Gnomad lager met een extra stapje, Gnometrotter het hu-hu-hey-ho-ritme als marsje; pulsgolf met snelle aanzet-buiging, lichte grom, octaaf eronder, houten/aardewerk tikje op de hoofdtel. Lagen Rock/Grass/Ice uit r2.
+
+Jordi over r4: "stuk beter, misschien iets te dof nog? En bij rock hoor je iets te weinig gebrokkel". Ronde 5 (`gnome/r5/`): zelfde motiefjes, helderder (filters ±3,5 kHz i.p.v. ±1,9 kHz, iets meer drive); Rock: kloppen + gebrokkel (veel kleine vallende steentjes), laag harder.
+
+Jordi over r5-Rock: "het gebrokkel bij rock mag afwijken van het ritme, gewoon wat gebrokkel los op de achtergrond van rotsen die breken". Ronde 6 (`gnome/r6/`, alleen Rock): ritmische kloppen weg; willekeurig vallende steentjes + drie losse breuken (krak + lage rommel), niet op de tel. Overige vier: r5.
+
+**Goedgekeurd (Jordi, 18 dec: "goedgekeurd"; "zet ze nog niet in de rom", "maar wel goed in de repo"): `gnome/af/`** = Gnomini, Gnomad, Gnometrotter (Grass), Gnometrotter (Ice) uit r5 + Gnometrotter (Rock) uit r6. Nog niet in de ROM.
+
+**Later in de ROM (zodra de soorten erin staan):** wav naar `sound/direct_sound_samples/cries/<naam>.wav`; `CRY_<NAAM>` in `include/constants/cries.h` vóór `CRY_COUNT`; `cry Cry_<Naam>` en `cry_reverse Cry_<Naam>` in `sound/cry_tables.inc` (na Pecharunt, binnen `P_CRIES_ENABLED`); label + `.incbin` in `sound/direct_sound_data.inc`; `.cryId = CRY_<NAAM>` in de soortdata.
 
 Ronde 1:
 

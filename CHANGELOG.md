@@ -4999,3 +4999,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1096] - Frame 2 per script goedgekeurd (18 dec)
 - Jordi keurde per animatiesoort één gif ("Als ik 1 soort goed keur is de hele batch goed"; "alle 7 goedgekeurd. Top."): alle script-frame 2's in `graphics_proef/frame2/batch_a`–`batch_e` zijn af (72 soorten), ook de soorten die eerder als zwak golden.
 - Nog zonder frame 2: 60 soorten (categorie G, via Gemini) + Sunperor (alleen een kandidaat uit de proefserie; gaat via de opknapronde).
+
+### [v0.0.1097] - Frame 2: bewegingswensen voor Gemini (18 dec)
+- Jordi: "Picapau kan je laten springen, gnomini en gnomad op en neer laten waggelen. Terroraxe lijn ook een soort sprong. De rest eens dat die vetter kunnen" en "Met Gemini, dus die komen nog". Vastgelegd in `graphics_proef/PLAN.md` voor de frame 2-prompts.

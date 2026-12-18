@@ -5218,5 +5218,5 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Drie schetsen (`tools/grounded/fu_trainer_battle.py`, songs 624–626 `MUS_FU_VS_TRAINER_A/B/C`, previews `docs/concept/muziek/previews/fu_vs_trainer_*.mp3`): A D-mineur 192 bpm (Pokémon-drums + salsapercussie), B A-mineur 188 bpm (puurder salsa, mambo), C F-majeur 196 bpm (Gen 3-drive, salsa-break).
 - Gedeelde set `fu`: vanilla hoorn (60), strijkers (48), pauken (47) en de Emerald-PSG-blokgolven (4, 6) erbij (geen extra ruimte).
 
-### [v0.0.1142] - Volgorde na frame 2 vastgelegd (18 dec)
+### [v0.0.1144] - Volgorde na frame 2 vastgelegd (18 dec)
 - Jordi: "Eerst cries, ruggen en dan stats, movesets, abilities etc". In `TODO.md` (bovenaan) en Stand van zaken. Eigen animaties per soort aanzetten komt daarna.

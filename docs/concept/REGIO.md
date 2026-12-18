@@ -2,6 +2,9 @@
 
 > **Gyms (9 dec):** gym 6 (Rio) wordt Bug, gym 8 (diepe jungle) wordt Cosmic; Dark heeft geen gym meer. Zie `CONCEPT.md`.
 
+> **Jordi, 9 dec:** "We gaan niet zuid Amerika nabouwen" en "de vaste plekken moeten losser worden". De echte plaatsnamen hieronder zijn inspiratie, geen plekken om na te bouwen. Mappingfase: `MAPPING.md`.
+> **Jordi, 9 dec:** "Vanaf nu gaan we alles wat geen gym stad is niet per direct meer naar een stad vernoemen." Vast blijven: de gymsteden, een enorme waterval (Iguazú als inspiratie) en de Galápagos; de rest "doen we waar we zelf zin in hebben".
+
 ## Naam
 - De regionaam wordt een **woordgrap in het Spaans met 'ver weg' (faraway)** (Jordi). Benoemen zoals Pokémon dat deed bij Kalos, Alola en Paldea: een verzonnen, korte naam met een herkenbare knipoog naar de taal/cultuur. Jordi wacht op een inspiratiemoment.
 
@@ -53,6 +56,8 @@
 La Paz (start), Cuzco, Rio de Janeiro, Lima, San Pedro de Atacama, Mendoza, Buenos Aires, Cartagena, Paramaribo, Uyuni, Bariloche, Medellín; plus originele plekken. Plekken waar Jordi geweest is, zijn de kern (Machu Picchu, Nazca, Cuzco, Rainbow Mountain, Amazone, Salar de Uyuni, La Paz, Salento, Cartagena, Buenos Aires, Atacama, Salta, Iguazú).
 
 ## Regiokaart
+- **v5 (15 dec): `regiokaart5_namen.png`**: v4 gekrompen naar 28×15, de maat van de kaart in de game (Jordi: "liever krimpen voor het overzicht"). Uitleg in `MAPPING.md` §10.
+- **v4 (9 dec):** `regiokaart4_namen.png` (`tools/concept/regiokaart4.py`): vorm van v3, werktitels, gyms 6 Bug / 8 Cosmic; uitleg `MAPPING.md` §9. Alles hieronder is de geschiedenis.
 - **Variant 2** (Jordi koos richting 1, 2, 3 en 5): `regiokaart2_namen.png` (`tools/concept/regiokaart2.py`). Continent gedraaid en liggend zoals Hoenn/Kyushu (Andes boven, Atlantische kust onder, Patagonië links, Caribisch gebied rechts), Amazonebekken als binnenzee met verdronken woud (het oude Pebas-meer), grilliger Atlantische kust met baaien en eilanden.
 - **Landmarks:** reuzentepui, vulkaaneiland in de Titicaca, Nazca-kolibrie op de kaart.
 - **Variant 3 (gekozen, Jordi 23 okt: "daar ben ik wel tevreden over"):** `regiokaart3_namen.png` (`tools/concept/regiokaart3.py`): variant 2 met de besluiten van 22 okt erop (gyms, hoofdpad, trein Uyuni–Oruro–La Paz, Inca Trail, groter Zuid-Bolivia, vaste plekken, legenda). Wat er nieuw is en de twijfels: `regiokaart3.md`.

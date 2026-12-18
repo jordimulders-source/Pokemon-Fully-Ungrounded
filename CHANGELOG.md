@@ -5286,8 +5286,47 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1158] - Realm Trio schets 5b: kwaliteitstest samples (18 dec)
 - Jordi over v5: de geluidskwaliteit "zakt compleet weg" vanaf de sample. Bandsamples nu op 21024 Hz en zonder DPCM (`trio_mix.py` `OUT_RATE`, `fu_samples.py` slaat `fu_trio_mix*` over in de DPCM-lijst). Preview `fu_vs_trio_v5b.mp3`. Muziek ongewijzigd; Jordi vond die "super generiek", nieuwe richting wacht op hem.
 
+### [v0.0.1159] - Muziekles: nooit 1 geluid de hele melodie (18 dec)
+- Jordi: "in elk gesprek gaat telkens hetzelfde fout, elke keer als je een nummer genereert laat je 1 stuk geluid de hele melodie bepalen". Letterlijk bovenaan `docs/lessen/MUZIEK.md` gezet, met verwijzing in de lessentabel van CLAUDE.md.
 
-### [v0.0.1159] - Battle! Trainer ronde 3: gelaagd (18 dec)
+### [v0.0.1160] - Mappingfase en regiokaarten (9–15 dec) alsnog op main (18 dec)
+- Jordi: "ja, zet de mappingfase en regiokaarten ook op main". Stond alleen op branch `ccr-63151573-50vfx8`; per commit overgezet (gymbesluit stond er al sinds v0.0.1156). Niet meegenomen: "verouderde naam open opgeschoond" (namen staan nu in NAMEN.md) en de les over maak_vel.py. De oude secties:
+- **Mappingfase gestart: overzicht en voorstellen (9 dec)** (was v0.0.1034)
+  - Nieuw: `docs/concept/MAPPING.md`: wat er al gepland is (gyms, hoofdpad, vaste plekken), tilesets per gebied (wat er ligt, wat nog zelf moet: koloniaal, Inca-steen, zoutvlakte/spoor), voorstel om plekken samen te smelten tot verzonnen plekken met 1–3 inspiratiebronnen (±18 nederzettingen i.p.v. ±45 iconen), 10 suggesties voor extra locaties. Alles voorstel, niets besloten.
+- **Mapping: suggesties extra locaties geschrapt (9 dec)** (was v0.0.1035)
+  - `MAPPING.md` §5 vervallen. Jordi: "We gaan niet zuid Amerika nabouwen. Dus die suggesties kunnen we niks mee, want dan gaan we juist meer zuid Amerika nabouwen."
+- **Mapping: Jordi's schets van het begin (9 dec)** (was v0.0.1036)
+  - `MAPPING.md` §0: Jordi's schets letterlijk vastgelegd (La Paz-beginstad met teleféricos, sneeuwbergen, route naar jungle en zoutvlaktes, treinkerkhof breder als schroothoop, Atacama-stadje met krater-vallei en Cosmic-hints richting de ruimte (late game, Earthbound/Starmen-stijl), later meer sneeuw en een cactuswoestijn, Cuzco-stad met ruïnes en de deels geblokkeerde route naar Victory Road). Niet definitief.
+- **Mapping: gymplanning blijft, backtracken leuk houden (9 dec)** (was v0.0.1037)
+  - `MAPPING.md` §0: Jordi: gymplanning blijft vergelijkbaar; backtracken moet leuk blijven en niet te lineair voelen. Voorstellen Claude (beginstad als hub, teleférico-lijnen per terugkeer, nooit dezelfde weg terug, zichtbaar-maar-onbereikbaar, veranderende wereld, doelen over meerdere bezoeken).
+- **Mapping: meerdere routes naar een plek (9 dec)** (was v0.0.1038)
+  - `MAPPING.md` §0: Jordi: "meerdere routes gaan maken om op een plek te komen, dat je niet 80% dezelfde route hoeft af te leggen voor 20% nieuw."
+- **Mapping: reactie op de backtrack-voorstellen; vaste plekken losser (9 dec)** (was v0.0.1039)
+  - `MAPPING.md` §0: Jordi's reactie op voorstellen 1–6 letterlijk; beginstad is geen hub; na gym 3 bijv. via een andere route terug. Vaste plekken worden losser (ook als kop in `REGIO.md`).
+- **Mapping: ontwerpprincipes goed/niet goed (9 dec)** (was v0.0.1040)
+  - `MAPPING.md` (bovenaan) en `docs/lessen/KAARTEN.md`: Jordi's goed (optionele routes Hoenn/Unova, Chargestone, Fiery Path, Shoal Cave, off the beaten path) en niet goed (Sun/Moon-stijl, rechte-lijn-dungeons, niet hoeven nadenken, gebouwen waar je niet in kan).
+- **Mapping: originele plekken die de tilesets toelaten (9 dec)** (was v0.0.1041)
+  - `MAPPING.md` §4b: 14 voorstellen voor originele plekken op basis van de bestaande tilesets, plus wat ontbreekt.
+- **Brainstorm plekken en dungeons (9 dec)** (was v0.0.1042)
+  - `IDEEEN.md`: Jordi's ideeën (wolkendungeon met donderwolken-paletswaps, industriële facility met kapotte machines en zuurbaden/atomic, psychic tempel met veranderende layout, Magicant-achtige fairy wereld) + techniek + voorstellen Claude (corrupte glitchzone, spooktrein-dungeon, tijd-stilstand-ruïne, omgekeerde wereld, krimpen).
+- **Glitch city, spooktrein-dungeon en krimpwereld positief ontvangen (9 dec)** (was v0.0.1043)
+  - `IDEEEN.md`: Jordi vindt glitch city, de spooktrein-dungeon en de krimpwereld (vgl. Mario Land 2) goede ideeën.
+- **Mapping: schatting omvang en vergelijking (9 dec)** (was v0.0.1044)
+  - `MAPPING.md` §6a: ±19–25 steden/dorpen, ±40–55 routes, ±30 dungeons; vergeleken met Kanto t/m Unova.
+- **Besluit: alleen gymsteden naar een echte stad (9 dec)** (was v0.0.1045)
+  - Jordi: niet-gymplekken worden niet meer naar een stad vernoemd; vast: enorme waterval (Iguazú als inspiratie) en de Galápagos; de rest vrij. Vastgelegd in `MAPPING.md`, `REGIO.md`, `KAARTEN.md`, Stand van zaken.
+- **Regioschets v1 (9 dec)** (was v0.0.1051)
+  - `docs/concept/regioschets1.png` + `tools/concept/regioschets.py`: schema van de hele regio (blokjes en lijnen, werktitels). Uitleg in `MAPPING.md` §8 (wat van Jordi is, wat Claude plaatste).
+- **Regiokaart v4 (9 dec)** (was v0.0.1052)
+  - `docs/concept/regiokaart4.png` / `regiokaart4_namen.png` + `tools/concept/regiokaart4.py`: vorm van v3, plaatsen en routes volgens de regioschets, korte werktitels, nieuwe dungeons voorlopig neergezet (*), spooktrein als rails. `MAPPING.md` §9, `REGIO.md`, Stand van zaken bijgewerkt.
+- **Reactie op regiokaart v4 (15 dec)** (was v0.0.1053)
+  - `MAPPING.md` §9: Jordi vindt v4 "een best goede basis, mooie startlocatie ook" (de plek op de kaart).
+- **Regiokaart v5: gekrompen naar de maat van de game (15 dec)** (was v0.0.1054)
+  - v4 (48×28) past niet op het GBA-scherm; de kaart in de game is 28×15 vakken. Jordi: "liever krimpen voor het overzicht".
+  - `tools/concept/regiokaart5.py` → `docs/concept/regiokaart5.png` en `regiokaart5_namen.png`: vormen blijven in v4-coördinaten en worden ongelijkmatig omgerekend (begin houdt meer ruimte); plekken en routes met de hand op het raster; Galápagos vergroot; legenda v5.
+  - `MAPPING.md` §10 (wat nog nodig is voor de game), `REGIO.md`, Stand van zaken.
+
+### [v0.0.1161] - Battle! Trainer ronde 3: gelaagd (18 dec)
 - Jordi over ronde 2: "Elk nummer dat je maakt blijft telkens hetzelfde doen, 1 toon die de hele melodie bepaalt en continu aanwezig is. [...] in de hoenn battle theme, zijn er de hoorns die 1 melodie spelen, maar die worden telkens ondersteund door een lekkere percussie, 1 andere melodie op de achtergrond en op momenten zelfs keyboards, een baslijn, wat jij doet vanaf 5 seconden is telkens 1 dominante lijn aan geluid, met wat lichte percussie, dan stopt die, de volgende dominante lijn met wat lichte percussie, dat maakt het heel erg budget". Verder: moderne games = meerdere instrumenten samen op de melodie, maar "dat hoeft niet eens per se, gezien je met gen 3 geluiden werkt"; "dan heb je meer aan mijn gen 1 t/m 3 feedback, tenzij dat echt niet lukt, dan moeten we gaan samplen". Volledig in `docs/concept/muziek/TRAINER_BATTLE.md` §9.
 - Gemeten in `mus_vs_trainer`: 5–7 sporen tegelijk actief; bas altijd 8 noten per maat; pauken ±2,5 per maat; PSG als tweede lijn/pad.
 - Ronde 3 (`tools/grounded/fu_trainer_battle.py`, songs 624–626, previews `fu_vs_trainer_*.mp3`): zelfde melodie (nu met meer beweging), nieuw arrangement: melodie trompet + hoorn, tweede melodie strijkers, orgel/piano op momenten, lopende bas, pauken/toms/snare met ghost notes, PSG-arpeggio en -pad; in elke maat ≥ 6 lagen. Elk instrument een eigen spoor. Kleuren A percussie, B Andes, C latin rock.

@@ -5046,3 +5046,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1104] - Frame 2: batch E goedgekeurd, Gemini-prompts voor de rest (18 dec)
 - Jordi: "Goedgekeurd" (Picapau, Pecklith, Terroraxe, Gnomini, Gnomad). Alle frame 2's per script zijn af.
 - `graphics_proef/pakketten/FRAME2_GEMINI.md`: de frame 2-prompts van de 55 open soorten op één plek (uit de pakketten, met bijlagepad; bijlagen gecontroleerd tegen de huidige fronts; Abra regional zonder open mond, want het ontwerp heeft geen mond). Prompts in de chat gegeven.
+
+### [v0.0.1105] - Frame 2: werkpagina voor de telefoon (18 dec)
+- Jordi werkt vanaf zijn telefoon en heeft de bijlagen nodig: pagina https://claude.ai/artifact/HMPWWuqrgTrXTC3ckawBZu met per soort de 8×-bijlage, de prompt (kopieerknop) en een vinkje "af" (de 55 soorten uit `pakketten/FRAME2_GEMINI.md`).

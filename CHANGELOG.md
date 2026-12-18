@@ -5058,3 +5058,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Alle verwijzingen bijgewerkt (NAMEN.md, SPEC's, icoonconfigs en -rapporten, frame 2-lijsten, scripts); CHANGELOG en `docs/ungrounded/` niet. Controle: geen verwijzing meer naar een oude naam; overzichtsvel gelijk aan vóór het hernoemen (opnieuw opgeslagen, de oude versie liep een paar pixels achter); WACHTRIJ per soort gelijk (131 van 137).
 - Fout uit v0.0.1095 hersteld: `icoon_pijplijn/wachtrij.py` las de soorten nog uit `maak_vel.py` en crashte; leest nu NAMEN.md.
 - Regel in NAMEN.md + CLAUDE.md: eindsprite heet `<naam>.png` (kleine letters, `_`; regionale vormen `<soort>_regional.png`); mapnamen blijven werknamen.
+
+### [v0.0.1108] - Cries Gnome-lijn, ronde 1 (18 dec)
+- Jordi: "Late we cries maken voor de Gnomini lijn." Vijf cries in `docs/concept/cries/gnome/` (Gnomini, Gnomad, Gnometrotter Rock/Grass/Ice), Jordi's woorden en de opbouw in `docs/concept/cries/README.md`.
+- Nieuw: `tools/grounded/fu_cries.py` (cries synthetiseren: harmonischen onder klinkerformanten, gevormde ruis, galm; 8-bit 13379 Hz). Nog niet in de ROM.

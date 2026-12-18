@@ -5167,3 +5167,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1134] - Keuze Regiaqua en Regicosmo (18 dec)
 - Jordi: "1 voor aqua en 2 voor cosmo". Regiaqua: frame 2 = armen omhoog (beide armen 8 px hoger, 25 graden naar buiten), frametabel 2x wisselen; `batch_b/batch_b_f2.py` (functie `regiaqua`) maakt nu deze versie, `batch_b/regiaqua_anim_front.png` + gif bijgewerkt. Regicosmo: de manen draaien doorlopend om de planeet (eigen code, losse sprites; `legendaries/regicosmo_baan.gif`). Beide vastgelegd in `batch_b/animids.txt`.
+
+### [v0.0.1135] - Frame 2 helemaal af (18 dec)
+- Jordi: "Pumakay, Yakuray en Mamallpa zijn goed zo". Hun eigen animaties zijn goedgekeurd (`frame2/af/animids.txt`). Daarmee heeft elke soort een frame 2 en is elke animatie gekozen. Eigen code (gloed, zonneflits, blaadjes, mist, bloemen, baan van de manen, shoryuken met sneeuwvlokken) komt erin zodra de soorten in de ROM zitten.

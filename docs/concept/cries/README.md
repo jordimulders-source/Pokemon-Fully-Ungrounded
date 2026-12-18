@@ -17,6 +17,8 @@ Ronde 3 (`gnome/r3/`): geen zelfgemaakte stem meer, maar bestaande cries geknipt
 
 Jordi over r3: "tja dit is gewoon makuhita"; daarna, over bestaande cries knippen en stapelen: "nee stop met deze methode". Die methode niet meer gebruiken. Volgende aanpak: nog open bij Jordi.
 
+Jordi: "doe eens een suggestie, je kan prima geluiden maken, maar misschien stuur ik je een verkeerde kant op". Ronde 4 (`gnome/r4/`, voorstel Claude): geen stem, een synth-motiefje. Gnomini "bwo-HUP!" (laag-hoog hupje = waggelstap), Gnomad lager met een extra stapje, Gnometrotter het hu-hu-hey-ho-ritme als marsje; pulsgolf met snelle aanzet-buiging, lichte grom, octaaf eronder, houten/aardewerk tikje op de hoofdtel. Lagen Rock/Grass/Ice uit r2.
+
 Ronde 1:
 
 | Soort | Bestand | Wat |

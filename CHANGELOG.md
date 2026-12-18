@@ -5340,3 +5340,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1164] - Cries Gnome-lijn: knipmethode gestopt (18 dec)
 - Jordi over r3: "tja dit is gewoon makuhita"; over bestaande cries knippen en stapelen: "nee stop met deze methode". Vastgelegd in `docs/concept/cries/README.md`; volgende aanpak open.
+
+### [v0.0.1165] - Cries Gnome-lijn, ronde 4: synth-motiefje (18 dec)
+- Op Jordi's vraag om een eigen suggestie: geen stem meer, maar een kort synth-motiefje per soort (Gnomini "bwo-HUP!", Gnomad lager met extra stap, Gnometrotter hu-hu-hey-ho als marsje) met houten tikje; `cries/gnome/r4/`, `r4()` in `fu_cries.py`.

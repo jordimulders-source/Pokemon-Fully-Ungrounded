@@ -336,8 +336,55 @@ def r3(outdir):
     write(f'{outdir}/gnometrotter_grass.wav', finish3(tro, grass2(n), 0.2))
     write(f'{outdir}/gnometrotter_ice.wav', finish3(tro, ice2(n), 0.3))
 
+# ---------- ronde 4: geen stem; synth-motiefje (hupje) + houten tik ----------
+def tone(dur, f0, amp, duty=((0, 0.3), (1, 0.45)), bend=0.0, growl=0.25, grate=34, detune=0.006):
+    """Pulsgolf met pulsbreedtemodulatie, snelle aanzet-buiging, lichte grom, twee iets ontstemde lagen."""
+    n = int(dur * SR); t = np.arange(n) / SR
+    f = interp(f0, n) * (1 + bend * np.exp(-t / 0.018))
+    d = interp(duty, n)
+    out = np.zeros(n)
+    for det, g in ((1 - detune, 0.5), (1 + detune, 0.5), (0.5, 0.35)):   # chorus + octaaf eronder
+        ph = np.cumsum(f * det) / SR % 1
+        sq = np.where(ph < d, 1.0, -1.0)
+        out += g * lowpass(sq, 1800)
+    out = lowpass(np.tanh(0.8 * out), 2000)
+    out *= 1 - growl * (0.5 + 0.5 * np.sin(2 * np.pi * grate * t))
+    return out / (np.abs(out).max() + 1e-9) * interp(amp, n)
+
+def tik(fr=900, L=0.05):
+    """Houten/aardewerk tikje: twee snel uitdovende resonanties."""
+    n = int(L * SR); t = np.arange(n) / SR
+    return (np.sin(2 * np.pi * fr * t) + 0.6 * np.sin(2 * np.pi * fr * 2.3 * t)) * np.exp(-t / 0.008)
+
+ENV = [(0, 0), (0.06, 1), (0.6, 0.8), (1, 0)]
+
+def r4(outdir):
+    # Gnomini: "bwo-HUP!"
+    a = mixdown([(0.8, 0.00, tone(0.12, [(0, 210), (1, 190)], ENV, bend=-0.3)),
+                 (1.0, 0.13, tone(0.26, [(0, 300), (0.25, 330), (1, 250)], ENV, bend=0.35)),
+                 (0.5, 0.13, tik(1100))], 0.5)
+    write(f'{outdir}/gnomini.wav', finish2(a))
+    # Gnomad: lager, extra stapje: "bwo-bwo-HUUP"
+    g = mixdown([(0.8, 0.00, tone(0.13, [(0, 160), (1, 145)], ENV, bend=-0.3, growl=0.35)),
+                 (0.8, 0.15, tone(0.13, [(0, 175), (1, 160)], ENV, bend=-0.3, growl=0.35)),
+                 (1.0, 0.30, tone(0.36, [(0, 230), (0.25, 255), (1, 175)], ENV, bend=0.35, growl=0.35)),
+                 (0.5, 0.30, tik(850))], 0.75)
+    write(f'{outdir}/gnomad.wav', finish2(g))
+    # Gnometrotter: marsje hu-hu-hey-ho
+    m = mixdown([(0.75, 0.00, tone(0.12, [(0, 140), (1, 130)], ENV, bend=-0.3, growl=0.4)),
+                 (0.75, 0.17, tone(0.12, [(0, 140), (1, 130)], ENV, bend=-0.3, growl=0.4)),
+                 (1.0, 0.36, tone(0.32, [(0, 210), (0.3, 235), (1, 225)], ENV, bend=0.3, growl=0.4)),
+                 (1.0, 0.72, tone(0.45, [(0, 190), (0.3, 180), (1, 120)], ENV, bend=0.2, growl=0.45)),
+                 (0.45, 0.36, tik(700)), (0.45, 0.72, tik(650))], 1.25)
+    n = len(m)
+    write(f'{outdir}/gnometrotter_rock.wav', finish2(m, rock2(n), 0.4))
+    write(f'{outdir}/gnometrotter_grass.wav', finish2(m, grass2(n), 0.2))
+    write(f'{outdir}/gnometrotter_ice.wav', finish2(m, ice2(n), 0.3))
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
+    if outdir.endswith('r4'):
+        return r4(outdir)
     if outdir.endswith('r3'):
         return r3(outdir)
     if outdir.endswith('r2'):
@@ -357,4 +404,4 @@ def main(outdir):
     write(f'{outdir}/gnometrotter_ice.wav', finish(base, ice_layer(n), 0.5, rev=0.24))
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/gnome/r3')
+    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/gnome/r4')

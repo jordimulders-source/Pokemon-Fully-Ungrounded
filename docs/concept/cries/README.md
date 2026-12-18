@@ -56,6 +56,19 @@ Ronde 6 (`starters/r6/`, alleen Curiqui): hinnik 1,1 → 1,7 s (geheel met galm 
 
 **Goedgekeurd (Jordi, 18 dec: "Ja naar af"): `starters/af/`** = Palpaca, Llamauler, Bandolingo, Vigiloot, Nocticue, Moonkey uit r3; Cholucha uit r5; Coathief = r5-B (zwiep); Curiqui uit r6. Nog niet in de ROM (stappen onder de Gnome-lijn).
 
+## Batch 2 (`batch2/`, 18 dec): Cuyby, Cuychu, Tillegs, Harvestilt, Kiskiddo, Princadee, Sunperor, Zapacha
+Jordi: "volgende batch cries". Volgorde van NAMEN.md na de starters. Script `tools/grounded/fu_cries_batch2.py`, aanpak van de goedgekeurde starters (geluid van het echte dier overdreven, eigen klankbron per soort, typelaag erachter). Luisterpagina: https://claude.ai/artifact/S7Qd6MZQD9h7moCrrHdLep
+
+Ronde 1 (`batch2/r1/`, voorstel Claude, niet beluisterd, alleen spectrogram):
+- Cuyby: cavia-"wheek": "wiek-wiek-WIEEEK!" (FM-fluitgil die omhoog schiet), 1,1 s.
+- Cuychu: lager en langer; cavia-rumble (lage ratelende pulsjes) → volle wiebelende gil → rumble; stro-geknisper erachter (hooiberg), 1,5 s.
+- Tillegs: langpootmug: dunne, wankele vleugelzoem die zenuwachtig omhoog bibbert, tikkende pootjes, "iep!" van schrik (bang, misbegrepen), 1,2 s.
+- Harvestilt: hooiwagens zijn stil, dus het landbouwvoertuig: tuffende motor slaat aan, zware lage zoem, vier stampende poten in de aarde (ploegen), 1,7 s.
+- Kiskiddo: de kiskadie roept zijn naam: "kis-ka-DEE!" (twee korte fluitjes + lange uithaal), 1,1 s.
+- Princadee: koningstiran-gekwetter "pip-pip-pip" → lange triller; Fire: knetteren + opflakkerende vlam, 1,4 s.
+- Sunperor: bergcaracara: schorre kakel-reeks "kra-kra-kra-KRAAAH" (blokgolf met raspende ruis-AM); zonnegloed (warm zwevend akkoord, Psychic) + vlam, 1,9 s.
+- Zapacha: viscacha-alarmroep: nasale "kwiek!"-piepjes (smalle pulsgolf, eigen bron, geen fluit), laatste lang met een hikje; vonkjes (Electric), 1,1 s.
+
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"
 

@@ -5389,3 +5389,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1178] - Cries starters goedgekeurd (18 dec)
 - Jordi: "Ja naar af". Eindversies in `docs/concept/cries/starters/af/` (Palpaca, Llamauler, Bandolingo, Vigiloot, Nocticue, Moonkey uit r3; Cholucha r5; Coathief r5-B; Curiqui r6). Nog niet in de ROM. Les in `docs/lessen/CRIES.md`.
+
+### [v0.0.1179] - Cries batch 2, ronde 1 (18 dec)
+- Jordi: "volgende batch cries". Cuyby, Cuychu, Tillegs, Harvestilt, Kiskiddo, Princadee, Sunperor, Zapacha in `docs/concept/cries/batch2/r1/` (script `tools/grounded/fu_cries_batch2.py`, per soort het geluid van het echte dier + typelaag; beschrijving in `docs/concept/cries/README.md`). Luisterpagina: https://claude.ai/artifact/S7Qd6MZQD9h7moCrrHdLep. Nog niet in de ROM.

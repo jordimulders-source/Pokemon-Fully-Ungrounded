@@ -181,3 +181,9 @@ Jordi: "V is voller, ga daarop verder, behoud deze versie ook en maak nog een pa
 ### Kunturay af (18 dec)
 Jordi: "Doe maar ruimte committen". Gekozen: `kunturay_v_ruimte` → `docs/concept/kreten/af/kunturay.wav` (+ `kunturay_dubbel.wav`). Bouwen: `kunturay_v_ruimte()` in `proef/maak_proef.py`. Inbouwen in de ROM pas als Kunturay zelf in de ROM komt (stappen: §4 punt 7).
 - **Werkwijze die werkte (voor de andere legendaries):** stem met lettergrepen ("Ka-whuuuu-huu") + dicht pakket van ±100 licht ontstemde stemmen dat de toonhoogte en luidheid van de stem volgt (octaaf eronder, boventoonlagen 1–5), heldere banden 2–3 en 4–5 kHz, laag eruit gefilterd zoals Lunala, galm 0,4 / staart 0,8 s. Niet: ruisbed, korrels (druppels), vibrato/koorklank (spookachtig), pakket met een eigen verloop (twee cries langs elkaar).
+
+### Werkwijze per kreet (Jordi, 18 dec)
+Jordi: "Nee ik wil zelf de richting blijven bepalen. Ik vind cries leuk om zelf een rol in te spelen".
+- Jordi bepaalt per kreet de richting (zoals "Ka-whuuuu-huu", "voller", "glimmend"); Claude maakt niets zelf af op basis van een recept. Recepten (zoals Kunturay af) zijn gereedschap, geen automatische piloot.
+- Begin van elke kreet: Jordi's richting vragen (klank, lettergrepen, voorbeelden uit bestaande kreten), daarna varianten en A/B's tot Jordi kiest.
+- Gesprekken: per lijn (legendaries per stuk); geen batches waarin Claude zelfstandig doorwerkt.

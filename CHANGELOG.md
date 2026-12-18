@@ -5132,3 +5132,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1124] - Frame 2: zonneflits-proef Kunturay (18 dec)
 - Jordi: "Bij Kunturay vind ik de kleuren goed, is het mogelijk om er nog een soort gouden cirkel met rood erin vanuit het midden te laten vergroten als een soort van zonne flash". Proef: tijdens de gouden gloed groeit een rode schijf met gouden rand vanuit het midden en vervaagt; versie achter en voor de vogel (`frame2/af/kunturay_zon_achter.gif`, `kunturay_zon_voor.gif`, script `batch_09/kunturay_zon.py`). In de game: eigen sprite of BG-effect, eigen code; inbouwen zodra Kunturay in de ROM zit.
+
+### [v0.0.1125] - Frame 2: animatie Kunturay gekozen (18 dec)
+- Jordi: "Achter met waggel". Kunturay: rood en daarna goud gloeien, zonneflits (rode cirkel met gouden rand) groeit achter de vogel, met waggel (`ANIM_H_SLIDE_WOBBLE`). Gif `frame2/af/kunturay_zon_achter_waggel.gif`, vastgelegd in `frame2/af/animids.txt`; inbouwen (eigen code) zodra Kunturay in de ROM zit.

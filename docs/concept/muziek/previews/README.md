@@ -58,3 +58,9 @@ cavaquinho, 7-snarige baslijn, fluitmelodie · 20 s paradinha (surdo's stil, tam
 26 s virada · 28 s A2: fluit + trompet in tertsen · 44 s C: bateria met trompetriff (gafieira) · 60 s terug naar A.
 **Beoordelen:** de proef uit `docs/concept/MUZIEK.md` (samba op de GBA): klinkt de batucada als een échte bateria of als
 rommel? Welke trommel mist of is te veel? (Agogô en cuíca vallen in de volste stukken soms even weg: stemverdeler.)
+
+## fu_mamallpa_*.mp3: Battle! Mamallpa, schets v1 (617–622, 18 dec, 120 bpm, E-mineur)
+Zes varianten: bezetting `sikuri` (alleen zampoña's) / `koper` (+ fanfare) / `quena` (+ quena), en het warme deel als
+B-deel (`_b`) of als korte overgang vlak voor de loop (`_eind`). Tijden: 0 s zampoña-roep alleen · 8 s puls erbij ·
+12 s A hymne · 28 s A2 · 44 s C mysterieus · 60 s warm B-deel (`_b`, loop op 76 s) of A3 tutti + 76 s warme overgang
+(`_eind`, loop op 84 s). Details en Jordi's woorden: `docs/concept/MUZIEK.md` → Battle! Mamallpa.

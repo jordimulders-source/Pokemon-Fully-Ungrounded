@@ -5170,3 +5170,9 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1135] - Frame 2 helemaal af (18 dec)
 - Jordi: "Pumakay, Yakuray en Mamallpa zijn goed zo". Hun eigen animaties zijn goedgekeurd (`frame2/af/animids.txt`). Daarmee heeft elke soort een frame 2 en is elke animatie gekozen. Eigen code (gloed, zonneflits, blaadjes, mist, bloemen, baan van de manen, shoryuken met sneeuwvlokken) komt erin zodra de soorten in de ROM zitten.
+
+### [v0.0.1136] - Battle! Mamallpa: schets v1 in zes varianten (18 dec)
+- Richting met Jordi bepaald (plechtig + mysterieus, later een beetje warm; huayno-puls; zampoña's/sikuri voorop;
+  fluitintro zoals Ho-Oh's thema): `docs/concept/MUZIEK.md` → Battle! Mamallpa.
+- `tools/grounded/mamallpa_theme.py`: songs 617–622 (`MUS_FU_VS_MAMALLPA_{SIKURI,KOPER,QUENA}_{B,EIND}`), voicegroup `fu`.
+  Opgenomen met batchrec: 0 overlopen, piek 94–101. Previews: `docs/concept/muziek/previews/fu_mamallpa_*.mp3`.

@@ -71,3 +71,22 @@ Algemeen: "prima testronde, de muziek gaat wel goedkomen". **Muziek staat even o
 - **Bende (615):** wel ok, maar het typische reggaeton-dembow ontbreekt, en een fluitje hoort daar niet de hoofdtoon te hebben.
 - **Samba (616):** klinkt tof, maar is geen samba. De cuíca is geinig opgelost.
 - **Algemeen:** niet elk nummer moet een fluitje de melodie laten spelen. Let op valse fluiten (quena/zampoña-samples of stemming nakijken).
+
+## Battle! Mamallpa (18 dec, schets v1)
+**Jordi letterlijk (18 dec):** "Gezien ze echt de pachamama is, wordt een theme niet episch of super snel, maar meer gewoon
+bijzonder, je staat letterlijk met een almighty being als het gaat om de aarde. Andes invloeden qua instrumentatie."
+Op Claudes vragen: gevoel "1, 2 en later in het nummer één beetje 3 ook" (1 plechtig/hymne, 2 mysterieus/oud,
+3 warm/moederlijk); ritme "Gemiddeld, huayno-puls"; hoofdrol "Zampoña's (sikuri)"; Pokémon-gevoel: "Beetje zoals de
+ho oh theme, die overduidelijk met Chinese fluiten begint. Alsof een soort andes blazer orkest het epische moment
+bespeelt dat je nu tegenover de pachamama staat". Bezetting: "Geen idee hoe die heten, probeer maar variaties anders";
+opening: "Ja, fluitintro eerst"; plek van het warme deel (B-deel of vlak voor de loop): "Test 1 en 2 beide".
+
+**Schets v1** (`tools/grounded/mamallpa_theme.py`, songs 617–622, previews `muziek/previews/fu_mamallpa_*.mp3`):
+120 bpm, E-mineur. Vorm: intro 0 s (4 maten zampoña-roep alleen, met wind; bombo-roffel) · 8 s puls erbij
+(hoquetus-riff) · 12 s A hymne · 28 s A2 voller · 44 s C mysterieus (E-frygisch, halve puls, drone) · 60 s warm
+(`_b`: B-deel van 8 maten in G-majeur; `_eind`: eerst A3 tutti, dan 76 s een warme overgang van 4 maten) · loop naar A.
+Zampoña's als sikuri: melodie om en om over ira (links) en arca (rechts), toyo een octaaf lager, chuli een octaaf hoger.
+Varianten: `sikuri` (alleen zampoña's), `koper` (+ trompet/trombone/tuba), `quena` (+ quena; leidt het warme deel).
+Eigen invulling Claude (schrappen als Jordi het niet wil): charango-rasgueo en -tremolo, bas, chajchas en een zacht
+PSG-arpeggio als begeleiding in alle varianten; toonsoorten; vibrato bewust klein (diepte 8) tegen 'valse fluiten'
+(eerdere feedback; de samples zelf zitten op ±10 cent).

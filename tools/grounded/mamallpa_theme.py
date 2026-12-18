@@ -1,0 +1,230 @@
+#!/usr/bin/env python3
+"""Fully Ungrounded: Battle! Mamallpa (schets v1, 18 dec), op de gedeelde instrumentenset (voicegroup `fu`).
+
+Jordi (18 dec): "niet episch of super snel, maar meer gewoon bijzonder, je staat letterlijk met een almighty being als
+het gaat om de aarde. Andes invloeden qua instrumentatie." Keuzes: gevoel plechtig/hymne + mysterieus/oud, "en later
+in het nummer één beetje" warm/moederlijk; gemiddeld tempo met huayno-puls; hoofdrol zampoña's (sikuri); "Beetje zoals
+de ho oh theme, die overduidelijk met Chinese fluiten begint. Alsof een soort andes blazer orkest het epische moment
+bespeelt"; fluitintro eerst, dan pas bombo en puls. Bezetting: "probeer maar variaties"; warm deel: "test 1 en 2 beide".
+
+Zes varianten (bezetting x plek van het warme deel), songs 617-622:
+  sikuri  alleen zampoña's (ira/arca in hoquetus, toyo een octaaf lager, chuli een octaaf hoger)
+  koper   zampoña's + trompet/trombone/tuba (Bolivaanse fanfare)
+  quena   zampoña's + quena
+  _b      warm deel = B-deel (8 maten, G-majeur) vóór de loop
+  _eind   tutti-climax (A3), dan een korte warme overgang (4 maten) vlak voor de loop
+Vorm: intro (4 maten fluiten alleen, 2 maten puls erbij) | A hymne (Em) | A2 voller | C mysterieus (E-frygisch,
+halve puls) | B warm of A3 + warm | loop naar A.
+Gebruik: python3 tools/grounded/mamallpa_theme.py"""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fu_themes import Arr, p, place, drums, strum, CHORD, BOMBO, ARO, CRASH
+
+# A: hymne in E-mineur (16en)
+M_A = ['E5:4 G5:2 A5:2 B5:6 A5:2', 'G5:2 A5:2 G5:2 E5:2 D5:8', 'E5:4 G5:2 A5:2 B5:4 D6:4', 'E6:8 D6:4 B5:4',
+       'A5:4 B5:2 A5:2 G5:4 E5:4', 'D5:4 E5:2 G5:2 A5:8', 'B5:3 A5:1 G5:2 E5:2 F#5:4 D#5:2 F#5:2', 'E5:16']
+M_A_CH = ['Em', 'D', ('Em', 'G'), 'C', 'Am', 'D', ('C', 'B7'), 'Em']
+# C: mysterieus, E-frygisch boven een E-drone
+M_C = ['E5:6 F5:2 E5:8', 'D5:4 E5:4 F5:4 G5:4', 'A5:6 G5:2 F5:4 E5:4', 'E5:16',
+       'B5:6 C6:2 B5:8', 'A5:4 B5:4 C6:4 D6:4', 'E6:6 D6:2 C6:4 B5:4', 'B5:12 r:4']
+M_C_CH = ['Em', 'Dm', 'F', 'Em', 'Em', 'Am', 'C', 'B7']
+# B: warm, moederlijk (G-majeur), terug naar Em via B7
+M_W = ['D5:4 G5:4 B5:6 A5:2', 'G5:4 E5:4 D5:8', 'E5:4 G5:4 A5:4 B5:4', 'A5:12 r:4',
+       'B5:4 D6:4 E6:6 D6:2', 'B5:4 A5:4 G5:8', 'A5:4 B5:2 A5:2 G5:4 F#5:4', 'G5:8 F#5:4 D#5:4']
+M_W_CH = ['G', 'C', 'C', 'D', ('G', 'Em'), 'C', ('Am', 'D'), ('G', 'B7')]
+W_SHORT = [0, 5, 6, 7]                                     # korte warme overgang: maat 1, 6, 7, 8 van B
+# intro: de roep (fluiten alleen), dan de hoquetus-riff met puls
+M_I = ['B4:2 E5:2 G5:2 B5:10', 'A5:2 G5:2 E5:2 D5:4 E5:6', 'B4:2 E5:2 G5:2 B5:6 D6:4', 'E6:12 r:4']
+I_RIFF = ['E5 G5 A5 B5 A5 G5 E5 D5 E5 G5 A5 B5 D6 B5 A5 G5', 'E5 G5 A5 B5 D6 E6 D6 B5 A5 G5 E5 D5 B4 D5 F#5 D#5']
+I_RIFF_CH = [('Em', 'D'), ('C', 'B7')]
+FILL = 'E5 G5 A5 B5 D6 B5 A5 G5'                           # hoquetus-vulling in de laatste halve maat
+
+
+def chords_of(spec):
+    return [(spec, 0, 16)] if isinstance(spec, str) else [(spec[0], 0, 8), (spec[1], 8, 8)]
+
+
+def parse(text):
+    pos, out = 0.0, []
+    for tok in text.split():
+        nm, d = tok.split(':') if ':' in tok else (tok, '1')
+        d = float(d)
+        if nm != 'r':
+            out.append((pos, d, p(nm)))
+        pos += d
+    return out
+
+
+def make(orch, form):
+    bpm = 120
+    tr = [('ira', 75, 104, 40, 'ds'), ('arca', 75, 104, 88, 'ds'), ('toyo', 75, 88, 64, 'ds'),
+          ('chuli', 75, 72, 72, 'ds')]
+    if orch == 'koper':
+        tr += [('tpt', 56, 92, 76, 'ds'), ('trb', 57, 96, 52, 'ds'), ('tuba', 58, 96, 64, 'ds')]
+    if orch == 'quena':
+        tr += [('quena', 73, 96, 70, 'ds')]
+    tr += [('strum', 26, 76, 84, 'ds'), ('pluck', 25, 72, 44, 'ds'), ('bass', 33, 100, 64, 'ds'),
+           ('bombo', 127, 108, 64, 'drum'), ('wind', 123, 40, 64, 'psg'), ('shk', 122, 42, 70, 'psg'),
+           ('arp', 82, 40, 64, 'psg')]
+    a = Arr('vs_mamallpa_%s_%s' % (orch, form), bpm, tr)
+    has = {t[0] for t in tr}
+    I, A1 = 0, 6
+    A2, C = A1 + 8, A1 + 16
+    X = C + 8                                                # na C: B (8) of A3 (8) + warm (4)
+    END = X + 8 if form == 'b' else X + 12
+
+    def hock(bar, text, vel=104, toyo=True, chuli=False, ln=None):
+        """Sikuri: de melodie om en om over ira (links) en arca (rechts), toyo een octaaf lager, chuli hoger."""
+        for k, (pos, d, n) in enumerate(parse(text)):
+            l = ln if ln is not None else (d * 0.9 if d >= 2 else 0.85)
+            v = vel + (8 if pos % 4 == 0 else 0)
+            a.n('ira' if k % 2 == 0 else 'arca', bar, pos, l, n, v)
+            if toyo:
+                a.n('toyo', bar, pos, l, n - 12, v - 12)
+            if chuli:
+                a.n('chuli', bar, pos, l, n + 12, v - 18)
+
+    def run16(bar, notes, start=0, vel=100, toyo=False):
+        hock(bar, ('r:%d ' % start if start else '') + ' '.join(n + ':1' for n in notes.split()), vel, toyo=toyo)
+
+    huayno = [(q * 4 + o, l, v) for q in range(4) for o, l, v in ((0, 2, 106), (2, 1, 68), (3, 1, 84))]
+
+    def groove(b, spec, mode='full'):
+        """mode: full (huayno), light (warm), half (mysterieus: alleen bombo op 1 en 3, drone-bas)."""
+        for ch, s0, ln in chords_of(spec):
+            root = CHORD[ch][0]
+            r, f = place(root, 33), place((root + 7) % 12, 33)
+            if mode == 'half':
+                continue
+            strum(a, 'strum', b, ch, [(s0 + x, l, v - (18 if mode == 'light' else 0)) for x, l, v in huayno if x < ln])
+            for h in range(0, ln, 8):
+                a.n('bass', b, s0 + h, 3, r, 108 if mode == 'full' else 96)
+                a.n('bass', b, s0 + h + 4, 3, f if h == 0 else r + 12 if r + 12 <= 52 else r, 96)
+            if mode == 'full' and 'arp' in has:
+                tones = sorted(place(t, 72) for t in CHORD[ch][1][:3])
+                tones += [tones[0] + 12]
+                for k in range(ln):
+                    a.n('arp', b, s0 + k, 0.6, tones[[0, 1, 2, 3, 2, 1][k % 6]], 60 if k % 4 == 0 else 44)
+        if mode == 'half':
+            a.n('bass', b, 0, 15.5, p('E2'), 92)
+            drums(a, 'bombo', b, [(0, 116), (8, 96)], BOMBO, ln=3)
+            drums(a, 'bombo', b, [(6, 48), (14, 52)], ARO)
+            return
+        for half in (0, 8):                                  # bombo: |X . a X|X . a a|
+            for pos, nt, v in ((0, BOMBO, 118), (2, ARO, 64), (3, BOMBO, 86), (4, BOMBO, 106), (6, ARO, 68),
+                               (7, ARO, 54)):
+                if mode == 'light' and pos == 3:
+                    continue
+                a.n('bombo', b, half + pos, 2.5 if nt == BOMBO else 0.75, nt, v - (14 if mode == 'light' else 0))
+        for k in range(8):                                   # chajchas
+            a.n('shk', b, k * 2, 0.5, 86, (66 if k % 2 == 0 else 44) - (12 if mode == 'light' else 0))
+
+    def tremolo(b, spec, lo=64, vel=86):
+        for ch, s0, ln in chords_of(spec):
+            arp = sorted(place(t, lo) for t in CHORD[ch][1][:3])
+            arp += [arp[0] + 12]
+            for k in range(ln):
+                a.n('pluck', b, s0 + k, 0.8, arp[[0, 1, 2, 3, 2, 1, 2, 1][k % 8]], vel if k % 4 == 0 else vel - 20)
+
+    def brass_pad(b, spec, vel=84, top=False):
+        """koper: lange akkoorden (trombone terts/kwint, tuba grondtoon), optioneel trompet bovenop."""
+        for ch, s0, ln in chords_of(spec):
+            root, tones = CHORD[ch]
+            a.n('tuba', b, s0, ln - 0.5, place(root, 36), vel + 6)
+            a.n('trb', b, s0, ln - 0.5, place(tones[1], 50), vel)
+            if top:
+                a.n('tpt', b, s0, ln - 0.5, place(tones[2], 62), vel - 10)
+
+    # ---------------- intro: de roep, fluiten alleen (Ho-Oh-achtig: het moment zelf) ----------------
+    for i in range(4):
+        hock(I + i, M_I[i], vel=110, chuli=i >= 2)
+        if orch == 'koper':
+            brass_pad(I + i, ['Em', 'D', 'Em', 'C'][i], vel=80 + i * 6)
+        if orch == 'quena' and i >= 2:
+            for pos, d, n in parse(M_I[i]):
+                if d >= 4:
+                    a.n('quena', I + i, pos, d * 0.92, n + 12, 92)
+    a.n('wind', I, 0, 63, 52, 90)
+    for k in range(8):                                       # bombo-roffel naar de puls
+        a.n('bombo', I + 3, 8 + k, 1.5 if k < 7 else 3, BOMBO, 60 + k * 8)
+    for i in range(2):                                       # puls erbij: hoquetus-riff
+        run16(I + 4 + i, I_RIFF[i], vel=100, toyo=i == 1)
+        groove(I + 4 + i, I_RIFF_CH[i])
+        if orch == 'koper':
+            brass_pad(I + 4 + i, I_RIFF_CH[i], vel=86)
+    a.n('bombo', I + 4, 0, 6, CRASH, 100)
+
+    # ---------------- A: hymne; A2: voller (chuli + variant) ----------------
+    def section_a(b0, full=False):
+        for i in range(8):
+            hock(b0 + i, M_A[i] if i != 7 or full else 'E5:8', vel=106 if full else 102,
+                 toyo=not (full and orch == 'koper'), chuli=full and i >= 4 and orch != 'koper')
+            groove(b0 + i, M_A_CH[i])
+            if orch == 'koper' and full:
+                for pos, d, n in parse(M_A[i]):
+                    a.n('tpt', b0 + i, pos, d * 0.85 if d >= 2 else 0.8, n - 12, 92)
+                brass_pad(b0 + i, M_A_CH[i], vel=78)
+            elif orch == 'koper':
+                brass_pad(b0 + i, M_A_CH[i], vel=70)
+            if orch == 'quena' and full:                     # quena: tegenstem boven, op de lange noten
+                for pos, d, n in parse(M_A[i]):
+                    if d >= 4:
+                        a.n('quena', b0 + i, pos + 1, d * 0.85 - 1, n + 12, 90)
+        if not full:
+            run16(b0 + 7, FILL, start=8, vel=96)
+        a.n('bombo', b0, 0, 6, CRASH, 104)
+    section_a(A1)
+    section_a(A2, full=True)
+
+    # ---------------- C: mysterieus (E-frygisch, halve puls, toyo + chuli wijd, wind) ----------------
+    for i in range(8):
+        hock(C + i, M_C[i], vel=96, chuli=i >= 4 and orch != 'koper')
+        groove(C + i, M_C_CH[i], mode='half')
+        if i >= 4:
+            tremolo(C + i, M_C_CH[i], lo=60, vel=60)
+        if orch == 'koper':
+            brass_pad(C + i, M_C_CH[i], vel=72)
+        if orch == 'quena' and i in (3, 7):                  # quena als echo uit de verte
+            a.n('quena', C + i, 4, 10, p('B5') if i == 3 else p('D#6'), 78)
+    a.n('wind', C, 0, 127, 50, 90)
+    for k in range(8):
+        a.n('bombo', C + 7, 8 + k, 1.5, BOMBO, 56 + k * 9)
+
+    # ---------------- warm deel ----------------
+    def warm(b0, bars):
+        for j, i in enumerate(bars):
+            b = b0 + j
+            if orch == 'quena':                              # quena voorop, zampoña's een octaaf lager
+                for pos, d, n in parse(M_W[i]):
+                    a.n('quena', b, pos, d * 0.92 if d >= 2 else 0.8, n + 12, 96 + (6 if pos % 4 == 0 else 0))
+                hock(b, M_W[i], vel=88, toyo=False)
+            else:
+                hock(b, M_W[i], vel=100, toyo=orch != 'koper')
+            if orch == 'koper':
+                brass_pad(b, M_W_CH[i], vel=66)
+            groove(b, M_W_CH[i], mode='light')
+            tremolo(b, M_W_CH[i])
+        a.n('bombo', b0, 0, 6, CRASH, 80)
+
+    if form == 'b':
+        warm(X, range(8))
+    else:
+        section_a(X, full=True)                              # A3: tutti
+        warm(X + 8, W_SHORT)
+
+    a.vibrato('ira', depth=8, speed=40, min_len=6, delay=4)
+    a.vibrato('arca', depth=8, speed=40, min_len=6, delay=4)
+    if 'quena' in has:
+        a.vibrato('quena', depth=12, speed=44, min_len=5, delay=3)
+    if 'tpt' in has:
+        a.vibrato('tpt', depth=8, speed=50, min_len=6, delay=3)
+    order = ['ira', 'arca', 'bass', 'bombo', 'toyo'] + (['quena'] if 'quena' in has else []) + \
+        (['tpt', 'trb', 'tuba'] if 'tpt' in has else []) + ['strum', 'chuli', 'pluck']
+    a.build(A1, END, order)
+
+
+SONGS = [(o, f) for o in ('sikuri', 'koper', 'quena') for f in ('b', 'eind')]
+
+if __name__ == '__main__':
+    for o, f in SONGS:
+        make(o, f)

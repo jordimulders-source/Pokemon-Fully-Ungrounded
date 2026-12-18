@@ -623,6 +623,12 @@ gSongTable::
 	song mus_fu_la_paz, MUSIC_PLAYER_BGM, 0 @ 614
 	song mus_fu_bende, MUSIC_PLAYER_BGM, 0 @ 615
 	song mus_fu_samba, MUSIC_PLAYER_BGM, 0 @ 616
+	song mus_fu_vs_mamallpa_sikuri_b, MUSIC_PLAYER_BGM, 0 @ 617
+	song mus_fu_vs_mamallpa_sikuri_eind, MUSIC_PLAYER_BGM, 0 @ 618
+	song mus_fu_vs_mamallpa_koper_b, MUSIC_PLAYER_BGM, 0 @ 619
+	song mus_fu_vs_mamallpa_koper_eind, MUSIC_PLAYER_BGM, 0 @ 620
+	song mus_fu_vs_mamallpa_quena_b, MUSIC_PLAYER_BGM, 0 @ 621
+	song mus_fu_vs_mamallpa_quena_eind, MUSIC_PLAYER_BGM, 0 @ 622
 
 	.align 2
 dummy_song_header:

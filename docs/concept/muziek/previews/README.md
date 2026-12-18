@@ -100,3 +100,5 @@ de valse klank), in deze versie geen quena.
 Gemeten: 0 overlopen, piek 79/127, max −8,5 dB.
 - **v2** (`fu_mamallpa_sikuri_b_v2.mp3`, `fu_mamallpa_sikuri_eind_v2.mp3`): alleen sikuri; zonder synths, natuurlijker
   gespeeld. Tijden gelijk aan v1.
+- **v3** (`fu_mamallpa_sikuri_b_v3.mp3`, `fu_mamallpa_sikuri_eind_v3.mp3`): zonder crash-bekkens; opbouw met koor vanaf
+  36 s, climax in C (44–60 s, volle puls vanaf 52 s).

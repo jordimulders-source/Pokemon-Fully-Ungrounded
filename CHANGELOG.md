@@ -5236,3 +5236,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 ### [v0.0.1148] - Battle! Mamallpa v2: sikuri, zonder synths (18 dec)
 - Jordi: "Sikuri klinkt het beste. Maar mag nog iets gepolijster, iets natuurlijker, wat minder synths op de achtergrond. Het ritme is uitstekend".
 - `mamallpa_theme.py` maakt alleen nog de sikuri-varianten (618–619): PSG-arpeggio en -wind weg, chajchas als shaker-sample, zampoña's met frase-boog, kleine verschillen in sterkte en aanzet; slagwerk ongewijzigd. Previews `fu_mamallpa_sikuri_{b,eind}_v2.mp3`.
+
+### [v0.0.1149] - Battle! Mamallpa v3: zonder crashes, climax met koor (18 dec)
+- Jordi: "de trillingen op bijv 8-9 sec, 12 sec en daarna 28-29 seconden zijn vervelend. Hij mag ook nog wat meer opbouwen naar een climax vanaf ongeveer 40 seconden, met wat meer koren, wat epischer, dat stuk is iets te stil".
+- De trillingen waren de crash-bekkens: weg. Koor (vanilla 'aah', nieuw in de fu-set als programma 52) zwelt aan vanaf 36 s; C-deel met koor, sterkere zampoña's en vanaf 52 s de volle huayno-puls als climax. Previews `fu_mamallpa_sikuri_{b,eind}_v3.mp3`.

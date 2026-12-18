@@ -97,3 +97,10 @@ PSG-arpeggio als begeleiding in alle varianten; toonsoorten; vibrato bewust klei
 - **v2** (`fu_mamallpa_sikuri_{b,eind}_v2.mp3`, songs 618–619): geen PSG meer (arpeggio en wind weg; chajchas nu de
   shaker-sample uit de drumkit, zelfde patroon); zampoña's met een frase-boog over 2 maten, kleine verschillen in
   sterkte en arca/toyo/chuli 0–1 tick na ira (een groep blazers); slagwerk ongewijzigd. Warm deel (`_b`/`_eind`) nog open.
+- **Jordi over v2 (18 dec):** "de trillingen op bijv 8-9 sec, 12 sec en daarna 28-29 seconden zijn vervelend. Hij mag
+  ook nog wat meer opbouwen naar een climax vanaf ongeveer 40 seconden, met wat meer koren, wat epischer, dat stuk is
+  iets te stil". Oorzaak trillingen gemeten: de crash-bekkens (drumkit 53) op 8, 12 en 28 s (en zacht op 60 s).
+- **v3** (`fu_mamallpa_sikuri_{b,eind}_v3.mp3`): crashes weg. Koor (vanilla `classical_choir_voice_ahhs`, nieuw in de
+  fu-set als programma 52, twee stemmen) zwelt vanaf 36 s aan, met een bombo-roffel naar C; C (44–60 s) heeft het koor
+  door het hele deel, zampoña's sterker met chuli; eerste helft halve puls met zware bombo, tweede helft (52 s) de volle
+  huayno-puls als climax. Waar het koor zingt valt de toyo weg (kanalen). Gemeten: C nu ±35–60% luider dan in v2.

@@ -52,4 +52,4 @@ mr_mime_regional ANIM_V_SLIDE
 mr_prime ANIM_V_SLIDE
 jynx_regional ANIM_V_SLIDE
 hitmonchan_regional EIGEN (voorstel): shoryuken, draait om de lengteas en gaat omhoog tot deels uit beeld, evt. sneeuwvlokken (hitmonchan_regional_shoryuken*.gif); keuze Jordi open
-kunturay EIGEN (voorstel): rood daarna goud gloeien (GlowColor 2x), evt. met waggel; keuze Jordi open
+kunturay EIGEN (voorstel): rood daarna goud gloeien (GlowColor 2x, kleuren goedgekeurd) + gouden cirkel met rood die groeit als zonneflits (kunturay_zon_*.gif); achter/voor en waggel open

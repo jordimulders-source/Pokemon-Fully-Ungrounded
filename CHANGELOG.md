@@ -5328,3 +5328,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1161] - Cries Gnome-lijn, ronde 3 (18 dec)
 - Jordi over r2: "ik ben geen fan van de stem sample, klinkt echt uncanny, nog steeds te menselijk, niet als andere pokemon cries". r3 (`cries/gnome/r3/`) bouwt de stemmen uit bestaande cries (Makuhita, Impidimp, Hatenna, Morgrem, Bonsly, Hariyama, Grimmsnarl): knippen, toonhoogte, stapelen. Gnomini in A/B. Lagen Rock/Grass/Ice uit r2.
+
+### [v0.0.1162] - Cries Gnome-lijn: knipmethode gestopt (18 dec)
+- Jordi over r3: "tja dit is gewoon makuhita"; over bestaande cries knippen en stapelen: "nee stop met deze methode". Vastgelegd in `docs/concept/cries/README.md`; volgende aanpak open.

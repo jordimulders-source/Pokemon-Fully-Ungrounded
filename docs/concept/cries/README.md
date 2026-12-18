@@ -15,6 +15,8 @@ Jordi over r2: "ik ben geen fan van de stem sample, klinkt echt uncanny, nog ste
 
 Ronde 3 (`gnome/r3/`): geen zelfgemaakte stem meer, maar bestaande cries geknipt, in toonhoogte verschoven en gestapeld (`r3()` in het script). Gnomini A = Makuhita (iets hoger) + Impidimp-laag; B = Makuhita + begin van Hatenna. Gnomad = Makuhita lager/langer + Morgrem. Gnometrotter = hu-hu (Bonsly, lager) + hey (Makuhita hoog) + ho (Hariyama lager), Grimmsnarl zacht eronder; lagen Rock/Grass/Ice uit r2.
 
+Jordi over r3: "tja dit is gewoon makuhita"; daarna, over bestaande cries knippen en stapelen: "nee stop met deze methode". Die methode niet meer gebruiken. Volgende aanpak: nog open bij Jordi.
+
 Ronde 1:
 
 | Soort | Bestand | Wat |

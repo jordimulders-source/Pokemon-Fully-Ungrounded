@@ -1,0 +1,21 @@
+# Cries van eigen soorten – lessen
+
+Bron en voorbeeld: Gnome-lijn (18 dec), `docs/concept/cries/README.md` (alle rondes + Jordi letterlijk), script `tools/grounded/fu_cries.py` (`r4()`–`r6()` = de goedgekeurde aanpak).
+
+## Wat werkt (goedgekeurd)
+- **Synth-motiefje, geen stem:** een kort melodietje per soort (Gnomini "bwo-HUP!" = laag-hoog hupje). Pulsgolf met pulsbreedte-modulatie, snelle toonbuiging bij de aanzet, lichte grom (AM ±30 Hz), octaaf eronder, twee iets ontstemde lagen; de "klinker" zit in het toonverloop, niet in formanten.
+- **Helder filteren** (±3,5 kHz, `helder=True`); ±1,9 kHz was "te dof".
+- **Evolutielijn:** zelfde motief, lager en met een extra stap per fase; fase 3 mag Jordi's woorden als ritme volgen ("hu-hu-hey-ho" als marsje).
+- **Typelagen erachter, los van het ritme:** Rock = willekeurig gebrokkel + losse breuken (krak + lage rommel), niet op de tel (Jordi: "mag afwijken van het ritme"); Grass = korte ritselstootjes, zacht; Ice = getoonde krakjes + ijstinkels.
+- Formaat: 8-bit mono 13379 Hz (zoals latere-gen-cries in de expansion).
+
+## Wat niet werkt
+- **Menselijke stem nabootsen** (klinkerformanten, ademruis): "echt mensen stemmen", ook als FM-creature-stem: "uncanny, nog steeds te menselijk".
+- **Ruis als galm of ademlaag:** "teveel ruis klinkend". Galm = een paar korte echo's.
+- **Bestaande cries knippen/stapelen:** "tja dit is gewoon makuhita", "nee stop met deze methode". Noemt Jordi een bestaande cry, dan is dat een richting, geen bron.
+
+## Werkwijze
+- Ik kan niet luisteren: controleer met een spectrogram (PIL, geen matplotlib/scipy in de container) op overmatige ruis of scherpte; zeg Jordi eerlijk dat het niet beluisterd is.
+- Elke ronde in eigen map `cries/<lijn>/rN/`, oude rondes laten staan; eindversies in `cries/<lijn>/af/<naam>.wav`.
+- **Niet in de ROM tot Jordi het zegt** (18 dec: "zet ze nog niet in de rom"). Stappen voor later in de README.
+- Eén gesprek per lijn of groep houdt het overzichtelijk; nieuwe lijn = nieuwe `rN()`-functie of eigen script naast `fu_cries.py`.

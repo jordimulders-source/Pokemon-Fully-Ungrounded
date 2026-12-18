@@ -5352,3 +5352,6 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 
 ### [v0.0.1168] - Cries Gnome-lijn goedgekeurd (18 dec)
 - Jordi: "goedgekeurd"; "zet ze nog niet in de rom", "maar wel goed in de repo". Eindversies in `docs/concept/cries/gnome/af/` (Gnomini, Gnomad, Gnometrotter Grass/Ice uit r5, Rock uit r6). Stappen om ze later in de ROM te zetten staan in `docs/concept/cries/README.md`.
+
+### [v0.0.1169] - Lessen cries vastgelegd (18 dec)
+- Jordi: "ja doe maar". Nieuw `docs/lessen/CRIES.md` (wat werkt/niet werkt uit de Gnome-rondes, werkwijze); rij in de lessentabel van CLAUDE.md.

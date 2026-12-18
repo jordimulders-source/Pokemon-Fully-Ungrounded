@@ -1,3 +1,5 @@
+> **Naam: Globsnail** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Sneeuwbolslak (fase 1, Ice) – SPEC
 
 Lijn: slak met sneeuwbol als huisje → spiraal met ijskorst → langwerpige komeet (vorm Interloper), Ice → Ice → Ice/Cosmic. Citaten en voorstellen: `docs/concept/IDEEEN.md` (Sneeuwbol-Pokémon). Prompts en Gemini-rondes: `gemini/PROMPT.md`.

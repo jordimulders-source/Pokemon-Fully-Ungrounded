@@ -1,3 +1,5 @@
+> **Naam: Hummlet** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Kolibrie pre-evo: SPEC
 
 **AF (5 nov): frontsprite `af/kolibrie_pre.png` (+ `normal.pal`, `vel.png`)** = kleur r10 + de 8 px uit de allerlaatste keuring (`blender/A/kleur_r10/EINDKEURING.md`: banding onderbuik 7 px, pootje 1 px; door Claude mechanisch toegepast, oude waarden gecontroleerd, alpha-diff 0; keurder: "Na die 8 pixels is hij GOED"). Nog te doen: frame 2, rug, icoon, shiny, naam/data (y-offset instellen: staat 4–6 px hoog). Open opties van de keurder (niet uitgevoerd): oog (23,20) 5→1, snavel (14,16) → 0, paletdubbelingen samenvoegen.

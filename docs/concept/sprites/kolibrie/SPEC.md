@@ -1,3 +1,5 @@
+> **Naam: Soulibri** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Kolibrie (Ghost/Flying, eindvorm): SPEC
 
 **OPKNAPRONDE AF (19 nov): frame 1 én frame 2 via Gemini** (Jordi: "uitstekend, frame 1 en 2 zijn klaar"). `af/kolibrie.png` (frame 1, Gemini r4 met snavel +2), `af/kolibrie_frame2.png` (Gemini r3, ×0,76, vleugellijn van Jordi, variant a), `af/anim_front.png`, `af/normal.pal`, `af/soulibri_uit_de_bal.gif` (ANIM_V_SLIDE, frame 2 één keer lang). Oud: `af/oud_voor_gemini/`. Rondes en citaten: `gemini/PROMPT.md`, `sprite/OPDRACHT.md`.

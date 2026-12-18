@@ -1,3 +1,5 @@
+> **Naam: Gnomad** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Gnomad (Fairy), fase 2 van de gnome-lijn (Gnomini → Gnomad → Gnometrotter)
 
 ## Jordi (letterlijk)

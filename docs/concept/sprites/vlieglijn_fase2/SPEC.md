@@ -1,6 +1,8 @@
+> **Naam: Buzzquito** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Vlieglijn fase 2 (mug) – SPEC
 
-Lijn: **vlieg → mug, 2 fases** (Jordi, 20 nov). Mug = **Poison/Electric** (Jordi, 22 okt). Fase 1 = robotvlieg, Bug/Electric (`../vlieglijn_fase1/af/vlieg.png`, SPEC daar). Evolutie: "Omdat het maar 2 fases is kan die ook prima op lvl 30 pas evolueren ofzo" (Jordi, 20 nov). Naam: open.
+Lijn: **vlieg → mug, 2 fases** (Jordi, 20 nov). Mug = **Poison/Electric** (Jordi, 22 okt). Fase 1 = robotvlieg, Bug/Electric (`../vlieglijn_fase1/af/vlieg.png`, SPEC daar). Evolutie: "Omdat het maar 2 fases is kan die ook prima op lvl 30 pas evolueren ofzo" (Jordi, 20 nov). Naam: Buzzquito.
 
 ## Al vastgelegd (uit POKEMON.md / IDEEEN.md)
 - Inspiratie (POKEMON.md): het zoemen (Electric, vleugelslag als elektrisch gezoem), de steek en de ziektes die muggen overbrengen (Poison: malaria, dengue). Ideeën: een steek die gif + verlamming kan geven; zwermen in de Amazone en het Pantanal.

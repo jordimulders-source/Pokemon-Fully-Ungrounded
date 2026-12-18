@@ -1,3 +1,5 @@
+> **Naam: Impalar** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Impala (fase 2 van 3, impala-lijn, Normal/Steel)
 Alle citaten en lijnbesluiten: `docs/concept/IDEEEN.md` → "Impala-lijn"; samenvatting `POKEMON.md` → Impala-lijn. Prompts/rondes: `gemini/PROMPTS.md`. Fase 1: `../dikdik/`.
 

@@ -1,3 +1,5 @@
+> **Naam: Glyptot** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Glyptodon-lijn fase 1 – SPEC
 
 Regionaal fossiel, **Rock/Normal**, fase 1 van 2 (fase 2 = `../fase2/`). Achtergrond: `docs/concept/IDEEEN.md` → "Regionale fossielen".

@@ -1,3 +1,5 @@
+> **Naam: Kudoro** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Kudu (fase 3 van 3, impala-lijn, Normal/Steel)
 Alle citaten en lijnbesluiten: `docs/concept/IDEEEN.md` → "Impala-lijn"; samenvatting `POKEMON.md` → Impala-lijn. Prompts/rondes: `gemini/PROMPTS.md`. Fase 1: `../dikdik/`, fase 2: `../impala/`.
 

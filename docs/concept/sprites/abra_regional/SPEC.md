@@ -1,3 +1,5 @@
+> **Naam: Abra (regional)** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # SPEC regionale Abra (straatsloeber, Dark), frontsprite
 
 Werkwijze: `docs/lessen/SPRITE_WERKWIJZE.md` → "Gemini-model namaken" + `docs/lessen/GEMINI.md` (Krassault: model OVERNEMEN, niet hertekenen) + `docs/lessen/SPRITE_KERN.md`. Gemini-rondes: `gemini/README.md`.

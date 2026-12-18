@@ -1,3 +1,5 @@
+> **Naam: Harvestilt** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Hooiwagen (fase 2 van langpootmug → hooiwagen)
 
 Besluiten en citaten: `docs/concept/IDEEEN.md` → "Early route bug + tweede Dragon-lijn" (29 nov – 1 dec). Overdracht: `langpootmug/OVERDRACHT_HOOIWAGEN.md`.

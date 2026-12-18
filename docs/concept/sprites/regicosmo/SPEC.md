@@ -1,3 +1,5 @@
+> **Naam: Regicosmo** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Regicosmo (werknaam Jordi) – Cosmic-Regi
 
 Besluiten (letterlijk Jordi):

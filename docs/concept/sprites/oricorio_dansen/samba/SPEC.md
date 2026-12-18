@@ -1,3 +1,5 @@
+> **Naam: Oricorio (samba)** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Oricorio Samba (Grass/Flying) – frontsprite
 
 Model: `model/gemini_r10.png` (Gemini r10, 21 nov; vervangt r6). Prompt: `../gemini/PROMPT_samba.md` (r10). Sprite-rondes r1–r3 (op model r6) zijn naslag.

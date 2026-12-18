@@ -1,3 +1,5 @@
+> **Naam: Sloshie** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Sneeuwmonster fase 1 (Ice; lijn Ice → Ice/Fire → Ice/Fire): SPEC
 Besluiten en citaten: `docs/concept/IDEEEN.md` → "Extra Ice-lijn: Ice/Fire". Prompts: `gemini/PROMPTS.md`.
 

@@ -2,6 +2,7 @@
 
 Lees vóór het starten of samenvoegen van agents en bij git-werk. Opgesplitst uit CLAUDE.md (23 okt); nieuwe lessen hier toevoegen.
 
+- **Namen in elke opdracht (Jordi, 17 dec):** noem de soort in elke agent-opdracht bij de naam uit `docs/concept/NAMEN.md` (met de werkomschrijving er hooguit achter), zodat de agent en zijn verslag diezelfde naam gebruiken.
 - **Subagents in worktrees:** laat ze eerst `git reset --hard <werkbranch>` doen (worktrees starten soms op een oude commit) en CHANGELOG/CLAUDE.md níet aanraken; zelf samenvoegen, gegenereerde bestanden (stadium_pool.h, battle_partners-blok) na een conflict opnieuw genereren i.p.v. met de hand mergen.
 - **Agent-branches samenvoegen:** conflicten achteraan enums/tabellen/map_groups zijn "beide houden"; let op een `}` of komma die op de grens wegvalt. Vlecht git twee nieuwe functieblokken door elkaar (battle_transition.c), bouw het bestand dan op uit onze versie + hun blok.
 - **Max. 3–4 agents tegelijk** (4 cores, krappe schijf, gedeelde gebruikslimiet: met 7 tegelijk stopten ze allemaal op de limiet en moesten ze hervat worden). Ruim gemergde worktrees en grote wav/gba-bestanden in de scratchpad direct op.

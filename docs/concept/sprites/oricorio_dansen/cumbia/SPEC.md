@@ -1,3 +1,5 @@
+> **Naam: Oricorio (cumbia)** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Oricorio Cumbia (Water/Flying) – frontsprite
 
 Model: `model/gemini_r2.png` (Gemini r2, 21 nov). Prompt: `../gemini/PROMPT_cumbia.md` (r2-versie in git-geschiedenis).

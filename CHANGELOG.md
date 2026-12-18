@@ -4982,7 +4982,18 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - `wachtrij.py`: beide conventies voor twee soorten in één map (`icoon_<naam>/af` en `icoon/<frontnaam>/af`). Steenmozaiek heeft de welp dubbel (`icoon_welp/af` en `icoon/welp/af`, twee sessies).
 - WACHTRIJ opnieuw: 131 van 137 af; open alleen gesprek 12 (6 soorten, wacht op Jordi).
 
-### [v0.0.1094] - Battle sim: raamwerk als aparte ROM (17 dec)
+### [v0.0.1094] - Dubbel welp-icoon opgeruimd
+- Steenjaguar-welp (Chiselcub): oudere `steenmozaiek/icoon_welp/` (r6, 15 dec) verwijderd; `steenmozaiek/icoon/welp/af/` (Jordi's keuze "2.2", gesprek 3) blijft (Jordi: "Rechts uiteraard").
+
+### [v0.0.1095] - Eén naamlijst; overzichten compacter
+- Aanleiding (Jordi, 17 dec): "Hoe kan het dat sommige gesprekken nog steeds niet de committed pokemon namen gebruiken?" en "Ik probeer zelf de namen ook te onthouden, dus wil die 100% blijven gebruiken vanaf nu". Oorzaak: CLAUDE.md zei nog 41 keer "naam open", de namen stonden verspreid over gedateerde blokken in POKEMON.md en 17 SPEC's waren verouderd.
+- Nieuw: `docs/concept/NAMEN.md`, de enige naamlijst (137 soorten: naam, type, werkomschrijving, spritepad; vier secties zoals het overzichtsvel). `sprites/showcase/maak_vel.py` leest die lijst nu in (het vel komt pixel voor pixel gelijk uit).
+- 117 SPEC's beginnen met de naam (of namen van de lijn); alle "naam open"/"werknaam open" bij benoemde soorten vervangen (SPEC's, POKEMON.md, IDEEEN.md). Uitzondering: de ability-naam van Silicobra (regional) is echt nog open.
+- CLAUDE.md: nieuwe vaste regel "Namen: 100% de vastgelegde namen"; Stand van zaken van ±37 KB naar een korte versie met namen en rollen (starters, regional birds, pseudo's, legendaries) en verwijzingen. De oude tekst staat als naslag in `docs/concept/sprites/STAND_ARCHIEF.md`. Twee Gemini-lessen daaruit naar `docs/lessen/GEMINI.md`.
+- POKEMON.md: de werknamen-blokken (7 nov–8 dec) zijn verplaatst naar `NAAMVOORSTELLEN.md` → "Geschiedenis"; POKEMON.md verwijst naar NAMEN.md.
+- TODO.md → Ontwerpen: afgeronde lijnen eruit (met namen in één regel), verouderde "namen open"/"fase 2 open" weg. CONCEPT.md-index: NAMEN, NAAMVOORSTELLEN, DEX-, techniek- en spritebestanden erbij. AGENTS.md: noem de soort in elke opdracht bij de naam uit NAMEN.md.
+
+### [v0.0.1096] - Battle sim: raamwerk als aparte ROM (17 dec)
 - Jordi: "Ga het raamwerk voor een battle Sim bouwen. Beetje pokemon showdown achtig, maar volledig vanuit de emerald engine. Dit wordt een aparte rom, maar de data van de pokemon, battle engine etc is altijd volledig gelijk aan de main game."
 - `make battlesim -j8` → `pokeemerald-sim.gba` uit dezelfde bron (`-DBATTLE_SIM=1`, eigen objectmap `build/emerald-sim`, `make tidysim`). Alles van de sim in `src/battle_sim.c`; haakjes in `main_menu.c` (na de titel naar het sim-menu), `title_screen.c` (geen Quickstart), `debug.c` (`GetDebugAiTrainer` geeft de sim-tegenstander; de sim gebruikt de debug-gevechtsroute) en `battle_script_commands.c` (geen EXP in de sim).
 - Hoofdmenu: Random Singles/Doubles, Team Singles/Doubles, Play again, Team Builder, Level (As built/50/100), AI (Smart/Smart+Predict/Basic), Save. Random teams: 6 eindvormen (zonder restricted/mythical), 2 STAB-aanvallen, competitief item, 84 EV's.
@@ -4992,12 +5003,12 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Getest in mGBA: menu, random gevecht, teambouwer, team tegen RED (vervangingen Roserade/Oricorio/Seismitoad), terug naar het menu na het gevecht. Hoofdgame bouwt ook.
 - Uitleg en volgende stappen: `docs/battle_sim/BATTLE_SIM.md`.
 
-### [v0.0.1095] - Battle sim: testgevecht van begin tot eind (17 dec)
+### [v0.0.1097] - Battle sim: testgevecht van begin tot eind (17 dec)
 - Random Singles lv 100 helemaal uitgespeeld in mGBA (Garbodor, Pelipper, Espeon, Garchomp, Conkeldurr, Baxcalibur tegen Cooltrainer Sam): 5 wissels na flauwvallen, uitslag verloren, terug in het sim-menu met "Last battle: lost". Geen crash of assert; FU-mechanics (acid rain, Lager Lagoon, Cold Shoulder) werken.
 - Bevindingen (nog niet aangepast): na verlies "You gave ¥3000 to the winner…" (geld heeft in de sim geen nut); random sets geven onbruikbare moves (Belch zonder bes, statusmoves naast Assault Vest).
 - Testscript `tools/grounded/battle_sim_test.py`; overzicht `docs/battle_sim/testgevecht_17dec.png`.
 
-### [v0.0.1096] - Battle sim: geen geld, nettere random sets (18 dec)
+### [v0.0.1098] - Battle sim: geen geld, nettere random sets (18 dec)
 - Geen geld meer in de sim (Jordi: "Prima"): bij winst geen "You got ¥…", bij verlies geen "You gave ¥…" en geen whiteouttekst (`Cmd_getmoneyreward` en `BS_JumpIfNoWhiteOut` met `BATTLE_SIM`). Na winst zegt de tegenstander "Good battle!" in plaats van een leeg tekstvak.
 - Random sets: geen moves die zonder voorwaarde of partner niet werken (Belch, Last Resort, Snore, Sleep Talk, Dream Eater, Natural Gift, Spit Up/Swallow, Synchronoise, Helping Hand, Ally Switch, After You, Fling, Steel Roller, Aurora Veil, Burn Up-achtigen, Shell Trap, Recycle, Stuff Cheeks, Teatime); een set met statusmoves krijgt geen Assault Vest of Choice-item.
 - Getest: 2 gevechten verloren en 2 gewonnen (HP van de tegenstander op 1 gezet), telkens zonder geldtekst terug in het menu. Hoofdgame bouwt ook.

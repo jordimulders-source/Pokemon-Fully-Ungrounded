@@ -1,3 +1,5 @@
+> **Naam: Kiskiddo** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Hatun runa (koningstiran fase 1) – SPEC
 
 Lijn: hatun runa (Normal/Flying) → awki (Fire/Flying) → Sapa Inca (Fire/Psychic, af: `../koningstiran/af/sapa_inca.png`). Zie `docs/concept/POKEMON.md` (Koningstiran-lijn). Werkwijze: **Gemini-model namaken** (`docs/lessen/SPRITE_WERKWIJZE.md`, poedelmot/poedellarve) + `docs/lessen/GEMINI.md` + `docs/lessen/SPRITE_KERN.md`.

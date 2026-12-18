@@ -1,3 +1,5 @@
+> **Naam: Alakazam (regional)** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # SPEC charlatan-Alakazam (Abra-lijn regional, Dark/Psychic), frontsprite
 
 Werkwijze: `docs/lessen/SPRITE_WERKWIJZE.md` → "Gemini-model namaken" + `docs/lessen/GEMINI.md` + `docs/lessen/SPRITE_KERN.md`. Rondes van het ontwerp: `gemini/README.md`.

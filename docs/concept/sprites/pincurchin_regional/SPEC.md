@@ -1,3 +1,5 @@
+> **Naam: Pincurchin (regional)** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Regionale Pincurchin (Galápagos; naam: regional form, blijft Pincurchin?)
 
 Lijn: Pincurchin (repo: puur Electric) → regionale vorm. Pincurchin weer in de dex (Jordi, 9 nov).

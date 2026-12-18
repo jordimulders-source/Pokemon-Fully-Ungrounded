@@ -1,3 +1,5 @@
+> **Naam: Impyre** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Vuurduivel fase 1 (Fire/Dark), lijn van 2 fases
 
 ## Jordi (letterlijk)

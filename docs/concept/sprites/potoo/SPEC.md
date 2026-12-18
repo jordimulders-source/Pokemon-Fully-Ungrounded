@@ -1,3 +1,5 @@
+> **Naam: Bootoo** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Great potoo (Ghost/Normal, losse soort): SPEC
 
 Werkwijze: `docs/lessen/SPRITE_WERKWIJZE.md`. Stand: **opnieuw beginnen** (Jordi, 5 nov: "begin maar helemaal opnieuw"). Het 3D-werk in `model3d/`, `model3d_v2/` en `model3d_v3/` is afgekeurd; geen Blender/3D meer voor de potoo (Jordi, 5 nov).

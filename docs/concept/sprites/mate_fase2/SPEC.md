@@ -1,3 +1,5 @@
+> **Naam: Rowmate** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Mate-lijn fase 2: kano (origineel, Grass/Water-lijn, 2 fases)
 
 ## Jordi (letterlijk, 16 nov)

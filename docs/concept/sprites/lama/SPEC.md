@@ -1,3 +1,5 @@
+> **Namen:** **Llamauler** = lama, Fighting-starter 2; **Cholucha** = cholita-lama, Fighting-starter 3 (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze namen)
+
 # Lama (alpaca-evolutie, Fighting-starter fase 2): SPEC
 
 Werkwijze: `docs/lessen/SPRITE_WERKWIJZE.md` (verplicht; **Coathief is het voorbeeld**: Claude maakt de bron klaar, één maker-agent tekent met de hand, Claude controleert tegen de bron, een keurder keurt, dan pas Jordi). Basis en stijl: de goedgekeurde alpaca (fase 1), `../alpaca/ronde17/variant_kop/anim_front.png`; kopie in `referenties/fase1_alpaca.png` (+ `_4x`).

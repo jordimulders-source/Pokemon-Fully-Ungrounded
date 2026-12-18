@@ -1,3 +1,5 @@
+> **Naam: Mr. Mime (regional)** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Regionale Mr. Mime (jiujitsu), lijn Mime Jr. → regionale Mr. Mime → Mr. Prime
 
 ## Jordi, letterlijk

@@ -1,3 +1,5 @@
+> **Naam: Moonkey** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Nachtaap fase 2 (Psychic-starter, middenvorm): SPEC
 
 Werkwijze: `docs/lessen/SPRITE_WERKWIJZE.md` (kolibrie + olinguito v2). Opdrachten aan agents altijd met `SPRITE_NORM.md` + `SPRITE_OPDRACHT.md` + deze SPEC.

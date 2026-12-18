@@ -1,4 +1,6 @@
-# Levende Inca-tempel (werknaam open)
+> **Naam: Huacasa** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
+# Levende Inca-tempel (Naam: Huacasa)
 
 Static encounter, geen legendary. Type: Ghost/Rock. Single stage (Jordi, 23 nov: "Is een single stage").
 

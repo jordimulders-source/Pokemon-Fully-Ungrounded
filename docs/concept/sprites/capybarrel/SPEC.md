@@ -1,3 +1,5 @@
+> **Naam: Capybarrel** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Capybarrel (fase 1 van 2, Normal)
 Alle citaten en lijnbesluiten: `docs/concept/IDEEEN.md` → "Capybarrel". Prompts en rondes: `gemini/PROMPTS.md`.
 

@@ -1,3 +1,5 @@
+> **Naam: Dundragoon (Dunsparce)** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Dundragoon (Dunsparce-evolutie, Dragon/Normal)
 
 ## Jordi, letterlijk

@@ -1,3 +1,5 @@
+> **Naam: Mainglass** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Zandloper-lijn fase 3 (zand-djinn) – besluiten
 
 Lijn (Jordi, 26 nov): fase 1 zandloper met levend zand en alleen ogen → fase 2 zandloper net gebroken, er komt een brein met ogen van zand uit → fase 3 djinn volledig ontsnapt. Ground/Psychic (uit de pitch). Fase 3 eerst ("fase 1 is denk ik simpel om te maken").
@@ -27,4 +29,4 @@ Lijn (Jordi, 26 nov): fase 1 zandloper met levend zand en alleen ogen → fase 2
 - **Jordi over r9 (26 nov):** "het linkeroog lijken nog een beetje goofy, het hoofd leest wel als brein denk ik. Linkerschouder moet nog steeds meer een schouder zijn, kijk goed naar het model, je fixt het telkens niet, rechterhand is ook nog steeds een rare vorm, alsof die met zn 2 vingers naast elkaar staat, die typisch italiaanse houding".
 - **Jordi over r10 (27 nov):** "heb je echt al 1 keer gekeken naar hoe de linkerschouder in het model in elkaar zit? ik word daar echt heel moe van, en nu weer een rare horizontale lijn erbij vast aan de hand. Het enige wat beter is geworden is de flask op de schouder en de schouder, voor de rest is alles slechter geworden, de handen en armband, de ogen lijken nu net volledig naar links te kijken ipv driekwart. het linkeroog is te klein, het rechteroog was goed"; "alle ogen die je voorstelt zijn slecht".
 - **Jordi over r11 (27 nov):** "yes eindelijk, links mag naar de eindkeuring"; "let op kleurtinten en schaduwen". Claude neemt aan: links = de biceps-variant (`r11/biceps.png`, onderste rij links op het vel; Jordi vroeg om schouder + biceps).
-- **Af (Jordi, 27 nov):** "ja commit en push naar main" → `af/zandloper_fase3.png` (= eindkeuring van r11 biceps, PASS; 13 kleuren + transparant). Naam open; fase 1 (zandloper met ogen) en fase 2 (brein breekt uit) nog te doen.
+- **Af (Jordi, 27 nov):** "ja commit en push naar main" → `af/zandloper_fase3.png` (= eindkeuring van r11 biceps, PASS; 13 kleuren + transparant). Naam: Mainglass; fase 1 (zandloper met ogen) en fase 2 (brein breekt uit) nog te doen.

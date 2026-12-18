@@ -1,3 +1,5 @@
+> **Naam: Regiaqua** (vastgelegd; enige naamlijst: `docs/concept/NAMEN.md`; gebruik altijd deze naam)
+
 # Regiaqua (werknaam) – diepzee-Regi
 
 Besluiten (letterlijk Jordi):

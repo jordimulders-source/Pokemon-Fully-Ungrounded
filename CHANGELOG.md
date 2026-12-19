@@ -5606,3 +5606,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1245] - Cries batch 7, ronde 6 (19 dec)
 - Jordi over r5: Cosmodome "ietsje zachter [...] verder perfect", Buzzquito "net niet irritant mug genoeg qua toon". `docs/concept/cries/batch7/r6/` (`buzzquito6()`, `cosmodome6()`): Buzzquito hoger en schriller, Cosmodome = r5 ±20% zachter. Niet beluisterd.
+
+### [v0.0.1246] - Cries batch 7: Flytron en Cosmodome af, Buzzquito ronde 7 (19 dec)
+- Jordi: "cosmodome goed" (en eerder "flytron goed") → `docs/concept/cries/batch7/af/` (Flytron r2, Cosmodome r6). Buzzquito "nog steeds niet muggengezoem, misschien moet die iets langer": `batch7/r7/` A (klank r6) en B (zoemeriger), allebei ±2,3 s zeuren vóór de steek. Niet beluisterd, nog niet in de ROM.
+

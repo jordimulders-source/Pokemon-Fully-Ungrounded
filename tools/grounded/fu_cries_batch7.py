@@ -795,6 +795,42 @@ def cosmodome6():
         compressie = oud
     return y
 
+
+# ---------- ronde 7 ----------
+PAD7 = [(0, 1.0), (0.1, 0.5), (0.16, 0.08), (0.24, 0.5), (0.36, 0.7), (0.48, 0.2), (0.55, 0.06), (0.62, 0.25),
+        (0.72, 0.12), (0.8, 0.3), (0.9, 0.05), (0.95, 0.1), (1, 0.03)]
+
+def echtemug7(L, f0, pad, rijk=False):
+    """Langer zeuren. rijk=True: bandbegrensde zaag (boventonen 1/k^0,9) i.p.v. losse sinussen = zoemeriger."""
+    n = int(L * SR)
+    afst = curve(pad, n)
+    k = int(0.12 * SR); afst = np.convolve(np.pad(afst, k, mode='edge'), np.hanning(k) / np.hanning(k).sum(), 'same')[k:-k]
+    snelheid = np.gradient(afst) * SR
+    f = f0 * (1 - 0.035 * np.clip(snelheid, -2, 2)) * (1 + 0.005 * norm(lowpass(rng.normal(0, 1, n), 60)))
+    if not rijk:
+        return echtemug6(L, f0, pad)
+    x = 0
+    for d, a in ((1.0, 1.0), (1.009, 0.7)):
+        ph = phase(f * d); y = np.zeros(n)
+        for h in range(1, 12):
+            m = (h * f * d) < 5500
+            y += np.where(m, np.sin(h * ph + h) / h ** 0.9, 0.0)
+        x = x + a * y
+    x = norm(x) + 0.3 * norm(reso_stabiel(x, np.full(n, 2800.0), q=4))
+    luid = 1 / (0.12 + afst) ** 1.3
+    return norm(lowpass(x, 5000) * luid / luid.max())
+
+def buzzquito7(rijk):
+    # langer: hij zeurt ±2,3 s rond je hoofd (een paar keer vlak langs je oor, weg, terug), dan de steek
+    L = 2.85; out = leeg(L)
+    w = echtemug7(2.3, 680 if not rijk else 620, PAD7, rijk)
+    w *= env([(0, 0), (0.03, 1), (0.99, 1), (1, 0)], len(w))
+    place(out, w, 0.0)
+    place(out, 0.8 * zap(0.1, 3000, 500), 2.3)
+    for i, t0 in enumerate((2.45, 2.52, 2.57)):
+        place(out, (0.4 - 0.08 * i) * gifblup(200 + 60 * i), t0)
+    return eind(out, echo_d=0.05, g=0.12)
+
 SOORTEN = [('flytron', flytron), ('buzzquito', buzzquito), ('impyre', impyre), ('blasphlamous', blasphlamous),
            ('sputnot', sputnot), ('orbiwatch', orbiwatch), ('cosmodome', cosmodome)]
 
@@ -809,9 +845,11 @@ SOORTEN5 = [('buzzquito', buzzquito5), ('cosmodome', lambda: bijsnijden(cosmodom
 
 SOORTEN6 = [('buzzquito', buzzquito6), ('cosmodome', lambda: bijsnijden(cosmodome6(), 0.02))]
 
+SOORTEN7 = [('buzzquito_a', lambda: buzzquito7(False)), ('buzzquito_b', lambda: buzzquito7(True))]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5, 'r6': SOORTEN6}.get(outdir.rstrip('/')[-2:], SOORTEN):
+    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5, 'r6': SOORTEN6, 'r7': SOORTEN7}.get(outdir.rstrip('/')[-2:], SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         e = np.convolve(x ** 2, np.ones(int(0.02 * SR)), 'valid')

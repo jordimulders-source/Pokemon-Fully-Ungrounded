@@ -11,6 +11,7 @@ GEEN_GATEN={'globsnail','sputnot','orbiwatch'}   # ingesloten zuiver wit is hier
 WIT={}   # achtergrond = zuiver wit (min > 251); lijfwit van Gemini is gebroken wit (236-250). Was 225: wit van het lijf viel weg (19 dec)
 SOORTEN=sys_args=None
 import sys
+SPIEGEL={'orbiwatch'}   # horizontaal gespiegeld vóór de bouw (Jordi 19 dec: "orbiwatch gespiegeld keur ik goed")
 HAND={'rowmate'}   # met de hand gerepareerd na bouw (Jordi 19 dec: rietje in de kop van de kano weg, oog zwart met witte pupil); alleen opnieuw bouwen als je het expliciet noemt
 soorten=sys.argv[1:] or sorted(f[:-4] for f in __import__('os').listdir('nat') if f[:-4] not in HAND)
 for s in soorten:
@@ -20,6 +21,7 @@ for s in soorten:
     pal=fr.getpalette()[:48]; front=np.array(fr)
     used=sorted(set(np.unique(front))-{0})
     a=np.array(Image.open('nat/%s.png'%s).convert('RGB')).astype(int)
+    if s in SPIEGEL: a=a[:,::-1]
     wit=a.min(2)>WIT.get(s,251)
     # achtergrond = wit dat de rand raakt + ingesloten witte gaten groter dan 8 px (tussen poten e.d.)
     lab,n=ndimage.label(wit); bg=np.zeros_like(wit)

@@ -5802,4 +5802,5 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Werkbank: Capybarrel ("relatief hoog afknippen") drie knipvarianten; Orbiwatch ("als je deze kan spiegelen is die denk ik goed toch?") gespiegelde versie.
 - Prompts aangepast: Cosmodome ("voorste bol is wel te groot": voorste bol maar iets groter dan de rest), Stellet ("staart klopt niet en vleugel zit wederom te hoog en teveel naar links": vleugel midden op de rug, lager dan de kop; staartvinnetje onderaan, punten naar beneden zoals op de front), Capykart ("alleen de kart rider zelf is capykart": dier zit ín de houten kart, de hele achterkant is hout).
 - Les (Jordi): kleurfouten mag Claude altijd zelf fixen; dat is het enige.
-- Totaal 66 ruggen af; nog niet in de ROM.
+- Orbiwatch gespiegeld af (Jordi: "orbiwatch gespiegeld keur ik goed"); nieuw in `bouw.py`: `SPIEGEL`.
+- Totaal 67 ruggen af; nog niet in de ROM.

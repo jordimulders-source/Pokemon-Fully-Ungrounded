@@ -5675,3 +5675,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1265] - Cries batch 8: Singulord ronde 16 (19 dec)
 - Jordi over r15: "prima, maar je kapt hem nu te vroeg af en die eind dreun is raar". `docs/concept/cries/batch8/r16/singulord.wav` (`singulord16()`): als r15, maar de dreun eruit is r5 1,15–2,6 s (met zijn hele uitklink, lange fade) en de bas klinkt mee uit; 4,25 s. Niet beluisterd.
+
+### [v0.0.1266] - Cries batch 8: Singulord ronde 17 (19 dec)
+- Jordi over r16: "die moet juist gespiegeld klinken, niet precies hetzelfde zijn", "want je gaat dus uit het zwarte gat en niet nogmaals erin". `docs/concept/cries/batch8/r17/singulord.wav` (`singulord17()`): als r16, maar de dreun eruit is de dreun erin achterstevoren (zwelt aan naar de klap op ±3,5 s), bas loopt mee tot de klap; 3,95 s. Niet beluisterd.

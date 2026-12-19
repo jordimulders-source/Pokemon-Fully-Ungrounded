@@ -5515,3 +5515,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1215] - Cries batch 6, ronde 2 (19 dec)
 - Jordi over r1 (letterlijk in `docs/concept/cries/README.md`). `docs/concept/cries/batch6/r2/` (`wagogogon2()` t/m `rowmate2()` in `fu_cries_batch6.py`): Wagogogon en Hexpress met roest (knarsen, schrapen, doffe klonken) en snelheid (razend ritme, gierende as, rijwind/voorbijrazen), Wagogogon met een luide juichende cartoon-geest; Pitahaya-lijn rauwer draak + fruit/plant (squish, pitjes, rank); Axolaunch sputtert als een sterretje; Pyrowyrm = gillende keukenmeid + harde explosie, niets erna; Rowmate tegen zware stroming in. Sipmate prima (r1). Niet beluisterd, nog niet in de ROM.
+
+### [v0.0.1216] - Cries regionaal, ronde 1: Dustly-lijn, Harpiary, Mr. Prime, DJ Rotom, Salticonda (19 dec)
+- Jordi: "volgende groep cries, begin van achter, vanaf de dustly lijn". Alle zeven regionale soorten met een eigen cry in `docs/concept/cries/regionaal/r1/` (script `tools/grounded/fu_cries_regionaal.py`; evoluties volgen het gemeten motief van Gastly/Haunter/Gengar, Rufflet, Mr. Mime en Silicobra/Sandaconda; DJ Rotom scratcht de echte Rotom-cry). Uitleg per soort in `docs/concept/cries/README.md`. Luisterpagina https://claude.ai/artifact/LqvkWUQqcRmZcRSzZAzYMv. Niet beluisterd, nog niet in de ROM.

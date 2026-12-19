@@ -5518,3 +5518,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1216] - Cries batch 5, ronde 3 + Scrapstack (19 dec)
 - Jordi over r2: "allemaal precies dezelfde kritieken, niks beter", "maak het gewoon beter", "nee voor allemaal" (geen bestaande cries als basis), "een slak is slijmerig, kruiperig", pudding "plakkerig", "en je bent scrapstack vergeten". Ronde 3 in `docs/concept/cries/batch5/r3/` (Gumfish r1): elke soort een eigen stem waar het materiaal zelf in zit, plus Scrapstack (roestige kras-stem, schroot). `fu_cries_batch5.py`; details in `docs/concept/cries/README.md`, les in `docs/lessen/CRIES.md`. Luisterpagina bijgewerkt. Niet beluisterd; nog niet in de ROM.
+
+### [v0.0.1216] - Cries batch 6, ronde 3 (19 dec)
+- Jordi over r2 (letterlijk in `docs/concept/cries/README.md`): Pitahaya-lijn goed. `docs/concept/cries/batch6/r3/` (`fu_cries_batch6.py`, `drift()` = roestig driften als wielflens-gil): Wagogogon en Hexpress opnieuw als één helder verloop met een drift-gil, Hexpress zonder de losse lagen; Axolaunch dooft uit i.p.v. afgekapt; Pyrowyrm luider, Rowmate zachter. Niet beluisterd, nog niet in de ROM.

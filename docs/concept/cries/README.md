@@ -209,6 +209,16 @@ Ronde 2 (`batch6/r2/`, Sipmate = r1 erbij gekopieerd):
 - Pyrowyrm: korte lont, dan een gillende keukenmeid (snoeihard, schel, tollend, steeds schriller, 1,25 s) en een harde explosie (dreun + klap + rommel) met neerkomend knetterpuin; geen piepje of sis meer erna, 2,8 s.
 - Rowmate: r1 als basis tegen een woeste stroming in: bulderende rivier de hele cry, twee zware peddelslagen (diepe plons + zuigende sleep) met krakend hout, een golf slaat tegen de kano, dan de slurp omlaag, 2,1 s.
 
+Jordi over r2: "Pyrowyrm mag wat harder, rowmate iets minder hard. De pitahaya's zijn goed, axolaunch lijkt te vroeg afgekapt. Wagogogon lijkt nergens op, hoe maak je roestig drifting geluid? want dit is het niet. Hexpress is nu ook een bende met allerlei willekeurige dingen door elkaar heen"
+
+Ronde 3 (`batch6/r3/`, alleen Wagogogon, Hexpress, Axolaunch, Pyrowyrm, Rowmate; Pitaling/Pitaleap/Pitarex r2 "goed", Sipmate r1 "prima"):
+- Antwoord Claude op "hoe maak je roestig drifting geluid?": driften op rails is het gillen van een wielflens die door een bocht glijdt (zoals een tram in een krappe bocht). Dat is geen ruis maar een paar vaste hoge tonen (trillingen van het wiel) waartussen het geluid springt, fladderend van luidheid, met de toon die meezakt terwijl het wiel glijdt; roest = schurend grind eronder en haperingen. Nagebouwd in `drift()`.
+- Wagogogon: één verloop: aanrazen (roestige klonken razendsnel, geest giechelt "hi-hi-hi"), de bocht in (lange roestige drift-gil 1,05 s, geest juicht "jiee-HAAA!" eronder), uit de bocht (klonken rammelen weg), 2,2 s.
+- Hexpress: na elkaar in plaats van door elkaar: stoomstoten jagen op (6 → 26 per seconde) met de helse fluit erboven en één ghoul-kreun eronder; veel te hard de bocht in (zware, lagere drift-gil) met een gillende ghoul; klap en de ghoul kreunt weg. Knarsen, schrapen, gieren, wind, remmen en gerammel zijn eruit, 3,0 s.
+- Axolaunch: r2 zonder afkappen: het sputteren loopt door en dooft langzaam uit, 1,9 s.
+- Pyrowyrm: r2 luider (compressie; gemiddelde luidheid ±75% hoger bij dezelfde piek).
+- Rowmate: r2 op 70% volume.
+
 Jordi over r1 (letterlijk): "Globsnail moet veel meer als een ijsslak klinken, kruipend, beetje slimy, met sneeuvlok geluiden en clionice trekt dat door. Cryomet is erg goed, maar mag iets desastreuzer klinken. Chiselcub en Mosaguar slaan nergens op. Chiselcub moet echt klinken alsof zijn cry ook gechiseld wordt. Mosaguar is veel te twinkly, moet wat meer klinken alsof mozaiek klakt terwijl die loopt. Blobfish gemiste kans, die moet echt als een ultieme splashende chagrijinige pudding klinken die op de grond landt min of meer" (Gumfish geen opmerking; "Blobfish" opgevat als Blobble, de pudding).
 
 Ronde 2 (`batch5/r2/`, Gumfish = r1 erbij gekopieerd):

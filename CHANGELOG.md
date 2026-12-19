@@ -5413,3 +5413,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1186] - Cries batch 2 goedgekeurd (19 dec)
 - Jordi: "goed zo, zet batch 2 naar af". Eindversies in `docs/concept/cries/batch2/af/`: Cuyby (r5), Cuychu (r3), Kiskiddo, Tillegs, Harvestilt (r1), Princadee, Sunperor, Zapacha (r2). Nog niet in de ROM.
+
+### [v0.0.1187] - Cries voortaan ook in de chat (19 dec)
+- Jordi: "zet ze hier in de chat, en doe in de instructies vermelden dat dit voortaan altijd moet". Regel in `CLAUDE.md` (Vaste regels) en `docs/lessen/CRIES.md`: elke ronde cries als wav in het chatbericht, naast de luisterpagina.

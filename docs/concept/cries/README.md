@@ -185,6 +185,20 @@ Ronde 1 (`batch5/r1/`, voorstel Claude, niet beluisterd, alleen spectrogram):
 - Gumfish: dikke lippen gaan open (mwap), één wiebelende boing die omhoog veert, twee blije belletjes, 1,1 s.
 - Blobble: slobberige sjloerp, de boing zakt traag als pudding in (steeds lager, wiebel vertraagt), gemopper van dikke bellen, drie lagen ploffen neer (elke lager), 2,3 s.
 
+## Batch 6 (`batch6/`, 19 dec): Wagogogon, Hexpress, Pitaling, Pitaleap, Pitarex, Axolaunch, Pyrowyrm, Sipmate, Rowmate
+Jordi: "ga verder met de volgende batch cries, startend bij wagogogon. Belangrijk bij die en zijn evolutie dat de geestelijke snelheid echt uit de cry gemaakt moet worden. Alsof bij wagogogon echt een roestige mijnkart veel sneller gaat dan zou moeten met een bijna kinderlijk lachende ghost en bij hexpress moet het hels en gevaarlijk klinken alsof die veel te hard gaat en het fout gaat, met ghoul achtige geluiden erbij". Negen i.p.v. acht, zodat de Mate-lijn heel blijft. Script `tools/grounded/fu_cries_batch6.py`. Luisterpagina: https://claude.ai/artifact/1GaMdsd3NtjyP9rWCcnCVi
+
+Ronde 1 (`batch6/r1/`, voorstel Claude, niet beluisterd, alleen spectrogram):
+- Wagogogon: roestige wagon die over de railnaden ratelt en steeds sneller gaat (5 → 26 slagen per seconde, toon van het ijzer stijgt mee), wielen piepen (stick-slip), planken rammelen; de geest giechelt hoog en huppelend "hi-hi-hi-hi-hi-hi" en juicht dan "wieee!" omhoog; groen spookgas zweeft eronder, 2,0 s.
+- Hexpress: stoomstoten jagen op (5 → 18 per seconde), wielen dreunen; een valse helse stoomfluit (akkoord met tritonus, gillend, zakt weg alsof de ketel het begeeft), remmen snerpen zonder te houden; ghouls kreunen (lage raspende ringgemoduleerde kreun) en gillen; klap (metaal + dreun + schroot) en een laatste ghoul-kreun die wegzakt, 2,9 s.
+- Pitaling: kort rollend "grrr" en een ondeugend "IP!" omhoog (klein, Gible/Axew-maat), 0,9 s.
+- Pitaleap: zelfde motief, gemener: blazende teju-sis, lagere grom, snauw met de bek open, kaken klappen dicht, 1,4 s.
+- Pitarex: komodo: zware sis, lange lage grom die openbreekt in een brede drakenbrul omlaag, staartknots dreunt, 2,5 s.
+- Axolaunch: lont knettert, klein pijltje fluit omhoog, "pop", sterretjes en een piepje van het axolotlje, 1,1 s.
+- Pyrowyrm: zelfde motief groot: lange lont, gillende pijl die kronkelend omhoog schiet, BOEM, knetterkroon, glitter regent omlaag, sis en piep na, 2,8 s.
+- Sipmate: twee zachte tikjes op de kalebas, slurp door de bombilla omhoog, klein "bloep", 1,0 s.
+- Rowmate: twee peddelslagen, holle tik op de kano, lange vastberaden slurp die omlaag gorgelt, water klotst, 1,8 s.
+
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh
 

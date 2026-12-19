@@ -495,12 +495,78 @@ def purrpillar3():
 
 SOORTEN3 = [('picapau', picapau3), ('picaraio', picaraio3), ('purrpillar', purrpillar3)]
 
+# ======================= ronde 4: vorm gemeten op de echte cries =======================
+# Jordi: "ben je maar wat aan het doen met picapau en raio of ben je het echt aan het baseren op de chu's?" / "ja dat was het
+# hele idee". r2/r3 waren gebaseerd op de anime-stem uit het geheugen. Nu gemeten op sound/direct_sound_samples/cries/
+# pikachu.wav en raichu.wav (sterkste toon per 20 ms; alleen de vorm overgenomen, niets geknipt of gestapeld).
+# Pikachu (0,78 s): lage zoem glijdt snel omhoog 120->300 Hz (0,1 s) -> hoge piek ~900-1060 (0,12 s) -> dipje 760->460->620
+#   (0,1 s) -> lang, snel rondtollend getril tot het eind (elke ~0,08 s 630->370->270->320), zakt langzaam weg.
+# Raichu (1,12 s): vaste hoge toon ~1160 Hz met lichte beving (0,55 s) -> ruisige ruwe brul met een zwervende klankkleur
+#   570->1500->700->1080 Hz (0,4 s) -> lagere zoem die wegebt (0,15 s).
+
+def specht_lijn(pts, L, wah=2400.0, q=3.0, vib=0.0, vrate=7.0):
+    """Doorlopende spechtklank (zelfde bron als kiew) op een vrij toonverloop."""
+    n = int(L * SR); t = np.arange(n) / SR
+    f = curve(pts, n) * (1 + vib * np.sin(2 * np.pi * vrate * t))
+    ph = phase(f)
+    x = bl_saw(ph, f) + 0.5 * bl_sq(ph, f)
+    w = wah if not np.isscalar(wah) else np.full(n, wah)
+    x = reso_stabiel(x, w, q=q) + 0.6 * reso_stabiel(x, f * 2, q=2) + 0.15 * x
+    return norm(lowpass(np.tanh(1.4 * norm(x)), 4500))
+
+def picapau4():
+    # r1: versnellende roffel met vonkjes vooraf; dan de Pikachu-vorm (x1,5 omhoog, in de spechtklank)
+    out = np.zeros(int(1.35 * SR)); t0 = 0.42
+    place(out, 0.65 * roffel(0.4, 16, 26), 0.0)
+    L = 0.8; n = int(L * SR)
+    # toonverloop: glijder, piek, dipje, dan het rondtollende getril
+    pts = [(0, 180), (0.12, 450), (0.15, 1000), (0.22, 1400), (0.28, 1200), (0.32, 700), (0.37, 930)]
+    cyc = [945, 555, 405, 480]                                    # 630/370/270/320 x1,5
+    k = 0.4
+    while k < 1.0:
+        for j, c in enumerate(cyc):
+            pts.append((min(k + j * 0.025, 1.0), c * (1 - 0.15 * (k - 0.4))))
+        k += 0.1
+    pts = sorted(dict(pts).items())
+    x = specht_lijn(pts, L, wah=2400.0)
+    x *= env([(0, 0), (0.04, 0.8), (0.15, 1), (0.4, 0.95), (0.8, 0.7), (1, 0)], n)
+    place(out, x, t0)
+    laag = np.zeros(len(out))
+    for tv in (0.05, 0.17, 0.28, 0.36, t0 + 0.12, t0 + 0.45, t0 + 0.65):
+        place(laag, rng.uniform(0.6, 1) * vonk(), tv)
+    return eind(norm(out) + 0.25 * norm(laag), echo_d=0.06, g=0.2)
+
+def picaraio4():
+    # Raichu-vorm, lager (x0,8): lange vaste spechtkreet met beving, dan een ruisige ruwe brul met zwervende klankkleur
+    # (met de donderslag uit r1 op de overgang), dan de lagere uitloop als de lachende "ke-ke-ke" van r1;
+    # trage roffel en vonken erachter zoals in r1
+    L = 1.75; out = np.zeros(int(L * SR)); t0 = 0.1
+    held = specht_lijn([(0, 800), (0.1, 930), (0.9, 920), (1, 900)], 0.55, wah=2200.0, vib=0.012, vrate=8)
+    place(out, 1.0 * held * env([(0, 0), (0.05, 1), (0.9, 0.95), (1, 0.6)], len(held)), t0)
+    n = int(0.45 * SR); tt = np.arange(n) / SR
+    band = curve([(0, 460), (0.2, 1200), (0.45, 560), (0.7, 860), (1, 700)], n)
+    ruis = reso_stabiel(rng.normal(0, 1, n), band, q=2.5)
+    buzz = bl_saw(phase(np.full(n, 110.0)), np.full(n, 110.0))
+    brul = norm(norm(ruis) + 0.5 * reso_stabiel(buzz, band, q=2)) * env([(0, 0), (0.05, 1), (0.8, 0.85), (1, 0.4)], n)
+    place(out, 0.9 * brul, t0 + 0.55)
+    place(out, 0.55 * donderslag(0.6), t0 + 0.55)
+    for i, tv in enumerate((t0 + 1.0, t0 + 1.08, t0 + 1.16)):
+        f0 = 900 - 110 * i
+        place(out, 0.6 * kiew(0.07, [(0, f0 * 0.8), (0.3, f0), (1, f0 * 0.85)]), tv)
+    laag = np.zeros(len(out))
+    place(laag, roffel(0.5, 20, 12, fr=800), 0.0)
+    for tv in (0.2, 0.45, t0 + 0.55, t0 + 0.62, t0 + 0.75):
+        place(laag, vonk(0.06), tv)
+    return eind(norm(out) + 0.2 * norm(laag), echo_d=0.08, g=0.25)
+
+SOORTEN4 = [('picapau', picapau4), ('picaraio', picaraio4)]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3}.get(outdir.rstrip('/')[-2:], SOORTEN):
+    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4}.get(outdir.rstrip('/')[-2:], SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         print(f'{naam}: {len(x) / SR:.2f} s')
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch3/r3')
+    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch3/r4')

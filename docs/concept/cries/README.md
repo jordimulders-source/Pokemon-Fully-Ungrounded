@@ -141,6 +141,8 @@ Ronde 3 (`batch4/r3/`, Sloshie r1 en Hoatoxin r2 erbij gekopieerd):
 - Brainglass: tekenfilm-idee i.p.v. de bliep: fluitje dat omhoog schiet + warme "pling" met vibrato en drie fonkeltjes, 1,9 s.
 - Mainglass: de djinn-toon (de "uhhhhhuuuh") eruit; in de plaats een rondwervelende wolk magie-belletjes tussen de glissando's, 3,1 s.
 
+**Goedgekeurd (Jordi, 19 dec: "zet batch 4 naar af"): `batch4/af/`** = Sloshie r1, Hoatoxin r2, Saunowman/Yetitowel/Stinkling/Grainglass/Brainglass/Mainglass r3. Nog niet in de ROM (stappen onder de Gnome-lijn).
+
 Jordi over r1: "wat is dat gebrom bij hummlet en soulibri? Soulibri mag iets langer ook qua cry. Picapau en Picaraio super cool idee, maar zou grappig zijn om de cries qua vorm iets meer op pikachu en raichu te laten lijken, maar wel met het soundfont dat je nu doet. Pupoodle moet lekker cozy klinken alsof die een beetje aan het schuifelen is met die dikke vacht, purrpillar ook, maar net ietsje kruiperiger en viezer. Lanymph mag echt een lange cry, wat meer fairy cryptid achtig, maar uitbouwend uit de huidige basis. Bootoo mag nog iets mysterieuzer/ghost achtiger, iets hoger en iets minder luid". (Het gebrom was de vleugelzoem: een lage toon van ±75 Hz.)
 
 Ronde 2 (`batch3/r2/`, alle acht):
@@ -159,6 +161,14 @@ Ronde 3 (`batch3/r3/`, alleen deze drie):
 - Picapau: r1-basis terug (volle versnellende roffel met vonken), dan "pi-ka-CHUUU" herkenbaarder: medeklinkers (p-klikje, harde k, "tsj"-sis) en de klinkers i / a / oe als bewegend filter op de spechtklank.
 - Picaraio: "rai-CHUUUU" (rollende r, a die naar i glijdt, tsj-sis, lange lagere CHUU die ver zakt), die uitbreekt in de lachende "ke-ke-ke-ke" van r1; donderslag, roffel en vonken erachter zoals in r1.
 - Purrpillar: r2 zonder de kreet: alleen viezig gerommel (korrelig spinnen, kruipende schuifelstappen, natte smakjes).
+
+Jordi over r3: "ben je maar wat aan het doen met picapau en raio of ben je het echt aan het baseren op de chu's?" (r2/r3 waren gebaseerd op de anime-stem uit het geheugen, niet op de echte cries) · "ja dat was het hele idee".
+
+Ronde 4 (`batch3/r4/`, Picapau en Picaraio): vorm gemeten op `sound/direct_sound_samples/cries/pikachu.wav` en `raichu.wav` (sterkste toon per 20 ms; alleen de vorm, niets geknipt), in de spechtklank; toonverloop van het resultaat nagemeten.
+- Pikachu gemeten (0,78 s): lage zoem glijdt omhoog 120 → 300 Hz, hoge piek ±900–1060, dipje 760 → 460 → 620, dan lang rondtollend getril (elke ±0,08 s 630 → 370 → 270 → 320) dat wegzakt. Picapau: r1-roffel met vonkjes vooraf, dan precies die vorm ×1,5 omhoog.
+- Raichu gemeten (1,12 s): vaste hoge toon ±1160 Hz met beving (0,55 s), ruisige brul met zwervende klankkleur 570 → 1500 → 700 → 1080 Hz (0,4 s), lagere zoem die wegebt. Picaraio: die vorm ×0,8 (vaste spechtkreet ±920 Hz met beving, ruisige brul + donderslag uit r1), de uitloop als de lachende "ke-ke-ke" uit r1; trage roffel en vonken erachter.
+
+**Goedgekeurd (Jordi, 19 dec: "zet batch 3 naar af"): `batch3/af/`** = Hummlet, Soulibri, Pupoodle, Lanymph, Bootoo uit r2; Purrpillar uit r3; Picapau en Picaraio uit r4. Nog niet in de ROM (stappen onder de Gnome-lijn).
 
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh

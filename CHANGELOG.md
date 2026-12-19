@@ -5522,5 +5522,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v0.0.1217] - Cries batch 6, ronde 3 (19 dec)
 - Jordi over r2 (letterlijk in `docs/concept/cries/README.md`): Pitahaya-lijn goed. `docs/concept/cries/batch6/r3/` (`fu_cries_batch6.py`, `drift()` = roestig driften als wielflens-gil): Wagogogon en Hexpress opnieuw als één helder verloop met een drift-gil, Hexpress zonder de losse lagen; Axolaunch dooft uit i.p.v. afgekapt; Pyrowyrm luider, Rowmate zachter. Niet beluisterd, nog niet in de ROM.
 
-### [v0.0.1218] - Cries batch 5, ronde 4 (19 dec)
+### [v0.0.1218] - Cries regionaal, ronde 1: Dustly-lijn, Harpiary, Mr. Prime, DJ Rotom, Salticonda (19 dec)
+- Jordi: "volgende groep cries, begin van achter, vanaf de dustly lijn". Alle zeven regionale soorten met een eigen cry in `docs/concept/cries/regionaal/r1/` (script `tools/grounded/fu_cries_regionaal.py`; evoluties volgen het gemeten motief van Gastly/Haunter/Gengar, Rufflet, Mr. Mime en Silicobra/Sandaconda; DJ Rotom scratcht de echte Rotom-cry). Uitleg per soort in `docs/concept/cries/README.md`. Luisterpagina https://claude.ai/artifact/LqvkWUQqcRmZcRSzZAzYMv. Niet beluisterd, nog niet in de ROM.
+
+### [v0.0.1219] - Cries batch 5, ronde 4 (19 dec)
 - Jordi over r3: Cryomet "valse gillende keukenmeid, stap achteruit", Chiselcub te licht (echt in steen hakken), Mosaguar klinkt als kloppen op een deur, Globsnail/Clionice en Blobble nog steeds geen slijmerig gekruip, Scrapstack "een hoop roestig afval dat op een hoop gesmeten wordt". Ronde 4 in `docs/concept/cries/batch5/r4/` (Gumfish r1), `fu_cries_batch5.py`; details in `docs/concept/cries/README.md`. Luisterpagina bijgewerkt. Niet beluisterd; nog niet in de ROM.

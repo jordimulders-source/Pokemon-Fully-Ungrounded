@@ -1,0 +1,357 @@
+#!/usr/bin/env python3
+"""Cries regionale soorten met eigen cry (19 dec): Dustly, Hauntflare, Gengas, Harpiary, Mr. Prime, DJ Rotom, Salticonda.
+
+Jordi: "volgende groep cries, begin van achter, vanaf de dustly lijn". Regional forms krijgen geen nieuwe cries, behalve
+de Dustly-lijn; Salticonda, Harpiary, Mr. Prime en DJ Rotom wel (docs/lessen/CRIES.md).
+Aanpak van de goedgekeurde batches: geluid van de inspiratie overdreven, eigen klankbron en eigen ritme per soort,
+evoluties volgen het gemeten motief van de voorganger (Gastly/Haunter/Gengar, Rufflet, Mr. Mime, Silicobra) met eigen
+klanken. Uitzondering: DJ Rotom scratcht de echte Rotom-cry (remix van dezelfde soort, zoals bij de evos).
+Gebruik: python3 tools/grounded/fu_cries_regionaal.py [uitmap]
+"""
+import sys, os
+import numpy as np
+sys.path.insert(0, os.path.dirname(__file__))
+from fu_cries import SR, place, lowpass, write
+from fu_cries_starters import curve, phase, hp, env, norm, burst, eind, reso_stabiel, bel
+from fu_cries_batch3 import bl_saw, bl_sq
+from fu_cries_batch5 import klik
+from fu_cries_evos3 import laad, tape
+from fu_cries_evos6 import speel, sample
+
+rng = np.random.default_rng(73)
+
+def leeg(L):
+    return np.zeros(int(L * SR))
+
+def ruis(n):
+    return rng.normal(0, 1, n)
+
+# ---------- Dustly-lijn (Cosmic/Poison): Bok-globule -> protoster met jets -> bruine dwerg ----------
+# Lijnmotief: een fluitende gaswervel (ruis door een smalle, draaiende band = spookwind) en een sluw lachje aan het eind,
+# zoals Gastly/Haunter/Gengar elk eindigen met een paar hogere tonen.
+def wervel(L, pts, q=14, draai=3.0):
+    """Gas dat rondwervelt: ruis door een smalle band die op en neer draait = fluitende spookwind."""
+    n = int(L * SR); t = np.arange(n) / SR
+    f = curve(pts, n) * (1 + 0.12 * np.sin(2 * np.pi * draai * t))
+    return norm(reso_stabiel(ruis(n), f, q=q))
+
+def stofje(L, dichtheid, lo=2500, hi=5500):
+    """Stofkorrels: fijne, droge tikjes."""
+    out = leeg(L)
+    for t0 in rng.uniform(0, L - 0.01, int(L * dichtheid)):
+        place(out, rng.uniform(0.2, 1) * burst(0.006, lo, hi, 0.0015), t0)
+    return norm(out)
+
+def kek(L, f0, f1, duty=0.25):
+    """Eén 'ke' van het lachje: korte, nasale pulsgolf met een wipje (Gen 3-achtig, geen stem)."""
+    n = int(L * SR); t = np.arange(n) / SR
+    f = curve([(0, f0), (0.3, f1), (1, f1 * 0.92)], n)
+    ph = phase(f)
+    x = bl_sq(ph, f, kmax=15) * 0.6 + bl_saw(ph * 1.003, f, kmax=20) * 0.4
+    x = reso_stabiel(x, f * 3, q=2.5) + 0.5 * x
+    return norm(lowpass(x, 4500)) * env([(0, 0), (0.08, 1), (0.6, 0.6), (1, 0)], n)
+
+def fonkels(L, aantal, lo, hi):
+    hi = min(hi, 2150); lo = min(lo, hi - 300)              # bel() heeft een 2,76x-boventoon: boven 6 kHz vouwt die terug
+    out = leeg(L)
+    for _ in range(aantal):
+        place(out, rng.uniform(0.4, 1) * bel(rng.uniform(lo, hi), 0.25), rng.uniform(0, L - 0.25))
+    return norm(out)
+
+def dustly():
+    # Gastly: lange sisfase hoog, dan een paar lage tonen die omhoog wippen. Dustly: een stofwolkje dat fluitend
+    # rondwervelt (wervel omhoog en weer omlaag), stofkorrels knisperen erin, dan een klein sluw "ke-ke-kee" omhoog.
+    L = 1.25
+    out = leeg(L)
+    place(out, 0.8 * wervel(0.75, [(0, 1300), (0.4, 2100), (1, 1500)], q=16, draai=2.5)
+          * env([(0, 0), (0.15, 1), (0.8, 0.8), (1, 0)], int(0.75 * SR)), 0.0)
+    place(out, 0.35 * stofje(0.75, 90), 0.0)
+    for k, (t0, f0, f1) in enumerate(((0.72, 420, 520), (0.84, 480, 600), (0.96, 560, 760))):
+        place(out, (0.75 + 0.1 * k) * kek(0.1 if k < 2 else 0.2, f0, f1), t0)
+    place(out, 0.2 * fonkels(1.0, 4, 2600, 3600), 0.2)
+    return eind(out, echo_d=0.08, g=0.25)
+
+def straalstroom(L, pts, luid_pts):
+    """Herbig-Haro-jet: brullende gasstraal (ruisband die omhoog raast) met een gierende kern."""
+    n = int(L * SR)
+    f = curve(pts, n)
+    x = norm(reso_stabiel(ruis(n), f, q=2.0)) + 0.4 * norm(reso_stabiel(ruis(n), f * 1.6, q=10))
+    return norm(np.tanh(1.5 * x)) * env(luid_pts, n)
+
+def klop(L, f, rate, diepte=0.8):
+    """Protoster: kloppende, lage kern (bandbegrensde zaag met suboctaaf, pulserend)."""
+    n = int(L * SR); t = np.arange(n) / SR
+    fr = curve(f, n) if not np.isscalar(f) else np.full(n, float(f))
+    x = bl_saw(phase(fr), fr, kmax=25) + 0.8 * np.sin(phase(fr * 0.5))
+    x = lowpass(x, 1800)
+    am = (1 - diepte) + diepte * (0.5 + 0.5 * np.sin(2 * np.pi * rate * t - np.pi / 2)) ** 2
+    return norm(x * am) * env([(0, 0), (0.05, 1), (0.85, 1), (1, 0)], n)
+
+def jank(L, pts):
+    """Rijzende spookjank aan het eind (Haunter eindigt op 550-650 Hz): nasale toon met vibrato, door de wervel heen."""
+    n = int(L * SR); t = np.arange(n) / SR
+    f = curve(pts, n) * (1 + 0.03 * np.sin(2 * np.pi * 7 * t) * np.minimum(1, t / 0.1))
+    ph = phase(f)
+    x = bl_sq(ph, f, kmax=13) * 0.5 + bl_saw(ph * 1.004, f, kmax=18) * 0.5
+    x = reso_stabiel(x, curve([(0, 900), (1, 2200)], n), q=3) + 0.4 * x
+    return norm(lowpass(np.tanh(1.4 * norm(x)), 4500)) * env([(0, 0), (0.1, 1), (0.75, 0.85), (1, 0)], n)
+
+def hauntflare():
+    # Haunter: laag gebrom rond 170-200 Hz in twee stukken, dan omhoog naar 550-650. Hauntflare: de protoster klopt
+    # laag (zelfde hoogte), twee jets spuiten eruit (FWOOSH... FWOOSH, de tweede hoger), dan een spookjank die
+    # omhoog trekt, met de gaswervel van Dustly eronder.
+    L = 1.75
+    out = leeg(L)
+    place(out, 0.75 * klop(0.95, [(0, 165), (0.5, 185), (1, 200)], rate=7.5), 0.0)
+    place(out, 0.85 * straalstroom(0.38, [(0, 700), (1, 2600)], [(0, 0), (0.1, 1), (0.6, 0.7), (1, 0)]), 0.18)
+    place(out, 0.95 * straalstroom(0.42, [(0, 900), (1, 3200)], [(0, 0), (0.1, 1), (0.6, 0.7), (1, 0)]), 0.6)
+    place(out, 1.0 * jank(0.7, [(0, 380), (0.35, 560), (0.7, 680), (1, 620)]), 0.95)
+    place(out, 0.3 * wervel(1.5, [(0, 1100), (0.5, 1600), (1, 1300)], q=14, draai=4.0)
+          * env([(0, 0), (0.2, 1), (0.85, 0.8), (1, 0)], int(1.5 * SR)), 0.1)
+    place(out, 0.18 * fonkels(1.4, 5, 2400, 3400), 0.15)
+    return eind(out, echo_d=0.09, g=0.27)
+
+def wolkenband(L, f=48):
+    """Bruine dwerg: diepe gasreus-rommel met zwevende banden (twee ontstemde lage tonen + lage ruis die golft)."""
+    n = int(L * SR); t = np.arange(n) / SR
+    x = np.sin(2 * np.pi * f * t) + np.sin(2 * np.pi * f * 1.013 * t) + 0.5 * np.sin(2 * np.pi * f * 2.02 * t)
+    r = norm(lowpass(ruis(n), 260)) * (0.6 + 0.4 * np.sin(2 * np.pi * 1.7 * t))
+    return norm(np.tanh(1.8 * norm(x + 0.8 * r))) * env([(0, 0), (0.15, 1), (0.85, 1), (1, 0)], n)
+
+def lach(L, pts, rasp=28):
+    """Gengas' lach: lage, raspende pulsgolf door een wah die meebeweegt (geen stem), dik vervormd."""
+    n = int(L * SR); t = np.arange(n) / SR
+    f = curve(pts, n) * (1 + 0.015 * np.sin(2 * np.pi * 6 * t))
+    ph = phase(f)
+    x = bl_sq(ph, f, kmax=21) * 0.6 + bl_saw(ph * 1.006, f, kmax=30) * 0.5 + 0.6 * np.sin(ph * 0.5)
+    x = x * (0.7 + 0.3 * np.sin(2 * np.pi * rasp * t))
+    x = reso_stabiel(x, f * 2.6, q=2.8) + 0.5 * x
+    return norm(lowpass(np.tanh(2.2 * norm(x)), 4200)) * env([(0, 0), (0.06, 1), (0.7, 0.85), (1, 0)], n)
+
+def radioknetter(L, dichtheid):
+    """Cosmic: radio-uitbarstingen van een bruine dwerg (aurora): korte, getoonde knetterreeksjes."""
+    out = leeg(L)
+    for t0 in rng.uniform(0, L - 0.08, int(L * dichtheid)):
+        f = rng.uniform(1800, 3200)
+        for j in range(rng.integers(3, 7)):
+            place(out, rng.uniform(0.3, 1) * klik(f * rng.uniform(0.9, 1.1), 0.02, 0.003), t0 + j * 0.012)
+    return norm(out)
+
+def gengas():
+    # Gengar: mid-laag-HOOG-laag-hoog (350 > 267 > 575 > 290 > 520) in 0,7 s. Gengas: hetzelfde lachfiguur, langer en
+    # zwaarder, als raspende pulsgolf; eronder de diepe, golvende wolkenbanden van de bruine dwerg; de gaswervel van
+    # de lijn draait erdoor en radioknetter (aurora) flitst erin.
+    L = 2.0
+    g = leeg(L)
+    noten = ((0.00, 0.22, [(0, 300), (1, 290)]), (0.22, 0.30, [(0, 240), (1, 225)]), (0.55, 0.22, [(0, 470), (0.4, 520), (1, 500)]),
+             (0.80, 0.28, [(0, 250), (1, 235)]), (1.12, 0.55, [(0, 400), (0.3, 470), (0.8, 450), (1, 380)]))
+    for t0, Ln, pts in noten:
+        place(g, lach(Ln, pts), t0 + 0.05)
+    laag = leeg(L)
+    place(laag, wolkenband(1.9), 0.0)
+    place(laag, 0.5 * wervel(1.8, [(0, 900), (0.5, 1300), (1, 1000)], q=12, draai=2.0)
+          * env([(0, 0), (0.2, 1), (0.85, 0.8), (1, 0)], int(1.8 * SR)), 0.1)
+    place(laag, 0.45 * radioknetter(1.8, 4), 0.1)
+    return eind(1.0 * norm(g) + 0.6 * norm(laag), echo_d=0.11, g=0.3)
+
+# ---------- Harpiary (Steel/Flying): harpij-arend ----------
+# Rufflet: hoge kreet 1480 Hz die snel naar 900-1000 zakt. Echte harpij-arend: een dunne, lange, klagende fluitroep
+# ("wiiiieee-ooo"), opvallend iel voor zo'n grote vogel. Overdreven: een lange, schelle jammerkreet met rasp.
+def staal_shing(L=0.4):
+    """Steel: stalen klauwen die opengaan, 'SJING': metalen schraap omhoog + heldere inharmonische klank."""
+    n = int(L * SR); t = np.arange(n) / SR
+    s = norm(reso_stabiel(ruis(n), curve([(0, 1800), (0.25, 4200), (1, 4000)], n), q=6)) * np.exp(-t / 0.06)
+    m = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t / d) for f, a, d in
+            ((1320, 1, 0.25), (1320 * 2.32, 0.5, 0.15), (1320 * 3.9, 0.25, 0.08)) if f < 6000)
+    return norm(0.8 * s + m) * np.minimum(1, t / 0.002)
+
+def harpijkreet(L, pts, rasp=0.35):
+    """Harpij: lange, schelle, klagende kreet; bandbegrensde zaag door een smalle hoge resonantie, met trillende rasp."""
+    n = int(L * SR); t = np.arange(n) / SR
+    f = curve(pts, n) * (1 + 0.012 * np.sin(2 * np.pi * 6 * t) + 0.006 * norm(lowpass(ruis(n), 40)))
+    ph = phase(f)
+    x = bl_saw(ph, f, kmax=8) + 0.4 * bl_saw(ph * 1.005, f * 1.005, kmax=8)
+    x = x * (1 - rasp + rasp * (0.5 + 0.5 * np.sin(2 * np.pi * 47 * t)))
+    x = reso_stabiel(x, f * 1.9, q=5) + 0.35 * x             # geen tanh: die vouwde boventonen terug (X-lijnen)
+    return norm(lowpass(x, 5200)) * env([(0, 0), (0.04, 1), (0.6, 0.9), (1, 0)], n)
+
+def vleugelslag(L=0.25):
+    """Zware vleugelslag: lage luchtstoot."""
+    n = int(L * SR); t = np.arange(n) / SR
+    x = norm(lowpass(ruis(n), 700)) * np.exp(-t / 0.05) + 0.6 * np.sin(2 * np.pi * 80 * t) * np.exp(-t / 0.04)
+    return norm(x) * np.minimum(1, t / 0.006)
+
+def harpiary():
+    # SJING (klauwen) -> één lange jammerkreet die hoog inzet, nog iets klimt en dan langzaam wegzakt (Rufflets
+    # dalende kreet, maar uitgerekt tot een harpijroep) -> twee zware vleugelslagen met een staalklank erin.
+    L = 2.0
+    out = leeg(L)
+    place(out, 0.8 * staal_shing(), 0.0)
+    place(out, 1.0 * harpijkreet(0.28, [(0, 1250), (1, 1500)], rasp=0.2), 0.12)
+    place(out, 1.0 * harpijkreet(1.15, [(0, 1450), (0.15, 1750), (0.45, 1650), (1, 980)]), 0.42)
+    for t0 in (1.48, 1.72):
+        place(out, 0.7 * vleugelslag(), t0)
+        place(out, 0.25 * staal_shing(0.25), t0 + 0.02)
+    return eind(out, echo_d=0.1, g=0.25)
+
+# ---------- Mr. Prime (Fighting/Psychic): oude gentleman met wandelstok (bartitsu) ----------
+# Mr. Mime (de voorganger, de bokser houdt Mr. Mimes cry): stapjes omhoog 176 > 300 > 349 > 244 > 381 > 431 > 514.
+def stokzwiep(L=0.16, f0=600, f1=2400):
+    """Wandelstok door de lucht: korte zwiep (ruisband die snel omhoog veegt)."""
+    n = int(L * SR)
+    x = norm(reso_stabiel(ruis(n), curve([(0, f0), (1, f1)], n), q=3))
+    return x * env([(0, 0), (0.5, 1), (1, 0)], n)
+
+def tok(vol=1.0):
+    """Stok die neerkomt: de houten klap van de game (hyoushigi)."""
+    d, sr, _ = sample('ethnic_flavours_hyoushigi')
+    return vol * norm(tape(d, sr / SR))
+
+def prime():
+    # zwiep-zwiep met de stok (en-garde), TOK op de grond; dan een deftig "hm-hm-HMM" op de tuba langs Mr. Mimes
+    # stapjes omhoog (lager en trager: een oude heer), een monocle-pling op de laatste noot en een psychische zweem.
+    L = 2.0
+    out = leeg(L)
+    place(out, 0.7 * stokzwiep(0.14, 700, 2600), 0.0)
+    place(out, 0.8 * stokzwiep(0.16, 600, 3000), 0.17)
+    place(out, 1.0 * tok(), 0.36)
+    tuba = leeg(L)
+    for t0, f, d in ((0.52, 98, 0.14), (0.70, 116.5, 0.14), (0.90, 146.8, 0.5)):
+        place(tuba, speel('tuba', f, d, a=0.02, r=0.15), t0)
+    hoorn = leeg(L)
+    for t0, f, d in ((0.52, 196, 0.14), (0.70, 233, 0.14), (0.90, 293.7, 0.5)):
+        place(hoorn, speel('hoorn', f, d, a=0.03, r=0.15), t0)
+    place(out, 0.9 * norm(tuba) + 0.45 * norm(hoorn), 0.0)
+    pl = leeg(L)
+    place(pl, speel('klokkenspel', 2349, 0.05, a=0.001, r=0.5), 0.95)
+    place(pl, 0.5 * speel('klokkenspel', 3136, 0.05, a=0.001, r=0.4), 1.02)
+    place(out, 0.35 * norm(pl), 0.0)
+    place(out, 0.12 * fonkels(0.8, 4, 1800, 2600), 1.0)
+    return eind(out, echo_d=0.09, g=0.22)
+
+# ---------- DJ Rotom (Electric/Steel): Rotom-vorm, DJ ----------
+# Rotom: laag 450 > hoog 1680 dat zakt naar 1430 > laag 190 > omhoog naar 620. DJ Rotom scratcht die echte cry
+# op een beat (kick/hihat/snare uit de game), met een vonk op de drop en een plaat die stopt aan het eind.
+def drum(naam, vol=1.0):
+    d, sr, _ = sample(naam)
+    return vol * norm(tape(d, sr / SR))
+
+def scratch(x, pts, L):
+    """Vinyl-scratch: de cry wordt heen en weer over de naald getrokken (positie volgt pts in seconden)."""
+    n = int(L * SR)
+    pos = curve(pts, n) * SR
+    pos = np.clip(pos, 0, len(x) - 2)
+    i = pos.astype(int); fr = pos - i
+    y = x[i] * (1 - fr) + x[i + 1] * fr
+    snel = np.abs(np.gradient(pos))
+    return y * np.clip(snel * 1.5, 0, 1)                    # stilstaande plaat = stil
+
+def vonk(L=0.12):
+    n = int(L * SR); t = np.arange(n) / SR
+    f = curve([(0, 3500), (1, 900)], n)
+    x = bl_sq(phase(f), f, kmax=5) * (rng.random(n) > 0.4)
+    return norm(lowpass(x, 5000)) * np.exp(-t / 0.04)
+
+def djrotom():
+    x = laad('rotom')
+    tel = 60 / 140 / 4                                      # zestienden op 140 bpm
+    L = 2.1
+    beat = leeg(L)
+    for k in range(16):
+        t0 = k * tel
+        if k in (0, 6, 8, 11):
+            place(beat, drum('drum_and_percussion_kick', 1.0), t0)
+        if k in (4, 12):
+            place(beat, drum('sc88pro_rnd_snare', 0.7), t0)
+        place(beat, drum('unknown_close_hihat', 0.25 if k % 2 else 0.4), t0)
+    sc = leeg(L)
+    # 1: het begin van de cry vooruit (laag > hoog), dan heen-en-weer over de hoge noot ("wikka-wikka")
+    place(sc, x[:int(0.45 * SR)], 0.0)
+    place(sc, scratch(x, [(0, 0.25), (0.25, 0.42), (0.5, 0.25), (0.75, 0.42), (1, 0.25)], 0.43), 0.43)
+    # 2: baby-scratch over de lage noot, sneller
+    place(sc, scratch(x, [(0, 0.62), (0.2, 0.78), (0.4, 0.62), (0.6, 0.78), (0.8, 0.62), (1, 0.78)], 0.43), 0.86)
+    # 3: drop: de cry speelt de rest vooruit, dan stopt de plaat (toon zakt weg)
+    rest = x[int(0.6 * SR):]
+    place(sc, rest, 1.29)
+    stop = x[int(0.35 * SR):int(0.6 * SR)]
+    n = int(0.45 * SR); snel = np.linspace(1, 0.05, n); pos = np.cumsum(snel)
+    pos = pos[pos < len(stop) - 2]
+    i = pos.astype(int); fr = pos - i
+    place(sc, (stop[i] * (1 - fr) + stop[i + 1] * fr) * np.linspace(1, 0.2, len(pos)), 1.62)
+    out = 0.55 * norm(beat) + 1.0 * norm(sc)
+    place(out, 0.4 * vonk(), 1.29)
+    place(out, 0.3 * vonk(), 0.86)
+    return eind(out, echo_d=0.06, g=0.15)
+
+# ---------- Salticonda (Ground/Electric): opgerolde zoutkegel, accu, bulky wall ----------
+# Silicobra (= de Uyuni-Silicobra): zanderig gesis dat zakt van 1400-1560 naar 650 Hz. Salticonda: hetzelfde dalende
+# gesis, maar lager, trager en zwaarder; zoutkristallen knarsen als de windingen draaien; een accu zoemt aan.
+def zoutknars(L, dichtheid=260, lo=1500, hi=5000):
+    """Zoutkorst die onder druk kraakt: dichte, korrelige kristalkrakjes in groepjes."""
+    n = int(L * SR)
+    out = leeg(L)
+    for t0 in rng.uniform(0, L - 0.01, int(L * dichtheid)):
+        place(out, rng.uniform(0.2, 1) * burst(0.008, lo, hi, 0.002), t0)
+    return norm(out) * env([(0, 0), (0.15, 1), (0.8, 0.9), (1, 0)], n)
+
+def schuif(L=0.28):
+    """Een zware winding die verschuift: lage, schurende rommel."""
+    n = int(L * SR); t = np.arange(n) / SR
+    x = norm(lowpass(ruis(n), 400)) + 0.6 * np.sin(2 * np.pi * 55 * t)
+    return norm(x) * env([(0, 0), (0.3, 1), (1, 0)], n)
+
+def slangsis(L, pts, q=1.6):
+    """Slangengesis als Silicobra's: ruis door een dalende band, maar breder en zwaarder."""
+    n = int(L * SR)
+    x = norm(reso_stabiel(ruis(n), curve(pts, n), q=q))
+    return x * env([(0, 0), (0.08, 1), (0.7, 0.85), (1, 0)], n)
+
+def accuzoem(L, f=100):
+    """Electric: accu die aanslaat: brommende pulsgolf (net-brom) die aanzwelt, met boventoon-knetter."""
+    n = int(L * SR); t = np.arange(n) / SR
+    x = bl_sq(phase(np.full(n, float(f))), np.full(n, float(f)), kmax=31) + 0.5 * bl_saw(phase(np.full(n, 2.0 * f)), np.full(n, 2.0 * f), kmax=20)
+    x = x * (0.8 + 0.2 * (rng.random(n) > 0.02))
+    return norm(lowpass(x, 3000)) * env([(0, 0), (0.6, 1), (0.9, 1), (1, 0)], n)
+
+def kreun(L, pts):
+    """Sandaconda's lange, lage toon (±450 Hz met een dip), als zware, raspende zoutkegel-kreun (pulsgolf + suboctaaf)."""
+    n = int(L * SR); t = np.arange(n) / SR
+    f = curve(pts, n) * (1 + 0.01 * np.sin(2 * np.pi * 5 * t))
+    ph = phase(f)
+    x = bl_sq(ph, f, kmax=13) * 0.5 + bl_saw(ph * 1.005, f, kmax=15) * 0.5 + 0.7 * np.sin(ph * 0.5)
+    x = x * (0.75 + 0.25 * np.sin(2 * np.pi * 33 * t))
+    x = reso_stabiel(x, curve([(0, 700), (0.5, 1100), (1, 600)], n), q=2.5) + 0.4 * x
+    return norm(lowpass(x, 3500)) * env([(0, 0), (0.1, 1), (0.75, 0.9), (1, 0)], n)
+
+def salticonda():
+    # drie zware windingen schuiven (krrr... krrr... KRRR, zout knarst), dan een lang, laag gesis dat zakt
+    # (Silicobra's vorm, trager); de accu zoemt eronder aan en ontlaadt aan het eind in een vonk + doffe plof.
+    L = 2.3
+    out = leeg(L)
+    for k, t0 in enumerate((0.0, 0.3, 0.6)):
+        place(out, (0.55 + 0.15 * k) * schuif(0.3), t0)
+        place(out, (0.35 + 0.1 * k) * kreun(0.22, [(0, 230 + 30 * k), (1, 210 + 30 * k)]), t0 + 0.04)
+        place(out, (0.4 + 0.15 * k) * zoutknars(0.3, 200 + 60 * k), t0)
+    place(out, 0.5 * slangsis(1.2, [(0, 1300), (0.3, 1100), (0.6, 800), (1, 520)]), 0.85)
+    place(out, 1.0 * kreun(1.15, [(0, 330), (0.25, 300), (0.45, 340), (0.7, 325), (0.85, 250), (1, 200)]), 0.85)
+    place(out, 0.25 * zoutknars(1.1, 120, 2000, 5000), 0.9)
+    place(out, 0.5 * accuzoem(1.3), 0.75)
+    place(out, 0.7 * vonk(0.15), 1.95)
+    n = int(0.3 * SR); t = np.arange(n) / SR
+    place(out, 0.8 * np.sin(2 * np.pi * np.cumsum(60 * (1 + 1.5 * np.exp(-t / 0.015))) / SR) * np.exp(-t / 0.07), 1.96)
+    return eind(out, echo_d=0.09, g=0.22)
+
+SOORTEN = [('dustly', dustly), ('hauntflare', hauntflare), ('gengas', gengas), ('harpiary', harpiary),
+           ('mrprime', prime), ('djrotom', djrotom), ('salticonda', salticonda)]
+
+def main(outdir):
+    os.makedirs(outdir, exist_ok=True)
+    for naam, f in SOORTEN:
+        x = f()
+        write(f'{outdir}/{naam}.wav', x)
+        e = np.convolve(x ** 2, np.ones(int(0.02 * SR)), 'valid')
+        X = np.abs(np.fft.rfft(x)); fr = np.fft.rfftfreq(len(x), 1 / SR)
+        print(f'{naam}: {len(x) / SR:.2f} s, piek/gem {e.max() / e.mean():.1f}, zwaartepunt {int((X * fr).sum() / X.sum())} Hz')
+
+if __name__ == '__main__':
+    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/regionaal/r1')

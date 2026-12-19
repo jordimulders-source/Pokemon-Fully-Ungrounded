@@ -376,6 +376,18 @@ Jordi over r7 (letterlijk): "Krickestro goed, Ledinaut variant met de gitaar".
 
 **Alle veertien af (`evos/af/`, 19 dec):** Krickestro (r7) en Ledinaut (r7-B, gitaar) erbij. Nog niet in de ROM (stappen onder de Gnome-lijn).
 
+## Regionaal (`regionaal/`, 19 dec): Dustly, Hauntflare, Gengas, Harpiary, Mr. Prime, DJ Rotom, Salticonda
+Jordi: "volgende groep cries, begin van achter, vanaf de dustly lijn". Alle regionale soorten die een eigen cry krijgen. Script `tools/grounded/fu_cries_regionaal.py`; evoluties volgen het gemeten motief van de voorganger (Gastly 2,4 kHz sissen → tonen omhoog; Haunter laag 160–200 Hz → 550–650; Gengar 350 > 267 > 575 > 290 > 520; Rufflet 1480 → 900; Mr. Mime stapjes 176 → 514; Silicobra dalend gesis 1560 → 650, Sandaconda ±450 Hz met dip). Luisterpagina: https://claude.ai/artifact/LqvkWUQqcRmZcRSzZAzYMv
+
+Ronde 1 (`regionaal/r1/`, voorstel Claude, niet beluisterd, alleen spectrogram):
+- Dustly: stofwolkje dat fluitend rondwervelt (smalle draaiende ruisband) met knisperende stofkorrels, dan een klein sluw "ke-ke-kee" omhoog (Gastly-vorm), 1,4 s.
+- Hauntflare: protoster klopt laag op Haunters hoogte, twee jets "FWOOSH, FWOOSH" (tweede hoger), spookjank omhoog naar ±650 Hz; de wervel van Dustly eronder, 1,9 s.
+- Gengas: Gengars lachfiguur (mid-laag-HOOG-laag-hoog) langer en raspend (pulsgolf door meebewegende wah), diepe golvende wolkenbanden van een bruine dwerg, wervel en radioknetter (aurora), 2,2 s.
+- Harpiary: "SJING" van de stalen klauwen, één lange klagende harpijkreet (de echte harpij-arend roept dun en jammerend) die hoog inzet en wegzakt, twee zware vleugelslagen met staalklank, 2,2 s.
+- Mr. Prime: zwiep-zwiep met de wandelstok, TOK (houtklap van de game), deftig "hm-hm-HMM" op tuba en hoorn (game-samples) langs Mr. Mimes stapjes omhoog, monocle-pling, 2,2 s.
+- DJ Rotom: scratcht de echte Rotom-cry op een beat van 140 bpm (kick, snare, hihat uit de game): vooruit, "wikka-wikka" over de hoge noot, baby-scratch over de lage, drop met vonk, plaat stopt. Remix van dezelfde soort (zoals bij de evos toegestaan), 2,2 s.
+- Salticonda: drie zware windingen schuiven met knarsend zout, dan een lage raspende kreun (Sandaconda-vorm) met dalend gesis (Silicobra-vorm), accu zoemt aan en ontlaadt in een vonk met doffe plof, 2,5 s.
+
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"
 

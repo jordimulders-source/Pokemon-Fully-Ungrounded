@@ -343,9 +343,260 @@ def rowmate():
 SOORTEN = [('wagogogon', wagogogon), ('hexpress', hexpress), ('pitaling', pitaling), ('pitaleap', pitaleap),
            ('pitarex', pitarex), ('axolaunch', axolaunch), ('pyrowyrm', pyrowyrm), ('sipmate', sipmate), ('rowmate', rowmate)]
 
+# ======================= ronde 2 =======================
+# Jordi over r1: "wagogogon hoor ik geen roest, geen snelheid, geen blije juichende ghost, verschrikkelijk, hexpress is al
+# wat beter, maar ik hoor geen roest, geen snelheid, het moet gevaarlijk snel klinken. De pitahaya lijn mag wat meer
+# dragon en wat meer plant/fruit achtig klinken. Axolaunch mag wat meer sizzling vuurwerk klinken en pyrowyrm is veel te
+# lief en te zwak. Mag veel meer een gillende keukenmeid met harde explosie, zonder hoge cry erna. Sipmate prima,
+# Rowmate goede basis, maar die moet echt klinken alsof die door zware stromen water roeit"
+
+def knars(L, rate_pts, reso=(650, 1500, 2700), luid=1.0):
+    """Roest: knarsend scharnier/as = stick-slip-klikjestrein (onregelmatig) door drie metalen resonanties."""
+    n = int(L * SR)
+    rate = curve(rate_pts, n) * (1 + 0.35 * norm(lowpass(rng.normal(0, 1, n), 18)))
+    ph = np.cumsum(rate) / SR
+    klik = (np.diff(np.floor(ph), prepend=0) > 0) * rng.uniform(0.4, 1.0, n)
+    klik = np.convolve(klik, np.exp(-np.arange(30) / 4.0))[:n]
+    x = sum(a * reso_stabiel(klik, np.full(n, f), q=q) for f, a, q in zip(reso, (1, 0.7, 0.5), (9, 12, 14)))
+    return luid * norm(lowpass(np.tanh(2 * norm(x)), 4800)) * env([(0, 0), (0.05, 1), (0.9, 0.9), (1, 0)], n)
+
+def schraap(L, pts, q=5.0):
+    """Roest: ijzer dat over ijzer schraapt (ruis door een bewegende smalle band, schokkerig)."""
+    n = int(L * SR)
+    x = norm(reso_stabiel(rng.normal(0, 1, n), curve(pts, n), q=q))
+    x = x * (0.35 + 0.65 * (norm(lowpass(rng.normal(0, 1, n), 45)) > -0.2))
+    return norm(lowpass(x, 4800)) * env([(0, 0), (0.1, 1), (0.85, 0.9), (1, 0)], n)
+
+def roestklonk(fr=300, L=0.07):
+    """Doffe, roestige klonk (geen heldere bel): kort gedempt ijzer + schurend ruisje."""
+    n = int(L * SR); t = np.arange(n) / SR
+    x = sum(a * np.sin(2 * np.pi * fr * m * t) for m, a in ((1, 1), (1.73, 0.6), (2.9, 0.4))) * np.exp(-t / 0.012)
+    return norm(x + 0.9 * burst(L, 600, 3500, 0.01)) * np.minimum(1, t / 0.0008)
+
+def gier(L, pts, f_pts_mul=None):
+    """Snelheid: gierende as/wielen; zaagtoon die meestijgt (overtoeren), metalig gefilterd."""
+    n = int(L * SR); t = np.arange(n) / SR
+    f = curve(pts, n) * (1 + 0.01 * np.sin(2 * np.pi * 13 * t))
+    x = bl_saw(phase(f), f) + 0.5 * bl_saw(phase(f * 2.01), f * 2.01)
+    x = reso_stabiel(x, f * 3, q=3) + 0.3 * x
+    return norm(lowpass(np.tanh(1.5 * norm(x)), 4800)) * env([(0, 0), (0.2, 1), (0.9, 1), (1, 0)], n)
+
+def wind(L, pts, amp_pts):
+    """Snelheid: rijwind / voorbijrazen: ruisband die meeschuift (doppler: omhoog bij nadering, omlaag erna)."""
+    n = int(L * SR)
+    x = norm(reso_stabiel(rng.normal(0, 1, n), curve(pts, n), q=1.3)) + 0.3 * norm(lowpass(rng.normal(0, 1, n), 500))
+    return norm(x) * env(amp_pts, n)
+
+def joel(L, pts, duty=0.18, vib=0.04):
+    """Blije geest: cartoon-pulsgolf (nasaal, Gen 3-achtig) met groot vibrato en dubbele, iets ontstemde laag."""
+    n = int(L * SR); t = np.arange(n) / SR
+    f = curve(pts, n) * (1 + vib * np.sin(2 * np.pi * 8 * t) * np.minimum(1, t / 0.08))
+    x = sum(np.where((phase(f * d) / (2 * np.pi)) % 1 < duty, 1.0, -1.0) for d in (1, 1.008))
+    x = lowpass(x, min(4500, 6000)) + 0.4 * np.sin(phase(f * 0.5))
+    return norm(x) * env([(0, 0), (0.05, 1), (0.8, 0.9), (1, 0)], n)
+
+def wagogogon2():
+    # roest + snelheid + blije geest: de kar komt aangeraasd (wind en gierende as stijgen), roestige wielen knarsen
+    # en klonken razendsnel (28 -> 40 per seconde), ijzer schraapt; de geest lacht "hi-hi-hi" en juicht "jiee-HAAA!"
+    # vol en vooraan; aan het eind raast hij voorbij (alles zakt in toon)
+    L = 2.1
+    m = leeg(L)
+    for t0 in tijden(1.9, 28, 40):
+        place(m, rng.uniform(0.5, 1) * roestklonk(rng.uniform(260, 340) * (1.15 if t0 < 1.5 else 0.85)), t0)
+    place(m, 0.9 * knars(1.9, [(0, 70), (0.8, 110), (1, 60)]), 0.0)
+    place(m, 0.6 * schraap(1.9, [(0, 1600), (0.78, 2300), (0.82, 1500), (1, 1300)]), 0.05)
+    place(m, 0.55 * gier(1.9, [(0, 300), (0.78, 520), (0.83, 380), (1, 350)]), 0.0)
+    place(m, 0.7 * wind(2.0, [(0, 700), (0.75, 2200), (0.82, 900), (1, 700)], [(0, 0.2), (0.75, 1), (0.85, 0.7), (1, 0)]), 0.0)
+    g = leeg(L)
+    for k in range(5):                                   # "hi-hi-hi-hi-hi": kort, hoog, huppelend
+        f0 = 900 + 70 * k
+        place(g, 0.8 * joel(0.07, [(0, f0), (0.3, f0 * 1.3), (1, f0 * 1.1)], vib=0.0), 0.18 + 0.075 * k)
+    place(g, 1.0 * joel(0.22, [(0, 700), (1, 1100)], vib=0.03), 0.62)          # "jiee"
+    place(g, 1.0 * joel(0.75, [(0, 900), (0.15, 1500), (0.7, 1650), (1, 1250)], vib=0.05), 0.84)   # "HAAA!"
+    return eind(0.7 * norm(m) + 1.0 * norm(g), echo_d=0.07, g=0.2)
+
+def hexpress2():
+    # gevaarlijk snel: alles versnelt door (stoomstoten 8 -> 30 per seconde, gierende as stijgt naar overtoeren),
+    # roestige wielen knarsen en schrapen, rijwind raast aan; de helse fluit gilt, remmen houden niet, ghouls
+    # kreunen en gillen; klap (het gaat fout), de laatste ghoul kreunt weg
+    L = 2.8
+    out = leeg(L)
+    for t0 in tijden(1.9, 8, 30):
+        place(out, (0.45 + 0.4 * t0 / 1.9) * stoomstoot(0.08, 1 + 0.4 * t0 / 1.9), t0)
+        place(out, 0.35 * roestklonk(rng.uniform(160, 210)), t0 + 0.02)
+    place(out, 0.7 * knars(1.9, [(0, 50), (1, 120)], reso=(450, 1100, 2300)), 0.0)
+    place(out, 0.5 * schraap(1.9, [(0, 1200), (1, 2600)], q=4), 0.0)
+    place(out, 0.6 * gier(1.95, [(0, 140), (0.7, 330), (1, 520)]), 0.0)
+    place(out, 0.6 * wind(1.95, [(0, 500), (1, 2400)], [(0, 0.2), (0.9, 1), (1, 0.6)]), 0.0)
+    place(out, 0.85 * helfluit(1.2, [(0, 620), (0.3, 700), (0.6, 640), (1, 420)]), 0.3)
+    place(out, 0.4 * remgil(0.6, [(0, 2300), (0.5, 2800), (1, 2200)]), 1.35)
+    gh = leeg(L)
+    place(gh, 0.8 * ghoul(1.0, [(0, 85), (0.4, 120), (1, 75)]), 0.05)
+    place(gh, 0.8 * ghoulgil(0.5, [(0, 900), (0.3, 1150), (1, 500)]), 1.05)
+    place(gh, 0.9 * ghoul(0.85, [(0, 140), (0.3, 105), (1, 55)], rasp=24, open_=(400, 900)), 1.95)
+    place(out, 1.0 * crash(), 1.95)
+    return eind(norm(out) + 0.9 * norm(gh), echo_d=0.1, g=0.28)
+
+# --- Pitahaya-lijn r2: meer draak (ruwe, raspende reptielenbrul met suboctaaf) en meer plant/fruit
+#     (sappige knijp/squish, knapperige pitjes, krakende cactusrank, ritselend blad) ---
+def drakengrom(L, pts, rate=30, helder=1100, drive=3.0, rasp=0.5):
+    """Draak: grom met suboctaaf, harde vervorming en reptielenrasp (ruis die meeklopt)."""
+    n = int(L * SR); t = np.arange(n) / SR
+    f = curve(pts, n) * (1 + 0.02 * norm(lowpass(rng.normal(0, 1, n), 30)))
+    am = 0.4 + 0.6 * np.abs(np.sin(np.pi * rate * t))
+    x = (bl_saw(phase(f), f) + 0.8 * bl_sq(phase(f * 0.5), f * 0.5, kmax=21)) * am
+    x = x + rasp * lowpass(rng.normal(0, 1, n), 2500) * am
+    x = reso_stabiel(x, curve([(0, helder * 0.6), (0.5, helder), (1, helder * 0.7)], n), q=2.2) + 0.7 * lowpass(x, 700)
+    return norm(lowpass(np.tanh(drive * norm(x)), 4500)) * env([(0, 0), (0.12, 1), (0.85, 0.9), (1, 0)], n)
+
+def drakensnauw(L, pts, wah=(900, 2000), drive=2.5):
+    """Draak: felle brul/snauw omhoog, twee ontstemde zagen + suboctaaf + rasp."""
+    n = int(L * SR)
+    f = curve(pts, n)
+    x = bl_saw(phase(f), f) + 0.6 * bl_saw(phase(f * 1.012), f * 1.012) + 0.6 * bl_sq(phase(f * 0.5), f * 0.5, kmax=21)
+    x = x * (0.8 + 0.2 * np.sin(2 * np.pi * 35 * np.arange(n) / SR)) + 0.3 * lowpass(rng.normal(0, 1, n), 3000)
+    x = reso_stabiel(x, curve([(0, wah[0]), (0.35, wah[1]), (1, wah[0])], n), q=2.5) + 0.4 * x
+    return norm(lowpass(np.tanh(drive * norm(x)), 4500)) * env([(0, 0), (0.06, 1), (0.6, 0.85), (1, 0)], n)
+
+def squish(L=0.18, f0=500, f1=1500):
+    """Fruit: sappige knijp, natte ruis door een snel stijgende resonantie + een paar sapbelletjes."""
+    n = int(L * SR)
+    x = norm(reso_stabiel(rng.normal(0, 1, n), curve([(0, f0), (0.6, f1), (1, f1 * 0.8)], n), q=5))
+    x = x * env([(0, 0), (0.1, 1), (0.6, 0.6), (1, 0)], n)
+    return norm(x + 0.35 * bubbels(L, 30, 500, 1100))
+
+def pitjes(L, dichtheid=120):
+    """Fruit: knapperige pitjes van de pitahaya (fijne korte tikjes)."""
+    out = leeg(L)
+    for _ in range(int(L * dichtheid)):
+        place(out, rng.uniform(0.3, 1) * burst(0.006, 2500, 5500, 0.0012), rng.uniform(0, L - 0.008))
+    return norm(out) * env([(0, 1), (1, 0.2)], len(out))
+
+def rank(L, pts):
+    """Plant: krakende, buigende cactusrank (houtachtige knarsklikjes, laag)."""
+    return knars(L, pts, reso=(380, 900, 1900))
+
+def pitaling2():
+    # sappig "squish" (de vrucht), dan een kleine maar echte draak: raspend "grrah" en een brutale snauw omhoog,
+    # pitjes knisperen na
+    out = leeg(0.85)
+    place(out, 0.6 * squish(0.15, 600, 1600), 0.0)
+    place(out, 0.75 * drakengrom(0.24, [(0, 190), (1, 220)], rate=36, helder=1200, drive=2.2, rasp=0.35), 0.1)
+    place(out, 1.0 * drakensnauw(0.26, [(0, 420), (0.35, 760), (1, 640)], wah=(1100, 2200), drive=2.0), 0.32)
+    laag = leeg(0.85); place(laag, pitjes(0.35, 90), 0.5); place(laag, 0.6 * ritsel(0.6, 25), 0.1)
+    return eind(norm(out) + 0.3 * norm(laag), echo_d=0.06, g=0.2)
+
+def pitaleap2():
+    # teju: sis, krakende cactusrank, lage raspende drakengrom, snauw met de bek open, kaken klappen dicht in de
+    # vrucht (sappige knak + pitjes)
+    out = leeg(1.4)
+    place(out, 0.45 * hagedissis(0.28, (2000, 2800)), 0.0)
+    place(out, 0.5 * rank(0.35, [(0, 40), (1, 70)]), 0.15)
+    place(out, 0.9 * drakengrom(0.42, [(0, 135), (0.6, 160), (1, 175)], rate=30, helder=1000, drive=3.0), 0.28)
+    place(out, 1.0 * drakensnauw(0.36, [(0, 280), (0.3, 520), (1, 420)], wah=(900, 1900)), 0.66)
+    place(out, 0.8 * kaakklap(), 1.02)
+    place(out, 0.6 * squish(0.16, 400, 1200), 1.04)
+    laag = leeg(1.4); place(laag, pitjes(0.3, 100), 1.05); place(laag, 0.6 * ritsel(1.2, 30), 0.1)
+    return eind(norm(out) + 0.2 * norm(laag), echo_d=0.07, g=0.22)
+
+def pitarex2():
+    # komodo-draak: zware sis, krakende ranken, lange diepe drakengrom die openbreekt in een enorme raspende brul
+    # omlaag; staartknots dreunt neer en spat sappig open (squish + pitjes), blad ritselt
+    out = leeg(2.4)
+    place(out, 0.4 * hagedissis(0.45, (1500, 2300)), 0.0)
+    place(out, 0.55 * rank(0.6, [(0, 30), (1, 55)]), 0.2)
+    place(out, 0.95 * drakengrom(0.62, [(0, 70), (0.7, 88), (1, 100)], rate=24, helder=850, drive=3.5, rasp=0.35), 0.35)
+    place(out, 1.0 * drakensnauw(0.9, [(0, 125), (0.2, 230), (0.55, 205), (1, 120)], wah=(600, 1400), drive=3.2), 0.92)
+    place(out, 1.1 * stoot(42, 0.45), 1.9)
+    place(out, 0.7 * squish(0.25, 300, 900), 1.92)
+    laag = leeg(2.4); place(laag, pitjes(0.4, 110), 1.95); place(laag, 0.6 * ritsel(2.2, 30), 0.1)
+    return eind(norm(out) + 0.18 * norm(laag), echo_d=0.1, g=0.26)
+
+# --- Vuurwerk r2 ---
+def sputter(L, dichtheid=500, luid_pts=((0, 0), (0.1, 1), (0.9, 1), (1, 0))):
+    """Sterretje/lont: dicht sissend, sprankelend gesputter (heel veel korte vonkjes + fijn gesis dat fladdert)."""
+    n = int(L * SR); t = np.arange(n) / SR
+    out = norm(knetter(L, dichtheid, 1800, 5500))
+    sis = norm(hp(lowpass(rng.normal(0, 1, n), 5500), 2500)) * (0.5 + 0.5 * norm(lowpass(rng.normal(0, 1, n), 30)) ** 2)
+    return norm(out + 0.6 * sis) * env(list(luid_pts), n)
+
+def axolaunch2():
+    # meer sissend vuurwerk: het axolotlje sputtert als een sterretje, een klein pijltje fluit door het gesis omhoog,
+    # pop met een knetterkroontje, het blijft nasputteren; klein piepje van het diertje
+    out = leeg(1.15)
+    place(out, 1.0 * sputter(1.1, 450), 0.0)
+    place(out, 0.75 * vuurpijl(0.3, [(0, 900), (1, 2100)]), 0.2)
+    place(out, 0.5 * knal(0.15, 0.3), 0.5)
+    place(out, 0.6 * knetter(0.3, 120, 1500, 4500), 0.52)
+    place(out, 0.55 * piepje(0.16, [(0, 1100), (0.5, 1450), (1, 1350)]), 0.82)
+    return eind(out, echo_d=0.06, g=0.2)
+
+def keukenmeid(L, pts):
+    """Gillende keukenmeid: snoeihard, schel gillende fluit die tolt (snelle onregelmatige wiebel), ruw en vervormd."""
+    n = int(L * SR); t = np.arange(n) / SR
+    tol = 0.06 * np.sin(2 * np.pi * 11 * t) + 0.03 * norm(lowpass(rng.normal(0, 1, n), 20))
+    f = curve(pts, n) * (1 + tol)
+    x = norm(reso_stabiel(rng.normal(0, 1, n), np.minimum(f, 4500), q=18.0)) + 0.8 * np.sin(phase(f)) + 0.3 * np.sin(phase(f * 1.5)) * (f * 1.5 < 6000)
+    return norm(lowpass(np.tanh(3.0 * norm(x)), 5200)) * env([(0, 0), (0.04, 1), (0.95, 1), (1, 0)], n)
+
+def explosie(L=1.0):
+    """Harde explosie: zware dreun, brede klap, vervormd, met een rommelende nagalm (geen hoge toon erna)."""
+    n = int(L * SR); t = np.arange(n) / SR
+    boem = np.sin(2 * np.pi * np.cumsum(38 * (1 + 4 * np.exp(-t / 0.015))) / SR) * np.exp(-t / 0.25)
+    klap = burst(L, 150, 5500, 0.05)
+    romm = norm(lowpass(rng.normal(0, 1, n), 300)) * np.exp(-t / 0.35)
+    return norm(np.tanh(2.5 * norm(1.2 * boem + klap + 0.8 * romm)))
+
+def pyrowyrm2():
+    # korte sissende lont, dan een gillende keukenmeid die tollend en steeds schriller gilt, en een snoeiharde
+    # explosie met knetterend puin dat neerkomt; geen hoge cry erna
+    out = leeg(2.6)
+    place(out, 0.5 * sputter(0.3, 400), 0.0)
+    place(out, 1.0 * keukenmeid(1.25, [(0, 1700), (0.15, 2300), (0.7, 2900), (1, 3400)]), 0.22)
+    place(out, 1.3 * explosie(1.1), 1.47)
+    laag = leeg(2.6); place(laag, knetter(0.9, 100, 1200, 4500), 1.55)
+    return eind(norm(out) + 0.25 * norm(laag), echo_d=0.12, g=0.26)
+
+# --- Rowmate r2: zware stroming ---
+def stroming(L, luid=1.0):
+    """Woeste rivier: laag bulderend ruiswater met golvende stroomstoten en schuim."""
+    n = int(L * SR); t = np.arange(n) / SR
+    laag = norm(lowpass(rng.normal(0, 1, n), 450))
+    mid = norm(reso_stabiel(rng.normal(0, 1, n), 900 + 300 * np.sin(2 * np.pi * 0.7 * t), q=0.8))
+    golf = 0.55 + 0.45 * norm(lowpass(rng.normal(0, 1, n), 3)) ** 2
+    return luid * norm((laag + 0.5 * mid) * golf + 0.3 * bubbels(L, 25, 150, 450)) * env([(0, 0), (0.05, 1), (0.95, 1), (1, 0)], n)
+
+def zware_slag(L=0.45):
+    """Peddel die zich door zwaar water trekt: diepe plons, zuigende sleep (laag ruisglijder) en een kreun van het hout."""
+    n = int(L * SR); t = np.arange(n) / SR
+    plof = norm(burst(L, 150, 2500, 0.05)) + 0.6 * np.sin(2 * np.pi * np.cumsum(60 * (1 + 1.5 * np.exp(-t / 0.02))) / SR) * np.exp(-t / 0.08)
+    sleep = norm(reso_stabiel(rng.normal(0, 1, n), curve([(0, 400), (0.5, 900), (1, 300)], n), q=2)) * env([(0, 0), (0.25, 1), (1, 0)], n)
+    return norm(plof + 0.8 * sleep + 0.4 * bubbels(L, 20, 200, 500))
+
+def golfklap(L=0.3):
+    """Golf die tegen de kano slaat: holle dreun + spat."""
+    n = int(L * SR); t = np.arange(n) / SR
+    return norm(np.sin(2 * np.pi * 110 * t) * np.exp(-t / 0.05) + burst(L, 600, 4500, 0.04))
+
+def rowmate2():
+    # r1 als basis, nu tegen een woeste stroming in: de rivier buldert de hele cry, twee zware peddelslagen met
+    # sleep en krakend hout, een golf slaat tegen de kano, dan de lange slurp die omlaag gorgelt
+    out = leeg(1.9)
+    place(out, 0.9 * zware_slag(), 0.0)
+    place(out, 0.45 * rank(0.3, [(0, 35), (1, 55)]), 0.12)
+    place(out, 1.0 * zware_slag(), 0.38)
+    place(out, 0.45 * rank(0.3, [(0, 35), (1, 55)]), 0.5)
+    place(out, 0.7 * golfklap(), 0.75)
+    place(out, 0.9 * slurp(0.75, [(0, 1500), (0.3, 1700), (1, 650)], 1.4), 0.88)
+    laag = leeg(1.9); place(laag, stroming(1.9), 0.0)
+    return eind(norm(out) + 0.55 * norm(laag), echo_d=0.08, g=0.22)
+
+SOORTEN2 = [('wagogogon', wagogogon2), ('hexpress', hexpress2), ('pitaling', pitaling2), ('pitaleap', pitaleap2),
+            ('pitarex', pitarex2), ('axolaunch', axolaunch2), ('pyrowyrm', pyrowyrm2), ('rowmate', rowmate2)]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in SOORTEN:
+    for naam, f in {'r2': SOORTEN2}.get(outdir.rstrip('/')[-2:], SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         e = np.convolve(x ** 2, np.ones(int(0.02 * SR)), 'valid')
@@ -353,4 +604,4 @@ def main(outdir):
         print(f'{naam}: {len(x) / SR:.2f} s, piek/gem {e.max() / e.mean():.1f}, zwaartepunt {int((X * fr).sum() / X.sum())} Hz')
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch6/r1')
+    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch6/r2')

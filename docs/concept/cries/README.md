@@ -199,6 +199,16 @@ Ronde 1 (`batch6/r1/`, voorstel Claude, niet beluisterd, alleen spectrogram):
 - Sipmate: twee zachte tikjes op de kalebas, slurp door de bombilla omhoog, klein "bloep", 1,0 s.
 - Rowmate: twee peddelslagen, holle tik op de kano, lange vastberaden slurp die omlaag gorgelt, water klotst, 1,8 s.
 
+Jordi over r1: "wagogogon hoor ik geen roest, geen snelheid, geen blije juichende ghost, verschrikkelijk, hexpress is al wat beter, maar ik hoor geen roest, geen snelheid, het moet gevaarlijk snel klinken. De pitahaya lijn mag wat meer dragon en wat meer plant/fruit achtig klinken. Axolaunch mag wat meer sizzling vuurwerk klinken en pyrowyrm is veel te lief en te zwak. Mag veel meer een gillende keukenmeid met harde explosie, zonder hoge cry erna. Sipmate prima, Rowmate goede basis, maar die moet echt klinken alsof die door zware stromen water roeit"
+
+Ronde 2 (`batch6/r2/`, Sipmate = r1 erbij gekopieerd):
+- Wagogogon: roest = knarsende stick-slip-klikjes door metalen resonanties, ijzer dat schraapt, doffe roestige klonken (geen heldere bellen meer); snelheid = klonken razendsnel (28 → 40 per seconde), gierende as en rijwind stijgen tot hij voorbijraast en alles in toon zakt; blije geest vooraan en luid: cartoon-pulsgolf (Gen 3-achtig) "hi-hi-hi-hi-hi", dan "jiee-HAAA!" met groot vibrato, 2,2 s.
+- Hexpress: dezelfde roest (knarsen, schrapen, roestklonken) en snelheid die doorversnelt (stoomstoten 8 → 30 per seconde, as gierend naar overtoeren, rijwind raast aan); fluit, remmen, ghouls en klap als r1, 3,0 s.
+- Pitaling / Pitaleap / Pitarex: draak = grom en snauw met suboctaaf, harde vervorming en reptielenrasp; plant/fruit = sappige "squish", knapperige pitjes, krakende cactusrank, blad. Pitaling: squish → raspend "grrah" → snauw omhoog, pitjes na. Pitaleap: sis, rank kraakt, drakengrom, snauw, kaken klappen dicht in de vrucht (squish + pitjes). Pitarex: sis, ranken, diepe drakengrom → enorme raspende brul omlaag, staartknots dreunt en spat sappig open.
+- Axolaunch: sputtert de hele cry als een sterretje (dicht knetteren + fladderend gesis), pijltje fluit erdoorheen, pop met knetterkroontje, klein piepje, 1,3 s.
+- Pyrowyrm: korte lont, dan een gillende keukenmeid (snoeihard, schel, tollend, steeds schriller, 1,25 s) en een harde explosie (dreun + klap + rommel) met neerkomend knetterpuin; geen piepje of sis meer erna, 2,8 s.
+- Rowmate: r1 als basis tegen een woeste stroming in: bulderende rivier de hele cry, twee zware peddelslagen (diepe plons + zuigende sleep) met krakend hout, een golf slaat tegen de kano, dan de slurp omlaag, 2,1 s.
+
 Jordi over r1 (letterlijk): "Globsnail moet veel meer als een ijsslak klinken, kruipend, beetje slimy, met sneeuvlok geluiden en clionice trekt dat door. Cryomet is erg goed, maar mag iets desastreuzer klinken. Chiselcub en Mosaguar slaan nergens op. Chiselcub moet echt klinken alsof zijn cry ook gechiseld wordt. Mosaguar is veel te twinkly, moet wat meer klinken alsof mozaiek klakt terwijl die loopt. Blobfish gemiste kans, die moet echt als een ultieme splashende chagrijinige pudding klinken die op de grond landt min of meer" (Gumfish geen opmerking; "Blobfish" opgevat als Blobble, de pudding).
 
 Ronde 2 (`batch5/r2/`, Gumfish = r1 erbij gekopieerd):

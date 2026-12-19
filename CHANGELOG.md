@@ -5509,3 +5509,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1213] - Cries batch 5, ronde 2 (19 dec)
 - Jordi over r1: Globsnail meer ijsslak (kruipend, slimy, sneeuwvlokken) en Clionice trekt dat door, Cryomet desastreuzer, Chiselcub "alsof zijn cry ook gechiseld wordt", Mosaguar minder twinkly en mozaïek dat klakt terwijl hij loopt, Blobble een "ultieme splashende chagrijnige pudding" die landt. Ronde 2 in `docs/concept/cries/batch5/r2/` (Gumfish r1), `fu_cries_batch5.py`; details in `docs/concept/cries/README.md`. Luisterpagina bijgewerkt. Niet beluisterd; nog niet in de ROM.
+
+### [v0.0.1214] - Cries batch 6, ronde 2 (19 dec)
+- Jordi over r1 (letterlijk in `docs/concept/cries/README.md`). `docs/concept/cries/batch6/r2/` (`wagogogon2()` t/m `rowmate2()` in `fu_cries_batch6.py`): Wagogogon en Hexpress met roest (knarsen, schrapen, doffe klonken) en snelheid (razend ritme, gierende as, rijwind/voorbijrazen), Wagogogon met een luide juichende cartoon-geest; Pitahaya-lijn rauwer draak + fruit/plant (squish, pitjes, rank); Axolaunch sputtert als een sterretje; Pyrowyrm = gillende keukenmeid + harde explosie, niets erna; Rowmate tegen zware stroming in. Sipmate prima (r1). Niet beluisterd, nog niet in de ROM.

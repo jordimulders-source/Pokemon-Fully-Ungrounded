@@ -170,7 +170,7 @@ Ronde 4 (`batch3/r4/`, Picapau en Picaraio): vorm gemeten op `sound/direct_sound
 
 **Goedgekeurd (Jordi, 19 dec: "zet batch 3 naar af"): `batch3/af/`** = Hummlet, Soulibri, Pupoodle, Lanymph, Bootoo uit r2; Purrpillar uit r3; Picapau en Picaraio uit r4. Nog niet in de ROM (stappen onder de Gnome-lijn).
 
-## Batch 5 (`batch5/`, 19 dec): Globsnail, Clionice, Cryomet, Chiselcub, Mosaguar, Gumfish, Blobble
+## Batch 5 (`batch5/`, 19 dec): Globsnail, Clionice, Cryomet, Chiselcub, Mosaguar, Gumfish, Blobble, Scrapstack
 Jordi: "Tijd voor de volgende groep cries". Volgende in NAMEN.md na batch 3: drie hele lijnen (Scrapstack-lijn volgt). Script `tools/grounded/fu_cries_batch5.py`, aanpak van de goedgekeurde batches; per lijn een gedeeld motief uit het echte geluid. Luisterpagina: https://claude.ai/artifact/5H8sVGemM9UkGPPAv1HsoE
 
 Ronde 1 (`batch5/r1/`, voorstel Claude, niet beluisterd, alleen spectrogram):
@@ -209,6 +209,16 @@ Ronde 2 (`batch6/r2/`, Sipmate = r1 erbij gekopieerd):
 - Pyrowyrm: korte lont, dan een gillende keukenmeid (snoeihard, schel, tollend, steeds schriller, 1,25 s) en een harde explosie (dreun + klap + rommel) met neerkomend knetterpuin; geen piepje of sis meer erna, 2,8 s.
 - Rowmate: r1 als basis tegen een woeste stroming in: bulderende rivier de hele cry, twee zware peddelslagen (diepe plons + zuigende sleep) met krakend hout, een golf slaat tegen de kano, dan de slurp omlaag, 2,1 s.
 
+Jordi over r2: "Pyrowyrm mag wat harder, rowmate iets minder hard. De pitahaya's zijn goed, axolaunch lijkt te vroeg afgekapt. Wagogogon lijkt nergens op, hoe maak je roestig drifting geluid? want dit is het niet. Hexpress is nu ook een bende met allerlei willekeurige dingen door elkaar heen"
+
+Ronde 3 (`batch6/r3/`, alleen Wagogogon, Hexpress, Axolaunch, Pyrowyrm, Rowmate; Pitaling/Pitaleap/Pitarex r2 "goed", Sipmate r1 "prima"):
+- Antwoord Claude op "hoe maak je roestig drifting geluid?": driften op rails is het gillen van een wielflens die door een bocht glijdt (zoals een tram in een krappe bocht). Dat is geen ruis maar een paar vaste hoge tonen (trillingen van het wiel) waartussen het geluid springt, fladderend van luidheid, met de toon die meezakt terwijl het wiel glijdt; roest = schurend grind eronder en haperingen. Nagebouwd in `drift()`.
+- Wagogogon: één verloop: aanrazen (roestige klonken razendsnel, geest giechelt "hi-hi-hi"), de bocht in (lange roestige drift-gil 1,05 s, geest juicht "jiee-HAAA!" eronder), uit de bocht (klonken rammelen weg), 2,2 s.
+- Hexpress: na elkaar in plaats van door elkaar: stoomstoten jagen op (6 → 26 per seconde) met de helse fluit erboven en één ghoul-kreun eronder; veel te hard de bocht in (zware, lagere drift-gil) met een gillende ghoul; klap en de ghoul kreunt weg. Knarsen, schrapen, gieren, wind, remmen en gerammel zijn eruit, 3,0 s.
+- Axolaunch: r2 zonder afkappen: het sputteren loopt door en dooft langzaam uit, 1,9 s.
+- Pyrowyrm: r2 luider (compressie; gemiddelde luidheid ±75% hoger bij dezelfde piek).
+- Rowmate: r2 op 70% volume.
+
 Jordi over r1 (letterlijk): "Globsnail moet veel meer als een ijsslak klinken, kruipend, beetje slimy, met sneeuvlok geluiden en clionice trekt dat door. Cryomet is erg goed, maar mag iets desastreuzer klinken. Chiselcub en Mosaguar slaan nergens op. Chiselcub moet echt klinken alsof zijn cry ook gechiseld wordt. Mosaguar is veel te twinkly, moet wat meer klinken alsof mozaiek klakt terwijl die loopt. Blobfish gemiste kans, die moet echt als een ultieme splashende chagrijinige pudding klinken die op de grond landt min of meer" (Gumfish geen opmerking; "Blobfish" opgevat als Blobble, de pudding).
 
 Ronde 2 (`batch5/r2/`, Gumfish = r1 erbij gekopieerd):
@@ -220,6 +230,17 @@ Ronde 2 (`batch5/r2/`, Gumfish = r1 erbij gekopieerd):
 - Blobble: valt (zwiep), landt als een enorme natte SPLETS, spetters vliegen rond en kletsen neer, drilt na, dan chagrijnig blubberend gemopper dat inzakt, 2,6 s.
 
 Jordi over r2: "allemaal precies dezelfde kritieken, niks beter". Niet opnieuw gegokt: Claude vraagt per soort een referentie (bestaande cry of echt geluid) om te meten.
+
+Claude stelde voor bestaande cries (Snom, Nacli, Swalot e.d.) op te meten; Jordi: "maar je kan toch niet luisteren, wat is dit voor dom voorstel?" · "maak het gewoon beter" · "nee voor allemaal" (geen bestaande cries als basis) · "een slak is slijmerig, kruiperig" · "een pudding klinkt plakkerig en een geluid dat ik niet beschrijven wat echt typicsh is, dat heb je gewoon niet goed nagemaakt" · "dus maak alle cries beter, ik kan het niet beter beschrijven" · "en je bent scrapstack vergeten".
+
+Ronde 3 (`batch5/r3/`, Gumfish = r1 erbij gekopieerd). Nieuw: elke soort een eigen stem (eigen toonlijn, niets gemeten of geknipt) waar het materiaal zelf in zit; r1/r2 waren alleen losse effecten zonder stem.
+- Globsnail: de stem kruipt zelf: drie golven waarin hij plakt (toon staat stil, dun) en nat losglipt (toon schiet door, natte wah gaat open), steeds een stapje hoger; slijm laat los bij elk losglippen, ijskorst, sneeuwvlokjes, 1,5 s.
+- Clionice: dezelfde kruipende slijmstem, groter en langer (vier golven naar een hoge zwemroep), slijmerige slagen; bol barst, storm, 2,3 s.
+- Cryomet: r2 rampzaliger: tweede ineenstorting, en een tragische vervormde jammerstem (bevend omhoog, dan instortend, tritonus eronder) dwars door het puin, brokken regenen lang neer, 4,1 s.
+- Chiselcub: welpen-"mia-aauw" in een stenen stem (holle steenresonanties), in acht stukken gehakt die elk met een beitelslag beginnen; gruis valt af, 1,4 s.
+- Mosaguar: loopt (tegels klakken droog bij elke stap), brult halverwege met een raspende jaguarstem terwijl de tegels op zijn lijf meeratelen, loopt door, 2,5 s.
+- Blobble: fluit omlaag, enorme SPLETS, spetters; de chagrijnige stem drilt zelf mee in toon en volume ("blbblbblb", vertragend), en hij zuigt telkens plakkerig los van de grond ("sjlop"), 2,8 s.
+- Scrapstack (nieuw, Steel, zwakke levende schroothoop zonder geest): schroot schuift, roestige kras-stem (stick-slip als een roestig scharnier, "krie-uh" omhoog en moe omlaag), schroot glijdt af, zwak schoorsteenpuffje, 1,4 s.
 
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh

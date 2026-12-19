@@ -594,9 +594,100 @@ def rowmate2():
 SOORTEN2 = [('wagogogon', wagogogon2), ('hexpress', hexpress2), ('pitaling', pitaling2), ('pitaleap', pitaleap2),
             ('pitarex', pitarex2), ('axolaunch', axolaunch2), ('pyrowyrm', pyrowyrm2), ('rowmate', rowmate2)]
 
+# ======================= ronde 3 =======================
+# Jordi over r2: "Pyrowyrm mag wat harder, rowmate iets minder hard. De pitahaya's zijn goed, axolaunch lijkt te vroeg
+# afgekapt. Wagogogon lijkt nergens op, hoe maak je roestig drifting geluid? want dit is het niet. Hexpress is nu ook een
+# bende met allerlei willekeurige dingen door elkaar heen"
+# Driften op rails = het piepen/gillen van een wielflens die door een bocht glijdt (tram in een krappe bocht): een paar
+# vaste tonen (trillingsmodi van het wiel) waartussen het geluid springt (stick-slip), fladderend van luidheid; roest =
+# schurend grind eronder en onregelmatige hapering. Eén duidelijk verloop, weinig lagen tegelijk.
+
+def drift(L, modi=(1900, 2850, 3700), schuif=1.0, roest=0.6, luid_pts=((0, 0), (0.06, 1), (0.85, 0.9), (1, 0))):
+    """Roestig driften: wielflens-gil. Vaste modi die om de beurt aanslaan (sprongen), toon zakt mee met de glijbeweging
+    (schuif), fladderende luidheid, roestgrind eronder."""
+    n = int(L * SR); t = np.arange(n) / SR
+    glij = curve([(0, 1.0), (0.5, 1 - 0.04 * schuif), (1, 1 - 0.09 * schuif)], n) * (1 + 0.006 * norm(lowpass(rng.normal(0, 1, n), 12)))
+    x = np.zeros(n)
+    for k, f in enumerate(modi):
+        # elke modus springt aan en uit (stick-slip): blokvormige keuze, iets afgerond
+        keuze = lowpass((norm(lowpass(rng.normal(0, 1, n), 5 + 2 * k)) > (0.1 * k - 0.1)).astype(float), 60)
+        f_t = f * glij
+        x += (1.0 - 0.25 * k) * keuze * (np.sin(phase(f_t)) + 0.15 * np.sin(phase(f_t * 1.5)) * (f_t * 1.5 < 6000))
+    flad = 0.65 + 0.35 * np.abs(np.sin(2 * np.pi * (17 + 6 * np.sin(2 * np.pi * 1.3 * t)) * t))
+    x = norm(x) * flad
+    grind = norm(reso_stabiel(rng.normal(0, 1, n), np.full(n, 1300.0), q=2.0)) * (0.4 + 0.6 * (norm(lowpass(rng.normal(0, 1, n), 70)) > 0))
+    x = x + roest * 0.45 * grind
+    return norm(lowpass(np.tanh(1.6 * norm(x)), 5500)) * env(list(luid_pts), n)
+
+def rolrommel(L, f=55):
+    """Wagon die over het spoor dendert: lage rommel met snelle railtikjes erin."""
+    n = int(L * SR); t = np.arange(n) / SR
+    r = norm(lowpass(rng.normal(0, 1, n), 250)) * (0.6 + 0.4 * np.sin(2 * np.pi * 9 * t))
+    return norm(r + 0.4 * np.sin(2 * np.pi * f * t))
+
+def wagogogon3():
+    # 1) aanrazen: roestige klonken razendsnel, de geest giechelt "hi-hi-hi";
+    # 2) de bocht in: een lange, roestige drift-gil, de geest juicht er "jiee-HAAA!" bovenuit (lager dan de gil);
+    # 3) uit de bocht: klonken weer, rammelend weg
+    L = 2.1
+    m = leeg(L)
+    for t0 in tijden(0.5, 22, 34):
+        place(m, rng.uniform(0.6, 1) * roestklonk(rng.uniform(260, 330)), t0)
+    place(m, 0.35 * rolrommel(2.0), 0.0)
+    place(m, 1.0 * drift(1.05, (1900, 2850, 3700), schuif=1.0), 0.48)
+    for t0 in tijden(0.5, 30, 18):
+        place(m, rng.uniform(0.5, 0.9) * (1 - t0 / 0.6) * roestklonk(rng.uniform(240, 300)), 1.5 + t0)
+    g = leeg(L)
+    for k in range(4):
+        f0 = 820 + 60 * k
+        place(g, 0.8 * joel(0.07, [(0, f0), (0.3, f0 * 1.3), (1, f0 * 1.1)], vib=0.0), 0.08 + 0.08 * k)
+    place(g, 1.0 * joel(0.2, [(0, 600), (1, 900)], vib=0.03), 0.62)
+    place(g, 1.0 * joel(0.7, [(0, 750), (0.15, 1250), (0.7, 1350), (1, 1050)], vib=0.05), 0.82)
+    return eind(0.8 * norm(m) + 0.75 * norm(g), echo_d=0.07, g=0.2)
+
+def hexpress3():
+    # één verloop, na elkaar in plaats van door elkaar:
+    # 1) stoomstoten jagen op (6 -> 26 per seconde), een ghoul kreunt eronder, de helse fluit gilt erboven;
+    # 2) veel te hard de bocht in: een zware, roestige drift-gil (lager en ruwer dan Wagogogon) en een ghoul die gilt;
+    # 3) klap; de ghoul kreunt weg
+    L = 2.8
+    out = leeg(L)
+    for t0 in tijden(1.25, 6, 26):
+        place(out, (0.5 + 0.4 * t0 / 1.25) * stoomstoot(0.09, 1 + 0.4 * t0 / 1.25), t0)
+    place(out, 0.75 * helfluit(0.95, [(0, 620), (0.3, 690), (0.7, 650), (1, 560)]), 0.25)
+    place(out, 1.0 * drift(0.7, (1250, 1900, 2600), schuif=2.0, roest=1.0), 1.2)
+    place(out, 1.0 * crash(), 1.9)
+    gh = leeg(L)
+    place(gh, 0.6 * ghoul(1.1, [(0, 80), (0.5, 110), (1, 90)]), 0.05)
+    place(gh, 0.8 * ghoulgil(0.55, [(0, 950), (0.3, 1150), (1, 600)]), 1.3)
+    place(gh, 0.9 * ghoul(0.85, [(0, 140), (0.3, 105), (1, 55)], rasp=24, open_=(400, 900)), 1.95)
+    return eind(norm(out) + 0.8 * norm(gh), echo_d=0.1, g=0.26)
+
+def axolaunch3():
+    # r2, maar niet afgekapt: het sputteren loopt door en dooft langzaam uit (sterretje dat opbrandt)
+    out = leeg(1.75)
+    place(out, 1.0 * sputter(1.7, 450, ((0, 0), (0.06, 1), (0.55, 0.9), (1, 0))), 0.0)
+    place(out, 0.75 * vuurpijl(0.3, [(0, 900), (1, 2100)]), 0.2)
+    place(out, 0.5 * knal(0.15, 0.3), 0.5)
+    place(out, 0.6 * knetter(0.3, 120, 1500, 4500), 0.52)
+    place(out, 0.55 * piepje(0.16, [(0, 1100), (0.5, 1450), (1, 1350)]), 0.82)
+    return eind(out, echo_d=0.06, g=0.2)
+
+def harder(x, drive=2.2):
+    """Luider klinken zonder hogere piek: zachte compressie (tanh), opnieuw genormaliseerd."""
+    return norm(np.tanh(drive * norm(x))) * 0.97
+
+def pyrowyrm3():
+    return harder(pyrowyrm2())
+
+def rowmate3():
+    return 0.7 * rowmate2()
+
+SOORTEN3 = [('wagogogon', wagogogon3), ('hexpress', hexpress3), ('axolaunch', axolaunch3), ('pyrowyrm', pyrowyrm3), ('rowmate', rowmate3)]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in {'r2': SOORTEN2}.get(outdir.rstrip('/')[-2:], SOORTEN):
+    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3}.get(outdir.rstrip('/')[-2:], SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         e = np.convolve(x ** 2, np.ones(int(0.02 * SR)), 'valid')
@@ -604,4 +695,4 @@ def main(outdir):
         print(f'{naam}: {len(x) / SR:.2f} s, piek/gem {e.max() / e.mean():.1f}, zwaartepunt {int((X * fr).sum() / X.sum())} Hz')
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch6/r2')
+    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch6/r3')

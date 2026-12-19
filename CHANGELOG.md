@@ -5398,3 +5398,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1181] - Cries batch 2, ronde 3: Cuyby en Cuychu minder vogel (18 dec)
 - Jordi: "allemaal prima, al vind ik cuyby en cuychu iets teveel als vogels klinken". `docs/concept/cries/batch2/r3/`: zelfde melodie, nu een nasale knaagdier-piep met ruwe ondertoon i.p.v. een fluit. Les in `docs/lessen/CRIES.md`.
+
+### [v0.0.1182] - Cries batch 2, ronde 4: Cuyby kleiner (19 dec)
+- Jordi: "cuyby is wat té voor een early route knaagdier". `docs/concept/cries/batch2/r4/cuyby.wav`: korter, twee kleine treetjes, minder ruw. Les in `docs/lessen/CRIES.md`.

@@ -267,14 +267,14 @@ SOORTEN2 = [('cuyby', cuyby2), ('cuychu', cuychu2), ('princadee', princadee2), (
 # Jordi over r2: "allemaal prima, al vind ik cuyby en cuychu iets teveel als vogels klinken".
 # Oorzaak: schone sinus+FM-fluit = vogel. Nu een knaagdier-piep: zaag met ruwe ondertoon (halve toon, period doubling = 'schurend'),
 # vaste nasale resonantie ("ie") in plaats van een fluit die meeloopt, en kleine haperingen in de toon. Melodie van r2 blijft.
-def piep_knaag(f, n, nasaal=2300):
+def piep_knaag(f, n, nasaal=2300, ruw=0.45, drive=1.5):
     t = np.arange(n) / SR
     jitter = 1 + 0.012 * lowpass(rng.normal(0, 1, n), 25) / 0.05
     ff = f * jitter
     ph = phase(ff)
-    x = saw(ph) + 0.45 * saw(ph / 2) * (0.5 + 0.5 * np.sin(2 * np.pi * 6 * t))   # ruwe ondertoon die aan- en uitgaat
+    x = saw(ph) + ruw * saw(ph / 2) * (0.5 + 0.5 * np.sin(2 * np.pi * 6 * t))   # ruwe ondertoon die aan- en uitgaat
     x = reso_stabiel(x, np.full(n, nasaal), q=3) + 0.5 * reso_stabiel(x, ff * 1.0, q=2) + 0.15 * x
-    return norm(np.tanh(1.5 * norm(x)))
+    return norm(np.tanh(drive * norm(x)))
 
 def cuyby3():
     n = int(0.85 * SR); t = np.arange(n) / SR
@@ -295,12 +295,24 @@ def cuychu3():
 
 SOORTEN3 = [('cuyby', cuyby3), ('cuychu', cuychu3)]
 
+# ======================= ronde 4: Cuyby kleiner =======================
+# Jordi over r3: "cuyby is wat té voor een early route knaagdier". Zelfde knaagdier-piep, maar kleiner:
+# korter (0,55 i.p.v. 0,85 s), twee kleine treetjes i.p.v. drie grote sprongen, minder ruwe ondertoon en vervorming, zachter einde.
+def cuyby4():
+    n = int(0.55 * SR)
+    f = curve([(0, 1000), (0.1, 1250), (0.45, 1280), (0.52, 1450), (0.88, 1480), (1, 1350)], n)
+    x = piep_knaag(f, n, 2500, ruw=0.2, drive=1.1)
+    x = x * env([(0, 0), (0.07, 0.8), (0.48, 0.75), (0.53, 0.9), (0.85, 0.8), (1, 0)], n)
+    return eind(x, echo_d=0.05, g=0.15)
+
+SOORTEN4 = [('cuyby', cuyby4)]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3}.get(outdir.rstrip('/')[-2:], SOORTEN):
+    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4}.get(outdir.rstrip('/')[-2:], SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         print(f'{naam}: {len(x) / SR:.2f} s')
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch2/r3')
+    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch2/r4')

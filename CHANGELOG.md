@@ -5612,3 +5612,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1247] - Cries batch 7: Flytron en Cosmodome af, Buzzquito ronde 7 (19 dec)
 - Jordi: "cosmodome goed" (en eerder "flytron goed") → `docs/concept/cries/batch7/af/` (Flytron r2, Cosmodome r6). Buzzquito "nog steeds niet muggengezoem, misschien moet die iets langer": `batch7/r7/` A (klank r6) en B (zoemeriger), allebei ±2,3 s zeuren vóór de steek. Niet beluisterd, nog niet in de ROM.
+
+### [v0.0.1248] - Cries batch 7: Buzzquito ronde 8 (19 dec)
+- Jordi: "B, nu mag je die iets elektrischer maken en dan zijn we er". `docs/concept/cries/batch7/r8/` (`buzzquito8()`): r7 B met lichte elektrische brom, hoogspanning en vonkjes eronder. Niet beluisterd.
+

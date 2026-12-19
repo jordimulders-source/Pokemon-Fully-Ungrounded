@@ -1209,6 +1209,26 @@ def singulord10b():
 
 SOORTEN10 = [('singulord', singulord10b)]
 
+
+# Ronde 11 (19 dec). Jordi tijdens r10: "en klap 1 komt op 2 seconden, dan bas en klap uit is het einde" / "ja niet
+# precies op 2,0, maar zodra dat intro stuk klaar is" / "want die is goed". Intro = r10 ongewijzigd (passage tot 1,9 s);
+# klap in precies daar, bas tot klap uit, klap uit = einde (alleen zijn eigen naklank, geen echo erna).
+def singulord11():
+    intro_eind = 1.9
+    a = passage_zonder_dreun()
+    a = a[:int(intro_eind * SR)] * env([(0, 1), (0.85, 1), (1, 0.5)], int(intro_eind * SR))
+    Lb = 1.1; kl = klap_droog(0.3)
+    out = leeg(intro_eind + 0.03 + Lb + len(kl) / SR)
+    place(out, 0.7 * a, 0.0)
+    place(out, 1.0 * klap_droog(), intro_eind)                        # KLAP IN
+    place(out, 0.8 * basss(Lb), intro_eind + 0.03)                    # BASSSSS
+    place(out, 1.0 * kl, intro_eind + 0.03 + Lb)                      # KLAP UIT = einde
+    x = norm(lowpass(out, 6000))
+    f = int(0.01 * SR); x[-f:] *= np.linspace(1, 0, f)
+    return x * 0.97
+
+SOORTEN11 = [('singulord', singulord11)]
+
 SOORTEN = [('stellet', stellet), ('supernyx', supernyx), ('singulord', singulord),
            ('capybarrel', capybarrel), ('capykart', capykart), ('huacasa', huacasa),
            ('hornlet', hornlet), ('impalar', impalar), ('kudoro', kudoro)]
@@ -1223,5 +1243,5 @@ def main(outdir, soorten=None):
         print(f'{naam}: {len(x) / SR:.2f} s, piek/gem {e.max() / e.mean():.1f}, zwaartepunt {int((X * fr).sum() / X.sum())} Hz')
 
 if __name__ == '__main__':
-    uit = sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch8/r10'
-    main(uit, {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5, 'r6': SOORTEN6, 'r7': SOORTEN7, 'r8': SOORTEN8, 'r9': SOORTEN9, 'r10': SOORTEN10}.get(uit.rstrip('/').split('/')[-1], SOORTEN))
+    uit = sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch8/r11'
+    main(uit, {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5, 'r6': SOORTEN6, 'r7': SOORTEN7, 'r8': SOORTEN8, 'r9': SOORTEN9, 'r10': SOORTEN10, 'r11': SOORTEN11}.get(uit.rstrip('/').split('/')[-1], SOORTEN))

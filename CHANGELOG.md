@@ -5654,3 +5654,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1258] - Cries batch 8: Singulord ronde 10 (19 dec)
 - Jordi: "KLAP IN / BASSSSS / KLAP UIT", "nu doe je dreun, dreun klap in, dreun dreun". `docs/concept/cries/batch8/r10/singulord.wav` (`singulord10b()`): passage zonder zware laag, droge klap in, luide bas van 50 Hz met boventonen, droge klap uit; 3,2 s. Niet beluisterd.
+
+### [v0.0.1259] - Cries batch 8: Singulord ronde 11 (19 dec)
+- Jordi: "klap 1 [...] zodra dat intro stuk klaar is" (intro goed), "dan bas en klap uit is het einde". `docs/concept/cries/batch8/r11/singulord.wav`: intro uit r10, klap in op 1,9 s, bas, klap uit als einde; 3,3 s. Niet beluisterd.

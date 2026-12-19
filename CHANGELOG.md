@@ -5432,5 +5432,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - `melodie_check.py` telt PSG-ruis (shaker, wind) niet meer als melodie.
 - De bandsamples van v5 (programma's 100–105, `fu_trio_mix_*`) zitten nog in de instrumentenset maar worden niet meer gebruikt; opruimen als Jordi v6 kiest.
 
-### [v0.0.1192] - Cries batch 3, ronde 1 (19 dec)
+### [v0.0.1192] - Realm Trio-thema: feedback op schets 6 (19 dec)
+- Jordi: "ok de methodiek klopt, maar ik weet niet of ik fan ben van dit nummer, ik begin binnenkort wel opnieuw". Methodiek (`MUZIEK_MELODIE.md`) bevestigd; het trio-thema wacht tot Jordi opnieuw begint.
+
+### [v0.0.1193] - Cries batch 3, ronde 1 (19 dec)
 - Jordi: "tijd voor de volgende batch cries". Volgende acht in NAMEN.md na batch 2: Hummlet, Soulibri, Picapau, Picaraio, Pupoodle, Purrpillar, Lanymph, Bootoo in `docs/concept/cries/batch3/r1/` (script `tools/grounded/fu_cries_batch3.py`; elk een eigen klankbron en eigen ritme; beschrijving in `docs/concept/cries/README.md`). Nieuw: bandbegrensde oscillatoren tegen teruggevouwen gesis (les in `docs/lessen/CRIES.md`). Luisterpagina: https://claude.ai/artifact/RfQd5MsFYE5HD1E6wXwuCc. Nog niet in de ROM.

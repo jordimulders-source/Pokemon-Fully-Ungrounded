@@ -90,6 +90,17 @@ Jordi over r4: "het klinkt nog niet genoeg als een cavia he, mag nog korter".
 
 Ronde 5 (`batch2/r5/`, alleen Cuyby, 0,5 s): de echte cavia-"wheek" nagedaan: begint laag en glijdt steil omhoog ("oe-ìèk"), houdt kort de hoge toon vast en knakt een fractie omlaag; twee keer kort achter elkaar (0,13 + 0,2 s), een klein beetje lucht bij de aanzet. Geen traptreden meer.
 
+## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
+Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh
+
+Ronde 1 (`legendaries/r1/`, voorstel Claude, niet beluisterd, alleen spectrogram):
+- Regiaqua: de echte Regi's piepen elektronisch, dus digitale bliepjes (smalle pulsgolf, licht gebitcrusht). Sonar-ping, dan een stroom bliepjes die als een draaikolk rondtolt en steeds sneller gaat, duikt aan het eind omlaag; luchtbellen erachter.
+- Regicosmo: zelfde Regi-familie, andere vorm: stotterende bliepjes die in vijf treden omhoog klimmen (planeet na planeet), dan één lange glinsterende toon met ringmodulatie-beving die omlaag zwiept; pulsar-tikjes erachter (Cosmic).
+- Kunturay: condors zijn bijna stom (ze sissen), dus een overdreven grote roofvogelkreet: twee vleugelslagen, één lange heroïsche kreet die stijgt en langzaam zakt, sis aan het eind; brullende vlammen zacht erachter.
+- Pumakay: poema's brullen niet maar krijsen; lage grom, dan de poemagil die omhoog schiet en blijft hangen, twee dalende tjirpjes (poema's fluiten echt); Psychic-gedachtegolf + bladgeritsel erachter.
+- Yakuray: aanzwellende slangensis, dan beide koppen tegelijk: holle, theremin-achtige tweeklank die uit elkaar glijdt (één omhoog, één omlaag), lange spookgalm; bellen onder water.
+- Mamallpa: levende berg: aardrommel, daaruit zwelt traag één grote warme hoorntoon die een kwint omhoog gaat; op de top bloeien feeklokjes (Fairy), dan zakt alles terug.
+
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"
 

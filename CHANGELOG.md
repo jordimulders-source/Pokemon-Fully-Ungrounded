@@ -5402,5 +5402,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v0.0.1182] - Cries batch 2, ronde 4: Cuyby kleiner (19 dec)
 - Jordi: "cuyby is wat té voor een early route knaagdier". `docs/concept/cries/batch2/r4/cuyby.wav`: korter, twee kleine treetjes, minder ruw. Les in `docs/lessen/CRIES.md`.
 
-### [v0.0.1183] - Cries batch 2, ronde 5: Cuyby meer cavia (19 dec)
+### [v0.0.1183] - Battle! Trainer gestopt na ronde 4 (19 dec)
+- Jordi: "het nummer is veel te snel", "stop maar even"; alleen de intro (tot 5 s) is goed. Feedback letterlijk in `docs/concept/muziek/TRAINER_BATTLE.md` §13, les in `docs/lessen/MUZIEK.md`. Eerst verder vanuit de doorbraak bij Battle! Mamallpa.
+
+### [v0.0.1184] - Cries legendaries, ronde 1 (19 dec)
+- Jordi: "begin achteraan met een aantal pokemon cries maken". Achteraan NAMEN.md: Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa in `docs/concept/cries/legendaries/r1/` (script `tools/grounded/fu_cries_legendaries.py`; elk een eigen klankbron én eigen ritme; Regi's houden de digitale piepfamilie; beschrijving in `docs/concept/cries/README.md`). Nieuw: `tools/grounded/fu_cries_pagina.py` bouwt de luisterpagina uit NAMEN.md + wav's. Luisterpagina: https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh. Nog niet in de ROM.
+
+### [v0.0.1185] - Cries batch 2, ronde 5: Cuyby meer cavia (19 dec)
 - Jordi: "het klinkt nog niet genoeg als een cavia he, mag nog korter". `docs/concept/cries/batch2/r5/cuyby.wav` (0,5 s): twee korte wheeks die laag inzetten en steil omhoog glijden.

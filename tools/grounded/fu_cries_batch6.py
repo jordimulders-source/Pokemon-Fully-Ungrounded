@@ -1072,9 +1072,53 @@ def hexpress7():
 
 SOORTEN7 = [('wagogogon', wagogogon7), ('hexpress', hexpress7)]
 
+# ======================= ronde 8 =======================
+# Jordi over r7: "ik hoor het gegrind van het metaal niet goed genoeg bij wagogogon, hexpress mag 3,5 sec duren"
+
+def wagogogon8():
+    L = 2.4
+    n = int(L * SR)
+    kar = leeg(L)
+    r = rasp(L, [(0, 380), (0.2, 520), (0.35, 300), (0.55, 560), (0.7, 350), (1, 480)])
+    r = r * (0.7 + 0.3 * (norm(lowpass(rng.normal(0, 1, n), 9)) > -0.3))          # hapert, maar blijft hoorbaar
+    r2 = rasp(L, [(0, 300), (0.4, 450), (1, 380)], modi=(1200, 1900, 2700, 3600), q=30.0)  # tweede wiel: dichter gegrind
+    place(kar, 1.0 * norm(r + 0.7 * r2), 0.0)
+    place(kar, 0.3 * bonken(L, 12), 0.0)
+    place(kar, 0.25 * rolrommel(L, 70), 0.0)
+    g = leeg(L)
+    place(g, 1.0 * lachketting2(1.0, 760, 7.0), 0.05)
+    place(g, 1.0 * joel(0.85, [(0, 850), (0.2, 1450), (0.7, 1550), (1, 1250)], vib=0.06), 1.1)
+    kar = 1.2 * norm(kar) + 0.85 * norm(g)
+    tau = np.arange(n) / SR
+    kar = np.interp(tau, tau + 0.0025 * norm(lowpass(rng.normal(0, 1, n), 3)), kar, left=0.0, right=0.0)
+    y = doppler(norm(kar), t_pass=1.15, v=100.0, d=3.0)
+    return bijsnijden(harder(eind(y, echo_d=0.06, g=0.15), 2.0))
+
+def hexpress8():
+    L = 4.3
+    trein = leeg(L)
+    for t0 in tijden(4.0, 6, 32):
+        place(trein, (0.55 + 0.45 * t0 / 4.0) * stoomstoot(0.08, 1 + 0.3 * t0 / 4.0), t0)
+    place(trein, 0.7 * rasp(4.2, [(0, 100), (1, 320)], modi=(900, 1450, 2200, 3100)), 0.0)
+    place(trein, 0.9 * helfluit(3.7, [(0, 580), (0.5, 650), (1, 710)]), 0.3)
+    place(trein, 0.8 * ghoul(3.8, [(0, 85), (0.5, 125), (1, 155)]), 0.2)
+    place(trein, 0.8 * ghoulgil(1.0, [(0, 800), (0.4, 1200), (1, 950)]), 2.0)
+    tp = 2.75
+    y = doppler(norm(trein), t_pass=tp, v=110.0, d=4.0)
+    out = y / (np.abs(y).max() + 1e-9)
+    t_hoor = tp + 4.0 / 343 - np.sqrt(4.0 ** 2 + (110 * tp) ** 2) / 343
+    out = out * curve([(0, 3.0), (t_hoor / (len(out) / SR), 1.0), (1, 1.0)], len(out))   # aanloop niet te zacht
+    place(out, 0.8 * luchtstoot(0.5), max(0.0, t_hoor - 0.25))
+    x = bijsnijden(harder(eind(out, echo_d=0.1, g=0.22), 2.6))
+    x = x[max(0, len(x) - int(3.5 * SR)):].copy()                                         # precies 3,5 s
+    f = int(0.03 * SR); x[:f] *= np.linspace(0, 1, f)
+    return x
+
+SOORTEN8 = [('wagogogon', wagogogon8), ('hexpress', hexpress8)]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5, 'r6': SOORTEN6, 'r7': SOORTEN7}.get(outdir.rstrip('/')[-2:], ({'proef2': PROEF2, 'proef3': PROEF3}.get(outdir.rstrip('/')[-6:], PROEF)) if 'proef' in outdir else SOORTEN):
+    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5, 'r6': SOORTEN6, 'r7': SOORTEN7, 'r8': SOORTEN8}.get(outdir.rstrip('/')[-2:], ({'proef2': PROEF2, 'proef3': PROEF3}.get(outdir.rstrip('/')[-6:], PROEF)) if 'proef' in outdir else SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         e = np.convolve(x ** 2, np.ones(int(0.02 * SR)), 'valid')

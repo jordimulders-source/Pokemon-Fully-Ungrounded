@@ -267,6 +267,10 @@ Ronde 7 (`batch6/r7/`):
 - Wagogogon: r6 chaotischer: de rasp hapert en schiet onregelmatig op en neer, losse planken en bouten rammelen en bonken willekeurig, de kar slingert (wiebel in toon); "hahaha" duidelijker: luider, wat lager, elke "ha" langer met een stilte ertussen, langere ketting, 2,4 s.
 - Hexpress: r6 langer (2,9 s i.p.v. 2,5 s, langere aanloop van ver) met een hardere climax: dichterbij en sneller langs (scherpere piek, diepere toonval), luchtstoot op het moment van passeren, hardere compressie.
 
+Jordi over r7: "ik hoor het gegrind van het metaal niet goed genoeg bij wagogogon, hexpress mag 3,5 sec duren"
+
+Ronde 8 (`batch6/r8/`): Wagogogon = r7 met het metaalgegrind (rasp) naar voren: luider en dichter, bonken en rolrommel zachter, geest iets terug in de mix. Hexpress = r7 uitgerekt naar 3,5 s (langere aanloop, die minder zacht begint; zelfde climax).
+
 Jordi over r1 (letterlijk): "Globsnail moet veel meer als een ijsslak klinken, kruipend, beetje slimy, met sneeuvlok geluiden en clionice trekt dat door. Cryomet is erg goed, maar mag iets desastreuzer klinken. Chiselcub en Mosaguar slaan nergens op. Chiselcub moet echt klinken alsof zijn cry ook gechiseld wordt. Mosaguar is veel te twinkly, moet wat meer klinken alsof mozaiek klakt terwijl die loopt. Blobfish gemiste kans, die moet echt als een ultieme splashende chagrijinige pudding klinken die op de grond landt min of meer" (Gumfish geen opmerking; "Blobfish" opgevat als Blobble, de pudding).
 
 Ronde 2 (`batch5/r2/`, Gumfish = r1 erbij gekopieerd):

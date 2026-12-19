@@ -31,6 +31,8 @@ Bron en voorbeeld: Gnome-lijn (18 dec), `docs/concept/cries/README.md` (alle ron
 
 - **Evoluties volgen de cry van de voorganger (Jordi, 19 dec):** evos r1 gingen alleen uit van de inspiratie. Jordi: "volgen ze ook het principe van dat ze uit een evolutie voortkomen? Ze hoeven niet allemaal hetzelfde te zijn, maar bijv Alphyena zou beetje het idee van Poochy -> mighty moeten volgen en krickestro zou zo tof zijn als we de delelewhoop orchestraal en groter en vetter maken". Meet ritme en toonverloop van de voorganger (`sound/direct_sound_samples/cries/<soort>.wav`, toonhoogte per 30 ms) en bouw dat motief na met eigen klanken, groter; niet knippen.
 
+- **Remix van de voorganger = de echte cry als basis (Jordi, 19 dec):** bij evoluties van bestaande soorten vroeg Jordi zelf om remixen: "Pak het geluid erbij van Kricketune en remix die echt orchestraal". Dit is de uitzondering op "niet knippen" (die gold voor de stem van nieuwe soorten, Gnome-lijn). Gereedschap in `fu_cries_evos3.py`: `laad()` (naar 13379 Hz), `rek()` (phase vocoder), `tape()`, `toon()`, `melodie()` (gemeten lijn) en `volume()`, zodat orkest/koper/grom precies de voorganger volgen. Alleen motief volgen met eigen klanken (evos r2) was niet genoeg.
+
 - **Maat van de cry past bij de rol:** Cuyby r3 was "wat té voor een early route knaagdier". Vroege, kleine soorten: kort, klein toonbereik, weinig ruwheid; groots/ruw pas bij evoluties en legendaries.
 
 ## Werkwijze

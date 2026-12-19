@@ -205,6 +205,24 @@ Ronde 2 (`evos/r2/`): per soort het motief (ritme + toonverloop) van de cry van 
 - Batango (Emolga-lijn): gekwetter uit Emolga-trapjes, ondersteboven; twee honks.
 - Ledinaut (Ledian: twee noten omlaag, sprong omhoog en terug): fanfare da-da, ta-DAAA-aa, dan wegraketten.
 
+Jordi over r2 (letterlijk): "Hitmongroove zou een remix mogen zijn van de hitmontop cry maar dan beetje samba achtig en een stuk langer. Krassault ook een grotere, epischere versie van Octillery met wat rupsband geluid erdoorheen, het idee van shuppetto is tof en mag je nog iets lager en langer laten gaan zelfs. Skinguin wordt meer een ski geluid dat die snel van een piste afglijdt. Dundragoon een remix van dunsparce, maar dan trager, luier, groter, sterker." · "Bibuilder vind ik heel vet, maar mag iets meer het motief van bidoof en bibarel volgen, dat tikken aan het begin moet er sws in blijven, super vet. Sunova is gewoon goed. Solclipse mag een langere, epischere, sterkere, meer eclipse versie van solrock. Lunacrim versie 1 goed. Volugo mag dat gliden aan het begin net wat langer duren. Batango mag wat meer fruitvampire achtig. Ledinaut mag wat meer Ledian remixen, maar dan langer, heroischer, kosmischer, mag best een seconde of 3 duren" · "Krickestro is geen goede remix van de delelewhoop. Pak het geluid erbij van Kricketune en remix die echt orchestraal, of lukt dat niet? Ik hoor in Alphyena ook nog steeds niet goed een Mightyena evolutie, die dat knorrige gegrom heeft, Alphyena zou eigenlijk machtiger en langer moeten zijn met typisch hyena gegiechel"
+
+**Af:** Sunova (r2), Lunacrim (r1) in `evos/af/`. Nog niet in de ROM.
+
+Ronde 3 (`evos/r3/`, script `tools/grounded/fu_cries_evos3.py`): waar Jordi "remix" of "versie van" zegt, is nu de echte cry van de voorganger de basis (phase-vocoder-rek, toonhoogte, lagen die de gemeten melodie en het volume volgen).
+- Hitmongroove: samba-remix van Hitmontop (±100 bpm): fluitje telt af, surdo, tamborim, agogô, shaker; Hitmontops tik-tik-tik drie keer gechopt op de groove (laatste een toon hoger), berimbau-DONG, dan de hele Hitmontop-cry trager als draaiende tol, landing, fluittriller. 3,0 s.
+- Krassault: Octillery x1,5 trager en 4 halve tonen lager, een octaaf lager verdubbeld met staal, rupsband rammelt de hele cry door (versnelt), de sprong omhoog = twee kanonschoten, galm. 3,1 s.
+- Shuppetto: r2 lager (±20 %) en langer, uithaal 1,25 s. 2,8 s.
+- Skinguin: stokprikken, bochten (ruis door een meebewegend filter + sneeuwkorrels) die steeds sneller en hoger gaan, wind, sprongetje, afremmen met sneeuwspray, klein trompetje als "jippie". 2,6 s.
+- Dundragoon: Dunsparce als bandje vertraagd (lager, luier) en extra gerekt, ruwe drakengrom een octaaf lager die zijn melodie volgt, boortje. 2,7 s.
+- Alphyena: Mightyena 3 halve tonen lager en x1,3 trager met een lage grom die zijn volume volgt, dan hyenagegiechel (hi-hi-hi, per noot kort omhoog-omlaag, steeds sneller) over grom, slot: Mightyena-staartje laag. 2,9 s.
+- Bibuilder: tikken blijven; dan Bidoof-motief (stijgt, springt op) en Bibarel-slot (lange golvende val), als bever-zeur een kwint lager. 2,5 s.
+- Krickestro: Kricketune zelf als stem (x1,25 gerekt), orkest volgt precies zijn melodie en volume: strijkers (octaaf en duodecime lager), koper (twee octaven lager), bassen; paukenroffel naar de whoop, bekken, slotakkoord. 3,4 s.
+- Solclipse: Solrock x2,2 trager en 3 halve tonen lager met de zon-dreun die zijn melodie volgt; halverwege de eclips (filter sluit, donker en dun), dan diamantring + corona en de dreun komt terug. 3,0 s.
+- Volugo: r2 met het glijden (wind) 0,7 → 1,25 s. 2,5 s.
+- Batango: kwetter-trapjes ondersteboven, HAP in een vrucht, leegslurpen, krijsende vleerhonden (gekrakeel), één honk, vleugels dicht. 2,3 s.
+- Ledinaut: Ledian origineel als opening, dan zijn melodie x2,5 trager als heldenfanfare (koper + strijkers, origineel gerekt eronder), slotnoot lang, raket, kosmische glans. 3,3 s.
+
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"
 

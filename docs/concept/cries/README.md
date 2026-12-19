@@ -275,6 +275,14 @@ Ronde 5 (`evos/r5/`, `tools/grounded/fu_cries_evos5.py`):
 - Bibuilder: r4, maar het bouwen/knagen loopt door tot het einde (zachter onder de cry, af en toe een hamerklap).
 - Ledinaut: het geratel kwam door een fout in het uitrekken (gaatjes tussen de frames bij sterk rekken, nu gerepareerd in `rek()`) en de verlaging; nu Ledian op eigen hoogte, alleen boven 250 Hz, x4,5 gerekt, koper (nieuw, filter gaat open met de aanblaas) en strijkers mee, slotnoot met koper, raket, kosmische glans. 3,6 s.
 
+Jordi over r5 (letterlijk): "Krickestro hoor je nog steeds amper een orchestra erin, alsof er geluiden wegvallen? Ledinaut is echt een teringbende, daar moet je opnieuw beginnen, andere 2 goed".
+
+**Af (`evos/af/`):** ook Shuppetto en Bibuilder (r5). Twaalf van de veertien af.
+
+Ronde 6 (`evos/r6/`, `tools/grounded/fu_cries_evos6.py`): geen zelfgebouwd orkest meer, maar de echte orkestsamples van de game zelf (sc88pro-strijkers, trompet, hoorn, tuba, fluit, hobo, pizzicato, pauk, bekken, klokkenspel, buisklok; per sample de loop uit de smpl-chunk).
+- Krickestro: Kricketunes gemeten noten (22 aanslagen, vier lage) x1,3 nagespeeld door fluit (eigen hoogte), hobo (octaaf lager), pizzicato en een legato strijkerslijn; hoorns (G-C-D) en tuba eronder, paukenroffel naar de whoop; whoop 620 → 1060 Hz op strijkers, trompetten en fluit, bekken op de top; slot C groot tutti met pauken en klokkenspel-arpeggio. 4,2 s.
+- Ledinaut (helemaal opnieuw): Ledians motief (lang ±500 Hz, dan 693 → 757 Hz) x1,3, verdubbeld door trompetten en strijkers; tweede keer een kwart hoger met hoorns, tuba en pauken; slotakkoord groot (trompetten, strijkers, hoorns, tuba, roffel, bekken, buisklok, klokkenspel, raket en glans). 3,7 s.
+
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"
 

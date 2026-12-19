@@ -120,6 +120,17 @@ Ronde 1 (`batch4/r1/`, voorstel Claude, niet beluisterd, alleen spectrogram):
 - Brainglass: het glas barst (krak + springende scherfjes), zand stroomt; een vragende FM-toon omhoog ("?"), dan een felle steek ("!"), 1,5 s.
 - Mainglass: zandhoos (rondcirkelende ruis) zwelt aan, de djinn zwiept eruit als grote glazige toon (omhoog, zakt, nog hoger), zand rinkelt neer, 2,3 s.
 
+Jordi over r1: "ik vind alleen sloshie goed, Saunowman moet veel relaxter klinken, met een korte ow, alsof die gewoon aan het chillen is met wat gloeiende stenen. en yetitowel trekt dat helemaal naar het extreme. Stinkling moet een paar korte krgrghhrgh als een klein smerig vogeltje. Hoatoxin prima maar meer poison gebubbel. Grainglass moet eerst het geluid van snel lopend zand zijn en dan een kort geluidje daarna, dat zand wordt steeds aanweziger bij brainglass en mainglass. Brainglass is gewoon puur lopend zand en dan zon gloeilamp geluidje alsof die een idee heeft. Mainglass is een combi van lopend zand en wat genie geluids effecten, die mag best 3 sec duren"
+
+Ronde 2 (`batch4/r2/`, Sloshie = r1 erbij gekopieerd):
+- Saunowman: zacht sissende gloeistenen (geen harde opgieting, geen emmertok meer) en één korte, lome "ow" (zaag, filter gaat even open en valt dicht) omlaag, 1,5 s.
+- Yetitowel: hetzelfde naar het extreme: diepe, heel lange, lome "OOOOW" (150 → 95 Hz) die ver wegzakt; stenen sissen en knappen volop, 2,6 s.
+- Stinkling: drie korte "krgrghhrgh's": hese kwaakbron met een natte gorgel-ratel (30–40 Hz), elk iets anders, 1,0 s.
+- Hoatoxin: r1 (sis + lange krakende kras), gif borrelt nu de hele cry door (dichte lage + hoge bellen) en blijft na, 2,2 s.
+- Grainglass: eerst snel lopend zand (gestage "sssh"-stroom + korrels), dan een kort glazig geluidje, 1,1 s.
+- Brainglass: puur lopend zand (meer dan Grainglass), dan een gloeilamp-geluidje (klikje + heldere "ting" die omhoog glanst), 1,5 s.
+- Mainglass: zand loopt de hele tijd en is het meest aanwezig; genie-effecten: magische belletjesglissando omhoog, "poef", zwevende djinn-toon met glans, glissando omlaag, 3,1 s.
+
 Jordi over r1: "wat is dat gebrom bij hummlet en soulibri? Soulibri mag iets langer ook qua cry. Picapau en Picaraio super cool idee, maar zou grappig zijn om de cries qua vorm iets meer op pikachu en raichu te laten lijken, maar wel met het soundfont dat je nu doet. Pupoodle moet lekker cozy klinken alsof die een beetje aan het schuifelen is met die dikke vacht, purrpillar ook, maar net ietsje kruiperiger en viezer. Lanymph mag echt een lange cry, wat meer fairy cryptid achtig, maar uitbouwend uit de huidige basis. Bootoo mag nog iets mysterieuzer/ghost achtiger, iets hoger en iets minder luid". (Het gebrom was de vleugelzoem: een lage toon van ±75 Hz.)
 
 Ronde 2 (`batch3/r2/`, alle acht):
@@ -131,6 +142,13 @@ Ronde 2 (`batch3/r2/`, alle acht):
 - Purrpillar: ook schuifelend, maar kruiperiger en viezer: korrelig, ongelijk spinnen, trage kruipstappen, natte smakjes, sluw trilletje omhoog en terug.
 - Lanymph: uitgebouwd uit r1, 3,7 s: zelfde fladderen en huil, dan een tweede, hogere huil, een verre ijle echo van de huil (cryptid in de mist) en dwarrelend feeënstof.
 - Bootoo: spookfluit vooraf, de roep hoger (330–420 Hz i.p.v. 240–300) en minder rauw, lange spookgalm, ±40% zachter.
+
+Jordi over r2: "purrpillar moet die kreet aan het einde weg, dat moet gewoon viezig gerommel alleen zijn, picapau en raio zijn minder goed, de goede dingen die je deed zijn weg en hoor er nog steeds geen pikachu of raichu in". Hummlet, Soulibri, Pupoodle, Lanymph en Bootoo: geen opmerking (r2 blijft).
+
+Ronde 3 (`batch3/r3/`, alleen deze drie):
+- Picapau: r1-basis terug (volle versnellende roffel met vonken), dan "pi-ka-CHUUU" herkenbaarder: medeklinkers (p-klikje, harde k, "tsj"-sis) en de klinkers i / a / oe als bewegend filter op de spechtklank.
+- Picaraio: "rai-CHUUUU" (rollende r, a die naar i glijdt, tsj-sis, lange lagere CHUU die ver zakt), die uitbreekt in de lachende "ke-ke-ke-ke" van r1; donderslag, roffel en vonken erachter zoals in r1.
+- Purrpillar: r2 zonder de kreet: alleen viezig gerommel (korrelig spinnen, kruipende schuifelstappen, natte smakjes).
 
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh

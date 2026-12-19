@@ -5561,3 +5561,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1230] - Cries batch 6, ronde 6: Wagogogon en Hexpress razen voorbij (19 dec)
 - Jordi over r5 (letterlijk in `docs/concept/cries/README.md`). `docs/concept/cries/batch6/r6/` (`doppler()`, `wagogogon6()`, `hexpress6()`): één voertuig dat met echte doppler langs je heen raast; Wagogogon met een schaterende geest, Hexpress als dodemansrit. Niet beluisterd.
+
+### [v0.0.1231] - Cries batch 7, ronde 1: Flytron t/m Cosmodome (19 dec)
+- Jordi: "tijd voor cries, vanaf rowmate" (de soorten erna). `docs/concept/cries/batch7/r1/` (`tools/grounded/fu_cries_batch7.py`): Flytron, Buzzquito, Impyre, Blasphlamous, Sputnot, Orbiwatch, Cosmodome; evoluties volgen het motief van de voorganger. Jordi: "cosmodome krijgt de langste cry in de game", "hij moet langer dan cetitan": 5,7 s (Cetitan 4,01 s, Cryomet 4,44 s). Luisterpagina https://claude.ai/artifact/FMP5wj4TBqoyHkRL3PE5Ga. Niet beluisterd, nog niet in de ROM.

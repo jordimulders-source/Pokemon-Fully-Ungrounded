@@ -5666,3 +5666,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1262] - Cries batch 8: Singulord ronde 13 (19 dec)
 - Jordi: "pak ronde 5 erbij, daar heb je een dreun waar je in gaat, maar dan een paar kleine dreuntjes tussendoor, daar moet je met bas in blijven en dan dezelfde dreun eruit, en dan allebei iets harder". `docs/concept/cries/batch8/r13/singulord.wav` (`singulord13()`, gebouwd uit de r5-wav zelf): r5 tot en met de dreun erin (×1,35), de kleine dreuntjes van r5 met bas eronder, dezelfde dreun eruit (×1,35); 4,05 s. Niet beluisterd.
+
+### [v0.0.1263] - Cries batch 8: Singulord ronde 14 (19 dec)
+- Jordi over r13: "de dreun zit tussen 1 en 2 seconden in, daarna komen er nog allemaal kleine dreunen" (r13 had de verkeerde dreun gepakt). `docs/concept/cries/batch8/r14/singulord.wav` (`singulord14()`, uit de r5-wav): dreun erin = r5 1,15–1,9 s (×1,35), de kleine dreunen van r5 tot 3,6 s met bas eronder, dezelfde dreun eruit (×1,35); einddreun en stilte van r5 weg; 4,25 s. Niet beluisterd.

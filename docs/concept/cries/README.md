@@ -515,6 +515,8 @@ Ronde 12 (`batch8/r12/`, `singulord12()`; niet beluisterd): klappen groot (`klap
 
 - **Singulord r13:** Jordi: "pak ronde 5 erbij, daar heb je een dreun waar je in gaat, maar dan een paar kleine dreuntjes tussendoor, daar moet je met bas in blijven en dan dezelfde dreun eruit, en dan allebei iets harder". r5 tot en met de dreun erin, de dreuntjes van r5 met bas eronder, dezelfde dreun eruit; beide dreunen ×1,35; 4,05 s.
 
+- **Singulord r14:** Jordi over r13: "de dreun zit tussen 1 en 2 seconden in, daarna komen er nog allemaal kleine dreunen". Dreun erin = r5 bij 1,45 s, kleine dreunen met bas eronder, dezelfde dreun eruit; beide ×1,35; 4,25 s.
+
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh
 

@@ -212,6 +212,21 @@ Ronde 3 (`evos/r3/`, script `tools/grounded/fu_cries_evos3.py`): waar Jordi "rem
 - Batango: kwetter-trapjes ondersteboven, HAP in een vrucht, leegslurpen, krijsende vleerhonden (gekrakeel), één honk, vleugels dicht. 2,3 s.
 - Ledinaut: Ledian origineel als opening, dan zijn melodie x2,5 trager als heldenfanfare (koper + strijkers, origineel gerekt eronder), slotnoot lang, raket, kosmische glans. 3,3 s.
 
+Jordi over r3 (letterlijk): "Hitmongroove goed idee, maar veel meer samba geluid nog eroverheen. Krassault moet nog een klein beetje meer rupsbanden gerol over de cry heen. Shuppetto moet aan het einde echt ghostly opeens wegzakken, gewoon eerie snel. Skinguin goed. Dundragoon ook op die kleine hoge cry aan het einde na. Bibuilder geen idee wat er daar voor valse kreet komt na het goede bouw/kauw geluid, Solclipse mag nog net wat langer duren. Klinkt Batango echt als een fruitvampier en niet als een vogel? Ledinaut is nu teveel de cry van ledian en dingen erna, de cry moet de basis zijn, niet de voorkant. Krickestro aardig begin, maar het geluid moet rijker en meer orkestraal, strijkers, blazers"
+
+**Af:** Skinguin (r3) erbij in `evos/af/`. Alphyena en Volugo (r3) kregen geen nieuwe opmerking: wachten.
+
+Ronde 4 (`evos/r4/`, script `tools/grounded/fu_cries_evos4.py`), alleen het genoemde:
+- Hitmongroove: volle batucada over de hele cry (surdo's 1e/2e, caixa in 16en met accenten, repinique-roepjes, tamborim, agogô, chocalho, cuíca, fluitjes), groove loopt door tot het slot. 3,5 s.
+- Krassault: doorlopend rupsbandgerol (lage rommel die op het tempo van de schakels pulseert + klanken) over de hele cry.
+- Shuppetto: lach als r3, uithaal korter, dan stort hij ineens weg (toon valt in 0,3 s naar ±30 Hz, holle zwevende boventoon, ruis die mee omlaag zuigt).
+- Dundragoon: r3 zonder het boortje (het hoge eindje).
+- Bibuilder: tikken ongewijzigd; de zelfgemaakte zeur ("valse kreet") vervangen door de echte Bidoof-stijging en de Bibarel-val (stukken uit hun cries, 4 halve tonen lager, iets gerekt).
+- Krickestro: rijker orkest in akkoorden: violen 1 en 2 (octaaf en terts eronder), altviolen, celli, bassen (strijkers met eigen vibrato per stem, klankkast-resonanties, strijkruis), fluiten en klarinetten op de de-le-le, hoorns en trompetten op de whoop; Kricketune zelf zachter erin.
+- Solclipse: Solrock x2,8 i.p.v. x2,2. 3,6 s.
+- Batango: geen toon-trapjes meer (die klonken als vogel): tongklikjes, schor raspend gekrakeel dat aanzwelt en afknapt, hap, slurp, ruziënde krijsen, honk, vleugels.
+- Ledinaut: de Ledian-cry is de ruggengraat over de hele lengte (bandje x0,65, x3,5 gerekt); koper en strijkers spelen zijn melodie tegelijk, kosmische laag zwelt mee, raket onder de laatste noot. 3,2 s.
+
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"
 

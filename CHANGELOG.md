@@ -5715,3 +5715,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1276] - Harvestilt: 6 poten (19 dec)
 - Jordi: "Harvestilt heeft in beide sprites 6 poten". Klopt: `hooiwagen/af/harvestilt.png` heeft 6 poten; mijn melding (v0.0.1275) kwam uit de verouderde SPEC-regel over 8 poten. Rug blijft af. SPEC kreeg bovenaan de poten-regels de stand; rugprompt batch 17 naar zes poten.
+
+### [v0.0.1277] - Ruggen: Picapau en Picaraio gecontroleerd (19 dec)
+- Picapau (Jordi: "klopt die wel biologisch gezien? ... Vooral verbinding nek en lichaam"): nek klopt (ronde vogel zonder zichtbare nek, zoals de front; kop een kwartslag gedraaid is voor vogels niets). Wel fout: de staart wijst naar rechts, dezelfde kant als de blik; van achteren hoort hij naar de kijker/linksonder te wijzen. Prompt aangepast (staart naar linksonder, AVOID staart naar rechts); keuze bij Jordi.
+- Picaraio (Jordi: "de kuif klopt niet"): de prompt zei "crest of curved tufts", de front heeft een korte stekelige kuif van een paar scherpe punten rechtop. Prompt + AVOID (lange gebogen plukken/sprieten) aangepast. Stippen op de vleugelrug: logisch (witte stippen op de bovenkant van de vleugel, zoals bij spechten); voorstel houden.

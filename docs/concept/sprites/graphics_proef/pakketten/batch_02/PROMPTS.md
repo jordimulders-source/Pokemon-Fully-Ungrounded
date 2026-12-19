@@ -213,11 +213,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a round yellow bird standing on two dark grey legs, with a head crest of two pointed tips with black ends and a ragged crest behind them, a red round cheek, a grey chisel beak, a brown folded wing with round pale spots, and a long stiff rust-brown tail pointing down; we see its yellow back, the brown spotted wing and the long tail; the head is turned in profile over its shoulder at the right side so the two black-tipped crest points, one black eye, the red cheek and the grey beak are visible.
+Body plan (keep it): a round yellow bird standing on two dark grey legs, with a head crest of two pointed tips with black ends and a ragged crest behind them, a red round cheek, a grey chisel beak, a brown folded wing with round pale spots, and a long stiff rust-brown tail pointing down; we see its yellow back, the brown spotted wing and the long tail pointing down toward the viewer at the lower left (away from where the head looks); the head is turned in profile over its shoulder at the right side so the two black-tipped crest points, one black eye, the red cheek and the grey beak are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; the two crest points merged into one; crest points without black tips; barred or scaled wings instead of round spots; a smile; an open beak.
+AVOID: a small creature with empty space around it; the two crest points merged into one; crest points without black tips; the tail pointing to the right; barred or scaled wings instead of round spots; a smile; an open beak.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

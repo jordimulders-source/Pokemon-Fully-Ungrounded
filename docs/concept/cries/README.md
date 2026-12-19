@@ -280,6 +280,16 @@ Ronde 4 (`evos/r4/`, script `tools/grounded/fu_cries_evos4.py`), alleen het geno
 - Batango: geen toon-trapjes meer (die klonken als vogel): tongklikjes, schor raspend gekrakeel dat aanzwelt en afknapt, hap, slurp, ruziënde krijsen, honk, vleugels.
 - Ledinaut: de Ledian-cry is de ruggengraat over de hele lengte (bandje x0,65, x3,5 gerekt); koper en strijkers spelen zijn melodie tegelijk, kosmische laag zwelt mee, raket onder de laatste noot. 3,2 s.
 
+Jordi over r4 (letterlijk): "shuppetto moet nog meer eerier eindigen, het is nog te veilig, bibuilder goed, maar blijf dat bouwen van aan het begin doorzetten tot het einde. Ledinaut gaat denk ik iets fout, dat is nu heel laag geratel. Krickestro hoor ik nog steeds geen blazers en strijkers, of gaat dat niet lukken? Kan je niet de tonen van Kricketune nabouwen met orkestrale instrumentatie en iets uitrekken?" · "de rest is goed".
+
+**Af (`evos/af/`):** Hitmongroove, Krassault, Dundragoon, Solclipse, Batango (r4), Skinguin, Alphyena, Volugo (r3), Sunova (r2), Lunacrim (r1). Nog niet in de ROM.
+
+Ronde 5 (`evos/r5/`, `tools/grounded/fu_cries_evos5.py`):
+- Krickestro: Kricketune zelf eruit. Gemeten noten: ±22 snelle aanslagen op D6 (±1150 Hz), vier keer op C5 (±530 Hz), dan een glijder 620 → 1060 Hz. Die x1,3 uitgerekt nagespeeld: violen 1 en 2 (een en twee octaven lager, elke noot een nieuwe streek), fluiten op Kricketunes eigen hoogte, hobo's, akkoordbed (G-C-D) van altviolen/celli + bassen, hoorns op de grondtoon, trompetten (koper met openend filter) op de whoop, paukenroffel, bekken, slotakkoord C groot (strijkers + koper + fluit). 4,0 s.
+- Shuppetto: lach als r4, de uithaal breekt hard af, korte stilte, omgekeerde galm van de lach zwelt aan, valse drieklank (tritonus + kleine secunde) zakt traag en dan snel de diepte in met bevende ringmodulatie, van ver een fluisterende lach. 3,7 s.
+- Bibuilder: r4, maar het bouwen/knagen loopt door tot het einde (zachter onder de cry, af en toe een hamerklap).
+- Ledinaut: het geratel kwam door een fout in het uitrekken (gaatjes tussen de frames bij sterk rekken, nu gerepareerd in `rek()`) en de verlaging; nu Ledian op eigen hoogte, alleen boven 250 Hz, x4,5 gerekt, koper (nieuw, filter gaat open met de aanblaas) en strijkers mee, slotnoot met koper, raket, kosmische glans. 3,6 s.
+
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"
 

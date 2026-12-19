@@ -267,6 +267,12 @@ Ronde 7 (`batch6/r7/`):
 - Wagogogon: r6 chaotischer: de rasp hapert en schiet onregelmatig op en neer, losse planken en bouten rammelen en bonken willekeurig, de kar slingert (wiebel in toon); "hahaha" duidelijker: luider, wat lager, elke "ha" langer met een stilte ertussen, langere ketting, 2,4 s.
 - Hexpress: r6 langer (2,9 s i.p.v. 2,5 s, langere aanloop van ver) met een hardere climax: dichterbij en sneller langs (scherpere piek, diepere toonval), luchtstoot op het moment van passeren, hardere compressie.
 
+Jordi over r7: "ik hoor het gegrind van het metaal niet goed genoeg bij wagogogon, hexpress mag 3,5 sec duren"
+
+Ronde 8 (`batch6/r8/`): Wagogogon = r7 met het metaalgegrind (rasp) naar voren: luider en dichter, bonken en rolrommel zachter, geest iets terug in de mix. Hexpress = r7 uitgerekt naar 3,5 s (langere aanloop, die minder zacht begint; zelfde climax).
+
+**Goedgekeurd (Jordi, 19 dec: "zet batch 6 naar af"): `batch6/af/`** = Wagogogon en Hexpress r8, Pitaling/Pitaleap/Pitarex r2, Axolaunch en Pyrowyrm r3, Sipmate r1, Rowmate r4. Nog niet in de ROM.
+
 Jordi over r1 (letterlijk): "Globsnail moet veel meer als een ijsslak klinken, kruipend, beetje slimy, met sneeuvlok geluiden en clionice trekt dat door. Cryomet is erg goed, maar mag iets desastreuzer klinken. Chiselcub en Mosaguar slaan nergens op. Chiselcub moet echt klinken alsof zijn cry ook gechiseld wordt. Mosaguar is veel te twinkly, moet wat meer klinken alsof mozaiek klakt terwijl die loopt. Blobfish gemiste kans, die moet echt als een ultieme splashende chagrijinige pudding klinken die op de grond landt min of meer" (Gumfish geen opmerking; "Blobfish" opgevat als Blobble, de pudding).
 
 Ronde 2 (`batch5/r2/`, Gumfish = r1 erbij gekopieerd):
@@ -505,6 +511,10 @@ Ronde 5 (`regionaal/r5/`, `harpiary5()`, `prime5()`, `djrotom5()`):
 - Harpiary: KLANG + krijs naar Braviary, metallic (`metaal()`: staalplaat-resonanties + ringmod-glans). A = Braviary's eigen cry iets langer en licht vervormd, metallic gemaakt; B = eigen klank die Braviary's gemeten toonlijn en volume volgt.
 - Mr. Prime B: als r4, Mr. Mimes cry een kwart langzamer (phase vocoder, zelfde toonhoogte).
 - DJ Rotom: remix vanaf tel 1 (de cry speelt niet eerst heel): stukjes, scratches, begin van de cry, scratches laag, slot, plaat stopt; 4 s.
+
+Jordi over r5: "harpiary a maar, dj rotom is nu echt heel goed, mr prime ook prima". **Af (`regionaal/af/`):** Salticonda (r1), Harpiary (r5-A), Mr. Prime (r5), DJ Rotom (r5). Dustly-lijn (r3) wacht nog. Nog niet in de ROM.
+
+Jordi over de Dustly-lijn r3: "dustly lijn is goed, zet naar af". **Alle zeven regionale cries af (`regionaal/af/`, 19 dec):** Dustly, Hauntflare, Gengas (r3), Salticonda (r1), Harpiary (r5-A), Mr. Prime (r5), DJ Rotom (r5). Nog niet in de ROM.
 
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"

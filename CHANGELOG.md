@@ -5571,5 +5571,17 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v0.0.1233] - Cries batch 7, ronde 1: Flytron t/m Cosmodome (19 dec)
 - Jordi: "tijd voor cries, vanaf rowmate" (de soorten erna). `docs/concept/cries/batch7/r1/` (`tools/grounded/fu_cries_batch7.py`): Flytron, Buzzquito, Impyre, Blasphlamous, Sputnot, Orbiwatch, Cosmodome; evoluties volgen het motief van de voorganger. Jordi: "cosmodome krijgt de langste cry in de game", "hij moet langer dan cetitan": 5,7 s (Cetitan 4,01 s, Cryomet 4,44 s). Luisterpagina https://claude.ai/artifact/FMP5wj4TBqoyHkRL3PE5Ga. Niet beluisterd, nog niet in de ROM.
 
-### [v0.0.1234] - Cries batch 7, ronde 2 (19 dec)
+### [v0.0.1234] - Cries regionaal: Harpiary, Mr. Prime en DJ Rotom af (19 dec)
+- Jordi over r5: "harpiary a maar, dj rotom is nu echt heel goed, mr prime ook prima" → `docs/concept/cries/regionaal/af/` (harpiary, mr_prime, dj_rotom; Salticonda stond er al). Dustly-lijn (r3) wacht nog. Nog niet in de ROM.
+
+### [v0.0.1235] - Cries batch 6, ronde 8 (19 dec)
+- Jordi: "ik hoor het gegrind van het metaal niet goed genoeg bij wagogogon, hexpress mag 3,5 sec duren". `docs/concept/cries/batch6/r8/`: Wagogogon met het metaalgegrind naar voren (twee grindende wielen, bonken en rommel zachter); Hexpress 3,5 s met een minder zachte aanloop. Niet beluisterd.
+
+### [v0.0.1236] - Cries batch 6 goedgekeurd (19 dec)
+- Jordi: "zet batch 6 naar af". `docs/concept/cries/batch6/af/` = Wagogogon, Hexpress (r8), Pitaling, Pitaleap, Pitarex (r2), Axolaunch, Pyrowyrm (r3), Sipmate (r1), Rowmate (r4). Nog niet in de ROM.
+
+### [v0.0.1237] - Cries regionaal: Dustly-lijn af, alle zeven af (19 dec)
+- Jordi: "dustly lijn is goed, zet naar af" → Dustly, Hauntflare, Gengas (r3) in `docs/concept/cries/regionaal/af/`. Daarmee zijn alle zeven regionale cries af (met Salticonda, Harpiary, Mr. Prime, DJ Rotom). Nog niet in de ROM.
+
+### [v0.0.1238] - Cries batch 7, ronde 2 (19 dec)
 - Jordi over r1 (letterlijk in `docs/concept/cries/README.md`). `docs/concept/cries/batch7/r2/` (`flytron2()` t/m `cosmodome2()` in `fu_cries_batch7.py`): Flytron niet meer afgekapt, Buzzquito echt muggengezoem, Impyre als vuurduiveltje (duivelse snik-lach + vuur), Blasphlamous kwaad zonder lach met luid vuur, Cosmodome als zwerm zendende Sputnots (5,2 s). Sputnot/Orbiwatch r1. Niet beluisterd.

@@ -1089,6 +1089,53 @@ def singulord8b():
 
 SOORTEN8 = [('singulord', singulord8b)]
 
+
+# Ronde 9 (19 dec). Jordi over r8: "nee weer fout, de impact moet in en uit met diepe bas ertussen, nu doe je alleen in
+# aan het einde". Twee klappen: bij het erin vliegen en bij het eruit schieten; ertussen een diepe bas in het gat.
+def gatbas(L):
+    """Binnen in het gat: diepe, zware, traag golvende bas (30-40 Hz + octaaf), vervormd, geen stilte."""
+    n = int(L * SR); t = np.arange(n) / SR
+    f = 34 * (1 + 0.08 * np.sin(2 * np.pi * 1.7 * t))
+    ph = phase(f)
+    x = np.sin(ph) + 0.6 * np.sin(2 * ph) + 0.3 * np.sin(3 * ph)
+    x = x * (0.7 + 0.3 * np.sin(2 * np.pi * 6 * t))                   # golft: zware puls
+    return norm(lowpass(vervorm(x, 3.5, 2000), 700))
+
+def singulord9():
+    a = singulord4()
+    a = a[:int(2.0 * SR)] * env([(0, 1), (0.85, 1), (1, 0.4)], int(2.0 * SR))
+    bron = leeg(1.6)
+    place(bron, norm(a[int(0.4 * SR):int(2.0 * SR)]), 0.0)
+    place(bron, 0.7 * rochel(1.6, [(0, 40), (1, 15)], formanten=((200, 5), (480, 5), (1000, 6)), drive=3.0), 0.0)
+    erin = bandrem(norm(bron), [(0, 1.0), (0.5, 0.7), (1, 0.28)])
+    erin = flanger(norm(erin), [(0, 0.009), (0.4, 0.002), (0.6, 0.008), (0.75, 0.002), (0.85, 0.007), (0.92, 0.002), (1, 0.006)], fb=0.7)
+    erin = norm(erin + 0.6 * omgekeerde_galm(erin)[-len(erin):])
+    erin = erin[-int(1.0 * SR):]
+    ne = len(erin)
+    erin = vervorm(erin, 2.5, 4500) * env([(0, 0.5), (0.5, 0.7), (1, 1)], ne)
+    f = int(0.003 * SR); erin[-f:] *= np.linspace(1, 0, f)
+    terug = leeg(1.2)
+    r = rochel(0.9, [(0, 35), (0.5, 60), (1, 30)], formanten=((200, 5), (480, 5), (1000, 6)), drive=3.5)
+    place(terug, r * env([(0, 0), (0.05, 1), (0.8, 0.9), (1, 0)], len(r)), 0.0)
+    k = kras(0.7, [(0, 650), (0.5, 900), (1, 450)], index=5.0, ratio=1.73, drive=3.5)
+    place(terug, 0.9 * k * env([(0, 0), (0.05, 1), (1, 0)], len(k)), 0.05)
+    terug = buitenaards(terug, delays=(0.0043, 0.0067, 0.0109), fb=0.78, ring=89.0, mix=0.5)
+    uit = raas(bandversnel(terug, [(0, 0.3), (0.35, 1.0), (1, 1.0)]), t_pass=0.45, v=90.0, d=2.0)
+    out = leeg(4.8)
+    place(out, 0.8 * a, 0.0)
+    t_in = 1.5 + ne / SR                                                # klap 1: erin
+    place(out, 0.9 * erin, 1.5)
+    place(out, 1.3 * inslag(0.6), t_in)
+    gat = 0.6                                                          # diepe bas in het gat
+    gb = gatbas(gat + 0.4)
+    place(out, 1.0 * gb * env([(0, 0), (0.08, 1), (0.85, 1), (1, 0)], len(gb)), t_in + 0.05)
+    t_uit = t_in + gat                                                 # klap 2: eruit
+    place(out, 1.3 * inslag(0.6), t_uit)
+    place(out, 1.0 * norm(uit), t_uit)
+    return eind(bijsnijden(out), echo_d=0.07, g=0.12)
+
+SOORTEN9 = [('singulord', singulord9)]
+
 SOORTEN = [('stellet', stellet), ('supernyx', supernyx), ('singulord', singulord),
            ('capybarrel', capybarrel), ('capykart', capykart), ('huacasa', huacasa),
            ('hornlet', hornlet), ('impalar', impalar), ('kudoro', kudoro)]
@@ -1103,5 +1150,5 @@ def main(outdir, soorten=None):
         print(f'{naam}: {len(x) / SR:.2f} s, piek/gem {e.max() / e.mean():.1f}, zwaartepunt {int((X * fr).sum() / X.sum())} Hz')
 
 if __name__ == '__main__':
-    uit = sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch8/r8'
-    main(uit, {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5, 'r6': SOORTEN6, 'r7': SOORTEN7, 'r8': SOORTEN8}.get(uit.rstrip('/')[-2:], SOORTEN))
+    uit = sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch8/r9'
+    main(uit, {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5, 'r6': SOORTEN6, 'r7': SOORTEN7, 'r8': SOORTEN8, 'r9': SOORTEN9}.get(uit.rstrip('/')[-2:], SOORTEN))

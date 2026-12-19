@@ -491,6 +491,10 @@ Jordi over Singulord r7 (letterlijk): "je doet steeds meer dreunen, maar het moe
 
 Ronde 8 (`batch8/r8/`, `singulord8b()`; `singulord8()` = tussenversie, niet getoond; niet beluisterd): tweede deel als één beweging. Erin: passage + rochel steeds trager en lager (`bandrem()`), flanger zwiept steeds sneller, omgekeerde galm, harde knip in de kern. Eén klap: hij schiet eruit, toon van laag omhoog (`bandversnel()`), doppler. Doorlopende zware bas die aanzwelt, in het gat blijft en bij eruit ontlaadt; 4,5 s.
 
+Jordi over Singulord r8 (letterlijk): "nee weer fout, de impact moet in en uit met diepe bas ertussen, nu doe je alleen in aan het einde".
+
+Ronde 9 (`batch8/r9/`, `singulord9()`; niet beluisterd): erin → klap erin; diepe golvende bas in het gat (`gatbas()`, 0,6 s) → klap eruit, toon schiet omhoog, raast weg; 4,5 s.
+
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh
 

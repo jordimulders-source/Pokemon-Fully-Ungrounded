@@ -5645,3 +5645,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1256] - Cries batch 8: Singulord ronde 8 (19 dec)
 - Jordi: "je doet steeds meer dreunen, maar het moeten er niet meer worden, de impact moet groter", "ja en meer bas ertussen", "alsof je een zwart gat in vliegt en dan weer uit". `docs/concept/cries/batch8/r8/singulord.wav` (`singulord8b()`): erin (alles vertraagt en duikt, bas zwelt aan, harde knip), één klap, eruit (toon schiet omhoog, raast weg), doorlopende bas; 4,5 s. Niet beluisterd.
+
+### [v0.0.1257] - Cries batch 8: Singulord ronde 9 (19 dec)
+- Jordi: "de impact moet in en uit met diepe bas ertussen". `docs/concept/cries/batch8/r9/singulord.wav` (`singulord9()`): klap erin, diepe bas in het gat, klap eruit; 4,5 s. Niet beluisterd.

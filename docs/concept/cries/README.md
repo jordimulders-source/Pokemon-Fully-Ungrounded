@@ -271,6 +271,8 @@ Jordi over r7: "ik hoor het gegrind van het metaal niet goed genoeg bij wagogogo
 
 Ronde 8 (`batch6/r8/`): Wagogogon = r7 met het metaalgegrind (rasp) naar voren: luider en dichter, bonken en rolrommel zachter, geest iets terug in de mix. Hexpress = r7 uitgerekt naar 3,5 s (langere aanloop, die minder zacht begint; zelfde climax).
 
+**Goedgekeurd (Jordi, 19 dec: "zet batch 6 naar af"): `batch6/af/`** = Wagogogon en Hexpress r8, Pitaling/Pitaleap/Pitarex r2, Axolaunch en Pyrowyrm r3, Sipmate r1, Rowmate r4. Nog niet in de ROM.
+
 Jordi over r1 (letterlijk): "Globsnail moet veel meer als een ijsslak klinken, kruipend, beetje slimy, met sneeuvlok geluiden en clionice trekt dat door. Cryomet is erg goed, maar mag iets desastreuzer klinken. Chiselcub en Mosaguar slaan nergens op. Chiselcub moet echt klinken alsof zijn cry ook gechiseld wordt. Mosaguar is veel te twinkly, moet wat meer klinken alsof mozaiek klakt terwijl die loopt. Blobfish gemiste kans, die moet echt als een ultieme splashende chagrijinige pudding klinken die op de grond landt min of meer" (Gumfish geen opmerking; "Blobfish" opgevat als Blobble, de pudding).
 
 Ronde 2 (`batch5/r2/`, Gumfish = r1 erbij gekopieerd):

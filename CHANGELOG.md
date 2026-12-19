@@ -5576,3 +5576,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1235] - Cries batch 6, ronde 8 (19 dec)
 - Jordi: "ik hoor het gegrind van het metaal niet goed genoeg bij wagogogon, hexpress mag 3,5 sec duren". `docs/concept/cries/batch6/r8/`: Wagogogon met het metaalgegrind naar voren (twee grindende wielen, bonken en rommel zachter); Hexpress 3,5 s met een minder zachte aanloop. Niet beluisterd.
+
+### [v0.0.1236] - Cries batch 6 goedgekeurd (19 dec)
+- Jordi: "zet batch 6 naar af". `docs/concept/cries/batch6/af/` = Wagogogon, Hexpress (r8), Pitaling, Pitaleap, Pitarex (r2), Axolaunch, Pyrowyrm (r3), Sipmate (r1), Rowmate (r4). Nog niet in de ROM.

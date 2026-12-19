@@ -5693,3 +5693,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1271] - Cries batch 8 af: Singulord (19 dec)
 - Jordi over r21: "prima, nog niet perfect, maar dit duurde veel te lang". `docs/concept/cries/batch8/af/singulord.wav` = r21. Daarmee is batch 8 (Stellet t/m Kudoro) helemaal af. Nog niet in de ROM.
+
+### [v0.0.1272] - Alle cries af (19 dec)
+- Jordi: "alle cries af". Elke soort heeft een goedgekeurde cry in `docs/concept/cries/*/af/`; nog niet in de ROM. TODO, README en Stand van zaken bijgewerkt; volgende stap volgens Jordi's volgorde: ruggen.

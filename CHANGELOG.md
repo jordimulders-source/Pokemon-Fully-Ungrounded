@@ -5468,3 +5468,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1202] - Cries batch 3, ronde 3: Picapau, Picaraio, Purrpillar (19 dec)
 - Jordi: "purrpillar moet die kreet aan het einde weg, dat moet gewoon viezig gerommel alleen zijn, picapau en raio zijn minder goed, de goede dingen die je deed zijn weg en hoor er nog steeds geen pikachu of raichu in". `docs/concept/cries/batch3/r3/`: spechten terug op de r1-basis met een herkenbaardere Pikachu/Raichu-vorm (medeklinkers + klinkers als filter); Purrpillar alleen gerommel. Les in `docs/lessen/CRIES.md`.
+
+### [v0.0.1203] - Cries batch 4, ronde 3 (19 dec)
+- Jordi over r2 (letterlijk in `docs/concept/cries/README.md`). `docs/concept/cries/batch4/r3/` (`saunowman3()` t/m `mainglass3()` in `fu_cries_batch4.py`): Saunowman en Yetitowel gloeistenen langer; Stinkling dunne krgkrg-keelklikjes; Grainglass zand zachter en langer; Brainglass tekenfilm-idee (fluitje omhoog + pling met fonkeltjes); Mainglass zonder djinn-toon, met wervelende magie-belletjes. Les in `docs/lessen/CRIES.md` (geen zaag-"uhhhhuuuh" als hoofdtoon). Luisterpagina bijgewerkt.

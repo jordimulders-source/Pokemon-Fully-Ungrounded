@@ -372,9 +372,96 @@ def mainglass2():
 SOORTEN2 = [('saunowman', saunowman2), ('yetitowel', yetitowel2), ('stinkling', stinkling2), ('hoatoxin', hoatoxin2),
             ('grainglass', grainglass2), ('brainglass', brainglass2), ('mainglass', mainglass2)]
 
+# ======================= ronde 3 =======================
+# Jordi: "saunowman mag iets langer het gloei geluid, yetitowel ook, stinkling mag iets meer krgkrg keel geluid, iets minder
+# vol, Grainglass iets minder hard zand en iets langer, de brainglass bliep is te mechanisch en niet genoeg tekenfilm oh ik
+# heb een idee lightbulb. Mainglass bijna goed, maar je doet dezelfde uhhhhhuuuh als bij de meeste cries, dat is geen genie"
+
+def saunowman3():
+    # r2, maar de gloeistenen klinken langer door (voor en na de ow)
+    out = leeg(1.9)
+    place(out, 1.0 * ow(0.55, [(0, 290), (0.3, 300), (1, 235)]), 0.2)
+    laag = leeg(1.9); place(laag, gloeistenen(1.85), 0.0)
+    return eind(norm(out) + 0.2 * norm(laag), echo_d=0.08, g=0.22)
+
+def yetitowel3():
+    # r2, maar de gloeistenen sissen en knappen langer door na de OOOOW
+    out = leeg(3.0)
+    place(out, 1.0 * ow(1.7, [(0, 150), (0.25, 165), (0.7, 120), (1, 95)], open_=(380, 1100), drive=1.5), 0.2)
+    laag = leeg(3.0); place(laag, gloeistenen(2.95, sis=0.8), 0.0); place(laag, 0.5 * knetter(2.8, 16, 1200, 3500), 0.1)
+    return eind(norm(out) + 0.18 * norm(laag), echo_d=0.11, g=0.26)
+
+def krgkrg(L, f=1000, rate=(55, 70)):
+    """Dunne keelratel: losse, droge klikjes die je apart hoort (krg-krg), weinig lijf (hoogdoorlaat), smalle resonantie."""
+    n = int(L * SR)
+    r = curve([(0, rate[0]), (0.5, rate[1]), (1, rate[0] * 0.9)], n) * (1 + 0.25 * rng.normal(0, 1, n).cumsum() / np.sqrt(n))
+    klik = (np.diff(np.floor(np.cumsum(r) / SR), prepend=0) > 0).astype(float)
+    klik = np.convolve(klik, rng.normal(0, 1, 30) * np.exp(-np.arange(30) / 5.0))[:n]
+    x = reso_stabiel(klik, curve([(0, f), (0.5, f * 1.25), (1, f)], n), q=4.0) + 0.5 * reso_stabiel(klik, np.full(n, 2600.0), q=5.0)
+    x = hp(x, 600)
+    return norm(np.tanh(2.0 * norm(x))) * env([(0, 0), (0.04, 1), (0.8, 0.85), (1, 0)], n)
+
+def stinkling3():
+    # een paar korte, dunne krgkrg's: meer keelratel, minder vol dan r2
+    out = leeg(0.9)
+    for t0, L, f, a, rt in ((0.0, 0.17, 1000, 0.8, (50, 65)), (0.24, 0.13, 1150, 0.7, (60, 75)), (0.43, 0.24, 950, 1.0, (45, 60))):
+        place(out, a * krgkrg(L, f, rt), t0)
+    return eind(out, echo_d=0.05, g=0.15)
+
+def grainglass3():
+    # r2, maar het zand zachter en langer, dan hetzelfde korte glazige geluidje
+    out = leeg(1.3)
+    place(out, 0.5 * lopend_zand(0.85, 0.6), 0.0)
+    place(out, 0.6 * glasharmonica(0.22, [(0, 880), (1, 1050)], 0.02), 0.82)
+    return eind(out, echo_d=0.07, g=0.2)
+
+def idee():
+    """Tekenfilm-'oh, ik heb een idee!': slide-fluitje dat omhoog schiet, dan een warme 'pling' met vibrato en fonkeltjes."""
+    out = leeg(1.0)
+    n = int(0.16 * SR)
+    sw = np.sin(phase(curve([(0, 700), (0.7, 1500), (1, 1600)], n))) * env([(0, 0), (0.2, 1), (1, 0.6)], n)
+    place(out, 0.6 * sw, 0.0)
+    n = int(0.75 * SR); t = np.arange(n) / SR
+    f = 1568 * (1 + 0.012 * np.sin(2 * np.pi * 7 * t) * np.minimum(1, t / 0.15))
+    ph = phase(f)
+    pling = (np.sin(ph) + 0.4 * np.sin(2 * ph) + 0.2 * np.sin(3 * ph)) * np.exp(-t / 0.3) * np.minimum(1, t / 0.006)
+    place(out, pling, 0.15)
+    for k, fr in enumerate((2093, 2349, 2637)):
+        place(out, 0.3 * bel(fr, 0.25), 0.2 + 0.06 * k)
+    return norm(out)
+
+def brainglass3():
+    # puur lopend zand, dan de tekenfilm-gloeilamp: "oh! ik heb een idee"
+    out = leeg(1.8)
+    place(out, 1.0 * lopend_zand(0.95, 1.2), 0.0)
+    place(out, 0.8 * idee(), 0.9)
+    return eind(out, echo_d=0.07, g=0.2)
+
+def magiewolk(L, dichtheid=30):
+    """Genie-magie in plaats van de djinn-toon: zinderende wolk hoge belletjes die rondwervelt (toonhoogte cirkelt)."""
+    out = leeg(L + 0.3)
+    for i in range(int(L * dichtheid)):
+        t0 = i / dichtheid + rng.uniform(0, 0.02)
+        fr = 1500 + 700 * np.sin(2 * np.pi * 1.6 * t0) + rng.uniform(-150, 150)
+        place(out, rng.uniform(0.4, 1) * bel(fr, 0.3), t0)
+    return norm(out[:int(L * SR)]) * env([(0, 0), (0.2, 1), (0.8, 1), (1, 0)], int(L * SR))
+
+def mainglass3():
+    # r2 zonder de djinn-toon: zand loopt de hele tijd; glissando omhoog, poef, rondwervelende magie, glissando omlaag
+    out = leeg(2.9)
+    place(out, 0.8 * harpzwiep(0.55, 600, 1900), 0.25)
+    place(out, 0.7 * poef(), 0.8)
+    place(out, 0.7 * magiewolk(1.0), 1.0)
+    place(out, 0.7 * harpzwiep(0.5, 1900, 700), 1.95)
+    laag = leeg(2.9); place(laag, lopend_zand(2.85, 1.4), 0.0)
+    return eind(norm(out) + 0.6 * norm(laag), echo_d=0.12, g=0.26)
+
+SOORTEN3 = [('saunowman', saunowman3), ('yetitowel', yetitowel3), ('stinkling', stinkling3),
+            ('grainglass', grainglass3), ('brainglass', brainglass3), ('mainglass', mainglass3)]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in {'r2': SOORTEN2}.get(outdir.rstrip('/')[-2:], SOORTEN):
+    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3}.get(outdir.rstrip('/')[-2:], SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         # controle: geen piek die het hele bestand domineert (les reso_stabiel), zwaartepunt
@@ -383,4 +470,4 @@ def main(outdir):
         print(f'{naam}: {len(x) / SR:.2f} s, piek/gem {e.max() / e.mean():.1f}, zwaartepunt {int((X * fr).sum() / X.sum())} Hz')
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch4/r2')
+    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch4/r3')

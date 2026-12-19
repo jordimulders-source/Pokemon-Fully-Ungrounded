@@ -46,3 +46,5 @@ Bron en voorbeeld: Gnome-lijn (18 dec), `docs/concept/cries/README.md` (alle ron
 - Elke ronde in eigen map `cries/<lijn>/rN/`, oude rondes laten staan; eindversies in `cries/<lijn>/af/<naam>.wav`.
 - **Niet in de ROM tot Jordi het zegt** (18 dec: "zet ze nog niet in de rom"). Stappen voor later in de README.
 - Eén gesprek per lijn of groep houdt het overzichtelijk; nieuwe lijn = nieuwe `rN()`-functie of eigen script naast `fu_cries.py`.
+
+- **Geen zaag-"uhhhhuuuh" als hoofdtoon voor elke soort:** Mainglass r2 (djinn als warme zaagtoon met bewegend filter) was "dezelfde uhhhhhuuuh als bij de meeste cries, dat is geen genie" (Jordi, 19 dec). Effectsoorten (genie, gloeilamp) krijgen het effect zelf (belletjes, glissando, tekenfilm-pling), geen zaagtoon eronder; en effecten tekenfilmachtig, niet mechanisch (Brainglass-bliep "te mechanisch").

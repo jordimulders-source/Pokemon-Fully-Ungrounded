@@ -231,11 +231,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a cross-shaped white-lilac station made of connected tubes and joints, with a round pod at each of the four ends (each pod has a teal eye on the front side); the LARGEST pod is at the front end of the station, which now points away to the upper right, and the pod at the rear end, nearest the viewer at the lower left, is a smaller one and several small dark purple solar panels with a grid sticking out between the tubes; we see the tubes, the four round pods from behind (plain white-lilac, no eyes) and the solar panels from the other side.
+Body plan (keep it): a cross-shaped white-lilac station made of connected tubes and joints, with a round pod at each of the four ends (each pod has a teal eye on the front side); the pod at the front end of the station, which now points away to the upper right, is only a little bigger than the other pods (not a huge ball), and the pod at the rear end, nearest the viewer at the lower left, is a smaller one and several small dark purple solar panels with a grid sticking out between the tubes; we see the tubes, the four round pods from behind (plain white-lilac, no eyes) and the solar panels from the other side.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; the largest pod at the lower left near the viewer; eyes or faces on the back; a ring-shaped station; arms or legs; a single big body.
+AVOID: a small creature with empty space around it; the largest pod at the lower left near the viewer; eyes or faces on the back; a ring-shaped station; arms or legs; a single big body; one huge ball much bigger than the rest.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

@@ -6,8 +6,8 @@ from PIL import Image
 from scipy import ndimage
 SP='../../'
 NAMEN=open('../../../NAMEN.md').read()
-KNIP={'purrpillar':46,'bootoo':46,'pitaleap':38,'pyrowyrm':46,'blasphlamous':41,'picaraio':48,'singulord':42,'errorlog':34,'missingraph':38}   # Jordi: purrpillar "degene waar het meest is geknipt"; 19 dec middag: bootoo 46, pitaleap 38, pyrowyrm 46; blasphlamous halverwege de staartvlam (vlam y 39-48 in nat, knip na y 44); picaraio tot halverwege het donderschokje (geel y 48-56 in nat, knip na y 52); singulord halverwege de buik (romp y 33-53 in nat, knip na y 43); errorlog halverwege de glitch-pixelarm (arm y 34-62 in nat, knip na y 50); missingraph ong. 10 px onder de nek (nek y 36, knip na y 46)
-GEEN_GATEN={'globsnail'}   # ingesloten zuiver wit is hier lijf (glimlicht in de bol), geen gat
+KNIP={'purrpillar':46,'bootoo':46,'pitaleap':38,'pyrowyrm':46,'blasphlamous':41,'picaraio':48,'singulord':42,'errorlog':37,'missingraph':36}   # Jordi: purrpillar "degene waar het meest is geknipt"; 19 dec middag: bootoo 46, pitaleap 38, pyrowyrm 46; blasphlamous halverwege de staartvlam (vlam y 39-48 in nat, knip na y 44); picaraio tot halverwege het donderschokje (geel y 48-56 in nat, knip na y 52); singulord halverwege de buik (romp y 33-53 in nat, knip na y 43); errorlog halverwege de glitch-pixelarm (arm y 34-62 in nat, knip na y 53, Jordi: "errorlog 53"); missingraph 8 px onder de nek (nek y 36, knip na y 44, Jordi: "missingraph 8")
+GEEN_GATEN={'globsnail','sputnot','orbiwatch'}   # ingesloten zuiver wit is hier lijf (glimlicht in de bol), geen gat
 WIT={}   # achtergrond = zuiver wit (min > 251); lijfwit van Gemini is gebroken wit (236-250). Was 225: wit van het lijf viel weg (19 dec)
 SOORTEN=sys_args=None
 import sys

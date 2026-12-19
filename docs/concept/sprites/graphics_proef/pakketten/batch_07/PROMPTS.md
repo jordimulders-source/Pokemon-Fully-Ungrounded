@@ -51,11 +51,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a large orange-brown animal with a blunt snout and small round ears lying on top of a wooden go-kart with four round wooden wheels, held by a dark grey strap, with a tall tower of colored blocks on its back (blue at the bottom, then red, yellow and a green pointed roof); the animal's body lies ON TOP of the kart and stays separate from it: the kart is a wooden vehicle underneath the animal, and its rear end is made of wooden planks with two round rear wheels, not of the animal's body; we see the back of the animal lying on the kart, the block tower and the wooden rear of the kart with its wheels; the head is turned in profile over its shoulder at the right side so one eye, the blunt snout and one small ear are visible; no teeth.
+Body plan (keep it): a large orange-brown animal with a blunt snout and small round ears lying on top of a wooden go-kart with four round wooden wheels, held by a dark grey strap, with a tall tower of colored blocks on its back (blue at the bottom, then red, yellow and a green pointed roof); the animal sits INSIDE the wooden kart, built into it like a rider in a seat: only the rider (its upper body and head) is the animal, the whole rear end of the kart behind the rider is made of wooden planks with two round rear wheels, not of the animal's body (no round furry rump); we see the back of the rider sitting in the kart, the block tower and the wooden rear of the kart with its wheels; the head is turned in profile over its shoulder at the right side so one eye, the blunt snout and one small ear are visible; no teeth.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; the animal's body forming the rear of the kart; a kart shaped like an animal; teeth; a steering wheel or a driver; a real car with metal parts; the block tower missing.
+AVOID: a small creature with empty space around it; the animal's body or rump forming the rear of the kart; a furry back half behind the rider; a kart shaped like an animal; teeth; a steering wheel or a driver; a real car with metal parts; the block tower missing.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

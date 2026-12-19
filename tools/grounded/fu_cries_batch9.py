@@ -529,9 +529,257 @@ def terroraxe3(bron):
 
 SOORTEN3 = [('terroraxe_a', lambda: terroraxe3('moltres')), ('terroraxe_b', lambda: terroraxe3('ho_oh'))]
 
+# ======================= RONDE 4 (19 dec): Terroraxe =======================
+# Jordi over r3: "nee je moet niet de cries overnemen....". Moltres en Ho-Oh zijn de maatstaf voor wat krijsen is, niet de
+# bron. Gemeten (spectrale vlakheid; energie per 500 Hz): Moltres 0,63, Ho-Oh 0,46, Archeops 0,39, Braviary 0,46, met
+# energie tot 6,5 kHz (-20 tot -29 dB); onze r1/r2-krijs 0,20 (schone boventonen = synthetisch) en boven 5 kHz leeg.
+# Dus een eigen bron die zo ruw is: een pulstrein waarvan elke periode willekeurig verspringt (jitter) en in sterkte
+# wisselt (shimmer), met subharmonischen (elke 2e puls zwakker) en ruis die op de pulsen meeblaast, door vaste
+# snavel/syrinx-resonanties, en helder tot ±6,3 kHz.
+def ruwe_krijs(L, pts, vol_pts, jitter=0.07, shimmer=0.35, sub=0.35, adem=0.8, res=(1300, 2600, 3900, 5200)):
+    n = int(L * SR)
+    f = curve(pts, n)
+    puls = np.zeros(n); i = 0.0; k = 0
+    while i < n - 1:
+        a = max(0.1, 1 + shimmer * rng.normal()) * (1 - sub if k % 2 else 1)
+        puls[int(i)] += a
+        i += SR / f[int(i)] * (1 + jitter * rng.normal()); k += 1
+    puls = np.convolve(puls, np.exp(-np.arange(12) / 2.0))[:n]
+    hull = np.convolve(np.abs(puls), np.ones(int(SR / 900)) / int(SR / 900), 'same')
+    adem_ = norm(hp(ruis(n), 500)) * norm(hull + 1e-9)
+    bron = norm(puls) + adem * adem_
+    x = 0.35 * bron + sum(a * norm(reso_stabiel(bron, np.full(n, fr), q=q))
+                          for fr, a, q in zip(res, (1, 0.9, 0.7, 0.45), (2.5, 3, 3.5, 4)))
+    return vervorm(x, 2.0, 6300) * env(vol_pts, n)
+
+def terroraxe4(variant):
+    # A: één lange krijs "KRAAAAAH": scherpe aanzet omhoog, lang vasthouden, zakt en breekt aan het eind; B: drie krijsen
+    # na elkaar (seriema), de laatste het langst. Sprintstappen ervoor, stenen bijlsnavel erna; geen galm.
+    L = 2.2; out = leeg(L)
+    for t0 in (0.0, 0.09):
+        place(out, 0.35 * pootstap(), t0)
+    if variant == 'a':
+        k = ruwe_krijs(1.0, [(0, 700), (0.06, 1050), (0.2, 900), (0.6, 840), (0.85, 720), (1, 560)],
+                       [(0, 0), (0.02, 1), (0.6, 0.9), (0.85, 0.75), (1, 0)])
+        place(out, k, 0.16); te = 1.2
+    else:
+        t = 0.16
+        for Lk, a, b in ((0.3, 800, 1080), (0.28, 780, 1020), (0.75, 760, 1000)):
+            k = ruwe_krijs(Lk, [(0, a), (0.15, b), (0.6, b * 0.92), (1, a * 0.72)], [(0, 0), (0.03, 1), (0.7, 0.9), (1, 0)])
+            place(out, k, t); t += Lk + 0.06
+        te = t
+    place(out, 0.6 * snavelklak(700, 1.0), te)
+    return eind(out[:int((te + 0.3) * SR)], echo_d=0.05, g=0.06)
+
+SOORTEN4 = [('terroraxe_a', lambda: terroraxe4('a')), ('terroraxe_b', lambda: terroraxe4('b'))]
+
+# ======================= RONDE 4 (19 dec): Missingraph.-lijn =======================
+# Jordi tijdens r4: "je moet niet cries overnemen, je maakt een soort elektrisch vastslaande computer geluid voor
+# missingraph. en voor de evoluties breid je dat uit en maak je het meer virus achtiger, meer creepy, de hartaanval die
+# je krijgt wanneer je pc door een trojan wordt overgenomen".
+# Jordi over r2: "missingraph lijn klinkt nergens naar, nog steeds niet glitchy genoeg, te hoog"; over r3: "nee je moet niet
+# de cries overnemen". Nu: lager (grondtoon 150-330 Hz i.p.v. 500-900), de klank van de GB/GBA-geluidschip zelf
+# (blokgolfkanaal + ruiskanaal: een LFSR die in de korte 7-bit-stand metalig zoemt en in de lange stand sist) en
+# corruptie door de hele cry: om de 15-60 ms wordt een stukje herhaald, omgedraaid, verschoven, verkeerd afgespeeld, grof
+# gemaakt, weggelaten of verwisseld; eindigt zoals een game die vastloopt (het laatste stukje geluid blijft brommen).
+def lfsr_rij(kort):
+    bits = 7 if kort else 15
+    r = 1; out = []
+    for _ in range(2 ** bits - 1):
+        b = (r ^ (r >> 1)) & 1
+        r = (r >> 1) | (b << (bits - 1))
+        out.append(1.0 if r & 1 else -1.0)
+    return np.array(out)
+
+LF7, LF15 = lfsr_rij(True), lfsr_rij(False)
+
+def ruiskanaal(L, klok_pts, kort=True):
+    """GB-ruiskanaal: LFSR op een klok; kort = periodiek (metalige zoemtoon op klok/127), lang = sis."""
+    n = int(L * SR)
+    rij = LF7 if kort else LF15
+    idx = (np.cumsum(curve(klok_pts, n)) / SR).astype(int) % len(rij)
+    return norm(lowpass(rij[idx], 5500))
+
+def chipstem(L, pts, ruis_mix=0.6):
+    """Lage chipstem: blokgolf (12,5% puls) + het korte ruiskanaal op dezelfde toon (klok = 127 x f)."""
+    n = int(L * SR); f = curve(pts, n)
+    ph = phase(f)
+    x = norm(bl_sq(ph, f, kmax=20) + 0.6 * bl_saw(ph, f, kmax=20))
+    rk = ruiskanaal(L, [(t, v * 127) for t, v in pts], kort=True)
+    return norm(x + ruis_mix * rk)
+
+def corrumpeer(x, kans=0.75, lo=0.015, hi=0.06, sterk=1.0):
+    """Corruptie door de hele klank: stukjes van 15-60 ms krijgen een willekeurige ingreep."""
+    i = 0; uit = []
+    while i < len(x):
+        m = int(rng.uniform(lo, hi) * SR)
+        st = x[i:i + m].copy()
+        if len(st) < 16: uit.append(st); break
+        if rng.random() < kans:
+            op = rng.choice(['herhaal', 'omdraai', 'toon', 'grof', 'gat', 'wissel', 'lfsr'],
+                            p=[0.25, 0.12, 0.18, 0.15, 0.08, 0.12, 0.10])
+            if op == 'herhaal':
+                kort = st[:max(16, int(len(st) * rng.uniform(0.15, 0.5)))]
+                st = np.tile(kort, int(rng.integers(2, 6)))
+            elif op == 'omdraai':
+                st = st[::-1]
+            elif op == 'toon':
+                st = toonsprong(st, rng.choice([0.5, 0.67, 1.5, 2.0]))
+            elif op == 'grof':
+                st = crush(st, int(rng.integers(3, 5)), int(rng.integers(2, 4)))
+            elif op == 'gat':
+                st = np.zeros(len(st) // 2)
+            elif op == 'wissel':
+                j = int(rng.integers(0, max(1, len(x) - m))); st = x[j:j + m].copy()
+            elif op == 'lfsr':
+                st = 0.8 * ruiskanaal(len(st) / SR, [(0, rng.uniform(2000, 9000))] * 2, kort=rng.random() < 0.5)
+            st = st * sterk + (1 - sterk) * x[i:i + len(st)] if len(st) == m and sterk < 1 else st
+        st = st.copy(); r = min(6, len(st) // 2)
+        if r: st[:r] *= np.linspace(0, 1, r); st[-r:] *= np.linspace(1, 0, r)
+        uit.append(st)
+        i += m
+    return np.concatenate(uit)
+
+def vastloper(stuk, L):
+    """Game loopt vast: het laatste stukje geluid herhaalt eindeloos (brom op de herhaalsnelheid), hard afgekapt."""
+    n = int(L * SR)
+    return np.tile(stuk, n // len(stuk) + 1)[:n]
+
+def vonkboog(L, dichtheid=180, band=(1800, 5000)):
+    """Elektrische boog: dichte, onregelmatige knetter (losse ontladingen door een heldere band), in pakketjes."""
+    n = int(L * SR)
+    imp = np.zeros(n)
+    t = rng.exponential(1 / dichtheid, int(dichtheid * L * 2)).cumsum()
+    t = t[t < L - 0.002]
+    imp[(t * SR).astype(int)] = rng.uniform(0.3, 1, len(t)) * np.sign(rng.normal(size=len(t)))
+    x = hp(lowpass(np.convolve(imp, np.exp(-np.arange(20) / 3.0))[:n], band[1]), band[0])
+    pak = (norm(lowpass(ruis(n), 12)) > -0.3)
+    return norm(x) * pak
+
+def spanningsklap(L=0.12):
+    """Spanningspiek: harde klap met een vonk die omlaag zakt."""
+    n = int(L * SR); t = np.arange(n) / SR
+    f = 3200 * np.exp(-t / 0.03) + 200
+    return norm(np.sin(phase(f)) * np.exp(-t / 0.04) + 0.8 * burst(L, 800, 5000, 0.015))
+
+def computerklank(L, pts):
+    """Wat de computer net aan het doen was: lage chipstem met datagepiep erdoor (wordt bevroren)."""
+    n = int(L * SR)
+    return norm(chipstem(L, pts, 0.25) + 0.25 * fsk(L, [(0, 700), (1, 900)], baud=140))
+
+def vastslaan(stuk, L, pts=None, brom=0.35):
+    """Vastgeslagen: één stukje geluid blijft hangen (lus = brom op de herhaalsnelheid), met netbrom eronder en
+    knetterende vonken; pts = lusverkorting over de tijd (toonlijn van de brom: hoe korter, hoe hoger)."""
+    n = int(L * SR); uit = np.zeros(n); i = 0
+    while i < n:
+        fac = 1.0 if pts is None else float(curve(pts, n)[i])
+        m = max(24, int(len(stuk) * fac))
+        st = np.interp(np.linspace(0, len(stuk) - 1, m), np.arange(len(stuk)), stuk)
+        e = min(n, i + m); uit[i:e] = st[:e - i]; i = e
+    uit = crush(uit, 2, 5)
+    return norm(uit + brom * onder(hoogspanning(L, 100), uit, 1.0) + 0.18 * onder(vonkboog(L), uit, 1.0))
+
+def stroomweg(L=0.35):
+    """Stroom eraf: klik, de brom zakt weg en sterft."""
+    n = int(L * SR); t = np.arange(n) / SR
+    f = 100 * np.exp(-t / 0.12)
+    return norm(bl_sq(phase(f), f, kmax=15) * np.exp(-t / 0.1))
+
+def missingraph4():
+    # elektrisch vastslaande computer (Jordi): een vonk, de computer pruttelt even (lage chipstem "bwo-oo?" met
+    # datagepiep), dan slaat hij vast: dat stukje blijft brommend en knetterend hangen, hapert, de brom schiet even
+    # omhoog en zakt; hard afgekapt met een vonk
+    L = 1.3; out = leeg(L)
+    place(out, 0.7 * spanningsklap(), 0.0)
+    c = computerklank(0.32, [(0, 170), (0.5, 280), (1, 240)]) * env([(0, 0), (0.05, 1), (1, 1)], int(0.32 * SR))
+    place(out, corrumpeer(c, kans=0.5), 0.06)
+    stuk = c[-int(0.035 * SR):]
+    v = vastslaan(stuk, 0.75, [(0, 1.0), (0.3, 1.0), (0.4, 0.55), (0.55, 1.2), (1, 1.4)])
+    place(out, v * env([(0, 1), (0.92, 1), (1, 0)], len(v)), 0.38)
+    place(out, 0.8 * spanningsklap(0.1), 1.12)
+    return eind(out[:int(1.25 * SR)], echo_d=0.04, g=0.05)
+
+def keyboard(L, tempo=14):
+    """Toetsenbord dat vanzelf typt: droge klikjes, net onregelmatig."""
+    out = leeg(L); t = 0.0
+    while t < L - 0.03:
+        place(out, rng.uniform(0.5, 1) * norm(klik(rng.uniform(1700, 2600), 0.03, 0.004) + 0.5 * burst(0.03, 1500, 4500, 0.004)), t)
+        t += rng.exponential(1 / tempo) + 0.03
+    return out
+
+def dreun(L, pts):
+    """Onheilspellende lage dreun: twee lage zaagtonen die net niet gelijk lopen (zweving), langzaam zakkend."""
+    n = int(L * SR); f = curve(pts, n)
+    x = bl_saw(phase(f), f, kmax=30) + bl_saw(phase(f * 1.013), f * 1.013, kmax=30) + 0.6 * bl_saw(phase(f * 1.498), f * 1.498, kmax=20)
+    return norm(lowpass(x, 1200)) * env([(0, 0), (0.2, 1), (0.85, 1), (1, 0)], n)
+
+def errorlog4():
+    # zoals Missingraph.: vonk, computer pruttelt, slaat vast in de brommende lus; maar hij komt niet meer los: er
+    # neemt iets het over. De vastgeslagen brom gaat vanzelf bewegen en zakt omlaag tot een lage, gemene, haperende
+    # lach (de lus wordt telkens langer: "hhrr-hhrr-hhrr"), het toetsenbord typt vanzelf, een lage dreun komt op
+    L = 2.2; out = leeg(L)
+    place(out, 0.7 * spanningsklap(), 0.0)
+    c = computerklank(0.28, [(0, 160), (0.5, 250), (1, 220)]) * env([(0, 0), (0.05, 1), (1, 1)], int(0.28 * SR))
+    place(out, corrumpeer(c, kans=0.5), 0.06)
+    stuk = c[-int(0.035 * SR):]
+    place(out, vastslaan(stuk, 0.45), 0.34)
+    # de lus begint vanzelf te lachen: pakketjes lus die steeds langer (lager) worden, met stiltes ertussen
+    t = 0.8
+    for k, (Lp, fac) in enumerate(((0.13, 1.3), (0.13, 1.6), (0.14, 1.9), (0.15, 2.3), (0.3, 2.8))):
+        v = vastslaan(stuk, Lp, [(0, fac), (1, fac * 1.15)], brom=0.2)
+        place(out, v * env([(0, 0), (0.08, 1), (0.7, 0.8), (1, 0)], len(v)), t)
+        t += Lp + 0.04
+    place(out, 0.3 * keyboard(1.1), 0.85)
+    place(out, onder(dreun(1.3, [(0, 65), (1, 52)]), out[int(0.8 * SR):int(2.0 * SR)], 0.55), 0.8)
+    return eind(out[:int((t + 0.1) * SR)], echo_d=0.05, g=0.08)
+
+def ventilator(L, pts):
+    """Ventilator/processor die opgejaagd wordt: gierende toon die stijgt, met luchtgeruis."""
+    n = int(L * SR); f = curve(pts, n)
+    x = np.sin(phase(f)) + 0.4 * np.sin(phase(2 * f)) + 0.3 * norm(reso_stabiel(ruis(n), f * 0.5, q=3))
+    return norm(x) * env([(0, 0), (0.3, 1), (1, 1)], n)
+
+def malhydra4():
+    # de hartaanval van een trojan (Jordi): vonk, vastslaan zoals Missingraph.; dan neemt hij alles over: de ventilator
+    # jaagt op, de schijf ratelt, het toetsenbord typt vanzelf, overal springen foutvensters open (biepjes die zich
+    # vermenigvuldigen), en de vastgeslagen lus lacht in steeds meer kopieën tegelijk boven een lage dreun; dan zwelt
+    # alles aan en valt in één klap weg: stroom eraf, stilte
+    L = 4.0; out = leeg(L)
+    place(out, 0.8 * spanningsklap(), 0.0)
+    c = computerklank(0.26, [(0, 140), (0.5, 220), (1, 190)]) * env([(0, 0), (0.05, 1), (1, 1)], int(0.26 * SR))
+    place(out, corrumpeer(c, kans=0.5), 0.06)
+    stuk = c[-int(0.04 * SR):]
+    place(out, vastslaan(stuk, 0.5), 0.32)
+    t0 = 0.85
+    place(out, 0.35 * ventilator(2.2, [(0, 400), (1, 1500)]), t0)
+    place(out, 0.3 * kopratel(2.2, 70), t0 + 0.2)
+    place(out, 0.3 * keyboard(2.0, 18), t0 + 0.1)
+    # foutvensters: biepjes die zich verdubbelen
+    t = t0 + 0.3; d = 0.3
+    while t < t0 + 2.1:
+        place(out, 0.3 * pcspeaker(0.07, [(0, rng.choice([440, 523, 587, 659, 784]))] * 2), t)
+        t += d; d = max(0.035, d * 0.72)
+    # de lus lacht in kopieën
+    for k in range(7):
+        st = t0 + 0.25 + 0.27 * k
+        fac = rng.choice([1.6, 1.9, 2.3, 2.8, 3.4])
+        for j in range(1 + k // 2):
+            v = vastslaan(stuk, 0.14, [(0, fac * (1 + 0.2 * j)), (1, fac * (1.15 + 0.2 * j))], brom=0.15)
+            place(out, (0.6 / np.sqrt(1 + k // 2)) * v * env([(0, 0), (0.08, 1), (0.7, 0.8), (1, 0)], len(v)), st + 0.05 * j)
+    deel = out[int(t0 * SR):int((t0 + 2.2) * SR)]
+    place(out, onder(dreun(2.3, [(0, 60), (1, 45)]), deel, 0.6), t0)
+    eind_t = t0 + 2.25
+    out[int(eind_t * SR):] = 0
+    place(out, spanningsklap(0.1), eind_t)
+    place(out, 0.6 * stroomweg(), eind_t + 0.02)
+    out = out * env([(0, 1), (eind_t / L - 0.05, 1), (eind_t / L, 1), (1, 1)], len(out))
+    return eind(out[:int((eind_t + 0.45) * SR)], echo_d=0.06, g=0.08)
+
+SOORTEN4 = SOORTEN4 + [('missingraph', missingraph4), ('errorlog', errorlog4), ('malhydra', malhydra4)]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3}.get(outdir.rstrip('/')[-2:], SOORTEN):
+    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4}.get(outdir.rstrip('/')[-2:], SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         e = np.convolve(x ** 2, np.ones(int(0.02 * SR)), 'valid')

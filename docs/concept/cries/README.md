@@ -444,6 +444,14 @@ Jordi over r2 (letterlijk): "zelfde issues, missingraph lijn klinkt nergens naar
 
 Ronde 3 (`batch9/r3/`, `terroraxe3()`, niet beluisterd): alleen Terroraxe, op de manier van Harpiary r5-A (goedgekeurd): de krijs van de cry die Jordi noemde zelf als basis, iets lager, ingekort tot 0,95 s, droog (geen legendary-galm), licht vervormd; twee sprintstappen ervoor, stenen bijlsnavel erna, 1,6 s. A = Moltres (2 halve tonen lager), B = Ho-Oh (3 halve tonen lager). Missingraph.-lijn: twee rondes dezelfde kritiek, dus eerst per soort een referentie aan Jordi gevraagd (`docs/lessen/CRIES.md`).
 
+Jordi over r3 (letterlijk): "nee je moet niet de cries overnemen...." / "en nee die richtingen heb ik niet voor missingraph, je moet niet cries overnemen, je maakt een soort elektrisch vastslaande computer geluid voor missingraph. en voor de evoluties breid je dat uit en maak je het meer virus achtiger, meer creepy, de hartaanval die je krijgt wanneer je pc door een trojan wordt overgenomen".
+
+Ronde 4 (`batch9/r4/`, `*4()` in `fu_cries_batch9.py`, eigen synthese, niets overgenomen, niet beluisterd):
+- Missingraph.: vonk, de computer pruttelt even (lage chipstem "bwo-oo?" 170–280 Hz met datagepiep), slaat vast: dat stukje blijft brommend en knetterend hangen (lus + netbrom + vonkboog), hapert, schiet even omhoog en zakt, afgekapt met een vonk, 1,3 s.
+- Errorlog: slaat vast zoals Missingraph., maar komt niet meer los: de vastgeslagen brom gaat vanzelf bewegen en zakt tot een lage haperende lach, het toetsenbord typt vanzelf, een lage dreun komt op, 2,1 s.
+- Malhydra: vonk, vastslaan, dan neemt hij alles over: ventilator jaagt op, schijf ratelt, toetsenbord typt vanzelf, foutvensters springen open (biepjes die zich vermenigvuldigen), de vastgeslagen lus lacht in steeds meer kopieën boven een lage dreun; alles valt in één klap weg (stroom eraf), 3,7 s.
+- Terroraxe: eigen ruwe krijs (`ruwe_krijs()`), even ruw als Moltres/Ho-Oh (gemeten vlakheid 0,46 tegen 0,20 in r1/r2), energie tot 6,3 kHz. A: één lange krijs, 1,6 s; B: drie krijsen (seriema), de laatste het langst, 2,1 s. Beide met sprintstappen en stenen bijlsnavel.
+
 Jordi over r2 (letterlijk): "stellet lijn beter, maar het is nog iets te zwakjes, net niet episch genoeg. Dit zijn draken die op extreme snelheden door de kosmos vliegen. Capykart klinkt nergens naar, totaal nog niet wat ik vroeg, je hoort totaal niet dat die als een kart wegrijdt. Huacasa iets meer andesfluitjes nog. Klinkt een impala echt zo zwaar?" (Claude: nee, een impala weegt ±50 kg; r2 was te zwaar.)
 
 Ronde 3 (`batch8/r3/`, `*3()` in `fu_cries_batch8.py`; Capybarrel, Kudoro = r2 en Hornlet = r1 erbij gekopieerd; niet beluisterd):

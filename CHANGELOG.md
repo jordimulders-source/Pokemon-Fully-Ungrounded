@@ -5488,3 +5488,13 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v0.0.1208] - Cries Evolutions of existing Pokémon: tien af, ronde 5 voor de laatste vier (19 dec)
 - Jordi over r4: "de rest is goed" → `docs/concept/cries/evos/af/`: Hitmongroove, Krassault, Dundragoon, Solclipse, Batango (r4), Skinguin, Alphyena, Volugo (r3), Sunova (r2), Lunacrim (r1). Nog niet in de ROM.
 - Ronde 5 (`evos/r5/`, `tools/grounded/fu_cries_evos5.py`): Krickestro zonder Kricketune zelf, zijn gemeten noten nagespeeld door strijkers en blazers (x1,3); Shuppetto met een veel enger einde (harde afbreuk, achterstevoren aanzwellen, valse drieklank die de diepte in zakt, fluisterlach); Bibuilder bouwt door tot het einde; Ledinaut zonder geratel (fout in `rek()` gerepareerd: gaatjes tussen frames bij sterk uitrekken). Lessen in `docs/lessen/CRIES.md`. Niet beluisterd.
+
+### [v0.0.1209] - Cries batch 5, ronde 1: Globsnail t/m Blobble (19 dec)
+- Jordi: "Tijd voor de volgende groep cries". Volgende drie lijnen in NAMEN.md: Globsnail, Clionice, Cryomet, Chiselcub, Mosaguar, Gumfish, Blobble in `docs/concept/cries/batch5/r1/` (script `tools/grounded/fu_cries_batch5.py`; per lijn een motief uit het echte geluid: zingend ijs, jaguar-zaagroep, winegum-boing; beschrijving in `docs/concept/cries/README.md`). Luisterpagina: https://claude.ai/artifact/5H8sVGemM9UkGPPAv1HsoE. Nog niet in de ROM.
+
+### [v0.0.1210] - Cries Evolutions of existing Pokémon: Shuppetto en Bibuilder af, ronde 6 voor Krickestro en Ledinaut (19 dec)
+- Jordi over r5: "Krickestro hoor je nog steeds amper een orchestra erin, alsof er geluiden wegvallen? Ledinaut is echt een teringbende, daar moet je opnieuw beginnen, andere 2 goed". Shuppetto en Bibuilder (r5) naar `docs/concept/cries/evos/af/` (twaalf van de veertien af).
+- Ronde 6 (`docs/concept/cries/evos/r6/`, `tools/grounded/fu_cries_evos6.py`): een sampler met de echte sc88pro-orkestsamples van de game (strijkers, trompet, hoorn, tuba, fluit, hobo, pizzicato, pauk, bekken, klokkenspel, buisklok) in plaats van zelfgebouwde synthklanken.
+  - Krickestro: Kricketunes noten nagespeeld door fluit, hobo, pizzicato en strijkers, hoorns en tuba eronder, whoop op strijkers en trompetten, slot C groot tutti (4,2 s).
+  - Ledinaut: helemaal opnieuw; Ledians motief drie keer groeiend met het orkest mee, heroïsch kosmisch slotakkoord (3,7 s).
+- Luisterpagina bijgewerkt; les in `docs/lessen/CRIES.md`. Nog niet in de ROM.

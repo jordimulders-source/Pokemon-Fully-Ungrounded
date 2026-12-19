@@ -309,12 +309,60 @@ def mamallpa2():
 
 SOORTEN2 = [('yakuray', yakuray2), ('mamallpa', mamallpa2)]
 
+# ======================= ronde 3: alleen Yakuray =======================
+# Jordi: "ik vind yakuray nog erg zwakjes klinken [...] Yakuray klinkt meer als een soort van bubbel pokemon,
+# niet als een enorme legendarische spookhydra". Dus: geen bellen, geen holle wiebeltoon; laag, zwaar, monsterlijk.
+
+def zware_sis(L, band, ratel=0.0):
+    """Sis van een reuzenslang: hoge sisband + lage luchtstroom eronder (lijf), harde aanzet."""
+    n = int(L * SR); t = np.arange(n) / SR
+    x = reso_stabiel(rng.normal(0, 1, n), curve(band, n), q=1.2) + 0.6 * norm(lowpass(rng.normal(0, 1, n), 400))
+    if ratel:
+        x *= 0.55 + 0.45 * np.sign(np.sin(2 * np.pi * ratel * t))
+    return norm(x) * env([(0, 0), (0.04, 1), (0.75, 0.85), (1, 0)], n)
+
+def hydrabrul(L, pts, rasp=38, spook_mult=4.0):
+    """Eén kop brult: lage zaag + blok, raspende AM, flinke vervorming, bandfilter dat opengaat;
+    erboven een zachte, jankende spooktoon (Ghost) die met de brul meebuigt."""
+    n = int(L * SR); t = np.arange(n) / SR
+    f = curve(pts, n)
+    x = saw(phase(f)) + 0.7 * np.sign(np.sin(phase(f * 0.5 * 1.004))) + 0.5 * saw(phase(f * 1.007))
+    x *= 0.6 + 0.4 * np.sin(2 * np.pi * rasp * t)
+    x = reso_stabiel(x, curve([(0, 500), (0.25, 1400), (0.7, 1100), (1, 500)], n), q=1.4) + 0.6 * lowpass(x, 600)
+    x = np.tanh(2.2 * norm(x))
+    spook = np.sin(phase(f * spook_mult * (1 + 0.012 * np.sin(2 * np.pi * 5.5 * t))))
+    spook = spook * env([(0, 0), (0.3, 1), (1, 0.6)], n)
+    return norm(norm(x) + 0.22 * spook) * env([(0, 0), (0.08, 1), (0.75, 0.9), (1, 0)], n)
+
+def golf(L):
+    """Water: diepe aanrollende golf (lage ruis die opzwelt en breekt), geen bellen."""
+    n = int(L * SR)
+    x = reso_stabiel(rng.normal(0, 1, n), curve([(0, 200), (0.6, 700), (1, 250)], n), q=0.8)
+    return norm(x) * env([(0, 0), (0.6, 1), (1, 0)], n)
+
+def yakuray3():
+    # kop 1 sist en brult (laag, ratelende sis), kop 2 sist en brult (hoger, gladde sis), dan beide samen:
+    # twee sissen, twee brullen die uit elkaar trekken (één omhoog, één omlaag), onderwereld-galm
+    L = 3.0; out = np.zeros(int(L * SR))
+    place(out, 0.45 * zware_sis(0.4, [(0, 2000), (1, 2500)], ratel=26), 0.00)
+    place(out, 1.0 * hydrabrul(0.5, [(0, 120), (0.3, 150), (1, 110)], rasp=36), 0.28)
+    place(out, 0.45 * zware_sis(0.4, [(0, 3400), (1, 4000)]), 0.78)
+    place(out, 1.0 * hydrabrul(0.5, [(0, 160), (0.3, 190), (1, 145)], rasp=44, spook_mult=3.0), 1.06)
+    place(out, 0.3 * zware_sis(0.9, [(0, 2100), (1, 2700)], ratel=26), 1.55)
+    place(out, 0.3 * zware_sis(0.9, [(0, 3500), (1, 4100)]), 1.55)
+    place(out, 1.0 * hydrabrul(1.25, [(0, 130), (0.3, 165), (1, 190)], rasp=36), 1.62)
+    place(out, 1.0 * hydrabrul(1.25, [(0, 150), (0.3, 130), (1, 95)], rasp=44, spook_mult=3.0), 1.65)
+    laag = np.zeros(len(out)); place(laag, golf(1.6), 1.3)
+    return eind(norm(out) + 0.2 * laag, echo_d=0.17, g=0.38)
+
+SOORTEN3 = [('yakuray', yakuray3)]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in {'r2': SOORTEN2}.get(outdir.rstrip('/')[-2:], SOORTEN):
+    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3}.get(outdir.rstrip('/')[-2:], SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         print(f'{naam}: {len(x) / SR:.2f} s')
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/legendaries/r2')
+    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/legendaries/r3')

@@ -23,6 +23,7 @@ Bron en voorbeeld: Gnome-lijn (18 dec), `docs/concept/cries/README.md` (alle ron
 
 - **Eén melodiesjabloon voor een batch:** batch 2 r1 (18 dec) had verschillende klankbronnen, maar zes van de acht volgden kort-kort-LANG omhoog. Jordi: "ze maken bijna allemaal dezelfde melodie?". Per soort ook een eigen ritme en toonverloop (één doorlopende kreet, dalend, eerst lang dan kort, ratel...); vergelijk de ritmes van de hele batch vóór je ze laat horen.
 
+- **Holle sinus/driehoek met wiebel = bubbel:** Yakuray r2 (spookkoppen als theremin-toon + bellen) klonk "zwakjes", "meer als een soort van bubbel pokemon, niet als een enorme legendarische spookhydra". Groot/legendary = lage, vervormde, raspende bron die voorop staat; sissen en lagen ondergeschikt (meet het rms-verschil).
 - **Schone sinus/FM-fluit = vogel:** Cuyby/Cuychu r2 (cavia-wheek als fluit) klonken "teveel als vogels". Zoogdier-piep: zaag met ruwe ondertoon, vaste nasale resonantie, haperingen (`piep_knaag()` in `fu_cries_batch2.py`).
 
 - **Maat van de cry past bij de rol:** Cuyby r3 was "wat té voor een early route knaagdier". Vroege, kleine soorten: kort, klein toonbereik, weinig ruwheid; groots/ruw pas bij evoluties en legendaries.

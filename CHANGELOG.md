@@ -5424,5 +5424,13 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v0.0.1189] - Cries legendaries, ronde 2: Yakuray en Mamallpa (19 dec)
 - Jordi: "yakuray mag meer hissend nog, en dan dubbel, dat je echt duidelijk hoort dat die twee koppen heeft, vind m wat zwakjes, mamallpa is wel grappig want klinkt bijna als een soort console start up, maar mag nog iets meer almighty klinken". `docs/concept/cries/legendaries/r2/`: Yakuray twee koppen na elkaar en dan samen, elk met eigen sis; Mamallpa inslag + koperakkoord + diepe tempelklokken. Details in `docs/concept/cries/README.md`.
 
-### [v0.0.1190] - Cries batch 3, ronde 1 (19 dec)
+### [v0.0.1190] - Cries legendaries: vijf goedgekeurd, Yakuray ronde 3 (19 dec)
+- Jordi: "ik vind yakuray nog erg zwakjes klinken, de rest is goed. Yakuray klinkt meer als een soort van bubbel pokemon, niet als een enorme legendarische spookhydra". `docs/concept/cries/legendaries/af/`: Regiaqua, Regicosmo, Kunturay, Pumakay (r1), Mamallpa (r2); nog niet in de ROM. `legendaries/r3/yakuray.wav`: twee brullende koppen i.p.v. holle toon en bellen. Les in `docs/lessen/CRIES.md`.
+
+### [v0.0.1191] - Realm Trio-thema: schets 6 met de melodie-aanpak (19 dec)
+- Jordi: "Pas deze aanpak ook toe op het Realm Trio-thema". Volgens `docs/lessen/MUZIEK_MELODIE.md`: intro ongewijzigd, daarna noten (geen gesampelde band meer) met per deel een andere melodiedrager (hoorn + strijkers → twin-gitaar → zampoña's + koor → laatste refrein een octaaf hoger), gitaren als motor, melodie trager. `fu_themes.py trio`, song 617, master -V092. Preview `fu_vs_trio_v6.mp3`.
+- `melodie_check.py` telt PSG-ruis (shaker, wind) niet meer als melodie.
+- De bandsamples van v5 (programma's 100–105, `fu_trio_mix_*`) zitten nog in de instrumentenset maar worden niet meer gebruikt; opruimen als Jordi v6 kiest.
+
+### [v0.0.1192] - Cries batch 3, ronde 1 (19 dec)
 - Jordi: "tijd voor de volgende batch cries". Volgende acht in NAMEN.md na batch 2: Hummlet, Soulibri, Picapau, Picaraio, Pupoodle, Purrpillar, Lanymph, Bootoo in `docs/concept/cries/batch3/r1/` (script `tools/grounded/fu_cries_batch3.py`; elk een eigen klankbron en eigen ritme; beschrijving in `docs/concept/cries/README.md`). Nieuw: bandbegrensde oscillatoren tegen teruggevouwen gesis (les in `docs/lessen/CRIES.md`). Luisterpagina: https://claude.ai/artifact/RfQd5MsFYE5HD1E6wXwuCc. Nog niet in de ROM.

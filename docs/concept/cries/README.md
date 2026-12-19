@@ -219,6 +219,18 @@ Ronde 3 (`batch6/r3/`, alleen Wagogogon, Hexpress, Axolaunch, Pyrowyrm, Rowmate;
 - Pyrowyrm: r2 luider (compressie; gemiddelde luidheid ±75% hoger bij dezelfde piek).
 - Rowmate: r2 op 70% volume.
 
+Jordi over r3: "Vuurwerk duo is af. Rowmate hoor je nu de eerste poging niet meer in, die was goed, maar moest gecombineerd worden met roeien door een stroom heen. Wagogogon en Hexpress wil ik dat je even stopt en mij eerst gaat laten horen wat je denkt dat roestige wielen die driften over een roestig spoor heen klinken"
+
+**Af:** Axolaunch en Pyrowyrm (r3) in `batch6/af/`. Nog niet in de ROM.
+
+Ronde 4 (`batch6/r4/`, alleen Rowmate): r1 ongewijzigd en voorop; eronder de stroming (zachter dan in r2) en bij elke peddelslag een zuigende sleep door het zware water, 1,9 s.
+
+Geluidsproef roestig driften (`batch6/drift_proef/`, géén cry, geen geest; Wagogogon en Hexpress liggen stil tot Jordi kiest). Elk 2,0 s: roestige wielen rollen over de naden, 1,2 s driften, weer rollen.
+- A `drift_a_flensgil`: wielflens-gil (tram in een krappe bocht): een paar vaste hoge tonen die verspringen en fladderen, roestgrind eronder.
+- B `drift_b_schuren`: geen toon, roestig ijzer dat dwars over het spoor schuurt, met vonkjes; de schuurtoon zakt.
+- C `drift_c_krakende_assen`: piepende, krakende roestige assen (stick-slip, als een piepende deur) die versnellen, lichte flens-gil erboven.
+- D `drift_d_alles`: A, B en C samen.
+
 Jordi over r1 (letterlijk): "Globsnail moet veel meer als een ijsslak klinken, kruipend, beetje slimy, met sneeuvlok geluiden en clionice trekt dat door. Cryomet is erg goed, maar mag iets desastreuzer klinken. Chiselcub en Mosaguar slaan nergens op. Chiselcub moet echt klinken alsof zijn cry ook gechiseld wordt. Mosaguar is veel te twinkly, moet wat meer klinken alsof mozaiek klakt terwijl die loopt. Blobfish gemiste kans, die moet echt als een ultieme splashende chagrijinige pudding klinken die op de grond landt min of meer" (Gumfish geen opmerking; "Blobfish" opgevat als Blobble, de pudding).
 
 Ronde 2 (`batch5/r2/`, Gumfish = r1 erbij gekopieerd):

@@ -33,6 +33,9 @@ Bron en voorbeeld: Gnome-lijn (18 dec), `docs/concept/cries/README.md` (alle ron
 
 - **Remix van de voorganger = de echte cry als basis (Jordi, 19 dec):** bij evoluties van bestaande soorten vroeg Jordi zelf om remixen: "Pak het geluid erbij van Kricketune en remix die echt orchestraal". Dit is de uitzondering op "niet knippen" (die gold voor de stem van nieuwe soorten, Gnome-lijn). Gereedschap in `fu_cries_evos3.py`: `laad()` (naar 13379 Hz), `rek()` (phase vocoder), `tape()`, `toon()`, `melodie()` (gemeten lijn) en `volume()`, zodat orkest/koper/grom precies de voorganger volgen. Alleen motief volgen met eigen klanken (evos r2) was niet genoeg.
 
+- **Phase vocoder: synthese-hop < venster** (evos r4, 19 dec): `rek()` met factor 5 en hop 128 bij venster 512 liet gaatjes tussen de frames ("heel laag geratel", Jordi over Ledinaut). `rek()` verkleint de hop nu zelf; controleer bij sterk rekken altijd het volumeverloop op een regelmatig aan/uit-patroon.
+- **Orkest: het origineel eronder overstemt het** (Krickestro r3/r4: "ik hoor nog steeds geen blazers en strijkers"). Werkte beter (r5, nog niet beoordeeld): de noten van de voorganger meten en ze met de instrumenten zelf naspelen, zonder het origineel; elke noot een eigen streek/aanblaas, koper met een filter dat opengaat met de aanblaas.
+
 - **Maat van de cry past bij de rol:** Cuyby r3 was "wat té voor een early route knaagdier". Vroege, kleine soorten: kort, klein toonbereik, weinig ruwheid; groots/ruw pas bij evoluties en legendaries.
 
 ## Werkwijze

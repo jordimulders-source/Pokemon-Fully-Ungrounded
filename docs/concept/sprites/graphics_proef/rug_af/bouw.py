@@ -6,7 +6,9 @@ from PIL import Image
 from scipy import ndimage
 SP='../../'
 NAMEN=open('../../../NAMEN.md').read()
-KNIP={'purrpillar':46}   # Jordi: "degene waar het meest is geknipt" -> bovenste 46 rijen
+KNIP={'purrpillar':46,'bootoo':46,'pitaleap':38,'pyrowyrm':46,'blasphlamous':41}   # Jordi: purrpillar "degene waar het meest is geknipt"; 19 dec middag: bootoo 46, pitaleap 38, pyrowyrm 46; blasphlamous halverwege de staartvlam (vlam y 39-48 in nat, knip na y 44)
+GEEN_GATEN={'globsnail'}   # ingesloten zuiver wit is hier lijf (glimlicht in de bol), geen gat
+WIT={}   # achtergrond = zuiver wit (min > 251); lijfwit van Gemini is gebroken wit (236-250). Was 225: wit van het lijf viel weg (19 dec)
 SOORTEN=sys_args=None
 import sys
 soorten=sys.argv[1:] or sorted(f[:-4] for f in __import__('os').listdir('nat'))
@@ -17,12 +19,12 @@ for s in soorten:
     pal=fr.getpalette()[:48]; front=np.array(fr)
     used=sorted(set(np.unique(front))-{0})
     a=np.array(Image.open('nat/%s.png'%s).convert('RGB')).astype(int)
-    wit=a.min(2)>225
+    wit=a.min(2)>WIT.get(s,251)
     # achtergrond = wit dat de rand raakt + ingesloten witte gaten groter dan 8 px (tussen poten e.d.)
     lab,n=ndimage.label(wit); bg=np.zeros_like(wit)
     for k in range(1,n+1):
         m=lab==k; ys,xs=np.where(m)
-        if ys.min()==0 or xs.min()==0 or ys.max()==a.shape[0]-1 or xs.max()==a.shape[1]-1 or m.sum()>8: bg|=m
+        if ys.min()==0 or xs.min()==0 or ys.max()==a.shape[0]-1 or xs.max()==a.shape[1]-1 or (m.sum()>8 and s not in GEEN_GATEN): bg|=m
     P=np.array(pal).reshape(-1,3)[used]
     idx=np.array(used)[((a[:,:,None,:]-P[None,None])**2).sum(3).argmin(2)]; idx[bg]=0
     # losse snippers (< 6 px) weg

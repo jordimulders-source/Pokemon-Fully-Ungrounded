@@ -102,11 +102,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a long brown gourd lying on its side like a boat, with a metal rim full of green herbs at its left end, and a small angry creature made of green leafy herbs sitting in it at the right, rowing with two long metal straws as oars (one straw ends in a small oval spoon-like filter end), with a little blue water splash at the right; we see the back of the gourd boat, the green herb creature from behind and the two metal oars.
+Body plan (keep it): EVERYTHING is turned away from the viewer, the boat AND the creature in it both face the upper right. A long brown gourd lying on its side like a boat; its narrow end with a small snout-like tip and a dark nostril points to the right; a round dark-green spot on the side of the gourd; a metal rim full of green herbs sits on top of the gourd near the snout; a small creature made of green leafy herbs sits in the wide opening at the left (rear) end of the gourd, also facing right toward the snout, so we see the back of its leafy head and its leafy back, with its head turned just enough that one angry eye is visible at the right side. It holds two long thin metal straws in its two leafy hands: one straw stands upright between the creature and the herb rim and curves over at the top; the other runs diagonally down along the side of the gourd into the water and ends in a small oval spoon-like filter; a little blue water splash at the rear of the gourd.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; a wooden boat or canoe; a person or a human face; wooden paddles with wide blades; the herb rim missing.
+AVOID: the creature turned toward the viewer or its face seen from the front; the creature sitting at the snout end; the boat pointing left; a small creature with empty space around it; a wooden boat or canoe; a person or a human face; wooden paddles with wide blades; the herb rim missing.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -162,11 +162,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a robotic mosquito with a dark grey and purple body with yellow marks at the joints, a head with a black visor with angry glowing purple eyes, a long thin needle nose, two pairs of large grey wings with yellow edges and long thin legs; we see the segmented back, all four wings and the long legs; the head is turned in profile at the right side so the purple visor and the long needle are visible.
+Body plan (keep it): a robotic mosquito with a dark grey and purple body with yellow marks at the joints, a head with a black visor with angry glowing purple eyes, a long thin needle nose that starts at the bottom of the face, below the visor, and points forward and down, two pairs of large grey wings with yellow edges that all rise up and back from the top of the body, close together, toward the upper left, and long thin legs; we see the segmented back, all four wings and the long legs; the head is turned in profile at the right side so the purple visor and the long needle below it are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; real insect eyes; a mouth; short legs; wings without yellow edges.
+AVOID: a small creature with empty space around it; the needle above the eyes or on top of the head; wings spread out to both sides like a cross; real insect eyes; a mouth; short legs; wings without yellow edges.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

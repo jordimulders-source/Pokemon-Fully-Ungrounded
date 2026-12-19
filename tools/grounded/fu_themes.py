@@ -802,11 +802,12 @@ def fourth_below(text):
 def trio():
     bpm = 160
     a = Arr('vs_trio', bpm, [
-        ('mixl', 100, 120, 0, 'ds'), ('mixr', 103, 120, 127, 'ds'), ('lead', 29, 104, 50, 'ds'), ('zamp', 75, 100, 34, 'ds'),
+        ('horn', 60, 100, 52, 'ds'), ('str', 48, 90, 80, 'ds'), ('koor', 52, 88, 64, 'ds'), ('lead2', 30, 90, 84, 'ds'),
+        ('lead', 29, 104, 50, 'ds'), ('zamp', 75, 100, 34, 'ds'),
         ('zamp2', 75, 96, 94, 'ds'), ('strum', 26, 84, 52, 'ds'), ('rl', 31, 90, 40, 'ds'), ('bass', 33, 108, 64, 'ds'),
         ('kick', 127, 100, 64, 'drum'), ('snare', 127, 96, 64, 'drum'), ('bombo', 127, 110, 58, 'drum'),
         ('crash', 127, 80, 64, 'drum'), ('chaj', 122, 46, 80, 'psg'), ('wind', 123, 44, 64, 'psg')])
-    I, H, H2, END = 0, 8, 16, 20
+    I, H = 0, 8
 
     def chords_of(spec):
         return [(spec, 0, 16)] if isinstance(spec, str) else [(spec[0], 0, 8), (spec[1], 8, 8)]
@@ -853,18 +854,132 @@ def trio():
     drums(a, 'snare', I + 7, [(k, 64 + k * 6) for k in range(8, 16)], ROCK_SNARE)
     drums(a, 'bombo', I + 7, [(8, 110), (10, 112), (12, 116), (14, 120)], BOMBO, ln=2)
     a.line('lead', I + 7, 'r:8 D5:1 B4:1 A4:1 G4:1 E4:1 D4:1 E4:1 G4:1', vel=110)
-    # ---- v5 (Jordi over v4: "Het blijft wel nog steeds 1 toon die de hoofdmoot voert [...] het is geen rock, het is
-    #      geen metal [...] Kijk het kan ook zo zijn dat we de conclusie moeten trekken dat het vetter wordt als we gaan
-    #      samplen, zoals we eerder deden met area zero [...] Het tempo was niet per se het issue, vind ik nu iets aan de
-    #      lage kant."): intro (maat 0-7) blijft noten; vanaf maat 8 de gesampelde band uit trio_mix.py (172 bpm,
-    #      3 stukken van 4 maten, links = programma 100-102, rechts = 103-105). v4 staat in git. ----
+    # ---- v6 (19 dec), Jordi: "Pas deze aanpak ook toe op het Realm Trio-thema" (docs/lessen/MUZIEK_MELODIE.md, de
+    #      aanpak van Mamallpa v4). Intro (maat 0-7) ongewijzigd. Daarna geen gesampelde band meer (v5 staat in git:
+    #      kwaliteit "zakt compleet weg", muziek "super generiek") maar noten, met per deel een andere melodiedrager.
+    #      De gitaren zijn de hoofdmoot als motor (palm-mute-ostinato) en dragen de melodie in B; laatste refrein een
+    #      octaaf hoger (Jordi). Vorm (172 bpm): A hoorn + strijkers | B twin-gitaar in tertsen | C zampoña's (sikuri),
+    #      koor | A' refrein octaaf hoger: koor + strijkers + hoorn, gitaren in harmonie eronder | loop naar A. ----
     a.tempo_changes = [(H, 172)]
-    for k in range(3):
-        a.n('mixl', H + 4 * k, 0, 64, 60, 127)
-        a.n('mixr', H + 4 * k, 0, 64, 60, 127)
-        a.extra['mixl'].append(((H + 4 * k) * BAR, mido.Message('program_change', program=100 + k)))
-        a.extra['mixr'].append(((H + 4 * k) * BAR, mido.Message('program_change', program=103 + k)))
-    a.build(H, END, ['mixl', 'mixr', 'lead', 'kick', 'snare', 'bombo', 'bass', 'strum', 'crash', 'zamp', 'zamp2', 'rl'])
+    A, B, C, A2 = H, H + 8, H + 16, H + 24
+    END = A2 + 8
+
+    def slow(text):
+        """De hook vertraagd: per tel de eerste noot, gelijke opeenvolgende noten samengevoegd (melodie traag)."""
+        ev, pos = [], 0
+        for tok in text.split():
+            nm, d = tok.split(':')
+            if pos % 4 == 0 and nm != 'r':
+                ev.append([nm, 4])
+            elif ev and pos % 4 == 0:
+                ev[-1][1] += 4
+            pos += float(d)
+        out = []
+        for nm, d in ev:
+            if out and out[-1][0] == nm:
+                out[-1][1] += d
+            else:
+                out.append([nm, d])
+        tot = sum(d for _, d in out)
+        if tot < 16:
+            out[-1][1] += 16 - tot
+        return ' '.join('%s:%d' % (nm, d) for nm, d in out)
+
+    TR_B = ['B5:6 A5:2 G5:8', 'A5:4 B5:4 D6:8', 'E6:6 D6:2 B5:4 A5:4', 'B5:12 r:4',
+            'G5:6 A5:2 B5:8', 'C6:4 B5:4 A5:8', 'G5:4 A5:4 B5:4 D6:4', 'E6:12 r:4']
+    TR_B_CH = ['G', 'D', 'C', 'Em', 'C', 'Am', ('G', 'D'), 'Em']
+    TR_C = ['E5:4 G5:2 A5:2 B5:8', 'A5:4 G5:2 E5:2 D5:8', 'E5:4 G5:2 A5:2 B5:4 D6:4', 'E6:12 r:4',
+            'D6:4 B5:2 A5:2 G5:8', 'A5:4 G5:2 E5:2 D5:8', 'E5:4 D5:2 B4:2 D5:4 G5:4', 'E5:12 r:4']
+    TR_C_CH = ['Em', 'D', 'G', 'Em', 'G', 'D', 'C', ('D', 'D')]
+
+    def lead_line(part, b, text, vel, shift=0):
+        for pos, d, n in [(x[0], x[1], x[2]) for x in parse_line(text)]:
+            a.n(part, b, pos, d * 0.95 if d >= 2 else 0.85, n + shift, vel + (6 if pos % 4 == 0 else 0))
+
+    def parse_line(text):
+        pos, out = 0.0, []
+        for tok in text.split():
+            nm, d = tok.split(':')
+            d = float(d)
+            if nm != 'r':
+                out.append((pos, d, p(nm)))
+            pos += d
+        return out
+
+    def third_below(n):
+        """Diatonische terts onder (E-mineur): voor de twin-gitaar."""
+        scale = [4, 6, 7, 9, 11, 0, 2]
+        pc = n % 12
+        k = scale.index(pc) if pc in scale else 0
+        low = scale[(k - 2) % 7]
+        return n - ((pc - low) % 12)
+
+    def ostinato(b, spec, vel=76, lo=57):
+        """Zampoña-hoquetus als begeleiding in 16en (zamp/zamp2 om en om), onder de melodie."""
+        for ch, s0, ln in chords_of(spec):
+            t = sorted(place(x, lo) for x in CHORD[ch][1][:3])
+            t += [t[0] + 12]
+            for k in range(ln):
+                a.n('zamp' if k % 2 == 0 else 'zamp2', b, s0 + k, 0.8, t[[0, 2, 1, 2, 3, 2, 1, 2][k % 8]],
+                    vel + (10 if k % 4 in (0, 3) else 0))
+
+    def metal(b, spec, half=False):
+        """Motor: ritmegitaar palm-mute in 8en (16en op tel 4), bas mee, rock-drums + bombo legüero."""
+        for ch, s0, ln in chords_of(spec):
+            root = place(CHORD[ch][0], 40)
+            for k in range(0, ln, 2):
+                v = 108 if k % 4 == 0 else 92
+                a.n('rl', b, s0 + k, 0.7, root, v)
+                if (s0 + k) % 16 in (12, 14):
+                    a.n('rl', b, s0 + k + 1, 0.6, root, 86)
+                a.n('bass', b, s0 + k, 1.6, place(CHORD[ch][0], 28), 110 if k % 4 == 0 else 96)
+        if half:
+            drums(a, 'kick', b, [(0, 112), (8, 104)], ROCK_KICK)
+            drums(a, 'snare', b, [(8, 108)], ROCK_SNARE)
+        else:
+            drums(a, 'kick', b, [(0, 112), (3, 96), (6, 100), (8, 108), (11, 96), (14, 100)], ROCK_KICK)
+            drums(a, 'snare', b, [(4, 112), (12, 112)], ROCK_SNARE)
+        drums(a, 'bombo', b, [(0, 110), (8, 104)], BOMBO, ln=2.5)
+        for k in range(8):
+            a.n('chaj', b, k * 2 + 1, 0.5, 88, 56)
+
+    for i in range(8):
+        # A: melodie hoorn + strijkers (unisono, traag); zampoña-hoquetus eronder; gitaren als motor
+        m = slow(TR_HOOK[i])
+        lead_line('horn', A + i, m, 100, -12)
+        lead_line('str', A + i, m, 80)
+        ostinato(A + i, TR_HOOK_CH[i])
+        metal(A + i, TR_HOOK_CH[i])
+        # B: de gitaren nemen de melodie over (twin lead in tertsen); strijkers houden akkoorden aan, charango-puls
+        for pos, d, n in parse_line(TR_B[i]):
+            a.n('lead', B + i, pos, d * 0.95, n - 12, 108)
+            a.n('lead2', B + i, pos, d * 0.95, third_below(n) - 12, 94)
+        for ch, s0, ln in chords_of(TR_B_CH[i]):
+            a.n('str', B + i, s0, ln - 0.3, place(CHORD[ch][1][1], 60), 78)
+            root = CHORD[ch][0]
+            for beat in range(s0, s0 + ln, 4):
+                for x, l, v in ((0, 1.6, 104), (2, 0.9, 78), (3, 0.9, 88)):
+                    a.n('strum', B + i, beat + x, l, place(root, 57), v)
+        metal(B + i, TR_B_CH[i])
+        # C: Andes-deel: zampoña's (sikuri, om en om) dragen de melodie, koor eronder, halve puls
+        for k, (pos, d, n) in enumerate(parse_line(TR_C[i])):
+            a.n('zamp' if k % 2 == 0 else 'zamp2', C + i, pos, d * 0.9 if d >= 2 else 0.85, n, 104 + (8 if pos % 4 == 0 else 0))
+        for ch, s0, ln in chords_of(TR_C_CH[i]):
+            for t in (CHORD[ch][0], CHORD[ch][1][1]):
+                a.n('koor', C + i, s0, ln - 0.3, place(t, 55), 86 + i * 3)
+        metal(C + i, TR_C_CH[i], half=i < 4)
+        # A': laatste refrein een octaaf hoger: koor + strijkers + hoorn; gitaren spelen de hook in harmonie eronder
+        lead_line('str', A2 + i, m, 90, 12)
+        lead_line('koor', A2 + i, m, 96)
+        lead_line('horn', A2 + i, m, 96)
+        for pos, d, n in parse_line(m):
+            a.n('lead', A2 + i, pos, d * 0.95, n - 12, 96)
+            a.n('lead2', A2 + i, pos, d * 0.95, third_below(n) - 12, 86)
+        metal(A2 + i, TR_HOOK_CH[i])
+    for b0 in (B, A2):                                   # roffel naar B en naar het laatste refrein
+        drums(a, 'snare', b0 - 1, [(k, 64 + k * 6) for k in range(8, 16)], ROCK_SNARE)
+    a.build(H, END, ['horn', 'str', 'lead', 'koor', 'kick', 'snare', 'bombo', 'bass', 'rl', 'zamp', 'zamp2', 'lead2',
+                     'strum', 'crash'])
 
 
 SONGS = {'demo': demo, 'altiplano': altiplano, 'wild': wild, 'lapaz': lapaz, 'bende': bende, 'samba': samba, 'trio': trio}

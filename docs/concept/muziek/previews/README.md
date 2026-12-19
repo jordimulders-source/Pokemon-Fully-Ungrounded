@@ -150,3 +150,7 @@ orgel/piano op momenten, lopende bas, pauken + toms + snare met ghost notes. Kle
 Van scratch (D-mineur, 188 bpm), rond een rolkaart: de melodie verhuist (trompet → strijkers → strijkers lang →
 geen melodie → PSG-duet → hoorn + trompet). Kleuren: **A** percussie, **B** Andes, **C** latin rock.
 Details: `docs/concept/muziek/TRAINER_BATTLE.md` §12.
+
+## fu_vs_trio_v6.mp3: Realm Trio schets 6 (19 dec)
+Intro 0–12 s ongewijzigd · 12 s A: hoorn + strijkers · 23 s B: twin-gitaar · 34 s C: zampoña's + koor · 45 s A': refrein
+een octaaf hoger · 57 s loop. Details: `docs/concept/MUZIEK.md` (Realm Trio schets 6).

@@ -31,7 +31,8 @@ def ana(song):
     for b0 in range(0,end,bar*4):
         c=collections.Counter()
         for t in range(b0,min(end,b0+bar*4),tpb//4):
-            s=[n for n in notes if n[0]<=t<n[1] and n[4]!=127 and n[4]!=0 and n[4]!=126 and n[3]!=0]
+            s=[n for n in notes if n[0]<=t<n[1] and n[4]!=127 and n[4]!=0 and n[4]!=126 and n[3]!=0
+               and 'noise' not in nm(n[4])]   # ruis (PSG-shaker/wind) is geen melodie
             if s:
                 top=max(s,key=lambda n:n[2]); c[nm(top[4])]+=1; share[nm(top[4])]+=1
         persec.append(c.most_common(1)[0][0] if c else '-')

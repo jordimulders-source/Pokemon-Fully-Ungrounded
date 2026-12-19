@@ -116,3 +116,10 @@ PSG-arpeggio als begeleiding in alle varianten; toonsoorten; vibrato bewust klei
   Gemeten melodie-aandeel (`_b`): zampoña 34%, strijkers 33%, charango 20%, hoorn/koor de rest.
 - **Jordi over v4 (19 dec):** "Dit is echt zoveel beter dan wat je hiervoor deed" (vroeg daarna naar het verschil tussen `_b` en `_eind`).
 - **Keuze (19 dec):** "b is helemaal goed" → Battle! Mamallpa = `_b` v4 (song 618). Werkwijze vastgelegd in `docs/lessen/MUZIEK_MELODIE.md`.
+- **Realm Trio schets 6 (19 dec):** Jordi: "Pas deze aanpak ook toe op het Realm Trio-thema" (de aanpak van Mamallpa v4,
+  `docs/lessen/MUZIEK_MELODIE.md`). Intro 0–12 s ongewijzigd; daarna weer noten i.p.v. de gesampelde band (v5), 172 bpm,
+  met per deel een andere melodiedrager: A (12 s) hoorn + strijkers, zampoña-hoquetus eronder · B (23 s) twin-gitaar in
+  tertsen, strijkers + charango-puls · C (34 s) zampoña's (sikuri), koor, eerst halve puls · A' (45 s) laatste refrein
+  een octaaf hoger (koor, strijkers, hoorn; gitaren in harmonie) · loop (57 s). Gitaren zijn overal de motor
+  (palm-mute-ostinato). Melodie trager gemaakt (per tel de eerste noot van de hook). Gemeten bovenste stem: strijkers
+  39 %, zampoña 29 %, gitaar 12+3 %, charango 7 %. Preview `previews/fu_vs_trio_v6.mp3`. Master -V092 (was 076, piek nu 101).

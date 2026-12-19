@@ -5528,5 +5528,5 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v0.0.1219] - Cries batch 5, ronde 4 (19 dec)
 - Jordi over r3: Cryomet "valse gillende keukenmeid, stap achteruit", Chiselcub te licht (echt in steen hakken), Mosaguar klinkt als kloppen op een deur, Globsnail/Clionice en Blobble nog steeds geen slijmerig gekruip, Scrapstack "een hoop roestig afval dat op een hoop gesmeten wordt". Ronde 4 in `docs/concept/cries/batch5/r4/` (Gumfish r1), `fu_cries_batch5.py`; details in `docs/concept/cries/README.md`. Luisterpagina bijgewerkt. Niet beluisterd; nog niet in de ROM.
 
-### [v0.0.1218] - Cries batch 6: vuurwerk af, Rowmate r4, geluidsproef roestig driften (19 dec)
+### [v0.0.1220] - Cries batch 6: vuurwerk af, Rowmate r4, geluidsproef roestig driften (19 dec)
 - Jordi: "Vuurwerk duo is af" → Axolaunch, Pyrowyrm (r3) in `docs/concept/cries/batch6/af/`. Rowmate r4 = r1 voorop met stroming en sleep eronder. Wagogogon/Hexpress gestopt; eerst een geluidsproef "roestige wielen die driften over een roestig spoor" in `batch6/drift_proef/` (A flens-gil, B schuren, C krakende assen, D alles). Niet beluisterd.

@@ -5440,3 +5440,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1194] - Cries legendaries af; regional forms geen nieuwe cries (19 dec)
 - Jordi: "helemaal goed, noteer dat regional forms geen nieuwe cries krijgen, behalve de dustly lijn, want dat zijn geen regional forms". Yakuray r3 naar `docs/concept/cries/legendaries/af/`: alle zes legendaries af, nog niet in de ROM. Regel in `docs/lessen/CRIES.md`, `docs/concept/cries/README.md` en Stand van zaken.
+
+### [v0.0.1195] - Cries: Salticonda, Harpiary, Mr. Prime, DJ Rotom krijgen eigen cries (19 dec)
+- Op de vraag of deze vier (eigen naam, in het blok Regional forms van NAMEN.md) een nieuwe cry krijgen, Jordi: "Ja eigen cries". Vastgelegd in `CLAUDE.md`, `docs/lessen/CRIES.md` en `docs/concept/cries/README.md`.

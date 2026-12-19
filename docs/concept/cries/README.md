@@ -1,6 +1,6 @@
 # Cries van eigen soorten
 
-**Regional forms krijgen geen nieuwe cries, behalve de Dustly-lijn (Dustly, Hauntflare, Gengas)** (Jordi, 19 dec: "helemaal goed, noteer dat regional forms geen nieuwe cries krijgen, behalve de dustly lijn, want dat zijn geen regional forms").
+**Regional forms krijgen geen nieuwe cries, behalve de Dustly-lijn (Dustly, Hauntflare, Gengas); Salticonda, Harpiary, Mr. Prime en DJ Rotom krijgen ook eigen cries (Jordi, 19 dec, op de vraag: "Ja eigen cries")** (Jordi, 19 dec: "helemaal goed, noteer dat regional forms geen nieuwe cries krijgen, behalve de dustly lijn, want dat zijn geen regional forms").
 
 Gemaakt met `tools/grounded/fu_cries.py` (synthese: stem uit harmonischen onder klinkerformanten + gevormde ruis, korte galm). Formaat zoals de latere-gen-cries in de expansion: 8-bit mono 13379 Hz. Nog niet in de ROM. Eindversies per lijn in `<lijn>/af/`.
 

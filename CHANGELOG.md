@@ -5812,3 +5812,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
   - Cosmodome: maten van de bollen (elk zo breed als twee buisdelen, grootste hooguit 1,5× de kleinste, geen bol groter dan een vijfde van het beeld); zinsfout in de prompt hersteld.
   - Capykart: indeling van onder naar boven (onderste helft houten achterkant met planken en twee wielen, geen vacht onder de schouders, blokkentoren links vooraan, rechts alleen kop, nek en schouders van de rijder, riem over de schouders in het hout).
   - Volugo: "ears like a rabbit" in AVOID vervangen door "long upright ears" (geen dier in de prompt).
+
+### [v.0.0.1295] - Ruggen: Stinkling af; Capykart en Stellet opnieuw
+- Stinkling af en omgezet (ongeknipt). Totaal 69.
+- Capykart ("Beter, maar de kart is achterop te hoekig, hoort ronder"): achterkant van de kart rond en bol zoals op de front, geen rechte randen of hoeken (ook in AVOID).
+- Stellet ("Gaat weer fout, niet het juiste perspectief"; "stellet moet je echt heel duidelijk het perspectief beschrijven, de vleugel moet dus niet te hoog zitten en de achterkant is effen blauw"): perspectief uitgeschreven (recht van achter en iets boven, buik en voorpootjes onzichtbaar, vooral achterkant van de kop), rug effen blauw zoals de kop (lichte kleur alleen op de buik), vleugel midden op de rug en lager dan de kop.
+- Cosmodome terug op bezig (Jordi: "te vroeg gecommit"); wacht op welke bal het zonnepaneel moet bedekken.

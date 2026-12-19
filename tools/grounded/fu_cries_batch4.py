@@ -11,7 +11,7 @@ import sys, os
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 from fu_cries import SR, place, lowpass, write, tik, knock
-from fu_cries_starters import curve, phase, saw, hp, env, norm, burst, eind, reso_stabiel, stoot
+from fu_cries_starters import curve, phase, saw, hp, env, norm, burst, eind, reso_stabiel, stoot, bel
 from fu_cries_batch2 import knetter
 from fu_cries_legendaries import pulse, bubbels, psy_glans
 
@@ -243,9 +243,138 @@ SOORTEN = [('sloshie', sloshie), ('saunowman', saunowman), ('yetitowel', yetitow
            ('stinkling', stinkling), ('hoatoxin', hoatoxin),
            ('grainglass', grainglass), ('brainglass', brainglass), ('mainglass', mainglass)]
 
+# ======================= ronde 2: alles behalve Sloshie =======================
+# Jordi: "ik vind alleen sloshie goed, Saunowman moet veel relaxter klinken, met een korte ow, alsof die gewoon aan het
+# chillen is met wat gloeiende stenen. en yetitowel trekt dat helemaal naar het extreme. Stinkling moet een paar korte
+# krgrghhrgh als een klein smerig vogeltje. Hoatoxin prima maar meer poison gebubbel. Grainglass moet eerst het geluid van
+# snel lopend zand zijn en dan een kort geluidje daarna, dat zand wordt steeds aanweziger bij brainglass en mainglass.
+# Brainglass is gewoon puur lopend zand en dan zon gloeilamp geluidje alsof die een idee heeft. Mainglass is een combi van
+# lopend zand en wat genie geluids effecten, die mag best 3 sec duren"
+
+def ow(L, pts, open_=(500, 1300), drive=1.1):
+    """Relaxte 'ow' als instrument: warme zaag waarvan het filter even opengaat en weer dichtvalt (o -> w), lome wiebel."""
+    n = int(L * SR); t = np.arange(n) / SR
+    f = curve(pts, n) * (1 + 0.01 * np.sin(2 * np.pi * 3.5 * t))
+    x = saw(phase(f)) + 0.5 * saw(phase(f * 1.005)) + 0.5 * np.sin(phase(f * 0.5))
+    lo, hi = open_
+    x = reso_stabiel(x, curve([(0, lo), (0.3, hi), (1, lo * 0.7)], n), q=1.6) + 0.5 * lowpass(x, 600)
+    return norm(np.tanh(drive * norm(x))) * env([(0, 0), (0.2, 1), (0.55, 0.85), (1, 0)], n)
+
+def gloeistenen(L, sis=0.5):
+    """Gloeiende stenen: zacht gesis (smal, niet de harde opgieting van r1) met af en toe een knapje."""
+    n = int(L * SR); t = np.arange(n) / SR
+    x = norm(reso_stabiel(rng.normal(0, 1, n), np.full(n, 3000.0), q=1.2)) * (0.8 + 0.2 * np.sin(2 * np.pi * 0.7 * t))
+    return norm(sis * x + 0.6 * knetter(L, 6, 1200, 3500)) * env([(0, 0), (0.2, 1), (0.8, 1), (1, 0)], n)
+
+def saunowman2():
+    # zacht sissende gloeistenen, één korte, lome "ow" omlaag: gewoon aan het chillen
+    out = leeg(1.3)
+    place(out, 1.0 * ow(0.55, [(0, 290), (0.3, 300), (1, 235)]), 0.15)
+    laag = leeg(1.3); place(laag, gloeistenen(1.2), 0.0)
+    return eind(norm(out) + 0.18 * norm(laag), echo_d=0.08, g=0.22)
+
+def yetitowel2():
+    # hetzelfde naar het extreme: een diepe, heel lange, lome "OOOOW" die ver wegzakt; stenen sissen en knappen volop
+    out = leeg(2.4)
+    place(out, 1.0 * ow(1.7, [(0, 150), (0.25, 165), (0.7, 120), (1, 95)], open_=(380, 1100), drive=1.5), 0.2)
+    laag = leeg(2.4); place(laag, gloeistenen(2.3, sis=0.8), 0.0); place(laag, 0.5 * knetter(2.2, 16, 1200, 3500), 0.1)
+    return eind(norm(out) + 0.18 * norm(laag), echo_d=0.11, g=0.26)
+
+def krgrgh(L, f=650):
+    """'krgrghhrgh': kort, nat ratelend keelgeluidje (lage gorgel-ratel van 30-40 Hz op een hese kwaakbron)."""
+    n = int(L * SR); t = np.arange(n) / SR
+    x = kwaak(L, [(0, 120), (0.5, 140), (1, 110)], [(0, f), (0.5, f * 1.3), (1, f * 0.9)], ruis=0.35, jitter=0.2)
+    gorgel = 0.35 + 0.65 * (np.sin(2 * np.pi * curve([(0, 32), (1, 40)], n).cumsum() / SR) > -0.2)
+    return norm(lowpass(x * gorgel, 3500)) * env([(0, 0), (0.05, 1), (0.8, 0.8), (1, 0)], n)
+
+def stinkling2():
+    # een paar korte krgrghhrgh's van een klein smerig vogeltje, elk iets anders
+    out = leeg(0.9)
+    for t0, L, f, a in ((0.0, 0.2, 800, 0.8), (0.26, 0.15, 950, 0.7), (0.47, 0.26, 750, 1.0)):
+        place(out, a * krgrgh(L, f), t0)
+    laag = leeg(0.9); place(laag, bubbels(0.8, dichtheid=10, lo=300, hi=800), 0.05)
+    return eind(norm(out) + 0.08 * norm(laag), echo_d=0.05, g=0.18)
+
+def gifbubbel(L, dichtheid=40):
+    """Poison: veel meer gebubbel dan r1: dichte bellen (laag en hoog) + 'plop'-knapjes van spattende bellen."""
+    n = int(L * SR)
+    b = bubbels(L, dichtheid=dichtheid, lo=150, hi=500) + 0.7 * bubbels(L, dichtheid=dichtheid // 2, lo=500, hi=1100)
+    return norm(b) * env([(0, 0), (0.1, 1), (0.85, 1), (1, 0)], n)
+
+def hoatoxin2():
+    # zoals r1 (sis + lange krakende kras), maar het gif borrelt de hele cry door en blijft na
+    out = leeg(2.0)
+    place(out, 0.5 * gifsis(0.45), 0.00)
+    place(out, 1.0 * kwaak(1.05, [(0, 95), (0.3, 80), (1, 38)], [(0, 1400), (0.25, 1550), (1, 700)], ruis=0.25), 0.38)
+    laag = leeg(2.0); place(laag, gifbubbel(1.9), 0.05)
+    return eind(norm(out) + 0.45 * norm(laag), echo_d=0.09, g=0.25)
+
+def lopend_zand(L, sterkte=1.0):
+    """Snel lopend zand: een gestage, droge 'sssh'-stroom (ruisband) met daarin dichte korreltjes, licht golvend."""
+    n = int(L * SR); t = np.arange(n) / SR
+    stroom = norm(reso_stabiel(rng.normal(0, 1, n), np.full(n, 2600.0), q=0.8)) * (0.85 + 0.15 * np.sin(2 * np.pi * 9 * t))
+    korrels = zand(L, int(2200 * sterkte))
+    return norm(0.7 * stroom + korrels) * env([(0, 0), (0.06, 1), (0.88, 1), (1, 0)], n)
+
+def gloeilamp():
+    """'Ik heb een idee': klikje van de schakelaar, dan een heldere 'ting' die even omhoog glanst."""
+    out = leeg(0.6)
+    place(out, 0.6 * tik(2200, 0.03), 0.0)
+    n = int(0.5 * SR); t = np.arange(n) / SR
+    f = curve([(0, 1320), (0.08, 1760), (1, 1760)], n)
+    ting = (np.sin(phase(f)) + 0.35 * np.sin(phase(f * 2)) + 0.15 * np.sin(phase(f * 3))) * np.exp(-t / 0.18) * np.minimum(1, t / 0.004)
+    place(out, ting, 0.04)
+    return norm(out)
+
+def grainglass2():
+    # eerst snel lopend zand, dan een kort glazig geluidje
+    out = leeg(1.0)
+    place(out, 1.0 * lopend_zand(0.6, 0.8), 0.0)
+    place(out, 0.6 * glasharmonica(0.22, [(0, 880), (1, 1050)], 0.02), 0.6)
+    return eind(out, echo_d=0.07, g=0.2)
+
+def brainglass2():
+    # puur lopend zand (meer aanwezig dan bij Grainglass), dan het gloeilampgeluidje
+    out = leeg(1.4)
+    place(out, 1.0 * lopend_zand(0.95, 1.2), 0.0)
+    place(out, 0.7 * gloeilamp(), 0.9)
+    return eind(out, echo_d=0.07, g=0.22)
+
+def harpzwiep(L, f0, f1, stap=0.025):
+    """Genie-effect: magische glissando van belletjes (zoals een harp/klokkenspel die omhoog veegt)."""
+    out = leeg(L + 0.3); t0 = 0.0; k = 0
+    toon = [1, 9/8, 5/4, 3/2, 5/3]
+    while t0 < L:
+        oct_ = f0 * (f1 / f0) ** (t0 / L)
+        fr = oct_ * toon[k % 5]
+        if fr * 2.76 < 6500:
+            place(out, 0.8 * bel(fr, 0.3), t0)
+        t0 += stap; k += 1
+    return norm(out)
+
+def poef(L=0.5):
+    """Genie verschijnt: 'poef'-woesj (ruis die snel opengaat en wegblaast) met een lage plof."""
+    n = int(L * SR)
+    x = reso_stabiel(rng.normal(0, 1, n), curve([(0, 300), (0.2, 2200), (1, 600)], n), q=0.8)
+    return norm(norm(x) * env([(0, 0), (0.12, 1), (1, 0)], n) + 0.4 * stoot(70, L))
+
+def mainglass2():
+    # ±3 s: zand loopt de hele tijd (het meest aanwezig van de lijn); een magische glissando omhoog, poef, de djinn
+    # zweeft (wiebelende toon met zinderende glans), glissando omlaag terwijl het zand blijft lopen
+    out = leeg(2.9)
+    place(out, 0.8 * harpzwiep(0.55, 600, 1900), 0.25)
+    place(out, 0.7 * poef(), 0.8)
+    place(out, 0.75 * djinn(1.0, [(0, 220), (0.3, 330), (0.6, 294), (1, 330)]), 1.0)
+    place(out, 0.6 * harpzwiep(0.5, 1900, 700), 1.95)
+    laag = leeg(2.9); place(laag, lopend_zand(2.85, 1.4), 0.0); place(laag, 0.5 * psy_glans(1.6), 0.9)
+    return eind(norm(out) + 0.6 * norm(laag), echo_d=0.12, g=0.26)
+
+SOORTEN2 = [('saunowman', saunowman2), ('yetitowel', yetitowel2), ('stinkling', stinkling2), ('hoatoxin', hoatoxin2),
+            ('grainglass', grainglass2), ('brainglass', brainglass2), ('mainglass', mainglass2)]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in SOORTEN:
+    for naam, f in {'r2': SOORTEN2}.get(outdir.rstrip('/')[-2:], SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         # controle: geen piek die het hele bestand domineert (les reso_stabiel), zwaartepunt
@@ -254,4 +383,4 @@ def main(outdir):
         print(f'{naam}: {len(x) / SR:.2f} s, piek/gem {e.max() / e.mean():.1f}, zwaartepunt {int((X * fr).sum() / X.sum())} Hz')
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch4/r1')
+    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch4/r2')

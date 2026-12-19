@@ -114,3 +114,4 @@ PSG-arpeggio als begeleiding in alle varianten; toonsoorten; vibrato bewust klei
   melodie over (sikuri), strijkers tegenstem, koor zwelt aan · C (44 s): koor + strijkers zingen de melodie, zampoña-
   ostinato · warm (60 s, `_b`): charango-tremolo draagt de melodie · `_eind`: A3 tutti (zampoña's + hoorn + strijkers).
   Gemeten melodie-aandeel (`_b`): zampoña 34%, strijkers 33%, charango 20%, hoorn/koor de rest.
+- **Jordi over v4 (19 dec):** "Dit is echt zoveel beter dan wat je hiervoor deed" (vroeg daarna naar het verschil tussen `_b` en `_eind`).

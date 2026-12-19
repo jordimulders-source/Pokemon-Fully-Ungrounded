@@ -5805,3 +5805,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Orbiwatch gespiegeld af (Jordi: "orbiwatch gespiegeld keur ik goed"); nieuw in `bouw.py`: `SPIEGEL`.
 - Capybarrel af: geknipt na y 44 (`KNIP` 38) en met de hand het oog van de front erin (gespiegeld, alleen die 4 pixels; Jordi: "kan je het oog van capybarrel nog vervangen door het echte oog en dan 44"); in `HAND`. Errorlog en Missingraph. in de werkbank op af.
 - Totaal 68 ruggen af; nog niet in de ROM.
+
+### [v.0.0.1294] - Ruggen: lastige prompts specifieker
+- Op Jordi's verzoek ("blijf de prompts beter maken, helemaal voor de sprites die niet goed gaan, geef specifieke instructies hoe die beter kunnen worden"), elk gemeten aan de front:
+  - Stellet: vleugelbasis midden op het witte lijf, hoogste punt niet boven de bovenkant van het lijf (lager dan het oog), tip net buiten de omtrek; staartvin klein (zo groot als een voet), strak tegen de onderkant linksonder, wijst naar links en iets omlaag met twee korte punten zoals op de front. Mijn vorige "staart wijst omlaag" klopte niet met de front en is eruit.
+  - Cosmodome: maten van de bollen (elk zo breed als twee buisdelen, grootste hooguit 1,5× de kleinste, geen bol groter dan een vijfde van het beeld); zinsfout in de prompt hersteld.
+  - Capykart: indeling van onder naar boven (onderste helft houten achterkant met planken en twee wielen, geen vacht onder de schouders, blokkentoren links vooraan, rechts alleen kop, nek en schouders van de rijder, riem over de schouders in het hout).
+  - Volugo: "ears like a rabbit" in AVOID vervangen door "long upright ears" (geen dier in de prompt).

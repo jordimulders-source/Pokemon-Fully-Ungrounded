@@ -67,7 +67,7 @@ Body plan (keep it): a gliding creature with a dark grey and black body, a white
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; feathered wings; plain grey wings without yellow; ears like a rabbit; a smile.
+AVOID: a small creature with empty space around it; feathered wings; plain grey wings without yellow; long upright ears; a smile.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

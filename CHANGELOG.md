@@ -5537,3 +5537,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1222] - Cries batch 5, ronde 5 (19 dec)
 - Jordi over r4: "Slakken prima", Mosaguar "prima voor nu"; Cryomet "nog veel desastreuzer [...] alsof die heel hard door de lucht vliegt en er geen terugweg is, maar houd de basis", Chiselcub "nog steeds niet genoeg chisel steen geluid", Blobble "nog steeds niet plakkerig, pudding, plop-achtig genoeg". Ronde 5 in `docs/concept/cries/batch5/r5/` (alleen deze drie nieuw), `fu_cries_batch5.py`; details in `docs/concept/cries/README.md`. Luisterpagina bijgewerkt. Niet beluisterd; nog niet in de ROM.
+
+### [v0.0.1223] - Cries batch 6: Rowmate goed, drift-proef 2 (19 dec)
+- Jordi: "rowmate ok, b is het meeste driften maar nog niet genoeg, en die percussie klopt niet" / "het driften moet scherper klinken als metaal dat met metaal schuurt". Proef 2 in `docs/concept/cries/batch6/drift_proef2/` (B2–B6, zonder tikkende klonken; B5/B6 = metaal op metaal, `metaalschuur()` in `fu_cries_batch6.py`). Niet beluisterd.
+
+### [v0.0.1224] - Cries batch 6: drift-proef 3 (19 dec)
+- Jordi: "het is meer wind dan echt metaal op metaal" / "door dat op en neer gaan". Proef 3 in `docs/concept/cries/batch6/drift_proef3/` (M1–M5): geen zwaaien, bijna geen ruis; getoonde krijs en zoemende rasp. Niet beluisterd.
+
+### [v0.0.1225] - Cries regionaal, ronde 3 (19 dec)
+- Jordi over r2 (letterlijk in `docs/concept/cries/README.md`). Ronde 3 (`docs/concept/cries/regionaal/r3/`, `fu_cries_regionaal.py`): Dustly-lijn giftiger en fouter (valse klankwolken, zure zweem, gifbellen, wegzakkende slotjes); Harpiary lager en van staal; Mr. Prime één cry in plaats van een muziekje (A hobo, B Mr. Mimes eigen cry trager); DJ Rotom een nette remix op de tel. Luisterpagina bijgewerkt, lessen in `docs/lessen/CRIES.md`. Niet beluisterd, nog niet in de ROM.

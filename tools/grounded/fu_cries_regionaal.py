@@ -363,7 +363,7 @@ def nevel(L, fs, pts=((0, 0), (0.3, 1), (0.8, 0.9), (1, 0)), zweef=0.004):
     n = int(L * SR); t = np.arange(n) / SR
     x = np.zeros(n)
     for j, f in enumerate(fs):
-        fr = curve(f, n) if not np.isscalar(f) else np.full(n, float(f))
+        fr = np.full(n, float(f)) if np.isscalar(f) else (np.asarray(f, float)[:n] if isinstance(f, np.ndarray) else curve(f, n))
         for d in (1 - zweef, 1.0, 1 + zweef):
             ph = phase(fr * d) + rng.uniform(0, 6.28)
             x += (np.sin(ph) + 0.3 * np.sin(2 * ph) + 0.12 * np.sin(3 * ph)) / (1 + 0.4 * j)
@@ -571,12 +571,187 @@ def djrotom2():
 SOORTEN2 = [('dustly', dustly2), ('hauntflare', hauntflare2), ('gengas', gengas2), ('harpiary', harpiary2),
             ('mrprime', prime2), ('djrotom', djrotom2)]
 
+# =================== Ronde 3 ===================
+# Jordi over r2: "harpiary is te hoog en niet staal genoeg, de dustly lijn goed begin, maar moeten nog iets giftiger
+# en fouter klinken, mr prime is nu teveel een muziekje, dj rotom is nu echt een bende, het klinkt niet als een
+# fatsoenlijke remix maar eerder als een glitch".
+from fu_cries_legendaries import bubbels
+
+def gifbel(L, dichtheid=14, lo=120, hi=380):
+    """Poison: dikke, trage gifbellen die opborrelen en ploppen (laag, stroperig)."""
+    return bubbels(L, dichtheid, lo, hi)
+
+def vals(L, f, pts=((0, 0), (0.3, 1), (0.8, 0.9), (1, 0)), zak=0.0):
+    """Fout: een valse klankwolk (grondtoon, tritonus, kleine secunde erboven) die aan het eind omlaag wegzakt."""
+    n = int(L * SR)
+    buig = curve([(0, 1), (0.6, 1), (1, 1 - zak)], n)
+    return nevel(L, [f * buig, f * 1.414 * buig, f * 1.06 * buig], pts, zweef=0.006)
+
+def zuur(x, f=37):
+    """Giftig: ringmodulatie op een lage frequentie geeft een zure, rotte zweem over de klank."""
+    t = np.arange(len(x)) / SR
+    return 0.6 * x + 0.4 * x * np.sin(2 * np.pi * f * t)
+
+def dustly3():
+    # r2 + giftig en fout: onder de samentrekkende wolk een valse klankwolk (tritonus, kleine secunde) die zuur
+    # zweeft, gifbellen borrelen op, de twee tjirpjes buigen aan het eind gemeen omlaag.
+    L = 1.4
+    out = leeg(L)
+    place(out, 0.8 * nevel(1.2, [[(0, 196), (1, 208)], [(0, 294), (1, 311)], [(0, 392), (1, 415)]],
+                           ((0, 0), (0.45, 1), (0.8, 0.8), (1, 0))), 0.0)
+    place(out, 0.6 * zuur(vals(1.2, 277, ((0, 0), (0.5, 1), (0.85, 0.8), (1, 0)), zak=0.06)), 0.0)
+    place(out, 0.35 * gifbel(1.1, 10), 0.1)
+    place(out, 0.25 * gloed(1.0, 2000, 6), 0.15)
+    n = int(0.16 * SR)
+    place(out, 0.55 * np.sin(phase(curve([(0, 700), (0.5, 1100), (1, 800)], n))) * env([(0, 0), (0.2, 1), (1, 0)], n), 0.8)
+    n = int(0.3 * SR)
+    place(out, 0.65 * np.sin(phase(curve([(0, 850), (0.4, 1500), (1, 950)], n))) * env([(0, 0), (0.15, 1), (1, 0)], n), 0.98)
+    return slot(ruimtegalm(out, 0.12, 0.4, 4))
+
+def hauntflare3():
+    # r2 + giftig en fout: de kern klopt als een vals akkoord, de lichtstralen trekken een zure ringmod-zweem mee,
+    # gifbellen, en de stijgende gloed eindigt op een tritonus die omlaag wegzakt.
+    L = 1.9
+    out = leeg(L)
+    n = int(1.6 * SR); t = np.arange(n) / SR
+    kern = nevel(1.6, [[(0, 98), (1, 110)], [(0, 139), (1, 156)], [(0, 104), (1, 117)]], ((0, 0), (0.25, 1), (0.85, 0.9), (1, 0)))
+    place(out, 0.85 * zuur(kern * (0.6 + 0.4 * np.sin(2 * np.pi * 5 * t) ** 2), 29), 0.0)
+    place(out, 0.6 * fluiter(0.35, 3200, 900), 0.3)
+    place(out, 0.8 * zuur(straal(0.4, [(0, 300), (1, 700)], [(0, 0), (0.15, 1), (0.7, 0.7), (1, 0)])), 0.42)
+    place(out, 0.9 * zuur(straal(0.45, [(0, 360), (1, 880)], [(0, 0), (0.15, 1), (0.7, 0.7), (1, 0)])), 0.82)
+    m = int(0.7 * SR); buig = curve([(0, 1), (0.55, 1.3), (1, 1.12)], m)
+    place(out, 0.8 * nevel(0.7, [440 * buig, 622 * buig], ((0, 0), (0.3, 1), (1, 0))), 1.15)
+    place(out, 0.4 * gifbel(1.5, 12, 100, 300), 0.2)
+    place(out, 0.25 * gloed(1.2, 2100, 8), 0.5)
+    return slot(ruimtegalm(out, 0.14, 0.45, 5))
+
+def gengas3():
+    # r2 + giftig en fout: de planeetklokken krijgen een valse tweede klok (kleine secunde erboven), de wolkenbanden
+    # een zure rotte zweem en een tritonus, gifbellen borrelen; het slot zakt gemeen weg.
+    L = 2.4
+    out = leeg(L)
+    n = int(2.2 * SR); t = np.arange(n) / SR
+    band = nevel(2.2, [55, 77.8, 110, 116.5], ((0, 0), (0.15, 1), (0.85, 0.9), (1, 0)), zweef=0.008)
+    place(out, 0.8 * zuur(band * (0.7 + 0.3 * np.sin(2 * np.pi * 0.9 * t)), 23), 0.0)
+    noten = ((0.10, 349.2, 0.25), (0.38, 261.6, 0.3), (0.72, 523.3, 0.25), (1.0, 293.7, 0.3), (1.35, 466.2, 0.6))
+    kl = leeg(L)
+    for k, (t0, f, d) in enumerate(noten):
+        place(kl, speel('buisklok', f, d, a=0.002, r=0.6), t0)
+        place(kl, 0.45 * speel('buisklok', f * 1.06, d, a=0.002, r=0.5), t0 + 0.01)      # valse klok
+        lijn = curve([(0, f / 2), (0.7, f / 2), (1, f / 2 * (0.85 if k == 4 else 1))], int((d + 0.3) * SR))
+        place(kl, 0.6 * speel('strijkers', lijn, d, a=0.04, r=0.3), t0)
+    place(out, 0.9 * norm(kl), 0.0)
+    for t0, f0, f1 in ((0.55, 2400, 900), (1.2, 2800, 1100), (1.7, 2200, 700)):
+        place(out, 0.3 * radiostoot(0.25, f0, f1), t0)
+    place(out, 0.35 * gifbel(2.0, 10, 80, 260), 0.1)
+    return slot(ruimtegalm(out, 0.16, 0.45, 5))
+
+STAALMODI = ((1, 1.0, 14), (2.32, 0.7, 18), (3.87, 0.5, 22), (5.41, 0.35, 26))
+def staalstem(x, f0):
+    """Steel: de kreet door metalen resonanties (inharmonische modi van een stalen plaat) = de stem klinkt als metaal."""
+    n = len(x)
+    y = sum(a * reso_stabiel(x, np.full(n, f0 * m), q=q) for m, a, q in STAALMODI if f0 * m < 5800)
+    return norm(y)
+
+def aambeeld(f=240, L=0.6):
+    """Zware staalklank (zwaard op aambeeld): lage inharmonische modi die lang naklinken + klap."""
+    n = int(L * SR); t = np.arange(n) / SR
+    x = sum(a * np.sin(2 * np.pi * f * m * t) * np.exp(-t / (0.35 / m ** 0.5)) for m, a, q in STAALMODI if f * m < 5800)
+    return norm(x + 0.5 * burst(L, 800, 4000, 0.01)) * np.minimum(1, t / 0.001)
+
+def harpiary3():
+    # r2 nog een kwart lager (kreet 380-560 Hz) en van staal: de kreet gaat door metalen resonanties en krijgt
+    # een schurende metaalrand; KLANG van de klauwen vooraan, vleugelslagen als stalen veren (zware klap + ring).
+    L = 2.2
+    out = leeg(L)
+    place(out, 0.9 * aambeeld(230), 0.0)
+    k1 = harpijkreet(0.3, [(0, 420), (1, 500)], rasp=0.4)
+    k2 = harpijkreet(1.2, [(0, 480), (0.15, 580), (0.45, 540), (1, 330)], rasp=0.55)
+    for kr, t0, f0 in ((k1, 0.12, 470), (k2, 0.45, 540)):
+        place(out, 0.55 * kr + 0.75 * staalstem(kr, f0), t0)
+    place(out, 0.3 * schraap_m(1.1, [(0, 1600), (0.4, 1900), (1, 1200)]), 0.5)
+    for t0 in (1.55, 1.82):
+        place(out, 0.8 * vleugelslag(0.28), t0)
+        place(out, 0.45 * aambeeld(310, 0.35), t0 + 0.01)
+    return eind(out, echo_d=0.1, g=0.25)
+
+def schraap_m(L, pts):
+    """Metaal over metaal: smalle ruisband die schokt."""
+    n = int(L * SR)
+    x = norm(reso_stabiel(ruis(n), curve(pts, n), q=10))
+    return x * (0.5 + 0.5 * (norm(lowpass(ruis(n), 40)) > -0.2)) * env([(0, 0), (0.1, 1), (0.8, 0.8), (1, 0)], n)
+
+def prime3(variant):
+    # geen muziekje meer: één cry. Een nette tik met de stok, dan Mr. Mimes stapjes omhoog als één doorlopende,
+    # deftige glijdende toon (geen losse noten) en een monocle-ting.
+    # A: de toon is de hobo uit de game een octaaf lager (fagot-achtig, beschaafd, neusje omhoog).
+    # B: Mr. Mimes eigen cry, trager en lager (een oude heer), met tik en ting erbij.
+    L = 1.7
+    out = leeg(L)
+    place(out, 0.8 * tok(), 0.0)
+    if variant == 'a':
+        lijn = [(0, 88), (0.12, 150), (0.3, 175), (0.42, 123), (0.55, 190), (0.7, 215), (0.85, 257), (1, 233)]
+        n = int(1.15 * SR)
+        f = curve(lijn, n) * (1 + 0.008 * np.sin(2 * np.pi * 5.5 * np.arange(n) / SR))
+        toon_ = speel('hobo', f, 1.15, a=0.03, r=0.2)
+        place(out, 1.0 * norm(lowpass(toon_, 2600)), 0.18)        # lowpass: spiegelbeelden van het ver omlaag gespeelde sample
+    else:
+        x = tape(laad('mr_mime'), 0.82)
+        place(out, 1.0 * norm(lowpass(x, 4500)), 0.18)
+    place(out, 0.3 * norm(speel('klokkenspel', 2093, 0.05, a=0.001, r=0.5)), 1.25)
+    return eind(out, echo_d=0.08, g=0.18)
+
+def zacht_scratch(x, a, b, L, heen=True):
+    """Nette baby-scratch: de plaat gaat vloeiend (cosinus) van a naar b (heen) of terug, in precies één tel."""
+    n = int(L * SR); u = 0.5 - 0.5 * np.cos(np.pi * np.arange(n) / n)
+    pos = (a + (b - a) * u if heen else b + (a - b) * u) * SR
+    i = np.clip(pos.astype(int), 0, len(x) - 2); fr = pos - i
+    y = x[i] * (1 - fr) + x[i + 1] * fr
+    snel = np.abs(np.gradient(pos))
+    return y * np.clip(snel * 1.2, 0, 1) * env([(0, 0), (0.08, 1), (0.92, 1), (1, 0)], n)
+
+def djrotom3():
+    # een nette remix, alles op de tel (120 bpm): de beat loopt door; maat 1 speelt de Rotom-cry helder en heel;
+    # maat 2 vier nette baby-scratches over de hoge noot op de achtsten, dan de cry in stukjes op de tel
+    # ("laag - laag - HOOG"), het slot van de cry met een bas eronder en de plaat die stopt.
+    x = laad('rotom')
+    bt = 0.5; ac = bt / 2
+    L = 4.0
+    beat = leeg(L)
+    for k in range(int(3.5 / ac)):
+        t0 = k * ac; s = k % 8
+        if s in (0, 3, 4):
+            place(beat, drum('drum_and_percussion_kick', 1.0), t0)
+        if s in (2, 6):
+            place(beat, drum('sc88pro_rnd_snare', 0.7), t0)
+        place(beat, drum('unknown_close_hihat', 0.35), t0)
+    sc = leeg(L)
+    place(sc, x, 0.0)                                                  # maat 1: de cry heel
+    for k in range(4):                                                 # maat 2: vier scratches op de achtsten
+        place(sc, zacht_scratch(x, 0.26, 0.42, ac, heen=(k % 2 == 0)), 2 * bt + k * ac)
+    for k, (a, b) in enumerate(((0.05, 0.2), (0.05, 0.2), (0.26, 0.5))):  # stukjes op de tel
+        place(sc, chop(x, a, b), 3 * bt + k * ac)
+    place(sc, chop(x, 0.62, 1.0), 4 * bt + ac)
+    stop = x[int(0.8 * SR):]
+    m = int(0.5 * SR); pos = np.cumsum(np.linspace(1, 0.05, m)); pos = pos[pos < len(stop) - 2]
+    i = pos.astype(int); fr = pos - i
+    place(sc, (stop[i] * (1 - fr) + stop[i + 1] * fr) * np.linspace(1, 0.2, len(pos)), 5 * bt + ac)
+    bas = leeg(L)
+    for t0, f, d in ((0.0, 55, 0.45), (0.5, 55, 0.2), (1.0, 98, 0.45), (2.0, 82.4, 0.9), (3.0, 55, 0.45), (3.5, 98, 0.4), (4 * bt + ac, 49, 0.6)):
+        place(bas, sub808(d, [(0, f), (1, f)]), t0)
+    out = 0.45 * norm(beat) + 1.0 * norm(sc) + 0.5 * norm(bas)
+    eindt = 5 * bt + ac + 0.55
+    return eind(out[:int(eindt * SR)], echo_d=0.06, g=0.12)
+
+SOORTEN3 = [('dustly', dustly3), ('hauntflare', hauntflare3), ('gengas', gengas3), ('harpiary', harpiary3),
+            ('mrprime_a', lambda: prime3('a')), ('mrprime_b', lambda: prime3('b')), ('djrotom', djrotom3)]
+
 SOORTEN = [('dustly', dustly), ('hauntflare', hauntflare), ('gengas', gengas), ('harpiary', harpiary),
            ('mrprime', prime), ('djrotom', djrotom), ('salticonda', salticonda)]
 
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in {'r2': SOORTEN2}.get(outdir.rstrip('/')[-2:], SOORTEN):
+    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3}.get(outdir.rstrip('/')[-2:], SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         e = np.convolve(x ** 2, np.ones(int(0.02 * SR)), 'valid')
@@ -584,4 +759,4 @@ def main(outdir):
         print(f'{naam}: {len(x) / SR:.2f} s, piek/gem {e.max() / e.mean():.1f}, zwaartepunt {int((X * fr).sum() / X.sum())} Hz')
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/regionaal/r2')
+    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/regionaal/r3')

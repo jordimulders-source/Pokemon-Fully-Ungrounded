@@ -231,6 +231,24 @@ Geluidsproef roestig driften (`batch6/drift_proef/`, géén cry, geen geest; Wag
 - C `drift_c_krakende_assen`: piepende, krakende roestige assen (stick-slip, als een piepende deur) die versnellen, lichte flens-gil erboven.
 - D `drift_d_alles`: A, B en C samen.
 
+Jordi over de proef: "rowmate ok, b is het meeste driften maar nog niet genoeg, en die percussie klopt niet"; daarna: "het driften moet scherper klinken als metaal dat met metaal schuurt". Rowmate r4 is dus goed.
+
+Proef 2 (`batch6/drift_proef2/`, alles verder op B; de tikkende klonken zijn weg):
+- B2 `drift_b2_slinger`: B langer (1,7 s) en meer driften: de schuurband slingert op en neer (de wagon stuurt bij), uithalen golven, meer vonken; alleen een lage rolrommel ervoor en erna.
+- B3 `drift_b3_scherper`: B2 met een smallere, gierender schuurband.
+- B4 `drift_b4_kedeng`: B2 met andere percussie: doffe lage "ke-deng" per railnaad.
+- B5 `drift_b5_metaal_op_metaal`: B2's slingeren, maar snelle schuurkorrels laten harde, hoge metaaltonen rinkelen (metaal dat over metaal schuurt), hard vervormd.
+- B6 `drift_b6_nog_scherper`: B5 nog scherper en ruwer (hogere metaaltonen, sneller schuren, meer schuurruis).
+
+Jordi over proef 2: "het is meer wind dan echt metaal op metaal" / "door dat op en neer gaan".
+
+Proef 3 (`batch6/drift_proef3/`): geen op-en-neer zwaaien en (bijna) geen ruis meer; metaal op metaal als getoonde ruwe krijs en/of zoemende rasp (`krijs()`, `rasp()` in `fu_cries_batch6.py`):
+- M1 `drift_m1_krijs`: getoonde, ruwe metaalkrijs vol boventonen die schokt, tussen standen springt en af en toe een ondertoon krijgt (vork over een bord); zakt een stukje naar het eind.
+- M2 `drift_m2_rasp`: zoemend schrapen: onregelmatige harde metaaltikjes, zo snel dat ze zoemen, die vaste metalen tonen laten rinkelen (vijl, slijpen).
+- M3 `drift_m3_krijs_rasp`: M1 boven, M2 eronder.
+- M4 `drift_m4_zwaar`: lager en zwaarder (groot ijzer, trein), krijs + rasp: richting Hexpress.
+- M5 `drift_m5_b5_zonder_zwaaien`: B5 zonder het zwaaien en zonder schuurruis, met de rasp eronder.
+
 Jordi over r1 (letterlijk): "Globsnail moet veel meer als een ijsslak klinken, kruipend, beetje slimy, met sneeuvlok geluiden en clionice trekt dat door. Cryomet is erg goed, maar mag iets desastreuzer klinken. Chiselcub en Mosaguar slaan nergens op. Chiselcub moet echt klinken alsof zijn cry ook gechiseld wordt. Mosaguar is veel te twinkly, moet wat meer klinken alsof mozaiek klakt terwijl die loopt. Blobfish gemiste kans, die moet echt als een ultieme splashende chagrijinige pudding klinken die op de grond landt min of meer" (Gumfish geen opmerking; "Blobfish" opgevat als Blobble, de pudding).
 
 Ronde 2 (`batch5/r2/`, Gumfish = r1 erbij gekopieerd):
@@ -416,6 +434,14 @@ Ronde 2 (`regionaal/r2/`, `dustly2()` t/m `djrotom2()`):
 - Harpiary: zelfde opbouw, alles een octaaf lager, meer rasp.
 - Mr. Prime: nette tik, "ahum" op tuba, keurig frasetje als buiging (hobo + strijkers, IV–V–I) langs Mr. Mimes stapjes, monocle-pling, nette tik; geen zwiepen meer.
 - DJ Rotom: live mix (3,7 s): filterintro, wikka's, stotter-edits, chirp, transformer, backspin, drop met 808-bas op Rotoms melodie (laag-hoog-laag), scratch-rol, plaat stopt.
+
+Jordi over r2: "harpiary is te hoog en niet staal genoeg, de dustly lijn goed begin, maar moeten nog iets giftiger en fouter klinken, mr prime is nu teveel een muziekje, dj rotom is nu echt een bende, het klinkt niet als een fatsoenlijke remix maar eerder als een glitch"
+
+Ronde 3 (`regionaal/r3/`, `dustly3()` t/m `djrotom3()`):
+- Dustly-lijn: r2 als basis + valse klankwolken (tritonus, kleine secunde) met zure ringmod-zweem, borrelende gifbellen, slotjes die omlaag wegzakken; Gengas met een valse tweede buisklok.
+- Harpiary: kreet 330–580 Hz, door metalen resonanties (`staalstem()`), metaal schraapt mee, KLANG van de klauwen, vleugelslagen met staalklank.
+- Mr. Prime: geen frasetje meer maar één cry: tik, Mr. Mimes stapjes als één glijdende toon, monocle-ting. A = hobo uit de game een octaaf lager; B = Mr. Mimes eigen cry trager en lager.
+- DJ Rotom: nette remix op 120 bpm, alles op de tel: cry heel, vier vloeiende baby-scratches op de achtsten, stukjes op de tel, slot met bas, plaat stopt (3,4 s).
 
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"

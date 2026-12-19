@@ -330,6 +330,15 @@ Ronde 1 (`batch7/r1/`, voorstel Claude, niet beluisterd, alleen spectrogram):
 - Orbiwatch: het oog zoomt in (servo), Sputnots piepjes lager en voller, het vragende eind als lange scan-piep omhoog en omlaag; ruimtegalm, 2,2 s.
 - Cosmodome: koppelt aan (zware klonk), de ring gaat draaien; de piepjes als akkoorden waarin steeds meer modules meedoen, dan één enorme lange akkoordpiep die omhoog zwaait en langzaam zakt, 5,7 s (langste cry van de game).
 
+Jordi over r1 (letterlijk): "flytron wordt te vroeg afgekapt, buzzquito mag meer een muggen gezoem, is iets te vriendelijk, impyre slaat nergens op, dat moet een vuurduiveltje zijn, hoor beide niet erin, blasphlamous lacht niet, hij is gewoon evil en je hoort zijn vuur te horen, cosmodome mag sneller en rijker, alsof een hele zooi sputnots lopen te zenden" (Sputnot, Orbiwatch: geen opmerking).
+
+Ronde 2 (`batch7/r2/`; Sputnot, Orbiwatch = r1 erbij gekopieerd):
+- Flytron: het zoemen loopt na het vonkje door en vliegt zoemend weg, 1,45 s.
+- Buzzquito: echt muggengezoem (hoog, dun, zeurend, scherpe boventonen, twee vleugelparen net niet gelijk, nerveuze toonschokjes), komt dichterbij tot bij je oor; steek en gifbelletjes, 1,7 s.
+- Impyre: geen mekker meer; vlammetje springt aan, gemene raspende, metalige duivelse snik-lach "khe-khe-khe-KHEE", knetterend vuur onder zijn stem, vuurbal-"fwoesj" als slot, 1,45 s.
+- Blasphlamous: geen trilling die als lachen klinkt; vuurbal vlamt op, één lange diepe duivelse brul die dreigend zakt, vlammen razen luid de hele cry, 3,2 s.
+- Cosmodome: sneller en rijker: klonk, draaiende ring, tien Sputnots vallen één voor één in met eigen toon en tempo tot een drukke wolk piepjes, dan samen één groot "bie-oop?"-akkoord, 5,2 s (langer dan Cetitan).
+
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh
 

@@ -5481,3 +5481,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1206] - Cries batch 4 goedgekeurd (19 dec)
 - Jordi: "zet batch 4 naar af". `docs/concept/cries/batch4/af/` = Sloshie (r1), Hoatoxin (r2), Saunowman, Yetitowel, Stinkling, Grainglass, Brainglass, Mainglass (r3). Nog niet in de ROM.
+
+### [v0.0.1207] - Cries batch 3 goedgekeurd (19 dec)
+- Jordi: "zet batch 3 naar af". Eindversies in `docs/concept/cries/batch3/af/`: Hummlet, Soulibri, Pupoodle, Lanymph, Bootoo (r2), Purrpillar (r3), Picapau, Picaraio (r4). Nog niet in de ROM.

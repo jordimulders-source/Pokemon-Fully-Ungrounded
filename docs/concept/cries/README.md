@@ -168,6 +168,8 @@ Ronde 4 (`batch3/r4/`, Picapau en Picaraio): vorm gemeten op `sound/direct_sound
 - Pikachu gemeten (0,78 s): lage zoem glijdt omhoog 120 → 300 Hz, hoge piek ±900–1060, dipje 760 → 460 → 620, dan lang rondtollend getril (elke ±0,08 s 630 → 370 → 270 → 320) dat wegzakt. Picapau: r1-roffel met vonkjes vooraf, dan precies die vorm ×1,5 omhoog.
 - Raichu gemeten (1,12 s): vaste hoge toon ±1160 Hz met beving (0,55 s), ruisige brul met zwervende klankkleur 570 → 1500 → 700 → 1080 Hz (0,4 s), lagere zoem die wegebt. Picaraio: die vorm ×0,8 (vaste spechtkreet ±920 Hz met beving, ruisige brul + donderslag uit r1), de uitloop als de lachende "ke-ke-ke" uit r1; trage roffel en vonken erachter.
 
+**Goedgekeurd (Jordi, 19 dec: "zet batch 3 naar af"): `batch3/af/`** = Hummlet, Soulibri, Pupoodle, Lanymph, Bootoo uit r2; Purrpillar uit r3; Picapau en Picaraio uit r4. Nog niet in de ROM (stappen onder de Gnome-lijn).
+
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh
 

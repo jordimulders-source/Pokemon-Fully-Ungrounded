@@ -249,6 +249,12 @@ Proef 3 (`batch6/drift_proef3/`): geen op-en-neer zwaaien en (bijna) geen ruis m
 - M4 `drift_m4_zwaar`: lager en zwaarder (groot ijzer, trein), krijs + rasp: richting Hexpress.
 - M5 `drift_m5_b5_zonder_zwaaien`: B5 zonder het zwaaien en zonder schuurruis, met de rasp eronder.
 
+Jordi over proef 3: "2 het beste, werk daar maar mee, de rest klinken als vogels"; daarna: "nog steeds niet helemaal tevreden, maar ik denk gewoon dat je dit niet kan".
+
+Ronde 5 (`batch6/r5/`, alleen Wagogogon en Hexpress, drift = M2-rasp, geen tikkende klonken):
+- Wagogogon: roestige wielen grinden aan en versnellen (trage rasp), geest giechelt "hi-hi-hi"; de bocht in met de M2-drift, geest juicht "jiee-HAAA!"; rollend weg, 2,3 s.
+- Hexpress: r3-opbouw (stoomstoten 6 → 26/s, helse fluit, ghouls, klap) met zwaar grindende wielen eronder en een zware M2-drift in de bocht i.p.v. de flens-gil, 3,0 s.
+
 Jordi over r1 (letterlijk): "Globsnail moet veel meer als een ijsslak klinken, kruipend, beetje slimy, met sneeuvlok geluiden en clionice trekt dat door. Cryomet is erg goed, maar mag iets desastreuzer klinken. Chiselcub en Mosaguar slaan nergens op. Chiselcub moet echt klinken alsof zijn cry ook gechiseld wordt. Mosaguar is veel te twinkly, moet wat meer klinken alsof mozaiek klakt terwijl die loopt. Blobfish gemiste kans, die moet echt als een ultieme splashende chagrijinige pudding klinken die op de grond landt min of meer" (Gumfish geen opmerking; "Blobfish" opgevat als Blobble, de pudding).
 
 Ronde 2 (`batch5/r2/`, Gumfish = r1 erbij gekopieerd):
@@ -289,6 +295,16 @@ Ronde 5 (`batch5/r5/`; Globsnail, Clionice, Mosaguar, Scrapstack = r4, Gumfish =
 - Cryomet: r4 als basis, maar eerst raast hij 1,6 s keihard door de lucht (brullende luchtstroom die steeds hoger, sneller en luider wordt, turbulentie versnelt, ijs brandt knetterend af); vlak voor de inslag zuigt alles even weg, dan inslag + tweede ineenstorting, piuw's, brokken, schotsen, 5,3 s.
 - Chiselcub: veel meer beitel: snel tik-tik-tik van hamer op beitel (heldere stalen "tsjink" + steentik + splinters), de beitel schraapt tussendoor over de steen, stenen welpenstem zachter in stukjes, harde laatste slag, brokjes, 1,6 s.
 - Blobble: plop en plakkerig voorop, weinig ruis: landt met een gigantische dikke PLOP, drilt in een reeks puddingplops (lage stroperige "bloop" die snel omhoog schiet; groot-klein, steeds trager en lager) met telkens een plakkerige "tsjak" waar hij loskomt; drilstem zacht eronder; laatste dikke plop, 2,9 s.
+
+Jordi over r5 (letterlijk): "blobble mag korter en nog wat overdrevener, cryomet ietsje korter, chiselcub goed".
+
+Ronde 6 (`batch5/r6/`, alleen Cryomet en Blobble nieuw; de rest erbij gekopieerd):
+- Cryomet: r5 ietsje korter: razen 1,3 s (was 1,6), tweede ineenstorting eerder, puin en schotsen korter, uitfaden; 4,4 s (was 5,3).
+- Blobble: korter en overdrevener: kortere val, MEGA-PLOP (nog dikker) met harde plakkerige tsjak, vier grote drilplops die wijder zwiepen met vette tsjaks, dikke slotplop; 1,9 s (was 2,9).
+
+**Af (`batch5/af/`):** Globsnail en Clionice (r4, "Slakken prima"), Mosaguar (r4, "prima voor nu"), Chiselcub (r5, "goed"). Nog niet in de ROM.
+
+**Goedgekeurd (Jordi, 19 dec: "zet batch 5 naar af"): `batch5/af/`** = Gumfish r1, Globsnail, Clionice, Mosaguar, Scrapstack r4, Chiselcub r5, Cryomet en Blobble r6. Nog niet in de ROM (stappen onder de Gnome-lijn).
 
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh

@@ -902,9 +902,50 @@ PROEF2 = [('drift_b2_slinger', proef2_b2), ('drift_b3_scherper', proef2_b3), ('d
 SOORTEN4 = [('rowmate', rowmate4)]
 PROEF = [('drift_a_flensgil', proef_a), ('drift_b_schuren', proef_b), ('drift_c_krakende_assen', proef_c), ('drift_d_alles', proef_d)]
 
+# ======================= ronde 5: Wagogogon en Hexpress met de gekozen drift =======================
+# Jordi over proef 3: "2 het beste, werk daar maar mee, de rest klinken als vogels" -> drift = rasp() (M2).
+# Geen tikkende klonken meer ("die percussie klopt niet"); rollen = dezelfde rasp, traag (roestige wielen die grinden).
+
+def wagogogon5():
+    # roestige wielen rollen grindend aan en versnellen (rasp 50 -> 150), de geest giechelt "hi-hi-hi";
+    # de bocht in: drift-rasp (M2) giert op, de geest juicht "jiee-HAAA!"; uit de bocht: rollend weg
+    L = 2.2
+    m = leeg(L)
+    place(m, 0.75 * rasp(0.5, [(0, 50), (1, 150)]), 0.0)
+    place(m, 1.0 * rasp(1.15, [(0, 160), (0.3, 340), (0.7, 260), (1, 120)]), 0.42)
+    place(m, 0.6 * rasp(0.55, [(0, 120), (1, 60)]) * env([(0, 1), (1, 0)], int(0.55 * SR)), 1.55)
+    place(m, 0.3 * rolrommel(L), 0.0)
+    g = leeg(L)
+    for k in range(4):
+        f0 = 820 + 60 * k
+        place(g, 0.8 * joel(0.07, [(0, f0), (0.3, f0 * 1.3), (1, f0 * 1.1)], vib=0.0), 0.06 + 0.08 * k)
+    place(g, 1.0 * joel(0.2, [(0, 600), (1, 900)], vib=0.03), 0.62)
+    place(g, 1.0 * joel(0.7, [(0, 750), (0.15, 1250), (0.7, 1350), (1, 1050)], vib=0.05), 0.82)
+    return eind(0.85 * norm(m) + 0.7 * norm(g), echo_d=0.07, g=0.2)
+
+def hexpress5():
+    # r3-opbouw met de gekozen drift, zwaar: stoomstoten jagen op (6 -> 26/s) boven zwaar grindende wielen, helse
+    # fluit erboven, ghoul-kreun eronder; veel te hard de bocht in: zware drift-rasp + gillende ghoul; klap; ghoul kreunt weg
+    L = 2.8
+    zwaar = (900, 1450, 2200, 3100)
+    out = leeg(L)
+    for t0 in tijden(1.25, 6, 26):
+        place(out, (0.5 + 0.4 * t0 / 1.25) * stoomstoot(0.09, 1 + 0.4 * t0 / 1.25), t0)
+    place(out, 0.45 * rasp(1.25, [(0, 50), (1, 120)], modi=zwaar), 0.0)
+    place(out, 0.7 * helfluit(0.95, [(0, 620), (0.3, 690), (0.7, 650), (1, 560)]), 0.25)
+    place(out, 1.0 * rasp(0.75, [(0, 130), (0.3, 260), (1, 110)], modi=zwaar), 1.2)
+    place(out, 1.0 * crash(), 1.9)
+    gh = leeg(L)
+    place(gh, 0.6 * ghoul(1.1, [(0, 80), (0.5, 110), (1, 90)]), 0.05)
+    place(gh, 0.8 * ghoulgil(0.55, [(0, 950), (0.3, 1150), (1, 600)]), 1.3)
+    place(gh, 0.9 * ghoul(0.85, [(0, 140), (0.3, 105), (1, 55)], rasp=24, open_=(400, 900)), 1.95)
+    return eind(norm(out) + 0.8 * norm(gh), echo_d=0.1, g=0.26)
+
+SOORTEN5 = [('wagogogon', wagogogon5), ('hexpress', hexpress5)]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4}.get(outdir.rstrip('/')[-2:], ({'proef2': PROEF2, 'proef3': PROEF3}.get(outdir.rstrip('/')[-6:], PROEF)) if 'proef' in outdir else SOORTEN):
+    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5}.get(outdir.rstrip('/')[-2:], ({'proef2': PROEF2, 'proef3': PROEF3}.get(outdir.rstrip('/')[-6:], PROEF)) if 'proef' in outdir else SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         e = np.convolve(x ** 2, np.ones(int(0.02 * SR)), 'valid')

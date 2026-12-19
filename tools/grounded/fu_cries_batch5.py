@@ -1026,9 +1026,46 @@ def blobble5():
 
 SOORTEN5 = [('cryomet', cryomet5), ('chiselcub', chiselcub5), ('blobble', blobble5)]
 
+# ================= Ronde 6 (Jordi over r5: "blobble mag korter en nog wat overdrevener, cryomet ietsje korter, chiselcub goed") =================
+def cryomet6():
+    # r5 ietsje korter: raast 1,3 s i.p.v. 1,6, tweede ineenstorting eerder, puin en schotsen korter (5,3 -> ±4,4 s)
+    out = leeg(4.2)
+    place(out, 1.0 * razen(1.3), 0.0)
+    n = int(0.1 * SR); place(out, 0.4 * norm(lowpass(rng.normal(0, 1, n), 400)) * env([(0, 1), (1, 0)], n), 1.3)
+    t0 = 1.42
+    place(out, 1.0 * inslag(1.4), t0)
+    place(out, 0.7 * inslag(0.9), t0 + 0.5)
+    place(out, 0.9 * barst(0.3), t0); place(out, 0.7 * barst(0.3), t0 + 0.5)
+    groot = ijszang(1.0, 2200, 160, 0.25, helder=0.4) + 0.6 * ijszang(1.0, 2200 / 1.414, 113, 0.25, helder=0.4)
+    place(out, 0.9 * ijsecho(norm(lowpass(np.tanh(1.8 * norm(groot)), 4500)), d=0.11, g=0.55, k=4), t0 + 0.07)
+    laag = leeg(4.2)
+    place(laag, puin(2.1, 45), t0 + 0.04)
+    place(laag, schotsen(2.3, 20), t0)
+    out = norm(out) + 0.5 * norm(laag)
+    k = int(0.4 * SR); out[-k:] *= np.linspace(1, 0, k)
+    return eind(out, echo_d=0.12, g=0.28)
+
+def blobble6():
+    # korter en overdrevener: kortere val, een nog dikkere MEGA-PLOP met harde plakkerige tsjak, dan maar vier drilplops
+    # die groter en wijder zwiepen (verder omhoog, groot-klein-groot), elk met een vette tsjak; slot één dikke plop
+    out = leeg(1.75)
+    place(out, 0.3 * valfluit(0.25), 0.0)
+    place(out, 1.0 * puddingplop(45, 0.45, 3.5), 0.25)
+    place(out, 0.4 * splets(0.4), 0.25)
+    place(out, 0.6 * plakker(0.12), 0.4)
+    for t0, f, d in ((0.55, 110, 1.8), (0.7, 240, 1.0), (0.84, 95, 2.0), (1.0, 200, 1.2)):
+        place(out, 0.85 * puddingplop(f, 0.22, d), t0)
+        place(out, 0.55 * plakker(), t0 + 0.07)
+    place(out, 0.3 * drilstem(0.8), 0.5)
+    place(out, 1.0 * puddingplop(60, 0.4, 3.0), 1.18)
+    place(out, 0.6 * plakker(0.12), 1.27)
+    return eind(norm(out), echo_d=0.06, g=0.14)
+
+SOORTEN6 = [('cryomet', cryomet6), ('blobble', blobble6)]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5}.get(outdir.rstrip('/')[-2:], SOORTEN):
+    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5, 'r6': SOORTEN6}.get(outdir.rstrip('/')[-2:], SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         # controle: geen piek die het hele bestand domineert (les reso_stabiel), zwaartepunt

@@ -67,3 +67,4 @@ Bron en voorbeeld: Gnome-lijn (18 dec), `docs/concept/cries/README.md` (alle ron
 - **Een cry is geen muziekje:** Mr. Prime r2 (losse noten als frasetje met cadans) was "teveel een muziekje". Bij instrumenten één doorlopende, glijdende lijn als stem, niet een melodie van losse noten.
 - **Sample ver omlaag spelen geeft spiegelbeelden:** de hobo twee octaven onder zijn basistoon (lineaire interpolatie) gaf zigzaglijnen boven in het spectrogram; lowpass ±2,6 kHz erna.
 
+- **Getoonde metaalkrijs = vogel** (drift-proef 3, 19 dec): krijs, flens-gil en metaaltonen die verspringen "klinken als vogels"; de zoemende rasp van harde metaaltikjes (`rasp()`, M2) kwam het dichtst bij metaal op metaal. Roestig driften bleef na vijf rondes lastig met synthese (Jordi: "ik denk gewoon dat je dit niet kan"); voor zulke mechanische geluiden eerst met Jordi overleggen over een andere bron.

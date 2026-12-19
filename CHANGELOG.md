@@ -5586,6 +5586,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v0.0.1238] - Cries batch 7, ronde 2 (19 dec)
 - Jordi over r1 (letterlijk in `docs/concept/cries/README.md`). `docs/concept/cries/batch7/r2/` (`flytron2()` t/m `cosmodome2()` in `fu_cries_batch7.py`): Flytron niet meer afgekapt, Buzzquito echt muggengezoem, Impyre als vuurduiveltje (duivelse snik-lach + vuur), Blasphlamous kwaad zonder lach met luid vuur, Cosmodome als zwerm zendende Sputnots (5,2 s). Sputnot/Orbiwatch r1. Niet beluisterd.
 
-### [v0.0.1239] - Cries batch 7, ronde 3 (19 dec)
-- Jordi over r2 (letterlijk in `docs/concept/cries/README.md`): Flytron goed. `docs/concept/cries/batch7/r3/` (`buzzquito3()` t/m `cosmodome3()`): Buzzquito als robotmug, Impyre geniepig, Blasphlamous duivelser (drie stemmen met tritonus), Cosmodome netjes en dan rogue (tot 24 zenders, 5,6 s). Niet beluisterd.
+### [v0.0.1239] - Cries batch 8, ronde 1: Stellet t/m Kudoro (19 dec)
+- Jordi: "volgende groep cries, vanaf stellet". `docs/concept/cries/batch8/r1/` (`tools/grounded/fu_cries_batch8.py`): Stellet, Supernyx, Singulord, Capybarrel, Capykart, Huacasa, Hornlet, Impalar, Kudoro (negen, zodat de impala-lijn heel blijft). Per lijn een motief uit de inspiratie (ster → supernova → zwart gat; capibara-klikspinnen; pututu-schelphoorn; dikdik-zikfluit → impala-snuifgrom → kudu-blaf + kudu-hoorn). Luisterpagina https://claude.ai/artifact/RAQuDKJ9XXfPasgX71SBt8. Niet beluisterd, nog niet in de ROM.
 
+### [v0.0.1240] - Cries batch 7, ronde 3 (19 dec)
+- Jordi over r2 (letterlijk in `docs/concept/cries/README.md`): Flytron goed. `docs/concept/cries/batch7/r3/` (`buzzquito3()` t/m `cosmodome3()`): Buzzquito als robotmug, Impyre geniepig, Blasphlamous duivelser (drie stemmen met tritonus), Cosmodome netjes en dan rogue (tot 24 zenders, 5,6 s). Niet beluisterd.

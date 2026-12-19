@@ -5580,5 +5580,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v0.0.1236] - Cries batch 6 goedgekeurd (19 dec)
 - Jordi: "zet batch 6 naar af". `docs/concept/cries/batch6/af/` = Wagogogon, Hexpress (r8), Pitaling, Pitaleap, Pitarex (r2), Axolaunch, Pyrowyrm (r3), Sipmate (r1), Rowmate (r4). Nog niet in de ROM.
 
-### [v0.0.1237] - Cries batch 8, ronde 1: Stellet t/m Kudoro (19 dec)
+### [v0.0.1237] - Cries regionaal: Dustly-lijn af, alle zeven af (19 dec)
+- Jordi: "dustly lijn is goed, zet naar af" → Dustly, Hauntflare, Gengas (r3) in `docs/concept/cries/regionaal/af/`. Daarmee zijn alle zeven regionale cries af (met Salticonda, Harpiary, Mr. Prime, DJ Rotom). Nog niet in de ROM.
+
+### [v0.0.1238] - Cries batch 7, ronde 2 (19 dec)
+- Jordi over r1 (letterlijk in `docs/concept/cries/README.md`). `docs/concept/cries/batch7/r2/` (`flytron2()` t/m `cosmodome2()` in `fu_cries_batch7.py`): Flytron niet meer afgekapt, Buzzquito echt muggengezoem, Impyre als vuurduiveltje (duivelse snik-lach + vuur), Blasphlamous kwaad zonder lach met luid vuur, Cosmodome als zwerm zendende Sputnots (5,2 s). Sputnot/Orbiwatch r1. Niet beluisterd.
+
+### [v0.0.1239] - Cries batch 8, ronde 1: Stellet t/m Kudoro (19 dec)
 - Jordi: "volgende groep cries, vanaf stellet". `docs/concept/cries/batch8/r1/` (`tools/grounded/fu_cries_batch8.py`): Stellet, Supernyx, Singulord, Capybarrel, Capykart, Huacasa, Hornlet, Impalar, Kudoro (negen, zodat de impala-lijn heel blijft). Per lijn een motief uit de inspiratie (ster → supernova → zwart gat; capibara-klikspinnen; pututu-schelphoorn; dikdik-zikfluit → impala-snuifgrom → kudu-blaf + kudu-hoorn). Luisterpagina https://claude.ai/artifact/RAQuDKJ9XXfPasgX71SBt8. Niet beluisterd, nog niet in de ROM.

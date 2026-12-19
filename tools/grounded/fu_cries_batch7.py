@@ -274,12 +274,152 @@ def cosmodome():
     y = ruimtegalm(norm(out), d=0.14, g=0.35, k=4)
     return eind(y, echo_d=0.05, g=0.1)
 
+
+# ---------- ronde 2 ----------
+def flytron2():
+    # r1, maar niet afgekapt: het zoemen loopt door na het vonkje en vliegt zoemend weg (zakt en dooft uit)
+    L = 1.35; out = leeg(L)
+    z = vliegzoem(1.25, [(0, 190), (0.17, 300), (0.34, 205), (0.55, 330), (0.75, 250), (1, 200)])
+    z *= env([(0, 0), (0.05, 1), (0.6, 1), (1, 0)], len(z))
+    place(out, z, 0.0)
+    place(out, 0.75 * zap(), 0.68)
+    return eind(out, echo_d=0.05, g=0.15)
+
+def muggezoem(L, pts):
+    """Echte mug: hoog, dun, zeurend 'nnnjiiiieee' vol scherpe boventonen; twee vleugelparen net niet gelijk
+    (zwevend), kleine nerveuze toonschokjes, door een scherpe neusresonantie (irritant, niet lief)."""
+    n = int(L * SR); t = np.arange(n) / SR
+    f = curve(pts, n) * (1 + 0.006 * norm(lowpass(rng.normal(0, 1, n), 30)))
+    x = 0
+    for d in (1.0, 1.012):
+        ph = phase(f * d)
+        x = x + puls(ph, f * d)
+    x = reso_stabiel(x, np.full(n, 2600.0), q=3) + 0.7 * reso_stabiel(x, f * 3, q=3) + 0.15 * x
+    return norm(lowpass(np.tanh(2.2 * norm(x)), 5000))
+
+def buzzquito2():
+    # het gevreesde gezoem bij je oor: zeurt aan vanuit de verte, komt steeds dichterbij (luider, iets hoger,
+    # doppler), cirkelt één keer langs; hoogspanning bromt eronder; dan de steek en de gifbelletjes
+    L = 1.55; out = leeg(L)
+    w = muggezoem(1.1, [(0, 560), (0.35, 600), (0.6, 690), (0.72, 640), (0.9, 720), (1, 700)])
+    w *= env([(0, 0), (0.15, 0.3), (0.55, 0.55), (0.92, 1), (1, 0)], len(w))
+    place(out, w, 0.0)
+    h = hoogspanning(1.1, 120) * env([(0, 0), (0.3, 0.2), (0.92, 0.4), (1, 0)], int(1.1 * SR))
+    place(out, h, 0.0)
+    place(out, 1.0 * zap(0.12, 3200, 350), 1.12)
+    for i, t0 in enumerate((1.27, 1.34, 1.39)):
+        place(out, (0.45 - 0.1 * i) * gifblup(200 + 60 * i), t0)
+    return eind(out, echo_d=0.06, g=0.15)
+
+def duivelstem(L, pts, rasp=38, ring=0.45, drive=2.5, open_=(900, 2000)):
+    """Duivel: raspende, nasale stem (zaag met snelle rasp-AM) met een ringmodulatie die hem 'fout' en metalig maakt."""
+    n = int(L * SR); t = np.arange(n) / SR
+    f = curve(pts, n)
+    ph = phase(f)
+    x = bl_saw(ph, f) + 0.5 * bl_sq(ph * 0.5, f * 0.5)
+    x *= 0.6 + 0.4 * np.tanh(3 * np.sin(2 * np.pi * rasp * t))
+    x = (1 - ring) * x + ring * x * np.sin(phase(f * 1.41))
+    x = reso_stabiel(x, curve([(0, open_[0]), (0.3, open_[1]), (1, open_[0])], n), q=3) + 0.2 * x
+    return vervorm(x, drive, 4800) * env([(0, 0), (0.05, 1), (0.8, 0.85), (1, 0)], n)
+
+def vlammen(L, luid_pts, f=(500, 1600)):
+    """Fire: brandende vlammen (rommelend gebrul + flakkerend filter) met dicht geknetter: echt vuur."""
+    n = int(L * SR); t = np.arange(n) / SR
+    fc = f[0] + (f[1] - f[0]) * (0.5 + 0.5 * np.sin(2 * np.pi * 5.3 * t) * np.sin(2 * np.pi * 1.7 * t))
+    x = reso_stabiel(rng.normal(0, 1, n), fc, q=1.0) + 0.8 * lowpass(rng.normal(0, 1, n), 300)
+    x = norm(x) * (0.7 + 0.3 * norm(lowpass(rng.normal(0, 1, n), 12)))
+    x = x + 0.7 * knisper(L, 60)
+    return norm(x) * env(luid_pts, n)
+
+def vuurbal(L=0.5):
+    """Fire: 'FWOESJ': vuurbal die opvlamt (ruis die snel openbloeit) + lage plof."""
+    n = int(L * SR); t = np.arange(n) / SR
+    x = reso_stabiel(rng.normal(0, 1, n), curve([(0, 300), (0.25, 2200), (1, 700)], n), q=1.2)
+    x = norm(x) * env([(0, 0), (0.15, 1), (1, 0)], n)
+    return norm(x + 0.8 * np.sin(2 * np.pi * curve([(0, 120), (1, 50)], n).cumsum() / SR) * np.exp(-t / 0.08))
+
+def rms(x):
+    return np.sqrt(np.mean(x[np.abs(x) > 0.01] ** 2)) + 1e-9
+
+def onder(x, ref, verh):
+    """Schaal laag x zodat zijn rms verh keer die van de stem ref is (stem voorop, laag eronder hoorbaar)."""
+    return x * verh * rms(ref) / rms(x)
+
+def impyre2():
+    # vuurduiveltje: een vlammetje springt aan, dan een korte, gemene duivelse snik-lach "khe-khe-khe-KHEE" (raspend,
+    # metalig, steeds hoger en brutaler), met vuur dat knettert onder zijn stem, en een vuurbal-'fwoesj' als slot
+    L = 1.35; out = leeg(L)
+    place(out, 0.6 * fwip(0.14, 500, 2800), 0.0)
+    stem = leeg(L)
+    t0 = 0.15
+    for i, (d, f) in enumerate(((0.07, 420), (0.07, 460), (0.07, 500), (0.22, 560))):
+        pts = [(0, f), (1, f * 1.1)] if i < 3 else [(0, f), (0.4, f * 1.35), (1, f * 1.2)]
+        place(stem, (0.85 + 0.05 * i) * duivelstem(d, pts, rasp=42, ring=0.25, drive=1.8), t0)
+        t0 += d + 0.045
+    place(out, stem, 0.0)
+    place(out, onder(vlammen(1.1, [(0, 0), (0.15, 1), (0.8, 0.8), (1, 0)]), stem, 0.45), 0.08)
+    place(out, 0.8 * vuurbal(0.42), 0.88)
+    return eind(out, echo_d=0.05, g=0.15)
+
+def blasphlamous2():
+    # gewoon kwaad, geen lach: een vuurbal vlamt op in zijn hand, dan één lange, diepe, duivelse brul (raspend,
+    # ringgemoduleerd, onderoctaaf) die even aanzwelt en dreigend omlaag zakt; de vlammen razen luid de hele cry
+    # en knetteren na
+    L = 3.0; out = leeg(L)
+    place(out, 0.9 * vuurbal(0.6), 0.0)
+    s1 = duivelstem(1.9, [(0, 105), (0.2, 135), (0.6, 120), (1, 80)], rasp=31, ring=0.3, drive=2.4, open_=(500, 1300))
+    place(out, 1.0 * s1, 0.4)
+    v = vlammen(2.9, [(0, 0), (0.08, 1), (0.85, 0.85), (1, 0)], f=(350, 1300))
+    place(out, onder(v, s1, 0.45), 0.05)
+    return eind(out, echo_d=0.12, g=0.22)
+
+def zender(L, f_hoog, f_laag, d, gat, start=0.0, luid=1.0, buig=0.06):
+    """Eén Sputnot die zendt: zijn piepjes om en om hoog-laag (zoals sputnot()), eigen toon en tempo."""
+    out = leeg(L); t0 = start; i = 0
+    while t0 < L - d:
+        f = f_hoog if i % 2 == 0 else f_laag
+        place(out, luid * piep(d, f * (1 + rng.uniform(-0.01, 0.01)), buig=buig), t0)
+        t0 += d + gat; i += 1
+    return out
+
+def cosmodome2():
+    # sneller en rijker: koppelklonk, de ring draait, en een hele zwerm Sputnots begint te zenden: één voor één
+    # vallen ze in, elk met eigen toon en tempo, tot een drukke, rijke wolk van piepjes; dan zenden ze allemaal
+    # tegelijk één groot "bie-oop?"-akkoord omhoog met de galm van de ruimte. Langer dan Cetitan (4,01 s).
+    L = 4.6; out = leeg(L)
+    place(out, 0.9 * klonk(0.8), 0.0)
+    place(out, 0.3 * rotatie(4.3) * env([(0, 0), (0.1, 1), (0.85, 1), (1, 0)], int(4.3 * SR)), 0.2)
+    zwerm = leeg(L)
+    stemmen = [(1400, 1050, 0.07, 0.04), (1180, 880, 0.06, 0.035), (1650, 1240, 0.05, 0.03), (930, 700, 0.08, 0.05),
+               (2000, 1500, 0.045, 0.03), (1050, 790, 0.065, 0.04), (1320, 990, 0.055, 0.03), (780, 590, 0.09, 0.05),
+               (1760, 1320, 0.05, 0.035), (1240, 930, 0.06, 0.03)]
+    eindzwerm = 3.0
+    for k, (fh, fl, d, gat) in enumerate(stemmen):
+        st = 0.55 + 0.17 * k
+        z = zender(eindzwerm, fh, fl, d, gat, start=st, luid=0.8 + 0.2 * rng.uniform())
+        place(zwerm, z, 0.0)
+    zwerm = norm(zwerm) * curve([(0, 0.6), (0.55 / L, 0.6), (2.4 / L, 1.0), (1, 1.0)], len(zwerm))
+    place(out, 0.75 * zwerm, 0.0)
+    n = int(1.4 * SR); slot = 0
+    for r in (0.5, 0.75, 1.0, 1.25, 1.5, 2.0):
+        f = curve([(0, 560 * r * 0.94), (0.12, 560 * r), (0.6, 720 * r), (1, 680 * r)], n) * (1 + rng.uniform(-0.004, 0.004))
+        ph = phase(f)
+        slot = slot + np.sin(ph + 0.5 * np.sin(2 * ph)) + 0.25 * bl_sq(ph, f)
+    slot = norm(lowpass(slot, 3800)) * env([(0, 0), (0.04, 1), (0.6, 0.85), (1, 0)], n)
+    place(out, 1.0 * slot, eindzwerm)
+    place(out, 0.06 * ruis_radio(L), 0.0)
+    y = ruimtegalm(norm(out), d=0.13, g=0.32, k=4)
+    return eind(y, echo_d=0.05, g=0.1)
+
 SOORTEN = [('flytron', flytron), ('buzzquito', buzzquito), ('impyre', impyre), ('blasphlamous', blasphlamous),
            ('sputnot', sputnot), ('orbiwatch', orbiwatch), ('cosmodome', cosmodome)]
 
+SOORTEN2 = [('flytron', flytron2), ('buzzquito', buzzquito2), ('impyre', impyre2), ('blasphlamous', blasphlamous2),
+            ('cosmodome', cosmodome2)]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in SOORTEN:
+    for naam, f in {'r2': SOORTEN2}.get(outdir.rstrip('/')[-2:], SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         e = np.convolve(x ** 2, np.ones(int(0.02 * SR)), 'valid')

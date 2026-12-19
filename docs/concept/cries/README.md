@@ -199,6 +199,16 @@ Ronde 1 (`batch6/r1/`, voorstel Claude, niet beluisterd, alleen spectrogram):
 - Sipmate: twee zachte tikjes op de kalebas, slurp door de bombilla omhoog, klein "bloep", 1,0 s.
 - Rowmate: twee peddelslagen, holle tik op de kano, lange vastberaden slurp die omlaag gorgelt, water klotst, 1,8 s.
 
+Jordi over r1 (letterlijk): "Globsnail moet veel meer als een ijsslak klinken, kruipend, beetje slimy, met sneeuvlok geluiden en clionice trekt dat door. Cryomet is erg goed, maar mag iets desastreuzer klinken. Chiselcub en Mosaguar slaan nergens op. Chiselcub moet echt klinken alsof zijn cry ook gechiseld wordt. Mosaguar is veel te twinkly, moet wat meer klinken alsof mozaiek klakt terwijl die loopt. Blobfish gemiste kans, die moet echt als een ultieme splashende chagrijinige pudding klinken die op de grond landt min of meer" (Gumfish geen opmerking; "Blobfish" opgevat als Blobble, de pudding).
+
+Ronde 2 (`batch5/r2/`, Gumfish = r1 erbij gekopieerd):
+- Globsnail: geen ijs-piuw meer; drie trage kleverige kruipgolven (nat uitrekken, slijmdraadjes laten los), ijskorst knispert eronder, sneeuwvlokjes dwarrelen (zachte kristaltinkjes), 1,5 s.
+- Clionice: trekt dat door: vier slijmerige zwemslagen tussen de vlokken, dan de barst en de storm uit r1, nu vol vlokken, 2,0 s.
+- Cryomet: r1, desastreuzer: zware inslag (dreun + lange rommel + knal), piuw's ruwer en in drie dissonante lagen met meer echo's, ijsbrokken regenen neer, schotsen kreunen luider; klein piuwtje aan het eind blijft, 3,6 s.
+- Chiselcub: de cry zelf wordt gebeiteld: het welpen-"mrrah" (omhoog en omlaag) bestaat uit twaalf beitelslagen op toonhoogte (hamertik + klinkende steen + gruis), eerst voorzichtig, dan snel; gruis valt af, 1,3 s.
+- Mosaguar: loopt in viertakt; elke stap een zware poot + trosje droog klakkende mozaïekstukjes (geen naklank); halverwege de raspende zaagroep eroverheen; geen steentjes-getinkel of edelsteen meer, 2,5 s.
+- Blobble: valt (zwiep), landt als een enorme natte SPLETS, spetters vliegen rond en kletsen neer, drilt na, dan chagrijnig blubberend gemopper dat inzakt, 2,6 s.
+
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh
 

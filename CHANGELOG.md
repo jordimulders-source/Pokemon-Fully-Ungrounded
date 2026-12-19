@@ -5506,3 +5506,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi over r6: "ledinaut moet niet zo orkestraal, moet meer heroisch, hoeft ook niet per se een namaak van ledian te zijn. Krickestro bijna goed, doe toch maar het tempo van kricketune aanhouden en dan idd die finish erna".
 - Ronde 7 (`docs/concept/cries/evos/r7/`, `tools/grounded/fu_cries_evos7.py`): Krickestro op het tempo van Kricketune, met de whoop en het slot van r6 erna; Ledinaut zonder orkest, als heldenroep (opmaat, sprong, lange noot met vibrato, powerakkoorden, drums, kosmische staart) in drie varianten: A synth-koper, B elektrische gitaar uit de game, C als A met een Ledian-tjirpje vooraf.
 - `fu_cries_pagina.py`: varianten op de luisterpagina met `Naam@bestand`. Nog niet in de ROM.
+
+### [v0.0.1213] - Cries batch 5, ronde 2 (19 dec)
+- Jordi over r1: Globsnail meer ijsslak (kruipend, slimy, sneeuwvlokken) en Clionice trekt dat door, Cryomet desastreuzer, Chiselcub "alsof zijn cry ook gechiseld wordt", Mosaguar minder twinkly en mozaïek dat klakt terwijl hij loopt, Blobble een "ultieme splashende chagrijnige pudding" die landt. Ronde 2 in `docs/concept/cries/batch5/r2/` (Gumfish r1), `fu_cries_batch5.py`; details in `docs/concept/cries/README.md`. Luisterpagina bijgewerkt. Niet beluisterd; nog niet in de ROM.

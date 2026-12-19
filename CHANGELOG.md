@@ -5550,5 +5550,5 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v0.0.1226] - Cries batch 5, ronde 6; vier af (19 dec)
 - Jordi over r5: "blobble mag korter en nog wat overdrevener, cryomet ietsje korter, chiselcub goed". Ronde 6 in `docs/concept/cries/batch5/r6/`: Cryomet 4,4 s (was 5,3), Blobble korter (1,9 s) en overdrevener. In `docs/concept/cries/batch5/af/`: Globsnail, Clionice, Mosaguar (r4), Chiselcub (r5). Luisterpagina bijgewerkt. Niet beluisterd; nog niet in de ROM.
 
-### [v0.0.1225] - Cries batch 6, ronde 5: Wagogogon en Hexpress met de M2-drift (19 dec)
+### [v0.0.1227] - Cries batch 6, ronde 5: Wagogogon en Hexpress met de M2-drift (19 dec)
 - Jordi: "2 het beste, werk daar maar mee, de rest klinken als vogels". `docs/concept/cries/batch6/r5/` (`wagogogon5()`, `hexpress5()`): drift en rollen als zoemende rasp van metaaltikjes, geen klonken. Jordi daarna: "nog steeds niet helemaal tevreden, maar ik denk gewoon dat je dit niet kan". Niet beluisterd.

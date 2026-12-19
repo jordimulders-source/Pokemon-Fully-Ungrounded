@@ -16,6 +16,8 @@ def sprites():
         k = [c.strip() for c in regel.split('|')]
         if len(k) > 5 and k[4].startswith('`'):
             out[k[1].strip('"')] = os.path.join(ROOT, 'docs/concept/sprites', k[4].strip('`'))
+            if k[1].startswith('"'):   # "Hitmongroove" (Hitmontop) -> ook onder Hitmongroove
+                out.setdefault(k[1].split('"')[1], out[k[1].strip('"')])
     return out
 
 def png64(pad):

@@ -5446,3 +5446,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1196] - Cries batch 4, ronde 1: midden van NAMEN.md (19 dec)
 - Jordi: "we gaan meer cries bouwen, ga ongeveer in het midden verder". Nieuwe batch: Sloshie, Saunowman, Yetitowel, Stinkling, Hoatoxin, Grainglass, Brainglass, Mainglass; script `tools/grounded/fu_cries_batch4.py`, wav's in `docs/concept/cries/batch4/r1/`, luisterpagina https://claude.ai/artifact/VKSWWwZTHN2hsgHX4VvUoC. Per soort eigen klankbron en ritme (sneeuwknerp + koude puf; emmer + stoom + zucht; brul + ho-ho-ho; hese kwaakjes; sis + krakende kras + zuur; glasklopjes + glasharmonica; barst + "?" + "!"; zandhoos + djinn-zwiep). Niet beluisterd, alleen spectrogram. Nog niet in de ROM.
+
+### [v0.0.1197] - Cries: Evolutions of existing Pokémon, ronde 1 (19 dec)
+- Jordi: "Tijd om cries te bouwen, ga verder met de nieuwe evolutions van bestaande pokemon". Veertien cries (Hitmongroove, Krassault, Shuppetto, Skinguin, Dundragoon, Alphyena, Bibuilder, Sunova, Krickestro, Solclipse, Lunacrim, Volugo, Batango, Ledinaut) in `docs/concept/cries/evos/r1/`, script `tools/grounded/fu_cries_evos.py`; per soort een eigen klankbron en ritme (overzicht in `docs/concept/cries/README.md`); bandbegrensde zaag/blokgolf (les batch 3). Niet beluisterd, nog niet in de ROM.
+- Luisterpagina: https://claude.ai/artifact/3yE5BPTzxAcS7PnjiJgb1s
+- `fu_cries_pagina.py` vindt nu ook sprites van namen als "Hitmongroove" (Hitmontop).

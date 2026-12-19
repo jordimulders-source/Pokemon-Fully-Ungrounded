@@ -145,6 +145,25 @@ Ronde 3 (`legendaries/r3/`, alleen Yakuray): bellen en holle wiebeltoon (het bub
 
 Jordi over r3: "helemaal goed, noteer dat regional forms geen nieuwe cries krijgen, behalve de dustly lijn, want dat zijn geen regional forms". **Alle zes legendaries af** (`legendaries/af/`, Yakuray uit r3). Nog niet in de ROM.
 
+## Evolutions of existing Pokémon (`evos/`, 19 dec): Hitmongroove t/m Ledinaut
+Jordi: "Tijd om cries te bouwen, ga verder met de nieuwe evolutions van bestaande pokemon". Script `tools/grounded/fu_cries_evos.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); allemaal eindevoluties, 1,7–2,3 s met galm. Luisterpagina: https://claude.ai/artifact/3yE5BPTzxAcS7PnjiJgb1s
+
+Ronde 1 (`evos/r1/`, voorstel Claude, niet beluisterd, alleen spectrogram en volumeverloop):
+- Hitmongroove: capoeira-berimbau (geplukte snaar + kalebas-wah) in een toque "tsj-tsj DONG-DING", draaitrap-zwiep, landing in de aarde.
+- Krassault: rupsband van stalen schakels die steeds sneller rammelt, hydraulische kreun omhoog, twee kanonschoten met een plens water.
+- Shuppetto: twee houten klakjes, krakende marionettedraden, "heh-heh-heh-heh" in halve tonen omlaag, lange lage uithaal; twee mini-Shuppets piepen mee.
+- Skinguin: korte skizwiep met ijsgeknisper, dan één lange trompetterende koningspinguïnroep (twee zwevende stemmen die snel pulseren).
+- Dundragoon: lui brommend wakker worden, één trage gaap-brul die opengaat en wegzakt, "brrrt" van de boorstaart en een klein hupje.
+- Alphyena: hyena-whoop die omhoog trekt, dan gegiechel dat versnelt en zakt, grom en stoot eronder.
+- Bibuilder: staartklap op het water, druk geknaag/getok, kort zeurtje omhoog-omlaag, harde laatste tik.
+- Sunova: zon komt op (warme majeurgloed), blij huppelend gegiechel dat stijgt, bloei van belletjes (drieklank omhoog), zacht blad.
+- Krickestro: tik-tik met het stokje, drie krekels in een majeurakkoord zwellen aan, slotakkoord met feeënfonkeling.
+- Solclipse: lange, langzaam stijgende zon-dreun met schurende stenen; op de top de "diamantring" (één heldere klank) + coronavlam.
+- Lunacrim: drie hartslag-dreunen, elke keer lager, met een klagende tremolo-maantoon die meezakt; gebrokkel los van het ritme.
+- Volugo: wind die aanzwelt (de duik), één schelle gil die voorbijscheert (doppler), vonken in het kielzog.
+- Batango: ondersteboven: gekwetter zwelt áán uit niets en knapt af, twee honks (hamerkopvleerhond), vleugels klappen dicht, stroomzoem.
+- Ledinaut: fanfare "ta-DAAA" (kwart omhoog), dan wegraketten met keverzoem en sterrenfonkeling.
+
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"
 

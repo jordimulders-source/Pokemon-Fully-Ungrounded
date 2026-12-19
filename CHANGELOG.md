@@ -5579,3 +5579,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1236] - Cries batch 6 goedgekeurd (19 dec)
 - Jordi: "zet batch 6 naar af". `docs/concept/cries/batch6/af/` = Wagogogon, Hexpress (r8), Pitaling, Pitaleap, Pitarex (r2), Axolaunch, Pyrowyrm (r3), Sipmate (r1), Rowmate (r4). Nog niet in de ROM.
+
+### [v0.0.1237] - Cries batch 8, ronde 1: Stellet t/m Kudoro (19 dec)
+- Jordi: "volgende groep cries, vanaf stellet". `docs/concept/cries/batch8/r1/` (`tools/grounded/fu_cries_batch8.py`): Stellet, Supernyx, Singulord, Capybarrel, Capykart, Huacasa, Hornlet, Impalar, Kudoro (negen, zodat de impala-lijn heel blijft). Per lijn een motief uit de inspiratie (ster → supernova → zwart gat; capibara-klikspinnen; pututu-schelphoorn; dikdik-zikfluit → impala-snuifgrom → kudu-blaf + kudu-hoorn). Luisterpagina https://claude.ai/artifact/RAQuDKJ9XXfPasgX71SBt8. Niet beluisterd, nog niet in de ROM.

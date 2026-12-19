@@ -336,6 +336,23 @@ Ronde 1 (`batch7/r1/`, voorstel Claude, niet beluisterd, alleen spectrogram):
 - Orbiwatch: het oog zoomt in (servo), Sputnots piepjes lager en voller, het vragende eind als lange scan-piep omhoog en omlaag; ruimtegalm, 2,2 s.
 - Cosmodome: koppelt aan (zware klonk), de ring gaat draaien; de piepjes als akkoorden waarin steeds meer modules meedoen, dan één enorme lange akkoordpiep die omhoog zwaait en langzaam zakt, 5,7 s (langste cry van de game).
 
+## Batch 8 (`batch8/`, 19 dec): Stellet, Supernyx, Singulord, Capybarrel, Capykart, Huacasa, Hornlet, Impalar, Kudoro
+Jordi: "volgende groep cries, vanaf stellet". Negen i.p.v. acht, zodat de impala-lijn heel blijft. Script `tools/grounded/fu_cries_batch8.py`. Luisterpagina: https://claude.ai/artifact/RAQuDKJ9XXfPasgX71SBt8
+
+Ronde 1 (`batch8/r1/`, voorstel Claude, niet beluisterd, alleen spectrogram; Singulord en Impalar daarna minder ruisig gemaakt):
+- Lijnmotief ster-lijn = buitenaardse drakenroep in één boog omhoog-omlaag (ringmodulatie: metalig, zonder mond); de ster zoemt eronder.
+- Stellet: korte heldere boog, sterrenlicht fonkelt, zachte zoem en ruimtegalm, 1,4 s.
+- Supernyx: Stellets roep lager en raspender; zwelt op (zoem stijgt, klopt steeds sneller) en ontploft; schil dijt uit als dalende klankwolk, 3,2 s.
+- Singulord: alles wordt ingezogen (galm achterstevoren, spiraal van tjirps die sneller en lager gaan), dan de boog als diepe roep die in de horizon duikt; de kreunende brom van het zwarte gat in Perseus (NASA-sonificatie) blijft na, 3,8 s (korter dan Cosmodome).
+- Lijnmotief capibara = tevreden klik-spinnen (tuk-tuk-tuk op een neuzige brom), hol in het hout.
+- Capybarrel: kort klik-spinnetje, luie zucht omlaag, ton bonkt zacht, 1,1 s.
+- Capykart: het spinnen wordt de motor (kinder-brrrrum: optrekken, schakelen, optrekken), de blokjes wiebelen (driehoekje het hoogst), dan dezelfde luie zucht, 2,0 s.
+- Huacasa: deur schuurt open (steen over steen), dan blaast de tempel door zijn deur als een pututu (Inca-schelphoorn): holle hoorntoon omhoog, houden, zakken; twee zware stenen zakken terug, 3,5 s.
+- Lijnmotief impala-lijn = twee korte roepjes en een derde die anders is.
+- Hornlet: "zik-zik… ziii?" (dikdik-alarmfluit door de neus, de derde vragend omhoog), tikje van de speerpunt, 1,0 s.
+- Impalar: drie zware snuifgrommen (impalabok) op een vaste tel, de laatste lang en dalend; staal glanst ertussen, 1,7 s.
+- Kudoro: één diepe kudu-blaf, dan blaast hij zijn eigen kudu-hoorn: één lange glijdende hoorntoon omhoog, houden, waardig omlaag; goudglans, 2,8 s.
+
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh
 

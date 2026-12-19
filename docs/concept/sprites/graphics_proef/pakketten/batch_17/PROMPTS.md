@@ -124,11 +124,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a small round dragon: a bright blue head with a big rounded snout and a white star-like eye, a round pale white-blue body, small blue spike plates on the body, a blue split tail fin and small blue feet; we see its round pale body from behind with the blue spike plates and the split tail fin; the head is turned in profile over its shoulder at the right side so the blue snout and the white eye are visible.
+Body plan (keep it): a small round dragon: a bright blue head with a big rounded snout and a white star-like eye, a round pale white-blue body, small pointed blue front paws, a small pale blue membrane wing with a darker blue edge and a pointed blue tip rising from its back, a blue split tail fin and small blue feet; we see its round pale body from behind with the pale blue wing rising from its back and the split tail fin sticking out at the LEFT side; the head is turned in profile over its shoulder at the right side so the blue snout and the white eye are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; wings; a long neck; a smiling or open mouth; horns.
+AVOID: a small creature with empty space around it; big feathered or bat wings; a long neck; a smiling or open mouth; horns.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -143,7 +143,7 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a purple dragon with a round body that has a bright exploding star (an orange-yellow burst with cracks) glowing in its chest, glowing red-orange cracks over the body, two purple wings with fiery red-orange edges spread wide with small sparks flying off the tips, a curled purple tail and short legs; we see its purple back with the glowing cracks and the two fiery wings spread wide; the head is turned in profile over its shoulder at the right side so one orange eye is visible.
+Body plan (keep it): a purple dragon with a round body that has a bright exploding star (an orange-yellow burst with cracks) glowing in its chest, glowing red-orange cracks over the body, two pointed purple wings with fiery red-orange lower edges spread wide, breaking up at the tips into small loose purple shards, a purple tail curling upward with a red underside, and short legs; we see its purple back with the glowing cracks, the two wings spread wide with the loose shards at their tips, and the curled tail at the LEFT side; the head is turned in profile over its shoulder at the right side so one glowing pale yellow and orange eye without a pupil is visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 

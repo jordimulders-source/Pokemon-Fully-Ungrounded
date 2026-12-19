@@ -21,11 +21,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a tiny gnome standing on two short legs, with a big lavender pointed hat pulled down over its eyes with the tip bent to the right, a round pink body, a blue lower half and legs, and small round pink hands; we see the back of the lavender hat with its bent tip, the round pink back and the blue lower half; the head is turned in profile over its shoulder at the right side so only the round pink nose under the hat brim is visible; no eyes, no mouth, no beard.
+Body plan (keep it): a tiny gnome standing on two short legs, with a big lavender pointed hat pulled down over its eyes with the tip bent to the LEFT, a round pink body, a blue lower half and legs, and small round pink hands; we see the back of the lavender hat with its bent tip, the round pink back and the blue lower half; the head is turned in profile over its shoulder at the right side so only the round pink nose under the hat brim is visible; no eyes, no mouth, no beard.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; visible eyes under the hat; a mouth or a smile; a beard or mustache; a straight upright hat tip; a red hat.
+AVOID: a small creature with empty space around it; visible eyes under the hat; a mouth or a smile; a beard or mustache; a straight upright hat tip; the hat tip bent to the right; a red hat.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -51,11 +51,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a stout gnome standing on two legs, with a big lavender pointed hat pulled down over its eyes with a long tip drooping to the right, a round pink body, a big cream mustache sticking out at both sides of the face, a brown belt, blue trousers and blue feet; we see the back of the hat with its drooping tip, the pink back with the brown belt and the blue trousers; the head is turned in profile over its shoulder at the right side so the round pink nose and the cream mustache are visible; no eyes, no mouth.
+Body plan (keep it): a stout gnome standing on two legs, with a big lavender pointed hat pulled down over its eyes with a long tip drooping to the LEFT, a round pink body, a big cream mustache sticking out at both sides of the face, a brown belt, blue trousers and blue feet; we see the back of the hat with its drooping tip, the pink back with the brown belt and the blue trousers; the head is turned in profile over its shoulder at the right side so the round pink nose and the cream mustache are visible; no eyes, no mouth.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; visible eyes under the hat; a mouth or a smile; a long beard; brown boots; a red hat.
+AVOID: a small creature with empty space around it; visible eyes under the hat; a mouth or a smile; a long beard; brown boots; the hat tip drooping to the right; a red hat.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -81,11 +81,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a stout gnome standing on two legs, leaning on a grey stone walking stick, with a big grey rocky pointed hat pulled down over its eyes with the tip drooping to the right, a grey stone beard, a pink body cracked into plates like stone, rough grey rocks growing out of its shoulders and back, blue trousers and grey stone shoes; we see the grey rocky hat from behind, the grey rocks on the shoulders and back, the pink cracked back and the blue trousers; the head is turned in profile over its shoulder at the right side so the round pink nose and the grey stone beard are visible; no eyes, no mouth.
+Body plan (keep it): a stout gnome standing on two legs, leaning on a grey stone walking stick held in its hand at the far RIGHT side, with a big grey rocky pointed hat pulled down over its eyes with the tip drooping to the LEFT, a grey stone beard, a pink body cracked into plates like stone, rough grey rocks growing out of its shoulders and back (the big rock slab rises behind its LEFT shoulder), a wide grey stone band around the waist, blue trousers and grey stone shoes; we see the grey rocky hat from behind, the grey rocks on the shoulders and back, the pink cracked back and the blue trousers; the head is turned in profile over its shoulder at the right side so the round pink nose and the grey stone beard are visible; no eyes, no mouth.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; a cloth cape or a backpack; visible eyes; a mouth; a smooth pink body without cracks; a brown wooden stick.
+AVOID: a small creature with empty space around it; a cloth cape or a backpack; visible eyes; a mouth; a smooth pink body without cracks; a brown wooden stick; the stick on the left side; the hat tip drooping to the right.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -111,11 +111,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a stout gnome standing on two legs, holding a long icicle as a walking stick, with a big pale blue icy pointed hat pulled down over its eyes, a long beard of icicles, a pink body cracked into plates, pale blue ice growing out of its shoulders and back, a white icy band at the waist, blue trousers and white boots; we see the icy hat from behind, the ice on the shoulders and back, the pink cracked back and the blue trousers; the head is turned in profile over its shoulder at the right side so the round pink nose and the icicle beard are visible; no eyes, no mouth.
+Body plan (keep it): a stout gnome standing on two legs, holding a long icicle as a walking stick in its hand at the far RIGHT side, with a big pale blue icy pointed hat pulled down over its eyes, a long beard of icicles, a pink body cracked into plates, pale blue ice growing out of its shoulders and back (the big ice spikes rise behind its LEFT shoulder), a white icy band at the waist, blue trousers and white boots; we see the icy hat from behind, the ice on the shoulders and back, the pink cracked back and the blue trousers; the head is turned in profile over its shoulder at the right side so the round pink nose and the icicle beard are visible; no eyes, no mouth.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; a cloth cape or a backpack; visible eyes; a mouth; snow instead of ice; a smooth pink body without cracks.
+AVOID: a small creature with empty space around it; a cloth cape or a backpack; visible eyes; a mouth; snow instead of ice; a smooth pink body without cracks; the stick on the left side.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -141,11 +141,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a stout gnome standing on two legs, holding a wooden branch as a walking stick, with a big hat of large green leaves pulled down over its eyes, a beard of light green leaves, a pink body cracked into plates, a twiggy wooden branch with small leaves growing out of its back and shoulder, a brown belt, blue trousers and brown boots; we see the leaf hat from behind, the branch on its back, the pink cracked back with the belt and the blue trousers; the head is turned in profile over its shoulder at the right side so the round pink nose and the leaf beard are visible; no eyes, no mouth.
+Body plan (keep it): a stout gnome standing on two legs, holding a wooden branch as a walking stick in its hand at the far RIGHT side, with a big hat of large green leaves pulled down over its eyes, a beard of light green leaves, a pink body cracked into plates, a twiggy wooden branch with small leaves growing out of its back behind its LEFT shoulder, a brown belt, blue trousers and brown boots; we see the leaf hat from behind, the branch on its back, the pink cracked back with the belt and the blue trousers; the head is turned in profile over its shoulder at the right side so the round pink nose and the leaf beard are visible; no eyes, no mouth.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; a cloth cape or a backpack; visible eyes; a mouth; flowers; a smooth pink body without cracks.
+AVOID: a small creature with empty space around it; a cloth cape or a backpack; visible eyes; a mouth; flowers; a smooth pink body without cracks; the stick on the left side.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

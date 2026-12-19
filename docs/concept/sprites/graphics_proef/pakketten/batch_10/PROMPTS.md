@@ -21,7 +21,7 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a dark red squid-like creature with a tall mantle ending in a pointed fin on top, two short round cannons on its shoulders, two tentacles rolled up at the bottom like tank treads, and the other tentacles curling out to the sides with yellow suckers; we see the tall red mantle from behind with its pointed top, the two shoulder cannons, the curling tentacles and the rear of the two tread tentacles; the head is turned in profile over its shoulder at the right side so one angry yellow eye is visible; no mouth.
+Body plan (keep it): a dark red squid-like creature with a tall mantle ending in a pointed fin on top, two short round cannons with dark round openings (one at the end of a raised tentacle at the upper RIGHT, one on the left shoulder), two tentacles rolled up at the bottom like tank treads, and the other tentacles curling out to the sides with yellow suckers; we see the tall red mantle from behind with its pointed top, the two cannons (upper right and left shoulder), the curling tentacles and the rear of the two tread tentacles; the head is turned in profile over its shoulder at the right side so one angry yellow eye is visible; no mouth.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
@@ -51,11 +51,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a huge puppet head split down the middle into a grey half and a red half with stitches, with a jagged zigzag grin and a pointed jester-cap tip bending over to one side, two crossed grey bone-like marionette sticks at both sides, and two small blue-purple puppet ghosts dangling below on thin strings; we see the back of the head (grey half and red half, stitched, no face), the bending cap tip, the two crossed sticks, the strings and the two small puppets dangling.
+Body plan (keep it): a huge puppet head split down the middle into a grey half at the RIGHT and a red half at the LEFT with stitches, with a jagged zigzag grin and a pointed red jester-cap tip bending over to the LEFT, a small grey stub at the bottom center below the head, two crossed grey bone-like marionette sticks (one at the left, one at the right), thin pale lavender strings hanging from them with a small grey ring on one of the right strings, and two small blue-purple puppet ghosts with pointed heads and blue eyes dangling below on the strings (one at the lower left, one at the lower right); we see the back of the head (grey half at the right, red half at the left, stitched, no face), the red cap tip bending over to the left, the grey stub, the two crossed sticks, the strings with the small ring and the two small puppets dangling.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; a face on the back; a body, arms or legs under the head; a zipper mouth; a round head without the cap tip; the dangling puppets missing.
+AVOID: a small creature with empty space around it; a face on the back; a body, arms or legs under the head; a zipper mouth; a round head without the cap tip; the cap tip bending to the right; the dangling puppets missing.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -81,7 +81,7 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a red and white penguin-like bird leaning far forward as if racing down a ski slope, with a red body and white belly, wings pressed back along its body, a head shaped like a red ski cap whose tip sweeps back with a white edge, white eyebrows, a sleek yellow beak and two long yellow ski-shaped feet pointing forward; we see its red back, the swept-back wings, the cap-shaped head and the two yellow skis; the head is turned in profile over its shoulder at the right side so one eye, the white eyebrow and the yellow beak are visible.
+Body plan (keep it): a red and white penguin-like bird leaning far forward as if racing down a ski slope, with a red body and white belly, wings pressed back along its body, a head shaped like a red ski cap whose tip sweeps back with a white edge and ends in a small white tuft, white eyebrows, a sleek yellow beak and two long yellow ski-shaped feet pointing forward; we see its red back, the swept-back wings, the cap-shaped head and the two yellow skis; the head is turned in profile over its shoulder at the right side so one eye, the white eyebrow and the yellow beak are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
@@ -171,11 +171,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a stocky, buff brown beaver standing on two legs with a cream belly, a large dark brown muzzle with buck teeth, the top of its head a dome of darker brown fur with a rim like a hard hat that is part of its head, a round orange tail with white stripes, and a big carpenter's pencil with a gnawed pointed tip carried on its shoulder; we see its brown back, the furry hard-hat dome, the striped orange tail and the pencil on the shoulder; the head is turned in profile over its shoulder at the right side so one eye, the dark muzzle and the buck teeth are visible.
+Body plan (keep it): a stocky, buff brown beaver standing on two legs with a cream belly, a large dark brown muzzle with buck teeth, the top of its head a dome of darker brown fur with a rim like a hard hat that is part of its head, a round orange tail with white stripes, and a big dark grey-brown carpenter's pencil with a gnawed cream wooden tip and a dark point, carried diagonally on its shoulder: the tip sticks out at the far RIGHT and the blunt dark end sticks up at the upper left; we see its brown back, the furry hard-hat dome, the striped orange tail and the pencil on the shoulder (tip at the far right); the head is turned in profile over its shoulder at the right side so one eye, the dark muzzle and the buck teeth are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; a separate helmet or clothing; a flat paddle tail; a wooden log instead of the pencil; a smile.
+AVOID: a small creature with empty space around it; a separate helmet or clothing; a flat paddle tail; a wooden log instead of the pencil; the pencil tip pointing to the left; a smile.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -222,11 +222,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a tall, thin red insect conductor standing on two thin black legs, wearing long black tailcoat-like wings with red lining, a white bow at its throat, two long thin red ribbon-like antennae curling back, and holding a long thin black baton high in one raised arm; we see its back with the long black tailcoat wings hanging down, the red antennae ribbons and the raised arm with the baton; the head is turned in profile over its shoulder at the right side so one dark eye is visible.
+Body plan (keep it): a tall, thin red insect conductor standing on two thin black legs, wearing long black tailcoat-like wings with red lining, a white bow at its throat, a black curled mustache, two long thin red ribbon-like antennae curling back, black arms and hands, and holding a long thin black baton high in its raised arm at the RIGHT, the baton pointing up and to the right, with the other arm stretched out to the left; we see its back with the long black tailcoat wings hanging down, the red antennae ribbons and the raised arm with the baton at the right; the head is turned in profile over its shoulder at the right side so one dark eye and the curled black mustache are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; a violin or other instrument; red tailcoat wings instead of black; short antennae; the baton missing; a smile.
+AVOID: a small creature with empty space around it; a violin or other instrument; red tailcoat wings instead of black; short antennae; the baton missing; the baton on the left side; a smile.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

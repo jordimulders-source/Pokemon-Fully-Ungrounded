@@ -21,7 +21,7 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a plump light brown four-legged animal with a wooden barrel lying around its body (orange-brown planks with three dark grey metal bands), a big blunt dark grey snout and small round ears; we see the barrel around its back with the three bands, the brown rump and the rear legs, with no tail; the head is turned in profile over its shoulder at the right side so one eye, the dark grey snout and one small ear are visible.
+Body plan (keep it): a plump light brown four-legged animal with a wooden barrel lying around its body (orange-brown planks with two dark grey metal bands), a big blunt dark grey snout with two small white front teeth below it and two small round ears; we see the barrel around its back with the two bands, the brown rump and the rear legs, with no tail; the head is turned in profile over its shoulder at the right side so one eye, the dark grey snout with the two white teeth and one small ear are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
@@ -81,11 +81,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a mound-shaped building of grey stone blocks with stepped terraces going up to a rounded top and small patches of green moss; on the front it has two trapezoid windows glowing gold and a dark doorway; we see the back of the stone building: plain stepped stone walls with moss patches, no doorway and no windows.
+Body plan (keep it): a mound-shaped building of grey stone blocks with stepped terraces going up, crowned by several small pointed triangular stone peaks, and small patches of green moss; on the front it has two small glowing amber-gold slit eyes and a dark doorway; we see the back of the stone building: plain stepped stone walls with moss patches and the small pointed stone peaks on top, no doorway and no eyes.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; windows, eyes or a doorway on the back; a pointed pyramid top; arms or legs; plants growing out of the top.
+AVOID: a small creature with empty space around it; windows, eyes or a doorway on the back; one single big pointed pyramid top; arms or legs; plants growing out of the top.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -102,7 +102,7 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a small brown antelope with a cream belly, large pointed ears, a big dark eye with a cream eye ring, a dark grey nose tip, a short tail and two short dark horns with grey tips on its head; we see its brown back, the short tail and the rear legs; the head is turned in profile over its shoulder at the right side so one eye with its cream ring, the dark nose, one ear and the two short horns are visible.
+Body plan (keep it): a small brown antelope with a cream belly, large pointed ears, a big dark eye with a cream eye ring, a dark grey nose tip, a short upright tail and two short thin horns on its head, each a light brown shaft with a dark grey pointed spear-shaped tip; we see its brown back, the short tail and the rear legs; the head is turned in profile over its shoulder at the right side so one eye with its cream ring, the dark nose, one ear and the two short horns are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
@@ -196,7 +196,7 @@ Body plan (keep it): a glitching, scrambled mass of grey and black pixels with b
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; a face, eyes or a mouth; a clear animal shape; smooth outlines; bright colors.
+AVOID: a small creature with empty space around it; a face, eyes or a mouth; a clear animal shape; smooth outlines; large areas of bright color.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -213,11 +213,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a dark round glitching body made of black and grey speckled pixels, with two angry red-and-yellow eyes and a jagged zigzag grin of cyan and yellow on the front, and scattered grey pixels and broken streaks trailing off on both sides; we see the back of the dark round body (speckled grey and black, no face visible) and the scattered pixels trailing behind.
+Body plan (keep it): a dark round glitching body made of black and grey speckled pixels, with two angry dark red eyes with yellow-green irises and a jagged zigzag grin of yellow-green and cyan on the front, a few loose cyan pixels, a large trail of scattered dark grey and black pixels breaking off toward the lower RIGHT, and smaller broken grey streaks on the left side; we see the back of the dark round body (speckled grey and black, no face visible) with the large scattered-pixel trail toward the lower RIGHT and the smaller broken streaks on the left.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; a face on the back; legs or antennae like a real insect; a smooth round body without glitch pixels.
+AVOID: a small creature with empty space around it; a face on the back; legs or antennae like a real insect; a smooth round body without glitch pixels; the large pixel trail on the left side.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

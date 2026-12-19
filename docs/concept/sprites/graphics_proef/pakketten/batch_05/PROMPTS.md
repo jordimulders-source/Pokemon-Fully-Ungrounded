@@ -51,7 +51,7 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a long pink serpent bent in big S-shaped loops, with a cream-yellow head that looks like a flame with pink flame edges, a few small orange sparkles around the head, and the tail ending in a pointed pink firework rocket with yellow stripes; we see the pink loops of the body from the back and the rocket tail; the flame head is turned in profile at the right side so one eye is visible.
+Body plan (keep it): a long serpent bent in big S-shaped loops, its body pink near the head and turning red toward the tail, with a cream-yellow head that looks like a flame with pink flame edges, a few small orange sparkles around the head, and the tail ending in a pointed pink firework rocket with yellow stripes; we see the pink and red loops of the body from the back and the rocket tail; the flame head is turned in profile at the right side so one eye is visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
@@ -72,11 +72,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a round brown gourd-shaped creature with two small pointed horns at the sides of the top, a metal rim on top holding green herbs, a metal straw sticking up out of the herbs, short stubby arms and two small feet; we see the smooth brown back of the gourd, the two horns, the metal rim with the herbs and the straw, and the feet; the face is turned in profile at the right side so one eye hole filled with green herbs and the open mouth hole are visible; no nose.
+Body plan (keep it): a round brown gourd-shaped creature with two small pointed horns at the sides of the top, a metal rim on top holding green herbs, a metal straw sticking up out of the herbs and leaning up to the LEFT, short stubby arms and two small feet; we see the smooth brown back of the gourd, the two horns, the metal rim with the herbs and the straw, and the feet; the face is turned in profile at the right side so one eye hole filled with green herbs, the small rounded brown nose bump below it and the open mouth hole are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; a nose; eyes with pupils; leaves growing out of the body; the straw or the horns missing.
+AVOID: a small creature with empty space around it; the straw leaning to the right; eyes with pupils; leaves growing out of the body; the straw or the horns missing.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -102,11 +102,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a long brown gourd lying on its side like a boat, with a metal rim full of green herbs at its left end, and a small angry creature made of green leafy herbs sitting in it at the right, rowing with two long metal straws as oars, with a little blue water splash at the right; we see the back of the gourd boat, the green herb creature from behind and the two metal oars.
+Body plan (keep it): a long brown gourd lying on its side like a boat, with a metal rim full of green herbs at its left end, and a small angry creature made of green leafy herbs sitting in it at the right, rowing with two long metal straws as oars (one straw ends in a small oval spoon-like filter end), with a little blue water splash at the right; we see the back of the gourd boat, the green herb creature from behind and the two metal oars.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; a wooden boat or canoe; a person or a human face; paddles with wide blades; the herb rim missing.
+AVOID: a small creature with empty space around it; a wooden boat or canoe; a person or a human face; wooden paddles with wide blades; the herb rim missing.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -192,11 +192,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a small black imp standing on two brown furry goat legs, with red-orange flames as hair on its head, two small dark red horns, pointed ears and a thin black tail ending in a flame tip; we see its black back, the flame hair, the horns and the tail with the flame tip; the head is turned in profile over its shoulder at the right side so one eye and the open laughing mouth are visible.
+Body plan (keep it): a small black imp standing on two brown furry goat legs, with red-orange flames as hair on its head, two small dark red horns, pointed ears, two short thin black arms held out to the sides and a thin black tail ending in a flame tip; we see its black back, the flame hair, the horns, the arms and the tail, which curves out at the LEFT side and ends in the flame tip; the head is turned in profile over its shoulder at the right side so one eye and the open laughing mouth are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; wings; a pitchfork; black legs instead of brown furry legs; big horns.
+AVOID: a small creature with empty space around it; wings; a pitchfork; black legs instead of brown furry legs; big horns; the tail on the right side.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -222,11 +222,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a goat-like devil sitting cross-legged, with huge curled dark brown ram horns, a cream goat face, a mane of red and orange flames around its neck and shoulders, a black body, brown furry crossed legs, a small fire burning in one raised palm and a thin black tail curling into a loop and ending in a flame; we see its black back with the flame mane, the curled horns, the fire in its hand and the tail with the flame; the head is turned in profile over its shoulder at the right side so one red eye and the cream goat muzzle are visible.
+Body plan (keep it): a goat-like devil sitting cross-legged, with huge curled dark brown ram horns, red and orange flame hair on top of the head between the horns, a cream goat face, a mane of red and orange flames around its neck and shoulders, a black body, brown furry crossed legs, a small fire burning in one raised palm and a thin black tail curling into a loop and ending in a flame; we see its black back with the flame mane, the curled horns, the flame hair, the fire in its raised hand at the far RIGHT side and the tail curling out at the far LEFT side with the flame; the head is turned in profile over its shoulder at the right side so one red eye and the cream goat muzzle are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; wings; standing up; straight horns; the fire in the hand missing; a smile.
+AVOID: a small creature with empty space around it; wings; standing up; straight horns; the fire in the hand missing; the fire hand on the left side; the tail on the right side; a smile.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

@@ -5745,3 +5745,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v0.0.1283] - Sunperor-rug afgeknipt
 - Jordi: "je moet deze wel afknippen ongeveer halverwege het lichaam". `rug_af/sunperor.png` = sunperor_rug_v2 tot en met rij 49 (midden van het lijf), onderkant op y 63. Ongeknipt en een knip tot en met rij 52 in `rug_af/varianten/`.
 - Analyse ruggen bijgesteld na Jordi: Mamallpa is niet dun, regional forms was speculatie, Scrapstack heeft juist veel kleine onderdelen (en het oog verdween netjes).
+
+### [v0.0.1284] - Open rugprompts gecontroleerd
+- Jordi: "controleer de openstaande rugprompts tijdens de pauze". Alle 107 open prompts (batch 02–18) naast de front gecontroleerd; 61 aangepast in Body plan/AVOID (ontbrekende onderdelen zoals de vlammenhaar van Blasphlamous, de snor van Krickestro, het vlies van Stellet; kleuren zoals Pyrowyrm en Stinkling; aantallen zoals Capybarrel; AVOID-punten die op de front staan, zoals de neus van Sipmate, de armstompjes van Sloshie, de vleugel van Stellet; eenzijdige onderdelen met een vaste kant). Pupoodle: sprieten crème met grijsbeige binnenkant.
+- Kantregel: spiegelen (front links → rug rechts), vastgelegd in `docs/lessen/GEMINI.md`. Open vragen voor Jordi in `graphics_proef/OVERDRACHT.md` (Hitmongroove, Hitmonlee, Princadee e.a.). Werkbank bijgewerkt.

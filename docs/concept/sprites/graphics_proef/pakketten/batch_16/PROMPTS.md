@@ -18,11 +18,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a stocky humanoid that is a living sculpture of pale blue ice with sharp facets, standing wide in a boxing stance, with a jagged icy top on its head and large cube-shaped ice fists that grow straight out of its forearms, one raised high in an uppercut; we see its faceted icy back, the broad shoulders, the raised cube fist and the legs; the head is turned in profile over its shoulder at the right side so one eye and the jaw are visible.
+Body plan (keep it): a stocky humanoid that is a living sculpture of pale blue ice with sharp facets, standing wide in a boxing stance, with a jagged icy top on its head and large cube-shaped ice fists that grow straight out of its forearms, one raised high in an uppercut; we see its faceted icy back, the broad shoulders, the raised cube fist and the legs; the uppercut fist is raised high at the RIGHT side; the head is turned in profile over its shoulder at the right side so one eye and the jaw are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; boxing gloves; round fists; clothing or a tunic; snow instead of clear ice; a smile.
+AVOID: a small creature with empty space around it; boxing gloves; round fists; clothing or a tunic; snow instead of clear ice; a smile; the raised fist at the left side.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -48,11 +48,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): an orange boxy sound system with a pointed orange middle part that has a face and a green equalizer screen on the front, a small black speaker with two round woofers on the left, a large black speaker with two round woofers on the right, a pale green glow around its whole outline and a small pale green lightning bolt sticking up on top; we see the back of the sound system: plain orange back panels with no face, no screen and no woofers, with the green glow around it and the lightning bolt on top.
+Body plan (keep it): an orange boxy sound system with a pointed orange middle part that has a face and a green equalizer screen on the front, a small black speaker with two round woofers on the left, a large black speaker with two round woofers on the right, a pale green glow around its whole outline and a small pale green lightning bolt sticking up on top; we see the back of the sound system: plain orange back panels with no face, no screen and no woofers, with the green glow around it and the lightning bolt on top; seen from behind, the large speaker is at the LEFT and the small speaker at the RIGHT.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; a face, screen or woofers on the back; arms or legs; cables; a round ghost body.
+AVOID: a small creature with empty space around it; a face, screen or woofers on the back; arms or legs; a round ghost body; the large speaker at the right.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

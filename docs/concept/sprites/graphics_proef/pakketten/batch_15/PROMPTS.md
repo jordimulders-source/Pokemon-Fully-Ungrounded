@@ -21,11 +21,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a dark blue-grey gentleman in a fencing lunge, with a dark bowler hat with dark hair tufts sticking out sideways under it, a white face with a black mustache, a white shirt front, round dark shoulder balls, a long hooked cane held out in one hand and white shoes; we see its dark blue-grey back, the bowler hat with the hair tufts, the cane and the legs in the lunge; the head is turned in profile over its shoulder at the right side so one eye and the black mustache are visible.
+Body plan (keep it): a dark blue-grey gentleman in a fencing lunge, with a dark bowler hat with dark hair tufts sticking out sideways under it, a white face with a black mustache, a white shirt front, round dark shoulder balls, a long hooked cane held out in one hand and white shoes; we see its dark blue-grey back, the bowler hat with the hair tufts, the cane and the legs in the lunge; the cane is held out at the RIGHT side, its hooked handle at the top; the head is turned in profile over its shoulder at the right side so one eye and the black mustache are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; a monocle; a top hat; red cheeks; a cape; a smile.
+AVOID: a small creature with empty space around it; a monocle; a top hat; red cheeks; a cape; a smile; the cane at the left side.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -81,11 +81,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a round dark navy tadpole-like creature with a yellow band around the top of its head, a few small icy crystals with red specks on its head, red lips, an icy round belly window with a red spiral on the front, and a curled icy blue tail fin with a red line; we see the round dark navy back with the yellow band on the head, the icy crystals and the tail fin; the head is turned in profile over its shoulder at the right side so one eye and the red lips are visible.
+Body plan (keep it): a round dark navy tadpole-like creature with a yellow band around the top of its head, a few small icy crystals with red specks on its head, red lips, an icy round belly window with a red spiral on the front, a long, flat, pointed oval icy blue tail fin with a red line along its middle, and two small dark grey feet; we see the round dark navy back with the yellow band on the head, the icy crystals and the tail fin sticking out at the LEFT side; the head is turned in profile over its shoulder at the right side so one eye and the red lips are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; a spiral on the back; legs; a white or blue body; a smile.
+AVOID: a small creature with empty space around it; a spiral on the back; long legs; a curled tail; the tail at the right side; a white or blue body; a smile.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -111,7 +111,7 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a slim frog-like creature standing on two legs, with a yellow and black harlequin pattern (yellow face, belly and limbs with black patches), a red spiral on the belly, icy crystal fins with red specks on the shoulders and back, and light blue icy fists; we see its black-and-yellow back, the icy crystal fins along the shoulders and back, the icy fists at the sides and the legs; the head is turned in profile over its shoulder at the right side so one eye and the wide mouth are visible.
+Body plan (keep it): a slim frog-like creature standing on two legs, with a yellow and black harlequin pattern (yellow face, belly and limbs with black patches), a red spiral on the belly, icy crystal fins with red specks on the shoulders and back, on the elbows and on the hips, and light blue icy fists; we see its black-and-yellow back, the icy crystal fins along the shoulders and back, on the elbows and on the hips, the icy fists at the sides and the legs; the head is turned in profile over its shoulder at the right side so one eye and the wide mouth are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
@@ -141,7 +141,7 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a muscular frog-like creature standing on two legs, with a yellow and black harlequin pattern (yellow face, belly and limbs with black patches), a red spiral on the belly, large icy crystal fins with red specks on the shoulders and back, and big light blue icy fists; we see its black-and-yellow back, the large icy crystal fins on the shoulders and back, the big icy fists at the sides and the legs; the head is turned in profile over its shoulder at the right side so one eye and the wide mouth are visible.
+Body plan (keep it): a muscular frog-like creature standing on two legs, with a yellow and black harlequin pattern (yellow face, belly and limbs with black patches), a red spiral on the belly, large icy crystal fins with red specks on the shoulders and back, on the forearms and on the lower legs, and big light blue icy fists; we see its black-and-yellow back, the large icy crystal fins on the shoulders and back, on the forearms and on the lower legs, the big icy fists at the sides and the legs; the head is turned in profile over its shoulder at the right side so one eye and the wide mouth are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
@@ -201,11 +201,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a big brown mud creature with a cone-shaped, swirled tip on top of its head like soft-serve, a huge open mouth on the front, and one mud arm curling up high on the right like a wave, spreading out into a puddle at the bottom; we see the back of the swirled cone tip, the smooth brown mud back and the curling mud arm, with no open mouth visible.
+Body plan (keep it): a big brown mud creature with a cone-shaped, swirled tip on top of its head like soft-serve, a huge open mouth on the front, and one mud arm curling up high on the right like a wave, spreading out into a puddle at the bottom; we see the back of the swirled cone tip, the smooth brown mud back and the curling mud arm with mud dripping from it, with no open mouth visible; in this back view the curling arm rises at the LEFT side.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; a purple or green color; a mouth on the back; two raised arms; a round head without the cone tip.
+AVOID: a small creature with empty space around it; a purple or green color; a mouth on the back; two raised arms; a round head without the cone tip; the arm at the right side.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

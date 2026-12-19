@@ -42,11 +42,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a golden-yellow cloud of sand whose top is shaped like a bumpy brain with folds, with two eyes on the front below the brain, a floating golden question mark as its left hand and a floating golden exclamation mark as its right hand, and its body swirling down into a small broken pale blue glass hourglass at the bottom; we see the back of the golden sand body, the bumpy brain folds from behind, the broken hourglass at the bottom and the question mark and exclamation mark floating at the sides; no eyes visible from behind.
+Body plan (keep it): a golden-yellow cloud of sand whose top is shaped like a bumpy brain with folds, with two eyes on the front below the brain, a golden question mark at the end of its sand arm on the RIGHT side and a floating golden exclamation mark by its sand arm on the LEFT side, and its body swirling down into a small pale blue glass hourglass with brown caps lying on its side at the bottom; we see the back of the golden sand body, the bumpy brain folds from behind, the hourglass lying on its side at the bottom, the question mark at the RIGHT side and the exclamation mark at the LEFT side; no eyes visible from behind.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; eyes or a face on the back; real hands; a smooth round head without brain folds; legs.
+AVOID: a small creature with empty space around it; eyes or a face on the back; real hands; a smooth round head without brain folds; legs; the question mark on the left side.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -123,11 +123,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a big flightless dark grey bird running low in a forward lean, with a huge axe-shaped grey stone beak, a red and orange patch on the neck, red-orange streaks on its small wings and back, a short fanned tail and long thin brown legs with claws; we see its dark back with the red-orange streaks, the small wings and the tail; the head is turned in profile over its shoulder at the right side so one eye and the heavy axe-shaped beak are visible.
+Body plan (keep it): a big flightless dark grey bird running low in a forward lean, with a tall rust-brown head with orange highlights, a huge axe-shaped grey stone beak, a red and orange patch on the neck, red-orange streaks on its small wings and back, a long straight pointed dark grey tail sticking out backward and long thin tan legs with claws; we see its dark back with the red-orange streaks, the small wings and the long pointed tail; the head is turned in profile over its shoulder at the right side so the rust-brown head, one white eye and the heavy axe-shaped beak are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; large flying wings; a normal thin beak; a crest; standing upright.
+AVOID: a small creature with empty space around it; large flying wings; a normal thin beak; a crest; standing upright; a short fanned tail.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -183,7 +183,7 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a big stone beast on four thick dark grey legs, with a heavy brown domed shell with tan stripes, one large pale yellow cone-shaped horn sticking up on top of the shell, and a thick tail made of rings of bony plates that curls up behind it; we see the domed brown shell with its tan stripes and the pale horn, the thick legs and the ringed tail; the head is turned in profile over its shoulder at the right side so one orange eye and the heavy dark grey snout are visible.
+Body plan (keep it): a big stone beast on four thick dark grey legs, with a heavy brown domed shell with tan stripes, one large pale yellow cone-shaped horn sticking up on top of the front part of the shell (the head end), and a thick tail made of rings of bony plates that curls up behind it; we see the domed brown shell with its tan stripes and the pale horn, the thick legs and the ringed tail; the head is turned in profile over its shoulder at the right side so one orange eye and the heavy dark grey snout are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 

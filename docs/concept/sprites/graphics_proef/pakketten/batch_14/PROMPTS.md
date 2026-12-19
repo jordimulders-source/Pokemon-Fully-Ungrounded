@@ -21,11 +21,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a green bird with a tall headdress of yellow and green feathers fanning up and out, green wings with yellow and blue tips spread out to the sides, a yellow feather band around its middle, a pink beak and thin pink legs; we see its green back, the spread wings and the tall feather headdress from behind; the head is turned in profile over its shoulder at the right side so one eye and the pink beak are visible.
+Body plan (keep it): a green bird with a tall headdress of yellow and green feathers fanning up and out, green wings with yellow and blue tips spread out to the sides with one raised high, a yellow feather collar around its neck, a yellow feather fringe around its middle, a pink beak and thin pink legs; we see its green back, the spread wings, the yellow collar and fringe and the tall feather headdress from behind; the raised wing is at the LEFT side, reaching up toward the upper left, the other wing spreads out lower at the right; the head is turned in profile over its shoulder at the right side so one eye and the pink beak are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; a small crest instead of the tall headdress; folded wings; red or pink feathers; a smile.
+AVOID: a small creature with empty space around it; a small crest instead of the tall headdress; folded wings; red or pink feathers; a smile; the raised wing at the right side.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -153,7 +153,7 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a muscular rust-red creature standing on two legs in a fighting stance with raised fists, with a wide-brimmed hat with a brown crown and a broad olive-tan brim, a flat yellow-tan bill, an olive-green poncho over the shoulders and olive wraps on its legs; we see the hat, the olive poncho on its back, the raised fists and the legs; the head is turned in profile over its shoulder at the right side so one eye and the bill under the hat brim are visible.
+Body plan (keep it): a muscular rust-red creature standing on two legs in a fighting stance with raised fists, with a wide-brimmed hat with a brown crown and a broad olive-tan brim, a flat yellow-tan bill, an olive-green poncho over the shoulders and olive wraps on its legs; we see the hat, the olive poncho on its back, the raised fists and the legs, with the fist that is held out furthest at the RIGHT side; the head is turned in profile over its shoulder at the right side so one eye and the bill under the hat brim are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
@@ -213,7 +213,7 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a slim boxer drawn in old-fashioned black-and-white cartoon style, with a white head, black hair spikes combed back, a thin black mustache, round grey shoulder balls, grey boxing gloves, a bare white torso with a black V pattern, black shorts, thin legs and black shoes; we see its white back, the round shoulder balls, the black hair spikes and the black shorts; the head is turned in profile over its shoulder at the right side so one eye and the thin mustache are visible.
+Body plan (keep it): a slim boxer drawn in old-fashioned black-and-white cartoon style, with a white head, black hair spikes combed back, a thin black mustache, round grey shoulder balls, grey boxing gloves, a bare white torso with a black V pattern, black shorts, thin legs and black shoes; we see its white back, the round shoulder balls, the black hair spikes and the black shorts, with the arm stretched out sideways with its grey glove at the RIGHT side; the head is turned in profile over its shoulder at the right side so one eye and the thin mustache are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 

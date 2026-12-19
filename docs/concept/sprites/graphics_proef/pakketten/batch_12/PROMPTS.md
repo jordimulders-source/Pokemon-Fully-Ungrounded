@@ -21,7 +21,7 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a lanky grey fox-like creature standing on two legs, with dark grey shoulder pads, a white chest, two tall pointed ears, a red diamond on its forehead, a curling grey mustache, long thin arms holding one playing card in one hand, and a long thick grey tail; we see its grey back with the dark shoulder pads, the two pointed ears and the long tail; the head is turned in profile over its shoulder at the right side so one pointed ear, one eye, the long snout and the curling mustache are visible.
+Body plan (keep it): a lanky grey fox-like creature standing on two legs, with dark grey shoulder pads, a white chest, two tall pointed ears, a red diamond on its forehead, a curling grey mustache, long thin arms with dark forearms, dark knee pads, one white playing card with a black suit symbol held up in the hand at the RIGHT while the other hand is open at the left, and a long thick grey tail; we see its grey back with the dark shoulder pads, the two pointed ears, the raised arm with the card at the right and the long tail; the head is turned in profile over its shoulder at the right side so one pointed ear, one eye, the long snout and the curling mustache are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
@@ -51,7 +51,7 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a tall grey fox-like creature standing on two legs, with dark grey shoulder pads, black knee pads, a white chest, a red bow tie at the throat, two tall pointed ears, a long snout with a curling grey mustache, and long arms each holding one identical playing card; we see its grey back with the dark shoulder pads, the two pointed ears and both arms with the cards; the head is turned in profile over its shoulder at the right side so one pointed ear, one eye, the long snout and the mustache are visible; no visible tail.
+Body plan (keep it): a tall grey fox-like creature standing on two legs, with dark grey shoulder pads, black knee pads, a white chest, a red bow tie at the throat, two tall pointed ears, a long snout with a thin black mustache that curls up at its end, and long arms with dark forearms, each holding one identical white playing card with a black suit symbol: one card held low at the far RIGHT, the other raised at the left; we see its grey back with the dark shoulder pads, the two pointed ears and both arms with the cards (low at the right, raised at the left); the head is turned in profile over its shoulder at the right side so one pointed ear, one eye, the long snout and the mustache are visible; no visible tail.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
@@ -81,7 +81,7 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a loose, round cloud of dusty purple-brown smoke with darker spots, a soft pale pink haze around its edges and a grumpy face on the front; we see the back of the dusty cloud: plain purple-brown smoke with darker spots and the pale pink haze, no face.
+Body plan (keep it): a loose, round cloud of dusty purple-brown smoke with darker spots, a soft pale pink haze around its edges, a thin red and orange rim along its upper right edge and a grumpy face on the front; we see the back of the dusty cloud: plain purple-brown smoke with darker spots, the pale pink haze and the red and orange rim at the upper right, no face.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
@@ -102,7 +102,7 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a round pink ball with a dark brown ring around it like a planet's ring, orange-yellow flames rising from its upper back, two clawed orange flame hands floating at the bottom, and an angry face with fangs on the front; we see the back of the pink ball with the dark ring around it, the flames and the two clawed flame hands, with no face visible.
+Body plan (keep it): a round pink ball with a dark brown ring around it like a planet's ring, red, orange and yellow flames rising from its upper LEFT and another flame trailing from its lower left, two clawed red-orange-yellow flame hands floating separately (one at the lower right, one at the left), and an angry face with fangs on the front; we see the back of the pink ball with the dark ring around it, the flames and the two clawed flame hands, with no face visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
@@ -144,7 +144,7 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): an upright young bird with a white head and body, pale grey wings and back, grey tufts on the crown, one red crest feather on the head, a dark grey hooked beak and yellow legs; we see its pale grey back, the folded wings and the short tail; the head is turned in profile over its shoulder at the right side so one eye, the red crest feather and the hooked beak are visible.
+Body plan (keep it): an upright young bird with a white head and body, pale grey wings and back, a short white tail, grey tufts on the crown, one red crest feather on the head, a grey patch around the eye, a dark grey hooked beak with a yellow base and yellow legs; we see its pale grey back, the folded wings and the short white tail; the head is turned in profile over its shoulder at the right side so one eye in its grey patch, the red crest feather and the hooked beak are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 

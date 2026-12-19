@@ -21,7 +21,7 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a cluster of five dark round glitching heads made of black and grey speckled pixels, each with two angry red-and-yellow eyes and a jagged zigzag grin of cyan and yellow on its front, joined by dark pixel structures, with scattered grey pixels, broken streaks and a few yellow bars trailing off on all sides; we see the back of the cluster: five plain dark speckled pixel bodies with no faces visible, and the scattered pixels trailing around them.
+Body plan (keep it): a cluster of five dark round glitching heads made of black and grey speckled pixels, each with two angry red-and-yellow eyes and a jagged zigzag grin of cyan and yellow on its front, joined by dark pixel structures, with a grey ribbed, horizontally striped segment hanging down below the cluster at the bottom centre, and scattered grey pixels, broken streaks and a few yellow bars trailing off on all sides; we see the back of the cluster: five plain dark speckled pixel bodies with no faces visible, the grey ribbed segment at the bottom centre, and the scattered pixels trailing around them.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
@@ -93,11 +93,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a small, soft snow-white blob shaped like a lumpy snowman, with two small lumps on top of its head, a pale blue shadow, two dark round stones down its belly, short stubby feet and no arms; we see the plain smooth white back of the lumpy blob with the two lumps on top; no face is visible.
+Body plan (keep it): a small, soft snow-white blob shaped like a lumpy snowman, with two small lumps on top of its head, a pale blue shadow, two dark round stones down its belly, two short stubby arm stumps at its sides and short stubby feet; we see the plain smooth white back of the lumpy blob with the two lumps on top and the short arm stumps at the sides; no face is visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; a face on the back; arms; a carrot nose; a hat, scarf or bucket; a mouth.
+AVOID: a small creature with empty space around it; a face on the back; long arms; a carrot nose; a hat, scarf or bucket; a mouth.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -135,7 +135,7 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a huge furry white yeti with pale blue shading, sitting relaxed and slumped with its legs spread, with a small wooden bucket with a grey band grown onto the top of its head, big glowing stones (black with orange cracks) as shoulders and knees, and more glowing stones down its belly; we see its broad white furry back, the wooden bucket on its head and the glowing stone shoulders; the head is turned in profile over its shoulder at the right side so one half-closed eye and the pale blue face are visible.
+Body plan (keep it): a huge furry white yeti with pale blue shading, sitting relaxed and slumped with its legs spread, with a small wooden bucket with a grey band grown onto the top of its head, big glowing stones (black with orange cracks) as shoulders and knees, more glowing stones down its belly, and long thick white arms hanging down at its sides with pale blue-grey hands resting on the ground; we see its broad white furry back, the wooden bucket on its head, the glowing stone shoulders and the long arms at its sides; the head is turned in profile over its shoulder at the right side so one half-closed eye and the pale blue face are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
@@ -165,7 +165,7 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a small grey-black chick standing on long, thin pale grey legs that are too long for it, with a round dark grey body, bare folded dark wings with olive-brown edges, a short tail and a grey head; we see its dark back, the bare folded wings and the short tail; the head is turned in profile over its shoulder at the right side so one small dark eye and the blunt grey beak are visible.
+Body plan (keep it): a small grey-black chick standing on long, thin pale grey legs that are too long for it, with a round dark grey body with olive-brown streaks along its back and scraggly dark fuzz at the rear, two bare pale grey wings (one hanging forward, one along its side reaching back), a short tail and a grey head; we see its dark back with the olive-brown streaks, the bare pale grey wings and the short tail; the head is turned in profile over its shoulder at the right side so one dark eye with a pale grey ring and the blunt grey beak are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
@@ -195,11 +195,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a tall dark blue-grey bird standing on long thin dark legs, with a head shaped like a plague mask with a long curved dark beak, a spiky crest that is fully yellow-green, wings whose feather tips are yellow-green, and a long tail with yellow-green tips; we see its dark back, the spread wings with their yellow-green tips and the tail; the head is turned in profile over its shoulder at the right side so the yellow-green crest, one red eye in a blue ring and the long curved beak are visible.
+Body plan (keep it): a tall dark blue-grey bird standing on long thin dark legs, with a head shaped like a plague mask with a long curved dark beak, a spiky crest that is fully yellow-green, wings whose feather tips are yellow-green, and a long tail with yellow-green tips; we see its dark back, one wing raised high and spread in an attacking pose at the LEFT side (the near side, close to the viewer) and the other wing half open at the RIGHT side, held low below the head and neck so it does not cover the head, both with yellow-green tips, and the tail; the head is turned in profile over its shoulder at the right side so the yellow-green crest, one red eye in a blue ring and the long curved beak are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; a short beak; a dark crest; plain dark wing tips; a smile.
+AVOID: a small creature with empty space around it; a short beak; a dark crest; plain dark wing tips; a smile; the raised wing on the right side covering the head.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

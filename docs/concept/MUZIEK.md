@@ -123,3 +123,4 @@ PSG-arpeggio als begeleiding in alle varianten; toonsoorten; vibrato bewust klei
   een octaaf hoger (koor, strijkers, hoorn; gitaren in harmonie) · loop (57 s). Gitaren zijn overal de motor
   (palm-mute-ostinato). Melodie trager gemaakt (per tel de eerste noot van de hook). Gemeten bovenste stem: strijkers
   39 %, zampoña 29 %, gitaar 12+3 %, charango 7 %. Preview `previews/fu_vs_trio_v6.mp3`. Master -V092 (was 076, piek nu 101).
+- **Jordi over schets 6 (19 dec):** "ok de methodiek klopt, maar ik weet niet of ik fan ben van dit nummer, ik begin binnenkort wel opnieuw". Trio-thema staat stil tot Jordi opnieuw begint.

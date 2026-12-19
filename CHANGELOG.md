@@ -5431,3 +5431,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Pas deze aanpak ook toe op het Realm Trio-thema". Volgens `docs/lessen/MUZIEK_MELODIE.md`: intro ongewijzigd, daarna noten (geen gesampelde band meer) met per deel een andere melodiedrager (hoorn + strijkers → twin-gitaar → zampoña's + koor → laatste refrein een octaaf hoger), gitaren als motor, melodie trager. `fu_themes.py trio`, song 617, master -V092. Preview `fu_vs_trio_v6.mp3`.
 - `melodie_check.py` telt PSG-ruis (shaker, wind) niet meer als melodie.
 - De bandsamples van v5 (programma's 100–105, `fu_trio_mix_*`) zitten nog in de instrumentenset maar worden niet meer gebruikt; opruimen als Jordi v6 kiest.
+
+### [v0.0.1192] - Realm Trio-thema: feedback op schets 6 (19 dec)
+- Jordi: "ok de methodiek klopt, maar ik weet niet of ik fan ben van dit nummer, ik begin binnenkort wel opnieuw". Methodiek (`MUZIEK_MELODIE.md`) bevestigd; het trio-thema wacht tot Jordi opnieuw begint.

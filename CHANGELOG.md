@@ -5524,3 +5524,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1218] - Cries regionaal, ronde 1: Dustly-lijn, Harpiary, Mr. Prime, DJ Rotom, Salticonda (19 dec)
 - Jordi: "volgende groep cries, begin van achter, vanaf de dustly lijn". Alle zeven regionale soorten met een eigen cry in `docs/concept/cries/regionaal/r1/` (script `tools/grounded/fu_cries_regionaal.py`; evoluties volgen het gemeten motief van Gastly/Haunter/Gengar, Rufflet, Mr. Mime en Silicobra/Sandaconda; DJ Rotom scratcht de echte Rotom-cry). Uitleg per soort in `docs/concept/cries/README.md`. Luisterpagina https://claude.ai/artifact/LqvkWUQqcRmZcRSzZAzYMv. Niet beluisterd, nog niet in de ROM.
+
+### [v0.0.1219] - Cries regionaal: Salticonda af, ronde 2 voor de rest (19 dec)
+- Jordi over r1 (letterlijk in `docs/concept/cries/README.md`): Salticonda goed → `docs/concept/cries/regionaal/af/`.
+- Ronde 2 (`docs/concept/cries/regionaal/r2/`, `fu_cries_regionaal.py`): Dustly-lijn opnieuw als hemellichamen (klankwolken, whistlers, radio-uitbarstingen, ruimtegalm; Gengas met buisklokken); Harpiary een octaaf lager; Mr. Prime als correcte heer (tik, "ahum", keurige cadans op hobo en strijkers); DJ Rotom een volle live mix met veel meer scratches en een 808-bas. Luisterpagina bijgewerkt, les in `docs/lessen/CRIES.md`. Niet beluisterd, nog niet in de ROM.

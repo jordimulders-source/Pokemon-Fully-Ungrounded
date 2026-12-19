@@ -377,6 +377,16 @@ Ronde 1 (`regionaal/r1/`, voorstel Claude, niet beluisterd, alleen spectrogram):
 - DJ Rotom: scratcht de echte Rotom-cry op een beat van 140 bpm (kick, snare, hihat uit de game): vooruit, "wikka-wikka" over de hoge noot, baby-scratch over de lage, drop met vonk, plaat stopt. Remix van dezelfde soort (zoals bij de evos toegestaan), 2,2 s.
 - Salticonda: drie zware windingen schuiven met knarsend zout, dan een lage raspende kreun (Sandaconda-vorm) met dalend gesis (Silicobra-vorm), accu zoemt aan en ontlaadt in een vonk met doffe plof, 2,5 s.
 
+Jordi over r1: "dustly lijn echt vreselijk, klinken helemaal niet zoals de pokemon eruit zien, het zijn een soort hemellichamen he. Harpiary veel te hoog in alles, mr prime moet veel meer gentlemanly en correct klinken, dj rotom ok idee, maar mag veel meer scratches, remix achtig, alsof die actief een hele vette mix van de cry aan het maken is. Salticonda goed"
+
+**Af:** Salticonda (r1) in `regionaal/af/`. Nog niet in de ROM.
+
+Ronde 2 (`regionaal/r2/`, `dustly2()` t/m `djrotom2()`):
+- Dustly-lijn als hemellichamen: wijde, zwevende klankwolken (drie licht ontstemde lagen per toon), echte ruimtegeluiden (whistlers, chorus-tjirps, radio-uitbarstingen) en lange ruimtegalm; geen gas-gesis, stofgeknisper of pulsgolf-lachje meer. Dustly: stofwolk die samentrekt (klankwolk zwelt aan en stijgt een halve toon) + twee tjirpjes omhoog. Hauntflare: kloppende kern, ontbranding (whistler), twee lichtstralen omhoog, gloed naar 550–880 Hz. Gengas: enorme klankwolk die traag draait, Gengars lachfiguur als planeetklokken (buisklok + strijkers uit de game), radio-uitbarstingen.
+- Harpiary: zelfde opbouw, alles een octaaf lager, meer rasp.
+- Mr. Prime: nette tik, "ahum" op tuba, keurig frasetje als buiging (hobo + strijkers, IV–V–I) langs Mr. Mimes stapjes, monocle-pling, nette tik; geen zwiepen meer.
+- DJ Rotom: live mix (3,7 s): filterintro, wikka's, stotter-edits, chirp, transformer, backspin, drop met 808-bas op Rotoms melodie (laag-hoog-laag), scratch-rol, plaat stopt.
+
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"
 

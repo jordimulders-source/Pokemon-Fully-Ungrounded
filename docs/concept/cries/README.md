@@ -472,6 +472,13 @@ Ronde 4 (`regionaal/r4/`, `harpiary4()`, `prime4b()`, `djrotom4()`):
 - Mr. Prime B: cry precies bijgesneden, tik vlak ervoor, ting precies op het eind, minder galm.
 - DJ Rotom: boom-bap-beat (kick, snare + klap op 2 en 4, hihats op de achtsten) die ook onder de scratches doorloopt; elke klank met zijn gemeten inzet precies op de tel (`inzet()`).
 
+Jordi over r4: "harpiary lijkt nergens op, veel te zwak, braviary krijst veel meer, dat mag harpiary ook, maar dan iets meer metallic, mr prime mag iets de mr mime cry in iets langzamer, zodat het meer classy klinkt. dj rotom moet de rotom cry veel eerder remixen, niet pas als die klaar is, wel 4 sec lengte idd"
+
+Ronde 5 (`regionaal/r5/`, `harpiary5()`, `prime5()`, `djrotom5()`):
+- Harpiary: KLANG + krijs naar Braviary, metallic (`metaal()`: staalplaat-resonanties + ringmod-glans). A = Braviary's eigen cry iets langer en licht vervormd, metallic gemaakt; B = eigen klank die Braviary's gemeten toonlijn en volume volgt.
+- Mr. Prime B: als r4, Mr. Mimes cry een kwart langzamer (phase vocoder, zelfde toonhoogte).
+- DJ Rotom: remix vanaf tel 1 (de cry speelt niet eerst heel): stukjes, scratches, begin van de cry, scratches laag, slot, plaat stopt; 4 s.
+
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"
 

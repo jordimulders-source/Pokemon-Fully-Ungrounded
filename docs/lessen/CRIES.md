@@ -71,3 +71,6 @@ Bron en voorbeeld: Gnome-lijn (18 dec), `docs/concept/cries/README.md` (alle ron
 - **Op de tel = de inzet op de tel, niet het begin van het bestand** (DJ Rotom r3, 19 dec: "net wat beter getimed op de tel"): een cry of stukje begint met een paar ms stilte/aanloop; meet de inzet (`inzet()` in `fu_cries_regionaal.py`) en zet die op de tel.
 - **Hard vervormen zonder terugvouwen:** `vervorm()` (4x overbemonsteren, tanh, brickwall, terug) voor scherpe, sterke kreten; tanh op 13379 Hz vouwde terug (Harpiary r1).
 - **Snelheid = doppler, niet tempo alleen** (batch 6 r6, 19 dec): sneller ritme en stijgende tonen bleven "te mild" en "random shit". Eén voertuig met alle geluiden erop, door `doppler()` in `fu_cries_batch6.py` langs de luisteraar (toon en luidheid stijgen, vallen in één keer weg); `bijsnijden()` haalt de stilte weg die de doppler aan het eind achterlaat.
+- **"Te zwak" bij een roofvogel = meet de cry die Jordi noemt** (Harpiary r4, 19 dec: "lijkt nergens op, veel te zwak, braviary krijst veel meer"): vier rondes eigen synthese misten de kracht van een echte krijs; r5 vertrekt van Braviary's cry zelf (A) of zijn gemeten lijn en volume (B).
+- **Een remix begint meteen met remixen** (DJ Rotom r4): eerst de hele cry en daarna pas scratchen klonk als "pas als die klaar is".
+

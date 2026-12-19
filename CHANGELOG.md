@@ -5437,3 +5437,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1193] - Cries batch 3, ronde 1 (19 dec)
 - Jordi: "tijd voor de volgende batch cries". Volgende acht in NAMEN.md na batch 2: Hummlet, Soulibri, Picapau, Picaraio, Pupoodle, Purrpillar, Lanymph, Bootoo in `docs/concept/cries/batch3/r1/` (script `tools/grounded/fu_cries_batch3.py`; elk een eigen klankbron en eigen ritme; beschrijving in `docs/concept/cries/README.md`). Nieuw: bandbegrensde oscillatoren tegen teruggevouwen gesis (les in `docs/lessen/CRIES.md`). Luisterpagina: https://claude.ai/artifact/RfQd5MsFYE5HD1E6wXwuCc. Nog niet in de ROM.
+
+### [v0.0.1194] - Cries legendaries af; regional forms geen nieuwe cries (19 dec)
+- Jordi: "helemaal goed, noteer dat regional forms geen nieuwe cries krijgen, behalve de dustly lijn, want dat zijn geen regional forms". Yakuray r3 naar `docs/concept/cries/legendaries/af/`: alle zes legendaries af, nog niet in de ROM. Regel in `docs/lessen/CRIES.md`, `docs/concept/cries/README.md` en Stand van zaken.

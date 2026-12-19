@@ -1,5 +1,7 @@
 # Cries van eigen soorten
 
+**Regional forms krijgen geen nieuwe cries, behalve de Dustly-lijn (Dustly, Hauntflare, Gengas)** (Jordi, 19 dec: "helemaal goed, noteer dat regional forms geen nieuwe cries krijgen, behalve de dustly lijn, want dat zijn geen regional forms").
+
 Gemaakt met `tools/grounded/fu_cries.py` (synthese: stem uit harmonischen onder klinkerformanten + gevormde ruis, korte galm). Formaat zoals de latere-gen-cries in de expansion: 8-bit mono 13379 Hz. Nog niet in de ROM. Eindversies per lijn in `<lijn>/af/`.
 
 ## Starters (`starters/`, 18 dec, prototype-batch)
@@ -127,6 +129,8 @@ Jordi over r2: "ik vind yakuray nog erg zwakjes klinken, de rest is goed. Yakura
 **Goedgekeurd: `legendaries/af/`** = Regiaqua, Regicosmo, Kunturay, Pumakay uit r1 en Mamallpa uit r2. Nog niet in de ROM.
 
 Ronde 3 (`legendaries/r3/`, alleen Yakuray): bellen en holle wiebeltoon (het bubbel-gevoel) weg. Zelfde opbouw (kop 1, kop 2, samen), maar elke kop brult nu: lage zaag + blok (±95–190 Hz), raspende AM, flinke vervorming, bandfilter dat opengaat, met een zachte jankende spooktoon erboven; sissen zwaarder (lage luchtstroom eronder) maar ondergeschikt aan de brullen (brul ±3× zo luid); diepe golf i.p.v. bellen; langere galm.
+
+Jordi over r3: "helemaal goed, noteer dat regional forms geen nieuwe cries krijgen, behalve de dustly lijn, want dat zijn geen regional forms". **Alle zes legendaries af** (`legendaries/af/`, Yakuray uit r3). Nog niet in de ROM.
 
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"

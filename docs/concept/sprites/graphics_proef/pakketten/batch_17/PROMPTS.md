@@ -29,11 +29,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a round red dome-shaped body like a farm machine with a cream underside, standing on eight very long thin legs: red legs with cream knees and brown earth-covered feet, the far legs dark; we see the smooth red dome from behind with the cream rim below and the eight long legs spreading out to the sides and down to the bottom edge; one big round eye is just visible over the top of the dome at the right side.
+Body plan (keep it): a round red dome-shaped body like a farm machine with a cream underside, standing on six very long thin legs: red legs with cream knees and brown earth-covered feet, the far legs dark; we see the smooth red dome from behind with the cream rim below and the six long legs spreading out to the sides and down to the bottom edge; one big round eye is just visible over the top of the dome at the right side.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; a white tower or bump on top of the dome; fewer than eight legs; a hairy spider with fangs; a small body on long legs.
+AVOID: a small creature with empty space around it; a white tower or bump on top of the dome; more or fewer than six legs; a hairy spider with fangs; a small body on long legs.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

@@ -5712,3 +5712,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Cuyby (Jordi: "Hij is een heel ander dier geworden, kijk de lichaamsvorm"): prompt nu "perfectly round ball ... no visible neck and no visible legs", fringe als rokje; AVOID hamster-/cavialijf.
 - Princadee (Jordi: "de vleugel komt niet uit het lichaam op een goede manier, je ziet nu de binnenkant en dat zou niet horen"): prompt: de opgeheven vleugel groeit uit de schouder en we zien de buitenkant; AVOID binnenkant, vleugel op de verkeerde plek.
 - Eigen controle Harvestilt: de gekozen rug heeft 6 poten (front 8); voorgelegd aan Jordi.
+
+### [v0.0.1276] - Harvestilt: 6 poten (19 dec)
+- Jordi: "Harvestilt heeft in beide sprites 6 poten". Klopt: `hooiwagen/af/harvestilt.png` heeft 6 poten; mijn melding (v0.0.1275) kwam uit de verouderde SPEC-regel over 8 poten. Rug blijft af. SPEC kreeg bovenaan de poten-regels de stand; rugprompt batch 17 naar zes poten.

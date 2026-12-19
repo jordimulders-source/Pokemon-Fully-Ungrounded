@@ -5451,3 +5451,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Tijd om cries te bouwen, ga verder met de nieuwe evolutions van bestaande pokemon". Veertien cries (Hitmongroove, Krassault, Shuppetto, Skinguin, Dundragoon, Alphyena, Bibuilder, Sunova, Krickestro, Solclipse, Lunacrim, Volugo, Batango, Ledinaut) in `docs/concept/cries/evos/r1/`, script `tools/grounded/fu_cries_evos.py`; per soort een eigen klankbron en ritme (overzicht in `docs/concept/cries/README.md`); bandbegrensde zaag/blokgolf (les batch 3). Niet beluisterd, nog niet in de ROM.
 - Luisterpagina: https://claude.ai/artifact/3yE5BPTzxAcS7PnjiJgb1s
 - `fu_cries_pagina.py` vindt nu ook sprites van namen als "Hitmongroove" (Hitmontop).
+
+### [v0.0.1198] - Cries batch 3, ronde 2 (19 dec)
+- Jordi over r1 (letterlijk in `docs/concept/cries/README.md`): gebrom bij Hummlet/Soulibri, Soulibri langer, Picapau/Picaraio qua vorm meer Pikachu/Raichu, Pupoodle cozy schuifelend in de vacht, Purrpillar kruiperiger en viezer, Lanymph lang en meer fairy-cryptid, Bootoo mysterieuzer, hoger en zachter. `docs/concept/cries/batch3/r2/`, script `fu_cries_batch3.py` (`*2()`-functies). Luisterpagina bijgewerkt.

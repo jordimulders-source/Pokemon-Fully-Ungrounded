@@ -274,12 +274,155 @@ def bootoo():
 SOORTEN = [('hummlet', hummlet), ('soulibri', soulibri), ('picapau', picapau), ('picaraio', picaraio),
            ('pupoodle', pupoodle), ('purrpillar', purrpillar), ('lanymph', lanymph), ('bootoo', bootoo)]
 
+# ======================= ronde 2 =======================
+# Jordi over r1: "wat is dat gebrom bij hummlet en soulibri? Soulibri mag iets langer ook qua cry. Picapau en Picaraio super
+# cool idee, maar zou grappig zijn om de cries qua vorm iets meer op pikachu en raichu te laten lijken, maar wel met het
+# soundfont dat je nu doet. Pupoodle moet lekker cozy klinken alsof die een beetje aan het schuifelen is met die dikke vacht,
+# purrpillar ook, maar net ietsje kruiperiger en viezer. Lanymph mag echt een lange cry, wat meer fairy cryptid achtig, maar
+# uitbouwend uit de huidige basis. Bootoo mag nog iets mysterieuzer/ghost achtiger, iets hoger en iets minder luid"
+
+def vleugelruis(L, rate=45):
+    """Kolibrievleugels zonder gebrom: luchtig, hoog geruis dat snel trilt (geen lage toon meer)."""
+    n = int(L * SR); t = np.arange(n) / SR
+    x = reso_stabiel(rng.normal(0, 1, n), np.full(n, 2600.0), q=0.9)
+    x *= 0.55 + 0.45 * np.abs(np.sin(np.pi * rate * t))
+    return norm(hp(x, 1200))
+
+def hummlet2():
+    out = np.zeros(int(0.75 * SR))
+    z = vleugelruis(0.7)
+    place(out, 0.3 * z * env([(0, 0), (0.35, 1), (0.75, 0.6), (1, 0)], len(z)), 0.0)
+    for i, t0 in enumerate((0.2, 0.27, 0.33, 0.41)):
+        place(out, (0.75 + 0.08 * i) * tsip(0.045, 4200 - 250 * i, 3300 - 250 * i), t0)
+    return eind(out, echo_d=0.05, g=0.15)
+
+def soulibri2():
+    # zelfde opbouw als r1, langer: gekwetter, spookfluit zweeft in twee golven omlaag, ijle nagalm; vleugelruis i.p.v. gebrom
+    L = 2.3; out = np.zeros(int(L * SR))
+    place(out, 0.7 * kwetter_kolibrie(0.45, [(0, 3000), (1, 3600)]), 0.0)
+    place(out, 1.0 * geestfluit(1.7, [(0, 2600), (0.15, 2300), (0.4, 1900), (0.55, 2050), (0.85, 1350), (1, 1050)], wob=0.04, rate=4.5), 0.38)
+    z = vleugelruis(L)
+    laag = z * env([(0, 0), (0.1, 1), (0.85, 0.6), (1, 0)], len(z))
+    return eind(norm(out) + 0.2 * laag, echo_d=0.12, g=0.32)
+
+def picapau2():
+    # vorm van Pikachu ("pi-ka-CHUUU!"): twee korte lettergrepen, dan een lange die omhoog buigt en zakt;
+    # zelfde klank (schelle spechtroep), korte roffel vooraf en vonkjes
+    out = np.zeros(int(1.15 * SR))
+    place(out, 0.5 * roffel(0.22, 22, 28), 0.0)
+    place(out, 0.85 * kiew(0.09, [(0, 1700), (1, 1900)]), 0.26)          # pi
+    place(out, 0.85 * kiew(0.09, [(0, 1500), (1, 1400)]), 0.38)          # ka
+    place(out, 1.0 * kiew(0.5, [(0, 1300), (0.25, 1900), (0.55, 1850), (1, 1200)]), 0.5)   # CHUUU
+    laag = np.zeros(len(out))
+    for t0 in (0.27, 0.39, 0.55, 0.8):
+        place(laag, rng.uniform(0.6, 1) * vonk(), t0)
+    return eind(norm(out) + 0.25 * norm(laag), echo_d=0.06, g=0.2)
+
+def picaraio2():
+    # vorm van Raichu ("rai-CHUUU"): één korte, zware lettergreep, dan een lange die hoog inzet en ver omlaag zakt;
+    # lager en ruwer dan Picapau, donderslag als slot, trage roffel erachter
+    L = 1.7; out = np.zeros(int(L * SR))
+    place(out, 0.9 * kiew(0.16, [(0, 900), (0.4, 1250), (1, 1100)]), 0.0)                # rai
+    place(out, 1.0 * kiew(0.75, [(0, 1100), (0.2, 1550), (0.45, 1450), (1, 750)]), 0.2)  # CHUUU
+    place(out, 0.75 * donderslag(0.7), 0.95)
+    laag = np.zeros(len(out))
+    place(laag, roffel(0.5, 18, 12, fr=800), 0.0)
+    for t0 in (0.05, 0.3, 0.6, 0.95):
+        place(laag, vonk(0.06), t0)
+    return eind(norm(out) + 0.2 * norm(laag), echo_d=0.08, g=0.25)
+
+def vacht(L, stappen, zacht=1.0):
+    """Schuifelen met een dikke vacht: zachte, warme ruiszwiepjes (laag-midden) op elke schuifelstap."""
+    out = np.zeros(int(L * SR))
+    for t0 in stappen:
+        m = int(0.16 * SR)
+        x = reso_stabiel(rng.normal(0, 1, m), curve([(0, 500), (0.5, 900), (1, 450)], m), q=0.7)
+        place(out, rng.uniform(0.7, 1) * norm(lowpass(x, 1800 * zacht)) * env([(0, 0), (0.4, 1), (1, 0)], m), t0)
+    return norm(out)
+
+def warme_yip(L, pts):
+    """Zachter, warmer blafje dan r1 (lagere neus-resonantie, minder vervorming, afgerond)."""
+    n = int(L * SR)
+    x = piep_knaag(curve(pts, n), n, nasaal=1300, ruw=0.2, drive=1.0)
+    return norm(lowpass(x, 2500)) * env([(0, 0), (0.1, 1), (0.45, 0.8), (1, 0)], n)
+
+def pupoodle2():
+    # cozy: schuifelt in zijn dikke vacht (zachte zwiepjes), een warm, zacht "yip" en een tevreden, dalend piepje
+    out = np.zeros(int(0.95 * SR))
+    place(out, 0.55 * vacht(0.95, (0.0, 0.17, 0.34, 0.62, 0.78)), 0.0)
+    place(out, 0.9 * warme_yip(0.14, [(0, 900), (0.35, 1200), (1, 1000)]), 0.22)
+    n = int(0.35 * SR); t = np.arange(n) / SR
+    f = curve([(0, 1100), (0.4, 1000), (1, 800)], n) * (1 + 0.03 * np.sin(2 * np.pi * 7 * t))
+    tevreden = piep_knaag(f, n, nasaal=1400, ruw=0.05, drive=0.9)
+    place(out, 0.6 * lowpass(tevreden, 2200) * env([(0, 0), (0.2, 0.8), (0.6, 0.6), (1, 0)], n), 0.42)
+    return eind(out, echo_d=0.05, g=0.12)
+
+def slijm(L, dichtheid=9):
+    """Vies: natte, kleverige smakjes (korte resonantie die snel omlaag glijdt + nat ruisje)."""
+    out = np.zeros(int(L * SR))
+    for _ in range(int(L * dichtheid)):
+        m = int(rng.uniform(0.05, 0.09) * SR); f0 = rng.uniform(500, 900)
+        s_ = reso_stabiel(rng.normal(0, 1, m), curve([(0, f0), (1, f0 * 0.4)], m), q=6)
+        place(out, rng.uniform(0.4, 1) * norm(s_) * env([(0, 0), (0.1, 1), (1, 0)], m), rng.uniform(0, L - 0.1))
+    return norm(out)
+
+def purrpillar2():
+    # als Pupoodle schuifelend in een dikke vacht, maar kruiperiger en viezer: het spinnen is korrelig en ongelijk,
+    # trage kruipende schuifelstappen, natte smakjes; het vraagtrilletje glijdt sluw omhoog en weer omlaag
+    L = 1.5; out = np.zeros(int(L * SR))
+    s_ = spinnen(1.35, rate=22, f=52)
+    korrel = 0.7 + 0.3 * norm(lowpass(rng.normal(0, 1, len(s_)), 12))
+    s_ = norm(np.tanh(2.0 * s_ * korrel))
+    place(out, 0.9 * s_ * env([(0, 0), (0.15, 1), (0.75, 0.9), (1, 0)], len(s_)), 0.0)
+    place(out, 0.5 * vacht(L, (0.05, 0.35, 0.65, 0.95, 1.25), zacht=0.7), 0.0)
+    place(out, 0.75 * trill_kat(0.42, [(0, 360), (0.45, 560), (0.75, 600), (1, 450)]), 0.95)
+    laag = 0.7 * slijm(L) + 0.3 * pluis(L)
+    for t0 in (0.4, 1.15):
+        place(laag, 0.35 * bel(rng.uniform(2000, 2500), 0.3), t0)
+    return eind(norm(out) + 0.25 * norm(laag), echo_d=0.07, g=0.2)
+
+def lanymph2():
+    # uitgebouwd uit r1: zelfde fladderen en poedelhuil, nu lang: de huil stijgt, zakt en roept een tweede keer hoger;
+    # daarna antwoordt een verre, ijle echo van de huil (cryptid in de mist) en dwarrelt feeënstof omlaag (Fairy)
+    L = 3.4; out = np.zeros(int(L * SR))
+    fl = fladder(L)
+    place(out, 0.4 * fl * env([(0, 0), (0.12, 1), (0.3, 0.5), (0.8, 0.4), (1, 0)], len(fl)), 0.0)
+    place(out, 1.0 * jank_huil(1.3, [(0, 520), (0.25, 860), (0.55, 900), (1, 640)]), 0.4)
+    place(out, 0.9 * jank_huil(1.0, [(0, 640), (0.3, 1000), (0.6, 1050), (1, 820)]), 1.55)
+    ver = lowpass(jank_huil(1.0, [(0, 700), (0.35, 1150), (1, 900)]), 1400)
+    ver = ver * (0.8 + 0.2 * np.sin(2 * np.pi * 5.5 * np.arange(len(ver)) / SR))
+    place(out, 0.35 * ver, 2.35)
+    laag = np.zeros(len(out))
+    for i in range(14):                                       # feeënstof dwarrelt omlaag
+        place(laag, 0.7 * bel(3000 - 110 * i, 0.4), 0.5 + 0.17 * i)
+    for _ in range(10):
+        place(laag, rng.uniform(0.2, 0.5) * bel(rng.uniform(2200, 3200), 0.3), rng.uniform(0.3, 3.0))
+    return eind(norm(out) + 0.2 * norm(laag), echo_d=0.13, g=0.33)
+
+def bootoo2():
+    # mysterieuzer en hoger, minder luid: ijle spookfluit zweeft vooraf aan, dan de potoo-roep hoger en minder
+    # vervormd (meer klaaglijk dan brul), en de spookfluit neemt het over en zakt weg in een lange galm
+    L = 2.2; out = np.zeros(int(L * SR))
+    place(out, 0.35 * geestfluit(0.5, [(0, 700), (1, 900)], wob=0.03, rate=3.5), 0.0)
+    n = int(0.75 * SR); t = np.arange(n) / SR
+    f = curve([(0, 330), (0.15, 420), (0.6, 360), (1, 250)], n)
+    rasp = 0.75 + 0.25 * norm(lowpass(rng.normal(0, 1, n), 140))
+    x = (bl_sq(phase(f), f) + 0.6 * bl_saw(phase(f * 1.01), f * 1.01)) * rasp
+    x = reso_stabiel(x, curve([(0, 800), (0.25, 1300), (1, 700)], n), q=2.0) + 0.3 * lowpass(x, 900)
+    roep = norm(lowpass(np.tanh(1.3 * norm(x)), 3500)) * env([(0, 0), (0.12, 1), (0.55, 0.8), (1, 0)], n)
+    place(out, 0.85 * roep, 0.35)
+    place(out, 0.55 * geestfluit(1.2, [(0, 1000), (0.4, 850), (1, 600)], wob=0.03, rate=4), 0.95)
+    return eind(out, echo_d=0.16, g=0.38) * 0.6                 # minder luid
+
+SOORTEN2 = [('hummlet', hummlet2), ('soulibri', soulibri2), ('picapau', picapau2), ('picaraio', picaraio2),
+            ('pupoodle', pupoodle2), ('purrpillar', purrpillar2), ('lanymph', lanymph2), ('bootoo', bootoo2)]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in SOORTEN:
+    for naam, f in {'r2': SOORTEN2}.get(outdir.rstrip('/')[-2:], SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         print(f'{naam}: {len(x) / SR:.2f} s')
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch3/r1')
+    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch3/r2')

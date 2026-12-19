@@ -5723,3 +5723,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v0.0.1278] - Ruggen: Princadee-vleugel bruin, Picaraio kop van de front (19 dec)
 - Princadee (Jordi: "de vleugel aan de buitenkant is bruin zoals de rug, probeer dat nog eenmaal"): prompt noemt nu de buitenkant van de opgeheven vleugel donkerbruin zoals de rug (banden zitten aan de binnenkant); AVOID gekleurde banden op die vleugel.
 - Picaraio (Jordi: "kan jij dat niet fixen door de hoofdvorm te spiegelen ... en die erop te plakken?"): `graphics_proef/rug_werk/picaraio/kop_plakken.py`: Gemini-rug natief 63×63 (pitch 16, zelfde schaal als de front), oude kop en kuif weg, kop van de front (x 9–27, y 1–19, zonder staartkoord) gespiegeld erop (verschuiving −6, +9). Resultaat in de werkbank onder "Verwerkt door Claude".
+
+### [v0.0.1279] - Ruggen: nieuwe Picaraio-prompt, Purrpillar geknipt
+- Picaraio (batch_03): kuif opnieuw beschreven zoals op de front: één hoge, smalle, donker roestbruine kuif recht omhoog vanaf het voorhoofd boven de snavel, met één punt. AVOID: losse stekels op de kruin, kuif achter op de kop, korte kuif. Het geplakte gespiegelde hoofd is afgekeurd en uit de werkbank gehaald.
+- Purrpillar: Gemini-resultaat omgezet (natief 63×63) en geknipt tot 52 en 46 rijen (rug_werk/purrpillar/); ook geknipt vult hij het kader nog (±61 breed), beide versies in de werkbank.

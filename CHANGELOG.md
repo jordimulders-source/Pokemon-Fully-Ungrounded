@@ -5443,5 +5443,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1195] - Cries: Salticonda, Harpiary, Mr. Prime, DJ Rotom krijgen eigen cries (19 dec)
 - Op de vraag of deze vier (eigen naam, in het blok Regional forms van NAMEN.md) een nieuwe cry krijgen, Jordi: "Ja eigen cries". Vastgelegd in `CLAUDE.md`, `docs/lessen/CRIES.md` en `docs/concept/cries/README.md`.
+
 ### [v0.0.1196] - Cries batch 4, ronde 1: midden van NAMEN.md (19 dec)
 - Jordi: "we gaan meer cries bouwen, ga ongeveer in het midden verder". Nieuwe batch: Sloshie, Saunowman, Yetitowel, Stinkling, Hoatoxin, Grainglass, Brainglass, Mainglass; script `tools/grounded/fu_cries_batch4.py`, wav's in `docs/concept/cries/batch4/r1/`, luisterpagina https://claude.ai/artifact/VKSWWwZTHN2hsgHX4VvUoC. Per soort eigen klankbron en ritme (sneeuwknerp + koude puf; emmer + stoom + zucht; brul + ho-ho-ho; hese kwaakjes; sis + krakende kras + zuur; glasklopjes + glasharmonica; barst + "?" + "!"; zandhoos + djinn-zwiep). Niet beluisterd, alleen spectrogram. Nog niet in de ROM.

@@ -170,6 +170,21 @@ Ronde 4 (`batch3/r4/`, Picapau en Picaraio): vorm gemeten op `sound/direct_sound
 
 **Goedgekeurd (Jordi, 19 dec: "zet batch 3 naar af"): `batch3/af/`** = Hummlet, Soulibri, Pupoodle, Lanymph, Bootoo uit r2; Purrpillar uit r3; Picapau en Picaraio uit r4. Nog niet in de ROM (stappen onder de Gnome-lijn).
 
+## Batch 5 (`batch5/`, 19 dec): Globsnail, Clionice, Cryomet, Chiselcub, Mosaguar, Gumfish, Blobble
+Jordi: "Tijd voor de volgende groep cries". Volgende in NAMEN.md na batch 3: drie hele lijnen (Scrapstack-lijn volgt). Script `tools/grounded/fu_cries_batch5.py`, aanpak van de goedgekeurde batches; per lijn een gedeeld motief uit het echte geluid. Luisterpagina: https://claude.ai/artifact/5H8sVGemM9UkGPPAv1HsoE
+
+Ronde 1 (`batch5/r1/`, voorstel Claude, niet beluisterd, alleen spectrogram):
+- Lijnmotief sneeuwbolslak = zingend ijs (bevroren meren maken dalende laser-achtige "piuuw"-chirps).
+- Globsnail: slakje rekt zich nat uit (sjlurp), twee kleine ijs-piuw's (de tweede hoger), sneeuwglobe rinkelt na, 1,0 s.
+- Clionice: vier regelmatige zwemslagen onder water, op elke slag een piuw die hoger inzet; dan barst de bol en raast de storm erin (gedempt door het glas), 1,8 s.
+- Cryomet: komeet zwelt aan, kern ontploft; grote sinistere piuw's (twee lagen een tritonus uit elkaar) rollen weg over kreunende ijsschotsen, kosmisch gefonkel; aan het eind nog één klein Globsnail-piuwtje (het tragische), 3,2 s.
+- Lijnmotief jaguar = de echte zaagroep (raspende grommen, uit- en inademend) + mozaïeksteentjes.
+- Chiselcub: twee beiteltikjes, klein grommetje, raspend welpen-"mrrah" omhoog en omlaag, 1,0 s.
+- Mosaguar: zeven raspende grommen (uit/in), eerst versnellend dan vertragend, de laatste lang; na elke uitademing klikt een steentje; slot: gepolijst gesteente klinkt na, 2,8 s.
+- Lijnmotief blobfish = rubberachtige winegum-"boing".
+- Gumfish: dikke lippen gaan open (mwap), één wiebelende boing die omhoog veert, twee blije belletjes, 1,1 s.
+- Blobble: slobberige sjloerp, de boing zakt traag als pudding in (steeds lager, wiebel vertraagt), gemopper van dikke bellen, drie lagen ploffen neer (elke lager), 2,3 s.
+
 ## Batch 6 (`batch6/`, 19 dec): Wagogogon, Hexpress, Pitaling, Pitaleap, Pitarex, Axolaunch, Pyrowyrm, Sipmate, Rowmate
 Jordi: "ga verder met de volgende batch cries, startend bij wagogogon. Belangrijk bij die en zijn evolutie dat de geestelijke snelheid echt uit de cry gemaakt moet worden. Alsof bij wagogogon echt een roestige mijnkart veel sneller gaat dan zou moeten met een bijna kinderlijk lachende ghost en bij hexpress moet het hels en gevaarlijk klinken alsof die veel te hard gaat en het fout gaat, met ghoul achtige geluiden erbij". Negen i.p.v. acht, zodat de Mate-lijn heel blijft. Script `tools/grounded/fu_cries_batch6.py`. Luisterpagina: https://claude.ai/artifact/1GaMdsd3NtjyP9rWCcnCVi
 
@@ -278,6 +293,16 @@ Ronde 4 (`evos/r4/`, script `tools/grounded/fu_cries_evos4.py`), alleen het geno
 - Solclipse: Solrock x2,8 i.p.v. x2,2. 3,6 s.
 - Batango: geen toon-trapjes meer (die klonken als vogel): tongklikjes, schor raspend gekrakeel dat aanzwelt en afknapt, hap, slurp, ruziënde krijsen, honk, vleugels.
 - Ledinaut: de Ledian-cry is de ruggengraat over de hele lengte (bandje x0,65, x3,5 gerekt); koper en strijkers spelen zijn melodie tegelijk, kosmische laag zwelt mee, raket onder de laatste noot. 3,2 s.
+
+Jordi over r4 (letterlijk): "shuppetto moet nog meer eerier eindigen, het is nog te veilig, bibuilder goed, maar blijf dat bouwen van aan het begin doorzetten tot het einde. Ledinaut gaat denk ik iets fout, dat is nu heel laag geratel. Krickestro hoor ik nog steeds geen blazers en strijkers, of gaat dat niet lukken? Kan je niet de tonen van Kricketune nabouwen met orkestrale instrumentatie en iets uitrekken?" · "de rest is goed".
+
+**Af (`evos/af/`):** Hitmongroove, Krassault, Dundragoon, Solclipse, Batango (r4), Skinguin, Alphyena, Volugo (r3), Sunova (r2), Lunacrim (r1). Nog niet in de ROM.
+
+Ronde 5 (`evos/r5/`, `tools/grounded/fu_cries_evos5.py`):
+- Krickestro: Kricketune zelf eruit. Gemeten noten: ±22 snelle aanslagen op D6 (±1150 Hz), vier keer op C5 (±530 Hz), dan een glijder 620 → 1060 Hz. Die x1,3 uitgerekt nagespeeld: violen 1 en 2 (een en twee octaven lager, elke noot een nieuwe streek), fluiten op Kricketunes eigen hoogte, hobo's, akkoordbed (G-C-D) van altviolen/celli + bassen, hoorns op de grondtoon, trompetten (koper met openend filter) op de whoop, paukenroffel, bekken, slotakkoord C groot (strijkers + koper + fluit). 4,0 s.
+- Shuppetto: lach als r4, de uithaal breekt hard af, korte stilte, omgekeerde galm van de lach zwelt aan, valse drieklank (tritonus + kleine secunde) zakt traag en dan snel de diepte in met bevende ringmodulatie, van ver een fluisterende lach. 3,7 s.
+- Bibuilder: r4, maar het bouwen/knagen loopt door tot het einde (zachter onder de cry, af en toe een hamerklap).
+- Ledinaut: het geratel kwam door een fout in het uitrekken (gaatjes tussen de frames bij sterk rekken, nu gerepareerd in `rek()`) en de verlaging; nu Ledian op eigen hoogte, alleen boven 250 Hz, x4,5 gerekt, koper (nieuw, filter gaat open met de aanblaas) en strijkers mee, slotnoot met koper, raket, kosmische glans. 3,6 s.
 
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"

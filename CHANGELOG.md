@@ -5485,5 +5485,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v0.0.1207] - Cries batch 3 goedgekeurd (19 dec)
 - Jordi: "zet batch 3 naar af". Eindversies in `docs/concept/cries/batch3/af/`: Hummlet, Soulibri, Pupoodle, Lanymph, Bootoo (r2), Purrpillar (r3), Picapau, Picaraio (r4). Nog niet in de ROM.
 
+### [v0.0.1208] - Cries Evolutions of existing Pokémon: tien af, ronde 5 voor de laatste vier (19 dec)
+- Jordi over r4: "de rest is goed" → `docs/concept/cries/evos/af/`: Hitmongroove, Krassault, Dundragoon, Solclipse, Batango (r4), Skinguin, Alphyena, Volugo (r3), Sunova (r2), Lunacrim (r1). Nog niet in de ROM.
+- Ronde 5 (`evos/r5/`, `tools/grounded/fu_cries_evos5.py`): Krickestro zonder Kricketune zelf, zijn gemeten noten nagespeeld door strijkers en blazers (x1,3); Shuppetto met een veel enger einde (harde afbreuk, achterstevoren aanzwellen, valse drieklank die de diepte in zakt, fluisterlach); Bibuilder bouwt door tot het einde; Ledinaut zonder geratel (fout in `rek()` gerepareerd: gaatjes tussen frames bij sterk uitrekken). Lessen in `docs/lessen/CRIES.md`. Niet beluisterd.
+
+### [v0.0.1209] - Cries batch 5, ronde 1: Globsnail t/m Blobble (19 dec)
+- Jordi: "Tijd voor de volgende groep cries". Volgende drie lijnen in NAMEN.md: Globsnail, Clionice, Cryomet, Chiselcub, Mosaguar, Gumfish, Blobble in `docs/concept/cries/batch5/r1/` (script `tools/grounded/fu_cries_batch5.py`; per lijn een motief uit het echte geluid: zingend ijs, jaguar-zaagroep, winegum-boing; beschrijving in `docs/concept/cries/README.md`). Luisterpagina: https://claude.ai/artifact/5H8sVGemM9UkGPPAv1HsoE. Nog niet in de ROM.
+
 ### [v0.0.1210] - Cries batch 6, ronde 1: Wagogogon t/m Rowmate (19 dec)
 - Jordi: "ga verder met de volgende batch cries, startend bij wagogogon" (snelheid van de geest uit de cry: Wagogogon een roestige kar die te snel gaat met een kinderlijk lachende geest, Hexpress hels en gevaarlijk, het gaat fout, ghouls erbij). Negen soorten (Mate-lijn heel): Wagogogon, Hexpress, Pitaling, Pitaleap, Pitarex, Axolaunch, Pyrowyrm, Sipmate, Rowmate. Script `tools/grounded/fu_cries_batch6.py`, wav's in `docs/concept/cries/batch6/r1/`, uitleg per soort in `docs/concept/cries/README.md`. Luisterpagina https://claude.ai/artifact/1GaMdsd3NtjyP9rWCcnCVi. Niet beluisterd, nog niet in de ROM.

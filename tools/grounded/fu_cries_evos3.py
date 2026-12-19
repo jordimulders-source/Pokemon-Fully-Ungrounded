@@ -41,7 +41,9 @@ def tape(x, factor):
     return np.interp(np.arange(n) * factor, np.arange(len(x)), x)
 
 def rek(x, factor, N=512, H=128):
-    """Phase vocoder: factor x zo lang, zelfde toonhoogte."""
+    """Phase vocoder: factor x zo lang, zelfde toonhoogte. De synthese-hop (H x factor) moet ruim kleiner zijn dan
+    het venster, anders vallen er gaatjes tussen de frames (= geratel); daarom wordt H zo nodig verkleind."""
+    H = min(H, max(16, int(N / (4 * factor))))
     win = np.hanning(N)
     x = np.concatenate([np.zeros(N), x, np.zeros(N)])
     frames = [np.fft.rfft(win * x[i:i + N]) for i in range(0, len(x) - N, H)]

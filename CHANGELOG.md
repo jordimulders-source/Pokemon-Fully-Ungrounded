@@ -5420,3 +5420,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v0.0.1188] - Mamallpa: `_b` gekozen; instructie melodie verdelen (19 dec)
 - Jordi: "b is helemaal goed". Battle! Mamallpa = song 618 (`MUS_FU_VS_MAMALLPA_SIKURI_B`).
 - Jordi: "leg me uit hoe je nu tot deze doorbraak bent gekomen [...] ik wil dat je daar namelijk een instructie over schrijft, zodat ik niet telkens dezelfde resultaten krijg". Nieuw: `docs/lessen/MUZIEK_MELODIE.md` (stappen, meting met `melodie_check.py`, controlelijst, Mamallpa v4 als voorbeeld); verwijzingen in CLAUDE.md, `docs/lessen/MUZIEK.md` en de muziekagent-brief.
+
+### [v0.0.1189] - Cries legendaries, ronde 2: Yakuray en Mamallpa (19 dec)
+- Jordi: "yakuray mag meer hissend nog, en dan dubbel, dat je echt duidelijk hoort dat die twee koppen heeft, vind m wat zwakjes, mamallpa is wel grappig want klinkt bijna als een soort console start up, maar mag nog iets meer almighty klinken". `docs/concept/cries/legendaries/r2/`: Yakuray twee koppen na elkaar en dan samen, elk met eigen sis; Mamallpa inslag + koperakkoord + diepe tempelklokken. Details in `docs/concept/cries/README.md`.

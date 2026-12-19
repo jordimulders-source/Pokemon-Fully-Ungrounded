@@ -508,9 +508,30 @@ def terroraxe2(variant):
 SOORTEN2 = [('missingraph', missingraph2), ('errorlog', errorlog2), ('malhydra', malhydra2),
             ('terroraxe_a', lambda: terroraxe2('a')), ('terroraxe_b', lambda: terroraxe2('b'))]
 
+# ======================= RONDE 3 (19 dec): Terroraxe =======================
+# Jordi over r2: "terroraxe krijst niet, moltres krijst, of ho oh, nu moet het niet als een legendary klinken maar dit
+# is te synthetisch". Zoals Harpiary r5-A (goedgekeurd): de krijs van de genoemde cry zelf als basis, iets lager, korter
+# en droger (geen legendary-galm), rauwer; eromheen twee sprintstappen en de stenen bijlsnavel.
+def terroraxe3(bron):
+    from fu_cries_evos3 import laad, toon
+    from fu_cries_regionaal import inzet
+    x = laad(bron)
+    x = x[inzet(x, 0.08):]
+    x = toon(x, -2 if bron == 'moltres' else -3)
+    x = x[:int(0.95 * SR)]
+    x = vervorm(x, 1.6, 5000) * env([(0, 1), (0.85, 1), (1, 0)], len(x))
+    L = 1.5; out = leeg(L)
+    for t0 in (0.0, 0.09):
+        place(out, 0.35 * pootstap(), t0)
+    place(out, x, 0.16)
+    place(out, 0.6 * snavelklak(700, 1.0), 1.14)
+    return eind(out, echo_d=0.05, g=0.08)
+
+SOORTEN3 = [('terroraxe_a', lambda: terroraxe3('moltres')), ('terroraxe_b', lambda: terroraxe3('ho_oh'))]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in (SOORTEN2 if outdir.rstrip('/').endswith('r2') else SOORTEN):
+    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3}.get(outdir.rstrip('/')[-2:], SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         e = np.convolve(x ** 2, np.ones(int(0.02 * SR)), 'valid')

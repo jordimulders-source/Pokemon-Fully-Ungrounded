@@ -90,3 +90,4 @@ Bron en voorbeeld: Gnome-lijn (18 dec), `docs/concept/cries/README.md` (alle ron
 
 - **Zoete klanken maken buitenaards "lief"** (ster-lijn r3, 19 dec: "nog steeds te lief en niet buitenaards genoeg"): sinusakkoorden, fonkels en een glazen lichtstreep weg; buitenaards = metalige kamfilters op scheve vertragingen + ringmodulatie op een vreemde toon (`buitenaards()` in `fu_cries_batch8.py`).
 - **Echt i.p.v. "synth die het nadoet"** (Capykart r3): een motor als harmonische toon blijft synth; bouw hem fysiek op uit losse ontstekingsknalletjes met onregelmatigheid, een uitlaatpijp (kamfilter) en geratel (`motor_echt()`).
+- **Een krijs uit synthese klinkt "te synthetisch"** (Terroraxe r1–r2, 19 dec: "terroraxe krijst niet, moltres krijst, of ho oh [...] dit is te synthetisch"). Net als bij Harpiary: noemt Jordi een cry, dan die cry zelf als basis (lager, korter, droog als het geen legendary is), niet een nagebouwde lijn.

@@ -440,6 +440,10 @@ Ronde 2 (`batch9/r2/`, `*2()` in `fu_cries_batch9.py`, niet beluisterd):
 - Malhydra: belt in (kiestonen, antwoordtoon, handshake, kshhh), verspreidt zich (floppy-lach in 2, 4, 6 kopieën, ratelende schijven, datagepiep), crasht: hapering zakt weg, pc-speaker blijft hangen, stroom eraf, 3,9 s.
 - Terroraxe A: twee sprintstappen, één lange harde krijs die het verloop van Archeops' krijs volgt (gemeten: ±0,9 s rond 740→600 Hz, piek 1,25 kHz bij de aanzet), octaaf eronder voor gewicht, dan de bijlsnavel, 2,1 s. B: drie echte krijsen na elkaar (820–1050 Hz, de laatste 0,8 s), bijlsnavel, 2,1 s.
 
+Jordi over r2 (letterlijk): "zelfde issues, missingraph lijn klinkt nergens naar, nog steeds niet glitchy genoeg, te hoog, terroraxe krijst niet, moltres krijst, of ho oh, nu moet het niet als een legendary klinken maar dit is te synthetisch".
+
+Ronde 3 (`batch9/r3/`, `terroraxe3()`, niet beluisterd): alleen Terroraxe, op de manier van Harpiary r5-A (goedgekeurd): de krijs van de cry die Jordi noemde zelf als basis, iets lager, ingekort tot 0,95 s, droog (geen legendary-galm), licht vervormd; twee sprintstappen ervoor, stenen bijlsnavel erna, 1,6 s. A = Moltres (2 halve tonen lager), B = Ho-Oh (3 halve tonen lager). Missingraph.-lijn: twee rondes dezelfde kritiek, dus eerst per soort een referentie aan Jordi gevraagd (`docs/lessen/CRIES.md`).
+
 Jordi over r2 (letterlijk): "stellet lijn beter, maar het is nog iets te zwakjes, net niet episch genoeg. Dit zijn draken die op extreme snelheden door de kosmos vliegen. Capykart klinkt nergens naar, totaal nog niet wat ik vroeg, je hoort totaal niet dat die als een kart wegrijdt. Huacasa iets meer andesfluitjes nog. Klinkt een impala echt zo zwaar?" (Claude: nee, een impala weegt ±50 kg; r2 was te zwaar.)
 
 Ronde 3 (`batch8/r3/`, `*3()` in `fu_cries_batch8.py`; Capybarrel, Kudoro = r2 en Hornlet = r1 erbij gekopieerd; niet beluisterd):

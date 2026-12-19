@@ -5624,3 +5624,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1251] - Cries batch 7 goedgekeurd (19 dec)
 - Jordi: "Batch 7 naar af". `docs/concept/cries/batch7/af/` = Flytron (r2), Buzzquito (r8), Impyre (r3), Blasphlamous (r4), Sputnot, Orbiwatch (r1), Cosmodome (r6, langste cry van de game). Nog niet in de ROM.
+
+### [v0.0.1252] - Cries batch 9, ronde 3: Terroraxe (19 dec)
+- Jordi over r2 (letterlijk in `docs/concept/cries/README.md`). `docs/concept/cries/batch9/r3/` (`terroraxe3()`): Terroraxe met de krijs van Moltres (A) of Ho-Oh (B) als basis, lager, korter en droog (geen legendary), stenen bijlsnavel. Missingraph.-lijn: eerst een referentie aan Jordi gevraagd. Niet beluisterd.

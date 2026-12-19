@@ -11,7 +11,8 @@ GEEN_GATEN={'globsnail'}   # ingesloten zuiver wit is hier lijf (glimlicht in de
 WIT={}   # achtergrond = zuiver wit (min > 251); lijfwit van Gemini is gebroken wit (236-250). Was 225: wit van het lijf viel weg (19 dec)
 SOORTEN=sys_args=None
 import sys
-soorten=sys.argv[1:] or sorted(f[:-4] for f in __import__('os').listdir('nat'))
+HAND={'rowmate'}   # met de hand gerepareerd na bouw (Jordi 19 dec: rietje in de kop van de kano weg, oog zwart met witte pupil); alleen opnieuw bouwen als je het expliciet noemt
+soorten=sys.argv[1:] or sorted(f[:-4] for f in __import__('os').listdir('nat') if f[:-4] not in HAND)
 for s in soorten:
     f=re.findall(r'`([^`]+af/'+s+r'\.png)`',NAMEN)[0]
     fr=Image.open(SP+f)

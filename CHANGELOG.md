@@ -5767,3 +5767,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1288] - Ruggen: Picaraio en Pupoodle af (43)
 - Picaraio eindelijk goed (Jordi: "ok picaraio is nu eindelijk goed, alleen moet afgeknipt worden tot halverwege het donderschokje, dat betekent dat elke sprite mogelijk is, zolang we maar voldoende itereren"): geknipt na rij 52 van het natieve raster (bliksem geel y 48–56), geknipte versie als claude-beeld in de werkbank. Pupoodle (zonder konijnenoren) af. Beide in `graphics_proef/rug_af/`; 43 ruggen af.
+
+### [v0.0.1289] - Ruggen: 51 af, Rowmate gerepareerd, Sputnot-prompt, lessen
+- Omgezet naar `graphics_proef/rug_af/`: Axolaunch, Buzzquito, Gnomad, Gnomini, Gnometrotter (gras, ijs, rots). Picaraio en Blasphlamous (geknipt) in de werkbank op af gezet (Jordi: "goed geknipt").
+- Rowmate (Jordi: "als je het rietje weg kan halen in de hoofd van de kano is die goed imo, plus het oog moet zwart buitenkant wit pupil"): rietje in de herbrand weg, oog omgedraaid; met de hand op de 64×64, als claude-beeld in de werkbank, `HAND` in `bouw.py`.
+- Sputnot ("de locatie van de strepen is niet goed"): prompt beschrijft nu de twee lijnen van de front (één van boven naar beneden door de twee knopjes, één rond het midden) en twee staafjes per knopje. Werkbank versie 1797685948-12af.
+- Lessen van vandaag in `docs/lessen/GEMINI.md` (onderaan): achtergrond alleen zuiver wit en op gekleurde achtergrond controleren, rand-omlijning, onderdeel op de front volgen (kuif), geen dier-vergelijkingen, alleen plakken wat Jordi noemt, knippen halverwege een onderdeel meten, pose versimpelen is Jordi's keuze, handreparaties beschermen, itereren tot het goed is. Stand van zaken bijgewerkt.

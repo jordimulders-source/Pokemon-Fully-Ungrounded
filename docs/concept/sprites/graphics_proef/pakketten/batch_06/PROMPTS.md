@@ -171,11 +171,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a round white-lilac sphere with a purple band around it, one large teal eye with a purple ring on the front side, small purple knobs on the band and four long thin purple rods sticking out from the knobs; we see the plain white-lilac back of the sphere with the purple band and the four rods spreading out toward us; no eye is visible from behind.
+Body plan (keep it): a round white-lilac sphere with two thin purple lines on it: one line runs around the sphere from top to bottom, like a meridian on a globe, and the other runs around it horizontally a little below the middle, like an equator; one large teal eye with a purple ring on the front side; two small purple knobs sit ON the top-to-bottom line, one in the upper half and one in the lower half, and from each knob two long thin purple rods stick out (four rods in total); we see the plain white-lilac back of the sphere with the top-to-bottom line running down through the two knobs, the equator line, and the four rods spreading out toward us from the two knobs; no eye is visible from behind.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; an eye or a face on the back; more or fewer than four rods; solar panels; arms or legs.
+AVOID: a small creature with empty space around it; an eye or a face on the back; more or fewer than four rods; rods that do not start from the two knobs; knobs that are not on the top-to-bottom line; only one line on the sphere; solar panels; arms or legs.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

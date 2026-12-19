@@ -5732,3 +5732,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Picaraio: kuif van de front gespiegeld en op het nieuwe Gemini-resultaat geplakt (rug_werk/picaraio/kuif_plakken.py, kuif_52_13.png); de oude kuif is weg, de kop-omlijning onder de kuif loopt nu over in kuifkleur zoals op de front.
 - Purrpillar: Jordi koos de versie die het meest geknipt is (46 rijen, gekozen_knip46.png); in de werkbank op af.
 - Prompts: Bootoo (kop maar een klein beetje gedraaid, vooral achterkant van de kop), Clionice (staartvin aan het linkeruiteinde, tegenover de kop), Cryomet (compositie als de front, gespiegeld: rotsblok groot rechtsonder, staart naar linksboven), Princadee (vleugel vast hoog op de linkerschouder, rug loopt door in de vleugel), Pupoodle (twee korte rechtopstaande voelsprieten, alleen de punten iets naar buiten).
+
+### [v0.0.1281] - Picaraio: voelsprieten
+- Correctie: met "voelsprieten" bedoelt Jordi de twee dunne zwarte lijnen die op de front van de kop naar achteren buigen en in een krulletje eindigen (geen kuif, geen staart). De geplakte kuif van v0.0.1280 is teruggedraaid.
+- Prompt (batch_03): de voelsprieten erin; ze staan niet meer bij AVOID (daar nu: sprieten ontbreken, dik/gekleurd, recht omhoog).
+- Ook de voelsprieten van de front gespiegeld en op het tweede Gemini-resultaat geplakt (rug_werk/picaraio/sprieten_plakken.py, sprieten_54_18.png), als alternatief in de werkbank.

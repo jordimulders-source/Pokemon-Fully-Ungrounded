@@ -393,3 +393,4 @@ Wanneer Jordi een ontwerp in Gemini laat maken en kiest, gelden deze regels **in
 - Noem de pre-evolutie niet in de Gemini-prompt (Volugo/Batango, 23 nov; uit de oude Stand van zaken).
 \n- Rugprompt: body plan alleen uit de front zelf beschrijven, niet uit de SPEC (Tillegs: SPEC "vleugels als deken" ≠ front met vleugels in een V); kleuren per onderdeel noemen (Cuyby: één zwart en één oranje oor, niet "pink ears") (19 dec).\n
 - Vóór een rugprompt nagaan of de soort al een rug heeft (CHANGELOG, `<soort>/rug/af/`, `graphics_proef/kandidaat/`): Zapacha, Sunperor, Gumfish en Hexpress stonden onterecht in de werkbank (19 dec).
+- Rug-prompt: tel elk los onderdeel op de front (ook dunne zwarte lijnen zoals voelsprieten) en zet het in het lichaamsplan; zet nooit iets in AVOID dat op de front staat (Picaraio, 19 dec: voelsprieten aangezien voor staart en verboden).

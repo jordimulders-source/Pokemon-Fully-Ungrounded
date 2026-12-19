@@ -107,6 +107,19 @@ Ronde 1 (`batch3/r1/`, voorstel Claude, niet beluisterd, alleen spectrogram); el
 - Lanymph: zacht motgefladder zwelt aan uit het niets, daaruit één lange ijle poedelhuil die stijgt en weer zakt; feeënstof, 2,1 s.
 - Bootoo: plotseling één harde, rauwe potoo-brul "BWAAARR" die zakt (de echte roep van de great potoo is berucht eng), ijle dalende spookfluit erachteraan, 2,0 s.
 
+## Batch 4 (`batch4/`, 19 dec): Sloshie, Saunowman, Yetitowel, Stinkling, Hoatoxin, Grainglass, Brainglass, Mainglass
+Jordi: "we gaan meer cries bouwen, ga ongeveer in het midden verder" (= midden van NAMEN.md: sneeuwmonster-, hoatzin- en zandloper-lijn). Script `tools/grounded/fu_cries_batch4.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter; vroege soorten kort en klein). Luisterpagina: https://claude.ai/artifact/VKSWWwZTHN2hsgHX4VvUoC
+
+Ronde 1 (`batch4/r1/`, voorstel Claude, niet beluisterd, alleen spectrogram):
+- Sloshie: twee waggelstapjes in knerpende sneeuw, dan een kort koud pufje (fluitende luchtstroom) dat omhoog gaat en knakt; ijskrakjes erachter, 0,9 s.
+- Saunowman: tok van de houten emmer, stoom sist op de gloeiende stenen, dan één lange tevreden "zucht" (warme zaag, filter sluit) die rustig omlaag zakt, 1,7 s.
+- Yetitowel: groot en gevaarlijk: ruwe brul die aanzwelt en omhoog gaat, dan een gemoedelijk "ho-ho-ho" (drie lage borststootjes, hij is vriendelijk); stoom en knappende stenen erachter, 2,2 s.
+- Stinkling: hoatzins kwaken hees (geen zang): vier hese kwaakjes (klikjestrein door twee resonanties) die steeds sneller en hoger worden, dan een piepend snakje, 1,0 s.
+- Hoatoxin: sis door het snavelmasker, dan één lange krakende kras die vertraagt en omlaag zakt; zuur borrelt na, 2,0 s.
+- Grainglass: zand rinkelt, twee klopjes van binnenuit tegen het glas, dan een wiebelende glasharmonica-toon (op-neer-op): er zit iets in, 1,1 s.
+- Brainglass: het glas barst (krak + springende scherfjes), zand stroomt; een vragende FM-toon omhoog ("?"), dan een felle steek ("!"), 1,5 s.
+- Mainglass: zandhoos (rondcirkelende ruis) zwelt aan, de djinn zwiept eruit als grote glazige toon (omhoog, zakt, nog hoger), zand rinkelt neer, 2,3 s.
+
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh
 

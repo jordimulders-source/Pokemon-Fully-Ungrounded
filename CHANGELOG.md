@@ -5440,3 +5440,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1194] - Cries legendaries af; regional forms geen nieuwe cries (19 dec)
 - Jordi: "helemaal goed, noteer dat regional forms geen nieuwe cries krijgen, behalve de dustly lijn, want dat zijn geen regional forms". Yakuray r3 naar `docs/concept/cries/legendaries/af/`: alle zes legendaries af, nog niet in de ROM. Regel in `docs/lessen/CRIES.md`, `docs/concept/cries/README.md` en Stand van zaken.
+
+### [v0.0.1195] - Cries batch 4, ronde 1: midden van NAMEN.md (19 dec)
+- Jordi: "we gaan meer cries bouwen, ga ongeveer in het midden verder". Nieuwe batch: Sloshie, Saunowman, Yetitowel, Stinkling, Hoatoxin, Grainglass, Brainglass, Mainglass; script `tools/grounded/fu_cries_batch4.py`, wav's in `docs/concept/cries/batch4/r1/`, luisterpagina https://claude.ai/artifact/VKSWWwZTHN2hsgHX4VvUoC. Per soort eigen klankbron en ritme (sneeuwknerp + koude puf; emmer + stoom + zucht; brul + ho-ho-ho; hese kwaakjes; sis + krakende kras + zuur; glasklopjes + glasharmonica; barst + "?" + "!"; zandhoos + djinn-zwiep). Niet beluisterd, alleen spectrogram. Nog niet in de ROM.

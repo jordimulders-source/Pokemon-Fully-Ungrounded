@@ -5660,3 +5660,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1260] - Cries batch 8: Singulord ronde 11 (19 dec)
 - Jordi: "klap 1 [...] zodra dat intro stuk klaar is" (intro goed), "dan bas en klap uit is het einde". `docs/concept/cries/batch8/r11/singulord.wav`: intro uit r10, klap in op 1,9 s, bas, klap uit als einde; 3,3 s. Niet beluisterd.
+
+### [v0.0.1261] - Cries batch 8: Singulord ronde 12 (19 dec)
+- Jordi: "nu is de klap in en klap uit helemaal weg". `docs/concept/cries/batch8/r12/singulord.wav`: grote klappen (krak + middengebied, geen sub), bas zachter en inhoudend rond de klappen; 3,5 s. Niet beluisterd.

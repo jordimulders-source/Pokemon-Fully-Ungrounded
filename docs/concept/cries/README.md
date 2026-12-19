@@ -509,6 +509,10 @@ Jordi tijdens r10 (letterlijk): "en klap 1 komt op 2 seconden, dan bas en klap u
 
 Ronde 11 (`batch8/r11/`, `singulord11()`; niet beluisterd): intro = r10 (tot 1,9 s), klap in precies daar, bas 1,1 s, klap uit = einde (geen echo erna); 3,3 s.
 
+Jordi over r11 (letterlijk): "nee nu is de klap in en klap uit helemaal weg" / "kom op zeg".
+
+Ronde 12 (`batch8/r12/`, `singulord12()`; niet beluisterd): klappen groot (`klap_groot()`: krak + vol middengebied 120-320 Hz en ±900 Hz, korte staart, geen sub), bas zachter en houdt in rond de klappen; gemeten: klappen ±70 tegen bas ±43 (rms); 3,5 s.
+
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh
 

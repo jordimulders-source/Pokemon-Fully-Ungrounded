@@ -1229,6 +1229,37 @@ def singulord11():
 
 SOORTEN11 = [('singulord', singulord11)]
 
+
+# Ronde 12 (19 dec). Jordi over r11: "nee nu is de klap in en klap uit helemaal weg". klap_droog() was een tik van een
+# paar ms naast een luide bas. Nu: grote klap met vol middengebied (geen sub), langer, duidelijk luider dan de bas.
+def klap_groot(L=0.4):
+    """Grote KLAP: harde krak + vol middengebied (250-120 Hz die snel zakt, plus 600-1500 Hz), korte ruisstaart."""
+    n = int(L * SR); t = np.arange(n) / SR
+    krak = hp(rng.normal(0, 1, n), 500) * np.exp(-t / 0.03)
+    body = np.sin(phase(120 + 200 * np.exp(-t / 0.025))) * np.exp(-t / 0.07)
+    mid = reso_stabiel(rng.normal(0, 1, n), np.full(n, 900.0), q=1.5) * np.exp(-t / 0.05)
+    staart = lowpass(rng.normal(0, 1, n), 2500) * np.exp(-t / 0.12)
+    x = 1.0 * norm(krak) + 1.1 * norm(body) + 0.8 * norm(mid) + 0.4 * norm(staart)
+    return vervorm(norm(x), 4.0, 5500) * np.minimum(1, t / 0.0005)
+
+def singulord12():
+    intro_eind = 1.9
+    a = passage_zonder_dreun()
+    a = a[:int(intro_eind * SR)] * env([(0, 1), (0.85, 1), (1, 0.5)], int(intro_eind * SR))
+    Lb = 1.1; kl = klap_groot(0.45)
+    out = leeg(intro_eind + 0.05 + Lb + len(kl) / SR)
+    place(out, 0.6 * a, 0.0)
+    bs = basss(Lb); nb = len(bs)
+    bs = bs * env([(0, 0.15), (0.12, 0.15), (0.25, 1), (0.85, 1), (1, 0.3)], nb)   # houdt in op de klappen
+    place(out, 0.45 * bs, intro_eind + 0.05)                          # BASSSSS
+    place(out, 1.0 * klap_groot(), intro_eind)                        # KLAP IN
+    place(out, 1.0 * kl, intro_eind + 0.05 + Lb)                      # KLAP UIT = einde
+    x = norm(lowpass(out, 6000))
+    f = int(0.01 * SR); x[-f:] *= np.linspace(1, 0, f)
+    return x * 0.97
+
+SOORTEN12 = [('singulord', singulord12)]
+
 SOORTEN = [('stellet', stellet), ('supernyx', supernyx), ('singulord', singulord),
            ('capybarrel', capybarrel), ('capykart', capykart), ('huacasa', huacasa),
            ('hornlet', hornlet), ('impalar', impalar), ('kudoro', kudoro)]
@@ -1243,5 +1274,5 @@ def main(outdir, soorten=None):
         print(f'{naam}: {len(x) / SR:.2f} s, piek/gem {e.max() / e.mean():.1f}, zwaartepunt {int((X * fr).sum() / X.sum())} Hz')
 
 if __name__ == '__main__':
-    uit = sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch8/r11'
-    main(uit, {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5, 'r6': SOORTEN6, 'r7': SOORTEN7, 'r8': SOORTEN8, 'r9': SOORTEN9, 'r10': SOORTEN10, 'r11': SOORTEN11}.get(uit.rstrip('/').split('/')[-1], SOORTEN))
+    uit = sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch8/r12'
+    main(uit, {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5, 'r6': SOORTEN6, 'r7': SOORTEN7, 'r8': SOORTEN8, 'r9': SOORTEN9, 'r10': SOORTEN10, 'r11': SOORTEN11, 'r12': SOORTEN12}.get(uit.rstrip('/').split('/')[-1], SOORTEN))

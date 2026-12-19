@@ -505,6 +505,8 @@ Ronde 5 (`regionaal/r5/`, `harpiary5()`, `prime5()`, `djrotom5()`):
 
 Jordi over r5: "harpiary a maar, dj rotom is nu echt heel goed, mr prime ook prima". **Af (`regionaal/af/`):** Salticonda (r1), Harpiary (r5-A), Mr. Prime (r5), DJ Rotom (r5). Dustly-lijn (r3) wacht nog. Nog niet in de ROM.
 
+Jordi over de Dustly-lijn r3: "dustly lijn is goed, zet naar af". **Alle zeven regionale cries af (`regionaal/af/`, 19 dec):** Dustly, Hauntflare, Gengas (r3), Salticonda (r1), Harpiary (r5-A), Mr. Prime (r5), DJ Rotom (r5). Nog niet in de ROM.
+
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"
 

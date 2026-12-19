@@ -5579,3 +5579,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1236] - Cries batch 6 goedgekeurd (19 dec)
 - Jordi: "zet batch 6 naar af". `docs/concept/cries/batch6/af/` = Wagogogon, Hexpress (r8), Pitaling, Pitaleap, Pitarex (r2), Axolaunch, Pyrowyrm (r3), Sipmate (r1), Rowmate (r4). Nog niet in de ROM.
+
+### [v0.0.1237] - Cries regionaal: Dustly-lijn af, alle zeven af (19 dec)
+- Jordi: "dustly lijn is goed, zet naar af" → Dustly, Hauntflare, Gengas (r3) in `docs/concept/cries/regionaal/af/`. Daarmee zijn alle zeven regionale cries af (met Salticonda, Harpiary, Mr. Prime, DJ Rotom). Nog niet in de ROM.

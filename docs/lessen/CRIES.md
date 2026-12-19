@@ -108,3 +108,4 @@ Bron en voorbeeld: Gnome-lijn (18 dec), `docs/concept/cries/README.md` (alle ron
 - Bas die vertraagt/versnelt: één snelheidscurve op toon én golving tegelijk (`bas_varispeed()` in `fu_cries_batch8.py`); stilstaan = toon laag + volume 0.
 - Bas vertragen ≠ zachter: volume vol houden tot vlak voor de stilstand en de toon niet onder ±20 Hz laten zakken (GBA-speaker), anders "zwakt meteen af" (Singulord r19→r20).
 - Bij een kleine reparatie het goedgekeurde deel letterlijk houden: overvloeien in de oude wav i.p.v. opnieuw synthetiseren (fase van de bas verandert anders het hele einde; Singulord r20→r21).
+- Singulord kostte 21 rondes ("dit duurde veel te lang", Jordi): vanaf de eerste versie die hij goed vindt alleen nog dat stuk uit die wav knippen/spiegelen/mengen; bij een structuur (in/bas/uit) alleen die delen, letterlijk zijn woorden; bij twijfel welk stuk hij bedoelt meteen met seconden vragen in plaats van een ronde gokken.

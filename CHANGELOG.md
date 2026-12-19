@@ -5690,3 +5690,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1270] - Cries batch 8: Singulord ronde 21 (19 dec)
 - Jordi over r20: "nu klopt het einde weer niet meer". `docs/concept/cries/batch8/r21/singulord.wav` (`singulord21b()`): bas remt af en staat kort stil als in r20, versnelt terug naar 50 Hz (niet meer door tot 85 Hz); vanaf 3,25–3,35 s overvloeien in de r18-wav, dus klap eruit en uitklink zijn letterlijk r18; 4,7 s. Niet beluisterd.
+
+### [v0.0.1271] - Cries batch 8 af: Singulord (19 dec)
+- Jordi over r21: "prima, nog niet perfect, maar dit duurde veel te lang". `docs/concept/cries/batch8/af/singulord.wav` = r21. Daarmee is batch 8 (Stellet t/m Kudoro) helemaal af. Nog niet in de ROM.

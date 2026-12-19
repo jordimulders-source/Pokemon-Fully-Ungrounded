@@ -5498,3 +5498,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
   - Krickestro: Kricketunes noten nagespeeld door fluit, hobo, pizzicato en strijkers, hoorns en tuba eronder, whoop op strijkers en trompetten, slot C groot tutti (4,2 s).
   - Ledinaut: helemaal opnieuw; Ledians motief drie keer groeiend met het orkest mee, heroïsch kosmisch slotakkoord (3,7 s).
 - Luisterpagina bijgewerkt; les in `docs/lessen/CRIES.md`. Nog niet in de ROM.
+
+### [v0.0.1211] - Cries batch 6, ronde 1: Wagogogon t/m Rowmate (19 dec)
+- Jordi: "ga verder met de volgende batch cries, startend bij wagogogon" (snelheid van de geest uit de cry: Wagogogon een roestige kar die te snel gaat met een kinderlijk lachende geest, Hexpress hels en gevaarlijk, het gaat fout, ghouls erbij). Negen soorten (Mate-lijn heel): Wagogogon, Hexpress, Pitaling, Pitaleap, Pitarex, Axolaunch, Pyrowyrm, Sipmate, Rowmate. Script `tools/grounded/fu_cries_batch6.py`, wav's in `docs/concept/cries/batch6/r1/`, uitleg per soort in `docs/concept/cries/README.md`. Luisterpagina https://claude.ai/artifact/1GaMdsd3NtjyP9rWCcnCVi. Niet beluisterd, nog niet in de ROM.

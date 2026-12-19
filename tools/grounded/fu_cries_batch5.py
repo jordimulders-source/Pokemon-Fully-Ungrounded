@@ -14,6 +14,7 @@ from fu_cries import SR, place, lowpass, write, tik, knock
 from fu_cries_starters import curve, phase, hp, env, norm, burst, eind, reso_stabiel, stoot, bel
 from fu_cries_batch3 import bl_saw
 from fu_cries_legendaries import bubbels
+from fu_cries_batch2 import knetter
 
 rng = np.random.default_rng(91)
 
@@ -915,9 +916,119 @@ def scrapstack4():
 SOORTEN4 = [('globsnail', globsnail4), ('clionice', clionice4), ('cryomet', cryomet4),
             ('chiselcub', chiselcub4), ('mosaguar', mosaguar4), ('blobble', blobble4), ('scrapstack', scrapstack4)]
 
+# ================= Ronde 5 (Jordi over r4) =================
+# "Slakken prima, cryomet mag echt nog veel desastreuzer klinken, alsof die heel hard door de lucht vliegt en er geen
+#  terugweg is, maar houd de basis. Chiselcub nog steeds niet genoeg chisel steen geluid, Mosaguar prima voor nu.
+#  Blobble klinkt nog steeds niet plakkerig, pudding, plop-achtig genoeg"
+
+def razen(L):
+    """Komeet die keihard door de lucht raast: brullende luchtstroom die steeds harder, hoger en dichterbij komt
+    (twee resonanties schuiven omhoog, lage rommel zwelt), knetterend ijs dat eraf brandt; versnelt tot de inslag."""
+    n = int(L * SR); t = np.arange(n) / SR
+    sweep = curve([(0, 250), (0.6, 900), (0.9, 2000), (1, 2800)], n)
+    x = reso_stabiel(rng.normal(0, 1, n), sweep, q=2.0) + 0.7 * reso_stabiel(rng.normal(0, 1, n), sweep * 0.5, q=2.5)
+    rommel = norm(lowpass(rng.normal(0, 1, n), 150)) * curve([(0, 0.3), (1, 1)], n)
+    flap = 1 + 0.25 * np.sin(phase(curve([(0, 6), (1, 30)], n)))          # turbulentie die versnelt
+    x = norm(norm(x) * flap + 0.9 * rommel)
+    kn = knetter(L, 30, 1500, 5000) * curve([(0, 0.2), (1, 1)], n)
+    x = norm(np.tanh(1.8 * (x + 0.35 * kn)))
+    return x * curve([(0, 0.05), (0.5, 0.4), (0.9, 0.9), (1, 1)], n)
+
+def cryomet5():
+    # r4 als basis (inslag, tweede ineenstorting, ijs-piuw's, brokken, schotsen), maar eerst raast hij 1,6 s keihard door
+    # de lucht, steeds sneller, dichterbij en luider, ijs brandt knetterend af; geen terugweg: vlak voor de inslag valt
+    # alles even weg (zuig) en dan de klap
+    out = leeg(5.1)
+    place(out, 1.0 * razen(1.6), 0.0)
+    n = int(0.12 * SR); place(out, 0.4 * norm(lowpass(rng.normal(0, 1, n), 400)) * env([(0, 1), (1, 0)], n), 1.6)
+    t0 = 1.75
+    place(out, 1.0 * inslag(1.5), t0)
+    place(out, 0.7 * inslag(1.0), t0 + 0.6)
+    place(out, 0.9 * barst(0.3), t0); place(out, 0.7 * barst(0.3), t0 + 0.6)
+    groot = ijszang(1.1, 2200, 160, 0.25, helder=0.4) + 0.6 * ijszang(1.1, 2200 / 1.414, 113, 0.25, helder=0.4)
+    place(out, 0.9 * ijsecho(norm(lowpass(np.tanh(1.8 * norm(groot)), 4500)), d=0.11, g=0.55, k=5), t0 + 0.07)
+    laag = leeg(5.1)
+    place(laag, puin(2.6, 45), t0 + 0.04)
+    place(laag, schotsen(2.8, 20), t0)
+    return eind(norm(out) + 0.5 * norm(laag), echo_d=0.12, g=0.28)
+
+def beitelslag(f=2500, hard=1.0):
+    """Hamer op beitel, beitel in steen: heldere stalen 'TSJINK' (korte ring, het beitelgeluid), harde steentik
+    eronder, splinterende krak."""
+    L = 0.12; n = int(L * SR); t = np.arange(n) / SR
+    staal = (np.sin(2 * np.pi * f * t) + 0.5 * np.sin(2 * np.pi * f * 1.47 * t) * (f * 1.47 < 6000)) * np.exp(-t / 0.03)
+    steen = klik(rng.uniform(900, 1300), L=L, decay=0.008)
+    krak = burst(L, 1200, 5500, 0.008)
+    return norm(hard * staal + 0.7 * steen + 0.6 * krak)
+
+def schraap(L):
+    """Beitel die over steen schraapt: korrelig gekras (dichte steenkorreltjes + resonantie die meeschuift)."""
+    n = int(L * SR)
+    out = np.zeros(n)
+    for _ in range(int(L * 500)):
+        place(out, rng.uniform(0.2, 1) * burst(0.004, 1500, 5000, 0.001), rng.uniform(0, L - 0.005))
+    x = norm(out) + 0.5 * norm(reso_stabiel(rng.normal(0, 1, n), curve([(0, 1800), (1, 2600)], n), q=6))
+    return norm(x) * env([(0, 0), (0.2, 1), (1, 0)], n)
+
+def chiselcub5():
+    # veel meer beitelgeluid: snel tik-tik-tik van hamer op beitel (heldere stalen tsjinks met steen en splinters),
+    # tussendoor schraapt de beitel over de steen; de stenen welpenstem (r4) klinkt zachter mee in stukjes tussen de
+    # slagen; aan het eind een harde laatste slag en brokjes die wegspringen
+    out = leeg(1.45)
+    tijden = [0.0, 0.09, 0.18, 0.27, 0.42, 0.5, 0.58, 0.66, 0.74, 0.95]
+    for i, t0 in enumerate(tijden):
+        place(out, (1.0 if i in (0, 4, 9) else 0.7) * beitelslag(rng.uniform(2300, 2800), 1.2 if i == 9 else 1.0), t0)
+    place(out, 0.4 * schraap(0.12), 0.31)
+    place(out, 0.4 * schraap(0.16), 0.79)
+    f, v = eigen([(0, 420), (0.25, 600), (0.45, 640), (1, 380)], [(0, 0.8), (0.4, 1), (1, 0.6)], 0.9)
+    x = steenstem(f) * v
+    for a, b in ((0.02, 0.09), (0.11, 0.18), (0.2, 0.27), (0.44, 0.5), (0.52, 0.58), (0.6, 0.66), (0.68, 0.74), (0.76, 0.9)):
+        i, j = int(a * SR), int(b * SR); tt = np.arange(j - i) / SR
+        place(out, 0.35 * x[i:j] * np.exp(-tt / 0.05) * np.minimum(1, tt / 0.003), a)
+    laag = leeg(1.45); place(laag, brokjes(0.45, 40), 0.97); place(laag, 0.5 * brokjes(0.9, 15), 0.05)
+    return eind(norm(out) + 0.3 * norm(laag), echo_d=0.05, g=0.12)
+
+def puddingplop(f, L=0.22, dik=1.0):
+    """Dikke puddingplop: de typische 'bloop' van iets stroperigs: lage toon die snel omhoog schiet en meteen dooft,
+    met een dik klokje erin (stroperig) en een kleverig tikje bij het loslaten."""
+    n = int(L * SR); t = np.arange(n) / SR
+    fr = f * (1 + 2.2 * (1 - np.exp(-t / (0.03 * dik))))
+    x = np.sin(phase(fr)) + 0.3 * np.sin(phase(2 * fr)) * (2 * fr < 6000)
+    x = x * np.exp(-t / (0.05 * dik)) * np.minimum(1, t / 0.002)
+    kleef_ = np.zeros(n); place(kleef_, burst(0.008, 800, 3000, 0.0015), 0.005)
+    return norm(x + 0.25 * kleef_)
+
+def plakker(L=0.09):
+    """Plakkerig: twee kleverige vlakken die van elkaar loskomen: korte 'tsjak' (ritsje kleine tikjes) + mini-zuigplop."""
+    out = leeg(L)
+    for i in range(6):
+        place(out, rng.uniform(0.3, 1) * burst(0.004, 700, 3500, 0.001), i * 0.006 + rng.uniform(0, 0.003))
+    place(out, 0.8 * puddingplop(rng.uniform(250, 400), 0.06, 0.5), 0.035)
+    return norm(out)
+
+def blobble5():
+    # pudding, plop en plakkerig voorop (minder ruis): valfluit, landt met een GIGANTISCHE dikke PLOP (plus een zachte
+    # natte klets), dan drilt hij in een reeks puddingplops (groot-klein-groot, steeds trager en lager) met telkens een
+    # plakkerige tsjak waar hij loskomt van de grond; chagrijnige drilstem zacht eronder; slot: laatste dikke plop
+    out = leeg(2.8)
+    place(out, 0.3 * valfluit(), 0.0)
+    place(out, 1.0 * puddingplop(55, 0.5, 3.0), 0.45)
+    place(out, 0.35 * splets(0.5), 0.45)
+    plops = [(0.78, 140, 1.4), (0.95, 220, 1.0), (1.1, 120, 1.6), (1.3, 200, 1.0), (1.48, 105, 1.8), (1.72, 170, 1.2),
+             (1.95, 95, 2.0)]
+    for t0, f, d in plops:
+        place(out, 0.7 * puddingplop(f, 0.25, d), t0)
+        place(out, 0.35 * plakker(), t0 + 0.08)
+    place(out, 0.3 * drilstem(1.3), 0.8)
+    place(out, 0.9 * puddingplop(70, 0.4, 2.5), 2.25)
+    place(out, 0.4 * plakker(), 2.35)
+    return eind(norm(out), echo_d=0.07, g=0.16)
+
+SOORTEN5 = [('cryomet', cryomet5), ('chiselcub', chiselcub5), ('blobble', blobble5)]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4}.get(outdir.rstrip('/')[-2:], SOORTEN):
+    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5}.get(outdir.rstrip('/')[-2:], SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         # controle: geen piek die het hele bestand domineert (les reso_stabiel), zwaartepunt

@@ -5423,3 +5423,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1189] - Cries legendaries, ronde 2: Yakuray en Mamallpa (19 dec)
 - Jordi: "yakuray mag meer hissend nog, en dan dubbel, dat je echt duidelijk hoort dat die twee koppen heeft, vind m wat zwakjes, mamallpa is wel grappig want klinkt bijna als een soort console start up, maar mag nog iets meer almighty klinken". `docs/concept/cries/legendaries/r2/`: Yakuray twee koppen na elkaar en dan samen, elk met eigen sis; Mamallpa inslag + koperakkoord + diepe tempelklokken. Details in `docs/concept/cries/README.md`.
+
+### [v0.0.1190] - Cries batch 3, ronde 1: midden van NAMEN.md (19 dec)
+- Jordi: "we gaan meer cries bouwen, ga ongeveer in het midden verder". Nieuwe batch: Sloshie, Saunowman, Yetitowel, Stinkling, Hoatoxin, Grainglass, Brainglass, Mainglass; script `tools/grounded/fu_cries_batch3.py`, wav's in `docs/concept/cries/batch3/r1/`, luisterpagina https://claude.ai/artifact/VKSWWwZTHN2hsgHX4VvUoC. Per soort eigen klankbron en ritme (sneeuwknerp + koude puf; emmer + stoom + zucht; brul + ho-ho-ho; hese kwaakjes; sis + krakende kras + zuur; glasklopjes + glasharmonica; barst + "?" + "!"; zandhoos + djinn-zwiep). Niet beluisterd, alleen spectrogram. Nog niet in de ROM.

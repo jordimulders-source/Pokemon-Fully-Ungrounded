@@ -109,6 +109,19 @@ Ronde 2 (`legendaries/r2/`, alleen deze twee): luisterpagina https://claude.ai/a
 - Yakuray: kop 1 sist (lagere, ratelende band) en roept, kop 2 antwoordt met een hogere, gladde sis en roep, dan beide tegelijk (twee sissen + de twee uit elkaar glijdende kreten); kreten krachtiger (zaag-ruwheid, minder gedempt, lichte vervorming).
 - Mamallpa: diepe inslag vooraan, een muur van koper (grondtoon, kwint, octaaf, elk drie ontstemde lagen) i.p.v. één hoorn, lager (73 → 110 Hz); de lichte feeklokjes (waarschijnlijk het "console start up"-gevoel) vervangen door diepe tempelklokken.
 
+## Batch 3 (`batch3/`, 19 dec): Sloshie, Saunowman, Yetitowel, Stinkling, Hoatoxin, Grainglass, Brainglass, Mainglass
+Jordi: "we gaan meer cries bouwen, ga ongeveer in het midden verder" (= midden van NAMEN.md: sneeuwmonster-, hoatzin- en zandloper-lijn). Script `tools/grounded/fu_cries_batch3.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter; vroege soorten kort en klein). Luisterpagina: https://claude.ai/artifact/VKSWWwZTHN2hsgHX4VvUoC
+
+Ronde 1 (`batch3/r1/`, voorstel Claude, niet beluisterd, alleen spectrogram):
+- Sloshie: twee waggelstapjes in knerpende sneeuw, dan een kort koud pufje (fluitende luchtstroom) dat omhoog gaat en knakt; ijskrakjes erachter, 0,9 s.
+- Saunowman: tok van de houten emmer, stoom sist op de gloeiende stenen, dan één lange tevreden "zucht" (warme zaag, filter sluit) die rustig omlaag zakt, 1,7 s.
+- Yetitowel: groot en gevaarlijk: ruwe brul die aanzwelt en omhoog gaat, dan een gemoedelijk "ho-ho-ho" (drie lage borststootjes, hij is vriendelijk); stoom en knappende stenen erachter, 2,2 s.
+- Stinkling: hoatzins kwaken hees (geen zang): vier hese kwaakjes (klikjestrein door twee resonanties) die steeds sneller en hoger worden, dan een piepend snakje, 1,0 s.
+- Hoatoxin: sis door het snavelmasker, dan één lange krakende kras die vertraagt en omlaag zakt; zuur borrelt na, 2,0 s.
+- Grainglass: zand rinkelt, twee klopjes van binnenuit tegen het glas, dan een wiebelende glasharmonica-toon (op-neer-op): er zit iets in, 1,1 s.
+- Brainglass: het glas barst (krak + springende scherfjes), zand stroomt; een vragende FM-toon omhoog ("?"), dan een felle steek ("!"), 1,5 s.
+- Mainglass: zandhoos (rondcirkelende ruis) zwelt aan, de djinn zwiept eruit als grote glazige toon (omhoog, zakt, nog hoger), zand rinkelt neer, 2,3 s.
+
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"
 

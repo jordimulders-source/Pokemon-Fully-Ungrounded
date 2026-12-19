@@ -24,4 +24,4 @@ Project Grounded is een Pokémon Emerald-romhack (pokeemerald-expansion). Eigena
 
 **Eindrapport (Nederlands, beknopt):** branch + commit, tempo/toonsoort/structuur, instrumenten per spoor (en eigen samples), wat er wegvalt in de stemverdeler, metingen (overlopen/piek, RMS, max_volume), pad van de preview-mp3, en waar het nummer klinkt in de game.
 
-- **Melodie verdelen (Jordi, 18 dec):** laat nooit één instrument (zeker geen fluit) de hele melodie dragen; wissel per 4–8 maten van melodie-instrument zoals in de Emerald-thema's en controleer met `python3 tools/grounded/melodie_check.py <song>`.
+- **Melodie verdelen (Jordi, 18 dec):** laat nooit één instrument (zeker geen fluit) de hele melodie dragen; wissel per 4–8 maten van melodie-instrument zoals in de Emerald-thema's en controleer met `python3 tools/grounded/melodie_check.py <song>`. Volg de stappen in `docs/lessen/MUZIEK_MELODIE.md` (verplicht).

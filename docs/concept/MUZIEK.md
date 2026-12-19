@@ -115,3 +115,4 @@ PSG-arpeggio als begeleiding in alle varianten; toonsoorten; vibrato bewust klei
   ostinato · warm (60 s, `_b`): charango-tremolo draagt de melodie · `_eind`: A3 tutti (zampoña's + hoorn + strijkers).
   Gemeten melodie-aandeel (`_b`): zampoña 34%, strijkers 33%, charango 20%, hoorn/koor de rest.
 - **Jordi over v4 (19 dec):** "Dit is echt zoveel beter dan wat je hiervoor deed" (vroeg daarna naar het verschil tussen `_b` en `_eind`).
+- **Keuze (19 dec):** "b is helemaal goed" → Battle! Mamallpa = `_b` v4 (song 618). Werkwijze vastgelegd in `docs/lessen/MUZIEK_MELODIE.md`.

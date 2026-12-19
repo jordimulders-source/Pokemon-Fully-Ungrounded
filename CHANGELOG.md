@@ -5410,3 +5410,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1185] - Cries batch 2, ronde 5: Cuyby meer cavia (19 dec)
 - Jordi: "het klinkt nog niet genoeg als een cavia he, mag nog korter". `docs/concept/cries/batch2/r5/cuyby.wav` (0,5 s): twee korte wheeks die laag inzetten en steil omhoog glijden.
+
+### [v0.0.1186] - Mamallpa: `_b` gekozen; instructie melodie verdelen (19 dec)
+- Jordi: "b is helemaal goed". Battle! Mamallpa = song 618 (`MUS_FU_VS_MAMALLPA_SIKURI_B`).
+- Jordi: "leg me uit hoe je nu tot deze doorbraak bent gekomen [...] ik wil dat je daar namelijk een instructie over schrijft, zodat ik niet telkens dezelfde resultaten krijg". Nieuw: `docs/lessen/MUZIEK_MELODIE.md` (stappen, meting met `melodie_check.py`, controlelijst, Mamallpa v4 als voorbeeld); verwijzingen in CLAUDE.md, `docs/lessen/MUZIEK.md` en de muziekagent-brief.

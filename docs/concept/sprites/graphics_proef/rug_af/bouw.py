@@ -12,7 +12,7 @@ WIT={}   # achtergrond = zuiver wit (min > 251); lijfwit van Gemini is gebroken 
 SOORTEN=sys_args=None
 import sys
 SPIEGEL={'orbiwatch'}   # horizontaal gespiegeld vóór de bouw (Jordi 19 dec: "orbiwatch gespiegeld keur ik goed")
-HAND={'rowmate','capybarrel'}   # met de hand gerepareerd na bouw (Jordi 19 dec: rietje in de kop van de kano weg, oog zwart met witte pupil); alleen opnieuw bouwen als je het expliciet noemt
+HAND={'rowmate','capybarrel','hoatoxin'}   # met de hand gerepareerd na bouw (Jordi 19 dec: rietje in de kop van de kano weg, oog zwart met witte pupil); alleen opnieuw bouwen als je het expliciet noemt
 soorten=sys.argv[1:] or sorted(f[:-4] for f in __import__('os').listdir('nat') if f[:-4] not in HAND)
 for s in soorten:
     f=re.findall(r'`([^`]+af/'+s+r'\.png)`',NAMEN)[0]

@@ -5600,3 +5600,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1243] - Cries batch 7, ronde 5 (19 dec)
 - Jordi over r4 (letterlijk in `docs/concept/cries/README.md`). `docs/concept/cries/batch7/r5/` (`buzzquito5()`, `cosmodome5()`): Buzzquito als echte mug (dunne fluittoon die langs je oor vliegt), Cosmodome luider en chaotischer (5,2 s). Niet beluisterd.
+
+### [v0.0.1244] - Cries batch 7, ronde 6 (19 dec)
+- Jordi over r5: Cosmodome "ietsje zachter [...] verder perfect", Buzzquito "net niet irritant mug genoeg qua toon". `docs/concept/cries/batch7/r6/` (`buzzquito6()`, `cosmodome6()`): Buzzquito hoger en schriller, Cosmodome = r5 ±20% zachter. Niet beluisterd.
+

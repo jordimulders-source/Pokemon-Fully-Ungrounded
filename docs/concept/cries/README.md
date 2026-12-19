@@ -366,6 +366,12 @@ Ronde 5 (`batch7/r5/`; Flytron r2, Impyre r3, Blasphlamous r4, Sputnot/Orbiwatch
 - Buzzquito: echte mug (`echtemug()`: fluittoon 560 Hz, luidheid en toon volgen een vliegpad langs je oor), zwiept langs, komt terug en blijft zeurend hangen; robot alleen in het vonkje bij de steek; gifbelletjes, 1,95 s.
 - Cosmodome: luider (chaos hard samengeperst, gemiddeld ±2x zo luid als r4) en chaotischer: nette maat hapert al, drie maten tegen elkaar in, zestig zenders, dubbel zoveel modemkraak, knallende ruisuitbarstingen, duikende tonen, gierende feedbacktoon die klimt; kapot slot, 5,2 s.
 
+Jordi over r5 (letterlijk): "cosmodome ietsje zachter, nu is het net iets te hoog volume, verder perfect. Buzzquito beter, maar het gezoem is net niet irritant mug genoeg qua toon"
+
+Ronde 6 (`batch7/r6/`; Flytron r2, Impyre r3, Blasphlamous r4, Sputnot/Orbiwatch r1 erbij gekopieerd):
+- Buzzquito: r5, irritanter van toon: hoger (680 i.p.v. 560 Hz), 2e-5e boventoon sterker plus een scherpe resonantie rond 2,8 kHz (dun, nasaal, schel), twee vleugelparen net niet gelijk (zeurend zwevend), 1,95 s.
+- Cosmodome: precies r5 (zelfde willekeur, nagemeten), alleen minder samengeperst: ±20% zachter (rms 40 i.p.v. 50; r4 was 22), 5,2 s.
+
 ## Batch 8 (`batch8/`, 19 dec): Stellet, Supernyx, Singulord, Capybarrel, Capykart, Huacasa, Hornlet, Impalar, Kudoro
 Jordi: "volgende groep cries, vanaf stellet". Negen i.p.v. acht, zodat de impala-lijn heel blijft. Script `tools/grounded/fu_cries_batch8.py`. Luisterpagina: https://claude.ai/artifact/RAQuDKJ9XXfPasgX71SBt8
 

@@ -107,3 +107,4 @@ Bron en voorbeeld: Gnome-lijn (18 dec), `docs/concept/cries/README.md` (alle ron
 - Een gespiegelde (achterstevoren) dreun eindigt hard op de klap: geef hem daarna een eigen uitklink van ±0,8 s (lage staart + bas), anders "te vroeg afgekapt" (Singulord r17→r18).
 - Bas die vertraagt/versnelt: één snelheidscurve op toon én golving tegelijk (`bas_varispeed()` in `fu_cries_batch8.py`); stilstaan = toon laag + volume 0.
 - Bas vertragen ≠ zachter: volume vol houden tot vlak voor de stilstand en de toon niet onder ±20 Hz laten zakken (GBA-speaker), anders "zwakt meteen af" (Singulord r19→r20).
+- Bij een kleine reparatie het goedgekeurde deel letterlijk houden: overvloeien in de oude wav i.p.v. opnieuw synthetiseren (fase van de bas verandert anders het hele einde; Singulord r20→r21).

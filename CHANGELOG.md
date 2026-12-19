@@ -5696,3 +5696,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1272] - Alle cries af (19 dec)
 - Jordi: "alle cries af". Elke soort heeft een goedgekeurde cry in `docs/concept/cries/*/af/`; nog niet in de ROM. TODO, README en Stand van zaken bijgewerkt; volgende stap volgens Jordi's volgorde: ruggen.
+
+### [v0.0.1273] - Ruggen: eerste test werkbank, prompts Cuyby en Tillegs verbeterd (19 dec)
+- Eerste vier Gemini-ruggen via de werkbank (Curiqui, Cuyby, Cuychu, Tillegs): plakken en uitlezen werkt.
+- Cuyby (Jordi: "oren kloppen niet"): de prompt noemde "two small round pink ears"; de front heeft twee kleine oortjes dicht bij elkaar bovenop, één zwart en één oranjebruin, met roze binnenkant. Prompt + AVOID aangepast.
+- Tillegs (Jordi: "hoofd klopt niet?"): de prompt kwam uit de SPEC (vleugels als deken, groot hoofd) in plaats van uit de front (kleine ronde beige kop met één groot omringd oog, vleugels hoog in een V). Prompt + AVOID aangepast.

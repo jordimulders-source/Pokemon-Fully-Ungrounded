@@ -10,11 +10,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a crane fly creature that hides under its own wings: large pale grey-brown wings wrapped around its body like a blanket, each wing with a scary false-eye pattern (an orange-red eye with a black center and a dark ring) on the outside; a big round pale head with large shy dark eyes peeking out, two thin antennae, and many long thin brown jointed legs with knobby knees dangling below in all directions; we see the outside of the folded wings with the false-eye pattern covering its back and the long dangling legs below; the head is turned in profile over its shoulder at the right side so one shy eye and an antenna are visible.
+Body plan (keep it): a crane fly creature with two large pale grey wings raised high in a V behind its body, the wing on the right with a scary false-eye pattern (an orange-red eye with a black center and a dark ring); a small round pale beige head with one big round grey eye in a dark ring and two thin antennae; a slim brown body and many long thin brown jointed legs with knobby knees dangling down in a bundle; we see the back of the two raised wings, the slim brown body and the long dangling legs below; the head is turned in profile over its shoulder at the right side so the big ringed eye and an antenna are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; a bee or fly body; short legs; the false-eye pattern missing; open wings; a smiling or open mouth.
+AVOID: a small creature with empty space around it; a big bulging head; wings folded flat over the body like a moth; a bee or fly body; short legs; the false-eye pattern missing; a smiling or open mouth.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

@@ -384,6 +384,8 @@ Jordi over r7: "B, nu mag je die iets elektrischer maken en dan zijn we er".
 
 Ronde 8 (`batch7/r8/`, alleen Buzzquito): B met het zoemen licht meetrillend op een 100-Hz-brom, zachte hoogspanningsbrom eronder (±0,18× de mug in rms) en af en toe een klein vonkje (±0,25×); de mug blijft voorop, 2,95 s.
 
+**Goedgekeurd (Jordi, 19 dec: "Batch 7 naar af"): `batch7/af/`** = Flytron r2, Buzzquito r8, Impyre r3, Blasphlamous r4, Sputnot en Orbiwatch r1, Cosmodome r6. Nog niet in de ROM (stappen onder de Gnome-lijn).
+
 ## Batch 8 (`batch8/`, 19 dec): Stellet, Supernyx, Singulord, Capybarrel, Capykart, Huacasa, Hornlet, Impalar, Kudoro
 Jordi: "volgende groep cries, vanaf stellet". Negen i.p.v. acht, zodat de impala-lijn heel blijft. Script `tools/grounded/fu_cries_batch8.py`. Luisterpagina: https://claude.ai/artifact/RAQuDKJ9XXfPasgX71SBt8
 

@@ -5618,3 +5618,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1249] - Cries batch 7: Buzzquito ronde 8 (19 dec)
 - Jordi: "B, nu mag je die iets elektrischer maken en dan zijn we er". `docs/concept/cries/batch7/r8/` (`buzzquito8()`): r7 B met lichte elektrische brom, hoogspanning en vonkjes eronder. Niet beluisterd.
+
+### [v0.0.1250] - Cries batch 7 goedgekeurd (19 dec)
+- Jordi: "Batch 7 naar af". `docs/concept/cries/batch7/af/` = Flytron (r2), Buzzquito (r8), Impyre (r3), Blasphlamous (r4), Sputnot, Orbiwatch (r1), Cosmodome (r6, langste cry van de game). Nog niet in de ROM.
+

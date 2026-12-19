@@ -5426,3 +5426,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1190] - Cries legendaries: vijf goedgekeurd, Yakuray ronde 3 (19 dec)
 - Jordi: "ik vind yakuray nog erg zwakjes klinken, de rest is goed. Yakuray klinkt meer als een soort van bubbel pokemon, niet als een enorme legendarische spookhydra". `docs/concept/cries/legendaries/af/`: Regiaqua, Regicosmo, Kunturay, Pumakay (r1), Mamallpa (r2); nog niet in de ROM. `legendaries/r3/yakuray.wav`: twee brullende koppen i.p.v. holle toon en bellen. Les in `docs/lessen/CRIES.md`.
+
+### [v0.0.1191] - Realm Trio-thema: schets 6 met de melodie-aanpak (19 dec)
+- Jordi: "Pas deze aanpak ook toe op het Realm Trio-thema". Volgens `docs/lessen/MUZIEK_MELODIE.md`: intro ongewijzigd, daarna noten (geen gesampelde band meer) met per deel een andere melodiedrager (hoorn + strijkers → twin-gitaar → zampoña's + koor → laatste refrein een octaaf hoger), gitaren als motor, melodie trager. `fu_themes.py trio`, song 617, master -V092. Preview `fu_vs_trio_v6.mp3`.
+- `melodie_check.py` telt PSG-ruis (shaker, wind) niet meer als melodie.
+- De bandsamples van v5 (programma's 100–105, `fu_trio_mix_*`) zitten nog in de instrumentenset maar worden niet meer gebruikt; opruimen als Jordi v6 kiest.

@@ -5556,5 +5556,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v0.0.1228] - Cries batch 5 goedgekeurd (19 dec)
 - Jordi: "zet batch 5 naar af". `docs/concept/cries/batch5/af/` = Gumfish (r1), Globsnail, Clionice, Mosaguar, Scrapstack (r4), Chiselcub (r5), Cryomet, Blobble (r6). Nog niet in de ROM.
 
-### [v0.0.1228] - Cries batch 6, ronde 6: Wagogogon en Hexpress razen voorbij (19 dec)
+### [v0.0.1229] - Cries regionaal, ronde 4: Harpiary, Mr. Prime B, DJ Rotom (19 dec)
+- Jordi over r3 (letterlijk in `docs/concept/cries/README.md`). Ronde 4 (`docs/concept/cries/regionaal/r4/`): Harpiary als scherpe, sterke roofvogelkreet met staal; Mr. Prime B strakker bijgesneden; DJ Rotom met een doorlopende boom-bap-beat en elke klank op de tel. Dustly-lijn (r3) wacht nog op een reactie. Niet beluisterd, nog niet in de ROM.
+
+### [v0.0.1230] - Cries batch 6, ronde 6: Wagogogon en Hexpress razen voorbij (19 dec)
 - Jordi over r5 (letterlijk in `docs/concept/cries/README.md`). `docs/concept/cries/batch6/r6/` (`doppler()`, `wagogogon6()`, `hexpress6()`): één voertuig dat met echte doppler langs je heen raast; Wagogogon met een schaterende geest, Hexpress als dodemansrit. Niet beluisterd.

@@ -3,7 +3,7 @@
 Bron en voorbeeld: Gnome-lijn (18 dec), `docs/concept/cries/README.md` (alle rondes + Jordi letterlijk), script `tools/grounded/fu_cries.py` (`r4()`–`r6()` = de goedgekeurde aanpak).
 
 ## Welke soorten
-- **Regional forms krijgen geen nieuwe cries, behalve de Dustly-lijn** (Dustly, Hauntflare, Gengas), Jordi 19 dec: "helemaal goed, noteer dat regional forms geen nieuwe cries krijgen, behalve de dustly lijn, want dat zijn geen regional forms".
+- **Regional forms krijgen geen nieuwe cries, behalve de Dustly-lijn** (Dustly, Hauntflare, Gengas); Salticonda, Harpiary, Mr. Prime en DJ Rotom krijgen ook eigen cries (Jordi, 19 dec: "Ja eigen cries"), Jordi 19 dec: "helemaal goed, noteer dat regional forms geen nieuwe cries krijgen, behalve de dustly lijn, want dat zijn geen regional forms".
 
 ## Kern (Jordi, 18 dec)
 - **Het geluid van de inspiratie namaken, overdreven:** "wat pokemon doet is vaak een beetje geluiden namaken als de inspiratie. Bijvoorbeeld, meowscarada is een soort kat, dus heeft een soort overdreven miauwwwww, quaquaval heeft een aantal kwak achtige geluiden met wat gespetter". Eerst uitzoeken hoe het echte dier klinkt; de synthese (eigen klankbron per soort, r2-bouwstenen in `fu_cries_starters.py`) is goed: "De manier waarop je de geluiden genereert is goed".

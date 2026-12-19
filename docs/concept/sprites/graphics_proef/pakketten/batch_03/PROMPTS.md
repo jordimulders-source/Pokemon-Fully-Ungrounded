@@ -51,11 +51,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a small cream-white fluffy caterpillar lying low, with a fat ribbed body that tapers to the rear, a round fluffy poodle-like head and two curled, ribbed pinkish-grey feelers bent outward to the sides like ears; we see the ribbed fluffy back and the tapering rear end; the head is turned in profile over its shoulder at the right side so one curled feeler, one big dark eye and the small black nose are visible.
+Body plan (keep it): a small cream-white fluffy caterpillar lying low, with a fat ribbed body that tapers to the rear, a round fluffy poodle-like head and two short, thick, ribbed pinkish-grey feelers that stand straight up from the top of the head side by side, with only their tips bending a little outward, like a rabbit's ears; we see the ribbed fluffy back and the tapering rear end; the head is turned in profile over its shoulder at the right side so both upright feelers, one big dark eye and the small black nose are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; spikes or hairs standing up on the back; long straight antennae; legs along the whole body; an open mouth.
+AVOID: a small creature with empty space around it; spikes or hairs standing up on the back; long straight antennae; feelers curling down or forward into hooks or ram horns; legs along the whole body; an open mouth.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -132,11 +132,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): an upright, slender bird with a cream-white body mottled with grey bars like bark, a round white head with one huge round black eye on top, a tiny hooked beak with a huge wide-open mouth below it with a blue-purple inside, a long folded wing, a long tail hanging down and dark claws; we see the mottled back, the long folded wing and the hanging tail; the head is turned in profile over its shoulder at the right side so the huge black eye and the open beak with the blue-purple inside are visible.
+Body plan (keep it): an upright, slender bird with a cream-white body mottled with grey bars like bark, a round white head with one huge round black eye on top, a tiny hooked beak with a huge wide-open mouth below it with a blue-purple inside, a long folded wing, a long tail hanging down and dark claws; we see the mottled back, the long folded wing and the hanging tail; the head is turned only a little to the right, not in profile: we mostly see the round white back of the head, the top of the huge black eye shows as a black curve over the top of the head, and only the tip of the hooked beak and the edge of the blue-purple mouth peek out at the right side.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; a dark head or a hood; ear tufts; a closed beak; a short tail; a branch or perch.
+AVOID: a small creature with empty space around it; a dark head or a hood; ear tufts; a closed beak; a short tail; a branch or perch; the head in full side view with the face pointing right; the whole eye and the whole open mouth visible.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -192,11 +192,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a pale blue, icy sea creature lying low, with a rounded head, a dark red band like a collar behind the head, a frosted glass sphere with a swirling snowstorm inside on its back, and a pointed crystal tail fin; we see its icy blue back with the round snowstorm sphere, the red collar and the crystal tail; the head is turned in profile over its shoulder at the right side so one small dark eye and the blue mouth are visible.
+Body plan (keep it): a pale blue, icy sea creature lying low, with a rounded head, a dark red band like a collar behind the head, a frosted glass sphere with a swirling snowstorm inside on its back, and a pointed crystal tail fin at the opposite end of the body from the head; we see its icy blue back with the round snowstorm sphere, the red collar and the crystal tail: the body stretches to the left, and the crystal tail fin stands up at the far LEFT end, while the head is at the right; the head is turned in profile over its shoulder at the right side so one small dark eye and the blue mouth are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; the sphere missing or turned into a shell; arms or legs; the red collar missing; a smile with teeth.
+AVOID: a small creature with empty space around it; the sphere missing or turned into a shell; arms or legs; the red collar missing; the tail fin next to the head or above the head; the tail fin on the right side; a smile with teeth.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -222,11 +222,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a rounded boulder made of pale blue ice plates with a glowing purple core shining through, flying away from us, with a long trailing tail of dark purple streaks edged with pale blue frost behind it; we see the icy plates of the back of the boulder and the purple-and-frost tail streaming toward us and covering most of it; no eyes are visible from behind.
+Body plan (keep it): a rounded boulder made of pale blue ice plates with a glowing purple core shining through, with a long trailing tail of dark purple streaks edged with pale blue frost; same composition as the front, mirrored: the big round boulder fills the lower right of the image and the tail streams away from it to the upper left; we see the icy plates of the back of the boulder with the purple core glowing between them, and the tail; no eyes are visible from behind.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; eyes or a face on the back; orange or red fire; a plain round snowball.
+AVOID: a small creature with empty space around it; eyes or a face on the back; orange or red fire; a plain round snowball; the boulder small in the upper right corner; the tail covering the boulder; the boulder flying diagonally away from us.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

@@ -5727,3 +5727,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v0.0.1279] - Ruggen: nieuwe Picaraio-prompt, Purrpillar geknipt
 - Picaraio (batch_03): kuif opnieuw beschreven zoals op de front: één hoge, smalle, donker roestbruine kuif recht omhoog vanaf het voorhoofd boven de snavel, met één punt. AVOID: losse stekels op de kruin, kuif achter op de kop, korte kuif. Het geplakte gespiegelde hoofd is afgekeurd en uit de werkbank gehaald.
 - Purrpillar: Gemini-resultaat omgezet (natief 63×63) en geknipt tot 52 en 46 rijen (rug_werk/purrpillar/); ook geknipt vult hij het kader nog (±61 breed), beide versies in de werkbank.
+
+### [v0.0.1280] - Ruggen: Picaraio-kuif geplakt, vijf prompts verbeterd
+- Picaraio: kuif van de front gespiegeld en op het nieuwe Gemini-resultaat geplakt (rug_werk/picaraio/kuif_plakken.py, kuif_52_13.png); de oude kuif is weg, de kop-omlijning onder de kuif loopt nu over in kuifkleur zoals op de front.
+- Purrpillar: Jordi koos de versie die het meest geknipt is (46 rijen, gekozen_knip46.png); in de werkbank op af.
+- Prompts: Bootoo (kop maar een klein beetje gedraaid, vooral achterkant van de kop), Clionice (staartvin aan het linkeruiteinde, tegenover de kop), Cryomet (compositie als de front, gespiegeld: rotsblok groot rechtsonder, staart naar linksboven), Princadee (vleugel vast hoog op de linkerschouder, rug loopt door in de vleugel), Pupoodle (twee korte rechtopstaande voelsprieten, alleen de punten iets naar buiten).

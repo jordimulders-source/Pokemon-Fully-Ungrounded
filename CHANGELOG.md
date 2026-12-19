@@ -5534,3 +5534,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v0.0.1221] - Cries regionaal: Salticonda af, ronde 2 voor de rest (19 dec)
 - Jordi over r1 (letterlijk in `docs/concept/cries/README.md`): Salticonda goed → `docs/concept/cries/regionaal/af/`.
 - Ronde 2 (`docs/concept/cries/regionaal/r2/`, `fu_cries_regionaal.py`): Dustly-lijn opnieuw als hemellichamen (klankwolken, whistlers, radio-uitbarstingen, ruimtegalm; Gengas met buisklokken); Harpiary een octaaf lager; Mr. Prime als correcte heer (tik, "ahum", keurige cadans op hobo en strijkers); DJ Rotom een volle live mix met veel meer scratches en een 808-bas. Luisterpagina bijgewerkt, les in `docs/lessen/CRIES.md`. Niet beluisterd, nog niet in de ROM.
+
+### [v0.0.1222] - Cries batch 5, ronde 5 (19 dec)
+- Jordi over r4: "Slakken prima", Mosaguar "prima voor nu"; Cryomet "nog veel desastreuzer [...] alsof die heel hard door de lucht vliegt en er geen terugweg is, maar houd de basis", Chiselcub "nog steeds niet genoeg chisel steen geluid", Blobble "nog steeds niet plakkerig, pudding, plop-achtig genoeg". Ronde 5 in `docs/concept/cries/batch5/r5/` (alleen deze drie nieuw), `fu_cries_batch5.py`; details in `docs/concept/cries/README.md`. Luisterpagina bijgewerkt. Niet beluisterd; nog niet in de ROM.

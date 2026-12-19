@@ -265,6 +265,13 @@ Ronde 4 (`batch5/r4/`, Gumfish = r1):
 - Blobble: na de SPLETS blijft hij nat en kleverig nadrillen en loszuigen (zelfde natte korrels, in drilgolven), drilstem zachter eronder, sjlops, 2,9 s.
 - Scrapstack: hoop roestig afval op een hoop gesmeten: klap, tuimelende platen/buizen/bouten (inharmonische, door roest doffe metaalklanken), rammel, geschraap, slot het roestkrasje, 2,0 s.
 
+Jordi over r4 (letterlijk): "Slakken prima, cryomet mag echt nog veel desastreuzer klinken, alsof die heel hard door de lucht vliegt en er geen terugweg is, maar houd de basis. Chiselcub nog steeds niet genoeg chisel steen geluid, Mosaguar prima voor nu. Blobble klinkt nog steeds niet plakkerig, pudding, plop-achtig genoeg" (Scrapstack, Gumfish: geen opmerking).
+
+Ronde 5 (`batch5/r5/`; Globsnail, Clionice, Mosaguar, Scrapstack = r4, Gumfish = r1, erbij gekopieerd):
+- Cryomet: r4 als basis, maar eerst raast hij 1,6 s keihard door de lucht (brullende luchtstroom die steeds hoger, sneller en luider wordt, turbulentie versnelt, ijs brandt knetterend af); vlak voor de inslag zuigt alles even weg, dan inslag + tweede ineenstorting, piuw's, brokken, schotsen, 5,3 s.
+- Chiselcub: veel meer beitel: snel tik-tik-tik van hamer op beitel (heldere stalen "tsjink" + steentik + splinters), de beitel schraapt tussendoor over de steen, stenen welpenstem zachter in stukjes, harde laatste slag, brokjes, 1,6 s.
+- Blobble: plop en plakkerig voorop, weinig ruis: landt met een gigantische dikke PLOP, drilt in een reeks puddingplops (lage stroperige "bloop" die snel omhoog schiet; groot-klein, steeds trager en lager) met telkens een plakkerige "tsjak" waar hij loskomt; drilstem zacht eronder; laatste dikke plop, 2,9 s.
+
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh
 

@@ -86,6 +86,10 @@ Jordi over r3: "cuyby is wat té voor een early route knaagdier".
 
 Ronde 4 (`batch2/r4/`, alleen Cuyby): zelfde knaagdier-piep, kleiner: 0,65 s i.p.v. 1,0 s, twee kleine treetjes omhoog i.p.v. drie grote sprongen, minder ruwe ondertoon en vervorming, zachter einde.
 
+Jordi over r4: "het klinkt nog niet genoeg als een cavia he, mag nog korter".
+
+Ronde 5 (`batch2/r5/`, alleen Cuyby, 0,5 s): de echte cavia-"wheek" nagedaan: begint laag en glijdt steil omhoog ("oe-ìèk"), houdt kort de hoge toon vast en knakt een fractie omlaag; twee keer kort achter elkaar (0,13 + 0,2 s), een klein beetje lucht bij de aanzet. Geen traptreden meer.
+
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"
 

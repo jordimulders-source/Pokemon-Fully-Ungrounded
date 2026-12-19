@@ -5401,3 +5401,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1182] - Cries batch 2, ronde 4: Cuyby kleiner (19 dec)
 - Jordi: "cuyby is wat té voor een early route knaagdier". `docs/concept/cries/batch2/r4/cuyby.wav`: korter, twee kleine treetjes, minder ruw. Les in `docs/lessen/CRIES.md`.
+
+### [v0.0.1183] - Cries batch 2, ronde 5: Cuyby meer cavia (19 dec)
+- Jordi: "het klinkt nog niet genoeg als een cavia he, mag nog korter". `docs/concept/cries/batch2/r5/cuyby.wav` (0,5 s): twee korte wheeks die laag inzetten en steil omhoog glijden.

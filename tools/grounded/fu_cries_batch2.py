@@ -307,12 +307,31 @@ def cuyby4():
 
 SOORTEN4 = [('cuyby', cuyby4)]
 
+# ======================= ronde 5: Cuyby meer cavia, korter =======================
+# Jordi over r4: "het klinkt nog niet genoeg als een cavia he, mag nog korter".
+# Echte cavia-'wheek': begint laag en glijdt steil omhoog ("oe-ìèk"), houdt dan kort de hoge toon vast en knakt
+# een fractie omlaag; meestal twee keer kort achter elkaar. Geen traptreden meer, geen fluit-triller.
+def wheek(L, lo, hi):
+    n = int(L * SR)
+    f = curve([(0, lo), (0.35, hi * 0.97), (0.5, hi), (0.85, hi * 0.98), (1, hi * 0.88)], n)
+    x = piep_knaag(f, n, 2400, ruw=0.15, drive=1.2)
+    adem = burst(L, 1500, 4000, L / 4) * 0.12                  # klein beetje lucht bij de aanzet
+    return norm(x + adem) * env([(0, 0), (0.12, 0.85), (0.45, 1), (0.85, 0.9), (1, 0)], n)
+
+def cuyby5():
+    out = np.zeros(int(0.42 * SR))
+    place(out, 0.75 * wheek(0.13, 650, 1500), 0.0)
+    place(out, 1.0 * wheek(0.2, 700, 1650), 0.17)
+    return eind(out, echo_d=0.05, g=0.15)
+
+SOORTEN5 = [('cuyby', cuyby5)]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4}.get(outdir.rstrip('/')[-2:], SOORTEN):
+    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5}.get(outdir.rstrip('/')[-2:], SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         print(f'{naam}: {len(x) / SR:.2f} s')
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch2/r4')
+    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch2/r5')

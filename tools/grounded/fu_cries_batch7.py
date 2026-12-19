@@ -14,6 +14,7 @@ from fu_cries import SR, place, lowpass, write
 from fu_cries_starters import curve, phase, hp, env, norm, burst, eind, reso_stabiel
 from fu_cries_batch3 import bl_saw, bl_sq, GRENS
 from fu_cries_regionaal import vervorm, ruimtegalm
+from fu_cries_batch6 import bijsnijden
 
 rng = np.random.default_rng(107)
 
@@ -527,6 +528,141 @@ def cosmodome3():
     y = ruimtegalm(norm(out), d=0.13, g=0.32, k=4)
     return eind(y, echo_d=0.05, g=0.1)
 
+
+# ---------- ronde 4 ----------
+def bzzz(L, pts, gruis=70):
+    """De 'bzzzzt' van een mug: zoemende pulsgolf met een snelle raspende trilling (het 'z'), nasaal; robot alleen
+    licht (kleine treetjes, netbrom)."""
+    n = int(L * SR); t = np.arange(n) / SR
+    f = trap(curve(pts, n), 0.02)
+    x = puls(phase(f), f) + 0.7 * puls(phase(f * 1.01), f * 1.01)
+    x = reso_stabiel(x, np.full(n, 1900.0), q=2.5) + 0.6 * reso_stabiel(x, f * 2, q=3) + 0.2 * x
+    x = norm(x) * (0.55 + 0.45 * np.tanh(4 * np.sin(2 * np.pi * gruis * t)))      # het raspende 'zzz'
+    x *= 0.8 + 0.2 * np.sign(np.sin(2 * np.pi * 100 * t))
+    return norm(lowpass(np.tanh(2.4 * norm(x)), 4500))
+
+def buzzquito4():
+    # "bzzzzz" komt aan en vliegt langs je oor (luider, toon schiet omhoog en valt bij het passeren), draait om,
+    # komt terug "bzzzzzZZZT" en steekt: het zoemen breekt af in de vonk; gifbelletjes
+    L = 1.75; out = leeg(L)
+    a = bzzz(0.65, [(0, 470), (0.55, 560), (0.62, 600), (0.75, 440), (1, 420)])
+    a *= env([(0, 0), (0.15, 0.35), (0.6, 1), (0.8, 0.5), (1, 0.25)], len(a))
+    place(out, a, 0.0)
+    b = bzzz(0.6, [(0, 430), (0.6, 520), (1, 620)])
+    b *= env([(0, 0.25), (0.7, 0.8), (0.97, 1), (1, 0)], len(b))
+    place(out, b, 0.65)
+    place(out, 0.4 * hoogspanning(1.2, 100) * env([(0, 0), (0.3, 0.4), (0.95, 0.7), (1, 0)], int(1.2 * SR)), 0.05)
+    place(out, 1.0 * zap(0.12, 3200, 350), 1.24)
+    for i, t0 in enumerate((1.4, 1.47, 1.52)):
+        place(out, (0.45 - 0.1 * i) * gifblup(200 + 60 * i), t0)
+    return eind(out, echo_d=0.06, g=0.15)
+
+def hellevuur(L, f=(150, 900)):
+    """Het vuur van de hel: diep rommelend inferno (lage ruis + trage brul), met vlagen die opvlammen."""
+    n = int(L * SR); t = np.arange(n) / SR
+    fc = f[0] + (f[1] - f[0]) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.9 * t) * np.sin(2 * np.pi * 2.3 * t + 1))
+    x = reso_stabiel(rng.normal(0, 1, n), fc, q=0.9) + 1.2 * lowpass(rng.normal(0, 1, n), 160)
+    x = norm(x) * (0.6 + 0.4 * norm(lowpass(rng.normal(0, 1, n), 6)))
+    for t0 in np.arange(0.1, L - 0.5, 0.55) + rng.uniform(-0.1, 0.1, len(np.arange(0.1, L - 0.5, 0.55))):
+        place(x, 0.8 * vuurbal(0.5), max(0, t0))
+    return norm(x + 0.5 * knisper(L, 50))
+
+def galm_hel(x, d=0.19, g=0.42, k=4):
+    """Grote, donkere grot: lange echo's die steeds doffer worden."""
+    out = np.concatenate([x, np.zeros(int(d * k * SR))])
+    for j in range(1, k + 1):
+        o = int(d * j * SR); out[o:o + len(x)] += (g ** j) * lowpass(x, max(600, 2500 - 450 * j))
+    return out
+
+def blasphlamous4():
+    # de hel gaat open: het inferno raast aan (diep gerommel, vlagen die opvlammen), dan zijn brul uit drie stemmen
+    # (octaaf eronder, tritonus erboven), nog lager en met een trage wiebel in de toon, die diep wegzakt in de vlammen;
+    # alles in een grote, donkere galm
+    L = 3.6; out = leeg(L)
+    pts = [(0, 95), (0.2, 125), (0.5, 112), (0.75, 100), (1, 52)]
+    n = int(2.2 * SR); tt = np.arange(n) / SR
+    s1 = duivelstem(2.2, pts, rasp=27, ring=0.5, drive=2.8, open_=(450, 1200))
+    s2 = duivelstem(2.2, [(a, f * 0.5) for a, f in pts], rasp=21, ring=0.55, drive=3.2, open_=(280, 700))
+    s3 = duivelstem(2.2, [(a, f * 1.414) for a, f in pts], rasp=33, ring=0.55, drive=2.4, open_=(650, 1600))
+    stem = norm(s1 + 0.9 * s2 + 0.5 * s3)
+    place(out, stem, 0.55)
+    v = hellevuur(3.5) * env([(0, 0), (0.12, 1), (0.85, 0.9), (1, 0)], int(3.5 * SR))
+    place(out, onder(v, stem, 0.75), 0.0)
+    return eind(galm_hel(norm(out)), echo_d=0.1, g=0.1)
+
+def modem(L, f0=1200):
+    """Datastoot: snel springende tonen (FSK), schel, als een modem dat er dwars doorheen kraakt."""
+    n = int(L * SR); k = int(0.012 * SR)
+    stappen = rng.choice([f0, f0 * 1.83, f0 * 1.27, f0 * 2.1], size=n // k + 1)
+    f = np.repeat(stappen, k)[:n].astype(float)
+    return norm(np.sin(phase(f)) + 0.3 * bl_sq(phase(f), f))
+
+def ruisstoot(L):
+    """Statische ruis die ineens hard openbarst (verkeerde frequentie)."""
+    n = int(L * SR)
+    return norm(hp(lowpass(rng.normal(0, 1, n), 4500), 500)) * env([(0, 0), (0.05, 1), (0.6, 0.7), (1, 0)], n)
+
+def achterstevoren(x):
+    return x[::-1].copy()
+
+def cosmodome4():
+    # netjes, en dan echt fout: de keurige Sputnot-maat begint, maar al snel lopen er dingen dwars doorheen die er
+    # niet horen: modem-datastoten, statische ruisuitbarstingen, piepjes achterstevoren, een zender die vastloopt en
+    # stottert, toonglijders die omlaag kieperen, tonen die net vals tegen elkaar in zitten, en de nette maat die
+    # ernaast blijft doorlopen in het verkeerde tempo; steeds dichter, dan een vals, kapot 'bie-oop?'.
+    L = 5.2; out = leeg(L)
+    place(out, 0.9 * klonk(0.8), 0.0)
+    place(out, 0.3 * rotatie(4.9) * env([(0, 0), (0.1, 1), (0.85, 1), (1, 0)], int(4.9 * SR)), 0.2)
+    t0 = 0.6
+    for i in range(4):
+        place(out, 0.7 * akkoordpiep(0.1, 880 if i % 2 == 0 else 660, 3, buig=0.0), t0); t0 += 0.18
+    a, b = 1.3, 3.75
+    chaos = leeg(L)
+    # de nette maat loopt door, maar in twee tempo's tegelijk tegen elkaar in
+    for tempo, f in ((0.18, 880), (0.137, 622)):
+        t = a
+        while t < b:
+            place(chaos, 0.5 * akkoordpiep(0.09, f, 2, buig=0.0), t); t += tempo
+    # de zwerm uit r3, dichter
+    for k in range(30):
+        t = a + rng.uniform(0, 1.2); fh = rng.uniform(600, 2300); fl = fh * rng.choice([0.71, 0.66, 0.94, 1.06])
+        d0 = rng.uniform(0.035, 0.08); i = 0
+        while t < b:
+            vord = (t - a) / (b - a)
+            f = (fh if i % 2 == 0 else fl) * (1 + 0.25 * vord * np.sin(k + 5 * t))
+            place(chaos, 0.8 * piep(d0, f, f * (1 + rng.uniform(-0.35, 0.35) * vord), buig=0.1 + 0.3 * vord), t)
+            t += d0 + rng.uniform(0.01, 0.06) * (1 - 0.6 * vord); i += 1
+    # dingen die er niet horen
+    for _ in range(9):
+        place(chaos, 0.9 * modem(rng.uniform(0.12, 0.3), rng.uniform(900, 1700)), rng.uniform(a + 0.2, b - 0.2))
+    for _ in range(6):
+        place(chaos, 1.0 * ruisstoot(rng.uniform(0.06, 0.18)), rng.uniform(a + 0.3, b - 0.1))
+    for _ in range(8):
+        place(chaos, 0.8 * achterstevoren(satpiep(rng.uniform(0.15, 0.3), rng.uniform(500, 1500))), rng.uniform(a, b - 0.2))
+    for _ in range(5):                                       # zender die vastloopt: één stukje 6-10x herhaald
+        p = piep(0.05, rng.uniform(700, 1800)); t = rng.uniform(a + 0.3, b - 0.5)
+        for j in range(int(rng.integers(6, 11))):
+            place(chaos, 0.9 * p, t + j * 0.035)
+    for _ in range(5):                                       # toonglijder die omlaag kiepert
+        f0 = rng.uniform(1500, 2600)
+        place(chaos, 0.8 * satpiep(0.35, f0, f0 * 0.25, buig=0.0), rng.uniform(a + 0.4, b - 0.3))
+    chaos = norm(chaos) * curve([(0, 0), (a / L, 0.55), (2.6 / L, 0.85), (b / L, 1.0), (1, 1.0)], len(chaos))
+    place(out, 0.85 * chaos, 0.0)
+    # kapot slot: bie-oop dat vals uit elkaar trekt, digitaal gekraakt en stotterend afbreekt
+    n = int(1.4 * SR); slot = 0
+    for r in (0.5, 0.71, 1.0, 1.41, 1.5, 2.0):
+        uit = rng.uniform(-0.18, 0.18)
+        f = curve([(0, 560 * r * 0.94), (0.12, 560 * r), (0.6, 720 * r * (1 + uit / 2)), (1, 680 * r * (1 + uit))], n)
+        ph = phase(f)
+        slot = slot + np.sin(ph + 0.5 * np.sin(2 * ph)) + 0.25 * bl_sq(ph, f)
+    slot = norm(crush(norm(slot), 4)) * env([(0, 0), (0.04, 1), (0.6, 0.85), (1, 0)], n)
+    tt = np.arange(n) / SR
+    slot *= np.where(tt > 0.95, (np.sin(2 * np.pi * 14 * tt) > 0).astype(float), 1.0)
+    place(out, 1.0 * slot, b)
+    place(out, 0.06 * ruis_radio(L), 0.0)
+    y = ruimtegalm(norm(out), d=0.13, g=0.3, k=4)
+    return eind(y, echo_d=0.05, g=0.1)
+
 SOORTEN = [('flytron', flytron), ('buzzquito', buzzquito), ('impyre', impyre), ('blasphlamous', blasphlamous),
            ('sputnot', sputnot), ('orbiwatch', orbiwatch), ('cosmodome', cosmodome)]
 
@@ -535,9 +671,11 @@ SOORTEN2 = [('flytron', flytron2), ('buzzquito', buzzquito2), ('impyre', impyre2
 
 SOORTEN3 = [('buzzquito', buzzquito3), ('impyre', impyre3), ('blasphlamous', blasphlamous3), ('cosmodome', cosmodome3)]
 
+SOORTEN4 = [('buzzquito', buzzquito4), ('blasphlamous', lambda: bijsnijden(blasphlamous4(), 0.02)), ('cosmodome', lambda: bijsnijden(cosmodome4(), 0.02))]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3}.get(outdir.rstrip('/')[-2:], SOORTEN):
+    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4}.get(outdir.rstrip('/')[-2:], SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         e = np.convolve(x ** 2, np.ones(int(0.02 * SR)), 'valid')

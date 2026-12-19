@@ -353,6 +353,13 @@ Ronde 3 (`batch7/r3/`; Flytron r2, Sputnot/Orbiwatch r1 erbij gekopieerd):
 - Blasphlamous: brul uit drie stemmen tegelijk (eigen stem, octaaf eronder, tritonus erboven), harde ringmodulatie, zakt aan het eind diep weg; vlammen razen mee, 3,6 s.
 - Cosmodome: eerst piepen de Sputnots keurig samen in de maat (vier akkoordpiepjes), dan gaat hij rogue: tot 24 zenders, elk eigen tempo, versnellen, schuiven en stotteren over elkaar heen; het slot-"bie-oop?" trekt vals uit elkaar, 5,6 s.
 
+Jordi over r3 (letterlijk): "buzzquito moet nog meer de bzzzzt van een mug, blasphlamous nog meer duivels, alsof je de vlammen van de hel hoort, cosmodome is nog niet chaotsich genoeg, het is te netjes, er moeten echt geluiden over elkaar heen gaan alsof dat niet hoort" (Impyre: geen opmerking).
+
+Ronde 4 (`batch7/r4/`; Flytron r2, Impyre r3, Sputnot/Orbiwatch r1 erbij gekopieerd):
+- Buzzquito: de "bzzzzt": zoemende pulsgolf met een raspend "zzz" (70 Hz), robot alleen licht; komt aan en vliegt langs je oor (toon schiet omhoog en valt), draait om, komt terug "bzzzzZZZT" en steekt; gifbelletjes, 1,9 s.
+- Blasphlamous: de hel gaat open: diep rommelend inferno met vlagen die opvlammen (`hellevuur()`), brul uit drie stemmen nog lager met wiebel, zakt weg in de vlammen; grote donkere galm, 3,4 s.
+- Cosmodome: na de nette maat lopen er dingen doorheen die er niet horen: de maat in twee tempo's tegen elkaar in, dertig zenders, modem-datastoten, ruisuitbarstingen, piepjes achterstevoren, vastlopende stotterende zenders, kieperende toonglijders; slot-"bie-oop?" vals, digitaal gekraakt en stotterend afgebroken, 5,1 s.
+
 ## Batch 8 (`batch8/`, 19 dec): Stellet, Supernyx, Singulord, Capybarrel, Capykart, Huacasa, Hornlet, Impalar, Kudoro
 Jordi: "volgende groep cries, vanaf stellet". Negen i.p.v. acht, zodat de impala-lijn heel blijft. Script `tools/grounded/fu_cries_batch8.py`. Luisterpagina: https://claude.ai/artifact/RAQuDKJ9XXfPasgX71SBt8
 

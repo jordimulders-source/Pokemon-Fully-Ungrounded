@@ -299,13 +299,292 @@ def kudoro():
     place(out, 0.3 * goudglans(1.6), 0.6)
     return eind(ruimtegalm(norm(out), d=0.11, g=0.25, k=2), echo_d=0.06, g=0.1)
 
+
+# =====================================================================================================================
+# Ronde 2 (19 dec). Jordi over r1: "stellet lijn veel te generiek, dezelfde soort cry die je elke keer probeert te
+# doen, moet veel meer een soort van creepy outerspace dragon zijn, super saaie cries, capybarrel moet eigenlijk klinken
+# als een hulpeloze capybara die alleen maar kan rollen. Capykart is geluid van wat vallende toyblocks en dan moet die
+# eigenlijk heel snel wegrijden alsof die in een mario kart oid zit en snel een mushroom krijgt. Huacasa moet lange cry,
+# dikke 3 sec van een soort feestig deuntje met andes instrumenten. Impalar en Kudoro klinken totaal niet als hun
+# diersoorten". Hornlet = r1.
+# =====================================================================================================================
+from fu_cries_batch6 import doppler, bijsnijden
+import struct
+
+def pulstrein(L, rate_pts, jitter=0.15, breed=0.0012):
+    """Losse stembandklikjes (vocal fry / doodsrochel): rate in Hz per moment, onregelmatig, elk klikje een korte puls."""
+    n = int(L * SR); out = np.zeros(n)
+    rate = curve(rate_pts, n); t = 0.0
+    k = max(1, int(breed * SR)); vorm = np.hanning(2 * k + 1)
+    while t < L:
+        i = int(t * SR)
+        if i >= n: break
+        j = min(n, i + len(vorm)); out[i:j] += vorm[:j - i] * rng.uniform(0.6, 1.0)
+        t += (1 / rate[i]) * (1 + jitter * rng.uniform(-1, 1))
+    return out
+
+def rochel(L, rate_pts, formanten=((500, 4), (1300, 5), (2600, 6)), drive=2.0):
+    """Creepy: krakende keelrochel 'kkkkrrrr' (de klikjes door een paar vaste resonanties van een vreemde keel)."""
+    p = pulstrein(L, rate_pts)
+    x = sum(reso_stabiel(p, np.full(len(p), float(f)), q=q) * (1 / (1 + 0.5 * j)) for j, (f, q) in enumerate(formanten))
+    return vervorm(norm(x) + 0.3 * norm(p), drive, 5000)
+
+def kras(L, pts, index=3.0, ratio=1.414, drive=3.0):
+    """Buitenaardse krijs: FM op een scheve verhouding (vals, metalig), trillende toon, hard vervormd zonder terugvouwen."""
+    n = int(L * SR); t = np.arange(n) / SR
+    f = curve(pts, n) * (1 + 0.03 * norm(lowpass(rng.normal(0, 1, n), 40)))
+    x = np.sin(phase(f) + index * np.sin(phase(f * ratio)))
+    return vervorm(x, drive, 4800)
+
+def vals_cluster(L, f, pts_buig=((0, 1.0), (1, 0.9)), stemmen=(1, 1.06, 1.414, 1.5)):
+    """Glazen dissonant akkoord (kleine secunde + tritonus) dat langzaam omlaag zakt: onbehaaglijk."""
+    n = int(L * SR); t = np.arange(n) / SR
+    b = curve(list(pts_buig), n); x = 0
+    for r in stemmen:
+        ph = phase(f * r * b) + rng.uniform(0, 6)
+        x = x + np.sin(ph) + 0.25 * np.sin(2 * ph)
+    return norm(x) * (1 + 0.25 * np.sin(2 * np.pi * 5.3 * t))
+
+def stotter(x, grein=0.035, kans=0.5):
+    """Signaal uit de diepe ruimte: stukjes worden herhaald of overgeslagen (glitch), op vaste korrels."""
+    g = int(grein * SR); out = []; i = 0
+    while i < len(x):
+        stuk = x[i:i + g]
+        r = rng.random()
+        if r < kans * 0.6: out += [stuk, stuk]
+        elif r < kans: out += [stuk[::-1]]
+        else: out += [stuk]
+        i += g
+    y = np.concatenate(out); f = 40
+    return y
+
+def shepard(L, richting=-1, snelheid=0.5, f_lo=40, oct=6):
+    """Shepard-toon: een eindeloos vallende toon (steeds lager, maar komt nooit aan) = vallen in het zwarte gat."""
+    n = int(L * SR); t = np.arange(n) / SR; x = 0
+    for k in range(oct):
+        pos = (k + richting * snelheid * t) % oct
+        f = f_lo * 2 ** pos
+        a = np.sin(np.pi * pos / oct) ** 2
+        x = x + a * np.sin(phase(f))
+    return norm(x)
+
+def stellet2():
+    # klein maar griezelig: een vals glazen akkoord zwelt aan en zakt, dan een hoog krakend gekwetter "kkkrrriik"
+    # dat vragend omhoog krast, het signaal hapert (glitch) en een vals fonkeltje valt weg
+    L = 1.3; out = leeg(L)
+    place(out, 0.35 * vals_cluster(1.1, 1500, ((0, 1.0), (1, 0.86))) * env([(0, 0), (0.25, 1), (0.7, 0.6), (1, 0)], int(1.1 * SR)), 0.0)
+    r = rochel(0.4, [(0, 25), (0.6, 70), (1, 110)], formanten=((900, 4), (2100, 6), (3300, 7)))
+    place(out, 0.8 * r * env([(0, 0), (0.1, 1), (1, 0.8)], len(r)), 0.15)
+    k = kras(0.3, [(0, 900), (0.6, 1500), (1, 1700)], index=2.0, drive=2.2)
+    place(out, 0.75 * stotter(k * env([(0, 0), (0.1, 1), (0.8, 0.8), (1, 0)], len(k)), 0.03, 0.5), 0.52)
+    place(out, 0.3 * fonkel(2900, 0.35) * np.linspace(1, 0.6, int(0.35 * SR)), 0.88)
+    return eind(ruimtegalm(norm(out), d=0.11, g=0.35, k=4), echo_d=0.05, g=0.1)
+
+def supernyx2():
+    # de rochel begint traag (losse klikjes) en versnelt tot een gillende buitenaardse krijs die hapert en uiteenspat;
+    # na de klap zakt een vals akkoord eindeloos weg
+    L = 2.7; out = leeg(L)
+    r = rochel(0.7, [(0, 8), (0.6, 30), (1, 90)], formanten=((450, 4), (1100, 5), (2400, 6)), drive=2.5)
+    place(out, 0.9 * r * env([(0, 0.4), (0.8, 1), (1, 1)], len(r)), 0.0)
+    k = kras(0.85, [(0, 500), (0.3, 1150), (0.7, 950), (1, 1250)], index=3.5, drive=3.2)
+    k = k * env([(0, 0), (0.08, 1), (0.85, 0.9), (1, 0.5)], len(k))
+    place(out, 1.0 * stotter(k, 0.04, 0.45), 0.65)
+    place(out, 0.55 * explosie(0.8), 1.55)
+    v = vals_cluster(1.15, 700, ((0, 1.0), (1, 0.6)))
+    place(out, 0.45 * v * env([(0, 0), (0.05, 1), (0.6, 0.5), (1, 0)], len(v)), 1.55)
+    return eind(ruimtegalm(norm(out), d=0.13, g=0.4, k=4), echo_d=0.06, g=0.1)
+
+def singulord2():
+    # inademing (alles achterstevoren naar hem toe gezogen), dan een diepe, trage doodsrochel van een reus, met een
+    # eindeloos vallende shepard-toon eronder en Supernyx' krijs ver weg, uitgerekt en omlaag getrokken;
+    # de rochel valt uiteen in losse klikjes en is weg
+    L = 3.6; out = leeg(L)
+    k_ver = kras(0.9, [(0, 900), (1, 700)], index=3.0, drive=2.5)
+    place(out, 0.5 * zuig(k_ver), 0.0)
+    place(out, 0.4 * shepard(3.2, -1, 0.45, 35) * env([(0, 0), (0.15, 1), (0.85, 0.8), (1, 0)], int(3.2 * SR)), 0.3)
+    r = rochel(2.3, [(0, 45), (0.3, 30), (0.7, 14), (1, 4)], formanten=((220, 5), (520, 5), (1100, 6)), drive=3.0)
+    place(out, 1.0 * r * env([(0, 0), (0.05, 1), (0.75, 0.85), (1, 0.4)], len(r)), 0.85)
+    kv = kras(1.3, [(0, 420), (1, 90)], index=2.5, drive=2.0)
+    place(out, 0.35 * lowpass(kv, 2000) * env([(0, 0), (0.2, 1), (1, 0)], len(kv)), 1.2)
+    return eind(out, echo_d=0.09, g=0.18)
+
+# ---- Capybarrel / Capykart ----
+def capypiep(L, pts):
+    """Capibara: dun, hulpeloos piepje/fluitje (zaag met nasale resonantie, licht trillend)."""
+    n = int(L * SR); t = np.arange(n) / SR
+    f = curve(pts, n) * (1 + 0.02 * np.sin(2 * np.pi * 11 * t))
+    x = bl_saw(phase(f), f, kmax=10)
+    x = reso_stabiel(x, np.full(n, 1900.0), q=3) + 0.4 * lowpass(x, 1200)
+    return norm(lowpass(x, 4500)) * env([(0, 0), (0.12, 1), (0.7, 0.8), (1, 0)], n)
+
+def tonrol(L, rate_pts):
+    """Een ton die rolt: rommel van hout over de grond en een doffe bonk telkens als de hoepel de grond raakt."""
+    n = int(L * SR); out = np.zeros(n)
+    out += 0.35 * norm(reso_stabiel(rng.normal(0, 1, n), np.full(n, 160.0), q=2))
+    rate = curve(rate_pts, n); t = 0.0
+    while t < L - 0.05:
+        place(out, holhout(rng.uniform(150, 190), 0.12) * rng.uniform(0.7, 1.0), t)
+        t += 1 / rate[int(t * SR)]
+    return norm(out)
+
+def capybarrel2():
+    # hulpeloos: de ton rolt weg (bonk-bonk-bonk, steeds sneller de helling af) en de capibara piept zielig mee op elke
+    # hobbel ("iep? iep! ieeep!"); dan klapt de ton ergens tegenaan en klinkt een klein zuchtpiepje
+    L = 1.55; out = leeg(L)
+    place(out, 1.0 * tonrol(1.15, [(0, 4), (1, 9)]) * env([(0, 0), (0.1, 1), (1, 1)], int(1.15 * SR)), 0.0)
+    for tt, a, b in ((0.08, 900, 1150), (0.36, 1000, 1350), (0.62, 1100, 1500), (0.83, 1200, 1700)):
+        place(out, 0.55 * capypiep(0.13, [(0, a), (0.4, b), (1, b * 0.9)]), tt)
+    place(out, 0.6 * holhout(120, 0.3), 1.14)
+    place(out, 0.6 * dreun(0.3, 60), 1.14)
+    place(out, 0.6 * capypiep(0.28, [(0, 1100), (1, 780)]), 1.25)
+    return eind(out, echo_d=0.05, g=0.12)
+
+def tuimel():
+    """De toy blocks vallen van de achterbak: klakken, stuiteren, het driehoekje als laatste, hoog en klein."""
+    out = leeg(0.75)
+    for tt, f, a in ((0.0, 420, 1), (0.09, 560, 0.9), (0.14, 470, 0.8), (0.24, 600, 0.8), (0.3, 520, 0.6),
+                     (0.38, 640, 0.55), (0.43, 560, 0.4), (0.5, 900, 0.6), (0.56, 880, 0.35), (0.6, 900, 0.2)):
+        place(out, a * holhout(f, 0.12), tt)
+    return out
+
+def boost(L=0.35):
+    """Mushroom-boost: cartoonachtige 'vwoep' die razendsnel omhoog schiet (pulsgolf + blaas)."""
+    n = int(L * SR)
+    f = curve([(0, 200), (1, 1400)], n)
+    x = bl_sq(phase(f), f) + 0.5 * bl_sq(phase(f * 1.5), f * 1.5)
+    x = norm(lowpass(x, 4500)) + 0.4 * burst(L, 800, 4500, L / 2)
+    return norm(x) * env([(0, 0), (0.1, 1), (0.8, 1), (1, 0)], n)
+
+def kartmotor(L, pts):
+    """Speelgoedkart op volle toeren: zoemend motortje (puls + zaag) met toeren die razendsnel stijgen."""
+    n = int(L * SR); t = np.arange(n) / SR
+    f = curve(pts, n) * (1 + 0.01 * np.sin(2 * np.pi * 30 * t))
+    x = bl_sq(phase(f), f) + 0.7 * bl_saw(phase(f * 2.01), f * 2.01)
+    x = reso_stabiel(x, f * 4, q=2) + 0.5 * x
+    return norm(lowpass(np.tanh(1.5 * norm(x)), 4500))
+
+def capykart2():
+    # blokjes vallen kletterend van de achterbak; dan pakt hij een mushroom: VWOEP, motortje gilt omhoog, een blije piep,
+    # en hij scheurt rakelings langs je heen en is weg
+    L = 2.4; out = leeg(L)
+    place(out, 0.9 * tuimel(), 0.0)
+    kart = leeg(1.6)
+    place(kart, 0.9 * boost(), 0.0)
+    place(kart, 0.8 * kartmotor(1.6, [(0, 160), (0.25, 420), (1, 520)]) * env([(0, 0), (0.15, 1), (1, 1)], int(1.6 * SR)), 0.12)
+    place(kart, 0.6 * capypiep(0.22, [(0, 1100), (0.5, 1700), (1, 1600)]), 0.3)
+    place(out, doppler(norm(kart), t_pass=0.75, v=60.0, d=2.5), 0.72)
+    return eind(bijsnijden(out), echo_d=0.05, g=0.1)
+
+# ---- Huacasa: feestelijk Andes-deuntje met onze eigen instrumenten (sound/direct_sound_samples/fu/) ----
+def fu_sample(naam):
+    b = open(os.path.join(os.path.dirname(__file__), '../../sound/direct_sound_samples/fu', naam + '.wav'), 'rb').read()
+    i = 12; sr = None; data = None; loop = None
+    while i < len(b) - 8:
+        cid = b[i:i + 4]; sz = struct.unpack('<I', b[i + 4:i + 8])[0]; d = b[i + 8:i + 8 + sz]
+        if cid == b'fmt ': sr = struct.unpack('<I', d[4:8])[0]; bits = struct.unpack('<H', d[14:16])[0]
+        if cid == b'data':
+            data = (np.frombuffer(d, np.uint8).astype(float) - 128) / 128 if bits == 8 else np.frombuffer(d, '<i2') / 32768
+        if cid == b'smpl' and struct.unpack('<I', d[28:32])[0]:
+            loop = struct.unpack('<II', d[44:52])
+        i += 8 + sz + (sz & 1)
+    return data, sr, loop
+
+def instr(naam, key, f, dur, a=0.005, r=0.08, vol=1.0):
+    """Eén noot: sample met grondtoon 'key' (MIDI) op toon f, met loop; lengte dur + r."""
+    data, sr, loop = fu_sample(naam)
+    n = int((dur + r) * SR)
+    stap = sr / SR * f / (440 * 2 ** ((key - 69) / 12)) if key is not None else sr / SR
+    pos = np.arange(n) * stap
+    if loop:
+        ls, le = loop; pos = np.where(pos >= le, ls + (pos - ls) % (le - ls), pos)
+    geldig = pos < len(data) - 2
+    pos = np.minimum(pos, len(data) - 2); i = pos.astype(int); fr = pos - i
+    x = (data[i] * (1 - fr) + data[i + 1] * fr) * geldig
+    t = np.arange(n) / SR
+    return vol * x * np.clip(t / a, 0, 1) * np.where(t < dur, 1.0, np.clip(1 - (t - dur) / r, 0, 1))
+
+def hz(m):
+    return 440 * 2 ** ((m - 69) / 12)
+
+def huacasa2():
+    # dikke 3 s feest: huayno (2/4, lang-kort-kort) in E-mineur. De zampoña's spelen de melodie, de charango
+    # rasgueert op elke tel, de bombo slaat de puls; aan het eind een bombo-roffel en een lange slotnoot
+    bpm = 150; tel = 60 / bpm; z = tel / 2                     # z = achtste
+    L = 3.3; out = leeg(L)
+    E4, Fs4, G4, A4, B4, D5, E5 = 64, 66, 67, 69, 71, 74, 76
+    mel = [(B4, 1), (A4, .5), (G4, .5), (E4, 1), (D5 - 12 + 0, .5), (E4, .5),          # maat 1-2 (achtsten)
+           (G4, 1), (A4, .5), (B4, .5), (D5, 1), (B4, .5), (A4, .5),
+           (B4, 1), (G4, .5), (E4, .5), (G4, .5), (Fs4, .5), (E4, 2.5)]
+    t = 0.0
+    for m, d in mel:
+        naam, key = ('fu_zampona_79', 79) if m >= 72 else ('fu_zampona_67', 67)
+        place(out, 0.9 * instr(naam, key, hz(m), d * z * 0.92, a=0.02, r=0.1), t)
+        place(out, 0.35 * instr(naam, key, hz(m - 12 if m >= 67 else m + 12), d * z * 0.9, a=0.02, r=0.1), t)  # toyo/chuli
+        t += d * z
+    eind_t = t
+    akk = {0: (52, 59, 64), 1: (55, 62, 67), 2: (52, 59, 64), 3: (50, 57, 62), 4: (52, 59, 64), 5: (52, 59, 64)}
+    for b in range(int(eind_t / tel)):
+        tb = b * tel
+        place(out, 0.9 * instr('fu_bombo', None, 0, 0.35, r=0.05), tb if b % 2 == 0 else tb + z)
+        place(out, 0.35 * instr('fu_bombo_aro', None, 0, 0.12, r=0.03), tb + z * 1.5)
+        for k, off in enumerate((0, z, z * 1.5)):                                           # rasgueo lang-kort-kort
+            place(out, (0.55 if k == 0 else 0.35) * instr('fu_charango_strum', 64, hz(akk[(b // 2) % 6][0] + 12), z * 0.5, r=0.06), tb + off)
+    for k in range(6):                                                                     # roffel naar het slot
+        place(out, (0.4 + 0.1 * k) * instr('fu_bombo', None, 0, 0.12, r=0.03), eind_t - 6 * z / 3 + k * z / 3)
+    place(out, 1.0 * instr('fu_bombo', None, 0, 0.5, r=0.1), eind_t - 2.5 * z)
+    place(out, 0.6 * instr('fu_charango_strum', 64, hz(64), 0.6, r=0.3), eind_t - 2.5 * z)
+    return eind(out, echo_d=0.07, g=0.12)
+
+# ---- Impalar / Kudoro: echte diergeluiden ----
+def keelgrunt(L, f0, ruis=0.6, formanten=((550, 3), (1150, 4), (2400, 5)), drive=2.5):
+    """Hoefdier: keelgeluid uit losse stembandstoten (ruw, onregelmatig) + adem, door de resonanties van een lange snuit."""
+    n = int(L * SR)
+    p = pulstrein(L, [(0, f0), (0.5, f0 * 1.08), (1, f0 * 0.85)], jitter=0.04, breed=0.002)
+    a = lowpass(rng.normal(0, 1, n), 3500)
+    x = norm(p) + ruis * norm(a)
+    y = sum(reso_stabiel(x, np.full(n, float(f)), q=q) / (1 + 0.4 * j) for j, (f, q) in enumerate(formanten)) + 0.3 * lowpass(x, 300)
+    return vervorm(norm(y), drive, 4500)
+
+def snuif(L=0.22, luid=1.0):
+    """Harde snuif door de neus (ademstoot, nasale resonantie), alarmgeluid van antilopen."""
+    n = int(L * SR); t = np.arange(n) / SR
+    x = reso_stabiel(rng.normal(0, 1, n), curve([(0, 1400), (1, 900)], n), q=2.5) + 0.4 * lowpass(rng.normal(0, 1, n), 600)
+    return luid * norm(lowpass(x, 4500)) * np.minimum(1, t / 0.008) * np.exp(-t / (L / 3))
+
+def impalar2():
+    # impalabok in de bronst: een harde snuif, dan een reeks brullende keelgrommen die versnellen
+    # ("HROH ... HROH .. HROH-HROH-HROH"), afgesloten met een lange, ratelende uitblaas-snuif
+    L = 1.9; out = leeg(L)
+    place(out, 0.9 * snuif(0.25), 0.0)
+    for tt, d in ((0.28, 0.2), (0.58, 0.18), (0.82, 0.15), (1.0, 0.14), (1.16, 0.14)):
+        g = keelgrunt(d, 85, ruis=0.18, drive=2.0)
+        place(out, g * env([(0, 0), (0.1, 1), (0.6, 0.8), (1, 0)], len(g)), tt)
+    r = keelgrunt(0.45, 35, ruis=0.5, formanten=((800, 3), (1500, 4), (2600, 5)), drive=1.8)
+    place(out, 0.8 * r * env([(0, 0), (0.1, 1), (1, 0)], len(r)), 1.33)
+    return eind(out, echo_d=0.06, g=0.12)
+
+def kudoro2():
+    # koedoe: twee keiharde, schorre blaffen ("BWAH!" ... "BWAH!") die over de savanne galmen, de tweede dieper;
+    # dan blaast hij kalm en zwaar uit door de neus
+    L = 2.1; out = leeg(L)
+    for tt, f0, vol in ((0.0, 150, 1.0), (0.72, 125, 1.0)):
+        b = keelgrunt(0.26, f0, ruis=0.3, formanten=((450, 2.5), (950, 3.5), (2300, 4)), drive=2.6)
+        b = b * env([(0, 0), (0.03, 1), (0.25, 0.75), (1, 0)], len(b))
+        place(out, vol * b, tt)
+    place(out, 0.5 * snuif(0.5, 1.0), 1.45)
+    return eind(ruimtegalm(norm(out), d=0.16, g=0.2, k=3), echo_d=0.08, g=0.12)
+
+SOORTEN2 = [('stellet', stellet2), ('supernyx', supernyx2), ('singulord', singulord2),
+            ('capybarrel', capybarrel2), ('capykart', capykart2), ('huacasa', huacasa2),
+            ('impalar', impalar2), ('kudoro', kudoro2)]
+
 SOORTEN = [('stellet', stellet), ('supernyx', supernyx), ('singulord', singulord),
            ('capybarrel', capybarrel), ('capykart', capykart), ('huacasa', huacasa),
            ('hornlet', hornlet), ('impalar', impalar), ('kudoro', kudoro)]
 
-def main(outdir):
+def main(outdir, soorten=None):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in SOORTEN:
+    for naam, f in (soorten or SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         e = np.convolve(x ** 2, np.ones(int(0.02 * SR)), 'valid')
@@ -313,4 +592,5 @@ def main(outdir):
         print(f'{naam}: {len(x) / SR:.2f} s, piek/gem {e.max() / e.mean():.1f}, zwaartepunt {int((X * fr).sum() / X.sum())} Hz')
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch8/r1')
+    uit = sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch8/r2'
+    main(uit, SOORTEN2 if uit.rstrip('/').endswith('r2') else SOORTEN)

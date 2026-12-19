@@ -5595,6 +5595,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v0.0.1241] - Cries batch 7, ronde 4 (19 dec)
 - Jordi over r3 (letterlijk in `docs/concept/cries/README.md`). `docs/concept/cries/batch7/r4/` (`buzzquito4()`, `blasphlamous4()`, `cosmodome4()`): Buzzquito als "bzzzzt" langs je oor, Blasphlamous met hellevuur en donkere galm, Cosmodome chaotisch met geluiden die er niet horen (5,1 s). Flytron r2, Impyre r3, Sputnot/Orbiwatch r1. Niet beluisterd.
 
-### [v0.0.1242] - Cries batch 7, ronde 5 (19 dec)
-- Jordi over r4 (letterlijk in `docs/concept/cries/README.md`). `docs/concept/cries/batch7/r5/` (`buzzquito5()`, `cosmodome5()`): Buzzquito als echte mug (dunne fluittoon die langs je oor vliegt), Cosmodome luider en chaotischer (5,2 s). Niet beluisterd.
+### [v0.0.1242] - Cries batch 8, ronde 2 (19 dec)
+- Jordi over r1 (letterlijk in `docs/concept/cries/README.md`). `docs/concept/cries/batch8/r2/` (`*2()` in `fu_cries_batch8.py`): Stellet-lijn opnieuw als creepy ruimtedraak (keelrochel, valse akkoorden, haperende krijs, shepard-toon); Capybarrel rolt hulpeloos weg; Capykart: vallende blokjes en mushroom-boost; Huacasa: 3,4 s huayno met onze eigen zampoña's, charango en bombo; Impalar en Kudoro als echte keelgrommen en koedoeblaffen. Hornlet = r1. Niet beluisterd.
 
+### [v0.0.1243] - Cries batch 7, ronde 5 (19 dec)
+- Jordi over r4 (letterlijk in `docs/concept/cries/README.md`). `docs/concept/cries/batch7/r5/` (`buzzquito5()`, `cosmodome5()`): Buzzquito als echte mug (dunne fluittoon die langs je oor vliegt), Cosmodome luider en chaotischer (5,2 s). Niet beluisterd.

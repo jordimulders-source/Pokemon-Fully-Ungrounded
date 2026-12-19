@@ -383,6 +383,16 @@ Ronde 1 (`batch8/r1/`, voorstel Claude, niet beluisterd, alleen spectrogram; Sin
 - Impalar: drie zware snuifgrommen (impalabok) op een vaste tel, de laatste lang en dalend; staal glanst ertussen, 1,7 s.
 - Kudoro: één diepe kudu-blaf, dan blaast hij zijn eigen kudu-hoorn: één lange glijdende hoorntoon omhoog, houden, waardig omlaag; goudglans, 2,8 s.
 
+Jordi over r1 (letterlijk): "stellet lijn veel te generiek, dezelfde soort cry die je elke keer probeert te doen, moet veel meer een soort van creepy outerspace dragon zijn, super saaie cries, capybarrel moet eigenlijk klinken als een hulpeloze capybara die alleen maar kan rollen. Capykart is geluid van wat vallende toyblocks en dan moet die eigenlijk heel snel wegrijden alsof die in een mario kart oid zit en snel een mushroom krijgt. Huacasa moet lange cry, dikke 3 sec van een soort feestig deuntje met andes instrumenten. Impalar en Kudoro klinken totaal niet als hun diersoorten".
+
+Ronde 2 (`batch8/r2/`, `*2()` in `fu_cries_batch8.py`; Hornlet = r1 erbij gekopieerd; niet beluisterd):
+- Nieuw lijnmotief ster-lijn = creepy ruimtedraak: krakende keelrochel (losse klikjes, `rochel()`), valse glazen akkoorden (kleine secunde + tritonus), buitenaardse krijs (scheve FM, `kras()`), haperend signaal (`stotter()`), Singulord met eindeloos vallende shepard-toon.
+- Stellet: vals akkoord zwelt en zakt, hoog krakend gekwetter omhoog, haperend signaal, 1,8 s. Supernyx: rochel versnelt van losse klikjes tot een gillende haperende krijs, klap, vals akkoord zakt weg, 3,3 s. Singulord: krijs achterstevoren ingezogen, diepe trage doodsrochel boven de shepard-toon, valt uiteen in losse klikjes, 3,8 s.
+- Capybarrel: ton rolt weg (bonken steeds sneller), zielig piepje op elke hobbel, klap, zuchtpiepje, 1,7 s.
+- Capykart: blokjes kletteren van de achterbak, mushroom-boost "vwoep", motortje gilt omhoog, blije piep, scheurt langs (doppler), 2,4 s.
+- Huacasa: huayno in E-mineur met onze eigen Andes-samples (`sound/direct_sound_samples/fu/`: zampoña's melodie, charango-rasgueo, bombo), roffel naar slotnoot, 3,4 s.
+- Impalar: harde snuif, versnellende brullende keelgrommen (stembandstoten door snuitresonanties, `keelgrunt()`), ratelende uitblaas-snuif, 2,0 s. Kudoro: twee schorre koedoeblaffen met savannegalm, de tweede dieper, zwaar uitblazen, 2,7 s.
+
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh
 

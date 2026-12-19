@@ -5627,3 +5627,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1252] - Cries batch 9, ronde 3: Terroraxe (19 dec)
 - Jordi over r2 (letterlijk in `docs/concept/cries/README.md`). `docs/concept/cries/batch9/r3/` (`terroraxe3()`): Terroraxe met de krijs van Moltres (A) of Ho-Oh (B) als basis, lager, korter en droog (geen legendary), stenen bijlsnavel. Missingraph.-lijn: eerst een referentie aan Jordi gevraagd. Niet beluisterd.
+
+### [v0.0.1251] - Cries batch 8: acht af, Singulord ronde 5 (19 dec)
+- Jordi: "stellet lijn goed, singulord mag nog terugkomen aan het eind, alsof die door zwarte gaten heen reist zelf, de rest goed". `docs/concept/cries/batch8/af/` = Stellet, Supernyx, Capykart, Huacasa (r4), Capybarrel, Kudoro (r2), Hornlet (r1), Impalar (r3). Singulord r5 (`batch8/r5/`): verdwijnt, wordt door een wormgat ingezogen en raast er opnieuw uit, 4,7 s (< Cosmodome). Niet beluisterd, nog niet in de ROM.

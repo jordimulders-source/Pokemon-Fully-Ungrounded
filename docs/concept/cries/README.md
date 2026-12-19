@@ -459,6 +459,11 @@ Ronde 4 (`batch8/r4/`, `*4()` in `fu_cries_batch8.py`; Capybarrel, Kudoro = r2, 
 - Capykart: motor fysiek opgebouwd (`motor_echt()`: ontstekingsknalletjes met kleine onregelmatigheid en af en toe een mislukte, uitlaatpijp als kamfilter, blikresonanties, geratel) + backfires, 3,2 s.
 - Huacasa: r3 + stenen deur schuurt open, steendreun op de bombo-tel, stenen klakken, gruis, holle galm, slotdreun, 3,4 s.
 
+Jordi over r4 (letterlijk): "stellet lijn goed, singulord mag nog terugkomen aan het eind, alsof die door zwarte gaten heen reist zelf, de rest goed".
+**Goedgekeurd → `batch8/af/`:** Stellet, Supernyx, Capykart, Huacasa (r4), Capybarrel, Kudoro (r2), Hornlet (r1), Impalar (r3). Nog niet in de ROM.
+
+Ronde 5 (`batch8/r5/`, `singulord5()`; niet beluisterd): Singulord r4 tot hij wegdendert, dan het einde achterstevoren ingezogen (wormgat), en hij schiet er weer uit: rochel en krijs razen opnieuw langs (doppler, sneller en dichterbij) en slaan dicht met een zware dreun, 4,7 s (korter dan Cosmodome 5,19 s).
+
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh
 

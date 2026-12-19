@@ -875,6 +875,31 @@ def huacasa4():
 SOORTEN4 = [('stellet', stellet4), ('supernyx', supernyx4), ('singulord', singulord4),
             ('capykart', capykart4), ('huacasa', huacasa4)]
 
+
+# Ronde 5 (19 dec). Jordi over r4: "stellet lijn goed, singulord mag nog terugkomen aan het eind, alsof die door zwarte
+# gaten heen reist zelf, de rest goed". Moet korter blijven dan Cosmodome (5,19 s).
+def singulord5():
+    # r4: ingezogen krijs, de kolos dendert langs en verdwijnt; dan klapt de ruimte dicht (alles achterstevoren
+    # ingezogen door zijn eigen zwarte gat) en schiet hij er aan de andere kant weer uit: rochel en krijs razen
+    # opnieuw langs, sneller en dichterbij, en slaan dicht met een zware dreun
+    a = singulord4()
+    a = a[:int(2.7 * SR)] * env([(0, 1), (0.8, 1), (1, 0.3)], int(2.7 * SR))
+    terug = leeg(1.4)
+    r = rochel(1.0, [(0, 30), (0.5, 60), (1, 25)], formanten=((200, 5), (480, 5), (1000, 6)), drive=3.5)
+    place(terug, r * env([(0, 0), (0.1, 1), (0.8, 0.9), (1, 0)], len(r)), 0.0)
+    k = kras(0.7, [(0, 600), (0.5, 850), (1, 400)], index=5.0, ratio=1.73, drive=3.5)
+    place(terug, 0.8 * k * env([(0, 0), (0.1, 1), (1, 0)], len(k)), 0.25)
+    terug = buitenaards(terug, delays=(0.0043, 0.0067, 0.0109), fb=0.78, ring=89.0, mix=0.5)
+    place(terug, 0.9 * sub(1.2, [(0, 70), (1, 40)], drive=3.0) * env([(0, 0), (0.2, 1), (1, 0)], int(1.2 * SR)), 0.1)
+    out = leeg(4.9)
+    place(out, a, 0.0)
+    place(out, 0.9 * zuig(norm(a[int(1.5 * SR):int(2.4 * SR)])), 2.2)           # wormgat: het einde achterstevoren ingezogen
+    place(out, 1.0 * raas(terug, t_pass=0.75, v=140.0, d=1.5), 2.95)
+    place(out, 0.7 * dreun(0.45, 40), 4.1)
+    return eind(bijsnijden(out[:int(4.9 * SR)]), echo_d=0.08, g=0.15)
+
+SOORTEN5 = [('singulord', singulord5)]
+
 SOORTEN = [('stellet', stellet), ('supernyx', supernyx), ('singulord', singulord),
            ('capybarrel', capybarrel), ('capykart', capykart), ('huacasa', huacasa),
            ('hornlet', hornlet), ('impalar', impalar), ('kudoro', kudoro)]
@@ -889,5 +914,5 @@ def main(outdir, soorten=None):
         print(f'{naam}: {len(x) / SR:.2f} s, piek/gem {e.max() / e.mean():.1f}, zwaartepunt {int((X * fr).sum() / X.sum())} Hz')
 
 if __name__ == '__main__':
-    uit = sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch8/r4'
-    main(uit, {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4}.get(uit.rstrip('/')[-2:], SOORTEN))
+    uit = sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch8/r5'
+    main(uit, {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5}.get(uit.rstrip('/')[-2:], SOORTEN))

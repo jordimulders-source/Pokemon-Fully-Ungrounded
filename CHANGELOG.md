@@ -5411,6 +5411,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v0.0.1185] - Cries batch 2, ronde 5: Cuyby meer cavia (19 dec)
 - Jordi: "het klinkt nog niet genoeg als een cavia he, mag nog korter". `docs/concept/cries/batch2/r5/cuyby.wav` (0,5 s): twee korte wheeks die laag inzetten en steil omhoog glijden.
 
-### [v0.0.1186] - Mamallpa: `_b` gekozen; instructie melodie verdelen (19 dec)
+### [v0.0.1186] - Cries batch 2 goedgekeurd (19 dec)
+- Jordi: "goed zo, zet batch 2 naar af". Eindversies in `docs/concept/cries/batch2/af/`: Cuyby (r5), Cuychu (r3), Kiskiddo, Tillegs, Harvestilt (r1), Princadee, Sunperor, Zapacha (r2). Nog niet in de ROM.
+
+### [v0.0.1187] - Cries voortaan ook in de chat (19 dec)
+- Jordi: "zet ze hier in de chat, en doe in de instructies vermelden dat dit voortaan altijd moet". Regel in `CLAUDE.md` (Vaste regels) en `docs/lessen/CRIES.md`: elke ronde cries als wav in het chatbericht, naast de luisterpagina.
+
+### [v0.0.1188] - Mamallpa: `_b` gekozen; instructie melodie verdelen (19 dec)
 - Jordi: "b is helemaal goed". Battle! Mamallpa = song 618 (`MUS_FU_VS_MAMALLPA_SIKURI_B`).
 - Jordi: "leg me uit hoe je nu tot deze doorbraak bent gekomen [...] ik wil dat je daar namelijk een instructie over schrijft, zodat ik niet telkens dezelfde resultaten krijg". Nieuw: `docs/lessen/MUZIEK_MELODIE.md` (stappen, meting met `melodie_check.py`, controlelijst, Mamallpa v4 als voorbeeld); verwijzingen in CLAUDE.md, `docs/lessen/MUZIEK.md` en de muziekagent-brief.

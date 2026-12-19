@@ -5543,3 +5543,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1224] - Cries batch 6: drift-proef 3 (19 dec)
 - Jordi: "het is meer wind dan echt metaal op metaal" / "door dat op en neer gaan". Proef 3 in `docs/concept/cries/batch6/drift_proef3/` (M1–M5): geen zwaaien, bijna geen ruis; getoonde krijs en zoemende rasp. Niet beluisterd.
+
+### [v0.0.1225] - Cries regionaal, ronde 3 (19 dec)
+- Jordi over r2 (letterlijk in `docs/concept/cries/README.md`). Ronde 3 (`docs/concept/cries/regionaal/r3/`, `fu_cries_regionaal.py`): Dustly-lijn giftiger en fouter (valse klankwolken, zure zweem, gifbellen, wegzakkende slotjes); Harpiary lager en van staal; Mr. Prime één cry in plaats van een muziekje (A hobo, B Mr. Mimes eigen cry trager); DJ Rotom een nette remix op de tel. Luisterpagina bijgewerkt, lessen in `docs/lessen/CRIES.md`. Niet beluisterd, nog niet in de ROM.

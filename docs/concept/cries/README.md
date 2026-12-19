@@ -435,6 +435,14 @@ Ronde 2 (`regionaal/r2/`, `dustly2()` t/m `djrotom2()`):
 - Mr. Prime: nette tik, "ahum" op tuba, keurig frasetje als buiging (hobo + strijkers, IV–V–I) langs Mr. Mimes stapjes, monocle-pling, nette tik; geen zwiepen meer.
 - DJ Rotom: live mix (3,7 s): filterintro, wikka's, stotter-edits, chirp, transformer, backspin, drop met 808-bas op Rotoms melodie (laag-hoog-laag), scratch-rol, plaat stopt.
 
+Jordi over r2: "harpiary is te hoog en niet staal genoeg, de dustly lijn goed begin, maar moeten nog iets giftiger en fouter klinken, mr prime is nu teveel een muziekje, dj rotom is nu echt een bende, het klinkt niet als een fatsoenlijke remix maar eerder als een glitch"
+
+Ronde 3 (`regionaal/r3/`, `dustly3()` t/m `djrotom3()`):
+- Dustly-lijn: r2 als basis + valse klankwolken (tritonus, kleine secunde) met zure ringmod-zweem, borrelende gifbellen, slotjes die omlaag wegzakken; Gengas met een valse tweede buisklok.
+- Harpiary: kreet 330–580 Hz, door metalen resonanties (`staalstem()`), metaal schraapt mee, KLANG van de klauwen, vleugelslagen met staalklank.
+- Mr. Prime: geen frasetje meer maar één cry: tik, Mr. Mimes stapjes als één glijdende toon, monocle-ting. A = hobo uit de game een octaaf lager; B = Mr. Mimes eigen cry trager en lager.
+- DJ Rotom: nette remix op 120 bpm, alles op de tel: cry heel, vier vloeiende baby-scratches op de achtsten, stukjes op de tel, slot met bas, plaat stopt (3,4 s).
+
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"
 

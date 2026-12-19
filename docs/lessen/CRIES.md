@@ -63,3 +63,7 @@ Bron en voorbeeld: Gnome-lijn (18 dec), `docs/concept/cries/README.md` (alle ron
 - **Groot dier = lage cry:** Harpiary r1 (kreet 1,2–1,75 kHz) was "veel te hoog in alles".
 
 - **Ruis door een bewegend filter = wind** (batch 6, drift-proef 2): "het is meer wind dan echt metaal op metaal" / "door dat op en neer gaan". Metaal op metaal is getoond en schokkerig (krijs vol boventonen die springt, of snelle harde tikjes die metaaltonen laten rinkelen), zonder zwaaiende ruisband.
+- **Een remix is ordelijk, geen effectenparade** (DJ Rotom r2, 19 dec): wikka's, stotter-edits, transformer en backspin door elkaar was "echt een bende [...] eerder als een glitch". Werkt beter: alles op de tel, de cry eerst heel en herkenbaar, vloeiende scratches (cosinusbeweging) op de achtsten.
+- **Een cry is geen muziekje:** Mr. Prime r2 (losse noten als frasetje met cadans) was "teveel een muziekje". Bij instrumenten één doorlopende, glijdende lijn als stem, niet een melodie van losse noten.
+- **Sample ver omlaag spelen geeft spiegelbeelden:** de hobo twee octaven onder zijn basistoon (lineaire interpolatie) gaf zigzaglijnen boven in het spectrogram; lowpass ±2,6 kHz erna.
+

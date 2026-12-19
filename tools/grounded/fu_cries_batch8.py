@@ -927,7 +927,8 @@ def tijdsprong(bron, L=1.1):
     n = int(L * SR)
     x = omgekeerde_galm(bron)[-n:]
     x = np.concatenate([np.zeros(max(0, n - len(x))), x])
-    x = x + 0.8 * np.concatenate([np.zeros(n - int(0.6 * SR)), dreun(0.6, 45)[::-1]])
+    dl = min(0.6, 0.8 * L); dr = dreun(dl, 45)[::-1]
+    x = x + 0.8 * np.concatenate([np.zeros(n - len(dr)), dr])
     x = flanger(norm(x), [(0, 0.009), (0.5, 0.002), (0.8, 0.007), (1, 0.001)], fb=0.7)
     y = bandrem(x, [(0, 1.0), (0.6, 0.85), (1, 0.45)])
     y = vervorm(norm(y), 2.0, 4500) * env([(0, 0), (0.25, 0.5), (0.6, 0.75), (0.93, 1), (1, 1)], len(y))
@@ -963,6 +964,44 @@ def singulord6():
 
 SOORTEN6 = [('singulord', singulord6)]
 
+
+# Ronde 7 (19 dec). Jordi over r6: "hij mag korter, maar het zijn vooral meer poefjes nu, maar ze mogen korter en meer
+# impact hebben". Elke aanzwelling kort en eindigend in een harde inslag in plaats van een zachte poef.
+def inslag(L=0.35):
+    """Impact: zware lage klap die in één ruk omlaag duikt, met een harde ruisklap erop, vervormd."""
+    n = int(L * SR); t = np.arange(n) / SR
+    f = 35 + 110 * np.exp(-t / 0.03)
+    x = 1.6 * np.sin(phase(f)) * np.exp(-t / 0.12) + burst(L, 200, 5000, 0.015) + 0.5 * lowpass(rng.normal(0, 1, n), 400) * np.exp(-t / 0.08)
+    return vervorm(norm(x), 3.0, 5000) * np.minimum(1, t / 0.001)
+
+def singulord7():
+    # kolos raast langs (r4, ingekort) -> wormgat: kort achterstevoren ingezogen, KLAP -> tijdsprong: korte omgekeerde
+    # galm met zwiep en bandrem, KLAP + harde knip naar stilte -> hij staat er ineens weer, raast langs, KLAP
+    a = singulord4()
+    a = a[:int(2.0 * SR)] * env([(0, 1), (0.85, 1), (1, 0.3)], int(2.0 * SR))
+    wg = zuig(norm(a[int(1.2 * SR):int(2.0 * SR)]))[-int(0.45 * SR):]
+    wg = wg * env([(0, 0), (0.6, 0.6), (1, 1)], len(wg))
+    sprong = tijdsprong(a[int(0.6 * SR):int(2.0 * SR)], 0.55)
+    terug = leeg(1.0)
+    r = rochel(0.7, [(0, 35), (0.5, 60), (1, 30)], formanten=((200, 5), (480, 5), (1000, 6)), drive=3.5)
+    place(terug, r * env([(0, 0), (0.08, 1), (0.8, 0.9), (1, 0)], len(r)), 0.0)
+    k = kras(0.5, [(0, 650), (0.5, 900), (1, 450)], index=5.0, ratio=1.73, drive=3.5)
+    place(terug, 0.8 * k * env([(0, 0), (0.1, 1), (1, 0)], len(k)), 0.15)
+    terug = buitenaards(terug, delays=(0.0043, 0.0067, 0.0109), fb=0.78, ring=89.0, mix=0.5)
+    place(terug, 0.9 * sub(0.9, [(0, 70), (1, 40)], drive=3.0) * env([(0, 0), (0.2, 1), (1, 0)], int(0.9 * SR)), 0.05)
+    out = leeg(4.2)
+    place(out, a, 0.0)
+    t1 = 1.75; place(out, 1.6 * norm(wg) * env([(0, 0), (0.6, 0.6), (1, 1)], len(wg)), t1); t1 += len(wg) / SR
+    place(out, 1.0 * inslag(0.3), t1)
+    t2 = t1 + 0.12; place(out, 1.4 * norm(sprong), t2); t2 += len(sprong) / SR
+    place(out, 1.0 * inslag(0.2)[:int(0.12 * SR)], t2 - 0.01)          # klap op de knip, ook afgeknipt
+    t3 = t2 + 0.2
+    place(out, 1.0 * raas(terug, t_pass=0.35, v=150.0, d=1.2), t3 - 0.15)
+    place(out, 1.0 * inslag(0.45), t3 + 0.6)
+    return eind(bijsnijden(out), echo_d=0.07, g=0.12)
+
+SOORTEN7 = [('singulord', singulord7)]
+
 SOORTEN = [('stellet', stellet), ('supernyx', supernyx), ('singulord', singulord),
            ('capybarrel', capybarrel), ('capykart', capykart), ('huacasa', huacasa),
            ('hornlet', hornlet), ('impalar', impalar), ('kudoro', kudoro)]
@@ -977,5 +1016,5 @@ def main(outdir, soorten=None):
         print(f'{naam}: {len(x) / SR:.2f} s, piek/gem {e.max() / e.mean():.1f}, zwaartepunt {int((X * fr).sum() / X.sum())} Hz')
 
 if __name__ == '__main__':
-    uit = sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch8/r6'
-    main(uit, {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5, 'r6': SOORTEN6}.get(uit.rstrip('/')[-2:], SOORTEN))
+    uit = sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch8/r7'
+    main(uit, {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5, 'r6': SOORTEN6, 'r7': SOORTEN7}.get(uit.rstrip('/')[-2:], SOORTEN))

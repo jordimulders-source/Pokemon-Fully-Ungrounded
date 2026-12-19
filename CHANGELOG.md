@@ -5636,3 +5636,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1253] - Cries batch 8: Singulord ronde 6 (19 dec)
 - Jordi: "het mag nog iets meer klinken als het king crimson geluidseffect uit jojos bizarre adventure", "dat wormgat geluid is tof maar het mag nog net iets meer". `docs/concept/cries/batch8/r6/singulord.wav` (`singulord6()`): wormgat van r5 + tijdsprong (omgekeerde galm, flanger, bandvertraging, harde knip), stilte, terugkeer; 5,05 s (< Cosmodome). Effect uit het geheugen, niet gemeten; niet beluisterd.
+
+### [v0.0.1254] - Cries batch 8: Singulord ronde 7 (19 dec)
+- Jordi: "hij mag korter, maar het zijn vooral meer poefjes nu, maar ze mogen korter en meer impact hebben". `docs/concept/cries/batch8/r7/singulord.wav` (`singulord7()`): wormgat, tijdsprong en terugkeer kort, elk met een harde inslag; 4,3 s. Niet beluisterd.

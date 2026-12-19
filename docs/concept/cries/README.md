@@ -131,6 +131,16 @@ Ronde 2 (`batch4/r2/`, Sloshie = r1 erbij gekopieerd):
 - Brainglass: puur lopend zand (meer dan Grainglass), dan een gloeilamp-geluidje (klikje + heldere "ting" die omhoog glanst), 1,5 s.
 - Mainglass: zand loopt de hele tijd en is het meest aanwezig; genie-effecten: magische belletjesglissando omhoog, "poef", zwevende djinn-toon met glans, glissando omlaag, 3,1 s.
 
+Jordi over r2: "saunowman mag iets langer het gloei geluid, yetitowel ook, stinkling mag iets meer krgkrg keel geluid, iets minder vol, Grainglass iets minder hard zand en iets langer, de brainglass bliep is te mechanisch en niet genoeg tekenfilm oh ik heb een idee lightbulb. Mainglass bijna goed, maar je doet dezelfde uhhhhhuuuh als bij de meeste cries, dat is geen genie" (Hoatoxin r2 geen punten).
+
+Ronde 3 (`batch4/r3/`, Sloshie r1 en Hoatoxin r2 erbij gekopieerd):
+- Saunowman: r2, gloeistenen langer (sissen voor en na de ow), 2,1 s.
+- Yetitowel: r2, gloeistenen langer (sissen en knappen ver na de OOOOW), 3,2 s.
+- Stinkling: dunne "krgkrg": losse droge keelklikjes die je apart hoort, hoogdoorlaat (minder vol), 1,0 s.
+- Grainglass: zand zachter (half zo luid, minder korrels) en langer (0,85 s), dan hetzelfde glasgeluidje, 1,4 s.
+- Brainglass: tekenfilm-idee i.p.v. de bliep: fluitje dat omhoog schiet + warme "pling" met vibrato en drie fonkeltjes, 1,9 s.
+- Mainglass: de djinn-toon (de "uhhhhhuuuh") eruit; in de plaats een rondwervelende wolk magie-belletjes tussen de glissando's, 3,1 s.
+
 Jordi over r1: "wat is dat gebrom bij hummlet en soulibri? Soulibri mag iets langer ook qua cry. Picapau en Picaraio super cool idee, maar zou grappig zijn om de cries qua vorm iets meer op pikachu en raichu te laten lijken, maar wel met het soundfont dat je nu doet. Pupoodle moet lekker cozy klinken alsof die een beetje aan het schuifelen is met die dikke vacht, purrpillar ook, maar net ietsje kruiperiger en viezer. Lanymph mag echt een lange cry, wat meer fairy cryptid achtig, maar uitbouwend uit de huidige basis. Bootoo mag nog iets mysterieuzer/ghost achtiger, iets hoger en iets minder luid". (Het gebrom was de vleugelzoem: een lage toon van ±75 Hz.)
 
 Ronde 2 (`batch3/r2/`, alle acht):

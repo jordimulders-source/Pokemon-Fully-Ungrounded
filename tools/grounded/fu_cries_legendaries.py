@@ -234,12 +234,135 @@ def mamallpa():
 SOORTEN = [('regiaqua', regiaqua), ('regicosmo', regicosmo), ('kunturay', kunturay),
            ('pumakay', pumakay), ('yakuray', yakuray), ('mamallpa', mamallpa)]
 
+# ======================= ronde 2: alleen Yakuray en Mamallpa =======================
+# Jordi: "yakuray mag meer hissend nog, en dan dubbel, dat je echt duidelijk hoort dat die twee koppen heeft, vind m wat zwakjes,
+# mamallpa is wel grappig want klinkt bijna als een soort console start up, maar mag nog iets meer almighty klinken"
+
+def kopsis(L, band, ratel=0.0):
+    """Sis van één kop: ruis door een eigen band (elke kop een eigen kleur), harde aanzet, optioneel ratelend."""
+    n = int(L * SR); t = np.arange(n) / SR
+    x = reso_stabiel(rng.normal(0, 1, n), curve(band, n), q=1.4) + 0.35 * hp(rng.normal(0, 1, n), 3000)
+    if ratel:
+        x *= 0.6 + 0.4 * np.sign(np.sin(2 * np.pi * ratel * t))
+    return norm(x) * env([(0, 0), (0.06, 1), (0.7, 0.85), (1, 0)], n)
+
+def kopkreet(L, pts, wob_rate, wob_diepte, grit=0.6):
+    """Holle geestkreet van één kop, maar met meer kracht dan r1: zaag-ruwheid erbij, minder gedempt, lichte vervorming."""
+    n = int(L * SR); t = np.arange(n) / SR
+    f = curve(pts, n) * (1 + wob_diepte * np.sin(2 * np.pi * wob_rate * t))
+    ph = phase(f)
+    x = 0.6 * (2 * np.abs(saw(ph)) - 1) + 0.4 * np.sin(ph) + grit * saw(phase(f * 1.005))
+    x = reso_stabiel(x, curve([(0, 900), (0.3, 1600), (1, 900)], n), q=1.5) + 0.4 * lowpass(x, 1500)
+    return norm(np.tanh(1.6 * norm(x))) * env([(0, 0), (0.1, 1), (0.75, 0.9), (1, 0)], n)
+
+def yakuray2():
+    # kop 1 sist (lage, ratelende band) en roept; kop 2 antwoordt met een hogere sis en roep; dan beide tegelijk:
+    # twee sissen + twee kreten die uit elkaar glijden (één omhoog, één omlaag)
+    L = 2.7; out = np.zeros(int(L * SR))
+    place(out, 0.8 * kopsis(0.45, [(0, 2000), (1, 2600)], ratel=28), 0.00)          # kop 1: lager, ratelend
+    place(out, 0.75 * kopkreet(0.35, [(0, 300), (1, 340)], 3.1, 0.02), 0.30)
+    place(out, 0.8 * kopsis(0.45, [(0, 3600), (1, 4300)]), 0.62)                     # kop 2: hoger, glad
+    place(out, 0.75 * kopkreet(0.35, [(0, 400), (1, 360)], 2.3, 0.025), 0.92)
+    place(out, 0.7 * kopsis(1.0, [(0, 2200), (1, 2800)], ratel=28), 1.28)            # samen
+    place(out, 0.7 * kopsis(1.0, [(0, 3800), (1, 4400)]), 1.28)
+    place(out, 0.9 * kopkreet(1.2, [(0, 330), (0.3, 370), (1, 520)], 3.1, 0.02), 1.35)
+    place(out, 0.85 * kopkreet(1.2, [(0, 349), (0.3, 300), (1, 205)], 2.3, 0.025), 1.38)
+    laag = np.zeros(len(out)); place(laag, bubbels(2.4, dichtheid=10, lo=150, hi=500), 0.2)
+    return eind(norm(out) + 0.15 * laag, echo_d=0.14, g=0.32)
+
+def inslag(L=0.9):
+    """Almachtige aanzet: diepe klap (toonval 150 -> 60 Hz) + lage rommel-staart."""
+    n = int(L * SR); t = np.arange(n) / SR
+    fr = 60 * (1 + 1.5 * np.exp(-t / 0.05))   # 35 Hz hoort een GBA-speaker niet; 60 wel
+    x = np.sin(2 * np.pi * np.cumsum(fr) / SR) * np.exp(-t / 0.35)
+    x += 0.5 * norm(lowpass(rng.normal(0, 1, n), 250)) * np.exp(-t / 0.25)
+    return norm(x)
+
+def koperakkoord(L, grond_pts):
+    """Een muur van koper: grondtoon, kwint en octaaf, elk drie ontstemde zaaggolven; filter gaat traag open."""
+    n = int(L * SR); t = np.arange(n) / SR
+    g = curve(grond_pts, n) * (1 + 0.004 * np.sin(2 * np.pi * 4.5 * t))
+    x = np.zeros(n)
+    for mult, a in ((0.5, 0.8), (1.0, 1.0), (1.5, 0.75), (2.0, 0.55)):
+        for det in (0.996, 1.0, 1.004):
+            x += a * saw(phase(g * mult * det))
+    x = reso_stabiel(x, curve([(0, 250), (0.45, 1700), (0.8, 1500), (1, 500)], n), q=1.1) + 0.5 * lowpass(x, 700)
+    return norm(np.tanh(1.5 * norm(x))) * env([(0, 0), (0.3, 0.85), (0.55, 1), (0.85, 0.8), (1, 0)], n)
+
+def tempelklok(fr, L=1.4):
+    """Grote, diepe klok (i.p.v. de lichte klokjes van r1): grondtoon + inharmonische boventonen, lange uitklank."""
+    n = int(L * SR); t = np.arange(n) / SR
+    x = sum(a * np.sin(2 * np.pi * fr * m * t) * np.exp(-t / (L / d))
+            for m, a, d in ((1, 1, 2.5), (2.0, 0.5, 3), (2.76, 0.35, 4), (5.4, 0.15, 6)) if fr * m < 6500)
+    return x * np.minimum(1, t / 0.005)
+
+def mamallpa2():
+    # diepe inslag, de grond rommelt, een muur van koper zwelt traag op en klimt een kwint; op de top slaan diepe klokken, dan zakt alles terug
+    L = 3.0; out = np.zeros(int(L * SR))
+    place(out, 0.55 * inslag(), 0.0)
+    place(out, 0.45 * aardrommel(L - 0.1), 0.05)
+    place(out, 1.5 * koperakkoord(2.3, [(0, 73), (0.35, 82), (0.6, 110), (0.85, 110), (1, 98)]), 0.3)
+    laag = np.zeros(len(out))
+    for k, f in enumerate((220, 330, 440)):
+        place(laag, (1 - 0.15 * k) * tempelklok(f), 1.6 + 0.12 * k)
+    return eind(norm(out) + 0.45 * norm(laag), echo_d=0.17, g=0.33)
+
+SOORTEN2 = [('yakuray', yakuray2), ('mamallpa', mamallpa2)]
+
+# ======================= ronde 3: alleen Yakuray =======================
+# Jordi: "ik vind yakuray nog erg zwakjes klinken [...] Yakuray klinkt meer als een soort van bubbel pokemon,
+# niet als een enorme legendarische spookhydra". Dus: geen bellen, geen holle wiebeltoon; laag, zwaar, monsterlijk.
+
+def zware_sis(L, band, ratel=0.0):
+    """Sis van een reuzenslang: hoge sisband + lage luchtstroom eronder (lijf), harde aanzet."""
+    n = int(L * SR); t = np.arange(n) / SR
+    x = reso_stabiel(rng.normal(0, 1, n), curve(band, n), q=1.2) + 0.6 * norm(lowpass(rng.normal(0, 1, n), 400))
+    if ratel:
+        x *= 0.55 + 0.45 * np.sign(np.sin(2 * np.pi * ratel * t))
+    return norm(x) * env([(0, 0), (0.04, 1), (0.75, 0.85), (1, 0)], n)
+
+def hydrabrul(L, pts, rasp=38, spook_mult=4.0):
+    """Eén kop brult: lage zaag + blok, raspende AM, flinke vervorming, bandfilter dat opengaat;
+    erboven een zachte, jankende spooktoon (Ghost) die met de brul meebuigt."""
+    n = int(L * SR); t = np.arange(n) / SR
+    f = curve(pts, n)
+    x = saw(phase(f)) + 0.7 * np.sign(np.sin(phase(f * 0.5 * 1.004))) + 0.5 * saw(phase(f * 1.007))
+    x *= 0.6 + 0.4 * np.sin(2 * np.pi * rasp * t)
+    x = reso_stabiel(x, curve([(0, 500), (0.25, 1400), (0.7, 1100), (1, 500)], n), q=1.4) + 0.6 * lowpass(x, 600)
+    x = np.tanh(2.2 * norm(x))
+    spook = np.sin(phase(f * spook_mult * (1 + 0.012 * np.sin(2 * np.pi * 5.5 * t))))
+    spook = spook * env([(0, 0), (0.3, 1), (1, 0.6)], n)
+    return norm(norm(x) + 0.22 * spook) * env([(0, 0), (0.08, 1), (0.75, 0.9), (1, 0)], n)
+
+def golf(L):
+    """Water: diepe aanrollende golf (lage ruis die opzwelt en breekt), geen bellen."""
+    n = int(L * SR)
+    x = reso_stabiel(rng.normal(0, 1, n), curve([(0, 200), (0.6, 700), (1, 250)], n), q=0.8)
+    return norm(x) * env([(0, 0), (0.6, 1), (1, 0)], n)
+
+def yakuray3():
+    # kop 1 sist en brult (laag, ratelende sis), kop 2 sist en brult (hoger, gladde sis), dan beide samen:
+    # twee sissen, twee brullen die uit elkaar trekken (één omhoog, één omlaag), onderwereld-galm
+    L = 3.0; out = np.zeros(int(L * SR))
+    place(out, 0.45 * zware_sis(0.4, [(0, 2000), (1, 2500)], ratel=26), 0.00)
+    place(out, 1.0 * hydrabrul(0.5, [(0, 120), (0.3, 150), (1, 110)], rasp=36), 0.28)
+    place(out, 0.45 * zware_sis(0.4, [(0, 3400), (1, 4000)]), 0.78)
+    place(out, 1.0 * hydrabrul(0.5, [(0, 160), (0.3, 190), (1, 145)], rasp=44, spook_mult=3.0), 1.06)
+    place(out, 0.3 * zware_sis(0.9, [(0, 2100), (1, 2700)], ratel=26), 1.55)
+    place(out, 0.3 * zware_sis(0.9, [(0, 3500), (1, 4100)]), 1.55)
+    place(out, 1.0 * hydrabrul(1.25, [(0, 130), (0.3, 165), (1, 190)], rasp=36), 1.62)
+    place(out, 1.0 * hydrabrul(1.25, [(0, 150), (0.3, 130), (1, 95)], rasp=44, spook_mult=3.0), 1.65)
+    laag = np.zeros(len(out)); place(laag, golf(1.6), 1.3)
+    return eind(norm(out) + 0.2 * laag, echo_d=0.17, g=0.38)
+
+SOORTEN3 = [('yakuray', yakuray3)]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in SOORTEN:
+    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3}.get(outdir.rstrip('/')[-2:], SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         print(f'{naam}: {len(x) / SR:.2f} s')
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/legendaries/r1')
+    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/legendaries/r3')

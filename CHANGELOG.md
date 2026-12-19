@@ -5535,5 +5535,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi over r1 (letterlijk in `docs/concept/cries/README.md`): Salticonda goed → `docs/concept/cries/regionaal/af/`.
 - Ronde 2 (`docs/concept/cries/regionaal/r2/`, `fu_cries_regionaal.py`): Dustly-lijn opnieuw als hemellichamen (klankwolken, whistlers, radio-uitbarstingen, ruimtegalm; Gengas met buisklokken); Harpiary een octaaf lager; Mr. Prime als correcte heer (tik, "ahum", keurige cadans op hobo en strijkers); DJ Rotom een volle live mix met veel meer scratches en een 808-bas. Luisterpagina bijgewerkt, les in `docs/lessen/CRIES.md`. Niet beluisterd, nog niet in de ROM.
 
-### [v0.0.1221] - Cries batch 6: Rowmate goed, drift-proef 2 (19 dec)
+### [v0.0.1222] - Cries batch 5, ronde 5 (19 dec)
+- Jordi over r4: "Slakken prima", Mosaguar "prima voor nu"; Cryomet "nog veel desastreuzer [...] alsof die heel hard door de lucht vliegt en er geen terugweg is, maar houd de basis", Chiselcub "nog steeds niet genoeg chisel steen geluid", Blobble "nog steeds niet plakkerig, pudding, plop-achtig genoeg". Ronde 5 in `docs/concept/cries/batch5/r5/` (alleen deze drie nieuw), `fu_cries_batch5.py`; details in `docs/concept/cries/README.md`. Luisterpagina bijgewerkt. Niet beluisterd; nog niet in de ROM.
+
+### [v0.0.1223] - Cries batch 6: Rowmate goed, drift-proef 2 (19 dec)
 - Jordi: "rowmate ok, b is het meeste driften maar nog niet genoeg, en die percussie klopt niet" / "het driften moet scherper klinken als metaal dat met metaal schuurt". Proef 2 in `docs/concept/cries/batch6/drift_proef2/` (B2–B6, zonder tikkende klonken; B5/B6 = metaal op metaal, `metaalschuur()` in `fu_cries_batch6.py`). Niet beluisterd.

@@ -5817,4 +5817,4 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Stinkling af en omgezet (ongeknipt). Totaal 69.
 - Capykart ("Beter, maar de kart is achterop te hoekig, hoort ronder"): achterkant van de kart rond en bol zoals op de front, geen rechte randen of hoeken (ook in AVOID).
 - Stellet ("Gaat weer fout, niet het juiste perspectief"; "stellet moet je echt heel duidelijk het perspectief beschrijven, de vleugel moet dus niet te hoog zitten en de achterkant is effen blauw"): perspectief uitgeschreven (recht van achter en iets boven, buik en voorpootjes onzichtbaar, vooral achterkant van de kop), rug effen blauw zoals de kop (lichte kleur alleen op de buik), vleugel midden op de rug en lager dan de kop.
-- Cosmodome terug op bezig (Jordi: "te vroeg gecommit"); wacht op welke bal het zonnepaneel moet bedekken.
+- Cosmodome af (Jordi: "als die niet aan de bal vast zitten, dan is het resultaat goed"): op de front zitten de twee zonnepanelen bij de grote bol aan de buis net achter de bol (rechts duidelijk; links verdwijnt de voet achter de bol, op dezelfde hoogte), niet aan de bol zelf. Totaal 70.

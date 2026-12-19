@@ -5454,3 +5454,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1198] - Cries batch 3, ronde 2 (19 dec)
 - Jordi over r1 (letterlijk in `docs/concept/cries/README.md`): gebrom bij Hummlet/Soulibri, Soulibri langer, Picapau/Picaraio qua vorm meer Pikachu/Raichu, Pupoodle cozy schuifelend in de vacht, Purrpillar kruiperiger en viezer, Lanymph lang en meer fairy-cryptid, Bootoo mysterieuzer, hoger en zachter. `docs/concept/cries/batch3/r2/`, script `fu_cries_batch3.py` (`*2()`-functies). Luisterpagina bijgewerkt.
+
+### [v0.0.1199] - Cries Evolutions of existing Pokémon, ronde 2: motief van de voorganger (19 dec)
+- Jordi over r1: "volgen ze ook het principe van dat ze uit een evolutie voortkomen? Ze hoeven niet allemaal hetzelfde te zijn, maar bijv Alphyena zou beetje het idee van Poochy -> mighty moeten volgen en krickestro zou zo tof zijn als we de delelewhoop orchestraal en groter en vetter maken bijv".
+- Ronde 2 (`docs/concept/cries/evos/r2/`, `fu_cries_evos.py`, `SOORTEN2`): alle veertien volgen nu het ritme en toonverloop van de cry van hun voorganger (gemeten, nagebouwd met eigen klanken, niets geknipt). Krickestro: Kricketunes "de-le-le… whoop" als orkest (strijkers, koper, pauken, bekken). Alphyena: Poochyena-blaf → Mightyena-snauw → gegiechel en whoop. Overzicht per soort in `docs/concept/cries/README.md`; les in `docs/lessen/CRIES.md`. Niet beluisterd, nog niet in de ROM.

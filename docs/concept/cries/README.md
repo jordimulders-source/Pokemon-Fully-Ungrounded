@@ -176,6 +176,24 @@ Ronde 1 (`evos/r1/`, voorstel Claude, niet beluisterd, alleen spectrogram en vol
 - Batango: ondersteboven: gekwetter zwelt áán uit niets en knapt af, twee honks (hamerkopvleerhond), vleugels klappen dicht, stroomzoem.
 - Ledinaut: fanfare "ta-DAAA" (kwart omhoog), dan wegraketten met keverzoem en sterrenfonkeling.
 
+Jordi over r1: "Ze zijn best tof, maar volgen ze ook het principe van dat ze uit een evolutie voortkomen? Ze hoeven niet allemaal hetzelfde te zijn, maar bijv Alphyena zou beetje het idee van Poochy -> mighty moeten volgen en krickestro zou zo tof zijn als we de delelewhoop orchestraal en groter en vetter maken bijv"
+
+Ronde 2 (`evos/r2/`): per soort het motief (ritme + toonverloop) van de cry van de voorganger, gemeten met een toonhoogtemeting op `sound/direct_sound_samples/cries/`, nagebouwd met eigen klanken (niets geknipt), groter/lager, karakter van r1 erin. Ook r1 is bandbegrensd opnieuw gemaakt.
+- Hitmongroove (Hitmontop: drie korte noten omhoog, lange lage brom): trapje op de berimbau, lange open DONG, draaitrap, landing.
+- Krassault (Octillery: ruisige inzet, lange vaste toon, sprong omhoog): rupsband → hydraulische kreun → kanon spant (sprong) → BOEM-BOEM.
+- Shuppetto (Banette: zoemende zigzag ±210–260 Hz): lach heh-HEH-heh-HEH-heh op die zigzag, lange uithaal.
+- Skinguin (Delibird: trapje omhoog, vasthouden, dip, vasthouden, brom): als pinguïntrompet, een octaaf lager.
+- Dundragoon (Dunsparce: korte noot, lange langzaam zakkende toon, dip, lager eind): als lome gaap-brul; de dip is het boortje.
+- Alphyena (Poochyena → Mightyena: korte blaf; lange ruwe gepulste snauw + kort tweede deel): blaf, lange snauw waarvan de pulsen als gegiechel omlaag trappen, kort tweede deel = whoop omhoog; grom eronder.
+- Bibuilder (Bibarel: korte ruwe stootjes, lange toon die stijgt en lang zakt): staartklap + getok, dan de lange zeur.
+- Sunova (Sunflora: twee vaste frasen met een gaatje): twee blije frasen op vaste hoogte, dan de bloei.
+- Krickestro (Kricketune "de-le-le-le… whoop"): de-le-le als strijkers (vijf ontstemde stemmen) + koper, aanzwellend, krekels erdoor, paukenroffel, grote whoop een octaaf omhoog met strijkers en koper, bekken, slotpauk.
+- Solclipse (Solrock: vaste lage dreun met een diepe dip): dreun een octaaf lager, dip in het midden, diamantring.
+- Lunacrim (Lunatone: toon, diepe dip, hoger, laag eind): drie hartslag-dreunen op die tonen, de laatste valt diep.
+- Volugo (Emolga: pi-pi-PIE omhoog): dat trapje, dan de duik (wind + doppler-gil).
+- Batango (Emolga-lijn): gekwetter uit Emolga-trapjes, ondersteboven; twee honks.
+- Ledinaut (Ledian: twee noten omlaag, sprong omhoog en terug): fanfare da-da, ta-DAAA-aa, dan wegraketten.
+
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"
 

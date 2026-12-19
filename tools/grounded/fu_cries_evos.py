@@ -491,12 +491,281 @@ SOORTEN = [('hitmongroove', hitmongroove), ('krassault', krassault), ('shuppetto
            ('krickestro', krickestro), ('solclipse', solclipse), ('lunacrim', lunacrim), ('volugo', volugo),
            ('batango', batango), ('ledinaut', ledinaut)]
 
+# =====================================================================================================================
+# Ronde 2 (19 dec). Jordi: "volgen ze ook het principe van dat ze uit een evolutie voortkomen? Ze hoeven niet allemaal
+# hetzelfde te zijn, maar bijv Alphyena zou beetje het idee van Poochy -> mighty moeten volgen en krickestro zou zo tof
+# zijn als we de delelewhoop orchestraal en groter en vetter maken". Per soort het motief (ritme + toonverloop) van de
+# cry van de voorganger, gemeten met een toonhoogtemeting op sound/direct_sound_samples/cries/, nagebouwd met eigen
+# klankbronnen (niets geknipt), groter/lager, met het karakter van r1 erin.
+# =====================================================================================================================
+
+def strijkers(L, pts, stemmen=5, spreid=0.012, wah=(900, 2600)):
+    """Strijkersectie: meerdere ontstemde bandbegrensde zagen (chorus), helder gefilterd."""
+    n = int(L * SR); t = np.arange(n) / SR
+    f = curve(pts, n)
+    x = np.zeros(n)
+    for i in range(stemmen):
+        d = 1 + spreid * (i - (stemmen - 1) / 2) / ((stemmen - 1) / 2)
+        x += saw(phase(f * d * (1 + 0.004 * np.sin(2 * np.pi * (5 + i * 0.7) * t + i))))
+    x = reso_stabiel(x, curve([(0, wah[0]), (1, wah[1])], n), q=1.0) + 0.5 * lowpass(x, 1500)
+    return norm(x)
+
+def koper(L, pts, helder=1.6):
+    """Koperblazers: FM met index die bij de aanzet piekt (blaas-aanzet), twee stemmen."""
+    n = int(L * SR)
+    f = curve(pts, n)
+    idx = curve([(0, 0.4), (0.08, helder), (1, helder * 0.7)], n)
+    x = 0
+    for d in (1.0, 1.006):
+        ph = phase(f * d)
+        x = x + np.sin(ph + idx * np.sin(ph))
+    return norm(lowpass(x, 3500)) * env([(0, 0), (0.06, 1), (0.85, 0.9), (1, 0)], n)
+
+def pauk(f=65, L=0.5):
+    n = int(L * SR); t = np.arange(n) / SR
+    x = np.sin(2 * np.pi * np.cumsum(f * (1 + 0.3 * np.exp(-t / 0.02))) / SR) * np.exp(-t / 0.18)
+    return x + 0.3 * lowpass(ruis(n), 400) * np.exp(-t / 0.05)
+
+def bekken(L=0.9):
+    n = int(L * SR)
+    return norm(hp(lowpass(ruis(n), 5500), 3000)) * env([(0, 0), (0.6, 1), (0.65, 0.6), (1, 0)], n)
+
+def krickestro2():
+    # Kricketune: "de-le-le-le-le…" (±9 snelle noten met een buiginkje omhoog) en dan de lange "whoop" omhoog.
+    # Nu als orkest: strijkers spelen het de-le-le, aanzwellend, krekel-stridulatie erdoor; de whoop met strijkers +
+    # koper samen een octaaf omhoog, pauken eronder, bekken op de top, slotakkoord met feeënfonkeling.
+    L = 2.35; out = leeg(L)
+    place(out, 0.7 * knock(2100, L=0.04, decay=0.006), 0.0); place(out, 0.7 * knock(2100, L=0.04, decay=0.006), 0.14)
+    # de-le-le als één doorlopende strijkerslijn: per noot een toon (eerste van elke drie lager) met buiginkje omhoog
+    T, stap = 0.95, 0.105
+    pts, am = [], []
+    for i in range(int(T / stap)):
+        f = 392 if i % 3 else 330
+        a0 = i * stap / T; a1 = (i + 0.7) * stap / T; a2 = (i + 0.98) * stap / T
+        pts += [(a0, f), (a1, f), (a2, f * 1.06)]
+        am += [(a0, 0.25), (a0 + 0.12 * stap / T, 1.0), (a2, 0.6)]
+    pts.append((1, 392)); am.append((1, 0.3))
+    n = int(T * SR)
+    lijn = strijkers(T, pts, stemmen=5) * curve(am, n) * env([(0, 0.85), (1, 1)], n)
+    blaas = koper(T, [(x, f * 0.5) for x, f in pts], helder=1.0) * curve(am, n)
+    place(out, 1.1 * norm(lijn) + 0.35 * blaas, 0.3)
+    place(out, 0.25 * krekel(1.0, 2637, 9.5, 0.2), 0.3)
+    for k in range(6):                                  # paukenroffel naar de whoop toe
+        place(out, (0.06 + 0.03 * k) * pauk(65, 0.3), 1.0 + k * 0.045)
+    W = 0.85
+    place(out, 0.8 * strijkers(W, [(0, 392), (0.7, 784), (1, 800)], stemmen=6, wah=(1200, 3200)), 1.25)
+    place(out, 0.55 * koper(W, [(0, 196), (0.7, 392), (1, 400)]), 1.25)
+    place(out, 0.4 * koper(W, [(0, 294), (0.7, 587), (1, 600)]), 1.25)
+    place(out, 0.35 * pauk(55, 0.7), 1.85)
+    place(out, 0.35 * bekken(0.7), 1.6)
+    place(out, 0.3 * fonkel(L, 8, 1800, 2400, 1.95, 2.15), 0)
+    return eind(out, echo_d=0.12, g=0.32)
+
+def snauwblaf(L, pts, puls=24, ruw=0.6):
+    """Poochyena/Mightyena-lijn: harde, ruwe blaf-snauw (veel ruis in een middenband, gepulst), toon zakt."""
+    n = int(L * SR); t = np.arange(n) / SR
+    f = curve(pts, n)
+    toon = saw(phase(f)) + 0.6 * pulse(phase(f * 0.5), 0.3)
+    r = reso_stabiel(ruis(n), f * 2.2, q=1.5)
+    x = toon + ruw * norm(r) * 2
+    x *= 0.55 + 0.45 * np.sign(np.sin(2 * np.pi * puls * t))
+    x = reso_stabiel(x, curve([(0, 1400), (0.3, 1900), (1, 1100)], n), q=1.3) + 0.4 * lowpass(x, 700)
+    return norm(drv(1.8 * norm(x))) * env([(0, 0), (0.05, 1), (0.7, 0.85), (1, 0)], n)
+
+def alphyena2():
+    # Poochyena (kort scherp keffen) -> Mightyena (lange ruwe, gepulste snauw + kort tweede deel) -> Alphyena: dezelfde
+    # twee delen, lager, langer en ruwer; in het lange deel trappen de pulsen omlaag als hyenagegiechel, het korte
+    # tweede deel wordt de hyena-whoop omhoog. Lage grom eronder.
+    L = 1.9; out = leeg(L)
+    place(out, 0.8 * snauwblaf(0.18, [(0, 520), (1, 430)], puls=0.0001, ruw=0.8), 0.0)      # inzet: blaf
+    deel1 = snauwblaf(0.85, [(0, 470), (0.2, 520), (1, 300)], puls=11, ruw=0.55)               # gegiechel-snauw
+    place(out, 1.0 * deel1, 0.2)
+    place(out, 0.5 * whoop(0.5, [(0, 300), (0.7, 620), (1, 700)]), 1.15)
+    place(out, 0.3 * snauwblaf(0.5, [(0, 330), (1, 380)], puls=30, ruw=0.4), 1.15)
+    n = len(out); tt = np.arange(n) / SR
+    grom = lowpass(saw(phase(np.full(n, 62))) * (0.5 + 0.5 * np.sin(2 * np.pi * 24 * tt)), 450)
+    grom *= env([(0, 0), (0.1, 1), (0.85, 1), (1, 0)], n)
+    place(out, 0.6 * stoot(60, 0.2), 0.2)
+    return eind(norm(out) + 0.25 * norm(grom), echo_d=0.08, g=0.22)
+
+def hitmongroove2():
+    # Hitmontop: drie korte hoge noten in een trapje (laag-midden-hoog, de tol draait), dan een lange lage brom.
+    # Hitmongroove: dat trapje op de berimbau (DING-DING-DING omhoog), de lange lage noot wordt een open DONG die
+    # doorzingt met de kalebas-wah, ondertussen de draaitrap-zwiep en een landing.
+    L = 1.75; out = leeg(L)
+    place(out, 0.45 * caxixi(), 0.0)
+    for i, f in enumerate((147, 175, 220)):
+        place(out, 0.8 * berimbau(0.2, f, open_=False), 0.1 + i * 0.12)
+        place(out, 0.3 * caxixi(0.05), 0.1 + i * 0.12)
+    place(out, 1.0 * berimbau(0.9, 82), 0.5)
+    place(out, 0.7 * zwiep_laag(0.32), 0.75)
+    place(out, 0.6 * aarde(0.4), 1.05)
+    place(out, 0.45 * caxixi(), 1.3); place(out, 0.45 * caxixi(), 1.42)
+    return eind(out, echo_d=0.07, g=0.2)
+
+def krassault2():
+    # Octillery: ruisige inzet, dan één lange vaste toon, op het eind een sprong omhoog. Krassault: de inzet is de
+    # rammelende rupsband, de lange toon is de hydraulische kreun (lager, staal), de sprong omhoog is het kanon dat
+    # opspant, dan BOEM-BOEM met plens.
+    L = 2.0; out = leeg(L); t, stap = 0.0, 0.1
+    while t < 0.4:
+        place(out, 0.8 * metaalklank(rng.choice([520, 610, 700])), t)
+        t += stap; stap = max(0.045, stap * 0.8)
+    place(out, 0.9 * hydrauliek(0.75, [(0, 170), (0.9, 175), (1, 178)]), 0.35)
+    place(out, 0.8 * hydrauliek(0.22, [(0, 178), (0.3, 440), (1, 440)]), 1.08)
+    place(out, 1.0 * kanon(), 1.3); place(out, 0.35 * spat(), 1.35)
+    place(out, 1.0 * kanon(), 1.58); place(out, 0.35 * spat(), 1.63)
+    return eind(out, echo_d=0.12, g=0.28)
+
+def shuppetto2():
+    # Banette: een snel heen-en-weer wiebelende, zoemende toon (±210-260 Hz, zigzag). Shuppetto: de lach volgt die
+    # zigzag: heh-HEH-heh-HEH-heh in Banette's toonhoogte, dan de lange lage uithaal; klakjes, draden, mini-Shuppets.
+    L = 1.9; out = leeg(L)
+    place(out, 0.7 * knock(780, L=0.05, decay=0.01), 0.00); place(out, 0.7 * knock(640, L=0.05, decay=0.01), 0.09)
+    place(out, 0.35 * touwkraak(0.35), 0.12)
+    for i, f in enumerate((210, 262, 206, 262, 210)):
+        place(out, 0.9 * heh(0.12, f, f * 0.95), 0.36 + i * 0.12)
+    place(out, 1.0 * heh(0.8, 230, 120), 1.0)
+    place(out, 0.3 * miniblip(1500), 0.6); place(out, 0.3 * miniblip(1750), 0.85)
+    n = len(out)
+    schaduw = lowpass(saw(phase(np.full(n, 55))), 300) * env([(0, 0), (0.4, 0.3), (0.8, 1), (1, 0)], n)
+    return eind(norm(out) + 0.2 * norm(schaduw), echo_d=0.1, g=0.3)
+
+def skinguin2():
+    # Delibird: korte noten die in trapjes omhoog lopen, vasthouden, dip, weer vasthouden, korte lage brom.
+    # Skinguin: zelfde verloop als trompetterende pinguïnroep, een octaaf lager; skizwiep ervoor.
+    L = 1.9; out = leeg(L)
+    place(out, 0.55 * zwiep_ski(0.3), 0.0); place(out, 0.35 * ijskraak(0.35), 0.05)
+    for i, f in enumerate((180, 260, 350)):
+        place(out, 0.85 * trompetroep(0.09, [(0, f), (1, f * 1.05)]), 0.22 + i * 0.1)
+    place(out, 1.0 * trompetroep(0.45, [(0, 560), (1, 545)]), 0.52)
+    place(out, 0.9 * trompetroep(0.12, [(0, 300), (1, 290)]), 0.98)
+    place(out, 1.0 * trompetroep(0.45, [(0, 510), (1, 490)]), 1.1)
+    place(out, 0.6 * gaap(0.22, [(0, 75), (1, 65)]), 1.56)
+    return eind(out, echo_d=0.09, g=0.25)
+
+def dundragoon2():
+    # Dunsparce: korte noot, dan één lange toon die heel langzaam zakt, korte dip, eind lager. Dundragoon: hetzelfde,
+    # als lome gaap-brul (lager, ruw), het dipje wordt het 'brrrt' van de boor.
+    L = 2.0; out = leeg(L)
+    place(out, 0.8 * gaap(0.22, [(0, 165), (1, 175)]), 0.0)
+    place(out, 1.0 * gaap(1.05, [(0, 150), (0.3, 145), (1, 125)]), 0.25)
+    place(out, 0.4 * boortje(0.2), 1.25)
+    place(out, 0.8 * gaap(0.4, [(0, 112), (1, 95)]), 1.42)
+    return eind(out, echo_d=0.08, g=0.22)
+
+def bibuilder2():
+    # Bibarel: eerst korte ruwe stootjes, dan een lange toon die snel stijgt en heel lang terugzakt.
+    # Bibuilder: de stootjes zijn staartklap + druk getok, de lange zeur stijgt en zakt lang (lager, knorrig).
+    L = 1.85; out = leeg(L)
+    place(out, 1.0 * staartklap(), 0.0)
+    t = 0.28
+    while t < 0.72:
+        place(out, 1.0 * tok(rng.choice([520, 600, 690])), t)
+        t += rng.choice([0.05, 0.06, 0.08])
+    place(out, 0.85 * zeur(0.95, [(0, 230), (0.2, 380), (0.45, 330), (1, 150)]), 0.78)
+    place(out, 0.8 * tok(480), 1.7); place(out, 0.5 * stoot(70, 0.15), 1.7)
+    return eind(out, echo_d=0.07, g=0.2)
+
+def sunova2():
+    # Sunflora: twee vaste, heldere frasen op dezelfde toon met een kort gaatje ertussen, kort laag naslagje.
+    # Sunova: die twee frasen als blij gegiechel op vaste hoogte, onder een zonsopkomst, dan de bloei van belletjes.
+    L = 1.95; out = leeg(L)
+    place(out, 0.5 * zonakkoord(1.7, 196), 0.0)
+    place(out, 0.9 * blij(0.45, 588, 600, 10), 0.2)
+    place(out, 0.9 * blij(0.5, 588, 640, 10), 0.72)
+    for i, f in enumerate((1047, 1319, 1568, 2093)):
+        place(out, 0.55 * bel(f, 0.5), 1.25 + i * 0.07)
+    place(out, 0.3 * fonkel(L, 10, 1700, 2400, 1.25, 1.65), 0)
+    return eind(out, echo_d=0.1, g=0.28)
+
+def solclipse2():
+    # Solrock: ruisige inzet, één vaste lage dreun (±180 Hz) met een diepe dip in het midden, dan verder en uitsterven.
+    # Solclipse: de dreun op Solrocks hoogte (een octaaf lager), dezelfde dip (maan schuift voor de zon), dan de
+    # diamantring met coronavlam.
+    L = 2.1; out = leeg(L)
+    place(out, 0.5 * corona(0.25), 0.0)
+    place(out, 1.0 * zondreun(0.7, [(0, 90), (1, 92)]), 0.1)
+    place(out, 0.9 * zondreun(0.25, [(0, 92), (0.5, 46), (1, 90)]), 0.75)
+    place(out, 1.0 * zondreun(0.65, [(0, 90), (1, 95)]), 0.95)
+    place(out, 0.35 * schuur(1.9), 0.0)
+    n = int(0.6 * SR); t = np.arange(n) / SR
+    ring = (np.sin(2 * np.pi * 1760 * t) + 0.5 * np.sin(2 * np.pi * 2640 * t)) * np.exp(-t / 0.15)
+    place(out, 0.7 * ring, 1.45); place(out, 0.5 * corona(0.55), 1.4)
+    return eind(out, echo_d=0.13, g=0.3)
+
+def lunacrim2():
+    # Lunatone: vaste toon (±350-420), diepe dip (210), hoger vasthouden (±526), eind laag (263).
+    # Lunacrim: dat verloop als drie hartslag-dreunen met de klagende maantoon; de laatste valt diep (bloedmaan brokkelt).
+    L = 2.1; out = leeg(L)
+    for t0, pts, lang in ((0.0, [(0, 380), (1, 410)], 0.45), (0.5, [(0, 210), (1, 205)], 0.4),
+                          (0.95, [(0, 520), (0.5, 530), (1, 200)], 0.95)):
+        place(out, 0.9 * stoot(48, 0.3), t0); place(out, 0.6 * stoot(48, 0.25), t0 + 0.14)
+        place(out, 0.75 * maanhuil(lang, pts), t0 + 0.05)
+    place(out, 0.3 * gruis(2.0), 0.05)
+    return eind(out, echo_d=0.15, g=0.32)
+
+def colugokwiek(L, pts):
+    n = int(L * SR)
+    ph = phase(curve(pts, n))
+    x = saw(ph) + 0.5 * pulse(ph, 0.2)
+    x = reso_stabiel(x, curve(pts, n) * 2.5, q=2) + 0.3 * x
+    return norm(drv(1.5 * norm(x))) * env([(0, 0), (0.1, 1), (0.7, 0.8), (1, 0)], n)
+
+def volugo2():
+    # Emolga: snel trapje van piepjes omhoog (pi-pi-PIE), dan een val. Volugo: dat trapje (lager, schel), dan valt
+    # hij de duik in: wind zwelt, de gil scheert voorbij (doppler = de val), vonken.
+    L = 1.8; out = leeg(L)
+    for i, f in enumerate((560, 640, 840)):
+        place(out, 0.8 * colugokwiek(0.08 if i < 2 else 0.14, [(0, f), (1, f * 1.08)]), i * 0.09)
+    place(out, 0.55 * windruk(0.7), 0.3)
+    place(out, 1.0 * dopplergil(0.75, 700), 0.75)
+    for _ in range(9):
+        place(out, rng.uniform(0.3, 0.6) * vonk(), rng.uniform(1.15, 1.65))
+    return eind(out, echo_d=0.08, g=0.24)
+
+def batango2():
+    # Emolga -> Volugo -> Batango: het gekwetter bestaat uit Emolga's trapjes omhoog (pi-pi-PIE), maar ondersteboven
+    # (zwelt aan uit niets en knapt af), dan twee honks, vleugels dicht, stroomzoem.
+    L = 1.75; out = leeg(L); t = 0.0
+    while t < 0.62:
+        b = rng.uniform(1300, 1700)
+        for j, m in enumerate((1.0, 1.12, 1.45)):
+            place(out, 0.6 * kwetter_vleer(0.05, b * m), t + j * 0.045)
+        t += 0.17
+    out = 0.9 * norm(out)
+    out *= env([(0, 0.25), (0.37, 1), (0.38, 0.0), (1, 0)], len(out))
+    place(out, 0.65 * honk(0.22, 280), 0.78)
+    place(out, 0.65 * honk(0.32, 250), 1.06)
+    place(out, 0.5 * vleugelflap(), 1.44); place(out, 0.4 * vleugelflap(), 1.54)
+    n = len(out); tt = np.arange(n) / SR
+    zoem = np.sign(np.sin(2 * np.pi * 60 * tt)) * sq(2 * np.pi * 1200 * tt) * env([(0, 0), (0.4, 0), (0.6, 1), (1, 0)], n)
+    return eind(norm(out) + 0.08 * zoem, echo_d=0.07, g=0.22)
+
+def ledinaut2():
+    # Ledian: twee korte noten omlaag (da-da), dan een sprong ver omhoog en terug naar het midden dat blijft hangen.
+    # Ledinaut: dat motief als heldenfanfare (da-da, ta-DAAA-aa), dan wegraketten met keverzoem en sterren.
+    L = 2.0; out = leeg(L)
+    place(out, 0.85 * fanfare(0.11, 247), 0.0)
+    place(out, 0.85 * fanfare(0.13, 196), 0.12)
+    place(out, 0.9 * fanfare(0.1, 175), 0.32)
+    place(out, 1.0 * fanfare(0.22, 523), 0.43)
+    place(out, 1.0 * fanfare(0.5, 392), 0.66)
+    place(out, 0.7 * raketzoem(0.85), 1.05)
+    place(out, 0.25 * fonkel(L, 10, 1700, 2400, 1.2, 1.75), 0)
+    return eind(out, echo_d=0.09, g=0.25)
+
+SOORTEN2 = [('hitmongroove', hitmongroove2), ('krassault', krassault2), ('shuppetto', shuppetto2), ('skinguin', skinguin2),
+            ('dundragoon', dundragoon2), ('alphyena', alphyena2), ('bibuilder', bibuilder2), ('sunova', sunova2),
+            ('krickestro', krickestro2), ('solclipse', solclipse2), ('lunacrim', lunacrim2), ('volugo', volugo2),
+            ('batango', batango2), ('ledinaut', ledinaut2)]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in SOORTEN:
+    for naam, f in {'r2': SOORTEN2}.get(outdir.rstrip('/')[-2:], SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         print(f'{naam}: {len(x) / SR:.2f} s')
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/evos/r1')
+    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/evos/r2')

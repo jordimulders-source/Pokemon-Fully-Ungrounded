@@ -345,6 +345,14 @@ Ronde 2 (`batch7/r2/`; Sputnot, Orbiwatch = r1 erbij gekopieerd):
 - Blasphlamous: geen trilling die als lachen klinkt; vuurbal vlamt op, één lange diepe duivelse brul die dreigend zakt, vlammen razen luid de hele cry, 3,2 s.
 - Cosmodome: sneller en rijker: klonk, draaiende ring, tien Sputnots vallen één voor één in met eigen toon en tempo tot een drukke wolk piepjes, dan samen één groot "bie-oop?"-akkoord, 5,2 s (langer dan Cetitan).
 
+Jordi over r2 (letterlijk): "flytron goed, buzzquito moet nog meer als een robotmug zoemen, impyre is iets te vrolijk, die moet geniepig zijn, blasphlamous moet ook nog meer evil, duivels. Cosmodome is prima, maar er moeten nog meer signalen over elkaar heen lopen. Het hele idee van cosmodome is dat het op een nette ordenlijke satelliet lijkt, maar dat die helemaal rogue is gegaan"
+
+Ronde 3 (`batch7/r3/`; Flytron r2, Sputnot/Orbiwatch r1 erbij gekopieerd):
+- Buzzquito: het muggengezeur als machine: harde toontreetjes, metalige motorklank (ringmodulatie), 100-Hz-netbrom die het zoemen hakt, digitaal korrelig (sample-and-hold); steek en gifbelletjes, 1,7 s.
+- Impyre: geniepig: vuur smeult, laag binnensmonds gegniffel "hn-hn-hn" dat omlaag sluipt (r2 ging omhoog), één sluw uitgerekt "hehhhh" dat wegzakt in een sis, 1,6 s.
+- Blasphlamous: brul uit drie stemmen tegelijk (eigen stem, octaaf eronder, tritonus erboven), harde ringmodulatie, zakt aan het eind diep weg; vlammen razen mee, 3,6 s.
+- Cosmodome: eerst piepen de Sputnots keurig samen in de maat (vier akkoordpiepjes), dan gaat hij rogue: tot 24 zenders, elk eigen tempo, versnellen, schuiven en stotteren over elkaar heen; het slot-"bie-oop?" trekt vals uit elkaar, 5,6 s.
+
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh
 

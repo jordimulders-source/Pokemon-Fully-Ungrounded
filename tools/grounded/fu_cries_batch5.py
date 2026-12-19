@@ -732,9 +732,192 @@ def scrapstack3():
 SOORTEN3 = [('globsnail', globsnail3), ('clionice', clionice3), ('cryomet', cryomet3),
             ('chiselcub', chiselcub3), ('mosaguar', mosaguar3), ('blobble', blobble3), ('scrapstack', scrapstack3)]
 
+# ================= Ronde 4 (Jordi over r3) =================
+# "Cryomet klinkt nu als een valse gillende keukenmeid, stap achteruit. Chiselcub is te licht, klinkt niet alsof iemand echt
+#  in steen aan het hakken is. Mosagaur klinkt meer als iemand die op een deur klopt dan echt het geklak van mozaieken.
+#  Globsnail heb je nog steeds niet het slijmerige slakkengekruip, clionice samen. Blobble zelfde probleem. Scrapstack mag
+#  klinken als een hoop roestig afval dat op een hoop gesmeten wordt"
+
+def slijmkorrels(L, dichtheid_pts, lo=180, hi=700, nat=1.0):
+    """Slijmerig gekruip als hoofdgeluid: een dichte stroom natte korrels (kleine bel-plopjes die omhoog glippen, kleverige
+    tikjes waar slijm loslaat) waarvan de dichtheid met het kruipen meegolft, plus een taaie, natte zuig-ruis eronder."""
+    n = int(L * SR); out = np.zeros(n)
+    d = curve(dichtheid_pts, n)
+    t = 0.0
+    while t < L - 0.03:
+        i = int(t * SR); m = int(rng.uniform(0.008, 0.025) * SR); f0 = rng.uniform(lo, hi)
+        tt = np.arange(m) / SR
+        g = np.sin(phase(curve([(0, f0), (1, f0 * rng.uniform(1.4, 2.6))], m))) * np.exp(-tt / (m / SR / 3)) * np.minimum(1, tt / 0.001)
+        place(out, rng.uniform(0.2, 1) * g, t)
+        if rng.uniform() < 0.3:
+            place(out, rng.uniform(0.1, 0.4) * burst(0.006, 600, 2500, 0.0015), t)
+        t += rng.exponential(1 / max(d[i], 1))
+    zuig_ = reso_stabiel(rng.normal(0, 1, n), 300 + 400 * d / (d.max() + 1e-9), q=6.0)
+    zuig_ = lowpass(zuig_, 1200) * (d / (d.max() + 1e-9))
+    return norm(norm(lowpass(out, 3500)) + 0.5 * nat * norm(zuig_))
+
+def golfpunten(golven, lo, hi, L):
+    """Dichtheid per kruipgolf: laag terwijl hij plakt, piek als hij losglipt."""
+    pts = []
+    for k in range(golven):
+        a = k / golven; b = (k + 1) / golven
+        pts += [(a, lo), (a + 0.65 * (b - a), lo * 1.5), (a + 0.8 * (b - a), hi), (b - 0.001, lo)]
+    return pts
+
+def globsnail4():
+    # het slijmerige slakkengekruip is nu het hoofdgeluid: drie trage kruipgolven van natte, kleverige korrels en taaie
+    # zuig; aan het eind een klein, kort slijmstemmetje omhoog; sneeuwvlokjes erboven
+    L = 1.3
+    out = leeg(1.6)
+    place(out, 1.0 * slijmkorrels(L, golfpunten(3, 25, 110, L)), 0.0)
+    f, v = eigen([(0, 600), (1, 820)], [(0, 0), (0.15, 1), (1, 0)], 0.25)
+    place(out, 0.45 * slijmstem(f, v, 1), 1.1)
+    laag = leeg(1.6); place(laag, vlokken(1.5, 16), 0.05)
+    return eind(norm(out) + 0.25 * norm(laag), echo_d=0.05, g=0.14)
+
+def clionice4():
+    # trekt het door: hetzelfde gekruip, maar het wordt zwemmen: vier golven, natter en voller, de slijmstem zwelt er
+    # aan het eind uit op; dan barst de bol en raast de storm vol vlokken
+    L = 1.5
+    out = leeg(2.3)
+    place(out, 1.0 * slijmkorrels(L, golfpunten(4, 30, 150, L), lo=150, hi=600, nat=1.3), 0.0)
+    for k in range(4):
+        place(out, 0.3 * zwemslag(0.16, (300, 650)), (k + 0.7) * L / 4)
+    f, v = eigen([(0, 450), (0.6, 700), (1, 560)], [(0, 0), (0.2, 1), (1, 0)], 0.45)
+    place(out, 0.45 * slijmstem(f, v, 2), 1.15)
+    place(out, 0.7 * barst(), 1.6)
+    place(out, 0.45 * binnenstorm(0.6), 1.63)
+    laag = leeg(2.3); place(laag, 0.6 * vlokken(1.5, 20), 0.0); place(laag, vlokken(0.6, 55, 2200, 3800), 1.6)
+    return eind(norm(out) + 0.3 * norm(laag), echo_d=0.07, g=0.18)
+
+def cryomet4():
+    # stap terug: r3 zonder de jammerstem (de "gillende keukenmeid"): komeet, enorme inslag + tweede ineenstorting,
+    # de grote ijs-piuw's (zoals r1/r2), ijsbrokken regenen lang neer, schotsen scheuren en kreunen
+    out = leeg(3.6)
+    place(out, 0.7 * komeet(0.8), 0.0)
+    place(out, 1.0 * inslag(1.4), 0.78)
+    place(out, 0.6 * inslag(0.9), 1.4)
+    place(out, 0.9 * barst(0.3), 0.78); place(out, 0.7 * barst(0.3), 1.4)
+    groot = ijszang(1.1, 2200, 160, 0.25, helder=0.4) + 0.6 * ijszang(1.1, 2200 / 1.414, 113, 0.25, helder=0.4)
+    place(out, 0.9 * ijsecho(norm(lowpass(np.tanh(1.8 * norm(groot)), 4500)), d=0.11, g=0.55, k=5), 0.85)
+    laag = leeg(3.6)
+    place(laag, puin(2.5, 40), 0.82)
+    place(laag, schotsen(2.7, 18), 0.8)
+    return eind(norm(out) + 0.5 * norm(laag), echo_d=0.12, g=0.28)
+
+def hakslag(f, zwaar=1.0):
+    """Echte hakslag in steen: zware hamer op de beitel (doffe dreun + korte stalen klank), steen die splijt (brede,
+    knerpende krak met veel laag), brokjes die wegspringen."""
+    L = 0.2; n = int(L * SR); t = np.arange(n) / SR
+    hamer = np.sin(phase(curve([(0, 260), (0.15, 140), (1, 110)], n))) * np.exp(-t / 0.035)
+    staal = klik(f, L=L, decay=0.012)
+    krak = norm(lowpass(rng.normal(0, 1, n), 3500)) * np.exp(-t / 0.025)
+    knerp = np.zeros(n)
+    for _ in range(12):
+        place(knerp, rng.uniform(0.3, 1) * burst(0.008, 500, 4000, 0.002), rng.uniform(0, 0.06))
+    x = 1.0 * zwaar * hamer + 0.35 * staal + 0.8 * krak + 0.6 * norm(knerp)
+    return norm(np.tanh(1.5 * norm(x)))
+
+def brokjes(L, dichtheid=30):
+    """Stukjes steen die wegspringen en neerkomen: getoonde steenklikjes (laag-midden) + gruis."""
+    out = leeg(L)
+    for _ in range(int(L * dichtheid)):
+        t0 = rng.uniform(0, L - 0.05)
+        place(out, rng.uniform(0.2, 0.8) * klik(rng.uniform(700, 1600), L=0.04, decay=0.006), t0)
+    return norm(out)
+
+def chiselcub4():
+    # iemand hakt echt in steen: zware hakslagen (hamer + splijtende steen + brokjes); tussen de slagen klinkt telkens een
+    # stuk van de stenen welpenstem (de cry die uit de steen gehakt wordt), lager en voller dan r3; gruis en brokjes na
+    L = 0.85
+    f, v = eigen([(0, 420), (0.25, 600), (0.45, 640), (1, 380)], [(0, 0.8), (0.4, 1), (1, 0.6)], L)
+    x = steenstem(f) * v
+    out = leeg(1.3)
+    grenzen = [0.0, 0.16, 0.3, 0.43, 0.55, 0.67, 0.78, 0.85]
+    for i_, (a, b) in enumerate(zip(grenzen[:-1], grenzen[1:])):
+        i, j = int(a * SR), int(b * SR); m = j - i; tt = np.arange(m) / SR
+        stuk = x[i:j] * np.exp(-tt / 0.07) * np.minimum(1, tt / 0.003)
+        place(out, 0.7 * stuk, a + 0.06)
+        place(out, (1.0 if i_ % 2 == 0 else 0.8) * hakslag(rng.uniform(1800, 2300)), a + 0.05)
+    laag = leeg(1.3); place(laag, brokjes(1.1, 28), 0.08)
+    for _ in range(14):
+        place(laag, rng.uniform(0.2, 0.6) * burst(0.015, 800, 4000, 0.004), rng.uniform(0.9, 1.25))
+    return eind(norm(out) + 0.3 * norm(laag), echo_d=0.05, g=0.14)
+
+def tesserae(L=0.1, aantal=12):
+    """Mozaïekstukjes (kleine geglazuurde steentjes) die tegen elkaar klakken: een vlaag piepkleine, heldere, droge
+    tikjes (2-4,5 kHz, korte glazige naklank) die over elkaar heen ratelen, geen dreun."""
+    out = leeg(L + 0.03)
+    for _ in range(aantal):
+        m = int(0.012 * SR); tt = np.arange(m) / SR; f = rng.uniform(2000, 4500)
+        k_ = (np.sin(2 * np.pi * f * tt) + 0.4 * np.sin(2 * np.pi * f * 1.3 * tt)) * np.exp(-tt / 0.0025)
+        place(out, rng.uniform(0.3, 1) * (k_ + 0.3 * burst(0.012, 2500, 5500, 0.0015)), rng.uniform(0, L) ** 1.0)
+    return norm(out)
+
+def mosaguar4():
+    # loopt: bij elke stap ratelt het mozaïek op zijn lijf (vlaag kleine klakkende steentjes, zachte poot eronder, geen
+    # klop meer); halverwege de raspende brul (r3), het mozaïek ratelt de hele brul mee; loopt door
+    out = leeg(2.5)
+    stappen = [0.0, 0.22, 0.47, 0.69, 1.6, 1.82, 2.07]
+    for k, t0 in enumerate(stappen):
+        place(out, 0.15 * pootstap(), t0)
+        place(out, (0.7 if k % 2 else 0.85) * tesserae(0.12, 14), t0 + 0.01)
+    f, v = eigen([(0, 420), (0.1, 620), (0.25, 360), (1, 230)], [(0, 0), (0.06, 1), (0.7, 0.85), (1, 0)], 0.8)
+    n = len(f)
+    x = stem(f * (1 + 0.04 * norm(lowpass(rng.normal(0, 1, n), 35))), kantel=0.9)
+    rasp = 0.55 + 0.45 * norm(lowpass(rng.normal(0, 1, n), 70))
+    x = reso_stabiel(x * rasp, curve([(0, 900), (0.3, 1300), (1, 600)], n), q=2.0) + 0.5 * lowpass(x * rasp, 500)
+    place(out, 0.9 * norm(np.tanh(2.0 * norm(x))) * v, 0.78)
+    for i in range(8):
+        place(out, 0.4 * tesserae(0.1, 10), 0.78 + i * 0.1)
+    return eind(norm(out), echo_d=0.05, g=0.14)
+
+def blobble4():
+    # ultieme pudding-landing, nu met het natte plakkerige geluid als hoofdzaak: fluit omlaag, SPLETS, en dan blijft hij
+    # nat en kleverig nadrillen en loszuigen (dichte stroom natte korrels die in golven meedrilt, sjlops); de chagrijnige
+    # drilstem eronder
+    out = leeg(2.7)
+    place(out, 0.3 * valfluit(), 0.0)
+    place(out, 1.0 * splets(0.8), 0.45)
+    L = 1.7
+    pts = [(0, 160), (0.1, 60)] + [(0.1 + 0.9 * k / 7, 60 + 80 * (k % 2)) for k in range(8)] + [(1, 15)]
+    place(out, 1.0 * slijmkorrels(L, pts, lo=120, hi=450, nat=1.5), 0.5)
+    place(out, 0.55 * drilstem(1.2), 0.75)
+    for t0, f0 in ((1.1, 200), (1.5, 170), (1.9, 140), (2.25, 120)):
+        place(out, 0.5 * zuig(0.13, f0), t0)
+    laag = leeg(2.7); place(laag, spetters(1.6, 50), 0.47)
+    return eind(norm(out) + 0.35 * norm(laag), echo_d=0.08, g=0.18)
+
+def metaalklang(f, L=0.6):
+    """Stuk roestig ijzer dat klettert: inharmonische metaalklank (plaat/buis), dof door roest (hoge tonen sterven snel)."""
+    n = int(L * SR); t = np.arange(n) / SR; x = np.zeros(n)
+    for r, a, d in ((1, 1, 0.25), (2.32, 0.7, 0.12), (4.25, 0.45, 0.06), (6.63, 0.3, 0.03)):
+        if f * r < 6000:
+            x += a * np.sin(2 * np.pi * f * r * t + rng.uniform(0, 6)) * np.exp(-t / d)
+    return norm(x + 0.6 * burst(L, 400, 4000, 0.01))
+
+def scrapstack4():
+    # een hoop roestig afval wordt op een hoop gesmeten: grote klap, dan tuimelend schroot (platen, buizen, bouten)
+    # dat klettert en rammelt en tot stilstand komt, roestig geschraap; als slot het zwakke roestkrasje van de hoop zelf
+    out = leeg(1.9)
+    place(out, 1.0 * norm(np.tanh(2 * norm(inslag(0.6)))) * 0.6, 0.0)
+    for _ in range(22):
+        t0 = 1.1 * rng.uniform(0, 1) ** 1.7
+        place(out, rng.uniform(0.3, 1) * metaalklang(rng.uniform(180, 900), rng.uniform(0.3, 0.6)), t0)
+    place(out, 0.5 * schroot(1.2, 40), 0.05)
+    n = int(0.5 * SR)
+    schraap = reso_stabiel(rng.normal(0, 1, n), curve([(0, 1800), (1, 900)], n), q=5) * env([(0, 0), (0.2, 1), (1, 0)], n)
+    place(out, 0.35 * norm(schraap), 0.5)
+    f, v = eigen([(0, 300), (0.4, 380), (1, 220)], [(0, 0), (0.1, 1), (1, 0)], 0.4)
+    place(out, 0.5 * roestkraak(f, v), 1.35)
+    return eind(norm(out), echo_d=0.06, g=0.18)
+
+SOORTEN4 = [('globsnail', globsnail4), ('clionice', clionice4), ('cryomet', cryomet4),
+            ('chiselcub', chiselcub4), ('mosaguar', mosaguar4), ('blobble', blobble4), ('scrapstack', scrapstack4)]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3}.get(outdir.rstrip('/')[-2:], SOORTEN):
+    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4}.get(outdir.rstrip('/')[-2:], SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         # controle: geen piek die het hele bestand domineert (les reso_stabiel), zwaartepunt

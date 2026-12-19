@@ -685,9 +685,90 @@ def rowmate3():
 
 SOORTEN3 = [('wagogogon', wagogogon3), ('hexpress', hexpress3), ('axolaunch', axolaunch3), ('pyrowyrm', pyrowyrm3), ('rowmate', rowmate3)]
 
+# ======================= ronde 4 =======================
+# Jordi over r3: "Vuurwerk duo is af. Rowmate hoor je nu de eerste poging niet meer in, die was goed, maar moest
+# gecombineerd worden met roeien door een stroom heen. Wagogogon en Hexpress wil ik dat je even stopt en mij eerst gaat
+# laten horen wat je denkt dat roestige wielen die driften over een roestig spoor heen klinken"
+
+def rowmate4():
+    # r1 blijft zoals hij was en staat voorop; eronder de stroming (zachter dan r2) en de zuigende sleep van de peddel
+    # door het zware water bij elke slag
+    x = rowmate()
+    n = len(x)
+    onder = np.zeros(n)
+    place(onder, stroming(n / SR), 0.0)
+    for t0 in (0.0, 0.26):
+        m = int(0.4 * SR)
+        sl = norm(reso_stabiel(rng.normal(0, 1, m), curve([(0, 350), (0.5, 800), (1, 280)], m), q=2)) * env([(0, 0), (0.3, 1), (1, 0)], m)
+        place(onder, 0.8 * sl, t0 + 0.05)
+    return 0.8 * eind(x + 0.25 * norm(onder), echo_d=0.08, g=0.2)
+
+# --- Geluidsproef (geen cry): roestige wielen die driften over een roestig spoor ---
+def proef_a():
+    """A: de wielflens-gil (tram in een krappe bocht): een paar vaste hoge tonen die verspringen, fladderen, met
+    roestgrind eronder. Even rollen, dan 1,2 s driften, dan weer rollen."""
+    out = leeg(1.9)
+    for t0 in tijden(0.35, 14, 16):
+        place(out, 0.6 * roestklonk(rng.uniform(260, 320)), t0)
+    place(out, 0.3 * rolrommel(1.9), 0.0)
+    place(out, 1.0 * drift(1.2, (1900, 2850, 3700), schuif=1.0, roest=0.8), 0.35)
+    for t0 in tijden(0.35, 16, 14):
+        place(out, 0.6 * roestklonk(rng.uniform(260, 320)), 1.55 + t0)
+    return eind(out, echo_d=0.06, g=0.15)
+
+def schuur(L, pts, korrel=0.7):
+    """IJzer dat dwars over ijzer schuift: schurende ruis door twee meebewegende banden, ruw en schokkerig, met vonken."""
+    n = int(L * SR)
+    f = curve(pts, n)
+    x = norm(reso_stabiel(rng.normal(0, 1, n), f, q=3.0)) + 0.6 * norm(reso_stabiel(rng.normal(0, 1, n), f * 1.9, q=4.0))
+    x = x * (0.45 + 0.55 * np.abs(norm(lowpass(rng.normal(0, 1, n), 90))))
+    x = norm(x) + korrel * 0.5 * knetter(L, 160, 2500, 5500)
+    return norm(lowpass(x, 5500)) * env([(0, 0), (0.05, 1), (0.85, 0.9), (1, 0)], n)
+
+def proef_b():
+    """B: schuren/slippen: geen toon, maar roestig ijzer dat dwars over het spoor schraapt (zoals een slippend blok),
+    met vonkjes; de schuurtoon zakt terwijl de wagon vaart verliest."""
+    out = leeg(1.9)
+    for t0 in tijden(0.35, 14, 16):
+        place(out, 0.6 * roestklonk(rng.uniform(260, 320)), t0)
+    place(out, 0.3 * rolrommel(1.9), 0.0)
+    place(out, 1.0 * schuur(1.2, [(0, 1900), (0.3, 2200), (1, 1300)]), 0.35)
+    for t0 in tijden(0.35, 16, 14):
+        place(out, 0.6 * roestklonk(rng.uniform(260, 320)), 1.55 + t0)
+    return eind(out, echo_d=0.06, g=0.15)
+
+def proef_c():
+    """C: piepende, krakende roestige assen tijdens het driften: lage stick-slip-knars (piepende deur) die versnelt,
+    met een lichte flens-gil erboven."""
+    out = leeg(1.9)
+    for t0 in tijden(0.35, 14, 16):
+        place(out, 0.6 * roestklonk(rng.uniform(260, 320)), t0)
+    place(out, 0.3 * rolrommel(1.9), 0.0)
+    place(out, 1.0 * knars(1.2, [(0, 45), (0.5, 120), (1, 70)], reso=(500, 1200, 2400)), 0.35)
+    place(out, 0.35 * drift(1.2, (2300, 3300), schuif=0.6, roest=0.3), 0.35)
+    for t0 in tijden(0.35, 16, 14):
+        place(out, 0.6 * roestklonk(rng.uniform(260, 320)), 1.55 + t0)
+    return eind(out, echo_d=0.06, g=0.15)
+
+def proef_d():
+    """D: alles samen: schuren (B) met de flens-gil (A) erbovenuit en de krakende assen (C) eronder."""
+    out = leeg(1.9)
+    for t0 in tijden(0.35, 14, 16):
+        place(out, 0.6 * roestklonk(rng.uniform(260, 320)), t0)
+    place(out, 0.3 * rolrommel(1.9), 0.0)
+    place(out, 0.7 * schuur(1.2, [(0, 1900), (0.3, 2200), (1, 1300)], korrel=0.5), 0.35)
+    place(out, 0.8 * drift(1.2, (1900, 2850, 3700), schuif=1.0, roest=0.4), 0.35)
+    place(out, 0.5 * knars(1.2, [(0, 45), (0.5, 120), (1, 70)], reso=(500, 1200, 2400)), 0.35)
+    for t0 in tijden(0.35, 16, 14):
+        place(out, 0.6 * roestklonk(rng.uniform(260, 320)), 1.55 + t0)
+    return eind(out, echo_d=0.06, g=0.15)
+
+SOORTEN4 = [('rowmate', rowmate4)]
+PROEF = [('drift_a_flensgil', proef_a), ('drift_b_schuren', proef_b), ('drift_c_krakende_assen', proef_c), ('drift_d_alles', proef_d)]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3}.get(outdir.rstrip('/')[-2:], SOORTEN):
+    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4}.get(outdir.rstrip('/')[-2:], PROEF if 'proef' in outdir else SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         e = np.convolve(x ** 2, np.ones(int(0.02 * SR)), 'valid')
@@ -695,4 +776,4 @@ def main(outdir):
         print(f'{naam}: {len(x) / SR:.2f} s, piek/gem {e.max() / e.mean():.1f}, zwaartepunt {int((X * fr).sum() / X.sum())} Hz')
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch6/r3')
+    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch6/r4')

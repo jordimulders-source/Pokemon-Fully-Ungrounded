@@ -5484,3 +5484,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1207] - Cries batch 3 goedgekeurd (19 dec)
 - Jordi: "zet batch 3 naar af". Eindversies in `docs/concept/cries/batch3/af/`: Hummlet, Soulibri, Pupoodle, Lanymph, Bootoo (r2), Purrpillar (r3), Picapau, Picaraio (r4). Nog niet in de ROM.
+
+### [v0.0.1210] - Cries batch 6, ronde 1: Wagogogon t/m Rowmate (19 dec)
+- Jordi: "ga verder met de volgende batch cries, startend bij wagogogon" (snelheid van de geest uit de cry: Wagogogon een roestige kar die te snel gaat met een kinderlijk lachende geest, Hexpress hels en gevaarlijk, het gaat fout, ghouls erbij). Negen soorten (Mate-lijn heel): Wagogogon, Hexpress, Pitaling, Pitaleap, Pitarex, Axolaunch, Pyrowyrm, Sipmate, Rowmate. Script `tools/grounded/fu_cries_batch6.py`, wav's in `docs/concept/cries/batch6/r1/`, uitleg per soort in `docs/concept/cries/README.md`. Luisterpagina https://claude.ai/artifact/1GaMdsd3NtjyP9rWCcnCVi. Niet beluisterd, nog niet in de ROM.

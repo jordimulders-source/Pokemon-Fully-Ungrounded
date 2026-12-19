@@ -2,7 +2,7 @@
 """Luisterpagina voor een ronde cries: één HTML met frontsprite (uit NAMEN.md) + wav, alles ingebed.
 
 Gebruik: python3 tools/grounded/fu_cries_pagina.py <uit.html> <titel> <intro> <groep>...
-  groep = "Kop|kleur|uitleg|wavmap|Naam=tekst||Naam=tekst"
+  groep = "Kop|kleur|uitleg|wavmap|Naam=tekst||Naam@bestand=tekst" (@bestand voor varianten)
 De sprite wordt in NAMEN.md opgezocht op naam (kolom 1, aanhalingstekens genegeerd); van een sprite van 64x128 de bovenste helft.
 """
 import sys, os, re, io, base64, html
@@ -35,9 +35,11 @@ def main(uit, titel, intro, *groepen):
         kaarten = []
         for item in items.split('||'):
             naam, tekst = item.split('=', 1)
-            wav = base64.b64encode(open(os.path.join(wavmap, naam.lower() + '.wav'), 'rb').read()).decode()
-            kaarten.append(f'<button class="c" data-a="{naam}"><img src="data:image/png;base64,{png64(sp[naam])}" alt="{naam}">'
-                           f'<b>{naam}</b><span>{html.escape(tekst)}</span><audio id="{naam}" src="data:audio/wav;base64,{wav}"></audio></button>')
+            naam, _, bestand = naam.partition('@')            # "Ledinaut@ledinaut_a" = variant: sprite van Ledinaut, wav ledinaut_a
+            bestand = bestand or naam.lower()
+            wav = base64.b64encode(open(os.path.join(wavmap, bestand + '.wav'), 'rb').read()).decode()
+            kaarten.append(f'<button class="c" data-a="{bestand}"><img src="data:image/png;base64,{png64(sp[naam])}" alt="{naam}">'
+                           f'<b>{naam}{(' ' + bestand.split('_')[-1].upper()) if '_' in bestand else ''}</b><span>{html.escape(tekst)}</span><audio id="{bestand}" src="data:audio/wav;base64,{wav}"></audio></button>')
         delen.append(f'<section style="--t:{kleur}"><h2>{html.escape(kop)}</h2><p>{html.escape(uitleg)}</p><div class="g">{"".join(kaarten)}</div></section>')
     pagina = f'''<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(titel)}</title>
 <meta name="claude:search" content="Luisterpagina met cries voor Pokémon van een fangame. Tik op een kaart met de sprite om de cry af te spelen.">

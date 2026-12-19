@@ -5423,3 +5423,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1189] - Cries legendaries, ronde 2: Yakuray en Mamallpa (19 dec)
 - Jordi: "yakuray mag meer hissend nog, en dan dubbel, dat je echt duidelijk hoort dat die twee koppen heeft, vind m wat zwakjes, mamallpa is wel grappig want klinkt bijna als een soort console start up, maar mag nog iets meer almighty klinken". `docs/concept/cries/legendaries/r2/`: Yakuray twee koppen na elkaar en dan samen, elk met eigen sis; Mamallpa inslag + koperakkoord + diepe tempelklokken. Details in `docs/concept/cries/README.md`.
+
+### [v0.0.1190] - Cries batch 3, ronde 1 (19 dec)
+- Jordi: "tijd voor de volgende batch cries". Volgende acht in NAMEN.md na batch 2: Hummlet, Soulibri, Picapau, Picaraio, Pupoodle, Purrpillar, Lanymph, Bootoo in `docs/concept/cries/batch3/r1/` (script `tools/grounded/fu_cries_batch3.py`; elk een eigen klankbron en eigen ritme; beschrijving in `docs/concept/cries/README.md`). Nieuw: bandbegrensde oscillatoren tegen teruggevouwen gesis (les in `docs/lessen/CRIES.md`). Luisterpagina: https://claude.ai/artifact/RfQd5MsFYE5HD1E6wXwuCc. Nog niet in de ROM.

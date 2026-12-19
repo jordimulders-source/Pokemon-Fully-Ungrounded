@@ -92,6 +92,19 @@ Ronde 5 (`batch2/r5/`, alleen Cuyby, 0,5 s): de echte cavia-"wheek" nagedaan: be
 
 **Goedgekeurd (Jordi, 19 dec: "goed zo, zet batch 2 naar af"): `batch2/af/`** = Cuyby r5, Cuychu r3, Kiskiddo/Tillegs/Harvestilt r1, Princadee/Sunperor/Zapacha r2. Nog niet in de ROM (stappen onder de Gnome-lijn).
 
+## Batch 3 (`batch3/`, 19 dec): Hummlet, Soulibri, Picapau, Picaraio, Pupoodle, Purrpillar, Lanymph, Bootoo
+Jordi: "tijd voor de volgende batch cries". Volgende acht in NAMEN.md na batch 2 (de legendaries lopen in een ander gesprek). Script `tools/grounded/fu_cries_batch3.py` (aanpak van de goedgekeurde batches; nieuw: bandbegrensde zaag/blokgolf `bl_saw()`/`bl_sq()`, zie `docs/lessen/CRIES.md`). Luisterpagina: https://claude.ai/artifact/RfQd5MsFYE5HD1E6wXwuCc
+
+Ronde 1 (`batch3/r1/`, voorstel Claude, niet beluisterd, alleen spectrogram); elk een eigen ritme:
+- Hummlet: kolibrievleugelzoem (de "hum") zwelt aan, dan een struikelend "tsi-tsi-tsi-tsip" dat zakt, 0,85 s.
+- Soulibri: krakerig kolibriegekwetter, dan één ijle spookfluit die golvend omlaag zweeft; vleugelzoem blijft eronder hangen (zweeft stil), 1,7 s.
+- Picapau: versnellende roffel op hout met vonkjes, dan één schelle nasale "kie-EW!" die omhoog knikt, 1,2 s.
+- Picaraio: lachende spechtroep "kie-ke-ke-ke-ke" die steeds lager tuimelt, donderslag als slot, trage roffel erachter, 1,8 s.
+- Pupoodle: één schel poedelpup-"yip!", dan een klein jankend piepje dat wiebelend wegzakt; knabbelende rups erachter, 0,8 s.
+- Purrpillar: doorlopend kattenspinnen (laag, mysterieus) dat eindigt in een rollend vraagtrilletje "brrrp?" omhoog; pluisgeritsel en een paar zachte feeënbelletjes, 1,4 s.
+- Lanymph: zacht motgefladder zwelt aan uit het niets, daaruit één lange ijle poedelhuil die stijgt en weer zakt; feeënstof, 2,1 s.
+- Bootoo: plotseling één harde, rauwe potoo-brul "BWAAARR" die zakt (de echte roep van de great potoo is berucht eng), ijle dalende spookfluit erachteraan, 2,0 s.
+
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh
 

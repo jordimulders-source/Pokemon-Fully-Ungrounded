@@ -30,6 +30,7 @@ Bron en voorbeeld: Gnome-lijn (18 dec), `docs/concept/cries/README.md` (alle ron
 ## Werkwijze
 - **`reso()` (Chamberlin-filter in `fu_cries_starters.py`) ontploft bij hoge frequentie + lage q** (bijv. 4,5 kHz bij q 1,5): na normaliseren blijft er bijna stilte over. Gebruik `reso_stabiel()` boven ±3 kHz; controleer elke cry op een piek die het hele bestand domineert (energie in 20 ms).
 - **Bitcrush (sample-and-hold) vouwt over het hele spectrum:** legendaries r1 (Regi-bliepjes) werd volle-band-gruis op het spectrogram; crush ≤ 4 en daarna lowpass ±3,5 kHz. Ook boventonen boven 6,7 kHz (Nyquist bij 13379 Hz) vouwen terug: let op `bel()` (2,76× boventoon).
+- **Kale zaag/blokgolf vouwt terug** (batch 3, 19 dec): `saw()`/`np.sign()` op een hoge toon (spechtroep, pup-yip) gaf zigzaglijnen door het hele spectrogram (vals gesis); FM met index > 1 boven ±3 kHz ook. Gebruik `bl_saw()`/`bl_sq()` uit `fu_cries_batch3.py` (alleen boventonen < 6 kHz) en een lowpass ±4,5 kHz na `tanh`.
 - Ik kan niet luisteren: controleer met een spectrogram (PIL, geen matplotlib/scipy in de container) op overmatige ruis of scherpte; zeg Jordi eerlijk dat het niet beluisterd is.
 - **Altijd ook in de chat (Jordi, 19 dec: "zet ze hier in de chat, en doe in de instructies vermelden dat dit voortaan altijd moet"):** elke ronde de wav's met SendUserFile in het chatbericht, naast de luisterpagina.
 - Luisterpagina: `tools/grounded/fu_cries_pagina.py` (sprite uit NAMEN.md + wav, alles ingebed; zie docstring), publiceren met publish_files.

@@ -219,6 +219,8 @@ Ronde 2 (`batch5/r2/`, Gumfish = r1 erbij gekopieerd):
 - Mosaguar: loopt in viertakt; elke stap een zware poot + trosje droog klakkende mozaïekstukjes (geen naklank); halverwege de raspende zaagroep eroverheen; geen steentjes-getinkel of edelsteen meer, 2,5 s.
 - Blobble: valt (zwiep), landt als een enorme natte SPLETS, spetters vliegen rond en kletsen neer, drilt na, dan chagrijnig blubberend gemopper dat inzakt, 2,6 s.
 
+Jordi over r2: "allemaal precies dezelfde kritieken, niks beter". Niet opnieuw gegokt: Claude vraagt per soort een referentie (bestaande cry of echt geluid) om te meten.
+
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh
 
@@ -337,6 +339,10 @@ Jordi over r6 (letterlijk): "ledinaut moet niet zo orkestraal, moet meer heroisc
 Ronde 7 (`evos/r7/`, `tools/grounded/fu_cries_evos7.py`):
 - Krickestro: r6, maar de noten van Kricketune op zijn eigen tempo (niet meer x1,3); whoop en slot als r6. 3,9 s.
 - Ledinaut: geen orkest; heldenroep in D (opmaat A4-A4, sprong naar D5, F#5, lange A5 met vibrato), powerakkoorden, kick + snare, bekken, kosmische staart (raket + glans). Drie varianten: A synth-koper (3,1 s), B elektrische gitaar uit de game met powerchords (3,1 s), C als A met vooraf een kort Ledian-tjirpje (3,5 s).
+
+Jordi over r7 (letterlijk): "Krickestro goed, Ledinaut variant met de gitaar".
+
+**Alle veertien af (`evos/af/`, 19 dec):** Krickestro (r7) en Ledinaut (r7-B, gitaar) erbij. Nog niet in de ROM (stappen onder de Gnome-lijn).
 
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"

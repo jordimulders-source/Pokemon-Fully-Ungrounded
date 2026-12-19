@@ -5527,3 +5527,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1219] - Cries batch 5, ronde 4 (19 dec)
 - Jordi over r3: Cryomet "valse gillende keukenmeid, stap achteruit", Chiselcub te licht (echt in steen hakken), Mosaguar klinkt als kloppen op een deur, Globsnail/Clionice en Blobble nog steeds geen slijmerig gekruip, Scrapstack "een hoop roestig afval dat op een hoop gesmeten wordt". Ronde 4 in `docs/concept/cries/batch5/r4/` (Gumfish r1), `fu_cries_batch5.py`; details in `docs/concept/cries/README.md`. Luisterpagina bijgewerkt. Niet beluisterd; nog niet in de ROM.
+
+### [v0.0.1220] - Cries batch 6: vuurwerk af, Rowmate r4, geluidsproef roestig driften (19 dec)
+- Jordi: "Vuurwerk duo is af" → Axolaunch, Pyrowyrm (r3) in `docs/concept/cries/batch6/af/`. Rowmate r4 = r1 voorop met stroming en sleep eronder. Wagogogon/Hexpress gestopt; eerst een geluidsproef "roestige wielen die driften over een roestig spoor" in `batch6/drift_proef/` (A flens-gil, B schuren, C krakende assen, D alles). Niet beluisterd.
+
+### [v0.0.1221] - Cries regionaal: Salticonda af, ronde 2 voor de rest (19 dec)
+- Jordi over r1 (letterlijk in `docs/concept/cries/README.md`): Salticonda goed → `docs/concept/cries/regionaal/af/`.
+- Ronde 2 (`docs/concept/cries/regionaal/r2/`, `fu_cries_regionaal.py`): Dustly-lijn opnieuw als hemellichamen (klankwolken, whistlers, radio-uitbarstingen, ruimtegalm; Gengas met buisklokken); Harpiary een octaaf lager; Mr. Prime als correcte heer (tik, "ahum", keurige cadans op hobo en strijkers); DJ Rotom een volle live mix met veel meer scratches en een 808-bas. Luisterpagina bijgewerkt, les in `docs/lessen/CRIES.md`. Niet beluisterd, nog niet in de ROM.

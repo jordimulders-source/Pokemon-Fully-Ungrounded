@@ -341,12 +341,242 @@ def salticonda():
     place(out, 0.8 * np.sin(2 * np.pi * np.cumsum(60 * (1 + 1.5 * np.exp(-t / 0.015))) / SR) * np.exp(-t / 0.07), 1.96)
     return eind(out, echo_d=0.09, g=0.22)
 
+# =================== Ronde 2 ===================
+# Jordi over r1: "dustly lijn echt vreselijk, klinken helemaal niet zoals de pokemon eruit zien, het zijn een soort
+# hemellichamen he. Harpiary veel te hoog in alles, mr prime moet veel meer gentlemanly en correct klinken, dj rotom ok
+# idee, maar mag veel meer scratches, remix achtig, alsof die actief een hele vette mix van de cry aan het maken is.
+# Salticonda goed".
+
+def ruimtegalm(x, d=0.13, g=0.45, k=5):
+    """Ruimte: lange, wijde galm (veel echo's die steeds donkerder worden) = de leegte om een hemellichaam."""
+    out = np.concatenate([x, np.zeros(int(d * k * SR))])
+    for j in range(1, k + 1):
+        o = int(d * j * SR); out[o:o + len(x)] += (g ** j) * lowpass(x, max(900, 4000 - 550 * j))
+    return out
+
+def slot(x):
+    x = norm(x); f = int(0.03 * SR); x[-f:] *= np.linspace(1, 0, f)
+    return norm(lowpass(x, 6000)) * 0.97
+
+def nevel(L, fs, pts=((0, 0), (0.3, 1), (0.8, 0.9), (1, 0)), zweef=0.004):
+    """Hemellichaam: wijde, zwevende klankwolk; elke toon drie licht ontstemde lagen met trage zweving (geen stem)."""
+    n = int(L * SR); t = np.arange(n) / SR
+    x = np.zeros(n)
+    for j, f in enumerate(fs):
+        fr = curve(f, n) if not np.isscalar(f) else np.full(n, float(f))
+        for d in (1 - zweef, 1.0, 1 + zweef):
+            ph = phase(fr * d) + rng.uniform(0, 6.28)
+            x += (np.sin(ph) + 0.3 * np.sin(2 * ph) + 0.12 * np.sin(3 * ph)) / (1 + 0.4 * j)
+    return norm(x) * env(list(pts), n)
+
+def fluiter(L, f0, f1, luid=1.0):
+    """'Whistler' (echt ruimtegeluid uit de magnetosfeer): een zuivere fluittoon die snel en dan traag omlaag glijdt."""
+    n = int(L * SR); t = np.arange(n) / SR
+    f = f1 + (f0 - f1) * np.exp(-t / (L / 3))
+    return luid * np.sin(phase(f)) * env([(0, 0), (0.03, 1), (0.6, 0.6), (1, 0)], n)
+
+def koortjirp(L, f0, f1):
+    """'Chorus'-golf (ook echt ruimtegeluid): korte stijgende tjirp, als een vogeltje in de ruimte."""
+    n = int(L * SR)
+    f = curve([(0, f0), (1, f1)], n)
+    return np.sin(phase(f)) * env([(0, 0), (0.2, 1), (1, 0)], n)
+
+def gloed(L, f, aantal=10):
+    """Gloeiend gas: fonkelende hoge glinstering (belletjes onder 2,1 kHz grondtoon, zie bel())."""
+    return fonkels(L, aantal, f * 0.8, f)
+
+def dustly2():
+    # Bok-globule: een donkere stofwolk die langzaam samentrekt. Een zachte, wijde klankwolk die aanzwelt en een
+    # halve toon stijgt (samentrekken), roze gas glinstert, twee kleine ruimte-tjirpjes omhoog als Gastly's tonen
+    # aan het eind; lange ruimtegalm.
+    L = 1.3
+    out = leeg(L)
+    place(out, nevel(1.2, [[(0, 196), (1, 208)], [(0, 294), (1, 311)], [(0, 392), (1, 415)]],
+                     ((0, 0), (0.45, 1), (0.8, 0.8), (1, 0))), 0.0)
+    place(out, 0.3 * gloed(1.0, 2000, 8), 0.15)
+    place(out, 0.55 * koortjirp(0.14, 700, 1100), 0.78)
+    place(out, 0.65 * koortjirp(0.2, 850, 1500), 0.95)
+    return slot(ruimtegalm(out, 0.12, 0.4, 4))
+
+def straal(L, pts, luid_pts):
+    """Herbig-Haro-jet als lichtstraal: heldere, brede toon die omhoog schiet (drie lagen in kwinten) met een ruisrand."""
+    n = int(L * SR)
+    f = curve(pts, n); x = np.zeros(n)
+    for r, a in ((1, 1), (1.5, 0.6), (2, 0.4)):
+        for d in (0.995, 1.005):
+            x += a * np.sin(phase(f * r * d))
+    x = norm(x) + 0.25 * norm(reso_stabiel(ruis(n), f * 2, q=4))
+    return norm(x) * env(luid_pts, n)
+
+def hauntflare2():
+    # protoster: de kern zwelt op als een diepe, kloppende klankwolk (Haunters lage hoogte), ontbrandt (een
+    # whistler-flits), twee lichtstralen schieten eruit (de tweede hoger), dan een stijgende gloed naar Haunters
+    # eindhoogte (550-650 Hz); lange ruimtegalm.
+    L = 1.8
+    out = leeg(L)
+    n = int(1.6 * SR); t = np.arange(n) / SR
+    kern = nevel(1.6, [[(0, 98), (1, 110)], [(0, 147), (1, 165)], [(0, 196), (1, 220)]], ((0, 0), (0.25, 1), (0.85, 0.9), (1, 0)))
+    place(out, 0.85 * kern * (0.6 + 0.4 * np.sin(2 * np.pi * 5 * t) ** 2), 0.0)
+    place(out, 0.6 * fluiter(0.35, 3200, 900), 0.3)
+    place(out, 0.8 * straal(0.4, [(0, 300), (1, 700)], [(0, 0), (0.15, 1), (0.7, 0.7), (1, 0)]), 0.42)
+    place(out, 0.9 * straal(0.45, [(0, 360), (1, 880)], [(0, 0), (0.15, 1), (0.7, 0.7), (1, 0)]), 0.82)
+    place(out, 0.8 * nevel(0.6, [[(0, 440), (1, 587)], [(0, 660), (1, 880)]], ((0, 0), (0.3, 1), (1, 0))), 1.15)
+    place(out, 0.3 * gloed(1.2, 2100, 10), 0.5)
+    return slot(ruimtegalm(out, 0.14, 0.45, 5))
+
+def radiostoot(L, f0, f1):
+    """Radio-uitbarsting (zoals Jupiter, ook bruine dwergen): snelle, schorre dalende zwiep van een getoonde ruisband."""
+    n = int(L * SR)
+    f = curve([(0, f0), (1, f1)], n)
+    x = norm(reso_stabiel(ruis(n), f, q=18)) + 0.5 * np.sin(phase(f))
+    return norm(x) * env([(0, 0), (0.1, 1), (1, 0)], n)
+
+def gengas2():
+    # bruine dwerg: een enorm, traag draaiend hemellichaam. Diepe, wijde klankwolk met banden die zweven (rotatie),
+    # Gengars lachfiguur (mid-laag-HOOG-laag-hoog) als zware, ronde planeetklokken (buisklok + koor uit de game
+    # laag gespeeld), radio-uitbarstingen van de aurora erdoor; lange ruimtegalm.
+    L = 2.3
+    out = leeg(L)
+    n = int(2.2 * SR); t = np.arange(n) / SR
+    band = nevel(2.2, [55, 82.4, 110, 165], ((0, 0), (0.15, 1), (0.85, 0.9), (1, 0)), zweef=0.008)
+    place(out, 0.8 * band * (0.7 + 0.3 * np.sin(2 * np.pi * 0.9 * t)), 0.0)
+    noten = ((0.10, 349.2, 0.25), (0.38, 261.6, 0.3), (0.72, 523.3, 0.25), (1.0, 293.7, 0.3), (1.35, 466.2, 0.6))
+    kl = leeg(L)
+    for t0, f, d in noten:
+        place(kl, speel('buisklok', f, d, a=0.002, r=0.6), t0)
+        place(kl, 0.6 * speel('strijkers', f / 2, d, a=0.04, r=0.3), t0)
+    place(out, 0.9 * norm(kl), 0.0)
+    for t0, f0, f1 in ((0.55, 2400, 900), (1.2, 2800, 1100), (1.7, 2200, 700)):
+        place(out, 0.3 * radiostoot(0.25, f0, f1), t0)
+    return slot(ruimtegalm(out, 0.16, 0.45, 5))
+
+def harpiary2():
+    # zelfde opbouw als r1 ("SJING", lange kreet, vleugelslagen), maar alles een octaaf lager: een zware roofvogel.
+    # Lagere, dikkere kreet met meer rasp, stalen klauwen als lage zware klank.
+    L = 2.1
+    out = leeg(L)
+    n = int(0.45 * SR); t = np.arange(n) / SR
+    s = norm(reso_stabiel(ruis(n), curve([(0, 700), (0.25, 2000), (1, 1800)], n), q=6)) * np.exp(-t / 0.07)
+    m = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t / d) for f, a, d in ((520, 1, 0.3), (520 * 2.32, 0.5, 0.18), (520 * 3.9, 0.25, 0.1)))
+    place(out, 0.8 * norm(0.7 * s + m), 0.0)
+    place(out, 1.0 * harpijkreet(0.3, [(0, 600), (1, 720)], rasp=0.35), 0.12)
+    place(out, 1.0 * harpijkreet(1.2, [(0, 700), (0.15, 860), (0.45, 800), (1, 480)], rasp=0.5), 0.45)
+    for t0 in (1.55, 1.8):
+        place(out, 0.8 * vleugelslag(0.28), t0)
+    return eind(out, echo_d=0.1, g=0.25)
+
+def prime2():
+    # een correcte heer: één nette tik met de stok, een beleefd "ahum" (tuba, twee noten omlaag), dan een keurig,
+    # afgemeten frasetje als een buiging (strijkers + hobo, klassieke slotcadans), Mr. Mimes stapjes omhoog
+    # (F - D - F - B - C), monocle-pling, en een laatste nette tik. Niets wilds: alles precies op de tel.
+    L = 2.3
+    out = leeg(L)
+    tel = 0.2
+    place(out, 0.8 * tok(), 0.0)
+    place(out, 0.8 * speel('tuba', 87.3, 0.12, a=0.02, r=0.1), 0.2)          # a-
+    place(out, 0.8 * speel('tuba', 73.4, 0.2, a=0.02, r=0.15), 0.36)         # -hum
+    fr = leeg(L)
+    for k, (f, d) in enumerate(((349.2, 1), (587.3, 1), (698.5, 1), (493.9, 1), (523.3, 3))):
+        t0 = 0.7 + k * tel
+        place(fr, speel('hobo', f, d * tel * 0.9, a=0.015, r=0.15), t0)
+        place(fr, 0.7 * speel('strijkers', f / 2, d * tel * 0.95, a=0.02, r=0.2), t0)
+    bas = leeg(L)
+    for t0, f, d in ((0.7, 87.3, 0.38), (1.1, 98.0, 0.18), (1.3, 130.8, 0.5)):  # IV - V - I
+        place(bas, speel('strijkers', f * 2, d, a=0.02, r=0.2), t0)
+    place(out, 0.9 * norm(fr) + 0.45 * norm(bas), 0.0)
+    place(out, 0.3 * norm(speel('klokkenspel', 2093, 0.05, a=0.001, r=0.5)), 1.32)
+    place(out, 0.7 * tok(), 1.9)
+    return eind(out, echo_d=0.08, g=0.18)
+
+def chop(x, a, b):
+    s = x[int(a * SR):int(b * SR)].copy(); f = min(40, len(s) // 4)
+    s[:f] *= np.linspace(0, 1, f); s[-f:] *= np.linspace(1, 0, f)
+    return s
+
+def transformer(s, rate):
+    """Transformer-scratch: de fader hakt de klank snel aan en uit."""
+    t = np.arange(len(s)) / SR
+    return s * ((t * rate) % 1 < 0.55)
+
+def sub808(L, pts):
+    """Vette bas (808): zuivere lage toon met toonval, licht vervormd; volgt de melodie van de cry."""
+    n = int(L * SR); t = np.arange(n) / SR
+    f = curve(pts, n) * (1 + 1.5 * np.exp(-t / 0.02))
+    return norm(np.tanh(2 * np.sin(phase(f)))) * env([(0, 0), (0.02, 1), (0.7, 0.8), (1, 0)], n)
+
+def djrotom2():
+    # DJ Rotom maakt live een vette mix van de Rotom-cry: intro met de cry door een filter dat opengaat, dan
+    # scratch op scratch over de beat (wikka's, chirps, transformer, stotter-edits van de hoge noot), een bas die de
+    # melodie van de cry volgt, een backspin, drop: de hele cry over de volle beat met nog een laatste scratch-rol,
+    # en de plaat stopt.
+    x = laad('rotom')
+    tel = 60 / 140 / 4
+    L = 3.6
+    beat = leeg(L)
+    for k in range(int(2.9 / tel)):
+        t0 = k * tel; s = k % 16
+        if t0 < 0.45:
+            continue
+        if s in (0, 6, 8, 11) or (t0 > 2.0 and s in (3, 14)):
+            place(beat, drum('drum_and_percussion_kick', 1.0), t0)
+        if s in (4, 12):
+            place(beat, drum('sc88pro_rnd_snare', 0.75), t0)
+        place(beat, drum('unknown_close_hihat', 0.25 if k % 2 else 0.4), t0)
+        if s == 14 and t0 > 2.0:
+            place(beat, drum('unknown_open_hihat', 0.3), t0)
+    sc = leeg(L)
+    n = int(0.45 * SR)
+    intro = x[:n] * curve([(0, 0.3), (1, 1)], n)
+    place(sc, lowpass(intro, 900) * 0.6 + hp(intro, 900) * curve([(0, 0), (1, 1)], n), 0.0)
+    t0 = 0.45
+    acties = [
+        ('scr', [(0, 0.25), (0.5, 0.42), (1, 0.25)], 2),          # wikka-wikka
+        ('scr', [(0, 0.25), (0.5, 0.42), (1, 0.25)], 1),
+        ('stot', (0.26, 0.31), 2),                                # stotter-edit van de hoge noot
+        ('chirp', [(0, 0.62), (0.3, 0.78), (1, 0.62)], 1),        # chirp op de lage noot
+        ('trans', (0.25, 0.45), 2),                               # transformer
+        ('scr', [(0, 0.05), (0.5, 0.3), (1, 0.05)], 2),
+        ('stot', (0.62, 0.68), 2),
+        ('scr', [(0, 0.62), (0.25, 0.8), (0.5, 0.62), (0.75, 0.8), (1, 0.62)], 2),
+        ('back', None, 2),                                        # backspin naar de drop
+    ]
+    for soort, arg, tellen in acties:
+        Lt = tellen * tel
+        if soort in ('scr', 'chirp'):
+            s = scratch(x, arg, Lt)
+            if soort == 'chirp':
+                s = transformer(s, 1 / tel)
+        elif soort == 'stot':
+            st = chop(x, *arg); s = np.concatenate([st] * tellen)[:int(Lt * SR)]
+        elif soort == 'trans':
+            s = transformer(chop(x, *arg), 2 / tel)[:int(Lt * SR)]
+        else:
+            s = scratch(x, [(0, 0.9), (1, 0.0)], Lt) * curve([(0, 1), (1, 0.3)], int(Lt * SR))
+        place(sc, s, t0); t0 += Lt
+    drop = t0
+    place(sc, x[:int(0.62 * SR)], drop)
+    place(sc, 0.9 * scratch(x, [(0, 0.3), (0.25, 0.42), (0.5, 0.3), (0.75, 0.42), (1, 0.3)], 4 * tel), drop + 0.62)
+    stop = x[int(0.6 * SR):]
+    m = int(0.5 * SR); pos = np.cumsum(np.linspace(1, 0.05, m)); pos = pos[pos < len(stop) - 2]
+    i = pos.astype(int); f = pos - i
+    eindt = drop + 0.62 + 4 * tel
+    place(sc, (stop[i] * (1 - f) + stop[i + 1] * f) * np.linspace(1, 0.2, len(pos)), eindt)
+    bas = leeg(L)
+    for t, f, d in ((drop, 55, 0.25), (drop + 0.25, 98, 0.3), (drop + 0.6, 41, 0.3)):  # Rotom: laag-hoog-laag
+        place(bas, sub808(d, [(0, f), (1, f)]), t)
+    out = 0.5 * norm(beat) + 1.0 * norm(sc) + 0.55 * norm(bas)
+    place(out, 0.4 * vonk(), drop)
+    return eind(out[:int((eindt + 0.55) * SR)], echo_d=0.06, g=0.12)
+
+SOORTEN2 = [('dustly', dustly2), ('hauntflare', hauntflare2), ('gengas', gengas2), ('harpiary', harpiary2),
+            ('mrprime', prime2), ('djrotom', djrotom2)]
+
 SOORTEN = [('dustly', dustly), ('hauntflare', hauntflare), ('gengas', gengas), ('harpiary', harpiary),
            ('mrprime', prime), ('djrotom', djrotom), ('salticonda', salticonda)]
 
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in SOORTEN:
+    for naam, f in {'r2': SOORTEN2}.get(outdir.rstrip('/')[-2:], SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         e = np.convolve(x ** 2, np.ones(int(0.02 * SR)), 'valid')
@@ -354,4 +584,4 @@ def main(outdir):
         print(f'{naam}: {len(x) / SR:.2f} s, piek/gem {e.max() / e.mean():.1f}, zwaartepunt {int((X * fr).sum() / X.sum())} Hz')
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/regionaal/r1')
+    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/regionaal/r2')

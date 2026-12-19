@@ -578,6 +578,160 @@ SOORTEN2 = [('stellet', stellet2), ('supernyx', supernyx2), ('singulord', singul
             ('capybarrel', capybarrel2), ('capykart', capykart2), ('huacasa', huacasa2),
             ('impalar', impalar2), ('kudoro', kudoro2)]
 
+
+# =====================================================================================================================
+# Ronde 3 (19 dec). Jordi over r2: "stellet lijn beter, maar het is nog iets te zwakjes, net niet episch genoeg. Dit
+# zijn draken die op extreme snelheden door de kosmos vliegen. Capykart klinkt nergens naar, totaal nog niet wat ik
+# vroeg, je hoort totaal niet dat die als een kart wegrijdt. Huacasa iets meer andesfluitjes nog. Klinkt een impala
+# echt zo zwaar?" Kudoro en Hornlet blijven (r2/r1).
+# =====================================================================================================================
+def sub(L, f_pts, drive=2.0):
+    """Episch fundament: een zware, vervormde lage toon (grondtoon + octaaf) onder de draak."""
+    n = int(L * SR)
+    f = curve(f_pts, n); ph = phase(f)
+    x = np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.25 * np.sin(3 * ph)
+    return norm(lowpass(np.tanh(drive * x), 900))
+
+def raas(x, t_pass, v, d=2.0):
+    """Op extreme snelheid langs de luisteraar: echte doppler (toon duikt) + bijsnijden."""
+    return doppler(norm(x), t_pass=t_pass, v=v, d=d)
+
+def warpstreep(L, f0, f1):
+    """Ruimtedraak schiet voorbij: een vals cluster dat in één ruk van hoog naar laag duikt (lichtstreep als geluid)."""
+    n = int(L * SR)
+    return vals_cluster(L, f0, ((0, 1.0), (1, f1 / f0))) * env([(0, 0), (0.15, 1), (0.6, 0.7), (1, 0)], n)
+
+def stellet3():
+    # klein maar razendsnel: de krakende kwetter + krijs van r2 schiet als een komeet rakelings langs (doppler), met een
+    # zware laag eronder; het valse akkoord trekt een lichtstreep achter hem aan
+    L = 1.6; draak = leeg(L)
+    r = rochel(0.45, [(0, 30), (0.6, 80), (1, 120)], formanten=((900, 4), (2100, 6), (3300, 7)))
+    place(draak, 0.8 * r * env([(0, 0), (0.1, 1), (1, 0.8)], len(r)), 0.1)
+    k = kras(0.5, [(0, 800), (0.5, 1500), (1, 1700)], index=2.5, drive=2.8)
+    place(draak, 1.0 * stotter(k * env([(0, 0), (0.08, 1), (0.85, 0.9), (1, 0)], len(k)), 0.03, 0.4), 0.5)
+    place(draak, 0.7 * sub(0.9, [(0, 110), (1, 150)]) * env([(0, 0), (0.2, 1), (0.8, 1), (1, 0)], int(0.9 * SR)), 0.15)
+    out = leeg(2.0)
+    place(out, raas(draak, t_pass=0.85, v=150.0, d=2.0), 0.0)
+    place(out, 0.4 * warpstreep(0.9, 1800, 500), 0.7)
+    return eind(bijsnijden(ruimtegalm(norm(out), d=0.11, g=0.35, k=4)), echo_d=0.05, g=0.1)
+
+def supernyx3():
+    # komt van ver aangeraasd: de rochel versnelt en zwelt aan terwijl hij nadert, de gillende krijs valt precies samen
+    # met het passeren (toon duikt), achter hem barst hij uiteen; dikke laag eronder, het valse akkoord zakt weg
+    L = 2.0; draak = leeg(L)
+    r = rochel(0.9, [(0, 10), (0.6, 40), (1, 110)], formanten=((450, 4), (1100, 5), (2400, 6)), drive=2.8)
+    place(draak, 0.9 * r * env([(0, 0.3), (0.8, 1), (1, 1)], len(r)), 0.0)
+    k = kras(1.0, [(0, 550), (0.3, 1250), (0.7, 1050), (1, 1350)], index=3.5, drive=3.5)
+    place(draak, 1.0 * stotter(k * env([(0, 0), (0.06, 1), (0.85, 0.95), (1, 0.4)], len(k)), 0.04, 0.4), 0.8)
+    place(draak, 0.8 * sub(1.8, [(0, 55), (0.5, 75), (1, 90)]) * env([(0, 0), (0.3, 1), (1, 1)], int(1.8 * SR)), 0.0)
+    out = leeg(3.3)
+    place(out, raas(draak, t_pass=1.1, v=170.0, d=2.5), 0.0)
+    place(out, 0.8 * explosie(1.0), 1.45)
+    place(out, 0.5 * warpstreep(1.4, 900, 180), 1.45)
+    return eind(bijsnijden(ruimtegalm(norm(out), d=0.13, g=0.4, k=4)), echo_d=0.06, g=0.1)
+
+def singulord3():
+    # een kolos die met enorme snelheid voorbijtrekt: de krijs wordt achterstevoren ingezogen, dan zwelt de diepe
+    # doodsrochel aan op een zware laag en de vallende shepard-toon, en het hele zwarte gat dendert langs (doppler,
+    # alles duikt omlaag); de rochel valt uiteen in losse klikjes in de verte
+    L = 3.4; gat = leeg(L)
+    r = rochel(2.6, [(0, 50), (0.3, 35), (0.7, 16), (1, 5)], formanten=((220, 5), (520, 5), (1100, 6)), drive=3.2)
+    place(gat, 1.0 * r * env([(0, 0), (0.05, 1), (0.75, 0.9), (1, 0.4)], len(r)), 0.3)
+    place(gat, 0.9 * sub(3.0, [(0, 45), (0.4, 60), (1, 38)], drive=2.5) * env([(0, 0), (0.2, 1), (0.8, 1), (1, 0)], int(3.0 * SR)), 0.2)
+    place(gat, 0.35 * shepard(3.0, -1, 0.6, 35), 0.2)
+    kv = kras(1.2, [(0, 600), (0.4, 900), (1, 300)], index=3.0, drive=3.0)
+    place(gat, 0.6 * kv * env([(0, 0), (0.1, 1), (1, 0)], len(kv)), 0.9)
+    out = leeg(4.0)
+    place(out, 0.5 * zuig(kras(0.8, [(0, 900), (1, 700)], index=3.0, drive=2.5)), 0.0)
+    place(out, raas(gat, t_pass=1.5, v=110.0, d=4.0), 0.45)
+    return eind(bijsnijden(out), echo_d=0.09, g=0.18)
+
+def kartmotor3(L, rpm_pts, drive=3.5):
+    """Tweetakt-kartmotortje: elke ontsteking een knal door de uitlaat; toerental in Hz per moment (zoemend 'BRAAAP')."""
+    n = int(L * SR); t = np.arange(n) / SR
+    f = curve(rpm_pts, n)
+    ph = phase(f)
+    x = np.zeros(n)
+    for k in range(1, 40):
+        m = (k * f) < 5000
+        if not m.any(): break
+        x += np.where(m, np.sin(k * ph) / k ** 0.7, 0.0)
+    x = x * (0.75 + 0.25 * np.sin(ph / 2))                         # tweetakt: om en om een iets zwakkere ontsteking
+    x = reso_stabiel(x, np.full(n, 750.0), q=2.5) + reso_stabiel(x, f * 3, q=3) * 0.6 + 0.4 * x
+    return vervorm(norm(x), drive, 5000)
+
+def capykart3():
+    # 1) blokjes kletteren van de achterbak; 2) het motortje slaat aan en blipt twee keer (brap! brap!);
+    # 3) mushroom: VWOEP + vlamstoot, de toeren schieten omhoog, hij schakelt op (toeren zakken even, gieren weer op)
+    # 4) en rijdt weg: toon en luidheid zakken weg in de verte (doppler van je af)
+    L = 3.0; out = leeg(L)
+    place(out, 0.8 * tuimel(), 0.0)
+    for tt in (0.62, 0.86):
+        b = kartmotor3(0.22, [(0, 45), (0.35, 110), (1, 55)])
+        place(out, 0.75 * b * env([(0, 0), (0.05, 1), (0.7, 0.7), (1, 0)], len(b)), tt)
+    rit = kartmotor3(1.9, [(0, 60), (0.12, 150), (0.4, 205), (0.48, 140), (0.8, 215), (1, 225)])
+    rit = rit * env([(0, 0), (0.03, 1), (1, 1)], len(rit))
+    weg = doppler(rit, t_pass=0.05, v=45.0, d=1.0)                  # van je af: zakt en dooft
+    place(out, 1.0 * weg, 1.12)
+    place(out, 0.8 * boost(0.3), 1.1)
+    place(out, 0.5 * burst(0.35, 300, 3000, 0.12), 1.12)            # vlamstoot uit de uitlaat
+    return eind(bijsnijden(out), echo_d=0.05, g=0.1)
+
+def huacasa3():
+    # huacasa2 met meer fluitjes: een quena-loopje als aanloop, een tweede zampoña-stem in tertsen boven de melodie,
+    # zampoña-hoquetus (achtsten, ira/arca om en om) eronder, charango iets zachter, quena-triller aan het slot
+    bpm = 150; tel = 60 / bpm; z = tel / 2
+    voor = 0.28
+    L = 3.6; out = leeg(L)
+    E4, Fs4, G4, A4, B4, D5, E5 = 64, 66, 67, 69, 71, 74, 76
+    for k, m in enumerate((76, 79, 81, 83)):                                                  # quena-aanloop omhoog
+        place(out, 0.6 * instr('fu_quena_81', 81, hz(m), 0.06, a=0.01, r=0.04), k * 0.065)
+    mel = [(B4, 1), (A4, .5), (G4, .5), (E4, 1), (D5 - 12, .5), (E4, .5),
+           (G4, 1), (A4, .5), (B4, .5), (D5, 1), (B4, .5), (A4, .5),
+           (B4, 1), (G4, .5), (E4, .5), (G4, .5), (Fs4, .5), (E4, 2.5)]
+    terts = {64: 67, 62: 66, 66: 69, 67: 71, 69: 72, 71: 74, 74: 78, 76: 79}
+    t = voor
+    for m, d in mel:
+        naam, key = ('fu_zampona_79', 79) if m >= 72 else ('fu_zampona_67', 67)
+        place(out, 0.85 * instr(naam, key, hz(m), d * z * 0.92, a=0.02, r=0.1), t)
+        place(out, 0.3 * instr(naam, key, hz(m - 12 if m >= 67 else m + 12), d * z * 0.9, a=0.02, r=0.1), t)
+        m2 = terts.get(m, m + 3) + 12
+        place(out, 0.4 * instr('fu_quena_81', 81, hz(m2), d * z * 0.9, a=0.02, r=0.08), t)   # tweede fluit in tertsen
+        t += d * z
+    eind_t = t
+    akk = {0: (52, 59, 64), 1: (55, 62, 67), 2: (52, 59, 64), 3: (50, 57, 62), 4: (52, 59, 64), 5: (52, 59, 64)}
+    for b in range(int((eind_t - voor) / tel)):
+        tb = voor + b * tel; ak = akk[(b // 2) % 6]
+        place(out, 0.9 * instr('fu_bombo', None, 0, 0.35, r=0.05), tb if b % 2 == 0 else tb + z)
+        place(out, 0.3 * instr('fu_bombo_aro', None, 0, 0.12, r=0.03), tb + z * 1.5)
+        for k, off in enumerate((0, z, z * 1.5)):
+            place(out, (0.35 if k == 0 else 0.22) * instr('fu_charango_strum', 64, hz(ak[0] + 12), z * 0.5, r=0.06), tb + off)
+        for k in range(4):                                                                     # hoquetus: 16en
+            nt = (ak[1] + 12, ak[2] + 12, ak[0] + 24, ak[2] + 12)[k]
+            place(out, 0.22 * instr('fu_zampona_79', 79, hz(nt), z / 2 * 0.8, a=0.01, r=0.04), tb + k * z / 2)
+    for k in range(10):                                                                        # quena-triller op het slot
+        place(out, 0.45 * instr('fu_quena_81', 81, hz(88 if k % 2 == 0 else 86), 0.045, a=0.005, r=0.02), eind_t - 2.5 * z + k * 0.05)
+    for k in range(6):
+        place(out, (0.4 + 0.1 * k) * instr('fu_bombo', None, 0, 0.12, r=0.03), eind_t - 6 * z / 3 + k * z / 3)
+    place(out, 1.0 * instr('fu_bombo', None, 0, 0.5, r=0.1), eind_t - 2.5 * z)
+    place(out, 0.45 * instr('fu_charango_strum', 64, hz(64), 0.6, r=0.3), eind_t - 2.5 * z)
+    return eind(bijsnijden(out), echo_d=0.07, g=0.12)
+
+def impalar3():
+    # lichter: een impala weegt ±50 kg, geen stier. Zelfde verloop als r2 (snuif, versnellende grommen, uitblaas-snuif),
+    # maar de grommen ruim een octaaf hoger, korter en met hogere snuitresonanties: een raspend, blaffend 'rho'
+    L = 1.7; out = leeg(L)
+    place(out, 0.9 * snuif(0.2), 0.0)
+    for tt, d in ((0.24, 0.15), (0.48, 0.13), (0.68, 0.11), (0.83, 0.1), (0.96, 0.1)):
+        g = keelgrunt(d, 190, ruis=0.25, formanten=((750, 3), (1600, 4), (2900, 5)), drive=2.2)
+        place(out, g * env([(0, 0), (0.08, 1), (0.6, 0.8), (1, 0)], len(g)), tt)
+    r = keelgrunt(0.35, 60, ruis=0.5, formanten=((900, 3), (1800, 4), (3000, 5)), drive=1.8)
+    place(out, 0.75 * r * env([(0, 0), (0.1, 1), (1, 0)], len(r)), 1.1)
+    return eind(out, echo_d=0.06, g=0.12)
+
+SOORTEN3 = [('stellet', stellet3), ('supernyx', supernyx3), ('singulord', singulord3),
+            ('capykart', capykart3), ('huacasa', huacasa3), ('impalar', impalar3)]
+
 SOORTEN = [('stellet', stellet), ('supernyx', supernyx), ('singulord', singulord),
            ('capybarrel', capybarrel), ('capykart', capykart), ('huacasa', huacasa),
            ('hornlet', hornlet), ('impalar', impalar), ('kudoro', kudoro)]
@@ -592,5 +746,5 @@ def main(outdir, soorten=None):
         print(f'{naam}: {len(x) / SR:.2f} s, piek/gem {e.max() / e.mean():.1f}, zwaartepunt {int((X * fr).sum() / X.sum())} Hz')
 
 if __name__ == '__main__':
-    uit = sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch8/r2'
-    main(uit, SOORTEN2 if uit.rstrip('/').endswith('r2') else SOORTEN)
+    uit = sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch8/r3'
+    main(uit, {'r2': SOORTEN2, 'r3': SOORTEN3}.get(uit.rstrip('/')[-2:], SOORTEN))

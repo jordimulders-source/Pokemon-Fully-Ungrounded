@@ -411,6 +411,14 @@ Ronde 1 (`batch9/r1/`, voorstel Claude, niet beluisterd, alleen spectrogram):
 - Glyptot: twee keer snuffelen, kort knorretje "hmh-HRM", kop in het schild (holle klop), 1,2 s.
 - Glyptitan: twee diepe snuiven, knor, lange lage brul die aanzwelt en zakt; dan zet hij zich schrap: schild op de grond, steen rommelt, knor rommelt na, 2,5 s.
 
+Jordi over r2 (letterlijk): "stellet lijn beter, maar het is nog iets te zwakjes, net niet episch genoeg. Dit zijn draken die op extreme snelheden door de kosmos vliegen. Capykart klinkt nergens naar, totaal nog niet wat ik vroeg, je hoort totaal niet dat die als een kart wegrijdt. Huacasa iets meer andesfluitjes nog. Klinkt een impala echt zo zwaar?" (Claude: nee, een impala weegt ±50 kg; r2 was te zwaar.)
+
+Ronde 3 (`batch8/r3/`, `*3()` in `fu_cries_batch8.py`; Capybarrel, Kudoro = r2 en Hornlet = r1 erbij gekopieerd; niet beluisterd):
+- Ster-lijn: bouwstenen van r2 + zware vervormde laag (`sub()`) + echte doppler (`raas()`, 110–170 m/s): de draak raast langs en de toon duikt; lichtstreep = vals akkoord dat in één ruk duikt. Stellet 1,7 s, Supernyx 3,0 s (krijs valt samen met het passeren, daarna de klap), Singulord 3,8 s (kolos dendert langs).
+- Capykart: blokjes, tweetakt-kartmotortje (`kartmotor3()`) slaat aan en blipt twee keer, mushroom-vwoep + vlamstoot, toeren omhoog, schakelen, en wegrijden (doppler van je af), 3,1 s.
+- Huacasa: quena-loopje als aanloop, tweede fluit in tertsen, zampoña-hoquetus eronder, charango zachter, quena-triller op het slot, 3,2 s.
+- Impalar: zelfde verloop als r2, grommen ruim een octaaf hoger (190 Hz) en korter, 1,8 s.
+
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh
 

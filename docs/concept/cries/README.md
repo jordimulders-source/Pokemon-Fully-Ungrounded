@@ -353,6 +353,13 @@ Ronde 3 (`batch7/r3/`; Flytron r2, Sputnot/Orbiwatch r1 erbij gekopieerd):
 - Blasphlamous: brul uit drie stemmen tegelijk (eigen stem, octaaf eronder, tritonus erboven), harde ringmodulatie, zakt aan het eind diep weg; vlammen razen mee, 3,6 s.
 - Cosmodome: eerst piepen de Sputnots keurig samen in de maat (vier akkoordpiepjes), dan gaat hij rogue: tot 24 zenders, elk eigen tempo, versnellen, schuiven en stotteren over elkaar heen; het slot-"bie-oop?" trekt vals uit elkaar, 5,6 s.
 
+Jordi over r3 (letterlijk): "buzzquito moet nog meer de bzzzzt van een mug, blasphlamous nog meer duivels, alsof je de vlammen van de hel hoort, cosmodome is nog niet chaotsich genoeg, het is te netjes, er moeten echt geluiden over elkaar heen gaan alsof dat niet hoort" (Impyre: geen opmerking).
+
+Ronde 4 (`batch7/r4/`; Flytron r2, Impyre r3, Sputnot/Orbiwatch r1 erbij gekopieerd):
+- Buzzquito: de "bzzzzt": zoemende pulsgolf met een raspend "zzz" (70 Hz), robot alleen licht; komt aan en vliegt langs je oor (toon schiet omhoog en valt), draait om, komt terug "bzzzzZZZT" en steekt; gifbelletjes, 1,9 s.
+- Blasphlamous: de hel gaat open: diep rommelend inferno met vlagen die opvlammen (`hellevuur()`), brul uit drie stemmen nog lager met wiebel, zakt weg in de vlammen; grote donkere galm, 3,4 s.
+- Cosmodome: na de nette maat lopen er dingen doorheen die er niet horen: de maat in twee tempo's tegen elkaar in, dertig zenders, modem-datastoten, ruisuitbarstingen, piepjes achterstevoren, vastlopende stotterende zenders, kieperende toonglijders; slot-"bie-oop?" vals, digitaal gekraakt en stotterend afgebroken, 5,1 s.
+
 ## Batch 8 (`batch8/`, 19 dec): Stellet, Supernyx, Singulord, Capybarrel, Capykart, Huacasa, Hornlet, Impalar, Kudoro
 Jordi: "volgende groep cries, vanaf stellet". Negen i.p.v. acht, zodat de impala-lijn heel blijft. Script `tools/grounded/fu_cries_batch8.py`. Luisterpagina: https://claude.ai/artifact/RAQuDKJ9XXfPasgX71SBt8
 
@@ -369,6 +376,16 @@ Ronde 1 (`batch8/r1/`, voorstel Claude, niet beluisterd, alleen spectrogram; Sin
 - Hornlet: "zik-zik… ziii?" (dikdik-alarmfluit door de neus, de derde vragend omhoog), tikje van de speerpunt, 1,0 s.
 - Impalar: drie zware snuifgrommen (impalabok) op een vaste tel, de laatste lang en dalend; staal glanst ertussen, 1,7 s.
 - Kudoro: één diepe kudu-blaf, dan blaast hij zijn eigen kudu-hoorn: één lange glijdende hoorntoon omhoog, houden, waardig omlaag; goudglans, 2,8 s.
+
+Jordi over r1 (letterlijk): "stellet lijn veel te generiek, dezelfde soort cry die je elke keer probeert te doen, moet veel meer een soort van creepy outerspace dragon zijn, super saaie cries, capybarrel moet eigenlijk klinken als een hulpeloze capybara die alleen maar kan rollen. Capykart is geluid van wat vallende toyblocks en dan moet die eigenlijk heel snel wegrijden alsof die in een mario kart oid zit en snel een mushroom krijgt. Huacasa moet lange cry, dikke 3 sec van een soort feestig deuntje met andes instrumenten. Impalar en Kudoro klinken totaal niet als hun diersoorten".
+
+Ronde 2 (`batch8/r2/`, `*2()` in `fu_cries_batch8.py`; Hornlet = r1 erbij gekopieerd; niet beluisterd):
+- Nieuw lijnmotief ster-lijn = creepy ruimtedraak: krakende keelrochel (losse klikjes, `rochel()`), valse glazen akkoorden (kleine secunde + tritonus), buitenaardse krijs (scheve FM, `kras()`), haperend signaal (`stotter()`), Singulord met eindeloos vallende shepard-toon.
+- Stellet: vals akkoord zwelt en zakt, hoog krakend gekwetter omhoog, haperend signaal, 1,8 s. Supernyx: rochel versnelt van losse klikjes tot een gillende haperende krijs, klap, vals akkoord zakt weg, 3,3 s. Singulord: krijs achterstevoren ingezogen, diepe trage doodsrochel boven de shepard-toon, valt uiteen in losse klikjes, 3,8 s.
+- Capybarrel: ton rolt weg (bonken steeds sneller), zielig piepje op elke hobbel, klap, zuchtpiepje, 1,7 s.
+- Capykart: blokjes kletteren van de achterbak, mushroom-boost "vwoep", motortje gilt omhoog, blije piep, scheurt langs (doppler), 2,4 s.
+- Huacasa: huayno in E-mineur met onze eigen Andes-samples (`sound/direct_sound_samples/fu/`: zampoña's melodie, charango-rasgueo, bombo), roffel naar slotnoot, 3,4 s.
+- Impalar: harde snuif, versnellende brullende keelgrommen (stembandstoten door snuitresonanties, `keelgrunt()`), ratelende uitblaas-snuif, 2,0 s. Kudoro: twee schorre koedoeblaffen met savannegalm, de tweede dieper, zwaar uitblazen, 2,7 s.
 
 ## Batch 9 (`batch9/`, 19 dec): Missingraph., Errorlog, Malhydra, Guaraneye, Guarangle, Pecklith, Terroraxe, Glyptot, Glyptitan
 Jordi: "begin met de laatste cry ronde, missingraph. tot glyptitan". Tijdens het werk: "pecklith en terroraxe mogen echt krijsen" en "en de missingraph. lijn moeten allemaal echt heel glitchy klinken". Script `tools/grounded/fu_cries_batch9.py`. Luisterpagina: https://claude.ai/artifact/XFLGvRRnyDqHudbVyvNrK7

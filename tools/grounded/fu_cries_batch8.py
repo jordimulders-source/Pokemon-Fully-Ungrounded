@@ -1136,6 +1136,79 @@ def singulord9():
 
 SOORTEN9 = [('singulord', singulord9)]
 
+
+# Ronde 10 (19 dec). Jordi over r9: "nee weer fout, jezus man / KLAP IN / BASSSSS / KLAP UIT". Na de passage alleen nog
+# die drie, niets ertussen. De bas moet hoorbaar zijn: 34 Hz (r8/r9) valt op kleine speakers weg, dus 50 Hz met sterke
+# boventonen (tot ±1 kHz), vervormd en luid.
+def klap(L=0.45):
+    """Grote klap: harde krak + zware body (150-60 Hz die omlaag duikt) die je ook op een klein speakertje hoort."""
+    n = int(L * SR); t = np.arange(n) / SR
+    body = np.sin(phase(55 + 160 * np.exp(-t / 0.04))) * np.exp(-t / 0.15)
+    krak = burst(L, 300, 5500, 0.02)
+    x = 1.4 * body + 1.0 * krak + 0.4 * lowpass(rng.normal(0, 1, n), 800) * np.exp(-t / 0.1)
+    return vervorm(norm(x), 3.5, 5200) * np.minimum(1, t / 0.0008)
+
+def basss(L):
+    """BASSSS: aanhoudende, zware, grommende bas op 50 Hz met boventonen, traag golvend, luid."""
+    n = int(L * SR); t = np.arange(n) / SR
+    f = 50 * (1 + 0.04 * np.sin(2 * np.pi * 0.8 * t))
+    ph = phase(f)
+    x = bl_saw(ph, f, kmax=20) + 0.8 * np.sin(ph) + 0.5 * bl_saw(phase(f * 1.005), f * 1.005, kmax=20)
+    x = x * (0.8 + 0.2 * np.sin(2 * np.pi * 5 * t))
+    x = vervorm(norm(lowpass(x, 1200)), 3.0, 1500)
+    return norm(x) * env([(0, 0.6), (0.1, 1), (0.9, 1), (1, 0.8)], n)
+
+def singulord10():
+    a = singulord4()
+    a = a[:int(1.9 * SR)] * env([(0, 1), (0.85, 1), (1, 0.5)], int(1.9 * SR))
+    out = leeg(4.0)
+    place(out, 0.7 * a, 0.0)
+    t_in = 1.85
+    place(out, 1.0 * klap(), t_in)                                    # KLAP IN
+    Lb = 1.1
+    place(out, 0.85 * basss(Lb), t_in + 0.06)                         # BASSSSS
+    place(out, 1.0 * klap(0.6), t_in + 0.06 + Lb)                     # KLAP UIT
+    return eind(bijsnijden(out), echo_d=0.07, g=0.12)
+
+SOORTEN10 = [('singulord', singulord10)]
+
+
+# Ronde 10, versie 2 (Jordi tijdens r10: "nu doe je dreun, dreun klap in, dreun dreun"): geen enkele dreun meer behalve
+# de BASSSS. De passage zonder zware laag en zonder shepard-toon; de klappen droog en hard (krak, geen lage body).
+def passage_zonder_dreun():
+    L = 3.4; gat = leeg(L)
+    r = rochel(2.6, [(0, 45), (0.3, 30), (0.7, 14), (1, 5)], formanten=((300, 5), (650, 5), (1300, 6)), drive=3.5)
+    place(gat, 1.0 * r * env([(0, 0), (0.05, 1), (0.75, 0.9), (1, 0.4)], len(r)), 0.3)
+    kv = kras(1.3, [(0, 480), (0.4, 700), (1, 220)], index=5.0, ratio=1.73, drive=3.5)
+    place(gat, 0.7 * kv * env([(0, 0), (0.1, 1), (1, 0)], len(kv)), 0.9)
+    gat = buitenaards(gat, delays=(0.0043, 0.0067, 0.0109), fb=0.78, ring=89.0, mix=0.5)
+    gat = hp(gat, 150)
+    out = leeg(4.0)
+    place(out, 0.5 * zuig(buitenaards(kras(0.8, [(0, 700), (1, 500)], index=4.0, ratio=1.73, drive=3.0), ring=89.0)), 0.0)
+    place(out, raas(gat, t_pass=1.5, v=110.0, d=4.0), 0.45)
+    return norm(out)
+
+def klap_droog(L=0.25):
+    """KLAP: kort, droog en hard, zoals twee handen of een zweep (ruisstoot met een harde midden-tik), geen boem."""
+    n = int(L * SR); t = np.arange(n) / SR
+    x = hp(rng.normal(0, 1, n), 700) * np.exp(-t / 0.018)
+    x += 0.8 * reso_stabiel(rng.normal(0, 1, n), np.full(n, 1400.0), q=3) * np.exp(-t / 0.012)
+    return vervorm(norm(x), 4.0, 5500) * np.minimum(1, t / 0.0005)
+
+def singulord10b():
+    a = passage_zonder_dreun()
+    a = a[:int(1.9 * SR)] * env([(0, 1), (0.85, 1), (1, 0.5)], int(1.9 * SR))
+    out = leeg(3.8)
+    place(out, 0.7 * a, 0.0)
+    t_in = 1.85
+    place(out, 1.0 * klap_droog(), t_in)                               # KLAP IN
+    Lb = 1.1
+    place(out, 0.8 * basss(Lb), t_in + 0.03)                          # BASSSSS
+    place(out, 1.0 * klap_droog(0.3), t_in + 0.03 + Lb)               # KLAP UIT
+    return eind(bijsnijden(out), echo_d=0.07, g=0.12)
+
+SOORTEN10 = [('singulord', singulord10b)]
+
 SOORTEN = [('stellet', stellet), ('supernyx', supernyx), ('singulord', singulord),
            ('capybarrel', capybarrel), ('capykart', capykart), ('huacasa', huacasa),
            ('hornlet', hornlet), ('impalar', impalar), ('kudoro', kudoro)]
@@ -1150,5 +1223,5 @@ def main(outdir, soorten=None):
         print(f'{naam}: {len(x) / SR:.2f} s, piek/gem {e.max() / e.mean():.1f}, zwaartepunt {int((X * fr).sum() / X.sum())} Hz')
 
 if __name__ == '__main__':
-    uit = sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch8/r9'
-    main(uit, {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5, 'r6': SOORTEN6, 'r7': SOORTEN7, 'r8': SOORTEN8, 'r9': SOORTEN9}.get(uit.rstrip('/')[-2:], SOORTEN))
+    uit = sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch8/r10'
+    main(uit, {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5, 'r6': SOORTEN6, 'r7': SOORTEN7, 'r8': SOORTEN8, 'r9': SOORTEN9, 'r10': SOORTEN10}.get(uit.rstrip('/').split('/')[-1], SOORTEN))

@@ -5651,3 +5651,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1258] - Cries batch 9, ronde 6: Errorlog (19 dec)
 - Jordi over r5 (letterlijk in `docs/concept/cries/README.md`). `docs/concept/cries/batch9/r6/` (`errorlog6()`): de crash loopt door tot het eind, de lach zit erin als sprongen omlaag van de vastgeslagen lus. Missingraph. en Malhydra blijven r5. Niet beluisterd.
+
+### [v0.0.1258] - Cries batch 8: Singulord ronde 10 (19 dec)
+- Jordi: "KLAP IN / BASSSSS / KLAP UIT", "nu doe je dreun, dreun klap in, dreun dreun". `docs/concept/cries/batch8/r10/singulord.wav` (`singulord10b()`): passage zonder zware laag, droge klap in, luide bas van 50 Hz met boventonen, droge klap uit; 3,2 s. Niet beluisterd.

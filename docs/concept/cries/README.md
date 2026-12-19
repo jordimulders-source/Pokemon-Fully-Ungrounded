@@ -499,6 +499,10 @@ Jordi over Singulord r8 (letterlijk): "nee weer fout, de impact moet in en uit m
 
 Ronde 9 (`batch8/r9/`, `singulord9()`; niet beluisterd): erin → klap erin; diepe golvende bas in het gat (`gatbas()`, 0,6 s) → klap eruit, toon schiet omhoog, raast weg; 4,5 s.
 
+Jordi over Singulord r9 (letterlijk): "nee weer fout, jezus man / KLAP IN / BASSSSS / KLAP UIT"; tijdens r10: "nu doe je dreun, dreun klap in, dreun dreun".
+
+Ronde 10 (`batch8/r10/`, `singulord10b()`; `singulord10()` = tussenversie, niet getoond; niet beluisterd): passage zonder zware laag en shepard-toon (`passage_zonder_dreun()`), dan KLAP IN (`klap_droog()`: krak, geen lage body) – BASSSS (`basss()`, 1,1 s, 50 Hz met boventonen; 34 Hz uit r8/r9 valt op kleine speakers weg) – KLAP UIT; 3,2 s. Gemeten: onder ±130 Hz alleen energie tijdens de BASSSS.
+
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh
 

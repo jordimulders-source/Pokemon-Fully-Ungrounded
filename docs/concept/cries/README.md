@@ -527,6 +527,8 @@ Ronde 12 (`batch8/r12/`, `singulord12()`; niet beluisterd): klappen groot (`klap
 
 - **Singulord r19:** Jordi over r18: "ok bijna perfect, de bas die is nu nog net te consistent, die vertraagt en komt heel kort stil te staan, voordat die weer versnelt en je het zwart gat uit gaat". Bas remt af, staat kort stil, versnelt tot de klap; 4,7 s.
 
+- **Singulord r20:** Jordi over r19: "nu zwakt de bas te snel af, vrijwel meteen". Bas blijft vol, remt geleidelijk, staat later kort stil; 4,7 s.
+
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh
 

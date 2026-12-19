@@ -1491,6 +1491,44 @@ def singulord19():
     return x
 
 SOORTEN19 = [('singulord', singulord19)]
+# Ronde 20 (19 dec). Jordi over r19: "nu zwakt de bas te snel af, vrijwel meteen". Bas blijft vol tot vlak voor de
+# stilstand, remt geleidelijk (50 -> 22 Hz, niet onder het hoorbare), staat later en kort stil, versnelt dan.
+def singulord20():
+    r5 = lees_wav(os.path.join(os.path.dirname(__file__), '../../docs/concept/cries/batch8/r5/singulord.wav'))
+    d0, piek, d1, d2 = 1.15, 1.45, 1.9, 2.6
+    harder = 1.35
+    a_, b_ = int(d0 * SR), int(d1 * SR)
+    deel1 = r5[:b_].copy()
+    deel1[a_:b_] *= curve([(0, 1.0), (0.25, harder), (1, harder)], b_ - a_)
+    f = int(0.15 * SR); deel1[-f:] *= np.linspace(1, 0, f)
+    vooruit = r5[a_:int(d2 * SR)].copy() * harder
+    f = int(0.6 * SR); vooruit[-f:] *= np.linspace(1, 0, f) ** 1.5
+    uit = vooruit[::-1].copy()
+    t_uit = 2.4
+    t_klap = t_uit + (d2 - piek)
+    na = lowpass(r5[int((piek + 0.1) * SR):int(d2 * SR)].copy(), 400) * harder * 0.45
+    na *= curve([(0, 1), (0.4, 0.55), (1, 0)], len(na))
+    out = leeg(t_klap + 0.05 + len(na) / SR + 0.05)
+    place(out, deel1, 0.0)
+    place(out, uit, t_uit)
+    place(out, na, t_klap + 0.05)
+    Lb = t_klap + 0.6 - piek
+    k_ = (t_klap - piek) / Lb                                           # fractie waar de klap valt
+    s0, s1 = 0.62 * k_, 0.68 * k_                                       # stilstand later en heel kort (±0,1 s)
+    dip = 0.03                                                          # snelle dip naar stil (±0,07 s)
+    snel = [(0, 1.0), (s0 * 0.5, 0.85), (s0, 0.45), (s1, 0.45),
+            (s1 + (k_ - s1) * 0.4, 0.9), (k_, 1.7), (1, 1.4)]
+    luid = [(0, 0), (0.04, 1), (s0 - dip, 1.0), (s0, 0.0), (s1, 0.0), (s1 + dip, 0.7),
+            (k_ * 0.9, 1.2), (k_, 1.2), (k_ + (1 - k_) * 0.3, 0.6), (1, 0)]
+    place(out, 0.3 * bas_varispeed(Lb, snel, luid), piek)
+    x = out
+    k = 0.8; ax = np.abs(x)
+    x = np.where(ax > k, np.sign(x) * (k + (1 - k) * np.tanh((ax - k) / (1 - k))), x)
+    f = int(0.1 * SR); x[-f:] *= np.linspace(1, 0, f)
+    return x
+
+
+SOORTEN20 = [('singulord', singulord20)]
 
 SOORTEN = [('stellet', stellet), ('supernyx', supernyx), ('singulord', singulord),
            ('capybarrel', capybarrel), ('capykart', capykart), ('huacasa', huacasa),
@@ -1506,5 +1544,5 @@ def main(outdir, soorten=None):
         print(f'{naam}: {len(x) / SR:.2f} s, piek/gem {e.max() / e.mean():.1f}, zwaartepunt {int((X * fr).sum() / X.sum())} Hz')
 
 if __name__ == '__main__':
-    uit = sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch8/r19'
-    main(uit, {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5, 'r6': SOORTEN6, 'r7': SOORTEN7, 'r8': SOORTEN8, 'r9': SOORTEN9, 'r10': SOORTEN10, 'r11': SOORTEN11, 'r12': SOORTEN12, 'r13': SOORTEN13, 'r14': SOORTEN14, 'r15': SOORTEN15, 'r16': SOORTEN16, 'r17': SOORTEN17, 'r18': SOORTEN18, 'r19': SOORTEN19}.get(uit.rstrip('/').split('/')[-1], SOORTEN))
+    uit = sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch8/r20'
+    main(uit, {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5, 'r6': SOORTEN6, 'r7': SOORTEN7, 'r8': SOORTEN8, 'r9': SOORTEN9, 'r10': SOORTEN10, 'r11': SOORTEN11, 'r12': SOORTEN12, 'r13': SOORTEN13, 'r14': SOORTEN14, 'r15': SOORTEN15, 'r16': SOORTEN16, 'r17': SOORTEN17, 'r18': SOORTEN18, 'r19': SOORTEN19, 'r20': SOORTEN20}.get(uit.rstrip('/').split('/')[-1], SOORTEN))

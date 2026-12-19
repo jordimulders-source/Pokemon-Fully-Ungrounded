@@ -106,3 +106,4 @@ Bron en voorbeeld: Gnome-lijn (18 dec), `docs/concept/cries/README.md` (alle ron
 - "Dezelfde X eruit" bij in/uit = gespiegeld (achterstevoren), geen kopie: eruit klinkt als het omgekeerde van erin (Singulord r16→r17).
 - Een gespiegelde (achterstevoren) dreun eindigt hard op de klap: geef hem daarna een eigen uitklink van ±0,8 s (lage staart + bas), anders "te vroeg afgekapt" (Singulord r17→r18).
 - Bas die vertraagt/versnelt: één snelheidscurve op toon én golving tegelijk (`bas_varispeed()` in `fu_cries_batch8.py`); stilstaan = toon laag + volume 0.
+- Bas vertragen ≠ zachter: volume vol houden tot vlak voor de stilstand en de toon niet onder ±20 Hz laten zakken (GBA-speaker), anders "zwakt meteen af" (Singulord r19→r20).

@@ -209,6 +209,8 @@ Ronde 2 (`batch5/r2/`, Gumfish = r1 erbij gekopieerd):
 - Mosaguar: loopt in viertakt; elke stap een zware poot + trosje droog klakkende mozaïekstukjes (geen naklank); halverwege de raspende zaagroep eroverheen; geen steentjes-getinkel of edelsteen meer, 2,5 s.
 - Blobble: valt (zwiep), landt als een enorme natte SPLETS, spetters vliegen rond en kletsen neer, drilt na, dan chagrijnig blubberend gemopper dat inzakt, 2,6 s.
 
+Jordi over r2: "allemaal precies dezelfde kritieken, niks beter". Niet opnieuw gegokt: Claude vraagt per soort een referentie (bestaande cry of echt geluid) om te meten.
+
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh
 

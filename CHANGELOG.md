@@ -5478,3 +5478,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1205] - Cries batch 3, ronde 4: Picapau en Picaraio gemeten op Pikachu en Raichu (19 dec)
 - Jordi: "ben je maar wat aan het doen met picapau en raio of ben je het echt aan het baseren op de chu's?" / "ja dat was het hele idee". r2/r3 kwamen uit het geheugen (anime-stem). `docs/concept/cries/batch3/r4/`: toonverloop gemeten op de echte cries in de repo en in de spechtklank nagebouwd (meting in `docs/concept/cries/README.md`). Les in `docs/lessen/CRIES.md`.
+
+### [v0.0.1206] - Cries batch 4 goedgekeurd (19 dec)
+- Jordi: "zet batch 4 naar af". `docs/concept/cries/batch4/af/` = Sloshie (r1), Hoatoxin (r2), Saunowman, Yetitowel, Stinkling, Grainglass, Brainglass, Mainglass (r3). Nog niet in de ROM.

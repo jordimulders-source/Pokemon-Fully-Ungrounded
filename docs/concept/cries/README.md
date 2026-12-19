@@ -141,6 +141,8 @@ Ronde 3 (`batch4/r3/`, Sloshie r1 en Hoatoxin r2 erbij gekopieerd):
 - Brainglass: tekenfilm-idee i.p.v. de bliep: fluitje dat omhoog schiet + warme "pling" met vibrato en drie fonkeltjes, 1,9 s.
 - Mainglass: de djinn-toon (de "uhhhhhuuuh") eruit; in de plaats een rondwervelende wolk magie-belletjes tussen de glissando's, 3,1 s.
 
+**Goedgekeurd (Jordi, 19 dec: "zet batch 4 naar af"): `batch4/af/`** = Sloshie r1, Hoatoxin r2, Saunowman/Yetitowel/Stinkling/Grainglass/Brainglass/Mainglass r3. Nog niet in de ROM (stappen onder de Gnome-lijn).
+
 Jordi over r1: "wat is dat gebrom bij hummlet en soulibri? Soulibri mag iets langer ook qua cry. Picapau en Picaraio super cool idee, maar zou grappig zijn om de cries qua vorm iets meer op pikachu en raichu te laten lijken, maar wel met het soundfont dat je nu doet. Pupoodle moet lekker cozy klinken alsof die een beetje aan het schuifelen is met die dikke vacht, purrpillar ook, maar net ietsje kruiperiger en viezer. Lanymph mag echt een lange cry, wat meer fairy cryptid achtig, maar uitbouwend uit de huidige basis. Bootoo mag nog iets mysterieuzer/ghost achtiger, iets hoger en iets minder luid". (Het gebrom was de vleugelzoem: een lage toon van ±75 Hz.)
 
 Ronde 2 (`batch3/r2/`, alle acht):

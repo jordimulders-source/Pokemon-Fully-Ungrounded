@@ -5484,3 +5484,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1207] - Cries batch 3 goedgekeurd (19 dec)
 - Jordi: "zet batch 3 naar af". Eindversies in `docs/concept/cries/batch3/af/`: Hummlet, Soulibri, Pupoodle, Lanymph, Bootoo (r2), Purrpillar (r3), Picapau, Picaraio (r4). Nog niet in de ROM.
+
+### [v0.0.1208] - Cries batch 5, ronde 1: Globsnail t/m Blobble (19 dec)
+- Jordi: "Tijd voor de volgende groep cries". Volgende drie lijnen in NAMEN.md: Globsnail, Clionice, Cryomet, Chiselcub, Mosaguar, Gumfish, Blobble in `docs/concept/cries/batch5/r1/` (script `tools/grounded/fu_cries_batch5.py`; per lijn een motief uit het echte geluid: zingend ijs, jaguar-zaagroep, winegum-boing; beschrijving in `docs/concept/cries/README.md`). Luisterpagina: https://claude.ai/artifact/5H8sVGemM9UkGPPAv1HsoE. Nog niet in de ROM.

@@ -170,6 +170,21 @@ Ronde 4 (`batch3/r4/`, Picapau en Picaraio): vorm gemeten op `sound/direct_sound
 
 **Goedgekeurd (Jordi, 19 dec: "zet batch 3 naar af"): `batch3/af/`** = Hummlet, Soulibri, Pupoodle, Lanymph, Bootoo uit r2; Purrpillar uit r3; Picapau en Picaraio uit r4. Nog niet in de ROM (stappen onder de Gnome-lijn).
 
+## Batch 5 (`batch5/`, 19 dec): Globsnail, Clionice, Cryomet, Chiselcub, Mosaguar, Gumfish, Blobble
+Jordi: "Tijd voor de volgende groep cries". Volgende in NAMEN.md na batch 3: drie hele lijnen (Scrapstack-lijn volgt). Script `tools/grounded/fu_cries_batch5.py`, aanpak van de goedgekeurde batches; per lijn een gedeeld motief uit het echte geluid. Luisterpagina: https://claude.ai/artifact/5H8sVGemM9UkGPPAv1HsoE
+
+Ronde 1 (`batch5/r1/`, voorstel Claude, niet beluisterd, alleen spectrogram):
+- Lijnmotief sneeuwbolslak = zingend ijs (bevroren meren maken dalende laser-achtige "piuuw"-chirps).
+- Globsnail: slakje rekt zich nat uit (sjlurp), twee kleine ijs-piuw's (de tweede hoger), sneeuwglobe rinkelt na, 1,0 s.
+- Clionice: vier regelmatige zwemslagen onder water, op elke slag een piuw die hoger inzet; dan barst de bol en raast de storm erin (gedempt door het glas), 1,8 s.
+- Cryomet: komeet zwelt aan, kern ontploft; grote sinistere piuw's (twee lagen een tritonus uit elkaar) rollen weg over kreunende ijsschotsen, kosmisch gefonkel; aan het eind nog één klein Globsnail-piuwtje (het tragische), 3,2 s.
+- Lijnmotief jaguar = de echte zaagroep (raspende grommen, uit- en inademend) + mozaïeksteentjes.
+- Chiselcub: twee beiteltikjes, klein grommetje, raspend welpen-"mrrah" omhoog en omlaag, 1,0 s.
+- Mosaguar: zeven raspende grommen (uit/in), eerst versnellend dan vertragend, de laatste lang; na elke uitademing klikt een steentje; slot: gepolijst gesteente klinkt na, 2,8 s.
+- Lijnmotief blobfish = rubberachtige winegum-"boing".
+- Gumfish: dikke lippen gaan open (mwap), één wiebelende boing die omhoog veert, twee blije belletjes, 1,1 s.
+- Blobble: slobberige sjloerp, de boing zakt traag als pudding in (steeds lager, wiebel vertraagt), gemopper van dikke bellen, drie lagen ploffen neer (elke lager), 2,3 s.
+
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh
 

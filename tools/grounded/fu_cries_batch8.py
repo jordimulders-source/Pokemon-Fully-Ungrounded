@@ -900,6 +900,69 @@ def singulord5():
 
 SOORTEN5 = [('singulord', singulord5)]
 
+
+# Ronde 6 (19 dec). Jordi over Singulord r5: "het mag nog iets meer klinken als het king crimson geluidseffect uit
+# jojos bizarre adventure als je die kent". Uit het geheugen (niet gemeten): galm die achterstevoren aanzwelt, zwiepend
+# faserend metaal, de toon vervormt alsof een band vertraagt, en dan een harde knip naar stilte (de tijdsprong).
+def flanger(x, d_pts, fb=0.6):
+    """Zwiepend metaal: het geluid plus een kopie met een korte, bewegende vertraging (1-9 ms)."""
+    n = len(x); d = curve(d_pts, n) * SR
+    idx = np.arange(n) - d
+    y = x + fb * np.interp(idx, np.arange(n), x, left=0.0)
+    return norm(y + 0.5 * fb * np.interp(idx - d, np.arange(n), y, left=0.0))
+
+def bandrem(x, snel_pts):
+    """Bandvertraging: afspeelsnelheid per moment (1 = normaal, < 1 = lager en trager, zoals een band die afremt)."""
+    n = len(x); sp = curve(snel_pts, n * 2)
+    pos = np.cumsum(sp); pos = pos[pos < n - 1]
+    return np.interp(pos, np.arange(n), x)
+
+def omgekeerde_galm(x, d=0.05, g=0.75, k=12):
+    """Galm achterstevoren: zwelt aan in plaats van uit te sterven."""
+    return norm(ruimtegalm(norm(x)[::-1], d=d, g=g, k=k)[::-1])
+
+def tijdsprong(bron, L=1.1):
+    """King Crimson-achtig: aanzwellende omgekeerde galm + diepe omgekeerde dreun, gezwiept door een flanger,
+    de band remt af (toon zakt en vervormt), en dan een harde knip."""
+    n = int(L * SR)
+    x = omgekeerde_galm(bron)[-n:]
+    x = np.concatenate([np.zeros(max(0, n - len(x))), x])
+    x = x + 0.8 * np.concatenate([np.zeros(n - int(0.6 * SR)), dreun(0.6, 45)[::-1]])
+    x = flanger(norm(x), [(0, 0.009), (0.5, 0.002), (0.8, 0.007), (1, 0.001)], fb=0.7)
+    y = bandrem(x, [(0, 1.0), (0.6, 0.85), (1, 0.45)])
+    y = vervorm(norm(y), 2.0, 4500) * env([(0, 0), (0.25, 0.5), (0.6, 0.75), (0.93, 1), (1, 1)], len(y))
+    f = int(0.004 * SR); y[-f:] *= np.linspace(1, 0, f)          # harde knip
+    return y
+
+def singulord6():
+    # r5, maar het wormgat wordt een tijdsprong: hij dendert weg, alles zwelt achterstevoren aan, zwiept, remt af als een
+    # band en wordt in één klap afgeknipt; een tel stilte; dan staat hij er ineens weer (rochel en krijs razen langs) en
+    # slaat dicht met een zware dreun
+    a = singulord4()
+    a = a[:int(2.4 * SR)] * env([(0, 1), (0.8, 1), (1, 0.4)], int(2.4 * SR))
+    terug = leeg(1.4)
+    r = rochel(1.0, [(0, 30), (0.5, 60), (1, 25)], formanten=((200, 5), (480, 5), (1000, 6)), drive=3.5)
+    place(terug, r * env([(0, 0), (0.1, 1), (0.8, 0.9), (1, 0)], len(r)), 0.0)
+    k = kras(0.7, [(0, 600), (0.5, 850), (1, 400)], index=5.0, ratio=1.73, drive=3.5)
+    place(terug, 0.8 * k * env([(0, 0), (0.1, 1), (1, 0)], len(k)), 0.25)
+    terug = buitenaards(terug, delays=(0.0043, 0.0067, 0.0109), fb=0.78, ring=89.0, mix=0.5)
+    place(terug, 0.9 * sub(1.2, [(0, 70), (1, 40)], drive=3.0) * env([(0, 0), (0.2, 1), (1, 0)], int(1.2 * SR)), 0.1)
+    a = a[:int(2.2 * SR)] * env([(0, 1), (0.85, 1), (1, 0.3)], int(2.2 * SR))
+    sprong = tijdsprong(a[int(0.8 * SR):int(2.2 * SR)], 1.3)
+    wg = zuig(norm(a[int(1.3 * SR):int(2.2 * SR)]))                  # het wormgat uit r5 eronder
+    wg = wg[-int(1.25 * SR):] if len(wg) > int(1.25 * SR) else wg
+    f = int(0.004 * SR); wg[-f:] *= np.linspace(1, 0, f)
+    out = leeg(5.0)
+    place(out, a, 0.0)
+    place(out, 0.6 * wg, 1.85 + 1.3 - len(wg) / SR)
+    place(out, 0.8 * sprong, 1.85)
+    t0 = 1.85 + len(sprong) / SR + 0.25                              # een tel stilte na de knip
+    place(out, 1.0 * raas(terug, t_pass=0.45, v=140.0, d=1.5), t0 - 0.28)
+    place(out, 0.7 * dreun(0.45, 40), t0 + 0.95)
+    return eind(bijsnijden(out), echo_d=0.08, g=0.15)
+
+SOORTEN6 = [('singulord', singulord6)]
+
 SOORTEN = [('stellet', stellet), ('supernyx', supernyx), ('singulord', singulord),
            ('capybarrel', capybarrel), ('capykart', capykart), ('huacasa', huacasa),
            ('hornlet', hornlet), ('impalar', impalar), ('kudoro', kudoro)]
@@ -914,5 +977,5 @@ def main(outdir, soorten=None):
         print(f'{naam}: {len(x) / SR:.2f} s, piek/gem {e.max() / e.mean():.1f}, zwaartepunt {int((X * fr).sum() / X.sum())} Hz')
 
 if __name__ == '__main__':
-    uit = sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch8/r5'
-    main(uit, {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5}.get(uit.rstrip('/')[-2:], SOORTEN))
+    uit = sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch8/r6'
+    main(uit, {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5, 'r6': SOORTEN6}.get(uit.rstrip('/')[-2:], SOORTEN))

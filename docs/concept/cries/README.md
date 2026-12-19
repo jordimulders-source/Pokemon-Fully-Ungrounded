@@ -464,6 +464,10 @@ Jordi over r4 (letterlijk): "stellet lijn goed, singulord mag nog terugkomen aan
 
 Ronde 5 (`batch8/r5/`, `singulord5()`; niet beluisterd): Singulord r4 tot hij wegdendert, dan het einde achterstevoren ingezogen (wormgat), en hij schiet er weer uit: rochel en krijs razen opnieuw langs (doppler, sneller en dichterbij) en slaan dicht met een zware dreun, 4,7 s (korter dan Cosmodome 5,19 s).
 
+Jordi over Singulord r5 (letterlijk): "het mag nog iets meer klinken als het king crimson geluidseffect uit jojos bizarre adventure als je die kent" / "ja want dat wormgat geluid is tof maar het mag nog net iets meer namelijk".
+
+Ronde 6 (`batch8/r6/`, `singulord6()`; effect uit het geheugen, niet gemeten; niet beluisterd): het wormgat van r5 blijft eronder, daarover een tijdsprong (`tijdsprong()`: omgekeerde galm + omgekeerde dreun, flanger, bandvertraging, harde knip), een korte stilte, dan raast hij weer langs en slaat dicht, 5,05 s (net korter dan Cosmodome 5,19 s).
+
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh
 

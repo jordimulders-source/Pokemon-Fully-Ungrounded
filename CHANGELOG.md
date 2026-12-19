@@ -5630,3 +5630,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1251] - Cries batch 8: acht af, Singulord ronde 5 (19 dec)
 - Jordi: "stellet lijn goed, singulord mag nog terugkomen aan het eind, alsof die door zwarte gaten heen reist zelf, de rest goed". `docs/concept/cries/batch8/af/` = Stellet, Supernyx, Capykart, Huacasa (r4), Capybarrel, Kudoro (r2), Hornlet (r1), Impalar (r3). Singulord r5 (`batch8/r5/`): verdwijnt, wordt door een wormgat ingezogen en raast er opnieuw uit, 4,7 s (< Cosmodome). Niet beluisterd, nog niet in de ROM.
+
+### [v0.0.1252] - Cries batch 8: Singulord ronde 6 (19 dec)
+- Jordi: "het mag nog iets meer klinken als het king crimson geluidseffect uit jojos bizarre adventure", "dat wormgat geluid is tof maar het mag nog net iets meer". `docs/concept/cries/batch8/r6/singulord.wav` (`singulord6()`): wormgat van r5 + tijdsprong (omgekeerde galm, flanger, bandvertraging, harde knip), stilte, terugkeer; 5,05 s (< Cosmodome). Effect uit het geheugen, niet gemeten; niet beluisterd.

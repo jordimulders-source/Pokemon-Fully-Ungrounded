@@ -459,6 +459,13 @@ Ronde 3 (`regionaal/r3/`, `dustly3()` t/m `djrotom3()`):
 - Mr. Prime: geen frasetje meer maar één cry: tik, Mr. Mimes stapjes als één glijdende toon, monocle-ting. A = hobo uit de game een octaaf lager; B = Mr. Mimes eigen cry trager en lager.
 - DJ Rotom: nette remix op 120 bpm, alles op de tel: cry heel, vier vloeiende baby-scratches op de achtsten, stukjes op de tel, slot met bas, plaat stopt (3,4 s).
 
+Jordi over r3: "harpiary mag scherper, strenger, sterker, meer een roofvogel kreet met staal erin, mr prime b mag je nog iets strakker en netter, dan is die goed, dj rotom beter, maar kan nog iets meer een dj-beat worden, met een drum beat op de scratches en net wat beter getimed op de tel". Over de Dustly-lijn (r3) nog geen reactie.
+
+Ronde 4 (`regionaal/r4/`, `harpiary4()`, `prime4b()`, `djrotom4()`):
+- Harpiary: roofvogelkreet "KRIE-AAAH" met harde aanzet, snerpende bovenresonantie (2–3 kHz), raspend en hard vervormd zonder terugvouwen (`vervorm()`, 4x overbemonsterd), grondtoon laag (480–680 Hz); staal erin via metalen resonanties en metaalglans; KLANG vooraf, stalen vleugelslagen.
+- Mr. Prime B: cry precies bijgesneden, tik vlak ervoor, ting precies op het eind, minder galm.
+- DJ Rotom: boom-bap-beat (kick, snare + klap op 2 en 4, hihats op de achtsten) die ook onder de scratches doorloopt; elke klank met zijn gemeten inzet precies op de tel (`inzet()`).
+
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"
 

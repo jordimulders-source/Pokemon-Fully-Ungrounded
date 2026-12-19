@@ -746,12 +746,116 @@ def djrotom3():
 SOORTEN3 = [('dustly', dustly3), ('hauntflare', hauntflare3), ('gengas', gengas3), ('harpiary', harpiary3),
             ('mrprime_a', lambda: prime3('a')), ('mrprime_b', lambda: prime3('b')), ('djrotom', djrotom3)]
 
+# =================== Ronde 4 ===================
+# Jordi over r3: "harpiary mag scherper, strenger, sterker, meer een roofvogel kreet met staal erin, mr prime b mag
+# je nog iets strakker en netter, dan is die goed, dj rotom beter, maar kan nog iets meer een dj-beat worden, met
+# een drum beat op de scratches en net wat beter getimed op de tel".
+from fu_cries_evos3 import volume
+
+def vervorm(x, drive, cutoff=5200):
+    """Harde vervorming zonder terugvouwen: 4x overbemonsteren, tanh, alles boven cutoff weg, terug."""
+    n = len(x); k = 4
+    u = np.interp(np.arange(n * k) / k, np.arange(n), x)
+    y = np.tanh(drive * norm(u))
+    Y = np.fft.rfft(y); fr = np.fft.rfftfreq(len(y), 1 / (SR * k)); Y[fr > cutoff] = 0
+    return norm(np.fft.irfft(Y, len(y))[::k])
+
+def roofkreet(L, pts, rasp=0.5):
+    """Roofvogelkreet: harde aanzet, scherpe bovenresonantie (2-3 kHz = snerpend), raspende ruis die meetrilt, hard
+    vervormd; de grondtoon blijft laag (Harpiary r1 was te hoog)."""
+    n = int(L * SR); t = np.arange(n) / SR
+    f = curve(pts, n) * (1 + 0.01 * np.sin(2 * np.pi * 7 * t) + 0.008 * norm(lowpass(ruis(n), 50)))
+    ph = phase(f)
+    x = bl_saw(ph, f) + 0.5 * bl_sq(ph * 1.004, f * 1.004)
+    am = 1 - rasp + rasp * (0.5 + 0.5 * np.sin(2 * np.pi * 53 * t)) ** 2
+    x = x * am + 0.35 * rasp * norm(reso_stabiel(ruis(n), f * 4, q=3)) * am
+    x = 0.5 * x + reso_stabiel(x, np.clip(f * 4.5, 0, 3200), q=4) + 0.6 * reso_stabiel(x, np.clip(f * 2.2, 0, 2000), q=3)
+    return vervorm(x, 3.0) * env([(0, 0), (0.015, 1), (0.6, 0.9), (1, 0)], n)
+
+def harpiary4():
+    # KLANG + scherpe, strenge roofvogelkreet "KRIE-AAAH": korte felle aanzet omhoog, dan de lange kreet die hard
+    # inzet en zakt; staal zit erin (metalen resonanties + ringmod-glans op de kreet), metaal snerpt mee;
+    # twee zware vleugelslagen met staalklank.
+    L = 2.2
+    out = leeg(L)
+    place(out, 1.0 * aambeeld(230), 0.0)
+    k1 = roofkreet(0.22, [(0, 480), (1, 620)], rasp=0.4)
+    k2 = roofkreet(1.15, [(0, 600), (0.1, 680), (0.4, 620), (1, 380)], rasp=0.6)
+    for kr, t0, f0 in ((k1, 0.1, 540), (k2, 0.36, 620)):
+        tt = np.arange(len(kr)) / SR
+        glans_ = kr * np.sin(2 * np.pi * 1730 * tt)                    # inharmonische metaalglans
+        place(out, 0.85 * kr + 0.55 * staalstem(kr, f0) + 0.25 * norm(lowpass(glans_, 5000)), t0)
+    place(out, 0.3 * schraap_m(1.0, [(0, 2200), (0.4, 2600), (1, 1700)]), 0.4)
+    for t0 in (1.5, 1.76):
+        place(out, 0.8 * vleugelslag(0.28), t0)
+        place(out, 0.5 * aambeeld(310, 0.35), t0 + 0.01)
+    return eind(out, echo_d=0.09, g=0.2)
+
+def inzet(x, drempel=0.2):
+    """Eerste sample waar de klank echt begint (volume boven de drempel)."""
+    e = volume(x, 4)
+    return int(np.argmax(e > drempel))
+
+def prime4b():
+    # B strakker en netter: Mr. Mimes cry precies bijgesneden (geen aanloop, staart kort en netjes uitgedoofd),
+    # tik vlak ervoor, ting precies op het eind; minder galm.
+    x = tape(laad('mr_mime'), 0.82)
+    e = volume(x, 4); a = inzet(x, 0.08); b = len(e) - int(np.argmax(e[::-1] > 0.08))
+    x = x[a:b].copy(); f = int(0.04 * SR); x[-f:] *= np.linspace(1, 0, f)
+    L = 0.14 + len(x) / SR + 0.45
+    out = leeg(L)
+    place(out, 0.75 * tok(), 0.0)
+    place(out, 1.0 * norm(lowpass(x, 4500)), 0.14)
+    place(out, 0.3 * norm(speel('klokkenspel', 2093, 0.05, a=0.001, r=0.4)), 0.14 + len(x) / SR - 0.02)
+    return eind(out, echo_d=0.07, g=0.1)
+
+def djrotom4():
+    # DJ-beat (120 bpm, boom-bap): kick, snare + klap op 2 en 4, hihats op de achtsten, de hele tijd door, ook onder
+    # de scratches. Elke klank begint precies op de tel (inzet gemeten en gelijkgezet). Maat 1: de cry heel op tel 1;
+    # scratches op tel 3-4 (vier achtsten). Maat 2: stukjes op 1, 1-en, 2; het slot op tel 3 en de plaat stopt.
+    x = laad('rotom')
+    bt = 0.5; ac = bt / 2
+    L = 4.2
+    def op(dst, s, t):                                   # zet een klank zo neer dat zijn inzet precies op t valt
+        place(dst, s, max(0.0, t - inzet(s) / SR))
+    beat = leeg(L)
+    kick = (0, 3, 4, 5)                                  # achtsten in de maat
+    for k in range(int(3.5 / ac) + 1):
+        t0 = k * ac; s = k % 8
+        if s in kick:
+            op(beat, drum('drum_and_percussion_kick', 1.0), t0)
+        if s in (2, 6):
+            op(beat, drum('sc88pro_rnd_snare', 0.8), t0)
+            op(beat, 0.5 * norm(burst(0.08, 900, 4000, 0.02)), t0)           # klap
+        op(beat, drum('unknown_close_hihat', 0.45 if s % 2 == 0 else 0.3), t0)
+    sc = leeg(L)
+    op(sc, x, 0.0)
+    for k in range(4):
+        place(sc, zacht_scratch(x, 0.26, 0.42, ac, heen=(k % 2 == 0)), 2 * bt + k * ac)
+    for k, (a, b) in enumerate(((0.05, 0.2), (0.05, 0.2), (0.26, 0.5))):
+        op(sc, chop(x, a, b), 4 * bt + k * ac)
+    slot_ = chop(x, 0.62, 1.0)
+    op(sc, slot_, 6 * bt)
+    stop = x[int(0.8 * SR):]
+    m = int(0.5 * SR); pos = np.cumsum(np.linspace(1, 0.05, m)); pos = pos[pos < len(stop) - 2]
+    i = pos.astype(int); fr = pos - i
+    place(sc, (stop[i] * (1 - fr) + stop[i + 1] * fr) * np.linspace(1, 0.2, len(pos)), 6 * bt + 0.38)
+    bas = leeg(L)
+    for t0, f, d in ((0.0, 55, 0.45), (0.75, 55, 0.2), (1.0, 98, 0.45), (2.0, 82.4, 0.45), (2.5, 82.4, 0.2),
+                     (3.0, 49, 0.6)):
+        place(bas, sub808(d, [(0, f), (1, f)]), t0)
+    out = 0.55 * norm(beat) + 1.0 * norm(sc) + 0.5 * norm(bas)
+    eindt = 6 * bt + 0.38 + 0.55
+    return eind(out[:int(eindt * SR)], echo_d=0.06, g=0.1)
+
+SOORTEN4 = [('harpiary', harpiary4), ('mrprime_b', prime4b), ('djrotom', djrotom4)]
+
 SOORTEN = [('dustly', dustly), ('hauntflare', hauntflare), ('gengas', gengas), ('harpiary', harpiary),
            ('mrprime', prime), ('djrotom', djrotom), ('salticonda', salticonda)]
 
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3}.get(outdir.rstrip('/')[-2:], SOORTEN):
+    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4}.get(outdir.rstrip('/')[-2:], SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         e = np.convolve(x ** 2, np.ones(int(0.02 * SR)), 'valid')
@@ -759,4 +863,4 @@ def main(outdir):
         print(f'{naam}: {len(x) / SR:.2f} s, piek/gem {e.max() / e.mean():.1f}, zwaartepunt {int((X * fr).sum() / X.sum())} Hz')
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/regionaal/r3')
+    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/regionaal/r4')

@@ -1350,6 +1350,34 @@ def singulord15():
 
 SOORTEN15 = [('singulord', singulord15)]
 
+# Ronde 16 (19 dec). Jordi over r15: "prima, maar je kapt hem nu te vroeg af en die eind dreun is raar". De dreun
+# eruit was op 1,9 s afgeknipt (midden in zijn uitklinken). Nu: dreun eruit = r5 1,15-2,6 s (de hele dreun met
+# zijn natuurlijke uitklink), lange fade, de bas klinkt mee uit. Begin tot en met de bas = r15.
+def singulord16():
+    r5 = lees_wav(os.path.join(os.path.dirname(__file__), '../../docs/concept/cries/batch8/r5/singulord.wav'))
+    d0, piek, d1, d2 = 1.15, 1.45, 1.9, 2.6
+    harder = 1.35
+    a_, b_ = int(d0 * SR), int(d1 * SR)
+    deel1 = r5[:b_].copy()
+    deel1[a_:b_] *= curve([(0, 1.0), (0.25, harder), (1, harder)], b_ - a_)
+    f = int(0.15 * SR); deel1[-f:] *= np.linspace(1, 0, f)
+    dreun_ = r5[a_:int(d2 * SR)].copy() * harder                        # hele dreun incl. uitklink
+    f = int(0.6 * SR); dreun_[-f:] *= np.linspace(1, 0, f) ** 1.5
+    t_uit = 2.7
+    out = leeg(t_uit + len(dreun_) / SR + 0.1)
+    place(out, deel1, 0.0)
+    place(out, dreun_, t_uit)
+    Lb = t_uit + len(dreun_) / SR - piek                                # bas loopt door en klinkt met de dreun uit
+    bs = basss(Lb)
+    e_uit = (t_uit + (piek - d0) - piek) / Lb                           # tot de piek eruit vol, daarna uitklinken
+    place(out, 0.3 * bs * env([(0, 0), (0.06, 1), (e_uit, 1), (1, 0)], len(bs)), piek)
+    x = out
+    k = 0.8; ax = np.abs(x)
+    x = np.where(ax > k, np.sign(x) * (k + (1 - k) * np.tanh((ax - k) / (1 - k))), x)
+    return x
+
+SOORTEN16 = [('singulord', singulord16)]
+
 SOORTEN = [('stellet', stellet), ('supernyx', supernyx), ('singulord', singulord),
            ('capybarrel', capybarrel), ('capykart', capykart), ('huacasa', huacasa),
            ('hornlet', hornlet), ('impalar', impalar), ('kudoro', kudoro)]
@@ -1364,5 +1392,5 @@ def main(outdir, soorten=None):
         print(f'{naam}: {len(x) / SR:.2f} s, piek/gem {e.max() / e.mean():.1f}, zwaartepunt {int((X * fr).sum() / X.sum())} Hz')
 
 if __name__ == '__main__':
-    uit = sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch8/r15'
-    main(uit, {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5, 'r6': SOORTEN6, 'r7': SOORTEN7, 'r8': SOORTEN8, 'r9': SOORTEN9, 'r10': SOORTEN10, 'r11': SOORTEN11, 'r12': SOORTEN12, 'r13': SOORTEN13, 'r14': SOORTEN14, 'r15': SOORTEN15}.get(uit.rstrip('/').split('/')[-1], SOORTEN))
+    uit = sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch8/r16'
+    main(uit, {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5, 'r6': SOORTEN6, 'r7': SOORTEN7, 'r8': SOORTEN8, 'r9': SOORTEN9, 'r10': SOORTEN10, 'r11': SOORTEN11, 'r12': SOORTEN12, 'r13': SOORTEN13, 'r14': SOORTEN14, 'r15': SOORTEN15, 'r16': SOORTEN16}.get(uit.rstrip('/').split('/')[-1], SOORTEN))

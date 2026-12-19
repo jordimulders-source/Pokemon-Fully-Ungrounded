@@ -102,3 +102,4 @@ Bron en voorbeeld: Gnome-lijn (18 dec), `docs/concept/cries/README.md` (alle ron
 - Wijst Jordi een stuk van een oude ronde aan ("pak ronde 5 erbij"): bouw uit die wav zelf (knippen, kopiëren, gain), niet uit de functies opnieuw; dan blijft precies wat hij hoorde. Meet eerst met de RMS-curve welk stuk hij bedoelt.
 - "De dreun" in Jordi's woorden = wat hij als eerste grote klap hoort, niet de hoogste meetpiek: bij twijfel tussen pieken de tijd in seconden noemen en vragen, niet kiezen (Singulord r13 pakte 2,75 s i.p.v. 1,45 s).
 - Wat Jordi niet noemt, valt weg: "dreun in, bas, dreun uit" = alleen die drie, geen restjes uit de bronronde laten staan.
+- Een dreun kopiëren = mét zijn uitklink; als einde van een cry nooit op het knippunt van de bron afkappen (Singulord r15 "te vroeg afgekapt").

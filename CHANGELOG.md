@@ -5672,3 +5672,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1264] - Cries batch 8: Singulord ronde 15 (19 dec)
 - Jordi over r14: "nee geen kleine dreunen godverdomme", "in en uit". `docs/concept/cries/batch8/r15/singulord.wav` (`singulord15()`, uit de r5-wav): r5 tot 1,9 s met de dreun erin (×1,35), daarna alleen bas, dezelfde dreun eruit (×1,35, piek 3,0 s); 3,45 s. Niet beluisterd.
+
+### [v0.0.1265] - Cries batch 8: Singulord ronde 16 (19 dec)
+- Jordi over r15: "prima, maar je kapt hem nu te vroeg af en die eind dreun is raar". `docs/concept/cries/batch8/r16/singulord.wav` (`singulord16()`): als r15, maar de dreun eruit is r5 1,15–2,6 s (met zijn hele uitklink, lange fade) en de bas klinkt mee uit; 4,25 s. Niet beluisterd.

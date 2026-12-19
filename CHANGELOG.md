@@ -5552,3 +5552,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1227] - Cries batch 6, ronde 5: Wagogogon en Hexpress met de M2-drift (19 dec)
 - Jordi: "2 het beste, werk daar maar mee, de rest klinken als vogels". `docs/concept/cries/batch6/r5/` (`wagogogon5()`, `hexpress5()`): drift en rollen als zoemende rasp van metaaltikjes, geen klonken. Jordi daarna: "nog steeds niet helemaal tevreden, maar ik denk gewoon dat je dit niet kan". Niet beluisterd.
+
+### [v0.0.1228] - Cries batch 5 goedgekeurd (19 dec)
+- Jordi: "zet batch 5 naar af". `docs/concept/cries/batch5/af/` = Gumfish (r1), Globsnail, Clionice, Mosaguar, Scrapstack (r4), Chiselcub (r5), Cryomet, Blobble (r6). Nog niet in de ROM.

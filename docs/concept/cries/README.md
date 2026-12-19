@@ -302,7 +302,9 @@ Ronde 6 (`batch5/r6/`, alleen Cryomet en Blobble nieuw; de rest erbij gekopieerd
 - Cryomet: r5 ietsje korter: razen 1,3 s (was 1,6), tweede ineenstorting eerder, puin en schotsen korter, uitfaden; 4,4 s (was 5,3).
 - Blobble: korter en overdrevener: kortere val, MEGA-PLOP (nog dikker) met harde plakkerige tsjak, vier grote drilplops die wijder zwiepen met vette tsjaks, dikke slotplop; 1,9 s (was 2,9).
 
-**Af (`batch5/af/`):** Globsnail en Clionice (r4, "Slakken prima"), Mosaguar (r4, "prima voor nu"), Chiselcub (r5, "goed"). Nog niet in de ROM. Wachten: Cryomet en Blobble (r6), Scrapstack (r4, nog geen opmerking), Gumfish (r1, nog geen opmerking).
+**Af (`batch5/af/`):** Globsnail en Clionice (r4, "Slakken prima"), Mosaguar (r4, "prima voor nu"), Chiselcub (r5, "goed"). Nog niet in de ROM.
+
+**Goedgekeurd (Jordi, 19 dec: "zet batch 5 naar af"): `batch5/af/`** = Gumfish r1, Globsnail, Clionice, Mosaguar, Scrapstack r4, Chiselcub r5, Cryomet en Blobble r6. Nog niet in de ROM (stappen onder de Gnome-lijn).
 
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh

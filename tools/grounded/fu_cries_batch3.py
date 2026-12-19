@@ -417,12 +417,90 @@ def bootoo2():
 SOORTEN2 = [('hummlet', hummlet2), ('soulibri', soulibri2), ('picapau', picapau2), ('picaraio', picaraio2),
             ('pupoodle', pupoodle2), ('purrpillar', purrpillar2), ('lanymph', lanymph2), ('bootoo', bootoo2)]
 
+# ======================= ronde 3 =======================
+# Jordi over r2: "purrpillar moet die kreet aan het einde weg, dat moet gewoon viezig gerommel alleen zijn, picapau en raio
+# zijn minder goed, de goede dingen die je deed zijn weg en hoor er nog steeds geen pikachu of raichu in"
+# Spechten: terug naar de r1-basis (volle versnellende roffel met vonken; lach-ketting en donder), en de Pikachu/Raichu-vorm
+# herkenbaarder: medeklinkers (p-klikje, k-klik, 'tsj'-sis) en de klinkers i / a / oe als bewegend filter op de spechtklank.
+
+def lettergreep(L, pts, klinker, mk=None, mk_luid=0.6):
+    """Spechtklank (zaag + puls) door één resonantie die de klinker volgt (i hoog, a open, oe dicht); medeklinker vooraf:
+    'p' = droog klikje, 'k' = harde klik, 'tsj' = korte hoge sis, 'r' = rollende aanzet."""
+    n = int(L * SR); t = np.arange(n) / SR
+    f = curve(pts, n); ph = phase(f)
+    x = bl_saw(ph, f) + 0.5 * bl_sq(ph, f)
+    if mk == 'r':
+        x *= 1 - 0.7 * (t < 0.07) * (0.5 + 0.5 * np.sin(2 * np.pi * 45 * t))
+    x = reso_stabiel(x, curve(klinker, n), q=3.0) + 0.5 * reso_stabiel(x, f * 2, q=2) + 0.12 * x
+    x = norm(lowpass(np.tanh(1.4 * norm(x)), 4500)) * env([(0, 0), (0.05, 1), (0.6, 0.85), (1, 0)], n)
+    m = int(0.05 * SR)
+    if mk == 'p':
+        pre = burst(0.02, 800, 3000, 0.003)
+    elif mk == 'k':
+        pre = burst(0.03, 1200, 4500, 0.005) + 0.5 * tik(1800, 0.03)
+    elif mk == 'tsj':
+        pre = burst(0.08, 3000, 6000, 0.03)
+    else:
+        pre = None
+    if pre is not None:
+        uit = np.zeros(len(pre) + n)
+        place(uit, mk_luid * norm(pre), 0.0)
+        place(uit, x, len(pre) / SR * 0.6)
+        return norm(uit)
+    return x
+
+I, A, OE = 2500, 1300, 750
+
+def picapau3():
+    # r1: volle versnellende roffel met een vonkje op elke paar kloppen; dan "pi-ka-CHUUU!" (Pikachu-vorm):
+    # pi kort en hoog, ka kort met harde k, CHUUU met tsj-sis die omhoog buigt en weer zakt
+    out = np.zeros(int(1.45 * SR))
+    place(out, 0.7 * roffel(0.45, 16, 26), 0.0)
+    laag = np.zeros(len(out))
+    for t0 in (0.05, 0.17, 0.28, 0.38, 0.6, 0.95):
+        place(laag, rng.uniform(0.6, 1) * vonk(), t0)
+    place(out, 0.85 * lettergreep(0.1, [(0, 1600), (1, 1750)], [(0, I), (1, I)], 'p'), 0.52)
+    place(out, 0.85 * lettergreep(0.1, [(0, 1450), (1, 1400)], [(0, A), (1, A)], 'k'), 0.66)
+    place(out, 1.0 * lettergreep(0.55, [(0, 1350), (0.3, 1900), (0.55, 1850), (1, 1250)],
+                                 [(0, 1100), (0.3, OE), (1, OE)], 'tsj'), 0.8)
+    return eind(norm(out) + 0.25 * norm(laag), echo_d=0.06, g=0.2)
+
+def picaraio3():
+    # "rai-CHUUUU" (Raichu-vorm): rollende r en een a die naar i glijdt, dan een lange, lagere CHUU met tsj-sis die hoog inzet
+    # en ver zakt; de CHUU breekt uit in de lachende "ke-ke-ke-ke" van r1 die omlaag tuimelt, donderslag als slot;
+    # trage roffel en vonken erachter zoals in r1
+    L = 2.2; out = np.zeros(int(L * SR))
+    place(out, 0.9 * lettergreep(0.22, [(0, 950), (0.5, 1250), (1, 1150)], [(0, A), (1, I)], 'r'), 0.0)
+    place(out, 1.0 * lettergreep(0.6, [(0, 1150), (0.2, 1550), (0.5, 1400), (1, 1000)], [(0, 1100), (0.25, OE), (1, OE)], 'tsj'), 0.24)
+    for i, t0 in enumerate((0.9, 1.01, 1.12, 1.23)):
+        f0 = 1150 - 100 * i
+        place(out, 0.75 * kiew(0.09, [(0, f0 * 0.8), (0.3, f0), (1, f0 * 0.85)]), t0)
+    place(out, 0.85 * donderslag(0.7), 1.4)
+    laag = np.zeros(len(out))
+    place(laag, roffel(0.6, 20, 12, fr=800), 0.0)
+    for t0 in (0.3, 0.6, 1.0, 1.38, 1.45, 1.55):
+        place(laag, vonk(0.06), t0)
+    return eind(norm(out) + 0.2 * norm(laag), echo_d=0.08, g=0.25)
+
+def purrpillar3():
+    # r2 zonder de kreet aan het eind: alleen viezig gerommel (korrelig spinnen, kruipende schuifelstappen, natte smakjes)
+    L = 1.5; out = np.zeros(int(L * SR))
+    s_ = spinnen(1.4, rate=22, f=52)
+    korrel = 0.7 + 0.3 * norm(lowpass(rng.normal(0, 1, len(s_)), 12))
+    s_ = norm(np.tanh(2.0 * s_ * korrel))
+    place(out, 1.0 * s_ * env([(0, 0), (0.12, 1), (0.8, 0.9), (1, 0)], len(s_)), 0.0)
+    place(out, 0.5 * vacht(L, (0.05, 0.35, 0.65, 0.95, 1.25), zacht=0.7), 0.0)
+    laag = 0.7 * slijm(L) + 0.3 * pluis(L)
+    return eind(norm(out) + 0.25 * norm(laag), echo_d=0.07, g=0.2)
+
+SOORTEN3 = [('picapau', picapau3), ('picaraio', picaraio3), ('purrpillar', purrpillar3)]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in {'r2': SOORTEN2}.get(outdir.rstrip('/')[-2:], SOORTEN):
+    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3}.get(outdir.rstrip('/')[-2:], SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         print(f'{naam}: {len(x) / SR:.2f} s')
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch3/r2')
+    main(sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch3/r3')

@@ -143,6 +143,13 @@ Ronde 2 (`batch3/r2/`, alle acht):
 - Lanymph: uitgebouwd uit r1, 3,7 s: zelfde fladderen en huil, dan een tweede, hogere huil, een verre ijle echo van de huil (cryptid in de mist) en dwarrelend feeënstof.
 - Bootoo: spookfluit vooraf, de roep hoger (330–420 Hz i.p.v. 240–300) en minder rauw, lange spookgalm, ±40% zachter.
 
+Jordi over r2: "purrpillar moet die kreet aan het einde weg, dat moet gewoon viezig gerommel alleen zijn, picapau en raio zijn minder goed, de goede dingen die je deed zijn weg en hoor er nog steeds geen pikachu of raichu in". Hummlet, Soulibri, Pupoodle, Lanymph en Bootoo: geen opmerking (r2 blijft).
+
+Ronde 3 (`batch3/r3/`, alleen deze drie):
+- Picapau: r1-basis terug (volle versnellende roffel met vonken), dan "pi-ka-CHUUU" herkenbaarder: medeklinkers (p-klikje, harde k, "tsj"-sis) en de klinkers i / a / oe als bewegend filter op de spechtklank.
+- Picaraio: "rai-CHUUUU" (rollende r, a die naar i glijdt, tsj-sis, lange lagere CHUU die ver zakt), die uitbreekt in de lachende "ke-ke-ke-ke" van r1; donderslag, roffel en vonken erachter zoals in r1.
+- Purrpillar: r2 zonder de kreet: alleen viezig gerommel (korrelig spinnen, kruipende schuifelstappen, natte smakjes).
+
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh
 

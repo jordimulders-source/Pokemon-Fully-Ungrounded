@@ -5465,3 +5465,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1201] - Cries batch 4, ronde 2: alles behalve Sloshie (19 dec)
 - Jordi: "ik vind alleen sloshie goed", met punten per soort (letterlijk in `docs/concept/cries/README.md`). `docs/concept/cries/batch4/r2/` (`fu_cries_batch4.py`, `saunowman2()` t/m `mainglass2()`): Saunowman korte lome "ow" + gloeistenen; Yetitowel hetzelfde naar het extreme; Stinkling korte krgrghhrgh's; Hoatoxin meer gifgebubbel; Grainglass/Brainglass/Mainglass lopend zand dat per fase aanweziger wordt, met kort glasgeluidje, gloeilamp-ting en genie-effecten (Mainglass 3,1 s). Luisterpagina bijgewerkt.
+
+### [v0.0.1202] - Cries batch 3, ronde 3: Picapau, Picaraio, Purrpillar (19 dec)
+- Jordi: "purrpillar moet die kreet aan het einde weg, dat moet gewoon viezig gerommel alleen zijn, picapau en raio zijn minder goed, de goede dingen die je deed zijn weg en hoor er nog steeds geen pikachu of raichu in". `docs/concept/cries/batch3/r3/`: spechten terug op de r1-basis met een herkenbaardere Pikachu/Raichu-vorm (medeklinkers + klinkers als filter); Purrpillar alleen gerommel. Les in `docs/lessen/CRIES.md`.

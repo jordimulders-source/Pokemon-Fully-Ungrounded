@@ -109,6 +109,12 @@ Ronde 2 (`legendaries/r2/`, alleen deze twee): luisterpagina https://claude.ai/a
 - Yakuray: kop 1 sist (lagere, ratelende band) en roept, kop 2 antwoordt met een hogere, gladde sis en roep, dan beide tegelijk (twee sissen + de twee uit elkaar glijdende kreten); kreten krachtiger (zaag-ruwheid, minder gedempt, lichte vervorming).
 - Mamallpa: diepe inslag vooraan, een muur van koper (grondtoon, kwint, octaaf, elk drie ontstemde lagen) i.p.v. één hoorn, lager (73 → 110 Hz); de lichte feeklokjes (waarschijnlijk het "console start up"-gevoel) vervangen door diepe tempelklokken.
 
+Jordi over r2: "ik vind yakuray nog erg zwakjes klinken, de rest is goed. Yakuray klinkt meer als een soort van bubbel pokemon, niet als een enorme legendarische spookhydra".
+
+**Goedgekeurd: `legendaries/af/`** = Regiaqua, Regicosmo, Kunturay, Pumakay uit r1 en Mamallpa uit r2. Nog niet in de ROM.
+
+Ronde 3 (`legendaries/r3/`, alleen Yakuray): bellen en holle wiebeltoon (het bubbel-gevoel) weg. Zelfde opbouw (kop 1, kop 2, samen), maar elke kop brult nu: lage zaag + blok (±95–190 Hz), raspende AM, flinke vervorming, bandfilter dat opengaat, met een zachte jankende spooktoon erboven; sissen zwaarder (lage luchtstroom eronder) maar ondergeschikt aan de brullen (brul ±3× zo luid); diepe golf i.p.v. bellen; langere galm.
+
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"
 

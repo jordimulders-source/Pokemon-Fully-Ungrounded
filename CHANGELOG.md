@@ -5398,3 +5398,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1181] - Cries batch 2, ronde 3: Cuyby en Cuychu minder vogel (18 dec)
 - Jordi: "allemaal prima, al vind ik cuyby en cuychu iets teveel als vogels klinken". `docs/concept/cries/batch2/r3/`: zelfde melodie, nu een nasale knaagdier-piep met ruwe ondertoon i.p.v. een fluit. Les in `docs/lessen/CRIES.md`.
+
+### [v0.0.1182] - Cries legendaries, ronde 1 (19 dec)
+- Jordi: "begin achteraan met een aantal pokemon cries maken". Achteraan NAMEN.md: Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa in `docs/concept/cries/legendaries/r1/` (script `tools/grounded/fu_cries_legendaries.py`; elk een eigen klankbron én eigen ritme; Regi's houden de digitale piepfamilie; beschrijving in `docs/concept/cries/README.md`). Nieuw: `tools/grounded/fu_cries_pagina.py` bouwt de luisterpagina uit NAMEN.md + wav's. Luisterpagina: https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh. Nog niet in de ROM.

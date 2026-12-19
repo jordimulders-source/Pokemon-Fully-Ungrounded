@@ -5509,3 +5509,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1213] - Cries batch 5, ronde 2 (19 dec)
 - Jordi over r1: Globsnail meer ijsslak (kruipend, slimy, sneeuwvlokken) en Clionice trekt dat door, Cryomet desastreuzer, Chiselcub "alsof zijn cry ook gechiseld wordt", Mosaguar minder twinkly en mozaïek dat klakt terwijl hij loopt, Blobble een "ultieme splashende chagrijnige pudding" die landt. Ronde 2 in `docs/concept/cries/batch5/r2/` (Gumfish r1), `fu_cries_batch5.py`; details in `docs/concept/cries/README.md`. Luisterpagina bijgewerkt. Niet beluisterd; nog niet in de ROM.
+
+### [v0.0.1214] - Cries Evolutions of existing Pokémon: alle veertien af (19 dec)
+- Jordi over r7: "Krickestro goed, Ledinaut variant met de gitaar". Krickestro (r7) en Ledinaut (r7-B) naar `docs/concept/cries/evos/af/`; daarmee zijn alle veertien Evolutions of existing Pokémon af. Nog niet in de ROM.

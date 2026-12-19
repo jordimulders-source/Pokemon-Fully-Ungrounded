@@ -131,6 +131,16 @@ Ronde 2 (`batch4/r2/`, Sloshie = r1 erbij gekopieerd):
 - Brainglass: puur lopend zand (meer dan Grainglass), dan een gloeilamp-geluidje (klikje + heldere "ting" die omhoog glanst), 1,5 s.
 - Mainglass: zand loopt de hele tijd en is het meest aanwezig; genie-effecten: magische belletjesglissando omhoog, "poef", zwevende djinn-toon met glans, glissando omlaag, 3,1 s.
 
+Jordi over r2: "saunowman mag iets langer het gloei geluid, yetitowel ook, stinkling mag iets meer krgkrg keel geluid, iets minder vol, Grainglass iets minder hard zand en iets langer, de brainglass bliep is te mechanisch en niet genoeg tekenfilm oh ik heb een idee lightbulb. Mainglass bijna goed, maar je doet dezelfde uhhhhhuuuh als bij de meeste cries, dat is geen genie" (Hoatoxin r2 geen punten).
+
+Ronde 3 (`batch4/r3/`, Sloshie r1 en Hoatoxin r2 erbij gekopieerd):
+- Saunowman: r2, gloeistenen langer (sissen voor en na de ow), 2,1 s.
+- Yetitowel: r2, gloeistenen langer (sissen en knappen ver na de OOOOW), 3,2 s.
+- Stinkling: dunne "krgkrg": losse droge keelklikjes die je apart hoort, hoogdoorlaat (minder vol), 1,0 s.
+- Grainglass: zand zachter (half zo luid, minder korrels) en langer (0,85 s), dan hetzelfde glasgeluidje, 1,4 s.
+- Brainglass: tekenfilm-idee i.p.v. de bliep: fluitje dat omhoog schiet + warme "pling" met vibrato en drie fonkeltjes, 1,9 s.
+- Mainglass: de djinn-toon (de "uhhhhhuuuh") eruit; in de plaats een rondwervelende wolk magie-belletjes tussen de glissando's, 3,1 s.
+
 Jordi over r1: "wat is dat gebrom bij hummlet en soulibri? Soulibri mag iets langer ook qua cry. Picapau en Picaraio super cool idee, maar zou grappig zijn om de cries qua vorm iets meer op pikachu en raichu te laten lijken, maar wel met het soundfont dat je nu doet. Pupoodle moet lekker cozy klinken alsof die een beetje aan het schuifelen is met die dikke vacht, purrpillar ook, maar net ietsje kruiperiger en viezer. Lanymph mag echt een lange cry, wat meer fairy cryptid achtig, maar uitbouwend uit de huidige basis. Bootoo mag nog iets mysterieuzer/ghost achtiger, iets hoger en iets minder luid". (Het gebrom was de vleugelzoem: een lage toon van ±75 Hz.)
 
 Ronde 2 (`batch3/r2/`, alle acht):
@@ -149,6 +159,12 @@ Ronde 3 (`batch3/r3/`, alleen deze drie):
 - Picapau: r1-basis terug (volle versnellende roffel met vonken), dan "pi-ka-CHUUU" herkenbaarder: medeklinkers (p-klikje, harde k, "tsj"-sis) en de klinkers i / a / oe als bewegend filter op de spechtklank.
 - Picaraio: "rai-CHUUUU" (rollende r, a die naar i glijdt, tsj-sis, lange lagere CHUU die ver zakt), die uitbreekt in de lachende "ke-ke-ke-ke" van r1; donderslag, roffel en vonken erachter zoals in r1.
 - Purrpillar: r2 zonder de kreet: alleen viezig gerommel (korrelig spinnen, kruipende schuifelstappen, natte smakjes).
+
+Jordi over r3: "ben je maar wat aan het doen met picapau en raio of ben je het echt aan het baseren op de chu's?" (r2/r3 waren gebaseerd op de anime-stem uit het geheugen, niet op de echte cries) · "ja dat was het hele idee".
+
+Ronde 4 (`batch3/r4/`, Picapau en Picaraio): vorm gemeten op `sound/direct_sound_samples/cries/pikachu.wav` en `raichu.wav` (sterkste toon per 20 ms; alleen de vorm, niets geknipt), in de spechtklank; toonverloop van het resultaat nagemeten.
+- Pikachu gemeten (0,78 s): lage zoem glijdt omhoog 120 → 300 Hz, hoge piek ±900–1060, dipje 760 → 460 → 620, dan lang rondtollend getril (elke ±0,08 s 630 → 370 → 270 → 320) dat wegzakt. Picapau: r1-roffel met vonkjes vooraf, dan precies die vorm ×1,5 omhoog.
+- Raichu gemeten (1,12 s): vaste hoge toon ±1160 Hz met beving (0,55 s), ruisige brul met zwervende klankkleur 570 → 1500 → 700 → 1080 Hz (0,4 s), lagere zoem die wegebt. Picaraio: die vorm ×0,8 (vaste spechtkreet ±920 Hz met beving, ruisige brul + donderslag uit r1), de uitloop als de lachende "ke-ke-ke" uit r1; trage roffel en vonken erachter.
 
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh
@@ -229,6 +245,21 @@ Ronde 3 (`evos/r3/`, script `tools/grounded/fu_cries_evos3.py`): waar Jordi "rem
 - Volugo: r2 met het glijden (wind) 0,7 → 1,25 s. 2,5 s.
 - Batango: kwetter-trapjes ondersteboven, HAP in een vrucht, leegslurpen, krijsende vleerhonden (gekrakeel), één honk, vleugels dicht. 2,3 s.
 - Ledinaut: Ledian origineel als opening, dan zijn melodie x2,5 trager als heldenfanfare (koper + strijkers, origineel gerekt eronder), slotnoot lang, raket, kosmische glans. 3,3 s.
+
+Jordi over r3 (letterlijk): "Hitmongroove goed idee, maar veel meer samba geluid nog eroverheen. Krassault moet nog een klein beetje meer rupsbanden gerol over de cry heen. Shuppetto moet aan het einde echt ghostly opeens wegzakken, gewoon eerie snel. Skinguin goed. Dundragoon ook op die kleine hoge cry aan het einde na. Bibuilder geen idee wat er daar voor valse kreet komt na het goede bouw/kauw geluid, Solclipse mag nog net wat langer duren. Klinkt Batango echt als een fruitvampier en niet als een vogel? Ledinaut is nu teveel de cry van ledian en dingen erna, de cry moet de basis zijn, niet de voorkant. Krickestro aardig begin, maar het geluid moet rijker en meer orkestraal, strijkers, blazers"
+
+**Af:** Skinguin (r3) erbij in `evos/af/`. Alphyena en Volugo (r3) kregen geen nieuwe opmerking: wachten.
+
+Ronde 4 (`evos/r4/`, script `tools/grounded/fu_cries_evos4.py`), alleen het genoemde:
+- Hitmongroove: volle batucada over de hele cry (surdo's 1e/2e, caixa in 16en met accenten, repinique-roepjes, tamborim, agogô, chocalho, cuíca, fluitjes), groove loopt door tot het slot. 3,5 s.
+- Krassault: doorlopend rupsbandgerol (lage rommel die op het tempo van de schakels pulseert + klanken) over de hele cry.
+- Shuppetto: lach als r3, uithaal korter, dan stort hij ineens weg (toon valt in 0,3 s naar ±30 Hz, holle zwevende boventoon, ruis die mee omlaag zuigt).
+- Dundragoon: r3 zonder het boortje (het hoge eindje).
+- Bibuilder: tikken ongewijzigd; de zelfgemaakte zeur ("valse kreet") vervangen door de echte Bidoof-stijging en de Bibarel-val (stukken uit hun cries, 4 halve tonen lager, iets gerekt).
+- Krickestro: rijker orkest in akkoorden: violen 1 en 2 (octaaf en terts eronder), altviolen, celli, bassen (strijkers met eigen vibrato per stem, klankkast-resonanties, strijkruis), fluiten en klarinetten op de de-le-le, hoorns en trompetten op de whoop; Kricketune zelf zachter erin.
+- Solclipse: Solrock x2,8 i.p.v. x2,2. 3,6 s.
+- Batango: geen toon-trapjes meer (die klonken als vogel): tongklikjes, schor raspend gekrakeel dat aanzwelt en afknapt, hap, slurp, ruziënde krijsen, honk, vleugels.
+- Ledinaut: de Ledian-cry is de ruggengraat over de hele lengte (bandje x0,65, x3,5 gerekt); koper en strijkers spelen zijn melodie tegelijk, kosmische laag zwelt mee, raket onder de laatste noot. 3,2 s.
 
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"

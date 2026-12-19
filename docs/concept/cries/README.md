@@ -360,6 +360,12 @@ Ronde 4 (`batch7/r4/`; Flytron r2, Impyre r3, Sputnot/Orbiwatch r1 erbij gekopie
 - Blasphlamous: de hel gaat open: diep rommelend inferno met vlagen die opvlammen (`hellevuur()`), brul uit drie stemmen nog lager met wiebel, zakt weg in de vlammen; grote donkere galm, 3,4 s.
 - Cosmodome: na de nette maat lopen er dingen doorheen die er niet horen: de maat in twee tempo's tegen elkaar in, dertig zenders, modem-datastoten, ruisuitbarstingen, piepjes achterstevoren, vastlopende stotterende zenders, kieperende toonglijders; slot-"bie-oop?" vals, digitaal gekraakt en stotterend afgebroken, 5,1 s.
 
+Jordi over r4 (letterlijk): "buzzquito klinkt nog steeds niet als een mug, klinkt veel meer als een apparaat, weet je niet hoe een mug klinkt? Cosmodome is nog steeds te veilig, mag luider, chaotischer". Antwoord Claude: een mug zoemt niet raspend; het is een dunne, bijna zuivere hoge fluittoon van de vleugels (400-700 slagen per seconde, zwakke boventonen); het typische zit in de vlucht: vlak bij je oor zwelt hij sterk aan en af en wiebelt de toon mee (doppler). De rasp, pulsgolf en robottreetjes uit r2-r4 maakten er een apparaat van.
+
+Ronde 5 (`batch7/r5/`; Flytron r2, Impyre r3, Blasphlamous r4, Sputnot/Orbiwatch r1 erbij gekopieerd):
+- Buzzquito: echte mug (`echtemug()`: fluittoon 560 Hz, luidheid en toon volgen een vliegpad langs je oor), zwiept langs, komt terug en blijft zeurend hangen; robot alleen in het vonkje bij de steek; gifbelletjes, 1,95 s.
+- Cosmodome: luider (chaos hard samengeperst, gemiddeld ±2x zo luid als r4) en chaotischer: nette maat hapert al, drie maten tegen elkaar in, zestig zenders, dubbel zoveel modemkraak, knallende ruisuitbarstingen, duikende tonen, gierende feedbacktoon die klimt; kapot slot, 5,2 s.
+
 ## Batch 8 (`batch8/`, 19 dec): Stellet, Supernyx, Singulord, Capybarrel, Capykart, Huacasa, Hornlet, Impalar, Kudoro
 Jordi: "volgende groep cries, vanaf stellet". Negen i.p.v. acht, zodat de impala-lijn heel blijft. Script `tools/grounded/fu_cries_batch8.py`. Luisterpagina: https://claude.ai/artifact/RAQuDKJ9XXfPasgX71SBt8
 

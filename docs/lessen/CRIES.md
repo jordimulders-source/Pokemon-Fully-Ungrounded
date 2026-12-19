@@ -52,3 +52,4 @@ Bron en voorbeeld: Gnome-lijn (18 dec), `docs/concept/cries/README.md` (alle ron
 - Eén gesprek per lijn of groep houdt het overzichtelijk; nieuwe lijn = nieuwe `rN()`-functie of eigen script naast `fu_cries.py`.
 
 - **Geen zaag-"uhhhhuuuh" als hoofdtoon voor elke soort:** Mainglass r2 (djinn als warme zaagtoon met bewegend filter) was "dezelfde uhhhhhuuuh als bij de meeste cries, dat is geen genie" (Jordi, 19 dec). Effectsoorten (genie, gloeilamp) krijgen het effect zelf (belletjes, glissando, tekenfilm-pling), geen zaagtoon eronder; en effecten tekenfilmachtig, niet mechanisch (Brainglass-bliep "te mechanisch").
+- **wav inlezen voor controle:** `np.frombuffer(..., np.uint8) - 128` loopt over (uint8) en geeft een spectrogram vol ruis; eerst `.astype(float)`. `knock()` heeft een 2,7×-boventoon: boven ±2,2 kHz vouwt die terug, gebruik dan `klik()` uit `fu_cries_batch5.py`.

@@ -290,6 +290,14 @@ Ronde 5 (`batch5/r5/`; Globsnail, Clionice, Mosaguar, Scrapstack = r4, Gumfish =
 - Chiselcub: veel meer beitel: snel tik-tik-tik van hamer op beitel (heldere stalen "tsjink" + steentik + splinters), de beitel schraapt tussendoor over de steen, stenen welpenstem zachter in stukjes, harde laatste slag, brokjes, 1,6 s.
 - Blobble: plop en plakkerig voorop, weinig ruis: landt met een gigantische dikke PLOP, drilt in een reeks puddingplops (lage stroperige "bloop" die snel omhoog schiet; groot-klein, steeds trager en lager) met telkens een plakkerige "tsjak" waar hij loskomt; drilstem zacht eronder; laatste dikke plop, 2,9 s.
 
+Jordi over r5 (letterlijk): "blobble mag korter en nog wat overdrevener, cryomet ietsje korter, chiselcub goed".
+
+Ronde 6 (`batch5/r6/`, alleen Cryomet en Blobble nieuw; de rest erbij gekopieerd):
+- Cryomet: r5 ietsje korter: razen 1,3 s (was 1,6), tweede ineenstorting eerder, puin en schotsen korter, uitfaden; 4,4 s (was 5,3).
+- Blobble: korter en overdrevener: kortere val, MEGA-PLOP (nog dikker) met harde plakkerige tsjak, vier grote drilplops die wijder zwiepen met vette tsjaks, dikke slotplop; 1,9 s (was 2,9).
+
+**Af (`batch5/af/`):** Globsnail en Clionice (r4, "Slakken prima"), Mosaguar (r4, "prima voor nu"), Chiselcub (r5, "goed"). Nog niet in de ROM. Wachten: Cryomet en Blobble (r6), Scrapstack (r4, nog geen opmerking), Gumfish (r1, nog geen opmerking).
+
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh
 

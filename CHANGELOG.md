@@ -5546,3 +5546,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1225] - Cries regionaal, ronde 3 (19 dec)
 - Jordi over r2 (letterlijk in `docs/concept/cries/README.md`). Ronde 3 (`docs/concept/cries/regionaal/r3/`, `fu_cries_regionaal.py`): Dustly-lijn giftiger en fouter (valse klankwolken, zure zweem, gifbellen, wegzakkende slotjes); Harpiary lager en van staal; Mr. Prime één cry in plaats van een muziekje (A hobo, B Mr. Mimes eigen cry trager); DJ Rotom een nette remix op de tel. Luisterpagina bijgewerkt, lessen in `docs/lessen/CRIES.md`. Niet beluisterd, nog niet in de ROM.
+
+### [v0.0.1226] - Cries batch 5, ronde 6; vier af (19 dec)
+- Jordi over r5: "blobble mag korter en nog wat overdrevener, cryomet ietsje korter, chiselcub goed". Ronde 6 in `docs/concept/cries/batch5/r6/`: Cryomet 4,4 s (was 5,3), Blobble korter (1,9 s) en overdrevener. In `docs/concept/cries/batch5/af/`: Globsnail, Clionice, Mosaguar (r4), Chiselcub (r5). Luisterpagina bijgewerkt. Niet beluisterd; nog niet in de ROM.

@@ -21,11 +21,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): POSE: the back sprite does NOT have to keep the pose of my image; like official Gen 3 back sprites (Hitmonlee's back sprite is simply crouched), use a simple, calm pose seen from behind. an upright pink firework rocket with diagonal yellow stripes and a pointed tip, with a pink axolotl-like creature coiled around it: its cream head with pink feathery gill frills sits at the top right of the rocket, its pink-red body winds around the rocket and its finned red tail curls out below the bottom of the rocket; we see the back of the rocket with its stripes and the pink body wrapped around it; the head is turned in profile at the right side so one eye and the pink gill frills are visible.
+Body plan (keep it): POSE: the back sprite does NOT have to keep the pose of my image; like official Gen 3 back sprites (Hitmonlee's back sprite is simply crouched), use a simple, calm pose seen from behind. an upright pink firework rocket with diagonal yellow stripes and a pointed tip; the rocket is the biggest part of the creature and fills most of the image; a pink creature is coiled tightly around it like a thin ribbon: its cream head with pink feathery gill frills sits at the top right of the rocket, its body is only a thin pink-red band that winds tightly around the rocket and its finned red tail curls out below the bottom of the rocket; we see the back of the big striped rocket with the thin pink band wrapped around it; the head is turned in profile at the right side so one eye and the pink gill frills are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; the creature holding the rocket in its hands; arms or legs; a separate rocket and creature side by side; the gill frills missing.
+AVOID: a small creature with empty space around it; a thick axolotl body; a thin rocket; the creature holding the rocket in its hands; arms or legs; a separate rocket and creature side by side; the gill frills missing.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

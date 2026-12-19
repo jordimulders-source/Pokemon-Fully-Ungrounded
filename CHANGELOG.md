@@ -5752,3 +5752,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1285] - Rugprompts Hitmongroove en Hitmonlee (regional): rustige pose
 - Jordi koos "Rustige pose". Body plan van beide rugprompts beschrijft nu alleen een rechtop gehurkte houding van achteren (zoals de Gen 3 Hitmonlee-rug), zonder handstand/omhaal; AVOID verbiedt nu handstand/ondersteboven resp. omhaal/hoog geheven been i.p.v. rechtop staan. Werkbank bijgewerkt (versie 1797684178-59da).
+
+### [v0.0.1286] - Ruggen: Clionice, Cryomet, Pitarex af; knipvoorstellen en vier prompts
+- Werkbank-af omgezet naar `graphics_proef/rug_af/` (Gemini-beeld in `gemini/`, natief in `nat/`, `bouw.py`): Clionice, Cryomet, Pitarex. Nu 33 ruggen af.
+- Bootoo, Pitaleap, Pyrowyrm ("stukje onderkant knippen"): twee knipversies per soort als claude-beeld in de werkbank (Bootoo/Pyrowyrm 52 en 46 rijen, Pitaleap 44 en 38 rijen).
+- Prompts aangepast op Jordi's notities: Princadee met beide vleugels gevouwen ("pose met de vleugel niet gespreid") en het oog zoals op de front (zwart in het zwarte masker, één wit glimpje, geen wit oogwit/rood oog); Pupoodle zonder konijnenoren (vergelijking "like a rabbit's ears" weg, korte insectenvoelers); Axolaunch: vuurpijl is het grootste deel, lijf een dunne band eromheen; Picaraio: staartkoord één open lijn vanaf het lijf naar de bliksem, geen gesloten ring. Werkbank bijgewerkt (versie 1797685097-9d2d).
+- Open: de kuif van Picaraio (Jordi: "gekke kuif naast de antennes die daar helemaal niet hoort").

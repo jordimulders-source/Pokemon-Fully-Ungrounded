@@ -21,11 +21,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a plump light brown four-legged animal with a wooden barrel lying around its body (orange-brown planks with two dark grey metal bands), a big blunt dark grey snout with two small white front teeth below it and two small round ears; we see the barrel around its back with the two bands, the brown rump and the rear legs, with no tail; the head is turned in profile over its shoulder at the right side so one eye, the dark grey snout with the two white teeth and one small ear are visible.
+Body plan (keep it): a plump light brown four-legged animal with a wooden barrel lying around its body (orange-brown planks with two dark grey metal bands), a big blunt dark grey snout with two small white front teeth below it and two small round ears; we see the barrel around its back with the two bands, a small brown rump with a short stubby tail (a little nub) and the rear legs; the barrel is the biggest part of the body and the rump behind it is small, much smaller than the barrel; the head is turned in profile over its shoulder at the right side so one eye, the dark grey snout with the two white teeth and one small ear are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; a tail; a barrel standing upright on its back; a pointed snout; a smile.
+AVOID: a small creature with empty space around it; a huge or round rump; no tail; a long tail; a barrel standing upright on its back; a pointed snout; a smile.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -51,11 +51,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a large orange-brown animal with a blunt snout and small round ears lying on top of a wooden go-kart with four round wooden wheels, held by a dark grey strap, with a tall tower of colored blocks on its back (blue at the bottom, then red, yellow and a green pointed roof); we see the back of the animal, the block tower and the rear of the wooden kart with its wheels; the head is turned in profile over its shoulder at the right side so one eye, the blunt snout and one small ear are visible; no teeth.
+Body plan (keep it): a large orange-brown animal with a blunt snout and small round ears lying on top of a wooden go-kart with four round wooden wheels, held by a dark grey strap, with a tall tower of colored blocks on its back (blue at the bottom, then red, yellow and a green pointed roof); the animal's body lies ON TOP of the kart and stays separate from it: the kart is a wooden vehicle underneath the animal, and its rear end is made of wooden planks with two round rear wheels, not of the animal's body; we see the back of the animal lying on the kart, the block tower and the wooden rear of the kart with its wheels; the head is turned in profile over its shoulder at the right side so one eye, the blunt snout and one small ear are visible; no teeth.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; teeth; a steering wheel or a driver; a real car with metal parts; the block tower missing.
+AVOID: a small creature with empty space around it; the animal's body forming the rear of the kart; a kart shaped like an animal; teeth; a steering wheel or a driver; a real car with metal parts; the block tower missing.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -81,11 +81,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a mound-shaped building of grey stone blocks with stepped terraces going up, crowned by several small pointed triangular stone peaks, and small patches of green moss; on the front it has two small glowing amber-gold slit eyes and a dark doorway; we see the back of the stone building: plain stepped stone walls with moss patches and the small pointed stone peaks on top, no doorway and no eyes.
+Body plan (keep it): a mound-shaped building of grey stone blocks with stepped terraces going up, crowned by several small pointed triangular stone peaks, and small patches of green moss; on the front it has two small glowing amber-gold slit eyes and a dark doorway; TURN IT AROUND: the highest part of the building (the tall stepped part with the small pointed stone peaks) is its BACK, and we look at that back: the high part is closest to the viewer and fills the left and middle of the image; from there the building slopes down toward its front, which faces away to the upper right and is lower; the doorway and the eyes are on that far, low front side, so they are not visible. We see plain stepped stone walls with moss patches and the pointed peaks on top of the high back part.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; windows, eyes or a doorway on the back; one single big pointed pyramid top; arms or legs; plants growing out of the top.
+AVOID: a small creature with empty space around it; the highest part at the far right or at the front; the same view as my image; windows, eyes or a doorway on the back; one single big pointed pyramid top; arms or legs; plants growing out of the top.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

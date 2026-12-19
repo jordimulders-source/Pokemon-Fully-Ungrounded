@@ -5776,3 +5776,15 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1290] - Rowmate-rug: gat in de herbrand dicht
 - Jordi: "de voorkant van de kano nu niet helemaal netjes afgerond, waar het rietje zat, zit nu een gat". Het rietje liep over de achterrand van de herbrand; bij het weghalen verdween die rand (x 35–40, y 25–27). Grijze achterrand met zwarte lijn erboven teruggezet in de stijl van het stuk ernaast. `rug_af/rowmate.png`, in de werkbank als v2 naast v1.
+
+### [v0.0.1291] - Ruggen: avondbatch afgekeurd, acht prompts aangepast, Singulord geknipt
+- Jordi: "Echt een verschrikkelijke batch, alles wat fout kon gaan, ging fout, plus meer". Prompts aangepast, alleen op Jordi's notities:
+  - Capybarrel ("Geen staart en de kont is enorm"): kort staartje (nopje), kleine kont achter het grotere vat; "no tail" eruit.
+  - Capykart ("Achterkant van de kart is opeens het lichaam van de capybara"): dier ligt OP de kart, achterkant van de kart is hout met twee wielen.
+  - Cosmodome ("Verkeerd om, de grootste bol moet vooraan zitten"): grootste bol aan de voorkant (rechtsboven, van de kijker af), kleinere bol vooraan bij de kijker.
+  - Huacasa ("hij is niet gedraaid, de hoge kant zou juist de achterkant moeten zijn"): omgedraaid, hoge deel met puntjes = achterkant dichtbij, lage voorkant met deur van de kijker af.
+  - Orbiwatch ("alleen het gezicht is weggepoetst, maar dit is geen achterkant"): helemaal omgedraaid, achterkant van de capsule naar de kijker, groot zonnepaneel nu links.
+  - Sputnot ("nu staan de stukken strepen de verkeerde kant op"): lijn van boven naar beneden buigt naar rechts, evenaar boogt omhoog.
+  - Stellet ("Staart klopt niet, lichaam te groot, vleugel anders en zit veel te hoog"): klein lijf, kleine vleugel net achter de kop (niet hoger dan het midden van de kop), staartvin als halve maan met twee punten.
+  - Supernyx ("helemaal niet in verhouding? Lijkt super dik"): verhoudingen van de front, compact lijf, vleugels groter dan het lijf.
+- Singulord ("Zou het zwart gat effect niet aan beide kanten van de buik moeten? Zo niet, prima, maar halverwege de buik afknippen"): op de front zit het zwarte gat alleen aan de buikkant; geknipt na rij 43 (romp y 33–53). In `rug_af/` (52) en als claude-beeld in de werkbank. Werkbank versie 1797707313-11b7.

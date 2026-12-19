@@ -124,11 +124,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a small round dragon: a bright blue head with a big rounded snout and a white star-like eye, a round pale white-blue body, small pointed blue front paws, a small pale blue membrane wing with a darker blue edge and a pointed blue tip rising from its back, a blue split tail fin and small blue feet; we see its round pale body from behind with the pale blue wing rising from its back and the split tail fin sticking out at the LEFT side; the head is turned in profile over its shoulder at the right side so the blue snout and the white eye are visible.
+Body plan (keep it): a small round dragon: a bright blue head with a big rounded snout and a white star-like eye, a small round pale white-blue body (not much bigger than the head), small pointed blue front paws, one small pale blue membrane wing with a darker blue edge and a pointed blue tip, about as big as the head, attached at the top of the back just behind the head, with its top no higher than the middle of the head, a short blue tail fin shaped like a small crescent with two points, and small blue feet; we see its small round pale body from behind with the small wing just behind the head, and the crescent tail fin sticking out low at the LEFT side with its two points facing left; the head is turned in profile over its shoulder at the right side so the blue snout and the white eye are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; big feathered or bat wings; a long neck; a smiling or open mouth; horns.
+AVOID: a small creature with empty space around it; a big body; a wing high above the head; a tail fin like two separate spikes; big feathered or bat wings; a long neck; a smiling or open mouth; horns.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -143,11 +143,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a purple dragon with a round body that has a bright exploding star (an orange-yellow burst with cracks) glowing in its chest, glowing red-orange cracks over the body, two pointed purple wings with fiery red-orange lower edges spread wide, breaking up at the tips into small loose purple shards, a purple tail curling upward with a red underside, and short legs; we see its purple back with the glowing cracks, the two wings spread wide with the loose shards at their tips, and the curled tail at the LEFT side; the head is turned in profile over its shoulder at the right side so one glowing pale yellow and orange eye without a pupil is visible.
+Body plan (keep it): a purple dragon with a round body that has a bright exploding star (an orange-yellow burst with cracks) glowing in its chest, glowing red-orange cracks over the body, two pointed purple wings with fiery red-orange lower edges spread wide, breaking up at the tips into small loose purple shards, a purple tail curling upward with a red underside, and short legs; keep the proportions of my image: a compact round body that is not fat and not wider than it is tall, a neck holding the small head up above the body, and two big wings that are bigger than the body and spread up and out from the back; we see its purple back with the glowing cracks, the two wings spread wide with the loose shards at their tips, and the curled tail at the LEFT side; the head is turned in profile over its shoulder at the right side so one glowing pale yellow and orange eye without a pupil is visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; feathers; closed wings; a smiling or open mouth; horns.
+AVOID: a small creature with empty space around it; a fat, wide or huge body; wings that look like arms; feathers; closed wings; a smiling or open mouth; horns.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

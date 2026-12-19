@@ -171,11 +171,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a round white-lilac sphere with two thin purple lines on it: one line runs around the sphere from top to bottom, like a meridian on a globe, and the other runs around it horizontally a little below the middle, like an equator; one large teal eye with a purple ring on the front side; two small purple knobs sit ON the top-to-bottom line, one in the upper half and one in the lower half, and from each knob two long thin purple rods stick out (four rods in total); we see the plain white-lilac back of the sphere with the top-to-bottom line running down through the two knobs, the equator line, and the four rods spreading out toward us from the two knobs; no eye is visible from behind.
+Body plan (keep it): a round white-lilac sphere with two thin purple lines on it: one line runs around the sphere from top to bottom, like a meridian on a globe, and the other runs around it horizontally a little below the middle, like an equator; one large teal eye with a purple ring on the front side; two small purple knobs sit ON the top-to-bottom line, one in the upper half and one in the lower half, and from each knob two long thin purple rods stick out (four rods in total); we see the plain white-lilac back of the sphere; the top-to-bottom line runs down through the two knobs and bows outward to the RIGHT, like ')'; the equator line arches UPWARD in the middle, like the top of a dome; the four rods spread out toward us from the two knobs; no eye is visible from behind.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; an eye or a face on the back; more or fewer than four rods; rods that do not start from the two knobs; knobs that are not on the top-to-bottom line; only one line on the sphere; solar panels; arms or legs.
+AVOID: a small creature with empty space around it; an eye or a face on the back; more or fewer than four rods; rods that do not start from the two knobs; knobs that are not on the top-to-bottom line; only one line on the sphere; a top-to-bottom line bowing to the left like '('; an equator line sagging down in the middle; solar panels; arms or legs.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -201,11 +201,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a white-lilac capsule body with one large teal eye inside purple rings on the front, two thin antennas with small bulbs on top, and two large flat dark purple solar panels with a grid pattern, one on each side; we see the plain white-lilac back of the capsule, the two antennas and both solar panels from behind; no eye is visible from behind.
+Body plan (keep it): a white-lilac capsule body with one large teal eye inside purple rings on the front, two thin antennas with small bulbs on top, and two large flat dark purple solar panels with a grid pattern, one on each side; TURN THE WHOLE SATELLITE AROUND, do not just remove the eye: the eye side of the capsule now points away from the viewer, to the upper right, and we look at the rounded rear end of the capsule, which faces the viewer; because it is turned around, the big near solar panel is now at the LEFT and the smaller far panel at the right, and the antennas lean toward the upper right; we see the plain white-lilac rear end of the capsule, the two antennas and both solar panels from behind; no eye is visible from behind.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; an eye or a face on the back; only one solar panel; arms or legs; a rocket engine.
+AVOID: a small creature with empty space around it; the same view as my image with the eye painted out; the big solar panel at the right; an eye or a face on the back; only one solar panel; arms or legs; a rocket engine.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -231,11 +231,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a cross-shaped white-lilac station made of connected tubes and joints, with a large round pod at each of the four ends (each pod has a teal eye on the front side) and several small dark purple solar panels with a grid sticking out between the tubes; we see the tubes, the four round pods from behind (plain white-lilac, no eyes) and the solar panels from the other side.
+Body plan (keep it): a cross-shaped white-lilac station made of connected tubes and joints, with a round pod at each of the four ends (each pod has a teal eye on the front side); the LARGEST pod is at the front end of the station, which now points away to the upper right, and the pod at the rear end, nearest the viewer at the lower left, is a smaller one and several small dark purple solar panels with a grid sticking out between the tubes; we see the tubes, the four round pods from behind (plain white-lilac, no eyes) and the solar panels from the other side.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; eyes or faces on the back; a ring-shaped station; arms or legs; a single big body.
+AVOID: a small creature with empty space around it; the largest pod at the lower left near the viewer; eyes or faces on the back; a ring-shaped station; arms or legs; a single big body.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

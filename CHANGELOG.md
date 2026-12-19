@@ -5741,3 +5741,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v0.0.1282] - Ruggen: 30 af, alles in één map
 - De 18 soorten die Jordi in de werkbank op af zette omgezet naar 64×64 in het frontpalet, onderkant y 63: Blobble, Chiselcub, Curiqui, Cuyby, Cuychu, Globsnail, Harvestilt, Hummlet, Kiskiddo, Lanymph, Mosaguar, Picapau, Pitaling, Purrpillar (46 rijen), Scrapstack, Soulibri, Tillegs, Wagogogon (`graphics_proef/rug_af/`, script `bouw.py`, Gemini-bronnen in `gemini/`).
 - De 12 eerder goedgekeurde ruggen (batch 01, Zapacha, Sunperor, Gumfish, Hexpress) als kopie in dezelfde map; samen 30. README in `rug_af/`; OVERDRACHT en Stand van zaken bijgewerkt.
+
+### [v0.0.1283] - Sunperor-rug afgeknipt
+- Jordi: "je moet deze wel afknippen ongeveer halverwege het lichaam". `rug_af/sunperor.png` = sunperor_rug_v2 tot en met rij 49 (midden van het lijf), onderkant op y 63. Ongeknipt en een knip tot en met rij 52 in `rug_af/varianten/`.
+- Analyse ruggen bijgesteld na Jordi: Mamallpa is niet dun, regional forms was speculatie, Scrapstack heeft juist veel kleine onderdelen (en het oog verdween netjes).

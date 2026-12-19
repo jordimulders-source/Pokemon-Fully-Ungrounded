@@ -5788,3 +5788,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
   - Stellet ("Staart klopt niet, lichaam te groot, vleugel anders en zit veel te hoog"): klein lijf, kleine vleugel net achter de kop (niet hoger dan het midden van de kop), staartvin als halve maan met twee punten.
   - Supernyx ("helemaal niet in verhouding? Lijkt super dik"): verhoudingen van de front, compact lijf, vleugels groter dan het lijf.
 - Singulord ("Zou het zwart gat effect niet aan beide kanten van de buik moeten? Zo niet, prima, maar halverwege de buik afknippen"): op de front zit het zwarte gat alleen aan de buikkant; geknipt na rij 43 (romp y 33–53). In `rug_af/` (52) en als claude-beeld in de werkbank. Werkbank versie 1797707313-11b7.
+
+### [v.0.0.1292] - Ruggen: goede batch, 63 af
+- Af en omgezet naar `graphics_proef/rug_af/` (ongeknipt): Guaraneye, Guarangle, Hornlet, Impalar, Kudoro, Malhydra, Saunowman, Sloshie, Yetitowel. Witte soorten (Sloshie-lijn) gecontroleerd op groen: lijfwit blijft staan.
+- Errorlog ("als je die beetje halverwege de glitch pixel arm afknipt, dan is die helemaal prima"): `KNIP` 34 (knip na y 50; arm y 34–62 in nat).
+- Missingraph. ("knip die ong 10 pixels onder de nek af en het is prima"): `KNIP` 38 (nek y 36, knip na y 46).
+- Werkbank: van beide drie knipvarianten als claude-beeld (de middelste staat in `rug_af/`); Singulord en Rowmate v2 op af (Jordi: "singulord akkoord"; Rowmate "niet perfect, maar voor nu goed").
+- Totaal 63 ruggen af; nog niet in de ROM.

@@ -8,4 +8,5 @@ Eén map met alle goedgekeurde ruggen: `<stam>.png` (bestandsstam = front in NAM
 - **Achtergrondfix (19 dec):** `bouw.py` telde alle wit > 225 als achtergrond en maakte ingesloten witte vlakken transparant; daardoor vielen wit/crème lijfdelen weg (Purrpillar, Lanymph, Globsnail, Curiqui, Soulibri, Cryomet, Bootoo). Nu is alleen zuiver wit (min > 251) achtergrond; lijfwit van Gemini is gebroken wit (236–250). Globsnail: ingesloten wit blijft (glimlicht, `GEEN_GATEN`). Alle werkbankruggen opnieuw gebouwd.
 - **19 dec avond:** Singulord geknipt halverwege de buik (Jordi; zwarte gat zit op de front alleen aan de buikkant). Totaal 52.
 - **19 dec, later:** Axolaunch, Buzzquito, Gnomad, Gnomini, Gnometrotter (gras, ijs, rots), Rowmate (met de hand: rietje in de kop van de kano weg, oog zwart met witte pupil; staat in `HAND` in `bouw.py`). Totaal 51.
+- **19 dec, nacht:** Guaraneye, Guarangle, Hornlet, Impalar, Kudoro, Malhydra, Saunowman, Sloshie, Yetitowel (ongeknipt); Errorlog geknipt halverwege de glitch-pixelarm (knip na y 50), Missingraph. ong. 10 px onder de nek (knip na y 46) (Jordi; varianten in de werkbank). Totaal 63.
 - Nog niet in de ROM.

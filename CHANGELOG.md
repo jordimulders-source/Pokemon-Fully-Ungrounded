@@ -5568,5 +5568,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v0.0.1232] - Cries batch 6, ronde 7: Wagogogon chaotischer, Hexpress scheurt voorbij (19 dec)
 - Jordi over r6 (letterlijk in `docs/concept/cries/README.md`). `docs/concept/cries/batch6/r7/` (`wagogogon7()`, `hexpress7()`): Wagogogon met haperende rasp, willekeurig bonkende planken en slingeren, duidelijker "ha-ha-ha"; Hexpress langer met een hardere climax (dichterbij en sneller langs, luchtstoot bij het passeren). Niet beluisterd.
 
-### [v0.0.1233] - Cries regionaal: Harpiary, Mr. Prime en DJ Rotom af (19 dec)
+### [v0.0.1233] - Cries batch 7, ronde 1: Flytron t/m Cosmodome (19 dec)
+- Jordi: "tijd voor cries, vanaf rowmate" (de soorten erna). `docs/concept/cries/batch7/r1/` (`tools/grounded/fu_cries_batch7.py`): Flytron, Buzzquito, Impyre, Blasphlamous, Sputnot, Orbiwatch, Cosmodome; evoluties volgen het motief van de voorganger. Jordi: "cosmodome krijgt de langste cry in de game", "hij moet langer dan cetitan": 5,7 s (Cetitan 4,01 s, Cryomet 4,44 s). Luisterpagina https://claude.ai/artifact/FMP5wj4TBqoyHkRL3PE5Ga. Niet beluisterd, nog niet in de ROM.
+
+### [v0.0.1234] - Cries regionaal: Harpiary, Mr. Prime en DJ Rotom af (19 dec)
 - Jordi over r5: "harpiary a maar, dj rotom is nu echt heel goed, mr prime ook prima" → `docs/concept/cries/regionaal/af/` (harpiary, mr_prime, dj_rotom; Salticonda stond er al). Dustly-lijn (r3) wacht nog. Nog niet in de ROM.

@@ -318,6 +318,18 @@ Ronde 6 (`batch5/r6/`, alleen Cryomet en Blobble nieuw; de rest erbij gekopieerd
 
 **Goedgekeurd (Jordi, 19 dec: "zet batch 5 naar af"): `batch5/af/`** = Gumfish r1, Globsnail, Clionice, Mosaguar, Scrapstack r4, Chiselcub r5, Cryomet en Blobble r6. Nog niet in de ROM (stappen onder de Gnome-lijn).
 
+## Batch 7 (`batch7/`, 19 dec): Flytron, Buzzquito, Impyre, Blasphlamous, Sputnot, Orbiwatch, Cosmodome
+Jordi: "tijd voor cries, vanaf rowmate" / "dus erna bedoel ik" (= de soorten na Rowmate in NAMEN.md; de Gnome-lijn heeft al cries). Tijdens het werk: "cosmodome krijgt de langste cry in de game" / "hij moet langer dan cetitan" (Cetitan 4,01 s is de langste stock-cry, Cryomet 4,44 s de langste eigen cry). Script `tools/grounded/fu_cries_batch7.py`. Luisterpagina: https://claude.ai/artifact/FMP5wj4TBqoyHkRL3PE5Ga
+
+Ronde 1 (`batch7/r1/`, voorstel Claude, niet beluisterd, alleen spectrogram):
+- Flytron: één zoemende stem (smalle pulsgolf) die twee rondjes om je hoofd vliegt, toon in robottreetjes, stopt met een vonkje, 0,95 s.
+- Buzzquito: Flytrons twee rondjes als muggengezeur dat steeds dichterbij komt, hoogspanning bromt mee; dan de steek (vonk omlaag) en drie gifbelletjes, 1,6 s.
+- Impyre: mekkerende sater: kort vragend "mè?", dan een giechelende mekker-cascade die versnelt en omlaag huppelt, vlammetje laait op, 1,15 s.
+- Blasphlamous: vuur laait op in zijn hand, zware "MÈ" omhoog, dan een lange diepe duivelse mekker die zakt (Impyres giechel als trage dreigende trilling), 2,8 s.
+- Sputnot: het Spoetnik-signaal als stem: vier piepjes om en om hoog-laag, het laatste vragend omhoog ("bie-oop?"), kortegolfgeruis, 1,1 s.
+- Orbiwatch: het oog zoomt in (servo), Sputnots piepjes lager en voller, het vragende eind als lange scan-piep omhoog en omlaag; ruimtegalm, 2,2 s.
+- Cosmodome: koppelt aan (zware klonk), de ring gaat draaien; de piepjes als akkoorden waarin steeds meer modules meedoen, dan één enorme lange akkoordpiep die omhoog zwaait en langzaam zakt, 5,7 s (langste cry van de game).
+
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh
 

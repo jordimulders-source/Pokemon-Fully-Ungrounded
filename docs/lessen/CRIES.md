@@ -5,6 +5,8 @@ Bron en voorbeeld: Gnome-lijn (18 dec), `docs/concept/cries/README.md` (alle ron
 ## Welke soorten
 - **Regional forms krijgen geen nieuwe cries, behalve de Dustly-lijn** (Dustly, Hauntflare, Gengas); Salticonda, Harpiary, Mr. Prime en DJ Rotom krijgen ook eigen cries (Jordi, 19 dec: "Ja eigen cries"), Jordi 19 dec: "helemaal goed, noteer dat regional forms geen nieuwe cries krijgen, behalve de dustly lijn, want dat zijn geen regional forms".
 
+- **Cosmodome krijgt de langste cry van de game** (Jordi, 19 dec: "cosmodome krijgt de langste cry in de game", "hij moet langer dan cetitan"): langer dan Cetitan (4,01 s, langste stock-cry) en dan elke eigen cry (Cryomet 4,44 s); meet bij een nieuwe lange cry opnieuw.
+
 ## Kern (Jordi, 18 dec)
 - **Het geluid van de inspiratie namaken, overdreven:** "wat pokemon doet is vaak een beetje geluiden namaken als de inspiratie. Bijvoorbeeld, meowscarada is een soort kat, dus heeft een soort overdreven miauwwwww, quaquaval heeft een aantal kwak achtige geluiden met wat gespetter". Eerst uitzoeken hoe het echte dier klinkt; de synthese (eigen klankbron per soort, r2-bouwstenen in `fu_cries_starters.py`) is goed: "De manier waarop je de geluiden genereert is goed".
 - Type-effecten niet laten overheersen: Curiqui r2 klonk "bijna materiaal achtig hoe space-achtig", meer iets voor de Sputnot-lijn.

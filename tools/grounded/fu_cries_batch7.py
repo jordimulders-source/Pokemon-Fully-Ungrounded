@@ -663,6 +663,94 @@ def cosmodome4():
     y = ruimtegalm(norm(out), d=0.13, g=0.3, k=4)
     return eind(y, echo_d=0.05, g=0.1)
 
+
+# ---------- ronde 5 ----------
+def echtemug(L, f0=560, pad=None):
+    """Een echte mug: dunne, bijna zuivere fluittoon van de vleugels (grondtoon sterk, 2e en 3e zwak), heel licht
+    trillend; het 'mug-gevoel' zit in de vlucht: luidheid zwelt sterk aan en af (dicht bij je oor) en de toon
+    wiebelt mee (doppler). pad = [(t, afstand)] met afstand 0 = bij je oor."""
+    n = int(L * SR); t = np.arange(n) / SR
+    afst = curve(pad, n)
+    k = int(0.12 * SR); afst = np.convolve(np.pad(afst, k, mode='edge'), np.hanning(k) / np.hanning(k).sum(), 'same')[k:-k]
+    snelheid = np.gradient(afst) * SR                       # naderen = negatief = toon omhoog
+    f = f0 * (1 - 0.035 * np.clip(snelheid, -2, 2)) * (1 + 0.004 * norm(lowpass(rng.normal(0, 1, n), 40)))
+    ph = phase(f)
+    x = np.sin(ph) + 0.28 * np.sin(2 * ph + 0.5) + 0.12 * np.sin(3 * ph + 1) + 0.05 * np.sin(4 * ph)
+    luid = 1 / (0.12 + afst) ** 1.3
+    return norm(x * luid / luid.max())
+
+def buzzquito5():
+    # het gevreesde 'ieeeeee' in het donker: hij zwiept één keer vlak langs je oor (zwelt aan, toon schiet omhoog,
+    # valt weg), komt terug en blijft hangen, zeurend dichtbij, dan de steek: een klein elektrisch vonkje (het
+    # robotje verraadt zich alleen daar) en de gifbelletjes
+    L = 1.85; out = leeg(L)
+    w = echtemug(1.3, 560, [(0, 1.0), (0.18, 0.4), (0.26, 0.05), (0.34, 0.45), (0.5, 0.8), (0.7, 0.3), (0.85, 0.08), (0.92, 0.12), (1, 0.04)])
+    w *= env([(0, 0), (0.05, 1), (0.98, 1), (1, 0)], len(w))
+    place(out, w, 0.0)
+    place(out, 0.8 * zap(0.1, 3000, 500), 1.3)
+    for i, t0 in enumerate((1.45, 1.52, 1.57)):
+        place(out, (0.4 - 0.08 * i) * gifblup(200 + 60 * i), t0)
+    return eind(out, echo_d=0.05, g=0.12)
+
+def compressie(x, drive=2.5):
+    """Alles luider: zachte delen omhoog, pieken afgerond (gemiddelde luidheid omhoog bij dezelfde piek)."""
+    return vervorm(x, drive, 5500)
+
+def cosmodome5():
+    # luider en echt uit de hand: de nette maat duurt maar kort en hapert al; dan barst het los en blijft het
+    # escaleren: alles van r4 dubbel zo dicht, harder vervormd, met tonen die van hoog naar laag duiken, zenders die
+    # elkaar overstemmen, ruisuitbarstingen als knallen, een gierende feedbacktoon die steeds hoger klimt; de chaos
+    # zelf hard samengeperst (luid); slot-'bie-oop?' kapot en stotterend. Langer dan Cetitan (4,01 s).
+    L = 5.3; out = leeg(L)
+    place(out, 1.0 * klonk(0.8), 0.0)
+    place(out, 0.35 * rotatie(5.0) * env([(0, 0), (0.1, 1), (0.85, 1), (1, 0)], int(5.0 * SR)), 0.2)
+    t0 = 0.55
+    for i, dt in enumerate((0.18, 0.18, 0.15)):              # netjes... maar hapert al
+        place(out, 0.75 * akkoordpiep(0.1, 880 if i % 2 == 0 else 660, 3, buig=0.0), t0); t0 += dt
+    a, b = 1.05, 3.85
+    chaos = leeg(L)
+    for tempo, f in ((0.18, 880), (0.137, 622), (0.11, 1245)):
+        t = a
+        while t < b:
+            place(chaos, 0.5 * akkoordpiep(0.08, f * (1 + 0.1 * (t - a) / (b - a)), 2, buig=0.0), t); t += tempo
+    for k in range(60):
+        t = a + rng.uniform(0, 1.6); fh = rng.uniform(500, 2500); fl = fh * rng.choice([0.71, 0.66, 0.94, 1.06, 0.5])
+        d0 = rng.uniform(0.03, 0.08); i = 0
+        while t < b:
+            vord = (t - a) / (b - a)
+            f = (fh if i % 2 == 0 else fl) * (1 + 0.35 * vord * np.sin(k + 6 * t))
+            place(chaos, 0.8 * piep(d0, f, f * (1 + rng.uniform(-0.5, 0.5) * vord), buig=0.1 + 0.4 * vord), t)
+            t += d0 + rng.uniform(0.005, 0.05) * (1 - 0.7 * vord); i += 1
+    for _ in range(18):
+        place(chaos, 1.0 * modem(rng.uniform(0.1, 0.35), rng.uniform(800, 1900)), rng.uniform(a, b - 0.2))
+    for _ in range(14):
+        place(chaos, 1.4 * ruisstoot(rng.uniform(0.05, 0.2)), rng.uniform(a + 0.1, b - 0.1))
+    for _ in range(14):
+        place(chaos, 0.9 * achterstevoren(satpiep(rng.uniform(0.12, 0.3), rng.uniform(400, 1700))), rng.uniform(a, b - 0.2))
+    for _ in range(10):
+        p = piep(0.04, rng.uniform(600, 2000)); t = rng.uniform(a, b - 0.5)
+        for j in range(int(rng.integers(6, 14))):
+            place(chaos, 0.9 * p, t + j * 0.03)
+    for _ in range(10):
+        f0 = rng.uniform(1400, 2800)
+        place(chaos, 1.0 * satpiep(rng.uniform(0.25, 0.5), f0, f0 * rng.uniform(0.15, 0.3), buig=0.0), rng.uniform(a, b - 0.3))
+    fb = satpiep(b - a - 0.4, 700, 2600, buig=0.0) * curve([(0, 0.1), (1, 1)], int((b - a - 0.4) * SR))
+    place(chaos, 0.9 * fb, a + 0.4)                          # gierende feedbacktoon die klimt
+    chaos = compressie(norm(chaos), 3.0) * curve([(0, 0), (a / L, 0.8), (2.2 / L, 0.95), (b / L, 1.0), (1, 1.0)], len(chaos))
+    place(out, 1.1 * chaos, 0.0)
+    n = int(1.3 * SR); slot = 0
+    for r in (0.5, 0.71, 1.0, 1.41, 1.5, 2.0):
+        uit = rng.uniform(-0.25, 0.25)
+        f = curve([(0, 560 * r * 0.94), (0.12, 560 * r), (0.6, 720 * r * (1 + uit / 2)), (1, 600 * r * (1 + uit))], n)
+        ph = phase(f)
+        slot = slot + np.sin(ph + 0.5 * np.sin(2 * ph)) + 0.25 * bl_sq(ph, f)
+    slot = compressie(norm(crush(norm(slot), 4)), 2.0) * env([(0, 0), (0.04, 1), (0.6, 0.9), (1, 0)], n)
+    tt = np.arange(n) / SR
+    slot *= np.where(tt > 0.8, (np.sin(2 * np.pi * 16 * tt) > 0).astype(float), 1.0)
+    place(out, 1.0 * slot, b)
+    y = ruimtegalm(norm(out), d=0.13, g=0.28, k=3)
+    return compressie(eind(y, echo_d=0.05, g=0.1), 1.6) * 0.97
+
 SOORTEN = [('flytron', flytron), ('buzzquito', buzzquito), ('impyre', impyre), ('blasphlamous', blasphlamous),
            ('sputnot', sputnot), ('orbiwatch', orbiwatch), ('cosmodome', cosmodome)]
 
@@ -673,9 +761,11 @@ SOORTEN3 = [('buzzquito', buzzquito3), ('impyre', impyre3), ('blasphlamous', bla
 
 SOORTEN4 = [('buzzquito', buzzquito4), ('blasphlamous', lambda: bijsnijden(blasphlamous4(), 0.02)), ('cosmodome', lambda: bijsnijden(cosmodome4(), 0.02))]
 
+SOORTEN5 = [('buzzquito', buzzquito5), ('cosmodome', lambda: bijsnijden(cosmodome5(), 0.02))]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4}.get(outdir.rstrip('/')[-2:], SOORTEN):
+    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5}.get(outdir.rstrip('/')[-2:], SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         e = np.convolve(x ** 2, np.ones(int(0.02 * SR)), 'valid')

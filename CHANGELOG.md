@@ -5630,3 +5630,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1251] - Cries batch 8: acht af, Singulord ronde 5 (19 dec)
 - Jordi: "stellet lijn goed, singulord mag nog terugkomen aan het eind, alsof die door zwarte gaten heen reist zelf, de rest goed". `docs/concept/cries/batch8/af/` = Stellet, Supernyx, Capykart, Huacasa (r4), Capybarrel, Kudoro (r2), Hornlet (r1), Impalar (r3). Singulord r5 (`batch8/r5/`): verdwijnt, wordt door een wormgat ingezogen en raast er opnieuw uit, 4,7 s (< Cosmodome). Niet beluisterd, nog niet in de ROM.
+
+### [v0.0.1252] - Cries batch 9, ronde 4: Missingraph.-lijn en Terroraxe (19 dec)
+- Jordi over r3 (letterlijk in `docs/concept/cries/README.md`): geen cries overnemen; Missingraph. = elektrisch vastslaande computer, evoluties virusachtiger en creepy (trojan). `docs/concept/cries/batch9/r4/` (`*4()` in `fu_cries_batch9.py`): Missingraph. slaat vast in een brommende, knetterende lus; Errorlog: de lus gaat vanzelf lachen; Malhydra neemt alles over en valt dan in één klap weg. Terroraxe: eigen ruwe krijs, gemeten even ruw als Moltres/Ho-Oh (A één lange krijs, B drie). Les over Terroraxe in `docs/lessen/CRIES.md` gecorrigeerd. Niet beluisterd.

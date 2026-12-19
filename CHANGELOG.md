@@ -5737,3 +5737,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Correctie: met "voelsprieten" bedoelt Jordi de twee dunne zwarte lijnen die op de front van de kop naar achteren buigen en in een krulletje eindigen (geen kuif, geen staart). De geplakte kuif van v0.0.1280 is teruggedraaid.
 - Prompt (batch_03): de voelsprieten erin; ze staan niet meer bij AVOID (daar nu: sprieten ontbreken, dik/gekleurd, recht omhoog).
 - Ook de voelsprieten van de front gespiegeld en op het tweede Gemini-resultaat geplakt (rug_werk/picaraio/sprieten_plakken.py, sprieten_54_18.png), als alternatief in de werkbank.
+
+### [v0.0.1282] - Ruggen: 30 af, alles in één map
+- De 18 soorten die Jordi in de werkbank op af zette omgezet naar 64×64 in het frontpalet, onderkant y 63: Blobble, Chiselcub, Curiqui, Cuyby, Cuychu, Globsnail, Harvestilt, Hummlet, Kiskiddo, Lanymph, Mosaguar, Picapau, Pitaling, Purrpillar (46 rijen), Scrapstack, Soulibri, Tillegs, Wagogogon (`graphics_proef/rug_af/`, script `bouw.py`, Gemini-bronnen in `gemini/`).
+- De 12 eerder goedgekeurde ruggen (batch 01, Zapacha, Sunperor, Gumfish, Hexpress) als kopie in dezelfde map; samen 30. README in `rug_af/`; OVERDRACHT en Stand van zaken bijgewerkt.

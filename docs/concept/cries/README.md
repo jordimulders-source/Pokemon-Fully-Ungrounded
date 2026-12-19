@@ -255,6 +255,12 @@ Ronde 5 (`batch6/r5/`, alleen Wagogogon en Hexpress, drift = M2-rasp, geen tikke
 - Wagogogon: roestige wielen grinden aan en versnellen (trage rasp), geest giechelt "hi-hi-hi"; de bocht in met de M2-drift, geest juicht "jiee-HAAA!"; rollend weg, 2,3 s.
 - Hexpress: r3-opbouw (stoomstoten 6 → 26/s, helse fluit, ghouls, klap) met zwaar grindende wielen eronder en een zware M2-drift in de bocht i.p.v. de flens-gil, 3,0 s.
 
+Jordi over r5: "wagogogon moet meer snelheid in zitten, hij gaat echt veel sneller dan zon kart zou moeten en dan een hele blije ghost erin, het is te mild, hexpress zelfde probleem, is allemaal random shit, het moet gewoon een grote dodemansrit zijn qua cry"
+
+Ronde 6 (`batch6/r6/`): snelheid = het voorbijrazen zelf. Alles zit op één voertuig dat met een echte doppler (`doppler()`: vertraging en luidheid per moment uit de afstand) langs je heen raast: toon en luidheid stijgen bij nadering en vallen in één keer weg ("NIEEEE-OOOW"). Eén samenhangend geluid, geen losse lagen; hard gecomprimeerd.
+- Wagogogon: kar op hoge toeren (M2-rasp snel + rolrommel), de geest schatert een aaneengesloten "hahahaha" die steeds hoger en sneller klimt en gilt dan "wiiiie!"; raast op 95 m/s langs, 2,2 s.
+- Hexpress (dodemansrit): op hol geslagen spooktrein die op je af komt en blijft versnellen (stoomstoten 8 → 30/s, wielen grinden steeds hoger, de helse fluit gilt aan één stuk, ghouls huilen mee), raast langs en valt in toon weg; geen klap meer, 2,5 s.
+
 Jordi over r1 (letterlijk): "Globsnail moet veel meer als een ijsslak klinken, kruipend, beetje slimy, met sneeuvlok geluiden en clionice trekt dat door. Cryomet is erg goed, maar mag iets desastreuzer klinken. Chiselcub en Mosaguar slaan nergens op. Chiselcub moet echt klinken alsof zijn cry ook gechiseld wordt. Mosaguar is veel te twinkly, moet wat meer klinken alsof mozaiek klakt terwijl die loopt. Blobfish gemiste kans, die moet echt als een ultieme splashende chagrijinige pudding klinken die op de grond landt min of meer" (Gumfish geen opmerking; "Blobfish" opgevat als Blobble, de pudding).
 
 Ronde 2 (`batch5/r2/`, Gumfish = r1 erbij gekopieerd):

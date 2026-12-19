@@ -943,9 +943,73 @@ def hexpress5():
 
 SOORTEN5 = [('wagogogon', wagogogon5), ('hexpress', hexpress5)]
 
+# ======================= ronde 6 =======================
+# Jordi over r5: "wagogogon moet meer snelheid in zitten, hij gaat echt veel sneller dan zon kart zou moeten en dan een
+# hele blije ghost erin, het is te mild, hexpress zelfde probleem, is allemaal random shit, het moet gewoon een grote
+# dodemansrit zijn qua cry"
+# Snelheid = het voorbijrazen zelf (doppler: "NIEEEE-OOOOW"): alles zit op één voertuig dat langs je heen raast; toon en
+# luidheid stijgen bij nadering en vallen in één keer weg. Eén samenhangend geluid i.p.v. losse lagen.
+
+def doppler(x, t_pass, v=95.0, d=4.0, c=343.0):
+    """Laat geluid x langs de luisteraar razen: bron op snelheid v (m/s), passeert op afstand d op tijd t_pass.
+    Echte vertraging per moment (toon hoog -> laag); luidheid zwelt aan en valt weg (afgezwakte 1/afstand)."""
+    n = len(x); tau = np.arange(n) / SR
+    r = np.sqrt(d ** 2 + (v * (tau - t_pass)) ** 2)
+    aankomst = tau + r / c
+    t_uit = np.arange(n) / SR + aankomst[0]
+    y = np.interp(t_uit, aankomst, x, left=0.0, right=0.0)
+    r_uit = np.interp(t_uit, aankomst, r)
+    return y * ((d + 12.0) / (r_uit + 12.0)) ** 0.8          # afgezwakt: van ver al hoorbaar, zwelt aan, valt weg
+
+def lachketting(L, f0=900, tempo=9.0, stijg=1.25):
+    """Blije geest die het uitschatert: aaneengesloten 'ha-ha-ha-ha' (cartoon-pulsgolf), elke ha een sprongetje,
+    de ketting klimt steeds hoger en sneller van plezier."""
+    out = leeg(L)
+    t, k = 0.0, 0
+    while t < L - 0.08:
+        fr = f0 * (1 + (stijg - 1) * t / L) * (1.06 if k % 2 else 1.0)
+        place(out, joel(0.085, [(0, fr * 0.85), (0.3, fr * 1.2), (1, fr)], vib=0.0), t)
+        t += 1.0 / (tempo * (1 + 0.5 * t / L)); k += 1
+    return norm(out)
+
+def wagogogon6():
+    # roestige kar die véél te snel langs je heen raast: grindende wielen op hoge toeren (rasp), de geest schatert
+    # "hahahaha" en gilt "wiiiie!", alles op het voertuig: NIEEEE-OOOW, en weg
+    L = 2.2
+    kar = leeg(L)
+    place(kar, 1.0 * rasp(L, [(0, 380), (1, 460)]), 0.0)
+    place(kar, 0.5 * rolrommel(L, 70), 0.0)
+    place(kar, 0.9 * lachketting(0.75, 900, 10), 0.05)
+    place(kar, 1.0 * joel(0.9, [(0, 900), (0.2, 1500), (0.7, 1600), (1, 1300)], vib=0.06), 0.8)
+    y = doppler(norm(kar), t_pass=1.05, v=95.0, d=3.0)
+    return harder(eind(y, echo_d=0.06, g=0.15), 1.8)
+
+def hexpress6():
+    # dodemansrit: een op hol geslagen spooktrein komt op je af en versnelt maar door (stoomstoten 8 -> 30/s, wielen
+    # grinden steeds hoger, de helse fluit gilt aan één stuk, ghouls huilen mee), raast langs: alles valt in toon weg
+    L = 2.9
+    trein = leeg(L)
+    for t0 in tijden(2.6, 8, 30):
+        place(trein, (0.6 + 0.4 * t0 / 2.6) * stoomstoot(0.08, 1 + 0.3 * t0 / 2.6), t0)
+    place(trein, 0.7 * rasp(2.8, [(0, 120), (1, 300)], modi=(900, 1450, 2200, 3100)), 0.0)
+    place(trein, 0.9 * helfluit(2.3, [(0, 600), (0.5, 660), (1, 700)]), 0.3)
+    place(trein, 0.8 * ghoul(2.4, [(0, 90), (0.5, 130), (1, 150)]), 0.2)
+    place(trein, 0.8 * ghoulgil(0.9, [(0, 800), (0.4, 1150), (1, 950)]), 1.2)
+    y = doppler(norm(trein), t_pass=1.95, v=85.0, d=8.0)
+    return harder(eind(y, echo_d=0.1, g=0.22), 2.0)
+
+def bijsnijden(x, drempel=0.01):
+    """Stilte aan het eind weg (de doppler schuift het geluid op), met een korte uitfade."""
+    e = np.convolve(np.abs(x), np.ones(200) / 200, 'same')
+    eind_i = int(np.nonzero(e > drempel)[0][-1]) + 1
+    y = x[:eind_i].copy(); f = int(0.03 * SR); y[-f:] *= np.linspace(1, 0, f)
+    return y
+
+SOORTEN6 = [('wagogogon', lambda: bijsnijden(wagogogon6())), ('hexpress', lambda: bijsnijden(hexpress6()))]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5}.get(outdir.rstrip('/')[-2:], ({'proef2': PROEF2, 'proef3': PROEF3}.get(outdir.rstrip('/')[-6:], PROEF)) if 'proef' in outdir else SOORTEN):
+    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5, 'r6': SOORTEN6}.get(outdir.rstrip('/')[-2:], ({'proef2': PROEF2, 'proef3': PROEF3}.get(outdir.rstrip('/')[-6:], PROEF)) if 'proef' in outdir else SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         e = np.convolve(x ** 2, np.ones(int(0.02 * SR)), 'valid')

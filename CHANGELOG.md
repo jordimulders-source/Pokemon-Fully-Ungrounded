@@ -5639,3 +5639,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1254] - Cries batch 8: Singulord ronde 7 (19 dec)
 - Jordi: "hij mag korter, maar het zijn vooral meer poefjes nu, maar ze mogen korter en meer impact hebben". `docs/concept/cries/batch8/r7/singulord.wav` (`singulord7()`): wormgat, tijdsprong en terugkeer kort, elk met een harde inslag; 4,3 s. Niet beluisterd.
+
+### [v0.0.1255] - Cries batch 8: Singulord ronde 8 (19 dec)
+- Jordi: "je doet steeds meer dreunen, maar het moeten er niet meer worden, de impact moet groter", "ja en meer bas ertussen", "alsof je een zwart gat in vliegt en dan weer uit". `docs/concept/cries/batch8/r8/singulord.wav` (`singulord8b()`): erin (alles vertraagt en duikt, bas zwelt aan, harde knip), één klap, eruit (toon schiet omhoog, raast weg), doorlopende bas; 4,5 s. Niet beluisterd.

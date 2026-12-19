@@ -1002,6 +1002,93 @@ def singulord7():
 
 SOORTEN7 = [('singulord', singulord7)]
 
+
+# Ronde 8 (19 dec). Jordi over r7: "je doet steeds meer dreunen, maar het moeten er niet meer worden, de impact moet
+# groter". Geen extra klappen: alleen de ene slotdreun (zoals r5/r6); de impact zit in de stoten zelf.
+def stoot(x, L, drive=3.5):
+    """Maak een aanzwelling tot een stoot: kort en steil, met een omgekeerde zware lage toon erin, hard vervormd,
+    eindigt op vol volume en wordt in één keer afgeknipt."""
+    n = int(L * SR)
+    x = norm(x)[-n:]
+    x = np.concatenate([np.zeros(max(0, n - len(x))), x])
+    tt = np.arange(n) / SR
+    zwaar = np.sin(phase(35 + 90 * np.exp(-tt / 0.06)))[::-1]        # de duik van een inslag, achterstevoren: zuigt omhoog
+    y = norm(x) + 0.9 * zwaar * env([(0, 0), (0.5, 0.3), (1, 1)], n)
+    y = vervorm(norm(y), drive, 5000) * env([(0, 0), (0.45, 0.25), (0.8, 0.7), (1, 1)], n)
+    f = int(0.003 * SR); y[-f:] *= np.linspace(1, 0, f)
+    return y
+
+def singulord8():
+    a = singulord4()
+    a = a[:int(2.0 * SR)] * env([(0, 1), (0.85, 1), (1, 0.3)], int(2.0 * SR))
+    wg = stoot(zuig(norm(a[int(1.2 * SR):int(2.0 * SR)])), 0.4)
+    sprong = stoot(tijdsprong(a[int(0.6 * SR):int(2.0 * SR)], 0.6), 0.5, drive=4.0)
+    terug = leeg(1.0)
+    r = rochel(0.7, [(0, 35), (0.5, 60), (1, 30)], formanten=((200, 5), (480, 5), (1000, 6)), drive=3.5)
+    place(terug, r * env([(0, 0), (0.08, 1), (0.8, 0.9), (1, 0)], len(r)), 0.0)
+    k = kras(0.5, [(0, 650), (0.5, 900), (1, 450)], index=5.0, ratio=1.73, drive=3.5)
+    place(terug, 0.8 * k * env([(0, 0), (0.1, 1), (1, 0)], len(k)), 0.15)
+    terug = buitenaards(terug, delays=(0.0043, 0.0067, 0.0109), fb=0.78, ring=89.0, mix=0.5)
+    place(terug, 0.9 * sub(0.9, [(0, 70), (1, 40)], drive=3.0) * env([(0, 0), (0.2, 1), (1, 0)], int(0.9 * SR)), 0.05)
+    out = leeg(4.2)
+    place(out, 0.75 * a, 0.0)
+    t1 = 1.8; place(out, 1.0 * wg, t1); t1 += len(wg) / SR
+    t2 = t1 + 0.1; place(out, 1.0 * sprong, t2); t2 += len(sprong) / SR
+    t3 = t2 + 0.22
+    place(out, 0.85 * raas(terug, t_pass=0.35, v=150.0, d=1.2), t3 - 0.15)
+    place(out, 1.0 * inslag(0.5), t3 + 0.6)                         # de enige dreun, aan het slot
+    # Jordi: "ja en meer bas ertussen": een doorlopende zware baslaag van het wormgat tot de slotdreun, ook in de gaten
+    Lb = t3 + 0.7 - 1.5; nb = int(Lb * SR); tb = np.arange(nb) / SR
+    bas = sub(Lb, [(0, 42), (0.4, 36), (0.7, 48), (1, 38)], drive=3.5) * (0.75 + 0.25 * np.sin(2 * np.pi * 3.0 * tb))
+    place(out, 0.7 * bas * env([(0, 0), (0.15, 1), (0.9, 1), (1, 0)], nb), 1.5)
+    return eind(bijsnijden(out), echo_d=0.07, g=0.12)
+
+SOORTEN8 = [('singulord', singulord8)]
+
+
+# Ronde 8, versie 2 (tijdens r8, Jordi): "ja en meer bas ertussen", "alsof je een zwart gat in vliegt en dan weer uit".
+# Het tweede deel is nu één beweging: erin (alles vertraagt en duikt omlaag, bas zwelt aan, omgekeerde galm, harde
+# knip in de kern) en eruit (toon schiet van laag terug omhoog, hij raast weg); één klap, op het moment van eruit.
+def bandversnel(x, snel_pts):
+    """Omgekeerde bandrem: afspeelsnelheid loopt op (laag en traag -> normaal)."""
+    return bandrem(x, snel_pts)
+
+def singulord8b():
+    a = singulord4()
+    a = a[:int(2.0 * SR)] * env([(0, 1), (0.85, 1), (1, 0.4)], int(2.0 * SR))
+    # erin: het staartstuk van de passage + rochel, steeds trager en lager, flanger zwiept steeds sneller
+    bron = leeg(1.6)
+    place(bron, norm(a[int(0.4 * SR):int(2.0 * SR)]), 0.0)
+    place(bron, 0.7 * rochel(1.6, [(0, 40), (1, 15)], formanten=((200, 5), (480, 5), (1000, 6)), drive=3.0), 0.0)
+    erin = bandrem(norm(bron), [(0, 1.0), (0.5, 0.7), (1, 0.28)])
+    erin = flanger(norm(erin), [(0, 0.009), (0.4, 0.002), (0.6, 0.008), (0.75, 0.002), (0.85, 0.007), (0.92, 0.002), (1, 0.006)], fb=0.7)
+    erin = norm(erin + 0.6 * omgekeerde_galm(erin)[-len(erin):])
+    erin = erin[-int(1.3 * SR):]
+    ne = len(erin); te = np.arange(ne) / SR
+    erin = vervorm(erin, 2.5, 4500) * env([(0, 0.5), (0.5, 0.7), (1, 1)], ne)
+    f = int(0.003 * SR); erin[-f:] *= np.linspace(1, 0, f)                 # harde knip in de kern
+    # eruit: de terugkeer begint laag en traag en schiet omhoog naar normaal, dan raast hij weg
+    terug = leeg(1.2)
+    r = rochel(0.9, [(0, 35), (0.5, 60), (1, 30)], formanten=((200, 5), (480, 5), (1000, 6)), drive=3.5)
+    place(terug, r * env([(0, 0), (0.05, 1), (0.8, 0.9), (1, 0)], len(r)), 0.0)
+    k = kras(0.7, [(0, 650), (0.5, 900), (1, 450)], index=5.0, ratio=1.73, drive=3.5)
+    place(terug, 0.9 * k * env([(0, 0), (0.05, 1), (1, 0)], len(k)), 0.05)
+    terug = buitenaards(terug, delays=(0.0043, 0.0067, 0.0109), fb=0.78, ring=89.0, mix=0.5)
+    uit = bandversnel(terug, [(0, 0.3), (0.35, 1.0), (1, 1.0)])
+    uit = raas(uit, t_pass=0.35, v=150.0, d=1.2)
+    out = leeg(4.6)
+    place(out, 0.8 * a, 0.0)
+    t1 = 1.6; place(out, 1.0 * erin, t1); t2 = t1 + ne / SR + 0.12
+    place(out, 1.0 * inslag(0.5), t2)                                       # de enige klap: hij schiet eruit
+    place(out, 1.0 * uit, t2)
+    # bas: zwelt aan tijdens erin (en zakt mee), blijft in het gat, en ontlaadt bij eruit
+    Lb = t2 + 1.0 - 1.4; nb = int(Lb * SR); fb_ = (t2 - 1.4) / Lb
+    bas = sub(Lb, [(0, 55), (fb_ - 0.05, 30), (fb_, 30), (fb_ + 0.05, 60), (1, 40)], drive=3.5)
+    place(out, 0.8 * bas * env([(0, 0), (fb_ - 0.05, 1), (fb_, 0.6), (fb_ + 0.05, 1), (1, 0)], nb), 1.4)
+    return eind(bijsnijden(out), echo_d=0.07, g=0.12)
+
+SOORTEN8 = [('singulord', singulord8b)]
+
 SOORTEN = [('stellet', stellet), ('supernyx', supernyx), ('singulord', singulord),
            ('capybarrel', capybarrel), ('capykart', capykart), ('huacasa', huacasa),
            ('hornlet', hornlet), ('impalar', impalar), ('kudoro', kudoro)]
@@ -1016,5 +1103,5 @@ def main(outdir, soorten=None):
         print(f'{naam}: {len(x) / SR:.2f} s, piek/gem {e.max() / e.mean():.1f}, zwaartepunt {int((X * fr).sum() / X.sum())} Hz')
 
 if __name__ == '__main__':
-    uit = sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch8/r7'
-    main(uit, {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5, 'r6': SOORTEN6, 'r7': SOORTEN7}.get(uit.rstrip('/')[-2:], SOORTEN))
+    uit = sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch8/r8'
+    main(uit, {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5, 'r6': SOORTEN6, 'r7': SOORTEN7, 'r8': SOORTEN8}.get(uit.rstrip('/')[-2:], SOORTEN))

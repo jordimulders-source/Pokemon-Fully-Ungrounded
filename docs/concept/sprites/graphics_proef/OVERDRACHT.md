@@ -8,6 +8,7 @@ Lees eerst: `PLAN.md` (stand + werkwijze), `PROMPTS.md` (rugsjabloon v3 onderaan
 2. Jordi draait elke prompt 2× en stuurt alles in één keer.
 3. Per beeld: `python3 docs/concept/sprites/graphics_proef/gereedschap/natief.py in.png nat.png` ZONDER bereik (pitch per beeld controleren; meestal 16, soms fijner zoals Llamauler 10,7 → dan afsnijden, nooit herbemonsteren).
 4. Kies per soort de beste; check per onderdeel tegen de front (kopvorm, gezicht/mond/neus, staart, attributen); Gemini voegt vaak een lach, neus, kuifje of gesloten staartring toe.
+5. **Knippen mag altijd (Jordi, 19 dec: "Anders mag je die gewoon bij knippen he, dat geldt voor alle rugsprites")**: is een rug te groot voor 64×64, dan afsnijden (rand, bovenkant), nooit verkleinen of herbemonsteren. Status "af" in de werkbank haalt de soort uit de lijst (tab Af).
 5. Omzetten (agent): frontpalet, achtergrond via flood fill vanaf de rand, knippen op de buiklijn (poten weg, zoals Raticate), onderkant y 63, centreren, poetsen (omlijning dicht, losse ruis weg). Voorbeeld: `pakketten/batch_01/af/` + scripts.
 6. Zelf op 8× bekijken vóór Jordi; één vel per batch.
 7. Twee keer mis → lijst "lastig"; reparaties alleen met eigen onderdelen (nooit gaten vullen met pixels uit een andere poging). Pixelfeedback: eerst vaststellen welke versie in Jordi's screenshot staat; raster met coördinaten bij twijfel.

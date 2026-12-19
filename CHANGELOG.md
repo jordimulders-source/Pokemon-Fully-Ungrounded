@@ -5701,3 +5701,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Eerste vier Gemini-ruggen via de werkbank (Curiqui, Cuyby, Cuychu, Tillegs): plakken en uitlezen werkt.
 - Cuyby (Jordi: "oren kloppen niet"): de prompt noemde "two small round pink ears"; de front heeft twee kleine oortjes dicht bij elkaar bovenop, één zwart en één oranjebruin, met roze binnenkant. Prompt + AVOID aangepast.
 - Tillegs (Jordi: "hoofd klopt niet?"): de prompt kwam uit de SPEC (vleugels als deken, groot hoofd) in plaats van uit de front (kleine ronde beige kop met één groot omringd oog, vleugels hoog in een V). Prompt + AVOID aangepast.
+
+### [v0.0.1274] - Werkbank: af verdwijnt uit de lijst; knippen mag bij alle ruggen (19 dec)
+- Jordi: "kun je zorgen dat zodra ik iets op af zet dat ze weggehaald worden uit de werkbank voor het overzicht?" Soorten op "af" staan niet meer in de batches, wel onder de nieuwe tab Af (terugzetten kan daar).
+- Jordi: "Anders mag je die gewoon bij knippen he, dat geldt voor alle rugsprites". In `graphics_proef/OVERDRACHT.md` (stap 5).

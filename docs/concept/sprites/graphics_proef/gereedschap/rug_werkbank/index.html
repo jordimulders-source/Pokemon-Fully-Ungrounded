@@ -59,7 +59,7 @@ textarea{width:100%;font:13px/1.45 ui-monospace,Menlo,monospace;color:var(--ink)
 <body>
 <header><div class="w">
 <h1>Ruggen</h1>
-<p>Per soort: kopieer de front en de prompt naar Gemini, en plak de resultaten terug in het vak van die soort (Ctrl+V na een klik op het vak, slepen, of kiezen). Claude leest ze hier uit.</p>
+<p>Per soort: kopieer de front en de prompt naar Gemini, en plak de resultaten terug in het vak van die soort (Ctrl+V na een klik op het vak, slepen, of kiezen). Claude leest ze hier uit. Wat op af staat verdwijnt uit de lijst (terug te vinden onder Af).</p>
 <div class="bar" id="bar"></div>
 <div class="legend" id="leg"></div>
 </div></header>
@@ -79,14 +79,16 @@ const status=o=>st(o.k).status||((st(o.k).results||[]).length?'bezig':'open');
 
 function nav(){
   const bs=[...new Set(D.map(o=>o.b))].sort((a,b)=>a-b);
-  const it=[['','Alles'],...bs.map(b=>[b?'batch-'+String(b).padStart(2,'0'):'zonder-prompt',b?'Batch '+String(b).padStart(2,'0'):'Zonder prompt']),['lastig','Lastig']];
+  const it=[['','Alles'],...bs.map(b=>[b?'batch-'+String(b).padStart(2,'0'):'zonder-prompt',b?'Batch '+String(b).padStart(2,'0'):'Zonder prompt']),['lastig','Lastig'],['af','Af']];
   $('#nav').innerHTML=it.map(([h,t])=>`<button data-h="${h}" aria-pressed="${h===filt}">${t}</button>`).join('');
 }
 function shown(){
-  if(!filt)return D;
+  if(filt==='af')return D.filter(o=>status(o)==='af');
   if(filt==='lastig')return D.filter(o=>status(o)==='lastig');
-  if(filt==='zonder-prompt')return D.filter(o=>!o.b);
-  const n=+filt.replace('batch-','');return D.filter(o=>o.b===n);
+  const L=D.filter(o=>status(o)!=='af');
+  if(!filt)return L;
+  if(filt==='zonder-prompt')return L.filter(o=>!o.b);
+  const n=+filt.replace('batch-','');return L.filter(o=>o.b===n);
 }
 function prog(){
   const c={af:0,bezig:0,lastig:0,open:0};D.forEach(o=>c[status(o)]++);
@@ -142,7 +144,7 @@ document.addEventListener('click',async e=>{
 document.addEventListener('focusin',e=>{const c=e.target.closest('.c');if(c&&e.target.closest('[data-drop]'))setActive(c)});
 document.addEventListener('change',e=>{
   const c=e.target.closest('.c');if(!c)return;const k=c.dataset.k;
-  if(e.target.matches('[data-st]'))save(k,{status:e.target.value});
+  if(e.target.matches('[data-st]')){const v=e.target.value;save(k,{status:v}).then(()=>{if((v==='af')!==(filt==='af')){render();msg(v==='af'?'Op af gezet: staat nu onder Af':'Terug in de werkbank')}})}
   else if(e.target.matches('[data-note]'))save(k,{note:e.target.value});
   else if(e.target.type==='file'){upload(k,e.target.files);e.target.value=''}
 });
@@ -163,7 +165,7 @@ fetch('data.json').then(r=>r.json()).then(d=>{D=d;render()}).catch(()=>$('#grid'
   [db,assets]=await Promise.all([u('db'),u('assets')]);
   if(!db){msg('Opslaan niet beschikbaar');return}
   const t=setTimeout(()=>msg('Opgeslagen gegevens laden duurt lang…'),10000);
-  db.collection('rug').onSnapshot(q=>{clearTimeout(t);q.docs.forEach(s=>{S[s.id]=s.data()});if(D.length){prog();D.forEach(o=>patch(o.k))}},e=>{clearTimeout(t);msg('Laden mislukt: '+e.message)});
+  db.collection('rug').onSnapshot(q=>{clearTimeout(t);q.docs.forEach(s=>{S[s.id]=s.data()});if(D.length){const want=shown().map(o=>o.k).join(),have=[...document.querySelectorAll('.c')].map(c=>c.dataset.k).join();if(want!==have)render();else{prog();D.forEach(o=>patch(o.k))}}},e=>{clearTimeout(t);msg('Laden mislukt: '+e.message)});
 })();
 }
 </script>

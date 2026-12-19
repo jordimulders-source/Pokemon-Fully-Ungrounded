@@ -751,6 +751,50 @@ def cosmodome5():
     y = ruimtegalm(norm(out), d=0.13, g=0.28, k=3)
     return compressie(eind(y, echo_d=0.05, g=0.1), 1.6) * 0.97
 
+
+# ---------- ronde 6 ----------
+def echtemug6(L, f0=680, pad=None):
+    """echtemug(), irritanter: hoger, en de 2e-4e boventoon sterker (dun, nasaal, schel 'nyieeee'); twee vleugelparen
+    net niet gelijk (zwevend, zeurend), sneller trillend."""
+    n = int(L * SR); t = np.arange(n) / SR
+    afst = curve(pad, n)
+    k = int(0.12 * SR); afst = np.convolve(np.pad(afst, k, mode='edge'), np.hanning(k) / np.hanning(k).sum(), 'same')[k:-k]
+    snelheid = np.gradient(afst) * SR
+    f = f0 * (1 - 0.035 * np.clip(snelheid, -2, 2)) * (1 + 0.005 * norm(lowpass(rng.normal(0, 1, n), 60)))
+    x = 0
+    for d, a in ((1.0, 1.0), (1.009, 0.7)):
+        ph = phase(f * d)
+        x = x + a * (np.sin(ph) + 0.65 * np.sin(2 * ph + 0.5) + 0.5 * np.sin(3 * ph + 1) + 0.35 * np.sin(4 * ph) + 0.2 * np.sin(5 * ph + 2))
+    x = norm(x) + 0.4 * norm(reso_stabiel(x, np.full(n, 2800.0), q=4))
+    luid = 1 / (0.12 + afst) ** 1.3
+    return norm(x * luid / luid.max())
+
+def buzzquito6():
+    L = 1.85; out = leeg(L)
+    w = echtemug6(1.3, 680, [(0, 1.0), (0.18, 0.4), (0.26, 0.05), (0.34, 0.45), (0.5, 0.8), (0.7, 0.3), (0.85, 0.08), (0.92, 0.12), (1, 0.04)])
+    w *= env([(0, 0), (0.05, 1), (0.98, 1), (1, 0)], len(w))
+    place(out, w, 0.0)
+    place(out, 0.8 * zap(0.1, 3000, 500), 1.3)
+    for i, t0 in enumerate((1.45, 1.52, 1.57)):
+        place(out, (0.4 - 0.08 * i) * gifblup(200 + 60 * i), t0)
+    return eind(out, echo_d=0.05, g=0.12)
+
+def cosmodome6():
+    # r5 ('perfect'), alleen ietsje zachter: dezelfde mix, minder hard samengeperst
+    global compressie
+    oud = compressie
+    compressie = lambda x, drive=2.5: oud(x, max(1.0, drive * 0.7))
+    import fu_cries_starters as fs
+    st = fs.rng.bit_generator.state
+    rng.bit_generator.state = np.random.default_rng(107).bit_generator.state
+    buzzquito5()                                   # rng in dezelfde stand als bij ronde 5
+    fs.rng.bit_generator.state = st
+    try:
+        y = cosmodome5()
+    finally:
+        compressie = oud
+    return y
+
 SOORTEN = [('flytron', flytron), ('buzzquito', buzzquito), ('impyre', impyre), ('blasphlamous', blasphlamous),
            ('sputnot', sputnot), ('orbiwatch', orbiwatch), ('cosmodome', cosmodome)]
 
@@ -763,9 +807,11 @@ SOORTEN4 = [('buzzquito', buzzquito4), ('blasphlamous', lambda: bijsnijden(blasp
 
 SOORTEN5 = [('buzzquito', buzzquito5), ('cosmodome', lambda: bijsnijden(cosmodome5(), 0.02))]
 
+SOORTEN6 = [('buzzquito', buzzquito6), ('cosmodome', lambda: bijsnijden(cosmodome6(), 0.02))]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5}.get(outdir.rstrip('/')[-2:], SOORTEN):
+    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5, 'r6': SOORTEN6}.get(outdir.rstrip('/')[-2:], SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         e = np.convolve(x ** 2, np.ones(int(0.02 * SR)), 'valid')

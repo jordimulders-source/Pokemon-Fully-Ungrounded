@@ -5431,3 +5431,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Pas deze aanpak ook toe op het Realm Trio-thema". Volgens `docs/lessen/MUZIEK_MELODIE.md`: intro ongewijzigd, daarna noten (geen gesampelde band meer) met per deel een andere melodiedrager (hoorn + strijkers → twin-gitaar → zampoña's + koor → laatste refrein een octaaf hoger), gitaren als motor, melodie trager. `fu_themes.py trio`, song 617, master -V092. Preview `fu_vs_trio_v6.mp3`.
 - `melodie_check.py` telt PSG-ruis (shaker, wind) niet meer als melodie.
 - De bandsamples van v5 (programma's 100–105, `fu_trio_mix_*`) zitten nog in de instrumentenset maar worden niet meer gebruikt; opruimen als Jordi v6 kiest.
+
+### [v0.0.1192] - Cries: Evolutions of existing Pokémon, ronde 1 (19 dec)
+- Jordi: "Tijd om cries te bouwen, ga verder met de nieuwe evolutions van bestaande pokemon". Veertien cries (Hitmongroove, Krassault, Shuppetto, Skinguin, Dundragoon, Alphyena, Bibuilder, Sunova, Krickestro, Solclipse, Lunacrim, Volugo, Batango, Ledinaut) in `docs/concept/cries/evos/r1/`, script `tools/grounded/fu_cries_evos.py`; per soort een eigen klankbron en ritme (overzicht in `docs/concept/cries/README.md`). Niet beluisterd, nog niet in de ROM.
+- Luisterpagina: https://claude.ai/artifact/3yE5BPTzxAcS7PnjiJgb1s
+- `fu_cries_pagina.py` vindt nu ook sprites van namen als "Hitmongroove" (Hitmontop).

@@ -325,9 +325,192 @@ SOORTEN = [('missingraph', missingraph), ('errorlog', errorlog), ('malhydra', ma
            ('guaraneye', guaraneye), ('guarangle', guarangle), ('pecklith', pecklith), ('terroraxe', terroraxe),
            ('glyptot', glyptot), ('glyptitan', glyptitan)]
 
+# ======================= RONDE 2 (19 dec) =======================
+# Jordi over r1: "missingraph ok idee, maar het is een soort van early route rodent die glitcht, dat klinkt nergens
+# naar, het moet veel meer computer geluiden zijn, terroraxe krijst niet, de rest prima" / "de hele missingraph lijn
+# bedoel ik dus he". De hele glitch-lijn nu uit echte computergeluiden (nagebouwd, niets geknipt): pc-speaker-biepjes,
+# modem (DTMF, antwoordtoon, FSK-datagepiep, "kshhh"), diskettestation (stappenmotor die toon zingt, koppen ratelen),
+# harde schijf (opspinnen, zoeken), BIOS-foutcodes; de corruptie (hangen, springen, uitvallen) zit erdoorheen.
+
+def pcspeaker(L, pts, kmax=12):
+    """PC-speaker: kale blokgolf (weinig boventonen boven 6 kHz), hard aan en uit."""
+    n = int(L * SR); f = curve(pts, n)
+    return norm(bl_sq(phase(f), f, kmax=kmax)) * env([(0, 0), (0.01, 1), (0.97, 1), (1, 0)], n)
+
+def stappenmotor(L, pts, ratel=0.0):
+    """Diskettestation: elke stap van de motor is een tik door metalen resonanties; snel achter elkaar zingt hij een
+    zoemende toon (floppy-muziek). De toonlijn = de stapsnelheid."""
+    n = int(L * SR)
+    f = curve(pts, n)
+    ph = np.cumsum(f) / SR
+    tik = (np.diff(np.floor(ph), prepend=0) > 0).astype(float)
+    tik = np.convolve(tik, np.exp(-np.arange(24) / 3.0))[:n]
+    x = sum(a * reso_stabiel(tik, np.full(n, fr), q=q) for fr, a, q in ((900, 1, 6), (2300, 0.7, 10), (3700, 0.4, 14)))
+    x = norm(x) + 0.6 * norm(bl_sq(phase(f), f, kmax=10))
+    if ratel:
+        x = x * (1 - ratel + ratel * (np.sin(phase(np.full(n, 23.0))) > 0))
+    return norm(lowpass(np.tanh(1.5 * norm(x)), 5000))
+
+def kopratel(L, dichtheid=40, f=3000):
+    """Harde schijf zoekt: snelle droge tikjes van de leeskop, onregelmatig."""
+    out = leeg(L)
+    t0 = 0.0
+    while t0 < L - 0.02:
+        place(out, rng.uniform(0.5, 1) * klik(f * rng.uniform(0.85, 1.15), 0.02, 0.003), t0)
+        t0 += rng.exponential(1 / dichtheid) + 0.008
+    return norm(out)
+
+def opspinnen(L, pts):
+    """Schijf spint op: dunne gierende toon die meestijgt (grondtoon + 2e harmonische, zacht)."""
+    n = int(L * SR); f = curve(pts, n)
+    return norm(np.sin(phase(f)) + 0.35 * np.sin(phase(2 * f))) * env([(0, 0), (0.2, 1), (0.85, 1), (1, 0)], n)
+
+def fsk(L, pts, shift=1.35, baud=90, glad=True):
+    """Modem-datagepiep: willekeurige bits die tussen twee tonen springen (fase loopt door); het midden volgt de toonlijn."""
+    n = int(L * SR); f = curve(pts, n)
+    bits = rng.integers(0, 2, int(L * baud) + 2)
+    b = bits[(np.arange(n) * baud / SR).astype(int)]
+    fr = f * np.where(b, shift, 1.0)
+    x = np.sin(phase(fr)) + 0.3 * np.sin(phase(3 * fr) ) * (3 * fr.max() < 6000)
+    return norm(x) * env([(0, 0), (0.02, 1), (0.95, 1), (1, 0)], n)
+
+def dtmf(cijfer, L=0.07):
+    rij = {'1': 697, '5': 770, '9': 852, '0': 941}[cijfer]
+    kol = {'1': 1209, '5': 1336, '9': 1477, '0': 1336}[cijfer]
+    n = int(L * SR); t = np.arange(n) / SR
+    return norm(np.sin(2 * np.pi * rij * t) + np.sin(2 * np.pi * kol * t)) * env([(0, 0), (0.05, 1), (0.95, 1), (1, 0)], n)
+
+def kshh(L):
+    """Modem-'kshhh': versleutelde data, ruis in de telefoonband, hard aan/uit."""
+    n = int(L * SR)
+    x = norm(hp(lowpass(ruis(n), 3400), 300))
+    return x * env([(0, 0), (0.03, 1), (0.97, 1), (1, 0)], n)
+
+def missingraph2():
+    # klein en kort, alleen computer: schijfje spint op en de kop ratelt, de stappenmotor zingt het vragende motief
+    # ("bwii-oo?" als floppy-toon), modem-gepiep piept ertussen; alles hapert, springt en valt weg; eindigt op één
+    # pc-speaker-biepje dat blijft hangen en afkapt
+    motor = stappenmotor(0.5, [(0, 260), (0.3, 440), (1, 330)])
+    data = fsk(0.24, [(0, 900), (1, 1300)], baud=110)
+    biep = pcspeaker(0.12, [(0, 1480), (1, 1480)])
+    delen = plak(
+        motor[:int(0.12 * SR)],
+        hapering(motor, 0.12, 0.03, 4),                         # motor blijft hangen: "rrr-rrr-rrr"
+        tik_digi(), gat(0.035),
+        toonsprong(data[:int(0.12 * SR)], 0.7),                  # modem op de verkeerde snelheid
+        data[int(0.12 * SR):][::-1],                             # achterstevoren
+        gat(0.04),
+        crush(motor[int(0.3 * SR):], 3, 4),                      # rest van het motief, grof
+        hapering(biep, 0.0, 0.025, 5), tik_digi(),
+    )
+    out = leeg(len(delen) / SR + 0.06)
+    place(out, delen, 0.0)
+    place(out, onder(opspinnen(len(delen) / SR, [(0, 400), (1, 1600)]), delen, 0.2), 0)
+    place(out, onder(kopratel(0.35, 45), delen, 0.4), 0.02)
+    return eind(out, echo_d=0.04, g=0.06)
+
+def errorlog2():
+    # gemeen en lachend, alleen computer: Missingraph.'s floppy-motief hapert kort, dan lacht de stappenmotor:
+    # "ha-ha-ha-ha" als floppy-toontjes die zakken, met de kop ratelend eronder; elk "ha" anders kapot; de lach blijft
+    # hangen tot een gierende biep, dan een BIOS-foutcode: lang-kort-kort
+    out_d = [stappenmotor(0.12, [(0, 300), (1, 460)])[:int(0.08 * SR)]]
+    out_d += [hapering(stappenmotor(0.12, [(0, 300), (1, 460)]), 0.06, 0.025, 3), tik_digi(), gat(0.04)]
+    fs = [(520, 410), (480, 380), (560, 400), (440, 330), (600, 360)]
+    for k, (a, b) in enumerate(fs):
+        h = stappenmotor(0.11, [(0, a), (0.2, a * 1.05), (1, b)], ratel=0.3) * env([(0, 0), (0.08, 1), (0.7, 0.8), (1, 0)], int(0.11 * SR))
+        if k == 1: h = toonsprong(h, 1.5)
+        if k == 2: h = h[::-1]
+        if k == 3: h = crush(h, 4, 3)
+        out_d += [h, gat(0.025 if k % 2 else 0.05)]
+    vast = hapering(stappenmotor(0.14, [(0, 500), (1, 320)]), 0.02, 0.05, 10, krimp=0.78)
+    out_d += [vast, pcspeaker(0.12, [(0, 2000), (1, 2000)]), tik_digi(), gat(0.08)]
+    out_d += [0.6 * pcspeaker(0.32, [(0, 600), (1, 600)]), gat(0.07), 0.6 * pcspeaker(0.1, [(0, 600), (1, 600)]),
+              gat(0.07), 0.6 * pcspeaker(0.1, [(0, 600), (1, 600)])]
+    delen = plak(*out_d)
+    out = leeg(len(delen) / SR + 0.05)
+    place(out, delen, 0.0)
+    place(out, onder(kopratel(1.1, 35), delen, 0.3), 0.15)
+    return eind(out, echo_d=0.05, g=0.1)
+
+def malhydra2():
+    # het virus belt in: modem kiest (DTMF), antwoordtoon, piepende handshake en "kshhh"; de verbinding staat en hij
+    # verspreidt zich: Errorlogs floppy-lach komt terug in 2, 4, 6 kopieën, harde schijven ratelen, datagepiep overal;
+    # dan crasht alles: één stuk blijft hangen en zakt weg, pc-speaker blijft hangen op één toon, stroom eraf (klik)
+    L = 6.0; out = leeg(L)
+    t = 0.0
+    for c in '1905':
+        place(out, 0.55 * dtmf(c), t); t += 0.09
+    t += 0.03
+    place(out, 0.45 * fsk(0.18, [(0, 2100), (1, 2100)], shift=1.0), t); t += 0.2
+    place(out, 0.6 * fsk(0.3, [(0, 1000), (1, 1650)], shift=1.4, baud=70), t); t += 0.3
+    place(out, 0.18 * kshh(0.18), t); t += 0.2
+    def lach(f0, n=4, kap=0):
+        d = []
+        for k in range(n):
+            a, b = f0 * (1.1 - 0.06 * k), f0 * (0.8 - 0.06 * k)
+            h = stappenmotor(0.12, [(0, a), (0.2, a * 1.05), (1, b)], ratel=0.3) * env([(0, 0), (0.08, 1), (0.7, 0.8), (1, 0)], int(0.12 * SR))
+            if (k + kap) % 3 == 1: h = toonsprong(h, 1.33)
+            if (k + kap) % 3 == 2: h = h[::-1]
+            if (k + kap) % 4 == 3: h = crush(h, 4, 3)
+            d += [h, gat(0.015)]
+        return plak(*d)
+    eerst = lach(420)
+    place(out, eerst, t); t += len(eerst) / SR
+    for aantal, dt in ((2, 0.0), (4, 0.4), (6, 0.8)):
+        for c in range(aantal):
+            fac = 2 ** (rng.choice([-7, -5, -3, 0, 2, 4, 7]) / 12)
+            x = lach(420 * fac, n=3, kap=c)
+            if c % 2: x = crush(x, 3, 4)
+            place(out, (0.75 / np.sqrt(aantal)) * x, t + dt + rng.uniform(0, 0.12))
+        place(out, 0.25 * fsk(0.35, [(0, rng.uniform(900, 1500))] * 2, baud=120), t + dt + 0.05)
+    place(out, 0.3 * kopratel(1.2, 60), t)
+    t2 = t + 1.1
+    stuk = out[int((t2 - 0.05) * SR):int(t2 * SR)].copy()
+    vast = plak(*[toonsprong(stuk, 1.0 - 0.06 * k) for k in range(9)])
+    vast = crush(vast, 3, 4) * env([(0, 1), (0.8, 1), (1, 0.2)], len(vast))
+    out[int(t2 * SR):] = 0
+    place(out, vast, t2)
+    t3 = t2 + len(vast) / SR
+    place(out, 0.6 * pcspeaker(0.35, [(0, 880), (1, 880)]), t3)              # blijft hangen op één toon
+    place(out, tik_digi(0.02), t3 + 0.35)                                    # stroom eraf
+    out = out[:int((t3 + 0.45) * SR)]
+    return eind(out, echo_d=0.06, g=0.1)
+
+def krijs(L, pts, vol_pts, rasp=0.7):
+    """Harde roofvogelkrijs: roofkreet() met een eigen volumeverloop, een tweede stem een octaaf eronder voor gewicht."""
+    k = roofkreet(L, pts, rasp=rasp)
+    k2 = roofkreet(L, [(a, b * 0.5) for a, b in pts], rasp=rasp)
+    n = len(k)
+    return vervorm(k + 0.45 * k2, 2.2, 4800) * env(vol_pts, n)
+
+def terroraxe2(variant):
+    # r1 krijste niet (korte keffertjes). Nu staat een lange harde krijs voorop.
+    # A: twee korte sprintstappen, dan één lange krijs "KRAAAAAAH" (die het verloop van Archeops' krijs volgt: hoog
+    #    inzetten, lang vasthouden, langzaam zakken; gemeten, niets geknipt), dan de bijlsnavel.
+    # B: seriema-reeks, maar elke roep is nu een echte krijs (hoog, lang), de laatste het langst; dan de bijlsnavel.
+    L = 2.2; out = leeg(L)
+    if variant == 'a':
+        for t0 in (0.0, 0.1):
+            place(out, 0.35 * pootstap(), t0)
+        pts = [(0, 750), (0.05, 980), (0.12, 1250), (0.18, 760), (0.3, 740), (0.55, 690), (0.75, 620), (1, 560)]
+        vol = [(0, 0), (0.02, 1), (0.15, 0.85), (0.3, 1), (0.6, 0.9), (0.75, 0.75), (0.9, 0.5), (1, 0)]
+        place(out, krijs(1.35, pts, vol), 0.16)
+        place(out, 0.7 * snavelklak(700, 1.0), 1.58)
+        out = out[:int(1.95 * SR)]
+    else:
+        for t, Lk, a, b in ((0.0, 0.35, 820, 1050), (0.42, 0.33, 790, 1000), (0.8, 0.8, 760, 980)):
+            pts = [(0, a), (0.15, b), (0.5, b * 0.95), (1, a * 0.75)]
+            place(out, krijs(Lk, pts, [(0, 0), (0.03, 1), (0.7, 0.9), (1, 0)]), t)
+        place(out, 0.7 * snavelklak(700, 1.0), 1.65)
+        out = out[:int(2.0 * SR)]
+    return eind(out, echo_d=0.07, g=0.15)
+
+SOORTEN2 = [('missingraph', missingraph2), ('errorlog', errorlog2), ('malhydra', malhydra2),
+            ('terroraxe_a', lambda: terroraxe2('a')), ('terroraxe_b', lambda: terroraxe2('b'))]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in SOORTEN:
+    for naam, f in (SOORTEN2 if outdir.rstrip('/').endswith('r2') else SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         e = np.convolve(x ** 2, np.ones(int(0.02 * SR)), 'valid')

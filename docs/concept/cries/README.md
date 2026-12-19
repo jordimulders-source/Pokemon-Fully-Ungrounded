@@ -425,6 +425,15 @@ Ronde 1 (`batch9/r1/`, voorstel Claude, niet beluisterd, alleen spectrogram):
 - Glyptot: twee keer snuffelen, kort knorretje "hmh-HRM", kop in het schild (holle klop), 1,2 s.
 - Glyptitan: twee diepe snuiven, knor, lange lage brul die aanzwelt en zakt; dan zet hij zich schrap: schild op de grond, steen rommelt, knor rommelt na, 2,5 s.
 
+Jordi over r1 (letterlijk): "missingraph ok idee, maar het is een soort van early route rodent die glitcht, dat klinkt nergens naar, het moet veel meer computer geluiden zijn, terroraxe krijst niet, de rest prima" / "de hele missingraph lijn bedoel ik dus he". **Af (`batch9/af/`):** Guaraneye, Guarangle, Pecklith, Glyptot, Glyptitan (r1). Nog niet in de ROM.
+
+Ronde 2 (`batch9/r2/`, `*2()` in `fu_cries_batch9.py`, niet beluisterd):
+- Lijnmotief glitch-lijn = alleen computergeluiden, nagebouwd (niets geknipt): diskettestation (stappenmotor die toon zingt = de stem met toonlijn, `stappenmotor()`), harde schijf (opspinnen, leeskop ratelt), modem (DTMF, antwoordtoon, FSK-datagepiep, "kshhh"), pc-speaker, BIOS-foutcode; de corruptie uit r1 (hangen, toonsprong, achterstevoren, grof) zit erdoorheen.
+- Missingraph.: schijfje spint op, kop ratelt, de stappenmotor zingt het vragende motief en blijft hangen, modemgepiep op de verkeerde snelheid en achterstevoren, pc-speaker-biepje dat hapert en afkapt, 1,1 s.
+- Errorlog: de stappenmotor lacht "ha-ha-ha-ha" (zakkende floppy-toontjes, elk anders kapot), blijft hangen tot een gierende biep, BIOS-foutcode lang-kort-kort, 2,2 s.
+- Malhydra: belt in (kiestonen, antwoordtoon, handshake, kshhh), verspreidt zich (floppy-lach in 2, 4, 6 kopieën, ratelende schijven, datagepiep), crasht: hapering zakt weg, pc-speaker blijft hangen, stroom eraf, 3,9 s.
+- Terroraxe A: twee sprintstappen, één lange harde krijs die het verloop van Archeops' krijs volgt (gemeten: ±0,9 s rond 740→600 Hz, piek 1,25 kHz bij de aanzet), octaaf eronder voor gewicht, dan de bijlsnavel, 2,1 s. B: drie echte krijsen na elkaar (820–1050 Hz, de laatste 0,8 s), bijlsnavel, 2,1 s.
+
 Jordi over r2 (letterlijk): "stellet lijn beter, maar het is nog iets te zwakjes, net niet episch genoeg. Dit zijn draken die op extreme snelheden door de kosmos vliegen. Capykart klinkt nergens naar, totaal nog niet wat ik vroeg, je hoort totaal niet dat die als een kart wegrijdt. Huacasa iets meer andesfluitjes nog. Klinkt een impala echt zo zwaar?" (Claude: nee, een impala weegt ±50 kg; r2 was te zwaar.)
 
 Ronde 3 (`batch8/r3/`, `*3()` in `fu_cries_batch8.py`; Capybarrel, Kudoro = r2 en Hornlet = r1 erbij gekopieerd; niet beluisterd):

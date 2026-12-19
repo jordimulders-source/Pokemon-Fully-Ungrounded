@@ -5612,3 +5612,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1247] - Cries batch 7: Flytron en Cosmodome af, Buzzquito ronde 7 (19 dec)
 - Jordi: "cosmodome goed" (en eerder "flytron goed") → `docs/concept/cries/batch7/af/` (Flytron r2, Cosmodome r6). Buzzquito "nog steeds niet muggengezoem, misschien moet die iets langer": `batch7/r7/` A (klank r6) en B (zoemeriger), allebei ±2,3 s zeuren vóór de steek. Niet beluisterd, nog niet in de ROM.
+
+### [v0.0.1248] - Cries batch 9, ronde 2 (19 dec)
+- Jordi over r1 (letterlijk in `docs/concept/cries/README.md`). **Af (`docs/concept/cries/batch9/af/`):** Guaraneye, Guarangle, Pecklith, Glyptot, Glyptitan. `docs/concept/cries/batch9/r2/` (`*2()` in `fu_cries_batch9.py`): de hele Missingraph.-lijn opnieuw uit computergeluiden (stappenmotor van het diskettestation als stem, harde schijf, modem, pc-speaker, BIOS-foutcode, met de corruptie erdoorheen); Terroraxe krijst nu echt (A naar het verloop van Archeops' krijs, B drie krijsen). Niet beluisterd.

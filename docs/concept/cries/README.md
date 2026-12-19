@@ -463,6 +463,8 @@ Jordi over r5 (letterlijk): "errorlog heeft dat crash geluid niet meer, alsof je
 
 Ronde 6 (`batch9/r6/`, `errorlog6()`, niet beluisterd): alleen Errorlog. Vonk, kort pruttelen, vastslaan; de vastgeslagen lus loopt zonder onderbreking door tot het eind; de lach = zes harde sprongen omlaag van de lus zelf (elk met een tik), de laatste lang; lage dreun eronder; eindigt in één klap (vonk, stroom eraf), 2,5 s. Missingraph. en Malhydra = r5.
 
+Jordi over r6 (letterlijk): "niet wat ik bedoel maar heb voor nu geen betere suggesties, commit maar". **Batch 9 af (`batch9/af/`):** Missingraph. (r5), Errorlog (r6), Malhydra (r5), Terroraxe (r4-A), Guaraneye, Guarangle, Pecklith, Glyptot, Glyptitan (r1). De Missingraph.-lijn is voorlopig: "niet wat ik bedoel" (Jordi); opnieuw zodra hij een betere richting heeft. Nog niet in de ROM.
+
 Jordi over r2 (letterlijk): "stellet lijn beter, maar het is nog iets te zwakjes, net niet episch genoeg. Dit zijn draken die op extreme snelheden door de kosmos vliegen. Capykart klinkt nergens naar, totaal nog niet wat ik vroeg, je hoort totaal niet dat die als een kart wegrijdt. Huacasa iets meer andesfluitjes nog. Klinkt een impala echt zo zwaar?" (Claude: nee, een impala weegt ±50 kg; r2 was te zwaar.)
 
 Ronde 3 (`batch8/r3/`, `*3()` in `fu_cries_batch8.py`; Capybarrel, Kudoro = r2 en Hornlet = r1 erbij gekopieerd; niet beluisterd):

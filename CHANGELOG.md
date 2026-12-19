@@ -5655,5 +5655,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v0.0.1258] - Cries batch 8: Singulord ronde 10 (19 dec)
 - Jordi: "KLAP IN / BASSSSS / KLAP UIT", "nu doe je dreun, dreun klap in, dreun dreun". `docs/concept/cries/batch8/r10/singulord.wav` (`singulord10b()`): passage zonder zware laag, droge klap in, luide bas van 50 Hz met boventonen, droge klap uit; 3,2 s. Niet beluisterd.
 
-### [v0.0.1259] - Cries batch 8: Singulord ronde 11 (19 dec)
+### [v0.0.1259] - Cries batch 9 af (19 dec)
+- Jordi: "niet wat ik bedoel maar heb voor nu geen betere suggesties, commit maar". `docs/concept/cries/batch9/af/`: Missingraph. (r5), Errorlog (r6), Malhydra (r5), Terroraxe (r4-A) en de vijf uit r1. Missingraph.-lijn voorlopig (later opnieuw als Jordi een betere richting heeft). Nog niet in de ROM.
+
+### [v0.0.1260] - Cries batch 8: Singulord ronde 11 (19 dec)
 - Jordi: "klap 1 [...] zodra dat intro stuk klaar is" (intro goed), "dan bas en klap uit is het einde". `docs/concept/cries/batch8/r11/singulord.wav`: intro uit r10, klap in op 1,9 s, bas, klap uit als einde; 3,3 s. Niet beluisterd.

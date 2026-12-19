@@ -732,6 +732,149 @@ def impalar3():
 SOORTEN3 = [('stellet', stellet3), ('supernyx', supernyx3), ('singulord', singulord3),
             ('capykart', capykart3), ('huacasa', huacasa3), ('impalar', impalar3)]
 
+
+# =====================================================================================================================
+# Ronde 4 (19 dec). Jordi over r3: "stellet lijn klinkt nog steeds te lief en niet buitenaards genoeg. Capykart bijna,
+# maar mag nog iets meer als een echte kart klinken ipv een synth die een kart nadoet, huacasa nog iets meer van steen
+# klinkend, impalar goed".
+# =====================================================================================================================
+def kam(x, d, fb):
+    """Kamfilter met terugkoppeling (vertraging d in s): laat het geluid metalig, onaards naklinken."""
+    k = max(1, int(d * SR)); y = x.astype(float).copy()
+    for i in range(k, len(y)):
+        y[i] += fb * y[i - k]
+    return y
+
+def buitenaards(x, delays=(0.0031, 0.0047, 0.0073), fb=0.72, ring=263.0, mix=0.55):
+    """Niet van hier: drie kamfilters op scheve vertragingen (metalige, onharmonische resonantie) + ringmodulatie op
+    een vaste toon die niets met de stem te maken heeft. Geen zoete sinussen of fonkels."""
+    y = sum(kam(x, d, fb) for d in delays)
+    y = norm(lowpass(y, 5000))
+    t = np.arange(len(y)) / SR
+    return norm((1 - mix) * y + mix * y * np.sin(2 * np.pi * ring * t))
+
+def stellet4():
+    L = 1.6; draak = leeg(L)
+    r = rochel(0.5, [(0, 25), (0.6, 70), (1, 100)], formanten=((700, 4), (1700, 6), (2900, 7)))
+    place(draak, 0.9 * r * env([(0, 0), (0.1, 1), (1, 0.8)], len(r)), 0.05)
+    k = kras(0.55, [(0, 600), (0.5, 1000), (1, 820)], index=4.0, ratio=1.73, drive=3.5)
+    place(draak, 1.0 * stotter(k * env([(0, 0), (0.08, 1), (0.85, 0.9), (1, 0)], len(k)), 0.03, 0.45), 0.5)
+    draak = buitenaards(draak, ring=311.0)
+    place(draak, 0.8 * sub(1.0, [(0, 95), (1, 130)], drive=3.0) * env([(0, 0), (0.15, 1), (0.85, 1), (1, 0)], int(1.0 * SR)), 0.1)
+    out = leeg(2.0)
+    place(out, raas(draak, t_pass=0.85, v=150.0, d=2.0), 0.0)
+    na = kras(0.7, [(0, 520), (1, 260)], index=4.0, ratio=1.73, drive=3.0)       # de krijs sterft metalig weg in de verte
+    place(out, 0.35 * buitenaards(na * env([(0, 0), (0.1, 1), (1, 0)], len(na)), ring=311.0), 0.62)
+    return eind(bijsnijden(ruimtegalm(norm(out), d=0.1, g=0.3, k=3)), echo_d=0.05, g=0.12)
+
+def supernyx4():
+    L = 2.0; draak = leeg(L)
+    r = rochel(0.9, [(0, 10), (0.6, 40), (1, 100)], formanten=((400, 4), (1000, 5), (2200, 6)), drive=3.0)
+    place(draak, 0.9 * r * env([(0, 0.3), (0.8, 1), (1, 1)], len(r)), 0.0)
+    k = kras(1.0, [(0, 420), (0.3, 900), (0.7, 760), (1, 980)], index=5.0, ratio=1.73, drive=4.0)
+    place(draak, 1.0 * stotter(k * env([(0, 0), (0.06, 1), (0.85, 0.95), (1, 0.4)], len(k)), 0.04, 0.45), 0.8)
+    draak = buitenaards(draak, ring=197.0)
+    place(draak, 0.9 * sub(1.8, [(0, 50), (0.5, 70), (1, 85)], drive=3.0) * env([(0, 0), (0.3, 1), (1, 1)], int(1.8 * SR)), 0.0)
+    out = leeg(3.2)
+    place(out, raas(draak, t_pass=1.1, v=170.0, d=2.5), 0.0)
+    place(out, 0.8 * explosie(1.0), 1.45)
+    na = kras(1.2, [(0, 500), (1, 120)], index=4.0, ratio=1.73, drive=3.0)       # na de klap: de krijs zakt weg, door het metaal
+    place(out, 0.45 * buitenaards(na * env([(0, 0), (0.1, 1), (1, 0)], len(na)), ring=151.0), 1.5)
+    return eind(bijsnijden(out), echo_d=0.06, g=0.12)
+
+def singulord4():
+    L = 3.4; gat = leeg(L)
+    r = rochel(2.6, [(0, 45), (0.3, 30), (0.7, 14), (1, 5)], formanten=((200, 5), (480, 5), (1000, 6)), drive=3.5)
+    place(gat, 1.0 * r * env([(0, 0), (0.05, 1), (0.75, 0.9), (1, 0.4)], len(r)), 0.3)
+    kv = kras(1.3, [(0, 480), (0.4, 700), (1, 220)], index=5.0, ratio=1.73, drive=3.5)
+    place(gat, 0.7 * kv * env([(0, 0), (0.1, 1), (1, 0)], len(kv)), 0.9)
+    gat = buitenaards(gat, delays=(0.0043, 0.0067, 0.0109), fb=0.78, ring=89.0, mix=0.5)
+    place(gat, 0.9 * sub(3.0, [(0, 40), (0.4, 55), (1, 34)], drive=3.0) * env([(0, 0), (0.2, 1), (0.8, 1), (1, 0)], int(3.0 * SR)), 0.2)
+    place(gat, 0.3 * shepard(3.0, -1, 0.6, 35), 0.2)
+    out = leeg(4.0)
+    place(out, 0.5 * zuig(buitenaards(kras(0.8, [(0, 700), (1, 500)], index=4.0, ratio=1.73, drive=3.0), ring=89.0)), 0.0)
+    place(out, raas(gat, t_pass=1.5, v=110.0, d=4.0), 0.45)
+    return eind(bijsnijden(out), echo_d=0.09, g=0.18)
+
+# ---- Capykart: een echt motortje, fysiek opgebouwd ----
+def motor_echt(L, rpm_pts, uitlaat=0.0032, ruw=0.25):
+    """Verbrandingsmotor: elke ontsteking een knalletje (ruisstoot + doffe plof), net niet regelmatig in tijd en
+    kracht; door een uitlaatpijp (kamfilter) en het blik van het karretje (resonanties); plus mechanisch geratel."""
+    n = int(L * SR)
+    p = np.zeros(n); rate = curve(rpm_pts, n); t = 0.0
+    while t < L:
+        i = int(t * SR)
+        if i >= n: break
+        p[i] += rng.uniform(0.6, 1.0) * (0.3 if rng.random() < 0.04 else 1.0)   # af en toe een mislukte ontsteking
+        t += (1 / rate[i]) * (1 + 0.04 * rng.uniform(-1, 1))
+    m = int(0.012 * SR); s = np.arange(m) / SR
+    plof = (rng.normal(0, 1, m) * np.exp(-s / 0.0025) + 1.5 * np.sin(2 * np.pi * 120 * s) * np.exp(-s / 0.005))
+    x = np.convolve(p, plof)[:n]
+    x = kam(x, uitlaat, 0.55)
+    x = reso_stabiel(x, np.full(n, 420.0), q=2) + 0.6 * reso_stabiel(x, np.full(n, 1300.0), q=3) + 0.5 * x
+    rammel = lowpass(rng.normal(0, 1, n), 4500) * (0.5 + 0.5 * np.sin(phase(rate * 2)) > 0.9)
+    x = norm(x) + ruw * norm(rammel + 1e-9)
+    return vervorm(norm(x), 2.2, 5000)
+
+def terugslag(L=0.08):
+    """Backfire: harde knal uit de uitlaat."""
+    n = int(L * SR); s = np.arange(n) / SR
+    return norm(rng.normal(0, 1, n) * np.exp(-s / 0.008) + 2 * np.sin(2 * np.pi * 80 * s) * np.exp(-s / 0.02))
+
+def capykart4():
+    # blokjes; motor slaat aan en blipt twee keer (met een backfire); boost (vwoep + twee knallen uit de uitlaat), toeren
+    # omhoog, schakelen, wegrijden (doppler van je af)
+    L = 3.1; out = leeg(L)
+    place(out, 0.8 * tuimel(), 0.0)
+    for tt in (0.62, 0.88):
+        b = motor_echt(0.24, [(0, 30), (0.35, 95), (1, 40)])
+        place(out, 0.8 * b * env([(0, 0), (0.05, 1), (0.7, 0.7), (1, 0)], len(b)), tt)
+    place(out, 0.6 * terugslag(), 1.1)
+    rit = motor_echt(1.9, [(0, 45), (0.12, 130), (0.4, 180), (0.47, 115), (0.8, 190), (1, 200)])
+    rit = rit * env([(0, 0), (0.03, 1), (1, 1)], len(rit))
+    place(out, 1.0 * doppler(rit, t_pass=0.05, v=45.0, d=1.0), 1.15)
+    place(out, 0.55 * boost(0.3), 1.12)
+    for tt in (1.16, 1.24):
+        place(out, 0.7 * terugslag(), tt)
+    return eind(bijsnijden(out), echo_d=0.05, g=0.1)
+
+# ---- Huacasa: feest, maar van steen ----
+def steenklak(f=1100, L=0.07):
+    """Twee stenen tegen elkaar: hard, droog, kort (geen hout)."""
+    n = int(L * SR); s = np.arange(n) / SR
+    x = sum(a * np.sin(2 * np.pi * f * r * s) * np.exp(-s / d) for r, a, d in ((1, 1, 0.012), (1.71, 0.7, 0.008), (2.63, 0.5, 0.005)) if f * r < 6000)
+    return norm(x + 0.8 * burst(L, 1500, 5000, 0.004))
+
+def grind(L, dichtheid=60):
+    """Gruis: steentjes die rollen en ritselen."""
+    out = leeg(L)
+    for _ in range(int(dichtheid * L)):
+        place(out, rng.uniform(0.1, 0.4) * steenklak(rng.uniform(1500, 3500), 0.03), rng.uniform(0, L - 0.03))
+    return out
+
+def huacasa4():
+    # de stenen deur schuurt open onder het quena-loopje, en het feest wordt in steen gespeeld: zware steendreun op de
+    # bombo-tel, stenen klakken in plaats van de rand van de bombo, gruis ritselt bij elke slag; alles galmt hol
+    # in de stenen kamers; aan het slot zakt de tempel met een diepe dreun neer
+    x = huacasa3()
+    bpm = 150; tel = 60 / bpm; z = tel / 2; voor = 0.28
+    L = len(x) / SR + 0.3; out = leeg(L)
+    place(out, 0.85 * x, 0.0)
+    place(out, 0.55 * steenschuur(0.6, pts=((0, 0), (0.3, 1), (0.8, 0.7), (1, 0))), 0.0)
+    for b in range(int((len(x) / SR - voor - 0.6) / tel)):
+        tb = voor + b * tel
+        place(out, 0.6 * dreun(0.3, 55), tb if b % 2 == 0 else tb + z)
+        place(out, 0.4 * steenklak(rng.uniform(900, 1200)), tb + z * 1.5)
+        place(out, 0.25 * steenklak(rng.uniform(1300, 1600)), tb + z)
+        place(out, 0.15 * grind(0.15, 80), tb)
+    place(out, 1.0 * dreun(0.6, 38), len(x) / SR - 0.55)
+    place(out, 0.3 * grind(0.5, 60), len(x) / SR - 0.5)
+    y = ruimtegalm(norm(out), d=0.07, g=0.3, k=3)
+    return eind(bijsnijden(y), echo_d=0.05, g=0.1)
+
+SOORTEN4 = [('stellet', stellet4), ('supernyx', supernyx4), ('singulord', singulord4),
+            ('capykart', capykart4), ('huacasa', huacasa4)]
+
 SOORTEN = [('stellet', stellet), ('supernyx', supernyx), ('singulord', singulord),
            ('capybarrel', capybarrel), ('capykart', capykart), ('huacasa', huacasa),
            ('hornlet', hornlet), ('impalar', impalar), ('kudoro', kudoro)]
@@ -746,5 +889,5 @@ def main(outdir, soorten=None):
         print(f'{naam}: {len(x) / SR:.2f} s, piek/gem {e.max() / e.mean():.1f}, zwaartepunt {int((X * fr).sum() / X.sum())} Hz')
 
 if __name__ == '__main__':
-    uit = sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch8/r3'
-    main(uit, {'r2': SOORTEN2, 'r3': SOORTEN3}.get(uit.rstrip('/')[-2:], SOORTEN))
+    uit = sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch8/r4'
+    main(uit, {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4}.get(uit.rstrip('/')[-2:], SOORTEN))

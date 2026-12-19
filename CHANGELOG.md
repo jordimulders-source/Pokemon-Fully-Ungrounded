@@ -5619,6 +5619,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v0.0.1249] - Cries batch 7: Buzzquito ronde 8 (19 dec)
 - Jordi: "B, nu mag je die iets elektrischer maken en dan zijn we er". `docs/concept/cries/batch7/r8/` (`buzzquito8()`): r7 B met lichte elektrische brom, hoogspanning en vonkjes eronder. Niet beluisterd.
 
-### [v0.0.1250] - Cries batch 7 goedgekeurd (19 dec)
-- Jordi: "Batch 7 naar af". `docs/concept/cries/batch7/af/` = Flytron (r2), Buzzquito (r8), Impyre (r3), Blasphlamous (r4), Sputnot, Orbiwatch (r1), Cosmodome (r6, langste cry van de game). Nog niet in de ROM.
+### [v0.0.1250] - Cries batch 8, ronde 4 (19 dec)
+- Jordi over r3 (letterlijk in `docs/concept/cries/README.md`); Impalar r3 goed. `docs/concept/cries/batch8/r4/` (`*4()` in `fu_cries_batch8.py`): ster-lijn zonder zoete klanken, door metalige kamfilters en ringmodulatie; Capykart met een fysiek opgebouwd motortje en backfires; Huacasa met steendreunen, stenen klakken en gruis. Niet beluisterd.
 
+### [v0.0.1251] - Cries batch 7 goedgekeurd (19 dec)
+- Jordi: "Batch 7 naar af". `docs/concept/cries/batch7/af/` = Flytron (r2), Buzzquito (r8), Impyre (r3), Blasphlamous (r4), Sputnot, Orbiwatch (r1), Cosmodome (r6, langste cry van de game). Nog niet in de ROM.

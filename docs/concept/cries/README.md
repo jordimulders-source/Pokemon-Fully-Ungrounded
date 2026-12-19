@@ -442,6 +442,13 @@ Ronde 3 (`batch8/r3/`, `*3()` in `fu_cries_batch8.py`; Capybarrel, Kudoro = r2 e
 - Huacasa: quena-loopje als aanloop, tweede fluit in tertsen, zampoña-hoquetus eronder, charango zachter, quena-triller op het slot, 3,2 s.
 - Impalar: zelfde verloop als r2, grommen ruim een octaaf hoger (190 Hz) en korter, 1,8 s.
 
+Jordi over r3 (letterlijk): "stellet lijn klinkt nog steeds te lief en niet buitenaards genoeg. Capykart bijna, maar mag nog iets meer als een echte kart klinken ipv een synth die een kart nadoet, huacasa nog iets meer van steen klinkend, impalar goed" → **Impalar = r3 (goed)**.
+
+Ronde 4 (`batch8/r4/`, `*4()` in `fu_cries_batch8.py`; Capybarrel, Kudoro = r2, Hornlet = r1, Impalar = r3 erbij gekopieerd; niet beluisterd):
+- Ster-lijn: zoete klanken eruit (glazen akkoorden, fonkels, lichtstreep); de hele stem door drie kamfilters op scheve vertragingen + ringmodulatie op een vaste vreemde toon (`buitenaards()`); krijs lager, harder, valser (FM-verhouding 1,73). Snelheid en zware laag uit r3 blijven. Stellet 1,4 s (krijs sterft metalig weg), Supernyx 2,7 s, Singulord 3,8 s.
+- Capykart: motor fysiek opgebouwd (`motor_echt()`: ontstekingsknalletjes met kleine onregelmatigheid en af en toe een mislukte, uitlaatpijp als kamfilter, blikresonanties, geratel) + backfires, 3,2 s.
+- Huacasa: r3 + stenen deur schuurt open, steendreun op de bombo-tel, stenen klakken, gruis, holle galm, slotdreun, 3,4 s.
+
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh
 

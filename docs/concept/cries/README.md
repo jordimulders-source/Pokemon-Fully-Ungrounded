@@ -261,6 +261,12 @@ Ronde 6 (`batch6/r6/`): snelheid = het voorbijrazen zelf. Alles zit op één voe
 - Wagogogon: kar op hoge toeren (M2-rasp snel + rolrommel), de geest schatert een aaneengesloten "hahahaha" die steeds hoger en sneller klimt en gilt dan "wiiiie!"; raast op 95 m/s langs, 2,2 s.
 - Hexpress (dodemansrit): op hol geslagen spooktrein die op je af komt en blijft versnellen (stoomstoten 8 → 30/s, wielen grinden steeds hoger, de helse fluit gilt aan één stuk, ghouls huilen mee), raast langs en valt in toon weg; geen klap meer, 2,5 s.
 
+Jordi over r6: "wagogogon komt in de buurt, nog net wat chaotischer en de ghost hahaha mag iets duidelijker, hexpress prima idee, maar mag iets langer met een iets hardere climax, alsof die dus voorbij komt scheuren"
+
+Ronde 7 (`batch6/r7/`):
+- Wagogogon: r6 chaotischer: de rasp hapert en schiet onregelmatig op en neer, losse planken en bouten rammelen en bonken willekeurig, de kar slingert (wiebel in toon); "hahaha" duidelijker: luider, wat lager, elke "ha" langer met een stilte ertussen, langere ketting, 2,4 s.
+- Hexpress: r6 langer (2,9 s i.p.v. 2,5 s, langere aanloop van ver) met een hardere climax: dichterbij en sneller langs (scherpere piek, diepere toonval), luchtstoot op het moment van passeren, hardere compressie.
+
 Jordi over r1 (letterlijk): "Globsnail moet veel meer als een ijsslak klinken, kruipend, beetje slimy, met sneeuvlok geluiden en clionice trekt dat door. Cryomet is erg goed, maar mag iets desastreuzer klinken. Chiselcub en Mosaguar slaan nergens op. Chiselcub moet echt klinken alsof zijn cry ook gechiseld wordt. Mosaguar is veel te twinkly, moet wat meer klinken alsof mozaiek klakt terwijl die loopt. Blobfish gemiste kans, die moet echt als een ultieme splashende chagrijinige pudding klinken die op de grond landt min of meer" (Gumfish geen opmerking; "Blobfish" opgevat als Blobble, de pudding).
 
 Ronde 2 (`batch5/r2/`, Gumfish = r1 erbij gekopieerd):

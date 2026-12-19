@@ -5564,3 +5564,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1231] - Cries regionaal, ronde 5: Harpiary, Mr. Prime, DJ Rotom (19 dec)
 - Jordi over r4 (letterlijk in `docs/concept/cries/README.md`). Ronde 5 (`docs/concept/cries/regionaal/r5/`): Harpiary krijst als Braviary, metallic (A Braviary's cry bewerkt, B eigen klank langs Braviary's gemeten lijn); Mr. Prime B met Mr. Mimes cry langzamer; DJ Rotom remixt vanaf tel 1, 4 s. Niet beluisterd, nog niet in de ROM.
+
+### [v0.0.1231] - Cries batch 6, ronde 7: Wagogogon chaotischer, Hexpress scheurt voorbij (19 dec)
+- Jordi over r6 (letterlijk in `docs/concept/cries/README.md`). `docs/concept/cries/batch6/r7/` (`wagogogon7()`, `hexpress7()`): Wagogogon met haperende rasp, willekeurig bonkende planken en slingeren, duidelijker "ha-ha-ha"; Hexpress langer met een hardere climax (dichterbij en sneller langs, luchtstoot bij het passeren). Niet beluisterd.

@@ -5678,3 +5678,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1266] - Cries batch 8: Singulord ronde 17 (19 dec)
 - Jordi over r16: "die moet juist gespiegeld klinken, niet precies hetzelfde zijn", "want je gaat dus uit het zwarte gat en niet nogmaals erin". `docs/concept/cries/batch8/r17/singulord.wav` (`singulord17()`): als r16, maar de dreun eruit is de dreun erin achterstevoren (zwelt aan naar de klap op ±3,5 s), bas loopt mee tot de klap; 3,95 s. Niet beluisterd.
+
+### [v0.0.1267] - Cries batch 8: Singulord ronde 18 (19 dec)
+- Jordi over r17: "ja maar je kapt hem nu net te vroeg af". `docs/concept/cries/batch8/r18/singulord.wav` (`singulord18()`): als r17 tot en met de klap eruit; daarna een uitklink (laag deel van de dreun + bas, tot ±4,4 s) i.p.v. de fade van 0,2 s; 4,7 s (< Cosmodome). Niet beluisterd.

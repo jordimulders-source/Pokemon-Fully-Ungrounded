@@ -1408,6 +1408,41 @@ def singulord17():
 
 SOORTEN17 = [('singulord', singulord17)]
 
+# Ronde 18 (19 dec). Jordi over r17: "ja maar je kapt hem nu net te vroeg af". Gelijk aan r17, maar na de klap geen
+# fade van 0,2 s: de rest van de gespiegelde dreun klinkt uit en de klap krijgt een uitklink van ±0,6 s (bas
+# klinkt na de klap uit in plaats van te stoppen).
+def singulord18():
+    r5 = lees_wav(os.path.join(os.path.dirname(__file__), '../../docs/concept/cries/batch8/r5/singulord.wav'))
+    d0, piek, d1, d2 = 1.15, 1.45, 1.9, 2.6
+    harder = 1.35
+    a_, b_ = int(d0 * SR), int(d1 * SR)
+    deel1 = r5[:b_].copy()
+    deel1[a_:b_] *= curve([(0, 1.0), (0.25, harder), (1, harder)], b_ - a_)
+    f = int(0.15 * SR); deel1[-f:] *= np.linspace(1, 0, f)
+    vooruit = r5[a_:int(d2 * SR)].copy() * harder
+    f = int(0.6 * SR); vooruit[-f:] *= np.linspace(1, 0, f) ** 1.5
+    uit = vooruit[::-1].copy()                                          # gespiegeld, ongeknipt (geen 0,2 s-fade)
+    t_uit = 2.4
+    t_klap = t_uit + (d2 - piek)
+    # uitklink na de klap: het lage deel van de dreun na zijn piek (r5 1,55-2,6 s), zacht ingemengd
+    na = lowpass(r5[int((piek + 0.1) * SR):int(d2 * SR)].copy(), 400) * harder * 0.45
+    na *= curve([(0, 1), (0.4, 0.55), (1, 0)], len(na))
+    out = leeg(t_klap + 0.05 + len(na) / SR + 0.05)
+    place(out, deel1, 0.0)
+    place(out, uit, t_uit)
+    place(out, na, t_klap + 0.05)
+    Lb = t_klap + 0.6 - piek
+    bs = basss(Lb)
+    e_k = (t_klap - piek) / Lb
+    place(out, 0.3 * bs * env([(0, 0), (0.04, 1), (e_k * 0.85, 1.2), (e_k, 1.2), (e_k + (1 - e_k) * 0.3, 0.6), (1, 0)], len(bs)), piek)
+    x = out
+    k = 0.8; ax = np.abs(x)
+    x = np.where(ax > k, np.sign(x) * (k + (1 - k) * np.tanh((ax - k) / (1 - k))), x)
+    f = int(0.1 * SR); x[-f:] *= np.linspace(1, 0, f)
+    return x
+
+SOORTEN18 = [('singulord', singulord18)]
+
 SOORTEN = [('stellet', stellet), ('supernyx', supernyx), ('singulord', singulord),
            ('capybarrel', capybarrel), ('capykart', capykart), ('huacasa', huacasa),
            ('hornlet', hornlet), ('impalar', impalar), ('kudoro', kudoro)]
@@ -1422,5 +1457,5 @@ def main(outdir, soorten=None):
         print(f'{naam}: {len(x) / SR:.2f} s, piek/gem {e.max() / e.mean():.1f}, zwaartepunt {int((X * fr).sum() / X.sum())} Hz')
 
 if __name__ == '__main__':
-    uit = sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch8/r17'
-    main(uit, {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5, 'r6': SOORTEN6, 'r7': SOORTEN7, 'r8': SOORTEN8, 'r9': SOORTEN9, 'r10': SOORTEN10, 'r11': SOORTEN11, 'r12': SOORTEN12, 'r13': SOORTEN13, 'r14': SOORTEN14, 'r15': SOORTEN15, 'r16': SOORTEN16, 'r17': SOORTEN17}.get(uit.rstrip('/').split('/')[-1], SOORTEN))
+    uit = sys.argv[1] if len(sys.argv) > 1 else 'docs/concept/cries/batch8/r18'
+    main(uit, {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5, 'r6': SOORTEN6, 'r7': SOORTEN7, 'r8': SOORTEN8, 'r9': SOORTEN9, 'r10': SOORTEN10, 'r11': SOORTEN11, 'r12': SOORTEN12, 'r13': SOORTEN13, 'r14': SOORTEN14, 'r15': SOORTEN15, 'r16': SOORTEN16, 'r17': SOORTEN17, 'r18': SOORTEN18}.get(uit.rstrip('/').split('/')[-1], SOORTEN))

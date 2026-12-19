@@ -104,3 +104,4 @@ Bron en voorbeeld: Gnome-lijn (18 dec), `docs/concept/cries/README.md` (alle ron
 - Wat Jordi niet noemt, valt weg: "dreun in, bas, dreun uit" = alleen die drie, geen restjes uit de bronronde laten staan.
 - Een dreun kopiëren = mét zijn uitklink; als einde van een cry nooit op het knippunt van de bron afkappen (Singulord r15 "te vroeg afgekapt").
 - "Dezelfde X eruit" bij in/uit = gespiegeld (achterstevoren), geen kopie: eruit klinkt als het omgekeerde van erin (Singulord r16→r17).
+- Een gespiegelde (achterstevoren) dreun eindigt hard op de klap: geef hem daarna een eigen uitklink van ±0,8 s (lage staart + bas), anders "te vroeg afgekapt" (Singulord r17→r18).

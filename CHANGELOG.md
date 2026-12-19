@@ -5591,3 +5591,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1240] - Cries batch 7, ronde 3 (19 dec)
 - Jordi over r2 (letterlijk in `docs/concept/cries/README.md`): Flytron goed. `docs/concept/cries/batch7/r3/` (`buzzquito3()` t/m `cosmodome3()`): Buzzquito als robotmug, Impyre geniepig, Blasphlamous duivelser (drie stemmen met tritonus), Cosmodome netjes en dan rogue (tot 24 zenders, 5,6 s). Niet beluisterd.
+
+### [v0.0.1241] - Cries batch 9, ronde 1: Missingraph. t/m Glyptitan (19 dec)
+- Jordi: "begin met de laatste cry ronde, missingraph. tot glyptitan"; tijdens het werk: "pecklith en terroraxe mogen echt krijsen", "de missingraph. lijn moeten allemaal echt heel glitchy klinken". `docs/concept/cries/batch9/r1/` (`tools/grounded/fu_cries_batch9.py`): Missingraph., Errorlog, Malhydra (gecorrumpeerde GBA-stem: hangen, toonsprongen, achterstevoren, uitvallers; lach die zich kopieert en crasht), Guaraneye, Guarangle (krakende liaan als stem + ogen die opengaan), Pecklith, Terroraxe (harde seriema-krijs + stenen bijlsnavel), Glyptot, Glyptitan (gordeldier-snuffelen en knorren, hol schild). Luisterpagina https://claude.ai/artifact/XFLGvRRnyDqHudbVyvNrK7. Niet beluisterd, nog niet in de ROM. Hiermee heeft elke soort uit NAMEN.md een eerste cry.

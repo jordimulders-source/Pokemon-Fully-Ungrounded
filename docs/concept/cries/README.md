@@ -370,6 +370,24 @@ Ronde 1 (`batch8/r1/`, voorstel Claude, niet beluisterd, alleen spectrogram; Sin
 - Impalar: drie zware snuifgrommen (impalabok) op een vaste tel, de laatste lang en dalend; staal glanst ertussen, 1,7 s.
 - Kudoro: één diepe kudu-blaf, dan blaast hij zijn eigen kudu-hoorn: één lange glijdende hoorntoon omhoog, houden, waardig omlaag; goudglans, 2,8 s.
 
+## Batch 9 (`batch9/`, 19 dec): Missingraph., Errorlog, Malhydra, Guaraneye, Guarangle, Pecklith, Terroraxe, Glyptot, Glyptitan
+Jordi: "begin met de laatste cry ronde, missingraph. tot glyptitan". Tijdens het werk: "pecklith en terroraxe mogen echt krijsen" en "en de missingraph. lijn moeten allemaal echt heel glitchy klinken". Script `tools/grounded/fu_cries_batch9.py`. Luisterpagina: https://claude.ai/artifact/XFLGvRRnyDqHudbVyvNrK7
+
+Ronde 1 (`batch9/r1/`, voorstel Claude, niet beluisterd, alleen spectrogram):
+- Lijnmotief glitch-lijn = digitale GBA-blokgolfstem ("bwii-oo?") die kapotgaat als een gecorrumpeerde ROM: blijft hangen, toonsprongen, achterstevoren, uitvallers, grof (minder bits/samplerate); de corruptie zit door de hele cry, niet als laag erover. Hoogspanning bromt zacht mee.
+- Missingraph.: klein vragend "bwii-oo?" dat hapert, een octaaf omhoog springt, achterstevoren speelt, wegvalt, op de verkeerde toon terugkomt en hard afkapt, 1,2 s.
+- Errorlog: Missingraph.'s "bwii" hapert, dan een gemene schaterlach die zakt; elk "ha" anders kapot, de laatste loopt vast en versnelt tot een zoem; twee lage foutbiepjes, 1,8 s.
+- Malhydra: Errorlogs lach lager, dan kopieert hij zich (2, 4, 6 kopieën die over elkaar heen lachen), alles loopt vast in één hapering die omlaag zakt (crash), klik, stilte, één lage foutbiep, 3,4 s.
+- Lijnmotief guaraná = de liaan kraakt als stem (getoonde stick-slip-kraak, zoals een deur die langzaam opengaat), daarna gaan de ogen open (natte "plik"-jes).
+- Guaraneye: ritselend aankruipen, langzame vragende kraak omhoog, drie ogen gaan één voor één open, 1,5 s.
+- Guarangle: drie trossen draaien zich na elkaar naar je toe (drie kraakstemmen, eigen toon), kraken vals door elkaar, de liaan zakt laag weg; overal gaan ogen open, 2,7 s.
+- Lijnmotief terreurvogels = seriema-krijs (nauwste levende verwant) als hoofdstem, hard en vervormd (`roofkreet()` van Harpiary r5), met een stenen bijlsnavel die klakt.
+- Pecklith: harde kuikenkrijs "KRIIEE" die onhandig overslaat naar een lager "-èèh", snavelklak, nog één korte "krie!", 1,4 s.
+- Terroraxe: sprint aan (poten steeds sneller), vier versnellende krijsen die zakken, één lange harde krijs die laag overslaat (zoals bij Pecklith), dan hakt de bijlsnavel, 2,3 s.
+- Lijnmotief glyptodons = gordeldier: snuffelen en knorren; het schild klinkt hol (bot/steen).
+- Glyptot: twee keer snuffelen, kort knorretje "hmh-HRM", kop in het schild (holle klop), 1,2 s.
+- Glyptitan: twee diepe snuiven, knor, lange lage brul die aanzwelt en zakt; dan zet hij zich schrap: schild op de grond, steen rommelt, knor rommelt na, 2,5 s.
+
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh
 

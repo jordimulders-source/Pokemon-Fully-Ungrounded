@@ -5749,3 +5749,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v0.0.1284] - Open rugprompts gecontroleerd
 - Jordi: "controleer de openstaande rugprompts tijdens de pauze". Alle 107 open prompts (batch 02–18) naast de front gecontroleerd; 61 aangepast in Body plan/AVOID (ontbrekende onderdelen zoals de vlammenhaar van Blasphlamous, de snor van Krickestro, het vlies van Stellet; kleuren zoals Pyrowyrm en Stinkling; aantallen zoals Capybarrel; AVOID-punten die op de front staan, zoals de neus van Sipmate, de armstompjes van Sloshie, de vleugel van Stellet; eenzijdige onderdelen met een vaste kant). Pupoodle: sprieten crème met grijsbeige binnenkant.
 - Kantregel: spiegelen (front links → rug rechts), vastgelegd in `docs/lessen/GEMINI.md`. Open vragen voor Jordi in `graphics_proef/OVERDRACHT.md` (Hitmongroove, Hitmonlee, Princadee e.a.). Werkbank bijgewerkt.
+
+### [v0.0.1285] - Rugprompts Hitmongroove en Hitmonlee (regional): rustige pose
+- Jordi koos "Rustige pose". Body plan van beide rugprompts beschrijft nu alleen een rechtop gehurkte houding van achteren (zoals de Gen 3 Hitmonlee-rug), zonder handstand/omhaal; AVOID verbiedt nu handstand/ondersteboven resp. omhaal/hoog geheven been i.p.v. rechtop staan. Werkbank bijgewerkt (versie 1797684178-59da).

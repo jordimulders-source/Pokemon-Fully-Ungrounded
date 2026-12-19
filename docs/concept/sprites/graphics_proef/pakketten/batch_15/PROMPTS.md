@@ -231,11 +231,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): POSE: the back sprite does NOT have to keep the pose of my image; like official Gen 3 back sprites (Hitmonlee's back sprite is simply crouched), use a simple, calm pose seen from behind. a football player made of glowing orange and red blown glass, in an overhead kick: the body leans back almost horizontal, one long leg swings up high over its head, the other leg and one arm support it below; the long legs are smooth with ring bands visible inside the glass; we see its glowing glass back, the leg swung high, the supporting leg and the arm; the head is turned in profile over its shoulder at the right side so one eye is visible; no mouth.
+Body plan (keep it): POSE: do NOT keep the overhead kick of my image; like the official Gen 3 Hitmonlee back sprite (simply crouched), it is upright in a simple, calm crouch seen from behind. a football player made of glowing orange and red blown glass; the long legs are smooth with ring bands visible inside the glass; we see its glowing glass back, its arms and the tops of its long legs; the head is on top, turned in profile over its shoulder at the right side so one eye is visible; no mouth.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; a football; standing upright on both legs; spring-coiled legs on the outside; a mouth or a smile.
+AVOID: a small creature with empty space around it; a football; an overhead kick or a leg raised high; spring-coiled legs on the outside; a mouth or a smile.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

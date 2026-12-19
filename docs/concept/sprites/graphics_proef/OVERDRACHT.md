@@ -22,7 +22,7 @@ Lees eerst: `PLAN.md` (stand + werkwijze), `PROMPTS.md` (rugsjabloon v3 onderaan
 
 ## Controle open rugprompts (19 dec)
 Alle 107 open prompts naast de front gecontroleerd (4 agents + eigen controle); 61 aangepast (ontbrekende onderdelen, verkeerde kleuren/aantallen, AVOID-punten die op de front staan, kanten). **Kantregel: spiegelen** (front links → rug rechts; bevestigd door de goedgekeurde ruggen van Sunperor, Picapau, Soulibri). Werkbank bijgewerkt (versie 1797680611-c6e8).
+Hitmongroove en Hitmonlee (regional): rustige pose (Jordi, 19 dec), prompts aangepast.
 Open vragen voor Jordi (niet gewijzigd):
-- Hitmongroove en Hitmonlee (regional): prompt vraagt eerst een rustige pose (zoals Gen 3 Hitmonlee) en beschrijft daarna de handstand/omhaal; welke van de twee?
 - Princadee: opgeheven vleugel staat in de prompt links (niet gespiegeld); gespiegeld zou rechts zijn, achter de kop.
 - Kleine twijfels (niet gewijzigd): Krassault (grote kanon = snuit? AVOID "mouth"), Shuppetto (stompje onder de kop vs AVOID "body"), Fruitvampier (gele hoektand vs AVOID "fangs"), Capybarrel (nopje = staartje?), Capykart (aantal wielen), Pecklith (donsplukjes vs AVOID "crest"), Vileplume (streepjes vs AVOID "spots"), Stellet (één of twee vliezen), Regicosmo (plaats hemellichamen), Buzzquito (aantal vleugels), Pyrowyrm/Pitarex (kant raketstaart/staartknots).

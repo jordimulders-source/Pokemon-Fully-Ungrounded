@@ -6,7 +6,7 @@ from PIL import Image
 from scipy import ndimage
 SP='../../'
 NAMEN=open('../../../NAMEN.md').read()
-KNIP={'purrpillar':46,'bootoo':46,'pitaleap':38,'pyrowyrm':46,'blasphlamous':41}   # Jordi: purrpillar "degene waar het meest is geknipt"; 19 dec middag: bootoo 46, pitaleap 38, pyrowyrm 46; blasphlamous halverwege de staartvlam (vlam y 39-48 in nat, knip na y 44)
+KNIP={'purrpillar':46,'bootoo':46,'pitaleap':38,'pyrowyrm':46,'blasphlamous':41,'picaraio':48}   # Jordi: purrpillar "degene waar het meest is geknipt"; 19 dec middag: bootoo 46, pitaleap 38, pyrowyrm 46; blasphlamous halverwege de staartvlam (vlam y 39-48 in nat, knip na y 44); picaraio tot halverwege het donderschokje (geel y 48-56 in nat, knip na y 52)
 GEEN_GATEN={'globsnail'}   # ingesloten zuiver wit is hier lijf (glimlicht in de bol), geen gat
 WIT={}   # achtergrond = zuiver wit (min > 251); lijfwit van Gemini is gebroken wit (236-250). Was 225: wit van het lijf viel weg (19 dec)
 SOORTEN=sys_args=None

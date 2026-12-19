@@ -5764,3 +5764,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Bootoo: de kruinlijn viel half weg (Jordi), omdat Gemini de kruin op de beeldrand zette; een grijze lijnrij erboven gezet.
 - Fout gevonden in `rug_af/bouw.py`: alle wit > 225 telde als achtergrond, ingesloten witte vlakken > 8 px werden transparant. Daardoor waren lijfdelen weggevallen bij Purrpillar, Lanymph, Globsnail, Curiqui, Soulibri en Cryomet. Nu alleen zuiver wit (min > 251) als achtergrond, Globsnail houdt ingesloten wit (glimlicht). Alle werkbankruggen opnieuw gebouwd; de rest veranderde niet of nauwelijks.
 - Prompts: Rowmate (alles van de kijker af, boot én figuurtje naar rechtsboven, figuurtje achterin, twee rietjes per hand zoals op de front); Buzzquito (naald onder het vizier, vier vleugels dicht bij elkaar omhoog naar linksboven zoals op de front). Werkbank versie 1797685467-0a72.
+
+### [v0.0.1288] - Ruggen: Picaraio en Pupoodle af (43)
+- Picaraio eindelijk goed (Jordi: "ok picaraio is nu eindelijk goed, alleen moet afgeknipt worden tot halverwege het donderschokje, dat betekent dat elke sprite mogelijk is, zolang we maar voldoende itereren"): geknipt na rij 52 van het natieve raster (bliksem geel y 48–56), geknipte versie als claude-beeld in de werkbank. Pupoodle (zonder konijnenoren) af. Beide in `graphics_proef/rug_af/`; 43 ruggen af.

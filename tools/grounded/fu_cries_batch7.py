@@ -831,6 +831,32 @@ def buzzquito7(rijk):
         place(out, (0.4 - 0.08 * i) * gifblup(200 + 60 * i), t0)
     return eind(out, echo_d=0.05, g=0.12)
 
+
+# ---------- ronde 8 ----------
+def vonkjes(L, dichtheid=9):
+    """Electric: losse kleine statische knispers (vonkjes), droog en kort."""
+    out = leeg(L)
+    for _ in range(int(L * dichtheid)):
+        place(out, rng.uniform(0.4, 1) * zap(0.025, rng.uniform(2500, 3800), 1200), rng.uniform(0, L - 0.03))
+    return out
+
+def buzzquito8():
+    # B (gekozen), iets elektrischer: het gezoem krijgt een lichte elektrische brom (100 Hz hakt het zacht,
+    # meetrillend met de mug), een zachte hoogspanningsbrom eronder en af en toe een klein vonkje; de mug blijft voorop
+    L = 2.85; out = leeg(L)
+    n = int(2.3 * SR); t = np.arange(n) / SR
+    w = echtemug7(2.3, 620, PAD7, True)
+    w = w * (0.85 + 0.15 * np.tanh(3 * np.sin(2 * np.pi * 100 * t)))
+    w *= env([(0, 0), (0.03, 1), (0.99, 1), (1, 0)], n)
+    place(out, w, 0.0)
+    h = hoogspanning(2.3, 100) * env([(0, 0), (0.1, 1), (0.95, 1), (1, 0)], n)
+    place(out, onder(h, w, 0.18), 0.0)
+    place(out, onder(vonkjes(2.25), w, 0.25), 0.05)
+    place(out, 0.8 * zap(0.1, 3000, 500), 2.3)
+    for i, t0 in enumerate((2.45, 2.52, 2.57)):
+        place(out, (0.4 - 0.08 * i) * gifblup(200 + 60 * i), t0)
+    return eind(out, echo_d=0.05, g=0.12)
+
 SOORTEN = [('flytron', flytron), ('buzzquito', buzzquito), ('impyre', impyre), ('blasphlamous', blasphlamous),
            ('sputnot', sputnot), ('orbiwatch', orbiwatch), ('cosmodome', cosmodome)]
 
@@ -847,9 +873,11 @@ SOORTEN6 = [('buzzquito', buzzquito6), ('cosmodome', lambda: bijsnijden(cosmodom
 
 SOORTEN7 = [('buzzquito_a', lambda: buzzquito7(False)), ('buzzquito_b', lambda: buzzquito7(True))]
 
+SOORTEN8 = [('buzzquito', buzzquito8)]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5, 'r6': SOORTEN6, 'r7': SOORTEN7}.get(outdir.rstrip('/')[-2:], SOORTEN):
+    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5, 'r6': SOORTEN6, 'r7': SOORTEN7, 'r8': SOORTEN8}.get(outdir.rstrip('/')[-2:], SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         e = np.convolve(x ** 2, np.ones(int(0.02 * SR)), 'valid')

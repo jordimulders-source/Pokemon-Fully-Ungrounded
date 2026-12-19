@@ -5616,5 +5616,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v0.0.1248] - Cries batch 9, ronde 2 (19 dec)
 - Jordi over r1 (letterlijk in `docs/concept/cries/README.md`). **Af (`docs/concept/cries/batch9/af/`):** Guaraneye, Guarangle, Pecklith, Glyptot, Glyptitan. `docs/concept/cries/batch9/r2/` (`*2()` in `fu_cries_batch9.py`): de hele Missingraph.-lijn opnieuw uit computergeluiden (stappenmotor van het diskettestation als stem, harde schijf, modem, pc-speaker, BIOS-foutcode, met de corruptie erdoorheen); Terroraxe krijst nu echt (A naar het verloop van Archeops' krijs, B drie krijsen). Niet beluisterd.
 
-### [v0.0.1247] - Cries batch 8, ronde 4 (19 dec)
+### [v0.0.1249] - Cries batch 7: Buzzquito ronde 8 (19 dec)
+- Jordi: "B, nu mag je die iets elektrischer maken en dan zijn we er". `docs/concept/cries/batch7/r8/` (`buzzquito8()`): r7 B met lichte elektrische brom, hoogspanning en vonkjes eronder. Niet beluisterd.
+
+### [v0.0.1250] - Cries batch 8, ronde 4 (19 dec)
 - Jordi over r3 (letterlijk in `docs/concept/cries/README.md`); Impalar r3 goed. `docs/concept/cries/batch8/r4/` (`*4()` in `fu_cries_batch8.py`): ster-lijn zonder zoete klanken, door metalige kamfilters en ringmodulatie; Capykart met een fysiek opgebouwd motortje en backfires; Huacasa met steendreunen, stenen klakken en gruis. Niet beluisterd.

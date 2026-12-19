@@ -380,6 +380,10 @@ Ronde 7 (`batch7/r7/`, alleen Buzzquito, twee versies; de rest erbij gekopieerd)
 - Buzzquito A: langer, klank van r6 (680 Hz, schel, nasaal): zeurt ±2,3 s rond je hoofd (een paar keer vlak langs je oor, weg, terug), dan de steek en gifbelletjes, 2,95 s.
 - Buzzquito B: zelfde vlucht, rijkere en iets zoemeriger klank (bandbegrensde zaag, boventonen 1/k^0,9), 620 Hz, 2,95 s.
 
+Jordi over r7: "B, nu mag je die iets elektrischer maken en dan zijn we er".
+
+Ronde 8 (`batch7/r8/`, alleen Buzzquito): B met het zoemen licht meetrillend op een 100-Hz-brom, zachte hoogspanningsbrom eronder (±0,18× de mug in rms) en af en toe een klein vonkje (±0,25×); de mug blijft voorop, 2,95 s.
+
 ## Batch 8 (`batch8/`, 19 dec): Stellet, Supernyx, Singulord, Capybarrel, Capykart, Huacasa, Hornlet, Impalar, Kudoro
 Jordi: "volgende groep cries, vanaf stellet". Negen i.p.v. acht, zodat de impala-lijn heel blijft. Script `tools/grounded/fu_cries_batch8.py`. Luisterpagina: https://claude.ai/artifact/RAQuDKJ9XXfPasgX71SBt8
 

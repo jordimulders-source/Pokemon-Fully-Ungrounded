@@ -5681,3 +5681,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1267] - Cries batch 8: Singulord ronde 18 (19 dec)
 - Jordi over r17: "ja maar je kapt hem nu net te vroeg af". `docs/concept/cries/batch8/r18/singulord.wav` (`singulord18()`): als r17 tot en met de klap eruit; daarna een uitklink (laag deel van de dreun + bas, tot ±4,4 s) i.p.v. de fade van 0,2 s; 4,7 s (< Cosmodome). Niet beluisterd.
+
+### [v0.0.1268] - Cries batch 8: Singulord ronde 19 (19 dec)
+- Jordi over r18: "ok bijna perfect, de bas die is nu nog net te consistent, die vertraagt en komt heel kort stil te staan, voordat die weer versnelt en je het zwart gat uit gaat". `docs/concept/cries/batch8/r19/singulord.wav` (`singulord19()`, nieuwe `bas_varispeed()`): als r18, maar de bas remt af (50 → 15 Hz, golving mee), staat ±0,15 s stil en versnelt tot 85 Hz bij de klap eruit; 4,7 s. Niet beluisterd.

@@ -5401,3 +5401,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1182] - Cries batch 2, ronde 4: Cuyby kleiner (19 dec)
 - Jordi: "cuyby is wat té voor een early route knaagdier". `docs/concept/cries/batch2/r4/cuyby.wav`: korter, twee kleine treetjes, minder ruw. Les in `docs/lessen/CRIES.md`.
+
+### [v0.0.1183] - Battle! Trainer gestopt na ronde 4 (19 dec)
+- Jordi: "het nummer is veel te snel", "stop maar even"; alleen de intro (tot 5 s) is goed. Feedback letterlijk in `docs/concept/muziek/TRAINER_BATTLE.md` §13, les in `docs/lessen/MUZIEK.md`. Eerst verder vanuit de doorbraak bij Battle! Mamallpa.

@@ -174,3 +174,7 @@ als bII), 188 bpm, nieuwe melodieën, akkoorden, baslijn en intro. Intro 4 maten
 | E 33–40 | hoorn (laatste 4 maten trompet een octaaf erboven) | strijkers lopende 8en, orgel |
 Kleuren als eerder: A percussie, B Andes (charango + bombo), C latin rock. Hoofdpartijen 0% wegvallende noten; pauken,
 toms en kleur 2–10% in de volste maten.
+
+## 13. Feedback Jordi op ronde 4 (19 dec): gestopt
+"wat je nu doet is gewoon niet meer te redden, het nummer is veel te snel en je blijft elke keer opnieuw dezelfde fout maken. Alles tot 5 sec is top, maar daarna gaat die super overhaast door naar elke keer dezelfde instrument die veel te lang dezelfde melodie aanhoudt, stop maar even want ik denk niet dat het jou nog gaat lukken, in een ander gesprek over de mamallpa theme hebben we nu wel een doorbraak"
+- De intro (tot 5 s) is goed. Het thema ligt stil; bij een nieuwe poging eerst de doorbraak uit het Mamallpa-gesprek lezen (`mamallpa_theme.py`, `docs/lessen/MUZIEK.md`).

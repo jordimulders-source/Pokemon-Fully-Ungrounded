@@ -5410,3 +5410,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1185] - Cries batch 2, ronde 5: Cuyby meer cavia (19 dec)
 - Jordi: "het klinkt nog niet genoeg als een cavia he, mag nog korter". `docs/concept/cries/batch2/r5/cuyby.wav` (0,5 s): twee korte wheeks die laag inzetten en steil omhoog glijden.
+
+### [v0.0.1186] - Cries batch 2 goedgekeurd (19 dec)
+- Jordi: "goed zo, zet batch 2 naar af". Eindversies in `docs/concept/cries/batch2/af/`: Cuyby (r5), Cuychu (r3), Kiskiddo, Tillegs, Harvestilt (r1), Princadee, Sunperor, Zapacha (r2). Nog niet in de ROM.

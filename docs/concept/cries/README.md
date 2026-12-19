@@ -90,6 +90,8 @@ Jordi over r4: "het klinkt nog niet genoeg als een cavia he, mag nog korter".
 
 Ronde 5 (`batch2/r5/`, alleen Cuyby, 0,5 s): de echte cavia-"wheek" nagedaan: begint laag en glijdt steil omhoog ("oe-ìèk"), houdt kort de hoge toon vast en knakt een fractie omlaag; twee keer kort achter elkaar (0,13 + 0,2 s), een klein beetje lucht bij de aanzet. Geen traptreden meer.
 
+**Goedgekeurd (Jordi, 19 dec: "goed zo, zet batch 2 naar af"): `batch2/af/`** = Cuyby r5, Cuychu r3, Kiskiddo/Tillegs/Harvestilt r1, Princadee/Sunperor/Zapacha r2. Nog niet in de ROM (stappen onder de Gnome-lijn).
+
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh
 

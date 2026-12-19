@@ -5521,3 +5521,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1217] - Cries batch 6, ronde 3 (19 dec)
 - Jordi over r2 (letterlijk in `docs/concept/cries/README.md`): Pitahaya-lijn goed. `docs/concept/cries/batch6/r3/` (`fu_cries_batch6.py`, `drift()` = roestig driften als wielflens-gil): Wagogogon en Hexpress opnieuw als één helder verloop met een drift-gil, Hexpress zonder de losse lagen; Axolaunch dooft uit i.p.v. afgekapt; Pyrowyrm luider, Rowmate zachter. Niet beluisterd, nog niet in de ROM.
+
+### [v0.0.1218] - Cries batch 5, ronde 4 (19 dec)
+- Jordi over r3: Cryomet "valse gillende keukenmeid, stap achteruit", Chiselcub te licht (echt in steen hakken), Mosaguar klinkt als kloppen op een deur, Globsnail/Clionice en Blobble nog steeds geen slijmerig gekruip, Scrapstack "een hoop roestig afval dat op een hoop gesmeten wordt". Ronde 4 in `docs/concept/cries/batch5/r4/` (Gumfish r1), `fu_cries_batch5.py`; details in `docs/concept/cries/README.md`. Luisterpagina bijgewerkt. Niet beluisterd; nog niet in de ROM.

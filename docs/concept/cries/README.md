@@ -242,6 +242,17 @@ Ronde 3 (`batch5/r3/`, Gumfish = r1 erbij gekopieerd). Nieuw: elke soort een eig
 - Blobble: fluit omlaag, enorme SPLETS, spetters; de chagrijnige stem drilt zelf mee in toon en volume ("blbblbblb", vertragend), en hij zuigt telkens plakkerig los van de grond ("sjlop"), 2,8 s.
 - Scrapstack (nieuw, Steel, zwakke levende schroothoop zonder geest): schroot schuift, roestige kras-stem (stick-slip als een roestig scharnier, "krie-uh" omhoog en moe omlaag), schroot glijdt af, zwak schoorsteenpuffje, 1,4 s.
 
+Jordi over r3 (letterlijk): "Cryomet klinkt nu als een valse gillende keukenmeid, stap achteruit. Chiselcub is te licht, klinkt niet alsof iemand echt in steen aan het hakken is. Mosagaur klinkt meer als iemand die op een deur klopt dan echt het geklak van mozaieken. Globsnail heb je nog steeds niet het slijmerige slakkengekruip, clionice samen. Blobble zelfde probleem. Scrapstack mag klinken als een hoop roestig afval dat op een hoop gesmeten wordt"
+
+Ronde 4 (`batch5/r4/`, Gumfish = r1):
+- Globsnail: het gekruip is het hoofdgeluid: dichte stroom natte, kleverige korrels (plopjes die omhoog glippen, tikjes waar slijm loslaat) + taaie zuig, in drie trage kruipgolven; kort slijmstemmetje aan het eind; vlokjes, 1,7 s.
+- Clionice: hetzelfde gekruip dat zwemmen wordt (vier golven, natter), slijmstem zwelt op; barst, storm, 2,4 s.
+- Cryomet: stap terug, de jammerstem eruit: komeet, inslag + tweede ineenstorting, grote ijs-piuw's met meer echo's, brokken, schotsen, 3,8 s.
+- Chiselcub: zware hakslagen (hamerdreun, splijtende krak, knerp, wegspringende brokjes) met tussen de slagen stukken van de stenen welpenstem, lager en voller, 1,4 s.
+- Mosaguar: geen lage klakken (= kloppen) meer: per stap een vlaag piepkleine heldere klakkende steentjes (2-4,5 kHz), zachte poot; brul uit r3 met ratelend mozaïek, 2,6 s.
+- Blobble: na de SPLETS blijft hij nat en kleverig nadrillen en loszuigen (zelfde natte korrels, in drilgolven), drilstem zachter eronder, sjlops, 2,9 s.
+- Scrapstack: hoop roestig afval op een hoop gesmeten: klap, tuimelende platen/buizen/bouten (inharmonische, door roest doffe metaalklanken), rammel, geschraap, slot het roestkrasje, 2,0 s.
+
 ## Legendaries (`legendaries/`, 19 dec): Regiaqua, Regicosmo, Kunturay, Pumakay, Yakuray, Mamallpa
 Jordi: "begin achteraan met een aantal pokemon cries maken" (= achteraan NAMEN.md). Script `tools/grounded/fu_cries_legendaries.py`, aanpak van de goedgekeurde batches (geluid van de inspiratie overdreven, eigen klankbron én eigen ritme per soort, typelaag erachter); legendaries langer (2,3–3,0 s met galm). Luisterpagina (gebouwd met `tools/grounded/fu_cries_pagina.py`): https://claude.ai/artifact/39PzjKbmSJTo3JQALfyVkh
 

@@ -261,6 +261,12 @@ Ronde 6 (`batch6/r6/`): snelheid = het voorbijrazen zelf. Alles zit op één voe
 - Wagogogon: kar op hoge toeren (M2-rasp snel + rolrommel), de geest schatert een aaneengesloten "hahahaha" die steeds hoger en sneller klimt en gilt dan "wiiiie!"; raast op 95 m/s langs, 2,2 s.
 - Hexpress (dodemansrit): op hol geslagen spooktrein die op je af komt en blijft versnellen (stoomstoten 8 → 30/s, wielen grinden steeds hoger, de helse fluit gilt aan één stuk, ghouls huilen mee), raast langs en valt in toon weg; geen klap meer, 2,5 s.
 
+Jordi over r6: "wagogogon komt in de buurt, nog net wat chaotischer en de ghost hahaha mag iets duidelijker, hexpress prima idee, maar mag iets langer met een iets hardere climax, alsof die dus voorbij komt scheuren"
+
+Ronde 7 (`batch6/r7/`):
+- Wagogogon: r6 chaotischer: de rasp hapert en schiet onregelmatig op en neer, losse planken en bouten rammelen en bonken willekeurig, de kar slingert (wiebel in toon); "hahaha" duidelijker: luider, wat lager, elke "ha" langer met een stilte ertussen, langere ketting, 2,4 s.
+- Hexpress: r6 langer (2,9 s i.p.v. 2,5 s, langere aanloop van ver) met een hardere climax: dichterbij en sneller langs (scherpere piek, diepere toonval), luchtstoot op het moment van passeren, hardere compressie.
+
 Jordi over r1 (letterlijk): "Globsnail moet veel meer als een ijsslak klinken, kruipend, beetje slimy, met sneeuvlok geluiden en clionice trekt dat door. Cryomet is erg goed, maar mag iets desastreuzer klinken. Chiselcub en Mosaguar slaan nergens op. Chiselcub moet echt klinken alsof zijn cry ook gechiseld wordt. Mosaguar is veel te twinkly, moet wat meer klinken alsof mozaiek klakt terwijl die loopt. Blobfish gemiste kans, die moet echt als een ultieme splashende chagrijinige pudding klinken die op de grond landt min of meer" (Gumfish geen opmerking; "Blobfish" opgevat als Blobble, de pudding).
 
 Ronde 2 (`batch5/r2/`, Gumfish = r1 erbij gekopieerd):
@@ -483,6 +489,13 @@ Ronde 4 (`regionaal/r4/`, `harpiary4()`, `prime4b()`, `djrotom4()`):
 - Harpiary: roofvogelkreet "KRIE-AAAH" met harde aanzet, snerpende bovenresonantie (2–3 kHz), raspend en hard vervormd zonder terugvouwen (`vervorm()`, 4x overbemonsterd), grondtoon laag (480–680 Hz); staal erin via metalen resonanties en metaalglans; KLANG vooraf, stalen vleugelslagen.
 - Mr. Prime B: cry precies bijgesneden, tik vlak ervoor, ting precies op het eind, minder galm.
 - DJ Rotom: boom-bap-beat (kick, snare + klap op 2 en 4, hihats op de achtsten) die ook onder de scratches doorloopt; elke klank met zijn gemeten inzet precies op de tel (`inzet()`).
+
+Jordi over r4: "harpiary lijkt nergens op, veel te zwak, braviary krijst veel meer, dat mag harpiary ook, maar dan iets meer metallic, mr prime mag iets de mr mime cry in iets langzamer, zodat het meer classy klinkt. dj rotom moet de rotom cry veel eerder remixen, niet pas als die klaar is, wel 4 sec lengte idd"
+
+Ronde 5 (`regionaal/r5/`, `harpiary5()`, `prime5()`, `djrotom5()`):
+- Harpiary: KLANG + krijs naar Braviary, metallic (`metaal()`: staalplaat-resonanties + ringmod-glans). A = Braviary's eigen cry iets langer en licht vervormd, metallic gemaakt; B = eigen klank die Braviary's gemeten toonlijn en volume volgt.
+- Mr. Prime B: als r4, Mr. Mimes cry een kwart langzamer (phase vocoder, zelfde toonhoogte).
+- DJ Rotom: remix vanaf tel 1 (de cry speelt niet eerst heel): stukjes, scratches, begin van de cry, scratches laag, slot, plaat stopt; 4 s.
 
 ## Gnome-lijn (`gnome/`, 18 dec)
 Jordi (letterlijk): "Gnomini een korte cry beetje lijkend op Makuhita, maar meer alsof het een latere gen pokemon is, wel beetje kabouter achtig maar geen hoge stem. Beetje houah geluid." · "Gnomad wordt iets zwaarder en iets langer." · "Gnometrotter wordt echt een huhuhheyho net iets zwaarder. En dan rock versie beetje geblokkeld steen geluid erachter. Grass geritsel van bladeren en ijs een beetje krakend ijs"

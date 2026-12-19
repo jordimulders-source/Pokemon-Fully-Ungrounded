@@ -5824,3 +5824,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Hoatoxin ("ik ben alleen nog niet helemaal fan van die frons boven het hoofd, kan je die gewoon hoofdkleur geven? dan is die prima"): de zwarte frons boven het oog met de hand in de kopkleur (6 pixels), in `HAND`; in de werkbank op af.
 - Stellet ("geen armen meer, lichaam klopt niet qua kleur, vleugel is wederom te vleermuis, staart is teveel zeedier, schrijf nu aub een keer een betere prompt"): prompt helemaal herschreven, per onderdeel genummerd: kop, lijf in het lichte wit-blauw van de front (niet felblauw), twee armpjes zichtbaar aan beide kanten, één kleine gladde puntige vleugel zonder botten of geschulpte rand, korte dikke landdierstaart met een klein inkepinkje aan het eind (geen staartvin), voeten. Mijn eerdere "front paws NOT visible" haalde de armen weg; "fin"/"crescent" maakte er een zeedier van.
 - Totaal 79 ruggen af; nog niet in de ROM.
+
+### [v.0.0.1297] - Ruggen: 83 af; knipvarianten, Stellet met de originele vleugel, Hitmongroove-prompt
+- Af en omgezet (ongeknipt): Krassault, Krickestro, Skinguin, Sunova.
+- Knipvarianten in de werkbank ("Hoog genoeg afknippen"): Alphyena 38/43/48, Bibuilder 38/42/46/50 (staart moet zichtbaar blijven), Dundragoon 38/43/48, Shuppetto 46/50/54 ("iets meer afknippen"; weer op bezig tot de keuze).
+- Stellet ("kan je de glimlach weghalen en de vleugel vervangen door de originele vleugel gespiegeld, de positie klopt wel"): glimlach in de kopkleur, Gemini-vleugel weg (lijf aangevuld), de vleugel uit de front gespiegeld op dezelfde plek in drie maten (1×, 1,5×, 2×) om uit te kiezen.
+- Hitmongroove ("het hoofd klopt niet ... liever wel de goede pose, maar als dat niet kan iig het juiste ontwerp"): prompt herschreven per onderdeel; handstand van achteren blijft, het hoofd = rond glad bruin hoofd met de kleine ronde oortjes van de front, geen knobbels of naden.
+- Totaal 83 ruggen af; nog niet in de ROM.

@@ -211,13 +211,19 @@ Resultaat:
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 
-Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge.
 
-Body plan (keep it): POSE: do NOT keep the handstand of my image; like the official Gen 3 Hitmonlee back sprite (simply crouched), it is upright, right way up, in a simple, calm crouch seen from behind. a brown creature wearing baggy green trousers with yellow stripes, a yellow sash with hanging cords, a yellow bracelet, a white wristband and blue shoes; we see its rounded brown back, the yellow sash, the top of the striped green trousers and its arms; its head is on top, right way up, turned in profile at the right side so one eye is visible.
+POSE: keep the SAME handstand as on my image, only seen from behind: the creature is upside down, balancing on one hand, with its legs in the green trousers spread in a V up in the air and its blue shoes at the top of the image; its head is low, near the bottom, upside down, next to the supporting arm.
+
+Parts, one by one (copy them from my image, only seen from behind):
+1. HEAD: exactly the head of my image: a round, smooth, brown head, upside down, with the same small round ears. Seen from behind we see the smooth round back of the head, plain brown with soft shading; only a small part of the face (one big dark eye) peeks out at the right edge. No bumps, no bald knobs, no seams, no stitches, no hair.
+2. BODY: the brown torso seen from behind, upside down, with the yellow sash and its hanging yellow cords.
+3. ARMS: one arm straight down to the ground carrying the weight, with the yellow bracelet and the white wristband; the other arm bent near the head.
+4. LEGS: the baggy green trousers with yellow and white stripes, spread in a V up in the air, with the blue shoes at the top.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; a handstand or being upside down; spinning on its head; a horn on the head; legs in the air; a smile.
+AVOID: a small creature with empty space around it; standing right way up; a bald or knobby head; a head with seams or stitches; a horn on the head; a smile; extra arms or legs.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

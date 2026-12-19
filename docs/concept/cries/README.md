@@ -459,6 +459,10 @@ Ronde 5 (`batch9/r5/`, `*5()` in `fu_cries_batch9.py`, niet beluisterd): geen wi
 - Errorlog: zelfde begin, dan hapert de vastgeslagen brom in een vast ritme: zes stoten op gelijke afstand, elk een stap lager, de laatste lang (lage gemene lach), dreun eronder, 2,2 s.
 - Malhydra: begin = r4 (uit de r4-wav), daarna blijft hij crashen: de lus loopt door tot het eind, om de 0,4 s een lus erbij op een eigen toon (vals brommend koor), alles zakt, vonken en dreun groeien; in één klap weg (vonk, stroom eraf), 3,7 s.
 
+Jordi over r5 (letterlijk): "errorlog heeft dat crash geluid niet meer, alsof je pc vastslaat" / "de rest wel ok maar niet heel geweldig".
+
+Ronde 6 (`batch9/r6/`, `errorlog6()`, niet beluisterd): alleen Errorlog. Vonk, kort pruttelen, vastslaan; de vastgeslagen lus loopt zonder onderbreking door tot het eind; de lach = zes harde sprongen omlaag van de lus zelf (elk met een tik), de laatste lang; lage dreun eronder; eindigt in één klap (vonk, stroom eraf), 2,5 s. Missingraph. en Malhydra = r5.
+
 Jordi over r2 (letterlijk): "stellet lijn beter, maar het is nog iets te zwakjes, net niet episch genoeg. Dit zijn draken die op extreme snelheden door de kosmos vliegen. Capykart klinkt nergens naar, totaal nog niet wat ik vroeg, je hoort totaal niet dat die als een kart wegrijdt. Huacasa iets meer andesfluitjes nog. Klinkt een impala echt zo zwaar?" (Claude: nee, een impala weegt ±50 kg; r2 was te zwaar.)
 
 Ronde 3 (`batch8/r3/`, `*3()` in `fu_cries_batch8.py`; Capybarrel, Kudoro = r2 en Hornlet = r1 erbij gekopieerd; niet beluisterd):

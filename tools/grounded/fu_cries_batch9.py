@@ -854,9 +854,37 @@ def malhydra5():
 
 SOORTEN5 = [('missingraph', missingraph5), ('errorlog', errorlog5), ('malhydra', malhydra5)]
 
+# ======================= RONDE 6 (19 dec): Errorlog =======================
+# Jordi over r5: "errorlog heeft dat crash geluid niet meer, alsof je pc vastslaat". In r5 hield de vastgeslagen brom na
+# 0,4 s op en werd hij losse stoten met stilte ertussen. Nu blijft de crash doorlopen tot het eind: de vastgeslagen lus
+# loopt ononderbroken door, en de lach zit erin als zes harde sprongen omlaag van de lus zelf (elke sprong een tik),
+# de laatste lang; vonken en lage dreun eronder; eindigt zoals Malhydra in één klap (vonk, stroom eraf).
+def errorlog6():
+    L = 2.6; out = leeg(L)
+    place(out, 0.7 * spanningsklap(), 0.0)
+    c = computerklank(0.25, [(0, 150), (0.5, 230), (1, 200)]) * env([(0, 0), (0.05, 1), (1, 1)], int(0.25 * SR))
+    place(out, c, 0.06)
+    stuk = c[-int(0.035 * SR):]
+    t = 0.31
+    delen = [(0.45, 1.0, 1.05)] + [(0.17, 1.2 + 0.25 * k, 1.25 + 0.25 * k) for k in range(5)] + [(0.45, 2.45, 2.9)]
+    for Lp, f0, f1 in delen:
+        v = vastslaan(stuk, Lp, [(0, f0), (1, f1)], brom=0.35)
+        place(out, v, t)
+        if t > 0.5:
+            place(out, 0.6 * tik_digi(0.015), t)
+        t += Lp
+    deel = out[int(0.31 * SR):int(t * SR)]
+    place(out, onder(dreun(t - 0.7, [(0, 62), (1, 48)]), out[int(0.76 * SR):int(t * SR)], 0.5), 0.7)
+    out[int(t * SR):] = 0
+    place(out, spanningsklap(0.1), t)
+    place(out, 0.6 * stroomweg(0.3), t + 0.02)
+    return eind(out[:int((t + 0.36) * SR)], echo_d=0.05, g=0.08)
+
+SOORTEN6 = [('errorlog', errorlog6)]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5}.get(outdir.rstrip('/')[-2:], SOORTEN):
+    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5, 'r6': SOORTEN6}.get(outdir.rstrip('/')[-2:], SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         e = np.convolve(x ** 2, np.ones(int(0.02 * SR)), 'valid')

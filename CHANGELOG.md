@@ -5648,3 +5648,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1257] - Cries batch 8: Singulord ronde 9 (19 dec)
 - Jordi: "de impact moet in en uit met diepe bas ertussen". `docs/concept/cries/batch8/r9/singulord.wav` (`singulord9()`): klap erin, diepe bas in het gat, klap eruit; 4,5 s. Niet beluisterd.
+
+### [v0.0.1258] - Cries batch 9, ronde 6: Errorlog (19 dec)
+- Jordi over r5 (letterlijk in `docs/concept/cries/README.md`). `docs/concept/cries/batch9/r6/` (`errorlog6()`): de crash loopt door tot het eind, de lach zit erin als sprongen omlaag van de vastgeslagen lus. Missingraph. en Malhydra blijven r5. Niet beluisterd.

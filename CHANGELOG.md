@@ -5639,3 +5639,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1254] - Cries batch 8: Singulord ronde 7 (19 dec)
 - Jordi: "hij mag korter, maar het zijn vooral meer poefjes nu, maar ze mogen korter en meer impact hebben". `docs/concept/cries/batch8/r7/singulord.wav` (`singulord7()`): wormgat, tijdsprong en terugkeer kort, elk met een harde inslag; 4,3 s. Niet beluisterd.
+
+### [v0.0.1255] - Cries batch 9, ronde 5: Missingraph.-lijn; Terroraxe af (19 dec)
+- Jordi over r4 (letterlijk in `docs/concept/cries/README.md`). **Af:** Terroraxe (r4-A). `docs/concept/cries/batch9/r5/` (`*5()` in `fu_cries_batch9.py`): Missingraph. en Errorlog geordend i.p.v. willekeurig (vaste ritmes, één verloop); Malhydra houdt zijn r4-begin en blijft daarna crashen tot het eind (lussen stapelen, zakken, in één klap weg). Niet beluisterd.

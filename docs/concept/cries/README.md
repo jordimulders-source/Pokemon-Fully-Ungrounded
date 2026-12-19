@@ -452,6 +452,13 @@ Ronde 4 (`batch9/r4/`, `*4()` in `fu_cries_batch9.py`, eigen synthese, niets ove
 - Malhydra: vonk, vastslaan, dan neemt hij alles over: ventilator jaagt op, schijf ratelt, toetsenbord typt vanzelf, foutvensters springen open (biepjes die zich vermenigvuldigen), de vastgeslagen lus lacht in steeds meer kopieën boven een lage dreun; alles valt in één klap weg (stroom eraf), 3,7 s.
 - Terroraxe: eigen ruwe krijs (`ruwe_krijs()`), even ruw als Moltres/Ho-Oh (gemeten vlakheid 0,46 tegen 0,20 in r1/r2), energie tot 6,3 kHz. A: één lange krijs, 1,6 s; B: drie krijsen (seriema), de laatste het langst, 2,1 s. Beide met sprintstappen en stenen bijlsnavel.
 
+Jordi over r4 (letterlijk): "het begin van malhydra is ok, maar dan stop je met het stuk crashen en wordt het opeens heel iets anders, de twee ervoor niet goed, te random, terroraxe a goed". **Af:** Terroraxe (r4-A, `batch9/af/terroraxe.wav`).
+
+Ronde 5 (`batch9/r5/`, `*5()` in `fu_cries_batch9.py`, niet beluisterd): geen willekeurige corruptie meer, vaste ritmes en één verloop.
+- Missingraph.: vonk, kort pruttelen (lage chipstem), vastslaan: gelijkmatig brommen en knetteren dat langzaam zakt; vonk, uit, 1,3 s.
+- Errorlog: zelfde begin, dan hapert de vastgeslagen brom in een vast ritme: zes stoten op gelijke afstand, elk een stap lager, de laatste lang (lage gemene lach), dreun eronder, 2,2 s.
+- Malhydra: begin = r4 (uit de r4-wav), daarna blijft hij crashen: de lus loopt door tot het eind, om de 0,4 s een lus erbij op een eigen toon (vals brommend koor), alles zakt, vonken en dreun groeien; in één klap weg (vonk, stroom eraf), 3,7 s.
+
 Jordi over r2 (letterlijk): "stellet lijn beter, maar het is nog iets te zwakjes, net niet episch genoeg. Dit zijn draken die op extreme snelheden door de kosmos vliegen. Capykart klinkt nergens naar, totaal nog niet wat ik vroeg, je hoort totaal niet dat die als een kart wegrijdt. Huacasa iets meer andesfluitjes nog. Klinkt een impala echt zo zwaar?" (Claude: nee, een impala weegt ±50 kg; r2 was te zwaar.)
 
 Ronde 3 (`batch8/r3/`, `*3()` in `fu_cries_batch8.py`; Capybarrel, Kudoro = r2 en Hornlet = r1 erbij gekopieerd; niet beluisterd):

@@ -777,9 +777,86 @@ def malhydra4():
 
 SOORTEN4 = SOORTEN4 + [('missingraph', missingraph4), ('errorlog', errorlog4), ('malhydra', malhydra4)]
 
+# ======================= RONDE 5 (19 dec): Missingraph.-lijn =======================
+# Jordi over r4: "het begin van malhydra is ok, maar dan stop je met het stuk crashen en wordt het opeens heel iets anders,
+# de twee ervoor niet goed, te random, terroraxe a goed". Dus: geen willekeurige corruptie meer in Missingraph. en
+# Errorlog, alles geordend (vaste ritmes, één verloop); Malhydra houdt zijn r4-begin en blijft daarna crashen: de
+# vastgeslagen lus loopt door tot het eind en wordt steeds erger, er komt niets anders tussen.
+def lees_wav(pad):
+    import wave
+    w = wave.open(pad)
+    return (np.frombuffer(w.readframes(w.getnframes()), np.uint8).astype(float) - 128) / 128
+
+def poort(L, tempo, duty=0.6):
+    """Vast ritme aan/uit (zacht afgerond), voor een geordende hapering."""
+    n = int(L * SR); t = np.arange(n) / SR
+    x = ((t * tempo) % 1 < duty).astype(float)
+    return np.convolve(x, np.ones(40) / 40, 'same')
+
+def missingraph5():
+    # vonk, de computer pruttelt kort (lage chipstem "bwo-oo?"), dan slaat hij vast: dat stukje blijft gelijkmatig
+    # brommen en knetteren en zakt langzaam (de computer hangt); vonk, uit
+    L = 1.25; out = leeg(L)
+    place(out, 0.7 * spanningsklap(), 0.0)
+    c = computerklank(0.25, [(0, 150), (0.5, 240), (1, 210)]) * env([(0, 0), (0.05, 1), (1, 1)], int(0.25 * SR))
+    place(out, c, 0.06)
+    v = vastslaan(c[-int(0.035 * SR):], 0.75, [(0, 1.0), (1, 1.35)])
+    place(out, v * env([(0, 1), (0.92, 1), (1, 0)], len(v)), 0.31)
+    place(out, 0.8 * spanningsklap(0.1), 1.05)
+    return eind(out[:int(1.18 * SR)], echo_d=0.04, g=0.05)
+
+def errorlog5():
+    # zoals Missingraph.: vonk, pruttelen, vastslaan; dan gaat de vastgeslagen brom in een vast ritme haperen en dat
+    # wordt een lage gemene lach: zes stoten op gelijke afstand, elk een stap lager, de laatste lang; lage dreun eronder
+    L = 2.1; out = leeg(L)
+    place(out, 0.7 * spanningsklap(), 0.0)
+    c = computerklank(0.25, [(0, 150), (0.5, 230), (1, 200)]) * env([(0, 0), (0.05, 1), (1, 1)], int(0.25 * SR))
+    place(out, c, 0.06)
+    stuk = c[-int(0.035 * SR):]
+    place(out, vastslaan(stuk, 0.4), 0.31)
+    t = 0.75
+    for k in range(6):
+        Lp = 0.13 if k < 5 else 0.4
+        fac = 1.2 + 0.25 * k
+        v = vastslaan(stuk, Lp, [(0, fac), (1, fac * (1.1 if k < 5 else 1.4))], brom=0.2)
+        place(out, v * env([(0, 0), (0.08, 1), (0.7, 0.85), (1, 0)], len(v)), t)
+        t += 0.17
+    t += 0.25
+    place(out, onder(dreun(t - 0.7, [(0, 62), (1, 50)]), out[int(0.75 * SR):int(t * SR)], 0.5), 0.7)
+    return eind(out[:int((t + 0.05) * SR)], echo_d=0.05, g=0.08)
+
+def malhydra5():
+    # begin = r4 (goedgekeurd), daarna blijft hij crashen: dezelfde vastgeslagen lus loopt door tot het eind; om de
+    # 0,4 s neemt het virus er een kopie bij (1, 2, 3, 4, 5 lussen op een eigen toon, samen een vals brommend koor),
+    # de lussen zakken langzaam, vonken en een lage dreun groeien; dan in één klap alles weg: vonk, stroom eraf
+    r4 = lees_wav('docs/concept/cries/batch9/r4/malhydra.wav')
+    t0 = 0.82
+    begin = r4[:int(t0 * SR)]
+    stuk = r4[int((t0 - 0.04) * SR):int(t0 * SR)]
+    L = 4.0; out = leeg(L)
+    place(out, begin, 0.0)
+    lengte = 2.3
+    lus = vastslaan(stuk, lengte, [(0, 1.0), (1, 1.5)], brom=0.35)
+    place(out, lus * env([(0, 1), (1, 1)], len(lus)), t0)
+    for k, fac in enumerate((0.75, 1.33, 0.6, 1.7, 0.5)):
+        st = 0.4 * (k + 1)
+        Lk = lengte - st
+        v = vastslaan(stuk, Lk, [(0, fac), (1, fac * 1.5)], brom=0.1)
+        place(out, 0.55 * v * env([(0, 0), (0.06, 1), (1, 1)], len(v)), t0 + st)
+    deel = out[int(t0 * SR):int((t0 + lengte) * SR)]
+    place(out, onder(vonkboog(lengte, 260) * env([(0, 0.3), (1, 1)], int(lengte * SR)), deel, 0.3), t0)
+    place(out, onder(dreun(lengte, [(0, 60), (1, 42)]) * env([(0, 0.4), (1, 1)], int(lengte * SR)), deel, 0.6), t0)
+    eind_t = t0 + lengte
+    out[int(eind_t * SR):] = 0
+    place(out, spanningsklap(0.1), eind_t)
+    place(out, 0.6 * stroomweg(), eind_t + 0.02)
+    return eind(out[:int((eind_t + 0.42) * SR)], echo_d=0.06, g=0.08)
+
+SOORTEN5 = [('missingraph', missingraph5), ('errorlog', errorlog5), ('malhydra', malhydra5)]
+
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4}.get(outdir.rstrip('/')[-2:], SOORTEN):
+    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4, 'r5': SOORTEN5}.get(outdir.rstrip('/')[-2:], SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         e = np.convolve(x ** 2, np.ones(int(0.02 * SR)), 'valid')

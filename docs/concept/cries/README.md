@@ -231,6 +231,15 @@ Geluidsproef roestig driften (`batch6/drift_proef/`, géén cry, geen geest; Wag
 - C `drift_c_krakende_assen`: piepende, krakende roestige assen (stick-slip, als een piepende deur) die versnellen, lichte flens-gil erboven.
 - D `drift_d_alles`: A, B en C samen.
 
+Jordi over de proef: "rowmate ok, b is het meeste driften maar nog niet genoeg, en die percussie klopt niet"; daarna: "het driften moet scherper klinken als metaal dat met metaal schuurt". Rowmate r4 is dus goed.
+
+Proef 2 (`batch6/drift_proef2/`, alles verder op B; de tikkende klonken zijn weg):
+- B2 `drift_b2_slinger`: B langer (1,7 s) en meer driften: de schuurband slingert op en neer (de wagon stuurt bij), uithalen golven, meer vonken; alleen een lage rolrommel ervoor en erna.
+- B3 `drift_b3_scherper`: B2 met een smallere, gierender schuurband.
+- B4 `drift_b4_kedeng`: B2 met andere percussie: doffe lage "ke-deng" per railnaad.
+- B5 `drift_b5_metaal_op_metaal`: B2's slingeren, maar snelle schuurkorrels laten harde, hoge metaaltonen rinkelen (metaal dat over metaal schuurt), hard vervormd.
+- B6 `drift_b6_nog_scherper`: B5 nog scherper en ruwer (hogere metaaltonen, sneller schuren, meer schuurruis).
+
 Jordi over r1 (letterlijk): "Globsnail moet veel meer als een ijsslak klinken, kruipend, beetje slimy, met sneeuvlok geluiden en clionice trekt dat door. Cryomet is erg goed, maar mag iets desastreuzer klinken. Chiselcub en Mosaguar slaan nergens op. Chiselcub moet echt klinken alsof zijn cry ook gechiseld wordt. Mosaguar is veel te twinkly, moet wat meer klinken alsof mozaiek klakt terwijl die loopt. Blobfish gemiste kans, die moet echt als een ultieme splashende chagrijinige pudding klinken die op de grond landt min of meer" (Gumfish geen opmerking; "Blobfish" opgevat als Blobble, de pudding).
 
 Ronde 2 (`batch5/r2/`, Gumfish = r1 erbij gekopieerd):

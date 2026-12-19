@@ -763,12 +763,90 @@ def proef_d():
         place(out, 0.6 * roestklonk(rng.uniform(260, 320)), 1.55 + t0)
     return eind(out, echo_d=0.06, g=0.15)
 
+# Jordi over de proef: "rowmate ok, b is het meeste driften maar nog niet genoeg, en die percussie klopt niet"
+def slinger(L, f0=1900, q=3.0, zwaai=0.28, vonk=0.7):
+    """B verder: dwars schurend ijzer dat slingert (de wagon stuurt bij): de schuurband zwaait traag op en neer,
+    de luidheid golft mee in uithalen, vonken spatten bij elke uithaal."""
+    n = int(L * SR); t = np.arange(n) / SR
+    zw = np.sin(2 * np.pi * 2.2 * t + 0.6 * np.sin(2 * np.pi * 0.9 * t))
+    f = f0 * (1 + zwaai * zw) * curve([(0, 1.0), (0.2, 1.12), (1, 0.75)], n)
+    x = norm(reso_stabiel(rng.normal(0, 1, n), f, q=q)) + 0.6 * norm(reso_stabiel(rng.normal(0, 1, n), f * 1.85, q=q + 1))
+    x = x * (0.5 + 0.5 * np.abs(norm(lowpass(rng.normal(0, 1, n), 90))))
+    golf = 0.55 + 0.45 * (0.5 + 0.5 * zw)
+    v = knetter(L, 220, 2500, 5500) * (0.3 + 0.7 * (0.5 + 0.5 * zw))
+    x = norm(x) * golf + vonk * 0.5 * v
+    return norm(lowpass(np.tanh(1.4 * norm(x)), 5500)) * env([(0, 0), (0.04, 1), (0.85, 0.95), (1, 0)], n)
+
+def kedeng(L, rate):
+    """Railnaden zonder getik: per naad een doffe, lage dubbele bonk (ke-deng) onder een doorlopende rolrommel."""
+    out = leeg(L)
+    for t0 in np.arange(0, L - 0.15, 1 / rate):
+        for d, a in ((0.0, 0.8), (0.07, 1.0)):
+            place(out, a * stoot(48, 0.12), t0 + d)
+    return norm(out + 0.5 * rolrommel(L))
+
+def proef2_b2():
+    """B2: B langer en meer driften (slingerende schuurband, golvende uithalen, meer vonken);
+    geen klonken meer, alleen een doorlopende lage rolrommel ervoor en erna."""
+    out = leeg(2.2)
+    place(out, 0.5 * rolrommel(2.2), 0.0)
+    place(out, 1.0 * slinger(1.7), 0.25)
+    return eind(out, echo_d=0.06, g=0.15)
+
+def proef2_b3():
+    """B3: als B2, maar scherper en gierender (smallere schuurband): tussen A en B in."""
+    out = leeg(2.2)
+    place(out, 0.5 * rolrommel(2.2), 0.0)
+    place(out, 1.0 * slinger(1.7, f0=2100, q=7.0, zwaai=0.22), 0.25)
+    return eind(out, echo_d=0.06, g=0.15)
+
+def proef2_b4():
+    """B4: B2 met andere percussie: doffe lage 'ke-deng' over de railnaden i.p.v. de tikkende klonken."""
+    out = leeg(2.2)
+    place(out, 0.6 * kedeng(2.2, 5), 0.0)
+    place(out, 1.0 * slinger(1.7), 0.25)
+    return eind(out, echo_d=0.06, g=0.15)
+
+# Jordi daarna: "het driften moet scherper klinken als metaal dat met metaal schuurt"
+def metaalschuur(L, modi=(2150, 3050, 3900, 4700, 5400), korrel=(250, 600), q=26.0, zwaai=0.12, ruw=0.5):
+    """Metaal over metaal: snelle stick-slip-korrels (schuren) die harde metalen trillingsmodi aanslaan (hoog, scherp,
+    rinkelend), schurende ruisband erbij; slingert mee (zwaai), golvende uithalen, vonken. Hard vervormd."""
+    n = int(L * SR); t = np.arange(n) / SR
+    zw = np.sin(2 * np.pi * 2.2 * t + 0.6 * np.sin(2 * np.pi * 0.9 * t))
+    rate = curve([(0, korrel[0]), (0.3, korrel[1]), (1, korrel[0])], n) * (1 + 0.5 * norm(lowpass(rng.normal(0, 1, n), 40)))
+    ph = np.cumsum(np.maximum(rate, 50)) / SR
+    k = (np.diff(np.floor(ph), prepend=0) > 0) * rng.uniform(0.3, 1, n)
+    mult = (1 + zwaai * zw) * curve([(0, 1.0), (0.2, 1.06), (1, 0.9)], n)
+    x = sum((1 - 0.12 * j) * reso_stabiel(k, np.minimum(f * mult, 6000), q=q) for j, f in enumerate(modi))
+    band = norm(reso_stabiel(rng.normal(0, 1, n), 3000 * mult, q=4.0))
+    x = norm(x) + ruw * band
+    golf = 0.6 + 0.4 * (0.5 + 0.5 * zw)
+    x = norm(x) * golf + 0.3 * knetter(L, 220, 2500, 5500)
+    return norm(lowpass(np.tanh(2.4 * norm(x)), 5800)) * env([(0, 0), (0.03, 1), (0.85, 0.95), (1, 0)], n)
+
+def proef2_b5():
+    """B5: metaal dat over metaal schuurt: B2's slingeren, maar de schuurkorrels laten harde metalen tonen rinkelen."""
+    out = leeg(2.2)
+    place(out, 0.4 * rolrommel(2.2), 0.0)
+    place(out, 1.0 * metaalschuur(1.7), 0.25)
+    return eind(out, echo_d=0.05, g=0.12)
+
+def proef2_b6():
+    """B6: als B5, nog scherper en ruwer: hogere metaaltonen, sneller schuren, meer ruisband."""
+    out = leeg(2.2)
+    place(out, 0.4 * rolrommel(2.2), 0.0)
+    place(out, 1.0 * metaalschuur(1.7, modi=(2700, 3600, 4500, 5300, 5900), korrel=(400, 900), q=30.0, ruw=0.7), 0.25)
+    return eind(out, echo_d=0.05, g=0.12)
+
+PROEF2 = [('drift_b2_slinger', proef2_b2), ('drift_b3_scherper', proef2_b3), ('drift_b4_kedeng', proef2_b4),
+          ('drift_b5_metaal_op_metaal', proef2_b5), ('drift_b6_nog_scherper', proef2_b6)]
+
 SOORTEN4 = [('rowmate', rowmate4)]
 PROEF = [('drift_a_flensgil', proef_a), ('drift_b_schuren', proef_b), ('drift_c_krakende_assen', proef_c), ('drift_d_alles', proef_d)]
 
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4}.get(outdir.rstrip('/')[-2:], PROEF if 'proef' in outdir else SOORTEN):
+    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4}.get(outdir.rstrip('/')[-2:], (PROEF2 if outdir.rstrip('/').endswith('proef2') else PROEF) if 'proef' in outdir else SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         e = np.convolve(x ** 2, np.ones(int(0.02 * SR)), 'valid')

@@ -5705,3 +5705,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v0.0.1274] - Werkbank: af verdwijnt uit de lijst; knippen mag bij alle ruggen (19 dec)
 - Jordi: "kun je zorgen dat zodra ik iets op af zet dat ze weggehaald worden uit de werkbank voor het overzicht?" Soorten op "af" staan niet meer in de batches, wel onder de nieuwe tab Af (terugzetten kan daar).
 - Jordi: "Anders mag je die gewoon bij knippen he, dat geldt voor alle rugsprites". In `graphics_proef/OVERDRACHT.md` (stap 5).
+
+### [v0.0.1275] - Ruggen: eerder goedgekeurde eruit, prompts Cuyby en Princadee (19 dec)
+- Jordi: "Zapacha hadden we al af toch? Sunperor had ik die ook niet eerder gedaan?" Klopt: Zapacha-rug af sinds v0.0.528 (`viscacha/rug/af/`), Sunperor-, Gumfish- en Hexpress-rug goedgekeurd als kandidaat (v0.0.946–950, `graphics_proef/kandidaat/`; Jordi toen: "dit is beide prima"). Alle vier uit de werkbank (GOEDGEKEURD in `maak_data.py`); de melding in v0.0.1151 dat ze niet goedgekeurd waren was fout.
+- Op af gezet door Jordi: Curiqui, Cuychu, Harvestilt, Kiskiddo, Tillegs.
+- Cuyby (Jordi: "Hij is een heel ander dier geworden, kijk de lichaamsvorm"): prompt nu "perfectly round ball ... no visible neck and no visible legs", fringe als rokje; AVOID hamster-/cavialijf.
+- Princadee (Jordi: "de vleugel komt niet uit het lichaam op een goede manier, je ziet nu de binnenkant en dat zou niet horen"): prompt: de opgeheven vleugel groeit uit de schouder en we zien de buitenkant; AVOID binnenkant, vleugel op de verkeerde plek.
+- Eigen controle Harvestilt: de gekozen rug heeft 6 poten (front 8); voorgelegd aan Jordi.

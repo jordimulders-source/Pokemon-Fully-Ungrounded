@@ -392,3 +392,4 @@ Wanneer Jordi een ontwerp in Gemini laat maken en kiest, gelden deze regels **in
 - Een Gemini-gezicht met veel dunne lijnen is op 64 px niet over te nemen; laat Gemini het gezicht uit grote vlakken ontwerpen en noem de maat in pixels (Mamallpa, 28 nov; uit de oude Stand van zaken).
 - Noem de pre-evolutie niet in de Gemini-prompt (Volugo/Batango, 23 nov; uit de oude Stand van zaken).
 \n- Rugprompt: body plan alleen uit de front zelf beschrijven, niet uit de SPEC (Tillegs: SPEC "vleugels als deken" ≠ front met vleugels in een V); kleuren per onderdeel noemen (Cuyby: één zwart en één oranje oor, niet "pink ears") (19 dec).\n
+- Vóór een rugprompt nagaan of de soort al een rug heeft (CHANGELOG, `<soort>/rug/af/`, `graphics_proef/kandidaat/`): Zapacha, Sunperor, Gumfish en Hexpress stonden onterecht in de werkbank (19 dec).

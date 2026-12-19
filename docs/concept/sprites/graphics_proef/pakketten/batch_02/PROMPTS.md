@@ -51,11 +51,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a round, plump ball-shaped animal with no visible neck, a black patch on one side of the head, orange-brown fur on the other side and over the back, cream fur on the lower half ending in a fringe along the bottom, two small round ears close together on top of the head (the ear on the black side is black, the other ear is orange-brown, both with a pink inside) and four tiny pink feet under the fringe; we see the round orange-brown back and rump and the cream fringe at the bottom, with no tail; the head is turned in profile over its shoulder at the right side so one big dark eye, the small pink nose and one round ear are visible.
+Body plan (keep it): a perfectly round ball-shaped animal, as wide as it is tall, with no visible neck and no visible legs or body shape (it is one round ball), a black patch on one side of the head, orange-brown fur on the other side and over the back, cream fur on the lower half ending in a fringe along the bottom, two small round ears close together on top of the head (the ear on the black side is black, the other ear is orange-brown, both with a pink inside) and four tiny pink feet under the fringe; we see the round orange-brown back and rump and the cream fringe hanging down at the bottom like a skirt with only the tiny pink feet peeking out under it, with no tail; the head is turned in profile over its shoulder at the right side so one big dark eye, the small pink nose and one round ear are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; a tail; a long or pointed snout; a smiling or open mouth; long ears; big ears far apart on the sides of the head; two ears of the same color; a body that is longer than it is tall.
+AVOID: a small creature with empty space around it; a tail; a long or pointed snout; a smiling or open mouth; long ears; big ears far apart on the sides of the head; two ears of the same color; a body that is longer than it is tall; a hamster or guinea pig body with a separate head, neck, haunches or legs.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -123,11 +123,11 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a large upright bird with a dark brown back and wings, a golden-orange breast, a white throat, a long closed crest swept back and up like a flame (red to orange, with a lavender tip), one wing raised on its left side with bands of yellow, orange and red feathers, and a tail with red feathers; we see the dark brown back, the folded near wing, the raised banded wing and the red tail; the head is turned in profile over its shoulder at the right side so the flame crest, one eye in a black mask, a small red spot between eye and beak and the hooked grey beak are visible.
+Body plan (keep it): a large upright bird with a dark brown back and wings, a golden-orange breast, a white throat, a long closed crest swept back and up like a flame (red to orange, with a lavender tip), one wing raised on its left side with bands of yellow, orange and red feathers, and a tail with red feathers; we see the dark brown back, the folded near wing, the raised banded wing and the red tail; the raised wing grows naturally out of the shoulder at the top of the back, and we see the back (outer) side of that wing, not its inside; the head is turned in profile over its shoulder at the right side so the flame crest, one eye in a black mask, a small red spot between eye and beak and the hooked grey beak are visible.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; the crest spread open like a fan or split into separate spikes; a smile; both wings folded; the lavender crest tip missing.
+AVOID: a small creature with empty space around it; the crest spread open like a fan or split into separate spikes; a smile; both wings folded; the lavender crest tip missing; the inside of the raised wing facing the viewer; a wing that sticks out of the body at a wrong place.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

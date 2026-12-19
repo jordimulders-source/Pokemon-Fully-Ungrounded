@@ -17,7 +17,8 @@ for n,p in rows:
 fn={n:os.path.basename(p)[:-4] for n,p in rows}
 d=[]
 # Ruggen die al goedgekeurd zijn gaan uit de werkbank (Jordi, 18 dec)
-GOEDGEKEURD={'Palpaca','Llamauler','Cholucha','Bandolingo','Coathief','Vigiloot','Nocticue','Moonkey'}
+GOEDGEKEURD={'Palpaca','Llamauler','Cholucha','Bandolingo','Coathief','Vigiloot','Nocticue','Moonkey',
+  'Zapacha','Sunperor','Gumfish','Hexpress'}  # eerder af: viscacha/rug/af, graphics_proef/kandidaat (v0.0.946–950)
 for b in sorted(glob.glob(S+'graphics_proef/pakketten/batch_*')):
     if not glob.glob(b+'/PROMPTS.md'): continue
     t=open(b+'/PROMPTS.md').read()

@@ -820,7 +820,7 @@ def metaalschuur(L, modi=(2150, 3050, 3900, 4700, 5400), korrel=(250, 600), q=26
     x = sum((1 - 0.12 * j) * reso_stabiel(k, np.minimum(f * mult, 6000), q=q) for j, f in enumerate(modi))
     band = norm(reso_stabiel(rng.normal(0, 1, n), 3000 * mult, q=4.0))
     x = norm(x) + ruw * band
-    golf = 0.6 + 0.4 * (0.5 + 0.5 * zw)
+    golf = 0.6 + 0.4 * (0.5 + 0.5 * zw) if zwaai > 0 else 1.0
     x = norm(x) * golf + 0.3 * knetter(L, 220, 2500, 5500)
     return norm(lowpass(np.tanh(2.4 * norm(x)), 5800)) * env([(0, 0), (0.03, 1), (0.85, 0.95), (1, 0)], n)
 
@@ -838,6 +838,64 @@ def proef2_b6():
     place(out, 1.0 * metaalschuur(1.7, modi=(2700, 3600, 4500, 5300, 5900), korrel=(400, 900), q=30.0, ruw=0.7), 0.25)
     return eind(out, echo_d=0.05, g=0.12)
 
+# Jordi over proef 2: "het is meer wind dan echt metaal op metaal". Ruis door een filter = wind. Proef 3 gebruikt
+# (bijna) geen ruis: metaal op metaal is een getoonde, ruwe krijs (stick-slip: een toon vol boventonen die schokt,
+# overslaat en een halve toon eronder krijgt) en/of een zoemende rasp van harde tikjes die metalen tonen laten rinkelen.
+
+def krijs(L, pts, jit=0.06, chat=55, ondertoon=0.6):
+    """Metaal krijst over metaal (vork over een bord): bandbegrensde zaag vol boventonen, toon schokt en springt,
+    tikt aan/uit (chatter), krijgt af en toe een ondertoon (periodeverdubbeling); door metalen resonanties, hard."""
+    n = int(L * SR); t = np.arange(n) / SR
+    spr = 1 + 0.25 * np.round(norm(lowpass(rng.normal(0, 1, n), 4)) * 1.5) / 1.5          # sprongen tussen standen
+    f = curve(pts, n) * spr * (1 + jit * norm(lowpass(rng.normal(0, 1, n), 35)))
+    ph = phase(f)
+    x = bl_saw(ph, f) + 0.6 * bl_sq(ph * 2.0, f * 2.0, kmax=7)
+    x = x + ondertoon * (norm(lowpass(rng.normal(0, 1, n), 6)) > 0.2) * bl_saw(ph * 0.5, f * 0.5)
+    x = x * (0.45 + 0.55 * (np.sin(2 * np.pi * chat * t + 3 * norm(lowpass(rng.normal(0, 1, n), 10))) > -0.3))
+    x = sum(a * reso_stabiel(x, np.full(n, fm), q=10) for fm, a in ((1800, 1), (2900, 0.8), (4100, 0.6))) + 0.6 * x
+    return norm(lowpass(np.tanh(2.8 * norm(x)), 5800)) * env([(0, 0), (0.03, 1), (0.85, 0.95), (1, 0)], n)
+
+def rasp(L, rate_pts, modi=(1500, 2350, 3300, 4400), q=35.0):
+    """Metaal schraapt over metaal (vijl/slijpen): onregelmatige harde tikjes, zo snel dat ze zoemen, die metalen
+    tonen laten rinkelen; geen ruis."""
+    n = int(L * SR)
+    rate = curve(rate_pts, n) * (1 + 0.3 * norm(lowpass(rng.normal(0, 1, n), 50)))
+    ph = np.cumsum(rate) / SR
+    k = (np.diff(np.floor(ph), prepend=0) > 0) * rng.uniform(0.5, 1, n)
+    k = np.convolve(k, [1, -0.6])[:n]
+    x = sum((1 - 0.15 * j) * reso_stabiel(k, np.full(n, f), q=q) for j, f in enumerate(modi)) + 0.5 * lowpass(k, 3000)
+    return norm(lowpass(np.tanh(2.5 * norm(x)), 5800)) * env([(0, 0), (0.03, 1), (0.85, 0.95), (1, 0)], n)
+
+def proef3(bron):
+    out = leeg(2.2)
+    place(out, 0.3 * rolrommel(2.2), 0.0)
+    place(out, 1.0 * bron, 0.25)
+    return eind(out, echo_d=0.05, g=0.12)
+
+def proef3_m1():
+    """M1: krijs: getoonde, ruwe metaalkrijs die schokt en overslaat (vork over een bord), zakt naar het eind."""
+    return proef3(krijs(1.7, [(0, 1050), (0.3, 1200), (1, 850)]))
+
+def proef3_m2():
+    """M2: rasp: zoemend schrapen van harde metaaltikjes (vijl, slijpen) dat sneller en trager gaat met de drift."""
+    return proef3(rasp(1.7, [(0, 160), (0.3, 340), (0.7, 260), (1, 120)]))
+
+def proef3_m3():
+    """M3: M1 en M2 samen: krijs boven, rasp eronder."""
+    return proef3(norm(krijs(1.7, [(0, 1050), (0.3, 1200), (1, 850)]) + 0.8 * rasp(1.7, [(0, 160), (0.3, 340), (0.7, 260), (1, 120)])))
+
+def proef3_m4():
+    """M4: lagere, zwaardere krijs (groot ijzer, trein) met rasp: richting Hexpress."""
+    return proef3(norm(krijs(1.7, [(0, 620), (0.3, 720), (1, 480)], chat=40) + 0.8 * rasp(1.7, [(0, 110), (0.3, 230), (1, 90)], modi=(900, 1450, 2200, 3100))))
+
+def proef3_m5():
+    """M5: B5 zonder het op-en-neer zwaaien en zonder schuurruis (Jordi: "door dat op en neer gaan"): vaste harde
+    metaaltonen die schokkerig schuren, plus de rasp eronder."""
+    a = metaalschuur(1.7, zwaai=0.0, ruw=0.0)
+    return proef3(norm(a + 0.6 * rasp(1.7, [(0, 160), (0.3, 340), (0.7, 260), (1, 120)])))
+
+PROEF3 = [('drift_m1_krijs', proef3_m1), ('drift_m2_rasp', proef3_m2), ('drift_m3_krijs_rasp', proef3_m3), ('drift_m4_zwaar', proef3_m4), ('drift_m5_b5_zonder_zwaaien', proef3_m5)]
+
 PROEF2 = [('drift_b2_slinger', proef2_b2), ('drift_b3_scherper', proef2_b3), ('drift_b4_kedeng', proef2_b4),
           ('drift_b5_metaal_op_metaal', proef2_b5), ('drift_b6_nog_scherper', proef2_b6)]
 
@@ -846,7 +904,7 @@ PROEF = [('drift_a_flensgil', proef_a), ('drift_b_schuren', proef_b), ('drift_c_
 
 def main(outdir):
     os.makedirs(outdir, exist_ok=True)
-    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4}.get(outdir.rstrip('/')[-2:], (PROEF2 if outdir.rstrip('/').endswith('proef2') else PROEF) if 'proef' in outdir else SOORTEN):
+    for naam, f in {'r2': SOORTEN2, 'r3': SOORTEN3, 'r4': SOORTEN4}.get(outdir.rstrip('/')[-2:], ({'proef2': PROEF2, 'proef3': PROEF3}.get(outdir.rstrip('/')[-6:], PROEF)) if 'proef' in outdir else SOORTEN):
         x = f()
         write(f'{outdir}/{naam}.wav', x)
         e = np.convolve(x ** 2, np.ones(int(0.02 * SR)), 'valid')

@@ -62,3 +62,4 @@ Bron en voorbeeld: Gnome-lijn (18 dec), `docs/concept/cries/README.md` (alle ron
 - **Hemellichamen klinken als de ruimte, niet als gas of een stemmetje** (regionaal r1, 19 dec): de Dustly-lijn als sissende gaswolk met pulsgolf-lachje was "echt vreselijk, klinken helemaal niet zoals de pokemon eruit zien, het zijn een soort hemellichamen he". Klink zoals de soort eruitziet (wat hij ís), niet alleen zoals de voorganger: wijde klankwolken, echte ruimtegeluiden (whistlers, chorus, radio-uitbarstingen) en lange galm (`nevel()`, `ruimtegalm()` in `fu_cries_regionaal.py`).
 - **Groot dier = lage cry:** Harpiary r1 (kreet 1,2–1,75 kHz) was "veel te hoog in alles".
 
+- **Ruis door een bewegend filter = wind** (batch 6, drift-proef 2): "het is meer wind dan echt metaal op metaal" / "door dat op en neer gaan". Metaal op metaal is getoond en schokkerig (krijs vol boventonen die springt, of snelle harde tikjes die metaaltonen laten rinkelen), zonder zwaaiende ruisband.

@@ -5540,3 +5540,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v0.0.1223] - Cries batch 6: Rowmate goed, drift-proef 2 (19 dec)
 - Jordi: "rowmate ok, b is het meeste driften maar nog niet genoeg, en die percussie klopt niet" / "het driften moet scherper klinken als metaal dat met metaal schuurt". Proef 2 in `docs/concept/cries/batch6/drift_proef2/` (B2–B6, zonder tikkende klonken; B5/B6 = metaal op metaal, `metaalschuur()` in `fu_cries_batch6.py`). Niet beluisterd.
+
+### [v0.0.1224] - Cries batch 6: drift-proef 3 (19 dec)
+- Jordi: "het is meer wind dan echt metaal op metaal" / "door dat op en neer gaan". Proef 3 in `docs/concept/cries/batch6/drift_proef3/` (M1–M5): geen zwaaien, bijna geen ruis; getoonde krijs en zoemende rasp. Niet beluisterd.

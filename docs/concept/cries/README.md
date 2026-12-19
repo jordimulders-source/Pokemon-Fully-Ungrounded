@@ -240,6 +240,15 @@ Proef 2 (`batch6/drift_proef2/`, alles verder op B; de tikkende klonken zijn weg
 - B5 `drift_b5_metaal_op_metaal`: B2's slingeren, maar snelle schuurkorrels laten harde, hoge metaaltonen rinkelen (metaal dat over metaal schuurt), hard vervormd.
 - B6 `drift_b6_nog_scherper`: B5 nog scherper en ruwer (hogere metaaltonen, sneller schuren, meer schuurruis).
 
+Jordi over proef 2: "het is meer wind dan echt metaal op metaal" / "door dat op en neer gaan".
+
+Proef 3 (`batch6/drift_proef3/`): geen op-en-neer zwaaien en (bijna) geen ruis meer; metaal op metaal als getoonde ruwe krijs en/of zoemende rasp (`krijs()`, `rasp()` in `fu_cries_batch6.py`):
+- M1 `drift_m1_krijs`: getoonde, ruwe metaalkrijs vol boventonen die schokt, tussen standen springt en af en toe een ondertoon krijgt (vork over een bord); zakt een stukje naar het eind.
+- M2 `drift_m2_rasp`: zoemend schrapen: onregelmatige harde metaaltikjes, zo snel dat ze zoemen, die vaste metalen tonen laten rinkelen (vijl, slijpen).
+- M3 `drift_m3_krijs_rasp`: M1 boven, M2 eronder.
+- M4 `drift_m4_zwaar`: lager en zwaarder (groot ijzer, trein), krijs + rasp: richting Hexpress.
+- M5 `drift_m5_b5_zonder_zwaaien`: B5 zonder het zwaaien en zonder schuurruis, met de rasp eronder.
+
 Jordi over r1 (letterlijk): "Globsnail moet veel meer als een ijsslak klinken, kruipend, beetje slimy, met sneeuvlok geluiden en clionice trekt dat door. Cryomet is erg goed, maar mag iets desastreuzer klinken. Chiselcub en Mosaguar slaan nergens op. Chiselcub moet echt klinken alsof zijn cry ook gechiseld wordt. Mosaguar is veel te twinkly, moet wat meer klinken alsof mozaiek klakt terwijl die loopt. Blobfish gemiste kans, die moet echt als een ultieme splashende chagrijinige pudding klinken die op de grond landt min of meer" (Gumfish geen opmerking; "Blobfish" opgevat als Blobble, de pudding).
 
 Ronde 2 (`batch5/r2/`, Gumfish = r1 erbij gekopieerd):

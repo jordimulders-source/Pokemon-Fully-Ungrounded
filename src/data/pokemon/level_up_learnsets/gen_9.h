@@ -23410,6 +23410,11 @@ static const struct LevelUpMove sCoathiefLevelUpLearnset[] = {
 static const struct LevelUpMove sVigilootLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 0, MOVE_SHARE_THE_LOOT),
     LEVEL_UP_MOVE( 1, MOVE_BEAT_UP),
+    LEVEL_UP_MOVE( 1, MOVE_BESTOW),
+    LEVEL_UP_MOVE( 1, MOVE_COMEUPPANCE),
+    LEVEL_UP_MOVE( 1, MOVE_AFTER_YOU),
+    LEVEL_UP_MOVE( 1, MOVE_QUICK_GUARD),
+    LEVEL_UP_MOVE( 1, MOVE_FAKE_TEARS),
     LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 4, MOVE_QUICK_ATTACK),

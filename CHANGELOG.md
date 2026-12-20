@@ -6160,3 +6160,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1361] - Curiqui: lv 1-moves (voorstel)
 - Jordi: "Of lvl 1 moves bedoel ik, lvl 0 is bij evolutie toch? alleen herbal gift". Bij de evolutie alleen Herbal Gift; Magical Leaf 38, Leech Seed 41, Ingrain 48 terug. Voorstel lv 1: Moonlight, Aromatherapy, Jungle Healing, Lunar Blessing, Helping Hand, Trick.
+
+### [v.0.0.1362] - Nocticue-lijn: learnsets en Herbal Gift in de ROM
+- Jordi: "Goed, in de ROM". Learnsets van Nocticue, Moonkey en Curiqui (ronde 3 + lv 1-moves van Curiqui) in `fu_data.json` en de ROM; evolutiemoves op lv 0 (Moonkey Moonlight, Curiqui Herbal Gift).
+- **Herbal Gift** (`MOVE_HERBAL_GIFT`, `EFFECT_HERBAL_GIFT`): Grass, status, 10 PP, doelwit gebruiker of partner; heelt 1/2 en geneest de status; faalt bij volle HP zonder status; healing move (Triage +3). AI gebruikt hem bij lage HP of een status. Animatie voorlopig Jungle Healing. Test: `test/battle/grounded/herbal_gift.c` (5/5).
+- `make -j4` en `make battlesim` bouwen. Vrij: ±15,0 MB.

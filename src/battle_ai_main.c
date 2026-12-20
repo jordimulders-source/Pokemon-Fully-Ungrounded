@@ -2037,6 +2037,10 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
           || PartnerMoveIsSameNoTarget(GetPartnerBattler(battlerAtk), move, aiData->partnerMove))
             ADJUST_SCORE(-10);
         break;
+    case EFFECT_HERBAL_GIFT: // FU: faalt bij volle HP zonder status
+        if (AI_BattlerAtMaxHp(battlerAtk) && !(gBattleMons[battlerAtk].status1 & STATUS1_ANY))
+            ADJUST_SCORE(-10);
+        break;
     case EFFECT_DOCKING: // FU: faalt bij volle HP en Def +6
         if (AI_BattlerAtMaxHp(battlerAtk) && gBattleMons[battlerAtk].statStages[STAT_DEF] >= MAX_STAT_STAGE)
             ADJUST_SCORE(-10);
@@ -4668,6 +4672,12 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
     case EFFECT_MOONLIGHT:
         if (ShouldRecover(battlerAtk, battlerDef, move, 50))
             ADJUST_SCORE(GOOD_EFFECT);
+        break;
+    case EFFECT_HERBAL_GIFT: // FU: heelt 1/2 en geneest status
+        if (ShouldRecover(battlerAtk, battlerDef, move, 50))
+            ADJUST_SCORE(GOOD_EFFECT);
+        else if (gBattleMons[battlerAtk].status1 & STATUS1_ANY)
+            ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_DOCKING: // FU: heelt 1/2 en Def +1
         if (ShouldRecover(battlerAtk, battlerDef, move, 50))

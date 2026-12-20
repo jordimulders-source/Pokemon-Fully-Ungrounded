@@ -1003,6 +1003,7 @@ enum __attribute__((packed)) Move
     MOVE_CRIMSON_MOON, // FU: Lunacrim
     MOVE_HERO_DIVE, // FU: Ledinaut
     MOVE_SHARE_THE_LOOT, // FU: Vigiloot
+    MOVE_HERBAL_GIFT, // FU: Curiqui
     MOVES_COUNT_GEN9,
 
     // Add any custom moves here, not further down!

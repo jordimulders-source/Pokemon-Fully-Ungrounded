@@ -6259,4 +6259,4 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1385] - Supernova, Gravity Assist en Liftoff ronde 2
 - Alle drie opnieuw zonder dat de Pokémon-sprites bewegen (alleen de korte schud van het doelwit). Supernova: rode zon achter de gebruiker, instorting tot een kern die als witte bol naar het doelwit schiet en ontploft, gebruiker grauw van uitputting. Gravity Assist: een komeet (de vaart van de gebruiker) slingert twee keer om het doelwit en knalt erop. Liftoff: lanceerring, ontsteking met lanceerrook en een lichtstraal omhoog, daarna schuift de ruimte naar beneden zodat het doelwit lijkt op te stijgen en zwevend blijft hangen.
-- Supernova ronde 2 goedgekeurd (Jordi, 20 dec: "prima"); Gravity Assist en Liftoff ronde 2 wachten op Jordi.
+- Alle drie ronde 2 goedgekeurd (Jordi, 20 dec: "allemaal prima").

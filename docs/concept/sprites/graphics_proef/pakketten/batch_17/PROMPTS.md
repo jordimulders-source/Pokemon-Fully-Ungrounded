@@ -131,9 +131,9 @@ Parts, one by one. Copy each one from my image, only seen from behind:
 2. BODY: small and round, not much bigger than the head, the same very pale white-blue as the round body on my image, smooth on the back, with soft light-blue shading at the edges and a thin dark blue outline. The body is NOT bright blue.
 3. ARMS: two short bright blue arms with small pointed paws, one sticking out at the left side of the body and one at the right side next to the head. Both are visible.
 4. WING: copy the ONE small wing on my image (the pale part on the right of the body, behind the head) and mirror it, so on the back sprite it points to the LEFT.
-   - Size: small, only about three quarters of the head's width and about half of the head's height. It is wider than it is tall.
-   - Position: its base is on the upper back, just behind the neck. Its top is at the height of the eye, clearly LOWER than the top of the head. It sticks out sideways to the left and only a little upward.
-   - Shape: a small flat pennant, like a little flag: one straight top edge with a bright blue border that runs from a small rounded bump at the base outward and slightly down to ONE sharp dark point at the outer end; a short bottom edge with one small bright blue hook pointing down just before that point.
+   - Size: small, about three quarters of the head's width and about three quarters of the head's height. It is a little wider than it is tall.
+   - Position: its base is on the upper back, just behind the neck. Its highest point is a little above the eye and clearly LOWER than the top of the head. It sticks out sideways to the left and a little upward.
+   - Shape: a small flat pennant, like a little flag: a short steep edge near the body rises to a small rounded bump at the top; from that bump one straight top edge with a bright blue border slopes clearly DOWN as it goes outward, to ONE sharp dark point at the outer end, almost as low as the base of the wing; the short bottom edge runs back from that point to the body with a bright blue border and one small step down.
    - Inside: one smooth very pale blue surface, with light blue shading in the upper half. No lines across it.
    - It has NO bones, NO finger spines, NO ribs, NO membrane sections, NO scalloped or wavy edge, NO second point, and it is NOT bigger than the head.
 5. TAIL: short, thick and bright blue. It comes out at the bottom of the body on the left and tapers to a point with a tiny notch at the very end, exactly like the tail on my image. A land creature's tail: no fin, no fluke.

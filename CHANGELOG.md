@@ -6302,6 +6302,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Princadee leert Crown Flare op lv 45 (rest van de learnset nog `// VOORLOPIG`) en evolueert in Sunperor zodra hij hem kent (`IF_KNOWS_MOVE`, zoals Yanmega). `fu_soorten.py` kent nu een vierde veld in `evolutions` (voorwaarde).
 - Tests `test/battle/grounded/fu_crown_flare.c` (4/4): waarden, Sp. Atk +1, evolutie Princadee alleen met Crown Flare, Kiskiddo op lv 18.
 
+### [v.0.0.1396] - Zapacha: lore en voorstellen
+- Lore van Jordi letterlijk in `POKEMON.md` (nieuwe sectie Zapacha).
+- Voorstellen voor categorie, Pokédex en abilities erbij; nog niet in de ROM (wacht op Jordi's keuze).
+
 ### [v.0.0.1396] - Bandolingo-lijn: Super Luck
 - Jordi: "maak alles compleet voor de bandolingo lijn" en "en noteer dat dit vanaf nu telkens gebeurt" (regel in `docs/lessen/TRAINERS.md` en de Stand van zaken).
 - Geen `// VOORLOPIG` meer bij Bandolingo, Coathief en Vigiloot: geslacht 87,5% mannelijk, catch rate 45, EXP 62/142/265, EV Speed 1/2/3, Medium Slow, Field, 20 cycli, 0,4 m / 4,5 kg, 0,8 m / 16,0 kg, 1,2 m / 38,0 kg (Pokédex-schaal als bestaande soorten van die lengte).

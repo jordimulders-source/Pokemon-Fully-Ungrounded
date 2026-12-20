@@ -6081,3 +6081,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1345] - Palpaca-lijn: Stamina en Rock Head
 - Jordi: "Stamina en Rock Heaed". Hele lijn: Stamina (slot 1) en Rock Head (slot 2), in `fu_data.json` en de ROM. `make -j4` en `make battlesim` bouwen.
+
+### [v.0.0.1346] - Cuyby-lijn: lore
+- Lore van Cuyby en Cuychu (Jordi) letterlijk in `docs/concept/POKEMON.md` → Cavia; verwijzing in beide SPEC's. "Sielo" komt nergens voor; navragen.

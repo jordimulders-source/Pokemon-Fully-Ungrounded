@@ -433,7 +433,8 @@
 #define ANIM_TAG_FU_COSMIC_STAR             (ANIM_SPRITES_START + 418) // FU: Cosmic-moves (sparkle_4, kosmisch palet)
 #define ANIM_TAG_FU_COSMIC_RING             (ANIM_SPRITES_START + 419) // FU: Cosmic-moves (thin_ring, kosmisch palet)
 #define ANIM_TAG_FU_COSMIC_GLOW             (ANIM_SPRITES_START + 420) // FU: Cosmic-moves (circle_of_light, kosmisch palet)
-#define ANIM_TAG_COUNT                      GET_TRUE_SPRITE_INDEX(ANIM_TAG_FU_COSMIC_GLOW + 1)
+#define ANIM_TAG_SPACE_JUNK                 (ANIM_SPRITES_START + 421) // FU: Space Junk
+#define ANIM_TAG_COUNT                      GET_TRUE_SPRITE_INDEX(ANIM_TAG_SPACE_JUNK + 1)
 
 // battlers
 enum AnimBattler

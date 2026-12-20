@@ -1440,6 +1440,7 @@ const struct BattleAnimation gBattleAnimTable[ANIM_TAG_COUNT] =
     BATTLE_ANIMATION(ANIM_TAG_FU_COSMIC_STAR, gBattleAnimSpriteGfx_Sparkle4, 0x0A00, gBattleAnimSpritePal_FuCosmic), // FU
     BATTLE_ANIMATION(ANIM_TAG_FU_COSMIC_RING, gBattleAnimSpriteGfx_ThinRing, 0x0800, gBattleAnimSpritePal_FuCosmic), // FU
     BATTLE_ANIMATION(ANIM_TAG_FU_COSMIC_GLOW, gBattleAnimSpriteGfx_CircleOfLight, 0x0800, gBattleAnimSpritePal_FuCosmic), // FU
+    BATTLE_ANIMATION(ANIM_TAG_SPACE_JUNK, gBattleAnimSpriteGfx_SpaceJunk, 0x0200, gBattleAnimSpritePal_SpaceJunk), // FU
 };
 
 const struct BattleAnimBackground gBattleAnimBackgroundTable[] =

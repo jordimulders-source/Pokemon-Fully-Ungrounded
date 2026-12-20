@@ -6196,3 +6196,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1368] - Cuyby-lijn: categorie en type
 - Jordi: "Guinea Pig en Haystack, cuychu normal, maar krijgt wel wat grass moves". Categorieën in de ROM; Cuychu blijft puur Normal (stond al zo). Grass-moves komen bij de movepool.
 - `make -j8` en `make battlesim -j8` bouwen.
+
+### [v.0.0.1369] - Cuyby evolueert op level 20
+- Jordi: "Level 20". `EVO_LEVEL, 20` Cuyby → Cuychu in `fu_data.json` en de ROM. `make -j8` en `make battlesim -j8` bouwen.

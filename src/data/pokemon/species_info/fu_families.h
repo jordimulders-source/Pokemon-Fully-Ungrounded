@@ -603,6 +603,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_S)
         FOOTPRINT(Cuyby)
+        .evolutions = EVOLUTION({EVO_LEVEL, 20, SPECIES_CUYCHU}),
         .levelUpLearnset = sCuybyLevelUpLearnset,
         .teachableLearnset = sCuybyTeachableLearnset,
         .eggMoveLearnset = sCuybyEggMoveLearnset,

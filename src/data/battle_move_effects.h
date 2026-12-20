@@ -1219,6 +1219,13 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleTvScore = 3,
     },
 
+    [EFFECT_SHARE_THE_LOOT] = // FU: Share the Loot (Vigiloot)
+    {
+        .battleScript = BattleScript_EffectHit,
+        .battleTvScore = 2,
+        .battleFactoryStyle = FACTORY_STYLE_WEAKENING,
+    },
+
     [EFFECT_HERO_DIVE] = // FU: Hero Dive (Ledinaut)
     {
         .battleScript = BattleScript_EffectHit,

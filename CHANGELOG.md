@@ -6121,3 +6121,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1354] - Nocticue-lijn: learnset ronde 1 en signature-voorstellen Curiqui
 - Concept learnset en drie voorstellen voor de signature van Curiqui (Herbal Gift, Vine Swing, Wild Growth) in `docs/concept/POKEMON.md`; nog niets gekozen.
 - Opgemerkt: Triage geeft in deze code alleen moves met `healingMove` +3 prioriteit (Heal Pulse wel; Absorb, Giga Drain, Pollen Puff niet).
+
+### [v.0.0.1355] - Share the Loot (signature Vigiloot)
+- Jordi: "Share the Loot prima, maar is dat niet wat dubbelop met Pickpocket?" → nieuwe versie: "Share the Loot zo, met healen van de bank".
+- `MOVE_SHARE_THE_LOOT` / `EFFECT_SHARE_THE_LOOT`: Dark, 80 power, 100%, 15 PP, fysiek, contact. Slaat het item van het doelwit weg (zelfde regels als Knock Off, ook Sticky Hold; zonder de ×1,5); Vigiloot houdt het niet. Daarna herstelt de Pokémon met de laagste HP-verhouding uit het eigen team 1/4 van zijn max. HP, ook als die op de bank zit ("X got a share of the loot!"). Geen item weggeslagen = geen heal; niemand gewond = alleen het wegslaan. Animatie: Knock Off (+ Wish-heal bij een actieve Pokémon).
+- Tests in `test/battle/move_effect/share_the_loot.c` (3/3 geslaagd). Game en battle sim bouwen. Nog niet in de learnset van Vigiloot (learnsets in overleg).

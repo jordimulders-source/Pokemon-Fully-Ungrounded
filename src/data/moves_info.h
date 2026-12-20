@@ -26181,4 +26181,25 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_HeroDive,
     },
+    [MOVE_SHARE_THE_LOOT] = // FU: signature Vigiloot (Jordi, 20 dec)
+    {
+        .name = COMPOUND_STRING("Share the Loot"),
+        .description = COMPOUND_STRING(
+            "Knocks off the foe's item and\n"
+            "heals the weakest teammate."),
+        .effect = EFFECT_SHARE_THE_LOOT,
+        .power = 80,
+        .type = TYPE_DARK,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .contestEffect = CONTEST_EFFECT_STARTLE_PREV_MON,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_KnockOff,
+    },
 };

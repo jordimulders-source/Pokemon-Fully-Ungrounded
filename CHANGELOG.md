@@ -6316,7 +6316,17 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Singulord: rug geknipt op 54 rijen i.p.v. 42 (Claude koos, Jordi: "Singulord mag jij kiezen"): meer lijf in beeld, maat 1,04× de front (echte Gen 3-eindvormen 0,90–1,14). In `rug_af/`, `bouw.py` (KNIP) en `graphics/pokemon/singulord/back.png`; uit de werkbank (status af).
 - Blasphlamous: kop was qua grootte goed (lage meting kwam door het knippen), maar "de vlam zit niet vast aan het uiteinde van de staart" (Jordi) → blijft in de werkbank; prompt met een TAIL-alinea (staart één doorlopende lijn tot in de vlam) en de kop even groot als op de front.
 
-### [v.0.0.1393] - Palpaca-lijn compleet
+### [v.0.0.1398] - Bandolingo-lijn goedgekeurd
+- Jordi over de technische waarden, egg moves en TM's: "yes". De lijn is af.
+
+### [v.0.0.1399] - Nocticue-lijn: voorstel TM's, egg moves, lengte/gewicht
+- Jordi: "laten we dat doen". Voorstel in `docs/concept/POKEMON.md` (nachtaap-lijn); nog niets in de ROM.
+
+### [v.0.0.1400] - Nocticue-lijn: TM's, egg moves en lengte/gewicht in de ROM
+- Jordi: "Goed, in de ROM". TM's (hele lijn 23, Curiqui + Laser Beam, Energy Ball, Bullet Seed, Solar Beam), egg moves Nocticue (Mean Look, Baby-Doll Eyes, Heal Bell, Future Sight, Encore), lengte/gewicht (0,3 m/1,8 kg; 0,7 m/9,5 kg; 1,3 m/32,0 kg) in `fu_data.json` en de ROM. Daarmee is de lijn qua data af.
+- `make -j4` en `make battlesim` bouwen.
+
+### [v.0.0.1401] - Palpaca-lijn compleet
 - Jordi: "nu palpaca lijn compleet maken". Geen `// VOORLOPIG` meer bij Palpaca, Llamauler en Cholucha (regel in `docs/lessen/TRAINERS.md`).
 - Llamauler/Cholucha: catch rate 45, EXP 142/265, EV Attack 2/3, Medium Slow, Field, 20 cycli (Palpaca had dit al: 62, Attack 1). Lengte/gewicht 0,7 m / 18,5 kg, 1,7 m / 115,0 kg, 1,9 m / 140,0 kg (Pokédex-schaal als bestaande soorten van die lengte). Lichaamskleur Llamauler bruin, Cholucha wit.
 - Egg moves Palpaca: Double Kick, Stomp, Stockpile, Spit Up, Fire Punch, Bullet Punch, Vacuum Wave. Besluiten in `POKEMON.md` (lamoïden-lijn).

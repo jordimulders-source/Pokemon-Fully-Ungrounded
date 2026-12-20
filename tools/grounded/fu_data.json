@@ -17,5 +17,8 @@
     "description": ["Stoic and gentle, Llamauler harm no one", "unless provoked. If annoyed, they spit as", "a warning. Those who keep their distance", "are spared a takedown."]},
   "CHOLUCHA": {"stats": [100, 125, 95, 80, 35, 90], "gender": "PERCENT_FEMALE(87.5)",
     "category": "Luchadora",
-    "description": ["Cholucha see fighting as an art. Every", "leap and dive is performed with flair,", "for they are performers as much as they", "are wrestlers."]}
+    "description": ["Cholucha see fighting as an art. Every", "leap and dive is performed with flair,", "for they are performers as much as they", "are wrestlers."]},
+  "NOCTICUE": {"abilities": ["ABILITY_TRIAGE", "ABILITY_HEALER", "ABILITY_NONE"], "category": "Staring", "description": ["Nocticue can stare for hours without", "blinking. Though unsettling, it is gentle", "and rushes to heal anyone nearby who has", "been lightly hurt."]},
+  "MOONKEY": {"abilities": ["ABILITY_TRIAGE", "ABILITY_HEALER", "ABILITY_NONE"], "category": "Half Moon", "description": ["Moonkey are only seen at night. When the", "moon is half full, they appear out of", "nowhere to search for injured Pokémon.", "Their healing almost never fails."]},
+  "CURIQUI": {"abilities": ["ABILITY_TRIAGE", "ABILITY_HEALER", "ABILITY_NONE"], "category": "Herbalist", "description": ["A true magician, Curiqui can conjure any", "plant out of thin air. Using its psychic", "powers, it climbs through the sky on", "vines and trees of its own making."]}
 }

@@ -59,7 +59,10 @@ Contrast per starter: de alpaca ziet er knuffelbaar uit maar vecht; de coati is 
 - **Lore Nocticue (Jordi, 20 dec, letterlijk):** "Nocticue is een hele mysterieuze pokemon, ze lijken heel schattig, maar ook een beetje uncanny. Ze kunnene uren voor zich uit staren zonder te knipperen of iets te doen. Ze zijn super zachtaardig en zodra er mensen of pokemon om zich heen lichtgewond raken, proberen ze zo snel mogelijk te healen"
 - **Lore Moonkey (Jordi, 20 dec, letterlijk):** "Moonkey worden alleen gespot in de nacht, bij een halve maan worden ze opeens zichtbaar en verkennen ze gebieden waar ze op zoek gaan naar gewonde Pokemon die ze proberen te healen, wat vrijwel altijd lukt."
 - **Lore Curiqui (Jordi, 20 dec, letterlijk):** "Curiqui is een echte magiër, Super skilled healers en magische krachten. Ze kunnen uit thin air planten genereren en hun psychic powers in combinatie met de kunst om elke plant te genereren zorgt ervoor dat ze door gegenereerde planten, bomen, lianen door de lucht kunnen klauteren en ze geven healing herbs weg door de goedheid in hun hart. Offensief zijn ze echt afhankelijk van hun materialen, hun kracht ligt vooral in het healen en supporten"
-- **Bespreking (20 dec):** voorstellen stats, Pokédex en ability staan in de changelog (v0.0.1342); nog niets gekozen.
+- **Besloten (20 dec):** Pokédex Nocticue A, Moonkey A, Curiqui A; categorieën **Staring**, **Half Moon**, **Herbalist**; abilities **Triage** en **Healer** (Jordi: "Triage en Healer als abilities"). Staat in de ROM.
+- **Stats (Jordi, 20 dec):** "100 sp atk is te hoog, ik zei nog dat deze line beter is qua healen dan echt aanvallen, dan klopt het niet dat sp atk de 1 na hoogste stat is"; "ik denk vergelijkbaar met de chansey line, maar dan niet zo overdreven". Nieuw voorstel in de changelog (v0.0.1343).
+- **Playthrough (Jordi, 20 dec):** "ja want als die offensief te zwak wordt, is het niet leuk om een playthrough te doen, maar uiteraard kunnen we ook moves toevoegen zoals grass knot die minder afhankelijk zijn van stats". Meenemen bij de moves.
+- **Signature move (Jordi, 20 dec):** "en curiqui moet een signature move krijgen". Ideeën bij de bespreking van de moves.
 
 ### Ontwerpkeuze starters en Cuyby (Jordi, 23 okt)
 Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).

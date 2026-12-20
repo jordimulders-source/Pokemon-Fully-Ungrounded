@@ -378,17 +378,19 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_TRIAGE, ABILITY_HEALER, ABILITY_NONE },
         .bodyColor = BODY_COLOR_PINK,
         .speciesName = _("Nocticue"),
         .cryId = CRY_NOCTICUE,
         .natDexNum = NATIONAL_DEX_NOCTICUE,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Staring"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Nocticue can stare for hours without\n"
+            "blinking. Though unsettling, it is gentle\n"
+            "and rushes to heal anyone nearby who has\n"
+            "been lightly hurt."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -436,17 +438,19 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_TRIAGE, ABILITY_HEALER, ABILITY_NONE },
         .bodyColor = BODY_COLOR_PURPLE,
         .speciesName = _("Moonkey"),
         .cryId = CRY_MOONKEY,
         .natDexNum = NATIONAL_DEX_MOONKEY,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Half Moon"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Moonkey are only seen at night. When the\n"
+            "moon is half full, they appear out of\n"
+            "nowhere to search for injured Pokémon.\n"
+            "Their healing almost never fails."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -494,17 +498,19 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_TRIAGE, ABILITY_HEALER, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Curiqui"),
         .cryId = CRY_CURIQUI,
         .natDexNum = NATIONAL_DEX_CURIQUI,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Herbalist"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "A true magician, Curiqui can conjure any\n"
+            "plant out of thin air. Using its psychic\n"
+            "powers, it climbs through the sky on\n"
+            "vines and trees of its own making."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,

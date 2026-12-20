@@ -74,13 +74,15 @@ Parts, one by one. Copy each one from my image, only seen from behind:
 5. EAR: only ONE long, narrow, pointed dark grey ear, sticking straight up from the head, about as long as the head is tall. It is plain dark grey, no yellow, no white inside.
 6. FACE (copy it exactly from my image, this is the most important part):
    - The head and the face are VERY DARK grey, almost black, the same as the body, with only a little mid-grey shading on top. The face is NOT light grey.
-   - The eye is one big SOLID BLACK oval with ONE tiny white dot of shine inside it.
-   - Around the black eye is a thick WHITE ring, like a white eye mask or swimming goggles; the ring is a little thinner than the black eye is wide. The white ring has pale blue-grey shading. At the back of the head the ring is open: dark grey skin shows there. Under the eye the white ring runs down into a small white patch at the tip of the snout.
-   - So: black in the middle, white around it, dark grey around that. The eye is NOT a white eyeball with a pupil, and NOT a black ring with white inside.
+   - The eye sits in the MIDDLE of the side of the head, NOT on the tip of the snout: in front of the eye there is still dark grey head, then the snout.
+   - The eye is one SOLID BLACK oval, a little taller than wide, with ONE tiny white dot of shine in its lower half. It is small: about a quarter of the head's height.
+   - Around the black eye is a thin WHITE ring (one or two pixels), with pale blue-grey shading. The ring is NOT a closed circle: it is open at the back, on the side toward the ear and the neck, where dark grey skin breaks it, so it looks like the letter C opening backward.
+   - At the front and below, the white ring does not close either: it runs forward and down into a small white patch at the tip of the snout and the chin.
+   - So: black in the middle, a white C around it that flows into the white snout tip, dark grey around that. The eye is NOT a white eyeball with a pupil, NOT a closed white ring, NOT goggles or a lens on the tip of the head, and it does not look straight at the viewer.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; a short or small body; wings sticking out of one point; curved, fin-shaped or bat wings; feathered wings; wings with a big black border; two ears; short ears; yellow or white inside the ear; a white eyeball with a pupil; a black ring or a number 0 as the eye; a light grey face; a big head; a long neck; a smile.
+AVOID: a small creature with empty space around it; a short or small body; wings sticking out of one point; curved, fin-shaped or bat wings; feathered wings; wings with a big black border; two ears; short ears; yellow or white inside the ear; a white eyeball with a pupil; a black ring, a closed white ring, goggles or a number 0 as the eye; the eye on the tip of the snout; a light grey face; a big head; a long neck; a smile.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

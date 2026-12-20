@@ -130,11 +130,13 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a big golden condor-like bird with huge spread wings whose long feathers have bands of red and white and dark brown-black tips fanning out, a bald red head and red neck, a white ruff collar at the base of the neck, red claws and a golden fanned tail with dark tips; we see its golden back, the huge spread wings with their banded feathers and the fanned tail; the head is turned in profile over its shoulder at the right side so one eye and the hooked beak are visible.
+Body plan (keep it): a big golden condor-like bird with huge spread wings whose long feathers have bands of red and white and dark brown-black tips fanning out, a deep red head and red neck (NOT bald: on top of the head sits a big fleshy crown comb, see below), a white ruff collar at the base of the neck, red claws and a golden fanned tail with dark tips; we see its golden back, the huge spread wings with their banded feathers and the fanned tail; the head is turned in profile over its shoulder at the right side so one eye and the hooked beak are visible.
+
+HEAD (copy it from my image): the head is NOT a smooth round bald ball. On top of it sits a big fleshy CROWN COMB like a male Andean condor's: it rises from the forehead just above the beak and covers the whole top of the head, about half as tall as the head itself, made of two or three blocky rounded lobes. The comb is the same deep crimson red as the head, with darker red shading between the lobes and a dark outline, and it makes the head clearly bigger and taller than a bald head. Below the comb the red face has a few darker red wrinkle folds, the small dark eye and the pale hooked beak; the white ruff collar sits around the base of the red neck.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; a feathered crest on the head; folded wings; flames; a smile.
+AVOID: a small creature with empty space around it; a bald, smooth, round head without the comb; feathers on the head (the comb is red skin, not feathers); folded wings; flames; a smile.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

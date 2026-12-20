@@ -5930,3 +5930,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Starmie (regional) (Jordi: "flinke hallucinatie qua vorm, links onder het midden klopt kleur/vorm niet, en dat middelste stuk is ook een beetje gek hoe het bovenin afkapt"): stap voor stap: één regelmatige ster op zijn kop (oranjebruin, chocoladestukjes), daarachter dezelfde ster rechtop waarvan alleen vijf gelijke lichte puntjes uitsteken; tien punten om en om, bovenaan een lichte punt.
 - Regicosmo (Jordi: "De planeten zitten verkeerd, de voeten hoeven niet in beeld, de rest zit te hoog"): posities opgemeten en gespiegeld; planeet laag en onderaan afgesneden, de twee rotsen eronder (voeten) buiten beeld, de vier andere naast de planeet op middenhoogte.
 - Kunturay: "Waarom is die kaal?" voorgelegd aan Jordi (kop of rug?).
+
+### [v.0.0.1320] - Ruggen: Kunturay-kop
+- Kunturay (Jordi: "De kop is kaal"): de prompt zei zelf "bald red head" en verbood een kuif. Nu beschreven naar de front (en Gemini r7): grote vlezige kroonkam van een mannetjescondor bovenop de kop, twee à drie blokkige lobben, ±half zo hoog als de kop, zelfde karmijnrood; geen veren op de kop.

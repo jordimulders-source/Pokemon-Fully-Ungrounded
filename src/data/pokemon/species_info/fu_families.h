@@ -987,17 +987,19 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_STATIC, ABILITY_ELECTRIC_SURGE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_YELLOW,
         .speciesName = _("Zapacha"),
         .cryId = CRY_ZAPACHA,
         .natDexNum = NATIONAL_DEX_ZAPACHA,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Static"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It stands on the sides of rocks and\n"
+            "charges entire rocks with static, so\n"
+            "that no other Pokémon will enter its\n"
+            "territory."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,

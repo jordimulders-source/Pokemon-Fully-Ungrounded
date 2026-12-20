@@ -6321,3 +6321,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1399] - Nocticue-lijn: voorstel TM's, egg moves, lengte/gewicht
 - Jordi: "laten we dat doen". Voorstel in `docs/concept/POKEMON.md` (nachtaap-lijn); nog niets in de ROM.
+
+### [v.0.0.1400] - Zapacha: categorie, Pokédex en abilities
+- Jordi: "Static, dex A, Static/Electric Surge". Categorie Static, Pokédex A, abilities Static / Electric Surge in de ROM en de battle sim (`fu_data.json`).

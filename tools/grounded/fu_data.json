@@ -137,5 +137,10 @@
     "abilities": ["ABILITY_DROUGHT", "ABILITY_MAGIC_GUARD", "ABILITY_NONE"],
     "category": "Sun King",
     "description": ["It carries its own tail as a staff,", "calling forth flames and psychic power", "with it. The larger its crown, the", "higher its rank among all Sunperor."]
+  },
+  "ZAPACHA": {
+    "abilities": ["ABILITY_STATIC", "ABILITY_ELECTRIC_SURGE", "ABILITY_NONE"],
+    "category": "Static",
+    "description": ["It stands on the sides of rocks and", "charges entire rocks with static, so", "that no other Pokémon will enter its", "territory."]
   }
 }

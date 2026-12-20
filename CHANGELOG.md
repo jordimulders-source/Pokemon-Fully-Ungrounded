@@ -6141,7 +6141,13 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Curiqui lv 56 Gamma Burst (Jordi: "Gamma Burst erbij").
 - In `docs/lessen/TRAINERS.md`: Jordi: "level 0 moves heel gebruikelijk zijn gweorden in de latere gens, je kan vanuit het menu move relearnen".
 
-### [v.0.0.1353] - Cuyby-lijn: voorstellen stats, ability en Pokédex
+### [v.0.0.1358] - Curiqui: level 0-moves (voorstel)
+- Jordi: "Geef Curiqui ook wat level 0 moves". Voorstel in `POKEMON.md`: bij de evolutie Herbal Gift, Magical Leaf, Leech Seed en Ingrain (eerst lv 38, 41 en 48); Grass Knot 44, Grassy Terrain 52 en Gamma Burst 56 blijven.
+
+### [v.0.0.1359] - Bandolingo-lijn: Super Luck
+- Concept learnset (Bandolingo, Coathief, Vigiloot) met drie builds voor Vigiloot in `docs/concept/POKEMON.md`; nog niets in de ROM.
+
+### [v.0.0.1360] - Cuyby-lijn: voorstellen stats, ability en Pokédex
 - Voorstel stats (HP/Atk/Def/SpA/SpD/Spe), tweefasige Normal-lijn: Cuyby 55/30/50/30/45/50 (260; Lechonk 254, Bidoof 250); Cuychu 100/70/115/45/95/45 (470; boven Linoone 420 en Furret 415, onder Oinkologne 489). Cuyby zwak in gevechten; Cuychu traag en stevig door de vacht.
 - Ability (twee slots, zoals bij de Palpaca-lijn; kandidaten uit de repo): Cute Charm ("May infatuate on contact.") bij het schattige uiterlijk; Fluffy ("Halves contact, heat hurts."), Fur Coat ("Halves physical damage.", erg sterk) of Overcoat ("Blocks weather and powder.") bij de vacht van Cuychu; Keen Eye ("Accuracy can't be lowered.") bij de ogen die door de vacht kijken; Run Away ("Enables a sure getaway.") bij gevechten ontlopen.
 - Voorstellen Pokédex (keuze open):

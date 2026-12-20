@@ -5843,3 +5843,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Lunacrim ("Hoog afknippen om hem goed te maken, ong net onder de kleine rots rechts"): knipvarianten 30/32/34/36 rijen in de werkbank.
 - Hitmongroove ("de hoofdvorm klopt niet, heeft 2 bulten en niet de man bun"): vorm is niet iets wat ik betrouwbaar met de hand fix, dus nieuwe prompt. De twee bulten kwamen uit mijn eigen prompt ("small round ears"; de front heeft geen oren). Nu: rond glad bruin hoofd zonder oren, met één klein knotje (±¼ van de kopbreedte) met een dun wit bandje op de kruin, die naar links wijst omdat hij ondersteboven staat; het enige bultje op het hoofd.
 - Volugo ("Klopt niks van, vleugelvorm, grootte gezicht en oren, masker"): prompt helemaal opnieuw, per onderdeel opgemeten en gespiegeld: één grote V; rechts boven het hoofd de brede rechte driehoeksvleugel met de punt bijna recht omhoog, links de lange smalle rechte vleugel naar de hoek linksboven, beide geel met een donkergrijze band en zwarte lijn aan de buitenrand (geen kromme/vinvormige vleugels); klein donker lijf met staartstompje links; klein rond donkergrijs hoofd (±¼ van de hoogte); één lang smal puntig effen donkergrijs oor; wit rond masker (dikke witte ring zo breed als het hoofd) met één zwart oog.
+
+### [v.0.0.1300] - Ruggen: 97 af; Dustly-knipvarianten
+- Af en omgezet (ongeknipt): Kadabra (regional), Alakazam (regional), Hauntflare.
+- Dustly ("Ongeveer 30% van de onderkant afknippen, anders klopt ie niet"): varianten 38/41/44 rijen (±35/30/25% eraf) in de werkbank.
+- Stand werkbank: 36 soorten nog nooit geprobeerd (o.a. alle legendaries), 4 bezig (Hitmongroove, Volugo, Lunacrim, Dustly).

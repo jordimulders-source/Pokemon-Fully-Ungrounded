@@ -16,7 +16,7 @@ Overzicht van alles wat een soort nodig heeft; per punt wie het doet.
 - **Pokédex** (categorie, lengte, gewicht, dex-tekst, volgorde): Claude doet een voorstel na de bespreking, in de dialoog; soms komt Jordi eerst met een idee, soms vraagt hij erom.
 - **Werkwijze:** een nieuw gesprek per lijn.
 - **Later / niet nu:** regel voor welke vorm (regionaal of origineel) je tegenkomt ("nog niet belangrijk"); overworld-sprites ("komt later"; zonder sprite krijgt een soort de vervangsprite van de expansion).
-- **Nog open:** shiny-paletten ronde 2 (`graphics_proef/shiny/vel_ronde2.png`, wacht op Jordi; bij meerdere keuzes geldt A); voetafdrukken (proef `graphics_proef/voetafdruk/proef.png`, wacht op Jordi). Gevechtspositie berekend (`graphics_proef/positie/`).
+- **Shiny's gekozen** (20 dec, `graphics_proef/shiny/af/`). **Nog open:**; voetafdrukken (proef `graphics_proef/voetafdruk/proef.png`, wacht op Jordi). Gevechtspositie berekend (`graphics_proef/positie/`).
 - Hitmonchan (regional) is puur Ice (Jordi, 20 dec).
 
 ## Fase 0: skelet (bezig)

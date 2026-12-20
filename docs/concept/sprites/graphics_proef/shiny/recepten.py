@@ -320,3 +320,6 @@ SPLIT = {
 for _l in LIJNEN:
     _l['soorten'] = list(_l['groepen'])
 LIJN_VAN = {s: l for l in LIJNEN for s in l['soorten']}
+
+# Keuze van Jordi (20 dec: "bandolingo lijn en gnomini B, de rest A"); maak_shiny.py zet de gekozen paletten in af/.
+KEUZE = {'Bandolingo-lijn': 'B', 'Gnome-lijn': 'B'}

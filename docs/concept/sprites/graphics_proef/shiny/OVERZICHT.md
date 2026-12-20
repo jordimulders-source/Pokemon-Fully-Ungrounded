@@ -100,3 +100,4 @@ Jordi over ronde 1: "bootoo en bandolingo lijn vind ik niet zo mooi, bootoo mag 
 - Capykart: kar en capibara delen dezelfde paletindexen, dus de kar kleurt mee.
 - Lombre, Sunflora-evolutie en Poliwag hebben het kleinste verschil (gemeten); op het vel wel duidelijk zichtbaar.
 - Mr. Mime (bokser) is puur grijs: sepia via een vaste basisindex (`_base_grijs`), anders wordt het doel bij wit onzichtbaar.
+- **Keuze (Jordi, 20 dec): "bandolingo lijn en gnomini B, de rest A".** In `recepten.KEUZE`; de gekozen paletten van alle 137 staan in `af/<stam>_shiny.pal` (stam = bestandsnaam uit NAMEN.md). Let op: Bootoo's ROM-sprite moet de indexsplitsing (`SPLIT`, oog 13/14, bek 15) meekrijgen, anders werkt het shiny-palet niet.

@@ -5885,3 +5885,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - **Shiny's ronde 2** (`shiny/vel_ronde2.png`): Jordi's punten (Bootoo oog wit en bek geel, Bandolingo-lijn opnieuw, Gnome-lijf, Capybara, Impala, Lotad sterker) en recepten voor de 8 soorten van na 27 nov (o.a. Pumakay, Yakuray, Mamallpa). Script gerepareerd (`slugs.py`, NAMEN.md als bron) en `SPLIT` voor Bootoo's oog/bek. Bij meerdere keuzes geldt A (Jordi).
 - **Voetafdrukken:** proefvel met 5 soorten, bestaand hergebruikt naast eigen (`graphics_proef/voetafdruk/`).
 - **Animaties:** vijf soorten (Cuyby, Cuychu, Zapacha, Soulibri, Gengas) hadden een frame 2 van vóór de batches maar nooit een animatie-id; voorstel toegevoegd aan `frame2/af/animids.txt`. De eerdere telling "133" telde oude werknamen mee.
+
+### [v.0.0.1309] - Shiny's gekozen, voetafdrukken vergeleken
+- Shiny's: Jordi koos "bandolingo lijn en gnomini B, de rest A"; alle 137 gekozen paletten in `graphics_proef/shiny/af/` (Bootoo's ROM-sprite heeft de indexsplitsing nodig).
+- Voetafdrukken: vergelijkingsvel met 40 bestaande Gen 1–3-afdrukken (`graphics_proef/voetafdruk/vergelijk.png`).

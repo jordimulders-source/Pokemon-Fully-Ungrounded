@@ -38,6 +38,11 @@ def secties():
     return uit
 
 
+def naam_stam(pad):
+    """Bestandsstam volgens NAMEN.md (voor af/), los van de oude receptnaam."""
+    return os.path.splitext(os.path.basename(pad))[0]
+
+
 def slug_van(pad):
     from slugs import SLUG
     return SLUG.get(pad, os.path.splitext(os.path.basename(pad))[0])
@@ -288,6 +293,9 @@ def main():
                 if v < 0.035:
                     zwak.append('%s%s %.3f' % (slug, suf, v))
                 shinies.append(sp)
+                if opt == recepten.KEUZE.get(lijn['naam'], 'A'):
+                    os.makedirs(HIER + '/af', exist_ok=True)
+                    schrijf_pal(HIER + '/af/%s_shiny.pal' % naam_stam(p), sp)
             sp_data[slug] = (px, pal, n.replace('"', ''), shinies)
     for z in zwak:
         print('WEINIG VERSCHIL', z)

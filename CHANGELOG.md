@@ -6045,3 +6045,17 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - In `fu_data.json` en de ROM (generator opnieuw gedraaid): stats Palpaca 60/70/58/25/52/45, Llamauler 80/95/75/30/70/55, Cholucha 100/125/95/35/90/80; geslacht van de hele lijn 87,5% vrouwelijk (Jordi: "we doen het wel omdraaien"); Llamauler entry B + categorie Grappler, Cholucha entry A + categorie Luchadora.
 - Besloten: Jab = de oude versie (volgende punch-move dubbele power); nog in de code te bouwen. Ability: één voor de hele lijn, Stamina in beeld. Vastgelegd in `POKEMON.md`.
 - `make -j4` en `make battlesim` bouwen. Vrij: ±15,0 MB.
+
+### [v.0.0.1341] - Lore Nocticue-lijn; voorstellen stats, Pokédex en ability
+- Jordi's lore van Nocticue, Moonkey en Curiqui letterlijk in `docs/concept/POKEMON.md` (Psychic: nachtaap-lijn).
+- Voorstel stats (HP/Atk/Def/SpA/SpD/Spe; zelfde totalen als de Palpaca-lijn, nadruk op HP en SpD, lage Atk): Nocticue 55/35/45/60/65/50 (310), Moonkey 70/45/60/80/85/65 (405), Curiqui 95/60/80/100/110/80 (525).
+- Voorstellen Pokédex (keuze open):
+  - Nocticue A: "Nocticue can stare for hours without\nblinking. Though unsettling, it is gentle\nand rushes to heal anyone nearby who has\nbeen lightly hurt."
+  - Nocticue B: "It looks adorable, yet something about it\nfeels off. It may stand motionless for\nhours, but springs into action the moment\nsomeone nearby gets hurt."
+  - Moonkey A: "Moonkey are only seen at night. When the\nmoon is half full, they appear out of\nnowhere to search for injured Pokémon.\nTheir healing almost never fails."
+  - Moonkey B: "Moonkey roam only by night. Under a half\nmoon they become visible as they search\nfor wounded Pokémon. Those they find are\nalmost always healed."
+  - Curiqui A: "A true magician, Curiqui can conjure any\nplant out of thin air. Using its psychic\npowers, it climbs through the sky on\nvines and trees of its own making."
+  - Curiqui B: "Curiqui are gifted healers. From the\ngoodness of their hearts, they give away\nhealing herbs conjured out of thin air."
+  - Categorieën: Nocticue "Staring" of "Uncanny"; Moonkey "Half Moon" of "Night Healer"; Curiqui "Magician" of "Herbalist".
+- Ability (één voor de lijn, zoals bij de Palpaca-lijn): kandidaten uit de repo Regenerator ("Restores HP upon switch."), Natural Cure ("Heals status upon switch."), Triage ("Healing moves have priority."), Healer ("May cure ally's status.", alleen nuttig in dubbelgevechten).
+- Vraag aan Jordi: wat bedoelt hij met "offensief echt afhankelijk van hun materialen" (mechanisch, zoals een item of een veldeffect, of alleen lore)?

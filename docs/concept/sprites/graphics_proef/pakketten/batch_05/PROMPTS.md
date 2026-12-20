@@ -53,9 +53,11 @@ Viewpoint: seen from behind and slightly above on the left. The creature faces a
 
 Body plan (keep it): a long serpent bent in big S-shaped loops, its body pink near the head and turning red toward the tail, with a cream-yellow head that looks like a flame with pink flame edges, a few small orange sparkles around the head, and the tail ending in a pointed pink firework rocket with yellow stripes; we see the pink and red loops of the body from the back and the rocket tail; the flame head is turned in profile at the right side so one eye is visible.
 
+TAIL (the most important part, it went wrong before): the serpent is ONE continuous body from the head to the rocket. Follow it: the flame head at the right, then the pink neck, then the red loops, and then the tail end of the red body narrows and runs DIRECTLY into the base of the pink firework rocket. The rocket is the tip of the tail and is firmly attached to it: no gap, no knot, no separate loop between the tail and the rocket. The red tail and the rocket are one piece, like the front image where the red body ends in the rocket.
+
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: anything cut off by the left or right edge of the image; a small creature with lots of empty space around it; legs or wings; a dragon head with horns; the rocket tail missing; the body coiled into a closed ring.
+AVOID: a rocket that floats loose or is separated from the body; a tail that ends in a knot or loop before the rocket; anything cut off by the left or right edge of the image; a small creature with lots of empty space around it; legs or wings; a dragon head with horns; the rocket tail missing; the body coiled into a closed ring.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

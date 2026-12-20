@@ -254,9 +254,12 @@ Viewpoint: seen from behind and slightly above on the left. The creature faces a
 
 Body plan (keep it): a white-lilac capsule body with one large teal eye inside purple rings on the front, two thin antennas with small bulbs on top, and two large flat dark purple solar panels with a grid pattern, one on each side; TURN THE WHOLE SATELLITE AROUND, do not just remove the eye: the eye side of the capsule now points away from the viewer, to the upper right, and we look at the rounded rear end of the capsule, which faces the viewer; because it is turned around, the big near solar panel is now at the LEFT and the smaller far panel at the right, and the antennas lean toward the upper right; we see the plain white-lilac rear end of the capsule, the two antennas and both solar panels from behind; no eye is visible from behind.
 
+CAPSULE SHAPE (the most important part, it went wrong before): the capsule is not equally high everywhere. Its HIGH, tall part is the rear end, and the rear end is on OUR side: closest to the viewer, at the lower left of the capsule, is the tallest part of the capsule. From there the capsule gets LOWER toward the far end at the upper right, where the eye side points away from us. So the near end is high and the far end is low, never the other way around.
+ANTENNAS: the two thin antennas with small bulbs are attached LOWER on the capsule: lower down on its side, not on top of its highest point. From there they lean toward the upper right.
+
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: anything cut off by the left or right edge of the image; a small creature with lots of empty space around it; the same view as my image with the eye painted out; the big solar panel at the right; an eye or a face on the back; only one solar panel; arms or legs; a rocket engine.
+AVOID: a low rounded end near the viewer with the high part far away; antennas sticking out of the top of the capsule; anything cut off by the left or right edge of the image; a small creature with lots of empty space around it; the same view as my image with the eye painted out; the big solar panel at the right; an eye or a face on the back; only one solar panel; arms or legs; a rocket engine.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

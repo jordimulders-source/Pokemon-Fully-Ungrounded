@@ -5874,3 +5874,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Tien ruggen af en omgezet (`rug_af/`): DJ Rotom, Hitmonchan (regional), Hitmonlee (regional), Jynx (regional), Ludicolo (gaucho), Mr. Mime (regional), Mr. Prime, Poliwag, Poliwhirl en Poliwrath (regional). Totaal 127.
 - Volugo (Jordi: "Nu klopt het oog weer niet"): oog opgemeten op de front: zwart ovaaltje midden op de kop (niet op de snuitpunt), dunne witte ring die achteraan open is (C-vorm) en vooraan doorloopt in de witte snuitpunt.
 - Starmie (regional) (Jordi: "Er zijn twee lagen van het koekje en die moeten dus andersom zijn qua voorkant achterkant"): Gemini nam de omtrek van de front over. Prompt beschrijft nu per laag de puntrichting: vooraan de oranjebruine koekster met chocoladestukjes, punt OMLAAG; erachter de punten van de geglazuurde ster (achterkant, licht deeg), waarvan er één recht omhoog bovenaan in het midden steekt.
+
+### [v.0.0.1307] - Soorten in de game: taakverdeling
+- Overzicht van alles wat een soort nodig heeft om in de game te komen, met per onderdeel wie het doet (Jordi, 20 dec): `TODO.md` → "Soorten in de game zetten". Een nieuw gesprek per lijn.
+- Hitmonchan (regional) is puur Ice (Jordi: "Hitmonchan is puur Ice"); SPEC en IDEEEN.md bijgewerkt.
+- Shiny-vellen opnieuw aan Jordi getoond; voetafdrukken: keuze tussen bestaande hergebruiken of uitzetten.

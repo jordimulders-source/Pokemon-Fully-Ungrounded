@@ -9,6 +9,16 @@
 - **Cries:** alle af (Jordi, 19 dec: "alle cries af"); nog in de ROM zetten zodra Jordi dat zegt.
 - Nodig: soorten in de code (species_info, graphics, kreet-plaatshouder), frame 2, rug, stats, types/abilities, movesets/learnsets, en een manier om test fights te starten.
 
+## Soorten in de game zetten: taakverdeling (Jordi, 20 dec)
+Overzicht van alles wat een soort nodig heeft; per punt wie het doet.
+- **Claude zelf:** soortnummers (`SPECIES_*`, National Dex na Pecharunt, `species_enabled.h`); evoluties in de code (ook bij de bestaande soort voor de 14 Evolutions of existing Pokémon); catch rate, EXP-opbrengst, EV-opbrengst, groeisnelheid, vriendschap ("gebaseerd op andere pokemon"); egg groups, broedtijd en dergelijke; front, frame 2, rug, icoon en cry in de ROM; plaatsing in gevecht (hoogte/zweven) en Pokédex-schaal (volgt uit de lengte).
+- **In overleg:** base stats ("ik geef een soort idee en jij doet een goed voorstel en dan kijken we of het zo klopt"); abilities per Pokémon, misschien nieuwe; moves (level-up, TM/tutor, egg moves; "doen we allemaal samen"), misschien nieuwe; evolutiemethode en level per evolutie (samen); man/vrouw-verhouding ("bepalen we zelf").
+- **Pokédex** (categorie, lengte, gewicht, dex-tekst, volgorde): Claude doet een voorstel na de bespreking, in de dialoog; soms komt Jordi eerst met een idee, soms vraagt hij erom.
+- **Werkwijze:** een nieuw gesprek per lijn.
+- **Later / niet nu:** regel voor welke vorm (regionaal of origineel) je tegenkomt ("nog niet belangrijk"); overworld-sprites ("komt later"; zonder sprite krijgt een soort de vervangsprite van de expansion).
+- **Nog open:** shiny-paletten (vellen getoond 20 dec, wacht op Jordi); voetafdrukken (bestaande hergebruiken of uitzetten, wacht op Jordi).
+- Hitmonchan (regional) is puur Ice (Jordi, 20 dec).
+
 ## Fase 0: skelet (bezig)
 1. ~~Fork + repo opruimen~~ (bronbestanden weg, Ungrounded-docs naar `docs/ungrounded/`).
 2. ~~Spire, Battle Stadium en Battle Casino eruit~~ (v0.0.2).

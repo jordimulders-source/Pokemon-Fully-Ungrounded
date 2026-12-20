@@ -5950,7 +5950,25 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1324] - Signatures Solclipse, Lunacrim en Ledinaut gekozen
 - Jordi: "Solclipse Totality goed, zolang die maar zoals reflect werkt, zelfs na switches dus. Crimson Moon goed, Hero Dive ook goed". Vastgelegd in `docs/concept/COSMIC.md`; code en animaties volgen.
 
-### [v.0.0.1325] - Totality, Crimson Moon en Hero Dive in de code
+### [v.0.0.1325] - Lore Palpaca vastgelegd
+- Jordi's lore van Palpaca (vriendschappelijk boksen, sterke schedels, rangorde op snelheid en kracht, ook gerespecteerd door Llamauler, populair bij mensen en op merch) letterlijk in `docs/concept/POKEMON.md` (Fighting: lamoïden-lijn).
+- Voorstellen Pokédex (Engels, Gen 3-maat: max. 4 regels van ±42 tekens), keuze open:
+  - A: "PALPACA spar for hours every day in\nfriendly bouts. Their skulls are so thick\nthat even a clean blow to the head does\nthem no harm."
+  - B: "Disciplined and good-natured, PALPACA love\nto box with one another. The fastest and\nstrongest earn the respect of the whole\nherd, and even of LLAMAULER."
+  - C: "Crowds gather to watch PALPACA box. The\nbest fighters are so popular that their\nfaces appear on all sorts of merchandise."
+  - Categorie: "Spar Pokémon" (nog vrij in de repo; "Boxing" is Crabrawler).
+
+### [v.0.0.1326] - Pokédex Palpaca gekozen
+- Jordi kiest entry B en de categorie "Sparring Pokémon" (categorieën mogen dubbel, zoals de vele Mouse Pokémon). Vastgelegd in `docs/concept/POKEMON.md`; komt in de ROM zodra Palpaca erin gaat.
+
+### [v.0.0.1327] - Palpaca in de ROM (eerste eigen soort)
+- `SPECIES_PALPACA`, National Dex nr. 1026 (na Pecharunt), schakelaar `P_FAMILY_PALPACA`; data in het nieuwe `src/data/pokemon/species_info/fu_families.h`.
+- In de ROM: front + frame 2 (`ANIM_V_SLIDE`), rug (`BACK_ANIM_CONCAVE_ARC_SMALL`), icoon (palet 0), shiny, voetafdruk, cry, gevechtspositie; Pokédex: Sparring Pokémon, entry B (namen in gewone schrijfwijze zoals de rest van de dex), 0,7 m / 18,5 kg (voorstel), in de A–Z-, lengte- en gewichtslijsten. Catch rate 45, EXP 62, Medium Slow, Field, 20 cycli.
+- **VOORLOPIG** (in overleg, later): base stats, ability (nu Iron Fist), moves (nu Tackle/Growl), geslachtsverhouding (nu 87,5% mannelijk), evolutie naar Llamauler. Afspraak (Jordi, 20 dec): eerst alle soorten zo in de ROM, daarna stats/abilities/moves.
+- Getest in de emulator: wild gevecht (front, rug), team, samenvatting (ook shiny), vangen + Pokédex-pagina. `make -j4` en `make battlesim` bouwen. Vrij: ±17,0 MB.
+- Recept voor de volgende soorten in `docs/lessen/CODE.md`.
+
+### [v.0.0.1328] - Totality, Crimson Moon en Hero Dive in de code
 - **Totality** (Solclipse; Cosmic, status, PP 10): werkt als Reflect op jouw kant, ook na wissels; supereffectieve treffers tellen als neutraal; 5 beurten (8 met Light Clay); Brick Break, Psychic Fangs, Raging Bull en Defog halen het weg, Infiltrator negeert het, Court Change wisselt het. Animatie: maan schuift voor de zon, diamantringflits, corona, goudoranje schild.
 - **Crimson Moon** (Lunacrim; Cosmic, special 90/100, PP 10): heelt 50% van de schade, ×1,5 's nachts. Animatie: bloedrode maan, rode stralen, rood licht terug naar de gebruiker.
 - **Hero Dive** (Ledinaut; fysiek 100/100, PP 10, contact): +1 priority als het doelwit onder 1/3 HP zit. Type voorlopig Cosmic (vraag aan Jordi). Animatie: omhoog uit beeld, ster in de lucht, duik met lichtspoor en gouden vuist.

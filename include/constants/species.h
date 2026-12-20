@@ -1695,6 +1695,7 @@ enum __attribute__((packed)) Species
     SPECIES_GRIMER_HOENN, // Project Grounded: Hoenn-vorm
     SPECIES_MUK_HOENN, // Project Grounded: Hoenn-vorm
     SPECIES_ARCEUS_COSMIC, // Fully Ungrounded: Arceus met de Cosmic Plate
+    SPECIES_PALPACA, // Fully Ungrounded: Fighting-starter
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

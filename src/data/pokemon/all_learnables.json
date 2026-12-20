@@ -89245,5 +89245,9 @@
     "MOVE_WILL_O_WISP",
     "MOVE_WORK_UP",
     "MOVE_ZEN_HEADBUTT"
+  ],
+  "PALPACA": [
+    "MOVE_TACKLE",
+    "MOVE_GROWL"
   ]
 }

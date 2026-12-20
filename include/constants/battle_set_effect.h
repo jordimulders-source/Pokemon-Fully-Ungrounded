@@ -100,6 +100,8 @@ enum __attribute__((packed)) MoveEffect
     MOVE_EFFECT_FIXED_POWER, // This has no real use outside of dmax moves
     MOVE_EFFECT_MUMMIFY, // Project Grounded: Mummy's Curse, ability van het doelwit wordt Mummy
     MOVE_EFFECT_TWIN_TAILS, // Project Grounded: Twin Tails, steelt één positieve stat-boost (eerste klap)
+    MOVE_EFFECT_SPEED_SWAP, // FU: Barycenter, na de treffer ruilen gebruiker en doelwit hun Speed (zoals Speed Swap)
+    MOVE_EFFECT_TELEKINESIS, // FU: Liftoff, na de treffer zweeft het doelwit 3 beurten (zoals Telekinesis)
     // Max move effects end. They can be used for (custom) normal moves.
 
     // For status stat change moves

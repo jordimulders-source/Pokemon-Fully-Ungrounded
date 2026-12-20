@@ -6079,6 +6079,10 @@ static s32 AI_CalcAdditionalEffectScore(enum BattlerId battlerAtk, enum BattlerI
                 if (IS_BATTLER_OF_TYPE(battlerDef, TYPE_WATER) || IS_BATTLER_OF_TYPE(battlerDef, TYPE_STEEL))
                     ADJUST_SCORE(DECENT_EFFECT);
                 break;
+            case MOVE_EFFECT_SPEED_SWAP: // FU: Barycenter, Speed ruilen loont als het doelwit sneller is
+                if (gBattleMons[battlerDef].speed > gBattleMons[battlerAtk].speed)
+                    ADJUST_SCORE(DECENT_EFFECT);
+                break;
             case MOVE_EFFECT_TWIN_TAILS: // Project Grounded: Ambipom steelt een boost
             {
                 u32 stat;

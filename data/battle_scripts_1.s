@@ -4705,6 +4705,18 @@ BattleScript_MoveEffectTwinTails::
 	waitmessage B_WAIT_TIME_LONG
 	return
 
+@ FU: Barycenter. De Speed is al geruild in SetMoveEffect (zoals Speed Swap).
+BattleScript_MoveEffectSpeedSwap::
+	printstring STRINGID_ATTACKERSWITCHEDSTATWITHTARGET
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+@ FU: Liftoff. Telekinesis is al gezet in SetMoveEffect.
+BattleScript_MoveEffectTelekinesis::
+	printstring STRINGID_HURLEDINTOTHEAIR
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 @ Project Grounded: Pack Howl. Met een partner: +1 Atk voor beiden (zoals Howl); alleen: +1 Atk en +1 Spe.
 BattleScript_EffectPackHowl::
 	attackcanceler

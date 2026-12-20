@@ -6148,7 +6148,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Concept learnset (Bandolingo, Coathief, Vigiloot) met drie builds voor Vigiloot in `docs/concept/POKEMON.md`; nog niets in de ROM.
 
 ### [v.0.0.1360] - Cuyby-lijn: voorstellen stats, ability en Pokédex
-- Voorstel stats (HP/Atk/Def/SpA/SpD/Spe), tweefasige Normal-lijn: Cuyby 55/30/50/30/45/50 (260; Lechonk 254, Bidoof 250); Cuychu 100/70/115/45/95/45 (470; boven Linoone 420 en Furret 415, onder Oinkologne 489). Cuyby zwak in gevechten; Cuychu traag en stevig door de vacht.
+- Voorstel stats (HP/Atk/Def/SpA/SpD/Spe), tweefasige Normal-lijn: Cuyby 55/30/50/30/45/50 (260; Lechonk 254, Bidoof 250); Cuychu 100/70/115/45/95/45 (470; vergeleken met vanilla Linoone/Furret, fout: in de repo zijn Linoone 485, Furret 465, Oinkologne 489, Bibarel 410, Zigzagoon 285). Cuyby zwak in gevechten; Cuychu traag en stevig door de vacht.
 - Ability (twee slots, zoals bij de Palpaca-lijn; kandidaten uit de repo): Cute Charm ("May infatuate on contact.") bij het schattige uiterlijk; Fluffy ("Halves contact, heat hurts."), Fur Coat ("Halves physical damage.", erg sterk) of Overcoat ("Blocks weather and powder.") bij de vacht van Cuychu; Keen Eye ("Accuracy can't be lowered.") bij de ogen die door de vacht kijken; Run Away ("Enables a sure getaway.") bij gevechten ontlopen.
 - Voorstellen Pokédex (keuze open):
   - Cuyby A: "Cuyby roam freely through towns, for\nthey are peaceful by nature. Few trainers\nhave the heart to battle one once it\nlooks up at them."
@@ -6161,7 +6161,14 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1361] - Curiqui: lv 1-moves (voorstel)
 - Jordi: "Of lvl 1 moves bedoel ik, lvl 0 is bij evolutie toch? alleen herbal gift". Bij de evolutie alleen Herbal Gift; Magical Leaf 38, Leech Seed 41, Ingrain 48 terug. Voorstel lv 1: Moonlight, Aromatherapy, Jungle Healing, Lunar Blessing, Helping Hand, Trick.
 
-### [v.0.0.1362] - Nocticue-lijn: learnsets en Herbal Gift in de ROM
+### [v.0.0.1362] - Bandolingo-lijn: learnset ronde 2
+- Jordi: "allemaal goed, maar het zijn hele korte learnsets". Ronde 2 houdt alles op hetzelfde level en vult aan (Bandolingo 21, Coathief 33, Vigiloot 46 moves) in `docs/concept/POKEMON.md`; nog niet in de ROM.
+
+### [v.0.0.1363] - Zes fysieke Cosmic-moves in de code
+- Jordi koos sterk "Re-Entry is vet, Moonfall ook en Supernova" en midden "Barycenter, Liftoff en Gravity Assist"; Cosmic sterk tegen snelle Pokémon "via de moves" (geen typeregel).
+- Re-entry (120/100, contact, 1/3 terugslag, 10% brandwond, ontdooit, PP 15), Moonfall (100/85, hoge crit, PP 5), Supernova (130/100, contact, eigen Def/Sp. Def −1, PP 5), Gravity Assist (80/100, contact, schade met de Speed van het doelwit (incl. stages) i.p.v. eigen Atk; nieuw `EFFECT_GRAVITY_ASSIST`, PP 10), Barycenter (70/100, contact, ruilt Speed na een treffer; nieuw `MOVE_EFFECT_SPEED_SWAP`, PP 10), Liftoff (75/100, contact, doelwit zweeft 3 beurten zoals Telekinesis; nieuw `MOVE_EFFECT_TELEKINESIS`, PP 15). Tests `cosmic_moves_4.c` (13, allemaal geslaagd). Animaties voorlopig hergebruikt; eigen animaties volgen.
+
+### [v.0.0.1364] - Nocticue-lijn: learnsets en Herbal Gift in de ROM
 - Jordi: "Goed, in de ROM". Learnsets van Nocticue, Moonkey en Curiqui (ronde 3 + lv 1-moves van Curiqui) in `fu_data.json` en de ROM; evolutiemoves op lv 0 (Moonkey Moonlight, Curiqui Herbal Gift).
 - **Herbal Gift** (`MOVE_HERBAL_GIFT`, `EFFECT_HERBAL_GIFT`): Grass, status, 10 PP, doelwit gebruiker of partner; heelt 1/2 en geneest de status; faalt bij volle HP zonder status; healing move (Triage +3). AI gebruikt hem bij lage HP of een status. Animatie voorlopig Jungle Healing. Test: `test/battle/grounded/herbal_gift.c` (5/5).
 - `make -j4` en `make battlesim` bouwen. Vrij: ±15,0 MB.

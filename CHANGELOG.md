@@ -5973,3 +5973,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - **Crimson Moon** (Lunacrim; Cosmic, special 90/100, PP 10): heelt 50% van de schade, ×1,5 's nachts. Animatie: bloedrode maan, rode stralen, rood licht terug naar de gebruiker.
 - **Hero Dive** (Ledinaut; fysiek 100/100, PP 10, contact): +1 priority als het doelwit onder 1/3 HP zit. Type voorlopig Cosmic (vraag aan Jordi). Animatie: omhoog uit beeld, ster in de lucht, duik met lichtspoor en gouden vuist.
 - Tests `test/battle/grounded/cosmic_moves_3.c`.
+
+### [v.0.0.1329] - Hero Dive Cosmic, animatie ronde 2
+- Jordi: "hero dive cosmic, de animatie mag veel vetter". Type Cosmic bevestigd. Nieuwe animatie (±3,5 s): opladen met gouden ringen, lancering uit beeld, ruimte-achtergrond met razende sterren, lock-on-ster en ring om het doelwit, duik als gouden komeet met vlammende staart, impactframe (zwart veld, wit doelwit), grote flits, explosies, schokgolven en spattende sterren, salto terug. De gouden vuist is eruit (werd een bruin blok in goud).

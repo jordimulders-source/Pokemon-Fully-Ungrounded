@@ -6362,13 +6362,13 @@ static const u16 sFrigibaxEggMoveLearnset[] = {
 
 // FU_SOORTEN_BEGIN
 #if P_FU_SOORTEN
-static const u16 sPalpacaEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sPalpacaEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sLlamaulerEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sLlamaulerEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sCholuchaEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sCholuchaEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sBandolingoEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)

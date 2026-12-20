@@ -6093,3 +6093,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Pickpocket, stats goed, bandolingo B, coathief A, Vigiloot B. Coathief Bandit, de rest goed".
 - In `fu_data.json` en de ROM (generator opnieuw gedraaid): ability Pickpocket voor de hele lijn; stats Bandolingo 45/60/45/35/40/85, Coathief 65/90/60/40/55/95, Vigiloot 80/120/70/45/85/125 (HP/Atk/Def/SpA/SpD/Spe); categorieën Scavenger, Bandit, Vigilante; Pokédex Bandolingo B, Coathief A, Vigiloot B (teksten in v0.0.1341). Vastgelegd in `POKEMON.md`.
 - Nog voorlopig: geslacht, moves, lengte/gewicht.
+
+### [v.0.0.1348] - Bandolingo-lijn: voorstellen tweede ability en signature Vigiloot
+- Jordi: "2 abilities moeten, vigiloot moet een signature move krijgen".
+- Tweede ability (voorstel): A Tough Claws (de klauwen), B Unburden (snelheid na itemverlies), C Super Luck ("berekenend").
+- Signature Vigiloot (voorstel, namen vrij in de repo): A **Smash and Grab** (Dark, 70, contact: steelt het item en wisselt daarna, het oude idee "graaien en wegwezen"); B **Share the Loot** (Dark, 80, contact: steelt het item; de gewonde partner met de laagste HP herstelt 1/4); C **Night Heist** (Dark, 80, contact: kritiek gegarandeerd in de eerste beurt dat Vigiloot in het veld staat: "als je ze ziet is het vaak al te laat").

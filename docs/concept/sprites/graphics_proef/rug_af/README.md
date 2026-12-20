@@ -15,4 +15,5 @@ Eén map met alle goedgekeurde ruggen: `<stam>.png` (bestandsstam = front in NAM
 - **20 dec:** Shuppetto 46, Dundragoon 43, Alphyena 43, Bibuilder 42 rijen (`KNIP`). Totaal 87.
 - **20 dec, nacht:** Abra (regional), Batango, Ledinaut, Salticonda, Silicobra (regional), Solclipse, Stellet ("niet perfect, maar goed genoeg"), ongeknipt. Totaal 94.
 - **20 dec, nacht (2):** Kadabra (regional), Alakazam (regional), Hauntflare, ongeknipt. Totaal 97.
+- **20 dec:** Lunacrim 36, Dustly 41 rijen (`KNIP`). Totaal 99.
 - Nog niet in de ROM.

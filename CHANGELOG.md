@@ -5848,3 +5848,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Af en omgezet (ongeknipt): Kadabra (regional), Alakazam (regional), Hauntflare.
 - Dustly ("Ongeveer 30% van de onderkant afknippen, anders klopt ie niet"): varianten 38/41/44 rijen (±35/30/25% eraf) in de werkbank.
 - Stand werkbank: 36 soorten nog nooit geprobeerd (o.a. alle legendaries), 4 bezig (Hitmongroove, Volugo, Lunacrim, Dustly).
+
+### [v.0.0.1301] - Ruggen: 99 af
+- Lunacrim 36 en Dustly 41 rijen geknipt (Jordi: "lunacrim 36, dustly 41"); in de werkbank op af.

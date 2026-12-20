@@ -6318,3 +6318,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1398] - Bandolingo-lijn goedgekeurd
 - Jordi over de technische waarden, egg moves en TM's: "yes". De lijn is af.
+
+### [v.0.0.1399] - Zapacha: categorie, Pokédex en abilities
+- Jordi: "Static, dex A, Static/Electric Surge". Categorie Static, Pokédex A, abilities Static / Electric Surge in de ROM en de battle sim (`fu_data.json`).

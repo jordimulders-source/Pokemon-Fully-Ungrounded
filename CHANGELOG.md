@@ -6131,3 +6131,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Share the Loot prima, maar is dat niet wat dubbelop met Pickpocket?" → nieuwe versie: "Share the Loot zo, met healen van de bank".
 - `MOVE_SHARE_THE_LOOT` / `EFFECT_SHARE_THE_LOOT`: Dark, 80 power, 100%, 15 PP, fysiek, contact. Slaat het item van het doelwit weg (zelfde regels als Knock Off, ook Sticky Hold; zonder de ×1,5); Vigiloot houdt het niet. Daarna herstelt de Pokémon met de laagste HP-verhouding uit het eigen team 1/4 van zijn max. HP, ook als die op de bank zit ("X got a share of the loot!"). Geen item weggeslagen = geen heal; niemand gewond = alleen het wegslaan. Animatie: Knock Off (+ Wish-heal bij een actieve Pokémon).
 - Tests in `test/battle/move_effect/share_the_loot.c` (3/3 geslaagd). Game en battle sim bouwen. Nog niet in de learnset van Vigiloot (learnsets in overleg).
+
+### [v.0.0.1356] - Nocticue-lijn: learnset ronde 3
+- Jordi: "Waarom leert alleen Nocticue psychic? Zorg dat dit consistenter is. Calm Mind, Stored Power goed. Curiqui leert ook opeens moves niet meer die moonkey wel leert. Grassy Terrainn ook erbij, verder niks weg".
+- Ronde 3 in `docs/concept/POKEMON.md`: elke move van een eerdere fase op hetzelfde level in de volgende fase; Moonkey en Curiqui voegen alleen toe. Niets weggehaald.

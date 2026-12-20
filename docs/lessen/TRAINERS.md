@@ -55,4 +55,5 @@ Lees vóór werk aan trainers, flags/vars, levelcurve of balans. Opgesplitst uit
 - **Beschrijving van een nieuwe TM/move-item** (`.description` in `src/data/items.h`): het tasvak is smal, dus 3 regels van max. ±17 tekens (zoals U-turn: "Attacks, then / swaps places with / a party Pokémon.").
 - Eigen tests staan in `test/battle/grounded/`.
 - **Learnsets (Jordi, 20 dec: "het lijkt willekeurig, niet helemaal goed gericht op de lore en om een passende build te maken"):** bouw een learnset vanuit de lore per fase (wat het dier doet) en 2–3 bruikbare builds van de eindvorm; elke move moet in de lore passen (Curiqui genereert planten, dus geen Giga Drain), en neem de voor de hand liggende moves van het type/thema mee (maan → Moonblast, Moonlight; healer → Recover).
+- **Learnsets van een lijn consistent (Jordi, 20 dec):** een move van een eerdere fase zit in de volgende fase op hetzelfde level; latere fasen voegen alleen toe.
 

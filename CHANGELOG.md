@@ -6019,3 +6019,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Orbiwatch (Jordi: "hoofdvorm zit verkeerd om, het hoge stuk zou juist aan onze kant moeten zitten, de voelsprieten zitten lager op het hoofd"): prompt zegt nu dat het hoge deel van de capsule (de achterkant) aan onze kant zit en lager wordt naar de verre kant, en dat de voelsprieten lager op de capsule zitten, niet op het hoogste punt.
 - Pyrowyrm (Jordi: "De staart is niet meer verbonden"): prompt volgt het lijf als één doorlopend geheel van kop tot raket; de staart loopt zonder gat of knoop over in de raket.
 - Live alleen deze twee prompts in de werkbank aangepast (de live prompts van een andere sessie, met "or top" in de AVOID-regel, blijven staan; die staan nog niet in de repo).
+
+### [v.0.0.1337] - 19 nieuwe ruggen omgezet, knippen gekozen
+- Nieuwe Gemini-ruggen (Jordi: "ik heb alles wat Gemini me liet maken tot mijn daglimiet gehit was toegevoegd") omgezet met `bouw.py`: Kunturay, Swablu (regional), Altaria (regional), Bibuilder, Blobble, Buzzquito, Dustly, Gnometrotter (Grass), Gnometrotter (Rock), Lunacrim, Oricorio (cumbia), Picaraio, Pitaleap, Pupoodle, Shuppetto, Skinguin, Solclipse, Sputnot, Yetitowel. Oude beelden in `rug_af/gemini/oud/` en `nat/oud/`.
+- Onderkant geknipt (Jordi: "alle drie de meest linkse geknipte versies zijn goed"): Yakuray 56, Hitmonlee (regional) 54, Cosmodome 36 (`KNIP`).
+- Gevechtsvellen: `rug_af/gevecht/nieuw_gevecht.png` (oud | nieuw) en `knip_gekozen.png`. Nog een klein randje links (zoals in het Gemini-beeld): Bibuilder, Yetitowel, Gnometrotter (Rock), Swablu (regional), Shuppetto.
+- Nog open in de werkbank: Alphyena, Gengas, Hitmonchan (regional), Kudoro, Ledinaut, Mainglass, Mamallpa, Regiaqua, Regicosmo, Wagogogon, Orbiwatch, Pyrowyrm.
+- `meet.py` en `fu_soorten.py` opnieuw gedraaid; game en battle sim bouwen.

@@ -48,6 +48,18 @@ def glitch_s(m):  # Missingraph.-lijn: kapotte poot (pixels om, rijen verschoven
     return g
 
 
+from tekens import TEKEN  # noqa: E402
+
+
+def teken(stam):
+    """Eigen spoor (tekens.py) voor soorten zonder poten; verticaal gecentreerd."""
+    rijen = TEKEN[stam][1]
+    g = leeg(); y0 = (16 - len(rijen)) // 2
+    for i, r in enumerate(rijen):
+        g[y0 + i] = [1 if c == '#' else 0 for c in r]
+    return g
+
+
 VORMEN = {v: (lambda m, v=v: sjabloon(v, m)) for v, _ in T}
 VORMEN['glitch'] = glitch_s
 from vormen import VORM  # noqa: E402
@@ -72,7 +84,10 @@ def main(S=4, C=8):
     for k, (naam, pad) in enumerate(rij):
         stam = os.path.splitext(os.path.basename(pad))[0]
         vorm, maat = VORM[stam]
-        g = leeg() if vorm == 'geen' else VORMEN[vorm](maat)
+        if vorm == 'geen':
+            g = teken(stam)
+        else:
+            g = VORMEN[vorm](maat)
         beeld(g).save(H + 'af/%s.png' % stam)
         x, y = 5 + (k % C) * cw, 5 + (k // C) * ch
         sp = Image.open(SPR + pad).crop((0, 0, 64, 64)).convert('RGBA')

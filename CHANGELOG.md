@@ -5892,3 +5892,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1310] - Voetafdrukken voor alle soorten
 - Jordi: "maak maar footprints voor iederen". Alle 137 afdrukken gemaakt (`graphics_proef/voetafdruk/af/`), in Gen 3-stijl met handgetekende sjablonen per vorm en maat; soorten zonder poten krijgen, zoals in Gen 3, geen afdruk. Overzicht `vel.png`, vergelijking met bestaande afdrukken `vergelijk.png`. Nog niet in de ROM.
+
+### [v.0.0.1311] - Eigen sporen voor soorten zonder poten
+- Jordi: "eigen sporen, maar zoals pokemon dat zelf ook doet, bijv de schroef bij magnemite etc". De 42 soorten zonder poten krijgen een teken van een eigen kenmerk (o.a. Hexpress rails, Scrapstack wiel, Orbiwatch zonnepaneel, Krassault zuignappen, DJ Rotom muzieknoot, Lunacrim sikkel), met de hand in `graphics_proef/voetafdruk/tekens.py`; vel `sporen.png`. Nu hebben alle 137 soorten een afdruk.

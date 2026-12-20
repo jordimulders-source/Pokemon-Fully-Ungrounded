@@ -2411,6 +2411,12 @@ extern const u16 gBattleAnimSpritePal_MoaiStatue[];
 extern const u16 gBattleAnimSpritePal_FuCosmic[];
 extern const u32 gBattleAnimSpriteGfx_SpaceJunk[]; // FU
 extern const u16 gBattleAnimSpritePal_SpaceJunk[]; // FU
+extern const u32 gBattleAnimSpriteGfx_FuReticle[]; // FU
+extern const u16 gBattleAnimSpritePal_FuReticle[];
+extern const u32 gBattleAnimSpriteGfx_FuDockModule[]; // FU
+extern const u16 gBattleAnimSpritePal_FuDockModule[];
+extern const u32 gBattleAnimSpriteGfx_FuAccretionDisk[]; // FU
+extern const u16 gBattleAnimSpritePal_FuAccretionDisk[];
 extern const u32 gBattleAnimSpriteGfx_GreenSpike[];
 extern const u32 gBattleAnimSpriteGfx_Pokeblock[];
 extern const u32 gBattleAnimSpriteGfx_WhiteFeather[];

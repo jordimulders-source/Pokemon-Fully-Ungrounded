@@ -28837,6 +28837,7 @@ gBattleAnimGeneral_TurnTrap::
 	jumpargeq 0, TRAP_ANIM_MUMMYS_CURSE, Status_MummysCurse
 	jumpargeq 0, TRAP_ANIM_STEEL_TRAP, Status_SteelTrap
 	jumpargeq 0, TRAP_ANIM_HYPHAL_SNARE, Status_HyphalSnare
+	jumpargeq 0, TRAP_ANIM_EVENT_HORIZON, gBattleAnimStatus_FuEventHorizon @ FU: animatie in battle_anim_scripts_fu_c.s
 	goto Status_BindWrap
 Status_BindWrap:
 	loopsewithpan SE_M_SCRATCH, SOUND_PAN_TARGET, 6, 2

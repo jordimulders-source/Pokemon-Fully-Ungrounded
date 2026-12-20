@@ -5904,3 +5904,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1314] - Uitgangspunten stats, abilities en movepools
 - Jordi's antwoorden op de vragen vóór het ontwerpen van stats/abilities/moves vastgelegd in `TODO.md` ("Soorten in de game zetten"): nut voor de hele game (eerder pieken mag, maar meenemen naar de League moet kunnen, zoals Emolga in Gen 5), machtsniveau per soort, eerst de nieuwe soorten, voorlopig geen hidden abilities, movepools zoals de Hoenn-soorten in Ungrounded, TM-compat op de Ungrounded-TM-lijst, Cosmic-moves eerst.
+
+### [v.0.0.1315] - Eerste nieuwe Cosmic-moves gekozen
+- Jordi keurt Stardust (special 40, kans op accuracy −1) en Shooting Star (fysiek 40, +1 priority) goed; vastgelegd in `docs/concept/COSMIC.md`. Nog niet in de code.

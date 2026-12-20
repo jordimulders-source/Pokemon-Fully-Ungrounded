@@ -74,3 +74,8 @@ Matchups en het besluit om het type te maken staan in `CONCEPT.md` (Nieuw type: 
 - **Fairy-nerf (Jordi, 4 dec):** "Heb ik nog niks over besloten, komt misschien wel helemaal niet." De typetabel van de andere types blijft zoals hij is.
 - **Buffs (Jordi, 4 dec):** "Buffs komen pas veel later aan bod" (o.a. Minior).
 - **8 dec (Jordi):** "Minior buff haal maar weg uit de to do lijst, evenals fairy nerf". Beide staan niet meer in `TODO.md` en `STAPPENPLAN.md`.
+
+## Nieuwe Cosmic-moves (20 dec)
+- **Goedgekeurd (Jordi: "Stardust en shooting star sws goed"):** Stardust (special, 40/100, 30% kans dat de accuracy van het doelwit 1 trap daalt) en Shooting Star (fysiek, 40/100, +1 priority).
+- Jordi: "kom met nog meer vette ideeën gebaseerd op ruimte verschijnselen. Daarnaast wil ik de sputnot lijn 2 signature moves geven, soort satellite shot sws. En de Singulord lijn ook iets". Voorstellen in de chat van 20 dec; keuzes volgen.
+- Let op: **Eclipse** bestaat al als eigen move uit Ungrounded (Psychic 80, Rock of Psychic afhankelijk van Atk/SpA); het oude idee "Eclipse" (status) heeft dus een andere naam nodig.

@@ -6260,3 +6260,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1385] - Supernova, Gravity Assist en Liftoff ronde 2
 - Alle drie opnieuw zonder dat de Pokémon-sprites bewegen (alleen de korte schud van het doelwit). Supernova: rode zon achter de gebruiker, instorting tot een kern die als witte bol naar het doelwit schiet en ontploft, gebruiker grauw van uitputting. Gravity Assist: een komeet (de vaart van de gebruiker) slingert twee keer om het doelwit en knalt erop. Liftoff: lanceerring, ontsteking met lanceerrook en een lichtstraal omhoog, daarna schuift de ruimte naar beneden zodat het doelwit lijkt op te stijgen en zwevend blijft hangen.
 - Alle drie ronde 2 goedgekeurd (Jordi, 20 dec: "allemaal prima").
+
+### [v.0.0.1386] - Cuyby-lijn: egg moves en TM-compatibiliteit
+- Jordi: "fix maar vast". Voorstel van Claude, meteen in de ROM (aanpasbaar):
+  - Egg moves: Present, Teatime, Copycat, Endure, Sweet Scent, Cotton Spore.
+  - TM/HM's (Cuyby en Cuychu): Toxic, Hidden Power, Sunny Day, Rain Dance, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Hyper Beam, Bullet Seed, Earthquake, Thunder Wave, Light Screen, Reflect, Baton Pass, U-turn, Play Rough, Fake Out, Cut, Strength, Rock Smash. Geen Dig (cavia's graven nauwelijks).
+- `make -j8` en `make battlesim -j8` bouwen.

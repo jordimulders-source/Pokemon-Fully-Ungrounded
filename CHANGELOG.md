@@ -5910,3 +5910,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1316] - Eclipse wordt Cosmic
 - Jordi: "Eclipse wordt ook cosmic", keuze A: Eclipse (Solrock/Lunatone) is nu Rock/fysiek als Atk hoger is, anders **Cosmic**/special (was Psychic); ×1,5 op het eigen moment van de dag blijft. Beschrijving en test bijgewerkt.
+
+### [v.0.0.1317] - 11 nieuwe Cosmic-moves in de code
+- Stardust (sp 40, 30% acc −1, PP 30), Shooting Star (fys 40, +1 priority, PP 30), Wormhole (sp 70, wisselt, PP 20), Solar Flare (Scald als Cosmic, PP 15), Space Junk (eigen hazard naast Stealth Rock, schade naar Cosmic-effectiviteit, PP 20), Pulsar (sp 20 ×2–5, PP 20), Gamma Burst (sp 150/90, opladen, PP 5), Orbit (fys 50, Speed +1, PP 20); signatures Orbital Strike (Sputnot-lijn, sp 90, raakt altijd, ook in Fly/Dig/Dive, PP 10), Docking (Sputnot-lijn, heelt 50% + Def +1, PP 10), Event Horizon (Singulord-lijn, sp 90, doelwit kan niet wisselen zolang de gebruiker staat en verliest 1/8 per beurt, PP 10).
+- Nieuwe effecten `EFFECT_SPACE_JUNK`, `EFFECT_ORBITAL_STRIKE`, `EFFECT_DOCKING`, `EFFECT_EVENT_HORIZON`; AI kent Space Junk (als Stealth Rock) en Docking (als heal). Tests: `test/battle/grounded/cosmic_moves_2.c` (37, allemaal geslaagd).
+- Animaties voorlopig hergebruikt (Swift, Meteor Mash, Rapid Spin, Signal Beam, Hyperspace Hole, Flamethrower, Hyper Beam, Stealth Rock, Draco Meteor, Shift Gear, Dark Void) in `data/battle_anim_scripts_fu_a/b/c.s`; eigen animaties volgen.
+- Keuzes van de agent (open): Docking faalt helemaal onder Heal Block (ook de Def +1); Magic Guard voorkomt de 1/8 van Event Horizon; een Ghost onder Event Horizon kan wisselen maar krijgt de 1/8 wel als hij blijft.

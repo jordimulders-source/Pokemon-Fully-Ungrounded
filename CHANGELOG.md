@@ -6121,3 +6121,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1354] - Nocticue-lijn: learnset ronde 1 en signature-voorstellen Curiqui
 - Concept learnset en drie voorstellen voor de signature van Curiqui (Herbal Gift, Vine Swing, Wild Growth) in `docs/concept/POKEMON.md`; nog niets gekozen.
 - Opgemerkt: Triage geeft in deze code alleen moves met `healingMove` +3 prioriteit (Heal Pulse wel; Absorb, Giga Drain, Pollen Puff niet).
+
+### [v.0.0.1355] - Nocticue-lijn: Herbal Gift gekozen, learnset ronde 2
+- Signature Curiqui: Herbal Gift (Jordi: "Herbal Gift akkoor"); Grass, status, doelwit of gebruiker heelt 50% en wordt van zijn status genezen. Nog in de code te bouwen.
+- Ronde 1 afgekeurd (feedback letterlijk in `POKEMON.md`). Ronde 2 in `POKEMON.md`: Nocticue staren en licht helen, Moonkey nacht/maan (Stardust, Dazzling Gleam, Moonblast, Cosmic Power, Recover), Curiqui alleen Grass-moves waarbij planten ontstaan; met drie builds.
+- Les in `docs/lessen/TRAINERS.md`: learnsets vanuit lore en builds.

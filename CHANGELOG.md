@@ -6045,3 +6045,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - In `fu_data.json` en de ROM (generator opnieuw gedraaid): stats Palpaca 60/70/58/25/52/45, Llamauler 80/95/75/30/70/55, Cholucha 100/125/95/35/90/80; geslacht van de hele lijn 87,5% vrouwelijk (Jordi: "we doen het wel omdraaien"); Llamauler entry B + categorie Grappler, Cholucha entry A + categorie Luchadora.
 - Besloten: Jab = de oude versie (volgende punch-move dubbele power); nog in de code te bouwen. Ability: één voor de hele lijn, Stamina in beeld. Vastgelegd in `POKEMON.md`.
 - `make -j4` en `make battlesim` bouwen. Vrij: ±15,0 MB.
+
+### [v.0.0.1341] - Palpaca-lijn: Jab, Showstopper, Flying Press
+- Besloten (Jordi): Jab wordt de eerste eigen Fighting-move van Palpaca ("Doe maar Jab maar geen 40 power"), Showstopper wordt de signature van Cholucha, Flying Press komt in de learnset, Rock Head "goed icm submission". In `POKEMON.md`. Learnset ronde 2 voorgelegd (meer status-moves, Counter voor de hele lijn, alle grappling-moves).

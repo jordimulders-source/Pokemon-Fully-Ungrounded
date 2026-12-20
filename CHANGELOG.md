@@ -6293,6 +6293,15 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1393] - Ruggen: Dragonite uit alle open prompts
 - Jordi: "dragonite heeft die geen referentie van, dus dat moet eruit". "framed like Dragonite's back sprite" uit alle 35 open rugprompts gehaald (werkbank, pakketten, `nieuwe_kader.py`); les in `GEMINI.md` aangepast.
 
-### [v.0.0.1394] - Zapacha: lore en voorstellen
+### [v.0.0.1394] - Herbal Gift: animatie ronde 2 gekozen
+- Jordi: "Ronde 2". De animatie van 2,9 s blijft in de ROM.
+
+### [v.0.0.1395] - Kiskiddo-lijn: stats, Magic Guard en Crown Flare
+- Jordi: "Stats goed, Magic Guard en crown flare". Stats Kiskiddo 45/60/40/35/35/70, Princadee 70/90/65/90/65/105, Sunperor 95/80/90/125/105/75; Sunperor Drought/Magic Guard (`fu_data.json`, ROM).
+- Nieuwe move **Crown Flare** (`MOVE_CROWN_FLARE`, signature Sunperor): Fire, special, 80 power, 100 acc, 10 PP, verhoogt altijd de Sp. Atk van de gebruiker. Animatie tijdelijk die van Fiery Dance.
+- Princadee leert Crown Flare op lv 45 (rest van de learnset nog `// VOORLOPIG`) en evolueert in Sunperor zodra hij hem kent (`IF_KNOWS_MOVE`, zoals Yanmega). `fu_soorten.py` kent nu een vierde veld in `evolutions` (voorwaarde).
+- Tests `test/battle/grounded/fu_crown_flare.c` (4/4): waarden, Sp. Atk +1, evolutie Princadee alleen met Crown Flare, Kiskiddo op lv 18.
+
+### [v.0.0.1396] - Zapacha: lore en voorstellen
 - Lore van Jordi letterlijk in `POKEMON.md` (nieuwe sectie Zapacha).
 - Voorstellen voor categorie, Pokédex en abilities erbij; nog niet in de ROM (wacht op Jordi's keuze).

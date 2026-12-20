@@ -6211,3 +6211,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1371] - Lore Kiskiddo-lijn
 - Jordi's lore voor Kiskiddo, Princadee en Sunperor letterlijk in `docs/concept/POKEMON.md` (Koningstiran-lijn). Pokédex-entries en categorieën liggen als voorstel A/B bij Jordi.
+
+### [v.0.0.1372] - Kiskiddo-lijn: Pokédex en categorieën
+- Jordi: "Kiskiddo B messenger, Princadee A, Sunperor B sun king". Categorieën Messenger, Crown Prince en Sun King met de gekozen entries in `fu_data.json` en de ROM (`fu_soorten.py`); tekst ook in `docs/concept/POKEMON.md`.

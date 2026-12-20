@@ -308,6 +308,7 @@ bool32 ShouldRecordStatusMove(enum Move move)
         // defoggables / screens and hazards
         case EFFECT_LIGHT_SCREEN:
         case EFFECT_REFLECT:
+        case EFFECT_TOTALITY: // FU
         case EFFECT_SPIKES:
         case EFFECT_STEALTH_ROCK:
         case EFFECT_SPACE_JUNK: // FU
@@ -4064,6 +4065,16 @@ bool32 ShouldSetScreen(enum BattlerId battlerAtk, enum BattlerId battlerDef, enu
         if (HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_PHYSICAL)
             && !(gSideStatuses[atkSide] & (SIDE_STATUS_REFLECT | SIDE_STATUS_AURORA_VEIL)))
             return TRUE;
+        break;
+    case EFFECT_TOTALITY: // FU: alleen als de tegenstander nu een supereffectieve move heeft
+        if (!(gSideStatuses[atkSide] & SIDE_STATUS_TOTALITY))
+        {
+            for (u32 i = 0; i < MAX_MON_MOVES; i++)
+            {
+                if (gAiLogicData->effectiveness[battlerDef][battlerAtk][i] >= UQ_4_12(2.0))
+                    return TRUE;
+            }
+        }
         break;
     case EFFECT_LIGHT_SCREEN:
         // Use only if the player has a special move and AI doesn't already have Light Screen itself active.

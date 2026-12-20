@@ -26111,4 +26111,74 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_EventHorizon,
     },
+    [MOVE_TOTALITY] = // FU: signature Solclipse (Jordi, 20 dec)
+    {
+        .name = COMPOUND_STRING("Totality"),
+        .description = COMPOUND_STRING(
+            "For 5 turns, super-effective\n"
+            "hits on your side are neutral."),
+        .effect = EFFECT_TOTALITY,
+        .power = 0,
+        .type = TYPE_COSMIC,
+        .accuracy = 0,
+        .pp = 10,
+        .target = TARGET_USER,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .zMove = { .effect = Z_EFFECT_SPDEF_UP_1 },
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .snatchAffected = TRUE,
+        .contestEffect = CONTEST_EFFECT_AVOID_STARTLE_ONCE,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Totality,
+    },
+    [MOVE_CRIMSON_MOON] = // FU: signature Lunacrim (Jordi, 20 dec)
+    {
+        .name = COMPOUND_STRING("Crimson Moon"),
+        .description = COMPOUND_STRING(
+            "Drains half the damage dealt.\n"
+            "Stronger at night."),
+        .effect = EFFECT_CRIMSON_MOON,
+        .power = 90,
+        .type = TYPE_COSMIC,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .healingMove = B_HEAL_BLOCKING >= GEN_6,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_ABSORB,
+            .argument.absorbPercentage = 50,
+        }),
+        .contestEffect = CONTEST_EFFECT_APPEAL_AS_GOOD_AS_PREV_ONE,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_CrimsonMoon,
+    },
+    [MOVE_HERO_DIVE] = // FU: signature Ledinaut (Jordi, 20 dec; type Cosmic voorlopig)
+    {
+        .name = COMPOUND_STRING("Hero Dive"),
+        .description = COMPOUND_STRING(
+            "A heroic dive. Goes first if\n"
+            "the foe is below 1/3 HP."),
+        .effect = EFFECT_HERO_DIVE,
+        .power = 100,
+        .type = TYPE_COSMIC,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .contestEffect = CONTEST_EFFECT_NEXT_APPEAL_EARLIER,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_HeroDive,
+    },
 };

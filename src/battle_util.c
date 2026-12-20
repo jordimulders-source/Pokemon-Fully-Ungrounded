@@ -5666,6 +5666,16 @@ bool32 IsJoustTargetFaster(enum BattlerId battlerAtk, enum BattlerId battlerDef)
          > GetBattlerTotalSpeedStat(battlerAtk, GetBattlerAbility(battlerAtk), GetBattlerHoldEffect(battlerAtk));
 }
 
+// FU: Hero Dive (Ledinaut). Zit het doelwit onder 1/3 van zijn max HP?
+bool32 IsHeroDiveTargetLow(enum BattlerId battlerAtk, enum BattlerId battlerDef)
+{
+    if (battlerDef >= gBattlersCount || battlerDef == battlerAtk || IsBattlerAlly(battlerAtk, battlerDef))
+        battlerDef = GetOppositeBattler(battlerAtk);
+    if (!IsBattlerAlive(battlerDef))
+        return FALSE;
+    return gBattleMons[battlerDef].hp * 3 < gBattleMons[battlerDef].maxHP;
+}
+
 bool32 CanBeConfused(enum BattlerId battlerAtk, enum BattlerId effectBattler)
 {
     enum Ability effectAbility = GetBattlerAbility(effectBattler);
@@ -6473,6 +6483,10 @@ static inline u32 CalcMoveBasePower(struct DamageContext *ctx)
         break;
     case EFFECT_ECLIPSE: // Project Grounded: Solrock overdag, Lunatone 's nachts
         if (IsEclipseTimeBoosted(GetCategoryBasedOnStats(battlerAtk) == DAMAGE_CATEGORY_PHYSICAL, GetTimeOfDay()))
+            basePower = basePower * 3 / 2;
+        break;
+    case EFFECT_CRIMSON_MOON: // FU: Lunacrim, 's nachts x1,5 (de maankant van Eclipse)
+        if (IsEclipseTimeBoosted(FALSE, GetTimeOfDay()))
             basePower = basePower * 3 / 2;
         break;
     case EFFECT_TIPSY_WALTZ: // Project Grounded: Spinda danst beter met een stuk in zijn kraag
@@ -8832,6 +8846,24 @@ uq4_12_t CalcTypeEffectivenessMultiplier(struct DamageContext *ctx)
             ctx->moveType = GetMoveArgType(ctx->move);
             modifier = CalcTypeEffectivenessMultiplierInternal(ctx, modifier);
             ctx->moveType = primaryType;
+        }
+    }
+
+    // FU: Totality (Solclipse). Supereffectieve treffers van de tegenstander op deze kant tellen als neutraal;
+    // Infiltrator gaat er doorheen en Brick Break/Psychic Fangs/Raging Bull breken het eerst, zoals bij Reflect.
+    if (modifier > UQ_4_12(1.0)
+     && (gSideStatuses[GetBattlerSide(ctx->battlerDef)] & SIDE_STATUS_TOTALITY)
+     && !IsBattlerAlly(ctx->battlerAtk, ctx->battlerDef)
+     && !MoveHasAdditionalEffect(ctx->move, MOVE_EFFECT_BREAK_SCREEN))
+    {
+        if (ctx->abilities[ctx->battlerAtk] == ABILITY_INFILTRATOR)
+        {
+            if (ctx->updateFlags)
+                RecordAbilityBattle(ctx->battlerAtk, ctx->abilities[ctx->battlerAtk]);
+        }
+        else
+        {
+            modifier = UQ_4_12(1.0);
         }
     }
 

@@ -1444,6 +1444,7 @@ const struct BattleAnimation gBattleAnimTable[ANIM_TAG_COUNT] =
     BATTLE_ANIMATION(ANIM_TAG_FU_RETICLE, gBattleAnimSpriteGfx_FuReticle, 0x0200, gBattleAnimSpritePal_FuReticle), // FU: Orbital Strike
     BATTLE_ANIMATION(ANIM_TAG_FU_DOCK_MODULE, gBattleAnimSpriteGfx_FuDockModule, 0x0100, gBattleAnimSpritePal_FuDockModule), // FU: Docking
     BATTLE_ANIMATION(ANIM_TAG_FU_ACCRETION_DISK, gBattleAnimSpriteGfx_FuAccretionDisk, 0x0800, gBattleAnimSpritePal_FuAccretionDisk), // FU: Event Horizon
+    BATTLE_ANIMATION(ANIM_TAG_FU_ECLIPSE, gBattleAnimSpriteGfx_FuEclipse, 0x2000, gBattleAnimSpritePal_FuEclipse), // FU: Totality
 };
 
 const struct BattleAnimBackground gBattleAnimBackgroundTable[] =

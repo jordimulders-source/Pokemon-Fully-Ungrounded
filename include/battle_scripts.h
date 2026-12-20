@@ -192,6 +192,8 @@ extern const u8 BattleScript_EffectSpaceJunk[]; // FU
 extern const u8 BattleScript_SpaceJunkDmgOnBattler[]; // FU
 extern const u8 BattleScript_EffectDocking[]; // FU
 extern const u8 BattleScript_EventHorizonTurnDmg[]; // FU
+extern const u8 BattleScript_EffectTotality[]; // FU
+extern const u8 BattleScript_TotalityEnded[]; // FU
 extern const u8 BattleScript_TuskTumbleEffects[]; // Project Grounded
 extern const u8 BattleScript_TuskTumbleSpikes[]; // Project Grounded
 extern const u8 BattleScript_GulpDownBerry[];

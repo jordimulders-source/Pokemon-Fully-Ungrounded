@@ -2772,6 +2772,8 @@ BattleScript_BreakScreensRetLightScreen:
 	jumpifbyte CMP_BITMASK, cMULTISTRING_CHOOSER, B_MSG_BREAK_LIGHT_SCREEN, BattleScript_BreakLightScreen
 BattleScript_BreakScreensRetAuroraVeil:
 	jumpifbyte CMP_BITMASK, cMULTISTRING_CHOOSER, B_MSG_BREAK_AURORA_VEIL, BattleScript_BreakAuroraVeil
+BattleScript_BreakScreensRetTotality:
+	jumpifbyte CMP_BITMASK, cMULTISTRING_CHOOSER, B_MSG_BREAK_TOTALITY, BattleScript_BreakTotality @ FU
 BattleScript_BreakScreensRetFinish:
 	return
 
@@ -2785,6 +2787,10 @@ BattleScript_BreakLightScreen:
 	goto BattleScript_BreakScreensRetAuroraVeil
 BattleScript_BreakAuroraVeil:
 	printstring STRINGID_AURORAVEILWOREOFF
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_BreakScreensRetTotality
+BattleScript_BreakTotality:
+	printstring STRINGID_TOTALITYWOREOFF
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_BreakScreensRetFinish
 
@@ -7268,3 +7274,23 @@ BattleScript_EventHorizonTurnDmg::
 	printstring STRINGID_EVENTHORIZONPULL
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_DoTurnDmg
+
+@ FU: Totality (Solclipse). Side status zoals Reflect: supereffectieve treffers op deze kant tellen als neutraal.
+BattleScript_EffectTotality::
+	attackcanceler
+	callnative BS_SetTotality
+	.4byte BattleScript_ButItFailed
+	attackanimation
+	waitanimation
+	printstring STRINGID_TOTALITYSTART
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MoveEnd
+
+@ FU: Totality loopt af (sBATTLER = een Pokémon van die kant).
+BattleScript_TotalityEnded::
+	saveattacker
+	copybyte gBattlerAttacker, sBATTLER
+	printstring STRINGID_TOTALITYENDED
+	restoreattacker
+	waitmessage B_WAIT_TIME_LONG
+	return

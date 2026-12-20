@@ -1338,10 +1338,13 @@ static void HandleSetEffectBreakScreen(struct BattleCalcValues *cv, struct SetEf
                 gBattleCommunication[MULTISTRING_CHOOSER] |= 1 << 1;
             if (gSideTimers[side].auroraVeilTimer)
                 gBattleCommunication[MULTISTRING_CHOOSER] |= 1 << 2;
+            if (gSideTimers[side].totalityTimer) // FU
+                gBattleCommunication[MULTISTRING_CHOOSER] |= 1 << B_MSG_BREAK_TOTALITY;
 
             gSideTimers[side].reflectTimer = 0;
             gSideTimers[side].lightscreenTimer = 0;
             gSideTimers[side].auroraVeilTimer = 0;
+            gSideTimers[side].totalityTimer = 0; // FU
             gSideStatuses[side] &= ~SIDE_STATUS_SCREEN_ANY;
             gBattleScripting.animTurn = 1;
             gBattleScripting.animTargetsHit = 1;

@@ -247,6 +247,7 @@ bool32 CanBeConfused(enum BattlerId battlerAtk, enum BattlerId effectBattler);
 bool32 IsSafeguardProtected(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Ability abilityAtk);
 u32 GetBattlerAffectionHearts(enum BattlerId battler);
 bool32 IsJoustTargetFaster(enum BattlerId battlerAtk, enum BattlerId battlerDef); // Project Grounded
+bool32 IsHeroDiveTargetLow(enum BattlerId battlerAtk, enum BattlerId battlerDef); // FU
 u32 CountFaintedPartyMons(enum BattlerId battler); // Project Grounded
 bool32 IsBattlerSwitchingThisTurn(enum BattlerId battler); // Project Grounded
 bool32 IsColdShoulderActive(enum BattlerId battler); // Project Grounded

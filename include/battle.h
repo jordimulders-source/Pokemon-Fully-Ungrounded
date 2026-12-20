@@ -164,6 +164,7 @@ struct SideTimer
     u16 auroraVeilTimer;
     u16 tailwindTimer;
     u16 luckyChantTimer;
+    u16 totalityTimer; // FU: Totality (Solclipse)
     // Timers below this point are not swapped by Court Change
     u8 followmeTimer:4;
     u8 followmeTarget:3;

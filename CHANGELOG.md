@@ -6263,3 +6263,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1386] - Details Cosmic-moves bevestigd
 - Docking onder Heal Block, Event Horizon met Magic Guard/Ghost en contact van Shooting Star en Orbit blijven zoals gebouwd (Jordi: "Die keuzes zijn goed zo"); vastgelegd in `COSMIC.md`.
+
+### [v.0.0.1387] - Bandolingo-lijn helemaal compleet
+- Jordi: "maak alles compleet voor de bandolingo lijn" en "en noteer dat dit vanaf nu telkens gebeurt" (regel in `docs/lessen/TRAINERS.md` en de Stand van zaken).
+- Geen `// VOORLOPIG` meer bij Bandolingo, Coathief en Vigiloot: geslacht 87,5% mannelijk, catch rate 45, EXP 62/142/265, EV Speed 1/2/3, Medium Slow, Field, 20 cycli, 0,4 m / 4,5 kg, 0,8 m / 16,0 kg, 1,2 m / 38,0 kg (Pokédex-schaal als bestaande soorten van die lengte).
+- Egg moves: Baby-Doll Eyes, Tickle, Sand Attack, Last Resort, Super Fang, Yawn. 32 TM's/HM's voor de hele lijn (lijst in `POKEMON.md`), o.a. Poison Jab, Iron Head en Play Rough tegen Fairy.
+- Game en battle sim bouwen.

@@ -6249,3 +6249,17 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1382] - Palpaca-lijn: TM-compatibiliteit
 - Jordi: "ja" op de TM-lijst. Palpaca, Llamauler en Cholucha: Drain Punch, Brick Break, Bulk Up, Close Combat, Taunt, Fake Out, Earthquake, Dig, Rock Tomb, Stone Edge, High Horsepower, Poison Jab, Knock Off, Iron Head, Wild Charge, Toxic, Hidden Power, Sunny Day, Rain Dance, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Strength, Rock Smash. Automatisch erbij: Dim Mak (via Drain Punch), Rolling Thunder (Cholucha, via High Jump Kick) en tutor-moves uit de learnset (Body Slam, Counter, Seismic Toss).
 - `fu_data.json` kent nu het veld `tm`; `fu_soorten.py` zet daarmee `all_learnables.json` (level-up + egg moves + TM's). `make -j4` en `make battlesim` bouwen.
+
+### [v.0.0.1383] - Kiskiddo evolueert op level 18
+- Jordi: "je suggestie voor kiskiddo evo was goed". Kiskiddo → Princadee op lv 18 in `fu_data.json` en de ROM.
+
+### [v.0.0.1384] - Cuyby-lijn: learnset in de ROM
+- Jordi: "Zet hem in de ROM". Learnset ronde 2 (Cuyby 20, Cuychu 43 regels: Cotton Guard bij de evolutie op lv 0 en op lv 1) in `fu_data.json` en de ROM. Egg moves nog leeg. Op de vraag over graven: geen Dig ("dan is die prima").
+- `make -j8` en `make battlesim -j8` bouwen.
+
+### [v.0.0.1385] - Supernova, Gravity Assist en Liftoff ronde 2
+- Alle drie opnieuw zonder dat de Pokémon-sprites bewegen (alleen de korte schud van het doelwit). Supernova: rode zon achter de gebruiker, instorting tot een kern die als witte bol naar het doelwit schiet en ontploft, gebruiker grauw van uitputting. Gravity Assist: een komeet (de vaart van de gebruiker) slingert twee keer om het doelwit en knalt erop. Liftoff: lanceerring, ontsteking met lanceerrook en een lichtstraal omhoog, daarna schuift de ruimte naar beneden zodat het doelwit lijkt op te stijgen en zwevend blijft hangen.
+- Alle drie ronde 2 goedgekeurd (Jordi, 20 dec: "allemaal prima").
+
+### [v.0.0.1386] - Details Cosmic-moves bevestigd
+- Docking onder Heal Block, Event Horizon met Magic Guard/Ghost en contact van Shooting Star en Orbit blijven zoals gebouwd (Jordi: "Die keuzes zijn goed zo"); vastgelegd in `COSMIC.md`.

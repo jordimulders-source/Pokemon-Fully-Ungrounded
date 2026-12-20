@@ -103,3 +103,8 @@ Matchups en het besluit om het type te maken staan in `CONCEPT.md` (Nieuw type: 
   - Barycenter: fysiek 70/100, contact; na de treffer ruilen gebruiker en doelwit hun Speed-waarde.
   - Liftoff: fysiek 75/100, contact; het doelwit zweeft 3 beurten (alle moves raken het, Ground-moves missen; Telekinesis bij een treffer).
 - **Cosmic sterk tegen snelle Pokémon (Jordi, 20 dec):** "Kunnen we Cosmic type sterk maken tegen snelle pokemon"; daarna: "via de moves ja, een regel voor het hele type zou compleet inconsistent zijn met alles wat ooit in pokemon is gedaan, het was meer een conclusie dan een suggestie". Het thema zit dus in de moves (Trick Room, Gravity, Gravity Assist, Barycenter, Liftoff), niet in een typeregel.
+
+### Details van de agents bevestigd (Jordi, 20 dec: "Die keuzes zijn goed zo")
+- Docking werkt helemaal niet onder Heal Block (ook geen Def+1).
+- Magic Guard voorkomt de 1/8 van Event Horizon; een Ghost kan wegwisselen, maar krijgt de 1/8 als hij blijft staan.
+- Shooting Star en Orbit maken contact.

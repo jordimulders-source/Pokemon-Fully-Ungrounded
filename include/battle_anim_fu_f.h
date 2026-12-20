@@ -12,8 +12,9 @@ void AnimTask_FuFReturn(u8 taskId);
 void AnimTask_FuFDash(u8 taskId);
 void AnimTask_FuBarycenterSpin(u8 taskId);
 void AnimTask_FuBarycenterStream(u8 taskId);
-void AnimTask_FuLiftoffUppercut(u8 taskId);
-void AnimTask_FuLiftoffLaunch(u8 taskId);
-void AnimTask_FuLiftoffHover(u8 taskId);
+void AnimTask_FuLiftoffRumble(u8 taskId);
+void AnimTask_FuLiftoffIgnite(u8 taskId);
+void AnimTask_FuLiftoffThrust(u8 taskId);
+void AnimTask_FuLiftoffSparkles(u8 taskId);
 
 #endif // GUARD_BATTLE_ANIM_FU_F_H

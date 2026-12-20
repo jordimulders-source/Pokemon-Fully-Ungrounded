@@ -843,6 +843,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(Kiskiddo)
+        .evolutions = EVOLUTION({EVO_LEVEL, 18, SPECIES_PRINCADEE}),
         .levelUpLearnset = sKiskiddoLevelUpLearnset,
         .teachableLearnset = sKiskiddoTeachableLearnset,
         .eggMoveLearnset = sKiskiddoEggMoveLearnset,

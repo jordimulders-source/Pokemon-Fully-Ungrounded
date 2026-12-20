@@ -53,6 +53,7 @@
   "MOONKEY": {"evolutions": [["EVO_LEVEL", 34, "CURIQUI"]], "levelUp": [[0, "MOVE_MOONLIGHT"], [1, "MOVE_POUND"], [1, "MOVE_LEER"], [3, "MOVE_CONFUSION"], [6, "MOVE_LIFE_DEW"], [9, "MOVE_HYPNOSIS"], [12, "MOVE_GLARE"], [15, "MOVE_PSYBEAM"], [18, "MOVE_HEAL_PULSE"], [19, "MOVE_STARDUST"], [21, "MOVE_WISH"], [24, "MOVE_PSYSHOCK"], [25, "MOVE_NIGHT_SHADE"], [27, "MOVE_CALM_MIND"], [28, "MOVE_DAZZLING_GLEAM"], [30, "MOVE_RECOVER"], [33, "MOVE_PSYCHIC"], [36, "MOVE_COSMIC_POWER"], [39, "MOVE_MOONBLAST"], [42, "MOVE_STORED_POWER"], [46, "MOVE_HEALING_WISH"], [50, "MOVE_LUNAR_DANCE"]], "stats": [100, 30, 50, 70, 55, 100], "abilities": ["ABILITY_TRIAGE", "ABILITY_HEALER", "ABILITY_NONE"], "category": "Half Moon", "description": ["Moonkey are only seen at night. When the", "moon is half full, they appear out of", "nowhere to search for injured Pokémon.", "Their healing almost never fails."]},
   "CURIQUI": {"levelUp": [[0, "MOVE_HERBAL_GIFT"], [1, "MOVE_MOONLIGHT"], [1, "MOVE_AROMATHERAPY"], [1, "MOVE_JUNGLE_HEALING"], [1, "MOVE_LUNAR_BLESSING"], [1, "MOVE_HELPING_HAND"], [1, "MOVE_TRICK"], [1, "MOVE_POUND"], [1, "MOVE_LEER"], [3, "MOVE_CONFUSION"], [6, "MOVE_LIFE_DEW"], [9, "MOVE_HYPNOSIS"], [12, "MOVE_GLARE"], [15, "MOVE_PSYBEAM"], [18, "MOVE_HEAL_PULSE"], [19, "MOVE_STARDUST"], [21, "MOVE_WISH"], [24, "MOVE_PSYSHOCK"], [25, "MOVE_NIGHT_SHADE"], [27, "MOVE_CALM_MIND"], [28, "MOVE_DAZZLING_GLEAM"], [30, "MOVE_RECOVER"], [33, "MOVE_PSYCHIC"], [36, "MOVE_COSMIC_POWER"], [38, "MOVE_MAGICAL_LEAF"], [39, "MOVE_MOONBLAST"], [41, "MOVE_LEECH_SEED"], [42, "MOVE_STORED_POWER"], [44, "MOVE_GRASS_KNOT"], [46, "MOVE_HEALING_WISH"], [48, "MOVE_INGRAIN"], [50, "MOVE_LUNAR_DANCE"], [52, "MOVE_GRASSY_TERRAIN"], [56, "MOVE_GAMMA_BURST"]], "stats": [130, 35, 65, 90, 70, 135], "abilities": ["ABILITY_TRIAGE", "ABILITY_HEALER", "ABILITY_NONE"], "category": "Herbalist", "description": ["A true magician, Curiqui can conjure any", "plant out of thin air. Using its psychic", "powers, it climbs through the sky on", "vines and trees of its own making."]},
   "CUYBY": {
+    "levelUp": [[1, "MOVE_TACKLE"], [1, "MOVE_GROWL"], [3, "MOVE_BABY_DOLL_EYES"], [5, "MOVE_QUICK_ATTACK"], [7, "MOVE_PLAY_NICE"], [9, "MOVE_COVET"], [11, "MOVE_SWEET_KISS"], [12, "MOVE_BITE"], [14, "MOVE_TICKLE"], [15, "MOVE_DEFENSE_CURL"], [17, "MOVE_STUFF_CHEEKS"], [18, "MOVE_HELPING_HAND"], [19, "MOVE_CHARM"], [21, "MOVE_YAWN"], [23, "MOVE_HEADBUTT"], [25, "MOVE_ATTRACT"], [27, "MOVE_FAKE_TEARS"], [29, "MOVE_TELEPORT"], [31, "MOVE_WISH"], [33, "MOVE_HYPER_FANG"]],
     "evolutions": [["EVO_LEVEL", 20, "CUYCHU"]],
     "category": "Guinea Pig",
     "stats": [55, 30, 50, 50, 30, 45],
@@ -60,12 +61,14 @@
     "description": ["Small, sweet and gentle, Cuyby are", "adored wherever they live. Poor fighters,", "they avoid most battles with their cute", "looks alone."]
   },
   "CUYCHU": {
+    "levelUp": [[0, "MOVE_COTTON_GUARD"], [1, "MOVE_COTTON_GUARD"], [1, "MOVE_CAMOUFLAGE"], [1, "MOVE_FORESIGHT"], [1, "MOVE_HARDEN"], [1, "MOVE_LEAFAGE"], [1, "MOVE_RAZOR_LEAF"], [1, "MOVE_ROLLOUT"], [1, "MOVE_TRAILBLAZE"], [1, "MOVE_PROTECT"], [1, "MOVE_TACKLE"], [1, "MOVE_GROWL"], [3, "MOVE_BABY_DOLL_EYES"], [5, "MOVE_QUICK_ATTACK"], [7, "MOVE_PLAY_NICE"], [9, "MOVE_COVET"], [11, "MOVE_SWEET_KISS"], [12, "MOVE_BITE"], [14, "MOVE_TICKLE"], [15, "MOVE_DEFENSE_CURL"], [17, "MOVE_STUFF_CHEEKS"], [18, "MOVE_HELPING_HAND"], [19, "MOVE_CHARM"], [21, "MOVE_YAWN"], [23, "MOVE_HEADBUTT"], [24, "MOVE_BODY_SLAM"], [25, "MOVE_ATTRACT"], [27, "MOVE_FAKE_TEARS"], [28, "MOVE_SEED_BOMB"], [29, "MOVE_TELEPORT"], [31, "MOVE_WISH"], [33, "MOVE_HYPER_FANG"], [36, "MOVE_FOLLOW_ME"], [38, "MOVE_ICE_FANG"], [40, "MOVE_SLACK_OFF"], [42, "MOVE_THUNDER_FANG"], [44, "MOVE_BODY_PRESS"], [46, "MOVE_CRUNCH"], [48, "MOVE_FACADE"], [50, "MOVE_HEAL_BELL"], [52, "MOVE_SUPER_FANG"], [54, "MOVE_DOUBLE_EDGE"], [56, "MOVE_REST"]],
     "category": "Haystack",
     "stats": [105, 75, 120, 45, 45, 100],
     "abilities": ["ABILITY_CUTE_CHARM", "ABILITY_FLUFFY", "ABILITY_NONE"],
     "description": ["Its messy coat shields it from attacks", "and harsh weather alike. In dry grass,", "Cuychu is easily mistaken for a haystack."]
   },
   "KISKIDDO": {
+    "evolutions": [["EVO_LEVEL", 18, "PRINCADEE"]],
     "abilities": ["ABILITY_KEEN_EYE", "ABILITY_FRISK", "ABILITY_NONE"],
     "category": "Messenger",
     "description": ["Strong and proud messengers of the bird", "Pokémon. They keep an eye on everything,", "follow the orders of Princadee and", "worship Sunperor."]

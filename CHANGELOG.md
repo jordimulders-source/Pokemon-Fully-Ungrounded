@@ -6140,3 +6140,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1357] - Nocticue-lijn: Gamma Burst; level 0-moves
 - Curiqui lv 56 Gamma Burst (Jordi: "Gamma Burst erbij").
 - In `docs/lessen/TRAINERS.md`: Jordi: "level 0 moves heel gebruikelijk zijn gweorden in de latere gens, je kan vanuit het menu move relearnen".
+
+### [v.0.0.1358] - Curiqui: level 0-moves (voorstel)
+- Jordi: "Geef Curiqui ook wat level 0 moves". Voorstel in `POKEMON.md`: bij de evolutie Herbal Gift, Magical Leaf, Leech Seed en Ingrain (eerst lv 38, 41 en 48); Grass Knot 44, Grassy Terrain 52 en Gamma Burst 56 blijven.

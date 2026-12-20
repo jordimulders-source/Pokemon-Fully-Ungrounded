@@ -5895,3 +5895,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1311] - Eigen sporen voor soorten zonder poten
 - Jordi: "eigen sporen, maar zoals pokemon dat zelf ook doet, bijv de schroef bij magnemite etc". De 42 soorten zonder poten krijgen een teken van een eigen kenmerk (o.a. Hexpress rails, Scrapstack wiel, Orbiwatch zonnepaneel, Krassault zuignappen, DJ Rotom muzieknoot, Lunacrim sikkel), met de hand in `graphics_proef/voetafdruk/tekens.py`; vel `sporen.png`. Nu hebben alle 137 soorten een afdruk.
+
+### [v.0.0.1312] - Afdrukken pootloze soorten opnieuw: wat de grond raakt
+- Jordi over de eigen sporen: "Dit zijn soms meer iconen dan voetafdrukken?" en "Rails is toch geen voetafdruk?"; regel bevestigd ("Ja want dat is bij alle pokemon zo"): de afdruk is het deel dat de grond raakt, geen spoor en geen icoon. De 42 opnieuw getekend (wielen van onderen, bodem van kano/kalebas/zandloper, buikschubben, zuignappen, onderkant van slijk; echte zwevers een klein teken zoals Regice/Claydol). Eerste versie in `tekens_v1.py`.

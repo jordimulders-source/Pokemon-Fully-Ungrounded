@@ -393,8 +393,8 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .cryId = CRY_NOCTICUE,
         .natDexNum = NATIONAL_DEX_NOCTICUE,
         .categoryName = _("Staring"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 3,
+        .weight = 18,
         .description = COMPOUND_STRING(
             "Nocticue can stare for hours without\n"
             "blinking. Though unsettling, it is gentle\n"
@@ -454,8 +454,8 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .cryId = CRY_MOONKEY,
         .natDexNum = NATIONAL_DEX_MOONKEY,
         .categoryName = _("Half Moon"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 7,
+        .weight = 95,
         .description = COMPOUND_STRING(
             "Moonkey are only seen at night. When the\n"
             "moon is half full, they appear out of\n"
@@ -515,8 +515,8 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .cryId = CRY_CURIQUI,
         .natDexNum = NATIONAL_DEX_CURIQUI,
         .categoryName = _("Herbalist"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 13,
+        .weight = 320,
         .description = COMPOUND_STRING(
             "A true magician, Curiqui can conjure any\n"
             "plant out of thin air. Using its psychic\n"

@@ -6387,6 +6387,11 @@ static const u16 sVigilootEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sNocticueEggMoveLearnset[] = {
+    MOVE_MEAN_LOOK,
+    MOVE_BABY_DOLL_EYES,
+    MOVE_HEAL_BELL,
+    MOVE_FUTURE_SIGHT,
+    MOVE_ENCORE,
     MOVE_UNAVAILABLE,
 };
 static const u16 sMoonkeyEggMoveLearnset[] = {

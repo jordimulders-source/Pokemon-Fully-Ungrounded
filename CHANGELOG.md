@@ -6292,3 +6292,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1393] - Ruggen: Dragonite uit alle open prompts
 - Jordi: "dragonite heeft die geen referentie van, dus dat moet eruit". "framed like Dragonite's back sprite" uit alle 35 open rugprompts gehaald (werkbank, pakketten, `nieuwe_kader.py`); les in `GEMINI.md` aangepast.
+
+### [v.0.0.1394] - Herbal Gift: animatie ronde 2 gekozen
+- Jordi: "Ronde 2". De animatie van 2,9 s blijft in de ROM.

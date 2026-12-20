@@ -27,16 +27,20 @@ FR = F.replace('-Bold', '')
 
 
 def secties():
-    src = open(SPR + 'showcase/maak_vel.py').read()
-    ns = {}
-    exec(src[src.index('SECTIES=['):src.index('F="/usr')], ns)
-    return ns['SECTIES']
+    """Soorten uit docs/concept/NAMEN.md (de enige naamlijst): [(sectie, [(pad, naam, type)])]."""
+    uit = []
+    for r in open(ROOT + 'docs/concept/NAMEN.md', encoding='utf-8'):
+        if r.startswith('## '):
+            uit.append((r[3:].rsplit(' (', 1)[0].strip(), []))
+        elif uit and r.startswith('| ') and not r.startswith('| Naam'):
+            c = [x.strip() for x in r.strip().strip('|').split('|')]
+            uit[-1][1].append((c[3].strip('`'), c[0], c[1]))
+    return uit
 
 
 def slug_van(pad):
-    stem = os.path.splitext(os.path.basename(pad))[0]
-    return {'cuyby/af/cuyby.png': 'cuyby', 'cuyby_evo/af/cuychu.png': 'cuychu',
-            'emolga_evo/af/volugo.png': 'colugo'}.get(pad, stem)
+    from slugs import SLUG
+    return SLUG.get(pad, os.path.splitext(os.path.basename(pad))[0])
 
 
 def laad(pad):
@@ -57,6 +61,35 @@ def laad(pad):
     pal += [(0, 0, 0)] * (16 - len(pal))
     nr = {c: i + 1 for i, (n, c) in enumerate(kl)}
     px = [nr.get(c, 0) if c[3] else 0 for c in im.getdata()]
+    return px, pal
+
+
+def splits(slug, px, pal):
+    """recepten.SPLIT: pixels van een gedeelde index (bv. zwart van oog en omlijning) naar een vrije
+    index met dezelfde normale kleur; de normale sprite blijft gelijk, de shiny kan ze apart kleuren.
+    (nieuw, van, zaad (x, y), vak (x0, y0, x1, y1 excl.), extra): flood-fill van 'van' vanaf het zaad
+    binnen het vak; 'extra' = {index: nieuwe index} voor pixels die tot 3 px diep aan dat gebied grenzen."""
+    px = list(px); pal = list(pal)
+    for nieuw, van, zaad, vak, extra in recepten.SPLIT.get(slug, []):
+        x0, y0, x1, y1 = vak
+        gezien, st = set(), [zaad]
+        while st:
+            x, y = st.pop()
+            if (x, y) in gezien or not (x0 <= x < x1 and y0 <= y < y1) or px[y * 64 + x] != van:
+                continue
+            gezien.add((x, y)); st += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+        for x, y in gezien:
+            px[y * 64 + x] = nieuw
+        doel = {nieuw} | set(extra.values())
+        for _ in range(3):  # 'extra' tot 3 px diep binnen het vak
+            rand = {(x + dx, y + dy) for y in range(y0, y1) for x in range(x0, x1) if px[y * 64 + x] in doel
+                    for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
+            for x, y in rand:
+                i = px[y * 64 + x] if x0 <= x < x1 and y0 <= y < y1 else None
+                if i in extra:
+                    px[y * 64 + x] = extra[i]
+                    pal[extra[i]] = pal[i]
+        pal[nieuw] = pal[van]
     return px, pal
 
 
@@ -94,8 +127,8 @@ def shiny_palet(slug, px, pal, optie='A'):
         t = doel(pal, idxs, base, spec)
         uit = recolor(pal, idxs, base, t, lscale=opts.get('l', 1.0), hshift=opts.get('hs', 1.0))
         for i, c in uit.items():
-            # omlijning (donkere tinten langs de rand) nooit lichter dan het origineel
-            if to_oklch(pal[i])[0] < 0.30 and to_oklch(c)[0] > to_oklch(pal[i])[0] + 0.02:
+            # omlijning (donkere tinten langs de rand) nooit lichter dan het origineel (behalve een vaste kleur, bv. Bootoo's oog)
+            if not isinstance(spec, str) and to_oklch(pal[i])[0] < 0.30 and to_oklch(c)[0] > to_oklch(pal[i])[0] + 0.02:
                 L0 = to_oklch(pal[i])[0]
                 _, C1, h1 = to_oklch(c)
                 c = gba(from_oklch(L0, C1, h1))
@@ -216,6 +249,16 @@ def vel(naam, titel, lijnen, sp_data, S=3):
     img.save(HIER + '/' + naam)
 
 
+RONDE2 = ['Bandolingo-lijn', 'Bootoo', 'Gnome-lijn', 'Capybara-lijn', 'Impala-lijn', 'Lotad-lijn (gaucho)',
+          'Tillegs-lijn', 'Stellet-lijn', 'Pumakay', 'Yakuray', 'Mamallpa']
+
+
+def ronde2(sp_data):
+    """Vel met alleen de lijnen van ronde 2 (Jordi's punten van 20 dec + de 8 nieuwe soorten)."""
+    lijnen = [l for l in recepten.LIJNEN if l['naam'] in RONDE2]
+    vel('vel_ronde2.png', 'Shiny-voorstellen ronde 2 (20 dec): jouw punten + de 8 nieuwe soorten', lijnen, sp_data)
+
+
 def main():
     if len(sys.argv) > 2 and sys.argv[1] == 'idx':
         for s in sys.argv[2:]:
@@ -230,6 +273,7 @@ def main():
             slug = slug_van(p)
             sectie_van[slug] = t
             px, pal = laad(p)
+            px, pal = splits(slug, px, pal)
             if slug not in recepten.LIJN_VAN:
                 print('GEEN RECEPT', slug)
                 continue
@@ -247,6 +291,7 @@ def main():
             sp_data[slug] = (px, pal, n.replace('"', ''), shinies)
     for z in zwak:
         print('WEINIG VERSCHIL', z)
+    ronde2(sp_data)
     groep = {}
     for lijn in recepten.LIJNEN:
         s = sectie_van[lijn['soorten'][0]]

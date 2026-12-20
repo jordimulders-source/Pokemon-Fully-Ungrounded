@@ -5879,3 +5879,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Overzicht van alles wat een soort nodig heeft om in de game te komen, met per onderdeel wie het doet (Jordi, 20 dec): `TODO.md` → "Soorten in de game zetten". Een nieuw gesprek per lijn.
 - Hitmonchan (regional) is puur Ice (Jordi: "Hitmonchan is puur Ice"); SPEC en IDEEEN.md bijgewerkt.
 - Shiny-vellen opnieuw aan Jordi getoond; voetafdrukken: keuze tussen bestaande hergebruiken of uitzetten.
+
+### [v.0.0.1308] - Gevechtspositie, shiny's ronde 2, voetafdrukproef, ontbrekende animaties
+- **Gevechtspositie** voor alle 137 soorten berekend (`graphics_proef/positie/`, `positie.tsv` + `vel.png`): yOffset = lege rijen onder de sprite (zelfde regel als de expansion), 25 zwevers met een hoogte naar vergelijkbare Gen 3-soorten. Nog niet in de ROM; 10 soorten wachten op hun rug.
+- **Shiny's ronde 2** (`shiny/vel_ronde2.png`): Jordi's punten (Bootoo oog wit en bek geel, Bandolingo-lijn opnieuw, Gnome-lijf, Capybara, Impala, Lotad sterker) en recepten voor de 8 soorten van na 27 nov (o.a. Pumakay, Yakuray, Mamallpa). Script gerepareerd (`slugs.py`, NAMEN.md als bron) en `SPLIT` voor Bootoo's oog/bek. Bij meerdere keuzes geldt A (Jordi).
+- **Voetafdrukken:** proefvel met 5 soorten, bestaand hergebruikt naast eigen (`graphics_proef/voetafdruk/`).
+- **Animaties:** vijf soorten (Cuyby, Cuychu, Zapacha, Soulibri, Gengas) hadden een frame 2 van vóór de batches maar nooit een animatie-id; voorstel toegevoegd aan `frame2/af/animids.txt`. De eerdere telling "133" telde oude werknamen mee.

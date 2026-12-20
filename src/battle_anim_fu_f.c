@@ -12,6 +12,9 @@
 // Geen geïnitialiseerde static: .data wordt door het linkerscript weggegooid.
 static EWRAM_DATA s16 sFuFScale = 0;
 
+// Laagste voetlijn van Liftoff (y): daaronder begint het tekstvak.
+#define LO_FOOT_MAX 92
+
 // Partikel vanuit C aanmaken; telt mee voor waitforvisualfinish (opruimen met DestroyAnimSprite).
 static u8 FuF_CreateAnimSprite(const struct SpriteTemplate *template, s16 x, s16 y, u8 subpriority)
 {
@@ -223,7 +226,7 @@ static void SpriteCB_FuFRing(struct Sprite *sprite)
         sprite->x = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
         sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
         if (gBattleAnimArgs[0] == 2)
-            sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y) + 28;
+            sprite->y = min(GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y) + 28, LO_FOOT_MAX + 4);
     }
     StartSpriteAffineAnim(sprite, gBattleAnimArgs[1]);
     sprite->data[1] = gBattleAnimArgs[2];
@@ -488,9 +491,9 @@ static void FuF_SpawnStream(const struct SpriteTemplate *template, u8 animNum, s
 #define tScale    data[12]
 
 // ---------------------------------------------------------------------------
-// Gravity Assist: de gebruiker scheert naar het doelwit, slingert er twee keer steeds sneller in een strakke
-// boog omheen (achterlangs kleiner en achter het doelwit), zwaait naar buiten en knalt er vol op.
-// Eindigt met de gebruiker op het doelwit; terug met AnimTask_FuFReturn.
+// Gravity Assist: een komeet (de vaart van de gebruiker) schiet van de gebruiker naar het doelwit, slingert er
+// twee keer steeds sneller en strakker omheen (achterlangs achter het doelwit), zwaait naar buiten en knalt
+// er vol op. De battlers zelf blijven op hun plek (Jordi, 20 dec).
 // ---------------------------------------------------------------------------
 
 #define GA_APPROACH 10
@@ -500,76 +503,93 @@ static void FuF_SpawnStream(const struct SpriteTemplate *template, u8 animNum, s
 #define GA_R_START  52
 #define GA_R_END    34
 #define GA_R_FLING  74
-#define GA_R_HIT    16  // eindigt tegen het doelwit aan, niet erbovenop
+
+static const union AnimCmd sAnim_FuFComet[] =
+{
+    ANIMCMD_FRAME(16, 2),   // sparkle_4: grote ster, flikkerend
+    ANIMCMD_FRAME(32, 2),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd *const sAnims_FuFComet[] =
+{
+    sAnim_FuFComet,
+};
+
+static const struct SpriteTemplate sFuFCometSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_FU_COSMIC_STAR,
+    .paletteTag = ANIM_TAG_FU_COSMIC_STAR,
+    .oam = &gOamData_AffineOff_ObjNormal_32x32,
+    .anims = sAnims_FuFComet,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
 
 static void AnimTask_FuGravityAssistOrbit_Step(u8 taskId);
 
 void AnimTask_FuGravityAssistOrbit(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
-    u8 targetSpriteId;
-    struct Sprite *mon;
+    u8 targetSpriteId = GetAnimBattlerSpriteId(ANIM_TARGET);
+    struct Sprite *comet;
 
-    task->tSpriteId = GetAnimBattlerSpriteId(ANIM_ATTACKER);
-    targetSpriteId = GetAnimBattlerSpriteId(ANIM_TARGET);
-    if (task->tSpriteId == SPRITE_NONE || targetSpriteId == SPRITE_NONE)
+    if (targetSpriteId == SPRITE_NONE)
     {
         DestroyAnimVisualTask(taskId);
         return;
     }
-    mon = &gSprites[task->tSpriteId];
-    task->tOffX = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2) - GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
-    task->tOffY = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET) - GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET);
-    task->tDir = FuF_GoesRight() ? 1 : -1;
     task->tTgtSub = gSprites[targetSpriteId].subpriority;
-    task->tBase = FuF_DepthScale(GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET),
-                                 GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET));
+    task->tX = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
+    task->tY = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
+    task->tOffX = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
+    task->tOffY = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET);
+    task->tDir = FuF_GoesRight() ? 1 : -1;
+    comet = FuF_CreateLateSprite(&sFuFCometSpriteTemplate, task->tOffX, task->tOffY, task->tTgtSub - 2);
+    if (comet == NULL)
+    {
+        DestroyAnimVisualTask(taskId);
+        return;
+    }
+    task->tSpriteId = comet - gSprites;
     task->tTimer = 0;
     task->tPhase = 0;
-    mon->subpriority = task->tTgtSub - 2;
-    PrepareBattlerSpriteForRotScale(task->tSpriteId, ST_OAM_OBJ_NORMAL);
     task->func = AnimTask_FuGravityAssistOrbit_Step;
 }
 
 static void AnimTask_FuGravityAssistOrbit_Step(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
-    struct Sprite *mon = &gSprites[task->tSpriteId];
+    struct Sprite *comet = &gSprites[task->tSpriteId];
     s32 t = ++task->tTimer;
-    s32 x, y, scale, r, k;
-    u8 phi;
-    u16 rot = 0;
+    s32 x, y, r, k;
 
     switch (task->tPhase)
     {
-    case 0: // aanloop naar de baan, versnellend
+    case 0: // aanloop van de gebruiker naar de baan, versnellend
+    {
+        s32 ex = task->tX - task->tDir * GA_R_START, ey = task->tY;
         k = (t * t * 256) / (GA_APPROACH * GA_APPROACH);
-        x = ((task->tOffX - task->tDir * GA_R_START) * k) / 256;
-        y = (task->tOffY * k) / 256;
-        scale = 0x100 + ((task->tBase - 0x100) * k) / 256;
-        rot = (u16)(-task->tDir * ((0x800 * k) / 256));   // buigt de bocht in
-        if (t & 1)
-            FuF_SpawnTrail(mon, FALSE, 0);
+        x = task->tOffX + ((ex - task->tOffX) * k) / 256;
+        y = task->tOffY + ((ey - task->tOffY) * k) / 256 - Sin((k / 2) & 0xFF, 10);
+        FuF_SpawnTrail(comet, t & 1, 6);
         if (t >= GA_APPROACH)
         {
             task->tPhase++;
             task->tTimer = 0;
         }
         break;
+    }
     case 1: // twee rondes, steeds sneller en strakker
     {
         s32 a = (512 * t * (t + GA_ORBIT / 2)) / (GA_ORBIT * (GA_ORBIT + GA_ORBIT / 2));
-        s32 depth;
-        phi = a & 0xFF;
+        u8 phi = a & 0xFF;
         r = GA_R_START - ((GA_R_START - GA_R_END) * t) / GA_ORBIT;
-        x = task->tOffX - task->tDir * Cos(phi, r);
-        y = task->tOffY + Sin(phi, r / 3);
-        depth = Sin(phi, 256);
-        scale = (task->tBase * (256 + depth / 6)) / 256;
-        mon->subpriority = (depth >= 0) ? task->tTgtSub - 2 : task->tTgtSub + 2;
-        // leunt in de bocht: draait mee met de baan
-        rot = (u16)(-task->tDir * 0x800 + task->tDir * Sin(phi, 0x600));
-        FuF_SpawnTrail(mon, t & 1, 10);
+        x = task->tX - task->tDir * Cos(phi, r);
+        y = task->tY + Sin(phi, r / 3);
+        comet->subpriority = (Sin(phi, 256) >= 0) ? task->tTgtSub - 2 : task->tTgtSub + 2;
+        FuF_SpawnTrail(comet, TRUE, 4 + t / 4);
         if (t >= GA_ORBIT)
         {
             task->tPhase++;
@@ -580,12 +600,10 @@ static void AnimTask_FuGravityAssistOrbit_Step(u8 taskId)
     case 2: // zwaait naar buiten, uit de baan
         k = 256 - ((GA_WINDUP - t) * (GA_WINDUP - t) * 256) / (GA_WINDUP * GA_WINDUP);
         r = GA_R_END + ((GA_R_FLING - GA_R_END) * k) / 256;
-        x = task->tOffX - task->tDir * r;
-        y = task->tOffY - (6 * k) / 256;
-        scale = (task->tBase * (256 + 24)) / 256;
-        rot = (u16)(task->tDir * ((0x1800 * k) / 256));  // haalt uit
-        FuF_SpawnTrail(mon, TRUE, 10);
-        mon->subpriority = task->tTgtSub - 2;
+        x = task->tX - task->tDir * r;
+        y = task->tY - (10 * k) / 256;
+        comet->subpriority = task->tTgtSub - 2;
+        FuF_SpawnTrail(comet, TRUE, 12);
         if (t >= GA_WINDUP)
         {
             task->tPhase++;
@@ -594,25 +612,19 @@ static void AnimTask_FuGravityAssistOrbit_Step(u8 taskId)
         break;
     default: // en knalt erop
         k = (t * 256) / GA_SLAM;
-        x = task->tOffX - task->tDir * (GA_R_HIT + ((GA_R_FLING - GA_R_HIT) * (256 - k)) / 256);
-        y = task->tOffY - (6 * (256 - k)) / 256;
-        scale = task->tBase;
-        rot = (u16)(-task->tDir * 0x1000);
-        FuF_SpawnTrail(mon, TRUE, 14);
+        x = task->tX - task->tDir * ((GA_R_FLING * (256 - k)) / 256);
+        y = task->tY - (10 * (256 - k)) / 256;
+        FuF_SpawnTrail(comet, TRUE, 14);
         if (t >= GA_SLAM)
         {
-            mon->x2 = x;
-            mon->y2 = y;
-            sFuFScale = scale;
-            FuF_SetScale(task->tSpriteId, scale, scale, 0);
+            DestroyAnimSprite(comet);
             DestroyAnimVisualTask(taskId);
             return;
         }
         break;
     }
-    mon->x2 = x;
-    mon->y2 = y;
-    FuF_SetScale(task->tSpriteId, scale, scale, rot);
+    comet->x = x;
+    comet->y = y;
 }
 
 // ---------------------------------------------------------------------------
@@ -896,269 +908,159 @@ static void AnimTask_FuBarycenterStream_Step(u8 taskId)
 #undef tMy
 
 // ---------------------------------------------------------------------------
-// Liftoff
+// Liftoff: het doelwit wordt van onderen gelanceerd. De battlers blijven op hun plek (Jordi, 20 dec); de
+// lancering zit in rook, een uitlaatstraal, langsrazende sterren en de ruimte die wegvalt.
 // ---------------------------------------------------------------------------
 
-#define tOffX   data[3]
-#define tOffY   data[4]
-#define tDir    data[5]
 #define tTgtSub data[6]
-#define tBase   data[7]
-#define tHeight data[8]
-#define tHover  data[9]
+#define tFootX  data[3]
+#define tFootY  data[4]
+#define tDur    data[10]
 
-// De gebruiker duikt in elkaar, scheert laag over de grond tot onder het doelwit en ramt het van onderen
-// (uppercut, uitgerekt). Blijft onder het doelwit staan; terug met AnimTask_FuFReturn.
-#define LO_CROUCH 6
-#define LO_DASH   10
-#define LO_UPPER  4
-
-static void AnimTask_FuLiftoffUppercut_Step(u8 taskId);
-
-void AnimTask_FuLiftoffUppercut(u8 taskId)
+static bool32 FuF_LiftoffInit(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
-    u8 targetSpriteId;
+    u8 targetSpriteId = GetAnimBattlerSpriteId(ANIM_TARGET);
 
-    task->tSpriteId = GetAnimBattlerSpriteId(ANIM_ATTACKER);
-    targetSpriteId = GetAnimBattlerSpriteId(ANIM_TARGET);
-    if (task->tSpriteId == SPRITE_NONE || targetSpriteId == SPRITE_NONE)
+    if (targetSpriteId == SPRITE_NONE)
     {
         DestroyAnimVisualTask(taskId);
-        return;
+        return FALSE;
     }
-    task->tOffX = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2) - GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
-    task->tOffY = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET) - GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET);
-    task->tBase = FuF_DepthScale(GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET),
-                                 GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET));
-    task->tDir = FuF_GoesRight() ? 1 : -1;
     task->tTgtSub = gSprites[targetSpriteId].subpriority;
+    task->tFootX = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
+    task->tFootY = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y) + 24;
+    if (task->tFootY > LO_FOOT_MAX)  // speler: voet valt anders achter het tekstvak
+        task->tFootY = LO_FOOT_MAX;
+    task->tDur = gBattleAnimArgs[0];
     task->tTimer = 0;
-    task->tPhase = 0;
-    PrepareBattlerSpriteForRotScale(task->tSpriteId, ST_OAM_OBJ_NORMAL);
-    task->func = AnimTask_FuLiftoffUppercut_Step;
+    return TRUE;
 }
 
-static void AnimTask_FuLiftoffUppercut_Step(u8 taskId)
+// Aftellen: de grond onder het doelwit begint te roken en te gloeien. arg0: duur
+static void AnimTask_FuLiftoffRumble_Step(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
-    struct Sprite *mon = &gSprites[task->tSpriteId];
     s32 t = ++task->tTimer;
-    s32 k, scale;
-    s16 underY = task->tOffY + 36, hitY = task->tOffY + 10;
 
-    switch (task->tPhase)
+    if (t % 3 == 0)
     {
-    case 0: // in elkaar duiken
-        FuF_SetScale(task->tSpriteId, 0x100 + t * 6, 0x100 - t * 7, (u16)(-task->tDir * t * 0x100));
-        mon->y2 = t;
-        mon->x2 = (t > 2) ? ((t & 1) ? 1 : -1) : 0;
-        if (t >= LO_CROUCH)
-        {
-            task->tPhase++;
-            task->tTimer = 0;
-            mon->subpriority = task->tTgtSub - 2;
-        }
-        break;
-    case 1: // laag over de grond naar onder het doelwit
-        k = (t * t * 256) / (LO_DASH * LO_DASH);
-        scale = 0x100 + ((task->tBase - 0x100) * k) / 256;
-        mon->x2 = (task->tOffX * k) / 256;
-        mon->y2 = LO_CROUCH + ((underY - LO_CROUCH) * k) / 256;
-        FuF_SetScale(task->tSpriteId, (scale * 290) / 256, (scale * 200) / 256, (u16)(-task->tDir * 0xC00));
-        FuF_SpawnTrail(mon, t & 1, 8);
-        if (t % 3 == 0)
-            FuF_SpawnSmoke(mon->x + mon->x2 - task->tDir * 12, mon->y + mon->y2 + 8, -task->tDir * 10, -6, mon->subpriority + 1);
-        if (t >= LO_DASH)
-        {
-            task->tPhase++;
-            task->tTimer = 0;
-        }
-        break;
-    default: // uppercut: van onderen omhoog in het doelwit
-        k = (t * 256) / LO_UPPER;
-        mon->x2 = task->tOffX;
-        mon->y2 = underY + ((hitY - underY) * k) / 256;
-        FuF_SetScale(task->tSpriteId, (task->tBase * 210) / 256, (task->tBase * 330) / 256, 0);
-        FuF_SpawnTrail(mon, TRUE, 6);
-        if (t >= LO_UPPER)
-        {
-            sFuFScale = task->tBase;
-            FuF_SetScale(task->tSpriteId, task->tBase, task->tBase, 0);
-            DestroyAnimVisualTask(taskId);
-        }
-        break;
+        s16 side = (t & 2) ? 1 : -1;
+        FuF_SpawnSmoke(task->tFootX + side * (4 + (Random() % 12)), task->tFootY - 4, side * (6 + t), -(4 + (Random() % 6)), task->tTgtSub - 1);
     }
+    if (t % 2 == 0)
+        FuF_SpawnStream(&sFuFStreamSparkleSpriteTemplate, 0, task->tFootX + (Random() % 33) - 16, task->tFootY,
+                        task->tFootX + (Random() % 33) - 16, task->tFootY - 16, 8, 0, task->tTgtSub - 1);
+    if (t >= task->tDur)
+        DestroyAnimVisualTask(taskId);
 }
 
-// Lancering: het doelwit wordt platgedrukt, spat dan als een raket omhoog uit beeld met een lichtstraal eronder;
-// lanceerrook rolt van de grond opzij. Blijft onzichtbaar boven het scherm; terug met AnimTask_FuLiftoffHover.
-#define LO_SQUASH 5
-#define LO_LAUNCH 22
+void AnimTask_FuLiftoffRumble(u8 taskId)
+{
+    if (FuF_LiftoffInit(taskId))
+        gTasks[taskId].func = AnimTask_FuLiftoffRumble_Step;
+}
 
-static void AnimTask_FuLiftoffLaunch_Step(u8 taskId);
-
-void AnimTask_FuLiftoffLaunch(u8 taskId)
+// Ontsteking: lanceerrook rolt van de voet opzij en een lichtstraal spuit van de grond recht omhoog door het
+// doelwit heen tot boven uit beeld. arg0: hoe lang de straal spuit
+static void AnimTask_FuLiftoffIgnite_Step(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
-    struct Sprite *mon;
-    s16 fx, fy;
-    u32 i;
+    s32 t = ++task->tTimer;
+    s16 w = (t < 4) ? 4 + t * 2 : 12 - (t & 3);
+    s16 x = task->tFootX + (Random() % (2 * w + 1)) - w;
 
-    task->tSpriteId = GetAnimBattlerSpriteId(ANIM_TARGET);
-    if (task->tSpriteId == SPRITE_NONE)
+    // de straal, vóór het doelwit: lichtbollen (groot en klein om en om) en sterretjes, golvend in breedte
+    FuF_SpawnStream(&sFuFStreamOrbSpriteTemplate, t & 1, x, task->tFootY + 6, x + (Random() % 9) - 4, -24, 12, 0, task->tTgtSub - 1);
+    if (t & 1)
     {
-        DestroyAnimVisualTask(taskId);
-        return;
+        x = task->tFootX + (Random() % (4 * w + 1)) - 2 * w;
+        FuF_SpawnStream(&sFuFStreamSparkleSpriteTemplate, 0, x, task->tFootY, x, -16, 12, 0, task->tTgtSub - 1);
     }
-    mon = &gSprites[task->tSpriteId];
-    task->tHeight = mon->y + 48;
-    task->tTimer = 0;
-    task->tPhase = 0;
-    PrepareBattlerSpriteForRotScale(task->tSpriteId, ST_OAM_OBJ_NORMAL);
-    // lanceerrook aan de voet: naar links en rechts, de grootste wolken het verst
-    fx = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
-    fy = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y) + 20;
+    if (t >= task->tDur)
+        DestroyAnimVisualTask(taskId);
+}
+
+void AnimTask_FuLiftoffIgnite(u8 taskId)
+{
+    struct Task *task = &gTasks[taskId];
+    s32 i;
+
+    if (!FuF_LiftoffInit(taskId))
+        return;
+    // lanceerrook aan de voet: omhoog en naar links en rechts, de grootste wolken het verst
+    // omhoog achter het doelwit, opzij laag over de grond ervoor
+    for (i = 0; i < 2; i++)
+        FuF_SpawnSmoke(task->tFootX + (i * 2 - 1) * 14, task->tFootY - 8, (i * 2 - 1) * 8, -(26 + i * 6), task->tTgtSub + 1);
     for (i = 0; i < 3; i++)
-        FuF_SpawnSmoke(fx + (i - 1) * 10, fy, (i - 1) * 6, -(28 + i * 6), mon->subpriority - 1);
-    for (i = 0; i < 5; i++)
     {
-        FuF_SpawnSmoke(fx - 4 - i * 2, fy - (i & 1) * 4, -(18 + i * 10), -(i * 3), mon->subpriority - 1);
-        FuF_SpawnSmoke(fx + 4 + i * 2, fy - (i & 1) * 4, 18 + i * 10, -(i * 3), mon->subpriority - 1);
+        FuF_SpawnSmoke(task->tFootX - 10 - i * 4, task->tFootY - (i & 1) * 3, -(22 + i * 14), -(i * 2), task->tTgtSub - 1);
+        FuF_SpawnSmoke(task->tFootX + 10 + i * 4, task->tFootY - (i & 1) * 3, 22 + i * 14, -(i * 2), task->tTgtSub - 1);
     }
-    task->func = AnimTask_FuLiftoffLaunch_Step;
+    task->func = AnimTask_FuLiftoffIgnite_Step;
 }
 
-static void AnimTask_FuLiftoffLaunch_Step(u8 taskId)
+// Stuwkracht: onder het doelwit brandt een uitlaatvlam naar beneden en langs beide kanten razen sterren
+// omlaag; met de wegschuivende ruimte lijkt het doelwit op te stijgen. arg0: duur
+static void AnimTask_FuLiftoffThrust_Step(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
-    struct Sprite *mon = &gSprites[task->tSpriteId];
     s32 t = ++task->tTimer;
+    s32 rest = task->tDur - t;
+    s16 x;
 
-    if (task->tPhase == 0)
+    // uitlaatvlam onder het doelwit: twee lichtbollen per frame, waaiert uit, wordt aan het eind korter
+    if (rest > 6 || (t & 1))
     {
-        // platgedrukt door de klap van onderen, trillend
-        FuF_SetScale(task->tSpriteId, 0x100 + t * 14, 0x100 - t * 14, 0);
-        mon->y2 = t;
-        mon->x2 = (t & 1) ? 2 : -2;
-        if (t >= LO_SQUASH)
-        {
-            task->tPhase++;
-            task->tTimer = 0;
-            mon->x2 = 0;
-        }
+        s16 len = (rest > 12) ? 40 : rest * 3;
+        x = task->tFootX + (Random() % 11) - 5;
+        FuF_SpawnStream(&sFuFStreamOrbSpriteTemplate, 0, x, task->tFootY - 12, x + (Random() % 21) - 10, task->tFootY + len, 8, 0, task->tTgtSub - 1);
+        x = task->tFootX + (Random() % 17) - 8;
+        FuF_SpawnStream(&sFuFStreamOrbSpriteTemplate, 1, x, task->tFootY - 6, x + (Random() % 33) - 16, task->tFootY + len + 8, 8, 0, task->tTgtSub - 1);
     }
-    else
+    // langsrazende sterren, aan weerszijden
+    if (t % 2 == 0 && rest > 4)
     {
-        s32 y = LO_SQUASH - (task->tHeight * t * t) / (LO_LAUNCH * LO_LAUNCH);
-        s32 bottom;
-
-        mon->y2 = y;
-        FuF_SetScale(task->tSpriteId, 0xC8, 0x150, 0);    // uitgerekt in de vaart
-        bottom = mon->y + y + 26;
-        // lichtstraal/uitlaat onder het doelwit
-        if (bottom < DISPLAY_HEIGHT && bottom > -8)
-        {
-            FuF_CreateAnimSprite(&sFuFTrailOrbSpriteTemplate, mon->x + (Random() % 9) - 4, bottom, mon->subpriority + 1);
-            FuF_CreateAnimSprite(&sFuFTrailSparkleSpriteTemplate, mon->x + (Random() % 21) - 10, bottom + 6 + (Random() % 8), mon->subpriority + 1);
-        }
-        if (t >= LO_LAUNCH)
-        {
-            mon->invisible = TRUE;
-            mon->y2 = -task->tHeight;
-            FuF_SetScale(task->tSpriteId, 0x100, 0x100, 0);
-            DestroyAnimVisualTask(taskId);
-        }
+        s16 side = (t % 4 == 0) ? 1 : -1;
+        x = task->tFootX + side * (24 + (Random() % 20));
+        FuF_SpawnStream(&sFuFStreamSparkleSpriteTemplate, 0, x, task->tFootY - 90, x, task->tFootY + 20, 9, 0, task->tTgtSub - 1);
     }
-}
-
-// Zweven: het doelwit daalt zacht uit de lucht tot het boven de grond blijft hangen, deint, met opstijgende
-// sterretjes; zakt aan het eind terug op zijn plek. arg0: hoe lang het deint, arg1: hoe hoog het hangt
-#define LO_DESCEND 22
-#define LO_SETTLE  12
-
-static void AnimTask_FuLiftoffHover_Step(u8 taskId);
-
-void AnimTask_FuLiftoffHover(u8 taskId)
-{
-    struct Task *task = &gTasks[taskId];
-    struct Sprite *mon;
-
-    task->tSpriteId = GetAnimBattlerSpriteId(ANIM_TARGET);
-    if (task->tSpriteId == SPRITE_NONE)
-    {
+    if (t >= task->tDur)
         DestroyAnimVisualTask(taskId);
-        return;
-    }
-    mon = &gSprites[task->tSpriteId];
-    task->tHeight = -mon->y2;
-    if (task->tHeight < 1)
-        task->tHeight = 1;
-    task->tHover = gBattleAnimArgs[0];
-    task->tBase = gBattleAnimArgs[1];
-    task->tTimer = 0;
-    task->tPhase = 0;
-    mon->invisible = FALSE;
-    PrepareBattlerSpriteForRotScale(task->tSpriteId, ST_OAM_OBJ_NORMAL);
-    task->func = AnimTask_FuLiftoffHover_Step;
 }
 
-static void AnimTask_FuLiftoffHover_Step(u8 taskId)
+void AnimTask_FuLiftoffThrust(u8 taskId)
+{
+    if (FuF_LiftoffInit(taskId))
+        gTasks[taskId].func = AnimTask_FuLiftoffThrust_Step;
+}
+
+// Zweven: sterretjes stijgen zacht op van onder het doelwit. arg0: duur
+static void AnimTask_FuLiftoffSparkles_Step(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
-    struct Sprite *mon = &gSprites[task->tSpriteId];
     s32 t = ++task->tTimer;
-    s32 k;
-    s32 hang = -task->tBase;
 
-    switch (task->tPhase)
+    if (t % 2 == 0)
     {
-    case 0: // zachte landing in de lucht (afremmend)
-        k = 256 - ((LO_DESCEND - t) * (LO_DESCEND - t) * 256) / (LO_DESCEND * LO_DESCEND);
-        mon->y2 = -task->tHeight + ((hang + task->tHeight) * k) / 256;
-        // licht doorschieten en terugveren in de rek
-        FuF_SetScale(task->tSpriteId, 0x100 - (LO_DESCEND - t), 0x100 + (LO_DESCEND - t) * 2, 0);
-        if (t >= LO_DESCEND)
-        {
-            task->tPhase++;
-            task->tTimer = 0;
-        }
-        break;
-    case 1: // deinen en langzaam draaien
-        mon->y2 = hang + Sin((t * 6) & 0xFF, 4);
-        FuF_SetScale(task->tSpriteId, 0x100, 0x100, (u16)Sin((t * 4) & 0xFF, 0x700));
-        if (t % 2 == 0)
-        {
-            s16 x = mon->x + (Random() % 41) - 20;
-            s16 y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y) + 28 + (Random() % 5) - 2;
-            FuF_SpawnStream(&sFuFStreamSparkleSpriteTemplate, 0, x, y, x, y - 34, 16, 0, mon->subpriority - 1);
-        }
-        if (t >= task->tHover)
-        {
-            task->tPhase++;
-            task->tTimer = 0;
-            task->tHeight = mon->y2;
-        }
-        break;
-    default: // zakt terug
-        mon->y2 = task->tHeight - (task->tHeight * t) / LO_SETTLE;
-        if (t >= LO_SETTLE)
-        {
-            mon->y2 = 0;
-            ResetSpriteRotScale(task->tSpriteId);
-            DestroyAnimVisualTask(taskId);
-        }
-        break;
+        s16 x = task->tFootX + (Random() % 41) - 20;
+        s16 y = task->tFootY + 4 + (Random() % 5) - 2;
+        FuF_SpawnStream(&sFuFStreamSparkleSpriteTemplate, 0, x, y, x, y - 34, 16, 0, task->tTgtSub - 1);
     }
+    if (t >= task->tDur)
+        DestroyAnimVisualTask(taskId);
 }
 
-#undef tOffX
-#undef tOffY
-#undef tDir
+void AnimTask_FuLiftoffSparkles(u8 taskId)
+{
+    if (FuF_LiftoffInit(taskId))
+        gTasks[taskId].func = AnimTask_FuLiftoffSparkles_Step;
+}
+
 #undef tTgtSub
-#undef tBase
-#undef tHeight
-#undef tHover
+#undef tFootX
+#undef tFootY
+#undef tDur
 #undef tSpriteId
 #undef tTimer
 #undef tPhase

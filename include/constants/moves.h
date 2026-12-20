@@ -1002,6 +1002,8 @@ enum __attribute__((packed)) Move
     MOVE_TOTALITY, // FU: Solclipse
     MOVE_CRIMSON_MOON, // FU: Lunacrim
     MOVE_HERO_DIVE, // FU: Ledinaut
+    MOVE_JAB, // FU: Palpaca-lijn
+    MOVE_SHOWSTOPPER, // FU: Cholucha
     MOVES_COUNT_GEN9,
 
     // Add any custom moves here, not further down!

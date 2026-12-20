@@ -5482,6 +5482,17 @@ static enum MoveEndResult MoveEndClearBits(struct BattleCalcValues *cv)
 
     SetSameMoveTurnValues(cv->moveEffect);
     TryClearChargeVolatile(moveType);
+    // FU: Jab en Showstopper. Alleen een move die echt gebruikt is telt (niet: verlamd, slapend, terugdeinzen).
+    if (!gBattleStruct->unableToUseMove)
+    {
+        // Jab: net gezet (2) geldt voor de volgende move (1); een gebruikte combo (1) vervalt altijd.
+        if (gBattleMons[cv->battlerAtk].volatiles.jabCombo == 2)
+            gBattleMons[cv->battlerAtk].volatiles.jabCombo = 1;
+        else
+            gBattleMons[cv->battlerAtk].volatiles.jabCombo = 0;
+        // Showstopper: onthoud of de vorige move Showstopper was (2) of een andere (1)
+        gBattleMons[cv->battlerAtk].volatiles.showstopperPrev = (cv->moveEffect == EFFECT_SHOWSTOPPER) ? 2 : 1;
+    }
     gProtectStructs[cv->battlerAtk].shellTrap = FALSE;
     gBattleStruct->battlerState[cv->battlerAtk].ateBoost = FALSE;
     gBattleScripting.moveEffect = MOVE_EFFECT_NONE;

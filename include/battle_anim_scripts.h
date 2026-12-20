@@ -1070,6 +1070,8 @@ extern const u8 gBattleAnimMove_EventHorizon[];
 extern const u8 gBattleAnimMove_Totality[]; // FU: data/battle_anim_scripts_fu_d.s
 extern const u8 gBattleAnimMove_CrimsonMoon[];
 extern const u8 gBattleAnimMove_HeroDive[];
+extern const u8 gBattleAnimMove_Jab[]; // FU: data/battle_anim_scripts_fu_e.s
+extern const u8 gBattleAnimMove_Showstopper[];
 extern const u8 gBattleAnimGeneral_MonScared[];
 extern const u8 gBattleAnimGeneral_GhostGetOut[];
 extern const u8 gBattleAnimGeneral_SilphScoped[];

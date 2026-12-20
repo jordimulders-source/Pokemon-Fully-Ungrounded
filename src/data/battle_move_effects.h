@@ -1225,6 +1225,18 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleTvScore = 3,
     },
 
+    [EFFECT_JAB] = // FU: Jab (Palpaca-lijn)
+    {
+        .battleScript = BattleScript_EffectJab,
+        .battleTvScore = 2,
+    },
+
+    [EFFECT_SHOWSTOPPER] = // FU: Showstopper (Cholucha)
+    {
+        .battleScript = BattleScript_EffectHit,
+        .battleTvScore = 3,
+    },
+
     [EFFECT_WATER_SPORT] =
     {
         .battleScript = BattleScript_EffectWaterSport,

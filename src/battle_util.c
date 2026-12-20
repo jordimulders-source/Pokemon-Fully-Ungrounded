@@ -6813,6 +6813,10 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
         if (ctx->terrain == B_TERRAIN_GRASSY && !IsSemiInvulnerable(battlerDef, CHECK_ALL))
             modifier = uq4_12_multiply(modifier, UQ_4_12(0.5));
         break;
+    case EFFECT_SHOWSTOPPER: // FU: Cholucha, x1,5 als de vorige move (sinds het inwisselen) een andere was
+        if (gBattleMons[battlerAtk].volatiles.showstopperPrev == 1)
+            modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
+        break;
     case EFFECT_KNOCK_OFF:
         if (B_KNOCK_OFF_DMG >= GEN_6
             && gBattleMons[battlerDef].item != ITEM_NONE
@@ -6830,6 +6834,13 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
     if (gSpecialStatuses[battlerAtk].gemBoost)
         modifier = uq4_12_multiply(modifier, PercentToUQ4_12AddOne(gSpecialStatuses[battlerAtk].gemParam));
     if (moveType == TYPE_ELECTRIC && gBattleMons[battlerAtk].volatiles.chargeTimer > 0)
+        modifier = uq4_12_multiply(modifier, UQ_4_12(2.0));
+    // FU: Jab (Palpaca-lijn). De move na een rake Jab: punch-moves doen dubbel.
+    // MULTI-HIT (open, Jordi): FU_JAB_ELKE_TREFFER TRUE = bij Comet Punch e.d. verdubbelt elke treffer;
+    // op FALSE zetten = alleen de eerste treffer (multihitString[4] = aantal treffers vóór deze).
+    #define FU_JAB_ELKE_TREFFER TRUE
+    if (gBattleMons[battlerAtk].volatiles.jabCombo == 1 && IsPunchingMove(ctx->move)
+     && (FU_JAB_ELKE_TREFFER || gMultiHitCounter == 0 || gBattleScripting.multihitString[4] == 0))
         modifier = uq4_12_multiply(modifier, UQ_4_12(2.0));
     if (GetMoveEffect(ctx->chosenMove) == EFFECT_ME_FIRST)
         modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));

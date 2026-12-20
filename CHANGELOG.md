@@ -6157,3 +6157,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
   - Cuychu B: "Its long fur covers its eyes, yet Cuychu\nsees just fine: its eyes are trained to\npeer through and past the strands."
   - Categorieën: Cuyby "Guinea Pig" of "Cuddle"; Cuychu "Haystack" of "Shaggy".
 - Open: type Cuychu (Normal of Normal/Grass, POKEMON.md), evolutielevel.
+
+### [v.0.0.1361] - Curiqui: lv 1-moves (voorstel)
+- Jordi: "Of lvl 1 moves bedoel ik, lvl 0 is bij evolutie toch? alleen herbal gift". Bij de evolutie alleen Herbal Gift; Magical Leaf 38, Leech Seed 41, Ingrain 48 terug. Voorstel lv 1: Moonlight, Aromatherapy, Jungle Healing, Lunar Blessing, Helping Hand, Trick.

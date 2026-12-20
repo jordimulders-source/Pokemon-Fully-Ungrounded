@@ -334,7 +334,7 @@ for s in soorten:
         L += ['        .isSubLegendary = TRUE,' if s['const'].startswith('REGI') else '        .isRestrictedLegendary = TRUE,',
               '        .isFrontierBanned = TRUE,', '        .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,']
     if d.get('evolutions'):
-        L += ['        .evolutions = EVOLUTION(' + ',\n                                '.join('{%s, %s, SPECIES_%s}' % tuple(e) for e in d['evolutions']) + '),']
+        L += ['        .evolutions = EVOLUTION(' + ',\n                                '.join(('{%s, %s, SPECIES_%s, CONDITIONS({%s})}' if len(e) == 4 else '{%s, %s, SPECIES_%s}') % tuple(e) for e in d['evolutions']) + '),']
     L += [f'        .levelUpLearnset = s{s["symbool"]}LevelUpLearnset,',
           f'        .teachableLearnset = s{s["symbool"]}TeachableLearnset,',
           f'        .eggMoveLearnset = s{s["symbool"]}EggMoveLearnset,', '    },', '']

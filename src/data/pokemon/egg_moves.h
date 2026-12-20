@@ -6372,6 +6372,12 @@ static const u16 sCholuchaEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sBandolingoEggMoveLearnset[] = {
+    MOVE_BABY_DOLL_EYES,
+    MOVE_TICKLE,
+    MOVE_SAND_ATTACK,
+    MOVE_LAST_RESORT,
+    MOVE_SUPER_FANG,
+    MOVE_YAWN,
     MOVE_UNAVAILABLE,
 };
 static const u16 sCoathiefEggMoveLearnset[] = {

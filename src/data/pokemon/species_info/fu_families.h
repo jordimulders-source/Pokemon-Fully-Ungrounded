@@ -198,29 +198,29 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .baseSpAttack  = 35,
         .baseSpDefense = 40,
         .types = MON_TYPES(TYPE_DARK),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(12.5), // VOORLOPIG
+        .catchRate = 45,
+        .expYield = 62,
+        .evYield_Speed = 1,
+        .genderRatio = PERCENT_FEMALE(12.5),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
         .abilities = { ABILITY_PICKPOCKET, ABILITY_SUPER_LUCK, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Bandolingo"),
         .cryId = CRY_BANDOLINGO,
         .natDexNum = NATIONAL_DEX_BANDOLINGO,
         .categoryName = _("Scavenger"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 4,
+        .weight = 45,
         .description = COMPOUND_STRING(
             "Quick and nimble, Bandolingo know no\n"
             "other life than scavenging and stealing.\n"
             "Their claws are made for running,\n"
             "leaping, climbing and grabbing alike."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonScale = 491,
+        .pokemonOffset = 17,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Bandolingo,
@@ -259,28 +259,28 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .baseSpAttack  = 40,
         .baseSpDefense = 55,
         .types = MON_TYPES(TYPE_DARK),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(12.5), // VOORLOPIG
+        .catchRate = 45,
+        .expYield = 142,
+        .evYield_Speed = 2,
+        .genderRatio = PERCENT_FEMALE(12.5),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
         .abilities = { ABILITY_PICKPOCKET, ABILITY_SUPER_LUCK, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BLACK,
         .speciesName = _("Coathief"),
         .cryId = CRY_COATHIEF,
         .natDexNum = NATIONAL_DEX_COATHIEF,
         .categoryName = _("Bandit"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 8,
+        .weight = 160,
         .description = COMPOUND_STRING(
             "Everyone thinks Coathief are cute, but\n"
             "their gangs cause utter chaos, stealing\n"
             "food from people and Pokémon alike."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonScale = 362,
+        .pokemonOffset = 12,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Coathief,
@@ -319,29 +319,29 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .baseSpAttack  = 45,
         .baseSpDefense = 85,
         .types = MON_TYPES(TYPE_DARK),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(12.5), // VOORLOPIG
+        .catchRate = 45,
+        .expYield = 265,
+        .evYield_Speed = 3,
+        .genderRatio = PERCENT_FEMALE(12.5),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
         .abilities = { ABILITY_PICKPOCKET, ABILITY_SUPER_LUCK, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Vigiloot"),
         .cryId = CRY_VIGILOOT,
         .natDexNum = NATIONAL_DEX_VIGILOOT,
         .categoryName = _("Vigilante"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 12,
+        .weight = 380,
         .description = COMPOUND_STRING(
             "Calculating and cunning, Vigiloot move\n"
             "in the shadows. They look after weak\n"
             "Pokémon that cannot fend for themselves,\n"
             "which makes them hugely popular."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonScale = 282,
+        .pokemonOffset = 4,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Vigiloot,
@@ -790,12 +790,12 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_KISKIDDO] = // "Kiskiddo"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 45,
+        .baseAttack    = 60,
+        .baseDefense   = 40,
+        .baseSpeed     = 70,
+        .baseSpAttack  = 35,
+        .baseSpDefense = 35,
         .types = MON_TYPES(TYPE_NORMAL, TYPE_FLYING),
         .catchRate = 45, // VOORLOPIG
         .expYield = 100, // VOORLOPIG
@@ -851,12 +851,12 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_PRINCADEE] = // "Princadee"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 70,
+        .baseAttack    = 90,
+        .baseDefense   = 65,
+        .baseSpeed     = 105,
+        .baseSpAttack  = 90,
+        .baseSpDefense = 65,
         .types = MON_TYPES(TYPE_FIRE, TYPE_FLYING),
         .catchRate = 45, // VOORLOPIG
         .expYield = 100, // VOORLOPIG
@@ -904,6 +904,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(Princadee)
+        .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_SUNPEROR, CONDITIONS({IF_KNOWS_MOVE, MOVE_CROWN_FLARE})}),
         .levelUpLearnset = sPrincadeeLevelUpLearnset,
         .teachableLearnset = sPrincadeeTeachableLearnset,
         .eggMoveLearnset = sPrincadeeEggMoveLearnset,
@@ -911,12 +912,12 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_SUNPEROR] = // "Sunperor"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 95,
+        .baseAttack    = 80,
+        .baseDefense   = 90,
+        .baseSpeed     = 75,
+        .baseSpAttack  = 125,
+        .baseSpDefense = 105,
         .types = MON_TYPES(TYPE_FIRE, TYPE_PSYCHIC),
         .catchRate = 45, // VOORLOPIG
         .expYield = 100, // VOORLOPIG
@@ -926,7 +927,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_DROUGHT, ABILITY_NONE, ABILITY_NONE },
+        .abilities = { ABILITY_DROUGHT, ABILITY_MAGIC_GUARD, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Sunperor"),
         .cryId = CRY_SUNPEROR,

@@ -6144,7 +6144,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1358] - Curiqui: level 0-moves (voorstel)
 - Jordi: "Geef Curiqui ook wat level 0 moves". Voorstel in `POKEMON.md`: bij de evolutie Herbal Gift, Magical Leaf, Leech Seed en Ingrain (eerst lv 38, 41 en 48); Grass Knot 44, Grassy Terrain 52 en Gamma Burst 56 blijven.
 
-### [v.0.0.1359] - Bandolingo-lijn: Super Luck
+### [v.0.0.1359] - Bandolingo-lijn: learnset ronde 1
 - Concept learnset (Bandolingo, Coathief, Vigiloot) met drie builds voor Vigiloot in `docs/concept/POKEMON.md`; nog niets in de ROM.
 
 ### [v.0.0.1360] - Cuyby-lijn: voorstellen stats, ability en Pokédex
@@ -6168,7 +6168,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi koos sterk "Re-Entry is vet, Moonfall ook en Supernova" en midden "Barycenter, Liftoff en Gravity Assist"; Cosmic sterk tegen snelle Pokémon "via de moves" (geen typeregel).
 - Re-entry (120/100, contact, 1/3 terugslag, 10% brandwond, ontdooit, PP 15), Moonfall (100/85, hoge crit, PP 5), Supernova (130/100, contact, eigen Def/Sp. Def −1, PP 5), Gravity Assist (80/100, contact, schade met de Speed van het doelwit (incl. stages) i.p.v. eigen Atk; nieuw `EFFECT_GRAVITY_ASSIST`, PP 10), Barycenter (70/100, contact, ruilt Speed na een treffer; nieuw `MOVE_EFFECT_SPEED_SWAP`, PP 10), Liftoff (75/100, contact, doelwit zweeft 3 beurten zoals Telekinesis; nieuw `MOVE_EFFECT_TELEKINESIS`, PP 15). Tests `cosmic_moves_4.c` (13, allemaal geslaagd). Animaties voorlopig hergebruikt; eigen animaties volgen.
 
-### [v.0.0.1364] - Bandolingo-lijn: Super Luck
+### [v.0.0.1364] - Bandolingo-lijn: learnset in de ROM
 - Jordi: "je bent alleen niet consistent, bandolingo kan moves leren die coathief niet kan leren, etc. Dat moet nog erbij, verder alle keuzes prima". Learnsets voluit per fase in `POKEMON.md`; elke fase heeft alle moves van de vorige op hetzelfde level, Beat Up (evolutie Coathief) staat bij Vigiloot op lv 1. Bandolingo 21, Coathief 33, Vigiloot 46 moves.
 - In `fu_data.json` (`levelUp`), `gen_9.h` en `all_learnables.json`. Evoluties nog voorlopig (lv 16/36). Game en battle sim bouwen.
 - Jordi: "En geef Vigiloot ook lvl 1 moves, noteer ook dat we dat voor elke final evo doen": regel in `docs/lessen/TRAINERS.md`; voorstel lv 1-moves Vigiloot volgt.
@@ -6201,7 +6201,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Guinea Pig en Haystack, cuychu normal, maar krijgt wel wat grass moves". Categorieën in de ROM; Cuychu blijft puur Normal (stond al zo). Grass-moves komen bij de movepool.
 - `make -j8` en `make battlesim -j8` bouwen.
 
-### [v.0.0.1369] - Bandolingo-lijn: Super Luck Bandolingo-lijn
+### [v.0.0.1369] - Vigiloot: lv 1-moves; coverage Bandolingo-lijn
 - Jordi: "allemaal": Vigiloot leert op lv 1 ook Bestow, Comeuppance, After You, Quick Guard en Fake Tears (51 moves). In de ROM; game en battle sim bouwen.
 - Coverage (typetabel uit de repo): de level-up-aanvalstypes (Dark, Normal, Steel, Flying, Bug, Ghost) raken 9 types supereffectief en geen enkel type of dubbeltype resist ze allemaal. Zwakke plek Fairy: alleen Metal Claw (50) raakt die supereffectief. TM-opties voor later (Ungrounded-TM-lijst): Close Combat/Brick Break, Poison Jab, Iron Head, Stone Edge, Play Rough.
 
@@ -6231,7 +6231,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Eigen animaties voor Re-entry (omhoog, close-up met hitteschild, inslag, verkoold terug), Moonfall (maanbrok valt uit een sterrenhemel), Supernova, Gravity Assist, Barycenter (dubbelster om een lichtend middelpunt, Speed-stromen kruisen) en Liftoff (`data/battle_anim_scripts_fu_e/f.s`, nieuwe graphics `fu_moon_chunk.png`, `fu_heat_shield.png`).
 - Jordi: Re-entry, Moonfall en Barycenter goed ("verder vind ik ze tof"; Re-entry: "bij re-entry is het niet heel erg"). Gravity Assist en Liftoff: "graag zonder dat de sprite van plek verandert, dat ziet er met de rug gek uit"; Supernova: "graag zonder dat de sprite beweegt, dat ziet er gek uit omdat de onderkant dan duidelijk geknipt eruit ziet". Ronde 2 loopt.
 
-### [v.0.0.1378] - Bandolingo-lijn: Super Luck
+### [v.0.0.1378] - Bandolingo-lijn: evoluties lv 17 en 37
 - Jordi: "level 17 en 37". Bandolingo → Coathief op lv 17, Coathief → Vigiloot op lv 37 (`fu_data.json` `evolutions`, generator opnieuw gedraaid). Game en battle sim bouwen.
 
 ### [v.0.0.1379] - Cuyby-lijn: learnset concept ronde 2
@@ -6293,6 +6293,25 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1393] - Ruggen: Dragonite uit alle open prompts
 - Jordi: "dragonite heeft die geen referentie van, dus dat moet eruit". "framed like Dragonite's back sprite" uit alle 35 open rugprompts gehaald (werkbank, pakketten, `nieuwe_kader.py`); les in `GEMINI.md` aangepast.
 
-### [v.0.0.1392] - Ruggen: Singulord minder geknipt, Blasphlamous-staart
+### [v.0.0.1394] - Herbal Gift: animatie ronde 2 gekozen
+- Jordi: "Ronde 2". De animatie van 2,9 s blijft in de ROM.
+
+### [v.0.0.1395] - Kiskiddo-lijn: stats, Magic Guard en Crown Flare
+- Jordi: "Stats goed, Magic Guard en crown flare". Stats Kiskiddo 45/60/40/35/35/70, Princadee 70/90/65/90/65/105, Sunperor 95/80/90/125/105/75; Sunperor Drought/Magic Guard (`fu_data.json`, ROM).
+- Nieuwe move **Crown Flare** (`MOVE_CROWN_FLARE`, signature Sunperor): Fire, special, 80 power, 100 acc, 10 PP, verhoogt altijd de Sp. Atk van de gebruiker. Animatie tijdelijk die van Fiery Dance.
+- Princadee leert Crown Flare op lv 45 (rest van de learnset nog `// VOORLOPIG`) en evolueert in Sunperor zodra hij hem kent (`IF_KNOWS_MOVE`, zoals Yanmega). `fu_soorten.py` kent nu een vierde veld in `evolutions` (voorwaarde).
+- Tests `test/battle/grounded/fu_crown_flare.c` (4/4): waarden, Sp. Atk +1, evolutie Princadee alleen met Crown Flare, Kiskiddo op lv 18.
+
+### [v.0.0.1396] - Zapacha: lore en voorstellen
+- Lore van Jordi letterlijk in `POKEMON.md` (nieuwe sectie Zapacha).
+- Voorstellen voor categorie, Pokédex en abilities erbij; nog niet in de ROM (wacht op Jordi's keuze).
+
+### [v.0.0.1396] - Bandolingo-lijn helemaal compleet
+- Jordi: "maak alles compleet voor de bandolingo lijn" en "en noteer dat dit vanaf nu telkens gebeurt" (regel in `docs/lessen/TRAINERS.md` en de Stand van zaken).
+- Geen `// VOORLOPIG` meer bij Bandolingo, Coathief en Vigiloot: geslacht 87,5% mannelijk, catch rate 45, EXP 62/142/265, EV Speed 1/2/3, Medium Slow, Field, 20 cycli, 0,4 m / 4,5 kg, 0,8 m / 16,0 kg, 1,2 m / 38,0 kg (Pokédex-schaal als bestaande soorten van die lengte).
+- Egg moves: Baby-Doll Eyes, Tickle, Sand Attack, Last Resort, Super Fang, Yawn. 32 TM's/HM's voor de hele lijn (lijst in `POKEMON.md`), o.a. Poison Jab, Iron Head en Play Rough tegen Fairy.
+- Game en battle sim bouwen.
+
+### [v.0.0.1397] - Ruggen: Singulord minder geknipt, Blasphlamous-staart
 - Singulord: rug geknipt op 54 rijen i.p.v. 42 (Claude koos, Jordi: "Singulord mag jij kiezen"): meer lijf in beeld, maat 1,04× de front (echte Gen 3-eindvormen 0,90–1,14). In `rug_af/`, `bouw.py` (KNIP) en `graphics/pokemon/singulord/back.png`; uit de werkbank (status af).
 - Blasphlamous: kop was qua grootte goed (lage meting kwam door het knippen), maar "de vlam zit niet vast aan het uiteinde van de staart" (Jordi) → blijft in de werkbank; prompt met een TAIL-alinea (staart één doorlopende lijn tot in de vlam) en de kop even groot als op de front.

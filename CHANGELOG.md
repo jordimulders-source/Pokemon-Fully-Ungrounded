@@ -6318,3 +6318,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1398] - Bandolingo-lijn goedgekeurd
 - Jordi over de technische waarden, egg moves en TM's: "yes". De lijn is af.
+
+### [v.0.0.1399] - Nocticue-lijn: voorstel TM's, egg moves, lengte/gewicht
+- Jordi: "laten we dat doen". Voorstel in `docs/concept/POKEMON.md` (nachtaap-lijn); nog niets in de ROM.

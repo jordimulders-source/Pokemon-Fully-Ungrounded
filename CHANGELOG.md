@@ -6148,7 +6148,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Concept learnset (Bandolingo, Coathief, Vigiloot) met drie builds voor Vigiloot in `docs/concept/POKEMON.md`; nog niets in de ROM.
 
 ### [v.0.0.1360] - Cuyby-lijn: voorstellen stats, ability en Pokédex
-- Voorstel stats (HP/Atk/Def/SpA/SpD/Spe), tweefasige Normal-lijn: Cuyby 55/30/50/30/45/50 (260; Lechonk 254, Bidoof 250); Cuychu 100/70/115/45/95/45 (470; boven Linoone 420 en Furret 415, onder Oinkologne 489). Cuyby zwak in gevechten; Cuychu traag en stevig door de vacht.
+- Voorstel stats (HP/Atk/Def/SpA/SpD/Spe), tweefasige Normal-lijn: Cuyby 55/30/50/30/45/50 (260; Lechonk 254, Bidoof 250); Cuychu 100/70/115/45/95/45 (470; vergeleken met vanilla Linoone/Furret, fout: in de repo zijn Linoone 485, Furret 465, Oinkologne 489, Bibarel 410, Zigzagoon 285). Cuyby zwak in gevechten; Cuychu traag en stevig door de vacht.
 - Ability (twee slots, zoals bij de Palpaca-lijn; kandidaten uit de repo): Cute Charm ("May infatuate on contact.") bij het schattige uiterlijk; Fluffy ("Halves contact, heat hurts."), Fur Coat ("Halves physical damage.", erg sterk) of Overcoat ("Blocks weather and powder.") bij de vacht van Cuychu; Keen Eye ("Accuracy can't be lowered.") bij de ogen die door de vacht kijken; Run Away ("Enables a sure getaway.") bij gevechten ontlopen.
 - Voorstellen Pokédex (keuze open):
   - Cuyby A: "Cuyby roam freely through towns, for\nthey are peaceful by nature. Few trainers\nhave the heart to battle one once it\nlooks up at them."

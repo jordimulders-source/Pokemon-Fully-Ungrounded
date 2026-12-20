@@ -172,6 +172,10 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Awki (fase 2, Jordi 7 nov):** koningstiran met **gesloten kuif** (hamerkop), gele franje, kleine gouden oorvlekken, caracarabouw begint. Experiment: A = vuur in de kuif, B = vuur als vleugelpatroon van Andes-**trapdriehoeken** (*escalonado*). Prompts: `sprites/koningstiran/gemini/PROMPT_AWKI.md`.
 - **Late evolutie, Bisharp-idee (Jordi, 7 nov):** "ik heb sowieso al besloten dat dit een best wel latere evolutie wordt, deze fire/flying vogel ziet er al vrij sterk uit en fully evolved, dat is niet erg, dan maken we er gewoon een bisharp idee van, dat de sapa inca gewoon echt heel goed wordt".
 - **Eindvorm:** hybride met de bergcaracara (zie `docs/concept/sprites/koningstiran/SPEC.md`).
+- **Lore Kiskiddo (Jordi, 20 dec, letterlijk):** "Kiskiddo is een veelvoorkomende vogel pokemon, zit in steden maar ook de natuur en is vrij luid. Ze houden alles in de gaten en mensen krijgen hun nieuws vaak door de aanwezigheid van Kiskiddo. Hij is sterk en trots, de boodschapper van andere vogel pokemon, ze volgen instructies van princadee en aanbidden Sunperor"
+- **Lore Princadee (Jordi, 20 dec, letterlijk):** "Princadee is de kroonprins van de stammen en heeft een leger aan Kiskiddo klaar staan die luisteren naar zijn commando's. De kuif op zijn hoofd wordt groter naarmate Princadee ouder worden, maar kan nooit volledig open. Ze zijn in staat om te vechten, maar doen het amper."
+- **Lore Sunperor (Jordi, 20 dec, letterlijk):** "Sunperor is de koning van stammen van Kiskiddo en Princadee. Krachtig en wijs, met een grote kroon, hoe groter de kroon, hoe hoger de positie binnen alle Sunperor wereldwijd. Hij draagt zijn eigen staart als staf, en daar kan hij vlammen en psychic powers mee oproepen"
+- **Pokédex-entries en categorieën:** voorstellen A/B in de chat (20 dec); keuze open.
 - **Open:** ~~namen~~ (af, Jordi 20 nov: Kiskiddo → Princadee → Sunperor), of het mannetje/vrouwtje-verschil (rood/geel) vervalt omdat de kleur per fase al wisselt.
 
 ## Regional forms (besloten)

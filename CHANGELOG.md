@@ -6220,3 +6220,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1374] - Cuyby evolueert op level 20
 - Jordi: "Level 20". `EVO_LEVEL, 20` Cuyby → Cuychu in `fu_data.json` en de ROM. `make -j8` en `make battlesim -j8` bouwen.
+
+### [v.0.0.1375] - Bandolingo-lijn: evoluties lv 17 en 37
+- Jordi: "level 17 en 37". Bandolingo → Coathief op lv 17, Coathief → Vigiloot op lv 37 (`fu_data.json` `evolutions`, generator opnieuw gedraaid). Game en battle sim bouwen.

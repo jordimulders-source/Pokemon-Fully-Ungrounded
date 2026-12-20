@@ -11,7 +11,7 @@ def main(S=5, C=6):
     rij = [(n, p) for n, p in maak.soorten() if os.path.splitext(os.path.basename(p))[0] in TEKEN]
     cw, ch = 64 + 16 * S + 26, 16 * S + 34
     img = Image.new('RGB', (C * cw + 10, 50 + ch + 10 + ((len(rij) + C - 1) // C) * ch), (246, 242, 233)); d = ImageDraw.Draw(img)
-    d.text((10, 10), 'Eigen sporen voor soorten zonder poten; bovenaan de Gen 3-voorbeelden', font=fb, fill=(50, 40, 35))
+    d.text((10, 10), 'Afdrukken van het deel dat de grond raakt (zwevers: klein teken); bovenaan de Gen 3-voorbeelden', font=fb, fill=(50, 40, 35))
     for k, s in enumerate(['magnemite', 'magneton', 'dusclops']):
         x, y = 10 + k * cw, 44
         im = Image.open(maak.R + 'graphics/pokemon/%s/footprint.png' % s); px = im.load()

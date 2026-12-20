@@ -5991,7 +5991,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - **Grootte rug vs front:** gemeten bij gen 1–3 (385 soorten): de rug is bijna altijd groter (oppervlak mediaan 1,34×, p90 1,85×, max 2,49× bij Togepi). Alleen Cuyby (3,46), Baltoy (regional) (3,01), Oddish (regional) (2,76), Hummlet (2,64), Swablu (regional) (2,61) en Glyptot (2,56) gaan daarboven. Jordi: "back sprites kunnen groter zijn dan front sprites, dus cuyby enzo hoeven niet te veranderen"; wil hij er later toch een kleiner: "evt de onderkant eraf knippen" (`KNIP`). A/B-proef (Jordi: "doe een a/b test met cuyby en de anderen"): `rug_af/ab/vel.png`, A = rug nu, B = onderkant eraf tot ≤ 1,85× de front (Cuyby 34, Baltoy (regional) 32, Oddish (regional) 36, Hummlet/Swablu (regional)/Glyptot 39 rijen; `ab_knip.py`); wacht op Jordi. Kleinere versies met een grover raster (`rug_af/klein.py`, `klein/vel.png`) alleen als naslag.
 - `rug_af/bouw.py` heeft nu een functie `bouw()` (zelfde uitkomst, gecontroleerd op alle 135 ruggen). `meet.py` en `fu_soorten.py` opnieuw gedraaid: geen wijzigingen.
 
-### [v.0.0.1330] - Hero Dive goedgekeurd
+### [v.0.0.1332] - Hero Dive goedgekeurd
 - Jordi: "hero dive goed nu". Alle nieuwe Cosmic-moves en hun animaties zijn daarmee goedgekeurd.
 
 ### [v.0.0.1332] - Zwevers Errorlog, Malhydra en Missingraph.; shiny-vastloper ANIM_V_SHAKE_H_SLIDE

@@ -66,6 +66,7 @@
     "description": ["Its messy coat shields it from attacks", "and harsh weather alike. In dry grass,", "Cuychu is easily mistaken for a haystack."]
   },
   "KISKIDDO": {
+    "evolutions": [["EVO_LEVEL", 18, "PRINCADEE"]],
     "abilities": ["ABILITY_KEEN_EYE", "ABILITY_FRISK", "ABILITY_NONE"],
     "category": "Messenger",
     "description": ["Strong and proud messengers of the bird", "Pokémon. They keep an eye on everything,", "follow the orders of Princadee and", "worship Sunperor."]

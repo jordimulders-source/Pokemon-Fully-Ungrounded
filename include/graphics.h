@@ -2419,6 +2419,10 @@ extern const u32 gBattleAnimSpriteGfx_FuAccretionDisk[]; // FU
 extern const u16 gBattleAnimSpritePal_FuAccretionDisk[];
 extern const u32 gBattleAnimSpriteGfx_FuEclipse[]; // FU
 extern const u16 gBattleAnimSpritePal_FuEclipse[];
+extern const u32 gBattleAnimSpriteGfx_FuMoonChunk[]; // FU
+extern const u16 gBattleAnimSpritePal_FuMoonChunk[];
+extern const u32 gBattleAnimSpriteGfx_FuHeatShield[]; // FU
+extern const u16 gBattleAnimSpritePal_FuHeatShield[];
 extern const u32 gBattleAnimSpriteGfx_GreenSpike[];
 extern const u32 gBattleAnimSpriteGfx_Pokeblock[];
 extern const u32 gBattleAnimSpriteGfx_WhiteFeather[];

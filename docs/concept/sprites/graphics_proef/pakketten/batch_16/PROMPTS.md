@@ -16,6 +16,23 @@ Werkwijze en sjablonen: `../../PROMPTS.md`. Elke prompt in een nieuw gesprek, al
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body (framed like Dragonite's back sprite in Ruby/Sapphire/Emerald).
+
+Body plan (keep it): a stocky humanoid that is a living sculpture of pale blue ice with sharp facets, standing wide in a boxing stance, with a jagged icy top on its head and large cube-shaped ice fists that grow straight out of its forearms, one raised high in an uppercut; we see its faceted icy back, the broad shoulders, the raised cube fist and the legs; the uppercut fist is raised high at the RIGHT side; the head is turned in profile over its shoulder at the right side so one eye and the jaw are visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: anything cut off by the left, right or top edge of the image; a small creature with lots of empty space around it; boxing gloves; round fists; clothing or a tunic; snow instead of clear ice; a smile; the raised fist at the left side.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Nieuwe prompt (Jordi, 20 dec: links/rechts afgekapt, "de rest moet opnieuw en mag de werkbank in").
+
+### Rug (oud: links/rechts afgekapt)
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
 Body plan (keep it): a stocky humanoid that is a living sculpture of pale blue ice with sharp facets, standing wide in a boxing stance, with a jagged icy top on its head and large cube-shaped ice fists that grow straight out of its forearms, one raised high in an uppercut; we see its faceted icy back, the broad shoulders, the raised cube fist and the legs; the uppercut fist is raised high at the RIGHT side; the head is turned in profile over its shoulder at the right side so one eye and the jaw are visible.
@@ -76,6 +93,23 @@ Resultaat:
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body (framed like Dragonite's back sprite in Ruby/Sapphire/Emerald).
+
+Body plan (keep it): a swirling teal whirlpool body shaped like a funnel that is wide at the top and narrows to a point at the bottom, with a short row pattern of small glowing cyan dots on the front, and two large separate crystal-like teal fists floating at both sides; we see the back of the swirling funnel with its spiral bands, no dots, and the two floating fists at the sides.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: anything cut off by the left, right or top edge of the image; a small creature with lots of empty space around it; the glowing dots on the back; arms connecting the fists; legs; a face.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Nieuwe prompt (Jordi, 20 dec: links/rechts afgekapt, "de rest moet opnieuw en mag de werkbank in").
+
+### Rug (oud: links/rechts afgekapt)
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
 Body plan (keep it): a swirling teal whirlpool body shaped like a funnel that is wide at the top and narrows to a point at the bottom, with a short row pattern of small glowing cyan dots on the front, and two large separate crystal-like teal fists floating at both sides; we see the back of the swirling funnel with its spiral bands, no dots, and the two floating fists at the sides.
@@ -94,6 +128,33 @@ Frame 2: categorie S, per script (geen Gemini).
 ## Regicosmo: bijlage `regicosmo_front_8x.png`
 
 ### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body (framed like Dragonite's back sprite in Ruby/Sapphire/Emerald).
+
+Body plan: a large orange-red planet with a darker brown band around its middle, with six small floating bodies around it like a golem's arms and feet. On the back we see the back of the planet: plain orange-red with the brown band, WITHOUT the glowing cyan dots.
+
+Placement, measured on my image and mirrored left to right, because we see it from behind:
+1. The big planet is in the middle, about half of the image wide. It sits LOW: its top is about a quarter of the image below the top edge, and its lower part is cut off by the bottom edge of the image.
+2. The FEET are NOT visible: the two rocks under the planet on my image (the dark grey one and the tan one) are below the bottom edge of the image, so they are not in the picture.
+3. The four other bodies float right next to the planet's sides, close to it, at the height of the planet's MIDDLE, never above the top of the planet:
+   - On the LEFT side, upper: the small ringed orange planet, at the height of the upper part of the big planet.
+   - On the LEFT side, lower: the round grey moon, at the height of the lower part of the big planet.
+   - On the RIGHT side, upper: the round pale blue moon, at the height of the upper part of the big planet.
+   - On the RIGHT side, lower: the brown rock, at the height of the lower part of the big planet.
+4. Nothing floats above the planet. The top of the image above the planet is empty.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: anything cut off by the left, right or top edge of the image; bodies floating above the planet in an arc; the two rocks under the planet; the glowing dots on the back; arms, legs or a face; a ring around the big planet.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Nieuwe prompt (Jordi, 20 dec: links/rechts afgekapt, "de rest moet opnieuw en mag de werkbank in").
+
+### Rug (oud: links/rechts afgekapt)
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 

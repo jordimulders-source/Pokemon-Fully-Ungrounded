@@ -49,6 +49,25 @@ Resultaat:
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body (framed like Dragonite's back sprite in Ruby/Sapphire/Emerald).
+
+Body plan (keep it): a long serpent bent in big S-shaped loops, its body pink near the head and turning red toward the tail, with a cream-yellow head that looks like a flame with pink flame edges, a few small orange sparkles around the head, and the tail ending in a pointed pink firework rocket with yellow stripes; we see the pink and red loops of the body from the back and the rocket tail; the flame head is turned in profile at the right side so one eye is visible.
+
+TAIL (the most important part, it went wrong before): the serpent is ONE continuous body from the head to the rocket. Follow it: the flame head at the right, then the pink neck, then the red loops, and then the tail end of the red body narrows and runs DIRECTLY into the base of the pink firework rocket. The rocket is the tip of the tail and is firmly attached to it: no gap, no knot, no separate loop between the tail and the rocket. The red tail and the rocket are one piece, like the front image where the red body ends in the rocket.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a rocket that floats loose or is separated from the body; a tail that ends in a knot or loop before the rocket; anything cut off by the left or right edge of the image; a small creature with lots of empty space around it; legs or wings; a dragon head with horns; the rocket tail missing; the body coiled into a closed ring.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Nieuwe prompt (Jordi, 20 dec: links/rechts afgekapt, "de rest moet opnieuw en mag de werkbank in").
+
+### Rug (oud: links/rechts afgekapt)
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
 Body plan (keep it): a long serpent bent in big S-shaped loops, its body pink near the head and turning red toward the tail, with a cream-yellow head that looks like a flame with pink flame edges, a few small orange sparkles around the head, and the tail ending in a pointed pink firework rocket with yellow stripes; we see the pink and red loops of the body from the back and the rocket tail; the flame head is turned in profile at the right side so one eye is visible.
@@ -157,6 +176,23 @@ Resultaat:
 ## Buzzquito: bijlage `buzzquito_front_8x.png`
 
 ### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body (framed like Dragonite's back sprite in Ruby/Sapphire/Emerald).
+
+Body plan (keep it): a robotic mosquito with a dark grey and purple body with yellow marks at the joints, a head with a black visor with angry glowing purple eyes, a long thin needle nose that starts at the bottom of the face, below the visor, and points forward and down, two pairs of large grey wings with yellow edges that all rise up and back from the top of the body, close together, toward the upper left, and long thin legs; we see the segmented back, all four wings and the long legs; the head is turned in profile at the right side so the purple visor and the long needle below it are visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: anything cut off by the left or right edge of the image; a small creature with lots of empty space around it; the needle above the eyes or on top of the head; wings spread out to both sides like a cross; real insect eyes; a mouth; short legs; wings without yellow edges.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Nieuwe prompt (Jordi, 20 dec: links/rechts afgekapt, "de rest moet opnieuw en mag de werkbank in").
+
+### Rug (oud: links/rechts afgekapt)
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 

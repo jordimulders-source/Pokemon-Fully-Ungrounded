@@ -6003,7 +6003,31 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Vergeleken met de Ungrounded-versies in de ROM: frontsprites waren pixel voor pixel gelijk; frame 2, shiny (olijfgroen → paars) en icoon verschilden. Jordi: "rechts" (de nieuwe).
 - `graphics/pokemon/{grimer,muk}/hoenn/`: anim_front.png (frame 2 uit `frame2/batch_d` en `batch_b`), shiny.pal (`shiny/af/`), icon.png (`*_hoenn/icoon/af/`). Animatie ANIM_V_SQUISH_AND_BOUNCE met FRAME(0,10) FRAME(1,15) FRAME(0,10), zoals gekozen in `animids.txt`. De rug blijft de Ungrounded-rug.
 
-### [v.0.0.1334] - Lore Llamauler en Cholucha; bespreking stats Palpaca-lijn
+### [v.0.0.1334] - Ruggen in een gevecht bekeken: knippen, afgekapte zijkanten
+- Jordi: afgeknipte ruggen "kan ik pas zien als ze in een battle zitten". Gevechtsscreenshots met mGBA (`rug_af/gevecht/run.py`: per soort een debugscript `givemon` + `setwildbattle SPECIES_PALPACA` + `dowildbattle`, screenshot bij het actiemenu; vel met `gevecht/vel.py`).
+- **Onderkant geknipt (`KNIP` in `bouw.py`):** Hummlet 39, Glyptot 39 rijen ("hummlet en glyptot prima"); B was bij Cuyby, Baltoy en Oddish te veel ("knip je teveel af"), in een gevecht gekozen uit mildere varianten (`gevecht/ab_gevecht.png`): Cuyby 54, Baltoy (regional) 48, Oddish (regional) 42 ("cuyby en baltoy de 2e en oddish de 4e"). Gevechtspositie opnieuw gemeten, `fu_soorten.py` gedraaid.
+- **Swablu (regional):** links én rechts afgekapt → nieuwe rugprompt in de werkbank (hele breedte, alleen de onderkant mag eraf), status open. Herbruikbaar: `pakketten/nieuwe_kader.py batch_NN "Soort" "reden"`.
+- **Afgekapte zijkanten:** regel (Jordi): links of rechts afkappen mag niet, onder maakt niet uit. Gemeten (opvulkleur tegen de linker- of rechterrand): 46 ruggen, 19 duidelijk (≥ 8 px), 27 met een klein stukje; alleen rechts: Orbiwatch (15 px) en Malhydra (3 px). Alle 46 in een gevecht op `gevecht/afgekapt_gevecht.png`; Jordi kiest welke terug naar de werkbank gaan.
+- `make -j4` en `make battlesim` bouwen.
+
+### [v.0.0.1335] - 26 ruggen opnieuw in de werkbank, knipvoorstellen, bovenrand
+- Jordi over de 46 links/rechts afgekapte ruggen: goed zijn Poliwag, Poliwhirl en Poliwrath (regional), Lanymph, Missingraph., Claydol (regional), Saunowman, Gnometrotter (Ice), Purrpillar, Malhydra, Flytron, Rowmate, Alakazam (regional). Te fixen met knippen: Yakuray, Harvestilt, Glyptot, Rufflet (regional), Krassault ("misschien ook"); voorstellen in een gevecht op `rug_af/gevecht/knip_zijkant.png` (A, tussenversie en precies boven de randpixels).
+- "De rest moet opnieuw en mag de werkbank in": 26 rugprompts aangepast met `pakketten/nieuwe_kader.py` (hele breedte in beeld, alleen onder mag eraf; oude prompt blijft als "Rug (oud)"), status open: Dustly, Pitaleap, Oricorio (cumbia), Picaraio, Orbiwatch, Mamallpa, Pyrowyrm, Pupoodle, Gnometrotter (Rock), Gnometrotter (Grass), Buzzquito, Hitmonlee en Hitmonchan (regional), Bibuilder, Yetitowel, Skinguin, Solclipse, Regiaqua, Cosmodome, Blobble, Sputnot, Lunacrim, Altaria (regional), Shuppetto, Regicosmo, Gloom (regional). Met Kunturay en Swablu (regional) staan er 28 open.
+- **Bovenrand:** Yetitowel is ook bovenaan afgeknipt. In de rug zelf raakt geen enkele soort de bovenrand (bouw.py schuift alles naar onder), dus gemeten in de Gemini-beelden: 17 raken de bovenrand. 6 staan al in de werkbank; de 11 andere in een gevecht op `gevecht/bovenkant_gevecht.png` (Alphyena, Batango, Bootoo, Claydol (regional), Gengas, Krickestro, Kudoro, Ledinaut, Mainglass, Malhydra, Wagogogon).
+
+### [v.0.0.1336] - Ruggen: Orbiwatch- en Pyrowyrm-prompt
+- Orbiwatch (Jordi: "hoofdvorm zit verkeerd om, het hoge stuk zou juist aan onze kant moeten zitten, de voelsprieten zitten lager op het hoofd"): prompt zegt nu dat het hoge deel van de capsule (de achterkant) aan onze kant zit en lager wordt naar de verre kant, en dat de voelsprieten lager op de capsule zitten, niet op het hoogste punt.
+- Pyrowyrm (Jordi: "De staart is niet meer verbonden"): prompt volgt het lijf als één doorlopend geheel van kop tot raket; de staart loopt zonder gat of knoop over in de raket.
+- Live alleen deze twee prompts in de werkbank aangepast (de live prompts van een andere sessie, met "or top" in de AVOID-regel, blijven staan; die staan nog niet in de repo).
+
+### [v.0.0.1337] - 19 nieuwe ruggen omgezet, knippen gekozen
+- Nieuwe Gemini-ruggen (Jordi: "ik heb alles wat Gemini me liet maken tot mijn daglimiet gehit was toegevoegd") omgezet met `bouw.py`: Kunturay, Swablu (regional), Altaria (regional), Bibuilder, Blobble, Buzzquito, Dustly, Gnometrotter (Grass), Gnometrotter (Rock), Lunacrim, Oricorio (cumbia), Picaraio, Pitaleap, Pupoodle, Shuppetto, Skinguin, Solclipse, Sputnot, Yetitowel. Oude beelden in `rug_af/gemini/oud/` en `nat/oud/`.
+- Onderkant geknipt (Jordi: "alle drie de meest linkse geknipte versies zijn goed"): Yakuray 56, Hitmonlee (regional) 54, Cosmodome 36 (`KNIP`).
+- Gevechtsvellen: `rug_af/gevecht/nieuw_gevecht.png` (oud | nieuw) en `knip_gekozen.png`. Nog een klein randje links (zoals in het Gemini-beeld): Bibuilder, Yetitowel, Gnometrotter (Rock), Swablu (regional), Shuppetto.
+- Nog open in de werkbank: Alphyena, Gengas, Hitmonchan (regional), Kudoro, Ledinaut, Mainglass, Mamallpa, Regiaqua, Regicosmo, Wagogogon, Orbiwatch, Pyrowyrm.
+- `meet.py` en `fu_soorten.py` opnieuw gedraaid; game en battle sim bouwen.
+
+### [v.0.0.1338] - Lore Llamauler en Cholucha; bespreking stats Palpaca-lijn
 - Jordi's lore van Llamauler en Cholucha letterlijk in `docs/concept/POKEMON.md` (Fighting: lamoïden-lijn), met de stand van de bespreking.
 - Stats (Jordi: "Stats voorstel vind ik goed"): Palpaca 60/70/58/25/52/45 (310), Llamauler 80/95/75/30/70/55 (405), Cholucha 100/125/95/35/90/80 (525) (HP/Atk/Def/SpA/SpD/Spe). Nog niet in de ROM. Bulk Cholucha (HP×Def 9500, HP×SpD 9000) net onder Swampert (10450/10450), boven Incineroar (8550/8550).
 - Open: ability (één voor de hele lijn; voorstellen Rock Head, Inner Focus, Stamina of een nieuwe "Hard Headed"), Jab (A 30 + volgende punch ×1,5; B 20 met +1 prioriteit + volgende punch kritiek; ×2-versie is over twee beurten maar +30 power), geslacht (Cholucha als vrouwtje: 87,5% vrouwelijk, 50/50 of alleen vrouwtjes evolueren).

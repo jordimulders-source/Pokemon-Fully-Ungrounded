@@ -160,6 +160,23 @@ Resultaat:
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body (framed like Dragonite's back sprite in Ruby/Sapphire/Emerald).
+
+Body plan (keep it): a large golden antelope with thin white vertical stripes on its flanks, a shaggy darker golden mane over the neck and shoulders, large pink-lined ears and two very long pale grey steel horns twisting up in wide spirals; we see its golden back with the white stripes and the mane, the short tail and the rear legs; the head is turned in profile over its shoulder at the right side so one eye, one pink ear and the long spiral horns are visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: anything cut off by the left, right or top edge of the image; a small creature with lots of empty space around it; short or straight horns; brown or grey fur; the white stripes missing; a smile.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Nieuwe prompt (Jordi, 20 dec: bovenkant afgeknipt in het Gemini-beeld, "moeten ook terug naar de werkbank").
+
+### Rug (oud: links/rechts afgekapt)
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
 Body plan (keep it): a large golden antelope with thin white vertical stripes on its flanks, a shaggy darker golden mane over the neck and shoulders, large pink-lined ears and two very long pale grey steel horns twisting up in wide spirals; we see its golden back with the white stripes and the mane, the short tail and the rear legs; the head is turned in profile over its shoulder at the right side so one eye, one pink ear and the long spiral horns are visible.

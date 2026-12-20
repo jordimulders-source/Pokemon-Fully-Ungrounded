@@ -6191,6 +6191,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Cholucha krijgt op lv 1 ook Taunt, Block en Circle Throw (Jordi: "Level 1 moves bedoel ik"); Taunt staat niet meer op lv 39.
 - Evoluties: Palpaca → Llamauler lv 16, Llamauler → Cholucha lv 36. `fu_soorten.py` kent nu het veld `evolutions`.
 - Bij het mergen met main (fysieke Cosmic-moves gebruikten al `fu_e`/`fu_f`) zijn de animatiebestanden van Jab en Showstopper hernoemd naar `battle_anim_scripts_fu_g.s`, `src/battle_anim_fu_g.c`, `include/battle_anim_fu_g.h`.
+
+### [v.0.0.1368] - Nocticue-lijn: learnsets en Herbal Gift in de ROM
+- Jordi: "Goed, in de ROM". Learnsets van Nocticue, Moonkey en Curiqui (ronde 3 + lv 1-moves van Curiqui) in `fu_data.json` en de ROM; evolutiemoves op lv 0 (Moonkey Moonlight, Curiqui Herbal Gift).
+- **Herbal Gift** (`MOVE_HERBAL_GIFT`, `EFFECT_HERBAL_GIFT`): Grass, status, 10 PP, doelwit gebruiker of partner; heelt 1/2 en geneest de status; faalt bij volle HP zonder status; healing move (Triage +3). AI gebruikt hem bij lage HP of een status. Animatie voorlopig Jungle Healing. Test: `test/battle/grounded/herbal_gift.c` (5/5).
 - `make -j4` en `make battlesim` bouwen. Vrij: ±15,0 MB.
 
 ### [v.0.0.1368] - Cuyby-lijn: categorie en type
@@ -6201,5 +6205,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "allemaal": Vigiloot leert op lv 1 ook Bestow, Comeuppance, After You, Quick Guard en Fake Tears (51 moves). In de ROM; game en battle sim bouwen.
 - Coverage (typetabel uit de repo): de level-up-aanvalstypes (Dark, Normal, Steel, Flying, Bug, Ghost) raken 9 types supereffectief en geen enkel type of dubbeltype resist ze allemaal. Zwakke plek Fairy: alleen Metal Claw (50) raakt die supereffectief. TM-opties voor later (Ungrounded-TM-lijst): Close Combat/Brick Break, Poison Jab, Iron Head, Stone Edge, Play Rough.
 
-### [v.0.0.1370] - Cuyby evolueert op level 20
+### [v.0.0.1370] - Ruggen: consistentiecontrole
+- Jordi: animaties van Jab en Showstopper goed. Vraag: kloppen de ruggen van Palpaca en Cholucha? Nee: oppervlak rug/front 0,84 en 0,73 (Llamauler 1,35; gen 1–3 mediaan 1,32). Batch 01 (eerste ruggen) is met een oudere omzetting gemaakt en Gemini tekende ze klein; ook op het echte raster van het Gemini-beeld blijft het 1,09 en 0,88.
+- Alle ruggen gemeten en per lijn in een gevecht gezet (`rug_af/gevecht/consistentie_lijnen.png`, `meet_consistentie.py`): in 24 lijnen is een evolutie kleiner dan de vorm ervoor. Oorzaak: elke rug los in Gemini gemaakt; de grootte volgde Gemini, niet de front. Les in `docs/lessen/GRAPHICS.md`. Wacht op Jordi.
+
+### [v.0.0.1371] - Lore Kiskiddo-lijn
+- Jordi's lore voor Kiskiddo, Princadee en Sunperor letterlijk in `docs/concept/POKEMON.md` (Koningstiran-lijn). Pokédex-entries en categorieën liggen als voorstel A/B bij Jordi.
+
+### [v.0.0.1372] - Cuyby evolueert op level 20
 - Jordi: "Level 20". `EVO_LEVEL, 20` Cuyby → Cuychu in `fu_data.json` en de ROM. `make -j8` en `make battlesim -j8` bouwen.

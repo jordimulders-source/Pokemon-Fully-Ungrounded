@@ -6122,6 +6122,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Concept learnset en drie voorstellen voor de signature van Curiqui (Herbal Gift, Vine Swing, Wild Growth) in `docs/concept/POKEMON.md`; nog niets gekozen.
 - Opgemerkt: Triage geeft in deze code alleen moves met `healingMove` +3 prioriteit (Heal Pulse wel; Absorb, Giga Drain, Pollen Puff niet).
 
+### [v.0.0.1355] - Nocticue-lijn: Herbal Gift gekozen, learnset ronde 2
+- Signature Curiqui: Herbal Gift (Jordi: "Herbal Gift akkoor"); Grass, status, doelwit of gebruiker heelt 50% en wordt van zijn status genezen. Nog in de code te bouwen.
+- Ronde 1 afgekeurd (feedback letterlijk in `POKEMON.md`). Ronde 2 in `POKEMON.md`: Nocticue staren en licht helen, Moonkey nacht/maan (Stardust, Dazzling Gleam, Moonblast, Cosmic Power, Recover), Curiqui alleen Grass-moves waarbij planten ontstaan; met drie builds.
+- Les in `docs/lessen/TRAINERS.md`: learnsets vanuit lore en builds.
+
 ### [v.0.0.1355] - Share the Loot (signature Vigiloot)
 - Jordi: "Share the Loot prima, maar is dat niet wat dubbelop met Pickpocket?" → nieuwe versie: "Share the Loot zo, met healen van de bank".
 - `MOVE_SHARE_THE_LOOT` / `EFFECT_SHARE_THE_LOOT`: Dark, 80 power, 100%, 15 PP, fysiek, contact. Slaat het item van het doelwit weg (zelfde regels als Knock Off, ook Sticky Hold; zonder de ×1,5); Vigiloot houdt het niet. Daarna herstelt de Pokémon met de laagste HP-verhouding uit het eigen team 1/4 van zijn max. HP, ook als die op de bank zit ("X got a share of the loot!"). Geen item weggeslagen = geen heal; niemand gewond = alleen het wegslaan. Animatie: Knock Off (+ Wish-heal bij een actieve Pokémon).

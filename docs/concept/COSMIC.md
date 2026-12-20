@@ -102,4 +102,4 @@ Matchups en het besluit om het type te maken staan in `CONCEPT.md` (Nieuw type: 
   - Gravity Assist: fysiek 80/100, contact; schade met de Speed van het doelwit in plaats van de eigen Atk (Foul Play met Speed).
   - Barycenter: fysiek 70/100, contact; na de treffer ruilen gebruiker en doelwit hun Speed-waarde.
   - Liftoff: fysiek 75/100, contact; het doelwit zweeft 3 beurten (alle moves raken het, Ground-moves missen; Telekinesis bij een treffer).
-- **Jordi (20 dec): "Kunnen we Cosmic type sterk maken tegen snelle pokemon"** (vraag; opties in de chat van 20 dec).
+- **Cosmic sterk tegen snelle Pokémon (Jordi, 20 dec):** "Kunnen we Cosmic type sterk maken tegen snelle pokemon"; daarna: "via de moves ja, een regel voor het hele type zou compleet inconsistent zijn met alles wat ooit in pokemon is gedaan, het was meer een conclusie dan een suggestie". Het thema zit dus in de moves (Trick Room, Gravity, Gravity Assist, Barycenter, Liftoff), niet in een typeregel.

@@ -7535,6 +7535,8 @@ static void Cmd_setstealthrock(void)
 
     u8 targetSide = GetBattlerSide(gBattlerTarget);
     enum Hazards hazard = (gCurrentMove == MOVE_MOAI_WATCH) ? HAZARDS_MOAI_WATCH : HAZARDS_STEALTH_ROCK; // Project Grounded
+    if (GetMoveEffect(gCurrentMove) == EFFECT_SPACE_JUNK) // FU: eigen hazard naast Stealth Rock
+        hazard = HAZARDS_SPACE_JUNK;
     if (hazard == HAZARDS_MOAI_WATCH) // Project Grounded: stapelbaar tot 3 lagen, zoals Spikes
     {
         if (gSideTimers[targetSide].moaiWatchAmount >= 3)

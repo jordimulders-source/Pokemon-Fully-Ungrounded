@@ -1178,6 +1178,33 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleTvScore = 3,
     },
 
+    [EFFECT_SPACE_JUNK] = // FU: Space Junk
+    {
+        .battleScript = BattleScript_EffectSpaceJunk,
+        .battleTvScore = 0,
+        .encourageEncore = TRUE,
+    },
+
+    [EFFECT_ORBITAL_STRIKE] = // FU: Orbital Strike (Sputnot-lijn)
+    {
+        .battleScript = BattleScript_EffectHit,
+        .battleTvScore = 3,
+    },
+
+    [EFFECT_DOCKING] = // FU: Docking (Sputnot-lijn)
+    {
+        .battleScript = BattleScript_EffectDocking,
+        .battleTvScore = 3,
+        .battleFactoryStyle = FACTORY_STYLE_ENDURANCE,
+        .encourageEncore = TRUE,
+    },
+
+    [EFFECT_EVENT_HORIZON] = // FU: Event Horizon (Singulord-lijn)
+    {
+        .battleScript = BattleScript_EffectHit,
+        .battleTvScore = 3,
+    },
+
     [EFFECT_WATER_SPORT] =
     {
         .battleScript = BattleScript_EffectWaterSport,

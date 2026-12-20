@@ -2027,6 +2027,15 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
           || PartnerMoveIsSameNoTarget(GetPartnerBattler(battlerAtk), move, aiData->partnerMove)) //Only one mon needs to set up Stealth Rocks
             ADJUST_SCORE(-10);
         break;
+    case EFFECT_SPACE_JUNK: // FU
+        if (IsHazardOnSide(GetBattlerSide(battlerDef), HAZARDS_SPACE_JUNK)
+          || PartnerMoveIsSameNoTarget(GetPartnerBattler(battlerAtk), move, aiData->partnerMove))
+            ADJUST_SCORE(-10);
+        break;
+    case EFFECT_DOCKING: // FU: faalt bij volle HP en Def +6
+        if (AI_BattlerAtMaxHp(battlerAtk) && gBattleMons[battlerAtk].statStages[STAT_DEF] >= MAX_STAT_STAGE)
+            ADJUST_SCORE(-10);
+        break;
     case EFFECT_TOXIC_SPIKES:
         if (gSideTimers[GetBattlerSide(battlerDef)].toxicSpikesAmount >= 2)
             ADJUST_SCORE(-10);
@@ -4655,6 +4664,12 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
         if (ShouldRecover(battlerAtk, battlerDef, move, 50))
             ADJUST_SCORE(GOOD_EFFECT);
         break;
+    case EFFECT_DOCKING: // FU: heelt 1/2 en Def +1
+        if (ShouldRecover(battlerAtk, battlerDef, move, 50))
+            ADJUST_SCORE(GOOD_EFFECT);
+        else if (gBattleMons[battlerAtk].statStages[STAT_DEF] < MAX_STAT_STAGE && !HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_SPECIAL))
+            ADJUST_SCORE(WEAK_EFFECT);
+        break;
     case EFFECT_LIFE_DEW:
         if (ShouldRecover(battlerAtk, battlerDef, move, 25))
             ADJUST_SCORE(GOOD_EFFECT);
@@ -4909,6 +4924,7 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
     case EFFECT_CEASELESS_EDGE:
     case EFFECT_SPIKES:
     case EFFECT_STEALTH_ROCK:
+    case EFFECT_SPACE_JUNK: // FU
     case EFFECT_STICKY_WEB:
     case EFFECT_STONE_AXE:
     case EFFECT_TOXIC_SPIKES:
@@ -6236,6 +6252,7 @@ static s32 AI_ForceSetupFirstTurn(enum BattlerId battlerAtk, enum BattlerId batt
     case EFFECT_ACUPRESSURE:
     case EFFECT_TERRAIN:
     case EFFECT_STEALTH_ROCK:
+    case EFFECT_SPACE_JUNK: // FU
     case EFFECT_TOXIC_SPIKES:
     case EFFECT_TRICK_ROOM:
     case EFFECT_WONDER_ROOM:
@@ -6643,6 +6660,7 @@ static s32 AI_PowerfulStatus(enum BattlerId battlerAtk, enum BattlerId battlerDe
         break;
     case EFFECT_SPIKES:
     case EFFECT_STEALTH_ROCK:
+    case EFFECT_SPACE_JUNK: // FU
     case EFFECT_STICKY_WEB:
     case EFFECT_TOXIC_SPIKES:
         if (AI_ShouldSetUpHazards(battlerAtk, battlerDef, move, gAiLogicData))
@@ -6695,6 +6713,7 @@ bool32 DoesSideHaveDamagingHazards(enum BattleSide side)
         case HAZARDS_MOAI_WATCH: // Project Grounded
         case HAZARDS_BRAMBLES: // Project Grounded
         case HAZARDS_OVERKILL: // Project Grounded
+        case HAZARDS_SPACE_JUNK: // FU
             return TRUE;
         default:
             break;
@@ -6757,6 +6776,7 @@ static s32 AI_PredictSwitch(enum BattlerId battlerAtk, enum BattlerId battlerDef
     case EFFECT_MAGNET_RISE:
     case EFFECT_TRICK_ROOM:
     case EFFECT_STEALTH_ROCK:
+    case EFFECT_SPACE_JUNK: // FU
     case EFFECT_SPIKES:
     case EFFECT_TOXIC_SPIKES:
         ADJUST_SCORE(BEST_EFFECT);

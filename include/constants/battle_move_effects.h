@@ -322,6 +322,10 @@ enum  BattleMoveEffects
     EFFECT_BRAMBLE_LASH, // Project Grounded: legt doornen (hazard, 1/16) bij het doelwit
     EFFECT_OVERKILL, // Project Grounded: overtollige KO-schade blijft liggen voor de volgende die binnenkomt
     EFFECT_MARIONETTE, // Project Grounded: het doelwit raakt zichzelf met zijn laatst gebruikte move
+    EFFECT_SPACE_JUNK, // FU: Cosmic-hazard, 1/8 x Cosmic-effectiviteit bij inwisselen (zoals Stealth Rock)
+    EFFECT_ORBITAL_STRIKE, // FU: raakt altijd, ook semi-onkwetsbare doelwitten (zoals No Guard)
+    EFFECT_DOCKING, // FU: heelt 1/2 en Def +1
+    EFFECT_EVENT_HORIZON, // FU: doelwit kan niet wisselen en verliest 1/8 per beurt zolang de gebruiker staat
     EFFECT_SPECIES_POWER_OVERRIDE, // Uses argument field to for the species, power and (number of hits, used only for multi hit moves)
     EFFECT_SCALE_SHOT,
     EFFECT_SECRET_POWER,

@@ -617,7 +617,8 @@ enum AnimBattler
 #define B_ANIM_POLLEN_HAZE_CONTINUES    66 // Project Grounded
 #define B_ANIM_BEAVER_DAM_BREAK         67 // Project Grounded
 #define B_ANIM_MOAI_CRUMBLE             68 // Project Grounded
-#define NUM_B_ANIMS_GENERAL             69
+#define B_ANIM_SPACE_JUNK               69 // FU: Space Junk raakt wie inwisselt
+#define NUM_B_ANIMS_GENERAL             70
 
 // special animations table (sBattleAnims_Special)
 #define B_ANIM_LVL_UP                   0

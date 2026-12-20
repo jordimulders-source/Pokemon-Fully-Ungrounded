@@ -1054,6 +1054,19 @@ extern const u8 gBattleAnimMove_SuperSplash[]; // Project Grounded
 extern const u8 gBattleAnimMove_DiscoInferno[]; // Project Grounded
 extern const u8 gBattleAnimMove_Overkill[]; // Project Grounded
 extern const u8 gBattleAnimMove_Marionette[]; // Project Grounded
+// FU: Cosmic-moves (data/battle_anim_scripts_fu_a/b/c.s)
+extern const u8 gBattleAnimMove_Stardust[];
+extern const u8 gBattleAnimMove_ShootingStar[];
+extern const u8 gBattleAnimMove_Orbit[];
+extern const u8 gBattleAnimMove_Pulsar[];
+extern const u8 gBattleAnimMove_Wormhole[];
+extern const u8 gBattleAnimMove_SolarFlare[];
+extern const u8 gBattleAnimMove_GammaBurst[];
+extern const u8 gBattleAnimMove_SpaceJunk[];
+extern const u8 gBattleAnimGeneral_SpaceJunk[];
+extern const u8 gBattleAnimMove_OrbitalStrike[];
+extern const u8 gBattleAnimMove_Docking[];
+extern const u8 gBattleAnimMove_EventHorizon[];
 extern const u8 gBattleAnimGeneral_MonScared[];
 extern const u8 gBattleAnimGeneral_GhostGetOut[];
 extern const u8 gBattleAnimGeneral_SilphScoped[];

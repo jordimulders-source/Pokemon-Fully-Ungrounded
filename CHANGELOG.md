@@ -6172,3 +6172,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "je bent alleen niet consistent, bandolingo kan moves leren die coathief niet kan leren, etc. Dat moet nog erbij, verder alle keuzes prima". Learnsets voluit per fase in `POKEMON.md`; elke fase heeft alle moves van de vorige op hetzelfde level, Beat Up (evolutie Coathief) staat bij Vigiloot op lv 1. Bandolingo 21, Coathief 33, Vigiloot 46 moves.
 - In `fu_data.json` (`levelUp`), `gen_9.h` en `all_learnables.json`. Evoluties nog voorlopig (lv 16/36). Game en battle sim bouwen.
 - Jordi: "En geef Vigiloot ook lvl 1 moves, noteer ook dat we dat voor elke final evo doen": regel in `docs/lessen/TRAINERS.md`; voorstel lv 1-moves Vigiloot volgt.
+
+### [v.0.0.1365] - Cuyby-lijn: stats, abilities en Pokédex in de ROM
+- Jordi: "Cute Charm en FLuffy", "Cuyby B", "Cuychu A", "Cuychu mag naar 490".
+- Cuyby 55/30/50/30/45/50 (HP/Atk/Def/SpA/SpD/Spe, 260; voorstel, geen opmerking van Jordi); Cuychu 105/75/120/45/100/45 (490; verdeling Claude: het voorstel van 470 met +5 HP/Atk/Def/SpD).
+- Beide: Cute Charm (slot 1) en Fluffy (slot 2). Dex-teksten Cuyby B en Cuychu A, in `fu_data.json` en de ROM.
+- Open: categorie (Cuyby "Guinea Pig"/"Cuddle", Cuychu "Haystack"/"Shaggy"), type Cuychu (Normal of Normal/Grass), evolutielevel, moves.
+- `make -j8` en `make battlesim -j8` bouwen.

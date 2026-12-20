@@ -62,6 +62,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_S)
         FOOTPRINT(Palpaca)
+        .evolutions = EVOLUTION({EVO_LEVEL, 16, SPECIES_LLAMAULER}),
         .levelUpLearnset = sPalpacaLevelUpLearnset,
         .teachableLearnset = sPalpacaTeachableLearnset,
         .eggMoveLearnset = sPalpacaEggMoveLearnset,
@@ -122,6 +123,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(Llamauler)
+        .evolutions = EVOLUTION({EVO_LEVEL, 36, SPECIES_CHOLUCHA}),
         .levelUpLearnset = sLlamaulerLevelUpLearnset,
         .teachableLearnset = sLlamaulerTeachableLearnset,
         .eggMoveLearnset = sLlamaulerEggMoveLearnset,
@@ -568,7 +570,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .speciesName = _("Cuyby"),
         .cryId = CRY_CUYBY,
         .natDexNum = NATIONAL_DEX_CUYBY,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Guinea Pig"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
         .description = COMPOUND_STRING(
@@ -628,7 +630,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .speciesName = _("Cuychu"),
         .cryId = CRY_CUYCHU,
         .natDexNum = NATIONAL_DEX_CUYCHU,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Haystack"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
         .description = COMPOUND_STRING(

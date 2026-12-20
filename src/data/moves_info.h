@@ -26353,4 +26353,48 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_KnockOff,
     },
+
+    [MOVE_JAB] = // FU: Palpaca-lijn (Jordi, 20 dec)
+    {
+        .name = COMPOUND_STRING("Jab"),
+        .description = COMPOUND_STRING(
+            "A light jab. The next punch\n"
+            "hits twice as hard."),
+        .effect = EFFECT_JAB,
+        .power = 30,
+        .type = TYPE_FIGHTING,
+        .accuracy = 100,
+        .pp = 30,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .punchingMove = TRUE,
+        .contestEffect = CONTEST_EFFECT_BETTER_IF_FIRST,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Jab,
+    },
+    [MOVE_SHOWSTOPPER] = // FU: signature Cholucha (Jordi, 20 dec)
+    {
+        .name = COMPOUND_STRING("Showstopper"),
+        .description = COMPOUND_STRING(
+            "A flashy finisher. Stronger\n"
+            "after a different move."),
+        .effect = EFFECT_SHOWSTOPPER,
+        .power = 80,
+        .type = TYPE_FIGHTING,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .contestEffect = CONTEST_EFFECT_BETTER_IF_LAST,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Showstopper,
+    },
 };

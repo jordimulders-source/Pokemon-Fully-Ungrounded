@@ -331,6 +331,8 @@ enum  BattleMoveEffects
     EFFECT_HERO_DIVE, // FU: Ledinaut, +1 prioriteit als het doelwit onder 1/3 HP zit
     EFFECT_GRAVITY_ASSIST, // FU: Gravity Assist, rekent met de Speed (en Speed-stages) van het doelwit in plaats van de Atk van de gebruiker
     EFFECT_SHARE_THE_LOOT, // FU: Vigiloot, slaat het item weg en heelt de zwakste uit het team (ook op de bank) 1/4
+    EFFECT_JAB, // FU: Palpaca-lijn, de volgende move krijgt dubbele power als het een punch is
+    EFFECT_SHOWSTOPPER, // FU: Cholucha, x1,5 als de vorige move van de gebruiker een andere was
     EFFECT_SPECIES_POWER_OVERRIDE, // Uses argument field to for the species, power and (number of hits, used only for multi hit moves)
     EFFECT_SCALE_SHOT,
     EFFECT_SECRET_POWER,

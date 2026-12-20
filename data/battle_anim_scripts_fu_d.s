@@ -145,7 +145,7 @@ gBattleAnimMove_HeroDive::
 	createvisualtask AnimTask_FuHeroSpaceSlide, 2, 0x800, 0x600 + 0x800
 	playsewithpan SE_M_SACRED_FIRE2, SOUND_PAN_TARGET
 	createvisualtask AnimTask_FuFlash, 5, F_PAL_ATTACKER, 11, 22, 3, RGB(31, 26, 8)
-	createvisualtask AnimTask_FuHeroDiveDive, 2, 24
+	createvisualtask AnimTask_FuHeroDiveDive, 2, 24, 0
 	delay 24  @ niet op het spoor wachten: inslag precies bij aankomst
 	@ inslag: de ruimte staat stil, impactframe
 	createvisualtask AnimTask_FuHeroSpaceSlide, 2, -0x800, -0x800

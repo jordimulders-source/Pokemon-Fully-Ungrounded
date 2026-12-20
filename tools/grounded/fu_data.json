@@ -1,6 +1,8 @@
 {
   "_uitleg": "Per soort (constante zonder SPECIES_) de waarden die al besloten of voorgesteld zijn; de rest is VOORLOPIG (standaard in fu_soorten.py). Velden: stats [hp,atk,def,spe,spa,spd], abilities, gender (PERCENT_FEMALE(x)/MON_MALE/MON_FEMALE/MON_GENDERLESS), catchRate, expYield, evYield {Attack:1}, growthRate, eggGroups, eggCycles, friendship, category, description (regels), height (dm), weight (hg), pokemonScale, pokemonOffset, trainerScale, trainerOffset, levelUp [[lv, MOVE_X]], eggMoves, bodyColor, voorlopig (lijst velden die nog niet besloten zijn).",
   "PALPACA": {
+    "evolutions": [["EVO_LEVEL", 16, "LLAMAULER"]],
+    "levelUp": [[1, "MOVE_TACKLE"], [1, "MOVE_GROWL"], [3, "MOVE_JAB"], [6, "MOVE_FOCUS_ENERGY"], [9, "MOVE_COMET_PUNCH"], [12, "MOVE_KARATE_CHOP"], [13, "MOVE_WATER_GUN"], [15, "MOVE_DETECT"], [18, "MOVE_POWER_UP_PUNCH"], [21, "MOVE_HEADBUTT"], [24, "MOVE_BULK_UP"], [27, "MOVE_MACH_PUNCH"], [30, "MOVE_COUNTER"], [33, "MOVE_DRAIN_PUNCH"], [36, "MOVE_ENDURE"], [39, "MOVE_SKY_UPPERCUT"], [42, "MOVE_FOCUS_PUNCH"]],
     "stats": [60, 70, 58, 45, 25, 52],
     "abilities": ["ABILITY_STAMINA", "ABILITY_ROCK_HEAD", "ABILITY_NONE"],
     "gender": "PERCENT_FEMALE(87.5)",
@@ -10,12 +12,15 @@
     "description": ["Disciplined and good-natured, Palpaca love", "to box with one another. The fastest and", "strongest earn the respect of the whole", "herd, and even of Llamauler."],
     "height": 7, "weight": 185, "pokemonScale": 365, "pokemonOffset": 13, "trainerScale": 256, "trainerOffset": 0,
     "bodyColor": "BODY_COLOR_WHITE",
-    "voorlopig": ["levelUp", "eggMoves", "height", "weight"]
+    "voorlopig": ["eggMoves", "height", "weight"]
   },
-  "LLAMAULER": {"abilities": ["ABILITY_STAMINA", "ABILITY_ROCK_HEAD", "ABILITY_NONE"], "stats": [80, 95, 75, 55, 30, 70], "gender": "PERCENT_FEMALE(87.5)",
+  "LLAMAULER": {"evolutions": [["EVO_LEVEL", 36, "CHOLUCHA"]],
+    "levelUp": [[0, "MOVE_VITAL_THROW"], [1, "MOVE_VITAL_THROW"], [1, "MOVE_TACKLE"], [1, "MOVE_GROWL"], [1, "MOVE_POWER_UP_PUNCH"], [1, "MOVE_HEADBUTT"], [3, "MOVE_JAB"], [6, "MOVE_FOCUS_ENERGY"], [9, "MOVE_COMET_PUNCH"], [12, "MOVE_KARATE_CHOP"], [13, "MOVE_WATER_GUN"], [15, "MOVE_DETECT"], [18, "MOVE_BULK_UP"], [20, "MOVE_SEISMIC_TOSS"], [22, "MOVE_LOW_SWEEP"], [25, "MOVE_COUNTER"], [28, "MOVE_DRAIN_PUNCH"], [31, "MOVE_STORM_THROW"], [34, "MOVE_ICE_PUNCH"], [37, "MOVE_BODY_SLAM"], [40, "MOVE_BLOCK"], [43, "MOVE_SUBMISSION"], [46, "MOVE_CIRCLE_THROW"], [50, "MOVE_SUPERPOWER"], [54, "MOVE_FOCUS_PUNCH"]],
+    "abilities": ["ABILITY_STAMINA", "ABILITY_ROCK_HEAD", "ABILITY_NONE"], "stats": [80, 95, 75, 55, 30, 70], "gender": "PERCENT_FEMALE(87.5)",
     "category": "Grappler",
     "description": ["Stoic and gentle, Llamauler harm no one", "unless provoked. If annoyed, they spit as", "a warning. Those who keep their distance", "are spared a takedown."]},
-  "CHOLUCHA": {"abilities": ["ABILITY_STAMINA", "ABILITY_ROCK_HEAD", "ABILITY_NONE"], "stats": [100, 125, 95, 80, 35, 90], "gender": "PERCENT_FEMALE(87.5)",
+  "CHOLUCHA": {"levelUp": [[0, "MOVE_SHOWSTOPPER"], [1, "MOVE_SHOWSTOPPER"], [1, "MOVE_TAUNT"], [1, "MOVE_BLOCK"], [1, "MOVE_CIRCLE_THROW"], [1, "MOVE_VITAL_THROW"], [1, "MOVE_TACKLE"], [1, "MOVE_GROWL"], [1, "MOVE_POWER_UP_PUNCH"], [1, "MOVE_HEADBUTT"], [3, "MOVE_JAB"], [6, "MOVE_FOCUS_ENERGY"], [9, "MOVE_COMET_PUNCH"], [12, "MOVE_KARATE_CHOP"], [13, "MOVE_WATER_GUN"], [15, "MOVE_DETECT"], [18, "MOVE_BULK_UP"], [20, "MOVE_SEISMIC_TOSS"], [22, "MOVE_LOW_SWEEP"], [25, "MOVE_COUNTER"], [28, "MOVE_DRAIN_PUNCH"], [31, "MOVE_STORM_THROW"], [34, "MOVE_ICE_PUNCH"], [37, "MOVE_BODY_SLAM"], [41, "MOVE_COACHING"], [43, "MOVE_SUBMISSION"], [45, "MOVE_CURSE"], [47, "MOVE_FLYING_PRESS"], [49, "MOVE_FOLLOW_ME"], [51, "MOVE_THUNDER_PUNCH"], [53, "MOVE_AMNESIA"], [55, "MOVE_HIGH_JUMP_KICK"], [58, "MOVE_CLOSE_COMBAT"], [62, "MOVE_FOCUS_PUNCH"]],
+    "abilities": ["ABILITY_STAMINA", "ABILITY_ROCK_HEAD", "ABILITY_NONE"], "stats": [100, 125, 95, 80, 35, 90], "gender": "PERCENT_FEMALE(87.5)",
     "category": "Luchadora",
     "description": ["Cholucha see fighting as an art. Every", "leap and dive is performed with flair,", "for they are performers as much as they", "are wrestlers."]},
   "BANDOLINGO": {
@@ -43,11 +48,13 @@
   "MOONKEY": {"stats": [100, 30, 50, 70, 55, 100], "abilities": ["ABILITY_TRIAGE", "ABILITY_HEALER", "ABILITY_NONE"], "category": "Half Moon", "description": ["Moonkey are only seen at night. When the", "moon is half full, they appear out of", "nowhere to search for injured Pokémon.", "Their healing almost never fails."]},
   "CURIQUI": {"stats": [130, 35, 65, 90, 70, 135], "abilities": ["ABILITY_TRIAGE", "ABILITY_HEALER", "ABILITY_NONE"], "category": "Herbalist", "description": ["A true magician, Curiqui can conjure any", "plant out of thin air. Using its psychic", "powers, it climbs through the sky on", "vines and trees of its own making."]},
   "CUYBY": {
+    "category": "Guinea Pig",
     "stats": [55, 30, 50, 50, 30, 45],
     "abilities": ["ABILITY_CUTE_CHARM", "ABILITY_FLUFFY", "ABILITY_NONE"],
     "description": ["Small, sweet and gentle, Cuyby are", "adored wherever they live. Poor fighters,", "they avoid most battles with their cute", "looks alone."]
   },
   "CUYCHU": {
+    "category": "Haystack",
     "stats": [105, 75, 120, 45, 45, 100],
     "abilities": ["ABILITY_CUTE_CHARM", "ABILITY_FLUFFY", "ABILITY_NONE"],
     "description": ["Its messy coat shields it from attacks", "and harsh weather alike. In dry grass,", "Cuychu is easily mistaken for a haystack."]

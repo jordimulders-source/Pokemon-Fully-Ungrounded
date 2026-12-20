@@ -9338,7 +9338,7 @@ gBattleAnimMove_FloralHealing::
 	waitforvisualfinish
 	clearmonbg ANIM_TARGET
 	end
-FloralHealingSpores:
+FloralHealingSpores::
 	createsprite gFloralHealingFlowerTemplate, ANIM_ATTACKER, 2, 0, -20, 85, 80, 0
 	createsprite gSweetScentPetalSpriteTemplate, ANIM_ATTACKER, 2, 70, 1, 64
 	delay 2
@@ -26405,7 +26405,7 @@ gBattleAnimMove_Ingrain::
 	waitforvisualfinish
 	end
 
-CreateIngrainRoots:
+CreateIngrainRoots::
 	create_ingrain_root_sprite ANIM_ATTACKER, 2, offset_x=16, offset_y=26, subpriority=-1, animation=2, duration=150
 	playsewithpan SE_M_SCRATCH, SOUND_PAN_ATTACKER
 	delay 10
@@ -26420,7 +26420,7 @@ CreateIngrainRoots:
 	delay 40
 	return
 
-CreateIngrainOrbs:
+CreateIngrainOrbs::
 	create_ingrain_orb_sprite ANIM_ATTACKER, 3, initial_x=32, initial_y=26, velocity_x=-1, wave_amplitude=3, duration=30
 	delay 5
 	playsewithpan SE_M_BUBBLE3, SOUND_PAN_ATTACKER

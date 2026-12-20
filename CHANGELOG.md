@@ -6283,5 +6283,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1390] - Ruggen: Gen 3-voorbeelden uit de 13 nieuwe prompts
 - Jordi: "de enige bron die we aanleveren is de front sprite, dus daar kan gemini niks mee". De zin "Framed like <Gen 3-soort>'s back sprite" uit de 13 nieuwe rugprompts gehaald (pakketten, `nieuwe_zoom.py` en de werkbank); de kopgrootte t.o.v. de front blijft. Les in `docs/lessen/GEMINI.md`. Nog 34 open prompts noemen Dragonite (`nieuwe_kader.py`, Kunturay); niet gewijzigd.
 
-### [v.0.0.1391] - Ruggen: Dragonite uit alle open prompts
+### [v.0.0.1391] - Cuyby-lijn af
+- Jordi over egg moves en TM-lijst: "Nee, prima zo". Cuyby-lijn volledig in de ROM.
+
+### [v.0.0.1392] - movegif.py: hele animatie opnemen
+- Jordi: "dit is niet de hele gif toch?" / "gezien er al van alles hangt aan het begin". `movegif.py` wachtte na het kiezen van de move tot ±1 s op een doelkeuze zonder op te nemen; nu neemt hij elk frame op vanaf de keuze en meldt de duur van de animatie.
+- Opnieuw opgenomen: Herbal Gift r1 7,4 s, r2 2,9 s (eerder te kort gemeten als ±6 en ±1,8 s). R2 staat in de ROM.
+
+### [v.0.0.1393] - Ruggen: Dragonite uit alle open prompts
 - Jordi: "dragonite heeft die geen referentie van, dus dat moet eruit". "framed like Dragonite's back sprite" uit alle 35 open rugprompts gehaald (werkbank, pakketten, `nieuwe_kader.py`); les in `GEMINI.md` aangepast.

@@ -2,7 +2,7 @@
 Gebruik: python3.11 tools/grounded/maptools/movegif.py <uitmap> <SPECIES_GEBRUIKER> <MOVE_X> <uit.gif> [SPECIES_TEGENSTANDER] [--hp N]
 --hp N zet de HP van de gebruiker vóór de beurt op N (voor helende moves die bij volle HP falen).
 Bouwt een test-ROM met testrom.py (lv 5, dus gehoorzaam), wacht op het actiemenu, kiest de move
-en neemt op zolang gAnimScriptActive aan staat (plus wat frames ervoor en erna)."""
+en neemt op vanaf het kiezen van de move tot 40 frames na het eind van de animatie (gAnimScriptActive)."""
 import os, sys, time, subprocess
 os.environ['TZ'] = 'Etc/GMT-1'; time.tzset()
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
@@ -34,23 +34,21 @@ for _ in range(4000):
     e.run(1)
 else: sys.exit('geen actiemenu')
 if hp is not None: mem.u16[sym['gBattleMons'] + 42] = hp
-e.press('A', after=30); e.press('A', after=10)
-for _ in range(60):
-    if ctrl() == sym.get('HandleInputShowTargets', 0) & ~1: e.press('A', after=10); break
-    e.run(1)
-frames, buf, actief, na = [], [], False, 0
+e.press('A', after=30); e.press('A', hold=4, after=0)
+# vanaf hier elk frame bewaren (de animatie kan direct beginnen); een doelkeuze meteen bevestigen
+doel = sym.get('HandleInputShowTargets', 0) & ~1
+frames, actief, na, eerste, laatste = [], False, 0, None, None
 for f in range(3000):
-    e.run(1); img = e.img.to_pil().convert('RGB')
+    if f < 120 and ctrl() == doel: e.press('A', hold=4, after=0)
+    e.run(1); frames.append(e.img.to_pil().convert('RGB'))
     on = mem.u8[sym['gAnimScriptActive']]
-    if on and not actief: actief = True; frames += buf[-20:]
-    buf.append(img)
-    if actief:
-        frames.append(img)
-        if not on:
-            na += 1
-            if na > 40: break
-        else: na = 0
-if not frames: sys.exit('geen animatie gezien')
+    if on:
+        actief, na, laatste = True, 0, f
+        if eerste is None: eerste = f
+    elif actief:
+        na += 1
+        if na > 40: break
+if not actief: sys.exit('geen animatie gezien')
 fr = [im.resize((480, 320), Image.NEAREST) for im in frames[::2]]
 fr[0].save(gif, save_all=True, append_images=fr[1:], duration=33, loop=0)
-print('opgenomen:', gif, len(frames), 'frames')
+print('opgenomen:', gif, len(frames), 'frames; animatie %d frames = %.1f s' % (laatste - eerste + 1, (laatste - eerste + 1) / 59.73))

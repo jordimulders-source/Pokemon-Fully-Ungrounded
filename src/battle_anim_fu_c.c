@@ -255,24 +255,16 @@ static void SpriteCB_FuDockModule_Step(struct Sprite *sprite)
 #undef sDy
 
 // ---------------------------------------------------------------------------
-// Event Horizon: zwart gat achter het doelwit
+// Event Horizon: zwart gat vóór het doelwit
 // ---------------------------------------------------------------------------
 
-// Positie van het gat: achter het doelwit (weg van de kant van de tegenstander).
+// Positie van het gat: vóór het doelwit, midden op de Pokémon.
 static void GetEventHorizonHolePos(u8 battler, s16 *x, s16 *y)
 {
     *x = GetBattlerSpriteCoord(battler, BATTLER_COORD_X_2);
     *y = GetBattlerSpriteCoord(battler, BATTLER_COORD_Y_PIC_OFFSET);
     if (IsOnPlayerSide(battler))
-    {
-        *x -= 26;
-        *y -= 4;
-    }
-    else
-    {
-        *x += 24;
-        *y -= 10;
-    }
+        *y -= 4;   // rugsprite: houd de schijf vrij van het tekstvak
 }
 
 static void SpriteCB_FuHole(struct Sprite *sprite);
@@ -282,30 +274,31 @@ static void SpriteCB_FuHole_Step(struct Sprite *sprite);
 static const union AffineAnimCmd sAffineAnim_FuHole_Grow[] =
 {
     AFFINEANIMCMD_FRAME(0x10, 0x10, 0, 0),
-    AFFINEANIMCMD_FRAME(0x1C, 0x1C, 4, 14),    // groeit draaiend tot 0x188
+    AFFINEANIMCMD_FRAME(0x20, 0x20, 4, 12),    // groeit draaiend tot 0x190
     AFFINEANIMCMD_FRAME(0, 0, 4, 1),           // blijft draaien
     AFFINEANIMCMD_JUMP(2),
 };
 
 static const union AffineAnimCmd sAffineAnim_FuHole_Shrink[] =
 {
-    AFFINEANIMCMD_FRAME(0x188, 0x188, 0, 0),
-    AFFINEANIMCMD_FRAME(-0x20, -0x20, 8, 12),
+    AFFINEANIMCMD_FRAME(0x190, 0x190, 0, 0),
+    AFFINEANIMCMD_FRAME(0x0C, 0x0C, 8, 4),     // zwelt nog even op
+    AFFINEANIMCMD_FRAME(-0x2C, -0x2C, 8, 8),   // en klapt dicht
     AFFINEANIMCMD_END,
 };
 
 static const union AffineAnimCmd sAffineAnim_FuHole_GrowSmall[] =
 {
     AFFINEANIMCMD_FRAME(0x10, 0x10, 0, 0),
-    AFFINEANIMCMD_FRAME(0x18, 0x18, 4, 9),     // tot 0xE8
+    AFFINEANIMCMD_FRAME(0x1C, 0x1C, 4, 10),    // tot 0x128
     AFFINEANIMCMD_FRAME(0, 0, 4, 1),
     AFFINEANIMCMD_JUMP(2),
 };
 
 static const union AffineAnimCmd sAffineAnim_FuHole_ShrinkSmall[] =
 {
-    AFFINEANIMCMD_FRAME(0xE8, 0xE8, 0, 0),
-    AFFINEANIMCMD_FRAME(-0x1C, -0x1C, 8, 8),
+    AFFINEANIMCMD_FRAME(0x128, 0x128, 0, 0),
+    AFFINEANIMCMD_FRAME(-0x22, -0x22, 8, 8),
     AFFINEANIMCMD_END,
 };
 
@@ -345,7 +338,7 @@ static const union AnimCmd *const sAnims_FuDisk[] =
 static const union AffineAnimCmd sAffineAnim_FuDisk[] =
 {
     AFFINEANIMCMD_FRAME(0x20, 0x20, 0, 0),     // eerst piepklein
-    AFFINEANIMCMD_FRAME(0x18, 0x18, 0, 12),    // open tot 0x140
+    AFFINEANIMCMD_FRAME(0x18, 0x18, 0, 16),    // open tot 0x1A0
     AFFINEANIMCMD_FRAME(0x8, 0x4, 0, 2),       // trillen
     AFFINEANIMCMD_FRAME(-0x8, -0x4, 0, 2),
     AFFINEANIMCMD_JUMP(2),
@@ -353,23 +346,24 @@ static const union AffineAnimCmd sAffineAnim_FuDisk[] =
 
 static const union AffineAnimCmd sAffineAnim_FuDisk_Shrink[] =
 {
-    AFFINEANIMCMD_FRAME(0x140, 0x140, 0, 0),
-    AFFINEANIMCMD_FRAME(-0x1E, -0x1E, 0, 10),
+    AFFINEANIMCMD_FRAME(0x1A0, 0x1A0, 0, 0),
+    AFFINEANIMCMD_FRAME(0x10, 0x08, 0, 4),     // flitst nog even wijder
+    AFFINEANIMCMD_FRAME(-0x2E, -0x2A, 0, 8),
     AFFINEANIMCMD_END,
 };
 
 static const union AffineAnimCmd sAffineAnim_FuDiskSmall[] =
 {
     AFFINEANIMCMD_FRAME(0x20, 0x20, 0, 0),
-    AFFINEANIMCMD_FRAME(0x0C, 0x0C, 0, 12),    // tot 0xB0
+    AFFINEANIMCMD_FRAME(0x10, 0x10, 0, 12),    // tot 0xE0
     AFFINEANIMCMD_FRAME(0, 0, 0, 1),
     AFFINEANIMCMD_JUMP(2),
 };
 
 static const union AffineAnimCmd sAffineAnim_FuDiskSmall_Shrink[] =
 {
-    AFFINEANIMCMD_FRAME(0xB0, 0xB0, 0, 0),
-    AFFINEANIMCMD_FRAME(-0x10, -0x10, 0, 10),
+    AFFINEANIMCMD_FRAME(0xE0, 0xE0, 0, 0),
+    AFFINEANIMCMD_FRAME(-0x16, -0x16, 0, 10),
     AFFINEANIMCMD_END,
 };
 
@@ -503,8 +497,8 @@ static void SpriteCB_FuSpiralIn_Step(struct Sprite *sprite)
 #undef sRadius
 #undef sDir
 
-// Trekt het doelwit naar het gat toe (schuift, krimpt en draait een beetje) en zet het daarna terug.
-// args: battler, trektijd, vasthoudtijd, sterkte in procent van de afstand
+// Zuigt het doelwit het gat in (krimpt en draait om het midden) en laat het daarna terugschieten.
+// args: battler, trektijd, vasthoudtijd, sterkte in procent (100 = tot de helft gekrompen, kwartslag gedraaid)
 #define tSpriteId data[0]
 #define tPull     data[1]
 #define tHold     data[2]
@@ -526,8 +520,8 @@ void AnimTask_FuEventHorizonPull(u8 taskId)
     task->tPull = gBattleAnimArgs[1] > 0 ? gBattleAnimArgs[1] : 1;
     task->tHold = gBattleAnimArgs[2];
     task->tPower = gBattleAnimArgs[3];
-    task->tDx = (hx - GetBattlerSpriteCoord(battler, BATTLER_COORD_X_2)) * task->tPower / 100;
-    task->tDy = (hy - GetBattlerSpriteCoord(battler, BATTLER_COORD_Y_PIC_OFFSET)) * task->tPower / 100;
+    task->tDx = hx - GetBattlerSpriteCoord(battler, BATTLER_COORD_X_2);
+    task->tDy = hy - GetBattlerSpriteCoord(battler, BATTLER_COORD_Y_PIC_OFFSET);
     task->tTimer = 0;
     if (task->tSpriteId == SPRITE_NONE)
     {
@@ -553,7 +547,7 @@ static void AnimTask_FuEventHorizonPull_Step(u8 taskId)
     else
         f = 256 - ((t - task->tPull - task->tHold) * 256) / 6;       // schiet in 6 frames terug
 
-    if (f <= 0)
+    if (f <= 0 && t > task->tPull)
     {
         mon->x2 = 0;
         mon->y2 = 0;
@@ -567,8 +561,8 @@ static void AnimTask_FuEventHorizonPull_Step(u8 taskId)
     if (t > task->tPull && t <= task->tPull + task->tHold)
         mon->x2 += ((t & 2) ? 1 : -1);                               // trilt aan de rand
     // draai naar het gat toe en krimp (omgekeerde schaal: groter getal = kleiner)
-    rot = (task->tDx > 0 ? -1 : 1) * (f * 0x1800 / 256);
-    SetSpriteRotScale(task->tSpriteId, 0x100 + f / 3, 0x100 + f / 3, rot);
+    rot = (IsOnPlayerSide(GetAnimBattlerId(ANIM_TARGET)) ? 1 : -1) * (f * 0x40 * task->tPower / 100);
+    SetSpriteRotScale(task->tSpriteId, 0x100 + f * task->tPower / 100, 0x100 + f * task->tPower / 100, rot);
 }
 
 #undef tSpriteId

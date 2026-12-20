@@ -5957,3 +5957,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
   - B: "Disciplined and good-natured, PALPACA love\nto box with one another. The fastest and\nstrongest earn the respect of the whole\nherd, and even of LLAMAULER."
   - C: "Crowds gather to watch PALPACA box. The\nbest fighters are so popular that their\nfaces appear on all sorts of merchandise."
   - Categorie: "Spar Pokémon" (nog vrij in de repo; "Boxing" is Crabrawler).
+
+### [v.0.0.1326] - Pokédex Palpaca gekozen
+- Jordi kiest entry B en de categorie "Sparring Pokémon" (categorieën mogen dubbel, zoals de vele Mouse Pokémon). Vastgelegd in `docs/concept/POKEMON.md`; komt in de ROM zodra Palpaca erin gaat.

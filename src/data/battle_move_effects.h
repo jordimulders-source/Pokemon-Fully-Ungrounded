@@ -1219,6 +1219,14 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleTvScore = 3,
     },
 
+    [EFFECT_HERBAL_GIFT] = // FU: Herbal Gift (Curiqui)
+    {
+        .battleScript = BattleScript_EffectHerbalGift,
+        .battleTvScore = 3,
+        .battleFactoryStyle = FACTORY_STYLE_ENDURANCE,
+        .encourageEncore = TRUE,
+    },
+
     [EFFECT_SHARE_THE_LOOT] = // FU: Share the Loot (Vigiloot)
     {
         .battleScript = BattleScript_EffectHit,

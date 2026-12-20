@@ -26354,6 +26354,31 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_KnockOff,
     },
 
+    [MOVE_HERBAL_GIFT] = // FU: signature Curiqui (Jordi, 20 dec)
+    {
+        .name = COMPOUND_STRING("Herbal Gift"),
+        .description = COMPOUND_STRING(
+            "Gives a healing herb: heals\n"
+            "1/2 max HP and cures status."),
+        .effect = EFFECT_HERBAL_GIFT,
+        .power = 0,
+        .type = TYPE_GRASS,
+        .accuracy = 0,
+        .pp = 10,
+        .target = TARGET_USER_OR_ALLY,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .zMove = { .effect = Z_EFFECT_RESET_STATS },
+        .healingMove = TRUE,
+        .snatchAffected = TRUE,
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .contestEffect = CONTEST_EFFECT_AVOID_STARTLE_ONCE,
+        .contestCategory = CONTEST_CATEGORY_CUTE,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_JungleHealing, // voorlopig; eigen animatie later
+    },
     [MOVE_JAB] = // FU: Palpaca-lijn (Jordi, 20 dec)
     {
         .name = COMPOUND_STRING("Jab"),

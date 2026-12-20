@@ -6191,6 +6191,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Cholucha krijgt op lv 1 ook Taunt, Block en Circle Throw (Jordi: "Level 1 moves bedoel ik"); Taunt staat niet meer op lv 39.
 - Evoluties: Palpaca → Llamauler lv 16, Llamauler → Cholucha lv 36. `fu_soorten.py` kent nu het veld `evolutions`.
 - Bij het mergen met main (fysieke Cosmic-moves gebruikten al `fu_e`/`fu_f`) zijn de animatiebestanden van Jab en Showstopper hernoemd naar `battle_anim_scripts_fu_g.s`, `src/battle_anim_fu_g.c`, `include/battle_anim_fu_g.h`.
+
+### [v.0.0.1368] - Nocticue-lijn: learnsets en Herbal Gift in de ROM
+- Jordi: "Goed, in de ROM". Learnsets van Nocticue, Moonkey en Curiqui (ronde 3 + lv 1-moves van Curiqui) in `fu_data.json` en de ROM; evolutiemoves op lv 0 (Moonkey Moonlight, Curiqui Herbal Gift).
+- **Herbal Gift** (`MOVE_HERBAL_GIFT`, `EFFECT_HERBAL_GIFT`): Grass, status, 10 PP, doelwit gebruiker of partner; heelt 1/2 en geneest de status; faalt bij volle HP zonder status; healing move (Triage +3). AI gebruikt hem bij lage HP of een status. Animatie voorlopig Jungle Healing. Test: `test/battle/grounded/herbal_gift.c` (5/5).
 - `make -j4` en `make battlesim` bouwen. Vrij: ±15,0 MB.
 
 ### [v.0.0.1368] - Cuyby-lijn: categorie en type

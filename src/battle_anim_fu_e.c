@@ -937,24 +937,93 @@ void AnimTask_FuEMoonfall(u8 taskId)
 // ---------------------------------------------------------------------------
 // Supernova
 // ---------------------------------------------------------------------------
+// De gebruiker zelf blijft staan (Jordi, 20 dec): alleen zijn kleur verandert. De ster is een los effect:
+// een rode reus achter hem, die instort tot een wit-heet kerntje vóór hem, dat naar het doelwit schiet.
 
-// Rode reus: de gebruiker zwelt op en kleurt rood, pulserend en steeds onrustiger. arg0 duur
+static u8 sFuENovaGiantId;
+static u8 sFuENovaCoreId;
+
+static const struct SpriteTemplate sFuENovaGiantSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
+    .paletteTag = ANIM_TAG_CIRCLE_OF_LIGHT,
+    .oam = &gOamData_AffineDouble_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+
+static const struct SpriteTemplate sFuENovaCoreSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_FU_COSMIC_GLOW,
+    .paletteTag = ANIM_TAG_FU_COSMIC_GLOW,
+    .oam = &gOamData_AffineDouble_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+
+// Losse effectsprite (telt niet mee voor waitforvisualfinish; de taak die hem gebruikt ruimt hem op).
+static u8 FuE_NovaSprite(const struct SpriteTemplate *template, s16 x, s16 y, u8 subpriority)
+{
+    u8 id;
+
+    if (!TryLoadSpriteAssets(template))
+        return MAX_SPRITES;
+    id = CreateSprite(template, x, y, subpriority);
+    if (id != MAX_SPRITES)
+        gSprites[id].oam.priority = GetBattlerSpriteBGPriority(gBattleAnimAttacker);
+    return id;
+}
+
+static void FuE_NovaSetScale(u8 id, s32 vis)
+{
+    if (id >= MAX_SPRITES || !gSprites[id].inUse)
+        return;
+    if (vis < 8)
+        vis = 8;
+    TrySetSpriteRotScale(&gSprites[id], FALSE, 0x10000 / vis, 0x10000 / vis, 0);
+}
+
+static void FuE_NovaKill(u8 *id)
+{
+    if (*id < MAX_SPRITES && gSprites[*id].inUse)
+    {
+        FreeSpriteOamMatrix(&gSprites[*id]);
+        DestroySprite(&gSprites[*id]);
+    }
+    *id = MAX_SPRITES;
+}
+
+static void FuE_NovaCenter(u8 battler, s16 *x, s16 *y)
+{
+    *x = GetBattlerSpriteCoord(battler, BATTLER_COORD_X_2);
+    *y = GetBattlerSpriteCoord(battler, BATTLER_COORD_Y_PIC_OFFSET);
+}
+
+// Rode reus: achter de gebruiker zwelt een rode zon op tot ver over zijn randen, pulserend en steeds
+// onrustiger; de gebruiker gloeit rood mee. De zon blijft staan voor de instorting. arg0 duur
 static void AnimTask_FuEStarSwell_Step(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
     struct Sprite *mon = &gSprites[task->tSpriteId];
     s32 t = ++task->tTimer;
     s32 n = task->tDuration;
-    s32 vis, inv, sh;
+    s32 vis, wob;
 
-    vis = 0x100 + (0x80 * t) / n + Sin((t * 20) & 0xFF, 6 + (t * 12) / n);
-    inv = 0x10000 / vis;
-    sh = (t * 2) / n;
-    SetSpriteRotScale(task->tSpriteId, inv, inv, 0);
-    mon->x2 = FuE_Rand(sh);
-    mon->y2 = FuE_Rand(sh);
-    FuE_BlendMon(mon, 4 + (t * 8) / n + (t & 2 ? 1 : 0), RGB(31, 9, 4));
-    sFuEScale = inv;
+    wob = 6 + (t * 18) / n;
+    vis = 0x30 + ((0x170 - 0x30) * t) / n + Sin((t * 22) & 0xFF, wob);
+    FuE_NovaSetScale(sFuENovaGiantId, vis);
+    if (sFuENovaGiantId < MAX_SPRITES)
+    {
+        // zonnevlammen: de rand trilt steeds harder
+        s32 sh = (t * 3) / n;
+        gSprites[sFuENovaGiantId].x2 = FuE_Rand(sh);
+        gSprites[sFuENovaGiantId].y2 = FuE_Rand(sh);
+    }
+    FuE_BlendMon(mon, 2 + (t * 5) / n + ((t & 4) ? 1 : 0), RGB(31, 12, 4));
     if (t >= n)
         DestroyAnimVisualTask(taskId);
 }
@@ -962,43 +1031,61 @@ static void AnimTask_FuEStarSwell_Step(u8 taskId)
 void AnimTask_FuEStarSwell(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
+    u8 sub;
+    s16 x, y;
 
+    sFuENovaGiantId = MAX_SPRITES;
+    sFuENovaCoreId = MAX_SPRITES;
     task->tSpriteId = GetAnimBattlerSpriteId(ANIM_ATTACKER);
     if (task->tSpriteId == SPRITE_NONE)
     {
         DestroyAnimVisualTask(taskId);
         return;
     }
+    sub = gSprites[task->tSpriteId].subpriority;
+    FuE_NovaCenter(gBattleAnimAttacker, &x, &y);
+    sFuENovaGiantId = FuE_NovaSprite(&sFuENovaGiantSpriteTemplate, x, y + 2, sub + 1);
+    if (sFuENovaGiantId < MAX_SPRITES)
+        gSprites[sFuENovaGiantId].oam.priority = gSprites[task->tSpriteId].oam.priority;
+    FuE_NovaSetScale(sFuENovaGiantId, 0x30);
     task->tTimer = 0;
-    task->tDuration = gBattleAnimArgs[0] > 0 ? gBattleAnimArgs[0] : 30;
-    PrepareBattlerSpriteForRotScale(task->tSpriteId, ST_OAM_OBJ_NORMAL);
+    task->tDuration = gBattleAnimArgs[0] > 0 ? gBattleAnimArgs[0] : 36;
     task->func = AnimTask_FuEStarSwell_Step;
 }
 
-// Instorting: in een paar frames krimpt de reus tot een wit-blauw, trillend puntje; licht en sterren worden
-// van rondom naar binnen gezogen. arg0 duur
+// Instorting: de rode zon klapt in een paar frames wit-heet ineen tot een trillend wit-blauw kerntje vóór
+// de gebruiker; licht en sterren worden van rondom naar binnen gezogen. De gebruiker flitst wit-blauw. arg0 duur
 static void AnimTask_FuEStarCollapse_Step(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
     struct Sprite *mon = &gSprites[task->tSpriteId];
     s32 t = ++task->tTimer;
     s32 n = task->tDuration;
-    s32 vis, inv, i, cx, cy;
+    s32 i;
+    s16 cx = task->tStartX, cy = task->tStartY;
 
-    if (t <= 5)
-        vis = 0x180 - ((0x180 - 0x60) * t) / 5;
-    else
-        vis = 0x60 + Sin((t * 48) & 0xFF, 8);
-    inv = 0x10000 / vis;
-    SetSpriteRotScale(task->tSpriteId, inv, inv, 0);
-    sFuEScale = inv;
-    mon->x2 = FuE_Rand(1 + (t > n / 2));
-    mon->y2 = FuE_Rand(1);
-    FuE_BlendMon(mon, (t & 1) ? 16 : 13, (t & 2) ? RGB(31, 31, 31) : RGB(20, 26, 31));
-    cx = mon->x;
-    cy = mon->y;
+    if (t <= 6)
+    {
+        // de reus klapt in, wordt wit
+        FuE_NovaSetScale(sFuENovaGiantId, 0x170 - ((0x170 - 0x20) * t) / 6);
+        if (sFuENovaGiantId < MAX_SPRITES)
+            BlendPalette(OBJ_PLTT_ID(gSprites[sFuENovaGiantId].oam.paletteNum), 16, 14, RGB(31, min(31, 9 + 4 * t), min(31, 4 + 5 * t)));
+        if (t == 6)
+        {
+            FuE_NovaKill(&sFuENovaGiantId);
+            sFuENovaCoreId = FuE_NovaSprite(&sFuENovaCoreSpriteTemplate, cx, cy, mon->subpriority - 2);
+        }
+    }
+    else if (sFuENovaCoreId < MAX_SPRITES)
+    {
+        // het kerntje: klein, fel, trillend
+        FuE_NovaSetScale(sFuENovaCoreId, 0x2C + Sin((t * 48) & 0xFF, 6) + ((t & 1) ? 4 : 0));
+        gSprites[sFuENovaCoreId].x2 = FuE_Rand(1 + (t > n / 2));
+        gSprites[sFuENovaCoreId].y2 = FuE_Rand(1);
+    }
+    FuE_BlendMon(mon, (t & 1) ? 12 : 9, (t & 2) ? RGB(31, 31, 31) : RGB(20, 26, 31));
     // naar binnen gezogen: vonken op een cirkel, precies in 12 frames naar het midden
-    if (t < n - 10)
+    if (t > 2 && t < n - 10)
     {
         for (i = 0; i < 2; i++)
         {
@@ -1019,123 +1106,106 @@ void AnimTask_FuEStarCollapse(u8 taskId)
     task->tSpriteId = GetAnimBattlerSpriteId(ANIM_ATTACKER);
     if (task->tSpriteId == SPRITE_NONE)
     {
+        FuE_NovaKill(&sFuENovaGiantId);
         DestroyAnimVisualTask(taskId);
         return;
     }
+    FuE_NovaCenter(gBattleAnimAttacker, &task->tStartX, &task->tStartY);
     task->tTimer = 0;
     task->tDuration = gBattleAnimArgs[0] > 0 ? gBattleAnimArgs[0] : 30;
-    PrepareBattlerSpriteForRotScale(task->tSpriteId, ST_OAM_OBJ_NORMAL);
     task->func = AnimTask_FuEStarCollapse_Step;
 }
 
-// Uitval: het witte puntje schiet naar het doelwit en zwelt onderweg weer op. arg0 duur
+// Uitval: het kerntje schiet naar het doelwit en zwelt onderweg op, met een spoor van vonken. De gebruiker
+// blijft staan en valt meteen grauw terug. arg0 duur
 static void AnimTask_FuEStarDash_Step(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
     struct Sprite *mon = &gSprites[task->tSpriteId];
     s32 t = ++task->tTimer;
     s32 n = task->tDuration;
-    s32 vis, inv;
+    s16 x = task->tStartX + ((task->tEndX - task->tStartX) * t) / n;
+    s16 y = task->tStartY + ((task->tEndY - task->tStartY) * t) / n;
 
-    mon->x2 = (task->tEndX * t) / n;
-    mon->y2 = (task->tEndY * t) / n;
-    vis = 0x60 + ((0x120 - 0x60) * t) / n;
-    inv = 0x10000 / vis;
-    SetSpriteRotScale(task->tSpriteId, inv, inv, 0);
-    sFuEScale = inv;
-    FuE_BlendMon(mon, 16, RGB(31, 31, 31));
-    FuE_SpawnParticle(&gFuESparkSpriteTemplate, mon->x + mon->x2 + FuE_Rand(8), mon->y + mon->y2 + FuE_Rand(8),
-                      mon->subpriority + 1, Random() & 0xFF, 12, 0, 10, 0, Random() & 1);
+    if (sFuENovaCoreId < MAX_SPRITES)
+    {
+        gSprites[sFuENovaCoreId].x = x;
+        gSprites[sFuENovaCoreId].y = y;
+        gSprites[sFuENovaCoreId].x2 = 0;
+        gSprites[sFuENovaCoreId].y2 = 0;
+        FuE_NovaSetScale(sFuENovaCoreId, 0x30 + ((0x140 - 0x30) * t) / n);
+    }
+    FuE_SpawnParticle(&gFuESparkSpriteTemplate, x + FuE_Rand(10), y + FuE_Rand(10), task->tSubprio + 1,
+                      Random() & 0xFF, 12, 0, 10, 0, Random() & 1);
+    // gebruiker: wit -> grauw
+    FuE_BlendMon(mon, 16 - (t * 16) / n, RGB(31, 31, 31));
     if (t >= n)
+    {
+        FuE_NovaKill(&sFuENovaCoreId);
+        FuE_BlendMon(mon, 7, RGB(5, 5, 9));
         DestroyAnimVisualTask(taskId);
+    }
 }
 
 void AnimTask_FuEStarDash(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
-    struct Sprite *mon;
     u8 targetId;
 
     task->tSpriteId = GetAnimBattlerSpriteId(ANIM_ATTACKER);
     if (task->tSpriteId == SPRITE_NONE)
     {
+        FuE_NovaKill(&sFuENovaCoreId);
         DestroyAnimVisualTask(taskId);
         return;
     }
-    mon = &gSprites[task->tSpriteId];
-    task->tEndX = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2) - mon->x;
-    task->tEndY = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET) - mon->y;
+    FuE_NovaCenter(gBattleAnimAttacker, &task->tStartX, &task->tStartY);
+    FuE_NovaCenter(gBattleAnimTarget, &task->tEndX, &task->tEndY);
+    task->tSubprio = gSprites[task->tSpriteId].subpriority - 2;
+    targetId = GetAnimBattlerSpriteId(ANIM_TARGET);
+    if (targetId != SPRITE_NONE && gSprites[targetId].subpriority - 3 < task->tSubprio)
+        task->tSubprio = gSprites[targetId].subpriority - 3;
+    if (sFuENovaCoreId < MAX_SPRITES)
+        gSprites[sFuENovaCoreId].subpriority = task->tSubprio;
     task->tTimer = 0;
     task->tDuration = gBattleAnimArgs[0] > 0 ? gBattleAnimArgs[0] : 6;
-    targetId = GetAnimBattlerSpriteId(ANIM_TARGET);
-    if (targetId != SPRITE_NONE)
-        mon->subpriority = gSprites[targetId].subpriority - 4;
     task->func = AnimTask_FuEStarDash_Step;
 }
 
-// Uitgeput: de gebruiker drijft terug naar zijn plek, grauw en ingezakt, en komt langzaam bij.
-// arg0 duur terugweg, arg1 duur uitgeput
+// Uitgeput: de gebruiker staat grauw en dof na, hijgend (de grauwheid ademt), en komt langzaam weer bij kleur.
+// arg0 duur
 static void AnimTask_FuEStarSpent_Step(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
     struct Sprite *mon = &gSprites[task->tSpriteId];
     s32 t = ++task->tTimer;
     s32 n = task->tDuration;
-    s32 m = task->tHeight;
+    s32 k = (t < n - 16) ? 256 : ((n - t) * 256) / 16;
+    s32 coef = 9 + Sin((t * 10) & 0xFF, 2);
 
-    if (t <= n)
+    if (t >= n)
     {
-        s32 rest = n - t;
-        s32 sx = 0x100 + ((sFuEScale - 0x100) * rest) / n;
-        mon->x2 = (task->tStartX * rest) / n;
-        mon->y2 = (task->tStartY * rest) / n - Sin((t * 128) / n, 12);
-        SetSpriteRotScale(task->tSpriteId, sx, sx, 0);
-        // wit -> grauw
-        if (t < n / 2)
-            FuE_BlendMon(mon, 16 - (t * 16) / (n / 2), RGB(31, 31, 31));
-        else
-            FuE_BlendMon(mon, ((t - n / 2) * 9) / (n - n / 2), RGB(5, 5, 9));
+        FuE_BlendMon(mon, 0, RGB_BLACK);
+        DestroyAnimVisualTask(taskId);
         return;
     }
-    t -= n;
-    if (t < m)
-    {
-        // ingezakt: breed en laag, hijgend; aan het eind weer overeind
-        s32 k = (t < m - 10) ? 256 : ((m - t) * 256) / 10;
-        s32 pant = Sin((t * 12) & 0xFF, 6);
-        SetSpriteRotScale(task->tSpriteId, 0x100 - (0x14 * k) / 256, 0x100 + ((0x2C + pant) * k) / 256, 0);
-        mon->x2 = 0;
-        mon->y2 = (7 * k) / 256 + (pant * k) / 512;
-        FuE_BlendMon(mon, (9 * k) / 256, RGB(5, 5, 9));
-        return;
-    }
-    mon->x2 = 0;
-    mon->y2 = 0;
-    mon->subpriority = GetBattlerSpriteSubpriority(gBattleAnimAttacker);
-    ResetSpriteRotScale(task->tSpriteId);
-    FuE_BlendMon(mon, 0, RGB_BLACK);
-    DestroyAnimVisualTask(taskId);
+    FuE_BlendMon(mon, (coef * k) / 256, RGB(5, 5, 9));
 }
 
 void AnimTask_FuEStarSpent(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
-    struct Sprite *mon;
 
+    FuE_NovaKill(&sFuENovaGiantId);
+    FuE_NovaKill(&sFuENovaCoreId);
     task->tSpriteId = GetAnimBattlerSpriteId(ANIM_ATTACKER);
     if (task->tSpriteId == SPRITE_NONE)
     {
         DestroyAnimVisualTask(taskId);
         return;
     }
-    mon = &gSprites[task->tSpriteId];
-    task->tStartX = mon->x2;
-    task->tStartY = mon->y2;
     task->tTimer = 0;
-    task->tDuration = gBattleAnimArgs[0] > 0 ? gBattleAnimArgs[0] : 16;
-    task->tHeight = gBattleAnimArgs[1] > 10 ? gBattleAnimArgs[1] : 30;
-    mon->invisible = FALSE;
-    PrepareBattlerSpriteForRotScale(task->tSpriteId, ST_OAM_OBJ_NORMAL);
+    task->tDuration = gBattleAnimArgs[0] > 16 ? gBattleAnimArgs[0] : 40;
     task->func = AnimTask_FuEStarSpent_Step;
 }
 

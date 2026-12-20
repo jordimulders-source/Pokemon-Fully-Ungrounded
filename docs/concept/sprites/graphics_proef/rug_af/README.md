@@ -17,5 +17,6 @@ Eén map met alle goedgekeurde ruggen: `<stam>.png` (bestandsstam = front in NAM
 - **20 dec, nacht (2):** Kadabra (regional), Alakazam (regional), Hauntflare, ongeknipt. Totaal 97.
 - **20 dec:** Lunacrim 36, Dustly 41 rijen (`KNIP`). Totaal 99.
 - **20 dec, ochtend:** Oddish, Gloom, Vileplume en Rufflet (regional), Harpiary, Hitmongroove, ongeknipt. Totaal 105.
-- **20 dec, ochtend (2):** Altaria, Baltoy, Pincurchin en Swablu (regional), Oricorio cumbia/samba/tango, ongeknipt. Totaal 112. Claydol (regional) met de hand (rode lijn recht) in `wacht/` tot Jordi akkoord geeft.
+- **20 dec, ochtend (2):** Altaria, Baltoy, Pincurchin en Swablu (regional), Oricorio cumbia/samba/tango, ongeknipt. Totaal 112. Claydol (regional): handversie afgekeurd, de nieuwe Gemini-versie gebruikt.
+- **20 dec, ochtend (3):** Claydol (regional) (nieuwe Gemini-versie, Jordi: "laten we die van Gemini aanhouden omdat de hoek beter klopt"), Gengas, Lotad en Lombre (gaucho), Staryu (regional) gespiegeld (`SPIEGEL`). Lotad: oogwit werd een gat → `GEEN_GATEN`. Totaal 117.
 - Nog niet in de ROM.

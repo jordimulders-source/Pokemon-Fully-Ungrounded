@@ -7,12 +7,12 @@ from scipy import ndimage
 SP='../../'
 NAMEN=open('../../../NAMEN.md').read()
 KNIP={'purrpillar':46,'bootoo':46,'pitaleap':38,'pyrowyrm':46,'blasphlamous':41,'picaraio':48,'singulord':42,'errorlog':37,'missingraph':36,'capybarrel':38,'shuppetto':46,'dundragoon':43,'alphyena':43,'bibuilder':42,'lunacrim':36,'dustly':41}   # Jordi: purrpillar "degene waar het meest is geknipt"; 19 dec middag: bootoo 46, pitaleap 38, pyrowyrm 46; blasphlamous halverwege de staartvlam (vlam y 39-48 in nat, knip na y 44); picaraio tot halverwege het donderschokje (geel y 48-56 in nat, knip na y 52); singulord halverwege de buik (romp y 33-53 in nat, knip na y 43); errorlog halverwege de glitch-pixelarm (arm y 34-62 in nat, knip na y 53, Jordi: "errorlog 53"); missingraph 8 px onder de nek (nek y 36, knip na y 44, Jordi: "missingraph 8"); 20 dec: shuppetto 46, dundragoon 43, alphyena 43, bibuilder 42 (Jordi); lunacrim 36, dustly 41 (Jordi)
-GEEN_GATEN={'globsnail','sputnot','orbiwatch'}   # ingesloten zuiver wit is hier lijf (glimlicht in de bol), geen gat
+GEEN_GATEN={'globsnail','sputnot','orbiwatch','lotad_gaucho'}   # ingesloten zuiver wit is hier lijf (glimlicht in de bol), geen gat
 WIT={}   # achtergrond = zuiver wit (min > 251); lijfwit van Gemini is gebroken wit (236-250). Was 225: wit van het lijf viel weg (19 dec)
 SOORTEN=sys_args=None
 import sys
-SPIEGEL={'orbiwatch'}   # horizontaal gespiegeld vóór de bouw (Jordi 19 dec: "orbiwatch gespiegeld keur ik goed")
-HAND={'rowmate','capybarrel','hoatoxin','claydol_regional'}   # met de hand gerepareerd na bouw (Jordi 19 dec: rietje in de kop van de kano weg, oog zwart met witte pupil); alleen opnieuw bouwen als je het expliciet noemt; claydol_regional (20 dec): rode lijn recht horizontaal midden op het hoofd (rij 22-23), oude schuine lijn in de kopkleuren; wacht op Jordi in rug_af/wacht/
+SPIEGEL={'orbiwatch','staryu_regional'}   # horizontaal gespiegeld vóór de bouw (Jordi 19 dec: "orbiwatch gespiegeld keur ik goed")
+HAND={'rowmate','capybarrel','hoatoxin'}   # met de hand gerepareerd na bouw (Jordi 19 dec: rietje in de kop van de kano weg, oog zwart met witte pupil); alleen opnieuw bouwen als je het expliciet noemt; claydol_regional: handversie afgekeurd (Jordi 20 dec), nieuwe Gemini-versie gebruikt
 soorten=sys.argv[1:] or sorted(f[:-4] for f in __import__('os').listdir('nat') if f[:-4] not in HAND)
 for s in soorten:
     f=re.findall(r'`([^`]+af/'+s+r'\.png)`',NAMEN)[0]

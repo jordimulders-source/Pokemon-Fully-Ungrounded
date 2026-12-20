@@ -100,13 +100,18 @@ Frame 2: categorie S, per script (geen Gemini).
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 
-Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+CAMERA: seen from behind and slightly above, from the left. The camera is CLOSE: the creature fills the whole image from the left edge to the right edge and from its highest point down to the bottom edge.
 
-Body plan (keep it): a ten-pointed star made of two stars: a front star with purple icing, white swirls and colored sprinkles and a dark purple jewel in the center, on top of a golden baked cookie star behind it whose blunt points stick out between; we see the back of the golden baked cookie star with chocolate chips and its ten blunt points, with no icing and no jewel.
+My creature is made of TWO stars stacked on top of each other. On my image (the front) the purple iced star is in front, and the golden cookie star is behind it, with only its five blunt points sticking out between the points of the big star.
+
+The back sprite shows the OTHER side, so the order is reversed:
+1. IN FRONT, closest to the viewer: the golden baked cookie star, the one that is behind on my image. It is a five-pointed star with blunt rounded points, golden brown with lighter edges and a few dark chocolate chips. It is about the SAME size as the star behind it, only turned so that its points fall between the points of the star behind.
+2. BEHIND it: the iced star, seen from its back. Its back side is plain golden baked cookie dough (the purple icing, the swirls, the sprinkles and the jewel are on its front, so they are NOT visible). Its five points stick out BETWEEN the points of the golden star in front, all around it, exactly the way the golden star's points stick out on my image.
+3. Together they form a ten-pointed shape: five points of the golden front star and, between them, five points of the star behind.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; icing or the jewel on the back; sharp pointed tips; only five points; a face.
+AVOID: a small creature with empty space around it; the iced star in front; icing, swirls, sprinkles or the jewel on the back; sharp pointed tips; only five points; a face.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

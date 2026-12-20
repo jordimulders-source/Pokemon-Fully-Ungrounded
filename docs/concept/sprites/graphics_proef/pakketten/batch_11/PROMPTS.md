@@ -63,12 +63,13 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 CAMERA: seen from behind and slightly above, from the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature fills the whole image from the left edge to the right edge and from its highest point down to the bottom edge.
 
-Overall shape: like on my image, but mirrored left to right, the whole creature is one big V or arrowhead: a small dark body low in the middle, with two long, narrow, straight wing blades rising from it to the upper left and the upper right.
+Overall shape: like on my image, but mirrored left to right, the creature is a glider in a WINGSUIT: a LONG, slender dark body stretched out low across the image, and two long, narrow, straight yellow membranes rising from it to the upper left and the upper right, together forming one big V.
 
 Parts, one by one. Copy each one from my image, only seen from behind:
 1. RIGHT WING (the broad one, above the head): a long, tall, STRAIGHT-edged triangle. Its tip points almost straight UP at the top right; it is wide at the body and narrows evenly to a sharp tip. Its outer edge is a straight band of dark grey with a black outline; the rest of the wing is bright yellow. No curve, no fin shape, no notches.
 2. LEFT WING: a long, NARROW, straight blade that runs diagonally from the body to the top left corner, longer and thinner than the right wing: a thin yellow strip with a dark grey band and a black outline along its outer edge, ending in a sharp tip.
-3. BODY: small, dark grey, between the bases of the two wings, with a short dark tail stub sticking out at the left.
+3. BODY: LONG and slender, dark grey, about two thirds of the image wide. It stretches from the head at the lower right all the way to the left, where a short dark tail stub sticks out. A white stripe runs along its underside, from the head toward the tail.
+   WINGSUIT: the two yellow membranes are a wingsuit, not separate wings: they are skin stretched along the body, attached to the body along its WHOLE length, from the neck to the tail. Both membranes grow out of the long body, they do not stick out of one small point.
 4. HEAD: small, dark grey, round, about a quarter of the creature's height, at the lower right of the body, turned over its shoulder so we see the face from the side.
 5. EAR: only ONE long, narrow, pointed dark grey ear, sticking straight up from the head, about as long as the head is tall. It is plain dark grey, no yellow, no white inside.
 6. FACE (copy it exactly from my image, this is the most important part):
@@ -79,7 +80,7 @@ Parts, one by one. Copy each one from my image, only seen from behind:
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; curved, fin-shaped or bat wings; feathered wings; wings with a big black border; two ears; short ears; yellow or white inside the ear; a white eyeball with a pupil; a black ring or a number 0 as the eye; a light grey face; a big head; a long neck; a smile.
+AVOID: a small creature with empty space around it; a short or small body; wings sticking out of one point; curved, fin-shaped or bat wings; feathered wings; wings with a big black border; two ears; short ears; yellow or white inside the ear; a white eyeball with a pupil; a black ring or a number 0 as the eye; a light grey face; a big head; a long neck; a smile.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

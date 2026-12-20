@@ -6117,3 +6117,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1353] - Bandolingo-lijn: Super Luck als tweede ability
 - Jordi: "super luck". In `fu_data.json` en de ROM: Pickpocket / Super Luck voor Bandolingo, Coathief en Vigiloot. Game en battle sim bouwen.
 - Signature Vigiloot nog open; Jordi: "pokemon moves hebben nooit meer dan 2 woorden toch?" (wel: o.a. High Jump Kick, Roar of Time, Make It Rain, Double Iron Bash; max. 16 tekens).
+
+### [v.0.0.1354] - Nocticue-lijn: learnset ronde 1 en signature-voorstellen Curiqui
+- Concept learnset en drie voorstellen voor de signature van Curiqui (Herbal Gift, Vine Swing, Wild Growth) in `docs/concept/POKEMON.md`; nog niets gekozen.
+- Opgemerkt: Triage geeft in deze code alleen moves met `healingMove` +3 prioriteit (Heal Pulse wel; Absorb, Giga Drain, Pollen Puff niet).

@@ -88,4 +88,8 @@ Matchups en het besluit om het type te maken staan in `CONCEPT.md` (Nieuw type: 
   - Orbital Strike (Sputnot-lijn): ±90, raakt altijd, ook in Fly/Dig/Dive; fysiek of special volgt uit de stats (voorlopig special).
   - Docking (Sputnot-lijn): status, geneest 50% en Def +1.
   - Event Horizon (Singulord-lijn): special ±90, het doelwit kan niet meer wisselen en verliest 1/8 HP per beurt.
-- **Open:** eigen signatures voor Solclipse, Lunacrim en Ledinaut (Jordi: "misschien voor hun evoluties nog een eigen signature? En voor Ledinaut ook iets").
+- **Signatures Solclipse, Lunacrim, Ledinaut (Jordi, 20 dec):** "Solclipse Totality goed, zolang die maar zoals reflect werkt, zelfs na switches dus. Crimson Moon goed, Hero Dive ook goed".
+  - Totality (Solclipse): status; 5 beurten raken moves van de tegenstander jouw kant niet supereffectief (supereffectief wordt neutraal); werkt zoals Reflect: een effect op jouw kant van het veld dat na wissels blijft staan.
+  - Crimson Moon (Lunacrim): special 90/100, de gebruiker heelt de helft van de toegebrachte schade, ×1,5 's nachts. (Blood Moon bestaat al: Ursaluna.)
+  - Hero Dive (Ledinaut): fysiek 100/100, gaat altijd als eerste als het doelwit onder 1/3 HP zit.
+- Wormhole: Jordi koos variant B (sterrentunnel, "2e is vetter"); Event Horizon r2 "ook goed".

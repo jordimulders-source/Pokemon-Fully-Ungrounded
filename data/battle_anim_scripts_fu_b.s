@@ -23,7 +23,7 @@
 @ Het wisselen daarna doet het battlescript (zoals Volt Switch).
 @ Variant B (sterrentunnel) staat hieronder als gBattleAnimMove_Wormhole_B; wisselen = het @ voor de goto weghalen.
 gBattleAnimMove_Wormhole::
-@	goto gBattleAnimMove_Wormhole_B
+	goto gBattleAnimMove_Wormhole_B @ FU: Jordi koos variant B (sterrentunnel)
 	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_SPIRAL, 0, 10, 10, RGB(14, 25, 31)
 	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_THIN_RING, 0, 16, 16, RGB(28, 31, 31)
 	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_SHADOW_BALL, 0, 12, 12, RGB(0, 1, 4)

@@ -4838,7 +4838,7 @@ De changelog van Pokémon Ungrounded staat in `docs/ungrounded/CHANGELOG_UNGROUN
 - Per soort stap 1–7 van ICOON_WERKWIJZE met de front als model: NOTITIES (oude route 2-notities bewaard als `NOTITIES_route2_oud.md` bij Alphyena en Bibuilder), palet, nagelopen kleurtabel (geen effen delen: Alphyena-manen 14/1 i.p.v. 15, Bibuilder bruin 7/6/14 zoals Bibarel), ogen per soort zoals het officiële icoon van de pre-evolutie (Mightyena geel+rood, Bibarel wit+pupil, Sunflora dichte ooglijn, Kricketune/Emolga donker oog met glans).
 - Rondes: Alphyena m1, Bibuilder m1, Sunova m1 (pal3) en m2 (pal4), Krickestro m1–m4 (rood: roze, effen, magenta, zalm), Volugo m1, Batango m1–m2 (vleugel 64,64,82 → 14 na keurder).
 - Keurder: kandidaten Alphyena m1 f01/f00/f10, Bibuilder m1 f10/f11, Sunova m1 alle fasen, Krickestro m4 f01/f11, Volugo m1 alle fasen; Batango geen (linkeroog plakt in het model tegen de buitenrand; m2 f01/f11 5,5).
-- Vel voor Jordi met alle rondes en fasen: `icoon_pijplijn/vel_gesprek11_17dec.png` (per soort ook `rondes_<soort>_17dec.png`). Wacht op Jordi's keuze.
+- Vel voor Jordi met alle rondes en fasen: `icoon_pijplijn/vel_gesprek11_17dec.png` (per soort ook `rondes_<soort>_17dec.png`). Jordi: "2e is vetter voor wormhole, event horizon ook goed" → variant B is nu de Wormhole; Event Horizon r2 goedgekeurd.
 
 ### [v0.0.1089] - Iconen gesprek 11: keuzes Jordi, Volugo en Sunova gerepareerd (17 dec)
 - Af (Jordi: "Alphyena 2, bibuilder 1, krickestro 2e van links onderste rij, batango rechtsonder"): Alphyena m1 f01, Bibuilder m1 f00, Krickestro m4 f01, Batango m2 f11 in `icoon/af/` (config + BRON.md). WACHTRIJ opnieuw gegenereerd (90 van 137 af).
@@ -5923,3 +5923,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
   - Wormhole: draaiend wormgat met vervorming. Solar Flare: boog van gloeiend plasma. Gamma Burst: sterrenhemel, schermflits en dikke straal. Space Junk: afval zweeft naar de overkant; bij inwisselen vliegt het afval op de Pokémon af.
   - Orbital Strike: vizier met lock-on, daarna een straal recht van boven. Docking: een module koppelt bovenop de gebruiker, daarna herstel en metaalglans. Event Horizon: zwart gat met accretieschijf zuigt het doelwit aan; eigen korte animatie aan het eind van de beurt.
 - Gekeken in beide richtingen; geen lekkende sprites in `all_anims.c` (beperkt tot de eigen moves). GIF's zijn naar Jordi gestuurd.
+
+### [v.0.0.1319] - Event Horizon en Wormhole ronde 2
+- Jordi: "event horizon en wormhole vind ik niet super mooi. Wormhole te paars misschien? Event horizon mag voor de pokemon en meer in het midden en wat vetter".
+- Event Horizon: het gat staat nu vóór de Pokémon, midden op het doelwit en groter; het doelwit krimpt draaiend weg, het gat klapt dicht met flits en schokgolf. Eindebeurt-animatie in dezelfde lijn. Fout uit ronde 1 opgelost (de trektaak stopte op frame 1).
+- Wormhole: twee varianten zonder overheersend paars. A (zwaartekrachtlens, nachtblauw veld, ijsblauwe spiraal) staat in de code; B (sterrentunnel) als `gBattleAnimMove_Wormhole_B` in `data/battle_anim_scripts_fu_b.s` (wisselen = `@` weghalen bij de `goto` onder `gBattleAnimMove_Wormhole::`). Jordi: "2e is vetter voor wormhole, event horizon ook goed" → variant B is nu de Wormhole; Event Horizon r2 goedgekeurd.
+
+### [v.0.0.1320] - Signatures Solclipse, Lunacrim en Ledinaut gekozen
+- Jordi: "Solclipse Totality goed, zolang die maar zoals reflect werkt, zelfs na switches dus. Crimson Moon goed, Hero Dive ook goed". Vastgelegd in `docs/concept/COSMIC.md`; code en animaties volgen.

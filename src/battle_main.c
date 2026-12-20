@@ -5648,7 +5648,7 @@ enum Type GetDynamicMoveType(struct Pokemon *mon, enum Move move, enum BattlerId
 
     switch (moveEffect)
     {
-    case EFFECT_ECLIPSE: // Project Grounded: fysiek = Rock (zon), speciaal = Psychic (maan)
+    case EFFECT_ECLIPSE: // Project Grounded: fysiek = Rock (zon), speciaal = Cosmic (maan; FU)
         if (state == MON_IN_BATTLE)
         {
             if (GetCategoryBasedOnStats(battler) == DAMAGE_CATEGORY_PHYSICAL)

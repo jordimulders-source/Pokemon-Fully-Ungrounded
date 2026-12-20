@@ -5907,3 +5907,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1315] - Eerste nieuwe Cosmic-moves gekozen
 - Jordi keurt Stardust (special 40, kans op accuracy −1) en Shooting Star (fysiek 40, +1 priority) goed; vastgelegd in `docs/concept/COSMIC.md`. Nog niet in de code.
+
+### [v.0.0.1316] - Eclipse wordt Cosmic
+- Jordi: "Eclipse wordt ook cosmic", keuze A: Eclipse (Solrock/Lunatone) is nu Rock/fysiek als Atk hoger is, anders **Cosmic**/special (was Psychic); ×1,5 op het eigen moment van de dag blijft. Beschrijving en test bijgewerkt.

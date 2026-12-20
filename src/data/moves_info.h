@@ -24315,10 +24315,10 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .name = COMPOUND_STRING("Eclipse"),
         .description = COMPOUND_STRING(
             "Rock if Atk is higher, else\n"
-            "Psychic. Sun/moon time: x1.5."),
+            "Cosmic. Sun/moon time: x1.5."),
         .effect = EFFECT_ECLIPSE,
         .power = 80,
-        .type = TYPE_PSYCHIC,
+        .type = TYPE_COSMIC, // FU: Cosmic (Jordi 20 dec: Rock/fysiek of Cosmic/special)
         .accuracy = 100,
         .pp = 10,
         .target = TARGET_SELECTED,

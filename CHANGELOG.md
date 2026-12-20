@@ -6162,4 +6162,4 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Of lvl 1 moves bedoel ik, lvl 0 is bij evolutie toch? alleen herbal gift". Bij de evolutie alleen Herbal Gift; Magical Leaf 38, Leech Seed 41, Ingrain 48 terug. Voorstel lv 1: Moonlight, Aromatherapy, Jungle Healing, Lunar Blessing, Helping Hand, Trick.
 
 ### [v.0.0.1362] - Bandolingo-lijn: learnset ronde 2
-- Jordi: "allemaal goed, maar het zijn hele korte learnsets". Ronde 2 houdt alles op hetzelfde level en vult aan (Bandolingo 20, Coathief 31, Vigiloot 41 moves) in `docs/concept/POKEMON.md`; nog niet in de ROM.
+- Jordi: "allemaal goed, maar het zijn hele korte learnsets". Ronde 2 houdt alles op hetzelfde level en vult aan (Bandolingo 21, Coathief 33, Vigiloot 46 moves) in `docs/concept/POKEMON.md`; nog niet in de ROM.

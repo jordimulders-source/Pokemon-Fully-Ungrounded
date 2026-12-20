@@ -79,7 +79,7 @@ Resultaat:
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 
-Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body (framed like Dragonite's back sprite in Ruby/Sapphire/Emerald).
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body.
 
 Body plan (keep it): a large soft pink blob with no neck, two tiny black dot eyes, a big droopy nose hanging over the mouth and a small pink fin at each side, sitting on two melted, wobbly layers in dark red and burgundy, like a layered jelly; we see the smooth rounded pink back of the blob, the small fins at the sides and the two red layers underneath; the face is turned in profile at the right side so one tiny dot eye and the droopy nose are visible.
 
@@ -138,7 +138,7 @@ Frame 2: categorie S, per script (geen Gemini).
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 
-Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body (framed like Dragonite's back sprite in Ruby/Sapphire/Emerald).
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body.
 
 Body plan (keep it): a bright green ghost made of steam, cheering with one fist raised, sitting inside a rusty brown wooden wagon box with dark metal bolts, green glowing cracks over the wagon and green slime spilling out at the bottom; we see the back of the green ghost rising out of the wagon, the back of the wooden wagon box and the slime; the face is turned in profile over its shoulder at the right side so one closed, happy arc-shaped eye and the wide open laughing mouth are visible; no nose.
 
@@ -234,7 +234,7 @@ Resultaat:
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 
-Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body (framed like Dragonite's back sprite in Ruby/Sapphire/Emerald).
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body.
 
 Body plan (keep it): a low, long four-legged green lizard with a back and head covered in pink dragon-fruit scales with green tips, and a long green tail that curls up at the end; we see the pink scaly back, the rump and the curled tail; the head is turned in profile over its shoulder at the right side so one eye and the wide open jaws with white flesh and black seeds inside are visible.
 

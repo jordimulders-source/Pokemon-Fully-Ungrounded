@@ -6282,3 +6282,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1390] - Ruggen: Gen 3-voorbeelden uit de 13 nieuwe prompts
 - Jordi: "de enige bron die we aanleveren is de front sprite, dus daar kan gemini niks mee". De zin "Framed like <Gen 3-soort>'s back sprite" uit de 13 nieuwe rugprompts gehaald (pakketten, `nieuwe_zoom.py` en de werkbank); de kopgrootte t.o.v. de front blijft. Les in `docs/lessen/GEMINI.md`. Nog 34 open prompts noemen Dragonite (`nieuwe_kader.py`, Kunturay); niet gewijzigd.
+
+### [v.0.0.1391] - Ruggen: Dragonite uit alle open prompts
+- Jordi: "dragonite heeft die geen referentie van, dus dat moet eruit". "framed like Dragonite's back sprite" uit alle 35 open rugprompts gehaald (werkbank, pakketten, `nieuwe_kader.py`); les in `GEMINI.md` aangepast.

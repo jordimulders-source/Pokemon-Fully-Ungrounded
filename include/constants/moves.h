@@ -1010,6 +1010,9 @@ enum __attribute__((packed)) Move
     MOVE_BARYCENTER, // FU
     MOVE_LIFTOFF, // FU
     MOVE_SHARE_THE_LOOT, // FU: Vigiloot
+    MOVE_HERBAL_GIFT, // FU: Curiqui
+    MOVE_JAB, // FU: Palpaca-lijn
+    MOVE_SHOWSTOPPER, // FU: Cholucha
     MOVES_COUNT_GEN9,
 
     // Add any custom moves here, not further down!

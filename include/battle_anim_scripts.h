@@ -1076,6 +1076,8 @@ extern const u8 gBattleAnimMove_Supernova[];
 extern const u8 gBattleAnimMove_GravityAssist[]; // FU: data/battle_anim_scripts_fu_f.s
 extern const u8 gBattleAnimMove_Barycenter[];
 extern const u8 gBattleAnimMove_Liftoff[];
+extern const u8 gBattleAnimMove_Jab[]; // FU: data/battle_anim_scripts_fu_g.s
+extern const u8 gBattleAnimMove_Showstopper[];
 extern const u8 gBattleAnimGeneral_MonScared[];
 extern const u8 gBattleAnimGeneral_GhostGetOut[];
 extern const u8 gBattleAnimGeneral_SilphScoped[];

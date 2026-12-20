@@ -62,6 +62,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_S)
         FOOTPRINT(Palpaca)
+        .evolutions = EVOLUTION({EVO_LEVEL, 16, SPECIES_LLAMAULER}),
         .levelUpLearnset = sPalpacaLevelUpLearnset,
         .teachableLearnset = sPalpacaTeachableLearnset,
         .eggMoveLearnset = sPalpacaEggMoveLearnset,
@@ -122,6 +123,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(Llamauler)
+        .evolutions = EVOLUTION({EVO_LEVEL, 36, SPECIES_CHOLUCHA}),
         .levelUpLearnset = sLlamaulerLevelUpLearnset,
         .teachableLearnset = sLlamaulerTeachableLearnset,
         .eggMoveLearnset = sLlamaulerEggMoveLearnset,
@@ -421,6 +423,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_S)
         FOOTPRINT(Nocticue)
+        .evolutions = EVOLUTION({EVO_LEVEL, 16, SPECIES_MOONKEY}),
         .levelUpLearnset = sNocticueLevelUpLearnset,
         .teachableLearnset = sNocticueTeachableLearnset,
         .eggMoveLearnset = sNocticueEggMoveLearnset,
@@ -481,6 +484,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_L)
         FOOTPRINT(Moonkey)
+        .evolutions = EVOLUTION({EVO_LEVEL, 34, SPECIES_CURIQUI}),
         .levelUpLearnset = sMoonkeyLevelUpLearnset,
         .teachableLearnset = sMoonkeyTeachableLearnset,
         .eggMoveLearnset = sMoonkeyEggMoveLearnset,
@@ -548,12 +552,12 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_CUYBY] = // "Cuyby"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 55,
+        .baseAttack    = 30,
+        .baseDefense   = 50,
+        .baseSpeed     = 50,
+        .baseSpAttack  = 30,
+        .baseSpDefense = 45,
         .types = MON_TYPES(TYPE_NORMAL),
         .catchRate = 45, // VOORLOPIG
         .expYield = 100, // VOORLOPIG
@@ -563,17 +567,19 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_CUTE_CHARM, ABILITY_FLUFFY, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Cuyby"),
         .cryId = CRY_CUYBY,
         .natDexNum = NATIONAL_DEX_CUYBY,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Guinea Pig"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Small, sweet and gentle, Cuyby are\n"
+            "adored wherever they live. Poor fighters,\n"
+            "they avoid most battles with their cute\n"
+            "looks alone."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -599,6 +605,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_S)
         FOOTPRINT(Cuyby)
+        .evolutions = EVOLUTION({EVO_LEVEL, 20, SPECIES_CUYCHU}),
         .levelUpLearnset = sCuybyLevelUpLearnset,
         .teachableLearnset = sCuybyTeachableLearnset,
         .eggMoveLearnset = sCuybyEggMoveLearnset,
@@ -606,12 +613,12 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_CUYCHU] = // "Cuychu"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 105,
+        .baseAttack    = 75,
+        .baseDefense   = 120,
+        .baseSpeed     = 45,
+        .baseSpAttack  = 45,
+        .baseSpDefense = 100,
         .types = MON_TYPES(TYPE_NORMAL),
         .catchRate = 45, // VOORLOPIG
         .expYield = 100, // VOORLOPIG
@@ -621,17 +628,18 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_CUTE_CHARM, ABILITY_FLUFFY, ABILITY_NONE },
         .bodyColor = BODY_COLOR_YELLOW,
         .speciesName = _("Cuychu"),
         .cryId = CRY_CUYCHU,
         .natDexNum = NATIONAL_DEX_CUYCHU,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Haystack"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Its messy coat shields it from attacks\n"
+            "and harsh weather alike. In dry grass,\n"
+            "Cuychu is easily mistaken for a haystack."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -800,12 +808,14 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .speciesName = _("Kiskiddo"),
         .cryId = CRY_KISKIDDO,
         .natDexNum = NATIONAL_DEX_KISKIDDO,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Messenger"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Strong and proud messengers of the bird\n"
+            "Pokémon. They keep an eye on everything,\n"
+            "follow the orders of Princadee and\n"
+            "worship Sunperor."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -858,12 +868,14 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .speciesName = _("Princadee"),
         .cryId = CRY_PRINCADEE,
         .natDexNum = NATIONAL_DEX_PRINCADEE,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Crown Prince"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "The crown prince of the Kiskiddo tribes.\n"
+            "An army of Kiskiddo stands ready to obey\n"
+            "its every command. It is able to fight,\n"
+            "but hardly ever does."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -916,12 +928,14 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .speciesName = _("Sunperor"),
         .cryId = CRY_SUNPEROR,
         .natDexNum = NATIONAL_DEX_SUNPEROR,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Sun King"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It carries its own tail as a staff,\n"
+            "calling forth flames and psychic power\n"
+            "with it. The larger its crown, the\n"
+            "higher its rank among all Sunperor."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,

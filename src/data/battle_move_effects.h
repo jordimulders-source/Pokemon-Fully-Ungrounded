@@ -1219,6 +1219,14 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleTvScore = 3,
     },
 
+    [EFFECT_HERBAL_GIFT] = // FU: Herbal Gift (Curiqui)
+    {
+        .battleScript = BattleScript_EffectHerbalGift,
+        .battleTvScore = 3,
+        .battleFactoryStyle = FACTORY_STYLE_ENDURANCE,
+        .encourageEncore = TRUE,
+    },
+
     [EFFECT_SHARE_THE_LOOT] = // FU: Share the Loot (Vigiloot)
     {
         .battleScript = BattleScript_EffectHit,
@@ -1233,6 +1241,18 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     },
 
     [EFFECT_GRAVITY_ASSIST] = // FU: Gravity Assist (zoals Foul Play, maar met de Speed van het doelwit)
+    {
+        .battleScript = BattleScript_EffectHit,
+        .battleTvScore = 3,
+    },
+
+    [EFFECT_JAB] = // FU: Jab (Palpaca-lijn)
+    {
+        .battleScript = BattleScript_EffectJab,
+        .battleTvScore = 2,
+    },
+
+    [EFFECT_SHOWSTOPPER] = // FU: Showstopper (Cholucha)
     {
         .battleScript = BattleScript_EffectHit,
         .battleTvScore = 3,

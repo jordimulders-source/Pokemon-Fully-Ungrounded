@@ -26353,4 +26353,73 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_KnockOff,
     },
+
+    [MOVE_HERBAL_GIFT] = // FU: signature Curiqui (Jordi, 20 dec)
+    {
+        .name = COMPOUND_STRING("Herbal Gift"),
+        .description = COMPOUND_STRING(
+            "Gives a healing herb: heals\n"
+            "1/2 max HP and cures status."),
+        .effect = EFFECT_HERBAL_GIFT,
+        .power = 0,
+        .type = TYPE_GRASS,
+        .accuracy = 0,
+        .pp = 10,
+        .target = TARGET_USER_OR_ALLY,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .zMove = { .effect = Z_EFFECT_RESET_STATS },
+        .healingMove = TRUE,
+        .snatchAffected = TRUE,
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .contestEffect = CONTEST_EFFECT_AVOID_STARTLE_ONCE,
+        .contestCategory = CONTEST_CATEGORY_CUTE,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_JungleHealing, // voorlopig; eigen animatie later
+    },
+    [MOVE_JAB] = // FU: Palpaca-lijn (Jordi, 20 dec)
+    {
+        .name = COMPOUND_STRING("Jab"),
+        .description = COMPOUND_STRING(
+            "A light jab. The next punch\n"
+            "hits twice as hard."),
+        .effect = EFFECT_JAB,
+        .power = 30,
+        .type = TYPE_FIGHTING,
+        .accuracy = 100,
+        .pp = 30,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .punchingMove = TRUE,
+        .contestEffect = CONTEST_EFFECT_BETTER_IF_FIRST,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Jab,
+    },
+    [MOVE_SHOWSTOPPER] = // FU: signature Cholucha (Jordi, 20 dec)
+    {
+        .name = COMPOUND_STRING("Showstopper"),
+        .description = COMPOUND_STRING(
+            "A flashy finisher. Stronger\n"
+            "after a different move."),
+        .effect = EFFECT_SHOWSTOPPER,
+        .power = 80,
+        .type = TYPE_FIGHTING,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .contestEffect = CONTEST_EFFECT_BETTER_IF_LAST,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Showstopper,
+    },
 };

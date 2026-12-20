@@ -6362,31 +6362,31 @@ static const u16 sFrigibaxEggMoveLearnset[] = {
 
 // FU_SOORTEN_BEGIN
 #if P_FU_SOORTEN
-static const u16 sPalpacaEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sPalpacaEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sLlamaulerEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sLlamaulerEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sCholuchaEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sCholuchaEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sBandolingoEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sBandolingoEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sCoathiefEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sCoathiefEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sVigilootEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sVigilootEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sNocticueEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sNocticueEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sMoonkeyEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sMoonkeyEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sCuriquiEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sCuriquiEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sCuybyEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)

@@ -115,6 +115,7 @@ extern const u8 BattleScript_WishComesTrue[];
 extern const u8 BattleScript_IngrainTurnHeal[];
 extern const u8 BattleScript_KnockedOff[];
 extern const u8 BattleScript_ShareTheLootActive[]; // FU
+extern const u8 BattleScript_EffectHerbalGift[]; // FU
 extern const u8 BattleScript_ShareTheLootBench[]; // FU
 extern const u8 BattleScript_MoveUsedIsImprisoned[];
 extern const u8 BattleScript_SelectingImprisonedMove[];
@@ -197,6 +198,7 @@ extern const u8 BattleScript_SpaceJunkDmgOnBattler[]; // FU
 extern const u8 BattleScript_EffectDocking[]; // FU
 extern const u8 BattleScript_EventHorizonTurnDmg[]; // FU
 extern const u8 BattleScript_EffectTotality[]; // FU
+extern const u8 BattleScript_EffectJab[]; // FU
 extern const u8 BattleScript_TotalityEnded[]; // FU
 extern const u8 BattleScript_TuskTumbleEffects[]; // Project Grounded
 extern const u8 BattleScript_TuskTumbleSpikes[]; // Project Grounded

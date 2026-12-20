@@ -7282,6 +7282,32 @@ BattleScript_SpaceJunkDmgOnBattler::
 	goto BattleScript_DmgHazardsOnBattler
 
 @ FU: Docking (Sputnot-lijn). Heelt 1/2 en Def +1; faalt alleen bij volle HP en Def +6.
+@ FU: Herbal Gift (Curiqui). Gebruiker of partner heelt 1/2 en wordt van zijn status genezen.
+BattleScript_EffectHerbalGift::
+	attackcanceler
+	jumpifvolatile BS_ATTACKER, VOLATILE_HEAL_BLOCK_TIMER, BattleScript_MoveUsedHealBlockPrevents
+	jumpifvolatile BS_TARGET, VOLATILE_HEAL_BLOCK_TIMER, BattleScript_MoveUsedHealBlockPrevents
+	jumpifstatus BS_TARGET, STATUS1_ANY, BattleScript_HerbalGiftDoAnim
+	jumpiffullhp BS_TARGET, BattleScript_ButItFailed
+BattleScript_HerbalGiftDoAnim:
+	attackanimation
+	waitanimation
+	copybyte gBattlerAttacker, gBattlerTarget
+	tryhealhalfhealth BS_TARGET, BattleScript_HerbalGiftTryCure
+	healthbarupdate BS_TARGET
+	datahpupdate BS_TARGET, ASSURANCE_DOUBLE
+	printstring STRINGID_PKMNREGAINEDHEALTH
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_HerbalGiftTryCure:
+	jumpifstatus BS_TARGET, STATUS1_ANY, BattleScript_HerbalGiftCure
+	goto BattleScript_MoveEnd
+BattleScript_HerbalGiftCure:
+	curestatus BS_TARGET
+	updatestatusicon BS_TARGET
+	printfromtable gCureStatusStringIds
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MoveEnd
+
 BattleScript_EffectDocking::
 	attackcanceler
 	jumpiffullhp BS_ATTACKER, BattleScript_DockingFullHp
@@ -7327,3 +7353,21 @@ BattleScript_TotalityEnded::
 	restoreattacker
 	waitmessage B_WAIT_TIME_LONG
 	return
+
+@ FU: Jab (Palpaca-lijn). Na een rake jab staat de combo klaar: de volgende move die de gebruiker gebruikt
+@ krijgt dubbele power als het een punch is (zie CalcMoveBasePowerAfterModifiers); daarna vervalt het altijd
+@ (MoveEndClearBits). Wisselen of flauwvallen wist het (volatile).
+BattleScript_EffectJab::
+	attackcanceler
+	critmessage
+	waitmessage B_WAIT_TIME_LONG
+	resultmessage
+	waitmessage B_WAIT_TIME_LONG
+	setadditionaleffects
+	tryfaintmon BS_TARGET
+	jumpifhasnohp BS_ATTACKER, BattleScript_MoveEnd
+	callnative BS_FuTrySetJabCombo
+	.4byte BattleScript_MoveEnd
+	printstring STRINGID_JABCOMBO
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MoveEnd

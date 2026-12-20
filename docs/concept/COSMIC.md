@@ -98,3 +98,8 @@ Matchups en het besluit om het type te maken staan in `CONCEPT.md` (Nieuw type: 
   - Moonfall: fysiek 100/85, geen contact, hoge crit-kans (maanbrok valt op het doelwit; vgl. Stone Edge).
   - Supernova: fysiek 130/100, contact, daarna Def −1 en Sp. Def −1 van de gebruiker (vgl. Close Combat).
   - Midden: eerste voorstellen (Moon Kick, Nova Punch, Comet Tail, Crater Slam, Rocket Tackle) afgewezen: "allemaal een beetje afgezaagd, we hebben comet punch al, mag iets creatiever".
+- **Fysiek midden gekozen (Jordi, 20 dec): "Barycenter, Liftoff en Gravity Assist":**
+  - Gravity Assist: fysiek 80/100, contact; schade met de Speed van het doelwit in plaats van de eigen Atk (Foul Play met Speed).
+  - Barycenter: fysiek 70/100, contact; na de treffer ruilen gebruiker en doelwit hun Speed-waarde.
+  - Liftoff: fysiek 75/100, contact; het doelwit zweeft 3 beurten (alle moves raken het, Ground-moves missen; Telekinesis bij een treffer).
+- **Jordi (20 dec): "Kunnen we Cosmic type sterk maken tegen snelle pokemon"** (vraag; opties in de chat van 20 dec).

@@ -370,6 +370,9 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_SPACEJUNKDMG] = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} was hit by space junk!"), // FU
     [STRINGID_SPACEJUNKDISAPPEARED] = COMPOUND_STRING("The space junk around {B_ATK_TEAM2} side drifted away!"), // FU
     [STRINGID_EVENTHORIZONPULL] = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} is pulled toward the event horizon!"), // FU
+    [STRINGID_TOTALITYSTART] = COMPOUND_STRING("A corona shields {B_ATK_TEAM2} side!"), // FU
+    [STRINGID_TOTALITYENDED] = COMPOUND_STRING("The eclipse over {B_ATK_TEAM2} side has passed!"), // FU
+    [STRINGID_TOTALITYWOREOFF] = COMPOUND_STRING("{B_DEF_TEAM1} side's Totality wore off!"), // FU
     [STRINGID_TOTEMGAZEREADY]                       = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} stared into\nthe future. It didn't blink."),
     [STRINGID_TOTEMGAZEDODGE]                       = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} saw it coming!"),
     [STRINGID_BUBBLEDOME]                           = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} blew a dome\nof bubbles over {B_ATK_TEAM2} team!"),
@@ -1573,6 +1576,7 @@ const u16 gBreakScreensStringIds[] =
     [B_MSG_BREAK_REFLECT] = STRINGID_REFLECTWOREOFF,
     [B_MSG_BREAK_LIGHT_SCREEN] = STRINGID_LIGHTSCREENWOREOFF,
     [B_MSG_BREAK_AURORA_VEIL] = STRINGID_AURORAVEILWOREOFF,
+    [B_MSG_BREAK_TOTALITY] = STRINGID_TOTALITYWOREOFF, // FU
 };
 
 const u8 gText_PkmnIsEvolving[] = _("What?\n{STR_VAR_1} is evolving!");

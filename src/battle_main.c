@@ -4556,6 +4556,11 @@ s32 GetBattleMovePriority(enum BattlerId battler, enum Ability ability, enum Mov
      && IsBattlerWeatherAffected(GetBattlerHoldEffect(battler), GetWeather(), B_WEATHER_RAIN))
         priority++;
 
+    // FU: Hero Dive gaat voor als het doelwit onder 1/3 HP zit
+    if (GetMoveEffect(move) == EFFECT_HERO_DIVE && GetActiveGimmick(battler) != GIMMICK_DYNAMAX
+     && IsHeroDiveTargetLow(battler, gBattleStruct->moveTarget[battler]))
+        priority++;
+
     // Project Grounded: Joust gaat voor als het doelwit sneller is
     if (GetMoveEffect(move) == EFFECT_JOUST && GetActiveGimmick(battler) != GIMMICK_DYNAMAX
      && IsJoustTargetFaster(battler, gBattleStruct->moveTarget[battler]))

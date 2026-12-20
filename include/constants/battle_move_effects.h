@@ -326,6 +326,9 @@ enum  BattleMoveEffects
     EFFECT_ORBITAL_STRIKE, // FU: raakt altijd, ook semi-onkwetsbare doelwitten (zoals No Guard)
     EFFECT_DOCKING, // FU: heelt 1/2 en Def +1
     EFFECT_EVENT_HORIZON, // FU: doelwit kan niet wisselen en verliest 1/8 per beurt zolang de gebruiker staat
+    EFFECT_TOTALITY, // FU: Solclipse, side status (zoals Reflect): supereffectieve treffers op deze kant tellen als neutraal
+    EFFECT_CRIMSON_MOON, // FU: Lunacrim, heelt 1/2 van de schade, x1,5 's nachts (zoals Eclipse)
+    EFFECT_HERO_DIVE, // FU: Ledinaut, +1 prioriteit als het doelwit onder 1/3 HP zit
     EFFECT_SPECIES_POWER_OVERRIDE, // Uses argument field to for the species, power and (number of hits, used only for multi hit moves)
     EFFECT_SCALE_SHOT,
     EFFECT_SECRET_POWER,

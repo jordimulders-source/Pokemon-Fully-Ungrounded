@@ -1233,6 +1233,18 @@ static bool32 HandleEndTurnSecondEventBlock(enum BattlerId battler)
         }
         gBattleStruct->eventState.endTurnBlock++;
         break;
+    case SECOND_EVENT_BLOCK_TOTALITY: // FU: Totality (Solclipse)
+        if (!(gSideStatuses[side] & SIDE_STATUS_TOTALITY))
+            gSideTimers[side].totalityTimer = 0; // weggehaald (bijv. Screen Cleaner): geen eindbericht
+        if (gSideTimers[side].totalityTimer > 0 && --gSideTimers[side].totalityTimer == 0)
+        {
+            gBattleScripting.battler = GetBattlerSideForMessage(side);
+            gSideStatuses[side] &= ~SIDE_STATUS_TOTALITY;
+            BattleScriptCall(BattleScript_TotalityEnded);
+            effect = TRUE;
+        }
+        gBattleStruct->eventState.endTurnBlock++;
+        break;
     case SECOND_EVENT_BLOCK_AURORA_VEIL:
         if (gSideTimers[side].auroraVeilTimer > 0 && --gSideTimers[side].auroraVeilTimer == 0)
         {

@@ -2417,6 +2417,8 @@ extern const u32 gBattleAnimSpriteGfx_FuDockModule[]; // FU
 extern const u16 gBattleAnimSpritePal_FuDockModule[];
 extern const u32 gBattleAnimSpriteGfx_FuAccretionDisk[]; // FU
 extern const u16 gBattleAnimSpritePal_FuAccretionDisk[];
+extern const u32 gBattleAnimSpriteGfx_FuEclipse[]; // FU
+extern const u16 gBattleAnimSpritePal_FuEclipse[];
 extern const u32 gBattleAnimSpriteGfx_GreenSpike[];
 extern const u32 gBattleAnimSpriteGfx_Pokeblock[];
 extern const u32 gBattleAnimSpriteGfx_WhiteFeather[];

@@ -27533,6 +27533,18 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //OW_POKEMON_OBJECT_EVENTS
 #endif //P_FAMILY_PECHARUNT
 
+// Fully Ungrounded: eigen soorten
+#if P_FAMILY_PALPACA
+    const u32 gMonFrontPic_Palpaca[] = INCGFX_U32("graphics/pokemon/palpaca/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Palpaca[] = INCGFX_U16("graphics/pokemon/palpaca/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Palpaca[] = INCGFX_U32("graphics/pokemon/palpaca/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Palpaca[] = INCGFX_U16("graphics/pokemon/palpaca/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Palpaca[] = INCGFX_U8("graphics/pokemon/palpaca/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Palpaca[] = INCGFX_U8("graphics/pokemon/palpaca/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#endif //P_FAMILY_PALPACA
+
     const u32 gMonFrontPic_Egg[] = INCGFX_U32("graphics/pokemon/egg/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Egg[] = INCGFX_U16("graphics/pokemon/egg/normal.pal", ".gbapal");
     const u8 gMonIcon_Egg[] = INCGFX_U8("graphics/pokemon/egg/icon.png", ".4bpp");

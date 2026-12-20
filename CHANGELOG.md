@@ -5960,3 +5960,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1326] - Pokédex Palpaca gekozen
 - Jordi kiest entry B en de categorie "Sparring Pokémon" (categorieën mogen dubbel, zoals de vele Mouse Pokémon). Vastgelegd in `docs/concept/POKEMON.md`; komt in de ROM zodra Palpaca erin gaat.
+
+### [v.0.0.1327] - Palpaca in de ROM (eerste eigen soort)
+- `SPECIES_PALPACA`, National Dex nr. 1026 (na Pecharunt), schakelaar `P_FAMILY_PALPACA`; data in het nieuwe `src/data/pokemon/species_info/fu_families.h`.
+- In de ROM: front + frame 2 (`ANIM_V_SLIDE`), rug (`BACK_ANIM_CONCAVE_ARC_SMALL`), icoon (palet 0), shiny, voetafdruk, cry, gevechtspositie; Pokédex: Sparring Pokémon, entry B (namen in gewone schrijfwijze zoals de rest van de dex), 0,7 m / 18,5 kg (voorstel), in de A–Z-, lengte- en gewichtslijsten. Catch rate 45, EXP 62, Medium Slow, Field, 20 cycli.
+- **VOORLOPIG** (in overleg, later): base stats, ability (nu Iron Fist), moves (nu Tackle/Growl), geslachtsverhouding (nu 87,5% mannelijk), evolutie naar Llamauler. Afspraak (Jordi, 20 dec): eerst alle soorten zo in de ROM, daarna stats/abilities/moves.
+- Getest in de emulator: wild gevecht (front, rug), team, samenvatting (ook shiny), vangen + Pokédex-pagina. `make -j4` en `make battlesim` bouwen. Vrij: ±17,0 MB.
+- Recept voor de volgende soorten in `docs/lessen/CODE.md`.

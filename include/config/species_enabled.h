@@ -645,4 +645,9 @@
 #define P_FAMILY_TERAPAGOS               FALSE // gen 9
 #define P_FAMILY_PECHARUNT               FALSE // gen 9
 
+// =====================================================================
+// Fully Ungrounded: eigen soorten (lijnen). TRUE = in de ROM.
+// =====================================================================
+#define P_FAMILY_PALPACA                 TRUE // Palpaca (Fighting-starter)
+
 #endif // GUARD_CONFIG_SPECIES_ENABLED_H

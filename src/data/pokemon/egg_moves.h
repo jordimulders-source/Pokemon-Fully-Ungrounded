@@ -6359,3 +6359,10 @@ static const u16 sFrigibaxEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_FRIGIBAX
+
+// Fully Ungrounded: eigen soorten
+#if P_FAMILY_PALPACA
+static const u16 sPalpacaEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+    MOVE_UNAVAILABLE,
+};
+#endif //P_FAMILY_PALPACA

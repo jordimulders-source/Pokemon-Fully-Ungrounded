@@ -23329,3 +23329,12 @@ static const struct LevelUpMove sPecharuntLevelUpLearnset[] = {
 };
 #endif //P_FAMILY_PECHARUNT
 
+
+// Fully Ungrounded: eigen soorten
+#if P_FAMILY_PALPACA
+static const struct LevelUpMove sPalpacaLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+#endif //P_FAMILY_PALPACA

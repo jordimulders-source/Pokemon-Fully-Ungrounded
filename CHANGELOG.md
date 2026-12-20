@@ -6292,3 +6292,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1393] - Ruggen: Dragonite uit alle open prompts
 - Jordi: "dragonite heeft die geen referentie van, dus dat moet eruit". "framed like Dragonite's back sprite" uit alle 35 open rugprompts gehaald (werkbank, pakketten, `nieuwe_kader.py`); les in `GEMINI.md` aangepast.
+
+### [v.0.0.1392] - Ruggen: Singulord minder geknipt, Blasphlamous-staart
+- Singulord: rug geknipt op 54 rijen i.p.v. 42 (Claude koos, Jordi: "Singulord mag jij kiezen"): meer lijf in beeld, maat 1,04× de front (echte Gen 3-eindvormen 0,90–1,14). In `rug_af/`, `bouw.py` (KNIP) en `graphics/pokemon/singulord/back.png`; uit de werkbank (status af).
+- Blasphlamous: kop was qua grootte goed (lage meting kwam door het knippen), maar "de vlam zit niet vast aan het uiteinde van de staart" (Jordi) → blijft in de werkbank; prompt met een TAIL-alinea (staart één doorlopende lijn tot in de vlam) en de kop even groot als op de front.

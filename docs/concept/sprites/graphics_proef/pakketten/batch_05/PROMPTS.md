@@ -279,18 +279,20 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body.
 
-SIZE (the most important part, it went wrong before): draw the creature BIGGER in the image than in my image. Compared with the size of the whole image, its head is about 1.2 times as wide and 1.2 times as tall as the head in my image. To make room, the bottom edge of the image cuts off more of the lower body; the left, right and top still fit inside the image.
+SIZE: compared with the size of the whole image, the head with the horns is about as big as the head in my image, not smaller. The bottom edge of the image may cut off the crossed legs; the left, right and top still fit inside the image.
 
 Body plan (keep it): a goat-like devil sitting cross-legged, with huge curled dark brown ram horns, red and orange flame hair on top of the head between the horns, a cream goat face, a mane of red and orange flames around its neck and shoulders, a black body, brown furry crossed legs, a small fire burning in one raised palm and a thin black tail curling into a loop and ending in a flame; we see its black back with the flame mane, the curled horns, the flame hair, the fire in its raised hand at the far RIGHT side and the tail curling out at the far LEFT side with the flame; the head is turned in profile over its shoulder at the right side so one red eye and the cream goat muzzle are visible.
 
+TAIL (the most important part, it went wrong before): the thin black tail is ONE continuous line from the body to the flame. It comes out of the lower back, curls into one loop at the far LEFT side and its very END runs DIRECTLY into the base of the flame. The flame burns on the tip of the tail and is firmly attached to it, exactly like the tail on my image: no gap between the tail tip and the flame, no flame floating loose next to the tail, no extra flame anywhere else on the tail.
+
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: anything cut off by the left, right or top edge of the image; a creature that is as small as in my image or smaller; a small creature with empty space around it; wings; standing up; straight horns; the fire in the hand missing; the fire hand on the left side; the tail on the right side; a smile.
+AVOID: a flame that floats loose or is separated from the tail tip; anything cut off by the left, right or top edge of the image; a small creature with empty space around it; wings; standing up; straight horns; the fire in the hand missing; the fire hand on the left side; the tail on the right side; a smile.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
 
-Nieuwe prompt (Jordi, 20 dec: kop/rug te klein t.o.v. de front en de lijn; echte Gen 3-ruggen als maatstaf).
+Nieuwe prompt (Jordi, 20 dec: "de vlam zit niet vast aan het uiteinde van de staart"; de kop was qua grootte goed, dus even groot als op de front).
 
 ### Rug (oud: grootte)
 ```

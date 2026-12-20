@@ -244,6 +244,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(Bandolingo)
+        .evolutions = EVOLUTION({EVO_LEVEL, 17, SPECIES_COATHIEF}),
         .levelUpLearnset = sBandolingoLevelUpLearnset,
         .teachableLearnset = sBandolingoTeachableLearnset,
         .eggMoveLearnset = sBandolingoEggMoveLearnset,
@@ -303,6 +304,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(Coathief)
+        .evolutions = EVOLUTION({EVO_LEVEL, 37, SPECIES_VIGILOOT}),
         .levelUpLearnset = sCoathiefLevelUpLearnset,
         .teachableLearnset = sCoathiefTeachableLearnset,
         .eggMoveLearnset = sCoathiefEggMoveLearnset,
@@ -803,7 +805,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_KEEN_EYE, ABILITY_FRISK, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Kiskiddo"),
         .cryId = CRY_KISKIDDO,
@@ -841,6 +843,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(Kiskiddo)
+        .evolutions = EVOLUTION({EVO_LEVEL, 18, SPECIES_PRINCADEE}),
         .levelUpLearnset = sKiskiddoLevelUpLearnset,
         .teachableLearnset = sKiskiddoTeachableLearnset,
         .eggMoveLearnset = sKiskiddoEggMoveLearnset,
@@ -863,7 +866,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_KEEN_EYE, ABILITY_INTIMIDATE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Princadee"),
         .cryId = CRY_PRINCADEE,
@@ -923,7 +926,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_DROUGHT, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Sunperor"),
         .cryId = CRY_SUNPEROR,

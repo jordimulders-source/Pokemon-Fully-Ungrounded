@@ -2,6 +2,7 @@
 Gebruik: python3 tools/grounded/maptools/testrom.py <uitmap> "regels voor script 1" ["regels voor script 2" ...]
 Regels scheiden met ';', bijv.:
   testrom.py /tmp/x "givemon SPECIES_LAPRAS, 50, move1=MOVE_SURF; warp MAP_ROUTE136_GROTTO, 15, 19; waitstate"
+Elk script krijgt vooraf alle acht badges (geen ongehoorzaamheid).
 Maakt <uitmap>/test.gba en <uitmap>/intro.bin (savestate na de intro). Starten in de emulator:
   e=Emu(rom); load(e,intro); debug_script(e,1)   (zie emu.py)"""
 import os, sys, shutil, subprocess
@@ -12,6 +13,8 @@ p = os.path.join(REPO, 'data/scripts/debug.inc')
 orig = open(p).read()
 s = orig
 for i, body in enumerate(scripts, 1):
+    # altijd alle badges, anders is een gegeven Pokémon ongehoorzaam (Jordi, 20 dec: "zorg dat het ongehoorzaam ding nooit meer gebeurt in tests")
+    body = ''.join('setflag FLAG_BADGE0%d_GET; ' % b for b in range(1, 9)) + body
     lines = ''.join(f'\t{l.strip()}\n' for l in body.split(';') if l.strip())
     s = s.replace(f'Debug_EventScript_Script_{i}::\n\trelease\n\tend', f'Debug_EventScript_Script_{i}::\n{lines}\trelease\n\tend', 1)
 try:

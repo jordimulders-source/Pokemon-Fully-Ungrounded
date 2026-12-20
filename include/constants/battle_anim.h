@@ -438,7 +438,9 @@
 #define ANIM_TAG_FU_DOCK_MODULE             (ANIM_SPRITES_START + 423) // FU: Docking
 #define ANIM_TAG_FU_ACCRETION_DISK          (ANIM_SPRITES_START + 424) // FU: Event Horizon
 #define ANIM_TAG_FU_ECLIPSE                 (ANIM_SPRITES_START + 425) // FU: Totality (zon, maan, corona, diamantring)
-#define ANIM_TAG_COUNT                      GET_TRUE_SPRITE_INDEX(ANIM_TAG_FU_ECLIPSE + 1)
+#define ANIM_TAG_FU_MOON_CHUNK              (ANIM_SPRITES_START + 426) // FU: Moonfall (maanbrok + brokstukken)
+#define ANIM_TAG_FU_HEAT_SHIELD             (ANIM_SPRITES_START + 427) // FU: Re-entry (hitteschild)
+#define ANIM_TAG_COUNT                      GET_TRUE_SPRITE_INDEX(ANIM_TAG_FU_HEAT_SHIELD + 1)
 
 // battlers
 enum AnimBattler

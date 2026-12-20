@@ -1436,6 +1436,7 @@ const struct BattleAnimation gBattleAnimTable[ANIM_TAG_COUNT] =
     BATTLE_ANIMATION(ANIM_TAG_BROKEN_HEART, gBattleAnimSpriteGfx_BrokenHeart, 0x0400, gBattleAnimSpritePal_BrokenHeart), // Project Grounded
     BATTLE_ANIMATION(ANIM_TAG_MUMMY_BANDAGE, gBattleAnimSpriteGfx_MummyBandage, 0x0080, gBattleAnimSpritePal_MummyBandage), // Project Grounded
     BATTLE_ANIMATION(ANIM_TAG_MOAI_STATUE, gBattleAnimSpriteGfx_MoaiStatue, 0x1400, gBattleAnimSpritePal_MoaiStatue), // Project Grounded
+    BATTLE_ANIMATION(ANIM_TAG_SPACE_JUNK, gBattleAnimSpriteGfx_SpaceJunk, 0x0200, gBattleAnimSpritePal_SpaceJunk), // FU
 };
 
 const struct BattleAnimBackground gBattleAnimBackgroundTable[] =

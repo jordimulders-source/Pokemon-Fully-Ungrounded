@@ -429,7 +429,8 @@
 #define ANIM_TAG_BROKEN_HEART               (ANIM_SPRITES_START + 414) // Project Grounded: Heartbreak
 #define ANIM_TAG_MUMMY_BANDAGE              (ANIM_SPRITES_START + 415) // Project Grounded: Mummy's Curse
 #define ANIM_TAG_MOAI_STATUE                (ANIM_SPRITES_START + 416) // Project Grounded: Moai Watch
-#define ANIM_TAG_COUNT                      GET_TRUE_SPRITE_INDEX(ANIM_TAG_MOAI_STATUE + 1)
+#define ANIM_TAG_SPACE_JUNK                 (ANIM_SPRITES_START + 417) // FU: Space Junk
+#define ANIM_TAG_COUNT                      GET_TRUE_SPRITE_INDEX(ANIM_TAG_SPACE_JUNK + 1)
 
 // battlers
 enum AnimBattler

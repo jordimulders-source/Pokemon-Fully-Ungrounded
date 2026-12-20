@@ -36,7 +36,7 @@
     "category": "Vigilante",
     "description": ["Calculating and cunning, Vigiloot move", "in the shadows. They look after weak", "Pokémon that cannot fend for themselves,", "which makes them hugely popular."]
   },
-  "NOCTICUE": {"abilities": ["ABILITY_TRIAGE", "ABILITY_HEALER", "ABILITY_NONE"], "category": "Staring", "description": ["Nocticue can stare for hours without", "blinking. Though unsettling, it is gentle", "and rushes to heal anyone nearby who has", "been lightly hurt."]},
-  "MOONKEY": {"abilities": ["ABILITY_TRIAGE", "ABILITY_HEALER", "ABILITY_NONE"], "category": "Half Moon", "description": ["Moonkey are only seen at night. When the", "moon is half full, they appear out of", "nowhere to search for injured Pokémon.", "Their healing almost never fails."]},
-  "CURIQUI": {"abilities": ["ABILITY_TRIAGE", "ABILITY_HEALER", "ABILITY_NONE"], "category": "Herbalist", "description": ["A true magician, Curiqui can conjure any", "plant out of thin air. Using its psychic", "powers, it climbs through the sky on", "vines and trees of its own making."]}
+  "NOCTICUE": {"stats": [80, 20, 40, 55, 40, 75], "abilities": ["ABILITY_TRIAGE", "ABILITY_HEALER", "ABILITY_NONE"], "category": "Staring", "description": ["Nocticue can stare for hours without", "blinking. Though unsettling, it is gentle", "and rushes to heal anyone nearby who has", "been lightly hurt."]},
+  "MOONKEY": {"stats": [100, 30, 50, 70, 55, 100], "abilities": ["ABILITY_TRIAGE", "ABILITY_HEALER", "ABILITY_NONE"], "category": "Half Moon", "description": ["Moonkey are only seen at night. When the", "moon is half full, they appear out of", "nowhere to search for injured Pokémon.", "Their healing almost never fails."]},
+  "CURIQUI": {"stats": [130, 35, 65, 90, 70, 135], "abilities": ["ABILITY_TRIAGE", "ABILITY_HEALER", "ABILITY_NONE"], "category": "Herbalist", "description": ["A true magician, Curiqui can conjure any", "plant out of thin air. Using its psychic", "powers, it climbs through the sky on", "vines and trees of its own making."]}
 }

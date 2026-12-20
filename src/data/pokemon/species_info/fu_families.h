@@ -368,12 +368,12 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_NOCTICUE] = // "Nocticue"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 80,
+        .baseAttack    = 20,
+        .baseDefense   = 40,
+        .baseSpeed     = 55,
+        .baseSpAttack  = 40,
+        .baseSpDefense = 75,
         .types = MON_TYPES(TYPE_PSYCHIC),
         .catchRate = 45, // VOORLOPIG
         .expYield = 100, // VOORLOPIG
@@ -428,12 +428,12 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_MOONKEY] = // "Moonkey"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 100,
+        .baseAttack    = 30,
+        .baseDefense   = 50,
+        .baseSpeed     = 70,
+        .baseSpAttack  = 55,
+        .baseSpDefense = 100,
         .types = MON_TYPES(TYPE_PSYCHIC),
         .catchRate = 45, // VOORLOPIG
         .expYield = 100, // VOORLOPIG
@@ -488,12 +488,12 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_CURIQUI] = // "Curiqui"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 130,
+        .baseAttack    = 35,
+        .baseDefense   = 65,
+        .baseSpeed     = 90,
+        .baseSpAttack  = 70,
+        .baseSpDefense = 135,
         .types = MON_TYPES(TYPE_PSYCHIC, TYPE_COSMIC),
         .catchRate = 45, // VOORLOPIG
         .expYield = 100, // VOORLOPIG

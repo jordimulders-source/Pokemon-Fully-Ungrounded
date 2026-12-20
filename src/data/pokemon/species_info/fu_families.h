@@ -244,6 +244,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(Bandolingo)
+        .evolutions = EVOLUTION({EVO_LEVEL, 17, SPECIES_COATHIEF}),
         .levelUpLearnset = sBandolingoLevelUpLearnset,
         .teachableLearnset = sBandolingoTeachableLearnset,
         .eggMoveLearnset = sBandolingoEggMoveLearnset,
@@ -303,6 +304,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(Coathief)
+        .evolutions = EVOLUTION({EVO_LEVEL, 37, SPECIES_VIGILOOT}),
         .levelUpLearnset = sCoathiefLevelUpLearnset,
         .teachableLearnset = sCoathiefTeachableLearnset,
         .eggMoveLearnset = sCoathiefEggMoveLearnset,

@@ -6363,6 +6363,13 @@ static const u16 sFrigibaxEggMoveLearnset[] = {
 // FU_SOORTEN_BEGIN
 #if P_FU_SOORTEN
 static const u16 sPalpacaEggMoveLearnset[] = {
+    MOVE_DOUBLE_KICK,
+    MOVE_STOMP,
+    MOVE_STOCKPILE,
+    MOVE_SPIT_UP,
+    MOVE_FIRE_PUNCH,
+    MOVE_BULLET_PUNCH,
+    MOVE_VACUUM_WAVE,
     MOVE_UNAVAILABLE,
 };
 static const u16 sLlamaulerEggMoveLearnset[] = {

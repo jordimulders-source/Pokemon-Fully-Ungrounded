@@ -6040,3 +6040,16 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1339] - 19 nieuwe ruggen goedgekeurd
 - Jordi over de 19 nieuwe ruggen en de drie knippen in het gevecht (`rug_af/gevecht/nieuw_gevecht.png`, `knip_gekozen.png`): "Alles goed".
+
+### [v.0.0.1340] - Lore Bandolingo-lijn; voorstellen stats, ability en Pokédex
+- Jordi's lore van Bandolingo, Coathief en Vigiloot letterlijk in `docs/concept/POKEMON.md` (Dark: coati-lijn).
+- Voorstel stats (HP/Atk/Def/SpA/SpD/Spe, zelfde totalen als de Palpaca-lijn): Bandolingo 45/60/45/35/40/85 (310), Coathief 65/90/60/40/55/95 (405), Vigiloot 80/120/70/45/85/125 (525). Snelle fysieke Dark-lijn; Vigiloot ligt naast Weavile (70/120/65/45/85/125) met meer HP. Tegenhanger van de trage Palpaca-lijn.
+- Voorstel ability (één voor de hele lijn): A Pickpocket (stelen), B Tough Claws (de klauwen als USP), C een nieuwe die beide combineert (bijv. contactaanval steelt het item als de gebruiker er geen heeft). Bestaand idee in POKEMON.md: ability die een gestolen item aan de partner geeft.
+- Voorstellen Pokédex (keuze open):
+  - Bandolingo A: "Bandolingo scavenge and fiddle with\nanything they find. Their claws help them\nrun, leap, climb and grab, but their\nhabits are rather predictable."
+  - Bandolingo B: "Quick and nimble, Bandolingo know no\nother life than scavenging and stealing.\nTheir claws are made for running,\nleaping, climbing and grabbing alike."
+  - Coathief A: "Everyone thinks Coathief are cute, but\ntheir gangs cause utter chaos, stealing\nfood from people and Pokémon alike."
+  - Coathief B: "Coathief fear nothing. Their gangs pick\nfights with strong Pokémon, and though\nthey often overestimate themselves,\ntheir numbers carry them far."
+  - Vigiloot A: "Rarely seen, Vigiloot steal from the rich\nto give to the poor, people and Pokémon\nalike. Once you spot one, the pack on its\nback is already full."
+  - Vigiloot B: "Calculating and cunning, Vigiloot move\nin the shadows. They look after weak\nPokémon that cannot fend for themselves,\nwhich makes them hugely popular."
+  - Categorieën: Bandolingo "Scavenger"; Coathief "Gang" of "Bandit"; Vigiloot "Vigilante".

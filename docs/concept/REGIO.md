@@ -6,7 +6,8 @@
 > **Jordi, 9 dec:** "Vanaf nu gaan we alles wat geen gym stad is niet per direct meer naar een stad vernoemen." Vast blijven: de gymsteden, een enorme waterval (Iguazú als inspiratie) en de Galápagos; de rest "doen we waar we zelf zin in hebben".
 
 ## Naam
-- De regionaam wordt een **woordgrap in het Spaans met 'ver weg' (faraway)** (Jordi). Benoemen zoals Pokémon dat deed bij Kalos, Alola en Paldea: een verzonnen, korte naam met een herkenbare knipoog naar de taal/cultuur. Jordi wacht op een inspiratiemoment.
+- **Sielo** (Jordi, 4 dec: "Sielo hebben we al besloten als regionaam"). Stond tot 20 dec alleen op een losse branch die nooit in `main` kwam; op 20 dec overgezet.
+- Eerder: de regionaam wordt een **woordgrap in het Spaans met 'ver weg' (faraway)** (Jordi). Benoemen zoals Pokémon dat deed bij Kalos, Alola en Paldea: een verzonnen, korte naam met een herkenbare knipoog naar de taal/cultuur. Jordi wacht op een inspiratiemoment.
 
 ## Opzet
 - **Start in een La Paz-achtige stad** (hoog, kabelbanen), met een **ijsgebied** ernaast (Cordillera Real). Sneeuw vroeg in de game, niet als eindgebied. Geen standaardopening met kleine stad en grasroute.

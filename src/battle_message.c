@@ -372,6 +372,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_EVENTHORIZONPULL] = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} is pulled toward the event horizon!"), // FU
     [STRINGID_TOTALITYSTART] = COMPOUND_STRING("A corona shields {B_ATK_TEAM2} side!"), // FU
     [STRINGID_TOTALITYENDED] = COMPOUND_STRING("The eclipse over {B_ATK_TEAM2} side has passed!"), // FU
+    [STRINGID_SHARETHELOOT] = COMPOUND_STRING("{B_BUFF1} got a share of the loot!"), // FU
     [STRINGID_TOTALITYWOREOFF] = COMPOUND_STRING("{B_DEF_TEAM1} side's Totality wore off!"), // FU
     [STRINGID_JABCOMBO] = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} is setting up a combo!"), // FU
     [STRINGID_TOTEMGAZEREADY]                       = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} stared into\nthe future. It didn't blink."),

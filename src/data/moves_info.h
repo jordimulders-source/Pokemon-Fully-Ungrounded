@@ -26181,6 +26181,179 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_HeroDive,
     },
+
+    [MOVE_RE_ENTRY] = // FU: fysieke Cosmic-move (Jordi, 20 dec)
+    {
+        .name = COMPOUND_STRING("Re-entry"),
+        .description = COMPOUND_STRING(
+            "Burns up like a falling\n"
+            "craft. May burn. Hurts user."),
+        .effect = EFFECT_RECOIL,
+        .power = 120,
+        .type = TYPE_COSMIC,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .argument = { .recoilPercentage = 33 },
+        .thawsUser = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_BURN,
+            .chance = 10,
+        }),
+        .contestEffect = CONTEST_EFFECT_USER_MORE_EASILY_STARTLED,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_ReEntry,
+    },
+
+    [MOVE_MOONFALL] = // FU: fysieke Cosmic-move (Jordi, 20 dec)
+    {
+        .name = COMPOUND_STRING("Moonfall"),
+        .description = COMPOUND_STRING(
+            "Drops a moon on the foe.\n"
+            "High critical-hit ratio."),
+        .effect = EFFECT_HIT,
+        .power = 100,
+        .type = TYPE_COSMIC,
+        .accuracy = 85,
+        .pp = 5,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .criticalHitStage = 1,
+        .contestEffect = CONTEST_EFFECT_AFFECTED_BY_PREV_APPEAL,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Moonfall,
+    },
+
+    [MOVE_SUPERNOVA] = // FU: fysieke Cosmic-move (Jordi, 20 dec)
+    {
+        .name = COMPOUND_STRING("Supernova"),
+        .description = COMPOUND_STRING(
+            "Explodes like a star. Lowers\n"
+            "the user's defensive stats."),
+        .effect = EFFECT_HIT,
+        .power = 130,
+        .type = TYPE_COSMIC,
+        .accuracy = 100,
+        .pp = 5,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_STAT_MINUS,
+            .defense = 1,
+            .spDef = 1,
+            .self = TRUE,
+        }),
+        .contestEffect = CONTEST_EFFECT_USER_MORE_EASILY_STARTLED,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Supernova,
+    },
+
+    [MOVE_GRAVITY_ASSIST] = // FU: fysieke Cosmic-move (Jordi, 20 dec)
+    {
+        .name = COMPOUND_STRING("Gravity Assist"),
+        .description = COMPOUND_STRING(
+            "Slingshots off the foe. The\n"
+            "faster the foe, the harder."),
+        .effect = EFFECT_GRAVITY_ASSIST,
+        .power = 80,
+        .type = TYPE_COSMIC,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .contestEffect = CONTEST_EFFECT_APPEAL_AS_GOOD_AS_PREV_ONE,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_GravityAssist,
+    },
+
+    [MOVE_BARYCENTER] = // FU: fysieke Cosmic-move (Jordi, 20 dec)
+    {
+        .name = COMPOUND_STRING("Barycenter"),
+        .description = COMPOUND_STRING(
+            "Orbits the foe, then swaps\n"
+            "Speed with it."),
+        .effect = EFFECT_HIT,
+        .power = 70,
+        .type = TYPE_COSMIC,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_SPEED_SWAP,
+        }),
+        .contestEffect = CONTEST_EFFECT_APPEAL_AS_GOOD_AS_PREV_ONES,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Barycenter,
+    },
+
+    [MOVE_LIFTOFF] = // FU: fysieke Cosmic-move (Jordi, 20 dec)
+    {
+        .name = COMPOUND_STRING("Liftoff"),
+        .description = COMPOUND_STRING(
+            "Launches the foe, making it\n"
+            "float for 3 turns."),
+        .effect = EFFECT_HIT,
+        .power = 75,
+        .type = TYPE_COSMIC,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_TELEKINESIS,
+        }),
+        .contestEffect = CONTEST_EFFECT_MAKE_FOLLOWING_MONS_NERVOUS,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Liftoff,
+    },
+
+    [MOVE_SHARE_THE_LOOT] = // FU: signature Vigiloot (Jordi, 20 dec)
+    {
+        .name = COMPOUND_STRING("Share the Loot"),
+        .description = COMPOUND_STRING(
+            "Knocks off the foe's item and\n"
+            "heals the weakest teammate."),
+        .effect = EFFECT_SHARE_THE_LOOT,
+        .power = 80,
+        .type = TYPE_DARK,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .contestEffect = CONTEST_EFFECT_STARTLE_PREV_MON,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_KnockOff,
+    },
+
     [MOVE_JAB] = // FU: Palpaca-lijn (Jordi, 20 dec)
     {
         .name = COMPOUND_STRING("Jab"),

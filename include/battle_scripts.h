@@ -114,6 +114,8 @@ extern const u8 BattleScript_WishButFullHp[];
 extern const u8 BattleScript_WishComesTrue[];
 extern const u8 BattleScript_IngrainTurnHeal[];
 extern const u8 BattleScript_KnockedOff[];
+extern const u8 BattleScript_ShareTheLootActive[]; // FU
+extern const u8 BattleScript_ShareTheLootBench[]; // FU
 extern const u8 BattleScript_MoveUsedIsImprisoned[];
 extern const u8 BattleScript_SelectingImprisonedMove[];
 extern const u8 BattleScript_SelectingImprisonedMoveInPalace[];
@@ -170,6 +172,8 @@ extern const u8 BattleScript_MoveEffectPayDay[];
 extern const u8 BattleScript_MoveEffectWrap[];
 extern const u8 BattleScript_MoveEffectMummify[];
 extern const u8 BattleScript_MoveEffectTwinTails[]; // Project Grounded
+extern const u8 BattleScript_MoveEffectSpeedSwap[]; // FU: Barycenter
+extern const u8 BattleScript_MoveEffectTelekinesis[]; // FU: Liftoff
 extern const u8 BattleScript_EffectWeatherReport[];
 extern const u8 BattleScript_EffectWindChime[];
 extern const u8 BattleScript_EffectPrimevalWard[];

@@ -1219,7 +1219,20 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleTvScore = 3,
     },
 
+    [EFFECT_SHARE_THE_LOOT] = // FU: Share the Loot (Vigiloot)
+    {
+        .battleScript = BattleScript_EffectHit,
+        .battleTvScore = 2,
+        .battleFactoryStyle = FACTORY_STYLE_WEAKENING,
+    },
+
     [EFFECT_HERO_DIVE] = // FU: Hero Dive (Ledinaut)
+    {
+        .battleScript = BattleScript_EffectHit,
+        .battleTvScore = 3,
+    },
+
+    [EFFECT_GRAVITY_ASSIST] = // FU: Gravity Assist (zoals Foul Play, maar met de Speed van het doelwit)
     {
         .battleScript = BattleScript_EffectHit,
         .battleTvScore = 3,

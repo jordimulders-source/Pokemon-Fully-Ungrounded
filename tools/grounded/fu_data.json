@@ -22,5 +22,26 @@
   "CHOLUCHA": {"levelUp": [[0, "MOVE_SHOWSTOPPER"], [1, "MOVE_SHOWSTOPPER"], [1, "MOVE_TAUNT"], [1, "MOVE_BLOCK"], [1, "MOVE_CIRCLE_THROW"], [1, "MOVE_VITAL_THROW"], [1, "MOVE_TACKLE"], [1, "MOVE_GROWL"], [1, "MOVE_POWER_UP_PUNCH"], [1, "MOVE_HEADBUTT"], [3, "MOVE_JAB"], [6, "MOVE_FOCUS_ENERGY"], [9, "MOVE_COMET_PUNCH"], [12, "MOVE_KARATE_CHOP"], [13, "MOVE_WATER_GUN"], [15, "MOVE_DETECT"], [18, "MOVE_BULK_UP"], [20, "MOVE_SEISMIC_TOSS"], [22, "MOVE_LOW_SWEEP"], [25, "MOVE_COUNTER"], [28, "MOVE_DRAIN_PUNCH"], [31, "MOVE_STORM_THROW"], [34, "MOVE_ICE_PUNCH"], [37, "MOVE_BODY_SLAM"], [41, "MOVE_COACHING"], [43, "MOVE_SUBMISSION"], [45, "MOVE_CURSE"], [47, "MOVE_FLYING_PRESS"], [49, "MOVE_FOLLOW_ME"], [51, "MOVE_THUNDER_PUNCH"], [53, "MOVE_AMNESIA"], [55, "MOVE_HIGH_JUMP_KICK"], [58, "MOVE_CLOSE_COMBAT"], [62, "MOVE_FOCUS_PUNCH"]],
     "abilities": ["ABILITY_STAMINA", "ABILITY_ROCK_HEAD", "ABILITY_NONE"], "stats": [100, 125, 95, 80, 35, 90], "gender": "PERCENT_FEMALE(87.5)",
     "category": "Luchadora",
-    "description": ["Cholucha see fighting as an art. Every", "leap and dive is performed with flair,", "for they are performers as much as they", "are wrestlers."]}
+    "description": ["Cholucha see fighting as an art. Every", "leap and dive is performed with flair,", "for they are performers as much as they", "are wrestlers."]},
+  "BANDOLINGO": {
+    "stats": [45, 60, 45, 85, 35, 40],
+    "abilities": ["ABILITY_PICKPOCKET", "ABILITY_SUPER_LUCK", "ABILITY_NONE"],
+    "category": "Scavenger",
+    "description": ["Quick and nimble, Bandolingo know no", "other life than scavenging and stealing.", "Their claws are made for running,", "leaping, climbing and grabbing alike."]
+  },
+  "COATHIEF": {
+    "stats": [65, 90, 60, 95, 40, 55],
+    "abilities": ["ABILITY_PICKPOCKET", "ABILITY_SUPER_LUCK", "ABILITY_NONE"],
+    "category": "Bandit",
+    "description": ["Everyone thinks Coathief are cute, but", "their gangs cause utter chaos, stealing", "food from people and Pokémon alike."]
+  },
+  "VIGILOOT": {
+    "stats": [80, 120, 70, 125, 45, 85],
+    "abilities": ["ABILITY_PICKPOCKET", "ABILITY_SUPER_LUCK", "ABILITY_NONE"],
+    "category": "Vigilante",
+    "description": ["Calculating and cunning, Vigiloot move", "in the shadows. They look after weak", "Pokémon that cannot fend for themselves,", "which makes them hugely popular."]
+  },
+  "NOCTICUE": {"stats": [80, 20, 40, 55, 40, 75], "abilities": ["ABILITY_TRIAGE", "ABILITY_HEALER", "ABILITY_NONE"], "category": "Staring", "description": ["Nocticue can stare for hours without", "blinking. Though unsettling, it is gentle", "and rushes to heal anyone nearby who has", "been lightly hurt."]},
+  "MOONKEY": {"stats": [100, 30, 50, 70, 55, 100], "abilities": ["ABILITY_TRIAGE", "ABILITY_HEALER", "ABILITY_NONE"], "category": "Half Moon", "description": ["Moonkey are only seen at night. When the", "moon is half full, they appear out of", "nowhere to search for injured Pokémon.", "Their healing almost never fails."]},
+  "CURIQUI": {"stats": [130, 35, 65, 90, 70, 135], "abilities": ["ABILITY_TRIAGE", "ABILITY_HEALER", "ABILITY_NONE"], "category": "Herbalist", "description": ["A true magician, Curiqui can conjure any", "plant out of thin air. Using its psychic", "powers, it climbs through the sky on", "vines and trees of its own making."]}
 }

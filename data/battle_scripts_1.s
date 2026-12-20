@@ -4035,6 +4035,27 @@ BattleScript_KnockedOff::
 	waitmessage B_WAIT_TIME_LONG
 	return
 
+@ FU: Share the Loot (Vigiloot)
+BattleScript_ShareTheLootActive::
+	playanimation BS_EFFECT_BATTLER, B_ANIM_ITEM_KNOCKOFF
+	printstring STRINGID_PKMNKNOCKEDOFF
+	waitmessage B_WAIT_TIME_LONG
+	playanimation BS_SCRIPTING, B_ANIM_WISH_HEAL
+	waitanimation
+	healthbarupdate BS_SCRIPTING
+	datahpupdate BS_SCRIPTING, ASSURANCE_DOUBLE
+	printstring STRINGID_SHARETHELOOT
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_ShareTheLootBench::
+	playanimation BS_EFFECT_BATTLER, B_ANIM_ITEM_KNOCKOFF
+	printstring STRINGID_PKMNKNOCKEDOFF
+	waitmessage B_WAIT_TIME_LONG
+	printstring STRINGID_SHARETHELOOT
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_MoveUsedIsImprisoned::
 	printstring STRINGID_PKMNCANTUSEMOVESEALED
 	waitmessage B_WAIT_TIME_LONG
@@ -4681,6 +4702,18 @@ BattleScript_MoveEffectMummify::
 BattleScript_MoveEffectTwinTails::
 	playanimation BS_ATTACKER, B_ANIM_STATS_CHANGE, sB_ANIM_ARG1
 	printstring STRINGID_TWINTAILSSNATCH
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+@ FU: Barycenter. De Speed is al geruild in SetMoveEffect (zoals Speed Swap).
+BattleScript_MoveEffectSpeedSwap::
+	printstring STRINGID_ATTACKERSWITCHEDSTATWITHTARGET
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+@ FU: Liftoff. Telekinesis is al gezet in SetMoveEffect.
+BattleScript_MoveEffectTelekinesis::
+	printstring STRINGID_HURLEDINTOTHEAIR
 	waitmessage B_WAIT_TIME_LONG
 	return
 

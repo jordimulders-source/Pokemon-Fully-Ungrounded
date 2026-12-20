@@ -7196,6 +7196,11 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
             atkStage = gBattleMons[battlerDef].statStages[STAT_SPATK];
         }
     }
+    else if (moveEffect == EFFECT_GRAVITY_ASSIST) // FU: Speed van het doelwit, met zijn Speed-stages (zoals Foul Play)
+    {
+        atkStat = gBattleMons[battlerDef].speed;
+        atkStage = gBattleMons[battlerDef].statStages[STAT_SPEED];
+    }
     else if (moveEffect == EFFECT_BODY_PRESS)
     {
         if (IsBattleMovePhysical(move))

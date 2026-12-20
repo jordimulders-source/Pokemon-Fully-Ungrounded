@@ -6082,14 +6082,100 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1345] - Palpaca-lijn: Stamina en Rock Head
 - Jordi: "Stamina en Rock Heaed". Hele lijn: Stamina (slot 1) en Rock Head (slot 2), in `fu_data.json` en de ROM. `make -j4` en `make battlesim` bouwen.
 
-### [v.0.0.1346] - Jab en Showstopper in de code
+### [v.0.0.1346] - Nocticue-lijn: Pokédex, categorie en abilities in de ROM; nieuw statvoorstel
+- Gekozen (Jordi): Pokédex Nocticue A, Moonkey A, Curiqui A; categorieën Staring, Half Moon, Herbalist; abilities Triage en Healer ("Triage en Healer als abilities"). In `fu_data.json` en de ROM (generator opnieuw gedraaid).
+- Stats afgekeurd (Jordi: "100 sp atk is te hoog [...] dan klopt het niet dat sp atk de 1 na hoogste stat is"; "vergelijkbaar met de chansey line, maar dan niet zo overdreven"). Ter vergelijking uit de repo: Happiny 100/5/5/15/65/30, Chansey 250/5/5/35/105/50, Blissey 255/10/10/75/135/55.
+- Nieuw voorstel (HP/Atk/Def/SpA/SpD/Spe): Nocticue 80/20/40/40/75/55 (310), Moonkey 100/30/50/55/100/70 (405), Curiqui 130/35/65/70/135/90 (525). Nog niet in de ROM.
+- Jordi: "als die offensief te zwak wordt, is het niet leuk om een playthrough te doen, maar uiteraard kunnen we ook moves toevoegen zoals grass knot die minder afhankelijk zijn van stats" (in `POKEMON.md`, voor de moves).
+- Jordi: "en curiqui moet een signature move krijgen" (in `POKEMON.md`).
+
+### [v.0.0.1347] - Bandolingo-lijn: stats, ability en Pokédex in de ROM
+- Jordi: "Pickpocket, stats goed, bandolingo B, coathief A, Vigiloot B. Coathief Bandit, de rest goed".
+- In `fu_data.json` en de ROM (generator opnieuw gedraaid): ability Pickpocket voor de hele lijn; stats Bandolingo 45/60/45/35/40/85, Coathief 65/90/60/40/55/95, Vigiloot 80/120/70/45/85/125 (HP/Atk/Def/SpA/SpD/Spe); categorieën Scavenger, Bandit, Vigilante; Pokédex Bandolingo B, Coathief A, Vigiloot B (teksten in v0.0.1341). Vastgelegd in `POKEMON.md`.
+- Nog voorlopig: geslacht, moves, lengte/gewicht.
+
+### [v.0.0.1348] - Bandolingo-lijn: voorstellen tweede ability en signature Vigiloot
+- Jordi: "2 abilities moeten, vigiloot moet een signature move krijgen".
+- Tweede ability (voorstel): A Tough Claws (de klauwen), B Unburden (snelheid na itemverlies), C Super Luck ("berekenend").
+- Signature Vigiloot (voorstel, namen vrij in de repo): A **Smash and Grab** (Dark, 70, contact: steelt het item en wisselt daarna, het oude idee "graaien en wegwezen"); B **Share the Loot** (Dark, 80, contact: steelt het item; de gewonde partner met de laagste HP herstelt 1/4); C **Night Heist** (Dark, 80, contact: kritiek gegarandeerd in de eerste beurt dat Vigiloot in het veld staat: "als je ze ziet is het vaak al te laat").
+
+### [v.0.0.1349] - Cuyby-lijn: lore
+- Lore van Cuyby en Cuychu (Jordi) letterlijk in `docs/concept/POKEMON.md` → Cavia; verwijzing in beide SPEC's. "Sielo" komt nergens voor; navragen.
+
+### [v.0.0.1350] - Nocticue-lijn: stats in de ROM
+- Jordi: "Stats zijn goed, zet ze in de ROM". Nocticue 80/20/40/40/75/55, Moonkey 100/30/50/55/100/70, Curiqui 130/35/65/70/135/90 (HP/Atk/Def/SpA/SpD/Spe) in `fu_data.json` en de ROM (generator opnieuw gedraaid).
+- `make -j4` en `make battlesim` bouwen.
+
+### [v.0.0.1351] - Regionaam Sielo terug in main
+- De regionaam **Sielo** (Jordi, 4 dec, v0.0.1018) stond alleen op de losse branch `claude/focused-planck-h4qh4b`, die een andere geschiedenis heeft en nooit in `main` kwam. Overgezet naar `REGIO.md`, CLAUDE.md en de Cuyby-lore in `POKEMON.md`; les in `docs/lessen/AGENTS.md`.
+- Nog na te lopen: wat er verder alleen op die branch staat (v0.0.1018–v0.0.1027: o.a. volgers en zes systemen eruit, ruilen, Cosmic-type, Datol Berry, Minior-buff/Fairy-nerf). Veel daarvan is later op `main` opnieuw gedaan.
+
+### [v.0.0.1352] - Branch van 27 nov–8 dec nagelopen
+- `claude/focused-planck-h4qh4b` (afgesplitst ±27 nov, laatste commit 8 dec) vergeleken met `main`. Al op `main`: Cosmic, Deoxys/Arceus, Datol Berry, popupfix, Minior/Fairy (v0.0.1155), nu ook Sielo. Achterhaald: de icoonproeven van 28–29 nov (nu `ICOON_WERKWIJZE.md`) en "echte plaatsnamen als werknamen" (regels van 9 dec).
+- Alleen op die branch: stap 8 + 8d, volgers en de zes slapende systemen, Keccles' partnerteam, Hoenn-ruilen, debugmenu "Battle test" (v0.0.1015–1021; Jordi 18 dec: "stap 8 is niet boeiend voor nu") en `docs/concept/STAPPENPLAN.md` (voorstel Claude, fases tot de beta). Stand van zaken in CLAUDE.md gecorrigeerd: stap 8 is besloten, niet open.
+
+### [v.0.0.1353] - Bandolingo-lijn: Super Luck als tweede ability
+- Jordi: "super luck". In `fu_data.json` en de ROM: Pickpocket / Super Luck voor Bandolingo, Coathief en Vigiloot. Game en battle sim bouwen.
+- Signature Vigiloot nog open; Jordi: "pokemon moves hebben nooit meer dan 2 woorden toch?" (wel: o.a. High Jump Kick, Roar of Time, Make It Rain, Double Iron Bash; max. 16 tekens).
+
+### [v.0.0.1354] - Nocticue-lijn: learnset ronde 1 en signature-voorstellen Curiqui
+- Concept learnset en drie voorstellen voor de signature van Curiqui (Herbal Gift, Vine Swing, Wild Growth) in `docs/concept/POKEMON.md`; nog niets gekozen.
+- Opgemerkt: Triage geeft in deze code alleen moves met `healingMove` +3 prioriteit (Heal Pulse wel; Absorb, Giga Drain, Pollen Puff niet).
+
+### [v.0.0.1355] - Nocticue-lijn: Herbal Gift gekozen, learnset ronde 2
+- Signature Curiqui: Herbal Gift (Jordi: "Herbal Gift akkoor"); Grass, status, doelwit of gebruiker heelt 50% en wordt van zijn status genezen. Nog in de code te bouwen.
+- Ronde 1 afgekeurd (feedback letterlijk in `POKEMON.md`). Ronde 2 in `POKEMON.md`: Nocticue staren en licht helen, Moonkey nacht/maan (Stardust, Dazzling Gleam, Moonblast, Cosmic Power, Recover), Curiqui alleen Grass-moves waarbij planten ontstaan; met drie builds.
+- Les in `docs/lessen/TRAINERS.md`: learnsets vanuit lore en builds.
+
+### [v.0.0.1355] - Share the Loot (signature Vigiloot)
+- Jordi: "Share the Loot prima, maar is dat niet wat dubbelop met Pickpocket?" → nieuwe versie: "Share the Loot zo, met healen van de bank".
+- `MOVE_SHARE_THE_LOOT` / `EFFECT_SHARE_THE_LOOT`: Dark, 80 power, 100%, 15 PP, fysiek, contact. Slaat het item van het doelwit weg (zelfde regels als Knock Off, ook Sticky Hold; zonder de ×1,5); Vigiloot houdt het niet. Daarna herstelt de Pokémon met de laagste HP-verhouding uit het eigen team 1/4 van zijn max. HP, ook als die op de bank zit ("X got a share of the loot!"). Geen item weggeslagen = geen heal; niemand gewond = alleen het wegslaan. Animatie: Knock Off (+ Wish-heal bij een actieve Pokémon).
+- Tests in `test/battle/move_effect/share_the_loot.c` (3/3 geslaagd). Game en battle sim bouwen. Nog niet in de learnset van Vigiloot (learnsets in overleg).
+
+### [v.0.0.1356] - Nocticue-lijn: learnset ronde 3
+- Jordi: "Waarom leert alleen Nocticue psychic? Zorg dat dit consistenter is. Calm Mind, Stored Power goed. Curiqui leert ook opeens moves niet meer die moonkey wel leert. Grassy Terrainn ook erbij, verder niks weg".
+- Ronde 3 in `docs/concept/POKEMON.md`: elke move van een eerdere fase op hetzelfde level in de volgende fase; Moonkey en Curiqui voegen alleen toe. Niets weggehaald.
+- Frenzy Plant eruit (Jordi: "En ik mis nog een echt sterke cosmic move bij Curiqui, ipv frenzy plant, want daar heb je niks aan"); kandidaten Meteor Beam, Gamma Burst, Implosion in `POKEMON.md`.
+
+### [v.0.0.1357] - Nocticue-lijn: Gamma Burst; level 0-moves
+- Curiqui lv 56 Gamma Burst (Jordi: "Gamma Burst erbij").
+- In `docs/lessen/TRAINERS.md`: Jordi: "level 0 moves heel gebruikelijk zijn gweorden in de latere gens, je kan vanuit het menu move relearnen".
+
+### [v.0.0.1358] - Curiqui: level 0-moves (voorstel)
+- Jordi: "Geef Curiqui ook wat level 0 moves". Voorstel in `POKEMON.md`: bij de evolutie Herbal Gift, Magical Leaf, Leech Seed en Ingrain (eerst lv 38, 41 en 48); Grass Knot 44, Grassy Terrain 52 en Gamma Burst 56 blijven.
+
+### [v.0.0.1359] - Bandolingo-lijn: Super Luck
+- Concept learnset (Bandolingo, Coathief, Vigiloot) met drie builds voor Vigiloot in `docs/concept/POKEMON.md`; nog niets in de ROM.
+
+### [v.0.0.1360] - Cuyby-lijn: voorstellen stats, ability en Pokédex
+- Voorstel stats (HP/Atk/Def/SpA/SpD/Spe), tweefasige Normal-lijn: Cuyby 55/30/50/30/45/50 (260; Lechonk 254, Bidoof 250); Cuychu 100/70/115/45/95/45 (470; vergeleken met vanilla Linoone/Furret, fout: in de repo zijn Linoone 485, Furret 465, Oinkologne 489, Bibarel 410, Zigzagoon 285). Cuyby zwak in gevechten; Cuychu traag en stevig door de vacht.
+- Ability (twee slots, zoals bij de Palpaca-lijn; kandidaten uit de repo): Cute Charm ("May infatuate on contact.") bij het schattige uiterlijk; Fluffy ("Halves contact, heat hurts."), Fur Coat ("Halves physical damage.", erg sterk) of Overcoat ("Blocks weather and powder.") bij de vacht van Cuychu; Keen Eye ("Accuracy can't be lowered.") bij de ogen die door de vacht kijken; Run Away ("Enables a sure getaway.") bij gevechten ontlopen.
+- Voorstellen Pokédex (keuze open):
+  - Cuyby A: "Cuyby roam freely through towns, for\nthey are peaceful by nature. Few trainers\nhave the heart to battle one once it\nlooks up at them."
+  - Cuyby B: "Small, sweet and gentle, Cuyby are\nadored wherever they live. Poor fighters,\nthey avoid most battles with their cute\nlooks alone."
+  - Cuychu A: "Its messy coat shields it from attacks\nand harsh weather alike. In dry grass,\nCuychu is easily mistaken for a haystack."
+  - Cuychu B: "Its long fur covers its eyes, yet Cuychu\nsees just fine: its eyes are trained to\npeer through and past the strands."
+  - Categorieën: Cuyby "Guinea Pig" of "Cuddle"; Cuychu "Haystack" of "Shaggy".
+- Open: type Cuychu (Normal of Normal/Grass, POKEMON.md), evolutielevel.
+
+### [v.0.0.1361] - Curiqui: lv 1-moves (voorstel)
+- Jordi: "Of lvl 1 moves bedoel ik, lvl 0 is bij evolutie toch? alleen herbal gift". Bij de evolutie alleen Herbal Gift; Magical Leaf 38, Leech Seed 41, Ingrain 48 terug. Voorstel lv 1: Moonlight, Aromatherapy, Jungle Healing, Lunar Blessing, Helping Hand, Trick.
+
+### [v.0.0.1362] - Bandolingo-lijn: learnset ronde 2
+- Jordi: "allemaal goed, maar het zijn hele korte learnsets". Ronde 2 houdt alles op hetzelfde level en vult aan (Bandolingo 21, Coathief 33, Vigiloot 46 moves) in `docs/concept/POKEMON.md`; nog niet in de ROM.
+
+### [v.0.0.1363] - Zes fysieke Cosmic-moves in de code
+- Jordi koos sterk "Re-Entry is vet, Moonfall ook en Supernova" en midden "Barycenter, Liftoff en Gravity Assist"; Cosmic sterk tegen snelle Pokémon "via de moves" (geen typeregel).
+- Re-entry (120/100, contact, 1/3 terugslag, 10% brandwond, ontdooit, PP 15), Moonfall (100/85, hoge crit, PP 5), Supernova (130/100, contact, eigen Def/Sp. Def −1, PP 5), Gravity Assist (80/100, contact, schade met de Speed van het doelwit (incl. stages) i.p.v. eigen Atk; nieuw `EFFECT_GRAVITY_ASSIST`, PP 10), Barycenter (70/100, contact, ruilt Speed na een treffer; nieuw `MOVE_EFFECT_SPEED_SWAP`, PP 10), Liftoff (75/100, contact, doelwit zweeft 3 beurten zoals Telekinesis; nieuw `MOVE_EFFECT_TELEKINESIS`, PP 15). Tests `cosmic_moves_4.c` (13, allemaal geslaagd). Animaties voorlopig hergebruikt; eigen animaties volgen.
+### [v.0.0.1364] - Jab en Showstopper in de code
 - **Jab** (`MOVE_JAB`, `EFFECT_JAB`): Fighting, fysiek, 30 power, 100 acc, 30 PP, contact, punch. Na een rake Jab ("Palpaca is setting up a combo!") doet de volgende move die de gebruiker gebruikt dubbele power als het een punch-move is. Het effect geldt voor precies die ene volgende move en vervalt daarna altijd (ook bij een niet-punch of een status-move); wisselen of flauwvallen wist het (volatile `jabCombo`). Een gemiste/geblokte Jab zet geen combo. Een move die niet gebruikt wordt (verlamd, slaapt, terugdeinzen) gebruikt de combo niet op. Jab na Jab: de tweede Jab is zelf een punch en doet dus 60. Multi-hit (Comet Punch): elke treffer dubbel; omzetten naar alleen de eerste treffer = `FU_JAB_ELKE_TREFFER` op FALSE in `src/battle_util.c` (open voor Jordi).
 - **Showstopper** (`MOVE_SHOWSTOPPER`, `EFFECT_SHOWSTOPPER`, signature Cholucha): Fighting, fysiek, 80 power, 100 acc, 10 PP, contact. x1,5 als de vorige move die de gebruiker sinds het inwisselen gebruikte een andere was; geen bonus als eerste move na het inwisselen of na Showstopper zelf (volatile `showstopperPrev`).
-- Animaties (`data/battle_anim_scripts_fu_e.s`, `src/battle_anim_fu_e.c`): Jab = korte stap naar voren, rode bokshandschoen, klein inslagje, het doelwit schokt, daarna licht de gebruiker kort goud op met een sterretje (±0,9 s). Showstopper = lichten uit, schijnwerper op de gebruiker, confetti en applaus, pose; hoge sprong uit beeld, flits in de lucht, duik op het doelwit (sprong/duik/inslag/salto van Hero Dive, zonder komeet), witte flits, gouden schokgolven en sterretjes, het doelwit wordt platgedrukt, salto terug onder applaus (±3,3 s). GIF's (speler- en tegenstanderkant): `docs/concept/moves/jab/jab.gif`, `docs/concept/moves/showstopper/showstopper.gif`.
+- Animaties (`data/battle_anim_scripts_fu_g.s`, `src/battle_anim_fu_g.c`): Jab = korte stap naar voren, rode bokshandschoen, klein inslagje, het doelwit schokt, daarna licht de gebruiker kort goud op met een sterretje (±0,9 s). Showstopper = lichten uit, schijnwerper op de gebruiker, confetti en applaus, pose; hoge sprong uit beeld, flits in de lucht, duik op het doelwit (sprong/duik/inslag/salto van Hero Dive, zonder komeet), witte flits, gouden schokgolven en sterretjes, het doelwit wordt platgedrukt, salto terug onder applaus (±3,3 s). GIF's (speler- en tegenstanderkant): `docs/concept/moves/jab/jab.gif`, `docs/concept/moves/showstopper/showstopper.gif`.
 - Getest: `test/battle/grounded/fu_jab_showstopper.c` (9 tests: waarden, punch dubbel, niet-punch/status-move geen bonus en combo weg, wissel wist de combo, mis = geen combo, Comet Punch elke treffer, Showstopper met/zonder vorige andere move, wissel reset). `cosmic_moves_3.c` (Hero Dive) blijft slagen. `make` en `make battlesim` bouwen. Nog niet in learnsets.
 
-### [v.0.0.1347] - Palpaca-lijn: learnset en evoluties in de ROM
+### [v.0.0.1365] - Palpaca-lijn: learnset en evoluties in de ROM
 - Jordi: "learnset is goed, zet hem in de rom". Learnset ronde 3 (zie `POKEMON.md`) voor Palpaca, Llamauler en Cholucha in `fu_data.json` en de ROM, met Jab (lv 3) en Showstopper (evolutiemove Cholucha). Jab verdubbelt alle treffers van een multi-hit punch (Jordi: "Alle treffers").
 - Cholucha krijgt op lv 1 ook Taunt, Block en Circle Throw (Jordi: "Level 1 moves bedoel ik"); Taunt staat niet meer op lv 39.
 - Evoluties: Palpaca → Llamauler lv 16, Llamauler → Cholucha lv 36. `fu_soorten.py` kent nu het veld `evolutions`.
+- Bij het mergen met main (fysieke Cosmic-moves gebruikten al `fu_e`/`fu_f`) zijn de animatiebestanden van Jab en Showstopper hernoemd naar `battle_anim_scripts_fu_g.s`, `src/battle_anim_fu_g.c`, `include/battle_anim_fu_g.h`.
 - `make -j4` en `make battlesim` bouwen. Vrij: ±15,0 MB.

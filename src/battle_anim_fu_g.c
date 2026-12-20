@@ -1,9 +1,9 @@
 // FU: eigen animatie-onderdelen voor Jab (Palpaca-lijn) en Showstopper (Cholucha).
-// Scripts staan in data/battle_anim_scripts_fu_e.s. Showstopper hergebruikt de sprong, duik, inslag en
+// Scripts staan in data/battle_anim_scripts_fu_g.s. Showstopper hergebruikt de sprong, duik, inslag en
 // salto van Hero Dive (src/battle_anim_fu_d.c, zonder komeet).
 #include "global.h"
 #include "battle_anim.h"
-#include "battle_anim_fu_e.h"
+#include "battle_anim_fu_g.h"
 #include "gpu_regs.h"
 #include "sprite.h"
 #include "constants/battle_anim.h"

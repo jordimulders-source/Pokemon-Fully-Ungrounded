@@ -6121,3 +6121,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1354] - Nocticue-lijn: learnset ronde 1 en signature-voorstellen Curiqui
 - Concept learnset en drie voorstellen voor de signature van Curiqui (Herbal Gift, Vine Swing, Wild Growth) in `docs/concept/POKEMON.md`; nog niets gekozen.
 - Opgemerkt: Triage geeft in deze code alleen moves met `healingMove` +3 prioriteit (Heal Pulse wel; Absorb, Giga Drain, Pollen Puff niet).
+
+### [v.0.0.1338] - Zes fysieke Cosmic-moves in de code
+- Jordi koos sterk "Re-Entry is vet, Moonfall ook en Supernova" en midden "Barycenter, Liftoff en Gravity Assist"; Cosmic sterk tegen snelle Pokémon "via de moves" (geen typeregel).
+- Re-entry (120/100, contact, 1/3 terugslag, 10% brandwond, ontdooit, PP 15), Moonfall (100/85, hoge crit, PP 5), Supernova (130/100, contact, eigen Def/Sp. Def −1, PP 5), Gravity Assist (80/100, contact, schade met de Speed van het doelwit (incl. stages) i.p.v. eigen Atk; nieuw `EFFECT_GRAVITY_ASSIST`, PP 10), Barycenter (70/100, contact, ruilt Speed na een treffer; nieuw `MOVE_EFFECT_SPEED_SWAP`, PP 10), Liftoff (75/100, contact, doelwit zweeft 3 beurten zoals Telekinesis; nieuw `MOVE_EFFECT_TELEKINESIS`, PP 15). Tests `cosmic_moves_4.c` (13, allemaal geslaagd). Animaties voorlopig hergebruikt; eigen animaties volgen.

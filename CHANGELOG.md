@@ -5949,3 +5949,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1324] - Signatures Solclipse, Lunacrim en Ledinaut gekozen
 - Jordi: "Solclipse Totality goed, zolang die maar zoals reflect werkt, zelfs na switches dus. Crimson Moon goed, Hero Dive ook goed". Vastgelegd in `docs/concept/COSMIC.md`; code en animaties volgen.
+
+### [v.0.0.1325] - Lore Palpaca vastgelegd
+- Jordi's lore van Palpaca (vriendschappelijk boksen, sterke schedels, rangorde op snelheid en kracht, ook gerespecteerd door Llamauler, populair bij mensen en op merch) letterlijk in `docs/concept/POKEMON.md` (Fighting: lamoïden-lijn).
+- Voorstellen Pokédex (Engels, Gen 3-maat: max. 4 regels van ±42 tekens), keuze open:
+  - A: "PALPACA spar for hours every day in\nfriendly bouts. Their skulls are so thick\nthat even a clean blow to the head does\nthem no harm."
+  - B: "Disciplined and good-natured, PALPACA love\nto box with one another. The fastest and\nstrongest earn the respect of the whole\nherd, and even of LLAMAULER."
+  - C: "Crowds gather to watch PALPACA box. The\nbest fighters are so popular that their\nfaces appear on all sorts of merchandise."
+  - Categorie: "Spar Pokémon" (nog vrij in de repo; "Boxing" is Crabrawler).

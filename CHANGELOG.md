@@ -6276,5 +6276,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Werkbank bijgewerkt; de zes batch 01-/proefseriesoorten uit `GOEDGEKEURD` in `maak_data.py`, status van de andere zeven weer open. Live prompts van een andere sessie (Buzzquito, Gnometrotter Rock/Grass, Sputnot, Orbiwatch, Cosmodome) ongewijzigd gelaten.
 - De B-varianten (Cholucha, Coathief, Moonkey opnieuw omgezet) vallen af (Jordi).
 
-### [v.0.0.1389] - Ruggen: Gen 3-voorbeelden uit de 13 nieuwe prompts
+### [v.0.0.1389] - Herbal Gift: animatie korter (ronde 2)
+- Jordi: "is 7 seconden niet net wat te lang?" (r1: animatie ±6 s, GIF ±7 s). Ronde 2 ±1,8 s: kortere wortels die tegelijk opkomen, minder bloemen/bladeren, genezende bolletjes eruit, bellen en glinsters overlappen. In de ROM.
+- GIF's: `docs/concept/moves/herbal_gift/herbal_gift_r1.gif` en `herbal_gift_r2.gif`.
+
+### [v.0.0.1390] - Ruggen: Gen 3-voorbeelden uit de 13 nieuwe prompts
 - Jordi: "de enige bron die we aanleveren is de front sprite, dus daar kan gemini niks mee". De zin "Framed like <Gen 3-soort>'s back sprite" uit de 13 nieuwe rugprompts gehaald (pakketten, `nieuwe_zoom.py` en de werkbank); de kopgrootte t.o.v. de front blijft. Les in `docs/lessen/GEMINI.md`. Nog 34 open prompts noemen Dragonite (`nieuwe_kader.py`, Kunturay); niet gewijzigd.

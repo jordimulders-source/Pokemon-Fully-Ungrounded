@@ -6136,3 +6136,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Waarom leert alleen Nocticue psychic? Zorg dat dit consistenter is. Calm Mind, Stored Power goed. Curiqui leert ook opeens moves niet meer die moonkey wel leert. Grassy Terrainn ook erbij, verder niks weg".
 - Ronde 3 in `docs/concept/POKEMON.md`: elke move van een eerdere fase op hetzelfde level in de volgende fase; Moonkey en Curiqui voegen alleen toe. Niets weggehaald.
 - Frenzy Plant eruit (Jordi: "En ik mis nog een echt sterke cosmic move bij Curiqui, ipv frenzy plant, want daar heb je niks aan"); kandidaten Meteor Beam, Gamma Burst, Implosion in `POKEMON.md`.
+
+### [v.0.0.1357] - Nocticue-lijn: Gamma Burst; level 0-moves
+- Curiqui lv 56 Gamma Burst (Jordi: "Gamma Burst erbij").
+- In `docs/lessen/TRAINERS.md`: Jordi: "level 0 moves heel gebruikelijk zijn gweorden in de latere gens, je kan vanuit het menu move relearnen".

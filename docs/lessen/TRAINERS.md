@@ -56,4 +56,5 @@ Lees vóór werk aan trainers, flags/vars, levelcurve of balans. Opgesplitst uit
 - Eigen tests staan in `test/battle/grounded/`.
 - **Learnsets (Jordi, 20 dec: "het lijkt willekeurig, niet helemaal goed gericht op de lore en om een passende build te maken"):** bouw een learnset vanuit de lore per fase (wat het dier doet) en 2–3 bruikbare builds van de eindvorm; elke move moet in de lore passen (Curiqui genereert planten, dus geen Giga Drain), en neem de voor de hand liggende moves van het type/thema mee (maan → Moonblast, Moonlight; healer → Recover).
 - **Learnsets van een lijn consistent (Jordi, 20 dec):** een move van een eerdere fase zit in de volgende fase op hetzelfde level; latere fasen voegen alleen toe.
+- **Level 0-moves (Jordi, 20 dec: "zet ook in de repo dat level 0 moves heel gebruikelijk zijn gweorden in de latere gens, je kan vanuit het menu move relearnen"):** moves bij de evolutie (lv 0) zijn in latere gens heel gewoon; vergeten moves haalt de speler terug via move relearnen vanuit het menu.
 

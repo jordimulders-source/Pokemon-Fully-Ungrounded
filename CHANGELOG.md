@@ -6204,3 +6204,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1369] - Bandolingo-lijn: Super Luck Bandolingo-lijn
 - Jordi: "allemaal": Vigiloot leert op lv 1 ook Bestow, Comeuppance, After You, Quick Guard en Fake Tears (51 moves). In de ROM; game en battle sim bouwen.
 - Coverage (typetabel uit de repo): de level-up-aanvalstypes (Dark, Normal, Steel, Flying, Bug, Ghost) raken 9 types supereffectief en geen enkel type of dubbeltype resist ze allemaal. Zwakke plek Fairy: alleen Metal Claw (50) raakt die supereffectief. TM-opties voor later (Ungrounded-TM-lijst): Close Combat/Brick Break, Poison Jab, Iron Head, Stone Edge, Play Rough.
+
+### [v.0.0.1370] - Ruggen: consistentiecontrole
+- Jordi: animaties van Jab en Showstopper goed. Vraag: kloppen de ruggen van Palpaca en Cholucha? Nee: oppervlak rug/front 0,84 en 0,73 (Llamauler 1,35; gen 1–3 mediaan 1,32). Batch 01 (eerste ruggen) is met een oudere omzetting gemaakt en Gemini tekende ze klein; ook op het echte raster van het Gemini-beeld blijft het 1,09 en 0,88.
+- Alle ruggen gemeten en per lijn in een gevecht gezet (`rug_af/gevecht/consistentie_lijnen.png`, `meet_consistentie.py`): in 24 lijnen is een evolutie kleiner dan de vorm ervoor. Oorzaak: elke rug los in Gemini gemaakt; de grootte volgde Gemini, niet de front. Les in `docs/lessen/GRAPHICS.md`. Wacht op Jordi.

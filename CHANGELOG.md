@@ -6075,3 +6075,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1343] - Palpaca-lijn: Jab, Showstopper, Flying Press
 - Besloten (Jordi): Jab wordt de eerste eigen Fighting-move van Palpaca ("Doe maar Jab maar geen 40 power"), Showstopper wordt de signature van Cholucha, Flying Press komt in de learnset, Rock Head "goed icm submission". In `POKEMON.md`. Learnset ronde 2 voorgelegd (meer status-moves, Counter voor de hele lijn, alle grappling-moves).
+
+### [v.0.0.1344] - Palpaca-lijn: status-moves en learnset ronde 3
+- Jordi kiest Block voor Llamauler, Coaching, Curse, Follow Me en Amnesia voor Cholucha, Water Gun (spuuggrap) bij Palpaca in de lv 10–19; Comet Punch (Cosmic) en Karate Chop erin. Learnset ronde 3 als concept in `POKEMON.md`.

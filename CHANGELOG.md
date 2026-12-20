@@ -6220,3 +6220,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1374] - Cuyby evolueert op level 20
 - Jordi: "Level 20". `EVO_LEVEL, 20` Cuyby → Cuychu in `fu_data.json` en de ROM. `make -j8` en `make battlesim -j8` bouwen.
+
+### [v.0.0.1375] - Herbal Gift: eigen animatie
+- Jordi: "Maak een eigen animatie voor Herbal Gift". `gBattleAnimMove_HerbalGift` in `data/battle_anim_scripts_fu_h.s`: achtergrond kleurt groen, wortels groeien uit het niets rond Curiqui, bloemen en bladeren dwarrelen rond, genezende bolletjes, genezingsbellen en glinsters op het doelwit. Bestaande bouwstenen (Ingrain, Floral Healing, Aromatherapy); `CreateIngrainRoots`, `CreateIngrainOrbs` en `FloralHealingSpores` zijn nu globaal.
+- GIF: `docs/concept/moves/herbal_gift/herbal_gift.gif` (±7 s). Nieuw hulpmiddel `tools/grounded/maptools/movegif.py` (move-animatie in een echt gevecht als GIF opnemen).
+- `make -j4` en `make battlesim` bouwen; Herbal Gift-tests 5/5.

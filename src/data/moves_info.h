@@ -26377,7 +26377,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestCategory = CONTEST_CATEGORY_CUTE,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_JungleHealing, // voorlopig; eigen animatie later
+        .battleAnimScript = gBattleAnimMove_HerbalGift,
     },
     [MOVE_JAB] = // FU: Palpaca-lijn (Jordi, 20 dec)
     {

@@ -825,6 +825,46 @@ static void HandleSetEffectTwinTails(struct BattleCalcValues *cv, struct SetEffe
     }
 }
 
+static void HandleSetEffectSpeedSwap(struct BattleCalcValues *cv, struct SetEffect *se) // FU: Barycenter, Speed ruilen na de treffer (zoals Speed Swap)
+{
+    enum BattlerId battler = se->effectBattler;
+    u32 temp;
+    if (battler == cv->battlerAtk || !IsBattlerAlive(battler) || !IsBattlerAlive(cv->battlerAtk))
+    {
+        gBattlescriptCurrInstr = se->script;
+    }
+    else
+    {
+        SWAP(gBattleMons[cv->battlerAtk].speed, gBattleMons[battler].speed, temp);
+        gBattleMons[cv->battlerAtk].volatiles.speedSwapped = TRUE;
+        gBattleMons[battler].volatiles.speedSwapped = TRUE;
+        PREPARE_STAT_BUFFER(gBattleTextBuff1, STAT_SPEED);
+        BattleScriptPush(se->script);
+        gBattlescriptCurrInstr = BattleScript_MoveEffectSpeedSwap;
+    }
+}
+
+static void HandleSetEffectTelekinesis(struct BattleCalcValues *cv, struct SetEffect *se) // FU: Liftoff, doelwit zweeft 3 beurten (zoals Telekinesis)
+{
+    enum BattlerId battler = se->effectBattler;
+    if (!IsBattlerAlive(battler)
+     || gBattleMons[battler].volatiles.telekinesis
+     || gBattleMons[battler].volatiles.root
+     || gBattleMons[battler].volatiles.smackDown
+     || gFieldStatuses & STATUS_FIELD_GRAVITY
+     || IsTelekinesisBannedSpecies(gBattleMons[battler].species))
+    {
+        gBattlescriptCurrInstr = se->script;
+    }
+    else
+    {
+        gBattleMons[battler].volatiles.telekinesis = TRUE;
+        gBattleMons[battler].volatiles.telekinesisTimer = B_TELEKINESIS_TIMER;
+        BattleScriptPush(se->script);
+        gBattlescriptCurrInstr = BattleScript_MoveEffectTelekinesis;
+    }
+}
+
 static void HandleSetEffectReflect(struct BattleCalcValues *cv, struct SetEffect *se)
 {
     if (TrySetReflect(se->effectBattler))
@@ -1508,6 +1548,8 @@ static void (*const sSetEffectHandlers[])(struct BattleCalcValues *cv, struct Se
     [MOVE_EFFECT_FIXED_POWER] = HandleSetEffectNone,
     [MOVE_EFFECT_MUMMIFY] = HandleSetEffectMummify, // Project Grounded
     [MOVE_EFFECT_TWIN_TAILS] = HandleSetEffectTwinTails, // Project Grounded
+    [MOVE_EFFECT_SPEED_SWAP] = HandleSetEffectSpeedSwap, // FU: Barycenter
+    [MOVE_EFFECT_TELEKINESIS] = HandleSetEffectTelekinesis, // FU: Liftoff
     [STAT_CHANGE_EFFECT_PLUS] = HandleSetEffectNone,
     [STAT_CHANGE_EFFECT_MINUS] = HandleSetEffectNone,
     [MOVE_EFFECT_BREAK_SCREEN] = HandleSetEffectBreakScreen,

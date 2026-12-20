@@ -6164,7 +6164,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1362] - Bandolingo-lijn: learnset ronde 2
 - Jordi: "allemaal goed, maar het zijn hele korte learnsets". Ronde 2 houdt alles op hetzelfde level en vult aan (Bandolingo 21, Coathief 33, Vigiloot 46 moves) in `docs/concept/POKEMON.md`; nog niet in de ROM.
 
-### [v.0.0.1363] - Bandolingo-lijn: learnset in de ROM
+### [v.0.0.1363] - Zes fysieke Cosmic-moves in de code
+- Jordi koos sterk "Re-Entry is vet, Moonfall ook en Supernova" en midden "Barycenter, Liftoff en Gravity Assist"; Cosmic sterk tegen snelle Pokémon "via de moves" (geen typeregel).
+- Re-entry (120/100, contact, 1/3 terugslag, 10% brandwond, ontdooit, PP 15), Moonfall (100/85, hoge crit, PP 5), Supernova (130/100, contact, eigen Def/Sp. Def −1, PP 5), Gravity Assist (80/100, contact, schade met de Speed van het doelwit (incl. stages) i.p.v. eigen Atk; nieuw `EFFECT_GRAVITY_ASSIST`, PP 10), Barycenter (70/100, contact, ruilt Speed na een treffer; nieuw `MOVE_EFFECT_SPEED_SWAP`, PP 10), Liftoff (75/100, contact, doelwit zweeft 3 beurten zoals Telekinesis; nieuw `MOVE_EFFECT_TELEKINESIS`, PP 15). Tests `cosmic_moves_4.c` (13, allemaal geslaagd). Animaties voorlopig hergebruikt; eigen animaties volgen.
+
+### [v.0.0.1364] - Bandolingo-lijn: Super Luck
 - Jordi: "je bent alleen niet consistent, bandolingo kan moves leren die coathief niet kan leren, etc. Dat moet nog erbij, verder alle keuzes prima". Learnsets voluit per fase in `POKEMON.md`; elke fase heeft alle moves van de vorige op hetzelfde level, Beat Up (evolutie Coathief) staat bij Vigiloot op lv 1. Bandolingo 21, Coathief 33, Vigiloot 46 moves.
 - In `fu_data.json` (`levelUp`), `gen_9.h` en `all_learnables.json`. Evoluties nog voorlopig (lv 16/36). Game en battle sim bouwen.
 - Jordi: "En geef Vigiloot ook lvl 1 moves, noteer ook dat we dat voor elke final evo doen": regel in `docs/lessen/TRAINERS.md`; voorstel lv 1-moves Vigiloot volgt.

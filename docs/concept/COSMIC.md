@@ -91,5 +91,5 @@ Matchups en het besluit om het type te maken staan in `CONCEPT.md` (Nieuw type: 
 - **Signatures Solclipse, Lunacrim, Ledinaut (Jordi, 20 dec):** "Solclipse Totality goed, zolang die maar zoals reflect werkt, zelfs na switches dus. Crimson Moon goed, Hero Dive ook goed".
   - Totality (Solclipse): status; 5 beurten raken moves van de tegenstander jouw kant niet supereffectief (supereffectief wordt neutraal); werkt zoals Reflect: een effect op jouw kant van het veld dat na wissels blijft staan.
   - Crimson Moon (Lunacrim): special 90/100, de gebruiker heelt de helft van de toegebrachte schade, ×1,5 's nachts. (Blood Moon bestaat al: Ursaluna.)
-  - Hero Dive (Ledinaut): fysiek 100/100, gaat altijd als eerste als het doelwit onder 1/3 HP zit.
+  - Hero Dive (Ledinaut): fysiek 100/100, gaat altijd als eerste als het doelwit onder 1/3 HP zit. Type Cosmic (Jordi, 20 dec: "hero dive cosmic, de animatie mag veel vetter").
 - Wormhole: Jordi koos variant B (sterrentunnel, "2e is vetter"); Event Horizon r2 "ook goed".

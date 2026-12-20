@@ -6212,5 +6212,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1371] - Lore Kiskiddo-lijn
 - Jordi's lore voor Kiskiddo, Princadee en Sunperor letterlijk in `docs/concept/POKEMON.md` (Koningstiran-lijn). Pokédex-entries en categorieën liggen als voorstel A/B bij Jordi.
 
-### [v.0.0.1372] - Nocticue-lijn: evoluties
+### [v.0.0.1372] - Bandolingo-lijn: Fairy-coverage via TM's
+- Jordi: "Later met TM's". Vastgelegd in `POKEMON.md` (kandidaten Poison Jab, Iron Head, Close Combat/Brick Break, Stone Edge, Play Rough); Stand van zaken bijgewerkt.
+
+### [v.0.0.1373] - Nocticue-lijn: evoluties
 - Jordi: "16 en 34". Nocticue → Moonkey op lv 16, Moonkey → Curiqui op lv 34 (`fu_data.json`, ROM).

@@ -6168,7 +6168,31 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi koos sterk "Re-Entry is vet, Moonfall ook en Supernova" en midden "Barycenter, Liftoff en Gravity Assist"; Cosmic sterk tegen snelle Pokémon "via de moves" (geen typeregel).
 - Re-entry (120/100, contact, 1/3 terugslag, 10% brandwond, ontdooit, PP 15), Moonfall (100/85, hoge crit, PP 5), Supernova (130/100, contact, eigen Def/Sp. Def −1, PP 5), Gravity Assist (80/100, contact, schade met de Speed van het doelwit (incl. stages) i.p.v. eigen Atk; nieuw `EFFECT_GRAVITY_ASSIST`, PP 10), Barycenter (70/100, contact, ruilt Speed na een treffer; nieuw `MOVE_EFFECT_SPEED_SWAP`, PP 10), Liftoff (75/100, contact, doelwit zweeft 3 beurten zoals Telekinesis; nieuw `MOVE_EFFECT_TELEKINESIS`, PP 15). Tests `cosmic_moves_4.c` (13, allemaal geslaagd). Animaties voorlopig hergebruikt; eigen animaties volgen.
 
-### [v.0.0.1364] - Nocticue-lijn: learnsets en Herbal Gift in de ROM
+### [v.0.0.1364] - Bandolingo-lijn: Super Luck
+- Jordi: "je bent alleen niet consistent, bandolingo kan moves leren die coathief niet kan leren, etc. Dat moet nog erbij, verder alle keuzes prima". Learnsets voluit per fase in `POKEMON.md`; elke fase heeft alle moves van de vorige op hetzelfde level, Beat Up (evolutie Coathief) staat bij Vigiloot op lv 1. Bandolingo 21, Coathief 33, Vigiloot 46 moves.
+- In `fu_data.json` (`levelUp`), `gen_9.h` en `all_learnables.json`. Evoluties nog voorlopig (lv 16/36). Game en battle sim bouwen.
+- Jordi: "En geef Vigiloot ook lvl 1 moves, noteer ook dat we dat voor elke final evo doen": regel in `docs/lessen/TRAINERS.md`; voorstel lv 1-moves Vigiloot volgt.
+
+### [v.0.0.1365] - Cuyby-lijn: stats, abilities en Pokédex in de ROM
+- Jordi: "Cute Charm en FLuffy", "Cuyby B", "Cuychu A", "Cuychu mag naar 490".
+- Cuyby 55/30/50/30/45/50 (HP/Atk/Def/SpA/SpD/Spe, 260; voorstel, geen opmerking van Jordi); Cuychu 105/75/120/45/100/45 (490; verdeling Claude: het voorstel van 470 met +5 HP/Atk/Def/SpD).
+- Beide: Cute Charm (slot 1) en Fluffy (slot 2). Dex-teksten Cuyby B en Cuychu A, in `fu_data.json` en de ROM.
+- Open: categorie (Cuyby "Guinea Pig"/"Cuddle", Cuychu "Haystack"/"Shaggy"), type Cuychu (Normal of Normal/Grass), evolutielevel, moves.
+- `make -j8` en `make battlesim -j8` bouwen.
+
+### [v.0.0.1366] - Jab en Showstopper in de code
+- **Jab** (`MOVE_JAB`, `EFFECT_JAB`): Fighting, fysiek, 30 power, 100 acc, 30 PP, contact, punch. Na een rake Jab ("Palpaca is setting up a combo!") doet de volgende move die de gebruiker gebruikt dubbele power als het een punch-move is. Het effect geldt voor precies die ene volgende move en vervalt daarna altijd (ook bij een niet-punch of een status-move); wisselen of flauwvallen wist het (volatile `jabCombo`). Een gemiste/geblokte Jab zet geen combo. Een move die niet gebruikt wordt (verlamd, slaapt, terugdeinzen) gebruikt de combo niet op. Jab na Jab: de tweede Jab is zelf een punch en doet dus 60. Multi-hit (Comet Punch): elke treffer dubbel; omzetten naar alleen de eerste treffer = `FU_JAB_ELKE_TREFFER` op FALSE in `src/battle_util.c` (open voor Jordi).
+- **Showstopper** (`MOVE_SHOWSTOPPER`, `EFFECT_SHOWSTOPPER`, signature Cholucha): Fighting, fysiek, 80 power, 100 acc, 10 PP, contact. x1,5 als de vorige move die de gebruiker sinds het inwisselen gebruikte een andere was; geen bonus als eerste move na het inwisselen of na Showstopper zelf (volatile `showstopperPrev`).
+- Animaties (`data/battle_anim_scripts_fu_g.s`, `src/battle_anim_fu_g.c`): Jab = korte stap naar voren, rode bokshandschoen, klein inslagje, het doelwit schokt, daarna licht de gebruiker kort goud op met een sterretje (±0,9 s). Showstopper = lichten uit, schijnwerper op de gebruiker, confetti en applaus, pose; hoge sprong uit beeld, flits in de lucht, duik op het doelwit (sprong/duik/inslag/salto van Hero Dive, zonder komeet), witte flits, gouden schokgolven en sterretjes, het doelwit wordt platgedrukt, salto terug onder applaus (±3,3 s). GIF's (speler- en tegenstanderkant): `docs/concept/moves/jab/jab.gif`, `docs/concept/moves/showstopper/showstopper.gif`.
+- Getest: `test/battle/grounded/fu_jab_showstopper.c` (9 tests: waarden, punch dubbel, niet-punch/status-move geen bonus en combo weg, wissel wist de combo, mis = geen combo, Comet Punch elke treffer, Showstopper met/zonder vorige andere move, wissel reset). `cosmic_moves_3.c` (Hero Dive) blijft slagen. `make` en `make battlesim` bouwen. Nog niet in learnsets.
+
+### [v.0.0.1367] - Palpaca-lijn: learnset en evoluties in de ROM
+- Jordi: "learnset is goed, zet hem in de rom". Learnset ronde 3 (zie `POKEMON.md`) voor Palpaca, Llamauler en Cholucha in `fu_data.json` en de ROM, met Jab (lv 3) en Showstopper (evolutiemove Cholucha). Jab verdubbelt alle treffers van een multi-hit punch (Jordi: "Alle treffers").
+- Cholucha krijgt op lv 1 ook Taunt, Block en Circle Throw (Jordi: "Level 1 moves bedoel ik"); Taunt staat niet meer op lv 39.
+- Evoluties: Palpaca → Llamauler lv 16, Llamauler → Cholucha lv 36. `fu_soorten.py` kent nu het veld `evolutions`.
+- Bij het mergen met main (fysieke Cosmic-moves gebruikten al `fu_e`/`fu_f`) zijn de animatiebestanden van Jab en Showstopper hernoemd naar `battle_anim_scripts_fu_g.s`, `src/battle_anim_fu_g.c`, `include/battle_anim_fu_g.h`.
+
+### [v.0.0.1368] - Nocticue-lijn: learnsets en Herbal Gift in de ROM
 - Jordi: "Goed, in de ROM". Learnsets van Nocticue, Moonkey en Curiqui (ronde 3 + lv 1-moves van Curiqui) in `fu_data.json` en de ROM; evolutiemoves op lv 0 (Moonkey Moonlight, Curiqui Herbal Gift).
 - **Herbal Gift** (`MOVE_HERBAL_GIFT`, `EFFECT_HERBAL_GIFT`): Grass, status, 10 PP, doelwit gebruiker of partner; heelt 1/2 en geneest de status; faalt bij volle HP zonder status; healing move (Triage +3). AI gebruikt hem bij lage HP of een status. Animatie voorlopig Jungle Healing. Test: `test/battle/grounded/herbal_gift.c` (5/5).
 - `make -j4` en `make battlesim` bouwen. Vrij: ±15,0 MB.

@@ -7353,3 +7353,21 @@ BattleScript_TotalityEnded::
 	restoreattacker
 	waitmessage B_WAIT_TIME_LONG
 	return
+
+@ FU: Jab (Palpaca-lijn). Na een rake jab staat de combo klaar: de volgende move die de gebruiker gebruikt
+@ krijgt dubbele power als het een punch is (zie CalcMoveBasePowerAfterModifiers); daarna vervalt het altijd
+@ (MoveEndClearBits). Wisselen of flauwvallen wist het (volatile).
+BattleScript_EffectJab::
+	attackcanceler
+	critmessage
+	waitmessage B_WAIT_TIME_LONG
+	resultmessage
+	waitmessage B_WAIT_TIME_LONG
+	setadditionaleffects
+	tryfaintmon BS_TARGET
+	jumpifhasnohp BS_ATTACKER, BattleScript_MoveEnd
+	callnative BS_FuTrySetJabCombo
+	.4byte BattleScript_MoveEnd
+	printstring STRINGID_JABCOMBO
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MoveEnd

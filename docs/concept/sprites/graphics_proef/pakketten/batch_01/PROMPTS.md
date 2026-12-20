@@ -19,6 +19,25 @@ Werkwijze en sjablonen: `../../PROMPTS.md`. Elke prompt in een nieuw gesprek, al
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body.
+
+SIZE (the most important part, it went wrong before): draw the creature BIGGER in the image than in my image. Compared with the size of the whole image, its head is about 1.4 times as wide and 1.4 times as tall as the head in my image. To make room, the bottom edge of the image cuts off more of the lower body; the left, right and top still fit inside the image. Framed like Cyndaquil's back sprite in Ruby/Sapphire/Emerald: big and close.
+
+Body plan (keep it): a small, fluffy white four-legged animal with a long neck, two ears with small red pompoms on the tips, a colorful bead collar and a short fluffy tail; we see its back with a short tuft of wool and the rear legs; the head is turned in profile over its shoulder at the right side so one eye and the muzzle are visible; red booties on the feet.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: anything cut off by the left, right or top edge of the image; a creature that is as small as in my image or smaller; a small creature with empty space around it.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Nieuwe prompt (Jordi, 20 dec: kop/rug te klein t.o.v. de front en de lijn; echte Gen 3-ruggen als maatstaf).
+
+### Rug (oud: grootte)
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
 Body plan (keep it): a small, fluffy white four-legged animal with a long neck, two ears with small red pompoms on the tips, a colorful bead collar and a short fluffy tail; we see its back with a short tuft of wool and the rear legs; the head is turned in profile over its shoulder at the right side so one eye and the muzzle are visible; red booties on the feet.
@@ -79,6 +98,25 @@ Resultaat:
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body.
+
+SIZE (the most important part, it went wrong before): draw the creature BIGGER in the image than in my image. Compared with the size of the whole image, its head is about 1.3 times as wide and 1.3 times as tall as the head in my image. To make room, the bottom edge of the image cuts off more of the lower body; the left, right and top still fit inside the image. Framed like Girafarig's back sprite in Ruby/Sapphire/Emerald: big and close.
+
+Body plan (keep it): a tall, long-necked cream-colored four-legged animal wearing a black bowler hat between its ears, with long black braided hair hanging down from under the hat, clearly visible from behind, and a blue woven cape with colorful striped trim; we see the cape on its back, the rump and the rear legs with striped leg warmers; the head is turned in profile over its shoulder at the right side so one eye and the muzzle are visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: anything cut off by the left, right or top edge of the image; a creature that is as small as in my image or smaller; a small creature with empty space around it.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Nieuwe prompt (Jordi, 20 dec: kop/rug te klein t.o.v. de front en de lijn; echte Gen 3-ruggen als maatstaf).
+
+### Rug (oud: grootte)
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
 Body plan (keep it): a tall, long-necked cream-colored four-legged animal wearing a black bowler hat between its ears, with long black braided hair hanging down from under the hat, clearly visible from behind, and a blue woven cape with colorful striped trim; we see the cape on its back, the rump and the rear legs with striped leg warmers; the head is turned in profile over its shoulder at the right side so one eye and the muzzle are visible.
@@ -136,6 +174,25 @@ Resultaat:
 ## Coathief: bijlage `coathief_front_8x.png`
 
 ### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body.
+
+SIZE (the most important part, it went wrong before): draw the creature BIGGER in the image than in my image. Compared with the size of the whole image, its head is about 1.25 times as wide and 1.25 times as tall as the head in my image. To make room, the bottom edge of the image cuts off more of the lower body; the left, right and top still fit inside the image. Framed like Linoone's back sprite in Ruby/Sapphire/Emerald: big and close.
+
+Body plan (keep it): a dark, long-snouted four-legged animal whose brown fur covers the whole back and rump down to the tail (only the legs and belly are black) and a long tail with black and white rings arching up high; we see the brown back, the rump and the ringed tail; the head is turned in profile over its shoulder at the right side so one eye and the long dark snout are visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: anything cut off by the left, right or top edge of the image; a creature that is as small as in my image or smaller; a small creature with empty space around it.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Nieuwe prompt (Jordi, 20 dec: kop/rug te klein t.o.v. de front en de lijn; echte Gen 3-ruggen als maatstaf).
+
+### Rug (oud: grootte)
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 
@@ -226,6 +283,25 @@ Resultaat:
 ## Moonkey: bijlage `moonkey_front_8x.png`
 
 ### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body.
+
+SIZE (the most important part, it went wrong before): draw the creature BIGGER in the image than in my image. Compared with the size of the whole image, its head is about 1.6 times as wide and 1.6 times as tall as the head in my image. To make room, the bottom edge of the image cuts off more of the lower body; the left, right and top still fit inside the image. Framed like Linoone's back sprite in Ruby/Sapphire/Emerald: big and close.
+
+Body plan (keep it): a purple, long-limbed monkey-like animal on all fours with pale blue stripes on its back and a long tail curling into a spiral at the top; we see the striped back, the rump and the spiral tail; the head is turned in profile over its shoulder at the right side so one big round red eye and the white face are visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: anything cut off by the left, right or top edge of the image; a creature that is as small as in my image or smaller; a small creature with empty space around it.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Nieuwe prompt (Jordi, 20 dec: kop/rug te klein t.o.v. de front en de lijn; echte Gen 3-ruggen als maatstaf).
+
+### Rug (oud: grootte)
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 

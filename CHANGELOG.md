@@ -6263,3 +6263,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1386] - Details Cosmic-moves bevestigd
 - Docking onder Heal Block, Event Horizon met Magic Guard/Ghost en contact van Shooting Star en Orbit blijven zoals gebouwd (Jordi: "Die keuzes zijn goed zo"); vastgelegd in `COSMIC.md`.
+
+### [v.0.0.1387] - Ruggen: kopgrootte, 13 soorten opnieuw in de werkbank
+- Jordi: "het gaat dan ook om grootte van het hoofd", "vergelijk dat met sprites die niet door ons gemaakt zijn". Vel front | rug van onze lijnen (`rug_af/gevecht/kop_ons.png`) en echte gen 3-lijnen (`kop_echt_gen3.png`). In Gen 3 is de rug een vergroting van de front; zoom (√ oppervlak rug/front) echte lijnen: eerste vorm 1,05–1,51, laatste vorm meestal 0,90–1,14.
+- "Alle te kleine opnieuw", "de te grote ook": 13 nieuwe rugprompts met een vaste kopgrootte t.o.v. de front en een Gen 3-kader (`pakketten/nieuwe_zoom.py`; oude prompt blijft als "Rug (oud: grootte)"). Groter: Palpaca (1,4×), Cholucha (1,3×), Coathief (1,25×), Moonkey (1,6×), Sunperor, Blasphlamous, Pyrowyrm, Singulord (1,2×), Hexpress (1,3×), Supernyx (1,15×). Kleiner: Cuyby (1,4×), Stellet en Pitaling (1,35×).
+- Werkbank bijgewerkt; de zes batch 01-/proefseriesoorten uit `GOEDGEKEURD` in `maak_data.py`, status van de andere zeven weer open. Live prompts van een andere sessie (Buzzquito, Gnometrotter Rock/Grass, Sputnot, Orbiwatch, Cosmodome) ongewijzigd gelaten.
+- De B-varianten (Cholucha, Coathief, Moonkey opnieuw omgezet) vallen af (Jordi).

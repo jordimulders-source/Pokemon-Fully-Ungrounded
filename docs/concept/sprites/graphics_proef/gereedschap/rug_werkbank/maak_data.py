@@ -17,8 +17,9 @@ for n,p in rows:
 fn={n:os.path.basename(p)[:-4] for n,p in rows}
 d=[]
 # Ruggen die al goedgekeurd zijn gaan uit de werkbank (Jordi, 18 dec)
-GOEDGEKEURD={'Palpaca','Llamauler','Cholucha','Bandolingo','Coathief','Vigiloot','Nocticue','Moonkey',
-  'Zapacha','Sunperor','Gumfish','Hexpress',
+# Palpaca, Cholucha, Coathief, Moonkey, Sunperor, Hexpress weer open (Jordi 20 dec: grootte/kop niet consistent, "alle te kleine opnieuw")
+GOEDGEKEURD={'Llamauler','Bandolingo','Vigiloot','Nocticue',
+  'Zapacha','Gumfish',
   'Grimer (regional)','Muk (regional)'}  # Grimer/Muk (regional): rug al in de ROM (graphics/pokemon/grimer|muk/hoenn/back.png, Jordi 20 dec); eerder af: viscacha/rug/af, graphics_proef/kandidaat (v0.0.946–950)
 for b in sorted(glob.glob(S+'graphics_proef/pakketten/batch_*')):
     if not glob.glob(b+'/PROMPTS.md'): continue

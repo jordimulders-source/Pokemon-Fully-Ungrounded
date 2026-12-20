@@ -9,17 +9,17 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 #if P_FU_SOORTEN
     [SPECIES_PALPACA] = // "Palpaca"
     {
-        .baseHP        = 50, // VOORLOPIG
-        .baseAttack    = 65, // VOORLOPIG
-        .baseDefense   = 45, // VOORLOPIG
-        .baseSpeed     = 50, // VOORLOPIG
-        .baseSpAttack  = 40, // VOORLOPIG
-        .baseSpDefense = 45, // VOORLOPIG
+        .baseHP        = 60,
+        .baseAttack    = 70,
+        .baseDefense   = 58,
+        .baseSpeed     = 45,
+        .baseSpAttack  = 25,
+        .baseSpDefense = 52,
         .types = MON_TYPES(TYPE_FIGHTING),
         .catchRate = 45,
         .expYield = 62,
         .evYield_Attack = 1,
-        .genderRatio = PERCENT_FEMALE(12.5), // VOORLOPIG
+        .genderRatio = PERCENT_FEMALE(87.5),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
@@ -69,17 +69,17 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_LLAMAULER] = // "Llamauler"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 80,
+        .baseAttack    = 95,
+        .baseDefense   = 75,
+        .baseSpeed     = 55,
+        .baseSpAttack  = 30,
+        .baseSpDefense = 70,
         .types = MON_TYPES(TYPE_FIGHTING),
         .catchRate = 45, // VOORLOPIG
         .expYield = 100, // VOORLOPIG
         .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(12.5), // VOORLOPIG
+        .genderRatio = PERCENT_FEMALE(87.5),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
@@ -89,12 +89,14 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .speciesName = _("Llamauler"),
         .cryId = CRY_LLAMAULER,
         .natDexNum = NATIONAL_DEX_LLAMAULER,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Grappler"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Stoic and gentle, Llamauler harm no one\n"
+            "unless provoked. If annoyed, they spit as\n"
+            "a warning. Those who keep their distance\n"
+            "are spared a takedown."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -127,17 +129,17 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_CHOLUCHA] = // "Cholucha"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 100,
+        .baseAttack    = 125,
+        .baseDefense   = 95,
+        .baseSpeed     = 80,
+        .baseSpAttack  = 35,
+        .baseSpDefense = 90,
         .types = MON_TYPES(TYPE_FIGHTING),
         .catchRate = 45, // VOORLOPIG
         .expYield = 100, // VOORLOPIG
         .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(12.5), // VOORLOPIG
+        .genderRatio = PERCENT_FEMALE(87.5),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
@@ -147,12 +149,14 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .speciesName = _("Cholucha"),
         .cryId = CRY_CHOLUCHA,
         .natDexNum = NATIONAL_DEX_CHOLUCHA,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Luchadora"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Cholucha see fighting as an art. Every\n"
+            "leap and dive is performed with flair,\n"
+            "for they are performers as much as they\n"
+            "are wrestlers."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,

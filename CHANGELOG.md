@@ -6046,7 +6046,20 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Besloten: Jab = de oude versie (volgende punch-move dubbele power); nog in de code te bouwen. Ability: één voor de hele lijn, Stamina in beeld. Vastgelegd in `POKEMON.md`.
 - `make -j4` en `make battlesim` bouwen. Vrij: ±15,0 MB.
 
-### [v.0.0.1341] - Lore Nocticue-lijn; voorstellen stats, Pokédex en ability
+### [v.0.0.1341] - Lore Bandolingo-lijn; voorstellen stats, ability en Pokédex
+- Jordi's lore van Bandolingo, Coathief en Vigiloot letterlijk in `docs/concept/POKEMON.md` (Dark: coati-lijn).
+- Voorstel stats (HP/Atk/Def/SpA/SpD/Spe, zelfde totalen als de Palpaca-lijn): Bandolingo 45/60/45/35/40/85 (310), Coathief 65/90/60/40/55/95 (405), Vigiloot 80/120/70/45/85/125 (525). Snelle fysieke Dark-lijn; Vigiloot ligt naast Weavile (70/120/65/45/85/125) met meer HP. Tegenhanger van de trage Palpaca-lijn.
+- Voorstel ability (één voor de hele lijn): A Pickpocket (stelen), B Tough Claws (de klauwen als USP), C een nieuwe die beide combineert (bijv. contactaanval steelt het item als de gebruiker er geen heeft). Bestaand idee in POKEMON.md: ability die een gestolen item aan de partner geeft.
+- Voorstellen Pokédex (keuze open):
+  - Bandolingo A: "Bandolingo scavenge and fiddle with\nanything they find. Their claws help them\nrun, leap, climb and grab, but their\nhabits are rather predictable."
+  - Bandolingo B: "Quick and nimble, Bandolingo know no\nother life than scavenging and stealing.\nTheir claws are made for running,\nleaping, climbing and grabbing alike."
+  - Coathief A: "Everyone thinks Coathief are cute, but\ntheir gangs cause utter chaos, stealing\nfood from people and Pokémon alike."
+  - Coathief B: "Coathief fear nothing. Their gangs pick\nfights with strong Pokémon, and though\nthey often overestimate themselves,\ntheir numbers carry them far."
+  - Vigiloot A: "Rarely seen, Vigiloot steal from the rich\nto give to the poor, people and Pokémon\nalike. Once you spot one, the pack on its\nback is already full."
+  - Vigiloot B: "Calculating and cunning, Vigiloot move\nin the shadows. They look after weak\nPokémon that cannot fend for themselves,\nwhich makes them hugely popular."
+  - Categorieën: Bandolingo "Scavenger"; Coathief "Gang" of "Bandit"; Vigiloot "Vigilante".
+
+### [v.0.0.1342] - Lore Nocticue-lijn; voorstellen stats, Pokédex en ability
 - Jordi's lore van Nocticue, Moonkey en Curiqui letterlijk in `docs/concept/POKEMON.md` (Psychic: nachtaap-lijn).
 - Voorstel stats (HP/Atk/Def/SpA/SpD/Spe; zelfde totalen als de Palpaca-lijn, nadruk op HP en SpD, lage Atk): Nocticue 55/35/45/60/65/50 (310), Moonkey 70/45/60/80/85/65 (405), Curiqui 95/60/80/100/110/80 (525).
 - Voorstellen Pokédex (keuze open):

@@ -1009,6 +1009,7 @@ enum __attribute__((packed)) Move
     MOVE_GRAVITY_ASSIST, // FU
     MOVE_BARYCENTER, // FU
     MOVE_LIFTOFF, // FU
+    MOVE_SHARE_THE_LOOT, // FU: Vigiloot
     MOVES_COUNT_GEN9,
 
     // Add any custom moves here, not further down!

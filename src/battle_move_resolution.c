@@ -4455,6 +4455,95 @@ static enum MoveEndResult MoveEndMoveBlock(struct BattleCalcValues *cv)
                 return MOVEEND_RESULT_RUN_SCRIPT;
             }
             break;
+        case EFFECT_SHARE_THE_LOOT: // FU: Vigiloot; slaat het item weg (zoals Knock Off) en geeft het "aan de armen"
+            if (gBattleMons[battlerDef].item != ITEM_NONE
+             && IsBattlerTurnDamaged(battlerDef, EXCLUDING_SUBSTITUTES)
+             && !(B_KNOCK_OFF_REMOVAL >= GEN_5 && side == B_SIDE_PLAYER && !(gBattleTypeFlags & BATTLE_TYPE_TRAINER))
+             && CanBattlerGetOrLoseItem(battlerDef, cv->battlerAtk, gBattleMons[battlerDef].item)
+             && !NoAliveMonsForEitherParty())
+            {
+                struct Pokemon *party = GetBattlerParty(cv->battlerAtk);
+                u32 i, best = PARTY_SIZE, bestHp = 0, bestMax = 1;
+                enum BattlerId healBattler = MAX_BATTLERS_COUNT, b;
+
+                if (!IsBattlerAlive(cv->battlerAtk) && GetConfig(B_FAINT_MOVE_EFFECT_TIMING) < GEN_CHAMPIONS)
+                    break;
+
+                if (cv->abilities[battlerDef] == ABILITY_STICKY_HOLD)
+                {
+                    gBattlerAbility = battlerDef;
+                    BattleScriptCall(BattleScript_StickyHoldActivatesRet);
+                    return MOVEEND_RESULT_RUN_SCRIPT;
+                }
+
+                gLastUsedItem = gBattleMons[battlerDef].item;
+                gBattleMons[battlerDef].item = ITEM_NONE;
+                if (gBattleMons[battlerDef].ability != ABILITY_GORILLA_TACTICS)
+                    gBattleStruct->choicedMove[battlerDef] = MOVE_NONE;
+                CheckSetUnburden(battlerDef);
+                BtlController_EmitSetMonData(battlerDef, B_COMM_TO_CONTROLLER, REQUEST_HELDITEM_BATTLE, 0, sizeof(gBattleMons[battlerDef].item), &gBattleMons[battlerDef].item);
+                MarkBattlerForControllerExec(battlerDef);
+                gBattleStruct->itemLost[GetBattlerTrainer(battlerDef)][gBattlerPartyIndexes[battlerDef]].stolen = TRUE;
+
+                // Zwakste uit het team (laagste HP-verhouding, niet flauwgevallen, niet vol), ook op de bank
+                for (i = 0; i < PARTY_SIZE; i++)
+                {
+                    u32 hp, maxHp;
+                    if (!GetMonData(&party[i], MON_DATA_SPECIES) || GetMonData(&party[i], MON_DATA_IS_EGG))
+                        continue;
+                    hp = GetMonData(&party[i], MON_DATA_HP);
+                    maxHp = GetMonData(&party[i], MON_DATA_MAX_HP);
+                    for (b = 0; b < gBattlersCount; b++)
+                    {
+                        if (IsBattlerAlly(b, cv->battlerAtk) && gBattlerPartyIndexes[b] == i && IsBattlerAlive(b))
+                        {
+                            hp = gBattleMons[b].hp;
+                            maxHp = GetNonDynamaxMaxHP(b);
+                            break;
+                        }
+                    }
+                    if (hp == 0 || hp >= maxHp)
+                        continue;
+                    if (best == PARTY_SIZE || hp * bestMax < bestHp * maxHp)
+                    {
+                        best = i;
+                        bestHp = hp;
+                        bestMax = maxHp;
+                    }
+                }
+
+                if (best == PARTY_SIZE)
+                {
+                    BattleScriptCall(BattleScript_KnockedOff);
+                    return MOVEEND_RESULT_RUN_SCRIPT;
+                }
+
+                for (b = 0; b < gBattlersCount; b++)
+                {
+                    if (IsBattlerAlly(b, cv->battlerAtk) && gBattlerPartyIndexes[b] == best && IsBattlerAlive(b))
+                    {
+                        healBattler = b;
+                        break;
+                    }
+                }
+
+                PREPARE_MON_NICK_WITH_PREFIX_BUFFER(gBattleTextBuff1, cv->battlerAtk, best);
+                if (healBattler != MAX_BATTLERS_COUNT)
+                {
+                    gBattleScripting.battler = healBattler;
+                    SetHealAmount(healBattler, GetNonDynamaxMaxHP(healBattler) / 4);
+                    BattleScriptCall(BattleScript_ShareTheLootActive);
+                }
+                else
+                {
+                    u32 heal = max(1, bestMax / 4);
+                    u32 newHp = min(bestMax, bestHp + heal);
+                    SetMonData(&party[best], MON_DATA_HP, &newHp);
+                    BattleScriptCall(BattleScript_ShareTheLootBench);
+                }
+                return MOVEEND_RESULT_RUN_SCRIPT;
+            }
+            break;
         case EFFECT_SECRET_POWER:
             if (IsBattlerTurnDamaged(battlerDef, EXCLUDING_SUBSTITUTES) && IsBattlerAlive(cv->battlerAtk))
             {

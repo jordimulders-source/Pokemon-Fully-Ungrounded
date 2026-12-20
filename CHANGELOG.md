@@ -6122,6 +6122,48 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Concept learnset en drie voorstellen voor de signature van Curiqui (Herbal Gift, Vine Swing, Wild Growth) in `docs/concept/POKEMON.md`; nog niets gekozen.
 - Opgemerkt: Triage geeft in deze code alleen moves met `healingMove` +3 prioriteit (Heal Pulse wel; Absorb, Giga Drain, Pollen Puff niet).
 
-### [v.0.0.1338] - Zes fysieke Cosmic-moves in de code
+### [v.0.0.1355] - Nocticue-lijn: Herbal Gift gekozen, learnset ronde 2
+- Signature Curiqui: Herbal Gift (Jordi: "Herbal Gift akkoor"); Grass, status, doelwit of gebruiker heelt 50% en wordt van zijn status genezen. Nog in de code te bouwen.
+- Ronde 1 afgekeurd (feedback letterlijk in `POKEMON.md`). Ronde 2 in `POKEMON.md`: Nocticue staren en licht helen, Moonkey nacht/maan (Stardust, Dazzling Gleam, Moonblast, Cosmic Power, Recover), Curiqui alleen Grass-moves waarbij planten ontstaan; met drie builds.
+- Les in `docs/lessen/TRAINERS.md`: learnsets vanuit lore en builds.
+
+### [v.0.0.1355] - Share the Loot (signature Vigiloot)
+- Jordi: "Share the Loot prima, maar is dat niet wat dubbelop met Pickpocket?" → nieuwe versie: "Share the Loot zo, met healen van de bank".
+- `MOVE_SHARE_THE_LOOT` / `EFFECT_SHARE_THE_LOOT`: Dark, 80 power, 100%, 15 PP, fysiek, contact. Slaat het item van het doelwit weg (zelfde regels als Knock Off, ook Sticky Hold; zonder de ×1,5); Vigiloot houdt het niet. Daarna herstelt de Pokémon met de laagste HP-verhouding uit het eigen team 1/4 van zijn max. HP, ook als die op de bank zit ("X got a share of the loot!"). Geen item weggeslagen = geen heal; niemand gewond = alleen het wegslaan. Animatie: Knock Off (+ Wish-heal bij een actieve Pokémon).
+- Tests in `test/battle/move_effect/share_the_loot.c` (3/3 geslaagd). Game en battle sim bouwen. Nog niet in de learnset van Vigiloot (learnsets in overleg).
+
+### [v.0.0.1356] - Nocticue-lijn: learnset ronde 3
+- Jordi: "Waarom leert alleen Nocticue psychic? Zorg dat dit consistenter is. Calm Mind, Stored Power goed. Curiqui leert ook opeens moves niet meer die moonkey wel leert. Grassy Terrainn ook erbij, verder niks weg".
+- Ronde 3 in `docs/concept/POKEMON.md`: elke move van een eerdere fase op hetzelfde level in de volgende fase; Moonkey en Curiqui voegen alleen toe. Niets weggehaald.
+- Frenzy Plant eruit (Jordi: "En ik mis nog een echt sterke cosmic move bij Curiqui, ipv frenzy plant, want daar heb je niks aan"); kandidaten Meteor Beam, Gamma Burst, Implosion in `POKEMON.md`.
+
+### [v.0.0.1357] - Nocticue-lijn: Gamma Burst; level 0-moves
+- Curiqui lv 56 Gamma Burst (Jordi: "Gamma Burst erbij").
+- In `docs/lessen/TRAINERS.md`: Jordi: "level 0 moves heel gebruikelijk zijn gweorden in de latere gens, je kan vanuit het menu move relearnen".
+
+### [v.0.0.1358] - Curiqui: level 0-moves (voorstel)
+- Jordi: "Geef Curiqui ook wat level 0 moves". Voorstel in `POKEMON.md`: bij de evolutie Herbal Gift, Magical Leaf, Leech Seed en Ingrain (eerst lv 38, 41 en 48); Grass Knot 44, Grassy Terrain 52 en Gamma Burst 56 blijven.
+
+### [v.0.0.1359] - Bandolingo-lijn: Super Luck
+- Concept learnset (Bandolingo, Coathief, Vigiloot) met drie builds voor Vigiloot in `docs/concept/POKEMON.md`; nog niets in de ROM.
+
+### [v.0.0.1360] - Cuyby-lijn: voorstellen stats, ability en Pokédex
+- Voorstel stats (HP/Atk/Def/SpA/SpD/Spe), tweefasige Normal-lijn: Cuyby 55/30/50/30/45/50 (260; Lechonk 254, Bidoof 250); Cuychu 100/70/115/45/95/45 (470; vergeleken met vanilla Linoone/Furret, fout: in de repo zijn Linoone 485, Furret 465, Oinkologne 489, Bibarel 410, Zigzagoon 285). Cuyby zwak in gevechten; Cuychu traag en stevig door de vacht.
+- Ability (twee slots, zoals bij de Palpaca-lijn; kandidaten uit de repo): Cute Charm ("May infatuate on contact.") bij het schattige uiterlijk; Fluffy ("Halves contact, heat hurts."), Fur Coat ("Halves physical damage.", erg sterk) of Overcoat ("Blocks weather and powder.") bij de vacht van Cuychu; Keen Eye ("Accuracy can't be lowered.") bij de ogen die door de vacht kijken; Run Away ("Enables a sure getaway.") bij gevechten ontlopen.
+- Voorstellen Pokédex (keuze open):
+  - Cuyby A: "Cuyby roam freely through towns, for\nthey are peaceful by nature. Few trainers\nhave the heart to battle one once it\nlooks up at them."
+  - Cuyby B: "Small, sweet and gentle, Cuyby are\nadored wherever they live. Poor fighters,\nthey avoid most battles with their cute\nlooks alone."
+  - Cuychu A: "Its messy coat shields it from attacks\nand harsh weather alike. In dry grass,\nCuychu is easily mistaken for a haystack."
+  - Cuychu B: "Its long fur covers its eyes, yet Cuychu\nsees just fine: its eyes are trained to\npeer through and past the strands."
+  - Categorieën: Cuyby "Guinea Pig" of "Cuddle"; Cuychu "Haystack" of "Shaggy".
+- Open: type Cuychu (Normal of Normal/Grass, POKEMON.md), evolutielevel.
+
+### [v.0.0.1361] - Curiqui: lv 1-moves (voorstel)
+- Jordi: "Of lvl 1 moves bedoel ik, lvl 0 is bij evolutie toch? alleen herbal gift". Bij de evolutie alleen Herbal Gift; Magical Leaf 38, Leech Seed 41, Ingrain 48 terug. Voorstel lv 1: Moonlight, Aromatherapy, Jungle Healing, Lunar Blessing, Helping Hand, Trick.
+
+### [v.0.0.1362] - Bandolingo-lijn: learnset ronde 2
+- Jordi: "allemaal goed, maar het zijn hele korte learnsets". Ronde 2 houdt alles op hetzelfde level en vult aan (Bandolingo 21, Coathief 33, Vigiloot 46 moves) in `docs/concept/POKEMON.md`; nog niet in de ROM.
+
+### [v.0.0.1363] - Zes fysieke Cosmic-moves in de code
 - Jordi koos sterk "Re-Entry is vet, Moonfall ook en Supernova" en midden "Barycenter, Liftoff en Gravity Assist"; Cosmic sterk tegen snelle Pokémon "via de moves" (geen typeregel).
 - Re-entry (120/100, contact, 1/3 terugslag, 10% brandwond, ontdooit, PP 15), Moonfall (100/85, hoge crit, PP 5), Supernova (130/100, contact, eigen Def/Sp. Def −1, PP 5), Gravity Assist (80/100, contact, schade met de Speed van het doelwit (incl. stages) i.p.v. eigen Atk; nieuw `EFFECT_GRAVITY_ASSIST`, PP 10), Barycenter (70/100, contact, ruilt Speed na een treffer; nieuw `MOVE_EFFECT_SPEED_SWAP`, PP 10), Liftoff (75/100, contact, doelwit zweeft 3 beurten zoals Telekinesis; nieuw `MOVE_EFFECT_TELEKINESIS`, PP 15). Tests `cosmic_moves_4.c` (13, allemaal geslaagd). Animaties voorlopig hergebruikt; eigen animaties volgen.

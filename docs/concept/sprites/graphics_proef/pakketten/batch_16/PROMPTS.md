@@ -22,7 +22,7 @@ Body plan (keep it): a stocky humanoid that is a living sculpture of pale blue i
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: anything cut off by the left or right edge of the image; a small creature with lots of empty space around it; boxing gloves; round fists; clothing or a tunic; snow instead of clear ice; a smile; the raised fist at the left side.
+AVOID: anything cut off by the left, right or top edge of the image; a small creature with lots of empty space around it; boxing gloves; round fists; clothing or a tunic; snow instead of clear ice; a smile; the raised fist at the left side.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -99,7 +99,7 @@ Body plan (keep it): a swirling teal whirlpool body shaped like a funnel that is
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: anything cut off by the left or right edge of the image; a small creature with lots of empty space around it; the glowing dots on the back; arms connecting the fists; legs; a face.
+AVOID: anything cut off by the left, right or top edge of the image; a small creature with lots of empty space around it; the glowing dots on the back; arms connecting the fists; legs; a face.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -147,7 +147,7 @@ Placement, measured on my image and mirrored left to right, because we see it fr
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: anything cut off by the left or right edge of the image; bodies floating above the planet in an arc; the two rocks under the planet; the glowing dots on the back; arms, legs or a face; a ring around the big planet.
+AVOID: anything cut off by the left, right or top edge of the image; bodies floating above the planet in an arc; the two rocks under the planet; the glowing dots on the back; arms, legs or a face; a ring around the big planet.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

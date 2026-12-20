@@ -25,7 +25,7 @@ Body plan (keep it): a dark red, blobby creature with a melting, dripping lower 
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: anything cut off by the left or right edge of the image; a small creature with lots of empty space around it; a flower on the head; green leaves; open eyes; legs.
+AVOID: anything cut off by the left, right or top edge of the image; a small creature with lots of empty space around it; a flower on the head; green leaves; open eyes; legs.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -153,7 +153,7 @@ Body plan (keep it): a small round dark blue-grey bird body sitting on a dark gr
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: anything cut off by the left or right edge of the image; a small creature with lots of empty space around it; white fluffy wings; a crest; legs; a smile.
+AVOID: anything cut off by the left, right or top edge of the image; a small creature with lots of empty space around it; white fluffy wings; a crest; legs; a smile.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -200,7 +200,7 @@ Body plan (keep it): a big dark blue storm cloud with glowing light blue lightni
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: anything cut off by the left or right edge of the image; a small creature with lots of empty space around it; white fluffy cotton wings; a long tail; legs; the lightning branches missing.
+AVOID: anything cut off by the left, right or top edge of the image; a small creature with lots of empty space around it; white fluffy cotton wings; a long tail; legs; the lightning branches missing.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -238,7 +238,7 @@ Body plan (keep it): a light blue bird with a pink beak, a small round multicolo
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: anything cut off by the left or right edge of the image; a small creature with lots of empty space around it; a feather crest; plain wings instead of the ruffled skirt; dark colors; a smile.
+AVOID: anything cut off by the left, right or top edge of the image; a small creature with lots of empty space around it; a feather crest; plain wings instead of the ruffled skirt; dark colors; a smile.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

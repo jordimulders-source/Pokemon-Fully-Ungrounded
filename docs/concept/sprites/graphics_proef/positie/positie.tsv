@@ -11,7 +11,7 @@ Curiqui	curiqui	1	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 64)	0
 Cuyby	cuyby	16	MON_COORDS_SIZE(32, 40)	0	MON_COORDS_SIZE(64, 56)	0
 Cuychu	cuychu	9	MON_COORDS_SIZE(56, 48)	0	MON_COORDS_SIZE(56, 48)	0
 Tillegs	tillegs	9	MON_COORDS_SIZE(48, 48)	0	MON_COORDS_SIZE(56, 64)	10
-Harvestilt	harvestilt	0	MON_COORDS_SIZE(64, 56)	0	MON_COORDS_SIZE(64, 56)	0
+Harvestilt	harvestilt	0	MON_COORDS_SIZE(64, 56)	0	MON_COORDS_SIZE(64, 48)	0
 Kiskiddo	kiskiddo	2	MON_COORDS_SIZE(48, 48)	0	MON_COORDS_SIZE(64, 64)	0
 Princadee	princadee	3	MON_COORDS_SIZE(56, 64)	0	MON_COORDS_SIZE(56, 64)	0
 Sunperor	sunperor	1	MON_COORDS_SIZE(48, 64)	0	MON_COORDS_SIZE(48, 48)	0
@@ -20,7 +20,7 @@ Hummlet	hummlet	5	MON_COORDS_SIZE(40, 40)	0	MON_COORDS_SIZE(64, 40)	0
 Soulibri	soulibri	5	MON_COORDS_SIZE(64, 56)	0	MON_COORDS_SIZE(64, 64)	8
 Picapau	picapau	1	MON_COORDS_SIZE(40, 56)	0	MON_COORDS_SIZE(48, 56)	0
 Picaraio	picaraio	1	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 48)	0
-Pupoodle	pupoodle	1	MON_COORDS_SIZE(40, 32)	0	MON_COORDS_SIZE(56, 56)	0
+Pupoodle	pupoodle	1	MON_COORDS_SIZE(40, 32)	0	MON_COORDS_SIZE(56, 48)	0
 Purrpillar	purrpillar	1	MON_COORDS_SIZE(56, 40)	0	MON_COORDS_SIZE(64, 48)	0
 Lanymph	lanymph	2	MON_COORDS_SIZE(64, 48)	0	MON_COORDS_SIZE(64, 64)	8
 Bootoo	bootoo	0	MON_COORDS_SIZE(32, 64)	0	MON_COORDS_SIZE(56, 48)	0
@@ -30,7 +30,7 @@ Cryomet	cryomet	3	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 64)	5
 Chiselcub	chiselcub	1	MON_COORDS_SIZE(56, 48)	0	MON_COORDS_SIZE(64, 64)	0
 Mosaguar	mosaguar	1	MON_COORDS_SIZE(64, 48)	0	MON_COORDS_SIZE(64, 64)	0
 Gumfish	gumfish	9	MON_COORDS_SIZE(56, 32)	0	MON_COORDS_SIZE(48, 32)	0
-Blobble	blobble	2	MON_COORDS_SIZE(64, 48)	0	MON_COORDS_SIZE(64, 56)	0
+Blobble	blobble	2	MON_COORDS_SIZE(64, 48)	0	MON_COORDS_SIZE(64, 48)	0
 Scrapstack	scrapstack	1	MON_COORDS_SIZE(56, 48)	0	MON_COORDS_SIZE(64, 56)	0
 Wagogogon	wagogogon	1	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 64)	0
 Hexpress	hexpress	0	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 48)	0
@@ -49,10 +49,10 @@ Gnomini	gnomini	5	MON_COORDS_SIZE(40, 48)	0	MON_COORDS_SIZE(56, 56)	0
 Gnomad	gnomad	4	MON_COORDS_SIZE(56, 56)	0	MON_COORDS_SIZE(64, 64)	0
 Gnometrotter (Rock)	gnometrotter_rock	4	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 64)	0
 Gnometrotter (Ice)	gnometrotter_ice	4	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 64)	0
-Gnometrotter (Grass)	gnometrotter_grass	4	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 64)	0
-Sputnot	sputnot	9	MON_COORDS_SIZE(48, 48)	0	MON_COORDS_SIZE(64, 64)	10
+Gnometrotter (Grass)	gnometrotter_grass	4	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 56)	0
+Sputnot	sputnot	9	MON_COORDS_SIZE(48, 48)	0	MON_COORDS_SIZE(56, 48)	10
 Orbiwatch	orbiwatch	9	MON_COORDS_SIZE(64, 48)	0	MON_COORDS_SIZE(64, 56)	8
-Cosmodome	cosmodome	8	MON_COORDS_SIZE(64, 48)	0	MON_COORDS_SIZE(64, 64)	8
+Cosmodome	cosmodome	8	MON_COORDS_SIZE(64, 48)	0	MON_COORDS_SIZE(64, 40)	8
 Stellet	stellet	7	MON_COORDS_SIZE(40, 40)	0	MON_COORDS_SIZE(64, 56)	0
 Supernyx	supernyx	1	MON_COORDS_SIZE(56, 48)	0	MON_COORDS_SIZE(64, 48)	0
 Singulord	singulord	1	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 48)	0
@@ -69,7 +69,7 @@ Guaraneye	guaraneye	12	MON_COORDS_SIZE(48, 40)	0	MON_COORDS_SIZE(64, 56)	0
 Guarangle	guarangle	12	MON_COORDS_SIZE(64, 56)	0	MON_COORDS_SIZE(64, 56)	0
 Sloshie	sloshie	11	MON_COORDS_SIZE(32, 48)	0	MON_COORDS_SIZE(48, 56)	0
 Saunowman	saunowman	5	MON_COORDS_SIZE(48, 56)	0	MON_COORDS_SIZE(64, 64)	0
-Yetitowel	yetitowel	3	MON_COORDS_SIZE(64, 56)	0	MON_COORDS_SIZE(64, 64)	0
+Yetitowel	yetitowel	3	MON_COORDS_SIZE(64, 56)	0	MON_COORDS_SIZE(64, 56)	0
 Stinkling	stinkling	0	MON_COORDS_SIZE(40, 48)	0	MON_COORDS_SIZE(64, 64)	0
 Hoatoxin	hoatoxin	0	MON_COORDS_SIZE(56, 64)	0	MON_COORDS_SIZE(64, 64)	0
 Grainglass	grainglass	5	MON_COORDS_SIZE(48, 48)	0	MON_COORDS_SIZE(64, 64)	0
@@ -77,19 +77,19 @@ Brainglass	brainglass	5	MON_COORDS_SIZE(56, 56)	0	MON_COORDS_SIZE(64, 64)	0
 Mainglass	mainglass	1	MON_COORDS_SIZE(48, 64)	0	MON_COORDS_SIZE(56, 64)	0
 Pecklith	pecklith	1	MON_COORDS_SIZE(48, 48)	0	MON_COORDS_SIZE(56, 56)	0
 Terroraxe	terroraxe	1	MON_COORDS_SIZE(64, 40)	0	MON_COORDS_SIZE(64, 48)	0
-Glyptot	glyptot	5	MON_COORDS_SIZE(56, 32)	0	MON_COORDS_SIZE(64, 40)	0
+Glyptot	glyptot	5	MON_COORDS_SIZE(56, 32)	0	MON_COORDS_SIZE(64, 32)	0
 Glyptitan	glyptitan	1	MON_COORDS_SIZE(64, 56)	0	MON_COORDS_SIZE(64, 64)	0
 Hitmongroove (Hitmontop)	hitmongroove	1	MON_COORDS_SIZE(56, 64)	0	MON_COORDS_SIZE(56, 64)	0
 Krassault (Octillery)	krassault	1	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 64)	0
-Shuppetto (Banette)	shuppetto	2	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 48)	6
-Skinguin (Delibird)	skinguin	0	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 64)	0
+Shuppetto (Banette)	shuppetto	2	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 56)	6
+Skinguin (Delibird)	skinguin	0	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 56)	0
 Dundragoon (Dunsparce)	dundragoon	2	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 48)	4
 Alphyena (Mightyena)	alphyena	1	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(56, 48)	0
-Bibuilder (Bibarel)	bibuilder	0	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 48)	0
+Bibuilder (Bibarel)	bibuilder	0	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 64)	0
 Sunova (Sunflora)	sunova	4	MON_COORDS_SIZE(56, 64)	0	MON_COORDS_SIZE(64, 64)	0
 Krickestro (Kricketune)	krickestro	0	MON_COORDS_SIZE(56, 64)	0	MON_COORDS_SIZE(64, 64)	0
-Solclipse (Solrock)	solclipse	1	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 64)	4
-Lunacrim (Lunatone)	lunacrim	3	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 40)	7
+Solclipse (Solrock)	solclipse	1	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 48)	4
+Lunacrim (Lunatone)	lunacrim	3	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 48)	7
 Volugo (Emolga)	volugo	0	MON_COORDS_SIZE(56, 64)	0	MON_COORDS_SIZE(64, 64)	4
 Batango (Emolga)	batango	0	MON_COORDS_SIZE(32, 64)	0	MON_COORDS_SIZE(40, 64)	4
 Ledinaut (Ledian)	ledinaut	0	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 64)	4
@@ -98,10 +98,10 @@ Salticonda	salticonda	1	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 64)	0
 Abra (regional)	abra_regional	0	MON_COORDS_SIZE(48, 56)	0	MON_COORDS_SIZE(56, 56)	0
 Kadabra (regional)	kadabra_regional	1	MON_COORDS_SIZE(64, 56)	0	MON_COORDS_SIZE(64, 56)	0
 Alakazam (regional)	alakazam_regional	0	MON_COORDS_SIZE(56, 64)	0	MON_COORDS_SIZE(64, 64)	0
-Dustly	dustly	14	MON_COORDS_SIZE(48, 48)	0	MON_COORDS_SIZE(64, 48)	13
+Dustly	dustly	14	MON_COORDS_SIZE(48, 48)	0	MON_COORDS_SIZE(56, 48)	13
 Hauntflare	hauntflare	1	MON_COORDS_SIZE(64, 56)	0	MON_COORDS_SIZE(64, 56)	8
 Gengas	gengas	0	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 64)	0
-Rufflet (regional)	rufflet_regional	0	MON_COORDS_SIZE(40, 48)	0	MON_COORDS_SIZE(56, 64)	0
+Rufflet (regional)	rufflet_regional	0	MON_COORDS_SIZE(40, 48)	0	MON_COORDS_SIZE(56, 48)	0
 Harpiary	harpiary	0	MON_COORDS_SIZE(40, 64)	0	MON_COORDS_SIZE(56, 64)	0
 Oddish (regional)	oddish_regional	15	MON_COORDS_SIZE(40, 40)	0	MON_COORDS_SIZE(48, 48)	0
 Gloom (regional)	gloom_regional	11	MON_COORDS_SIZE(48, 48)	0	MON_COORDS_SIZE(64, 64)	0
@@ -109,8 +109,8 @@ Vileplume (regional)	vileplume_regional	1	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_S
 Baltoy (regional)	baltoy_regional	4	MON_COORDS_SIZE(40, 40)	0	MON_COORDS_SIZE(64, 48)	4
 Claydol (regional)	claydol_regional	0	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 64)	4
 Swablu (regional)	swablu_regional	14	MON_COORDS_SIZE(40, 40)	0	MON_COORDS_SIZE(64, 56)	12
-Altaria (regional)	altaria_regional	1	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 64)	6
-Oricorio (cumbia)	oricorio_cumbia	3	MON_COORDS_SIZE(56, 64)	0	MON_COORDS_SIZE(64, 64)	0
+Altaria (regional)	altaria_regional	1	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 56)	6
+Oricorio (cumbia)	oricorio_cumbia	3	MON_COORDS_SIZE(56, 64)	0	MON_COORDS_SIZE(64, 56)	0
 Oricorio (tango)	oricorio_tango	2	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 64)	0
 Oricorio (samba)	oricorio_samba	2	MON_COORDS_SIZE(56, 64)	0	MON_COORDS_SIZE(64, 64)	0
 Pincurchin (regional)	pincurchin_regional	1	MON_COORDS_SIZE(64, 56)	0	MON_COORDS_SIZE(64, 64)	0
@@ -127,12 +127,12 @@ Poliwhirl (regional)	poliwhirl_regional	5	MON_COORDS_SIZE(56, 48)	0	MON_COORDS_S
 Poliwrath (regional)	poliwrath_regional	2	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 56)	0
 Grimer (regional)	grimer_regional	9	MON_COORDS_SIZE(48, 56)	-	-	0
 Muk (regional)	muk_regional	7	MON_COORDS_SIZE(64, 56)	-	-	0
-Hitmonlee (regional)	hitmonlee_regional	0	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 64)	0
+Hitmonlee (regional)	hitmonlee_regional	0	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 56)	0
 Hitmonchan (regional)	hitmonchan_regional	0	MON_COORDS_SIZE(40, 64)	0	MON_COORDS_SIZE(64, 64)	0
 DJ Rotom	dj_rotom	5	MON_COORDS_SIZE(64, 56)	0	MON_COORDS_SIZE(64, 56)	0
 Regiaqua	regiaqua	2	MON_COORDS_SIZE(64, 56)	0	MON_COORDS_SIZE(64, 56)	0
 Regicosmo	regicosmo	2	MON_COORDS_SIZE(64, 48)	0	MON_COORDS_SIZE(64, 40)	6
 Kunturay	kunturay	0	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 64)	4
 Pumakay	pumakay	1	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 64)	0
-Yakuray	yakuray	0	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 64)	0
+Yakuray	yakuray	0	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 56)	0
 Mamallpa	mamallpa	1	MON_COORDS_SIZE(64, 56)	0	MON_COORDS_SIZE(64, 56)	0

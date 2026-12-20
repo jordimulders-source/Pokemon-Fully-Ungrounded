@@ -25,7 +25,7 @@ Body plan (keep it): a big bird with a rusty-brown back and wings dotted with sm
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: anything cut off by the left or right edge of the image; a small creature with lots of empty space around it; the cord tail as a closed ring or oval; a cord that is not attached to the body; the thin cord tail turned into a normal feather tail or a thick rope; the lightning bolt missing; the antennae missing; thick or coloured antennae; antennae standing straight up; a crest, tuft or spike of feathers on the head; the white wing spots missing; a smile or open beak.
+AVOID: anything cut off by the left, right or top edge of the image; a small creature with lots of empty space around it; the cord tail as a closed ring or oval; a cord that is not attached to the body; the thin cord tail turned into a normal feather tail or a thick rope; the lightning bolt missing; the antennae missing; thick or coloured antennae; antennae standing straight up; a crest, tuft or spike of feathers on the head; the white wing spots missing; a smile or open beak.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -72,7 +72,7 @@ Body plan (keep it): a small cream-white fluffy caterpillar lying low, with a fa
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: anything cut off by the left or right edge of the image; a small creature with lots of empty space around it; rabbit ears or any long ears; a pink or grey inner side on the feelers; spikes or hairs standing up on the back; long straight antennae; feelers curling down or forward into hooks or ram horns; legs along the whole body; an open mouth.
+AVOID: anything cut off by the left, right or top edge of the image; a small creature with lots of empty space around it; rabbit ears or any long ears; a pink or grey inner side on the feelers; spikes or hairs standing up on the back; long straight antennae; feelers curling down or forward into hooks or ram horns; legs along the whole body; an open mouth.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

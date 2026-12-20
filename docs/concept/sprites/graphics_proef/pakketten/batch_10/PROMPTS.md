@@ -55,7 +55,7 @@ Body plan (keep it): a huge puppet head split down the middle into a grey half a
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: anything cut off by the left or right edge of the image; a small creature with lots of empty space around it; a face on the back; a body, arms or legs under the head; a zipper mouth; a round head without the cap tip; the cap tip bending to the right; the dangling puppets missing.
+AVOID: anything cut off by the left, right or top edge of the image; a small creature with lots of empty space around it; a face on the back; a body, arms or legs under the head; a zipper mouth; a round head without the cap tip; the cap tip bending to the right; the dangling puppets missing.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -102,7 +102,7 @@ Body plan (keep it): a red and white penguin-like bird leaning far forward as if
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: anything cut off by the left or right edge of the image; a small creature with lots of empty space around it; a separate hat worn on the head; a sack; standing upright; spread wings; normal penguin feet.
+AVOID: anything cut off by the left, right or top edge of the image; a small creature with lots of empty space around it; a separate hat worn on the head; a sack; standing upright; spread wings; normal penguin feet.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -173,6 +173,23 @@ Resultaat:
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body (framed like Dragonite's back sprite in Ruby/Sapphire/Emerald).
+
+Body plan (keep it): a hunched grey hyena with dark spots all over, a thick dark navy-black mane running from the head along the neck and back, dark lower legs, rounded ears and a dark tail; we see its spotted grey back, the dark mane along the back, the rump and the tail; the head is turned in profile over its shoulder at the right side so one rounded ear, one orange-red eye and the open snarling jaws are visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: anything cut off by the left, right or top edge of the image; a small creature with lots of empty space around it; a wolf with pointed ears; stripes instead of spots; a bushy grey tail; a closed mouth.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Nieuwe prompt (Jordi, 20 dec: bovenkant afgeknipt in het Gemini-beeld, "moeten ook terug naar de werkbank").
+
+### Rug (oud: links/rechts afgekapt)
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
 Body plan (keep it): a hunched grey hyena with dark spots all over, a thick dark navy-black mane running from the head along the neck and back, dark lower legs, rounded ears and a dark tail; we see its spotted grey back, the dark mane along the back, the rump and the tail; the head is turned in profile over its shoulder at the right side so one rounded ear, one orange-red eye and the open snarling jaws are visible.
@@ -209,7 +226,7 @@ Body plan (keep it): a stocky, buff brown beaver standing on two legs with a cre
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: anything cut off by the left or right edge of the image; a small creature with lots of empty space around it; a separate helmet or clothing; a flat paddle tail; a wooden log instead of the pencil; the pencil tip pointing to the left; a smile.
+AVOID: anything cut off by the left, right or top edge of the image; a small creature with lots of empty space around it; a separate helmet or clothing; a flat paddle tail; a wooden log instead of the pencil; the pencil tip pointing to the left; a smile.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

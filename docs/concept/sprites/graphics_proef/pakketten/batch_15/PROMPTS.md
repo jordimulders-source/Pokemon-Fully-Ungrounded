@@ -235,7 +235,7 @@ Body plan (keep it): POSE: do NOT keep the overhead kick of my image; like the o
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: anything cut off by the left or right edge of the image; a small creature with lots of empty space around it; a football; an overhead kick or a leg raised high; spring-coiled legs on the outside; a mouth or a smile.
+AVOID: anything cut off by the left, right or top edge of the image; a small creature with lots of empty space around it; a football; an overhead kick or a leg raised high; spring-coiled legs on the outside; a mouth or a smile.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

@@ -139,7 +139,7 @@ Body plan (keep it): a huge furry white yeti with pale blue shading, sitting rel
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: anything cut off by the left or right edge of the image; a small creature with lots of empty space around it; standing up; the bucket worn loose like a hat; the stones held in its hands; an angry face or teeth; horns.
+AVOID: anything cut off by the left, right or top edge of the image; a small creature with lots of empty space around it; standing up; the bucket worn loose like a hat; the stones held in its hands; an angry face or teeth; horns.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

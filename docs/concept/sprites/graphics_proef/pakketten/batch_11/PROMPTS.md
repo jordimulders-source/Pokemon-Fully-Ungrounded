@@ -25,7 +25,7 @@ Body plan (keep it): a dark grey-blue round stone disc with a thin glowing pale 
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: anything cut off by the left or right edge of the image; a small creature with lots of empty space around it; a face or the orange patch on the back; flames; a smooth sun without spikes; arms or legs.
+AVOID: anything cut off by the left, right or top edge of the image; a small creature with lots of empty space around it; a face or the orange patch on the back; flames; a smooth sun without spikes; arms or legs.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -63,7 +63,7 @@ Body plan (keep it): a round, cracked reddish-brown rock with a long pointed con
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: anything cut off by the left or right edge of the image; a small creature with lots of empty space around it; a crescent moon shape; an eye or a face on the back; a mouth; a smooth sphere without cracks.
+AVOID: anything cut off by the left, right or top edge of the image; a small creature with lots of empty space around it; a crescent moon shape; an eye or a face on the back; a mouth; a smooth sphere without cracks.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -167,6 +167,23 @@ Resultaat:
 ## Ledian-evolutie (Ledian): bijlage `ledian_evo_front_8x.png`
 
 ### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body (framed like Dragonite's back sprite in Ruby/Sapphire/Emerald).
+
+Body plan (keep it): a red robot-superhero insect flying with one arm stretched forward, with a star-shaped red head with black dots and two long thin black antennae that rise from the top of the head and each end in a small yellow tip, a red body with black spots, four white round fists, one red swept-back wing on its back like the wing of a space plane, and yellow tips on its feet; we see the red back with black spots, the two thin antennae with their yellow tips, the swept-back wing, the four white fists and the yellow-tipped feet; the head is turned in profile over its shoulder at the right side so one big dark eye and the points of the star-shaped head are visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: anything cut off by the left, right or top edge of the image; a small creature with lots of empty space around it; two arms instead of four; ladybug shell wings; a round head instead of the star shape; a smile.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Nieuwe prompt (Jordi, 20 dec: bovenkant afgeknipt in het Gemini-beeld, "moeten ook terug naar de werkbank").
+
+### Rug (oud: links/rechts afgekapt)
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 

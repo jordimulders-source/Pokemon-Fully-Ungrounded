@@ -6141,5 +6141,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Curiqui lv 56 Gamma Burst (Jordi: "Gamma Burst erbij").
 - In `docs/lessen/TRAINERS.md`: Jordi: "level 0 moves heel gebruikelijk zijn gweorden in de latere gens, je kan vanuit het menu move relearnen".
 
-### [v.0.0.1358] - Bandolingo-lijn: learnset ronde 1
+### [v.0.0.1358] - Curiqui: level 0-moves (voorstel)
+- Jordi: "Geef Curiqui ook wat level 0 moves". Voorstel in `POKEMON.md`: bij de evolutie Herbal Gift, Magical Leaf, Leech Seed en Ingrain (eerst lv 38, 41 en 48); Grass Knot 44, Grassy Terrain 52 en Gamma Burst 56 blijven.
+
+### [v.0.0.1359] - Bandolingo-lijn: Super Luck
 - Concept learnset (Bandolingo, Coathief, Vigiloot) met drie builds voor Vigiloot in `docs/concept/POKEMON.md`; nog niets in de ROM.

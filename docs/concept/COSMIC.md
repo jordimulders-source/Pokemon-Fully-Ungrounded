@@ -93,3 +93,8 @@ Matchups en het besluit om het type te maken staan in `CONCEPT.md` (Nieuw type: 
   - Crimson Moon (Lunacrim): special 90/100, de gebruiker heelt de helft van de toegebrachte schade, ×1,5 's nachts. (Blood Moon bestaat al: Ursaluna.)
   - Hero Dive (Ledinaut): fysiek 100/100, gaat altijd als eerste als het doelwit onder 1/3 HP zit. Type Cosmic (Jordi, 20 dec: "hero dive cosmic, de animatie mag veel vetter").
 - Wormhole: Jordi koos variant B (sterrentunnel, "2e is vetter"); Event Horizon r2 "ook goed".
+- **Fysieke Cosmic-moves (Jordi, 20 dec):** gat aan de fysieke kant (na Orbit 50 alleen Meteor Mash). Sterk gekozen: "Re-Entry is vet, Moonfall ook en Supernova":
+  - Re-entry: fysiek 120/100, contact, 1/3 terugslag, 10% brandwond (gloeiend door de dampkring; vgl. Flare Blitz).
+  - Moonfall: fysiek 100/85, geen contact, hoge crit-kans (maanbrok valt op het doelwit; vgl. Stone Edge).
+  - Supernova: fysiek 130/100, contact, daarna Def −1 en Sp. Def −1 van de gebruiker (vgl. Close Combat).
+  - Midden: eerste voorstellen (Moon Kick, Nova Punch, Comet Tail, Crater Slam, Rocket Tackle) afgewezen: "allemaal een beetje afgezaagd, we hebben comet punch al, mag iets creatiever".

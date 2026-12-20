@@ -6038,7 +6038,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
   - Cholucha B: "Though proud, CHOLUCHA are never hostile.\nRespected by every LLAMAULER, they are\nformidable when they must defend\nthemselves."
   - Categorieën (vrij in de repo): Llamauler "Grappler" of "Takedown"; Cholucha "Luchadora", "Showboat" of "Wrestling" (al van Hawlucha; dubbel mag).
 
-### [v.0.0.1339] - Palpaca-lijn: stats, geslacht en Pokédex in de ROM
+### [v.0.0.1339] - 19 nieuwe ruggen goedgekeurd
+- Jordi over de 19 nieuwe ruggen en de drie knippen in het gevecht (`rug_af/gevecht/nieuw_gevecht.png`, `knip_gekozen.png`): "Alles goed".
+
+### [v.0.0.1340] - Palpaca-lijn: stats, geslacht en Pokédex in de ROM
 - In `fu_data.json` en de ROM (generator opnieuw gedraaid): stats Palpaca 60/70/58/25/52/45, Llamauler 80/95/75/30/70/55, Cholucha 100/125/95/35/90/80; geslacht van de hele lijn 87,5% vrouwelijk (Jordi: "we doen het wel omdraaien"); Llamauler entry B + categorie Grappler, Cholucha entry A + categorie Luchadora.
 - Besloten: Jab = de oude versie (volgende punch-move dubbele power); nog in de code te bouwen. Ability: één voor de hele lijn, Stamina in beeld. Vastgelegd in `POKEMON.md`.
 - `make -j4` en `make battlesim` bouwen. Vrij: ±15,0 MB.

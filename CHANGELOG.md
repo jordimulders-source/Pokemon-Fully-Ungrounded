@@ -5889,3 +5889,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1309] - Shiny's gekozen, voetafdrukken vergeleken
 - Shiny's: Jordi koos "bandolingo lijn en gnomini B, de rest A"; alle 137 gekozen paletten in `graphics_proef/shiny/af/` (Bootoo's ROM-sprite heeft de indexsplitsing nodig).
 - Voetafdrukken: vergelijkingsvel met 40 bestaande Gen 1–3-afdrukken (`graphics_proef/voetafdruk/vergelijk.png`).
+
+### [v.0.0.1310] - Voetafdrukken voor alle soorten
+- Jordi: "maak maar footprints voor iederen". Alle 137 afdrukken gemaakt (`graphics_proef/voetafdruk/af/`), in Gen 3-stijl met handgetekende sjablonen per vorm en maat; soorten zonder poten krijgen, zoals in Gen 3, geen afdruk. Overzicht `vel.png`, vergelijking met bestaande afdrukken `vergelijk.png`. Nog niet in de ROM.

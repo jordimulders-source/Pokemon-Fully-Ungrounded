@@ -30,8 +30,8 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .cryId = CRY_PALPACA,
         .natDexNum = NATIONAL_DEX_PALPACA,
         .categoryName = _("Sparring"),
-        .height = 7, // VOORLOPIG
-        .weight = 185, // VOORLOPIG
+        .height = 7,
+        .weight = 185,
         .description = COMPOUND_STRING(
             "Disciplined and good-natured, Palpaca love\n"
             "to box with one another. The fastest and\n"
@@ -77,31 +77,31 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .baseSpAttack  = 30,
         .baseSpDefense = 70,
         .types = MON_TYPES(TYPE_FIGHTING),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
+        .catchRate = 45,
+        .expYield = 142,
+        .evYield_Attack = 2,
         .genderRatio = PERCENT_FEMALE(87.5),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
         .abilities = { ABILITY_STAMINA, ABILITY_ROCK_HEAD, ABILITY_NONE },
-        .bodyColor = BODY_COLOR_GRAY,
+        .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Llamauler"),
         .cryId = CRY_LLAMAULER,
         .natDexNum = NATIONAL_DEX_LLAMAULER,
         .categoryName = _("Grappler"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 17,
+        .weight = 1150,
         .description = COMPOUND_STRING(
             "Stoic and gentle, Llamauler harm no one\n"
             "unless provoked. If annoyed, they spit as\n"
             "a warning. Those who keep their distance\n"
             "are spared a takedown."),
-        .pokemonScale = 256,
+        .pokemonScale = 259,
         .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .trainerScale = 290,
+        .trainerOffset = 1,
         .frontPic = gMonFrontPic_Llamauler,
         .frontPicSize = MON_COORDS_SIZE(48, 64),
         .frontPicYOffset = 0,
@@ -138,31 +138,31 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .baseSpAttack  = 35,
         .baseSpDefense = 90,
         .types = MON_TYPES(TYPE_FIGHTING),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
+        .catchRate = 45,
+        .expYield = 265,
+        .evYield_Attack = 3,
         .genderRatio = PERCENT_FEMALE(87.5),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
         .abilities = { ABILITY_STAMINA, ABILITY_ROCK_HEAD, ABILITY_NONE },
-        .bodyColor = BODY_COLOR_GRAY,
+        .bodyColor = BODY_COLOR_WHITE,
         .speciesName = _("Cholucha"),
         .cryId = CRY_CHOLUCHA,
         .natDexNum = NATIONAL_DEX_CHOLUCHA,
         .categoryName = _("Luchadora"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 19,
+        .weight = 1400,
         .description = COMPOUND_STRING(
             "Cholucha see fighting as an art. Every\n"
             "leap and dive is performed with flair,\n"
             "for they are performers as much as they\n"
             "are wrestlers."),
         .pokemonScale = 256,
-        .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .pokemonOffset = 1,
+        .trainerScale = 326,
+        .trainerOffset = 4,
         .frontPic = gMonFrontPic_Cholucha,
         .frontPicSize = MON_COORDS_SIZE(40, 64),
         .frontPicYOffset = 0,

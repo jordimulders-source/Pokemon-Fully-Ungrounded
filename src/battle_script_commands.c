@@ -11920,6 +11920,21 @@ void BS_SetTotality(void)
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
+// FU: Jab (Palpaca-lijn). Alleen een rake Jab zet de combo: 2 = net gezet; aan het eind van deze move wordt
+// het 1 (geldt voor de volgende move). Mis, Protect of immuun: naar failInstr.
+void BS_FuTrySetJabCombo(void)
+{
+    NATIVE_ARGS(const u8 *failInstr);
+
+    if (gBattleStruct->moveResultFlags[gBattlerTarget] & MOVE_RESULT_NO_EFFECT)
+    {
+        gBattlescriptCurrInstr = cmd->failInstr;
+        return;
+    }
+    gBattleMons[gBattlerAttacker].volatiles.jabCombo = 2;
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
 void BS_TryThirdType(void)
 {
     NATIVE_ARGS(const u8 *failInstr);

@@ -646,6 +646,7 @@ void AnimTask_FuHeroSpaceSlide(u8 taskId)
 #define tCometId  data[9]
 #define tSubprio  data[10]
 #define tDuration data[11]
+#define tShow     data[12]
 
 // Lichtspoor achter de gebruiker: een lichtbol, en om de frame een sterretje ernaast.
 static void FuHeroSpawnTrail(struct Sprite *mon, u8 big, u8 spread)
@@ -708,7 +709,7 @@ static void AnimTask_FuHeroDiveRise_Step(u8 taskId)
 
 // Duik: van schuin boven buiten beeld recht op het doelwit, kop vooruit, gehuld in een komeet met lichtspoor.
 // Eindigt met de gebruiker op het doelwit (x2/y2 en draaiing blijven staan voor de terugkeer).
-// arg0: duur van de duik
+// arg0: duur van de duik, arg1: 1 = Showstopper (geen komeet, alleen sterretjes als spoor: de gebruiker blijft zichtbaar)
 static void AnimTask_FuHeroDiveDive_Step(u8 taskId);
 
 void AnimTask_FuHeroDiveDive(u8 taskId)
@@ -753,7 +754,11 @@ void AnimTask_FuHeroDiveDive(u8 taskId)
     SetSpriteRotScale(task->tSpriteId, task->tScale, task->tScale, task->tRot);
     // komeet: meteor.png vliegt ongespiegeld naar rechtsboven (kop rechtsboven); verticaal gespiegeld zit de kop
     // op de gebruiker en wijst de staart terug naar waar hij vandaan komt
-    task->tCometId = FuD_CreateAnimSprite(&sFuHeroCometSpriteTemplate, 0, 0, mon->subpriority + 1);
+    task->tShow = (gBattleAnimArgs[1] == 1);
+    if (task->tShow)
+        task->tCometId = MAX_SPRITES;
+    else
+        task->tCometId = FuD_CreateAnimSprite(&sFuHeroCometSpriteTemplate, 0, 0, mon->subpriority + 1);
     if (task->tCometId != MAX_SPRITES)
     {
         struct Sprite *comet = &gSprites[task->tCometId];
@@ -782,7 +787,11 @@ static void AnimTask_FuHeroDiveDive_Step(u8 taskId)
         f = 256;
     mon->x2 = task->tStartX + ((task->tEndX - task->tStartX) * f) / 256;
     mon->y2 = task->tStartY + ((task->tEndY - task->tStartY) * f) / 256;
-    FuHeroSpawnTrail(mon, t & 1, 18);
+    if (!task->tShow)
+        FuHeroSpawnTrail(mon, t & 1, 18);
+    else if (t & 1)
+        FuD_CreateAnimSprite(&sFuHeroTrailSpriteTemplate, mon->x + mon->x2 + (Random() % 25) - 12,
+                             mon->y + mon->y2 + (Random() % 25) - 12, mon->subpriority + 1);
 
     if (t >= n)
     {
@@ -910,3 +919,4 @@ static void AnimTask_FuHeroDiveReturn_Step(u8 taskId)
 #undef tCometId
 #undef tSubprio
 #undef tDuration
+#undef tShow

@@ -374,6 +374,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_TOTALITYENDED] = COMPOUND_STRING("The eclipse over {B_ATK_TEAM2} side has passed!"), // FU
     [STRINGID_SHARETHELOOT] = COMPOUND_STRING("{B_BUFF1} got a share of the loot!"), // FU
     [STRINGID_TOTALITYWOREOFF] = COMPOUND_STRING("{B_DEF_TEAM1} side's Totality wore off!"), // FU
+    [STRINGID_JABCOMBO] = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} is setting up a combo!"), // FU
     [STRINGID_TOTEMGAZEREADY]                       = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} stared into\nthe future. It didn't blink."),
     [STRINGID_TOTEMGAZEDODGE]                       = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} saw it coming!"),
     [STRINGID_BUBBLEDOME]                           = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} blew a dome\nof bubbles over {B_ATK_TEAM2} team!"),

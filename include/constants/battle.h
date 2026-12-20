@@ -334,7 +334,9 @@ enum VolatileFlags
     F(VOLATILE_MACHINE_LEARNING_COUNT,      machineLearningCount,          (u32, UINT8_MAX)) /* Project Grounded */ \
     F(VOLATILE_MACHINE_LEARNING_STATS,      machineLearningStats,          (u32, UINT8_MAX)) /* Project Grounded */ \
     F(VOLATILE_MACHINE_LEARNING_TURN,       machineLearningTurn,           (u32, UINT16_MAX)) /* Project Grounded */ \
-    F(VOLATILE_COLD_SHOULDER_TURN,          coldShoulderTurn,              (u32, UINT16_MAX)) /* Project Grounded: Cold Shoulder */
+    F(VOLATILE_COLD_SHOULDER_TURN,          coldShoulderTurn,              (u32, UINT16_MAX)) /* Project Grounded: Cold Shoulder */ \
+    F(VOLATILE_JAB_COMBO,                   jabCombo,                      (u32, 2)) /* FU: Jab, 2 = net gezet, 1 = geldt voor deze move */ \
+    F(VOLATILE_SHOWSTOPPER_PREV,            showstopperPrev,               (u32, 2)) /* FU: Showstopper, vorige move: 0 = geen, 1 = een andere, 2 = Showstopper */
 
 
 /* Use within a macro to get the maximum allowed value for a volatile. Requires _typeMaxValue as input. */

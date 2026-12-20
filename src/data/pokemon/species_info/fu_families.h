@@ -62,6 +62,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_S)
         FOOTPRINT(Palpaca)
+        .evolutions = EVOLUTION({EVO_LEVEL, 16, SPECIES_LLAMAULER}),
         .levelUpLearnset = sPalpacaLevelUpLearnset,
         .teachableLearnset = sPalpacaTeachableLearnset,
         .eggMoveLearnset = sPalpacaEggMoveLearnset,
@@ -122,6 +123,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(Llamauler)
+        .evolutions = EVOLUTION({EVO_LEVEL, 36, SPECIES_CHOLUCHA}),
         .levelUpLearnset = sLlamaulerLevelUpLearnset,
         .teachableLearnset = sLlamaulerTeachableLearnset,
         .eggMoveLearnset = sLlamaulerEggMoveLearnset,

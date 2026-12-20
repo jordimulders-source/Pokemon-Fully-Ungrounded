@@ -5998,3 +5998,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "errorlog mag wat hoger zweven", "malhydra en missingraph. ook indien dat nog niet was". In `graphics_proef/positie/zwevers.py`: Errorlog 10, Missingraph. 8, Malhydra 8 (meet.py kapt Malhydra af op 4: hoger raakt de bovenrand). positie.tsv opnieuw gemeten, `fu_soorten.py` opnieuw gedraaid.
 - Bug gerepareerd: `Anim_VerticalShakeHorizontalSlide` (en _Slow/_Fast) eindigde met x2 = ±1; `TryShinyAnimAfterMonAnim` wacht op x2 == 0, dus een shiny Hexpress of Errorlog liet het gevecht vastlopen (gevonden via de TIMEOUT in `test/battle/front_anim.c`). Nu zetten de drie varianten x2/y2 op 0 aan het eind.
 - Gecontroleerd: alle 135 eigen soorten als shiny wild gevecht in de testomgeving slagen; front_anim slaagt.
+
+### [v.0.0.1333] - Grimer en Muk (regional): nieuwe frame 2, shiny en icoon
+- Vergeleken met de Ungrounded-versies in de ROM: frontsprites waren pixel voor pixel gelijk; frame 2, shiny (olijfgroen → paars) en icoon verschilden. Jordi: "rechts" (de nieuwe).
+- `graphics/pokemon/{grimer,muk}/hoenn/`: anim_front.png (frame 2 uit `frame2/batch_d` en `batch_b`), shiny.pal (`shiny/af/`), icon.png (`*_hoenn/icoon/af/`). Animatie ANIM_V_SQUISH_AND_BOUNCE met FRAME(0,10) FRAME(1,15) FRAME(0,10), zoals gekozen in `animids.txt`. De rug blijft de Ungrounded-rug.

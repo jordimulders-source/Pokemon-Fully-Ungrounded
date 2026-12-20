@@ -429,7 +429,10 @@
 #define ANIM_TAG_BROKEN_HEART               (ANIM_SPRITES_START + 414) // Project Grounded: Heartbreak
 #define ANIM_TAG_MUMMY_BANDAGE              (ANIM_SPRITES_START + 415) // Project Grounded: Mummy's Curse
 #define ANIM_TAG_MOAI_STATUE                (ANIM_SPRITES_START + 416) // Project Grounded: Moai Watch
-#define ANIM_TAG_COUNT                      GET_TRUE_SPRITE_INDEX(ANIM_TAG_MOAI_STATUE + 1)
+#define ANIM_TAG_FU_RETICLE                 (ANIM_SPRITES_START + 417) // FU: Orbital Strike
+#define ANIM_TAG_FU_DOCK_MODULE             (ANIM_SPRITES_START + 418) // FU: Docking
+#define ANIM_TAG_FU_ACCRETION_DISK          (ANIM_SPRITES_START + 419) // FU: Event Horizon
+#define ANIM_TAG_COUNT                      GET_TRUE_SPRITE_INDEX(ANIM_TAG_FU_ACCRETION_DISK + 1)
 
 // battlers
 enum AnimBattler
@@ -666,6 +669,7 @@ enum AnimBattler
 #define TRAP_ANIM_MUMMYS_CURSE 9 // Project Grounded
 #define TRAP_ANIM_STEEL_TRAP 10 // Project Grounded
 #define TRAP_ANIM_HYPHAL_SNARE 11 // Project Grounded
+#define TRAP_ANIM_EVENT_HORIZON 12 // FU
 
 // Weather defines for battle animation scripts.
 #define ANIM_WEATHER_NONE 0

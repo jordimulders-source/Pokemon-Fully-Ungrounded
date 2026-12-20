@@ -5949,3 +5949,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1324] - Signatures Solclipse, Lunacrim en Ledinaut gekozen
 - Jordi: "Solclipse Totality goed, zolang die maar zoals reflect werkt, zelfs na switches dus. Crimson Moon goed, Hero Dive ook goed". Vastgelegd in `docs/concept/COSMIC.md`; code en animaties volgen.
+
+### [v.0.0.1325] - Totality, Crimson Moon en Hero Dive in de code
+- **Totality** (Solclipse; Cosmic, status, PP 10): werkt als Reflect op jouw kant, ook na wissels; supereffectieve treffers tellen als neutraal; 5 beurten (8 met Light Clay); Brick Break, Psychic Fangs, Raging Bull en Defog halen het weg, Infiltrator negeert het, Court Change wisselt het. Animatie: maan schuift voor de zon, diamantringflits, corona, goudoranje schild.
+- **Crimson Moon** (Lunacrim; Cosmic, special 90/100, PP 10): heelt 50% van de schade, ×1,5 's nachts. Animatie: bloedrode maan, rode stralen, rood licht terug naar de gebruiker.
+- **Hero Dive** (Ledinaut; fysiek 100/100, PP 10, contact): +1 priority als het doelwit onder 1/3 HP zit. Type voorlopig Cosmic (vraag aan Jordi). Animatie: omhoog uit beeld, ster in de lucht, duik met lichtspoor en gouden vuist.
+- Tests `test/battle/grounded/cosmic_moves_3.c`.

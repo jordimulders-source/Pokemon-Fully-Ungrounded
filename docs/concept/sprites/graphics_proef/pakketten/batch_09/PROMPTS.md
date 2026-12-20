@@ -216,14 +216,14 @@ Viewpoint: seen from behind and slightly above on the left. The creature faces a
 POSE: keep the SAME handstand as on my image, only seen from behind: the creature is upside down, balancing on one hand, with its legs in the green trousers spread in a V up in the air and its blue shoes at the top of the image; its head is low, near the bottom, upside down, next to the supporting arm.
 
 Parts, one by one (copy them from my image, only seen from behind):
-1. HEAD: exactly the head of my image: a round, smooth, brown head, upside down, with the same small round ears. Seen from behind we see the smooth round back of the head, plain brown with soft shading; only a small part of the face (one big dark eye) peeks out at the right edge. No bumps, no bald knobs, no seams, no stitches, no hair.
+1. HEAD: a round, smooth, brown head, upside down, about as big as the torso, with NO ears. On the crown of the head (because the head is upside down, the crown points to the LEFT, away from the supporting arm) sits ONE small round hair bun in the same brown, tied with a thin white band, exactly like on my image. The bun is small: about a quarter of the head's width. It is the ONLY bump on the head. Seen from behind we see the smooth round back of the head, plain brown with soft shading, with the bun at its left side; only a small part of the face (one big dark eye) peeks out at the right edge.
 2. BODY: the brown torso seen from behind, upside down, with the yellow sash and its hanging yellow cords.
 3. ARMS: one arm straight down to the ground carrying the weight, with the yellow bracelet and the white wristband; the other arm bent near the head.
 4. LEGS: the baggy green trousers with yellow and white stripes, spread in a V up in the air, with the blue shoes at the top.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; standing right way up; a bald or knobby head; a head with seams or stitches; a horn on the head; a smile; extra arms or legs.
+AVOID: a small creature with empty space around it; standing right way up; ears; two bumps on the head; mouse ears; a bald or knobby head; a head with seams or stitches; a horn on the head; a smile; extra arms or legs.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

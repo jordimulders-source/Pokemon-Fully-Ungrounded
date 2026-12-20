@@ -13,4 +13,5 @@ Eén map met alle goedgekeurde ruggen: `<stam>.png` (bestandsstam = front in NAM
 - **19 dec, laat:** Brainglass, Grainglass, Mainglass, Capykart, Glyptot, Glyptitan, Pecklith, Terroraxe (ongeknipt); Hoatoxin met de hand: zwarte frons boven het oog in de kopkleur (`HAND`). Brainglass en Grainglass: natief.py koos een verkeerde pitch (51 resp. 93 rijen), opnieuw met pitch 16 (`natief.py in uit 15.9 16.1`). Totaal 79.
 - **19 dec, nacht:** Krassault, Krickestro, Skinguin, Sunova (ongeknipt). Totaal 83.
 - **20 dec:** Shuppetto 46, Dundragoon 43, Alphyena 43, Bibuilder 42 rijen (`KNIP`). Totaal 87.
+- **20 dec, nacht:** Abra (regional), Batango, Ledinaut, Salticonda, Silicobra (regional), Solclipse, Stellet ("niet perfect, maar goed genoeg"), ongeknipt. Totaal 94.
 - Nog niet in de ROM.

@@ -61,13 +61,21 @@ Frame 2: categorie S, per script (geen Gemini).
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 
-Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+CAMERA: seen from behind and slightly above, from the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature fills the whole image from the left edge to the right edge and from its highest point down to the bottom edge.
 
-Body plan (keep it): a gliding creature with a dark grey and black body, a white belly, huge triangular wing membranes spread wide that are bright yellow with black edges, a small dark tail, and a dark grey head with one pointed dark grey ear and a white ring around a big black eye; we see its dark back, the large yellow-and-black wings spread wide and the small tail; the head is turned in profile over its shoulder at the right side so the pointed ear and the big black eye in its white ring are visible.
+Overall shape: like on my image, but mirrored left to right, the whole creature is one big V or arrowhead: a small dark body low in the middle, with two long, narrow, straight wing blades rising from it to the upper left and the upper right.
+
+Parts, one by one. Copy each one from my image, only seen from behind:
+1. RIGHT WING (the broad one, above the head): a long, tall, STRAIGHT-edged triangle. Its tip points almost straight UP at the top right; it is wide at the body and narrows evenly to a sharp tip. Its outer edge is a straight band of dark grey with a black outline; the rest of the wing is bright yellow. No curve, no fin shape, no notches.
+2. LEFT WING: a long, NARROW, straight blade that runs diagonally from the body to the top left corner, longer and thinner than the right wing: a thin yellow strip with a dark grey band and a black outline along its outer edge, ending in a sharp tip.
+3. BODY: small, dark grey, between the bases of the two wings, with a short dark tail stub sticking out at the left.
+4. HEAD: small, dark grey, round, about a quarter of the creature's height, at the lower right of the body, turned over its shoulder so we see the face from the side.
+5. EAR: only ONE long, narrow, pointed dark grey ear, sticking straight up from the head, about as long as the head is tall. It is plain dark grey, no yellow, no white inside.
+6. FACE MASK: the end of the head is a white round mask, a thick white ring that covers most of the face, with one black eye in its middle. Copy it exactly from my image. The mask is as wide as the head.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; feathered wings; plain grey wings without yellow; long upright ears; a smile.
+AVOID: a small creature with empty space around it; curved, fin-shaped or bat wings; feathered wings; wings with a big black border; two ears; short ears; yellow or white inside the ear; a white eyeball with a pupil instead of the white ring mask; a big head; a long neck; a smile.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

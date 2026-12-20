@@ -790,12 +790,12 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_KISKIDDO] = // "Kiskiddo"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 45,
+        .baseAttack    = 60,
+        .baseDefense   = 40,
+        .baseSpeed     = 70,
+        .baseSpAttack  = 35,
+        .baseSpDefense = 35,
         .types = MON_TYPES(TYPE_NORMAL, TYPE_FLYING),
         .catchRate = 45, // VOORLOPIG
         .expYield = 100, // VOORLOPIG
@@ -851,12 +851,12 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_PRINCADEE] = // "Princadee"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 70,
+        .baseAttack    = 90,
+        .baseDefense   = 65,
+        .baseSpeed     = 105,
+        .baseSpAttack  = 90,
+        .baseSpDefense = 65,
         .types = MON_TYPES(TYPE_FIRE, TYPE_FLYING),
         .catchRate = 45, // VOORLOPIG
         .expYield = 100, // VOORLOPIG
@@ -904,6 +904,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(Princadee)
+        .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_SUNPEROR, CONDITIONS({IF_KNOWS_MOVE, MOVE_CROWN_FLARE})}),
         .levelUpLearnset = sPrincadeeLevelUpLearnset,
         .teachableLearnset = sPrincadeeTeachableLearnset,
         .eggMoveLearnset = sPrincadeeEggMoveLearnset,
@@ -911,12 +912,12 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_SUNPEROR] = // "Sunperor"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 95,
+        .baseAttack    = 80,
+        .baseDefense   = 90,
+        .baseSpeed     = 75,
+        .baseSpAttack  = 125,
+        .baseSpDefense = 105,
         .types = MON_TYPES(TYPE_FIRE, TYPE_PSYCHIC),
         .catchRate = 45, // VOORLOPIG
         .expYield = 100, // VOORLOPIG
@@ -926,7 +927,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_DROUGHT, ABILITY_NONE, ABILITY_NONE },
+        .abilities = { ABILITY_DROUGHT, ABILITY_MAGIC_GUARD, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Sunperor"),
         .cryId = CRY_SUNPEROR,

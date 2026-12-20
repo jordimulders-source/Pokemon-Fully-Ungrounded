@@ -68,18 +68,24 @@
     "description": ["Its messy coat shields it from attacks", "and harsh weather alike. In dry grass,", "Cuychu is easily mistaken for a haystack."]
   },
   "KISKIDDO": {
+    "stats": [45, 60, 40, 70, 35, 35],
     "evolutions": [["EVO_LEVEL", 18, "PRINCADEE"]],
     "abilities": ["ABILITY_KEEN_EYE", "ABILITY_FRISK", "ABILITY_NONE"],
     "category": "Messenger",
     "description": ["Strong and proud messengers of the bird", "Pokémon. They keep an eye on everything,", "follow the orders of Princadee and", "worship Sunperor."]
   },
   "PRINCADEE": {
+    "voorlopig": ["levelUp"],
+    "levelUp": [[1, "MOVE_TACKLE"], [1, "MOVE_GROWL"], [45, "MOVE_CROWN_FLARE"]],
+    "evolutions": [["EVO_LEVEL", 0, "SUNPEROR", "IF_KNOWS_MOVE, MOVE_CROWN_FLARE"]],
+    "stats": [70, 90, 65, 105, 90, 65],
     "abilities": ["ABILITY_KEEN_EYE", "ABILITY_INTIMIDATE", "ABILITY_NONE"],
     "category": "Crown Prince",
     "description": ["The crown prince of the Kiskiddo tribes.", "An army of Kiskiddo stands ready to obey", "its every command. It is able to fight,", "but hardly ever does."]
   },
   "SUNPEROR": {
-    "abilities": ["ABILITY_DROUGHT", "ABILITY_NONE", "ABILITY_NONE"],
+    "stats": [95, 80, 90, 75, 125, 105],
+    "abilities": ["ABILITY_DROUGHT", "ABILITY_MAGIC_GUARD", "ABILITY_NONE"],
     "category": "Sun King",
     "description": ["It carries its own tail as a staff,", "calling forth flames and psychic power", "with it. The larger its crown, the", "higher its rank among all Sunperor."]
   }

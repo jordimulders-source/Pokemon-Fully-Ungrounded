@@ -26422,4 +26422,27 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_Showstopper,
     },
+
+    [MOVE_CROWN_FLARE] = // FU: signature Sunperor, Princadee leert hem op lv 45 (Jordi, 20 dec)
+    {
+        .name = COMPOUND_STRING("Crown Flare"),
+        .description = COMPOUND_STRING(
+            "Its crown flares with fire.\n"
+            "Raises Sp. Atk."),
+        .effect = EFFECT_HIT,
+        .power = 80,
+        .type = TYPE_FIRE,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_STAT_PLUS,
+            .spAtk = 1,
+            .self = TRUE,
+            .chance = 100,
+        }),
+        .battleAnimScript = gBattleAnimMove_FieryDance, // tijdelijk: animatie van Fiery Dance
+    },
 };

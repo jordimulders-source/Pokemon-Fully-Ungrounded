@@ -6260,3 +6260,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1385] - Supernova, Gravity Assist en Liftoff ronde 2
 - Alle drie opnieuw zonder dat de Pokémon-sprites bewegen (alleen de korte schud van het doelwit). Supernova: rode zon achter de gebruiker, instorting tot een kern die als witte bol naar het doelwit schiet en ontploft, gebruiker grauw van uitputting. Gravity Assist: een komeet (de vaart van de gebruiker) slingert twee keer om het doelwit en knalt erop. Liftoff: lanceerring, ontsteking met lanceerrook en een lichtstraal omhoog, daarna schuift de ruimte naar beneden zodat het doelwit lijkt op te stijgen en zwevend blijft hangen.
 - Alle drie ronde 2 goedgekeurd (Jordi, 20 dec: "allemaal prima").
+
+### [v.0.0.1384] - Kiskiddo-lijn: stats, Magic Guard en Crown Flare
+- Jordi: "Stats goed, Magic Guard en crown flare". Stats Kiskiddo 45/60/40/35/35/70, Princadee 70/90/65/90/65/105, Sunperor 95/80/90/125/105/75; Sunperor Drought/Magic Guard (`fu_data.json`, ROM).
+- Nieuwe move **Crown Flare** (`MOVE_CROWN_FLARE`, signature Sunperor): Fire, special, 80 power, 100 acc, 10 PP, verhoogt altijd de Sp. Atk van de gebruiker. Animatie tijdelijk die van Fiery Dance.
+- Princadee leert Crown Flare op lv 45 (rest van de learnset nog `// VOORLOPIG`) en evolueert in Sunperor zodra hij hem kent (`IF_KNOWS_MOVE`, zoals Yanmega). `fu_soorten.py` kent nu een vierde veld in `evolutions` (voorwaarde).
+- Tests `test/battle/grounded/fu_crown_flare.c` (4/4): waarden, Sp. Atk +1, evolutie Princadee alleen met Crown Flare, Kiskiddo op lv 18.

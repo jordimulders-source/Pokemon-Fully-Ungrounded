@@ -19,6 +19,23 @@ Werkwijze en sjablonen: `../../PROMPTS.md`. Elke prompt in een nieuw gesprek, al
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body (framed like Dragonite's back sprite in Ruby/Sapphire/Emerald).
+
+Body plan (keep it): a big bird with a rusty-brown back and wings dotted with small white spots, a cream belly, a pink cheek, a grey beak, a smooth round head without any crest or tuft, two thin black antennae, each a single-pixel black line, that start on the top of the head, arch backward over the back in two wide curves one above the other and end in a small curl, dark grey feet, and a tail that is a thin black cord: it starts at the bottom of the body between the feet, swings down and around in one big open curve and ends in a yellow lightning bolt at the left; the cord is one connected line from the body to the bolt, not a closed ring; we see its brown back, the spread spotted wings, the two thin arching antennae with their curled tips and the thin cord tail with the lightning bolt; the head is turned in profile over its shoulder at the right side so one eye, the pink cheek and the grey beak are visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: anything cut off by the left or right edge of the image; a small creature with lots of empty space around it; the cord tail as a closed ring or oval; a cord that is not attached to the body; the thin cord tail turned into a normal feather tail or a thick rope; the lightning bolt missing; the antennae missing; thick or coloured antennae; antennae standing straight up; a crest, tuft or spike of feathers on the head; the white wing spots missing; a smile or open beak.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Nieuwe prompt (Jordi, 20 dec: links/rechts afgekapt, "de rest moet opnieuw en mag de werkbank in").
+
+### Rug (oud: links/rechts afgekapt)
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
 Body plan (keep it): a big bird with a rusty-brown back and wings dotted with small white spots, a cream belly, a pink cheek, a grey beak, a smooth round head without any crest or tuft, two thin black antennae, each a single-pixel black line, that start on the top of the head, arch backward over the back in two wide curves one above the other and end in a small curl, dark grey feet, and a tail that is a thin black cord: it starts at the bottom of the body between the feet, swings down and around in one big open curve and ends in a yellow lightning bolt at the left; the cord is one connected line from the body to the bolt, not a closed ring; we see its brown back, the spread spotted wings, the two thin arching antennae with their curled tips and the thin cord tail with the lightning bolt; the head is turned in profile over its shoulder at the right side so one eye, the pink cheek and the grey beak are visible.
@@ -46,6 +63,23 @@ Resultaat:
 ## Pupoodle: bijlage `pupoodle_front_8x.png`
 
 ### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body (framed like Dragonite's back sprite in Ruby/Sapphire/Emerald).
+
+Body plan (keep it): a small cream-white fluffy caterpillar lying low, with a fat ribbed body that tapers to the rear, a round fluffy poodle-like head and two short, stubby, ribbed cream feelers that stand up from the top of the head side by side, much shorter than the head is tall, with only their tips bending a little outward; they are insect feelers, not ears; we see the ribbed fluffy back and the tapering rear end; the head is turned in profile over its shoulder at the right side so both upright feelers, one big dark eye and the small black nose are visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: anything cut off by the left or right edge of the image; a small creature with lots of empty space around it; rabbit ears or any long ears; a pink or grey inner side on the feelers; spikes or hairs standing up on the back; long straight antennae; feelers curling down or forward into hooks or ram horns; legs along the whole body; an open mouth.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Nieuwe prompt (Jordi, 20 dec: links/rechts afgekapt, "de rest moet opnieuw en mag de werkbank in").
+
+### Rug (oud: links/rechts afgekapt)
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 

@@ -79,6 +79,23 @@ Resultaat:
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body (framed like Dragonite's back sprite in Ruby/Sapphire/Emerald).
+
+Body plan (keep it): a stout gnome standing on two legs, leaning on a grey stone walking stick held in its hand at the far RIGHT side, with a big grey rocky pointed hat pulled down over its eyes with the tip drooping to the LEFT, a grey stone beard, a pink body cracked into plates like stone, rough grey rocks growing out of its shoulders and back (the big rock slab rises behind its LEFT shoulder), a wide grey stone band around the waist, blue trousers and grey stone shoes; we see the grey rocky hat from behind, the grey rocks on the shoulders and back, the pink cracked back and the blue trousers; the head is turned in profile over its shoulder at the right side so the round pink nose and the grey stone beard are visible; no eyes, no mouth.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: anything cut off by the left or right edge of the image; a small creature with lots of empty space around it; a cloth cape or a backpack; visible eyes; a mouth; a smooth pink body without cracks; a brown wooden stick; the stick on the left side; the hat tip drooping to the right.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Nieuwe prompt (Jordi, 20 dec: links/rechts afgekapt, "de rest moet opnieuw en mag de werkbank in").
+
+### Rug (oud: links/rechts afgekapt)
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
 Body plan (keep it): a stout gnome standing on two legs, leaning on a grey stone walking stick held in its hand at the far RIGHT side, with a big grey rocky pointed hat pulled down over its eyes with the tip drooping to the LEFT, a grey stone beard, a pink body cracked into plates like stone, rough grey rocks growing out of its shoulders and back (the big rock slab rises behind its LEFT shoulder), a wide grey stone band around the waist, blue trousers and grey stone shoes; we see the grey rocky hat from behind, the grey rocks on the shoulders and back, the pink cracked back and the blue trousers; the head is turned in profile over its shoulder at the right side so the round pink nose and the grey stone beard are visible; no eyes, no mouth.
@@ -139,6 +156,23 @@ Resultaat:
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body (framed like Dragonite's back sprite in Ruby/Sapphire/Emerald).
+
+Body plan (keep it): a stout gnome standing on two legs, holding a wooden branch as a walking stick in its hand at the far RIGHT side, with a big hat of large green leaves pulled down over its eyes, a beard of light green leaves, a pink body cracked into plates, a twiggy wooden branch with small leaves growing out of its back behind its LEFT shoulder, a brown belt, blue trousers and brown boots; we see the leaf hat from behind, the branch on its back, the pink cracked back with the belt and the blue trousers; the head is turned in profile over its shoulder at the right side so the round pink nose and the leaf beard are visible; no eyes, no mouth.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: anything cut off by the left or right edge of the image; a small creature with lots of empty space around it; a cloth cape or a backpack; visible eyes; a mouth; flowers; a smooth pink body without cracks; the stick on the left side.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Nieuwe prompt (Jordi, 20 dec: links/rechts afgekapt, "de rest moet opnieuw en mag de werkbank in").
+
+### Rug (oud: links/rechts afgekapt)
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
 Body plan (keep it): a stout gnome standing on two legs, holding a wooden branch as a walking stick in its hand at the far RIGHT side, with a big hat of large green leaves pulled down over its eyes, a beard of light green leaves, a pink body cracked into plates, a twiggy wooden branch with small leaves growing out of its back behind its LEFT shoulder, a brown belt, blue trousers and brown boots; we see the leaf hat from behind, the branch on its back, the pink cracked back with the belt and the blue trousers; the head is turned in profile over its shoulder at the right side so the round pink nose and the leaf beard are visible; no eyes, no mouth.
@@ -166,6 +200,23 @@ Resultaat:
 ## Satelliet fase 1 (Spoetnik): bijlage `satelliet_fase1_front_8x.png`
 
 ### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body (framed like Dragonite's back sprite in Ruby/Sapphire/Emerald).
+
+Body plan (keep it): a round white-lilac sphere with two thin purple lines on it: one line runs around the sphere from top to bottom, like a meridian on a globe, and the other runs around it horizontally a little below the middle, like an equator; one large teal eye with a purple ring on the front side; two small purple knobs sit ON the top-to-bottom line, one in the upper half and one in the lower half, and from each knob two long thin purple rods stick out (four rods in total); we see the plain white-lilac back of the sphere; the top-to-bottom line runs down through the two knobs and bows outward to the RIGHT, like ')'; the equator line arches UPWARD in the middle, like the top of a dome; the four rods spread out toward us from the two knobs; no eye is visible from behind.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: anything cut off by the left or right edge of the image; a small creature with lots of empty space around it; an eye or a face on the back; more or fewer than four rods; rods that do not start from the two knobs; knobs that are not on the top-to-bottom line; only one line on the sphere; a top-to-bottom line bowing to the left like '('; an equator line sagging down in the middle; solar panels; arms or legs.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Nieuwe prompt (Jordi, 20 dec: links/rechts afgekapt, "de rest moet opnieuw en mag de werkbank in").
+
+### Rug (oud: links/rechts afgekapt)
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 
@@ -199,6 +250,23 @@ Resultaat:
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body (framed like Dragonite's back sprite in Ruby/Sapphire/Emerald).
+
+Body plan (keep it): a white-lilac capsule body with one large teal eye inside purple rings on the front, two thin antennas with small bulbs on top, and two large flat dark purple solar panels with a grid pattern, one on each side; TURN THE WHOLE SATELLITE AROUND, do not just remove the eye: the eye side of the capsule now points away from the viewer, to the upper right, and we look at the rounded rear end of the capsule, which faces the viewer; because it is turned around, the big near solar panel is now at the LEFT and the smaller far panel at the right, and the antennas lean toward the upper right; we see the plain white-lilac rear end of the capsule, the two antennas and both solar panels from behind; no eye is visible from behind.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: anything cut off by the left or right edge of the image; a small creature with lots of empty space around it; the same view as my image with the eye painted out; the big solar panel at the right; an eye or a face on the back; only one solar panel; arms or legs; a rocket engine.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Nieuwe prompt (Jordi, 20 dec: links/rechts afgekapt, "de rest moet opnieuw en mag de werkbank in").
+
+### Rug (oud: links/rechts afgekapt)
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
 Body plan (keep it): a white-lilac capsule body with one large teal eye inside purple rings on the front, two thin antennas with small bulbs on top, and two large flat dark purple solar panels with a grid pattern, one on each side; TURN THE WHOLE SATELLITE AROUND, do not just remove the eye: the eye side of the capsule now points away from the viewer, to the upper right, and we look at the rounded rear end of the capsule, which faces the viewer; because it is turned around, the big near solar panel is now at the LEFT and the smaller far panel at the right, and the antennas lean toward the upper right; we see the plain white-lilac rear end of the capsule, the two antennas and both solar panels from behind; no eye is visible from behind.
@@ -226,6 +294,23 @@ Resultaat:
 ## Ruimtestation (satelliet fase 3): bijlage `ruimtestation_front_8x.png`
 
 ### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body (framed like Dragonite's back sprite in Ruby/Sapphire/Emerald).
+
+Body plan (keep it): a cross-shaped white-lilac station made of connected tubes and joints, with a round pod at each of the four ends (each pod has a teal eye on the front side); the pod at the front end of the station, which now points away to the upper right, is only a little bigger than the other pods (not a huge ball), and the pod at the rear end, nearest the viewer at the lower left, is a smaller one; several small dark purple solar panels with a grid stick out between the tubes; we see the tubes, the four round pods from behind (plain white-lilac, no eyes) and the solar panels from the other side. Sizes, measured on my image: every pod is about as wide as two tube segments put end to end; the biggest pod is at most one and a half times as wide as the smallest one; all four pods together are smaller than the tubes and joints together; no pod covers more than a fifth of the image.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: anything cut off by the left or right edge of the image; a small creature with lots of empty space around it; the largest pod at the lower left near the viewer; eyes or faces on the back; a ring-shaped station; arms or legs; a single big body; one huge ball much bigger than the rest.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Nieuwe prompt (Jordi, 20 dec: links/rechts afgekapt, "de rest moet opnieuw en mag de werkbank in").
+
+### Rug (oud: links/rechts afgekapt)
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 

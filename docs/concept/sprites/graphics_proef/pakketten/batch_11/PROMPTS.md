@@ -19,6 +19,23 @@ Werkwijze en sjablonen: `../../PROMPTS.md`. Elke prompt in een nieuw gesprek, al
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body (framed like Dragonite's back sprite in Ruby/Sapphire/Emerald).
+
+Body plan (keep it): a dark grey-blue round stone disc with a thin glowing pale gold ring around it, eight long pointed dark grey stone spikes with golden edges, floating separately from the disc in a ring all around it, a few small dark stone specks floating around it, and a glowing orange patch with a face on its front; we see the back of the dark stone disc, plain and cracked, with no face and no glowing patch, and the golden ring, the eight floating spikes and the small specks around it.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: anything cut off by the left or right edge of the image; a small creature with lots of empty space around it; a face or the orange patch on the back; flames; a smooth sun without spikes; arms or legs.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Nieuwe prompt (Jordi, 20 dec: links/rechts afgekapt, "de rest moet opnieuw en mag de werkbank in").
+
+### Rug (oud: links/rechts afgekapt)
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
 Body plan (keep it): a dark grey-blue round stone disc with a thin glowing pale gold ring around it, eight long pointed dark grey stone spikes with golden edges, floating separately from the disc in a ring all around it, a few small dark stone specks floating around it, and a glowing orange patch with a face on its front; we see the back of the dark stone disc, plain and cracked, with no face and no glowing patch, and the golden ring, the eight floating spikes and the small specks around it.
@@ -37,6 +54,23 @@ Frame 2: categorie S, per script (geen Gemini).
 ## Bloedmaan (Lunatone): bijlage `bloedmaan_front_8x.png`
 
 ### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body (framed like Dragonite's back sprite in Ruby/Sapphire/Emerald).
+
+Body plan (keep it): a round, cracked reddish-brown rock with a long pointed cone-shaped nose on its front, one big red eye with a dark pupil, and small loose rock fragments floating around it; we see the round back of the cracked reddish-brown rock, with no eye, the tip of the pointed nose sticking out at the right side, and the rock fragments floating around it.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: anything cut off by the left or right edge of the image; a small creature with lots of empty space around it; a crescent moon shape; an eye or a face on the back; a mouth; a smooth sphere without cracks.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Nieuwe prompt (Jordi, 20 dec: links/rechts afgekapt, "de rest moet opnieuw en mag de werkbank in").
+
+### Rug (oud: links/rechts afgekapt)
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 

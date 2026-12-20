@@ -5916,3 +5916,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe effecten `EFFECT_SPACE_JUNK`, `EFFECT_ORBITAL_STRIKE`, `EFFECT_DOCKING`, `EFFECT_EVENT_HORIZON`; AI kent Space Junk (als Stealth Rock) en Docking (als heal). Tests: `test/battle/grounded/cosmic_moves_2.c` (37, allemaal geslaagd).
 - Animaties voorlopig hergebruikt (Swift, Meteor Mash, Rapid Spin, Signal Beam, Hyperspace Hole, Flamethrower, Hyper Beam, Stealth Rock, Draco Meteor, Shift Gear, Dark Void) in `data/battle_anim_scripts_fu_a/b/c.s`; eigen animaties volgen.
 - Keuzes van de agent (open): Docking faalt helemaal onder Heal Block (ook de Def +1); Magic Guard voorkomt de 1/8 van Event Horizon; een Ghost onder Event Horizon kan wisselen maar krijgt de 1/8 wel als hij blijft.
+
+### [v.0.0.1318] - Eigen animaties voor de 11 Cosmic-moves
+- Alle nieuwe Cosmic-moves hebben een eigen animatie (drie agents, `data/battle_anim_scripts_fu_a/b/c.s`, `src/battle_anim_fu_a/b/c.c`), met een kosmisch palet (`fu_cosmic.pal`) en nieuwe graphics (`space_junk.png`, `fu_reticle.png`, `fu_dock_module.png`, `fu_accretion_disk.png`):
+  - Stardust: sterrenstof waait naar het doelwit en fonkelt na. Shooting Star: omhoog uit beeld, duikt als vallende ster in. Orbit: cirkelt twee keer om het doelwit en slaat toe. Pulsar: vuurtoren-bundels en een puls per treffer.
+  - Wormhole: draaiend wormgat met vervorming. Solar Flare: boog van gloeiend plasma. Gamma Burst: sterrenhemel, schermflits en dikke straal. Space Junk: afval zweeft naar de overkant; bij inwisselen vliegt het afval op de Pokémon af.
+  - Orbital Strike: vizier met lock-on, daarna een straal recht van boven. Docking: een module koppelt bovenop de gebruiker, daarna herstel en metaalglans. Event Horizon: zwart gat met accretieschijf zuigt het doelwit aan; eigen korte animatie aan het eind van de beurt.
+- Gekeken in beide richtingen; geen lekkende sprites in `all_anims.c` (beperkt tot de eigen moves). GIF's zijn naar Jordi gestuurd.

@@ -1,15 +1,21 @@
 {
   "_uitleg": "Per soort (constante zonder SPECIES_) de waarden die al besloten of voorgesteld zijn; de rest is VOORLOPIG (standaard in fu_soorten.py). Velden: stats [hp,atk,def,spe,spa,spd], abilities, gender (PERCENT_FEMALE(x)/MON_MALE/MON_FEMALE/MON_GENDERLESS), catchRate, expYield, evYield {Attack:1}, growthRate, eggGroups, eggCycles, friendship, category, description (regels), height (dm), weight (hg), pokemonScale, pokemonOffset, trainerScale, trainerOffset, levelUp [[lv, MOVE_X]], eggMoves, bodyColor, voorlopig (lijst velden die nog niet besloten zijn).",
   "PALPACA": {
-    "stats": [50, 65, 45, 50, 40, 45],
+    "stats": [60, 70, 58, 45, 25, 52],
     "abilities": ["ABILITY_IRON_FIST", "ABILITY_NONE", "ABILITY_NONE"],
-    "gender": "PERCENT_FEMALE(12.5)",
+    "gender": "PERCENT_FEMALE(87.5)",
     "catchRate": 45, "expYield": 62, "evYield": {"Attack": 1},
     "growthRate": "GROWTH_MEDIUM_SLOW", "eggGroups": ["EGG_GROUP_FIELD"], "eggCycles": 20,
     "category": "Sparring",
     "description": ["Disciplined and good-natured, Palpaca love", "to box with one another. The fastest and", "strongest earn the respect of the whole", "herd, and even of Llamauler."],
     "height": 7, "weight": 185, "pokemonScale": 365, "pokemonOffset": 13, "trainerScale": 256, "trainerOffset": 0,
     "bodyColor": "BODY_COLOR_WHITE",
-    "voorlopig": ["stats", "abilities", "gender", "levelUp", "eggMoves", "height", "weight"]
-  }
+    "voorlopig": ["abilities", "levelUp", "eggMoves", "height", "weight"]
+  },
+  "LLAMAULER": {"stats": [80, 95, 75, 55, 30, 70], "gender": "PERCENT_FEMALE(87.5)",
+    "category": "Grappler",
+    "description": ["Stoic and gentle, Llamauler harm no one", "unless provoked. If annoyed, they spit as", "a warning. Those who keep their distance", "are spared a takedown."]},
+  "CHOLUCHA": {"stats": [100, 125, 95, 80, 35, 90], "gender": "PERCENT_FEMALE(87.5)",
+    "category": "Luchadora",
+    "description": ["Cholucha see fighting as an art. Every", "leap and dive is performed with flair,", "for they are performers as much as they", "are wrestlers."]}
 }

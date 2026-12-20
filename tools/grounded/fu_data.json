@@ -17,5 +17,23 @@
     "description": ["Stoic and gentle, Llamauler harm no one", "unless provoked. If annoyed, they spit as", "a warning. Those who keep their distance", "are spared a takedown."]},
   "CHOLUCHA": {"stats": [100, 125, 95, 80, 35, 90], "gender": "PERCENT_FEMALE(87.5)",
     "category": "Luchadora",
-    "description": ["Cholucha see fighting as an art. Every", "leap and dive is performed with flair,", "for they are performers as much as they", "are wrestlers."]}
+    "description": ["Cholucha see fighting as an art. Every", "leap and dive is performed with flair,", "for they are performers as much as they", "are wrestlers."]},
+  "BANDOLINGO": {
+    "stats": [45, 60, 45, 85, 35, 40],
+    "abilities": ["ABILITY_PICKPOCKET", "ABILITY_NONE", "ABILITY_NONE"],
+    "category": "Scavenger",
+    "description": ["Quick and nimble, Bandolingo know no", "other life than scavenging and stealing.", "Their claws are made for running,", "leaping, climbing and grabbing alike."]
+  },
+  "COATHIEF": {
+    "stats": [65, 90, 60, 95, 40, 55],
+    "abilities": ["ABILITY_PICKPOCKET", "ABILITY_NONE", "ABILITY_NONE"],
+    "category": "Bandit",
+    "description": ["Everyone thinks Coathief are cute, but", "their gangs cause utter chaos, stealing", "food from people and Pokémon alike."]
+  },
+  "VIGILOOT": {
+    "stats": [80, 120, 70, 125, 45, 85],
+    "abilities": ["ABILITY_PICKPOCKET", "ABILITY_NONE", "ABILITY_NONE"],
+    "category": "Vigilante",
+    "description": ["Calculating and cunning, Vigiloot move", "in the shadows. They look after weak", "Pokémon that cannot fend for themselves,", "which makes them hugely popular."]
+  }
 }

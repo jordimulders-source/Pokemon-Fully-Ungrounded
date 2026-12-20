@@ -6236,3 +6236,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1379] - Cuyby-lijn: learnset concept ronde 2
 - Feedback Jordi verwerkt (Leech Seed, Ingrain, Last Resort weg; Cuychu niet meer elk level een move; meer coverage: Ice Fang, Thunder Fang, Crunch, Super Fang). Cuyby 20, Cuychu 42 moves in `docs/concept/POKEMON.md`; nog niet in de ROM.
+
+### [v.0.0.1380] - Cuyby-lijn: learnset in de ROM
+- Jordi: "Zet hem in de ROM". Learnset ronde 2 (Cuyby 20, Cuychu 43 regels: Cotton Guard bij de evolutie op lv 0 en op lv 1) in `fu_data.json` en de ROM. Egg moves nog leeg. Op de vraag over graven: geen Dig ("dan is die prima").
+- `make -j8` en `make battlesim -j8` bouwen.

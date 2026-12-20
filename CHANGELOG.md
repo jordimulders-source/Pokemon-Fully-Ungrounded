@@ -6140,3 +6140,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1357] - Nocticue-lijn: Gamma Burst; level 0-moves
 - Curiqui lv 56 Gamma Burst (Jordi: "Gamma Burst erbij").
 - In `docs/lessen/TRAINERS.md`: Jordi: "level 0 moves heel gebruikelijk zijn gweorden in de latere gens, je kan vanuit het menu move relearnen".
+
+### [v.0.0.1358] - Bandolingo-lijn: learnset ronde 1
+- Concept learnset (Bandolingo, Coathief, Vigiloot) met drie builds voor Vigiloot in `docs/concept/POKEMON.md`; nog niets in de ROM.

@@ -6212,5 +6212,14 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1371] - Lore Kiskiddo-lijn
 - Jordi's lore voor Kiskiddo, Princadee en Sunperor letterlijk in `docs/concept/POKEMON.md` (Koningstiran-lijn). Pokédex-entries en categorieën liggen als voorstel A/B bij Jordi.
 
-### [v.0.0.1372] - Kiskiddo-lijn: Pokédex en categorieën
+### [v.0.0.1372] - Bandolingo-lijn: Fairy-coverage via TM's
+- Jordi: "Later met TM's". Vastgelegd in `POKEMON.md` (kandidaten Poison Jab, Iron Head, Close Combat/Brick Break, Stone Edge, Play Rough); Stand van zaken bijgewerkt.
+
+### [v.0.0.1373] - Nocticue-lijn: evoluties
+- Jordi: "16 en 34". Nocticue → Moonkey op lv 16, Moonkey → Curiqui op lv 34 (`fu_data.json`, ROM).
+
+### [v.0.0.1374] - Cuyby evolueert op level 20
+- Jordi: "Level 20". `EVO_LEVEL, 20` Cuyby → Cuychu in `fu_data.json` en de ROM. `make -j8` en `make battlesim -j8` bouwen.
+
+### [v.0.0.1375] - Kiskiddo-lijn: Pokédex en categorieën
 - Jordi: "Kiskiddo B messenger, Princadee A, Sunperor B sun king". Categorieën Messenger, Crown Prince en Sun King met de gekozen entries in `fu_data.json` en de ROM (`fu_soorten.py`); tekst ook in `docs/concept/POKEMON.md`.

@@ -423,6 +423,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_S)
         FOOTPRINT(Nocticue)
+        .evolutions = EVOLUTION({EVO_LEVEL, 16, SPECIES_MOONKEY}),
         .levelUpLearnset = sNocticueLevelUpLearnset,
         .teachableLearnset = sNocticueTeachableLearnset,
         .eggMoveLearnset = sNocticueEggMoveLearnset,
@@ -483,6 +484,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_L)
         FOOTPRINT(Moonkey)
+        .evolutions = EVOLUTION({EVO_LEVEL, 34, SPECIES_CURIQUI}),
         .levelUpLearnset = sMoonkeyLevelUpLearnset,
         .teachableLearnset = sMoonkeyTeachableLearnset,
         .eggMoveLearnset = sMoonkeyEggMoveLearnset,
@@ -603,6 +605,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_S)
         FOOTPRINT(Cuyby)
+        .evolutions = EVOLUTION({EVO_LEVEL, 20, SPECIES_CUYCHU}),
         .levelUpLearnset = sCuybyLevelUpLearnset,
         .teachableLearnset = sCuybyTeachableLearnset,
         .eggMoveLearnset = sCuybyEggMoveLearnset,

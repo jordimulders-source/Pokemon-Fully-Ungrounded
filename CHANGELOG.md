@@ -6233,3 +6233,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1378] - Bandolingo-lijn: Super Luck
 - Jordi: "level 17 en 37". Bandolingo → Coathief op lv 17, Coathief → Vigiloot op lv 37 (`fu_data.json` `evolutions`, generator opnieuw gedraaid). Game en battle sim bouwen.
+
+### [v.0.0.1379] - Cuyby-lijn: learnset concept ronde 2
+- Feedback Jordi verwerkt (Leech Seed, Ingrain, Last Resort weg; Cuychu niet meer elk level een move; meer coverage: Ice Fang, Thunder Fang, Crunch, Super Fang). Cuyby 20, Cuychu 42 moves in `docs/concept/POKEMON.md`; nog niet in de ROM.

@@ -6002,3 +6002,14 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1333] - Grimer en Muk (regional): nieuwe frame 2, shiny en icoon
 - Vergeleken met de Ungrounded-versies in de ROM: frontsprites waren pixel voor pixel gelijk; frame 2, shiny (olijfgroen → paars) en icoon verschilden. Jordi: "rechts" (de nieuwe).
 - `graphics/pokemon/{grimer,muk}/hoenn/`: anim_front.png (frame 2 uit `frame2/batch_d` en `batch_b`), shiny.pal (`shiny/af/`), icon.png (`*_hoenn/icoon/af/`). Animatie ANIM_V_SQUISH_AND_BOUNCE met FRAME(0,10) FRAME(1,15) FRAME(0,10), zoals gekozen in `animids.txt`. De rug blijft de Ungrounded-rug.
+
+### [v.0.0.1334] - Lore Llamauler en Cholucha; bespreking stats Palpaca-lijn
+- Jordi's lore van Llamauler en Cholucha letterlijk in `docs/concept/POKEMON.md` (Fighting: lamoïden-lijn), met de stand van de bespreking.
+- Stats (Jordi: "Stats voorstel vind ik goed"): Palpaca 60/70/58/25/52/45 (310), Llamauler 80/95/75/30/70/55 (405), Cholucha 100/125/95/35/90/80 (525) (HP/Atk/Def/SpA/SpD/Spe). Nog niet in de ROM. Bulk Cholucha (HP×Def 9500, HP×SpD 9000) net onder Swampert (10450/10450), boven Incineroar (8550/8550).
+- Open: ability (één voor de hele lijn; voorstellen Rock Head, Inner Focus, Stamina of een nieuwe "Hard Headed"), Jab (A 30 + volgende punch ×1,5; B 20 met +1 prioriteit + volgende punch kritiek; ×2-versie is over twee beurten maar +30 power), geslacht (Cholucha als vrouwtje: 87,5% vrouwelijk, 50/50 of alleen vrouwtjes evolueren).
+- Voorstellen Pokédex (keuze open):
+  - Llamauler A: "Where PALPACA mostly box, LLAMAULER also\nkick, grab and grapple. They love to\nwrestle and know remarkably complex\nholds."
+  - Llamauler B: "Stoic and gentle, LLAMAULER harm no one\nunless provoked. If annoyed, they spit as\na warning. Those who keep their distance\nare spared a takedown."
+  - Cholucha A: "CHOLUCHA see fighting as an art. Every\nleap and dive is performed with flair,\nfor they are performers as much as they\nare wrestlers."
+  - Cholucha B: "Though proud, CHOLUCHA are never hostile.\nRespected by every LLAMAULER, they are\nformidable when they must defend\nthemselves."
+  - Categorieën (vrij in de repo): Llamauler "Grappler" of "Takedown"; Cholucha "Luchadora", "Showboat" of "Wrestling" (al van Hawlucha; dubbel mag).

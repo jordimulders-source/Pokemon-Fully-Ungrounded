@@ -281,10 +281,10 @@ gCryTable::
 	cry Cry_Tyrogue
 .endif @ FU_TYROGUE_HITMONLEE_HITMONCHAN
 .endif @ P_GEN_2_CROSS_EVOS
-.if FU_TYROGUE_HITMONLEE_HITMONCHAN == TRUE
+.if FU_TYROGUE_HITMONLEE_HITMONCHAN == TRUE || P_FU_SOORTEN == TRUE @ FU: cry voor de regionale vorm
 	cry Cry_Hitmonlee
 .endif @ FU_TYROGUE_HITMONLEE_HITMONCHAN
-.if FU_TYROGUE_HITMONLEE_HITMONCHAN == TRUE
+.if FU_TYROGUE_HITMONLEE_HITMONCHAN == TRUE || P_FU_SOORTEN == TRUE @ FU: cry voor de regionale vorm
 	cry Cry_Hitmonchan
 .endif @ FU_TYROGUE_HITMONLEE_HITMONCHAN
 .if P_GEN_2_CROSS_EVOS == TRUE
@@ -368,7 +368,7 @@ gCryTable::
 	cry Cry_Kleavor
 .endif @ P_GEN_8_CROSS_EVOS
 .endif @ P_FAMILY_SCYTHER
-.if P_FAMILY_JYNX == TRUE
+.if P_FAMILY_JYNX == TRUE || P_FU_SOORTEN == TRUE @ FU: cry voor de regionale vorm
 .if P_GEN_2_CROSS_EVOS == TRUE
 	cry Cry_Smoochum
 .endif @ P_GEN_2_CROSS_EVOS
@@ -2570,9 +2570,114 @@ gCryTable::
 .if P_FAMILY_PECHARUNT == TRUE
 	cry Cry_Pecharunt
 .endif @ P_FAMILY_PECHARUNT
-.if P_FAMILY_PALPACA == TRUE
+@ FU_SOORTEN_BEGIN
+.if P_FU_SOORTEN == TRUE
 	cry Cry_Palpaca
-.endif @ P_FAMILY_PALPACA
+	cry Cry_Llamauler
+	cry Cry_Cholucha
+	cry Cry_Bandolingo
+	cry Cry_Coathief
+	cry Cry_Vigiloot
+	cry Cry_Nocticue
+	cry Cry_Moonkey
+	cry Cry_Curiqui
+	cry Cry_Cuyby
+	cry Cry_Cuychu
+	cry Cry_Tillegs
+	cry Cry_Harvestilt
+	cry Cry_Kiskiddo
+	cry Cry_Princadee
+	cry Cry_Sunperor
+	cry Cry_Zapacha
+	cry Cry_Hummlet
+	cry Cry_Soulibri
+	cry Cry_Picapau
+	cry Cry_Picaraio
+	cry Cry_Pupoodle
+	cry Cry_Purrpillar
+	cry Cry_Lanymph
+	cry Cry_Bootoo
+	cry Cry_Globsnail
+	cry Cry_Clionice
+	cry Cry_Cryomet
+	cry Cry_Chiselcub
+	cry Cry_Mosaguar
+	cry Cry_Gumfish
+	cry Cry_Blobble
+	cry Cry_Scrapstack
+	cry Cry_Wagogogon
+	cry Cry_Hexpress
+	cry Cry_Pitaling
+	cry Cry_Pitaleap
+	cry Cry_Pitarex
+	cry Cry_Axolaunch
+	cry Cry_Pyrowyrm
+	cry Cry_Sipmate
+	cry Cry_Rowmate
+	cry Cry_Flytron
+	cry Cry_Buzzquito
+	cry Cry_Impyre
+	cry Cry_Blasphlamous
+	cry Cry_Gnomini
+	cry Cry_Gnomad
+	cry Cry_GnometrotterRock
+	cry Cry_Sputnot
+	cry Cry_Orbiwatch
+	cry Cry_Cosmodome
+	cry Cry_Stellet
+	cry Cry_Supernyx
+	cry Cry_Singulord
+	cry Cry_Capybarrel
+	cry Cry_Capykart
+	cry Cry_Huacasa
+	cry Cry_Hornlet
+	cry Cry_Impalar
+	cry Cry_Kudoro
+	cry Cry_Missingraph
+	cry Cry_Errorlog
+	cry Cry_Malhydra
+	cry Cry_Guaraneye
+	cry Cry_Guarangle
+	cry Cry_Sloshie
+	cry Cry_Saunowman
+	cry Cry_Yetitowel
+	cry Cry_Stinkling
+	cry Cry_Hoatoxin
+	cry Cry_Grainglass
+	cry Cry_Brainglass
+	cry Cry_Mainglass
+	cry Cry_Pecklith
+	cry Cry_Terroraxe
+	cry Cry_Glyptot
+	cry Cry_Glyptitan
+	cry Cry_Hitmongroove
+	cry Cry_Krassault
+	cry Cry_Shuppetto
+	cry Cry_Skinguin
+	cry Cry_Dundragoon
+	cry Cry_Alphyena
+	cry Cry_Bibuilder
+	cry Cry_Sunova
+	cry Cry_Krickestro
+	cry Cry_Solclipse
+	cry Cry_Lunacrim
+	cry Cry_Volugo
+	cry Cry_Batango
+	cry Cry_Ledinaut
+	cry Cry_Salticonda
+	cry Cry_Dustly
+	cry Cry_Hauntflare
+	cry Cry_Gengas
+	cry Cry_Harpiary
+	cry Cry_MrPrime
+	cry Cry_Regiaqua
+	cry Cry_Regicosmo
+	cry Cry_Kunturay
+	cry Cry_Pumakay
+	cry Cry_Yakuray
+	cry Cry_Mamallpa
+.endif @ P_FU_SOORTEN
+@ FU_SOORTEN_END
 .endif @ P_CRIES_ENABLED
 
 	.align 2
@@ -2858,10 +2963,10 @@ gCryTable_Reverse::
 	cry_reverse Cry_Tyrogue
 .endif @ FU_TYROGUE_HITMONLEE_HITMONCHAN
 .endif @ P_GEN_2_CROSS_EVOS
-.if FU_TYROGUE_HITMONLEE_HITMONCHAN == TRUE
+.if FU_TYROGUE_HITMONLEE_HITMONCHAN == TRUE || P_FU_SOORTEN == TRUE @ FU: cry voor de regionale vorm
 	cry_reverse Cry_Hitmonlee
 .endif @ FU_TYROGUE_HITMONLEE_HITMONCHAN
-.if FU_TYROGUE_HITMONLEE_HITMONCHAN == TRUE
+.if FU_TYROGUE_HITMONLEE_HITMONCHAN == TRUE || P_FU_SOORTEN == TRUE @ FU: cry voor de regionale vorm
 	cry_reverse Cry_Hitmonchan
 .endif @ FU_TYROGUE_HITMONLEE_HITMONCHAN
 .if P_GEN_2_CROSS_EVOS == TRUE
@@ -2945,7 +3050,7 @@ gCryTable_Reverse::
 	cry_reverse Cry_Kleavor
 .endif @ P_GEN_8_CROSS_EVOS
 .endif @ P_FAMILY_SCYTHER
-.if P_FAMILY_JYNX == TRUE
+.if P_FAMILY_JYNX == TRUE || P_FU_SOORTEN == TRUE @ FU: cry voor de regionale vorm
 .if P_GEN_2_CROSS_EVOS == TRUE
 	cry_reverse Cry_Smoochum
 .endif @ P_GEN_2_CROSS_EVOS
@@ -5147,7 +5252,112 @@ gCryTable_Reverse::
 .if P_FAMILY_PECHARUNT == TRUE
 	cry_reverse Cry_Pecharunt
 .endif @ P_FAMILY_PECHARUNT
-.if P_FAMILY_PALPACA == TRUE
+@ FU_SOORTEN_REV_BEGIN
+.if P_FU_SOORTEN == TRUE
 	cry_reverse Cry_Palpaca
-.endif @ P_FAMILY_PALPACA
+	cry_reverse Cry_Llamauler
+	cry_reverse Cry_Cholucha
+	cry_reverse Cry_Bandolingo
+	cry_reverse Cry_Coathief
+	cry_reverse Cry_Vigiloot
+	cry_reverse Cry_Nocticue
+	cry_reverse Cry_Moonkey
+	cry_reverse Cry_Curiqui
+	cry_reverse Cry_Cuyby
+	cry_reverse Cry_Cuychu
+	cry_reverse Cry_Tillegs
+	cry_reverse Cry_Harvestilt
+	cry_reverse Cry_Kiskiddo
+	cry_reverse Cry_Princadee
+	cry_reverse Cry_Sunperor
+	cry_reverse Cry_Zapacha
+	cry_reverse Cry_Hummlet
+	cry_reverse Cry_Soulibri
+	cry_reverse Cry_Picapau
+	cry_reverse Cry_Picaraio
+	cry_reverse Cry_Pupoodle
+	cry_reverse Cry_Purrpillar
+	cry_reverse Cry_Lanymph
+	cry_reverse Cry_Bootoo
+	cry_reverse Cry_Globsnail
+	cry_reverse Cry_Clionice
+	cry_reverse Cry_Cryomet
+	cry_reverse Cry_Chiselcub
+	cry_reverse Cry_Mosaguar
+	cry_reverse Cry_Gumfish
+	cry_reverse Cry_Blobble
+	cry_reverse Cry_Scrapstack
+	cry_reverse Cry_Wagogogon
+	cry_reverse Cry_Hexpress
+	cry_reverse Cry_Pitaling
+	cry_reverse Cry_Pitaleap
+	cry_reverse Cry_Pitarex
+	cry_reverse Cry_Axolaunch
+	cry_reverse Cry_Pyrowyrm
+	cry_reverse Cry_Sipmate
+	cry_reverse Cry_Rowmate
+	cry_reverse Cry_Flytron
+	cry_reverse Cry_Buzzquito
+	cry_reverse Cry_Impyre
+	cry_reverse Cry_Blasphlamous
+	cry_reverse Cry_Gnomini
+	cry_reverse Cry_Gnomad
+	cry_reverse Cry_GnometrotterRock
+	cry_reverse Cry_Sputnot
+	cry_reverse Cry_Orbiwatch
+	cry_reverse Cry_Cosmodome
+	cry_reverse Cry_Stellet
+	cry_reverse Cry_Supernyx
+	cry_reverse Cry_Singulord
+	cry_reverse Cry_Capybarrel
+	cry_reverse Cry_Capykart
+	cry_reverse Cry_Huacasa
+	cry_reverse Cry_Hornlet
+	cry_reverse Cry_Impalar
+	cry_reverse Cry_Kudoro
+	cry_reverse Cry_Missingraph
+	cry_reverse Cry_Errorlog
+	cry_reverse Cry_Malhydra
+	cry_reverse Cry_Guaraneye
+	cry_reverse Cry_Guarangle
+	cry_reverse Cry_Sloshie
+	cry_reverse Cry_Saunowman
+	cry_reverse Cry_Yetitowel
+	cry_reverse Cry_Stinkling
+	cry_reverse Cry_Hoatoxin
+	cry_reverse Cry_Grainglass
+	cry_reverse Cry_Brainglass
+	cry_reverse Cry_Mainglass
+	cry_reverse Cry_Pecklith
+	cry_reverse Cry_Terroraxe
+	cry_reverse Cry_Glyptot
+	cry_reverse Cry_Glyptitan
+	cry_reverse Cry_Hitmongroove
+	cry_reverse Cry_Krassault
+	cry_reverse Cry_Shuppetto
+	cry_reverse Cry_Skinguin
+	cry_reverse Cry_Dundragoon
+	cry_reverse Cry_Alphyena
+	cry_reverse Cry_Bibuilder
+	cry_reverse Cry_Sunova
+	cry_reverse Cry_Krickestro
+	cry_reverse Cry_Solclipse
+	cry_reverse Cry_Lunacrim
+	cry_reverse Cry_Volugo
+	cry_reverse Cry_Batango
+	cry_reverse Cry_Ledinaut
+	cry_reverse Cry_Salticonda
+	cry_reverse Cry_Dustly
+	cry_reverse Cry_Hauntflare
+	cry_reverse Cry_Gengas
+	cry_reverse Cry_Harpiary
+	cry_reverse Cry_MrPrime
+	cry_reverse Cry_Regiaqua
+	cry_reverse Cry_Regicosmo
+	cry_reverse Cry_Kunturay
+	cry_reverse Cry_Pumakay
+	cry_reverse Cry_Yakuray
+	cry_reverse Cry_Mamallpa
+.endif @ P_FU_SOORTEN
+@ FU_SOORTEN_REV_END
 .endif @ P_CRIES_ENABLED

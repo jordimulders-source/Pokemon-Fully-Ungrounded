@@ -110,7 +110,7 @@
 #define P_FAMILY_HORSEA                  P_GEN_1_POKEMON
 #define P_FAMILY_GOLDEEN                 FALSE // FU: niet in de dex (was P_GEN_1_POKEMON)
 #define P_FAMILY_STARYU                  P_GEN_1_POKEMON
-#define P_FAMILY_MR_MIME                 FALSE // FU: niet in de dex (was P_GEN_1_POKEMON)
+#define P_FAMILY_MR_MIME                 P_GEN_1_POKEMON // FU: terug (20 dec): Mime-lijn moet terug (POKEMON.md); Mr. Mime (regional) en Mr. Prime
 #define P_FAMILY_SCYTHER                 P_GEN_1_POKEMON
 #define P_FAMILY_JYNX                    FALSE // FU: niet in de dex (was P_GEN_1_POKEMON)
 #define P_FAMILY_ELECTABUZZ              FALSE // FU: niet in de dex (was P_GEN_1_POKEMON)
@@ -143,7 +143,7 @@
 #define P_FAMILY_SUDOWOODO               FALSE // FU: niet in de dex (was P_GEN_2_POKEMON)
 #define P_FAMILY_HOPPIP                  FALSE // FU: niet in de dex (was P_GEN_2_POKEMON)
 #define P_FAMILY_AIPOM                   P_GEN_2_POKEMON
-#define P_FAMILY_SUNKERN                 FALSE // FU: niet in de dex (was P_GEN_2_POKEMON)
+#define P_FAMILY_SUNKERN                 P_GEN_2_POKEMON // FU: terug (20 dec): Sunova evolueert uit Sunflora
 #define P_FAMILY_YANMA                   P_GEN_2_POKEMON
 #define P_FAMILY_WOOPER                  P_GEN_2_POKEMON
 #define P_FAMILY_MURKROW                 FALSE // FU: niet in de dex (was P_GEN_2_POKEMON)
@@ -164,7 +164,7 @@
 #define P_FAMILY_SWINUB                  P_GEN_2_POKEMON
 #define P_FAMILY_CORSOLA                 P_GEN_2_POKEMON
 #define P_FAMILY_REMORAID                P_GEN_2_POKEMON
-#define P_FAMILY_DELIBIRD                FALSE // FU: niet in de dex (was P_GEN_2_POKEMON)
+#define P_FAMILY_DELIBIRD                P_GEN_2_POKEMON // FU: terug (20 dec): familie moet terug (POKEMON.md); Skinguin
 #define P_FAMILY_MANTINE                 P_GEN_2_POKEMON
 #define P_FAMILY_SKARMORY                P_GEN_2_POKEMON
 #define P_FAMILY_HOUNDOUR                P_GEN_2_POKEMON
@@ -177,7 +177,7 @@
 #define P_FAMILY_TREECKO                 FALSE // FU: niet in de dex (was P_GEN_3_POKEMON)
 #define P_FAMILY_TORCHIC                 FALSE // FU: niet in de dex (was P_GEN_3_POKEMON)
 #define P_FAMILY_MUDKIP                  FALSE // FU: niet in de dex (was P_GEN_3_POKEMON)
-#define P_FAMILY_POOCHYENA               FALSE // FU: niet in de dex (was P_GEN_3_POKEMON)
+#define P_FAMILY_POOCHYENA               P_GEN_3_POKEMON // FU: terug (20 dec): lijn moet terug (POKEMON.md); Alphyena
 #define P_FAMILY_ZIGZAGOON               FALSE // FU: niet in de dex (was P_GEN_3_POKEMON)
 #define P_FAMILY_WURMPLE                 FALSE // FU: niet in de dex (was P_GEN_3_POKEMON)
 #define P_FAMILY_LOTAD                   P_GEN_3_POKEMON
@@ -311,7 +311,7 @@
 #define P_FAMILY_DUCKLETT                P_GEN_5_POKEMON
 #define P_FAMILY_VANILLITE               FALSE // FU: niet in de dex (was P_GEN_5_POKEMON)
 #define P_FAMILY_DEERLING                P_GEN_5_POKEMON
-#define P_FAMILY_EMOLGA                  FALSE // FU: niet in de dex (was P_GEN_5_POKEMON)
+#define P_FAMILY_EMOLGA                  P_GEN_5_POKEMON // FU: terug (20 dec): Volugo en Batango evolueren uit Emolga
 #define P_FAMILY_KARRABLAST              FALSE // FU: niet in de dex (was P_GEN_5_POKEMON)
 #define P_FAMILY_FOONGUS                 P_GEN_5_POKEMON
 #define P_FAMILY_FRILLISH                P_GEN_5_POKEMON
@@ -648,6 +648,6 @@
 // =====================================================================
 // Fully Ungrounded: eigen soorten (lijnen). TRUE = in de ROM.
 // =====================================================================
-#define P_FAMILY_PALPACA                 TRUE // Palpaca (Fighting-starter)
+#define P_FU_SOORTEN                     TRUE // alle eigen soorten en regionale vormen (tools/grounded/fu_soorten.py)
 
 #endif // GUARD_CONFIG_SPECIES_ENABLED_H

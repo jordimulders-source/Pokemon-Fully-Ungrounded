@@ -5973,3 +5973,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - **Crimson Moon** (Lunacrim; Cosmic, special 90/100, PP 10): heelt 50% van de schade, ×1,5 's nachts. Animatie: bloedrode maan, rode stralen, rood licht terug naar de gebruiker.
 - **Hero Dive** (Ledinaut; fysiek 100/100, PP 10, contact): +1 priority als het doelwit onder 1/3 HP zit. Type voorlopig Cosmic (vraag aan Jordi). Animatie: omhoog uit beeld, ster in de lucht, duik met lichtspoor en gouden vuist.
 - Tests `test/battle/grounded/cosmic_moves_3.c`.
+
+### [v.0.0.1329] - Alle eigen soorten in de ROM
+- Afspraak (Jordi, 20 dec): eerst alle soorten technisch in de ROM, daarna stats/abilities/moves. Gedaan voor alle 137 soorten uit NAMEN.md: 135 via de nieuwe generator `tools/grounded/fu_soorten.py` (Palpaca omgezet), Grimer en Muk (regional) zaten er al in.
+- 104 soorten met een eigen dexnummer (1026 Palpaca t/m 1129 Mamallpa), Gnometrotter met drie vormen; 29 regionale vormen op het dexnummer en de cry van hun basissoort (`SPECIES_<BASIS>_REGIONAL`, Oricorio `_CUMBIA/_TANGO/_SAMBA`, Lotad-lijn `_GAUCHO`, `SPECIES_ROTOM_DJ`).
+- Per soort: front + frame 2 met de gekozen animatie, rug, icoon, shiny, voetafdruk, cry (104 eigen), gevechtspositie (opnieuw gemeten, nu met de ruggen van Volugo, Starmie (regional) en de legendaries); eigen animaties aan voor Kunturay, Pumakay, Yakuray, Mamallpa (ook rug), Regicosmo en Hitmonchan (regional).
+- Families weer aan: Mime-lijn, Delibird, Poochyena (Jordi eerder: "moet terug"), Sunkern en Emolga (nodig voor Sunova, Volugo en Batango). Cries van Jynx, Hitmonlee en Hitmonchan aan voor hun regionale vorm (de soorten zelf blijven uit).
+- **VOORLOPIG** (gemarkeerd in `fu_families.h`): stats, abilities (plaatshouder Ball Fetch), moves, geslacht, catch rate/EXP/EV/groei/egg groups, Pokédex (categorie, maten, tekst), evoluties. Nog niet: regionale vormen als vorm in de Pokédex, kleurvarianten, overworld-sprites.
+- Getest: zes gevechten met eigen rug tegen eigen front (Kunturay/Pumakay, Yakuray/Mamallpa, Regicosmo/Regiaqua, Hitmonchan (regional)/Gnometrotter (Ice), Oricorio (cumbia)/DJ Rotom, Volugo/Starmie (regional)). `make -j4` en `make battlesim` bouwen. Vrij: ±15,0 MB. Overzicht: `docs/concept/SOORTEN_IN_ROM.md`.

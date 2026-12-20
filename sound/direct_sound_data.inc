@@ -1333,7 +1333,7 @@ Cry_Tyrogue::
 .endif @ FU_TYROGUE_HITMONLEE_HITMONCHAN
 .endif @ P_GEN_2_CROSS_EVOS
 
-.if FU_TYROGUE_HITMONLEE_HITMONCHAN == TRUE
+.if FU_TYROGUE_HITMONLEE_HITMONCHAN == TRUE || P_FU_SOORTEN == TRUE @ FU: cry voor de regionale vorm
 	.align 2
 Cry_Hitmonlee::
 .if TESTING == FALSE
@@ -1341,7 +1341,7 @@ Cry_Hitmonlee::
 .endif
 .endif @ FU_TYROGUE_HITMONLEE_HITMONCHAN
 
-.if FU_TYROGUE_HITMONLEE_HITMONCHAN == TRUE
+.if FU_TYROGUE_HITMONLEE_HITMONCHAN == TRUE || P_FU_SOORTEN == TRUE @ FU: cry voor de regionale vorm
 	.align 2
 Cry_Hitmonchan::
 .if TESTING == FALSE
@@ -1580,7 +1580,7 @@ Cry_Kleavor::
 .endif @ P_GEN_8_CROSS_EVOS
 .endif @ P_FAMILY_SCYTHER
 
-.if P_FAMILY_JYNX == TRUE
+.if P_FAMILY_JYNX == TRUE || P_FU_SOORTEN == TRUE @ FU: cry voor de regionale vorm
 .if P_GEN_2_CROSS_EVOS == TRUE
 	.align 2
 Cry_Smoochum::
@@ -8757,13 +8757,530 @@ Cry_Pecharunt::
 .endif
 .endif @ P_FAMILY_PECHARUNT
 
-.if P_FAMILY_PALPACA == TRUE
+@ FU_SOORTEN_BEGIN
+.if P_FU_SOORTEN == TRUE
 	.align 2
 Cry_Palpaca::
 .if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/cries/palpaca.bin"
 .endif
-.endif @ P_FAMILY_PALPACA
+	.align 2
+Cry_Llamauler::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/llamauler.bin"
+.endif
+	.align 2
+Cry_Cholucha::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/cholucha.bin"
+.endif
+	.align 2
+Cry_Bandolingo::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/bandolingo.bin"
+.endif
+	.align 2
+Cry_Coathief::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/coathief.bin"
+.endif
+	.align 2
+Cry_Vigiloot::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/vigiloot.bin"
+.endif
+	.align 2
+Cry_Nocticue::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/nocticue.bin"
+.endif
+	.align 2
+Cry_Moonkey::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/moonkey.bin"
+.endif
+	.align 2
+Cry_Curiqui::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/curiqui.bin"
+.endif
+	.align 2
+Cry_Cuyby::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/cuyby.bin"
+.endif
+	.align 2
+Cry_Cuychu::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/cuychu.bin"
+.endif
+	.align 2
+Cry_Tillegs::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/tillegs.bin"
+.endif
+	.align 2
+Cry_Harvestilt::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/harvestilt.bin"
+.endif
+	.align 2
+Cry_Kiskiddo::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/kiskiddo.bin"
+.endif
+	.align 2
+Cry_Princadee::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/princadee.bin"
+.endif
+	.align 2
+Cry_Sunperor::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/sunperor.bin"
+.endif
+	.align 2
+Cry_Zapacha::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/zapacha.bin"
+.endif
+	.align 2
+Cry_Hummlet::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/hummlet.bin"
+.endif
+	.align 2
+Cry_Soulibri::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/soulibri.bin"
+.endif
+	.align 2
+Cry_Picapau::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/picapau.bin"
+.endif
+	.align 2
+Cry_Picaraio::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/picaraio.bin"
+.endif
+	.align 2
+Cry_Pupoodle::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/pupoodle.bin"
+.endif
+	.align 2
+Cry_Purrpillar::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/purrpillar.bin"
+.endif
+	.align 2
+Cry_Lanymph::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/lanymph.bin"
+.endif
+	.align 2
+Cry_Bootoo::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/bootoo.bin"
+.endif
+	.align 2
+Cry_Globsnail::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/globsnail.bin"
+.endif
+	.align 2
+Cry_Clionice::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/clionice.bin"
+.endif
+	.align 2
+Cry_Cryomet::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/cryomet.bin"
+.endif
+	.align 2
+Cry_Chiselcub::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/chiselcub.bin"
+.endif
+	.align 2
+Cry_Mosaguar::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/mosaguar.bin"
+.endif
+	.align 2
+Cry_Gumfish::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/gumfish.bin"
+.endif
+	.align 2
+Cry_Blobble::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/blobble.bin"
+.endif
+	.align 2
+Cry_Scrapstack::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/scrapstack.bin"
+.endif
+	.align 2
+Cry_Wagogogon::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/wagogogon.bin"
+.endif
+	.align 2
+Cry_Hexpress::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/hexpress.bin"
+.endif
+	.align 2
+Cry_Pitaling::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/pitaling.bin"
+.endif
+	.align 2
+Cry_Pitaleap::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/pitaleap.bin"
+.endif
+	.align 2
+Cry_Pitarex::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/pitarex.bin"
+.endif
+	.align 2
+Cry_Axolaunch::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/axolaunch.bin"
+.endif
+	.align 2
+Cry_Pyrowyrm::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/pyrowyrm.bin"
+.endif
+	.align 2
+Cry_Sipmate::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/sipmate.bin"
+.endif
+	.align 2
+Cry_Rowmate::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/rowmate.bin"
+.endif
+	.align 2
+Cry_Flytron::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/flytron.bin"
+.endif
+	.align 2
+Cry_Buzzquito::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/buzzquito.bin"
+.endif
+	.align 2
+Cry_Impyre::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/impyre.bin"
+.endif
+	.align 2
+Cry_Blasphlamous::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/blasphlamous.bin"
+.endif
+	.align 2
+Cry_Gnomini::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/gnomini.bin"
+.endif
+	.align 2
+Cry_Gnomad::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/gnomad.bin"
+.endif
+	.align 2
+Cry_GnometrotterRock::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/gnometrotter_rock.bin"
+.endif
+	.align 2
+Cry_Sputnot::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/sputnot.bin"
+.endif
+	.align 2
+Cry_Orbiwatch::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/orbiwatch.bin"
+.endif
+	.align 2
+Cry_Cosmodome::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/cosmodome.bin"
+.endif
+	.align 2
+Cry_Stellet::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/stellet.bin"
+.endif
+	.align 2
+Cry_Supernyx::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/supernyx.bin"
+.endif
+	.align 2
+Cry_Singulord::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/singulord.bin"
+.endif
+	.align 2
+Cry_Capybarrel::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/capybarrel.bin"
+.endif
+	.align 2
+Cry_Capykart::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/capykart.bin"
+.endif
+	.align 2
+Cry_Huacasa::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/huacasa.bin"
+.endif
+	.align 2
+Cry_Hornlet::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/hornlet.bin"
+.endif
+	.align 2
+Cry_Impalar::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/impalar.bin"
+.endif
+	.align 2
+Cry_Kudoro::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/kudoro.bin"
+.endif
+	.align 2
+Cry_Missingraph::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/missingraph.bin"
+.endif
+	.align 2
+Cry_Errorlog::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/errorlog.bin"
+.endif
+	.align 2
+Cry_Malhydra::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/malhydra.bin"
+.endif
+	.align 2
+Cry_Guaraneye::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/guaraneye.bin"
+.endif
+	.align 2
+Cry_Guarangle::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/guarangle.bin"
+.endif
+	.align 2
+Cry_Sloshie::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/sloshie.bin"
+.endif
+	.align 2
+Cry_Saunowman::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/saunowman.bin"
+.endif
+	.align 2
+Cry_Yetitowel::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/yetitowel.bin"
+.endif
+	.align 2
+Cry_Stinkling::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/stinkling.bin"
+.endif
+	.align 2
+Cry_Hoatoxin::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/hoatoxin.bin"
+.endif
+	.align 2
+Cry_Grainglass::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/grainglass.bin"
+.endif
+	.align 2
+Cry_Brainglass::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/brainglass.bin"
+.endif
+	.align 2
+Cry_Mainglass::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/mainglass.bin"
+.endif
+	.align 2
+Cry_Pecklith::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/pecklith.bin"
+.endif
+	.align 2
+Cry_Terroraxe::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/terroraxe.bin"
+.endif
+	.align 2
+Cry_Glyptot::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/glyptot.bin"
+.endif
+	.align 2
+Cry_Glyptitan::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/glyptitan.bin"
+.endif
+	.align 2
+Cry_Hitmongroove::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/hitmongroove.bin"
+.endif
+	.align 2
+Cry_Krassault::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/krassault.bin"
+.endif
+	.align 2
+Cry_Shuppetto::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/shuppetto.bin"
+.endif
+	.align 2
+Cry_Skinguin::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/skinguin.bin"
+.endif
+	.align 2
+Cry_Dundragoon::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/dundragoon.bin"
+.endif
+	.align 2
+Cry_Alphyena::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/alphyena.bin"
+.endif
+	.align 2
+Cry_Bibuilder::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/bibuilder.bin"
+.endif
+	.align 2
+Cry_Sunova::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/sunova.bin"
+.endif
+	.align 2
+Cry_Krickestro::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/krickestro.bin"
+.endif
+	.align 2
+Cry_Solclipse::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/solclipse.bin"
+.endif
+	.align 2
+Cry_Lunacrim::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/lunacrim.bin"
+.endif
+	.align 2
+Cry_Volugo::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/volugo.bin"
+.endif
+	.align 2
+Cry_Batango::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/batango.bin"
+.endif
+	.align 2
+Cry_Ledinaut::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/ledinaut.bin"
+.endif
+	.align 2
+Cry_Salticonda::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/salticonda.bin"
+.endif
+	.align 2
+Cry_Dustly::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/dustly.bin"
+.endif
+	.align 2
+Cry_Hauntflare::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/hauntflare.bin"
+.endif
+	.align 2
+Cry_Gengas::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/gengas.bin"
+.endif
+	.align 2
+Cry_Harpiary::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/harpiary.bin"
+.endif
+	.align 2
+Cry_MrPrime::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/mr_prime.bin"
+.endif
+	.align 2
+Cry_Regiaqua::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/regiaqua.bin"
+.endif
+	.align 2
+Cry_Regicosmo::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/regicosmo.bin"
+.endif
+	.align 2
+Cry_Kunturay::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/kunturay.bin"
+.endif
+	.align 2
+Cry_Pumakay::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/pumakay.bin"
+.endif
+	.align 2
+Cry_Yakuray::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/yakuray.bin"
+.endif
+	.align 2
+Cry_Mamallpa::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/mamallpa.bin"
+.endif
+.endif @ P_FU_SOORTEN
+@ FU_SOORTEN_END
 .endif @ P_CRIES_ENABLED
 
 .if TESTING == TRUE

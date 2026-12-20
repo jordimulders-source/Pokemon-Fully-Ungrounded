@@ -6227,6 +6227,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1376] - Cuyby-lijn: learnset concept ronde 1
 - Concept learnset Cuyby (21 moves) en Cuychu (41) met drie builds in `docs/concept/POKEMON.md` → Cavia; nog niet in de ROM.
 
-### [v.0.0.1377] - Palpaca-lijn: TM-compatibiliteit
+### [v.0.0.1377] - Animaties fysieke Cosmic-moves ronde 1
+- Eigen animaties voor Re-entry (omhoog, close-up met hitteschild, inslag, verkoold terug), Moonfall (maanbrok valt uit een sterrenhemel), Supernova, Gravity Assist, Barycenter (dubbelster om een lichtend middelpunt, Speed-stromen kruisen) en Liftoff (`data/battle_anim_scripts_fu_e/f.s`, nieuwe graphics `fu_moon_chunk.png`, `fu_heat_shield.png`).
+- Jordi: Re-entry, Moonfall en Barycenter goed ("verder vind ik ze tof"; Re-entry: "bij re-entry is het niet heel erg"). Gravity Assist en Liftoff: "graag zonder dat de sprite van plek verandert, dat ziet er met de rug gek uit"; Supernova: "graag zonder dat de sprite beweegt, dat ziet er gek uit omdat de onderkant dan duidelijk geknipt eruit ziet". Ronde 2 loopt.
+
+### [v.0.0.1378] - Palpaca-lijn: TM-compatibiliteit
 - Jordi: "ja" op de TM-lijst. Palpaca, Llamauler en Cholucha: Drain Punch, Brick Break, Bulk Up, Close Combat, Taunt, Fake Out, Earthquake, Dig, Rock Tomb, Stone Edge, High Horsepower, Poison Jab, Knock Off, Iron Head, Wild Charge, Toxic, Hidden Power, Sunny Day, Rain Dance, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Strength, Rock Smash. Automatisch erbij: Dim Mak (via Drain Punch), Rolling Thunder (Cholucha, via High Jump Kick) en tutor-moves uit de learnset (Body Slam, Counter, Seismic Toss).
 - `fu_data.json` kent nu het veld `tm`; `fu_soorten.py` zet daarmee `all_learnables.json` (level-up + egg moves + TM's). `make -j4` en `make battlesim` bouwen.

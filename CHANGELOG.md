@@ -5831,3 +5831,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Stellet ("kan je de glimlach weghalen en de vleugel vervangen door de originele vleugel gespiegeld, de positie klopt wel"): glimlach in de kopkleur, Gemini-vleugel weg (lijf aangevuld), de vleugel uit de front gespiegeld op dezelfde plek in drie maten (1×, 1,5×, 2×) om uit te kiezen.
 - Hitmongroove ("het hoofd klopt niet ... liever wel de goede pose, maar als dat niet kan iig het juiste ontwerp"): prompt herschreven per onderdeel; handstand van achteren blijft, het hoofd = rond glad bruin hoofd met de kleine ronde oortjes van de front, geen knobbels of naden.
 - Totaal 83 ruggen af; nog niet in de ROM.
+
+### [v.0.0.1298] - Ruggen: 87 af; Stellet-prompt opnieuw opgemeten
+- Geknipt en af: Shuppetto 46, Dundragoon 43, Alphyena 43, Bibuilder 42 rijen (Jordi).
+- Stellet: de vleugelvarianten (front-vleugel 1×, 1,5×, 2× erop geplakt) afgekeurd ("allemaal belachelijk slecht ... een kleine vleugel helemaal uitrekken"); weggehaald uit de werkbank. Prompt nog eens helemaal opnieuw, nu per onderdeel opgemeten op de front: geen mond; vleugel = één klein plat vaantje, ±¾ van de kopbreedte en ±½ van de kophoogte, breder dan hoog, aanzet op de bovenrug net achter de nek, top op ooghoogte (lager dan de kop), naar links (gespiegeld), rechte bovenrand met felblauwe rand naar één scherpe punt, kort haakje aan de onderrand, glad lichtblauw vlak zonder lijnen, botten of schulpranden.
+- Lessen in `docs/lessen/GEMINI.md`: nooit een onderdeel opschalen; probleemgevallen per onderdeel opmeten.

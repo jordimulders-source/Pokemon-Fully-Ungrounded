@@ -122,21 +122,26 @@ Resultaat:
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 
-Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs are cut off by the bottom edge of the image.
+CAMERA: seen from behind and slightly above, from the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature fills the whole image from the left edge to the right edge and from its highest point down to the bottom edge. The feet are cut off by the bottom edge.
 
-PERSPECTIVE (most important): this is NOT a side view and NOT a profile. Imagine standing right behind the creature and looking over it, slightly from above: we see its BACK, the side that is turned away from the viewer on my image. The head is in the upper right: we see mainly the BACK of the round blue head, turned only a little to the right, so just the tip of the snout and a small part of the white eye peek out at the right edge of the head.
+PERSPECTIVE (most important): NOT a side view, NOT a profile. We stand right behind the creature and look over its back. The head is in the upper right of the image. We see mainly the BACK of the round head; it is turned only a little to the right, so only the tip of the snout and a small part of the white eye peek out at the right edge of the head.
 
-Parts, one by one (copy them from my image, only seen from behind):
-1. HEAD: round, bright blue, the same blue as on my image, with a light blue shine on top.
-2. BODY: small and round, not much bigger than the head. Its color is the same very pale white-blue as the round body on my image, plain and smooth on the back, with only soft light-blue shading at the edges and a thin darker blue-grey outline. The body is NOT bright blue.
-3. ARMS: two short bright blue arms with small pointed paws. They stick out a little on both sides of the pale body: one at the left side of the body, one at the right side next to the head, both clearly visible.
-4. WING: only ONE small wing, about as big as the head. Its base sits on the center of the pale back, its top is lower than the head, and it points up and to the left. Its shape is a simple smooth pointed leaf shape: a pale white-blue surface with a dark blue rim and one sharp blue point at its tip, exactly like the wing on my image. It has no bones, no fingers, no ribs, no scalloped or wavy edge and no row of spikes.
-5. TAIL: a short, thick, bright blue tail that comes out at the bottom of the body on the left and tapers to a point, with a tiny notch at the very end, exactly like the tail on my image. It is a land creature's tail, not a swimming tail.
+Parts, one by one. Copy each one from my image, only seen from behind:
+1. HEAD: round, bright blue, the same blue as on my image, with a light blue shine on top. NO MOUTH: the snout has no mouth line and no smile, exactly like my image.
+2. BODY: small and round, not much bigger than the head, the same very pale white-blue as the round body on my image, smooth on the back, with soft light-blue shading at the edges and a thin dark blue outline. The body is NOT bright blue.
+3. ARMS: two short bright blue arms with small pointed paws, one sticking out at the left side of the body and one at the right side next to the head. Both are visible.
+4. WING: copy the ONE small wing on my image (the pale part on the right of the body, behind the head) and mirror it, so on the back sprite it points to the LEFT.
+   - Size: small, only about three quarters of the head's width and about half of the head's height. It is wider than it is tall.
+   - Position: its base is on the upper back, just behind the neck. Its top is at the height of the eye, clearly LOWER than the top of the head. It sticks out sideways to the left and only a little upward.
+   - Shape: a small flat pennant, like a little flag: one straight top edge with a bright blue border that runs from a small rounded bump at the base outward and slightly down to ONE sharp dark point at the outer end; a short bottom edge with one small bright blue hook pointing down just before that point.
+   - Inside: one smooth very pale blue surface, with light blue shading in the upper half. No lines across it.
+   - It has NO bones, NO finger spines, NO ribs, NO membrane sections, NO scalloped or wavy edge, NO second point, and it is NOT bigger than the head.
+5. TAIL: short, thick and bright blue. It comes out at the bottom of the body on the left and tapers to a point with a tiny notch at the very end, exactly like the tail on my image. A land creature's tail: no fin, no fluke.
 6. FEET: two small bright blue feet at the bottom edge.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; a side view; a profile of the whole body; the whole face visible; a bright blue or dark blue body; missing arms; a bat wing with finger bones and a scalloped edge; a wing high up near the head; two wings; a flat two-lobed tail fluke at the end of the tail; a big tail sticking far out; a long neck; a smiling or open mouth; horns.
+AVOID: a small creature with empty space around it; a side view; a profile of the whole body; the whole face visible; a mouth or smile; a bright blue or dark blue body; missing arms; a bat wing; a big wing as large as the head or larger; a wing reaching up above the head; a line or bone across the wing; two wings; a flat two-lobed tail fluke; a long neck; horns.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

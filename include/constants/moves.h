@@ -1002,6 +1002,13 @@ enum __attribute__((packed)) Move
     MOVE_TOTALITY, // FU: Solclipse
     MOVE_CRIMSON_MOON, // FU: Lunacrim
     MOVE_HERO_DIVE, // FU: Ledinaut
+    // FU: fysieke Cosmic-moves (Jordi, 20 dec)
+    MOVE_RE_ENTRY, // FU
+    MOVE_MOONFALL, // FU
+    MOVE_SUPERNOVA, // FU
+    MOVE_GRAVITY_ASSIST, // FU
+    MOVE_BARYCENTER, // FU
+    MOVE_LIFTOFF, // FU
     MOVES_COUNT_GEN9,
 
     // Add any custom moves here, not further down!

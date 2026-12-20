@@ -48,3 +48,4 @@ Lees vóór C-code in gevechten, menu's/eigen schermen of event-scripts. Opgespl
 - Positie opnieuw meten na nieuwe ruggen: `python3 meet.py` in `graphics_proef/positie/`.
 - De ROM is boven 16 MB gekomen: het bestand is nu 32 MB (opvulling), dat is normaal.
 - Test: `testrom.py` met per script `givemon X` + `setwildbattle Y` + `dowildbattle` (X = rug, Y = front); Pokédex-pagina zien = Master Ball (`additem`) en in het actiemenu 2× R (laatst-gebruikte-bal); `givemon` van dezelfde soort vooraf zet hem al op gevangen, dan komt er geen pagina. `givemon` kent `shinyMode=SHINY_MODE_ALWAYS` (geen `isShiny`).
+- Een send-out-animatie moet eindigen met x2 = 0: `TryShinyAnimAfterMonAnim`/`WaitForMonAnimAfterLoad` wachten daarop, anders hangt een shiny-gevecht. Een nieuwe animatie testen: tijdelijke WILD_BATTLE_TEST met `Shiny(TRUE)` voor alle eigen soorten (20 dec, ANIM_V_SHAKE_H_SLIDE).

@@ -3704,7 +3704,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
             ANIMCMD_FRAME(0, 10),
         ),
         .frontAnimId = ANIM_H_SHAKE,
-        .enemyMonElevation = 0,
+        .enemyMonElevation = 8,
         .backPic = gMonBackPic_Missingraph,
         .backPicSize = MON_COORDS_SIZE(56, 40),
         .backPicYOffset = 0,
@@ -3713,8 +3713,8 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .shinyPalette = gMonShinyPalette_Missingraph,
         .iconSprite = gMonIcon_Missingraph,
         .iconPalIndex = 0,
-        .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
-        SHADOW(0, 2, SHADOW_SIZE_L)
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 12, SHADOW_SIZE_L)
         FOOTPRINT(Missingraph)
         .levelUpLearnset = sMissingraphLevelUpLearnset,
         .teachableLearnset = sMissingraphTeachableLearnset,
@@ -3762,7 +3762,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
             ANIMCMD_FRAME(0, 10),
         ),
         .frontAnimId = ANIM_V_SHAKE_H_SLIDE,
-        .enemyMonElevation = 0,
+        .enemyMonElevation = 10,
         .backPic = gMonBackPic_Errorlog,
         .backPicSize = MON_COORDS_SIZE(64, 40),
         .backPicYOffset = 0,
@@ -3771,8 +3771,8 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .shinyPalette = gMonShinyPalette_Errorlog,
         .iconSprite = gMonIcon_Errorlog,
         .iconPalIndex = 0,
-        .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
-        SHADOW(0, 2, SHADOW_SIZE_L)
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 14, SHADOW_SIZE_L)
         FOOTPRINT(Errorlog)
         .levelUpLearnset = sErrorlogLevelUpLearnset,
         .teachableLearnset = sErrorlogTeachableLearnset,
@@ -3820,7 +3820,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
             ANIMCMD_FRAME(0, 10),
         ),
         .frontAnimId = ANIM_H_SHAKE,
-        .enemyMonElevation = 0,
+        .enemyMonElevation = 4,
         .backPic = gMonBackPic_Malhydra,
         .backPicSize = MON_COORDS_SIZE(64, 64),
         .backPicYOffset = 0,
@@ -3829,8 +3829,8 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .shinyPalette = gMonShinyPalette_Malhydra,
         .iconSprite = gMonIcon_Malhydra,
         .iconPalIndex = 0,
-        .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
-        SHADOW(0, 2, SHADOW_SIZE_L)
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 8, SHADOW_SIZE_L)
         FOOTPRINT(Malhydra)
         .levelUpLearnset = sMalhydraLevelUpLearnset,
         .teachableLearnset = sMalhydraTeachableLearnset,

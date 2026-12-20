@@ -5975,3 +5975,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Families weer aan: Mime-lijn, Delibird, Poochyena (Jordi eerder: "moet terug"), Sunkern en Emolga (nodig voor Sunova, Volugo en Batango). Cries van Jynx, Hitmonlee en Hitmonchan aan voor hun regionale vorm (de soorten zelf blijven uit).
 - **VOORLOPIG** (gemarkeerd in `fu_families.h`): stats, abilities (plaatshouder Ball Fetch), moves, geslacht, catch rate/EXP/EV/groei/egg groups, Pokédex (categorie, maten, tekst), evoluties. Nog niet: regionale vormen als vorm in de Pokédex, kleurvarianten, overworld-sprites.
 - Getest: zes gevechten met eigen rug tegen eigen front (Kunturay/Pumakay, Yakuray/Mamallpa, Regicosmo/Regiaqua, Hitmonchan (regional)/Gnometrotter (Ice), Oricorio (cumbia)/DJ Rotom, Volugo/Starmie (regional)). `make -j4` en `make battlesim` bouwen. Vrij: ±15,0 MB. Overzicht: `docs/concept/SOORTEN_IN_ROM.md`.
+
+### [v.0.0.1329] - Zwevers Errorlog, Malhydra en Missingraph.; shiny-vastloper ANIM_V_SHAKE_H_SLIDE
+- Jordi: "errorlog mag wat hoger zweven", "malhydra en missingraph. ook indien dat nog niet was". In `graphics_proef/positie/zwevers.py`: Errorlog 10, Missingraph. 8, Malhydra 8 (meet.py kapt Malhydra af op 4: hoger raakt de bovenrand). positie.tsv opnieuw gemeten, `fu_soorten.py` opnieuw gedraaid.
+- Bug gerepareerd: `Anim_VerticalShakeHorizontalSlide` (en _Slow/_Fast) eindigde met x2 = ±1; `TryShinyAnimAfterMonAnim` wacht op x2 == 0, dus een shiny Hexpress of Errorlog liet het gevecht vastlopen (gevonden via de TIMEOUT in `test/battle/front_anim.c`). Nu zetten de drie varianten x2/y2 op 0 aan het eind.
+- Gecontroleerd: alle 135 eigen soorten als shiny wild gevecht in de testomgeving slagen; front_anim slaagt.

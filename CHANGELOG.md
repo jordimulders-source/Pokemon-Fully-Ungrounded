@@ -5851,3 +5851,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1301] - Ruggen: 99 af
 - Lunacrim 36 en Dustly 41 rijen geknipt (Jordi: "lunacrim 36, dustly 41"); in de werkbank op af.
+
+### [v.0.0.1302] - Ruggen: Grimer en Muk (regional) uit de werkbank
+- Grimer (regional) en Muk (regional) hebben al een rug in de ROM (`graphics/pokemon/grimer/hoenn/back.png`, `muk/hoenn/back.png`, uit Ungrounded); Jordi: "vanzelfsprekend" → in GOEDGEKEURD van `maak_data.py`, weg uit de werkbank (nu 123 soorten). Gecontroleerd: geen andere regional form in de werkbank heeft al een eigen rug in de ROM.

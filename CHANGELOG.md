@@ -6226,3 +6226,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1376] - Cuyby-lijn: learnset concept ronde 1
 - Concept learnset Cuyby (21 moves) en Cuychu (41) met drie builds in `docs/concept/POKEMON.md` → Cavia; nog niet in de ROM.
+
+### [v.0.0.1377] - Kiskiddo-lijn: abilities
+- Jordi: "Drought is wel prima, voor de rest abilities goed". Kiskiddo Keen Eye/Frisk, Princadee Keen Eye/Intimidate, Sunperor Drought in `fu_data.json` en de ROM. Evolutie Princadee → Sunperor zodra Princadee de signature move van Sunperor leert (lv 45); die move moet nog ontworpen worden (`POKEMON.md`).

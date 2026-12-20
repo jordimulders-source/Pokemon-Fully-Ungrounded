@@ -61,14 +61,17 @@
     "description": ["Its messy coat shields it from attacks", "and harsh weather alike. In dry grass,", "Cuychu is easily mistaken for a haystack."]
   },
   "KISKIDDO": {
+    "abilities": ["ABILITY_KEEN_EYE", "ABILITY_FRISK", "ABILITY_NONE"],
     "category": "Messenger",
     "description": ["Strong and proud messengers of the bird", "Pokémon. They keep an eye on everything,", "follow the orders of Princadee and", "worship Sunperor."]
   },
   "PRINCADEE": {
+    "abilities": ["ABILITY_KEEN_EYE", "ABILITY_INTIMIDATE", "ABILITY_NONE"],
     "category": "Crown Prince",
     "description": ["The crown prince of the Kiskiddo tribes.", "An army of Kiskiddo stands ready to obey", "its every command. It is able to fight,", "but hardly ever does."]
   },
   "SUNPEROR": {
+    "abilities": ["ABILITY_DROUGHT", "ABILITY_NONE", "ABILITY_NONE"],
     "category": "Sun King",
     "description": ["It carries its own tail as a staff,", "calling forth flames and psychic power", "with it. The larger its crown, the", "higher its rank among all Sunperor."]
   }

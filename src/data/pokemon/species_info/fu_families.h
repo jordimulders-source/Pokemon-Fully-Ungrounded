@@ -189,12 +189,12 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_BANDOLINGO] = // "Bandolingo"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 45,
+        .baseAttack    = 60,
+        .baseDefense   = 45,
+        .baseSpeed     = 85,
+        .baseSpAttack  = 35,
+        .baseSpDefense = 40,
         .types = MON_TYPES(TYPE_DARK),
         .catchRate = 45, // VOORLOPIG
         .expYield = 100, // VOORLOPIG
@@ -204,17 +204,19 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_PICKPOCKET, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Bandolingo"),
         .cryId = CRY_BANDOLINGO,
         .natDexNum = NATIONAL_DEX_BANDOLINGO,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Scavenger"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Quick and nimble, Bandolingo know no\n"
+            "other life than scavenging and stealing.\n"
+            "Their claws are made for running,\n"
+            "leaping, climbing and grabbing alike."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -247,12 +249,12 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_COATHIEF] = // "Coathief"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 65,
+        .baseAttack    = 90,
+        .baseDefense   = 60,
+        .baseSpeed     = 95,
+        .baseSpAttack  = 40,
+        .baseSpDefense = 55,
         .types = MON_TYPES(TYPE_DARK),
         .catchRate = 45, // VOORLOPIG
         .expYield = 100, // VOORLOPIG
@@ -262,17 +264,18 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_PICKPOCKET, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BLACK,
         .speciesName = _("Coathief"),
         .cryId = CRY_COATHIEF,
         .natDexNum = NATIONAL_DEX_COATHIEF,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Bandit"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Everyone thinks Coathief are cute, but\n"
+            "their gangs cause utter chaos, stealing\n"
+            "food from people and Pokémon alike."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -305,12 +308,12 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_VIGILOOT] = // "Vigiloot"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 80,
+        .baseAttack    = 120,
+        .baseDefense   = 70,
+        .baseSpeed     = 125,
+        .baseSpAttack  = 45,
+        .baseSpDefense = 85,
         .types = MON_TYPES(TYPE_DARK),
         .catchRate = 45, // VOORLOPIG
         .expYield = 100, // VOORLOPIG
@@ -320,17 +323,19 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_PICKPOCKET, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Vigiloot"),
         .cryId = CRY_VIGILOOT,
         .natDexNum = NATIONAL_DEX_VIGILOOT,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Vigilante"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Calculating and cunning, Vigiloot move\n"
+            "in the shadows. They look after weak\n"
+            "Pokémon that cannot fend for themselves,\n"
+            "which makes them hugely popular."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -378,17 +383,19 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_TRIAGE, ABILITY_HEALER, ABILITY_NONE },
         .bodyColor = BODY_COLOR_PINK,
         .speciesName = _("Nocticue"),
         .cryId = CRY_NOCTICUE,
         .natDexNum = NATIONAL_DEX_NOCTICUE,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Staring"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Nocticue can stare for hours without\n"
+            "blinking. Though unsettling, it is gentle\n"
+            "and rushes to heal anyone nearby who has\n"
+            "been lightly hurt."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -436,17 +443,19 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_TRIAGE, ABILITY_HEALER, ABILITY_NONE },
         .bodyColor = BODY_COLOR_PURPLE,
         .speciesName = _("Moonkey"),
         .cryId = CRY_MOONKEY,
         .natDexNum = NATIONAL_DEX_MOONKEY,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Half Moon"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Moonkey are only seen at night. When the\n"
+            "moon is half full, they appear out of\n"
+            "nowhere to search for injured Pokémon.\n"
+            "Their healing almost never fails."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -494,17 +503,19 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_TRIAGE, ABILITY_HEALER, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Curiqui"),
         .cryId = CRY_CURIQUI,
         .natDexNum = NATIONAL_DEX_CURIQUI,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Herbalist"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "A true magician, Curiqui can conjure any\n"
+            "plant out of thin air. Using its psychic\n"
+            "powers, it climbs through the sky on\n"
+            "vines and trees of its own making."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,

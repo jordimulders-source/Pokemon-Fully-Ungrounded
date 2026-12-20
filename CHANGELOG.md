@@ -6082,5 +6082,22 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1345] - Palpaca-lijn: Stamina en Rock Head
 - Jordi: "Stamina en Rock Heaed". Hele lijn: Stamina (slot 1) en Rock Head (slot 2), in `fu_data.json` en de ROM. `make -j4` en `make battlesim` bouwen.
 
-### [v.0.0.1346] - Cuyby-lijn: lore
+### [v.0.0.1346] - Nocticue-lijn: Pokédex, categorie en abilities in de ROM; nieuw statvoorstel
+- Gekozen (Jordi): Pokédex Nocticue A, Moonkey A, Curiqui A; categorieën Staring, Half Moon, Herbalist; abilities Triage en Healer ("Triage en Healer als abilities"). In `fu_data.json` en de ROM (generator opnieuw gedraaid).
+- Stats afgekeurd (Jordi: "100 sp atk is te hoog [...] dan klopt het niet dat sp atk de 1 na hoogste stat is"; "vergelijkbaar met de chansey line, maar dan niet zo overdreven"). Ter vergelijking uit de repo: Happiny 100/5/5/15/65/30, Chansey 250/5/5/35/105/50, Blissey 255/10/10/75/135/55.
+- Nieuw voorstel (HP/Atk/Def/SpA/SpD/Spe): Nocticue 80/20/40/40/75/55 (310), Moonkey 100/30/50/55/100/70 (405), Curiqui 130/35/65/70/135/90 (525). Nog niet in de ROM.
+- Jordi: "als die offensief te zwak wordt, is het niet leuk om een playthrough te doen, maar uiteraard kunnen we ook moves toevoegen zoals grass knot die minder afhankelijk zijn van stats" (in `POKEMON.md`, voor de moves).
+- Jordi: "en curiqui moet een signature move krijgen" (in `POKEMON.md`).
+
+### [v.0.0.1347] - Bandolingo-lijn: stats, ability en Pokédex in de ROM
+- Jordi: "Pickpocket, stats goed, bandolingo B, coathief A, Vigiloot B. Coathief Bandit, de rest goed".
+- In `fu_data.json` en de ROM (generator opnieuw gedraaid): ability Pickpocket voor de hele lijn; stats Bandolingo 45/60/45/35/40/85, Coathief 65/90/60/40/55/95, Vigiloot 80/120/70/45/85/125 (HP/Atk/Def/SpA/SpD/Spe); categorieën Scavenger, Bandit, Vigilante; Pokédex Bandolingo B, Coathief A, Vigiloot B (teksten in v0.0.1341). Vastgelegd in `POKEMON.md`.
+- Nog voorlopig: geslacht, moves, lengte/gewicht.
+
+### [v.0.0.1348] - Bandolingo-lijn: voorstellen tweede ability en signature Vigiloot
+- Jordi: "2 abilities moeten, vigiloot moet een signature move krijgen".
+- Tweede ability (voorstel): A Tough Claws (de klauwen), B Unburden (snelheid na itemverlies), C Super Luck ("berekenend").
+- Signature Vigiloot (voorstel, namen vrij in de repo): A **Smash and Grab** (Dark, 70, contact: steelt het item en wisselt daarna, het oude idee "graaien en wegwezen"); B **Share the Loot** (Dark, 80, contact: steelt het item; de gewonde partner met de laagste HP herstelt 1/4); C **Night Heist** (Dark, 80, contact: kritiek gegarandeerd in de eerste beurt dat Vigiloot in het veld staat: "als je ze ziet is het vaak al te laat").
+
+### [v.0.0.1349] - Cuyby-lijn: lore
 - Lore van Cuyby en Cuychu (Jordi) letterlijk in `docs/concept/POKEMON.md` → Cavia; verwijzing in beide SPEC's. "Sielo" komt nergens voor; navragen.

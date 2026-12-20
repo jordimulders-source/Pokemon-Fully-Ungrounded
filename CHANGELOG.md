@@ -5874,3 +5874,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Tien ruggen af en omgezet (`rug_af/`): DJ Rotom, Hitmonchan (regional), Hitmonlee (regional), Jynx (regional), Ludicolo (gaucho), Mr. Mime (regional), Mr. Prime, Poliwag, Poliwhirl en Poliwrath (regional). Totaal 127.
 - Volugo (Jordi: "Nu klopt het oog weer niet"): oog opgemeten op de front: zwart ovaaltje midden op de kop (niet op de snuitpunt), dunne witte ring die achteraan open is (C-vorm) en vooraan doorloopt in de witte snuitpunt.
 - Starmie (regional) (Jordi: "Er zijn twee lagen van het koekje en die moeten dus andersom zijn qua voorkant achterkant"): Gemini nam de omtrek van de front over. Prompt beschrijft nu per laag de puntrichting: vooraan de oranjebruine koekster met chocoladestukjes, punt OMLAAG; erachter de punten van de geglazuurde ster (achterkant, licht deeg), waarvan er één recht omhoog bovenaan in het midden steekt.
+
+### [v.0.0.1307] - Ruggen: legendaries, Volugo/Starmie/Regicosmo opnieuw
+- Vier ruggen af en omgezet: Mamallpa, Pumakay, Yakuray, Regiaqua. Totaal 131.
+- Volugo (Jordi: "oog/oogmasker klopt wederom niet"): prompt beschrijft nu het hoofd uit de ronde die Jordi goed vond (rond, ±1/5 van de breedte, vrij van de rand, groot zwart oog in een dikke witte ring van ±3/4 kopbreedte). Plus handversie in de werkbank: dat hoofd op het lijf en de vleugels van de laatste ronde.
+- Starmie (regional) (Jordi: "flinke hallucinatie qua vorm, links onder het midden klopt kleur/vorm niet, en dat middelste stuk is ook een beetje gek hoe het bovenin afkapt"): stap voor stap: één regelmatige ster op zijn kop (oranjebruin, chocoladestukjes), daarachter dezelfde ster rechtop waarvan alleen vijf gelijke lichte puntjes uitsteken; tien punten om en om, bovenaan een lichte punt.
+- Regicosmo (Jordi: "De planeten zitten verkeerd, de voeten hoeven niet in beeld, de rest zit te hoog"): posities opgemeten en gespiegeld; planeet laag en onderaan afgesneden, de twee rotsen eronder (voeten) buiten beeld, de vier andere naast de planeet op middenhoogte.
+- Kunturay: "Waarom is die kaal?" voorgelegd aan Jordi (kop of rug?).

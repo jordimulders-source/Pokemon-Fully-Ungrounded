@@ -102,18 +102,17 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 CAMERA: seen from behind and slightly above, from the left. The camera is CLOSE: the creature fills the whole image from the left edge to the right edge and from its highest point down to the bottom edge.
 
-My creature is made of TWO cookie stars of the SAME size, stacked on top of each other and turned against each other. On my image:
-- IN FRONT is the iced star: purple icing with white swirls, sprinkles and a jewel, with a pale tan dough rim. It points UP: one point straight up at the top center, two points to the far left and far right, two points down to the lower left and lower right.
-- BEHIND it is the plain cookie star: orange-brown baked dough with a few dark chocolate chips. It points DOWN: one point straight down at the bottom center, two points to the upper left and upper right, two points to the lower left and lower right at the sides. Only its tips stick out between the points of the iced star.
+My creature is made of TWO flat cookie stars of the SAME size lying on top of each other with the same center, turned against each other. On my image the purple iced star is in front (pointing UP) and the orange-brown cookie star with chocolate chips is behind it (pointing DOWN); only the tips of the back star show between the points of the front star.
 
-The back sprite shows the creature from the OTHER side, so the two layers SWAP. Do NOT copy the outline of my image; the outline changes:
-1. IN FRONT, closest to the viewer, now fully visible as one whole five-pointed star: the orange-brown cookie star with the dark chocolate chips. It points DOWN: one point straight down at the bottom center, two points to the upper left and upper right, two points out to the left and right just below the middle. There is NO point straight up at the top of this star; the top center of the front star is a notch between its two upper points.
-2. BEHIND it, only its tips visible: the iced star, seen from its back. Its back side is plain pale tan baked dough, the same pale tan as the rim on my image (lighter than the front star; the purple icing, swirls, sprinkles and jewel are on its other side, so they are NOT visible). Its five tips stick out in the notches of the front star: one tip straight UP at the top center, two tips to the far left and far right, two tips down to the lower left and lower right.
-3. So the top center of the whole creature is a pale tan tip from the BACK star, with an orange-brown point of the FRONT star on each side of it.
+The back sprite shows the creature from the other side, so the two layers SWAP. Draw it like this, step by step:
+1. Draw ONE clean, regular, symmetric five-pointed star, UPSIDE DOWN (like the star symbol turned upside down): one point straight DOWN at the bottom center, two points out to the left and right a little above the middle, and two points up to the upper left and upper right. All five points are the same length, with blunt rounded tips. This star is orange-brown baked cookie with lighter edges, a dark outline and six to eight small dark chocolate chips spread over it. It is the biggest, closest part and fills most of the image.
+2. Behind it, centered on exactly the same middle, the SECOND star, the same size but pointing UP: one point straight up at the top center, two to the far left and far right, two down to the lower left and lower right. It is completely hidden behind the front star EXCEPT its five tips, which stick out in the five gaps between the points of the front star. These five tips are plain pale tan dough (lighter than the front star), with a dark outline, all the same shape: a simple clean triangle with a blunt tip, no chips, no icing.
+3. The whole outline is ten points evenly spaced all around the center, like a clock, alternating: orange-brown point of the front star, pale tan tip of the back star, orange-brown, pale tan, and so on. Straight up at the top center is a pale tan tip; straight down at the bottom center is an orange-brown point.
+4. Nothing else: no extra pieces, no gaps or holes, no other shapes in the middle. The front star's surface is one smooth cookie from its center to its tips.
 
 Keep my creature's colors, art style, dark outline and proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; the same outline as my image; a front star with a point straight up; the iced star in front; purple, icing, swirls, sprinkles or the jewel; both stars the same color; sharp pointed tips; only five points; a face.
+AVOID: a small creature with empty space around it; the same outline as my image; a front star with a point straight up; uneven, crooked or extra points; more or fewer than ten points; the iced star in front; purple, icing, swirls, sprinkles or the jewel; chips on the pale tips; a cut-off or flattened point at the top; a face.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

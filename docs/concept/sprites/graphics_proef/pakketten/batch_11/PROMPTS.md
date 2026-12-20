@@ -70,19 +70,19 @@ Parts, one by one. Copy each one from my image, only seen from behind:
 2. LEFT WING: a long, NARROW, straight blade that runs diagonally from the body to the top left corner, longer and thinner than the right wing: a thin yellow strip with a dark grey band and a black outline along its outer edge, ending in a sharp tip.
 3. BODY: LONG and slender, dark grey, about two thirds of the image wide. It stretches from the head at the lower right all the way to the left, where a short dark tail stub sticks out. A white stripe runs along its underside, from the head toward the tail.
    WINGSUIT: the two yellow membranes are a wingsuit, not separate wings: they are skin stretched along the body, attached to the body along its WHOLE length, from the neck to the tail. Both membranes grow out of the long body, they do not stick out of one small point.
-4. HEAD: small, dark grey, round, about a quarter of the creature's height, at the lower right of the body, turned over its shoulder so we see the face from the side.
-5. EAR: only ONE long, narrow, pointed dark grey ear, sticking straight up from the head, about as long as the head is tall. It is plain dark grey, no yellow, no white inside.
-6. FACE (copy it exactly from my image, this is the most important part):
-   - The head and the face are VERY DARK grey, almost black, the same as the body, with only a little mid-grey shading on top. The face is NOT light grey.
-   - The eye sits in the MIDDLE of the side of the head, NOT on the tip of the snout: in front of the eye there is still dark grey head, then the snout.
-   - The eye is one SOLID BLACK oval, a little taller than wide, with ONE tiny white dot of shine in its lower half. It is small: about a quarter of the head's height.
-   - Around the black eye is a thin WHITE ring (one or two pixels), with pale blue-grey shading. The ring is NOT a closed circle: it is open at the back, on the side toward the ear and the neck, where dark grey skin breaks it, so it looks like the letter C opening backward.
-   - At the front and below, the white ring does not close either: it runs forward and down into a small white patch at the tip of the snout and the chin.
-   - So: black in the middle, a white C around it that flows into the white snout tip, dark grey around that. The eye is NOT a white eyeball with a pupil, NOT a closed white ring, NOT goggles or a lens on the tip of the head, and it does not look straight at the viewer.
+4. HEAD: round, dark grey, at the lower right end of the body, about ONE FIFTH of the image wide. The whole head is inside the image: there is a clear gap between the head and the right edge and the bottom edge; the head is NOT squeezed against the edge and NOT cut off. It is turned over its shoulder toward the viewer, so we see the side of the face.
+5. EAR: only ONE long, narrow, pointed dark grey ear, sticking straight up from the top of the head, about as long as the head is tall. Plain dark grey, no yellow, no white inside.
+6. EYE (the most important part, it has gone wrong many times):
+   - The eye is BIG and fully visible on the side of the head facing the viewer: a round WHITE ring about THREE QUARTERS of the head's width, sitting in the middle of the head.
+   - Inside the white ring is a round SOLID BLACK eye, about half as wide as the ring, with ONE small white dot of shine.
+   - The white ring has a little pale blue-grey shading and a dark outline around it; around the ring is the dark grey head.
+   - So it looks like a big round black eye in a thick white circle, clearly visible, like the eye of a lemur or a flying squirrel seen from the side.
+   - The eye is NOT tiny, NOT at the very tip of the head, NOT cut off by the edge, NOT a thin line or a slit, and NOT a white eyeball with a small pupil.
+7. Below the head the white stripe of the underside reaches the chin.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; a short or small body; wings sticking out of one point; curved, fin-shaped or bat wings; feathered wings; wings with a big black border; two ears; short ears; yellow or white inside the ear; a white eyeball with a pupil; a black ring, a closed white ring, goggles or a number 0 as the eye; the eye on the tip of the snout; a light grey face; a big head; a long neck; a smile.
+AVOID: a small creature with empty space around it; a short or small body; wings sticking out of one point; curved, fin-shaped or bat wings; feathered wings; wings with a big black border; two ears; short ears; yellow or white inside the ear; a white eyeball with a pupil; a tiny eye; the eye on the tip of the head; a head squeezed against or cut off by the right edge; a small head; a light grey face; a big head; a long neck; a smile.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

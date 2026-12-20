@@ -20,4 +20,5 @@ Eén map met alle goedgekeurde ruggen: `<stam>.png` (bestandsstam = front in NAM
 - **20 dec, ochtend (2):** Altaria, Baltoy, Pincurchin en Swablu (regional), Oricorio cumbia/samba/tango, ongeknipt. Totaal 112. Claydol (regional): handversie afgekeurd, de nieuwe Gemini-versie gebruikt.
 - **20 dec, ochtend (3):** Claydol (regional) (nieuwe Gemini-versie, Jordi: "laten we die van Gemini aanhouden omdat de hoek beter klopt"), Gengas, Lotad en Lombre (gaucho), Staryu (regional) gespiegeld (`SPIEGEL`). Lotad: oogwit werd een gat → `GEEN_GATEN`. Totaal 117.
 - **20 dec, ochtend (4):** DJ Rotom, Hitmonchan en Hitmonlee (regional), Jynx (regional), Ludicolo (gaucho), Mr. Mime (regional), Mr. Prime, Poliwag, Poliwhirl en Poliwrath (regional), alle tien in één keer goed. Totaal 127.
+- **20 dec, avond:** Mamallpa, Pumakay, Yakuray, Regiaqua. Totaal 131.
 - Nog niet in de ROM.

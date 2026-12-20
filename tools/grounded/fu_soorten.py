@@ -264,8 +264,9 @@ al_path = 'src/data/pokemon/all_learnables.json'
 al = json.load(open(al_path))
 for s in soorten:
     key = re.sub(r'(?!^)([A-Z]+)', r'_\1', s['symbool']).upper()
-    if key not in al:
-        al[key] = sorted({m for _, m in data.get(s['const'], {}).get('levelUp', [[1, 'MOVE_TACKLE'], [1, 'MOVE_GROWL']])})
+    d = data.get(s['const'], {})
+    if key not in al or 'tm' in d:   # met een besloten TM-lijst: learnables = level-up + egg moves + TM/HM's
+        al[key] = sorted({m for _, m in d.get('levelUp', [[1, 'MOVE_TACKLE'], [1, 'MOVE_GROWL']])} | set(d.get('eggMoves', [])) | set(d.get('tm', [])))
 open(al_path, 'w').write(json.dumps(al, indent=2) + '\n')
 
 # species_info

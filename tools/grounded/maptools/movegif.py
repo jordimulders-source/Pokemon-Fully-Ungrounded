@@ -1,0 +1,56 @@
+"""Neemt de animatie van een move op als GIF, in een echt gevecht (wilde Pokémon).
+Gebruik: python3.11 tools/grounded/maptools/movegif.py <uitmap> <SPECIES_GEBRUIKER> <MOVE_X> <uit.gif> [SPECIES_TEGENSTANDER] [--hp N]
+--hp N zet de HP van de gebruiker vóór de beurt op N (voor helende moves die bij volle HP falen).
+Bouwt een test-ROM met testrom.py (lv 5, dus gehoorzaam), wacht op het actiemenu, kiest de move
+en neemt op zolang gAnimScriptActive aan staat (plus wat frames ervoor en erna)."""
+import os, sys, time, subprocess
+os.environ['TZ'] = 'Etc/GMT-1'; time.tzset()
+HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
+sys.path.insert(0, HERE)
+args = [a for a in sys.argv[1:]]
+hp = None
+if '--hp' in args:
+    i = args.index('--hp'); hp = int(args[i + 1]); del args[i:i + 2]
+out, user, move, gif = args[:4]; foe = args[4] if len(args) > 4 else 'SPECIES_PALPACA'
+scr = ('setflag FLAG_SYS_POKEMON_GET; givemon %s, 5, move1=%s, move2=MOVE_NONE, move3=MOVE_NONE, move4=MOVE_NONE; '
+       'setwildbattle %s, 5; dowildbattle' % (user, move, foe))
+r = subprocess.run(['python3.11', os.path.join(HERE, 'testrom.py'), out, scr], capture_output=True, text=True)
+if r.returncode: print(r.stdout[-1500:], r.stderr[-1500:]); sys.exit(1)
+nm = subprocess.run(['arm-none-eabi-nm', os.path.join(REPO, 'pokeemerald.elf')], capture_output=True, text=True).stdout
+sym, keuze = {}, set()
+for l in nm.splitlines():
+    w = l.split()
+    if len(w) == 3:
+        sym[w[2]] = int(w[0], 16)
+        if w[2] == 'HandleInputChooseAction': keuze.add(int(w[0], 16) & ~1)  # statisch, in meerdere controllers
+from emu import Emu, load, debug_script
+from PIL import Image
+e = Emu(os.path.join(out, 'test.gba')); load(e, os.path.join(out, 'intro.bin'))
+mem = e.core.memory
+ctrl = lambda: mem.u32[sym['gBattlerControllerFuncs']] & ~1
+debug_script(e, 1); e.press('A', after=30)
+for _ in range(4000):
+    if ctrl() in keuze: break
+    e.run(1)
+else: sys.exit('geen actiemenu')
+if hp is not None: mem.u16[sym['gBattleMons'] + 42] = hp
+e.press('A', after=30); e.press('A', after=10)
+for _ in range(60):
+    if ctrl() == sym.get('HandleInputShowTargets', 0) & ~1: e.press('A', after=10); break
+    e.run(1)
+frames, buf, actief, na = [], [], False, 0
+for f in range(3000):
+    e.run(1); img = e.img.to_pil().convert('RGB')
+    on = mem.u8[sym['gAnimScriptActive']]
+    if on and not actief: actief = True; frames += buf[-20:]
+    buf.append(img)
+    if actief:
+        frames.append(img)
+        if not on:
+            na += 1
+            if na > 40: break
+        else: na = 0
+if not frames: sys.exit('geen animatie gezien')
+fr = [im.resize((480, 320), Image.NEAREST) for im in frames[::2]]
+fr[0].save(gif, save_all=True, append_images=fr[1:], duration=33, loop=0)
+print('opgenomen:', gif, len(frames), 'frames')

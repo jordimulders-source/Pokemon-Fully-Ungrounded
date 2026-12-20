@@ -6237,6 +6237,19 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1379] - Cuyby-lijn: learnset concept ronde 2
 - Feedback Jordi verwerkt (Leech Seed, Ingrain, Last Resort weg; Cuychu niet meer elk level een move; meer coverage: Ice Fang, Thunder Fang, Crunch, Super Fang). Cuyby 20, Cuychu 42 moves in `docs/concept/POKEMON.md`; nog niet in de ROM.
 
-### [v.0.0.1380] - Cuyby-lijn: learnset in de ROM
+### [v.0.0.1380] - Herbal Gift: eigen animatie
+- Jordi: "Maak een eigen animatie voor Herbal Gift". `gBattleAnimMove_HerbalGift` in `data/battle_anim_scripts_fu_h.s`: achtergrond kleurt groen, wortels groeien uit het niets rond Curiqui, bloemen en bladeren dwarrelen rond, genezende bolletjes, genezingsbellen en glinsters op het doelwit. Bestaande bouwstenen (Ingrain, Floral Healing, Aromatherapy); `CreateIngrainRoots`, `CreateIngrainOrbs` en `FloralHealingSpores` zijn nu globaal.
+- GIF: `docs/concept/moves/herbal_gift/herbal_gift.gif` (±7 s). Nieuw hulpmiddel `tools/grounded/maptools/movegif.py` (move-animatie in een echt gevecht als GIF opnemen).
+- `make -j4` en `make battlesim` bouwen; Herbal Gift-tests 5/5.
+- Jordi: "zorg dat het ongehoorzaam ding nooit meer gebeurt in tests". `testrom.py` zet nu vóór elk debugscript alle acht badges (ook `movegif.py` en `run.py` gaan daardoorheen); les in `docs/lessen/TESTEN.md` aangescherpt (lv ≤ 10 was niet genoeg).
+
+### [v.0.0.1381] - Kiskiddo-lijn: abilities
+- Jordi: "Drought is wel prima, voor de rest abilities goed". Kiskiddo Keen Eye/Frisk, Princadee Keen Eye/Intimidate, Sunperor Drought in `fu_data.json` en de ROM. Evolutie Princadee → Sunperor zodra Princadee de signature move van Sunperor leert (lv 45); die move moet nog ontworpen worden (`POKEMON.md`).
+
+### [v.0.0.1382] - Palpaca-lijn: TM-compatibiliteit
+- Jordi: "ja" op de TM-lijst. Palpaca, Llamauler en Cholucha: Drain Punch, Brick Break, Bulk Up, Close Combat, Taunt, Fake Out, Earthquake, Dig, Rock Tomb, Stone Edge, High Horsepower, Poison Jab, Knock Off, Iron Head, Wild Charge, Toxic, Hidden Power, Sunny Day, Rain Dance, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Strength, Rock Smash. Automatisch erbij: Dim Mak (via Drain Punch), Rolling Thunder (Cholucha, via High Jump Kick) en tutor-moves uit de learnset (Body Slam, Counter, Seismic Toss).
+- `fu_data.json` kent nu het veld `tm`; `fu_soorten.py` zet daarmee `all_learnables.json` (level-up + egg moves + TM's). `make -j4` en `make battlesim` bouwen.
+
+### [v.0.0.1383] - Cuyby-lijn: learnset in de ROM
 - Jordi: "Zet hem in de ROM". Learnset ronde 2 (Cuyby 20, Cuychu 43 regels: Cotton Guard bij de evolutie op lv 0 en op lv 1) in `fu_data.json` en de ROM. Egg moves nog leeg. Op de vraag over graven: geen Dig ("dan is die prima").
 - `make -j8` en `make battlesim -j8` bouwen.

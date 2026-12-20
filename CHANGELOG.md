@@ -5895,3 +5895,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1311] - Eigen sporen voor soorten zonder poten
 - Jordi: "eigen sporen, maar zoals pokemon dat zelf ook doet, bijv de schroef bij magnemite etc". De 42 soorten zonder poten krijgen een teken van een eigen kenmerk (o.a. Hexpress rails, Scrapstack wiel, Orbiwatch zonnepaneel, Krassault zuignappen, DJ Rotom muzieknoot, Lunacrim sikkel), met de hand in `graphics_proef/voetafdruk/tekens.py`; vel `sporen.png`. Nu hebben alle 137 soorten een afdruk.
+
+### [v.0.0.1312] - Uitgangspunten stats, abilities en movepools
+- Jordi's antwoorden op de vragen vóór het ontwerpen van stats/abilities/moves vastgelegd in `TODO.md` ("Soorten in de game zetten"): nut voor de hele game (eerder pieken mag, maar meenemen naar de League moet kunnen, zoals Emolga in Gen 5), machtsniveau per soort, eerst de nieuwe soorten, voorlopig geen hidden abilities, movepools zoals de Hoenn-soorten in Ungrounded, TM-compat op de Ungrounded-TM-lijst, Cosmic-moves eerst.

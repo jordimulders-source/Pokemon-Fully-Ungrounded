@@ -6098,3 +6098,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "2 abilities moeten, vigiloot moet een signature move krijgen".
 - Tweede ability (voorstel): A Tough Claws (de klauwen), B Unburden (snelheid na itemverlies), C Super Luck ("berekenend").
 - Signature Vigiloot (voorstel, namen vrij in de repo): A **Smash and Grab** (Dark, 70, contact: steelt het item en wisselt daarna, het oude idee "graaien en wegwezen"); B **Share the Loot** (Dark, 80, contact: steelt het item; de gewonde partner met de laagste HP herstelt 1/4); C **Night Heist** (Dark, 80, contact: kritiek gegarandeerd in de eerste beurt dat Vigiloot in het veld staat: "als je ze ziet is het vaak al te laat").
+
+### [v.0.0.1349] - Nocticue-lijn: stats in de ROM
+- Jordi: "Stats zijn goed, zet ze in de ROM". Nocticue 80/20/40/40/75/55, Moonkey 100/30/50/55/100/70, Curiqui 130/35/65/70/135/90 (HP/Atk/Def/SpA/SpD/Spe) in `fu_data.json` en de ROM (generator opnieuw gedraaid).
+- `make -j4` en `make battlesim` bouwen.

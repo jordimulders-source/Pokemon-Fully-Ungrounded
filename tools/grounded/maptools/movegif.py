@@ -12,7 +12,7 @@ hp = None
 if '--hp' in args:
     i = args.index('--hp'); hp = int(args[i + 1]); del args[i:i + 2]
 out, user, move, gif = args[:4]; foe = args[4] if len(args) > 4 else 'SPECIES_PALPACA'
-scr = ('setflag FLAG_SYS_POKEMON_GET; ' + ''.join('setflag FLAG_BADGE0%d_GET; ' % i for i in range(1, 9)) + 'givemon %s, 5, move1=%s, move2=MOVE_NONE, move3=MOVE_NONE, move4=MOVE_NONE; '
+scr = ('setflag FLAG_SYS_POKEMON_GET; givemon %s, 5, move1=%s, move2=MOVE_NONE, move3=MOVE_NONE, move4=MOVE_NONE; '
        'setwildbattle %s, 5; dowildbattle' % (user, move, foe))
 r = subprocess.run(['python3.11', os.path.join(HERE, 'testrom.py'), out, scr], capture_output=True, text=True)
 if r.returncode: print(r.stdout[-1500:], r.stderr[-1500:]); sys.exit(1)

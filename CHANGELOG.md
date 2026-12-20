@@ -6221,7 +6221,24 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1374] - Cuyby evolueert op level 20
 - Jordi: "Level 20". `EVO_LEVEL, 20` Cuyby → Cuychu in `fu_data.json` en de ROM. `make -j8` en `make battlesim -j8` bouwen.
 
-### [v.0.0.1375] - Herbal Gift: eigen animatie
+### [v.0.0.1375] - Kiskiddo-lijn: Pokédex en categorieën
+- Jordi: "Kiskiddo B messenger, Princadee A, Sunperor B sun king". Categorieën Messenger, Crown Prince en Sun King met de gekozen entries in `fu_data.json` en de ROM (`fu_soorten.py`); tekst ook in `docs/concept/POKEMON.md`.
+
+### [v.0.0.1376] - Cuyby-lijn: learnset concept ronde 1
+- Concept learnset Cuyby (21 moves) en Cuychu (41) met drie builds in `docs/concept/POKEMON.md` → Cavia; nog niet in de ROM.
+
+### [v.0.0.1377] - Animaties fysieke Cosmic-moves ronde 1
+- Eigen animaties voor Re-entry (omhoog, close-up met hitteschild, inslag, verkoold terug), Moonfall (maanbrok valt uit een sterrenhemel), Supernova, Gravity Assist, Barycenter (dubbelster om een lichtend middelpunt, Speed-stromen kruisen) en Liftoff (`data/battle_anim_scripts_fu_e/f.s`, nieuwe graphics `fu_moon_chunk.png`, `fu_heat_shield.png`).
+- Jordi: Re-entry, Moonfall en Barycenter goed ("verder vind ik ze tof"; Re-entry: "bij re-entry is het niet heel erg"). Gravity Assist en Liftoff: "graag zonder dat de sprite van plek verandert, dat ziet er met de rug gek uit"; Supernova: "graag zonder dat de sprite beweegt, dat ziet er gek uit omdat de onderkant dan duidelijk geknipt eruit ziet". Ronde 2 loopt.
+
+### [v.0.0.1378] - Bandolingo-lijn: Super Luck
+- Jordi: "level 17 en 37". Bandolingo → Coathief op lv 17, Coathief → Vigiloot op lv 37 (`fu_data.json` `evolutions`, generator opnieuw gedraaid). Game en battle sim bouwen.
+
+### [v.0.0.1379] - Cuyby-lijn: learnset concept ronde 2
+- Feedback Jordi verwerkt (Leech Seed, Ingrain, Last Resort weg; Cuychu niet meer elk level een move; meer coverage: Ice Fang, Thunder Fang, Crunch, Super Fang). Cuyby 20, Cuychu 42 moves in `docs/concept/POKEMON.md`; nog niet in de ROM.
+
+### [v.0.0.1380] - Herbal Gift: eigen animatie
 - Jordi: "Maak een eigen animatie voor Herbal Gift". `gBattleAnimMove_HerbalGift` in `data/battle_anim_scripts_fu_h.s`: achtergrond kleurt groen, wortels groeien uit het niets rond Curiqui, bloemen en bladeren dwarrelen rond, genezende bolletjes, genezingsbellen en glinsters op het doelwit. Bestaande bouwstenen (Ingrain, Floral Healing, Aromatherapy); `CreateIngrainRoots`, `CreateIngrainOrbs` en `FloralHealingSpores` zijn nu globaal.
 - GIF: `docs/concept/moves/herbal_gift/herbal_gift.gif` (±7 s). Nieuw hulpmiddel `tools/grounded/maptools/movegif.py` (move-animatie in een echt gevecht als GIF opnemen).
 - `make -j4` en `make battlesim` bouwen; Herbal Gift-tests 5/5.
+- Jordi: "zorg dat het ongehoorzaam ding nooit meer gebeurt in tests". `testrom.py` zet nu vóór elk debugscript alle acht badges (ook `movegif.py` en `run.py` gaan daardoorheen); les in `docs/lessen/TESTEN.md` aangescherpt (lv ≤ 10 was niet genoeg).

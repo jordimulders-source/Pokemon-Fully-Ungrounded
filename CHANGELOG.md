@@ -6279,3 +6279,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1389] - Herbal Gift: animatie korter (ronde 2)
 - Jordi: "is 7 seconden niet net wat te lang?" (r1: animatie ±6 s, GIF ±7 s). Ronde 2 ±1,8 s: kortere wortels die tegelijk opkomen, minder bloemen/bladeren, genezende bolletjes eruit, bellen en glinsters overlappen. In de ROM.
 - GIF's: `docs/concept/moves/herbal_gift/herbal_gift_r1.gif` en `herbal_gift_r2.gif`.
+
+### [v.0.0.1390] - movegif.py: hele animatie opnemen
+- Jordi: "dit is niet de hele gif toch?" / "gezien er al van alles hangt aan het begin". `movegif.py` wachtte na het kiezen van de move tot ±1 s op een doelkeuze zonder op te nemen; nu neemt hij elk frame op vanaf de keuze en meldt de duur van de animatie.
+- Opnieuw opgenomen: Herbal Gift r1 7,4 s, r2 2,9 s (eerder te kort gemeten als ±6 en ±1,8 s). R2 staat in de ROM.

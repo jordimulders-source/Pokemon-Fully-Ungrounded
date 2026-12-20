@@ -5875,7 +5875,56 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Volugo (Jordi: "Nu klopt het oog weer niet"): oog opgemeten op de front: zwart ovaaltje midden op de kop (niet op de snuitpunt), dunne witte ring die achteraan open is (C-vorm) en vooraan doorloopt in de witte snuitpunt.
 - Starmie (regional) (Jordi: "Er zijn twee lagen van het koekje en die moeten dus andersom zijn qua voorkant achterkant"): Gemini nam de omtrek van de front over. Prompt beschrijft nu per laag de puntrichting: vooraan de oranjebruine koekster met chocoladestukjes, punt OMLAAG; erachter de punten van de geglazuurde ster (achterkant, licht deeg), waarvan er één recht omhoog bovenaan in het midden steekt.
 
-### [v.0.0.1307] - Ruggen: legendaries, Volugo/Starmie/Regicosmo opnieuw
+### [v.0.0.1307] - Soorten in de game: taakverdeling
+- Overzicht van alles wat een soort nodig heeft om in de game te komen, met per onderdeel wie het doet (Jordi, 20 dec): `TODO.md` → "Soorten in de game zetten". Een nieuw gesprek per lijn.
+- Hitmonchan (regional) is puur Ice (Jordi: "Hitmonchan is puur Ice"); SPEC en IDEEEN.md bijgewerkt.
+- Shiny-vellen opnieuw aan Jordi getoond; voetafdrukken: keuze tussen bestaande hergebruiken of uitzetten.
+
+### [v.0.0.1308] - Gevechtspositie, shiny's ronde 2, voetafdrukproef, ontbrekende animaties
+- **Gevechtspositie** voor alle 137 soorten berekend (`graphics_proef/positie/`, `positie.tsv` + `vel.png`): yOffset = lege rijen onder de sprite (zelfde regel als de expansion), 25 zwevers met een hoogte naar vergelijkbare Gen 3-soorten. Nog niet in de ROM; 10 soorten wachten op hun rug.
+- **Shiny's ronde 2** (`shiny/vel_ronde2.png`): Jordi's punten (Bootoo oog wit en bek geel, Bandolingo-lijn opnieuw, Gnome-lijf, Capybara, Impala, Lotad sterker) en recepten voor de 8 soorten van na 27 nov (o.a. Pumakay, Yakuray, Mamallpa). Script gerepareerd (`slugs.py`, NAMEN.md als bron) en `SPLIT` voor Bootoo's oog/bek. Bij meerdere keuzes geldt A (Jordi).
+- **Voetafdrukken:** proefvel met 5 soorten, bestaand hergebruikt naast eigen (`graphics_proef/voetafdruk/`).
+- **Animaties:** vijf soorten (Cuyby, Cuychu, Zapacha, Soulibri, Gengas) hadden een frame 2 van vóór de batches maar nooit een animatie-id; voorstel toegevoegd aan `frame2/af/animids.txt`. De eerdere telling "133" telde oude werknamen mee.
+
+### [v.0.0.1309] - Shiny's gekozen, voetafdrukken vergeleken
+- Shiny's: Jordi koos "bandolingo lijn en gnomini B, de rest A"; alle 137 gekozen paletten in `graphics_proef/shiny/af/` (Bootoo's ROM-sprite heeft de indexsplitsing nodig).
+- Voetafdrukken: vergelijkingsvel met 40 bestaande Gen 1–3-afdrukken (`graphics_proef/voetafdruk/vergelijk.png`).
+
+### [v.0.0.1310] - Voetafdrukken voor alle soorten
+- Jordi: "maak maar footprints voor iederen". Alle 137 afdrukken gemaakt (`graphics_proef/voetafdruk/af/`), in Gen 3-stijl met handgetekende sjablonen per vorm en maat; soorten zonder poten krijgen, zoals in Gen 3, geen afdruk. Overzicht `vel.png`, vergelijking met bestaande afdrukken `vergelijk.png`. Nog niet in de ROM.
+
+### [v.0.0.1311] - Eigen sporen voor soorten zonder poten
+- Jordi: "eigen sporen, maar zoals pokemon dat zelf ook doet, bijv de schroef bij magnemite etc". De 42 soorten zonder poten krijgen een teken van een eigen kenmerk (o.a. Hexpress rails, Scrapstack wiel, Orbiwatch zonnepaneel, Krassault zuignappen, DJ Rotom muzieknoot, Lunacrim sikkel), met de hand in `graphics_proef/voetafdruk/tekens.py`; vel `sporen.png`. Nu hebben alle 137 soorten een afdruk.
+
+### [v.0.0.1312] - Afdrukken pootloze soorten opnieuw: wat de grond raakt
+- Jordi over de eigen sporen: "Dit zijn soms meer iconen dan voetafdrukken?" en "Rails is toch geen voetafdruk?"; regel bevestigd ("Ja want dat is bij alle pokemon zo"): de afdruk is het deel dat de grond raakt, geen spoor en geen icoon. De 42 opnieuw getekend (wielen van onderen, bodem van kano/kalebas/zandloper, buikschubben, zuignappen, onderkant van slijk; echte zwevers een klein teken zoals Regice/Claydol). Eerste versie in `tekens_v1.py`.
+
+### [v.0.0.1313] - Afdrukken: wielen als lijnen, rupsbanden, voeten
+- Jordi: "wielen laten geen wielafdruk achter maar een lijn, krassault ook, daar moeten rupsband afdrukken zijn. Jynx heeft gewoon voeten etc". Wagogogon, Hexpress, Capykart en Scrapstack (wiel) nu lijnen; Krassault rupsbandafdrukken; Jynx (regional) en Sipmate (ook zichtbare voetjes) voeten. Vorige versie in `tekens_v2.py`.
+
+### [v.0.0.1314] - Uitgangspunten stats, abilities en movepools
+- Jordi's antwoorden op de vragen vóór het ontwerpen van stats/abilities/moves vastgelegd in `TODO.md` ("Soorten in de game zetten"): nut voor de hele game (eerder pieken mag, maar meenemen naar de League moet kunnen, zoals Emolga in Gen 5), machtsniveau per soort, eerst de nieuwe soorten, voorlopig geen hidden abilities, movepools zoals de Hoenn-soorten in Ungrounded, TM-compat op de Ungrounded-TM-lijst, Cosmic-moves eerst.
+
+### [v.0.0.1315] - Eerste nieuwe Cosmic-moves gekozen
+- Jordi keurt Stardust (special 40, kans op accuracy −1) en Shooting Star (fysiek 40, +1 priority) goed; vastgelegd in `docs/concept/COSMIC.md`. Nog niet in de code.
+
+### [v.0.0.1316] - Eclipse wordt Cosmic
+- Jordi: "Eclipse wordt ook cosmic", keuze A: Eclipse (Solrock/Lunatone) is nu Rock/fysiek als Atk hoger is, anders **Cosmic**/special (was Psychic); ×1,5 op het eigen moment van de dag blijft. Beschrijving en test bijgewerkt.
+
+### [v.0.0.1317] - 11 nieuwe Cosmic-moves in de code
+- Stardust (sp 40, 30% acc −1, PP 30), Shooting Star (fys 40, +1 priority, PP 30), Wormhole (sp 70, wisselt, PP 20), Solar Flare (Scald als Cosmic, PP 15), Space Junk (eigen hazard naast Stealth Rock, schade naar Cosmic-effectiviteit, PP 20), Pulsar (sp 20 ×2–5, PP 20), Gamma Burst (sp 150/90, opladen, PP 5), Orbit (fys 50, Speed +1, PP 20); signatures Orbital Strike (Sputnot-lijn, sp 90, raakt altijd, ook in Fly/Dig/Dive, PP 10), Docking (Sputnot-lijn, heelt 50% + Def +1, PP 10), Event Horizon (Singulord-lijn, sp 90, doelwit kan niet wisselen zolang de gebruiker staat en verliest 1/8 per beurt, PP 10).
+- Nieuwe effecten `EFFECT_SPACE_JUNK`, `EFFECT_ORBITAL_STRIKE`, `EFFECT_DOCKING`, `EFFECT_EVENT_HORIZON`; AI kent Space Junk (als Stealth Rock) en Docking (als heal). Tests: `test/battle/grounded/cosmic_moves_2.c` (37, allemaal geslaagd).
+- Animaties voorlopig hergebruikt (Swift, Meteor Mash, Rapid Spin, Signal Beam, Hyperspace Hole, Flamethrower, Hyper Beam, Stealth Rock, Draco Meteor, Shift Gear, Dark Void) in `data/battle_anim_scripts_fu_a/b/c.s`; eigen animaties volgen.
+- Keuzes van de agent (open): Docking faalt helemaal onder Heal Block (ook de Def +1); Magic Guard voorkomt de 1/8 van Event Horizon; een Ghost onder Event Horizon kan wisselen maar krijgt de 1/8 wel als hij blijft.
+
+### [v.0.0.1318] - Eigen animaties voor de 11 Cosmic-moves
+- Alle nieuwe Cosmic-moves hebben een eigen animatie (drie agents, `data/battle_anim_scripts_fu_a/b/c.s`, `src/battle_anim_fu_a/b/c.c`), met een kosmisch palet (`fu_cosmic.pal`) en nieuwe graphics (`space_junk.png`, `fu_reticle.png`, `fu_dock_module.png`, `fu_accretion_disk.png`):
+  - Stardust: sterrenstof waait naar het doelwit en fonkelt na. Shooting Star: omhoog uit beeld, duikt als vallende ster in. Orbit: cirkelt twee keer om het doelwit en slaat toe. Pulsar: vuurtoren-bundels en een puls per treffer.
+  - Wormhole: draaiend wormgat met vervorming. Solar Flare: boog van gloeiend plasma. Gamma Burst: sterrenhemel, schermflits en dikke straal. Space Junk: afval zweeft naar de overkant; bij inwisselen vliegt het afval op de Pokémon af.
+  - Orbital Strike: vizier met lock-on, daarna een straal recht van boven. Docking: een module koppelt bovenop de gebruiker, daarna herstel en metaalglans. Event Horizon: zwart gat met accretieschijf zuigt het doelwit aan; eigen korte animatie aan het eind van de beurt.
+- Gekeken in beide richtingen; geen lekkende sprites in `all_anims.c` (beperkt tot de eigen moves). GIF's zijn naar Jordi gestuurd.
+
+### [v.0.0.1319] - Ruggen: legendaries, Volugo/Starmie/Regicosmo opnieuw
 - Vier ruggen af en omgezet: Mamallpa, Pumakay, Yakuray, Regiaqua. Totaal 131.
 - Volugo (Jordi: "oog/oogmasker klopt wederom niet"): prompt beschrijft nu het hoofd uit de ronde die Jordi goed vond (rond, ±1/5 van de breedte, vrij van de rand, groot zwart oog in een dikke witte ring van ±3/4 kopbreedte). Plus handversie in de werkbank: dat hoofd op het lijf en de vleugels van de laatste ronde.
 - Starmie (regional) (Jordi: "flinke hallucinatie qua vorm, links onder het midden klopt kleur/vorm niet, en dat middelste stuk is ook een beetje gek hoe het bovenin afkapt"): stap voor stap: één regelmatige ster op zijn kop (oranjebruin, chocoladestukjes), daarachter dezelfde ster rechtop waarvan alleen vijf gelijke lichte puntjes uitsteken; tien punten om en om, bovenaan een lichte punt.

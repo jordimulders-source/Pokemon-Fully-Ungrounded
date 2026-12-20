@@ -595,6 +595,26 @@ static bool32 HandleEndTurnPitcherTrap(enum BattlerId battler)
     return TRUE;
 }
 
+// FU: Event Horizon. Zolang de gebruiker in het veld staat verliest het doelwit 1/8 per beurt.
+static bool32 HandleEndTurnEventHorizon(enum BattlerId battler)
+{
+    u32 trapper = gBattleMons[battler].volatiles.eventHorizonBy;
+
+    gBattleStruct->eventState.endTurnBattler++;
+
+    if (trapper == 0
+     || !IsBattlerAlive(battler)
+     || !IsBattlerAlive(trapper - 1)
+     || IsAbilityAndRecord(battler, GetBattlerAbility(battler), ABILITY_MAGIC_GUARD))
+        return FALSE;
+
+    gBattleScripting.animArg1 = MOVE_EVENT_HORIZON & 0xFF;
+    gBattleScripting.animArg2 = MOVE_EVENT_HORIZON >> 8;
+    SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 8);
+    BattleScriptCall(BattleScript_EventHorizonTurnDmg);
+    return TRUE;
+}
+
 static bool32 HandleEndTurnPoison(enum BattlerId battler)
 {
     bool32 effect = FALSE;
@@ -1662,6 +1682,7 @@ static bool32 (*const sEndTurnEffectHandlers[])(enum BattlerId battler) =
     [ENDTURN_INGRAIN] = HandleEndTurnIngrain,
     [ENDTURN_LEECH_SEED] = HandleEndTurnLeechSeed,
     [ENDTURN_PITCHER_TRAP] = HandleEndTurnPitcherTrap, // Project Grounded
+    [ENDTURN_EVENT_HORIZON] = HandleEndTurnEventHorizon, // FU
     [ENDTURN_POISON] = HandleEndTurnPoison,
     [ENDTURN_BURN] = HandleEndTurnBurn,
     [ENDTURN_FROSTBITE] = HandleEndTurnFrostbite,

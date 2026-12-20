@@ -264,6 +264,7 @@ static const u8* const sBattleAnims_General[NUM_B_ANIMS_GENERAL] =
     [B_ANIM_POLLEN_HAZE_CONTINUES]  = gBattleAnimGeneral_PollenHaze, // Project Grounded
     [B_ANIM_BEAVER_DAM_BREAK]       = gBattleAnimGeneral_BeaverDamBreak, // Project Grounded
     [B_ANIM_MOAI_CRUMBLE]           = gBattleAnimGeneral_MoaiCrumble, // Project Grounded
+    [B_ANIM_SPACE_JUNK]             = gBattleAnimGeneral_SpaceJunk, // FU
     [B_ANIM_MON_SCARED]             = gBattleAnimGeneral_MonScared,
     [B_ANIM_GHOST_GET_OUT]          = gBattleAnimGeneral_GhostGetOut,
     [B_ANIM_SILPH_SCOPED]           = gBattleAnimGeneral_SilphScoped,

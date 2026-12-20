@@ -421,6 +421,19 @@ static bool32 TryHazardsOnSwitchIn(enum BattlerId battler, enum Ability ability,
             effect = TRUE;
         }
         break;
+    case HAZARDS_SPACE_JUNK: // FU: precies Stealth Rock, maar met Cosmic-effectiviteit
+        if (IsBattlerAffectedByHazards(battler, holdEffect, FALSE) && ability != ABILITY_MAGIC_GUARD)
+        {
+            gBattleStruct->passiveHpUpdate[battler] = GetStealthHazardDamage(TYPE_SIDE_HAZARD_SPACE_JUNK, battler);
+            if (gBattleStruct->passiveHpUpdate[battler] != 0)
+            {
+                gBattleScripting.battler = battler;
+                gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SPACEJUNKDMG;
+                BattleScriptCall(BattleScript_SpaceJunkDmgOnBattler);
+                effect = TRUE;
+            }
+        }
+        break;
     case HAZARDS_MOAI_WATCH: // Project Grounded
         if (IsBattlerAffectedByHazards(battler, holdEffect, FALSE) && ability != ABILITY_MAGIC_GUARD)
         {

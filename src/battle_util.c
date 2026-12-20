@@ -2620,6 +2620,7 @@ static bool32 SetStartingHazardStatus(enum Hazards hazard, u32 targetSide, u8 la
     case HAZARDS_MOAI_WATCH: // Project Grounded: geen begin-hazards
     case HAZARDS_BRAMBLES:
     case HAZARDS_OVERKILL:
+    case HAZARDS_SPACE_JUNK: // FU
     case HAZARDS_NONE:
     case HAZARDS_MAX_COUNT:
         break;
@@ -10867,6 +10868,8 @@ void RemoveHazardFromField(enum BattleSide side, enum Hazards hazardType)
 
 static bool32 CanMoveSkipAccuracyCheck(enum BattlerId battlerAtk, enum Move move)
 {
+    if (GetMoveEffect(move) == EFFECT_ORBITAL_STRIKE) // FU: raakt altijd, ook in Fly/Dig/Dive/Phantom Force (zoals No Guard)
+        return TRUE;
     return MoveAlwaysHitsOnSameType(move) && IS_BATTLER_OF_TYPE(battlerAtk, GetMoveType(move));
 }
 

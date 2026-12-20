@@ -9,6 +9,24 @@
 - **Cries:** alle af (Jordi, 19 dec: "alle cries af"); nog in de ROM zetten zodra Jordi dat zegt.
 - Nodig: soorten in de code (species_info, graphics, kreet-plaatshouder), frame 2, rug, stats, types/abilities, movesets/learnsets, en een manier om test fights te starten.
 
+## Soorten in de game zetten: taakverdeling (Jordi, 20 dec)
+Overzicht van alles wat een soort nodig heeft; per punt wie het doet.
+- **Claude zelf:** soortnummers (`SPECIES_*`, National Dex na Pecharunt, `species_enabled.h`); evoluties in de code (ook bij de bestaande soort voor de 14 Evolutions of existing Pokémon); catch rate, EXP-opbrengst, EV-opbrengst, groeisnelheid, vriendschap ("gebaseerd op andere pokemon"); egg groups, broedtijd en dergelijke; front, frame 2, rug, icoon en cry in de ROM; plaatsing in gevecht (hoogte/zweven) en Pokédex-schaal (volgt uit de lengte).
+- **In overleg:** base stats ("ik geef een soort idee en jij doet een goed voorstel en dan kijken we of het zo klopt"); abilities per Pokémon, misschien nieuwe; moves (level-up, TM/tutor, egg moves; "doen we allemaal samen"), misschien nieuwe; evolutiemethode en level per evolutie (samen); man/vrouw-verhouding ("bepalen we zelf").
+- **Pokédex** (categorie, lengte, gewicht, dex-tekst, volgorde): Claude doet een voorstel na de bespreking, in de dialoog; soms komt Jordi eerst met een idee, soms vraagt hij erom.
+- **Werkwijze:** een nieuw gesprek per lijn.
+- **Later / niet nu:** regel voor welke vorm (regionaal of origineel) je tegenkomt ("nog niet belangrijk"); overworld-sprites ("komt later"; zonder sprite krijgt een soort de vervangsprite van de expansion).
+- **Shiny's gekozen** (20 dec, `graphics_proef/shiny/af/`). **Voetafdrukken af** (20 dec, `graphics_proef/voetafdruk/af/`). Gevechtspositie berekend (`graphics_proef/positie/`).
+- Hitmonchan (regional) is puur Ice (Jordi, 20 dec).
+- **Uitgangspunten stats/abilities/moves (Jordi, 20 dec):**
+  - Elke Pokémon een nut, "voor de hele game het liefst, maar sommige pokemon zullen eerder pieken. Bij evolutions gebeurt dit geleidelijk, maar bijv Zapacha zal niet heel de game even sterk blijven. Desondanks moeten we het wel zo maken dat als je die vet vindt dat je die wel gewoon mee kan nemen naar de pokemon league, beetje zoals Emolga in gen 5".
+  - Machtsniveau: "Kijken we per soort, maar ze moeten zeker niet slechter worden dan wat er nu is".
+  - Eerst de nieuwe soorten. "Luvdisc hebben we al een niche gegeven. Delibird expres een evolutie bijv".
+  - "voorlopig geen hidden abilities, heb nog geen goede methode bedacht hoe dat een leuke mechanic kan zijn" (kern-ability dus in slot 1 of 2).
+  - Signature moves/abilities: "ik zal zeker suggesties doen, maar jouw suggesties zijn ook altijd welkom, al zal ik lang niet alles willen".
+  - Movepools: "vergelijkbaar met de Hoenn mons in Ungrounded. Baseer TM compability op de huidige TM loadout in Ungrounded". TM's zelf komen later.
+  - Cosmic-moves: "kunnen we nu nog gaan doen vooraf" (`docs/concept/COSMIC.md`).
+
 ## Fase 0: skelet (bezig)
 1. ~~Fork + repo opruimen~~ (bronbestanden weg, Ungrounded-docs naar `docs/ungrounded/`).
 2. ~~Spire, Battle Stadium en Battle Casino eruit~~ (v0.0.2).

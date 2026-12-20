@@ -74,3 +74,18 @@ Matchups en het besluit om het type te maken staan in `CONCEPT.md` (Nieuw type: 
 - **Fairy-nerf (Jordi, 4 dec):** "Heb ik nog niks over besloten, komt misschien wel helemaal niet." De typetabel van de andere types blijft zoals hij is.
 - **Buffs (Jordi, 4 dec):** "Buffs komen pas veel later aan bod" (o.a. Minior).
 - **8 dec (Jordi):** "Minior buff haal maar weg uit de to do lijst, evenals fairy nerf". Beide staan niet meer in `TODO.md` en `STAPPENPLAN.md`.
+
+## Nieuwe Cosmic-moves (20 dec)
+- **Goedgekeurd (Jordi: "Stardust en shooting star sws goed"):** Stardust (special, 40/100, 30% kans dat de accuracy van het doelwit 1 trap daalt) en Shooting Star (fysiek, 40/100, +1 priority).
+- Jordi: "kom met nog meer vette ideeën gebaseerd op ruimte verschijnselen. Daarnaast wil ik de sputnot lijn 2 signature moves geven, soort satellite shot sws. En de Singulord lijn ook iets". Voorstellen in de chat van 20 dec; keuzes volgen.
+- **Eclipse** (eigen move uit Ungrounded, Solrock/Lunatone) wordt Cosmic (Jordi, 20 dec, keuze A): Rock/fysiek of **Cosmic**/special. In de code (v0.0.1316).
+- **Gekozen (Jordi, 20 dec):** Wormhole, Solar Flare ("mag precies scald worden"), Space Junk, Pulsar, Gamma Burst, Orbit; Sputnot-lijn: Orbital Strike en Docking (Jordi: "Wordt docking niet te sterk? Of misschien kunnen we daar gewoon in de stats rekening mee houden"); Singulord-lijn: Event Horizon. Zero-G: "is precies Magnet Rise". Specificaties zoals voorgesteld in de chat:
+  - Stardust: special 40/100, 30% accuracy doelwit −1. Shooting Star: fysiek 40/100, +1 priority.
+  - Wormhole: special 70/100, de gebruiker wisselt daarna (Volt Switch).
+  - Solar Flare: Scald met type Cosmic (special 80/100, 30% brandwond).
+  - Space Junk: entry hazard, schade bij inwisselen naar Cosmic-effectiviteit (Stealth Rock van Cosmic).
+  - Pulsar: special 20/100, 2–5 keer. Gamma Burst: special 150/90, daarna opladen (Hyper Beam). Orbit: fysiek 50/100, eigen Speed +1.
+  - Orbital Strike (Sputnot-lijn): ±90, raakt altijd, ook in Fly/Dig/Dive; fysiek of special volgt uit de stats (voorlopig special).
+  - Docking (Sputnot-lijn): status, geneest 50% en Def +1.
+  - Event Horizon (Singulord-lijn): special ±90, het doelwit kan niet meer wisselen en verliest 1/8 HP per beurt.
+- **Open:** eigen signatures voor Solclipse, Lunacrim en Ledinaut (Jordi: "misschien voor hun evoluties nog een eigen signature? En voor Ledinaut ook iets").

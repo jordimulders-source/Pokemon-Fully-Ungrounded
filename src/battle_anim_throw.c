@@ -2456,6 +2456,9 @@ void AnimTask_GetTrappedMoveAnimId(u8 taskId)
     case MOVE_HYPHAL_SNARE:
         gBattleAnimArgs[0] = TRAP_ANIM_HYPHAL_SNARE;
         break;
+    case MOVE_EVENT_HORIZON: // FU
+        gBattleAnimArgs[0] = TRAP_ANIM_EVENT_HORIZON;
+        break;
     default:
         gBattleAnimArgs[0] = TRAP_ANIM_BIND;
         break;

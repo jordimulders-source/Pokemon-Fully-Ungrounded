@@ -6,7 +6,14 @@ Eén idee per lijn (evoluties delen het idee). Alleen voorstellen: niets in `gra
 - Paletten: `<slug>_shiny.pal` (JASC-PAL, 16 kleuren; `_B` = optie B), voorbeelden in `png/`.
 - Opnieuw maken: `python3 maak_shiny.py` (recepten in `recepten.py`); indexkaart als kijkhulp: `python3 maak_shiny.py idx <slug>`.
 
-Bij drie lijnen twee opties (A/B); de rest één voorstel.
+Bij drie lijnen twee opties (A/B); de rest één voorstel. **Bij meerdere keuzes geldt A** (Jordi, 20 dec: "bij shinies met meerdere keuzes mag je voor A gaan").
+
+## Ronde 2 (20 dec), vel `vel_ronde2.png`
+Jordi over ronde 1: "bootoo en bandolingo lijn vind ik niet zo mooi, bootoo mag wit oog gele mond en misschien nog een andere kleur, gnomini lijn mag het lichaam ook van kleur veranderen, capybara lijn verandert niet genoeg, impalar en lotad lijn zijn niet verschillend genoeg en waar zijn pumakay, yakuray en mamallpa?"
+- Pumakay, Yakuray en Mamallpa (en Tillegs, Harvestilt, Stellet, Supernyx, Singulord) zijn na 27 nov ontworpen en hadden nog geen recept; nu wel. Het script werkte niet meer sinds de soortenlijst in NAMEN.md staat en de bestanden hernoemd zijn: `slugs.py` koppelt spritepad → receptnaam (via de vorm van de sprite gevonden).
+- Bootoo: oog en bek-binnenkant delen zwart met de omlijning; `SPLIT` in `recepten.py` zet die pixels op vrije indexen 13–15 (normale kleur gelijk, dus de gewone sprite verandert niet; de ROM-sprite krijgt deze indexen mee).
+- Nieuwe ideeën: Bandolingo-lijn A goud / B zwart-zilver; Bootoo A oog wit + bek geel / B ook lijf kaneel; Gnome-lijn lijf A perzik / B hemelsblauw; Capybara A leigrijs-blauw / B rozerood; Impala A zwart staal / B groen patina; Lotad (gaucho) A hemelsblauw / B wijnrood; nieuwe soorten één voorstel. Standaard A, tenzij Jordi B kiest.
+
 
 
 ## New
@@ -93,3 +100,4 @@ Bij drie lijnen twee opties (A/B); de rest één voorstel.
 - Capykart: kar en capibara delen dezelfde paletindexen, dus de kar kleurt mee.
 - Lombre, Sunflora-evolutie en Poliwag hebben het kleinste verschil (gemeten); op het vel wel duidelijk zichtbaar.
 - Mr. Mime (bokser) is puur grijs: sepia via een vaste basisindex (`_base_grijs`), anders wordt het doel bij wit onzichtbaar.
+- **Keuze (Jordi, 20 dec): "bandolingo lijn en gnomini B, de rest A".** In `recepten.KEUZE`; de gekozen paletten van alle 137 staan in `af/<stam>_shiny.pal` (stam = bestandsnaam uit NAMEN.md). Let op: Bootoo's ROM-sprite moet de indexsplitsing (`SPLIT`, oog 13/14, bek 15) meekrijgen, anders werkt het shiny-palet niet.

@@ -324,6 +324,7 @@ enum VolatileFlags
     F(VOLATILE_PITCHER_TRAPPED_BY,          pitcherTrappedBy,              (enum BattlerId, MAX_BITS(4))) /* Project Grounded: Victreebel + 1 */ \
     F(VOLATILE_SILK_TRAPPED,                silkTrapped,                   (u32, 1)) /* Project Grounded: Silk Trap, kan niet ontsnappen */ \
     F(VOLATILE_TOTEM_GAZE,                  totemGaze,                     (u32, 1)) /* Project Grounded: Xatu */ \
+    F(VOLATILE_EVENT_HORIZON_BY,            eventHorizonBy,                (enum BattlerId, MAX_BITS(4))) /* FU: Event Horizon, gebruiker + 1 */ \
     F(VOLATILE_LIFE_BUOY,                   lifeBuoy,                      (u32, 1)) /* Project Grounded: Life Buoy, 1/4 HP terug bij uitwisselen */ \
     F(VOLATILE_VINTAGE_SPILL_COUNT,         vintageSpillCount,             (u32, UINT8_MAX)) /* Project Grounded: Vintage Spill-treffers sinds het inwisselen */ \
     F(VOLATILE_BEAVER_DAM,                  beaverDam,                     (u32, 1)) /* Project Grounded: stockpile-lagen zijn een beverdam */ \
@@ -434,6 +435,7 @@ enum Hazards
     HAZARDS_MOAI_WATCH, // Project Grounded: Probopass
     HAZARDS_BRAMBLES, // Project Grounded: Bramble Lash (een laag, 1/16)
     HAZARDS_OVERKILL, // Project Grounded: overtollige schade van Overkill
+    HAZARDS_SPACE_JUNK, // FU: Space Junk (zoals Stealth Rock, maar Cosmic)
     HAZARDS_MAX_COUNT,
 };
 
@@ -442,6 +444,7 @@ enum TypeSideHazard
 {
     TYPE_SIDE_HAZARD_POINTED_STONES = TYPE_ROCK,
     TYPE_SIDE_HAZARD_SHARP_STEEL    = TYPE_STEEL,
+    TYPE_SIDE_HAZARD_SPACE_JUNK     = TYPE_COSMIC, // FU
 };
 
 enum BattleTerrain

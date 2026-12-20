@@ -301,6 +301,8 @@ static void HandleSetEffectPreventEscape(struct BattleCalcValues *cv, struct Set
         gBattleMons[se->effectBattler].volatiles.escapePrevention = TRUE;
         gBattleMons[se->effectBattler].volatiles.battlerPreventingEscape = cv->battlerAtk;
     }
+    if (GetMoveEffect(cv->move) == EFFECT_EVENT_HORIZON && !gBattleMons[se->effectBattler].volatiles.eventHorizonBy) // FU
+        gBattleMons[se->effectBattler].volatiles.eventHorizonBy = cv->battlerAtk + 1;
     gBattlescriptCurrInstr = se->script;
 }
 

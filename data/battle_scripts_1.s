@@ -7225,3 +7225,46 @@ BattleScript_SuperSplashTsunami::
 	printstring STRINGID_SUPERSPLASHTSUNAMI
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_MonTookFutureAttackAfterMsg
+
+@ FU: Space Junk. Eigen hazard naast Stealth Rock: 1/8 x Cosmic-effectiviteit bij inwisselen.
+BattleScript_EffectSpaceJunk::
+	attackcanceler
+	setstealthrock BattleScript_ButItFailed
+	attackanimation
+	waitanimation
+	printstring STRINGID_SPACEJUNKFLOATS
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MoveEnd
+
+@ FU: Space Junk raakt wie inwisselt (sBATTLER = de inwisselaar).
+BattleScript_SpaceJunkDmgOnBattler::
+	playanimation BS_SCRIPTING, B_ANIM_SPACE_JUNK
+	waitanimation
+	goto BattleScript_DmgHazardsOnBattler
+
+@ FU: Docking (Sputnot-lijn). Heelt 1/2 en Def +1; faalt alleen bij volle HP en Def +6.
+BattleScript_EffectDocking::
+	attackcanceler
+	jumpiffullhp BS_ATTACKER, BattleScript_DockingFullHp
+	goto BattleScript_DockingDoAnim
+BattleScript_DockingFullHp:
+	jumpifstat BS_ATTACKER, CMP_EQUAL, STAT_DEF, MAX_STAT_STAGE, BattleScript_ButItFailed
+BattleScript_DockingDoAnim:
+	attackanimation
+	waitanimation
+	tryhealhalfhealth BS_ATTACKER, BattleScript_DockingDef
+	healthbarupdate BS_ATTACKER
+	datahpupdate BS_ATTACKER, ASSURANCE_DOUBLE
+	printstring STRINGID_PKMNREGAINEDHEALTH
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_DockingDef:
+	queuestatchange BS_ATTACKER, STAT_DEF, 1
+	trybattlerstatchange BS_ATTACKER, STAT_CHANGE_NO_FLAGS
+	goto BattleScript_MoveEnd
+
+@ FU: Event Horizon, eind van de beurt (gBattlerAttacker = het gebonden doelwit).
+BattleScript_EventHorizonTurnDmg::
+	playanimation BS_ATTACKER, B_ANIM_TURN_TRAP, sB_ANIM_ARG1
+	printstring STRINGID_EVENTHORIZONPULL
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_DoTurnDmg

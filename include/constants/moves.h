@@ -987,6 +987,18 @@ enum __attribute__((packed)) Move
     MOVE_DISCO_INFERNO, // Project Grounded: TM99, dansende vuurtrappen
     MOVE_OVERKILL, // Project Grounded: overtollige schade blijft liggen voor de volgende
     MOVE_MARIONETTE, // Project Grounded: Banette
+    // FU: Cosmic-moves (Jordi, 20 dec)
+    MOVE_STARDUST, // FU
+    MOVE_SHOOTING_STAR, // FU
+    MOVE_WORMHOLE, // FU
+    MOVE_SOLAR_FLARE, // FU
+    MOVE_SPACE_JUNK, // FU: Cosmic-hazard
+    MOVE_PULSAR, // FU
+    MOVE_GAMMA_BURST, // FU
+    MOVE_ORBIT, // FU
+    MOVE_ORBITAL_STRIKE, // FU: Sputnot-lijn
+    MOVE_DOCKING, // FU: Sputnot-lijn
+    MOVE_EVENT_HORIZON, // FU: Singulord-lijn
     MOVES_COUNT_GEN9,
 
     // Add any custom moves here, not further down!

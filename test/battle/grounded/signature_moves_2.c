@@ -4,8 +4,8 @@
 // Project Grounded: tweede ronde signature moves (Solrock/Lunatone, Spinda, Castform, Dustox, Linoone,
 // Chimecho, Relicanth, Swalot, Delcatty). Let op: Wobbuffet is in deze rom Psychic/Normal.
 
-// Eclipse: Rock (fysiek) als Atk hoger is, anders Psychic (speciaal); x1,5 op het eigen moment van de dag.
-SINGLE_BATTLE_TEST("Eclipse is Rock-type for a physical user and Psychic-type for a special user")
+// Eclipse: Rock (fysiek) als Atk hoger is, anders Cosmic (speciaal); x1,5 op het eigen moment van de dag.
+SINGLE_BATTLE_TEST("Eclipse is Rock-type for a physical user and Cosmic-type for a special user")
 {
     u32 species;
     PARAMETRIZE { species = SPECIES_SOLROCK; }

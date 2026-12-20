@@ -310,6 +310,7 @@ bool32 ShouldRecordStatusMove(enum Move move)
         case EFFECT_REFLECT:
         case EFFECT_SPIKES:
         case EFFECT_STEALTH_ROCK:
+        case EFFECT_SPACE_JUNK: // FU
         case EFFECT_STICKY_WEB:
         case EFFECT_TOXIC_SPIKES:
             return RandomPercentage(RNG_AI_ASSUME_STATUS_MEDIUM_ODDS, ASSUME_STATUS_MEDIUM_ODDS);
@@ -2003,6 +2004,7 @@ bool32 IsHazardMove(enum Move move)
     case EFFECT_STONE_AXE:
     case EFFECT_TOXIC_SPIKES:
     case EFFECT_BRAMBLE_LASH: // Project Grounded
+    case EFFECT_SPACE_JUNK: // FU
         return TRUE;
     default:
         break;

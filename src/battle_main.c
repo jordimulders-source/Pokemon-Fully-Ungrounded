@@ -2972,6 +2972,8 @@ static void ClearSetDataOnLeave(enum BattlerId battler)
             gBattleMons[i].volatiles.skyDropTarget = 0;
         if (gBattleMons[i].volatiles.pitcherTrappedBy == battler + 1) // Project Grounded: Victreebel weg, de beker ook
             gBattleMons[i].volatiles.pitcherTrappedBy = 0;
+        if (gBattleMons[i].volatiles.eventHorizonBy == battler + 1) // FU: gebruiker van Event Horizon weg, de binding ook
+            gBattleMons[i].volatiles.eventHorizonBy = 0;
     }
 
     ClearPursuitValuesIfSet(battler);
@@ -5648,7 +5650,7 @@ enum Type GetDynamicMoveType(struct Pokemon *mon, enum Move move, enum BattlerId
 
     switch (moveEffect)
     {
-    case EFFECT_ECLIPSE: // Project Grounded: fysiek = Rock (zon), speciaal = Psychic (maan)
+    case EFFECT_ECLIPSE: // Project Grounded: fysiek = Rock (zon), speciaal = Cosmic (maan; FU)
         if (state == MON_IN_BATTLE)
         {
             if (GetCategoryBasedOnStats(battler) == DAMAGE_CATEGORY_PHYSICAL)

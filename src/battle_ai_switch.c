@@ -1504,7 +1504,7 @@ void GetShouldSwitchMoveData(struct SwitchAiContext *switchContext)
             enum MoveEffect nonVolatileStatus = GetMoveNonVolatileStatus(aiMove);
             // Check if mon has an "important" status move
             if (aiMoveEffect == EFFECT_REFLECT || aiMoveEffect == EFFECT_LIGHT_SCREEN
-            || aiMoveEffect == EFFECT_SPIKES || aiMoveEffect == EFFECT_TOXIC_SPIKES || aiMoveEffect == EFFECT_STEALTH_ROCK || aiMoveEffect == EFFECT_STICKY_WEB || aiMoveEffect == EFFECT_LEECH_SEED
+            || aiMoveEffect == EFFECT_SPIKES || aiMoveEffect == EFFECT_TOXIC_SPIKES || aiMoveEffect == EFFECT_STEALTH_ROCK || aiMoveEffect == EFFECT_SPACE_JUNK || aiMoveEffect == EFFECT_STICKY_WEB || aiMoveEffect == EFFECT_LEECH_SEED
             || IsExplosionMove(aiMove)
             || nonVolatileStatus == MOVE_EFFECT_SLEEP
             || nonVolatileStatus == MOVE_EFFECT_TOXIC
@@ -1793,6 +1793,9 @@ static u32 GetSwitchinHazardsDamage(enum BattlerId battler)
         // Project Grounded: Moai Watch
         if (IsHazardOnSide(side, HAZARDS_MOAI_WATCH) && heldItemEffect != HOLD_EFFECT_HEAVY_DUTY_BOOTS)
             hazardDamage += GetMoaiWatchDamageByTypesAndHP(gBattleMons[battler].types[0], gBattleMons[battler].types[1], maxHP, gSideTimers[side].moaiWatchAmount);
+        // FU: Space Junk
+        if (IsHazardOnSide(side, HAZARDS_SPACE_JUNK) && heldItemEffect != HOLD_EFFECT_HEAVY_DUTY_BOOTS)
+            hazardDamage += GetStealthHazardDamage(TYPE_SIDE_HAZARD_SPACE_JUNK, battler);
         // Project Grounded: Bramble Lash
         if (IsHazardOnSide(side, HAZARDS_BRAMBLES) && heldItemEffect != HOLD_EFFECT_HEAVY_DUTY_BOOTS)
             hazardDamage += max(1, maxHP / 16);

@@ -366,6 +366,10 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_PKMNBLEWAWAYBRAMBLES] = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} cleared away the brambles!"), // Project Grounded
     [STRINGID_MARIONETTEPULL] = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} pulled {B_DEF_NAME_WITH_PREFIX2}'s strings!"), // Project Grounded
     [STRINGID_MARIONETTEHIT] = COMPOUND_STRING("{B_DEF_NAME_WITH_PREFIX} hit itself with {B_BUFF1}!"), // Project Grounded
+    [STRINGID_SPACEJUNKFLOATS] = COMPOUND_STRING("Space junk floats around {B_DEF_TEAM2} side!"), // FU
+    [STRINGID_SPACEJUNKDMG] = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} was hit by space junk!"), // FU
+    [STRINGID_SPACEJUNKDISAPPEARED] = COMPOUND_STRING("The space junk around {B_ATK_TEAM2} side drifted away!"), // FU
+    [STRINGID_EVENTHORIZONPULL] = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} is pulled toward the event horizon!"), // FU
     [STRINGID_TOTEMGAZEREADY]                       = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} stared into\nthe future. It didn't blink."),
     [STRINGID_TOTEMGAZEDODGE]                       = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} saw it coming!"),
     [STRINGID_BUBBLEDOME]                           = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} blew a dome\nof bubbles over {B_ATK_TEAM2} team!"),
@@ -1074,6 +1078,7 @@ const u16 gDmgHazardsStringIds[] =
     [B_MSG_BRAMBLESDMG]        = STRINGID_BRAMBLESDMG, // Project Grounded
     [B_MSG_BRAMBLESSPRANG]     = STRINGID_BRAMBLESSPRANG, // Project Grounded
     [B_MSG_OVERKILLDMG]        = STRINGID_OVERKILLDMG, // Project Grounded
+    [B_MSG_SPACEJUNKDMG]       = STRINGID_SPACEJUNKDMG, // FU
 };
 
 const u16 gSwitchInAbilityStringIds[] =
@@ -1522,6 +1527,7 @@ const u16 gRemoveHazardsStringIds[] =
     [HAZARDS_MOAI_WATCH] = STRINGID_MOAIDISAPPEARED,
     [HAZARDS_BRAMBLES] = STRINGID_BRAMBLESDISAPPEARED, // Project Grounded
     [HAZARDS_OVERKILL] = STRINGID_OVERKILLDISAPPEARED, // Project Grounded
+    [HAZARDS_SPACE_JUNK] = STRINGID_SPACEJUNKDISAPPEARED, // FU
 };
 
 const u16 gZenModeStringIds[] =

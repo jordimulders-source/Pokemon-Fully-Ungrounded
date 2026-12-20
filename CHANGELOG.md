@@ -6101,3 +6101,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1349] - Cuyby-lijn: lore
 - Lore van Cuyby en Cuychu (Jordi) letterlijk in `docs/concept/POKEMON.md` → Cavia; verwijzing in beide SPEC's. "Sielo" komt nergens voor; navragen.
+
+### [v.0.0.1350] - Regionaam Sielo terug in main
+- De regionaam **Sielo** (Jordi, 4 dec, v0.0.1018) stond alleen op de losse branch `claude/focused-planck-h4qh4b`, die een andere geschiedenis heeft en nooit in `main` kwam. Overgezet naar `REGIO.md`, CLAUDE.md en de Cuyby-lore in `POKEMON.md`; les in `docs/lessen/AGENTS.md`.
+- Nog na te lopen: wat er verder alleen op die branch staat (v0.0.1018–v0.0.1027: o.a. volgers en zes systemen eruit, ruilen, Cosmic-type, Datol Berry, Minior-buff/Fairy-nerf). Veel daarvan is later op `main` opnieuw gedaan.

@@ -6196,3 +6196,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Goed, in de ROM". Learnsets van Nocticue, Moonkey en Curiqui (ronde 3 + lv 1-moves van Curiqui) in `fu_data.json` en de ROM; evolutiemoves op lv 0 (Moonkey Moonlight, Curiqui Herbal Gift).
 - **Herbal Gift** (`MOVE_HERBAL_GIFT`, `EFFECT_HERBAL_GIFT`): Grass, status, 10 PP, doelwit gebruiker of partner; heelt 1/2 en geneest de status; faalt bij volle HP zonder status; healing move (Triage +3). AI gebruikt hem bij lage HP of een status. Animatie voorlopig Jungle Healing. Test: `test/battle/grounded/herbal_gift.c` (5/5).
 - `make -j4` en `make battlesim` bouwen. Vrij: ±15,0 MB.
+
+### [v.0.0.1368] - Cuyby-lijn: categorie en type
+- Jordi: "Guinea Pig en Haystack, cuychu normal, maar krijgt wel wat grass moves". Categorieën in de ROM; Cuychu blijft puur Normal (stond al zo). Grass-moves komen bij de movepool.
+- `make -j8` en `make battlesim -j8` bouwen.
+
+### [v.0.0.1369] - Bandolingo-lijn: Super Luck Bandolingo-lijn
+- Jordi: "allemaal": Vigiloot leert op lv 1 ook Bestow, Comeuppance, After You, Quick Guard en Fake Tears (51 moves). In de ROM; game en battle sim bouwen.
+- Coverage (typetabel uit de repo): de level-up-aanvalstypes (Dark, Normal, Steel, Flying, Bug, Ghost) raken 9 types supereffectief en geen enkel type of dubbeltype resist ze allemaal. Zwakke plek Fairy: alleen Metal Claw (50) raakt die supereffectief. TM-opties voor later (Ungrounded-TM-lijst): Close Combat/Brick Break, Poison Jab, Iron Head, Stone Edge, Play Rough.

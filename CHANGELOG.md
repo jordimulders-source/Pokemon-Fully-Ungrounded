@@ -6078,3 +6078,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1344] - Palpaca-lijn: status-moves en learnset ronde 3
 - Jordi kiest Block voor Llamauler, Coaching, Curse, Follow Me en Amnesia voor Cholucha, Water Gun (spuuggrap) bij Palpaca in de lv 10–19; Comet Punch (Cosmic) en Karate Chop erin. Learnset ronde 3 als concept in `POKEMON.md`.
+
+### [v.0.0.1345] - Palpaca-lijn: Stamina en Rock Head
+- Jordi: "Stamina en Rock Heaed". Hele lijn: Stamina (slot 1) en Rock Head (slot 2), in `fu_data.json` en de ROM. `make -j4` en `make battlesim` bouwen.

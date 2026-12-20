@@ -439,10 +439,11 @@ static const union AnimCmd *const sAnims_FuTwinkle[] =
 static const union AffineAnimCmd sAffineAnim_FuTwinkle[] =
 {
     AFFINEANIMCMD_FRAME(0x10, 0x10, 0, 0),
-    AFFINEANIMCMD_FRAME(0x50, 0x50, 0, 4),     // ping! tot 0x150
-    AFFINEANIMCMD_FRAME(-0x0C, -0x0C, 8, 4),
-    AFFINEANIMCMD_FRAME(0x0C, 0x0C, 8, 4),
-    AFFINEANIMCMD_FRAME(-0x14, -0x14, 8, 16),
+    AFFINEANIMCMD_FRAME(0x60, 0x60, 0, 3),     // ping! tot 0x130
+    AFFINEANIMCMD_FRAME(0x18, 0x18, 8, 4),     // groeit door tot 0x190 en draait
+    AFFINEANIMCMD_FRAME(-0x08, -0x08, 8, 4),
+    AFFINEANIMCMD_FRAME(0x08, 0x08, 8, 4),
+    AFFINEANIMCMD_FRAME(-0x30, -0x30, 16, 8),
     AFFINEANIMCMD_END,
 };
 
@@ -451,14 +452,23 @@ static const union AffineAnimCmd *const sAffineAnims_FuTwinkle[] =
     sAffineAnim_FuTwinkle,
 };
 
-// Waar de duik begint: schuin boven het doelwit, aan de kant van de gebruiker, net buiten beeld.
+// Gaat de duik naar rechts (gebruiker links van het doelwit)?
+static bool32 HeroDiveGoesRight(void)
+{
+    return GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2)
+         < GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
+}
+
+// Waar de duik begint: schuin (45 graden, zoals de komeet getekend is) boven het doelwit, aan de kant van de
+// gebruiker, net buiten beeld.
 static void GetHeroDiveStart(s16 *x, s16 *y)
 {
     s16 tx = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
-    s16 ax = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
+    s16 ty = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
+    s16 d = ty + 40;
 
-    *x = tx + (ax < tx ? -44 : 44);
-    *y = -36;
+    *x = tx + (HeroDiveGoesRight() ? -d : d);
+    *y = -40;
 }
 
 static void SpriteCB_FuTwinkle(struct Sprite *sprite)
@@ -466,8 +476,12 @@ static void SpriteCB_FuTwinkle(struct Sprite *sprite)
     s16 x, y;
 
     GetHeroDiveStart(&x, &y);
+    if (x < 16)
+        x = 16;
+    if (x > DISPLAY_WIDTH - 16)
+        x = DISPLAY_WIDTH - 16;
     sprite->x = x;
-    sprite->y = 12;
+    sprite->y = 14;
     sprite->callback = SpriteCB_FuTrail;
 }
 
@@ -483,43 +497,141 @@ const struct SpriteTemplate gFuHeroDiveTwinkleSpriteTemplate =
     .callback = SpriteCB_FuTwinkle,
 };
 
-// Vuist die vóór de duikende gebruiker uit vliegt; volgt de battler-sprite (data[0] = sprite-id, data[1..2] = richting).
-static const union AnimCmd sAnim_FuHeroFist[] =
+// Lock-on: een gouden ring (THIN_RING, in het script goud gekleurd) trekt zich samen om het doelwit.
+static const union AffineAnimCmd sAffineAnim_FuLockOn[] =
 {
-    ANIMCMD_FRAME(0, 1),
+    AFFINEANIMCMD_FRAME(0x200, 0x200, 0, 0),
+    AFFINEANIMCMD_FRAME(-0x1C, -0x1C, 0, 9),   // tot 0x104
+    AFFINEANIMCMD_FRAME(0x08, 0x08, 0, 2),     // klik
+    AFFINEANIMCMD_FRAME(-0x08, -0x08, 0, 2),
+    AFFINEANIMCMD_FRAME(0, 0, 0, 6),
+    AFFINEANIMCMD_FRAME(-0x20, -0x20, 0, 5),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd *const sAffineAnims_FuLockOn[] =
+{
+    sAffineAnim_FuLockOn,
+};
+
+static void SpriteCB_FuLockOn(struct Sprite *sprite)
+{
+    sprite->x = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
+    sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
+    sprite->callback = SpriteCB_FuTrail;
+}
+
+// args: geen
+const struct SpriteTemplate gFuHeroLockOnSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_THIN_RING,
+    .paletteTag = ANIM_TAG_THIN_RING,
+    .oam = &gOamData_AffineDouble_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = sAffineAnims_FuLockOn,
+    .callback = SpriteCB_FuLockOn,
+};
+
+// Sterren die bij de inslag alle kanten op spatten (geen affine: spaart OAM-matrices).
+// arg0: hoek (0-255), arg1: beginsnelheid (1/16 px per frame), arg2: duur
+static void SpriteCB_FuHeroBurst_Step(struct Sprite *sprite)
+{
+    sprite->data[2] += sprite->data[1];
+    sprite->data[1] -= sprite->data[1] / 10;
+    sprite->x2 = Cos(sprite->data[0], sprite->data[2] >> 4);
+    sprite->y2 = Sin(sprite->data[0], sprite->data[2] >> 4);
+    if (--sprite->data[3] < 8)
+        sprite->invisible = sprite->data[3] & 1;
+    if (sprite->data[3] <= 0)
+        DestroyAnimSprite(sprite);
+}
+
+static void SpriteCB_FuHeroBurst(struct Sprite *sprite)
+{
+    sprite->x = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
+    sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
+    sprite->data[0] = gBattleAnimArgs[0] & 0xFF;
+    sprite->data[1] = gBattleAnimArgs[1];
+    sprite->data[2] = 6 << 4;
+    sprite->data[3] = gBattleAnimArgs[2];
+    sprite->callback = SpriteCB_FuHeroBurst_Step;
+    sprite->callback(sprite);
+}
+
+const struct SpriteTemplate gFuHeroBurstStarSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_YELLOW_STAR,
+    .paletteTag = ANIM_TAG_YELLOW_STAR,
+    .oam = &gOamData_AffineOff_ObjNormal_32x32,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_FuHeroBurst,
+};
+
+static const union AnimCmd sAnim_FuHeroBurstSparkle[] =
+{
+    ANIMCMD_FRAME(4, 1),    // sparkle_3: groot kruis
     ANIMCMD_END,
 };
 
-static const union AnimCmd *const sAnims_FuHeroFist[] =
+static const union AnimCmd *const sAnims_FuHeroBurstSparkle[] =
 {
-    sAnim_FuHeroFist,
+    sAnim_FuHeroBurstSparkle,
 };
 
-static void SpriteCB_FuHeroFist(struct Sprite *sprite)
+const struct SpriteTemplate gFuHeroBurstSparkleSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_FU_COSMIC_SPARKLE,
+    .paletteTag = ANIM_TAG_FU_COSMIC_SPARKLE,
+    .oam = &gOamData_AffineOff_ObjNormal_16x16,
+    .anims = sAnims_FuHeroBurstSparkle,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_FuHeroBurst,
+};
+
+// Komeet (meteor.png van Superpower, 64x64, geen affine) om de duikende gebruiker: de kop zit op de gebruiker,
+// de staart vlamt erachter. data[0] = sprite-id gebruiker, data[1..2] = offset, data[3] = opruimen (bij de inslag).
+static void SpriteCB_FuHeroComet(struct Sprite *sprite)
 {
     struct Sprite *mon = &gSprites[sprite->data[0]];
 
     sprite->x = mon->x + mon->x2 + sprite->data[1];
     sprite->y = mon->y + mon->y2 + sprite->data[2];
-    if (sprite->data[3] != 0)   // de taak zet data[3] bij de inslag
+    if (sprite->data[3] != 0)
         DestroyAnimSprite(sprite);
 }
 
-static const struct SpriteTemplate sFuHeroFistSpriteTemplate =
+static const struct SpriteTemplate sFuHeroCometSpriteTemplate =
 {
-    .tileTag = ANIM_TAG_HANDS_AND_FEET,
-    .paletteTag = ANIM_TAG_HANDS_AND_FEET,
-    .oam = &gOamData_AffineOff_ObjNormal_32x32,
-    .anims = sAnims_FuHeroFist,
+    .tileTag = ANIM_TAG_METEOR,
+    .paletteTag = ANIM_TAG_METEOR,
+    .oam = &gOamData_AffineOff_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCB_FuHeroFist,
+    .callback = SpriteCB_FuHeroComet,
 };
 
 // Draaiing zodat de kop (boven in de sprite) in de bewegingsrichting (dx, dy) wijst.
 static u16 GetHeroDiveRotation(s16 dx, s16 dy)
 {
     return ArcTan2Neg(dx, dy) - 0x4000;
+}
+
+// De ruimte schuift voorbij (BG_COSMIC): StartSlidingBg met x gespiegeld als de duik naar links gaat.
+// Sliders tellen op; stoppen met setarg 7, -1. arg0/arg1: snelheid x/y (1/256 px per frame)
+void AnimTask_StartSlidingBg(u8 taskId);
+
+void AnimTask_FuHeroSpaceSlide(u8 taskId)
+{
+    if (!HeroDiveGoesRight())
+        gBattleAnimArgs[0] = -gBattleAnimArgs[0];
+    gBattleAnimArgs[2] = 0;
+    gBattleAnimArgs[3] = -1;
+    AnimTask_StartSlidingBg(taskId);
 }
 
 #define tSpriteId data[0]
@@ -531,17 +643,17 @@ static u16 GetHeroDiveRotation(s16 dx, s16 dy)
 #define tEndY     data[6]
 #define tRot      data[7]
 #define tScale    data[8]
-#define tFistId   data[9]
+#define tCometId  data[9]
 #define tSubprio  data[10]
 #define tDuration data[11]
 
-// Lichtspoor achter de gebruiker: een krimpende lichtbol, en om de frame een sterretje ernaast.
-static void FuHeroSpawnTrail(struct Sprite *mon, u8 big)
+// Lichtspoor achter de gebruiker: een lichtbol, en om de frame een sterretje ernaast.
+static void FuHeroSpawnTrail(struct Sprite *mon, u8 big, u8 spread)
 {
     FuD_CreateAnimSprite(&sFuHeroGlowSpriteTemplate, mon->x + mon->x2 + (big ? 0 : 3), mon->y + mon->y2, mon->subpriority + 1);
     if (big)
-        FuD_CreateAnimSprite(&sFuHeroTrailSpriteTemplate, mon->x + mon->x2 + (Random() % 21) - 10,
-                             mon->y + mon->y2 + (Random() % 21) - 10, mon->subpriority);
+        FuD_CreateAnimSprite(&sFuHeroTrailSpriteTemplate, mon->x + mon->x2 + (Random() % (2 * spread + 1)) - spread,
+                             mon->y + mon->y2 + (Random() % (2 * spread + 1)) - spread, mon->subpriority);
 }
 
 // Opstijgen: even inveren, dan rekt de gebruiker uit en schiet omhoog uit beeld (blijft daarna onzichtbaar).
@@ -569,19 +681,21 @@ static void AnimTask_FuHeroDiveRise_Step(u8 taskId)
     struct Sprite *mon = &gSprites[task->tSpriteId];
     s32 t = ++task->tTimer;
 
-    if (t <= 6)
+    if (t <= 8)
     {
-        // inveren: plat en breed (omgekeerde schaal: kleiner getal = groter)
-        SetSpriteRotScale(task->tSpriteId, 0x100 - t * 6, 0x100 + t * 10, 0);
-        mon->y2 = t;
+        // inveren: plat en breed (omgekeerde schaal: kleiner getal = groter), trillend van de kracht
+        SetSpriteRotScale(task->tSpriteId, 0x100 - t * 6, 0x100 + t * 12, 0);
+        mon->y2 = t + (t > 3 ? (t & 1) : 0);
+        mon->x2 = (t > 3) ? ((t & 1) ? 1 : -1) : 0;
     }
     else if (t <= 18)
     {
-        s32 k = t - 6;
+        s32 k = t - 8;
         // smal en lang, versnellend omhoog
-        SetSpriteRotScale(task->tSpriteId, 0x140, 0x100, 0);
-        mon->y2 = 6 - (task->tStartY * k * k) / 144;
-        FuHeroSpawnTrail(mon, k & 1);
+        mon->x2 = 0;
+        SetSpriteRotScale(task->tSpriteId, 0x160, 0xD0, 0);
+        mon->y2 = 8 - (task->tStartY * k * k) / 100;
+        FuHeroSpawnTrail(mon, TRUE, 12);
     }
     else
     {
@@ -592,7 +706,7 @@ static void AnimTask_FuHeroDiveRise_Step(u8 taskId)
     }
 }
 
-// Duik: van schuin boven buiten beeld recht op het doelwit, hoofd en vuist vooruit, met lichtspoor.
+// Duik: van schuin boven buiten beeld recht op het doelwit, kop vooruit, gehuld in een komeet met lichtspoor.
 // Eindigt met de gebruiker op het doelwit (x2/y2 en draaiing blijven staan voor de terugkeer).
 // arg0: duur van de duik
 static void AnimTask_FuHeroDiveDive_Step(u8 taskId);
@@ -603,6 +717,7 @@ void AnimTask_FuHeroDiveDive(u8 taskId)
     struct Sprite *mon;
     s16 sx, sy, ax, ay, tx, ty, dx, dy;
     u8 targetSpriteId;
+    bool32 right = HeroDiveGoesRight();
 
     task->tSpriteId = GetAnimBattlerSpriteId(ANIM_ATTACKER);
     if (task->tSpriteId == SPRITE_NONE)
@@ -625,28 +740,30 @@ void AnimTask_FuHeroDiveDive(u8 taskId)
     dx = task->tEndX - task->tStartX;
     dy = task->tEndY - task->tStartY;
     task->tRot = GetHeroDiveRotation(dx, dy);
-    // perspectief: wie naar achteren (de tegenstander) duikt wordt kleiner
-    task->tScale = IsOnPlayerSide(gBattleAnimAttacker) ? 0x150 : 0x100;
+    // perspectief: wie naar achteren (de tegenstander) duikt wordt kleiner, wie naar voren duikt groter
+    task->tScale = IsOnPlayerSide(gBattleAnimAttacker) ? 0x140 : 0xC8;
     task->tSubprio = mon->subpriority;
     targetSpriteId = GetAnimBattlerSpriteId(ANIM_TARGET);
     if (targetSpriteId != SPRITE_NONE)
-        mon->subpriority = gSprites[targetSpriteId].subpriority - 2;
+        mon->subpriority = gSprites[targetSpriteId].subpriority - 3;
     mon->x2 = task->tStartX;
     mon->y2 = task->tStartY;
     mon->invisible = FALSE;
     PrepareBattlerSpriteForRotScale(task->tSpriteId, ST_OAM_OBJ_NORMAL);
     SetSpriteRotScale(task->tSpriteId, task->tScale, task->tScale, task->tRot);
-    // vuist vooruit, een stuk voor de gebruiker in de duikrichting
-    task->tFistId = FuD_CreateAnimSprite(&sFuHeroFistSpriteTemplate, 0, 0, mon->subpriority - 1);
-    if (task->tFistId != MAX_SPRITES)
+    // komeet: meteor.png vliegt ongespiegeld naar rechtsboven (kop rechtsboven); verticaal gespiegeld zit de kop
+    // op de gebruiker en wijst de staart terug naar waar hij vandaan komt
+    task->tCometId = FuD_CreateAnimSprite(&sFuHeroCometSpriteTemplate, 0, 0, mon->subpriority + 1);
+    if (task->tCometId != MAX_SPRITES)
     {
-        s32 len = Sqrt(dx * dx + dy * dy);
-        struct Sprite *fist = &gSprites[task->tFistId];
-        fist->data[0] = task->tSpriteId;
-        fist->data[1] = len ? (dx * 26) / len : 0;
-        fist->data[2] = len ? (dy * 26) / len : 26;
-        fist->data[3] = 0;
-        fist->callback(fist);
+        struct Sprite *comet = &gSprites[task->tCometId];
+        comet->oam.matrixNum |= ST_OAM_VFLIP | (right ? 0 : ST_OAM_HFLIP);
+        comet->oam.priority = mon->oam.priority;
+        comet->data[0] = task->tSpriteId;
+        comet->data[1] = right ? -8 : 14;    // wie naar voren duikt is groter: staart verder naar achteren
+        comet->data[2] = right ? -9 : -16;
+        comet->data[3] = 0;
+        comet->callback(comet);
     }
     task->tTimer = 0;
     task->func = AnimTask_FuHeroDiveDive_Step;
@@ -659,23 +776,65 @@ static void AnimTask_FuHeroDiveDive_Step(u8 taskId)
     s32 t = ++task->tTimer;
     s32 n = task->tDuration;
 
-    // licht versnellend: f = t(t+n)/(2n^2)
-    s32 f = (t * (t + n) * 128) / (n * n);
+    // licht versnellend: f = t(t+2n)/(3n^2)
+    s32 f = (t * (t + 2 * n) * 256) / (3 * n * n);
     if (f > 256)
         f = 256;
     mon->x2 = task->tStartX + ((task->tEndX - task->tStartX) * f) / 256;
     mon->y2 = task->tStartY + ((task->tEndY - task->tStartY) * f) / 256;
-    FuHeroSpawnTrail(mon, t & 1);
+    FuHeroSpawnTrail(mon, t & 1, 18);
 
     if (t >= n)
     {
-        if (task->tFistId != MAX_SPRITES)
-            gSprites[task->tFistId].data[3] = 1;
+        if (task->tCometId != MAX_SPRITES)
+            gSprites[task->tCometId].data[3] = 1;
         DestroyAnimVisualTask(taskId);
     }
 }
 
-// Terugkeer: na de inslag veert de gebruiker in een boog terug naar zijn plek en draait weer rechtop.
+// Inslag: het doelwit wordt platgedrukt en veert na (squash and stretch). arg0: duur
+static void AnimTask_FuHeroDiveSquash_Step(u8 taskId);
+
+void AnimTask_FuHeroDiveSquash(u8 taskId)
+{
+    struct Task *task = &gTasks[taskId];
+
+    task->tSpriteId = GetAnimBattlerSpriteId(ANIM_TARGET);
+    if (task->tSpriteId == SPRITE_NONE)
+    {
+        DestroyAnimVisualTask(taskId);
+        return;
+    }
+    task->tDuration = gBattleAnimArgs[0] > 0 ? gBattleAnimArgs[0] : 1;
+    task->tTimer = 0;
+    PrepareBattlerSpriteForRotScale(task->tSpriteId, ST_OAM_OBJ_NORMAL);
+    task->func = AnimTask_FuHeroDiveSquash_Step;
+    AnimTask_FuHeroDiveSquash_Step(taskId);
+}
+
+static void AnimTask_FuHeroDiveSquash_Step(u8 taskId)
+{
+    struct Task *task = &gTasks[taskId];
+    struct Sprite *mon = &gSprites[task->tSpriteId];
+    s32 t = task->tTimer++;
+    s32 n = task->tDuration;
+    s32 k, s;
+
+    if (t >= n)
+    {
+        mon->y2 = 0;
+        ResetSpriteRotScale(task->tSpriteId);
+        DestroyAnimVisualTask(taskId);
+        return;
+    }
+    // uitdempende golf: plat en breed, dan hoog en smal, ... (omgekeerde schaal)
+    k = ((n - t) * 256) / n;
+    s = (k * Cos((t * 24) & 0xFF, 256)) / 256;
+    SetSpriteRotScale(task->tSpriteId, 0x100 - (0x48 * s) / 256, 0x100 + (0xA0 * s) / 256, 0);
+    mon->y2 = (s > 0) ? (18 * s) / 256 : (6 * s) / 256;
+}
+
+// Terugkeer: na de inslag zweeft de gebruiker met een salto in een boog terug naar zijn plek.
 // arg0: duur
 static void AnimTask_FuHeroDiveReturn_Step(u8 taskId);
 
@@ -697,7 +856,8 @@ void AnimTask_FuHeroDiveReturn(u8 taskId)
     task->tStartX = tx - mon->x;
     task->tStartY = ty - mon->y;
     task->tDuration = gBattleAnimArgs[0] > 0 ? gBattleAnimArgs[0] : 1;
-    task->tScale = IsOnPlayerSide(gBattleAnimAttacker) ? 0x150 : 0x100;
+    task->tScale = IsOnPlayerSide(gBattleAnimAttacker) ? 0x140 : 0xC8;
+    task->tPhase = HeroDiveGoesRight() ? 1 : -1;     // draairichting van de salto
     {
         // zelfde draaiing als aan het eind van de duik
         s16 sx, sy;
@@ -716,6 +876,7 @@ static void AnimTask_FuHeroDiveReturn_Step(u8 taskId)
     s32 t = ++task->tTimer;
     s32 n = task->tDuration;
     s32 rest = n - t;
+    u16 rot;
 
     if (t >= n)
     {
@@ -728,12 +889,13 @@ static void AnimTask_FuHeroDiveReturn_Step(u8 taskId)
     }
     // boog terug: lineair plus een sprong omhoog
     mon->x2 = (task->tStartX * rest) / n;
-    mon->y2 = (task->tStartY * rest) / n - Sin((t * 128) / n, 28);
-    // draait terug naar rechtop en schaal terug naar 1x
+    mon->y2 = (task->tStartY * rest) / n - Sin((t * 128) / n, 36);
+    // draait met een hele salto terug naar rechtop, schaal terug naar 1x
+    rot = (u16)((s16)task->tRot * rest / n) + (u16)(task->tPhase * ((t * 0x10000) / n));
     SetSpriteRotScale(task->tSpriteId,
                       0x100 + ((task->tScale - 0x100) * rest) / n,
                       0x100 + ((task->tScale - 0x100) * rest) / n,
-                      (u16)((s16)task->tRot * rest / n));
+                      rot);
 }
 
 #undef tSpriteId
@@ -745,6 +907,6 @@ static void AnimTask_FuHeroDiveReturn_Step(u8 taskId)
 #undef tEndY
 #undef tRot
 #undef tScale
-#undef tFistId
+#undef tCometId
 #undef tSubprio
 #undef tDuration

@@ -8,4 +8,5 @@ ZWEVERS = {
     'ledinaut': 8, 'dustly': 13, 'hauntflare': 8, 'shuppetto': 8,  # Ledian 8, Gastly 13, Banette 8
     'baltoy_regional': 4, 'claydol_regional': 10, 'swablu_regional': 12, 'altaria_regional': 8,
     'regicosmo': 6, 'kunturay': 6,  # Ho-Oh 6
+    'errorlog': 10, 'malhydra': 8, 'missingraph': 8,  # Jordi 20 dec: "errorlog mag wat hoger zweven", "malhydra en missingraph. ook"
 }

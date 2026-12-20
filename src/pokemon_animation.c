@@ -3527,6 +3527,8 @@ static void Anim_VerticalShakeHorizontalSlide_Slow(struct Sprite *sprite)
     {
         sprite->callback = WaitAnimEnd;
         sprite->data[6] = 0;
+        sprite->x2 = 0; // FU: anders blijft x2 op +-1 staan en wacht de shiny-animatie eeuwig (TryShinyAnimAfterMonAnim)
+        sprite->y2 = 0;
     }
     else
     {
@@ -3884,6 +3886,8 @@ static void Anim_VerticalShakeHorizontalSlide(struct Sprite *sprite)
     {
         sprite->callback = WaitAnimEnd;
         sprite->data[6] = 0;
+        sprite->x2 = 0; // FU: anders blijft x2 op +-1 staan en wacht de shiny-animatie eeuwig (TryShinyAnimAfterMonAnim)
+        sprite->y2 = 0;
     }
     else
     {
@@ -3918,6 +3922,8 @@ static void Anim_VerticalShakeHorizontalSlide_Fast(struct Sprite *sprite)
     {
         sprite->callback = WaitAnimEnd;
         sprite->data[6] = 0;
+        sprite->x2 = 0; // FU: anders blijft x2 op +-1 staan en wacht de shiny-animatie eeuwig (TryShinyAnimAfterMonAnim)
+        sprite->y2 = 0;
     }
     else
     {

@@ -5991,7 +5991,19 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - **Grootte rug vs front:** gemeten bij gen 1–3 (385 soorten): de rug is bijna altijd groter (oppervlak mediaan 1,34×, p90 1,85×, max 2,49× bij Togepi). Alleen Cuyby (3,46), Baltoy (regional) (3,01), Oddish (regional) (2,76), Hummlet (2,64), Swablu (regional) (2,61) en Glyptot (2,56) gaan daarboven. Jordi: "back sprites kunnen groter zijn dan front sprites, dus cuyby enzo hoeven niet te veranderen"; wil hij er later toch een kleiner: "evt de onderkant eraf knippen" (`KNIP`). A/B-proef (Jordi: "doe een a/b test met cuyby en de anderen"): `rug_af/ab/vel.png`, A = rug nu, B = onderkant eraf tot ≤ 1,85× de front (Cuyby 34, Baltoy (regional) 32, Oddish (regional) 36, Hummlet/Swablu (regional)/Glyptot 39 rijen; `ab_knip.py`); wacht op Jordi. Kleinere versies met een grover raster (`rug_af/klein.py`, `klein/vel.png`) alleen als naslag.
 - `rug_af/bouw.py` heeft nu een functie `bouw()` (zelfde uitkomst, gecontroleerd op alle 135 ruggen). `meet.py` en `fu_soorten.py` opnieuw gedraaid: geen wijzigingen.
 
-### [v.0.0.1332] - Ruggen in een gevecht bekeken: knippen, afgekapte zijkanten
+### [v.0.0.1332] - Hero Dive goedgekeurd
+- Jordi: "hero dive goed nu". Alle nieuwe Cosmic-moves en hun animaties zijn daarmee goedgekeurd.
+
+### [v.0.0.1332] - Zwevers Errorlog, Malhydra en Missingraph.; shiny-vastloper ANIM_V_SHAKE_H_SLIDE
+- Jordi: "errorlog mag wat hoger zweven", "malhydra en missingraph. ook indien dat nog niet was". In `graphics_proef/positie/zwevers.py`: Errorlog 10, Missingraph. 8, Malhydra 8 (meet.py kapt Malhydra af op 4: hoger raakt de bovenrand). positie.tsv opnieuw gemeten, `fu_soorten.py` opnieuw gedraaid.
+- Bug gerepareerd: `Anim_VerticalShakeHorizontalSlide` (en _Slow/_Fast) eindigde met x2 = ±1; `TryShinyAnimAfterMonAnim` wacht op x2 == 0, dus een shiny Hexpress of Errorlog liet het gevecht vastlopen (gevonden via de TIMEOUT in `test/battle/front_anim.c`). Nu zetten de drie varianten x2/y2 op 0 aan het eind.
+- Gecontroleerd: alle 135 eigen soorten als shiny wild gevecht in de testomgeving slagen; front_anim slaagt.
+
+### [v.0.0.1333] - Grimer en Muk (regional): nieuwe frame 2, shiny en icoon
+- Vergeleken met de Ungrounded-versies in de ROM: frontsprites waren pixel voor pixel gelijk; frame 2, shiny (olijfgroen → paars) en icoon verschilden. Jordi: "rechts" (de nieuwe).
+- `graphics/pokemon/{grimer,muk}/hoenn/`: anim_front.png (frame 2 uit `frame2/batch_d` en `batch_b`), shiny.pal (`shiny/af/`), icon.png (`*_hoenn/icoon/af/`). Animatie ANIM_V_SQUISH_AND_BOUNCE met FRAME(0,10) FRAME(1,15) FRAME(0,10), zoals gekozen in `animids.txt`. De rug blijft de Ungrounded-rug.
+
+### [v.0.0.1334] - Ruggen in een gevecht bekeken: knippen, afgekapte zijkanten
 - Jordi: afgeknipte ruggen "kan ik pas zien als ze in een battle zitten". Gevechtsscreenshots met mGBA (`rug_af/gevecht/run.py`: per soort een debugscript `givemon` + `setwildbattle SPECIES_PALPACA` + `dowildbattle`, screenshot bij het actiemenu; vel met `gevecht/vel.py`).
 - **Onderkant geknipt (`KNIP` in `bouw.py`):** Hummlet 39, Glyptot 39 rijen ("hummlet en glyptot prima"); B was bij Cuyby, Baltoy en Oddish te veel ("knip je teveel af"), in een gevecht gekozen uit mildere varianten (`gevecht/ab_gevecht.png`): Cuyby 54, Baltoy (regional) 48, Oddish (regional) 42 ("cuyby en baltoy de 2e en oddish de 4e"). Gevechtspositie opnieuw gemeten, `fu_soorten.py` gedraaid.
 - **Swablu (regional):** links én rechts afgekapt → nieuwe rugprompt in de werkbank (hele breedte, alleen de onderkant mag eraf), status open. Herbruikbaar: `pakketten/nieuwe_kader.py batch_NN "Soort" "reden"`.

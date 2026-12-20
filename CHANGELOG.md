@@ -6101,3 +6101,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1349] - Cuyby-lijn: lore
 - Lore van Cuyby en Cuychu (Jordi) letterlijk in `docs/concept/POKEMON.md` → Cavia; verwijzing in beide SPEC's. "Sielo" komt nergens voor; navragen.
+
+### [v.0.0.1350] - Bandolingo-lijn: Super Luck als tweede ability
+- Jordi: "super luck". In `fu_data.json` en de ROM: Pickpocket / Super Luck voor Bandolingo, Coathief en Vigiloot. Game en battle sim bouwen.
+- Signature Vigiloot nog open; Jordi: "pokemon moves hebben nooit meer dan 2 woorden toch?" (wel: o.a. High Jump Kick, Roar of Time, Make It Rain, Double Iron Bash; max. 16 tekens).

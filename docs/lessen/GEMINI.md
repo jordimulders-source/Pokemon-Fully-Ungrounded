@@ -426,3 +426,4 @@ Wanneer Jordi een ontwerp in Gemini laat maken en kiest, gelden deze regels **in
 - **Platte vormen (sterren, schijven) tekent Gemini plat en recht van voren** (Starmie, 20 dec): zeg expliciet driekwart, van achter-links, naar rechtsboven gedraaid, welke kant dichterbij/groter is, en "NOT a flat symmetric view".
 - **Rugprompt nooit "fills the whole image from the left edge to the right edge"** (Kunturay, 20 dec): dan knipt Gemini een vleugel af. Zeg: hele breedte in beeld met een witte marge, alleen de onderkant afgeknipt (kader zoals Dragonite).
 - **Rug groter dan front is normaal** (20 dec, gemeten): gen 1–3 mediaan 1,34× het oppervlak, max 2,49× (Togepi). Te groot = onderkant knippen (`KNIP`, Jordi), nooit verkleinen.
+- **Noem in een prompt geen bestaande sprite als voorbeeld** ("framed like Cyndaquil's back sprite"): Gemini krijgt alleen onze front, dus daar kan het niks mee (Jordi, 20 dec). Grootte en kader beschrijven t.o.v. de bijgevoegde front.

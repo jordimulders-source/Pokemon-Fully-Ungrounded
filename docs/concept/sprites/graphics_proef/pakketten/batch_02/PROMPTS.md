@@ -49,6 +49,25 @@ Resultaat:
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body.
+
+SIZE (the most important part, it went wrong before): do NOT zoom in too far. Compared with the size of the whole image, its head is about 1.4 times as wide and 1.4 times as tall as the head in my image, not bigger. There is a little white space above the head.
+
+Body plan (keep it): a perfectly round ball-shaped animal, as wide as it is tall, with no visible neck and no visible legs or body shape (it is one round ball), a black patch on one side of the head, orange-brown fur on the other side and over the back, cream fur on the lower half ending in a fringe along the bottom, two small round ears close together on top of the head (the ear on the black side is black, the other ear is orange-brown, both with a pink inside) and four tiny pink feet under the fringe; we see the round orange-brown back and rump and the cream fringe hanging down at the bottom like a skirt with only the tiny pink feet peeking out under it, with no tail; the head is turned in profile over its shoulder at the right side so one big dark eye, the small pink nose and one round ear are visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: anything cut off by the left, right or top edge of the image; a huge head that fills most of the image; a small creature with empty space around it; a tail; a long or pointed snout; a smiling or open mouth; long ears; big ears far apart on the sides of the head; two ears of the same color; a body that is longer than it is tall; a hamster or guinea pig body with a separate head, neck, haunches or legs.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Nieuwe prompt (Jordi, 20 dec: kop/rug te groot t.o.v. de front en de lijn; echte Gen 3-ruggen als maatstaf).
+
+### Rug (oud: grootte)
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
 Body plan (keep it): a perfectly round ball-shaped animal, as wide as it is tall, with no visible neck and no visible legs or body shape (it is one round ball), a black patch on one side of the head, orange-brown fur on the other side and over the back, cream fur on the lower half ending in a fringe along the bottom, two small round ears close together on top of the head (the ear on the black side is black, the other ear is orange-brown, both with a pink inside) and four tiny pink feet under the fringe; we see the round orange-brown back and rump and the cream fringe hanging down at the bottom like a skirt with only the tiny pink feet peeking out under it, with no tail; the head is turned in profile over its shoulder at the right side so one big dark eye, the small pink nose and one round ear are visible.

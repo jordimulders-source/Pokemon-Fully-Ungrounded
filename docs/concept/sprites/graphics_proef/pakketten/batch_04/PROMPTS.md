@@ -185,6 +185,25 @@ Resultaat:
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body.
+
+SIZE (the most important part, it went wrong before): do NOT zoom in too far. Compared with the size of the whole image, its head is about 1.35 times as wide and 1.35 times as tall as the head in my image, not bigger. There is a little white space above the head.
+
+Body plan (keep it): a small creature standing on two short green legs, with a short green body like a piece of cactus stem and a large round pink dragon-fruit head covered in scales with green tips; we see the pink scaly back of the head with the green scale tips and the green body below; the head is turned in profile over its shoulder at the right side so one orange eye and the small open mouth with one fang are visible; no tail.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: anything cut off by the left, right or top edge of the image; a huge head that fills most of the image; a small creature with empty space around it; a tail; leaves or a flower on the head; a smooth round head without scales; a long snout.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+Nieuwe prompt (Jordi, 20 dec: kop/rug te groot t.o.v. de front en de lijn; echte Gen 3-ruggen als maatstaf).
+
+### Rug (oud: grootte)
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
 Body plan (keep it): a small creature standing on two short green legs, with a short green body like a piece of cactus stem and a large round pink dragon-fruit head covered in scales with green tips; we see the pink scaly back of the head with the green scale tips and the green body below; the head is turned in profile over its shoulder at the right side so one orange eye and the small open mouth with one fang are visible; no tail.

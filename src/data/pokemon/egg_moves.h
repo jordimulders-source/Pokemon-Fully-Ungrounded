@@ -6390,9 +6390,21 @@ static const u16 sCuriquiEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sCuybyEggMoveLearnset[] = {
+    MOVE_PRESENT,
+    MOVE_TEATIME,
+    MOVE_COPYCAT,
+    MOVE_ENDURE,
+    MOVE_SWEET_SCENT,
+    MOVE_COTTON_SPORE,
     MOVE_UNAVAILABLE,
 };
 static const u16 sCuychuEggMoveLearnset[] = {
+    MOVE_PRESENT,
+    MOVE_TEATIME,
+    MOVE_COPYCAT,
+    MOVE_ENDURE,
+    MOVE_SWEET_SCENT,
+    MOVE_COTTON_SPORE,
     MOVE_UNAVAILABLE,
 };
 static const u16 sTillegsEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)

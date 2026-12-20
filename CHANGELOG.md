@@ -6197,5 +6197,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Guinea Pig en Haystack, cuychu normal, maar krijgt wel wat grass moves". Categorieën in de ROM; Cuychu blijft puur Normal (stond al zo). Grass-moves komen bij de movepool.
 - `make -j8` en `make battlesim -j8` bouwen.
 
-### [v.0.0.1369] - Cuyby evolueert op level 20
+### [v.0.0.1369] - Bandolingo-lijn: Super Luck Bandolingo-lijn
+- Jordi: "allemaal": Vigiloot leert op lv 1 ook Bestow, Comeuppance, After You, Quick Guard en Fake Tears (51 moves). In de ROM; game en battle sim bouwen.
+- Coverage (typetabel uit de repo): de level-up-aanvalstypes (Dark, Normal, Steel, Flying, Bug, Ghost) raken 9 types supereffectief en geen enkel type of dubbeltype resist ze allemaal. Zwakke plek Fairy: alleen Metal Claw (50) raakt die supereffectief. TM-opties voor later (Ungrounded-TM-lijst): Close Combat/Brick Break, Poison Jab, Iron Head, Stone Edge, Play Rough.
+
+### [v.0.0.1370] - Cuyby evolueert op level 20
 - Jordi: "Level 20". `EVO_LEVEL, 20` Cuyby → Cuychu in `fu_data.json` en de ROM. `make -j8` en `make battlesim -j8` bouwen.

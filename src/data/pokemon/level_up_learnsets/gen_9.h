@@ -23330,11 +23330,682 @@ static const struct LevelUpMove sPecharuntLevelUpLearnset[] = {
 #endif //P_FAMILY_PECHARUNT
 
 
-// Fully Ungrounded: eigen soorten
-#if P_FAMILY_PALPACA
+// FU_SOORTEN_BEGIN
+#if P_FU_SOORTEN
 static const struct LevelUpMove sPalpacaLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_END
 };
-#endif //P_FAMILY_PALPACA
+static const struct LevelUpMove sLlamaulerLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sCholuchaLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sBandolingoLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sCoathiefLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sVigilootLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sNocticueLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sMoonkeyLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sCuriquiLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sCuybyLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sCuychuLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sTillegsLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sHarvestiltLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sKiskiddoLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sPrincadeeLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sSunperorLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sZapachaLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sHummletLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sSoulibriLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sPicapauLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sPicaraioLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sPupoodleLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sPurrpillarLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sLanymphLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sBootooLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sGlobsnailLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sClioniceLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sCryometLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sChiselcubLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sMosaguarLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sGumfishLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sBlobbleLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sScrapstackLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sWagogogonLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sHexpressLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sPitalingLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sPitaleapLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sPitarexLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sAxolaunchLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sPyrowyrmLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sSipmateLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sRowmateLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sFlytronLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sBuzzquitoLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sImpyreLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sBlasphlamousLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sGnominiLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sGnomadLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sGnometrotterRockLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sGnometrotterIceLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sGnometrotterGrassLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sSputnotLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sOrbiwatchLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sCosmodomeLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sStelletLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sSupernyxLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sSingulordLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sCapybarrelLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sCapykartLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sHuacasaLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sHornletLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sImpalarLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sKudoroLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sMissingraphLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sErrorlogLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sMalhydraLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sGuaraneyeLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sGuarangleLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sSloshieLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sSaunowmanLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sYetitowelLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sStinklingLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sHoatoxinLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sGrainglassLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sBrainglassLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sMainglassLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sPecklithLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sTerroraxeLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sGlyptotLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sGlyptitanLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sHitmongrooveLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sKrassaultLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sShuppettoLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sSkinguinLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sDundragoonLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sAlphyenaLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sBibuilderLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sSunovaLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sKrickestroLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sSolclipseLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sLunacrimLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sVolugoLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sBatangoLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sLedinautLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sSilicobraRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sSalticondaLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sAbraRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sKadabraRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sAlakazamRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sDustlyLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sHauntflareLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sGengasLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sRuffletRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sHarpiaryLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sOddishRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sGloomRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sVileplumeRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sBaltoyRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sClaydolRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sSwabluRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sAltariaRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sOricorioCumbiaLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sOricorioTangoLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sOricorioSambaLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sPincurchinRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sStaryuRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sStarmieRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sLotadGauchoLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sLombreGauchoLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sLudicoloGauchoLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sMrMimeRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sMrPrimeLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sJynxRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sPoliwagRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sPoliwhirlRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sPoliwrathRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sHitmonleeRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sHitmonchanRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sRotomDjLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sRegiaquaLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sRegicosmoLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sKunturayLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sPumakayLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sYakurayLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+static const struct LevelUpMove sMamallpaLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_END
+};
+#endif //P_FU_SOORTEN
+// FU_SOORTEN_END

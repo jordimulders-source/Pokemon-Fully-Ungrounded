@@ -5967,3 +5967,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - **VOORLOPIG** (in overleg, later): base stats, ability (nu Iron Fist), moves (nu Tackle/Growl), geslachtsverhouding (nu 87,5% mannelijk), evolutie naar Llamauler. Afspraak (Jordi, 20 dec): eerst alle soorten zo in de ROM, daarna stats/abilities/moves.
 - Getest in de emulator: wild gevecht (front, rug), team, samenvatting (ook shiny), vangen + Pokédex-pagina. `make -j4` en `make battlesim` bouwen. Vrij: ±17,0 MB.
 - Recept voor de volgende soorten in `docs/lessen/CODE.md`.
+
+### [v.0.0.1328] - Alle eigen soorten in de ROM
+- Afspraak (Jordi, 20 dec): eerst alle soorten technisch in de ROM, daarna stats/abilities/moves. Gedaan voor alle 137 soorten uit NAMEN.md: 135 via de nieuwe generator `tools/grounded/fu_soorten.py` (Palpaca omgezet), Grimer en Muk (regional) zaten er al in.
+- 104 soorten met een eigen dexnummer (1026 Palpaca t/m 1129 Mamallpa), Gnometrotter met drie vormen; 29 regionale vormen op het dexnummer en de cry van hun basissoort (`SPECIES_<BASIS>_REGIONAL`, Oricorio `_CUMBIA/_TANGO/_SAMBA`, Lotad-lijn `_GAUCHO`, `SPECIES_ROTOM_DJ`).
+- Per soort: front + frame 2 met de gekozen animatie, rug, icoon, shiny, voetafdruk, cry (104 eigen), gevechtspositie (opnieuw gemeten, nu met de ruggen van Volugo, Starmie (regional) en de legendaries); eigen animaties aan voor Kunturay, Pumakay, Yakuray, Mamallpa (ook rug), Regicosmo en Hitmonchan (regional).
+- Families weer aan: Mime-lijn, Delibird, Poochyena (Jordi eerder: "moet terug"), Sunkern en Emolga (nodig voor Sunova, Volugo en Batango). Cries van Jynx, Hitmonlee en Hitmonchan aan voor hun regionale vorm (de soorten zelf blijven uit).
+- **VOORLOPIG** (gemarkeerd in `fu_families.h`): stats, abilities (plaatshouder Ball Fetch), moves, geslacht, catch rate/EXP/EV/groei/egg groups, Pokédex (categorie, maten, tekst), evoluties. Nog niet: regionale vormen als vorm in de Pokédex, kleurvarianten, overworld-sprites.
+- Getest: zes gevechten met eigen rug tegen eigen front (Kunturay/Pumakay, Yakuray/Mamallpa, Regicosmo/Regiaqua, Hitmonchan (regional)/Gnometrotter (Ice), Oricorio (cumbia)/DJ Rotom, Volugo/Starmie (regional)). `make -j4` en `make battlesim` bouwen. Vrij: ±15,0 MB. Overzicht: `docs/concept/SOORTEN_IN_ROM.md`.

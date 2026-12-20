@@ -90,7 +90,7 @@ Sunova (Sunflora)	sunova	4	MON_COORDS_SIZE(56, 64)	0	MON_COORDS_SIZE(64, 64)	0
 Krickestro (Kricketune)	krickestro	0	MON_COORDS_SIZE(56, 64)	0	MON_COORDS_SIZE(64, 64)	0
 Solclipse (Solrock)	solclipse	1	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 64)	4
 Lunacrim (Lunatone)	lunacrim	3	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 40)	7
-Volugo (Emolga)	volugo	0	MON_COORDS_SIZE(56, 64)	-	-	4
+Volugo (Emolga)	volugo	0	MON_COORDS_SIZE(56, 64)	0	MON_COORDS_SIZE(64, 64)	4
 Batango (Emolga)	batango	0	MON_COORDS_SIZE(32, 64)	0	MON_COORDS_SIZE(40, 64)	4
 Ledinaut (Ledian)	ledinaut	0	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 64)	4
 Silicobra (regional)	silicobra_regional	12	MON_COORDS_SIZE(40, 40)	0	MON_COORDS_SIZE(64, 56)	0
@@ -115,7 +115,7 @@ Oricorio (tango)	oricorio_tango	2	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 
 Oricorio (samba)	oricorio_samba	2	MON_COORDS_SIZE(56, 64)	0	MON_COORDS_SIZE(64, 64)	0
 Pincurchin (regional)	pincurchin_regional	1	MON_COORDS_SIZE(64, 56)	0	MON_COORDS_SIZE(64, 64)	0
 Staryu (regional)	staryu_regional	10	MON_COORDS_SIZE(48, 48)	0	MON_COORDS_SIZE(56, 56)	0
-Starmie (regional)	starmie_regional	8	MON_COORDS_SIZE(56, 56)	-	-	0
+Starmie (regional)	starmie_regional	8	MON_COORDS_SIZE(56, 56)	0	MON_COORDS_SIZE(56, 64)	0
 Lotad (gaucho)	lotad_gaucho	1	MON_COORDS_SIZE(48, 48)	0	MON_COORDS_SIZE(64, 64)	0
 Lombre (gaucho)	lombre_gaucho	1	MON_COORDS_SIZE(48, 64)	0	MON_COORDS_SIZE(64, 64)	0
 Ludicolo (gaucho)	ludicolo_gaucho	1	MON_COORDS_SIZE(56, 64)	0	MON_COORDS_SIZE(64, 64)	0
@@ -130,9 +130,9 @@ Muk (regional)	muk_regional	7	MON_COORDS_SIZE(64, 56)	-	-	0
 Hitmonlee (regional)	hitmonlee_regional	0	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 64)	0
 Hitmonchan (regional)	hitmonchan_regional	0	MON_COORDS_SIZE(40, 64)	0	MON_COORDS_SIZE(64, 64)	0
 DJ Rotom	dj_rotom	5	MON_COORDS_SIZE(64, 56)	0	MON_COORDS_SIZE(64, 56)	0
-Regiaqua	regiaqua	2	MON_COORDS_SIZE(64, 56)	-	-	0
-Regicosmo	regicosmo	2	MON_COORDS_SIZE(64, 48)	-	-	6
-Kunturay	kunturay	0	MON_COORDS_SIZE(64, 64)	-	-	4
-Pumakay	pumakay	1	MON_COORDS_SIZE(64, 64)	-	-	0
-Yakuray	yakuray	0	MON_COORDS_SIZE(64, 64)	-	-	0
-Mamallpa	mamallpa	1	MON_COORDS_SIZE(64, 56)	-	-	0
+Regiaqua	regiaqua	2	MON_COORDS_SIZE(64, 56)	0	MON_COORDS_SIZE(64, 56)	0
+Regicosmo	regicosmo	2	MON_COORDS_SIZE(64, 48)	0	MON_COORDS_SIZE(64, 40)	6
+Kunturay	kunturay	0	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 64)	4
+Pumakay	pumakay	1	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 64)	0
+Yakuray	yakuray	0	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 64)	0
+Mamallpa	mamallpa	1	MON_COORDS_SIZE(64, 56)	0	MON_COORDS_SIZE(64, 56)	0

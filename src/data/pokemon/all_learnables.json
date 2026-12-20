@@ -89249,5 +89249,541 @@
   "PALPACA": [
     "MOVE_TACKLE",
     "MOVE_GROWL"
+  ],
+  "LLAMAULER": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "CHOLUCHA": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "BANDOLINGO": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "COATHIEF": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "VIGILOOT": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "NOCTICUE": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "MOONKEY": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "CURIQUI": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "CUYBY": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "CUYCHU": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "TILLEGS": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "HARVESTILT": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "KISKIDDO": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "PRINCADEE": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "SUNPEROR": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "ZAPACHA": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "HUMMLET": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "SOULIBRI": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "PICAPAU": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "PICARAIO": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "PUPOODLE": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "PURRPILLAR": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "LANYMPH": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "BOOTOO": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "GLOBSNAIL": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "CLIONICE": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "CRYOMET": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "CHISELCUB": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "MOSAGUAR": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "GUMFISH": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "BLOBBLE": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "SCRAPSTACK": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "WAGOGOGON": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "HEXPRESS": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "PITALING": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "PITALEAP": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "PITAREX": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "AXOLAUNCH": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "PYROWYRM": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "SIPMATE": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "ROWMATE": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "FLYTRON": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "BUZZQUITO": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "IMPYRE": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "BLASPHLAMOUS": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "GNOMINI": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "GNOMAD": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "GNOMETROTTER_ROCK": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "GNOMETROTTER_ICE": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "GNOMETROTTER_GRASS": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "SPUTNOT": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "ORBIWATCH": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "COSMODOME": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "STELLET": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "SUPERNYX": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "SINGULORD": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "CAPYBARREL": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "CAPYKART": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "HUACASA": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "HORNLET": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "IMPALAR": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "KUDORO": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "MISSINGRAPH": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "ERRORLOG": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "MALHYDRA": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "GUARANEYE": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "GUARANGLE": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "SLOSHIE": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "SAUNOWMAN": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "YETITOWEL": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "STINKLING": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "HOATOXIN": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "GRAINGLASS": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "BRAINGLASS": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "MAINGLASS": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "PECKLITH": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "TERRORAXE": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "GLYPTOT": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "GLYPTITAN": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "HITMONGROOVE": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "KRASSAULT": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "SHUPPETTO": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "SKINGUIN": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "DUNDRAGOON": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "ALPHYENA": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "BIBUILDER": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "SUNOVA": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "KRICKESTRO": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "SOLCLIPSE": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "LUNACRIM": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "VOLUGO": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "BATANGO": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "LEDINAUT": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "SILICOBRA_REGIONAL": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "SALTICONDA": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "ABRA_REGIONAL": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "KADABRA_REGIONAL": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "ALAKAZAM_REGIONAL": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "DUSTLY": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "HAUNTFLARE": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "GENGAS": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "RUFFLET_REGIONAL": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "HARPIARY": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "ODDISH_REGIONAL": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "GLOOM_REGIONAL": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "VILEPLUME_REGIONAL": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "BALTOY_REGIONAL": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "CLAYDOL_REGIONAL": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "SWABLU_REGIONAL": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "ALTARIA_REGIONAL": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "ORICORIO_CUMBIA": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "ORICORIO_TANGO": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "ORICORIO_SAMBA": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "PINCURCHIN_REGIONAL": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "STARYU_REGIONAL": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "STARMIE_REGIONAL": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "LOTAD_GAUCHO": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "LOMBRE_GAUCHO": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "LUDICOLO_GAUCHO": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "MR_MIME_REGIONAL": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "MR_PRIME": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "JYNX_REGIONAL": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "POLIWAG_REGIONAL": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "POLIWHIRL_REGIONAL": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "POLIWRATH_REGIONAL": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "HITMONLEE_REGIONAL": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "HITMONCHAN_REGIONAL": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "ROTOM_DJ": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "REGIAQUA": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "REGICOSMO": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "KUNTURAY": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "PUMAKAY": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "YAKURAY": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
+  ],
+  "MAMALLPA": [
+    "MOVE_GROWL",
+    "MOVE_TACKLE"
   ]
 }

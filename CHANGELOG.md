@@ -6079,7 +6079,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1344] - Palpaca-lijn: status-moves en learnset ronde 3
 - Jordi kiest Block voor Llamauler, Coaching, Curse, Follow Me en Amnesia voor Cholucha, Water Gun (spuuggrap) bij Palpaca in de lv 10–19; Comet Punch (Cosmic) en Karate Chop erin. Learnset ronde 3 als concept in `POKEMON.md`.
 
-### [v.0.0.1345] - Bandolingo-lijn: stats, ability en Pokédex in de ROM
+### [v.0.0.1345] - Palpaca-lijn: Stamina en Rock Head
+- Jordi: "Stamina en Rock Heaed". Hele lijn: Stamina (slot 1) en Rock Head (slot 2), in `fu_data.json` en de ROM. `make -j4` en `make battlesim` bouwen.
+
+### [v.0.0.1346] - Bandolingo-lijn: stats, ability en Pokédex in de ROM
 - Jordi: "Pickpocket, stats goed, bandolingo B, coathief A, Vigiloot B. Coathief Bandit, de rest goed".
 - In `fu_data.json` en de ROM (generator opnieuw gedraaid): ability Pickpocket voor de hele lijn; stats Bandolingo 45/60/45/35/40/85, Coathief 65/90/60/40/55/95, Vigiloot 80/120/70/45/85/125 (HP/Atk/Def/SpA/SpD/Spe); categorieën Scavenger, Bandit, Vigilante; Pokédex Bandolingo B, Coathief A, Vigiloot B (teksten in v0.0.1341). Vastgelegd in `POKEMON.md`.
 - Nog voorlopig: geslacht, moves, lengte/gewicht.

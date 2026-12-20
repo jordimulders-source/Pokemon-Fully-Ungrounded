@@ -6292,3 +6292,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1393] - Ruggen: Dragonite uit alle open prompts
 - Jordi: "dragonite heeft die geen referentie van, dus dat moet eruit". "framed like Dragonite's back sprite" uit alle 35 open rugprompts gehaald (werkbank, pakketten, `nieuwe_kader.py`); les in `GEMINI.md` aangepast.
+
+### [v.0.0.1394] - Zapacha: lore en voorstellen
+- Lore van Jordi letterlijk in `POKEMON.md` (nieuwe sectie Zapacha).
+- Voorstellen voor categorie, Pokédex en abilities erbij; nog niet in de ROM (wacht op Jordi's keuze).

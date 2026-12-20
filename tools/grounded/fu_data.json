@@ -27,6 +27,7 @@
     "category": "Luchadora",
     "description": ["Cholucha see fighting as an art. Every", "leap and dive is performed with flair,", "for they are performers as much as they", "are wrestlers."]},
   "BANDOLINGO": {
+    "evolutions": [["EVO_LEVEL", 17, "COATHIEF"]],
     "stats": [45, 60, 45, 85, 35, 40],
     "abilities": ["ABILITY_PICKPOCKET", "ABILITY_SUPER_LUCK", "ABILITY_NONE"],
     "category": "Scavenger",
@@ -34,6 +35,7 @@
     "levelUp": [[1, "MOVE_SCRATCH"], [1, "MOVE_LEER"], [4, "MOVE_QUICK_ATTACK"], [7, "MOVE_THIEF"], [9, "MOVE_COVET"], [10, "MOVE_FURY_SWIPES"], [12, "MOVE_METAL_CLAW"], [13, "MOVE_HONE_CLAWS"], [15, "MOVE_PURSUIT"], [16, "MOVE_FLING"], [18, "MOVE_FEINT"], [19, "MOVE_SWITCHEROO"], [21, "MOVE_EMBARGO"], [22, "MOVE_ASSURANCE"], [24, "MOVE_TORMENT"], [25, "MOVE_SLASH"], [28, "MOVE_ACROBATICS"], [30, "MOVE_U_TURN"], [31, "MOVE_KNOCK_OFF"], [33, "MOVE_CRUSH_CLAW"], [34, "MOVE_AGILITY"]]
   },
   "COATHIEF": {
+    "evolutions": [["EVO_LEVEL", 37, "VIGILOOT"]],
     "stats": [65, 90, 60, 95, 40, 55],
     "abilities": ["ABILITY_PICKPOCKET", "ABILITY_SUPER_LUCK", "ABILITY_NONE"],
     "category": "Bandit",

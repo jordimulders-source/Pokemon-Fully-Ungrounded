@@ -1013,6 +1013,7 @@ enum __attribute__((packed)) Move
     MOVE_HERBAL_GIFT, // FU: Curiqui
     MOVE_JAB, // FU: Palpaca-lijn
     MOVE_SHOWSTOPPER, // FU: Cholucha
+    MOVE_CROWN_FLARE, // FU: Princadee/Sunperor
     MOVES_COUNT_GEN9,
 
     // Add any custom moves here, not further down!

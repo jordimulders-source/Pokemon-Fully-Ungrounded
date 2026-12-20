@@ -23696,6 +23696,7 @@ static const struct LevelUpMove sKiskiddoLevelUpLearnset[] = { // VOORLOPIG (mov
 static const struct LevelUpMove sPrincadeeLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_MOVE(45, MOVE_CROWN_FLARE),
     LEVEL_UP_END
 };
 static const struct LevelUpMove sSunperorLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)

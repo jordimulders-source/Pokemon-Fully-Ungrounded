@@ -6264,7 +6264,45 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1386] - Details Cosmic-moves bevestigd
 - Docking onder Heal Block, Event Horizon met Magic Guard/Ghost en contact van Shooting Star en Orbit blijven zoals gebouwd (Jordi: "Die keuzes zijn goed zo"); vastgelegd in `COSMIC.md`.
 
-### [v.0.0.1387] - Bandolingo-lijn helemaal compleet
+### [v.0.0.1387] - Cuyby-lijn: egg moves en TM-compatibiliteit
+- Jordi: "fix maar vast". Voorstel van Claude, meteen in de ROM (aanpasbaar):
+  - Egg moves: Present, Teatime, Copycat, Endure, Sweet Scent, Cotton Spore.
+  - TM/HM's (Cuyby en Cuychu): Toxic, Hidden Power, Sunny Day, Rain Dance, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Hyper Beam, Bullet Seed, Earthquake, Thunder Wave, Light Screen, Reflect, Baton Pass, U-turn, Play Rough, Fake Out, Cut, Strength, Rock Smash. Geen Dig (cavia's graven nauwelijks).
+- `make -j8` en `make battlesim -j8` bouwen.
+
+### [v.0.0.1388] - Ruggen: kopgrootte, 13 soorten opnieuw in de werkbank
+- Jordi: "het gaat dan ook om grootte van het hoofd", "vergelijk dat met sprites die niet door ons gemaakt zijn". Vel front | rug van onze lijnen (`rug_af/gevecht/kop_ons.png`) en echte gen 3-lijnen (`kop_echt_gen3.png`). In Gen 3 is de rug een vergroting van de front; zoom (√ oppervlak rug/front) echte lijnen: eerste vorm 1,05–1,51, laatste vorm meestal 0,90–1,14.
+- "Alle te kleine opnieuw", "de te grote ook": 13 nieuwe rugprompts met een vaste kopgrootte t.o.v. de front en een Gen 3-kader (`pakketten/nieuwe_zoom.py`; oude prompt blijft als "Rug (oud: grootte)"). Groter: Palpaca (1,4×), Cholucha (1,3×), Coathief (1,25×), Moonkey (1,6×), Sunperor, Blasphlamous, Pyrowyrm, Singulord (1,2×), Hexpress (1,3×), Supernyx (1,15×). Kleiner: Cuyby (1,4×), Stellet en Pitaling (1,35×).
+- Werkbank bijgewerkt; de zes batch 01-/proefseriesoorten uit `GOEDGEKEURD` in `maak_data.py`, status van de andere zeven weer open. Live prompts van een andere sessie (Buzzquito, Gnometrotter Rock/Grass, Sputnot, Orbiwatch, Cosmodome) ongewijzigd gelaten.
+- De B-varianten (Cholucha, Coathief, Moonkey opnieuw omgezet) vallen af (Jordi).
+
+### [v.0.0.1389] - Herbal Gift: animatie korter (ronde 2)
+- Jordi: "is 7 seconden niet net wat te lang?" (r1: animatie ±6 s, GIF ±7 s). Ronde 2 ±1,8 s: kortere wortels die tegelijk opkomen, minder bloemen/bladeren, genezende bolletjes eruit, bellen en glinsters overlappen. In de ROM.
+- GIF's: `docs/concept/moves/herbal_gift/herbal_gift_r1.gif` en `herbal_gift_r2.gif`.
+
+### [v.0.0.1390] - Ruggen: Gen 3-voorbeelden uit de 13 nieuwe prompts
+- Jordi: "de enige bron die we aanleveren is de front sprite, dus daar kan gemini niks mee". De zin "Framed like <Gen 3-soort>'s back sprite" uit de 13 nieuwe rugprompts gehaald (pakketten, `nieuwe_zoom.py` en de werkbank); de kopgrootte t.o.v. de front blijft. Les in `docs/lessen/GEMINI.md`. Nog 34 open prompts noemen Dragonite (`nieuwe_kader.py`, Kunturay); niet gewijzigd.
+
+### [v.0.0.1391] - Cuyby-lijn af
+- Jordi over egg moves en TM-lijst: "Nee, prima zo". Cuyby-lijn volledig in de ROM.
+
+### [v.0.0.1392] - movegif.py: hele animatie opnemen
+- Jordi: "dit is niet de hele gif toch?" / "gezien er al van alles hangt aan het begin". `movegif.py` wachtte na het kiezen van de move tot ±1 s op een doelkeuze zonder op te nemen; nu neemt hij elk frame op vanaf de keuze en meldt de duur van de animatie.
+- Opnieuw opgenomen: Herbal Gift r1 7,4 s, r2 2,9 s (eerder te kort gemeten als ±6 en ±1,8 s). R2 staat in de ROM.
+
+### [v.0.0.1393] - Ruggen: Dragonite uit alle open prompts
+- Jordi: "dragonite heeft die geen referentie van, dus dat moet eruit". "framed like Dragonite's back sprite" uit alle 35 open rugprompts gehaald (werkbank, pakketten, `nieuwe_kader.py`); les in `GEMINI.md` aangepast.
+
+### [v.0.0.1394] - Herbal Gift: animatie ronde 2 gekozen
+- Jordi: "Ronde 2". De animatie van 2,9 s blijft in de ROM.
+
+### [v.0.0.1395] - Kiskiddo-lijn: stats, Magic Guard en Crown Flare
+- Jordi: "Stats goed, Magic Guard en crown flare". Stats Kiskiddo 45/60/40/35/35/70, Princadee 70/90/65/90/65/105, Sunperor 95/80/90/125/105/75; Sunperor Drought/Magic Guard (`fu_data.json`, ROM).
+- Nieuwe move **Crown Flare** (`MOVE_CROWN_FLARE`, signature Sunperor): Fire, special, 80 power, 100 acc, 10 PP, verhoogt altijd de Sp. Atk van de gebruiker. Animatie tijdelijk die van Fiery Dance.
+- Princadee leert Crown Flare op lv 45 (rest van de learnset nog `// VOORLOPIG`) en evolueert in Sunperor zodra hij hem kent (`IF_KNOWS_MOVE`, zoals Yanmega). `fu_soorten.py` kent nu een vierde veld in `evolutions` (voorwaarde).
+- Tests `test/battle/grounded/fu_crown_flare.c` (4/4): waarden, Sp. Atk +1, evolutie Princadee alleen met Crown Flare, Kiskiddo op lv 18.
+
+### [v.0.0.1396] - Bandolingo-lijn: Super Luck
 - Jordi: "maak alles compleet voor de bandolingo lijn" en "en noteer dat dit vanaf nu telkens gebeurt" (regel in `docs/lessen/TRAINERS.md` en de Stand van zaken).
 - Geen `// VOORLOPIG` meer bij Bandolingo, Coathief en Vigiloot: geslacht 87,5% mannelijk, catch rate 45, EXP 62/142/265, EV Speed 1/2/3, Medium Slow, Field, 20 cycli, 0,4 m / 4,5 kg, 0,8 m / 16,0 kg, 1,2 m / 38,0 kg (Pokédex-schaal als bestaande soorten van die lengte).
 - Egg moves: Baby-Doll Eyes, Tickle, Sand Attack, Last Resort, Super Fang, Yawn. 32 TM's/HM's voor de hele lijn (lijst in `POKEMON.md`), o.a. Poison Jab, Iron Head en Play Rough tegen Fairy.

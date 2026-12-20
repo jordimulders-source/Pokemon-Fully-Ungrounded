@@ -22,4 +22,5 @@ Eén map met alle goedgekeurde ruggen: `<stam>.png` (bestandsstam = front in NAM
 - **20 dec, ochtend (4):** DJ Rotom, Hitmonchan en Hitmonlee (regional), Jynx (regional), Ludicolo (gaucho), Mr. Mime (regional), Mr. Prime, Poliwag, Poliwhirl en Poliwrath (regional), alle tien in één keer goed. Totaal 127.
 - **20 dec, avond:** Mamallpa, Pumakay, Yakuray, Regiaqua. Totaal 131.
 - **20 dec, avond (2):** Kunturay en Regicosmo (kleurfix: witte gaatjes tussen de veerpunten transparant, lichte pixels in de planeetrand donker → `HAND`), Volugo = handcollage van Claude (kop uit `gemini/volugo_kop.png` op `gemini/volugo.png`; Jordi: "we doen wel jouw versie, ondanks dat die ook niet perfect is"). Totaal 134.
+- **20 dec, avond (3):** Starmie (regional), resultaat p2 (Jordi: "pak p2 maar ondanks dat het probleem niet opgelost is": houding naar rechtsboven lukte niet). Totaal 135; met Grimer/Muk (regional, Ungrounded-rug in de ROM) zijn **alle 137 ruggen af**.
 - Nog niet in de ROM.

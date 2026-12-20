@@ -127,24 +127,32 @@ gBattleAnimMove_Moonfall::
 	waitbgfadein
 	end
 
-@ Supernova: de gebruiker zwelt op tot een rode reus, stort in tot een wit-heet puntje (licht wordt naar
-@ binnen gezogen), schiet op het doelwit af en ontploft: wit scherm, ringen en een schokgolf van sterren
-@ over het hele scherm, een paarse nevel; daarna drijft de gebruiker grauw en uitgeput terug.
+@ Supernova: achter de gebruiker zwelt een rode reus op (de gebruiker gloeit rood mee), die stort in tot een
+@ wit-heet kerntje (licht wordt naar binnen gezogen), het kerntje schiet op het doelwit af en ontploft: wit
+@ scherm, ringen en een schokgolf van sterren over het hele scherm, een paarse nevel; de gebruiker blijft grauw
+@ en uitgeput achter. De Pokémon-sprites bewegen niet (Jordi, 20 dec); alleen het doelwit schudt bij de inslag.
 gBattleAnimMove_Supernova::
 	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_CIRCLE_OF_LIGHT, 0, 14, 14, RGB(31, 6, 2)
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_THIN_RING, 0, 12, 12, RGB(31, 12, 4)
 	fadetobg BG_COSMIC
 	waitbgfadeout
 	createvisualtask AnimTask_FuEBgDim, 2, 11, 30, RGB(1, 0, 3)
 	waitbgfadein
 	@ rode reus
 	playsewithpan SE_M_COSMIC_POWER, SOUND_PAN_ATTACKER
-	createvisualtask AnimTask_FuEStarSwell, 2, 36
-	createsprite gFuEGlowSpriteTemplate, ANIM_ATTACKER, 66, ANIM_ATTACKER, 0, 0x80, 0x1C0, 0x100, 38
-	delay 14
+	createvisualtask AnimTask_FuEStarSwell, 2, 40
+	delay 10
+	createsprite gFuEThinRingSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 4, 0x80, 0x1C0, 0x100, 16
+	delay 6
 	playsewithpan SE_M_HEAT_WAVE, SOUND_PAN_ATTACKER
+	delay 6
+	createsprite gFuEThinRingSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 4, 0xC0, 0x220, 0x100, 16
+	delay 12
+	createsprite gFuEThinRingSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 4, 0x100, 0x280, 0x100, 14
 	waitforvisualfinish
 	@ instorting
 	playsewithpan SE_M_MINIMIZE, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_FuFlash, 5, F_PAL_BG, 10, 6, 1, RGB_WHITE
 	createvisualtask AnimTask_FuEStarCollapse, 2, 32
 	createsprite gFuECosmicRingSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 0, 0x200, 0x20, 0x100, 12
 	delay 8
@@ -153,23 +161,21 @@ gBattleAnimMove_Supernova::
 	delay 8
 	createsprite gFuECosmicRingSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 0, 0x200, 0x20, 0x100, 12
 	waitforvisualfinish
-	@ uitval
+	@ uitval van het kerntje
 	playsewithpan SE_M_TAKE_DOWN, SOUND_PAN_ATTACKER
-	createvisualtask AnimTask_FuEStarDash, 2, 6
-	delay 6
-	@ ontploffing
-	invisible ANIM_ATTACKER
+	createvisualtask AnimTask_FuEStarDash, 2, 8
+	delay 8
+	@ ontploffing; de gebruiker blijft grauw (niet mee in de flits)
+	createvisualtask AnimTask_FuEStarSpent, 2, 84
 	createvisualtask AnimTask_FuEBgDimEnd, 2
 	playsewithpan SE_M_EXPLOSION, SOUND_PAN_TARGET
-	createvisualtask AnimTask_FuFlash, 5, (F_PAL_BG | F_PAL_BATTLERS), 16, 8, 1, RGB_WHITE
+	createvisualtask AnimTask_FuFlash, 5, (F_PAL_BG | F_PAL_TARGET), 16, 8, 1, RGB_WHITE
 	createsprite gFuECosmicGlowSpriteTemplate, ANIM_TARGET, 1, ANIM_TARGET, 0, 0x30, 0x1F0, 0x100, 26
 	createsprite gFuECosmicRingSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 0x40, 0x200, 0x100, 22
 	createvisualtask AnimTask_FuEBurst, 2, ANIM_TARGET, 16, 112, 16, 0, 26, 3, 0
 	createvisualtask AnimTask_FuEBurst, 2, ANIM_TARGET, 8, 64, 16, 0, 22, 4, 0
 	createsprite gExplosionSpriteTemplate, ANIM_TARGET, 2, 0, 0, 1, 0
-	createvisualtask AnimTask_FuESquash, 2, ANIM_TARGET, 30, 256
-	shake_mon_or_platform velocity=6, shake_timer=1, shake_duration=30, type=SHAKE_BG_X
-	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 6, 0, 16, 1
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 4, 0, 14, 1
 	delay 4
 	playsewithpan SE_M_SELF_DESTRUCT, SOUND_PAN_TARGET
 	createsprite gFuEThinRingSpriteTemplate, ANIM_TARGET, 3, ANIM_TARGET, 20, 0x60, 0x200, 0x50, 22
@@ -180,9 +186,8 @@ gBattleAnimMove_Supernova::
 	createsprite gFuECosmicRingSpriteTemplate, ANIM_TARGET, 2, ANIM_TARGET, 0, 0x40, 0x1C0, 0x100, 20
 	createsprite gExplosionSpriteTemplate, ANIM_TARGET, 2, -6, 14, 1, 0
 	delay 14
-	@ nevel en uitgeputte gebruiker
+	@ nevel
 	createvisualtask AnimTask_FuFlash, 5, F_PAL_BG, 12, 16, 1, RGB(20, 6, 28)
-	createvisualtask AnimTask_FuEStarSpent, 2, 18, 46
 	waitforvisualfinish
 	restorebg
 	waitbgfadeout

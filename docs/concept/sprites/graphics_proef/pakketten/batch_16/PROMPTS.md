@@ -97,13 +97,23 @@ Frame 2: categorie S, per script (geen Gemini).
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 
-Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+Viewpoint: seen from behind and slightly above on the left. The camera is CLOSE: the creature fills the whole image from the left edge to the right edge.
 
-Body plan (keep it): a large orange-red planet with a darker brown band around its middle and small glowing cyan dots on the front, circled by small floating bodies: a pale blue moon, a small ringed orange planet, and four rocks (brown, dark grey, grey and tan); we see the back of the planet, plain orange-red with the brown band and no dots, with the same six small bodies floating around it.
+Body plan: a large orange-red planet with a darker brown band around its middle, with six small floating bodies around it like a golem's arms and feet. On the back we see the back of the planet: plain orange-red with the brown band, WITHOUT the glowing cyan dots.
+
+Placement, measured on my image and mirrored left to right, because we see it from behind:
+1. The big planet is in the middle, about half of the image wide. It sits LOW: its top is about a quarter of the image below the top edge, and its lower part is cut off by the bottom edge of the image.
+2. The FEET are NOT visible: the two rocks under the planet on my image (the dark grey one and the tan one) are below the bottom edge of the image, so they are not in the picture.
+3. The four other bodies float right next to the planet's sides, close to it, at the height of the planet's MIDDLE, never above the top of the planet:
+   - On the LEFT side, upper: the small ringed orange planet, at the height of the upper part of the big planet.
+   - On the LEFT side, lower: the round grey moon, at the height of the lower part of the big planet.
+   - On the RIGHT side, upper: the round pale blue moon, at the height of the upper part of the big planet.
+   - On the RIGHT side, lower: the brown rock, at the height of the lower part of the big planet.
+4. Nothing floats above the planet. The top of the image above the planet is empty.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; the glowing dots on the back; arms, legs or a face; a ring around the big planet; fewer floating bodies.
+AVOID: bodies floating above the planet in an arc; the two rocks under the planet; the glowing dots on the back; arms, legs or a face; a ring around the big planet.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```
@@ -120,11 +130,13 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
 
-Body plan (keep it): a big golden condor-like bird with huge spread wings whose long feathers have bands of red and white and dark brown-black tips fanning out, a bald red head and red neck, a white ruff collar at the base of the neck, red claws and a golden fanned tail with dark tips; we see its golden back, the huge spread wings with their banded feathers and the fanned tail; the head is turned in profile over its shoulder at the right side so one eye and the hooked beak are visible.
+Body plan (keep it): a big golden condor-like bird with huge spread wings whose long feathers have bands of red and white and dark brown-black tips fanning out, a deep red head and red neck (NOT bald: on top of the head sits a big fleshy crown comb, see below), a white ruff collar at the base of the neck, red claws and a golden fanned tail with dark tips; we see its golden back, the huge spread wings with their banded feathers and the fanned tail; the head is turned in profile over its shoulder at the right side so one eye and the hooked beak are visible.
+
+HEAD (copy it from my image): the head is NOT a smooth round bald ball. On top of it sits a big fleshy CROWN COMB like a male Andean condor's: it rises from the forehead just above the beak and covers the whole top of the head, about half as tall as the head itself, made of two or three blocky rounded lobes. The comb is the same deep crimson red as the head, with darker red shading between the lobes and a dark outline, and it makes the head clearly bigger and taller than a bald head. Below the comb the red face has a few darker red wrinkle folds, the small dark eye and the pale hooked beak; the white ruff collar sits around the base of the red neck.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; a feathered crest on the head; folded wings; flames; a smile.
+AVOID: a small creature with empty space around it; a bald, smooth, round head without the comb; feathers on the head (the comb is red skin, not feathers); folded wings; flames; a smile.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

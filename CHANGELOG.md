@@ -5924,10 +5924,28 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
   - Orbital Strike: vizier met lock-on, daarna een straal recht van boven. Docking: een module koppelt bovenop de gebruiker, daarna herstel en metaalglans. Event Horizon: zwart gat met accretieschijf zuigt het doelwit aan; eigen korte animatie aan het eind van de beurt.
 - Gekeken in beide richtingen; geen lekkende sprites in `all_anims.c` (beperkt tot de eigen moves). GIF's zijn naar Jordi gestuurd.
 
-### [v.0.0.1319] - Event Horizon en Wormhole ronde 2
+### [v.0.0.1319] - Ruggen: legendaries, Volugo/Starmie/Regicosmo opnieuw
+- Vier ruggen af en omgezet: Mamallpa, Pumakay, Yakuray, Regiaqua. Totaal 131.
+- Volugo (Jordi: "oog/oogmasker klopt wederom niet"): prompt beschrijft nu het hoofd uit de ronde die Jordi goed vond (rond, ±1/5 van de breedte, vrij van de rand, groot zwart oog in een dikke witte ring van ±3/4 kopbreedte). Plus handversie in de werkbank: dat hoofd op het lijf en de vleugels van de laatste ronde.
+- Starmie (regional) (Jordi: "flinke hallucinatie qua vorm, links onder het midden klopt kleur/vorm niet, en dat middelste stuk is ook een beetje gek hoe het bovenin afkapt"): stap voor stap: één regelmatige ster op zijn kop (oranjebruin, chocoladestukjes), daarachter dezelfde ster rechtop waarvan alleen vijf gelijke lichte puntjes uitsteken; tien punten om en om, bovenaan een lichte punt.
+- Regicosmo (Jordi: "De planeten zitten verkeerd, de voeten hoeven niet in beeld, de rest zit te hoog"): posities opgemeten en gespiegeld; planeet laag en onderaan afgesneden, de twee rotsen eronder (voeten) buiten beeld, de vier andere naast de planeet op middenhoogte.
+- Kunturay: "Waarom is die kaal?" voorgelegd aan Jordi (kop of rug?).
+
+### [v.0.0.1320] - Ruggen: Kunturay-kop
+- Kunturay (Jordi: "De kop is kaal"): de prompt zei zelf "bald red head" en verbood een kuif. Nu beschreven naar de front (en Gemini r7): grote vlezige kroonkam van een mannetjescondor bovenop de kop, twee à drie blokkige lobben, ±half zo hoog als de kop, zelfde karmijnrood; geen veren op de kop.
+
+### [v.0.0.1321] - Ruggen: 134 af, alleen Starmie nog open
+- Af en omgezet: Kunturay (kroonkam), Regicosmo (plaatsing klopt nu) en Volugo (Jordi: "weer mislukt, we doen wel jouw versie, ondanks dat die ook niet perfect is": de handcollage met de kop uit de ronde "hoofd is nu goed"). Kleurfixes: Kunturay witte gaatjes tussen de veerpunten transparant, Regicosmo lichte pixels in de planeetrand donker. Regicosmo: natief raster gaf 52 breed, met pitch 15,9–16,1 opnieuw.
+- Starmie (regional) (Jordi: "Hij is goed nu, maar de pose klopt niet, kijkt niet naar rechtsboven"): vorm ongewijzigd; camera/houding toegevoegd: driekwart, van achter-links, naar rechtsboven gedraaid, linker punten dichterbij en groter, rechter verder weg en korter, geen platte symmetrische ster.
+
+### [v.0.0.1322] - Ruggen: alle 137 af
+- Starmie (regional) af: resultaat p2 (Jordi: "pak p2 maar ondanks dat het probleem niet opgelost is"; de houding naar rechtsboven lukte niet, de vorm wel).
+- Daarmee alle 137 ruggen af: 135 in `graphics_proef/rug_af/`, Grimer en Muk (regional) hebben hun Ungrounded-rug al in de ROM. Sunperor stond in de werkbank nog op "bezig" maar was al af; rechtgezet. Nog niet in de ROM.
+
+### [v.0.0.1323] - Event Horizon en Wormhole ronde 2
 - Jordi: "event horizon en wormhole vind ik niet super mooi. Wormhole te paars misschien? Event horizon mag voor de pokemon en meer in het midden en wat vetter".
 - Event Horizon: het gat staat nu vóór de Pokémon, midden op het doelwit en groter; het doelwit krimpt draaiend weg, het gat klapt dicht met flits en schokgolf. Eindebeurt-animatie in dezelfde lijn. Fout uit ronde 1 opgelost (de trektaak stopte op frame 1).
 - Wormhole: twee varianten zonder overheersend paars. A (zwaartekrachtlens, nachtblauw veld, ijsblauwe spiraal) staat in de code; B (sterrentunnel) als `gBattleAnimMove_Wormhole_B` in `data/battle_anim_scripts_fu_b.s` (wisselen = `@` weghalen bij de `goto` onder `gBattleAnimMove_Wormhole::`). Jordi: "2e is vetter voor wormhole, event horizon ook goed" → variant B is nu de Wormhole; Event Horizon r2 goedgekeurd.
 
-### [v.0.0.1320] - Signatures Solclipse, Lunacrim en Ledinaut gekozen
+### [v.0.0.1324] - Signatures Solclipse, Lunacrim en Ledinaut gekozen
 - Jordi: "Solclipse Totality goed, zolang die maar zoals reflect werkt, zelfs na switches dus. Crimson Moon goed, Hero Dive ook goed". Vastgelegd in `docs/concept/COSMIC.md`; code en animaties volgen.

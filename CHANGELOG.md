@@ -6106,6 +6106,14 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Stats zijn goed, zet ze in de ROM". Nocticue 80/20/40/40/75/55, Moonkey 100/30/50/55/100/70, Curiqui 130/35/65/70/135/90 (HP/Atk/Def/SpA/SpD/Spe) in `fu_data.json` en de ROM (generator opnieuw gedraaid).
 - `make -j4` en `make battlesim` bouwen.
 
-### [v.0.0.1351] - Bandolingo-lijn: Super Luck als tweede ability
+### [v.0.0.1351] - Regionaam Sielo terug in main
+- De regionaam **Sielo** (Jordi, 4 dec, v0.0.1018) stond alleen op de losse branch `claude/focused-planck-h4qh4b`, die een andere geschiedenis heeft en nooit in `main` kwam. Overgezet naar `REGIO.md`, CLAUDE.md en de Cuyby-lore in `POKEMON.md`; les in `docs/lessen/AGENTS.md`.
+- Nog na te lopen: wat er verder alleen op die branch staat (v0.0.1018–v0.0.1027: o.a. volgers en zes systemen eruit, ruilen, Cosmic-type, Datol Berry, Minior-buff/Fairy-nerf). Veel daarvan is later op `main` opnieuw gedaan.
+
+### [v.0.0.1352] - Branch van 27 nov–8 dec nagelopen
+- `claude/focused-planck-h4qh4b` (afgesplitst ±27 nov, laatste commit 8 dec) vergeleken met `main`. Al op `main`: Cosmic, Deoxys/Arceus, Datol Berry, popupfix, Minior/Fairy (v0.0.1155), nu ook Sielo. Achterhaald: de icoonproeven van 28–29 nov (nu `ICOON_WERKWIJZE.md`) en "echte plaatsnamen als werknamen" (regels van 9 dec).
+- Alleen op die branch: stap 8 + 8d, volgers en de zes slapende systemen, Keccles' partnerteam, Hoenn-ruilen, debugmenu "Battle test" (v0.0.1015–1021; Jordi 18 dec: "stap 8 is niet boeiend voor nu") en `docs/concept/STAPPENPLAN.md` (voorstel Claude, fases tot de beta). Stand van zaken in CLAUDE.md gecorrigeerd: stap 8 is besloten, niet open.
+
+### [v.0.0.1353] - Bandolingo-lijn: Super Luck als tweede ability
 - Jordi: "super luck". In `fu_data.json` en de ROM: Pickpocket / Super Luck voor Bandolingo, Coathief en Vigiloot. Game en battle sim bouwen.
 - Signature Vigiloot nog open; Jordi: "pokemon moves hebben nooit meer dan 2 woorden toch?" (wel: o.a. High Jump Kick, Roar of Time, Make It Rain, Double Iron Bash; max. 16 tekens).

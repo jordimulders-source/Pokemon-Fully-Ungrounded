@@ -121,13 +121,22 @@ Frame 2: categorie S, per script (geen Gemini).
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 
-Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature is so big that it fills the whole image from the left edge to the right edge, from its highest point down to the bottom edge. The lower legs (if any) are cut off by the bottom edge of the image.
+CAMERA: seen from behind and slightly above, from the left. The creature faces away from the viewer, toward the upper right. The camera is CLOSE: the creature fills the whole image from the left edge to the right edge and from its highest point down to the bottom edge.
 
-Body plan (keep it): a big round dark maroon ball with lighter swirling bands, two pointed ears on top, a wide grin of white teeth and red eyes on the front, and four small grey rocks floating around it; we see the back of the round maroon ball with its swirling bands, the two pointed ears and the four grey rocks floating around, with no face visible.
+Parts, one by one. Copy each one from my image, only seen from behind, mirrored left to right:
+1. BODY: one big round ball, dark maroon, the same colors as my image. We see its round back, so no face, no eyes, no teeth.
+2. PATTERN (copy it exactly from my image): NOT neat rings, NOT circles, NOT a spiral. The surface looks like a cloudy gas planet: irregular, blotchy, ragged patches. One big soft light pink blotch on the upper part; one or two broken, wavy, darker maroon bands that run sideways across the ball and fade out; a few smaller lighter pink patches with ragged edges. The patches have uneven, cloudy outlines, like smoke or gas, and different sizes.
+3. MANES: two short, ragged, gassy tufts on top of the ball, exactly like on my image. They are NOT smooth cones, NOT horns and NOT cat ears.
+   - They are wide at the base and low: they rise only a little above the ball, about a quarter of the ball's height.
+   - Their outline is frayed and uneven, like a flame or a wisp of smoke.
+   - Their tips split into one or two very thin strands, only one pixel wide, that lean and curl to the side.
+   - The tuft on the RIGHT is the taller one, with two thin strands at its tip that bend to the left. The tuft on the LEFT is shorter and broader, and a thin wisp trails away from it to the side.
+   - They are the same maroon as the ball with lighter pink tips.
+4. ROCKS: four small grey rocks floating around the ball, the same as on my image.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; a face or a grin on the back; arms, legs or spikes on the back; a purple color; more than two ears.
+AVOID: a small creature with empty space around it; concentric rings or a spiral or a bullseye pattern; smooth, tidy stripes; smooth pointed cone ears; horns; cat ears; tall ears; a face or a grin on the back; arms, legs or spikes on the back; a purple color; more than two tufts.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

@@ -71,11 +71,15 @@ Parts, one by one. Copy each one from my image, only seen from behind:
 3. BODY: small, dark grey, between the bases of the two wings, with a short dark tail stub sticking out at the left.
 4. HEAD: small, dark grey, round, about a quarter of the creature's height, at the lower right of the body, turned over its shoulder so we see the face from the side.
 5. EAR: only ONE long, narrow, pointed dark grey ear, sticking straight up from the head, about as long as the head is tall. It is plain dark grey, no yellow, no white inside.
-6. FACE MASK: the end of the head is a white round mask, a thick white ring that covers most of the face, with one black eye in its middle. Copy it exactly from my image. The mask is as wide as the head.
+6. FACE (copy it exactly from my image, this is the most important part):
+   - The head and the face are VERY DARK grey, almost black, the same as the body, with only a little mid-grey shading on top. The face is NOT light grey.
+   - The eye is one big SOLID BLACK oval with ONE tiny white dot of shine inside it.
+   - Around the black eye is a thick WHITE ring, like a white eye mask or swimming goggles; the ring is a little thinner than the black eye is wide. The white ring has pale blue-grey shading. At the back of the head the ring is open: dark grey skin shows there. Under the eye the white ring runs down into a small white patch at the tip of the snout.
+   - So: black in the middle, white around it, dark grey around that. The eye is NOT a white eyeball with a pupil, and NOT a black ring with white inside.
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; curved, fin-shaped or bat wings; feathered wings; wings with a big black border; two ears; short ears; yellow or white inside the ear; a white eyeball with a pupil instead of the white ring mask; a big head; a long neck; a smile.
+AVOID: a small creature with empty space around it; curved, fin-shaped or bat wings; feathered wings; wings with a big black border; two ears; short ears; yellow or white inside the ear; a white eyeball with a pupil; a black ring or a number 0 as the eye; a light grey face; a big head; a long neck; a smile.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

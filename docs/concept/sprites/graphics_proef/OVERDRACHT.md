@@ -14,7 +14,7 @@ Lees eerst: `PLAN.md` (stand + werkwijze), `PROMPTS.md` (rugsjabloon v3 onderaan
 7. Twee keer mis → lijst "lastig"; reparaties alleen met eigen onderdelen (nooit gaten vullen met pixels uit een andere poging). Pixelfeedback: eerst vaststellen welke versie in Jordi's screenshot staat; raster met coördinaten bij twijfel.
 
 ## Stand
-- **Alle goedgekeurde ruggen staan in `rug_af/` (20 dec: 99 soorten; handreparaties in `HAND`; knippen via `KNIP` in `bouw.py`; check altijd op groene achtergrond of er lijfdelen transparant zijn geworden, zie `rug_af/README.md`).** Werkbank-af → `rug_af/bouw.py`.
+- **Alle goedgekeurde ruggen staan in `rug_af/` (20 dec: 105 soorten; handreparaties in `HAND`; knippen via `KNIP` in `bouw.py`; check altijd op groene achtergrond of er lijfdelen transparant zijn geworden, zie `rug_af/README.md`).** Werkbank-af → `rug_af/bouw.py`.
 - Batch 01 af (`pakketten/batch_01/af/`: palpaca_rug_v3, llamauler_rug_crop, cholucha_rug_v3, bandolingo_rug_vul_knip, coathief_rug_v3, vigiloot_rug_v3, nocticue_rug, moonkey_rug_knip).
 - Batch 02: prompts eerder in de chat gegeven; daarna zijn alle body plans 02–16 verbeterd (`pakketten/BODYPLAN_CHECK.md`), dus geef batch 02 opnieuw uit PROMPTS.md.
 - Proefserie-ruggen (Gumfish, Sunperor, Hexpress) zijn nog volgens het oude sjabloon; later naar v3 kijken.

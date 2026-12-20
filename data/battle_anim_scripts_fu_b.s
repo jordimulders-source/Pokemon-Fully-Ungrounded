@@ -17,58 +17,131 @@
 @ FU: animaties van de Cosmic-moves Wormhole, Solar Flare, Gamma Burst en Space Junk.
 @ Sprite templates en callbacks: src/battle_anim_fu_b.c.
 
-@ Wormhole: een wormgat (paarse spiraal met een vortex) opent bij het doelwit, de ruimte rond het
-@ doelwit vervormt, en energie slaat erdoorheen. Het wisselen daarna doet het battlescript (zoals Volt Switch).
+@ Wormhole: de ruimte rond het doelwit wordt donker, sterren worden in een spiraal naar binnen
+@ gezogen, een wormgat (ijsblauwe spiraal met witte rand en een zwarte kern) opent, het doelwit
+@ vervormt als door een zwaartekrachtlens, en met een witte flits spuwt het gat sterrenlicht uit.
+@ Het wisselen daarna doet het battlescript (zoals Volt Switch).
+@ Variant B (sterrentunnel) staat hieronder als gBattleAnimMove_Wormhole_B; wisselen = het @ voor de goto weghalen.
 gBattleAnimMove_Wormhole::
-	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_SPIRAL, 0, 9, 9, RGB(18, 6, 31)
-	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_ORBS, 0, 12, 12, RGB(26, 18, 31)
+@	goto gBattleAnimMove_Wormhole_B
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_SPIRAL, 0, 10, 10, RGB(14, 25, 31)
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_THIN_RING, 0, 16, 16, RGB(28, 31, 31)
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_SHADOW_BALL, 0, 12, 12, RGB(0, 1, 4)
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_SPARKLE_6, 0, 6, 6, RGB(24, 30, 31)
 	monbg ANIM_TARGET
 	setalpha 12, 8
-	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 0, 0, 12, RGB(3, 0, 9)
-	waitforvisualfinish
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 0, 0, 15, RGB(0, 1, 6)
 	playsewithpan SE_M_TELEPORT, SOUND_PAN_TARGET
-	@ spiraal en kern: x, y, battler, open, open blijven, dicht, schaal, draaisnelheid
-	createsprite gFuWormholeSpiralSpriteTemplate, ANIM_TARGET, 3, 0, 0, ANIM_TARGET, 16, 62, 12, 0x140, 0x700
-	createsprite gFuWormholeCoreSpriteTemplate, ANIM_TARGET, 2, 0, 0, ANIM_TARGET, 12, 64, 14, 0xC0, -0xA00
-	delay 14
+	delay 6
+	call WormholeStarsIn
+	waitforvisualfinish
+	@ het gat opent: x, y, battler, open, open blijven, dicht, schaal, draaisnelheid
+	playsewithpan SE_M_NIGHTMARE, SOUND_PAN_TARGET
+	createsprite gFuWormholeSpiralSpriteTemplate, ANIM_TARGET, 3, 0, 0, ANIM_TARGET, 16, 58, 12, 0x140, 0x900
+	createsprite gFuWormholeRingSpriteTemplate, ANIM_TARGET, 4, 0, 0, ANIM_TARGET, 16, 58, 12, 0x170, 0
+	createsprite gFuWormholeCoreSpriteTemplate, ANIM_TARGET, 2, 0, 0, ANIM_TARGET, 12, 62, 14, 0xB0, -0xA00
+	call WormholeStarsIn
+	delay 10
 	createvisualtask AnimTask_ExtrasensoryDistortion, 5, 0
+	createvisualtask AnimTask_BlendMonInAndOut, 5, ANIM_TARGET, RGB(16, 26, 31), 10, 0, 1
 	playsewithpan SE_M_BIND, SOUND_PAN_TARGET
+	call WormholeStarsIn
 	delay 10
 	createvisualtask AnimTask_ExtrasensoryDistortion, 5, 1
 	playsewithpan SE_M_BIND, SOUND_PAN_TARGET
 	delay 10
 	createvisualtask AnimTask_ExtrasensoryDistortion, 5, 2
 	playsewithpan SE_M_PSYBEAM2, SOUND_PAN_TARGET
+	delay 6
+	@ witte flits: het gat spuwt sterrenlicht uit
+	playsewithpan SE_M_HYPER_BEAM2, SOUND_PAN_TARGET
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 0, 16, 16, RGB_WHITE
+	createvisualtask AnimTask_BlendMonInAndOut, 5, ANIM_TARGET, RGB_WHITE, 16, 0, 1
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 4, 0, 16, 1
+	call WormholeStarsOut
+	delay 2
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 0, 15, 15, RGB(0, 1, 6)
 	delay 4
-	@ energie slaat door het wormgat
-	createvisualtask AnimTask_BlendMonInAndOut, 5, ANIM_TARGET, RGB(28, 22, 31), 14, 0, 2
-	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 4, 0, 18, 1
-	call WormholeBurst
-	createsprite gHyperspaceHoleImpactTemplate, ANIM_TARGET, 4, -12, -8, 0
-	delay 4
-	call WormholeBurst
-	createsprite gHyperspaceHoleImpactTemplate, ANIM_TARGET, 4, 12, 10, 0
-	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_TARGET
-	delay 4
-	call WormholeBurst
-	createsprite gHyperspaceHoleImpactTemplate, ANIM_TARGET, 4, 4, -14, 0
-	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_TARGET
+	call WormholeStarsOut
 	waitforvisualfinish
-	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 0, 12, 0, RGB(3, 0, 9)
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 0, 15, 0, RGB(0, 1, 6)
 	waitforvisualfinish
 	blendoff
 	clearmonbg ANIM_TARGET
 	end
-WormholeBurst:
+@ acht sterren draaien naar het midden (straal, hoek, duur, draai per frame, battler)
+WormholeStarsIn:
+	createsprite gFuWormholeStarInSpriteTemplate, ANIM_TARGET, 1, 60, 0, 22, 5, ANIM_TARGET
+	createsprite gFuWormholeStarInSpriteTemplate, ANIM_TARGET, 1, 52, 64, 20, 5, ANIM_TARGET
+	createsprite gFuWormholeStarInSpriteTemplate, ANIM_TARGET, 1, 60, 128, 22, 5, ANIM_TARGET
+	createsprite gFuWormholeStarInSpriteTemplate, ANIM_TARGET, 1, 52, 192, 20, 5, ANIM_TARGET
+	delay 4
+	createsprite gFuWormholeStarInSpriteTemplate, ANIM_TARGET, 1, 46, 32, 18, 6, ANIM_TARGET
+	createsprite gFuWormholeStarInSpriteTemplate, ANIM_TARGET, 1, 56, 96, 20, 6, ANIM_TARGET
+	createsprite gFuWormholeStarInSpriteTemplate, ANIM_TARGET, 1, 46, 160, 18, 6, ANIM_TARGET
+	createsprite gFuWormholeStarInSpriteTemplate, ANIM_TARGET, 1, 56, 224, 20, 6, ANIM_TARGET
+	return
+WormholeStarsOut:
+	createsprite gFuWormholeStarOutSpriteTemplate, ANIM_TARGET, 1, 56, 0, 12
+	createsprite gFuWormholeStarOutSpriteTemplate, ANIM_TARGET, 1, -56, 0, 12
+	createsprite gFuWormholeStarOutSpriteTemplate, ANIM_TARGET, 1, 0, 44, 12
+	createsprite gFuWormholeStarOutSpriteTemplate, ANIM_TARGET, 1, 0, -44, 12
+	createsprite gFuWormholeStarOutSpriteTemplate, ANIM_TARGET, 1, 40, 32, 12
+	createsprite gFuWormholeStarOutSpriteTemplate, ANIM_TARGET, 1, -40, 32, 12
+	createsprite gFuWormholeStarOutSpriteTemplate, ANIM_TARGET, 1, 40, -32, 12
+	createsprite gFuWormholeStarOutSpriteTemplate, ANIM_TARGET, 1, -40, -32, 12
+	return
+
+@ Wormhole variant B (sterrentunnel): het veld wordt sterrenhemel, ringen trekken als een tunnel
+@ het wormgat in, de ruimte rond het doelwit vervormt en een witte flits sluit het gat.
+gBattleAnimMove_Wormhole_B::
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_SPIRAL, 0, 12, 12, RGB(31, 31, 31)
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_THIN_RING, 0, 16, 16, RGB(31, 31, 31)
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_SHADOW_BALL, 0, 13, 13, RGB(0, 0, 2)
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_SPARKLE_6, 0, 4, 4, RGB(31, 31, 31)
+	fadetobg BG_COSMIC
+	waitbgfadeout
+	createvisualtask AnimTask_StartSlidingBg, 5, 0, -640, FALSE, -1
+	waitbgfadein
+	monbg ANIM_TARGET
+	setalpha 12, 8
+	playsewithpan SE_M_TELEPORT, SOUND_PAN_TARGET
+	createsprite gFuWormholeCoreSpriteTemplate, ANIM_TARGET, 2, 0, 0, ANIM_TARGET, 12, 70, 12, 0xC0, -0xC00
+	createsprite gFuWormholeSpiralSpriteTemplate, ANIM_TARGET, 3, 0, 0, ANIM_TARGET, 12, 66, 12, 0x110, 0xC00
+	call WormholeTunnel
+	createvisualtask AnimTask_ScaleMonAndRestore, 5, -6, 4, 16, ANIM_TARGET, 0
+	createvisualtask AnimTask_ExtrasensoryDistortion, 5, 0
+	playsewithpan SE_M_BIND, SOUND_PAN_TARGET
+	call WormholeTunnel
+	createvisualtask AnimTask_ExtrasensoryDistortion, 5, 1
+	playsewithpan SE_M_BIND, SOUND_PAN_TARGET
+	call WormholeStarsIn
+	call WormholeTunnel
+	createvisualtask AnimTask_ExtrasensoryDistortion, 5, 2
+	playsewithpan SE_M_PSYBEAM2, SOUND_PAN_TARGET
+	call WormholeTunnel
+	delay 4
 	playsewithpan SE_M_HYPER_BEAM2, SOUND_PAN_TARGET
-	createsprite gFuWormholeBurstSpriteTemplate, ANIM_TARGET, 4, 40, 0, 10
-	createsprite gFuWormholeBurstSpriteTemplate, ANIM_TARGET, 4, -40, 0, 10
-	createsprite gFuWormholeBurstSpriteTemplate, ANIM_TARGET, 4, 0, 36, 10
-	createsprite gFuWormholeBurstSpriteTemplate, ANIM_TARGET, 4, 0, -36, 10
-	createsprite gFuWormholeBurstSpriteTemplate, ANIM_TARGET, 4, 28, 26, 10
-	createsprite gFuWormholeBurstSpriteTemplate, ANIM_TARGET, 4, -28, 26, 10
-	createsprite gFuWormholeBurstSpriteTemplate, ANIM_TARGET, 4, 28, -26, 10
-	createsprite gFuWormholeBurstSpriteTemplate, ANIM_TARGET, 4, -28, -26, 10
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 0, 16, 16, RGB_WHITE
+	createvisualtask AnimTask_BlendMonInAndOut, 5, ANIM_TARGET, RGB_WHITE, 16, 0, 1
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 4, 0, 16, 1
+	call WormholeStarsOut
+	delay 3
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 0, 16, 0, RGB_WHITE
+	waitforvisualfinish
+	clearmonbg ANIM_TARGET
+	blendoff
+	restorebg
+	waitbgfadeout
+	setarg 7, -1
+	waitbgfadein
+	end
+@ twee ringen (wit en blauw) trekken van groot naar klein het gat in
+WormholeTunnel:
+	createsprite gFuWormholeRingSpriteTemplate, ANIM_TARGET, 4, 0, 0, ANIM_TARGET, 1, 0, 16, 0x1C0, 0
+	delay 5
+	createsprite gFuWormholeRingBlueSpriteTemplate, ANIM_TARGET, 4, 0, 0, ANIM_TARGET, 1, 0, 16, 0x1C0, 0
+	delay 5
 	return
 
 @ Solar Flare: de gebruiker gloeit op als een zon en een felle boog van gloeiend plasma

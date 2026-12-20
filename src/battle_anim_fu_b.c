@@ -140,6 +140,101 @@ const struct SpriteTemplate gFuWormholeBurstSpriteTemplate =
     .callback = SpriteCB_FuBurstOut,
 };
 
+// Wormhole (ronde 2): rand van het wormgat (dunne ring), opent/blijft/sluit zoals de spiraal.
+const struct SpriteTemplate gFuWormholeRingSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_THIN_RING,
+    .paletteTag = ANIM_TAG_THIN_RING,
+    .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_FuWormhole,
+};
+
+// Zelfde ring met het palet van de ijsbrokken (blauw), voor afwisselende kleuren in de tunnel.
+const struct SpriteTemplate gFuWormholeRingBlueSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_THIN_RING,
+    .paletteTag = ANIM_TAG_ICE_CHUNK,
+    .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_FuWormhole,
+};
+
+// Sterretje dat in een spiraal het wormgat in wordt gezogen.
+// arg0: beginstraal, arg1: beginhoek (0-255), arg2: duur, arg3: hoekverandering per frame, arg4: battler
+#define sTimer  data[0]
+#define sDur    data[1]
+#define sRad    data[2]
+#define sAng    data[3]
+#define sSpin   data[4]
+#define sCx     data[5]
+#define sCy     data[6]
+static void SpriteCB_FuSpiralIn_Step(struct Sprite *sprite)
+{
+    s32 r;
+
+    sprite->sTimer++;
+    if (sprite->sTimer >= sprite->sDur)
+    {
+        DestroyAnimSprite(sprite);
+        return;
+    }
+    sprite->sAng = (sprite->sAng + sprite->sSpin) & 0xFF;
+    r = (sprite->sRad * (sprite->sDur - sprite->sTimer)) / sprite->sDur;
+    sprite->x = sprite->sCx + Cos(sprite->sAng, r);
+    sprite->y = sprite->sCy + Sin(sprite->sAng, r) * 3 / 4;
+}
+
+static void SpriteCB_FuSpiralIn(struct Sprite *sprite)
+{
+    u8 battler = (gBattleAnimArgs[4] == ANIM_ATTACKER) ? gBattleAnimAttacker : gBattleAnimTarget;
+
+    sprite->sCx = GetBattlerSpriteCoord(battler, BATTLER_COORD_X_2);
+    sprite->sCy = GetBattlerSpriteCoord(battler, BATTLER_COORD_Y_PIC_OFFSET);
+    sprite->sTimer = 0;
+    sprite->sRad = gBattleAnimArgs[0];
+    sprite->sAng = gBattleAnimArgs[1];
+    sprite->sDur = gBattleAnimArgs[2] > 0 ? gBattleAnimArgs[2] : 1;
+    sprite->sSpin = gBattleAnimArgs[3];
+    sprite->x = sprite->sCx + Cos(sprite->sAng, sprite->sRad);
+    sprite->y = sprite->sCy + Sin(sprite->sAng, sprite->sRad) * 3 / 4;
+    sprite->callback = SpriteCB_FuSpiralIn_Step;
+}
+#undef sTimer
+#undef sDur
+#undef sRad
+#undef sAng
+#undef sSpin
+#undef sCx
+#undef sCy
+
+const struct SpriteTemplate gFuWormholeStarInSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_SPARKLE_6,
+    .paletteTag = ANIM_TAG_SPARKLE_6,
+    .oam = &gOamData_AffineOff_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_FuSpiralIn,
+};
+
+// Sterretje dat uit het wormgat naar buiten schiet (arg0/1: eindpunt-offset, arg2: duur).
+const struct SpriteTemplate gFuWormholeStarOutSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_SPARKLE_6,
+    .paletteTag = ANIM_TAG_SPARKLE_6,
+    .oam = &gOamData_AffineOff_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_FuBurstOut,
+};
+
 // ---------------------------------------------------------------------------
 // Solar Flare: plasmadeeltjes in een hoge boog van de gebruiker naar het doelwit.
 static const union AnimCmd sAnim_FuPlasma[] =

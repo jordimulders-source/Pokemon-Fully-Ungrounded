@@ -6038,5 +6038,5 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
   - Cholucha B: "Though proud, CHOLUCHA are never hostile.\nRespected by every LLAMAULER, they are\nformidable when they must defend\nthemselves."
   - Categorieën (vrij in de repo): Llamauler "Grappler" of "Takedown"; Cholucha "Luchadora", "Showboat" of "Wrestling" (al van Hawlucha; dubbel mag).
 
-### [v.0.0.1338] - 19 nieuwe ruggen goedgekeurd
+### [v.0.0.1339] - 19 nieuwe ruggen goedgekeurd
 - Jordi over de 19 nieuwe ruggen en de drie knippen in het gevecht (`rug_af/gevecht/nieuw_gevecht.png`, `knip_gekozen.png`): "Alles goed".

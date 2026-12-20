@@ -6315,3 +6315,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1397] - Ruggen: Singulord minder geknipt, Blasphlamous-staart
 - Singulord: rug geknipt op 54 rijen i.p.v. 42 (Claude koos, Jordi: "Singulord mag jij kiezen"): meer lijf in beeld, maat 1,04× de front (echte Gen 3-eindvormen 0,90–1,14). In `rug_af/`, `bouw.py` (KNIP) en `graphics/pokemon/singulord/back.png`; uit de werkbank (status af).
 - Blasphlamous: kop was qua grootte goed (lage meting kwam door het knippen), maar "de vlam zit niet vast aan het uiteinde van de staart" (Jordi) → blijft in de werkbank; prompt met een TAIL-alinea (staart één doorlopende lijn tot in de vlam) en de kop even groot als op de front.
+
+### [v.0.0.1398] - Bandolingo-lijn goedgekeurd
+- Jordi over de technische waarden, egg moves en TM's: "yes". De lijn is af.

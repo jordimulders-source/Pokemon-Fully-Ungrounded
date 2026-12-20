@@ -6250,6 +6250,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "ja" op de TM-lijst. Palpaca, Llamauler en Cholucha: Drain Punch, Brick Break, Bulk Up, Close Combat, Taunt, Fake Out, Earthquake, Dig, Rock Tomb, Stone Edge, High Horsepower, Poison Jab, Knock Off, Iron Head, Wild Charge, Toxic, Hidden Power, Sunny Day, Rain Dance, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Strength, Rock Smash. Automatisch erbij: Dim Mak (via Drain Punch), Rolling Thunder (Cholucha, via High Jump Kick) en tutor-moves uit de learnset (Body Slam, Counter, Seismic Toss).
 - `fu_data.json` kent nu het veld `tm`; `fu_soorten.py` zet daarmee `all_learnables.json` (level-up + egg moves + TM's). `make -j4` en `make battlesim` bouwen.
 
-### [v.0.0.1383] - Cuyby-lijn: learnset in de ROM
+### [v.0.0.1383] - Kiskiddo evolueert op level 18
+- Jordi: "je suggestie voor kiskiddo evo was goed". Kiskiddo → Princadee op lv 18 in `fu_data.json` en de ROM.
+
+### [v.0.0.1384] - Cuyby-lijn: learnset in de ROM
 - Jordi: "Zet hem in de ROM". Learnset ronde 2 (Cuyby 20, Cuychu 43 regels: Cotton Guard bij de evolutie op lv 0 en op lv 1) in `fu_data.json` en de ROM. Egg moves nog leeg. Op de vraag over graven: geen Dig ("dan is die prima").
 - `make -j8` en `make battlesim -j8` bouwen.

@@ -6220,3 +6220,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1374] - Cuyby evolueert op level 20
 - Jordi: "Level 20". `EVO_LEVEL, 20` Cuyby → Cuychu in `fu_data.json` en de ROM. `make -j8` en `make battlesim -j8` bouwen.
+
+### [v.0.0.1375] - Cuyby-lijn: learnset concept ronde 1
+- Concept learnset Cuyby (21 moves) en Cuychu (41) met drie builds in `docs/concept/POKEMON.md` → Cavia; nog niet in de ROM.

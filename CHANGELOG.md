@@ -6321,3 +6321,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1399] - Nocticue-lijn: voorstel TM's, egg moves, lengte/gewicht
 - Jordi: "laten we dat doen". Voorstel in `docs/concept/POKEMON.md` (nachtaap-lijn); nog niets in de ROM.
+
+### [v.0.0.1400] - Nocticue-lijn: TM's, egg moves en lengte/gewicht in de ROM
+- Jordi: "Goed, in de ROM". TM's (hele lijn 23, Curiqui + Laser Beam, Energy Ball, Bullet Seed, Solar Beam), egg moves Nocticue (Mean Look, Baby-Doll Eyes, Heal Bell, Future Sight, Encore), lengte/gewicht (0,3 m/1,8 kg; 0,7 m/9,5 kg; 1,3 m/32,0 kg) in `fu_data.json` en de ROM. Daarmee is de lijn qua data af.
+- `make -j4` en `make battlesim` bouwen.

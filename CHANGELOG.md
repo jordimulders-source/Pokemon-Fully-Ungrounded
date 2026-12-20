@@ -6275,3 +6275,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - "Alle te kleine opnieuw", "de te grote ook": 13 nieuwe rugprompts met een vaste kopgrootte t.o.v. de front en een Gen 3-kader (`pakketten/nieuwe_zoom.py`; oude prompt blijft als "Rug (oud: grootte)"). Groter: Palpaca (1,4×), Cholucha (1,3×), Coathief (1,25×), Moonkey (1,6×), Sunperor, Blasphlamous, Pyrowyrm, Singulord (1,2×), Hexpress (1,3×), Supernyx (1,15×). Kleiner: Cuyby (1,4×), Stellet en Pitaling (1,35×).
 - Werkbank bijgewerkt; de zes batch 01-/proefseriesoorten uit `GOEDGEKEURD` in `maak_data.py`, status van de andere zeven weer open. Live prompts van een andere sessie (Buzzquito, Gnometrotter Rock/Grass, Sputnot, Orbiwatch, Cosmodome) ongewijzigd gelaten.
 - De B-varianten (Cholucha, Coathief, Moonkey opnieuw omgezet) vallen af (Jordi).
+
+### [v.0.0.1389] - Herbal Gift: animatie korter (ronde 2)
+- Jordi: "is 7 seconden niet net wat te lang?" (r1: animatie ±6 s, GIF ±7 s). Ronde 2 ±1,8 s: kortere wortels die tegelijk opkomen, minder bloemen/bladeren, genezende bolletjes eruit, bellen en glinsters overlappen. In de ROM.
+- GIF's: `docs/concept/moves/herbal_gift/herbal_gift_r1.gif` en `herbal_gift_r2.gif`.

@@ -6275,3 +6275,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - "Alle te kleine opnieuw", "de te grote ook": 13 nieuwe rugprompts met een vaste kopgrootte t.o.v. de front en een Gen 3-kader (`pakketten/nieuwe_zoom.py`; oude prompt blijft als "Rug (oud: grootte)"). Groter: Palpaca (1,4×), Cholucha (1,3×), Coathief (1,25×), Moonkey (1,6×), Sunperor, Blasphlamous, Pyrowyrm, Singulord (1,2×), Hexpress (1,3×), Supernyx (1,15×). Kleiner: Cuyby (1,4×), Stellet en Pitaling (1,35×).
 - Werkbank bijgewerkt; de zes batch 01-/proefseriesoorten uit `GOEDGEKEURD` in `maak_data.py`, status van de andere zeven weer open. Live prompts van een andere sessie (Buzzquito, Gnometrotter Rock/Grass, Sputnot, Orbiwatch, Cosmodome) ongewijzigd gelaten.
 - De B-varianten (Cholucha, Coathief, Moonkey opnieuw omgezet) vallen af (Jordi).
+
+### [v.0.0.1389] - Ruggen: Gen 3-voorbeelden uit de 13 nieuwe prompts
+- Jordi: "de enige bron die we aanleveren is de front sprite, dus daar kan gemini niks mee". De zin "Framed like <Gen 3-soort>'s back sprite" uit de 13 nieuwe rugprompts gehaald (pakketten, `nieuwe_zoom.py` en de werkbank); de kopgrootte t.o.v. de front blijft. Les in `docs/lessen/GEMINI.md`. Nog 34 open prompts noemen Dragonite (`nieuwe_kader.py`, Kunturay); niet gewijzigd.

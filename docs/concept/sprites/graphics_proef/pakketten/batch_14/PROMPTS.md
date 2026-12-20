@@ -100,7 +100,7 @@ Frame 2: categorie S, per script (geen Gemini).
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 
-CAMERA: seen from behind and slightly above, from the left. The camera is CLOSE: the creature fills the whole image from the left edge to the right edge and from its highest point down to the bottom edge.
+CAMERA AND POSE: seen from behind and slightly above, from the LEFT. Like every back sprite of the player's own Pokémon, my creature does NOT face the viewer flat: it is turned away from us and faces toward the UPPER RIGHT of the image, where the opponent is. So the whole flat double star is shown in three-quarter view: it is tilted back and turned, its surface leaning away toward the upper right; the points on the left side are closest to the viewer and look a bit bigger, the points on the right side are farther away and look a bit shorter and narrower; the star's center sits a little left of the image's center and the top tip leans toward the upper right. It is NOT a flat star seen straight from the front or the back, and NOT perfectly symmetric. The camera is CLOSE: the creature fills the whole image from the left edge to the right edge and from its highest point down to the bottom edge.
 
 My creature is made of TWO flat cookie stars of the SAME size lying on top of each other with the same center, turned against each other. On my image the purple iced star is in front (pointing UP) and the orange-brown cookie star with chocolate chips is behind it (pointing DOWN); only the tips of the back star show between the points of the front star.
 
@@ -112,7 +112,7 @@ The back sprite shows the creature from the other side, so the two layers SWAP. 
 
 Keep my creature's colors, art style, dark outline and proportions. Do not add anything new and do not redesign it.
 
-AVOID: a small creature with empty space around it; the same outline as my image; a front star with a point straight up; uneven, crooked or extra points; more or fewer than ten points; the iced star in front; purple, icing, swirls, sprinkles or the jewel; chips on the pale tips; a cut-off or flattened point at the top; a face.
+AVOID: a small creature with empty space around it; a flat star seen straight on; a perfectly symmetric front view; the same outline as my image; a front star with a point straight up; uneven, crooked or extra points; more or fewer than ten points; the iced star in front; purple, icing, swirls, sprinkles or the jewel; chips on the pale tips; a cut-off or flattened point at the top; a face.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
 ```

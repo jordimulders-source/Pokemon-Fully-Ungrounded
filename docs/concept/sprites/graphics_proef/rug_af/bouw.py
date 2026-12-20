@@ -12,7 +12,7 @@ WIT={}   # achtergrond = zuiver wit (min > 251); lijfwit van Gemini is gebroken 
 SOORTEN=sys_args=None
 import sys
 SPIEGEL={'orbiwatch','staryu_regional'}   # horizontaal gespiegeld vóór de bouw (Jordi 19 dec: "orbiwatch gespiegeld keur ik goed")
-HAND={'rowmate','capybarrel','hoatoxin'}   # met de hand gerepareerd na bouw (Jordi 19 dec: rietje in de kop van de kano weg, oog zwart met witte pupil); alleen opnieuw bouwen als je het expliciet noemt; claydol_regional: handversie afgekeurd (Jordi 20 dec), nieuwe Gemini-versie gebruikt
+HAND={'rowmate','capybarrel','hoatoxin','kunturay','regicosmo'}   # met de hand gerepareerd na bouw (Jordi 19 dec: rietje in de kop van de kano weg, oog zwart met witte pupil); alleen opnieuw bouwen als je het expliciet noemt; claydol_regional: handversie afgekeurd (Jordi 20 dec), nieuwe Gemini-versie gebruikt; kunturay: witte gaatjes tussen de veerpunten transparant, regicosmo: lichte pixels in de planeetrand donker (kleurfix, 20 dec); volugo: nat/volugo.png is de handcollage (kop uit gemini/volugo_kop.png op gemini/volugo.png), gewoon opnieuw te bouwen
 soorten=sys.argv[1:] or sorted(f[:-4] for f in __import__('os').listdir('nat') if f[:-4] not in HAND)
 for s in soorten:
     f=re.findall(r'`([^`]+af/'+s+r'\.png)`',NAMEN)[0]

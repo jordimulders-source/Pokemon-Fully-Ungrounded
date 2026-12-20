@@ -5933,3 +5933,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1320] - Ruggen: Kunturay-kop
 - Kunturay (Jordi: "De kop is kaal"): de prompt zei zelf "bald red head" en verbood een kuif. Nu beschreven naar de front (en Gemini r7): grote vlezige kroonkam van een mannetjescondor bovenop de kop, twee à drie blokkige lobben, ±half zo hoog als de kop, zelfde karmijnrood; geen veren op de kop.
+
+### [v.0.0.1321] - Ruggen: 134 af, alleen Starmie nog open
+- Af en omgezet: Kunturay (kroonkam), Regicosmo (plaatsing klopt nu) en Volugo (Jordi: "weer mislukt, we doen wel jouw versie, ondanks dat die ook niet perfect is": de handcollage met de kop uit de ronde "hoofd is nu goed"). Kleurfixes: Kunturay witte gaatjes tussen de veerpunten transparant, Regicosmo lichte pixels in de planeetrand donker. Regicosmo: natief raster gaf 52 breed, met pitch 15,9–16,1 opnieuw.
+- Starmie (regional) (Jordi: "Hij is goed nu, maar de pose klopt niet, kijkt niet naar rechtsboven"): vorm ongewijzigd; camera/houding toegevoegd: driekwart, van achter-links, naar rechtsboven gedraaid, linker punten dichterbij en groter, rechter verder weg en korter, geen platte symmetrische ster.

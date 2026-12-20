@@ -1335,6 +1335,7 @@ const u32 gBattleAnimSpriteGfx_MummyBandage[] = INCGFX_U32("graphics/battle_anim
 const u16 gBattleAnimSpritePal_MummyBandage[] = INCGFX_U16("graphics/battle_anims/sprites/mummy_bandage.png", ".gbapal"); // Project Grounded
 const u32 gBattleAnimSpriteGfx_MoaiStatue[] = INCGFX_U32("graphics/battle_anims/sprites/moai_statue.png", ".4bpp.smol"); // Project Grounded: Nosepass Spring-tileset
 const u16 gBattleAnimSpritePal_MoaiStatue[] = INCGFX_U16("graphics/battle_anims/sprites/moai_statue.png", ".gbapal"); // Project Grounded
+const u16 gBattleAnimSpritePal_FuCosmic[] = INCGFX_U16("graphics/battle_anims/sprites/fu_cosmic.pal", ".gbapal"); // FU: Cosmic-moves
 const u16 gBattleAnimSpritePal_GlowyGreenOrb[] = INCGFX_U16("graphics/battle_anims/sprites/glowy_green_orb.pal", ".gbapal");
 const u16 gBattleAnimSpritePal_SleepPowder[] = INCGFX_U16("graphics/battle_anims/sprites/sleep_powder.pal", ".gbapal");
 const u16 gBattleAnimSpritePal_StunSpore[] = INCGFX_U16("graphics/battle_anims/sprites/stun_spore.pal", ".gbapal");

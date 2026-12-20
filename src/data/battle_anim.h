@@ -1436,6 +1436,10 @@ const struct BattleAnimation gBattleAnimTable[ANIM_TAG_COUNT] =
     BATTLE_ANIMATION(ANIM_TAG_BROKEN_HEART, gBattleAnimSpriteGfx_BrokenHeart, 0x0400, gBattleAnimSpritePal_BrokenHeart), // Project Grounded
     BATTLE_ANIMATION(ANIM_TAG_MUMMY_BANDAGE, gBattleAnimSpriteGfx_MummyBandage, 0x0080, gBattleAnimSpritePal_MummyBandage), // Project Grounded
     BATTLE_ANIMATION(ANIM_TAG_MOAI_STATUE, gBattleAnimSpriteGfx_MoaiStatue, 0x1400, gBattleAnimSpritePal_MoaiStatue), // Project Grounded
+    BATTLE_ANIMATION(ANIM_TAG_FU_COSMIC_SPARKLE, gBattleAnimSpriteGfx_Sparkle3, 0x0200, gBattleAnimSpritePal_FuCosmic), // FU
+    BATTLE_ANIMATION(ANIM_TAG_FU_COSMIC_STAR, gBattleAnimSpriteGfx_Sparkle4, 0x0A00, gBattleAnimSpritePal_FuCosmic), // FU
+    BATTLE_ANIMATION(ANIM_TAG_FU_COSMIC_RING, gBattleAnimSpriteGfx_ThinRing, 0x0800, gBattleAnimSpritePal_FuCosmic), // FU
+    BATTLE_ANIMATION(ANIM_TAG_FU_COSMIC_GLOW, gBattleAnimSpriteGfx_CircleOfLight, 0x0800, gBattleAnimSpritePal_FuCosmic), // FU
 };
 
 const struct BattleAnimBackground gBattleAnimBackgroundTable[] =

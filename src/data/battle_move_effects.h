@@ -1205,6 +1205,26 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleTvScore = 3,
     },
 
+    [EFFECT_TOTALITY] = // FU: Totality (Solclipse)
+    {
+        .battleScript = BattleScript_EffectTotality,
+        .battleTvScore = 7,
+        .battleFactoryStyle = FACTORY_STYLE_ENDURANCE,
+        .encourageEncore = TRUE,
+    },
+
+    [EFFECT_CRIMSON_MOON] = // FU: Crimson Moon (Lunacrim)
+    {
+        .battleScript = BattleScript_EffectHit,
+        .battleTvScore = 3,
+    },
+
+    [EFFECT_HERO_DIVE] = // FU: Hero Dive (Ledinaut)
+    {
+        .battleScript = BattleScript_EffectHit,
+        .battleTvScore = 3,
+    },
+
     [EFFECT_WATER_SPORT] =
     {
         .battleScript = BattleScript_EffectWaterSport,

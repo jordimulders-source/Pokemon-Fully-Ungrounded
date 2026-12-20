@@ -5968,7 +5968,16 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Getest in de emulator: wild gevecht (front, rug), team, samenvatting (ook shiny), vangen + Pokédex-pagina. `make -j4` en `make battlesim` bouwen. Vrij: ±17,0 MB.
 - Recept voor de volgende soorten in `docs/lessen/CODE.md`.
 
-### [v.0.0.1328] - Alle eigen soorten in de ROM
+### [v.0.0.1328] - Totality, Crimson Moon en Hero Dive in de code
+- **Totality** (Solclipse; Cosmic, status, PP 10): werkt als Reflect op jouw kant, ook na wissels; supereffectieve treffers tellen als neutraal; 5 beurten (8 met Light Clay); Brick Break, Psychic Fangs, Raging Bull en Defog halen het weg, Infiltrator negeert het, Court Change wisselt het. Animatie: maan schuift voor de zon, diamantringflits, corona, goudoranje schild.
+- **Crimson Moon** (Lunacrim; Cosmic, special 90/100, PP 10): heelt 50% van de schade, ×1,5 's nachts. Animatie: bloedrode maan, rode stralen, rood licht terug naar de gebruiker.
+- **Hero Dive** (Ledinaut; fysiek 100/100, PP 10, contact): +1 priority als het doelwit onder 1/3 HP zit. Type voorlopig Cosmic (vraag aan Jordi). Animatie: omhoog uit beeld, ster in de lucht, duik met lichtspoor en gouden vuist.
+- Tests `test/battle/grounded/cosmic_moves_3.c`.
+
+### [v.0.0.1329] - Hero Dive Cosmic, animatie ronde 2
+- Jordi: "hero dive cosmic, de animatie mag veel vetter". Type Cosmic bevestigd. Nieuwe animatie (±3,5 s): opladen met gouden ringen, lancering uit beeld, ruimte-achtergrond met razende sterren, lock-on-ster en ring om het doelwit, duik als gouden komeet met vlammende staart, impactframe (zwart veld, wit doelwit), grote flits, explosies, schokgolven en spattende sterren, salto terug. De gouden vuist is eruit (werd een bruin blok in goud).
+
+### [v.0.0.1330] - Alle eigen soorten in de ROM
 - Afspraak (Jordi, 20 dec): eerst alle soorten technisch in de ROM, daarna stats/abilities/moves. Gedaan voor alle 137 soorten uit NAMEN.md: 135 via de nieuwe generator `tools/grounded/fu_soorten.py` (Palpaca omgezet), Grimer en Muk (regional) zaten er al in.
 - 104 soorten met een eigen dexnummer (1026 Palpaca t/m 1129 Mamallpa), Gnometrotter met drie vormen; 29 regionale vormen op het dexnummer en de cry van hun basissoort (`SPECIES_<BASIS>_REGIONAL`, Oricorio `_CUMBIA/_TANGO/_SAMBA`, Lotad-lijn `_GAUCHO`, `SPECIES_ROTOM_DJ`).
 - Per soort: front + frame 2 met de gekozen animatie, rug, icoon, shiny, voetafdruk, cry (104 eigen), gevechtspositie (opnieuw gemeten, nu met de ruggen van Volugo, Starmie (regional) en de legendaries); eigen animaties aan voor Kunturay, Pumakay, Yakuray, Mamallpa (ook rug), Regicosmo en Hitmonchan (regional).
@@ -5976,7 +5985,13 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - **VOORLOPIG** (gemarkeerd in `fu_families.h`): stats, abilities (plaatshouder Ball Fetch), moves, geslacht, catch rate/EXP/EV/groei/egg groups, Pokédex (categorie, maten, tekst), evoluties. Nog niet: regionale vormen als vorm in de Pokédex, kleurvarianten, overworld-sprites.
 - Getest: zes gevechten met eigen rug tegen eigen front (Kunturay/Pumakay, Yakuray/Mamallpa, Regicosmo/Regiaqua, Hitmonchan (regional)/Gnometrotter (Ice), Oricorio (cumbia)/DJ Rotom, Volugo/Starmie (regional)). `make -j4` en `make battlesim` bouwen. Vrij: ±15,0 MB. Overzicht: `docs/concept/SOORTEN_IN_ROM.md`.
 
-### [v.0.0.1329] - Zwevers Errorlog, Malhydra en Missingraph.; shiny-vastloper ANIM_V_SHAKE_H_SLIDE
+### [v.0.0.1331] - Ruggen opnieuw bekeken: Kunturay, afgeknipte ruggen, grootte
+- **Kunturay:** de goedgekeurde rug is links te ver afgeknipt (de linkervleugel ontbrak al in het Gemini-beeld). Nieuwe rugprompt in de werkbank (hele vleugel in beeld, alleen de onderkant afgeknipt, kader zoals Dragonite: Jordi "dragonite klopt volledig"); status weer open. Oude prompt bewaard in `pakketten/batch_16/PROMPTS.md`. Omzetten zodra het nieuwe beeld er is (`rug_af/bouw.py kunturay`, daarna `HAND` voor Kunturay schrappen).
+- **Sterk afgeknipte ruggen:** vel `rug_af/afgeknipt_vel.png` (front | Gemini-beeld | rug nu) voor Swablu (regional), Dustly, Pitaleap, Altaria (regional), Picaraio, Oricorio (cumbia), Buzzquito, Yakuray, Skinguin, Hitmonchan (regional), Lunacrim; Jordi kiest welke opnieuw moeten.
+- **Grootte rug vs front:** gemeten bij gen 1–3 (385 soorten): de rug is bijna altijd groter (oppervlak mediaan 1,34×, p90 1,85×, max 2,49× bij Togepi). Alleen Cuyby (3,46), Baltoy (regional) (3,01), Oddish (regional) (2,76), Hummlet (2,64), Swablu (regional) (2,61) en Glyptot (2,56) gaan daarboven. Jordi: "back sprites kunnen groter zijn dan front sprites, dus cuyby enzo hoeven niet te veranderen"; wil hij er later toch een kleiner: "evt de onderkant eraf knippen" (`KNIP`). A/B-proef (Jordi: "doe een a/b test met cuyby en de anderen"): `rug_af/ab/vel.png`, A = rug nu, B = onderkant eraf tot ≤ 1,85× de front (Cuyby 34, Baltoy (regional) 32, Oddish (regional) 36, Hummlet/Swablu (regional)/Glyptot 39 rijen; `ab_knip.py`); wacht op Jordi. Kleinere versies met een grover raster (`rug_af/klein.py`, `klein/vel.png`) alleen als naslag.
+- `rug_af/bouw.py` heeft nu een functie `bouw()` (zelfde uitkomst, gecontroleerd op alle 135 ruggen). `meet.py` en `fu_soorten.py` opnieuw gedraaid: geen wijzigingen.
+
+### [v.0.0.1332] - Zwevers Errorlog, Malhydra en Missingraph.; shiny-vastloper ANIM_V_SHAKE_H_SLIDE
 - Jordi: "errorlog mag wat hoger zweven", "malhydra en missingraph. ook indien dat nog niet was". In `graphics_proef/positie/zwevers.py`: Errorlog 10, Missingraph. 8, Malhydra 8 (meet.py kapt Malhydra af op 4: hoger raakt de bovenrand). positie.tsv opnieuw gemeten, `fu_soorten.py` opnieuw gedraaid.
 - Bug gerepareerd: `Anim_VerticalShakeHorizontalSlide` (en _Slow/_Fast) eindigde met x2 = ±1; `TryShinyAnimAfterMonAnim` wacht op x2 == 0, dus een shiny Hexpress of Errorlog liet het gevecht vastlopen (gevonden via de TIMEOUT in `test/battle/front_anim.c`). Nu zetten de drie varianten x2/y2 op 0 aan het eind.
 - Gecontroleerd: alle 135 eigen soorten als shiny wild gevecht in de testomgeving slagen; front_anim slaagt.

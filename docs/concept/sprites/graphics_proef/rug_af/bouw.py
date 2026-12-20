@@ -14,13 +14,14 @@ import sys
 SPIEGEL={'orbiwatch','staryu_regional'}   # horizontaal gespiegeld vóór de bouw (Jordi 19 dec: "orbiwatch gespiegeld keur ik goed")
 HAND={'rowmate','capybarrel','hoatoxin','kunturay','regicosmo'}   # met de hand gerepareerd na bouw (Jordi 19 dec: rietje in de kop van de kano weg, oog zwart met witte pupil); alleen opnieuw bouwen als je het expliciet noemt; claydol_regional: handversie afgekeurd (Jordi 20 dec), nieuwe Gemini-versie gebruikt; kunturay: witte gaatjes tussen de veerpunten transparant, regicosmo: lichte pixels in de planeetrand donker (kleurfix, 20 dec); volugo: nat/volugo.png is de handcollage (kop uit gemini/volugo_kop.png op gemini/volugo.png), gewoon opnieuw te bouwen
 soorten=sys.argv[1:] or sorted(f[:-4] for f in __import__('os').listdir('nat') if f[:-4] not in HAND)
-for s in soorten:
+def bouw(s,nat='nat/%s.png',uit='%s.png',acht='8x/%s.png',knip=True,midden=False):
+    nat,uit,acht=(p.replace('%s',s) for p in (nat,uit,acht))
     f=re.findall(r'`([^`]+af/'+s+r'\.png)`',NAMEN)[0]
     fr=Image.open(SP+f)
     if fr.mode!='P': fr=fr.quantize(16)
     pal=fr.getpalette()[:48]; front=np.array(fr)
     used=sorted(set(np.unique(front))-{0})
-    a=np.array(Image.open('nat/%s.png'%s).convert('RGB')).astype(int)
+    a=np.array(Image.open(nat).convert('RGB')).astype(int)
     if s in SPIEGEL: a=a[:,::-1]
     wit=a.min(2)>WIT.get(s,251)
     # achtergrond = wit dat de rand raakt + ingesloten witte gaten groter dan 8 px (tussen poten e.d.)
@@ -37,13 +38,18 @@ for s in soorten:
         for k in range(1,n+1):
             if sz[k-1]<6: idx[lab==k]=0
     ys,xs=np.where(idx>0)
-    if s in KNIP: idx[ys.min()+KNIP[s]:]=0; ys,xs=np.where(idx>0)
+    k=knip if type(knip) is int else (KNIP.get(s) if knip else None)   # knip=getal: zoveel rijen houden (proef)
+    if k: idx[ys.min()+k:]=0; ys,xs=np.where(idx>0)
     dy=63-ys.max(); dx=0
-    if xs.min()<0 or xs.max()>63: dx=(64-(xs.max()-xs.min()+1))//2-xs.min()
+    if midden or xs.min()<0 or xs.max()>63: dx=(64-(xs.max()-xs.min()+1))//2-xs.min()
     out=np.zeros((64,64),int)
     for y,x in zip(ys,xs):
         if 0<=y+dy<64 and 0<=x+dx<64: out[y+dy,x+dx]=idx[y,x]
-    im=Image.fromarray(out.astype('uint8'),'P'); im.putpalette(pal+[0]*(768-len(pal))); im.save('%s.png'%s,transparency=0)
+    im=Image.fromarray(out.astype('uint8'),'P'); im.putpalette(pal+[0]*(768-len(pal))); im.save(uit,transparency=0)
     p=list(pal); p[0:3]=[255,255,255]; v=Image.fromarray(out.astype('uint8'),'P'); v.putpalette(p+[0]*(768-len(p)))
-    __import__('os').makedirs('8x',exist_ok=True); v.convert('RGB').resize((512,512),Image.NEAREST).save('8x/%s.png'%s)
+    __import__('os').makedirs(__import__('os').path.dirname(acht) or '.',exist_ok=True); v.convert('RGB').resize((512,512),Image.NEAREST).save(acht)
     print(s,'kleuren',len(set(np.unique(out))-{0}),'bbox y',ys.min()+dy,'-',63,'x',xs.min()+dx,'-',xs.max()+dx)
+    return out
+
+if __name__=='__main__':
+    for s in soorten: bouw(s)

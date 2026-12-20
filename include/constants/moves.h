@@ -999,6 +999,9 @@ enum __attribute__((packed)) Move
     MOVE_ORBITAL_STRIKE, // FU: Sputnot-lijn
     MOVE_DOCKING, // FU: Sputnot-lijn
     MOVE_EVENT_HORIZON, // FU: Singulord-lijn
+    MOVE_TOTALITY, // FU: Solclipse
+    MOVE_CRIMSON_MOON, // FU: Lunacrim
+    MOVE_HERO_DIVE, // FU: Ledinaut
     MOVES_COUNT_GEN9,
 
     // Add any custom moves here, not further down!

@@ -35,5 +35,8 @@
     "abilities": ["ABILITY_PICKPOCKET", "ABILITY_NONE", "ABILITY_NONE"],
     "category": "Vigilante",
     "description": ["Calculating and cunning, Vigiloot move", "in the shadows. They look after weak", "Pokémon that cannot fend for themselves,", "which makes them hugely popular."]
-  }
+  },
+  "NOCTICUE": {"abilities": ["ABILITY_TRIAGE", "ABILITY_HEALER", "ABILITY_NONE"], "category": "Staring", "description": ["Nocticue can stare for hours without", "blinking. Though unsettling, it is gentle", "and rushes to heal anyone nearby who has", "been lightly hurt."]},
+  "MOONKEY": {"abilities": ["ABILITY_TRIAGE", "ABILITY_HEALER", "ABILITY_NONE"], "category": "Half Moon", "description": ["Moonkey are only seen at night. When the", "moon is half full, they appear out of", "nowhere to search for injured Pokémon.", "Their healing almost never fails."]},
+  "CURIQUI": {"abilities": ["ABILITY_TRIAGE", "ABILITY_HEALER", "ABILITY_NONE"], "category": "Herbalist", "description": ["A true magician, Curiqui can conjure any", "plant out of thin air. Using its psychic", "powers, it climbs through the sky on", "vines and trees of its own making."]}
 }

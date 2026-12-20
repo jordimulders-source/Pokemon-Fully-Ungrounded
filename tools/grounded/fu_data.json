@@ -48,11 +48,13 @@
   "MOONKEY": {"stats": [100, 30, 50, 70, 55, 100], "abilities": ["ABILITY_TRIAGE", "ABILITY_HEALER", "ABILITY_NONE"], "category": "Half Moon", "description": ["Moonkey are only seen at night. When the", "moon is half full, they appear out of", "nowhere to search for injured Pokémon.", "Their healing almost never fails."]},
   "CURIQUI": {"stats": [130, 35, 65, 90, 70, 135], "abilities": ["ABILITY_TRIAGE", "ABILITY_HEALER", "ABILITY_NONE"], "category": "Herbalist", "description": ["A true magician, Curiqui can conjure any", "plant out of thin air. Using its psychic", "powers, it climbs through the sky on", "vines and trees of its own making."]},
   "CUYBY": {
+    "category": "Guinea Pig",
     "stats": [55, 30, 50, 50, 30, 45],
     "abilities": ["ABILITY_CUTE_CHARM", "ABILITY_FLUFFY", "ABILITY_NONE"],
     "description": ["Small, sweet and gentle, Cuyby are", "adored wherever they live. Poor fighters,", "they avoid most battles with their cute", "looks alone."]
   },
   "CUYCHU": {
+    "category": "Haystack",
     "stats": [105, 75, 120, 45, 45, 100],
     "abilities": ["ABILITY_CUTE_CHARM", "ABILITY_FLUFFY", "ABILITY_NONE"],
     "description": ["Its messy coat shields it from attacks", "and harsh weather alike. In dry grass,", "Cuychu is easily mistaken for a haystack."]

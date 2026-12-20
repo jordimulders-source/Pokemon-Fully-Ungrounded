@@ -6192,3 +6192,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Evoluties: Palpaca → Llamauler lv 16, Llamauler → Cholucha lv 36. `fu_soorten.py` kent nu het veld `evolutions`.
 - Bij het mergen met main (fysieke Cosmic-moves gebruikten al `fu_e`/`fu_f`) zijn de animatiebestanden van Jab en Showstopper hernoemd naar `battle_anim_scripts_fu_g.s`, `src/battle_anim_fu_g.c`, `include/battle_anim_fu_g.h`.
 - `make -j4` en `make battlesim` bouwen. Vrij: ±15,0 MB.
+
+### [v.0.0.1368] - Cuyby-lijn: categorie en type
+- Jordi: "Guinea Pig en Haystack, cuychu normal, maar krijgt wel wat grass moves". Categorieën in de ROM; Cuychu blijft puur Normal (stond al zo). Grass-moves komen bij de movepool.
+- `make -j8` en `make battlesim -j8` bouwen.

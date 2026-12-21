@@ -256,7 +256,7 @@
     "description": ["Its mosaic is only a top layer: its core", "is harder than diamond. It feeds on the", "hardest materials, such as Carbink."],
     "catchRate": 90, "expYield": 170, "evYield": {"Defense": 2}, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 15
   },
-  "SHUPPETTO": {"catchRate": 45, "expYield": 248, "evYield": {"Attack": 3}, "growthRate": "GROWTH_FAST", "eggCycles": 25, "friendship": 35, "eggGroups": ["EGG_GROUP_AMORPHOUS"], "gender": "PERCENT_FEMALE(50)"},
+  "SHUPPETTO": {"abilities": ["ABILITY_PRANKSTER", "ABILITY_PUPPET_SHOW", "ABILITY_NONE"], "catchRate": 45, "expYield": 248, "evYield": {"Attack": 3}, "growthRate": "GROWTH_FAST", "eggCycles": 25, "friendship": 35, "eggGroups": ["EGG_GROUP_AMORPHOUS"], "gender": "PERCENT_FEMALE(50)"},
   "BOOTOO": {
     "stats": [90, 95, 85, 55, 95, 90],
     "abilities": ["ABILITY_SHADOW_TAG", "ABILITY_ILL_OMEN", "ABILITY_NONE"],

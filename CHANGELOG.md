@@ -7119,3 +7119,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1565] - Shuppetto: technische velden en voorstellen
 - Technische velden naar Banette in de ROM en de battle sim: catch rate 45, EXP 248, EV Attack 3, Fast, 25 cycli, vriendschap 35, Amorphous, 50% vrouwelijk.
 - Voorstellen ronde 1 (categorie, Pokédex, stats, abilities, evolutie, signature move, maten) in `POKEMON.md` → Shuppetto; wachten op Jordi.
+
+### [v.0.0.1566] - Shuppetto: Puppet Show en Twin Puppets met eigen animatie r1
+- Jordi: "is puppet show niet wat OP? Of hetzelfde als Kangaskhan, dan is het prima, twin puppets ook goed. A prima".
+- Nieuwe ability Puppet Show: werkt precies als Parental Bond (tweede klap van 25%, alleen boven de halve HP). Shuppetto: Prankster / Puppet Show.
+- Nieuwe move Twin Puppets (Ghost, fysiek, 50, raakt twee keer, 100%, 10 PP; in dubbelgevechten elk doelwit één keer). Stapelt niet met Puppet Show. Tests: `test/battle/grounded/fu_shuppetto.c`.
+- Eigen animatie r1: de twee mini-Shuppets van de sprite zakken om beurten aan hun touwtjes en zwaaien tegen het doelwit. GIF's van beide kanten: `docs/concept/moves/twin_puppets/r1/`.

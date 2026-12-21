@@ -2326,7 +2326,7 @@ static enum CancelerResult CancelerTargetFailure(struct BattleCalcValues *cv)
 
 static bool32 IsMoveParentalBondAffected(struct BattleCalcValues *cv)
 {
-    if (cv->abilities[cv->battlerAtk] != ABILITY_PARENTAL_BOND
+    if ((cv->abilities[cv->battlerAtk] != ABILITY_PARENTAL_BOND && cv->abilities[cv->battlerAtk] != ABILITY_PUPPET_SHOW) // FU: Puppet Show
      || !ParentalBondActive(cv->battlerAtk) // Project Grounded: alleen boven de halve HP
      || gBattleStruct->numSpreadTargets > 1
      || IsMoveParentalBondBanned(cv->move)

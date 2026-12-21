@@ -153,6 +153,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .breakable = TRUE,
     },
 
+    [ABILITY_PUPPET_SHOW] = // FU: Shuppetto (Jordi, 21 dec: "Of hetzelfde als Kangaskhan, dan is het prima")
+    {
+        .name = _("Puppet Show"),
+        .description = COMPOUND_STRING("Puppets hit too above half."),
+        .aiRating = 10,
+    },
+
     [ABILITY_PLOWSHARE] = // FU: Harvestilt
     {
         .name = _("Plowshare"),

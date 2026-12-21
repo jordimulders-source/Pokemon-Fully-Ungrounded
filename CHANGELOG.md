@@ -6861,6 +6861,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
   - Totaal 137 ruggen: 135 in `rug_af/` plus Grimer en Muk.
 - Vastgelegd zodat dit niet meer gemist wordt: `OVERDRACHT.md` (werkwijze + controle), les in `docs/lessen/GRAPHICS.md`, Stand van zaken in CLAUDE.md.
 
-### [v.0.0.1520] - Grainglass-lijn: technische velden en voorstellen
+### [v.0.0.1520] - Hornlet-lijn: technische velden en voorstellen
+- Technische velden Hornlet, Impalar en Kudoro (naar de Tinkatink-lijn): catch rate 190/90/45, EXP 59/133/253, Medium Slow, 20 cycli. In de ROM en de battle sim.
+- Voorstellen categorie, abilities, stats, evolutie, egg group, maten en signature-idee in `POKEMON.md` → Hornlet-lijn (open; lore volgt van Jordi).
+
+### [v.0.0.1521] - Grainglass-lijn: technische velden en voorstellen
 - Grainglass, Brainglass, Mainglass: catch rate 200/100/50, EXP 58/130/245, Medium Slow, 20 cycli (naar Solosis/Duosion/Reuniclus). In de ROM en de battle sim.
 - Voorstellen categorie, abilities, stats, evolutie, egg groups, geslacht, maten en signature-idee in `POKEMON.md` → Grainglass-lijn (open); lore en Pokédex wachten op Jordi.

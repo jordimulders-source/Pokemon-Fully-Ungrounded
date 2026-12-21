@@ -6441,3 +6441,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1432] - Mosaguar: extra move-voorstellen
 - Jordi: geen Diamond Storm, learnset verder goed. Voorstellen voor extra Mosaguar-moves in `POKEMON.md` → Chiselcub-lijn.
+
+### [v.0.0.1433] - Chiselcub-lijn compleet: learnset, TM's, egg moves
+- Jordi: "Fangs, Agility en Stone Axe erbij, rest niet".
+- Chiselcub: 1 Scratch · 1 Harden · 4 Rock Throw · 7 Sharpen · 10 Bite · 13 Rollout · 16 Rock Tomb · 19 Fury Swipes · 22 Rock Polish · 25 Crunch · 28 Rock Slide · 34 Rock Blast · 38 Stone Edge · 42 Head Smash. Egg moves: Double-Edge, Sucker Punch, Wide Guard, Endure.
+- Mosaguar: 0 Accelerock · 1 Accelerock, Quick Attack, Ancient Power, Fire Fang, Thunder Fang, Ice Fang · de moves van Chiselcub op dezelfde levels · 31 Iron Defense · 33 Stone Axe · 36 Body Press · 40 Stealth Rock · 44 Agility.
+- TM's: Toxic, Hidden Power, Sunny Day, Rain Dance, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Taunt, Reflect, Iron Head, Earthquake, Dig, Brick Break, Sandstorm, Stealth Rock, Rock Tomb, Stone Edge, Snarl, Bulk Up, Swords Dance, Knock Off, Play Rough, U-turn, Fake Out, High Horsepower, Overkill, Cut, Strength, Rock Smash; Mosaguar ook Hyper Beam en Heavy Slam.
+- Pokédex-schaal als Rockruff en Houndoom. Lijn helemaal compleet (geen `// VOORLOPIG`).

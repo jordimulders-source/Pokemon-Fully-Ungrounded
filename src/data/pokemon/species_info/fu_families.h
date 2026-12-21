@@ -1713,8 +1713,8 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
             "As it grows older, it crumbles more and\n"
             "more. By eating stones, it can\n"
             "regenerate the pieces it has lost."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonScale = 432,
+        .pokemonOffset = 13,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Chiselcub,
@@ -1774,7 +1774,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
             "is harder than diamond. It feeds on the\n"
             "hardest materials, such as Carbink."),
         .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonOffset = 4,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Mosaguar,

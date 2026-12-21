@@ -1,10 +1,10 @@
 # Cries van eigen soorten
 
-**Alle cries af (Jordi, 19 dec: "alle cries af").** Nog niet in de ROM.
+**Alle cries af (Jordi, 19 dec: "alle cries af").** Ze zitten in de ROM (via `fu_soorten.py`; gecontroleerd 21 dec).
 
 **Regional forms krijgen geen nieuwe cries, behalve de Dustly-lijn (Dustly, Hauntflare, Gengas); Salticonda, Harpiary, Mr. Prime en DJ Rotom krijgen ook eigen cries (Jordi, 19 dec, op de vraag: "Ja eigen cries")** (Jordi, 19 dec: "helemaal goed, noteer dat regional forms geen nieuwe cries krijgen, behalve de dustly lijn, want dat zijn geen regional forms").
 
-Gemaakt met `tools/grounded/fu_cries.py` (synthese: stem uit harmonischen onder klinkerformanten + gevormde ruis, korte galm). Formaat zoals de latere-gen-cries in de expansion: 8-bit mono 13379 Hz. Nog niet in de ROM. Eindversies per lijn in `<lijn>/af/`.
+Gemaakt met `tools/grounded/fu_cries.py` (synthese: stem uit harmonischen onder klinkerformanten + gevormde ruis, korte galm). Formaat zoals de latere-gen-cries in de expansion: 8-bit mono 13379 Hz. Eindversies per lijn in `<lijn>/af/`.
 
 ## Starters (`starters/`, 18 dec, prototype-batch)
 Jordi: "ik stel voor dat jij er een batch maakt als prototype en dat ik ga kijken wat ik ervan vind en waar nodig feedback geef". Script `tools/grounded/fu_cries_starters.py` (bouwstenen uit `fu_cries.py`, aanpak van de goedgekeurde Gnome-lijn). Luisterpagina: https://claude.ai/artifact/AtdwbWtuv9vdCFDzqU2KgU

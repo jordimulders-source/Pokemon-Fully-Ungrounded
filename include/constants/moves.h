@@ -1024,6 +1024,7 @@ enum __attribute__((packed)) Move
     MOVE_TWIN_BLADES, // FU: Kudoro
     MOVE_GLITCH_CITY, // FU: Malhydra
     MOVE_TIME_STOP, // FU: Grainglass-lijn
+    MOVE_BONE_CRUSHER, // FU: Alphyena
     MOVE_DOUBLE_BARREL, // FU: Krassault
     MOVES_COUNT_GEN9,
 

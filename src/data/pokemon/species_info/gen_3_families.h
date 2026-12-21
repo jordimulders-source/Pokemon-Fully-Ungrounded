@@ -1076,6 +1076,9 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         )
         .levelUpLearnset = sMightyenaLevelUpLearnset,
         .teachableLearnset = sMightyenaTeachableLearnset,
+    #if P_FU_SOORTEN
+        .evolutions = EVOLUTION({EVO_LEVEL, 42, SPECIES_ALPHYENA, CONDITIONS({IF_GENDER, MON_FEMALE})}), // FU
+    #endif
     },
 #endif //P_FAMILY_POOCHYENA
 

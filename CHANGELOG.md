@@ -6911,7 +6911,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Sloshie, Saunowman en Yetitowel: catch rate 255/120/45, EXP 58/144/265, Medium Slow, 20 cycli (naar Spheal/Sealeo/Walrein). In de ROM en de battle sim.
 - Voorstellen categorie, abilities, stats, evolutie, egg groups, geslacht, maten en signature-idee in `POKEMON.md` → Sloshie-lijn (open); lore en Pokédex wachten op Jordi.
 
-### [v.0.0.1526] - Glyptot-lijn: nieuwe ability Carapace, lore, evolutie lv 35
+### [v.0.0.1526] - Mate-lijn: evolutie, maten, egg groups
+- Jordi: "20 kg goed, lv 26, rest prima".
+- In de ROM en de battle sim: Sipmate → Rowmate lv 26; Grass/Water 1; 50% vrouwelijk; 0,4 m / 4,0 kg en 1,5 m / 20,0 kg (Pokédex-schaal naar soorten met dezelfde lengte). Alleen de moves staan nog als `// VOORLOPIG`.
+- Voorstel learnsets, TM's en egg moves in `POKEMON.md` → Mate-lijn (open).
+
+### [v.0.0.1527] - Glyptot-lijn: nieuwe ability Carapace, lore, evolutie lv 35
 - Jordi: "Carapace want Brace zou echt te sterk worden" · "Level 35 evolutie, verder prima" · "Glyptitan mag een van de hoogste defense stats in de game hebben, meer de A build".
 - Nieuwe ability **Carapace** (`ABILITY_CARAPACE`): halve schade van Fighting en Ground (Mold Breaker gaat erdoorheen); test `test/battle/grounded/fu_carapace.c`. Beide fases.
 - In de ROM en de battle sim: evolutie lv 35; Glyptot 65/60/105/30/70/25 (355), EV Defense 1; maten 0,7 m / 60 kg en 1,8 m / 900 kg.

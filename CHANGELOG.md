@@ -7176,3 +7176,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1574] - Calamity: animatie r3 (r1, alleen sneller)
 - Jordi: "maar je hebt nu dingen geschrapt, hij moest alleen sneller". Alles van r1 terug (vier dwaallichten, drie golven paarse helvlammen, vier vlammen, drie flitsen), alleen sneller: 3,7 s (r1 5,8 s). Eigen snellere dwaallicht-sprite `gFuLFastWispOrbSpriteTemplate` in `src/battle_anim_fu_l.c`. GIF in `docs/concept/moves/calamity/r3/`. Les in `docs/lessen/CODE.md`.
+
+### [v.0.0.1576] - Lunacrim en Solclipse: evolutie, abilities Lunacrim
+- Jordi: "berserk akkoord", "evolutie A idd", "verwerk dat bij solclipse ook".
+- In de ROM en de battle sim: Lunatone → Lunacrim op lv 40 met Solrock (of Solclipse) in het team; Solrock → Solclipse op lv 40 met Lunatone (of Lunacrim). Test: `test/battle/grounded/fu_lunacrim_evolutie.c`.
+- Lunacrim: Levitate / Berserk. Solclipse: technische velden (catch rate 45, EXP 260, Fast, 25 cycli).
+- Lore Lunacrim en voorstel Pokédex in `POKEMON.md`.
+- Conflictmarkeringen uit `fu_data.json` gehaald (stonden op `main`; de waarden van Sunova en Dundragoon gelijk aan de ROM gehouden).

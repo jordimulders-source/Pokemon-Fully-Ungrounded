@@ -907,7 +907,20 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Stats (HP/Atk/Def/SpA/SpD/Spe, alle 530) A 100/55/125/130/95/25 (trage beuker), B 110/55/120/115/110/20 (muur die zichzelf heelt), C 90/55/95/130/90/70 (afgebrokkeld: minder Defense, meer Speed).
   - Evolutie A lv 40 met Solrock in het team (Solclipse dan andersom), B lv 40 's nachts, C Moon Stone. Crimson Moon bij de evolutie.
   - Genderloos en Mineral zoals Lunatone; 1,5 m / 240,0 kg.
-- **Open:** lore van Jordi, daarna Pokédex; keuzes hierboven; learnset, TM's.
+- **Lore (Jordi, 21 dec, letterlijk):** "Lunacrim is een blood moon, maar wel in de laatste fase van zijn leven, steeds meer aan het afbrokkelen en verhitten, alsnog heeft die waarschijnlijk duizenden jaren" · "mensen zien het verschijnen van een lunacrim als een bad omen, maar het is een heel normaal proces, wat gek lijkt voor onze korte mensenlevens".
+- **Gekozen (Jordi, 21 dec, letterlijk):** "berserk akkoord" · "geen signature move nodig" · "evolutie A idd" · daarna "verwerk dat bij solclipse ook". In de ROM en de battle sim: Levitate / Berserk; Lunatone evolueert op lv 40 met Solrock in het team. Is Solrock al Solclipse, dan telt die ook (Claude: anders kan het paar niet allebei evolueren).
+- **Vraag aan Jordi:** betekent "geen signature move nodig" dat er niets extra's bij hoeft, of dat Crimson Moon (en Totality van Solclipse) eruit moet? Tot het antwoord blijft alles in de code en staat Crimson Moon in geen learnset.
+- **Voorstel Pokédex (Claude, 21 dec; open):**
+  - A "A blood moon in the last phase of its / life. It crumbles and grows hotter, yet / it likely has thousands of years left."
+  - B "People see it as a bad omen. In truth it / is a normal process that only seems odd / to those with short human lives."
+- **Open:** categorie, stats, geslacht/egg group/maten (voorstellen hierboven), Pokédex, learnset, TM's.
+
+### Solclipse (evolutie van Solrock, corona; Rock/Cosmic)
+- **Al besloten:** Rock/Cosmic (Jordi, 24 nov); "dat Solrock echt een meteoor is die aan elkaar vast zit en dat deze nu veel meer losgaat, dus de stenen zijn echt los en zweven eromheen" (Jordi, 22 nov, `sprites/solrock_evo/SPEC.md`); Totality (`COSMIC.md`) staat in de code. Tegenhanger: Lunacrim.
+- **Gekozen (Jordi, 21 dec, letterlijk, na de keuzes bij Lunacrim):** "verwerk dat bij solclipse ook". In de ROM en de battle sim: Solrock evolueert op lv 40 met Lunatone (of Lunacrim) in het team.
+- **Technische velden (Claude, 21 dec):** zoals Lunacrim: catch rate 45, EXP 260, Fast, 25 cycli. In de ROM.
+- **Vraag aan Jordi:** gelden Berserk en de lore ook voor Solclipse, of alleen de evolutie? Solrock is fysiek (Atk 125, SpA 55) en Berserk verhoogt Sp. Atk.
+- **Open:** abilities, lore, Pokédex, categorie, stats, maten, learnset, TM's.
 
 
 ## Regional forms (besloten)

@@ -259,6 +259,8 @@
   "BOOTOO": {
     "stats": [90, 95, 85, 55, 95, 90],
     "abilities": ["ABILITY_SHADOW_TAG", "ABILITY_ILL_OMEN", "ABILITY_NONE"],
+    "gender": "PERCENT_FEMALE(50)", "height": 6, "weight": 70,
+    "catchRate": 75, "expYield": 170, "evYield": {"Attack": 1, "SpAttack": 1}, "growthRate": "GROWTH_MEDIUM_FAST", "eggGroups": ["EGG_GROUP_FLYING"], "eggCycles": 25,
     "category": "Soul Gazer",
     "description": ["Seeing one is said to bring ten years", "of bad luck. After that, you will see", "it everywhere, always standing still", "with its beak wide open."]
   },

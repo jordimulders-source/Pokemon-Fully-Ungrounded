@@ -6502,3 +6502,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1448] - Bootoo: learnset ronde 3 (ogen)
 - Jordi: meer met de ogen, Body Slam, Bite en Bug Bite eruit. Voorstel ronde 3 in `POKEMON.md` → Bootoo.
+
+### [v.0.0.1449] - Bootoo: technische velden, voorstel TM's en egg moves
+- Crunch blijft (Jordi). Technische velden in de ROM: 50% vrouwelijk, catch rate 75, EXP 170, EV Atk 1 + SpA 1, Medium Fast, Flying, 25 cycli, 0,6 m / 7,0 kg.
+- Voorstellen TM's en egg moves in `POKEMON.md` → Bootoo.

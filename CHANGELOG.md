@@ -7170,6 +7170,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Eigen animatie r1: een bot voor het doelwit barst bij de eerste beet en breekt bij de tweede doormidden. GIF's van beide kanten in `docs/concept/moves/bone_crusher/r1/`.
 - Voorstel learnset en TM's in `POKEMON.md` → Alphyena (open).
 
+### [v.0.0.1573] - Dundragoon: categorie, abilities, stats en maten
+- Jordi: "Overige overnemen". In de ROM en de battle sim: Lazy Dragon, Serene Grace / Comatose, 130/115/85/70/80/40 (HP/Atk/Def/SpA/SpD/Spe), EV HP 2, 2,6 m / 160,0 kg.
+- Voorstel learnset en TM's in `POKEMON.md` → Dundragoon (open).
+
 ### [v.0.0.1576] - Krassault: Artillery, Double Barrel met eigen animatie, stats en evolutie
 - Jordi: "Alle A-opties akkoord"; "en bouw animatie voor dubbel barrel"; lore: "Krassault is the ultimate underwater weapon. It goes to war with whole tribes of other water Pokemon and takes it completely seriously. It has a whole array of different weapons it can fire".
 - Stats 110/85/105/135/80/25 (540; HP/Atk/Def/SpA/SpD/Spe), categorie Artillery, 2,0 m / 180 kg, 50% vrouwelijk, Water 1/Water 2.

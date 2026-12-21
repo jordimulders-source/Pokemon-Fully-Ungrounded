@@ -441,7 +441,8 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Voorstellen abilities ronde 2 (Claude, 21 dec; open), dezelfde voor de hele lijn (zoals Gible: Sand Veil / Rough Skin):** nieuwe ability = Speed ×1,5 op Grassy Terrain (Surge Surfer voor gras), naam A "Undergrowth", B "Jungle Runner". Tweede ability A Tangling Hair (plakkerig fruitsap: wie hem met contact raakt, Speed −1), B Ripen, C Grass Pelt (Defense ×1,5 op Grassy Terrain). Grassy Terrain dan ook in de learnset (de lijn zet het zelf neer).
 - **Voorstellen evolutie (Claude, 21 dec; open):** A lv 24 en 48 (zoals Gible), B lv 38 en 48 (zoals Axew), C lv 30 en 48.
 - **Gekozen (Jordi, 21 dec, letterlijk):** "tangling hair slaat nergens op want ze hebben geen haren. Jungle Runner en Grass Pelt, en ja dat is goed" (het "ja" op de vraag of de stats van Pitaling en Pitaleap goed zijn). In de ROM: hele lijn **Jungle Runner / Grass Pelt**; **Jungle Runner** = nieuwe ability, Speed ×1,5 op Grassy Terrain (`ABILITY_JUNGLE_RUNNER`, test `test/battle/grounded/fu_jungle_runner.c`; het echte Surge Surfer is ×2); Pitaling 50/55/45/40/45/60 (295, EV Speed 1), Pitaleap 65/80/60/50/55/100 (410, EV Speed 2) (EV's: Claude).
-- **Open:** evolutie (A lv 24/48, B 38/48, C 30/48), Grassy Terrain in de learnset, egg groups, geslacht, maten, learnset, TM's, egg moves.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "level 32 en 48". In de ROM: Pitaling → Pitaleap lv 32, Pitaleap → Pitarex lv 48. Vraag Jordi: "zou jungle runner zoals surge surfer te overpowered worden?" (×2 in plaats van ×1,5; antwoord in de chat van 21 dec, keuze open).
+- **Open:** Jungle Runner ×1,5 of ×2, Grassy Terrain in de learnset, egg groups, geslacht, maten, learnset, TM's, egg moves.
 
 ### Axolaunch-lijn (vuurwerk; Fire/Fairy → Fire/Fairy)
 - **Al besloten (16–27 nov, `IDEEEN.md` → Vuurwerk, `sprites/vuurwerk_fase1/SPEC.md`, `sprites/vuurwerk_fase3/SPEC.md`):** 2 fases (Jordi, 27 nov: "fase 2 is geschrapt en fase 3 is fase 2 geworden"); Axolaunch (vuuraxolotl die uit de rechtopstaande vuurpijl komt) → Pyrowyrm (vuurwerkslang uit de staartpijl). Pitch #83: "een pijl die ontploft in kleuren; Explosion-achtige moves zonder dat hij flauwvalt, maar wel met een afkoeltijd." Jordi (16 nov): "Is een pokemon die boze geesten verjaagt".
@@ -533,6 +534,25 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Categorie Sputnot A "Beacon", B "Signal"; Orbiwatch A "Satellite", B "Observer"; Cosmodome A "Station", B "Rogue Base" (max. 12 tekens).
   - Genderloos, egg group Mineral. Maten 0,6 m / 83,6 kg (de echte Spoetnik), 1,8 m / 280,0 kg, 12,0 m / 999,9 kg.
 - **Open:** lore van alle drie (Jordi), daarna Pokédex; alle voorstellen hierboven, learnset, TM's, egg moves.
+
+### Stellet-lijn (ster → supernova → zwart gat; Dragon/Cosmic, tweede pseudo)
+- **Al besloten (29 nov–20 dec, `IDEEEN.md` → "Ster → supernova → zwart gat", `sprites/ster_pseudo/SPEC.md`, `COSMIC.md`):** Dragon/Cosmic in alle drie de fases; tweede pseudo; "De eerste vorm wordt al vrij vroeg beschikbaar, zodat die bij Gym 4 mee kan, Gible achtig, maar evolved pas op hogere levels zoals andere pseudo's, moet flink hoge stats krijgen" (Jordi, 29 nov); zweeft, ogen zonder pupil; signature move Event Horizon (Cosmic, special 90/100, doelwit kan niet weg en verliest 1/8 HP per beurt), zit in de code. Uit de cry-ronde (Jordi, 19 dec): "Dit zijn draken die op extreme snelheden door de kosmos vliegen".
+- **Technische velden (Claude, 21 dec, naar Gible/Gabite/Garchomp):** catch rate 45, EXP 60/144/300, Slow, 40 cycli. In de ROM.
+- **Voorstellen (Claude, 21 dec; keuze open):**
+  - Categorie: Stellet A "Protostar", B "Newborn Star"; Supernyx "Supernova"; Singulord "Black Hole".
+  - Stats (HP/Atk/Def/SpA/SpD/Spe): Stellet 45/40/40/70/50/55 (300); Supernyx 65/60/55/100/60/80 (420); Singulord A 95/70/90/135/100/110 (600, snel), B 115/70/110/130/115/60 (600, log en taai).
+  - Abilities: Stellet Levitate / Illuminate; Supernyx Levitate / Aftermath; Singulord A Levitate / Gravity Well (nieuw: Speed van tegenstanders −1 bij binnenkomst), B Levitate / Accretion (nieuw: Cosmic-moves doen niets en genezen 1/4 HP).
+  - Evolutie: A lv 30 en 55 (zoals Dratini), B lv 24 en 48 (zoals Gible).
+  - Egg group Dragon; 50% vrouwelijk; 0,5 m / 12,0 kg, 1,4 m / 80,0 kg, 2,4 m / 999,9 kg.
+- **Lore Stellet (Jordi, 21 dec, letterlijk):** "Stellet is een vreedzame draak die slechts door enkele mensen gespot is, laat zich af en toe de atmosfeer in zweven, voordat die heel grappig rollend weer terug de ruimte in vliegt."
+- **Lore Supernyx (Jordi, 21 dec, letterlijk):** "Supernyx  is actief aan het verbranden en vliegt met lichtjaren door de ruimte heen, hij blijft telkens terugkomen naar de aarde omdat dat de enige plek is waar hij andere draken vindt."
+- **Lore Singulord (Jordi, 21 dec, letterlijk):** "Singulord zweeft met onvoorstelbare snelheden door de ruimte heen, van zwart gat naar zwart gat. Hij kan zelf ook zwarte gaten creëren en op interdimensionale manieren reizen die voor een mens ongrijpbaar zijn"
+- **Voorstellen na de lore (Claude, 21 dec; keuze open):**
+  - Pokédex Stellet A "A peaceful dragon only a few people have ever spotted. After a visit it rolls comically back into space.", B "It drifts down into the atmosphere now and then, only to tumble back into space in a very silly way."
+  - Pokédex Supernyx A "It crosses light-years while burning up. It always returns to earth, the only place where it finds other dragons.", B "Its body is actively burning. However far it flies through space, it keeps coming back to be with other dragons."
+  - Pokédex Singulord A "It drifts from black hole to black hole at unimaginable speeds. It can also create black holes of its own.", B "It creates black holes and travels between dimensions in ways that no human will ever be able to grasp."
+  - Supernyx extra optie ability: Levitate / Flame Body (brandend lijf) in plaats van Aftermath. Singulord stats A (snel) past bij "onvoorstelbare snelheden".
+- **Open:** keuze uit alle voorstellen hierboven, daarna learnsets, TM's, egg moves.
 
 ## Regional forms (besloten)
 - **Hitmontop: géén regional form, wel een nieuwe evolutie (capoeira), naam Hitmongroove** (Jordi, 7 nov) (Jordi, 5 nov: "zijn japanse naam is zelfs capoeira gebaseerd, dus we gaan hem alleen evolven"; Japans *Kapoerer*). De gewone Hitmontop blijft zoals hij is; hij krijgt een eigen, Braziliaans geïnspireerde evolutie die nog meer capoeira wordt. Hitmontop draait al op zijn kop (*pião de cabeça*), capoeira heeft ook de *ginga*, *bananeira*, *armada*, *negativa* en *meia lua*. **Zonder de rest van de Tyrogue-lijn.** Eerst alleen het ontwerp (Jordi, 5 nov: "ik wil puur naar design kijken, de rest komt daarna"). Richtingen in `IDEEEN.md` (5 nov): A mestre met berimbau (bananeira), B Besouro-kever (armada), C malandro (negativa). **Pose:** eenarmige handstand met V-split; **type Fighting/Ground** (Jordi 5 nov: "omdat die telkens aan de grond zit"; Dark past niet); ontwerp in `docs/concept/sprites/hitmontop_evo/SPEC.md`.

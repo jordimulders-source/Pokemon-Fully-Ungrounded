@@ -6849,7 +6849,26 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Glyptot en Glyptitan: catch rate 45, EXP 72/182, Medium Fast, 30 cycli (naar Tyrunt/Tyrantrum) in de ROM.
 - Voorstellen voor eigen ability, stats, evolutie, categorie, egg group, geslacht en maten staan in `docs/concept/POKEMON.md` → Glyptot-lijn; wachten op Jordi.
 
-### [v.0.0.1519] - Stellet-lijn: Gravity Well en Accretion, stats, Pokédex en evoluties
+### [v.0.0.1517] - fu_data.json: dubbele soorten na merge hersteld
+- Bij het samenvoegen met main stonden Impyre, Blasphlamous, Sipmate, Rowmate, Flytron en Buzzquito dubbel in `fu_data.json` (de oudste regel won, waardoor de learnsets van de Flytron-lijn uit de ROM vielen). Per soort samengevoegd tot één regel; geen waarden verloren. Les in `docs/lessen/AGENTS.md`.
+
+### [v.0.0.1519] - Ruggen: Regiaqua (gemist beeld) en controle op alle ruggen
+- Regiaqua: het werkbankbeeld van 21 dec 20:23 (af, vuisten binnen beeld) was niet omgezet. In de ROM zat nog het oude beeld, rechts afgekapt (Jordi: "rechts afgekapt"). Nu omgezet, zoom 0,96. In de ROM en de battle sim. Vel: `rug_af/gevecht/22dec/vel7.png`.
+- Orbiwatch: de panelen hoeven niet te bewegen zoals Porygon zijn voeten (Jordi: "dat is puur het idee").
+- Dubbele controle op alle ruggen (Jordi: "dubbel check alles"), met het nieuwe script `gereedschap/rug_werkbank/controle.py`. Het volgt elke rug van de werkbank (laatste resultaat) via `gemini/` en de bouw naar `rug_af/` en de ROM. Uitkomst: 0 fouten.
+  - Drie bewuste uitzonderingen: Wagogogon (oud beeld gekozen), Volugo (handcollage gekozen), Huacasa (beeld uit de chat).
+  - Errorlog, Malhydra en Scrapstack hebben een ander palet dan de front, en worden daarom bij het kopiëren omgezet.
+  - Totaal 137 ruggen: 135 in `rug_af/` plus Grimer en Muk.
+- Vastgelegd zodat dit niet meer gemist wordt: `OVERDRACHT.md` (werkwijze + controle), les in `docs/lessen/GRAPHICS.md`, Stand van zaken in CLAUDE.md.
+
+### [v.0.0.1520] - Hornlet-lijn: technische velden en voorstellen
+- Technische velden Hornlet, Impalar en Kudoro (naar de Tinkatink-lijn): catch rate 190/90/45, EXP 59/133/253, Medium Slow, 20 cycli. In de ROM en de battle sim.
+- Voorstellen categorie, abilities, stats, evolutie, egg group, maten en signature-idee in `POKEMON.md` → Hornlet-lijn (open; lore volgt van Jordi).
+
+### [v.0.0.1521] - Grand Finale: animatie goedgekeurd, lv 64
+- Jordi: "helemaal goed, lvl 64 idd". Animatie r1 goedgekeurd; Pyrowyrm leert Grand Finale op lv 64 (in het learnset-voorstel; de learnset zelf staat nog niet in de ROM).
+
+### [v.0.0.1522] - Stellet-lijn: Gravity Well en Accretion, stats, Pokédex en evoluties
 - Jordi: "A, A, B, protostar en ja, singulord A. Gravity Well en Accretion allebei en Gravity Well voor de hele lijn, Stellet ook Illuminate, 33 en 55, de rest prima".
 - Nieuwe abilities **Gravity Well** (Speed van tegenstanders −1 bij binnenkomst; hele lijn) en **Accretion** (Cosmic-moves doen niets en genezen 1/4 HP; Singulord), ook in de AI; tests `test/battle/grounded/fu_gravity_well.c` en `fu_accretion.c`.
 - In de ROM en de battle sim: Protostar / Supernova / Black Hole, Pokédex-teksten, stats 300/420/600, evolutie lv 33 en 55, Dragon, 50%, maten (Singulord 999,9 kg). Supernyx tweede ability Flame Body.

@@ -7154,11 +7154,16 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Technische velden in de ROM en de battle sim: catch rate 45, EXP 260, Fast, 25 cycli.
 - Voorstellen voor categorie, abilities, stats, evolutie en maten in `POKEMON.md` → Lunacrim (open).
 
-### [v.0.0.1573] - Alphyena: technische velden en voorstellen
+### [v.0.0.1573] - Sunova: stats, abilities, evolutie en Pokédex
+- Jordi: "akkoord, BST naar 540 en een cosmic attacking move die profiteert van mega sol".
+- In de ROM en de battle sim: Sunstar, Pokédex-tekst, Mega Sol / Heliotropism, stats 95/75/75/140/105/50 (540), 1,5 m / 12,0 kg, EXP 270, EV Sp. Atk 3; Sunflora evolueert bij een level-up terwijl hij Solar Beam kent.
+- Voorstellen voor de Cosmic-aanval (Solar Storm, Zenith, Daybreak), learnset en TM's in `POKEMON.md` → Sunova (open).
+
+### [v.0.0.1574] - Alphyena: technische velden en voorstellen
 - Jordi: "alphyena". Technische velden in de ROM en de battle sim: catch rate 45, EXP 260, Medium Fast, 15 cycli, 100% vrouwelijk (besloten op 22 nov).
 - Voorstellen (categorie, Pokédex, stats, abilities, evolutie, maten, signature-idee) in `POKEMON.md` → Alphyena (open).
 
-### [v.0.0.1574] - Alphyena: evolutie, stats, abilities en Bone Crusher met eigen animatie
+### [v.0.0.1575] - Alphyena: evolutie, stats, abilities en Bone Crusher met eigen animatie
 - Jordi: "Nee alleen vrouwelijke Mightyena evolven naar Alphyena op lvl 42. Bone Crusher goed en een stat upgrade over mightyena, maar zelfde build. Intimidate en Moxie".
 - Vrouwelijke Mightyena evolueert op lv 42; stats 95/120/75/65/80/95 (530, HP/Atk/Def/SpA/SpD/Spe); Intimidate / Moxie.
 - Nieuwe move Bone Crusher (Fighting, fysiek, 85, 100%, 10 PP, bijtmove, 20% Defense −1) in de game en de battle sim; test in `test/battle/grounded/fu_bone_crusher.c`.

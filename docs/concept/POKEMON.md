@@ -802,7 +802,10 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Evolutie (alleen vrouwelijk) A lv 38 met nog een Mightyena in het team (de clan), B lv 38 zonder voorwaarde.
   - Egg group Field; 1,5 m / 82,0 kg (Mightyena 1,0 m / 37,0 kg, Obstagoon 1,6 m / 46,0 kg).
   - Signature-idee (vraag): "Bone Crusher", Fighting, fysiek, 85, 100%, 10 PP, 20% Defense −1, bijtmove (telt mee voor Strong Jaw). In de repo bestaat nog geen Fighting-bijtmove.
-- **Lore: nog geen van Jordi.** Learnset, TM's en egg moves na deze keuzes.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "Nee alleen vrouwelijke Mightyena evolven naar Alphyena op lvl 42. Bone Crusher goed en een stat upgrade over mightyena, maar zelfde build. Intimidate en Moxie". In de ROM: evolutie lv 42 (alleen vrouwelijk, geen teamvoorwaarde); Intimidate / Moxie; stats **95/120/75/65/80/95** (530, HP/Atk/Def/SpA/SpD/Spe; Mightyena +10/+10/+5/+5/+5/+10, verdeling Claude), EV Attack 3 (Claude); Bone Crusher met eigen animatie r1 (`docs/concept/moves/bone_crusher/r1/`, nog te keuren).
+- **Nog open:** categorie, Pokédex, egg group Field en maten (voorstellen hierboven), animatie r1, en:
+- **Voorstel learnset (Claude, 21 dec; open):** 0 Bone Crusher · 1 Bone Crusher, Pack Howl, Ice Fang, Fire Fang, Thunder Fang, Crunch, Tackle, Thief, Howl · tot lv 41 zoals Mightyena: 4 Sand Attack · 7 Bite · 12 Echoed Voice · 15 Sucker Punch · 18 Hone Claws · 21 Yawn · 24 Poison Fang · 28 Confuse Ray · 32 Jaw Lock · 35 Parting Shot · 38 Snarl · 41 Taunt · daarna 46 Play Rough · 50 Psychic Fangs · 54 Beat Up (de clan) · 58 Close Combat.
+- **Voorstel TM's (Claude, 21 dec; open):** alles van Mightyena (Toxic, Hidden Power, Sunny Day, Taunt, Hyper Beam, Protect, Rain Dance, Return, Dig, Shadow Ball, Double Team, Nasty Plot, Facade, Secret Power, Rest, Dark Pulse, Play Rough, Snarl, Substitute, Strength, Rock Smash) plus Close Combat, Bulk Up, Knock Off, Jump Scare. Egg moves lopen via Poochyena.
 
 ### Grainglass-lijn (zandloper → zand-djinn; Ground/Psychic → Ground/Psychic → Ground/Psychic)
 - **Al besloten (26–27 nov, `IDEEEN.md`, `sprites/zandloper/fase1–3/SPEC.md`):** opbouw (Jordi, 26 nov, letterlijk): "fase 1 is een zandloper met ogen, fase 2 is de zandloper net gebroken en komt er een brein met ogen uit van zand en fase 3 is de djinn volledig ontsnapt en heeft die een stelsel van glazen wetenschap apparatuur, alleen niet te klein, onderlijf staart van zand en dan nog verbonden aan de zandloper alsof dat de bron is". Bij Grainglass: "we moeten er alvast naar hinten dat er een soort djinn in opgesloten zit"; bij Brainglass: "Hij gebruikt de uitroepteken en vraagtekens als handen", en over de tweede modelronde: "zandloper is niet kapot"; bij Mainglass: "hij is helemaal van zand".
@@ -830,7 +833,6 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Egg moves (akkoord, 21 dec):** Ancient Power, Gravity, Speed Swap, Encore, Ally Switch, Power Split.
 - **Helemaal compleet (Jordi, 21 dec: "animatie goed, rest ook akkoord, maak de lijn compleet"):** overal voorstel A. In de ROM: Timekeeper / Brainstorm / Djinn, Pokédex A, Grainglass 45/30/65/65/55/35 (295, EV Sp. Atk 1) en Brainglass 60/40/60/100/75/45 (380, EV Sp. Atk 2), Amorphous/Mineral, 50%, maten, TM's en egg moves. Geen `// VOORLOPIG` meer.
 
-<<<<<<< HEAD
 ### Shuppetto (Banette-evolutie, poppenspeler; Ghost/Dark)
 - **Al besloten (17 nov, `sprites/banette_evo/SPEC.md`):** lore (Jordi, letterlijk): "ghost/dark, puppetmaster, de rits in de mond van banette is geopend en daar is de evolutie nu uitgeklommen, wat banette eerst was zit nog om hem heen als een kledingstuk, met de rits om zijn middel, hij lijkt nog steeds wel iets op banette, maar groter, imposanter en echt een evil ghost puppet master" en "Hij bestuurt twee mini Shuppets, een beetje zoals Dragapult twee kleine Dreepy af schiet. Zodat die echt een puppetmaster is". Later is het lichaam grotendeels geschrapt; de sprite toont hoofd, armen en de twee Shuppets, het kledingstuk niet.
 - **Technische velden (Claude, 21 dec, naar Banette):** catch rate 45, EXP 248, EV Attack 3, Fast, 25 cycli, vriendschap 35, Amorphous, 50% vrouwelijk (lijn gelijk houden). In de ROM.
@@ -844,7 +846,6 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Signature move: A **Twin Puppets** (Ghost, fysiek, 50, raakt twee keer, zoals Dragon Darts), B geen nieuwe, alleen Marionette van Banette.
   - Maten: 1,8 m / 40,0 kg (Banette 1,1 m / 12,5 kg).
 - **Open:** alle keuzes hierboven; daarna learnset en TM's (egg moves lopen via Shuppet).
-=======
 ### Sunova (kosmische zonnebloem, evolutie van Sunflora; Grass → Grass → Grass/Cosmic)
 - **Al besloten (22 nov, `sprites/sunflora_evo/SPEC.md`):** waarom (Jordi): "sunflora heeft een evolutie nodig omdat het een van de allerzwakste pokemon is"; concept (Jordi, letterlijk): "het idee is dus dat Sunflora zo hard is gegaan op de fotosynthese dat die kosmische krachten heeft gekregen"; "hij is heel blij"; hij zweeft ("laten we hem maar zweven, dat is leuk").
 - **Technische velden (Claude, 21 dec):** groeisnelheid Medium Slow, egg group Grass, 50% en 20 cycli zoals Sunkern/Sunflora; catch rate 45, EXP 255. In de ROM.
@@ -857,7 +858,6 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Maten: 1,5 m / 12,0 kg.
   - Signature move: A **Starbloom** (Grass, special, 90/100, telt ook als Cosmic, zoals Flying Press), B **Photosynthesis** (Grass, status, Sp. Atk +1 en geneest 25%, in de zon 50%), C geen.
 - **Open:** alle keuzes hierboven, learnset, TM's, egg moves.
->>>>>>> origin/main
 
 ## Regional forms (besloten)
 - **Hitmontop: géén regional form, wel een nieuwe evolutie (capoeira), naam Hitmongroove** (Jordi, 7 nov) (Jordi, 5 nov: "zijn japanse naam is zelfs capoeira gebaseerd, dus we gaan hem alleen evolven"; Japans *Kapoerer*). De gewone Hitmontop blijft zoals hij is; hij krijgt een eigen, Braziliaans geïnspireerde evolutie die nog meer capoeira wordt. Hitmontop draait al op zijn kop (*pião de cabeça*), capoeira heeft ook de *ginga*, *bananeira*, *armada*, *negativa* en *meia lua*. **Zonder de rest van de Tyrogue-lijn.** Eerst alleen het ontwerp (Jordi, 5 nov: "ik wil puur naar design kijken, de rest komt daarna"). Richtingen in `IDEEEN.md` (5 nov): A mestre met berimbau (bananeira), B Besouro-kever (armada), C malandro (negativa). **Pose:** eenarmige handstand met V-split; **type Fighting/Ground** (Jordi 5 nov: "omdat die telkens aan de grond zit"; Dark past niet); ontwerp in `docs/concept/sprites/hitmontop_evo/SPEC.md`.

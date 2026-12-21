@@ -6420,3 +6420,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1425] - Hummlet-lijn: abilities
 - Jordi: "Abilities A". Hummlet Early Bird / Infiltrator, Soulibri Soul-Heart / Infiltrator. In de ROM en de battle sim.
 - Soul-Heart-berekening voor de Soulibri-stats in `POKEMON.md` → Hummlet-lijn.
+
+### [v.0.0.1426] - Soulibri: stats; learnset-concept
+- Jordi: "Speed 120". Soulibri 70/45/60/125/80/120 (HP/Atk/Def/SpA/SpD/Spe, 500) in de ROM en de battle sim.
+- Learnset Hummlet/Soulibri concept ronde 1 in `POKEMON.md` → Hummlet-lijn (nog niet in de ROM).

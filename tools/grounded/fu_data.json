@@ -255,6 +255,7 @@
     "voorlopig": ["levelUp", "eggMoves", "tm"]
   },
   "SOULIBRI": {
+    "stats": [70, 45, 60, 120, 125, 80],
     "abilities": ["ABILITY_SOUL_HEART", "ABILITY_INFILTRATOR", "ABILITY_NONE"],
     "category": "Messenger",
     "description": ["By day it sips nectar. At dusk it", "needs the juice of spirits, and in", "return it carries messages from the", "dead back to the living."],
@@ -262,7 +263,7 @@
     "catchRate": 45, "expYield": 172, "evYield": {"SpAttack": 2},
     "growthRate": "GROWTH_MEDIUM_FAST", "eggGroups": ["EGG_GROUP_FLYING"], "eggCycles": 15,
     "height": 6, "weight": 20, "pokemonScale": 424, "pokemonOffset": 17, "trainerScale": 256, "trainerOffset": 0,
-    "voorlopig": ["stats", "levelUp", "eggMoves", "tm"]
+    "voorlopig": ["levelUp", "eggMoves", "tm"]
   },
   "PICAPAU": {
     "catchRate": 190, "expYield": 112, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 10

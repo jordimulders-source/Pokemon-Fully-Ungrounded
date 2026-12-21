@@ -6576,3 +6576,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Doe maar lvl 50 en reckless ipv rock head voor beide. Derail voor Wagogogon en Hexpress en Hexpress leert dan nog Full Steam". In de ROM en de battle sim: Wagogogon → Hexpress lv 50; beide Speed Boost / Reckless.
 - Nieuwe moves: Derail (Ghost, fysiek, 120, ⅓ terugslag) en Full Steam (Steel, fysiek, kracht naar snelheidsverschil zoals Electro Ball); animaties voorlopig geleend (Head Charge, Steel Roller).
 - Voorstel learnset ronde 1 (botsmoves, Jordi: "Alle moves die razendsnel tegen iemand aan botsen zijn mogen erin") in `POKEMON.md` → Scrapstack-lijn.
+
+### [v.0.0.1472] - Derail en Full Steam: eigen animaties; learnset Scrapstack-lijn ronde 2–4
+- Jordi: "1 nee en ja maak nieuwe animaties voor de moves". Eigen animaties r1 (`data/battle_anim_scripts_fu_i.s`, `src/battle_anim_fu_i.c`): Derail (groene spookvlammen, high-speed-achtergrond, spookvuur naar het doelwit, roestig schroot, roestrode terugslag) en Full Steam (stoomstoten, roetgrijze snelheid, stoomwolk, staalsplinters). GIF's in `docs/concept/moves/derail/r1/` en `full_steam/r1/`.
+- Learnset-voorstellen ronde 2–4 (status-moves, Gyro Ball, Accelerock, Steamroller, Smokescreen alleen Hexpress lv 1, Gear Grind bij de evolutie, Derail lv 34; Jordi: "Metal claw is onzin, welke klauwen?") in `POKEMON.md`.

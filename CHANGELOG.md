@@ -6499,3 +6499,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1447] - Bootoo: learnset ronde 2 (Flying-moves)
 - Jordi: "Hij mag wel wat flying moves". Voorstel ronde 2 met Peck, Pluck, Air Cutter, Aerial Ace, Roost, Air Slash, Brave Bird, Hurricane in `POKEMON.md` → Bootoo.
+
+### [v.0.0.1448] - Bootoo: learnset ronde 3 (ogen)
+- Jordi: meer met de ogen, Body Slam, Bite en Bug Bite eruit. Voorstel ronde 3 in `POKEMON.md` → Bootoo.

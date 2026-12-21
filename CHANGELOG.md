@@ -6345,3 +6345,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1405] - Conflictmarkeringen in pokedex_orders.h weg
 - Bij het mergen van v0.0.1404 kwamen conflictmarkeringen in `src/data/pokemon/pokedex_orders.h` op main (Zapacha en de Kiskiddo-lijn tegelijk). Markers weg, `fu_soorten.py` opnieuw gedraaid; `make` bouwt. Les in `docs/lessen/AGENTS.md`.
+
+### [v.0.0.1406] - Zapacha: special
+- Jordi: "Special goed punt". Besluit en nieuw statvoorstel (60/50/50/115/100/65) in `POKEMON.md`; stats nog niet in de ROM.

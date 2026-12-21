@@ -3420,6 +3420,20 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 effect++;
             }
             break;
+        case ABILITY_PLOWSHARE: // FU: Harvestilt, Defog bij binnenkomst; Grassy Terrain blijft
+            gPlowshareClearing = TRUE;
+            if (shouldAbilityTrigger && TryDefogClear(battler, FALSE))
+            {
+                SaveBattlerAttacker(gBattlerAttacker);
+                gBattlerAttacker = battler;
+                BattleScriptCall(BattleScript_PlowshareActivates);
+                effect++;
+            }
+            else
+            {
+                gPlowshareClearing = FALSE;
+            }
+            break;
         case ABILITY_TRADE_WIND: // Project Grounded: Pidove-lijn en Ducklett-lijn, 3 beurten Tailwind
             if (shouldAbilityTrigger
              && !(gSideStatuses[GetBattlerSide(battler)] & SIDE_STATUS_TAILWIND))

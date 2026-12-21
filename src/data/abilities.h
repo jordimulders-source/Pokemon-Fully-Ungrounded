@@ -79,6 +79,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 7,
     },
 
+    [ABILITY_PLOWSHARE] = // FU: Harvestilt
+    {
+        .name = _("Plowshare"),
+        .description = COMPOUND_STRING("Defogs the field on entry."),
+        .aiRating = 6,
+    },
+
     [ABILITY_EELEVATE] = // Project Grounded: Eelektross
     {
         .name = _("Eelevate"),

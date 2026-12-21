@@ -6995,6 +6995,16 @@ BattleScript_DimMakUnaware::
 	goto BattleScript_MoveEnd
 
 @ Project Grounded: Trade Wind (Pidove-lijn, Ducklett-lijn), 3 beurten Tailwind bij binnenkomst
+@ FU: Plowshare (Harvestilt), Defog bij binnenkomst; Grassy Terrain blijft staan.
+BattleScript_PlowshareActivates::
+	pause B_WAIT_TIME_SHORT
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_PLOWEDFIELD
+	waitmessage B_WAIT_TIME_LONG
+	trydefog TRUE, NULL
+	restoreattacker
+	return
+
 BattleScript_TradeWindActivates::
 	pause B_WAIT_TIME_SHORT
 	call BattleScript_AbilityPopUp

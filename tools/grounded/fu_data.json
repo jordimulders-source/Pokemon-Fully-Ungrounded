@@ -212,6 +212,7 @@
     "height": 11, "weight": 30, "pokemonScale": 302, "pokemonOffset": 9, "trainerScale": 256, "trainerOffset": 0
   },
   "HARVESTILT": {
+    "abilities": ["ABILITY_LONG_REACH", "ABILITY_PLOWSHARE", "ABILITY_NONE"],
     "category": "Harvestman",
     "description": ["It put its large, creepy frame to good", "use. Its strong, versatile legs can", "plow fields and do all kinds of farm", "work. Farmers value it greatly."],
     "gender": "PERCENT_FEMALE(50)", "height": 30, "weight": 850, "pokemonScale": 256, "pokemonOffset": 0, "trainerScale": 369, "trainerOffset": 7,

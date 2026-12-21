@@ -5031,6 +5031,8 @@ static bool32 DefogClearHazards(enum BattleSide side, bool32 clear)
     return FALSE;
 }
 
+bool8 gPlowshareClearing = FALSE; // FU: Plowshare laat Grassy Terrain staan
+
 bool32 TryDefogClear(enum BattlerId battlerAtk, bool32 clear)
 {
     s32 i;
@@ -5074,7 +5076,8 @@ bool32 TryDefogClear(enum BattlerId battlerAtk, bool32 clear)
             }
             return TRUE;
         }
-        if (GetConfig(B_DEFOG_EFFECT_CLEARING) >= GEN_8 && (gFieldTimers.terrain != B_TERRAIN_NONE))
+        if (GetConfig(B_DEFOG_EFFECT_CLEARING) >= GEN_8 && (gFieldTimers.terrain != B_TERRAIN_NONE)
+         && !(gPlowshareClearing && gFieldTimers.terrain == B_TERRAIN_GRASSY))
         {
             if (clear)
             {
@@ -9858,8 +9861,8 @@ void BS_TryDefog(void)
     {
         if (TryDefogClear(gBattlerAttacker, TRUE))
             return;
-        else
-            gBattlescriptCurrInstr = cmd->nextInstr;
+        gPlowshareClearing = FALSE; // FU
+        gBattlescriptCurrInstr = cmd->nextInstr;
     }
     else
     {

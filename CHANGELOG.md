@@ -6377,3 +6377,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1414] - Tillegs-lijn: categorie, Pokédex, abilities, evolutie
 - Jordi: "Evolutie lvl 22", "Crane fly en harvestman, B en A lore", "Tillegs A ability". Tillegs: Crane Fly, Intimidate / Rattled, Pokédex B, evolueert op lv 22 in Harvestilt, EV HP 1 (Jordi: "speed EV ook beetje gek"). Harvestilt: Harvestman, Pokédex A. Beide 50% vrouwelijk; 1,1 m / 3,0 kg en 3,0 m / 85,0 kg.
 - Open: stats, Long Reach + nieuwe unieke ability voor Harvestilt, iets unieks voor Tillegs, learnset (`POKEMON.md` → Tillegs-lijn).
+
+### [v.0.0.1415] - Harvestilt: nieuwe ability Plowshare
+- Jordi: "Harvestilt Plowshare goede idd. Soort defog bij binnenkomst. Alleen grassy terrain blijft staan", "Geen extra tillegs move".
+- Nieuwe ability **Plowshare** (`ABILITY_PLOWSHARE`, "Defogs the field on entry."): bij binnenkomst "Harvestilt plowed up the field!" en het Defog-effect, behalve dat Grassy Terrain blijft staan (`gPlowshareClearing` in `TryDefogClear`); niets op te ruimen = geen popup. Harvestilt: Long Reach / Plowshare.
+- Test `test/battle/grounded/fu_plowshare.c` (3 tests geslaagd); `make` en `make battlesim` bouwen.

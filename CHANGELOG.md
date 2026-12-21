@@ -6380,3 +6380,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1415] - Bootoo: lore
 - Lore van Bootoo (Jordi, letterlijk) in `POKEMON.md` → Bootoo, met voorstellen voor categorie, Pokédex (gerucht of werkelijkheid) en abilities.
+
+### [v.0.0.1416] - Hummlet-lijn: lore Soulibri en voorstellen
+- Lore van Soulibri (Jordi, letterlijk) en voorstellen voor categorie, abilities, stats, evolutie, geslacht en lengte/gewicht in `POKEMON.md` → Hummlet-lijn.

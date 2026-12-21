@@ -6636,3 +6636,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1480] - Flytron-lijn: technische velden
 - Naar Joltik/Galvantula (Bug/Electric, 2 fases): catch rate 190/75, EXP 64/165, Medium Fast, 20 cycli. In de ROM en de battle sim. Voorstellen (categorie, abilities, stats, evolutie, egg group, geslacht, maten) in de chat; lore en Pokédex wachten op Jordi.
+
+### [v.0.0.1481] - Axolaunch-lijn: categorie, Pokédex, stats Pyrowyrm
+- Jordi: "Andere vorm is puur pokedex." · "Sparkler en firework" · "B en A" · "Pyrowyrm B".
+- In de ROM en de battle sim: categorie Sparkler / Firework; Pokédex Axolaunch B, Pyrowyrm A; Pyrowyrm 75/110/60/95/70/90 (500), EV Attack 2.
+- Open: abilities ("Levitate en Pixilate": verdeling nagevraagd), signature move, rest van de lijn.

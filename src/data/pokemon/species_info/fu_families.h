@@ -2308,12 +2308,13 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .speciesName = _("Axolaunch"),
         .cryId = CRY_AXOLAUNCH,
         .natDexNum = NATIONAL_DEX_AXOLAUNCH,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Sparkler"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It is usually peaceful. When it gets\n"
+            "angry, though, the fire that forms its\n"
+            "body can take on a different shape."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -2346,16 +2347,16 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_PYROWYRM] = // "Pyrowyrm"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 75,
+        .baseAttack    = 110,
+        .baseDefense   = 60,
+        .baseSpeed     = 90,
+        .baseSpAttack  = 95,
+        .baseSpDefense = 70,
         .types = MON_TYPES(TYPE_FIRE, TYPE_FAIRY),
         .catchRate = 65,
         .expYield = 177,
-        .evYield_HP = 1, // VOORLOPIG
+        .evYield_Attack = 2,
         .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
@@ -2366,12 +2367,13 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .speciesName = _("Pyrowyrm"),
         .cryId = CRY_PYROWYRM,
         .natDexNum = NATIONAL_DEX_PYROWYRM,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Firework"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It can reach the cosmos in seconds, so\n"
+            "fast does it fly. The magical fire\n"
+            "from its rocket is hard to put out."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,

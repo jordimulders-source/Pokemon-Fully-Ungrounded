@@ -6865,6 +6865,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Technische velden Hornlet, Impalar en Kudoro (naar de Tinkatink-lijn): catch rate 190/90/45, EXP 59/133/253, Medium Slow, 20 cycli. In de ROM en de battle sim.
 - Voorstellen categorie, abilities, stats, evolutie, egg group, maten en signature-idee in `POKEMON.md` → Hornlet-lijn (open; lore volgt van Jordi).
 
-### [v.0.0.1521] - Missingraph.-lijn: technische velden en voorstellen
+### [v.0.0.1521] - Grand Finale: animatie goedgekeurd, lv 64
+- Jordi: "helemaal goed, lvl 64 idd". Animatie r1 goedgekeurd; Pyrowyrm leert Grand Finale op lv 64 (in het learnset-voorstel; de learnset zelf staat nog niet in de ROM).
+
+### [v.0.0.1522] - Missingraph.-lijn: technische velden en voorstellen
 - Missingraph., Errorlog en Malhydra: catch rate 190/60/30, EXP 65/163/268, Medium Fast, 20 cycli (naar Magnemite/Magneton/Magnezone); Missingraph. grijs in plaats van bruin in de Pokédex. In de ROM en de battle sim.
 - Voorstellen categorie, Pokédex, abilities, stats, evolutie, egg group en maten in `POKEMON.md` → Missingraph.-lijn (open).

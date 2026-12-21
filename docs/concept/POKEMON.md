@@ -472,7 +472,13 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Al besloten (26 nov, `sprites/hoatzin/SPEC.md`, `IDEEEN.md` → "Originele Poison-lijn"):** Stinkling = "de hoatzin kuiken, die lelijke"; "klauwtjes ja, zuur nog niet". Hoatoxin = snavelmasker is de kop zelf; het gif is "een soort zuur"; "gewoon de uiteindes van de veren die vlekken hebben in die kleur"; aanvallende vleugel. Lelijk "op een pokemon manier, dat je hem niet vertrouwt". 2 fases.
 - **Technische velden (Claude, 21 dec, naar Stunky/Skuntank, de andere Poison/Dark-lijn in 2 fases):** catch rate 190/60, EXP 66/168, Medium Fast, 20 cycli. In de ROM.
 - **Voorstellen (Claude, 21 dec; keuze open):** categorie Stinkling A "Stinkbird", B "Ugly Chick"; Hoatoxin A "Plague Mask", B "Acid Plume". Abilities Stinkling A Stench / Tough Claws, B Stench / Run Away; Hoatoxin A Corrosion / Merciless, B Corrosion / Stench, C Corrosion / Intimidate. Stats Stinkling 50/60/45/50/45/65 (315); Hoatoxin A 75/65/65/115/75/105 (500, speciaal: zuur), B 75/110/70/65/75/105 (500, fysiek: snavel en vleugels) (HP/Atk/Def/SpA/SpD/Spe). Evolutie A lv 32, B lv 28 (zoals Stunky). Egg group A Flying, B Flying/Field; 50% vrouwelijk; 0,4 m / 3,5 kg en 1,6 m / 24,0 kg.
-- **Open:** lore en Pokédex (wacht op Jordi), alle voorstellen hierboven, learnset, TM's, egg moves.
+- **Lore Stinkling (Jordi, 21 dec, letterlijk):** "Stinkling is een onhandig vogeltje met een enorme smerige geur. Hij wordt amper bedreigd omdat niemand in de buurt durft te komen van de geur die je lichaam actief in de problemen brengt."
+- **Lore Hoatoxin (Jordi, 21 dec, letterlijk):** "Hoatoxin weet door fermentatieprocessen enorm sterke giffen te creëren dat alles kan vergiftigen"
+- **Voorstel Pokédex (Claude, 21 dec; keuze open):**
+  - Stinkling A: "A clumsy chick with a terrible smell. / Few foes dare come near, as the odor / actively harms the body." B: "It is rarely hunted. Its foul stench / makes the body ill, so nothing dares / to approach this clumsy bird."
+  - Hoatoxin A: "Through fermentation, it brews toxins / so strong that there is nothing they / cannot poison." B: "It has mastered fermentation to make / extremely strong poisons. Not even / steel is safe from them." (steel = Corrosion, toevoeging Claude)
+- **Bij de lore (Claude):** Corrosion past letterlijk bij "alles kan vergiftigen"; Stench bij de geur van Stinkling.
+- **Open:** Pokédex, alle voorstellen hierboven, learnset, TM's, egg moves.
 
 ### Impyre-lijn (vuurduivel; Fire/Dark → Fire/Dark)
 - **Al besloten (22 nov, `IDEEEN.md` → Vuurduivel-lijn, `sprites/vuurduivel_fase1/SPEC.md`, `sprites/vuurduivel_fase2/`):** Impyre = sater-duiveltje, "een duiveltje die ongein veroorzaakt en dat lachen vindt"; Blasphlamous = "de wat volgroeidere bokkenduivel look". 2 fases.

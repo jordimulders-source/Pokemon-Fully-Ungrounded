@@ -6948,3 +6948,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Eens met evolutie methode A", "Eens met de A stats. Eens met omgeving meenemen, dan brengt gras pollen. We doen alleen mannelijk". Lore letterlijk in `docs/concept/POKEMON.md` → Gnome-lijn.
 - In de ROM en de battle sim (HP/Atk/Def/SpA/SpD/Spe): Gnomini 50/50/50/30/50/40, Gnomad 75/75/70/40/65/60, Gnometrotter Rock 90/110/125/50/80/50, Ice 90/125/85/50/75/80, Grass 100/95/95/60/95/60; Sand Stream / Snow Warning / Pollen Season met Own Tempo in slot 2; Gnomini → Gnomad lv 20.
 - Gnomad → Gnometrotter (2000 stappen, vorm naar plek) wacht op de gebieden. Voorstellen categorie, Pokédex, learnsets, TM's en egg moves staan klaar.
+
+### [v.0.0.1534] - Stinkling-lijn: lore en Pokédex-voorstellen
+- Lore van Jordi letterlijk vastgelegd in `POKEMON.md` → Stinkling-lijn, met Pokédex-voorstellen A/B per fase; keuzes wachten op Jordi.

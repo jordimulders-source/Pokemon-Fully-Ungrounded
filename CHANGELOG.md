@@ -6605,3 +6605,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1472] - Globsnail-lijn: maten
 - Jordi: "300kg, verder alles prima". Globsnail 0,4 m / 12,0 kg, Clionice 0,9 m / 30,0 kg, Cryomet 2,2 m / 300,0 kg. Open: egg groups.
+
+### [v.0.0.1473] - Flytron-lijn: technische velden
+- Naar Joltik/Galvantula (Bug/Electric, 2 fases): catch rate 190/75, EXP 64/165, Medium Fast, 20 cycli. In de ROM en de battle sim. Voorstellen (categorie, abilities, stats, evolutie, egg group, geslacht, maten) in de chat; lore en Pokédex wachten op Jordi.

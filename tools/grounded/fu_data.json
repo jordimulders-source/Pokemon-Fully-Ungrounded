@@ -381,5 +381,7 @@
   "HEXPRESS": {"catchRate": 45, "expYield": 250, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20, "category": "Ghost Train", "abilities": ["ABILITY_SPEED_BOOST", "ABILITY_RECKLESS", "ABILITY_NONE"]},
   "PITALING": {"catchRate": 235, "expYield": 42, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20},
   "PITALEAP": {"catchRate": 120, "expYield": 102, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20},
-  "PITAREX": {"catchRate": 45, "expYield": 255, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20}
+  "PITAREX": {"catchRate": 45, "expYield": 255, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20},
+  "FLYTRON": {"catchRate": 190, "expYield": 64, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20},
+  "BUZZQUITO": {"catchRate": 75, "expYield": 165, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20}
 }

@@ -317,7 +317,7 @@
     "tm": ["MOVE_TOXIC", "MOVE_HIDDEN_POWER", "MOVE_SUNNY_DAY", "MOVE_RAIN_DANCE", "MOVE_PROTECT", "MOVE_RETURN", "MOVE_DOUBLE_TEAM", "MOVE_FACADE", "MOVE_SECRET_POWER", "MOVE_REST", "MOVE_SUBSTITUTE", "MOVE_TAUNT", "MOVE_U_TURN", "MOVE_THUNDERBOLT", "MOVE_THUNDER", "MOVE_VOLT_SWITCH", "MOVE_CHARGE_BEAM", "MOVE_THUNDER_WAVE", "MOVE_WILD_CHARGE", "MOVE_BRAVE_BIRD", "MOVE_ROOST", "MOVE_TAILWIND", "MOVE_DEFOG", "MOVE_UPDRAFT", "MOVE_FLY", "MOVE_WEATHER_BALL", "MOVE_LIGHT_SCREEN", "MOVE_REFLECT", "MOVE_BATON_PASS", "MOVE_IRON_HEAD", "MOVE_FLASH", "MOVE_ROCK_SMASH", "MOVE_HYPER_BEAM"],
     "catchRate": 75, "expYield": 243, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 10
   },
-  "PUPOODLE": {"catchRate": 255, "expYield": 39, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 15},
-  "PURRPILLAR": {"catchRate": 120, "expYield": 72, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 15},
-  "LANYMPH": {"catchRate": 45, "expYield": 178, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 15}
+  "PUPOODLE": {"catchRate": 255, "expYield": 39, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 15, "category": "Puppy Larva", "description": ["It barks and is very obedient, so many", "people keep one as a pet. Being a bug,", "it can't be kept indoors all day."], "abilities": ["ABILITY_SHIELD_DUST", "ABILITY_BALL_FETCH", "ABILITY_NONE"], "evolutions": [["EVO_LEVEL", 18, "PURRPILLAR"]]},
+  "PURRPILLAR": {"catchRate": 120, "expYield": 72, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 15, "category": "Sting Fluff", "description": ["It can't do much on the attack, so it", "relies entirely on its paralyzing hairs", "to defend itself."], "abilities": ["ABILITY_STATIC", "ABILITY_FLUFFY", "ABILITY_NONE"]},
+  "LANYMPH": {"catchRate": 45, "expYield": 178, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 15, "category": "Cryptid", "description": ["One of the most recently discovered", "Pokémon. Many people still don't believe", "it exists. More research is needed."], "abilities": ["ABILITY_MISTY_SURGE", "ABILITY_SERENE_GRACE", "ABILITY_NONE"], "stats": [85, 40, 90, 75, 95, 115], "evYield": {"SpDefense": 3}}
 }

@@ -6359,3 +6359,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1409] - Crown Flare-animatie goedgekeurd
 - Jordi: "Prima". Animatie ronde 1 van Crown Flare blijft zoals hij is; de Kiskiddo-lijn is daarmee helemaal af.
+
+### [v0.0.1292] - Tillegs-lijn: technische velden
+- Tillegs en Harvestilt: catch rate 255/90, EXP 52/158, EV Tillegs Speed 1, Medium Fast, egg group Bug, 15 cycli (naar Kricketot/Surskit/Nincada en Kricketune/Masquerain). Lore en de rest in overleg (`POKEMON.md` → Tillegs-lijn).

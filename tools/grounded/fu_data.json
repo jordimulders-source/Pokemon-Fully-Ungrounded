@@ -198,5 +198,11 @@
     "description": ["It stands on the sides of rocks and", "charges entire rocks with static, so", "that no other Pokémon will enter its", "territory."],
     "gender": "PERCENT_FEMALE(50)", "catchRate": 200, "expYield": 150, "evYield": {"Speed": 2}, "growthRate": "GROWTH_MEDIUM_FAST", "eggGroups": ["EGG_GROUP_FIELD"], "eggCycles": 20,
     "height": 4, "weight": 40, "pokemonScale": 491, "pokemonOffset": 17, "trainerScale": 256, "trainerOffset": 0
+  },
+  "TILLEGS": {
+    "catchRate": 255, "expYield": 52, "evYield": {"Speed": 1}, "growthRate": "GROWTH_MEDIUM_FAST", "eggGroups": ["EGG_GROUP_BUG"], "eggCycles": 15
+  },
+  "HARVESTILT": {
+    "catchRate": 90, "expYield": 158, "growthRate": "GROWTH_MEDIUM_FAST", "eggGroups": ["EGG_GROUP_BUG"], "eggCycles": 15
   }
 }

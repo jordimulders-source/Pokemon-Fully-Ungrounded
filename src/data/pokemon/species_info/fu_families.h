@@ -3970,25 +3970,25 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .catchRate = 120,
         .expYield = 62,
         .evYield_Attack = 1,
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_GRASS, EGG_GROUP_AMORPHOUS),
         .abilities = { ABILITY_CAFFEINE_KICK, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GREEN,
         .speciesName = _("Guaraneye"),
         .cryId = CRY_GUARANEYE,
         .natDexNum = NATIONAL_DEX_GUARANEYE,
         .categoryName = _("Overripe"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 5,
+        .weight = 30,
         .description = COMPOUND_STRING(
             "It seems to stare endlessly, but those\n"
             "are only overripe fruits, ready to\n"
             "drop off the vine at any moment."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonScale = 432,
+        .pokemonOffset = 13,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Guaraneye,
@@ -4030,27 +4030,27 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .catchRate = 60,
         .expYield = 166,
         .evYield_Attack = 2,
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_GRASS, EGG_GROUP_AMORPHOUS),
         .abilities = { ABILITY_CAFFEINE_KICK, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Guarangle"),
         .cryId = CRY_GUARANGLE,
         .natDexNum = NATIONAL_DEX_GUARANGLE,
         .categoryName = _("Menacing"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 19,
+        .weight = 480,
         .description = COMPOUND_STRING(
             "It sheds its fruits on purpose as a\n"
             "battle tactic, both to strike its foes\n"
             "and to trick them."),
         .pokemonScale = 256,
-        .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .pokemonOffset = 1,
+        .trainerScale = 326,
+        .trainerOffset = 4,
         .frontPic = gMonFrontPic_Guarangle,
         .frontPicSize = MON_COORDS_SIZE(64, 56),
         .frontPicYOffset = 12,
@@ -4094,17 +4094,18 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL, EGG_GROUP_HUMAN_LIKE),
-        .abilities = { ABILITY_STORM_DRAIN, ABILITY_NONE, ABILITY_NONE },
+        .abilities = { ABILITY_STORM_DRAIN, ABILITY_THICK_FAT, ABILITY_NONE },
         .bodyColor = BODY_COLOR_WHITE,
         .speciesName = _("Sloshie"),
         .cryId = CRY_SLOSHIE,
         .natDexNum = NATIONAL_DEX_SLOSHIE,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Snowman"),
         .height = 6,
         .weight = 150,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "A welcome guest in towns. It does not\n"
+            "mind at all when children push carrots\n"
+            "into its head."),
         .pokemonScale = 422,
         .pokemonOffset = 12,
         .trainerScale = 256,
@@ -4153,17 +4154,18 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL, EGG_GROUP_HUMAN_LIKE),
-        .abilities = { ABILITY_STORM_DRAIN, ABILITY_NONE, ABILITY_NONE },
+        .abilities = { ABILITY_STORM_DRAIN, ABILITY_THICK_FAT, ABILITY_NONE },
         .bodyColor = BODY_COLOR_WHITE,
         .speciesName = _("Saunowman"),
         .cryId = CRY_SAUNOWMAN,
         .natDexNum = NATIONAL_DEX_SAUNOWMAN,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Sauna"),
         .height = 12,
         .weight = 600,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It loves saunas and gets completely\n"
+            "relaxed in them. Away from the heat,\n"
+            "its brain grows too cold to function."),
         .pokemonScale = 282,
         .pokemonOffset = 4,
         .trainerScale = 256,
@@ -4212,17 +4214,18 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL, EGG_GROUP_HUMAN_LIKE),
-        .abilities = { ABILITY_STORM_DRAIN, ABILITY_NONE, ABILITY_NONE },
+        .abilities = { ABILITY_STORM_DRAIN, ABILITY_THICK_FAT, ABILITY_NONE },
         .bodyColor = BODY_COLOR_WHITE,
         .speciesName = _("Yetitowel"),
         .cryId = CRY_YETITOWEL,
         .natDexNum = NATIONAL_DEX_YETITOWEL,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Sauna Yeti"),
         .height = 24,
         .weight = 2200,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It dislikes fighting and would rather\n"
+            "talk foes into sitting down to relax.\n"
+            "If need be, it is tremendously strong."),
         .pokemonScale = 256,
         .pokemonOffset = 3,
         .trainerScale = 369,
@@ -4374,34 +4377,35 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_GRAINGLASS] = // "Grainglass"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 45,
+        .baseAttack    = 30,
+        .baseDefense   = 65,
+        .baseSpeed     = 35,
+        .baseSpAttack  = 65,
+        .baseSpDefense = 55,
         .types = MON_TYPES(TYPE_GROUND, TYPE_PSYCHIC),
         .catchRate = 200,
         .expYield = 58,
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .evYield_SpAttack = 1,
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_AMORPHOUS, EGG_GROUP_MINERAL),
+        .abilities = { ABILITY_STALL, ABILITY_SHELL_ARMOR, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Grainglass"),
         .cryId = CRY_GRAINGLASS,
         .natDexNum = NATIONAL_DEX_GRAINGLASS,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .categoryName = _("Timekeeper"),
+        .height = 4,
+        .weight = 60,
+        .description = COMPOUND_STRING(
+            "It has kept time for so long that\n"
+            "understanding and controlling time\n"
+            "became its purpose in life."),
+        .pokemonScale = 479,
+        .pokemonOffset = 19,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Grainglass,
@@ -4425,6 +4429,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(Grainglass)
+        .evolutions = EVOLUTION({EVO_LEVEL, 25, SPECIES_BRAINGLASS}),
         .levelUpLearnset = sGrainglassLevelUpLearnset,
         .teachableLearnset = sGrainglassTeachableLearnset,
         .eggMoveLearnset = sGrainglassEggMoveLearnset,
@@ -4432,35 +4437,36 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_BRAINGLASS] = // "Brainglass"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 60,
+        .baseAttack    = 40,
+        .baseDefense   = 60,
+        .baseSpeed     = 45,
+        .baseSpAttack  = 100,
+        .baseSpDefense = 75,
         .types = MON_TYPES(TYPE_GROUND, TYPE_PSYCHIC),
         .catchRate = 100,
         .expYield = 130,
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .evYield_SpAttack = 2,
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_AMORPHOUS, EGG_GROUP_MINERAL),
+        .abilities = { ABILITY_ANALYTIC, ABILITY_FOREWARN, ABILITY_NONE },
         .bodyColor = BODY_COLOR_YELLOW,
         .speciesName = _("Brainglass"),
         .cryId = CRY_BRAINGLASS,
         .natDexNum = NATIONAL_DEX_BRAINGLASS,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
-        .trainerScale = 256,
+        .categoryName = _("Brainstorm"),
+        .height = 10,
+        .weight = 180,
+        .description = COMPOUND_STRING(
+            "It thought so hard that its ideas took\n"
+            "solid form. The older a Brainglass is,\n"
+            "the larger its brain."),
+        .pokemonScale = 305,
+        .pokemonOffset = 7,
+        .trainerScale = 257,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Brainglass,
         .frontPicSize = MON_COORDS_SIZE(56, 56),
@@ -4483,6 +4489,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(Brainglass)
+        .evolutions = EVOLUTION({EVO_LEVEL, 45, SPECIES_MAINGLASS}),
         .levelUpLearnset = sBrainglassLevelUpLearnset,
         .teachableLearnset = sBrainglassTeachableLearnset,
         .eggMoveLearnset = sBrainglassEggMoveLearnset,
@@ -4490,36 +4497,37 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_MAINGLASS] = // "Mainglass"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 90,
+        .baseAttack    = 60,
+        .baseDefense   = 85,
+        .baseSpeed     = 55,
+        .baseSpAttack  = 125,
+        .baseSpDefense = 95,
         .types = MON_TYPES(TYPE_GROUND, TYPE_PSYCHIC),
         .catchRate = 50,
         .expYield = 245,
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .evYield_SpAttack = 3,
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_AMORPHOUS, EGG_GROUP_MINERAL),
+        .abilities = { ABILITY_DIMENSIONAL_WARP, ABILITY_MAGICIAN, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Mainglass"),
         .cryId = CRY_MAINGLASS,
         .natDexNum = NATIONAL_DEX_MAINGLASS,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .categoryName = _("Djinn"),
+        .height = 22,
+        .weight = 1200,
+        .description = COMPOUND_STRING(
+            "It controls time and can grant wishes,\n"
+            "but it only ever does so out of\n"
+            "self-interest."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .trainerScale = 348,
+        .trainerOffset = 6,
         .frontPic = gMonFrontPic_Mainglass,
         .frontPicSize = MON_COORDS_SIZE(48, 64),
         .frontPicYOffset = 1,
@@ -4909,14 +4917,14 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .baseSpAttack  = 60, // VOORLOPIG
         .baseSpDefense = 60, // VOORLOPIG
         .types = MON_TYPES(TYPE_GHOST, TYPE_DARK),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
-        .eggCycles = 20,
-        .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .catchRate = 45,
+        .expYield = 248,
+        .evYield_Attack = 3,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 25,
+        .friendship = 35,
+        .growthRate = GROWTH_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_AMORPHOUS),
         .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Shuppetto"),
@@ -5199,14 +5207,14 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .baseSpAttack  = 60, // VOORLOPIG
         .baseSpDefense = 60, // VOORLOPIG
         .types = MON_TYPES(TYPE_GRASS, TYPE_COSMIC),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
+        .catchRate = 45,
+        .expYield = 255,
         .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_GRASS),
         .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Sunova"),

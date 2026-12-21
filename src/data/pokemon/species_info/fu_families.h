@@ -1692,17 +1692,18 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_REGENERATOR, ABILITY_ROCK_HEAD, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Chiselcub"),
         .cryId = CRY_CHISELCUB,
         .natDexNum = NATIONAL_DEX_CHISELCUB,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Rock Cub"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "As it grows older, it crumbles more and\n"
+            "more. By eating stones, it can\n"
+            "regenerate the pieces it has lost."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -1735,32 +1736,33 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_MOSAGUAR] = // "Mosaguar"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 80,
+        .baseAttack    = 95,
+        .baseDefense   = 125,
+        .baseSpeed     = 115,
+        .baseSpAttack  = 45,
+        .baseSpDefense = 70,
         .types = MON_TYPES(TYPE_ROCK),
         .catchRate = 90,
         .expYield = 170,
-        .evYield_HP = 1, // VOORLOPIG
+        .evYield_Defense = 2,
         .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
         .eggCycles = 15,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_REGENERATOR, ABILITY_ROCK_HEAD, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Mosaguar"),
         .cryId = CRY_MOSAGUAR,
         .natDexNum = NATIONAL_DEX_MOSAGUAR,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Stone Idol"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Its mosaic is only a top layer: its core\n"
+            "is harder than diamond. It feeds on the\n"
+            "hardest materials, such as Carbink."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,

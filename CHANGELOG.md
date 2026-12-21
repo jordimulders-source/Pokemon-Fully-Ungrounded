@@ -6393,6 +6393,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe ability **Plowshare** (`ABILITY_PLOWSHARE`, "Defogs the field on entry."): bij binnenkomst "Harvestilt plowed up the field!" en het Defog-effect, behalve dat Grassy Terrain blijft staan (`gPlowshareClearing` in `TryDefogClear`); niets op te ruimen = geen popup. Harvestilt: Long Reach / Plowshare.
 - Test `test/battle/grounded/fu_plowshare.c` (3 tests geslaagd); `make` en `make battlesim` bouwen.
 
-### [v.0.0.1419] - Bootoo: categorie en Pokédex
+### [v.0.0.1419] - Chiselcub-lijn: categorie, Pokédex, abilities, stats Mosaguar
+- Jordi: "Catch rate niet lager. Rock Cub en Stone Idol. Regenerator en Rock Head beide. Mosaguar 115 speed en 125 def, 95 atk, 70 spdef. Snelle wall is wel eens leuk. Beide b pokedex entry".
+- Chiselcub: Rock Cub, Regenerator / Rock Head, Pokédex B. Mosaguar: Stone Idol, Regenerator / Rock Head, Pokédex B, stats 80/95/125/45/70/115 (HP/Atk/Def/SpA/SpD/Spe, 530), EV Defense 2. Catch rate blijft 190/90.
+- Open: stats Chiselcub, learnset, evolutie, geslacht, lengte/gewicht, egg group (`POKEMON.md` → Chiselcub-lijn).
+
+### [v.0.0.1420] - Bootoo: categorie en Pokédex
 - Jordi: "Pokedex A, Soul Gazer. Shadow Tag goed maar misschien een nieuwe unieke ability". Bootoo heet nu in de ROM categorie Soul Gazer, met Pokédex A (het gerucht van tien jaar ongeluk).
 - Voorstellen voor een nieuwe unieke ability (Ill Omen, Soul Stare, Infinity Maw) in `POKEMON.md` → Bootoo; abilities nog open.

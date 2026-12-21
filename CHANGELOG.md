@@ -7190,4 +7190,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "categorie ski, slush rush als enige, snelheid eerst, level 35, maar pas met een water move (bijv aqua jet)".
 - In de ROM en de battle sim: categorie Ski, alleen Slush Rush, stats 70/115/70/55/65/125 (HP/Atk/Def/SpA/SpD/Spe, 500), EV Speed 2; groeisnelheid Fast, egg groups Water 1/Field, 50% vrouwelijk, 20 cycli, catch rate 45, EXP 175.
 - Delibird evolueert vanaf lv 35 als hij een Water-move kent; daarvoor leert hij nu Aqua Jet op lv 20.
-- Lore en voorstellen voor signature move (ski-sprong), Pokédex, learnset en TM's in `POKEMON.md` → Skinguin (open).
+- Nieuwe signature move Ski Jump (Jordi: "akkoord met ski jump A", "en bouw animatie"): Ice, fysiek, 100%, 10 PP, power 40 tot 150 naar hoeveel sneller hij is dan het doelwit. Test in `test/battle/grounded/fu_ski_jump.c`.
+- Eigen animatie r1 (`data/battle_anim_scripts_fu_ski_jump.s`, `src/battle_anim_fu_ski_jump.c`, sprites uit `docs/concept/moves/ski_jump/maak_gfx.py`): sneeuwwolk, schans van sneeuw en ijs, de skier is het party-icoon van de gebruiker. GIF's: `docs/concept/moves/ski_jump/r1/`.
+- Lore en voorstellen voor Pokédex, learnset (ronde 2, met statusmoves), TM's en maten in `POKEMON.md` → Skinguin (open).

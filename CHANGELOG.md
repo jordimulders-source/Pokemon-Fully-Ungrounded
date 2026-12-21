@@ -7064,3 +7064,36 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1555] - Twin Blades: animatie r1 goedgekeurd
 - Jordi: "ja heel tof". Alleen documenten.
+
+### [v.0.0.1556] - Hoatoxin zonder Updraft
+- Jordi: "updraft vind ik niet logisch nee". De TM kwam er automatisch bij (regel voor soorten met Tailwind of Air Slash); Hoatoxin is nu uitgezonderd, in de game en de battle sim.
+- Stinkling kreeg zo ook Acid Rain, Overkill en Disco Inferno, buiten de goedgekeurde TM-lijst om; ook uitgezonderd.
+
+### [v.0.0.1557] - Missingraph.-lijn: Type Error, stats en Glitch City met eigen animatie
+- Jordi: "Type Error, snelle special Malhydra, Glitch City als statusmove, bouw een animatie voor glitch city en ga goed los".
+- Nieuwe ability Type Error (Missingraph., Errorlog, Malhydra): elke aanval van en op hem is neutraal, ook waar normaal een immuniteit is; Stealth Rock en Space Junk doen 1/8.
+- Nieuwe statusmove Glitch City (Bug, 10 PP): vijf beurten lang staat de typetabel voor iedereen op zijn kop; nog een keer gebruiken zet hem uit. Met AI.
+- Animatie r1 (`docs/concept/moves/glitch_city/r1/`): de achtergrond raakt vanaf Malhydra kapot, wordt een kapotte stad, en klapt samen met een tabel van typeblokjes op zijn kop. Zolang de move duurt blijven er kapotte blokken in de achtergrond staan.
+- Stats 288/416/544, genderloos, Mineral, maten en EV's in de ROM en de battle sim. Nog open: learnsets, TM's, egg moves.
+- Tests in `test/battle/grounded/fu_glitch_city.c`.
+
+### [v.0.0.1558] - Pitaling-lijn: egg groups, geslacht, maten; voorstel learnset
+- Jordi: "Grass/Dragon, 50% en maten prima, kom met de learnset".
+- In de ROM en de battle sim: egg groups Grass/Dragon, 50% vrouwelijk, 0,4 m / 4,0 kg, 1,3 m / 28,0 kg, 2,4 m / 160,0 kg.
+- Voorstel learnsets, TM's en egg moves in `POKEMON.md` → Pitaling-lijn (open).
+
+### [v.0.0.1559] - Calamity: animatie r2 (korter)
+- Jordi: "ja is iets aan de lange kant". Calamity-animatie van 5,8 naar 2,9 s: drie vuurballen in plaats van rondcirkelende dwaallichten, twee golven paarse helvlammen, snellere fades en flitsen. GIF in `docs/concept/moves/calamity/r2/`.
+
+### [v.0.0.1560] - Grainglass-lijn compleet + signature move Time Stop
+- Jordi: "mainglass traag, A ok als abilities, time stop ok, bouw een animatie, 25 en 45 ok".
+- Nieuwe move Time Stop (Psychic, special, 40, 100%, 10 PP, prioriteit +3; alleen de eerste beurt, het doelwit verliest zijn beurt) in de game en de battle sim; test in `test/battle/grounded/fu_time_stop.c`.
+- Eigen animatie r1 (`data/battle_anim_scripts_fu_time_stop.s`, `src/battle_anim_fu_time_stop.c`, sprites uit `docs/concept/moves/time_stop/maak_gfx.py`). GIF's: `docs/concept/moves/time_stop/r1/`.
+- In de ROM: abilities van de hele lijn, evolutie lv 25 en 45, stats Mainglass 90/60/85/125/95/55.
+- Learnsets van de hele lijn in de ROM (Jordi: "brainglass en mainglass moeten meer moves, die passen bij hun lore", daarna "Learnsets goed"): Grainglass 12, Brainglass 27, Mainglass 39 moves; Time Stop op lv 12, Psyshock en Wish bij de evolutie. Lijst en redenen: `POKEMON.md` → Grainglass-lijn.
+- Jordi, 21 dec: "animatie goed, rest ook akkoord, maak de lijn compleet". Animatie r1 goedgekeurd; ook in de ROM en de battle sim: categorieën Timekeeper / Brainstorm / Djinn, Pokédex, stats Grainglass 45/30/65/65/55/35 en Brainglass 60/40/60/100/75/45, egg groups Amorphous/Mineral, 50% vrouwelijk, 0,4 m / 6,0 kg, 1,0 m / 18,0 kg en 2,2 m / 120,0 kg, TM's en egg moves. Geen `// VOORLOPIG` meer.
+
+### [v.0.0.1561] - Sauna Session: eigen animatie (r1); Sloshie-lijn categorie, Pokédex en Thick Fat
+- Jordi: "Maak de animatie" · "categorie A ja, pokedex akkoord, thick fat ook".
+- Animatie Sauna Session r1: stapel stenen valt neer en gaat gloeien, houten lepel giet water op, stoom vult het hele veld, iedereen kleurt warm; battlers blijven op hun plek (`src/battle_anim_fu_sauna_session.c`, GIF's in `docs/concept/moves/sauna_session/r1/`).
+- Sloshie-lijn: Snowman / Sauna / Sauna Yeti, Pokédex-teksten, tweede ability Thick Fat voor de hele lijn. Learnset, TM's en egg moves volgen.

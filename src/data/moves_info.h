@@ -26625,4 +26625,52 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_TwinBlades, // FU: data/battle_anim_scripts_fu_twin_blades.s
     },
+
+    [MOVE_TIME_STOP] = // FU: signature Grainglass-lijn (Jordi, 21 dec: "time stop ok, bouw een animatie")
+    {
+        .name = COMPOUND_STRING("Time Stop"),
+        .description = COMPOUND_STRING(
+            "Stops time so the foe loses its\n"
+            "turn. Works on 1st turn only."),
+        .effect = EFFECT_FIRST_TURN_ONLY,
+        .power = 40,
+        .type = TYPE_PSYCHIC,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 3,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_FLINCH,
+            .chance = 100,
+        }),
+        .contestEffect = CONTEST_EFFECT_STARTLE_PREV_MON,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_TimeStop, // FU: data/battle_anim_scripts_fu_time_stop.s
+    },
+
+    [MOVE_GLITCH_CITY] = // FU: signature Malhydra (Jordi, 21 dec: "Glitch City als statusmove")
+    {
+        .name = COMPOUND_STRING("Glitch City"),
+        .description = COMPOUND_STRING(
+            "Turns all type matchups\n"
+            "upside down for 5 turns."),
+        .effect = EFFECT_GLITCH_CITY,
+        .power = 0,
+        .type = TYPE_BUG,
+        .accuracy = 0,
+        .pp = 10,
+        .target = TARGET_FIELD,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .zMove = { .effect = Z_EFFECT_SPD_UP_1 },
+        .ignoresProtect = TRUE,
+        .contestEffect = CONTEST_EFFECT_DONT_EXCITE_AUDIENCE,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_GlitchCity, // FU: data/battle_anim_scripts_fu_glitch_city.s
+    },
 };

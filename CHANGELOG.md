@@ -6503,7 +6503,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1448] - Bootoo: learnset ronde 3 (ogen)
 - Jordi: meer met de ogen, Body Slam, Bite en Bug Bite eruit. Voorstel ronde 3 in `POKEMON.md` → Bootoo.
 
-### [v.0.0.1449] - Globsnail-lijn: categorie, Pokédex, abilities, evolutie
+### [v.0.0.1449] - Pupoodle-lijn: keuzes Jordi
+- Jordi: "Puppy Larva, Sting Fluff en Cryptid. ABA BAB B B". In de ROM en de battle sim: categorieën, Pokédex (Pupoodle A, Purrpillar B, Lanymph A), abilities (Shield Dust / Ball Fetch; Static / Fluffy; Misty Surge / Serene Grace), Lanymph 85/40/90/95/115/75 met EV Sp. Def 3, Pupoodle → Purrpillar op lv 18. Purrpillar → Lanymph (level-up op de tepuis) wacht op het tepui-gebied.
+
+### [v.0.0.1450] - Globsnail-lijn: categorie, Pokédex, abilities, evolutie
 - Jordi: "Ja Cryomet, Snow Globe, Cracked Globe en Comet, Pokédex beide B" · "De twee ervoor A." · "24/44 goed".
 - In de ROM: categorie Snow Globe (Globsnail) en Comet (Cryomet); Pokédex B voor alle drie; Globsnail Shell Armor / Ice Body, Clionice Ice Body / Thick Fat; Globsnail → Clionice lv 24 → Cryomet lv 44; 50% vrouwelijk.
 - "Cracked Globe" is 13 tekens (max 12): nog open. Cryomet krijgt een nieuwe ability (voorstellen open).

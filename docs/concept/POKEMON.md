@@ -295,7 +295,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Technische velden (Claude, 21 dec, naar Sableye/Spiritomb):** 50% vrouwelijk, catch rate 75, EXP 170, EV Atk 1 + SpA 1 (gemengd), Medium Fast, egg group Flying, 25 cycli, 0,6 m / 7,0 kg. In de ROM.
 - **Voorstel TM's (Claude, 21 dec; open, Ungrounded-TM-lijst):** Defog, Calm Mind, Toxic, Hidden Power, Sunny Day, Taunt, Hyper Beam, Light Screen, Protect, Rain Dance, U-turn, Return, Psychic, Shadow Ball, Double Team, Reflect, Brave Bird, Nasty Plot, Facade, Secret Power, Rest, Trick Room, Dark Pulse, Shadow Siphon, Weather Ball, Snarl, Roost, Thunder Wave, Will-O-Wisp, Tailwind, Hex, Substitute, Baton Pass, Knock Off, Jump Scare, Updraft; HM Flash (ogen). Geen Fly (vliegt weinig, geen Flying-type).
 - **Voorstel egg moves (Claude, 21 dec; open):** Destiny Bond (ongeluk voor wie hem verslaat), Pain Split, Feather Dance, Haze, Imprison.
-- **Open:** learnset, TM's, egg moves, technische velden.
+- **Besloten (Jordi, 21 dec, letterlijk):** "Ja, alles goed, zet het in de ROM". Learnset ronde 3 (37 moves, met Crunch), TM's en egg moves zoals voorgesteld. **Bootoo is compleet** (geen `// VOORLOPIG`).
 
 ### Chiselcub-lijn (steenjaguar; Rock → Rock)
 - **Al besloten (13–15 nov, `sprites/steenmozaiek/SPEC.md`):** beide puur Rock, uit Jordi's beeldje uit Mexico; Chiselcub = welp met ingekerfd Chavín-reliëf, bij de evolutie ingelegd tot het mozaïek van Mosaguar.

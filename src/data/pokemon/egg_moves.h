@@ -6492,7 +6492,12 @@ static const u16 sPurrpillarEggMoveLearnset[] = { // VOORLOPIG (moves in overleg
 static const u16 sLanymphEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
     MOVE_UNAVAILABLE,
 };
-static const u16 sBootooEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sBootooEggMoveLearnset[] = {
+    MOVE_DESTINY_BOND,
+    MOVE_PAIN_SPLIT,
+    MOVE_FEATHER_DANCE,
+    MOVE_HAZE,
+    MOVE_IMPRISON,
     MOVE_UNAVAILABLE,
 };
 static const u16 sGlobsnailEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)

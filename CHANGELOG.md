@@ -6577,7 +6577,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe moves: Derail (Ghost, fysiek, 120, ⅓ terugslag) en Full Steam (Steel, fysiek, kracht naar snelheidsverschil zoals Electro Ball); animaties voorlopig geleend (Head Charge, Steel Roller).
 - Voorstel learnset ronde 1 (botsmoves, Jordi: "Alle moves die razendsnel tegen iemand aan botsen zijn mogen erin") in `POKEMON.md` → Scrapstack-lijn.
 
-### [v.0.0.1466] - Gumfish-lijn compleet: geslacht, learnsets, TM's, egg moves
+### [v.0.0.1466] - Globsnail-lijn: stats, learnset, TM's, egg moves
+- Jordi: "1 blijft daarbij, 2 ook goed, bouw maar learnset". Cryomet alleen Perpetual Motion. Globsnail 50/40/75/45/55/20, Clionice 70/50/90/75/80/45.
+- Learnsets (Globsnail 15, Clionice 18, Cryomet 30 moves; Frost Breath en Icicle Spear als evolutiemove), TM's, egg moves (Curse, Stockpile, Spit Up, Swallow, Amnesia, Endure) en technische velden (naar de Swinub-lijn) in de ROM. Lijst in `POKEMON.md` → Globsnail-lijn.
+- Open: egg groups, lengte/gewicht.
+
+### [v.0.0.1467] - Gumfish-lijn compleet: geslacht, learnsets, TM's, egg moves
 - Jordi: "50% goed, learnset, TM's en egg moves ook".
 - In de ROM en de battle sim: 50% vrouwelijk; Gumfish 1 Tackle · 1 Water Gun · 4 Defense Curl · 8 Aqua Jet · 12 Rollout · 16 Bubble Beam · 20 Amnesia · 24 Bounce · 28 Body Slam · 32 Aqua Tail · 36 Double-Edge · 40 Hydro Pump; Blobble 0 Yawn + dezelfde moves + 33 Stockpile/Spit Up/Swallow · 38 Slack Off · 42 Body Press · 46 Curse.
 - TM's: Toxic, Hidden Power, Rain Dance, Hail, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Scald, Ice Beam, Blizzard, Icy Wind, Weather Ball, Super Splash, Seltzer Surge, Cold Shoulder, Surf, Waterfall, Dive, Strength, Rock Smash; Blobble ook Hyper Beam, Earthquake, Heavy Slam, Sludge Bomb. Egg moves: Soak, Haze, Mud Sport, Tickle, Mist, Belly Drum.

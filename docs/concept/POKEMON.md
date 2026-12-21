@@ -343,7 +343,14 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Gekozen (Jordi, 21 dec, letterlijk):** "Broken Globe. Qua ability zou het leuk zijn om te verwijzen naar hoe die in een perpetual motion zit en niks hem tegenhoudt" · "Unbreakable klinkt wat algemeen". In de ROM: categorie Clionice Broken Globe.
 - **Voorstellen ability (Claude, 21 dec):** naam A Perpetual Motion, B Unstoppable, C Endless Orbit, D Momentum; effect 1 niets remt hem af (Speed niet omlaag, ook niet door paralyse of Sticky Web; niet vast te zetten; flincht niet; hazards doen niets), 2 aanvallen gaan door Protect/Substitute, 3 elke beurt +10% kracht tot +50%. Stats C: 100/55/90/90/130/70 (special wall).
 - **Gekozen (Jordi, 21 dec, letterlijk):** "Perpetual Motion met effect 1, stats C, alleen fysiek en special power omgewisseld. Hebben we een fysieke cosmic type ook". In de ROM: nieuwe ability **Perpetual Motion** (`ABILITY_PERPETUAL_MOTION`, "Nothing can stop it."): Speed kan niet omlaag door tegenstanders, paralyse halveert zijn Speed niet, flincht niet, kan niet vastgezet worden (Mean Look, Shadow Tag, Arena Trap, binding) en hazards doen niets. Cryomet 100/90/90/55/130/70 (HP/Atk/Def/SpA/SpD/Spe, 535). Tweede abilityslot leeg (vraag aan Jordi).
-- **Open:** tweede ability Cryomet, stats Globsnail/Clionice, learnset, TM's, egg moves, technische velden.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "1 blijft daarbij, 2 ook goed, bouw maar learnset". Cryomet alleen Perpetual Motion; Globsnail 50/40/75/45/55/20, Clionice 70/50/90/75/80/45 (HP/Atk/Def/SpA/SpD/Spe) in de ROM.
+- **Learnset (Claude, 21 dec; in de ROM, aanpasbaar):**
+  - Globsnail: 1 Powder Snow · 1 Defense Curl · 4 Withdraw · 7 Ice Ball (sneeuwbal) · 10 Mist · 13 Icy Wind · 16 Acid Armor (slijmspoor) · 19 Ice Shard · 22 Haze · 25 Aurora Beam · 28 Snowscape · 31 Recover · 34 Freeze-Dry · 37 Iron Defense · 40 Blizzard.
+  - Clionice: 0 Frost Breath (de kou lekt door de scheuren) + dezelfde moves op dezelfde levels + 43 Aurora Veil.
+  - Cryomet: 0 Icicle Spear (afgevuurde ijsplaten) · 1 Ice Spinner, Rapid Spin, Orbit, Shooting Star (de komeet draait en vliegt) + alle moves van Clionice · 47 Gravity Assist · 50 Icicle Crash · 53 Cosmic Power · 56 Barycenter · 59 Body Press · 62 Moonfall · 66 Mountain Gale.
+  - TM's: Toxic, Hail, Hidden Power, Rain Dance, Ice Beam, Blizzard, Light Screen, Protect, Return, Double Team, Reflect, Facade, Secret Power, Rest, Substitute, Icy Wind, Weather Ball, Cold Shoulder; alleen Cryomet ook Hyper Beam, Iron Head, Heavy Slam, Trick Room. Egg moves: Curse, Stockpile, Spit Up, Swallow, Amnesia, Endure.
+- **Technische velden (Claude, 21 dec, naar Swinub-lijn):** catch rate 225/75/50, EXP 50/158/265, Slow, 20 cycli; EV Globsnail Def 1, Clionice Def 1 + SpD 1, Cryomet SpD 3. In de ROM.
+- **Open:** egg groups, lengte/gewicht (voorstellen in de chat van 21 dec).
 
 ### Pupoodle-lijn (poedelmot; Bug/Normal → Bug/Fairy → Bug/Fairy)
 - **Al besloten (5–13 nov, zie "Venezolaanse poedelmot" hierboven):** Pupoodle (larve met poedelkenmerken, Bug/Normal) → Purrpillar (poesrups, Bug/Fairy) → Lanymph (poedelmot, Bug/Fairy).

@@ -7028,7 +7028,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Eigen animatie Calamity r1 (`data/battle_anim_scripts_fu_l.s`, `src/battle_anim_fu_l.c`), GIF in `docs/concept/moves/calamity/r1/`.
 - In de ROM en de battle sim.
 
-### [v.0.0.1549] - Sloshie-lijn: stats, Storm Drain, evolutie en Sauna Session
+### [v.0.0.1549] - Jungle Runner: Speed ×2
+- Jordi: "Ja, zet Jungle Runner op ×2". Jungle Runner (Pitaling-lijn) verdubbelt nu de Speed op Grassy Terrain, zoals Surge Surfer op Electric Terrain; test bijgewerkt.
+
+### [v.0.0.1550] - Sloshie-lijn: stats, Storm Drain, evolutie en Sauna Session
 - Jordi: "Sauna Session zorgt ervoor dat Yetitowel fully healed en beide kanten in slaap vallen, trage fysieke beuker akkoord, 20 en 38 ook, egg group A en gesalcht en maten ook" · "doe dan maar storm drain voor de yeti lijn".
 - In de ROM en de battle sim: Sloshie 290, Saunowman 405, Yetitowel 110/125/95/65/85/50 (530); evolutie lv 20 en 38; Mineral/Human-Like, 50% vrouwelijk, maten; hele lijn Storm Drain.
 - Nieuwe move Sauna Session (`EFFECT_SAUNA_SESSION`, Fire, status, 5 PP), ook in de AI; test `test/battle/grounded/fu_sauna_session.c`. Animatie voorlopig geleend van Rest; nog niet in een learnset.

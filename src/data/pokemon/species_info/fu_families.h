@@ -1463,12 +1463,14 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .speciesName = _("Bootoo"),
         .cryId = CRY_BOOTOO,
         .natDexNum = NATIONAL_DEX_BOOTOO,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Soul Gazer"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Seeing one is said to bring ten years\n"
+            "of bad luck. After that, you will see\n"
+            "it everywhere, always standing still\n"
+            "with its beak wide open."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,

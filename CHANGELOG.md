@@ -6398,6 +6398,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Chiselcub: Rock Cub, Regenerator / Rock Head, Pokédex B. Mosaguar: Stone Idol, Regenerator / Rock Head, Pokédex B, stats 80/95/125/45/70/115 (HP/Atk/Def/SpA/SpD/Spe, 530), EV Defense 2. Catch rate blijft 190/90.
 - Open: stats Chiselcub, learnset, evolutie, geslacht, lengte/gewicht, egg group (`POKEMON.md` → Chiselcub-lijn).
 
-### [v.0.0.1420] - Chiselcub-lijn: stats Chiselcub, evolutie, geslacht
+### [v.0.0.1420] - Bootoo: categorie en Pokédex
+- Jordi: "Pokedex A, Soul Gazer. Shadow Tag goed maar misschien een nieuwe unieke ability". Bootoo heet nu in de ROM categorie Soul Gazer, met Pokédex A (het gerucht van tien jaar ongeluk).
+- Voorstellen voor een nieuwe unieke ability (Ill Omen, Soul Stare, Infinity Maw) in `POKEMON.md` → Bootoo; abilities nog open.
+
+### [v.0.0.1421] - Chiselcub-lijn: stats Chiselcub, evolutie, geslacht
 - Jordi: "Chiselcub stats goed, evolutie lv 30, 50% vrouwelijk". Chiselcub 50/60/60/30/40/50 (HP/Atk/Def/SpA/SpD/Spe, 290), EV Defense 1, evolueert op lv 30 in Mosaguar; beide 50% vrouwelijk.
 - Open: learnset, TM's, egg moves, lengte/gewicht, egg group (`POKEMON.md` → Chiselcub-lijn).

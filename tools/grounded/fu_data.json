@@ -235,5 +235,9 @@
     "category": "Stone Idol",
     "description": ["Its mosaic is only a top layer: its core", "is harder than diamond. It feeds on the", "hardest materials, such as Carbink."],
     "catchRate": 90, "expYield": 170, "evYield": {"Defense": 2}, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 15
+  },
+  "BOOTOO": {
+    "category": "Soul Gazer",
+    "description": ["Seeing one is said to bring ten years", "of bad luck. After that, you will see", "it everywhere, always standing still", "with its beak wide open."]
   }
 }

@@ -461,6 +461,8 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Pyrowyrm: 0 Overheat (evolutie) · de moves van Axolaunch op dezelfde levels · 52 Heat Wave · 56 Misty Explosion · 60 Boomburst (Pixilate).
 - **Voorstel TM's (Claude, 21 dec; open), beide:** Calm Mind, Toxic, Hidden Power, Sunny Day, Light Screen, Protect, Dazzling Gleam, Solar Beam, Psychic, Shadow Ball, Double Team, Reflect, Flamethrower, Fire Blast, Nasty Plot, Facade, Secret Power, Rest, Will-O-Wisp, Tailwind, Heat Wave, Substitute, Baton Pass, Weather Ball, Flash; alleen Pyrowyrm: Hyper Beam, Dragon Pulse (slangenlijf), Fly (lore: vliegt tot de cosmos).
 - **Voorstel egg moves (Claude, 21 dec; open):** Wish, Heal Bell, Charm, Sweet Kiss, Spotlight, Amnesia.
+- **Jordi (21 dec, letterlijk), signature move:** "een vuurwerk aanval lijkt me tof".
+- **Voorstellen vuurwerkaanval (Claude, 21 dec; open), namen vrij in de repo, effecten bestaan al in de code:** A **Firework** (Fire, special, 90, 100%): raakt alle tegenstanders (zoals Heat Wave), de lichtflits verlaagt hun accuracy met 1 (30%); B **Starburst** (Fire én Fairy tegelijk, special, 90, 100%): telt als beide types (zoals Flying Press: vuur en magie); C **Skyrocket** (Fire, special, 120, twee beurten): beurt 1 schiet hij omhoog en is onraakbaar, beurt 2 valt hij als vuurwerk neer (zoals Fly/Bounce; lore: de cosmos in seconden); D **Grand Finale** (Fairy, special, 150, 90%): daarna een beurt afkoelen (zoals Hyper Beam; Claude's oude pitch #83). Vragen: alleen Pyrowyrm of ook Axolaunch; eigen animatie (zoals Crown Flare).
 - **Open:** signature move, learnset, TM's, egg moves.
 
 ### Impyre-lijn (vuurduivel; Fire/Dark → Fire/Dark)

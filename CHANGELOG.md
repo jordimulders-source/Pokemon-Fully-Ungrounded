@@ -6572,7 +6572,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Cryomet: Perpetual Motion (tweede slot leeg, vraag open), stats 100/90/90/55/130/70 (535).
 - Test `test/battle/grounded/fu_perpetual_motion.c` (4 tests geslaagd); `make` en `make battlesim` bouwen.
 
-### [v.0.0.1465] - Gumfish-lijn compleet: geslacht, learnsets, TM's, egg moves
+### [v.0.0.1465] - Scrapstack-lijn: evolutie lv 50, Reckless, Derail en Full Steam
+- Jordi: "Doe maar lvl 50 en reckless ipv rock head voor beide. Derail voor Wagogogon en Hexpress en Hexpress leert dan nog Full Steam". In de ROM en de battle sim: Wagogogon → Hexpress lv 50; beide Speed Boost / Reckless.
+- Nieuwe moves: Derail (Ghost, fysiek, 120, ⅓ terugslag) en Full Steam (Steel, fysiek, kracht naar snelheidsverschil zoals Electro Ball); animaties voorlopig geleend (Head Charge, Steel Roller).
+- Voorstel learnset ronde 1 (botsmoves, Jordi: "Alle moves die razendsnel tegen iemand aan botsen zijn mogen erin") in `POKEMON.md` → Scrapstack-lijn.
+
+### [v.0.0.1466] - Gumfish-lijn compleet: geslacht, learnsets, TM's, egg moves
 - Jordi: "50% goed, learnset, TM's en egg moves ook".
 - In de ROM en de battle sim: 50% vrouwelijk; Gumfish 1 Tackle · 1 Water Gun · 4 Defense Curl · 8 Aqua Jet · 12 Rollout · 16 Bubble Beam · 20 Amnesia · 24 Bounce · 28 Body Slam · 32 Aqua Tail · 36 Double-Edge · 40 Hydro Pump; Blobble 0 Yawn + dezelfde moves + 33 Stockpile/Spit Up/Swallow · 38 Slack Off · 42 Body Press · 46 Curse.
 - TM's: Toxic, Hidden Power, Rain Dance, Hail, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Scald, Ice Beam, Blizzard, Icy Wind, Weather Ball, Super Splash, Seltzer Surge, Cold Shoulder, Surf, Waterfall, Dive, Strength, Rock Smash; Blobble ook Hyper Beam, Earthquake, Heavy Slam, Sludge Bomb. Egg moves: Soak, Haze, Mud Sport, Tickle, Mist, Belly Drum.

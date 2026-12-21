@@ -6886,7 +6886,28 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Guaraneye en Guarangle: catch rate 120/60, EXP 62/166, Medium Fast (naar Phantump/Trevenant), in de ROM en de battle sim.
 - Voorstellen categorie, abilities (met een nieuwe: Caffeine Kick), stats, evolutie, egg groups, geslacht en maten in `POKEMON.md` → Guaraneye-lijn; wachten op Jordi, net als de lore.
 
-### [v.0.0.1524] - Huacasa: technische velden, categorie, Pokédex, abilities en stats
+### [v.0.0.1517] - Pecklith-lijn: technische velden en voorstellen
+- Pecklith en Terroraxe: catch rate 45/45, EXP 71/177, Medium Fast, 30 cycli (naar Archen/Archeops). In de ROM en de battle sim.
+- Voorstellen categorie, abilities, stats, evolutie, egg group, geslacht en maten in `POKEMON.md` → Pecklith-lijn (open); lore en Pokédex wachten op Jordi.
+
+### [v.0.0.1518] - Pecklith-lijn: lore, categorie, abilities, evolutie, stats Pecklith, maten
+- Lore van Pecklith en Terroraxe (Jordi, letterlijk) in `POKEMON.md` → Pecklith-lijn. Jordi: "Je voorstellen zijn goed, lvl 35 evolutie, sharpness, moxie ook".
+- In de ROM en de battle sim: categorie Big Beak / Terror Bird; Pecklith Sharpness / Rock Head, 50/85/45/30/40/70 (320), EV Attack 1; Terroraxe Sharpness / Moxie; Pecklith → Terroraxe lv 35; Flying, 12,5% vrouwelijk; 0,6 m / 12,0 kg en 2,5 m / 180,0 kg.
+- Voorstellen Pokédex, learnset, TM's en egg moves in `POKEMON.md`; stats Terroraxe nog open.
+
+### [v.0.0.1521] - Pecklith-lijn helemaal compleet: stats Terroraxe, Pokédex, learnsets, TM's, egg moves
+- Jordi: "Pecklith A, Terroraxe B, verder goed ja".
+- In de ROM en de battle sim: Pokédex Pecklith A, Terroraxe B; Terroraxe 75/130/70/45/65/125 (510), EV Attack 2; learnsets, TM's en egg moves zoals voorgesteld (`POKEMON.md` → Pecklith-lijn).
+- Geen `// VOORLOPIG` meer: de lijn is helemaal compleet.
+
+### [v.0.0.1524] - Stellet-lijn: Gravity Well en Accretion, stats, Pokédex en evoluties
+- Jordi: "A, A, B, protostar en ja, singulord A. Gravity Well en Accretion allebei en Gravity Well voor de hele lijn, Stellet ook Illuminate, 33 en 55, de rest prima".
+- Nieuwe abilities **Gravity Well** (Speed van tegenstanders −1 bij binnenkomst; hele lijn) en **Accretion** (Cosmic-moves doen niets en genezen 1/4 HP; Singulord), ook in de AI; tests `test/battle/grounded/fu_gravity_well.c` en `fu_accretion.c`.
+- In de ROM en de battle sim: Protostar / Supernova / Black Hole, Pokédex-teksten, stats 300/420/600, evolutie lv 33 en 55, Dragon, 50%, maten (Singulord 999,9 kg). Supernyx tweede ability Flame Body.
+- Voorstel learnsets, TM's en egg moves in `POKEMON.md` (open).
+- `fu_data.json` op `main` hersteld (achtergebleven conflictmarkers uit een merge).
+
+### [v.0.0.1525] - Huacasa: technische velden, categorie, Pokédex, abilities en stats
 - Technische velden naar Snorlax: catch rate 25, EXP 189, Slow, 40 cycli (in de ROM en de battle sim).
 - Jordi: "Temple, A, Arena Trap, Solid Rock, sp atk hoog en def hoog. Veel HP, die 530 build goed en speed 15, moet een van de traagste pokemon in de game zijn".
 - In de ROM en de battle sim: categorie Temple, Pokédex A, Arena Trap / Solid Rock, stats 120/50/140/125/80/15 (HP/Atk/Def/SpA/SpD/Spe, 530), EV Defense 2.

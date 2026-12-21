@@ -391,6 +391,6 @@
   "BLASPHLAMOUS": {"catchRate": 45, "expYield": 175, "growthRate": "GROWTH_SLOW", "eggCycles": 20},
   "SIPMATE": {"catchRate": 190, "expYield": 56, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20},
   "ROWMATE": {"catchRate": 75, "expYield": 168, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20},
-  "FLYTRON": {"catchRate": 190, "expYield": 64, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20},
-  "BUZZQUITO": {"catchRate": 75, "expYield": 165, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20}
+  "FLYTRON": {"catchRate": 190, "expYield": 64, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20, "abilities": ["ABILITY_COMPOUND_EYES", "ABILITY_STATIC", "ABILITY_NONE"], "gender": "PERCENT_FEMALE(75)"},
+  "BUZZQUITO": {"catchRate": 75, "expYield": 165, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20, "abilities": ["ABILITY_POISON_TOUCH", "ABILITY_STATIC", "ABILITY_NONE"], "gender": "PERCENT_FEMALE(75)"}
 }

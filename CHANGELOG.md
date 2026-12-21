@@ -6333,3 +6333,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1402] - Zapacha: categorie, Pokédex en abilities
 - Jordi: "Static, dex A, Static/Electric Surge". Categorie Static, Pokédex A, abilities Static / Electric Surge in de ROM en de battle sim (`fu_data.json`).
+
+### [v.0.0.9999] - Kiskiddo-lijn compleet
+- Jordi: "Thunderbolt ipv focus blast". Learnset ronde 2 + lv 1-coverage voor Sunperor (Energy Ball, Scorching Sands, Thunderbolt, Shadow Ball, Dazzling Gleam) in `fu_data.json` en de ROM: Kiskiddo 26, Princadee 45 (evolutie Flame Wheel), Sunperor 70 (evolutie Mystical Fire). Voluit in `docs/concept/POKEMON.md`.
+- Lijn helemaal compleet (geen `// VOORLOPIG` meer): TM-compat, egg moves Kiskiddo, geslacht, catch rate, EXP/EV, groei, egg group, lengte/gewicht en Pokédex-schaal.
+- `make` en `make battlesim` bouwen; Crown Flare- en evolutietests 4/4.

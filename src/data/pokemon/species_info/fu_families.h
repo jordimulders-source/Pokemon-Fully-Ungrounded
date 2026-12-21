@@ -797,29 +797,29 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .baseSpAttack  = 35,
         .baseSpDefense = 35,
         .types = MON_TYPES(TYPE_NORMAL, TYPE_FLYING),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
-        .eggCycles = 20,
+        .catchRate = 200,
+        .expYield = 54,
+        .evYield_Speed = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 15,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FLYING),
         .abilities = { ABILITY_KEEN_EYE, ABILITY_FRISK, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Kiskiddo"),
         .cryId = CRY_KISKIDDO,
         .natDexNum = NATIONAL_DEX_KISKIDDO,
         .categoryName = _("Messenger"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 3,
+        .weight = 25,
         .description = COMPOUND_STRING(
             "Strong and proud messengers of the bird\n"
             "Pokémon. They keep an eye on everything,\n"
             "follow the orders of Princadee and\n"
             "worship Sunperor."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonScale = 465,
+        .pokemonOffset = 21,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Kiskiddo,
@@ -858,30 +858,30 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .baseSpAttack  = 90,
         .baseSpDefense = 65,
         .types = MON_TYPES(TYPE_FIRE, TYPE_FLYING),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
-        .eggCycles = 20,
+        .catchRate = 120,
+        .expYield = 145,
+        .evYield_Speed = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 15,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FLYING),
         .abilities = { ABILITY_KEEN_EYE, ABILITY_INTIMIDATE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Princadee"),
         .cryId = CRY_PRINCADEE,
         .natDexNum = NATIONAL_DEX_PRINCADEE,
         .categoryName = _("Crown Prince"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 8,
+        .weight = 150,
         .description = COMPOUND_STRING(
             "The crown prince of the Kiskiddo tribes.\n"
             "An army of Kiskiddo stands ready to obey\n"
             "its every command. It is able to fight,\n"
             "but hardly ever does."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
-        .trainerScale = 256,
+        .pokemonScale = 366,
+        .pokemonOffset = 7,
+        .trainerScale = 257,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Princadee,
         .frontPicSize = MON_COORDS_SIZE(56, 64),
@@ -919,30 +919,30 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .baseSpAttack  = 125,
         .baseSpDefense = 105,
         .types = MON_TYPES(TYPE_FIRE, TYPE_PSYCHIC),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
-        .eggCycles = 20,
+        .catchRate = 45,
+        .expYield = 260,
+        .evYield_SpAttack = 3,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 15,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FLYING),
         .abilities = { ABILITY_DROUGHT, ABILITY_MAGIC_GUARD, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Sunperor"),
         .cryId = CRY_SUNPEROR,
         .natDexNum = NATIONAL_DEX_SUNPEROR,
         .categoryName = _("Sun King"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 15,
+        .weight = 420,
         .description = COMPOUND_STRING(
             "It carries its own tail as a staff,\n"
             "calling forth flames and psychic power\n"
             "with it. The larger its crown, the\n"
             "higher its rank among all Sunperor."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
-        .trainerScale = 256,
+        .pokemonScale = 268,
+        .pokemonOffset = 2,
+        .trainerScale = 271,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Sunperor,
         .frontPicSize = MON_COORDS_SIZE(48, 64),

@@ -1945,12 +1945,12 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .catchRate = 180,
         .expYield = 65,
         .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .genderRatio = MON_GENDERLESS,
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_WEAK_ARMOR, ABILITY_DEFEATIST, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Scrapstack"),
         .cryId = CRY_SCRAPSTACK,
@@ -1958,9 +1958,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Unknown"), // VOORLOPIG
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It can do little more than toss a few\n"
+            "bits of scrap. Piece by piece, it rusts\n"
+            "away where it was thrown together."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -2004,7 +2005,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .catchRate = 90,
         .expYield = 157,
         .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .genderRatio = MON_GENDERLESS,
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
@@ -2017,9 +2018,11 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Joyride"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "The ghosts inside are having innocent\n"
+            "fun. Yet they sometimes go so fast that\n"
+            "the shoddy parts give way, causing\n"
+            "terrible crashes."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -2063,7 +2066,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .catchRate = 45,
         .expYield = 250,
         .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .genderRatio = MON_GENDERLESS,
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
@@ -2076,9 +2079,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Ghost Train"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Whole troops of ghosts ride along,\n"
+            "thrilled by speeds they could only dream\n"
+            "of back when they were still alive."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,

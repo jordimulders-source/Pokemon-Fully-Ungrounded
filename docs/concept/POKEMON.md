@@ -425,7 +425,9 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Gekozen (Jordi, 21 dec, letterlijk):** "Prima" (op de animaties r1 en learnset ronde 4). Animaties Derail en Full Steam r1 goedgekeurd; learnsets ronde 4 (Gear Grind bij de evolutie, Astonish lv 17) in de ROM.
 - **Voorstel TM's (Claude, 21 dec; open):** alle drie: Toxic, Hidden Power, Sunny Day, Rain Dance, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Iron Head, Heavy Slam, Stealth Rock, Rock Tomb, Sandstorm, Flash Cannon, Strength, Rock Smash. Alleen Wagogogon en Hexpress: Taunt, Shadow Ball, Hex, Will-O-Wisp, Jump Scare, Overkill, Wild Charge, Flare Blitz, Brave Bird, High Horsepower, Earthquake. Alleen Hexpress: Hyper Beam. Geen Trick Room (komt van een teamgenoot).
 - **Voorstel egg moves (Claude, 21 dec; open):** Self-Destruct, Metal Burst, Spikes (schrootscherven), Block.
-- **Open:** TM's, egg moves, overige voorstellen (Pokédex, stats, abilities Scrapstack, egg group, geslacht, maten).
+- **Gekozen (Jordi, 21 dec, letterlijk):** "weak armor/defeatist, scrapstack pokedex B, wagogogon B en hexpress B". In de ROM: Scrapstack Weak Armor / Defeatist; Pokédex B voor alle drie.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "genderloos". In de ROM: hele lijn genderloos.
+- **Open:** TM's, egg moves, categorie Scrapstack, stats, egg group, maten.
 
 ### Pitaling-lijn (pitahaya-draak; Grass/Dragon → Grass/Dragon → Grass/Dragon)
 - **Al besloten (9–29 nov, `IDEEEN.md` → pitahaya-draak, `sprites/pitahaya_draak*/SPEC.md`):** pitahayahoofd met cactusrank-lijf → teju → komododraak op 2 poten, voorover leunend; Grass/Dragon; **niet de pseudo** (Jordi, 27–29 nov).

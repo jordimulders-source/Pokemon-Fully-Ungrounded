@@ -2785,20 +2785,22 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FAIRY, EGG_GROUP_HUMAN_LIKE),
+        .abilities = { ABILITY_OWN_TEMPO, ABILITY_OBLIVIOUS, ABILITY_NONE },
         .bodyColor = BODY_COLOR_PINK,
         .speciesName = _("Gnomini"),
         .cryId = CRY_GNOMINI,
         .natDexNum = NATIONAL_DEX_GNOMINI,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .categoryName = _("Stroller"),
+        .height = 3,
+        .weight = 50,
+        .description = COMPOUND_STRING(
+            "It turns up in all sorts of places,\n"
+            "always on a calm and cheerful stroll.\n"
+            "If you are lucky, it takes off its hat\n"
+            "to greet you."),
+        .pokemonScale = 530,
+        .pokemonOffset = 13,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Gnomini,
@@ -2844,20 +2846,21 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FAIRY, EGG_GROUP_HUMAN_LIKE),
+        .abilities = { ABILITY_OWN_TEMPO, ABILITY_OBLIVIOUS, ABILITY_NONE },
         .bodyColor = BODY_COLOR_PINK,
         .speciesName = _("Gnomad"),
         .cryId = CRY_GNOMAD,
         .natDexNum = NATIONAL_DEX_GNOMAD,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .categoryName = _("Wanderer"),
+        .height = 7,
+        .weight = 200,
+        .description = COMPOUND_STRING(
+            "It has walked so much that it can no\n"
+            "longer do anything else. An average\n"
+            "Gnomad walks about 20,000 km a year."),
+        .pokemonScale = 365,
+        .pokemonOffset = 12,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Gnomad,
@@ -2902,20 +2905,21 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FAIRY, EGG_GROUP_HUMAN_LIKE),
         .abilities = { ABILITY_SAND_STREAM, ABILITY_OWN_TEMPO, ABILITY_NONE },
         .bodyColor = BODY_COLOR_PINK,
         .speciesName = _("Gnometrotter"),
         .cryId = CRY_GNOMETROTTER_ROCK,
         .natDexNum = NATIONAL_DEX_GNOMETROTTER,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .categoryName = _("Comrade"),
+        .height = 11,
+        .weight = 1200,
+        .description = COMPOUND_STRING(
+            "Its body has adapted to the places it\n"
+            "loves to walk. It is one with nature,\n"
+            "and other Pokémon see it as a comrade."),
+        .pokemonScale = 320,
+        .pokemonOffset = 7,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_GnometrotterRock,
@@ -2960,20 +2964,21 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FAIRY, EGG_GROUP_HUMAN_LIKE),
         .abilities = { ABILITY_SNOW_WARNING, ABILITY_OWN_TEMPO, ABILITY_NONE },
         .bodyColor = BODY_COLOR_PINK,
         .speciesName = _("Gnometrotter"),
         .cryId = CRY_GNOMETROTTER_ROCK,
         .natDexNum = NATIONAL_DEX_GNOMETROTTER,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .categoryName = _("Comrade"),
+        .height = 11,
+        .weight = 600,
+        .description = COMPOUND_STRING(
+            "Its body has adapted to the places it\n"
+            "loves to walk. It is one with nature,\n"
+            "and other Pokémon see it as a comrade."),
+        .pokemonScale = 320,
+        .pokemonOffset = 7,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_GnometrotterIce,
@@ -3018,20 +3023,21 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FAIRY, EGG_GROUP_HUMAN_LIKE),
         .abilities = { ABILITY_POLLEN_SEASON, ABILITY_OWN_TEMPO, ABILITY_NONE },
         .bodyColor = BODY_COLOR_PINK,
         .speciesName = _("Gnometrotter"),
         .cryId = CRY_GNOMETROTTER_ROCK,
         .natDexNum = NATIONAL_DEX_GNOMETROTTER,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .categoryName = _("Comrade"),
+        .height = 11,
+        .weight = 450,
+        .description = COMPOUND_STRING(
+            "Its body has adapted to the places it\n"
+            "loves to walk. It is one with nature,\n"
+            "and other Pokémon see it as a comrade."),
+        .pokemonScale = 320,
+        .pokemonOffset = 7,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_GnometrotterGrass,
@@ -4664,17 +4670,17 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .catchRate = 45,
         .expYield = 72,
         .evYield_Defense = 1,
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .genderRatio = PERCENT_FEMALE(12.5),
         .eggCycles = 30,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
         .abilities = { ABILITY_CARAPACE, ABILITY_SHELL_ARMOR, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Glyptot"),
         .cryId = CRY_GLYPTOT,
         .natDexNum = NATIONAL_DEX_GLYPTOT,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Armored"),
         .height = 7,
         .weight = 600,
         .description = COMPOUND_STRING(
@@ -4724,17 +4730,17 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .catchRate = 45,
         .expYield = 182,
         .evYield_Defense = 2,
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .genderRatio = PERCENT_FEMALE(12.5),
         .eggCycles = 30,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
         .abilities = { ABILITY_CARAPACE, ABILITY_SHELL_ARMOR, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Glyptitan"),
         .cryId = CRY_GLYPTITAN,
         .natDexNum = NATIONAL_DEX_GLYPTITAN,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Bulwark"),
         .height = 18,
         .weight = 9000,
         .description = COMPOUND_STRING(

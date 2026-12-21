@@ -552,7 +552,9 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Learnset Gnometrotter: 1 Follow Me · 1 Wide Guard · 1 Stomp · alles van Gnomad op dezelfde levels, plus per vorm: Rock 0 Rock Slide · 1 Rock Throw · 1 Smack Down · 40 Shore Up · 46 Stone Edge · 50 Body Press · 56 Head Smash; Ice 0 Avalanche · 1 Powder Snow · 1 Ice Shard · 40 Aurora Veil · 46 Icicle Crash · 50 Ice Spinner · 56 Ice Hammer; Grass 0 Seed Bomb · 1 Leafage · 1 Leech Seed · 40 Synthesis · 46 Pollen Puff · 50 Petal Blizzard · 56 Wood Hammer.
   - TM's: allemaal Toxic, Hidden Power, Sunny Day, Rain Dance, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Light Screen, Reflect, Dazzling Gleam, Play Rough, Dig, Brick Break, Strength, Rock Smash; vanaf Gnomad Earthquake, High Horsepower, Bulk Up; Gnometrotter Hyper Beam, Weather Ball; Rock Rock Tomb, Stone Edge, Stealth Rock, Heavy Slam; Ice Icy Wind, Ice Beam, Blizzard; Grass Bullet Seed, Energy Ball, Solar Beam. Geen TM voor het weer dat de vorm zelf al brengt.
   - Egg moves: Wish, Teeter Dance (waggelen), Life Dew, Quick Attack.
-- **Open:** voorstellen ronde 2; abilities Gnomini/Gnomad (Own Tempo / Oblivious), egg groups (Fairy/Human-Like) en maten uit ronde 1.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "Overal de eerste optie, rest akkoord, en ja gespot, doe nog een signature move voor alle gnometrotters, soort secret power/weather ball idee". In de ROM en de battle sim: Stroller / Wanderer / Comrade, Pokédex A, Own Tempo / Oblivious voor Gnomini en Gnomad, learnsets, TM's en egg moves zoals voorgesteld, Fairy/Human-Like, 0,3 m / 5 kg, 0,7 m / 20 kg, 1,1 m met Rock 120, Ice 60, Grass 45 kg.
+- **Signature move Trail Mix (uitwerking Claude, 21 dec; alle drie de vormen, bij de evolutie):** fysiek, 50 power, 100 accuracy, 10 PP, geen contact; met weer dubbele kracht (100). Type en 20% bijeffect per weer: geen weer Fairy / Attack −1; zandstorm Rock / Accuracy −1; sneeuw Ice / bevriezen; Pollen Haze Grass / verlammen; zon Fire / branden; regen Water / Speed −1; Acid Rain Poison / vergiftigen. Animatie r1 = korte stap + bestaande animatie per weer (`docs/concept/moves/trail_mix/r1/`). Naam, getallen en animatie wachten op Jordi's oordeel.
+- **Open:** oordeel Trail Mix; Gnomad → Gnometrotter in de code zodra de gebieden er zijn. Verder compleet (geen `// VOORLOPIG`).
 
 ### Sputnot-lijn (Spoetnik → satelliet → ruimtestation; Steel/Cosmic, pseudo)
 - **Al besloten (17–25 nov, `IDEEEN.md` → Steel/Cosmic-lijn, `sprites/satelliet_lijn/SPEC.md`, `sprites/satelliet_fase2/SPEC.md`, `sprites/satelliet_fase3/SPEC.md`):** pure machine met eigen persoonlijkheid (zoals Klink, Magnemite, Porygon), 1 oog, wordt per fase groter en complexer; Sputnot is onderdeel van Orbiwatch en Cosmodome; de lijn is de pseudo, naast de Stellet-lijn.
@@ -635,7 +637,8 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Voorstel egg moves (Claude, 21 dec; open):** Curse, Endure, Head Smash, Counter.
 - **Gekozen (Jordi, 21 dec, letterlijk):** "Stats Glyptitan akkoord". In de ROM: Glyptitan 105/75/180/40/90/30 (520), EV Defense 2 (Claude).
 - **Gekozen (Jordi, 21 dec, letterlijk):** "AKKOORD" (op learnset, TM's en egg moves en op Claudes voorkeuren Shell Armor, Pokédex Glyptot A en Glyptitan B). In de ROM: hele lijn Carapace / Shell Armor, Pokédex, learnsets, TM's en egg moves.
-- **Open:** categorie, egg group, geslacht (A/B hierboven), naam van het fossiel-item.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "Alle drie goed": categorie Armored / Bulwark, egg group Field, 12,5% vrouwelijk. **Lijn helemaal compleet** (geen `// VOORLOPIG`).
+- **Later:** het fossiel-item (naam en vindplaats).
 
 ### Hornlet-lijn (dikdik → impala → kudu; Normal → Normal/Steel → Normal/Steel)
 - **Al besloten (24–27 nov, hierboven → Impala-lijn, `IDEEEN.md` → Impala-lijn):** hoorns als gevechtswapens (zwaarden, speren), bij Impalar en Kudoro echt van metaal; Hornlet heeft korte houten speren met een metalen uiteinde. Lichaam brons → zilver → goud, het staal wordt per fase sterker. Uitstraling: Hornlet nieuwsgierig, Impalar stoïcijns, Kudoro koninklijk en kalm.

@@ -889,7 +889,9 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Voorstel learnset (Claude, 21 dec; open):** 0 Yawn · 1 Yawn · 1 Snore · 1 Sleep Talk (Snore en Sleep Talk werken altijd met Comatose) · 1 Dragon Rush · 1 Hyper Drill · 1 Defense Curl · 1 Mud-Slap · 4 Rollout · 8 Spite · 12 Bulldoze · 15 Glare · 18 Poison Fang · 21 Bounce · 25 Drill Run · 30 Milk Drink · 32 Hyper Drill · 33 Coil · 35 Dragon Rush · 38 Body Slam · 42 Dragon Tail · 46 Dig · 50 Roost · 54 Double-Edge · 59 Outrage · 64 Giga Impact (moet daarna uitrusten).
 - **Voorstel TM's (Claude, 21 dec; open):** Toxic, Hidden Power, Sunny Day, Rain Dance, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Hyper Beam, Dragon Pulse, Dragon Rush, Earthquake, Earth Power, Dig, High Horsepower, Heavy Slam, Rock Tomb, Stone Edge, Stealth Rock, Sandstorm, Roost, Flamethrower, Fire Blast, Ice Beam, Blizzard, Thunderbolt, Thunder, Thunder Wave, Shadow Ball, Fly, Strength, Rock Smash.
 - Egg moves lopen via Dunsparce.
-- **Open:** lore (daarna Pokédex), learnset, TM's, de TM-vraag.
+- **Lore (Jordi, 21 dec, letterlijk):** "akkoord, dundragoon is na al het dromen over kunnen vliegen met de kleine vleugels erin geslaagd om ook daadwerkleijk te kunnen vliegen, manifesteren werkt dus"
+- **In de ROM:** learnset en TM's zoals voorgesteld (akkoord); TM95 blijft leerbaar voor Dunsparce. Pokédex (tekst Claude, naar de lore): "It dreamed so much of flying with its / small wings that one day it actually / could. Proof that manifesting works."
+- **Helemaal compleet** (geen `// VOORLOPIG`).
 
 ### Krickestro (Kricketune-evolutie, dirigent; Bug → Bug → Bug/Fairy)
 - **Al besloten (22 nov, `sprites/kricketune_evo/SPEC.md`):** "Kricketune-evolutie die echt een dirigent wordt", Bug/Fairy, "hij moet ook een duidelijke 3e fase zijn", "groter en grootser dan kricketune", "grootser als in een echte maestro, professioneel, die een zaal en orkest uitstekend beheerst". Het stokje is één vinger: "ja het stokje kan 1 vinger zijn die als stok fungeert en tevens als wapen, zoals een krab ook 1 grotere klauw kan hebben".

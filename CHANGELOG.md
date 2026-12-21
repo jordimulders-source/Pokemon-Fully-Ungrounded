@@ -7189,3 +7189,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1579] - Missingraph.-lijn helemaal compleet: learnsets, TM's en egg moves
 - Jordi: "Moves akkoord". Learnsets, TM's en egg moves van Missingraph., Errorlog en Malhydra in de ROM en de battle sim (lijst in `POKEMON.md` → Missingraph.-lijn). Malhydra leert Glitch City bij de evolutie, Errorlog Signal Beam.
 - Geen `// VOORLOPIG` meer in de lijn.
+
+### [v.0.0.1580] - Dundragoon compleet: learnset, TM's en Pokédex
+- Jordi: "akkoord, dundragoon is na al het dromen over kunnen vliegen met de kleine vleugels erin geslaagd om ook daadwerkleijk te kunnen vliegen, manifesteren werkt dus".
+- Learnset (Yawn bij de evolutie; Snore en Sleep Talk werken altijd met Comatose; tot lv 64 Giga Impact), 35 TM's/HM's en Pokédex-tekst in de ROM en de battle sim. Geen `// VOORLOPIG` meer.

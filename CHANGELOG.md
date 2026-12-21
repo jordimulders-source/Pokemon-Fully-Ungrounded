@@ -6873,6 +6873,14 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Eerdere besluiten en voorstellen (categorie, abilities, stats, evolutie, egg group, geslacht, maten) in `POKEMON.md` → Capybarrel-lijn; keuze open.
 - `fu_soorten.py` stopt nu als een soort dubbel in `fu_data.json` staat met verschillende waarden (na een merge won stil de laatste).
 
+### [v.0.0.1523] - Missingraph.-lijn: technische velden en voorstellen
+- Missingraph., Errorlog en Malhydra: catch rate 190/60/30, EXP 65/163/268, Medium Fast, 20 cycli (naar Magnemite/Magneton/Magnezone); Missingraph. grijs in plaats van bruin in de Pokédex. In de ROM en de battle sim.
+- Voorstellen categorie, Pokédex, abilities, stats, evolutie, egg group en maten in `POKEMON.md` → Missingraph.-lijn (open).
+
+### [v.0.0.1516] - Guaraneye-lijn: technische velden en voorstellen
+- Guaraneye en Guarangle: catch rate 120/60, EXP 62/166, Medium Fast (naar Phantump/Trevenant), in de ROM en de battle sim.
+- Voorstellen categorie, abilities (met een nieuwe: Caffeine Kick), stats, evolutie, egg groups, geslacht en maten in `POKEMON.md` → Guaraneye-lijn; wachten op Jordi, net als de lore.
+
 ### [v.0.0.1517] - Pecklith-lijn: technische velden en voorstellen
 - Pecklith en Terroraxe: catch rate 45/45, EXP 71/177, Medium Fast, 30 cycli (naar Archen/Archeops). In de ROM en de battle sim.
 - Voorstellen categorie, abilities, stats, evolutie, egg group, geslacht en maten in `POKEMON.md` → Pecklith-lijn (open); lore en Pokédex wachten op Jordi.

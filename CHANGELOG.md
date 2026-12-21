@@ -6491,3 +6491,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1444] - Bootoo: stats
 - Jordi: "Gemengd en dan naar 510. Speed 55 houden". Bootoo 90/95/85/95/90/55 (HP/Atk/Def/SpA/SpD/Spe, 510). In de ROM.
+
+### [v.0.0.1445] - Bootoo: voorstel learnset
+- Learnset ronde 1 (26 moves) en builds in `POKEMON.md` → Bootoo; nog niet goedgekeurd.

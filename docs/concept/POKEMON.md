@@ -782,6 +782,21 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Sauna Session (in de code, nog niet in een learnset):** Fire, status, 5 PP; Yetitowel heelt helemaal en slaapt zoals bij Rest (2 beurten, status genezen), daarna valt iedereen op het veld in slaap, in een dubbelgevecht ook de teamgenoot. Werkt ook bij volle HP; Protect, Substitute en Insomnia e.d. houden een doelwit wakker; faalt als Yetitowel zelf niet kan slapen. Type, PP en deze randgevallen: Claude. Animatie voorlopig geleend van Rest.
 - **Open:** tweede ability, Pokédex, categorie, level en eigen animatie Sauna Session, learnset, TM's, egg moves.
 
+### Alphyena (Mightyena-evolutie, clanleider-hyena; Dark/Fighting)
+- **Al besloten (9–22 nov, `sprites/mightyena_evo/SPEC.md`), Jordi letterlijk:** "nog meer de hyena kant op" · "ja het moet een duidelijke mightyena evolutie zijn, qua grootte en machtigheid, ik wil echt die typische hyena kop, misschien nog wel een beetje een pose met 1 poot alsof die geniepig aan het lachen is." · "Dark/Fighting is wel een leuke buff en goede counterpart voor Obstagoon ook." · over het voorstel "leider van de clan": "goed idee, dan wordt het een female only evolutie". Alleen vrouwelijke Mightyena evolueren.
+- **Technische velden (Claude, 21 dec, naar Obstagoon en de Poochyena-lijn):** catch rate 45, EXP 260, Medium Fast, 15 cycli, 100% vrouwelijk (besloten). In de ROM.
+- **Dark/Fighting verdedigend (uit `types_info.h`):** zwak voor Fairy (4×), Fighting en Flying; immuun voor Psychic; resisteert Dark (¼), Ghost en Rock.
+- **Vergelijking (repo, HP/Atk/Def/SpA/SpD/Spe):** Mightyena 85/110/70/60/75/85 (485), evolueert uit Poochyena op lv 21, Strong Jaw / Moxie (hidden Intimidate); Obstagoon 100/95/101/60/81/95 (532), lv 35 's nachts.
+- **Voorstellen (Claude, 21 dec; keuze open):**
+  - Categorie A "Clan Leader", B "Cackling".
+  - Pokédex A "She leads the clan, and no Mightyena / dares to defy her. Her sly laughter is / often the last thing her prey hears.", B "Only females reach this form. She rules / her clan with a sly grin and jaws that / crush bones with ease."
+  - Stats A 95/130/85/60/85/75 (530, stevige beuker), B 90/125/75/60/75/105 (530, snelle sweeper).
+  - Abilities A Strong Jaw / Moxie (zelfde slots als Mightyena), B Strong Jaw / Intimidate, C nieuwe ability "Last Laugh" / Strong Jaw (na een KO lacht ze: de volgende tegenstander die binnenkomt krijgt Defense −1).
+  - Evolutie (alleen vrouwelijk) A lv 38 met nog een Mightyena in het team (de clan), B lv 38 zonder voorwaarde.
+  - Egg group Field; 1,5 m / 82,0 kg (Mightyena 1,0 m / 37,0 kg, Obstagoon 1,6 m / 46,0 kg).
+  - Signature-idee (vraag): "Bone Crusher", Fighting, fysiek, 85, 100%, 10 PP, 20% Defense −1, bijtmove (telt mee voor Strong Jaw). In de repo bestaat nog geen Fighting-bijtmove.
+- **Lore: nog geen van Jordi.** Learnset, TM's en egg moves na deze keuzes.
+
 ### Grainglass-lijn (zandloper → zand-djinn; Ground/Psychic → Ground/Psychic → Ground/Psychic)
 - **Al besloten (26–27 nov, `IDEEEN.md`, `sprites/zandloper/fase1–3/SPEC.md`):** opbouw (Jordi, 26 nov, letterlijk): "fase 1 is een zandloper met ogen, fase 2 is de zandloper net gebroken en komt er een brein met ogen uit van zand en fase 3 is de djinn volledig ontsnapt en heeft die een stelsel van glazen wetenschap apparatuur, alleen niet te klein, onderlijf staart van zand en dan nog verbonden aan de zandloper alsof dat de bron is". Bij Grainglass: "we moeten er alvast naar hinten dat er een soort djinn in opgesloten zit"; bij Brainglass: "Hij gebruikt de uitroepteken en vraagtekens als handen", en over de tweede modelronde: "zandloper is niet kapot"; bij Mainglass: "hij is helemaal van zand".
 - **Technische velden (Claude, 21 dec, naar Solosis/Duosion/Reuniclus, ook een Psychic-lijn in 3 fases):** catch rate 200/100/50, EXP 58/130/245, Medium Slow, 20 cycli. In de ROM.

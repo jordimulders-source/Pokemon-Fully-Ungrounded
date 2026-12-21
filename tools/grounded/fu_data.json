@@ -438,5 +438,6 @@
   "MALHYDRA": {"catchRate": 30, "expYield": 268, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20, "category": "Virus", "description": ["Several Errorlog have merged into one", "full-fledged virus, each with its own", "wicked grin."], "stats": [64, 32, 64, 128, 128, 128], "abilities": ["ABILITY_TYPE_ERROR", "ABILITY_NONE", "ABILITY_NONE"], "evYield": {"SpAttack": 3}, "gender": "MON_GENDERLESS", "eggGroups": ["EGG_GROUP_MINERAL"], "height": 20, "weight": 1, "pokemonScale": 261, "pokemonOffset": 1, "trainerScale": 334, "trainerOffset": 4},
   "GRAINGLASS": {"catchRate": 200, "expYield": 58, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20},
   "BRAINGLASS": {"catchRate": 100, "expYield": 130, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20},
-  "MAINGLASS": {"catchRate": 50, "expYield": 245, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20}
+  "MAINGLASS": {"catchRate": 50, "expYield": 245, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20},
+  "ALPHYENA": {"catchRate": 45, "expYield": 260, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 15, "gender": "MON_FEMALE"}
 }

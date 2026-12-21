@@ -1700,15 +1700,15 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .eggCycles = 15,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_MINERAL),
         .abilities = { ABILITY_REGENERATOR, ABILITY_ROCK_HEAD, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Chiselcub"),
         .cryId = CRY_CHISELCUB,
         .natDexNum = NATIONAL_DEX_CHISELCUB,
         .categoryName = _("Rock Cub"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 5,
+        .weight = 400,
         .description = COMPOUND_STRING(
             "As it grows older, it crumbles more and\n"
             "more. By eating stones, it can\n"
@@ -1760,15 +1760,15 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .eggCycles = 15,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_MINERAL),
         .abilities = { ABILITY_REGENERATOR, ABILITY_ROCK_HEAD, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Mosaguar"),
         .cryId = CRY_MOSAGUAR,
         .natDexNum = NATIONAL_DEX_MOSAGUAR,
         .categoryName = _("Stone Idol"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 14,
+        .weight = 1800,
         .description = COMPOUND_STRING(
             "Its mosaic is only a top layer: its core\n"
             "is harder than diamond. It feeds on the\n"

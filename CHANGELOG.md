@@ -6420,5 +6420,14 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1425] - Hummlet-lijn: abilities
 - Jordi: "Abilities A". Hummlet Early Bird / Infiltrator, Soulibri Soul-Heart / Infiltrator. In de ROM en de battle sim.
 - Soul-Heart-berekening voor de Soulibri-stats in `POKEMON.md` → Hummlet-lijn.
-### [v.0.0.1426] - Picapau-lijn: categorie, Pokédex, Picaraio-abilities, evolutie
+
+### [v.0.0.1426] - Chiselcub-lijn: lengte/gewicht en egg groups
+- Jordi: "Ja, mineral ook". Chiselcub 0,5 m / 40,0 kg, Mosaguar 1,4 m / 180,0 kg; egg groups Field/Mineral. Open: learnset, TM's, egg moves.
+
+### [v.0.0.1427] - Bootoo: nieuwe ability-voorstellen
+- Jordi: Ghost-moves doen Bootoo al niets (Soul Stare vervalt). Uitleg Shield Dust/Covert Cloak tegenover Ill Omen, en nieuwe voorstellen (Soul Gaze, Ill Fate, Haunting Stare) in `POKEMON.md` → Bootoo.
+
+### [v.0.0.1428] - Chiselcub-lijn: voorstel learnset
+- Voorstel learnset, TM's en egg moves voor Chiselcub en Mosaguar in `POKEMON.md` → Chiselcub-lijn; wacht op Jordi.
+### [v.0.0.1429] - Picapau-lijn: categorie, Pokédex, Picaraio-abilities, evolutie
 - Jordi: "Storm Chaser, Drizzle en Lightning Rod, Thunder Stone, Flying/Field, woodpecker, pokedex entries allebei B". In de ROM en de battle sim: categorie Woodpecker / Storm Chaser, Pokédex B voor beide, Picaraio Drizzle / Lightning Rod, Picapau → Picaraio met een Thunder Stone, egg group Flying/Field, Picapau 0,4 m (zoals Pikachu). Weer-uitleg (opwaartse luchtstroom → regen en bliksem) in `POKEMON.md`.

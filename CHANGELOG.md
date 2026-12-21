@@ -6606,5 +6606,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1472] - Globsnail-lijn: maten
 - Jordi: "300kg, verder alles prima". Globsnail 0,4 m / 12,0 kg, Clionice 0,9 m / 30,0 kg, Cryomet 2,2 m / 300,0 kg. Open: egg groups.
 
-### [v.0.0.1473] - Globsnail-lijn compleet: egg groups
+### [v.0.0.1473] - Axolaunch-lijn: lore, technische velden, voorstellen
+- Lore van Axolaunch en Pyrowyrm (Jordi, letterlijk) in `POKEMON.md` → Axolaunch-lijn.
+- In de ROM en de battle sim: catch rate 220/65, EXP 74/177, Medium Slow, 20 cycli (naar Litleo/Pyroar).
+- Voorstellen categorie, Pokédex, abilities, stats, evolutie, egg group, geslacht en maten in `POKEMON.md` (open).
+
+### [v.0.0.1474] - Globsnail-lijn compleet: egg groups
 - Jordi: "Amorphous/Water 1". Egg groups Amorphous/Water 1 voor alle drie. Lijn helemaal compleet (geen `// VOORLOPIG`).

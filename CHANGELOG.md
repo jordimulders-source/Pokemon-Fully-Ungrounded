@@ -6865,3 +6865,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
   - Errorlog, Malhydra en Scrapstack hebben een ander palet dan de front, en worden daarom bij het kopiëren omgezet.
   - Totaal 137 ruggen: 135 in `rug_af/` plus Grimer en Muk.
 - Vastgelegd zodat dit niet meer gemist wordt: `OVERDRACHT.md` (werkwijze + controle), les in `docs/lessen/GRAPHICS.md`, Stand van zaken in CLAUDE.md.
+
+### [v.0.0.1520] - Hornlet-lijn: technische velden en voorstellen
+- Technische velden Hornlet, Impalar en Kudoro (naar de Tinkatink-lijn): catch rate 190/90/45, EXP 59/133/253, Medium Slow, 20 cycli. In de ROM en de battle sim.
+- Voorstellen categorie, abilities, stats, evolutie, egg group, maten en signature-idee in `POKEMON.md` → Hornlet-lijn (open; lore volgt van Jordi).

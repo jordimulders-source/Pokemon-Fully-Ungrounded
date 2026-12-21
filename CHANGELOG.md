@@ -6744,3 +6744,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Wagogogon: het oude beeld is goed (Jordi), nu met omlijning op de punt; af in de werkbank.
 - Hexpress: onderkant geknipt, knipvariant 2 (Jordi: "hexpress knipvariant no 2"), zodat hij niet boven het tekstvak zweeft.
 - Vel: `rug_af/gevecht/22dec/vel2_rand.png`.
+
+### [v.0.0.1502] - Ruggen: Ledinaut, Mamallpa, Regicosmo; prompts Mainglass en Orbiwatch
+- Ledinaut (twee vleugels) en Mamallpa: nieuwe Gemini-ruggen omgezet (af in de werkbank), in de ROM en de battle sim.
+- Regicosmo: nieuw Gemini-beeld; de bol in het midden was niet rond en is vervangen door de ronde bol uit de front, zonder ogen (Jordi: "Kan je dat niet fixen met wat handig copy paste werk?"). Grootte: zoom 0,93, binnen de Gen 3-marge voor een laatste vorm (0,90–1,14), maar aan de kleine kant (Regiaqua 1,09, Kunturay 1,02).
+- Stellet: een poging om de staart uit de front over te nemen staat op het vel. Die oogt blokkerig, omdat de staart uit de front 1,5× vergroot moest worden. Nog niet in de ROM.
+- Nieuwe rugprompts (oude bewaard):
+  - Mainglass: zandloper links en kolf rechts in beeld, zoals in de front; van elk zit de onderste helft in de schouder.
+  - Orbiwatch: de antennes wijzen naar de speler (naar ons toe, omhoog en naar links), niet weg naar rechtsboven.
+- Vel: `rug_af/gevecht/22dec/vel3.png`.

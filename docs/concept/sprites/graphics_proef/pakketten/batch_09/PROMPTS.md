@@ -67,6 +67,26 @@ Body plan (keep it): a muscular golden sand djinn with a brain-shaped head with 
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
+GLASS ON THE SHOULDERS (it went wrong before, read carefully): there are exactly two glass objects at the top, they are different from each other, and neither of them floats: each one is stuck deep in a shoulder: the lower half of each glass object is buried inside the sand of the shoulder, so it grows out of the body and is part of it.
+1. In one shoulder: a small HOURGLASS standing upright, a little tilted outward: a small upper bulb, a narrow waist and a bigger lower bulb, pale blue glass with a dark outline; its lower bulb is buried inside the shoulder.
+2. In the other shoulder: a chemist's glass FLASK (a conical lab flask, like an Erlenmeyer flask) lying tilted: the narrow neck points up and outward, the wide flat bottom points sideways, and the lower part of the flask is filled with golden sand. Its lower half, with the sand, is buried inside the shoulder.
+Keep them on the same side of the image as in my image: the HOURGLASS in the shoulder on the LEFT of the image and the FLASK in the shoulder on the RIGHT of the image. Same size as in my image: both are small, no bigger than a quarter of the head.
+
+AVOID: glass floating in the air next to the head; two hourglasses; two flasks; glass pieces with a different shape than described; anything cut off by the left, right or top edge of the image; a small creature with lots of empty space around it; legs; a turban, hair or a beard; a lamp; a smooth round head without brain folds; a smile.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+### Rug (oud: Jordi 21 dec, glas verkeerd om en niet in het lichaam)
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body.
+
+Body plan (keep it): a muscular golden sand djinn with a brain-shaped head with folds and a small curl of sand on top, broad shoulders, strong arms holding a small pale blue glass shard in front of its chest, two pale blue glass objects stuck in its shoulders (see GLASS ON THE SHOULDERS), and its body tapering down into a broken pale blue hourglass at the bottom instead of legs; we see the golden back, the brain-shaped back of the head, the broad shoulders with the two glass objects stuck in them, and the tapering broken hourglass; the head is turned in profile over its shoulder at the right side so one eye and the angry brow are visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
 GLASS ON THE SHOULDERS (it went wrong before, read carefully): there are exactly two glass objects at the top, they are different from each other, and neither of them floats: each one is stuck in a shoulder, with its lower end sunk into the sand.
 1. In one shoulder: a small HOURGLASS standing upright, a little tilted outward: a small upper bulb, a narrow waist and a bigger lower bulb, pale blue glass with a dark outline; its lower bulb is sunk into the top of the shoulder.
 2. In the other shoulder: a chemist's glass FLASK (a conical lab flask, like an Erlenmeyer flask) lying tilted: the narrow neck points up and outward, the wide flat bottom points sideways, and the lower part of the flask is filled with golden sand. Its lower side is sunk into the top of the shoulder.

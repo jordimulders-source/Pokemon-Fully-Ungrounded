@@ -252,6 +252,19 @@ This is my Pokémon battle sprite: a satellite creature with a white capsule bod
 
 TURN IT HALFWAY AROUND (180 degrees), so we look at the BACK of its head. This is a Pokémon Emerald back sprite.
 
+After turning, we see only the back of its head: the flatter rear end of the white capsule, a plain white-lavender plate with thin purple seam lines, facing the viewer at the lower left. The capsule now points away from the viewer toward the upper right. Both solar panels are the same as in my image. The antennas point toward the player, the viewer: they lean back toward us, up and to the left, NOT away toward the upper right.
+
+Do NOT just copy my image: it must be turned around.
+
+Big in the frame, nothing cut off at the left, right or top. Same colors and pixel style. Plain white background.
+```
+
+### Rug (oud: Jordi 21 dec, achterkant plat maar antennes de verkeerde kant op)
+```
+This is my Pokémon battle sprite: a satellite creature with a white capsule body, antennas and two solar panels.
+
+TURN IT HALFWAY AROUND (180 degrees), so we look at the BACK of its head. This is a Pokémon Emerald back sprite.
+
 After turning, we see only the back of its head: the flatter rear end of the white capsule, a plain white-lavender plate with thin purple seam lines, facing the viewer at the lower left. The capsule now points away from the viewer toward the upper right. The antennas and both solar panels are the same as in my image.
 
 Do NOT just copy my image: it must be turned around.

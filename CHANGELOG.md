@@ -6532,6 +6532,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1455] - Clionice: categorie Broken Globe
 - Jordi: "Broken Globe". In de ROM en de battle sim. Ability Cryomet: richting perpetual motion ("niks hem tegenhoudt"), voorstellen open.
 
-### [v.0.0.1456] - Gumfish-lijn: categorie, Pokédex, abilities, stats Blobble
+### [v.0.0.1456] - Scrapstack-lijn: lore, evolutie Scrapstack, voorstellen
+- Lore van Scrapstack, Wagogogon en Hexpress (Jordi, letterlijk) in `POKEMON.md` → Scrapstack-lijn.
+- In de ROM en de battle sim: Scrapstack evolueert vanaf lv 15 in Wagogogon met een Ghost-type in het team (Jordi). Technische velden naar de Honedge-lijn: catch rate 180/90/45, EXP 65/157/250, Medium Fast, 20 cycli.
+- Voorstellen (categorie, Pokédex, abilities, stats, egg group, geslacht, maten) in `POKEMON.md`; evolutie Wagogogon → Hexpress (aantal stat-verhogingen) nog open.
+
+### [v.0.0.1457] - Gumfish-lijn: categorie, Pokédex, abilities, stats Blobble
 - Jordi: "Gummy en Grumpy" · "B en B" · "Allebei Unaware en Blobble Oblivious, Gumfish Limber. Stats A."
 - In de ROM en de battle sim: categorie Gummy / Grumpy, Pokédex B voor beide, Gumfish Limber / Unaware, Blobble Oblivious / Unaware, Blobble 120/70/100/60/100/30 (EV HP 2).

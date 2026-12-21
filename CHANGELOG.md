@@ -7185,3 +7185,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe move Double Barrel (Steel, special, 2x 60, 100%, 10 PP) met eigen animatie r1 (`docs/concept/moves/double_barrel/r1/`): elk schot uit een ander tentakelkanon, het tweede zwaarder.
 - Tests in `test/battle/grounded/fu_krassault.c`. `movegif.py` kan nu langer doornemen (`--na N`) voor moves die vaker raken.
 - Voorstel Pokedex, learnset en TM's in `POKEMON.md` -> Octillery-evolutie (open).
+
+### [v.0.0.1579] - Missingraph.-lijn helemaal compleet: learnsets, TM's en egg moves
+- Jordi: "Moves akkoord". Learnsets, TM's en egg moves van Missingraph., Errorlog en Malhydra in de ROM en de battle sim (lijst in `POKEMON.md` → Missingraph.-lijn). Malhydra leert Glitch City bij de evolutie, Errorlog Signal Beam.
+- Geen `// VOORLOPIG` meer in de lijn.

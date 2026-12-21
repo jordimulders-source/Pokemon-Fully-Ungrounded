@@ -84,7 +84,7 @@ Krassault (Octillery)	krassault	1	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 
 Shuppetto (Banette)	shuppetto	2	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 56)	6
 Skinguin (Delibird)	skinguin	0	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 56)	0
 Dundragoon (Dunsparce)	dundragoon	2	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 48)	4
-Alphyena (Mightyena)	alphyena	1	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(56, 48)	0
+Alphyena (Mightyena)	alphyena	1	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 64)	0
 Bibuilder (Bibarel)	bibuilder	0	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 64)	0
 Sunova (Sunflora)	sunova	4	MON_COORDS_SIZE(56, 64)	0	MON_COORDS_SIZE(64, 64)	0
 Krickestro (Kricketune)	krickestro	0	MON_COORDS_SIZE(56, 64)	0	MON_COORDS_SIZE(64, 64)	0

@@ -179,23 +179,6 @@ Body plan (keep it): a hunched grey hyena with dark spots all over, a thick dark
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
-NOSE AND TAIL (it went wrong before): the tip of the nose and the end of the tail are both completely inside the image, with white space between them and the edge of the image.
-
-AVOID: the nose touching or cut off by the right edge; the tail touching or cut off by the left edge; anything cut off by the left, right or top edge of the image; a small creature with lots of empty space around it; a wolf with pointed ears; stripes instead of spots; a bushy grey tail; a closed mouth.
-
-Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
-```
-
-### Rug (oud: Jordi 21 dec, neus)
-```
-This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
-
-Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body.
-
-Body plan (keep it): a hunched grey hyena with dark spots all over, a thick dark navy-black mane running from the head along the neck and back, dark lower legs, rounded ears and a dark tail; we see its spotted grey back, the dark mane along the back, the rump and the tail; the head is turned in profile over its shoulder at the right side so one rounded ear, one orange-red eye and the open snarling jaws are visible.
-
-Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
-
 AVOID: anything cut off by the left, right or top edge of the image; a small creature with lots of empty space around it; a wolf with pointed ears; stripes instead of spots; a bushy grey tail; a closed mouth.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.

@@ -252,6 +252,25 @@ This is a Pokémon battle sprite of my creature, seen from the front. Draw its b
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body.
 
+BODY SHAPE (the most important part, it went wrong every time): the body is NOT a ball, NOT an egg and NOT standing upright. It is a short CYLINDER lying on its side, like a tin can lying down: about one and a half times as long as it is tall, with two FLAT round ends. In my image one flat end is the big teal eye inside purple rings, at the lower left, and the long side of the cylinder runs from there to the upper right.
+
+TURNED AROUND (it went wrong every time): turn the whole satellite around, so the eye end points away from the viewer toward the upper right and is not visible. The OTHER flat end of the cylinder, a plain white-lilac round flat disc with a thin purple rim, now faces the viewer at the lower left, and the long side of the cylinder runs from it toward the upper right. Do not draw my image with the eye removed, and do not draw it mirrored: it is the same satellite seen from the opposite side.
+
+Body plan (keep it): the white-lilac cylinder with thin purple panel lines, one small purple knob on its side, two thin antennas with small round purple bulbs attached LOWER on the side of the cylinder, not on top of its highest point, leaning up, and two large flat dark purple solar panels with a light grid pattern, one at each end of the cylinder, tilted like in my image; the big panel is at the near end, on the LEFT, the smaller panel at the far end, on the right.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a ball, sphere or egg-shaped body; a body that stands upright or is taller than it is long; a round dome facing the viewer instead of a flat disc; a low rounded end near the viewer with the high part far away; antennas sticking out of the top of the capsule; anything cut off by the left or right edge of the image; a small creature with lots of empty space around it; the same view as my image with the eye painted out; the big solar panel at the right; an eye or a face on the back; only one solar panel; arms or legs; a rocket engine.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+### Rug (oud: Jordi 21 dec, hoofdvorm en richting)
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body.
+
 Body plan (keep it): a white-lilac capsule body with one large teal eye inside purple rings on the front, two thin antennas with small bulbs on top, and two large flat dark purple solar panels with a grid pattern, one on each side; TURN THE WHOLE SATELLITE AROUND, do not just remove the eye: the eye side of the capsule now points away from the viewer, to the upper right, and we look at the rounded rear end of the capsule, which faces the viewer; because it is turned around, the big near solar panel is now at the LEFT and the smaller far panel at the right, and the antennas lean toward the upper right; we see the plain white-lilac rear end of the capsule, the two antennas and both solar panels from behind; no eye is visible from behind.
 
 CAPSULE SHAPE (the most important part, it went wrong before): the capsule is not equally high everywhere. Its HIGH, tall part is the rear end, and the rear end is on OUR side: closest to the viewer, at the lower left of the capsule, is the tallest part of the capsule. From there the capsule gets LOWER toward the far end at the upper right, where the eye side points away from us. So the near end is high and the far end is low, never the other way around.

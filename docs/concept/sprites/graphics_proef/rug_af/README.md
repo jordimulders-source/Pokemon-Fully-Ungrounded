@@ -37,3 +37,4 @@ Eén map met alle goedgekeurde ruggen: `<stam>.png` (bestandsstam = front in NAM
 - **21 dec:** Cholucha met het oog uit de front goedgekeurd (Jordi: "Cholucha goed").
 - **21 dec (2):** Pitaling, Pyrowyrm nieuw; Blasphlamous nieuw met de staartvlam met de hand op de krul (HAND). Vel: `gevecht/21dec/vel2.png`.
 - **21 dec (3):** Kudoro nieuw. Proefvel `gevecht/21dec/vel3.png` (Hexpress, Moonkey, Stellet, Wagogogon met knipvarianten). Nieuwe prompts: Hexpress, Alphyena, Mainglass, Supernyx.
+- **21 dec (4):** Blasphlamous: staarteind gespiegeld uit de front (HAND, af). Alphyena nieuw (af). Nieuwe prompts Orbiwatch (cilinder, omgedraaid; let op: `SPIEGEL` bevat orbiwatch nog voor het oude beeld, bij een nieuw beeld eerst kijken of spiegelen nog nodig is), Stellet, Wagogogon.

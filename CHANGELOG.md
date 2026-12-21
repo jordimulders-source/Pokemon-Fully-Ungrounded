@@ -6370,3 +6370,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1412] - Zapacha: geen signature move
 - Jordi: "Prima, geen eigen move voor nu". Genoteerd in `POKEMON.md`.
+
+### [v.0.0.1413] - Hummlet-lijn: lore Hummlet
+- Lore van Hummlet (Jordi, letterlijk) en de inspiratie van Soulibri samengevat in `POKEMON.md` → Hummlet-lijn. Vleugelslag voorgesteld: 200 keer per seconde.

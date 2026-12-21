@@ -261,7 +261,11 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Voorstellen ronde 2 (Claude, 21 dec; keuze open):** abilities A Hummlet Early Bird / Infiltrator → Soulibri Soul-Heart / Infiltrator; B Hummlet Cute Charm / Frisk → Soulibri Soul-Heart / Cursed Body. Stats Soulibri A 70/45/60/125/80/130 (510), B 70/40/65/115/85/145 (520; lagere Sp. Atk tegen Soul-Heart-sneeuwbal).
 - **Abilities (Jordi, 21 dec: "Abilities A"):** Hummlet Early Bird / Infiltrator → Soulibri Soul-Heart / Infiltrator. In de ROM.
 - **Soul-Heart-berekening (Claude, 21 dec; lv 50, 31 IV, 0 EV, doel 80 HP / 80 SpD, hoogste rol):** Shadow Ball Soulibri A +0 44–51 %, +1 64–75 %, +2 86–101 %; B +0 40–47 %, +1 60–71 %, +2 80–94 %; Gengar (130 SpA, geen snowball) +0 44–52 %; Hurricane A +1 88–104 %. Op +0 dus een 2HKO zoals Gengar; pas na twee flauwvallers slaat hij alles in één klap. Binnenkomend: SE STAB Rock Slide (100 Atk) 90–106 % (A), neutrale STAB-special 39–46 %. Risico zit vooral in de snelheid (145 bij B: niets haalt hem in), niet in de Sp. Atk.
-- **Open:** stats Soulibri, learnset, TM's, egg moves.
+- **Stats Soulibri (Jordi, 21 dec: "Speed 120"):** 70/45/60/125/80/120 (HP/Atk/Def/SpA/SpD/Spe, 500). In de ROM.
+- **Learnset, concept ronde 1 (Claude, 21 dec, nog niet goedgekeurd; evolutie lv 26 's nachts).** Opbouw vanuit de lore: zingen (Sing, Disarming Voice, Round, Perish Song), vleugels (Double Team, Agility, Air-moves), nectar overdag (Draining Kiss, Giga Drain), juice uit spirits 's avonds (Spite: zuigt PP weg), contract met de doden (Destiny Bond). Elke Hummlet-move zit bij Soulibri op hetzelfde level tot 25; nieuw bij Soulibri = *schuin*. Geen Nasty Plot (Soul-Heart); Calm Mind laat en ter keuze.
+  - Hummlet (15): 1 Gust · 1 Growl · 4 Disarming Voice · 7 Sing · 10 Double Team · 13 Air Cutter · 16 Draining Kiss · 19 Round · 22 Agility · 25 Ominous Wind · 28 Air Slash · 31 Tailwind · 34 Roost · 37 Feather Dance · 40 Hurricane.
+  - Soulibri: *0 Hex* · 1 Gust · 1 Growl · 4 Disarming Voice · 7 Sing · 10 Double Team · 13 Air Cutter · 16 Draining Kiss · 19 Round · 22 Agility · 25 Ominous Wind · 28 Air Slash · *30 Spite* · 32 Tailwind · 34 Roost · *36 Shadow Ball* · *38 Giga Drain* · *40 Destiny Bond* · *43 Perish Song* · *46 Calm Mind* · 50 Hurricane.
+- **Open:** learnset (goedkeuren), TM's, egg moves.
 
 ### Bootoo (great potoo, Ghost/Normal, single stage)
 - **Al besloten (5 nov):** zie "Great potoo" hierboven en `sprites/potoo/SPEC.md` (één stage, Ghost/Normal, bek open als hoofdsprite, Guaraní-legende van Ñeambiú).

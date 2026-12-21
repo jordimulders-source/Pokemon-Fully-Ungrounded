@@ -6432,5 +6432,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1429] - Tillegs-lijn compleet
 - Jordi: "Akkoord" (extra Bug-moves Fury Cutter, Pollen Puff, Skitter Smack, Steamroller; TM's; egg moves). Learnsets, TM-compat en egg moves van Tillegs en Harvestilt in de ROM en de battle sim; geen `// VOORLOPIG` meer. Lijsten in `POKEMON.md` → Tillegs-lijn.
-### [v.0.0.1430] - Picapau-lijn: categorie, Pokédex, Picaraio-abilities, evolutie
+
+### [v.0.0.1430] - Soulibri: stats; learnset-concept
+- Jordi: "Speed 120". Soulibri 70/45/60/125/80/120 (HP/Atk/Def/SpA/SpD/Spe, 500) in de ROM en de battle sim.
+- Learnset Hummlet/Soulibri concept ronde 1 in `POKEMON.md` → Hummlet-lijn (nog niet in de ROM).
+### [v.0.0.1431] - Picapau-lijn: categorie, Pokédex, Picaraio-abilities, evolutie
 - Jordi: "Storm Chaser, Drizzle en Lightning Rod, Thunder Stone, Flying/Field, woodpecker, pokedex entries allebei B". In de ROM en de battle sim: categorie Woodpecker / Storm Chaser, Pokédex B voor beide, Picaraio Drizzle / Lightning Rod, Picapau → Picaraio met een Thunder Stone, egg group Flying/Field, Picapau 0,4 m (zoals Pikachu). Weer-uitleg (opwaartse luchtstroom → regen en bliksem) in `POKEMON.md`.

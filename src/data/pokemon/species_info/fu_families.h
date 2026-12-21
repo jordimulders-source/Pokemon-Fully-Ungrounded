@@ -1172,18 +1172,19 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .eggCycles = 10,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FLYING, EGG_GROUP_FIELD),
         .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
         .bodyColor = BODY_COLOR_YELLOW,
         .speciesName = _("Picapau"),
         .cryId = CRY_PICAPAU,
         .natDexNum = NATIONAL_DEX_PICAPAU,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
+        .categoryName = _("Woodpecker"),
+        .height = 4,
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "There are stories of Picapau that\n"
+            "have bred with Pikachu. It has no idea\n"
+            "how much it resembles one."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -1209,6 +1210,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_S)
         FOOTPRINT(Picapau)
+        .evolutions = EVOLUTION({EVO_ITEM, ITEM_THUNDER_STONE, SPECIES_PICARAIO}),
         .levelUpLearnset = sPicapauLevelUpLearnset,
         .teachableLearnset = sPicapauTeachableLearnset,
         .eggMoveLearnset = sPicapauEggMoveLearnset,
@@ -1230,18 +1232,20 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .eggCycles = 10,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FLYING, EGG_GROUP_FIELD),
+        .abilities = { ABILITY_DRIZZLE, ABILITY_LIGHTNING_ROD, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Picaraio"),
         .cryId = CRY_PICARAIO,
         .natDexNum = NATIONAL_DEX_PICARAIO,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Storm Chaser"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Electricity leaves its body on its own,\n"
+            "but never as a large shock. In a\n"
+            "thunderstorm, it tries to be struck\n"
+            "by lightning as often as it can."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,

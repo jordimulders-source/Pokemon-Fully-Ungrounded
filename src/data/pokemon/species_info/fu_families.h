@@ -1815,35 +1815,35 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_GUMFISH] = // "Gumfish"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 60,
+        .baseAttack    = 50,
+        .baseDefense   = 65,
+        .baseSpeed     = 45,
+        .baseSpAttack  = 40,
+        .baseSpDefense = 50,
         .types = MON_TYPES(TYPE_WATER),
         .catchRate = 190,
         .expYield = 58,
-        .evYield_HP = 1, // VOORLOPIG
+        .evYield_Defense = 1,
         .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_1, EGG_GROUP_WATER_2),
         .abilities = { ABILITY_LIMBER, ABILITY_UNAWARE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_RED,
         .speciesName = _("Gumfish"),
         .cryId = CRY_GUMFISH,
         .natDexNum = NATIONAL_DEX_GUMFISH,
         .categoryName = _("Gummy"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 3,
+        .weight = 25,
         .description = COMPOUND_STRING(
             "Its body is so flexible that a single\n"
             "bounce can send it flying dozens of\n"
             "meters. It easily absorbs blows."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonScale = 399,
+        .pokemonOffset = -1,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Gumfish,
@@ -1867,6 +1867,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(Gumfish)
+        .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_BLOBBLE}),
         .levelUpLearnset = sGumfishLevelUpLearnset,
         .teachableLearnset = sGumfishTeachableLearnset,
         .eggMoveLearnset = sGumfishEggMoveLearnset,
@@ -1888,21 +1889,21 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_1, EGG_GROUP_WATER_2),
         .abilities = { ABILITY_OBLIVIOUS, ABILITY_UNAWARE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Blobble"),
         .cryId = CRY_BLOBBLE,
         .natDexNum = NATIONAL_DEX_BLOBBLE,
         .categoryName = _("Grumpy"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 12,
+        .weight = 900,
         .description = COMPOUND_STRING(
             "It is always grumpy, and nothing ever\n"
             "cheers it up. Its droppings are all\n"
             "kinds of dessert delicacies."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonScale = 269,
+        .pokemonOffset = 6,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Blobble,
@@ -2007,12 +2008,12 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_SPEED_BOOST, ABILITY_ROCK_HEAD, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GREEN,
         .speciesName = _("Wagogogon"),
         .cryId = CRY_WAGOGOGON,
         .natDexNum = NATIONAL_DEX_WAGOGOGON,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Joyride"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
         .description = COMPOUND_STRING(// VOORLOPIG
@@ -2070,7 +2071,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .speciesName = _("Hexpress"),
         .cryId = CRY_HEXPRESS,
         .natDexNum = NATIONAL_DEX_HEXPRESS,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Ghost Train"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
         .description = COMPOUND_STRING(// VOORLOPIG

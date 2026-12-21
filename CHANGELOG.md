@@ -6544,7 +6544,29 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1458] - Lanymph: grotere learnset (voorstel)
 - Jordi: "Lanymph mag veel meer moves leren" en "En de prikkelige moves zijn purrpillar only". Voorstel ronde 2 in `POKEMON.md` → Pupoodle-lijn.
 
-### [v.0.0.1459] - Cryomet: Perpetual Motion en stats
+### [v.0.0.1459] - Lanymph: learnsetvoorstel ronde 3
+- Jordi: "Tri Attack is niet logisch. Nuzzle ook Purrpillar only. Geef Lanymph nog een late level cosmic move". Tri Attack eruit, Nuzzle alleen Purrpillar, Lanymph lv 59 Lunar Blessing (`POKEMON.md` → Pupoodle-lijn).
+
+### [v.0.0.1460] - Scrapstack-lijn: categorieën en abilities Wagogogon
+- Jordi: "Joyride, Ghost Train, Speed Boost en Rock Head". In de ROM en de battle sim: categorie Wagogogon Joyride, Hexpress Ghost Train; Wagogogon Speed Boost / Rock Head.
+- Voorstellen evolutie Wagogogon → Hexpress en signature move in `POKEMON.md` → Scrapstack-lijn.
+
+### [v.0.0.1461] - Gumfish-lijn: stats Gumfish, evolutie, egg groups, maten
+- Jordi: "Gumfish stats goed, lv 30, Water 1/Water 2, maten prima".
+- In de ROM en de battle sim: Gumfish 60/50/65/40/50/45 (EV Def 1), evolutie lv 30, Water 1/Water 2, 0,3 m / 2,5 kg en 1,2 m / 90,0 kg.
+
+### [v.0.0.1462] - Gumfish-lijn: voorstel learnset, TM's, egg moves
+- Voorstellen in `POKEMON.md` → Gumfish-lijn; nog niet in de ROM.
+
+### [v.0.0.1463] - Pupoodle-lijn compleet: learnsets, TM's, egg moves
+- Jordi: "Lunar Blessing goed, zet alles maar in de game, gamma burst nog echt late level".
+- Pupoodle: 1 Tackle · 1 String Shot · 1 Growl · 4 Baby-Doll Eyes · 7 Bug Bite · 10 Helping Hand · 13 Echoed Voice · 16 Play Nice. Egg moves: Covet, Tickle, Howl, Rage Powder, Sticky Web.
+- Purrpillar: 0 Nuzzle · Pupoodle-moves · 18 Fairy Wind · 21 Struggle Bug · 24 Draining Kiss · 27 Pin Missile · 30 Charm · 33 Cotton Guard · 36 Spiky Shield · 39 Bug Buzz.
+- Lanymph: 0 Misty Terrain · 1 Safeguard, Lucky Chant, Wish, Gust, Confusion, Sleep Powder, Stun Spore, Aromatic Mist · Purrpillar-moves zonder Nuzzle, Pin Missile, Spiky Shield · 20 Psybeam · 23 Silver Wind · 26 Aromatherapy · 27 Hypnosis · 29 Extrasensory · 32 Moonlight · 35 Strange Steam · 36 Dazzling Gleam · 40 Air Slash · 44 Wonder Room · 46 Moonblast · 48 Magic Room · 50 Quiver Dance · 53 Hurricane · 56 Healing Wish · 59 Lunar Blessing · 64 Gamma Burst.
+- TM's: hele lijn Toxic, Hidden Power, Sunny Day, Rain Dance, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Dig; vanaf Purrpillar Play Rough, Dazzling Gleam, Thunder Wave, Light Screen, Reflect, Bug Buzz, Pollen Haze, Baton Pass; Lanymph ook Calm Mind, Psychic, Stored Power, Energy Ball, Giga Drain, Shadow Ball, Hyper Beam, Solar Beam, Tailwind, Updraft, Roost, Weather Ball, Trick Room, U-turn, Fly, Flash.
+- Lijn helemaal compleet (geen `// VOORLOPIG`); evolutie Purrpillar → Lanymph (level-up op de tepuis) wacht op het tepui-gebied.
+
+### [v.0.0.1464] - Cryomet: Perpetual Motion en stats
 - Jordi: "Perpetual Motion met effect 1, stats C, alleen fysiek en special power omgewisseld".
 - Nieuwe ability **Perpetual Motion** (`ABILITY_PERPETUAL_MOTION` = 331, "Nothing can stop it."): Speed kan niet omlaag door tegenstanders (ook Sticky Web), paralyse halveert zijn Speed niet, flincht niet (zoals Inner Focus), kan niet vastgezet worden (Mean Look, Shadow Tag, Arena Trap, binding; ook vluchten uit wilde gevechten) en hazards doen niets.
 - Cryomet: Perpetual Motion (tweede slot leeg, vraag open), stats 100/90/90/55/130/70 (535).

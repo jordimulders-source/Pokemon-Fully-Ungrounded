@@ -4094,17 +4094,18 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL, EGG_GROUP_HUMAN_LIKE),
-        .abilities = { ABILITY_STORM_DRAIN, ABILITY_NONE, ABILITY_NONE },
+        .abilities = { ABILITY_STORM_DRAIN, ABILITY_THICK_FAT, ABILITY_NONE },
         .bodyColor = BODY_COLOR_WHITE,
         .speciesName = _("Sloshie"),
         .cryId = CRY_SLOSHIE,
         .natDexNum = NATIONAL_DEX_SLOSHIE,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Snowman"),
         .height = 6,
         .weight = 150,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "A welcome guest in towns. It does not\n"
+            "mind at all when children push carrots\n"
+            "into its head."),
         .pokemonScale = 422,
         .pokemonOffset = 12,
         .trainerScale = 256,
@@ -4153,17 +4154,18 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL, EGG_GROUP_HUMAN_LIKE),
-        .abilities = { ABILITY_STORM_DRAIN, ABILITY_NONE, ABILITY_NONE },
+        .abilities = { ABILITY_STORM_DRAIN, ABILITY_THICK_FAT, ABILITY_NONE },
         .bodyColor = BODY_COLOR_WHITE,
         .speciesName = _("Saunowman"),
         .cryId = CRY_SAUNOWMAN,
         .natDexNum = NATIONAL_DEX_SAUNOWMAN,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Sauna"),
         .height = 12,
         .weight = 600,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It loves saunas and gets completely\n"
+            "relaxed in them. Away from the heat,\n"
+            "its brain grows too cold to function."),
         .pokemonScale = 282,
         .pokemonOffset = 4,
         .trainerScale = 256,
@@ -4212,17 +4214,18 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL, EGG_GROUP_HUMAN_LIKE),
-        .abilities = { ABILITY_STORM_DRAIN, ABILITY_NONE, ABILITY_NONE },
+        .abilities = { ABILITY_STORM_DRAIN, ABILITY_THICK_FAT, ABILITY_NONE },
         .bodyColor = BODY_COLOR_WHITE,
         .speciesName = _("Yetitowel"),
         .cryId = CRY_YETITOWEL,
         .natDexNum = NATIONAL_DEX_YETITOWEL,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Sauna Yeti"),
         .height = 24,
         .weight = 2200,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It dislikes fighting and would rather\n"
+            "talk foes into sitting down to relax.\n"
+            "If need be, it is tremendously strong."),
         .pokemonScale = 256,
         .pokemonOffset = 3,
         .trainerScale = 369,

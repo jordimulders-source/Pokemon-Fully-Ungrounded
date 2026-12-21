@@ -2423,6 +2423,12 @@ extern const u32 gBattleAnimSpriteGfx_FuMoonChunk[]; // FU
 extern const u16 gBattleAnimSpritePal_FuMoonChunk[];
 extern const u32 gBattleAnimSpriteGfx_FuHeatShield[]; // FU
 extern const u16 gBattleAnimSpritePal_FuHeatShield[];
+extern const u32 gBattleAnimSpriteGfx_FuTrailGrass[]; // FU: Hiking Trail
+extern const u16 gBattleAnimSpritePal_FuTrailGrass[];
+extern const u32 gBattleAnimSpriteGfx_FuTrailIce[]; // FU: Hiking Trail
+extern const u16 gBattleAnimSpritePal_FuTrailIce[];
+extern const u32 gBattleAnimSpriteGfx_FuTrailRock[]; // FU: Hiking Trail
+extern const u16 gBattleAnimSpritePal_FuTrailRock[];
 extern const u32 gBattleAnimSpriteGfx_GreenSpike[];
 extern const u32 gBattleAnimSpriteGfx_Pokeblock[];
 extern const u32 gBattleAnimSpriteGfx_WhiteFeather[];

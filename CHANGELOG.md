@@ -7085,6 +7085,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1559] - Calamity: animatie r2 (korter)
 - Jordi: "ja is iets aan de lange kant". Calamity-animatie van 5,8 naar 2,9 s: drie vuurballen in plaats van rondcirkelende dwaallichten, twee golven paarse helvlammen, snellere fades en flitsen. GIF in `docs/concept/moves/calamity/r2/`.
 
+### [v.0.0.1560] - Eigen soorten krijgen precies hun goedgekeurde TM-lijst
+- Jordi: "harvestilt moet pollen haze behouden, voor de rest allemaal akkoord".
+- Automatisch toegevoegde TM's weg: Disco Inferno (13 soorten), Updraft (8), Lager Lagoon en Vintage Spill (Gumfish, Blobble, Sipmate, Rowmate), Dim Mak (Palpaca, Llamauler, Cholucha), Rolling Thunder (Hornlet, Impalar, Kudoro), Pollen Haze (Tillegs, Pupoodle, Flytron).
+- Gebleven en in de lijst gezet: Pollen Haze (Harvestilt, Gnometrotter Grass), Rolling Thunder (Cholucha), Cold Shoulder (Gnometrotter Ice). Return blijft via de algemene lijst.
+- `make_teachables.py`: soorten met een `tm`-lijst in `fu_data.json` slaan de automatische regels voortaan over. In de game en de battle sim.
+
 ### [v.0.0.1560] - Grainglass-lijn compleet + signature move Time Stop
 - Jordi: "mainglass traag, A ok als abilities, time stop ok, bouw een animatie, 25 en 45 ok".
 - Nieuwe move Time Stop (Psychic, special, 40, 100%, 10 PP, prioriteit +3; alleen de eerste beurt, het doelwit verliest zijn beurt) in de game en de battle sim; test in `test/battle/grounded/fu_time_stop.c`.
@@ -7093,7 +7099,40 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Learnsets van de hele lijn in de ROM (Jordi: "brainglass en mainglass moeten meer moves, die passen bij hun lore", daarna "Learnsets goed"): Grainglass 12, Brainglass 27, Mainglass 39 moves; Time Stop op lv 12, Psyshock en Wish bij de evolutie. Lijst en redenen: `POKEMON.md` → Grainglass-lijn.
 - Jordi, 21 dec: "animatie goed, rest ook akkoord, maak de lijn compleet". Animatie r1 goedgekeurd; ook in de ROM en de battle sim: categorieën Timekeeper / Brainstorm / Djinn, Pokédex, stats Grainglass 45/30/65/65/55/35 en Brainglass 60/40/60/100/75/45, egg groups Amorphous/Mineral, 50% vrouwelijk, 0,4 m / 6,0 kg, 1,0 m / 18,0 kg en 2,2 m / 120,0 kg, TM's en egg moves. Geen `// VOORLOPIG` meer.
 
-### [v.0.0.1561] - Capykart: Full Throttle, alleen aanvallen
+### [v.0.0.1561] - Sauna Session: eigen animatie (r1); Sloshie-lijn categorie, Pokédex en Thick Fat
+- Jordi: "Maak de animatie" · "categorie A ja, pokedex akkoord, thick fat ook".
+- Animatie Sauna Session r1: stapel stenen valt neer en gaat gloeien, houten lepel giet water op, stoom vult het hele veld, iedereen kleurt warm; battlers blijven op hun plek (`src/battle_anim_fu_sauna_session.c`, GIF's in `docs/concept/moves/sauna_session/r1/`).
+- Sloshie-lijn: Snowman / Sauna / Sauna Yeti, Pokédex-teksten, tweede ability Thick Fat voor de hele lijn. Learnset, TM's en egg moves volgen.
+
+### [v.0.0.1562] - Hiking Trail: eigen animatie met een pad en een landschap per vorm (r3)
+- Jordi: "de animaties vind ik niet goed, passen niet echt bij hiking trail, moetn eigenlijk een soort pad vormen en de achtergrond moet veranderen".
+- De achtergrond verandert in een canyon (Rock), ijsgrot (Ice) of groene heuvels (Grass); een pad (stapstenen, ijsschotsen, zandgrond met gras) groeit naar het doelwit, schoenafdrukken lopen eroverheen, klap met brokken of bladeren.
+- `data/battle_anim_scripts_fu_k.s`, `src/battle_anim_fu_k.c`, padstukken uit `tools/grounded/maptools/fu_trail_art.py`; GIF's in `docs/concept/moves/hiking_trail/r3/`.
+
+### [v.0.0.1563] - Pitaling-lijn: learnset-voorstel ronde 2
+- Jordi: "leap en rex iets meer moves". Voorstel ronde 2 voor Pitaleap en Pitarex in `POKEMON.md` → Pitaling-lijn (open).
+
+### [v.0.0.1564] - Sunova: technische velden en voorstellen
+- Catch rate 45, EXP 255, Medium Slow, egg group Grass, 50% en 20 cycli in de ROM en de battle sim.
+- Voorstellen ronde 1 (categorie, Pokédex, abilities, stats, evolutie, maten, signature move) in `POKEMON.md` → Sunova (open).
+
+### [v.0.0.1565] - Shuppetto: technische velden en voorstellen
+- Technische velden naar Banette in de ROM en de battle sim: catch rate 45, EXP 248, EV Attack 3, Fast, 25 cycli, vriendschap 35, Amorphous, 50% vrouwelijk.
+- Voorstellen ronde 1 (categorie, Pokédex, stats, abilities, evolutie, signature move, maten) in `POKEMON.md` → Shuppetto; wachten op Jordi.
+
+### [v.0.0.1566] - Guaraneye-lijn helemaal compleet: learnsets, TM's, egg moves, maten
+- Jordi: "Alles akkoord". Animatie Decoy Drop r1 goedgekeurd.
+- Guaraneye: 1 Astonish · 1 Leer · 4 Vine Whip · 8 Wrap · 12 Leech Seed · 16 Bullet Seed · 20 Scary Face · 24 Shadow Sneak · 28 Shadow Claw · 32 Seed Bomb · 36 Sucker Punch · 40 Synthesis · 44 Phantom Force.
+- Guarangle: 0 en 1 Decoy Drop · tot lv 32 gelijk aan Guaraneye · 35 Glare · 39 Sucker Punch · 43 Grav Apple · 47 Synthesis · 51 Phantom Force · 55 Strength Sap · 60 Power Whip.
+- Egg groups Grass/Amorphous, 50% vrouwelijk, 0,5 m / 3,0 kg en 1,9 m / 48,0 kg; TM's en egg moves in `POKEMON.md`. Geen `// VOORLOPIG` meer; game en battle sim bouwen.
+
+### [v.0.0.1567] - Hiking Trail goedgekeurd
+- Jordi: "Hiking Trail is goed" (90 power, bijeffecten per vorm, animatie r3). Gnome-lijn: alleen de evolutie Gnomad → Gnometrotter wacht nog op de gebieden.
+
+### [v.0.0.1568] - Glitch City: extra melding
+- Jordi: "nee houd glitch city wel, dat is grappig, maar doe er nog een melding bij". De kapotte achtergrond blijft staan zolang de move duurt; bij het aanzetten komt er na "Type matchups were turned upside down!" een tweede melding: "The battlefield is stuck in Glitch City!".
+
+### [v.0.0.1569] - Capykart: Full Throttle, alleen aanvallen
 - Jordi: "Full Throttle, ik bedoel met priority moves, priority attacks zoals quick attack, hij krijgt ook een signature move".
 - Rocket Start heet nu **Full Throttle** (`ABILITY_FULL_THROTTLE`); alleen aanvallen met prioriteit geven Attack +1, statusmoves zoals Protect niet meer. Test: `test/battle/grounded/fu_full_throttle.c`.
 - Voorstellen signature move in `POKEMON.md` → Capybarrel-lijn (open).

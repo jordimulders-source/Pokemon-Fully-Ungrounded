@@ -415,6 +415,8 @@
   "STELLET": {"catchRate": 45, "expYield": 60, "growthRate": "GROWTH_SLOW", "eggCycles": 40},
   "SUPERNYX": {"catchRate": 45, "expYield": 144, "growthRate": "GROWTH_SLOW", "eggCycles": 40},
   "SINGULORD": {"catchRate": 45, "expYield": 300, "growthRate": "GROWTH_SLOW", "eggCycles": 40},
+  "CAPYBARREL": {"catchRate": 255, "expYield": 55, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20},
+  "CAPYKART": {"catchRate": 90, "expYield": 161, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20},
   "GRAINGLASS": {"catchRate": 200, "expYield": 58, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20},
   "BRAINGLASS": {"catchRate": 100, "expYield": 130, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20},
   "MAINGLASS": {"catchRate": 50, "expYield": 245, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20}

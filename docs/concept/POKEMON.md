@@ -291,6 +291,10 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Feedback ronde 2 (Jordi, 21 dec, letterlijk):** "En mogelijk nog meer mer de ogen. Waar body slam weer niet past. Bite en bug bite ook niet"
 - **Voorstel ronde 3 (Claude, 21 dec; nog niet goedgekeurd):** Body Slam, Bite en Bug Bite eruit; erbij met de ogen: Foresight, Fake Tears (de tranen van Ñeambiú), Mean Look, Miracle Eye, Mind Reader, Eerie Spell (infinity in zijn blik). Vraag: Crunch is ook bijten; blijft die?
   - 1 Astonish · 1 Growl · 4 Leer · 6 Peck · 7 Night Shade · 10 Foresight · 12 Confuse Ray · 14 Fake Tears · 15 Mean Look · 17 Pluck · 18 Glare · 21 Ominous Wind · 23 Spite · 24 Air Cutter · 25 Hypnosis · 27 Shadow Sneak · 29 Aerial Ace · 30 Hex · 31 Miracle Eye · 32 Scary Face · 34 Mind Reader · 36 Disable · 37 Roost · 38 Crunch · 40 Hyper Voice · 42 Curse · 43 Air Slash · 44 Dream Eater · 45 Eerie Spell · 46 Shadow Ball · 48 Grudge · 50 Double-Edge · 52 Poltergeist · 53 Brave Bird · 55 Perish Song · 57 Hurricane · 58 Boomburst (37 moves).
+- **Jordi (21 dec, letterlijk):** "Crunch kan wwl vind ik" (Crunch blijft).
+- **Technische velden (Claude, 21 dec, naar Sableye/Spiritomb):** 50% vrouwelijk, catch rate 75, EXP 170, EV Atk 1 + SpA 1 (gemengd), Medium Fast, egg group Flying, 25 cycli, 0,6 m / 7,0 kg. In de ROM.
+- **Voorstel TM's (Claude, 21 dec; open, Ungrounded-TM-lijst):** Defog, Calm Mind, Toxic, Hidden Power, Sunny Day, Taunt, Hyper Beam, Light Screen, Protect, Rain Dance, U-turn, Return, Psychic, Shadow Ball, Double Team, Reflect, Brave Bird, Nasty Plot, Facade, Secret Power, Rest, Trick Room, Dark Pulse, Shadow Siphon, Weather Ball, Snarl, Roost, Thunder Wave, Will-O-Wisp, Tailwind, Hex, Substitute, Baton Pass, Knock Off, Jump Scare, Updraft; HM Flash (ogen). Geen Fly (vliegt weinig, geen Flying-type).
+- **Voorstel egg moves (Claude, 21 dec; open):** Destiny Bond (ongeluk voor wie hem verslaat), Pain Split, Feather Dance, Haze, Imprison.
 - **Open:** learnset, TM's, egg moves, technische velden.
 
 ### Chiselcub-lijn (steenjaguar; Rock → Rock)

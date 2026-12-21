@@ -7103,3 +7103,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Maak de animatie" · "categorie A ja, pokedex akkoord, thick fat ook".
 - Animatie Sauna Session r1: stapel stenen valt neer en gaat gloeien, houten lepel giet water op, stoom vult het hele veld, iedereen kleurt warm; battlers blijven op hun plek (`src/battle_anim_fu_sauna_session.c`, GIF's in `docs/concept/moves/sauna_session/r1/`).
 - Sloshie-lijn: Snowman / Sauna / Sauna Yeti, Pokédex-teksten, tweede ability Thick Fat voor de hele lijn. Learnset, TM's en egg moves volgen.
+
+### [v.0.0.1562] - Hiking Trail: eigen animatie met een pad en een landschap per vorm (r3)
+- Jordi: "de animaties vind ik niet goed, passen niet echt bij hiking trail, moetn eigenlijk een soort pad vormen en de achtergrond moet veranderen".
+- De achtergrond verandert in een canyon (Rock), ijsgrot (Ice) of groene heuvels (Grass); een pad (stapstenen, ijsschotsen, zandgrond met gras) groeit naar het doelwit, schoenafdrukken lopen eroverheen, klap met brokken of bladeren.
+- `data/battle_anim_scripts_fu_k.s`, `src/battle_anim_fu_k.c`, padstukken uit `tools/grounded/maptools/fu_trail_art.py`; GIF's in `docs/concept/moves/hiking_trail/r3/`.
+
+### [v.0.0.1563] - Pitaling-lijn: learnset-voorstel ronde 2
+- Jordi: "leap en rex iets meer moves". Voorstel ronde 2 voor Pitaleap en Pitarex in `POKEMON.md` → Pitaling-lijn (open).

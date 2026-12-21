@@ -6627,5 +6627,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Sipmate en Rowmate: catch rate 190/75, EXP 56/168, Medium Fast, 20 cycli (naar Petilil/Lilligant) in `fu_data.json` en de ROM.
 - Voorstellen (categorie, Pokédex, abilities, stats, evolutie, egg groups, maten) in `docs/concept/POKEMON.md` → Mate-lijn; wachten op Jordi.
 
-### [v.0.0.1478] - Impyre-lijn: technische velden
+### [v.0.0.1478] - Battletests eigen soorten
+- Battletests van de 29 complete soorten (Palpaca t/m Blobble): elk lv 50 tegen zichzelf, screenshot, video met cries en één beurt; GIF's van Jab, Showstopper, Share the Loot, Herbal Gift en Crown Flare. Alles werkt (geen vastlopers); Cholucha verloor zijn beurt-test, Lanymph zet Wonder Room.
+- Nieuwe tool `tools/grounded/maptools/sendoutvideo.py` (gevechtsvideo met geluid). Cries-README: cries zitten al in de ROM.
+
+### [v.0.0.1479] - Impyre-lijn: technische velden
 - In de ROM en de battle sim: Impyre/Blasphlamous catch rate 120/45, EXP 66/175, Slow, 20 cycli (naar Houndour/Houndoom). Sectie in `POKEMON.md` → Impyre-lijn; lore van Jordi volgt.

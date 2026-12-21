@@ -6517,3 +6517,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1452] - Gumfish-lijn: lore en voorstellen
 - Lore van Gumfish en Blobble (Jordi, letterlijk) in `POKEMON.md` → Gumfish-lijn. Technische velden in de ROM en de battle sim (catch rate 190/75, EXP 58/164, Medium Fast, 20 cycli, naar Barboach/Whiscash). Voorstellen voor categorie, Pokédex, abilities, stats, evolutie, egg group en maten wachten op Jordi.
+
+### [v.0.0.1453] - Clionice: categorie Broken Globe
+- Jordi: "Broken Globe". In de ROM en de battle sim. Ability Cryomet: richting perpetual motion ("niks hem tegenhoudt"), voorstellen open.

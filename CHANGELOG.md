@@ -7203,3 +7203,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1582] - Dundragoon compleet: learnset, TM's en Pokédex
 - Jordi: "akkoord, dundragoon is na al het dromen over kunnen vliegen met de kleine vleugels erin geslaagd om ook daadwerkleijk te kunnen vliegen, manifesteren werkt dus".
 - Learnset (Yawn bij de evolutie; Snore en Sleep Talk werken altijd met Comatose; tot lv 64 Giga Impact), 35 TM's/HM's en Pokédex-tekst in de ROM en de battle sim. Geen `// VOORLOPIG` meer.
+
+### [v.0.0.1583] - Dragon Rush-TM later uitdelen (documenten)
+- Jordi: "akkoord, we zorgen gewoon voor een latere distributie van dragon rush". Dunsparce mag TM95 leren; de TM komt later in de game (`TODO.md`).
+- Test voor de evolutie van Dunsparce: `test/battle/grounded/fu_dundragoon.c`.

@@ -6548,13 +6548,13 @@ static const u16 sBlobbleEggMoveLearnset[] = {
     MOVE_BELLY_DRUM,
     MOVE_UNAVAILABLE,
 };
-static const u16 sScrapstackEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sScrapstackEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sWagogogonEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sWagogogonEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sHexpressEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sHexpressEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sPitalingEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)

@@ -422,7 +422,10 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Hexpress: alles van Wagogogon op dezelfde levels, plus 0 Full Steam · 1 Smokescreen · 52 Head Charge · 54 Brave Bird · 56 Supercell Slam · 58 Headlong Rush · 60 Steel Roller · 62 Head Smash · 64 Giga Impact · 66 Extreme Speed.
 - **Jordi (21 dec, letterlijk):** "Metal claw is onzin, welke klauwen? Gear grind beter denk ik". Ronde 4 met **Gear Grind** in plaats van Metal Claw bij de evolutie.
 - **Jordi (21 dec, letterlijk):** "Nee astonish is geen evo move" · "Gewoon ergens anders". Ronde 4 met alleen **Gear Grind** bij de evolutie; Astonish naar lv 17 (de plek waar Smokescreen stond).
-- **Open:** learnset, TM's, egg moves, eigen animaties Derail/Full Steam, overige voorstellen (Pokédex, stats, abilities Scrapstack, egg group, geslacht, maten).
+- **Gekozen (Jordi, 21 dec, letterlijk):** "Prima" (op de animaties r1 en learnset ronde 4). Animaties Derail en Full Steam r1 goedgekeurd; learnsets ronde 4 (Gear Grind bij de evolutie, Astonish lv 17) in de ROM.
+- **Voorstel TM's (Claude, 21 dec; open):** alle drie: Toxic, Hidden Power, Sunny Day, Rain Dance, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Iron Head, Heavy Slam, Stealth Rock, Rock Tomb, Sandstorm, Flash Cannon, Strength, Rock Smash. Alleen Wagogogon en Hexpress: Taunt, Shadow Ball, Hex, Will-O-Wisp, Jump Scare, Overkill, Wild Charge, Flare Blitz, Brave Bird, High Horsepower, Earthquake. Alleen Hexpress: Hyper Beam. Geen Trick Room (komt van een teamgenoot).
+- **Voorstel egg moves (Claude, 21 dec; open):** Self-Destruct, Metal Burst, Spikes (schrootscherven), Block.
+- **Open:** TM's, egg moves, overige voorstellen (Pokédex, stats, abilities Scrapstack, egg group, geslacht, maten).
 
 ### Pitaling-lijn (pitahaya-draak; Grass/Dragon → Grass/Dragon → Grass/Dragon)
 - **Al besloten (9–29 nov, `IDEEEN.md` → pitahaya-draak, `sprites/pitahaya_draak*/SPEC.md`):** pitahayahoofd met cactusrank-lijf → teju → komododraak op 2 poten, voorover leunend; Grass/Dragon; **niet de pseudo** (Jordi, 27–29 nov).

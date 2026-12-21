@@ -6639,3 +6639,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1481] - Schaduwen: echte Gen 3-regel
 - Jordi: "Schaduw zit telkens niet goed. Midden van het lijf" en daarna "Ik wil liever de echte gen 3 regel". `B_ENEMY_MON_SHADOW_STYLE` van `GEN_LATEST` naar `GEN_3` (`include/config/battle.h`): alleen zwevende vijanden (`enemyMonElevation` > 0) krijgen een klein schaduwtje in het midden; lopende Pokémon geen schaduw. Geldt voor alle soorten. Gecontroleerd in een gevecht voor alle 135 eigen soorten.
+
+### [v.0.0.1482] - Scrapstack-lijn: learnsets in de ROM, animaties goedgekeurd
+- Jordi: "Prima". Animaties Derail en Full Steam r1 goedgekeurd. Learnsets in de ROM en de battle sim:
+  - Scrapstack: 1 Tackle · 1 Harden · 4 Rock Throw · 8 Metal Sound · 12 Smack Down · 16 Rollout · 20 Iron Defense · 25 Gyro Ball · 30 Rock Slide · 35 Heavy Slam · 40 Explosion.
+  - Wagogogon: 0 Gear Grind · 1 Tackle · 1 Harden · 1 Rock Throw · 1 Metal Sound · 1 Smack Down · 16 Quick Attack · 17 Astonish · 18 Flame Charge · 19 Accelerock · 20 Rollout · 21 Confuse Ray · 22 Shadow Sneak · 24 Aqua Jet · 25 Gyro Ball · 26 Rapid Spin · 27 Scary Face · 28 Take Down · 29 Steamroller · 30 Flame Wheel · 31 Will-O-Wisp · 32 Iron Head · 33 Screech · 34 Derail · 36 Agility · 37 Shift Gear · 38 Zen Headbutt · 39 Curse · 40 Spin Out · 41 Autotomize · 42 Wild Charge · 43 Destiny Bond · 44 Wave Crash · 45 Iron Defense · 46 Double-Edge · 48 Flare Blitz.
+  - Hexpress: 0 Full Steam · 1 Smokescreen · 1 Gear Grind + Wagogogon op dezelfde levels + 52 Head Charge · 54 Brave Bird · 56 Supercell Slam · 58 Headlong Rush · 60 Steel Roller · 62 Head Smash · 64 Giga Impact · 66 Extreme Speed.
+- Voorstel TM's en egg moves in `POKEMON.md` → Scrapstack-lijn.

@@ -145,6 +145,14 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .breakable = TRUE,
     },
 
+    [ABILITY_TYPE_ERROR] = // FU: Missingraph.-lijn
+    {
+        .name = _("Type Error"),
+        .description = COMPOUND_STRING("Its matchups are all neutral."),
+        .aiRating = 7,
+        .breakable = TRUE,
+    },
+
     [ABILITY_PLOWSHARE] = // FU: Harvestilt
     {
         .name = _("Plowshare"),

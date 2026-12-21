@@ -3781,36 +3781,36 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_MISSINGRAPH] = // "Missingraph."
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 32,
+        .baseAttack    = 32,
+        .baseDefense   = 64,
+        .baseSpeed     = 64,
+        .baseSpAttack  = 64,
+        .baseSpDefense = 32,
         .types = MON_TYPES(TYPE_ELECTRIC),
         .catchRate = 190,
         .expYield = 65,
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .evYield_SpAttack = 1,
+        .genderRatio = MON_GENDERLESS,
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL),
+        .abilities = { ABILITY_TYPE_ERROR, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Missingraph."),
         .cryId = CRY_MISSINGRAPH,
         .natDexNum = NATIONAL_DEX_MISSINGRAPH,
         .categoryName = _("Glitch"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 8,
+        .weight = 1,
         .description = COMPOUND_STRING(
             "A glitch in the digital world that\n"
             "became sentient. A face can just\n"
             "barely be made out in it."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
-        .trainerScale = 256,
+        .pokemonScale = 366,
+        .pokemonOffset = 7,
+        .trainerScale = 257,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Missingraph,
         .frontPicSize = MON_COORDS_SIZE(64, 56),
@@ -3841,36 +3841,36 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_ERRORLOG] = // "Errorlog"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 64,
+        .baseAttack    = 32,
+        .baseDefense   = 64,
+        .baseSpeed     = 64,
+        .baseSpAttack  = 128,
+        .baseSpDefense = 64,
         .types = MON_TYPES(TYPE_ELECTRIC, TYPE_BUG),
         .catchRate = 60,
         .expYield = 163,
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .evYield_SpAttack = 2,
+        .genderRatio = MON_GENDERLESS,
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL),
+        .abilities = { ABILITY_TYPE_ERROR, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BLACK,
         .speciesName = _("Errorlog"),
         .cryId = CRY_ERRORLOG,
         .natDexNum = NATIONAL_DEX_ERRORLOG,
         .categoryName = _("Bug"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 10,
+        .weight = 1,
         .description = COMPOUND_STRING(
             "Its form has grown clearer, and so have\n"
             "its evil intentions. Loose pixels still\n"
             "surround its body."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
-        .trainerScale = 256,
+        .pokemonScale = 305,
+        .pokemonOffset = 7,
+        .trainerScale = 257,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Errorlog,
         .frontPicSize = MON_COORDS_SIZE(64, 40),
@@ -3901,37 +3901,37 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_MALHYDRA] = // "Malhydra"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 64,
+        .baseAttack    = 32,
+        .baseDefense   = 64,
+        .baseSpeed     = 128,
+        .baseSpAttack  = 128,
+        .baseSpDefense = 128,
         .types = MON_TYPES(TYPE_ELECTRIC, TYPE_BUG),
         .catchRate = 30,
         .expYield = 268,
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .evYield_SpAttack = 3,
+        .genderRatio = MON_GENDERLESS,
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL),
+        .abilities = { ABILITY_TYPE_ERROR, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BLACK,
         .speciesName = _("Malhydra"),
         .cryId = CRY_MALHYDRA,
         .natDexNum = NATIONAL_DEX_MALHYDRA,
         .categoryName = _("Virus"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 20,
+        .weight = 1,
         .description = COMPOUND_STRING(
             "Several Errorlog have merged into one\n"
             "full-fledged virus, each with its own\n"
             "wicked grin."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .pokemonScale = 261,
+        .pokemonOffset = 1,
+        .trainerScale = 334,
+        .trainerOffset = 4,
         .frontPic = gMonFrontPic_Malhydra,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 2,

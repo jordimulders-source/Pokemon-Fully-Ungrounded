@@ -7068,3 +7068,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1556] - Hoatoxin zonder Updraft
 - Jordi: "updraft vind ik niet logisch nee". De TM kwam er automatisch bij (regel voor soorten met Tailwind of Air Slash); Hoatoxin is nu uitgezonderd, in de game en de battle sim.
 - Stinkling kreeg zo ook Acid Rain, Overkill en Disco Inferno, buiten de goedgekeurde TM-lijst om; ook uitgezonderd.
+
+### [v.0.0.1557] - Missingraph.-lijn: Type Error, stats en Glitch City met eigen animatie
+- Jordi: "Type Error, snelle special Malhydra, Glitch City als statusmove, bouw een animatie voor glitch city en ga goed los".
+- Nieuwe ability Type Error (Missingraph., Errorlog, Malhydra): elke aanval van en op hem is neutraal, ook waar normaal een immuniteit is; Stealth Rock en Space Junk doen 1/8.
+- Nieuwe statusmove Glitch City (Bug, 10 PP): vijf beurten lang staat de typetabel voor iedereen op zijn kop; nog een keer gebruiken zet hem uit. Met AI.
+- Animatie r1 (`docs/concept/moves/glitch_city/r1/`): de achtergrond raakt vanaf Malhydra kapot, wordt een kapotte stad, en klapt samen met een tabel van typeblokjes op zijn kop. Zolang de move duurt blijven er kapotte blokken in de achtergrond staan.
+- Stats 288/416/544, genderloos, Mineral, maten en EV's in de ROM en de battle sim. Nog open: learnsets, TM's, egg moves.
+- Tests in `test/battle/grounded/fu_glitch_city.c`.

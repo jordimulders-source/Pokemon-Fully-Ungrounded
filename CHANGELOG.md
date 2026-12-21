@@ -6662,3 +6662,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - **Volle HP (Jordi: "Herbal Gift zou bij full health als recover moeten werken"):** zonder status bij volle HP nu "<naam>'s HP is full!" zoals Recover, in plaats van "But it failed!".
 - Tests: `herbal_gift.c` bijgewerkt + nieuwe test (volgende move uit hetzelfde vak raakt zijn doel); faalde vóór de fix, slaagt nu. Alle Herbal Gift- en Perpetual Motion-tests slagen.
 
+
+### [v.0.0.1486] - Perpetual Motion: melding bij binnenkomst
+- Jordi: "Perpetual Motion mag ook een soort mold breaker melding vooraf". Bij binnenkomst nu ability-popup + "<naam> can't be stopped!" (zelfde route als Mold Breaker, `B_MSG_SWITCHIN_PERPETUAL_MOTION`). Tekst sluit aan op de beschrijving "Nothing can stop it."; andere tekst kan.
+- Test toegevoegd in `fu_perpetual_motion.c`; alle tests slagen.

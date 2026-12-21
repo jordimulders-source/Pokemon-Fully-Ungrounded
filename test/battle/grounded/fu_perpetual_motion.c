@@ -163,3 +163,17 @@ DOUBLE_BATTLE_TEST("Perpetual Motion pop-up in the full showcase sequence")
         MESSAGE("The opposing Cryomet's Speed was not lowered!");
     }
 }
+
+// FU (Jordi, 21 dec: "Perpetual Motion mag ook een soort mold breaker melding vooraf")
+SINGLE_BATTLE_TEST("Perpetual Motion announces itself on switch-in like Mold Breaker")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_CRYOMET) { Ability(ABILITY_PERPETUAL_MOTION); }
+    } WHEN {
+        TURN { }
+    } SCENE {
+        ABILITY_POPUP(opponent, ABILITY_PERPETUAL_MOTION);
+        MESSAGE("The opposing Cryomet can't be stopped!");
+    }
+}

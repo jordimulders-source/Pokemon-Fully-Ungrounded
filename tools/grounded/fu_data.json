@@ -387,6 +387,8 @@
   "PITAREX": {"catchRate": 45, "expYield": 255, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20, "category": "Guardian", "description": ["It strikes with both its head and", "its tail. It spits sticky fruit juice", "to stop faster foes in their tracks."], "stats": [85, 120, 95, 80, 70, 80], "evYield": {"Attack": 3}},
   "AXOLAUNCH": {"catchRate": 220, "expYield": 74, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20},
   "PYROWYRM": {"catchRate": 65, "expYield": 177, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20},
+  "SIPMATE": {"catchRate": 190, "expYield": 56, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20},
+  "ROWMATE": {"catchRate": 75, "expYield": 168, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20},
   "FLYTRON": {"catchRate": 190, "expYield": 64, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20},
   "BUZZQUITO": {"catchRate": 75, "expYield": 165, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20}
 }

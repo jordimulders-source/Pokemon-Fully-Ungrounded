@@ -6623,5 +6623,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - In de ROM en de battle sim: categorie Dragonfruit / Thicket / Guardian; Pokédex B; Pitarex 85/120/95/70/80/80 (530), EV Attack 3.
 - Nieuwe voorstellen voor abilities (één set voor de hele lijn, met Surge Surfer voor gras) en evolutielevels (Gible/Axew) in `POKEMON.md`.
 
-### [v.0.0.1477] - Flytron-lijn: technische velden
+### [v.0.0.1477] - Mate-lijn: technische velden en voorstellen
+- Sipmate en Rowmate: catch rate 190/75, EXP 56/168, Medium Fast, 20 cycli (naar Petilil/Lilligant) in `fu_data.json` en de ROM.
+- Voorstellen (categorie, Pokédex, abilities, stats, evolutie, egg groups, maten) in `docs/concept/POKEMON.md` → Mate-lijn; wachten op Jordi.
+
+### [v.0.0.1478] - Flytron-lijn: technische velden
 - Naar Joltik/Galvantula (Bug/Electric, 2 fases): catch rate 190/75, EXP 64/165, Medium Fast, 20 cycli. In de ROM en de battle sim. Voorstellen (categorie, abilities, stats, evolutie, egg group, geslacht, maten) in de chat; lore en Pokédex wachten op Jordi.

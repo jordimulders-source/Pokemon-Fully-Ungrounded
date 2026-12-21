@@ -6466,3 +6466,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Mosaguar: 0 Accelerock · 1 Accelerock, Quick Attack, Ancient Power, Fire Fang, Thunder Fang, Ice Fang · de moves van Chiselcub op dezelfde levels · 31 Iron Defense · 33 Stone Axe · 36 Body Press · 40 Stealth Rock · 44 Agility.
 - TM's: Toxic, Hidden Power, Sunny Day, Rain Dance, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Taunt, Reflect, Iron Head, Earthquake, Dig, Brick Break, Sandstorm, Stealth Rock, Rock Tomb, Stone Edge, Snarl, Bulk Up, Swords Dance, Knock Off, Play Rough, U-turn, Fake Out, High Horsepower, Overkill, Cut, Strength, Rock Smash; Mosaguar ook Hyper Beam en Heavy Slam.
 - Pokédex-schaal als Rockruff en Houndoom. Lijn helemaal compleet (geen `// VOORLOPIG`).
+
+### [v.0.0.1437] - Globsnail-lijn: lore en eerste voorstellen
+- Lore van Globsnail, Clionice en Cryomet (Jordi, letterlijk) in `POKEMON.md` → Globsnail-lijn.
+- Voorstellen (open): categorie, Pokédex, abilities, stats, evolutie.

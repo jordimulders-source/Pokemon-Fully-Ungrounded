@@ -6342,3 +6342,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Thunderbolt ipv focus blast". Learnset ronde 2 + lv 1-coverage voor Sunperor (Energy Ball, Scorching Sands, Thunderbolt, Shadow Ball, Dazzling Gleam) in `fu_data.json` en de ROM: Kiskiddo 26, Princadee 45 (evolutie Flame Wheel), Sunperor 70 (evolutie Mystical Fire). Voluit in `docs/concept/POKEMON.md`.
 - Lijn helemaal compleet (geen `// VOORLOPIG` meer): TM-compat, egg moves Kiskiddo, geslacht, catch rate, EXP/EV, groei, egg group, lengte/gewicht en Pokédex-schaal.
 - `make` en `make battlesim` bouwen; Crown Flare- en evolutietests 4/4.
+
+### [v.0.0.1405] - Conflictmarkeringen in pokedex_orders.h weg
+- Bij het mergen van v0.0.1404 kwamen conflictmarkeringen in `src/data/pokemon/pokedex_orders.h` op main (Zapacha en de Kiskiddo-lijn tegelijk). Markers weg, `fu_soorten.py` opnieuw gedraaid; `make` bouwt. Les in `docs/lessen/AGENTS.md`.

@@ -7159,7 +7159,18 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - In de ROM en de battle sim: Sunstar, Pokédex-tekst, Mega Sol / Heliotropism, stats 95/75/75/140/105/50 (540), 1,5 m / 12,0 kg, EXP 270, EV Sp. Atk 3; Sunflora evolueert bij een level-up terwijl hij Solar Beam kent.
 - Voorstellen voor de Cosmic-aanval (Solar Storm, Zenith, Daybreak), learnset en TM's in `POKEMON.md` → Sunova (open).
 
-### [v.0.0.1574] - Capykart: Full Throttle, alleen aanvallen
+### [v.0.0.1574] - Alphyena: technische velden en voorstellen
+- Jordi: "alphyena". Technische velden in de ROM en de battle sim: catch rate 45, EXP 260, Medium Fast, 15 cycli, 100% vrouwelijk (besloten op 22 nov).
+- Voorstellen (categorie, Pokédex, stats, abilities, evolutie, maten, signature-idee) in `POKEMON.md` → Alphyena (open).
+
+### [v.0.0.1575] - Alphyena: evolutie, stats, abilities en Bone Crusher met eigen animatie
+- Jordi: "Nee alleen vrouwelijke Mightyena evolven naar Alphyena op lvl 42. Bone Crusher goed en een stat upgrade over mightyena, maar zelfde build. Intimidate en Moxie".
+- Vrouwelijke Mightyena evolueert op lv 42; stats 95/120/75/65/80/95 (530, HP/Atk/Def/SpA/SpD/Spe); Intimidate / Moxie.
+- Nieuwe move Bone Crusher (Fighting, fysiek, 85, 100%, 10 PP, bijtmove, 20% Defense −1) in de game en de battle sim; test in `test/battle/grounded/fu_bone_crusher.c`.
+- Eigen animatie r1: een bot voor het doelwit barst bij de eerste beet en breekt bij de tweede doormidden. GIF's van beide kanten in `docs/concept/moves/bone_crusher/r1/`.
+- Voorstel learnset en TM's in `POKEMON.md` → Alphyena (open).
+
+### [v.0.0.1576] - Capykart: Full Throttle, alleen aanvallen
 - Jordi: "Full Throttle, ik bedoel met priority moves, priority attacks zoals quick attack, hij krijgt ook een signature move".
 - Rocket Start heet nu **Full Throttle** (`ABILITY_FULL_THROTTLE`); alleen aanvallen met prioriteit geven Attack +1, statusmoves zoals Protect niet meer. Test: `test/battle/grounded/fu_full_throttle.c`.
 - Voorstellen signature move in `POKEMON.md` → Capybarrel-lijn (open).

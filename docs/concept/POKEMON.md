@@ -602,7 +602,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Signature move van de lijn = Event Horizon (Jordi, 20 dec), alleen bij Singulord.
 - **Voorstel TM's (Claude, 21 dec; open, Ungrounded-TM-lijst):** hele lijn Calm Mind, Toxic, Hidden Power, Sunny Day, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Light Screen, Reflect, Laser Beam, Dragon Pulse, Dragon Dance, Trick Room, Power Gem, Flash, Fly; vanaf Supernyx: Flamethrower, Fire Blast, Heat Wave, Will-O-Wisp, Solar Beam, Hyper Beam, Tailwind, Dragon Rush; alleen Singulord: Dark Pulse, Psychic, Shadow Ball, Focus Blast, Nasty Plot, Flash Cannon.
 - **Voorstel egg moves (Claude, 21 dec; open):** Wish (vallende ster), Dragon Rage, Shooting Star, Orbit, Ancient Power, Heal Pulse (vreedzaam).
-- **Open:** learnsets, TM's, egg moves.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "ja supernova op 33, de rest is goed". In de ROM en de battle sim: Supernyx leert Supernova én Solar Flare bij de evolutie (lv 33); learnsets, TM's en egg moves zoals voorgesteld. **Lijn helemaal compleet** (geen `// VOORLOPIG`).
 
 ### Glyptot-lijn (glyptodon, regionaal fossiel; Rock/Normal → Rock/Normal)
 - **Al besloten (27 nov, `IDEEEN.md` → Regionale fossielen, `sprites/glyptodon/`):** 2 fases; Rock/Normal "en hij krijgt een eigen ability"; "hij moet vooral ook een goede wall zijn"; Glyptitan "staat klaar om zich te bracen met zijn schild". Tegenhanger: Pecklith → Terroraxe (Rock/Fighting, snelle physical sweeper).

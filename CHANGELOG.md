@@ -6773,3 +6773,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Stellet: nieuwe Gemini-rug (één staart, geen klauwen) omgezet. De mond is met de hand rechtgezet: van de glimlach is een rechte lijn gemaakt (Jordi: "Alleen de mond is teveel een lach nu, licht fixen"). Staat in HAND, in de ROM en de battle sim.
 - Regicosmo: het nieuwe beeld met alles in beeld haalt zoom 0,98; de versie in de ROM 0,93. Hij blijft klein, omdat de manen aan de zijkanten de breedte vullen. Nieuwe prompt: de voeten (lichtbruine en donkergrijze steen onder de planeet) komen wel in beeld (Jordi: "Dan moeten de voeten wel gewoon in beeld"). In de ROM blijft de versie met de ronde bol uit de front.
 - Vel: `rug_af/gevecht/22dec/vel5.png`.
+
+### [v.0.0.1507] - Flytron-lijn: stats Flytron, egg group
+- Jordi: "Flytron stats prima, egg group Bug". In de ROM en de battle sim: Flytron 40/60/65/30/45/70 (310), EV Speed 1; egg group Bug voor beide.
+- Voorstel learnsets, TM's en egg moves in `POKEMON.md` → Flytron-lijn (open).

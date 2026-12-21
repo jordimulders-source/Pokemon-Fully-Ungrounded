@@ -7061,3 +7061,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe move Decoy Drop (Grass, fysiek, 70, 100%, 20 PP; daarna wisselen zoals U-turn). Tests in `test/battle/grounded/fu_decoy_drop.c`.
 - Eigen animatie r1 (`data/battle_anim_scripts_fu_decoy_drop.s`, `src/battle_anim_fu_decoy_drop.c`): vijf vruchten vallen, stuiteren, openen hun oog, vier springen op het doelwit en spatten open, de vijfde blijft als lokaas liggen. GIF's van beide kanten: `docs/concept/moves/decoy_drop/r1/`.
 - Voorstel learnset, TM's en egg moves in `POKEMON.md` → Guaraneye-lijn (open).
+
+### [v.0.0.1555] - Twin Blades: animatie r1 goedgekeurd
+- Jordi: "ja heel tof". Alleen documenten.

@@ -6416,3 +6416,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1424] - Picapau-lijn: lore en technische velden
 - Lore van Jordi voor Picapau en Picaraio letterlijk in `POKEMON.md` (nieuwe sectie Picapau-lijn), met voorstellen voor categorie, Pokédex, abilities, stats, evolutie en egg group (keuze open).
 - In de ROM en de battle sim (naar Pikachu/Raichu): catch rate 190/75, EXP 112/243, Medium Fast, 10 cycli (`fu_data.json`).
+
+### [v.0.0.1425] - Hummlet-lijn: abilities
+- Jordi: "Abilities A". Hummlet Early Bird / Infiltrator, Soulibri Soul-Heart / Infiltrator. In de ROM en de battle sim.
+- Soul-Heart-berekening voor de Soulibri-stats in `POKEMON.md` → Hummlet-lijn.

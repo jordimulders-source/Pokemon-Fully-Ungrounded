@@ -3490,6 +3490,12 @@ BattleScript_MagicRoomHealingItemsLoop:
 	jumpifbytenotequal gBattlerTarget, gBattlersCount, BattleScript_MagicRoomHealingItemsLoop
 	return
 
+BattleScript_GlitchCityEnds:: @ FU
+	playanimation BS_SCRIPTING, B_ANIM_RESTORE_BG
+	printstring STRINGID_GLITCHCITYENDS
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_TerrainEnds::
 	printfromtable gTerrainStringIds
 	waitmessage B_WAIT_TIME_LONG

@@ -469,6 +469,7 @@ enum BattleTerrain
 #define STATUS_FIELD_GRAVITY                        (1 << 5)
 #define STATUS_FIELD_ION_DELUGE                     (1 << 6)
 #define STATUS_FIELD_FAIRY_LOCK                     (1 << 7)
+#define STATUS_FIELD_GLITCH_CITY                    (1 << 8) // FU: Malhydra, typetabel op zijn kop
 
 // Flags describing move's result
 #define MOVE_RESULT_MISSED                 (1 << 0)

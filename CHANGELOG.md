@@ -6550,3 +6550,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1460] - Scrapstack-lijn: categorieën en abilities Wagogogon
 - Jordi: "Joyride, Ghost Train, Speed Boost en Rock Head". In de ROM en de battle sim: categorie Wagogogon Joyride, Hexpress Ghost Train; Wagogogon Speed Boost / Rock Head.
 - Voorstellen evolutie Wagogogon → Hexpress en signature move in `POKEMON.md` → Scrapstack-lijn.
+
+### [v.0.0.1461] - Pupoodle-lijn compleet: learnsets, TM's, egg moves
+- Jordi: "Lunar Blessing goed, zet alles maar in de game, gamma burst nog echt late level".
+- Pupoodle: 1 Tackle · 1 String Shot · 1 Growl · 4 Baby-Doll Eyes · 7 Bug Bite · 10 Helping Hand · 13 Echoed Voice · 16 Play Nice. Egg moves: Covet, Tickle, Howl, Rage Powder, Sticky Web.
+- Purrpillar: 0 Nuzzle · Pupoodle-moves · 18 Fairy Wind · 21 Struggle Bug · 24 Draining Kiss · 27 Pin Missile · 30 Charm · 33 Cotton Guard · 36 Spiky Shield · 39 Bug Buzz.
+- Lanymph: 0 Misty Terrain · 1 Safeguard, Lucky Chant, Wish, Gust, Confusion, Sleep Powder, Stun Spore, Aromatic Mist · Purrpillar-moves zonder Nuzzle, Pin Missile, Spiky Shield · 20 Psybeam · 23 Silver Wind · 26 Aromatherapy · 27 Hypnosis · 29 Extrasensory · 32 Moonlight · 35 Strange Steam · 36 Dazzling Gleam · 40 Air Slash · 44 Wonder Room · 46 Moonblast · 48 Magic Room · 50 Quiver Dance · 53 Hurricane · 56 Healing Wish · 59 Lunar Blessing · 64 Gamma Burst.
+- TM's: hele lijn Toxic, Hidden Power, Sunny Day, Rain Dance, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Dig; vanaf Purrpillar Play Rough, Dazzling Gleam, Thunder Wave, Light Screen, Reflect, Bug Buzz, Pollen Haze, Baton Pass; Lanymph ook Calm Mind, Psychic, Stored Power, Energy Ball, Giga Drain, Shadow Ball, Hyper Beam, Solar Beam, Tailwind, Updraft, Roost, Weather Ball, Trick Room, U-turn, Fly, Flash.
+- Lijn helemaal compleet (geen `// VOORLOPIG`); evolutie Purrpillar → Lanymph (level-up op de tepuis) wacht op het tepui-gebied.

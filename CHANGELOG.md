@@ -6651,3 +6651,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Andere vorm is puur pokedex." · "Sparkler en firework" · "B en A" · "Pyrowyrm B".
 - In de ROM en de battle sim: categorie Sparkler / Firework; Pokédex Axolaunch B, Pyrowyrm A; Pyrowyrm 75/110/60/95/70/90 (500), EV Attack 2.
 - Open: abilities ("Levitate en Pixilate": verdeling nagevraagd), signature move, rest van de lijn.
+
+### [v.0.0.1484] - Showcase-dubbelgevecht; tests Perpetual Motion
+- Showcase-video (emulator, niet in de repo): Princadee + Curiqui (+ Harvestilt) tegen wilde Cryomet + Bootoo, met Crown Flare, Stardust, Herbal Gift, Moonfall, Gravity Assist, Ill Omen, Plowshare en Intimidate.
+- Zeven nieuwe tests in `test/battle/grounded/fu_perpetual_motion.c` (melding en ability-popup bij een geblokkeerde Speed-daling: enkel, dubbel, wild, met Ill Omen ernaast, hele showcase-volgorde): allemaal geslaagd.
+- **Open:** in de emulatorrun van de showcase bleef Scary Face op Cryomet stil (geen popup, geen melding; Speed bleef wel gelijk), terwijl dezelfde volgorde als test wel de melding geeft. Nog uitzoeken (verschil emulator/test).

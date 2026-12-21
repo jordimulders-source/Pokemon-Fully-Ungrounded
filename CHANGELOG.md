@@ -6681,3 +6681,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Zoom rug/front per lijn gemeten (`meet_consistentie.py`): Palpaca 1,25, Cholucha 1,09, Coathief 1,13, Cuyby 1,40, Sunperor 1,12, Pitaling 1,14, Pyrowyrm 1,06, Blasphlamous 1,00: allemaal binnen de echte Gen 3-lijnen.
 - Orbiwatch (Jordi: "Zelfde issue weer, hoofdvorm klopt niet, staat verkeerd om"): niet omgezet.
 - Vel in een gevecht: `rug_af/gevecht/21dec/vel2.png`.
+
+### [v.0.0.1491] - Scrapstack-lijn: abilities Scrapstack, Pokédex, genderloos
+- Jordi: "weak armor/defeatist, scrapstack pokedex B, wagogogon B en hexpress B" · "genderloos". In de ROM en de battle sim: Scrapstack Weak Armor / Defeatist; Pokédex B voor alle drie; hele lijn genderloos.

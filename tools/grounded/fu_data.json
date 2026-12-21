@@ -415,6 +415,8 @@
   "STELLET": {"catchRate": 45, "expYield": 60, "growthRate": "GROWTH_SLOW", "eggCycles": 40},
   "SUPERNYX": {"catchRate": 45, "expYield": 144, "growthRate": "GROWTH_SLOW", "eggCycles": 40},
   "SINGULORD": {"catchRate": 45, "expYield": 300, "growthRate": "GROWTH_SLOW", "eggCycles": 40},
+  "CAPYBARREL": {"catchRate": 255, "expYield": 55, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20},
+  "CAPYKART": {"catchRate": 90, "expYield": 161, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20},
   "MISSINGRAPH": {"catchRate": 190, "expYield": 65, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20, "bodyColor": "BODY_COLOR_GRAY"},
   "ERRORLOG": {"catchRate": 60, "expYield": 163, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20},
   "MALHYDRA": {"catchRate": 30, "expYield": 268, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20}

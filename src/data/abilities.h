@@ -115,6 +115,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .breakable = TRUE,
     },
 
+    [ABILITY_RIGHT_OF_MIGHT] = // FU: Blasphlamous (Jordi, 21 dec: "grim neigh is alleen voor paarden, dus moet je een nieuwe maken")
+    {
+        .name = _("Right of Might"),
+        .description = COMPOUND_STRING("Raises Sp. Atk after KOs."),
+        .aiRating = 7,
+    },
+
     [ABILITY_CARAPACE] = // FU: Glyptot-lijn
     {
         .name = _("Carapace"),

@@ -6983,3 +6983,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "A, B, C akkoord, corrosion ook idd, akkoord".
 - In de ROM en de battle sim: Stinkbird / Plague Mask, Pokédex A / B, Stinkling Stench / Poison Point 50/60/45/50/45/65 (315), Hoatoxin Corrosion / Merciless 75/65/65/115/75/105 (500), Stinkling → Hoatoxin lv 32, egg group Flying, 50% vrouwelijk, 0,4 m / 3,5 kg en 1,6 m / 24,0 kg.
 - Voorstel learnsets, TM's en egg moves in `POKEMON.md` (open).
+
+### [v.0.0.1541] - Evolutievoorwaarde "soort in het team" telt zichzelf niet mee
+- `IF_SPECIES_IN_PARTY` (`src/pokemon.c`) telde de evoluerende Pokémon zelf mee; Errorlog zou zo altijd op lv 40 evolueren. Nu is er echt nog een Errorlog nodig.
+- Jordi: "enige probleem is dat je dan 2 errorlog evoluties tegelijkertijd kan hebben". Dat gebeurt niet: evoluties gaan één voor één, dus na de eerste Malhydra heeft de tweede geen andere Errorlog meer (met een derde Errorlog erbij wel).
+- Test: `test/battle/grounded/fu_errorlog_evolutie.c` (beide gevallen).

@@ -6346,7 +6346,13 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1405] - Conflictmarkeringen in pokedex_orders.h weg
 - Bij het mergen van v0.0.1404 kwamen conflictmarkeringen in `src/data/pokemon/pokedex_orders.h` op main (Zapacha en de Kiskiddo-lijn tegelijk). Markers weg, `fu_soorten.py` opnieuw gedraaid; `make` bouwt. Les in `docs/lessen/AGENTS.md`.
 
-### [v.0.0.9999] - Crown Flare: eigen animatie; Focus Blast-TM voor Sunperor
+### [v.0.0.1406] - Zapacha: special
+- Jordi: "Special goed punt". Besluit en nieuw statvoorstel (60/50/50/115/100/65) in `POKEMON.md`; stats nog niet in de ROM.
+
+### [v.0.0.1407] - Zapacha: rol in-and-out
+- Jordi: "Terreinen zetten en weg met volt switch zie ik wel zitten", "Echt een in and out pokemon". In `POKEMON.md`.
+
+### [v.0.0.1408] - Crown Flare: eigen animatie; Focus Blast-TM voor Sunperor
 - Jordi: "Focus Blast mag wel als Tm en ja voor crown flare". Sunperor kan de Focus Blast-TM leren (`fu_data.json`).
 - Eigen animatie `gBattleAnimMove_CrownFlare` (`data/battle_anim_scripts_fu_h.s`, alleen bestaande sprites): achtergrond zonne-oranje, de gebruiker licht goud op, de kroon laait op in drie steeds bredere vlammengolven, daarna drie vuurballen naar het doelwit. De gebruiker blijft staan. GIF `docs/concept/moves/crown_flare/crown_flare_r1.gif` (2,2 s).
 - `make` en `make battlesim` bouwen; Crown Flare-tests slagen.

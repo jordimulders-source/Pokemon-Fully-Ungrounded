@@ -4667,7 +4667,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_CARAPACE, ABILITY_NONE, ABILITY_NONE },
+        .abilities = { ABILITY_CARAPACE, ABILITY_SHELL_ARMOR, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Glyptot"),
         .cryId = CRY_GLYPTOT,
@@ -4675,9 +4675,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Unknown"), // VOORLOPIG
         .height = 7,
         .weight = 600,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It gets around by letting Pokémon jump\n"
+            "on top of it. That sends it rolling\n"
+            "across the world."),
         .pokemonScale = 365,
         .pokemonOffset = 12,
         .trainerScale = 256,
@@ -4726,7 +4727,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_CARAPACE, ABILITY_NONE, ABILITY_NONE },
+        .abilities = { ABILITY_CARAPACE, ABILITY_SHELL_ARMOR, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Glyptitan"),
         .cryId = CRY_GLYPTITAN,
@@ -4734,9 +4735,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Unknown"), // VOORLOPIG
         .height = 18,
         .weight = 9000,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It died out thousands of years ago.\n"
+            "Nobody knows how, as a meteorite should\n"
+            "not have been strong enough."),
         .pokemonScale = 267,
         .pokemonOffset = 2,
         .trainerScale = 286,

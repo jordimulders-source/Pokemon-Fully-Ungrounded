@@ -7000,3 +7000,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "wel supernova" en "ja supernova op 33, de rest is goed".
 - In de ROM en de battle sim: Supernyx leert Supernova en Solar Flare bij de evolutie (lv 33), Singulord Event Horizon (signature) bij de evolutie (lv 55); overige learnsets, TM's en egg moves zoals voorgesteld (`POKEMON.md` → Stellet-lijn).
 - Geen `// VOORLOPIG` meer: de lijn is helemaal compleet.
+
+### [v.0.0.1544] - Glyptot-lijn: Shell Armor, Pokédex en moves
+- Jordi: "AKKOORD". In de ROM en de battle sim: tweede ability Shell Armor (beide fases), Pokédex Glyptot A en Glyptitan B, learnsets, TM's en egg moves (lijst in `POKEMON.md` → Glyptot-lijn).
+- Nog open: categorie, egg group en geslacht.

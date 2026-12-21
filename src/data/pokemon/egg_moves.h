@@ -6754,10 +6754,14 @@ static const u16 sPecklithEggMoveLearnset[] = {
 static const u16 sTerroraxeEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sGlyptotEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sGlyptotEggMoveLearnset[] = {
+    MOVE_CURSE,
+    MOVE_ENDURE,
+    MOVE_HEAD_SMASH,
+    MOVE_COUNTER,
     MOVE_UNAVAILABLE,
 };
-static const u16 sGlyptitanEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sGlyptitanEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sHitmongrooveEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)

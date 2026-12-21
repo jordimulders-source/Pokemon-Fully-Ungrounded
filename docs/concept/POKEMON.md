@@ -634,7 +634,8 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Voorstel TM's (Claude, 21 dec; open):** beide Toxic, Hidden Power, Sunny Day, Rain Dance, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Reflect, Iron Head, Earthquake, Sandstorm, Stealth Rock, Rock Tomb, Stone Edge, High Horsepower, Strength, Rock Smash; alleen Glyptitan Heavy Slam, Hyper Beam.
 - **Voorstel egg moves (Claude, 21 dec; open):** Curse, Endure, Head Smash, Counter.
 - **Gekozen (Jordi, 21 dec, letterlijk):** "Stats Glyptitan akkoord". In de ROM: Glyptitan 105/75/180/40/90/30 (520), EV Defense 2 (Claude).
-- **Open:** tweede ability, categorie, egg group, geslacht (A/B hierboven), Pokédex, learnset, TM's, egg moves, naam van het fossiel-item.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "AKKOORD" (op learnset, TM's en egg moves en op Claudes voorkeuren Shell Armor, Pokédex Glyptot A en Glyptitan B). In de ROM: hele lijn Carapace / Shell Armor, Pokédex, learnsets, TM's en egg moves.
+- **Open:** categorie, egg group, geslacht (A/B hierboven), naam van het fossiel-item.
 
 ### Hornlet-lijn (dikdik → impala → kudu; Normal → Normal/Steel → Normal/Steel)
 - **Al besloten (24–27 nov, hierboven → Impala-lijn, `IDEEEN.md` → Impala-lijn):** hoorns als gevechtswapens (zwaarden, speren), bij Impalar en Kudoro echt van metaal; Hornlet heeft korte houten speren met een metalen uiteinde. Lichaam brons → zilver → goud, het staal wordt per fase sterker. Uitstraling: Hornlet nieuwsgierig, Impalar stoïcijns, Kudoro koninklijk en kalm.

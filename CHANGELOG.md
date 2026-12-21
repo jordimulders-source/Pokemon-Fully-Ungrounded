@@ -6938,7 +6938,21 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Lore van Guaraneye en Guarangle (Jordi, letterlijk) in `POKEMON.md` → Guaraneye-lijn.
 - Voorstellen ronde 2 op basis van de lore (vervangt ronde 1); wachten op Jordi.
 
-### [v.0.0.1532] - Huacasa: technische velden, Pokédex, stats, learnset: compleet
+### [v.0.0.1532] - Axolaunch-lijn compleet: learnsets, TM's, egg moves
+- Jordi: "ja, zet ze maar in de ROM".
+- In de ROM en de battle sim: Axolaunch 1 Ember · 1 Fairy Wind · 4 Baby-Doll Eyes · 8 Disarming Voice · 12 Flame Charge · 16 Echoed Voice · 20 Fire Spin · 24 Draining Kiss · 28 Flame Burst · 32 Mystical Fire · 36 Hyper Voice · 40 Lava Plume · 44 Agility · 48 Alluring Voice; Pyrowyrm 0 Overheat + dezelfde moves + 52 Heat Wave · 56 Misty Explosion · 60 Boomburst · 64 Grand Finale.
+- TM's: Calm Mind, Toxic, Hidden Power, Sunny Day, Light Screen, Protect, Dazzling Gleam, Solar Beam, Psychic, Shadow Ball, Double Team, Reflect, Flamethrower, Fire Blast, Nasty Plot, Facade, Secret Power, Rest, Will-O-Wisp, Tailwind, Heat Wave, Substitute, Baton Pass, Weather Ball, Flash; Pyrowyrm ook Hyper Beam, Dragon Pulse, Fly. Egg moves: Wish, Heal Bell, Charm, Sweet Kiss, Spotlight, Amnesia.
+- Lijn helemaal compleet (geen `// VOORLOPIG`).
+
+### [v.0.0.1533] - Gnome-lijn: lore, stats, abilities Gnometrotter, alleen mannelijk
+- Jordi: "Eens met evolutie methode A", "Eens met de A stats. Eens met omgeving meenemen, dan brengt gras pollen. We doen alleen mannelijk". Lore letterlijk in `docs/concept/POKEMON.md` → Gnome-lijn.
+- In de ROM en de battle sim (HP/Atk/Def/SpA/SpD/Spe): Gnomini 50/50/50/30/50/40, Gnomad 75/75/70/40/65/60, Gnometrotter Rock 90/110/125/50/80/50, Ice 90/125/85/50/75/80, Grass 100/95/95/60/95/60; Sand Stream / Snow Warning / Pollen Season met Own Tempo in slot 2; Gnomini → Gnomad lv 20.
+- Gnomad → Gnometrotter (2000 stappen, vorm naar plek) wacht op de gebieden. Voorstellen categorie, Pokédex, learnsets, TM's en egg moves staan klaar.
+
+### [v.0.0.1534] - Stinkling-lijn: lore en Pokédex-voorstellen
+- Lore van Jordi letterlijk vastgelegd in `POKEMON.md` → Stinkling-lijn, met Pokédex-voorstellen A/B per fase; keuzes wachten op Jordi.
+
+### [v.0.0.1535] - Huacasa: technische velden, Pokédex, stats, learnset: compleet
 - Technische velden naar Snorlax: catch rate 25, EXP 189, Slow, 40 cycli (in de ROM en de battle sim).
 - Jordi: "Temple, A, Arena Trap, Solid Rock, sp atk hoog en def hoog. Veel HP, die 530 build goed en speed 15, moet een van de traagste pokemon in de game zijn".
 - In de ROM en de battle sim: categorie Temple, Pokédex A, Arena Trap / Solid Rock, stats 120/50/140/125/80/15 (HP/Atk/Def/SpA/SpD/Spe, 530), EV Defense 2.

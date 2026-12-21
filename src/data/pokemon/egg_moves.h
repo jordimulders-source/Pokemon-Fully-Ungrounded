@@ -6570,10 +6570,22 @@ static const u16 sPitaleapEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
 static const u16 sPitarexEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
     MOVE_UNAVAILABLE,
 };
-static const u16 sAxolaunchEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sAxolaunchEggMoveLearnset[] = {
+    MOVE_WISH,
+    MOVE_HEAL_BELL,
+    MOVE_CHARM,
+    MOVE_SWEET_KISS,
+    MOVE_SPOTLIGHT,
+    MOVE_AMNESIA,
     MOVE_UNAVAILABLE,
 };
-static const u16 sPyrowyrmEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sPyrowyrmEggMoveLearnset[] = {
+    MOVE_WISH,
+    MOVE_HEAL_BELL,
+    MOVE_CHARM,
+    MOVE_SWEET_KISS,
+    MOVE_SPOTLIGHT,
+    MOVE_AMNESIA,
     MOVE_UNAVAILABLE,
 };
 static const u16 sSipmateEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)

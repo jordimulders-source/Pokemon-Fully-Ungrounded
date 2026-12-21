@@ -7028,6 +7028,14 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Eigen animatie Calamity r1 (`data/battle_anim_scripts_fu_l.s`, `src/battle_anim_fu_l.c`), GIF in `docs/concept/moves/calamity/r1/`.
 - In de ROM en de battle sim.
 
-### [v.0.0.1549] - Capykart: nieuwe ability (werknaam Rocket Start)
+### [v.0.0.1549] - Jungle Runner: Speed ×2
+- Jordi: "Ja, zet Jungle Runner op ×2". Jungle Runner (Pitaling-lijn) verdubbelt nu de Speed op Grassy Terrain, zoals Surge Surfer op Electric Terrain; test bijgewerkt.
+
+### [v.0.0.1550] - Hornlet-lijn helemaal compleet, signature move Twin Blades
+- Jordi: "Alles overnemen" en "en bouw een animatie". Categorie, abilities, stats, evolutie, egg group, geslacht, maten, learnsets, TM's en egg moves van Hornlet, Impalar en Kudoro in de ROM en de battle sim (waarden in `POKEMON.md` → Hornlet-lijn).
+- Nieuwe move Twin Blades (Kudoro; Steel, fysiek, 90, 100%, 15 PP, hogere critkans, snijdend), test `test/battle/grounded/fu_twin_blades.c`.
+- Eigen animatie r1 (`data/battle_anim_scripts_fu_twin_blades.s`, `src/battle_anim_fu_twin_blades.c`): twee hoornzwaarden rijzen op, kruisen in een groet en houwen een X door het doelwit. GIF's: `docs/concept/moves/twin_blades/r1/`.
+
+### [v.0.0.1551] - Capykart: nieuwe ability (werknaam Rocket Start)
 - Jordi: "Capykart krijgt een +1 attack boost voor elke priority move die die gebruikt, nieuwe ability".
 - `ABILITY_ROCKET_START` in de game en de battle sim: Attack +1 na elke priority-move die hij uitvoert (ook bij een misser en bij Protect; niet als hij niet kan bewegen). Straight Line telt alleen de eerste keer op rij, want daarna heeft hij geen prioriteit. Test: `test/battle/grounded/fu_rocket_start.c`.

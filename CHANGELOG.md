@@ -6864,3 +6864,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1520] - Hornlet-lijn: technische velden en voorstellen
 - Technische velden Hornlet, Impalar en Kudoro (naar de Tinkatink-lijn): catch rate 190/90/45, EXP 59/133/253, Medium Slow, 20 cycli. In de ROM en de battle sim.
 - Voorstellen categorie, abilities, stats, evolutie, egg group, maten en signature-idee in `POKEMON.md` → Hornlet-lijn (open; lore volgt van Jordi).
+
+### [v.0.0.1521] - Mate-lijn: evolutie, maten, egg groups
+- Jordi: "20 kg goed, lv 26, rest prima".
+- In de ROM en de battle sim: Sipmate → Rowmate lv 26; Grass/Water 1; 50% vrouwelijk; 0,4 m / 4,0 kg en 1,5 m / 20,0 kg (Pokédex-schaal naar soorten met dezelfde lengte). Alleen de moves staan nog als `// VOORLOPIG`.
+- Voorstel learnsets, TM's en egg moves in `POKEMON.md` → Mate-lijn (open).

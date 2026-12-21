@@ -2424,25 +2424,25 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .catchRate = 190,
         .expYield = 56,
         .evYield_Speed = 1,
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_GRASS, EGG_GROUP_WATER_1),
         .abilities = { ABILITY_VITAL_SPIRIT, ABILITY_HUSTLE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Sipmate"),
         .cryId = CRY_SIPMATE,
         .natDexNum = NATIONAL_DEX_SIPMATE,
         .categoryName = _("Gourd"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 4,
+        .weight = 40,
         .description = COMPOUND_STRING(
             "It is always on the move, carrying\n"
             "high-quality mate to every corner\n"
             "of the Sielo region."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonScale = 491,
+        .pokemonOffset = 17,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Sipmate,
@@ -2466,6 +2466,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_S)
         FOOTPRINT(Sipmate)
+        .evolutions = EVOLUTION({EVO_LEVEL, 26, SPECIES_ROWMATE}),
         .levelUpLearnset = sSipmateLevelUpLearnset,
         .teachableLearnset = sSipmateTeachableLearnset,
         .eggMoveLearnset = sSipmateEggMoveLearnset,
@@ -2483,27 +2484,27 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .catchRate = 75,
         .expYield = 168,
         .evYield_SpDefense = 2,
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_GRASS, EGG_GROUP_WATER_1),
         .abilities = { ABILITY_HOSPITALITY, ABILITY_SWIFT_SWIM, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Rowmate"),
         .cryId = CRY_ROWMATE,
         .natDexNum = NATIONAL_DEX_ROWMATE,
         .categoryName = _("Paddler"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 15,
+        .weight = 200,
         .description = COMPOUND_STRING(
             "Rowmate work in teams. They create\n"
             "the water they paddle through and\n"
             "can serve it at any temperature."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .trainerScale = 268,
+        .trainerOffset = -1,
         .frontPic = gMonFrontPic_Rowmate,
         .frontPicSize = MON_COORDS_SIZE(64, 48),
         .frontPicYOffset = 1,

@@ -1023,6 +1023,8 @@ enum __attribute__((packed)) Move
     MOVE_SAUNA_SESSION, // FU: Yetitowel
     MOVE_TWIN_BLADES, // FU: Kudoro
     MOVE_GLITCH_CITY, // FU: Malhydra
+    MOVE_TIME_STOP, // FU: Grainglass-lijn
+    MOVE_BONE_CRUSHER, // FU: Alphyena
     MOVES_COUNT_GEN9,
 
     // Add any custom moves here, not further down!

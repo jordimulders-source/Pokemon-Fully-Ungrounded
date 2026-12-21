@@ -6561,13 +6561,31 @@ static const u16 sWagogogonEggMoveLearnset[] = {
 static const u16 sHexpressEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sPitalingEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sPitalingEggMoveLearnset[] = {
+    MOVE_COVET,
+    MOVE_INGRAIN,
+    MOVE_SYNTHESIS,
+    MOVE_SPIKY_SHIELD,
+    MOVE_NEEDLE_ARM,
+    MOVE_STRENGTH_SAP,
     MOVE_UNAVAILABLE,
 };
-static const u16 sPitaleapEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sPitaleapEggMoveLearnset[] = {
+    MOVE_COVET,
+    MOVE_INGRAIN,
+    MOVE_SYNTHESIS,
+    MOVE_SPIKY_SHIELD,
+    MOVE_NEEDLE_ARM,
+    MOVE_STRENGTH_SAP,
     MOVE_UNAVAILABLE,
 };
-static const u16 sPitarexEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sPitarexEggMoveLearnset[] = {
+    MOVE_COVET,
+    MOVE_INGRAIN,
+    MOVE_SYNTHESIS,
+    MOVE_SPIKY_SHIELD,
+    MOVE_NEEDLE_ARM,
+    MOVE_STRENGTH_SAP,
     MOVE_UNAVAILABLE,
 };
 static const u16 sAxolaunchEggMoveLearnset[] = {
@@ -6725,10 +6743,16 @@ static const u16 sErrorlogEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
 static const u16 sMalhydraEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
     MOVE_UNAVAILABLE,
 };
-static const u16 sGuaraneyeEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sGuaraneyeEggMoveLearnset[] = {
+    MOVE_CONFUSE_RAY,
+    MOVE_DESTINY_BOND,
+    MOVE_WORRY_SEED,
+    MOVE_SPITE,
+    MOVE_INGRAIN,
+    MOVE_CURSE,
     MOVE_UNAVAILABLE,
 };
-static const u16 sGuarangleEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sGuarangleEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sSloshieEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
@@ -6751,13 +6775,19 @@ static const u16 sStinklingEggMoveLearnset[] = {
 static const u16 sHoatoxinEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sGrainglassEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sGrainglassEggMoveLearnset[] = {
+    MOVE_ANCIENT_POWER,
+    MOVE_GRAVITY,
+    MOVE_SPEED_SWAP,
+    MOVE_ENCORE,
+    MOVE_ALLY_SWITCH,
+    MOVE_POWER_SPLIT,
     MOVE_UNAVAILABLE,
 };
-static const u16 sBrainglassEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sBrainglassEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sMainglassEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sMainglassEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sPecklithEggMoveLearnset[] = {

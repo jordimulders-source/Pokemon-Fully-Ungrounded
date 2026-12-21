@@ -7085,5 +7085,90 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1559] - Calamity: animatie r2 (korter)
 - Jordi: "ja is iets aan de lange kant". Calamity-animatie van 5,8 naar 2,9 s: drie vuurballen in plaats van rondcirkelende dwaallichten, twee golven paarse helvlammen, snellere fades en flitsen. GIF in `docs/concept/moves/calamity/r2/`.
 
-### [v.0.0.1560] - Calamity: animatie r3 (r1, alleen sneller)
+### [v.0.0.1560] - Eigen soorten krijgen precies hun goedgekeurde TM-lijst
+- Jordi: "harvestilt moet pollen haze behouden, voor de rest allemaal akkoord".
+- Automatisch toegevoegde TM's weg: Disco Inferno (13 soorten), Updraft (8), Lager Lagoon en Vintage Spill (Gumfish, Blobble, Sipmate, Rowmate), Dim Mak (Palpaca, Llamauler, Cholucha), Rolling Thunder (Hornlet, Impalar, Kudoro), Pollen Haze (Tillegs, Pupoodle, Flytron).
+- Gebleven en in de lijst gezet: Pollen Haze (Harvestilt, Gnometrotter Grass), Rolling Thunder (Cholucha), Cold Shoulder (Gnometrotter Ice). Return blijft via de algemene lijst.
+- `make_teachables.py`: soorten met een `tm`-lijst in `fu_data.json` slaan de automatische regels voortaan over. In de game en de battle sim.
+
+### [v.0.0.1560] - Grainglass-lijn compleet + signature move Time Stop
+- Jordi: "mainglass traag, A ok als abilities, time stop ok, bouw een animatie, 25 en 45 ok".
+- Nieuwe move Time Stop (Psychic, special, 40, 100%, 10 PP, prioriteit +3; alleen de eerste beurt, het doelwit verliest zijn beurt) in de game en de battle sim; test in `test/battle/grounded/fu_time_stop.c`.
+- Eigen animatie r1 (`data/battle_anim_scripts_fu_time_stop.s`, `src/battle_anim_fu_time_stop.c`, sprites uit `docs/concept/moves/time_stop/maak_gfx.py`). GIF's: `docs/concept/moves/time_stop/r1/`.
+- In de ROM: abilities van de hele lijn, evolutie lv 25 en 45, stats Mainglass 90/60/85/125/95/55.
+- Learnsets van de hele lijn in de ROM (Jordi: "brainglass en mainglass moeten meer moves, die passen bij hun lore", daarna "Learnsets goed"): Grainglass 12, Brainglass 27, Mainglass 39 moves; Time Stop op lv 12, Psyshock en Wish bij de evolutie. Lijst en redenen: `POKEMON.md` → Grainglass-lijn.
+- Jordi, 21 dec: "animatie goed, rest ook akkoord, maak de lijn compleet". Animatie r1 goedgekeurd; ook in de ROM en de battle sim: categorieën Timekeeper / Brainstorm / Djinn, Pokédex, stats Grainglass 45/30/65/65/55/35 en Brainglass 60/40/60/100/75/45, egg groups Amorphous/Mineral, 50% vrouwelijk, 0,4 m / 6,0 kg, 1,0 m / 18,0 kg en 2,2 m / 120,0 kg, TM's en egg moves. Geen `// VOORLOPIG` meer.
+
+### [v.0.0.1561] - Sauna Session: eigen animatie (r1); Sloshie-lijn categorie, Pokédex en Thick Fat
+- Jordi: "Maak de animatie" · "categorie A ja, pokedex akkoord, thick fat ook".
+- Animatie Sauna Session r1: stapel stenen valt neer en gaat gloeien, houten lepel giet water op, stoom vult het hele veld, iedereen kleurt warm; battlers blijven op hun plek (`src/battle_anim_fu_sauna_session.c`, GIF's in `docs/concept/moves/sauna_session/r1/`).
+- Sloshie-lijn: Snowman / Sauna / Sauna Yeti, Pokédex-teksten, tweede ability Thick Fat voor de hele lijn. Learnset, TM's en egg moves volgen.
+
+### [v.0.0.1562] - Hiking Trail: eigen animatie met een pad en een landschap per vorm (r3)
+- Jordi: "de animaties vind ik niet goed, passen niet echt bij hiking trail, moetn eigenlijk een soort pad vormen en de achtergrond moet veranderen".
+- De achtergrond verandert in een canyon (Rock), ijsgrot (Ice) of groene heuvels (Grass); een pad (stapstenen, ijsschotsen, zandgrond met gras) groeit naar het doelwit, schoenafdrukken lopen eroverheen, klap met brokken of bladeren.
+- `data/battle_anim_scripts_fu_k.s`, `src/battle_anim_fu_k.c`, padstukken uit `tools/grounded/maptools/fu_trail_art.py`; GIF's in `docs/concept/moves/hiking_trail/r3/`.
+
+### [v.0.0.1563] - Pitaling-lijn: learnset-voorstel ronde 2
+- Jordi: "leap en rex iets meer moves". Voorstel ronde 2 voor Pitaleap en Pitarex in `POKEMON.md` → Pitaling-lijn (open).
+
+### [v.0.0.1564] - Sunova: technische velden en voorstellen
+- Catch rate 45, EXP 255, Medium Slow, egg group Grass, 50% en 20 cycli in de ROM en de battle sim.
+- Voorstellen ronde 1 (categorie, Pokédex, abilities, stats, evolutie, maten, signature move) in `POKEMON.md` → Sunova (open).
+
+### [v.0.0.1565] - Shuppetto: technische velden en voorstellen
+- Technische velden naar Banette in de ROM en de battle sim: catch rate 45, EXP 248, EV Attack 3, Fast, 25 cycli, vriendschap 35, Amorphous, 50% vrouwelijk.
+- Voorstellen ronde 1 (categorie, Pokédex, stats, abilities, evolutie, signature move, maten) in `POKEMON.md` → Shuppetto; wachten op Jordi.
+
+### [v.0.0.1566] - Guaraneye-lijn helemaal compleet: learnsets, TM's, egg moves, maten
+- Jordi: "Alles akkoord". Animatie Decoy Drop r1 goedgekeurd.
+- Guaraneye: 1 Astonish · 1 Leer · 4 Vine Whip · 8 Wrap · 12 Leech Seed · 16 Bullet Seed · 20 Scary Face · 24 Shadow Sneak · 28 Shadow Claw · 32 Seed Bomb · 36 Sucker Punch · 40 Synthesis · 44 Phantom Force.
+- Guarangle: 0 en 1 Decoy Drop · tot lv 32 gelijk aan Guaraneye · 35 Glare · 39 Sucker Punch · 43 Grav Apple · 47 Synthesis · 51 Phantom Force · 55 Strength Sap · 60 Power Whip.
+- Egg groups Grass/Amorphous, 50% vrouwelijk, 0,5 m / 3,0 kg en 1,9 m / 48,0 kg; TM's en egg moves in `POKEMON.md`. Geen `// VOORLOPIG` meer; game en battle sim bouwen.
+
+### [v.0.0.1567] - Hiking Trail goedgekeurd
+- Jordi: "Hiking Trail is goed" (90 power, bijeffecten per vorm, animatie r3). Gnome-lijn: alleen de evolutie Gnomad → Gnometrotter wacht nog op de gebieden.
+
+### [v.0.0.1568] - Glitch City: extra melding
+- Jordi: "nee houd glitch city wel, dat is grappig, maar doe er nog een melding bij". De kapotte achtergrond blijft staan zolang de move duurt; bij het aanzetten komt er na "Type matchups were turned upside down!" een tweede melding: "The battlefield is stuck in Glitch City!".
+
+### [v.0.0.1569] - Dundragoon: Dragon Rush-evolutie, technische velden en voorstellen
+- In de ROM en de battle sim: catch rate 45, EXP 182, Medium Fast, Field, 50% vrouwelijk (naar Dudunsparce en Dunsparce), Pokédex-kleur geel in plaats van roze.
+- Jordi: "hij evolueert zodra die een dragon move leert" en "Dragon Rush op lv 35". Dunsparce leert Dragon Rush op lv 35 en evolueert dan in Dundragoon.
+- Voorstellen voor categorie, abilities, stats en maten in `POKEMON.md` → Dundragoon (open).
+
+### [v.0.0.1570] - Pitaling-lijn helemaal compleet: learnsets, TM's, egg moves
+- Jordi: "Ja, zet learnset, TM's en egg moves erin".
+- Pitaling: 1 Tackle · 1 Leafage · 4 Sweet Scent · 8 Fake Tears · 12 Razor Leaf · 16 Leech Seed · 20 Grassy Terrain · 24 Breaking Swipe · 28 Syrup Bomb · 32 Seed Bomb · 36 Teeter Dance · 40 Grav Apple · 44 Power Whip.
+- Pitaleap: 0 Grassy Glide · Pitaling t/m 32 · 33 Bite · 35 Agility · 36 Double Hit · 38 Dragon Claw · 40 Trop Kick · 41 Leaf Blade · 43 Scale Shot · 44 Sucker Punch · 46 Crunch · 47 Power Whip · 50 Dragon Dance.
+- Pitarex: 0 Dragon Tail · alles van Pitaleap · 48 Wide Guard · 50 Zen Headbutt · 52 Strength Sap · 53 Iron Tail · 55 Slam · 56 Dragon Hammer · 58 Wood Hammer · 59 Outrage · 62 Head Smash · 65 Spiky Shield.
+- TM's: Toxic, Bullet Seed, Hidden Power, Sunny Day, Protect, Giga Drain, Solar Beam, Return, Dig, Brick Break, Double Team, Facade, Secret Power, Rest, Substitute, Energy Ball, Swords Dance, Dragon Claw, Dragon Pulse, Wood Hammer, Knock Off, Rock Tomb, Taunt, Fake Out, Cut, Strength, Rock Smash; vanaf Pitaleap U-turn, Dragon Dance, Dragon Rush, Iron Head; Pitarex ook Hyper Beam, Earthquake, Stone Edge, High Horsepower, Heavy Slam.
+- Egg moves (alle drie): Covet, Ingrain, Synthesis, Spiky Shield, Needle Arm, Strength Sap.
+- Lijn helemaal compleet (geen `// VOORLOPIG`). Game en battle sim bouwen.
+
+### [v.0.0.1571] - Krickestro: technische velden en voorstellen
+- Groeisnelheid, egg group, geslacht en broedtijd gelijk aan Kricketot/Kricketune; catch rate 45, EXP 225, lichaamskleur rood. In de ROM en de battle sim.
+- Voorstellen voor categorie, abilities, stats, evolutie, maten en signature move in `POKEMON.md` → Krickestro (open).
+
+### [v.0.0.1572] - Lunacrim: technische velden en voorstellen ronde 1
+- Technische velden in de ROM en de battle sim: catch rate 45, EXP 260, Fast, 25 cycli.
+- Voorstellen voor categorie, abilities, stats, evolutie en maten in `POKEMON.md` → Lunacrim (open).
+
+### [v.0.0.1573] - Sunova: stats, abilities, evolutie en Pokédex
+- Jordi: "akkoord, BST naar 540 en een cosmic attacking move die profiteert van mega sol".
+- In de ROM en de battle sim: Sunstar, Pokédex-tekst, Mega Sol / Heliotropism, stats 95/75/75/140/105/50 (540), 1,5 m / 12,0 kg, EXP 270, EV Sp. Atk 3; Sunflora evolueert bij een level-up terwijl hij Solar Beam kent.
+- Voorstellen voor de Cosmic-aanval (Solar Storm, Zenith, Daybreak), learnset en TM's in `POKEMON.md` → Sunova (open).
+
+### [v.0.0.1574] - Alphyena: technische velden en voorstellen
+- Jordi: "alphyena". Technische velden in de ROM en de battle sim: catch rate 45, EXP 260, Medium Fast, 15 cycli, 100% vrouwelijk (besloten op 22 nov).
+- Voorstellen (categorie, Pokédex, stats, abilities, evolutie, maten, signature-idee) in `POKEMON.md` → Alphyena (open).
+
+### [v.0.0.1575] - Alphyena: evolutie, stats, abilities en Bone Crusher met eigen animatie
+- Jordi: "Nee alleen vrouwelijke Mightyena evolven naar Alphyena op lvl 42. Bone Crusher goed en een stat upgrade over mightyena, maar zelfde build. Intimidate en Moxie".
+- Vrouwelijke Mightyena evolueert op lv 42; stats 95/120/75/65/80/95 (530, HP/Atk/Def/SpA/SpD/Spe); Intimidate / Moxie.
+- Nieuwe move Bone Crusher (Fighting, fysiek, 85, 100%, 10 PP, bijtmove, 20% Defense −1) in de game en de battle sim; test in `test/battle/grounded/fu_bone_crusher.c`.
+- Eigen animatie r1: een bot voor het doelwit barst bij de eerste beet en breekt bij de tweede doormidden. GIF's van beide kanten in `docs/concept/moves/bone_crusher/r1/`.
+- Voorstel learnset en TM's in `POKEMON.md` → Alphyena (open).
+
+### [v.0.0.1576] - Calamity: animatie r3 (r1, alleen sneller)
 - Jordi: "maar je hebt nu dingen geschrapt, hij moest alleen sneller". Alles van r1 terug (vier dwaallichten, drie golven paarse helvlammen, vier vlammen, drie flitsen), alleen sneller: 3,7 s (r1 5,8 s). Eigen snellere dwaallicht-sprite `gFuLFastWispOrbSpriteTemplate` in `src/battle_anim_fu_l.c`. GIF in `docs/concept/moves/calamity/r3/`. Les in `docs/lessen/CODE.md`.

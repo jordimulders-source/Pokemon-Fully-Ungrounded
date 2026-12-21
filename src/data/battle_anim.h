@@ -1447,6 +1447,9 @@ const struct BattleAnimation gBattleAnimTable[ANIM_TAG_COUNT] =
     BATTLE_ANIMATION(ANIM_TAG_FU_ECLIPSE, gBattleAnimSpriteGfx_FuEclipse, 0x2000, gBattleAnimSpritePal_FuEclipse), // FU: Totality
     BATTLE_ANIMATION(ANIM_TAG_FU_MOON_CHUNK, gBattleAnimSpriteGfx_FuMoonChunk, 0x0A00, gBattleAnimSpritePal_FuMoonChunk), // FU: Moonfall
     BATTLE_ANIMATION(ANIM_TAG_FU_HEAT_SHIELD, gBattleAnimSpriteGfx_FuHeatShield, 0x0800, gBattleAnimSpritePal_FuHeatShield), // FU: Re-entry
+    BATTLE_ANIMATION(ANIM_TAG_FU_TRAIL_ROCK, gBattleAnimSpriteGfx_FuTrailRock, 0x0900, gBattleAnimSpritePal_FuTrailRock), // FU: Hiking Trail
+    BATTLE_ANIMATION(ANIM_TAG_FU_TRAIL_ICE, gBattleAnimSpriteGfx_FuTrailIce, 0x0900, gBattleAnimSpritePal_FuTrailIce), // FU: Hiking Trail
+    BATTLE_ANIMATION(ANIM_TAG_FU_TRAIL_GRASS, gBattleAnimSpriteGfx_FuTrailGrass, 0x0900, gBattleAnimSpritePal_FuTrailGrass), // FU: Hiking Trail
 };
 
 const struct BattleAnimBackground gBattleAnimBackgroundTable[] =

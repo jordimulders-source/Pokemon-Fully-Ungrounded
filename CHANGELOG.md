@@ -6930,7 +6930,15 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Lore van Hornlet, Impalar en Kudoro (Jordi, letterlijk) in `POKEMON.md` → Hornlet-lijn.
 - Voorstellen Pokédex en abilities op basis van de lore; wachten op Jordi. Alleen documenten.
 
-### [v.0.0.1530] - Axolaunch-lijn compleet: learnsets, TM's, egg moves
+### [v.0.0.1530] - Blasphlamous: Competitive
+- Jordi: "Competitive goede idd". In de ROM en de battle sim: Blasphlamous Moxie / Competitive (Defiant eruit).
+- GIF van de geleende Calamity-animatie (Infernal Parade): `docs/concept/moves/calamity/geleend/`.
+
+### [v.0.0.1531] - Guaraneye-lijn: lore en voorstellen ronde 2
+- Lore van Guaraneye en Guarangle (Jordi, letterlijk) in `POKEMON.md` → Guaraneye-lijn.
+- Voorstellen ronde 2 op basis van de lore (vervangt ronde 1); wachten op Jordi.
+
+### [v.0.0.1532] - Axolaunch-lijn compleet: learnsets, TM's, egg moves
 - Jordi: "ja, zet ze maar in de ROM".
 - In de ROM en de battle sim: Axolaunch 1 Ember · 1 Fairy Wind · 4 Baby-Doll Eyes · 8 Disarming Voice · 12 Flame Charge · 16 Echoed Voice · 20 Fire Spin · 24 Draining Kiss · 28 Flame Burst · 32 Mystical Fire · 36 Hyper Voice · 40 Lava Plume · 44 Agility · 48 Alluring Voice; Pyrowyrm 0 Overheat + dezelfde moves + 52 Heat Wave · 56 Misty Explosion · 60 Boomburst · 64 Grand Finale.
 - TM's: Calm Mind, Toxic, Hidden Power, Sunny Day, Light Screen, Protect, Dazzling Gleam, Solar Beam, Psychic, Shadow Ball, Double Team, Reflect, Flamethrower, Fire Blast, Nasty Plot, Facade, Secret Power, Rest, Will-O-Wisp, Tailwind, Heat Wave, Substitute, Baton Pass, Weather Ball, Flash; Pyrowyrm ook Hyper Beam, Dragon Pulse, Fly. Egg moves: Wish, Heal Bell, Charm, Sweet Kiss, Spotlight, Amnesia.

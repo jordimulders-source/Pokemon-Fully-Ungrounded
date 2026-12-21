@@ -1219,6 +1219,14 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleTvScore = 3,
     },
 
+    [EFFECT_SAUNA_SESSION] = // FU: Sauna Session (Yetitowel)
+    {
+        .battleScript = BattleScript_EffectSaunaSession,
+        .battleTvScore = 7,
+        .battleFactoryStyle = FACTORY_STYLE_ENDURANCE,
+        .encourageEncore = TRUE,
+    },
+
     [EFFECT_HERBAL_GIFT] = // FU: Herbal Gift (Curiqui)
     {
         .battleScript = BattleScript_EffectHerbalGift,

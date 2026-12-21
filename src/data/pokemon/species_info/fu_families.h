@@ -1935,35 +1935,35 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_SCRAPSTACK] = // "Scrapstack"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 45,
+        .baseAttack    = 40,
+        .baseDefense   = 65,
+        .baseSpeed     = 20,
+        .baseSpAttack  = 25,
+        .baseSpDefense = 45,
         .types = MON_TYPES(TYPE_STEEL),
         .catchRate = 180,
         .expYield = 65,
-        .evYield_HP = 1, // VOORLOPIG
+        .evYield_Defense = 1,
         .genderRatio = MON_GENDERLESS,
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL),
         .abilities = { ABILITY_WEAK_ARMOR, ABILITY_DEFEATIST, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Scrapstack"),
         .cryId = CRY_SCRAPSTACK,
         .natDexNum = NATIONAL_DEX_SCRAPSTACK,
         .categoryName = _("Scrap Heap"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 6,
+        .weight = 450,
         .description = COMPOUND_STRING(
             "It can do little more than toss a few\n"
             "bits of scrap. Piece by piece, it rusts\n"
             "away where it was thrown together."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonScale = 422,
+        .pokemonOffset = 12,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Scrapstack,
@@ -1995,36 +1995,36 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_WAGOGOGON] = // "Wagogogon"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 60,
+        .baseAttack    = 95,
+        .baseDefense   = 65,
+        .baseSpeed     = 100,
+        .baseSpAttack  = 45,
+        .baseSpDefense = 55,
         .types = MON_TYPES(TYPE_STEEL, TYPE_GHOST),
         .catchRate = 90,
         .expYield = 157,
-        .evYield_HP = 1, // VOORLOPIG
+        .evYield_Speed = 2,
         .genderRatio = MON_GENDERLESS,
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL),
         .abilities = { ABILITY_SPEED_BOOST, ABILITY_RECKLESS, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GREEN,
         .speciesName = _("Wagogogon"),
         .cryId = CRY_WAGOGOGON,
         .natDexNum = NATIONAL_DEX_WAGOGOGON,
         .categoryName = _("Joyride"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 12,
+        .weight = 1500,
         .description = COMPOUND_STRING(
             "The ghosts inside are having innocent\n"
             "fun. Yet they sometimes go so fast that\n"
             "the shoddy parts give way, causing\n"
             "terrible crashes."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonScale = 282,
+        .pokemonOffset = 4,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Wagogogon,
@@ -2071,23 +2071,23 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL),
         .abilities = { ABILITY_SPEED_BOOST, ABILITY_RECKLESS, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GREEN,
         .speciesName = _("Hexpress"),
         .cryId = CRY_HEXPRESS,
         .natDexNum = NATIONAL_DEX_HEXPRESS,
         .categoryName = _("Ghost Train"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 32,
+        .weight = 5200,
         .description = COMPOUND_STRING(
             "Whole troops of ghosts ride along,\n"
             "thrilled by speeds they could only dream\n"
             "of back when they were still alive."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .trainerScale = 445,
+        .trainerOffset = 8,
         .frontPic = gMonFrontPic_Hexpress,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 0,
@@ -2530,21 +2530,21 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_FLYTRON] = // "Flytron"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 40,
+        .baseAttack    = 60,
+        .baseDefense   = 65,
+        .baseSpeed     = 70,
+        .baseSpAttack  = 30,
+        .baseSpDefense = 45,
         .types = MON_TYPES(TYPE_BUG, TYPE_ELECTRIC),
         .catchRate = 190,
         .expYield = 64,
-        .evYield_HP = 1, // VOORLOPIG
+        .evYield_Speed = 1,
         .genderRatio = PERCENT_FEMALE(75),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG),
         .abilities = { ABILITY_COMPOUND_EYES, ABILITY_STATIC, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Flytron"),
@@ -2604,7 +2604,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG),
         .abilities = { ABILITY_POISON_TOUCH, ABILITY_STATIC, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Buzzquito"),

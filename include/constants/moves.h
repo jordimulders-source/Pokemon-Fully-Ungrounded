@@ -1020,6 +1020,7 @@ enum __attribute__((packed)) Move
     MOVE_CALAMITY, // FU: Blasphlamous
     MOVE_SAUNA_SESSION, // FU: Yetitowel
     MOVE_TRAIL_MIX, // FU: Gnometrotter
+    MOVE_TWIN_BLADES, // FU: Kudoro
     MOVES_COUNT_GEN9,
 
     // Add any custom moves here, not further down!

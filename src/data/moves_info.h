@@ -26580,4 +26580,28 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_Rest, // FU: voorlopig geleend
     },
+
+    [MOVE_TWIN_BLADES] = // FU: signature Kudoro (Jordi, 21 dec: "een signature move steel met zwaarden ok", "Alles overnemen")
+    {
+        .name = COMPOUND_STRING("Twin Blades"),
+        .description = COMPOUND_STRING(
+            "Slashes with two horns like\n"
+            "swords. High critical ratio."),
+        .effect = EFFECT_HIT,
+        .power = 90,
+        .type = TYPE_STEEL,
+        .accuracy = 100,
+        .criticalHitStage = 1,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .slicingMove = TRUE,
+        .contestEffect = CONTEST_EFFECT_BETTER_IF_LAST,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_TwinBlades, // FU: data/battle_anim_scripts_fu_twin_blades.s
+    },
 };

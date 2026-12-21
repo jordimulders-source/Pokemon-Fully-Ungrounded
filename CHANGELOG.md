@@ -6957,7 +6957,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - In de ROM en de battle sim: categorie Glitch / Bug / Virus, Pokédex-teksten, Missingraph. → Errorlog lv 28, Errorlog → Malhydra lv 40 met nog een Errorlog in het team.
 - Voorstellen nieuwe ability (hele lijn), nieuwe stats en signature move Glitch City in `POKEMON.md` → Missingraph.-lijn (open).
 
-### [v.0.0.1536] - Mate-lijn helemaal compleet: learnsets, TM's, egg moves
+### [v.0.0.1536] - Sputnot-lijn: lore, stats, abilities, evolutie
+- Jordi: "Cosmodome is niet snel nee, trage special tank goede, abilities goede suggestie. 30 en 55 goed. Beacon, Satellite, Station".
+- In de ROM en de battle sim: Sputnot 40/35/65/70/55/35 (300), Orbiwatch 60/50/90/100/75/45 (420), Cosmodome 85/70/125/135/115/70 (600) (HP/Atk/Def/SpA/SpD/Spe); Levitate / Download; evolutie lv 30 en 55; genderloos, Mineral, maten.
+- Voorstellen Pokédex, learnset, TM's en egg moves in `docs/concept/POKEMON.md` → Sputnot-lijn.
+
+### [v.0.0.1537] - Mate-lijn helemaal compleet: learnsets, TM's, egg moves
 - Jordi: "Learnset goed, TM's en egg moves ook prima".
 - In de ROM en de battle sim: learnsets Sipmate (tot lv 40 Hydro Pump) en Rowmate (lv 0 Flip Turn; Helping Hand, Aqua Ring, Grassy Terrain op lv 1; Life Dew, Pollen Puff, Hydro Steam, Strength Sap, Wish, Water Spout), TM's (Rowmate ook Ice Beam, Super Splash, Waterfall), egg moves Synthesis, Soak, Ingrain, Refresh, Grass Whistle, Mist.
 - Geen `// VOORLOPIG` meer: de lijn is helemaal compleet.

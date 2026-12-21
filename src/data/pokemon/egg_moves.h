@@ -6743,6 +6743,12 @@ static const u16 sHoatoxinEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
     MOVE_UNAVAILABLE,
 };
 static const u16 sGrainglassEggMoveLearnset[] = {
+    MOVE_ANCIENT_POWER,
+    MOVE_GRAVITY,
+    MOVE_SPEED_SWAP,
+    MOVE_ENCORE,
+    MOVE_ALLY_SWITCH,
+    MOVE_POWER_SPLIT,
     MOVE_UNAVAILABLE,
 };
 static const u16 sBrainglassEggMoveLearnset[] = {

@@ -6420,3 +6420,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1425] - Hummlet-lijn: abilities
 - Jordi: "Abilities A". Hummlet Early Bird / Infiltrator, Soulibri Soul-Heart / Infiltrator. In de ROM en de battle sim.
 - Soul-Heart-berekening voor de Soulibri-stats in `POKEMON.md` → Hummlet-lijn.
+
+### [v.0.0.1426] - Chiselcub-lijn: lengte/gewicht en egg groups
+- Jordi: "Ja, mineral ook". Chiselcub 0,5 m / 40,0 kg, Mosaguar 1,4 m / 180,0 kg; egg groups Field/Mineral. Open: learnset, TM's, egg moves.

@@ -26482,4 +26482,29 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .makesContact = TRUE,
         .battleAnimScript = gBattleAnimMove_FullSteam, // FU: data/battle_anim_scripts_fu_i.s
     },
+
+    [MOVE_GRAND_FINALE] = // FU: signature Pyrowyrm (Jordi, 21 dec: "Grand Finale voor Pyrowyrm")
+    {
+        .name = COMPOUND_STRING("Grand Finale"),
+        .description = COMPOUND_STRING(
+            "A dazzling firework show. The\n"
+            "user must recharge next turn."),
+        .effect = EFFECT_HIT,
+        .power = 150,
+        .type = TYPE_FAIRY,
+        .accuracy = 90,
+        .pp = 5,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_RECHARGE,
+            .self = TRUE,
+        }),
+        .contestEffect = CONTEST_EFFECT_JAMS_OTHERS_BUT_MISS_ONE_TURN,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_GrandFinale, // FU: data/battle_anim_scripts_fu_j.s
+    },
 };

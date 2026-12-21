@@ -6459,3 +6459,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Ill Omen naast Shadow Tag". Bootoo: Shadow Tag / Ill Omen.
 - Nieuwe ability **Ill Omen** (`ABILITY_ILL_OMEN`, "Foes lose all added effects."): moves van tegenstanders van Bootoo krijgen geen bijeffecten (zoals Sheer Force ze schrapt, maar dan bij de tegenstander en zonder extra kracht), ook niet bij Bootoo's partner of op de aanvaller zelf (Flame Charge); gegarandeerde effecten blijven. `IsIllOmenActiveAgainst` in `SetMoveEffect`.
 - Test `test/battle/grounded/fu_ill_omen.c` (3 tests geslaagd); `make` en `make battlesim` bouwen.
+
+### [v.0.0.1436] - Globsnail-lijn: lore en eerste voorstellen
+- Lore van Globsnail, Clionice en Cryomet (Jordi, letterlijk) in `POKEMON.md` → Globsnail-lijn.
+- Voorstellen (open): categorie, Pokédex, abilities, stats, evolutie.

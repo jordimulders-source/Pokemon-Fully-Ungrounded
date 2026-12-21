@@ -7013,3 +7013,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1546] - Glyptot-lijn helemaal compleet: categorie, egg group, geslacht
 - Jordi: "Alle drie goed". In de ROM en de battle sim: categorie Armored / Bulwark, egg group Field, 12,5% vrouwelijk.
 - Geen `// VOORLOPIG` meer: de lijn is helemaal compleet.
+
+### [v.0.0.1547] - Trail Mix wordt Hiking Trail: type naar de vorm van Gnometrotter
+- Jordi: "Hiking Trail is grappiger, en dan animatie, het idee was meer dat die per type verandert van de gnometrotter, dus of rock of ice of grass" · "niet afhankelijk van weer of omgeving".
+- Hiking Trail: fysiek, vast 90 power, 100 accuracy, 10 PP. Rock-vorm: Rock, 20% Accuracy −1; Ice-vorm: Ice, 10% bevriezen; Grass-vorm: Grass, 20% verlammen. Het movemenu toont het juiste type.
+- Animatie r2 per vorm (`docs/concept/moves/hiking_trail/r2/`; r1 = de oude weerversie); tests in `test/battle/grounded/fu_hiking_trail.c`.

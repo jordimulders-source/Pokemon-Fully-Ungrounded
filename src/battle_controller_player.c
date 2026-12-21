@@ -1784,7 +1784,8 @@ static void MoveSelectionDisplayMoveType(enum BattlerId battler)
     {
         if (speciesId == SPECIES_OGERPON_WELLSPRING || speciesId == SPECIES_OGERPON_WELLSPRING_TERA
          || speciesId == SPECIES_OGERPON_HEARTHFLAME || speciesId == SPECIES_OGERPON_HEARTHFLAME_TERA
-         || speciesId == SPECIES_OGERPON_CORNERSTONE || speciesId == SPECIES_OGERPON_CORNERSTONE_TERA)
+         || speciesId == SPECIES_OGERPON_CORNERSTONE || speciesId == SPECIES_OGERPON_CORNERSTONE_TERA
+         || speciesId == SPECIES_GNOMETROTTER_ROCK || speciesId == SPECIES_GNOMETROTTER_ICE || speciesId == SPECIES_GNOMETROTTER_GRASS) // FU: Hiking Trail
             type = GetSpeciesType(speciesId, 1);
     }
     else if (GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS

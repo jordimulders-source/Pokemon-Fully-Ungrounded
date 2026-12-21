@@ -24582,7 +24582,7 @@ static const struct LevelUpMove sGnomadLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 static const struct LevelUpMove sGnometrotterRockLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 0, MOVE_TRAIL_MIX),
+    LEVEL_UP_MOVE( 0, MOVE_HIKING_TRAIL),
     LEVEL_UP_MOVE( 0, MOVE_ROCK_SLIDE),
     LEVEL_UP_MOVE( 1, MOVE_ROCK_THROW),
     LEVEL_UP_MOVE( 1, MOVE_SMACK_DOWN),
@@ -24613,7 +24613,7 @@ static const struct LevelUpMove sGnometrotterRockLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 static const struct LevelUpMove sGnometrotterIceLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 0, MOVE_TRAIL_MIX),
+    LEVEL_UP_MOVE( 0, MOVE_HIKING_TRAIL),
     LEVEL_UP_MOVE( 0, MOVE_AVALANCHE),
     LEVEL_UP_MOVE( 1, MOVE_POWDER_SNOW),
     LEVEL_UP_MOVE( 1, MOVE_ICE_SHARD),
@@ -24644,7 +24644,7 @@ static const struct LevelUpMove sGnometrotterIceLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 static const struct LevelUpMove sGnometrotterGrassLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 0, MOVE_TRAIL_MIX),
+    LEVEL_UP_MOVE( 0, MOVE_HIKING_TRAIL),
     LEVEL_UP_MOVE( 0, MOVE_SEED_BOMB),
     LEVEL_UP_MOVE( 1, MOVE_LEAFAGE),
     LEVEL_UP_MOVE( 1, MOVE_LEECH_SEED),

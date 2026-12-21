@@ -26534,14 +26534,14 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_InfernalParade, // FU: voorlopig geleend
     },
 
-    [MOVE_TRAIL_MIX] = // FU: signature Gnometrotter (Jordi, 21 dec: "soort secret power/weather ball idee")
+    [MOVE_HIKING_TRAIL] = // FU: signature Gnometrotter (Jordi, 21 dec: "soort secret power/weather ball idee")
     {
-        .name = COMPOUND_STRING("Trail Mix"),
+        .name = COMPOUND_STRING("Hiking Trail"),
         .description = COMPOUND_STRING(
-            "Type, power and added effect\n"
-            "change with the weather."),
-        .effect = EFFECT_WEATHER_BALL, // bijeffect per weer: GetTrailMixMoveEffect in battle_set_effect.c
-        .power = 50,
+            "Type and added effect depend\n"
+            "on the user's form."),
+        .effect = EFFECT_IVY_CUDGEL, // type = tweede type van de vorm; bijeffect: GetHikingTrailMoveEffect in battle_set_effect.c
+        .power = 90,
         .type = TYPE_FAIRY,
         .accuracy = 100,
         .pp = 10,
@@ -26552,6 +26552,6 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestCategory = CONTEST_CATEGORY_BEAUTY,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_TrailMix, // FU: data/battle_anim_scripts_fu_k.s
+        .battleAnimScript = gBattleAnimMove_HikingTrail, // FU: data/battle_anim_scripts_fu_k.s
     },
 };

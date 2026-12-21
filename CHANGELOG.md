@@ -6566,7 +6566,13 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - TM's: hele lijn Toxic, Hidden Power, Sunny Day, Rain Dance, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Dig; vanaf Purrpillar Play Rough, Dazzling Gleam, Thunder Wave, Light Screen, Reflect, Bug Buzz, Pollen Haze, Baton Pass; Lanymph ook Calm Mind, Psychic, Stored Power, Energy Ball, Giga Drain, Shadow Ball, Hyper Beam, Solar Beam, Tailwind, Updraft, Roost, Weather Ball, Trick Room, U-turn, Fly, Flash.
 - Lijn helemaal compleet (geen `// VOORLOPIG`); evolutie Purrpillar → Lanymph (level-up op de tepuis) wacht op het tepui-gebied.
 
-### [v.0.0.1464] - Scrapstack-lijn: evolutie lv 50, Reckless, Derail en Full Steam
+### [v.0.0.1464] - Cryomet: Perpetual Motion en stats
+- Jordi: "Perpetual Motion met effect 1, stats C, alleen fysiek en special power omgewisseld".
+- Nieuwe ability **Perpetual Motion** (`ABILITY_PERPETUAL_MOTION` = 331, "Nothing can stop it."): Speed kan niet omlaag door tegenstanders (ook Sticky Web), paralyse halveert zijn Speed niet, flincht niet (zoals Inner Focus), kan niet vastgezet worden (Mean Look, Shadow Tag, Arena Trap, binding; ook vluchten uit wilde gevechten) en hazards doen niets.
+- Cryomet: Perpetual Motion (tweede slot leeg, vraag open), stats 100/90/90/55/130/70 (535).
+- Test `test/battle/grounded/fu_perpetual_motion.c` (4 tests geslaagd); `make` en `make battlesim` bouwen.
+
+### [v.0.0.1465] - Scrapstack-lijn: evolutie lv 50, Reckless, Derail en Full Steam
 - Jordi: "Doe maar lvl 50 en reckless ipv rock head voor beide. Derail voor Wagogogon en Hexpress en Hexpress leert dan nog Full Steam". In de ROM en de battle sim: Wagogogon → Hexpress lv 50; beide Speed Boost / Reckless.
 - Nieuwe moves: Derail (Ghost, fysiek, 120, ⅓ terugslag) en Full Steam (Steel, fysiek, kracht naar snelheidsverschil zoals Electro Ball); animaties voorlopig geleend (Head Charge, Steel Roller).
 - Voorstel learnset ronde 1 (botsmoves, Jordi: "Alle moves die razendsnel tegen iemand aan botsen zijn mogen erin") in `POKEMON.md` → Scrapstack-lijn.

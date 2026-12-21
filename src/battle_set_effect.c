@@ -79,13 +79,14 @@ static void HandleSetEffectConfusion(struct BattleCalcValues *cv, struct SetEffe
 
 static void HandleSetEffectFlinch(struct BattleCalcValues *cv, struct SetEffect *se)
 {
-    if (cv->abilities[se->effectBattler] == ABILITY_INNER_FOCUS)
+    if (cv->abilities[se->effectBattler] == ABILITY_INNER_FOCUS
+     || cv->abilities[se->effectBattler] == ABILITY_PERPETUAL_MOTION) // FU: Cryomet
     {
         if (se->primary || se->certain)
         {
-            gLastUsedAbility = ABILITY_INNER_FOCUS;
+            gLastUsedAbility = cv->abilities[se->effectBattler];
             gBattlerAbility = se->effectBattler;
-            RecordAbilityBattle(se->effectBattler, ABILITY_INNER_FOCUS);
+            RecordAbilityBattle(se->effectBattler, cv->abilities[se->effectBattler]);
             gBattlescriptCurrInstr = se->script;
         }
         else

@@ -444,6 +444,8 @@ bool32 AI_CanBattlerEscape(enum BattlerId battler)
 
     if (GetConfig(B_GHOSTS_ESCAPE) >= GEN_6 && IS_BATTLER_OF_TYPE(battler, TYPE_GHOST))
         return TRUE;
+    if (gAiLogicData->abilities[battler] == ABILITY_PERPETUAL_MOTION) // FU: Cryomet
+        return TRUE;
     if (holdEffect == HOLD_EFFECT_SHED_SHELL)
         return TRUE;
 

@@ -898,7 +898,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 
 ### Lunacrim (evolutie van Lunatone, bloedmaan; Rock/Cosmic)
 - **Al besloten:** Rock/Cosmic (Jordi, 21 nov); "hij is nu de brokkelende blood moon. Hij behoudt alleen oog en neus" (Jordi, 22 nov, `sprites/lunatone_evo/SPEC.md`); signature Crimson Moon (Cosmic, special, 90/100, 10 PP, heelt de helft van de schade, ×1,5 's nachts; Jordi, 20 dec, `COSMIC.md`), in de code met animatie. Tegenhanger: Solclipse (Solrock).
-- **Technische velden (Claude, 21 dec):** catch rate 45, Fast en 25 cycli zoals Lunatone; EXP 260 zoals Farigiraf (ook een late evolutie van een losse soort). In de ROM.
+- **Technische velden (Claude, 21 dec):** Fast en 25 cycli zoals Lunatone; catch rate 30 en EXP 250 zoals tegenhanger Solclipse. In de ROM.
 - **Lunatone in de repo:** 90/55/115/105/95/30 (HP/Atk/Def/SpA/SpD/Spe, 490), alleen Levitate, genderloos, Mineral, 1,0 m / 168 kg, geen evolutie.
 - **Rock/Cosmic verdedigend (uit `types_info.h`):** zwak voor Fighting, Ground, Rock, Grass en Psychic; immuun voor Fairy; resisteert Fire (¼), Normal en Flying. Met Levitate valt Ground weg.
 - **Voorstellen ronde 1 (Claude, 21 dec; keuze open):**
@@ -908,20 +908,19 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Evolutie A lv 40 met Solrock in het team (Solclipse dan andersom), B lv 40 's nachts, C Moon Stone. Crimson Moon bij de evolutie.
   - Genderloos en Mineral zoals Lunatone; 1,5 m / 240,0 kg.
 - **Lore (Jordi, 21 dec, letterlijk):** "Lunacrim is een blood moon, maar wel in de laatste fase van zijn leven, steeds meer aan het afbrokkelen en verhitten, alsnog heeft die waarschijnlijk duizenden jaren" · "mensen zien het verschijnen van een lunacrim als een bad omen, maar het is een heel normaal proces, wat gek lijkt voor onze korte mensenlevens".
-- **Gekozen (Jordi, 21 dec, letterlijk):** "berserk akkoord" · "geen signature move nodig" · "evolutie A idd" · daarna "verwerk dat bij solclipse ook". In de ROM en de battle sim: Levitate / Berserk; Lunatone evolueert op lv 40 met Solrock in het team. Is Solrock al Solclipse, dan telt die ook (Claude: anders kan het paar niet allebei evolueren).
-- **Vraag aan Jordi:** betekent "geen signature move nodig" dat er niets extra's bij hoeft, of dat Crimson Moon (en Totality van Solclipse) eruit moet? Tot het antwoord blijft alles in de code en staat Crimson Moon in geen learnset.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "berserk akkoord" · "geen signature move nodig" · "evolutie A idd". In de ROM en de battle sim: Levitate / Berserk; Lunatone evolueert op lv 40 met Solrock in het team. Is Solrock al Solclipse, dan telt die ook (Claude: anders kan het paar niet allebei evolueren).
+- **Signature (Jordi, 21 dec, letterlijk):** "geen extra signature move". Crimson Moon blijft dus gewoon zijn signature.
+- **Solclipse** is in een apart gesprek uitgewerkt (Jordi, 21 dec: "solclipse heb ik in een apart gesprek aangepast"); de evolutie daar is hetzelfde, andersom. Solclipse is 550 (95/145/120/55/105/30), 2,0 m / 310,0 kg, categorie Eclipse.
 - **Voorstel Pokédex (Claude, 21 dec; open):**
   - A "A blood moon in the last phase of its / life. It crumbles and grows hotter, yet / it likely has thousands of years left."
   - B "People see it as a bad omen. In truth it / is a normal process that only seems odd / to those with short human lives."
-- **Open:** categorie, stats, geslacht/egg group/maten (voorstellen hierboven), Pokédex, learnset, TM's.
-
-### Solclipse (evolutie van Solrock, corona; Rock/Cosmic)
-- **Al besloten:** Rock/Cosmic (Jordi, 24 nov); "dat Solrock echt een meteoor is die aan elkaar vast zit en dat deze nu veel meer losgaat, dus de stenen zijn echt los en zweven eromheen" (Jordi, 22 nov, `sprites/solrock_evo/SPEC.md`); Totality (`COSMIC.md`) staat in de code. Tegenhanger: Lunacrim.
-- **Gekozen (Jordi, 21 dec, letterlijk, na de keuzes bij Lunacrim):** "verwerk dat bij solclipse ook". In de ROM en de battle sim: Solrock evolueert op lv 40 met Lunatone (of Lunacrim) in het team.
-- **Technische velden (Claude, 21 dec):** zoals Lunacrim: catch rate 45, EXP 260, Fast, 25 cycli. In de ROM.
-- **Vraag aan Jordi:** gelden Berserk en de lore ook voor Solclipse, of alleen de evolutie? Solrock is fysiek (Atk 125, SpA 55) en Berserk verhoogt Sp. Atk.
-- **Open:** abilities, lore, Pokédex, categorie, stats, maten, learnset, TM's.
-
+- **Voorstellen ronde 2 (Claude, 21 dec, gelijkgetrokken met Solclipse; vervangt ronde 1; open):**
+  - Categorie "Blood Moon" (Eclipse is al van Solclipse).
+  - Stats (HP/Atk/Def/SpA/SpD/Spe, alle 550) A 95/55/120/145/105/30 (spiegel van Solclipse), B 110/55/125/120/115/25 (muur die zichzelf heelt), C 90/55/100/145/90/70 (afgebrokkeld, sneller). Advies: A.
+  - Genderloos en Mineral zoals Lunatone; 2,0 m / 320,0 kg.
+  - Learnset: 0 Crimson Moon · 1 Crimson Moon, Lava Plume (hij verhit) · alles van Lunatone op dezelfde levels · nieuw 52 Heat Wave · 60 Gamma Burst.
+  - TM's: alles wat Lunatone kan: Calm Mind, Stored Power, Toxic, Hail, Hidden Power, Ice Beam, Blizzard, Hyper Beam, Light Screen, Protect, Rain Dance, Iron Head, Earthquake, Return, Psychic, Shadow Ball, Double Team, Reflect, Sandstorm, Stealth Rock, Nasty Plot, Facade, Secret Power, Rest, Trick Room, Weather Ball, Rock Tomb, Charge Beam, Icy Wind, Substitute, Baton Pass, Earth Power, Stone Edge, Power Gem, Flash; nieuw Flamethrower, Fire Blast, Heat Wave, Will-O-Wisp, Laser Beam, Heavy Slam. Genderloos, dus geen egg moves.
+- **Open:** Pokédex en ronde 2.
 
 ## Regional forms (besloten)
 - **Hitmontop: géén regional form, wel een nieuwe evolutie (capoeira), naam Hitmongroove** (Jordi, 7 nov) (Jordi, 5 nov: "zijn japanse naam is zelfs capoeira gebaseerd, dus we gaan hem alleen evolven"; Japans *Kapoerer*). De gewone Hitmontop blijft zoals hij is; hij krijgt een eigen, Braziliaans geïnspireerde evolutie die nog meer capoeira wordt. Hitmontop draait al op zijn kop (*pião de cabeça*), capoeira heeft ook de *ginga*, *bananeira*, *armada*, *negativa* en *meia lua*. **Zonder de rest van de Tyrogue-lijn.** Eerst alleen het ontwerp (Jordi, 5 nov: "ik wil puur naar design kijken, de rest komt daarna"). Richtingen in `IDEEEN.md` (5 nov): A mestre met berimbau (bananeira), B Besouro-kever (armada), C malandro (negativa). **Pose:** eenarmige handstand met V-split; **type Fighting/Ground** (Jordi 5 nov: "omdat die telkens aan de grond zit"; Dark past niet); ontwerp in `docs/concept/sprites/hitmontop_evo/SPEC.md`.

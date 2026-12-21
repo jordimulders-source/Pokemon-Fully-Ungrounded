@@ -104,6 +104,7 @@ extern const u8 BattleScript_BramblesSprang[]; // Project Grounded
 extern const u8 BattleScript_CounterfeitBallMaster[]; // Project Grounded
 extern const u8 BattleScript_DimMakUnaware[]; // Project Grounded
 extern const u8 BattleScript_TradeWindActivates[]; // Project Grounded
+extern const u8 BattleScript_PlowshareActivates[]; // FU
 extern const u8 BattleScript_MoveUsedIsTormented[];
 extern const u8 BattleScript_SelectingTormentedMoveInPalace[];
 extern const u8 BattleScript_SelectingNotAllowedMoveTaunt[];

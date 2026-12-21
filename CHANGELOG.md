@@ -7169,3 +7169,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe move Bone Crusher (Fighting, fysiek, 85, 100%, 10 PP, bijtmove, 20% Defense −1) in de game en de battle sim; test in `test/battle/grounded/fu_bone_crusher.c`.
 - Eigen animatie r1: een bot voor het doelwit barst bij de eerste beet en breekt bij de tweede doormidden. GIF's van beide kanten in `docs/concept/moves/bone_crusher/r1/`.
 - Voorstel learnset en TM's in `POKEMON.md` → Alphyena (open).
+
+### [v.0.0.1576] - Krickestro: ability Maestro en evolutie op lv 38
+- Jordi: "maestro vind ik leuk, level 38", "als signature move wil ik een echte orkest concert maestro achtige move"; lore in `POKEMON.md`.
+- Nieuwe ability Maestro: geluidsmoves rekenen met Attack in plaats van Sp. Atk (ook met de Attack-stages). Krickestro heeft Technician / Maestro, categorie Maestro. Test `test/battle/grounded/fu_maestro.c`.
+- Kricketune evolueert op lv 38 in Krickestro.
+- Drie voorstellen voor de concertmove en een Pokédex-tekst in `POKEMON.md` → Krickestro (open).

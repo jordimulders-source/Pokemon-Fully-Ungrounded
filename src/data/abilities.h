@@ -153,6 +153,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .breakable = TRUE,
     },
 
+    [ABILITY_MAESTRO] = // FU: Krickestro
+    {
+        .name = _("Maestro"),
+        .description = COMPOUND_STRING("Sound moves use Attack."),
+        .aiRating = 7,
+    },
+
     [ABILITY_PLOWSHARE] = // FU: Harvestilt
     {
         .name = _("Plowshare"),

@@ -361,6 +361,7 @@ enum __attribute__((packed)) Ability
     ABILITY_ROCKET_START = 337, // FU: Capykart, Attack +1 na elke priority-move die hij gebruikt (werknaam)
     ABILITY_CAFFEINE_KICK = 338, // FU: Guaraneye-lijn, slaapt nooit (Insomnia) en Speed +1 bij binnenkomst
     ABILITY_TYPE_ERROR = 339, // FU: Missingraph.-lijn, elke aanval van en op hem is neutraal
+    ABILITY_MAESTRO = 340, // FU: Krickestro, geluidsmoves rekenen met Attack in plaats van Sp. Atk
     ABILITIES_COUNT_GEN9,
     ABILITIES_COUNT = ABILITIES_COUNT_GEN9,
 };

@@ -888,7 +888,14 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Evolutie A level-up terwijl hij een Metronome vasthoudt, B lv 38, C level-up met Perish Song (Kricketune leert die op lv 50).
   - Maten 1,7 m / 45,0 kg (Kricketune 1,0 m / 25,5 kg).
   - Signature move: A **Crescendo** (Fairy, fysiek, geluid, 40, elke beurt op rij sterker; profiteert in het begin van Technician), B **Downbeat** (Fairy, fysiek, 60, 100%, slag met de vinger, profiteert van Technician), C geen. De repo heeft nog geen fysieke Fairy-move van 60 of lager.
-- **Open:** lore, Pokédex, alle keuzes hierboven, learnset, TM's, egg moves.
+- **Lore Krickestro (Jordi, 21 dec, letterlijk):** "Krickestro is a true maestro of music, wherever it goes, it starts orchestrating and it is able to make every pokemon sing or play music"
+- **Gekozen (Jordi, 21 dec, letterlijk):** "maestro vind ik leuk, level 38, als signature move wil ik een echte orkest concert maestro achtige move". In de ROM: categorie Maestro; Technician / **Maestro** (nieuwe ability: geluidsmoves rekenen met Attack en de Attack-stages; de move blijft special en raakt dus Sp. Def; test `test/battle/grounded/fu_maestro.c`); Kricketune → Krickestro lv 38. Crescendo en Downbeat (ronde 1) vervallen.
+- **Voorstel Pokédex (Claude, 21 dec; open):** "A true maestro of music. Wherever it / goes, it starts orchestrating. It can / make any Pokémon sing or play music."
+- **Voorstellen signature move ronde 2 (Claude, 21 dec; keuze open), allemaal Fairy en geluid, dus met Attack via Maestro:**
+  - A **Grand Symphony** (special, 50, 100%, 10 PP, raakt alle tegenstanders): het eigen team is het orkest; +10 power voor elke teamgenoot die nog kan vechten (max. 100 met een vol team).
+  - B **Concerto** (special, 100%, 10 PP): drie delen, drie beurten achter elkaar: 50, 80 en een finale van 130; hij zit er zolang aan vast.
+  - C **Concert Hall** (status, 10 PP): vijf beurten lang wordt het veld een concertzaal: geluidsmoves van iedereen 1,5× zo sterk.
+- **Open:** Pokédex, signature move (daarna eigen animatie), stats, maten, learnset, TM's, egg moves.
 
 ### Lunacrim (evolutie van Lunatone, bloedmaan; Rock/Cosmic)
 - **Al besloten:** Rock/Cosmic (Jordi, 21 nov); "hij is nu de brokkelende blood moon. Hij behoudt alleen oog en neus" (Jordi, 22 nov, `sprites/lunatone_evo/SPEC.md`); signature Crimson Moon (Cosmic, special, 90/100, 10 PP, heelt de helft van de schade, ×1,5 's nachts; Jordi, 20 dec, `COSMIC.md`), in de code met animatie. Tegenhanger: Solclipse (Solrock).

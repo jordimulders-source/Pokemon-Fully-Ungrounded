@@ -6377,3 +6377,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1414] - Tillegs-lijn: categorie, Pokédex, abilities, evolutie
 - Jordi: "Evolutie lvl 22", "Crane fly en harvestman, B en A lore", "Tillegs A ability". Tillegs: Crane Fly, Intimidate / Rattled, Pokédex B, evolueert op lv 22 in Harvestilt, EV HP 1 (Jordi: "speed EV ook beetje gek"). Harvestilt: Harvestman, Pokédex A. Beide 50% vrouwelijk; 1,1 m / 3,0 kg en 3,0 m / 85,0 kg.
 - Open: stats, Long Reach + nieuwe unieke ability voor Harvestilt, iets unieks voor Tillegs, learnset (`POKEMON.md` → Tillegs-lijn).
+
+### [v.0.0.1415] - Bootoo: lore
+- Lore van Bootoo (Jordi, letterlijk) in `POKEMON.md` → Bootoo, met voorstellen voor categorie, Pokédex (gerucht of werkelijkheid) en abilities.

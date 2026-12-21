@@ -979,29 +979,29 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .baseSpAttack  = 60, // VOORLOPIG
         .baseSpDefense = 60, // VOORLOPIG
         .types = MON_TYPES(TYPE_ELECTRIC),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .catchRate = 200,
+        .expYield = 150,
+        .evYield_Speed = 2,
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
         .abilities = { ABILITY_STATIC, ABILITY_ELECTRIC_SURGE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_YELLOW,
         .speciesName = _("Zapacha"),
         .cryId = CRY_ZAPACHA,
         .natDexNum = NATIONAL_DEX_ZAPACHA,
         .categoryName = _("Static"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 4,
+        .weight = 40,
         .description = COMPOUND_STRING(
             "It stands on the sides of rocks and\n"
             "charges entire rocks with static, so\n"
             "that no other Pokémon will enter its\n"
             "territory."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonScale = 491,
+        .pokemonOffset = 17,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Zapacha,

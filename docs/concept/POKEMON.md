@@ -494,7 +494,8 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Voorstel TM's (Claude, 21 dec; open, Ungrounded-TM-lijst):** beide Toxic, Hidden Power, Sunny Day, Rain Dance, Taunt, Protect, Return, Double Team, Sludge Bomb, Facade, Secret Power, Rest, Dark Pulse, Snarl, Hex, Substitute, Knock Off, Cut; alleen Hoatoxin Acid Rain, Nasty Plot, Poison Jab, U-turn, Roost, Tailwind, Shadow Ball, Hyper Beam.
 - **Voorstel egg moves (Claude, 21 dec; open):** Pluck, Fake Tears, Toxic Spikes, Parting Shot, Feather Dance.
 - **Gekozen (Jordi, 21 dec, letterlijk):** "learnsets, TM's en egg moves akkoord, geen Fly". In de ROM zoals voorgesteld. **Lijn helemaal compleet** (geen `// VOORLOPIG`).
-- **Updraft (Jordi, 21 dec, letterlijk):** "updraft vind ik niet logisch nee". Hoatoxin kreeg die TM automatisch (regel: wie Tailwind of Air Slash kent); uitgezonderd in `make_teachables.py` (`exclude`). Stinkling idem voor Acid Rain, Overkill en Disco Inferno (stonden niet in de goedgekeurde lijst).
+- **Updraft (Jordi, 21 dec, letterlijk):** "updraft vind ik niet logisch nee". Hoatoxin kreeg die TM automatisch (regel: wie Tailwind of Air Slash kent); eraf gehaald. Stinkling idem voor Acid Rain, Overkill en Disco Inferno (stonden niet in de goedgekeurde lijst).
+- **TM's van alle eigen lijnen nagelopen (21 dec):** automatisch toegevoegde TM's buiten de goedgekeurde lijsten eraf. Jordi, letterlijk: "harvestilt moet pollen haze behouden, voor de rest allemaal akkoord". Gebleven: Pollen Haze (Harvestilt, Gnometrotter Grass), Rolling Thunder (Cholucha), Cold Shoulder (Gnometrotter Ice), Return (algemeen).
 
 ### Impyre-lijn (vuurduivel; Fire/Dark → Fire/Dark)
 - **Al besloten (22 nov, `IDEEEN.md` → Vuurduivel-lijn, `sprites/vuurduivel_fase1/SPEC.md`, `sprites/vuurduivel_fase2/`):** Impyre = sater-duiveltje, "een duiveltje die ongein veroorzaakt en dat lachen vindt"; Blasphlamous = "de wat volgroeidere bokkenduivel look". 2 fases.

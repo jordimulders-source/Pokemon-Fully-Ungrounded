@@ -6631,5 +6631,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Battletests van de 29 complete soorten (Palpaca t/m Blobble): elk lv 50 tegen zichzelf, screenshot, video met cries en één beurt; GIF's van Jab, Showstopper, Share the Loot, Herbal Gift en Crown Flare. Alles werkt (geen vastlopers); Cholucha verloor zijn beurt-test, Lanymph zet Wonder Room.
 - Nieuwe tool `tools/grounded/maptools/sendoutvideo.py` (gevechtsvideo met geluid). Cries-README: cries zitten al in de ROM.
 
-### [v.0.0.1479] - Flytron-lijn: technische velden
+### [v.0.0.1479] - Impyre-lijn: technische velden
+- In de ROM en de battle sim: Impyre/Blasphlamous catch rate 120/45, EXP 66/175, Slow, 20 cycli (naar Houndour/Houndoom). Sectie in `POKEMON.md` → Impyre-lijn; lore van Jordi volgt.
+
+### [v.0.0.1480] - Flytron-lijn: technische velden
 - Naar Joltik/Galvantula (Bug/Electric, 2 fases): catch rate 190/75, EXP 64/165, Medium Fast, 20 cycli. In de ROM en de battle sim. Voorstellen (categorie, abilities, stats, evolutie, egg group, geslacht, maten) in de chat; lore en Pokédex wachten op Jordi.

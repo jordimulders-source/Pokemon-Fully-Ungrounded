@@ -129,6 +129,7 @@ Kort houden; details per soort in de SPEC's, oude lange versie in `docs/concept/
 - **Gumfish-lijn (21 dec): compleet** (geen `// VOORLOPIG`): Gummy / Grumpy, Limber/Unaware → Oblivious/Unaware, Blobble Unaware-muur 120/70/100/60/100/30, evolutie lv 30, learnsets (Blobble met grumpy-moves en Acid Armor), TM's, egg moves; geen signature move (Jordi) (`POKEMON.md` → Gumfish-lijn).
 - **Pitaling-lijn (21 dec):** lore, technische velden, categorie, Pokédex en stats Pitarex in de ROM; abilities (Surge Surfer voor gras), evolutie (Gible/Axew), stats Pitaling/Pitaleap, egg groups, maten wachten op Jordi (`POKEMON.md` → Pitaling-lijn).
 - **Axolaunch-lijn (21 dec):** lore (Jordi) en technische velden in de ROM; voorstellen categorie/Pokédex/abilities/stats/evolutie wachten op Jordi, plus de vraag of de "andere vorm bij boosheid" een vormwissel in het gevecht wordt (`POKEMON.md` → Axolaunch-lijn).
+- **Impyre-lijn (21 dec):** technische velden in de ROM; wacht op lore van Jordi (`POKEMON.md` → Impyre-lijn).
 - **Mate-lijn (21 dec):** technische velden in de ROM; voorstellen (categorie, Pokédex, abilities, stats, evolutie, maten) en lore Sipmate wachten op Jordi (`POKEMON.md` → Mate-lijn).
 - **Flytron-lijn (21 dec):** technische velden in de ROM; voorstellen en vraag om lore wachten op Jordi (`POKEMON.md` → Flytron-lijn).
 - **Game en battle sim lopen altijd parallel (Jordi, 18 dec: "Sowieso lopen deze altijd parallel"):** alles wat in de game komt, komt ook in de battle sim (zelfde bron; `make -j4` én `make battlesim -j8` moeten bouwen).

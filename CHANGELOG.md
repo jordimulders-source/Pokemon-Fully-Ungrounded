@@ -6828,6 +6828,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Gourd en Paddler. Sipmate is al prima, 55 kg niet wat veel voor een houten kano, water en planten? Geen signature move".
 - In de ROM en de battle sim: categorie Gourd / Paddler; Sipmate 50/45/50/55/45/60 (305), EV Speed 1. Geen signature move. Gewicht Rowmate: nieuw voorstel 20,0 kg (open).
 
+### [v.0.0.1522] - Stinkling-lijn: technische velden en voorstellen
+- Stinkling/Hoatoxin: catch rate 190/60, EXP 66/168, Medium Fast, 20 cycli (naar Stunky/Skuntank).
+- Voorstellen voor categorie, abilities, stats, evolutie, egg group en maten in `POKEMON.md` → Stinkling-lijn; lore wacht op Jordi.
+- Hersteld: door merges stonden zes soorten dubbel in `fu_data.json`; de oude regels van Flytron en Buzzquito wonnen, waardoor hun learnsets, TM's en egg moves (v.0.0.1513) uit de code waren. Dubbele regels weg, soorten opnieuw gegenereerd.
+
 ### [v.0.0.1515] - Sputnot-lijn: technische velden, voorstellen
 - In de ROM en de battle sim: catch rate 45, EXP 60/147/300, groeisnelheid Slow, 40 cycli (zoals de andere pseudo's).
 - Voorstellen voor stats, abilities, evolutie, categorie en maten staan in `docs/concept/POKEMON.md` → Sputnot-lijn; lore wacht op Jordi.
@@ -6865,7 +6870,23 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Technische velden Hornlet, Impalar en Kudoro (naar de Tinkatink-lijn): catch rate 190/90/45, EXP 59/133/253, Medium Slow, 20 cycli. In de ROM en de battle sim.
 - Voorstellen categorie, abilities, stats, evolutie, egg group, maten en signature-idee in `POKEMON.md` → Hornlet-lijn (open; lore volgt van Jordi).
 
-### [v.0.0.1521] - Mate-lijn: evolutie, maten, egg groups
+### [v.0.0.1521] - Grand Finale: animatie goedgekeurd, lv 64
+- Jordi: "helemaal goed, lvl 64 idd". Animatie r1 goedgekeurd; Pyrowyrm leert Grand Finale op lv 64 (in het learnset-voorstel; de learnset zelf staat nog niet in de ROM).
+
+### [v.0.0.1522] - Capybarrel-lijn: technische velden en voorstellen
+- In de ROM en de battle sim: Capybarrel en Capykart catch rate 255/90, EXP 55/161, Medium Fast, 20 cycli (naar Skwovet/Greedent).
+- Eerdere besluiten en voorstellen (categorie, abilities, stats, evolutie, egg group, geslacht, maten) in `POKEMON.md` → Capybarrel-lijn; keuze open.
+- `fu_soorten.py` stopt nu als een soort dubbel in `fu_data.json` staat met verschillende waarden (na een merge won stil de laatste).
+
+### [v.0.0.1523] - Missingraph.-lijn: technische velden en voorstellen
+- Missingraph., Errorlog en Malhydra: catch rate 190/60/30, EXP 65/163/268, Medium Fast, 20 cycli (naar Magnemite/Magneton/Magnezone); Missingraph. grijs in plaats van bruin in de Pokédex. In de ROM en de battle sim.
+- Voorstellen categorie, Pokédex, abilities, stats, evolutie, egg group en maten in `POKEMON.md` → Missingraph.-lijn (open).
+
+### [v.0.0.1516] - Guaraneye-lijn: technische velden en voorstellen
+- Guaraneye en Guarangle: catch rate 120/60, EXP 62/166, Medium Fast (naar Phantump/Trevenant), in de ROM en de battle sim.
+- Voorstellen categorie, abilities (met een nieuwe: Caffeine Kick), stats, evolutie, egg groups, geslacht en maten in `POKEMON.md` → Guaraneye-lijn; wachten op Jordi, net als de lore.
+
+### [v.0.0.1524] - Mate-lijn: evolutie, maten, egg groups
 - Jordi: "20 kg goed, lv 26, rest prima".
 - In de ROM en de battle sim: Sipmate → Rowmate lv 26; Grass/Water 1; 50% vrouwelijk; 0,4 m / 4,0 kg en 1,5 m / 20,0 kg (Pokédex-schaal naar soorten met dezelfde lengte). Alleen de moves staan nog als `// VOORLOPIG`.
 - Voorstel learnsets, TM's en egg moves in `POKEMON.md` → Mate-lijn (open).

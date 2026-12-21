@@ -440,7 +440,10 @@
 #define ANIM_TAG_FU_ECLIPSE                 (ANIM_SPRITES_START + 425) // FU: Totality (zon, maan, corona, diamantring)
 #define ANIM_TAG_FU_MOON_CHUNK              (ANIM_SPRITES_START + 426) // FU: Moonfall (maanbrok + brokstukken)
 #define ANIM_TAG_FU_HEAT_SHIELD             (ANIM_SPRITES_START + 427) // FU: Re-entry (hitteschild)
-#define ANIM_TAG_COUNT                      GET_TRUE_SPRITE_INDEX(ANIM_TAG_FU_HEAT_SHIELD + 1)
+#define ANIM_TAG_FU_TRAIL_ROCK              (ANIM_SPRITES_START + 428) // FU: Hiking Trail (padstukken, Rock)
+#define ANIM_TAG_FU_TRAIL_ICE               (ANIM_SPRITES_START + 429) // FU: Hiking Trail (Ice)
+#define ANIM_TAG_FU_TRAIL_GRASS             (ANIM_SPRITES_START + 430) // FU: Hiking Trail (Grass)
+#define ANIM_TAG_COUNT                      GET_TRUE_SPRITE_INDEX(ANIM_TAG_FU_TRAIL_GRASS + 1)
 
 // battlers
 enum AnimBattler

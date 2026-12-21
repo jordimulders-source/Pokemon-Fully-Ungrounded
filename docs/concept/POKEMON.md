@@ -454,7 +454,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Voorstel learnset ronde 2 (Claude, 21 dec; open):** Pitaling blijft zoals ronde 1.
   - Pitaleap: 0 Grassy Glide · de moves van Pitaling t/m lv 32 · 33 Bite · 35 Agility · 36 Double Hit · 38 Dragon Claw · 40 Trop Kick · 41 Leaf Blade · 43 Scale Shot · 44 Sucker Punch · 46 Crunch · 47 Power Whip · 50 Dragon Dance.
   - Pitarex: 0 Dragon Tail · alles van Pitaleap op dezelfde levels · 48 Wide Guard (beschermer) · 50 Zen Headbutt · 52 Strength Sap (sap) · 53 Iron Tail · 55 Slam (staart) · 56 Dragon Hammer · 58 Wood Hammer · 59 Outrage · 62 Head Smash · 65 Spiky Shield.
-- **Open:** learnset, TM's, egg moves.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "Ja, zet learnset, TM's en egg moves erin". In de ROM: learnset ronde 2 (Pitaling zoals ronde 1), TM's en egg moves zoals voorgesteld (alle drie dezelfde egg moves, zoals Mosaguar). **Lijn helemaal compleet** (geen `// VOORLOPIG`).
 
 ### Axolaunch-lijn (vuurwerk; Fire/Fairy → Fire/Fairy)
 - **Al besloten (16–27 nov, `IDEEEN.md` → Vuurwerk, `sprites/vuurwerk_fase1/SPEC.md`, `sprites/vuurwerk_fase3/SPEC.md`):** 2 fases (Jordi, 27 nov: "fase 2 is geschrapt en fase 3 is fase 2 geworden"); Axolaunch (vuuraxolotl die uit de rechtopstaande vuurpijl komt) → Pyrowyrm (vuurwerkslang uit de staartpijl). Pitch #83: "een pijl die ontploft in kleuren; Explosion-achtige moves zonder dat hij flauwvalt, maar wel met een afkoeltijd." Jordi (16 nov): "Is een pokemon die boze geesten verjaagt".
@@ -844,6 +844,21 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Maten: 1,5 m / 12,0 kg.
   - Signature move: A **Starbloom** (Grass, special, 90/100, telt ook als Cosmic, zoals Flying Press), B **Photosynthesis** (Grass, status, Sp. Atk +1 en geneest 25%, in de zon 50%), C geen.
 - **Open:** alle keuzes hierboven, learnset, TM's, egg moves.
+
+### Dundragoon (evolutie van Dunsparce; Normal/Ground → Dragon/Normal)
+- **Al besloten (8–21 nov, `sprites/dundragoon/SPEC.md`; Jordi, letterlijk):** "een evolutie die ik als kind altijd imagineerde, een lome grappige dragon evolutie van Dunsparce, jaaaren voordat Dudunsparce bestond. Het was meer een Drampa achtige draak". Type Dragon/Normal; komt in plaats van Dudunsparce (uit de ROM). Cry (19 dec): "een remix van dunsparce, maar dan trager, luier, groter, sterker".
+- **Technische velden (Claude, 21 dec, naar Dudunsparce en Dunsparce):** catch rate 45, EXP 182, Medium Fast, 20 cycli, Field, 50% vrouwelijk (groei, egg group en geslacht gelijk aan Dunsparce), kleur geel (stond op roze). In de ROM.
+- **Voorstellen (Claude, 21 dec; keuze open):**
+  - Categorie: A "Lazy Dragon", B "Land Dragon" (Dunsparce is "Land Snake").
+  - Abilities: A Serene Grace / Comatose (telt altijd als slapend: Snore werkt elke beurt, geen andere status mogelijk; nu alleen van Komala), B Serene Grace / Infiltrator (zoals Dunsparce), C Serene Grace / Multiscale. Advies: A.
+  - Stats (HP/Atk/Def/SpA/SpD/Spe; Dunsparce 100/70/70/65/65/45 = 415, Dudunsparce was 520): A 130/115/85/70/80/40 (520, trage fysieke beuker), B 130/70/85/115/85/35 (520, trage special, Drampa-achtig). Advies: A, Hyper Drill en Drill Run zijn fysiek.
+  - Evolutie: A level-up met Hyper Drill (Dunsparce leert hem op lv 32; zo werkte Dudunsparce ook), B gewoon lv 36. Advies: A.
+  - Maten: 2,6 m / 160,0 kg (Dunsparce 1,5 m / 14,0 kg, Drampa 3,0 m / 185,0 kg).
+  - Geen nieuwe signature move voorgesteld: Hyper Drill is al de eigen move van de Dunsparce-familie.
+- **Evolutie (Jordi, 21 dec, letterlijk):** "Nee hij evolueert zodra die een dragon move leert, ik kan alleen niet bedenken welke". Dus niet met Hyper Drill of op een gewoon level.
+- **Voorstel dragon move (Claude, 21 dec; open), geleerd door Dunsparce op lv 35 (tussen Coil 33 en Body Slam 36):** A Dragon Rush (fysiek, 100, 75%; leerde Dunsparce in gen 7 en 8 al), B Dragon Breath (special, 60, 100%, kan verlammen; een gaap die een drakenadem wordt), C een nieuwe gaap-brul-move. Advies: A.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "Dragon Rush op lv 35". In de ROM: Dunsparce leert Dragon Rush op lv 35 en evolueert zodra hij die move kent.
+- **Open:** lore (daarna Pokédex), categorie, abilities, stats, maten, learnset, TM's, egg moves.
 
 ## Regional forms (besloten)
 - **Hitmontop: géén regional form, wel een nieuwe evolutie (capoeira), naam Hitmongroove** (Jordi, 7 nov) (Jordi, 5 nov: "zijn japanse naam is zelfs capoeira gebaseerd, dus we gaan hem alleen evolven"; Japans *Kapoerer*). De gewone Hitmontop blijft zoals hij is; hij krijgt een eigen, Braziliaans geïnspireerde evolutie die nog meer capoeira wordt. Hitmontop draait al op zijn kop (*pião de cabeça*), capoeira heeft ook de *ginga*, *bananeira*, *armada*, *negativa* en *meia lua*. **Zonder de rest van de Tyrogue-lijn.** Eerst alleen het ontwerp (Jordi, 5 nov: "ik wil puur naar design kijken, de rest komt daarna"). Richtingen in `IDEEEN.md` (5 nov): A mestre met berimbau (bananeira), B Besouro-kever (armada), C malandro (negativa). **Pose:** eenarmige handstand met V-split; **type Fighting/Ground** (Jordi 5 nov: "omdat die telkens aan de grond zit"; Dark past niet); ontwerp in `docs/concept/sprites/hitmontop_evo/SPEC.md`.

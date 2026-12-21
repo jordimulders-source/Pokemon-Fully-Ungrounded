@@ -6979,6 +6979,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - In de ROM en de battle sim: Pokédex-teksten van Hornlet, Impalar en Kudoro.
 - Voorstellen naam signature move, learnset, TM's en egg moves in `POKEMON.md` → Hornlet-lijn (open).
 
+### [v.0.0.1541] - Evolutievoorwaarde "soort in het team" telt zichzelf niet mee
+- `IF_SPECIES_IN_PARTY` (`src/pokemon.c`) telde de evoluerende Pokémon zelf mee; Errorlog zou zo altijd op lv 40 evolueren. Nu is er echt nog een Errorlog nodig.
+- Jordi: "enige probleem is dat je dan 2 errorlog evoluties tegelijkertijd kan hebben". Dat gebeurt niet: evoluties gaan één voor één, dus na de eerste Malhydra heeft de tweede geen andere Errorlog meer (met een derde Errorlog erbij wel).
+- Test: `test/battle/grounded/fu_errorlog_evolutie.c` (beide gevallen).
+
 ### [v.0.0.1540] - Stellet-lijn helemaal compleet: learnsets, TM's, egg moves
 - Jordi: "wel supernova" en "ja supernova op 33, de rest is goed".
 - In de ROM en de battle sim: Supernyx leert Supernova en Solar Flare bij de evolutie (lv 33), Singulord Event Horizon (signature) bij de evolutie (lv 55); overige learnsets, TM's en egg moves zoals voorgesteld (`POKEMON.md` → Stellet-lijn).

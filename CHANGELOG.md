@@ -6636,3 +6636,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1480] - Flytron-lijn: technische velden
 - Naar Joltik/Galvantula (Bug/Electric, 2 fases): catch rate 190/75, EXP 64/165, Medium Fast, 20 cycli. In de ROM en de battle sim. Voorstellen (categorie, abilities, stats, evolutie, egg group, geslacht, maten) in de chat; lore en Pokédex wachten op Jordi.
+
+### [v.0.0.1481] - Schaduwen: echte Gen 3-regel
+- Jordi: "Schaduw zit telkens niet goed. Midden van het lijf" en daarna "Ik wil liever de echte gen 3 regel". `B_ENEMY_MON_SHADOW_STYLE` van `GEN_LATEST` naar `GEN_3` (`include/config/battle.h`): alleen zwevende vijanden (`enemyMonElevation` > 0) krijgen een klein schaduwtje in het midden; lopende Pokémon geen schaduw. Geldt voor alle soorten. Gecontroleerd in een gevecht voor alle 135 eigen soorten.

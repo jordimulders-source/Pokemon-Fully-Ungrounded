@@ -7132,3 +7132,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1568] - Solclipse: technische velden en voorstellen
 - In de ROM en de battle sim: catch rate 30, EXP 250, Fast, 25 cycli, genderloos, egg group Mineral (de laatste vier van Solrock).
 - Voorstellen voor stats, abilities, evolutie, categorie, maten, learnset en TM's in `POKEMON.md` → Solclipse (open).
+
+### [v.0.0.1569] - Solclipse: stats, abilities, evolutie, learnset en TM's
+- Jordi: "Alles overnemen". In de ROM en de battle sim: 95/145/120/55/105/30 (HP/Atk/Def/SpA/SpD/Spe), Levitate / Drought, categorie Eclipse, 2,0 m / 310,0 kg.
+- Solrock evolueert vanaf lv 40 met een Lunatone of Lunacrim in het team.
+- Learnset: Totality bij de evolutie, Orbit lv 1, Barycenter lv 42, Re-Entry lv 64, verder die van Solrock; TM's van Solrock plus Power Gem, Heavy Slam en Laser Beam.
+- Lore (Jordi): "aan het einde van zijn levensduur zit en daarom uit elkaar is gebrokkeld en eclipsed, maar dat duurt nog duizenden jaren"; Pokédex-tekst daarnaar. Solclipse is helemaal compleet.

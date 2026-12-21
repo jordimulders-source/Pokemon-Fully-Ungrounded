@@ -8246,6 +8246,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         )
         .levelUpLearnset = sSolrockLevelUpLearnset,
         .teachableLearnset = sSolrockTeachableLearnset,
+    #if P_FU_SOORTEN // FU: Solclipse (Jordi, 21 dec)
+        .evolutions = EVOLUTION({EVO_LEVEL, 40, SPECIES_SOLCLIPSE, CONDITIONS({IF_SPECIES_IN_PARTY, SPECIES_LUNATONE})},
+                                {EVO_LEVEL, 40, SPECIES_SOLCLIPSE, CONDITIONS({IF_SPECIES_IN_PARTY, SPECIES_LUNACRIM})}),
+    #endif
     },
 #endif //P_FAMILY_SOLROCK
 

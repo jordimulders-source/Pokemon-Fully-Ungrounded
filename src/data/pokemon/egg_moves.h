@@ -6820,7 +6820,7 @@ static const u16 sSunovaEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
 static const u16 sKrickestroEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
     MOVE_UNAVAILABLE,
 };
-static const u16 sSolclipseEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sSolclipseEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sLunacrimEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)

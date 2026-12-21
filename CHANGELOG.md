@@ -6791,6 +6791,36 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Derail (Hexpress en Wagogogon als vijand) en Full Steam (Hexpress als vijand): alles gaat de goede kant op (spookvuur, scherven en stoom van de vijand naar de speler, terugslag op de vijand), geen vastlopers, kleuren kloppen en worden na afloop hersteld.
 - GIF's: `docs/concept/moves/derail/r1/derail_vijand_*.gif`, `docs/concept/moves/full_steam/r1/full_steam_vijand_hexpress.gif`.
 
-### [v.0.0.1510] - Sloshie-lijn: technische velden en voorstellen
+### [v.0.0.1510] - Mate-lijn: abilities, Pokédex, stats Rowmate
+- Jordi: "Rowmate support. hospitality en swift swim. Sipmate Vital Spirit / Hustle. Sipmate B pokedex, Rowmate A pokedex" · "stats mogen wel naar 505".
+- In de ROM en de battle sim: Sipmate Vital Spirit / Hustle + Pokédex B; Rowmate Hospitality / Swift Swim + Pokédex A, stats 100/60/90/85/100/70 (505), EV Special Defense 2.
+
+### [v.0.0.1511] - Ruggen: Regicosmo af, alle ruggen af
+- Regicosmo: nieuwe Gemini-rug met voeten in beeld omgezet, zoom 1,17 (was 0,93). Gewoon omgezet, dus niet meer in HAND. In de ROM en de battle sim.
+- Alle 129 ruggen in de werkbank staan op af; alle 137 ruggen zitten in de ROM.
+- Nog open: Orbiwatch beweegt zijn panelen zoals Porygon zijn voeten (Jordi, 21 dec), te doen bij de animaties.
+- Vel: `rug_af/gevecht/22dec/vel6.png`.
+
+### [v.0.0.1512] - Pitaling-lijn: Jungle Runner / Grass Pelt, stats Pitaling en Pitaleap
+- Jordi: "tangling hair slaat nergens op want ze hebben geen haren. Jungle Runner en Grass Pelt, en ja dat is goed".
+- Nieuwe ability **Jungle Runner** (`ABILITY_JUNGLE_RUNNER`): Speed ×1,5 op Grassy Terrain; ook in de AI (profiteert van Grassy Terrain); test `test/battle/grounded/fu_jungle_runner.c`.
+- In de ROM en de battle sim: hele lijn Jungle Runner / Grass Pelt; Pitaling 50/55/45/40/45/60 (EV Speed 1), Pitaleap 65/80/60/50/55/100 (EV Speed 2).
+
+### [v.0.0.1513] - Impyre-lijn: categorie, Pokédex, abilities, evolutie
+- Jordi: "Mischief, Archfiend, Pokédex B, Prankster/Flash Fire, Moxie/Defiant. Level 32 evolutie. gehoorzaamheid blijft alleen lore". "Field/Human Like. 75% mannelijk."
+- In de ROM en de battle sim: categorie Mischief / Archfiend, Pokédex B, Impyre Prankster / Flash Fire, Blasphlamous Moxie / Defiant, Impyre → Blasphlamous lv 32, Field/Human-Like, 25% vrouwelijk.
+- Voorstellen signature move Blasphlamous in `POKEMON.md` (open).
+
+### [v.0.0.1514] - Gnome-lijn: technische velden en voorstellen
+- Gnomini, Gnomad en Gnometrotter (Rock/Ice/Grass): catch rate 190/90/45, EXP 59/133/253, Medium Slow, 20 cycli, Pokédex-kleur roze, in de ROM en de battle sim.
+- Voorstellen voor evolutie, stats, abilities, geslacht en maten in `docs/concept/POKEMON.md` → Gnome-lijn; lore wacht op Jordi.
+
+### [v.0.0.1515] - Grand Finale: signature move Pyrowyrm
+- Jordi: "Grand Finale voor Pyrowyrm wel goede en ja eigen animatie".
+- Nieuwe move Grand Finale (Fairy, special, 150, 90%, 5 PP; daarna een beurt afkoelen zoals Hyper Beam) in de game en de battle sim; test in `test/battle/grounded/fu_grand_finale.c`.
+- Eigen animatie r1 (`data/battle_anim_scripts_fu_j.s`, `src/battle_anim_fu_j.c`, drie vuurwerksprites): nachthemel, drie vuurpijlen met barsten in goud/rood/roze, finale met drie grote barsten, flits, vonkenregen. GIF: `docs/concept/moves/grand_finale/r1/`.
+- Nog niet in een learnset (level open).
+
+### [v.0.0.1516] - Sloshie-lijn: technische velden en voorstellen
 - Sloshie, Saunowman en Yetitowel: catch rate 255/120/45, EXP 58/144/265, Medium Slow, 20 cycli (naar Spheal/Sealeo/Walrein). In de ROM en de battle sim.
 - Voorstellen categorie, abilities, stats, evolutie, egg groups, geslacht, maten en signature-idee in `POKEMON.md` → Sloshie-lijn (open); lore en Pokédex wachten op Jordi.

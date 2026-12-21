@@ -450,6 +450,10 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Pitarex: 0 Dragon Tail (evolutie; staart) · alles van Pitaleap op dezelfde levels · 50 Zen Headbutt · 53 Iron Tail · 56 Dragon Hammer · 59 Outrage · 62 Head Smash (hoofd).
 - **Voorstel TM's (Claude, 21 dec; open), alle drie:** Toxic, Bullet Seed, Hidden Power, Sunny Day, Protect, Giga Drain, Solar Beam, Return, Dig, Brick Break, Double Team, Facade, Secret Power, Rest, Substitute, Energy Ball, Swords Dance, Dragon Claw, Dragon Pulse, Wood Hammer, Knock Off, Rock Tomb, Taunt, Fake Out, Cut, Strength, Rock Smash; vanaf Pitaleap ook U-turn, Dragon Dance, Dragon Rush, Iron Head; alleen Pitarex: Hyper Beam, Earthquake, Stone Edge, High Horsepower, Heavy Slam.
 - **Voorstel egg moves (Claude, 21 dec; open):** Covet, Ingrain, Synthesis, Spiky Shield en Needle Arm (pitahaya is een cactus), Strength Sap.
+- **Jordi (21 dec, letterlijk):** "leap en rex iets meer moves".
+- **Voorstel learnset ronde 2 (Claude, 21 dec; open):** Pitaling blijft zoals ronde 1.
+  - Pitaleap: 0 Grassy Glide · de moves van Pitaling t/m lv 32 · 33 Bite · 35 Agility · 36 Double Hit · 38 Dragon Claw · 40 Trop Kick · 41 Leaf Blade · 43 Scale Shot · 44 Sucker Punch · 46 Crunch · 47 Power Whip · 50 Dragon Dance.
+  - Pitarex: 0 Dragon Tail · alles van Pitaleap op dezelfde levels · 48 Wide Guard (beschermer) · 50 Zen Headbutt · 52 Strength Sap (sap) · 53 Iron Tail · 55 Slam (staart) · 56 Dragon Hammer · 58 Wood Hammer · 59 Outrage · 62 Head Smash · 65 Spiky Shield.
 - **Open:** learnset, TM's, egg moves.
 
 ### Axolaunch-lijn (vuurwerk; Fire/Fairy → Fire/Fairy)

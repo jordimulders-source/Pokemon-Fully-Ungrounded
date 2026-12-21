@@ -396,6 +396,15 @@
   "SPUTNOT": {"catchRate": 45, "expYield": 60, "growthRate": "GROWTH_SLOW", "eggCycles": 40},
   "ORBIWATCH": {"catchRate": 45, "expYield": 147, "growthRate": "GROWTH_SLOW", "eggCycles": 40},
   "COSMODOME": {"catchRate": 45, "expYield": 300, "growthRate": "GROWTH_SLOW", "eggCycles": 40},
+  "HORNLET": {
+    "catchRate": 190, "expYield": 59, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20
+  },
+  "IMPALAR": {
+    "catchRate": 90, "expYield": 133, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20
+  },
+  "KUDORO": {
+    "catchRate": 45, "expYield": 253, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20
+  },
   "GNOMINI": {"catchRate": 190, "expYield": 59, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20, "bodyColor": "BODY_COLOR_PINK"},
   "GNOMAD": {"catchRate": 90, "expYield": 133, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20, "bodyColor": "BODY_COLOR_PINK"},
   "GNOMETROTTER_ROCK": {"catchRate": 45, "expYield": 253, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20, "bodyColor": "BODY_COLOR_PINK"},

@@ -169,10 +169,11 @@ def voetafdruk(src, dst):
 
 # ---------------------------------------------------------------- graphics en cries kopiëren
 def geen_dubbele(paren):  # na een merge kan een soort dubbel staan; json houdt dan stil alleen de laatste
-    d = dict(paren)
-    if len(d) != len(paren):
-        namen = [k for k, _ in paren]
-        raise SystemExit('fu_data.json: dubbele sleutels: ' + ', '.join(sorted({k for k in namen if namen.count(k) > 1})))
+    d = {}
+    for k, v in paren:
+        if k in d and d[k] != v:
+            raise SystemExit(f'fu_data.json: {k} staat dubbel met verschillende waarden; voeg ze samen')
+        d[k] = v
     return d
 
 

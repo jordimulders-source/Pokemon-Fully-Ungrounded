@@ -6497,7 +6497,13 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1446] - Picapau-lijn compleet: TM's en egg moves
 - Jordi: "Rest is goed, egg moves ook". In de ROM en de battle sim: TM's (32, Picaraio ook Hyper Beam; zonder Machine Learning) en egg moves Fury Attack, Charm, Feather Dance, Encore. Picapau-lijn helemaal compleet.
 
-### [v.0.0.1447] - Globsnail-lijn: categorie, Pokédex, abilities, evolutie
+### [v.0.0.1447] - Bootoo: learnset ronde 2 (Flying-moves)
+- Jordi: "Hij mag wel wat flying moves". Voorstel ronde 2 met Peck, Pluck, Air Cutter, Aerial Ace, Roost, Air Slash, Brave Bird, Hurricane in `POKEMON.md` → Bootoo.
+
+### [v.0.0.1448] - Bootoo: learnset ronde 3 (ogen)
+- Jordi: meer met de ogen, Body Slam, Bite en Bug Bite eruit. Voorstel ronde 3 in `POKEMON.md` → Bootoo.
+
+### [v.0.0.1449] - Globsnail-lijn: categorie, Pokédex, abilities, evolutie
 - Jordi: "Ja Cryomet, Snow Globe, Cracked Globe en Comet, Pokédex beide B" · "De twee ervoor A." · "24/44 goed".
 - In de ROM: categorie Snow Globe (Globsnail) en Comet (Cryomet); Pokédex B voor alle drie; Globsnail Shell Armor / Ice Body, Clionice Ice Body / Thick Fat; Globsnail → Clionice lv 24 → Cryomet lv 44; 50% vrouwelijk.
 - "Cracked Globe" is 13 tekens (max 12): nog open. Cryomet krijgt een nieuwe ability (voorstellen open).

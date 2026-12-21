@@ -6768,3 +6768,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1505] - Impyre-lijn: lore en voorstellen
 - Lore van Impyre en Blasphlamous (Jordi, letterlijk) in `POKEMON.md` → Impyre-lijn.
 - Voorstellen categorie, Pokédex, abilities, stats, evolutie, gehoorzaamheid Blasphlamous, egg groups, geslacht en maten in `POKEMON.md` (open).
+
+### [v.0.0.1506] - Ruggen: Stellet af (mond rechtgezet), prompt Regicosmo met voeten
+- Stellet: nieuwe Gemini-rug (één staart, geen klauwen) omgezet. De mond is met de hand rechtgezet: van de glimlach is een rechte lijn gemaakt (Jordi: "Alleen de mond is teveel een lach nu, licht fixen"). Staat in HAND, in de ROM en de battle sim.
+- Regicosmo: het nieuwe beeld met alles in beeld haalt zoom 0,98; de versie in de ROM 0,93. Hij blijft klein, omdat de manen aan de zijkanten de breedte vullen. Nieuwe prompt: de voeten (lichtbruine en donkergrijze steen onder de planeet) komen wel in beeld (Jordi: "Dan moeten de voeten wel gewoon in beeld"). In de ROM blijft de versie met de ronde bol uit de front.
+- Vel: `rug_af/gevecht/22dec/vel5.png`.

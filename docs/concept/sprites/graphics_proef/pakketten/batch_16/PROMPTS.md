@@ -135,6 +135,31 @@ Viewpoint: seen from behind and slightly above on the left. The camera is close 
 
 Body plan: a large orange-red planet with a darker brown band around its middle, with six small floating bodies around it like a golem's arms and feet. On the back we see the back of the planet: plain orange-red with the brown band, WITHOUT the glowing cyan dots.
 
+Placement, measured on my image and mirrored left to right, because we see it from behind. All SEVEN bodies are in the picture: the big planet, four bodies at its sides and two feet under it.
+1. SIZE (it came out too small twice): the big planet is BIG, about two thirds of the image wide. Its top is close to the top of the image, with only a small white margin (about a tenth of the image). The upper half of the image must NOT be empty.
+2. The FEET ARE visible: the two rocks under the planet on my image (the dark grey one and the tan one) float just under the planet, like on my image, mirrored: the tan rock under the LEFT half of the planet and the dark grey rock under the RIGHT half. They are near the bottom edge of the image; the bottom edge may cut off their lowest part.
+3. The four other bodies float right next to the planet's sides, close to it, at the height of the planet's MIDDLE, never above the top of the planet:
+   - On the LEFT side, upper: the small ringed orange planet, at the height of the upper part of the big planet.
+   - On the LEFT side, lower: the round grey moon, at the height of the lower part of the big planet.
+   - On the RIGHT side, upper: the round pale blue moon, at the height of the upper part of the big planet.
+   - On the RIGHT side, lower: the brown rock, at the height of the lower part of the big planet.
+4. Nothing floats above the planet.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small planet with a lot of empty white space above it; anything cut off by the left, right or top edge of the image; bodies floating above the planet in an arc; the glowing dots on the back; arms, legs or a face; a ring around the big planet.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+### Rug (oud: Jordi 21 dec, nog te klein; voeten moeten in beeld)
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body.
+
+Body plan: a large orange-red planet with a darker brown band around its middle, with six small floating bodies around it like a golem's arms and feet. On the back we see the back of the planet: plain orange-red with the brown band, WITHOUT the glowing cyan dots.
+
 Placement, measured on my image and mirrored left to right, because we see it from behind:
 1. SIZE (it came out too small twice): the big planet is BIG, about two thirds of the image wide. Its top is close to the top of the image, with only a small white margin (about a tenth of the image). Only the lowest part of the planet is cut off by the bottom edge of the image. The upper half of the image must NOT be empty.
 2. The FEET are NOT visible: the two rocks under the planet on my image (the dark grey one and the tan one) are below the bottom edge of the image, so they are not in the picture.

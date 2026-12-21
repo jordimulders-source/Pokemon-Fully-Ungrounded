@@ -468,6 +468,12 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Gekozen (Jordi, 21 dec, letterlijk):** "Grand Finale voor Pyrowyrm wel goede en ja eigen animatie". In de code: **Grand Finale** (Fairy, special, 150, 90%, 5 PP, daarna een beurt afkoelen zoals Hyper Beam), alleen Pyrowyrm; eigen animatie r1 (`docs/concept/moves/grand_finale/r1/`). **Jordi (21 dec, letterlijk): "helemaal goed, lvl 64 idd"**: animatie r1 goedgekeurd, Pyrowyrm leert hem op lv 64.
 - **Open:** learnset, TM's, egg moves.
 
+### Stinkling-lijn (hoatzin; Poison/Dark → Poison/Dark)
+- **Al besloten (26 nov, `sprites/hoatzin/SPEC.md`, `IDEEEN.md` → "Originele Poison-lijn"):** Stinkling = "de hoatzin kuiken, die lelijke"; "klauwtjes ja, zuur nog niet". Hoatoxin = snavelmasker is de kop zelf; het gif is "een soort zuur"; "gewoon de uiteindes van de veren die vlekken hebben in die kleur"; aanvallende vleugel. Lelijk "op een pokemon manier, dat je hem niet vertrouwt". 2 fases.
+- **Technische velden (Claude, 21 dec, naar Stunky/Skuntank, de andere Poison/Dark-lijn in 2 fases):** catch rate 190/60, EXP 66/168, Medium Fast, 20 cycli. In de ROM.
+- **Voorstellen (Claude, 21 dec; keuze open):** categorie Stinkling A "Stinkbird", B "Ugly Chick"; Hoatoxin A "Plague Mask", B "Acid Plume". Abilities Stinkling A Stench / Tough Claws, B Stench / Run Away; Hoatoxin A Corrosion / Merciless, B Corrosion / Stench, C Corrosion / Intimidate. Stats Stinkling 50/60/45/50/45/65 (315); Hoatoxin A 75/65/65/115/75/105 (500, speciaal: zuur), B 75/110/70/65/75/105 (500, fysiek: snavel en vleugels) (HP/Atk/Def/SpA/SpD/Spe). Evolutie A lv 32, B lv 28 (zoals Stunky). Egg group A Flying, B Flying/Field; 50% vrouwelijk; 0,4 m / 3,5 kg en 1,6 m / 24,0 kg.
+- **Open:** lore en Pokédex (wacht op Jordi), alle voorstellen hierboven, learnset, TM's, egg moves.
+
 ### Impyre-lijn (vuurduivel; Fire/Dark → Fire/Dark)
 - **Al besloten (22 nov, `IDEEEN.md` → Vuurduivel-lijn, `sprites/vuurduivel_fase1/SPEC.md`, `sprites/vuurduivel_fase2/`):** Impyre = sater-duiveltje, "een duiveltje die ongein veroorzaakt en dat lachen vindt"; Blasphlamous = "de wat volgroeidere bokkenduivel look". 2 fases.
 - **Technische velden (Claude, 21 dec, naar Houndour/Houndoom, de andere Fire/Dark-lijn in 2 fases):** catch rate 120/45, EXP 66/175, Slow, 20 cycli. In de ROM.
@@ -575,6 +581,27 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Technische velden (Claude, 21 dec, naar Skwovet/Greedent, ook een Normal-knaagdier in 2 fases):** catch rate 255/90, EXP 55/161, Medium Fast, 20 cycli. In de ROM.
 - **Voorstellen (Claude, 21 dec; keuze open):** categorie Capybarrel A "Barrel", B "Rolling"; Capykart A "Toy Car", B "Kart". Abilities Capybarrel A Own Tempo / Sturdy, B Oblivious / Bulletproof; Capykart A Own Tempo / Speed Boost, B Own Tempo / Rocket Start (nieuwe ability: de eerste aanval na binnenkomst krijgt +1 priority). Stats Capybarrel 60/55/75/30/50/30 (300); Capykart A 85/105/85/40/70/115 (500, snel), B 100/95/105/40/85/70 (495, stevig) (HP/Atk/Def/SpA/SpD/Spe). Evolutie A lv 28, B level-up met Rollout. Egg group Field; 50% vrouwelijk; 0,7 m / 45,0 kg en 1,5 m / 95,0 kg.
 - **Open:** lore, Pokédex, alle voorstellen hierboven, learnset, TM's, egg moves.
+
+### Missingraph.-lijn (glitch → bug → virus; Electric → Electric/Bug → Electric/Bug)
+- **Al besloten (25 nov, `IDEEEN.md` → Glitch → bug → virus, `sprites/glitch_lijn/SPEC.md`; Jordi, letterlijk):** "het is een puur digitaal wezen, een glitch die sentient wordt"; Bug vanaf fase 2, "maar puur conceptueel". Missingraph.: "een glitch met weinig vorm (...) erg missingno achtig". Errorlog: "meer gevormd en krijgt meer evil intenties"; "een bug die sentient is en controle krijgt over het scherm waar hij in zit". Malhydra: "volledig virus en is zoals een magneton een combinatie van fase 2's". Alle drie zweven (20 dec).
+- **Technische velden (Claude, 21 dec, naar Magnemite/Magneton/Magnezone, ook een Electric-lijn waarin de fases samengaan):** catch rate 190/60/30, EXP 65/163/268, Medium Fast, 20 cycli; kleur Missingraph. grijs. In de ROM.
+- **Voorstellen (Claude, 21 dec; keuze open):**
+  - Categorie: Missingraph. A "Glitch", B "Corrupted"; Errorlog A "Bug", B "Error"; Malhydra A "Virus", B "Malware".
+  - Pokédex Missingraph. A "A glitch in the digital world that became sentient. A face can just barely be made out in it.", B "A purely digital being that escaped from the digital world. It glitches whenever it moves."
+  - Pokédex Errorlog A "A sentient bug with evil intentions. It takes control of whatever screen it is inside.", B "Its form has grown clearer, and so have its evil intentions. Loose pixels still surround its body."
+  - Pokédex Malhydra A "Several Errorlog have merged into one full-fledged virus, each with its own wicked grin.", B "A virus that takes over computers like a Trojan. Seeing it happen could give anyone a heart attack."
+  - Abilities Missingraph. A Moody / Levitate, B Wonder Skin / Levitate. Errorlog A Cursed Body / Levitate, B Cursed Body / Infiltrator. Malhydra A Trojan (nieuw: zet bij binnenkomst de ability van de tegenstander uit) / Levitate, B Parental Bond (slaat twee keer boven halve HP) / Levitate, C Neutralizing Gas / Levitate.
+  - Stats (HP/Atk/Def/SpA/SpD/Spe): Missingraph. 45/35/45/70/45/60 (300); Errorlog 60/50/60/100/65/75 (410); Malhydra A 80/60/80/135/85/90 (530, snelle special), B 100/70/100/125/95/40 (530, trage tank).
+  - Evolutie: A lv 28 en lv 46; B lv 28 en daarna lv 40 met nog een Errorlog in het team.
+  - Genderloos; egg group A Mineral (zoals Porygon en Magnemite), B Amorphous (zoals Rotom).
+  - Maten: 0,8 m, 1,0 m en 2,0 m; gewicht A alle drie 0,1 kg (puur digitaal), B 5 / 12 / 60 kg.
+- **Open:** eventuele extra lore van Jordi, alle voorstellen hierboven, learnsets, TM's, egg moves.
+
+### Guaraneye-lijn (creepy guaraná; Grass/Ghost → Grass/Ghost)
+- **Al besloten (25–26 nov, `sprites/guarana/SPEC.md`, `sprites/guarana_fase2/SPEC.md`):** 2 fases, Grass/Ghost; kruipende liaan met de vruchttrossen als hoofd(en); Guaraneye = dichte rode tros met een paar barstjes waar ogen door kijken, Guarangle = vertakte liaan met meerdere trossen, opengebarsten vol ogen die je aankijken. Toon (gekozen optie): "Starende ogen die je volgen, maar nog een Pokémon die je in je team wilt".
+- **Technische velden (Claude, 21 dec, naar Phantump/Trevenant, ook Ghost/Grass in 2 fases):** catch rate 120/60, EXP 62/166, Medium Fast, 20 cycli. In de ROM.
+- **Voorstellen (Claude, 21 dec; keuze open):** categorie Guaraneye A "Peeking", B "Creeping"; Guarangle A "Sleepless", B "Watchful". Pokédex: wacht op de lore van Jordi. Abilities Guaraneye A Insomnia / Keen Eye, B Insomnia / Frisk; Guarangle A nieuwe ability **Caffeine Kick** (slaapt nooit, Speed +1 bij binnenkomst) / Keen Eye, B Insomnia / Cursed Body, C Insomnia / No Guard (niets ontsnapt aan de ogen). Stats Guaraneye 45/30/50/65/55/60 (305); Guarangle A 75/55/75/110/90/85 (490, special; met Caffeine Kick), B 95/60/95/90/110/40 (490, trage taaie special) (HP/Atk/Def/SpA/SpD/Spe). Evolutie A lv 32, B lv 28 's nachts. Egg groups Grass/Amorphous; 50% vrouwelijk; 0,5 m / 3,0 kg en 1,9 m / 48,0 kg.
+- **Open:** lore, alle voorstellen hierboven, signature move (of geen), learnset, TM's, egg moves.
 
 ### Grainglass-lijn (zandloper → zand-djinn; Ground/Psychic → Ground/Psychic → Ground/Psychic)
 - **Al besloten (26–27 nov, `IDEEEN.md`, `sprites/zandloper/fase1–3/SPEC.md`):** opbouw (Jordi, 26 nov, letterlijk): "fase 1 is een zandloper met ogen, fase 2 is de zandloper net gebroken en komt er een brein met ogen uit van zand en fase 3 is de djinn volledig ontsnapt en heeft die een stelsel van glazen wetenschap apparatuur, alleen niet te klein, onderlijf staart van zand en dan nog verbonden aan de zandloper alsof dat de bron is". Bij Grainglass: "we moeten er alvast naar hinten dat er een soort djinn in opgesloten zit"; bij Brainglass: "Hij gebruikt de uitroepteken en vraagtekens als handen", en over de tweede modelronde: "zandloper is niet kapot"; bij Mainglass: "hij is helemaal van zand".

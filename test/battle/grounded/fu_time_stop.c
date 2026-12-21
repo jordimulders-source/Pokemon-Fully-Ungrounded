@@ -23,7 +23,7 @@ SINGLE_BATTLE_TEST("Time Stop kost het doelwit zijn beurt en werkt alleen in de 
         TURN { MOVE(player, MOVE_TIME_STOP); MOVE(opponent, MOVE_CELEBRATE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TIME_STOP, player);
-        NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
+        MESSAGE("The opposing Wobbuffet flinched and couldn't move!");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_TIME_STOP, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
     }

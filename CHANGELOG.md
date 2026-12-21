@@ -6983,3 +6983,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - `IF_SPECIES_IN_PARTY` (`src/pokemon.c`) telde de evoluerende Pokémon zelf mee; Errorlog zou zo altijd op lv 40 evolueren. Nu is er echt nog een Errorlog nodig.
 - Jordi: "enige probleem is dat je dan 2 errorlog evoluties tegelijkertijd kan hebben". Dat gebeurt niet: evoluties gaan één voor één, dus na de eerste Malhydra heeft de tweede geen andere Errorlog meer (met een derde Errorlog erbij wel).
 - Test: `test/battle/grounded/fu_errorlog_evolutie.c` (beide gevallen).
+
+### [v.0.0.1542] - Time Stop: signature move van de Grainglass-lijn
+- Jordi: "mainglass traag, A ok als abilities, time stop ok, bouw een animatie, 25 en 45 ok".
+- Nieuwe move Time Stop (Psychic, special, 40, 100%, 10 PP, prioriteit +3; alleen de eerste beurt, het doelwit verliest zijn beurt) in de game en de battle sim; test in `test/battle/grounded/fu_time_stop.c`.
+- Eigen animatie r1 (`data/battle_anim_scripts_fu_time_stop.s`, `src/battle_anim_fu_time_stop.c`, sprites uit `docs/concept/moves/time_stop/maak_gfx.py`). GIF's: `docs/concept/moves/time_stop/r1/`.
+- In de ROM: abilities van de hele lijn, evolutie lv 25 en 45, stats Mainglass 90/60/85/125/95/55.
+- Time Stop zit nog niet in een learnset; voorstel learnsets, TM's en egg moves in `POKEMON.md` → Grainglass-lijn (open).

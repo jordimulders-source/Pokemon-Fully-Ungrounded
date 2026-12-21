@@ -6470,3 +6470,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1437] - Globsnail-lijn: lore en eerste voorstellen
 - Lore van Globsnail, Clionice en Cryomet (Jordi, letterlijk) in `POKEMON.md` → Globsnail-lijn.
 - Voorstellen (open): categorie, Pokédex, abilities, stats, evolutie.
+
+### [v.0.0.1438] - Globsnail-lijn: categorie, Pokédex, abilities, evolutie
+- Jordi: "Ja Cryomet, Snow Globe, Cracked Globe en Comet, Pokédex beide B" · "De twee ervoor A." · "24/44 goed".
+- In de ROM: categorie Snow Globe (Globsnail) en Comet (Cryomet); Pokédex B voor alle drie; Globsnail Shell Armor / Ice Body, Clionice Ice Body / Thick Fat; Globsnail → Clionice lv 24 → Cryomet lv 44; 50% vrouwelijk.
+- "Cracked Globe" is 13 tekens (max 12): nog open. Cryomet krijgt een nieuwe ability (voorstellen open).

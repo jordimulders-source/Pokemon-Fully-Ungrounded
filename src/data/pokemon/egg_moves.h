@@ -6659,13 +6659,31 @@ static const u16 sOrbiwatchEggMoveLearnset[] = {
 static const u16 sCosmodomeEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sStelletEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sStelletEggMoveLearnset[] = {
+    MOVE_WISH,
+    MOVE_DRAGON_RAGE,
+    MOVE_SHOOTING_STAR,
+    MOVE_ORBIT,
+    MOVE_ANCIENT_POWER,
+    MOVE_HEAL_PULSE,
     MOVE_UNAVAILABLE,
 };
-static const u16 sSupernyxEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sSupernyxEggMoveLearnset[] = {
+    MOVE_WISH,
+    MOVE_DRAGON_RAGE,
+    MOVE_SHOOTING_STAR,
+    MOVE_ORBIT,
+    MOVE_ANCIENT_POWER,
+    MOVE_HEAL_PULSE,
     MOVE_UNAVAILABLE,
 };
-static const u16 sSingulordEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sSingulordEggMoveLearnset[] = {
+    MOVE_WISH,
+    MOVE_DRAGON_RAGE,
+    MOVE_SHOOTING_STAR,
+    MOVE_ORBIT,
+    MOVE_ANCIENT_POWER,
+    MOVE_HEAL_PULSE,
     MOVE_UNAVAILABLE,
 };
 static const u16 sCapybarrelEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)

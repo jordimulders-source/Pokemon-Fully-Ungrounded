@@ -6453,7 +6453,14 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Picapau Static en Lightning Rod, Picaraio stats A". In de ROM en de battle sim: Picapau Static / Lightning Rod; Picaraio 70/105/65/70/70/120 (HP/Atk/Def/SpA/SpD/Spe), EV Speed 2. Drizzle blijft (regen via windstromen).
 - Learnset ronde 1 met regen-moves (Thunder, Hurricane, Rain Dance; Electro Shot bewust weggelaten) en balansafweging in `POKEMON.md`.
 
-### [v.0.0.1435] - Chiselcub-lijn compleet: learnset, TM's, egg moves
+
+
+### [v.0.0.1435] - Bootoo: nieuwe ability Ill Omen
+- Jordi: "Ill Omen naast Shadow Tag". Bootoo: Shadow Tag / Ill Omen.
+- Nieuwe ability **Ill Omen** (`ABILITY_ILL_OMEN`, "Foes lose all added effects."): moves van tegenstanders van Bootoo krijgen geen bijeffecten (zoals Sheer Force ze schrapt, maar dan bij de tegenstander en zonder extra kracht), ook niet bij Bootoo's partner of op de aanvaller zelf (Flame Charge); gegarandeerde effecten blijven. `IsIllOmenActiveAgainst` in `SetMoveEffect`.
+- Test `test/battle/grounded/fu_ill_omen.c` (3 tests geslaagd); `make` en `make battlesim` bouwen.
+
+### [v.0.0.1436] - Chiselcub-lijn compleet: learnset, TM's, egg moves
 - Jordi: "Fangs, Agility en Stone Axe erbij, rest niet".
 - Chiselcub: 1 Scratch · 1 Harden · 4 Rock Throw · 7 Sharpen · 10 Bite · 13 Rollout · 16 Rock Tomb · 19 Fury Swipes · 22 Rock Polish · 25 Crunch · 28 Rock Slide · 34 Rock Blast · 38 Stone Edge · 42 Head Smash. Egg moves: Double-Edge, Sucker Punch, Wide Guard, Endure.
 - Mosaguar: 0 Accelerock · 1 Accelerock, Quick Attack, Ancient Power, Fire Fang, Thunder Fang, Ice Fang · de moves van Chiselcub op dezelfde levels · 31 Iron Defense · 33 Stone Axe · 36 Body Press · 40 Stealth Rock · 44 Agility.

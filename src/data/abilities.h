@@ -79,6 +79,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 7,
     },
 
+    [ABILITY_ILL_OMEN] = // FU: Bootoo
+    {
+        .name = _("Ill Omen"),
+        .description = COMPOUND_STRING("Foes lose all added effects."),
+        .aiRating = 6,
+    },
+
     [ABILITY_PLOWSHARE] = // FU: Harvestilt
     {
         .name = _("Plowshare"),

@@ -272,6 +272,7 @@ bool32 AreMultiPartiesFullTeams(void);
 void ClearDamageCalcResults(void);
 u32 DoesDestinyBondFail(enum BattlerId battler);
 bool32 IsMoveEffectBlockedByTarget(enum Ability ability);
+bool32 IsIllOmenActiveAgainst(enum BattlerId battlerAtk);
 bool32 SetTargetToNextPursuiter(enum BattlerId battlerDef);
 bool32 IsPursuitTargetSet(void);
 void ClearPursuitValuesIfSet(enum BattlerId battler);

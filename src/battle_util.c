@@ -10590,6 +10590,22 @@ bool32 IsMoveEffectBlockedByTarget(enum Ability ability)
     return FALSE;
 }
 
+// FU: Ill Omen (Bootoo): moves van een tegenstander van Bootoo krijgen geen bijeffecten (zoals Sheer Force, maar zonder kracht).
+bool32 IsIllOmenActiveAgainst(enum BattlerId battlerAtk)
+{
+    for (enum BattlerId battler = B_BATTLER_0; battler < gBattlersCount; battler++)
+    {
+        if (IsBattlerAlive(battler)
+         && !IsBattlerAlly(battler, battlerAtk)
+         && GetBattlerAbility(battler) == ABILITY_ILL_OMEN)
+        {
+            RecordAbilityBattle(battler, ABILITY_ILL_OMEN);
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
 bool32 SetTargetToNextPursuiter(enum BattlerId battlerDef)
 {
     u32 i;

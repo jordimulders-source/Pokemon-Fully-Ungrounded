@@ -351,6 +351,7 @@ enum __attribute__((packed)) Ability
     ABILITY_HIVE_QUEEN = 327, // Project Grounded: Vespiquen, ruimt eigen hazards op en negeert ze
     ABILITY_TRADE_WIND = 328, // Project Grounded: Pidove-lijn/Ducklett-lijn, Tailwind bij binnenkomst
     ABILITY_PLOWSHARE = 329, // FU: Harvestilt, Defog bij binnenkomst (Grassy Terrain blijft)
+    ABILITY_ILL_OMEN = 330, // FU: Bootoo, moves van tegenstanders krijgen geen bijeffecten
     ABILITIES_COUNT_GEN9,
     ABILITIES_COUNT = ABILITIES_COUNT_GEN9,
 };

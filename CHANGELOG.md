@@ -6790,3 +6790,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - `movegif.py` kreeg de optie `--vijand`: de wilde tegenstander gebruikt de move en alleen die animatie wordt opgenomen.
 - Derail (Hexpress en Wagogogon als vijand) en Full Steam (Hexpress als vijand): alles gaat de goede kant op (spookvuur, scherven en stoom van de vijand naar de speler, terugslag op de vijand), geen vastlopers, kleuren kloppen en worden na afloop hersteld.
 - GIF's: `docs/concept/moves/derail/r1/derail_vijand_*.gif`, `docs/concept/moves/full_steam/r1/full_steam_vijand_hexpress.gif`.
+
+### [v.0.0.1510] - Ruggen: Regicosmo af, alle ruggen af
+- Regicosmo: nieuwe Gemini-rug met voeten in beeld omgezet, zoom 1,17 (was 0,93). Gewoon omgezet, dus niet meer in HAND. In de ROM en de battle sim.
+- Alle 129 ruggen in de werkbank staan op af; alle 137 ruggen zitten in de ROM.
+- Nog open: Orbiwatch beweegt zijn panelen zoals Porygon zijn voeten (Jordi, 21 dec), te doen bij de animaties.
+- Vel: `rug_af/gevecht/22dec/vel6.png`.

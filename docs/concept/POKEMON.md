@@ -352,7 +352,8 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Technische velden (Claude, 21 dec, naar Swinub-lijn):** catch rate 225/75/50, EXP 50/158/265, Slow, 20 cycli; EV Globsnail Def 1, Clionice Def 1 + SpD 1, Cryomet SpD 3. In de ROM.
 - **Voorstel maten/egg groups (Claude, 21 dec):** egg groups A Amorphous, B Amorphous/Water 1; Globsnail 0,4 m / 12,0 kg, Clionice 0,9 m / 30,0 kg, Cryomet 2,2 m / 250,0 kg.
 - **Reactie (Jordi, 21 dec, letterlijk):** "Cryomet veel zwaarder. Ik mis Rollout in de learnset, acid armor, cryomet mag nog flame charge, flare blitz, earthquake. Wat doet mountain gale ook alweer?" In de ROM: Rollout op lv 10 bij alle drie; Cryomet Flame Charge op lv 1 (geen TM) en de TM's Flare Blitz en Earthquake. Acid Armor zat er al in (lv 16).
-- **Open:** gewicht Cryomet ("veel zwaarder", getal open), egg groups, maten Globsnail/Clionice.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "300kg, verder alles prima". In de ROM: Globsnail 0,4 m / 12,0 kg, Clionice 0,9 m / 30,0 kg, Cryomet 2,2 m / 300,0 kg.
+- **Open:** egg groups (A Amorphous of B Amorphous/Water 1; vraag aan Jordi).
 
 ### Pupoodle-lijn (poedelmot; Bug/Normal → Bug/Fairy → Bug/Fairy)
 - **Al besloten (5–13 nov, zie "Venezolaanse poedelmot" hierboven):** Pupoodle (larve met poedelkenmerken, Bug/Normal) → Purrpillar (poesrups, Bug/Fairy) → Lanymph (poedelmot, Bug/Fairy).

@@ -6603,6 +6603,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1471] - Blobble: geen signature move
 - Jordi: "Geen signature move, zoals Zapacha". Gumfish-lijn daarmee helemaal af.
 
-### [v.0.0.1472] - Derail en Full Steam: eigen animaties; learnset Scrapstack-lijn ronde 2–4
+### [v.0.0.1472] - Globsnail-lijn: maten
+- Jordi: "300kg, verder alles prima". Globsnail 0,4 m / 12,0 kg, Clionice 0,9 m / 30,0 kg, Cryomet 2,2 m / 300,0 kg. Open: egg groups.
+
+### [v.0.0.1473] - Derail en Full Steam: eigen animaties; learnset Scrapstack-lijn ronde 2–4
 - Jordi: "1 nee en ja maak nieuwe animaties voor de moves". Eigen animaties r1 (`data/battle_anim_scripts_fu_i.s`, `src/battle_anim_fu_i.c`): Derail (groene spookvlammen, high-speed-achtergrond, spookvuur naar het doelwit, roestig schroot, roestrode terugslag) en Full Steam (stoomstoten, roetgrijze snelheid, stoomwolk, staalsplinters). GIF's in `docs/concept/moves/derail/r1/` en `full_steam/r1/`.
 - Learnset-voorstellen ronde 2–4 (status-moves, Gyro Ball, Accelerock, Steamroller, Smokescreen alleen Hexpress lv 1, Gear Grind bij de evolutie, Derail lv 34; Jordi: "Metal claw is onzin, welke klauwen?") in `POKEMON.md`. Jordi: "Nee astonish is geen evo move": alleen Gear Grind bij de evolutie, Astonish op lv 17.

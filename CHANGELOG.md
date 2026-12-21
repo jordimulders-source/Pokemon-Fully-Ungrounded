@@ -6785,3 +6785,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Hexpress: 3,2 m / 520 kg.
 - Egg group Mineral voor de hele lijn; Pokédex-schaal overgenomen van soorten met dezelfde lengte (Brionne, Salazzle, Reshiram).
 - Geen `// VOORLOPIG` meer: de lijn is helemaal compleet. Game en battle sim bouwen.
+
+### [v.0.0.1509] - Derail en Full Steam getest van de vijandkant
+- `movegif.py` kreeg de optie `--vijand`: de wilde tegenstander gebruikt de move en alleen die animatie wordt opgenomen.
+- Derail (Hexpress en Wagogogon als vijand) en Full Steam (Hexpress als vijand): alles gaat de goede kant op (spookvuur, scherven en stoom van de vijand naar de speler, terugslag op de vijand), geen vastlopers, kleuren kloppen en worden na afloop hersteld.
+- GIF's: `docs/concept/moves/derail/r1/derail_vijand_*.gif`, `docs/concept/moves/full_steam/r1/full_steam_vijand_hexpress.gif`.

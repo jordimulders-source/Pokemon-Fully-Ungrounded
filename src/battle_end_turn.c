@@ -1033,6 +1033,7 @@ static bool32 HandleEndTurnYawn(enum BattlerId battler)
          && !(gBattleMons[battler].status1 & STATUS1_ANY)
          && ability != ABILITY_VITAL_SPIRIT
          && ability != ABILITY_INSOMNIA
+         && ability != ABILITY_CAFFEINE_KICK // FU
          && !UproarWakeUpCheck(battler)
          && !IsLeafGuardProtected(battler, ability))
         {

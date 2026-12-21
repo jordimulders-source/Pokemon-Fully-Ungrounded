@@ -6970,3 +6970,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Learnset goed, TM's en egg moves ook prima".
 - In de ROM en de battle sim: learnsets Sipmate (tot lv 40 Hydro Pump) en Rowmate (lv 0 Flip Turn; Helping Hand, Aqua Ring, Grassy Terrain op lv 1; Life Dew, Pollen Puff, Hydro Steam, Strength Sap, Wish, Water Spout), TM's (Rowmate ook Ice Beam, Super Splash, Waterfall), egg moves Synthesis, Soak, Ingrain, Refresh, Grass Whistle, Mist.
 - Geen `// VOORLOPIG` meer: de lijn is helemaal compleet.
+
+### [v.0.0.1539] - Guaraneye-lijn: Caffeine Kick, Decoy Drop met eigen animatie, stats en Pokédex
+- Jordi: "decoy drop goed en A voor beide, lvl 32, caffeine kick als enige ability, bouw animatie voor decoy drop".
+- Guaraneye 45/60/50/35/50/65, Guarangle 90/105/90/50/85/70 (HP/Atk/Def/SpA/SpD/Spe); categorie Overripe / Menacing; Pokédex; evolutie lv 32.
+- Nieuwe ability Caffeine Kick (beide, enige ability): slaapt nooit (ook niet door Yawn of Rest) en krijgt Speed +1 bij elke binnenkomst.
+- Nieuwe move Decoy Drop (Grass, fysiek, 70, 100%, 20 PP; daarna wisselen zoals U-turn). Tests in `test/battle/grounded/fu_decoy_drop.c`.
+- Eigen animatie r1 (`data/battle_anim_scripts_fu_k.s`, `src/battle_anim_fu_k.c`): vijf vruchten vallen, stuiteren, openen hun oog, vier springen op het doelwit en spatten open, de vijfde blijft als lokaas liggen. GIF's van beide kanten: `docs/concept/moves/decoy_drop/r1/`.
+- Voorstel learnset, TM's en egg moves in `POKEMON.md` → Guaraneye-lijn (open).

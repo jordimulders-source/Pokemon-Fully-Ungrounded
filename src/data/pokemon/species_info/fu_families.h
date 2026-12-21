@@ -3944,32 +3944,33 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_GUARANEYE] = // "Guaraneye"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 45,
+        .baseAttack    = 60,
+        .baseDefense   = 50,
+        .baseSpeed     = 65,
+        .baseSpAttack  = 35,
+        .baseSpDefense = 50,
         .types = MON_TYPES(TYPE_GRASS, TYPE_GHOST),
         .catchRate = 120,
         .expYield = 62,
-        .evYield_HP = 1, // VOORLOPIG
+        .evYield_Attack = 1,
         .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_CAFFEINE_KICK, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GREEN,
         .speciesName = _("Guaraneye"),
         .cryId = CRY_GUARANEYE,
         .natDexNum = NATIONAL_DEX_GUARANEYE,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Overripe"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It seems to stare endlessly, but those\n"
+            "are only overripe fruits, ready to\n"
+            "drop off the vine at any moment."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -3995,6 +3996,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(Guaraneye)
+        .evolutions = EVOLUTION({EVO_LEVEL, 32, SPECIES_GUARANGLE}),
         .levelUpLearnset = sGuaraneyeLevelUpLearnset,
         .teachableLearnset = sGuaraneyeTeachableLearnset,
         .eggMoveLearnset = sGuaraneyeEggMoveLearnset,
@@ -4002,32 +4004,33 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_GUARANGLE] = // "Guarangle"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 90,
+        .baseAttack    = 105,
+        .baseDefense   = 90,
+        .baseSpeed     = 70,
+        .baseSpAttack  = 50,
+        .baseSpDefense = 85,
         .types = MON_TYPES(TYPE_GRASS, TYPE_GHOST),
         .catchRate = 60,
         .expYield = 166,
-        .evYield_HP = 1, // VOORLOPIG
+        .evYield_Attack = 2,
         .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_CAFFEINE_KICK, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Guarangle"),
         .cryId = CRY_GUARANGLE,
         .natDexNum = NATIONAL_DEX_GUARANGLE,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Menacing"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It sheds its fruits on purpose as a\n"
+            "battle tactic, both to strike its foes\n"
+            "and to trick them."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,

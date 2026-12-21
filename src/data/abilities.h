@@ -115,6 +115,14 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .breakable = TRUE,
     },
 
+    [ABILITY_CAFFEINE_KICK] = // FU: Guaraneye-lijn
+    {
+        .name = _("Caffeine Kick"),
+        .description = COMPOUND_STRING("Never sleeps. Enters faster."),
+        .aiRating = 7,
+        .breakable = TRUE,
+    },
+
     [ABILITY_CARAPACE] = // FU: Glyptot-lijn
     {
         .name = _("Carapace"),

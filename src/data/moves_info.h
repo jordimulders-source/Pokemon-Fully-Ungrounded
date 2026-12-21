@@ -26533,4 +26533,25 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_InfernalParade, // FU: voorlopig geleend
     },
+
+    [MOVE_DECOY_DROP] = // FU: signature Guarangle (Jordi, 21 dec: "decoy drop goed")
+    {
+        .name = COMPOUND_STRING("Decoy Drop"),
+        .description = COMPOUND_STRING(
+            "Attacks with shed fruits and\n"
+            "switches with a party Pokémon."),
+        .effect = EFFECT_HIT_ESCAPE,
+        .power = 70,
+        .type = TYPE_GRASS,
+        .accuracy = 100,
+        .pp = 20,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .contestEffect = CONTEST_EFFECT_AVOID_STARTLE,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_DecoyDrop, // FU: data/battle_anim_scripts_fu_k.s
+    },
 };

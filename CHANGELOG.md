@@ -6907,7 +6907,16 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Voorstel learnsets, TM's en egg moves in `POKEMON.md` (open).
 - `fu_data.json` op `main` hersteld (achtergebleven conflictmarkers uit een merge).
 
-### [v.0.0.1525] - Huacasa: technische velden, categorie, Pokédex, abilities en stats
+### [v.0.0.1525] - Sloshie-lijn: technische velden en voorstellen
+- Sloshie, Saunowman en Yetitowel: catch rate 255/120/45, EXP 58/144/265, Medium Slow, 20 cycli (naar Spheal/Sealeo/Walrein). In de ROM en de battle sim.
+- Voorstellen categorie, abilities, stats, evolutie, egg groups, geslacht, maten en signature-idee in `POKEMON.md` → Sloshie-lijn (open); lore en Pokédex wachten op Jordi.
+
+### [v.0.0.1526] - Mate-lijn: evolutie, maten, egg groups
+- Jordi: "20 kg goed, lv 26, rest prima".
+- In de ROM en de battle sim: Sipmate → Rowmate lv 26; Grass/Water 1; 50% vrouwelijk; 0,4 m / 4,0 kg en 1,5 m / 20,0 kg (Pokédex-schaal naar soorten met dezelfde lengte). Alleen de moves staan nog als `// VOORLOPIG`.
+- Voorstel learnsets, TM's en egg moves in `POKEMON.md` → Mate-lijn (open).
+
+### [v.0.0.1527] - Huacasa: technische velden, categorie, Pokédex, abilities en stats
 - Technische velden naar Snorlax: catch rate 25, EXP 189, Slow, 40 cycli (in de ROM en de battle sim).
 - Jordi: "Temple, A, Arena Trap, Solid Rock, sp atk hoog en def hoog. Veel HP, die 530 build goed en speed 15, moet een van de traagste pokemon in de game zijn".
 - In de ROM en de battle sim: categorie Temple, Pokédex A, Arena Trap / Solid Rock, stats 120/50/140/125/80/15 (HP/Atk/Def/SpA/SpD/Spe, 530), EV Defense 2.

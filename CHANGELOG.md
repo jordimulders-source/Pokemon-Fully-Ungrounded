@@ -6906,3 +6906,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - In de ROM en de battle sim: Protostar / Supernova / Black Hole, Pokédex-teksten, stats 300/420/600, evolutie lv 33 en 55, Dragon, 50%, maten (Singulord 999,9 kg). Supernyx tweede ability Flame Body.
 - Voorstel learnsets, TM's en egg moves in `POKEMON.md` (open).
 - `fu_data.json` op `main` hersteld (achtergebleven conflictmarkers uit een merge).
+
+### [v.0.0.1525] - Blasphlamous: Competitive
+- Jordi: "Competitive goede idd". In de ROM en de battle sim: Blasphlamous Moxie / Competitive (Defiant eruit).
+- GIF van de geleende Calamity-animatie (Infernal Parade): `docs/concept/moves/calamity/geleend/`.

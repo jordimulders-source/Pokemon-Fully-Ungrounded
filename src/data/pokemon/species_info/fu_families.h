@@ -1293,17 +1293,18 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_SHIELD_DUST, ABILITY_BALL_FETCH, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Pupoodle"),
         .cryId = CRY_PUPOODLE,
         .natDexNum = NATIONAL_DEX_PUPOODLE,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Puppy Larva"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It barks and is very obedient, so many\n"
+            "people keep one as a pet. Being a bug,\n"
+            "it can't be kept indoors all day."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -1329,6 +1330,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_S)
         FOOTPRINT(Pupoodle)
+        .evolutions = EVOLUTION({EVO_LEVEL, 18, SPECIES_PURRPILLAR}),
         .levelUpLearnset = sPupoodleLevelUpLearnset,
         .teachableLearnset = sPupoodleTeachableLearnset,
         .eggMoveLearnset = sPupoodleEggMoveLearnset,
@@ -1351,17 +1353,18 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_STATIC, ABILITY_FLUFFY, ABILITY_NONE },
         .bodyColor = BODY_COLOR_PINK,
         .speciesName = _("Purrpillar"),
         .cryId = CRY_PURRPILLAR,
         .natDexNum = NATIONAL_DEX_PURRPILLAR,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Sting Fluff"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It can't do much on the attack, so it\n"
+            "relies entirely on its paralyzing hairs\n"
+            "to defend itself."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -1394,32 +1397,33 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_LANYMPH] = // "Lanymph"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 85,
+        .baseAttack    = 40,
+        .baseDefense   = 90,
+        .baseSpeed     = 75,
+        .baseSpAttack  = 95,
+        .baseSpDefense = 115,
         .types = MON_TYPES(TYPE_BUG, TYPE_FAIRY),
         .catchRate = 45,
         .expYield = 178,
-        .evYield_HP = 1, // VOORLOPIG
+        .evYield_SpDefense = 3,
         .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
         .eggCycles = 15,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_MISTY_SURGE, ABILITY_SERENE_GRACE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_PINK,
         .speciesName = _("Lanymph"),
         .cryId = CRY_LANYMPH,
         .natDexNum = NATIONAL_DEX_LANYMPH,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Cryptid"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "One of the most recently discovered\n"
+            "Pokémon. Many people still don't believe\n"
+            "it exists. More research is needed."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -1452,12 +1456,12 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_BOOTOO] = // "Bootoo"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 90,
+        .baseAttack    = 95,
+        .baseDefense   = 85,
+        .baseSpeed     = 55,
+        .baseSpAttack  = 95,
+        .baseSpDefense = 90,
         .types = MON_TYPES(TYPE_GHOST, TYPE_NORMAL),
         .catchRate = 45, // VOORLOPIG
         .expYield = 100, // VOORLOPIG

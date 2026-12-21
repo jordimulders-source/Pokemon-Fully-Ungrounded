@@ -6900,6 +6900,13 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - In de ROM en de battle sim: Pokédex Pecklith A, Terroraxe B; Terroraxe 75/130/70/45/65/125 (510), EV Attack 2; learnsets, TM's en egg moves zoals voorgesteld (`POKEMON.md` → Pecklith-lijn).
 - Geen `// VOORLOPIG` meer: de lijn is helemaal compleet.
 
-### [v.0.0.1524] - Sloshie-lijn: technische velden en voorstellen
+### [v.0.0.1524] - Stellet-lijn: Gravity Well en Accretion, stats, Pokédex en evoluties
+- Jordi: "A, A, B, protostar en ja, singulord A. Gravity Well en Accretion allebei en Gravity Well voor de hele lijn, Stellet ook Illuminate, 33 en 55, de rest prima".
+- Nieuwe abilities **Gravity Well** (Speed van tegenstanders −1 bij binnenkomst; hele lijn) en **Accretion** (Cosmic-moves doen niets en genezen 1/4 HP; Singulord), ook in de AI; tests `test/battle/grounded/fu_gravity_well.c` en `fu_accretion.c`.
+- In de ROM en de battle sim: Protostar / Supernova / Black Hole, Pokédex-teksten, stats 300/420/600, evolutie lv 33 en 55, Dragon, 50%, maten (Singulord 999,9 kg). Supernyx tweede ability Flame Body.
+- Voorstel learnsets, TM's en egg moves in `POKEMON.md` (open).
+- `fu_data.json` op `main` hersteld (achtergebleven conflictmarkers uit een merge).
+
+### [v.0.0.1525] - Sloshie-lijn: technische velden en voorstellen
 - Sloshie, Saunowman en Yetitowel: catch rate 255/120/45, EXP 58/144/265, Medium Slow, 20 cycli (naar Spheal/Sealeo/Walrein). In de ROM en de battle sim.
 - Voorstellen categorie, abilities, stats, evolutie, egg groups, geslacht, maten en signature-idee in `POKEMON.md` → Sloshie-lijn (open); lore en Pokédex wachten op Jordi.

@@ -100,6 +100,21 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 4,
     },
 
+    [ABILITY_GRAVITY_WELL] = // FU: Stellet-lijn
+    {
+        .name = _("Gravity Well"),
+        .description = COMPOUND_STRING("Lowers foes' Speed on entry."),
+        .aiRating = 7,
+    },
+
+    [ABILITY_ACCRETION] = // FU: Singulord
+    {
+        .name = _("Accretion"),
+        .description = COMPOUND_STRING("Restores if hit by Cosmic."),
+        .aiRating = 7,
+        .breakable = TRUE,
+    },
+
     [ABILITY_PLOWSHARE] = // FU: Harvestilt
     {
         .name = _("Plowshare"),

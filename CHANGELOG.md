@@ -6488,3 +6488,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1443] - Pupoodle-lijn: lore en voorstellen
 - Lore van Pupoodle, Purrpillar en Lanymph (Jordi, letterlijk) in `POKEMON.md` → Pupoodle-lijn. Technische velden in de ROM en de battle sim (catch rate 255/120/45, EXP 39/72/178, Medium Fast, 15 cycli, naar de Caterpie-lijn). Voorstellen voor categorie, Pokédex, abilities, stats, evoluties, egg group en maten wachten op Jordi.
+
+### [v.0.0.1444] - Gumfish-lijn: lore en voorstellen
+- Lore van Gumfish en Blobble (Jordi, letterlijk) in `POKEMON.md` → Gumfish-lijn. Technische velden in de ROM en de battle sim (catch rate 190/75, EXP 58/164, Medium Fast, 20 cycli, naar Barboach/Whiscash). Voorstellen voor categorie, Pokédex, abilities, stats, evolutie, egg group en maten wachten op Jordi.

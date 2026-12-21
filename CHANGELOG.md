@@ -6915,3 +6915,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "20 kg goed, lv 26, rest prima".
 - In de ROM en de battle sim: Sipmate → Rowmate lv 26; Grass/Water 1; 50% vrouwelijk; 0,4 m / 4,0 kg en 1,5 m / 20,0 kg (Pokédex-schaal naar soorten met dezelfde lengte). Alleen de moves staan nog als `// VOORLOPIG`.
 - Voorstel learnsets, TM's en egg moves in `POKEMON.md` → Mate-lijn (open).
+
+### [v.0.0.1527] - Axolaunch-lijn compleet: learnsets, TM's, egg moves
+- Jordi: "ja, zet ze maar in de ROM".
+- In de ROM en de battle sim: Axolaunch 1 Ember · 1 Fairy Wind · 4 Baby-Doll Eyes · 8 Disarming Voice · 12 Flame Charge · 16 Echoed Voice · 20 Fire Spin · 24 Draining Kiss · 28 Flame Burst · 32 Mystical Fire · 36 Hyper Voice · 40 Lava Plume · 44 Agility · 48 Alluring Voice; Pyrowyrm 0 Overheat + dezelfde moves + 52 Heat Wave · 56 Misty Explosion · 60 Boomburst · 64 Grand Finale.
+- TM's: Calm Mind, Toxic, Hidden Power, Sunny Day, Light Screen, Protect, Dazzling Gleam, Solar Beam, Psychic, Shadow Ball, Double Team, Reflect, Flamethrower, Fire Blast, Nasty Plot, Facade, Secret Power, Rest, Will-O-Wisp, Tailwind, Heat Wave, Substitute, Baton Pass, Weather Ball, Flash; Pyrowyrm ook Hyper Beam, Dragon Pulse, Fly. Egg moves: Wish, Heal Bell, Charm, Sweet Kiss, Spotlight, Amnesia.
+- Lijn helemaal compleet (geen `// VOORLOPIG`).

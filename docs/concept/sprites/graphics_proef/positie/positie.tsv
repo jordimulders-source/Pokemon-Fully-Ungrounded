@@ -131,7 +131,7 @@ Hitmonlee (regional)	hitmonlee_regional	0	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_S
 Hitmonchan (regional)	hitmonchan_regional	0	MON_COORDS_SIZE(40, 64)	0	MON_COORDS_SIZE(56, 64)	0
 DJ Rotom	dj_rotom	5	MON_COORDS_SIZE(64, 56)	0	MON_COORDS_SIZE(64, 56)	0
 Regiaqua	regiaqua	2	MON_COORDS_SIZE(64, 56)	0	MON_COORDS_SIZE(64, 56)	0
-Regicosmo	regicosmo	2	MON_COORDS_SIZE(64, 48)	0	MON_COORDS_SIZE(64, 40)	6
+Regicosmo	regicosmo	2	MON_COORDS_SIZE(64, 48)	0	MON_COORDS_SIZE(64, 56)	6
 Kunturay	kunturay	0	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 64)	4
 Pumakay	pumakay	1	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 64)	0
 Yakuray	yakuray	0	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 56)	0

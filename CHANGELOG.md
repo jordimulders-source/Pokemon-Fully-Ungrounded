@@ -6791,7 +6791,17 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Derail (Hexpress en Wagogogon als vijand) en Full Steam (Hexpress als vijand): alles gaat de goede kant op (spookvuur, scherven en stoom van de vijand naar de speler, terugslag op de vijand), geen vastlopers, kleuren kloppen en worden na afloop hersteld.
 - GIF's: `docs/concept/moves/derail/r1/derail_vijand_*.gif`, `docs/concept/moves/full_steam/r1/full_steam_vijand_hexpress.gif`.
 
-### [v.0.0.1510] - Impyre-lijn: categorie, Pokédex, abilities, evolutie
+### [v.0.0.1510] - Mate-lijn: abilities, Pokédex, stats Rowmate
+- Jordi: "Rowmate support. hospitality en swift swim. Sipmate Vital Spirit / Hustle. Sipmate B pokedex, Rowmate A pokedex" · "stats mogen wel naar 505".
+- In de ROM en de battle sim: Sipmate Vital Spirit / Hustle + Pokédex B; Rowmate Hospitality / Swift Swim + Pokédex A, stats 100/60/90/85/100/70 (505), EV Special Defense 2.
+
+### [v.0.0.1511] - Ruggen: Regicosmo af, alle ruggen af
+- Regicosmo: nieuwe Gemini-rug met voeten in beeld omgezet, zoom 1,17 (was 0,93). Gewoon omgezet, dus niet meer in HAND. In de ROM en de battle sim.
+- Alle 129 ruggen in de werkbank staan op af; alle 137 ruggen zitten in de ROM.
+- Nog open: Orbiwatch beweegt zijn panelen zoals Porygon zijn voeten (Jordi, 21 dec), te doen bij de animaties.
+- Vel: `rug_af/gevecht/22dec/vel6.png`.
+
+### [v.0.0.1512] - Impyre-lijn: categorie, Pokédex, abilities, evolutie
 - Jordi: "Mischief, Archfiend, Pokédex B, Prankster/Flash Fire, Moxie/Defiant. Level 32 evolutie. gehoorzaamheid blijft alleen lore". "Field/Human Like. 75% mannelijk."
 - In de ROM en de battle sim: categorie Mischief / Archfiend, Pokédex B, Impyre Prankster / Flash Fire, Blasphlamous Moxie / Defiant, Impyre → Blasphlamous lv 32, Field/Human-Like, 25% vrouwelijk.
 - Voorstellen signature move Blasphlamous in `POKEMON.md` (open).

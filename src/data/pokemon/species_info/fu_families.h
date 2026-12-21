@@ -2008,7 +2008,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_SPEED_BOOST, ABILITY_ROCK_HEAD, ABILITY_NONE },
+        .abilities = { ABILITY_SPEED_BOOST, ABILITY_RECKLESS, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GREEN,
         .speciesName = _("Wagogogon"),
         .cryId = CRY_WAGOGOGON,
@@ -2044,6 +2044,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_L)
         FOOTPRINT(Wagogogon)
+        .evolutions = EVOLUTION({EVO_LEVEL, 50, SPECIES_HEXPRESS}),
         .levelUpLearnset = sWagogogonLevelUpLearnset,
         .teachableLearnset = sWagogogonTeachableLearnset,
         .eggMoveLearnset = sWagogogonEggMoveLearnset,
@@ -2066,7 +2067,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_SPEED_BOOST, ABILITY_RECKLESS, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GREEN,
         .speciesName = _("Hexpress"),
         .cryId = CRY_HEXPRESS,

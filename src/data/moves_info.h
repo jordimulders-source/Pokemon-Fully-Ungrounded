@@ -26445,4 +26445,41 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         }),
         .battleAnimScript = gBattleAnimMove_CrownFlare,
     },
+
+    [MOVE_DERAIL] = // FU: signature Wagogogon/Hexpress (Jordi, 21 dec)
+    {
+        .name = COMPOUND_STRING("Derail"),
+        .description = COMPOUND_STRING(
+            "A reckless ghostly crash that\n"
+            "also hurts the user."),
+        .effect = EFFECT_RECOIL,
+        .power = 120,
+        .type = TYPE_GHOST,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .argument = { .recoilPercentage = 33 },
+        .makesContact = TRUE,
+        .battleAnimScript = gBattleAnimMove_HeadCharge, // FU: voorlopig
+    },
+
+    [MOVE_FULL_STEAM] = // FU: Hexpress (Jordi, 21 dec)
+    {
+        .name = COMPOUND_STRING("Full Steam"),
+        .description = COMPOUND_STRING(
+            "The faster the user is than\n"
+            "the foe, the stronger it is."),
+        .effect = EFFECT_ELECTRO_BALL,
+        .power = 1,
+        .type = TYPE_STEEL,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .battleAnimScript = gBattleAnimMove_SteelRoller, // FU: voorlopig
+    },
 };

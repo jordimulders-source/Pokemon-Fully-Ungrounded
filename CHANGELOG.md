@@ -6554,3 +6554,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1461] - Gumfish-lijn: stats Gumfish, evolutie, egg groups, maten
 - Jordi: "Gumfish stats goed, lv 30, Water 1/Water 2, maten prima".
 - In de ROM en de battle sim: Gumfish 60/50/65/40/50/45 (EV Def 1), evolutie lv 30, Water 1/Water 2, 0,3 m / 2,5 kg en 1,2 m / 90,0 kg.
+
+### [v.0.0.1464] - Scrapstack-lijn: evolutie lv 50, Reckless, Derail en Full Steam
+- Jordi: "Doe maar lvl 50 en reckless ipv rock head voor beide. Derail voor Wagogogon en Hexpress en Hexpress leert dan nog Full Steam". In de ROM en de battle sim: Wagogogon → Hexpress lv 50; beide Speed Boost / Reckless.
+- Nieuwe moves: Derail (Ghost, fysiek, 120, ⅓ terugslag) en Full Steam (Steel, fysiek, kracht naar snelheidsverschil zoals Electro Ball); animaties voorlopig geleend (Head Charge, Steel Roller).
+- Voorstel learnset ronde 1 (botsmoves, Jordi: "Alle moves die razendsnel tegen iemand aan botsen zijn mogen erin") in `POKEMON.md` → Scrapstack-lijn.

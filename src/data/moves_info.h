@@ -26625,4 +26625,27 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_TwinBlades, // FU: data/battle_anim_scripts_fu_twin_blades.s
     },
+
+    [MOVE_GLITCH_CITY] = // FU: signature Malhydra (Jordi, 21 dec: "Glitch City als statusmove")
+    {
+        .name = COMPOUND_STRING("Glitch City"),
+        .description = COMPOUND_STRING(
+            "Turns all type matchups\n"
+            "upside down for 5 turns."),
+        .effect = EFFECT_GLITCH_CITY,
+        .power = 0,
+        .type = TYPE_BUG,
+        .accuracy = 0,
+        .pp = 10,
+        .target = TARGET_FIELD,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .zMove = { .effect = Z_EFFECT_SPD_UP_1 },
+        .ignoresProtect = TRUE,
+        .contestEffect = CONTEST_EFFECT_DONT_EXCITE_AUDIENCE,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_GlitchCity, // FU: data/battle_anim_scripts_fu_glitch_city.s
+    },
 };

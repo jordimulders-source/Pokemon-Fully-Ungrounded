@@ -6790,3 +6790,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - `movegif.py` kreeg de optie `--vijand`: de wilde tegenstander gebruikt de move en alleen die animatie wordt opgenomen.
 - Derail (Hexpress en Wagogogon als vijand) en Full Steam (Hexpress als vijand): alles gaat de goede kant op (spookvuur, scherven en stoom van de vijand naar de speler, terugslag op de vijand), geen vastlopers, kleuren kloppen en worden na afloop hersteld.
 - GIF's: `docs/concept/moves/derail/r1/derail_vijand_*.gif`, `docs/concept/moves/full_steam/r1/full_steam_vijand_hexpress.gif`.
+
+### [v.0.0.1510] - Glyptot-lijn: technische velden en voorstellen
+- Glyptot en Glyptitan: catch rate 45, EXP 72/182, Medium Fast, 30 cycli (naar Tyrunt/Tyrantrum) in de ROM.
+- Voorstellen voor eigen ability, stats, evolutie, categorie, egg group, geslacht en maten staan in `docs/concept/POKEMON.md` → Glyptot-lijn; wachten op Jordi.

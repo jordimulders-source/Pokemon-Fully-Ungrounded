@@ -6800,3 +6800,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Alle 129 ruggen in de werkbank staan op af; alle 137 ruggen zitten in de ROM.
 - Nog open: Orbiwatch beweegt zijn panelen zoals Porygon zijn voeten (Jordi, 21 dec), te doen bij de animaties.
 - Vel: `rug_af/gevecht/22dec/vel6.png`.
+
+### [v.0.0.1512] - Capybarrel-lijn: technische velden en voorstellen
+- In de ROM en de battle sim: Capybarrel en Capykart catch rate 255/90, EXP 55/161, Medium Fast, 20 cycli (naar Skwovet/Greedent).
+- Eerdere besluiten en voorstellen (categorie, abilities, stats, evolutie, egg group, geslacht, maten) in `POKEMON.md` → Capybarrel-lijn; keuze open.

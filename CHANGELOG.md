@@ -6828,7 +6828,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Gourd en Paddler. Sipmate is al prima, 55 kg niet wat veel voor een houten kano, water en planten? Geen signature move".
 - In de ROM en de battle sim: categorie Gourd / Paddler; Sipmate 50/45/50/55/45/60 (305), EV Speed 1. Geen signature move. Gewicht Rowmate: nieuw voorstel 20,0 kg (open).
 
-### [v.0.0.1518] - Stinkling-lijn: technische velden en voorstellen
+### [v.0.0.1522] - Stinkling-lijn: technische velden en voorstellen
 - Stinkling/Hoatoxin: catch rate 190/60, EXP 66/168, Medium Fast, 20 cycli (naar Stunky/Skuntank).
 - Voorstellen voor categorie, abilities, stats, evolutie, egg group en maten in `POKEMON.md` → Stinkling-lijn; lore wacht op Jordi.
 - Hersteld: door merges stonden zes soorten dubbel in `fu_data.json`; de oude regels van Flytron en Buzzquito wonnen, waardoor hun learnsets, TM's en egg moves (v.0.0.1513) uit de code waren. Dubbele regels weg, soorten opnieuw gegenereerd.
@@ -6844,3 +6844,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Stellet, Supernyx en Singulord: catch rate 45, EXP 60/144/300, Slow, 40 cycli (naar de Gible-lijn).
 - Voorstellen voor categorie, stats, abilities (o.a. nieuw Gravity Well of Accretion), evolutie en maten staan in `POKEMON.md` → Stellet-lijn.
 - Lore van Jordi (21 dec) letterlijk vastgelegd, met Pokédex-voorstellen A/B per fase; keuzes wachten op Jordi.
+
+### [v.0.0.1518] - Blasphlamous: signature move Calamity
+- Jordi: "Blasphlamous is special, maar niet super snel, wel bulky." "doe calamity" "en dan 90 power".
+- Nieuwe move Calamity (Fire, special, 90, 100%, 10 PP, 30% kans op brand, verlamming of bevriezing zoals Tri Attack; animatie voorlopig Infernal Parade) in de ROM en de battle sim; test `test/battle/grounded/fu_calamity.c`. Nog niet in de learnset.
+- Voorstellen vervanger Moxie (Grim Neigh) en special/bulky stats in `POKEMON.md` → Impyre-lijn (open).
+
+### [v.0.0.1516] - Glyptot-lijn: technische velden en voorstellen
+- Glyptot en Glyptitan: catch rate 45, EXP 72/182, Medium Fast, 30 cycli (naar Tyrunt/Tyrantrum) in de ROM.
+- Voorstellen voor eigen ability, stats, evolutie, categorie, egg group, geslacht en maten staan in `docs/concept/POKEMON.md` → Glyptot-lijn; wachten op Jordi.

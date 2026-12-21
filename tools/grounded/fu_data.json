@@ -403,6 +403,8 @@
   "GNOMETROTTER_GRASS": {"catchRate": 45, "expYield": 253, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20, "bodyColor": "BODY_COLOR_PINK"},
   "STINKLING": {"catchRate": 190, "expYield": 66, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20},
   "HOATOXIN": {"catchRate": 60, "expYield": 168, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20},
+  "GLYPTOT": {"catchRate": 45, "expYield": 72, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 30},
+  "GLYPTITAN": {"catchRate": 45, "expYield": 182, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 30},
   "STELLET": {"catchRate": 45, "expYield": 60, "growthRate": "GROWTH_SLOW", "eggCycles": 40},
   "SUPERNYX": {"catchRate": 45, "expYield": 144, "growthRate": "GROWTH_SLOW", "eggCycles": 40},
   "SINGULORD": {"catchRate": 45, "expYield": 300, "growthRate": "GROWTH_SLOW", "eggCycles": 40}

@@ -7119,3 +7119,73 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1565] - Shuppetto: technische velden en voorstellen
 - Technische velden naar Banette in de ROM en de battle sim: catch rate 45, EXP 248, EV Attack 3, Fast, 25 cycli, vriendschap 35, Amorphous, 50% vrouwelijk.
 - Voorstellen ronde 1 (categorie, Pokédex, stats, abilities, evolutie, signature move, maten) in `POKEMON.md` → Shuppetto; wachten op Jordi.
+
+### [v.0.0.1566] - Guaraneye-lijn helemaal compleet: learnsets, TM's, egg moves, maten
+- Jordi: "Alles akkoord". Animatie Decoy Drop r1 goedgekeurd.
+- Guaraneye: 1 Astonish · 1 Leer · 4 Vine Whip · 8 Wrap · 12 Leech Seed · 16 Bullet Seed · 20 Scary Face · 24 Shadow Sneak · 28 Shadow Claw · 32 Seed Bomb · 36 Sucker Punch · 40 Synthesis · 44 Phantom Force.
+- Guarangle: 0 en 1 Decoy Drop · tot lv 32 gelijk aan Guaraneye · 35 Glare · 39 Sucker Punch · 43 Grav Apple · 47 Synthesis · 51 Phantom Force · 55 Strength Sap · 60 Power Whip.
+- Egg groups Grass/Amorphous, 50% vrouwelijk, 0,5 m / 3,0 kg en 1,9 m / 48,0 kg; TM's en egg moves in `POKEMON.md`. Geen `// VOORLOPIG` meer; game en battle sim bouwen.
+
+### [v.0.0.1567] - Hiking Trail goedgekeurd
+- Jordi: "Hiking Trail is goed" (90 power, bijeffecten per vorm, animatie r3). Gnome-lijn: alleen de evolutie Gnomad → Gnometrotter wacht nog op de gebieden.
+
+### [v.0.0.1568] - Glitch City: extra melding
+- Jordi: "nee houd glitch city wel, dat is grappig, maar doe er nog een melding bij". De kapotte achtergrond blijft staan zolang de move duurt; bij het aanzetten komt er na "Type matchups were turned upside down!" een tweede melding: "The battlefield is stuck in Glitch City!".
+
+### [v.0.0.1569] - Dundragoon: Dragon Rush-evolutie, technische velden en voorstellen
+- In de ROM en de battle sim: catch rate 45, EXP 182, Medium Fast, Field, 50% vrouwelijk (naar Dudunsparce en Dunsparce), Pokédex-kleur geel in plaats van roze.
+- Jordi: "hij evolueert zodra die een dragon move leert" en "Dragon Rush op lv 35". Dunsparce leert Dragon Rush op lv 35 en evolueert dan in Dundragoon.
+- Voorstellen voor categorie, abilities, stats en maten in `POKEMON.md` → Dundragoon (open).
+
+### [v.0.0.1570] - Pitaling-lijn helemaal compleet: learnsets, TM's, egg moves
+- Jordi: "Ja, zet learnset, TM's en egg moves erin".
+- Pitaling: 1 Tackle · 1 Leafage · 4 Sweet Scent · 8 Fake Tears · 12 Razor Leaf · 16 Leech Seed · 20 Grassy Terrain · 24 Breaking Swipe · 28 Syrup Bomb · 32 Seed Bomb · 36 Teeter Dance · 40 Grav Apple · 44 Power Whip.
+- Pitaleap: 0 Grassy Glide · Pitaling t/m 32 · 33 Bite · 35 Agility · 36 Double Hit · 38 Dragon Claw · 40 Trop Kick · 41 Leaf Blade · 43 Scale Shot · 44 Sucker Punch · 46 Crunch · 47 Power Whip · 50 Dragon Dance.
+- Pitarex: 0 Dragon Tail · alles van Pitaleap · 48 Wide Guard · 50 Zen Headbutt · 52 Strength Sap · 53 Iron Tail · 55 Slam · 56 Dragon Hammer · 58 Wood Hammer · 59 Outrage · 62 Head Smash · 65 Spiky Shield.
+- TM's: Toxic, Bullet Seed, Hidden Power, Sunny Day, Protect, Giga Drain, Solar Beam, Return, Dig, Brick Break, Double Team, Facade, Secret Power, Rest, Substitute, Energy Ball, Swords Dance, Dragon Claw, Dragon Pulse, Wood Hammer, Knock Off, Rock Tomb, Taunt, Fake Out, Cut, Strength, Rock Smash; vanaf Pitaleap U-turn, Dragon Dance, Dragon Rush, Iron Head; Pitarex ook Hyper Beam, Earthquake, Stone Edge, High Horsepower, Heavy Slam.
+- Egg moves (alle drie): Covet, Ingrain, Synthesis, Spiky Shield, Needle Arm, Strength Sap.
+- Lijn helemaal compleet (geen `// VOORLOPIG`). Game en battle sim bouwen.
+
+### [v.0.0.1571] - Krickestro: technische velden en voorstellen
+- Groeisnelheid, egg group, geslacht en broedtijd gelijk aan Kricketot/Kricketune; catch rate 45, EXP 225, lichaamskleur rood. In de ROM en de battle sim.
+- Voorstellen voor categorie, abilities, stats, evolutie, maten en signature move in `POKEMON.md` → Krickestro (open).
+
+### [v.0.0.1572] - Lunacrim: technische velden en voorstellen ronde 1
+- Technische velden in de ROM en de battle sim: catch rate 45, EXP 260, Fast, 25 cycli.
+- Voorstellen voor categorie, abilities, stats, evolutie en maten in `POKEMON.md` → Lunacrim (open).
+
+### [v.0.0.1573] - Sunova: stats, abilities, evolutie en Pokédex
+- Jordi: "akkoord, BST naar 540 en een cosmic attacking move die profiteert van mega sol".
+- In de ROM en de battle sim: Sunstar, Pokédex-tekst, Mega Sol / Heliotropism, stats 95/75/75/140/105/50 (540), 1,5 m / 12,0 kg, EXP 270, EV Sp. Atk 3; Sunflora evolueert bij een level-up terwijl hij Solar Beam kent.
+- Voorstellen voor de Cosmic-aanval (Solar Storm, Zenith, Daybreak), learnset en TM's in `POKEMON.md` → Sunova (open).
+
+### [v.0.0.1574] - Alphyena: technische velden en voorstellen
+- Jordi: "alphyena". Technische velden in de ROM en de battle sim: catch rate 45, EXP 260, Medium Fast, 15 cycli, 100% vrouwelijk (besloten op 22 nov).
+- Voorstellen (categorie, Pokédex, stats, abilities, evolutie, maten, signature-idee) in `POKEMON.md` → Alphyena (open).
+
+### [v.0.0.1575] - Alphyena: evolutie, stats, abilities en Bone Crusher met eigen animatie
+- Jordi: "Nee alleen vrouwelijke Mightyena evolven naar Alphyena op lvl 42. Bone Crusher goed en een stat upgrade over mightyena, maar zelfde build. Intimidate en Moxie".
+- Vrouwelijke Mightyena evolueert op lv 42; stats 95/120/75/65/80/95 (530, HP/Atk/Def/SpA/SpD/Spe); Intimidate / Moxie.
+- Nieuwe move Bone Crusher (Fighting, fysiek, 85, 100%, 10 PP, bijtmove, 20% Defense −1) in de game en de battle sim; test in `test/battle/grounded/fu_bone_crusher.c`.
+- Eigen animatie r1: een bot voor het doelwit barst bij de eerste beet en breekt bij de tweede doormidden. GIF's van beide kanten in `docs/concept/moves/bone_crusher/r1/`.
+- Voorstel learnset en TM's in `POKEMON.md` → Alphyena (open).
+
+### [v.0.0.1578] - Dundragoon: categorie, abilities, stats en maten
+- Jordi: "Overige overnemen". In de ROM en de battle sim: Lazy Dragon, Serene Grace / Comatose, 130/115/85/70/80/40 (HP/Atk/Def/SpA/SpD/Spe), EV HP 2, 2,6 m / 160,0 kg.
+- Voorstel learnset en TM's in `POKEMON.md` → Dundragoon (open).
+
+### [v.0.0.1576] - Calamity: animatie r3 (r1, alleen sneller)
+- Jordi: "maar je hebt nu dingen geschrapt, hij moest alleen sneller". Alles van r1 terug (vier dwaallichten, drie golven paarse helvlammen, vier vlammen, drie flitsen), alleen sneller: 3,7 s (r1 5,8 s). Eigen snellere dwaallicht-sprite `gFuLFastWispOrbSpriteTemplate` in `src/battle_anim_fu_l.c`. GIF in `docs/concept/moves/calamity/r3/`. Les in `docs/lessen/CODE.md`.
+
+### [v.0.0.1577] - Krassault: Artillery, Double Barrel met eigen animatie, stats en evolutie
+- Jordi: "Alle A-opties akkoord"; "en bouw animatie voor dubbel barrel"; lore: "Krassault is the ultimate underwater weapon. It goes to war with whole tribes of other water Pokemon and takes it completely seriously. It has a whole array of different weapons it can fire".
+- Stats 110/85/105/135/80/25 (540; HP/Atk/Def/SpA/SpD/Spe), categorie Artillery, 2,0 m / 180 kg, 50% vrouwelijk, Water 1/Water 2.
+- Octillery evolueert in Krassault bij een level-up als hij Flash Cannon kent (lv 46, of eerder met de TM).
+- Nieuwe ability Artillery (bal- en bommoves x1,3), daarnaast Sniper.
+- Nieuwe move Double Barrel (Steel, special, 2x 60, 100%, 10 PP) met eigen animatie r1 (`docs/concept/moves/double_barrel/r1/`): elk schot uit een ander tentakelkanon, het tweede zwaarder.
+- Tests in `test/battle/grounded/fu_krassault.c`. `movegif.py` kan nu langer doornemen (`--na N`) voor moves die vaker raken.
+- Voorstel Pokedex, learnset en TM's in `POKEMON.md` -> Octillery-evolutie (open).
+
+### [v.0.0.1579] - Sauna Session heelt nu iedereen die in slaap valt
+- Jordi: "We doen ook dat beide gehealed worden. Zodat je het iets strategischer moet gebruiken".
+- Wie door Sauna Session in slaap valt, heelt ook helemaal; wie wakker blijft (Protect, Substitute, Insomnia, al een andere status) niet. De AI gebruikt hem alleen graag als hij er zelf meer HP mee wint dan de tegenstander. Beschrijving en tests aangepast.

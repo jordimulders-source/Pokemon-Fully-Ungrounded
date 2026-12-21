@@ -7064,3 +7064,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1555] - Twin Blades: animatie r1 goedgekeurd
 - Jordi: "ja heel tof". Alleen documenten.
+
+### [v.0.0.1556] - Calamity: animatie r2 (korter)
+- Jordi: "ja is iets aan de lange kant". Calamity-animatie van 5,8 naar 2,9 s: drie vuurballen in plaats van rondcirkelende dwaallichten, twee golven paarse helvlammen, snellere fades en flitsen. GIF in `docs/concept/moves/calamity/r2/`.

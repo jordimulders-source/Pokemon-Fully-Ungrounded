@@ -6630,19 +6630,23 @@ static const u16 sImpyreEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
 static const u16 sBlasphlamousEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
     MOVE_UNAVAILABLE,
 };
-static const u16 sGnominiEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sGnominiEggMoveLearnset[] = {
+    MOVE_WISH,
+    MOVE_TEETER_DANCE,
+    MOVE_LIFE_DEW,
+    MOVE_QUICK_ATTACK,
     MOVE_UNAVAILABLE,
 };
-static const u16 sGnomadEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sGnomadEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sGnometrotterRockEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sGnometrotterRockEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sGnometrotterIceEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sGnometrotterIceEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sGnometrotterGrassEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sGnometrotterGrassEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sSputnotEggMoveLearnset[] = {
@@ -6754,10 +6758,14 @@ static const u16 sPecklithEggMoveLearnset[] = {
 static const u16 sTerroraxeEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sGlyptotEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sGlyptotEggMoveLearnset[] = {
+    MOVE_CURSE,
+    MOVE_ENDURE,
+    MOVE_HEAD_SMASH,
+    MOVE_COUNTER,
     MOVE_UNAVAILABLE,
 };
-static const u16 sGlyptitanEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sGlyptitanEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sHitmongrooveEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)

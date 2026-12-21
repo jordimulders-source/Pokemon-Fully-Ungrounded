@@ -7001,6 +7001,15 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - In de ROM en de battle sim: Supernyx leert Supernova en Solar Flare bij de evolutie (lv 33), Singulord Event Horizon (signature) bij de evolutie (lv 55); overige learnsets, TM's en egg moves zoals voorgesteld (`POKEMON.md` → Stellet-lijn).
 - Geen `// VOORLOPIG` meer: de lijn is helemaal compleet.
 
-### [v.0.0.1543] - Capykart: nieuwe ability (werknaam Rocket Start)
+### [v.0.0.1544] - Glyptot-lijn: Shell Armor, Pokédex en moves
+- Jordi: "AKKOORD". In de ROM en de battle sim: tweede ability Shell Armor (beide fases), Pokédex Glyptot A en Glyptitan B, learnsets, TM's en egg moves (lijst in `POKEMON.md` → Glyptot-lijn).
+- Nog open: categorie, egg group en geslacht.
+
+### [v.0.0.1545] - Gnome-lijn compleet + signature move Trail Mix
+- Jordi: "Overal de eerste optie, rest akkoord, en ja gespot, doe nog een signature move voor alle gnometrotters, soort secret power/weather ball idee".
+- Gnomini, Gnomad en Gnometrotter (Rock/Ice/Grass): categorie, Pokédex, abilities, egg groups, maten, learnsets, TM's en egg moves in de ROM en de battle sim (geen `// VOORLOPIG`).
+- Nieuwe move Trail Mix (Gnometrotter, bij de evolutie): fysiek, 50 power, met weer 100; type en 20% bijeffect hangen af van het weer (geen: Fairy, Attack −1; zand: Rock, Accuracy −1; sneeuw: Ice, bevriezen; Pollen Haze: Grass, verlammen; zon: Fire, branden; regen: Water, Speed −1; Acid Rain: Poison, vergiftigen). Animatie r1 in `docs/concept/moves/trail_mix/r1/`; tests in `test/battle/grounded/fu_trail_mix.c`.
+
+### [v.0.0.1546] - Capykart: nieuwe ability (werknaam Rocket Start)
 - Jordi: "Capykart krijgt een +1 attack boost voor elke priority move die die gebruikt, nieuwe ability".
 - `ABILITY_ROCKET_START` in de game en de battle sim: Attack +1 na elke priority-move die hij uitvoert (ook bij een misser en bij Protect; niet als hij niet kan bewegen). Straight Line telt alleen de eerste keer op rij, want daarna heeft hij geen prioriteit. Test: `test/battle/grounded/fu_rocket_start.c`.

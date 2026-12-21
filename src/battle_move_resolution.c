@@ -55,6 +55,8 @@ static enum CancelerResult CancelerClearFlags(struct BattleCalcValues *cv)
     gBattleMons[cv->battlerAtk].volatiles.glaiveRush = FALSE;
     gBattleStruct->eventState.atkCancelerBattler = 0;
     gBattleStruct->eventState.moveEndBlock = 0;
+    // FU: Rocket Start. Nu vastleggen: aan het eind van de move is o.a. Straight Line zijn prioriteit al kwijt.
+    gSpecialStatuses[cv->battlerAtk].usedPriorityMove = GetChosenMovePriority(cv->battlerAtk, cv->abilities[cv->battlerAtk]) > 0;
     return CANCELER_RESULT_SUCCESS;
 }
 
@@ -1308,6 +1310,14 @@ static enum CancelerResult CancelerMoveFailure(struct BattleCalcValues *cv)
             gBattleMons[cv->battlerAtk].volatiles.consecutiveMoveUses = 0;
             gBattleStruct->battlerState[cv->battlerAtk].stompingTantrumTimer = 2;
         }
+        break;
+    case EFFECT_SAUNA_SESSION: // FU: zoals Rest, maar ook bij volle HP
+        if (IsAsleepOrComatose(cv->battlerAtk, cv->abilities[cv->battlerAtk]))
+            battleScript = BattleScript_RestIsAlreadyAsleep;
+        else if (cv->abilities[cv->battlerAtk] == ABILITY_INSOMNIA
+              || cv->abilities[cv->battlerAtk] == ABILITY_VITAL_SPIRIT
+              || cv->abilities[cv->battlerAtk] == ABILITY_PURIFYING_SALT)
+            battleScript = BattleScript_InsomniaProtects;
         break;
     case EFFECT_REST:
         if (IsAsleepOrComatose(cv->battlerDef, cv->abilities[cv->battlerDef]))
@@ -4545,23 +4555,30 @@ static enum MoveEndResult MoveEndMoveBlock(struct BattleCalcValues *cv)
                 return MOVEEND_RESULT_RUN_SCRIPT;
             }
             break;
-        case EFFECT_WEATHER_BALL: // FU: alleen Trail Mix (Gnometrotter) heeft een bijeffect
-            if (cv->move == MOVE_TRAIL_MIX
+        case EFFECT_IVY_CUDGEL: // FU: alleen Hiking Trail (Gnometrotter) heeft een bijeffect
+            if (cv->move == MOVE_HIKING_TRAIL
              && IsBattlerTurnDamaged(battlerDef, EXCLUDING_SUBSTITUTES)
              && IsBattlerAlive(cv->battlerAtk)
-             && IsBattlerAlive(battlerDef)
-             && RandomPercentage(RNG_SECONDARY_EFFECT, 20))
+             && IsBattlerAlive(battlerDef))
             {
-                const u8 *moveEndScript = gBattlescriptCurrInstr;
-                struct SetEffect se = {0};
+                u32 chance = 20;
 
-                se.moveEffect = MOVE_EFFECT_SECRET_POWER;
-                se.script = moveEndScript;
-                se.effectBattler = battlerDef;
+                if (gBattleMons[cv->battlerAtk].species == SPECIES_GNOMETROTTER_ICE) // bevriezen: zoals Ice Beam
+                    chance = 10;
 
-                SetMoveEffect(cv, &se);
-                if (gBattlescriptCurrInstr != moveEndScript)
-                    return MOVEEND_RESULT_RUN_SCRIPT;
+                if (RandomPercentage(RNG_SECONDARY_EFFECT, chance))
+                {
+                    const u8 *moveEndScript = gBattlescriptCurrInstr;
+                    struct SetEffect se = {0};
+
+                    se.moveEffect = MOVE_EFFECT_SECRET_POWER;
+                    se.script = moveEndScript;
+                    se.effectBattler = battlerDef;
+
+                    SetMoveEffect(cv, &se);
+                    if (gBattlescriptCurrInstr != moveEndScript)
+                        return MOVEEND_RESULT_RUN_SCRIPT;
+                }
             }
             break;
         case EFFECT_SECRET_POWER:

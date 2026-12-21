@@ -115,6 +115,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .breakable = TRUE,
     },
 
+    [ABILITY_ROCKET_START] = // FU: Capykart
+    {
+        .name = _("Rocket Start"),
+        .description = COMPOUND_STRING("Priority moves up Attack."),
+        .aiRating = 7,
+    },
+
     [ABILITY_RIGHT_OF_MIGHT] = // FU: Blasphlamous (Jordi, 21 dec: "grim neigh is alleen voor paarden, dus moet je een nieuwe maken")
     {
         .name = _("Right of Might"),

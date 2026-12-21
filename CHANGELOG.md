@@ -6666,3 +6666,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1486] - Perpetual Motion: melding bij binnenkomst
 - Jordi: "Perpetual Motion mag ook een soort mold breaker melding vooraf". Bij binnenkomst nu ability-popup + "<naam> can't be stopped!" (zelfde route als Mold Breaker, `B_MSG_SWITCHIN_PERPETUAL_MOTION`). Tekst sluit aan op de beschrijving "Nothing can stop it."; andere tekst kan.
 - Test toegevoegd in `fu_perpetual_motion.c`; alle tests slagen.
+
+### [v.0.0.1487] - Ruggen 21 dec: Palpaca, Coathief, Cuyby, Sunperor, Cholucha
+- Nieuwe Gemini-ruggen omgezet die Jordi op af zette: Palpaca, Coathief, Cuyby (KNIP 54 vervalt), Sunperor (Jordi's opmerking in de werkbank: "Staf zit aan de verkeerde kant en de vleugel is ook anders opeens"; wel op af gezet).
+- Cholucha (Jordi: "Op het oog na is die goed, kan jij dat aanpassen of gaat dat fout?"): oog met de hand uit de front gespiegeld (12 pixels, `HAND` in `bouw.py`).
+- Nieuwe prompts in de werkbank: Hexpress ("Hij is niet gedraaid", "daar is gewoon het gezicht weggehaald"), Moonkey ("hoofdvorm, lichaam is niet bollig genoeg en de maan lijkt vgm ook niet"), Wagogogon ("Perspectief klopt niet, wagen verkeerd om, hand verkeerd, achterkant geest verkeerd"); oude prompts bewaard als "Rug (oud: Jordi 21 dec afgekeurd)".
+- Vel in een gevecht: `rug_af/gevecht/21dec/vel.png`.

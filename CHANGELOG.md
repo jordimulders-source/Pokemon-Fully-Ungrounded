@@ -6698,3 +6698,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1493] - Axolaunch-lijn: Levitate / Pixilate
 - Jordi: "beide soorten krijgen leveitate en pixilate". In de ROM en de battle sim: Axolaunch en Pyrowyrm Levitate / Pixilate.
 - Open: special of fysiek voor Pyrowyrm, evolutielevel en stats Axolaunch.
+
+### [v.0.0.1494] - Axolaunch-lijn: stats Axolaunch, evolutie lv 35
+- Jordi: "axolaunch naar 370 dan ja". In de ROM en de battle sim: Axolaunch 55/50/45/90/55/75 (370), EV Sp. Atk 1; Axolaunch → Pyrowyrm lv 35.
+
+### [v.0.0.1495] - Pyrowyrm special
+- Jordi: "pyrowyrm B" (B gespiegeld). In de ROM en de battle sim: Pyrowyrm 75/95/60/110/70/90 (500), EV Sp. Atk 2.

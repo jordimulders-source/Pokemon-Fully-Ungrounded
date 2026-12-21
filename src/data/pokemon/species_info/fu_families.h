@@ -2292,16 +2292,16 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_AXOLAUNCH] = // "Axolaunch"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 55,
+        .baseAttack    = 50,
+        .baseDefense   = 45,
+        .baseSpeed     = 75,
+        .baseSpAttack  = 90,
+        .baseSpDefense = 55,
         .types = MON_TYPES(TYPE_FIRE, TYPE_FAIRY),
         .catchRate = 220,
         .expYield = 74,
-        .evYield_HP = 1, // VOORLOPIG
+        .evYield_SpAttack = 1,
         .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
@@ -2344,6 +2344,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(0, 8, SHADOW_SIZE_S)
         FOOTPRINT(Axolaunch)
+        .evolutions = EVOLUTION({EVO_LEVEL, 35, SPECIES_PYROWYRM}),
         .levelUpLearnset = sAxolaunchLevelUpLearnset,
         .teachableLearnset = sAxolaunchTeachableLearnset,
         .eggMoveLearnset = sAxolaunchEggMoveLearnset,
@@ -2352,15 +2353,15 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
     [SPECIES_PYROWYRM] = // "Pyrowyrm"
     {
         .baseHP        = 75,
-        .baseAttack    = 110,
+        .baseAttack    = 95,
         .baseDefense   = 60,
         .baseSpeed     = 90,
-        .baseSpAttack  = 95,
+        .baseSpAttack  = 110,
         .baseSpDefense = 70,
         .types = MON_TYPES(TYPE_FIRE, TYPE_FAIRY),
         .catchRate = 65,
         .expYield = 177,
-        .evYield_Attack = 2,
+        .evYield_SpAttack = 2,
         .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,

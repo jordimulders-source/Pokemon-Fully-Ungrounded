@@ -62,3 +62,4 @@ Lees vóór werk aan trainers, flags/vars, levelcurve of balans. Opgesplitst uit
 
 - **Level 0-moves (Jordi, 20 dec: "zet ook in de repo dat level 0 moves heel gebruikelijk zijn gweorden in de latere gens, je kan vanuit het menu move relearnen"):** moves bij de evolutie (lv 0) zijn in latere gens heel gewoon; vergeten moves haalt de speler terug via move relearnen vanuit het menu.
 - **Stats vergelijken altijd met de repo-waarden** (20 dec): Cuychu-voorstel vergeleek met vanilla Linoone (420) terwijl Ungrounded-Linoone 485 heeft. Volgorde in species_info: HP, Atk, Def, Spe, SpA, SpD.
+- **Move die de ability al doet = dubbelop (Jordi, 21 dec: "Rapid Spin is dubbelop" bij Plowshare):** geen moves of TM's geven die hetzelfde doen als de eigen ability (Rapid Spin/Defog naast Plowshare); en geen moves die de lore tegenspreken ("Leech Life is niet logisch" voor een vreedzame boer).

@@ -6421,6 +6421,18 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Abilities A". Hummlet Early Bird / Infiltrator, Soulibri Soul-Heart / Infiltrator. In de ROM en de battle sim.
 - Soul-Heart-berekening voor de Soulibri-stats in `POKEMON.md` → Hummlet-lijn.
 
-### [v.0.0.1426] - Soulibri: stats; learnset-concept
+### [v.0.0.1426] - Chiselcub-lijn: lengte/gewicht en egg groups
+- Jordi: "Ja, mineral ook". Chiselcub 0,5 m / 40,0 kg, Mosaguar 1,4 m / 180,0 kg; egg groups Field/Mineral. Open: learnset, TM's, egg moves.
+
+### [v.0.0.1427] - Bootoo: nieuwe ability-voorstellen
+- Jordi: Ghost-moves doen Bootoo al niets (Soul Stare vervalt). Uitleg Shield Dust/Covert Cloak tegenover Ill Omen, en nieuwe voorstellen (Soul Gaze, Ill Fate, Haunting Stare) in `POKEMON.md` → Bootoo.
+
+### [v.0.0.1428] - Chiselcub-lijn: voorstel learnset
+- Voorstel learnset, TM's en egg moves voor Chiselcub en Mosaguar in `POKEMON.md` → Chiselcub-lijn; wacht op Jordi.
+
+### [v.0.0.1429] - Tillegs-lijn compleet
+- Jordi: "Akkoord" (extra Bug-moves Fury Cutter, Pollen Puff, Skitter Smack, Steamroller; TM's; egg moves). Learnsets, TM-compat en egg moves van Tillegs en Harvestilt in de ROM en de battle sim; geen `// VOORLOPIG` meer. Lijsten in `POKEMON.md` → Tillegs-lijn.
+
+### [v.0.0.1430] - Soulibri: stats; learnset-concept
 - Jordi: "Speed 120". Soulibri 70/45/60/125/80/120 (HP/Atk/Def/SpA/SpD/Spe, 500) in de ROM en de battle sim.
 - Learnset Hummlet/Soulibri concept ronde 1 in `POKEMON.md` → Hummlet-lijn (nog niet in de ROM).

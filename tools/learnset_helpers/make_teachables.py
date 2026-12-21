@@ -171,7 +171,7 @@ GROUNDED_CUSTOM_TEACHABLES["MOVE_UPDRAFT"] = {"like": {"MOVE_GUST", "MOVE_TAILWI
     "Pelipper", "Wingull", "Swanna", "Ducklett", "Unfezant", "Tranquill", "Pidove", "Braviary", "Mandibuzz",
     "Vullaby", "Rufflet", "Skarmory", "Corviknight", "Altaria", "Swablu", "Tropius", "Mantine", "Mantyke",
     "Kilowattrel", "Wattrel", "Bombirdier", "Flamigo", "Tornadus", "Lugia", "HoOh", "Rayquaza",
-}}
+}, "exclude": {"Hoatoxin"}}  # Hoatoxin: niet logisch (Jordi, 21 dec)
 # Counterfeit Ball (TM96, wens Jordi): Pokemon die oplichten of voor de gek houden, plus dieven met handen die kunnen gooien.
 GROUNDED_CUSTOM_TEACHABLES["MOVE_COUNTERFEIT_BALL"] = {"like": set(), "types": set(), "species": {
     "Meowth", "Persian", "MeowthAlola", "PersianAlola", "MeowthGalar", "Perrserker",
@@ -274,6 +274,9 @@ for _m, _sp in GROUNDED_COMPAT_VOORSTEL.items():
 for _m, _sp in GROUNDED_EXTRA_TM_SPECIES.items():
     _r = GROUNDED_CUSTOM_TEACHABLES.setdefault(_m, {"like": set(), "types": set()})
     _r["species"] = _r.get("species", set()) | _sp
+# Stinkling: alleen de goedgekeurde TM-lijst (Jordi, 21 dec; "zuur nog niet")
+for _m in ("MOVE_ACID_RAIN", "MOVE_OVERKILL", "MOVE_DISCO_INFERNO"):
+    GROUNDED_CUSTOM_TEACHABLES[_m]["exclude"] = GROUNDED_CUSTOM_TEACHABLES[_m].get("exclude", set()) | {"Stinkling"}
 SPECIES_BLOCK_PAT = re.compile(r"\[SPECIES_\w+\]\s*=")
 LEARNSET_REF_PAT = re.compile(r"\.teachableLearnset\s*=\s*s(\w+)TeachableLearnset")
 TYPE_PAT = re.compile(r"TYPE_[A-Z]+")

@@ -7064,3 +7064,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1555] - Twin Blades: animatie r1 goedgekeurd
 - Jordi: "ja heel tof". Alleen documenten.
+
+### [v.0.0.1556] - Hoatoxin zonder Updraft
+- Jordi: "updraft vind ik niet logisch nee". De TM kwam er automatisch bij (regel voor soorten met Tailwind of Air Slash); Hoatoxin is nu uitgezonderd, in de game en de battle sim.
+- Stinkling kreeg zo ook Acid Rain, Overkill en Disco Inferno, buiten de goedgekeurde TM-lijst om; ook uitgezonderd.

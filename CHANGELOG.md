@@ -6849,6 +6849,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Glyptot en Glyptitan: catch rate 45, EXP 72/182, Medium Fast, 30 cycli (naar Tyrunt/Tyrantrum) in de ROM.
 - Voorstellen voor eigen ability, stats, evolutie, categorie, egg group, geslacht en maten staan in `docs/concept/POKEMON.md` → Glyptot-lijn; wachten op Jordi.
 
+### [v.0.0.1517] - fu_data.json: dubbele soorten na merge hersteld
+- Bij het samenvoegen met main stonden Impyre, Blasphlamous, Sipmate, Rowmate, Flytron en Buzzquito dubbel in `fu_data.json` (de oudste regel won, waardoor de learnsets van de Flytron-lijn uit de ROM vielen). Per soort samengevoegd tot één regel; geen waarden verloren. Les in `docs/lessen/AGENTS.md`.
+
 ### [v.0.0.1519] - Missingraph.-lijn: technische velden en voorstellen
 - Missingraph., Errorlog en Malhydra: catch rate 190/60/30, EXP 65/163/268, Medium Fast, 20 cycli (naar Magnemite/Magneton/Magnezone); Missingraph. grijs in plaats van bruin in de Pokédex. In de ROM en de battle sim.
 - Voorstellen categorie, Pokédex, abilities, stats, evolutie, egg group en maten in `POKEMON.md` → Missingraph.-lijn (open).

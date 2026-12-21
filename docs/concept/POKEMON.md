@@ -518,21 +518,6 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Maten: Gnomini 0,3 m / 5 kg, Gnomad 0,7 m / 20 kg, Gnometrotter 1,1 m, Rock 120 kg, Ice 60 kg, Grass 45 kg.
 - **Open:** lore van Jordi, daarna categorie en Pokédex; alle voorstellen hierboven; learnset, TM's, egg moves.
 
-### Missingraph.-lijn (glitch → bug → virus; Electric → Electric/Bug → Electric/Bug)
-- **Al besloten (25 nov, `IDEEEN.md` → Glitch → bug → virus, `sprites/glitch_lijn/SPEC.md`; Jordi, letterlijk):** "het is een puur digitaal wezen, een glitch die sentient wordt"; Bug vanaf fase 2, "maar puur conceptueel". Missingraph.: "een glitch met weinig vorm (...) erg missingno achtig". Errorlog: "meer gevormd en krijgt meer evil intenties"; "een bug die sentient is en controle krijgt over het scherm waar hij in zit". Malhydra: "volledig virus en is zoals een magneton een combinatie van fase 2's". Alle drie zweven (20 dec).
-- **Technische velden (Claude, 21 dec, naar Magnemite/Magneton/Magnezone, ook een Electric-lijn waarin de fases samengaan):** catch rate 190/60/30, EXP 65/163/268, Medium Fast, 20 cycli; kleur Missingraph. grijs. In de ROM.
-- **Voorstellen (Claude, 21 dec; keuze open):**
-  - Categorie: Missingraph. A "Glitch", B "Corrupted"; Errorlog A "Bug", B "Error"; Malhydra A "Virus", B "Malware".
-  - Pokédex Missingraph. A "A glitch in the digital world that became sentient. A face can just barely be made out in it.", B "A purely digital being that escaped from the digital world. It glitches whenever it moves."
-  - Pokédex Errorlog A "A sentient bug with evil intentions. It takes control of whatever screen it is inside.", B "Its form has grown clearer, and so have its evil intentions. Loose pixels still surround its body."
-  - Pokédex Malhydra A "Several Errorlog have merged into one full-fledged virus, each with its own wicked grin.", B "A virus that takes over computers like a Trojan. Seeing it happen could give anyone a heart attack."
-  - Abilities Missingraph. A Moody / Levitate, B Wonder Skin / Levitate. Errorlog A Cursed Body / Levitate, B Cursed Body / Infiltrator. Malhydra A Trojan (nieuw: zet bij binnenkomst de ability van de tegenstander uit) / Levitate, B Parental Bond (slaat twee keer boven halve HP) / Levitate, C Neutralizing Gas / Levitate.
-  - Stats (HP/Atk/Def/SpA/SpD/Spe): Missingraph. 45/35/45/70/45/60 (300); Errorlog 60/50/60/100/65/75 (410); Malhydra A 80/60/80/135/85/90 (530, snelle special), B 100/70/100/125/95/40 (530, trage tank).
-  - Evolutie: A lv 28 en lv 46; B lv 28 en daarna lv 40 met nog een Errorlog in het team.
-  - Genderloos; egg group A Mineral (zoals Porygon en Magnemite), B Amorphous (zoals Rotom).
-  - Maten: 0,8 m, 1,0 m en 2,0 m; gewicht A alle drie 0,1 kg (puur digitaal), B 5 / 12 / 60 kg.
-- **Open:** eventuele extra lore van Jordi, alle voorstellen hierboven, learnsets, TM's, egg moves.
-
 ### Sputnot-lijn (Spoetnik → satelliet → ruimtestation; Steel/Cosmic, pseudo)
 - **Al besloten (17–25 nov, `IDEEEN.md` → Steel/Cosmic-lijn, `sprites/satelliet_lijn/SPEC.md`, `sprites/satelliet_fase2/SPEC.md`, `sprites/satelliet_fase3/SPEC.md`):** pure machine met eigen persoonlijkheid (zoals Klink, Magnemite, Porygon), 1 oog, wordt per fase groter en complexer; Sputnot is onderdeel van Orbiwatch en Cosmodome; de lijn is de pseudo, naast de Stellet-lijn.
 - **Over Cosmodome (Jordi, 19 dec, bij de cries, letterlijk):** "Het hele idee van cosmodome is dat het op een nette ordenlijke satelliet lijkt, maar dat die helemaal rogue is gegaan"
@@ -577,6 +562,21 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Egg group: A Field, B Monster (zoals de meeste fossielen). Geslacht: A 12,5% vrouwelijk (zoals alle fossielen), B 50%.
   - Maten: 0,7 m / 60 kg en 1,8 m / 900 kg.
 - **Open:** lore en Pokédex (wacht op Jordi), alle voorstellen hierboven, learnset, TM's, egg moves, naam van het fossiel-item.
+
+### Missingraph.-lijn (glitch → bug → virus; Electric → Electric/Bug → Electric/Bug)
+- **Al besloten (25 nov, `IDEEEN.md` → Glitch → bug → virus, `sprites/glitch_lijn/SPEC.md`; Jordi, letterlijk):** "het is een puur digitaal wezen, een glitch die sentient wordt"; Bug vanaf fase 2, "maar puur conceptueel". Missingraph.: "een glitch met weinig vorm (...) erg missingno achtig". Errorlog: "meer gevormd en krijgt meer evil intenties"; "een bug die sentient is en controle krijgt over het scherm waar hij in zit". Malhydra: "volledig virus en is zoals een magneton een combinatie van fase 2's". Alle drie zweven (20 dec).
+- **Technische velden (Claude, 21 dec, naar Magnemite/Magneton/Magnezone, ook een Electric-lijn waarin de fases samengaan):** catch rate 190/60/30, EXP 65/163/268, Medium Fast, 20 cycli; kleur Missingraph. grijs. In de ROM.
+- **Voorstellen (Claude, 21 dec; keuze open):**
+  - Categorie: Missingraph. A "Glitch", B "Corrupted"; Errorlog A "Bug", B "Error"; Malhydra A "Virus", B "Malware".
+  - Pokédex Missingraph. A "A glitch in the digital world that became sentient. A face can just barely be made out in it.", B "A purely digital being that escaped from the digital world. It glitches whenever it moves."
+  - Pokédex Errorlog A "A sentient bug with evil intentions. It takes control of whatever screen it is inside.", B "Its form has grown clearer, and so have its evil intentions. Loose pixels still surround its body."
+  - Pokédex Malhydra A "Several Errorlog have merged into one full-fledged virus, each with its own wicked grin.", B "A virus that takes over computers like a Trojan. Seeing it happen could give anyone a heart attack."
+  - Abilities Missingraph. A Moody / Levitate, B Wonder Skin / Levitate. Errorlog A Cursed Body / Levitate, B Cursed Body / Infiltrator. Malhydra A Trojan (nieuw: zet bij binnenkomst de ability van de tegenstander uit) / Levitate, B Parental Bond (slaat twee keer boven halve HP) / Levitate, C Neutralizing Gas / Levitate.
+  - Stats (HP/Atk/Def/SpA/SpD/Spe): Missingraph. 45/35/45/70/45/60 (300); Errorlog 60/50/60/100/65/75 (410); Malhydra A 80/60/80/135/85/90 (530, snelle special), B 100/70/100/125/95/40 (530, trage tank).
+  - Evolutie: A lv 28 en lv 46; B lv 28 en daarna lv 40 met nog een Errorlog in het team.
+  - Genderloos; egg group A Mineral (zoals Porygon en Magnemite), B Amorphous (zoals Rotom).
+  - Maten: 0,8 m, 1,0 m en 2,0 m; gewicht A alle drie 0,1 kg (puur digitaal), B 5 / 12 / 60 kg.
+- **Open:** eventuele extra lore van Jordi, alle voorstellen hierboven, learnsets, TM's, egg moves.
 
 ## Regional forms (besloten)
 - **Hitmontop: géén regional form, wel een nieuwe evolutie (capoeira), naam Hitmongroove** (Jordi, 7 nov) (Jordi, 5 nov: "zijn japanse naam is zelfs capoeira gebaseerd, dus we gaan hem alleen evolven"; Japans *Kapoerer*). De gewone Hitmontop blijft zoals hij is; hij krijgt een eigen, Braziliaans geïnspireerde evolutie die nog meer capoeira wordt. Hitmontop draait al op zijn kop (*pião de cabeça*), capoeira heeft ook de *ginga*, *bananeira*, *armada*, *negativa* en *meia lua*. **Zonder de rest van de Tyrogue-lijn.** Eerst alleen het ontwerp (Jordi, 5 nov: "ik wil puur naar design kijken, de rest komt daarna"). Richtingen in `IDEEEN.md` (5 nov): A mestre met berimbau (bananeira), B Besouro-kever (armada), C malandro (negativa). **Pose:** eenarmige handstand met V-split; **type Fighting/Ground** (Jordi 5 nov: "omdat die telkens aan de grond zit"; Dark past niet); ontwerp in `docs/concept/sprites/hitmontop_evo/SPEC.md`.

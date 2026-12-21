@@ -6805,3 +6805,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "tangling hair slaat nergens op want ze hebben geen haren. Jungle Runner en Grass Pelt, en ja dat is goed".
 - Nieuwe ability **Jungle Runner** (`ABILITY_JUNGLE_RUNNER`): Speed ×1,5 op Grassy Terrain; ook in de AI (profiteert van Grassy Terrain); test `test/battle/grounded/fu_jungle_runner.c`.
 - In de ROM en de battle sim: hele lijn Jungle Runner / Grass Pelt; Pitaling 50/55/45/40/45/60 (EV Speed 1), Pitaleap 65/80/60/50/55/100 (EV Speed 2).
+
+### [v.0.0.1513] - Flytron-lijn compleet: learnsets, TM's, egg moves
+- Jordi: "Learnsets, TM's en egg moves prima, zet alles erin". In de ROM en de battle sim: learnsets Flytron (17) en Buzzquito (23), TM's en egg moves (Fell Stinger, Screech, Metal Sound, Electroweb, Skitter Smack, Feint). Lijn helemaal compleet (geen `// VOORLOPIG`).

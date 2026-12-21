@@ -676,6 +676,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_BADDREAMSDMG]                         = COMPOUND_STRING("{B_DEF_NAME_WITH_PREFIX} is tormented!"),
     [STRINGID_TYPEERRORENTERS]                      = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX}'s type can't be read!"), // FU
     [STRINGID_GLITCHCITYSTARTS]                     = COMPOUND_STRING("Type matchups were turned upside down!"), // FU
+    [STRINGID_GLITCHCITYSTUCK]                      = COMPOUND_STRING("The battlefield is stuck in Glitch City!"), // FU
     [STRINGID_GLITCHCITYENDS]                       = COMPOUND_STRING("Type matchups returned to normal!"), // FU
     [STRINGID_PERPETUALMOTIONENTERS]                = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} can't be stopped!"), // FU (Jordi, 21 dec)
     [STRINGID_MOLDBREAKERENTERS]                    = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} breaks the mold!"),

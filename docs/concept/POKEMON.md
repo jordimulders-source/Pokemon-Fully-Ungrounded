@@ -374,7 +374,8 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Builds: Unaware-muur (Scald, Slack Off, Yawn, Toxic/Haze); Curse/Body Press-tank (Curse, Body Press, Slack Off, Rest).
 - **Voorstel TM's (Claude, 21 dec; open), beide:** Toxic, Hidden Power, Rain Dance, Hail, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Scald, Ice Beam, Blizzard, Icy Wind, Weather Ball, Super Splash, Seltzer Surge, Cold Shoulder, Surf, Waterfall, Dive, Strength, Rock Smash; alleen Blobble: Hyper Beam, Earthquake, Heavy Slam, Sludge Bomb (uitwerpselen).
 - **Voorstel egg moves (Claude, 21 dec; open):** Soak, Haze, Mud Sport, Tickle, Mist, Belly Drum.
-- **Open:** geslacht (voorstel 50% vrouwelijk), learnset, TM's, egg moves.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "50% goed, learnset, TM's en egg moves ook". In de ROM: 50% vrouwelijk, learnsets, TM's en egg moves zoals voorgesteld (Blobble ook de egg moves, zoals Mosaguar). **Lijn compleet** (geen `// VOORLOPIG`).
+- **Vraag Jordi (21 dec):** "hebben we dan alle potentiële moves die bij Blobble passen?" → aanvullende voorstellen in de chat van 21 dec (open).
 
 ### Scrapstack-lijn (spooktrein; Steel → Steel/Ghost → Steel/Ghost)
 - **Al besloten (15–20 nov, `IDEEEN.md` → Trein-/spooktrein-Pokémon, `sprites/spooktrein_fase1_2/SPEC.md`, `sprites/spooktrein_fase3/`):** Scrapstack = kleine schroothoop met treinspullen, nog zonder geest, zwak; Wagogogon = krakkemikkige roestige wagon met een juichende groene geest die hem aandrijft; Hexpress = schroot dat zonder de geest uit elkaar zou vallen, razendsnel, geest met veel lol "een beetje zoals rotom".

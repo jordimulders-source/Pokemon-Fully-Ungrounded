@@ -24175,14 +24175,42 @@ static const struct LevelUpMove sMosaguarLevelUpLearnset[] = {
     LEVEL_UP_MOVE(47, MOVE_PSYCHIC_FANGS),
     LEVEL_UP_END
 };
-static const struct LevelUpMove sGumfishLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+static const struct LevelUpMove sGumfishLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_MOVE( 1, MOVE_WATER_GUN),
+    LEVEL_UP_MOVE( 4, MOVE_DEFENSE_CURL),
+    LEVEL_UP_MOVE( 8, MOVE_AQUA_JET),
+    LEVEL_UP_MOVE(12, MOVE_ROLLOUT),
+    LEVEL_UP_MOVE(16, MOVE_BUBBLE_BEAM),
+    LEVEL_UP_MOVE(20, MOVE_AMNESIA),
+    LEVEL_UP_MOVE(24, MOVE_BOUNCE),
+    LEVEL_UP_MOVE(28, MOVE_BODY_SLAM),
+    LEVEL_UP_MOVE(32, MOVE_AQUA_TAIL),
+    LEVEL_UP_MOVE(36, MOVE_DOUBLE_EDGE),
+    LEVEL_UP_MOVE(40, MOVE_HYDRO_PUMP),
     LEVEL_UP_END
 };
-static const struct LevelUpMove sBlobbleLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+static const struct LevelUpMove sBlobbleLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 0, MOVE_YAWN),
+    LEVEL_UP_MOVE( 1, MOVE_YAWN),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_MOVE( 1, MOVE_WATER_GUN),
+    LEVEL_UP_MOVE( 4, MOVE_DEFENSE_CURL),
+    LEVEL_UP_MOVE( 8, MOVE_AQUA_JET),
+    LEVEL_UP_MOVE(12, MOVE_ROLLOUT),
+    LEVEL_UP_MOVE(16, MOVE_BUBBLE_BEAM),
+    LEVEL_UP_MOVE(20, MOVE_AMNESIA),
+    LEVEL_UP_MOVE(24, MOVE_BOUNCE),
+    LEVEL_UP_MOVE(28, MOVE_BODY_SLAM),
+    LEVEL_UP_MOVE(32, MOVE_AQUA_TAIL),
+    LEVEL_UP_MOVE(33, MOVE_STOCKPILE),
+    LEVEL_UP_MOVE(33, MOVE_SPIT_UP),
+    LEVEL_UP_MOVE(33, MOVE_SWALLOW),
+    LEVEL_UP_MOVE(36, MOVE_DOUBLE_EDGE),
+    LEVEL_UP_MOVE(38, MOVE_SLACK_OFF),
+    LEVEL_UP_MOVE(40, MOVE_HYDRO_PUMP),
+    LEVEL_UP_MOVE(42, MOVE_BODY_PRESS),
+    LEVEL_UP_MOVE(46, MOVE_CURSE),
     LEVEL_UP_END
 };
 static const struct LevelUpMove sScrapstackLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)

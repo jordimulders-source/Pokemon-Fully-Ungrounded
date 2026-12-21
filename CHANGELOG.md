@@ -6551,7 +6551,14 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Joyride, Ghost Train, Speed Boost en Rock Head". In de ROM en de battle sim: categorie Wagogogon Joyride, Hexpress Ghost Train; Wagogogon Speed Boost / Rock Head.
 - Voorstellen evolutie Wagogogon → Hexpress en signature move in `POKEMON.md` → Scrapstack-lijn.
 
-### [v.0.0.1461] - Pupoodle-lijn compleet: learnsets, TM's, egg moves
+### [v.0.0.1461] - Gumfish-lijn: stats Gumfish, evolutie, egg groups, maten
+- Jordi: "Gumfish stats goed, lv 30, Water 1/Water 2, maten prima".
+- In de ROM en de battle sim: Gumfish 60/50/65/40/50/45 (EV Def 1), evolutie lv 30, Water 1/Water 2, 0,3 m / 2,5 kg en 1,2 m / 90,0 kg.
+
+### [v.0.0.1462] - Gumfish-lijn: voorstel learnset, TM's, egg moves
+- Voorstellen in `POKEMON.md` → Gumfish-lijn; nog niet in de ROM.
+
+### [v.0.0.1463] - Pupoodle-lijn compleet: learnsets, TM's, egg moves
 - Jordi: "Lunar Blessing goed, zet alles maar in de game, gamma burst nog echt late level".
 - Pupoodle: 1 Tackle · 1 String Shot · 1 Growl · 4 Baby-Doll Eyes · 7 Bug Bite · 10 Helping Hand · 13 Echoed Voice · 16 Play Nice. Egg moves: Covet, Tickle, Howl, Rage Powder, Sticky Web.
 - Purrpillar: 0 Nuzzle · Pupoodle-moves · 18 Fairy Wind · 21 Struggle Bug · 24 Draining Kiss · 27 Pin Missile · 30 Charm · 33 Cotton Guard · 36 Spiky Shield · 39 Bug Buzz.

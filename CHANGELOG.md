@@ -6424,5 +6424,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1426] - Chiselcub-lijn: lengte/gewicht en egg groups
 - Jordi: "Ja, mineral ook". Chiselcub 0,5 m / 40,0 kg, Mosaguar 1,4 m / 180,0 kg; egg groups Field/Mineral. Open: learnset, TM's, egg moves.
 
-### [v.0.0.1427] - Chiselcub-lijn: voorstel learnset
+### [v.0.0.1427] - Bootoo: nieuwe ability-voorstellen
+- Jordi: Ghost-moves doen Bootoo al niets (Soul Stare vervalt). Uitleg Shield Dust/Covert Cloak tegenover Ill Omen, en nieuwe voorstellen (Soul Gaze, Ill Fate, Haunting Stare) in `POKEMON.md` → Bootoo.
+
+### [v.0.0.1428] - Chiselcub-lijn: voorstel learnset
 - Voorstel learnset, TM's en egg moves voor Chiselcub en Mosaguar in `POKEMON.md` → Chiselcub-lijn; wacht op Jordi.

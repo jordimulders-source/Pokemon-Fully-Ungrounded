@@ -6544,6 +6544,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1458] - Lanymph: grotere learnset (voorstel)
 - Jordi: "Lanymph mag veel meer moves leren" en "En de prikkelige moves zijn purrpillar only". Voorstel ronde 2 in `POKEMON.md` → Pupoodle-lijn.
 
-### [v.0.0.1459] - Scrapstack-lijn: categorieën en abilities Wagogogon
+### [v.0.0.1459] - Lanymph: learnsetvoorstel ronde 3
+- Jordi: "Tri Attack is niet logisch. Nuzzle ook Purrpillar only. Geef Lanymph nog een late level cosmic move". Tri Attack eruit, Nuzzle alleen Purrpillar, Lanymph lv 59 Lunar Blessing (`POKEMON.md` → Pupoodle-lijn).
+
+### [v.0.0.1460] - Scrapstack-lijn: categorieën en abilities Wagogogon
 - Jordi: "Joyride, Ghost Train, Speed Boost en Rock Head". In de ROM en de battle sim: categorie Wagogogon Joyride, Hexpress Ghost Train; Wagogogon Speed Boost / Rock Head.
 - Voorstellen evolutie Wagogogon → Hexpress en signature move in `POKEMON.md` → Scrapstack-lijn.

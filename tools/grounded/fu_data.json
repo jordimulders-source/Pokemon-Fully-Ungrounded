@@ -219,9 +219,16 @@
     "catchRate": 90, "expYield": 158, "growthRate": "GROWTH_MEDIUM_FAST", "eggGroups": ["EGG_GROUP_BUG"], "eggCycles": 15
   },
   "CHISELCUB": {
+    "abilities": ["ABILITY_REGENERATOR", "ABILITY_ROCK_HEAD", "ABILITY_NONE"],
+    "category": "Rock Cub",
+    "description": ["As it grows older, it crumbles more and", "more. By eating stones, it can", "regenerate the pieces it has lost."],
     "catchRate": 190, "expYield": 56, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 15
   },
   "MOSAGUAR": {
-    "catchRate": 90, "expYield": 170, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 15
+    "stats": [80, 95, 125, 115, 45, 70],
+    "abilities": ["ABILITY_REGENERATOR", "ABILITY_ROCK_HEAD", "ABILITY_NONE"],
+    "category": "Stone Idol",
+    "description": ["Its mosaic is only a top layer: its core", "is harder than diamond. It feeds on the", "hardest materials, such as Carbink."],
+    "catchRate": 90, "expYield": 170, "evYield": {"Defense": 2}, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 15
   }
 }

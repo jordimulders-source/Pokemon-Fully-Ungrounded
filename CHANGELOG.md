@@ -6373,3 +6373,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1413] - Hummlet-lijn: lore Hummlet
 - Lore van Hummlet (Jordi, letterlijk) en de inspiratie van Soulibri samengevat in `POKEMON.md` → Hummlet-lijn. Vleugelslag voorgesteld: 200 keer per seconde.
+
+### [v.0.0.1414] - Chiselcub-lijn: lore en technische velden
+- Lore van Chiselcub en Mosaguar (Jordi, letterlijk) in `POKEMON.md` → Chiselcub-lijn, met voorstellen voor categorie, Pokédex, abilities, stats, evolutie en lengte/gewicht.
+- Chiselcub en Mosaguar: catch rate 190/90, EXP 56/170, Medium Fast, 15 cycli (naar Rockruff/Lycanroc). In de ROM.

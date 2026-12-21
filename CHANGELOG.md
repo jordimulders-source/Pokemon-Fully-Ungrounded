@@ -6682,6 +6682,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Orbiwatch (Jordi: "Zelfde issue weer, hoofdvorm klopt niet, staat verkeerd om"): niet omgezet.
 - Vel in een gevecht: `rug_af/gevecht/21dec/vel2.png`.
 
-### [v.0.0.1490] - Axolaunch-lijn: Levitate / Pixilate
+### [v.0.0.1490] - Ruggen 21 dec (3): Kudoro, nieuwe prompts
+- Kudoro omgezet (af; hele hoogte in beeld). Zoom 0,95.
+- Proef in een gevecht (`rug_af/gevecht/21dec/vel3.png`, nog niet omgezet): Hexpress (Jordi: "Prima nu, alleen de wielen missen nu dat geestrook"), Moonkey (Jordi: "strepen zijn er maar 2 ipv 3, en de halve maan lijkt vanuit dit perspectief niet goed"), Stellet (Jordi: "Klopt het oog goed vanuit dit perspectief?"), Wagogogon ongeknipt en geknipt na 52 en 46 rijen (Jordi: "Als je deze een gedeelte afknipt klopt die denk ik wel ... klopt die dan qua grootte?").
+- Nieuwe prompts in de werkbank: Hexpress (wielen met de groene geestrook zoals op de front), Alphyena (Jordi: "Twijfel of de neus compleet is": neus raakt de rechterrand, staart de linker), Mainglass (Jordi: "Het glas bovenin klopt niet"), Supernyx (Jordi: "opeens een nek, hoofd kleiner dan buik, staart opeens groter"; de oude prompt vroeg zelf om een nek, dat is eruit). Oude prompts bewaard.
+
+### [v.0.0.1491] - Axolaunch-lijn: Levitate / Pixilate
 - Jordi: "beide soorten krijgen leveitate en pixilate". In de ROM en de battle sim: Axolaunch en Pyrowyrm Levitate / Pixilate.
 - Open: special of fysiek voor Pyrowyrm, evolutielevel en stats Axolaunch.

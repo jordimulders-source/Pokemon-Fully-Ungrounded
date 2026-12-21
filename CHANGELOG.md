@@ -7146,7 +7146,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Egg moves (alle drie): Covet, Ingrain, Synthesis, Spiky Shield, Needle Arm, Strength Sap.
 - Lijn helemaal compleet (geen `// VOORLOPIG`). Game en battle sim bouwen.
 
-### [v.0.0.1571] - Capykart: Full Throttle, alleen aanvallen
+### [v.0.0.1571] - Krickestro: technische velden en voorstellen
+- Groeisnelheid, egg group, geslacht en broedtijd gelijk aan Kricketot/Kricketune; catch rate 45, EXP 225, lichaamskleur rood. In de ROM en de battle sim.
+- Voorstellen voor categorie, abilities, stats, evolutie, maten en signature move in `POKEMON.md` → Krickestro (open).
+
+### [v.0.0.1572] - Capykart: Full Throttle, alleen aanvallen
 - Jordi: "Full Throttle, ik bedoel met priority moves, priority attacks zoals quick attack, hij krijgt ook een signature move".
 - Rocket Start heet nu **Full Throttle** (`ABILITY_FULL_THROTTLE`); alleen aanvallen met prioriteit geven Attack +1, statusmoves zoals Protect niet meer. Test: `test/battle/grounded/fu_full_throttle.c`.
 - Voorstellen signature move in `POKEMON.md` → Capybarrel-lijn (open).

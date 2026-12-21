@@ -6338,7 +6338,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - In de ROM (Claude, naar Emolga/Pachirisu): 50% vrouwelijk, catch rate 200, EXP 150, EV Speed 2, Medium Fast, Field, 20 cycli, 0,4 m / 4,0 kg (Pokédex-schaal als Bandolingo).
 - Voorstel stats (A 60/55/55/115/95/70, B 60/80/60/110/80/60), learnset, TM's en egg moves in `POKEMON.md` (Zapacha); wacht op Jordi.
 
-### [v.0.0.9999] - Kiskiddo-lijn compleet
+### [v.0.0.1404] - Kiskiddo-lijn compleet
 - Jordi: "Thunderbolt ipv focus blast". Learnset ronde 2 + lv 1-coverage voor Sunperor (Energy Ball, Scorching Sands, Thunderbolt, Shadow Ball, Dazzling Gleam) in `fu_data.json` en de ROM: Kiskiddo 26, Princadee 45 (evolutie Flame Wheel), Sunperor 70 (evolutie Mystical Fire). Voluit in `docs/concept/POKEMON.md`.
 - Lijn helemaal compleet (geen `// VOORLOPIG` meer): TM-compat, egg moves Kiskiddo, geslacht, catch rate, EXP/EV, groei, egg group, lengte/gewicht en Pokédex-schaal.
 - `make` en `make battlesim` bouwen; Crown Flare- en evolutietests 4/4.

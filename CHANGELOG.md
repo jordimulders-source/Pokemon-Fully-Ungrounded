@@ -7186,6 +7186,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Tests in `test/battle/grounded/fu_krassault.c`. `movegif.py` kan nu langer doornemen (`--na N`) voor moves die vaker raken.
 - Voorstel Pokedex, learnset en TM's in `POKEMON.md` -> Octillery-evolutie (open).
 
-### [v.0.0.1579] - Sauna Session heelt nu iedereen die in slaap valt
+### [v.0.0.1579] - Missingraph.-lijn helemaal compleet: learnsets, TM's en egg moves
+- Jordi: "Moves akkoord". Learnsets, TM's en egg moves van Missingraph., Errorlog en Malhydra in de ROM en de battle sim (lijst in `POKEMON.md` → Missingraph.-lijn). Malhydra leert Glitch City bij de evolutie, Errorlog Signal Beam.
+- Geen `// VOORLOPIG` meer in de lijn.
+
+### [v.0.0.1580] - Sauna Session heelt nu iedereen die in slaap valt
 - Jordi: "We doen ook dat beide gehealed worden. Zodat je het iets strategischer moet gebruiken".
 - Wie door Sauna Session in slaap valt, heelt ook helemaal; wie wakker blijft (Protect, Substitute, Insomnia, al een andere status) niet. De AI gebruikt hem alleen graag als hij er zelf meer HP mee wint dan de tegenstander. Beschrijving en tests aangepast.

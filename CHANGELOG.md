@@ -6600,5 +6600,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1470] - Blobble: extra moves
 - Jordi: "Prima, doe allemaal maar". In de ROM en de battle sim: Blobble leert 1 Glare, 1 Sweet Scent, 1 Flail, 1 Chilling Water, 31 Spite, 35 Stomping Tantrum, 37 Torment, 44 Acid Armor; TM's Snarl en Taunt erbij.
 
-### [v.0.0.1471] - Globsnail-lijn: maten
+### [v.0.0.1471] - Blobble: geen signature move
+- Jordi: "Geen signature move, zoals Zapacha". Gumfish-lijn daarmee helemaal af.
+
+### [v.0.0.1472] - Globsnail-lijn: maten
 - Jordi: "300kg, verder alles prima". Globsnail 0,4 m / 12,0 kg, Clionice 0,9 m / 30,0 kg, Cryomet 2,2 m / 300,0 kg. Open: egg groups.

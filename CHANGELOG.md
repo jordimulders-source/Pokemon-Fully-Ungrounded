@@ -6599,3 +6599,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1470] - Blobble: extra moves
 - Jordi: "Prima, doe allemaal maar". In de ROM en de battle sim: Blobble leert 1 Glare, 1 Sweet Scent, 1 Flail, 1 Chilling Water, 31 Spite, 35 Stomping Tantrum, 37 Torment, 44 Acid Armor; TM's Snarl en Taunt erbij.
+
+### [v.0.0.1471] - Blobble: geen signature move
+- Jordi: "Geen signature move, zoals Zapacha". Gumfish-lijn daarmee helemaal af.

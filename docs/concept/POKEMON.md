@@ -583,7 +583,8 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Stellet: 1 Tackle · 1 Stardust · 4 Defense Curl · 7 Twister · 10 Rollout (rollend terug de ruimte in) · 14 Swift · 18 Moonlight · 22 Cosmic Power · 26 Laser Beam · 30 Dragon Pulse · 36 Agility · 41 Moonblast.
   - Supernyx: 0 Solar Flare · 1 Fire Spin · de moves van Stellet op dezelfde levels tot 30 · 35 Flame Burst · 39 Agility · 43 Heat Wave · 48 Moonblast · 53 Overheat.
   - Singulord: 0 Event Horizon (signature) · 1 Wormhole, Gravity, Teleport (interdimensionaal reizen) · de moves van Supernyx op dezelfde levels · 60 Draco Meteor · 65 Gamma Burst · 70 Implosion (maakt een zwart gat).
-  - De move Supernova staat er niet in: fysiek, en Supernyx is special (Atk 60).
+  - **Supernova komt erin (Jordi, 21 dec, letterlijk):** "wel supernova". Plek (voorstel Claude, open): Supernyx leert hem bij de evolutie (lv 0), samen met Solar Flare. Let op: fysiek (130), Supernyx heeft 60 Atk.
+  - Signature move van de lijn = Event Horizon (Jordi, 20 dec), alleen bij Singulord.
 - **Voorstel TM's (Claude, 21 dec; open, Ungrounded-TM-lijst):** hele lijn Calm Mind, Toxic, Hidden Power, Sunny Day, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Light Screen, Reflect, Laser Beam, Dragon Pulse, Dragon Dance, Trick Room, Power Gem, Flash, Fly; vanaf Supernyx: Flamethrower, Fire Blast, Heat Wave, Will-O-Wisp, Solar Beam, Hyper Beam, Tailwind, Dragon Rush; alleen Singulord: Dark Pulse, Psychic, Shadow Ball, Focus Blast, Nasty Plot, Flash Cannon.
 - **Voorstel egg moves (Claude, 21 dec; open):** Wish (vallende ster), Dragon Rage, Shooting Star, Orbit, Ancient Power, Heal Pulse (vreedzaam).
 - **Open:** learnsets, TM's, egg moves.

@@ -6605,3 +6605,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1472] - Globsnail-lijn: maten
 - Jordi: "300kg, verder alles prima". Globsnail 0,4 m / 12,0 kg, Clionice 0,9 m / 30,0 kg, Cryomet 2,2 m / 300,0 kg. Open: egg groups.
+
+### [v.0.0.1473] - Mate-lijn: technische velden en voorstellen
+- Sipmate en Rowmate: catch rate 190/75, EXP 56/168, Medium Fast, 20 cycli (naar Petilil/Lilligant) in `fu_data.json` en de ROM.
+- Voorstellen (categorie, Pokédex, abilities, stats, evolutie, egg groups, maten) in `docs/concept/POKEMON.md` → Mate-lijn; wachten op Jordi.

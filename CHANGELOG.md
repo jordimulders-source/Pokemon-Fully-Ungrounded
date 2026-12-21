@@ -7146,6 +7146,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Egg moves (alle drie): Covet, Ingrain, Synthesis, Spiky Shield, Needle Arm, Strength Sap.
 - Lijn helemaal compleet (geen `// VOORLOPIG`). Game en battle sim bouwen.
 
-### [v.0.0.1571] - Skinguin: technische velden en voorstellen
-- In de ROM en de battle sim: groeisnelheid Fast, egg groups Water 1/Field, 50% vrouwelijk, 20 cycli, catch rate 45 (zoals Delibird), EXP 175.
-- Voorstellen voor categorie, abilities, stats, evolutie, maten en signature move in `POKEMON.md` → Skinguin (open).
+### [v.0.0.1571] - Skinguin: technische velden, stats, ability en evolutie
+- Jordi: "categorie ski, slush rush als enige, snelheid eerst, level 35, maar pas met een water move (bijv aqua jet)".
+- In de ROM en de battle sim: categorie Ski, alleen Slush Rush, stats 70/115/70/55/65/125 (HP/Atk/Def/SpA/SpD/Spe, 500), EV Speed 2; groeisnelheid Fast, egg groups Water 1/Field, 50% vrouwelijk, 20 cycli, catch rate 45, EXP 175.
+- Delibird evolueert vanaf lv 35 als hij een Water-move kent; daarvoor leert hij nu Aqua Jet op lv 20.
+- Lore en voorstellen voor signature move (ski-sprong), Pokédex, learnset en TM's in `POKEMON.md` → Skinguin (open).

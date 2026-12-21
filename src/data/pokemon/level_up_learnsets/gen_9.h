@@ -6878,6 +6878,7 @@ static const struct LevelUpMove sDelibirdLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_PRESENT),
     LEVEL_UP_MOVE( 1, MOVE_ICE_SHARD),
     LEVEL_UP_MOVE(15, MOVE_ICE_PUNCH),
+    LEVEL_UP_MOVE(20, MOVE_AQUA_JET), // FU: nodig voor de evolutie naar Skinguin
     LEVEL_UP_MOVE(25, MOVE_DRILL_PECK),
     LEVEL_UP_MOVE(30, MOVE_ICICLE_CRASH),
     LEVEL_UP_MOVE(40, MOVE_BRAVE_BIRD),

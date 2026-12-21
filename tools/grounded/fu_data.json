@@ -227,12 +227,17 @@
     "catchRate": 90, "expYield": 158, "growthRate": "GROWTH_MEDIUM_FAST", "eggGroups": ["EGG_GROUP_BUG"], "eggCycles": 15
   },
   "CHISELCUB": {
+    "stats": [50, 60, 60, 50, 30, 40],
+    "gender": "PERCENT_FEMALE(50)",
+    "evYield": {"Defense": 1},
+    "evolutions": [["EVO_LEVEL", 30, "MOSAGUAR"]],
     "abilities": ["ABILITY_REGENERATOR", "ABILITY_ROCK_HEAD", "ABILITY_NONE"],
     "category": "Rock Cub",
     "description": ["As it grows older, it crumbles more and", "more. By eating stones, it can", "regenerate the pieces it has lost."],
     "catchRate": 190, "expYield": 56, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 15
   },
   "MOSAGUAR": {
+    "gender": "PERCENT_FEMALE(50)",
     "stats": [80, 95, 125, 115, 45, 70],
     "abilities": ["ABILITY_REGENERATOR", "ABILITY_ROCK_HEAD", "ABILITY_NONE"],
     "category": "Stone Idol",
@@ -242,5 +247,33 @@
   "BOOTOO": {
     "category": "Soul Gazer",
     "description": ["Seeing one is said to bring ten years", "of bad luck. After that, you will see", "it everywhere, always standing still", "with its beak wide open."]
+  },
+  "HUMMLET": {
+    "abilities": ["ABILITY_EARLY_BIRD", "ABILITY_INFILTRATOR", "ABILITY_NONE"],
+    "stats": [40, 30, 35, 85, 60, 45],
+    "category": "Hummingbird",
+    "description": ["Its wings beat 200 times a second,", "too fast for any eye to see. A", "cheerful Pokémon, yet the songs it", "hums have mysterious lyrics."],
+    "evolutions": [["EVO_LEVEL", 26, "SOULIBRI", "IF_TIME, TIME_NIGHT"]],
+    "gender": "PERCENT_FEMALE(50)",
+    "catchRate": 190, "expYield": 55, "evYield": {"Speed": 1},
+    "growthRate": "GROWTH_MEDIUM_FAST", "eggGroups": ["EGG_GROUP_FLYING"], "eggCycles": 15,
+    "height": 2, "weight": 5, "pokemonScale": 610, "pokemonOffset": 25, "trainerScale": 256, "trainerOffset": 0,
+    "voorlopig": ["levelUp", "eggMoves", "tm"]
+  },
+  "SOULIBRI": {
+    "abilities": ["ABILITY_SOUL_HEART", "ABILITY_INFILTRATOR", "ABILITY_NONE"],
+    "category": "Messenger",
+    "description": ["By day it sips nectar. At dusk it", "needs the juice of spirits, and in", "return it carries messages from the", "dead back to the living."],
+    "gender": "PERCENT_FEMALE(50)",
+    "catchRate": 45, "expYield": 172, "evYield": {"SpAttack": 2},
+    "growthRate": "GROWTH_MEDIUM_FAST", "eggGroups": ["EGG_GROUP_FLYING"], "eggCycles": 15,
+    "height": 6, "weight": 20, "pokemonScale": 424, "pokemonOffset": 17, "trainerScale": 256, "trainerOffset": 0,
+    "voorlopig": ["stats", "levelUp", "eggMoves", "tm"]
+  },
+  "PICAPAU": {
+    "catchRate": 190, "expYield": 112, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 10
+  },
+  "PICARAIO": {
+    "catchRate": 75, "expYield": 243, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 10
   }
 }

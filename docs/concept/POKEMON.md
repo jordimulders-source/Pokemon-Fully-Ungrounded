@@ -819,7 +819,9 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Evolutie: A level-up met Hyper Drill (Dunsparce leert hem op lv 32; zo werkte Dudunsparce ook), B gewoon lv 36. Advies: A.
   - Maten: 2,6 m / 160,0 kg (Dunsparce 1,5 m / 14,0 kg, Drampa 3,0 m / 185,0 kg).
   - Geen nieuwe signature move voorgesteld: Hyper Drill is al de eigen move van de Dunsparce-familie.
-- **Open:** lore (daarna Pokédex), de voorstellen hierboven, learnset, TM's, egg moves.
+- **Evolutie (Jordi, 21 dec, letterlijk):** "Nee hij evolueert zodra die een dragon move leert, ik kan alleen niet bedenken welke". Dus niet met Hyper Drill of op een gewoon level.
+- **Voorstel dragon move (Claude, 21 dec; open), geleerd door Dunsparce op lv 35 (tussen Coil 33 en Body Slam 36):** A Dragon Rush (fysiek, 100, 75%; leerde Dunsparce in gen 7 en 8 al), B Dragon Breath (special, 60, 100%, kan verlammen; een gaap die een drakenadem wordt), C een nieuwe gaap-brul-move. Advies: A.
+- **Open:** welke dragon move, lore (daarna Pokédex), categorie, abilities, stats, maten, learnset, TM's, egg moves.
 
 ## Regional forms (besloten)
 - **Hitmontop: géén regional form, wel een nieuwe evolutie (capoeira), naam Hitmongroove** (Jordi, 7 nov) (Jordi, 5 nov: "zijn japanse naam is zelfs capoeira gebaseerd, dus we gaan hem alleen evolven"; Japans *Kapoerer*). De gewone Hitmontop blijft zoals hij is; hij krijgt een eigen, Braziliaans geïnspireerde evolutie die nog meer capoeira wordt. Hitmontop draait al op zijn kop (*pião de cabeça*), capoeira heeft ook de *ginga*, *bananeira*, *armada*, *negativa* en *meia lua*. **Zonder de rest van de Tyrogue-lijn.** Eerst alleen het ontwerp (Jordi, 5 nov: "ik wil puur naar design kijken, de rest komt daarna"). Richtingen in `IDEEEN.md` (5 nov): A mestre met berimbau (bananeira), B Besouro-kever (armada), C malandro (negativa). **Pose:** eenarmige handstand met V-split; **type Fighting/Ground** (Jordi 5 nov: "omdat die telkens aan de grond zit"; Dark past niet); ontwerp in `docs/concept/sprites/hitmontop_evo/SPEC.md`.

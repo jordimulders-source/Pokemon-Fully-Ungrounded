@@ -6383,3 +6383,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1416] - Hummlet-lijn: lore Soulibri en voorstellen
 - Lore van Soulibri (Jordi, letterlijk) en voorstellen voor categorie, abilities, stats, evolutie, geslacht en lengte/gewicht in `POKEMON.md` → Hummlet-lijn.
+
+### [v.0.0.1417] - Chiselcub-lijn: lore en technische velden
+- Lore van Chiselcub en Mosaguar (Jordi, letterlijk) in `POKEMON.md` → Chiselcub-lijn, met voorstellen voor categorie, Pokédex, abilities, stats, evolutie en lengte/gewicht.
+- Chiselcub en Mosaguar: catch rate 190/90, EXP 56/170, Medium Fast, 15 cycli (naar Rockruff/Lycanroc). In de ROM.

@@ -6473,3 +6473,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1438] - Bootoo: Ill Omen zonder critical hits
 - Jordi, op de vraag of Ill Omen ook critical hits moet tegenhouden: "Dat wordt teveek denk ik". Ill Omen blijft alleen bijeffecten blokkeren (geen codewijziging).
+
+### [v.0.0.1439] - Bootoo: voorstellen stats
+- Drie statvoorstellen (special trapper, stilstaande muur, gemengd) in `POKEMON.md` → Bootoo.

@@ -674,12 +674,12 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_TILLEGS] = // "Tillegs"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 60,
+        .baseAttack    = 60,
+        .baseDefense   = 55,
+        .baseSpeed     = 25,
+        .baseSpAttack  = 30,
+        .baseSpDefense = 45,
         .types = MON_TYPES(TYPE_BUG),
         .catchRate = 255,
         .expYield = 52,
@@ -735,16 +735,16 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_HARVESTILT] = // "Harvestilt"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 105,
+        .baseAttack    = 120,
+        .baseDefense   = 100,
+        .baseSpeed     = 40,
+        .baseSpAttack  = 40,
+        .baseSpDefense = 85,
         .types = MON_TYPES(TYPE_BUG, TYPE_GROUND),
         .catchRate = 90,
         .expYield = 158,
-        .evYield_HP = 1, // VOORLOPIG
+        .evYield_Attack = 2,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 15,
         .friendship = STANDARD_FRIENDSHIP,

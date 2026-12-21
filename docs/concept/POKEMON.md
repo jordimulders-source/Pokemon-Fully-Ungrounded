@@ -244,7 +244,9 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Harvestilt (29): 0 Bulldoze · 1 Rototiller · 1 Leech Seed · 1 Mud-Slap · 1 Tackle · 1 Leer · 3 Struggle Bug · 5 Baby-Doll Eyes · 7 Astonish · 9 Stomp · 11 Scary Face · 13 Gust · 15 Double Kick · 17 Bug Bite · 19 Tearful Look · 21 Teleport · 24 Pounce · 26 Lunge · 27 Helping Hand · 29 Rock Tomb · 30 Endure · 32 Bulk Up · 33 Charm · 34 Trailblaze · 36 Bug Buzz · 38 Stomping Tantrum · 41 Coaching · 44 Body Press · 47 Earthquake · 50 Tidy Up · 54 High Horsepower.
 - **Jordi (21 dec): "Leech Life is niet logisch toch?"** Klopt (vreedzame boer, geen bloedzuiger): Leech Life eruit, Rapid Spin (klusjes) op 29 in de plaats.
 - **Jordi (21 dec): "Rapid Spin is dubbelop"** (met Plowshare). Op 29 nu Rock Tomb (stenen van de akker ruimen).
-- **Open:** stats (voorstel hierboven, nog geen reactie), learnset, TM's, egg moves.
+- **Besloten (Jordi, 21 dec: "Stats prima, tidy up ook"):** stats Tillegs 60/60/55/30/45/25 (275), Harvestilt 105/120/100/40/85/40 (490) (HP/Atk/Def/SpA/SpD/Spe), EV Harvestilt Atk 2; Tidy Up blijft. In de ROM.
+- **Jordi (21 dec): "Misschien nog extra bug moves voor Harvestilt?"** Voorstel Claude (open): Fury Cutter (maaien), Pollen Puff (bestuiven, heelt een bondgenoot), Skitter Smack (rennende poten), Steamroller (walst over de akker). Plus voorstel TM's en egg moves (chat 21 dec).
+- **Open:** extra Bug-moves, learnset goedkeuren, TM's, egg moves.
 
 ### Hummlet-lijn (kolibrie; Flying → Ghost/Flying)
 - **Inspiratie Soulibri (zie "Kolibrie" hierboven):** Guaraní *mainumby*, boodschapper tussen levenden en doden (zielen keren terug als kolibrie); torpor van de Andes-hillstar (lijkt 's nachts dood, herleeft bij zonsopgang); palet van de fluweelpurperen kroonkolibrie; staart van de langstaartsylfe met bleke zielvlammetjes als racketpunten; Jordi: "niet een enge ghost, maar een positieve link met de dood/afterlife".

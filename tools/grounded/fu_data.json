@@ -204,6 +204,7 @@
     "eggMoves": ["MOVE_ENCORE", "MOVE_COVET", "MOVE_PARABOLIC_CHARGE", "MOVE_ENDURE"]
   },
   "TILLEGS": {
+    "stats": [60, 60, 55, 25, 30, 45],
     "abilities": ["ABILITY_INTIMIDATE", "ABILITY_RATTLED", "ABILITY_NONE"],
     "category": "Crane Fly",
     "description": ["It means no harm, but people panic at", "the sight of it. Their anger makes it", "sad, and when startled it drops a leg", "and flees. An endless cycle."],
@@ -212,6 +213,7 @@
     "height": 11, "weight": 30, "pokemonScale": 302, "pokemonOffset": 9, "trainerScale": 256, "trainerOffset": 0
   },
   "HARVESTILT": {
+    "stats": [105, 120, 100, 40, 40, 85], "evYield": {"Attack": 2},
     "abilities": ["ABILITY_LONG_REACH", "ABILITY_PLOWSHARE", "ABILITY_NONE"],
     "category": "Harvestman",
     "description": ["It put its large, creepy frame to good", "use. Its strong, versatile legs can", "plow fields and do all kinds of farm", "work. Farmers value it greatly."],

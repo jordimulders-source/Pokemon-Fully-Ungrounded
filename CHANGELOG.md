@@ -7181,3 +7181,4 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Full Throttle, ik bedoel met priority moves, priority attacks zoals quick attack, hij krijgt ook een signature move".
 - Rocket Start heet nu **Full Throttle** (`ABILITY_FULL_THROTTLE`); alleen aanvallen met prioriteit geven Attack +1, statusmoves zoals Protect niet meer. Test: `test/battle/grounded/fu_full_throttle.c`.
 - Voorstellen signature move in `POKEMON.md` → Capybarrel-lijn (open).
+- `fu_soorten.py` laat ongewijzigde sprites en cries met rust: een herbouw na een datawijziging duurt nu enkele seconden in plaats van ±85.

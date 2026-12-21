@@ -8,7 +8,7 @@ Gebruik: python3 tools/grounded/fu_soorten.py   (vanuit de repo; daarna make)
 - Schrijft alleen tussen FU_SOORTEN-markers, het hele species_info/fu_families.h en regels met '// FU' in pokedex_orders.h.
   Opnieuw draaien is veilig. Grimer en Muk (regional) zitten al in de ROM (SPECIES_*_HOENN) en worden overgeslagen.
 """
-import csv, glob, json, os, re, shutil
+import atexit, csv, glob, hashlib, json, os, re, shutil
 from PIL import Image
 
 R = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -16,6 +16,26 @@ SP = f'{R}/docs/concept/sprites'
 GP = f'{SP}/graphics_proef'
 F2 = f'{GP}/frame2'
 os.chdir(R)
+
+
+def inhoud():  # (mtime, hash) van alles waar dit script in schrijft
+    uit = {}
+    for m in ('graphics/pokemon', 'sound/direct_sound_samples/cries', 'src/data', 'include'):
+        for d, _, fs in os.walk(m):
+            for f in fs:
+                if f.endswith(('.png', '.pal', '.wav', '.h', '.inc', '.json')):
+                    q = os.path.join(d, f)
+                    uit[q] = (os.stat(q).st_mtime_ns, hashlib.md5(open(q, 'rb').read()).digest())
+    return uit
+
+
+def herstel_tijden(oud):  # ongewijzigde bestanden houden hun tijd: anders zet make 800+ sprites en cries opnieuw om
+    for q, (tijd, h) in oud.items():
+        if os.path.exists(q) and os.stat(q).st_mtime_ns != tijd and hashlib.md5(open(q, 'rb').read()).digest() == h:
+            os.utime(q, ns=(tijd, tijd))
+
+
+atexit.register(herstel_tijden, inhoud())
 
 # ---------------------------------------------------------------- soorten uit NAMEN.md
 SECTIE = {'New': 'new', 'Evolutions of existing': 'evo', 'Regional forms': 'reg', 'Legendaries': 'leg'}

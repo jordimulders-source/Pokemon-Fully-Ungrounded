@@ -7024,3 +7024,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - In de ROM en de battle sim: categorie Temple, Pokédex A, Arena Trap / Solid Rock, stats 120/50/140/125/80/15 (HP/Atk/Def/SpA/SpD/Spe, 530), EV Defense 2.
 - Jordi: "Ja, alles goed, maak Huacasa compleet". Ook in de ROM en de battle sim: genderloos, egg group Mineral, 5,2 m / 900,0 kg (Pokédex-schaal als Stakataka), learnset (20 moves), 34 TM's/HM's, egg moves Wide Guard, Grudge, Spite en Imprison.
 - Geen `// VOORLOPIG` meer: Huacasa is compleet. De static encounter zelf komt bij de kaarten.
+
+### [v.0.0.1548] - Blasphlamous: Right of Might, stats, maten, animatie Calamity r1
+- Jordi: "grim neigh is alleen voor paarden, dus moet je een nieuwe maken, calamity nieuwe animatie", "en de rest akkoord", "blasphlamous A".
+- Nieuwe ability Right of Might (Sp. Atk +1 na een KO, zoals Grim Neigh; test `test/battle/grounded/fu_right_of_might.c`): Blasphlamous Right of Might / Competitive.
+- Stats Impyre 55/40/50/75/55/55, Blasphlamous 95/60/85/115/90/65 (HP/Atk/Def/SpA/SpD/Spe), EV Sp. Atk 1/2; maten 0,5 m / 8,0 kg en 1,8 m / 95,0 kg.
+- Eigen animatie Calamity r1 (`data/battle_anim_scripts_fu_l.s`, `src/battle_anim_fu_l.c`), GIF in `docs/concept/moves/calamity/r1/`.
+- In de ROM en de battle sim.

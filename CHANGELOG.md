@@ -6760,3 +6760,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
   - Stellet: armen zonder klauwen; één staart, geen tweetand, geen dolfijn (Jordi). De vorige prompt vroeg zelf om "two tiny points" aan het eind van de staart.
   - Regicosmo: groter, de planeet ongeveer twee derde van de beeldbreedte en hoog in beeld (Jordi: "Regicosmo weer te klein?"). De vorige prompt zette hem laag en op de halve breedte. In de ROM blijft de versie met de ronde bol uit de front.
 - Vel: `rug_af/gevecht/22dec/vel4.png`.
+
+### [v.0.0.1504] - Mate-lijn: lore en voorstellen ronde 2
+- Lore Sipmate en Rowmate (Jordi, letterlijk) in `POKEMON.md` → Mate-lijn.
+- Voorstellen ronde 2 (categorie, Pokédex, abilities, stats, evolutie, signature-idee) op basis van de lore; wachten op Jordi.

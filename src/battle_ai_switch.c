@@ -630,6 +630,10 @@ static bool32 FindMonThatAbsorbsOpponentsMove(struct SwitchAiContext *switchCont
             absorbingTypeAbilities[numAbsorbingAbilities++] = ABILITY_EELEVATE;
         }
     }
+    if (incomingType == TYPE_COSMIC)
+    {
+        absorbingTypeAbilities[numAbsorbingAbilities++] = ABILITY_ACCRETION; // FU
+    }
     if (IsSoundMove(switchContext->incomingMove))
     {
         absorbingTypeAbilities[numAbsorbingAbilities++] = ABILITY_SOUNDPROOF;
@@ -2956,6 +2960,24 @@ static void SetBattlerStatStagesForSwitchin(enum BattlerId battler, enum Battler
             {
                 opponentStatDrop = TRUE;
                 gBattleMons[opposingBattler].statStages[STAT_ATK] -= 1;
+                if (gAiLogicData->abilities[opposingBattler] == ABILITY_DEFIANT)
+                    gBattleMons[opposingBattler].statStages[STAT_ATK] += 2;
+                if (gAiLogicData->abilities[opposingBattler] == ABILITY_COMPETITIVE)
+                    gBattleMons[opposingBattler].statStages[STAT_SPATK] += 2;
+            }
+        }
+        break;
+    case ABILITY_GRAVITY_WELL: // FU
+        if (CanLowerStat(battler, opposingBattler, gAiLogicData, STAT_SPEED))
+        {
+            if (gAiLogicData->abilities[opposingBattler] == ABILITY_CONTRARY)
+            {
+                gBattleMons[opposingBattler].statStages[STAT_SPEED] += 1;
+            }
+            else
+            {
+                opponentStatDrop = TRUE;
+                gBattleMons[opposingBattler].statStages[STAT_SPEED] -= 1;
                 if (gAiLogicData->abilities[opposingBattler] == ABILITY_DEFIANT)
                     gBattleMons[opposingBattler].statStages[STAT_ATK] += 2;
                 if (gAiLogicData->abilities[opposingBattler] == ABILITY_COMPETITIVE)

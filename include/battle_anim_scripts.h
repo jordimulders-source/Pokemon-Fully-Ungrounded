@@ -1088,6 +1088,7 @@ extern const u8 gBattleAnimMove_HikingTrail[]; // FU: data/battle_anim_scripts_f
 extern const u8 gBattleAnimMove_Calamity[]; // FU: data/battle_anim_scripts_fu_l.s
 extern const u8 gBattleAnimMove_TwinBlades[]; // FU: data/battle_anim_scripts_fu_twin_blades.s
 extern const u8 gBattleAnimMove_GlitchCity[]; // FU: data/battle_anim_scripts_fu_glitch_city.s
+extern const u8 gBattleAnimMove_TimeStop[]; // FU: data/battle_anim_scripts_fu_time_stop.s
 extern const u8 gBattleAnimGeneral_MonScared[];
 extern const u8 gBattleAnimGeneral_GhostGetOut[];
 extern const u8 gBattleAnimGeneral_SilphScoped[];

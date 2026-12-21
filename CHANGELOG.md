@@ -6961,3 +6961,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Cosmodome is niet snel nee, trage special tank goede, abilities goede suggestie. 30 en 55 goed. Beacon, Satellite, Station".
 - In de ROM en de battle sim: Sputnot 40/35/65/70/55/35 (300), Orbiwatch 60/50/90/100/75/45 (420), Cosmodome 85/70/125/135/115/70 (600) (HP/Atk/Def/SpA/SpD/Spe); Levitate / Download; evolutie lv 30 en 55; genderloos, Mineral, maten.
 - Voorstellen Pokédex, learnset, TM's en egg moves in `docs/concept/POKEMON.md` → Sputnot-lijn.
+
+### [v.0.0.1537] - Sloshie-lijn: lore en voorstellen ronde 2
+- Lore van Sloshie, Saunowman en Yetitowel (Jordi, letterlijk) in `POKEMON.md` → Sloshie-lijn.
+- Voorstellen Pokédex, abilities en signature move op basis van de lore (open).

@@ -7084,3 +7084,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1559] - Calamity: animatie r2 (korter)
 - Jordi: "ja is iets aan de lange kant". Calamity-animatie van 5,8 naar 2,9 s: drie vuurballen in plaats van rondcirkelende dwaallichten, twee golven paarse helvlammen, snellere fades en flitsen. GIF in `docs/concept/moves/calamity/r2/`.
+
+### [v.0.0.1560] - Solclipse: technische velden en voorstellen
+- In de ROM en de battle sim: catch rate 30, EXP 250, Fast, 25 cycli, genderloos, egg group Mineral (de laatste vier van Solrock).
+- Voorstellen voor stats, abilities, evolutie, categorie, maten, learnset en TM's in `POKEMON.md` → Solclipse (open).

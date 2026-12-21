@@ -6865,6 +6865,14 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Technische velden Hornlet, Impalar en Kudoro (naar de Tinkatink-lijn): catch rate 190/90/45, EXP 59/133/253, Medium Slow, 20 cycli. In de ROM en de battle sim.
 - Voorstellen categorie, abilities, stats, evolutie, egg group, maten en signature-idee in `POKEMON.md` → Hornlet-lijn (open; lore volgt van Jordi).
 
+### [v.0.0.1521] - Grand Finale: animatie goedgekeurd, lv 64
+- Jordi: "helemaal goed, lvl 64 idd". Animatie r1 goedgekeurd; Pyrowyrm leert Grand Finale op lv 64 (in het learnset-voorstel; de learnset zelf staat nog niet in de ROM).
+
+### [v.0.0.1522] - Capybarrel-lijn: technische velden en voorstellen
+- In de ROM en de battle sim: Capybarrel en Capykart catch rate 255/90, EXP 55/161, Medium Fast, 20 cycli (naar Skwovet/Greedent).
+- Eerdere besluiten en voorstellen (categorie, abilities, stats, evolutie, egg group, geslacht, maten) in `POKEMON.md` → Capybarrel-lijn; keuze open.
+- `fu_soorten.py` stopt nu als een soort dubbel in `fu_data.json` staat met verschillende waarden (na een merge won stil de laatste).
+
 ### [v.0.0.1516] - Guaraneye-lijn: technische velden en voorstellen
 - Guaraneye en Guarangle: catch rate 120/60, EXP 62/166, Medium Fast (naar Phantump/Trevenant), in de ROM en de battle sim.
 - Voorstellen categorie, abilities (met een nieuwe: Caffeine Kick), stats, evolutie, egg groups, geslacht en maten in `POKEMON.md` → Guaraneye-lijn; wachten op Jordi, net als de lore.

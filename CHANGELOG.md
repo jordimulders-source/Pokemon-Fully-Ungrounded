@@ -6933,3 +6933,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1530] - Blasphlamous: Competitive
 - Jordi: "Competitive goede idd". In de ROM en de battle sim: Blasphlamous Moxie / Competitive (Defiant eruit).
 - GIF van de geleende Calamity-animatie (Infernal Parade): `docs/concept/moves/calamity/geleend/`.
+
+### [v.0.0.1531] - Guaraneye-lijn: lore en voorstellen ronde 2
+- Lore van Guaraneye en Guarangle (Jordi, letterlijk) in `POKEMON.md` → Guaraneye-lijn.
+- Voorstellen ronde 2 op basis van de lore (vervangt ronde 1); wachten op Jordi.

@@ -472,7 +472,13 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Al besloten (26 nov, `sprites/hoatzin/SPEC.md`, `IDEEEN.md` → "Originele Poison-lijn"):** Stinkling = "de hoatzin kuiken, die lelijke"; "klauwtjes ja, zuur nog niet". Hoatoxin = snavelmasker is de kop zelf; het gif is "een soort zuur"; "gewoon de uiteindes van de veren die vlekken hebben in die kleur"; aanvallende vleugel. Lelijk "op een pokemon manier, dat je hem niet vertrouwt". 2 fases.
 - **Technische velden (Claude, 21 dec, naar Stunky/Skuntank, de andere Poison/Dark-lijn in 2 fases):** catch rate 190/60, EXP 66/168, Medium Fast, 20 cycli. In de ROM.
 - **Voorstellen (Claude, 21 dec; keuze open):** categorie Stinkling A "Stinkbird", B "Ugly Chick"; Hoatoxin A "Plague Mask", B "Acid Plume". Abilities Stinkling A Stench / Tough Claws, B Stench / Run Away; Hoatoxin A Corrosion / Merciless, B Corrosion / Stench, C Corrosion / Intimidate. Stats Stinkling 50/60/45/50/45/65 (315); Hoatoxin A 75/65/65/115/75/105 (500, speciaal: zuur), B 75/110/70/65/75/105 (500, fysiek: snavel en vleugels) (HP/Atk/Def/SpA/SpD/Spe). Evolutie A lv 32, B lv 28 (zoals Stunky). Egg group A Flying, B Flying/Field; 50% vrouwelijk; 0,4 m / 3,5 kg en 1,6 m / 24,0 kg.
-- **Open:** lore en Pokédex (wacht op Jordi), alle voorstellen hierboven, learnset, TM's, egg moves.
+- **Lore Stinkling (Jordi, 21 dec, letterlijk):** "Stinkling is een onhandig vogeltje met een enorme smerige geur. Hij wordt amper bedreigd omdat niemand in de buurt durft te komen van de geur die je lichaam actief in de problemen brengt."
+- **Lore Hoatoxin (Jordi, 21 dec, letterlijk):** "Hoatoxin weet door fermentatieprocessen enorm sterke giffen te creëren dat alles kan vergiftigen"
+- **Voorstel Pokédex (Claude, 21 dec; keuze open):**
+  - Stinkling A: "A clumsy chick with a terrible smell. / Few foes dare come near, as the odor / actively harms the body." B: "It is rarely hunted. Its foul stench / makes the body ill, so nothing dares / to approach this clumsy bird."
+  - Hoatoxin A: "Through fermentation, it brews toxins / so strong that there is nothing they / cannot poison." B: "It has mastered fermentation to make / extremely strong poisons. Not even / steel is safe from them." (steel = Corrosion, toevoeging Claude)
+- **Bij de lore (Claude):** Corrosion past letterlijk bij "alles kan vergiftigen"; Stench bij de geur van Stinkling.
+- **Open:** Pokédex, alle voorstellen hierboven, learnset, TM's, egg moves.
 
 ### Impyre-lijn (vuurduivel; Fire/Dark → Fire/Dark)
 - **Al besloten (22 nov, `IDEEEN.md` → Vuurduivel-lijn, `sprites/vuurduivel_fase1/SPEC.md`, `sprites/vuurduivel_fase2/`):** Impyre = sater-duiveltje, "een duiveltje die ongein veroorzaakt en dat lachen vindt"; Blasphlamous = "de wat volgroeidere bokkenduivel look". 2 fases.
@@ -656,7 +662,12 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Evolutie: A lv 28 en lv 46; B lv 28 en daarna lv 40 met nog een Errorlog in het team.
   - Genderloos; egg group A Mineral (zoals Porygon en Magnemite), B Amorphous (zoals Rotom).
   - Maten: 0,8 m, 1,0 m en 2,0 m; gewicht A alle drie 0,1 kg (puur digitaal), B 5 / 12 / 60 kg.
-- **Open:** eventuele extra lore van Jordi, alle voorstellen hierboven, learnsets, TM's, egg moves.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "Glitch, bug virus idd. pokedex A, B A, we geven ze een nieuwe ability, voor alle vormen, doe suggesties, malhydra stats zijn beide zwakke voorstellen. 28 en daarna level 40 met nog een errorlog. Ook een signature move nodig genaamd glitch city". In de ROM: categorie Glitch / Bug / Virus; Pokédex Missingraph. A, Errorlog B, Malhydra A; Missingraph. → Errorlog lv 28, Errorlog → Malhydra lv 40 met nog een Errorlog in het team.
+- **Voorstellen ronde 2 (Claude, 21 dec; keuze open):**
+  - Nieuwe ability voor alle drie: A Type Error (types tellen niet: elke aanval van en op hem is neutraal, ook geen immuniteiten), B Overflow (verlaagt een tegenstander een stat, dan springt die juist +2 omhoog), C Malware (raakt hij iemand, dan ligt diens ability stil tot die wisselt).
+  - Stats (HP/Atk/Def/SpA/SpD/Spe), alles machten van twee zoals computergeheugen: Missingraph. 32/32/64/64/32/64 (288); Errorlog 64/32/64/128/64/64 (416); Malhydra A 64/32/64/128/128/128 (544, snelle special), B 128/32/64/128/128/64 (544, bulky special), C 64/128/64/128/32/128 (544, gemengde glazen kanon).
+  - Glitch City: A statusmove, 5 beurten staat de typetabel op zijn kop voor iedereen (de inverse-regel zit al in de engine); B Bug, special, 90, 100%, 10 PP, wisselt Atk/SpA van het doel om en ook Def/SpD; C Electric, special, 100, 100%, 5 PP, schakelt de laatst gebruikte move van het doel uit.
+- **Open:** ability, stats, Glitch City, genderloos, egg group, maten, learnsets, TM's, egg moves.
 
 ### Guaraneye-lijn (creepy guaraná; Grass/Ghost → Grass/Ghost)
 - **Al besloten (25–26 nov, `sprites/guarana/SPEC.md`, `sprites/guarana_fase2/SPEC.md`):** 2 fases, Grass/Ghost; kruipende liaan met de vruchttrossen als hoofd(en); Guaraneye = dichte rode tros met een paar barstjes waar ogen door kijken, Guarangle = vertakte liaan met meerdere trossen, opengebarsten vol ogen die je aankijken. Toon (gekozen optie): "Starende ogen die je volgen, maar nog een Pokémon die je in je team wilt".

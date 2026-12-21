@@ -6949,7 +6949,15 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - In de ROM en de battle sim (HP/Atk/Def/SpA/SpD/Spe): Gnomini 50/50/50/30/50/40, Gnomad 75/75/70/40/65/60, Gnometrotter Rock 90/110/125/50/80/50, Ice 90/125/85/50/75/80, Grass 100/95/95/60/95/60; Sand Stream / Snow Warning / Pollen Season met Own Tempo in slot 2; Gnomini → Gnomad lv 20.
 - Gnomad → Gnometrotter (2000 stappen, vorm naar plek) wacht op de gebieden. Voorstellen categorie, Pokédex, learnsets, TM's en egg moves staan klaar.
 
-### [v.0.0.1534] - Sputnot-lijn: lore, stats, abilities, evolutie
+### [v.0.0.1534] - Stinkling-lijn: lore en Pokédex-voorstellen
+- Lore van Jordi letterlijk vastgelegd in `POKEMON.md` → Stinkling-lijn, met Pokédex-voorstellen A/B per fase; keuzes wachten op Jordi.
+
+### [v.0.0.1535] - Missingraph.-lijn: categorie, Pokédex, evolutie
+- Jordi: "Glitch, bug virus idd. pokedex A, B A" · "28 en daarna level 40 met nog een errorlog".
+- In de ROM en de battle sim: categorie Glitch / Bug / Virus, Pokédex-teksten, Missingraph. → Errorlog lv 28, Errorlog → Malhydra lv 40 met nog een Errorlog in het team.
+- Voorstellen nieuwe ability (hele lijn), nieuwe stats en signature move Glitch City in `POKEMON.md` → Missingraph.-lijn (open).
+
+### [v.0.0.1536] - Sputnot-lijn: lore, stats, abilities, evolutie
 - Jordi: "Cosmodome is niet snel nee, trage special tank goede, abilities goede suggestie. 30 en 55 goed. Beacon, Satellite, Station".
 - In de ROM en de battle sim: Sputnot 40/35/65/70/55/35 (300), Orbiwatch 60/50/90/100/75/45 (420), Cosmodome 85/70/125/135/115/70 (600) (HP/Atk/Def/SpA/SpD/Spe); Levitate / Download; evolutie lv 30 en 55; genderloos, Mineral, maten.
 - Voorstellen Pokédex, learnset, TM's en egg moves in `docs/concept/POKEMON.md` → Sputnot-lijn.

@@ -357,6 +357,7 @@ enum __attribute__((packed)) Ability
     ABILITY_GRAVITY_WELL = 333, // FU: Stellet-lijn, Speed van tegenstanders -1 bij binnenkomst
     ABILITY_ACCRETION = 334, // FU: Singulord, Cosmic-moves doen niets en genezen 1/4 HP
     ABILITY_CARAPACE = 335, // FU: Glyptot-lijn, halve schade van Fighting en Ground
+    ABILITY_RIGHT_OF_MIGHT = 336, // FU: Blasphlamous, Sp. Atk +1 na een KO (zoals Grim Neigh)
     ABILITIES_COUNT_GEN9,
     ABILITIES_COUNT = ABILITIES_COUNT_GEN9,
 };

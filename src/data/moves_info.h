@@ -26531,6 +26531,6 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_InfernalParade, // FU: voorlopig geleend
+        .battleAnimScript = gBattleAnimMove_Calamity, // FU: data/battle_anim_scripts_fu_k.s
     },
 };

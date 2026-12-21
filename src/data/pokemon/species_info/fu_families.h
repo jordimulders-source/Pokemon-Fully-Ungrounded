@@ -2652,16 +2652,16 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_IMPYRE] = // "Impyre"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 55,
+        .baseAttack    = 40,
+        .baseDefense   = 50,
+        .baseSpeed     = 55,
+        .baseSpAttack  = 75,
+        .baseSpDefense = 55,
         .types = MON_TYPES(TYPE_FIRE, TYPE_DARK),
         .catchRate = 120,
         .expYield = 66,
-        .evYield_HP = 1, // VOORLOPIG
+        .evYield_SpAttack = 1,
         .genderRatio = PERCENT_FEMALE(25),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
@@ -2673,8 +2673,8 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .cryId = CRY_IMPYRE,
         .natDexNum = NATIONAL_DEX_IMPYRE,
         .categoryName = _("Mischief"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 5,
+        .weight = 80,
         .description = COMPOUND_STRING(
             "Impyre once lived deep within the\n"
             "earth. Many escaped to the surface,\n"
@@ -2712,29 +2712,29 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_BLASPHLAMOUS] = // "Blasphlamous"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 95,
+        .baseAttack    = 60,
+        .baseDefense   = 85,
+        .baseSpeed     = 65,
+        .baseSpAttack  = 115,
+        .baseSpDefense = 90,
         .types = MON_TYPES(TYPE_FIRE, TYPE_DARK),
         .catchRate = 45,
         .expYield = 175,
-        .evYield_HP = 1, // VOORLOPIG
+        .evYield_SpAttack = 2,
         .genderRatio = PERCENT_FEMALE(25),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_HUMAN_LIKE),
-        .abilities = { ABILITY_MOXIE, ABILITY_COMPETITIVE, ABILITY_NONE },
+        .abilities = { ABILITY_RIGHT_OF_MIGHT, ABILITY_COMPETITIVE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BLACK,
         .speciesName = _("Blasphlamous"),
         .cryId = CRY_BLASPHLAMOUS,
         .natDexNum = NATIONAL_DEX_BLASPHLAMOUS,
         .categoryName = _("Archfiend"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 18,
+        .weight = 950,
         .description = COMPOUND_STRING(
             "It delights in destruction and\n"
             "misfortune. It obeys only the very\n"

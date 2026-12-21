@@ -1017,6 +1017,7 @@ enum __attribute__((packed)) Move
     MOVE_DERAIL, // FU: Wagogogon/Hexpress
     MOVE_FULL_STEAM, // FU: Hexpress
     MOVE_GRAND_FINALE, // FU: Pyrowyrm
+    MOVE_CALAMITY, // FU: Blasphlamous
     MOVES_COUNT_GEN9,
 
     // Add any custom moves here, not further down!

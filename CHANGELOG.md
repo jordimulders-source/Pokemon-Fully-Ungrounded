@@ -6672,3 +6672,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Cholucha (Jordi: "Op het oog na is die goed, kan jij dat aanpassen of gaat dat fout?"): oog met de hand uit de front gespiegeld (12 pixels, `HAND` in `bouw.py`).
 - Nieuwe prompts in de werkbank: Hexpress ("Hij is niet gedraaid", "daar is gewoon het gezicht weggehaald"), Moonkey ("hoofdvorm, lichaam is niet bollig genoeg en de maan lijkt vgm ook niet"), Wagogogon ("Perspectief klopt niet, wagen verkeerd om, hand verkeerd, achterkant geest verkeerd"); oude prompts bewaard als "Rug (oud: Jordi 21 dec afgekeurd)".
 - Vel in een gevecht: `rug_af/gevecht/21dec/vel.png`.
+
+### [v.0.0.1488] - Cholucha-rug goedgekeurd
+- Jordi over de rug met het oog uit de front: "Cholucha goed". Status af in de werkbank.

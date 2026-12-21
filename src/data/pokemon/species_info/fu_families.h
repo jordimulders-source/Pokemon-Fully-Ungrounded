@@ -4533,9 +4533,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Big Beak"),
         .height = 6,
         .weight = 120,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It is clumsy but strong. Nothing makes\n"
+            "it happier than chopping trees and even\n"
+            "boulders clean in half."),
         .pokemonScale = 422,
         .pokemonOffset = 12,
         .trainerScale = 256,
@@ -4569,16 +4570,16 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_TERRORAXE] = // "Terroraxe"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 75,
+        .baseAttack    = 130,
+        .baseDefense   = 70,
+        .baseSpeed     = 125,
+        .baseSpAttack  = 45,
+        .baseSpDefense = 65,
         .types = MON_TYPES(TYPE_ROCK, TYPE_FIGHTING),
         .catchRate = 45,
         .expYield = 177,
-        .evYield_HP = 1, // VOORLOPIG
+        .evYield_Attack = 2,
         .genderRatio = PERCENT_FEMALE(12.5),
         .eggCycles = 30,
         .friendship = STANDARD_FRIENDSHIP,
@@ -4592,9 +4593,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Terror Bird"),
         .height = 25,
         .weight = 1800,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Fiercely territorial, it destroys\n"
+            "anything it feels threatened by. Even\n"
+            "diamonds break under its beak."),
         .pokemonScale = 257,
         .pokemonOffset = 2,
         .trainerScale = 423,

@@ -6873,3 +6873,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Lore van Pecklith en Terroraxe (Jordi, letterlijk) in `POKEMON.md` → Pecklith-lijn. Jordi: "Je voorstellen zijn goed, lvl 35 evolutie, sharpness, moxie ook".
 - In de ROM en de battle sim: categorie Big Beak / Terror Bird; Pecklith Sharpness / Rock Head, 50/85/45/30/40/70 (320), EV Attack 1; Terroraxe Sharpness / Moxie; Pecklith → Terroraxe lv 35; Flying, 12,5% vrouwelijk; 0,6 m / 12,0 kg en 2,5 m / 180,0 kg.
 - Voorstellen Pokédex, learnset, TM's en egg moves in `POKEMON.md`; stats Terroraxe nog open.
+
+### [v.0.0.1521] - Pecklith-lijn helemaal compleet: stats Terroraxe, Pokédex, learnsets, TM's, egg moves
+- Jordi: "Pecklith A, Terroraxe B, verder goed ja".
+- In de ROM en de battle sim: Pokédex Pecklith A, Terroraxe B; Terroraxe 75/130/70/45/65/125 (510), EV Attack 2; learnsets, TM's en egg moves zoals voorgesteld (`POKEMON.md` → Pecklith-lijn).
+- Geen `// VOORLOPIG` meer: de lijn is helemaal compleet.

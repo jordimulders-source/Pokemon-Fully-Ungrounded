@@ -583,7 +583,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Terroraxe: 0 Stone Axe [S] · 1 Quick Attack · de moves van Pecklith op dezelfde levels tot 34 · 38 Scary Face (paniek) · 41 Night Slash [S] · 44 Agility · 48 Sacred Sword [S] · 52 Mighty Cleave [S] · 56 Swords Dance · 60 Close Combat.
 - **Voorstel TM's (Claude, 21 dec; open, Ungrounded-TM-lijst), beide:** Toxic, Hidden Power, Sunny Day, Taunt, Protect, Return, Dig, Brick Break, Double Team, Sandstorm, Stealth Rock, Facade, Secret Power, Rest, Overkill, Rock Tomb, Bulk Up, X-Scissor [S], Substitute, Knock Off, Stone Edge, Close Combat, Swords Dance, Cut [S], Strength, Rock Smash; alleen Terroraxe: Hyper Beam, Earthquake, Snarl, High Horsepower, Jump Scare.
 - **Voorstel egg moves (Claude, 21 dec; open):** Wood Hammer, Drill Peck, Double Kick, Feint, Low Kick.
-- **Open:** stats Terroraxe (A?), Pokédex, learnset, TM's, egg moves.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "Pecklith A, Terroraxe B, verder goed ja" (op de vraag naar stats A voor Terroraxe, Pokédex, learnsets, TM's en egg moves). In de ROM: Pokédex Pecklith A, Terroraxe B; Terroraxe **75/130/70/45/65/125** (510), EV Attack 2 (Claude); learnsets, TM's en egg moves zoals voorgesteld. **Lijn helemaal compleet** (geen `// VOORLOPIG`).
 
 
 ## Regional forms (besloten)

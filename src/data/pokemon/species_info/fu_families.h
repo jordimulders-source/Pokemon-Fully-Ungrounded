@@ -1037,34 +1037,36 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_HUMMLET] = // "Hummlet"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 40,
+        .baseAttack    = 30,
+        .baseDefense   = 35,
+        .baseSpeed     = 85,
+        .baseSpAttack  = 60,
+        .baseSpDefense = 45,
         .types = MON_TYPES(TYPE_FLYING),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
-        .eggCycles = 20,
+        .catchRate = 190,
+        .expYield = 55,
+        .evYield_Speed = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 15,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FLYING),
         .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
         .bodyColor = BODY_COLOR_PINK,
         .speciesName = _("Hummlet"),
         .cryId = CRY_HUMMLET,
         .natDexNum = NATIONAL_DEX_HUMMLET,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .categoryName = _("Hummingbird"),
+        .height = 2,
+        .weight = 5,
+        .description = COMPOUND_STRING(
+            "Its wings beat 200 times a second,\n"
+            "too fast for any eye to see. A\n"
+            "cheerful Pokémon, yet the songs it\n"
+            "hums have mysterious lyrics."),
+        .pokemonScale = 610,
+        .pokemonOffset = 25,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Hummlet,
@@ -1088,6 +1090,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_S)
         FOOTPRINT(Hummlet)
+        .evolutions = EVOLUTION({EVO_LEVEL, 26, SPECIES_SOULIBRI, CONDITIONS({IF_TIME, TIME_NIGHT})}),
         .levelUpLearnset = sHummletLevelUpLearnset,
         .teachableLearnset = sHummletTeachableLearnset,
         .eggMoveLearnset = sHummletEggMoveLearnset,
@@ -1102,27 +1105,29 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .baseSpAttack  = 60, // VOORLOPIG
         .baseSpDefense = 60, // VOORLOPIG
         .types = MON_TYPES(TYPE_GHOST, TYPE_FLYING),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
-        .eggCycles = 20,
+        .catchRate = 45,
+        .expYield = 172,
+        .evYield_SpAttack = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 15,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FLYING),
         .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Soulibri"),
         .cryId = CRY_SOULIBRI,
         .natDexNum = NATIONAL_DEX_SOULIBRI,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .categoryName = _("Messenger"),
+        .height = 6,
+        .weight = 20,
+        .description = COMPOUND_STRING(
+            "By day it sips nectar. At dusk it\n"
+            "needs the juice of spirits, and in\n"
+            "return it carries messages from the\n"
+            "dead back to the living."),
+        .pokemonScale = 424,
+        .pokemonOffset = 17,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Soulibri,

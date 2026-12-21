@@ -6392,3 +6392,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Harvestilt Plowshare goede idd. Soort defog bij binnenkomst. Alleen grassy terrain blijft staan", "Geen extra tillegs move".
 - Nieuwe ability **Plowshare** (`ABILITY_PLOWSHARE`, "Defogs the field on entry."): bij binnenkomst "Harvestilt plowed up the field!" en het Defog-effect, behalve dat Grassy Terrain blijft staan (`gPlowshareClearing` in `TryDefogClear`); niets op te ruimen = geen popup. Harvestilt: Long Reach / Plowshare.
 - Test `test/battle/grounded/fu_plowshare.c` (3 tests geslaagd); `make` en `make battlesim` bouwen.
+
+### [v.0.0.1417] - Hummlet-lijn: categorie, Pokédex, evolutie
+- Jordi: "Hummingbird en messenger", "Pokedex beide A", "Evo 26 in de nacht", Soul-Heart voor Soulibri (niet te sterk), geen Punk Rock, geen Speed Boost, Soulibri hogere BST en special sweeper.
+- In de ROM: Hummlet (Hummingbird, stats 40/30/35/60/45/85) evolueert op lv 26 's nachts in Soulibri (Messenger); Pokédex A; 50% vrouwelijk; 0,2 m / 0,5 kg en 0,6 m / 2,0 kg; catch rate 190/45, EXP 55/172, EV Speed 1 / Sp. Atk 2, Medium Fast, Flying, 15 cycli.
+- Open: abilities, Soulibri-stats, learnset, TM's, egg moves.

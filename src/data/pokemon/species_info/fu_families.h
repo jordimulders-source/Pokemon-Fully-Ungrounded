@@ -972,12 +972,12 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_ZAPACHA] = // "Zapacha"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 60,
+        .baseAttack    = 50,
+        .baseDefense   = 50,
+        .baseSpeed     = 115,
+        .baseSpAttack  = 100,
+        .baseSpDefense = 65,
         .types = MON_TYPES(TYPE_ELECTRIC),
         .catchRate = 200,
         .expYield = 150,

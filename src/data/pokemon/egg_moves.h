@@ -6446,7 +6446,11 @@ static const u16 sPrincadeeEggMoveLearnset[] = {
 static const u16 sSunperorEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sZapachaEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sZapachaEggMoveLearnset[] = {
+    MOVE_ENCORE,
+    MOVE_COVET,
+    MOVE_PARABOLIC_CHARGE,
+    MOVE_ENDURE,
     MOVE_UNAVAILABLE,
 };
 static const u16 sHummletEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)

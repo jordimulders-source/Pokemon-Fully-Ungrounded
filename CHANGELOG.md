@@ -6359,3 +6359,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1409] - Crown Flare-animatie goedgekeurd
 - Jordi: "Prima". Animatie ronde 1 van Crown Flare blijft zoals hij is; de Kiskiddo-lijn is daarmee helemaal af.
+
+### [v.0.0.1410] - Zapacha compleet
+- Jordi: "Charge Beam, Nuzzle ook erbij nog graag. Thunderbolt mis ik nog", "Eerie impulse en grass knot. Sp atk 100".
+- Stats 60/50/50/100/65/115 (HP/Atk/Def/SpA/SpD/Spe), learnset (Volt Switch lv 22, Electric Terrain 25, Rising Voltage 43, Thunderbolt 46), TM's en egg moves in de ROM en de battle sim. Geen `// VOORLOPIG` meer.
+- Learnset: 1 Thunder Shock · 1 Tail Whip · 4 Quick Attack · 7 Charge · 9 Nuzzle · 11 Thunder Wave · 13 Bite · 16 Double Team · 19 Charge Beam · 22 Volt Switch · 25 Electric Terrain · 28 Electro Ball · 31 Agility · 33 Eerie Impulse · 34 Detect · 37 Scary Face · 38 Grass Knot · 40 Discharge · 43 Rising Voltage · 46 Thunderbolt.

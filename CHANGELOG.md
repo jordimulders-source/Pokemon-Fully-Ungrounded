@@ -7005,9 +7005,14 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "AKKOORD". In de ROM en de battle sim: tweede ability Shell Armor (beide fases), Pokédex Glyptot A en Glyptitan B, learnsets, TM's en egg moves (lijst in `POKEMON.md` → Glyptot-lijn).
 - Nog open: categorie, egg group en geslacht.
 
-### [v.0.0.1545] - Blasphlamous: Right of Might, stats, maten, animatie Calamity r1
+### [v.0.0.1545] - Gnome-lijn compleet + signature move Trail Mix
+- Jordi: "Overal de eerste optie, rest akkoord, en ja gespot, doe nog een signature move voor alle gnometrotters, soort secret power/weather ball idee".
+- Gnomini, Gnomad en Gnometrotter (Rock/Ice/Grass): categorie, Pokédex, abilities, egg groups, maten, learnsets, TM's en egg moves in de ROM en de battle sim (geen `// VOORLOPIG`).
+- Nieuwe move Trail Mix (Gnometrotter, bij de evolutie): fysiek, 50 power, met weer 100; type en 20% bijeffect hangen af van het weer (geen: Fairy, Attack −1; zand: Rock, Accuracy −1; sneeuw: Ice, bevriezen; Pollen Haze: Grass, verlammen; zon: Fire, branden; regen: Water, Speed −1; Acid Rain: Poison, vergiftigen). Animatie r1 in `docs/concept/moves/trail_mix/r1/`; tests in `test/battle/grounded/fu_trail_mix.c`.
+
+### [v.0.0.1546] - Blasphlamous: Right of Might, stats, maten, animatie Calamity r1
 - Jordi: "grim neigh is alleen voor paarden, dus moet je een nieuwe maken, calamity nieuwe animatie", "en de rest akkoord", "blasphlamous A".
 - Nieuwe ability Right of Might (Sp. Atk +1 na een KO, zoals Grim Neigh; test `test/battle/grounded/fu_right_of_might.c`): Blasphlamous Right of Might / Competitive.
 - Stats Impyre 55/40/50/75/55/55, Blasphlamous 95/60/85/115/90/65 (HP/Atk/Def/SpA/SpD/Spe), EV Sp. Atk 1/2; maten 0,5 m / 8,0 kg en 1,8 m / 95,0 kg.
-- Eigen animatie Calamity r1 (`data/battle_anim_scripts_fu_k.s`, `src/battle_anim_fu_k.c`), GIF in `docs/concept/moves/calamity/r1/`.
+- Eigen animatie Calamity r1 (`data/battle_anim_scripts_fu_l.s`, `src/battle_anim_fu_l.c`), GIF in `docs/concept/moves/calamity/r1/`.
 - In de ROM en de battle sim.

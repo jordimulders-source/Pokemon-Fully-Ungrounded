@@ -1,4 +1,4 @@
-// FU: animatie-onderdelen voor Calamity (signature Blasphlamous). Script in data/battle_anim_scripts_fu_k.s.
+// FU: animatie-onderdelen voor Calamity (signature Blasphlamous). Script in data/battle_anim_scripts_fu_l.s.
 #include "global.h"
 #include "battle_anim.h"
 #include "sprite.h"
@@ -6,7 +6,7 @@
 
 // Paarse helvlam die onder het doelwit opspuit (de geiser van Fiery Wrath, maar op het doelwit).
 // arg1: x-verschuiving, arg2: y-verschuiving
-static void SpriteCB_FuKGeyserTarget(struct Sprite *sprite)
+static void SpriteCB_FuLGeyserTarget(struct Sprite *sprite)
 {
     sprite->x = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2) + gBattleAnimArgs[1];
     sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET) + gBattleAnimArgs[2];
@@ -14,7 +14,7 @@ static void SpriteCB_FuKGeyserTarget(struct Sprite *sprite)
     sprite->callback = AnimMudSportDirtRising;
 }
 
-const struct SpriteTemplate gFuKCalamityGeyserSpriteTemplate =
+const struct SpriteTemplate gFuLCalamityGeyserSpriteTemplate =
 {
     .tileTag = ANIM_TAG_PURPLE_RING,
     .paletteTag = ANIM_TAG_PURPLE_RING,
@@ -22,5 +22,5 @@ const struct SpriteTemplate gFuKCalamityGeyserSpriteTemplate =
     .anims = gDummySpriteAnimTable,
     .images = NULL,
     .affineAnims = gAffineAnims_ShadowBall,
-    .callback = SpriteCB_FuKGeyserTarget,
+    .callback = SpriteCB_FuLGeyserTarget,
 };

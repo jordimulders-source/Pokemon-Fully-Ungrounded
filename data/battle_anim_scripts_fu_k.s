@@ -14,66 +14,19 @@
 
 	.section script_data, "aw", %progbits
 
-@ FU: animatie van Calamity (signature Blasphlamous, Fire, special), ronde 1.
-@ Het wordt donker en rood, Blasphlamous gloeit op, helse dwaallichten draaien om hem heen en
-@ vliegen naar het doelwit, onder het doelwit barsten paarse helvlammen op, en dan het ongeluk:
-@ drie flitsen op het doelwit in rood, geel en lichtblauw (brand, verlamming, bevriezing).
-@ Beide battlers blijven op hun plek (docs/lessen/CODE.md); alleen het doelwit schudt.
-gBattleAnimMove_Calamity::
-	monbg ANIM_DEF_PARTNER
-	splitbgprio_foes ANIM_TARGET
-	playsewithpan SE_M_SACRED_FIRE2, SOUND_PAN_ATTACKER
-	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 2, 0, 13, RGB(5, 0, 0)
-	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 3, 0, 9, RGB(31, 6, 0)
-	delay 12
-	playsewithpan SE_M_EMBER, SOUND_PAN_ATTACKER
-	createvisualtask SoundTask_AdjustPanningVar, 2, SOUND_PAN_ATTACKER, SOUND_PAN_ATTACKER, 1, 0
-	createsprite gWillOWispOrbSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 0
-	delay 3
-	createsprite gWillOWispOrbSpriteTemplate, ANIM_ATTACKER, 3, 0, 0, 1
-	delay 3
-	createsprite gWillOWispOrbSpriteTemplate, ANIM_ATTACKER, 4, 0, 0, 2
-	delay 3
-	createsprite gWillOWispOrbSpriteTemplate, ANIM_ATTACKER, 4, 0, 0, 3
-	delay 28
-	createvisualtask SoundTask_AdjustPanningVar, 2, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, 2, 0
+@ FU: animatie van Trail Mix (signature Gnometrotter). Een korte stap en een vonk, daarna per weer
+@ de natuur zelf: bestaande animaties hergebruikt (zelfde weerkeuze als Weather Ball).
+gBattleAnimMove_TrailMix::
+	createsprite gVerticalDipSpriteTemplate, ANIM_ATTACKER, 2, 8, 1, ANIM_ATTACKER
+	playsewithpan SE_M_SWAGGER, SOUND_PAN_ATTACKER
 	waitforvisualfinish
-	splitbgprio_all
-	playsewithpan SE_M_SACRED_FIRE2, SOUND_PAN_TARGET
-	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 3, 0, 40, 1
-	call CalamityGeyser
-	call CalamityGeyser
-	call CalamityGeyser
-	createsprite gLargeFlameScatterSpriteTemplate, ANIM_TARGET, 2, 0, 0, 30, 30, -1, 0
-	createsprite gLargeFlameScatterSpriteTemplate, ANIM_TARGET, 2, 0, 0, 30, 30, 0, 1
-	createsprite gLargeFlameScatterSpriteTemplate, ANIM_TARGET, 2, 0, 0, 30, 30, 2, 1
-	createsprite gLargeFlameScatterSpriteTemplate, ANIM_TARGET, 2, 0, 0, 30, 30, -1, -1
-	waitforvisualfinish
-	playsewithpan SE_M_TRI_ATTACK2, SOUND_PAN_TARGET
-	createvisualtask AnimTask_FuFlash, 2, F_PAL_TARGET, 14, 3, 2, RGB(31, 6, 0)
-	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 6, 1
-	delay 12
-	playsewithpan SE_M_TRI_ATTACK2, SOUND_PAN_TARGET
-	createvisualtask AnimTask_FuFlash, 2, F_PAL_TARGET, 14, 3, 2, RGB(31, 28, 2)
-	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 6, 1
-	delay 12
-	playsewithpan SE_M_TRI_ATTACK2, SOUND_PAN_TARGET
-	createvisualtask AnimTask_FuFlash, 2, F_PAL_TARGET, 14, 3, 2, RGB(12, 26, 31)
-	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 6, 1
-	waitforvisualfinish
-	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 2, 9, 0, RGB(31, 6, 0)
-	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 13, 0, RGB(5, 0, 0)
-	waitforvisualfinish
-	clearmonbg ANIM_DEF_PARTNER
-	end
-
-CalamityGeyser:
-	createsprite gFuKCalamityGeyserSpriteTemplate, ANIM_TARGET, 4, ANIM_TARGET, -4, 16
-	delay 0
-	createsprite gFuKCalamityGeyserSpriteTemplate, ANIM_TARGET, 4, ANIM_TARGET, 4109, 16
-	delay 0
-	createsprite gFuKCalamityGeyserSpriteTemplate, ANIM_TARGET, 4, ANIM_TARGET, 4, 16
-	delay 0
-	createsprite gFuKCalamityGeyserSpriteTemplate, ANIM_TARGET, 4, ANIM_TARGET, -16, 16
-	delay 2
-	return
+	createvisualtask AnimTask_GetWeather, 2
+	delay 1
+	jumpreteq ANIM_WEATHER_SUN, gBattleAnimMove_Incinerate
+	jumpreteq ANIM_WEATHER_RAIN, gBattleAnimMove_WaterPulse
+	jumpreteq ANIM_WEATHER_SANDSTORM, gBattleAnimMove_AncientPower
+	jumpreteq ANIM_WEATHER_HAIL, gBattleAnimMove_Glaciate
+	jumpreteq ANIM_WEATHER_SNOW, gBattleAnimMove_Glaciate
+	jumpreteq ANIM_WEATHER_ACID_RAIN, gBattleAnimMove_Sludge
+	jumpreteq ANIM_WEATHER_POLLEN_HAZE, gBattleAnimMove_LeafTornado
+	goto gBattleAnimMove_FairyWind

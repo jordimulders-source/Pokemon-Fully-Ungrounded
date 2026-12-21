@@ -7014,6 +7014,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Alle drie goed". In de ROM en de battle sim: categorie Armored / Bulwark, egg group Field, 12,5% vrouwelijk.
 - Geen `// VOORLOPIG` meer: de lijn is helemaal compleet.
 
+### [v.0.0.1547] - Stinkling-lijn helemaal compleet: learnsets, TM's, egg moves
+- Jordi: "learnsets, TM's en egg moves akkoord, geen Fly".
+- In de ROM en de battle sim: learnsets Stinkling (16) en Hoatoxin (25), TM's (18/26, geen Fly) en egg moves (Pluck, Fake Tears, Toxic Spikes, Parting Shot, Feather Dance). Geen `// VOORLOPIG` meer.
+
 ### [v.0.0.1547] - Huacasa: technische velden, Pokédex, stats, learnset: compleet
 - Technische velden naar Snorlax: catch rate 25, EXP 189, Slow, 40 cycli (in de ROM en de battle sim).
 - Jordi: "Temple, A, Arena Trap, Solid Rock, sp atk hoog en def hoog. Veel HP, die 530 build goed en speed 15, moet een van de traagste pokemon in de game zijn".
@@ -7031,7 +7035,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1549] - Jungle Runner: Speed ×2
 - Jordi: "Ja, zet Jungle Runner op ×2". Jungle Runner (Pitaling-lijn) verdubbelt nu de Speed op Grassy Terrain, zoals Surge Surfer op Electric Terrain; test bijgewerkt.
 
-### [v.0.0.1550] - Guaraneye-lijn: Caffeine Kick, Decoy Drop met eigen animatie, stats en Pokédex
+### [v.0.0.1550] - Hornlet-lijn helemaal compleet, signature move Twin Blades
+- Jordi: "Alles overnemen" en "en bouw een animatie". Categorie, abilities, stats, evolutie, egg group, geslacht, maten, learnsets, TM's en egg moves van Hornlet, Impalar en Kudoro in de ROM en de battle sim (waarden in `POKEMON.md` → Hornlet-lijn).
+- Nieuwe move Twin Blades (Kudoro; Steel, fysiek, 90, 100%, 15 PP, hogere critkans, snijdend), test `test/battle/grounded/fu_twin_blades.c`.
+- Eigen animatie r1 (`data/battle_anim_scripts_fu_twin_blades.s`, `src/battle_anim_fu_twin_blades.c`): twee hoornzwaarden rijzen op, kruisen in een groet en houwen een X door het doelwit. GIF's: `docs/concept/moves/twin_blades/r1/`.
+
+### [v.0.0.1551] - Guaraneye-lijn: Caffeine Kick, Decoy Drop met eigen animatie, stats en Pokédex
 - Jordi: "decoy drop goed en A voor beide, lvl 32, caffeine kick als enige ability, bouw animatie voor decoy drop".
 - Guaraneye 45/60/50/35/50/65, Guarangle 90/105/90/50/85/70 (HP/Atk/Def/SpA/SpD/Spe); categorie Overripe / Menacing; Pokédex; evolutie lv 32.
 - Nieuwe ability Caffeine Kick (beide, enige ability): slaapt nooit (ook niet door Yawn of Rest) en krijgt Speed +1 bij elke binnenkomst.

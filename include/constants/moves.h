@@ -1014,12 +1014,13 @@ enum __attribute__((packed)) Move
     MOVE_JAB, // FU: Palpaca-lijn
     MOVE_SHOWSTOPPER, // FU: Cholucha
     MOVE_CROWN_FLARE, // FU: Princadee/Sunperor
+    MOVE_DECOY_DROP, // FU: Guarangle
     MOVE_DERAIL, // FU: Wagogogon/Hexpress
     MOVE_FULL_STEAM, // FU: Hexpress
     MOVE_GRAND_FINALE, // FU: Pyrowyrm
     MOVE_CALAMITY, // FU: Blasphlamous
     MOVE_TRAIL_MIX, // FU: Gnometrotter
-    MOVE_DECOY_DROP, // FU: Guarangle
+    MOVE_TWIN_BLADES, // FU: Kudoro
     MOVES_COUNT_GEN9,
 
     // Add any custom moves here, not further down!

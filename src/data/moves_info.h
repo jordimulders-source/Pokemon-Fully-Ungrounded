@@ -26446,6 +26446,27 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_CrownFlare,
     },
 
+    [MOVE_DECOY_DROP] = // FU: signature Guarangle (Jordi, 21 dec: "decoy drop goed")
+    {
+        .name = COMPOUND_STRING("Decoy Drop"),
+        .description = COMPOUND_STRING(
+            "Attacks with shed fruits and\n"
+            "switches with a party Pokémon."),
+        .effect = EFFECT_HIT_ESCAPE,
+        .power = 70,
+        .type = TYPE_GRASS,
+        .accuracy = 100,
+        .pp = 20,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .contestEffect = CONTEST_EFFECT_AVOID_STARTLE,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_DecoyDrop, // FU: data/battle_anim_scripts_fu_decoy_drop.s
+    },
+
     [MOVE_DERAIL] = // FU: signature Wagogogon/Hexpress (Jordi, 21 dec)
     {
         .name = COMPOUND_STRING("Derail"),
@@ -26555,24 +26576,27 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_TrailMix, // FU: data/battle_anim_scripts_fu_l.s
     },
 
-    [MOVE_DECOY_DROP] = // FU: signature Guarangle (Jordi, 21 dec: "decoy drop goed")
+    [MOVE_TWIN_BLADES] = // FU: signature Kudoro (Jordi, 21 dec: "een signature move steel met zwaarden ok", "Alles overnemen")
     {
-        .name = COMPOUND_STRING("Decoy Drop"),
+        .name = COMPOUND_STRING("Twin Blades"),
         .description = COMPOUND_STRING(
-            "Attacks with shed fruits and\n"
-            "switches with a party Pokémon."),
-        .effect = EFFECT_HIT_ESCAPE,
-        .power = 70,
-        .type = TYPE_GRASS,
+            "Slashes with two horns like\n"
+            "swords. High critical ratio."),
+        .effect = EFFECT_HIT,
+        .power = 90,
+        .type = TYPE_STEEL,
         .accuracy = 100,
-        .pp = 20,
+        .criticalHitStage = 1,
+        .pp = 15,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
-        .contestEffect = CONTEST_EFFECT_AVOID_STARTLE,
-        .contestCategory = CONTEST_CATEGORY_SMART,
+        .makesContact = TRUE,
+        .slicingMove = TRUE,
+        .contestEffect = CONTEST_EFFECT_BETTER_IF_LAST,
+        .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_DecoyDrop, // FU: data/battle_anim_scripts_fu_decoy_drop.s
+        .battleAnimScript = gBattleAnimMove_TwinBlades, // FU: data/battle_anim_scripts_fu_twin_blades.s
     },
 };

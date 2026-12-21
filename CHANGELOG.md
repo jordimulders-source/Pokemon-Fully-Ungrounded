@@ -6529,6 +6529,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Stats goed, Bug/Field, maten goed, catch rate 25". In de ROM en de battle sim: Pupoodle 50/45/45/30/40/40 (EV HP 1), Purrpillar 70/40/80/50/80/35 (EV Defense 2), Bug/Field, 50% vrouwelijk, 0,4 m / 3,0 kg, 0,6 m / 5,0 kg, 1,1 m / 12,0 kg, catch rate Lanymph 25.
 - Voorstel learnset, TM's en egg moves in `POKEMON.md` → Pupoodle-lijn.
 
-### [v.0.0.1455] - Gumfish-lijn: categorie, Pokédex, abilities, stats Blobble
+### [v.0.0.1455] - Clionice: categorie Broken Globe
+- Jordi: "Broken Globe". In de ROM en de battle sim. Ability Cryomet: richting perpetual motion ("niks hem tegenhoudt"), voorstellen open.
+
+### [v.0.0.1456] - Gumfish-lijn: categorie, Pokédex, abilities, stats Blobble
 - Jordi: "Gummy en Grumpy" · "B en B" · "Allebei Unaware en Blobble Oblivious, Gumfish Limber. Stats A."
 - In de ROM en de battle sim: categorie Gummy / Grumpy, Pokédex B voor beide, Gumfish Limber / Unaware, Blobble Oblivious / Unaware, Blobble 120/70/100/60/100/30 (EV HP 2).

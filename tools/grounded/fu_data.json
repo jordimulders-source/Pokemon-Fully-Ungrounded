@@ -331,6 +331,7 @@
     "evolutions": [["EVO_LEVEL", 24, "CLIONICE"]]
   },
   "CLIONICE": {
+    "category": "Broken Globe",
     "description": ["The permafrost Clionice creates is", "said to be stronger than lava. Even", "volcanoes cannot melt it."],
     "abilities": ["ABILITY_ICE_BODY", "ABILITY_THICK_FAT", "ABILITY_NONE"],
     "gender": "PERCENT_FEMALE(50)",

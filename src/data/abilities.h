@@ -115,6 +115,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .breakable = TRUE,
     },
 
+    [ABILITY_RHYTHMIC] = // FU: Hitmongroove
+    {
+        .name = _("Rhythmic"),
+        .description = COMPOUND_STRING("Sound moves raise Speed."),
+        .aiRating = 7,
+    },
+
     [ABILITY_ROCKET_START] = // FU: Capykart
     {
         .name = _("Rocket Start"),

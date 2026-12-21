@@ -26531,7 +26531,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_InfernalParade, // FU: voorlopig geleend
+        .battleAnimScript = gBattleAnimMove_Calamity, // FU: data/battle_anim_scripts_fu_l.s
     },
 
     [MOVE_TRAIL_MIX] = // FU: signature Gnometrotter (Jordi, 21 dec: "soort secret power/weather ball idee")
@@ -26552,7 +26552,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestCategory = CONTEST_CATEGORY_BEAUTY,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_TrailMix, // FU: data/battle_anim_scripts_fu_k.s
+        .battleAnimScript = gBattleAnimMove_TrailMix, // FU: data/battle_anim_scripts_fu_l.s
     },
 
     [MOVE_TIME_STOP] = // FU: signature Grainglass-lijn (Jordi, 21 dec: "time stop ok, bouw een animatie")

@@ -7014,7 +7014,21 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Alle drie goed". In de ROM en de battle sim: categorie Armored / Bulwark, egg group Field, 12,5% vrouwelijk.
 - Geen `// VOORLOPIG` meer: de lijn is helemaal compleet.
 
-### [v.0.0.1547] - Time Stop: signature move van de Grainglass-lijn
+### [v.0.0.1547] - Huacasa: technische velden, Pokédex, stats, learnset: compleet
+- Technische velden naar Snorlax: catch rate 25, EXP 189, Slow, 40 cycli (in de ROM en de battle sim).
+- Jordi: "Temple, A, Arena Trap, Solid Rock, sp atk hoog en def hoog. Veel HP, die 530 build goed en speed 15, moet een van de traagste pokemon in de game zijn".
+- In de ROM en de battle sim: categorie Temple, Pokédex A, Arena Trap / Solid Rock, stats 120/50/140/125/80/15 (HP/Atk/Def/SpA/SpD/Spe, 530), EV Defense 2.
+- Jordi: "Ja, alles goed, maak Huacasa compleet". Ook in de ROM en de battle sim: genderloos, egg group Mineral, 5,2 m / 900,0 kg (Pokédex-schaal als Stakataka), learnset (20 moves), 34 TM's/HM's, egg moves Wide Guard, Grudge, Spite en Imprison.
+- Geen `// VOORLOPIG` meer: Huacasa is compleet. De static encounter zelf komt bij de kaarten.
+
+### [v.0.0.1548] - Blasphlamous: Right of Might, stats, maten, animatie Calamity r1
+- Jordi: "grim neigh is alleen voor paarden, dus moet je een nieuwe maken, calamity nieuwe animatie", "en de rest akkoord", "blasphlamous A".
+- Nieuwe ability Right of Might (Sp. Atk +1 na een KO, zoals Grim Neigh; test `test/battle/grounded/fu_right_of_might.c`): Blasphlamous Right of Might / Competitive.
+- Stats Impyre 55/40/50/75/55/55, Blasphlamous 95/60/85/115/90/65 (HP/Atk/Def/SpA/SpD/Spe), EV Sp. Atk 1/2; maten 0,5 m / 8,0 kg en 1,8 m / 95,0 kg.
+- Eigen animatie Calamity r1 (`data/battle_anim_scripts_fu_l.s`, `src/battle_anim_fu_l.c`), GIF in `docs/concept/moves/calamity/r1/`.
+- In de ROM en de battle sim.
+
+### [v.0.0.1549] - Time Stop: signature move van de Grainglass-lijn
 - Jordi: "mainglass traag, A ok als abilities, time stop ok, bouw een animatie, 25 en 45 ok".
 - Nieuwe move Time Stop (Psychic, special, 40, 100%, 10 PP, prioriteit +3; alleen de eerste beurt, het doelwit verliest zijn beurt) in de game en de battle sim; test in `test/battle/grounded/fu_time_stop.c`.
 - Eigen animatie r1 (`data/battle_anim_scripts_fu_time_stop.s`, `src/battle_anim_fu_time_stop.c`, sprites uit `docs/concept/moves/time_stop/maak_gfx.py`). GIF's: `docs/concept/moves/time_stop/r1/`.

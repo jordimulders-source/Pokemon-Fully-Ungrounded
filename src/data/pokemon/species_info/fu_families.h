@@ -2126,25 +2126,25 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .catchRate = 235,
         .expYield = 42,
         .evYield_Speed = 1,
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_GRASS, EGG_GROUP_DRAGON),
         .abilities = { ABILITY_JUNGLE_RUNNER, ABILITY_GRASS_PELT, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Pitaling"),
         .cryId = CRY_PITALING,
         .natDexNum = NATIONAL_DEX_PITALING,
         .categoryName = _("Dragonfruit"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 4,
+        .weight = 40,
         .description = COMPOUND_STRING(
             "It loves leaving fruit juice behind\n"
             "wherever it goes. Pokémon that like\n"
             "fruit gather around it."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonScale = 479,
+        .pokemonOffset = 19,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Pitaling,
@@ -2186,25 +2186,25 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .catchRate = 120,
         .expYield = 102,
         .evYield_Speed = 2,
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_GRASS, EGG_GROUP_DRAGON),
         .abilities = { ABILITY_JUNGLE_RUNNER, ABILITY_GRASS_PELT, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Pitaleap"),
         .cryId = CRY_PITALEAP,
         .natDexNum = NATIONAL_DEX_PITALEAP,
         .categoryName = _("Thicket"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 13,
+        .weight = 280,
         .description = COMPOUND_STRING(
             "Among the trees it is hard to catch.\n"
             "Once it leaves the greenery, it\n"
             "seems clumsy and out of place."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonScale = 293,
+        .pokemonOffset = 4,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Pitaleap,
@@ -2246,27 +2246,27 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .catchRate = 45,
         .expYield = 255,
         .evYield_Attack = 3,
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_GRASS, EGG_GROUP_DRAGON),
         .abilities = { ABILITY_JUNGLE_RUNNER, ABILITY_GRASS_PELT, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Pitarex"),
         .cryId = CRY_PITAREX,
         .natDexNum = NATIONAL_DEX_PITAREX,
         .categoryName = _("Guardian"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 24,
+        .weight = 1600,
         .description = COMPOUND_STRING(
             "It strikes with both its head and\n"
             "its tail. It spits sticky fruit juice\n"
             "to stop faster foes in their tracks."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .trainerScale = 369,
+        .trainerOffset = 7,
         .frontPic = gMonFrontPic_Pitarex,
         .frontPicSize = MON_COORDS_SIZE(64, 56),
         .frontPicYOffset = 1,
@@ -3781,36 +3781,36 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_MISSINGRAPH] = // "Missingraph."
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 32,
+        .baseAttack    = 32,
+        .baseDefense   = 64,
+        .baseSpeed     = 64,
+        .baseSpAttack  = 64,
+        .baseSpDefense = 32,
         .types = MON_TYPES(TYPE_ELECTRIC),
         .catchRate = 190,
         .expYield = 65,
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .evYield_SpAttack = 1,
+        .genderRatio = MON_GENDERLESS,
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL),
+        .abilities = { ABILITY_TYPE_ERROR, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Missingraph."),
         .cryId = CRY_MISSINGRAPH,
         .natDexNum = NATIONAL_DEX_MISSINGRAPH,
         .categoryName = _("Glitch"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 8,
+        .weight = 1,
         .description = COMPOUND_STRING(
             "A glitch in the digital world that\n"
             "became sentient. A face can just\n"
             "barely be made out in it."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
-        .trainerScale = 256,
+        .pokemonScale = 366,
+        .pokemonOffset = 7,
+        .trainerScale = 257,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Missingraph,
         .frontPicSize = MON_COORDS_SIZE(64, 56),
@@ -3841,36 +3841,36 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_ERRORLOG] = // "Errorlog"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 64,
+        .baseAttack    = 32,
+        .baseDefense   = 64,
+        .baseSpeed     = 64,
+        .baseSpAttack  = 128,
+        .baseSpDefense = 64,
         .types = MON_TYPES(TYPE_ELECTRIC, TYPE_BUG),
         .catchRate = 60,
         .expYield = 163,
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .evYield_SpAttack = 2,
+        .genderRatio = MON_GENDERLESS,
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL),
+        .abilities = { ABILITY_TYPE_ERROR, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BLACK,
         .speciesName = _("Errorlog"),
         .cryId = CRY_ERRORLOG,
         .natDexNum = NATIONAL_DEX_ERRORLOG,
         .categoryName = _("Bug"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 10,
+        .weight = 1,
         .description = COMPOUND_STRING(
             "Its form has grown clearer, and so have\n"
             "its evil intentions. Loose pixels still\n"
             "surround its body."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
-        .trainerScale = 256,
+        .pokemonScale = 305,
+        .pokemonOffset = 7,
+        .trainerScale = 257,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Errorlog,
         .frontPicSize = MON_COORDS_SIZE(64, 40),
@@ -3901,37 +3901,37 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_MALHYDRA] = // "Malhydra"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 64,
+        .baseAttack    = 32,
+        .baseDefense   = 64,
+        .baseSpeed     = 128,
+        .baseSpAttack  = 128,
+        .baseSpDefense = 128,
         .types = MON_TYPES(TYPE_ELECTRIC, TYPE_BUG),
         .catchRate = 30,
         .expYield = 268,
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .evYield_SpAttack = 3,
+        .genderRatio = MON_GENDERLESS,
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL),
+        .abilities = { ABILITY_TYPE_ERROR, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BLACK,
         .speciesName = _("Malhydra"),
         .cryId = CRY_MALHYDRA,
         .natDexNum = NATIONAL_DEX_MALHYDRA,
         .categoryName = _("Virus"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 20,
+        .weight = 1,
         .description = COMPOUND_STRING(
             "Several Errorlog have merged into one\n"
             "full-fledged virus, each with its own\n"
             "wicked grin."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .pokemonScale = 261,
+        .pokemonOffset = 1,
+        .trainerScale = 334,
+        .trainerOffset = 4,
         .frontPic = gMonFrontPic_Malhydra,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 2,
@@ -3960,32 +3960,33 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_GUARANEYE] = // "Guaraneye"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 45,
+        .baseAttack    = 60,
+        .baseDefense   = 50,
+        .baseSpeed     = 65,
+        .baseSpAttack  = 35,
+        .baseSpDefense = 50,
         .types = MON_TYPES(TYPE_GRASS, TYPE_GHOST),
         .catchRate = 120,
         .expYield = 62,
-        .evYield_HP = 1, // VOORLOPIG
+        .evYield_Attack = 1,
         .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_CAFFEINE_KICK, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GREEN,
         .speciesName = _("Guaraneye"),
         .cryId = CRY_GUARANEYE,
         .natDexNum = NATIONAL_DEX_GUARANEYE,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Overripe"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It seems to stare endlessly, but those\n"
+            "are only overripe fruits, ready to\n"
+            "drop off the vine at any moment."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -4011,6 +4012,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(Guaraneye)
+        .evolutions = EVOLUTION({EVO_LEVEL, 32, SPECIES_GUARANGLE}),
         .levelUpLearnset = sGuaraneyeLevelUpLearnset,
         .teachableLearnset = sGuaraneyeTeachableLearnset,
         .eggMoveLearnset = sGuaraneyeEggMoveLearnset,
@@ -4018,32 +4020,33 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_GUARANGLE] = // "Guarangle"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 90,
+        .baseAttack    = 105,
+        .baseDefense   = 90,
+        .baseSpeed     = 70,
+        .baseSpAttack  = 50,
+        .baseSpDefense = 85,
         .types = MON_TYPES(TYPE_GRASS, TYPE_GHOST),
         .catchRate = 60,
         .expYield = 166,
-        .evYield_HP = 1, // VOORLOPIG
+        .evYield_Attack = 2,
         .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_CAFFEINE_KICK, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Guarangle"),
         .cryId = CRY_GUARANGLE,
         .natDexNum = NATIONAL_DEX_GUARANGLE,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Menacing"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It sheds its fruits on purpose as a\n"
+            "battle tactic, both to strike its foes\n"
+            "and to trick them."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,

@@ -129,10 +129,26 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 7,
     },
 
+    [ABILITY_CAFFEINE_KICK] = // FU: Guaraneye-lijn
+    {
+        .name = _("Caffeine Kick"),
+        .description = COMPOUND_STRING("Never sleeps. Enters faster."),
+        .aiRating = 7,
+        .breakable = TRUE,
+    },
+
     [ABILITY_CARAPACE] = // FU: Glyptot-lijn
     {
         .name = _("Carapace"),
         .description = COMPOUND_STRING("Fighting and Ground halved."),
+        .aiRating = 7,
+        .breakable = TRUE,
+    },
+
+    [ABILITY_TYPE_ERROR] = // FU: Missingraph.-lijn
+    {
+        .name = _("Type Error"),
+        .description = COMPOUND_STRING("Its matchups are all neutral."),
         .aiRating = 7,
         .breakable = TRUE,
     },

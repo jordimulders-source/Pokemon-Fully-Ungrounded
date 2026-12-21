@@ -191,6 +191,7 @@ struct FieldTimer
     u8 gravityTimer;
     u8 fairyLockTimer;
     u8 blackHoleTimer; // Project Grounded: Implosion
+    u8 glitchCityTimer; // FU: Glitch City (Malhydra)
 };
 
 struct AI_SavedBattleMon

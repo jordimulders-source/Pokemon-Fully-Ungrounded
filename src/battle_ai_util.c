@@ -6085,6 +6085,7 @@ enum AIScore BattlerBenefitsFromAbilityScore(enum BattlerId battler, enum Abilit
     // Also used to Worry Seed WORRY_SEED
     case ABILITY_INSOMNIA:
     case ABILITY_VITAL_SPIRIT:
+    case ABILITY_CAFFEINE_KICK: // FU
         if (HasMoveWithEffect(battler, EFFECT_REST))
             return WORST_EFFECT;
         break;

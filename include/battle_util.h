@@ -149,6 +149,7 @@ s32 GetMarionetteDamage(u32 battlerDef, u32 move, bool32 roll, uq4_12_t *effecti
 u32 GetMarionetteChosenMove(u32 battler, u32 *movePos); // Project Grounded
 uq4_12_t CalcTypeEffectivenessMultiplier(struct DamageContext *ctx);
 uq4_12_t CalcPartyMonTypeEffectivenessMultiplier(enum Move move, enum Species speciesDef, enum Ability abilityDef);
+bool32 IsTypeChartInverted(void); // FU
 uq4_12_t GetTypeModifier(enum Type atkType, enum Type defType);
 uq4_12_t GetOverworldTypeEffectiveness(struct Pokemon *mon, enum Type moveType);
 void UpdateMoveResultFlags(uq4_12_t modifier, u32 *resultFlags);

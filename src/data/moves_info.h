@@ -26446,6 +26446,27 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_CrownFlare,
     },
 
+    [MOVE_DECOY_DROP] = // FU: signature Guarangle (Jordi, 21 dec: "decoy drop goed")
+    {
+        .name = COMPOUND_STRING("Decoy Drop"),
+        .description = COMPOUND_STRING(
+            "Attacks with shed fruits and\n"
+            "switches with a party Pokémon."),
+        .effect = EFFECT_HIT_ESCAPE,
+        .power = 70,
+        .type = TYPE_GRASS,
+        .accuracy = 100,
+        .pp = 20,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .contestEffect = CONTEST_EFFECT_AVOID_STARTLE,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_DecoyDrop, // FU: data/battle_anim_scripts_fu_decoy_drop.s
+    },
+
     [MOVE_DERAIL] = // FU: signature Wagogogon/Hexpress (Jordi, 21 dec)
     {
         .name = COMPOUND_STRING("Derail"),
@@ -26628,5 +26649,28 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_TimeStop, // FU: data/battle_anim_scripts_fu_time_stop.s
+    },
+
+    [MOVE_GLITCH_CITY] = // FU: signature Malhydra (Jordi, 21 dec: "Glitch City als statusmove")
+    {
+        .name = COMPOUND_STRING("Glitch City"),
+        .description = COMPOUND_STRING(
+            "Turns all type matchups\n"
+            "upside down for 5 turns."),
+        .effect = EFFECT_GLITCH_CITY,
+        .power = 0,
+        .type = TYPE_BUG,
+        .accuracy = 0,
+        .pp = 10,
+        .target = TARGET_FIELD,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .zMove = { .effect = Z_EFFECT_SPD_UP_1 },
+        .ignoresProtect = TRUE,
+        .contestEffect = CONTEST_EFFECT_DONT_EXCITE_AUDIENCE,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_GlitchCity, // FU: data/battle_anim_scripts_fu_glitch_city.s
     },
 };

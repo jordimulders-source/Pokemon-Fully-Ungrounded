@@ -1,6 +1,7 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_anim.h"
+#include "battle_anim_fu_glitch_city.h" // FU: Glitch City
 #include "battle_bg.h"
 #include "battle_main.h"
 #include "battle_message.h"
@@ -988,6 +989,7 @@ void LoadBattleMenuWindowGfx(void)
 void DrawMainBattleBackground(void)
 {
     LoadBattleEnvironmentGfx(GetBattleEnvironmentOverride());
+    FuGlitch_CorruptBattleBg(); // FU: zolang Glitch City duurt
 }
 
 void LoadBattleTextboxAndBackground(void)
@@ -1360,8 +1362,13 @@ bool8 LoadChosenBattleElement(u8 caseId)
 void DrawTerrainTypeBattleBackground(void)
 {
     if (gFieldTimers.terrain != B_TERRAIN_NONE)
+    {
         LoadMoveBg(gBattleTerrainInfo[gFieldTimers.terrain].battleBackground);
+        FuGlitch_CorruptBattleBg(); // FU: zolang Glitch City duurt
+    }
     else
+    {
         DrawMainBattleBackground();
+    }
 }
 

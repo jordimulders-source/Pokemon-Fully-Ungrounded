@@ -1014,6 +1014,7 @@ enum __attribute__((packed)) Move
     MOVE_JAB, // FU: Palpaca-lijn
     MOVE_SHOWSTOPPER, // FU: Cholucha
     MOVE_CROWN_FLARE, // FU: Princadee/Sunperor
+    MOVE_DECOY_DROP, // FU: Guarangle
     MOVE_DERAIL, // FU: Wagogogon/Hexpress
     MOVE_FULL_STEAM, // FU: Hexpress
     MOVE_GRAND_FINALE, // FU: Pyrowyrm
@@ -1021,6 +1022,7 @@ enum __attribute__((packed)) Move
     MOVE_HIKING_TRAIL, // FU: Gnometrotter
     MOVE_SAUNA_SESSION, // FU: Yetitowel
     MOVE_TWIN_BLADES, // FU: Kudoro
+    MOVE_GLITCH_CITY, // FU: Malhydra
     MOVE_TIME_STOP, // FU: Grainglass-lijn
     MOVES_COUNT_GEN9,
 

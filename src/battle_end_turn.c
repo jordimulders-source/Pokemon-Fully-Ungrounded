@@ -1033,6 +1033,7 @@ static bool32 HandleEndTurnYawn(enum BattlerId battler)
          && !(gBattleMons[battler].status1 & STATUS1_ANY)
          && ability != ABILITY_VITAL_SPIRIT
          && ability != ABILITY_INSOMNIA
+         && ability != ABILITY_CAFFEINE_KICK // FU
          && !UproarWakeUpCheck(battler)
          && !IsLeafGuardProtected(battler, ability))
         {
@@ -1366,6 +1367,22 @@ static bool32 HandleEndTurnMagicRoom(enum BattlerId battler)
     {
         gFieldStatuses &= ~STATUS_FIELD_MAGIC_ROOM;
         BattleScriptCall(BattleScript_MagicRoomEnds);
+        effect = TRUE;
+    }
+
+    return effect;
+}
+
+static bool32 HandleEndTurnGlitchCity(enum BattlerId battler) // FU
+{
+    bool32 effect = FALSE;
+
+    gBattleStruct->eventState.endTurn++;
+
+    if (gFieldTimers.glitchCityTimer > 0 && --gFieldTimers.glitchCityTimer == 0)
+    {
+        gFieldStatuses &= ~STATUS_FIELD_GLITCH_CITY;
+        BattleScriptCall(BattleScript_GlitchCityEnds);
         effect = TRUE;
     }
 
@@ -1724,6 +1741,7 @@ static bool32 (*const sEndTurnEffectHandlers[])(enum BattlerId battler) =
     [ENDTURN_MUD_SPORT] = HandleEndTurnMudSport,
     [ENDTURN_WONDER_ROOM] = HandleEndTurnWonderRoom,
     [ENDTURN_MAGIC_ROOM] = HandleEndTurnMagicRoom,
+    [ENDTURN_GLITCH_CITY] = HandleEndTurnGlitchCity, // FU
     [ENDTURN_TERRAIN] = HandleEndTurnTerrain,
     [ENDTURN_THIRD_EVENT_BLOCK] = HandleEndTurnThirdEventBlock,
     [ENDTURN_OPPORTUNIST] = HandleEndTurnOpportunist,

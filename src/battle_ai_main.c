@@ -1302,6 +1302,35 @@ static s32 AI_MarionetteExpectedDamage(u32 battlerDef, u32 predictedMove)
     return best;
 }
 
+// FU: Glitch City. > 0 als omgedraaide types gunstig zijn voor battlerAtk tegenover battlerDef, < 0 als ze nadelig zijn.
+static s32 GetGlitchCityBenefit(enum BattlerId battlerAtk, enum BattlerId battlerDef)
+{
+    s32 benefit = 0;
+
+    if (gAiLogicData->abilities[battlerAtk] == ABILITY_TYPE_ERROR || gAiLogicData->abilities[battlerDef] == ABILITY_TYPE_ERROR)
+        return 0;
+    for (u32 side = 0; side < 2; side++)
+    {
+        enum BattlerId user = side == 0 ? battlerAtk : battlerDef, target = side == 0 ? battlerDef : battlerAtk;
+        enum Move *moves = GetMovesArray(user);
+        uq4_12_t best = 0;
+        bool32 found = FALSE;
+
+        for (u32 i = 0; i < MAX_MON_MOVES; i++)
+        {
+            if (moves[i] == MOVE_NONE || moves[i] == MOVE_UNAVAILABLE || IsBattleMoveStatus(moves[i]))
+                continue;
+            found = TRUE;
+            if (gAiLogicData->effectiveness[user][target][i] > best)
+                best = gAiLogicData->effectiveness[user][target][i];
+        }
+        if (!found || best == UQ_4_12(1.0))
+            continue;
+        benefit += ((best < UQ_4_12(1.0)) == (side == 0)) ? 1 : -1;
+    }
+    return benefit;
+}
+
 static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score)
 {
     if (IsTargetingPartner(battlerAtk, battlerDef))
@@ -2809,6 +2838,14 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         break;
     case EFFECT_MAGIC_ROOM:
         if (gFieldStatuses & STATUS_FIELD_MAGIC_ROOM || PartnerMoveIsSameNoTarget(GetPartnerBattler(battlerAtk), move, aiData->partnerMove))
+            ADJUST_SCORE(-10);
+        break;
+    case EFFECT_GLITCH_CITY: // FU: niet opnieuw (dat zet hem uit) en niet als er niemand is die er iets aan heeft
+        if (gFieldStatuses & STATUS_FIELD_GLITCH_CITY || PartnerMoveIsSameNoTarget(GetPartnerBattler(battlerAtk), move, aiData->partnerMove))
+            ADJUST_SCORE(-10);
+        else if (GetGlitchCityBenefit(battlerAtk, battlerDef) < 0)
+            ADJUST_SCORE(-10);
+        else if (aiData->abilities[battlerAtk] == ABILITY_TYPE_ERROR && !HasPartner(battlerAtk) && CountUsablePartyMons(battlerAtk) == 0)
             ADJUST_SCORE(-10);
         break;
     case EFFECT_WONDER_ROOM:
@@ -5573,6 +5610,11 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
             else if (gFieldStatuses & STATUS_FIELD_TRICK_ROOM && gFieldTimers.trickRoomTimer > 1 && ShouldClearFieldStatus(battlerAtk, STATUS_FIELD_TRICK_ROOM))
                 ADJUST_SCORE(GOOD_EFFECT);
         }
+        break;
+    case EFFECT_GLITCH_CITY: // FU
+        ADJUST_SCORE(WEAK_EFFECT);
+        if (GetGlitchCityBenefit(battlerAtk, battlerDef) > 0)
+            ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_MAGIC_ROOM:
         ADJUST_SCORE(WEAK_EFFECT);

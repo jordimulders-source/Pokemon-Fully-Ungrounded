@@ -2168,6 +2168,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_S)
         FOOTPRINT(Pitaling)
+        .evolutions = EVOLUTION({EVO_LEVEL, 32, SPECIES_PITALEAP}),
         .levelUpLearnset = sPitalingLevelUpLearnset,
         .teachableLearnset = sPitalingTeachableLearnset,
         .eggMoveLearnset = sPitalingEggMoveLearnset,
@@ -2227,6 +2228,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_L)
         FOOTPRINT(Pitaleap)
+        .evolutions = EVOLUTION({EVO_LEVEL, 48, SPECIES_PITAREX}),
         .levelUpLearnset = sPitaleapLevelUpLearnset,
         .teachableLearnset = sPitaleapTeachableLearnset,
         .eggMoveLearnset = sPitaleapEggMoveLearnset,

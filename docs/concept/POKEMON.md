@@ -241,8 +241,9 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Learnset ronde 1 (Claude, 21 dec):** Tillegs 8 moves, Harvestilt + Bulldoze, Rototiller, Helping Hand, Leech Seed, Lunge, Leech Life, Bulk Up, Stomping Tantrum, Coaching, Body Press, Earthquake, High Horsepower. Jordi: "Beide learnsets zijn wat weinig".
 - **Learnset ronde 2 (Claude, 21 dec, nog niet goedgekeurd):**
   - Tillegs (17): 1 Tackle · 1 Leer · 3 Struggle Bug · 5 Baby-Doll Eyes · 7 Astonish · 9 Stomp · 11 Scary Face · 13 Gust · 15 Double Kick · 17 Bug Bite · 19 Tearful Look · 21 Teleport · 24 Pounce · 27 Helping Hand · 30 Endure · 33 Charm · 36 Bug Buzz.
-  - Harvestilt (29): 0 Bulldoze · 1 Rototiller · 1 Leech Seed · 1 Mud-Slap · 1 Tackle · 1 Leer · 3 Struggle Bug · 5 Baby-Doll Eyes · 7 Astonish · 9 Stomp · 11 Scary Face · 13 Gust · 15 Double Kick · 17 Bug Bite · 19 Tearful Look · 21 Teleport · 24 Pounce · 26 Lunge · 27 Helping Hand · 29 Rapid Spin · 30 Endure · 32 Bulk Up · 33 Charm · 34 Trailblaze · 36 Bug Buzz · 38 Stomping Tantrum · 41 Coaching · 44 Body Press · 47 Earthquake · 50 Tidy Up · 54 High Horsepower.
+  - Harvestilt (29): 0 Bulldoze · 1 Rototiller · 1 Leech Seed · 1 Mud-Slap · 1 Tackle · 1 Leer · 3 Struggle Bug · 5 Baby-Doll Eyes · 7 Astonish · 9 Stomp · 11 Scary Face · 13 Gust · 15 Double Kick · 17 Bug Bite · 19 Tearful Look · 21 Teleport · 24 Pounce · 26 Lunge · 27 Helping Hand · 29 Rock Tomb · 30 Endure · 32 Bulk Up · 33 Charm · 34 Trailblaze · 36 Bug Buzz · 38 Stomping Tantrum · 41 Coaching · 44 Body Press · 47 Earthquake · 50 Tidy Up · 54 High Horsepower.
 - **Jordi (21 dec): "Leech Life is niet logisch toch?"** Klopt (vreedzame boer, geen bloedzuiger): Leech Life eruit, Rapid Spin (klusjes) op 29 in de plaats.
+- **Jordi (21 dec): "Rapid Spin is dubbelop"** (met Plowshare). Op 29 nu Rock Tomb (stenen van de akker ruimen).
 - **Open:** stats (voorstel hierboven, nog geen reactie), learnset, TM's, egg moves.
 
 ### Hummlet-lijn (kolibrie; Flying → Ghost/Flying)

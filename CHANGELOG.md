@@ -6774,7 +6774,24 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Regicosmo: het nieuwe beeld met alles in beeld haalt zoom 0,98; de versie in de ROM 0,93. Hij blijft klein, omdat de manen aan de zijkanten de breedte vullen. Nieuwe prompt: de voeten (lichtbruine en donkergrijze steen onder de planeet) komen wel in beeld (Jordi: "Dan moeten de voeten wel gewoon in beeld"). In de ROM blijft de versie met de ronde bol uit de front.
 - Vel: `rug_af/gevecht/22dec/vel5.png`.
 
-### [v.0.0.1507] - Pitaling-lijn: Jungle Runner / Grass Pelt, stats Pitaling en Pitaleap
+### [v.0.0.1507] - Flytron-lijn: stats Flytron, egg group
+- Jordi: "Flytron stats prima, egg group Bug". In de ROM en de battle sim: Flytron 40/60/65/30/45/70 (310), EV Speed 1; egg group Bug voor beide.
+- Voorstel learnsets, TM's en egg moves in `POKEMON.md` → Flytron-lijn (open).
+
+### [v.0.0.1508] - Scrapstack-lijn helemaal compleet: stats, egg group en maten
+- Jordi: "Ja alle vier goed".
+- Scrapstack: stats 45/40/65/25/45/20 (HP/Atk/Def/SpA/SpD/Spe), EV 1 Defense, 0,6 m / 45 kg.
+- Wagogogon: stats 60/95/65/45/55/100, EV 2 Speed, 1,2 m / 150 kg.
+- Hexpress: 3,2 m / 520 kg.
+- Egg group Mineral voor de hele lijn; Pokédex-schaal overgenomen van soorten met dezelfde lengte (Brionne, Salazzle, Reshiram).
+- Geen `// VOORLOPIG` meer: de lijn is helemaal compleet. Game en battle sim bouwen.
+
+### [v.0.0.1509] - Derail en Full Steam getest van de vijandkant
+- `movegif.py` kreeg de optie `--vijand`: de wilde tegenstander gebruikt de move en alleen die animatie wordt opgenomen.
+- Derail (Hexpress en Wagogogon als vijand) en Full Steam (Hexpress als vijand): alles gaat de goede kant op (spookvuur, scherven en stoom van de vijand naar de speler, terugslag op de vijand), geen vastlopers, kleuren kloppen en worden na afloop hersteld.
+- GIF's: `docs/concept/moves/derail/r1/derail_vijand_*.gif`, `docs/concept/moves/full_steam/r1/full_steam_vijand_hexpress.gif`.
+
+### [v.0.0.1510] - Pitaling-lijn: Jungle Runner / Grass Pelt, stats Pitaling en Pitaleap
 - Jordi: "tangling hair slaat nergens op want ze hebben geen haren. Jungle Runner en Grass Pelt, en ja dat is goed".
 - Nieuwe ability **Jungle Runner** (`ABILITY_JUNGLE_RUNNER`): Speed ×1,5 op Grassy Terrain; ook in de AI (profiteert van Grassy Terrain); test `test/battle/grounded/fu_jungle_runner.c`.
 - In de ROM en de battle sim: hele lijn Jungle Runner / Grass Pelt; Pitaling 50/55/45/40/45/60 (EV Speed 1), Pitaleap 65/80/60/50/55/100 (EV Speed 2).

@@ -2131,12 +2131,13 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .speciesName = _("Pitaling"),
         .cryId = CRY_PITALING,
         .natDexNum = NATIONAL_DEX_PITALING,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Dragonfruit"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It loves leaving fruit juice behind\n"
+            "wherever it goes. Pokémon that like\n"
+            "fruit gather around it."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -2189,12 +2190,13 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .speciesName = _("Pitaleap"),
         .cryId = CRY_PITALEAP,
         .natDexNum = NATIONAL_DEX_PITALEAP,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Thicket"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Among the trees it is hard to catch.\n"
+            "Once it leaves the greenery, it\n"
+            "seems clumsy and out of place."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -2227,16 +2229,16 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_PITAREX] = // "Pitarex"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 85,
+        .baseAttack    = 120,
+        .baseDefense   = 95,
+        .baseSpeed     = 80,
+        .baseSpAttack  = 70,
+        .baseSpDefense = 80,
         .types = MON_TYPES(TYPE_GRASS, TYPE_DRAGON),
         .catchRate = 45,
         .expYield = 255,
-        .evYield_HP = 1, // VOORLOPIG
+        .evYield_Attack = 3,
         .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
@@ -2247,12 +2249,13 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .speciesName = _("Pitarex"),
         .cryId = CRY_PITAREX,
         .natDexNum = NATIONAL_DEX_PITAREX,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Guardian"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It strikes with both its head and\n"
+            "its tail. It spits sticky fruit juice\n"
+            "to stop faster foes in their tracks."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,

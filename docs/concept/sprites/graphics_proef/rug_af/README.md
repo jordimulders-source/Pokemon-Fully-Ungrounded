@@ -44,3 +44,4 @@ Eén map met alle goedgekeurde ruggen: `<stam>.png` (bestandsstam = front in NAM
 - **21 dec (8):** Ledinaut, Mamallpa nieuw (af). Regicosmo nieuw met de ronde bol uit de front (HAND). Stellet: staartpoging op het vel, niet in de ROM. Prompts Mainglass (zijden, glas in de schouders) en Orbiwatch (antennes naar de speler). Vel `gevecht/22dec/vel3.png`.
 - **21 dec (9):** Hitmonchan (regional), Mainglass, Orbiwatch nieuw (af; Orbiwatch uit SPIEGEL). Prompts Stellet (geen klauwen, één staart) en Regicosmo (groter). Vel `gevecht/22dec/vel4.png`. Open in de werkbank: Stellet, Regicosmo.
 - **21 dec (10):** Stellet nieuw met rechtgezette mond (HAND). Regicosmo: prompt met voeten in beeld. Vel `gevecht/22dec/vel5.png`. Open in de werkbank: Regicosmo.
+- **21 dec (11):** Regicosmo nieuw met voeten (zoom 1,17, uit HAND). Werkbank: alle 129 af. Alle ruggen af.

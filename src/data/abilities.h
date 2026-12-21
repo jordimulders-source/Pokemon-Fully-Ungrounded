@@ -93,6 +93,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 6,
     },
 
+    [ABILITY_JUNGLE_RUNNER] = // FU: Pitaling-lijn
+    {
+        .name = _("Jungle Runner"),
+        .description = COMPOUND_STRING("Grassy Terrain ups Speed."),
+        .aiRating = 4,
+    },
+
     [ABILITY_PLOWSHARE] = // FU: Harvestilt
     {
         .name = _("Plowshare"),

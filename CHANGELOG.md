@@ -6806,6 +6806,28 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe ability **Jungle Runner** (`ABILITY_JUNGLE_RUNNER`): Speed ×1,5 op Grassy Terrain; ook in de AI (profiteert van Grassy Terrain); test `test/battle/grounded/fu_jungle_runner.c`.
 - In de ROM en de battle sim: hele lijn Jungle Runner / Grass Pelt; Pitaling 50/55/45/40/45/60 (EV Speed 1), Pitaleap 65/80/60/50/55/100 (EV Speed 2).
 
-### [v.0.0.1513] - Sputnot-lijn: technische velden, voorstellen
+### [v.0.0.1513] - Flytron-lijn compleet: learnsets, TM's, egg moves
+- Jordi: "Learnsets, TM's en egg moves prima, zet alles erin". In de ROM en de battle sim: learnsets Flytron (17) en Buzzquito (23), TM's en egg moves (Fell Stinger, Screech, Metal Sound, Electroweb, Skitter Smack, Feint). Lijn helemaal compleet (geen `// VOORLOPIG`).
+
+### [v.0.0.1514] - Impyre-lijn: categorie, Pokédex, abilities, evolutie
+- Jordi: "Mischief, Archfiend, Pokédex B, Prankster/Flash Fire, Moxie/Defiant. Level 32 evolutie. gehoorzaamheid blijft alleen lore". "Field/Human Like. 75% mannelijk."
+- In de ROM en de battle sim: categorie Mischief / Archfiend, Pokédex B, Impyre Prankster / Flash Fire, Blasphlamous Moxie / Defiant, Impyre → Blasphlamous lv 32, Field/Human-Like, 25% vrouwelijk.
+- Voorstellen signature move Blasphlamous in `POKEMON.md` (open).
+
+### [v.0.0.1514] - Gnome-lijn: technische velden en voorstellen
+- Gnomini, Gnomad en Gnometrotter (Rock/Ice/Grass): catch rate 190/90/45, EXP 59/133/253, Medium Slow, 20 cycli, Pokédex-kleur roze, in de ROM en de battle sim.
+- Voorstellen voor evolutie, stats, abilities, geslacht en maten in `docs/concept/POKEMON.md` → Gnome-lijn; lore wacht op Jordi.
+
+### [v.0.0.1514] - Grand Finale: signature move Pyrowyrm
+- Jordi: "Grand Finale voor Pyrowyrm wel goede en ja eigen animatie".
+- Nieuwe move Grand Finale (Fairy, special, 150, 90%, 5 PP; daarna een beurt afkoelen zoals Hyper Beam) in de game en de battle sim; test in `test/battle/grounded/fu_grand_finale.c`.
+- Eigen animatie r1 (`data/battle_anim_scripts_fu_j.s`, `src/battle_anim_fu_j.c`, drie vuurwerksprites): nachthemel, drie vuurpijlen met barsten in goud/rood/roze, finale met drie grote barsten, flits, vonkenregen. GIF: `docs/concept/moves/grand_finale/r1/`.
+- Nog niet in een learnset (level open).
+
+### [v.0.0.1514] - Mate-lijn: categorie, stats Sipmate
+- Jordi: "Gourd en Paddler. Sipmate is al prima, 55 kg niet wat veel voor een houten kano, water en planten? Geen signature move".
+- In de ROM en de battle sim: categorie Gourd / Paddler; Sipmate 50/45/50/55/45/60 (305), EV Speed 1. Geen signature move. Gewicht Rowmate: nieuw voorstel 20,0 kg (open).
+
+### [v.0.0.1515] - Sputnot-lijn: technische velden, voorstellen
 - In de ROM en de battle sim: catch rate 45, EXP 60/147/300, groeisnelheid Slow, 40 cycli (zoals de andere pseudo's).
 - Voorstellen voor stats, abilities, evolutie, categorie en maten staan in `docs/concept/POKEMON.md` → Sputnot-lijn; lore wacht op Jordi.

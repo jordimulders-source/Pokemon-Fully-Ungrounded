@@ -6587,3 +6587,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - In de ROM en de battle sim: 50% vrouwelijk; Gumfish 1 Tackle · 1 Water Gun · 4 Defense Curl · 8 Aqua Jet · 12 Rollout · 16 Bubble Beam · 20 Amnesia · 24 Bounce · 28 Body Slam · 32 Aqua Tail · 36 Double-Edge · 40 Hydro Pump; Blobble 0 Yawn + dezelfde moves + 33 Stockpile/Spit Up/Swallow · 38 Slack Off · 42 Body Press · 46 Curse.
 - TM's: Toxic, Hidden Power, Rain Dance, Hail, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Scald, Ice Beam, Blizzard, Icy Wind, Weather Ball, Super Splash, Seltzer Surge, Cold Shoulder, Surf, Waterfall, Dive, Strength, Rock Smash; Blobble ook Hyper Beam, Earthquake, Heavy Slam, Sludge Bomb. Egg moves: Soak, Haze, Mud Sport, Tickle, Mist, Belly Drum.
 - Lijn compleet (geen `// VOORLOPIG`).
+
+### [v.0.0.1468] - Pitaling-lijn: lore en technische velden
+- Lore van Pitaling, Pitaleap en Pitarex (Jordi, letterlijk) in `docs/concept/POKEMON.md` → Pitaling-lijn.
+- In de ROM en de battle sim: catch rate 235/120/45, EXP 42/102/255, Medium Slow, 20 cycli (naar Bounsweet/Steenee/Tsareena).
+- Voorstellen voor categorie, Pokédex, abilities, stats, evolutie, egg groups, geslacht en maten liggen bij Jordi.

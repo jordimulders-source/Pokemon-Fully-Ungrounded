@@ -350,7 +350,9 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Cryomet: 0 Icicle Spear (afgevuurde ijsplaten) · 1 Ice Spinner, Rapid Spin, Orbit, Shooting Star (de komeet draait en vliegt) + alle moves van Clionice · 47 Gravity Assist · 50 Icicle Crash · 53 Cosmic Power · 56 Barycenter · 59 Body Press · 62 Moonfall · 66 Mountain Gale.
   - TM's: Toxic, Hail, Hidden Power, Rain Dance, Ice Beam, Blizzard, Light Screen, Protect, Return, Double Team, Reflect, Facade, Secret Power, Rest, Substitute, Icy Wind, Weather Ball, Cold Shoulder; alleen Cryomet ook Hyper Beam, Iron Head, Heavy Slam, Trick Room. Egg moves: Curse, Stockpile, Spit Up, Swallow, Amnesia, Endure.
 - **Technische velden (Claude, 21 dec, naar Swinub-lijn):** catch rate 225/75/50, EXP 50/158/265, Slow, 20 cycli; EV Globsnail Def 1, Clionice Def 1 + SpD 1, Cryomet SpD 3. In de ROM.
-- **Open:** egg groups, lengte/gewicht (voorstellen in de chat van 21 dec).
+- **Voorstel maten/egg groups (Claude, 21 dec):** egg groups A Amorphous, B Amorphous/Water 1; Globsnail 0,4 m / 12,0 kg, Clionice 0,9 m / 30,0 kg, Cryomet 2,2 m / 250,0 kg.
+- **Reactie (Jordi, 21 dec, letterlijk):** "Cryomet veel zwaarder. Ik mis Rollout in de learnset, acid armor, cryomet mag nog flame charge, flare blitz, earthquake. Wat doet mountain gale ook alweer?" In de ROM: Rollout op lv 10 bij alle drie; Cryomet Flame Charge op lv 1 (geen TM) en de TM's Flare Blitz en Earthquake. Acid Armor zat er al in (lv 16).
+- **Open:** gewicht Cryomet ("veel zwaarder", getal open), egg groups, maten Globsnail/Clionice.
 
 ### Pupoodle-lijn (poedelmot; Bug/Normal → Bug/Fairy → Bug/Fairy)
 - **Al besloten (5–13 nov, zie "Venezolaanse poedelmot" hierboven):** Pupoodle (larve met poedelkenmerken, Bug/Normal) → Purrpillar (poesrups, Bug/Fairy) → Lanymph (poedelmot, Bug/Fairy).

@@ -6587,3 +6587,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - In de ROM en de battle sim: 50% vrouwelijk; Gumfish 1 Tackle · 1 Water Gun · 4 Defense Curl · 8 Aqua Jet · 12 Rollout · 16 Bubble Beam · 20 Amnesia · 24 Bounce · 28 Body Slam · 32 Aqua Tail · 36 Double-Edge · 40 Hydro Pump; Blobble 0 Yawn + dezelfde moves + 33 Stockpile/Spit Up/Swallow · 38 Slack Off · 42 Body Press · 46 Curse.
 - TM's: Toxic, Hidden Power, Rain Dance, Hail, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Scald, Ice Beam, Blizzard, Icy Wind, Weather Ball, Super Splash, Seltzer Surge, Cold Shoulder, Surf, Waterfall, Dive, Strength, Rock Smash; Blobble ook Hyper Beam, Earthquake, Heavy Slam, Sludge Bomb. Egg moves: Soak, Haze, Mud Sport, Tickle, Mist, Belly Drum.
 - Lijn compleet (geen `// VOORLOPIG`).
+
+### [v.0.0.1468] - Globsnail-lijn: Rollout, Cryomet Flame Charge/Flare Blitz/Earthquake
+- Jordi: "Ik mis Rollout in de learnset, acid armor, cryomet mag nog flame charge, flare blitz, earthquake".
+- Rollout op lv 10 bij Globsnail, Clionice en Cryomet; Cryomet leert Flame Charge op lv 1 (is geen TM) en kan TM Flare Blitz en Earthquake leren. Acid Armor zat er al in (lv 16).

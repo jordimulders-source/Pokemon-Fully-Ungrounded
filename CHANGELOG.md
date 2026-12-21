@@ -6402,6 +6402,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Pokedex A, Soul Gazer. Shadow Tag goed maar misschien een nieuwe unieke ability". Bootoo heet nu in de ROM categorie Soul Gazer, met Pokédex A (het gerucht van tien jaar ongeluk).
 - Voorstellen voor een nieuwe unieke ability (Ill Omen, Soul Stare, Infinity Maw) in `POKEMON.md` → Bootoo; abilities nog open.
 
-### [v.0.0.1421] - Chiselcub-lijn: stats Chiselcub, evolutie, geslacht
+### [v.0.0.1421] - Tillegs-lijn: stats
+- Jordi: "Stats prima, tidy up ook". Tillegs 60/60/55/30/45/25, Harvestilt 105/120/100/40/85/40 (HP/Atk/Def/SpA/SpD/Spe), EV Harvestilt Atk 2. In de ROM en de battle sim. Learnset ronde 2 (met Rock Tomb i.p.v. Leech Life/Rapid Spin) in `POKEMON.md`; extra Bug-moves voorgesteld.
+
+### [v.0.0.1422] - Chiselcub-lijn: stats Chiselcub, evolutie, geslacht
 - Jordi: "Chiselcub stats goed, evolutie lv 30, 50% vrouwelijk". Chiselcub 50/60/60/30/40/50 (HP/Atk/Def/SpA/SpD/Spe, 290), EV Defense 1, evolueert op lv 30 in Mosaguar; beide 50% vrouwelijk.
 - Open: learnset, TM's, egg moves, lengte/gewicht, egg group (`POKEMON.md` → Chiselcub-lijn).

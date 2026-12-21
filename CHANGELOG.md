@@ -6348,3 +6348,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1406] - Zapacha: special
 - Jordi: "Special goed punt". Besluit en nieuw statvoorstel (60/50/50/115/100/65) in `POKEMON.md`; stats nog niet in de ROM.
+
+### [v.0.0.1407] - Zapacha: rol in-and-out
+- Jordi: "Terreinen zetten en weg met volt switch zie ik wel zitten", "Echt een in and out pokemon". In `POKEMON.md`.

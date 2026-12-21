@@ -202,6 +202,7 @@ static bool32 DoesAbilityBenefitFromTerrain(enum Ability ability, enum BattleTer
     case ABILITY_SURGE_SURFER:
         return terrain == B_TERRAIN_ELECTRIC;
     case ABILITY_GRASS_PELT:
+    case ABILITY_JUNGLE_RUNNER: // FU
         return terrain == B_TERRAIN_GRASSY;
     // no abilities inherently benefit from Misty or Psychic Terrains
     // return terrain == B_TERRAIN_MISTY;

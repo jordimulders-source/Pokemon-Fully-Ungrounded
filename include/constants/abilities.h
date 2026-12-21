@@ -353,6 +353,7 @@ enum __attribute__((packed)) Ability
     ABILITY_PLOWSHARE = 329, // FU: Harvestilt, Defog bij binnenkomst (Grassy Terrain blijft)
     ABILITY_ILL_OMEN = 330, // FU: Bootoo, moves van tegenstanders krijgen geen bijeffecten
     ABILITY_PERPETUAL_MOTION = 331, // FU: Cryomet, niets houdt hem tegen (Speed, paralyse-vertraging, flinch, vastzetten, hazards)
+    ABILITY_JUNGLE_RUNNER = 332, // FU: Pitaling-lijn, Speed x1,5 op Grassy Terrain
     ABILITIES_COUNT_GEN9,
     ABILITIES_COUNT = ABILITIES_COUNT_GEN9,
 };

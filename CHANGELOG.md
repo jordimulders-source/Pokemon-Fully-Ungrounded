@@ -6828,7 +6828,14 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Gourd en Paddler. Sipmate is al prima, 55 kg niet wat veel voor een houten kano, water en planten? Geen signature move".
 - In de ROM en de battle sim: categorie Gourd / Paddler; Sipmate 50/45/50/55/45/60 (305), EV Speed 1. Geen signature move. Gewicht Rowmate: nieuw voorstel 20,0 kg (open).
 
-### [v.0.0.1515] - Capybarrel-lijn: technische velden en voorstellen
+### [v.0.0.1515] - Sputnot-lijn: technische velden, voorstellen
+- In de ROM en de battle sim: catch rate 45, EXP 60/147/300, groeisnelheid Slow, 40 cycli (zoals de andere pseudo's).
+- Voorstellen voor stats, abilities, evolutie, categorie en maten staan in `docs/concept/POKEMON.md` → Sputnot-lijn; lore wacht op Jordi.
+
+### [v.0.0.1516] - Pitaling-lijn: evolutie lv 32 en 48
+- Jordi: "level 32 en 48". In de ROM en de battle sim: Pitaling → Pitaleap lv 32, Pitaleap → Pitarex lv 48.
+
+### [v.0.0.1517] - Capybarrel-lijn: technische velden en voorstellen
 - In de ROM en de battle sim: Capybarrel en Capykart catch rate 255/90, EXP 55/161, Medium Fast, 20 cycli (naar Skwovet/Greedent).
 - Eerdere besluiten en voorstellen (categorie, abilities, stats, evolutie, egg group, geslacht, maten) in `POKEMON.md` → Capybarrel-lijn; keuze open.
 - Hersteld na een merge van andere sessies: Flytron, Buzzquito, Impyre, Blasphlamous, Sipmate en Rowmate stonden dubbel in `fu_data.json`, waardoor de learnsets, TM's en egg moves van de Flytron-lijn weer uit de ROM waren gevallen. Ze zitten er weer in; `fu_soorten.py` stopt nu bij dubbele soorten.

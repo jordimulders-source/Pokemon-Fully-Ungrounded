@@ -6483,13 +6483,18 @@ static const u16 sPicapauEggMoveLearnset[] = {
 static const u16 sPicaraioEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sPupoodleEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sPupoodleEggMoveLearnset[] = {
+    MOVE_COVET,
+    MOVE_TICKLE,
+    MOVE_HOWL,
+    MOVE_RAGE_POWDER,
+    MOVE_STICKY_WEB,
     MOVE_UNAVAILABLE,
 };
-static const u16 sPurrpillarEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sPurrpillarEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sLanymphEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sLanymphEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sBootooEggMoveLearnset[] = {

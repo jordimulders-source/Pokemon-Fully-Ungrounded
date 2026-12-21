@@ -7085,6 +7085,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1559] - Calamity: animatie r2 (korter)
 - Jordi: "ja is iets aan de lange kant". Calamity-animatie van 5,8 naar 2,9 s: drie vuurballen in plaats van rondcirkelende dwaallichten, twee golven paarse helvlammen, snellere fades en flitsen. GIF in `docs/concept/moves/calamity/r2/`.
 
+### [v.0.0.1560] - Eigen soorten krijgen precies hun goedgekeurde TM-lijst
+- Jordi: "harvestilt moet pollen haze behouden, voor de rest allemaal akkoord".
+- Automatisch toegevoegde TM's weg: Disco Inferno (13 soorten), Updraft (8), Lager Lagoon en Vintage Spill (Gumfish, Blobble, Sipmate, Rowmate), Dim Mak (Palpaca, Llamauler, Cholucha), Rolling Thunder (Hornlet, Impalar, Kudoro), Pollen Haze (Tillegs, Pupoodle, Flytron).
+- Gebleven en in de lijst gezet: Pollen Haze (Harvestilt, Gnometrotter Grass), Rolling Thunder (Cholucha), Cold Shoulder (Gnometrotter Ice). Return blijft via de algemene lijst.
+- `make_teachables.py`: soorten met een `tm`-lijst in `fu_data.json` slaan de automatische regels voortaan over. In de game en de battle sim.
+
 ### [v.0.0.1560] - Grainglass-lijn compleet + signature move Time Stop
 - Jordi: "mainglass traag, A ok als abilities, time stop ok, bouw een animatie, 25 en 45 ok".
 - Nieuwe move Time Stop (Psychic, special, 40, 100%, 10 PP, prioriteit +3; alleen de eerste beurt, het doelwit verliest zijn beurt) in de game en de battle sim; test in `test/battle/grounded/fu_time_stop.c`.
@@ -7098,6 +7104,14 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Animatie Sauna Session r1: stapel stenen valt neer en gaat gloeien, houten lepel giet water op, stoom vult het hele veld, iedereen kleurt warm; battlers blijven op hun plek (`src/battle_anim_fu_sauna_session.c`, GIF's in `docs/concept/moves/sauna_session/r1/`).
 - Sloshie-lijn: Snowman / Sauna / Sauna Yeti, Pokédex-teksten, tweede ability Thick Fat voor de hele lijn. Learnset, TM's en egg moves volgen.
 
-### [v.0.0.1562] - Krickestro: technische velden en voorstellen
+### [v.0.0.1562] - Hiking Trail: eigen animatie met een pad en een landschap per vorm (r3)
+- Jordi: "de animaties vind ik niet goed, passen niet echt bij hiking trail, moetn eigenlijk een soort pad vormen en de achtergrond moet veranderen".
+- De achtergrond verandert in een canyon (Rock), ijsgrot (Ice) of groene heuvels (Grass); een pad (stapstenen, ijsschotsen, zandgrond met gras) groeit naar het doelwit, schoenafdrukken lopen eroverheen, klap met brokken of bladeren.
+- `data/battle_anim_scripts_fu_k.s`, `src/battle_anim_fu_k.c`, padstukken uit `tools/grounded/maptools/fu_trail_art.py`; GIF's in `docs/concept/moves/hiking_trail/r3/`.
+
+### [v.0.0.1563] - Pitaling-lijn: learnset-voorstel ronde 2
+- Jordi: "leap en rex iets meer moves". Voorstel ronde 2 voor Pitaleap en Pitarex in `POKEMON.md` → Pitaling-lijn (open).
+
+### [v.0.0.1564] - Krickestro: technische velden en voorstellen
 - Groeisnelheid, egg group, geslacht en broedtijd gelijk aan Kricketot/Kricketune; catch rate 45, EXP 225, lichaamskleur rood. In de ROM en de battle sim.
 - Voorstellen voor categorie, abilities, stats, evolutie, maten en signature move in `POKEMON.md` → Krickestro (open).

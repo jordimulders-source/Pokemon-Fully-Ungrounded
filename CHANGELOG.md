@@ -6925,3 +6925,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1528] - Grainglass-lijn: technische velden, lore en voorstellen
 - Grainglass, Brainglass, Mainglass: catch rate 200/100/50, EXP 58/130/245, Medium Slow, 20 cycli (naar Solosis/Duosion/Reuniclus). In de ROM en de battle sim.
 - Lore van Grainglass, Brainglass en Mainglass (Jordi, letterlijk) en voorstellen ronde 2 (categorie, Pokédex, abilities, stats, evolutie, egg groups, geslacht, maten, signature move) in `POKEMON.md` → Grainglass-lijn; keuzes wachten op Jordi.
+
+### [v.0.0.1529] - Gnome-lijn: lore, stats, abilities Gnometrotter, alleen mannelijk
+- Jordi: "Eens met evolutie methode A", "Eens met de A stats. Eens met omgeving meenemen, dan brengt gras pollen. We doen alleen mannelijk". Lore letterlijk in `docs/concept/POKEMON.md` → Gnome-lijn.
+- In de ROM en de battle sim (HP/Atk/Def/SpA/SpD/Spe): Gnomini 50/50/50/30/50/40, Gnomad 75/75/70/40/65/60, Gnometrotter Rock 90/110/125/50/80/50, Ice 90/125/85/50/75/80, Grass 100/95/95/60/95/60; Sand Stream / Snow Warning / Pollen Season met Own Tempo in slot 2; Gnomini → Gnomad lv 20.
+- Gnomad → Gnometrotter (2000 stappen, vorm naar plek) wacht op de gebieden. Voorstellen categorie, Pokédex, learnsets, TM's en egg moves staan klaar.

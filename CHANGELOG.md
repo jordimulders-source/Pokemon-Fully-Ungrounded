@@ -6444,3 +6444,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1433] - Hummlet-lijn compleet
 - Jordi over de learnset: "Lijkt goed zo te zien". Learnsets Hummlet en Soulibri (ronde 1), TM-compat en egg moves (Heal Bell, Sweet Kiss, Haze, Mirror Move, Uproar, Quick Attack) in de ROM en de battle sim. Geen `// VOORLOPIG` meer; lijsten in `POKEMON.md` → Hummlet-lijn.
+
+### [v.0.0.1434] - Pupoodle-lijn: lore en voorstellen
+- Lore van Pupoodle, Purrpillar en Lanymph (Jordi, letterlijk) in `POKEMON.md` → Pupoodle-lijn. Technische velden in de ROM en de battle sim (catch rate 255/120/45, EXP 39/72/178, Medium Fast, 15 cycli, naar de Caterpie-lijn). Voorstellen voor categorie, Pokédex, abilities, stats, evoluties, egg group en maten wachten op Jordi.

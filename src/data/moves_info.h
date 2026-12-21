@@ -26462,7 +26462,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .category = DAMAGE_CATEGORY_PHYSICAL,
         .argument = { .recoilPercentage = 33 },
         .makesContact = TRUE,
-        .battleAnimScript = gBattleAnimMove_HeadCharge, // FU: voorlopig
+        .battleAnimScript = gBattleAnimMove_Derail, // FU: data/battle_anim_scripts_fu_i.s
     },
 
     [MOVE_FULL_STEAM] = // FU: Hexpress (Jordi, 21 dec)
@@ -26480,6 +26480,6 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
         .makesContact = TRUE,
-        .battleAnimScript = gBattleAnimMove_SteelRoller, // FU: voorlopig
+        .battleAnimScript = gBattleAnimMove_FullSteam, // FU: data/battle_anim_scripts_fu_i.s
     },
 };

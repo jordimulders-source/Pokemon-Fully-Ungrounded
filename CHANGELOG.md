@@ -6525,5 +6525,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Egg moves: Destiny Bond, Pain Split, Feather Dance, Haze, Imprison.
 - Bootoo is compleet (geen `// VOORLOPIG`). `make` en `make battlesim` bouwen.
 
-### [v.0.0.1454] - Clionice: categorie Broken Globe
+### [v.0.0.1454] - Pupoodle-lijn: stats, egg group, maten, catch rate
+- Jordi: "Stats goed, Bug/Field, maten goed, catch rate 25". In de ROM en de battle sim: Pupoodle 50/45/45/30/40/40 (EV HP 1), Purrpillar 70/40/80/50/80/35 (EV Defense 2), Bug/Field, 50% vrouwelijk, 0,4 m / 3,0 kg, 0,6 m / 5,0 kg, 1,1 m / 12,0 kg, catch rate Lanymph 25.
+- Voorstel learnset, TM's en egg moves in `POKEMON.md` → Pupoodle-lijn.
+
+### [v.0.0.1455] - Clionice: categorie Broken Globe
 - Jordi: "Broken Globe". In de ROM en de battle sim. Ability Cryomet: richting perpetual motion ("niks hem tegenhoudt"), voorstellen open.

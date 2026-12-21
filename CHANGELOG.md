@@ -7129,7 +7129,24 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1567] - Hiking Trail goedgekeurd
 - Jordi: "Hiking Trail is goed" (90 power, bijeffecten per vorm, animatie r3). Gnome-lijn: alleen de evolutie Gnomad → Gnometrotter wacht nog op de gebieden.
 
-### [v.0.0.1568] - Sunova: stats, abilities, evolutie en Pokédex
+### [v.0.0.1568] - Glitch City: extra melding
+- Jordi: "nee houd glitch city wel, dat is grappig, maar doe er nog een melding bij". De kapotte achtergrond blijft staan zolang de move duurt; bij het aanzetten komt er na "Type matchups were turned upside down!" een tweede melding: "The battlefield is stuck in Glitch City!".
+
+### [v.0.0.1569] - Dundragoon: Dragon Rush-evolutie, technische velden en voorstellen
+- In de ROM en de battle sim: catch rate 45, EXP 182, Medium Fast, Field, 50% vrouwelijk (naar Dudunsparce en Dunsparce), Pokédex-kleur geel in plaats van roze.
+- Jordi: "hij evolueert zodra die een dragon move leert" en "Dragon Rush op lv 35". Dunsparce leert Dragon Rush op lv 35 en evolueert dan in Dundragoon.
+- Voorstellen voor categorie, abilities, stats en maten in `POKEMON.md` → Dundragoon (open).
+
+### [v.0.0.1570] - Pitaling-lijn helemaal compleet: learnsets, TM's, egg moves
+- Jordi: "Ja, zet learnset, TM's en egg moves erin".
+- Pitaling: 1 Tackle · 1 Leafage · 4 Sweet Scent · 8 Fake Tears · 12 Razor Leaf · 16 Leech Seed · 20 Grassy Terrain · 24 Breaking Swipe · 28 Syrup Bomb · 32 Seed Bomb · 36 Teeter Dance · 40 Grav Apple · 44 Power Whip.
+- Pitaleap: 0 Grassy Glide · Pitaling t/m 32 · 33 Bite · 35 Agility · 36 Double Hit · 38 Dragon Claw · 40 Trop Kick · 41 Leaf Blade · 43 Scale Shot · 44 Sucker Punch · 46 Crunch · 47 Power Whip · 50 Dragon Dance.
+- Pitarex: 0 Dragon Tail · alles van Pitaleap · 48 Wide Guard · 50 Zen Headbutt · 52 Strength Sap · 53 Iron Tail · 55 Slam · 56 Dragon Hammer · 58 Wood Hammer · 59 Outrage · 62 Head Smash · 65 Spiky Shield.
+- TM's: Toxic, Bullet Seed, Hidden Power, Sunny Day, Protect, Giga Drain, Solar Beam, Return, Dig, Brick Break, Double Team, Facade, Secret Power, Rest, Substitute, Energy Ball, Swords Dance, Dragon Claw, Dragon Pulse, Wood Hammer, Knock Off, Rock Tomb, Taunt, Fake Out, Cut, Strength, Rock Smash; vanaf Pitaleap U-turn, Dragon Dance, Dragon Rush, Iron Head; Pitarex ook Hyper Beam, Earthquake, Stone Edge, High Horsepower, Heavy Slam.
+- Egg moves (alle drie): Covet, Ingrain, Synthesis, Spiky Shield, Needle Arm, Strength Sap.
+- Lijn helemaal compleet (geen `// VOORLOPIG`). Game en battle sim bouwen.
+
+### [v.0.0.1571] - Sunova: stats, abilities, evolutie en Pokédex
 - Jordi: "akkoord, BST naar 540 en een cosmic attacking move die profiteert van mega sol".
 - In de ROM en de battle sim: Sunstar, Pokédex-tekst, Mega Sol / Heliotropism, stats 95/75/75/140/105/50 (540), 1,5 m / 12,0 kg, EXP 270, EV Sp. Atk 3; Sunflora evolueert bij een level-up terwijl hij Solar Beam kent.
 - Voorstellen voor de Cosmic-aanval (Solar Storm, Zenith, Daybreak), learnset en TM's in `POKEMON.md` → Sunova (open).

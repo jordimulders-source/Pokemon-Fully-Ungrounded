@@ -1830,17 +1830,18 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_LIMBER, ABILITY_UNAWARE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_RED,
         .speciesName = _("Gumfish"),
         .cryId = CRY_GUMFISH,
         .natDexNum = NATIONAL_DEX_GUMFISH,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Gummy"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Its body is so flexible that a single\n"
+            "bounce can send it flying dozens of\n"
+            "meters. It easily absorbs blows."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -1873,32 +1874,33 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_BLOBBLE] = // "Blobble"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 120,
+        .baseAttack    = 70,
+        .baseDefense   = 100,
+        .baseSpeed     = 30,
+        .baseSpAttack  = 60,
+        .baseSpDefense = 100,
         .types = MON_TYPES(TYPE_WATER),
         .catchRate = 75,
         .expYield = 164,
-        .evYield_HP = 1, // VOORLOPIG
+        .evYield_HP = 2,
         .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_OBLIVIOUS, ABILITY_UNAWARE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Blobble"),
         .cryId = CRY_BLOBBLE,
         .natDexNum = NATIONAL_DEX_BLOBBLE,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Grumpy"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It is always grumpy, and nothing ever\n"
+            "cheers it up. Its droppings are all\n"
+            "kinds of dessert delicacies."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,

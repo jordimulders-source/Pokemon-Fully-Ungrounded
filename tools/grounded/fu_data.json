@@ -341,6 +341,6 @@
     "description": ["The older it gets, the thinner yet", "stronger the ice plates it fires. It", "could survive a collision with the sun."],
     "gender": "PERCENT_FEMALE(50)"
   },
-  "GUMFISH": {"catchRate": 190, "expYield": 58, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20},
-  "BLOBBLE": {"catchRate": 75, "expYield": 164, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20}
+  "GUMFISH": {"catchRate": 190, "expYield": 58, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20, "category": "Gummy", "description": ["Its body is so flexible that a single", "bounce can send it flying dozens of", "meters. It easily absorbs blows."], "abilities": ["ABILITY_LIMBER", "ABILITY_UNAWARE", "ABILITY_NONE"]},
+  "BLOBBLE": {"catchRate": 75, "expYield": 164, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20, "category": "Grumpy", "description": ["It is always grumpy, and nothing ever", "cheers it up. Its droppings are all", "kinds of dessert delicacies."], "abilities": ["ABILITY_OBLIVIOUS", "ABILITY_UNAWARE", "ABILITY_NONE"], "stats": [120, 70, 100, 30, 60, 100], "evYield": {"HP": 2}}
 }

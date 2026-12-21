@@ -6524,3 +6524,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - TM's (37): Defog, Calm Mind, Toxic, Hidden Power, Sunny Day, Taunt, Hyper Beam, Light Screen, Protect, Rain Dance, U-turn, Return, Psychic, Shadow Ball, Double Team, Reflect, Brave Bird, Nasty Plot, Facade, Secret Power, Rest, Trick Room, Dark Pulse, Shadow Siphon, Weather Ball, Snarl, Roost, Thunder Wave, Will-O-Wisp, Tailwind, Hex, Substitute, Baton Pass, Knock Off, Jump Scare, Updraft; HM Flash.
 - Egg moves: Destiny Bond, Pain Split, Feather Dance, Haze, Imprison.
 - Bootoo is compleet (geen `// VOORLOPIG`). `make` en `make battlesim` bouwen.
+
+
+### [v.0.0.1454] - Gumfish-lijn: categorie, Pokédex, abilities, stats Blobble
+- Jordi: "Gummy en Grumpy" · "B en B" · "Allebei Unaware en Blobble Oblivious, Gumfish Limber. Stats A."
+- In de ROM en de battle sim: categorie Gummy / Grumpy, Pokédex B voor beide, Gumfish Limber / Unaware, Blobble Oblivious / Unaware, Blobble 120/70/100/60/100/30 (EV HP 2).

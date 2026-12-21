@@ -6861,10 +6861,30 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
   - Totaal 137 ruggen: 135 in `rug_af/` plus Grimer en Muk.
 - Vastgelegd zodat dit niet meer gemist wordt: `OVERDRACHT.md` (werkwijze + controle), les in `docs/lessen/GRAPHICS.md`, Stand van zaken in CLAUDE.md.
 
-### [v.0.0.1520] - fu_soorten.py: controle op dubbele soorten
-- De conflictmarkeringen in `fu_data.json` kwamen van een merge van de Glyptot-sessie (fout van Claude); andere sessies hebben `main` hersteld (v0.0.1517). `fu_soorten.py` stopt voortaan met een melding bij dubbele sleutels.
+### [v.0.0.1520] - Hornlet-lijn: technische velden en voorstellen
+- Technische velden Hornlet, Impalar en Kudoro (naar de Tinkatink-lijn): catch rate 190/90/45, EXP 59/133/253, Medium Slow, 20 cycli. In de ROM en de battle sim.
+- Voorstellen categorie, abilities, stats, evolutie, egg group, maten en signature-idee in `POKEMON.md` → Hornlet-lijn (open; lore volgt van Jordi).
 
-### [v.0.0.1521] - Glyptot-lijn: nieuwe ability Carapace, lore, evolutie lv 35
+### [v.0.0.1521] - Grand Finale: animatie goedgekeurd, lv 64
+- Jordi: "helemaal goed, lvl 64 idd". Animatie r1 goedgekeurd; Pyrowyrm leert Grand Finale op lv 64 (in het learnset-voorstel; de learnset zelf staat nog niet in de ROM).
+
+### [v.0.0.1522] - Capybarrel-lijn: technische velden en voorstellen
+- In de ROM en de battle sim: Capybarrel en Capykart catch rate 255/90, EXP 55/161, Medium Fast, 20 cycli (naar Skwovet/Greedent).
+- Eerdere besluiten en voorstellen (categorie, abilities, stats, evolutie, egg group, geslacht, maten) in `POKEMON.md` → Capybarrel-lijn; keuze open.
+- `fu_soorten.py` stopt nu als een soort dubbel in `fu_data.json` staat met verschillende waarden (na een merge won stil de laatste).
+
+### [v.0.0.1523] - Missingraph.-lijn: technische velden en voorstellen
+- Missingraph., Errorlog en Malhydra: catch rate 190/60/30, EXP 65/163/268, Medium Fast, 20 cycli (naar Magnemite/Magneton/Magnezone); Missingraph. grijs in plaats van bruin in de Pokédex. In de ROM en de battle sim.
+- Voorstellen categorie, Pokédex, abilities, stats, evolutie, egg group en maten in `POKEMON.md` → Missingraph.-lijn (open).
+
+### [v.0.0.1516] - Guaraneye-lijn: technische velden en voorstellen
+- Guaraneye en Guarangle: catch rate 120/60, EXP 62/166, Medium Fast (naar Phantump/Trevenant), in de ROM en de battle sim.
+- Voorstellen categorie, abilities (met een nieuwe: Caffeine Kick), stats, evolutie, egg groups, geslacht en maten in `POKEMON.md` → Guaraneye-lijn; wachten op Jordi, net als de lore.
+
+### [v.0.0.1520] - fu_data.json: merge-fout Glyptot-sessie
+- De conflictmarkeringen in `fu_data.json` kwamen van een merge van de Glyptot-sessie (fout van Claude); andere sessies hebben `main` hersteld (v0.0.1517).
+
+### [v.0.0.1524] - Glyptot-lijn: nieuwe ability Carapace, lore, evolutie lv 35
 - Jordi: "Carapace want Brace zou echt te sterk worden" · "Level 35 evolutie, verder prima" · "Glyptitan mag een van de hoogste defense stats in de game hebben, meer de A build".
 - Nieuwe ability **Carapace** (`ABILITY_CARAPACE`): halve schade van Fighting en Ground (Mold Breaker gaat erdoorheen); test `test/battle/grounded/fu_carapace.c`. Beide fases.
 - In de ROM en de battle sim: evolutie lv 35; Glyptot 65/60/105/30/70/25 (355), EV Defense 1; maten 0,7 m / 60 kg en 1,8 m / 900 kg.

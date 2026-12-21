@@ -24041,6 +24041,7 @@ static const struct LevelUpMove sMosaguarLevelUpLearnset[] = {
     LEVEL_UP_MOVE(40, MOVE_STEALTH_ROCK),
     LEVEL_UP_MOVE(42, MOVE_HEAD_SMASH),
     LEVEL_UP_MOVE(44, MOVE_AGILITY),
+    LEVEL_UP_MOVE(47, MOVE_PSYCHIC_FANGS),
     LEVEL_UP_END
 };
 static const struct LevelUpMove sGumfishLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)

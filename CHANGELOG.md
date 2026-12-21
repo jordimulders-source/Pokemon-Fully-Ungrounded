@@ -6474,5 +6474,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1438] - Bootoo: Ill Omen zonder critical hits
 - Jordi, op de vraag of Ill Omen ook critical hits moet tegenhouden: "Dat wordt teveek denk ik". Ill Omen blijft alleen bijeffecten blokkeren (geen codewijziging).
 
-### [v.0.0.1439] - Pupoodle-lijn: lore en voorstellen
+### [v.0.0.1439] - Bootoo: voorstellen stats
+- Drie statvoorstellen (special trapper, stilstaande muur, gemengd) in `POKEMON.md` → Bootoo.
+
+### [v.0.0.1440] - Mosaguar: Psychic Fangs
+- Jordi: "Psychic fangs ook". Mosaguar leert Psychic Fangs op lv 47.
+
+### [v.0.0.1441] - Pupoodle-lijn: lore en voorstellen
 - Lore van Pupoodle, Purrpillar en Lanymph (Jordi, letterlijk) in `POKEMON.md` → Pupoodle-lijn. Technische velden in de ROM en de battle sim (catch rate 255/120/45, EXP 39/72/178, Medium Fast, 15 cycli, naar de Caterpie-lijn). Voorstellen voor categorie, Pokédex, abilities, stats, evoluties, egg group en maten wachten op Jordi.

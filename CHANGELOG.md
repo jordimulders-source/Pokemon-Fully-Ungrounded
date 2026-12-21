@@ -6588,6 +6588,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - TM's: Toxic, Hidden Power, Rain Dance, Hail, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Scald, Ice Beam, Blizzard, Icy Wind, Weather Ball, Super Splash, Seltzer Surge, Cold Shoulder, Surf, Waterfall, Dive, Strength, Rock Smash; Blobble ook Hyper Beam, Earthquake, Heavy Slam, Sludge Bomb. Egg moves: Soak, Haze, Mud Sport, Tickle, Mist, Belly Drum.
 - Lijn compleet (geen `// VOORLOPIG`).
 
-### [v.0.0.1468] - Globsnail-lijn: Rollout, Cryomet Flame Charge/Flare Blitz/Earthquake
+### [v.0.0.1468] - Pitaling-lijn: lore en technische velden
+- Lore van Pitaling, Pitaleap en Pitarex (Jordi, letterlijk) in `docs/concept/POKEMON.md` → Pitaling-lijn.
+- In de ROM en de battle sim: catch rate 235/120/45, EXP 42/102/255, Medium Slow, 20 cycli (naar Bounsweet/Steenee/Tsareena).
+- Voorstellen voor categorie, Pokédex, abilities, stats, evolutie, egg groups, geslacht en maten liggen bij Jordi.
+
+### [v.0.0.1469] - Globsnail-lijn: Rollout, Cryomet Flame Charge/Flare Blitz/Earthquake
 - Jordi: "Ik mis Rollout in de learnset, acid armor, cryomet mag nog flame charge, flare blitz, earthquake".
 - Rollout op lv 10 bij Globsnail, Clionice en Cryomet; Cryomet leert Flame Charge op lv 1 (is geen TM) en kan TM Flare Blitz en Earthquake leren. Acid Armor zat er al in (lv 16).

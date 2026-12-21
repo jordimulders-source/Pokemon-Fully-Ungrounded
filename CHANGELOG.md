@@ -6409,6 +6409,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Hummingbird en messenger", "Pokedex beide A", "Evo 26 in de nacht", Soul-Heart voor Soulibri (niet te sterk), geen Punk Rock, geen Speed Boost, Soulibri hogere BST en special sweeper.
 - In de ROM: Hummlet (Hummingbird, stats 40/30/35/60/45/85) evolueert op lv 26 's nachts in Soulibri (Messenger); Pokédex A; 50% vrouwelijk; 0,2 m / 0,5 kg en 0,6 m / 2,0 kg; catch rate 190/45, EXP 55/172, EV Speed 1 / Sp. Atk 2, Medium Fast, Flying, 15 cycli.
 - Open: abilities, Soulibri-stats, learnset, TM's, egg moves.
-### [v.0.0.1423] - Picapau-lijn: lore en technische velden
+
+### [v.0.0.1423] - Chiselcub-lijn: stats Chiselcub, evolutie, geslacht
+- Jordi: "Chiselcub stats goed, evolutie lv 30, 50% vrouwelijk". Chiselcub 50/60/60/30/40/50 (HP/Atk/Def/SpA/SpD/Spe, 290), EV Defense 1, evolueert op lv 30 in Mosaguar; beide 50% vrouwelijk.
+- Open: learnset, TM's, egg moves, lengte/gewicht, egg group (`POKEMON.md` → Chiselcub-lijn).
+### [v.0.0.1424] - Picapau-lijn: lore en technische velden
 - Lore van Jordi voor Picapau en Picaraio letterlijk in `POKEMON.md` (nieuwe sectie Picapau-lijn), met voorstellen voor categorie, Pokédex, abilities, stats, evolutie en egg group (keuze open).
 - In de ROM en de battle sim (naar Pikachu/Raichu): catch rate 190/75, EXP 112/243, Medium Fast, 10 cycli (`fu_data.json`).

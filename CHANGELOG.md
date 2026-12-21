@@ -7084,3 +7084,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1559] - Calamity: animatie r2 (korter)
 - Jordi: "ja is iets aan de lange kant". Calamity-animatie van 5,8 naar 2,9 s: drie vuurballen in plaats van rondcirkelende dwaallichten, twee golven paarse helvlammen, snellere fades en flitsen. GIF in `docs/concept/moves/calamity/r2/`.
+
+### [v.0.0.1560] - Sunova: technische velden en voorstellen
+- Catch rate 45, EXP 255, Medium Slow, egg group Grass, 50% en 20 cycli in de ROM en de battle sim.
+- Voorstellen ronde 1 (categorie, Pokédex, abilities, stats, evolutie, maten, signature move) in `POKEMON.md` → Sunova (open).

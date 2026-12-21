@@ -6832,6 +6832,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - In de ROM en de battle sim: catch rate 45, EXP 60/147/300, groeisnelheid Slow, 40 cycli (zoals de andere pseudo's).
 - Voorstellen voor stats, abilities, evolutie, categorie en maten staan in `docs/concept/POKEMON.md` → Sputnot-lijn; lore wacht op Jordi.
 
+### [v.0.0.1516] - Pitaling-lijn: evolutie lv 32 en 48
+- Jordi: "level 32 en 48". In de ROM en de battle sim: Pitaling → Pitaleap lv 32, Pitaleap → Pitarex lv 48.
+
 ### [v.0.0.1516] - Glyptot-lijn: technische velden en voorstellen
 - Glyptot en Glyptitan: catch rate 45, EXP 72/182, Medium Fast, 30 cycli (naar Tyrunt/Tyrantrum) in de ROM.
 - Voorstellen voor eigen ability, stats, evolutie, categorie, egg group, geslacht en maten staan in `docs/concept/POKEMON.md` → Glyptot-lijn; wachten op Jordi.

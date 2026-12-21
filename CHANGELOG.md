@@ -7017,3 +7017,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1547] - Stinkling-lijn helemaal compleet: learnsets, TM's, egg moves
 - Jordi: "learnsets, TM's en egg moves akkoord, geen Fly".
 - In de ROM en de battle sim: learnsets Stinkling (16) en Hoatoxin (25), TM's (18/26, geen Fly) en egg moves (Pluck, Fake Tears, Toxic Spikes, Parting Shot, Feather Dance). Geen `// VOORLOPIG` meer.
+
+### [v.0.0.1547] - Huacasa: technische velden, Pokédex, stats, learnset: compleet
+- Technische velden naar Snorlax: catch rate 25, EXP 189, Slow, 40 cycli (in de ROM en de battle sim).
+- Jordi: "Temple, A, Arena Trap, Solid Rock, sp atk hoog en def hoog. Veel HP, die 530 build goed en speed 15, moet een van de traagste pokemon in de game zijn".
+- In de ROM en de battle sim: categorie Temple, Pokédex A, Arena Trap / Solid Rock, stats 120/50/140/125/80/15 (HP/Atk/Def/SpA/SpD/Spe, 530), EV Defense 2.
+- Jordi: "Ja, alles goed, maak Huacasa compleet". Ook in de ROM en de battle sim: genderloos, egg group Mineral, 5,2 m / 900,0 kg (Pokédex-schaal als Stakataka), learnset (20 moves), 34 TM's/HM's, egg moves Wide Guard, Grudge, Spite en Imprison.
+- Geen `// VOORLOPIG` meer: Huacasa is compleet. De static encounter zelf komt bij de kaarten.

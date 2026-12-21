@@ -6930,7 +6930,15 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Lore van Hornlet, Impalar en Kudoro (Jordi, letterlijk) in `POKEMON.md` → Hornlet-lijn.
 - Voorstellen Pokédex en abilities op basis van de lore; wachten op Jordi. Alleen documenten.
 
-### [v.0.0.1530] - Huacasa: technische velden, Pokédex, stats, learnset: compleet
+### [v.0.0.1530] - Blasphlamous: Competitive
+- Jordi: "Competitive goede idd". In de ROM en de battle sim: Blasphlamous Moxie / Competitive (Defiant eruit).
+- GIF van de geleende Calamity-animatie (Infernal Parade): `docs/concept/moves/calamity/geleend/`.
+
+### [v.0.0.1531] - Guaraneye-lijn: lore en voorstellen ronde 2
+- Lore van Guaraneye en Guarangle (Jordi, letterlijk) in `POKEMON.md` → Guaraneye-lijn.
+- Voorstellen ronde 2 op basis van de lore (vervangt ronde 1); wachten op Jordi.
+
+### [v.0.0.1532] - Huacasa: technische velden, Pokédex, stats, learnset: compleet
 - Technische velden naar Snorlax: catch rate 25, EXP 189, Slow, 40 cycli (in de ROM en de battle sim).
 - Jordi: "Temple, A, Arena Trap, Solid Rock, sp atk hoog en def hoog. Veel HP, die 530 build goed en speed 15, moet een van de traagste pokemon in de game zijn".
 - In de ROM en de battle sim: categorie Temple, Pokédex A, Arena Trap / Solid Rock, stats 120/50/140/125/80/15 (HP/Atk/Def/SpA/SpD/Spe, 530), EV Defense 2.

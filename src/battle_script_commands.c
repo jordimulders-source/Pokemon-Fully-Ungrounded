@@ -7439,6 +7439,9 @@ static void Cmd_setroom(void)
     case EFFECT_MAGIC_ROOM:
         HandleRoomMove(STATUS_FIELD_MAGIC_ROOM, &gFieldTimers.magicRoomTimer, 4);
         break;
+    case EFFECT_GLITCH_CITY: // FU
+        HandleRoomMove(STATUS_FIELD_GLITCH_CITY, &gFieldTimers.glitchCityTimer, 7);
+        break;
     default:
         gBattleCommunication[MULTISTRING_CHOOSER] = 6;
         break;

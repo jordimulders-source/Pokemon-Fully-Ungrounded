@@ -1022,6 +1022,7 @@ enum __attribute__((packed)) Move
     MOVE_HIKING_TRAIL, // FU: Gnometrotter
     MOVE_SAUNA_SESSION, // FU: Yetitowel
     MOVE_TWIN_BLADES, // FU: Kudoro
+    MOVE_GLITCH_CITY, // FU: Malhydra
     MOVES_COUNT_GEN9,
 
     // Add any custom moves here, not further down!

@@ -6916,7 +6916,13 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - In de ROM en de battle sim: Sipmate → Rowmate lv 26; Grass/Water 1; 50% vrouwelijk; 0,4 m / 4,0 kg en 1,5 m / 20,0 kg (Pokédex-schaal naar soorten met dezelfde lengte). Alleen de moves staan nog als `// VOORLOPIG`.
 - Voorstel learnsets, TM's en egg moves in `POKEMON.md` → Mate-lijn (open).
 
-### [v.0.0.1527] - Sputnot-lijn: lore, stats, abilities, evolutie
+### [v.0.0.1527] - Glyptot-lijn: nieuwe ability Carapace, lore, evolutie lv 35
+- Jordi: "Carapace want Brace zou echt te sterk worden" · "Level 35 evolutie, verder prima" · "Glyptitan mag een van de hoogste defense stats in de game hebben, meer de A build".
+- Nieuwe ability **Carapace** (`ABILITY_CARAPACE`): halve schade van Fighting en Ground (Mold Breaker gaat erdoorheen); test `test/battle/grounded/fu_carapace.c`. Beide fases.
+- In de ROM en de battle sim: evolutie lv 35; Glyptot 65/60/105/30/70/25 (355), EV Defense 1; maten 0,7 m / 60 kg en 1,8 m / 900 kg.
+- Lore letterlijk vastgelegd; voorstellen stats Glyptitan, Pokédex, learnset, TM's en egg moves in `POKEMON.md` → Glyptot-lijn.
+
+### [v.0.0.1528] - Sputnot-lijn: lore, stats, abilities, evolutie
 - Jordi: "Cosmodome is niet snel nee, trage special tank goede, abilities goede suggestie. 30 en 55 goed. Beacon, Satellite, Station".
 - In de ROM en de battle sim: Sputnot 40/35/65/70/55/35 (300), Orbiwatch 60/50/90/100/75/45 (420), Cosmodome 85/70/125/135/115/70 (600) (HP/Atk/Def/SpA/SpD/Spe); Levitate / Download; evolutie lv 30 en 55; genderloos, Mineral, maten.
 - Voorstellen Pokédex, learnset, TM's en egg moves in `docs/concept/POKEMON.md` → Sputnot-lijn.

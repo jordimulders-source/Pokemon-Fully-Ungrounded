@@ -7005,7 +7005,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "AKKOORD". In de ROM en de battle sim: tweede ability Shell Armor (beide fases), Pokédex Glyptot A en Glyptitan B, learnsets, TM's en egg moves (lijst in `POKEMON.md` → Glyptot-lijn).
 - Nog open: categorie, egg group en geslacht.
 
-### [v.0.0.1545] - Time Stop: signature move van de Grainglass-lijn
+### [v.0.0.1545] - Gnome-lijn compleet + signature move Trail Mix
+- Jordi: "Overal de eerste optie, rest akkoord, en ja gespot, doe nog een signature move voor alle gnometrotters, soort secret power/weather ball idee".
+- Gnomini, Gnomad en Gnometrotter (Rock/Ice/Grass): categorie, Pokédex, abilities, egg groups, maten, learnsets, TM's en egg moves in de ROM en de battle sim (geen `// VOORLOPIG`).
+- Nieuwe move Trail Mix (Gnometrotter, bij de evolutie): fysiek, 50 power, met weer 100; type en 20% bijeffect hangen af van het weer (geen: Fairy, Attack −1; zand: Rock, Accuracy −1; sneeuw: Ice, bevriezen; Pollen Haze: Grass, verlammen; zon: Fire, branden; regen: Water, Speed −1; Acid Rain: Poison, vergiftigen). Animatie r1 in `docs/concept/moves/trail_mix/r1/`; tests in `test/battle/grounded/fu_trail_mix.c`.
+
+### [v.0.0.1546] - Time Stop: signature move van de Grainglass-lijn
 - Jordi: "mainglass traag, A ok als abilities, time stop ok, bouw een animatie, 25 en 45 ok".
 - Nieuwe move Time Stop (Psychic, special, 40, 100%, 10 PP, prioriteit +3; alleen de eerste beurt, het doelwit verliest zijn beurt) in de game en de battle sim; test in `test/battle/grounded/fu_time_stop.c`.
 - Eigen animatie r1 (`data/battle_anim_scripts_fu_time_stop.s`, `src/battle_anim_fu_time_stop.c`, sprites uit `docs/concept/moves/time_stop/maak_gfx.py`). GIF's: `docs/concept/moves/time_stop/r1/`.

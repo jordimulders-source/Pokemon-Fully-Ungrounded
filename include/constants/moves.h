@@ -1018,6 +1018,7 @@ enum __attribute__((packed)) Move
     MOVE_FULL_STEAM, // FU: Hexpress
     MOVE_GRAND_FINALE, // FU: Pyrowyrm
     MOVE_CALAMITY, // FU: Blasphlamous
+    MOVE_TRAIL_MIX, // FU: Gnometrotter
     MOVE_TIME_STOP, // FU: Grainglass-lijn
     MOVES_COUNT_GEN9,
 

@@ -647,7 +647,12 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Evolutie: A lv 28 en lv 46; B lv 28 en daarna lv 40 met nog een Errorlog in het team.
   - Genderloos; egg group A Mineral (zoals Porygon en Magnemite), B Amorphous (zoals Rotom).
   - Maten: 0,8 m, 1,0 m en 2,0 m; gewicht A alle drie 0,1 kg (puur digitaal), B 5 / 12 / 60 kg.
-- **Open:** eventuele extra lore van Jordi, alle voorstellen hierboven, learnsets, TM's, egg moves.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "Glitch, bug virus idd. pokedex A, B A, we geven ze een nieuwe ability, voor alle vormen, doe suggesties, malhydra stats zijn beide zwakke voorstellen. 28 en daarna level 40 met nog een errorlog. Ook een signature move nodig genaamd glitch city". In de ROM: categorie Glitch / Bug / Virus; Pokédex Missingraph. A, Errorlog B, Malhydra A; Missingraph. → Errorlog lv 28, Errorlog → Malhydra lv 40 met nog een Errorlog in het team.
+- **Voorstellen ronde 2 (Claude, 21 dec; keuze open):**
+  - Nieuwe ability voor alle drie: A Type Error (types tellen niet: elke aanval van en op hem is neutraal, ook geen immuniteiten), B Overflow (verlaagt een tegenstander een stat, dan springt die juist +2 omhoog), C Malware (raakt hij iemand, dan ligt diens ability stil tot die wisselt).
+  - Stats (HP/Atk/Def/SpA/SpD/Spe), alles machten van twee zoals computergeheugen: Missingraph. 32/32/64/64/32/64 (288); Errorlog 64/32/64/128/64/64 (416); Malhydra A 64/32/64/128/128/128 (544, snelle special), B 128/32/64/128/128/64 (544, bulky special), C 64/128/64/128/32/128 (544, gemengde glazen kanon).
+  - Glitch City: A statusmove, 5 beurten staat de typetabel op zijn kop voor iedereen (de inverse-regel zit al in de engine); B Bug, special, 90, 100%, 10 PP, wisselt Atk/SpA van het doel om en ook Def/SpD; C Electric, special, 100, 100%, 5 PP, schakelt de laatst gebruikte move van het doel uit.
+- **Open:** ability, stats, Glitch City, genderloos, egg group, maten, learnsets, TM's, egg moves.
 
 ### Guaraneye-lijn (creepy guaraná; Grass/Ghost → Grass/Ghost)
 - **Al besloten (25–26 nov, `sprites/guarana/SPEC.md`, `sprites/guarana_fase2/SPEC.md`):** 2 fases, Grass/Ghost; kruipende liaan met de vruchttrossen als hoofd(en); Guaraneye = dichte rode tros met een paar barstjes waar ogen door kijken, Guarangle = vertakte liaan met meerdere trossen, opengebarsten vol ogen die je aankijken. Toon (gekozen optie): "Starende ogen die je volgen, maar nog een Pokémon die je in je team wilt".

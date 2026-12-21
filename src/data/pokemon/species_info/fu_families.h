@@ -3783,12 +3783,13 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .speciesName = _("Missingraph."),
         .cryId = CRY_MISSINGRAPH,
         .natDexNum = NATIONAL_DEX_MISSINGRAPH,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Glitch"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "A glitch in the digital world that\n"
+            "became sentient. A face can just\n"
+            "barely be made out in it."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -3814,6 +3815,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(0, 12, SHADOW_SIZE_L)
         FOOTPRINT(Missingraph)
+        .evolutions = EVOLUTION({EVO_LEVEL, 28, SPECIES_ERRORLOG}),
         .levelUpLearnset = sMissingraphLevelUpLearnset,
         .teachableLearnset = sMissingraphTeachableLearnset,
         .eggMoveLearnset = sMissingraphEggMoveLearnset,
@@ -3841,12 +3843,13 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .speciesName = _("Errorlog"),
         .cryId = CRY_ERRORLOG,
         .natDexNum = NATIONAL_DEX_ERRORLOG,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Bug"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Its form has grown clearer, and so have\n"
+            "its evil intentions. Loose pixels still\n"
+            "surround its body."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -3872,6 +3875,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(0, 14, SHADOW_SIZE_L)
         FOOTPRINT(Errorlog)
+        .evolutions = EVOLUTION({EVO_LEVEL, 40, SPECIES_MALHYDRA, CONDITIONS({IF_SPECIES_IN_PARTY, SPECIES_ERRORLOG})}),
         .levelUpLearnset = sErrorlogLevelUpLearnset,
         .teachableLearnset = sErrorlogTeachableLearnset,
         .eggMoveLearnset = sErrorlogEggMoveLearnset,
@@ -3899,12 +3903,13 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .speciesName = _("Malhydra"),
         .cryId = CRY_MALHYDRA,
         .natDexNum = NATIONAL_DEX_MALHYDRA,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Virus"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Several Errorlog have merged into one\n"
+            "full-fledged virus, each with its own\n"
+            "wicked grin."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,

@@ -6951,3 +6951,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1534] - Stinkling-lijn: lore en Pokédex-voorstellen
 - Lore van Jordi letterlijk vastgelegd in `POKEMON.md` → Stinkling-lijn, met Pokédex-voorstellen A/B per fase; keuzes wachten op Jordi.
+
+### [v.0.0.1535] - Missingraph.-lijn: categorie, Pokédex, evolutie
+- Jordi: "Glitch, bug virus idd. pokedex A, B A" · "28 en daarna level 40 met nog een errorlog".
+- In de ROM en de battle sim: categorie Glitch / Bug / Virus, Pokédex-teksten, Missingraph. → Errorlog lv 28, Errorlog → Malhydra lv 40 met nog een Errorlog in het team.
+- Voorstellen nieuwe ability (hele lijn), nieuwe stats en signature move Glitch City in `POKEMON.md` → Missingraph.-lijn (open).

@@ -4545,6 +4545,25 @@ static enum MoveEndResult MoveEndMoveBlock(struct BattleCalcValues *cv)
                 return MOVEEND_RESULT_RUN_SCRIPT;
             }
             break;
+        case EFFECT_WEATHER_BALL: // FU: alleen Trail Mix (Gnometrotter) heeft een bijeffect
+            if (cv->move == MOVE_TRAIL_MIX
+             && IsBattlerTurnDamaged(battlerDef, EXCLUDING_SUBSTITUTES)
+             && IsBattlerAlive(cv->battlerAtk)
+             && IsBattlerAlive(battlerDef)
+             && RandomPercentage(RNG_SECONDARY_EFFECT, 20))
+            {
+                const u8 *moveEndScript = gBattlescriptCurrInstr;
+                struct SetEffect se = {0};
+
+                se.moveEffect = MOVE_EFFECT_SECRET_POWER;
+                se.script = moveEndScript;
+                se.effectBattler = battlerDef;
+
+                SetMoveEffect(cv, &se);
+                if (gBattlescriptCurrInstr != moveEndScript)
+                    return MOVEEND_RESULT_RUN_SCRIPT;
+            }
+            break;
         case EFFECT_SECRET_POWER:
             if (IsBattlerTurnDamaged(battlerDef, EXCLUDING_SUBSTITUTES) && IsBattlerAlive(cv->battlerAtk))
             {

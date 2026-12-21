@@ -1,10 +1,10 @@
 // FU: eigen animatie-onderdelen voor Decoy Drop (signature Guarangle): vruchten die loslaten, op de grond
 // stuiteren, hun oog openen, op het doelwit afvliegen en openspatten; een vrucht blijft als lokaas liggen.
-// Script in data/battle_anim_scripts_fu_k.s. Beide battlers blijven op hun plek (docs/lessen/CODE.md).
+// Script in data/battle_anim_scripts_fu_decoy_drop.s. Beide battlers blijven op hun plek (docs/lessen/CODE.md).
 // Frames: graphics/battle_anims/sprites/fu_eyefruit*.png (docs/concept/moves/decoy_drop/maak_sprites.py).
 #include "global.h"
 #include "battle_anim.h"
-#include "battle_anim_fu_k.h"
+#include "battle_anim_fu_decoy_drop.h"
 #include "palette.h"
 #include "random.h"
 #include "sprite.h"

@@ -7129,7 +7129,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1567] - Hiking Trail goedgekeurd
 - Jordi: "Hiking Trail is goed" (90 power, bijeffecten per vorm, animatie r3). Gnome-lijn: alleen de evolutie Gnomad → Gnometrotter wacht nog op de gebieden.
 
-### [v.0.0.1568] - Dundragoon: Dragon Rush-evolutie, technische velden en voorstellen
+### [v.0.0.1568] - Glitch City: extra melding
+- Jordi: "nee houd glitch city wel, dat is grappig, maar doe er nog een melding bij". De kapotte achtergrond blijft staan zolang de move duurt; bij het aanzetten komt er na "Type matchups were turned upside down!" een tweede melding: "The battlefield is stuck in Glitch City!".
+
+### [v.0.0.1569] - Dundragoon: Dragon Rush-evolutie, technische velden en voorstellen
 - In de ROM en de battle sim: catch rate 45, EXP 182, Medium Fast, Field, 50% vrouwelijk (naar Dudunsparce en Dunsparce), Pokédex-kleur geel in plaats van roze.
 - Jordi: "hij evolueert zodra die een dragon move leert" en "Dragon Rush op lv 35". Dunsparce leert Dragon Rush op lv 35 en evolueert dan in Dundragoon.
 - Voorstellen voor categorie, abilities, stats en maten in `POKEMON.md` → Dundragoon (open).

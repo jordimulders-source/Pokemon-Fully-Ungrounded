@@ -6497,5 +6497,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1446] - Picapau-lijn compleet: TM's en egg moves
 - Jordi: "Rest is goed, egg moves ook". In de ROM en de battle sim: TM's (32, Picaraio ook Hyper Beam; zonder Machine Learning) en egg moves Fury Attack, Charm, Feather Dance, Encore. Picapau-lijn helemaal compleet.
 
-### [v.0.0.1447] - Pupoodle-lijn: keuzes Jordi
+### [v.0.0.1447] - Bootoo: learnset ronde 2 (Flying-moves)
+- Jordi: "Hij mag wel wat flying moves". Voorstel ronde 2 met Peck, Pluck, Air Cutter, Aerial Ace, Roost, Air Slash, Brave Bird, Hurricane in `POKEMON.md` → Bootoo.
+
+### [v.0.0.1448] - Bootoo: learnset ronde 3 (ogen)
+- Jordi: meer met de ogen, Body Slam, Bite en Bug Bite eruit. Voorstel ronde 3 in `POKEMON.md` → Bootoo.
+
+### [v.0.0.1449] - Pupoodle-lijn: keuzes Jordi
 - Jordi: "Puppy Larva, Sting Fluff en Cryptid. ABA BAB B B". In de ROM en de battle sim: categorieën, Pokédex (Pupoodle A, Purrpillar B, Lanymph A), abilities (Shield Dust / Ball Fetch; Static / Fluffy; Misty Surge / Serene Grace), Lanymph 85/40/90/95/115/75 met EV Sp. Def 3, Pupoodle → Purrpillar op lv 18. Purrpillar → Lanymph (level-up op de tepuis) wacht op het tepui-gebied.

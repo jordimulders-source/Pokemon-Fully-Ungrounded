@@ -3234,34 +3234,35 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_STELLET] = // "Stellet"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 45,
+        .baseAttack    = 40,
+        .baseDefense   = 40,
+        .baseSpeed     = 55,
+        .baseSpAttack  = 70,
+        .baseSpDefense = 50,
         .types = MON_TYPES(TYPE_DRAGON, TYPE_COSMIC),
         .catchRate = 45,
         .expYield = 60,
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .evYield_SpAttack = 1,
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 40,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_DRAGON),
+        .abilities = { ABILITY_GRAVITY_WELL, ABILITY_ILLUMINATE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BLUE,
         .speciesName = _("Stellet"),
         .cryId = CRY_STELLET,
         .natDexNum = NATIONAL_DEX_STELLET,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .categoryName = _("Protostar"),
+        .height = 5,
+        .weight = 120,
+        .description = COMPOUND_STRING(
+            "A peaceful dragon only a few people\n"
+            "have ever spotted. After a visit it\n"
+            "rolls comically back into space."),
+        .pokemonScale = 432,
+        .pokemonOffset = 13,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Stellet,
@@ -3285,6 +3286,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_S)
         FOOTPRINT(Stellet)
+        .evolutions = EVOLUTION({EVO_LEVEL, 33, SPECIES_SUPERNYX}),
         .levelUpLearnset = sStelletLevelUpLearnset,
         .teachableLearnset = sStelletTeachableLearnset,
         .eggMoveLearnset = sStelletEggMoveLearnset,
@@ -3292,35 +3294,36 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_SUPERNYX] = // "Supernyx"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 65,
+        .baseAttack    = 60,
+        .baseDefense   = 55,
+        .baseSpeed     = 80,
+        .baseSpAttack  = 100,
+        .baseSpDefense = 60,
         .types = MON_TYPES(TYPE_DRAGON, TYPE_COSMIC),
         .catchRate = 45,
         .expYield = 144,
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .evYield_SpAttack = 2,
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 40,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_DRAGON),
+        .abilities = { ABILITY_GRAVITY_WELL, ABILITY_FLAME_BODY, ABILITY_NONE },
         .bodyColor = BODY_COLOR_PURPLE,
         .speciesName = _("Supernyx"),
         .cryId = CRY_SUPERNYX,
         .natDexNum = NATIONAL_DEX_SUPERNYX,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
-        .trainerScale = 256,
+        .categoryName = _("Supernova"),
+        .height = 14,
+        .weight = 800,
+        .description = COMPOUND_STRING(
+            "It crosses light-years while burning up.\n"
+            "It always returns to earth, the only\n"
+            "place where it finds other dragons."),
+        .pokemonScale = 265,
+        .pokemonOffset = 2,
+        .trainerScale = 262,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Supernyx,
         .frontPicSize = MON_COORDS_SIZE(56, 48),
@@ -3343,6 +3346,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(Supernyx)
+        .evolutions = EVOLUTION({EVO_LEVEL, 55, SPECIES_SINGULORD}),
         .levelUpLearnset = sSupernyxLevelUpLearnset,
         .teachableLearnset = sSupernyxTeachableLearnset,
         .eggMoveLearnset = sSupernyxEggMoveLearnset,
@@ -3350,36 +3354,37 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_SINGULORD] = // "Singulord"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 95,
+        .baseAttack    = 70,
+        .baseDefense   = 90,
+        .baseSpeed     = 110,
+        .baseSpAttack  = 135,
+        .baseSpDefense = 100,
         .types = MON_TYPES(TYPE_DRAGON, TYPE_COSMIC),
         .catchRate = 45,
         .expYield = 300,
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .evYield_SpAttack = 3,
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 40,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_DRAGON),
+        .abilities = { ABILITY_GRAVITY_WELL, ABILITY_ACCRETION, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BLACK,
         .speciesName = _("Singulord"),
         .cryId = CRY_SINGULORD,
         .natDexNum = NATIONAL_DEX_SINGULORD,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .categoryName = _("Black Hole"),
+        .height = 24,
+        .weight = 9999,
+        .description = COMPOUND_STRING(
+            "It creates black holes and travels\n"
+            "between dimensions in ways that no\n"
+            "human will ever be able to grasp."),
         .pokemonScale = 256,
-        .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .pokemonOffset = 3,
+        .trainerScale = 369,
+        .trainerOffset = 7,
         .frontPic = gMonFrontPic_Singulord,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 1,
@@ -4053,13 +4058,13 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .baseSpAttack  = 60, // VOORLOPIG
         .baseSpDefense = 60, // VOORLOPIG
         .types = MON_TYPES(TYPE_ICE),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
+        .catchRate = 255,
+        .expYield = 58,
         .evYield_HP = 1, // VOORLOPIG
         .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
         .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
         .bodyColor = BODY_COLOR_WHITE,
@@ -4111,13 +4116,13 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .baseSpAttack  = 60, // VOORLOPIG
         .baseSpDefense = 60, // VOORLOPIG
         .types = MON_TYPES(TYPE_ICE, TYPE_FIRE),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
+        .catchRate = 120,
+        .expYield = 144,
         .evYield_HP = 1, // VOORLOPIG
         .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
         .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
         .bodyColor = BODY_COLOR_WHITE,
@@ -4169,13 +4174,13 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .baseSpAttack  = 60, // VOORLOPIG
         .baseSpDefense = 60, // VOORLOPIG
         .types = MON_TYPES(TYPE_ICE, TYPE_FIRE),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
+        .catchRate = 45,
+        .expYield = 265,
         .evYield_HP = 1, // VOORLOPIG
         .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
         .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
         .bodyColor = BODY_COLOR_WHITE,
@@ -4510,34 +4515,35 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_PECKLITH] = // "Pecklith"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 50,
+        .baseAttack    = 85,
+        .baseDefense   = 45,
+        .baseSpeed     = 70,
+        .baseSpAttack  = 30,
+        .baseSpDefense = 40,
         .types = MON_TYPES(TYPE_ROCK, TYPE_FIGHTING),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
-        .eggCycles = 20,
+        .catchRate = 45,
+        .expYield = 71,
+        .evYield_Attack = 1,
+        .genderRatio = PERCENT_FEMALE(12.5),
+        .eggCycles = 30,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FLYING),
+        .abilities = { ABILITY_SHARPNESS, ABILITY_ROCK_HEAD, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Pecklith"),
         .cryId = CRY_PECKLITH,
         .natDexNum = NATIONAL_DEX_PECKLITH,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .categoryName = _("Big Beak"),
+        .height = 6,
+        .weight = 120,
+        .description = COMPOUND_STRING(
+            "It is clumsy but strong. Nothing makes\n"
+            "it happier than chopping trees and even\n"
+            "boulders clean in half."),
+        .pokemonScale = 422,
+        .pokemonOffset = 12,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Pecklith,
@@ -4561,6 +4567,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(Pecklith)
+        .evolutions = EVOLUTION({EVO_LEVEL, 35, SPECIES_TERRORAXE}),
         .levelUpLearnset = sPecklithLevelUpLearnset,
         .teachableLearnset = sPecklithTeachableLearnset,
         .eggMoveLearnset = sPecklithEggMoveLearnset,
@@ -4568,36 +4575,37 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_TERRORAXE] = // "Terroraxe"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 75,
+        .baseAttack    = 130,
+        .baseDefense   = 70,
+        .baseSpeed     = 125,
+        .baseSpAttack  = 45,
+        .baseSpDefense = 65,
         .types = MON_TYPES(TYPE_ROCK, TYPE_FIGHTING),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
-        .eggCycles = 20,
+        .catchRate = 45,
+        .expYield = 177,
+        .evYield_Attack = 2,
+        .genderRatio = PERCENT_FEMALE(12.5),
+        .eggCycles = 30,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FLYING),
+        .abilities = { ABILITY_SHARPNESS, ABILITY_MOXIE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BLACK,
         .speciesName = _("Terroraxe"),
         .cryId = CRY_TERRORAXE,
         .natDexNum = NATIONAL_DEX_TERRORAXE,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .categoryName = _("Terror Bird"),
+        .height = 25,
+        .weight = 1800,
+        .description = COMPOUND_STRING(
+            "Fiercely territorial, it destroys\n"
+            "anything it feels threatened by. Even\n"
+            "diamonds break under its beak."),
+        .pokemonScale = 257,
+        .pokemonOffset = 2,
+        .trainerScale = 423,
+        .trainerOffset = 8,
         .frontPic = gMonFrontPic_Terroraxe,
         .frontPicSize = MON_COORDS_SIZE(64, 40),
         .frontPicYOffset = 1,

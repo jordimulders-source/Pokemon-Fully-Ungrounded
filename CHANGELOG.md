@@ -6979,7 +6979,24 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - In de ROM en de battle sim: Pokédex-teksten van Hornlet, Impalar en Kudoro.
 - Voorstellen naam signature move, learnset, TM's en egg moves in `POKEMON.md` → Hornlet-lijn (open).
 
-### [v.0.0.1541] - Huacasa: technische velden, Pokédex, stats, learnset: compleet
+### [v.0.0.1541] - Evolutievoorwaarde "soort in het team" telt zichzelf niet mee
+- `IF_SPECIES_IN_PARTY` (`src/pokemon.c`) telde de evoluerende Pokémon zelf mee; Errorlog zou zo altijd op lv 40 evolueren. Nu is er echt nog een Errorlog nodig.
+- Jordi: "enige probleem is dat je dan 2 errorlog evoluties tegelijkertijd kan hebben". Dat gebeurt niet: evoluties gaan één voor één, dus na de eerste Malhydra heeft de tweede geen andere Errorlog meer (met een derde Errorlog erbij wel).
+- Test: `test/battle/grounded/fu_errorlog_evolutie.c` (beide gevallen).
+
+### [v.0.0.1542] - Sputnot-lijn helemaal compleet: Pokédex, learnsets, TM's, egg moves
+- Jordi: "laser beam ook op een level, cosmodome draco meteor op lvl 1". Laser Beam op lv 29 (hele lijn), Draco Meteor lv 1 (Cosmodome); de rest zoals voorgesteld.
+- Sputnot: 1 Tackle · 1 Supersonic · 4 Thunder Shock · 8 Stardust · 12 Flash · 15 Metal Sound · 18 Charge Beam · 21 Swift · 24 Lock On · 27 Pulsar · 29 Laser Beam · 31 Mirror Shot · 35 Signal Beam · 39 Machine Learning · 43 Flash Cannon · 47 Discharge · 51 Iron Defense · 55 Cosmic Power
+- Orbiwatch: 0 Orbital Strike · 1 Tackle · 1 Supersonic · 4 Thunder Shock · 8 Stardust · 12 Flash · 15 Metal Sound · 18 Charge Beam · 21 Swift · 24 Lock On · 27 Pulsar · 29 Laser Beam · 31 Mirror Shot · 33 Uproar · 35 Signal Beam · 37 Agility · 39 Machine Learning · 41 Wormhole · 43 Flash Cannon · 45 Space Junk · 47 Discharge · 49 Zap Cannon · 51 Iron Defense · 53 Solar Flare · 55 Cosmic Power
+- Cosmodome: 0 Docking · 1 Draco Meteor · 1 Orbital Strike · 1 Gravity · 1 Confuse Ray · 1 Heal Block · 1 Tackle · 1 Supersonic · 4 Thunder Shock · 8 Stardust · 12 Flash · 15 Metal Sound · 18 Charge Beam · 21 Swift · 24 Lock On · 27 Pulsar · 29 Laser Beam · 31 Mirror Shot · 33 Uproar · 35 Signal Beam · 37 Agility · 39 Machine Learning · 41 Wormhole · 43 Flash Cannon · 45 Space Junk · 47 Discharge · 49 Zap Cannon · 51 Iron Defense · 53 Solar Flare · 55 Cosmic Power · 58 Steel Beam · 62 Trick Room · 66 Gamma Burst · 70 Explosion
+- TM's en egg moves in `docs/concept/POKEMON.md` → Sputnot-lijn. In de ROM en de battle sim; geen `// VOORLOPIG` meer.
+
+### [v.0.0.1540] - Stellet-lijn helemaal compleet: learnsets, TM's, egg moves
+- Jordi: "wel supernova" en "ja supernova op 33, de rest is goed".
+- In de ROM en de battle sim: Supernyx leert Supernova en Solar Flare bij de evolutie (lv 33), Singulord Event Horizon (signature) bij de evolutie (lv 55); overige learnsets, TM's en egg moves zoals voorgesteld (`POKEMON.md` → Stellet-lijn).
+- Geen `// VOORLOPIG` meer: de lijn is helemaal compleet.
+
+### [v.0.0.1543] - Huacasa: technische velden, Pokédex, stats, learnset: compleet
 - Technische velden naar Snorlax: catch rate 25, EXP 189, Slow, 40 cycli (in de ROM en de battle sim).
 - Jordi: "Temple, A, Arena Trap, Solid Rock, sp atk hoog en def hoog. Veel HP, die 530 build goed en speed 15, moet een van de traagste pokemon in de game zijn".
 - In de ROM en de battle sim: categorie Temple, Pokédex A, Arena Trap / Solid Rock, stats 120/50/140/125/80/15 (HP/Atk/Def/SpA/SpD/Spe, 530), EV Defense 2.

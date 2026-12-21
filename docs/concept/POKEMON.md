@@ -625,7 +625,8 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Glyptitan: 0 Spiky Shield (de stekel) · 1 Spiky Shield · 1 Horn Attack · 1 Wide Guard · 1 Tackle · 1 Defense Curl · 5 Rollout · 9 Rapid Spin · 13 Rock Tomb · 17 Headbutt · 20 Ancient Power · 23 Rock Polish · 26 Rock Slide · 29 Body Slam · 32 Iron Defense · 36 Smart Strike (de stekel) · 38 Stealth Rock · 42 Body Press · 46 Double-Edge · 50 Stone Edge · 54 Slack Off (herstel voor de wall) · 58 Heavy Slam · 62 Head Smash.
 - **Voorstel TM's (Claude, 21 dec; open):** beide Toxic, Hidden Power, Sunny Day, Rain Dance, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Reflect, Iron Head, Earthquake, Sandstorm, Stealth Rock, Rock Tomb, Stone Edge, High Horsepower, Strength, Rock Smash; alleen Glyptitan Heavy Slam, Hyper Beam.
 - **Voorstel egg moves (Claude, 21 dec; open):** Curse, Endure, Head Smash, Counter.
-- **Open:** tweede ability, categorie, egg group, geslacht (A/B hierboven), stats Glyptitan, Pokédex, learnset, TM's, egg moves, naam van het fossiel-item.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "Stats Glyptitan akkoord". In de ROM: Glyptitan 105/75/180/40/90/30 (520), EV Defense 2 (Claude).
+- **Open:** tweede ability, categorie, egg group, geslacht (A/B hierboven), Pokédex, learnset, TM's, egg moves, naam van het fossiel-item.
 
 ### Hornlet-lijn (dikdik → impala → kudu; Normal → Normal/Steel → Normal/Steel)
 - **Al besloten (24–27 nov, hierboven → Impala-lijn, `IDEEEN.md` → Impala-lijn):** hoorns als gevechtswapens (zwaarden, speren), bij Impalar en Kudoro echt van metaal; Hornlet heeft korte houten speren met een metalen uiteinde. Lichaam brons → zilver → goud, het staal wordt per fase sterker. Uitstraling: Hornlet nieuwsgierig, Impalar stoïcijns, Kudoro koninklijk en kalm.

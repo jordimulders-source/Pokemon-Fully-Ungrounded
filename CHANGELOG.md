@@ -6965,3 +6965,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1537] - Sloshie-lijn: lore en voorstellen ronde 2
 - Lore van Sloshie, Saunowman en Yetitowel (Jordi, letterlijk) in `POKEMON.md` → Sloshie-lijn.
 - Voorstellen Pokédex, abilities en signature move op basis van de lore (open).
+
+### [v.0.0.1538] - Glyptot-lijn: stats Glyptitan
+- Jordi: "Stats Glyptitan akkoord". In de ROM en de battle sim: 105/75/180/40/90/30 (HP/Atk/Def/SpA/SpD/Spe, 520), EV Defense 2.

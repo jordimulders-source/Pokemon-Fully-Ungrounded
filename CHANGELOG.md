@@ -7186,7 +7186,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Tests in `test/battle/grounded/fu_krassault.c`. `movegif.py` kan nu langer doornemen (`--na N`) voor moves die vaker raken.
 - Voorstel Pokedex, learnset en TM's in `POKEMON.md` -> Octillery-evolutie (open).
 
-### [v.0.0.1579] - Krickestro: ability Maestro en evolutie op lv 38
+### [v.0.0.1579] - Missingraph.-lijn helemaal compleet: learnsets, TM's en egg moves
+- Jordi: "Moves akkoord". Learnsets, TM's en egg moves van Missingraph., Errorlog en Malhydra in de ROM en de battle sim (lijst in `POKEMON.md` → Missingraph.-lijn). Malhydra leert Glitch City bij de evolutie, Errorlog Signal Beam.
+- Geen `// VOORLOPIG` meer in de lijn.
+
+### [v.0.0.1580] - Krickestro: ability Maestro en evolutie op lv 38
 - Jordi: "maestro vind ik leuk, level 38", "als signature move wil ik een echte orkest concert maestro achtige move"; lore in `POKEMON.md`.
 - Nieuwe ability Maestro: geluidsmoves rekenen met Attack in plaats van Sp. Atk (ook met de Attack-stages). Krickestro heeft Technician / Maestro, categorie Maestro. Test `test/battle/grounded/fu_maestro.c`.
 - Kricketune evolueert op lv 38 in Krickestro.

@@ -6835,6 +6835,16 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1516] - Pitaling-lijn: evolutie lv 32 en 48
 - Jordi: "level 32 en 48". In de ROM en de battle sim: Pitaling → Pitaleap lv 32, Pitaleap → Pitarex lv 48.
 
-### [v.0.0.1517] - Missingraph.-lijn: technische velden en voorstellen
+### [v.0.0.1517] - Stellet-lijn: technische velden en voorstellen
+- Stellet, Supernyx en Singulord: catch rate 45, EXP 60/144/300, Slow, 40 cycli (naar de Gible-lijn).
+- Voorstellen voor categorie, stats, abilities (o.a. nieuw Gravity Well of Accretion), evolutie en maten staan in `POKEMON.md` → Stellet-lijn.
+- Lore van Jordi (21 dec) letterlijk vastgelegd, met Pokédex-voorstellen A/B per fase; keuzes wachten op Jordi.
+
+### [v.0.0.1518] - Blasphlamous: signature move Calamity
+- Jordi: "Blasphlamous is special, maar niet super snel, wel bulky." "doe calamity" "en dan 90 power".
+- Nieuwe move Calamity (Fire, special, 90, 100%, 10 PP, 30% kans op brand, verlamming of bevriezing zoals Tri Attack; animatie voorlopig Infernal Parade) in de ROM en de battle sim; test `test/battle/grounded/fu_calamity.c`. Nog niet in de learnset.
+- Voorstellen vervanger Moxie (Grim Neigh) en special/bulky stats in `POKEMON.md` → Impyre-lijn (open).
+
+### [v.0.0.1519] - Missingraph.-lijn: technische velden en voorstellen
 - Missingraph., Errorlog en Malhydra: catch rate 190/60/30, EXP 65/163/268, Medium Fast, 20 cycli (naar Magnemite/Magneton/Magnezone); Missingraph. grijs in plaats van bruin in de Pokédex. In de ROM en de battle sim.
 - Voorstellen categorie, Pokédex, abilities, stats, evolutie, egg group en maten in `POKEMON.md` → Missingraph.-lijn (open).

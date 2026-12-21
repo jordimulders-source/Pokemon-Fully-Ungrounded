@@ -416,5 +416,7 @@
   "GLYPTITAN": {"catchRate": 45, "expYield": 182, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 30},
   "STELLET": {"catchRate": 45, "expYield": 60, "growthRate": "GROWTH_SLOW", "eggCycles": 40},
   "SUPERNYX": {"catchRate": 45, "expYield": 144, "growthRate": "GROWTH_SLOW", "eggCycles": 40},
-  "SINGULORD": {"catchRate": 45, "expYield": 300, "growthRate": "GROWTH_SLOW", "eggCycles": 40}
+  "SINGULORD": {"catchRate": 45, "expYield": 300, "growthRate": "GROWTH_SLOW", "eggCycles": 40},
+  "CAPYBARREL": {"catchRate": 255, "expYield": 55, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20},
+  "CAPYKART": {"catchRate": 90, "expYield": 161, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20}
 }

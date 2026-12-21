@@ -6393,7 +6393,19 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe ability **Plowshare** (`ABILITY_PLOWSHARE`, "Defogs the field on entry."): bij binnenkomst "Harvestilt plowed up the field!" en het Defog-effect, behalve dat Grassy Terrain blijft staan (`gPlowshareClearing` in `TryDefogClear`); niets op te ruimen = geen popup. Harvestilt: Long Reach / Plowshare.
 - Test `test/battle/grounded/fu_plowshare.c` (3 tests geslaagd); `make` en `make battlesim` bouwen.
 
-### [v.0.0.1417] - Hummlet-lijn: categorie, Pokédex, evolutie
+### [v.0.0.1419] - Chiselcub-lijn: categorie, Pokédex, abilities, stats Mosaguar
+- Jordi: "Catch rate niet lager. Rock Cub en Stone Idol. Regenerator en Rock Head beide. Mosaguar 115 speed en 125 def, 95 atk, 70 spdef. Snelle wall is wel eens leuk. Beide b pokedex entry".
+- Chiselcub: Rock Cub, Regenerator / Rock Head, Pokédex B. Mosaguar: Stone Idol, Regenerator / Rock Head, Pokédex B, stats 80/95/125/45/70/115 (HP/Atk/Def/SpA/SpD/Spe, 530), EV Defense 2. Catch rate blijft 190/90.
+- Open: stats Chiselcub, learnset, evolutie, geslacht, lengte/gewicht, egg group (`POKEMON.md` → Chiselcub-lijn).
+
+### [v.0.0.1420] - Bootoo: categorie en Pokédex
+- Jordi: "Pokedex A, Soul Gazer. Shadow Tag goed maar misschien een nieuwe unieke ability". Bootoo heet nu in de ROM categorie Soul Gazer, met Pokédex A (het gerucht van tien jaar ongeluk).
+- Voorstellen voor een nieuwe unieke ability (Ill Omen, Soul Stare, Infinity Maw) in `POKEMON.md` → Bootoo; abilities nog open.
+
+### [v.0.0.1421] - Tillegs-lijn: stats
+- Jordi: "Stats prima, tidy up ook". Tillegs 60/60/55/30/45/25, Harvestilt 105/120/100/40/85/40 (HP/Atk/Def/SpA/SpD/Spe), EV Harvestilt Atk 2. In de ROM en de battle sim. Learnset ronde 2 (met Rock Tomb i.p.v. Leech Life/Rapid Spin) in `POKEMON.md`; extra Bug-moves voorgesteld.
+
+### [v.0.0.1422] - Hummlet-lijn: categorie, Pokédex, evolutie
 - Jordi: "Hummingbird en messenger", "Pokedex beide A", "Evo 26 in de nacht", Soul-Heart voor Soulibri (niet te sterk), geen Punk Rock, geen Speed Boost, Soulibri hogere BST en special sweeper.
 - In de ROM: Hummlet (Hummingbird, stats 40/30/35/60/45/85) evolueert op lv 26 's nachts in Soulibri (Messenger); Pokédex A; 50% vrouwelijk; 0,2 m / 0,5 kg en 0,6 m / 2,0 kg; catch rate 190/45, EXP 55/172, EV Speed 1 / Sp. Atk 2, Medium Fast, Flying, 15 cycli.
 - Open: abilities, Soulibri-stats, learnset, TM's, egg moves.

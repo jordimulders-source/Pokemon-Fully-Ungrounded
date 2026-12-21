@@ -204,6 +204,7 @@
     "eggMoves": ["MOVE_ENCORE", "MOVE_COVET", "MOVE_PARABOLIC_CHARGE", "MOVE_ENDURE"]
   },
   "TILLEGS": {
+    "stats": [60, 60, 55, 25, 30, 45],
     "abilities": ["ABILITY_INTIMIDATE", "ABILITY_RATTLED", "ABILITY_NONE"],
     "category": "Crane Fly",
     "description": ["It means no harm, but people panic at", "the sight of it. Their anger makes it", "sad, and when startled it drops a leg", "and flees. An endless cycle."],
@@ -212,6 +213,7 @@
     "height": 11, "weight": 30, "pokemonScale": 302, "pokemonOffset": 9, "trainerScale": 256, "trainerOffset": 0
   },
   "HARVESTILT": {
+    "stats": [105, 120, 100, 40, 40, 85], "evYield": {"Attack": 2},
     "abilities": ["ABILITY_LONG_REACH", "ABILITY_PLOWSHARE", "ABILITY_NONE"],
     "category": "Harvestman",
     "description": ["It put its large, creepy frame to good", "use. Its strong, versatile legs can", "plow fields and do all kinds of farm", "work. Farmers value it greatly."],
@@ -219,10 +221,21 @@
     "catchRate": 90, "expYield": 158, "growthRate": "GROWTH_MEDIUM_FAST", "eggGroups": ["EGG_GROUP_BUG"], "eggCycles": 15
   },
   "CHISELCUB": {
+    "abilities": ["ABILITY_REGENERATOR", "ABILITY_ROCK_HEAD", "ABILITY_NONE"],
+    "category": "Rock Cub",
+    "description": ["As it grows older, it crumbles more and", "more. By eating stones, it can", "regenerate the pieces it has lost."],
     "catchRate": 190, "expYield": 56, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 15
   },
   "MOSAGUAR": {
-    "catchRate": 90, "expYield": 170, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 15
+    "stats": [80, 95, 125, 115, 45, 70],
+    "abilities": ["ABILITY_REGENERATOR", "ABILITY_ROCK_HEAD", "ABILITY_NONE"],
+    "category": "Stone Idol",
+    "description": ["Its mosaic is only a top layer: its core", "is harder than diamond. It feeds on the", "hardest materials, such as Carbink."],
+    "catchRate": 90, "expYield": 170, "evYield": {"Defense": 2}, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 15
+  },
+  "BOOTOO": {
+    "category": "Soul Gazer",
+    "description": ["Seeing one is said to bring ten years", "of bad luck. After that, you will see", "it everywhere, always standing still", "with its beak wide open."]
   },
   "HUMMLET": {
     "stats": [40, 30, 35, 85, 60, 45],

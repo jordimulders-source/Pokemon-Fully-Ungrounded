@@ -6845,6 +6845,22 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe move Calamity (Fire, special, 90, 100%, 10 PP, 30% kans op brand, verlamming of bevriezing zoals Tri Attack; animatie voorlopig Infernal Parade) in de ROM en de battle sim; test `test/battle/grounded/fu_calamity.c`. Nog niet in de learnset.
 - Voorstellen vervanger Moxie (Grim Neigh) en special/bulky stats in `POKEMON.md` → Impyre-lijn (open).
 
-### [v.0.0.1519] - Grainglass-lijn: technische velden en voorstellen
+### [v.0.0.1516] - Glyptot-lijn: technische velden en voorstellen
+- Glyptot en Glyptitan: catch rate 45, EXP 72/182, Medium Fast, 30 cycli (naar Tyrunt/Tyrantrum) in de ROM.
+- Voorstellen voor eigen ability, stats, evolutie, categorie, egg group, geslacht en maten staan in `docs/concept/POKEMON.md` → Glyptot-lijn; wachten op Jordi.
+
+### [v.0.0.1517] - fu_data.json: dubbele soorten na merge hersteld
+- Bij het samenvoegen met main stonden Impyre, Blasphlamous, Sipmate, Rowmate, Flytron en Buzzquito dubbel in `fu_data.json` (de oudste regel won, waardoor de learnsets van de Flytron-lijn uit de ROM vielen). Per soort samengevoegd tot één regel; geen waarden verloren. Les in `docs/lessen/AGENTS.md`.
+
+### [v.0.0.1519] - Ruggen: Regiaqua (gemist beeld) en controle op alle ruggen
+- Regiaqua: het werkbankbeeld van 21 dec 20:23 (af, vuisten binnen beeld) was niet omgezet. In de ROM zat nog het oude beeld, rechts afgekapt (Jordi: "rechts afgekapt"). Nu omgezet, zoom 0,96. In de ROM en de battle sim. Vel: `rug_af/gevecht/22dec/vel7.png`.
+- Orbiwatch: de panelen hoeven niet te bewegen zoals Porygon zijn voeten (Jordi: "dat is puur het idee").
+- Dubbele controle op alle ruggen (Jordi: "dubbel check alles"), met het nieuwe script `gereedschap/rug_werkbank/controle.py`. Het volgt elke rug van de werkbank (laatste resultaat) via `gemini/` en de bouw naar `rug_af/` en de ROM. Uitkomst: 0 fouten.
+  - Drie bewuste uitzonderingen: Wagogogon (oud beeld gekozen), Volugo (handcollage gekozen), Huacasa (beeld uit de chat).
+  - Errorlog, Malhydra en Scrapstack hebben een ander palet dan de front, en worden daarom bij het kopiëren omgezet.
+  - Totaal 137 ruggen: 135 in `rug_af/` plus Grimer en Muk.
+- Vastgelegd zodat dit niet meer gemist wordt: `OVERDRACHT.md` (werkwijze + controle), les in `docs/lessen/GRAPHICS.md`, Stand van zaken in CLAUDE.md.
+
+### [v.0.0.1520] - Grainglass-lijn: technische velden en voorstellen
 - Grainglass, Brainglass, Mainglass: catch rate 200/100/50, EXP 58/130/245, Medium Slow, 20 cycli (naar Solosis/Duosion/Reuniclus). In de ROM en de battle sim.
 - Voorstellen categorie, abilities, stats, evolutie, egg groups, geslacht, maten en signature-idee in `POKEMON.md` → Grainglass-lijn (open); lore en Pokédex wachten op Jordi.

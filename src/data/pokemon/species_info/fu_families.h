@@ -4989,13 +4989,13 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .cryId = CRY_SKINGUIN,
         .natDexNum = NATIONAL_DEX_SKINGUIN,
         .categoryName = _("Ski"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .height = 13,
+        .weight = 450,
+        .description = COMPOUND_STRING(
+            "It skis down mountains that are\n"
+            "kilometers high in mere seconds."),
+        .pokemonScale = 272,
+        .pokemonOffset = 3,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Skinguin,

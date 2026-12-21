@@ -7192,4 +7192,4 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Delibird evolueert vanaf lv 35 als hij een Water-move kent; daarvoor leert hij nu Aqua Jet op lv 20.
 - Nieuwe signature move Ski Jump (Jordi: "akkoord met ski jump A", "en bouw animatie"): Ice, fysiek, 100%, 10 PP, power 40 tot 150 naar hoeveel sneller hij is dan het doelwit. Test in `test/battle/grounded/fu_ski_jump.c`.
 - Eigen animatie r1 (`data/battle_anim_scripts_fu_ski_jump.s`, `src/battle_anim_fu_ski_jump.c`, sprites uit `docs/concept/moves/ski_jump/maak_gfx.py`): sneeuwwolk, schans van sneeuw en ijs, de skier is het party-icoon van de gebruiker. GIF's: `docs/concept/moves/ski_jump/r1/`.
-- Lore en voorstellen voor Pokédex, learnset (ronde 2, met statusmoves), TM's en maten in `POKEMON.md` → Skinguin (open).
+- Jordi: "learnset, tm's en maten akkoord, pokedex over de kilometershoge bergen". Learnset (23 regels, negen statusmoves), 28 TM's/HM's, 1,3 m / 45,0 kg en de Pokédextekst in de ROM en de battle sim; Skinguin is compleet (geen `// VOORLOPIG`). Lore en besluiten in `POKEMON.md` → Skinguin.

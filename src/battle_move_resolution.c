@@ -55,6 +55,8 @@ static enum CancelerResult CancelerClearFlags(struct BattleCalcValues *cv)
     gBattleMons[cv->battlerAtk].volatiles.glaiveRush = FALSE;
     gBattleStruct->eventState.atkCancelerBattler = 0;
     gBattleStruct->eventState.moveEndBlock = 0;
+    // FU: Rocket Start. Nu vastleggen: aan het eind van de move is o.a. Straight Line zijn prioriteit al kwijt.
+    gSpecialStatuses[cv->battlerAtk].usedPriorityMove = GetChosenMovePriority(cv->battlerAtk, cv->abilities[cv->battlerAtk]) > 0;
     return CANCELER_RESULT_SUCCESS;
 }
 

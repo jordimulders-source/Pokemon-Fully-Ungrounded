@@ -7045,7 +7045,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - In de ROM en de battle sim: Sloshie 290, Saunowman 405, Yetitowel 110/125/95/65/85/50 (530); evolutie lv 20 en 38; Mineral/Human-Like, 50% vrouwelijk, maten; hele lijn Storm Drain.
 - Nieuwe move Sauna Session (`EFFECT_SAUNA_SESSION`, Fire, status, 5 PP), ook in de AI; test `test/battle/grounded/fu_sauna_session.c`. Animatie voorlopig geleend van Rest; nog niet in een learnset.
 
-### [v.0.0.1552] - Trail Mix wordt Hiking Trail: type naar de vorm van Gnometrotter
+### [v.0.0.1552] - Capykart: nieuwe ability (werknaam Rocket Start)
+- Jordi: "Capykart krijgt een +1 attack boost voor elke priority move die die gebruikt, nieuwe ability".
+- `ABILITY_ROCKET_START` in de game en de battle sim: Attack +1 na elke priority-move die hij uitvoert (ook bij een misser en bij Protect; niet als hij niet kan bewegen). Straight Line telt alleen de eerste keer op rij, want daarna heeft hij geen prioriteit. Test: `test/battle/grounded/fu_rocket_start.c`.
+
+### [v.0.0.1553] - Trail Mix wordt Hiking Trail: type naar de vorm van Gnometrotter
 - Jordi: "Hiking Trail is grappiger, en dan animatie, het idee was meer dat die per type verandert van de gnometrotter, dus of rock of ice of grass" · "niet afhankelijk van weer of omgeving".
 - Hiking Trail: fysiek, vast 90 power, 100 accuracy, 10 PP. Rock-vorm: Rock, 20% Accuracy −1; Ice-vorm: Ice, 10% bevriezen; Grass-vorm: Grass, 20% verlammen. Het movemenu toont het juiste type.
 - Animatie r2 per vorm (`docs/concept/moves/hiking_trail/r2/`; r1 = de oude weerversie); tests in `test/battle/grounded/fu_hiking_trail.c`.

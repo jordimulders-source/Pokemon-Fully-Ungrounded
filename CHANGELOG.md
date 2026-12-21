@@ -6794,3 +6794,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1510] - Mate-lijn: abilities, Pokédex, stats Rowmate
 - Jordi: "Rowmate support. hospitality en swift swim. Sipmate Vital Spirit / Hustle. Sipmate B pokedex, Rowmate A pokedex" · "stats mogen wel naar 505".
 - In de ROM en de battle sim: Sipmate Vital Spirit / Hustle + Pokédex B; Rowmate Hospitality / Swift Swim + Pokédex A, stats 100/60/90/85/100/70 (505), EV Special Defense 2.
+
+### [v.0.0.1511] - Pecklith-lijn: technische velden en voorstellen
+- Pecklith en Terroraxe: catch rate 45/45, EXP 71/177, Medium Fast, 30 cycli (naar Archen/Archeops). In de ROM en de battle sim.
+- Voorstellen categorie, abilities, stats, evolutie, egg group, geslacht en maten in `POKEMON.md` → Pecklith-lijn (open); lore en Pokédex wachten op Jordi.

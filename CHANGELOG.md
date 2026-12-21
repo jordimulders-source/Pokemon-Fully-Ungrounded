@@ -7068,3 +7068,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1556] - Hoatoxin zonder Updraft
 - Jordi: "updraft vind ik niet logisch nee". De TM kwam er automatisch bij (regel voor soorten met Tailwind of Air Slash); Hoatoxin is nu uitgezonderd, in de game en de battle sim.
 - Stinkling kreeg zo ook Acid Rain, Overkill en Disco Inferno, buiten de goedgekeurde TM-lijst om; ook uitgezonderd.
+
+### [v.0.0.1557] - Hiking Trail: eigen animatie met een pad en een landschap per vorm (r3)
+- Jordi: "de animaties vind ik niet goed, passen niet echt bij hiking trail, moetn eigenlijk een soort pad vormen en de achtergrond moet veranderen".
+- De achtergrond verandert in een canyon (Rock), ijsgrot (Ice) of groene heuvels (Grass); een pad (stapstenen, ijsschotsen, zandgrond met gras) groeit naar het doelwit, schoenafdrukken lopen eroverheen, klap met brokken of bladeren.
+- `data/battle_anim_scripts_fu_k.s`, `src/battle_anim_fu_k.c`, padstukken uit `tools/grounded/maptools/fu_trail_art.py`; GIF's in `docs/concept/moves/hiking_trail/r3/`.

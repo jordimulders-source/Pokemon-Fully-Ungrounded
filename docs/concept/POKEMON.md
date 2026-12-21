@@ -576,6 +576,21 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Voorstellen (Claude, 21 dec; keuze open):** categorie Capybarrel A "Barrel", B "Rolling"; Capykart A "Toy Car", B "Kart". Abilities Capybarrel A Own Tempo / Sturdy, B Oblivious / Bulletproof; Capykart A Own Tempo / Speed Boost, B Own Tempo / Rocket Start (nieuwe ability: de eerste aanval na binnenkomst krijgt +1 priority). Stats Capybarrel 60/55/75/30/50/30 (300); Capykart A 85/105/85/40/70/115 (500, snel), B 100/95/105/40/85/70 (495, stevig) (HP/Atk/Def/SpA/SpD/Spe). Evolutie A lv 28, B level-up met Rollout. Egg group Field; 50% vrouwelijk; 0,7 m / 45,0 kg en 1,5 m / 95,0 kg.
 - **Open:** lore, Pokédex, alle voorstellen hierboven, learnset, TM's, egg moves.
 
+### Missingraph.-lijn (glitch → bug → virus; Electric → Electric/Bug → Electric/Bug)
+- **Al besloten (25 nov, `IDEEEN.md` → Glitch → bug → virus, `sprites/glitch_lijn/SPEC.md`; Jordi, letterlijk):** "het is een puur digitaal wezen, een glitch die sentient wordt"; Bug vanaf fase 2, "maar puur conceptueel". Missingraph.: "een glitch met weinig vorm (...) erg missingno achtig". Errorlog: "meer gevormd en krijgt meer evil intenties"; "een bug die sentient is en controle krijgt over het scherm waar hij in zit". Malhydra: "volledig virus en is zoals een magneton een combinatie van fase 2's". Alle drie zweven (20 dec).
+- **Technische velden (Claude, 21 dec, naar Magnemite/Magneton/Magnezone, ook een Electric-lijn waarin de fases samengaan):** catch rate 190/60/30, EXP 65/163/268, Medium Fast, 20 cycli; kleur Missingraph. grijs. In de ROM.
+- **Voorstellen (Claude, 21 dec; keuze open):**
+  - Categorie: Missingraph. A "Glitch", B "Corrupted"; Errorlog A "Bug", B "Error"; Malhydra A "Virus", B "Malware".
+  - Pokédex Missingraph. A "A glitch in the digital world that became sentient. A face can just barely be made out in it.", B "A purely digital being that escaped from the digital world. It glitches whenever it moves."
+  - Pokédex Errorlog A "A sentient bug with evil intentions. It takes control of whatever screen it is inside.", B "Its form has grown clearer, and so have its evil intentions. Loose pixels still surround its body."
+  - Pokédex Malhydra A "Several Errorlog have merged into one full-fledged virus, each with its own wicked grin.", B "A virus that takes over computers like a Trojan. Seeing it happen could give anyone a heart attack."
+  - Abilities Missingraph. A Moody / Levitate, B Wonder Skin / Levitate. Errorlog A Cursed Body / Levitate, B Cursed Body / Infiltrator. Malhydra A Trojan (nieuw: zet bij binnenkomst de ability van de tegenstander uit) / Levitate, B Parental Bond (slaat twee keer boven halve HP) / Levitate, C Neutralizing Gas / Levitate.
+  - Stats (HP/Atk/Def/SpA/SpD/Spe): Missingraph. 45/35/45/70/45/60 (300); Errorlog 60/50/60/100/65/75 (410); Malhydra A 80/60/80/135/85/90 (530, snelle special), B 100/70/100/125/95/40 (530, trage tank).
+  - Evolutie: A lv 28 en lv 46; B lv 28 en daarna lv 40 met nog een Errorlog in het team.
+  - Genderloos; egg group A Mineral (zoals Porygon en Magnemite), B Amorphous (zoals Rotom).
+  - Maten: 0,8 m, 1,0 m en 2,0 m; gewicht A alle drie 0,1 kg (puur digitaal), B 5 / 12 / 60 kg.
+- **Open:** eventuele extra lore van Jordi, alle voorstellen hierboven, learnsets, TM's, egg moves.
+
 ### Guaraneye-lijn (creepy guaraná; Grass/Ghost → Grass/Ghost)
 - **Al besloten (25–26 nov, `sprites/guarana/SPEC.md`, `sprites/guarana_fase2/SPEC.md`):** 2 fases, Grass/Ghost; kruipende liaan met de vruchttrossen als hoofd(en); Guaraneye = dichte rode tros met een paar barstjes waar ogen door kijken, Guarangle = vertakte liaan met meerdere trossen, opengebarsten vol ogen die je aankijken. Toon (gekozen optie): "Starende ogen die je volgen, maar nog een Pokémon die je in je team wilt".
 - **Technische velden (Claude, 21 dec, naar Phantump/Trevenant, ook Ghost/Grass in 2 fases):** catch rate 120/60, EXP 62/166, Medium Fast, 20 cycli. In de ROM.

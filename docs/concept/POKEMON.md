@@ -550,6 +550,19 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Supernyx extra optie ability: Levitate / Flame Body (brandend lijf) in plaats van Aftermath. Singulord stats A (snel) past bij "onvoorstelbare snelheden".
 - **Open:** keuze uit alle voorstellen hierboven, daarna learnsets, TM's, egg moves.
 
+### Glyptot-lijn (glyptodon, regionaal fossiel; Rock/Normal → Rock/Normal)
+- **Al besloten (27 nov, `IDEEEN.md` → Regionale fossielen, `sprites/glyptodon/`):** 2 fases; Rock/Normal "en hij krijgt een eigen ability"; "hij moet vooral ook een goede wall zijn"; Glyptitan "staat klaar om zich te bracen met zijn schild". Tegenhanger: Pecklith → Terroraxe (Rock/Fighting, snelle physical sweeper).
+- **Technische velden (Claude, 21 dec, naar Tyrunt/Tyrantrum):** catch rate 45/45, EXP 72/182, Medium Fast, 30 cycli. In de ROM.
+- **Voorstellen (Claude, 21 dec; keuze open):**
+  - Eigen ability: A **Brace** = halve schade zolang hij die beurt zelf nog niet aan zet is geweest (traag zijn wordt een voordeel); B **Carapace** = halve schade van Fighting en Ground; C **Relic Shell** = wie na hem inwisselt krijgt de eerste klap half. Voorkeur Claude: A.
+  - Tweede ability: A Shell Armor, B Sturdy; voor beide fases hetzelfde.
+  - Stats (HP/Atk/Def/SpA/SpD/Spe): Glyptot 65/60/105/30/70/25 (355); Glyptitan A 105/85/145/40/115/30 (520, pure wall), B 110/115/145/40/85/30 (525, wall die terugslaat).
+  - Evolutie: A lv 40 (zoals Lileep), B lv 30 (zoals Shieldon).
+  - Categorie: Glyptot A "Armored", B "Dome Shell"; Glyptitan A "Bulwark", B "Colossus".
+  - Egg group: A Field, B Monster (zoals de meeste fossielen). Geslacht: A 12,5% vrouwelijk (zoals alle fossielen), B 50%.
+  - Maten: 0,7 m / 60 kg en 1,8 m / 900 kg.
+- **Open:** lore en Pokédex (wacht op Jordi), alle voorstellen hierboven, learnset, TM's, egg moves, naam van het fossiel-item.
+
 ### Guaraneye-lijn (creepy guaraná; Grass/Ghost → Grass/Ghost)
 - **Al besloten (25–26 nov, `sprites/guarana/SPEC.md`, `sprites/guarana_fase2/SPEC.md`):** 2 fases, Grass/Ghost; kruipende liaan met de vruchttrossen als hoofd(en); Guaraneye = dichte rode tros met een paar barstjes waar ogen door kijken, Guarangle = vertakte liaan met meerdere trossen, opengebarsten vol ogen die je aankijken. Toon (gekozen optie): "Starende ogen die je volgen, maar nog een Pokémon die je in je team wilt".
 - **Technische velden (Claude, 21 dec, naar Phantump/Trevenant, ook Ghost/Grass in 2 fases):** catch rate 120/60, EXP 62/166, Medium Fast, 20 cycli. In de ROM.

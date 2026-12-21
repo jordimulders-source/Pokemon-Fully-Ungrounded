@@ -6703,13 +6703,17 @@ static const u16 sHuacasaEggMoveLearnset[] = {
     MOVE_IMPRISON,
     MOVE_UNAVAILABLE,
 };
-static const u16 sHornletEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sHornletEggMoveLearnset[] = {
+    MOVE_FEINT,
+    MOVE_DETECT,
+    MOVE_HELPING_HAND,
+    MOVE_RETALIATE,
     MOVE_UNAVAILABLE,
 };
-static const u16 sImpalarEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sImpalarEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sKudoroEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sKudoroEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sMissingraphEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)

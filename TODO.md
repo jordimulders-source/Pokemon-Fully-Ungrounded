@@ -52,7 +52,7 @@ Af en van de lijst (met namen): o.a. Flytron → Buzzquito, Rufflet (regional) �
 - **Nieuwe evoluties:** Kecleon → leguaan (Galápagos), Flamigo-evolutie. (Pinsir → tor/kaiju gestopt, 23 nov; zie `docs/concept/sprites/pinsir_evo/SPEC.md`.)
 - **Regional forms:** Tiwanaku-Golett/Golurk, Venomoth-vuurvlieg (Electric/Fire), Heliamphora-Bellsprout-lijn, Combee als carpenter bee, Yanma/Yanmega Dragon, yareta/Copiapoa (Rock-Cacnea?), Spheal/Sealeo + zeeleeuw-eindvorm (neiging), Natu/Xatu Nazca-kolibrie (genomineerd), Galápagos-vormen.
 - **Nieuwe Pokémon:** Rock/Water-lijn fontein ↔ gargoyle (Jordi, 16 nov; richting open, uitwerking niet forceren), Nazca-astronaut, Golofa-kever, aardappel/maïs-lijn, guácharo, rode oeakari + witgezichtsaki, capibara, Norowara en Kyonpan.
-- **Regionale fossielen:** Glyptot/Glyptitan eigen ability (later); besluiten in `IDEEEN.md` → "Regionale fossielen".
+- **Regionale fossielen:** fossiel-items voor Pecklith en Glyptot (naam, vindplaats); besluiten in `IDEEEN.md` → "Regionale fossielen".
 - **Dragon (Jordi, 27 nov):** "eigenlijk blijft alleen dragon echt achter, dus dat is nog huiswerk voor mij, maar dat ga ik pas doen als ik een goed idee heb" (telling per lijn in `docs/concept/DEX_IN_ROM.md`). Early route insect: "komt misschien nog later".
 - **Brainstorm:** evoluties voor Shuckle, Ninjask, Sableye, Mawile, Manectric, Absol, Glalie; regionale Tropius; nog een Mr. Mime-vorm.
 - Geschrapt (Jordi, 23 nov): vicuña → guanaco, carnavalspauw; Fire/Water-Pokémon is gedaan (onderwater-Oddish-lijn). Geschrapt (Jordi, 20 nov): regionale vogel die eindigt als condor, Lanturn-evolutie, brandweerhond-Growlithe, opossum (verwerkt in Abra).

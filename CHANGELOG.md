@@ -6515,7 +6515,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - In de ROM: categorie Snow Globe (Globsnail) en Comet (Cryomet); Pokédex B voor alle drie; Globsnail Shell Armor / Ice Body, Clionice Ice Body / Thick Fat; Globsnail → Clionice lv 24 → Cryomet lv 44; 50% vrouwelijk.
 - "Cracked Globe" is 13 tekens (max 12): nog open. Cryomet krijgt een nieuwe ability (voorstellen open).
 
-### [v.0.0.1452] - Bootoo compleet
+### [v.0.0.1452] - Gumfish-lijn: lore en voorstellen
+- Lore van Gumfish en Blobble (Jordi, letterlijk) in `POKEMON.md` → Gumfish-lijn. Technische velden in de ROM en de battle sim (catch rate 190/75, EXP 58/164, Medium Fast, 20 cycli, naar Barboach/Whiscash). Voorstellen voor categorie, Pokédex, abilities, stats, evolutie, egg group en maten wachten op Jordi.
+
+### [v.0.0.1453] - Bootoo compleet
 - Jordi: "Ja, alles goed, zet het in de ROM". Learnset (37 moves):
   1 Astonish · 1 Growl · 4 Leer · 6 Peck · 7 Night Shade · 10 Foresight · 12 Confuse Ray · 14 Fake Tears · 15 Mean Look · 17 Pluck · 18 Glare · 21 Ominous Wind · 23 Spite · 24 Air Cutter · 25 Hypnosis · 27 Shadow Sneak · 29 Aerial Ace · 30 Hex · 31 Miracle Eye · 32 Scary Face · 34 Mind Reader · 36 Disable · 37 Roost · 38 Crunch · 40 Hyper Voice · 42 Curse · 43 Air Slash · 44 Dream Eater · 45 Eerie Spell · 46 Shadow Ball · 48 Grudge · 50 Double-Edge · 52 Poltergeist · 53 Brave Bird · 55 Perish Song · 57 Hurricane · 58 Boomburst
 - TM's (37): Defog, Calm Mind, Toxic, Hidden Power, Sunny Day, Taunt, Hyper Beam, Light Screen, Protect, Rain Dance, U-turn, Return, Psychic, Shadow Ball, Double Team, Reflect, Brave Bird, Nasty Plot, Facade, Secret Power, Rest, Trick Room, Dark Pulse, Shadow Siphon, Weather Ball, Snarl, Roost, Thunder Wave, Will-O-Wisp, Tailwind, Hex, Substitute, Baton Pass, Knock Off, Jump Scare, Updraft; HM Flash.

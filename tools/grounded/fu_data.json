@@ -340,5 +340,7 @@
     "category": "Comet",
     "description": ["The older it gets, the thinner yet", "stronger the ice plates it fires. It", "could survive a collision with the sun."],
     "gender": "PERCENT_FEMALE(50)"
-  }
+  },
+  "GUMFISH": {"catchRate": 190, "expYield": 58, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20},
+  "BLOBBLE": {"catchRate": 75, "expYield": 164, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20}
 }

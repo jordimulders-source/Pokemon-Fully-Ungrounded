@@ -3614,9 +3614,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Unknown"), // VOORLOPIG
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It leaps and hurls itself forward like a\n"
+            "thrown spear. Its wooden horns break\n"
+            "easily and take years to grow back."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -3672,9 +3673,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Unknown"), // VOORLOPIG
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "They fight each other constantly. The\n"
+            "one that wins the most battles becomes\n"
+            "the alpha of the herd."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -3730,9 +3732,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Unknown"), // VOORLOPIG
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "A noble Pokémon that spars only as a\n"
+            "gentleman would. The males serve as\n"
+            "bodyguards to the females."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -4704,16 +4707,16 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_GLYPTITAN] = // "Glyptitan"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 105,
+        .baseAttack    = 75,
+        .baseDefense   = 180,
+        .baseSpeed     = 30,
+        .baseSpAttack  = 40,
+        .baseSpDefense = 90,
         .types = MON_TYPES(TYPE_ROCK, TYPE_NORMAL),
         .catchRate = 45,
         .expYield = 182,
-        .evYield_HP = 1, // VOORLOPIG
+        .evYield_Defense = 2,
         .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
         .eggCycles = 30,
         .friendship = STANDARD_FRIENDSHIP,

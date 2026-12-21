@@ -6965,3 +6965,21 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1537] - Sloshie-lijn: lore en voorstellen ronde 2
 - Lore van Sloshie, Saunowman en Yetitowel (Jordi, letterlijk) in `POKEMON.md` → Sloshie-lijn.
 - Voorstellen Pokédex, abilities en signature move op basis van de lore (open).
+
+### [v.0.0.1538] - Mate-lijn helemaal compleet: learnsets, TM's, egg moves
+- Jordi: "Learnset goed, TM's en egg moves ook prima".
+- In de ROM en de battle sim: learnsets Sipmate (tot lv 40 Hydro Pump) en Rowmate (lv 0 Flip Turn; Helping Hand, Aqua Ring, Grassy Terrain op lv 1; Life Dew, Pollen Puff, Hydro Steam, Strength Sap, Wish, Water Spout), TM's (Rowmate ook Ice Beam, Super Splash, Waterfall), egg moves Synthesis, Soak, Ingrain, Refresh, Grass Whistle, Mist.
+- Geen `// VOORLOPIG` meer: de lijn is helemaal compleet.
+
+### [v.0.0.1539] - Glyptot-lijn: stats Glyptitan
+- Jordi: "Stats Glyptitan akkoord". In de ROM en de battle sim: 105/75/180/40/90/30 (HP/Atk/Def/SpA/SpD/Spe, 520), EV Defense 2.
+
+### [v.0.0.1540] - Hornlet-lijn: Pokédex
+- Jordi: "nee we gaan geen nieuwe sprites maken voor nu, later mogelijk wel, pokedex A, B, A en een signature move steel met zwaarden ok".
+- In de ROM en de battle sim: Pokédex-teksten van Hornlet, Impalar en Kudoro.
+- Voorstellen naam signature move, learnset, TM's en egg moves in `POKEMON.md` → Hornlet-lijn (open).
+
+### [v.0.0.1541] - Evolutievoorwaarde "soort in het team" telt zichzelf niet mee
+- `IF_SPECIES_IN_PARTY` (`src/pokemon.c`) telde de evoluerende Pokémon zelf mee; Errorlog zou zo altijd op lv 40 evolueren. Nu is er echt nog een Errorlog nodig.
+- Jordi: "enige probleem is dat je dan 2 errorlog evoluties tegelijkertijd kan hebben". Dat gebeurt niet: evoluties gaan één voor één, dus na de eerste Malhydra heeft de tweede geen andere Errorlog meer (met een derde Errorlog erbij wel).
+- Test: `test/battle/grounded/fu_errorlog_evolutie.c` (beide gevallen).

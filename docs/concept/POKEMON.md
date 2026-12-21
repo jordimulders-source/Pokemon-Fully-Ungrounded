@@ -493,7 +493,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Jordi (21 dec, letterlijk):** "Competitive goede idd, al animatie voor calamity?" In de ROM: Blasphlamous Moxie / **Competitive**. Calamity heeft nog geen eigen animatie (geleend: Infernal Parade, GIF in `docs/concept/moves/calamity/geleend/`).
 - **Open:** vervanger Moxie (Grim Neigh of Soul-Heart), stats, maten (0,5 m / 8,0 kg en 1,8 m / 95,0 kg), learnset, TM's, egg moves, eigen animatie Calamity.
 
-### Mate-lijn (Sipmate → Rowmate; Grass/Water → Grass/Water)
+### Mate-lijn (Sipmate → Rowmate; Grass/Water → Grass/Water) — helemaal compleet
 - **Al besloten (16–17 nov, `IDEEEN.md` → Mate-lijn, `sprites/mate/SPEC.md`, `sprites/mate_fase2/SPEC.md`):** Sipmate = mate-kalebas met handen en voeten, masker met aña-aña-hoorntjes, oogholen waar het groen van de bladeren uit komt; Rowmate = kano met een bladerventje dat roeit met twee bombillas als peddels, voorin de yerba, achterin warm water. Lore Rowmate (Jordi, 16 nov, letterlijk): "het ventje zit aan de onderkant vast aan de kalebas en levert uit zijn eigen lichaam wat ongelimiteerd kan bijvullen dus de mate poeder. Water kan die zelf ook creëren, want hij is grass/water"; het ventje was in fase 1 "vooral de drijvende kracht".
 - **Technische velden (Claude, 21 dec, naar Petilil/Lilligant, ook een Grass-lijn in 2 fases):** catch rate 190/75, EXP 56/168, Medium Fast, 20 cycli. In de ROM.
 - **Lore Sipmate (Jordi, 21 dec, letterlijk):** "sipmate is een druk baasje, de bladeren zijn gevormd tot een extreem harde werker die continu bezig is met zoveel mogelijk goede kwaliteit mate bezorgen door de hele Sielo regio heen."
@@ -505,7 +505,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Voorstel learnset (Claude, 21 dec; open):** Sipmate: 1 Pound, 1 Absorb, 4 Water Gun, 7 Quick Attack (druk baasje), 10 Work Up (harde werker), 13 Mega Drain, 16 Aqua Jet, 19 Bubble Beam, 22 Leech Seed, 25 Seed Bomb, 28 Water Pulse, 31 Giga Drain, 34 Aqua Tail, 37 Energy Ball, 40 Hydro Pump. Rowmate: 0 Flip Turn (roeien); 1 Flip Turn, Pound, Absorb, Helping Hand (teams), Aqua Ring, Grassy Terrain (planten genereren); verder alles van Sipmate op hetzelfde level, plus 30 Life Dew (water serveren aan het team), 33 Pollen Puff (heelt een teamgenoot), 39 Hydro Steam (heet water), 42 Strength Sap, 45 Wish, 48 Water Spout (eigen water).
 - **Voorstel TM's (Claude, 21 dec; open, Ungrounded-TM-lijst):** beide Toxic, Hidden Power, Sunny Day, Rain Dance, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Scald, Giga Drain, Bullet Seed, Solar Beam, Energy Ball, Weather Ball, Seltzer Surge, Pollen Haze, Light Screen, Reflect, Icy Wind (koud water), Surf, Dive; alleen Rowmate: Ice Beam, Super Splash, Waterfall.
 - **Voorstel egg moves (Claude, 21 dec; open):** Synthesis, Soak, Ingrain, Refresh, Grass Whistle, Mist.
-- **Open:** learnset, TM's, egg moves (voorstellen hierboven).
+- **Gekozen (Jordi, 21 dec, letterlijk):** "Learnset goed, TM's en egg moves ook prima". Learnsets, TM's en egg moves hierboven in de ROM. **Lijn helemaal compleet** (geen `// VOORLOPIG`).
 
 ### Flytron-lijn (robotvlieg → robotmug; Bug/Electric → Poison/Electric)
 - **Al besloten (20–22 nov, `sprites/vlieglijn_fase1/SPEC.md`, `sprites/vlieglijn_fase2/SPEC.md`, `IDEEEN.md`):** Flytron = robotische huisvlieg, LED-ogen (blij ^ ^), stroomkabelpoten; Buzzquito = robotmug, boos paars LED-vizier, robotnaald, vliegend. Evolutie: "Omdat het maar 2 fases is kan die ook prima op lvl 30 pas evolueren ofzo" (Jordi, 20 nov). Mug: "iets minder early route, een beetje zoals Kricketot in Sinnoh; verschijnt zodra je in lager/warmer gebied komt" (Jordi). Inspiratie Buzzquito (hierboven): zoemen, de steek, ziektes; idee: een steek die gif + verlamming kan geven.
@@ -625,7 +625,8 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Glyptitan: 0 Spiky Shield (de stekel) · 1 Spiky Shield · 1 Horn Attack · 1 Wide Guard · 1 Tackle · 1 Defense Curl · 5 Rollout · 9 Rapid Spin · 13 Rock Tomb · 17 Headbutt · 20 Ancient Power · 23 Rock Polish · 26 Rock Slide · 29 Body Slam · 32 Iron Defense · 36 Smart Strike (de stekel) · 38 Stealth Rock · 42 Body Press · 46 Double-Edge · 50 Stone Edge · 54 Slack Off (herstel voor de wall) · 58 Heavy Slam · 62 Head Smash.
 - **Voorstel TM's (Claude, 21 dec; open):** beide Toxic, Hidden Power, Sunny Day, Rain Dance, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Reflect, Iron Head, Earthquake, Sandstorm, Stealth Rock, Rock Tomb, Stone Edge, High Horsepower, Strength, Rock Smash; alleen Glyptitan Heavy Slam, Hyper Beam.
 - **Voorstel egg moves (Claude, 21 dec; open):** Curse, Endure, Head Smash, Counter.
-- **Open:** tweede ability, categorie, egg group, geslacht (A/B hierboven), stats Glyptitan, Pokédex, learnset, TM's, egg moves, naam van het fossiel-item.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "Stats Glyptitan akkoord". In de ROM: Glyptitan 105/75/180/40/90/30 (520), EV Defense 2 (Claude).
+- **Open:** tweede ability, categorie, egg group, geslacht (A/B hierboven), Pokédex, learnset, TM's, egg moves, naam van het fossiel-item.
 
 ### Hornlet-lijn (dikdik → impala → kudu; Normal → Normal/Steel → Normal/Steel)
 - **Al besloten (24–27 nov, hierboven → Impala-lijn, `IDEEEN.md` → Impala-lijn):** hoorns als gevechtswapens (zwaarden, speren), bij Impalar en Kudoro echt van metaal; Hornlet heeft korte houten speren met een metalen uiteinde. Lichaam brons → zilver → goud, het staal wordt per fase sterker. Uitstraling: Hornlet nieuwsgierig, Impalar stoïcijns, Kudoro koninklijk en kalm.
@@ -641,7 +642,15 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Pokédex Impalar A "So common in safari areas that most visitors find it dull. Herds are led by whoever wins the most fights.", B "They fight each other constantly. The one that wins the most battles becomes the alpha of the herd."
   - Pokédex Kudoro A "A noble Pokémon that spars only as a gentleman would. The males serve as bodyguards to the females.", B "Females have shorter horns but hold more sway in the herd. The males act as their bodyguards."
   - Vraag: kortere hoorns bij de vrouwtjes van Kudoro alleen in de Pokédex, of ook een eigen vrouwelijke sprite?
-- **Open:** alle voorstellen hierboven, learnset, TM's, egg moves.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "nee we gaan geen nieuwe sprites maken voor nu, later mogelijk wel, pokedex A, B, A en een signature move steel met zwaarden ok". In de ROM: Pokédex Hornlet A, Impalar B, Kudoro A. Geen vrouwelijke sprite voor Kudoro (later mogelijk wel). Signature move Kudoro: Steel, fysiek, 90, 100%, hogere critkans, snijdend (Sharpness); nog niet in de code, naam open.
+- **Voorstel naam signature move (Claude, 21 dec; open), vrij in de repo:** A Twin Blades (twee hoorns als zwaarden; advies), B Honor Blade (nobel), C Royal Duel (sparren als gentlemen).
+- **Voorstel learnset (Claude, 21 dec; open; uitgaand van evolutie lv 18/36):**
+  - Hornlet: 1 Tackle · 1 Leer · 4 Quick Attack · 7 Focus Energy · 10 Horn Attack · 13 Double Kick · 16 Headbutt · 20 Fury Attack · 24 Take Down · 28 Bounce · 32 Agility · 37 Jump Kick · 42 Double-Edge.
+  - Impalar: 0 Smart Strike · 1 Cut · de moves van Hornlet op dezelfde levels · 22 Slash · 26 X-Scissor (gekruiste hoorns) · 30 Swords Dance · 34 Iron Head · 40 Sacred Sword · 45 Thrash (vecht continu).
+  - Kudoro: 0 signature move · 1 Smart Strike · 1 Cut · 1 Noble Roar · 1 Wide Guard (bodyguard) · de moves van Impalar op dezelfde levels · 48 King's Shield (bodyguard) · 52 Megahorn.
+- **Voorstel TM's (Claude, 21 dec; open):** alle drie Toxic, Hidden Power, Sunny Day, Rain Dance, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Taunt, Brick Break, Swords Dance, X-Scissor, Iron Head, Wild Charge, High Horsepower, Cut, Strength, Rock Smash; Impalar en Kudoro ook Earthquake, Close Combat, Stone Edge, Reflect; alleen Kudoro Hyper Beam en Heavy Slam.
+- **Voorstel egg moves (Claude, 21 dec; open):** Feint, Detect, Helping Hand, Retaliate.
+- **Open:** categorie, abilities, stats, evolutie, egg group, geslacht, maten, naam signature move, learnset, TM's, egg moves.
 
 ### Capybarrel-lijn (Capybarrel → Capykart; Normal → Normal)
 - **Al besloten (22–25 nov, `IDEEEN.md` → Capybarrel, `sprites/capybarrel/SPEC.md`, `sprites/capykart/SPEC.md`):** beide puur Normal, geen Water, ook niet als thema; 2 fases. Capybarrel: "gewoon een capybara in pokemon stijl met een barrel om zijn lichaam, maar die wel nog kan lopen". Capykart: "wanneer die evolved, evolved het hout ook en wordt het een soort houten autotje"; "De capybara is de auto trouwens he. Zijn hoofd steekt er alleen uit, het autotje is zijn lichaam".

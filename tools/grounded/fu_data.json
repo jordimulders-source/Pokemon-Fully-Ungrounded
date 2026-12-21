@@ -263,9 +263,17 @@
     "voorlopig": ["stats", "abilities", "levelUp", "eggMoves", "tm"]
   },
   "PICAPAU": {
+    "category": "Woodpecker",
+    "description": ["There are stories of Picapau that", "have bred with Pikachu. It has no idea", "how much it resembles one."],
+    "evolutions": [["EVO_ITEM", "ITEM_THUNDER_STONE", "PICARAIO"]],
+    "eggGroups": ["EGG_GROUP_FLYING", "EGG_GROUP_FIELD"], "height": 4,
     "catchRate": 190, "expYield": 112, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 10
   },
   "PICARAIO": {
+    "category": "Storm Chaser",
+    "description": ["Electricity leaves its body on its own,", "but never as a large shock. In a", "thunderstorm, it tries to be struck", "by lightning as often as it can."],
+    "abilities": ["ABILITY_DRIZZLE", "ABILITY_LIGHTNING_ROD", "ABILITY_NONE"],
+    "eggGroups": ["EGG_GROUP_FLYING", "EGG_GROUP_FIELD"],
     "catchRate": 75, "expYield": 243, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 10
   }
 }

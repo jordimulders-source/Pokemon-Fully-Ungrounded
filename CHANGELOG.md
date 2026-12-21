@@ -6416,3 +6416,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1424] - Picapau-lijn: lore en technische velden
 - Lore van Jordi voor Picapau en Picaraio letterlijk in `POKEMON.md` (nieuwe sectie Picapau-lijn), met voorstellen voor categorie, Pokédex, abilities, stats, evolutie en egg group (keuze open).
 - In de ROM en de battle sim (naar Pikachu/Raichu): catch rate 190/75, EXP 112/243, Medium Fast, 10 cycli (`fu_data.json`).
+
+### [v.0.0.1425] - Picapau-lijn: categorie, Pokédex, Picaraio-abilities, evolutie
+- Jordi: "Storm Chaser, Drizzle en Lightning Rod, Thunder Stone, Flying/Field, woodpecker, pokedex entries allebei B". In de ROM en de battle sim: categorie Woodpecker / Storm Chaser, Pokédex B voor beide, Picaraio Drizzle / Lightning Rod, Picapau → Picaraio met een Thunder Stone, egg group Flying/Field, Picapau 0,4 m (zoals Pikachu). Weer-uitleg (opwaartse luchtstroom → regen en bliksem) in `POKEMON.md`.

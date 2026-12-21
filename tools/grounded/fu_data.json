@@ -403,12 +403,15 @@
   "ORBIWATCH": {"catchRate": 45, "expYield": 147, "growthRate": "GROWTH_SLOW", "eggCycles": 40, "stats": [60, 50, 90, 45, 100, 75], "evYield": {"SpAttack": 2}, "category": "Satellite", "evolutions": [["EVO_LEVEL", 55, "COSMODOME"]], "height": 18, "weight": 2800, "pokemonScale": 256, "pokemonOffset": 0, "trainerScale": 256, "trainerOffset": 0, "abilities": ["ABILITY_LEVITATE", "ABILITY_DOWNLOAD", "ABILITY_NONE"], "gender": "MON_GENDERLESS", "eggGroups": ["EGG_GROUP_MINERAL"]},
   "COSMODOME": {"catchRate": 45, "expYield": 300, "growthRate": "GROWTH_SLOW", "eggCycles": 40, "stats": [85, 70, 125, 70, 135, 115], "evYield": {"SpAttack": 3}, "category": "Station", "height": 120, "weight": 9999, "pokemonScale": 256, "pokemonOffset": 0, "trainerScale": 1352, "trainerOffset": 18, "abilities": ["ABILITY_LEVITATE", "ABILITY_DOWNLOAD", "ABILITY_NONE"], "gender": "MON_GENDERLESS", "eggGroups": ["EGG_GROUP_MINERAL"]},
   "HORNLET": {
+    "description": ["It leaps and hurls itself forward like a", "thrown spear. Its wooden horns break", "easily and take years to grow back."],
     "catchRate": 190, "expYield": 59, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20
   },
   "IMPALAR": {
+    "description": ["They fight each other constantly. The", "one that wins the most battles becomes", "the alpha of the herd."],
     "catchRate": 90, "expYield": 133, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20
   },
   "KUDORO": {
+    "description": ["A noble Pokémon that spars only as a", "gentleman would. The males serve as", "bodyguards to the females."],
     "catchRate": 45, "expYield": 253, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20
   },
   "GNOMINI": {"catchRate": 190, "expYield": 59, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20, "bodyColor": "BODY_COLOR_PINK", "gender": "MON_MALE", "stats": [50, 50, 50, 40, 30, 50], "evYield": {"HP": 1}, "evolutions": [["EVO_LEVEL", 20, "GNOMAD"]]},

@@ -515,6 +515,19 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Maten: Gnomini 0,3 m / 5 kg, Gnomad 0,7 m / 20 kg, Gnometrotter 1,1 m, Rock 120 kg, Ice 60 kg, Grass 45 kg.
 - **Open:** lore van Jordi, daarna categorie en Pokédex; alle voorstellen hierboven; learnset, TM's, egg moves.
 
+### Sputnot-lijn (Spoetnik → satelliet → ruimtestation; Steel/Cosmic, pseudo)
+- **Al besloten (17–25 nov, `IDEEEN.md` → Steel/Cosmic-lijn, `sprites/satelliet_lijn/SPEC.md`, `sprites/satelliet_fase2/SPEC.md`, `sprites/satelliet_fase3/SPEC.md`):** pure machine met eigen persoonlijkheid (zoals Klink, Magnemite, Porygon), 1 oog, wordt per fase groter en complexer; Sputnot is onderdeel van Orbiwatch en Cosmodome; de lijn is de pseudo, naast de Stellet-lijn.
+- **Over Cosmodome (Jordi, 19 dec, bij de cries, letterlijk):** "Het hele idee van cosmodome is dat het op een nette ordenlijke satelliet lijkt, maar dat die helemaal rogue is gegaan"
+- **Signature moves (Jordi, 20 dec, `COSMIC.md`; zitten in de code):** Orbital Strike (90, raakt altijd, ook in Fly/Dig/Dive; voorlopig special, volgt uit de stats) en Docking (geneest 50%, Def +1). Jordi: "Wordt docking niet te sterk? Of misschien kunnen we daar gewoon in de stats rekening mee houden".
+- **Technische velden (Claude, 21 dec, naar de andere pseudo's in de repo):** catch rate 45, EXP 60/147/300, Slow, 40 cycli. In de ROM.
+- **Voorstellen (Claude, 21 dec; keuze open):** (stats HP/Atk/Def/SpA/SpD/Spe)
+  - Stats Cosmodome A 85/70/125/135/115/70 (600, trage special tank met Docking), B 80/70/95/145/90/120 (600, snelle special sweeper; Docking minder sterk door lagere bulk). Sputnot 40/35/65/70/55/35 (300), Orbiwatch 60/50/90/100/75/45 (420) bij A; 40/35/45/75/45/60 (300) en 60/50/70/105/65/70 (420) bij B.
+  - Abilities A hele lijn Levitate / Download, B Levitate / Analytic, C Cosmodome krijgt een nieuwe ability Signal Jam (tegenstanders kunnen de beurt dat hij binnenkomt geen statusmoves gebruiken) naast Levitate.
+  - Evolutie A lv 25 en 50, B lv 30 en 55.
+  - Categorie Sputnot A "Beacon", B "Signal"; Orbiwatch A "Satellite", B "Observer"; Cosmodome A "Station", B "Rogue Base" (max. 12 tekens).
+  - Genderloos, egg group Mineral. Maten 0,6 m / 83,6 kg (de echte Spoetnik), 1,8 m / 280,0 kg, 12,0 m / 999,9 kg.
+- **Open:** lore van alle drie (Jordi), daarna Pokédex; alle voorstellen hierboven, learnset, TM's, egg moves.
+
 ### Huacasa (levende Inca-tempel, Ghost/Rock, single stage)
 - **Al besloten (23 nov, `sprites/tempel/SPEC.md`), Jordi letterlijk:** "In game gaat het een soort fake out worden, static pokemon, groot zoals snorlax en qua data helemaal groot. Het is een tempel die leeft, ghost/rock. De speler denkt dat het een ingang is in game en dan blijkt de hele tempel tot leven te komen, inca tempel idee" · "het idee erachter, dat een tempel na tig jaar tot leven komt. Hij heeft wel ogen, maar dat is dan licht die vanuit gaten in de architectuur komt" · "Is een single stage". Geen legendary, wel een static encounter.
 - **Technische velden (Claude, 21 dec, naar Snorlax):** catch rate 25, EXP 189, Slow, 40 cycli. In de ROM.

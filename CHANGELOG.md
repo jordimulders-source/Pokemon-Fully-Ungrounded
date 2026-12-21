@@ -6401,3 +6401,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1420] - Bootoo: categorie en Pokédex
 - Jordi: "Pokedex A, Soul Gazer. Shadow Tag goed maar misschien een nieuwe unieke ability". Bootoo heet nu in de ROM categorie Soul Gazer, met Pokédex A (het gerucht van tien jaar ongeluk).
 - Voorstellen voor een nieuwe unieke ability (Ill Omen, Soul Stare, Infinity Maw) in `POKEMON.md` → Bootoo; abilities nog open.
+
+### [v.0.0.1421] - Bootoo: nieuwe ability-voorstellen
+- Jordi: Ghost-moves doen Bootoo al niets (Soul Stare vervalt). Uitleg Shield Dust/Covert Cloak tegenover Ill Omen, en nieuwe voorstellen (Soul Gaze, Ill Fate, Haunting Stare) in `POKEMON.md` → Bootoo.

@@ -1675,17 +1675,17 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_CHISELCUB] = // "Chiselcub"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 50,
+        .baseAttack    = 60,
+        .baseDefense   = 60,
+        .baseSpeed     = 50,
+        .baseSpAttack  = 30,
+        .baseSpDefense = 40,
         .types = MON_TYPES(TYPE_ROCK),
         .catchRate = 190,
         .expYield = 56,
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .evYield_Defense = 1,
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 15,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
@@ -1727,6 +1727,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(Chiselcub)
+        .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_MOSAGUAR}),
         .levelUpLearnset = sChiselcubLevelUpLearnset,
         .teachableLearnset = sChiselcubTeachableLearnset,
         .eggMoveLearnset = sChiselcubEggMoveLearnset,
@@ -1744,7 +1745,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .catchRate = 90,
         .expYield = 170,
         .evYield_Defense = 2,
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 15,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,

@@ -10089,6 +10089,20 @@ void BS_SaunaSessionNextTarget(void)
         TrySetSleep(cmd->nextInstr, cmd->unaffectedInstr);
 }
 
+// FU: Sauna Session: wie in slaap viel, heelt ook helemaal (Jordi, 21 dec)
+void BS_SaunaSessionHealTarget(void)
+{
+    NATIVE_ARGS(const u8 *failInstr);
+
+    if (IsBattlerAtMaxHp(gBattlerTarget) || gBattleMons[gBattlerTarget].volatiles.healBlockTimer)
+    {
+        gBattlescriptCurrInstr = cmd->failInstr;
+        return;
+    }
+    SetHealAmount(gBattlerTarget, GetNonDynamaxMaxHP(gBattlerTarget));
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
 void BS_CheckTeaTimeTargets(void)
 {
     NATIVE_ARGS(const u8 *failInstr);

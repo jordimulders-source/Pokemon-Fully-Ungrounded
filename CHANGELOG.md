@@ -6922,6 +6922,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - In de ROM en de battle sim: evolutie lv 35; Glyptot 65/60/105/30/70/25 (355), EV Defense 1; maten 0,7 m / 60 kg en 1,8 m / 900 kg.
 - Lore letterlijk vastgelegd; voorstellen stats Glyptitan, Pokédex, learnset, TM's en egg moves in `POKEMON.md` → Glyptot-lijn.
 
-### [v.0.0.1528] - Grainglass-lijn: technische velden en voorstellen
+### [v.0.0.1528] - Grainglass-lijn: technische velden, lore en voorstellen
 - Grainglass, Brainglass, Mainglass: catch rate 200/100/50, EXP 58/130/245, Medium Slow, 20 cycli (naar Solosis/Duosion/Reuniclus). In de ROM en de battle sim.
-- Voorstellen categorie, abilities, stats, evolutie, egg groups, geslacht, maten en signature-idee in `POKEMON.md` → Grainglass-lijn (open); lore en Pokédex wachten op Jordi.
+- Lore van Grainglass, Brainglass en Mainglass (Jordi, letterlijk) en voorstellen ronde 2 (categorie, Pokédex, abilities, stats, evolutie, egg groups, geslacht, maten, signature move) in `POKEMON.md` → Grainglass-lijn; keuzes wachten op Jordi.

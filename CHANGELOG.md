@@ -6618,6 +6618,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "1 nee en ja maak nieuwe animaties voor de moves". Eigen animaties r1 (`data/battle_anim_scripts_fu_i.s`, `src/battle_anim_fu_i.c`): Derail (groene spookvlammen, high-speed-achtergrond, spookvuur naar het doelwit, roestig schroot, roestrode terugslag) en Full Steam (stoomstoten, roetgrijze snelheid, stoomwolk, staalsplinters). GIF's in `docs/concept/moves/derail/r1/` en `full_steam/r1/`.
 - Learnset-voorstellen ronde 2–4 (status-moves, Gyro Ball, Accelerock, Steamroller, Smokescreen alleen Hexpress lv 1, Gear Grind bij de evolutie, Derail lv 34; Jordi: "Metal claw is onzin, welke klauwen?") in `POKEMON.md`. Jordi: "Nee astonish is geen evo move": alleen Gear Grind bij de evolutie, Astonish op lv 17.
 
-### [v.0.0.1476] - Mate-lijn: technische velden en voorstellen
+### [v.0.0.1476] - Pitaling-lijn: categorie, Pokédex, stats Pitarex
+- Jordi: "Dragonfruit, Thicket, Guardian; Pokédex B voor alle drie." · "stats B".
+- In de ROM en de battle sim: categorie Dragonfruit / Thicket / Guardian; Pokédex B; Pitarex 85/120/95/70/80/80 (530), EV Attack 3.
+- Nieuwe voorstellen voor abilities (één set voor de hele lijn, met Surge Surfer voor gras) en evolutielevels (Gible/Axew) in `POKEMON.md`.
+
+### [v.0.0.1477] - Mate-lijn: technische velden en voorstellen
 - Sipmate en Rowmate: catch rate 190/75, EXP 56/168, Medium Fast, 20 cycli (naar Petilil/Lilligant) in `fu_data.json` en de ROM.
 - Voorstellen (categorie, Pokédex, abilities, stats, evolutie, egg groups, maten) in `docs/concept/POKEMON.md` → Mate-lijn; wachten op Jordi.

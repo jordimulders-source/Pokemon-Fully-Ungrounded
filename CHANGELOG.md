@@ -6378,7 +6378,17 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Evolutie lvl 22", "Crane fly en harvestman, B en A lore", "Tillegs A ability". Tillegs: Crane Fly, Intimidate / Rattled, Pokédex B, evolueert op lv 22 in Harvestilt, EV HP 1 (Jordi: "speed EV ook beetje gek"). Harvestilt: Harvestman, Pokédex A. Beide 50% vrouwelijk; 1,1 m / 3,0 kg en 3,0 m / 85,0 kg.
 - Open: stats, Long Reach + nieuwe unieke ability voor Harvestilt, iets unieks voor Tillegs, learnset (`POKEMON.md` → Tillegs-lijn).
 
-### [v.0.0.1415] - Harvestilt: nieuwe ability Plowshare
+### [v.0.0.1415] - Bootoo: lore
+- Lore van Bootoo (Jordi, letterlijk) in `POKEMON.md` → Bootoo, met voorstellen voor categorie, Pokédex (gerucht of werkelijkheid) en abilities.
+
+### [v.0.0.1416] - Hummlet-lijn: lore Soulibri en voorstellen
+- Lore van Soulibri (Jordi, letterlijk) en voorstellen voor categorie, abilities, stats, evolutie, geslacht en lengte/gewicht in `POKEMON.md` → Hummlet-lijn.
+
+### [v.0.0.1417] - Chiselcub-lijn: lore en technische velden
+- Lore van Chiselcub en Mosaguar (Jordi, letterlijk) in `POKEMON.md` → Chiselcub-lijn, met voorstellen voor categorie, Pokédex, abilities, stats, evolutie en lengte/gewicht.
+- Chiselcub en Mosaguar: catch rate 190/90, EXP 56/170, Medium Fast, 15 cycli (naar Rockruff/Lycanroc). In de ROM.
+
+### [v.0.0.1418] - Harvestilt: nieuwe ability Plowshare
 - Jordi: "Harvestilt Plowshare goede idd. Soort defog bij binnenkomst. Alleen grassy terrain blijft staan", "Geen extra tillegs move".
 - Nieuwe ability **Plowshare** (`ABILITY_PLOWSHARE`, "Defogs the field on entry."): bij binnenkomst "Harvestilt plowed up the field!" en het Defog-effect, behalve dat Grassy Terrain blijft staan (`gPlowshareClearing` in `TryDefogClear`); niets op te ruimen = geen popup. Harvestilt: Long Reach / Plowshare.
 - Test `test/battle/grounded/fu_plowshare.c` (3 tests geslaagd); `make` en `make battlesim` bouwen.

@@ -6773,3 +6773,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Stellet: nieuwe Gemini-rug (één staart, geen klauwen) omgezet. De mond is met de hand rechtgezet: van de glimlach is een rechte lijn gemaakt (Jordi: "Alleen de mond is teveel een lach nu, licht fixen"). Staat in HAND, in de ROM en de battle sim.
 - Regicosmo: het nieuwe beeld met alles in beeld haalt zoom 0,98; de versie in de ROM 0,93. Hij blijft klein, omdat de manen aan de zijkanten de breedte vullen. Nieuwe prompt: de voeten (lichtbruine en donkergrijze steen onder de planeet) komen wel in beeld (Jordi: "Dan moeten de voeten wel gewoon in beeld"). In de ROM blijft de versie met de ronde bol uit de front.
 - Vel: `rug_af/gevecht/22dec/vel5.png`.
+
+### [v.0.0.1507] - Pitaling-lijn: Jungle Runner / Grass Pelt, stats Pitaling en Pitaleap
+- Jordi: "tangling hair slaat nergens op want ze hebben geen haren. Jungle Runner en Grass Pelt, en ja dat is goed".
+- Nieuwe ability **Jungle Runner** (`ABILITY_JUNGLE_RUNNER`): Speed ×1,5 op Grassy Terrain; ook in de AI (profiteert van Grassy Terrain); test `test/battle/grounded/fu_jungle_runner.c`.
+- In de ROM en de battle sim: hele lijn Jungle Runner / Grass Pelt; Pitaling 50/55/45/40/45/60 (EV Speed 1), Pitaleap 65/80/60/50/55/100 (EV Speed 2).

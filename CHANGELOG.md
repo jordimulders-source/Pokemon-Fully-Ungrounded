@@ -6764,3 +6764,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1504] - Mate-lijn: lore en voorstellen ronde 2
 - Lore Sipmate en Rowmate (Jordi, letterlijk) in `POKEMON.md` → Mate-lijn.
 - Voorstellen ronde 2 (categorie, Pokédex, abilities, stats, evolutie, signature-idee) op basis van de lore; wachten op Jordi.
+
+### [v.0.0.1505] - Grand Finale: signature move Pyrowyrm
+- Jordi: "Grand Finale voor Pyrowyrm wel goede en ja eigen animatie".
+- Nieuwe move Grand Finale (Fairy, special, 150, 90%, 5 PP; daarna een beurt afkoelen zoals Hyper Beam) in de game en de battle sim; test in `test/battle/grounded/fu_grand_finale.c`.
+- Eigen animatie r1 (`data/battle_anim_scripts_fu_j.s`, `src/battle_anim_fu_j.c`, drie vuurwerksprites): nachthemel, drie vuurpijlen met barsten in goud/rood/roze, finale met drie grote barsten, flits, vonkenregen. GIF: `docs/concept/moves/grand_finale/r1/`.
+- Nog niet in een learnset (level open).

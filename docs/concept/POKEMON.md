@@ -463,7 +463,8 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Voorstel egg moves (Claude, 21 dec; open):** Wish, Heal Bell, Charm, Sweet Kiss, Spotlight, Amnesia.
 - **Jordi (21 dec, letterlijk), signature move:** "een vuurwerk aanval lijkt me tof".
 - **Voorstellen vuurwerkaanval (Claude, 21 dec; open), namen vrij in de repo, effecten bestaan al in de code:** A **Firework** (Fire, special, 90, 100%): raakt alle tegenstanders (zoals Heat Wave), de lichtflits verlaagt hun accuracy met 1 (30%); B **Starburst** (Fire én Fairy tegelijk, special, 90, 100%): telt als beide types (zoals Flying Press: vuur en magie); C **Skyrocket** (Fire, special, 120, twee beurten): beurt 1 schiet hij omhoog en is onraakbaar, beurt 2 valt hij als vuurwerk neer (zoals Fly/Bounce; lore: de cosmos in seconden); D **Grand Finale** (Fairy, special, 150, 90%): daarna een beurt afkoelen (zoals Hyper Beam; Claude's oude pitch #83). Vragen: alleen Pyrowyrm of ook Axolaunch; eigen animatie (zoals Crown Flare).
-- **Open:** signature move, learnset, TM's, egg moves.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "Grand Finale voor Pyrowyrm wel goede en ja eigen animatie". In de code: **Grand Finale** (Fairy, special, 150, 90%, 5 PP, daarna een beurt afkoelen zoals Hyper Beam), alleen Pyrowyrm; eigen animatie r1 (`docs/concept/moves/grand_finale/r1/`) wacht op Jordi. Op welk level Pyrowyrm hem leert: open (hangt aan het learnset-voorstel).
+- **Open:** learnset, TM's, egg moves.
 
 ### Impyre-lijn (vuurduivel; Fire/Dark → Fire/Dark)
 - **Al besloten (22 nov, `IDEEEN.md` → Vuurduivel-lijn, `sprites/vuurduivel_fase1/SPEC.md`, `sprites/vuurduivel_fase2/`):** Impyre = sater-duiveltje, "een duiveltje die ongein veroorzaakt en dat lachen vindt"; Blasphlamous = "de wat volgroeidere bokkenduivel look". 2 fases.

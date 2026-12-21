@@ -6476,3 +6476,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1439] - Bootoo: voorstellen stats
 - Drie statvoorstellen (special trapper, stilstaande muur, gemengd) in `POKEMON.md` → Bootoo.
+
+### [v.0.0.1440] - Mosaguar: Psychic Fangs
+- Jordi: "Psychic fangs ook". Mosaguar leert Psychic Fangs op lv 47.

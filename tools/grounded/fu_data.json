@@ -317,5 +317,8 @@
   },
   "PUPOODLE": {"catchRate": 255, "expYield": 39, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 15},
   "PURRPILLAR": {"catchRate": 120, "expYield": 72, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 15},
-  "LANYMPH": {"catchRate": 45, "expYield": 178, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 15}
+  "LANYMPH": {"catchRate": 45, "expYield": 178, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 15},
+  "SCRAPSTACK": {"catchRate": 180, "expYield": 65, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20, "evolutions": [["EVO_LEVEL", 15, "WAGOGOGON", "IF_TYPE_IN_PARTY, TYPE_GHOST"]]},
+  "WAGOGOGON": {"catchRate": 90, "expYield": 157, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20},
+  "HEXPRESS": {"catchRate": 45, "expYield": 250, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20}
 }

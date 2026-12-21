@@ -6502,3 +6502,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1448] - Bootoo: learnset ronde 3 (ogen)
 - Jordi: meer met de ogen, Body Slam, Bite en Bug Bite eruit. Voorstel ronde 3 in `POKEMON.md` → Bootoo.
+
+### [v.0.0.1449] - Scrapstack-lijn: lore, evolutie Scrapstack, voorstellen
+- Lore van Scrapstack, Wagogogon en Hexpress (Jordi, letterlijk) in `POKEMON.md` → Scrapstack-lijn.
+- In de ROM en de battle sim: Scrapstack evolueert vanaf lv 15 in Wagogogon met een Ghost-type in het team (Jordi). Technische velden naar de Honedge-lijn: catch rate 180/90/45, EXP 65/157/250, Medium Fast, 20 cycli.
+- Voorstellen (categorie, Pokédex, abilities, stats, egg group, geslacht, maten) in `POKEMON.md`; evolutie Wagogogon → Hexpress (aantal stat-verhogingen) nog open.

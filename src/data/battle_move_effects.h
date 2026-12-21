@@ -1467,7 +1467,7 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
 
     [EFFECT_GLITCH_CITY] = // FU
     {
-        .battleScript = BattleScript_EffectMagicRoom, // zelfde script; setroom kiest de status
+        .battleScript = BattleScript_EffectGlitchCity,
         .battleTvScore = 0,
     },
 

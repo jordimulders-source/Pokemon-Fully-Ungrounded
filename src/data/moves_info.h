@@ -26620,7 +26620,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestCategory = CONTEST_CATEGORY_CUTE,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_Rest, // FU: voorlopig geleend
+        .battleAnimScript = gBattleAnimMove_SaunaSession, // FU: data/battle_anim_scripts_fu_sauna_session.s
     },
 
     [MOVE_TWIN_BLADES] = // FU: signature Kudoro (Jordi, 21 dec: "een signature move steel met zwaarden ok", "Alles overnemen")

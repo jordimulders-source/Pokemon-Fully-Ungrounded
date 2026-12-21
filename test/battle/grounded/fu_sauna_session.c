@@ -1,5 +1,6 @@
 #include "global.h"
 #include "test/battle.h"
+#include "battle_anim.h"
 
 // Fully Ungrounded: Sauna Session, signature van Yetitowel (Jordi, 21 dec).
 
@@ -84,5 +85,50 @@ DOUBLE_BATTLE_TEST("Sauna Session: in een dubbelgevecht slaapt iedereen")
         EXPECT(playerRight->status1 & STATUS1_SLEEP);
         EXPECT(opponentLeft->status1 & STATUS1_SLEEP);
         EXPECT(opponentRight->status1 & STATUS1_SLEEP);
+    }
+}
+
+// Echte animatie afspelen: geen gelekte sprites, geen mislukte laadacties (zoals move_animations/all_anims.c)
+SINGLE_BATTLE_TEST("Sauna Session: animatie laat niets achter (enkelgevecht)")
+{
+    bool32 foe;
+    PARAMETRIZE { foe = FALSE; }
+    PARAMETRIZE { foe = TRUE; }
+    FORCE_MOVE_ANIM(TRUE);
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { HP(1); MaxHP(400); Moves(MOVE_SAUNA_SESSION, MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_WOBBUFFET) { HP(1); MaxHP(400); Moves(MOVE_SAUNA_SESSION, MOVE_CELEBRATE); }
+    } WHEN {
+        TURN { MOVE(foe ? opponent : player, MOVE_SAUNA_SESSION); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_SAUNA_SESSION, foe ? opponent : player);
+    } THEN {
+        FORCE_MOVE_ANIM(FALSE);
+        EXPECT_EQ(gLoadFail, FALSE);
+        EXPECT_EQ(gSpriteAllocs, 0);
+    }
+}
+
+DOUBLE_BATTLE_TEST("Sauna Session: animatie laat niets achter (dubbelgevecht)")
+{
+    struct BattlePokemon *user = NULL;
+    PARAMETRIZE { user = playerLeft; }
+    PARAMETRIZE { user = playerRight; }
+    PARAMETRIZE { user = opponentLeft; }
+    PARAMETRIZE { user = opponentRight; }
+    FORCE_MOVE_ANIM(TRUE);
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_WYNAUT);
+        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WYNAUT);
+    } WHEN {
+        TURN { MOVE(user, MOVE_SAUNA_SESSION); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_SAUNA_SESSION, user);
+    } THEN {
+        FORCE_MOVE_ANIM(FALSE);
+        EXPECT_EQ(gLoadFail, FALSE);
+        EXPECT_EQ(gSpriteAllocs, 0);
     }
 }

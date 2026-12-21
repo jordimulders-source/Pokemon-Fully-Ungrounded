@@ -300,6 +300,7 @@ extern const u8 BattleScript_TrickRoomEnds[];
 extern const u8 BattleScript_WonderRoomEnds[];
 extern const u8 BattleScript_MagicRoomEnds[];
 extern const u8 BattleScript_GlitchCityEnds[]; // FU
+extern const u8 BattleScript_EffectGlitchCity[]; // FU
 extern const u8 BattleScript_TerrainEnds[];
 extern const u8 BattleScript_MudSportEnds[];
 extern const u8 BattleScript_WaterSportEnds[];

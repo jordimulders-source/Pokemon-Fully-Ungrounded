@@ -6441,3 +6441,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1432] - Mosaguar: extra move-voorstellen
 - Jordi: geen Diamond Storm, learnset verder goed. Voorstellen voor extra Mosaguar-moves in `POKEMON.md` → Chiselcub-lijn.
+
+### [v.0.0.1433] - Nocticue- en Cuyby-lijn: technische velden, lijnen compleet
+- Jordi: "Ja, vul ze maar in". Nocticue-lijn: 87,5% mannelijk, catch rate 45, EXP 62/142/265, EV Sp. Def 1/2/3, Medium Slow, Field/Human-Like, 20 cycli, Pokédex-schaal.
+- Cuyby-lijn: 50% vrouwelijk, catch rate 255/127, EXP 55/170, EV HP 1 / Defense 2, Medium Fast, Field, 15 cycli, 0,3 m / 2,0 kg en 1,0 m / 60,0 kg.
+- Beide lijnen zonder `// VOORLOPIG` in de ROM en de battle sim.

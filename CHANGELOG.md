@@ -6737,3 +6737,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
   - Orbiwatch: kort en compact, "draai hem een halve slag om", alleen de achterkant van het hoofd beschreven.
   - Wagogogon: de bewerkprompt is weg; het oude beeld in de ROM is goed (Jordi), alleen de onderkant nog knippen.
 - Proefvel `rug_af/gevecht/22dec/vel.png`: Hitmonchan (regional) nieuw zonder fix en met twee oog/mond-fixen (A, B), Wagogogon en Hexpress ongeknipt en met drie knipvarianten. Wacht op Jordi's keuze; nog niet in de ROM.
+
+### [v.0.0.1501] - Ruggen: omzetfout aan de boven-/linkerrand hersteld, Hexpress geknipt, Wagogogon af
+- **Omzetfout hersteld** (`gereedschap/natief.py`): het pixelraster begon pas bij de eerste gevonden grens, waardoor een rij of kolom die de boven- of linkerrand van het Gemini-beeld raakte wegviel. Wagogogon verloor zo de omlijning van zijn punt en leek in de game afgeknipt, terwijl het Gemini-beeld heel is (Jordi: "de bovenkant is in game wel afgeknipt", "hoe kan dat").
+- 41 ruggen opnieuw opgebouwd met de verloren rand terug: alleen pixels erbij aan de boven- of linkerkant, verder niets veranderd (ruggen met een handreparatie en afwijkende omzettingen overgeslagen).
+- Wagogogon: het oude beeld is goed (Jordi), nu met omlijning op de punt; af in de werkbank.
+- Hexpress: onderkant geknipt, knipvariant 2 (Jordi: "hexpress knipvariant no 2"), zodat hij niet boven het tekstvak zweeft.
+- Vel: `rug_af/gevecht/22dec/vel2_rand.png`.

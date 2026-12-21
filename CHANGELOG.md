@@ -6368,6 +6368,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1411] - Tillegs-lijn: technische velden
 - Tillegs en Harvestilt: catch rate 255/90, EXP 52/158, EV Tillegs Speed 1, Medium Fast, egg group Bug, 15 cycli (naar Kricketot/Surskit/Nincada en Kricketune/Masquerain). Lore en de rest in overleg (`POKEMON.md` → Tillegs-lijn).
 
-### [v.0.0.1412] - Tillegs-lijn: categorie, Pokédex, abilities, evolutie
+### [v.0.0.1412] - Zapacha: geen signature move
+- Jordi: "Prima, geen eigen move voor nu". Genoteerd in `POKEMON.md`.
+
+### [v.0.0.1413] - Hummlet-lijn: lore Hummlet
+- Lore van Hummlet (Jordi, letterlijk) en de inspiratie van Soulibri samengevat in `POKEMON.md` → Hummlet-lijn. Vleugelslag voorgesteld: 200 keer per seconde.
+
+### [v.0.0.1414] - Tillegs-lijn: categorie, Pokédex, abilities, evolutie
 - Jordi: "Evolutie lvl 22", "Crane fly en harvestman, B en A lore", "Tillegs A ability". Tillegs: Crane Fly, Intimidate / Rattled, Pokédex B, evolueert op lv 22 in Harvestilt, EV HP 1 (Jordi: "speed EV ook beetje gek"). Harvestilt: Harvestman, Pokédex A. Beide 50% vrouwelijk; 1,1 m / 3,0 kg en 3,0 m / 85,0 kg.
 - Open: stats, Long Reach + nieuwe unieke ability voor Harvestilt, iets unieks voor Tillegs, learnset (`POKEMON.md` → Tillegs-lijn).

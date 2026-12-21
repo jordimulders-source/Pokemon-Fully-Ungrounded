@@ -7014,6 +7014,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Alle drie goed". In de ROM en de battle sim: categorie Armored / Bulwark, egg group Field, 12,5% vrouwelijk.
 - Geen `// VOORLOPIG` meer: de lijn is helemaal compleet.
 
+### [v.0.0.1547] - Stinkling-lijn helemaal compleet: learnsets, TM's, egg moves
+- Jordi: "learnsets, TM's en egg moves akkoord, geen Fly".
+- In de ROM en de battle sim: learnsets Stinkling (16) en Hoatoxin (25), TM's (18/26, geen Fly) en egg moves (Pluck, Fake Tears, Toxic Spikes, Parting Shot, Feather Dance). Geen `// VOORLOPIG` meer.
+
 ### [v.0.0.1547] - Huacasa: technische velden, Pokédex, stats, learnset: compleet
 - Technische velden naar Snorlax: catch rate 25, EXP 189, Slow, 40 cycli (in de ROM en de battle sim).
 - Jordi: "Temple, A, Arena Trap, Solid Rock, sp atk hoog en def hoog. Veel HP, die 530 build goed en speed 15, moet een van de traagste pokemon in de game zijn".
@@ -7036,7 +7040,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe move Twin Blades (Kudoro; Steel, fysiek, 90, 100%, 15 PP, hogere critkans, snijdend), test `test/battle/grounded/fu_twin_blades.c`.
 - Eigen animatie r1 (`data/battle_anim_scripts_fu_twin_blades.s`, `src/battle_anim_fu_twin_blades.c`): twee hoornzwaarden rijzen op, kruisen in een groet en houwen een X door het doelwit. GIF's: `docs/concept/moves/twin_blades/r1/`.
 
-### [v.0.0.1551] - Trail Mix wordt Hiking Trail: type naar de vorm van Gnometrotter
+### [v.0.0.1551] - Sloshie-lijn: stats, Storm Drain, evolutie en Sauna Session
+- Jordi: "Sauna Session zorgt ervoor dat Yetitowel fully healed en beide kanten in slaap vallen, trage fysieke beuker akkoord, 20 en 38 ook, egg group A en gesalcht en maten ook" · "doe dan maar storm drain voor de yeti lijn".
+- In de ROM en de battle sim: Sloshie 290, Saunowman 405, Yetitowel 110/125/95/65/85/50 (530); evolutie lv 20 en 38; Mineral/Human-Like, 50% vrouwelijk, maten; hele lijn Storm Drain.
+- Nieuwe move Sauna Session (`EFFECT_SAUNA_SESSION`, Fire, status, 5 PP), ook in de AI; test `test/battle/grounded/fu_sauna_session.c`. Animatie voorlopig geleend van Rest; nog niet in een learnset.
+
+### [v.0.0.1552] - Trail Mix wordt Hiking Trail: type naar de vorm van Gnometrotter
 - Jordi: "Hiking Trail is grappiger, en dan animatie, het idee was meer dat die per type verandert van de gnometrotter, dus of rock of ice of grass" · "niet afhankelijk van weer of omgeving".
 - Hiking Trail: fysiek, vast 90 power, 100 accuracy, 10 PP. Rock-vorm: Rock, 20% Accuracy −1; Ice-vorm: Ice, 10% bevriezen; Grass-vorm: Grass, 20% verlammen. Het movemenu toont het juiste type.
 - Animatie r2 per vorm (`docs/concept/moves/hiking_trail/r2/`; r1 = de oude weerversie); tests in `test/battle/grounded/fu_hiking_trail.c`.

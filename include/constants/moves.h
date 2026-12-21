@@ -1019,6 +1019,7 @@ enum __attribute__((packed)) Move
     MOVE_GRAND_FINALE, // FU: Pyrowyrm
     MOVE_CALAMITY, // FU: Blasphlamous
     MOVE_HIKING_TRAIL, // FU: Gnometrotter
+    MOVE_SAUNA_SESSION, // FU: Yetitowel
     MOVE_TWIN_BLADES, // FU: Kudoro
     MOVES_COUNT_GEN9,
 

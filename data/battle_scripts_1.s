@@ -7293,6 +7293,32 @@ BattleScript_SpaceJunkDmgOnBattler::
 
 @ FU: Docking (Sputnot-lijn). Heelt 1/2 en Def +1; faalt alleen bij volle HP en Def +6.
 @ FU: Herbal Gift (Curiqui). Gebruiker of partner heelt 1/2 en wordt van zijn status genezen.
+@ FU: Sauna Session (Yetitowel): gebruiker slaapt en heelt helemaal (zoals Rest, mag ook bij volle HP), daarna valt de rest in slaap
+BattleScript_EffectSaunaSession::
+	attackcanceler
+	jumpifuproarwakes BattleScript_RestCantSleep
+	jumpifabilitypreventsrest BS_ATTACKER, BattleScript_AbilityPreventsRest
+	trysetrest
+	attackanimation
+	waitanimation
+	printstring STRINGID_PKMNSLEPTHEALTHY
+	waitmessage B_WAIT_TIME_LONG
+	updatestatusicon BS_ATTACKER
+	waitstate
+	jumpiffullhp BS_ATTACKER, BattleScript_SaunaSessionNextTarget
+	playanimation BS_ATTACKER, B_ANIM_SIMPLE_HEAL
+	healthbarupdate BS_ATTACKER
+	datahpupdate BS_ATTACKER, ASSURANCE_DOUBLE
+	printstring STRINGID_PKMNREGAINEDHEALTH
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_SaunaSessionNextTarget:
+	saunasessionnexttarget BattleScript_SaunaSessionUnaffected, BattleScript_MoveEnd
+	goto BattleScript_SaunaSessionNextTarget
+BattleScript_SaunaSessionUnaffected:
+	printstring STRINGID_ITDOESNTAFFECT
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_SaunaSessionNextTarget
+
 BattleScript_EffectHerbalGift::
 	attackcanceler
 	jumpifvolatile BS_ATTACKER, VOLATILE_HEAL_BLOCK_TIMER, BattleScript_MoveUsedHealBlockPrevents

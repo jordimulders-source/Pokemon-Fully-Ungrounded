@@ -6470,3 +6470,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1437] - Globsnail-lijn: lore en eerste voorstellen
 - Lore van Globsnail, Clionice en Cryomet (Jordi, letterlijk) in `POKEMON.md` → Globsnail-lijn.
 - Voorstellen (open): categorie, Pokédex, abilities, stats, evolutie.
+
+### [v.0.0.1438] - Bootoo: Ill Omen zonder critical hits
+- Jordi, op de vraag of Ill Omen ook critical hits moet tegenhouden: "Dat wordt teveek denk ik". Ill Omen blijft alleen bijeffecten blokkeren (geen codewijziging).

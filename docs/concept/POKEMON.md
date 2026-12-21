@@ -352,7 +352,8 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Technische velden (Claude, 21 dec, naar Swinub-lijn):** catch rate 225/75/50, EXP 50/158/265, Slow, 20 cycli; EV Globsnail Def 1, Clionice Def 1 + SpD 1, Cryomet SpD 3. In de ROM.
 - **Voorstel maten/egg groups (Claude, 21 dec):** egg groups A Amorphous, B Amorphous/Water 1; Globsnail 0,4 m / 12,0 kg, Clionice 0,9 m / 30,0 kg, Cryomet 2,2 m / 250,0 kg.
 - **Reactie (Jordi, 21 dec, letterlijk):** "Cryomet veel zwaarder. Ik mis Rollout in de learnset, acid armor, cryomet mag nog flame charge, flare blitz, earthquake. Wat doet mountain gale ook alweer?" In de ROM: Rollout op lv 10 bij alle drie; Cryomet Flame Charge op lv 1 (geen TM) en de TM's Flare Blitz en Earthquake. Acid Armor zat er al in (lv 16).
-- **Open:** gewicht Cryomet ("veel zwaarder", getal open), egg groups, maten Globsnail/Clionice.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "300kg, verder alles prima". In de ROM: Globsnail 0,4 m / 12,0 kg, Clionice 0,9 m / 30,0 kg, Cryomet 2,2 m / 300,0 kg.
+- **Open:** egg groups (A Amorphous of B Amorphous/Water 1; vraag aan Jordi).
 
 ### Pupoodle-lijn (poedelmot; Bug/Normal → Bug/Fairy → Bug/Fairy)
 - **Al besloten (5–13 nov, zie "Venezolaanse poedelmot" hierboven):** Pupoodle (larve met poedelkenmerken, Bug/Normal) → Purrpillar (poesrups, Bug/Fairy) → Lanymph (poedelmot, Bug/Fairy).
@@ -385,7 +386,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Voorstel egg moves (Claude, 21 dec; open):** Soak, Haze, Mud Sport, Tickle, Mist, Belly Drum.
 - **Gekozen (Jordi, 21 dec, letterlijk):** "50% goed, learnset, TM's en egg moves ook". In de ROM: 50% vrouwelijk, learnsets, TM's en egg moves zoals voorgesteld (Blobble ook de egg moves, zoals Mosaguar). **Lijn compleet** (geen `// VOORLOPIG`).
 - **Vraag Jordi (21 dec):** "hebben we dan alle potentiële moves die bij Blobble passen?" → voorstellen Claude: Stomping Tantrum, Glare, Spite, Torment, Snarl/Taunt (TM), Acid Armor, Flail, Sweet Scent, Chilling Water, eventueel een eigen signature move rond de desserts.
-- **Gekozen (Jordi, 21 dec, letterlijk):** "Prima, doe allemaal maar". In de ROM (levels: Claude): Blobble 1 Glare · 1 Sweet Scent · 1 Flail · 1 Chilling Water · 31 Spite · 35 Stomping Tantrum · 37 Torment · 44 Acid Armor; TM's Snarl en Taunt. Signature move: uitwerking voorgesteld in de chat (open).
+- **Gekozen (Jordi, 21 dec, letterlijk):** "Prima, doe allemaal maar". In de ROM (levels: Claude): Blobble 1 Glare · 1 Sweet Scent · 1 Flail · 1 Chilling Water · 31 Spite · 35 Stomping Tantrum · 37 Torment · 44 Acid Armor; TM's Snarl en Taunt. Signature move: voorstellen Sour Treat / Dessert Drop / Bitter Pudding; **Jordi (21 dec, letterlijk): "Geen signature move, zoals Zapacha"**.
 
 ### Scrapstack-lijn (spooktrein; Steel → Steel/Ghost → Steel/Ghost)
 - **Al besloten (15–20 nov, `IDEEEN.md` → Trein-/spooktrein-Pokémon, `sprites/spooktrein_fase1_2/SPEC.md`, `sprites/spooktrein_fase3/`):** Scrapstack = kleine schroothoop met treinspullen, nog zonder geest, zwak; Wagogogon = krakkemikkige roestige wagon met een juichende groene geest die hem aandrijft; Hexpress = schroot dat zonder de geest uit elkaar zou vallen, razendsnel, geest met veel lol "een beetje zoals rotom".

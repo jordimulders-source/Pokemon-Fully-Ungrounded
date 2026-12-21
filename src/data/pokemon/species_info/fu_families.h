@@ -1538,8 +1538,8 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .cryId = CRY_GLOBSNAIL,
         .natDexNum = NATIONAL_DEX_GLOBSNAIL,
         .categoryName = _("Snow Globe"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 4,
+        .weight = 120,
         .description = COMPOUND_STRING(
             "The slime trail it leaves behind is\n"
             "permafrost. Globsnail is only found in\n"
@@ -1599,8 +1599,8 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .cryId = CRY_CLIONICE,
         .natDexNum = NATIONAL_DEX_CLIONICE,
         .categoryName = _("Broken Globe"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 9,
+        .weight = 300,
         .description = COMPOUND_STRING(
             "The permafrost Clionice creates is\n"
             "said to be stronger than lava. Even\n"
@@ -1659,8 +1659,8 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .cryId = CRY_CRYOMET,
         .natDexNum = NATIONAL_DEX_CRYOMET,
         .categoryName = _("Comet"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 22,
+        .weight = 3000,
         .description = COMPOUND_STRING(
             "The older it gets, the thinner yet\n"
             "stronger the ice plates it fires. It\n"

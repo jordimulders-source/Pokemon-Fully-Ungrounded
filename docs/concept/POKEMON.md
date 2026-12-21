@@ -498,7 +498,8 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Voorstel TM's (Claude, 21 dec; open, Ungrounded-TM-lijst):** beide Toxic, Hidden Power, Sunny Day, Rain Dance, Taunt, Protect, Return, Double Team, Sludge Bomb, Facade, Secret Power, Rest, Dark Pulse, Snarl, Hex, Substitute, Knock Off, Cut; alleen Hoatoxin Acid Rain, Nasty Plot, Poison Jab, U-turn, Roost, Tailwind, Shadow Ball, Hyper Beam.
 - **Voorstel egg moves (Claude, 21 dec; open):** Pluck, Fake Tears, Toxic Spikes, Parting Shot, Feather Dance.
 - **Gekozen (Jordi, 21 dec, letterlijk):** "learnsets, TM's en egg moves akkoord, geen Fly". In de ROM zoals voorgesteld. **Lijn helemaal compleet** (geen `// VOORLOPIG`).
-- **Updraft (Jordi, 21 dec, letterlijk):** "updraft vind ik niet logisch nee". Hoatoxin kreeg die TM automatisch (regel: wie Tailwind of Air Slash kent); uitgezonderd in `make_teachables.py` (`exclude`). Stinkling idem voor Acid Rain, Overkill en Disco Inferno (stonden niet in de goedgekeurde lijst).
+- **Updraft (Jordi, 21 dec, letterlijk):** "updraft vind ik niet logisch nee". Hoatoxin kreeg die TM automatisch (regel: wie Tailwind of Air Slash kent); eraf gehaald. Stinkling idem voor Acid Rain, Overkill en Disco Inferno (stonden niet in de goedgekeurde lijst).
+- **TM's van alle eigen lijnen nagelopen (21 dec):** automatisch toegevoegde TM's buiten de goedgekeurde lijsten eraf. Jordi, letterlijk: "harvestilt moet pollen haze behouden, voor de rest allemaal akkoord". Gebleven: Pollen Haze (Harvestilt, Gnometrotter Grass), Rolling Thunder (Cholucha), Cold Shoulder (Gnometrotter Ice), Return (algemeen).
 
 ### Impyre-lijn (vuurduivel; Fire/Dark → Fire/Dark)
 - **Al besloten (22 nov, `IDEEEN.md` → Vuurduivel-lijn, `sprites/vuurduivel_fase1/SPEC.md`, `sprites/vuurduivel_fase2/`):** Impyre = sater-duiveltje, "een duiveltje die ongein veroorzaakt en dat lachen vindt"; Blasphlamous = "de wat volgroeidere bokkenduivel look". 2 fases.
@@ -828,6 +829,35 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **TM's (akkoord, 21 dec, Ungrounded-TM-lijst):** hele lijn Calm Mind, Stored Power, Toxic, Hidden Power, Light Screen, Reflect, Protect, Return, Psychic, Shadow Ball, Double Team, Sandstorm, Facade, Secret Power, Rest, Rock Tomb, Substitute, Earth Power, Power Gem, Flash; alleen Mainglass Nasty Plot, Hyper Beam, Focus Blast, Earthquake, Strength, Rock Smash.
 - **Egg moves (akkoord, 21 dec):** Ancient Power, Gravity, Speed Swap, Encore, Ally Switch, Power Split.
 - **Helemaal compleet (Jordi, 21 dec: "animatie goed, rest ook akkoord, maak de lijn compleet"):** overal voorstel A. In de ROM: Timekeeper / Brainstorm / Djinn, Pokédex A, Grainglass 45/30/65/65/55/35 (295, EV Sp. Atk 1) en Brainglass 60/40/60/100/75/45 (380, EV Sp. Atk 2), Amorphous/Mineral, 50%, maten, TM's en egg moves. Geen `// VOORLOPIG` meer.
+
+<<<<<<< HEAD
+### Shuppetto (Banette-evolutie, poppenspeler; Ghost/Dark)
+- **Al besloten (17 nov, `sprites/banette_evo/SPEC.md`):** lore (Jordi, letterlijk): "ghost/dark, puppetmaster, de rits in de mond van banette is geopend en daar is de evolutie nu uitgeklommen, wat banette eerst was zit nog om hem heen als een kledingstuk, met de rits om zijn middel, hij lijkt nog steeds wel iets op banette, maar groter, imposanter en echt een evil ghost puppet master" en "Hij bestuurt twee mini Shuppets, een beetje zoals Dragapult twee kleine Dreepy af schiet. Zodat die echt een puppetmaster is". Later is het lichaam grotendeels geschrapt; de sprite toont hoofd, armen en de twee Shuppets, het kledingstuk niet.
+- **Technische velden (Claude, 21 dec, naar Banette):** catch rate 45, EXP 248, EV Attack 3, Fast, 25 cycli, vriendschap 35, Amorphous, 50% vrouwelijk (lijn gelijk houden). In de ROM.
+- **Ter vergelijking, Banette nu** (HP/Atk/Def/SpA/SpD/Spe): 64/115/75/63/73/85 (475), Prankster / Insomnia, evolutie van Shuppet op lv 30, signature Marionette (doelwit voert zijn gekozen aanval op zichzelf uit).
+- **Voorstellen ronde 1 (Claude, 21 dec; keuze open):**
+  - Categorie: A "Puppeteer", B "Ringmaster".
+  - Pokédex A "It climbed out through the open zipper of Banette's mouth. It still wears its old body like a garment.", B "It makes two small Shuppet dance on its strings, grinning as they do whatever it wants."
+  - Stats: A 75/135/80/65/75/100 (530, snelle fysieke aanvaller), B 95/130/95/70/90/50 (530, groot en traag), C 85/115/90/80/90/70 (530, allround).
+  - Abilities: A Prankster / nieuwe ability **Puppet Show** (na elke aanval die raakt slaan de twee Shuppets ook toe, samen 25% extra schade), B Prankster / Insomnia (zoals Banette), C Prankster / Shadow Tag (aan de touwtjes; Bootoo heeft hem ook).
+  - Evolutie van Banette: A lv 42 met een Shuppet in het team, B lv 42 zonder voorwaarde, C level-up als hij Phantom Force kent (Banette leert die op lv 56).
+  - Signature move: A **Twin Puppets** (Ghost, fysiek, 50, raakt twee keer, zoals Dragon Darts), B geen nieuwe, alleen Marionette van Banette.
+  - Maten: 1,8 m / 40,0 kg (Banette 1,1 m / 12,5 kg).
+- **Open:** alle keuzes hierboven; daarna learnset en TM's (egg moves lopen via Shuppet).
+=======
+### Sunova (kosmische zonnebloem, evolutie van Sunflora; Grass → Grass → Grass/Cosmic)
+- **Al besloten (22 nov, `sprites/sunflora_evo/SPEC.md`):** waarom (Jordi): "sunflora heeft een evolutie nodig omdat het een van de allerzwakste pokemon is"; concept (Jordi, letterlijk): "het idee is dus dat Sunflora zo hard is gegaan op de fotosynthese dat die kosmische krachten heeft gekregen"; "hij is heel blij"; hij zweeft ("laten we hem maar zweven, dat is leuk").
+- **Technische velden (Claude, 21 dec):** groeisnelheid Medium Slow, egg group Grass, 50% en 20 cycli zoals Sunkern/Sunflora; catch rate 45, EXP 255. In de ROM.
+- **Voorstellen ronde 1 (Claude, 21 dec, keuze open):** Sunflora is in de repo 75/75/55/105/85/30 (425) met Heliotropism / Pollen Season.
+  - Categorie: A "Sunstar", B "Star Flower".
+  - Pokédex: A "It took photosynthesis so far that it gained cosmic powers. It floats around, beaming with joy.", B "Part plant, part star. It soaked up so much sunlight that it now shines by itself, always smiling."
+  - Abilities: A Mega Sol / Heliotropism (Mega Sol bestaat al in de code: zijn eigen moves werken alsof de zon schijnt), B Mega Sol / Levitate (zweeft), C Heliotropism / Levitate.
+  - Stats (HP/Atk/Def/SpA/SpD/Spe): A 90/75/75/135/100/50 (525, trage special kanon), B 80/60/70/130/90/95 (525, snel), C 110/70/95/110/110/30 (525, trage bulky special).
+  - Evolutie: A levelen terwijl hij Solar Beam kent (Sunflora leert hem op lv 31), B lv 40 overdag, C nog een Sun Stone.
+  - Maten: 1,5 m / 12,0 kg.
+  - Signature move: A **Starbloom** (Grass, special, 90/100, telt ook als Cosmic, zoals Flying Press), B **Photosynthesis** (Grass, status, Sp. Atk +1 en geneest 25%, in de zon 50%), C geen.
+- **Open:** alle keuzes hierboven, learnset, TM's, egg moves.
+>>>>>>> origin/main
 
 ## Regional forms (besloten)
 - **Hitmontop: géén regional form, wel een nieuwe evolutie (capoeira), naam Hitmongroove** (Jordi, 7 nov) (Jordi, 5 nov: "zijn japanse naam is zelfs capoeira gebaseerd, dus we gaan hem alleen evolven"; Japans *Kapoerer*). De gewone Hitmontop blijft zoals hij is; hij krijgt een eigen, Braziliaans geïnspireerde evolutie die nog meer capoeira wordt. Hitmontop draait al op zijn kop (*pião de cabeça*), capoeira heeft ook de *ginga*, *bananeira*, *armada*, *negativa* en *meia lua*. **Zonder de rest van de Tyrogue-lijn.** Eerst alleen het ontwerp (Jordi, 5 nov: "ik wil puur naar design kijken, de rest komt daarna"). Richtingen in `IDEEEN.md` (5 nov): A mestre met berimbau (bananeira), B Besouro-kever (armada), C malandro (negativa). **Pose:** eenarmige handstand met V-split; **type Fighting/Ground** (Jordi 5 nov: "omdat die telkens aan de grond zit"; Dark past niet); ontwerp in `docs/concept/sprites/hitmontop_evo/SPEC.md`.

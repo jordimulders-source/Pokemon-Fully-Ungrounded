@@ -6442,6 +6442,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1432] - Mosaguar: extra move-voorstellen
 - Jordi: geen Diamond Storm, learnset verder goed. Voorstellen voor extra Mosaguar-moves in `POKEMON.md` → Chiselcub-lijn.
 
-### [v.0.0.1433] - Picapau-lijn: abilities Picapau, stats Picaraio, learnsetvoorstel
+### [v.0.0.1433] - Hummlet-lijn compleet
+- Jordi over de learnset: "Lijkt goed zo te zien". Learnsets Hummlet en Soulibri (ronde 1), TM-compat en egg moves (Heal Bell, Sweet Kiss, Haze, Mirror Move, Uproar, Quick Attack) in de ROM en de battle sim. Geen `// VOORLOPIG` meer; lijsten in `POKEMON.md` → Hummlet-lijn.
+### [v.0.0.1434] - Picapau-lijn: abilities Picapau, stats Picaraio, learnsetvoorstel
 - Jordi: "Picapau Static en Lightning Rod, Picaraio stats A". In de ROM en de battle sim: Picapau Static / Lightning Rod; Picaraio 70/105/65/70/70/120 (HP/Atk/Def/SpA/SpD/Spe), EV Speed 2. Drizzle blijft (regen via windstromen).
 - Learnset ronde 1 met regen-moves (Thunder, Hurricane, Rain Dance; Electro Shot bewust weggelaten) en balansafweging in `POKEMON.md`.

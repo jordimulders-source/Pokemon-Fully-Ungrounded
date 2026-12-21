@@ -3540,19 +3540,19 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .catchRate = 25,
         .expYield = 189,
         .evYield_Defense = 2,
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .genderRatio = MON_GENDERLESS,
         .eggCycles = 40,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL),
         .abilities = { ABILITY_ARENA_TRAP, ABILITY_SOLID_ROCK, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Huacasa"),
         .cryId = CRY_HUACASA,
         .natDexNum = NATIONAL_DEX_HUACASA,
         .categoryName = _("Temple"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 52,
+        .weight = 9000,
         .description = COMPOUND_STRING(
             "After countless years, an old temple\n"
             "came to life. Its eyes are only light\n"
@@ -3560,8 +3560,8 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
             "architecture."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .trainerScale = 721,
+        .trainerOffset = 19,
         .frontPic = gMonFrontPic_Huacasa,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 1,

@@ -6916,8 +6916,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - In de ROM en de battle sim: Sipmate → Rowmate lv 26; Grass/Water 1; 50% vrouwelijk; 0,4 m / 4,0 kg en 1,5 m / 20,0 kg (Pokédex-schaal naar soorten met dezelfde lengte). Alleen de moves staan nog als `// VOORLOPIG`.
 - Voorstel learnsets, TM's en egg moves in `POKEMON.md` → Mate-lijn (open).
 
-### [v.0.0.1527] - Huacasa: technische velden, categorie, Pokédex, abilities en stats
+### [v.0.0.1527] - Huacasa: technische velden, Pokédex, stats, learnset: compleet
 - Technische velden naar Snorlax: catch rate 25, EXP 189, Slow, 40 cycli (in de ROM en de battle sim).
 - Jordi: "Temple, A, Arena Trap, Solid Rock, sp atk hoog en def hoog. Veel HP, die 530 build goed en speed 15, moet een van de traagste pokemon in de game zijn".
 - In de ROM en de battle sim: categorie Temple, Pokédex A, Arena Trap / Solid Rock, stats 120/50/140/125/80/15 (HP/Atk/Def/SpA/SpD/Spe, 530), EV Defense 2.
-- Voorstellen geslacht, egg group, maten, learnset, TM's en egg moves in `POKEMON.md` → Huacasa (open).
+- Jordi: "Ja, alles goed, maak Huacasa compleet". Ook in de ROM en de battle sim: genderloos, egg group Mineral, 5,2 m / 900,0 kg (Pokédex-schaal als Stakataka), learnset (20 moves), 34 TM's/HM's, egg moves Wide Guard, Grudge, Spite en Imprison.
+- Geen `// VOORLOPIG` meer: Huacasa is compleet. De static encounter zelf komt bij de kaarten.

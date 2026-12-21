@@ -6645,7 +6645,11 @@ static const u16 sCapybarrelEggMoveLearnset[] = { // VOORLOPIG (moves in overleg
 static const u16 sCapykartEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
     MOVE_UNAVAILABLE,
 };
-static const u16 sHuacasaEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sHuacasaEggMoveLearnset[] = {
+    MOVE_WIDE_GUARD,
+    MOVE_GRUDGE,
+    MOVE_SPITE,
+    MOVE_IMPRISON,
     MOVE_UNAVAILABLE,
 };
 static const u16 sHornletEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)

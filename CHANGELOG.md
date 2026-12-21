@@ -7098,3 +7098,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - In de ROM: abilities van de hele lijn, evolutie lv 25 en 45, stats Mainglass 90/60/85/125/95/55.
 - Learnsets van de hele lijn in de ROM (Jordi: "brainglass en mainglass moeten meer moves, die passen bij hun lore", daarna "Learnsets goed"): Grainglass 12, Brainglass 27, Mainglass 39 moves; Time Stop op lv 12, Psyshock en Wish bij de evolutie. Lijst en redenen: `POKEMON.md` → Grainglass-lijn.
 - Jordi, 21 dec: "animatie goed, rest ook akkoord, maak de lijn compleet". Animatie r1 goedgekeurd; ook in de ROM en de battle sim: categorieën Timekeeper / Brainstorm / Djinn, Pokédex, stats Grainglass 45/30/65/65/55/35 en Brainglass 60/40/60/100/75/45, egg groups Amorphous/Mineral, 50% vrouwelijk, 0,4 m / 6,0 kg, 1,0 m / 18,0 kg en 2,2 m / 120,0 kg, TM's en egg moves. Geen `// VOORLOPIG` meer.
+
+### [v.0.0.1561] - Sauna Session: eigen animatie (r1); Sloshie-lijn categorie, Pokédex en Thick Fat
+- Jordi: "Maak de animatie" · "categorie A ja, pokedex akkoord, thick fat ook".
+- Animatie Sauna Session r1: stapel stenen valt neer en gaat gloeien, houten lepel giet water op, stoom vult het hele veld, iedereen kleurt warm; battlers blijven op hun plek (`src/battle_anim_fu_sauna_session.c`, GIF's in `docs/concept/moves/sauna_session/r1/`).
+- Sloshie-lijn: Snowman / Sauna / Sauna Yeti, Pokédex-teksten, tweede ability Thick Fat voor de hele lijn. Learnset, TM's en egg moves volgen.

@@ -6845,6 +6845,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe move Calamity (Fire, special, 90, 100%, 10 PP, 30% kans op brand, verlamming of bevriezing zoals Tri Attack; animatie voorlopig Infernal Parade) in de ROM en de battle sim; test `test/battle/grounded/fu_calamity.c`. Nog niet in de learnset.
 - Voorstellen vervanger Moxie (Grim Neigh) en special/bulky stats in `POKEMON.md` → Impyre-lijn (open).
 
-### [v.0.0.1516] - Glyptot-lijn: technische velden en voorstellen
+### [v.0.0.1519] - Glyptot-lijn: technische velden en voorstellen
 - Glyptot en Glyptitan: catch rate 45, EXP 72/182, Medium Fast, 30 cycli (naar Tyrunt/Tyrantrum) in de ROM.
 - Voorstellen voor eigen ability, stats, evolutie, categorie, egg group, geslacht en maten staan in `docs/concept/POKEMON.md` → Glyptot-lijn; wachten op Jordi.
+
+### [v.0.0.1520] - fu_data.json hersteld
+- Conflictmarkeringen (v0.0.1519, fout van Claude bij het mergen) eruit en dubbele sleutels van eerdere merges samengevoegd (Impyre-, Mate- en Flytron-lijn); daardoor staan de learnsets en egg moves van Flytron en Buzzquito weer in de ROM.
+- `fu_soorten.py` stopt voortaan met een melding bij dubbele sleutels.

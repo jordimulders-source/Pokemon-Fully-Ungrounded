@@ -259,6 +259,8 @@
   "BOOTOO": {
     "stats": [90, 95, 85, 55, 95, 90],
     "abilities": ["ABILITY_SHADOW_TAG", "ABILITY_ILL_OMEN", "ABILITY_NONE"],
+    "gender": "PERCENT_FEMALE(50)", "height": 6, "weight": 70,
+    "catchRate": 75, "expYield": 170, "evYield": {"Attack": 1, "SpAttack": 1}, "growthRate": "GROWTH_MEDIUM_FAST", "eggGroups": ["EGG_GROUP_FLYING"], "eggCycles": 25,
     "category": "Soul Gazer",
     "description": ["Seeing one is said to bring ten years", "of bad luck. After that, you will see", "it everywhere, always standing still", "with its beak wide open."]
   },
@@ -318,6 +320,24 @@
   "PUPOODLE": {"catchRate": 255, "expYield": 39, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 15, "category": "Puppy Larva", "description": ["It barks and is very obedient, so many", "people keep one as a pet. Being a bug,", "it can't be kept indoors all day."], "abilities": ["ABILITY_SHIELD_DUST", "ABILITY_BALL_FETCH", "ABILITY_NONE"], "evolutions": [["EVO_LEVEL", 18, "PURRPILLAR"]]},
   "PURRPILLAR": {"catchRate": 120, "expYield": 72, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 15, "category": "Sting Fluff", "description": ["It can't do much on the attack, so it", "relies entirely on its paralyzing hairs", "to defend itself."], "abilities": ["ABILITY_STATIC", "ABILITY_FLUFFY", "ABILITY_NONE"]},
   "LANYMPH": {"catchRate": 45, "expYield": 178, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 15, "category": "Cryptid", "description": ["One of the most recently discovered", "Pokémon. Many people still don't believe", "it exists. More research is needed."], "abilities": ["ABILITY_MISTY_SURGE", "ABILITY_SERENE_GRACE", "ABILITY_NONE"], "stats": [85, 40, 90, 75, 95, 115], "evYield": {"SpDefense": 3}},
+  "GLOBSNAIL": {
+    "category": "Snow Globe",
+    "description": ["The slime trail it leaves behind is", "permafrost. Globsnail is only found in", "places where it freezes."],
+    "abilities": ["ABILITY_SHELL_ARMOR", "ABILITY_ICE_BODY", "ABILITY_NONE"],
+    "gender": "PERCENT_FEMALE(50)",
+    "evolutions": [["EVO_LEVEL", 24, "CLIONICE"]]
+  },
+  "CLIONICE": {
+    "description": ["The permafrost Clionice creates is", "said to be stronger than lava. Even", "volcanoes cannot melt it."],
+    "abilities": ["ABILITY_ICE_BODY", "ABILITY_THICK_FAT", "ABILITY_NONE"],
+    "gender": "PERCENT_FEMALE(50)",
+    "evolutions": [["EVO_LEVEL", 44, "CRYOMET"]]
+  },
+  "CRYOMET": {
+    "category": "Comet",
+    "description": ["The older it gets, the thinner yet", "stronger the ice plates it fires. It", "could survive a collision with the sun."],
+    "gender": "PERCENT_FEMALE(50)"
+  },
   "GUMFISH": {"catchRate": 190, "expYield": 58, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20},
   "BLOBBLE": {"catchRate": 75, "expYield": 164, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20}
 }

@@ -6506,5 +6506,14 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1449] - Pupoodle-lijn: keuzes Jordi
 - Jordi: "Puppy Larva, Sting Fluff en Cryptid. ABA BAB B B". In de ROM en de battle sim: categorieën, Pokédex (Pupoodle A, Purrpillar B, Lanymph A), abilities (Shield Dust / Ball Fetch; Static / Fluffy; Misty Surge / Serene Grace), Lanymph 85/40/90/95/115/75 met EV Sp. Def 3, Pupoodle → Purrpillar op lv 18. Purrpillar → Lanymph (level-up op de tepuis) wacht op het tepui-gebied.
 
-### [v.0.0.1450] - Gumfish-lijn: lore en voorstellen
+### [v.0.0.1450] - Bootoo: technische velden, voorstel TM's en egg moves
+- Crunch blijft (Jordi). Technische velden in de ROM: 50% vrouwelijk, catch rate 75, EXP 170, EV Atk 1 + SpA 1, Medium Fast, Flying, 25 cycli, 0,6 m / 7,0 kg.
+- Voorstellen TM's en egg moves in `POKEMON.md` → Bootoo.
+
+### [v.0.0.1451] - Globsnail-lijn: categorie, Pokédex, abilities, evolutie
+- Jordi: "Ja Cryomet, Snow Globe, Cracked Globe en Comet, Pokédex beide B" · "De twee ervoor A." · "24/44 goed".
+- In de ROM: categorie Snow Globe (Globsnail) en Comet (Cryomet); Pokédex B voor alle drie; Globsnail Shell Armor / Ice Body, Clionice Ice Body / Thick Fat; Globsnail → Clionice lv 24 → Cryomet lv 44; 50% vrouwelijk.
+- "Cracked Globe" is 13 tekens (max 12): nog open. Cryomet krijgt een nieuwe ability (voorstellen open).
+
+### [v.0.0.1452] - Gumfish-lijn: lore en voorstellen
 - Lore van Gumfish en Blobble (Jordi, letterlijk) in `POKEMON.md` → Gumfish-lijn. Technische velden in de ROM en de battle sim (catch rate 190/75, EXP 58/164, Medium Fast, 20 cycli, naar Barboach/Whiscash). Voorstellen voor categorie, Pokédex, abilities, stats, evolutie, egg group en maten wachten op Jordi.

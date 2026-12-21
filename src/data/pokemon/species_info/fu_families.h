@@ -1463,22 +1463,23 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .baseSpAttack  = 95,
         .baseSpDefense = 90,
         .types = MON_TYPES(TYPE_GHOST, TYPE_NORMAL),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
-        .eggCycles = 20,
+        .catchRate = 75,
+        .expYield = 170,
+        .evYield_Attack = 1,
+        .evYield_SpAttack = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 25,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FLYING),
         .abilities = { ABILITY_SHADOW_TAG, ABILITY_ILL_OMEN, ABILITY_NONE },
         .bodyColor = BODY_COLOR_WHITE,
         .speciesName = _("Bootoo"),
         .cryId = CRY_BOOTOO,
         .natDexNum = NATIONAL_DEX_BOOTOO,
         .categoryName = _("Soul Gazer"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 6,
+        .weight = 70,
         .description = COMPOUND_STRING(
             "Seeing one is said to bring ten years\n"
             "of bad luck. After that, you will see\n"
@@ -1526,22 +1527,23 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .catchRate = 45, // VOORLOPIG
         .expYield = 100, // VOORLOPIG
         .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_SHELL_ARMOR, ABILITY_ICE_BODY, ABILITY_NONE },
         .bodyColor = BODY_COLOR_WHITE,
         .speciesName = _("Globsnail"),
         .cryId = CRY_GLOBSNAIL,
         .natDexNum = NATIONAL_DEX_GLOBSNAIL,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Snow Globe"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "The slime trail it leaves behind is\n"
+            "permafrost. Globsnail is only found in\n"
+            "places where it freezes."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -1567,6 +1569,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(Globsnail)
+        .evolutions = EVOLUTION({EVO_LEVEL, 24, SPECIES_CLIONICE}),
         .levelUpLearnset = sGlobsnailLevelUpLearnset,
         .teachableLearnset = sGlobsnailTeachableLearnset,
         .eggMoveLearnset = sGlobsnailEggMoveLearnset,
@@ -1584,12 +1587,12 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .catchRate = 45, // VOORLOPIG
         .expYield = 100, // VOORLOPIG
         .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_ICE_BODY, ABILITY_THICK_FAT, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Clionice"),
         .cryId = CRY_CLIONICE,
@@ -1597,9 +1600,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Unknown"), // VOORLOPIG
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "The permafrost Clionice creates is\n"
+            "said to be stronger than lava. Even\n"
+            "volcanoes cannot melt it."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -1625,6 +1629,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(Clionice)
+        .evolutions = EVOLUTION({EVO_LEVEL, 44, SPECIES_CRYOMET}),
         .levelUpLearnset = sClioniceLevelUpLearnset,
         .teachableLearnset = sClioniceTeachableLearnset,
         .eggMoveLearnset = sClioniceEggMoveLearnset,
@@ -1642,7 +1647,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .catchRate = 45, // VOORLOPIG
         .expYield = 100, // VOORLOPIG
         .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
@@ -1652,12 +1657,13 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .speciesName = _("Cryomet"),
         .cryId = CRY_CRYOMET,
         .natDexNum = NATIONAL_DEX_CRYOMET,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Comet"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "The older it gets, the thinner yet\n"
+            "stronger the ice plates it fires. It\n"
+            "could survive a collision with the sun."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,

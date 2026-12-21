@@ -86,6 +86,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 6,
     },
 
+    [ABILITY_PERPETUAL_MOTION] = // FU: Cryomet
+    {
+        .name = _("Perpetual Motion"),
+        .description = COMPOUND_STRING("Nothing can stop it."),
+        .aiRating = 6,
+    },
+
     [ABILITY_PLOWSHARE] = // FU: Harvestilt
     {
         .name = _("Plowshare"),

@@ -1637,12 +1637,12 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_CRYOMET] = // "Cryomet"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 100,
+        .baseAttack    = 90,
+        .baseDefense   = 90,
+        .baseSpeed     = 70,
+        .baseSpAttack  = 55,
+        .baseSpDefense = 130,
         .types = MON_TYPES(TYPE_ICE, TYPE_COSMIC),
         .catchRate = 45, // VOORLOPIG
         .expYield = 100, // VOORLOPIG
@@ -1652,7 +1652,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_PERPETUAL_MOTION, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Cryomet"),
         .cryId = CRY_CRYOMET,

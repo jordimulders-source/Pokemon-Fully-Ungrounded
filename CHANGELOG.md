@@ -6543,3 +6543,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1458] - Lanymph: grotere learnset (voorstel)
 - Jordi: "Lanymph mag veel meer moves leren" en "En de prikkelige moves zijn purrpillar only". Voorstel ronde 2 in `POKEMON.md` → Pupoodle-lijn.
+
+### [v.0.0.1459] - Cryomet: Perpetual Motion en stats
+- Jordi: "Perpetual Motion met effect 1, stats C, alleen fysiek en special power omgewisseld".
+- Nieuwe ability **Perpetual Motion** (`ABILITY_PERPETUAL_MOTION` = 331, "Nothing can stop it."): Speed kan niet omlaag door tegenstanders (ook Sticky Web), paralyse halveert zijn Speed niet, flincht niet (zoals Inner Focus), kan niet vastgezet worden (Mean Look, Shadow Tag, Arena Trap, binding; ook vluchten uit wilde gevechten) en hazards doen niets.
+- Cryomet: Perpetual Motion (tweede slot leeg, vraag open), stats 100/90/90/55/130/70 (535).
+- Test `test/battle/grounded/fu_perpetual_motion.c` (4 tests geslaagd); `make` en `make battlesim` bouwen.

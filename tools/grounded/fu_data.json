@@ -339,6 +339,8 @@
   },
   "CRYOMET": {
     "category": "Comet",
+    "abilities": ["ABILITY_PERPETUAL_MOTION", "ABILITY_NONE", "ABILITY_NONE"],
+    "stats": [100, 90, 90, 70, 55, 130],
     "description": ["The older it gets, the thinner yet", "stronger the ice plates it fires. It", "could survive a collision with the sun."],
     "gender": "PERCENT_FEMALE(50)"
   },

@@ -486,7 +486,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Hoatoxin (25): 0 Acid Spray · 1 Acid Spray · 1 Acid · 1 Wing Attack · de moves van Stinkling op dezelfde levels · 37 Nasty Plot · 41 Gastro Acid · 46 Acid Rain · 52 Air Slash · 56 Sludge Wave.
 - **Voorstel TM's (Claude, 21 dec; open, Ungrounded-TM-lijst):** beide Toxic, Hidden Power, Sunny Day, Rain Dance, Taunt, Protect, Return, Double Team, Sludge Bomb, Facade, Secret Power, Rest, Dark Pulse, Snarl, Hex, Substitute, Knock Off, Cut; alleen Hoatoxin Acid Rain, Nasty Plot, Poison Jab, U-turn, Roost, Tailwind, Shadow Ball, Hyper Beam.
 - **Voorstel egg moves (Claude, 21 dec; open):** Pluck, Fake Tears, Toxic Spikes, Parting Shot, Feather Dance.
-- **Open:** learnsets, TM's, egg moves.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "learnsets, TM's en egg moves akkoord, geen Fly". In de ROM zoals voorgesteld. **Lijn helemaal compleet** (geen `// VOORLOPIG`).
 
 ### Impyre-lijn (vuurduivel; Fire/Dark → Fire/Dark)
 - **Al besloten (22 nov, `IDEEEN.md` → Vuurduivel-lijn, `sprites/vuurduivel_fase1/SPEC.md`, `sprites/vuurduivel_fase2/`):** Impyre = sater-duiveltje, "een duiveltje die ongein veroorzaakt en dat lachen vindt"; Blasphlamous = "de wat volgroeidere bokkenduivel look". 2 fases.

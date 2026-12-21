@@ -26507,4 +26507,30 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_GrandFinale, // FU: data/battle_anim_scripts_fu_j.s
     },
+
+    [MOVE_CALAMITY] = // FU: signature Blasphlamous (Jordi, 21 dec: "doe calamity", "en dan 90 power")
+    {
+        .name = COMPOUND_STRING("Calamity"),
+        .description = COMPOUND_STRING(
+            "Hellfire that brings misfortune.\n"
+            "May burn, paralyze or freeze."),
+        .effect = EFFECT_HIT,
+        .power = 90,
+        .type = TYPE_FIRE,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_RANDOM_FROM_LIST,
+            .chance = 30,
+            .argument.randomMoveEffects = { MOVE_EFFECT_BURN, MOVE_EFFECT_PARALYSIS, MOVE_EFFECT_FREEZE_OR_FROSTBITE },
+        }),
+        .contestEffect = CONTEST_EFFECT_BADLY_STARTLE_FRONT_MON,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_InfernalParade, // FU: voorlopig geleend
+    },
 };

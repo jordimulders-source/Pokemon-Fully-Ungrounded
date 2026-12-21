@@ -6907,7 +6907,16 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Voorstel learnsets, TM's en egg moves in `POKEMON.md` (open).
 - `fu_data.json` op `main` hersteld (achtergebleven conflictmarkers uit een merge).
 
-### [v.0.0.1525] - Sputnot-lijn: lore, stats, abilities, evolutie
+### [v.0.0.1525] - Sloshie-lijn: technische velden en voorstellen
+- Sloshie, Saunowman en Yetitowel: catch rate 255/120/45, EXP 58/144/265, Medium Slow, 20 cycli (naar Spheal/Sealeo/Walrein). In de ROM en de battle sim.
+- Voorstellen categorie, abilities, stats, evolutie, egg groups, geslacht, maten en signature-idee in `POKEMON.md` → Sloshie-lijn (open); lore en Pokédex wachten op Jordi.
+
+### [v.0.0.1526] - Mate-lijn: evolutie, maten, egg groups
+- Jordi: "20 kg goed, lv 26, rest prima".
+- In de ROM en de battle sim: Sipmate → Rowmate lv 26; Grass/Water 1; 50% vrouwelijk; 0,4 m / 4,0 kg en 1,5 m / 20,0 kg (Pokédex-schaal naar soorten met dezelfde lengte). Alleen de moves staan nog als `// VOORLOPIG`.
+- Voorstel learnsets, TM's en egg moves in `POKEMON.md` → Mate-lijn (open).
+
+### [v.0.0.1527] - Sputnot-lijn: lore, stats, abilities, evolutie
 - Jordi: "Cosmodome is niet snel nee, trage special tank goede, abilities goede suggestie. 30 en 55 goed. Beacon, Satellite, Station".
 - In de ROM en de battle sim: Sputnot 40/35/65/70/55/35 (300), Orbiwatch 60/50/90/100/75/45 (420), Cosmodome 85/70/125/135/115/70 (600) (HP/Atk/Def/SpA/SpD/Spe); Levitate / Download; evolutie lv 30 en 55; genderloos, Mineral, maten.
 - Voorstellen Pokédex, learnset, TM's en egg moves in `docs/concept/POKEMON.md` → Sputnot-lijn.

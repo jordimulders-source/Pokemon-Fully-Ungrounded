@@ -7068,3 +7068,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1556] - Hoatoxin zonder Updraft
 - Jordi: "updraft vind ik niet logisch nee". De TM kwam er automatisch bij (regel voor soorten met Tailwind of Air Slash); Hoatoxin is nu uitgezonderd, in de game en de battle sim.
 - Stinkling kreeg zo ook Acid Rain, Overkill en Disco Inferno, buiten de goedgekeurde TM-lijst om; ook uitgezonderd.
+
+### [v.0.0.1557] - Capykart: Full Throttle, alleen aanvallen
+- Jordi: "Full Throttle, ik bedoel met priority moves, priority attacks zoals quick attack, hij krijgt ook een signature move".
+- Rocket Start heet nu **Full Throttle** (`ABILITY_FULL_THROTTLE`); alleen aanvallen met prioriteit geven Attack +1, statusmoves zoals Protect niet meer. Test: `test/battle/grounded/fu_full_throttle.c`.
+- Voorstellen signature move in `POKEMON.md` → Capybarrel-lijn (open).

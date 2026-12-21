@@ -2657,22 +2657,23 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .catchRate = 120,
         .expYield = 66,
         .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .genderRatio = PERCENT_FEMALE(25),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_HUMAN_LIKE),
+        .abilities = { ABILITY_PRANKSTER, ABILITY_FLASH_FIRE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Impyre"),
         .cryId = CRY_IMPYRE,
         .natDexNum = NATIONAL_DEX_IMPYRE,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Mischief"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Impyre once lived deep within the\n"
+            "earth. Many escaped to the surface,\n"
+            "where they now play their pranks."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -2698,6 +2699,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_S)
         FOOTPRINT(Impyre)
+        .evolutions = EVOLUTION({EVO_LEVEL, 32, SPECIES_BLASPHLAMOUS}),
         .levelUpLearnset = sImpyreLevelUpLearnset,
         .teachableLearnset = sImpyreTeachableLearnset,
         .eggMoveLearnset = sImpyreEggMoveLearnset,
@@ -2715,22 +2717,23 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .catchRate = 45,
         .expYield = 175,
         .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .genderRatio = PERCENT_FEMALE(25),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_HUMAN_LIKE),
+        .abilities = { ABILITY_MOXIE, ABILITY_DEFIANT, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BLACK,
         .speciesName = _("Blasphlamous"),
         .cryId = CRY_BLASPHLAMOUS,
         .natDexNum = NATIONAL_DEX_BLASPHLAMOUS,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Archfiend"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It delights in destruction and\n"
+            "misfortune. It obeys only the very\n"
+            "strongest, by the right of might."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,

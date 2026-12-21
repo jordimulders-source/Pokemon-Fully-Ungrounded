@@ -6781,3 +6781,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Hexpress: 3,2 m / 520 kg.
 - Egg group Mineral voor de hele lijn; Pokédex-schaal overgenomen van soorten met dezelfde lengte (Brionne, Salazzle, Reshiram).
 - Geen `// VOORLOPIG` meer: de lijn is helemaal compleet. Game en battle sim bouwen.
+
+### [v.0.0.1508] - Impyre-lijn: categorie, Pokédex, abilities, evolutie
+- Jordi: "Mischief, Archfiend, Pokédex B, Prankster/Flash Fire, Moxie/Defiant. Level 32 evolutie. gehoorzaamheid blijft alleen lore". "Field/Human Like. 75% mannelijk."
+- In de ROM en de battle sim: categorie Mischief / Archfiend, Pokédex B, Impyre Prankster / Flash Fire, Blasphlamous Moxie / Defiant, Impyre → Blasphlamous lv 32, Field/Human-Like, 25% vrouwelijk.
+- Voorstellen signature move Blasphlamous in `POKEMON.md` (open).

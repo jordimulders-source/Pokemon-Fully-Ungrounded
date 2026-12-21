@@ -6974,6 +6974,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1539] - Glyptot-lijn: stats Glyptitan
 - Jordi: "Stats Glyptitan akkoord". In de ROM en de battle sim: 105/75/180/40/90/30 (HP/Atk/Def/SpA/SpD/Spe, 520), EV Defense 2.
 
+### [v.0.0.1540] - Hornlet-lijn: Pokédex
+- Jordi: "nee we gaan geen nieuwe sprites maken voor nu, later mogelijk wel, pokedex A, B, A en een signature move steel met zwaarden ok".
+- In de ROM en de battle sim: Pokédex-teksten van Hornlet, Impalar en Kudoro.
+- Voorstellen naam signature move, learnset, TM's en egg moves in `POKEMON.md` → Hornlet-lijn (open).
+
 ### [v.0.0.1540] - Stellet-lijn helemaal compleet: learnsets, TM's, egg moves
 - Jordi: "wel supernova" en "ja supernova op 33, de rest is goed".
 - In de ROM en de battle sim: Supernyx leert Supernova en Solar Flare bij de evolutie (lv 33), Singulord Event Horizon (signature) bij de evolutie (lv 55); overige learnsets, TM's en egg moves zoals voorgesteld (`POKEMON.md` → Stellet-lijn).

@@ -642,7 +642,15 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Pokédex Impalar A "So common in safari areas that most visitors find it dull. Herds are led by whoever wins the most fights.", B "They fight each other constantly. The one that wins the most battles becomes the alpha of the herd."
   - Pokédex Kudoro A "A noble Pokémon that spars only as a gentleman would. The males serve as bodyguards to the females.", B "Females have shorter horns but hold more sway in the herd. The males act as their bodyguards."
   - Vraag: kortere hoorns bij de vrouwtjes van Kudoro alleen in de Pokédex, of ook een eigen vrouwelijke sprite?
-- **Open:** alle voorstellen hierboven, learnset, TM's, egg moves.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "nee we gaan geen nieuwe sprites maken voor nu, later mogelijk wel, pokedex A, B, A en een signature move steel met zwaarden ok". In de ROM: Pokédex Hornlet A, Impalar B, Kudoro A. Geen vrouwelijke sprite voor Kudoro (later mogelijk wel). Signature move Kudoro: Steel, fysiek, 90, 100%, hogere critkans, snijdend (Sharpness); nog niet in de code, naam open.
+- **Voorstel naam signature move (Claude, 21 dec; open), vrij in de repo:** A Twin Blades (twee hoorns als zwaarden; advies), B Honor Blade (nobel), C Royal Duel (sparren als gentlemen).
+- **Voorstel learnset (Claude, 21 dec; open; uitgaand van evolutie lv 18/36):**
+  - Hornlet: 1 Tackle · 1 Leer · 4 Quick Attack · 7 Focus Energy · 10 Horn Attack · 13 Double Kick · 16 Headbutt · 20 Fury Attack · 24 Take Down · 28 Bounce · 32 Agility · 37 Jump Kick · 42 Double-Edge.
+  - Impalar: 0 Smart Strike · 1 Cut · de moves van Hornlet op dezelfde levels · 22 Slash · 26 X-Scissor (gekruiste hoorns) · 30 Swords Dance · 34 Iron Head · 40 Sacred Sword · 45 Thrash (vecht continu).
+  - Kudoro: 0 signature move · 1 Smart Strike · 1 Cut · 1 Noble Roar · 1 Wide Guard (bodyguard) · de moves van Impalar op dezelfde levels · 48 King's Shield (bodyguard) · 52 Megahorn.
+- **Voorstel TM's (Claude, 21 dec; open):** alle drie Toxic, Hidden Power, Sunny Day, Rain Dance, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Taunt, Brick Break, Swords Dance, X-Scissor, Iron Head, Wild Charge, High Horsepower, Cut, Strength, Rock Smash; Impalar en Kudoro ook Earthquake, Close Combat, Stone Edge, Reflect; alleen Kudoro Hyper Beam en Heavy Slam.
+- **Voorstel egg moves (Claude, 21 dec; open):** Feint, Detect, Helping Hand, Retaliate.
+- **Open:** categorie, abilities, stats, evolutie, egg group, geslacht, maten, naam signature move, learnset, TM's, egg moves.
 
 ### Capybarrel-lijn (Capybarrel → Capykart; Normal → Normal)
 - **Al besloten (22–25 nov, `IDEEEN.md` → Capybarrel, `sprites/capybarrel/SPEC.md`, `sprites/capykart/SPEC.md`):** beide puur Normal, geen Water, ook niet als thema; 2 fases. Capybarrel: "gewoon een capybara in pokemon stijl met een barrel om zijn lichaam, maar die wel nog kan lopen". Capykart: "wanneer die evolved, evolved het hout ook en wordt het een soort houten autotje"; "De capybara is de auto trouwens he. Zijn hoofd steekt er alleen uit, het autotje is zijn lichaam".

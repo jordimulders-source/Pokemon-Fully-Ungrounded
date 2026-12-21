@@ -227,6 +227,7 @@
     "catchRate": 90, "expYield": 158, "growthRate": "GROWTH_MEDIUM_FAST", "eggGroups": ["EGG_GROUP_BUG"], "eggCycles": 15
   },
   "CHISELCUB": {
+    "height": 5, "weight": 400, "eggGroups": ["EGG_GROUP_FIELD", "EGG_GROUP_MINERAL"],
     "stats": [50, 60, 60, 50, 30, 40],
     "gender": "PERCENT_FEMALE(50)",
     "evYield": {"Defense": 1},
@@ -237,6 +238,7 @@
     "catchRate": 190, "expYield": 56, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 15
   },
   "MOSAGUAR": {
+    "height": 14, "weight": 1800, "eggGroups": ["EGG_GROUP_FIELD", "EGG_GROUP_MINERAL"],
     "gender": "PERCENT_FEMALE(50)",
     "stats": [80, 95, 125, 115, 45, 70],
     "abilities": ["ABILITY_REGENERATOR", "ABILITY_ROCK_HEAD", "ABILITY_NONE"],

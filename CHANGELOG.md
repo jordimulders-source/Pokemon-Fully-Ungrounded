@@ -7199,3 +7199,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe ability Maestro: geluidsmoves rekenen met Attack in plaats van Sp. Atk (ook met de Attack-stages). Krickestro heeft Technician / Maestro, categorie Maestro. Test `test/battle/grounded/fu_maestro.c`.
 - Kricketune evolueert op lv 38 in Krickestro.
 - Drie voorstellen voor de concertmove en een Pokédex-tekst in `POKEMON.md` → Krickestro (open).
+
+### [v.0.0.1582] - Alphyena compleet: categorie, Pokédex, maten, learnset, TM's
+- Jordi: "Alles akkoord, overal A". Animatie Bone Crusher r1 goedgekeurd.
+- Clan Leader, Field, 1,5 m / 82,0 kg; Pokédex: "She leads the clan, and no Mightyena dares to defy her. Her sly laughter is often the last thing her prey hears."
+- Learnset: 0 en 1 Bone Crusher · 1 Pack Howl, Ice Fang, Fire Fang, Thunder Fang, Crunch, Tackle, Thief, Howl · 4 Sand Attack · 7 Bite · 12 Echoed Voice · 15 Sucker Punch · 18 Hone Claws · 21 Yawn · 24 Poison Fang · 28 Confuse Ray · 32 Jaw Lock · 35 Parting Shot · 38 Snarl · 41 Taunt · 46 Play Rough · 50 Psychic Fangs · 54 Beat Up · 58 Close Combat.
+- TM's: alles van Mightyena plus Close Combat, Bulk Up, Knock Off, Jump Scare. Geen `// VOORLOPIG` meer; game en battle sim.

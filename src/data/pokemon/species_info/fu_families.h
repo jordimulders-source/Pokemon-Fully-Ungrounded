@@ -5098,21 +5098,22 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .eggCycles = 15,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
         .abilities = { ABILITY_INTIMIDATE, ABILITY_MOXIE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Alphyena"),
         .cryId = CRY_ALPHYENA,
         .natDexNum = NATIONAL_DEX_ALPHYENA,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
-        .trainerScale = 256,
+        .categoryName = _("Clan Leader"),
+        .height = 15,
+        .weight = 820,
+        .description = COMPOUND_STRING(
+            "She leads the clan, and no Mightyena\n"
+            "dares to defy her. Her sly laughter is\n"
+            "often the last thing her prey hears."),
+        .pokemonScale = 268,
+        .pokemonOffset = 2,
+        .trainerScale = 271,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Alphyena,
         .frontPicSize = MON_COORDS_SIZE(64, 64),

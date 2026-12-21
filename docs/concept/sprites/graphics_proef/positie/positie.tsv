@@ -54,7 +54,7 @@ Sputnot	sputnot	9	MON_COORDS_SIZE(48, 48)	0	MON_COORDS_SIZE(56, 48)	10
 Orbiwatch	orbiwatch	9	MON_COORDS_SIZE(64, 48)	0	MON_COORDS_SIZE(64, 56)	8
 Cosmodome	cosmodome	8	MON_COORDS_SIZE(64, 48)	0	MON_COORDS_SIZE(64, 40)	8
 Stellet	stellet	7	MON_COORDS_SIZE(40, 40)	0	MON_COORDS_SIZE(64, 56)	0
-Supernyx	supernyx	1	MON_COORDS_SIZE(56, 48)	0	MON_COORDS_SIZE(64, 48)	0
+Supernyx	supernyx	1	MON_COORDS_SIZE(56, 48)	0	MON_COORDS_SIZE(64, 56)	0
 Singulord	singulord	1	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 56)	0
 Capybarrel	capybarrel	4	MON_COORDS_SIZE(48, 40)	0	MON_COORDS_SIZE(64, 40)	0
 Capykart	capykart	1	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 64)	0
@@ -100,7 +100,7 @@ Kadabra (regional)	kadabra_regional	1	MON_COORDS_SIZE(64, 56)	0	MON_COORDS_SIZE(
 Alakazam (regional)	alakazam_regional	0	MON_COORDS_SIZE(56, 64)	0	MON_COORDS_SIZE(64, 64)	0
 Dustly	dustly	14	MON_COORDS_SIZE(48, 48)	0	MON_COORDS_SIZE(56, 48)	13
 Hauntflare	hauntflare	1	MON_COORDS_SIZE(64, 56)	0	MON_COORDS_SIZE(64, 56)	8
-Gengas	gengas	0	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 64)	0
+Gengas	gengas	0	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 56)	0
 Rufflet (regional)	rufflet_regional	0	MON_COORDS_SIZE(40, 48)	0	MON_COORDS_SIZE(56, 48)	0
 Harpiary	harpiary	0	MON_COORDS_SIZE(40, 64)	0	MON_COORDS_SIZE(56, 64)	0
 Oddish (regional)	oddish_regional	15	MON_COORDS_SIZE(40, 40)	0	MON_COORDS_SIZE(48, 48)	0

@@ -6728,3 +6728,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1499] - Scrapstack-lijn: Scrap Heap, stats Hexpress, TM's en egg moves
 - Jordi: "Scrap Heap, stats Hexpress A, TM's en egg moves goed, def en sp def mag + 10 bij hexpress, sp atk 10 omlaaag en attack ook 10 omlaag". In de ROM en de battle sim: categorie Scrapstack Scrap Heap; Hexpress 75/115/90/45/80/120 (525, EV Atk 1 + Spe 2); TM's (19 voor alle drie, 11 extra voor Wagogogon/Hexpress, Hyper Beam alleen Hexpress); egg moves Self-Destruct, Metal Burst, Spikes, Block.
+
+### [v.0.0.1500] - Ruggen: Gengas en Supernyx nieuw, nieuwe prompts, knipproeven
+- Gengas en Supernyx: nieuwe Gemini-ruggen omgezet (af in de werkbank), in de ROM en de battle sim.
+- Nieuwe rugprompts in de werkbank (oude bewaard):
+  - Mainglass: de twee glazen dingen staan nu goed beschreven, een zandloper in de ene schouder en een scheikundige kolf met zand in de andere (de vorige prompt sprak ten onrechte van twee zwevende zandlopers naast het hoofd; fout van Claude).
+  - Ledinaut: twee vleugels (de vorige prompt sprak van één vleugel).
+  - Orbiwatch: kort en compact, "draai hem een halve slag om", alleen de achterkant van het hoofd beschreven.
+  - Wagogogon: de bewerkprompt is weg; het oude beeld in de ROM is goed (Jordi), alleen de onderkant nog knippen.
+- Proefvel `rug_af/gevecht/22dec/vel.png`: Hitmonchan (regional) nieuw zonder fix en met twee oog/mond-fixen (A, B), Wagogogon en Hexpress ongeknipt en met drie knipvarianten. Wacht op Jordi's keuze; nog niet in de ROM.

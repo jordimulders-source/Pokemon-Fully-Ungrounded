@@ -7085,6 +7085,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1559] - Calamity: animatie r2 (korter)
 - Jordi: "ja is iets aan de lange kant". Calamity-animatie van 5,8 naar 2,9 s: drie vuurballen in plaats van rondcirkelende dwaallichten, twee golven paarse helvlammen, snellere fades en flitsen. GIF in `docs/concept/moves/calamity/r2/`.
 
+### [v.0.0.1560] - Eigen soorten krijgen precies hun goedgekeurde TM-lijst
+- Jordi: "harvestilt moet pollen haze behouden, voor de rest allemaal akkoord".
+- Automatisch toegevoegde TM's weg: Disco Inferno (13 soorten), Updraft (8), Lager Lagoon en Vintage Spill (Gumfish, Blobble, Sipmate, Rowmate), Dim Mak (Palpaca, Llamauler, Cholucha), Rolling Thunder (Hornlet, Impalar, Kudoro), Pollen Haze (Tillegs, Pupoodle, Flytron).
+- Gebleven en in de lijst gezet: Pollen Haze (Harvestilt, Gnometrotter Grass), Rolling Thunder (Cholucha), Cold Shoulder (Gnometrotter Ice). Return blijft via de algemene lijst.
+- `make_teachables.py`: soorten met een `tm`-lijst in `fu_data.json` slaan de automatische regels voortaan over. In de game en de battle sim.
+
 ### [v.0.0.1560] - Grainglass-lijn compleet + signature move Time Stop
 - Jordi: "mainglass traag, A ok als abilities, time stop ok, bouw een animatie, 25 en 45 ok".
 - Nieuwe move Time Stop (Psychic, special, 40, 100%, 10 PP, prioriteit +3; alleen de eerste beurt, het doelwit verliest zijn beurt) in de game en de battle sim; test in `test/battle/grounded/fu_time_stop.c`.

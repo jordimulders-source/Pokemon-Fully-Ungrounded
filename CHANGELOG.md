@@ -6402,5 +6402,27 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Pokedex A, Soul Gazer. Shadow Tag goed maar misschien een nieuwe unieke ability". Bootoo heet nu in de ROM categorie Soul Gazer, met Pokédex A (het gerucht van tien jaar ongeluk).
 - Voorstellen voor een nieuwe unieke ability (Ill Omen, Soul Stare, Infinity Maw) in `POKEMON.md` → Bootoo; abilities nog open.
 
-### [v.0.0.1421] - Bootoo: nieuwe ability-voorstellen
+### [v.0.0.1421] - Tillegs-lijn: stats
+- Jordi: "Stats prima, tidy up ook". Tillegs 60/60/55/30/45/25, Harvestilt 105/120/100/40/85/40 (HP/Atk/Def/SpA/SpD/Spe), EV Harvestilt Atk 2. In de ROM en de battle sim. Learnset ronde 2 (met Rock Tomb i.p.v. Leech Life/Rapid Spin) in `POKEMON.md`; extra Bug-moves voorgesteld.
+
+### [v.0.0.1422] - Hummlet-lijn: categorie, Pokédex, evolutie
+- Jordi: "Hummingbird en messenger", "Pokedex beide A", "Evo 26 in de nacht", Soul-Heart voor Soulibri (niet te sterk), geen Punk Rock, geen Speed Boost, Soulibri hogere BST en special sweeper.
+- In de ROM: Hummlet (Hummingbird, stats 40/30/35/60/45/85) evolueert op lv 26 's nachts in Soulibri (Messenger); Pokédex A; 50% vrouwelijk; 0,2 m / 0,5 kg en 0,6 m / 2,0 kg; catch rate 190/45, EXP 55/172, EV Speed 1 / Sp. Atk 2, Medium Fast, Flying, 15 cycli.
+- Open: abilities, Soulibri-stats, learnset, TM's, egg moves.
+
+### [v.0.0.1423] - Chiselcub-lijn: stats Chiselcub, evolutie, geslacht
+- Jordi: "Chiselcub stats goed, evolutie lv 30, 50% vrouwelijk". Chiselcub 50/60/60/30/40/50 (HP/Atk/Def/SpA/SpD/Spe, 290), EV Defense 1, evolueert op lv 30 in Mosaguar; beide 50% vrouwelijk.
+- Open: learnset, TM's, egg moves, lengte/gewicht, egg group (`POKEMON.md` → Chiselcub-lijn).
+### [v.0.0.1424] - Picapau-lijn: lore en technische velden
+- Lore van Jordi voor Picapau en Picaraio letterlijk in `POKEMON.md` (nieuwe sectie Picapau-lijn), met voorstellen voor categorie, Pokédex, abilities, stats, evolutie en egg group (keuze open).
+- In de ROM en de battle sim (naar Pikachu/Raichu): catch rate 190/75, EXP 112/243, Medium Fast, 10 cycli (`fu_data.json`).
+
+### [v.0.0.1425] - Hummlet-lijn: abilities
+- Jordi: "Abilities A". Hummlet Early Bird / Infiltrator, Soulibri Soul-Heart / Infiltrator. In de ROM en de battle sim.
+- Soul-Heart-berekening voor de Soulibri-stats in `POKEMON.md` → Hummlet-lijn.
+
+### [v.0.0.1426] - Chiselcub-lijn: lengte/gewicht en egg groups
+- Jordi: "Ja, mineral ook". Chiselcub 0,5 m / 40,0 kg, Mosaguar 1,4 m / 180,0 kg; egg groups Field/Mineral. Open: learnset, TM's, egg moves.
+
+### [v.0.0.1427] - Bootoo: nieuwe ability-voorstellen
 - Jordi: Ghost-moves doen Bootoo al niets (Soul Stare vervalt). Uitleg Shield Dust/Covert Cloak tegenover Ill Omen, en nieuwe voorstellen (Soul Gaze, Ill Fate, Haunting Stare) in `POKEMON.md` → Bootoo.

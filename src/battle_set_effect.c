@@ -1585,6 +1585,8 @@ void SetMoveEffect(struct BattleCalcValues *cv, struct SetEffect *se)
           && IsSheerForceAffected(cv->move, cv->abilities[cv->battlerAtk])
           && !(se->moveEffect == MOVE_EFFECT_ORDER_UP && gBattleStruct->battlerState[cv->battlerAtk].commanderSpecies != SPECIES_NONE))
         se->moveEffect = MOVE_EFFECT_NONE;
+    else if (!se->primary && !se->bypassSheerForce && IsIllOmenActiveAgainst(cv->battlerAtk)) // FU: Bootoo
+        se->moveEffect = MOVE_EFFECT_NONE;
     else if (!IsBattlerAlive(se->effectBattler) && !IgnoreTargetingForMoveEffect(se->moveEffect))
         se->moveEffect = MOVE_EFFECT_NONE;
     else if (DoesSubstituteBlockMoveEffectOnTarget(cv->battlerAtk, se->effectBattler, se->moveEffect))

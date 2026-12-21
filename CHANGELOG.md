@@ -6436,3 +6436,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1430] - Soulibri: stats; learnset-concept
 - Jordi: "Speed 120". Soulibri 70/45/60/125/80/120 (HP/Atk/Def/SpA/SpD/Spe, 500) in de ROM en de battle sim.
 - Learnset Hummlet/Soulibri concept ronde 1 in `POKEMON.md` → Hummlet-lijn (nog niet in de ROM).
+
+### [v.0.0.1428] - Bootoo: nieuwe ability Ill Omen
+- Jordi: "Ill Omen naast Shadow Tag". Bootoo: Shadow Tag / Ill Omen.
+- Nieuwe ability **Ill Omen** (`ABILITY_ILL_OMEN`, "Foes lose all added effects."): moves van tegenstanders van Bootoo krijgen geen bijeffecten (zoals Sheer Force ze schrapt, maar dan bij de tegenstander en zonder extra kracht), ook niet bij Bootoo's partner of op de aanvaller zelf (Flame Charge); gegarandeerde effecten blijven. `IsIllOmenActiveAgainst` in `SetMoveEffect`.
+- Test `test/battle/grounded/fu_ill_omen.c` (3 tests geslaagd); `make` en `make battlesim` bouwen.

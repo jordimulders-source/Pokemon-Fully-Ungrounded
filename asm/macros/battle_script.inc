@@ -1383,6 +1383,11 @@
 	.4byte \jumpInstr
 	.endm
 
+	.macro saunasessionhealtarget failInstr:req
+	callnative BS_SaunaSessionHealTarget
+	.4byte \failInstr
+	.endm
+
 	.macro saunasessionnexttarget unaffectedInstr:req, doneInstr:req
 	callnative BS_SaunaSessionNextTarget
 	.4byte \unaffectedInstr

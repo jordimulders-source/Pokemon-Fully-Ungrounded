@@ -1,4 +1,4 @@
-# Glitch City – animatie ronde 1 (wacht op Jordi)
+# Glitch City – animatie ronde 1 (goedgekeurd, Jordi, 21 dec: "akkoord")
 
 GIF's: `glitch_city_malhydra.gif` (Malhydra van de speler), `glitch_city_vijand_malhydra.gif` (Malhydra als tegenstander).
 Code: `data/battle_anim_scripts_fu_glitch_city.s` (`gBattleAnimMove_GlitchCity`) + `src/battle_anim_fu_glitch_city.c`.

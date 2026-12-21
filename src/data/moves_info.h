@@ -26599,12 +26599,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_Batucada, // FU: data/battle_anim_scripts_fu_batucada.s
     },
 
-    [MOVE_SAUNA_SESSION] = // FU: signature Yetitowel (Jordi, 21 dec: "Yetitowel fully healed en beide kanten in slaap vallen")
+    [MOVE_SAUNA_SESSION] = // FU: signature Yetitowel (Jordi, 21 dec: "Yetitowel fully healed en beide kanten in slaap vallen", daarna "ook dat beide gehealed worden")
     {
         .name = COMPOUND_STRING("Sauna Session"),
         .description = COMPOUND_STRING(
-            "Fully heals the user, but puts\n"
-            "everyone in battle to sleep."),
+            "Puts everyone in battle to\n"
+            "sleep and fully heals them."),
         .effect = EFFECT_SAUNA_SESSION,
         .power = 0,
         .type = TYPE_FIRE,
@@ -26674,6 +26674,34 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_TimeStop, // FU: data/battle_anim_scripts_fu_time_stop.s
     },
 
+    [MOVE_BONE_CRUSHER] = // FU: signature Alphyena (Jordi, 21 dec: "Bone Crusher goed")
+    {
+        .name = COMPOUND_STRING("Bone Crusher"),
+        .description = COMPOUND_STRING(
+            "A bone-breaking bite.\n"
+            "May lower Defense."),
+        .effect = EFFECT_HIT,
+        .power = 85,
+        .type = TYPE_FIGHTING,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .bitingMove = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_STAT_MINUS,
+            .defense = 1,
+            .chance = 20,
+        }),
+        .contestEffect = CONTEST_EFFECT_BADLY_STARTLE_FRONT_MON,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_BoneCrusher, // FU: data/battle_anim_scripts_fu_bone_crusher.s
+    },
+
     [MOVE_GLITCH_CITY] = // FU: signature Malhydra (Jordi, 21 dec: "Glitch City als statusmove")
     {
         .name = COMPOUND_STRING("Glitch City"),
@@ -26695,5 +26723,27 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_GlitchCity, // FU: data/battle_anim_scripts_fu_glitch_city.s
+    },
+
+    [MOVE_DOUBLE_BARREL] = // FU: signature Krassault (Jordi, 21 dec: "Alle A-opties akkoord")
+    {
+        .name = COMPOUND_STRING("Double Barrel"),
+        .description = COMPOUND_STRING(
+            "Fires both cannons, one after\n"
+            "the other. Strikes twice."),
+        .effect = EFFECT_HIT,
+        .power = 60,
+        .type = TYPE_STEEL,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .strikeCount = 2,
+        .contestEffect = CONTEST_EFFECT_BETTER_IF_LAST,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_DoubleBarrel, // FU: data/battle_anim_scripts_fu_double_barrel.s
     },
 };

@@ -6496,3 +6496,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Learnset ronde 1 (26 moves) en builds in `POKEMON.md` → Bootoo; nog niet goedgekeurd.
 ### [v.0.0.1446] - Picapau-lijn compleet: TM's en egg moves
 - Jordi: "Rest is goed, egg moves ook". In de ROM en de battle sim: TM's (32, Picaraio ook Hyper Beam; zonder Machine Learning) en egg moves Fury Attack, Charm, Feather Dance, Encore. Picapau-lijn helemaal compleet.
+
+### [v.0.0.1447] - Bootoo: learnset ronde 2 (Flying-moves)
+- Jordi: "Hij mag wel wat flying moves". Voorstel ronde 2 met Peck, Pluck, Air Cutter, Aerial Ace, Roost, Air Slash, Brave Bird, Hurricane in `POKEMON.md` → Bootoo.

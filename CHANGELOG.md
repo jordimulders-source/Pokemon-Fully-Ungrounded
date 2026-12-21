@@ -6764,3 +6764,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1504] - Mate-lijn: lore en voorstellen ronde 2
 - Lore Sipmate en Rowmate (Jordi, letterlijk) in `POKEMON.md` → Mate-lijn.
 - Voorstellen ronde 2 (categorie, Pokédex, abilities, stats, evolutie, signature-idee) op basis van de lore; wachten op Jordi.
+
+### [v.0.0.1505] - Impyre-lijn: lore en voorstellen
+- Lore van Impyre en Blasphlamous (Jordi, letterlijk) in `POKEMON.md` → Impyre-lijn.
+- Voorstellen categorie, Pokédex, abilities, stats, evolutie, gehoorzaamheid Blasphlamous, egg groups, geslacht en maten in `POKEMON.md` (open).

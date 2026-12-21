@@ -6794,3 +6794,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1510] - Mate-lijn: abilities, Pokédex, stats Rowmate
 - Jordi: "Rowmate support. hospitality en swift swim. Sipmate Vital Spirit / Hustle. Sipmate B pokedex, Rowmate A pokedex" · "stats mogen wel naar 505".
 - In de ROM en de battle sim: Sipmate Vital Spirit / Hustle + Pokédex B; Rowmate Hospitality / Swift Swim + Pokédex A, stats 100/60/90/85/100/70 (505), EV Special Defense 2.
+
+### [v.0.0.1511] - Stellet-lijn: technische velden en voorstellen
+- Stellet, Supernyx en Singulord: catch rate 45, EXP 60/144/300, Slow, 40 cycli (naar de Gible-lijn).
+- Voorstellen voor categorie, stats, abilities (o.a. nieuw Gravity Well of Accretion), evolutie en maten staan in `POKEMON.md` → Stellet-lijn; lore en keuzes wachten op Jordi.

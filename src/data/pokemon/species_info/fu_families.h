@@ -3062,34 +3062,34 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_SPUTNOT] = // "Sputnot"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 40,
+        .baseAttack    = 35,
+        .baseDefense   = 65,
+        .baseSpeed     = 35,
+        .baseSpAttack  = 70,
+        .baseSpDefense = 55,
         .types = MON_TYPES(TYPE_STEEL, TYPE_COSMIC),
         .catchRate = 45,
         .expYield = 60,
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .evYield_SpAttack = 1,
+        .genderRatio = MON_GENDERLESS,
         .eggCycles = 40,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL),
+        .abilities = { ABILITY_LEVITATE, ABILITY_DOWNLOAD, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Sputnot"),
         .cryId = CRY_SPUTNOT,
         .natDexNum = NATIONAL_DEX_SPUTNOT,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .categoryName = _("Beacon"),
+        .height = 6,
+        .weight = 836,
         .description = COMPOUND_STRING(// VOORLOPIG
             "Data on this Pokémon is still being\n"
             "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonScale = 422,
+        .pokemonOffset = 12,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Sputnot,
@@ -3113,6 +3113,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(0, 14, SHADOW_SIZE_M)
         FOOTPRINT(Sputnot)
+        .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_ORBIWATCH}),
         .levelUpLearnset = sSputnotLevelUpLearnset,
         .teachableLearnset = sSputnotTeachableLearnset,
         .eggMoveLearnset = sSputnotEggMoveLearnset,
@@ -3120,29 +3121,29 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_ORBIWATCH] = // "Orbiwatch"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 60,
+        .baseAttack    = 50,
+        .baseDefense   = 90,
+        .baseSpeed     = 45,
+        .baseSpAttack  = 100,
+        .baseSpDefense = 75,
         .types = MON_TYPES(TYPE_STEEL, TYPE_COSMIC),
         .catchRate = 45,
         .expYield = 147,
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .evYield_SpAttack = 2,
+        .genderRatio = MON_GENDERLESS,
         .eggCycles = 40,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL),
+        .abilities = { ABILITY_LEVITATE, ABILITY_DOWNLOAD, ABILITY_NONE },
         .bodyColor = BODY_COLOR_PURPLE,
         .speciesName = _("Orbiwatch"),
         .cryId = CRY_ORBIWATCH,
         .natDexNum = NATIONAL_DEX_ORBIWATCH,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .categoryName = _("Satellite"),
+        .height = 18,
+        .weight = 2800,
         .description = COMPOUND_STRING(// VOORLOPIG
             "Data on this Pokémon is still being\n"
             "gathered."),
@@ -3171,6 +3172,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(0, 12, SHADOW_SIZE_L)
         FOOTPRINT(Orbiwatch)
+        .evolutions = EVOLUTION({EVO_LEVEL, 55, SPECIES_COSMODOME}),
         .levelUpLearnset = sOrbiwatchLevelUpLearnset,
         .teachableLearnset = sOrbiwatchTeachableLearnset,
         .eggMoveLearnset = sOrbiwatchEggMoveLearnset,
@@ -3178,36 +3180,36 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_COSMODOME] = // "Cosmodome"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 85,
+        .baseAttack    = 70,
+        .baseDefense   = 125,
+        .baseSpeed     = 70,
+        .baseSpAttack  = 135,
+        .baseSpDefense = 115,
         .types = MON_TYPES(TYPE_STEEL, TYPE_COSMIC),
         .catchRate = 45,
         .expYield = 300,
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .evYield_SpAttack = 3,
+        .genderRatio = MON_GENDERLESS,
         .eggCycles = 40,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL),
+        .abilities = { ABILITY_LEVITATE, ABILITY_DOWNLOAD, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Cosmodome"),
         .cryId = CRY_COSMODOME,
         .natDexNum = NATIONAL_DEX_COSMODOME,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .categoryName = _("Station"),
+        .height = 120,
+        .weight = 9999,
         .description = COMPOUND_STRING(// VOORLOPIG
             "Data on this Pokémon is still being\n"
             "gathered."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .trainerScale = 1352,
+        .trainerOffset = 18,
         .frontPic = gMonFrontPic_Cosmodome,
         .frontPicSize = MON_COORDS_SIZE(64, 48),
         .frontPicYOffset = 8,
@@ -3612,9 +3614,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Unknown"), // VOORLOPIG
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It leaps and hurls itself forward like a\n"
+            "thrown spear. Its wooden horns break\n"
+            "easily and take years to grow back."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -3670,9 +3673,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Unknown"), // VOORLOPIG
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "They fight each other constantly. The\n"
+            "one that wins the most battles becomes\n"
+            "the alpha of the herd."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -3728,9 +3732,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Unknown"), // VOORLOPIG
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "A noble Pokémon that spars only as a\n"
+            "gentleman would. The males serve as\n"
+            "bodyguards to the females."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -4700,16 +4705,16 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_GLYPTITAN] = // "Glyptitan"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 105,
+        .baseAttack    = 75,
+        .baseDefense   = 180,
+        .baseSpeed     = 30,
+        .baseSpAttack  = 40,
+        .baseSpDefense = 90,
         .types = MON_TYPES(TYPE_ROCK, TYPE_NORMAL),
         .catchRate = 45,
         .expYield = 182,
-        .evYield_HP = 1, // VOORLOPIG
+        .evYield_Defense = 2,
         .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
         .eggCycles = 30,
         .friendship = STANDARD_FRIENDSHIP,

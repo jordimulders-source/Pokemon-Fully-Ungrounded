@@ -6957,6 +6957,33 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - In de ROM en de battle sim: categorie Glitch / Bug / Virus, Pokédex-teksten, Missingraph. → Errorlog lv 28, Errorlog → Malhydra lv 40 met nog een Errorlog in het team.
 - Voorstellen nieuwe ability (hele lijn), nieuwe stats en signature move Glitch City in `POKEMON.md` → Missingraph.-lijn (open).
 
-### [v.0.0.1536] - Capykart: nieuwe ability (werknaam Rocket Start)
+### [v.0.0.1536] - Sputnot-lijn: lore, stats, abilities, evolutie
+- Jordi: "Cosmodome is niet snel nee, trage special tank goede, abilities goede suggestie. 30 en 55 goed. Beacon, Satellite, Station".
+- In de ROM en de battle sim: Sputnot 40/35/65/70/55/35 (300), Orbiwatch 60/50/90/100/75/45 (420), Cosmodome 85/70/125/135/115/70 (600) (HP/Atk/Def/SpA/SpD/Spe); Levitate / Download; evolutie lv 30 en 55; genderloos, Mineral, maten.
+- Voorstellen Pokédex, learnset, TM's en egg moves in `docs/concept/POKEMON.md` → Sputnot-lijn.
+
+### [v.0.0.1537] - Sloshie-lijn: lore en voorstellen ronde 2
+- Lore van Sloshie, Saunowman en Yetitowel (Jordi, letterlijk) in `POKEMON.md` → Sloshie-lijn.
+- Voorstellen Pokédex, abilities en signature move op basis van de lore (open).
+
+### [v.0.0.1538] - Mate-lijn helemaal compleet: learnsets, TM's, egg moves
+- Jordi: "Learnset goed, TM's en egg moves ook prima".
+- In de ROM en de battle sim: learnsets Sipmate (tot lv 40 Hydro Pump) en Rowmate (lv 0 Flip Turn; Helping Hand, Aqua Ring, Grassy Terrain op lv 1; Life Dew, Pollen Puff, Hydro Steam, Strength Sap, Wish, Water Spout), TM's (Rowmate ook Ice Beam, Super Splash, Waterfall), egg moves Synthesis, Soak, Ingrain, Refresh, Grass Whistle, Mist.
+- Geen `// VOORLOPIG` meer: de lijn is helemaal compleet.
+
+### [v.0.0.1539] - Glyptot-lijn: stats Glyptitan
+- Jordi: "Stats Glyptitan akkoord". In de ROM en de battle sim: 105/75/180/40/90/30 (HP/Atk/Def/SpA/SpD/Spe, 520), EV Defense 2.
+
+### [v.0.0.1540] - Hornlet-lijn: Pokédex
+- Jordi: "nee we gaan geen nieuwe sprites maken voor nu, later mogelijk wel, pokedex A, B, A en een signature move steel met zwaarden ok".
+- In de ROM en de battle sim: Pokédex-teksten van Hornlet, Impalar en Kudoro.
+- Voorstellen naam signature move, learnset, TM's en egg moves in `POKEMON.md` → Hornlet-lijn (open).
+
+### [v.0.0.1541] - Evolutievoorwaarde "soort in het team" telt zichzelf niet mee
+- `IF_SPECIES_IN_PARTY` (`src/pokemon.c`) telde de evoluerende Pokémon zelf mee; Errorlog zou zo altijd op lv 40 evolueren. Nu is er echt nog een Errorlog nodig.
+- Jordi: "enige probleem is dat je dan 2 errorlog evoluties tegelijkertijd kan hebben". Dat gebeurt niet: evoluties gaan één voor één, dus na de eerste Malhydra heeft de tweede geen andere Errorlog meer (met een derde Errorlog erbij wel).
+- Test: `test/battle/grounded/fu_errorlog_evolutie.c` (beide gevallen).
+
+### [v.0.0.1542] - Capykart: nieuwe ability (werknaam Rocket Start)
 - Jordi: "Capykart krijgt een +1 attack boost voor elke priority move die die gebruikt, nieuwe ability".
 - `ABILITY_ROCKET_START` in de game en de battle sim: Attack +1 na elke priority-move die hij uitvoert (ook bij een misser en bij Protect; niet als hij niet kan bewegen). Straight Line telt alleen de eerste keer op rij, want daarna heeft hij geen prioriteit. Test: `test/battle/grounded/fu_rocket_start.c`.

@@ -4207,7 +4207,9 @@ bool32 DoesMonMeetAdditionalConditions(struct Pokemon *mon, const struct Evoluti
         case IF_SPECIES_IN_PARTY:
             for (j = 0; j < PARTY_SIZE; j++)
             {
-                if (GetMonData(&gParties[B_TRAINER_PLAYER][j], MON_DATA_SPECIES) == params[i].arg1)
+                // Fully Ungrounded: de evoluerende Pokémon telt zelf niet mee (Errorlog heeft nog een Errorlog nodig)
+                if (&gParties[B_TRAINER_PLAYER][j] != mon
+                 && GetMonData(&gParties[B_TRAINER_PLAYER][j], MON_DATA_SPECIES) == params[i].arg1)
                 {
                     currentCondition = TRUE;
                     break;

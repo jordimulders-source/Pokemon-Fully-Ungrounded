@@ -478,7 +478,14 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Stinkling A: "A clumsy chick with a terrible smell. / Few foes dare come near, as the odor / actively harms the body." B: "It is rarely hunted. Its foul stench / makes the body ill, so nothing dares / to approach this clumsy bird."
   - Hoatoxin A: "Through fermentation, it brews toxins / so strong that there is nothing they / cannot poison." B: "It has mastered fermentation to make / extremely strong poisons. Not even / steel is safe from them." (steel = Corrosion, toevoeging Claude)
 - **Bij de lore (Claude):** Corrosion past letterlijk bij "alles kan vergiftigen"; Stench bij de geur van Stinkling.
-- **Open:** Pokédex, alle voorstellen hierboven, learnset, TM's, egg moves.
+- **Extra voorstel abilities Stinkling (Claude, 21 dec):** C Stench / Poison Point (wie hem aanraakt kan vergiftigd raken).
+- **Gekozen (Jordi, 21 dec, letterlijk):** "A, B, C akkoord, corrosion ook idd, akkoord" (in de volgorde van het bericht: Pokédex Stinkling A, Pokédex Hoatoxin B, abilities Stinkling C, Corrosion bij Hoatoxin, en de rest van het voorstel). In de ROM: categorie Stinkbird / Plague Mask; Stinkling Stench / Poison Point, 50/60/45/50/45/65 (315), EV Speed 1 (Claude); Hoatoxin Corrosion / Merciless, 75/65/65/115/75/105 (500), EV Sp. Atk 2 (Claude) (HP/Atk/Def/SpA/SpD/Spe); evolutie lv 32; egg group Flying; 50% vrouwelijk; 0,4 m / 3,5 kg en 1,6 m / 24,0 kg (Pokédex-schaal als andere soorten van die lengte, Claude).
+- **Voorstel learnset (Claude, 21 dec; open).** Stinkling krijgt gas en geen zuur ("zuur nog niet"); zuur begint bij Hoatoxin.
+  - Stinkling (16): 1 Peck · 1 Poison Gas · 4 Leer · 7 Smog · 10 Scratch · 13 Flail (onhandig) · 16 Snarl · 19 Fury Swipes · 22 Clear Smog · 25 Venoshock · 28 Toxic · 31 Sludge · 35 Sucker Punch · 39 Dark Pulse · 44 Belch · 48 Sludge Bomb.
+  - Hoatoxin (25): 0 Acid Spray · 1 Acid Spray · 1 Acid · 1 Wing Attack · de moves van Stinkling op dezelfde levels · 37 Nasty Plot · 41 Gastro Acid · 46 Acid Rain · 52 Air Slash · 56 Sludge Wave.
+- **Voorstel TM's (Claude, 21 dec; open, Ungrounded-TM-lijst):** beide Toxic, Hidden Power, Sunny Day, Rain Dance, Taunt, Protect, Return, Double Team, Sludge Bomb, Facade, Secret Power, Rest, Dark Pulse, Snarl, Hex, Substitute, Knock Off, Cut; alleen Hoatoxin Acid Rain, Nasty Plot, Poison Jab, U-turn, Roost, Tailwind, Shadow Ball, Hyper Beam.
+- **Voorstel egg moves (Claude, 21 dec; open):** Pluck, Fake Tears, Toxic Spikes, Parting Shot, Feather Dance.
+- **Open:** learnsets, TM's, egg moves.
 
 ### Impyre-lijn (vuurduivel; Fire/Dark → Fire/Dark)
 - **Al besloten (22 nov, `IDEEEN.md` → Vuurduivel-lijn, `sprites/vuurduivel_fase1/SPEC.md`, `sprites/vuurduivel_fase2/`):** Impyre = sater-duiveltje, "een duiveltje die ongein veroorzaakt en dat lachen vindt"; Blasphlamous = "de wat volgroeidere bokkenduivel look". 2 fases.
@@ -563,17 +570,18 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Lore Cosmodome (Jordi, 21 dec, letterlijk):** "Cosmodome is compleet rogue gegaan en is een groot gevaar voor alles om zich heen, het voordeel van de aarde is dat ze totaal niet met elkaar kunnen samenwerken, anders zouden ze alles kunnen vernietigen"
 - **Gekozen (Jordi, 21 dec, letterlijk):** "Cosmodome is niet snel nee, trage special tank goede, abilities goede suggestie. 30 en 55 goed. Beacon, Satellite, Station". In de ROM: stats A (EV Sp. Atk 1/2/3, Claude), hele lijn Levitate / Download (Claude las "goede suggestie" als het aanbevolen voorstel A), evolutie lv 30 en 55, categorie Beacon / Satellite / Station. Orbital Strike blijft special.
 - **Door Claude ingevuld (21 dec, zoals voorgesteld):** genderloos, Mineral, 0,6 m / 83,6 kg, 1,8 m / 280,0 kg, 12,0 m / 999,9 kg. In de ROM.
-- **Voorstel Pokédex (Claude, 21 dec; open):**
+- **Voorstel Pokédex (Claude, 21 dec; gekozen, zie onder):**
   - Sputnot A "Built by humans, it became autonomous / through extreme AI. It mostly flies / around, beaming heaps of data to Earth."; B "Its extreme artificial intelligence / made it autonomous. It does little but / fly around and send piles of data."
   - Orbiwatch A "Overeager to the point of madness, it / sends so much data that scientists may / not get home from work for weeks."; B "It flies around like a maniac. Space / scientists work endless overtime to / process all the data it sends down."
   - Cosmodome A "Gone completely rogue. They could wipe / out everything, if only they were able / to work together."; B "A rogue station, a great danger to all / around it. Luckily for Earth, they are / unable to work together at all."
-- **Voorstel learnset (Claude, 21 dec; open):**
+- **Voorstel learnset (Claude, 21 dec; gekozen, zie onder):**
   - Sputnot: 1 Tackle · 1 Supersonic · 4 Thunder Shock · 8 Stardust · 12 Flash · 15 Metal Sound · 18 Charge Beam · 21 Swift · 24 Lock-On · 27 Pulsar · 31 Mirror Shot · 35 Signal Beam · 39 Machine Learning · 43 Flash Cannon · 47 Discharge · 51 Iron Defense · 55 Cosmic Power.
   - Orbiwatch: 0 Orbital Strike · de moves van Sputnot op dezelfde levels · 33 Uproar · 37 Agility · 41 Wormhole · 45 Space Junk · 49 Zap Cannon · 53 Solar Flare.
   - Cosmodome: 0 Docking · 1 Orbital Strike · 1 Gravity · 1 Confuse Ray · 1 Heal Block · de moves van Orbiwatch op dezelfde levels · 58 Steel Beam · 62 Trick Room · 66 Gamma Burst · 70 Explosion.
-- **Voorstel TM's (Claude, 21 dec; open, Ungrounded-TM-lijst):** hele lijn Toxic, Hidden Power, Sunny Day, Rain Dance, Light Screen, Reflect, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Iron Head, Thunderbolt, Thunder, Volt Switch, Charge Beam, Thunder Wave, Flash Cannon, Laser Beam, Machine Learning, Trick Room, Power Gem, Flash; Orbiwatch en Cosmodome ook Solar Beam (zonnepanelen); alleen Cosmodome Hyper Beam, Heavy Slam, Stealth Rock.
-- **Voorstel egg moves (Claude, 21 dec; open):** Recycle, Eerie Impulse, Electroweb, Autotomize, Rapid Spin.
-- **Open:** Pokédex, learnset, TM's, egg moves.
+- **Voorstel TM's (Claude, 21 dec; gekozen, zie onder, Ungrounded-TM-lijst):** hele lijn Toxic, Hidden Power, Sunny Day, Rain Dance, Light Screen, Reflect, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Iron Head, Thunderbolt, Thunder, Volt Switch, Charge Beam, Thunder Wave, Flash Cannon, Laser Beam, Machine Learning, Trick Room, Power Gem, Flash; Orbiwatch en Cosmodome ook Solar Beam (zonnepanelen); alleen Cosmodome Hyper Beam, Heavy Slam, Stealth Rock.
+- **Voorstel egg moves (Claude, 21 dec; gekozen, zie onder):** Recycle, Eerie Impulse, Electroweb, Autotomize, Rapid Spin.
+- **Gekozen (Jordi, 21 dec, letterlijk, op alle voorstellen hierboven):** "laser beam ook op een level, cosmodome draco meteor op lvl 1". In de ROM: Laser Beam op lv 29 voor de hele lijn (level: Claude), Draco Meteor lv 1 bij Cosmodome; de rest zoals voorgesteld, Pokédex Sputnot A, Orbiwatch A, Cosmodome B (keuze Claude; Jordi noemde geen bezwaar).
+- **Lijn helemaal compleet** (geen `// VOORLOPIG`).
 
 ### Stellet-lijn (ster → supernova → zwart gat; Dragon/Cosmic, tweede pseudo)
 - **Al besloten (29 nov–20 dec, `IDEEEN.md` → "Ster → supernova → zwart gat", `sprites/ster_pseudo/SPEC.md`, `COSMIC.md`):** Dragon/Cosmic in alle drie de fases; tweede pseudo; "De eerste vorm wordt al vrij vroeg beschikbaar, zodat die bij Gym 4 mee kan, Gible achtig, maar evolved pas op hogere levels zoals andere pseudo's, moet flink hoge stats krijgen" (Jordi, 29 nov); zweeft, ogen zonder pupil; signature move Event Horizon (Cosmic, special 90/100, doelwit kan niet weg en verliest 1/8 HP per beurt), zit in de code. Uit de cry-ronde (Jordi, 19 dec): "Dit zijn draken die op extreme snelheden door de kosmos vliegen".
@@ -602,7 +610,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Signature move van de lijn = Event Horizon (Jordi, 20 dec), alleen bij Singulord.
 - **Voorstel TM's (Claude, 21 dec; open, Ungrounded-TM-lijst):** hele lijn Calm Mind, Toxic, Hidden Power, Sunny Day, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Light Screen, Reflect, Laser Beam, Dragon Pulse, Dragon Dance, Trick Room, Power Gem, Flash, Fly; vanaf Supernyx: Flamethrower, Fire Blast, Heat Wave, Will-O-Wisp, Solar Beam, Hyper Beam, Tailwind, Dragon Rush; alleen Singulord: Dark Pulse, Psychic, Shadow Ball, Focus Blast, Nasty Plot, Flash Cannon.
 - **Voorstel egg moves (Claude, 21 dec; open):** Wish (vallende ster), Dragon Rage, Shooting Star, Orbit, Ancient Power, Heal Pulse (vreedzaam).
-- **Open:** learnsets, TM's, egg moves.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "ja supernova op 33, de rest is goed". In de ROM en de battle sim: Supernyx leert Supernova én Solar Flare bij de evolutie (lv 33); learnsets, TM's en egg moves zoals voorgesteld. **Lijn helemaal compleet** (geen `// VOORLOPIG`).
 
 ### Glyptot-lijn (glyptodon, regionaal fossiel; Rock/Normal → Rock/Normal)
 - **Al besloten (27 nov, `IDEEEN.md` → Regionale fossielen, `sprites/glyptodon/`):** 2 fases; Rock/Normal "en hij krijgt een eigen ability"; "hij moet vooral ook een goede wall zijn"; Glyptitan "staat klaar om zich te bracen met zijn schild". Tegenhanger: Pecklith → Terroraxe (Rock/Fighting, snelle physical sweeper).
@@ -626,7 +634,8 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Voorstel TM's (Claude, 21 dec; open):** beide Toxic, Hidden Power, Sunny Day, Rain Dance, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Reflect, Iron Head, Earthquake, Sandstorm, Stealth Rock, Rock Tomb, Stone Edge, High Horsepower, Strength, Rock Smash; alleen Glyptitan Heavy Slam, Hyper Beam.
 - **Voorstel egg moves (Claude, 21 dec; open):** Curse, Endure, Head Smash, Counter.
 - **Gekozen (Jordi, 21 dec, letterlijk):** "Stats Glyptitan akkoord". In de ROM: Glyptitan 105/75/180/40/90/30 (520), EV Defense 2 (Claude).
-- **Open:** tweede ability, categorie, egg group, geslacht (A/B hierboven), Pokédex, learnset, TM's, egg moves, naam van het fossiel-item.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "AKKOORD" (op learnset, TM's en egg moves en op Claudes voorkeuren Shell Armor, Pokédex Glyptot A en Glyptitan B). In de ROM: hele lijn Carapace / Shell Armor, Pokédex, learnsets, TM's en egg moves.
+- **Open:** categorie, egg group, geslacht (A/B hierboven), naam van het fossiel-item.
 
 ### Hornlet-lijn (dikdik → impala → kudu; Normal → Normal/Steel → Normal/Steel)
 - **Al besloten (24–27 nov, hierboven → Impala-lijn, `IDEEEN.md` → Impala-lijn):** hoorns als gevechtswapens (zwaarden, speren), bij Impalar en Kudoro echt van metaal; Hornlet heeft korte houten speren met een metalen uiteinde. Lichaam brons → zilver → goud, het staal wordt per fase sterker. Uitstraling: Hornlet nieuwsgierig, Impalar stoïcijns, Kudoro koninklijk en kalm.

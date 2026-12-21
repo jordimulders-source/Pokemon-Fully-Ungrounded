@@ -3085,9 +3085,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Beacon"),
         .height = 6,
         .weight = 836,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Built by humans, it became autonomous\n"
+            "through extreme AI. It mostly flies\n"
+            "around, beaming heaps of data to Earth."),
         .pokemonScale = 422,
         .pokemonOffset = 12,
         .trainerScale = 256,
@@ -3144,9 +3145,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Satellite"),
         .height = 18,
         .weight = 2800,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Overeager to the point of madness, it\n"
+            "sends so much data that scientists may\n"
+            "not get home from work for weeks."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -3203,9 +3205,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Station"),
         .height = 120,
         .weight = 9999,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "A rogue station, a great danger to all\n"
+            "around it. Luckily for Earth, they are\n"
+            "unable to work together at all."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 1352,
@@ -4237,34 +4240,35 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_STINKLING] = // "Stinkling"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 50,
+        .baseAttack    = 60,
+        .baseDefense   = 45,
+        .baseSpeed     = 65,
+        .baseSpAttack  = 50,
+        .baseSpDefense = 45,
         .types = MON_TYPES(TYPE_POISON, TYPE_DARK),
         .catchRate = 190,
         .expYield = 66,
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .evYield_Speed = 1,
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FLYING),
+        .abilities = { ABILITY_STENCH, ABILITY_POISON_POINT, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Stinkling"),
         .cryId = CRY_STINKLING,
         .natDexNum = NATIONAL_DEX_STINKLING,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .categoryName = _("Stinkbird"),
+        .height = 4,
+        .weight = 35,
+        .description = COMPOUND_STRING(
+            "A clumsy chick with a terrible smell.\n"
+            "Few foes dare come near, as the odor\n"
+            "actively harms the body."),
+        .pokemonScale = 491,
+        .pokemonOffset = 12,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Stinkling,
@@ -4288,6 +4292,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_S)
         FOOTPRINT(Stinkling)
+        .evolutions = EVOLUTION({EVO_LEVEL, 32, SPECIES_HOATOXIN}),
         .levelUpLearnset = sStinklingLevelUpLearnset,
         .teachableLearnset = sStinklingTeachableLearnset,
         .eggMoveLearnset = sStinklingEggMoveLearnset,
@@ -4295,36 +4300,37 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_HOATOXIN] = // "Hoatoxin"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 75,
+        .baseAttack    = 65,
+        .baseDefense   = 65,
+        .baseSpeed     = 105,
+        .baseSpAttack  = 115,
+        .baseSpDefense = 75,
         .types = MON_TYPES(TYPE_POISON, TYPE_DARK),
         .catchRate = 60,
         .expYield = 168,
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .evYield_SpAttack = 2,
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FLYING),
+        .abilities = { ABILITY_CORROSION, ABILITY_MERCILESS, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Hoatoxin"),
         .cryId = CRY_HOATOXIN,
         .natDexNum = NATIONAL_DEX_HOATOXIN,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .categoryName = _("Plague Mask"),
+        .height = 16,
+        .weight = 240,
+        .description = COMPOUND_STRING(
+            "It has mastered fermentation to make\n"
+            "extremely strong poisons. Not even\n"
+            "steel is safe from them."),
+        .pokemonScale = 259,
+        .pokemonOffset = 1,
+        .trainerScale = 296,
+        .trainerOffset = 1,
         .frontPic = gMonFrontPic_Hoatoxin,
         .frontPicSize = MON_COORDS_SIZE(56, 64),
         .frontPicYOffset = 0,
@@ -4663,7 +4669,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_CARAPACE, ABILITY_NONE, ABILITY_NONE },
+        .abilities = { ABILITY_CARAPACE, ABILITY_SHELL_ARMOR, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Glyptot"),
         .cryId = CRY_GLYPTOT,
@@ -4671,9 +4677,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Unknown"), // VOORLOPIG
         .height = 7,
         .weight = 600,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It gets around by letting Pokémon jump\n"
+            "on top of it. That sends it rolling\n"
+            "across the world."),
         .pokemonScale = 365,
         .pokemonOffset = 12,
         .trainerScale = 256,
@@ -4722,7 +4729,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_CARAPACE, ABILITY_NONE, ABILITY_NONE },
+        .abilities = { ABILITY_CARAPACE, ABILITY_SHELL_ARMOR, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Glyptitan"),
         .cryId = CRY_GLYPTITAN,
@@ -4730,9 +4737,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Unknown"), // VOORLOPIG
         .height = 18,
         .weight = 9000,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It died out thousands of years ago.\n"
+            "Nobody knows how, as a meteorite should\n"
+            "not have been strong enough."),
         .pokemonScale = 267,
         .pokemonOffset = 2,
         .trainerScale = 286,

@@ -5084,22 +5084,22 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_ALPHYENA] = // "Alphyena" (Mightyena)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 95,
+        .baseAttack    = 120,
+        .baseDefense   = 75,
+        .baseSpeed     = 95,
+        .baseSpAttack  = 65,
+        .baseSpDefense = 80,
         .types = MON_TYPES(TYPE_DARK, TYPE_FIGHTING),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
-        .eggCycles = 20,
+        .catchRate = 45,
+        .expYield = 260,
+        .evYield_Attack = 3,
+        .genderRatio = MON_FEMALE,
+        .eggCycles = 15,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_INTIMIDATE, ABILITY_MOXIE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Alphyena"),
         .cryId = CRY_ALPHYENA,
@@ -5200,32 +5200,33 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_SUNOVA] = // "Sunova" (Sunflora)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 95,
+        .baseAttack    = 75,
+        .baseDefense   = 75,
+        .baseSpeed     = 50,
+        .baseSpAttack  = 140,
+        .baseSpDefense = 105,
         .types = MON_TYPES(TYPE_GRASS, TYPE_COSMIC),
         .catchRate = 45,
-        .expYield = 255,
-        .evYield_HP = 1, // VOORLOPIG
+        .expYield = 270,
+        .evYield_SpAttack = 3,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_GRASS),
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
-        .bodyColor = BODY_COLOR_GRAY,
+        .abilities = { ABILITY_MEGA_SOL, ABILITY_HELIOTROPISM, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_YELLOW,
         .speciesName = _("Sunova"),
         .cryId = CRY_SUNOVA,
         .natDexNum = NATIONAL_DEX_SUNOVA,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .categoryName = _("Sunstar"),
+        .height = 15,
+        .weight = 120,
+        .description = COMPOUND_STRING(
+            "It took photosynthesis so far that it\n"
+            "gained cosmic powers. It floats around,\n"
+            "beaming with joy."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,

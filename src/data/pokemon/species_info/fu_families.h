@@ -4365,7 +4365,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_STALL, ABILITY_SHELL_ARMOR, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Grainglass"),
         .cryId = CRY_GRAINGLASS,
@@ -4401,6 +4401,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(Grainglass)
+        .evolutions = EVOLUTION({EVO_LEVEL, 25, SPECIES_BRAINGLASS}),
         .levelUpLearnset = sGrainglassLevelUpLearnset,
         .teachableLearnset = sGrainglassTeachableLearnset,
         .eggMoveLearnset = sGrainglassEggMoveLearnset,
@@ -4423,7 +4424,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_ANALYTIC, ABILITY_FOREWARN, ABILITY_NONE },
         .bodyColor = BODY_COLOR_YELLOW,
         .speciesName = _("Brainglass"),
         .cryId = CRY_BRAINGLASS,
@@ -4459,6 +4460,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(Brainglass)
+        .evolutions = EVOLUTION({EVO_LEVEL, 45, SPECIES_MAINGLASS}),
         .levelUpLearnset = sBrainglassLevelUpLearnset,
         .teachableLearnset = sBrainglassTeachableLearnset,
         .eggMoveLearnset = sBrainglassEggMoveLearnset,
@@ -4466,22 +4468,22 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_MAINGLASS] = // "Mainglass"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 90,
+        .baseAttack    = 60,
+        .baseDefense   = 85,
+        .baseSpeed     = 55,
+        .baseSpAttack  = 125,
+        .baseSpDefense = 95,
         .types = MON_TYPES(TYPE_GROUND, TYPE_PSYCHIC),
         .catchRate = 50,
         .expYield = 245,
-        .evYield_HP = 1, // VOORLOPIG
+        .evYield_SpAttack = 3,
         .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_DIMENSIONAL_WARP, ABILITY_MAGICIAN, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Mainglass"),
         .cryId = CRY_MAINGLASS,

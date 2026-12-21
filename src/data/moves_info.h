@@ -26533,4 +26533,29 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_InfernalParade, // FU: voorlopig geleend
     },
+
+    [MOVE_TIME_STOP] = // FU: signature Grainglass-lijn (Jordi, 21 dec: "time stop ok, bouw een animatie")
+    {
+        .name = COMPOUND_STRING("Time Stop"),
+        .description = COMPOUND_STRING(
+            "Stops time so the foe loses its\n"
+            "turn. Works on 1st turn only."),
+        .effect = EFFECT_FIRST_TURN_ONLY,
+        .power = 40,
+        .type = TYPE_PSYCHIC,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 3,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_FLINCH,
+            .chance = 100,
+        }),
+        .contestEffect = CONTEST_EFFECT_STARTLE_PREV_MON,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_TimeStop, // FU: data/battle_anim_scripts_fu_time_stop.s
+    },
 };

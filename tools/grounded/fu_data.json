@@ -429,7 +429,7 @@
   "MISSINGRAPH": {"catchRate": 190, "expYield": 65, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20, "bodyColor": "BODY_COLOR_GRAY", "category": "Glitch", "description": ["A glitch in the digital world that", "became sentient. A face can just", "barely be made out in it."], "evolutions": [["EVO_LEVEL", 28, "ERRORLOG"]]},
   "ERRORLOG": {"catchRate": 60, "expYield": 163, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20, "category": "Bug", "description": ["Its form has grown clearer, and so have", "its evil intentions. Loose pixels still", "surround its body."], "evolutions": [["EVO_LEVEL", 40, "MALHYDRA", "IF_SPECIES_IN_PARTY, SPECIES_ERRORLOG"]]},
   "MALHYDRA": {"catchRate": 30, "expYield": 268, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20, "category": "Virus", "description": ["Several Errorlog have merged into one", "full-fledged virus, each with its own", "wicked grin."]},
-  "GRAINGLASS": {"catchRate": 200, "expYield": 58, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20},
-  "BRAINGLASS": {"catchRate": 100, "expYield": 130, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20},
-  "MAINGLASS": {"catchRate": 50, "expYield": 245, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20}
+  "GRAINGLASS": {"catchRate": 200, "expYield": 58, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20, "abilities": ["ABILITY_STALL", "ABILITY_SHELL_ARMOR", "ABILITY_NONE"], "evolutions": [["EVO_LEVEL", 25, "BRAINGLASS"]]},
+  "BRAINGLASS": {"catchRate": 100, "expYield": 130, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20, "abilities": ["ABILITY_ANALYTIC", "ABILITY_FOREWARN", "ABILITY_NONE"], "evolutions": [["EVO_LEVEL", 45, "MAINGLASS"]]},
+  "MAINGLASS": {"catchRate": 50, "expYield": 245, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20, "abilities": ["ABILITY_DIMENSIONAL_WARP", "ABILITY_MAGICIAN", "ABILITY_NONE"], "stats": [90, 60, 85, 55, 125, 95], "evYield": {"SpAttack": 3}}
 }

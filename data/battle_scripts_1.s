@@ -7298,12 +7298,11 @@ BattleScript_EffectHerbalGift::
 	jumpifvolatile BS_ATTACKER, VOLATILE_HEAL_BLOCK_TIMER, BattleScript_MoveUsedHealBlockPrevents
 	jumpifvolatile BS_TARGET, VOLATILE_HEAL_BLOCK_TIMER, BattleScript_MoveUsedHealBlockPrevents
 	jumpifstatus BS_TARGET, STATUS1_ANY, BattleScript_HerbalGiftDoAnim
-	jumpiffullhp BS_TARGET, BattleScript_ButItFailed
+	jumpiffullhp BS_TARGET, BattleScript_AlreadyAtFullHp @ FU: bij volle HP zoals Recover (Jordi, 21 dec)
 BattleScript_HerbalGiftDoAnim:
 	attackanimation
 	waitanimation
-	copybyte gBattlerAttacker, gBattlerTarget
-	tryhealhalfhealth BS_TARGET, BattleScript_HerbalGiftTryCure
+	tryhealhalfhealth BS_TARGET, BattleScript_HerbalGiftTryCure @ FU: geen copybyte gBattlerAttacker meer (liet targetsDone van de gebruiker staan)
 	healthbarupdate BS_TARGET
 	datahpupdate BS_TARGET, ASSURANCE_DOUBLE
 	printstring STRINGID_PKMNREGAINEDHEALTH

@@ -44,7 +44,7 @@ SINGLE_BATTLE_TEST("Herbal Gift: faalt bij volle HP zonder status")
         TURN { MOVE(player, MOVE_HERBAL_GIFT, target: player); }
     } SCENE {
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_HERBAL_GIFT, player);
-        MESSAGE("But it failed!");
+        MESSAGE("Wobbuffet's HP is full!"); // zoals Recover (Jordi, 21 dec)
     }
 }
 
@@ -77,5 +77,27 @@ SINGLE_BATTLE_TEST("Herbal Gift: krijgt +3 prioriteit met Triage")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HERBAL_GIFT, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
+    }
+}
+
+// FU (21 dec): na een geslaagde Herbal Gift op de partner bleef targetsDone van de gebruiker staan;
+// de volgende move uit dat vak (ook van een ingewisselde Pokémon) sloeg dan stil zijn doel over.
+DOUBLE_BATTLE_TEST("Herbal Gift: de volgende move uit hetzelfde vak raakt zijn doel nog")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { HP(50); }
+        PLAYER(SPECIES_CURIQUI) { Moves(MOVE_HERBAL_GIFT); }
+        PLAYER(SPECIES_HARVESTILT) { Moves(MOVE_SCARY_FACE); }
+        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WYNAUT);
+    } WHEN {
+        TURN { MOVE(playerRight, MOVE_HERBAL_GIFT, target: playerLeft); }
+        TURN { SWITCH(playerRight, 2); }
+        TURN { MOVE(playerRight, MOVE_SCARY_FACE, target: opponentLeft); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_HERBAL_GIFT, playerRight);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_SCARY_FACE, playerRight);
+    } THEN {
+        EXPECT_EQ(opponentLeft->statStages[STAT_SPEED], DEFAULT_STAT_STAGE - 2);
     }
 }

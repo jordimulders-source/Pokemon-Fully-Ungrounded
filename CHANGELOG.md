@@ -6655,4 +6655,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1484] - Showcase-dubbelgevecht; tests Perpetual Motion
 - Showcase-video (emulator, niet in de repo): Princadee + Curiqui (+ Harvestilt) tegen wilde Cryomet + Bootoo, met Crown Flare, Stardust, Herbal Gift, Moonfall, Gravity Assist, Ill Omen, Plowshare en Intimidate.
 - Zeven nieuwe tests in `test/battle/grounded/fu_perpetual_motion.c` (melding en ability-popup bij een geblokkeerde Speed-daling: enkel, dubbel, wild, met Ill Omen ernaast, hele showcase-volgorde): allemaal geslaagd.
-- **Open:** in de emulatorrun van de showcase bleef Scary Face op Cryomet stil (geen popup, geen melding; Speed bleef wel gelijk), terwijl dezelfde volgorde als test wel de melding geeft. Nog uitzoeken (verschil emulator/test).
+- **Open:** in de emulatorrun van de showcase bleef Scary Face op Cryomet stil (geen popup, geen melding; Speed bleef wel gelijk), terwijl dezelfde volgorde als test wel de melding geeft. (Opgelost in v.0.0.1485: Herbal Gift-bug.)
+
+### [v.0.0.1485] - Herbal Gift: bug met stille moves opgelost, volle HP zoals Recover
+- **Oorzaak stille Scary Face (geen Perpetual Motion-melding):** het script van Herbal Gift deed `copybyte gBattlerAttacker, gBattlerTarget`. Na een geslaagde heling op de partner ruimde de move-afhandeling daardoor de lijst "doelen al gehad" van de partner op in plaats van die van de gebruiker. De volgende move uit het vak van Curiqui (ook van een ingewisselde Pokémon, hier Harvestilt) sloeg zijn doel dan stil over. Regel weggehaald; de meldingen gebruiken al de juiste naam.
+- **Volle HP (Jordi: "Herbal Gift zou bij full health als recover moeten werken"):** zonder status bij volle HP nu "<naam>'s HP is full!" zoals Recover, in plaats van "But it failed!".
+- Tests: `herbal_gift.c` bijgewerkt + nieuwe test (volgende move uit hetzelfde vak raakt zijn doel); faalde vóór de fix, slaagt nu. Alle Herbal Gift- en Perpetual Motion-tests slagen.
+

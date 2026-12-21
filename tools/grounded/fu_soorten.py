@@ -333,7 +333,7 @@ for s in soorten:
     L += ['        ),', f'        .frontAnimId = {fa},',
           f'        .enemyMonElevation = {pz["elev"]},',
           f'        .backPic = gMonBackPic_{s["symbool"]},', f'        .backPicSize = {pz["bs"]},',
-          f'        .backPicYOffset = {pz["by"]},', f'        .backAnimId = {ba},',
+          f'        .backPicYOffset = {d.get("backPicYOffset", pz["by"])},', f'        .backAnimId = {ba},',
           f'        .palette = gMonPalette_{s["symbool"]},', f'        .shinyPalette = gMonShinyPalette_{s["symbool"]},',
           f'        .iconSprite = gMonIcon_{s["symbool"]},', f'        .iconPalIndex = {s["iconPal"]},',
           f'        .pokemonJumpType = PKMN_JUMP_TYPE_{"NONE" if leg or pz["elev"] else "NORMAL"},',

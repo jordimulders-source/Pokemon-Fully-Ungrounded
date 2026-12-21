@@ -6979,7 +6979,56 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - In de ROM en de battle sim: Pokédex-teksten van Hornlet, Impalar en Kudoro.
 - Voorstellen naam signature move, learnset, TM's en egg moves in `POKEMON.md` → Hornlet-lijn (open).
 
+### [v.0.0.1543] - Stinkling-lijn: Pokédex, abilities, stats, evolutie
+- Jordi: "A, B, C akkoord, corrosion ook idd, akkoord".
+- In de ROM en de battle sim: Stinkbird / Plague Mask, Pokédex A / B, Stinkling Stench / Poison Point 50/60/45/50/45/65 (315), Hoatoxin Corrosion / Merciless 75/65/65/115/75/105 (500), Stinkling → Hoatoxin lv 32, egg group Flying, 50% vrouwelijk, 0,4 m / 3,5 kg en 1,6 m / 24,0 kg.
+- Voorstel learnsets, TM's en egg moves in `POKEMON.md` (open).
+
 ### [v.0.0.1541] - Evolutievoorwaarde "soort in het team" telt zichzelf niet mee
 - `IF_SPECIES_IN_PARTY` (`src/pokemon.c`) telde de evoluerende Pokémon zelf mee; Errorlog zou zo altijd op lv 40 evolueren. Nu is er echt nog een Errorlog nodig.
 - Jordi: "enige probleem is dat je dan 2 errorlog evoluties tegelijkertijd kan hebben". Dat gebeurt niet: evoluties gaan één voor één, dus na de eerste Malhydra heeft de tweede geen andere Errorlog meer (met een derde Errorlog erbij wel).
 - Test: `test/battle/grounded/fu_errorlog_evolutie.c` (beide gevallen).
+
+### [v.0.0.1542] - Sputnot-lijn helemaal compleet: Pokédex, learnsets, TM's, egg moves
+- Jordi: "laser beam ook op een level, cosmodome draco meteor op lvl 1". Laser Beam op lv 29 (hele lijn), Draco Meteor lv 1 (Cosmodome); de rest zoals voorgesteld.
+- Sputnot: 1 Tackle · 1 Supersonic · 4 Thunder Shock · 8 Stardust · 12 Flash · 15 Metal Sound · 18 Charge Beam · 21 Swift · 24 Lock On · 27 Pulsar · 29 Laser Beam · 31 Mirror Shot · 35 Signal Beam · 39 Machine Learning · 43 Flash Cannon · 47 Discharge · 51 Iron Defense · 55 Cosmic Power
+- Orbiwatch: 0 Orbital Strike · 1 Tackle · 1 Supersonic · 4 Thunder Shock · 8 Stardust · 12 Flash · 15 Metal Sound · 18 Charge Beam · 21 Swift · 24 Lock On · 27 Pulsar · 29 Laser Beam · 31 Mirror Shot · 33 Uproar · 35 Signal Beam · 37 Agility · 39 Machine Learning · 41 Wormhole · 43 Flash Cannon · 45 Space Junk · 47 Discharge · 49 Zap Cannon · 51 Iron Defense · 53 Solar Flare · 55 Cosmic Power
+- Cosmodome: 0 Docking · 1 Draco Meteor · 1 Orbital Strike · 1 Gravity · 1 Confuse Ray · 1 Heal Block · 1 Tackle · 1 Supersonic · 4 Thunder Shock · 8 Stardust · 12 Flash · 15 Metal Sound · 18 Charge Beam · 21 Swift · 24 Lock On · 27 Pulsar · 29 Laser Beam · 31 Mirror Shot · 33 Uproar · 35 Signal Beam · 37 Agility · 39 Machine Learning · 41 Wormhole · 43 Flash Cannon · 45 Space Junk · 47 Discharge · 49 Zap Cannon · 51 Iron Defense · 53 Solar Flare · 55 Cosmic Power · 58 Steel Beam · 62 Trick Room · 66 Gamma Burst · 70 Explosion
+- TM's en egg moves in `docs/concept/POKEMON.md` → Sputnot-lijn. In de ROM en de battle sim; geen `// VOORLOPIG` meer.
+
+### [v.0.0.1540] - Stellet-lijn helemaal compleet: learnsets, TM's, egg moves
+- Jordi: "wel supernova" en "ja supernova op 33, de rest is goed".
+- In de ROM en de battle sim: Supernyx leert Supernova en Solar Flare bij de evolutie (lv 33), Singulord Event Horizon (signature) bij de evolutie (lv 55); overige learnsets, TM's en egg moves zoals voorgesteld (`POKEMON.md` → Stellet-lijn).
+- Geen `// VOORLOPIG` meer: de lijn is helemaal compleet.
+
+### [v.0.0.1544] - Glyptot-lijn: Shell Armor, Pokédex en moves
+- Jordi: "AKKOORD". In de ROM en de battle sim: tweede ability Shell Armor (beide fases), Pokédex Glyptot A en Glyptitan B, learnsets, TM's en egg moves (lijst in `POKEMON.md` → Glyptot-lijn).
+- Nog open: categorie, egg group en geslacht.
+
+### [v.0.0.1545] - Gnome-lijn compleet + signature move Trail Mix
+- Jordi: "Overal de eerste optie, rest akkoord, en ja gespot, doe nog een signature move voor alle gnometrotters, soort secret power/weather ball idee".
+- Gnomini, Gnomad en Gnometrotter (Rock/Ice/Grass): categorie, Pokédex, abilities, egg groups, maten, learnsets, TM's en egg moves in de ROM en de battle sim (geen `// VOORLOPIG`).
+- Nieuwe move Trail Mix (Gnometrotter, bij de evolutie): fysiek, 50 power, met weer 100; type en 20% bijeffect hangen af van het weer (geen: Fairy, Attack −1; zand: Rock, Accuracy −1; sneeuw: Ice, bevriezen; Pollen Haze: Grass, verlammen; zon: Fire, branden; regen: Water, Speed −1; Acid Rain: Poison, vergiftigen). Animatie r1 in `docs/concept/moves/trail_mix/r1/`; tests in `test/battle/grounded/fu_trail_mix.c`.
+
+### [v.0.0.1546] - Glyptot-lijn helemaal compleet: categorie, egg group, geslacht
+- Jordi: "Alle drie goed". In de ROM en de battle sim: categorie Armored / Bulwark, egg group Field, 12,5% vrouwelijk.
+- Geen `// VOORLOPIG` meer: de lijn is helemaal compleet.
+
+### [v.0.0.1547] - Huacasa: technische velden, Pokédex, stats, learnset: compleet
+- Technische velden naar Snorlax: catch rate 25, EXP 189, Slow, 40 cycli (in de ROM en de battle sim).
+- Jordi: "Temple, A, Arena Trap, Solid Rock, sp atk hoog en def hoog. Veel HP, die 530 build goed en speed 15, moet een van de traagste pokemon in de game zijn".
+- In de ROM en de battle sim: categorie Temple, Pokédex A, Arena Trap / Solid Rock, stats 120/50/140/125/80/15 (HP/Atk/Def/SpA/SpD/Spe, 530), EV Defense 2.
+- Jordi: "Ja, alles goed, maak Huacasa compleet". Ook in de ROM en de battle sim: genderloos, egg group Mineral, 5,2 m / 900,0 kg (Pokédex-schaal als Stakataka), learnset (20 moves), 34 TM's/HM's, egg moves Wide Guard, Grudge, Spite en Imprison.
+- Geen `// VOORLOPIG` meer: Huacasa is compleet. De static encounter zelf komt bij de kaarten.
+
+### [v.0.0.1548] - Blasphlamous: Right of Might, stats, maten, animatie Calamity r1
+- Jordi: "grim neigh is alleen voor paarden, dus moet je een nieuwe maken, calamity nieuwe animatie", "en de rest akkoord", "blasphlamous A".
+- Nieuwe ability Right of Might (Sp. Atk +1 na een KO, zoals Grim Neigh; test `test/battle/grounded/fu_right_of_might.c`): Blasphlamous Right of Might / Competitive.
+- Stats Impyre 55/40/50/75/55/55, Blasphlamous 95/60/85/115/90/65 (HP/Atk/Def/SpA/SpD/Spe), EV Sp. Atk 1/2; maten 0,5 m / 8,0 kg en 1,8 m / 95,0 kg.
+- Eigen animatie Calamity r1 (`data/battle_anim_scripts_fu_l.s`, `src/battle_anim_fu_l.c`), GIF in `docs/concept/moves/calamity/r1/`.
+- In de ROM en de battle sim.
+
+### [v.0.0.1549] - Sloshie-lijn: stats, Storm Drain, evolutie en Sauna Session
+- Jordi: "Sauna Session zorgt ervoor dat Yetitowel fully healed en beide kanten in slaap vallen, trage fysieke beuker akkoord, 20 en 38 ook, egg group A en gesalcht en maten ook" · "doe dan maar storm drain voor de yeti lijn".
+- In de ROM en de battle sim: Sloshie 290, Saunowman 405, Yetitowel 110/125/95/65/85/50 (530); evolutie lv 20 en 38; Mineral/Human-Like, 50% vrouwelijk, maten; hele lijn Storm Drain.
+- Nieuwe move Sauna Session (`EFFECT_SAUNA_SESSION`, Fire, status, 5 PP), ook in de AI; test `test/battle/grounded/fu_sauna_session.c`. Animatie voorlopig geleend van Rest; nog niet in een learnset.

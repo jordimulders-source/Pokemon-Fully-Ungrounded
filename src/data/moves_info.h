@@ -26531,7 +26531,28 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_InfernalParade, // FU: voorlopig geleend
+        .battleAnimScript = gBattleAnimMove_Calamity, // FU: data/battle_anim_scripts_fu_l.s
+    },
+
+    [MOVE_TRAIL_MIX] = // FU: signature Gnometrotter (Jordi, 21 dec: "soort secret power/weather ball idee")
+    {
+        .name = COMPOUND_STRING("Trail Mix"),
+        .description = COMPOUND_STRING(
+            "Type, power and added effect\n"
+            "change with the weather."),
+        .effect = EFFECT_WEATHER_BALL, // bijeffect per weer: GetTrailMixMoveEffect in battle_set_effect.c
+        .power = 50,
+        .type = TYPE_FAIRY,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .contestEffect = CONTEST_EFFECT_REPETITION_NOT_BORING,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_TrailMix, // FU: data/battle_anim_scripts_fu_l.s
     },
 
     [MOVE_SAUNA_SESSION] = // FU: signature Yetitowel (Jordi, 21 dec: "Yetitowel fully healed en beide kanten in slaap vallen")

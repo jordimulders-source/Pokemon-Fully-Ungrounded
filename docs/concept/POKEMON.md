@@ -538,7 +538,15 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Abilities: Stellet Levitate / Illuminate; Supernyx Levitate / Aftermath; Singulord A Levitate / Gravity Well (nieuw: Speed van tegenstanders −1 bij binnenkomst), B Levitate / Accretion (nieuw: Cosmic-moves doen niets en genezen 1/4 HP).
   - Evolutie: A lv 30 en 55 (zoals Dratini), B lv 24 en 48 (zoals Gible).
   - Egg group Dragon; 50% vrouwelijk; 0,5 m / 12,0 kg, 1,4 m / 80,0 kg, 2,4 m / 999,9 kg.
-- **Open:** lore en Pokédex (wacht op Jordi), alle voorstellen hierboven, learnsets, TM's, egg moves.
+- **Lore Stellet (Jordi, 21 dec, letterlijk):** "Stellet is een vreedzame draak die slechts door enkele mensen gespot is, laat zich af en toe de atmosfeer in zweven, voordat die heel grappig rollend weer terug de ruimte in vliegt."
+- **Lore Supernyx (Jordi, 21 dec, letterlijk):** "Supernyx  is actief aan het verbranden en vliegt met lichtjaren door de ruimte heen, hij blijft telkens terugkomen naar de aarde omdat dat de enige plek is waar hij andere draken vindt."
+- **Lore Singulord (Jordi, 21 dec, letterlijk):** "Singulord zweeft met onvoorstelbare snelheden door de ruimte heen, van zwart gat naar zwart gat. Hij kan zelf ook zwarte gaten creëren en op interdimensionale manieren reizen die voor een mens ongrijpbaar zijn"
+- **Voorstellen na de lore (Claude, 21 dec; keuze open):**
+  - Pokédex Stellet A "A peaceful dragon only a few people have ever spotted. After a visit it rolls comically back into space.", B "It drifts down into the atmosphere now and then, only to tumble back into space in a very silly way."
+  - Pokédex Supernyx A "It crosses light-years while burning up. It always returns to earth, the only place where it finds other dragons.", B "Its body is actively burning. However far it flies through space, it keeps coming back to be with other dragons."
+  - Pokédex Singulord A "It drifts from black hole to black hole at unimaginable speeds. It can also create black holes of its own.", B "It creates black holes and travels between dimensions in ways that no human will ever be able to grasp."
+  - Supernyx extra optie ability: Levitate / Flame Body (brandend lijf) in plaats van Aftermath. Singulord stats A (snel) past bij "onvoorstelbare snelheden".
+- **Open:** keuze uit alle voorstellen hierboven, daarna learnsets, TM's, egg moves.
 
 ## Regional forms (besloten)
 - **Hitmontop: géén regional form, wel een nieuwe evolutie (capoeira), naam Hitmongroove** (Jordi, 7 nov) (Jordi, 5 nov: "zijn japanse naam is zelfs capoeira gebaseerd, dus we gaan hem alleen evolven"; Japans *Kapoerer*). De gewone Hitmontop blijft zoals hij is; hij krijgt een eigen, Braziliaans geïnspireerde evolutie die nog meer capoeira wordt. Hitmontop draait al op zijn kop (*pião de cabeça*), capoeira heeft ook de *ginga*, *bananeira*, *armada*, *negativa* en *meia lua*. **Zonder de rest van de Tyrogue-lijn.** Eerst alleen het ontwerp (Jordi, 5 nov: "ik wil puur naar design kijken, de rest komt daarna"). Richtingen in `IDEEEN.md` (5 nov): A mestre met berimbau (bananeira), B Besouro-kever (armada), C malandro (negativa). **Pose:** eenarmige handstand met V-split; **type Fighting/Ground** (Jordi 5 nov: "omdat die telkens aan de grond zit"; Dark past niet); ontwerp in `docs/concept/sprites/hitmontop_evo/SPEC.md`.

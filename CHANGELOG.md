@@ -6837,4 +6837,5 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1517] - Stellet-lijn: technische velden en voorstellen
 - Stellet, Supernyx en Singulord: catch rate 45, EXP 60/144/300, Slow, 40 cycli (naar de Gible-lijn).
-- Voorstellen voor categorie, stats, abilities (o.a. nieuw Gravity Well of Accretion), evolutie en maten staan in `POKEMON.md` → Stellet-lijn; lore en keuzes wachten op Jordi.
+- Voorstellen voor categorie, stats, abilities (o.a. nieuw Gravity Well of Accretion), evolutie en maten staan in `POKEMON.md` → Stellet-lijn.
+- Lore van Jordi (21 dec) letterlijk vastgelegd, met Pokédex-voorstellen A/B per fase; keuzes wachten op Jordi.

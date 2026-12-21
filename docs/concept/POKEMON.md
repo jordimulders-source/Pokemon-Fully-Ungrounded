@@ -455,6 +455,11 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Gekozen (Jordi, 21 dec, letterlijk):** "axolaunch naar 370 dan ja". In de ROM: Axolaunch 55/50/45/90/55/75 (370), EV Sp. Atk 1 (Claude); Axolaunch → Pyrowyrm lv 35.
 - **Gekozen (Jordi, 21 dec, letterlijk):** "pyrowyrm B", na het voorstel B gespiegeld (special). In de ROM: Pyrowyrm **75/95/60/110/70/90** (500, special), EV Sp. Atk 2 (Claude).
 - **Gekozen (Jordi, 21 dec, letterlijk):** "Amorphous/Fairy, 50% en maten prima, behalve dat pyrowyrm 20kg mag zijn". In de ROM: egg groups Amorphous/Fairy, 50% vrouwelijk, Axolaunch 0,4 m / 3,0 kg, Pyrowyrm 3,5 m / 20,0 kg; Pokédex-schaal als Litwick en Dragonair (Claude).
+- **Voorstel learnset (Claude, 21 dec; open), types uit de repo (Swift en Moonlight zijn Cosmic, daarom niet erin):**
+  - Axolaunch: 1 Ember · 1 Fairy Wind · 4 Baby-Doll Eyes · 8 Disarming Voice · 12 Flame Charge · 16 Echoed Voice (Pixilate) · 20 Fire Spin · 24 Draining Kiss · 28 Flame Burst · 32 Mystical Fire · 36 Hyper Voice (Pixilate) · 40 Lava Plume · 44 Agility · 48 Alluring Voice.
+  - Pyrowyrm: 0 Overheat (evolutie) · de moves van Axolaunch op dezelfde levels · 52 Heat Wave · 56 Misty Explosion · 60 Boomburst (Pixilate).
+- **Voorstel TM's (Claude, 21 dec; open), beide:** Calm Mind, Toxic, Hidden Power, Sunny Day, Light Screen, Protect, Dazzling Gleam, Solar Beam, Psychic, Shadow Ball, Double Team, Reflect, Flamethrower, Fire Blast, Nasty Plot, Facade, Secret Power, Rest, Will-O-Wisp, Tailwind, Heat Wave, Substitute, Baton Pass, Weather Ball, Flash; alleen Pyrowyrm: Hyper Beam, Dragon Pulse (slangenlijf), Fly (lore: vliegt tot de cosmos).
+- **Voorstel egg moves (Claude, 21 dec; open):** Wish, Heal Bell, Charm, Sweet Kiss, Spotlight, Amnesia.
 - **Open:** signature move, learnset, TM's, egg moves.
 
 ### Impyre-lijn (vuurduivel; Fire/Dark → Fire/Dark)

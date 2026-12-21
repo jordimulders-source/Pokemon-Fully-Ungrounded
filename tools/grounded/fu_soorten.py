@@ -168,7 +168,15 @@ def voetafdruk(src, dst):
     out.save(dst)
 
 # ---------------------------------------------------------------- graphics en cries kopiëren
-data = json.load(open('tools/grounded/fu_data.json'))
+def geen_dubbele(paren):  # na een merge kan een soort dubbel staan; json houdt dan stil alleen de laatste
+    d = dict(paren)
+    if len(d) != len(paren):
+        namen = [k for k, _ in paren]
+        raise SystemExit('fu_data.json: dubbele sleutels: ' + ', '.join(sorted({k for k in namen if namen.count(k) > 1})))
+    return d
+
+
+data = json.load(open('tools/grounded/fu_data.json'), object_pairs_hook=geen_dubbele)
 for s in soorten:
     st = s['stam']
     d = f'graphics/pokemon/{st}'

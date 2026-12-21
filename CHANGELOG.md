@@ -6791,6 +6791,26 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Derail (Hexpress en Wagogogon als vijand) en Full Steam (Hexpress als vijand): alles gaat de goede kant op (spookvuur, scherven en stoom van de vijand naar de speler, terugslag op de vijand), geen vastlopers, kleuren kloppen en worden na afloop hersteld.
 - GIF's: `docs/concept/moves/derail/r1/derail_vijand_*.gif`, `docs/concept/moves/full_steam/r1/full_steam_vijand_hexpress.gif`.
 
-### [v.0.0.1510] - Missingraph.-lijn: technische velden en voorstellen
+### [v.0.0.1510] - Mate-lijn: abilities, Pokédex, stats Rowmate
+- Jordi: "Rowmate support. hospitality en swift swim. Sipmate Vital Spirit / Hustle. Sipmate B pokedex, Rowmate A pokedex" · "stats mogen wel naar 505".
+- In de ROM en de battle sim: Sipmate Vital Spirit / Hustle + Pokédex B; Rowmate Hospitality / Swift Swim + Pokédex A, stats 100/60/90/85/100/70 (505), EV Special Defense 2.
+
+### [v.0.0.1511] - Ruggen: Regicosmo af, alle ruggen af
+- Regicosmo: nieuwe Gemini-rug met voeten in beeld omgezet, zoom 1,17 (was 0,93). Gewoon omgezet, dus niet meer in HAND. In de ROM en de battle sim.
+- Alle 129 ruggen in de werkbank staan op af; alle 137 ruggen zitten in de ROM.
+- Nog open: Orbiwatch beweegt zijn panelen zoals Porygon zijn voeten (Jordi, 21 dec), te doen bij de animaties.
+- Vel: `rug_af/gevecht/22dec/vel6.png`.
+
+### [v.0.0.1512] - Pitaling-lijn: Jungle Runner / Grass Pelt, stats Pitaling en Pitaleap
+- Jordi: "tangling hair slaat nergens op want ze hebben geen haren. Jungle Runner en Grass Pelt, en ja dat is goed".
+- Nieuwe ability **Jungle Runner** (`ABILITY_JUNGLE_RUNNER`): Speed ×1,5 op Grassy Terrain; ook in de AI (profiteert van Grassy Terrain); test `test/battle/grounded/fu_jungle_runner.c`.
+- In de ROM en de battle sim: hele lijn Jungle Runner / Grass Pelt; Pitaling 50/55/45/40/45/60 (EV Speed 1), Pitaleap 65/80/60/50/55/100 (EV Speed 2).
+
+### [v.0.0.1513] - Impyre-lijn: categorie, Pokédex, abilities, evolutie
+- Jordi: "Mischief, Archfiend, Pokédex B, Prankster/Flash Fire, Moxie/Defiant. Level 32 evolutie. gehoorzaamheid blijft alleen lore". "Field/Human Like. 75% mannelijk."
+- In de ROM en de battle sim: categorie Mischief / Archfiend, Pokédex B, Impyre Prankster / Flash Fire, Blasphlamous Moxie / Defiant, Impyre → Blasphlamous lv 32, Field/Human-Like, 25% vrouwelijk.
+- Voorstellen signature move Blasphlamous in `POKEMON.md` (open).
+
+### [v.0.0.1514] - Missingraph.-lijn: technische velden en voorstellen
 - Missingraph., Errorlog en Malhydra: catch rate 190/60/30, EXP 65/163/268, Medium Fast, 20 cycli (naar Magnemite/Magneton/Magnezone); Missingraph. grijs in plaats van bruin in de Pokédex. In de ROM en de battle sim.
 - Voorstellen categorie, Pokédex, abilities, stats, evolutie, egg group en maten in `POKEMON.md` → Missingraph.-lijn (open).

@@ -6852,6 +6852,15 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1517] - fu_data.json: dubbele soorten na merge hersteld
 - Bij het samenvoegen met main stonden Impyre, Blasphlamous, Sipmate, Rowmate, Flytron en Buzzquito dubbel in `fu_data.json` (de oudste regel won, waardoor de learnsets van de Flytron-lijn uit de ROM vielen). Per soort samengevoegd tot één regel; geen waarden verloren. Les in `docs/lessen/AGENTS.md`.
 
+### [v.0.0.1519] - Ruggen: Regiaqua (gemist beeld) en controle op alle ruggen
+- Regiaqua: het werkbankbeeld van 21 dec 20:23 (af, vuisten binnen beeld) was niet omgezet. In de ROM zat nog het oude beeld, rechts afgekapt (Jordi: "rechts afgekapt"). Nu omgezet, zoom 0,96. In de ROM en de battle sim. Vel: `rug_af/gevecht/22dec/vel7.png`.
+- Orbiwatch: de panelen hoeven niet te bewegen zoals Porygon zijn voeten (Jordi: "dat is puur het idee").
+- Dubbele controle op alle ruggen (Jordi: "dubbel check alles"), met het nieuwe script `gereedschap/rug_werkbank/controle.py`. Het volgt elke rug van de werkbank (laatste resultaat) via `gemini/` en de bouw naar `rug_af/` en de ROM. Uitkomst: 0 fouten.
+  - Drie bewuste uitzonderingen: Wagogogon (oud beeld gekozen), Volugo (handcollage gekozen), Huacasa (beeld uit de chat).
+  - Errorlog, Malhydra en Scrapstack hebben een ander palet dan de front, en worden daarom bij het kopiëren omgezet.
+  - Totaal 137 ruggen: 135 in `rug_af/` plus Grimer en Muk.
+- Vastgelegd zodat dit niet meer gemist wordt: `OVERDRACHT.md` (werkwijze + controle), les in `docs/lessen/GRAPHICS.md`, Stand van zaken in CLAUDE.md.
+
 ### [v.0.0.1517] - Pecklith-lijn: technische velden en voorstellen
 - Pecklith en Terroraxe: catch rate 45/45, EXP 71/177, Medium Fast, 30 cycli (naar Archen/Archeops). In de ROM en de battle sim.
 - Voorstellen categorie, abilities, stats, evolutie, egg group, geslacht en maten in `POKEMON.md` → Pecklith-lijn (open); lore en Pokédex wachten op Jordi.

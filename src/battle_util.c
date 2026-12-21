@@ -6994,6 +6994,10 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
         if (IsBitingMove(move))
            modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
         break;
+    case ABILITY_ARTILLERY: // FU: Krassault
+        if (IsBallisticMove(move))
+           modifier = uq4_12_multiply(modifier, UQ_4_12(1.3));
+        break;
     case ABILITY_MEGA_LAUNCHER:
         if (IsPulseMove(move))
            modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
@@ -7277,6 +7281,11 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
     {
         atkStat = gBattleMons[battlerDef].speed;
         atkStage = gBattleMons[battlerDef].statStages[STAT_SPEED];
+    }
+    else if (ctx->abilities[battlerAtk] == ABILITY_MAESTRO && IsSoundMove(move)) // FU: Krickestro, Attack met de Attack-stages
+    {
+        atkStat = gBattleMons[battlerAtk].attack;
+        atkStage = gBattleMons[battlerAtk].statStages[STAT_ATK];
     }
     else if (moveEffect == EFFECT_BODY_PRESS)
     {

@@ -388,5 +388,7 @@
   "AXOLAUNCH": {"catchRate": 220, "expYield": 74, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20},
   "PYROWYRM": {"catchRate": 65, "expYield": 177, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20},
   "IMPYRE": {"catchRate": 120, "expYield": 66, "growthRate": "GROWTH_SLOW", "eggCycles": 20},
-  "BLASPHLAMOUS": {"catchRate": 45, "expYield": 175, "growthRate": "GROWTH_SLOW", "eggCycles": 20}
+  "BLASPHLAMOUS": {"catchRate": 45, "expYield": 175, "growthRate": "GROWTH_SLOW", "eggCycles": 20},
+  "SIPMATE": {"catchRate": 190, "expYield": 56, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20},
+  "ROWMATE": {"catchRate": 75, "expYield": 168, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20}
 }

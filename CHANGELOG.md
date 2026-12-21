@@ -6622,3 +6622,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Dragonfruit, Thicket, Guardian; Pokédex B voor alle drie." · "stats B".
 - In de ROM en de battle sim: categorie Dragonfruit / Thicket / Guardian; Pokédex B; Pitarex 85/120/95/70/80/80 (530), EV Attack 3.
 - Nieuwe voorstellen voor abilities (één set voor de hele lijn, met Surge Surfer voor gras) en evolutielevels (Gible/Axew) in `POKEMON.md`.
+
+### [v.0.0.1477] - Impyre-lijn: technische velden
+- In de ROM en de battle sim: Impyre/Blasphlamous catch rate 120/45, EXP 66/175, Slow, 20 cycli (naar Houndour/Houndoom). Sectie in `POKEMON.md` → Impyre-lijn; lore van Jordi volgt.

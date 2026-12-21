@@ -275,6 +275,7 @@
   },
   "PICAPAU": {
     "category": "Woodpecker",
+    "abilities": ["ABILITY_STATIC", "ABILITY_LIGHTNING_ROD", "ABILITY_NONE"],
     "description": ["There are stories of Picapau that", "have bred with Pikachu. It has no idea", "how much it resembles one."],
     "evolutions": [["EVO_ITEM", "ITEM_THUNDER_STONE", "PICARAIO"]],
     "eggGroups": ["EGG_GROUP_FLYING", "EGG_GROUP_FIELD"], "height": 4,
@@ -282,6 +283,7 @@
   },
   "PICARAIO": {
     "category": "Storm Chaser",
+    "stats": [70, 105, 65, 120, 70, 70], "evYield": {"Speed": 2},
     "description": ["Electricity leaves its body on its own,", "but never as a large shock. In a", "thunderstorm, it tries to be struck", "by lightning as often as it can."],
     "abilities": ["ABILITY_DRIZZLE", "ABILITY_LIGHTNING_ROD", "ABILITY_NONE"],
     "eggGroups": ["EGG_GROUP_FLYING", "EGG_GROUP_FIELD"],

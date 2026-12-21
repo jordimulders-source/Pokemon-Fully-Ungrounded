@@ -104,6 +104,7 @@ SINGLE_BATTLE_TEST("Glitch City turns type matchups upside down, immunities incl
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_GLITCH_CITY, player);
         MESSAGE("Type matchups were turned upside down!");
+        MESSAGE("The battlefield is stuck in Glitch City!");
         ANIMATION(ANIM_TYPE_MOVE, move, player);
         EFFECTIVENESS_SE(opponent, super ? SE_SUPER_EFFECTIVE : SE_NOT_EFFECTIVE);
     }
@@ -123,6 +124,7 @@ SINGLE_BATTLE_TEST("Glitch City lasts 5 turns")
         TURN { MOVE(player, MOVE_EMBER); }
     } SCENE {
         MESSAGE("Type matchups were turned upside down!");
+        MESSAGE("The battlefield is stuck in Glitch City!");
         EFFECTIVENESS_SE(opponent, SE_SUPER_EFFECTIVE);
         MESSAGE("Type matchups returned to normal!");
         EFFECTIVENESS_SE(opponent, SE_NOT_EFFECTIVE);
@@ -139,7 +141,9 @@ SINGLE_BATTLE_TEST("Glitch City ends when it is used again")
         TURN { MOVE(player, MOVE_EMBER); }
     } SCENE {
         MESSAGE("Type matchups were turned upside down!");
+        MESSAGE("The battlefield is stuck in Glitch City!");
         MESSAGE("Type matchups returned to normal!");
+        NOT MESSAGE("The battlefield is stuck in Glitch City!");
         EFFECTIVENESS_SE(opponent, SE_NOT_EFFECTIVE);
     }
 }

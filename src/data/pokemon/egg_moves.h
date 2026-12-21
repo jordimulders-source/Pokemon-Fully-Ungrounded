@@ -6561,13 +6561,31 @@ static const u16 sWagogogonEggMoveLearnset[] = {
 static const u16 sHexpressEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sPitalingEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sPitalingEggMoveLearnset[] = {
+    MOVE_COVET,
+    MOVE_INGRAIN,
+    MOVE_SYNTHESIS,
+    MOVE_SPIKY_SHIELD,
+    MOVE_NEEDLE_ARM,
+    MOVE_STRENGTH_SAP,
     MOVE_UNAVAILABLE,
 };
-static const u16 sPitaleapEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sPitaleapEggMoveLearnset[] = {
+    MOVE_COVET,
+    MOVE_INGRAIN,
+    MOVE_SYNTHESIS,
+    MOVE_SPIKY_SHIELD,
+    MOVE_NEEDLE_ARM,
+    MOVE_STRENGTH_SAP,
     MOVE_UNAVAILABLE,
 };
-static const u16 sPitarexEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sPitarexEggMoveLearnset[] = {
+    MOVE_COVET,
+    MOVE_INGRAIN,
+    MOVE_SYNTHESIS,
+    MOVE_SPIKY_SHIELD,
+    MOVE_NEEDLE_ARM,
+    MOVE_STRENGTH_SAP,
     MOVE_UNAVAILABLE,
 };
 static const u16 sAxolaunchEggMoveLearnset[] = {

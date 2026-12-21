@@ -5691,7 +5691,7 @@ enum Type GetDynamicMoveType(struct Pokemon *mon, enum Move move, enum BattlerId
             else if (weather & B_WEATHER_ACID_RAIN) // Project Grounded
                 return TYPE_POISON;
             else if (weather & B_WEATHER_POLLEN_HAZE) // Project Grounded
-                return move == MOVE_TRAIL_MIX ? TYPE_GRASS : TYPE_BUG; // FU: Trail Mix (Gnometrotter) wordt Grass
+                return TYPE_BUG;
             else
                 return moveType;
         }
@@ -5802,6 +5802,9 @@ enum Type GetDynamicMoveType(struct Pokemon *mon, enum Move move, enum BattlerId
         case SPECIES_OGERPON_HEARTHFLAME_TERA:
         case SPECIES_OGERPON_CORNERSTONE:
         case SPECIES_OGERPON_CORNERSTONE_TERA:
+        case SPECIES_GNOMETROTTER_ROCK: // FU: Hiking Trail
+        case SPECIES_GNOMETROTTER_ICE:
+        case SPECIES_GNOMETROTTER_GRASS:
             return GetSpeciesType(species, 1);
         default:
             break;

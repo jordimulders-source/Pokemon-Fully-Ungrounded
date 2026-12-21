@@ -6439,5 +6439,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1431] - Picapau-lijn: categorie, Pokédex, Picaraio-abilities, evolutie
 - Jordi: "Storm Chaser, Drizzle en Lightning Rod, Thunder Stone, Flying/Field, woodpecker, pokedex entries allebei B". In de ROM en de battle sim: categorie Woodpecker / Storm Chaser, Pokédex B voor beide, Picaraio Drizzle / Lightning Rod, Picapau → Picaraio met een Thunder Stone, egg group Flying/Field, Picapau 0,4 m (zoals Pikachu). Weer-uitleg (opwaartse luchtstroom → regen en bliksem) in `POKEMON.md`.
 
-### [v.0.0.1432] - Hummlet-lijn compleet
+### [v.0.0.1432] - Mosaguar: extra move-voorstellen
+- Jordi: geen Diamond Storm, learnset verder goed. Voorstellen voor extra Mosaguar-moves in `POKEMON.md` → Chiselcub-lijn.
+
+### [v.0.0.1433] - Hummlet-lijn compleet
 - Jordi over de learnset: "Lijkt goed zo te zien". Learnsets Hummlet en Soulibri (ronde 1), TM-compat en egg moves (Heal Bell, Sweet Kiss, Haze, Mirror Move, Uproar, Quick Attack) in de ROM en de battle sim. Geen `// VOORLOPIG` meer; lijsten in `POKEMON.md` → Hummlet-lijn.

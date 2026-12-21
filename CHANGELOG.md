@@ -6828,6 +6828,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Gourd en Paddler. Sipmate is al prima, 55 kg niet wat veel voor een houten kano, water en planten? Geen signature move".
 - In de ROM en de battle sim: categorie Gourd / Paddler; Sipmate 50/45/50/55/45/60 (305), EV Speed 1. Geen signature move. Gewicht Rowmate: nieuw voorstel 20,0 kg (open).
 
+### [v.0.0.1522] - Stinkling-lijn: technische velden en voorstellen
+- Stinkling/Hoatoxin: catch rate 190/60, EXP 66/168, Medium Fast, 20 cycli (naar Stunky/Skuntank).
+- Voorstellen voor categorie, abilities, stats, evolutie, egg group en maten in `POKEMON.md` → Stinkling-lijn; lore wacht op Jordi.
+- Hersteld: door merges stonden zes soorten dubbel in `fu_data.json`; de oude regels van Flytron en Buzzquito wonnen, waardoor hun learnsets, TM's en egg moves (v.0.0.1513) uit de code waren. Dubbele regels weg, soorten opnieuw gegenereerd.
+
 ### [v.0.0.1515] - Sputnot-lijn: technische velden, voorstellen
 - In de ROM en de battle sim: catch rate 45, EXP 60/147/300, groeisnelheid Slow, 40 cycli (zoals de andere pseudo's).
 - Voorstellen voor stats, abilities, evolutie, categorie en maten staan in `docs/concept/POKEMON.md` → Sputnot-lijn; lore wacht op Jordi.
@@ -6881,7 +6886,28 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Guaraneye en Guarangle: catch rate 120/60, EXP 62/166, Medium Fast (naar Phantump/Trevenant), in de ROM en de battle sim.
 - Voorstellen categorie, abilities (met een nieuwe: Caffeine Kick), stats, evolutie, egg groups, geslacht en maten in `POKEMON.md` → Guaraneye-lijn; wachten op Jordi, net als de lore.
 
-### [v.0.0.1524] - Sputnot-lijn: lore, stats, abilities, evolutie
+### [v.0.0.1517] - Pecklith-lijn: technische velden en voorstellen
+- Pecklith en Terroraxe: catch rate 45/45, EXP 71/177, Medium Fast, 30 cycli (naar Archen/Archeops). In de ROM en de battle sim.
+- Voorstellen categorie, abilities, stats, evolutie, egg group, geslacht en maten in `POKEMON.md` → Pecklith-lijn (open); lore en Pokédex wachten op Jordi.
+
+### [v.0.0.1518] - Pecklith-lijn: lore, categorie, abilities, evolutie, stats Pecklith, maten
+- Lore van Pecklith en Terroraxe (Jordi, letterlijk) in `POKEMON.md` → Pecklith-lijn. Jordi: "Je voorstellen zijn goed, lvl 35 evolutie, sharpness, moxie ook".
+- In de ROM en de battle sim: categorie Big Beak / Terror Bird; Pecklith Sharpness / Rock Head, 50/85/45/30/40/70 (320), EV Attack 1; Terroraxe Sharpness / Moxie; Pecklith → Terroraxe lv 35; Flying, 12,5% vrouwelijk; 0,6 m / 12,0 kg en 2,5 m / 180,0 kg.
+- Voorstellen Pokédex, learnset, TM's en egg moves in `POKEMON.md`; stats Terroraxe nog open.
+
+### [v.0.0.1521] - Pecklith-lijn helemaal compleet: stats Terroraxe, Pokédex, learnsets, TM's, egg moves
+- Jordi: "Pecklith A, Terroraxe B, verder goed ja".
+- In de ROM en de battle sim: Pokédex Pecklith A, Terroraxe B; Terroraxe 75/130/70/45/65/125 (510), EV Attack 2; learnsets, TM's en egg moves zoals voorgesteld (`POKEMON.md` → Pecklith-lijn).
+- Geen `// VOORLOPIG` meer: de lijn is helemaal compleet.
+
+### [v.0.0.1524] - Stellet-lijn: Gravity Well en Accretion, stats, Pokédex en evoluties
+- Jordi: "A, A, B, protostar en ja, singulord A. Gravity Well en Accretion allebei en Gravity Well voor de hele lijn, Stellet ook Illuminate, 33 en 55, de rest prima".
+- Nieuwe abilities **Gravity Well** (Speed van tegenstanders −1 bij binnenkomst; hele lijn) en **Accretion** (Cosmic-moves doen niets en genezen 1/4 HP; Singulord), ook in de AI; tests `test/battle/grounded/fu_gravity_well.c` en `fu_accretion.c`.
+- In de ROM en de battle sim: Protostar / Supernova / Black Hole, Pokédex-teksten, stats 300/420/600, evolutie lv 33 en 55, Dragon, 50%, maten (Singulord 999,9 kg). Supernyx tweede ability Flame Body.
+- Voorstel learnsets, TM's en egg moves in `POKEMON.md` (open).
+- `fu_data.json` op `main` hersteld (achtergebleven conflictmarkers uit een merge).
+
+### [v.0.0.1525] - Sputnot-lijn: lore, stats, abilities, evolutie
 - Jordi: "Cosmodome is niet snel nee, trage special tank goede, abilities goede suggestie. 30 en 55 goed. Beacon, Satellite, Station".
 - In de ROM en de battle sim: Sputnot 40/35/65/70/55/35 (300), Orbiwatch 60/50/90/100/75/45 (420), Cosmodome 85/70/125/135/115/70 (600) (HP/Atk/Def/SpA/SpD/Spe); Levitate / Download; evolutie lv 30 en 55; genderloos, Mineral, maten.
 - Voorstellen Pokédex, learnset, TM's en egg moves in `docs/concept/POKEMON.md` → Sputnot-lijn.

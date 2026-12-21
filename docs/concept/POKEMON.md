@@ -454,7 +454,8 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Signature move:** Jordi vroeg wat hij eerder zei. Over moves zei Jordi niets; "Explosion-achtige moves zonder dat hij flauwvalt, maar wel met een afkoeltijd" is Claude's pitch #83 (22 okt). Jordi zei erover (8 nov): "Vuurwerk is wel lachen! Dat zie ik wel zitten." en (16 nov) "Is een pokemon die boze geesten verjaagt".
 - **Gekozen (Jordi, 21 dec, letterlijk):** "axolaunch naar 370 dan ja". In de ROM: Axolaunch 55/50/45/90/55/75 (370), EV Sp. Atk 1 (Claude); Axolaunch → Pyrowyrm lv 35.
 - **Gekozen (Jordi, 21 dec, letterlijk):** "pyrowyrm B", na het voorstel B gespiegeld (special). In de ROM: Pyrowyrm **75/95/60/110/70/90** (500, special), EV Sp. Atk 2 (Claude).
-- **Open:** egg groups, geslacht, maten, signature move, learnset, TM's, egg moves.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "Amorphous/Fairy, 50% en maten prima, behalve dat pyrowyrm 20kg mag zijn". In de ROM: egg groups Amorphous/Fairy, 50% vrouwelijk, Axolaunch 0,4 m / 3,0 kg, Pyrowyrm 3,5 m / 20,0 kg; Pokédex-schaal als Litwick en Dragonair (Claude).
+- **Open:** signature move, learnset, TM's, egg moves.
 
 ### Impyre-lijn (vuurduivel; Fire/Dark → Fire/Dark)
 - **Al besloten (22 nov, `IDEEEN.md` → Vuurduivel-lijn, `sprites/vuurduivel_fase1/SPEC.md`, `sprites/vuurduivel_fase2/`):** Impyre = sater-duiveltje, "een duiveltje die ongein veroorzaakt en dat lachen vindt"; Blasphlamous = "de wat volgroeidere bokkenduivel look". 2 fases.

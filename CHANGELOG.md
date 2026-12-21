@@ -6717,3 +6717,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Orbiwatch: de cilinderprompt was fout (Jordi: "voorkant hoort bol te zijn, achterkant platter, voelsprieten zaten wel goed alleen hij is niet gedraaid, betere accurate prompt aanleveren"). Nieuwe prompt: bolle voorkant met het oog wijst van ons af naar rechtsboven, de plattere achterkant naar ons; voelsprieten zoals in de vorige prompt.
 - Stellet (Jordi: "Staart klopt niet en weer te klein? Betere prompt?"): grootte nu in beeldbreedte (±80%), staart precies naar de front beschreven (kort, schuin omhoog naar links, eind met twee puntjes omhoog; geen sikkel of vin).
 - Wagogogon (Jordi: "pak de rug sprite die licht afgekapt was erbij, die was echt bijna goed, kijken we of gemini die kan fixen"): bewerkprompt die het oude Gemini-beeld (`rug_af/gemini/wagogogon.png`) als bijlage neemt en alleen de afgeknipte punt bovenaan laat afmaken; het beeld staat in de werkbank bij Wagogogon.
+
+### [v.0.0.1498] - Axolaunch-lijn: egg groups, geslacht, maten
+- Jordi: "Amorphous/Fairy, 50% en maten prima, behalve dat pyrowyrm 20kg mag zijn".
+- In de ROM en de battle sim: Amorphous/Fairy, 50% vrouwelijk, Axolaunch 0,4 m / 3,0 kg, Pyrowyrm 3,5 m / 20,0 kg; Pokédex-schaal als Litwick en Dragonair.

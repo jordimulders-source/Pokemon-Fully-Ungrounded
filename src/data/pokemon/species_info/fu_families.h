@@ -2302,25 +2302,25 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .catchRate = 220,
         .expYield = 74,
         .evYield_SpAttack = 1,
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_AMORPHOUS, EGG_GROUP_FAIRY),
         .abilities = { ABILITY_LEVITATE, ABILITY_PIXILATE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_PURPLE,
         .speciesName = _("Axolaunch"),
         .cryId = CRY_AXOLAUNCH,
         .natDexNum = NATIONAL_DEX_AXOLAUNCH,
         .categoryName = _("Sparkler"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 4,
+        .weight = 30,
         .description = COMPOUND_STRING(
             "It is usually peaceful. When it gets\n"
             "angry, though, the fire that forms its\n"
             "body can take on a different shape."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonScale = 530,
+        .pokemonOffset = 13,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Axolaunch,
@@ -2362,27 +2362,27 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .catchRate = 65,
         .expYield = 177,
         .evYield_SpAttack = 2,
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_AMORPHOUS, EGG_GROUP_FAIRY),
         .abilities = { ABILITY_LEVITATE, ABILITY_PIXILATE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_RED,
         .speciesName = _("Pyrowyrm"),
         .cryId = CRY_PYROWYRM,
         .natDexNum = NATIONAL_DEX_PYROWYRM,
         .categoryName = _("Firework"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 35,
+        .weight = 200,
         .description = COMPOUND_STRING(
             "It can reach the cosmos in seconds, so\n"
             "fast does it fly. The magical fire\n"
             "from its rocket is hard to put out."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .trainerScale = 411,
+        .trainerOffset = 5,
         .frontPic = gMonFrontPic_Pyrowyrm,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 1,

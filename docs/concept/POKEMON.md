@@ -858,6 +858,20 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Gekozen (Jordi, 21 dec, letterlijk):** "Dragon Rush op lv 35". In de ROM: Dunsparce leert Dragon Rush op lv 35 en evolueert zodra hij die move kent.
 - **Open:** lore (daarna Pokédex), categorie, abilities, stats, maten, learnset, TM's, egg moves.
 
+### Krickestro (Kricketune-evolutie, dirigent; Bug → Bug → Bug/Fairy)
+- **Al besloten (22 nov, `sprites/kricketune_evo/SPEC.md`):** "Kricketune-evolutie die echt een dirigent wordt", Bug/Fairy, "hij moet ook een duidelijke 3e fase zijn", "groter en grootser dan kricketune", "grootser als in een echte maestro, professioneel, die een zaal en orkest uitstekend beheerst". Het stokje is één vinger: "ja het stokje kan 1 vinger zijn die als stok fungeert en tevens als wapen, zoals een krab ook 1 grotere klauw kan hebben".
+- **Technische velden (Claude, 21 dec):** groeisnelheid Medium Slow, egg group Bug, 50% vrouwelijk, 15 cycli (gelijk aan Kricketot/Kricketune, want zelfde lijn), catch rate 45, EXP 225 (naar Leavanny), lichaamskleur rood. In de ROM.
+- **Uitgangspunt in de repo:** Kricketune evolueert op lv 18, stats 87/105/71/55/71/95 (484, HP/Atk/Def/SpA/SpD/Spe), alleen Technician, fysieke learnset; zijn wilde item is de Metronome.
+- **Bug/Fairy verdedigend (uit `types_info.h`):** zwak voor Fire, Flying, Rock, Poison, Steel; immuun voor Dragon; resisteert Fighting (¼), Bug, Ground, Grass, Dark; Cosmic neutraal.
+- **Voorstellen (Claude, 21 dec; keuze open):**
+  - Categorie A "Maestro", B "Conductor".
+  - Abilities A Technician / nieuwe ability "Maestro" (werknaam: geluidsmoves rekenen met Attack in plaats van Sp. Atk), B Technician / Punk Rock (bestaat al: geluidsmoves sterker, minder schade van geluid), C Technician / Soundproof.
+  - Stats (HP/Atk/Def/SpA/SpD/Spe): A 90/120/80/60/75/105 (530, snel en fysiek, in het verlengde van Kricketune), B 90/110/75/100/75/80 (530, gemengd: vinger én muziek).
+  - Evolutie A level-up terwijl hij een Metronome vasthoudt, B lv 38, C level-up met Perish Song (Kricketune leert die op lv 50).
+  - Maten 1,7 m / 45,0 kg (Kricketune 1,0 m / 25,5 kg).
+  - Signature move: A **Crescendo** (Fairy, fysiek, geluid, 40, elke beurt op rij sterker; profiteert in het begin van Technician), B **Downbeat** (Fairy, fysiek, 60, 100%, slag met de vinger, profiteert van Technician), C geen. De repo heeft nog geen fysieke Fairy-move van 60 of lager.
+- **Open:** lore, Pokédex, alle keuzes hierboven, learnset, TM's, egg moves.
+
 ### Lunacrim (evolutie van Lunatone, bloedmaan; Rock/Cosmic)
 - **Al besloten:** Rock/Cosmic (Jordi, 21 nov); "hij is nu de brokkelende blood moon. Hij behoudt alleen oog en neus" (Jordi, 22 nov, `sprites/lunatone_evo/SPEC.md`); signature Crimson Moon (Cosmic, special, 90/100, 10 PP, heelt de helft van de schade, ×1,5 's nachts; Jordi, 20 dec, `COSMIC.md`), in de code met animatie. Tegenhanger: Solclipse (Solrock).
 - **Technische velden (Claude, 21 dec):** catch rate 45, Fast en 25 cycli zoals Lunatone; EXP 260 zoals Farigiraf (ook een late evolutie van een losse soort). In de ROM.

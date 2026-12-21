@@ -7146,6 +7146,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Egg moves (alle drie): Covet, Ingrain, Synthesis, Spiky Shield, Needle Arm, Strength Sap.
 - Lijn helemaal compleet (geen `// VOORLOPIG`). Game en battle sim bouwen.
 
-### [v.0.0.1571] - Lunacrim: technische velden en voorstellen ronde 1
+### [v.0.0.1571] - Krickestro: technische velden en voorstellen
+- Groeisnelheid, egg group, geslacht en broedtijd gelijk aan Kricketot/Kricketune; catch rate 45, EXP 225, lichaamskleur rood. In de ROM en de battle sim.
+- Voorstellen voor categorie, abilities, stats, evolutie, maten en signature move in `POKEMON.md` → Krickestro (open).
+
+### [v.0.0.1572] - Lunacrim: technische velden en voorstellen ronde 1
 - Technische velden in de ROM en de battle sim: catch rate 45, EXP 260, Fast, 25 cycli.
 - Voorstellen voor categorie, abilities, stats, evolutie en maten in `POKEMON.md` → Lunacrim (open).

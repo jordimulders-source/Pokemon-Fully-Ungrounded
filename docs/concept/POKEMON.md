@@ -315,7 +315,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Voorstel TM's (Claude, 21 dec; open), beide:** Toxic, Hidden Power, Sunny Day, Rain Dance, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Taunt, U-turn, Thunderbolt, Thunder, Volt Switch, Charge Beam, Thunder Wave, Wild Charge, Brave Bird, Roost, Tailwind, Defog, Updraft (opwaartse wind, 1,5× met Tailwind), Fly, Weather Ball, Light Screen, Reflect, Baton Pass, Iron Head (beitelsnavel), Flash, Rock Smash; alleen Picaraio: Hyper Beam.
 - **Jordi (21 dec): "Machine Learning vind ik niet passen"**: uit het TM-voorstel.
 - **Voorstel egg moves (Claude, 21 dec; open):** Fury Attack (roffelen), Charm, Feather Dance, Encore.
-- **Open:** TM's, egg moves.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "Rest is goed, egg moves ook". TM's (zonder Machine Learning) en egg moves in de ROM. **Lijn helemaal compleet** (geen `// VOORLOPIG`).
 
 ### Globsnail-lijn (sneeuwbolslak; Ice → Ice → Ice/Cosmic)
 - **Al besloten (13–15 nov, `IDEEEN.md` → Sneeuwbol-Pokémon, `sprites/sneeuwbolslak/`, `sneeuwbolslak_fase2/`, `ijskomeet/`):** slak met sneeuwbol als huisje → Clione-vorm van ijs met bevriezende bol → komeet in de vorm van de Interloper.

@@ -6474,6 +6474,10 @@ static const u16 sSoulibriEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sPicapauEggMoveLearnset[] = {
+    MOVE_FURY_ATTACK,
+    MOVE_CHARM,
+    MOVE_FEATHER_DANCE,
+    MOVE_ENCORE,
     MOVE_UNAVAILABLE,
 };
 static const u16 sPicaraioEggMoveLearnset[] = {

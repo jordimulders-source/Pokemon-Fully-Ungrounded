@@ -6484,3 +6484,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1442] - Picapau-lijn: Machine Learning uit het TM-voorstel
 - Jordi: "Machine Learning vind ik niet passen". Alleen het voorstel in `POKEMON.md` aangepast; TM's en egg moves nog niet in de ROM.
+
+### [v.0.0.1443] - Picapau-lijn compleet: TM's en egg moves
+- Jordi: "Rest is goed, egg moves ook". In de ROM en de battle sim: TM's (32, Picaraio ook Hyper Beam; zonder Machine Learning) en egg moves Fury Attack, Charm, Feather Dance, Encore. Picapau-lijn helemaal compleet.

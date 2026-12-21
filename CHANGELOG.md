@@ -6593,5 +6593,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - In de ROM en de battle sim: catch rate 235/120/45, EXP 42/102/255, Medium Slow, 20 cycli (naar Bounsweet/Steenee/Tsareena).
 - Voorstellen voor categorie, Pokédex, abilities, stats, evolutie, egg groups, geslacht en maten liggen bij Jordi.
 
-### [v.0.0.1469] - Blobble: extra moves
+### [v.0.0.1469] - Globsnail-lijn: Rollout, Cryomet Flame Charge/Flare Blitz/Earthquake
+- Jordi: "Ik mis Rollout in de learnset, acid armor, cryomet mag nog flame charge, flare blitz, earthquake".
+- Rollout op lv 10 bij Globsnail, Clionice en Cryomet; Cryomet leert Flame Charge op lv 1 (is geen TM) en kan TM Flare Blitz en Earthquake leren. Acid Armor zat er al in (lv 16).
+
+### [v.0.0.1470] - Blobble: extra moves
 - Jordi: "Prima, doe allemaal maar". In de ROM en de battle sim: Blobble leert 1 Glare, 1 Sweet Scent, 1 Flail, 1 Chilling Water, 31 Spite, 35 Stomping Tantrum, 37 Torment, 44 Acid Armor; TM's Snarl en Taunt erbij.

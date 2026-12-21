@@ -3085,9 +3085,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Beacon"),
         .height = 6,
         .weight = 836,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Built by humans, it became autonomous\n"
+            "through extreme AI. It mostly flies\n"
+            "around, beaming heaps of data to Earth."),
         .pokemonScale = 422,
         .pokemonOffset = 12,
         .trainerScale = 256,
@@ -3144,9 +3145,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Satellite"),
         .height = 18,
         .weight = 2800,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Overeager to the point of madness, it\n"
+            "sends so much data that scientists may\n"
+            "not get home from work for weeks."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -3203,9 +3205,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Station"),
         .height = 120,
         .weight = 9999,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "A rogue station, a great danger to all\n"
+            "around it. Luckily for Earth, they are\n"
+            "unable to work together at all."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 1352,

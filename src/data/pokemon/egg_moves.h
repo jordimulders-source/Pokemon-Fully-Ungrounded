@@ -6645,13 +6645,18 @@ static const u16 sGnometrotterIceEggMoveLearnset[] = { // VOORLOPIG (moves in ov
 static const u16 sGnometrotterGrassEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
     MOVE_UNAVAILABLE,
 };
-static const u16 sSputnotEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sSputnotEggMoveLearnset[] = {
+    MOVE_RECYCLE,
+    MOVE_EERIE_IMPULSE,
+    MOVE_ELECTROWEB,
+    MOVE_AUTOTOMIZE,
+    MOVE_RAPID_SPIN,
     MOVE_UNAVAILABLE,
 };
-static const u16 sOrbiwatchEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sOrbiwatchEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sCosmodomeEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sCosmodomeEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sStelletEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)

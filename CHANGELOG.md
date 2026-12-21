@@ -7028,7 +7028,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Eigen animatie Calamity r1 (`data/battle_anim_scripts_fu_l.s`, `src/battle_anim_fu_l.c`), GIF in `docs/concept/moves/calamity/r1/`.
 - In de ROM en de battle sim.
 
-### [v.0.0.1549] - Guaraneye-lijn: Caffeine Kick, Decoy Drop met eigen animatie, stats en Pokédex
+### [v.0.0.1549] - Jungle Runner: Speed ×2
+- Jordi: "Ja, zet Jungle Runner op ×2". Jungle Runner (Pitaling-lijn) verdubbelt nu de Speed op Grassy Terrain, zoals Surge Surfer op Electric Terrain; test bijgewerkt.
+
+### [v.0.0.1550] - Guaraneye-lijn: Caffeine Kick, Decoy Drop met eigen animatie, stats en Pokédex
 - Jordi: "decoy drop goed en A voor beide, lvl 32, caffeine kick als enige ability, bouw animatie voor decoy drop".
 - Guaraneye 45/60/50/35/50/65, Guarangle 90/105/90/50/85/70 (HP/Atk/Def/SpA/SpD/Spe); categorie Overripe / Menacing; Pokédex; evolutie lv 32.
 - Nieuwe ability Caffeine Kick (beide, enige ability): slaapt nooit (ook niet door Yawn of Rest) en krijgt Speed +1 bij elke binnenkomst.

@@ -6689,3 +6689,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1491] - Scrapstack-lijn: abilities Scrapstack, Pokédex, genderloos
 - Jordi: "weak armor/defeatist, scrapstack pokedex B, wagogogon B en hexpress B" · "genderloos". In de ROM en de battle sim: Scrapstack Weak Armor / Defeatist; Pokédex B voor alle drie; hele lijn genderloos.
+
+### [v.0.0.1492] - Flytron-lijn: lore, abilities, geslacht
+- Lore van Flytron en Buzzquito (Jordi, letterlijk) in `POKEMON.md` → Flytron-lijn.
+- Jordi: "De hele lijn is 75% vrouw" · "Compoundeyes/Static en Poison Touch/Static". In de ROM en de battle sim: 75% vrouwelijk, Flytron Compound Eyes / Static, Buzzquito Poison Touch / Static.
+- Jordi: "Beide zijn meer fysiek dan special". Nieuwe voorstellen voor fysieke stats en Pokédex-teksten (open).

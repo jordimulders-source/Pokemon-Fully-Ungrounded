@@ -6861,6 +6861,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
   - Totaal 137 ruggen: 135 in `rug_af/` plus Grimer en Muk.
 - Vastgelegd zodat dit niet meer gemist wordt: `OVERDRACHT.md` (werkwijze + controle), les in `docs/lessen/GRAPHICS.md`, Stand van zaken in CLAUDE.md.
 
-### [v.0.0.1520] - Huacasa: technische velden en voorstellen
+### [v.0.0.1520] - Huacasa: technische velden, categorie, Pokédex, abilities en stats
 - Technische velden naar Snorlax: catch rate 25, EXP 189, Slow, 40 cycli (in de ROM en de battle sim).
-- Voorstellen categorie, Pokédex, abilities, stats, geslacht, egg group en maten in `POKEMON.md` → Huacasa (open).
+- Jordi: "Temple, A, Arena Trap, Solid Rock, sp atk hoog en def hoog. Veel HP, die 530 build goed en speed 15, moet een van de traagste pokemon in de game zijn".
+- In de ROM en de battle sim: categorie Temple, Pokédex A, Arena Trap / Solid Rock, stats 120/50/140/125/80/15 (HP/Atk/Def/SpA/SpD/Spe, 530), EV Defense 2.
+- Voorstellen geslacht, egg group, maten, learnset, TM's en egg moves in `POKEMON.md` → Huacasa (open).

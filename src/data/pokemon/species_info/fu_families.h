@@ -3524,32 +3524,34 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_HUACASA] = // "Huacasa"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 120,
+        .baseAttack    = 50,
+        .baseDefense   = 140,
+        .baseSpeed     = 15,
+        .baseSpAttack  = 125,
+        .baseSpDefense = 80,
         .types = MON_TYPES(TYPE_GHOST, TYPE_ROCK),
         .catchRate = 25,
         .expYield = 189,
-        .evYield_HP = 1, // VOORLOPIG
+        .evYield_Defense = 2,
         .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
         .eggCycles = 40,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_ARENA_TRAP, ABILITY_SOLID_ROCK, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Huacasa"),
         .cryId = CRY_HUACASA,
         .natDexNum = NATIONAL_DEX_HUACASA,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Temple"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "After countless years, an old temple\n"
+            "came to life. Its eyes are only light\n"
+            "that shines out through gaps in the\n"
+            "architecture."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,

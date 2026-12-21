@@ -406,5 +406,5 @@
   "STELLET": {"catchRate": 45, "expYield": 60, "growthRate": "GROWTH_SLOW", "eggCycles": 40},
   "SUPERNYX": {"catchRate": 45, "expYield": 144, "growthRate": "GROWTH_SLOW", "eggCycles": 40},
   "SINGULORD": {"catchRate": 45, "expYield": 300, "growthRate": "GROWTH_SLOW", "eggCycles": 40},
-  "HUACASA": {"catchRate": 25, "expYield": 189, "growthRate": "GROWTH_SLOW", "eggCycles": 40}
+  "HUACASA": {"catchRate": 25, "expYield": 189, "growthRate": "GROWTH_SLOW", "eggCycles": 40, "category": "Temple", "abilities": ["ABILITY_ARENA_TRAP", "ABILITY_SOLID_ROCK", "ABILITY_NONE"], "stats": [120, 50, 140, 15, 125, 80], "evYield": {"Defense": 2}, "description": ["After countless years, an old temple", "came to life. Its eyes are only light", "that shines out through gaps in the", "architecture."]}
 }

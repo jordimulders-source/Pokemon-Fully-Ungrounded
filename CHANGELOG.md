@@ -6554,3 +6554,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1461] - Gumfish-lijn: stats Gumfish, evolutie, egg groups, maten
 - Jordi: "Gumfish stats goed, lv 30, Water 1/Water 2, maten prima".
 - In de ROM en de battle sim: Gumfish 60/50/65/40/50/45 (EV Def 1), evolutie lv 30, Water 1/Water 2, 0,3 m / 2,5 kg en 1,2 m / 90,0 kg.
+
+### [v.0.0.1462] - Gumfish-lijn: voorstel learnset, TM's, egg moves
+- Voorstellen in `POKEMON.md` → Gumfish-lijn; nog niet in de ROM.

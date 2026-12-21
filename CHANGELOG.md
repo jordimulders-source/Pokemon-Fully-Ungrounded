@@ -6934,7 +6934,22 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Competitive goede idd". In de ROM en de battle sim: Blasphlamous Moxie / Competitive (Defiant eruit).
 - GIF van de geleende Calamity-animatie (Infernal Parade): `docs/concept/moves/calamity/geleend/`.
 
-### [v.0.0.1531] - Sputnot-lijn: lore, stats, abilities, evolutie
+### [v.0.0.1531] - Guaraneye-lijn: lore en voorstellen ronde 2
+- Lore van Guaraneye en Guarangle (Jordi, letterlijk) in `POKEMON.md` → Guaraneye-lijn.
+- Voorstellen ronde 2 op basis van de lore (vervangt ronde 1); wachten op Jordi.
+
+### [v.0.0.1532] - Axolaunch-lijn compleet: learnsets, TM's, egg moves
+- Jordi: "ja, zet ze maar in de ROM".
+- In de ROM en de battle sim: Axolaunch 1 Ember · 1 Fairy Wind · 4 Baby-Doll Eyes · 8 Disarming Voice · 12 Flame Charge · 16 Echoed Voice · 20 Fire Spin · 24 Draining Kiss · 28 Flame Burst · 32 Mystical Fire · 36 Hyper Voice · 40 Lava Plume · 44 Agility · 48 Alluring Voice; Pyrowyrm 0 Overheat + dezelfde moves + 52 Heat Wave · 56 Misty Explosion · 60 Boomburst · 64 Grand Finale.
+- TM's: Calm Mind, Toxic, Hidden Power, Sunny Day, Light Screen, Protect, Dazzling Gleam, Solar Beam, Psychic, Shadow Ball, Double Team, Reflect, Flamethrower, Fire Blast, Nasty Plot, Facade, Secret Power, Rest, Will-O-Wisp, Tailwind, Heat Wave, Substitute, Baton Pass, Weather Ball, Flash; Pyrowyrm ook Hyper Beam, Dragon Pulse, Fly. Egg moves: Wish, Heal Bell, Charm, Sweet Kiss, Spotlight, Amnesia.
+- Lijn helemaal compleet (geen `// VOORLOPIG`).
+
+### [v.0.0.1533] - Gnome-lijn: lore, stats, abilities Gnometrotter, alleen mannelijk
+- Jordi: "Eens met evolutie methode A", "Eens met de A stats. Eens met omgeving meenemen, dan brengt gras pollen. We doen alleen mannelijk". Lore letterlijk in `docs/concept/POKEMON.md` → Gnome-lijn.
+- In de ROM en de battle sim (HP/Atk/Def/SpA/SpD/Spe): Gnomini 50/50/50/30/50/40, Gnomad 75/75/70/40/65/60, Gnometrotter Rock 90/110/125/50/80/50, Ice 90/125/85/50/75/80, Grass 100/95/95/60/95/60; Sand Stream / Snow Warning / Pollen Season met Own Tempo in slot 2; Gnomini → Gnomad lv 20.
+- Gnomad → Gnometrotter (2000 stappen, vorm naar plek) wacht op de gebieden. Voorstellen categorie, Pokédex, learnsets, TM's en egg moves staan klaar.
+
+### [v.0.0.1534] - Sputnot-lijn: lore, stats, abilities, evolutie
 - Jordi: "Cosmodome is niet snel nee, trage special tank goede, abilities goede suggestie. 30 en 55 goed. Beacon, Satellite, Station".
 - In de ROM en de battle sim: Sputnot 40/35/65/70/55/35 (300), Orbiwatch 60/50/90/100/75/45 (420), Cosmodome 85/70/125/135/115/70 (600) (HP/Atk/Def/SpA/SpD/Spe); Levitate / Download; evolutie lv 30 en 55; genderloos, Mineral, maten.
 - Voorstellen Pokédex, learnset, TM's en egg moves in `docs/concept/POKEMON.md` → Sputnot-lijn.

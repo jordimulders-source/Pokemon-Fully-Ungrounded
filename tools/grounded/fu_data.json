@@ -257,6 +257,7 @@
     "catchRate": 90, "expYield": 170, "evYield": {"Defense": 2}, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 15
   },
   "BOOTOO": {
+    "stats": [90, 95, 85, 55, 95, 90],
     "abilities": ["ABILITY_SHADOW_TAG", "ABILITY_ILL_OMEN", "ABILITY_NONE"],
     "category": "Soul Gazer",
     "description": ["Seeing one is said to bring ten years", "of bad luck. After that, you will see", "it everywhere, always standing still", "with its beak wide open."]

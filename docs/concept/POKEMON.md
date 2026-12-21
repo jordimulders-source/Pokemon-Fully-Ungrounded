@@ -281,7 +281,8 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Jordi (21 dec, letterlijk, direct erna):** "Dan krijgt Bootoo ook een niche". Nog te bevestigen: Ill Omen, en naast of in plaats van Shadow Tag.
 - **Gekozen (Jordi, 21 dec, letterlijk):** "Ill Omen naast Shadow Tag". In de ROM: **Shadow Tag / Ill Omen**. Ill Omen (nieuw, `ABILITY_ILL_OMEN`, "Foes lose all added effects."): moves van Bootoo's tegenstanders krijgen geen bijeffecten (alles wat Sheer Force zou schrappen: kans-effecten op Bootoo, zijn partner en de aanvaller zelf, zoals Flame Charge); gegarandeerde effecten (Overheat, Close Combat) blijven. Critical hits vallen er niet onder (Jordi, 21 dec, op de vraag: "Dat wordt teveek denk ik"). Test `test/battle/grounded/fu_ill_omen.c`.
 - **Voorstel stats (Claude, 21 dec; keuze open), HP/Atk/Def/SpA/SpD/Spe:** A **special trapper** 75/50/70/105/95/75 (470): vangt met Shadow Tag en slaat zelf hard toe (door zielen staren); B **stilstaande muur** 105/55/90/75/105/30 (460): staat altijd stil, slijt de tegenstander uit die niet weg kan; C **gemengd** 85/90/80/90/80/55 (480): de grote bek mag ook bijten. Ter vergelijking (repo): Sableye 70/115/105/65/95/30 (480), Spiritomb 50/92/108/92/108/35 (485), Gothitelle 70/55/95/95/110/65 (490, ook Shadow Tag), Dusclops 60/70/130/60/130/25 (475). BST bewust onder 500 vanwege Shadow Tag.
-- **Open:** stats, learnset, TM's, egg moves, technische velden.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "Gemengd en dan naar 510. Speed 55 houden". Verdeling van de extra 30 door Claude: **90/95/85/95/90/55** (HP/Atk/Def/SpA/SpD/Spe, 510). In de ROM.
+- **Open:** learnset, TM's, egg moves, technische velden.
 
 ### Chiselcub-lijn (steenjaguar; Rock → Rock)
 - **Al besloten (13–15 nov, `sprites/steenmozaiek/SPEC.md`):** beide puur Rock, uit Jordi's beeldje uit Mexico; Chiselcub = welp met ingekerfd Chavín-reliëf, bij de evolutie ingelegd tot het mozaïek van Mosaguar.

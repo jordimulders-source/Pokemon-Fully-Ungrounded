@@ -6488,5 +6488,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1443] - Pupoodle-lijn: lore en voorstellen
 - Lore van Pupoodle, Purrpillar en Lanymph (Jordi, letterlijk) in `POKEMON.md` → Pupoodle-lijn. Technische velden in de ROM en de battle sim (catch rate 255/120/45, EXP 39/72/178, Medium Fast, 15 cycli, naar de Caterpie-lijn). Voorstellen voor categorie, Pokédex, abilities, stats, evoluties, egg group en maten wachten op Jordi.
-### [v.0.0.1444] - Picapau-lijn compleet: TM's en egg moves
+
+### [v.0.0.1444] - Bootoo: stats
+- Jordi: "Gemengd en dan naar 510. Speed 55 houden". Bootoo 90/95/85/95/90/55 (HP/Atk/Def/SpA/SpD/Spe, 510). In de ROM.
+### [v.0.0.1445] - Picapau-lijn compleet: TM's en egg moves
 - Jordi: "Rest is goed, egg moves ook". In de ROM en de battle sim: TM's (32, Picaraio ook Hyper Beam; zonder Machine Learning) en egg moves Fury Attack, Charm, Feather Dance, Encore. Picapau-lijn helemaal compleet.

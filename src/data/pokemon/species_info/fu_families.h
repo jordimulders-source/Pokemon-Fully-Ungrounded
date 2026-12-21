@@ -1452,12 +1452,12 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_BOOTOO] = // "Bootoo"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 90,
+        .baseAttack    = 95,
+        .baseDefense   = 85,
+        .baseSpeed     = 55,
+        .baseSpAttack  = 95,
+        .baseSpDefense = 90,
         .types = MON_TYPES(TYPE_GHOST, TYPE_NORMAL),
         .catchRate = 45, // VOORLOPIG
         .expYield = 100, // VOORLOPIG

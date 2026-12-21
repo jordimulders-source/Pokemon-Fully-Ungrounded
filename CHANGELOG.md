@@ -7128,3 +7128,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1567] - Hiking Trail goedgekeurd
 - Jordi: "Hiking Trail is goed" (90 power, bijeffecten per vorm, animatie r3). Gnome-lijn: alleen de evolutie Gnomad → Gnometrotter wacht nog op de gebieden.
+
+### [v.0.0.1568] - Sunova: stats, abilities, evolutie en Pokédex
+- Jordi: "akkoord, BST naar 540 en een cosmic attacking move die profiteert van mega sol".
+- In de ROM en de battle sim: Sunstar, Pokédex-tekst, Mega Sol / Heliotropism, stats 95/75/75/140/105/50 (540), 1,5 m / 12,0 kg, EXP 270, EV Sp. Atk 3; Sunflora evolueert bij een level-up terwijl hij Solar Beam kent.
+- Voorstellen voor de Cosmic-aanval (Solar Storm, Zenith, Daybreak), learnset en TM's in `POKEMON.md` → Sunova (open).

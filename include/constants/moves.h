@@ -1018,6 +1018,7 @@ enum __attribute__((packed)) Move
     MOVE_FULL_STEAM, // FU: Hexpress
     MOVE_GRAND_FINALE, // FU: Pyrowyrm
     MOVE_CALAMITY, // FU: Blasphlamous
+    MOVE_SAUNA_SESSION, // FU: Yetitowel
     MOVES_COUNT_GEN9,
 
     // Add any custom moves here, not further down!

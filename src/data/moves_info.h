@@ -26533,4 +26533,30 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_InfernalParade, // FU: voorlopig geleend
     },
+
+    [MOVE_SAUNA_SESSION] = // FU: signature Yetitowel (Jordi, 21 dec: "Yetitowel fully healed en beide kanten in slaap vallen")
+    {
+        .name = COMPOUND_STRING("Sauna Session"),
+        .description = COMPOUND_STRING(
+            "Fully heals the user, but puts\n"
+            "everyone in battle to sleep."),
+        .effect = EFFECT_SAUNA_SESSION,
+        .power = 0,
+        .type = TYPE_FIRE,
+        .accuracy = 0,
+        .pp = 5,
+        .target = TARGET_ALL_BATTLERS,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .zMove = { .effect = Z_EFFECT_RESET_STATS },
+        .healingMove = TRUE,
+        .ignoresProtect = TRUE, // Protect en Substitute per doelwit in BS_SaunaSessionNextTarget
+        .ignoresSubstitute = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .contestEffect = CONTEST_EFFECT_AVOID_STARTLE,
+        .contestCategory = CONTEST_CATEGORY_CUTE,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Rest, // FU: voorlopig geleend
+    },
 };

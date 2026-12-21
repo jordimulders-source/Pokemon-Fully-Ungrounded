@@ -1309,6 +1309,14 @@ static enum CancelerResult CancelerMoveFailure(struct BattleCalcValues *cv)
             gBattleStruct->battlerState[cv->battlerAtk].stompingTantrumTimer = 2;
         }
         break;
+    case EFFECT_SAUNA_SESSION: // FU: zoals Rest, maar ook bij volle HP
+        if (IsAsleepOrComatose(cv->battlerAtk, cv->abilities[cv->battlerAtk]))
+            battleScript = BattleScript_RestIsAlreadyAsleep;
+        else if (cv->abilities[cv->battlerAtk] == ABILITY_INSOMNIA
+              || cv->abilities[cv->battlerAtk] == ABILITY_VITAL_SPIRIT
+              || cv->abilities[cv->battlerAtk] == ABILITY_PURIFYING_SALT)
+            battleScript = BattleScript_InsomniaProtects;
+        break;
     case EFFECT_REST:
         if (IsAsleepOrComatose(cv->battlerDef, cv->abilities[cv->battlerDef]))
             battleScript = BattleScript_RestIsAlreadyAsleep;

@@ -410,7 +410,12 @@
   "GNOMETROTTER_ROCK": {"catchRate": 45, "expYield": 253, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20, "bodyColor": "BODY_COLOR_PINK"},
   "GNOMETROTTER_ICE": {"catchRate": 45, "expYield": 253, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20, "bodyColor": "BODY_COLOR_PINK"},
   "GNOMETROTTER_GRASS": {"catchRate": 45, "expYield": 253, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20, "bodyColor": "BODY_COLOR_PINK"},
+<<<<<<< HEAD
+  "GLYPTOT": {"catchRate": 45, "expYield": 72, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 30},
+  "GLYPTITAN": {"catchRate": 45, "expYield": 182, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 30}
+=======
   "STELLET": {"catchRate": 45, "expYield": 60, "growthRate": "GROWTH_SLOW", "eggCycles": 40},
   "SUPERNYX": {"catchRate": 45, "expYield": 144, "growthRate": "GROWTH_SLOW", "eggCycles": 40},
   "SINGULORD": {"catchRate": 45, "expYield": 300, "growthRate": "GROWTH_SLOW", "eggCycles": 40}
+>>>>>>> origin/main
 }

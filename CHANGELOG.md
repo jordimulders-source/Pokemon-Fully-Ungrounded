@@ -7190,7 +7190,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Moves akkoord". Learnsets, TM's en egg moves van Missingraph., Errorlog en Malhydra in de ROM en de battle sim (lijst in `POKEMON.md` → Missingraph.-lijn). Malhydra leert Glitch City bij de evolutie, Errorlog Signal Beam.
 - Geen `// VOORLOPIG` meer in de lijn.
 
-### [v.0.0.1580] - Krickestro: ability Maestro en evolutie op lv 38
+### [v.0.0.1580] - Sauna Session heelt nu iedereen die in slaap valt
+- Jordi: "We doen ook dat beide gehealed worden. Zodat je het iets strategischer moet gebruiken".
+- Wie door Sauna Session in slaap valt, heelt ook helemaal; wie wakker blijft (Protect, Substitute, Insomnia, al een andere status) niet. De AI gebruikt hem alleen graag als hij er zelf meer HP mee wint dan de tegenstander. Beschrijving en tests aangepast.
+
+### [v.0.0.1581] - Krickestro: ability Maestro en evolutie op lv 38
 - Jordi: "maestro vind ik leuk, level 38", "als signature move wil ik een echte orkest concert maestro achtige move"; lore in `POKEMON.md`.
 - Nieuwe ability Maestro: geluidsmoves rekenen met Attack in plaats van Sp. Atk (ook met de Attack-stages). Krickestro heeft Technician / Maestro, categorie Maestro. Test `test/battle/grounded/fu_maestro.c`.
 - Kricketune evolueert op lv 38 in Krickestro.

@@ -360,6 +360,7 @@ enum __attribute__((packed)) Ability
     ABILITY_RIGHT_OF_MIGHT = 336, // FU: Blasphlamous, Sp. Atk +1 na een KO (zoals Grim Neigh)
     ABILITY_ROCKET_START = 337, // FU: Capykart, Attack +1 na elke priority-move die hij gebruikt (werknaam)
     ABILITY_CAFFEINE_KICK = 338, // FU: Guaraneye-lijn, slaapt nooit (Insomnia) en Speed +1 bij binnenkomst
+    ABILITY_TYPE_ERROR = 339, // FU: Missingraph.-lijn, elke aanval van en op hem is neutraal
     ABILITIES_COUNT_GEN9,
     ABILITIES_COUNT = ABILITIES_COUNT_GEN9,
 };

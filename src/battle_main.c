@@ -594,6 +594,7 @@ static void CB2_InitBattleInternal(void)
     if (TestRunner_Battle_GetForcedEnvironment())
         gBattleEnvironment = TestRunner_Battle_GetForcedEnvironment() - 1;
 
+    gFieldStatuses &= ~STATUS_FIELD_GLITCH_CITY; // FU: status van het vorige gevecht mag de nieuwe achtergrond niet verstoren
     InitBattleBgsVideo();
     LoadBattleTextboxAndBackground();
     ResetSpriteData();

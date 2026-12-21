@@ -6725,10 +6725,16 @@ static const u16 sErrorlogEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
 static const u16 sMalhydraEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
     MOVE_UNAVAILABLE,
 };
-static const u16 sGuaraneyeEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sGuaraneyeEggMoveLearnset[] = {
+    MOVE_CONFUSE_RAY,
+    MOVE_DESTINY_BOND,
+    MOVE_WORRY_SEED,
+    MOVE_SPITE,
+    MOVE_INGRAIN,
+    MOVE_CURSE,
     MOVE_UNAVAILABLE,
 };
-static const u16 sGuarangleEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sGuarangleEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sSloshieEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)

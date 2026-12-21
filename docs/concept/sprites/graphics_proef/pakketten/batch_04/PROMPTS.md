@@ -146,6 +146,25 @@ Body plan (keep it): a bright green ghost made of steam, cheering with one fist 
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
+BACK OF THE GHOST (it went wrong before): the back of the ghost is smooth steam like the rest of the ghost in my image, not slimy: no slime dripping or running down its back or over the wagon.
+
+AVOID: a slimy or dripping back; slime running over the wagon; the wagon facing toward the viewer or to the left; a different hand than in my image; anything cut off by the left, right or top edge of the image; a small creature with lots of empty space around it; a train, rails or a chimney; open round eyes; a nose; teeth; the raised fist missing.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+### Rug (oud: Jordi 21 dec, opnieuw)
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body.
+
+IT WENT WRONG BEFORE: the perspective was wrong, the wagon was turned the wrong way, the hand was wrong and the back of the ghost was wrong. Keep the perspective of a real Gen 3 back sprite: from behind and slightly above, the creature turned away toward the upper right. The wagon is turned around too: it is seen from the back and points the same way as the creature. The raised hand is the same fist as in my image. The back of the ghost is the back of the same ghost as in my image, seen from behind.
+
+Body plan (keep it): a bright green ghost made of steam, cheering with one fist raised, sitting inside a rusty brown wooden wagon box with dark metal bolts, green glowing cracks over the wagon and green slime spilling out at the bottom; we see the back of the green ghost rising out of the wagon, the back of the wooden wagon box and the slime; the face is turned in profile over its shoulder at the right side so one closed, happy arc-shaped eye and the wide open laughing mouth are visible; no nose.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
 AVOID: the wagon facing toward the viewer or to the left; a different hand than in my image; anything cut off by the left, right or top edge of the image; a small creature with lots of empty space around it; a train, rails or a chimney; open round eyes; a nose; teeth; the raised fist missing.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.

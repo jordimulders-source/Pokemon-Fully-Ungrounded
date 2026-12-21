@@ -6699,8 +6699,15 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "beide soorten krijgen leveitate en pixilate". In de ROM en de battle sim: Axolaunch en Pyrowyrm Levitate / Pixilate.
 - Open: special of fysiek voor Pyrowyrm, evolutielevel en stats Axolaunch.
 
-### [v.0.0.1494] - Axolaunch-lijn: stats Axolaunch, evolutie lv 35
+### [v.0.0.1494] - Ruggen 21 dec (4): Blasphlamous, Alphyena, prompts Orbiwatch/Stellet/Wagogogon
+- Blasphlamous: de verschoven vlam gaf geen verschil (Jordi: "ik zie bij blasphlamous geen verschil ... staart is niet verbonden"); nu het staarteind (krul + vlam) gespiegeld uit de front overgenomen (Jordi: "ja met spiegelen is blasphlamous goed"). `HAND`, status af.
+- Alphyena omgezet met het beeld uit de werkbank (Jordi: "alphyena keur ik alsnog goed"); de neus-prompt is weer weg, KNIP 43 vervalt.
+- Pyrowyrm: Jordi: "pyrowyrm is juist wel goed".
+- Nieuwe prompts in de werkbank: Orbiwatch (Jordi: "klopt het hoofd niet en hij staat altijd verkeerd om, dat kan er beter, accurater beschrijven": liggende cilinder met platte uiteinden in plaats van een bol of ei, en echt omgedraaid, niet gespiegeld), Stellet (Jordi: "te klein": kop 1,7× in plaats van 1,35×), Wagogogon (Jordi: "moeten opnieuw"; rug van de geest niet slijmerig). Hexpress opnieuw met de wielenprompt van v0.0.1490.
+- Vel: `rug_af/gevecht/21dec/vel4.png`.
+
+### [v.0.0.1495] - Axolaunch-lijn: stats Axolaunch, evolutie lv 35
 - Jordi: "axolaunch naar 370 dan ja". In de ROM en de battle sim: Axolaunch 55/50/45/90/55/75 (370), EV Sp. Atk 1; Axolaunch → Pyrowyrm lv 35.
 
-### [v.0.0.1495] - Pyrowyrm special
+### [v.0.0.1496] - Pyrowyrm special
 - Jordi: "pyrowyrm B" (B gespiegeld). In de ROM en de battle sim: Pyrowyrm 75/95/60/110/70/90 (500), EV Sp. Atk 2.

@@ -6404,3 +6404,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1421] - Tillegs-lijn: stats
 - Jordi: "Stats prima, tidy up ook". Tillegs 60/60/55/30/45/25, Harvestilt 105/120/100/40/85/40 (HP/Atk/Def/SpA/SpD/Spe), EV Harvestilt Atk 2. In de ROM en de battle sim. Learnset ronde 2 (met Rock Tomb i.p.v. Leech Life/Rapid Spin) in `POKEMON.md`; extra Bug-moves voorgesteld.
+
+### [v.0.0.1422] - Picapau-lijn: lore en technische velden
+- Lore van Jordi voor Picapau en Picaraio letterlijk in `POKEMON.md` (nieuwe sectie Picapau-lijn), met voorstellen voor categorie, Pokédex, abilities, stats, evolutie en egg group (keuze open).
+- In de ROM en de battle sim (naar Pikachu/Raichu): catch rate 190/75, EXP 112/243, Medium Fast, 10 cycli (`fu_data.json`).

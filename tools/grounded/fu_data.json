@@ -236,5 +236,11 @@
   "BOOTOO": {
     "category": "Soul Gazer",
     "description": ["Seeing one is said to bring ten years", "of bad luck. After that, you will see", "it everywhere, always standing still", "with its beak wide open."]
+  },
+  "PICAPAU": {
+    "catchRate": 190, "expYield": 112, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 10
+  },
+  "PICARAIO": {
+    "catchRate": 75, "expYield": 243, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 10
   }
 }

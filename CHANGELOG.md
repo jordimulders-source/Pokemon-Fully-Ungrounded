@@ -6479,6 +6479,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1440] - Mosaguar: Psychic Fangs
 - Jordi: "Psychic fangs ook". Mosaguar leert Psychic Fangs op lv 47.
+### [v.0.0.1441] - Picapau-lijn: learnsets, stats Picapau, maten, geslacht
+- Jordi: "Learnset goed, Picapau stats prima, maten en geslacht ook". In de ROM en de battle sim: learnsets (Picapau 17 moves, Picaraio 22 met Rain Dance bij de evolutie, Thunder 37, Hurricane 43), Picapau 45/60/40/40/40/90, 0,4 m / 3,0 kg en 1,0 m / 16,0 kg, 50% vrouwelijk. TM's en egg moves voorgesteld in `POKEMON.md`.
 
-### [v.0.0.1441] - Pupoodle-lijn: lore en voorstellen
+
+### [v.0.0.1442] - Pupoodle-lijn: lore en voorstellen
 - Lore van Pupoodle, Purrpillar en Lanymph (Jordi, letterlijk) in `POKEMON.md` → Pupoodle-lijn. Technische velden in de ROM en de battle sim (catch rate 255/120/45, EXP 39/72/178, Medium Fast, 15 cycli, naar de Caterpie-lijn). Voorstellen voor categorie, Pokédex, abilities, stats, evoluties, egg group en maten wachten op Jordi.

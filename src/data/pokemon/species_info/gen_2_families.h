@@ -3233,6 +3233,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         )
         .levelUpLearnset = sSunfloraLevelUpLearnset,
         .teachableLearnset = sSunfloraTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_SUNOVA, CONDITIONS({IF_KNOWS_MOVE, MOVE_SOLAR_BEAM})}), // FU
     },
 #endif //P_FAMILY_SUNKERN
 

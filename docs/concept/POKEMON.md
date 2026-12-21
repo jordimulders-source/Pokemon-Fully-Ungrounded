@@ -790,6 +790,24 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Gekozen (Jordi, 21 dec, letterlijk):** "Maak de animatie" · "categorie A ja, pokedex akkoord, thick fat ook". In de ROM: Snowman / Sauna / Sauna Yeti; Pokédex Sloshie B, Saunowman A, Yetitowel B; hele lijn Storm Drain / Thick Fat.
 - **Open:** level van Sauna Session, learnset, TM's, egg moves; akkoord op animatie r1.
 
+### Alphyena (Mightyena-evolutie, clanleider-hyena; Dark/Fighting)
+- **Al besloten (9–22 nov, `sprites/mightyena_evo/SPEC.md`), Jordi letterlijk:** "nog meer de hyena kant op" · "ja het moet een duidelijke mightyena evolutie zijn, qua grootte en machtigheid, ik wil echt die typische hyena kop, misschien nog wel een beetje een pose met 1 poot alsof die geniepig aan het lachen is." · "Dark/Fighting is wel een leuke buff en goede counterpart voor Obstagoon ook." · over het voorstel "leider van de clan": "goed idee, dan wordt het een female only evolutie". Alleen vrouwelijke Mightyena evolueren.
+- **Technische velden (Claude, 21 dec, naar Obstagoon en de Poochyena-lijn):** catch rate 45, EXP 260, Medium Fast, 15 cycli, 100% vrouwelijk (besloten). In de ROM.
+- **Dark/Fighting verdedigend (uit `types_info.h`):** zwak voor Fairy (4×), Fighting en Flying; immuun voor Psychic; resisteert Dark (¼), Ghost en Rock.
+- **Vergelijking (repo, HP/Atk/Def/SpA/SpD/Spe):** Mightyena 85/110/70/60/75/85 (485), evolueert uit Poochyena op lv 21, Strong Jaw / Moxie (hidden Intimidate); Obstagoon 100/95/101/60/81/95 (532), lv 35 's nachts.
+- **Voorstellen (Claude, 21 dec; keuze open):**
+  - Categorie A "Clan Leader", B "Cackling".
+  - Pokédex A "She leads the clan, and no Mightyena / dares to defy her. Her sly laughter is / often the last thing her prey hears.", B "Only females reach this form. She rules / her clan with a sly grin and jaws that / crush bones with ease."
+  - Stats A 95/130/85/60/85/75 (530, stevige beuker), B 90/125/75/60/75/105 (530, snelle sweeper).
+  - Abilities A Strong Jaw / Moxie (zelfde slots als Mightyena), B Strong Jaw / Intimidate, C nieuwe ability "Last Laugh" / Strong Jaw (na een KO lacht ze: de volgende tegenstander die binnenkomt krijgt Defense −1).
+  - Evolutie (alleen vrouwelijk) A lv 38 met nog een Mightyena in het team (de clan), B lv 38 zonder voorwaarde.
+  - Egg group Field; 1,5 m / 82,0 kg (Mightyena 1,0 m / 37,0 kg, Obstagoon 1,6 m / 46,0 kg).
+  - Signature-idee (vraag): "Bone Crusher", Fighting, fysiek, 85, 100%, 10 PP, 20% Defense −1, bijtmove (telt mee voor Strong Jaw). In de repo bestaat nog geen Fighting-bijtmove.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "Nee alleen vrouwelijke Mightyena evolven naar Alphyena op lvl 42. Bone Crusher goed en een stat upgrade over mightyena, maar zelfde build. Intimidate en Moxie". In de ROM: evolutie lv 42 (alleen vrouwelijk, geen teamvoorwaarde); Intimidate / Moxie; stats **95/120/75/65/80/95** (530, HP/Atk/Def/SpA/SpD/Spe; Mightyena +10/+10/+5/+5/+5/+10, verdeling Claude), EV Attack 3 (Claude); Bone Crusher met eigen animatie r1 (`docs/concept/moves/bone_crusher/r1/`, nog te keuren).
+- **Nog open:** categorie, Pokédex, egg group Field en maten (voorstellen hierboven), animatie r1, en:
+- **Voorstel learnset (Claude, 21 dec; open):** 0 Bone Crusher · 1 Bone Crusher, Pack Howl, Ice Fang, Fire Fang, Thunder Fang, Crunch, Tackle, Thief, Howl · tot lv 41 zoals Mightyena: 4 Sand Attack · 7 Bite · 12 Echoed Voice · 15 Sucker Punch · 18 Hone Claws · 21 Yawn · 24 Poison Fang · 28 Confuse Ray · 32 Jaw Lock · 35 Parting Shot · 38 Snarl · 41 Taunt · daarna 46 Play Rough · 50 Psychic Fangs · 54 Beat Up (de clan) · 58 Close Combat.
+- **Voorstel TM's (Claude, 21 dec; open):** alles van Mightyena (Toxic, Hidden Power, Sunny Day, Taunt, Hyper Beam, Protect, Rain Dance, Return, Dig, Shadow Ball, Double Team, Nasty Plot, Facade, Secret Power, Rest, Dark Pulse, Play Rough, Snarl, Substitute, Strength, Rock Smash) plus Close Combat, Bulk Up, Knock Off, Jump Scare. Egg moves lopen via Poochyena.
+
 ### Grainglass-lijn (zandloper → zand-djinn; Ground/Psychic → Ground/Psychic → Ground/Psychic)
 - **Al besloten (26–27 nov, `IDEEEN.md`, `sprites/zandloper/fase1–3/SPEC.md`):** opbouw (Jordi, 26 nov, letterlijk): "fase 1 is een zandloper met ogen, fase 2 is de zandloper net gebroken en komt er een brein met ogen uit van zand en fase 3 is de djinn volledig ontsnapt en heeft die een stelsel van glazen wetenschap apparatuur, alleen niet te klein, onderlijf staart van zand en dan nog verbonden aan de zandloper alsof dat de bron is". Bij Grainglass: "we moeten er alvast naar hinten dat er een soort djinn in opgesloten zit"; bij Brainglass: "Hij gebruikt de uitroepteken en vraagtekens als handen", en over de tweede modelronde: "zandloper is niet kapot"; bij Mainglass: "hij is helemaal van zand".
 - **Technische velden (Claude, 21 dec, naar Solosis/Duosion/Reuniclus, ook een Psychic-lijn in 3 fases):** catch rate 200/100/50, EXP 58/130/245, Medium Slow, 20 cycli. In de ROM.
@@ -832,16 +850,16 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 
 ### Sunova (kosmische zonnebloem, evolutie van Sunflora; Grass → Grass → Grass/Cosmic)
 - **Al besloten (22 nov, `sprites/sunflora_evo/SPEC.md`):** waarom (Jordi): "sunflora heeft een evolutie nodig omdat het een van de allerzwakste pokemon is"; concept (Jordi, letterlijk): "het idee is dus dat Sunflora zo hard is gegaan op de fotosynthese dat die kosmische krachten heeft gekregen"; "hij is heel blij"; hij zweeft ("laten we hem maar zweven, dat is leuk").
-- **Technische velden (Claude, 21 dec):** groeisnelheid Medium Slow, egg group Grass, 50% en 20 cycli zoals Sunkern/Sunflora; catch rate 45, EXP 255. In de ROM.
-- **Voorstellen ronde 1 (Claude, 21 dec, keuze open):** Sunflora is in de repo 75/75/55/105/85/30 (425) met Heliotropism / Pollen Season.
-  - Categorie: A "Sunstar", B "Star Flower".
-  - Pokédex: A "It took photosynthesis so far that it gained cosmic powers. It floats around, beaming with joy.", B "Part plant, part star. It soaked up so much sunlight that it now shines by itself, always smiling."
-  - Abilities: A Mega Sol / Heliotropism (Mega Sol bestaat al in de code: zijn eigen moves werken alsof de zon schijnt), B Mega Sol / Levitate (zweeft), C Heliotropism / Levitate.
-  - Stats (HP/Atk/Def/SpA/SpD/Spe): A 90/75/75/135/100/50 (525, trage special kanon), B 80/60/70/130/90/95 (525, snel), C 110/70/95/110/110/30 (525, trage bulky special).
-  - Evolutie: A levelen terwijl hij Solar Beam kent (Sunflora leert hem op lv 31), B lv 40 overdag, C nog een Sun Stone.
-  - Maten: 1,5 m / 12,0 kg.
-  - Signature move: A **Starbloom** (Grass, special, 90/100, telt ook als Cosmic, zoals Flying Press), B **Photosynthesis** (Grass, status, Sp. Atk +1 en geneest 25%, in de zon 50%), C geen.
-- **Open:** alle keuzes hierboven, learnset, TM's, egg moves.
+- **Technische velden (Claude, 21 dec):** Medium Slow, egg group Grass, 50% en 20 cycli zoals Sunkern/Sunflora; catch rate 45, EXP 270, EV Sp. Atk 3. In de ROM.
+- **Keuzes (Jordi, 21 dec, op ronde 1 met advies overal A, letterlijk):** "akkoord, BST naar 540 en een cosmic attacking move die profiteert van mega sol".
+- **In de ROM (21 dec):** categorie Sunstar; Pokédex "It took photosynthesis so far that it gained cosmic powers. It floats around, beaming with joy."; Mega Sol / Heliotropism; stats 95/75/75/140/105/50 (HP/Atk/Def/SpA/SpD/Spe, 540; de 15 extra punten door Claude verdeeld: HP, Sp. Atk en Sp. Def elk +5); 1,5 m / 12,0 kg; Sunflora → Sunova bij een level-up terwijl hij Solar Beam kent (lv 31, of eerder met de TM).
+- **Signature move:** Starbloom (Grass, special, 90/100, telt ook als Cosmic) is akkoord, nog niet gebouwd. Open: komt de Cosmic-aanval ernaast of in plaats van Starbloom?
+- **Cosmic-aanval die profiteert van Mega Sol, voorstellen (Claude, 21 dec, keuze open):**
+  - A **Solar Storm** (Cosmic, special, 110/70, 10% brandwond; in de zon mist hij nooit).
+  - B **Zenith** (Cosmic, special, 80/100; in de zon 120 kracht).
+  - C **Daybreak** (Cosmic, special, 90/100; in de zon geneest de gebruiker de helft van de schade).
+- **Voorstel learnset (Claude, 21 dec, keuze open; Sunflora's moves op hetzelfde level, nieuw vet):** lv 0 **Cosmic-aanval**; lv 1 **Cosmic-aanval, Morning Sun, Cosmic Power, Stardust, Happy Hour**, Pound, Tackle, Growth; 4 Ingrain; 7 Absorb; 10 Mega Drain; 13 Leech Seed; 16 Razor Leaf; 19 Worry Seed; 22 Giga Drain; 25 Bullet Seed; 28 Petal Dance; 30 Pollen Haze; 31 Solar Beam; 34 Double-Edge; **36 Solar Flare**; 39 Sunny Day; **41 Weather Ball** (met Mega Sol altijd Fire); 43 Leaf Storm; **47 Synthesis**; 50 Petal Blizzard; **56 Gamma Burst**. Starbloom: lv 45 als hij naast de Cosmic-aanval komt.
+- **Voorstel TM's (Claude, 21 dec, keuze open):** alles wat Sunflora leert, plus Laser Beam, Trick Room en Flamethrower. Egg moves: geen eigen lijst (die zit bij Sunkern).
 
 ### Dundragoon (evolutie van Dunsparce; Normal/Ground → Dragon/Normal)
 - **Al besloten (8–21 nov, `sprites/dundragoon/SPEC.md`; Jordi, letterlijk):** "een evolutie die ik als kind altijd imagineerde, een lome grappige dragon evolutie van Dunsparce, jaaaren voordat Dudunsparce bestond. Het was meer een Drampa achtige draak". Type Dragon/Normal; komt in plaats van Dudunsparce (uit de ROM). Cry (19 dec): "een remix van dunsparce, maar dan trager, luier, groter, sterker".
@@ -871,6 +889,19 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Maten 1,7 m / 45,0 kg (Kricketune 1,0 m / 25,5 kg).
   - Signature move: A **Crescendo** (Fairy, fysiek, geluid, 40, elke beurt op rij sterker; profiteert in het begin van Technician), B **Downbeat** (Fairy, fysiek, 60, 100%, slag met de vinger, profiteert van Technician), C geen. De repo heeft nog geen fysieke Fairy-move van 60 of lager.
 - **Open:** lore, Pokédex, alle keuzes hierboven, learnset, TM's, egg moves.
+
+### Lunacrim (evolutie van Lunatone, bloedmaan; Rock/Cosmic)
+- **Al besloten:** Rock/Cosmic (Jordi, 21 nov); "hij is nu de brokkelende blood moon. Hij behoudt alleen oog en neus" (Jordi, 22 nov, `sprites/lunatone_evo/SPEC.md`); signature Crimson Moon (Cosmic, special, 90/100, 10 PP, heelt de helft van de schade, ×1,5 's nachts; Jordi, 20 dec, `COSMIC.md`), in de code met animatie. Tegenhanger: Solclipse (Solrock).
+- **Technische velden (Claude, 21 dec):** catch rate 45, Fast en 25 cycli zoals Lunatone; EXP 260 zoals Farigiraf (ook een late evolutie van een losse soort). In de ROM.
+- **Lunatone in de repo:** 90/55/115/105/95/30 (HP/Atk/Def/SpA/SpD/Spe, 490), alleen Levitate, genderloos, Mineral, 1,0 m / 168 kg, geen evolutie.
+- **Rock/Cosmic verdedigend (uit `types_info.h`):** zwak voor Fighting, Ground, Rock, Grass en Psychic; immuun voor Fairy; resisteert Fire (¼), Normal en Flying. Met Levitate valt Ground weg.
+- **Voorstellen ronde 1 (Claude, 21 dec; keuze open):**
+  - Categorie A "Blood Moon", B "Eclipse".
+  - Abilities A Levitate / Berserk (Sp. Atk +1 onder de halve HP, daarna heelt Crimson Moon hem terug), B Levitate / Bad Dreams (Lunatone leert Hypnosis), C nieuwe ability (werknaam Blood Tide: zweeft zoals Levitate, en helende aanvallen geven alle schade terug in plaats van de helft).
+  - Stats (HP/Atk/Def/SpA/SpD/Spe, alle 530) A 100/55/125/130/95/25 (trage beuker), B 110/55/120/115/110/20 (muur die zichzelf heelt), C 90/55/95/130/90/70 (afgebrokkeld: minder Defense, meer Speed).
+  - Evolutie A lv 40 met Solrock in het team (Solclipse dan andersom), B lv 40 's nachts, C Moon Stone. Crimson Moon bij de evolutie.
+  - Genderloos en Mineral zoals Lunatone; 1,5 m / 240,0 kg.
+- **Open:** lore van Jordi, daarna Pokédex; keuzes hierboven; learnset, TM's.
 
 ### Skinguin (Delibird-evolutie, koningspinguïn op ski's; Ice/Flying → Ice/Water)
 - **Al besloten (19 nov, `IDEEEN.md` → Delibird-evolutie, `sprites/skinguin/SPEC.md`; Jordi, letterlijk):** "een pinguin met voeten als ski's"; "alsof die echt razendsnel van een piste afvliegt"; "de zak verdwijnt"; "hij wordt trouwens ice/water". De muts is "geen accessoire, maar echt zijn hoofdvorm".

@@ -7150,7 +7150,27 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Groeisnelheid, egg group, geslacht en broedtijd gelijk aan Kricketot/Kricketune; catch rate 45, EXP 225, lichaamskleur rood. In de ROM en de battle sim.
 - Voorstellen voor categorie, abilities, stats, evolutie, maten en signature move in `POKEMON.md` → Krickestro (open).
 
-### [v.0.0.1572] - Skinguin: technische velden, stats, ability en evolutie
+### [v.0.0.1572] - Lunacrim: technische velden en voorstellen ronde 1
+- Technische velden in de ROM en de battle sim: catch rate 45, EXP 260, Fast, 25 cycli.
+- Voorstellen voor categorie, abilities, stats, evolutie en maten in `POKEMON.md` → Lunacrim (open).
+
+### [v.0.0.1573] - Sunova: stats, abilities, evolutie en Pokédex
+- Jordi: "akkoord, BST naar 540 en een cosmic attacking move die profiteert van mega sol".
+- In de ROM en de battle sim: Sunstar, Pokédex-tekst, Mega Sol / Heliotropism, stats 95/75/75/140/105/50 (540), 1,5 m / 12,0 kg, EXP 270, EV Sp. Atk 3; Sunflora evolueert bij een level-up terwijl hij Solar Beam kent.
+- Voorstellen voor de Cosmic-aanval (Solar Storm, Zenith, Daybreak), learnset en TM's in `POKEMON.md` → Sunova (open).
+
+### [v.0.0.1574] - Alphyena: technische velden en voorstellen
+- Jordi: "alphyena". Technische velden in de ROM en de battle sim: catch rate 45, EXP 260, Medium Fast, 15 cycli, 100% vrouwelijk (besloten op 22 nov).
+- Voorstellen (categorie, Pokédex, stats, abilities, evolutie, maten, signature-idee) in `POKEMON.md` → Alphyena (open).
+
+### [v.0.0.1575] - Alphyena: evolutie, stats, abilities en Bone Crusher met eigen animatie
+- Jordi: "Nee alleen vrouwelijke Mightyena evolven naar Alphyena op lvl 42. Bone Crusher goed en een stat upgrade over mightyena, maar zelfde build. Intimidate en Moxie".
+- Vrouwelijke Mightyena evolueert op lv 42; stats 95/120/75/65/80/95 (530, HP/Atk/Def/SpA/SpD/Spe); Intimidate / Moxie.
+- Nieuwe move Bone Crusher (Fighting, fysiek, 85, 100%, 10 PP, bijtmove, 20% Defense −1) in de game en de battle sim; test in `test/battle/grounded/fu_bone_crusher.c`.
+- Eigen animatie r1: een bot voor het doelwit barst bij de eerste beet en breekt bij de tweede doormidden. GIF's van beide kanten in `docs/concept/moves/bone_crusher/r1/`.
+- Voorstel learnset en TM's in `POKEMON.md` → Alphyena (open).
+
+### [v.0.0.1576] - Skinguin: technische velden, stats, ability en evolutie
 - Jordi: "categorie ski, slush rush als enige, snelheid eerst, level 35, maar pas met een water move (bijv aqua jet)".
 - In de ROM en de battle sim: categorie Ski, alleen Slush Rush, stats 70/115/70/55/65/125 (HP/Atk/Def/SpA/SpD/Spe, 500), EV Speed 2; groeisnelheid Fast, egg groups Water 1/Field, 50% vrouwelijk, 20 cycli, catch rate 45, EXP 175.
 - Delibird evolueert vanaf lv 35 als hij een Water-move kent; daarvoor leert hij nu Aqua Jet op lv 20.

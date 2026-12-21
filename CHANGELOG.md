@@ -6849,6 +6849,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Glyptot en Glyptitan: catch rate 45, EXP 72/182, Medium Fast, 30 cycli (naar Tyrunt/Tyrantrum) in de ROM.
 - Voorstellen voor eigen ability, stats, evolutie, categorie, egg group, geslacht en maten staan in `docs/concept/POKEMON.md` → Glyptot-lijn; wachten op Jordi.
 
+### [v.0.0.1517] - fu_data.json: dubbele soorten na merge hersteld
+- Bij het samenvoegen met main stonden Impyre, Blasphlamous, Sipmate, Rowmate, Flytron en Buzzquito dubbel in `fu_data.json` (de oudste regel won, waardoor de learnsets van de Flytron-lijn uit de ROM vielen). Per soort samengevoegd tot één regel; geen waarden verloren. Les in `docs/lessen/AGENTS.md`.
+
 ### [v.0.0.1519] - Hornlet-lijn: technische velden en voorstellen
 - Technische velden Hornlet, Impalar en Kudoro (naar de Tinkatink-lijn): catch rate 190/90/45, EXP 59/133/253, Medium Slow, 20 cycli. In de ROM en de battle sim.
 - Voorstellen categorie, abilities, stats, evolutie, egg group, maten en signature-idee in `POKEMON.md` → Hornlet-lijn (open; lore volgt van Jordi).

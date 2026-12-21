@@ -454,7 +454,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Voorstel learnset ronde 2 (Claude, 21 dec; open):** Pitaling blijft zoals ronde 1.
   - Pitaleap: 0 Grassy Glide · de moves van Pitaling t/m lv 32 · 33 Bite · 35 Agility · 36 Double Hit · 38 Dragon Claw · 40 Trop Kick · 41 Leaf Blade · 43 Scale Shot · 44 Sucker Punch · 46 Crunch · 47 Power Whip · 50 Dragon Dance.
   - Pitarex: 0 Dragon Tail · alles van Pitaleap op dezelfde levels · 48 Wide Guard (beschermer) · 50 Zen Headbutt · 52 Strength Sap (sap) · 53 Iron Tail · 55 Slam (staart) · 56 Dragon Hammer · 58 Wood Hammer · 59 Outrage · 62 Head Smash · 65 Spiky Shield.
-- **Open:** learnset, TM's, egg moves.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "Ja, zet learnset, TM's en egg moves erin". In de ROM: learnset ronde 2 (Pitaling zoals ronde 1), TM's en egg moves zoals voorgesteld (alle drie dezelfde egg moves, zoals Mosaguar). **Lijn helemaal compleet** (geen `// VOORLOPIG`).
 
 ### Axolaunch-lijn (vuurwerk; Fire/Fairy → Fire/Fairy)
 - **Al besloten (16–27 nov, `IDEEEN.md` → Vuurwerk, `sprites/vuurwerk_fase1/SPEC.md`, `sprites/vuurwerk_fase3/SPEC.md`):** 2 fases (Jordi, 27 nov: "fase 2 is geschrapt en fase 3 is fase 2 geworden"); Axolaunch (vuuraxolotl die uit de rechtopstaande vuurpijl komt) → Pyrowyrm (vuurwerkslang uit de staartpijl). Pitch #83: "een pijl die ontploft in kleuren; Explosion-achtige moves zonder dat hij flauwvalt, maar wel met een afkoeltijd." Jordi (16 nov): "Is een pokemon die boze geesten verjaagt".

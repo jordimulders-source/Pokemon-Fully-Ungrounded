@@ -7119,3 +7119,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1565] - Shuppetto: technische velden en voorstellen
 - Technische velden naar Banette in de ROM en de battle sim: catch rate 45, EXP 248, EV Attack 3, Fast, 25 cycli, vriendschap 35, Amorphous, 50% vrouwelijk.
 - Voorstellen ronde 1 (categorie, Pokédex, stats, abilities, evolutie, signature move, maten) in `POKEMON.md` → Shuppetto; wachten op Jordi.
+
+### [v.0.0.1566] - Pitaling-lijn helemaal compleet: learnsets, TM's, egg moves
+- Jordi: "Ja, zet learnset, TM's en egg moves erin".
+- Pitaling: 1 Tackle · 1 Leafage · 4 Sweet Scent · 8 Fake Tears · 12 Razor Leaf · 16 Leech Seed · 20 Grassy Terrain · 24 Breaking Swipe · 28 Syrup Bomb · 32 Seed Bomb · 36 Teeter Dance · 40 Grav Apple · 44 Power Whip.
+- Pitaleap: 0 Grassy Glide · Pitaling t/m 32 · 33 Bite · 35 Agility · 36 Double Hit · 38 Dragon Claw · 40 Trop Kick · 41 Leaf Blade · 43 Scale Shot · 44 Sucker Punch · 46 Crunch · 47 Power Whip · 50 Dragon Dance.
+- Pitarex: 0 Dragon Tail · alles van Pitaleap · 48 Wide Guard · 50 Zen Headbutt · 52 Strength Sap · 53 Iron Tail · 55 Slam · 56 Dragon Hammer · 58 Wood Hammer · 59 Outrage · 62 Head Smash · 65 Spiky Shield.
+- TM's: Toxic, Bullet Seed, Hidden Power, Sunny Day, Protect, Giga Drain, Solar Beam, Return, Dig, Brick Break, Double Team, Facade, Secret Power, Rest, Substitute, Energy Ball, Swords Dance, Dragon Claw, Dragon Pulse, Wood Hammer, Knock Off, Rock Tomb, Taunt, Fake Out, Cut, Strength, Rock Smash; vanaf Pitaleap U-turn, Dragon Dance, Dragon Rush, Iron Head; Pitarex ook Hyper Beam, Earthquake, Stone Edge, High Horsepower, Heavy Slam.
+- Egg moves (alle drie): Covet, Ingrain, Synthesis, Spiky Shield, Needle Arm, Strength Sap.
+- Lijn helemaal compleet (geen `// VOORLOPIG`). Game en battle sim bouwen.

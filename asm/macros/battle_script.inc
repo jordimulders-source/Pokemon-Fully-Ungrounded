@@ -1383,6 +1383,12 @@
 	.4byte \jumpInstr
 	.endm
 
+	.macro saunasessionnexttarget unaffectedInstr:req, doneInstr:req
+	callnative BS_SaunaSessionNextTarget
+	.4byte \unaffectedInstr
+	.4byte \doneInstr
+	.endm
+
 	.macro checkteatimetargets failInstr:req
 	callnative BS_CheckTeaTimeTargets
 	.4byte \failInstr

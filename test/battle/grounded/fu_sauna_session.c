@@ -1,0 +1,88 @@
+#include "global.h"
+#include "test/battle.h"
+
+// Fully Ungrounded: Sauna Session, signature van Yetitowel (Jordi, 21 dec).
+
+SINGLE_BATTLE_TEST("Sauna Session: heelt de gebruiker helemaal en laat beide kanten slapen")
+{
+    GIVEN {
+        ASSUME(GetMoveEffect(MOVE_SAUNA_SESSION) == EFFECT_SAUNA_SESSION);
+        PLAYER(SPECIES_WOBBUFFET) { HP(1); MaxHP(400); Status1(STATUS1_POISON); Moves(MOVE_SAUNA_SESSION); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_SAUNA_SESSION); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_SAUNA_SESSION, player);
+        HP_BAR(player, hp: 400);
+        ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
+        STATUS_ICON(opponent, sleep: TRUE);
+    } THEN {
+        EXPECT_EQ(player->hp, 400);
+        EXPECT(player->status1 & STATUS1_SLEEP);
+        EXPECT(!(player->status1 & STATUS1_POISON));
+        EXPECT(opponent->status1 & STATUS1_SLEEP);
+    }
+}
+
+SINGLE_BATTLE_TEST("Sauna Session: werkt ook bij volle HP")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_SAUNA_SESSION); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_SAUNA_SESSION); }
+    } THEN {
+        EXPECT(player->status1 & STATUS1_SLEEP);
+        EXPECT(opponent->status1 & STATUS1_SLEEP);
+    }
+}
+
+SINGLE_BATTLE_TEST("Sauna Session: Protect en Insomnia houden de tegenstander wakker, de gebruiker heelt wel")
+{
+    enum Ability ability;
+    PARAMETRIZE { ability = ABILITY_INSOMNIA; }
+    PARAMETRIZE { ability = ABILITY_KEEN_EYE; }
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { HP(1); MaxHP(400); Moves(MOVE_SAUNA_SESSION); }
+        OPPONENT(SPECIES_HOOTHOOT) { Ability(ability); }
+    } WHEN {
+        TURN { MOVE(opponent, ability == ABILITY_INSOMNIA ? MOVE_CELEBRATE : MOVE_PROTECT); MOVE(player, MOVE_SAUNA_SESSION); }
+    } THEN {
+        EXPECT_EQ(player->hp, 400);
+        EXPECT(player->status1 & STATUS1_SLEEP);
+        EXPECT_EQ(opponent->status1, STATUS1_NONE);
+    }
+}
+
+SINGLE_BATTLE_TEST("Sauna Session: faalt als de gebruiker niet kan slapen")
+{
+    GIVEN {
+        PLAYER(SPECIES_HOOTHOOT) { Ability(ABILITY_INSOMNIA); HP(1); Moves(MOVE_SAUNA_SESSION); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_SAUNA_SESSION); }
+    } SCENE {
+        NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SAUNA_SESSION, player);
+    } THEN {
+        EXPECT_EQ(player->hp, 1);
+        EXPECT_EQ(opponent->status1, STATUS1_NONE);
+    }
+}
+
+DOUBLE_BATTLE_TEST("Sauna Session: in een dubbelgevecht slaapt iedereen")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { HP(1); MaxHP(400); Moves(MOVE_SAUNA_SESSION); }
+        PLAYER(SPECIES_WYNAUT);
+        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WYNAUT);
+    } WHEN {
+        TURN { MOVE(playerLeft, MOVE_SAUNA_SESSION); }
+    } THEN {
+        EXPECT_EQ(playerLeft->hp, 400);
+        EXPECT(playerLeft->status1 & STATUS1_SLEEP);
+        EXPECT(playerRight->status1 & STATUS1_SLEEP);
+        EXPECT(opponentLeft->status1 & STATUS1_SLEEP);
+        EXPECT(opponentRight->status1 & STATUS1_SLEEP);
+    }
+}

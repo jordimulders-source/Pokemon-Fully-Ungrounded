@@ -3499,7 +3499,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_ROCKET_START, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Capykart"),
         .cryId = CRY_CAPYKART,
@@ -3602,35 +3602,35 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_HORNLET] = // "Hornlet"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 50,
+        .baseAttack    = 60,
+        .baseDefense   = 45,
+        .baseSpeed     = 70,
+        .baseSpAttack  = 35,
+        .baseSpDefense = 45,
         .types = MON_TYPES(TYPE_NORMAL),
         .catchRate = 190,
         .expYield = 59,
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .evYield_Speed = 1,
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_RECKLESS, ABILITY_RATTLED, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Hornlet"),
         .cryId = CRY_HORNLET,
         .natDexNum = NATIONAL_DEX_HORNLET,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .categoryName = _("Spearhorn"),
+        .height = 4,
+        .weight = 50,
         .description = COMPOUND_STRING(
             "It leaps and hurls itself forward like a\n"
             "thrown spear. Its wooden horns break\n"
             "easily and take years to grow back."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonScale = 491,
+        .pokemonOffset = 15,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Hornlet,
@@ -3654,6 +3654,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(Hornlet)
+        .evolutions = EVOLUTION({EVO_LEVEL, 18, SPECIES_IMPALAR}),
         .levelUpLearnset = sHornletLevelUpLearnset,
         .teachableLearnset = sHornletTeachableLearnset,
         .eggMoveLearnset = sHornletEggMoveLearnset,
@@ -3661,35 +3662,35 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_IMPALAR] = // "Impalar"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 70,
+        .baseAttack    = 85,
+        .baseDefense   = 80,
+        .baseSpeed     = 75,
+        .baseSpAttack  = 45,
+        .baseSpDefense = 65,
         .types = MON_TYPES(TYPE_NORMAL, TYPE_STEEL),
         .catchRate = 90,
         .expYield = 133,
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .evYield_Attack = 2,
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_SHARPNESS, ABILITY_MOXIE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Impalar"),
         .cryId = CRY_IMPALAR,
         .natDexNum = NATIONAL_DEX_IMPALAR,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .categoryName = _("Swordhorn"),
+        .height = 12,
+        .weight = 600,
         .description = COMPOUND_STRING(
             "They fight each other constantly. The\n"
             "one that wins the most battles becomes\n"
             "the alpha of the herd."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonScale = 282,
+        .pokemonOffset = 4,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Impalar,
@@ -3713,6 +3714,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(Impalar)
+        .evolutions = EVOLUTION({EVO_LEVEL, 36, SPECIES_KUDORO}),
         .levelUpLearnset = sImpalarLevelUpLearnset,
         .teachableLearnset = sImpalarTeachableLearnset,
         .eggMoveLearnset = sImpalarEggMoveLearnset,
@@ -3720,37 +3722,37 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_KUDORO] = // "Kudoro"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 95,
+        .baseAttack    = 115,
+        .baseDefense   = 110,
+        .baseSpeed     = 75,
+        .baseSpAttack  = 50,
+        .baseSpDefense = 85,
         .types = MON_TYPES(TYPE_NORMAL, TYPE_STEEL),
         .catchRate = 45,
         .expYield = 253,
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .evYield_Attack = 3,
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_SHARPNESS, ABILITY_INTIMIDATE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Kudoro"),
         .cryId = CRY_KUDORO,
         .natDexNum = NATIONAL_DEX_KUDORO,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .categoryName = _("Regal Horn"),
+        .height = 22,
+        .weight = 2800,
         .description = COMPOUND_STRING(
             "A noble Pokémon that spars only as a\n"
             "gentleman would. The males serve as\n"
             "bodyguards to the females."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .trainerScale = 387,
+        .trainerOffset = 8,
         .frontPic = gMonFrontPic_Kudoro,
         .frontPicSize = MON_COORDS_SIZE(56, 64),
         .frontPicYOffset = 0,
@@ -4074,34 +4076,34 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_SLOSHIE] = // "Sloshie"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 60,
+        .baseAttack    = 45,
+        .baseDefense   = 50,
+        .baseSpeed     = 30,
+        .baseSpAttack  = 50,
+        .baseSpDefense = 55,
         .types = MON_TYPES(TYPE_ICE),
         .catchRate = 255,
         .expYield = 58,
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .evYield_HP = 1,
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL, EGG_GROUP_HUMAN_LIKE),
+        .abilities = { ABILITY_STORM_DRAIN, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_WHITE,
         .speciesName = _("Sloshie"),
         .cryId = CRY_SLOSHIE,
         .natDexNum = NATIONAL_DEX_SLOSHIE,
         .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 6,
+        .weight = 150,
         .description = COMPOUND_STRING(// VOORLOPIG
             "Data on this Pokémon is still being\n"
             "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonScale = 422,
+        .pokemonOffset = 12,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Sloshie,
@@ -4125,6 +4127,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_S)
         FOOTPRINT(Sloshie)
+        .evolutions = EVOLUTION({EVO_LEVEL, 20, SPECIES_SAUNOWMAN}),
         .levelUpLearnset = sSloshieLevelUpLearnset,
         .teachableLearnset = sSloshieTeachableLearnset,
         .eggMoveLearnset = sSloshieEggMoveLearnset,
@@ -4132,34 +4135,34 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_SAUNOWMAN] = // "Saunowman"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 80,
+        .baseAttack    = 75,
+        .baseDefense   = 70,
+        .baseSpeed     = 45,
+        .baseSpAttack  = 65,
+        .baseSpDefense = 70,
         .types = MON_TYPES(TYPE_ICE, TYPE_FIRE),
         .catchRate = 120,
         .expYield = 144,
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .evYield_HP = 2,
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL, EGG_GROUP_HUMAN_LIKE),
+        .abilities = { ABILITY_STORM_DRAIN, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_WHITE,
         .speciesName = _("Saunowman"),
         .cryId = CRY_SAUNOWMAN,
         .natDexNum = NATIONAL_DEX_SAUNOWMAN,
         .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 12,
+        .weight = 600,
         .description = COMPOUND_STRING(// VOORLOPIG
             "Data on this Pokémon is still being\n"
             "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonScale = 282,
+        .pokemonOffset = 4,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Saunowman,
@@ -4183,6 +4186,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(Saunowman)
+        .evolutions = EVOLUTION({EVO_LEVEL, 38, SPECIES_YETITOWEL}),
         .levelUpLearnset = sSaunowmanLevelUpLearnset,
         .teachableLearnset = sSaunowmanTeachableLearnset,
         .eggMoveLearnset = sSaunowmanEggMoveLearnset,
@@ -4190,36 +4194,36 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_YETITOWEL] = // "Yetitowel"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 110,
+        .baseAttack    = 125,
+        .baseDefense   = 95,
+        .baseSpeed     = 50,
+        .baseSpAttack  = 65,
+        .baseSpDefense = 85,
         .types = MON_TYPES(TYPE_ICE, TYPE_FIRE),
         .catchRate = 45,
         .expYield = 265,
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .evYield_Attack = 3,
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL, EGG_GROUP_HUMAN_LIKE),
+        .abilities = { ABILITY_STORM_DRAIN, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_WHITE,
         .speciesName = _("Yetitowel"),
         .cryId = CRY_YETITOWEL,
         .natDexNum = NATIONAL_DEX_YETITOWEL,
         .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 24,
+        .weight = 2200,
         .description = COMPOUND_STRING(// VOORLOPIG
             "Data on this Pokémon is still being\n"
             "gathered."),
         .pokemonScale = 256,
-        .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .pokemonOffset = 3,
+        .trainerScale = 369,
+        .trainerOffset = 7,
         .frontPic = gMonFrontPic_Yetitowel,
         .frontPicSize = MON_COORDS_SIZE(64, 56),
         .frontPicYOffset = 3,

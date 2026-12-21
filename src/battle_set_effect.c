@@ -605,24 +605,20 @@ static void HandleSetEffectSyrupBomb(struct BattleCalcValues *cv, struct SetEffe
     }
 }
 
-// FU: Trail Mix (Gnometrotter): het bijeffect hoort bij het weer, zoals het type
-static u32 GetTrailMixMoveEffect(struct BattleCalcValues *cv)
+// FU: Hiking Trail: het bijeffect hoort bij de vorm van Gnometrotter, zoals het type
+static u32 GetHikingTrailMoveEffect(struct BattleCalcValues *cv)
 {
-    u32 weather = GetAttackerWeather(cv->holdEffects[cv->battlerAtk], cv->abilities[cv->battlerAtk], GetWeather());
-
-    if (weather & B_WEATHER_SUN)
-        return MOVE_EFFECT_BURN;
-    if (weather & B_WEATHER_RAIN)
-        return SECRET_POWER_SPD_MINUS_1;
-    if (weather & B_WEATHER_SANDSTORM)
+    switch (gBattleMons[cv->battlerAtk].species)
+    {
+    case SPECIES_GNOMETROTTER_ROCK:
         return SECRET_POWER_ACC_MINUS_1;
-    if (weather & B_WEATHER_ICY_ANY)
+    case SPECIES_GNOMETROTTER_ICE:
         return MOVE_EFFECT_FREEZE_OR_FROSTBITE;
-    if (weather & B_WEATHER_ACID_RAIN)
-        return MOVE_EFFECT_POISON;
-    if (weather & B_WEATHER_POLLEN_HAZE)
+    case SPECIES_GNOMETROTTER_GRASS:
         return MOVE_EFFECT_PARALYSIS;
-    return SECRET_POWER_ATK_MINUS_1;
+    default:
+        return SECRET_POWER_ATK_MINUS_1;
+    }
 }
 
 static void HandleSetEffectSecretPower(struct BattleCalcValues *cv, struct SetEffect *se)
@@ -632,8 +628,8 @@ static void HandleSetEffectSecretPower(struct BattleCalcValues *cv, struct SetEf
     if (IsBattlerAlive(cv->battlerAtk))
     {
         // TODO: Refactor in a way so that the addtional effect constants don't exist anymore
-        if (cv->move == MOVE_TRAIL_MIX)
-            moveEffect = GetTrailMixMoveEffect(cv);
+        if (cv->move == MOVE_HIKING_TRAIL)
+            moveEffect = GetHikingTrailMoveEffect(cv);
         else if (gFieldTimers.terrain != B_TERRAIN_NONE)
             moveEffect = gBattleTerrainInfo[gFieldTimers.terrain].secretPowerEffect;
         else

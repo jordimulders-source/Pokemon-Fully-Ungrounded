@@ -10061,6 +10061,31 @@ static bool32 IsTeatimeAffected(enum BattlerId battler)
     return TRUE;
 }
 
+static void TrySetSleep(const u8 *nextInstr, const u8 *failInstr);
+
+// FU: Sauna Session (Yetitowel). Loopt vanaf de gebruiker (gBattlerTarget na trysetrest) het veld rond tot hij weer bij hem is.
+void BS_SaunaSessionNextTarget(void)
+{
+    NATIVE_ARGS(const u8 *unaffectedInstr, const u8 *doneInstr);
+
+    do
+    {
+        gBattlerTarget = (gBattlerTarget + 1) % gBattlersCount;
+        if (gBattlerTarget == gBattlerAttacker)
+        {
+            gBattlescriptCurrInstr = cmd->doneInstr;
+            return;
+        }
+    } while (!IsBattlerAlive(gBattlerTarget));
+
+    if (gProtectStructs[gBattlerTarget].protected != PROTECT_NONE
+     || gBattleMons[gBattlerTarget].volatiles.substitute
+     || IsSemiInvulnerable(gBattlerTarget, CHECK_ALL))
+        gBattlescriptCurrInstr = cmd->unaffectedInstr;
+    else
+        TrySetSleep(cmd->nextInstr, cmd->unaffectedInstr);
+}
+
 void BS_CheckTeaTimeTargets(void)
 {
     NATIVE_ARGS(const u8 *failInstr);

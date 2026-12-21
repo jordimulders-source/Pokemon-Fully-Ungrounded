@@ -26534,14 +26534,14 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_Calamity, // FU: data/battle_anim_scripts_fu_l.s
     },
 
-    [MOVE_TRAIL_MIX] = // FU: signature Gnometrotter (Jordi, 21 dec: "soort secret power/weather ball idee")
+    [MOVE_HIKING_TRAIL] = // FU: signature Gnometrotter (Jordi, 21 dec: "soort secret power/weather ball idee")
     {
-        .name = COMPOUND_STRING("Trail Mix"),
+        .name = COMPOUND_STRING("Hiking Trail"),
         .description = COMPOUND_STRING(
-            "Type, power and added effect\n"
-            "change with the weather."),
-        .effect = EFFECT_WEATHER_BALL, // bijeffect per weer: GetTrailMixMoveEffect in battle_set_effect.c
-        .power = 50,
+            "Type and added effect depend\n"
+            "on the user's form."),
+        .effect = EFFECT_IVY_CUDGEL, // type = tweede type van de vorm; bijeffect: GetHikingTrailMoveEffect in battle_set_effect.c
+        .power = 90,
         .type = TYPE_FAIRY,
         .accuracy = 100,
         .pp = 10,
@@ -26552,7 +26552,57 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestCategory = CONTEST_CATEGORY_BEAUTY,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_TrailMix, // FU: data/battle_anim_scripts_fu_l.s
+        .battleAnimScript = gBattleAnimMove_HikingTrail, // FU: data/battle_anim_scripts_fu_k.s
+    },
+
+    [MOVE_SAUNA_SESSION] = // FU: signature Yetitowel (Jordi, 21 dec: "Yetitowel fully healed en beide kanten in slaap vallen")
+    {
+        .name = COMPOUND_STRING("Sauna Session"),
+        .description = COMPOUND_STRING(
+            "Fully heals the user, but puts\n"
+            "everyone in battle to sleep."),
+        .effect = EFFECT_SAUNA_SESSION,
+        .power = 0,
+        .type = TYPE_FIRE,
+        .accuracy = 0,
+        .pp = 5,
+        .target = TARGET_ALL_BATTLERS,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .zMove = { .effect = Z_EFFECT_RESET_STATS },
+        .healingMove = TRUE,
+        .ignoresProtect = TRUE, // Protect en Substitute per doelwit in BS_SaunaSessionNextTarget
+        .ignoresSubstitute = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .contestEffect = CONTEST_EFFECT_AVOID_STARTLE,
+        .contestCategory = CONTEST_CATEGORY_CUTE,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Rest, // FU: voorlopig geleend
+    },
+
+    [MOVE_TWIN_BLADES] = // FU: signature Kudoro (Jordi, 21 dec: "een signature move steel met zwaarden ok", "Alles overnemen")
+    {
+        .name = COMPOUND_STRING("Twin Blades"),
+        .description = COMPOUND_STRING(
+            "Slashes with two horns like\n"
+            "swords. High critical ratio."),
+        .effect = EFFECT_HIT,
+        .power = 90,
+        .type = TYPE_STEEL,
+        .accuracy = 100,
+        .criticalHitStage = 1,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .slicingMove = TRUE,
+        .contestEffect = CONTEST_EFFECT_BETTER_IF_LAST,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_TwinBlades, // FU: data/battle_anim_scripts_fu_twin_blades.s
     },
 
     [MOVE_TIME_STOP] = // FU: signature Grainglass-lijn (Jordi, 21 dec: "time stop ok, bouw een animatie")

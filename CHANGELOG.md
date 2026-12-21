@@ -6404,3 +6404,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1421] - Tillegs-lijn: stats
 - Jordi: "Stats prima, tidy up ook". Tillegs 60/60/55/30/45/25, Harvestilt 105/120/100/40/85/40 (HP/Atk/Def/SpA/SpD/Spe), EV Harvestilt Atk 2. In de ROM en de battle sim. Learnset ronde 2 (met Rock Tomb i.p.v. Leech Life/Rapid Spin) in `POKEMON.md`; extra Bug-moves voorgesteld.
+
+### [v.0.0.1422] - Tillegs-lijn compleet
+- Jordi: "Akkoord" (extra Bug-moves Fury Cutter, Pollen Puff, Skitter Smack, Steamroller; TM's; egg moves). Learnsets, TM-compat en egg moves van Tillegs en Harvestilt in de ROM en de battle sim; geen `// VOORLOPIG` meer. Lijsten in `POKEMON.md` → Tillegs-lijn.

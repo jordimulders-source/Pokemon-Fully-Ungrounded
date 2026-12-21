@@ -6425,10 +6425,18 @@ static const u16 sCuychuEggMoveLearnset[] = {
     MOVE_COTTON_SPORE,
     MOVE_UNAVAILABLE,
 };
-static const u16 sTillegsEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sTillegsEggMoveLearnset[] = {
+    MOVE_LIFE_DEW,
+    MOVE_RAGE_POWDER,
+    MOVE_LOW_KICK,
+    MOVE_MEAN_LOOK,
     MOVE_UNAVAILABLE,
 };
-static const u16 sHarvestiltEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sHarvestiltEggMoveLearnset[] = {
+    MOVE_LIFE_DEW,
+    MOVE_RAGE_POWDER,
+    MOVE_LOW_KICK,
+    MOVE_MEAN_LOOK,
     MOVE_UNAVAILABLE,
 };
 static const u16 sKiskiddoEggMoveLearnset[] = {

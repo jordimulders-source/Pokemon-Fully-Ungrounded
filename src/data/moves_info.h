@@ -26531,7 +26531,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_InfernalParade, // FU: voorlopig geleend
+        .battleAnimScript = gBattleAnimMove_Calamity, // FU: data/battle_anim_scripts_fu_l.s
     },
 
     [MOVE_HIKING_TRAIL] = // FU: signature Gnometrotter (Jordi, 21 dec: "soort secret power/weather ball idee")

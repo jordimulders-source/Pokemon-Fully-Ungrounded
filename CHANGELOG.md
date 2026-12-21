@@ -7170,14 +7170,27 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Eigen animatie r1: een bot voor het doelwit barst bij de eerste beet en breekt bij de tweede doormidden. GIF's van beide kanten in `docs/concept/moves/bone_crusher/r1/`.
 - Voorstel learnset en TM's in `POKEMON.md` → Alphyena (open).
 
-### [v.0.0.1573] - Dundragoon: categorie, abilities, stats en maten
+### [v.0.0.1578] - Dundragoon: categorie, abilities, stats en maten
 - Jordi: "Overige overnemen". In de ROM en de battle sim: Lazy Dragon, Serene Grace / Comatose, 130/115/85/70/80/40 (HP/Atk/Def/SpA/SpD/Spe), EV HP 2, 2,6 m / 160,0 kg.
 - Voorstel learnset en TM's in `POKEMON.md` → Dundragoon (open).
 
-### [v.0.0.1574] - Calamity: animatie r3 (r1, alleen sneller)
+### [v.0.0.1576] - Calamity: animatie r3 (r1, alleen sneller)
 - Jordi: "maar je hebt nu dingen geschrapt, hij moest alleen sneller". Alles van r1 terug (vier dwaallichten, drie golven paarse helvlammen, vier vlammen, drie flitsen), alleen sneller: 3,7 s (r1 5,8 s). Eigen snellere dwaallicht-sprite `gFuLFastWispOrbSpriteTemplate` in `src/battle_anim_fu_l.c`. GIF in `docs/concept/moves/calamity/r3/`. Les in `docs/lessen/CODE.md`.
 
-### [v.0.0.1575] - Capykart: Full Throttle, alleen aanvallen
+### [v.0.0.1577] - Krassault: Artillery, Double Barrel met eigen animatie, stats en evolutie
+- Jordi: "Alle A-opties akkoord"; "en bouw animatie voor dubbel barrel"; lore: "Krassault is the ultimate underwater weapon. It goes to war with whole tribes of other water Pokemon and takes it completely seriously. It has a whole array of different weapons it can fire".
+- Stats 110/85/105/135/80/25 (540; HP/Atk/Def/SpA/SpD/Spe), categorie Artillery, 2,0 m / 180 kg, 50% vrouwelijk, Water 1/Water 2.
+- Octillery evolueert in Krassault bij een level-up als hij Flash Cannon kent (lv 46, of eerder met de TM).
+- Nieuwe ability Artillery (bal- en bommoves x1,3), daarnaast Sniper.
+- Nieuwe move Double Barrel (Steel, special, 2x 60, 100%, 10 PP) met eigen animatie r1 (`docs/concept/moves/double_barrel/r1/`): elk schot uit een ander tentakelkanon, het tweede zwaarder.
+- Tests in `test/battle/grounded/fu_krassault.c`. `movegif.py` kan nu langer doornemen (`--na N`) voor moves die vaker raken.
+- Voorstel Pokedex, learnset en TM's in `POKEMON.md` -> Octillery-evolutie (open).
+
+### [v.0.0.1579] - Missingraph.-lijn helemaal compleet: learnsets, TM's en egg moves
+- Jordi: "Moves akkoord". Learnsets, TM's en egg moves van Missingraph., Errorlog en Malhydra in de ROM en de battle sim (lijst in `POKEMON.md` → Missingraph.-lijn). Malhydra leert Glitch City bij de evolutie, Errorlog Signal Beam.
+- Geen `// VOORLOPIG` meer in de lijn.
+
+### [v.0.0.1580] - Capykart: Full Throttle, alleen aanvallen
 - Jordi: "Full Throttle, ik bedoel met priority moves, priority attacks zoals quick attack, hij krijgt ook een signature move".
 - Rocket Start heet nu **Full Throttle** (`ABILITY_FULL_THROTTLE`); alleen aanvallen met prioriteit geven Attack +1, statusmoves zoals Protect niet meer. Test: `test/battle/grounded/fu_full_throttle.c`.
 - Voorstellen signature move in `POKEMON.md` → Capybarrel-lijn (open).

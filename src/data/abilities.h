@@ -153,6 +153,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .breakable = TRUE,
     },
 
+    [ABILITY_ARTILLERY] = // FU: Krassault (Jordi, 21 dec: "Alle A-opties akkoord")
+    {
+        .name = _("Artillery"),
+        .description = COMPOUND_STRING("Powers up ball/bomb moves."),
+        .aiRating = 7,
+    },
+
     [ABILITY_PLOWSHARE] = // FU: Harvestilt
     {
         .name = _("Plowshare"),

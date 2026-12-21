@@ -6753,3 +6753,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
   - Mainglass: zandloper links en kolf rechts in beeld, zoals in de front; van elk zit de onderste helft in de schouder.
   - Orbiwatch: de antennes wijzen naar de speler (naar ons toe, omhoog en naar links), niet weg naar rechtsboven.
 - Vel: `rug_af/gevecht/22dec/vel3.png`.
+
+### [v.0.0.1503] - Ruggen: Hitmonchan (regional), Mainglass, Orbiwatch; prompts Stellet en Regicosmo
+- Hitmonchan (regional), Mainglass en Orbiwatch: nieuwe Gemini-ruggen omgezet (af in de werkbank), in de ROM en de battle sim. Orbiwatch wordt niet meer gespiegeld (Jordi: "De panelen zijn verkeerd om, maar prima, laten we gewoon doen dat Orbiwatch zijn panelen kan bewegen zoals Porygon zijn voeten beweegt").
+- Nieuwe rugprompts (oude bewaard):
+  - Stellet: armen zonder klauwen; één staart, geen tweetand, geen dolfijn (Jordi). De vorige prompt vroeg zelf om "two tiny points" aan het eind van de staart.
+  - Regicosmo: groter, de planeet ongeveer twee derde van de beeldbreedte en hoog in beeld (Jordi: "Regicosmo weer te klein?"). De vorige prompt zette hem laag en op de halve breedte. In de ROM blijft de versie met de ronde bol uit de front.
+- Vel: `rug_af/gevecht/22dec/vel4.png`.

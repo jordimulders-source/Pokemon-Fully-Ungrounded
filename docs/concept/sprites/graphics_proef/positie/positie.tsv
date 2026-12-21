@@ -128,7 +128,7 @@ Poliwrath (regional)	poliwrath_regional	2	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_S
 Grimer (regional)	grimer_regional	9	MON_COORDS_SIZE(48, 56)	-	-	0
 Muk (regional)	muk_regional	7	MON_COORDS_SIZE(64, 56)	-	-	0
 Hitmonlee (regional)	hitmonlee_regional	0	MON_COORDS_SIZE(64, 64)	0	MON_COORDS_SIZE(64, 56)	0
-Hitmonchan (regional)	hitmonchan_regional	0	MON_COORDS_SIZE(40, 64)	0	MON_COORDS_SIZE(64, 64)	0
+Hitmonchan (regional)	hitmonchan_regional	0	MON_COORDS_SIZE(40, 64)	0	MON_COORDS_SIZE(56, 64)	0
 DJ Rotom	dj_rotom	5	MON_COORDS_SIZE(64, 56)	0	MON_COORDS_SIZE(64, 56)	0
 Regiaqua	regiaqua	2	MON_COORDS_SIZE(64, 56)	0	MON_COORDS_SIZE(64, 56)	0
 Regicosmo	regicosmo	2	MON_COORDS_SIZE(64, 48)	0	MON_COORDS_SIZE(64, 40)	6

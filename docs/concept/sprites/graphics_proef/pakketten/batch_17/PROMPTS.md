@@ -209,6 +209,38 @@ PERSPECTIVE (most important): NOT a side view, NOT a profile. We stand right beh
 Parts, one by one. Copy each one from my image, only seen from behind:
 1. HEAD: round, bright blue, the same blue as on my image, with a light blue shine on top. NO MOUTH: the snout has no mouth line and no smile, exactly like my image.
 2. BODY: small and round, not much bigger than the head, the same very pale white-blue as the round body on my image, smooth on the back, with soft light-blue shading at the edges and a thin dark blue outline. The body is NOT bright blue.
+3. ARMS: two short, rounded bright blue arms WITHOUT claws: no claws, no fingers, no pointed tips on the arms; one sticking out at the left side of the body and one at the right side next to the head. Both are visible.
+4. WING: copy the ONE small wing on my image (the pale part on the right of the body, behind the head) and mirror it, so on the back sprite it points to the LEFT.
+   - Size: small, about three quarters of the head's width and about three quarters of the head's height. It is a little wider than it is tall.
+   - Position: its base is on the upper back, just behind the neck. Its highest point is a little above the eye and clearly LOWER than the top of the head. It sticks out sideways to the left and a little upward.
+   - Shape: a small flat pennant, like a little flag: a short steep edge near the body rises to a small rounded bump at the top; from that bump one straight top edge with a bright blue border slopes clearly DOWN as it goes outward, to ONE sharp dark point at the outer end, almost as low as the base of the wing; the short bottom edge runs back from that point to the body with a bright blue border and one small step down.
+   - Inside: one smooth very pale blue surface, with light blue shading in the upper half. No lines across it.
+   - It has NO bones, NO finger spines, NO ribs, NO membrane sections, NO scalloped or wavy edge, NO second point, and it is NOT bigger than the head.
+5. TAIL (it went wrong many times): just ONE simple tail, like the tail of my image mirrored: short, thick and bright blue, about as long as the head is wide. It comes out at the lower LEFT of the body and rises diagonally up and to the left. The tail is NOT forked and has NOT two points: it is one tail with one end. It is NOT a dolphin tail, NOT a fish tail, NOT a fin, NOT a crescent and NOT a hook.
+6. FEET: two small bright blue feet at the bottom edge.
+
+IT IS NOT A DOLPHIN: no dolphin tail, no forked tail, no claws on the arms.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+AVOID: a small creature in the middle of the image; a crescent-shaped or fin-shaped tail; a tail lying flat along the ground; anything cut off by the left, right or top edge of the image; a huge head that fills most of the image; a small creature with empty space around it; a side view; a profile of the whole body; the whole face visible; a mouth or smile; a bright blue or dark blue body; missing arms; a bat wing; a big wing as large as the head or larger; a wing reaching up above the head; a line or bone across the wing; two wings; a flat two-lobed tail fluke; a long neck; horns.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+### Rug (oud: Jordi 21 dec: klauwen aan de arm, staart als tweetand/dolfijn)
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+CAMERA: seen from behind and slightly above, from the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body.
+
+SIZE (the most important part, it went wrong twice: the creature came out too small): the creature is BIG in the image. From the outer tip of the wing on the left to the tip of the snout on the right it spans about 80% of the image width. The top of the head is close to the top edge of the image, with only a small white margin. The bottom edge of the image cuts through the feet. Do not draw it small in the middle of the image with lots of white space around it.
+
+PERSPECTIVE (most important): NOT a side view, NOT a profile. We stand right behind the creature and look over its back. The head is in the upper right of the image. We see mainly the BACK of the round head; it is turned only a little to the right, so only the tip of the snout and a small part of the white eye peek out at the right edge of the head.
+
+Parts, one by one. Copy each one from my image, only seen from behind:
+1. HEAD: round, bright blue, the same blue as on my image, with a light blue shine on top. NO MOUTH: the snout has no mouth line and no smile, exactly like my image.
+2. BODY: small and round, not much bigger than the head, the same very pale white-blue as the round body on my image, smooth on the back, with soft light-blue shading at the edges and a thin dark blue outline. The body is NOT bright blue.
 3. ARMS: two short bright blue arms with small pointed paws, one sticking out at the left side of the body and one at the right side next to the head. Both are visible.
 4. WING: copy the ONE small wing on my image (the pale part on the right of the body, behind the head) and mirror it, so on the back sprite it points to the LEFT.
    - Size: small, about three quarters of the head's width and about three quarters of the head's height. It is a little wider than it is tall.

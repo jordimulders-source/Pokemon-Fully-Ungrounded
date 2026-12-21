@@ -6738,13 +6738,13 @@ static const u16 sStinklingEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
 static const u16 sHoatoxinEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
     MOVE_UNAVAILABLE,
 };
-static const u16 sGrainglassEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sGrainglassEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sBrainglassEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sBrainglassEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sMainglassEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sMainglassEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sPecklithEggMoveLearnset[] = {

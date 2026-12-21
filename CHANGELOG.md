@@ -7019,4 +7019,4 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe move Time Stop (Psychic, special, 40, 100%, 10 PP, prioriteit +3; alleen de eerste beurt, het doelwit verliest zijn beurt) in de game en de battle sim; test in `test/battle/grounded/fu_time_stop.c`.
 - Eigen animatie r1 (`data/battle_anim_scripts_fu_time_stop.s`, `src/battle_anim_fu_time_stop.c`, sprites uit `docs/concept/moves/time_stop/maak_gfx.py`). GIF's: `docs/concept/moves/time_stop/r1/`.
 - In de ROM: abilities van de hele lijn, evolutie lv 25 en 45, stats Mainglass 90/60/85/125/95/55.
-- Time Stop zit nog niet in een learnset; voorstel learnsets, TM's en egg moves in `POKEMON.md` → Grainglass-lijn (open).
+- Learnsets van de hele lijn in de ROM (Jordi: "brainglass en mainglass moeten meer moves, die passen bij hun lore", daarna "Learnsets goed"): Grainglass 12, Brainglass 27, Mainglass 39 moves; Time Stop op lv 12, Psyshock en Wish bij de evolutie. Lijst en redenen: `POKEMON.md` → Grainglass-lijn. TM's en egg moves nog open.

@@ -23952,14 +23952,49 @@ static const struct LevelUpMove sSoulibriLevelUpLearnset[] = {
     LEVEL_UP_MOVE(50, MOVE_HURRICANE),
     LEVEL_UP_END
 };
-static const struct LevelUpMove sPicapauLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
-    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+static const struct LevelUpMove sPicapauLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_PECK),
+    LEVEL_UP_MOVE( 1, MOVE_THUNDER_SHOCK),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_MOVE( 1, MOVE_PLAY_NICE),
+    LEVEL_UP_MOVE( 4, MOVE_QUICK_ATTACK),
+    LEVEL_UP_MOVE( 7, MOVE_THUNDER_WAVE),
+    LEVEL_UP_MOVE(10, MOVE_DOUBLE_TEAM),
+    LEVEL_UP_MOVE(13, MOVE_SPARK),
+    LEVEL_UP_MOVE(16, MOVE_PLUCK),
+    LEVEL_UP_MOVE(19, MOVE_NUZZLE),
+    LEVEL_UP_MOVE(22, MOVE_CHARGE),
+    LEVEL_UP_MOVE(25, MOVE_AGILITY),
+    LEVEL_UP_MOVE(28, MOVE_DRILL_PECK),
+    LEVEL_UP_MOVE(31, MOVE_WILD_CHARGE),
+    LEVEL_UP_MOVE(34, MOVE_FEINT),
+    LEVEL_UP_MOVE(37, MOVE_THUNDER),
+    LEVEL_UP_MOVE(40, MOVE_RAIN_DANCE),
     LEVEL_UP_END
 };
-static const struct LevelUpMove sPicaraioLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
-    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+static const struct LevelUpMove sPicaraioLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 0, MOVE_RAIN_DANCE),
+    LEVEL_UP_MOVE( 1, MOVE_TAILWIND),
+    LEVEL_UP_MOVE( 1, MOVE_PECK),
+    LEVEL_UP_MOVE( 1, MOVE_THUNDER_SHOCK),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_MOVE( 1, MOVE_PLAY_NICE),
+    LEVEL_UP_MOVE( 4, MOVE_QUICK_ATTACK),
+    LEVEL_UP_MOVE( 7, MOVE_THUNDER_WAVE),
+    LEVEL_UP_MOVE(10, MOVE_DOUBLE_TEAM),
+    LEVEL_UP_MOVE(13, MOVE_SPARK),
+    LEVEL_UP_MOVE(16, MOVE_PLUCK),
+    LEVEL_UP_MOVE(19, MOVE_NUZZLE),
+    LEVEL_UP_MOVE(22, MOVE_CHARGE),
+    LEVEL_UP_MOVE(25, MOVE_AGILITY),
+    LEVEL_UP_MOVE(28, MOVE_DRILL_PECK),
+    LEVEL_UP_MOVE(31, MOVE_WILD_CHARGE),
+    LEVEL_UP_MOVE(34, MOVE_FEINT),
+    LEVEL_UP_MOVE(37, MOVE_THUNDER),
+    LEVEL_UP_MOVE(40, MOVE_DUAL_WINGBEAT),
+    LEVEL_UP_MOVE(43, MOVE_HURRICANE),
+    LEVEL_UP_MOVE(46, MOVE_SUPERCELL_SLAM),
+    LEVEL_UP_MOVE(50, MOVE_BRAVE_BIRD),
     LEVEL_UP_END
 };
 static const struct LevelUpMove sPupoodleLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
@@ -24041,6 +24076,7 @@ static const struct LevelUpMove sMosaguarLevelUpLearnset[] = {
     LEVEL_UP_MOVE(40, MOVE_STEALTH_ROCK),
     LEVEL_UP_MOVE(42, MOVE_HEAD_SMASH),
     LEVEL_UP_MOVE(44, MOVE_AGILITY),
+    LEVEL_UP_MOVE(47, MOVE_PSYCHIC_FANGS),
     LEVEL_UP_END
 };
 static const struct LevelUpMove sGumfishLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)

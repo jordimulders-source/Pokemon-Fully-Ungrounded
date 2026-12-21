@@ -6471,7 +6471,33 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Lore van Globsnail, Clionice en Cryomet (Jordi, letterlijk) in `POKEMON.md` → Globsnail-lijn.
 - Voorstellen (open): categorie, Pokédex, abilities, stats, evolutie.
 
-### [v.0.0.1438] - Globsnail-lijn: categorie, Pokédex, abilities, evolutie
+### [v.0.0.1438] - Bootoo: Ill Omen zonder critical hits
+- Jordi, op de vraag of Ill Omen ook critical hits moet tegenhouden: "Dat wordt teveek denk ik". Ill Omen blijft alleen bijeffecten blokkeren (geen codewijziging).
+
+### [v.0.0.1439] - Bootoo: voorstellen stats
+- Drie statvoorstellen (special trapper, stilstaande muur, gemengd) in `POKEMON.md` → Bootoo.
+
+### [v.0.0.1440] - Mosaguar: Psychic Fangs
+- Jordi: "Psychic fangs ook". Mosaguar leert Psychic Fangs op lv 47.
+### [v.0.0.1441] - Picapau-lijn: learnsets, stats Picapau, maten, geslacht
+- Jordi: "Learnset goed, Picapau stats prima, maten en geslacht ook". In de ROM en de battle sim: learnsets (Picapau 17 moves, Picaraio 22 met Rain Dance bij de evolutie, Thunder 37, Hurricane 43), Picapau 45/60/40/40/40/90, 0,4 m / 3,0 kg en 1,0 m / 16,0 kg, 50% vrouwelijk. TM's en egg moves voorgesteld in `POKEMON.md`.
+
+### [v.0.0.1442] - Picapau-lijn: Machine Learning uit het TM-voorstel
+- Jordi: "Machine Learning vind ik niet passen". Alleen het voorstel in `POKEMON.md` aangepast; TM's en egg moves nog niet in de ROM.
+
+
+### [v.0.0.1443] - Pupoodle-lijn: lore en voorstellen
+- Lore van Pupoodle, Purrpillar en Lanymph (Jordi, letterlijk) in `POKEMON.md` → Pupoodle-lijn. Technische velden in de ROM en de battle sim (catch rate 255/120/45, EXP 39/72/178, Medium Fast, 15 cycli, naar de Caterpie-lijn). Voorstellen voor categorie, Pokédex, abilities, stats, evoluties, egg group en maten wachten op Jordi.
+
+### [v.0.0.1444] - Bootoo: stats
+- Jordi: "Gemengd en dan naar 510. Speed 55 houden". Bootoo 90/95/85/95/90/55 (HP/Atk/Def/SpA/SpD/Spe, 510). In de ROM.
+
+### [v.0.0.1445] - Bootoo: voorstel learnset
+- Learnset ronde 1 (26 moves) en builds in `POKEMON.md` → Bootoo; nog niet goedgekeurd.
+### [v.0.0.1446] - Picapau-lijn compleet: TM's en egg moves
+- Jordi: "Rest is goed, egg moves ook". In de ROM en de battle sim: TM's (32, Picaraio ook Hyper Beam; zonder Machine Learning) en egg moves Fury Attack, Charm, Feather Dance, Encore. Picapau-lijn helemaal compleet.
+
+### [v.0.0.1447] - Globsnail-lijn: categorie, Pokédex, abilities, evolutie
 - Jordi: "Ja Cryomet, Snow Globe, Cracked Globe en Comet, Pokédex beide B" · "De twee ervoor A." · "24/44 goed".
 - In de ROM: categorie Snow Globe (Globsnail) en Comet (Cryomet); Pokédex B voor alle drie; Globsnail Shell Armor / Ice Body, Clionice Ice Body / Thick Fat; Globsnail → Clionice lv 24 → Cryomet lv 44; 50% vrouwelijk.
 - "Cracked Globe" is 13 tekens (max 12): nog open. Cryomet krijgt een nieuwe ability (voorstellen open).

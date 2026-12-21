@@ -6473,10 +6473,14 @@ static const u16 sHummletEggMoveLearnset[] = {
 static const u16 sSoulibriEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sPicapauEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sPicapauEggMoveLearnset[] = {
+    MOVE_FURY_ATTACK,
+    MOVE_CHARM,
+    MOVE_FEATHER_DANCE,
+    MOVE_ENCORE,
     MOVE_UNAVAILABLE,
 };
-static const u16 sPicaraioEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sPicaraioEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sPupoodleEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)

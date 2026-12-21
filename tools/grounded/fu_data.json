@@ -245,7 +245,7 @@
   },
   "MOSAGUAR": {
     "pokemonScale": 256, "pokemonOffset": 4, "trainerScale": 256, "trainerOffset": 0,
-    "levelUp": [[0, "MOVE_ACCELEROCK"], [1, "MOVE_ACCELEROCK"], [1, "MOVE_QUICK_ATTACK"], [1, "MOVE_ANCIENT_POWER"], [1, "MOVE_FIRE_FANG"], [1, "MOVE_THUNDER_FANG"], [1, "MOVE_ICE_FANG"], [1, "MOVE_SCRATCH"], [1, "MOVE_HARDEN"], [4, "MOVE_ROCK_THROW"], [7, "MOVE_SHARPEN"], [10, "MOVE_BITE"], [13, "MOVE_ROLLOUT"], [16, "MOVE_ROCK_TOMB"], [19, "MOVE_FURY_SWIPES"], [22, "MOVE_ROCK_POLISH"], [25, "MOVE_CRUNCH"], [28, "MOVE_ROCK_SLIDE"], [31, "MOVE_IRON_DEFENSE"], [33, "MOVE_STONE_AXE"], [34, "MOVE_ROCK_BLAST"], [36, "MOVE_BODY_PRESS"], [38, "MOVE_STONE_EDGE"], [40, "MOVE_STEALTH_ROCK"], [42, "MOVE_HEAD_SMASH"], [44, "MOVE_AGILITY"]],
+    "levelUp": [[0, "MOVE_ACCELEROCK"], [1, "MOVE_ACCELEROCK"], [1, "MOVE_QUICK_ATTACK"], [1, "MOVE_ANCIENT_POWER"], [1, "MOVE_FIRE_FANG"], [1, "MOVE_THUNDER_FANG"], [1, "MOVE_ICE_FANG"], [1, "MOVE_SCRATCH"], [1, "MOVE_HARDEN"], [4, "MOVE_ROCK_THROW"], [7, "MOVE_SHARPEN"], [10, "MOVE_BITE"], [13, "MOVE_ROLLOUT"], [16, "MOVE_ROCK_TOMB"], [19, "MOVE_FURY_SWIPES"], [22, "MOVE_ROCK_POLISH"], [25, "MOVE_CRUNCH"], [28, "MOVE_ROCK_SLIDE"], [31, "MOVE_IRON_DEFENSE"], [33, "MOVE_STONE_AXE"], [34, "MOVE_ROCK_BLAST"], [36, "MOVE_BODY_PRESS"], [38, "MOVE_STONE_EDGE"], [40, "MOVE_STEALTH_ROCK"], [42, "MOVE_HEAD_SMASH"], [44, "MOVE_AGILITY"], [47, "MOVE_PSYCHIC_FANGS"]],
     "tm": ["MOVE_TOXIC", "MOVE_HIDDEN_POWER", "MOVE_SUNNY_DAY", "MOVE_RAIN_DANCE", "MOVE_PROTECT", "MOVE_RETURN", "MOVE_DOUBLE_TEAM", "MOVE_FACADE", "MOVE_SECRET_POWER", "MOVE_REST", "MOVE_SUBSTITUTE", "MOVE_TAUNT", "MOVE_REFLECT", "MOVE_IRON_HEAD", "MOVE_EARTHQUAKE", "MOVE_DIG", "MOVE_BRICK_BREAK", "MOVE_SANDSTORM", "MOVE_STEALTH_ROCK", "MOVE_ROCK_TOMB", "MOVE_STONE_EDGE", "MOVE_SNARL", "MOVE_BULK_UP", "MOVE_SWORDS_DANCE", "MOVE_KNOCK_OFF", "MOVE_PLAY_ROUGH", "MOVE_U_TURN", "MOVE_FAKE_OUT", "MOVE_HIGH_HORSEPOWER", "MOVE_OVERKILL", "MOVE_CUT", "MOVE_STRENGTH", "MOVE_ROCK_SMASH", "MOVE_HYPER_BEAM", "MOVE_HEAVY_SLAM"],
     "eggMoves": [],
     "height": 14, "weight": 1800, "eggGroups": ["EGG_GROUP_FIELD", "EGG_GROUP_MINERAL"],
@@ -257,6 +257,7 @@
     "catchRate": 90, "expYield": 170, "evYield": {"Defense": 2}, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 15
   },
   "BOOTOO": {
+    "stats": [90, 95, 85, 55, 95, 90],
     "abilities": ["ABILITY_SHADOW_TAG", "ABILITY_ILL_OMEN", "ABILITY_NONE"],
     "category": "Soul Gazer",
     "description": ["Seeing one is said to bring ten years", "of bad luck. After that, you will see", "it everywhere, always standing still", "with its beak wide open."]
@@ -292,20 +293,31 @@
   },
   "PICAPAU": {
     "category": "Woodpecker",
+    "stats": [45, 60, 40, 90, 40, 40], "evYield": {"Speed": 1},
+    "gender": "PERCENT_FEMALE(50)", "weight": 30,
+    "levelUp": [[1, "MOVE_PECK"], [1, "MOVE_THUNDER_SHOCK"], [1, "MOVE_GROWL"], [1, "MOVE_PLAY_NICE"], [4, "MOVE_QUICK_ATTACK"], [7, "MOVE_THUNDER_WAVE"], [10, "MOVE_DOUBLE_TEAM"], [13, "MOVE_SPARK"], [16, "MOVE_PLUCK"], [19, "MOVE_NUZZLE"], [22, "MOVE_CHARGE"], [25, "MOVE_AGILITY"], [28, "MOVE_DRILL_PECK"], [31, "MOVE_WILD_CHARGE"], [34, "MOVE_FEINT"], [37, "MOVE_THUNDER"], [40, "MOVE_RAIN_DANCE"]],
     "abilities": ["ABILITY_STATIC", "ABILITY_LIGHTNING_ROD", "ABILITY_NONE"],
     "description": ["There are stories of Picapau that", "have bred with Pikachu. It has no idea", "how much it resembles one."],
     "evolutions": [["EVO_ITEM", "ITEM_THUNDER_STONE", "PICARAIO"]],
     "eggGroups": ["EGG_GROUP_FLYING", "EGG_GROUP_FIELD"], "height": 4,
+    "tm": ["MOVE_TOXIC", "MOVE_HIDDEN_POWER", "MOVE_SUNNY_DAY", "MOVE_RAIN_DANCE", "MOVE_PROTECT", "MOVE_RETURN", "MOVE_DOUBLE_TEAM", "MOVE_FACADE", "MOVE_SECRET_POWER", "MOVE_REST", "MOVE_SUBSTITUTE", "MOVE_TAUNT", "MOVE_U_TURN", "MOVE_THUNDERBOLT", "MOVE_THUNDER", "MOVE_VOLT_SWITCH", "MOVE_CHARGE_BEAM", "MOVE_THUNDER_WAVE", "MOVE_WILD_CHARGE", "MOVE_BRAVE_BIRD", "MOVE_ROOST", "MOVE_TAILWIND", "MOVE_DEFOG", "MOVE_UPDRAFT", "MOVE_FLY", "MOVE_WEATHER_BALL", "MOVE_LIGHT_SCREEN", "MOVE_REFLECT", "MOVE_BATON_PASS", "MOVE_IRON_HEAD", "MOVE_FLASH", "MOVE_ROCK_SMASH"],
+    "eggMoves": ["MOVE_FURY_ATTACK", "MOVE_CHARM", "MOVE_FEATHER_DANCE", "MOVE_ENCORE"],
     "catchRate": 190, "expYield": 112, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 10
   },
   "PICARAIO": {
     "category": "Storm Chaser",
+    "gender": "PERCENT_FEMALE(50)", "height": 10, "weight": 160,
+    "levelUp": [[0, "MOVE_RAIN_DANCE"], [1, "MOVE_TAILWIND"], [1, "MOVE_PECK"], [1, "MOVE_THUNDER_SHOCK"], [1, "MOVE_GROWL"], [1, "MOVE_PLAY_NICE"], [4, "MOVE_QUICK_ATTACK"], [7, "MOVE_THUNDER_WAVE"], [10, "MOVE_DOUBLE_TEAM"], [13, "MOVE_SPARK"], [16, "MOVE_PLUCK"], [19, "MOVE_NUZZLE"], [22, "MOVE_CHARGE"], [25, "MOVE_AGILITY"], [28, "MOVE_DRILL_PECK"], [31, "MOVE_WILD_CHARGE"], [34, "MOVE_FEINT"], [37, "MOVE_THUNDER"], [40, "MOVE_DUAL_WINGBEAT"], [43, "MOVE_HURRICANE"], [46, "MOVE_SUPERCELL_SLAM"], [50, "MOVE_BRAVE_BIRD"]],
     "stats": [70, 105, 65, 120, 70, 70], "evYield": {"Speed": 2},
     "description": ["Electricity leaves its body on its own,", "but never as a large shock. In a", "thunderstorm, it tries to be struck", "by lightning as often as it can."],
     "abilities": ["ABILITY_DRIZZLE", "ABILITY_LIGHTNING_ROD", "ABILITY_NONE"],
     "eggGroups": ["EGG_GROUP_FLYING", "EGG_GROUP_FIELD"],
+    "tm": ["MOVE_TOXIC", "MOVE_HIDDEN_POWER", "MOVE_SUNNY_DAY", "MOVE_RAIN_DANCE", "MOVE_PROTECT", "MOVE_RETURN", "MOVE_DOUBLE_TEAM", "MOVE_FACADE", "MOVE_SECRET_POWER", "MOVE_REST", "MOVE_SUBSTITUTE", "MOVE_TAUNT", "MOVE_U_TURN", "MOVE_THUNDERBOLT", "MOVE_THUNDER", "MOVE_VOLT_SWITCH", "MOVE_CHARGE_BEAM", "MOVE_THUNDER_WAVE", "MOVE_WILD_CHARGE", "MOVE_BRAVE_BIRD", "MOVE_ROOST", "MOVE_TAILWIND", "MOVE_DEFOG", "MOVE_UPDRAFT", "MOVE_FLY", "MOVE_WEATHER_BALL", "MOVE_LIGHT_SCREEN", "MOVE_REFLECT", "MOVE_BATON_PASS", "MOVE_IRON_HEAD", "MOVE_FLASH", "MOVE_ROCK_SMASH", "MOVE_HYPER_BEAM"],
     "catchRate": 75, "expYield": 243, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 10
   },
+  "PUPOODLE": {"catchRate": 255, "expYield": 39, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 15},
+  "PURRPILLAR": {"catchRate": 120, "expYield": 72, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 15},
+  "LANYMPH": {"catchRate": 45, "expYield": 178, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 15},
   "GLOBSNAIL": {
     "category": "Snow Globe",
     "description": ["The slime trail it leaves behind is", "permafrost. Globsnail is only found in", "places where it freezes."],

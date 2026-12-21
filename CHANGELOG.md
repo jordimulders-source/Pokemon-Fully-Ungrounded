@@ -7112,6 +7112,23 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1563] - Pitaling-lijn: learnset-voorstel ronde 2
 - Jordi: "leap en rex iets meer moves". Voorstel ronde 2 voor Pitaleap en Pitarex in `POKEMON.md` → Pitaling-lijn (open).
 
-### [v.0.0.1564] - Skinguin: technische velden en voorstellen
+### [v.0.0.1564] - Sunova: technische velden en voorstellen
+- Catch rate 45, EXP 255, Medium Slow, egg group Grass, 50% en 20 cycli in de ROM en de battle sim.
+- Voorstellen ronde 1 (categorie, Pokédex, abilities, stats, evolutie, maten, signature move) in `POKEMON.md` → Sunova (open).
+
+### [v.0.0.1565] - Shuppetto: technische velden en voorstellen
+- Technische velden naar Banette in de ROM en de battle sim: catch rate 45, EXP 248, EV Attack 3, Fast, 25 cycli, vriendschap 35, Amorphous, 50% vrouwelijk.
+- Voorstellen ronde 1 (categorie, Pokédex, stats, abilities, evolutie, signature move, maten) in `POKEMON.md` → Shuppetto; wachten op Jordi.
+
+### [v.0.0.1566] - Guaraneye-lijn helemaal compleet: learnsets, TM's, egg moves, maten
+- Jordi: "Alles akkoord". Animatie Decoy Drop r1 goedgekeurd.
+- Guaraneye: 1 Astonish · 1 Leer · 4 Vine Whip · 8 Wrap · 12 Leech Seed · 16 Bullet Seed · 20 Scary Face · 24 Shadow Sneak · 28 Shadow Claw · 32 Seed Bomb · 36 Sucker Punch · 40 Synthesis · 44 Phantom Force.
+- Guarangle: 0 en 1 Decoy Drop · tot lv 32 gelijk aan Guaraneye · 35 Glare · 39 Sucker Punch · 43 Grav Apple · 47 Synthesis · 51 Phantom Force · 55 Strength Sap · 60 Power Whip.
+- Egg groups Grass/Amorphous, 50% vrouwelijk, 0,5 m / 3,0 kg en 1,9 m / 48,0 kg; TM's en egg moves in `POKEMON.md`. Geen `// VOORLOPIG` meer; game en battle sim bouwen.
+
+### [v.0.0.1567] - Hiking Trail goedgekeurd
+- Jordi: "Hiking Trail is goed" (90 power, bijeffecten per vorm, animatie r3). Gnome-lijn: alleen de evolutie Gnomad → Gnometrotter wacht nog op de gebieden.
+
+### [v.0.0.1568] - Skinguin: technische velden en voorstellen
 - In de ROM en de battle sim: groeisnelheid Fast, egg groups Water 1/Field, 50% vrouwelijk, 20 cycli, catch rate 45 (zoals Delibird), EXP 175.
 - Voorstellen voor categorie, abilities, stats, evolutie, maten en signature move in `POKEMON.md` → Skinguin (open).

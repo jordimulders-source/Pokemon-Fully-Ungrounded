@@ -6925,3 +6925,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1528] - Grainglass-lijn: technische velden, lore en voorstellen
 - Grainglass, Brainglass, Mainglass: catch rate 200/100/50, EXP 58/130/245, Medium Slow, 20 cycli (naar Solosis/Duosion/Reuniclus). In de ROM en de battle sim.
 - Lore van Grainglass, Brainglass en Mainglass (Jordi, letterlijk) en voorstellen ronde 2 (categorie, Pokédex, abilities, stats, evolutie, egg groups, geslacht, maten, signature move) in `POKEMON.md` → Grainglass-lijn; keuzes wachten op Jordi.
+
+### [v.0.0.1529] - Hornlet-lijn: lore en voorstellen ronde 2
+- Lore van Hornlet, Impalar en Kudoro (Jordi, letterlijk) in `POKEMON.md` → Hornlet-lijn.
+- Voorstellen Pokédex en abilities op basis van de lore; wachten op Jordi. Alleen documenten.

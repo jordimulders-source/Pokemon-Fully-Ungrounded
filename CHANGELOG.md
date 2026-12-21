@@ -6356,3 +6356,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Focus Blast mag wel als Tm en ja voor crown flare". Sunperor kan de Focus Blast-TM leren (`fu_data.json`).
 - Eigen animatie `gBattleAnimMove_CrownFlare` (`data/battle_anim_scripts_fu_h.s`, alleen bestaande sprites): achtergrond zonne-oranje, de gebruiker licht goud op, de kroon laait op in drie steeds bredere vlammengolven, daarna drie vuurballen naar het doelwit. De gebruiker blijft staan. GIF `docs/concept/moves/crown_flare/crown_flare_r1.gif` (2,2 s).
 - `make` en `make battlesim` bouwen; Crown Flare-tests slagen.
+
+### [v.0.0.1409] - Crown Flare-animatie goedgekeurd
+- Jordi: "Prima". Animatie ronde 1 van Crown Flare blijft zoals hij is; de Kiskiddo-lijn is daarmee helemaal af.

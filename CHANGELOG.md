@@ -7081,3 +7081,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Grass/Dragon, 50% en maten prima, kom met de learnset".
 - In de ROM en de battle sim: egg groups Grass/Dragon, 50% vrouwelijk, 0,4 m / 4,0 kg, 1,3 m / 28,0 kg, 2,4 m / 160,0 kg.
 - Voorstel learnsets, TM's en egg moves in `POKEMON.md` → Pitaling-lijn (open).
+
+### [v.0.0.1559] - Dundragoon: technische velden en voorstellen
+- In de ROM en de battle sim: catch rate 45, EXP 182, Medium Fast, Field, 50% vrouwelijk (naar Dudunsparce en Dunsparce), Pokédex-kleur geel in plaats van roze.
+- Voorstellen voor categorie, abilities, stats, evolutie en maten in `POKEMON.md` → Dundragoon (open).

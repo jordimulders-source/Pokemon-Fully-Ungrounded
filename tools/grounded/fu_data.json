@@ -345,6 +345,6 @@
   "GUMFISH": {"catchRate": 190, "expYield": 58, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20, "category": "Gummy", "description": ["Its body is so flexible that a single", "bounce can send it flying dozens of", "meters. It easily absorbs blows."], "abilities": ["ABILITY_LIMBER", "ABILITY_UNAWARE", "ABILITY_NONE"]},
   "BLOBBLE": {"catchRate": 75, "expYield": 164, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20, "category": "Grumpy", "description": ["It is always grumpy, and nothing ever", "cheers it up. Its droppings are all", "kinds of dessert delicacies."], "abilities": ["ABILITY_OBLIVIOUS", "ABILITY_UNAWARE", "ABILITY_NONE"], "stats": [120, 70, 100, 30, 60, 100], "evYield": {"HP": 2}},
   "SCRAPSTACK": {"catchRate": 180, "expYield": 65, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20, "evolutions": [["EVO_LEVEL", 15, "WAGOGOGON", "IF_TYPE_IN_PARTY, TYPE_GHOST"]]},
-  "WAGOGOGON": {"catchRate": 90, "expYield": 157, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20},
-  "HEXPRESS": {"catchRate": 45, "expYield": 250, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20}
+  "WAGOGOGON": {"catchRate": 90, "expYield": 157, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20, "category": "Joyride", "abilities": ["ABILITY_SPEED_BOOST", "ABILITY_ROCK_HEAD", "ABILITY_NONE"]},
+  "HEXPRESS": {"catchRate": 45, "expYield": 250, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 20, "category": "Ghost Train"}
 }

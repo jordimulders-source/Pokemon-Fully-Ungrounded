@@ -7031,7 +7031,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1549] - Jungle Runner: Speed ×2
 - Jordi: "Ja, zet Jungle Runner op ×2". Jungle Runner (Pitaling-lijn) verdubbelt nu de Speed op Grassy Terrain, zoals Surge Surfer op Electric Terrain; test bijgewerkt.
 
-### [v.0.0.1550] - Trail Mix wordt Hiking Trail: type naar de vorm van Gnometrotter
+### [v.0.0.1550] - Hornlet-lijn helemaal compleet, signature move Twin Blades
+- Jordi: "Alles overnemen" en "en bouw een animatie". Categorie, abilities, stats, evolutie, egg group, geslacht, maten, learnsets, TM's en egg moves van Hornlet, Impalar en Kudoro in de ROM en de battle sim (waarden in `POKEMON.md` → Hornlet-lijn).
+- Nieuwe move Twin Blades (Kudoro; Steel, fysiek, 90, 100%, 15 PP, hogere critkans, snijdend), test `test/battle/grounded/fu_twin_blades.c`.
+- Eigen animatie r1 (`data/battle_anim_scripts_fu_twin_blades.s`, `src/battle_anim_fu_twin_blades.c`): twee hoornzwaarden rijzen op, kruisen in een groet en houwen een X door het doelwit. GIF's: `docs/concept/moves/twin_blades/r1/`.
+
+### [v.0.0.1551] - Trail Mix wordt Hiking Trail: type naar de vorm van Gnometrotter
 - Jordi: "Hiking Trail is grappiger, en dan animatie, het idee was meer dat die per type verandert van de gnometrotter, dus of rock of ice of grass" · "niet afhankelijk van weer of omgeving".
 - Hiking Trail: fysiek, vast 90 power, 100 accuracy, 10 PP. Rock-vorm: Rock, 20% Accuracy −1; Ice-vorm: Ice, 10% bevriezen; Grass-vorm: Grass, 20% verlammen. Het movemenu toont het juiste type.
 - Animatie r2 per vorm (`docs/concept/moves/hiking_trail/r2/`; r1 = de oude weerversie); tests in `test/battle/grounded/fu_hiking_trail.c`.

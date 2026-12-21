@@ -134,7 +134,7 @@ Frame 2: categorie S, per script (geen Gemini).
 
 ## Wagogogon: bijlage `wagogogon_front_8x.png`
 
-### Rug
+### Rug (oud: bewerkprompt 21 dec, niet meer nodig: het oude beeld is goed, Jordi)
 ```
 ATTACH THE BACK SPRITE "wagogogon rug (licht afgekapt)" FROM THE WERKBANK, NOT THE FRONT.
 

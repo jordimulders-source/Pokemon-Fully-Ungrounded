@@ -6718,9 +6718,45 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Stellet (Jordi: "Staart klopt niet en weer te klein? Betere prompt?"): grootte nu in beeldbreedte (±80%), staart precies naar de front beschreven (kort, schuin omhoog naar links, eind met twee puntjes omhoog; geen sikkel of vin).
 - Wagogogon (Jordi: "pak de rug sprite die licht afgekapt was erbij, die was echt bijna goed, kijken we of gemini die kan fixen"): bewerkprompt die het oude Gemini-beeld (`rug_af/gemini/wagogogon.png`) als bijlage neemt en alleen de afgeknipte punt bovenaan laat afmaken; het beeld staat in de werkbank bij Wagogogon.
 
-### [v.0.0.1498] - Axolaunch-lijn: egg groups, geslacht, maten
+### [v.0.0.1498] - Flytron-lijn: categorie, stats Buzzquito, evolutie, maten, Pokédex
+- Jordi: "Robofly en Stinger, stats B, lv 30, maten prima pokedex flytron A en buzzquito B". In de ROM en de battle sim: categorie Robofly / Stinger; Buzzquito 70/110/80/55/60/105 (480), EV Attack 2; Flytron → Buzzquito lv 30; 0,3 m / 2,0 kg en 1,0 m / 6,5 kg; Pokédex Flytron A, Buzzquito B.
+- Open: stats Flytron, egg group, learnsets, TM's, egg moves.
+
+### [v.0.0.1499] - Axolaunch-lijn: egg groups, geslacht, maten
 - Jordi: "Amorphous/Fairy, 50% en maten prima, behalve dat pyrowyrm 20kg mag zijn".
 - In de ROM en de battle sim: Amorphous/Fairy, 50% vrouwelijk, Axolaunch 0,4 m / 3,0 kg, Pyrowyrm 3,5 m / 20,0 kg; Pokédex-schaal als Litwick en Dragonair.
 
 ### [v.0.0.1499] - Scrapstack-lijn: Scrap Heap, stats Hexpress, TM's en egg moves
 - Jordi: "Scrap Heap, stats Hexpress A, TM's en egg moves goed, def en sp def mag + 10 bij hexpress, sp atk 10 omlaaag en attack ook 10 omlaag". In de ROM en de battle sim: categorie Scrapstack Scrap Heap; Hexpress 75/115/90/45/80/120 (525, EV Atk 1 + Spe 2); TM's (19 voor alle drie, 11 extra voor Wagogogon/Hexpress, Hyper Beam alleen Hexpress); egg moves Self-Destruct, Metal Burst, Spikes, Block.
+
+### [v.0.0.1500] - Ruggen: Gengas en Supernyx nieuw, nieuwe prompts, knipproeven
+- Gengas en Supernyx: nieuwe Gemini-ruggen omgezet (af in de werkbank), in de ROM en de battle sim.
+- Nieuwe rugprompts in de werkbank (oude bewaard):
+  - Mainglass: de twee glazen dingen staan nu goed beschreven, een zandloper in de ene schouder en een scheikundige kolf met zand in de andere (de vorige prompt sprak ten onrechte van twee zwevende zandlopers naast het hoofd; fout van Claude).
+  - Ledinaut: twee vleugels (de vorige prompt sprak van één vleugel).
+  - Orbiwatch: kort en compact, "draai hem een halve slag om", alleen de achterkant van het hoofd beschreven.
+  - Wagogogon: de bewerkprompt is weg; het oude beeld in de ROM is goed (Jordi), alleen de onderkant nog knippen.
+- Proefvel `rug_af/gevecht/22dec/vel.png`: Hitmonchan (regional) nieuw zonder fix en met twee oog/mond-fixen (A, B), Wagogogon en Hexpress ongeknipt en met drie knipvarianten. Wacht op Jordi's keuze; nog niet in de ROM.
+
+### [v.0.0.1501] - Ruggen: omzetfout aan de boven-/linkerrand hersteld, Hexpress geknipt, Wagogogon af
+- **Omzetfout hersteld** (`gereedschap/natief.py`): het pixelraster begon pas bij de eerste gevonden grens, waardoor een rij of kolom die de boven- of linkerrand van het Gemini-beeld raakte wegviel. Wagogogon verloor zo de omlijning van zijn punt en leek in de game afgeknipt, terwijl het Gemini-beeld heel is (Jordi: "de bovenkant is in game wel afgeknipt", "hoe kan dat").
+- 41 ruggen opnieuw opgebouwd met de verloren rand terug: alleen pixels erbij aan de boven- of linkerkant, verder niets veranderd (ruggen met een handreparatie en afwijkende omzettingen overgeslagen).
+- Wagogogon: het oude beeld is goed (Jordi), nu met omlijning op de punt; af in de werkbank.
+- Hexpress: onderkant geknipt, knipvariant 2 (Jordi: "hexpress knipvariant no 2"), zodat hij niet boven het tekstvak zweeft.
+- Vel: `rug_af/gevecht/22dec/vel2_rand.png`.
+
+### [v.0.0.1502] - Ruggen: Ledinaut, Mamallpa, Regicosmo; prompts Mainglass en Orbiwatch
+- Ledinaut (twee vleugels) en Mamallpa: nieuwe Gemini-ruggen omgezet (af in de werkbank), in de ROM en de battle sim.
+- Regicosmo: nieuw Gemini-beeld; de bol in het midden was niet rond en is vervangen door de ronde bol uit de front, zonder ogen (Jordi: "Kan je dat niet fixen met wat handig copy paste werk?"). Grootte: zoom 0,93, binnen de Gen 3-marge voor een laatste vorm (0,90–1,14), maar aan de kleine kant (Regiaqua 1,09, Kunturay 1,02).
+- Stellet: een poging om de staart uit de front over te nemen staat op het vel. Die oogt blokkerig, omdat de staart uit de front 1,5× vergroot moest worden. Nog niet in de ROM.
+- Nieuwe rugprompts (oude bewaard):
+  - Mainglass: zandloper links en kolf rechts in beeld, zoals in de front; van elk zit de onderste helft in de schouder.
+  - Orbiwatch: de antennes wijzen naar de speler (naar ons toe, omhoog en naar links), niet weg naar rechtsboven.
+- Vel: `rug_af/gevecht/22dec/vel3.png`.
+
+### [v.0.0.1503] - Ruggen: Hitmonchan (regional), Mainglass, Orbiwatch; prompts Stellet en Regicosmo
+- Hitmonchan (regional), Mainglass en Orbiwatch: nieuwe Gemini-ruggen omgezet (af in de werkbank), in de ROM en de battle sim. Orbiwatch wordt niet meer gespiegeld (Jordi: "De panelen zijn verkeerd om, maar prima, laten we gewoon doen dat Orbiwatch zijn panelen kan bewegen zoals Porygon zijn voeten beweegt").
+- Nieuwe rugprompts (oude bewaard):
+  - Stellet: armen zonder klauwen; één staart, geen tweetand, geen dolfijn (Jordi). De vorige prompt vroeg zelf om "two tiny points" aan het eind van de staart.
+  - Regicosmo: groter, de planeet ongeveer twee derde van de beeldbreedte en hoog in beeld (Jordi: "Regicosmo weer te klein?"). De vorige prompt zette hem laag en op de halve breedte. In de ROM blijft de versie met de ronde bol uit de front.
+- Vel: `rug_af/gevecht/22dec/vel4.png`.

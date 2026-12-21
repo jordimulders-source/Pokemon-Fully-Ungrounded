@@ -16,7 +16,12 @@ def fit(e):
     return best
 _,px,phx=fit(dx); _,py,phy=fit(dy)
 print('pitch x %.3f fase %.2f | pitch y %.3f fase %.2f'%(px,phx,py,phy))
-xs=np.arange(phx+0.5+px/2,W,px); ys=np.arange(phy+0.5+py/2,H,py)
+# eerste celmidden zo ver mogelijk naar links/boven: anders valt een rij/kolom die de boven- of linkerrand raakt weg
+# (fout tot 21 dec: Wagogogon verloor zo de omlijning van zijn punt; Jordi: "de bovenkant is in game wel afgeknipt")
+x0=phx+0.5+px/2; y0=phy+0.5+py/2
+while x0-px>=px/4: x0-=px
+while y0-py>=py/4: y0-=py
+xs=np.arange(x0,W,px); ys=np.arange(y0,H,py)
 out=np.zeros((len(ys),len(xs),3),'uint8'); r=max(1,int(px/4))
 for j,y in enumerate(ys):
     for i,x in enumerate(xs):

@@ -2099,7 +2099,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .frontAnimId = ANIM_V_SHAKE_H_SLIDE,
         .enemyMonElevation = 0,
         .backPic = gMonBackPic_Hexpress,
-        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicSize = MON_COORDS_SIZE(64, 56),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Hexpress,
@@ -2548,14 +2548,15 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .speciesName = _("Flytron"),
         .cryId = CRY_FLYTRON,
         .natDexNum = NATIONAL_DEX_FLYTRON,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .categoryName = _("Robofly"),
+        .height = 3,
+        .weight = 20,
+        .description = COMPOUND_STRING(
+            "Its LED eyes can show all kinds of\n"
+            "emotions. It flies very fast and very\n"
+            "loudly as long as it is charged."),
+        .pokemonScale = 465,
+        .pokemonOffset = 21,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Flytron,
@@ -2579,6 +2580,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(Flytron)
+        .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_BUZZQUITO}),
         .levelUpLearnset = sFlytronLevelUpLearnset,
         .teachableLearnset = sFlytronTeachableLearnset,
         .eggMoveLearnset = sFlytronEggMoveLearnset,
@@ -2586,16 +2588,16 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_BUZZQUITO] = // "Buzzquito"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 70,
+        .baseAttack    = 110,
+        .baseDefense   = 80,
+        .baseSpeed     = 105,
+        .baseSpAttack  = 55,
+        .baseSpDefense = 60,
         .types = MON_TYPES(TYPE_POISON, TYPE_ELECTRIC),
         .catchRate = 75,
         .expYield = 165,
-        .evYield_HP = 1, // VOORLOPIG
+        .evYield_Attack = 2,
         .genderRatio = PERCENT_FEMALE(75),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
@@ -2606,14 +2608,15 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .speciesName = _("Buzzquito"),
         .cryId = CRY_BUZZQUITO,
         .natDexNum = NATIONAL_DEX_BUZZQUITO,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .categoryName = _("Stinger"),
+        .height = 10,
+        .weight = 65,
+        .description = COMPOUND_STRING(
+            "It turns toxic matter into poison and\n"
+            "electricity, charging itself up to deal\n"
+            "tremendously hard blows."),
+        .pokemonScale = 366,
+        .pokemonOffset = 2,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Buzzquito,
@@ -3323,7 +3326,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .frontAnimId = ANIM_V_SLIDE,
         .enemyMonElevation = 0,
         .backPic = gMonBackPic_Supernyx,
-        .backPicSize = MON_COORDS_SIZE(64, 48),
+        .backPicSize = MON_COORDS_SIZE(64, 56),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Supernyx,
@@ -5991,7 +5994,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .frontAnimId = ANIM_V_SLIDE_SLOW,
         .enemyMonElevation = 0,
         .backPic = gMonBackPic_Gengas,
-        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicSize = MON_COORDS_SIZE(64, 56),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Gengas,
@@ -6165,7 +6168,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .enemyMonElevation = 0,
         .backPic = gMonBackPic_OddishRegional,
-        .backPicSize = MON_COORDS_SIZE(48, 48),
+        .backPicSize = MON_COORDS_SIZE(56, 48),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_OddishRegional,
@@ -7501,7 +7504,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .frontAnimId = ANIM_FU_SHORYUKEN,
         .enemyMonElevation = 0,
         .backPic = gMonBackPic_HitmonchanRegional,
-        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicSize = MON_COORDS_SIZE(56, 64),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_HitmonchanRegional,

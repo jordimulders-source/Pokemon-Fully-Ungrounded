@@ -6577,6 +6577,32 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe moves: Derail (Ghost, fysiek, 120, ⅓ terugslag) en Full Steam (Steel, fysiek, kracht naar snelheidsverschil zoals Electro Ball); animaties voorlopig geleend (Head Charge, Steel Roller).
 - Voorstel learnset ronde 1 (botsmoves, Jordi: "Alle moves die razendsnel tegen iemand aan botsen zijn mogen erin") in `POKEMON.md` → Scrapstack-lijn.
 
-### [v.0.0.1472] - Derail en Full Steam: eigen animaties; learnset Scrapstack-lijn ronde 2–4
+### [v.0.0.1466] - Globsnail-lijn: stats, learnset, TM's, egg moves
+- Jordi: "1 blijft daarbij, 2 ook goed, bouw maar learnset". Cryomet alleen Perpetual Motion. Globsnail 50/40/75/45/55/20, Clionice 70/50/90/75/80/45.
+- Learnsets (Globsnail 15, Clionice 18, Cryomet 30 moves; Frost Breath en Icicle Spear als evolutiemove), TM's, egg moves (Curse, Stockpile, Spit Up, Swallow, Amnesia, Endure) en technische velden (naar de Swinub-lijn) in de ROM. Lijst in `POKEMON.md` → Globsnail-lijn.
+- Open: egg groups, lengte/gewicht.
+
+### [v.0.0.1467] - Gumfish-lijn compleet: geslacht, learnsets, TM's, egg moves
+- Jordi: "50% goed, learnset, TM's en egg moves ook".
+- In de ROM en de battle sim: 50% vrouwelijk; Gumfish 1 Tackle · 1 Water Gun · 4 Defense Curl · 8 Aqua Jet · 12 Rollout · 16 Bubble Beam · 20 Amnesia · 24 Bounce · 28 Body Slam · 32 Aqua Tail · 36 Double-Edge · 40 Hydro Pump; Blobble 0 Yawn + dezelfde moves + 33 Stockpile/Spit Up/Swallow · 38 Slack Off · 42 Body Press · 46 Curse.
+- TM's: Toxic, Hidden Power, Rain Dance, Hail, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Scald, Ice Beam, Blizzard, Icy Wind, Weather Ball, Super Splash, Seltzer Surge, Cold Shoulder, Surf, Waterfall, Dive, Strength, Rock Smash; Blobble ook Hyper Beam, Earthquake, Heavy Slam, Sludge Bomb. Egg moves: Soak, Haze, Mud Sport, Tickle, Mist, Belly Drum.
+- Lijn compleet (geen `// VOORLOPIG`).
+
+### [v.0.0.1468] - Pitaling-lijn: lore en technische velden
+- Lore van Pitaling, Pitaleap en Pitarex (Jordi, letterlijk) in `docs/concept/POKEMON.md` → Pitaling-lijn.
+- In de ROM en de battle sim: catch rate 235/120/45, EXP 42/102/255, Medium Slow, 20 cycli (naar Bounsweet/Steenee/Tsareena).
+- Voorstellen voor categorie, Pokédex, abilities, stats, evolutie, egg groups, geslacht en maten liggen bij Jordi.
+
+### [v.0.0.1469] - Globsnail-lijn: Rollout, Cryomet Flame Charge/Flare Blitz/Earthquake
+- Jordi: "Ik mis Rollout in de learnset, acid armor, cryomet mag nog flame charge, flare blitz, earthquake".
+- Rollout op lv 10 bij Globsnail, Clionice en Cryomet; Cryomet leert Flame Charge op lv 1 (is geen TM) en kan TM Flare Blitz en Earthquake leren. Acid Armor zat er al in (lv 16).
+
+### [v.0.0.1470] - Blobble: extra moves
+- Jordi: "Prima, doe allemaal maar". In de ROM en de battle sim: Blobble leert 1 Glare, 1 Sweet Scent, 1 Flail, 1 Chilling Water, 31 Spite, 35 Stomping Tantrum, 37 Torment, 44 Acid Armor; TM's Snarl en Taunt erbij.
+
+### [v.0.0.1471] - Blobble: geen signature move
+- Jordi: "Geen signature move, zoals Zapacha". Gumfish-lijn daarmee helemaal af.
+
+### [v.0.0.1473] - Derail en Full Steam: eigen animaties; learnset Scrapstack-lijn ronde 2–4
 - Jordi: "1 nee en ja maak nieuwe animaties voor de moves". Eigen animaties r1 (`data/battle_anim_scripts_fu_i.s`, `src/battle_anim_fu_i.c`): Derail (groene spookvlammen, high-speed-achtergrond, spookvuur naar het doelwit, roestig schroot, roestrode terugslag) en Full Steam (stoomstoten, roetgrijze snelheid, stoomwolk, staalsplinters). GIF's in `docs/concept/moves/derail/r1/` en `full_steam/r1/`.
-- Learnset-voorstellen ronde 2–4 (status-moves, Gyro Ball, Accelerock, Steamroller, Smokescreen alleen Hexpress lv 1, Gear Grind bij de evolutie, Derail lv 34; Jordi: "Metal claw is onzin, welke klauwen?") in `POKEMON.md`.
+- Learnset-voorstellen ronde 2–4 (status-moves, Gyro Ball, Accelerock, Steamroller, Smokescreen alleen Hexpress lv 1, Gear Grind bij de evolutie, Derail lv 34; Jordi: "Metal claw is onzin, welke klauwen?") in `POKEMON.md`. Jordi: "Nee astonish is geen evo move": alleen Gear Grind bij de evolutie, Astonish op lv 17.

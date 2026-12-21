@@ -6588,10 +6588,22 @@ static const u16 sPyrowyrmEggMoveLearnset[] = {
     MOVE_AMNESIA,
     MOVE_UNAVAILABLE,
 };
-static const u16 sSipmateEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sSipmateEggMoveLearnset[] = {
+    MOVE_SYNTHESIS,
+    MOVE_SOAK,
+    MOVE_INGRAIN,
+    MOVE_REFRESH,
+    MOVE_GRASS_WHISTLE,
+    MOVE_MIST,
     MOVE_UNAVAILABLE,
 };
-static const u16 sRowmateEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sRowmateEggMoveLearnset[] = {
+    MOVE_SYNTHESIS,
+    MOVE_SOAK,
+    MOVE_INGRAIN,
+    MOVE_REFRESH,
+    MOVE_GRASS_WHISTLE,
+    MOVE_MIST,
     MOVE_UNAVAILABLE,
 };
 static const u16 sFlytronEggMoveLearnset[] = {

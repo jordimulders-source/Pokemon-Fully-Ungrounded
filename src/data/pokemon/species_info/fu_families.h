@@ -4704,16 +4704,16 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_GLYPTITAN] = // "Glyptitan"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 105,
+        .baseAttack    = 75,
+        .baseDefense   = 180,
+        .baseSpeed     = 30,
+        .baseSpAttack  = 40,
+        .baseSpDefense = 90,
         .types = MON_TYPES(TYPE_ROCK, TYPE_NORMAL),
         .catchRate = 45,
         .expYield = 182,
-        .evYield_HP = 1, // VOORLOPIG
+        .evYield_Defense = 2,
         .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
         .eggCycles = 30,
         .friendship = STANDARD_FRIENDSHIP,

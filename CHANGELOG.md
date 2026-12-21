@@ -6966,7 +6966,15 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Lore van Sloshie, Saunowman en Yetitowel (Jordi, letterlijk) in `POKEMON.md` → Sloshie-lijn.
 - Voorstellen Pokédex, abilities en signature move op basis van de lore (open).
 
-### [v.0.0.1538] - Huacasa: technische velden, Pokédex, stats, learnset: compleet
+### [v.0.0.1538] - Mate-lijn helemaal compleet: learnsets, TM's, egg moves
+- Jordi: "Learnset goed, TM's en egg moves ook prima".
+- In de ROM en de battle sim: learnsets Sipmate (tot lv 40 Hydro Pump) en Rowmate (lv 0 Flip Turn; Helping Hand, Aqua Ring, Grassy Terrain op lv 1; Life Dew, Pollen Puff, Hydro Steam, Strength Sap, Wish, Water Spout), TM's (Rowmate ook Ice Beam, Super Splash, Waterfall), egg moves Synthesis, Soak, Ingrain, Refresh, Grass Whistle, Mist.
+- Geen `// VOORLOPIG` meer: de lijn is helemaal compleet.
+
+### [v.0.0.1539] - Glyptot-lijn: stats Glyptitan
+- Jordi: "Stats Glyptitan akkoord". In de ROM en de battle sim: 105/75/180/40/90/30 (HP/Atk/Def/SpA/SpD/Spe, 520), EV Defense 2.
+
+### [v.0.0.1540] - Huacasa: technische velden, Pokédex, stats, learnset: compleet
 - Technische velden naar Snorlax: catch rate 25, EXP 189, Slow, 40 cycli (in de ROM en de battle sim).
 - Jordi: "Temple, A, Arena Trap, Solid Rock, sp atk hoog en def hoog. Veel HP, die 530 build goed en speed 15, moet een van de traagste pokemon in de game zijn".
 - In de ROM en de battle sim: categorie Temple, Pokédex A, Arena Trap / Solid Rock, stats 120/50/140/125/80/15 (HP/Atk/Def/SpA/SpD/Spe, 530), EV Defense 2.

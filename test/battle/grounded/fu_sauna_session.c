@@ -4,12 +4,12 @@
 
 // Fully Ungrounded: Sauna Session, signature van Yetitowel (Jordi, 21 dec).
 
-SINGLE_BATTLE_TEST("Sauna Session: heelt de gebruiker helemaal en laat beide kanten slapen")
+SINGLE_BATTLE_TEST("Sauna Session: laat beide kanten slapen en heelt ze allebei helemaal")
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_SAUNA_SESSION) == EFFECT_SAUNA_SESSION);
         PLAYER(SPECIES_WOBBUFFET) { HP(1); MaxHP(400); Status1(STATUS1_POISON); Moves(MOVE_SAUNA_SESSION); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET) { HP(50); MaxHP(300); }
     } WHEN {
         TURN { MOVE(player, MOVE_SAUNA_SESSION); }
     } SCENE {
@@ -17,8 +17,10 @@ SINGLE_BATTLE_TEST("Sauna Session: heelt de gebruiker helemaal en laat beide kan
         HP_BAR(player, hp: 400);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
         STATUS_ICON(opponent, sleep: TRUE);
+        HP_BAR(opponent, hp: 300);
     } THEN {
         EXPECT_EQ(player->hp, 400);
+        EXPECT_EQ(opponent->hp, 300);
         EXPECT(player->status1 & STATUS1_SLEEP);
         EXPECT(!(player->status1 & STATUS1_POISON));
         EXPECT(opponent->status1 & STATUS1_SLEEP);
@@ -45,13 +47,14 @@ SINGLE_BATTLE_TEST("Sauna Session: Protect en Insomnia houden de tegenstander wa
     PARAMETRIZE { ability = ABILITY_KEEN_EYE; }
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET) { HP(1); MaxHP(400); Moves(MOVE_SAUNA_SESSION); }
-        OPPONENT(SPECIES_HOOTHOOT) { Ability(ability); }
+        OPPONENT(SPECIES_HOOTHOOT) { Ability(ability); HP(50); MaxHP(300); }
     } WHEN {
         TURN { MOVE(opponent, ability == ABILITY_INSOMNIA ? MOVE_CELEBRATE : MOVE_PROTECT); MOVE(player, MOVE_SAUNA_SESSION); }
     } THEN {
         EXPECT_EQ(player->hp, 400);
         EXPECT(player->status1 & STATUS1_SLEEP);
         EXPECT_EQ(opponent->status1, STATUS1_NONE);
+        EXPECT_EQ(opponent->hp, 50); // wie wakker blijft, heelt niet
     }
 }
 
@@ -70,17 +73,20 @@ SINGLE_BATTLE_TEST("Sauna Session: faalt als de gebruiker niet kan slapen")
     }
 }
 
-DOUBLE_BATTLE_TEST("Sauna Session: in een dubbelgevecht slaapt iedereen")
+DOUBLE_BATTLE_TEST("Sauna Session: in een dubbelgevecht slaapt en heelt iedereen")
 {
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET) { HP(1); MaxHP(400); Moves(MOVE_SAUNA_SESSION); }
-        PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WYNAUT);
+        PLAYER(SPECIES_WYNAUT) { HP(1); MaxHP(100); }
+        OPPONENT(SPECIES_WOBBUFFET) { HP(1); MaxHP(200); }
+        OPPONENT(SPECIES_WYNAUT) { HP(1); MaxHP(300); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_SAUNA_SESSION); }
     } THEN {
         EXPECT_EQ(playerLeft->hp, 400);
+        EXPECT_EQ(playerRight->hp, 100);
+        EXPECT_EQ(opponentLeft->hp, 200);
+        EXPECT_EQ(opponentRight->hp, 300);
         EXPECT(playerLeft->status1 & STATUS1_SLEEP);
         EXPECT(playerRight->status1 & STATUS1_SLEEP);
         EXPECT(opponentLeft->status1 & STATUS1_SLEEP);

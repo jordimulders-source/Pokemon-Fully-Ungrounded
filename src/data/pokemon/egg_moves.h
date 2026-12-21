@@ -6734,13 +6734,28 @@ static const u16 sImpalarEggMoveLearnset[] = {
 static const u16 sKudoroEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sMissingraphEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sMissingraphEggMoveLearnset[] = {
+    MOVE_RECYCLE,
+    MOVE_TRICK,
+    MOVE_EERIE_IMPULSE,
+    MOVE_METAL_SOUND,
+    MOVE_COPYCAT,
     MOVE_UNAVAILABLE,
 };
-static const u16 sErrorlogEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sErrorlogEggMoveLearnset[] = {
+    MOVE_RECYCLE,
+    MOVE_TRICK,
+    MOVE_EERIE_IMPULSE,
+    MOVE_METAL_SOUND,
+    MOVE_COPYCAT,
     MOVE_UNAVAILABLE,
 };
-static const u16 sMalhydraEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sMalhydraEggMoveLearnset[] = {
+    MOVE_RECYCLE,
+    MOVE_TRICK,
+    MOVE_EERIE_IMPULSE,
+    MOVE_METAL_SOUND,
+    MOVE_COPYCAT,
     MOVE_UNAVAILABLE,
 };
 static const u16 sGuaraneyeEggMoveLearnset[] = {

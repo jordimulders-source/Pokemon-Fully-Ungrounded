@@ -834,16 +834,16 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 
 ### Sunova (kosmische zonnebloem, evolutie van Sunflora; Grass → Grass → Grass/Cosmic)
 - **Al besloten (22 nov, `sprites/sunflora_evo/SPEC.md`):** waarom (Jordi): "sunflora heeft een evolutie nodig omdat het een van de allerzwakste pokemon is"; concept (Jordi, letterlijk): "het idee is dus dat Sunflora zo hard is gegaan op de fotosynthese dat die kosmische krachten heeft gekregen"; "hij is heel blij"; hij zweeft ("laten we hem maar zweven, dat is leuk").
-- **Technische velden (Claude, 21 dec):** groeisnelheid Medium Slow, egg group Grass, 50% en 20 cycli zoals Sunkern/Sunflora; catch rate 45, EXP 255. In de ROM.
-- **Voorstellen ronde 1 (Claude, 21 dec, keuze open):** Sunflora is in de repo 75/75/55/105/85/30 (425) met Heliotropism / Pollen Season.
-  - Categorie: A "Sunstar", B "Star Flower".
-  - Pokédex: A "It took photosynthesis so far that it gained cosmic powers. It floats around, beaming with joy.", B "Part plant, part star. It soaked up so much sunlight that it now shines by itself, always smiling."
-  - Abilities: A Mega Sol / Heliotropism (Mega Sol bestaat al in de code: zijn eigen moves werken alsof de zon schijnt), B Mega Sol / Levitate (zweeft), C Heliotropism / Levitate.
-  - Stats (HP/Atk/Def/SpA/SpD/Spe): A 90/75/75/135/100/50 (525, trage special kanon), B 80/60/70/130/90/95 (525, snel), C 110/70/95/110/110/30 (525, trage bulky special).
-  - Evolutie: A levelen terwijl hij Solar Beam kent (Sunflora leert hem op lv 31), B lv 40 overdag, C nog een Sun Stone.
-  - Maten: 1,5 m / 12,0 kg.
-  - Signature move: A **Starbloom** (Grass, special, 90/100, telt ook als Cosmic, zoals Flying Press), B **Photosynthesis** (Grass, status, Sp. Atk +1 en geneest 25%, in de zon 50%), C geen.
-- **Open:** alle keuzes hierboven, learnset, TM's, egg moves.
+- **Technische velden (Claude, 21 dec):** Medium Slow, egg group Grass, 50% en 20 cycli zoals Sunkern/Sunflora; catch rate 45, EXP 270, EV Sp. Atk 3. In de ROM.
+- **Keuzes (Jordi, 21 dec, op ronde 1 met advies overal A, letterlijk):** "akkoord, BST naar 540 en een cosmic attacking move die profiteert van mega sol".
+- **In de ROM (21 dec):** categorie Sunstar; Pokédex "It took photosynthesis so far that it gained cosmic powers. It floats around, beaming with joy."; Mega Sol / Heliotropism; stats 95/75/75/140/105/50 (HP/Atk/Def/SpA/SpD/Spe, 540; de 15 extra punten door Claude verdeeld: HP, Sp. Atk en Sp. Def elk +5); 1,5 m / 12,0 kg; Sunflora → Sunova bij een level-up terwijl hij Solar Beam kent (lv 31, of eerder met de TM).
+- **Signature move:** Starbloom (Grass, special, 90/100, telt ook als Cosmic) is akkoord, nog niet gebouwd. Open: komt de Cosmic-aanval ernaast of in plaats van Starbloom?
+- **Cosmic-aanval die profiteert van Mega Sol, voorstellen (Claude, 21 dec, keuze open):**
+  - A **Solar Storm** (Cosmic, special, 110/70, 10% brandwond; in de zon mist hij nooit).
+  - B **Zenith** (Cosmic, special, 80/100; in de zon 120 kracht).
+  - C **Daybreak** (Cosmic, special, 90/100; in de zon geneest de gebruiker de helft van de schade).
+- **Voorstel learnset (Claude, 21 dec, keuze open; Sunflora's moves op hetzelfde level, nieuw vet):** lv 0 **Cosmic-aanval**; lv 1 **Cosmic-aanval, Morning Sun, Cosmic Power, Stardust, Happy Hour**, Pound, Tackle, Growth; 4 Ingrain; 7 Absorb; 10 Mega Drain; 13 Leech Seed; 16 Razor Leaf; 19 Worry Seed; 22 Giga Drain; 25 Bullet Seed; 28 Petal Dance; 30 Pollen Haze; 31 Solar Beam; 34 Double-Edge; **36 Solar Flare**; 39 Sunny Day; **41 Weather Ball** (met Mega Sol altijd Fire); 43 Leaf Storm; **47 Synthesis**; 50 Petal Blizzard; **56 Gamma Burst**. Starbloom: lv 45 als hij naast de Cosmic-aanval komt.
+- **Voorstel TM's (Claude, 21 dec, keuze open):** alles wat Sunflora leert, plus Laser Beam, Trick Room en Flamethrower. Egg moves: geen eigen lijst (die zit bij Sunkern).
 
 ### Dundragoon (evolutie van Dunsparce; Normal/Ground → Dragon/Normal)
 - **Al besloten (8–21 nov, `sprites/dundragoon/SPEC.md`; Jordi, letterlijk):** "een evolutie die ik als kind altijd imagineerde, een lome grappige dragon evolutie van Dunsparce, jaaaren voordat Dudunsparce bestond. Het was meer een Drampa achtige draak". Type Dragon/Normal; komt in plaats van Dudunsparce (uit de ROM). Cry (19 dec): "een remix van dunsparce, maar dan trager, luier, groter, sterker".
@@ -873,6 +873,20 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Maten 1,7 m / 45,0 kg (Kricketune 1,0 m / 25,5 kg).
   - Signature move: A **Crescendo** (Fairy, fysiek, geluid, 40, elke beurt op rij sterker; profiteert in het begin van Technician), B **Downbeat** (Fairy, fysiek, 60, 100%, slag met de vinger, profiteert van Technician), C geen. De repo heeft nog geen fysieke Fairy-move van 60 of lager.
 - **Open:** lore, Pokédex, alle keuzes hierboven, learnset, TM's, egg moves.
+
+### Lunacrim (evolutie van Lunatone, bloedmaan; Rock/Cosmic)
+- **Al besloten:** Rock/Cosmic (Jordi, 21 nov); "hij is nu de brokkelende blood moon. Hij behoudt alleen oog en neus" (Jordi, 22 nov, `sprites/lunatone_evo/SPEC.md`); signature Crimson Moon (Cosmic, special, 90/100, 10 PP, heelt de helft van de schade, ×1,5 's nachts; Jordi, 20 dec, `COSMIC.md`), in de code met animatie. Tegenhanger: Solclipse (Solrock).
+- **Technische velden (Claude, 21 dec):** catch rate 45, Fast en 25 cycli zoals Lunatone; EXP 260 zoals Farigiraf (ook een late evolutie van een losse soort). In de ROM.
+- **Lunatone in de repo:** 90/55/115/105/95/30 (HP/Atk/Def/SpA/SpD/Spe, 490), alleen Levitate, genderloos, Mineral, 1,0 m / 168 kg, geen evolutie.
+- **Rock/Cosmic verdedigend (uit `types_info.h`):** zwak voor Fighting, Ground, Rock, Grass en Psychic; immuun voor Fairy; resisteert Fire (¼), Normal en Flying. Met Levitate valt Ground weg.
+- **Voorstellen ronde 1 (Claude, 21 dec; keuze open):**
+  - Categorie A "Blood Moon", B "Eclipse".
+  - Abilities A Levitate / Berserk (Sp. Atk +1 onder de halve HP, daarna heelt Crimson Moon hem terug), B Levitate / Bad Dreams (Lunatone leert Hypnosis), C nieuwe ability (werknaam Blood Tide: zweeft zoals Levitate, en helende aanvallen geven alle schade terug in plaats van de helft).
+  - Stats (HP/Atk/Def/SpA/SpD/Spe, alle 530) A 100/55/125/130/95/25 (trage beuker), B 110/55/120/115/110/20 (muur die zichzelf heelt), C 90/55/95/130/90/70 (afgebrokkeld: minder Defense, meer Speed).
+  - Evolutie A lv 40 met Solrock in het team (Solclipse dan andersom), B lv 40 's nachts, C Moon Stone. Crimson Moon bij de evolutie.
+  - Genderloos en Mineral zoals Lunatone; 1,5 m / 240,0 kg.
+- **Open:** lore van Jordi, daarna Pokédex; keuzes hierboven; learnset, TM's.
+
 
 ## Regional forms (besloten)
 - **Hitmontop: géén regional form, wel een nieuwe evolutie (capoeira), naam Hitmongroove** (Jordi, 7 nov) (Jordi, 5 nov: "zijn japanse naam is zelfs capoeira gebaseerd, dus we gaan hem alleen evolven"; Japans *Kapoerer*). De gewone Hitmontop blijft zoals hij is; hij krijgt een eigen, Braziliaans geïnspireerde evolutie die nog meer capoeira wordt. Hitmontop draait al op zijn kop (*pião de cabeça*), capoeira heeft ook de *ginga*, *bananeira*, *armada*, *negativa* en *meia lua*. **Zonder de rest van de Tyrogue-lijn.** Eerst alleen het ontwerp (Jordi, 5 nov: "ik wil puur naar design kijken, de rest komt daarna"). Richtingen in `IDEEEN.md` (5 nov): A mestre met berimbau (bananeira), B Besouro-kever (armada), C malandro (negativa). **Pose:** eenarmige handstand met V-split; **type Fighting/Ground** (Jordi 5 nov: "omdat die telkens aan de grond zit"; Dark past niet); ontwerp in `docs/concept/sprites/hitmontop_evo/SPEC.md`.

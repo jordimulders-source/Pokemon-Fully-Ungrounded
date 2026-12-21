@@ -2126,25 +2126,25 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .catchRate = 235,
         .expYield = 42,
         .evYield_Speed = 1,
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_GRASS, EGG_GROUP_DRAGON),
         .abilities = { ABILITY_JUNGLE_RUNNER, ABILITY_GRASS_PELT, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Pitaling"),
         .cryId = CRY_PITALING,
         .natDexNum = NATIONAL_DEX_PITALING,
         .categoryName = _("Dragonfruit"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 4,
+        .weight = 40,
         .description = COMPOUND_STRING(
             "It loves leaving fruit juice behind\n"
             "wherever it goes. Pokémon that like\n"
             "fruit gather around it."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonScale = 479,
+        .pokemonOffset = 19,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Pitaling,
@@ -2186,25 +2186,25 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .catchRate = 120,
         .expYield = 102,
         .evYield_Speed = 2,
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_GRASS, EGG_GROUP_DRAGON),
         .abilities = { ABILITY_JUNGLE_RUNNER, ABILITY_GRASS_PELT, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Pitaleap"),
         .cryId = CRY_PITALEAP,
         .natDexNum = NATIONAL_DEX_PITALEAP,
         .categoryName = _("Thicket"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 13,
+        .weight = 280,
         .description = COMPOUND_STRING(
             "Among the trees it is hard to catch.\n"
             "Once it leaves the greenery, it\n"
             "seems clumsy and out of place."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonScale = 293,
+        .pokemonOffset = 4,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Pitaleap,
@@ -2246,27 +2246,27 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .catchRate = 45,
         .expYield = 255,
         .evYield_Attack = 3,
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_GRASS, EGG_GROUP_DRAGON),
         .abilities = { ABILITY_JUNGLE_RUNNER, ABILITY_GRASS_PELT, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Pitarex"),
         .cryId = CRY_PITAREX,
         .natDexNum = NATIONAL_DEX_PITAREX,
         .categoryName = _("Guardian"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 24,
+        .weight = 1600,
         .description = COMPOUND_STRING(
             "It strikes with both its head and\n"
             "its tail. It spits sticky fruit juice\n"
             "to stop faster foes in their tracks."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .trainerScale = 369,
+        .trainerOffset = 7,
         .frontPic = gMonFrontPic_Pitarex,
         .frontPicSize = MON_COORDS_SIZE(64, 56),
         .frontPicYOffset = 1,

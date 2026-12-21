@@ -136,6 +136,21 @@ Frame 2: categorie S, per script (geen Gemini).
 
 ### Rug
 ```
+ATTACH THE BACK SPRITE "wagogogon rug (licht afgekapt)" FROM THE WERKBANK, NOT THE FRONT.
+
+This is a finished Gen 3 back sprite of my creature. It is almost perfect. Only one thing is wrong: at the very top, the wispy curled tip on top of the ghost's head is cut off by the top edge of the image.
+
+Make exactly the same image again, but move the whole creature a little DOWN (or make the whole picture a tiny bit smaller), so there is a small white margin above the tip, and draw the complete tip: a thin wispy curl that bends over, like the rest of the tip in this image. The bottom edge of the image may cut off a little more of the wagon and the slime instead.
+
+Change NOTHING else: same pose, same perspective, same wagon, same hand, same colors, same pixel art, same outline, same size of every part.
+
+AVOID: any other change; a new pose; a turned wagon; cutting off the tip; anything cut off by the left or right edge.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+### Rug (oud: Jordi 21 dec, wagen niet gedraaid)
+```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 
 Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body.

@@ -6582,22 +6582,10 @@ static const u16 sSipmateEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
 static const u16 sRowmateEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
     MOVE_UNAVAILABLE,
 };
-static const u16 sFlytronEggMoveLearnset[] = {
-    MOVE_FELL_STINGER,
-    MOVE_SCREECH,
-    MOVE_METAL_SOUND,
-    MOVE_ELECTROWEB,
-    MOVE_SKITTER_SMACK,
-    MOVE_FEINT,
+static const u16 sFlytronEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
     MOVE_UNAVAILABLE,
 };
-static const u16 sBuzzquitoEggMoveLearnset[] = {
-    MOVE_FELL_STINGER,
-    MOVE_SCREECH,
-    MOVE_METAL_SOUND,
-    MOVE_ELECTROWEB,
-    MOVE_SKITTER_SMACK,
-    MOVE_FEINT,
+static const u16 sBuzzquitoEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
     MOVE_UNAVAILABLE,
 };
 static const u16 sImpyreEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)

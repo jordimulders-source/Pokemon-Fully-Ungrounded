@@ -26443,6 +26443,6 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             .self = TRUE,
             .chance = 100,
         }),
-        .battleAnimScript = gBattleAnimMove_FieryDance, // tijdelijk: animatie van Fiery Dance
+        .battleAnimScript = gBattleAnimMove_CrownFlare,
     },
 };

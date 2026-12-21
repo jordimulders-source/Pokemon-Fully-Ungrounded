@@ -7065,5 +7065,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1555] - Twin Blades: animatie r1 goedgekeurd
 - Jordi: "ja heel tof". Alleen documenten.
 
-### [v.0.0.1556] - Calamity: animatie r2 (korter)
+### [v.0.0.1556] - Hoatoxin zonder Updraft
+- Jordi: "updraft vind ik niet logisch nee". De TM kwam er automatisch bij (regel voor soorten met Tailwind of Air Slash); Hoatoxin is nu uitgezonderd, in de game en de battle sim.
+- Stinkling kreeg zo ook Acid Rain, Overkill en Disco Inferno, buiten de goedgekeurde TM-lijst om; ook uitgezonderd.
+
+### [v.0.0.1557] - Calamity: animatie r2 (korter)
 - Jordi: "ja is iets aan de lange kant". Calamity-animatie van 5,8 naar 2,9 s: drie vuurballen in plaats van rondcirkelende dwaallichten, twee golven paarse helvlammen, snellere fades en flitsen. GIF in `docs/concept/moves/calamity/r2/`.

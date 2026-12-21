@@ -6540,3 +6540,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1457] - Gumfish-lijn: categorie, Pokédex, abilities, stats Blobble
 - Jordi: "Gummy en Grumpy" · "B en B" · "Allebei Unaware en Blobble Oblivious, Gumfish Limber. Stats A."
 - In de ROM en de battle sim: categorie Gummy / Grumpy, Pokédex B voor beide, Gumfish Limber / Unaware, Blobble Oblivious / Unaware, Blobble 120/70/100/60/100/30 (EV HP 2).
+
+### [v.0.0.1458] - Lanymph: grotere learnset (voorstel)
+- Jordi: "Lanymph mag veel meer moves leren" en "En de prikkelige moves zijn purrpillar only". Voorstel ronde 2 in `POKEMON.md` → Pupoodle-lijn.

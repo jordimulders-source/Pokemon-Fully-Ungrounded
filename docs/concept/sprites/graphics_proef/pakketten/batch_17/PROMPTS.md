@@ -132,6 +132,27 @@ Body plan (keep it): a rusty brown scrap wagon held together by a green ghost: r
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
+WHEELS (it went wrong before): every wheel is wrapped in the same green ghost smoke as in my image.
+
+AVOID: wheels without the green ghost smoke; my image with only the face removed; the wagon driving toward the left; anything cut off by the left, right or top edge of the image; a creature that is as small as in my image or smaller; a small creature with empty space around it; a steam locomotive with a chimney; clean shiny metal; the ghost missing.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+### Rug (oud: Jordi 21 dec, wielen)
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body.
+
+SIZE (the most important part, it went wrong before): draw the creature BIGGER in the image than in my image. Compared with the size of the whole image, its head is about 1.3 times as wide and 1.3 times as tall as the head in my image. To make room, the bottom edge of the image cuts off more of the lower body; the left, right and top still fit inside the image.
+
+TURN IT AROUND (it went wrong before: the last attempt was simply my image with the face removed): show the creature from the other side, really seen from behind. In my image the wagon drives toward the lower left; in the back sprite it drives away from the viewer toward the upper right, so we see the rear of the wagon, and the green ghost clouds stream backwards toward the lower left. Do not copy my image with the face erased.
+
+Body plan (keep it): a rusty brown scrap wagon held together by a green ghost: rust-brown and dark grey metal plates, wooden wheels wrapped in green ghost fire, green ghost clouds streaming backwards and a small green ghost riding on top; we see the back of the scrap wagon with its rusty plates, the wheels and the green ghost clouds; the green ghost face at the front is seen from the side at the right side so its wide grinning mouth is visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
 AVOID: my image with only the face removed; the wagon driving toward the left; anything cut off by the left, right or top edge of the image; a creature that is as small as in my image or smaller; a small creature with empty space around it; a steam locomotive with a chimney; clean shiny metal; the ghost missing.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
@@ -240,6 +261,25 @@ Resultaat:
 ## Supernyx: bijlage `supernyx_front_8x.png`
 
 ### Rug
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body.
+
+SIZE (the most important part, it went wrong before): draw the creature BIGGER in the image than in my image. Compared with the size of the whole image, its head is about 1.15 times as wide and 1.15 times as tall as the head in my image. To make room, the bottom edge of the image cuts off more of the lower body; the left, right and top still fit inside the image.
+
+Body plan (keep it): a purple dragon with a round body that has a bright exploding star (an orange-yellow burst with cracks) glowing in its chest, glowing red-orange cracks over the body, two pointed purple wings with fiery red-orange lower edges spread wide, breaking up at the tips into small loose purple shards, a purple tail curling upward with a red underside, and short legs; keep the proportions of my image: a compact round body that is not fat and not wider than it is tall, the head sits on the body exactly as in my image, without a visible neck, and two big wings that are bigger than the body and spread up and out from the back; we see its purple back with the glowing cracks, the two wings spread wide with the loose shards at their tips, and the curled tail at the LEFT side; the head is turned in profile over its shoulder at the right side so one glowing pale yellow and orange eye without a pupil is visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
+PROPORTIONS (it went wrong before): the head, the belly and the tail have the same sizes relative to each other as in my image: no neck appears, the head is not smaller compared with the belly than in my image, and the tail is not bigger than in my image.
+
+AVOID: a visible neck; a head that is smaller compared with the belly than in my image; a tail that is bigger than in my image; anything cut off by the left, right or top edge of the image; a creature that is as small as in my image or smaller; a small creature with empty space around it; a fat, wide or huge body; wings that look like arms; feathers; closed wings; a smiling or open mouth; horns.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+### Rug (oud: Jordi 21 dec, verhoudingen)
 ```
 This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
 

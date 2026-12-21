@@ -340,7 +340,8 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Gekozen (Jordi, 21 dec, letterlijk):** "Ja Cryomet, Snow Globe, Cracked Globe en Comet, Pokédex beide B" · "Cryomet nieuwe ability, wat doet ice scales? De twee ervoor A." · "Stats is even de vraag of een ice/cosmic type als wall zou kunnen fungeren. 24/44 goed". In de ROM: categorie Snow Globe / Comet; Pokédex B voor alle drie; Globsnail Shell Armor / Ice Body, Clionice Ice Body / Thick Fat; evolutie lv 24 en lv 44; 50% vrouwelijk. **"Cracked Globe" heeft 13 tekens, de ROM staat er 12 toe:** nog niet in de ROM, vraag aan Jordi.
 - **Ice/Cosmic verdedigend (uit `types_info.h`):** zwak voor Rock (4×), Fighting, Poison, Psychic; resisteert Water, Ice; immuun voor Fairy; Fire en Steel neutraal (Cosmic heft de Ice-zwaktes op). Stealth Rock kost 50%.
 - **Voorstellen nieuwe ability Cryomet en stats (Claude, 21 dec; open):** in de chat van 21 dec.
-- **Open:** ability Cryomet, stats, categorie Clionice (≤ 12 tekens), learnset, TM's, egg moves, technische velden.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "Broken Globe. Qua ability zou het leuk zijn om te verwijzen naar hoe die in een perpetual motion zit en niks hem tegenhoudt" · "Unbreakable klinkt wat algemeen". In de ROM: categorie Clionice Broken Globe.
+- **Open:** ability Cryomet (perpetual motion, niks houdt hem tegen; voorstellen in de chat van 21 dec), stats, learnset, TM's, egg moves, technische velden.
 
 ### Pupoodle-lijn (poedelmot; Bug/Normal → Bug/Fairy → Bug/Fairy)
 - **Al besloten (5–13 nov, zie "Venezolaanse poedelmot" hierboven):** Pupoodle (larve met poedelkenmerken, Bug/Normal) → Purrpillar (poesrups, Bug/Fairy) → Lanymph (poedelmot, Bug/Fairy).

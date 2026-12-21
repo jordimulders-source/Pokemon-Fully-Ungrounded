@@ -6529,7 +6529,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Stats goed, Bug/Field, maten goed, catch rate 25". In de ROM en de battle sim: Pupoodle 50/45/45/30/40/40 (EV HP 1), Purrpillar 70/40/80/50/80/35 (EV Defense 2), Bug/Field, 50% vrouwelijk, 0,4 m / 3,0 kg, 0,6 m / 5,0 kg, 1,1 m / 12,0 kg, catch rate Lanymph 25.
 - Voorstel learnset, TM's en egg moves in `POKEMON.md` → Pupoodle-lijn.
 
-### [v.0.0.1455] - Scrapstack-lijn: lore, evolutie Scrapstack, voorstellen
+### [v.0.0.1455] - Clionice: categorie Broken Globe
+- Jordi: "Broken Globe". In de ROM en de battle sim. Ability Cryomet: richting perpetual motion ("niks hem tegenhoudt"), voorstellen open.
+
+### [v.0.0.1456] - Scrapstack-lijn: lore, evolutie Scrapstack, voorstellen
 - Lore van Scrapstack, Wagogogon en Hexpress (Jordi, letterlijk) in `POKEMON.md` → Scrapstack-lijn.
 - In de ROM en de battle sim: Scrapstack evolueert vanaf lv 15 in Wagogogon met een Ghost-type in het team (Jordi). Technische velden naar de Honedge-lijn: catch rate 180/90/45, EXP 65/157/250, Medium Fast, 20 cycli.
 - Voorstellen (categorie, Pokédex, abilities, stats, egg group, geslacht, maten) in `POKEMON.md`; evolutie Wagogogon → Hexpress (aantal stat-verhogingen) nog open.

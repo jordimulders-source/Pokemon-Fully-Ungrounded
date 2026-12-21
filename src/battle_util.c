@@ -4763,6 +4763,20 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 }
             }
             break;
+        case ABILITY_ROCKET_START: // FU: Capykart (Jordi, 21 dec: "+1 attack boost voor elke priority move die die gebruikt")
+            if (gSpecialStatuses[battler].usedPriorityMove
+             && !gBattleStruct->unableToUseMove
+             && IsBattlerAlive(battler)
+             && !NoAliveMonsForEitherParty()
+             && CompareStat(battler, STAT_ATK, MAX_STAT_STAGE, CMP_LESS_THAN, ability))
+            {
+                gLastUsedAbility = ability;
+                gEffectBattler = gBattlerAbility = battler;
+                SetStatChange(battler, STAT_ATK, 1);
+                BattleScriptCall(BattleScript_AbilityStatChange);
+                effect = TRUE;
+            }
+            break;
         case ABILITY_BATTLE_BOND:
             {
                 if (NoAliveMonsForEitherParty()

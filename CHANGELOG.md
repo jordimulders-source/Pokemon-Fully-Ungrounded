@@ -6956,3 +6956,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Glitch, bug virus idd. pokedex A, B A" · "28 en daarna level 40 met nog een errorlog".
 - In de ROM en de battle sim: categorie Glitch / Bug / Virus, Pokédex-teksten, Missingraph. → Errorlog lv 28, Errorlog → Malhydra lv 40 met nog een Errorlog in het team.
 - Voorstellen nieuwe ability (hele lijn), nieuwe stats en signature move Glitch City in `POKEMON.md` → Missingraph.-lijn (open).
+
+### [v.0.0.1536] - Capykart: nieuwe ability (werknaam Rocket Start)
+- Jordi: "Capykart krijgt een +1 attack boost voor elke priority move die die gebruikt, nieuwe ability".
+- `ABILITY_ROCKET_START` in de game en de battle sim: Attack +1 na elke priority-move die hij uitvoert (ook bij een misser en bij Protect; niet als hij niet kan bewegen). Straight Line telt alleen de eerste keer op rij, want daarna heeft hij geen prioriteit. Test: `test/battle/grounded/fu_rocket_start.c`.

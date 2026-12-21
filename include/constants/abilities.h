@@ -357,6 +357,7 @@ enum __attribute__((packed)) Ability
     ABILITY_GRAVITY_WELL = 333, // FU: Stellet-lijn, Speed van tegenstanders -1 bij binnenkomst
     ABILITY_ACCRETION = 334, // FU: Singulord, Cosmic-moves doen niets en genezen 1/4 HP
     ABILITY_CARAPACE = 335, // FU: Glyptot-lijn, halve schade van Fighting en Ground
+    ABILITY_ROCKET_START = 336, // FU: Capykart, Attack +1 na elke priority-move die hij gebruikt (werknaam)
     ABILITIES_COUNT_GEN9,
     ABILITIES_COUNT = ABILITIES_COUNT_GEN9,
 };

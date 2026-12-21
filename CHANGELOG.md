@@ -6832,6 +6832,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - In de ROM en de battle sim: catch rate 45, EXP 60/147/300, groeisnelheid Slow, 40 cycli (zoals de andere pseudo's).
 - Voorstellen voor stats, abilities, evolutie, categorie en maten staan in `docs/concept/POKEMON.md` → Sputnot-lijn; lore wacht op Jordi.
 
-### [v.0.0.1516] - Missingraph.-lijn: technische velden en voorstellen
+### [v.0.0.1516] - Pitaling-lijn: evolutie lv 32 en 48
+- Jordi: "level 32 en 48". In de ROM en de battle sim: Pitaling → Pitaleap lv 32, Pitaleap → Pitarex lv 48.
+
+### [v.0.0.1517] - Missingraph.-lijn: technische velden en voorstellen
 - Missingraph., Errorlog en Malhydra: catch rate 190/60/30, EXP 65/163/268, Medium Fast, 20 cycli (naar Magnemite/Magneton/Magnezone); Missingraph. grijs in plaats van bruin in de Pokédex. In de ROM en de battle sim.
 - Voorstellen categorie, Pokédex, abilities, stats, evolutie, egg group en maten in `POKEMON.md` → Missingraph.-lijn (open).

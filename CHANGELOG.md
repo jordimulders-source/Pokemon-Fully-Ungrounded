@@ -6922,7 +6922,19 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - In de ROM en de battle sim: evolutie lv 35; Glyptot 65/60/105/30/70/25 (355), EV Defense 1; maten 0,7 m / 60 kg en 1,8 m / 900 kg.
 - Lore letterlijk vastgelegd; voorstellen stats Glyptitan, Pokédex, learnset, TM's en egg moves in `POKEMON.md` → Glyptot-lijn.
 
-### [v.0.0.1528] - Sputnot-lijn: lore, stats, abilities, evolutie
+### [v.0.0.1528] - Grainglass-lijn: technische velden, lore en voorstellen
+- Grainglass, Brainglass, Mainglass: catch rate 200/100/50, EXP 58/130/245, Medium Slow, 20 cycli (naar Solosis/Duosion/Reuniclus). In de ROM en de battle sim.
+- Lore van Grainglass, Brainglass en Mainglass (Jordi, letterlijk) en voorstellen ronde 2 (categorie, Pokédex, abilities, stats, evolutie, egg groups, geslacht, maten, signature move) in `POKEMON.md` → Grainglass-lijn; keuzes wachten op Jordi.
+
+### [v.0.0.1529] - Hornlet-lijn: lore en voorstellen ronde 2
+- Lore van Hornlet, Impalar en Kudoro (Jordi, letterlijk) in `POKEMON.md` → Hornlet-lijn.
+- Voorstellen Pokédex en abilities op basis van de lore; wachten op Jordi. Alleen documenten.
+
+### [v.0.0.1530] - Blasphlamous: Competitive
+- Jordi: "Competitive goede idd". In de ROM en de battle sim: Blasphlamous Moxie / Competitive (Defiant eruit).
+- GIF van de geleende Calamity-animatie (Infernal Parade): `docs/concept/moves/calamity/geleend/`.
+
+### [v.0.0.1531] - Sputnot-lijn: lore, stats, abilities, evolutie
 - Jordi: "Cosmodome is niet snel nee, trage special tank goede, abilities goede suggestie. 30 en 55 goed. Beacon, Satellite, Station".
 - In de ROM en de battle sim: Sputnot 40/35/65/70/55/35 (300), Orbiwatch 60/50/90/100/75/45 (420), Cosmodome 85/70/125/135/115/70 (600) (HP/Atk/Def/SpA/SpD/Spe); Levitate / Download; evolutie lv 30 en 55; genderloos, Mineral, maten.
 - Voorstellen Pokédex, learnset, TM's en egg moves in `docs/concept/POKEMON.md` → Sputnot-lijn.

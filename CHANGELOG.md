@@ -6831,3 +6831,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1517] - Pecklith-lijn: technische velden en voorstellen
 - Pecklith en Terroraxe: catch rate 45/45, EXP 71/177, Medium Fast, 30 cycli (naar Archen/Archeops). In de ROM en de battle sim.
 - Voorstellen categorie, abilities, stats, evolutie, egg group, geslacht en maten in `POKEMON.md` → Pecklith-lijn (open); lore en Pokédex wachten op Jordi.
+
+### [v.0.0.1518] - Pecklith-lijn: lore, categorie, abilities, evolutie, stats Pecklith, maten
+- Lore van Pecklith en Terroraxe (Jordi, letterlijk) in `POKEMON.md` → Pecklith-lijn. Jordi: "Je voorstellen zijn goed, lvl 35 evolutie, sharpness, moxie ook".
+- In de ROM en de battle sim: categorie Big Beak / Terror Bird; Pecklith Sharpness / Rock Head, 50/85/45/30/40/70 (320), EV Attack 1; Terroraxe Sharpness / Moxie; Pecklith → Terroraxe lv 35; Flying, 12,5% vrouwelijk; 0,6 m / 12,0 kg en 2,5 m / 180,0 kg.
+- Voorstellen Pokédex, learnset, TM's en egg moves in `POKEMON.md`; stats Terroraxe nog open.

@@ -404,6 +404,6 @@
   "GNOMETROTTER_ROCK": {"catchRate": 45, "expYield": 253, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20, "bodyColor": "BODY_COLOR_PINK"},
   "GNOMETROTTER_ICE": {"catchRate": 45, "expYield": 253, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20, "bodyColor": "BODY_COLOR_PINK"},
   "GNOMETROTTER_GRASS": {"catchRate": 45, "expYield": 253, "growthRate": "GROWTH_MEDIUM_SLOW", "eggCycles": 20, "bodyColor": "BODY_COLOR_PINK"},
-  "PECKLITH": {"catchRate": 45, "expYield": 71, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 30},
-  "TERRORAXE": {"catchRate": 45, "expYield": 177, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 30}
+  "PECKLITH": {"catchRate": 45, "expYield": 71, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 30, "gender": "PERCENT_FEMALE(12.5)", "eggGroups": ["EGG_GROUP_FLYING"], "trainerScale": 256, "trainerOffset": 0, "category": "Big Beak", "abilities": ["ABILITY_SHARPNESS", "ABILITY_ROCK_HEAD", "ABILITY_NONE"], "stats": [50, 85, 45, 70, 30, 40], "evYield": {"Attack": 1}, "height": 6, "weight": 120, "pokemonScale": 422, "pokemonOffset": 12, "evolutions": [["EVO_LEVEL", 35, "TERRORAXE"]]},
+  "TERRORAXE": {"catchRate": 45, "expYield": 177, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 30, "gender": "PERCENT_FEMALE(12.5)", "eggGroups": ["EGG_GROUP_FLYING"], "trainerScale": 423, "trainerOffset": 8, "category": "Terror Bird", "abilities": ["ABILITY_SHARPNESS", "ABILITY_MOXIE", "ABILITY_NONE"], "height": 25, "weight": 1800, "pokemonScale": 257, "pokemonOffset": 2}
 }

@@ -7153,3 +7153,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1572] - Lunacrim: technische velden en voorstellen ronde 1
 - Technische velden in de ROM en de battle sim: catch rate 45, EXP 260, Fast, 25 cycli.
 - Voorstellen voor categorie, abilities, stats, evolutie en maten in `POKEMON.md` → Lunacrim (open).
+
+### [v.0.0.1573] - Dundragoon: categorie, abilities, stats en maten
+- Jordi: "Overige overnemen". In de ROM en de battle sim: Lazy Dragon, Serene Grace / Comatose, 130/115/85/70/80/40 (HP/Atk/Def/SpA/SpD/Spe), EV HP 2, 2,6 m / 160,0 kg.
+- Voorstel learnset en TM's in `POKEMON.md` → Dundragoon (open).

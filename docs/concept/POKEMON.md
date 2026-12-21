@@ -856,7 +856,12 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Evolutie (Jordi, 21 dec, letterlijk):** "Nee hij evolueert zodra die een dragon move leert, ik kan alleen niet bedenken welke". Dus niet met Hyper Drill of op een gewoon level.
 - **Voorstel dragon move (Claude, 21 dec; open), geleerd door Dunsparce op lv 35 (tussen Coil 33 en Body Slam 36):** A Dragon Rush (fysiek, 100, 75%; leerde Dunsparce in gen 7 en 8 al), B Dragon Breath (special, 60, 100%, kan verlammen; een gaap die een drakenadem wordt), C een nieuwe gaap-brul-move. Advies: A.
 - **Gekozen (Jordi, 21 dec, letterlijk):** "Dragon Rush op lv 35". In de ROM: Dunsparce leert Dragon Rush op lv 35 en evolueert zodra hij die move kent.
-- **Open:** lore (daarna Pokédex), categorie, abilities, stats, maten, learnset, TM's, egg moves.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "Overige overnemen". In de ROM: categorie Lazy Dragon, Serene Grace / Comatose, 130/115/85/70/80/40 (520, HP/Atk/Def/SpA/SpD/Spe), 2,6 m / 160,0 kg; EV HP 2 en Pokédex-schaal als Beartic (Claude).
+- **Let op:** Dragon Rush is ook TM95 en Dunsparce kan die TM leren; dan evolueert hij bij de eerstvolgende level-up, ook vóór lv 35. Vraag aan Jordi of dat mag.
+- **Voorstel learnset (Claude, 21 dec; open):** 0 Yawn · 1 Yawn · 1 Snore · 1 Sleep Talk (Snore en Sleep Talk werken altijd met Comatose) · 1 Dragon Rush · 1 Hyper Drill · 1 Defense Curl · 1 Mud-Slap · 4 Rollout · 8 Spite · 12 Bulldoze · 15 Glare · 18 Poison Fang · 21 Bounce · 25 Drill Run · 30 Milk Drink · 32 Hyper Drill · 33 Coil · 35 Dragon Rush · 38 Body Slam · 42 Dragon Tail · 46 Dig · 50 Roost · 54 Double-Edge · 59 Outrage · 64 Giga Impact (moet daarna uitrusten).
+- **Voorstel TM's (Claude, 21 dec; open):** Toxic, Hidden Power, Sunny Day, Rain Dance, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Hyper Beam, Dragon Pulse, Dragon Rush, Earthquake, Earth Power, Dig, High Horsepower, Heavy Slam, Rock Tomb, Stone Edge, Stealth Rock, Sandstorm, Roost, Flamethrower, Fire Blast, Ice Beam, Blizzard, Thunderbolt, Thunder, Thunder Wave, Shadow Ball, Fly, Strength, Rock Smash.
+- Egg moves lopen via Dunsparce.
+- **Open:** lore (daarna Pokédex), learnset, TM's, de TM-vraag.
 
 ### Krickestro (Kricketune-evolutie, dirigent; Bug → Bug → Bug/Fairy)
 - **Al besloten (22 nov, `sprites/kricketune_evo/SPEC.md`):** "Kricketune-evolutie die echt een dirigent wordt", Bug/Fairy, "hij moet ook een duidelijke 3e fase zijn", "groter en grootser dan kricketune", "grootser als in een echte maestro, professioneel, die een zaal en orkest uitstekend beheerst". Het stokje is één vinger: "ja het stokje kan 1 vinger zijn die als stok fungeert en tevens als wapen, zoals een krab ook 1 grotere klauw kan hebben".

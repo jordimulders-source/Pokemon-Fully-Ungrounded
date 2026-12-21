@@ -6956,3 +6956,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Glitch, bug virus idd. pokedex A, B A" · "28 en daarna level 40 met nog een errorlog".
 - In de ROM en de battle sim: categorie Glitch / Bug / Virus, Pokédex-teksten, Missingraph. → Errorlog lv 28, Errorlog → Malhydra lv 40 met nog een Errorlog in het team.
 - Voorstellen nieuwe ability (hele lijn), nieuwe stats en signature move Glitch City in `POKEMON.md` → Missingraph.-lijn (open).
+
+### [v.0.0.1536] - Mate-lijn helemaal compleet: learnsets, TM's, egg moves
+- Jordi: "Learnset goed, TM's en egg moves ook prima".
+- In de ROM en de battle sim: learnsets Sipmate (tot lv 40 Hydro Pump) en Rowmate (lv 0 Flip Turn; Helping Hand, Aqua Ring, Grassy Terrain op lv 1; Life Dew, Pollen Puff, Hydro Steam, Strength Sap, Wish, Water Spout), TM's (Rowmate ook Ice Beam, Super Splash, Waterfall), egg moves Synthesis, Soak, Ingrain, Refresh, Grass Whistle, Mist.
+- Geen `// VOORLOPIG` meer: de lijn is helemaal compleet.

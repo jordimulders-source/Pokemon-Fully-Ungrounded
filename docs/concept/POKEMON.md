@@ -441,7 +441,8 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Voorstellen abilities ronde 2 (Claude, 21 dec; open), dezelfde voor de hele lijn (zoals Gible: Sand Veil / Rough Skin):** nieuwe ability = Speed ×1,5 op Grassy Terrain (Surge Surfer voor gras), naam A "Undergrowth", B "Jungle Runner". Tweede ability A Tangling Hair (plakkerig fruitsap: wie hem met contact raakt, Speed −1), B Ripen, C Grass Pelt (Defense ×1,5 op Grassy Terrain). Grassy Terrain dan ook in de learnset (de lijn zet het zelf neer).
 - **Voorstellen evolutie (Claude, 21 dec; open):** A lv 24 en 48 (zoals Gible), B lv 38 en 48 (zoals Axew), C lv 30 en 48.
 - **Gekozen (Jordi, 21 dec, letterlijk):** "tangling hair slaat nergens op want ze hebben geen haren. Jungle Runner en Grass Pelt, en ja dat is goed" (het "ja" op de vraag of de stats van Pitaling en Pitaleap goed zijn). In de ROM: hele lijn **Jungle Runner / Grass Pelt**; **Jungle Runner** = nieuwe ability, Speed ×1,5 op Grassy Terrain (`ABILITY_JUNGLE_RUNNER`, test `test/battle/grounded/fu_jungle_runner.c`; het echte Surge Surfer is ×2); Pitaling 50/55/45/40/45/60 (295, EV Speed 1), Pitaleap 65/80/60/50/55/100 (410, EV Speed 2) (EV's: Claude).
-- **Open:** evolutie (A lv 24/48, B 38/48, C 30/48), Grassy Terrain in de learnset, egg groups, geslacht, maten, learnset, TM's, egg moves.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "level 32 en 48". In de ROM: Pitaling → Pitaleap lv 32, Pitaleap → Pitarex lv 48. Vraag Jordi: "zou jungle runner zoals surge surfer te overpowered worden?" (×2 in plaats van ×1,5; antwoord in de chat van 21 dec, keuze open).
+- **Open:** Jungle Runner ×1,5 of ×2, Grassy Terrain in de learnset, egg groups, geslacht, maten, learnset, TM's, egg moves.
 
 ### Axolaunch-lijn (vuurwerk; Fire/Fairy → Fire/Fairy)
 - **Al besloten (16–27 nov, `IDEEEN.md` → Vuurwerk, `sprites/vuurwerk_fase1/SPEC.md`, `sprites/vuurwerk_fase3/SPEC.md`):** 2 fases (Jordi, 27 nov: "fase 2 is geschrapt en fase 3 is fase 2 geworden"); Axolaunch (vuuraxolotl die uit de rechtopstaande vuurpijl komt) → Pyrowyrm (vuurwerkslang uit de staartpijl). Pitch #83: "een pijl die ontploft in kleuren; Explosion-achtige moves zonder dat hij flauwvalt, maar wel met een afkoeltijd." Jordi (16 nov): "Is een pokemon die boze geesten verjaagt".
@@ -516,6 +517,19 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Geslacht: A 50%, B alleen mannelijk (open sinds 22 nov: "daar moet ik nog even over nadenken"). Egg groups Fairy/Human-Like.
   - Maten: Gnomini 0,3 m / 5 kg, Gnomad 0,7 m / 20 kg, Gnometrotter 1,1 m, Rock 120 kg, Ice 60 kg, Grass 45 kg.
 - **Open:** lore van Jordi, daarna categorie en Pokédex; alle voorstellen hierboven; learnset, TM's, egg moves.
+
+### Sputnot-lijn (Spoetnik → satelliet → ruimtestation; Steel/Cosmic, pseudo)
+- **Al besloten (17–25 nov, `IDEEEN.md` → Steel/Cosmic-lijn, `sprites/satelliet_lijn/SPEC.md`, `sprites/satelliet_fase2/SPEC.md`, `sprites/satelliet_fase3/SPEC.md`):** pure machine met eigen persoonlijkheid (zoals Klink, Magnemite, Porygon), 1 oog, wordt per fase groter en complexer; Sputnot is onderdeel van Orbiwatch en Cosmodome; de lijn is de pseudo, naast de Stellet-lijn.
+- **Over Cosmodome (Jordi, 19 dec, bij de cries, letterlijk):** "Het hele idee van cosmodome is dat het op een nette ordenlijke satelliet lijkt, maar dat die helemaal rogue is gegaan"
+- **Signature moves (Jordi, 20 dec, `COSMIC.md`; zitten in de code):** Orbital Strike (90, raakt altijd, ook in Fly/Dig/Dive; voorlopig special, volgt uit de stats) en Docking (geneest 50%, Def +1). Jordi: "Wordt docking niet te sterk? Of misschien kunnen we daar gewoon in de stats rekening mee houden".
+- **Technische velden (Claude, 21 dec, naar de andere pseudo's in de repo):** catch rate 45, EXP 60/147/300, Slow, 40 cycli. In de ROM.
+- **Voorstellen (Claude, 21 dec; keuze open):** (stats HP/Atk/Def/SpA/SpD/Spe)
+  - Stats Cosmodome A 85/70/125/135/115/70 (600, trage special tank met Docking), B 80/70/95/145/90/120 (600, snelle special sweeper; Docking minder sterk door lagere bulk). Sputnot 40/35/65/70/55/35 (300), Orbiwatch 60/50/90/100/75/45 (420) bij A; 40/35/45/75/45/60 (300) en 60/50/70/105/65/70 (420) bij B.
+  - Abilities A hele lijn Levitate / Download, B Levitate / Analytic, C Cosmodome krijgt een nieuwe ability Signal Jam (tegenstanders kunnen de beurt dat hij binnenkomt geen statusmoves gebruiken) naast Levitate.
+  - Evolutie A lv 25 en 50, B lv 30 en 55.
+  - Categorie Sputnot A "Beacon", B "Signal"; Orbiwatch A "Satellite", B "Observer"; Cosmodome A "Station", B "Rogue Base" (max. 12 tekens).
+  - Genderloos, egg group Mineral. Maten 0,6 m / 83,6 kg (de echte Spoetnik), 1,8 m / 280,0 kg, 12,0 m / 999,9 kg.
+- **Open:** lore van alle drie (Jordi), daarna Pokédex; alle voorstellen hierboven, learnset, TM's, egg moves.
 
 ## Regional forms (besloten)
 - **Hitmontop: géén regional form, wel een nieuwe evolutie (capoeira), naam Hitmongroove** (Jordi, 7 nov) (Jordi, 5 nov: "zijn japanse naam is zelfs capoeira gebaseerd, dus we gaan hem alleen evolven"; Japans *Kapoerer*). De gewone Hitmontop blijft zoals hij is; hij krijgt een eigen, Braziliaans geïnspireerde evolutie die nog meer capoeira wordt. Hitmontop draait al op zijn kop (*pião de cabeça*), capoeira heeft ook de *ginga*, *bananeira*, *armada*, *negativa* en *meia lua*. **Zonder de rest van de Tyrogue-lijn.** Eerst alleen het ontwerp (Jordi, 5 nov: "ik wil puur naar design kijken, de rest komt daarna"). Richtingen in `IDEEEN.md` (5 nov): A mestre met berimbau (bananeira), B Besouro-kever (armada), C malandro (negativa). **Pose:** eenarmige handstand met V-split; **type Fighting/Ground** (Jordi 5 nov: "omdat die telkens aan de grond zit"; Dark past niet); ontwerp in `docs/concept/sprites/hitmontop_evo/SPEC.md`.

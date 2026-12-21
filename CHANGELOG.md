@@ -7013,3 +7013,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1546] - Glyptot-lijn helemaal compleet: categorie, egg group, geslacht
 - Jordi: "Alle drie goed". In de ROM en de battle sim: categorie Armored / Bulwark, egg group Field, 12,5% vrouwelijk.
 - Geen `// VOORLOPIG` meer: de lijn is helemaal compleet.
+
+### [v.0.0.1547] - Stinkling-lijn helemaal compleet: learnsets, TM's, egg moves
+- Jordi: "learnsets, TM's en egg moves akkoord, geen Fly".
+- In de ROM en de battle sim: learnsets Stinkling (16) en Hoatoxin (25), TM's (18/26, geen Fly) en egg moves (Pluck, Fake Tears, Toxic Spikes, Parting Shot, Feather Dance). Geen `// VOORLOPIG` meer.

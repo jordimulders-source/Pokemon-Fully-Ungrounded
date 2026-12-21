@@ -6543,3 +6543,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1458] - Lanymph: grotere learnset (voorstel)
 - Jordi: "Lanymph mag veel meer moves leren" en "En de prikkelige moves zijn purrpillar only". Voorstel ronde 2 in `POKEMON.md` → Pupoodle-lijn.
+
+### [v.0.0.1459] - Lanymph: learnsetvoorstel ronde 3
+- Jordi: "Tri Attack is niet logisch. Nuzzle ook Purrpillar only. Geef Lanymph nog een late level cosmic move". Tri Attack eruit, Nuzzle alleen Purrpillar, Lanymph lv 59 Lunar Blessing (`POKEMON.md` → Pupoodle-lijn).

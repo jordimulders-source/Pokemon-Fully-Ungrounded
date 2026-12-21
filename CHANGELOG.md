@@ -6810,3 +6810,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Mischief, Archfiend, Pokédex B, Prankster/Flash Fire, Moxie/Defiant. Level 32 evolutie. gehoorzaamheid blijft alleen lore". "Field/Human Like. 75% mannelijk."
 - In de ROM en de battle sim: categorie Mischief / Archfiend, Pokédex B, Impyre Prankster / Flash Fire, Blasphlamous Moxie / Defiant, Impyre → Blasphlamous lv 32, Field/Human-Like, 25% vrouwelijk.
 - Voorstellen signature move Blasphlamous in `POKEMON.md` (open).
+
+### [v.0.0.1514] - Gnome-lijn: technische velden en voorstellen
+- Gnomini, Gnomad en Gnometrotter (Rock/Ice/Grass): catch rate 190/90/45, EXP 59/133/253, Medium Slow, 20 cycli, Pokédex-kleur roze, in de ROM en de battle sim.
+- Voorstellen voor evolutie, stats, abilities, geslacht en maten in `docs/concept/POKEMON.md` → Gnome-lijn; lore wacht op Jordi.

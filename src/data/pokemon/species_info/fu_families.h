@@ -683,25 +683,27 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .types = MON_TYPES(TYPE_BUG),
         .catchRate = 255,
         .expYield = 52,
-        .evYield_Speed = 1,
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .evYield_HP = 1,
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 15,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG),
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_INTIMIDATE, ABILITY_RATTLED, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Tillegs"),
         .cryId = CRY_TILLEGS,
         .natDexNum = NATIONAL_DEX_TILLEGS,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .categoryName = _("Crane Fly"),
+        .height = 11,
+        .weight = 30,
+        .description = COMPOUND_STRING(
+            "It means no harm, but people panic at\n"
+            "the sight of it. Their anger makes it\n"
+            "sad, and when startled it drops a leg\n"
+            "and flees. An endless cycle."),
+        .pokemonScale = 302,
+        .pokemonOffset = 9,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Tillegs,
@@ -725,6 +727,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(0, 14, SHADOW_SIZE_M)
         FOOTPRINT(Tillegs)
+        .evolutions = EVOLUTION({EVO_LEVEL, 22, SPECIES_HARVESTILT}),
         .levelUpLearnset = sTillegsLevelUpLearnset,
         .teachableLearnset = sTillegsTeachableLearnset,
         .eggMoveLearnset = sTillegsEggMoveLearnset,
@@ -742,7 +745,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .catchRate = 90,
         .expYield = 158,
         .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 15,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
@@ -752,16 +755,18 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .speciesName = _("Harvestilt"),
         .cryId = CRY_HARVESTILT,
         .natDexNum = NATIONAL_DEX_HARVESTILT,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .categoryName = _("Harvestman"),
+        .height = 30,
+        .weight = 850,
+        .description = COMPOUND_STRING(
+            "It put its large, creepy frame to good\n"
+            "use. Its strong, versatile legs can\n"
+            "plow fields and do all kinds of farm\n"
+            "work. Farmers value it greatly."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .trainerScale = 369,
+        .trainerOffset = 7,
         .frontPic = gMonFrontPic_Harvestilt,
         .frontPicSize = MON_COORDS_SIZE(64, 56),
         .frontPicYOffset = 0,

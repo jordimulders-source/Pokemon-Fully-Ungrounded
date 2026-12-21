@@ -7112,6 +7112,14 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1563] - Pitaling-lijn: learnset-voorstel ronde 2
 - Jordi: "leap en rex iets meer moves". Voorstel ronde 2 voor Pitaleap en Pitarex in `POKEMON.md` → Pitaling-lijn (open).
 
-### [v.0.0.1564] - Lunacrim: technische velden en voorstellen ronde 1
+### [v.0.0.1564] - Sunova: technische velden en voorstellen
+- Catch rate 45, EXP 255, Medium Slow, egg group Grass, 50% en 20 cycli in de ROM en de battle sim.
+- Voorstellen ronde 1 (categorie, Pokédex, abilities, stats, evolutie, maten, signature move) in `POKEMON.md` → Sunova (open).
+
+### [v.0.0.1565] - Shuppetto: technische velden en voorstellen
+- Technische velden naar Banette in de ROM en de battle sim: catch rate 45, EXP 248, EV Attack 3, Fast, 25 cycli, vriendschap 35, Amorphous, 50% vrouwelijk.
+- Voorstellen ronde 1 (categorie, Pokédex, stats, abilities, evolutie, signature move, maten) in `POKEMON.md` → Shuppetto; wachten op Jordi.
+
+### [v.0.0.1566] - Lunacrim: technische velden en voorstellen ronde 1
 - Technische velden in de ROM en de battle sim: catch rate 45, EXP 260, Fast, 25 cycli.
 - Voorstellen voor categorie, abilities, stats, evolutie en maten in `POKEMON.md` → Lunacrim (open).

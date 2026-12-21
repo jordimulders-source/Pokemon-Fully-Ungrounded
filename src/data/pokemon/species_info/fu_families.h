@@ -5049,9 +5049,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Lazy Dragon"),
         .height = 26,
         .weight = 1600,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It dreamed so much of flying with its\n"
+            "small wings that one day it actually\n"
+            "could. Proof that manifesting works."),
         .pokemonScale = 266,
         .pokemonOffset = 3,
         .trainerScale = 399,

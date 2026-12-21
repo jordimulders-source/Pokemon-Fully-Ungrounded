@@ -6978,3 +6978,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "nee we gaan geen nieuwe sprites maken voor nu, later mogelijk wel, pokedex A, B, A en een signature move steel met zwaarden ok".
 - In de ROM en de battle sim: Pokédex-teksten van Hornlet, Impalar en Kudoro.
 - Voorstellen naam signature move, learnset, TM's en egg moves in `POKEMON.md` → Hornlet-lijn (open).
+
+### [v.0.0.1541] - Stinkling-lijn: Pokédex, abilities, stats, evolutie
+- Jordi: "A, B, C akkoord, corrosion ook idd, akkoord".
+- In de ROM en de battle sim: Stinkbird / Plague Mask, Pokédex A / B, Stinkling Stench / Poison Point 50/60/45/50/45/65 (315), Hoatoxin Corrosion / Merciless 75/65/65/115/75/105 (500), Stinkling → Hoatoxin lv 32, egg group Flying, 50% vrouwelijk, 0,4 m / 3,5 kg en 1,6 m / 24,0 kg.
+- Voorstel learnsets, TM's en egg moves in `POKEMON.md` (open).

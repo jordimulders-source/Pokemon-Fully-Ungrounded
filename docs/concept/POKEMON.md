@@ -478,7 +478,14 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Stinkling A: "A clumsy chick with a terrible smell. / Few foes dare come near, as the odor / actively harms the body." B: "It is rarely hunted. Its foul stench / makes the body ill, so nothing dares / to approach this clumsy bird."
   - Hoatoxin A: "Through fermentation, it brews toxins / so strong that there is nothing they / cannot poison." B: "It has mastered fermentation to make / extremely strong poisons. Not even / steel is safe from them." (steel = Corrosion, toevoeging Claude)
 - **Bij de lore (Claude):** Corrosion past letterlijk bij "alles kan vergiftigen"; Stench bij de geur van Stinkling.
-- **Open:** Pokédex, alle voorstellen hierboven, learnset, TM's, egg moves.
+- **Extra voorstel abilities Stinkling (Claude, 21 dec):** C Stench / Poison Point (wie hem aanraakt kan vergiftigd raken).
+- **Gekozen (Jordi, 21 dec, letterlijk):** "A, B, C akkoord, corrosion ook idd, akkoord" (in de volgorde van het bericht: Pokédex Stinkling A, Pokédex Hoatoxin B, abilities Stinkling C, Corrosion bij Hoatoxin, en de rest van het voorstel). In de ROM: categorie Stinkbird / Plague Mask; Stinkling Stench / Poison Point, 50/60/45/50/45/65 (315), EV Speed 1 (Claude); Hoatoxin Corrosion / Merciless, 75/65/65/115/75/105 (500), EV Sp. Atk 2 (Claude) (HP/Atk/Def/SpA/SpD/Spe); evolutie lv 32; egg group Flying; 50% vrouwelijk; 0,4 m / 3,5 kg en 1,6 m / 24,0 kg (Pokédex-schaal als andere soorten van die lengte, Claude).
+- **Voorstel learnset (Claude, 21 dec; open).** Stinkling krijgt gas en geen zuur ("zuur nog niet"); zuur begint bij Hoatoxin.
+  - Stinkling (16): 1 Peck · 1 Poison Gas · 4 Leer · 7 Smog · 10 Scratch · 13 Flail (onhandig) · 16 Snarl · 19 Fury Swipes · 22 Clear Smog · 25 Venoshock · 28 Toxic · 31 Sludge · 35 Sucker Punch · 39 Dark Pulse · 44 Belch · 48 Sludge Bomb.
+  - Hoatoxin (25): 0 Acid Spray · 1 Acid Spray · 1 Acid · 1 Wing Attack · de moves van Stinkling op dezelfde levels · 37 Nasty Plot · 41 Gastro Acid · 46 Acid Rain · 52 Air Slash · 56 Sludge Wave.
+- **Voorstel TM's (Claude, 21 dec; open, Ungrounded-TM-lijst):** beide Toxic, Hidden Power, Sunny Day, Rain Dance, Taunt, Protect, Return, Double Team, Sludge Bomb, Facade, Secret Power, Rest, Dark Pulse, Snarl, Hex, Substitute, Knock Off, Cut; alleen Hoatoxin Acid Rain, Nasty Plot, Poison Jab, U-turn, Roost, Tailwind, Shadow Ball, Hyper Beam.
+- **Voorstel egg moves (Claude, 21 dec; open):** Pluck, Fake Tears, Toxic Spikes, Parting Shot, Feather Dance.
+- **Open:** learnsets, TM's, egg moves.
 
 ### Impyre-lijn (vuurduivel; Fire/Dark → Fire/Dark)
 - **Al besloten (22 nov, `IDEEEN.md` → Vuurduivel-lijn, `sprites/vuurduivel_fase1/SPEC.md`, `sprites/vuurduivel_fase2/`):** Impyre = sater-duiveltje, "een duiveltje die ongein veroorzaakt en dat lachen vindt"; Blasphlamous = "de wat volgroeidere bokkenduivel look". 2 fases.

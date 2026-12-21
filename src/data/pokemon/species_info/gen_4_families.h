@@ -1159,6 +1159,7 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         )
         .levelUpLearnset = sBibarelLevelUpLearnset,
         .teachableLearnset = sBibarelTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_BIBUILDER, CONDITIONS({IF_USED_MOVE_X_TIMES, MOVE_BEAVER_DAM, 10})}), // FU (Jordi, 21 dec)
     },
 #endif //P_FAMILY_BIDOOF
 

@@ -2626,6 +2626,21 @@ BattleScript_MoveEffectStockpileWoreOff::
 	waitmessage B_WAIT_TIME_SHORT
 	return
 
+@ FU: Demolition (Bibuilder) sloopt zijn eigen dam
+BattleScript_DemolitionDamGone::
+	printstring STRINGID_DEMOLITIONDAMGONE
+	waitmessage B_WAIT_TIME_SHORT
+	trybattlerstatchange BS_ATTACKER, STAT_CHANGE_CERTAIN
+	return
+
+@ FU: Foundation (Bibuilder), bij binnenkomst ligt de eerste laag er al
+BattleScript_FoundationActivates::
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_FOUNDATIONDAM
+	waitmessage B_WAIT_TIME_SHORT
+	trystatchanges BS_EFFECT_BATTLER, STAT_CHANGE_IGNORE_SELF
+	return
+
 BattleScript_EffectSwallow::
 	attackcanceler
 	stockpiletohpheal BattleScript_ButItFailed

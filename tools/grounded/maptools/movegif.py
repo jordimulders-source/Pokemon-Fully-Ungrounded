@@ -1,6 +1,7 @@
 """Neemt de animatie van een move op als GIF, in een echt gevecht (wilde Pokémon).
 Gebruik: python3.11 tools/grounded/maptools/movegif.py <uitmap> <SPECIES_GEBRUIKER> <MOVE_X> <uit.gif> [SPECIES_TEGENSTANDER] [--hp N]
 --vijand: de tegenstander gebruikt de move (de gebruiker doet Splash); neemt alleen die animatie op.
+--eerst MOVE_Y N: gebruikt eerst N beurten MOVE_Y (bijv. dam-lagen), neemt daarna pas op.
 --hp N zet de HP van de gebruiker vóór de beurt op N (voor helende moves die bij volle HP falen).
 Bouwt een test-ROM met testrom.py (lv 5, dus gehoorzaam), wacht op het actiemenu, kiest de move
 en neemt op vanaf het kiezen van de move tot 40 frames na het eind van de animatie (gAnimScriptActive)."""
@@ -12,11 +13,14 @@ args = [a for a in sys.argv[1:]]
 hp = None
 vijand = '--vijand' in args
 if vijand: args.remove('--vijand')
+eerst, keren = 'MOVE_NONE', 0
+if '--eerst' in args:
+    i = args.index('--eerst'); eerst, keren = args[i + 1], int(args[i + 2]); del args[i:i + 3]
 if '--hp' in args:
     i = args.index('--hp'); hp = int(args[i + 1]); del args[i:i + 2]
 out, user, move, gif = args[:4]; foe = args[4] if len(args) > 4 else 'SPECIES_PALPACA'
 scr = ('setflag FLAG_SYS_POKEMON_GET; givemon %s, 5, move1=%s, move2=%s, move3=MOVE_NONE, move4=MOVE_NONE; '
-       'setwildbattle %s, 5; dowildbattle' % ((user, 'MOVE_SPLASH', move, foe) if vijand else (user, move, 'MOVE_NONE', foe)))
+       'setwildbattle %s, 5; dowildbattle' % ((user, 'MOVE_SPLASH', move, foe) if vijand else (user, move, eerst, foe)))
 r = subprocess.run(['python3.11', os.path.join(HERE, 'testrom.py'), out, scr], capture_output=True, text=True)
 if r.returncode: print(r.stdout[-1500:], r.stderr[-1500:]); sys.exit(1)
 nm = subprocess.run(['arm-none-eabi-nm', os.path.join(REPO, 'pokeemerald.elf')], capture_output=True, text=True).stdout
@@ -36,12 +40,20 @@ for _ in range(4000):
     if ctrl() in keuze: break
     e.run(1)
 else: sys.exit('geen actiemenu')
+for _ in range(keren):  # opbouwbeurten met slot 2
+    e.press('A', after=30); e.press('RIGHT', after=10); e.press('A', after=60)
+    for _ in range(6000):
+        if ctrl() in keuze: break
+        e.run(1)
+    else: sys.exit('geen nieuwe beurt')
 if hp is not None: mem.u16[sym['gBattleMons'] + 42] = hp
 BM = 152  # sizeof(struct BattlePokemon): moves op +12 (u16), pp op +37
 if vijand:  # de tegenstander krijgt alleen deze move (id gelezen uit slot 2 van de gebruiker)
     mid = mem.u16[sym['gBattleMons'] + 14]
     for k in range(4): mem.u16[sym['gBattleMons'] + BM + 12 + 2 * k] = mid; mem.u8[sym['gBattleMons'] + BM + 37 + k] = 10
-e.press('A', after=30); e.press('A', hold=4, after=0)
+e.press('A', after=30)
+if keren: e.press('LEFT', after=10)
+e.press('A', hold=4, after=0)
 # vanaf hier elk frame bewaren (de animatie kan direct beginnen); een doelkeuze meteen bevestigen
 doel = sym.get('HandleInputShowTargets', 0) & ~1
 frames, actief, na, eerste, laatste = [], False, 0, None, None

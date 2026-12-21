@@ -6828,6 +6828,13 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Gourd en Paddler. Sipmate is al prima, 55 kg niet wat veel voor een houten kano, water en planten? Geen signature move".
 - In de ROM en de battle sim: categorie Gourd / Paddler; Sipmate 50/45/50/55/45/60 (305), EV Speed 1. Geen signature move. Gewicht Rowmate: nieuw voorstel 20,0 kg (open).
 
+### [v.0.0.1515] - Sputnot-lijn: technische velden, voorstellen
+- In de ROM en de battle sim: catch rate 45, EXP 60/147/300, groeisnelheid Slow, 40 cycli (zoals de andere pseudo's).
+- Voorstellen voor stats, abilities, evolutie, categorie en maten staan in `docs/concept/POKEMON.md` → Sputnot-lijn; lore wacht op Jordi.
+
+### [v.0.0.1516] - Pitaling-lijn: evolutie lv 32 en 48
+- Jordi: "level 32 en 48". In de ROM en de battle sim: Pitaling → Pitaleap lv 32, Pitaleap → Pitarex lv 48.
+
 ### [v.0.0.1516] - Sloshie-lijn: technische velden en voorstellen
 - Sloshie, Saunowman en Yetitowel: catch rate 255/120/45, EXP 58/144/265, Medium Slow, 20 cycli (naar Spheal/Sealeo/Walrein). In de ROM en de battle sim.
 - Voorstellen categorie, abilities, stats, evolutie, egg groups, geslacht, maten en signature-idee in `POKEMON.md` → Sloshie-lijn (open); lore en Pokédex wachten op Jordi.

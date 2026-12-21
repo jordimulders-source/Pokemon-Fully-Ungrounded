@@ -6373,3 +6373,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1413] - Hummlet-lijn: lore Hummlet
 - Lore van Hummlet (Jordi, letterlijk) en de inspiratie van Soulibri samengevat in `POKEMON.md` → Hummlet-lijn. Vleugelslag voorgesteld: 200 keer per seconde.
+
+### [v.0.0.1414] - Hummlet-lijn: lore Soulibri en voorstellen
+- Lore van Soulibri (Jordi, letterlijk) en voorstellen voor categorie, abilities, stats, evolutie, geslacht en lengte/gewicht in `POKEMON.md` → Hummlet-lijn.

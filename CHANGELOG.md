@@ -6962,7 +6962,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - In de ROM en de battle sim: Sputnot 40/35/65/70/55/35 (300), Orbiwatch 60/50/90/100/75/45 (420), Cosmodome 85/70/125/135/115/70 (600) (HP/Atk/Def/SpA/SpD/Spe); Levitate / Download; evolutie lv 30 en 55; genderloos, Mineral, maten.
 - Voorstellen Pokédex, learnset, TM's en egg moves in `docs/concept/POKEMON.md` → Sputnot-lijn.
 
-### [v.0.0.1537] - Huacasa: technische velden, Pokédex, stats, learnset: compleet
+### [v.0.0.1537] - Sloshie-lijn: lore en voorstellen ronde 2
+- Lore van Sloshie, Saunowman en Yetitowel (Jordi, letterlijk) in `POKEMON.md` → Sloshie-lijn.
+- Voorstellen Pokédex, abilities en signature move op basis van de lore (open).
+
+### [v.0.0.1538] - Huacasa: technische velden, Pokédex, stats, learnset: compleet
 - Technische velden naar Snorlax: catch rate 25, EXP 189, Slow, 40 cycli (in de ROM en de battle sim).
 - Jordi: "Temple, A, Arena Trap, Solid Rock, sp atk hoog en def hoog. Veel HP, die 530 build goed en speed 15, moet een van de traagste pokemon in de game zijn".
 - In de ROM en de battle sim: categorie Temple, Pokédex A, Arena Trap / Solid Rock, stats 120/50/140/125/80/15 (HP/Atk/Def/SpA/SpD/Spe, 530), EV Defense 2.

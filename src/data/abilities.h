@@ -100,6 +100,14 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 4,
     },
 
+    [ABILITY_CARAPACE] = // FU: Glyptot-lijn
+    {
+        .name = _("Carapace"),
+        .description = COMPOUND_STRING("Fighting and Ground halved."),
+        .aiRating = 7,
+        .breakable = TRUE,
+    },
+
     [ABILITY_PLOWSHARE] = // FU: Harvestilt
     {
         .name = _("Plowshare"),

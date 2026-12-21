@@ -292,18 +292,25 @@
   },
   "PICAPAU": {
     "category": "Woodpecker",
+    "stats": [45, 60, 40, 90, 40, 40], "evYield": {"Speed": 1},
+    "gender": "PERCENT_FEMALE(50)", "weight": 30,
+    "levelUp": [[1, "MOVE_PECK"], [1, "MOVE_THUNDER_SHOCK"], [1, "MOVE_GROWL"], [1, "MOVE_PLAY_NICE"], [4, "MOVE_QUICK_ATTACK"], [7, "MOVE_THUNDER_WAVE"], [10, "MOVE_DOUBLE_TEAM"], [13, "MOVE_SPARK"], [16, "MOVE_PLUCK"], [19, "MOVE_NUZZLE"], [22, "MOVE_CHARGE"], [25, "MOVE_AGILITY"], [28, "MOVE_DRILL_PECK"], [31, "MOVE_WILD_CHARGE"], [34, "MOVE_FEINT"], [37, "MOVE_THUNDER"], [40, "MOVE_RAIN_DANCE"]],
     "abilities": ["ABILITY_STATIC", "ABILITY_LIGHTNING_ROD", "ABILITY_NONE"],
     "description": ["There are stories of Picapau that", "have bred with Pikachu. It has no idea", "how much it resembles one."],
     "evolutions": [["EVO_ITEM", "ITEM_THUNDER_STONE", "PICARAIO"]],
     "eggGroups": ["EGG_GROUP_FLYING", "EGG_GROUP_FIELD"], "height": 4,
+    "voorlopig": ["eggMoves", "tm"],
     "catchRate": 190, "expYield": 112, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 10
   },
   "PICARAIO": {
     "category": "Storm Chaser",
+    "gender": "PERCENT_FEMALE(50)", "height": 10, "weight": 160,
+    "levelUp": [[0, "MOVE_RAIN_DANCE"], [1, "MOVE_TAILWIND"], [1, "MOVE_PECK"], [1, "MOVE_THUNDER_SHOCK"], [1, "MOVE_GROWL"], [1, "MOVE_PLAY_NICE"], [4, "MOVE_QUICK_ATTACK"], [7, "MOVE_THUNDER_WAVE"], [10, "MOVE_DOUBLE_TEAM"], [13, "MOVE_SPARK"], [16, "MOVE_PLUCK"], [19, "MOVE_NUZZLE"], [22, "MOVE_CHARGE"], [25, "MOVE_AGILITY"], [28, "MOVE_DRILL_PECK"], [31, "MOVE_WILD_CHARGE"], [34, "MOVE_FEINT"], [37, "MOVE_THUNDER"], [40, "MOVE_DUAL_WINGBEAT"], [43, "MOVE_HURRICANE"], [46, "MOVE_SUPERCELL_SLAM"], [50, "MOVE_BRAVE_BIRD"]],
     "stats": [70, 105, 65, 120, 70, 70], "evYield": {"Speed": 2},
     "description": ["Electricity leaves its body on its own,", "but never as a large shock. In a", "thunderstorm, it tries to be struck", "by lightning as often as it can."],
     "abilities": ["ABILITY_DRIZZLE", "ABILITY_LIGHTNING_ROD", "ABILITY_NONE"],
     "eggGroups": ["EGG_GROUP_FLYING", "EGG_GROUP_FIELD"],
+    "voorlopig": ["eggMoves", "tm"],
     "catchRate": 75, "expYield": 243, "growthRate": "GROWTH_MEDIUM_FAST", "eggCycles": 10
   }
 }

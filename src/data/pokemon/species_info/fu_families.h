@@ -1158,17 +1158,17 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_PICAPAU] = // "Picapau"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 45,
+        .baseAttack    = 60,
+        .baseDefense   = 40,
+        .baseSpeed     = 90,
+        .baseSpAttack  = 40,
+        .baseSpDefense = 40,
         .types = MON_TYPES(TYPE_ELECTRIC, TYPE_FLYING),
         .catchRate = 190,
         .expYield = 112,
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .evYield_Speed = 1,
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 10,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
@@ -1180,7 +1180,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .natDexNum = NATIONAL_DEX_PICAPAU,
         .categoryName = _("Woodpecker"),
         .height = 4,
-        .weight = 100, // VOORLOPIG
+        .weight = 30,
         .description = COMPOUND_STRING(
             "There are stories of Picapau that\n"
             "have bred with Pikachu. It has no idea\n"
@@ -1228,7 +1228,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .catchRate = 75,
         .expYield = 243,
         .evYield_Speed = 2,
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 10,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
@@ -1239,8 +1239,8 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .cryId = CRY_PICARAIO,
         .natDexNum = NATIONAL_DEX_PICARAIO,
         .categoryName = _("Storm Chaser"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 10,
+        .weight = 160,
         .description = COMPOUND_STRING(
             "Electricity leaves its body on its own,\n"
             "but never as a large shock. In a\n"

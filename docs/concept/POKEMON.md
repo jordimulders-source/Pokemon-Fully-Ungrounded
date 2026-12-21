@@ -310,7 +310,10 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Learnset ronde 1 (Claude, 21 dec, nog niet goedgekeurd):**
   - Picapau (17): 1 Peck · 1 Thunder Shock · 1 Growl · 1 Play Nice · 4 Quick Attack · 7 Thunder Wave · 10 Double Team · 13 Spark · 16 Pluck · 19 Nuzzle · 22 Charge · 25 Agility · 28 Drill Peck · 31 Wild Charge · 34 Feint · 37 Thunder · 40 Rain Dance.
   - Picaraio (22): 0 Rain Dance · 1 Tailwind · 1 Peck · 1 Thunder Shock · 1 Growl · 1 Play Nice · 4 Quick Attack · 7 Thunder Wave · 10 Double Team · 13 Spark · 16 Pluck · 19 Nuzzle · 22 Charge · 25 Agility · 28 Drill Peck · 31 Wild Charge · 34 Feint · 37 Thunder · 40 Dual Wingbeat · 43 Hurricane · 46 Supercell Slam · 50 Brave Bird.
-- **Open:** learnset, stats en gewicht Picapau, maten Picaraio, geslacht, TM's, egg moves.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "Learnset goed, Picapau stats prima, maten en geslacht ook". In de ROM: learnsets ronde 1, Picapau 45/60/40/40/40/90 (HP/Atk/Def/SpA/SpD/Spe, 315; EV Speed 1, Claude), 0,4 m / 3,0 kg, Picaraio 1,0 m / 16,0 kg, 50% vrouwelijk.
+- **Voorstel TM's (Claude, 21 dec; open), beide:** Toxic, Hidden Power, Sunny Day, Rain Dance, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Taunt, U-turn, Thunderbolt, Thunder, Volt Switch, Charge Beam, Thunder Wave, Wild Charge, Machine Learning, Brave Bird, Roost, Tailwind, Defog, Updraft (opwaartse wind, 1,5× met Tailwind), Fly, Weather Ball, Light Screen, Reflect, Baton Pass, Iron Head (beitelsnavel), Flash, Rock Smash; alleen Picaraio: Hyper Beam.
+- **Voorstel egg moves (Claude, 21 dec; open):** Fury Attack (roffelen), Charm, Feather Dance, Encore.
+- **Open:** TM's, egg moves.
 
 ### Globsnail-lijn (sneeuwbolslak; Ice → Ice → Ice/Cosmic)
 - **Al besloten (13–15 nov, `IDEEEN.md` → Sneeuwbol-Pokémon, `sprites/sneeuwbolslak/`, `sneeuwbolslak_fase2/`, `ijskomeet/`):** slak met sneeuwbol als huisje → Clione-vorm van ijs met bevriezende bol → komeet in de vorm van de Interloper.

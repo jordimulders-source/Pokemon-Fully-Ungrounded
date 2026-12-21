@@ -7010,6 +7010,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Gnomini, Gnomad en Gnometrotter (Rock/Ice/Grass): categorie, Pokédex, abilities, egg groups, maten, learnsets, TM's en egg moves in de ROM en de battle sim (geen `// VOORLOPIG`).
 - Nieuwe move Trail Mix (Gnometrotter, bij de evolutie): fysiek, 50 power, met weer 100; type en 20% bijeffect hangen af van het weer (geen: Fairy, Attack −1; zand: Rock, Accuracy −1; sneeuw: Ice, bevriezen; Pollen Haze: Grass, verlammen; zon: Fire, branden; regen: Water, Speed −1; Acid Rain: Poison, vergiftigen). Animatie r1 in `docs/concept/moves/trail_mix/r1/`; tests in `test/battle/grounded/fu_trail_mix.c`.
 
-### [v.0.0.1546] - Capykart: nieuwe ability (werknaam Rocket Start)
+### [v.0.0.1546] - Glyptot-lijn helemaal compleet: categorie, egg group, geslacht
+- Jordi: "Alle drie goed". In de ROM en de battle sim: categorie Armored / Bulwark, egg group Field, 12,5% vrouwelijk.
+- Geen `// VOORLOPIG` meer: de lijn is helemaal compleet.
+
+### [v.0.0.1547] - Capykart: nieuwe ability (werknaam Rocket Start)
 - Jordi: "Capykart krijgt een +1 attack boost voor elke priority move die die gebruikt, nieuwe ability".
 - `ABILITY_ROCKET_START` in de game en de battle sim: Attack +1 na elke priority-move die hij uitvoert (ook bij een misser en bij Protect; niet als hij niet kan bewegen). Straight Line telt alleen de eerste keer op rij, want daarna heeft hij geen prioriteit. Test: `test/battle/grounded/fu_rocket_start.c`.

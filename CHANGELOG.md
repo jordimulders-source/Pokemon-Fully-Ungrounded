@@ -6544,6 +6544,13 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1458] - Lanymph: grotere learnset (voorstel)
 - Jordi: "Lanymph mag veel meer moves leren" en "En de prikkelige moves zijn purrpillar only". Voorstel ronde 2 in `POKEMON.md` → Pupoodle-lijn.
 
-### [v.0.0.1459] - Gumfish-lijn: stats Gumfish, evolutie, egg groups, maten
+### [v.0.0.1459] - Lanymph: learnsetvoorstel ronde 3
+- Jordi: "Tri Attack is niet logisch. Nuzzle ook Purrpillar only. Geef Lanymph nog een late level cosmic move". Tri Attack eruit, Nuzzle alleen Purrpillar, Lanymph lv 59 Lunar Blessing (`POKEMON.md` → Pupoodle-lijn).
+
+### [v.0.0.1460] - Scrapstack-lijn: categorieën en abilities Wagogogon
+- Jordi: "Joyride, Ghost Train, Speed Boost en Rock Head". In de ROM en de battle sim: categorie Wagogogon Joyride, Hexpress Ghost Train; Wagogogon Speed Boost / Rock Head.
+- Voorstellen evolutie Wagogogon → Hexpress en signature move in `POKEMON.md` → Scrapstack-lijn.
+
+### [v.0.0.1461] - Gumfish-lijn: stats Gumfish, evolutie, egg groups, maten
 - Jordi: "Gumfish stats goed, lv 30, Water 1/Water 2, maten prima".
 - In de ROM en de battle sim: Gumfish 60/50/65/40/50/45 (EV Def 1), evolutie lv 30, Water 1/Water 2, 0,3 m / 2,5 kg en 1,2 m / 90,0 kg.

@@ -6721,3 +6721,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1498] - Axolaunch-lijn: egg groups, geslacht, maten
 - Jordi: "Amorphous/Fairy, 50% en maten prima, behalve dat pyrowyrm 20kg mag zijn".
 - In de ROM en de battle sim: Amorphous/Fairy, 50% vrouwelijk, Axolaunch 0,4 m / 3,0 kg, Pyrowyrm 3,5 m / 20,0 kg; Pokédex-schaal als Litwick en Dragonair.
+
+### [v.0.0.1499] - Scrapstack-lijn: Scrap Heap, stats Hexpress, TM's en egg moves
+- Jordi: "Scrap Heap, stats Hexpress A, TM's en egg moves goed, def en sp def mag + 10 bij hexpress, sp atk 10 omlaaag en attack ook 10 omlaag". In de ROM en de battle sim: categorie Scrapstack Scrap Heap; Hexpress 75/115/90/45/80/120 (525, EV Atk 1 + Spe 2); TM's (19 voor alle drie, 11 extra voor Wagogogon/Hexpress, Hyper Beam alleen Hexpress); egg moves Self-Destruct, Metal Burst, Spikes, Block.

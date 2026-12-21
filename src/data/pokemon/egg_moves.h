@@ -6549,6 +6549,10 @@ static const u16 sBlobbleEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sScrapstackEggMoveLearnset[] = {
+    MOVE_SELF_DESTRUCT,
+    MOVE_METAL_BURST,
+    MOVE_SPIKES,
+    MOVE_BLOCK,
     MOVE_UNAVAILABLE,
 };
 static const u16 sWagogogonEggMoveLearnset[] = {

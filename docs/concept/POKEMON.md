@@ -427,7 +427,8 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Voorstel egg moves (Claude, 21 dec; open):** Self-Destruct, Metal Burst, Spikes (schrootscherven), Block.
 - **Gekozen (Jordi, 21 dec, letterlijk):** "weak armor/defeatist, scrapstack pokedex B, wagogogon B en hexpress B". In de ROM: Scrapstack Weak Armor / Defeatist; Pokédex B voor alle drie.
 - **Gekozen (Jordi, 21 dec, letterlijk):** "genderloos". In de ROM: hele lijn genderloos.
-- **Open:** TM's, egg moves, categorie Scrapstack, stats, egg group, maten.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "Scrap Heap, stats Hexpress A, TM's en egg moves goed, def en sp def mag + 10 bij hexpress, sp atk 10 omlaaag en attack ook 10 omlaag". In de ROM: categorie Scrapstack **Scrap Heap**; Hexpress **75/115/90/45/80/120** (HP/Atk/Def/SpA/SpD/Spe, 525), EV Attack 1 + Speed 2 (Claude); TM's en egg moves zoals voorgesteld.
+- **Open:** stats Scrapstack (voorstel 45/40/65/25/45/20) en Wagogogon (voorstel 60/95/65/45/55/100), egg group (voorstel Mineral), maten (voorstel 0,6 m / 45 kg, 1,2 m / 150 kg, 3,2 m / 520 kg).
 
 ### Pitaling-lijn (pitahaya-draak; Grass/Dragon → Grass/Dragon → Grass/Dragon)
 - **Al besloten (9–29 nov, `IDEEEN.md` → pitahaya-draak, `sprites/pitahaya_draak*/SPEC.md`):** pitahayahoofd met cactusrank-lijf → teju → komododraak op 2 poten, voorover leunend; Grass/Dragon; **niet de pseudo** (Jordi, 27–29 nov).

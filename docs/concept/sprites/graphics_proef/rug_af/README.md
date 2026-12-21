@@ -35,3 +35,4 @@ Eén map met alle goedgekeurde ruggen: `<stam>.png` (bestandsstam = front in NAM
 - **20 dec, nacht (8):** Singulord 54 rijen i.p.v. 42 (Jordi: "Singulord mag jij kiezen"; zoom 1,04, binnen de echte Gen 3-eindvormen; kop was al goed, alleen het knippen drukte de meting); status weer af. Blasphlamous blijft in de werkbank: "de vlam zit niet vast aan het uiteinde van de staart" (Jordi); prompt met TAIL-alinea en kop even groot als op de front (`gevecht/knip_singulord_blasphlamous.png`). Les: geknipte ruggen meten met de kop, niet met het oppervlak.
 - **21 dec:** Palpaca, Coathief, Cuyby, Sunperor nieuw; Cholucha nieuw met oog uit de front (HAND). Nieuwe prompts: Hexpress, Moonkey, Wagogogon. Vel: `gevecht/21dec/vel.png`.
 - **21 dec:** Cholucha met het oog uit de front goedgekeurd (Jordi: "Cholucha goed").
+- **21 dec (2):** Pitaling, Pyrowyrm nieuw; Blasphlamous nieuw met de staartvlam met de hand op de krul (HAND). Vel: `gevecht/21dec/vel2.png`.

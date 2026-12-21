@@ -6675,3 +6675,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1488] - Cholucha-rug goedgekeurd
 - Jordi over de rug met het oog uit de front: "Cholucha goed". Status af in de werkbank.
+
+### [v.0.0.1489] - Ruggen 21 dec (2): Pitaling, Pyrowyrm, Blasphlamous
+- Nieuwe Gemini-ruggen omgezet: Pitaling (af), Pyrowyrm (af; Jordi's opmerking in de werkbank: "De staart is niet meer verbonden"; KNIP 46 vervalt), Blasphlamous (Jordi: "De staart is hier weer niet helemaal verbonden met de vlam, kan jij dat fixen?": staartvlam met de hand 2 px naar rechts op de staartkrul, `HAND`; KNIP 41 vervalt).
+- Zoom rug/front per lijn gemeten (`meet_consistentie.py`): Palpaca 1,25, Cholucha 1,09, Coathief 1,13, Cuyby 1,40, Sunperor 1,12, Pitaling 1,14, Pyrowyrm 1,06, Blasphlamous 1,00: allemaal binnen de echte Gen 3-lijnen.
+- Orbiwatch (Jordi: "Zelfde issue weer, hoofdvorm klopt niet, staat verkeerd om"): niet omgezet.
+- Vel in een gevecht: `rug_af/gevecht/21dec/vel2.png`.

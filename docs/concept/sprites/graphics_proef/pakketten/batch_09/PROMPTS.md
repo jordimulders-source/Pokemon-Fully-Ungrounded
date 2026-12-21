@@ -67,6 +67,23 @@ Body plan (keep it): a muscular golden sand djinn with a brain-shaped head with 
 
 Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
 
+GLASS AT THE TOP (it went wrong before): the two small pale blue glass pieces floating at both sides of the head look exactly like in my image: the same shape, the same size and the same tilt.
+
+AVOID: floating glass pieces with a different shape or tilt than in my image; anything cut off by the left, right or top edge of the image; a small creature with lots of empty space around it; legs; a turban, hair or a beard; a lamp; a smooth round head without brain folds; a smile.
+
+Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.
+```
+
+### Rug (oud: Jordi 21 dec, glas bovenin)
+```
+This is a Pokémon battle sprite of my creature, seen from the front. Draw its back sprite, the way Pokémon Ruby/Sapphire/Emerald draw the player's own Pokémon in battle.
+
+Viewpoint: seen from behind and slightly above on the left. The creature faces away from the viewer, toward the upper right. The camera is close and the creature is big, but the WHOLE width of the creature fits inside the image: every part on the left and on the right side is completely visible, with a small white margin between its outermost points and the left and right edges of the image. Nothing is cut off at the left, right or top. Only the bottom is cut off: the bottom edge of the image cuts through the lower body.
+
+Body plan (keep it): a muscular golden sand djinn with a brain-shaped head with folds and a small curl of sand on top, broad shoulders, strong arms holding a small pale blue glass shard in front of its chest, two small pale blue glass hourglass pieces floating at both sides of its head, and its body tapering down into a broken pale blue hourglass at the bottom instead of legs; we see the golden back, the brain-shaped back of the head, the broad shoulders, the floating glass pieces and the tapering broken hourglass; the head is turned in profile over its shoulder at the right side so one eye and the angry brow are visible.
+
+Keep my creature exactly as it is: same colors, same art style and dark outline, same proportions. Do not add anything new and do not redesign it.
+
 AVOID: anything cut off by the left, right or top edge of the image; a small creature with lots of empty space around it; legs; a turban, hair or a beard; a lamp; a smooth round head without brain folds; a smile.
 
 Gen 3 pixel art, plain white background, no ground, no shadow, no effects, no text.

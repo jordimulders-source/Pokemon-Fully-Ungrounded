@@ -6576,3 +6576,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Doe maar lvl 50 en reckless ipv rock head voor beide. Derail voor Wagogogon en Hexpress en Hexpress leert dan nog Full Steam". In de ROM en de battle sim: Wagogogon → Hexpress lv 50; beide Speed Boost / Reckless.
 - Nieuwe moves: Derail (Ghost, fysiek, 120, ⅓ terugslag) en Full Steam (Steel, fysiek, kracht naar snelheidsverschil zoals Electro Ball); animaties voorlopig geleend (Head Charge, Steel Roller).
 - Voorstel learnset ronde 1 (botsmoves, Jordi: "Alle moves die razendsnel tegen iemand aan botsen zijn mogen erin") in `POKEMON.md` → Scrapstack-lijn.
+
+### [v.0.0.1466] - Globsnail-lijn: stats, learnset, TM's, egg moves
+- Jordi: "1 blijft daarbij, 2 ook goed, bouw maar learnset". Cryomet alleen Perpetual Motion. Globsnail 50/40/75/45/55/20, Clionice 70/50/90/75/80/45.
+- Learnsets (Globsnail 15, Clionice 18, Cryomet 30 moves; Frost Breath en Icicle Spear als evolutiemove), TM's, egg moves (Curse, Stockpile, Spit Up, Swallow, Amnesia, Endure) en technische velden (naar de Swinub-lijn) in de ROM. Lijst in `POKEMON.md` → Globsnail-lijn.
+- Open: egg groups, lengte/gewicht.

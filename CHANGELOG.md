@@ -6367,3 +6367,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1411] - Tillegs-lijn: technische velden
 - Tillegs en Harvestilt: catch rate 255/90, EXP 52/158, EV Tillegs Speed 1, Medium Fast, egg group Bug, 15 cycli (naar Kricketot/Surskit/Nincada en Kricketune/Masquerain). Lore en de rest in overleg (`POKEMON.md` → Tillegs-lijn).
+
+### [v.0.0.1412] - Zapacha: geen signature move
+- Jordi: "Prima, geen eigen move voor nu". Genoteerd in `POKEMON.md`.

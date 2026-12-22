@@ -9,7 +9,7 @@ Alle 137 soorten uit `NAMEN.md` zitten in de ROM: 135 via de generator, Grimer e
 
 ## Indeling
 - **Eigen dexnummer** (104, nr. 1026 Palpaca t/m 1129 Mamallpa, in de volgorde van NAMEN.md): New, Evolutions of existing Pokémon, de soorten met een eigen naam uit "Regional forms / convergent" (Salticonda, Dustly, Hauntflare, Gengas, Harpiary, Mr. Prime) en de legendaries. Gnometrotter heeft één nummer met drie vormen (Rock = basis, Ice, Grass).
-- **Regionale vormen** (29, dexnummer en cry van de basissoort, naam van de soort): `SPECIES_<BASIS>_REGIONAL`, Oricorio `_CUMBIA/_TANGO/_SAMBA`, Lotad-lijn `_GAUCHO`, DJ Rotom `SPECIES_ROTOM_DJ`. Jynx, Hitmonlee en Hitmonchan zelf staan uit; alleen hun cry staat aan voor de regionale vorm.
+- **Regionale vormen** (29, dexnummer en cry van de basissoort, naam van de soort): `SPECIES_<BASIS>_REGIONAL`, Oricorio `_CUMBIA/_TANGO/_SAMBA`, Lotad-lijn `_GAUCHO`, DJ Rotom `SPECIES_ROTOM_DJ`. Jynx, Hitmonlee en Hitmonchan zelf staan uit; alleen hun cry staat aan voor de regionale vorm. Smoochum staat wel aan en evolueert in de regionale Jynx (`FU_JYNX`, 22 dec).
 - **Families weer aan** (Jordi's eerdere "moet terug", of nodig voor een nieuwe evolutie): Mime-lijn, Delibird, Poochyena, Sunkern, Emolga.
 - Eigen animaties aan: Kunturay, Pumakay, Yakuray, Mamallpa (front + rug), Regicosmo, Hitmonchan (regional) (shoryuken).
 

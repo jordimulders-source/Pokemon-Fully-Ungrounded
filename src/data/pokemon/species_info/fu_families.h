@@ -5762,7 +5762,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_HUMAN_LIKE),
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_STURDY, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Abra"),
         .cryId = CRY_ABRA,
@@ -7009,9 +7009,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Pampas Weed"),
         .height = 5,
         .weight = 40,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Instead of living in ponds, it grows on\n"
+            "the dry pampas. The broad leaf on its\n"
+            "head shades it from the sun."),
         .pokemonScale = 406,
         .pokemonOffset = 19,
         .trainerScale = 256,
@@ -7068,9 +7069,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Hothead"),
         .height = 12,
         .weight = 400,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It is always looking for trouble and\n"
+            "picks a fight with anyone it meets.\n"
+            "Even a passing glance can set it off."),
         .pokemonScale = 277,
         .pokemonOffset = 9,
         .trainerScale = 256,
@@ -7129,9 +7131,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Laid-Back"),
         .height = 15,
         .weight = 750,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It has nothing left to prove. When a\n"
+            "quarrel breaks out, it settles things\n"
+            "with a stomping dance."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 268,
@@ -7164,34 +7167,35 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_MR_MIME_REGIONAL] = // Mr. Mime (regional)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 60,
+        .baseAttack    = 95,
+        .baseDefense   = 75,
+        .baseSpeed     = 90,
+        .baseSpAttack  = 60,
+        .baseSpDefense = 80,
         .types = MON_TYPES(TYPE_FIGHTING, TYPE_PSYCHIC),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
-        .eggCycles = 20,
+        .catchRate = 45,
+        .expYield = 161,
+        .evYield_Attack = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 25,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_HUMAN_LIKE),
+        .abilities = { ABILITY_TECHNICIAN, ABILITY_FILTER, ABILITY_NONE },
         .bodyColor = BODY_COLOR_PINK,
         .speciesName = _("Mr. Mime"),
         .cryId = CRY_MR_MIME,
         .natDexNum = NATIONAL_DEX_MR_MIME,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .categoryName = _("Shadowboxer"),
+        .height = 13,
+        .weight = 620,
+        .description = COMPOUND_STRING(
+            "It shadowboxes rivals nobody else can\n"
+            "see. It bows to each of them first and\n"
+            "apologizes after every single punch."),
+        .pokemonScale = 258,
+        .pokemonOffset = 6,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_MrMimeRegional,
@@ -7215,6 +7219,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(MrMimeRegional)
+        .evolutions = EVOLUTION({EVO_LEVEL, 42, SPECIES_MR_PRIME}),
         .levelUpLearnset = sMrMimeRegionalLevelUpLearnset,
         .teachableLearnset = sMrMimeRegionalTeachableLearnset,
         .eggMoveLearnset = sMrMimeRegionalEggMoveLearnset,
@@ -7222,35 +7227,36 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_MR_PRIME] = // "Mr. Prime"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 80,
+        .baseAttack    = 120,
+        .baseDefense   = 85,
+        .baseSpeed     = 80,
+        .baseSpAttack  = 60,
+        .baseSpDefense = 95,
         .types = MON_TYPES(TYPE_FIGHTING, TYPE_PSYCHIC),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
-        .eggCycles = 20,
+        .catchRate = 45,
+        .expYield = 182,
+        .evYield_Attack = 3,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 25,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_HUMAN_LIKE),
+        .abilities = { ABILITY_TECHNICIAN, ABILITY_FILTER, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Mr. Prime"),
         .cryId = CRY_MR_PRIME,
         .natDexNum = NATIONAL_DEX_MR_PRIME,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
-        .trainerScale = 256,
+        .categoryName = _("Gentleman"),
+        .height = 15,
+        .weight = 600,
+        .description = COMPOUND_STRING(
+            "Its good manners go a little too far. It\n"
+            "holds the door for its foes and asks after\n"
+            "their family before it raises its cane."),
+        .pokemonScale = 268,
+        .pokemonOffset = 2,
+        .trainerScale = 271,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_MrPrime,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
@@ -7280,22 +7286,22 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_JYNX_REGIONAL] = // Jynx (regional)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 75,
+        .baseAttack    = 55,
+        .baseDefense   = 60,
+        .baseSpeed     = 100,
+        .baseSpAttack  = 125,
+        .baseSpDefense = 90,
         .types = MON_TYPES(TYPE_FAIRY, TYPE_DARK),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
-        .eggCycles = 20,
+        .catchRate = 45,
+        .expYield = 159,
+        .evYield_SpAttack = 2,
+        .genderRatio = MON_FEMALE,
+        .eggCycles = 25,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_HUMAN_LIKE),
+        .abilities = { ABILITY_OBLIVIOUS, ABILITY_FOREWARN, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Jynx"),
         .cryId = CRY_JYNX,
@@ -7361,9 +7367,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Tadpole"),
         .height = 6,
         .weight = 130,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It clings to rocks in icy streams with\n"
+            "its belly. The cinnabar it absorbs\n"
+            "shows through the ice as a red spiral."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -7420,9 +7427,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Harlequin"),
         .height = 10,
         .weight = 190,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Poison seeps through its skin and\n"
+            "freezes into crystals. Its bright colors\n"
+            "are a warning, so it never flees."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -7479,9 +7487,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Harlequin"),
         .height = 13,
         .weight = 500,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Its fists are made of frozen poison. It\n"
+            "rarely needs them, as anyone who knows\n"
+            "its colors will take a detour."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,

@@ -28,12 +28,11 @@ gBattleAnimMove_SirenSong::
 	delay 86
 	playsewithpan SE_M_PSYBEAM2, SOUND_PAN_TARGET
 	delay 12
-	createvisualtask AnimTask_FuFlash, 2, F_PAL_BG, 7, 1, 1, RGB(31, 20, 29)
+	createvisualtask AnimTask_FuFlash, 2, F_PAL_BG, 7, 1, 1, RGB(31, 20, 29) @ zet de achtergrond ook terug naar normaal
 	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=1
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 12, 1
 	waitforvisualfinish
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_TARGET, 1, 8, 0, RGB(24, 9, 22)
-	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 11, 0, RGB(2, 4, 13)
 	waitforvisualfinish
 	stopsound
 	end

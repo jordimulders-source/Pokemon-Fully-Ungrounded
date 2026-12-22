@@ -17,7 +17,7 @@ SINGLE_BATTLE_TEST("Siren Song prevents the target from escaping")
 {
     GIVEN {
         PLAYER(SPECIES_JYNX_REGIONAL);
-        OPPONENT(SPECIES_SLOWPOKE);
+        OPPONENT(SPECIES_SLOWPOKE) { MaxHP(999); HP(999); }
     } WHEN {
         TURN { MOVE(player, MOVE_SIREN_SONG); }
     } SCENE {

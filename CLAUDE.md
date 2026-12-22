@@ -168,6 +168,7 @@ Kort houden; details per soort in de SPEC's, oude lange versie in `docs/concept/
 - **Staryu-lijn regional (22 dec): begonnen**, voorstellen ronde 1 (abilities, stats, evolutie, categorie, signature) en lore wachten op Jordi; nog niets in de ROM (`POKEMON.md` → Staryu-lijn).
 - **Oddish-lijn regional (22 dec): begonnen**, voorstellen ronde 1 en de lore wachten op Jordi; nog niets in de ROM (`POKEMON.md` → Oddish-lijn).
 - **Poliwag-lijn regional (22 dec): begonnen**, voorstellen ronde 1 (abilities, stats, evolutie, categorie, maten, signature Quicksilver) en lore wachten op Jordi; nog niets in de ROM (`POKEMON.md` → Poliwag-lijn).
+- **Rufflet-lijn regional (22 dec): begonnen**, voorstellen ronde 1 (stats, abilities, categorie, maten, signature Iron Talons) en de lore wachten op Jordi; nog niets in de ROM (`POKEMON.md` → Rufflet-lijn).
 - **Hitmonlee en Hitmonchan regional (22 dec): begonnen**, "2 glass cannons" (Jordi); ronde 1 (stats, abilities, signature moves, Tyrogue terug of niet) en lore wachten op Jordi; nog niets in de ROM (`POKEMON.md` → Hitmonlee en Hitmonchan).
 - **Baltoy-lijn regional (22 dec): begonnen**, voorstellen ronde 1 (abilities, stats, categorie, maten, signature Petrify) en lore wachten op Jordi; nog niets in de ROM (`POKEMON.md` → Baltoy-lijn).
 - **Game en battle sim lopen altijd parallel (Jordi, 18 dec: "Sowieso lopen deze altijd parallel"):** alles wat in de game komt, komt ook in de battle sim (zelfde bron; `make -j4` én `make battlesim -j8` moeten bouwen).

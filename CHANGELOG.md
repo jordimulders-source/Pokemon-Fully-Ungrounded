@@ -7490,5 +7490,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1643] - Hitmonlee en Hitmonchan (regional): voorstellen ronde 1
 - Jordi: "dit worden 2 glass cannons". Eerdere besluiten gebundeld, waarden van het origineel en eerste voorstellen in `POKEMON.md` → Hitmonlee en Hitmonchan (open). Alleen documenten.
 
-### [v.0.0.1644] - Baltoy-lijn (regional): voorstellen ronde 1
+### [v.0.0.1644] - Rufflet-lijn (regional): voorstellen ronde 1
+- Besluiten van november gebundeld, waarden van het origineel en eerste voorstellen voor Rufflet (regional) en Harpiary in `POKEMON.md` → Rufflet-lijn (open). Alleen documenten.
+
+### [v.0.0.1645] - Baltoy-lijn (regional): voorstellen ronde 1
 - Besluiten van november gebundeld, waarden van het origineel, zwaktes uit de typetabel en eerste voorstellen (abilities, stats, categorie, maten, signature Petrify, lore) in `POKEMON.md` → Baltoy-lijn (open). Alleen documenten.

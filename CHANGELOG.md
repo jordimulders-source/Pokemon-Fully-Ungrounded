@@ -7621,6 +7621,24 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe move Bartitsu (Fighting, fysiek, 80, 100%, 10 PP, `EFFECT_BARTITSU`): rekent met de hoogste Attack van gebruiker en doelwit, elk met zijn eigen Attack-stages. Eigen animatie r1 met de wandelstok (`docs/concept/moves/bartitsu/r1/`). Tests slagen.
 - Voorstellen ronde 2 (Pokédex, learnsets, TM's) in `POKEMON.md` → Mime-lijn (open).
 
-### [v.0.0.1672] - Baltoy-lijn (regional): Petrify in de ROM, learnsets en TM's voorgesteld
+### [v.0.0.1672] - Mime-lijn (regional): Pokédex, learnsets en TM's in de ROM
+- Jordi: "Mr Prime iets meer moves". Zes extra voor Mr. Prime: Coaching, Circle Throw, Slack Off (lv 1), Psycho Cut (54), Parting Shot (57), Swords Dance (64, ook TM).
+- Pokédex, learnsets en TM's van ronde 2 in de ROM en de battle sim; geen `// VOORLOPIG` meer. Egg moves lopen via Mime Jr.
+
+### [v.0.0.1673] - Jynx (regional): Oblivious / Forewarn
+- Jordi: "Oblivious" (in plaats van Punk Rock). In de ROM en de battle sim.
+
+### [v.0.0.1674] - Mime-lijn (regional) helemaal compleet: animatie Bartitsu goedgekeurd
+- Jordi: "Akkoord" op animatie r1 van Bartitsu. Alleen documenten.
+
+### [v.0.0.1675] - Abra-lijn (regional) helemaal compleet: Pick a Card, Sturdy, movesets
+- Jordi: "Pick a Card is goed, maar alle 4 de kaarten hebben een ander side effect naast de damage. Abra gewoon Sturdy".
+- Nieuwe move **Pick a Card** (`MOVE_PICK_A_CARD`, signature Alakazam): Dark, special, 90, 100%, 10 PP. Schade altijd gelijk; harten heelt de helft van de schade, schoppen flinch, klaver verwart, ruiten Sp. Def -1. Test `test/battle/grounded/fu_pick_a_card.c`; animatie r1 in `docs/concept/moves/pick_a_card/r1/`.
+- Abra: Sturdy. 1 Endure · 1 Sleep Talk · 5 Astonish · 10 Thief · 15 Snarl.
+- Kadabra (0 = bij de evolutie): 0 Confusion · 1 Confusion · 1 Kinesis · 1 Teleport · 1 Snarl · 18 Psybeam · 21 Thunder Wave · 23 Taunt · 27 Dazzling Gleam · 30 Recover · 33 Psychic · 36 Dark Pulse · 40 Trick · 43 Encore · 46 Nasty Plot.
+- Alakazam: 0 Pick A Card · 1 Pick A Card · 1 Confusion · 1 Kinesis · 1 Teleport · 1 Barrier · 1 Encore · 1 Snarl · 18 Psybeam · 21 Thunder Wave · 23 Taunt · 27 Dazzling Gleam · 30 Recover · 33 Psychic · 38 Dark Pulse · 42 Trick · 46 Nasty Plot · 50 Parting Shot · 54 Skill Swap · 58 Future Sight · 62 Transmutation.
+- TM's volgens `POKEMON.md` → Abra-lijn; egg moves Encore, Barrier, Fake Tears, Switcheroo, Memento. Geen `// VOORLOPIG` meer; game en battle sim.
+
+### [v.0.0.1676] - Baltoy-lijn (regional): Petrify in de ROM, learnsets en TM's voorgesteld
 - Jordi koos C: Petrify (signature Claydol (regional)) is Rock, special, 80, 100%, 10 PP, 30% kans op verlamming. Eigen animatie r1 (steen kruipt over het doelwit, grijs beeld, klap), van beide kanten opgenomen: `docs/concept/moves/petrify/r1/`.
 - Learnsets (voorlopig) en TM's van Baltoy en Claydol in de ROM en de battle sim; voorstel in `POKEMON.md` → Baltoy-lijn (open).

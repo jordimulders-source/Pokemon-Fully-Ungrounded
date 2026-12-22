@@ -299,3 +299,6 @@ Percussie en climax op de goedgekeurde kale versies, elk eerst met weinig lagen 
 
 ## fu_trio_p13_climax.mp3 en fu_vs_trio_nieuw_p13.mp3: Realm Trio P ronde 13 (650, 22 dec)
 Climax met kortere middentoon, hoge laag in de laatste regel en hoorns, koor en lage strijkers in de herhaling; het hele nummer.
+
+## fu_trio_p14_terug.mp3 en fu_vs_trio_nieuw_p14.mp3: Realm Trio P ronde 14 (650, 22 dec)
+Percussie met kortere terugweg en eerder inzettende drums; het hele nummer.

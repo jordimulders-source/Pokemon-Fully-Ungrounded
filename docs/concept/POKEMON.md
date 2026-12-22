@@ -1135,6 +1135,36 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Pokédex Alakazam: "It swindles everyone it meets with its / cards and illusions. Few people have / ever managed to spot one."
 - **Open:** ronde 2; stats, evolutie, categorie en maten van ronde 1 (Jordi zei er niets over); daarna learnsets, TM's en egg moves.
 
+### Lotad-lijn (gaucho; Lotad → Lombre → Ludicolo, regional; Ground → Ground/Fighting → Ground/Fighting)
+- **Al besloten (9–26 nov, `sprites/lotad_regional/SPEC.md`; Jordi, letterlijk):** "een plant die gaucho is, geen kleding, geen accessoires" · "nee geen vierde fase" · "Gras en water gaat eruit" · "lombre en ludicolo zijn ground/fight" · Lombre "rechtop is prima want hij wordt fighting", ogen "zoals lombre maar dan wat bozer" · Ludicolo: "Waar lombre wat meer boos is, is deze heel comfortabel".
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 45/30/40/45/55/25 (240), 70/70/60/60/70/50 (380), 90/90/70/80/100/70 (500); Lotad en Lombre Rain Dish / Swift Swim / Own Tempo, Ludicolo Rain Dish / Dancer / Water Compaction; lv 14 en Water Stone; 0,5 m / 2,6 kg, 1,2 m / 32,5 kg, 1,5 m / 55,0 kg; Water Weed / Jolly / Carefree. Signature-achtige dansmove van Ludicolo: Aqua Step bij de evolutie.
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 255 / 120 / 45, EXP 44 / 119 / 240, Medium Slow, Water 1/Grass, 15 cycli, 50% vrouwelijk.
+- **Verdedigend (uit `types_info.h`):** Lotad (Ground) zwak voor Water, Grass en Ice. Lombre en Ludicolo: zwak voor Water, Grass, Ice, Flying, Psychic en Fairy; Rock ×¼, Poison, Bug en Dark ×½, immuun voor Electric.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open, advies overal A):**
+  - Stats: A Lotad 50/45/45/25/50/25 (240), Lombre 75/95/70/35/60/45 (380), Ludicolo 100/120/95/40/80/65 (500, stevige fysieke beuker); B Lotad 40/50/35/25/45/45 (240), Lombre 65/95/55/35/55/75 (380), Ludicolo 80/125/75/40/75/105 (500, snelle fysieke danser).
+  - Abilities: A Lotad en Lombre Own Tempo / Intimidate → Ludicolo Dancer / Intimidate; B Own Tempo / Guts → Dancer / Guts.
+  - Evolutie: lv 14 zoals het origineel, daarna A Sun Stone, B lv 34.
+  - Signature Ludicolo: A **Malambo** (Ground, fysiek, 80, 100%, 10 PP, dansmove, bij de evolutie; verhoogt zijn Speed 1 stap), naar de stampdans van de gaucho's; tegenhanger van Aqua Step; B geen.
+  - Categorie: A Pampas Weed / Hothead / Laid-Back, B Ranch Hand / Brawler / Gaucho.
+  - Maten: zelfde lengte als het origineel, zwaarder: 4,0 / 40,0 / 75,0 kg.
+  - Lore (voorstel, geen woorden van Jordi): Lotad groeit op de droge pampa in plaats van in vijvers en schuilt onder zijn eigen blad voor de zon. Lombre zoekt met iedereen ruzie. Ludicolo heeft niets meer te bewijzen en beslecht ruzies met een stampdans.
+- **Open:** alles van ronde 1 en de lore; daarna EV's (naar de gekozen stats), Pokédex, learnsets, TM's en egg moves.
+
+### Staryu-lijn (Staryu → Starmie, regional; Fairy → Fairy/Psychic)
+- **Al besloten (27 nov; `sprites/staryu_regional/SPEC.md`):** koekjes: Staryu is een chocolate chip-koekje, Starmie een versierd koekje ("en staryu kan dan bijv chocolate chip zijn en starmie allerlei versieringen"); "fairy staryu en fairy/psychic starmie doen we". Serieus of grap staat nog open ("serieus/grap geen idee"). Geen nieuwe cries.
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 30/45/55/70/55/85 (340) en 60/60/85/115/85/115 (520); Natural Cure / Volt Absorb en Natural Cure / Electromorphosis; Water Stone; categorie Star Shape / Mysterious; 0,8 m / 34,5 kg en 1,1 m / 80,0 kg.
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 225 / 60, EXP 68 / 182, EV Speed 1 / 2, Slow, Water 3, 20 cycli, genderloos (dus geen egg moves).
+- **Verdedigend (uit `types_info.h`):** Staryu (Fairy) zwak voor Poison, Steel en Cosmic; resisteert Fighting, Bug en Dark; immuun voor Dragon. Starmie (Fairy/Psychic) zwak voor Poison, Steel, Ghost en Cosmic; resisteert Psychic, Fighting ×0,25; immuun voor Dragon.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open):**
+  - Abilities (hele lijn): A Well-Baked Body / Natural Cure (Well-Baked Body: immuun voor Fire en Defense +2 als hij door Fire geraakt wordt; Baltoy en Claydol hebben die nu ook), B Sweet Veil / Natural Cure (het eigen team kan niet in slaap vallen).
+  - Stats: A Staryu 45/45/65/70/60/55 (340), Starmie 80/50/100/115/105/70 (520): trager en steviger dan het origineel, zelfde Sp. Atk; B precies de stats van het origineel (snelle special sweeper).
+  - Evolutie: A Shiny Stone, B Water Stone (zoals het origineel).
+  - Categorie: A Cookie / Iced Cookie, B Star Shape / Mysterious (zoals het origineel).
+  - Maten: gelijk aan het origineel.
+  - Signature move Starmie: A geen nieuwe; hij leert Decorate bij de evolutie (bestaat: Attack en Sp. Atk +2 voor het doel, dus voor een partner; alleen Alcremie leert die en die zit niet in de game). B **Sugar Rush** (Fairy, status, 10 PP): Sp. Atk en Speed +1 voor de gebruiker.
+  - Advies: overal A.
+- **Open:** ronde 1 en de lore (Jordi); daarna Pokédex, learnsets en TM's.
+
 ### Poliwag-lijn (Poliwag → Poliwhirl → Poliwrath, regional; hele lijn Ice/Poison)
 - **Al besloten (9–25 nov; volledig in `IDEEEN.md` → Ice/Poison-lijn en de SPEC's):** harlekijnpad (*Atelopus*), ijs met cinnaber (rood kwikerts), eindvorm Poliwrath, Politoed blijft gewoon, duidelijk anders dan Glimmora. Poliwhirl "wat slanker, scherper"; Poliwrath "iets meer een pad, dezelfde boze ogen als poliwrath", "iets meer gevechtspose".
 - **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 40/50/40/40/40/90 (300), 65/65/65/50/50/90 (385), 90/95/95/70/90/70 (510); hele lijn Water Absorb / Swift Swim; lv 25 en Water Stone; Tadpole; 0,6 m / 12,4 kg, 1,0 m / 20,0 kg, 1,3 m / 54,0 kg.

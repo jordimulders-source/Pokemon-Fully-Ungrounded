@@ -81,4 +81,5 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 
 ### Afronden van een stuk werk
 `make -j4` slaagt → changelogsectie → **Stand van zaken** bijwerken (kort) → commit en push. Bij een kaart: één render van de hele kaart naar Jordi (plus emulatorbeelden als er iets te zien valt). Geen ROM tenzij gevraagd.
-
+- **Gebouwen: van voren én van bovenaf (Jordi, 22 dec: "te frontaal"):** vloeren, terrassen en daken krijgen echte diepte (12+ px per bovenvlak), muren worden lager; een randje van 3–5 px leest als plat.
+- **Gebouw op pixelmaat bouwen, niet een tekening verkleinen (Jordi, 22 dec: "nog teveel een tekening en nog niet genoeg een sprite/een gebouw"):** losse blokken van 8 px hoog met lichtkant, schaduwkant en voeg, dikke lichte dekranden, slagschaduw; geen dunne zwarte lijnen om gladde vlakken. Geldt ook voor Huacasa in de overworld (`huacasa_bouw.py`).

@@ -7458,3 +7458,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1633] - Realm Trio (Kunturay, Pumakay, Yakuray): voorstellen ronde 1
 - Besluiten van november gebundeld, zwaktes uit de typetabel en eerste voorstellen (stats, abilities, signature moves, categorie, maten) in `POKEMON.md` → Realm Trio (open). Alleen documenten.
+
+### [v.0.0.1634] - Shuppetto helemaal compleet: learnset en TM's
+- Jordi: "learnset en TM's akkoord". In de ROM en de battle sim, geen `// VOORLOPIG` meer; egg moves lopen via Shuppet.
+- Learnset: Banette's moves op dezelfde levels, nieuw 0/1 Twin Puppets, 1 Throat Chop, 46 Topsy-Turvy, 50 Spirit Shackle, 54 Foul Play, 64 Poltergeist. TM's: precies die van Banette (35).

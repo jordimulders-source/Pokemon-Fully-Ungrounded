@@ -7305,5 +7305,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1603] - Moves die vaker raken spelen per treffer weer de juiste animatie
 - Bij moves die vaker raken bleef de animatiebeurt op 0 staan, dus elke treffer speelde dezelfde variant. Bij Combination waren dat drie linkse jabs; nu linkse jab, rechtse jab en de zware cross met uitval en flits.
 - Centraal hersteld in `CancelerMoveAnimation` (`src/battle_move_resolution.c`): de teller loopt na elke animatie op, zoals bij `attackanimation`. In het spel gemeten vóór en na: ook Double Slap, Comet Punch, Fury Attack, Triple Kick, Beat Up, Arm Thrust, Tail Slap, Triple Axel, Dual Wingbeat, Surging Strikes en Counterfeit Ball (nu elke treffer andere ballen) waren stuk en kloppen nu. Othismos gebruikt de animatie van Arm Thrust en gaat dus mee. Double Kick kiest geen variant en was niet stuk.
+- Moves met een oplaadbeurt nagemeten (Solar Beam, Solar Blade, Fly, Dig, Dive, Bounce, Sky Attack, Skull Bash, Razor Wind, Phantom Force, Shadow Force, Meteor Beam, Electro Shot, Geomancy, Freeze Shock, Ice Burn, Sky Drop): eerst opladen, dan de aanval, ongewijzigd.
 - De omweg in Double Barrel is eruit; die gebruikt nu dezelfde teller.
 - GIF's van beide kanten in `docs/concept/moves/combination/`.

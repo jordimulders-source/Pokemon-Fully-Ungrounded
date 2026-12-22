@@ -7780,3 +7780,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1709] - Menu's: schetsen ronde 1
 - Jordi over de gevechtsinterface: "Ja ziet er netjes uit, goed gecentreerd, niks buiten het scherm. Ik ben tevreden." En: "We gaan pokedex, bag etc ook allemaal een andere layout geven, het moet echt als een nieuwe game voelen".
 - Schetsen op 240x160 met de echte fonts, sprites en iconen: startmenu, tas, team en Pokédex in twee layouts, Pokédexpagina (info en stats) en statusscherm. Elk scherm heeft de kleur van zijn knop. `docs/concept/interface/menus_r1/` (`vel_1.png`, `vel_2.png`). Nog niets in de code.
+
+### [v.0.0.1710] - Mamallpa: Return to Earth zonder heal, rug iets lager
+- Jordi: "too much for return to earth, doe maar alleen de revive en geen heal. Mamallpa klein beetje naar beneden nog". Return to Earth geeft na een KO alleen nog een uitgeschakelde teamgenoot terug met 1/2 HP; is er geen, dan is het een gewone aanval. De rugsprite staat 4 pixels lager, zodat hij niet meer boven het tekstvak zweeft.

@@ -1158,8 +1158,9 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **In de ROM (22 dec), helemaal compleet:**
   - Akkoord: stats 680 (130/80/130/140/130/70, HP/Atk/Def/SpA/SpD/Spe), categorie Mother Earth, 20,0 m / 999,9 kg, lore en Pokédex van ronde 2, learnset (signature op lv 54), 37 TM's, geen egg moves.
   - Ability **Reap and Sow** (enige ability): elke aanval die haar raakt, met of zonder contact, kost de aanvaller 1/4 van de schade die hij deed. Magic Guard houdt dat tegen; een Substitute vóór haar ook.
-  - Signature **Return to Earth**, sterker effect (voorstel van Claude, al in de ROM, **wacht op Jordi**): Ground, special, 120, 100%, 5 PP. Raakt ook Flying-types en zwevers (Flying telt dan neutraal, zoals bij Thousand Arrows). Schakelt ze er iemand mee uit, dan heelt ze de helft van haar HP én komt de eerste uitgeschakelde teamgenoot terug met de helft van zijn HP (in een dubbelgevecht meteen terug op het veld als hij daar stond). Geen keuzemenu.
+  - Signature **Return to Earth**, sterker dan het voorstel (120, vliegers en de revive van Claude; heal eruit op verzoek van Jordi): Ground, special, 120, 100%, 5 PP. Raakt ook Flying-types en zwevers (Flying telt dan neutraal, zoals bij Thousand Arrows). Schakelt ze er iemand mee uit, dan komt de eerste uitgeschakelde teamgenoot terug met de helft van zijn HP (in een dubbelgevecht meteen terug op het veld als hij daar stond). Geen keuzemenu.
   - Animatie r1 (wacht op Jordi): `docs/concept/moves/return_to_earth/r1/` (beide kanten). De grond splijt onder het doelwit, zijn leven stroomt naar haar terug, daarna bloeit alles op.
+- **Jordi (22 dec, letterlijk), op het effect:** "Nee dat is too much for return to earth, doe maar alleen de revive en geen heal. Mamallpa klein beetje naar beneden nog" ("De sprite"). De rug staat nu 4 pixels lager (`backPicYOffset`); de voorkant is niet verplaatst.
 - **Later:** vindplaats en gevecht (verhaal en kaarten).
 
 ### Dustly-lijn (Dustly → Hauntflare → Gengas; Cosmic/Poison)

@@ -1080,6 +1080,7 @@ extern const u8 gBattleAnimMove_Jab[]; // FU: data/battle_anim_scripts_fu_g.s
 extern const u8 gBattleAnimMove_Showstopper[];
 extern const u8 gBattleAnimMove_HerbalGift[];
 extern const u8 gBattleAnimMove_CrownFlare[]; // FU: data/battle_anim_scripts_fu_h.s
+extern const u8 gBattleAnimMove_SkiJump[]; // FU: data/battle_anim_scripts_fu_ski_jump.s
 extern const u8 gBattleAnimMove_DecoyDrop[]; // FU: data/battle_anim_scripts_fu_decoy_drop.s
 extern const u8 gBattleAnimMove_Derail[]; // FU: data/battle_anim_scripts_fu_i.s
 extern const u8 gBattleAnimMove_FullSteam[];

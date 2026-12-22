@@ -47,16 +47,6 @@ enum BagSortOptions
     SORT_BY_INDEX,
 };
 
-#define ITEMMENU_SWAP_LINE_LENGTH 8  // Swap line is 8 sprites long
-enum {
-    ITEMMENUSPRITE_BAG,
-    ITEMMENUSPRITE_BALL,
-    ITEMMENUSPRITE_ITEM,
-    ITEMMENUSPRITE_ITEM_ALT, // Need two when selecting new item
-    ITEMMENUSPRITE_SWAP_LINE,
-    ITEMMENUSPRITE_COUNT = ITEMMENUSPRITE_SWAP_LINE + ITEMMENU_SWAP_LINE_LENGTH,
-};
-
 struct BagPosition
 {
     MainCallback exitCallback;
@@ -73,25 +63,14 @@ struct BagMenu
 {
     MainCallback newScreenCallback;
     u8 tilemapBuffer[BG_SCREEN_SIZE];
-    u8 spriteIds[ITEMMENUSPRITE_COUNT];
     u8 windowIds[ITEMWIN_COUNT];
-    u8 toSwapPos;
     u8 pocketSwitchDisabled:4;
-    u8 itemIconSlot:2;
-    u8 inhibitItemDescriptionPrint:1;
-    u8 hideCloseBagText:1;
-    u8 unused1[2];
-    u8 pocketScrollArrowsTask;
-    u8 pocketSwitchArrowsTask;
     const u8 *contextMenuItemsPtr;
     u8 contextMenuItemsBuffer[4];
     u8 contextMenuNumItems;
     u8 numItemStacks[POCKETS_COUNT];
-    u8 numShownItems[POCKETS_COUNT];
     s16 graphicsLoadState;
-    u8 unused2[14];
-    u8 ALIGNED(4) pocketNameBuffer[32][32];
-    u8 unused3[4];
+    u32 fuIcons[18][72]; // de zichtbare itemiconen, uitgepakt (fu_bag.c)
 };
 
 extern struct BagMenu *gBagMenu;

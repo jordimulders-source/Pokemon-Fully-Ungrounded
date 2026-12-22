@@ -27,8 +27,8 @@
 #include "constants/songs.h"
 
 
-// Fully Ungrounded: de berg van Mamallpa als plek waar je naar kijkt. De lucht trekt door (sterren, wolken), de camera deint
-// heel licht mee (elke laag een eigen afstand), er staat wind op de akkers en het wordt langzaam ochtend, dag, avond en nacht.
+// Fully Ungrounded: de berg van Mamallpa als plek waar je naar kijkt. De lucht trekt door (sterren, wolken), het land staat
+// stil (camera-deining: "een beetje gek", Jordi), er staat wind op de akkers en het wordt langzaam ochtend, dag, avond en nacht.
 // Af en toe verschijnt Mamallpa over de berg, opent haar ogen, kijkt een paar seconden en wordt weer berg.
 // Lagen: BG0 akkers, BG1 Mamallpa, BG2 berg, BG3 lucht (boven TITLE_SKY_ROWS) en verre bergen; logo, wolken, zon = sprites.
 // Art en paletten: tools/grounded/titelscherm.py.
@@ -424,11 +424,10 @@ static void UpdateColors(void)
 static void UpdateLayers(void)
 {
     s32 y, left = RISE_FRAMES - sTitle.rise, ease = left * left / (RISE_FRAMES * RISE_FRAMES / 256);
-    s32 sway = Sin((sTitle.time / 5) & 0xFF, 256);      // de camera deint: dichtbij beweegt het meest
-    u32 sky = sTitle.time / 14, far = 2 + ((sway + 128) >> 8);
+    u32 sky = sTitle.time / 14, far = 2;   // het land staat stil (Jordi), alleen de lucht trekt door
 
-    sTitle.bgH[0] = 8 + ((sway * 7 + 128) >> 8);
-    sTitle.bgH[1] = sTitle.bgH[2] = (sway * 3 + 128) >> 8;
+    sTitle.bgH[0] = 8;
+    sTitle.bgH[1] = sTitle.bgH[2] = 0;
     sTitle.bgV[0] = -((ease * 44) >> 8);
     sTitle.bgV[1] = sTitle.bgV[2] = -((ease * 94) >> 8);
     for (y = 0; y < DISPLAY_HEIGHT; y++)

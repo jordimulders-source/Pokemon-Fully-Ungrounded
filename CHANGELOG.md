@@ -8305,3 +8305,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - De drie blijven schaduwen, zoals in hun gevechtsintro's. A, B, Start en Select slaan de opening over.
 - Hergebruikt de landschappen van de intro's van Mamallpa en het Realm Trio (alleen het blaadje is nieuw). Naad van een pixel in Kunturays schaduw weg, ook in zijn gevechtsintro. Titelscherm komt nu op vanuit zwart.
 - De oude Emerald-opening staat nog in de code (`src/intro.c`) maar wordt niet meer gestart. Video: `docs/concept/interface/opening/opening_r1.mp4`.
+
+### [v.0.0.1820] - Titelscherm: berg en Mamallpa staan stil (22 dec)
+- Jordi: "mamallpa en de achtergrond schuiven licht naar links en rechts, dat is een beetje gek". De camera-deining is eruit: berg, Mamallpa, verre bergen en akkers staan stil. Lucht, wolken, wind in de bloemen, blaadjes en vuurvliegjes bewegen nog.

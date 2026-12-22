@@ -1,4 +1,4 @@
-"""Maakt een savestate na de (korte) intro, voor emulatortests. Een nieuw spel start in StartTown (9, 12).
+"""Maakt een savestate na de (korte) intro, voor emulatortests. Een nieuw spel start in StartTown_PlayersHouse_2F (4, 4).
 Gebruik: python3 tools/grounded/maptools/make_intro_state.py pokeemerald.gba <uit.bin> [pokeemerald.map]
 Drukt A tot de speler in de overworld staat (gMain.callback2 == CB2_Overworld, adressen uit pokeemerald.map van
 dezelfde build) en meldt de kaart. Let op: een savestate is ongeldig na elke rebuild; maak hem dan opnieuw."""

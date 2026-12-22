@@ -7594,3 +7594,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1666] - Dustly-lijn: learnsets, TM's en egg moves akkoord
 - Jordi: "Akkoord". Niets veranderd in de ROM; alleen documenten.
+
+### [v.0.0.1667] - Poliwag-lijn (regional) helemaal compleet
+- Jordi: "Animatie, lore, learnsets, TM's en egg moves akkoord". Pokédex, learnsets, TM's en egg moves in de ROM en de battle sim, geen `// VOORLOPIG` meer; animatie van Quicksilver (r1) goedgekeurd.

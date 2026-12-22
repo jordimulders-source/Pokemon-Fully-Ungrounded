@@ -1135,6 +1135,21 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Pokédex Alakazam: "It swindles everyone it meets with its / cards and illusions. Few people have / ever managed to spot one."
 - **Open:** ronde 2; stats, evolutie, categorie en maten van ronde 1 (Jordi zei er niets over); daarna learnsets, TM's en egg moves.
 
+### Staryu-lijn (Staryu → Starmie, regional; Fairy → Fairy/Psychic)
+- **Al besloten (27 nov; `sprites/staryu_regional/SPEC.md`):** koekjes: Staryu is een chocolate chip-koekje, Starmie een versierd koekje ("en staryu kan dan bijv chocolate chip zijn en starmie allerlei versieringen"); "fairy staryu en fairy/psychic starmie doen we". Serieus of grap staat nog open ("serieus/grap geen idee"). Geen nieuwe cries.
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 30/45/55/70/55/85 (340) en 60/60/85/115/85/115 (520); Natural Cure / Volt Absorb en Natural Cure / Electromorphosis; Water Stone; categorie Star Shape / Mysterious; 0,8 m / 34,5 kg en 1,1 m / 80,0 kg.
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 225 / 60, EXP 68 / 182, EV Speed 1 / 2, Slow, Water 3, 20 cycli, genderloos (dus geen egg moves).
+- **Verdedigend (uit `types_info.h`):** Staryu (Fairy) zwak voor Poison, Steel en Cosmic; resisteert Fighting, Bug en Dark; immuun voor Dragon. Starmie (Fairy/Psychic) zwak voor Poison, Steel, Ghost en Cosmic; resisteert Psychic, Fighting ×0,25; immuun voor Dragon.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open):**
+  - Abilities (hele lijn): A Well-Baked Body / Natural Cure (Well-Baked Body: immuun voor Fire en Defense +2 als hij door Fire geraakt wordt; Baltoy en Claydol hebben die nu ook), B Sweet Veil / Natural Cure (het eigen team kan niet in slaap vallen).
+  - Stats: A Staryu 45/45/65/70/60/55 (340), Starmie 80/50/100/115/105/70 (520): trager en steviger dan het origineel, zelfde Sp. Atk; B precies de stats van het origineel (snelle special sweeper).
+  - Evolutie: A Shiny Stone, B Water Stone (zoals het origineel).
+  - Categorie: A Cookie / Iced Cookie, B Star Shape / Mysterious (zoals het origineel).
+  - Maten: gelijk aan het origineel.
+  - Signature move Starmie: A geen nieuwe; hij leert Decorate bij de evolutie (bestaat: Attack en Sp. Atk +2 voor het doel, dus voor een partner; alleen Alcremie leert die en die zit niet in de game). B **Sugar Rush** (Fairy, status, 10 PP): Sp. Atk en Speed +1 voor de gebruiker.
+  - Advies: overal A.
+- **Open:** ronde 1 en de lore (Jordi); daarna Pokédex, learnsets en TM's.
+
 ### Solclipse (evolutie van Solrock, zonsverduistering; Rock/Cosmic)
 - **Al besloten (17 nov–20 dec, `IDEEEN.md` → Cosmic-lijnen, `sprites/solrock_evo/SPEC.md`, `COSMIC.md`):** Rock/Cosmic, zweeft. Jordi, 22 nov: "het gaat er vooral om dat Solrock echt een meteoor is die aan elkaar vast zit en dat deze nu veel meer losgaat, dus de stenen zijn echt los en zweven eromheen" · "Punten afbreken ook wel een goed idee, ouder en gehavender ook". Signature Totality (status, werkt als Reflect: supereffectief wordt neutraal, 5 beurten) zit in de code. Tegenhanger: Lunacrim (Lunatone, nog te bespreken).
 - **Technische velden (Claude, 21 dec):** catch rate 30, EXP 250 (tussen Gigalith en Rhyperior); van Solrock zelf: Fast, 25 cycli, genderloos, egg group Mineral. In de ROM en de battle sim. Genderloos, dus geen egg moves.

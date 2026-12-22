@@ -713,7 +713,8 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Capykart: evolutie Pole Position; lv 1 Pole Position, Quick Attack, Focus Energy, Rapid Spin, Tackle, Withdraw; verder dezelfde moves op dezelfde levels, plus 30 Straight Line; 34 Agility; 42 High Horsepower; 52 Extreme Speed.
   - TM's, beide: Toxic, Hidden Power, Sunny Day, Rain Dance, Protect, Return, Dig, Double Team, Facade, Secret Power, Rest, Substitute, Rock Tomb, Iron Head, Wood Hammer, Cut, Strength, Rock Smash; alleen Capykart Earthquake, High Horsepower, Fake Out, Baton Pass, Heavy Slam, Hyper Beam.
   - Egg moves: Curse, Endure, Feint, Last Resort, Wish.
-- **Open:** animatie Pole Position, tweede slot Capykart, categorie, abilities en stats Capybarrel, evolutie, egg group, maten, en het voorstel hierboven.
+- **Gekozen (Jordi, 22 dec, letterlijk, op de vraag of de animatie, de overige gegevens en de moves zo goed zijn):** "8px akkoord, maak maar compleet". Rug Capykart 8 px lager; animatie Pole Position r1 blijft; in de ROM en de battle sim: categorie Barrel / Kart; Capybarrel Own Tempo / Sturdy, Capykart Full Throttle / Own Tempo; Capybarrel 60/55/75/30/50/30 (300, HP/Atk/Def/SpA/SpD/Spe); evolutie bij een level-up als hij Rollout kent (leert hij op lv 28); Field, 50% vrouwelijk; 0,7 m / 45,0 kg en 1,5 m / 95,0 kg; learnsets, TM's en egg moves uit het voorstel. EV's Defense 1 / Speed 2 (Claude).
+- **Lijn helemaal compleet (22 dec):** geen `// VOORLOPIG` meer.
 
 ### Missingraph.-lijn (glitch → bug → virus; Electric → Electric/Bug → Electric/Bug)
 - **Al besloten (25 nov, `IDEEEN.md` → Glitch → bug → virus, `sprites/glitch_lijn/SPEC.md`; Jordi, letterlijk):** "het is een puur digitaal wezen, een glitch die sentient wordt"; Bug vanaf fase 2, "maar puur conceptueel". Missingraph.: "een glitch met weinig vorm (...) erg missingno achtig". Errorlog: "meer gevormd en krijgt meer evil intenties"; "een bug die sentient is en controle krijgt over het scherm waar hij in zit". Malhydra: "volledig virus en is zoals een magneton een combinatie van fase 2's". Alle drie zweven (20 dec).
@@ -1084,6 +1085,20 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Learnset Salticonda: ook Magnet Rise bij de evolutie en op lv 1 (zweeft, 5 beurten immuun voor Ground); verder ronde 2.
   - Sprite Salticonda in het gevecht een paar pixels omhoog met een schaduw eronder (zwevers hebben die in Gen 3).
 - **Besloten (Jordi, 22 dec, letterlijk):** "Nee sprite niet veranderen. Het is pokemon lore. Je gaat toch ook niet dode Indian elephants verwerken in sprites. Magnet Rise en Salt Cure uitstekend". In de ROM en de battle sim: Pokédex van ronde 3, learnsets, TM's en egg moves van ronde 2 met Salt Cure (lv 28) en Magnet Rise (Salticonda, bij de evolutie en lv 1). **Lijn helemaal compleet** (geen `// VOORLOPIG`).
+
+### Abra-lijn (Abra → Kadabra → Alakazam, regional; Dark → Dark/Psychic → Dark/Psychic)
+- **Al besloten (10–15 nov; volledig verder in dit document en in de SPEC's):** "wat natuurlijk oplichters zijn"; "Deze lijn is er erg goed in, maar moet ook duidelijk geniepig zijn, veel meer dan de originele"; Abra "puur dark type, is nog geen magiër, maar wil dit wel worden", "een soort van opossum die weinig hoop heeft, tot die evolved"; Kadabra "nog meer een apprentice"; Alakazam "echt een charlatan", één hand toont hij, de andere met de kaart achter zijn rug.
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 25/20/20/105/55/90 (315), 40/35/35/120/70/105 (405), 55/50/50/135/95/120 (505); hele lijn Magic Guard / Synchronize; lv 16 en 37 (geen ruil); 0,9 m / 19,5 kg, 1,3 m / 56,5 kg, 1,5 m / 48,0 kg.
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 200 / 100 / 50, EXP en EV's (Sp. Atk 1 / 2 / 3) zoals het origineel, Medium Slow, Human-Like, 20 cycli, 25% vrouwelijk.
+- **Verdedigend (uit `types_info.h`):** Abra (Dark) zwak voor Fighting, Bug en Fairy. Kadabra en Alakazam (Dark/Psychic): Bug ×4, Fairy ×2, immuun voor Psychic, verder neutraal.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open):**
+  - Abilities: A Abra Pickpocket / Magic Guard → Kadabra en Alakazam Magician / Magic Guard; B hele lijn Prankster / Magic Guard. Magician steelt het item van het doel bij een rake aanval, zolang hij zelf niets vasthoudt.
+  - Stats: A Abra 45/20/35/90/60/65 (315, trager en taaier), Kadabra 45/35/40/105/65/115 (405), Alakazam 60/50/60/115/90/130 (505, sneller en minder kracht dan het origineel); B precies de stats van het origineel.
+  - Evolutie: lv 16 en lv 37, zoals het origineel.
+  - Categorie: A Drifter / Apprentice / Charlatan, B Street / Trickster / Swindler.
+  - Maten: gelijk aan het origineel.
+  - Signature move Alakazam: A **Sleight of Hand** (Dark, special, 80, 100%, 10 PP, bij de evolutie; raakt de laagste van Defense en Sp. Def van het doel: hij toont één hand en slaat toe met de andere), B geen.
+- **Open:** ronde 1 en lore; daarna Pokédex, learnsets, TM's en egg moves.
 
 ### Solclipse (evolutie van Solrock, zonsverduistering; Rock/Cosmic)
 - **Al besloten (17 nov–20 dec, `IDEEEN.md` → Cosmic-lijnen, `sprites/solrock_evo/SPEC.md`, `COSMIC.md`):** Rock/Cosmic, zweeft. Jordi, 22 nov: "het gaat er vooral om dat Solrock echt een meteoor is die aan elkaar vast zit en dat deze nu veel meer losgaat, dus de stenen zijn echt los en zweven eromheen" · "Punten afbreken ook wel een goed idee, ouder en gehavender ook". Signature Totality (status, werkt als Reflect: supereffectief wordt neutraal, 5 beurten) zit in de code. Tegenhanger: Lunacrim (Lunatone, nog te bespreken).

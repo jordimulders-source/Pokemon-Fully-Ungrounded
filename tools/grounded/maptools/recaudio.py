@@ -25,7 +25,7 @@ def record(rate):
             if on[0]: rec.extend(s)
     e.core.run_frame = rf
     if k:
-        e.press('START', after=30); e.press('A', after=30)
+        e.press('START', after=30); e.press('SELECT', after=30)
         for _ in range(5): e.press('DOWN', after=6)
         e.press('A', after=30)
         for _ in range(k - 1): e.press('DOWN', after=6)

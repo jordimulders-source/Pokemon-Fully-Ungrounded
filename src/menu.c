@@ -395,7 +395,7 @@ void DisplayYesNoMenuWithDefault(u8 initialCursorPos)
 u8 AddStartMenuWindow(u8 numActions)
 {
     if (sStartMenuWindowId == WINDOW_NONE)
-        sStartMenuWindowId = AddWindowParameterized(0, 22, 1, 7, min((numActions * 2) + 2, 18), 15, 0x139);
+        sStartMenuWindowId = AddWindowParameterized(0, 0, 14, 30, 6, 13, 0x139) /* Fully Ungrounded: strook onderin, tot 0x1ED */;
     return sStartMenuWindowId;
 }
 

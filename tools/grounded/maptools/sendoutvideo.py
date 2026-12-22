@@ -32,7 +32,7 @@ def rf():
     if on[0]: frames.append(bytes(e.img.to_pil().convert('RGB').tobytes()))
 e.core.run_frame = rf
 ctrl = lambda: mem.u32[sym['gBattlerControllerFuncs']] & ~1
-e.press('START', after=30); e.press('A', after=30)
+e.press('START', after=30); e.press('SELECT', after=30)
 for _ in range(5): e.press('DOWN', after=6)
 e.press('A', after=30)
 for _ in range(k - 1): e.press('DOWN', after=6)

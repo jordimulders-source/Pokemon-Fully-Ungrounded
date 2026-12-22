@@ -5,7 +5,7 @@ Gestart 22 dec. Uitgangspunten van Jordi: "3d 60fps etc gaan we niet doen. Ik wi
 | Onderdeel | Jordi (22 dec) | Stand |
 |---|---|---|
 | Gevechtsinterface | "ook tof, misschien goede om mee te beginnen, iets andere layout van alle menus etc" | richting B (donker) zit in de ROM (v0.0.1701); goedgekeurd (Jordi: "Ik ben tevreden") |
-| Menu's (Pokédex, tas, team, enz.) | "pokedex, bag etc ook allemaal een andere layout geven, het moet echt als een nieuwe game voelen" | schetsen ronde 1 wachten op Jordi |
+| Menu's (Pokédex, tas, team, enz.) | "pokedex, bag etc ook allemaal een andere layout geven, het moet echt als een nieuwe game voelen" | startmenu in de ROM (Start 2); Pokédex 1 gekozen; tas en team nog kiezen |
 | Gevechtsachtergronden per gebied | "wil ik zeker doen, gebaseerd ook op onze maps" | wacht op kaarten/tilesets |
 | Achtergronden die leven (dag/avond/nacht, wolken, water, spiegeling) | "leuk zolang het niet teveel afleidt" | na de achtergronden |
 | Arena's voor gyms en legendaries | "ook tof" | later |
@@ -44,3 +44,5 @@ Voorgesteld door Claude, nog geen reactie van Jordi: lichten die 's nachts gloei
   - Pokédex: **1** lijst met iconen en de grote sprite; **2** raster met iconen (gezien maar niet gevangen = schim).
   - Pokédexpagina: info en stats (stats, abilities, evoluties). Statusscherm: stats, ability, item en moves op één scherm.
   - Advies Claude: Start 1, Tas 1, Team 2, Pokédex 1.
+- **Jordi (22 dec):** "Start 2 is heerlijk intuïtief, pokedex 1, uiteindelijk ook area, cry etc etc"; "Base stats tabblad zeker in pokedex"; "Knowledge is power"; "Die bag wordt heerlijk om doorheen te scrolled in vergelijking met het origineel". Tas (1 of 2) en team (1 of 2) nog niet gekozen.
+- **Startmenu, in de ROM** (v0.0.1715): `src/start_menu.c`, BG-paletten 13 en 14 (één per rij), debugmenu achter Select, Exit weg (B/Start sluit). Gedeelde tekenfuncties: `src/fu_ui.c`.

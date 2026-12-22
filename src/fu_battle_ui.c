@@ -4,6 +4,7 @@
 #include "battle_message.h"
 #include "bg.h"
 #include "fu_battle_ui.h"
+#include "fu_ui.h"
 #include "graphics.h"
 #include "international_string_util.h"
 #include "main.h"
@@ -99,57 +100,6 @@ void FuUi_EndBatch(void)
     CopyBgTilemapBufferToVram(0);
 }
 
-static u16 Mix(const u8 *c, u32 times256, bool32 toWhite)
-{
-    u32 v[3];
-    for (u32 i = 0; i < 3; i++)
-        v[i] = (toWhite ? c[i] + (((255 - c[i]) * times256) >> 8) : (c[i] * times256) >> 8) >> 3;
-    return RGB2(v[0], v[1], v[2]);
-}
-
-static void Px(u32 win, u32 color, u32 x, u32 y, u32 w, u32 h)
-{
-    FillWindowPixelRect(win, PIXEL_FILL(color), x, y, w, h);
-}
-
-static void Print(u32 win, u32 font, s32 x, s32 y, u32 fg, u32 shadow, const u8 *str)
-{
-    u8 color[3] = {0, fg, shadow};
-    AddTextPrinterParameterized4(win, font, x, y, 0, 0, color, TEXT_SKIP_DRAW, str);
-}
-
-static u32 PrintRight(u32 win, u32 font, s32 right, s32 y, u32 fg, u32 shadow, const u8 *str)
-{
-    s32 x = right - GetStringWidth(font, str, 0);
-    Print(win, font, x, y, fg, shadow, str);
-    return x;
-}
-
-// afgeschuind vlak met rand, lichte bovenlijn en een donkerder onderste derde
-static void Button(u32 win, u32 x, u32 y, u32 w, u32 h, u32 base, u32 lower, u32 light, u32 edge)
-{
-    Px(win, edge, x + 2, y, w - 4, h);
-    Px(win, edge, x, y + 2, w, h - 4);
-    Px(win, edge, x + 1, y + 1, w - 2, h - 2);
-    Px(win, base, x + 1, y + 2, w - 2, h - 4);
-    Px(win, light, x + 2, y + 1, w - 4, 1);
-    Px(win, lower, x + 1, y + h - h / 3, w - 2, h / 3 - 2);
-    Px(win, lower, x + 2, y + h - 2, w - 4, 1);
-}
-
-// lijn van één pixel om een knop
-static void Rim(u32 win, u32 x, u32 y, u32 w, u32 h, u32 color)
-{
-    Px(win, color, x + 1, y - 1, w - 2, 1);
-    Px(win, color, x + 1, y + h, w - 2, 1);
-    Px(win, color, x - 1, y + 1, 1, h - 2);
-    Px(win, color, x + w, y + 1, 1, h - 2);
-    Px(win, color, x, y, 1, 1);
-    Px(win, color, x + w - 1, y, 1, 1);
-    Px(win, color, x, y + h - 1, 1, 1);
-    Px(win, color, x + w - 1, y + h - 1, 1, 1);
-}
-
 void FuUi_LoadWindowFrame(void)
 {
     LoadBgTiles(0, sFrameGfx, 9 * TILE_SIZE_4BPP, 0x12);
@@ -165,7 +115,7 @@ static void DrawActionMenu(const u8 *const *labels)
 {
     u16 pal[16] = {0};
 
-    pal[A_NAVY] = Mix(sNavy, 256, FALSE);
+    pal[A_NAVY] = FuMix(sNavy, 256, FALSE);
     pal[A_WHITE] = RGB_WHITE;
     pal[A_DARK] = RGB2(1, 1, 3);
     FillWindowPixelBuffer(B_WIN_ACTION_MENU, PIXEL_FILL(A_NAVY));
@@ -175,11 +125,11 @@ static void DrawActionMenu(const u8 *const *labels)
         u32 c = A_FIRST + i * 3;
         u32 font = GetFontIdToFit(labels[i], FONT_ACTION, 0, b->width - 6);
 
-        pal[c] = Mix(b->color, 256, FALSE);
-        pal[c + 1] = Mix(b->color, 218, FALSE);
-        pal[c + 2] = Mix(b->color, 100, TRUE);
-        Button(B_WIN_ACTION_MENU, b->x, ACTION_Y, b->width, ACTION_H, c, c + 1, c + 2, A_DARK);
-        Print(B_WIN_ACTION_MENU, font, b->x + (b->width - GetStringWidth(font, labels[i], 0) + 1) / 2, ACTION_Y + 3, A_WHITE, A_DARK, labels[i]);
+        pal[c] = FuMix(b->color, 256, FALSE);
+        pal[c + 1] = FuMix(b->color, 218, FALSE);
+        pal[c + 2] = FuMix(b->color, 100, TRUE);
+        FuButton(B_WIN_ACTION_MENU, b->x, ACTION_Y, b->width, ACTION_H, c, c + 1, c + 2, A_DARK);
+        FuPrint(B_WIN_ACTION_MENU, font, b->x + (b->width - GetStringWidth(font, labels[i], 0) + 1) / 2, ACTION_Y + 3, A_WHITE, A_DARK, labels[i]);
     }
     LoadPalette(pal, BG_PLTT_ID(PAL_ACTION), PLTT_SIZE_4BPP);
     PutWindowTilemap(B_WIN_ACTION_MENU);
@@ -190,7 +140,7 @@ void FuUi_ActionButtonRim(u32 action, bool32 selected)
 {
     const struct ActionButton *b = &sActionButtons[action & 3];
 
-    Rim(B_WIN_ACTION_MENU, b->x, ACTION_Y, b->width, ACTION_H, selected ? A_WHITE : A_NAVY);
+    FuRim(B_WIN_ACTION_MENU, b->x, ACTION_Y, b->width, ACTION_H, selected ? A_WHITE : A_NAVY);
     ShowWindow(B_WIN_ACTION_MENU, COPYWIN_GFX);
 }
 
@@ -224,8 +174,8 @@ bool32 FuUi_HandleActionDpad(u8 *cursor)
 static void ClearTopLine(u32 win)
 {
     FillWindowPixelBuffer(win, PIXEL_FILL(T_NAVY));
-    Px(win, T_DARK, 0, 0, DISPLAY_WIDTH, 1);
-    Px(win, T_LINE, 0, 1, DISPLAY_WIDTH, 1);
+    FuPx(win, T_DARK, 0, 0, DISPLAY_WIDTH, 1);
+    FuPx(win, T_LINE, 0, 1, DISPLAY_WIDTH, 1);
 }
 
 static void DrawPrompt(const u8 *text)
@@ -239,7 +189,7 @@ static void DrawPrompt(const u8 *text)
     line[i] = EOS;
 
     ClearTopLine(B_WIN_ACTION_PROMPT);
-    Print(B_WIN_ACTION_PROMPT, GetFontIdToFit(line, FONT_NORMAL, 0, DISPLAY_WIDTH - 12), 8, 2, T_WHITE, T_SHADOW, line);
+    FuPrint(B_WIN_ACTION_PROMPT, GetFontIdToFit(line, FONT_NORMAL, 0, DISPLAY_WIDTH - 12), 8, 2, T_WHITE, T_SHADOW, line);
     PutWindowTilemap(B_WIN_ACTION_PROMPT);
     ShowWindow(B_WIN_ACTION_PROMPT, COPYWIN_FULL);
 }
@@ -272,7 +222,7 @@ void FuUi_RedrawMoveInfo(void)
     static const u8 sTones[] = {[FU_EFF_NEUTRAL] = T_WHITE, [FU_EFF_GOOD] = T_GOOD, [FU_EFF_BAD] = T_BAD};
     u8 text[12], *end;
     u32 win = B_WIN_PP;
-    u16 color = Mix(sTypeColors[sInfo.type], 140, TRUE);
+    u16 color = FuMix(sTypeColors[sInfo.type], 140, TRUE);
 
     if (!sInfoOpen)
         return;
@@ -289,21 +239,21 @@ void FuUi_RedrawMoveInfo(void)
     LoadPalette(&color, BG_PLTT_ID(PAL_TEXT) + T_PP, PLTT_SIZEOF(1));
 
     ClearTopLine(win);
-    Print(win, FONT_SMALL, 6, 1, T_TYPE, T_SHADOW, gTypesInfo[sInfo.type].name);
-    Print(win, FONT_SMALL, 50, 1, T_LABEL, T_SHADOW, sCategories[sInfo.category]);
-    Print(win, FONT_SMALL, 102, 1, T_LABEL, T_SHADOW, COMPOUND_STRING("Power"));
+    FuPrint(win, FONT_SMALL, 6, 1, T_TYPE, T_SHADOW, gTypesInfo[sInfo.type].name);
+    FuPrint(win, FONT_SMALL, 50, 1, T_LABEL, T_SHADOW, sCategories[sInfo.category]);
+    FuPrint(win, FONT_SMALL, 102, 1, T_LABEL, T_SHADOW, COMPOUND_STRING("Power"));
     if (sInfo.power < 2)
         StringCopy(text, COMPOUND_STRING("-"));
     else
         ConvertIntToDecimalStringN(text, sInfo.power, STR_CONV_MODE_LEFT_ALIGN, 3);
-    PrintRight(win, FONT_SMALL, 148, 1, T_WHITE, T_SHADOW, text);
+    FuPrintRight(win, FONT_SMALL, 148, 1, T_WHITE, T_SHADOW, text);
     if (sInfo.effIcon != NULL)
-        Print(win, FONT_NORMAL, 157, 1, sTones[sInfo.effTone], T_SHADOW, sInfo.effIcon);
-    Print(win, FONT_SMALL, 180, 1, T_LABEL, T_SHADOW, COMPOUND_STRING("PP"));
+        FuPrint(win, FONT_NORMAL, 157, 1, sTones[sInfo.effTone], T_SHADOW, sInfo.effIcon);
+    FuPrint(win, FONT_SMALL, 180, 1, T_LABEL, T_SHADOW, COMPOUND_STRING("PP"));
     end = ConvertIntToDecimalStringN(text, sInfo.pp, STR_CONV_MODE_LEFT_ALIGN, 2);
     *end++ = CHAR_SLASH;
     ConvertIntToDecimalStringN(end, sInfo.maxPp, STR_CONV_MODE_LEFT_ALIGN, 2);
-    PrintRight(win, FONT_SMALL, 234, 1, T_PP, T_SHADOW, text);
+    FuPrintRight(win, FONT_SMALL, 234, 1, T_PP, T_SHADOW, text);
     PutWindowTilemap(win);
     ShowWindow(win, COPYWIN_FULL);
 }
@@ -322,15 +272,15 @@ void FuUi_DrawMoveDescription(const u8 *description, u32 accuracy)
         ConvertIntToDecimalStringN(number, accuracy, STR_CONV_MODE_LEFT_ALIGN, 3);
 
     FillWindowPixelBuffer(win, PIXEL_FILL(T_NAVY));
-    Print(win, FONT_SMALL, 2, 0, T_LABEL, T_SHADOW, COMPOUND_STRING("Accuracy"));
-    Print(win, FONT_SMALL, 46, 0, T_WHITE, T_SHADOW, number);
+    FuPrint(win, FONT_SMALL, 2, 0, T_LABEL, T_SHADOW, COMPOUND_STRING("Accuracy"));
+    FuPrint(win, FONT_SMALL, 46, 0, T_WHITE, T_SHADOW, number);
     while (TRUE)
     {
         u32 i;
         for (i = 0; i < ARRAY_COUNT(line) - 1 && *description != EOS && *description != CHAR_NEWLINE; i++)
             line[i] = *description++;
         line[i] = EOS;
-        Print(win, font, 2, y, T_WHITE, T_SHADOW, line);
+        FuPrint(win, font, 2, y, T_WHITE, T_SHADOW, line);
         y += 14;
         if (*description != CHAR_NEWLINE)
             break;
@@ -386,13 +336,13 @@ static void DrawMoveButton(u32 slot, const u8 *name)
     // Z-move bekijken: alleen vak 1 is een knop, vak 3 is een kale regel uitleg
     bool32 plain = gBattleStruct->zmove.viewing && slot != 0;
 
-    pal[M_NAVY] = Mix(sNavy, 256, FALSE);
+    pal[M_NAVY] = FuMix(sNavy, 256, FALSE);
     pal[M_WHITE] = RGB_WHITE;
-    pal[M_SHADOW] = Mix(color, 110, FALSE);
-    pal[M_BASE] = Mix(color, 256, FALSE);
-    pal[M_LOWER] = Mix(color, 218, FALSE);
-    pal[M_LIGHT] = Mix(color, 100, TRUE);
-    pal[M_EDGE] = Mix(color, 128, FALSE);
+    pal[M_SHADOW] = FuMix(color, 110, FALSE);
+    pal[M_BASE] = FuMix(color, 256, FALSE);
+    pal[M_LOWER] = FuMix(color, 218, FALSE);
+    pal[M_LIGHT] = FuMix(color, 100, TRUE);
+    pal[M_EDGE] = FuMix(color, 128, FALSE);
     pal[M_LINE] = gPlttBufferUnfaded[BG_PLTT_ID(PAL_TEXT) + T_LINE];
     pal[M_DARK] = gPlttBufferUnfaded[BG_PLTT_ID(PAL_TEXT) + T_DARK];
     LoadPalette(pal, BG_PLTT_ID(PAL_MOVES + slot), PLTT_SIZE_4BPP);
@@ -400,25 +350,25 @@ static void DrawMoveButton(u32 slot, const u8 *name)
     FillWindowPixelBuffer(win, PIXEL_FILL(M_NAVY));
     if (!sInfoOpen && slot < 2) // bovenrand van de strook
     {
-        Px(win, M_DARK, 0, 0, DISPLAY_WIDTH / 2, 1);
-        Px(win, M_LINE, 0, 1, DISPLAY_WIDTH / 2, 1);
+        FuPx(win, M_DARK, 0, 0, DISPLAY_WIDTH / 2, 1);
+        FuPx(win, M_LINE, 0, 1, DISPLAY_WIDTH / 2, 1);
     }
     if (plain)
     {
-        Print(win, GetFontIdToFit(name, FONT_NARROW, 0, MOVE_W - 4), x + 4, textY, M_WHITE, M_SHADOW, name);
+        FuPrint(win, GetFontIdToFit(name, FONT_NARROW, 0, MOVE_W - 4), x + 4, textY, M_WHITE, M_SHADOW, name);
     }
     else if (name[0] != EOS && name[0] != CHAR_HYPHEN)
     {
         u32 boxY = y + (h - 12) / 2;
 
-        Button(win, x, y, MOVE_W, h, M_BASE, M_LOWER, M_LIGHT, M_EDGE);
-        Px(win, M_EDGE, x + 5, boxY, 10, 12);
-        Px(win, M_EDGE, x + 4, boxY + 1, 12, 10);
+        FuButton(win, x, y, MOVE_W, h, M_BASE, M_LOWER, M_LIGHT, M_EDGE);
+        FuPx(win, M_EDGE, x + 5, boxY, 10, 12);
+        FuPx(win, M_EDGE, x + 4, boxY + 1, 12, 10);
         for (u32 j = 0; j < 8; j++)
             for (u32 i = 0; i < 8; i++)
                 if (sTypeSymbols[type][j] & (1 << i))
-                    Px(win, M_WHITE, x + 6 + i, boxY + 2 + j, 1, 1);
-        Print(win, GetFontIdToFit(name, FONT_MOVE, 0, MOVE_W - 23), x + 20, textY, M_WHITE, M_SHADOW, name);
+                    FuPx(win, M_WHITE, x + 6 + i, boxY + 2 + j, 1, 1);
+        FuPrint(win, GetFontIdToFit(name, FONT_MOVE, 0, MOVE_W - 23), x + 20, textY, M_WHITE, M_SHADOW, name);
     }
     PutWindowTilemap(win);
     ShowWindow(win, COPYWIN_FULL);
@@ -431,7 +381,7 @@ void FuUi_MoveButtonRim(u32 slot, bool32 selected)
     if (slot >= MAX_MON_MOVES)
         return;
     win = B_WIN_MOVE_NAME_1 + slot;
-    Rim(win, MOVE_X(slot), MOVE_Y(slot), MOVE_W, MOVE_H, selected ? M_WHITE : M_NAVY);
+    FuRim(win, MOVE_X(slot), MOVE_Y(slot), MOVE_W, MOVE_H, selected ? M_WHITE : M_NAVY);
     ShowWindow(win, COPYWIN_GFX);
 }
 

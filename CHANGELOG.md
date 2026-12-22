@@ -7620,3 +7620,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Mime Jr. met Mimic wordt in Sielo deze Mr. Mime (`REGION_SIELO`); zijn bestaande evoluties zijn ongewijzigd.
 - Nieuwe move Bartitsu (Fighting, fysiek, 80, 100%, 10 PP, `EFFECT_BARTITSU`): rekent met de hoogste Attack van gebruiker en doelwit, elk met zijn eigen Attack-stages. Eigen animatie r1 met de wandelstok (`docs/concept/moves/bartitsu/r1/`). Tests slagen.
 - Voorstellen ronde 2 (Pokédex, learnsets, TM's) in `POKEMON.md` → Mime-lijn (open).
+
+### [v.0.0.1672] - Mamallpa: begonnen (technische velden)
+- Jordi: "Mamallpa bouwen". In de ROM en de battle sim: catch rate 3, EXP 340, EV's 3 Sp. Atk, Slow, genderloos, geen eieren.
+- Voorstellen ronde 1 (stats, ability, signature move, categorie, maten, lore, Pokédex, learnset, TM's) in `docs/concept/POKEMON.md` → Mamallpa; wachten op Jordi. Al die waarden staan nog als `// VOORLOPIG` in de ROM.

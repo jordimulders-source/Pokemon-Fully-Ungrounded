@@ -1127,6 +1127,22 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
     TM's: Toxic, Hidden Power, Hyper Beam, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Rain Dance, Surf, Waterfall, Dive, Scald, Ice Beam, Blizzard, Icy Wind, Shadow Ball, Hex, Shadow Siphon, Jump Scare, Will-O-Wisp, Dark Pulse, Taunt, Snarl, Knock Off, Nasty Plot, Trick Room, Dragon Pulse, Poison Jab, Sludge Bomb, Super Splash, Acid Rain, Heavy Slam, Earthquake, Strength, Rock Smash.
 - **Open:** learnsets, TM's en de drie animaties. Vindplaats en gevecht horen bij het verhaal en de kaarten, later.
 
+### Mamallpa (Ground/Fairy)
+- **Al besloten (zie Legendaries in dit document en `sprites/pachamama/SPEC.md`):** Pachamama, opper-legendary; "de berg die leeft", kleuren van de Vinicunca, neutraal androgyn masker. Jordi over haar thema: "je staat letterlijk met een almighty being als het gaat om de aarde". Niet in de parties van gyms of E4, geen Cosmic.
+- **Start (Jordi, 22 dec, letterlijk):** "Mamallpa bouwen".
+- **Verdedigend (uit `types_info.h`):** Water, Grass, Ice, Steel en Cosmic ×2; Fighting, Bug, Rock en Dark ×½; immuun voor Electric en Dragon.
+- **Technische velden (Claude, 22 dec; in de ROM):** catch rate 3, EXP 340 (zoals Rayquaza), EV's 3 Sp. Atk, Slow, genderloos, geen eieren (dus geen egg moves), 120 cycli, friendship 0.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open; stats HP/Atk/Def/SpA/SpD/Spe):**
+  - Stats: A totaal 680 (niveau box legendary, 80 boven het Realm Trio): 130/80/130/140/130/70, trage special tank. B totaal 720 (boven alles in de dex): 140/90/140/150/140/60. Advies: A.
+  - Ability: A nieuw, **Three Realms**: de drie werelden zijn delen van haar, dus elke beurt geldt één wet van het Realm Trio, in vaste volgorde: Upper (tegenstanders kunnen hun stats niet verhogen), Living (niets raakt haar kant supereffectief), Lower (tegenstanders kunnen niet genezen), en dan opnieuw. Begint bij binnenkomst met Upper; het spel meldt elke wissel, dus de speler kan eromheen plannen. B dezelfde ability met alle drie de wetten tegelijk, altijd. C bestaand: Solid Rock (supereffectief doet een kwart minder). Advies: A.
+  - Signature move: A **Upheaval** (Ground, special, 100, 100%, 5 PP, beide tegenstanders): de wereld keert om (het Inca-begrip *pachakuti*); daarna is het hele veld leeg: weer, terrein, hazards, schermen, Tailwind en Trick Room, aan beide kanten. B geen eigen move; Geomancy wordt haar kernmove. Advies: A (met Geomancy laat in de learnset).
+  - Categorie: Mother Earth. Maten: 20,0 m / 999,9 kg (groter dan Yakuray, 9,5 m).
+  - Lore: ze slaapt al eeuwen als berg. Dorpen zijn op haar hellingen gebouwd en niemand weet nog dat de berg leeft; toch gieten mensen uit gewoonte de eerste slok op de grond. Alles wat leeft komt uit haar voort en keert naar haar terug. Kunturay, Pumakay en Yakuray bewaken elk een deel van haar; komen die drie bij elkaar, dan wordt zij wakker.
+  - Pokédex: "For ages it slept as a mountain, and / villages grew on its slopes. All life / comes from it and returns to it."
+  - Learnset: 1 Mud-Slap, 1 Fairy Wind, 1 Growth, 1 Scary Face, 1 Ancient Power, 9 Nature Power, 18 Misty Terrain, 27 Dazzling Gleam, 36 Earth Power, 45 Synthesis, 54 Upheaval, 63 Nature's Madness, 72 Grassy Terrain, 81 Fleur Cannon, 90 Geomancy. Geen stem- of bijtmoves (ze heeft geen mond).
+  - TM's (37): Toxic, Hidden Power, Hyper Beam, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Sunny Day, Rain Dance, Sandstorm, Hail, Weather Ball, Earthquake, Earth Power, Rock Tomb, Stone Edge, Stealth Rock, Power Gem, Heavy Slam, Dazzling Gleam, Energy Ball, Giga Drain, Solar Beam, Pollen Haze, Psychic, Calm Mind, Stored Power, Light Screen, Reflect, Trick Room, Defog, Strength, Rock Smash, Flash.
+- **Open:** alles van ronde 1. Vindplaats en gevecht horen bij het verhaal en de kaarten, later.
+
 ### Dustly-lijn (Dustly → Hauntflare → Gengas; Cosmic/Poison)
 - **Al besloten (13-15 nov, "Convergente soorten" in dit document):** eigen soorten, geen regional forms; levensloop van een ster: Bok-globule → protoster met jets → bruine dwerg.
 - **Start (Jordi, 22 dec, letterlijk):** "Dustly lijn, kijk naar hoe er eerder verschillen zijn tussen toedscool tentscool linnen en diglett en wiglett". Meting: `docs/lessen/TRAINERS.md` → Convergente soorten.

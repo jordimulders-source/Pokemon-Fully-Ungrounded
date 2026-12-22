@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Fully Ungrounded: Battle! Trainer. Ronde 7 (22 dec, standaard): alleen de intro, het stuk van 2-4 s herhaalt.
+"""Fully Ungrounded: Battle! Trainer. Ronde 8 (22 dec, standaard): intro (groove een keer herhaald, euforische
+blazers) + hoofdmelodie. Song 625 is nog de afgevallen intro B van ronde 7 (commit 41c16ca96).
 Ronde 6 (argument `heel`): het hele nummer uit de intro gevormd.
 
 Jordi over ronde 5: "Na de intro lijkt het een heel ander nummer te worden. Geef die intro eens een paar maten meer, je hebt
@@ -75,6 +76,15 @@ E_STR = ['F4:4 A4:4 D5:4 F5:4', 'D5:6 C5:2 Bb4:4 F4:4', 'G4:4 Bb4:4 Eb5:4 G5:4']
 RUN = ['D6', 'C#6', 'Bb5', 'A5', 'G5', 'F5', 'E5', 'D5', 'C#5', 'D5', 'E5', 'F5', 'G5', 'A5', 'Bb5', 'C#6']
 
 
+EUF_CH = ['Bb', 'C', 'F', 'A7']
+EUF = [('Bb5:2 Bb5:2 Bb5:2 r:2 D6:2 C6:1 Bb5:1 D6:4', 'F5:2 F5:2 F5:2 r:2 Bb5:2 A5:1 F5:1 Bb5:4',
+        'D5:2 D5:2 D5:2 r:2 F5:2 F5:1 D5:1 F5:4', 'Bb3:2 Bb3:2 Bb3:2 r:10'),
+       ('C6:2 C6:2 C6:2 r:2 E6:2 D6:1 C6:1 E6:4', 'G5:2 G5:2 G5:2 r:2 C6:2 Bb5:1 G5:1 C6:4',
+        'E5:2 E5:2 E5:2 r:2 G5:2 G5:1 E5:1 G5:4', 'C4:2 C4:2 C4:2 r:10'),
+       ('F6:6 E6:2 F6:8', 'C6:6 C6:2 C6:8', 'A5:6 G5:2 A5:8', 'F3:6 C4:2 F4:8'),
+       ('E6:8 r:8', 'C#6:8 r:8', 'A5:8 r:8', 'A3:8 r:8')]
+
+
 def build(name, bpm, intro=None):
     a = Arr('vs_trainer_' + name, bpm, TRACKS)
     a.ccs['tpt'] += [(6 * BAR - 1, 7, 122)]                   # epische trompetten en alles daarna voller
@@ -93,6 +103,8 @@ def build(name, bpm, intro=None):
 
     def comp(b, ch, pat=((2, 1), (6, 1), (10, 1), (14, 1)), part='organ', vel=74, lo=60, pick=(1, 2)):
         t = tones(ch, lo)
+        if intro and b >= 10 and (b - 10) % 4 == 3:           # roffelmaat: de roffel krijgt de stemmen
+            pat = [x for x in pat if x[0] < 8]
         for pos, ln in pat:
             for i in pick:
                 a.n(part, b, pos, ln, t[i], vel)
@@ -111,13 +123,18 @@ def build(name, bpm, intro=None):
             drums(a, 'kit', b, [(9, 38), (15, 46)], SNARE)
         else:
             for k, (pos, n) in enumerate(((8, 57), (10, 53), (11, 50), (12, 47))):
-                a.n('tom', b, pos, 0.9, n, 100 + k * 5)
+                if intro and b >= 10:                         # onder twee melodieën is geen stem vrij voor toms
+                    a.n('kit', b, pos, 0.75, SNARE, 84 + k * 8) if pos != 12 else None
+                else:
+                    a.n('tom', b, pos, 0.9, n, 100 + k * 5)
             drums(a, 'kit', b, [(13, 100), (14, 110), (15, 120)], SNARE)
         if crash:
             a.n('kit', b, 0, 2, CRASH, 96)
         for k in range(8):
             a.n('hat', b, k * 2 + 1, 0.5, 88, 54 if k % 2 else 44)
         for pos, n, v in ((2, CONGA_S, 70), (6, CONGA_O, 90), (10, CONGA_S, 66), (14, CONGA_O, 84), (15, BONGO_H, 58)):
+            if intro and b >= 10 and pos in (10, 14):
+                continue
             a.n('perc', b, pos, 0.75, n, v)
 
     def half(b, fill=False):
@@ -197,78 +214,75 @@ def build(name, bpm, intro=None):
             a.n('timp', 0, j, 0.9, p('A1'), 60 + j * 3)
         a.n('kit', 0, 0, 2, CRASH, 100)
         motif(1)
-        for k in range(8):
-            b = 2 + k
-            if intro == 'groove':                             # A: G G vier keer, noot voor noot gelijk
-                groove(b, k % 2 == 1, fill=k == 7)
-            elif k % 2 == 0:                                  # B: groove en motief om en om
-                groove(b, False)
-            elif k < 7:
-                motif(b)
-            else:
-                groove(b, True, fill=True)
-            if 4 <= k < 7:
-                answer(b, k, intro == 'motief' and k % 2 == 1)
-        for k in range(4):
-            b, ch = 10 + k, E_CH[k]
-            epic(b, k)
-            bass(b, ch, E_CH[k + 1] if k < 3 else 'Dm')
+        for k in range(4):                                    # groove (2 maten), een keer herhaald met de toms erbij
+            groove(2 + k, k % 2 == 1, fill=k == 3)
+            if k == 2:
+                answer(4, 0)
+        for k, ch in enumerate(EUF_CH):                       # euforische blazers: majeur, klimt Bb - C - F, top F6
+            b = 6 + k
+            for part, text, v in zip(('tpt', 'tpt2', 'horn', 'trb'), EUF[k], (118, 112, 94, 104)):
+                mel(part, b, text, v, legato=0.88, who=part == 'tpt')
+            bass(b, ch, (EUF_CH + ['Dm'])[k + 1])
             if k < 3:
-                drive(b, crash=k == 0); timp(b, ch, ((0, 0, 118), (4, 0, 112), (8, 0, 108)))
+                drive(b, crash=True)
+                t = tones(ch, 58) + [tones(ch, 58)[0] + 12]
+                for j in range(8):                            # strijkers in achtsten omhoog i.p.v. orgel
+                    a.n('str', b, j * 2, 1.5, t[(0, 1, 2, 3, 1, 2, 3, 2)[j]], 92 if j % 4 == 0 else 80)
             else:
                 drums(a, 'kit', b, [(0, 118)], KICK, ln=1); a.n('kit', b, 0, 2, CRASH, 100)
                 for j in range(8):
                     a.n('str', b, 8 + j, 0.9, p(['A4', 'C#5', 'E5', 'G5', 'A5', 'Bb5', 'C#6', 'E6'][j]), 98 + j * 2)
-                    if j != 5:
-                        a.n('timp', b, 8 + j, 0.9, p('A1'), 76 + j * 6)
                     a.n('kit', b, 8 + j, 0.75, SNARE, 76 + j * 6)
-        a.build(2, 14, ORDER)
-        return
+                    if j < 5:
+                        a.n('timp', b, 8 + j, 0.9, p('A1'), 76 + j * 6)
 
-    # ---- intro 1-4: ronde 4, ongewijzigd ---------------------------------------------------------------------------------
-    run(0)
-    a.n('kit', 0, 0, 2, CRASH, 100)
-    for part, sh, v in (('tpt', 0, 114), ('horn', -12, 108), ('str', 12, 100)):
-        a.line(part, 1, 'D5:2 D5:2 D5:2 r:2 F5:2 E5:1 Eb5:1 D5:4', vel=v, shift=sh, legato=0.7)
-    for pos in (0, 2, 4, 12):
-        a.n('timp', 1, pos, 1, p('D2'), 112)
-    drums(a, 'kit', 1, [(0, 116), (2, 110), (4, 116), (12, 116)], KICK, ln=1)
-    a.n('kit', 1, 12, 2, CRASH, 96)
-    for b in (2, 3):
-        bass(b, 'Dm', 'Dm'); drive(b, fill=b == 3); timp(b, 'Dm'); comp(b, 'Dm', vel=76)
-    stabs(2, 'Bb', (12,)); stabs(2, 'C', (14,)); stabs(3, 'Dm', (0, 3, 6))
+    if not intro:
+        # ---- intro 1-4: ronde 4, ongewijzigd ---------------------------------------------------------------------------------
+        run(0)
+        a.n('kit', 0, 0, 2, CRASH, 100)
+        for part, sh, v in (('tpt', 0, 114), ('horn', -12, 108), ('str', 12, 100)):
+            a.line(part, 1, 'D5:2 D5:2 D5:2 r:2 F5:2 E5:1 Eb5:1 D5:4', vel=v, shift=sh, legato=0.7)
+        for pos in (0, 2, 4, 12):
+            a.n('timp', 1, pos, 1, p('D2'), 112)
+        drums(a, 'kit', 1, [(0, 116), (2, 110), (4, 116), (12, 116)], KICK, ln=1)
+        a.n('kit', 1, 12, 2, CRASH, 96)
+        for b in (2, 3):
+            bass(b, 'Dm', 'Dm'); drive(b, fill=b == 3); timp(b, 'Dm'); comp(b, 'Dm', vel=76)
+        stabs(2, 'Bb', (12,)); stabs(2, 'C', (14,)); stabs(3, 'Dm', (0, 3, 6))
 
-    # ---- intro 5-6: tweede slagwerklijn over de doorlopende bas; hoorn zwelt laag aan ---------------------------------------
-    for k, b in enumerate((4, 5)):
-        bass(b, 'Dm', 'Dm')
-        line2(b, 'Dm', k)
-        march(b, 44 + k * 22, 64 + k * 40)
-        drums(a, 'kit', b, [(0, 118), (6, 96), (8, 108)], KICK, ln=1)
-        a.n('horn', b, 0, 15.6, p('D4') if k == 0 else p('F4'), 62 + k * 16)
-        a.n('trb', b, 0, 15.6, p('D3') if k == 0 else p('A3'), 72 + k * 16)
-    a.n('kit', 4, 0, 2, CRASH, 90)
+        # ---- intro 5-6: tweede slagwerklijn over de doorlopende bas; hoorn zwelt laag aan ---------------------------------------
+        for k, b in enumerate((4, 5)):
+            bass(b, 'Dm', 'Dm')
+            line2(b, 'Dm', k)
+            march(b, 44 + k * 22, 64 + k * 40)
+            drums(a, 'kit', b, [(0, 118), (6, 96), (8, 108)], KICK, ln=1)
+            a.n('horn', b, 0, 15.6, p('D4') if k == 0 else p('F4'), 62 + k * 16)
+            a.n('trb', b, 0, 15.6, p('D3') if k == 0 else p('A3'), 72 + k * 16)
+        a.n('kit', 4, 0, 2, CRASH, 90)
 
-    # ---- intro 7-10: de trompetten, episch: X in akkoorden, klimt Dm - Bb - Eb - A7, R omhoog naar het thema -----------------
-    for k in range(4):
-        b, ch = 6 + k, E_CH[k]
-        epic(b, k)
-        bass(b, ch, (E_CH + ['Dm'])[k + 1] if k < 3 else 'Dm')
-        if k < 3:
-            drive(b, crash=k == 0)
-            timp(b, ch, ((0, 0, 118), (2, 0, 104), (4, 0, 112), (8, 0, 108), (14, 7, 96)))
-            comp(b, ch, vel=70)
-        else:
-            drums(a, 'kit', b, [(0, 118)], KICK, ln=1)
-            a.n('kit', b, 0, 2, CRASH, 100)
-            for j in range(8):
-                a.n('str', b, 8 + j, 0.9, p(['A4', 'C#5', 'E5', 'G5', 'A5', 'Bb5', 'C#6', 'E6'][j]), 98 + j * 2)
-                a.n('timp', b, 8 + j, 0.9, p('A1'), 76 + j * 6)
-                a.n('kit', b, 8 + j, 0.75, SNARE, 76 + j * 6)
+        # ---- intro 7-10: de trompetten, episch: X in akkoorden, klimt Dm - Bb - Eb - A7, R omhoog naar het thema -----------------
+        for k in range(4):
+            b, ch = 6 + k, E_CH[k]
+            epic(b, k)
+            bass(b, ch, (E_CH + ['Dm'])[k + 1] if k < 3 else 'Dm')
+            if k < 3:
+                drive(b, crash=k == 0)
+                timp(b, ch, ((0, 0, 118), (2, 0, 104), (4, 0, 112), (8, 0, 108), (14, 7, 96)))
+                comp(b, ch, vel=70)
+            else:
+                drums(a, 'kit', b, [(0, 118)], KICK, ln=1)
+                a.n('kit', b, 0, 2, CRASH, 100)
+                for j in range(8):
+                    a.n('str', b, 8 + j, 0.9, p(['A4', 'C#5', 'E5', 'G5', 'A5', 'Bb5', 'C#6', 'E6'][j]), 98 + j * 2)
+                    a.n('timp', b, 8 + j, 0.9, p('A1'), 76 + j * 6)
+                    a.n('kit', b, 8 + j, 0.75, SNARE, 76 + j * 6)
 
     A, A2, B, C, D, E, END = 10, 18, 26, 34, 42, 50, 58
     chords = A_CH + A2_CH + B_CH + C_CH + D_CH + E_CH
 
     def nxt(b):
+        if intro and b == B - 1:
+            return 'Dm'
         return chords[(b - A + 1) % len(chords)]
 
     # ---- A: hoofdthema (X op halve snelheid) op trompet, strijkers de tweede melodie; exact de groove van de intro -----------
@@ -279,7 +293,8 @@ def build(name, bpm, intro=None):
         mel('str', b, A_M2[k], 122, legato=0.88)
         if k >= 4:                                            # tweede helft: akkoord eronder op trombone
             a.n('trb', b, 0, 7.4, tones(ch, 50)[1], 84); a.n('trb', b, 8, 7.4, tones(ch, 50)[2], 84)
-        bass(b, ch, nxt(b)); drive(b, fill=k in (3, 7), crash=k == 0); timp(b, ch); comp(b, ch, vel=70)
+        bass(b, ch, nxt(b)); drive(b, fill=k in (3, 7), crash=k == 0); comp(b, ch, vel=70)
+        timp(b, ch, ((8, 7, 96),) if intro and k == 0 else ((0, 0, 112), (8, 7, 96)))
         if k in (1, 3):                                       # de stoten van intromaat 3-4, laag op trombone
             for q in (10, 12):
                 a.n('trb', b, q, 1.2, tones(ch, 50)[1], 96)
@@ -294,6 +309,10 @@ def build(name, bpm, intro=None):
         if k in (3, 7):
             for q in (8, 11, 14):
                 a.n('tpt', b, q, 1.2, tones(ch, 62)[2], 98); a.n('trb', b, q, 1.2, tones(ch, 50)[1], 96)
+
+    if intro:
+        a.build(A, B, ORDER)
+        return
 
     # ---- B: halve tijd, breed ------------------------------------------------------------------------------------------------
     for k, ch in enumerate(B_CH):
@@ -390,7 +409,7 @@ def build(name, bpm, intro=None):
     print('  melodie per maat:', ' | '.join('+'.join(lead.get(b, ['-'])) for b in range(END)))
 
 
-SONGS = {'a': (188, 'groove'), 'b': (188, 'motief')}           # ronde 7: alleen de intro
+SONGS = {'a': (188, True)}                                    # ronde 8: intro + hoofdmelodie (A, A2)
 HEEL = {'a': 188, 'b': 172}                                   # ronde 6: het hele nummer (argument `heel`)
 
 if __name__ == '__main__':

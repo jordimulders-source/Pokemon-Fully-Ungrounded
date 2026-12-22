@@ -7836,3 +7836,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1721] - Battle! Trainer, ronde 7: eerst de intro
 - Jordi: "dat stuk tussen 2 en 4 sec moet meer herhalen, laten we daar eerst op focusen". Twee intro's van 14 maten: A (624) herhaalt de groove vier keer, B (625) trompetmotief + groove vier keer.
 - Nieuwe vaste regel (Jordi): "als er geluid wegvalt heeft het dus geen zin om het toe te voegen, we bouwen voor de gba". `Arr.strict` stopt nu bij elke weggevallen noot; beide intro's hebben er 0.
+
+### [v.0.0.1722] - Battle! Trainer, ronde 8: euforische blazers en de hoofdmelodie
+- Jordi koos intro A: "hij hoeft maar 1 keer te herhalen en dan moeten de blazers wat meer euforisch zijn en hoger en dan begint de hoofd melodie".
+- Song 624: groove één keer herhaald, blazers in majeur (Bb–C–F–A7, tot F6), daarna 16 maten hoofdmelodie. 0 weggevallen noten.

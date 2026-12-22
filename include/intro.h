@@ -9,6 +9,7 @@
 void CB2_InitCopyrightScreenAfterBootup(void);
 void CB2_InitCopyrightScreenAfterTitleScreen(void);
 void PanFadeAndZoomScreen(u16 screenX, u16 screenY, u16 zoom, u16 alpha);
+void CB2_InitOpening(void); // Fully Ungrounded (src/data/fu_opening.h)
 void MainCB2_Intro(void);
 void Task_Scene1_Load(u8);
 

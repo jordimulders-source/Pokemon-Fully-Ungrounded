@@ -327,7 +327,8 @@ static void Realm_PlaceShadow(u32 first, u32 count, s32 cx, s32 cy, s32 zoom, bo
         sprite = &gSprites[sRI->blocks[i]];
         sprite->oam.affineMode = show ? ST_OAM_AFFINE_NORMAL : ST_OAM_AFFINE_OFF;
         sprite->oam.matrixNum = show ? matrix : 0;
-        Realm_PlaceSprite(sRI->blocks[i], cx + ((sprite->data[0] * zoom) >> 8), cy + ((sprite->data[1] * zoom) >> 8), show);
+        // delen (niet schuiven): rondt naar het midden af, dus nooit een naad tussen twee blokken
+        Realm_PlaceSprite(sRI->blocks[i], cx + sprite->data[0] * zoom / 256, cy + sprite->data[1] * zoom / 256, show);
     }
 }
 

@@ -282,8 +282,7 @@ void Task_HandleExpansionIntro(u8 taskId)
             }
             else
             {
-                CreateTask(Task_Scene1_Load, 0);
-                SetMainCallback2(MainCB2_Intro);
+                SetMainCallback2(CB2_InitOpening);   // Fully Ungrounded: eigen opening (src/data/fu_opening.h)
             }
         }
         break;

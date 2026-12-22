@@ -19,6 +19,7 @@
 #include "sound.h"
 #include "sprite.h"
 #include "task.h"
+#include "title_screen.h"
 #include "trig.h"
 #include "util.h"
 #include "battle_setup.h"
@@ -5319,4 +5320,5 @@ static void Task_Keccles(u8 taskId)
 // Fully Ungrounded: Mamallpa
 #include "data/mamallpa_intro.h"
 #include "data/realm_intro.h"
+#include "data/fu_opening.h"
 #include "data/class_intros2_b.h"

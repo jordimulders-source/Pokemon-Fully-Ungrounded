@@ -570,7 +570,7 @@ void CB2_InitTitleScreen(void)
         SetGpuReg(REG_OFFSET_BLDCNT, 0);
         SetGpuReg(REG_OFFSET_BLDALPHA, 0);
         SetGpuReg(REG_OFFSET_BLDY, 0);
-        *((u16 *)PLTT) = RGB_WHITE;
+        *((u16 *)PLTT) = RGB_BLACK;
         SetGpuReg(REG_OFFSET_DISPCNT, 0);
         SetGpuReg(REG_OFFSET_BG3VOFS, 0);
         DmaFill16(3, 0, (void *)VRAM, VRAM_SIZE);
@@ -604,7 +604,7 @@ void CB2_InitTitleScreen(void)
         gMain.state = 3;
         break;
     case 3:
-        BeginNormalPaletteFade(PALETTES_ALL, 1, 16, 0, RGB_WHITEALPHA);
+        BeginNormalPaletteFade(PALETTES_ALL, 1, 16, 0, RGB_BLACK);   // de opening eindigt in het donker
         SetVBlankCallback(VBlankCB);
         gMain.state = 4;
         break;

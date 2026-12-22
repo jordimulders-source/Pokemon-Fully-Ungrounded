@@ -180,6 +180,28 @@ def make_clouds():
 SPARK = np.array([[int(c) for c in r] for r in ("00000000", "00000000", "00044000", "00433400", "00433400", "00044000", "00000000", "00000000")])
 
 
+def make_petal():
+    """Het blaadje uit de opening: 16x16, 8 standen (tuimelen). Kleuren van de cantuta: 3 licht, 4 rood, 5 geel hart."""
+    out = []
+    y, x = (np.mgrid[0:64, 0:64] - 31.5) / 4           # 4x zo fijn rekenen, dan per pixel de meeste stemmen
+    for f in range(8):
+        a, tilt = f * np.pi / 4 + .4, np.cos(f * np.pi / 4)
+        u, v = x * np.cos(a) + y * np.sin(a), -x * np.sin(a) + y * np.cos(a)
+        v = v + tilt * .045 * (u ** 2) - tilt * .8                 # gebogen
+        k = np.clip((u + 7) / 13.5, 0, 1)                          # smal bij het hart, breed en rond bij de punt
+        w = 7.6 * (.4 + .6 * abs(tilt)) * k ** .9 * np.clip(1 - k, 0, 1) ** .5 * (1 - .35 * np.clip((k - .86) / .14, 0, 1) * (abs(v) < .7))
+        body = abs(v) < w
+        c = np.where(u < -3.8, 5, np.where(v * np.sign(tilt + .01) < -w * .1, 3, 4))
+        img = np.zeros((16, 16), int)
+        for j in range(16):
+            for i in range(16):
+                b, q = body[j * 4:j * 4 + 4, i * 4:i * 4 + 4], c[j * 4:j * 4 + 4, i * 4:i * 4 + 4]
+                if b.sum() >= 8:
+                    img[j, i] = np.bincount(q[b]).argmax()
+        out.append(img)
+    return out
+
+
 def cut(img, w, h):
     """losse OAM-blokken naast elkaar, tegels in 1D-volgorde"""
     return [img[y0 + y:y0 + y + 8, x0 + x:x0 + x + 8] for y0 in range(0, img.shape[0], h) for x0 in range(0, img.shape[1], w)
@@ -255,6 +277,8 @@ def main():
     save_sheet(cut(start, 64, 32), f'{OUT}/fu_start.png')
     save_sheet([t for c in clouds for t in cut(c, 64, 32)], f'{OUT}/fu_clouds.png')
     save_sheet([SPARK] + [np.zeros((8, 8), int)] * 15, f'{OUT}/fu_spark.png')
+
+    save_sheet([t for p in make_petal() for t in cut(p, 16, 16)], f'{OUT}/fu_petal.png')
 
     flowers = sorted(((int(x), min(int(mm.fg_top(x)) + 11 * k + 1 + D_LAND, 170)) for x, k in mm.FLOWERS), key=lambda s: s[0])
     flowers = [f for f in flowers if f[1] < 172]

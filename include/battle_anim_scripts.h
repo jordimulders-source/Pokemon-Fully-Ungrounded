@@ -1101,13 +1101,16 @@ extern const u8 gBattleAnimMove_TimeStop[]; // FU: data/battle_anim_scripts_fu_t
 extern const u8 gBattleAnimMove_DoubleBarrel[]; // FU: data/battle_anim_scripts_fu_double_barrel.s
 extern const u8 gBattleAnimMove_CrushDepth[]; // FU: data/battle_anim_scripts_fu_crush_depth.s
 extern const u8 gBattleAnimMove_Alignment[]; // FU: data/battle_anim_scripts_fu_alignment.s
+extern const u8 gBattleAnimMove_Bartitsu[]; // FU: data/battle_anim_scripts_fu_bartitsu.s
 extern const u8 gBattleAnimMove_Malambo[]; // FU: data/battle_anim_scripts_fu_malambo.s
 extern const u8 gBattleAnimMove_Sunfall[]; // FU: data/battle_anim_scripts_fu_sunfall.s
 extern const u8 gBattleAnimMove_Reclaim[]; // FU: data/battle_anim_scripts_fu_reclaim.s
 extern const u8 gBattleAnimMove_Undertow[]; // FU: data/battle_anim_scripts_fu_undertow.s
 extern const u8 gBattleAnimMove_BicycleKick[]; // FU: data/battle_anim_scripts_fu_bicycle_kick.s
 extern const u8 gBattleAnimMove_IceBreaker[]; // FU: data/battle_anim_scripts_fu_ice_breaker.s
+extern const u8 gBattleAnimMove_SirenSong[]; // FU: data/battle_anim_scripts_fu_siren_song.s
 extern const u8 gBattleAnimMove_TwinPuppets[]; // FU: data/battle_anim_scripts_fu_twin_puppets.s
+extern const u8 gBattleAnimMove_PickACard[]; // FU: data/battle_anim_scripts_fu_pick_a_card.s
 extern const u8 gBattleAnimGeneral_MonScared[];
 extern const u8 gBattleAnimGeneral_GhostGetOut[];
 extern const u8 gBattleAnimGeneral_SilphScoped[];

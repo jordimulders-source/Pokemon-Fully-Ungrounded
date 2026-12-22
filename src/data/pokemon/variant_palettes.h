@@ -1106,7 +1106,7 @@ static const u16 sVariants_Kleavor[] = INCBIN_U16("graphics/pokemon/kleavor/vari
 #if (P_FAMILY_JYNX) && (P_GEN_2_CROSS_EVOS)
 static const u16 sVariants_Smoochum[] = INCBIN_U16("graphics/pokemon/smoochum/variants.gbapal");
 #endif
-#if (P_FAMILY_JYNX)
+#if (P_FAMILY_JYNX) && FU_JYNX
 static const u16 sVariants_Jynx[] = INCBIN_U16("graphics/pokemon/jynx/variants.gbapal");
 #endif
 #if (P_FAMILY_ELECTABUZZ) && (P_GEN_2_CROSS_EVOS)
@@ -4731,7 +4731,7 @@ const struct VariantPalettes gVariantPalettes[] =
 #if (P_FAMILY_JYNX) && (P_GEN_2_CROSS_EVOS)
     {gMonPalette_Smoochum, sVariants_Smoochum, sVariantNames_smoochum},
 #endif
-#if (P_FAMILY_JYNX)
+#if (P_FAMILY_JYNX) && FU_JYNX
     {gMonPalette_Jynx, sVariants_Jynx, sVariantNames_smoochum},
 #endif
 #if (P_FAMILY_ELECTABUZZ) && (P_GEN_2_CROSS_EVOS)

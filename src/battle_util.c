@@ -7440,6 +7440,15 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
             atkStage = gBattleMons[battlerDef].statStages[STAT_SPATK];
         }
     }
+    else if (moveEffect == EFFECT_BARTITSU) // FU: de hoogste Attack van gebruiker en doelwit, elk met zijn eigen Attack-stages
+    {
+        u32 atkOwn = gBattleMons[battlerAtk].attack * gStatStageRatios[gBattleMons[battlerAtk].statStages[STAT_ATK]][0] / gStatStageRatios[gBattleMons[battlerAtk].statStages[STAT_ATK]][1];
+        u32 atkFoe = gBattleMons[battlerDef].attack * gStatStageRatios[gBattleMons[battlerDef].statStages[STAT_ATK]][0] / gStatStageRatios[gBattleMons[battlerDef].statStages[STAT_ATK]][1];
+        enum BattlerId battlerStat = (atkFoe > atkOwn) ? battlerDef : battlerAtk;
+
+        atkStat = gBattleMons[battlerStat].attack;
+        atkStage = gBattleMons[battlerStat].statStages[STAT_ATK];
+    }
     else if (moveEffect == EFFECT_GRAVITY_ASSIST) // FU: Speed van het doelwit, met zijn Speed-stages (zoals Foul Play)
     {
         atkStat = gBattleMons[battlerDef].speed;

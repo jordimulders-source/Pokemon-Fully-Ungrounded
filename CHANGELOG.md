@@ -7586,7 +7586,60 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - **Contact Mine** (nieuw): het eerste contact kost de aanvaller 1/3 van zijn max HP; na wisselen weer scherp. De AI houdt er rekening mee.
 - Lore, Pokédex, learnset (16 moves), 25 TM's en 4 egg moves (`POKEMON.md` → Pincurchin (regional)).
 
-### [v.0.0.1665] - Hitmonlee en Hitmonchan (regional): ronde 1 in de ROM, Bicycle Kick en Ice Breaker, Tyrogue terug
+### [v.0.0.1665] - Jynx (regional): stats, Siren Song en Smoochum in de ROM
+- Jordi: "Ja Jynx mag best een buff dus dat is prima. Punk Rock past qua naam niet. Siren Song goed". Stats 75/55/60/125/90/100 (505) en de technische velden van het origineel.
+- Nieuwe move **Siren Song** (Dark, special, 80, 100%, 10 PP, geluidsmove; het doel kan niet meer wisselen of vluchten) met eigen animatie r1: twee slierten noten zweven naar het doelwit, cirkelen eromheen en sluiten zich (`docs/concept/moves/siren_song/r1/`).
+- Smoochum staat weer aan en evolueert op lv 30 in deze Jynx; de gewone Jynx blijft eruit (`FU_JYNX`).
+- Voorstellen ronde 2 (ability, learnset, TM's) in `POKEMON.md` → Jynx (regional).
+
+### [v.0.0.1666] - Dustly-lijn: learnsets, TM's en egg moves akkoord
+- Jordi: "Akkoord". Niets veranderd in de ROM; alleen documenten.
+
+### [v.0.0.1667] - Poliwag-lijn (regional) helemaal compleet
+- Jordi: "Animatie, lore, learnsets, TM's en egg moves akkoord". Pokédex, learnsets, TM's en egg moves in de ROM en de battle sim, geen `// VOORLOPIG` meer; animatie van Quicksilver (r1) goedgekeurd.
+
+### [v.0.0.1668] - Lotad-lijn (gaucho) helemaal compleet
+- Jordi: "Akkoord" op ronde 2 en de Malambo-animatie. In de ROM en de battle sim, geen `// VOORLOPIG` meer: Pokédex, learnsets, TM's en egg moves.
+- Lotad: 1 Astonish, Growl · 3 Mud-Slap · 6 Bullet Seed · 9 Sand Attack · 12 Headbutt · 15 Bulldoze · 18 Leech Seed · 21 Sunny Day · 24 Stomp · 27 Seed Bomb · 30 Synthesis · 33 Dig · 36 Take Down · 42 Earthquake.
+- Lombre: 0 Fake Out · 1 Fake Out, Low Kick, Taunt, Astonish, Growl · 3 Mud-Slap · 6 Bullet Seed · 9 Sand Attack · 12 Headbutt · 15 Bulldoze · 16 Low Sweep · 18 Leech Seed · 20 Swagger · 21 Sunny Day · 22 Storm Throw · 24 Stomp · 26 Knock Off · 27 Seed Bomb · 30 Synthesis · 32 Stomping Tantrum · 33 Dig · 35 Drain Punch · 36 Take Down · 39 Scary Face · 42 Earthquake · 45 Close Combat.
+- Ludicolo: 0 Malambo · 1 Malambo, Teeter Dance, Slack Off, Body Slam, Fake Out, Low Kick, Taunt, Astonish, Growl · 3 Mud-Slap · 6 Bullet Seed · 9 Sand Attack · 12 Headbutt · 15 Bulldoze · 16 Low Sweep · 18 Leech Seed · 20 Swagger · 21 Sunny Day · 22 Storm Throw · 24 Stomp · 26 Knock Off · 27 Seed Bomb · 30 Synthesis · 32 Stomping Tantrum · 33 Dig · 35 Drain Punch · 36 Take Down · 39 Scary Face · 42 Earthquake · 45 Close Combat · 50 Superpower · 54 Victory Dance · 60 Headlong Rush.
+- TM's Lotad 19, Lombre 28, Ludicolo 30 (ook Hyper Beam en Disco Inferno); egg moves Counter, Flail, Tickle, Teeter Dance.
+
+### [v.0.0.1669] - Pincurchin (regional): helemaal compleet
+- Jordi: "Akkoord, Pincurchin is compleet" (lore, Pokédex, learnset, TM's en egg moves). Alleen documenten.
+
+### [v.0.0.1670] - Gevechtsintro Mamallpa r3: de berg verandert vloeiend (22 dec)
+- Jordi over r2: "Hoe de berg Mamallpa wordt gaat misschien iets te haperend. Is daar iets aan te doen of zeg je dat wordt lastig".
+- Oorzaak: de berg wisselde in blokken van 8×8 pixels. Nu gaat het per pixel: een grillige, gloeiende rand trekt van de voet naar de top en daarachter komt Mamallpa tevoorschijn. Ook de barsten groeien per pixel. Volgorde, muziek en lengte (8,3 s) zijn gelijk gebleven.
+- Hersteld uit r2: bij de blauwe puls bleven er rode vierkantjes op haar kraag en rechterzij.
+- Techniek: 325 tiles met 10 mengpaletten, 18.250 pixels op een tijdlijst (±60 KB). Emulator: geen weggevallen beelden in beeld, kaart na het gevecht goed. Video: `docs/concept/intros/mamallpa/r3/`.
+
+### [v.0.0.1671] - Mime-lijn (regional): ronde 1 in de ROM, signature Bartitsu
+- Jordi: "Allemaal A. Benadruk in de lore dat het extreme gentleman zijn misschirn wel te veel. En Mime jr code niet aanpassen. In sielo alleen wordt die deze vorm".
+- In de ROM en de battle sim: Mr. Mime (regional) 60/95/75/60/80/90 en Mr. Prime 80/120/85/60/95/80 (HP/Atk/Def/SpA/SpD/Spe), Technician / Filter, Shadowboxer / Gentleman, maten, technische velden, Mr. Mime → Mr. Prime lv 42.
+- Mime Jr. met Mimic wordt in Sielo deze Mr. Mime (`REGION_SIELO`); zijn bestaande evoluties zijn ongewijzigd.
+- Nieuwe move Bartitsu (Fighting, fysiek, 80, 100%, 10 PP, `EFFECT_BARTITSU`): rekent met de hoogste Attack van gebruiker en doelwit, elk met zijn eigen Attack-stages. Eigen animatie r1 met de wandelstok (`docs/concept/moves/bartitsu/r1/`). Tests slagen.
+- Voorstellen ronde 2 (Pokédex, learnsets, TM's) in `POKEMON.md` → Mime-lijn (open).
+
+### [v.0.0.1672] - Mime-lijn (regional): Pokédex, learnsets en TM's in de ROM
+- Jordi: "Mr Prime iets meer moves". Zes extra voor Mr. Prime: Coaching, Circle Throw, Slack Off (lv 1), Psycho Cut (54), Parting Shot (57), Swords Dance (64, ook TM).
+- Pokédex, learnsets en TM's van ronde 2 in de ROM en de battle sim; geen `// VOORLOPIG` meer. Egg moves lopen via Mime Jr.
+
+### [v.0.0.1673] - Jynx (regional): Oblivious / Forewarn
+- Jordi: "Oblivious" (in plaats van Punk Rock). In de ROM en de battle sim.
+
+### [v.0.0.1674] - Mime-lijn (regional) helemaal compleet: animatie Bartitsu goedgekeurd
+- Jordi: "Akkoord" op animatie r1 van Bartitsu. Alleen documenten.
+
+### [v.0.0.1675] - Abra-lijn (regional) helemaal compleet: Pick a Card, Sturdy, movesets
+- Jordi: "Pick a Card is goed, maar alle 4 de kaarten hebben een ander side effect naast de damage. Abra gewoon Sturdy".
+- Nieuwe move **Pick a Card** (`MOVE_PICK_A_CARD`, signature Alakazam): Dark, special, 90, 100%, 10 PP. Schade altijd gelijk; harten heelt de helft van de schade, schoppen flinch, klaver verwart, ruiten Sp. Def -1. Test `test/battle/grounded/fu_pick_a_card.c`; animatie r1 in `docs/concept/moves/pick_a_card/r1/`.
+- Abra: Sturdy. 1 Endure · 1 Sleep Talk · 5 Astonish · 10 Thief · 15 Snarl.
+- Kadabra (0 = bij de evolutie): 0 Confusion · 1 Confusion · 1 Kinesis · 1 Teleport · 1 Snarl · 18 Psybeam · 21 Thunder Wave · 23 Taunt · 27 Dazzling Gleam · 30 Recover · 33 Psychic · 36 Dark Pulse · 40 Trick · 43 Encore · 46 Nasty Plot.
+- Alakazam: 0 Pick A Card · 1 Pick A Card · 1 Confusion · 1 Kinesis · 1 Teleport · 1 Barrier · 1 Encore · 1 Snarl · 18 Psybeam · 21 Thunder Wave · 23 Taunt · 27 Dazzling Gleam · 30 Recover · 33 Psychic · 38 Dark Pulse · 42 Trick · 46 Nasty Plot · 50 Parting Shot · 54 Skill Swap · 58 Future Sight · 62 Transmutation.
+- TM's volgens `POKEMON.md` → Abra-lijn; egg moves Encore, Barrier, Fake Tears, Switcheroo, Memento. Geen `// VOORLOPIG` meer; game en battle sim.
+
+### [v.0.0.1676] - Hitmonlee en Hitmonchan (regional): ronde 1 in de ROM, Bicycle Kick en Ice Breaker, Tyrogue terug
 - Jordi: "A, nieuwe ability is overkill? Gewoon bestaande. Signature moves wel prima Glassblown en sculpture"; lore vastgelegd in `POKEMON.md`. Glass cannons met het totaal van het origineel (455): Hitmonlee 45/140/40/35/60/135 (Reckless / Unburden), Hitmonchan 50/145/45/35/65/115 (Iron Fist / Inner Focus).
 - Nieuwe moves met eigen animatie r1 (wachten op Jordi): **Bicycle Kick** (Fire 130, 90%; halve HP kwijt bij een misser) en **Ice Breaker** (Ice 110; eigen Defense -1; een slaande ijskubus, zoals zijn vuist).
 - Tyrogue staat weer in de ROM en evolueert op lv 20 naar Hitmonlee (regional), Hitmonchan (regional) of Hitmontop. `FU_TYROGUE_HITMONLEE_HITMONCHAN` is gesplitst in `FU_TYROGUE` (aan) en `FU_HITMONLEE_HITMONCHAN` (uit).

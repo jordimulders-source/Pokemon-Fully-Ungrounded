@@ -3,6 +3,8 @@ Gebruik: python3.11 tools/grounded/maptools/movegif.py <uitmap> <SPECIES_GEBRUIK
 --vijand: de tegenstander gebruikt de move (de gebruiker doet Splash); neemt alleen die animatie op.
 --na N: neem door tot N frames na het eind van de animatie (standaard 40; ±110 voor moves die twee keer raken).
 --eerst MOVE_Y N: gebruikt eerst N beurten MOVE_Y (bijv. dam-lagen), neemt daarna pas op.
+--zet SYMBOOL OFFSET WAARDE: houdt een byte in een struct vast (keuze die anders willekeurig is).
+--hergebruik: niet opnieuw bouwen (zelfde uitmap, gebruiker en move als de vorige keer).
 --hp N zet de HP van de gebruiker vóór de beurt op N (voor helende moves die bij volle HP falen).
 Bouwt een test-ROM met testrom.py (lv 5, dus gehoorzaam), wacht op het actiemenu, kiest de move
 en neemt op vanaf het kiezen van de move tot 40 frames na het eind van de animatie (gAnimScriptActive)."""
@@ -20,13 +22,18 @@ if '--na' in args:
 eerst, keren = 'MOVE_NONE', 0
 if '--eerst' in args:
     i = args.index('--eerst'); eerst, keren = args[i + 1], int(args[i + 2]); del args[i:i + 3]
+zet = None  # --zet gBattleStruct 0x2c9 3: houdt die byte (pointer + offset) op die waarde, bijv. de kaart van Pick a Card
+if '--zet' in args:
+    i = args.index('--zet'); zet = (args[i + 1], int(args[i + 2], 0), int(args[i + 3], 0)); del args[i:i + 4]
+hergebruik = '--hergebruik' in args  # test-ROM en savestate van de vorige keer in <uitmap> gebruiken
+if hergebruik: args.remove('--hergebruik')
 if '--hp' in args:
     i = args.index('--hp'); hp = int(args[i + 1]); del args[i:i + 2]
 out, user, move, gif = args[:4]; foe = args[4] if len(args) > 4 else 'SPECIES_PALPACA'
 scr = ('setflag FLAG_SYS_POKEMON_GET; givemon %s, 5, move1=%s, move2=%s, move3=MOVE_NONE, move4=MOVE_NONE; '
        'setwildbattle %s, 5; dowildbattle' % ((user, 'MOVE_SPLASH', move, foe) if vijand else (user, move, eerst, foe)))
-r = subprocess.run(['python3.11', os.path.join(HERE, 'testrom.py'), out, scr], capture_output=True, text=True)
-if r.returncode: print(r.stdout[-1500:], r.stderr[-1500:]); sys.exit(1)
+r = None if hergebruik else subprocess.run(['python3.11', os.path.join(HERE, 'testrom.py'), out, scr], capture_output=True, text=True)
+if r and r.returncode: print(r.stdout[-1500:], r.stderr[-1500:]); sys.exit(1)
 nm = subprocess.run(['arm-none-eabi-nm', os.path.join(REPO, 'pokeemerald.elf')], capture_output=True, text=True).stdout
 sym, keuze = {}, set()
 for l in nm.splitlines():
@@ -63,6 +70,7 @@ doel = sym.get('HandleInputShowTargets', 0) & ~1
 frames, actief, na, eerste, laatste = [], False, 0, None, None
 for f in range(6000 if vijand else 3000):
     if f < 120 and ctrl() == doel: e.press('A', hold=4, after=0)
+    if zet: mem.u8[mem.u32[sym[zet[0]]] + zet[1]] = zet[2]
     e.run(1); frames.append(e.img.to_pil().convert('RGB'))
     if vijand and eerste is None and len(frames) > 30: frames.pop(0)
     on = mem.u8[sym['gAnimScriptActive']]

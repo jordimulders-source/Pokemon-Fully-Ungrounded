@@ -1,6 +1,9 @@
 #ifndef GUARD_CONSTANTS_REGIONS_H
 #define GUARD_CONSTANTS_REGIONS_H
 
+// FU: alle kaarten van Sielo tellen in de engine als REGION_HOENN (include/regions.h)
+#define REGION_SIELO REGION_HOENN
+
 // Core-series regions
 enum Region
 {

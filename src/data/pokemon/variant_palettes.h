@@ -4625,19 +4625,19 @@ const struct VariantPalettes gVariantPalettes[] =
 #endif //FU_TOTEM_FORMS
 #endif
 #if (P_FAMILY_HITMONS) && (P_GEN_2_CROSS_EVOS)
-#if FU_TYROGUE_HITMONLEE_HITMONCHAN
+#if FU_TYROGUE
     {gMonPalette_Tyrogue, sVariants_Tyrogue, sVariantNames_tyrogue},
-#endif //FU_TYROGUE_HITMONLEE_HITMONCHAN
+#endif //FU_TYROGUE
 #endif
 #if (P_FAMILY_HITMONS)
-#if FU_TYROGUE_HITMONLEE_HITMONCHAN
+#if FU_HITMONLEE_HITMONCHAN
     {gMonPalette_Hitmonlee, sVariants_Hitmonlee, sVariantNames_tyrogue},
-#endif //FU_TYROGUE_HITMONLEE_HITMONCHAN
+#endif //FU_HITMONLEE_HITMONCHAN
 #endif
 #if (P_FAMILY_HITMONS)
-#if FU_TYROGUE_HITMONLEE_HITMONCHAN
+#if FU_HITMONLEE_HITMONCHAN
     {gMonPalette_Hitmonchan, sVariants_Hitmonchan, sVariantNames_tyrogue},
-#endif //FU_TYROGUE_HITMONLEE_HITMONCHAN
+#endif //FU_HITMONLEE_HITMONCHAN
 #endif
 #if (P_FAMILY_HITMONS) && (P_GEN_2_CROSS_EVOS)
     {gMonPalette_Hitmontop, sVariants_Hitmontop, sVariantNames_tyrogue},

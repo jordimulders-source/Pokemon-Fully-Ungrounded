@@ -1072,6 +1072,7 @@ enum __attribute__((packed)) Item
     ITEM_GREEN_NECTAR,
     ITEM_BLACK_NECTAR,
     ITEM_BLUE_NECTAR,
+    ITEM_BOOMBOX, // Fully Ungrounded: Rotom-apparaat, geeft DJ Rotom
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };

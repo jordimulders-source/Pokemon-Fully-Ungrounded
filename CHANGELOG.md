@@ -8381,3 +8381,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1836] - Overworld De Koffer en De Jetlag op maat
 - Jordi: "ze zijn te groot of niet?" Ja: 28 en 31 pixels hoog, Emerald is ±21. Ingekort tot 22 en 23 (`docs/concept/sprites/protagonist/r2/overworld/vel.png`). Nog niet in de ROM.
+
+### [v.0.0.1837] - Overworldproef: met en zonder eigen sprites als bijlage
+- Jordi over de ingekorte overworlds: "dat is best goed gelukt"; daarna een proef "met alleen norman/flannery en de tekst". Vergelijking in `docs/concept/sprites/protagonist/r2/overworld/vel_a_b.png`.

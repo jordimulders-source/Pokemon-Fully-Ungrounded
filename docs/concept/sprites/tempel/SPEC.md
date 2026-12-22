@@ -78,3 +78,4 @@ Rondes in `sprite/rN/`.
 - Jordi over r2: "Huacasa staat nog teveel in schuin perspectief". → r3 (`overworld/r3/`, 148×144 px): deur, latei, ramen, puntgevels, bovenste laag en bergwand symmetrisch van voren, zonder zijkanten. `huacasa_front.py` maakt nu r3. Oordeel Jordi: open.
 - Jordi over r3: "En het perspectief klopt nog niet, had de paalwoning ook, te frontaal". → r4 (`overworld/r4/`, `huacasa_front.py`): diepe terrassen en ruïnes waar je in kijkt.
 - Daarna: "Het is nog teveel een tekening en nog niet genoeg een sprite/een gebouw". → r5 (`overworld/r5/`, `huacasa_bouw.py`, 152×146 px): op pixelmaat gebouwd, blok voor blok, zoals de Pokémon Centers; ontwerp uit het model, alleen kleuren uit `normal.pal` (13 gebruikt). Oordeel Jordi: open.
+- Jordi over r5: "Huacasa bijna goed maar de bol erachter klopt niet" (de ronde bergwand). → r6 (`overworld/r6/`, zelfde tempel): A hoekige rotswand, B zonder rots. Advies Claude: B. Keuze Jordi: open.

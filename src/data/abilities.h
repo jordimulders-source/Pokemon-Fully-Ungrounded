@@ -129,6 +129,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 7,
     },
 
+    [ABILITY_LAST_HOPE] = // FU: Ledinaut
+    {
+        .name = _("Last Hope"),
+        .description = COMPOUND_STRING("Avenges a KO with Attack."),
+        .aiRating = 6,
+    },
+
     [ABILITY_RHYTHMIC] = // FU: Hitmongroove
     {
         .name = _("Rhythmic"),

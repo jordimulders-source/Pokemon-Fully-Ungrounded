@@ -7350,3 +7350,15 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1611] - Concerto: animatie goedgekeurd
 - Jordi: "Animatie goedgekeurd" (r1). Voorstel learnset en TM's van Krickestro in `POKEMON.md` (open). Geen wijzigingen in de game.
+
+### [v.0.0.1612] - Ledinaut compleet: Last Hope, stats, evolutie, learnset, TM's en Pokédex
+- Jordi: "Jouw advies overnemen".
+- Superhero, 75/130/65/40/110/110 (HP/Atk/Def/SpA/SpD/Spe, 530), 1,7 m / 52,0 kg; Ledian evolueert op lv 38 en leert dan Hero Dive.
+- Nieuwe ability Last Hope: Attack +1 als hij binnenkomt in de beurt waarin een teamgenoot is uitgeschakeld of de beurt erna. Tweede ability naast Iron Fist. Test `test/battle/grounded/fu_last_hope.c`.
+- Learnset tot lv 64 Supernova (met Shooting Star), TM's van Ledian plus Bulk Up, Close Combat, X-Scissor en Fly; Pokédex naar Jordi's lore. Geen `// VOORLOPIG` meer; game en battle sim.
+
+### [v.0.0.1613] - Volugo compleet: learnset en TM's
+- Jordi: "Volugo akkoord" (stats, learnset, TM's).
+- Learnset: 0 Floaty Fall · 1 Floaty Fall · 1 Tailwind · 1 Defog · 1 Detect · 1 Thunder Shock · 4 Quick Attack · 7 Tail Whip · 10 Charge · 13 Spark · 16 Pursuit · 19 Double Team · 22 Shock Wave · 26 Electro Ball · 30 Acrobatics · 34 Light Screen · 36 Agility · 39 Take Down · 42 Wild Charge · 45 U-turn · 48 Updraft · 52 Brave Bird · 56 Double Edge · 60 Extreme Speed · 64 Volt Tackle.
+- TM's: Baton Pass, Charge Beam, Cut, Defog, Double Team, Energy Ball, Facade, Flash, Hidden Power, Knock Off, Light Screen, Protect, Rain Dance, Rest, Return, Roost, Secret Power, Solar Beam, Substitute, Tailwind, Taunt, Thunder, Thunderbolt, Thunder Wave, Toxic, U-turn, Volt Switch, Wild Charge, Updraft, Brave Bird, Iron Head, Hyper Beam.
+- Egg moves via Emolga. Geen `// VOORLOPIG` meer; game en battle sim.

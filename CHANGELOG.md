@@ -7223,7 +7223,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Voorstellen signature move in `POKEMON.md` → Capybarrel-lijn (open).
 - `fu_soorten.py` laat ongewijzigde sprites en cries met rust: een herbouw na een datawijziging duurt nu enkele seconden in plaats van ±85.
 
-### [v.0.0.1587] - Bibuilder: Foundation, Demolition, stats, evolutie en Pokédex
+### [v.0.0.1587] - Naslag: hoe officiële regional forms werken
+- Gemeten over 57 officiële regional forms wat gelijk blijft en wat verandert, als voorbereiding op Silicobra (regional) en de andere vormen: `docs/lessen/TRAINERS.md` → Regional forms. Geen wijzigingen in de game.
+
+### [v.0.0.1588] - Bibuilder: Foundation, Demolition, stats, evolutie en Pokédex
 - Jordi: "Overal A met Demolition" · "Lore is dat Bibuilder de voorman is in hele groepen van Bibarels en dat hij ontzettend goed is in het regelen van de bouw en ervoor zorgt dat het altijd perfect lukt".
 - Stats 95/115/85/55/80/75 (HP/Atk/Def/SpA/SpD/Spe, 505); categorie Builder; Pokédex naar de lore; Water 1/Field, 50%, 1,6 m / 95,0 kg.
 - Bibarel → Bibuilder: 10× Beaver Dam gebruiken, daarna een level omhoog.

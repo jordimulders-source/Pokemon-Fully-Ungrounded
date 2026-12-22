@@ -254,3 +254,4 @@ Indeling in `docs/concept/MUZIEK.md`.
 ## fu_vs_trio_nieuw_o.mp3: Realm Trio O, afgemaakte zinnen en een eigen climaxmelodie (646, 22 dec)
 Stereo, 0:12 thema, 0:34 tweede thema, 0:51 thema vol, 0:57 climax, 1:13 rust. Wacht op Jordi.
 - `fu_vs_gang_kreten_v3.mp3` (648, 22 dec): gevecht tegen de gang, basriff met korte kreten, geen melodie (stereo).
+- `fu_vs_gang_aanval_v4.mp3` (649, 22 dec): gevecht tegen de gang, echte intro, kopersectie tegen strijkers, motor die niet stopt (stereo).

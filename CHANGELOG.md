@@ -7321,7 +7321,17 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - De omweg in Double Barrel is eruit; die gebruikt nu dezelfde teller.
 - GIF's van beide kanten in `docs/concept/moves/combination/`.
 
-### [v.0.0.1606] - Silicobra (regional) en Salticonda: technische velden en stats Silicobra
+### [v.0.0.1606] - Sloshie-lijn compleet: learnsets, TM's en egg moves
+- Jordi: "Alles akkoord".
+- Learnsets, TM's en egg moves van Sloshie, Saunowman en Yetitowel in de ROM en de battle sim (voluit in `docs/concept/POKEMON.md`). Yetitowel leert Sauna Session bij de evolutie (lv 38). Egg moves: Ice Shard, Freeze-Dry, Mist, Bestow, Flail, Belly Drum.
+
+### [v.0.0.1607] - Krickestro: signature move Concerto
+- Jordi: "Concerto lijkt me tof, maak daar een goede animatie bij en zorg dat die iets meer scaled, want nu is die vrij zwak toch? nog geen 90 per beurt".
+- **Concerto** (Fairy, special, geluid, 100%, 10 PP): drie beurten achter elkaar 60, 110 en 170 (was voorgesteld als 50/80/130; gemiddeld nu 113). Missen of Protect breekt het concert af. `EFFECT_CONCERTO`, test `test/battle/grounded/fu_concerto.c`.
+- Animatie r1 in drie delen: concertzaal, violen → koper → heel orkest met pauken en bekkens; Krickestro dirigeert op de maat. Eigen muziek per deel (songs 627–629, `tools/grounded/fu_concerto.py`), de gevechtsmuziek pauzeert zolang. Opnames in `docs/concept/moves/concerto/r1/`; wacht op Jordi.
+- Nieuwe tool `tools/grounded/maptools/movevideo.py`: neemt een move van meerdere beurten op met geluid, van beide kanten.
+
+### [v.0.0.1608] - Silicobra (regional) en Salticonda: technische velden en stats Silicobra
 - Jordi: "ok noteer dit alvast voor de pokemon die er nog aan komen en daarna kan je met silicobra beginnen, ik weet niet de originele stats, maar ik wil een beetje defensief".
 - Silicobra (regional) houdt de originele stats 52/57/75/35/50/46 (HP/Atk/Def/SpA/SpD/Spe): die zijn al defensief.
 - Technische velden gelijk aan Silicobra en Sandaconda: catch rate 255 / 120, EXP 63 / 179, EV Defense 1 / 2, Medium Fast, Field/Dragon, 20 cycli, 50% vrouwelijk. In de game en de battle sim.

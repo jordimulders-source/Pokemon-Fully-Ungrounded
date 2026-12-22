@@ -248,3 +248,6 @@ Zonder het riffdeel na de intro; `docs/concept/MUZIEK.md`.
 
 ## fu_vs_trio_nieuw_n.mp3: Realm Trio N, een boog met climax (644, 22 dec)
 Indeling in `docs/concept/MUZIEK.md`.
+
+## fu_vs_trio_nieuw_o.mp3: Realm Trio O, afgemaakte zinnen en een eigen climaxmelodie (645, 22 dec)
+Stereo, 0:12 thema, 0:34 tweede thema, 0:51 thema vol, 0:57 climax, 1:13 rust. Wacht op Jordi.

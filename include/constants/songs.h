@@ -581,6 +581,7 @@
 #define MUS_FU_VS_TRIO_L             642 // Fully Ungrounded: Battle! Realm Trio L: nieuw arrangement, gitaarriff + zampona/koor (tools/grounded/trio_theme.py)
 #define MUS_FU_VS_TRIO_M             643 // Fully Ungrounded: Battle! Realm Trio M: een doorlopend ritme, motief in blok (tools/grounded/trio_theme.py)
 #define MUS_FU_VS_TRIO_N             644 // Fully Ungrounded: Battle! Realm Trio N: een doorlopende lijn met opbouw en top (tools/grounded/trio_theme.py)
+#define MUS_FU_VS_TRIO_O             645 // Fully Ungrounded: Battle! Realm Trio O: doorgeschreven thema, tweede thema, climax met beide (tools/grounded/trio_theme.py)
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

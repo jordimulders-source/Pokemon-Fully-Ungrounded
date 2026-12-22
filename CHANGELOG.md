@@ -8147,3 +8147,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1785] - Stereo is de standaard
 - Jordi: "ja, maak stereo maar de standaard". Een nieuw spel start met Sound op Stereo in plaats van Mono (`SetDefaultOptions` in `src/new_game.c`). Bestaande saves houden hun eigen instelling; in de opties blijft het te wisselen.
+
+### [v.0.0.1786] - Trainerkaart in de eigen stijl
+- De eigen trainerkaart is nieuw (`src/fu_trainer_card.c`): trainer, naam, geld, speeltijd, Pokédex (gevangen en gezien), acht badges (nog niet behaald = donker silhouet) en het team met bewegende iconen.
+- A (of links/rechts) draait de kaart om naar de tellers: stappen, wilde en trainergevechten, gevangen, geëvolueerd, uitgebroede eieren, bezoeken aan het Pokémon Center, hoe vaak Splash gebruikt is en de Hall of Fame-tijd. B sluit altijd meteen.
+- Sterren blijven, en de kaart verandert nog steeds van kleur per ster: blauw, brons, koper, zilver, goud.
+- De kaart van andere spelers (link) gebruikt nog het oude scherm.
+- Besluit Jordi: "de muziek keuzes gaan uiteindelijk weg en naar dj rotom, maar laat voor nu staan" (`docs/concept/PRESENTATIE.md`, `TODO.md`).
+- Beeld: `docs/concept/interface/menus_r1/trainerkaart_in_de_game.png`.

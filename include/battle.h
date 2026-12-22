@@ -589,6 +589,16 @@ struct EventStates
 };
 
 // Cleared at the beginning of the battle. Fields need to be cleared when needed manually otherwise.
+// FU: Pick a Card (Alakazam regional): de kaart bepaalt alleen het bijeffect; volgorde = frames in fu_card.png
+enum PickedCard
+{
+    PICKED_CARD_HEARTS,   // heelt de helft van de schade
+    PICKED_CARD_SPADES,   // flinch
+    PICKED_CARD_CLUBS,    // verwart
+    PICKED_CARD_DIAMONDS, // Sp. Def -1
+    PICKED_CARD_COUNT,
+};
+
 struct BattleStruct
 {
     struct BattlerState battlerState[MAX_BATTLERS_COUNT];
@@ -674,6 +684,7 @@ struct BattleStruct
     u8 debugBattler;
     u8 magnitudeBasePower;
     u8 presentBasePower;
+    u8 pickedCard; // FU: Pick a Card, enum PickedCard
     u8 savedBattlerTarget[5];
     u8 savedBattlerAttacker[5];
     u8 savedTargetCount:4;

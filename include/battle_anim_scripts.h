@@ -1093,6 +1093,7 @@ extern const u8 gBattleAnimMove_Batucada[]; // FU: data/battle_anim_scripts_fu_b
 extern const u8 gBattleAnimMove_SaunaSession[]; // FU: data/battle_anim_scripts_fu_sauna_session.s
 extern const u8 gBattleAnimMove_GlitchCity[]; // FU: data/battle_anim_scripts_fu_glitch_city.s
 extern const u8 gBattleAnimMove_Quicksilver[]; // FU: data/battle_anim_scripts_fu_quicksilver.s
+extern const u8 gBattleAnimMove_Petrify[]; // FU: data/battle_anim_scripts_fu_petrify.s
 extern const u8 gBattleAnimMove_PolePosition[]; // FU: data/battle_anim_scripts_fu_pole_position.s
 extern const u8 gBattleAnimMove_BoneCrusher[]; // FU: data/battle_anim_scripts_fu_bone_crusher.s
 extern const u8 gBattleAnimMove_Demolition[]; // FU: data/battle_anim_scripts_fu_demolition.s
@@ -1101,12 +1102,14 @@ extern const u8 gBattleAnimMove_TimeStop[]; // FU: data/battle_anim_scripts_fu_t
 extern const u8 gBattleAnimMove_DoubleBarrel[]; // FU: data/battle_anim_scripts_fu_double_barrel.s
 extern const u8 gBattleAnimMove_CrushDepth[]; // FU: data/battle_anim_scripts_fu_crush_depth.s
 extern const u8 gBattleAnimMove_Alignment[]; // FU: data/battle_anim_scripts_fu_alignment.s
+extern const u8 gBattleAnimMove_Bartitsu[]; // FU: data/battle_anim_scripts_fu_bartitsu.s
 extern const u8 gBattleAnimMove_Malambo[]; // FU: data/battle_anim_scripts_fu_malambo.s
 extern const u8 gBattleAnimMove_Sunfall[]; // FU: data/battle_anim_scripts_fu_sunfall.s
 extern const u8 gBattleAnimMove_Reclaim[]; // FU: data/battle_anim_scripts_fu_reclaim.s
 extern const u8 gBattleAnimMove_Undertow[]; // FU: data/battle_anim_scripts_fu_undertow.s
 extern const u8 gBattleAnimMove_SirenSong[]; // FU: data/battle_anim_scripts_fu_siren_song.s
 extern const u8 gBattleAnimMove_TwinPuppets[]; // FU: data/battle_anim_scripts_fu_twin_puppets.s
+extern const u8 gBattleAnimMove_PickACard[]; // FU: data/battle_anim_scripts_fu_pick_a_card.s
 extern const u8 gBattleAnimGeneral_MonScared[];
 extern const u8 gBattleAnimGeneral_GhostGetOut[];
 extern const u8 gBattleAnimGeneral_SilphScoped[];

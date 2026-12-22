@@ -7799,3 +7799,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1714] - Sielo-muziek: vier nummers afgekeurd, Altiplano zonder intro
 - Jordi: "alleen altiplano na 9 sec, Keccles en Mamallpa zijn goed". La Paz, Samba, Reggaeton Gang en Battle! Wild Sielo zijn uit de jukebox (songs staan nog in de ROM, nergens gebruikt).
 - Altiplano (612) begint nu meteen bij het goede deel: de intro van 4 maten is eruit, de rest is noot voor noot gelijk.
+
+### [v.0.0.1715] - Kaartprototypes ronde 1: zes plekken in één gebouwenstijl
+- Beelden (nog niet in de ROM) van Startstad, Hoogvlakte, Zoutvlakte met schroothoop, Sneeuwbergen, Woestijndorp en Ruïnestad: `docs/concept/kaarten/proto1/`.
+- Alle gebouwen komen uit Emerald; per streek andere dak- en muurkleuren. Voorstel voor een eigen Sielo-Center en -Mart met pannendak. Overzicht: `gebouwen.png`.
+- Nieuw getekend: zoutkorst, rails, Inca-muur, sneeuw op daken. Budget per kaart geteld: Startstad gebruikt nog te veel paletten.
+- Les van Jordi over de oude mock-ups van La Paz/altiplano: gebouwen niet consistent en de bergen kloppen niet met het perspectief. Afgekeurd, staat in `docs/lessen/KAARTEN.md`.
+- Bouwscripts: `tools/concept/kaarten/`.

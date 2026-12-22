@@ -1,4 +1,5 @@
 # recaudio.py rom state k seconds out.wav  (state "-" = koude start, k 0 = geen debugscript)
+# Omgevingsvariabele STEREO=1: zoals met Sound = Stereo in de opties; zonder staat de game op mono (standaard bij een nieuw spel).
 # Neemt de emulator-audio op (incl. PSG). Leest de audiobuffer ELKE frame uit (ook tijdens menu-navigatie), anders
 # loopt hij over en neem je ruis op.
 # mGBA (python-binding) geeft af en toe een korte burst (~10 samples: 0 / 15136 / 32520 om en om, of exacte nullen
@@ -6,7 +7,7 @@
 # 44100 Hz, zelfde frames); elk glitchvenster in de eerste wordt vervangen door het echte geluid uit de tweede
 # (omgerekend naar 32768 Hz). Alleen als beide op dezelfde plek een glitch hebben, wordt er lineair overbrugd.
 from emu import *
-import sys, wave, numpy as np
+import os, sys, wave, numpy as np
 rom, st, k, sec, out = sys.argv[1], sys.argv[2], int(sys.argv[3]), float(sys.argv[4]), sys.argv[5]
 RATE = 32768
 
@@ -24,6 +25,11 @@ def record(rate):
             s = buf.read(av)
             if on[0]: rec.extend(s)
     e.core.run_frame = rf
+    if os.environ.get('STEREO'):            # zelfde als SetPokemonCryStereo(TRUE) in src/m4a.c
+        m = e.core.memory
+        m.u16[0x04000082] = 0x210E
+        info = m.u32[0x03007FF0]
+        m.u8[info + 9] = m.u8[info + 9] & ~1
     if k:
         e.press('START', after=30); e.press('SELECT', after=30)
         for _ in range(5): e.press('DOWN', after=6)

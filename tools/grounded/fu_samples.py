@@ -260,12 +260,36 @@ def pers(a, drive):
 
 
 def dembow_kick():
-    """De 'tum': synthdreun die van 300 naar 58 Hz zakt + een echte basdrum (FluidR3 36) voor de klop en de tik."""
-    n = int(SR * 0.28)
+    """De 'tum' (v5, Jordi over v4: "het klinkt wat blikkerig en wat plat, het beukt nog niet goed genoeg"): eerst een harde stoot
+    (550 -> 52 Hz in ±20 ms), dan een lange diepe dreun die niet platgedrukt is; boventonen alleen in de stoot."""
+    n = int(SR * 0.36)
     t = np.arange(n) / SR
-    a = np.sin(2 * np.pi * np.cumsum(58 + 250 * np.exp(-t / 0.018)) / SR) * np.exp(-t / 0.11)
+    f = 52 + 90 * np.exp(-t / 0.035) + 420 * np.exp(-t / 0.007)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    a = np.tanh(1.7 * np.sin(ph)) * np.where(t < 0.08, 1, np.exp(-(t - 0.08) / 0.13))
+    a += 0.55 * np.tanh(5 * np.sin(ph)) * np.exp(-t / 0.030)         # stoot: hoorbaar op een kleine speaker
     echt = render('drum', 36, 0.4, 124)
-    return pers(a + 0.7 * highpass(fit(echt / np.abs(echt).max(), n), 120) + 1.6 * highpass(highpass(fit(echt / np.abs(echt).max(), n), 2500), 2500), 2.6)
+    echt = fit(echt / np.abs(echt).max(), n)
+    return pers(a + 0.35 * highpass(echt, 900) * np.exp(-t / 0.012), 1.25)
+
+
+def dembow_klap(lagen, toon, lijf, duur, galm, seed, hoog=14000):
+    """De 'pa' (v5): lijf van een gestemde trom (`toon` Hz, zakt iets) onder echte opnames; hoog afgerond in plaats van opgedreven,
+    want dat klonk blikkerig. Galm donker, zodat hij diepte geeft en geen sis."""
+    n = int(SR * duur)
+    t = np.arange(n) / SR
+    a = np.zeros(n)
+    for noot, g, cent in lagen:
+        x = render('drum', noot, duur + 0.2, 122)
+        x = fit(shift(x, cent) if cent else x, n)
+        a += g * x / np.abs(x).max()
+    a = lowpass(highpass(a, 120), hoog)
+    a = a + 1.0 * highpass(a, 2800)
+    ph = 2 * np.pi * np.cumsum(toon * (1 + 0.7 * np.exp(-t / 0.010))) / SR
+    trom = (np.sin(ph) + 0.45 * np.sin(1.59 * ph)) * np.exp(-t / 0.055)
+    a = pers(a / np.abs(a).max() + lijf * trom, 2.0)
+    r = kamer(a, 1.0, duur=0.16, seed=seed) - a
+    return pers(a + galm * lowpass(lowpass(r, 3500), 3500), 1.2)
 
 
 def dembow_pa(lagen, duur, galm, seed):
@@ -387,10 +411,10 @@ def bank():
     B['fu_kick'] = ('synth_drum', None, kick)
     # dembow v2: 21 kHz (= mixer), dus hoog tot 10 kHz
     B['fu_dembow_kick'] = ('helder', None, dembow_kick)
-    B['fu_dembow_pa'] = ('helder', None, lambda: dembow_pa(((40, 1.0, 250), (39, 0.55, 0), (65, 0.5, 0)), 0.26, 0.45, 5))
-    B['fu_dembow_pa2'] = ('helder', None, lambda: dembow_pa(((40, 1.0, 120), (38, 0.6, 300), (37, 0.6, 0)), 0.26, 0.45, 6))
-    B['fu_dembow_tak'] = ('helder', None, lambda: dembow_pa(((65, 1.0, 200), (37, 0.8, 0), (39, 0.4, 0)), 0.24, 0.4, 7))
-    B['fu_dembow_oud'] = ('helder', None, lambda: dembow_pa(((38, 1.0, 450), (37, 0.9, 150)), 0.15, 0.12, 10))   # old school: kort, droog, dun
+    B['fu_dembow_pa'] = ('helder', None, lambda: dembow_klap(((38, 1.0, 0), (40, 0.6, 0), (39, 0.4, -200)), 185, 0.15, 0.30, 0.7, 5))
+    B['fu_dembow_tak'] = ('helder', None, lambda: dembow_klap(((65, 0.9, -100), (40, 0.8, 0), (39, 0.4, -200)), 215, 0.34, 0.30, 0.7, 7))
+    B['fu_dembow_pa2'] = ('helder', None, lambda: dembow_klap(((39, 1.0, -150), (38, 0.5, 100)), 190, 0.12, 0.32, 1.0, 6))    # rechts
+    B['fu_dembow_oud'] = ('helder', None, lambda: dembow_klap(((39, 1.0, -300), (40, 0.5, -100)), 190, 0.12, 0.32, 1.0, 10))  # links
     B['fu_dembow_hat'] = ('helder', None, lambda: hoog(42, 0.07))
     B['fu_dembow_hat_open'] = ('helder', None, lambda: hoog(46, 0.22))
     B['fu_dembow_timb_hi'] = ('helder', None, lambda: dembow_pa(((65, 1.0, 0),), 0.3, 0.3, 8))
@@ -578,8 +602,8 @@ DRUMKIT = [
     ('stock:sc88pro_taiko', 60, 64, 0), ('stock:sd90_solo_snare', 64, 64, 120),
     ('fu_schoon_bombo', 60, 64, 120), ('fu_schoon_bombo_aro', 60, 64, 40),                                 # 65-66 schone set
     ('fu_dembow_kick', 60, 64, 0), ('fu_dembow_pa', 60, 64, 0), ('fu_dembow_tak', 60, 64, 0),               # 67-69 dembow
-    ('fu_dembow_pa2', 60, 64, 0), ('fu_dembow_hat', 60, 78, 0), ('fu_dembow_hat_open', 60, 78, 0),         # 70-72
-    ('fu_dembow_timb_hi', 60, 40, 0), ('fu_dembow_timb_lo', 60, 48, 0), ('fu_dembow_oud', 60, 64, 0),                                   # 73-74
+    ('fu_dembow_pa2', 60, 104, 0), ('fu_dembow_hat', 60, 78, 0), ('fu_dembow_hat_open', 60, 78, 0),         # 70-72
+    ('fu_dembow_timb_hi', 60, 40, 0), ('fu_dembow_timb_lo', 60, 48, 0), ('fu_dembow_oud', 60, 24, 0),                                   # 73-74
                                # 63-64 rock
 ]
 DRUM_NAMES = ('36 dembow-kick, 37 dembow-snare, 38 clap, 39 bombo, 40 bombo-aro (rand), 41 cajón-bas, 42 cajón-slap,\n'
@@ -587,7 +611,7 @@ DRUM_NAMES = ('36 dembow-kick, 37 dembow-snare, 38 clap, 39 bombo, 40 bombo-aro 
               '@ 51 claves, 52 cowbell, 53 crash, 54 caixa (snare), 55/56 hihat dicht/open, 57/58 surdo laag/hoog,\n'
               '@ 59 tamborim, 60/61 agogô hoog/laag, 62 apito, 63 rock-kick (Emerald), 64 rock-snare (Emerald), 65/66 schone bombo/aro,\n'
               '@ 67 dembow-tum, 68 dembow-pa (snare), 69 dembow-tak (timbale),\n'
-              '@ 70 dembow-pa 2, 71/72 heldere hihat dicht/open, 73/74 timbales hoog/laag, 75 droge old-school snare')
+              '@ 70 klaplaag rechts, 71/72 heldere hihat dicht/open, 73/74 timbales hoog/laag, 75 klaplaag links')
 
 
 # gitaar als gitaar (22 dec): 32 gedempte aanslag (palm-mute), 34/36 open powerchord dat uitsterft, 35 sologitaar die uitsterft
@@ -596,6 +620,7 @@ PROGRAMS.update({
     34: '\tvoice_directsound 60, 0, DirectSoundWaveData_sd90_classical_distortion_guitar_low, 255, 253, 110, 165',
     35: '\tvoice_directsound 60, 0, DirectSoundWaveData_sd90_classical_overdrive_guitar, 255, 254, 130, 200',
     36: '\tvoice_directsound 60, 0, DirectSoundWaveData_sd90_classical_distortion_guitar_high, 255, 253, 110, 165',
+    46: '\tvoice_directsound 60, 0, DirectSoundWaveData_sc88pro_timpani, 255, 240, 0, 150',   # droge pauk voor doorlopende ritmes (47 klinkt lang na en kost 2-3 stemmen)
 })
 
 

@@ -8105,3 +8105,45 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe omzetter (`tools/concept/kaarten/gba.py`): elke kaart blijft binnen 1024 tegels, 13 paletten en 1024 metatiles, en het beeld wordt uit die GBA-bestanden teruggelezen. De watervalstad van ronde 2 gebruikte nog 1478 tegels en 29 paletten.
 - Alle vier tijdelijk in de ROM gezet en in de emulator belopen (`emulator.png`); daarbij gevonden en opgelost: speler verdween achter daken, en een dichte zwarte poort. De kaarten staan niet in de ROM.
 - Huacasa hoort tussen natuur en andere ruïnes, nooit in een bewoonde stad (Jordi).
+
+### [v.0.0.1776] - Dembow v4: de beat voorop
+- `MUS_FU_DEMBOW` (616): riff, strijkers en percussie eruit; alleen de beat en een bas die op de klap zwijgt. Hardere tum, dubbele klap. Preview `fu_dembow_ritme_v4.mp3`.
+- Nieuwe tool `tools/grounded/ritme_profiel.py`: meet in een opname of het ritme boven de rest uitsteekt.
+
+### [v.0.0.1777] - TM-icoon van Cosmic netter
+- Jordi over de TM-iconen: "3e van boven is het netst, maar cosmic is wat slordiger dan de rest". De derde rij (originele schijf, schone rand) zat al in de ROM.
+- Het kleurverloop van Cosmic liep van wit naar bijna zwart; het is nu even zacht als bij de andere types, in donkerblauw. Alleen de TM/HM-kleuren, de typekleur zelf is gelijk. Varianten: `docs/concept/interface/menus_r1/tm_cosmic.png` (vierde = oud, zesde = nu in de ROM).
+
+### [v.0.0.1778] - Realm Trio-thema: versie M, een doorlopend ritme (22 dec)
+- Jordi over L: "Ik ben bang dat ik je met heroisch telkens de verkeerde richting op heb gestuurd, want de koren vallen nu ook niet lekker erin, tot aan 24 sec, waar het juist wel weer werkt, maar rond 29 sec wil de fluit denk ik weer iets teveel de melodie dragen, vanaf 34 sec komt een stuk waar ik niet zo fan van ben, de koren die teveel willen doen, daarna komt er een soort banjo ritme in, wat lekker klinkt maar niet past, daarna een soort distorted gitaar die echt als een scheet klinkt, en op 1 onderliggend ritme na is het echt een troep".
+- Song 643 `MUS_FU_VS_TRIO_M` (`trio_theme.py m`): opzet zoals Groudon/Kyogre (ontleed in `LAGEN_STUDIE.md`). Voicegroup `fu`: droge pauk op 46. Wat niet paste is geschrapt: 0 wegvallende noten, 0 overlopen, piek 107/127. Preview `fu_vs_trio_nieuw_m.mp3`. Wacht op Jordi.
+
+### [v.0.0.1779] - Realm Trio-thema: versie M ronde 2 (22 dec)
+- Jordi: "wat begint op 23 sec mag meteen na de intro komen". Riffdeel 0:12-0:23 eruit, overige noten gelijk (song 643, `fu_vs_trio_nieuw_m2.mp3`). 0 overlopen, piek 115/127. Wacht op Jordi.
+
+### [v.0.0.1780] - Battle! Keccles zonder compressie (22 dec)
+- Jordi, na de vergelijking: "ja, zet versie 2 maar op main". De 12 samples van Keccles staan ongecomprimeerd in de ROM (+43 KB); al onze eigen muziek is nu ongecomprimeerd. Gemeten verschil bij Keccles is klein.
+- Bouw: een wijziging in `sound/compressed_samples.mk` bouwt het geluid nu altijd opnieuw.
+
+### [v.0.0.1781] - Dembow v5: drums met lijf en breedte
+- `MUS_FU_DEMBOW` (616): zelfde ritme, nieuwe drumklank (hardere en langere tum, klap met een lijf, minder schel hoog, brede klaplaag links en rechts). Previews `fu_dembow_ritme_v5_stereo.mp3` en `_mono.mp3`.
+- `recaudio.py`/`batchrec.py`: `STEREO=1` neemt op zoals met Sound = Stereo; tot nu toe waren alle previews mono.
+
+### [v.0.0.1782] - Optiescherm in de eigen stijl
+- Het optiescherm (`src/option_menu.c`) is helemaal nieuw en donker, zoals de andere menu's. Alle keuzes staan naast elkaar; onderaan staat wat de gekozen stand doet.
+- Kader: onderaan staat meteen een voorbeeld. Gevechtsmuziek: met A luister je naar het gekozen nummer; bij het sluiten komt de gewone muziek terug.
+- Nieuw bij Text speed: Instant (alle tekst in één keer). Fast blijft de standaard.
+- Namen korter en in gewone letters: "Battle scene" heet nu "Animations", "Button mode" heet "Buttons".
+- Beeld: `docs/concept/interface/menus_r1/opties_in_de_game.png`.
+
+### [v.0.0.1783] - Realm Trio-thema: versie N, een boog met climax (22 dec)
+- Jordi over M ronde 2: "tot 20 sec is het goed en daarna wordt het onsamenhangend, telkens een paar deuntjes gespeeld door andere instrumenten, het is geen samenhangend nummer, het bouwt nergens naar op, voelt niet als een legendary theme". Daarna: "de meeste legendary themes bouwen op naar iets rond de minuut waar er een flinke climax in komt"; "kijk vooral naar deoxys": "die heeft een hoofd melodie, deze ontwikkelt en rond de 50sec-1 minuut komt daar een climax, dan even tot rust, dan hoor je de melodie op een andere manier terugkomen en dan krijg je een soort reset"; "35 sec is idd nog de melodie 1 keer op de climax en dan rond 45 sec de ultieme climax"; "niet kopieren he, ons ritme aanhouden, we hebben al een basis, maar nu moet het een hele theme worden".
+- Song 644 `MUS_FU_VS_TRIO_N` (`trio_theme.py n`): tot 0:20 gelijk, daarna loopje, thema dat ontwikkelt, climax 0:45, rust, terugkeer, reset. 0 wegvallende noten, 0 overlopen, piek 118/127. Nieuw: `tools/grounded/boog_studie.py`. Preview `fu_vs_trio_nieuw_n.mp3`. Wacht op Jordi.
+
+### [v.0.0.1784] - Watervalstad in de eigen stijl, nu passend voor de GBA
+- De watervalstad van ronde 2 opnieuw gebouwd (`docs/concept/kaarten/proto3/watervalstad.png`): zelfde plattegrond, gebouwen met volume (koloniale pannendaken, zonnegym, Center met klokgevel), 1008 tegels en 13 paletten (was 1478 en 29). In de emulator belopen, niet in de ROM.
+- Oevers en eiland grillig in plaats van rechthoekig. Jordi: "dingen té geometrisch maken wordt sws een aandachtspunt" (in de kaartlessen).
+- Jordi over de testkaarten: "met deze stijl kunnen we vooruit". Later netter: zoutvlakte ("gekke driehoeken", treinen) en de huisjes bij de ruïnes.
+
+### [v.0.0.1785] - Stereo is de standaard
+- Jordi: "ja, maak stereo maar de standaard". Een nieuw spel start met Sound op Stereo in plaats van Mono (`SetDefaultOptions` in `src/new_game.c`). Bestaande saves houden hun eigen instelling; in de opties blijft het te wisselen.

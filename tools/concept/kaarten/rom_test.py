@@ -2,7 +2,7 @@
 python3.11 tools/concept/kaarten/rom_test.py bouw <werkmap>  |  beeld <werkmap> <kaart> x y ...
 Alle aangeraakte bestanden worden daarna teruggezet; pokeemerald.gba daarna opnieuw bouwen."""
 import sys,os,subprocess,json,numpy as np
-R=os.path.normpath(os.path.dirname(os.path.abspath(__file__))+'/../../..')+'/'; D=R+'docs/concept/kaarten/proto3/data/'; K=['zoutvlakte','paaldorp','terrassenstad','ruines']
+R=os.path.normpath(os.path.dirname(os.path.abspath(__file__))+'/../../..')+'/'; D=R+'docs/concept/kaarten/proto3/data/'; K=['zoutvlakte','paaldorp','terrassenstad','ruines','watervalstad']
 RAAK=['src/tilesets.c','include/tilesets.h','data/layouts/layouts.json','data/maps/TestMap/map.json','data/maps/TestMap/scripts.inc']
 def zet(w):
     from PIL import Image
@@ -29,7 +29,7 @@ if __name__=='__main__':
     w=sys.argv[2]
     if sys.argv[1]=='bouw':
         if subprocess.run(['git','diff','--quiet','--']+RAAK,cwd=R).returncode: sys.exit('RAAK-bestanden zijn al gewijzigd')
-        st={'zoutvlakte':(20,26),'paaldorp':(22,15),'terrassenstad':(22,44),'ruines':(21,45)}
+        st={'zoutvlakte':(20,26),'paaldorp':(22,15),'terrassenstad':(22,44),'ruines':(21,45),'watervalstad':(7,48)}
         try: zet(w); subprocess.run([sys.executable,R+'tools/grounded/maptools/testrom.py',w]+[f'setvar VAR_0x8009, LAYOUT_PROTO_{k.upper()}; warpsilent MAP_TEST_MAP, {st[k][0]}, {st[k][1]}; waitstate' for k in K],check=True)
         finally: terug()
     else:

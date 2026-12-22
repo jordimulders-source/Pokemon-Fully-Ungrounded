@@ -79,3 +79,17 @@ Jordi: "nee bedoel meer geen instrument dat heel het nummer wil dragen", "want d
 - **Kleine verschillen:** de goede nummers hebben wat meer andere lijnen en meer dragers, en in Ungrounded vaker stukken zonder drager (Regi-honden 23-30%, Wattson 29%, Wallace 29%). Geen harde grens (Samba heeft 1,7 andere lijnen).
 - **Niet te meten uit de noten:** of de klank echt is en past ("1 fluitje" in Samba, "een gitaar die geen gitaar is" in K).
 - **Elektrische gitaar in de goede nummers:** geen in Altiplano en Mamallpa; Keccles 8 maten korte droge riffjes met bends. Trio K: 45 maten melodie zonder bend.
+
+## Waarom Groudon/Kyogre een geheel is (22 dec, uit `mus_vs_kyogre_groudon.mid`)
+- **Een motor:** pauken op twee tonen (G/C) spelen 40 van de 49 maten hetzelfde soort ritme; ook als het motief omhoog gaat blijven ze liggen.
+- **Geen melodie maar een motief:** 2 maten, drie of vier noten, en alle hoge partijen spelen het tegelijk in hetzelfde ritme (kwinten).
+- **Vraag en antwoord met stilte:** in de tweede maat zwijgt het blok en speelt een lage stem herhaalde achtsten.
+- **Ontwikkeling = verplaatsen:** hetzelfde motief een kwart hoger met andere klank, geen nieuw deel met nieuwe instrumenten en een nieuw ritme.
+- Trio K en L deden het omgekeerde: elke 8 maten andere bezetting en ander ritme ("een troep"). Correctie op de tabel hierboven: Zinnia heeft wel steeds dezelfde sterkste partij, maar orgel en strijkers spelen daar even druk naast elkaar.
+
+## De boog van een legendary-thema (22 dec, `tools/grounded/boog_studie.py`)
+Jordi: "de meeste legendary themes bouwen op naar iets rond de minuut waar er een flinke climax in komt"; "kijk vooral naar deoxys": "die heeft een hoofd melodie, deze ontwikkelt en rond de 50sec-1 minuut komt daar een climax, dan even tot rust, dan hoor je de melodie op een andere manier terugkomen en dan krijg je een soort reset"; "35 sec is idd nog de melodie 1 keer op de climax en dan rond 45 sec de ultieme climax"; "niet kopieren he, ons ritme aanhouden, we hebben al een basis, maar nu moet het een hele theme worden".
+- **Deoxys (`mus_rg_vs_deoxys`):** een snel loopje van een maat draait vrijwel het hele nummer door met vaste bas en drums; het thema is langzaam (vaak een noot per maat) en komt een halve toon hoger terug met een tweede stem; rond 35 s de drukste piek; dan valt de bas weg en klimmen lange koornoten over het loopje; daarna reset.
+- **Regi:** ostinato door, laatste kwart hele noten die trap voor trap stijgen. **Dogs, Giratina:** vol, rond de minuut een dal van 30-45%, dan opnieuw opbouwen.
+- **Trio M:** bijna steeds 75-100%, geen loopje en geen dal, dus geen climax.
+- **Overnemen is de werkwijze, niet de noten:** de eerste slagen van N leken in noten en ritme te veel op Deoxys (maat 30-31) en zijn vervangen door de kop van onze eigen roep.

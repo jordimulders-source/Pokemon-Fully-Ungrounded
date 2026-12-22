@@ -992,7 +992,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Volugo, voorstel learnset (Claude, 22 dec; keuze open).** Geen vleugelslagmoves, want hij klappert niet: 0 Floaty Fall · 1 Floaty Fall, Tailwind, Defog, Detect, Thunder Shock · 4 Quick Attack · 7 Tail Whip · 10 Charge · 13 Spark · 16 Pursuit · 19 Double Team · 22 Shock Wave · 26 Electro Ball · 30 Acrobatics · 34 Light Screen · 36 Agility · 39 Take Down · 42 Wild Charge · 45 U-turn · 48 Updraft · 52 Brave Bird · 56 Double-Edge · 60 Extreme Speed · 64 Volt Tackle.
 - **Volugo, voorstel TM's (Claude, 22 dec; keuze open):** die van Emolga, plus Brave Bird, Updraft, Iron Head en Hyper Beam. Egg moves via Emolga.
 - **Lore Batango (Jordi, 22 dec, letterlijk):** "Batango heeft zoveel geglide dat die ontzettend comfortabel is geworden in op zijn kop hangen. Hij komt op een dag misschien 10% van de tijd in een normale positie terecht, hij vliegt zelfs ondersteboven"
-- **Batango, voorstellen ronde 2 (Claude, 22 dec; keuze open, vervangt ronde 1 voor Batango):**
+- **Batango, voorstellen ronde 2 (Claude, 22 dec; vervangt ronde 1 voor Batango):**
   - Categorie A "Upside Down", B "Fruit Vampire".
   - Pokédex: "It has glided so much that hanging / upside down became its favorite way to / live. It is upright for only a tenth of / the day and even flies on its head."
   - Abilities A nieuwe ability Inversion (werknaam: de typetabel werkt andersom voor aanvallen op hem) / Contrary, B Contrary / Unaware (bestaan allebei). Inversion: halve schade van Rock, Ice en Cosmic; dubbele van Fighting, Flying, Bug, Grass en Steel; Ground neutraal in plaats van immuun.
@@ -1000,7 +1000,8 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Maten 1,5 m / 20,0 kg.
   - Learnset: Topsy-Turvy bij evolutie en op lv 1; Emolga-moves op hetzelfde level zonder Agility; nieuw 38 Parabolic Charge, 43 Slack Off, 47 Giga Drain, 53 Air Slash, 58 Hurricane.
   - TM's: die van Emolga zonder U-turn en Wild Charge; erbij Giga Drain, Shadow Ball, Reflect, Trick Room, Hyper Beam, Updraft. Geen eigen egg moves (via Emolga).
-- **Open:** Batango ronde 2 hierboven; Volugo: stats bevestigen, learnset en TM's; evolutie overdag/'s nachts (staat zo in de ROM, voorstel van Claude, niet apart bevestigd).
+- **Besloten Batango (Jordi, 22 dec, letterlijk):** "fruit vampire en contrary/unaware, akkoord verder, maar nog wat meer status moves". Ronde 2 staat zo in de ROM en de battle sim: Fruit Vampire (veld vergroot naar 13 letters), Contrary / Unaware, de rest zoals voorgesteld (ook overdag/'s nachts), EXP 179, EV HP 2 (Claude). Extra statusmoves (keuze Claude): lv 1 Confuse Ray, 36 Yawn, 41 Eerie Impulse, 55 Strength Sap. **Batango is compleet** (geen `// VOORLOPIG`).
+- **Open:** Volugo: stats bevestigen, learnset en TM's.
 
 ### Bibuilder (Bibarel-evolutie, bouwvakker-bever; Water/Fighting)
 - **Al besloten (23–24 nov, `sprites/bibarel_evo/SPEC.md`):** "druk baasje, heel hard aan het werk, zoals echte bevers"; helm en tuinbroek zijn vacht, geknaagde stam als potlood, pylonstaart.

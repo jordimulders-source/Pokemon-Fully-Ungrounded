@@ -14,6 +14,7 @@
 #include "fldeff.h"
 #include "follower_npc.h"
 #include "gpu_regs.h"
+#include "jukebox.h"
 #include "main.h"
 #include "malloc.h"
 #include "menu.h"
@@ -3338,7 +3339,7 @@ u8 FldEff_UseSurf(void)
     u8 taskId = CreateTask(Task_SurfFieldEffect, 0xff);
     gTasks[taskId].tMonId = gFieldEffectArguments[0];
     Overworld_ClearSavedMusic();
-    Overworld_ChangeMusicTo(IS_FRLG ? MUS_RG_SURF : MUS_SURF);
+    Overworld_ChangeMusicTo(Jukebox_OverrideMusic(IS_FRLG ? MUS_RG_SURF : MUS_SURF));
     return FALSE;
 }
 

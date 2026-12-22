@@ -7350,3 +7350,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1611] - Concerto: animatie goedgekeurd
 - Jordi: "Animatie goedgekeurd" (r1). Voorstel learnset en TM's van Krickestro in `POKEMON.md` (open). Geen wijzigingen in de game.
+
+### [v.0.0.1612] - Bibuilder helemaal compleet
+- Jordi: "Alles goed, Foreman". Animatie Demolition r1 goedgekeurd; categorie Foreman.
+- Learnset (Demolition bij de evolutie; Bibarel-moves op hetzelfde level, met o.a. Liquidation lv 31, Body Press 40, Hammer Arm 46, Wood Hammer 50, Wave Crash 56) en TM's in de game en de battle sim. Geen eigen egg moves: uit het ei komt Bidoof.

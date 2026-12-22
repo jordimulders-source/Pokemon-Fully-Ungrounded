@@ -8197,3 +8197,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1795] - Discogrot versie 3
 - Jordi over versie 2: "de vloer lijkt nu wel een beetje los te geven en de cirkels zijn ook niet echt lekker verdeeld, soms heel veel, soms geen, die stalagmieten, stalactieten zijn ook precieze driehoeken".
 - Lichtvlekken liggen nu op vaste afstand over de hele grond, ook in de gangen. Stalagmieten zijn grillige druipsteen (vijf vormen). Dansvloer in twee varianten: A met gloed en dikke rand, B zonder gloed en gelijk met de grond. Versie 3 is nog niet opnieuw in de emulator belopen. Wacht op Jordi.
+
+### [v.0.0.1796] - Battle! Gang versie 4: echte intro en doorlopende motor
+- Jordi over versie 3: "het is nog steeds erg vlak en kalm, plus het heeft geen intro"; "kijk ook vooral hoe andere muziek uit emerald het doet, want daar heb je dat eigenlijk nooit, dat gevoel".
+- Nieuw nummer 649 `MUS_FU_VS_GANG_AANVAL` (`fu_sfeer.py gang5`, 112 bpm): intro zonder beat met loopjes en klappen, daarna de goedgekeurde beat met een motor die nooit stopt, driestemmig koper tegen strijkers en een climax die elke maat klimt. Preview `fu_vs_gang_aanval_v4.mp3`.
+- Nieuwe tool `tools/grounded/steun_studie.py`: hoe sterk de andere instrumenten het instrument op de voorgrond steunen, gemeten naast Emerald.

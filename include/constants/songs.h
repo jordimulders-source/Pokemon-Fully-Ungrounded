@@ -585,6 +585,7 @@
 #define MUS_FU_VS_TRIO_O             646 // Fully Ungrounded: Battle! Realm Trio O: doorgeschreven thema, tweede thema, eigen climaxmelodie (tools/grounded/trio_theme.py)
 #define MUS_FU_VS_GANG_CLUB         647 // Fully Ungrounded: Battle! Gang v2: sneller, clubriff (tools/grounded/fu_sfeer.py)
 #define MUS_FU_VS_GANG_KRETEN       648 // Fully Ungrounded: Battle! Gang v3: basriff met korte kreten, geen melodie (tools/grounded/fu_sfeer.py)
+#define MUS_FU_VS_GANG_AANVAL       649 // Fully Ungrounded: Battle! Gang v4: echte intro, motor die niet stopt, kopersectie (tools/grounded/fu_sfeer.py)
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

@@ -6,12 +6,13 @@ battle en een heel relaxed theme voor een regenachtig oerwoud"). Alles origineel
   645 MUS_FU_VS_GANG_DEMBOW gevecht tegen de gang op het goedgekeurde dembow-ritme, D-mineur, 95 bpm
   647 MUS_FU_VS_GANG_CLUB   v2 daarvan: sneller, korte noten, clubriff, 104 bpm
   648 MUS_FU_VS_GANG_KRETEN v3: geen melodie; de basriff is het nummer, korte kreten eromheen
+  649 MUS_FU_VS_GANG_AANVAL v4: echte intro, motor die niet stopt, kopersectie tegen strijkers
   616 MUS_FU_DEMBOW        alleen het dembow-ritme, 95 bpm
   615 MUS_FU_RAINFOREST     regenachtig oerwoud, F-groot, 72 bpm
 Elk nummer heeft een andere opbouw (OST-regel): bossa = AA'BA' + 4 maten adem, een motief en een dalende bas; dembow =
 riff voorop, daarna twee melodieën tegelijk; regenwoud = druppelpatronen van 7 en 5 tellen die nooit gelijk lopen, met
 losse frases erboven. De regen zelf is het weergeluid van de game: geen ruis in de muziek.
-Gebruik: python3.11 tools/grounded/fu_sfeer.py [bossa gang gang2 gang3 gang4 ritme regen]"""
+Gebruik: python3.11 tools/grounded/fu_sfeer.py [bossa gang gang2 gang3 gang4 gang5 ritme regen]"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fu_themes import (Arr, p, place, drums, S, BAR, KICK, SNARE, CLAP, ARO, CAJ_B, SHAKER, CRASH, HH_C, TUMBA, CONGA_O,
@@ -728,6 +729,151 @@ def gang4():
 
 
 # ======================================================================================================================
+# 649: gevecht tegen de gang, v4 (Jordi over v3: "het is nog steeds erg vlak en kalm, plus het heeft geen intro"; "het is niet
+# erg als een instrument wat dominanter aanwezig is, maar een nummer waar vrijwel alles bepaald wordt door 1 instrument zonder veel
+# support is gewoon super chiptune en beetje saai"). Gemeten: Gen 3-gevechten openen met chromatische loopjes van 13-14 aanslagen/s
+# en lopen daarna onafgebroken op 7/s; v3 haalde 1-4 en 3-5. Nu: 112 bpm, een intro zonder beat die naar de drop toewerkt, een motor
+# (synthbas + twee blokgolven + ruis) die nooit stopt, akkoorden die elke maat schuiven, kopersectie driestemmig met strijkers ertegen.
+# ======================================================================================================================
+# akkoord: bas, (trombone, hoorn, trompet) in blok, blokgolftonen
+G5_AK = {'Dm': ('D2', ('A3', 'D4', 'F4'), ('D5', 'A4', 'F4')), 'Eb': ('Eb2', ('Bb3', 'Eb4', 'G4'), ('Eb5', 'Bb4', 'G4')),
+         'C': ('C2', ('G3', 'C4', 'E4'), ('C5', 'G4', 'E4')), 'A': ('A1', ('A3', 'C#4', 'G4'), ('C#5', 'A4', 'E4')),
+         'Bb': ('Bb1', ('Bb3', 'D4', 'F4'), ('D5', 'Bb4', 'F4')), 'Gm': ('G1', ('G3', 'Bb3', 'D4'), ('D5', 'Bb4', 'G4')),
+         'F': ('F2', ('A3', 'C4', 'F4'), ('F5', 'C5', 'A4')), 'Gb': ('Gb2', ('Bb3', 'Db4', 'Gb4'), ('Gb5', 'Db5', 'Bb4')),
+         'G': ('G2', ('B3', 'D4', 'G4'), ('G5', 'D5', 'B4')), 'Ab': ('Ab2', ('C4', 'Eb4', 'Ab4'), ('Ab5', 'Eb5', 'C5'))}
+# R: kopersectie driestemmig (trompet, hoorn, trombone), twee maten; strijkers antwoorden
+G5_KOPER = [('A4:1 A4:1 Bb4:1 r:1 A4:2 r:1 G4:1 A4:2 r:2 C5:1 D5:2 r:1', 'F4:1 F4:1 G4:1 r:1 F4:2 r:1 E4:1 F4:2 r:2 A4:1 A4:2 r:1',
+             'D4:1 D4:1 D4:1 r:1 D4:2 r:1 C4:1 r:4 F4:1 r:3'),
+            ('Eb5:2 D5:1 r:1 Bb4:2 r:2 G4:1 r:15', 'Bb4:2 Bb4:1 r:1 G4:2 r:2 Eb4:1 r:15', 'G4:2 F4:1 r:1 Eb4:2 r:2 Bb3:1 r:15')]
+G5_STR = ['r:16', 'r:9 D6:1 C6:1 r:1 Bb5:1 A5:1 r:1 G5:1']
+# A: lange spannende lijn van strijkers en synth (octaaf), koper stoot in de gaten
+G5_A = [('Gm', 'D5:4 G5:3 r:1 Bb5:5 A5:2 r:1'), ('Eb', 'G5:4 Bb5:3 r:1 Eb6:4 D6:1 Bb5:2 r:1'),
+        ('Bb', 'D6:4 Bb5:3 r:1 F5:5 G5:2 r:1'), ('A', 'A5:4 C#6:3 r:1 E6:4 C#6:1 A5:2 r:1'),
+        ('Gm', 'Bb5:4 A5:3 r:1 G5:5 A5:2 r:1'), ('Eb', 'Bb5:4 G5:3 r:1 Eb5:4 F5:1 G5:2 r:1'),
+        ('C', 'E5:4 G5:3 r:1 C6:5 Bb5:2 r:1'), ('A', 'A5:4 C#6:3 r:1 E6:7 r:1')]
+
+
+def gang5():
+    a = Arr('vs_gang_aanval', 112, DE_SPOREN[:5] + [('sub', 38, 74, 64, 'ds'), ('reese', 39, 52, 64, 'ds'),
+        ('saw', 81, 66, 92, 'ds'), ('str', 48, 74, 80, 'ds'), ('tpt', 56, 98, 48, 'ds'), ('trb', 57, 68, 36, 'ds'), ('horn', 60, 70, 72, 'ds'),
+        ('timp', 46, 124, 64, 'ds'), ('blok1', 80, 22, 44, 'psg'), ('blok2', 4, 26, 88, 'psg'), ('tik', 121, 20, 84, 'psg')])
+    I, R, A, B, C, END = 0, 4, 12, 20, 24, 32
+
+    def motor(b, ch, plekken=VRIJ, v=0, bas=True):
+        """Loopt altijd door: synthbas galoppeert met octaven, blokgolven tegen elkaar in, zachte ruis."""
+        g, _, t = G5_AK[ch]
+        t = [p(x) for x in t]
+        for k, x in enumerate(plekken):
+            if bas:
+                a.n('reese', b, x, 0.8, p(g) + (12 if x in (2, 7, 10, 15) else 0), 116 if x % 4 == 0 else 98)
+            a.n('blok1', b, x, 0.7, t[(0, 1, 2, 1)[k % 4]] + 12, 104 + v if x % 4 == 0 else 86 + v)
+            a.n('blok2', b, x, 0.7, t[(2, 0, 1, 0)[k % 4]], 104 + v if x % 4 == 0 else 86 + v)
+            a.n('tik', b, x, 0.4, 90, 96 if x % 4 == 2 else 66)
+        if bas:
+            for x in (0, 4, 8, 12):
+                a.n('sub', b, x, 1.6, p(g), 118)
+
+    def stoot(b, ch, plekken, v=112, wie=('trb', 'horn', 'tpt')):
+        for part, nt in zip(('trb', 'horn', 'tpt'), G5_AK[ch][1]):
+            for x, ln in plekken:
+                if part in wie:
+                    a.n(part, b, x, ln, p(nt), v)
+
+    # ---- intro: geen beat. Klap van het hele ensemble en loopjes die tegen elkaar in vallen en klimmen, hoger, samen, stilte, drop
+    for i, ch in ((0, 'Dm'), (1, 'Eb')):
+        stoot(I + i, ch, ((0, 3), (6, 1), (12, 1), (14, 1)), 118)
+        a.n('timp', I + i, 0, 3, p('D2') + i, 124)
+        for x in (6, 8, 10, 11, 12, 13, 14, 15):
+            a.n('timp', I + i, x, 0.9, p('D2') + i, 92 + 2 * x)
+        for x in (0, 6, 12):
+            a.n('sub', I + i, x, 2.4, p('D2') + i, 120)
+        op = i == 1
+        for k in range(32):                                # golven van acht 32sten, per golf een toon lager (maat 1) of hoger (maat 2)
+            x, g, w = k / 2, k // 8, k % 8
+            basis = p('D6') + (2 * g if op else -2 * g) - w
+            a.n('str', I + i, x, 0.42, basis, 118 if w == 0 else 98)
+            a.n('blok1', I + i, x, 0.42, basis, 110 if w == 0 else 92)
+            a.n('blok2', I + i, x, 0.42, p('D5') + (2 * g if op else -2 * g) + w, 110 if w == 0 else 92)
+    for x, ch in ((0, 'Dm'), (3, 'Dm'), (6, 'Eb'), (8, 'F'), (11, 'F'), (14, 'Gb')):      # 3+3+2: het ritme van de beat, door iedereen
+        stoot(I + 2, ch, ((x, 1.4),), 116)
+        a.n('str', I + 2, x, 1.4, p(G5_AK[ch][1][2]) + 12, 118)
+        a.n('timp', I + 2, x, 1.4, p('D2'), 122)
+        a.n('sub', I + 2, x, 1.4, p(G5_AK[ch][0]), 120)
+    for x in (1, 2, 4, 5, 7, 9, 10, 12, 13, 15):
+        a.n('blok1', I + 2, x, 0.7, p('D5') + x // 2, 96); a.n('blok2', I + 2, x, 0.7, p('A4') + x // 2, 96)
+    for k in range(26):                                    # roffel en klim in 32sten, dan drie zestienden stil
+        a.n('snare', I + 3, k / 2, 0.45, TAK, 60 + 2 * k)
+        a.n('str', I + 3, k / 2, 0.42, p('A4') + k // 2 + (1 if k % 2 else 0), 92 + k)
+        a.n('blok1', I + 3, k / 2, 0.42, p('A5') + k // 2, 90 + k // 2)
+        a.n('blok2', I + 3, k / 2, 0.42, p('E5') + k // 2, 90 + k // 2)
+    stoot(I + 3, 'A', ((0, 4), (8, 4.5)), 114)
+    for x in (0, 4, 8, 10, 12):
+        a.n('timp', I + 3, x, 1.2, p('A1'), 104 + x)
+
+    # ---- R: kopersectie roept in blok, strijkers en synth rennen omlaag terug; tweede keer hoger slot
+    for i, ch in enumerate(('Dm', 'Eb', 'Dm', 'C', 'Dm', 'Eb', 'F', 'A')):
+        de_maat(a, R + i, TAK if i < 4 else PA)
+        m = i % 2
+        motor(R + i, ch)
+        if i == 7:
+            stoot(R + i, ch, ((0, 1.6), (4, 1.6), (8, .9)), 116)
+        else:
+            tr = -3 if i == 3 else 0
+            for part, tx in zip(('tpt', 'horn', 'trb'), G5_KOPER[m]):
+                seg(a, part, R + i, tx.replace('r:15', 'r:7'), 1, 112, tr, 0.85)
+        if m:
+            tx, tr = G5_STR[1] if i < 7 else G5_STR[1].replace('C6', 'C#6'), -3 if i == 3 else 0
+            seg(a, 'str', R + i, tx, 1, 114, tr, 0.85)
+            seg(a, 'saw', R + i, tx.replace('G5:1', 'r:1'), 1, 104, tr - 12, 0.85)
+    # ---- A: strijkers en synth samen in octaven, koper stoot ertegenin, elke maat een ander akkoord
+    for i, (ch, tx) in enumerate(G5_A):
+        de_maat(a, A + i, TAK if i < 4 else PA)
+        motor(A + i, ch)
+        seg(a, 'str', A + i, tx, 1, 114, 0, 0.9)
+        g, blok, _ = G5_AK[ch]                             # eigen tegenlijn van hoorn en trombone waar de strijkers aanhouden
+        h = [p(q) for q in blok]
+        for x, k, o, ln in ((2, 1, 0, .9), (5, 2, 0, 1.4), (7, 1, 0, .9), (10, 0, 12, 1.4), (12, 2, 0, .9), (15, 1, 0, .9)):
+            a.n('horn', A + i, x, ln, h[k] + o, 116)
+            a.n('trb', A + i, x, ln, h[k - 1] - (12 if k == 0 else 0), 108)
+    # ---- B: dreiging: tum weg, bas en pauken laag, klim naar de climax
+    for i, ch in enumerate(('Dm', 'Dm', 'Eb', 'A')):
+        de_maat(a, B + i, TAK, tum=i >= 2)
+        motor(B + i, ch, v=-10 + 8 * i, bas=i > 0)
+        for x in (0, 1, 2, 5, 8, 9, 10, 13) if i < 2 else (1, 2, 9, 10):
+            a.n('timp', B + i, x, 0.9, p(G5_AK[ch][0]) + (0 if i < 3 else 12), 100 + 4 * i + (10 if x in (0, 8) else 0))
+        seg(a, 'trb', B + i, 'D3:4 Eb3:1 r:3 D3:4 Ab3:1 r:3', 1, 114, (0, 0, 1, 7)[i], 0.9)
+        if i:
+            seg(a, 'horn', B + i, 'D3:4 Eb3:1 r:3 D3:4 Ab3:1 r:3', 1, 110, (0, 12, 13, 19)[i], 0.9)
+        if i >= 2:
+            for k, x in enumerate(VRIJ):
+                a.n('str', B + i, x, 0.8, p('A4') + 6 * (i - 2) + k // 2, 96 + 2 * k)
+    # ---- C: climax: akkoorden klimmen elke maat, koper hamert het motief, strijkers en synth vullen elk gat
+    for i, ch in enumerate(('Dm', 'Eb', 'F', 'Gb', 'G', 'Ab', 'A')):
+        de_maat(a, C + i, PA if i % 2 else TAK)
+        motor(C + i, ch, v=8)
+        stoot(C + i, ch, ((0, .9), (1, .9), (2, .9), (4, 1.6), (8, .9), (9, .9), (10, .9), (12, .9)), 116)
+        t = [p(x) for x in G5_AK[ch][2]]
+        for x, k, o in ((5, 1, 12), (7, 0, 12), (13, 2, 12), (15, 1, 12)):
+            a.n('str', C + i, x, 0.9, t[k] + o, 116)
+    # slotmaat = het loopje uit de intro, terug naar R
+    b = C + 7
+    stoot(b, 'A', ((0, 3), (6, 1), (12, 1)), 118, ('horn', 'tpt'))
+    for x in (0, 6, 12):
+        a.n('sub', b, x, 2.4, p('A1'), 120)
+    for k in range(28):
+        a.n('snare', b, k / 2, 0.45, TAK, 56 + 2 * k)
+        w, g = k % 8, k // 8
+        a.n('str', b, k / 2, 0.42, p('A5') + 2 * g - w, 118 if w == 0 else 98)
+        a.n('blok1', b, k / 2, 0.42, p('A5') + 2 * g - w, 110 if w == 0 else 92)
+        a.n('blok2', b, k / 2, 0.42, p('A4') + 2 * g + w, 110 if w == 0 else 92)
+    for naam in ('sub', 'reese', 'saw', 'str', 'tpt', 'trb', 'horn', 'timp', 'blok1', 'blok2', 'tik'):
+        fout = [(e[0] // BAR, e[0] % BAR // S) for e in a.parts[naam] if R * BAR <= e[0] < (C + 7) * BAR and e[0] % BAR // S in (3, 6, 11, 14)]
+        assert not fout, 'op de pa mag alleen de pa: %s %s' % (naam, fout[:5])
+    a.strict = STRICT
+    a.build(R, END, ['kick', 'snare', 'links', 'rechts', 'sub', 'reese', 'tpt', 'str', 'horn', 'trb', 'saw', 'timp', 'hat'])
+
+
+# ======================================================================================================================
 # 615: regenachtig oerwoud. Eenheid = achtste.
 # ======================================================================================================================
 RE = {'Fmaj9': ('F2', 'A3 E4 G4'), 'Dm9': ('D2', 'F3 C4 E4'), 'Bbmaj9': ('Bb1', 'F3 A3 D4'), 'Csus': ('C2', 'G3 C4 D4'),
@@ -811,7 +957,7 @@ def regen():
 
 
 STRICT = True
-SONGS = {'bossa': bossa, 'gang': gang, 'gang2': gang2, 'gang3': gang3, 'gang4': gang4, 'ritme': ritme, 'regen': regen}
+SONGS = {'bossa': bossa, 'gang': gang, 'gang2': gang2, 'gang3': gang3, 'gang4': gang4, 'gang5': gang5, 'ritme': ritme, 'regen': regen}
 
 if __name__ == '__main__':
     args = sys.argv[1:]

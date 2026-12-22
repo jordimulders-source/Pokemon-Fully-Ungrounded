@@ -926,8 +926,10 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - B **Concerto** (special, 100%, 10 PP): drie delen, drie beurten achter elkaar: 50, 80 en een finale van 130; hij zit er zolang aan vast.
   - C **Concert Hall** (status, 10 PP): vijf beurten lang wordt het veld een concertzaal: geluidsmoves van iedereen 1,5× zo sterk.
 - **Gekozen (Jordi, 22 dec, letterlijk):** "Concerto lijkt me tof, maak daar een goede animatie bij en zorg dat die iets meer scaled, want nu is die vrij zwak toch? nog geen 90 per beurt". In de ROM: **Concerto** (Fairy, special, geluid, 100%, 10 PP): drie beurten vast met 60, 110 en 170 (samen 340, gemiddeld 113). Missen, Protect of niet kunnen bewegen breekt het concert af; daarna begint het weer bij deel 1. Deel 1 krijgt met Technician 1,5× (90); met Maestro rekent hij met Attack. Test `test/battle/grounded/fu_concerto.c`.
-- **Animatie Concerto r1 (22 dec; wacht op Jordi):** per beurt een eigen deel van hetzelfde concert, met eigen orkestmuziek: `docs/concept/moves/concerto/r1/`.
-- **Open:** animatie r1, Pokédex, stats, maten; daarna learnset (met Concerto), TM's, egg moves.
+- **Animatie Concerto r1 goedgekeurd (Jordi, 22 dec: "Animatie goedgekeurd"):** per beurt een eigen deel van hetzelfde concert, met eigen orkestmuziek: `docs/concept/moves/concerto/r1/`.
+- **Voorstel learnset (Claude, 22 dec; open):** bij de evolutie Concerto · 1 Concerto, Growl, Bide, Struggle Bug, Bug Bite, Disarming Voice · 10 Fury Cutter · 14 Leech Life · 18 Sing · 22 Focus Energy · 26 Slash · 30 X-Scissor · 34 Screech · 42 Play Rough · 46 Bug Buzz · 50 Perish Song · 54 Swords Dance · 58 Hyper Voice · 64 Boomburst. Tot lv 34 gelijk aan Kricketune; met Maestro rekenen Concerto, Disarming Voice, Bug Buzz, Hyper Voice en Boomburst met Attack.
+- **Voorstel TM's (Claude, 22 dec; open):** alles van Kricketune plus Play Rough, Dazzling Gleam, U-turn en Snarl. Egg moves: geen, de lijn heeft ze nu ook niet.
+- **Open:** Pokédex, stats, maten, learnset, TM's.
 
 ### Lunacrim (evolutie van Lunatone, bloedmaan; Rock/Cosmic)
 - **Al besloten:** Rock/Cosmic (Jordi, 21 nov); "hij is nu de brokkelende blood moon. Hij behoudt alleen oog en neus" (Jordi, 22 nov, `sprites/lunatone_evo/SPEC.md`); signature Crimson Moon (Cosmic, special, 90/100, 10 PP, heelt de helft van de schade, ×1,5 's nachts; Jordi, 20 dec, `COSMIC.md`), in de code met animatie. Tegenhanger: Solclipse (Solrock).
@@ -1034,7 +1036,9 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Voorstel Pokédex (Claude, 22 dec; open):** "The ultimate hero among Ledyba and / Ledian. It has helped so many that several / planets know it. In flight, it looks just / like a shooting star."
 - **Voorstel learnset (Claude, 22 dec; open; Ledians moves op hetzelfde level, nieuw vet):** 0 **Hero Dive** · 1 **Hero Dive, Shooting Star, Helping Hand, U-turn**, Fire Punch, Ice Punch, Thunder Punch, Tackle, Supersonic, Swift · 5 Supersonic · 8 Swift · 12 Light Screen, Reflect, Safeguard · 15 Mach Punch · 20 Roost · 24 Struggle Bug · 29 Baton Pass · 30 Pollen Haze · 33 Agility · 38 Bug Buzz · **40 Lunge** · 42 Air Slash · **44 Meteor Mash** · 47 Double-Edge · 52 Drain Punch · **55 Tailwind** · 58 Comet Punch · **64 Supernova**.
 - **Voorstel TM's (Claude, 22 dec; open):** alles van Ledian, plus Bulk Up, Close Combat, X-Scissor en Fly. Egg moves lopen via Ledyba.
-- **Open:** alle keuzes hierboven.
+- **Gekozen (Jordi, 22 dec):** op alle punten het advies overgenomen (knop "Jouw advies overnemen"). In de ROM en de battle sim: categorie Superhero; Iron Fist / **Last Hope** (nieuwe ability); 75/130/65/40/110/110 (HP/Atk/Def/SpA/SpD/Spe, 530), EV Attack 3; Ledian → Ledinaut lv 38; 1,7 m / 52,0 kg; Pokédex, learnset en TM's zoals voorgesteld.
+- **Last Hope, uitwerking (Claude):** Attack +1 als hij binnenkomt in de beurt waarin een teamgenoot is uitgeschakeld of de beurt erna (zelfde teller als Retaliate); later niet meer. Test `test/battle/grounded/fu_last_hope.c`.
+- **Helemaal compleet** (geen `// VOORLOPIG`).
 
 ### Hitmongroove (evolutie van Hitmontop, capoeira; Fighting/Ground)
 - **Al besloten (5–7 nov, `IDEEEN.md` → Hitmontop-evolutie, `sprites/hitmontop_evo/SPEC.md`; Jordi, letterlijk):** gewone evolutie van Hitmontop, geen regional form: "zijn japanse naam is zelfs capoeira gebaseerd, dus we gaan hem alleen evolven". Hoorn: "een veel kleiner onderdeel, niet meer functioneel, want de evolutie is zo goed geworden met handen en voeten dat het niet meer nodig is". Type: "dark vind ik niet passen. Ik denk ground het beste omdat die telkens aan de grond zit".

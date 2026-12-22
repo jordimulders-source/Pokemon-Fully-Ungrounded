@@ -366,6 +366,7 @@ enum __attribute__((packed)) Ability
     ABILITY_FOUNDATION = 342, // FU: Bibuilder, de eerste laag van zijn Beaver Dam ligt er al bij binnenkomst
     ABILITY_RHYTHMIC = 343, // FU: Hitmongroove, Speed +1 na elke sound move op het veld
     ABILITY_PUPPET_SHOW = 344, // FU: Shuppetto, tweede klap van 25% boven de halve HP (zoals Parental Bond)
+    ABILITY_LAST_HOPE = 345, // FU: Ledinaut, Attack +1 bij binnenkomst vlak nadat een teamgenoot is uitgeschakeld
     ABILITIES_COUNT_GEN9,
     ABILITIES_COUNT = ABILITIES_COUNT_GEN9,
 };

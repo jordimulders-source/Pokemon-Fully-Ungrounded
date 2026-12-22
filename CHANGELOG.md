@@ -7348,7 +7348,16 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
   - TM's: die van Emolga zonder U-turn en Wild Charge, plus Giga Drain, Shadow Ball, Reflect, Trick Room, Hyper Beam en Updraft.
 - Een categorienaam mag nu 13 letters zijn (was 12), voor "Fruit Vampire".
 
-### [v.0.0.1611] - Silicobra (regional) en Salticonda: technische velden en stats Silicobra
+### [v.0.0.1611] - Concerto: animatie goedgekeurd
+- Jordi: "Animatie goedgekeurd" (r1). Voorstel learnset en TM's van Krickestro in `POKEMON.md` (open). Geen wijzigingen in de game.
+
+### [v.0.0.1612] - Ledinaut compleet: Last Hope, stats, evolutie, learnset, TM's en Pokédex
+- Jordi: "Jouw advies overnemen".
+- Superhero, 75/130/65/40/110/110 (HP/Atk/Def/SpA/SpD/Spe, 530), 1,7 m / 52,0 kg; Ledian evolueert op lv 38 en leert dan Hero Dive.
+- Nieuwe ability Last Hope: Attack +1 als hij binnenkomt in de beurt waarin een teamgenoot is uitgeschakeld of de beurt erna. Tweede ability naast Iron Fist. Test `test/battle/grounded/fu_last_hope.c`.
+- Learnset tot lv 64 Supernova (met Shooting Star), TM's van Ledian plus Bulk Up, Close Combat, X-Scissor en Fly; Pokédex naar Jordi's lore. Geen `// VOORLOPIG` meer; game en battle sim.
+
+### [v.0.0.1613] - Silicobra (regional) en Salticonda: technische velden en stats Silicobra
 - Jordi: "ok noteer dit alvast voor de pokemon die er nog aan komen en daarna kan je met silicobra beginnen, ik weet niet de originele stats, maar ik wil een beetje defensief".
 - Silicobra (regional) houdt de originele stats 52/57/75/35/50/46 (HP/Atk/Def/SpA/SpD/Spe): die zijn al defensief.
 - Technische velden gelijk aan Silicobra en Sandaconda: catch rate 255 / 120, EXP 63 / 179, EV Defense 1 / 2, Medium Fast, Field/Dragon, 20 cycli, 50% vrouwelijk. In de game en de battle sim.

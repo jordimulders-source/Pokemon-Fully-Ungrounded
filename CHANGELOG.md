@@ -7459,5 +7459,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1633] - Realm Trio (Kunturay, Pumakay, Yakuray): voorstellen ronde 1
 - Besluiten van november gebundeld, zwaktes uit de typetabel en eerste voorstellen (stats, abilities, signature moves, categorie, maten) in `POKEMON.md` → Realm Trio (open). Alleen documenten.
 
-### [v.0.0.1634] - Realm Trio-thema: kern met losse partijen (22 dec)
+### [v.0.0.1634] - Shuppetto helemaal compleet: learnset en TM's
+- Jordi: "learnset en TM's akkoord". In de ROM en de battle sim, geen `// VOORLOPIG` meer; egg moves lopen via Shuppet.
+- Learnset: Banette's moves op dezelfde levels, nieuw 0/1 Twin Puppets, 1 Throat Chop, 46 Topsy-Turvy, 50 Spirit Shackle, 54 Foul Play, 64 Poltergeist. TM's: precies die van Banette (35).
+
+### [v.0.0.1635] - Realm Trio: ronde 1 akkoord, lore en nieuwe ability voor Pumakay voorgesteld
+- Jordi: "Allemaal goede ideeën, bedenk ook lore"; Pumakay's ability was gelijk aan Armor Tail (Farigiraf). Voorstellen voor ability, lore en Pokédex in `POKEMON.md` → Realm Trio (open). Alleen documenten.
+
+### [v.0.0.1636] - Realm Trio-thema: kern met losse partijen (22 dec)
 - Jordi akkoord met de ontleding; variatie in opbouw tussen OST-nummers vastgelegd (`MUZIEK_MELODIE.md`). Kern van een nieuw trio-thema (song 633 `MUS_FU_VS_TRIO_KERN`, `trio_theme.py kern`): twee gelijkwaardige melodieën, eigen basriff, eigen paukenfiguur. Wacht op Jordi.

@@ -292,14 +292,7 @@ def altiplano():
         ('strum', 26, 82, 84, 'ds'), ('pluck', 25, 76, 40, 'ds'), ('bass', 33, 100, 64, 'ds'),
         ('gtr', 24, 84, 48, 'ds'), ('bombo', 127, 104, 64, 'drum'), ('perc', 127, 72, 80, 'drum'),
         ('wind', 123, 44, 64, 'psg'), ('shk', 122, 46, 70, 'psg')])
-    I, A1, A2, B, A3, END = 0, 4, 12, 20, 28, 36
-
-    # intro: wind, bas-drone, quena solo (rubato-achtig: lange noten met vibrato), charango-opmaat
-    a.line('quena', I, 'r:4 E5:12 D5:4 E5:4 G5:8 A5:12 G5:2 E5:2 D5:6 C5:2 A4:8', vel=96)
-    for k in range(4):
-        a.n('bass', I + k, 0, 15, p('A1'), 84)
-    strum(a, 'strum', I + 3, 'Am', [(12, 2, 96), (14, 1, 76), (15, 1, 88)])
-    a.n('bombo', I + 3, 12, 4, BOMBO, 100)
+    A1, A2, B, A3, END = 0, 8, 16, 24, 32             # geen intro: Jordi (22 dec) "alleen altiplano na 9 sec"
 
     huayno = [(q * 4 + o, l, v) for q in range(4) for o, l, v in ((0, 2, 108), (2, 1, 70), (3, 1, 86))]
 
@@ -355,10 +348,9 @@ def altiplano():
             e = a.line('zamp', B + i, ALT_B_ECHO[i], vel=100)
             a.copy_to('zamp2', e, -5, -14)
     bass_run(B + 7, ['E2', 'G2', 'G#2', 'B2'])
-    # wind: lange ruisnoten met zwellend volume (intro, en zacht onder B)
-    for b0, n in ((I, 4), (B, 8)):
-        for k in range(0, n, 2):
-            a.n('wind', b0 + k, 0, 31, 52 if k % 4 == 0 else 50, 90)
+    # wind: lange ruisnoten, zacht onder B
+    for k in range(0, 8, 2):
+        a.n('wind', B + k, 0, 31, 52 if k % 4 == 0 else 50, 90)
     a.vibrato('quena', depth=26, speed=40, min_len=5)
     a.vibrato('zamp', depth=14, speed=36, min_len=6)
     # dynamiek

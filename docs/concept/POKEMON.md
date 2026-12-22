@@ -126,7 +126,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Bestaande legendaries: voorlopig alleen Mew, Mewtwo en Zarude** (Jordi, 22 okt: de meeste legendaries komen niet in deze game).
 - In het verhaal worden de legendaries woedend door de vernietiging van de natuur (zie `VERHAAL.md`).
 - **Trionaam (Jordi, 18 dec): "Realm Trio"** (Kunturay, Pumakay, Yakuray; Mamallpa los). Zie NAMEN.md.
-- **Gevechtsintro Mamallpa (22 dec), r1, wacht op Jordi:** Jordi: "Bouw een gevechtsintro voor Mamallpa, die duidelijk pas bij haar pachamama status". Vier maten van haar thema: de wereld sluit in een chakana, haar berg groeit uit de aarde, nacht wordt dag en alles bloeit, drie treden licht (goud/groen/blauw = Realm Trio). Beeldkeuzes zijn van Claude. Video `intros/mamallpa/r1/`, code `src/data/mamallpa_intro.h`.
+- **Gevechtsintro Mamallpa (22 dec), r1, wacht op Jordi:** Jordi: "Bouw een gevechtsintro voor Mamallpa, die duidelijk pas bij haar pachamama status". Vier maten van haar thema: de wereld sluit in een chakana, haar berg groeit uit de aarde, nacht wordt dag en alles bloeit, drie treden licht (goud/groen/blauw = Realm Trio). Beeldkeuzes zijn van Claude. Video `intros/mamallpa/r1/`, code `src/data/mamallpa_intro.h`. Jordi over r1: "Hij is prachtig", maar het moet duidelijk zijn "dat de berg Mamallpa is". **r2 (wacht op Jordi):** barsten, armen, sneeuw van haar kap en ogen die opengaan ("Ja akkoord" op dat voorstel), haar vorm 1:1 uit het gekozen model r7; video `intros/mamallpa/r2/`.
 - **Pacha-kwartet (Jordi, 27 nov):** "nee legendaries komen niet in de parties van gyms of E4. We geven geen pokemon van deze 4 cosmic want ze zijn juist aards." "Ze moeten echt ook als legendaries ogen, zoals de box legendaries uit andere games." Werkwijze: eerst sparren over ontwerp en types per Pokémon, "daarna gaan we ze 1 voor 1 designen". Jordi (27 nov): "we gaan geen godenbeelden namaken, we maken pokemon he, net als dat groudon een behemoth is en kyogre een leviathan" (dus geen Virgen del Cerro-gestalte of Inti-masker). **Hanan Pacha (condor) = Fire/Flying** (Jordi, 27 nov: "condor fire/flying klinkt goed"). **Kay Pacha (poema) = Grass/Psychic** (Jordi, 27 nov: "Grass vind ik goed maar ik twijfel tussen rock en psychic"; daarna "psychic, wel veel zwaktes dan maar is niet anders"; Dark viel af: "maar dark is evil"). **Uku Pacha (slang) = Water/Ghost** (Jordi, 27 nov: "Water/Ghost goed"; driehoek Fire > Grass > Water); ontwerp: "anaconda, met 2 koppen en kleine vleugels", twee koppen aan de nek, lijf loopt uit in geest, "diepblauw en grijs tinten [...] maar geen grijze brei" (`sprites/uku_pacha/SPEC.md`). Nog open: Pachamama als wezen (opties: megatherium, kolossale lama/vicuña). Correctie: Amaru als thema van de Dragon-gym was nooit van Jordi ("Ik heb helemaal niet gezegd dat een gym een Amaru thema krijgt").
 
 ## Overige fakemon (besloten)
@@ -1129,7 +1129,14 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Pokedex Dustly: "Astronomers often mistake it for Gastly. It is a cold cloud of dust from space, and a star may be forming inside it."
   - Pokedex Hauntflare: "The dust has collapsed into a newborn star. Its hands are hot gas thrown off by the jets that shoot from its body."
   - Pokedex Gengas: "It never grew hot enough to become a true star. It has been cooling ever since, circled by its own hands and feet."
-- **Daarna (ronde 2):** learnsets (ongeveer een kwart gedeeld met de Gastly-lijn, de rest Cosmic en Poison), TM's en egg moves.
+- **Besloten (Jordi, 22 dec, letterlijk):** "Stats wil ik B, verder alles akkoord". In de ROM en de battle sim: stats B, abilities A (Levitate + Stench / Flame Body / Afterglow), geen signature move, lv 25/37, categorie, maten, Pokédex, technische velden. Afterglow: x1,3 in de eerste beurt op het veld, zelfde voorwaarde als Fake Out, ook na terugwisselen (test `test/battle/grounded/fu_afterglow.c`).
+- **Stats B uitgewerkt (Claude; ronde 1 noemde alleen Gengas):** Dustly 40/35/40/100/45/50 (310), Hauntflare 60/50/60/115/65/55 (405), Gengas 80/65/75/130/80/70 (500) (HP/Atk/Def/SpA/SpD/Spe).
+- **Learnsets, TM's en egg moves (Claude, 22 dec; in de ROM, Jordi mag nog wijzigen):**
+  - Dustly: 1 Smog, Stardust · 4 Confuse Ray · 8 Poison Gas · 12 Swift · 16 Clear Smog · 18 Icy Wind · 20 Haze · 24 Sludge · 28 Cosmic Power · 32 Venoshock · 36 Dark Pulse · 40 Sludge Bomb · 44 Wormhole · 48 Corrosive Gas (4 van de 15 ook bij Gastly).
+  - Hauntflare: zoals Dustly, plus 0/1 Solar Flare, 1 Ember, 30 Flame Burst, 52 Heat Wave.
+  - Gengas: zoals Hauntflare (Solar Flare lv 1), plus 0/1 Wormhole, 56 Nasty Plot, 60 Moonblast (zijn manen).
+  - TM's hele lijn: Toxic, Hidden Power, Sunny Day, Taunt, Protect, Rain Dance, Return, Psychic, Shadow Ball, Double Team, Sludge Bomb, Facade, Secret Power, Rest, Trick Room, Dark Pulse, Laser Beam, Acid Rain, Icy Wind, Substitute, Nasty Plot, Flash. Vanaf Hauntflare Will-O-Wisp, Flamethrower, Fire Blast, Heat Wave. Alleen Gengas Hyper Beam, Thunderbolt, Thunder, Focus Blast.
+  - Egg moves: Acid Spray, Pain Split, Destiny Bond, Astonish, Venom Drench.
 
 ### Abra-lijn (Abra → Kadabra → Alakazam, regional; Dark → Dark/Psychic → Dark/Psychic)
 - **Al besloten (10–15 nov; volledig verder in dit document en in de SPEC's):** "wat natuurlijk oplichters zijn"; "Deze lijn is er erg goed in, maar moet ook duidelijk geniepig zijn, veel meer dan de originele"; Abra "puur dark type, is nog geen magiër, maar wil dit wel worden", "een soort van opossum die weinig hoop heeft, tot die evolved"; Kadabra "nog meer een apprentice"; Alakazam "echt een charlatan", één hand toont hij, de andere met de kaart achter zijn rug.
@@ -1151,7 +1158,16 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Pokédex Abra: "It lives on the street without much / talent to speak of. It plays dead so / that nothing bothers to attack it."
   - Pokédex Kadabra: "Once its psychic powers awakened, it / became a stage magician. It performs / illusions, but swindles no one yet."
   - Pokédex Alakazam: "It swindles everyone it meets with its / cards and illusions. Few people have / ever managed to spot one."
-- **Open:** ronde 2; stats, evolutie, categorie en maten van ronde 1 (Jordi zei er niets over); daarna learnsets, TM's en egg moves.
+- **Gekozen (Jordi, 22 dec, letterlijk):** "Prankster bedoelde ik, rest akkoord met Pick a Card. Prankster enige ability ook voor Kadabra. Abra moet een andere ability, hij rent niet, hij ligt vooral, magic guard past ook niet want Abra heeft heen psychic krachten. Ben alleen nog niet eens met pick a card, te zwak en te random. Card is puur het bij effect dat de move heeft". In de ROM en de battle sim: Prankster als enige ability van Kadabra en Alakazam, stats A, lv 16 / 37, Drifter / Apprentice / Charlatan, maten, technische velden en Pokédex van ronde 2. Pick a Card vervalt.
+- **Voorstellen ronde 3 (Claude, 22 dec; keuze open):**
+  - Ability Abra: A **Play Dead** (nieuw; een klap die hem vanaf volle HP zou uitschakelen laat hem met 1 HP liggen, zoals Sturdy), B Comatose (bestaat; telt altijd als slapend, geen andere status), C Sturdy.
+  - Signature Alakazam: A **Card Trick** (Dark, special, 95, 100%, 10 PP; de kaarten zijn de aanval: toont de ene, raakt met de andere, dus altijd de laagste van Defense en Sp. Def), B **Stacked Deck** (Dark, special, 80, 100%, 10 PP; de kaart is het bijeffect maar gestoken, dus nooit willekeurig: bij de helft van zijn HP of minder harten, heelt de helft van de schade; anders schoppen, altijd een voltreffer).
+  - Learnset Abra (geen psychische moves, want geen krachten): 1 Endure, Sleep Talk · 5 Astonish · 10 Thief · 15 Snarl.
+  - Learnset Kadabra: 0 Confusion · 1 Confusion, Kinesis, Teleport, Snarl · 18 Psybeam · 21 Thunder Wave · 23 Taunt · 27 Dazzling Gleam · 30 Recover · 33 Psychic · 36 Dark Pulse · 40 Trick · 43 Encore · 46 Nasty Plot.
+  - Learnset Alakazam: 0 signature · 1 signature, Confusion, Kinesis, Teleport, Barrier, Encore, Snarl · 18 Psybeam · 21 Thunder Wave · 23 Taunt · 27 Dazzling Gleam · 30 Recover · 33 Psychic · 38 Dark Pulse · 42 Trick · 46 Nasty Plot · 50 Parting Shot · 54 Skill Swap · 58 Future Sight · 62 Transmutation.
+  - TM's Abra: Toxic, Hidden Power, Taunt, Protect, Return, Shadow Ball, Double Team, Facade, Secret Power, Rest, Dark Pulse, Snarl, Substitute, Knock Off, Fake Out. Kadabra ook: Calm Mind, Drain Punch, Sunny Day, Rain Dance, Light Screen, Reflect, Dazzling Gleam, Psychic, Nasty Plot, Trick Room, Shadow Siphon, Charge Beam, Thunder Wave, Will-O-Wisp, Energy Ball, Hex, Flash. Alakazam ook: Hyper Beam, Stored Power, Focus Blast.
+  - Egg moves: Encore, Barrier (van het origineel), Fake Tears, Switcheroo, Memento.
+- **Open:** ronde 3.
 
 ### Lotad-lijn (gaucho; Lotad → Lombre → Ludicolo, regional; Ground → Ground/Fighting → Ground/Fighting)
 - **Al besloten (9–26 nov, `sprites/lotad_regional/SPEC.md`; Jordi, letterlijk):** "een plant die gaucho is, geen kleding, geen accessoires" · "nee geen vierde fase" · "Gras en water gaat eruit" · "lombre en ludicolo zijn ground/fight" · Lombre "rechtop is prima want hij wordt fighting", ogen "zoals lombre maar dan wat bozer" · Ludicolo: "Waar lombre wat meer boos is, is deze heel comfortabel".
@@ -1191,7 +1207,15 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Maten: gelijk aan het origineel.
   - Signature move Starmie: A geen nieuwe; hij leert Decorate bij de evolutie (bestaat: Attack en Sp. Atk +2 voor het doel, dus voor een partner; alleen Alcremie leert die en die zit niet in de game). B **Sugar Rush** (Fairy, status, 10 PP): Sp. Atk en Speed +1 voor de gebruiker.
   - Advies: overal A.
-- **Open:** ronde 1 en de lore (Jordi); daarna Pokédex, learnsets en TM's.
+- **Gekozen (Jordi, 22 dec, letterlijk):** "Akkoord, het zijn echte koekjes" = overal A. In de ROM: Well-Baked Body / Natural Cure, stats A, Shiny Stone, Cookie / Iced Cookie, maten en technische velden van het origineel. Decorate volgt met de learnset.
+- **Voorstellen ronde 2 (Claude, 22 dec; keuze open):**
+  - Pokédex Staryu: "It is a real cookie, baked right through. / If one of its points breaks off, the / heat of its red core slowly bakes a / new one."
+  - Pokédex Starmie: "It is a real cookie, covered in icing / and sprinkles. It decorates others as / well, and those it has decorated fight / with renewed strength."
+  - Learnset Staryu: 1 Tackle, Harden · 4 Fairy Wind · 7 Rapid Spin · 8 Confuse Ray · 12 Sweet Scent · 16 Swift · 24 Psybeam · 28 Dazzling Gleam · 32 Light Screen · 36 Power Gem · 40 Psychic · 44 Mystical Fire · 48 Recover · 52 Misty Terrain · 56 Strange Steam (10 van de 16 ook bij de gewone Staryu; Mystical Fire en Strange Steam = de hitte en damp van een vers gebakken koekje).
+  - Learnset Starmie: 0 Decorate · 1 Decorate, Cosmic Power, Psyshock, Take Down, Tackle, Harden · 4 t/m 56 gelijk aan Staryu · 60 Future Sight.
+  - TM's beide: Calm Mind, Stored Power, Toxic, Hidden Power, Sunny Day, Light Screen, Reflect, Protect, Dazzling Gleam, Return, Psychic, Double Team, Facade, Secret Power, Rest, Flash Cannon, Substitute, Power Gem, Flash; alleen Starmie Hyper Beam, Trick Room.
+  - Geen egg moves (genderloos).
+- **Open:** ronde 2.
 
 ### Oddish-lijn (onderwater; Oddish → Gloom → Vileplume, regional; Water/Grass → Water/Fire → Water/Fire)
 - **Al besloten (9–21 nov, `sprites/oddish_regional/SPEC.md`):** Oddish Water/Grass, Gloom en Vileplume Water/Fire; Oddish = kelp ("oddish kelp klinkt goed"), voetjes zijn het hechtorgaan van de kelp; Gloom = minerale bol, de bron in wording; Vileplume = heetwaterbron omringd door anemonen; per diepte aangepast. Water/Fire: "Dat kunnen we wel wijsmaken toch, dat die onderwater leeft". Geen Bellossom-tak (Jordi, 9 nov).

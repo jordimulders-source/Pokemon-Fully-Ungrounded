@@ -166,3 +166,12 @@ een octaaf hoger · 57 s loop. Details: `docs/concept/MUZIEK.md` (Realm Trio sch
 ## fu_vs_trio_kern*.mp3: Realm Trio, kern (633, 22 dec)
 Losse partijen (1 melodie gitaar, 2 melodie zampoña's, 3 bas, 4 pauken + gitaarstoten) en 5 samen: 0 s alles samen · 12 s
 zonder leidende melodie · 24 s omgewisselde melodieën.
+
+## fu_vs_trio_nieuw_d.mp3: Realm Trio D, compleet nummer uit de kern (634, 22 dec)
+0 s goedgekeurde intro · 12 s riff zonder melodie · 18 s gitaar + zampoña's (twee melodieën) · 29 s duet hoorn/strijkers zonder gitaar of drumstel · 41 s niemand leidt · 52 s twin-gitaarriff + trompet · 63 s motief gaat rond · 69 s laatste refrein (strijkers een octaaf hoger, gitaar de tweede melodie, hoorn een derde lijn) · 81 s loop.
+
+## Battle! Trainer, ronde 5 (22 dec): fu_vs_trainer_a/b.mp3 (vervangen ronde 4; c is weg)
+Zelfde noten, **A** loop op 141 bpm, **B** op 160 bpm. Tijden A / B: 0 s intro · 5 / 5 s A: trompet + strijkers, dan strijkers + xylofoon ·
+19 / 17 s B: accordeon + nylongitaar, dan piano + accordeon · 32 / 29 s C: geen leidende melodie · 46 / 41 s D: hoorn + strijkers, dan
+gitaar + trompet · 60 / 53 s X: pauken en stoten · 66 / 59 s E: trompet + piano, dan strijkers + hoorn · 80 / 71 s loop.
+Details: `docs/concept/muziek/TRAINER_BATTLE.md` §14.

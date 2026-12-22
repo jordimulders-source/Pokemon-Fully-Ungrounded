@@ -148,7 +148,7 @@ class Arr:
                                                                      ' maten %s' % gone[:12] if gone else ''))
             self.parts[k] = kept[k]
         song = Song(TPB, 500000)
-        song.tempo(0, self.bpm / 120)
+        song.tempo(0, getattr(self, 'start_bpm', self.bpm) / 120)   # start_bpm: intro in een ander tempo dan de loop
         for bar_, bpm_ in getattr(self, 'tempo_changes', []):
             song.tempo(bar_ * BAR, bpm_ / 120)
         song.loop = (loop * BAR, end * BAR)

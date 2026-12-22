@@ -130,6 +130,14 @@ void FuHeader(u32 win, u32 color, u32 line, u32 white, u32 dark, const u8 *title
     FuPrint(win, FONT_NORMAL, 8, 1, white, dark, title);
 }
 
+static void DrawTypeSymbol(u32 win, enum Type type, u32 x, u32 y, u32 white)
+{
+    for (u32 j = 0; j < 8; j++)
+        for (u32 i = 0; i < 8; i++)
+            if (sTypeSymbols[type][j] & (1 << i))
+                FuPx(win, white, x + i, y + j, 1, 1);
+}
+
 // Knop in de kleur van een type met het symbool links; gebruikt drie kleuren vanaf color in BG-palet pal.
 void FuTypeButton(u32 win, enum Type type, u32 x, u32 y, u32 w, u32 h, u32 palNum, u32 color, u32 white, u32 dark)
 {
@@ -141,10 +149,7 @@ void FuTypeButton(u32 win, enum Type type, u32 x, u32 y, u32 w, u32 h, u32 palNu
     LoadPalette(pal, BG_PLTT_ID(palNum) + color, sizeof(pal));
     FuButton(win, x, y, w, h, color, color + 1, color + 2, dark);
     FuPx(win, dark, x + 2, y + 1, 11, h - 2);
-    for (u32 j = 0; j < 8; j++)
-        for (u32 i = 0; i < 8; i++)
-            if (sTypeSymbols[type][j] & (1 << i))
-                FuPx(win, white, x + 4 + i, y + (h - 8) / 2 + j, 1, 1);
+    DrawTypeSymbol(win, type, x + 4, y + (h - 8) / 2, white);
 }
 
 // Typeblokje van FU_CHIP_W bij 14
@@ -152,6 +157,18 @@ void FuTypeChip(u32 win, enum Type type, u32 x, u32 y, u32 palNum, u32 color, u3
 {
     FuTypeButton(win, type, x, y, FU_CHIP_W, 14, palNum, color, white, dark);
     FuPrint(win, GetFontIdToFit(gTypesInfo[type].name, FONT_SMALL, 0, FU_CHIP_W - 19), x + 16, y, white, dark, gTypesInfo[type].name);
+}
+
+// Alleen het symbool op een blokje van 12 bij 12 in de kleur van het type
+void FuTypeSymbol(u32 win, enum Type type, u32 x, u32 y, u32 palNum, u32 color, u32 white, u32 dark)
+{
+    u16 pal = FuMix(sTypeColors[type], 256, FALSE);
+
+    LoadPalette(&pal, BG_PLTT_ID(palNum) + color, sizeof(pal));
+    FuPx(win, dark, x + 1, y, 10, 12);
+    FuPx(win, dark, x, y + 1, 12, 10);
+    FuPx(win, color, x + 1, y + 1, 10, 10);
+    DrawTypeSymbol(win, type, x + 2, y + 2, white);
 }
 
 // randtegels van de keuzevakjes: 1 = vulling, 2 = lichte lijn, 3 = donkere lijn
@@ -168,6 +185,12 @@ static const u32 sFrame_Gfx[9][8] =
     {0x11111111, 0x11111111, 0x11111111, 0x22222222, 0x33333333, 0, 0, 0},
     {FRAME_SIDE(1,1,1,2,3,0,0,0), FRAME_SIDE(1,1,1,2,3,0,0,0), FRAME_SIDE(1,1,1,2,3,0,0,0), FRAME_SIDE(2,2,2,3,0,0,0,0), FRAME_SIDE(3,3,3,0,0,0,0,0), 0, 0, 0},
 };
+
+// dezelfde rand voor vensters die uit sprites bestaan (markeringen in de pc)
+const void *FuMenuFrameTiles(void)
+{
+    return sFrame_Gfx;
+}
 
 // Donkere keuzevakjes en meldingen: negen randtegels vanaf tile, een randpalet en een tekstpalet
 // met dezelfde kleurnummers als het gewone menu (1 = achtergrond, 2 = tekst, 3 = schaduw).

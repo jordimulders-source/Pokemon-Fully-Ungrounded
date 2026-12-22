@@ -7943,3 +7943,17 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1742] - Battle! Trainer, ronde 11: hoofdmelodie niet meer vals
 - Jordi: "Hoofdmelodie is dissonant en klinkt daardoor vals", "de start vanaf 8 sec is echt vals". Beide melodielijnen herschreven met alleen akkoordtonen; de rest is gelijk gebleven.
 - Nieuwe tool `tools/grounded/dissonantie.py`: noemt per maat elke botsende samenklank over alle sporen. Hoofdmelodie van 8% naar 0%.
+
+### [v.0.0.1743] - Pc-scherm in de eigen stijl
+- **Pc (boxen) in de donkere stijl** (Jordi: "Pc prima"), kleur teal. Links de sprite, naam, level, geslacht, typesymbolen, ability, nature en item; markeringen alleen als er een gezet is. Beeld: `docs/concept/interface/menus_r1/pc_in_de_game.png`.
+- **Keuzemenu in het veld** is een balk met knoppen: Move Pokémon, Store, Withdraw, Move items, See ya!.
+- **Box-achtergronden** zijn nu zestien kleuren van dezelfde box in plaats van plaatjes ("Color" in het boxmenu; de namen Forest, City enz. zijn gebleven). Een nieuwe save begint met veertien verschillende kleuren.
+- **Sneller:** L/R wisselt altijd van box (niet bij knoppeninstelling L=A); sluiten met B of Close zonder "weet je het zeker".
+- **Bugfix:** "Item" in het menu van een Pokémon met een item sloot de hele pc (een ontbrekende `break`); het item komt nu gewoon in je hand.
+- Teksten in gewone letters en korter; markeringsvenster ook donker (geldt ook in de PokéNav, daar niet getest).
+- Getest in de emulator: alle vijf de keuzes, boxen bladeren, teamlade, verplaatsen, meerdere tegelijk, items geven/pakken/uitleg, kleur, naam, markeren, loslaten, heen en terug naar statusscherm en tas. Niet getest: mail, de "kies een Pokémon"-stand.
+- Code: `src/pokemon_storage_system.c`, graphics uit `tools/grounded/pc_scherm.py`.
+
+### [v.0.0.1744] - Huacasa overworld r6 (A/B), Paalwoning goedgekeurd
+- Ronde bergwand achter Huacasa weg: A met hoekige rotswand, B zonder rots (`docs/concept/sprites/tempel/overworld/r6/`).
+- Paalwoning r3 goedgekeurd. Alleen beelden, niets in de ROM.

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fu_ui.h"
 #include "malloc.h"
 #include "bg.h"
 #include "data.h"
@@ -78,7 +79,6 @@ enum {
 
 // IDs for messages to print with PrintMessage
 enum {
-    MSG_EXIT_BOX,
     MSG_WHAT_YOU_DO,
     MSG_PICK_A_THEME,
     MSG_PICK_A_WALLPAPER,
@@ -96,7 +96,6 @@ enum {
     MSG_HOLDING_POKE,
     MSG_WHICH_ONE_WILL_TAKE,
     MSG_CANT_RELEASE_EGG,
-    MSG_CONTINUE_BOX,
     MSG_CAME_BACK,
     MSG_WORRIED,
     MSG_SURPRISE,
@@ -260,7 +259,6 @@ enum {
     GFXTAG_DISPLAY_MON,
     GFXTAG_BOX_TITLE,
     GFXTAG_BOX_TITLE_ALT,
-    GFXTAG_WAVEFORM,
     GFXTAG_ARROW,
     GFXTAG_ITEM_ICON_0,
     GFXTAG_ITEM_ICON_1, // Used implicitly in CreateItemIconSprites
@@ -347,7 +345,6 @@ enum {
 
 // IDs for TilemapUtil
 enum {
-    TILEMAPID_PKMN_DATA, // The "Pkmn Data" text at the top of the display
     TILEMAPID_PARTY_MENU,
     TILEMAPID_CLOSE_BUTTON,
     TILEMAPID_COUNT
@@ -491,17 +488,14 @@ struct PokemonStorageSystemData
     bool8 displayMonIsEgg;
     u8 displayMonName[POKEMON_NAME_LENGTH + 1];
     u8 displayMonNameText[36];
-    u8 displayMonSpeciesName[36];
-    u8 displayMonGenderLvlText[36];
     u8 displayMonItemName[36];
     u8 displayMonNatureText[24];  // Project Grounded: nature en ability in het infopaneel
     u8 displayMonAbilityText[24];
-    bool8 displayMonNicknamed;
+    u8 displayMonGender;
     bool8 (*monPlaceChangeFunc)(void);
     u8 monPlaceChangeState;
     u8 shiftBoxId;
     struct Sprite *markingComboSprite;
-    struct Sprite *waveformSprites[2];
     u16 *markingComboTilesPtr;
     struct MonMarkingsMenu markMenu;
     struct ChooseBoxMenu chooseBoxMenu;
@@ -539,7 +533,7 @@ struct PokemonStorageSystemData
     u8 ALIGNED(4) tileBuffer[MON_PIC_SIZE * MAX_MON_PIC_FRAMES];
     u8 ALIGNED(4) itemIconBuffer[0x800];
     u8 wallpaperBgTilemapBuffer[0x1000];
-    u8 displayMenuTilemapBuffer[0x800];
+    u8 ALIGNED(4) displayMenuTilemapBuffer[0x800];
 };
 
 static u32 sItemIconGfxBuffer[98];
@@ -819,15 +813,13 @@ static void SetCurrentBox(u8);
 static struct BoxPokemon *GetCursorBoxMon(void);
 
 // Misc
-static void CreateMainMenu(u8, s16 *);
 static void EnterPokeStorage(u8 boxOption);
 static u8 GetCurrentBoxOption(void);
-static void ScrollBackground(void);
 static void UpdateCloseBoxButtonFlash(void);
 static void GiveChosenBagItem(void);
 static void SetUpHidePartyMenu(void);
 static void LoadPokeStorageMenuGfx(void);
-static void LoadWaveformSpritePalette(void);
+static void LoadMiscSpritePalette(void);
 static void InitPokeStorageBg0(void);
 static void SetScrollingBackground(void);
 static void UpdateBoxToSendMons(void);
@@ -836,11 +828,10 @@ static void InitPalettesAndSprites(void);
 static void RefreshDisplayMonData(void);
 static void CreateDisplayMonSprite(void);
 static void CreateMarkingComboSprite(void);
-static void CreateWaveformSprites(void);
 static void ClearBottomWindow(void);
 static void InitSupplementalTilemaps(void);
+static void DrawPanelTop(void);
 static void PrintDisplayMonInfo(void);
-static void UpdateWaveformAnimation(void);
 static void SetPartySlotTilemaps(void);
 static void StopFlashingCloseBoxButton(void);
 static void FreePokeStorageData(void);
@@ -875,31 +866,32 @@ void SetMonFormPSS(struct BoxPokemon *boxMon, enum FormChanges method);
 void SetMonFormPSS_ItemHold(struct BoxPokemon *boxMon);
 void UpdateSpeciesSpritePSS(struct BoxPokemon *boxmon);
 
-static const u8 gText_JustOnePkmn[] = _("There is just one POKéMON with you.");
+static const u8 gText_JustOnePkmn[] = _("There is just one Pokémon with you.");
 static const u8 gText_PartyFull[] = _("Your party is full!");
-static const u8 gText_Box[] = _("BOX");
+static const u8 gText_Box[] = _("Box ");
 
 struct {
     const u8 *text;
     const u8 *desc;
 } static const sMainMenuTexts[OPTIONS_COUNT] =
 {
-    [OPTION_WITHDRAW]   = {COMPOUND_STRING("WITHDRAW POKéMON"), COMPOUND_STRING("Move POKéMON stored in BOXES to\nyour party.")},
-    [OPTION_DEPOSIT]    = {COMPOUND_STRING("DEPOSIT POKéMON"),  COMPOUND_STRING("Store POKéMON in your party in BOXES.")},
-    [OPTION_MOVE_MONS]  = {COMPOUND_STRING("MOVE POKéMON"),     COMPOUND_STRING("Organize the POKéMON in BOXES and\nin your party.")},
-    [OPTION_MOVE_ITEMS] = {COMPOUND_STRING("MOVE ITEMS"),       COMPOUND_STRING("Move items held by any POKéMON\nin a BOX or your party.")},
-    [OPTION_EXIT]       = {COMPOUND_STRING("SEE YA!"),          COMPOUND_STRING("Return to the previous menu.")}
+    [OPTION_WITHDRAW]   = {COMPOUND_STRING("Withdraw"),     COMPOUND_STRING("Take Pokémon out of a box.")},
+    [OPTION_DEPOSIT]    = {COMPOUND_STRING("Store"),        COMPOUND_STRING("Put Pokémon away in a box.")},
+    [OPTION_MOVE_MONS]  = {COMPOUND_STRING("Move Pokémon"), COMPOUND_STRING("Sort your boxes and your party.")},
+    [OPTION_MOVE_ITEMS] = {COMPOUND_STRING("Move items"),   COMPOUND_STRING("Move what your Pokémon are holding.")},
+    [OPTION_EXIT]       = {COMPOUND_STRING("See ya!"),      COMPOUND_STRING("Back to the previous menu.")},
 };
 
+// Fully Ungrounded: knoppen in een balk onderaan, zoals het startmenu
 static const struct WindowTemplate sWindowTemplate_MainMenu =
 {
     .bg = 0,
-    .tilemapLeft = 1,
-    .tilemapTop = 1,
-    .width = 17,
-    .height = 10,
+    .tilemapLeft = 0,
+    .tilemapTop = 14,
+    .width = 30,
+    .height = 6,
     .paletteNum = 15,
-    .baseBlock = 0x1,
+    .baseBlock = 0x8,
 };
 
 static const union AnimCmd sAnim_ChooseBoxMenu_TopLeft[] =
@@ -946,41 +938,65 @@ static const union AffineAnimCmd *const sAffineAnims_ChooseBoxMenu[] =
     sAffineAnim_ChooseBoxMenu
 };
 
-static const u8 sChooseBoxMenu_TextColors[] = {TEXT_COLOR_RED, TEXT_DYNAMIC_COLOR_6, TEXT_DYNAMIC_COLOR_5};
+static const u8 sChooseBoxMenu_TextColors[] = {4, 15, 14};
 static const u8 sText_OutOf30[] = _("/30");
 
 static const u16 sChooseBoxMenu_Pal[]        = INCGFX_U16("graphics/pokemon_storage/box_selection_popup.pal", ".gbapal");
 static const u8 sChooseBoxMenuCenter_Gfx[]   = INCGFX_U8("graphics/pokemon_storage/box_selection_popup_center.png", ".4bpp");
 static const u8 sChooseBoxMenuSides_Gfx[]    = INCGFX_U8("graphics/pokemon_storage/box_selection_popup_sides.png", ".4bpp");
-static const u32 sScrollingBg_Gfx[]          = INCGFX_U32("graphics/pokemon_storage/scrolling_bg.png", ".4bpp.smol");
-static const u32 sScrollingBg_Tilemap[]      = INCGFX_U32("graphics/pokemon_storage/scrolling_bg.bin", ".smolTM");
-static const u16 sDisplayMenu_Pal[]          = INCGFX_U16("graphics/pokemon_storage/display_menu.pal", ".gbapal"); // Unused
-static const u32 sDisplayMenu_Tilemap[]      = INCGFX_U32("graphics/pokemon_storage/display_menu.bin", ".smolTM");
-static const u16 sPkmnData_Tilemap[]         = INCBIN_U16("graphics/pokemon_storage/pkmn_data.bin");
-// sInterface_Pal - parts of the display frame, "PkmnData"'s normal color, Close Box
-static const u16 sInterface_Pal[]            = INCGFX_U16("graphics/pokemon_storage/interface.pal", ".gbapal");
-static const u16 sPkmnDataGray_Pal[]         = INCGFX_U16("graphics/pokemon_storage/pkmn_data_gray.pal", ".gbapal");
-static const u16 sScrollingBg_Pal[]          = INCGFX_U16("graphics/pokemon_storage/scrolling_bg.pal", ".gbapal");
-static const u16 sScrollingBgMoveItems_Pal[] = INCGFX_U16("graphics/pokemon_storage/scrolling_bg_move_items.pal", ".gbapal");
-static const u16 sCloseBoxButton_Tilemap[]   = INCBIN_U16("graphics/pokemon_storage/close_box_button.bin");
-static const u16 sPartySlotFilled_Tilemap[]  = INCBIN_U16("graphics/pokemon_storage/party_slot_filled.bin");
-static const u16 sPartySlotEmpty_Tilemap[]   = INCBIN_U16("graphics/pokemon_storage/party_slot_empty.bin");
-static const u16 sWaveform_Pal[]             = INCGFX_U16("graphics/pokemon_storage/waveform.png", ".gbapal");
-static const u32 sWaveform_Gfx[]             = INCGFX_U32("graphics/pokemon_storage/waveform.png", ".4bpp");
-static const u16 sUnused_Pal[]               = INCGFX_U16("graphics/pokemon_storage/unused.pal", ".gbapal");
-static const u16 sTextWindows_Pal[]          = INCGFX_U16("graphics/pokemon_storage/text_windows.pal", ".gbapal");
+// Fully Ungrounded: eigen stijl; alles in fu/ komt uit tools/grounded/pc_scherm.py
+static const u32 sStripes_Gfx[]              = INCGFX_U32("graphics/pokemon_storage/fu/stripes.png", ".4bpp.smol");
+static const u32 sStripes_Tilemap[]          = INCGFX_U32("graphics/pokemon_storage/fu/stripes.bin", ".smolTM");
+static const u32 sFuMenu_Gfx[]               = INCGFX_U32("graphics/pokemon_storage/fu/menu.png", ".4bpp.smol");
+static const u16 sFuMenu_Pal[]               = INCGFX_U16("graphics/pokemon_storage/fu/menu.pal", ".gbapal");
+static const u16 sFuMenuDim_Pal[]            = INCGFX_U16("graphics/pokemon_storage/fu/menu_dim.pal", ".gbapal");
+static const u16 sPartyMenu_Tilemap[]        = INCBIN_U16("graphics/pokemon_storage/fu/party_menu.bin");
+static const u16 sCloseBoxButton_Tilemap[]   = INCBIN_U16("graphics/pokemon_storage/fu/close.bin");
+static const u16 sPartySlotFilled_Tilemap[]  = INCBIN_U16("graphics/pokemon_storage/fu/slot_filled.bin");
+static const u16 sPartySlotEmpty_Tilemap[]   = INCBIN_U16("graphics/pokemon_storage/fu/slot_empty.bin");
+static const u16 sMiscSprite_Pal[]           = INCGFX_U16("graphics/pokemon_storage/waveform.png", ".gbapal"); // hand en pijlen
+static const u8 sTeal[3] = {48, 144, 152};
+
+// kleuren van het paneel links
+enum {
+    P_DARK = 1,
+    P_WHITE,
+    P_LABEL,
+    P_CELL,
+    P_NAVY,
+    P_BAND,
+    P_TEAL,
+    P_MALE,
+    P_FEMALE,
+    P_ITEM,
+    P_TYPE1,
+    P_TYPE2,
+};
+static const u16 sPanel_Pal[16] =
+{
+    [P_DARK]   = RGB(1, 1, 3),
+    [P_WHITE]  = RGB_WHITE,
+    [P_LABEL]  = RGB(21, 22, 26),
+    [P_CELL]   = RGB(3, 3, 5),
+    [P_NAVY]   = RGB(4, 4, 7),
+    [P_BAND]   = RGB(4, 5, 8),
+    [P_TEAL]   = RGB(6, 18, 19),
+    [P_MALE]   = RGB(13, 22, 31),
+    [P_FEMALE] = RGB(29, 13, 15),
+    [P_ITEM]   = RGB(31, 24, 12),
+};
 
 static const struct WindowTemplate sWindowTemplates[] =
 {
-    // The panel below the currently displayed Pokémon
+    // Het hele paneel links; past precies achter de tegels van de knoppen en de teamlade
     [WIN_DISPLAY_INFO] = {
         .bg = 1,
         .tilemapLeft = 0,
-        .tilemapTop = 11,
-        .width = 9,
-        .height = 7,
-        .paletteNum = 3,
-        .baseBlock = 0xC0,
+        .tilemapTop = 0,
+        .width = 10,
+        .height = 20,
+        .paletteNum = 0,
+        .baseBlock = 56,
     },
     [WIN_MESSAGE] = {
         .bg = 0,
@@ -1043,14 +1059,9 @@ static const struct BgTemplate sBgTemplates[] =
     },
 };
 
-static const struct SpritePalette sWaveformSpritePalette =
+static const struct SpritePalette sMiscSpritePalette =
 {
-    sWaveform_Pal, PALTAG_MISC_2
-};
-
-static const struct SpriteSheet sSpriteSheet_Waveform =
-{
-    sWaveform_Gfx, sizeof(sWaveform_Gfx), GFXTAG_WAVEFORM
+    sMiscSprite_Pal, PALTAG_MISC_2
 };
 
 static const struct OamData sOamData_DisplayMon;
@@ -1065,37 +1076,35 @@ static const u8 gText_PkmnIsSelected[] = _("{DYNAMIC 0} is selected.");
 
 static const struct StorageMessage sMessages[] =
 {
-    [MSG_EXIT_BOX]             = {COMPOUND_STRING("Exit from the BOX?"),         MSG_VAR_NONE},
     [MSG_WHAT_YOU_DO]          = {COMPOUND_STRING("What do you want to do?"),    MSG_VAR_NONE},
-    [MSG_PICK_A_THEME]         = {COMPOUND_STRING("Please pick a theme."),       MSG_VAR_NONE},
-    [MSG_PICK_A_WALLPAPER]     = {COMPOUND_STRING("Pick the wallpaper."),        MSG_VAR_NONE},
+    [MSG_PICK_A_THEME]         = {COMPOUND_STRING("Pick a set."),       MSG_VAR_NONE},
+    [MSG_PICK_A_WALLPAPER]     = {COMPOUND_STRING("Pick a color."),        MSG_VAR_NONE},
     [MSG_IS_SELECTED]          = {gText_PkmnIsSelected,                          MSG_VAR_MON_NAME_1},
-    [MSG_JUMP_TO_WHICH_BOX]    = {COMPOUND_STRING("Jump to which BOX?"),         MSG_VAR_NONE},
-    [MSG_DEPOSIT_IN_WHICH_BOX] = {COMPOUND_STRING("Deposit in which BOX?"),      MSG_VAR_NONE},
+    [MSG_JUMP_TO_WHICH_BOX]    = {COMPOUND_STRING("Jump to which box?"),         MSG_VAR_NONE},
+    [MSG_DEPOSIT_IN_WHICH_BOX] = {COMPOUND_STRING("Store in which box?"),      MSG_VAR_NONE},
     [MSG_WAS_DEPOSITED]        = {COMPOUND_STRING("{DYNAMIC 0} was deposited."), MSG_VAR_MON_NAME_1},
-    [MSG_BOX_IS_FULL]          = {COMPOUND_STRING("The BOX is full."),           MSG_VAR_NONE},
-    [MSG_RELEASE_POKE]         = {COMPOUND_STRING("Release this POKéMON?"),      MSG_VAR_NONE},
+    [MSG_BOX_IS_FULL]          = {COMPOUND_STRING("The box is full."),           MSG_VAR_NONE},
+    [MSG_RELEASE_POKE]         = {COMPOUND_STRING("Release this Pokémon?"),      MSG_VAR_NONE},
     [MSG_WAS_RELEASED]         = {COMPOUND_STRING("{DYNAMIC 0} was released."),  MSG_VAR_RELEASE_MON_1},
     [MSG_BYE_BYE]              = {COMPOUND_STRING("Bye-bye, {DYNAMIC 0}!"),      MSG_VAR_RELEASE_MON_3},
-    [MSG_MARK_POKE]            = {COMPOUND_STRING("Mark your POKéMON."),         MSG_VAR_NONE},
-    [MSG_LAST_POKE]            = {COMPOUND_STRING("That's your last POKéMON!"),  MSG_VAR_NONE},
+    [MSG_MARK_POKE]            = {COMPOUND_STRING("Mark your Pokémon."),         MSG_VAR_NONE},
+    [MSG_LAST_POKE]            = {COMPOUND_STRING("That's your last Pokémon!"),  MSG_VAR_NONE},
     [MSG_PARTY_FULL]           = {gText_YourPartysFull,                          MSG_VAR_NONE},
-    [MSG_HOLDING_POKE]         = {COMPOUND_STRING("You're holding a POKéMON!"),  MSG_VAR_NONE},
+    [MSG_HOLDING_POKE]         = {COMPOUND_STRING("You're holding a Pokémon!"),  MSG_VAR_NONE},
     [MSG_WHICH_ONE_WILL_TAKE]  = {COMPOUND_STRING("Which one will you take?"),   MSG_VAR_NONE},
-    [MSG_CANT_RELEASE_EGG]     = {COMPOUND_STRING("You can't release an EGG."),  MSG_VAR_NONE},
-    [MSG_CONTINUE_BOX]         = {COMPOUND_STRING("Continue BOX operations?"),   MSG_VAR_NONE},
+    [MSG_CANT_RELEASE_EGG]     = {COMPOUND_STRING("You can't release an Egg."),  MSG_VAR_NONE},
     [MSG_CAME_BACK]            = {COMPOUND_STRING("{DYNAMIC 0} came back!"),     MSG_VAR_MON_NAME_1},
     [MSG_WORRIED]              = {COMPOUND_STRING("Was it worried about you?"),  MSG_VAR_NONE},
     [MSG_SURPRISE]             = {COMPOUND_STRING("… … … … !"),                  MSG_VAR_NONE},
-    [MSG_PLEASE_REMOVE_MAIL]   = {COMPOUND_STRING("Please remove the MAIL."),    MSG_VAR_NONE},
+    [MSG_PLEASE_REMOVE_MAIL]   = {COMPOUND_STRING("Please remove the Mail."),    MSG_VAR_NONE},
     [MSG_IS_SELECTED2]         = {gText_PkmnIsSelected,                          MSG_VAR_ITEM_NAME},
-    [MSG_GIVE_TO_MON]          = {COMPOUND_STRING("GIVE to a POKéMON?"),         MSG_VAR_NONE},
-    [MSG_PLACED_IN_BAG]        = {COMPOUND_STRING("Placed item in the BAG."),    MSG_VAR_ITEM_NAME},
-    [MSG_BAG_FULL]             = {COMPOUND_STRING("The BAG is full."),           MSG_VAR_NONE},
-    [MSG_PUT_IN_BAG]           = {COMPOUND_STRING("Put this item in the BAG?"),  MSG_VAR_NONE},
+    [MSG_GIVE_TO_MON]          = {COMPOUND_STRING("Give to a Pokémon?"),         MSG_VAR_NONE},
+    [MSG_PLACED_IN_BAG]        = {COMPOUND_STRING("Placed item in the bag."),    MSG_VAR_ITEM_NAME},
+    [MSG_BAG_FULL]             = {COMPOUND_STRING("The bag is full."),           MSG_VAR_NONE},
+    [MSG_PUT_IN_BAG]           = {COMPOUND_STRING("Put this item in the bag?"),  MSG_VAR_NONE},
     [MSG_ITEM_IS_HELD]         = {COMPOUND_STRING("{DYNAMIC 0} is now held."),   MSG_VAR_ITEM_NAME},
     [MSG_CHANGED_TO_ITEM]      = {COMPOUND_STRING("Changed to {DYNAMIC 0}."),    MSG_VAR_ITEM_NAME},
-    [MSG_CANT_STORE_MAIL]      = {COMPOUND_STRING("MAIL can't be stored!"),      MSG_VAR_NONE},
+    [MSG_CANT_STORE_MAIL]      = {COMPOUND_STRING("Mail can't be stored!"),      MSG_VAR_NONE},
     [MSG_TOOK_ITEM]            = {COMPOUND_STRING("Took the {DYNAMIC 0}."),      MSG_VAR_ITEM_NAME}, // Project Grounded
 };
 
@@ -1125,67 +1134,6 @@ static const struct OamData sOamData_DisplayMon =
     .priority = 0,
     .paletteNum = 0,
     .affineParam = 0
-};
-
-static const struct OamData sOamData_Waveform =
-{
-    .y = 0,
-    .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = ST_OAM_OBJ_NORMAL,
-    .mosaic = FALSE,
-    .bpp = ST_OAM_4BPP,
-    .shape = SPRITE_SHAPE(16x8),
-    .x = 0,
-    .matrixNum = 0,
-    .size = SPRITE_SIZE(16x8),
-    .tileNum = 0,
-    .priority = 0,
-    .paletteNum = 0,
-    .affineParam = 0
-};
-
-static const union AnimCmd sAnim_Waveform_LeftOff[] =
-{
-    ANIMCMD_FRAME(0, 5),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_Waveform_LeftOn[] =
-{
-    ANIMCMD_FRAME(2, 8),
-    ANIMCMD_FRAME(4, 8),
-    ANIMCMD_FRAME(6, 8),
-    ANIMCMD_JUMP(0)
-};
-
-static const union AnimCmd sAnim_Waveform_RightOff[] =
-{
-    ANIMCMD_FRAME(8, 5),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sAnim_Waveform_RightOn[] =
-{
-    ANIMCMD_FRAME(10, 8),
-    ANIMCMD_FRAME(4, 8),
-    ANIMCMD_FRAME(12, 8),
-    ANIMCMD_JUMP(0)
-};
-
-static const union AnimCmd *const sAnims_Waveform[] =
-{
-    sAnim_Waveform_LeftOff,
-    sAnim_Waveform_LeftOn,
-    sAnim_Waveform_RightOff,
-    sAnim_Waveform_RightOn
-};
-
-static const struct SpriteTemplate sSpriteTemplate_Waveform =
-{
-    .tileTag = GFXTAG_WAVEFORM,
-    .paletteTag = PALTAG_MISC_2,
-    .oam = &sOamData_Waveform,
-    .anims = sAnims_Waveform,
 };
 
 static const struct OamData sOamData_MonIcon;
@@ -1233,6 +1181,9 @@ static const union AffineAnimCmd *const sAffineAnims_ReleaseMon[] =
 };
 
 #include "data/wallpapers.h"
+#include "data/fu_box_palettes.h"
+static const u32 sFuBox_Gfx[] = INCGFX_U32("graphics/pokemon_storage/fu/box.png", ".4bpp.smol");
+static const u16 sFuBox_Tilemap[] = INCBIN_U16("graphics/pokemon_storage/fu/box.bin");
 
 static const u16 sUnusedColor = RGB(26, 29, 8);
 
@@ -1515,30 +1466,79 @@ enum {
     STATE_LOAD,
     STATE_FADE_IN,
     STATE_HANDLE_INPUT,
-    STATE_ERROR_MSG,
     STATE_ENTER_PC,
 };
 
 #define tState          data[0]
 #define tSelectedOption data[1]
-#define tInput          data[2]
-#define tNextOption     data[3]
 #define tWindowId       data[15]
+
+#define PC_COLS 3
+#define PC_BUTTON_W 74
+#define PC_BUTTON_X(i) (4 + (i) % PC_COLS * 79)
+#define PC_BUTTON_Y(i) (15 + (i) / PC_COLS * 16)
+
+static void DrawMainMenuButton(u32 win, u32 i, bool32 selected)
+{
+    u32 base = i == OPTION_EXIT ? 7 : 4;
+    u32 x = PC_BUTTON_X(i), y = PC_BUTTON_Y(i);
+
+    FuButton(win, x, y, PC_BUTTON_W, 15, base, base + 1, base + 2, 2);
+    FuPrint(win, FONT_NORMAL, x + (PC_BUTTON_W - GetStringWidth(FONT_NORMAL, sMainMenuTexts[i].text, 0)) / 2, y, 3, 2, sMainMenuTexts[i].text);
+    if (selected)
+    {
+        FuPx(win, 3, x + 2, y, PC_BUTTON_W - 4, 1);
+        FuPx(win, 3, x + 2, y + 14, PC_BUTTON_W - 4, 1);
+        FuPx(win, 3, x, y + 2, 1, 11);
+        FuPx(win, 3, x + PC_BUTTON_W - 1, y + 2, 1, 11);
+        FuPx(win, 3, x + 1, y + 1, 1, 1);
+        FuPx(win, 3, x + PC_BUTTON_W - 2, y + 1, 1, 1);
+        FuPx(win, 3, x + 1, y + 13, 1, 1);
+        FuPx(win, 3, x + PC_BUTTON_W - 2, y + 13, 1, 1);
+    }
+}
+
+static void PrintMainMenuText(u32 win, const u8 *str)
+{
+    FuPx(win, 1, 0, 1, DISPLAY_WIDTH, 14);
+    FuPrint(win, FONT_SMALL, 6, 1, 3, 2, str);
+}
+
+static void CreateMainMenu(u32 selected, s16 *windowIdPtr)
+{
+    static const u8 sNavy[3] = {32, 36, 56};
+    static const u8 sGrey[3] = {72, 80, 112};
+    u32 win = AddWindow(&sWindowTemplate_MainMenu);
+    u16 pal[10] = {0, FuMix(sNavy, 256, FALSE), RGB2(1, 1, 3), RGB_WHITE};
+
+    for (u32 i = 0; i < 2; i++)
+    {
+        const u8 *c = i ? sGrey : sTeal;
+        pal[4 + i * 3] = FuMix(c, 256, FALSE);
+        pal[5 + i * 3] = FuMix(c, 218, FALSE);
+        pal[6 + i * 3] = FuMix(c, 100, TRUE);
+    }
+    LoadPalette(pal, BG_PLTT_ID(15), sizeof(pal));
+    FillWindowPixelBuffer(win, PIXEL_FILL(1));
+    FuPx(win, 2, 0, 0, DISPLAY_WIDTH, 1);
+    for (u32 i = 0; i < OPTIONS_COUNT; i++)
+        DrawMainMenuButton(win, i, i == selected);
+    PrintMainMenuText(win, sMainMenuTexts[selected].desc);
+    PutWindowTilemap(win);
+    CopyWindowToVram(win, COPYWIN_FULL);
+    *windowIdPtr = win;
+}
 
 static void Task_PCMainMenu(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
+    s32 pos = task->tSelectedOption;
 
     switch (task->tState)
     {
     case STATE_LOAD:
-        CreateMainMenu(task->tSelectedOption, &task->tWindowId);
-        LoadMessageBoxAndBorderGfx();
-        DrawDialogueFrame(0, FALSE);
-        FillWindowPixelBuffer(0, PIXEL_FILL(1));
-        AddTextPrinterParameterized2(0, FONT_NORMAL, sMainMenuTexts[task->tSelectedOption].desc, TEXT_SKIP_DRAW, NULL, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
-        CopyWindowToVram(0, COPYWIN_FULL);
-        CopyWindowToVram(task->tWindowId, COPYWIN_FULL);
+        ClearDialogWindowAndFrame(0, TRUE);
+        CreateMainMenu(pos, &task->tWindowId);
         task->tState++;
         break;
     case STATE_FADE_IN:
@@ -1546,90 +1546,58 @@ static void Task_PCMainMenu(u8 taskId)
             task->tState++;
         break;
     case STATE_HANDLE_INPUT:
-        task->tInput = Menu_ProcessInput();
-        switch (task->tInput)
+        if (JOY_NEW(B_BUTTON) || (JOY_NEW(A_BUTTON) && pos == OPTION_EXIT))
         {
-        case MENU_NOTHING_CHOSEN:
-            task->tNextOption = task->tSelectedOption;
-            if (JOY_NEW(DPAD_UP) && --task->tNextOption < 0)
-                task->tNextOption = OPTIONS_COUNT - 1;
-            if (JOY_NEW(DPAD_DOWN) && ++task->tNextOption > OPTIONS_COUNT - 1)
-                task->tNextOption = 0;
-
-            if (task->tSelectedOption != task->tNextOption)
-            {
-                task->tSelectedOption = task->tNextOption;
-                FillWindowPixelBuffer(0, PIXEL_FILL(1));
-                AddTextPrinterParameterized2(0, FONT_NORMAL, sMainMenuTexts[task->tSelectedOption].desc, 0, NULL, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
-            }
-            break;
-        case MENU_B_PRESSED:
-        case OPTION_EXIT:
-            ClearStdWindowAndFrame(task->tWindowId, TRUE);
+            PlaySE(SE_RG_BALL_CLICK);
+            ClearWindowTilemap(task->tWindowId);
+            CopyWindowToVram(task->tWindowId, COPYWIN_MAP);
+            RemoveWindow(task->tWindowId);
+            LoadMessageBoxAndBorderGfx(); // palet 15 terug
             UnlockPlayerFieldControls();
             ScriptContext_Enable();
-            RemoveWindow(task->tWindowId);
             DestroyTask(taskId);
             break;
-        default:
-            if (task->tInput == OPTION_WITHDRAW && CountPartyMons() == PARTY_SIZE)
+        }
+        if (JOY_NEW(A_BUTTON))
+        {
+            if ((pos == OPTION_WITHDRAW && CountPartyMons() == PARTY_SIZE)
+             || (pos == OPTION_DEPOSIT && CountPartyMons() == 1))
             {
-                // Can't withdraw
-                FillWindowPixelBuffer(0, PIXEL_FILL(1));
-                AddTextPrinterParameterized2(0, FONT_NORMAL, gText_PartyFull, 0, NULL, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
-                task->tState = STATE_ERROR_MSG;
-            }
-            else if (task->tInput == OPTION_DEPOSIT && CountPartyMons() == 1)
-            {
-                // Can't deposit
-                FillWindowPixelBuffer(0, PIXEL_FILL(1));
-                AddTextPrinterParameterized2(0, FONT_NORMAL, gText_JustOnePkmn, 0, NULL, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
-                task->tState = STATE_ERROR_MSG;
+                PlaySE(SE_FAILURE);
+                PrintMainMenuText(task->tWindowId, pos == OPTION_DEPOSIT ? gText_JustOnePkmn : gText_PartyFull);
+                CopyWindowToVram(task->tWindowId, COPYWIN_GFX);
             }
             else
             {
-                // Enter PC
+                PlaySE(SE_RG_BALL_CLICK);
                 FadeScreen(FADE_TO_BLACK, 0);
                 task->tState = STATE_ENTER_PC;
             }
             break;
         }
-        break;
-    case STATE_ERROR_MSG:
-        // Printed "can't do PC option message"
-        // Wait for new input after message
-        if (JOY_NEW(A_BUTTON | B_BUTTON))
+
+        if (JOY_NEW(DPAD_LEFT))
+            pos = pos ? pos - 1 : OPTIONS_COUNT - 1;
+        else if (JOY_NEW(DPAD_RIGHT))
+            pos = (pos + 1) % OPTIONS_COUNT;
+        else if (JOY_NEW(DPAD_UP | DPAD_DOWN))
+            pos = pos >= PC_COLS ? pos - PC_COLS : min(pos + PC_COLS, OPTIONS_COUNT - 1);
+
+        if (pos != task->tSelectedOption)
         {
-            FillWindowPixelBuffer(0, PIXEL_FILL(1));
-            AddTextPrinterParameterized2(0, FONT_NORMAL, sMainMenuTexts[task->tSelectedOption].desc, 0, NULL, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
-            task->tState = STATE_HANDLE_INPUT;
-        }
-        else if (JOY_NEW(DPAD_UP))
-        {
-            if (--task->tSelectedOption < 0)
-                task->tSelectedOption = OPTIONS_COUNT - 1;
-            Menu_MoveCursor(-1);
-            task->tSelectedOption = Menu_GetCursorPos();
-            FillWindowPixelBuffer(0, PIXEL_FILL(1));
-            AddTextPrinterParameterized2(0, FONT_NORMAL, sMainMenuTexts[task->tSelectedOption].desc, 0, NULL, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
-            task->tState = STATE_HANDLE_INPUT;
-        }
-        else if (JOY_NEW(DPAD_DOWN))
-        {
-            if (++task->tSelectedOption >= OPTIONS_COUNT - 1)
-                task->tSelectedOption = 0;
-            Menu_MoveCursor(1);
-            task->tSelectedOption = Menu_GetCursorPos();
-            FillWindowPixelBuffer(0, PIXEL_FILL(1));
-            AddTextPrinterParameterized2(0, FONT_NORMAL, sMainMenuTexts[task->tSelectedOption].desc, 0, NULL, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
-            task->tState = STATE_HANDLE_INPUT;
+            PlaySE(SE_RG_BALL_CLICK);
+            DrawMainMenuButton(task->tWindowId, task->tSelectedOption, FALSE);
+            DrawMainMenuButton(task->tWindowId, pos, TRUE);
+            PrintMainMenuText(task->tWindowId, sMainMenuTexts[pos].desc);
+            CopyWindowToVram(task->tWindowId, COPYWIN_GFX);
+            task->tSelectedOption = pos;
         }
         break;
     case STATE_ENTER_PC:
         if (!gPaletteFade.active)
         {
             CleanupOverworldWindowsAndTilemaps();
-            EnterPokeStorage(task->tInput);
+            EnterPokeStorage(pos);
             RemoveWindow(task->tWindowId);
             DestroyTask(taskId);
         }
@@ -1661,22 +1629,7 @@ static void FieldTask_ReturnToPcMenu(void)
 
 #undef tState
 #undef tSelectedOption
-#undef tInput
-#undef tNextOption
 #undef tWindowId
-
-static void CreateMainMenu(u8 whichMenu, s16 *windowIdPtr)
-{
-    s16 windowId;
-    struct WindowTemplate template = sWindowTemplate_MainMenu;
-    template.width = GetMaxWidthInMenuTable((void *)sMainMenuTexts, OPTIONS_COUNT);
-    windowId = AddWindow(&template);
-
-    DrawStdWindowFrame(windowId, FALSE);
-    PrintMenuTable(windowId, OPTIONS_COUNT, (void *)sMainMenuTexts);
-    InitMenuInUpperLeftCornerNormal(windowId, OPTIONS_COUNT, whichMenu);
-    *windowIdPtr = windowId;
-}
 
 static void CB2_ExitPokeStorage(void)
 {
@@ -1981,7 +1934,6 @@ static void CB2_PokeStorage(void)
 {
     RunTasks();
     DoScheduledBgTilemapCopiesToVram();
-    ScrollBackground();
     UpdateCloseBoxButtonFlash();
     AnimateSprites();
     BuildOamBuffer();
@@ -2056,8 +2008,6 @@ static void ResetForPokeStorage(void)
     gKeyRepeatStartDelay = 20;
     ClearScheduledBgCopiesToVram();
     TilemapUtil_Init(TILEMAPID_COUNT);
-    TilemapUtil_SetMap(TILEMAPID_PKMN_DATA, 1, sPkmnData_Tilemap, 8, 4);
-    TilemapUtil_SetPos(TILEMAPID_PKMN_DATA, 1, 0);
     sStorage->closeBoxFlashing = FALSE;
 }
 
@@ -2108,7 +2058,7 @@ static void Task_InitPokeStorage(u8 taskId)
             }
         }
         LoadPokeStorageMenuGfx();
-        LoadWaveformSpritePalette();
+        LoadMiscSpritePalette();
         break;
     case 1:
         if (!InitPokeStorageWindows())
@@ -2121,7 +2071,6 @@ static void Task_InitPokeStorage(u8 taskId)
         PutWindowTilemap(WIN_DISPLAY_INFO);
         ClearWindowTilemap(WIN_MESSAGE);
         CpuFill32(0, (void *)VRAM, 0x200);
-        LoadUserWindowBorderGfx(WIN_MESSAGE, 0xB, BG_PLTT_ID(14));
         break;
     case 3:
         ResetAllBgCoords();
@@ -2712,6 +2661,7 @@ static void Task_OnSelectedMon(u8 taskId)
             ClearBottomWindow();
             StartItemFromMonMode();
             SetPokeStorageTask(Task_TakeItemForMoving);
+            break;
         case MENU_SELECT:
             PlaySE(SE_RG_BALL_CLICK);
             struct BoxPokemon *boxmon = GetCursorBoxMon();
@@ -3301,7 +3251,8 @@ static void StartItemFromMonMode(void)
 
     sStorage->boxOption = OPTION_MOVE_ITEMS;
     sCurrentBoxOption = OPTION_MOVE_ITEMS; // blijft zo na het hernoemen van een box
-    LoadPalette(sScrollingBgMoveItems_Pal, BG_PLTT_ID(3), sizeof(sScrollingBgMoveItems_Pal));
+    DrawPanelTop();
+    PrintDisplayMonInfo();
     SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT2_ALL);
     SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(7, 11));
     SetAllMonIconsItemBlend(TRUE);
@@ -3327,7 +3278,7 @@ static void EndItemFromMonMode(void)
     SetAllMonIconsItemBlend(FALSE);
     SetGpuReg(REG_OFFSET_BLDCNT, 0);
     SetGpuReg(REG_OFFSET_BLDALPHA, 0);
-    LoadPalette(sScrollingBg_Pal, BG_PLTT_ID(3), sizeof(sScrollingBg_Pal));
+    DrawPanelTop();
     if (sCursorArea == CURSOR_AREA_IN_BOX || sCursorArea == CURSOR_AREA_IN_PARTY)
         StartCursorAnim(CURSOR_ANIM_BOUNCE);
     else
@@ -3822,10 +3773,9 @@ static void Task_OnCloseBoxPressed(u8 taskId)
         }
         else
         {
-            PlaySE(SE_RG_BALL_CLICK);
-            PrintMessage(MSG_EXIT_BOX);
-            ShowYesNoWindow(0);
-            sStorage->state = 2;
+            // Fully Ungrounded: geen "weet je het zeker"
+            PlaySE(SE_PC_OFF);
+            sStorage->state = 3;
         }
         break;
     case 1:
@@ -3833,21 +3783,6 @@ static void Task_OnCloseBoxPressed(u8 taskId)
         {
             ClearBottomWindow();
             SetPokeStorageTask(Task_PokeStorageMain);
-        }
-        break;
-    case 2:
-        switch (Menu_ProcessInputNoWrapClearOnChoose())
-        {
-        case MENU_B_PRESSED:
-        case 1:
-            ClearBottomWindow();
-            SetPokeStorageTask(Task_PokeStorageMain);
-            break;
-        case 0:
-            PlaySE(SE_PC_OFF);
-            ClearBottomWindow();
-            sStorage->state++;
-            break;
         }
         break;
     case 3:
@@ -3904,10 +3839,9 @@ static void Task_OnBPressed(u8 taskId)
         }
         else
         {
-            PlaySE(SE_RG_BALL_CLICK);
-            PrintMessage(MSG_CONTINUE_BOX);
-            ShowYesNoWindow(0);
-            sStorage->state = 2;
+            // Fully Ungrounded: geen "weet je het zeker"
+            PlaySE(SE_PC_OFF);
+            sStorage->state = 3;
         }
         break;
     case 1:
@@ -3915,21 +3849,6 @@ static void Task_OnBPressed(u8 taskId)
         {
             ClearBottomWindow();
             SetPokeStorageTask(Task_PokeStorageMain);
-        }
-        break;
-    case 2:
-        switch (Menu_ProcessInputNoWrapClearOnChoose())
-        {
-        case 0:
-            ClearBottomWindow();
-            SetPokeStorageTask(Task_PokeStorageMain);
-            break;
-        case 1:
-        case MENU_B_PRESSED:
-            PlaySE(SE_PC_OFF);
-            ClearBottomWindow();
-            sStorage->state++;
-            break;
         }
         break;
     case 3:
@@ -4039,21 +3958,15 @@ static void FreePokeStorageData(void)
 static void SetScrollingBackground(void)
 {
     SetGpuReg(REG_OFFSET_BG3CNT, BGCNT_PRIORITY(3) | BGCNT_CHARBASE(3) | BGCNT_16COLOR | BGCNT_SCREENBASE(31));
-    DecompressAndLoadBgGfxUsingHeap(3, sScrollingBg_Gfx, 0, 0, 0);
-    DecompressDataWithHeaderVram(sScrollingBg_Tilemap, (void *)BG_SCREEN_ADDR(31));
-}
-
-static void ScrollBackground(void)
-{
-    ChangeBgX(3, 128, BG_COORD_ADD);
-    ChangeBgY(3, 128, BG_COORD_SUB);
+    DecompressAndLoadBgGfxUsingHeap(3, sStripes_Gfx, 0, 0, 0);
+    DecompressDataWithHeaderVram(sStripes_Tilemap, (void *)BG_SCREEN_ADDR(31));
 }
 
 static void LoadPokeStorageMenuGfx(void)
 {
     InitBgsFromTemplates(0, sBgTemplates, ARRAY_COUNT(sBgTemplates));
-    DecompressAndLoadBgGfxUsingHeap(1, gStorageSystemMenu_Gfx, 0, 0, 0);
-    DecompressDataWithHeaderWram(sDisplayMenu_Tilemap, sStorage->displayMenuTilemapBuffer);
+    DecompressAndLoadBgGfxUsingHeap(1, sFuMenu_Gfx, 0, 0, 0);
+    CpuFill16(0x100, sStorage->displayMenuTilemapBuffer, sizeof(sStorage->displayMenuTilemapBuffer)); // lege tegel; tegel 0 van BG1 is van BG0
     SetBgTilemapBuffer(1, sStorage->displayMenuTilemapBuffer);
     ShowBg(1);
     ScheduleBgCopyTilemapToVram(1);
@@ -4072,25 +3985,46 @@ static bool8 InitPokeStorageWindows(void)
     }
 }
 
-static void LoadWaveformSpritePalette(void)
+static void LoadMiscSpritePalette(void)
 {
-    LoadSpritePalette(&sWaveformSpritePalette);
+    LoadSpritePalette(&sMiscSpritePalette);
+}
+
+static void DrawPanelTop(void)
+{
+    static const u8 *const sTitles[OPTION_SELECT_MON + 1] =
+    {
+        [OPTION_MOVE_MONS]  = COMPOUND_STRING("Boxes"),
+        [OPTION_DEPOSIT]    = COMPOUND_STRING("Store"),
+        [OPTION_WITHDRAW]   = COMPOUND_STRING("Withdraw"),
+        [OPTION_MOVE_ITEMS] = COMPOUND_STRING("Items"),
+        [OPTION_SELECT_MON] = COMPOUND_STRING("Choose"),
+    };
+
+    FuPx(WIN_DISPLAY_INFO, P_DARK, 0, 0, 80, 16);
+    for (u32 y = 0; y < 15; y++)
+        FuPx(WIN_DISPLAY_INFO, P_TEAL, 0, y, 74 - y, 1);
+    FuPx(WIN_DISPLAY_INFO, P_TEAL, 0, 15, 80, 1);
+    FuPrint(WIN_DISPLAY_INFO, FONT_NORMAL, 8, 0, P_WHITE, P_DARK, sTitles[sStorage->boxOption]);
+    FuPx(WIN_DISPLAY_INFO, P_CELL, 0, 16, 80, 64);
+    FuPx(WIN_DISPLAY_INFO, P_TEAL, 0, 80, 80, 1);
 }
 
 static void InitPalettesAndSprites(void)
 {
-    LoadPalette(sInterface_Pal, BG_PLTT_ID(0), sizeof(sInterface_Pal));
-    LoadPalette(sPkmnDataGray_Pal, BG_PLTT_ID(2), sizeof(sPkmnDataGray_Pal));
-    LoadPalette(sTextWindows_Pal, BG_PLTT_ID(15), sizeof(sTextWindows_Pal));
-    if (sStorage->boxOption != OPTION_MOVE_ITEMS)
-        LoadPalette(sScrollingBg_Pal, BG_PLTT_ID(3), sizeof(sScrollingBg_Pal));
-    else
-        LoadPalette(sScrollingBgMoveItems_Pal, BG_PLTT_ID(3), sizeof(sScrollingBgMoveItems_Pal));
+    static const u16 sStripes_Pal[] = {RGB(4, 4, 7), RGB(4, 4, 7), RGB(4, 5, 8)};
 
+    LoadPalette(sPanel_Pal, BG_PLTT_ID(0), sizeof(sPanel_Pal));
+    LoadPalette(sFuMenu_Pal, BG_PLTT_ID(1), PLTT_SIZE_4BPP);
+    LoadPalette(sFuMenuDim_Pal, BG_PLTT_ID(2), PLTT_SIZE_4BPP);
+    LoadPalette(sStripes_Pal, BG_PLTT_ID(3), sizeof(sStripes_Pal));
+    FuLoadMenuFrame(0, 0xB, 14, 15, FuMix(sTeal, 256, FALSE));
+    FuLoadMenuFrame(0, 2, 14, 15, FuMix(sTeal, 256, FALSE));
+    LoadPalette(&sPanel_Pal[P_TEAL], BG_PLTT_ID(15) + 9, sizeof(u16)); // rand van de itemuitleg
+    DrawPanelTop();
     SetGpuReg(REG_OFFSET_BG1CNT, BGCNT_PRIORITY(1) | BGCNT_CHARBASE(1) | BGCNT_16COLOR | BGCNT_SCREENBASE(30));
     CreateDisplayMonSprite();
     CreateMarkingComboSprite();
-    CreateWaveformSprites();
     RefreshDisplayMonData();
 }
 
@@ -4104,24 +4038,10 @@ static void CreateMarkingComboSprite(void)
     sStorage->markingComboTilesPtr = (void *) OBJ_VRAM0 + 32 * GetSpriteTileStartByTag(GFXTAG_MARKING_COMBO);
 }
 
-static void CreateWaveformSprites(void)
-{
-    u16 i;
-    struct SpriteSheet sheet = sSpriteSheet_Waveform;
-
-    LoadSpriteSheet(&sheet);
-    for (i = 0; i < ARRAY_COUNT(sStorage->waveformSprites); i++)
-    {
-        u8 spriteId = CreateSprite(&sSpriteTemplate_Waveform, i * 63 + 8, 9, 2);
-        sStorage->waveformSprites[i] = &gSprites[spriteId];
-    }
-}
-
 static void RefreshDisplayMonData(void)
 {
     LoadDisplayMonGfx(sStorage->displayMonSpecies, sStorage->displayMonPersonality, sStorage->displayMonIsEgg);
     PrintDisplayMonInfo();
-    UpdateWaveformAnimation();
     ScheduleBgCopyTilemapToVram(0);
 }
 
@@ -4215,51 +4135,52 @@ static void LoadDisplayMonGfx(enum Species species, u32 pid, bool32 isEgg)
     }
 }
 
+static void PrintPanelLine(u32 y, u32 font, u32 color, const u8 *str)
+{
+    FuPrint(WIN_DISPLAY_INFO, GetFontIdToFit(str, font, 0, 72), 5, y, color, P_DARK, str);
+}
+
+// Naam, level, geslacht, types, ability, nature en item onder het plaatje.
 static void PrintDisplayMonInfo(void)
 {
-    FillWindowPixelBuffer(WIN_DISPLAY_INFO, PIXEL_FILL(1));
-    if (sStorage->boxOption != OPTION_MOVE_ITEMS && sStorage->displayMonNatureText[0] != EOS)
+    u32 win = WIN_DISPLAY_INFO;
+
+    FuStripes(win, P_NAVY, P_BAND, 0, 81, 10, 79);
+    if (sStorage->displayMonSpecies != SPECIES_NONE)
     {
-        // Project Grounded: naam, (soort +) geslacht/level, nature, ability, item.
-        // Transparante tekstachtergrond: anders wist elke regel de onderkant van de regel erboven.
-        static const u8 sDisplayInfoColors[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY};
-        u32 width = WindowWidthPx(WIN_DISPLAY_INFO) - 6;
-        AddTextPrinterParameterized3(WIN_DISPLAY_INFO, GetFontIdToFit(sStorage->displayMonNameText, FONT_NORMAL, 0, width), 6, 0, sDisplayInfoColors, TEXT_SKIP_DRAW, sStorage->displayMonNameText);
-        if (sStorage->displayMonNicknamed)
+        PrintPanelLine(82, FONT_NORMAL, P_WHITE, sStorage->displayMonNameText);
+        if (!sStorage->displayMonIsEgg)
         {
-            u8 line[72];
-            StringCopy(line, sStorage->displayMonSpeciesName);
-            StringAppend(line, sStorage->displayMonGenderLvlText);
-            AddTextPrinterParameterized3(WIN_DISPLAY_INFO, GetFontIdToFit(line, FONT_SHORT, 0, width), 6, 13, sDisplayInfoColors, TEXT_SKIP_DRAW, line);
+            enum Type type1 = GetSpeciesType(sStorage->displayMonSpecies, 0);
+            enum Type type2 = GetSpeciesType(sStorage->displayMonSpecies, 1);
+            u32 x;
+
+            ConvertIntToDecimalStringN(StringCopy(gStringVar4, gText_Lv), sStorage->displayMonLevel, STR_CONV_MODE_LEFT_ALIGN, 3);
+            FuPrint(win, FONT_SMALL, 5, 97, P_WHITE, P_DARK, gStringVar4);
+            x = 5 + GetStringWidth(FONT_SMALL, gStringVar4, 0);
+            if (sStorage->displayMonGender == MON_MALE)
+                FuPrint(win, FONT_SMALL, x, 97, P_MALE, P_DARK, gText_MaleSymbol);
+            else if (sStorage->displayMonGender == MON_FEMALE)
+                FuPrint(win, FONT_SMALL, x, 97, P_FEMALE, P_DARK, gText_FemaleSymbol);
+
+            FuTypeSymbol(win, type1, type1 == type2 ? 63 : 49, 98, 0, P_TYPE1, P_WHITE, P_DARK);
+            if (type1 != type2)
+                FuTypeSymbol(win, type2, 63, 98, 0, P_TYPE2, P_WHITE, P_DARK);
+
+            PrintPanelLine(111, FONT_SMALL, P_WHITE, sStorage->displayMonAbilityText);
+            PrintPanelLine(122, FONT_SMALL, P_LABEL, sStorage->displayMonNatureText);
+            if (sStorage->displayMonItemId != ITEM_NONE)
+                PrintPanelLine(133, FONT_SMALL, P_ITEM, GetItemName(sStorage->displayMonItemId));
+            else if (sStorage->boxOption == OPTION_MOVE_ITEMS)
+                PrintPanelLine(133, FONT_SMALL, P_LABEL, COMPOUND_STRING("No item"));
         }
-        else
-        {
-            AddTextPrinterParameterized3(WIN_DISPLAY_INFO, FONT_SHORT, 6, 13, sDisplayInfoColors, TEXT_SKIP_DRAW, sStorage->displayMonGenderLvlText);
-        }
-        AddTextPrinterParameterized3(WIN_DISPLAY_INFO, GetFontIdToFit(sStorage->displayMonNatureText, FONT_SMALL, 0, width), 6, 24, sDisplayInfoColors, TEXT_SKIP_DRAW, sStorage->displayMonNatureText);
-        AddTextPrinterParameterized3(WIN_DISPLAY_INFO, GetFontIdToFit(sStorage->displayMonAbilityText, FONT_SMALL, 0, width), 6, 34, sDisplayInfoColors, TEXT_SKIP_DRAW, sStorage->displayMonAbilityText);
-        AddTextPrinterParameterized3(WIN_DISPLAY_INFO, GetFontIdToFit(sStorage->displayMonItemName, FONT_SMALL, 0, width), 6, 44, sDisplayInfoColors, TEXT_SKIP_DRAW, sStorage->displayMonItemName);
-    }
-    else if (sStorage->boxOption != OPTION_MOVE_ITEMS)
-    {
-        AddTextPrinterParameterized(WIN_DISPLAY_INFO, GetFontIdToFit(sStorage->displayMonNameText, FONT_NORMAL, 0, WindowWidthPx(WIN_DISPLAY_INFO) - 6), sStorage->displayMonNameText, 6, 0, TEXT_SKIP_DRAW, NULL);
-        AddTextPrinterParameterized(WIN_DISPLAY_INFO, GetFontIdToFit(sStorage->displayMonNameText, FONT_SHORT, 0, WindowWidthPx(WIN_DISPLAY_INFO) - 12), sStorage->displayMonSpeciesName, 6, 15, TEXT_SKIP_DRAW, NULL);
-        AddTextPrinterParameterized(WIN_DISPLAY_INFO, FONT_SHORT, sStorage->displayMonGenderLvlText, 10, 29, TEXT_SKIP_DRAW, NULL);
-        AddTextPrinterParameterized(WIN_DISPLAY_INFO, GetFontIdToFit(sStorage->displayMonItemName, FONT_SMALL, 0, WindowWidthPx(WIN_DISPLAY_INFO) - 6), sStorage->displayMonItemName, 6, 43, TEXT_SKIP_DRAW, NULL);
-    }
-    else
-    {
-        AddTextPrinterParameterized(WIN_DISPLAY_INFO, GetFontIdToFit(sStorage->displayMonItemName, FONT_SMALL, 0, WindowWidthPx(WIN_DISPLAY_INFO) - 6), sStorage->displayMonItemName, 6, 0, TEXT_SKIP_DRAW, NULL);
-        AddTextPrinterParameterized(WIN_DISPLAY_INFO, GetFontIdToFit(sStorage->displayMonNameText, FONT_NORMAL, 0, WindowWidthPx(WIN_DISPLAY_INFO) - 6), sStorage->displayMonNameText, 6, 13, TEXT_SKIP_DRAW, NULL);
-        AddTextPrinterParameterized(WIN_DISPLAY_INFO, GetFontIdToFit(sStorage->displayMonSpeciesName, FONT_SHORT, 0, WindowWidthPx(WIN_DISPLAY_INFO) - 12), sStorage->displayMonSpeciesName, 6, 28, TEXT_SKIP_DRAW, NULL);
-        AddTextPrinterParameterized(WIN_DISPLAY_INFO, FONT_SHORT, sStorage->displayMonGenderLvlText, 10, 42, TEXT_SKIP_DRAW, NULL);
     }
 
     CopyWindowToVram(WIN_DISPLAY_INFO, COPYWIN_GFX);
     if (sStorage->displayMonSpecies != SPECIES_NONE)
     {
         UpdateMonMarkingTiles(sStorage->displayMonMarkings, sStorage->markingComboTilesPtr);
-        sStorage->markingComboSprite->invisible = FALSE;
+        sStorage->markingComboSprite->invisible = (sStorage->displayMonMarkings == 0);
     }
     else
     {
@@ -4267,34 +4188,9 @@ static void PrintDisplayMonInfo(void)
     }
 }
 
-// Turn the wave animation on the sides of "Pkmn Data" on/off
-static void UpdateWaveformAnimation(void)
-{
-    u16 i;
-
-    if (sStorage->displayMonSpecies != SPECIES_NONE)
-    {
-        // Start waveform animation and color "Pkmn Data"
-        TilemapUtil_SetRect(TILEMAPID_PKMN_DATA, 0, 0, 8, 2);
-        for (i = 0; i < ARRAY_COUNT(sStorage->waveformSprites); i++)
-            StartSpriteAnimIfDifferent(sStorage->waveformSprites[i], i * 2 + 1);
-    }
-    else
-    {
-        // Stop waveform animation and gray out "Pkmn Data"
-        TilemapUtil_SetRect(TILEMAPID_PKMN_DATA, 0, 2, 8, 2);
-        for (i = 0; i < ARRAY_COUNT(sStorage->waveformSprites); i++)
-            StartSpriteAnim(sStorage->waveformSprites[i], i * 2);
-    }
-
-    TilemapUtil_Update(TILEMAPID_PKMN_DATA);
-    ScheduleBgCopyTilemapToVram(1);
-}
-
 static void InitSupplementalTilemaps(void)
 {
-    DecompressDataWithHeaderWram(gStorageSystemPartyMenu_Tilemap, sStorage->partyMenuTilemapBuffer);
-    LoadPalette(gStorageSystemPartyMenu_Pal, BG_PLTT_ID(1), PLTT_SIZE_4BPP);
+    CpuCopy16(sPartyMenu_Tilemap, sStorage->partyMenuTilemapBuffer, sizeof(sPartyMenu_Tilemap));
     TilemapUtil_SetMap(TILEMAPID_PARTY_MENU, 1, sStorage->partyMenuTilemapBuffer, 12, 22);
     TilemapUtil_SetMap(TILEMAPID_CLOSE_BUTTON, 1, sCloseBoxButton_Tilemap, 9, 4);
     TilemapUtil_SetPos(TILEMAPID_PARTY_MENU, 10, 0);
@@ -4515,7 +4411,6 @@ static void UpdateBoxToSendMons(void)
 static void InitPokeStorageBg0(void)
 {
     SetGpuReg(REG_OFFSET_BG0CNT, BGCNT_PRIORITY(0) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(29));
-    LoadUserWindowBorderGfx(WIN_MESSAGE, 2, BG_PLTT_ID(13));
     FillBgTilemapBufferRect(0, 0, 0, 0, 32, 20, 17);
     CopyBgTilemapBufferToVram(0);
 }
@@ -5676,16 +5571,17 @@ static void LoadWallpaperGfx(u8 boxId, s8 direction)
     wallpaperId = GetBoxWallpaper(sStorage->wallpaperLoadBoxId);
     if (wallpaperId != WALLPAPER_FRIENDS)
     {
-        wallpaper = &sWallpapers[wallpaperId];
-        DecompressDataWithHeaderWram(wallpaper->tilemap, sStorage->wallpaperTilemap);
+        const u16 *pal = sFuBoxPalettes[wallpaperId][0];
+
+        CpuCopy16(sFuBox_Tilemap, sStorage->wallpaperTilemap, sizeof(sFuBox_Tilemap));
         DrawWallpaper(sStorage->wallpaperTilemap, sStorage->wallpaperLoadDir, sStorage->wallpaperOffset);
 
         if (sStorage->wallpaperLoadDir != 0)
-            LoadPalette(wallpaper->palettes, BG_PLTT_ID(4) + BG_PLTT_ID(sStorage->wallpaperOffset * 2), 2 * PLTT_SIZE_4BPP);
+            LoadPalette(pal, BG_PLTT_ID(4) + BG_PLTT_ID(sStorage->wallpaperOffset * 2), 2 * PLTT_SIZE_4BPP);
         else
-            CpuCopy16(wallpaper->palettes, &gPlttBufferUnfaded[BG_PLTT_ID(4) + BG_PLTT_ID(sStorage->wallpaperOffset * 2)], 2 * PLTT_SIZE_4BPP);
+            CpuCopy16(pal, &gPlttBufferUnfaded[BG_PLTT_ID(4) + BG_PLTT_ID(sStorage->wallpaperOffset * 2)], 2 * PLTT_SIZE_4BPP);
 
-        sStorage->wallpaperTiles = malloc_and_decompress(wallpaper->tiles, &tilesSize);
+        sStorage->wallpaperTiles = malloc_and_decompress(sFuBox_Gfx, &tilesSize);
         LoadBgTiles(2, sStorage->wallpaperTiles, tilesSize, sStorage->wallpaperOffset << 8);
     }
     else
@@ -5808,7 +5704,7 @@ static void InitBoxTitle(u8 boxId)
     // Title is split across two sprites
     for (i = 0; i < 2; i++)
     {
-        u8 spriteId = CreateSprite(&sSpriteTemplate_BoxTitle, x + i * 32, 28, 24);
+        u8 spriteId = CreateSprite(&sSpriteTemplate_BoxTitle, x + i * 32, 24, 24);
         sStorage->curBoxTitleSprites[i] = &gSprites[spriteId];
         StartSpriteAnim(sStorage->curBoxTitleSprites[i], i);
     }
@@ -5856,7 +5752,7 @@ static void CreateIncomingBoxTitle(u8 boxId, s8 direction)
     // Title is split across two sprites
     for (i = 0; i < 2; i++)
     {
-        u8 spriteId = CreateSprite(&template, i * 32 + adjustedX, 28, 24);
+        u8 spriteId = CreateSprite(&template, i * 32 + adjustedX, 24, 24);
 
         sStorage->nextBoxTitleSprites[i] = &gSprites[spriteId];
         sStorage->nextBoxTitleSprites[i]->sSpeed = (-direction) * 6;
@@ -5944,7 +5840,7 @@ static void CreateBoxScrollArrows(void)
     LoadSpriteSheet(&sSpriteSheet_Arrow);
     for (i = 0; i < 2; i++)
     {
-        u8 spriteId = CreateSpriteUnchecked(&sSpriteTemplate_Arrow, 92 + i * 136, 28, 22);
+        u8 spriteId = CreateSpriteUnchecked(&sSpriteTemplate_Arrow, 92 + i * 136, 24, 22);
         if (spriteId != MAX_SPRITES)
         {
             struct Sprite *sprite = &gSprites[spriteId];
@@ -6147,7 +6043,7 @@ static void GetCursorCoordsByPos(u8 cursorArea, u8 cursorPosition, u16 *x, u16 *
         break;
     case CURSOR_AREA_BOX_TITLE:
         *x = 162;
-        *y = 12;
+        *y = 8;
         break;
     case CURSOR_AREA_BUTTONS:
         *y = sIsMonBeingMoved ? 8 : 14;
@@ -7208,7 +7104,6 @@ void SetMonFormPSS_ItemHold(struct BoxPokemon *boxMon)
 
 static void SetDisplayMonData(void *pokemon, u8 mode)
 {
-    u8 *txtPtr;
     u16 gender;
     bool8 sanityIsBadEgg;
     u32 nature = 0;
@@ -7279,83 +7174,30 @@ static void SetDisplayMonData(void *pokemon, u8 mode)
     {
         StringFill(sStorage->displayMonName, CHAR_SPACE, 5);
         StringFill(sStorage->displayMonNameText, CHAR_SPACE, 8);
-        StringFill(sStorage->displayMonSpeciesName, CHAR_SPACE, 8);
-        StringFill(sStorage->displayMonGenderLvlText, CHAR_SPACE, 8);
         StringFill(sStorage->displayMonItemName, CHAR_SPACE, 8);
         sStorage->displayMonNatureText[0] = EOS;
         sStorage->displayMonAbilityText[0] = EOS;
-        sStorage->displayMonNicknamed = FALSE;
     }
     else if (sStorage->displayMonIsEgg)
     {
         if (sanityIsBadEgg)
             StringCopyPadded(sStorage->displayMonNameText, sStorage->displayMonName, CHAR_SPACE, 5);
         else
-            StringCopyPadded(sStorage->displayMonNameText, gText_EggNickname, CHAR_SPACE, 8);
+            StringCopy(sStorage->displayMonNameText, COMPOUND_STRING("Egg"));
 
-        StringFill(sStorage->displayMonSpeciesName, CHAR_SPACE, 8);
-        StringFill(sStorage->displayMonGenderLvlText, CHAR_SPACE, 8);
         StringFill(sStorage->displayMonItemName, CHAR_SPACE, 8);
         sStorage->displayMonNatureText[0] = EOS;
         sStorage->displayMonAbilityText[0] = EOS;
-        sStorage->displayMonNicknamed = FALSE;
     }
     else
     {
-        // Project Grounded: zonder bijnaam is de soortregel dubbel; dan komt daar het level
-        sStorage->displayMonNicknamed = (StringCompare(sStorage->displayMonName, GetSpeciesName(sStorage->displayMonSpecies)) != 0);
         StringCopy(sStorage->displayMonNatureText, gNaturesInfo[nature].name);
         StringCopy(sStorage->displayMonAbilityText, gAbilitiesInfo[ability].name);
 
         if (sStorage->displayMonSpecies == SPECIES_NIDORAN_F || sStorage->displayMonSpecies == SPECIES_NIDORAN_M)
             gender = MON_GENDERLESS;
-
-        StringCopyPadded(sStorage->displayMonNameText, sStorage->displayMonName, CHAR_SPACE, 5);
-
-        txtPtr = sStorage->displayMonSpeciesName;
-        *(txtPtr++) = CHAR_SLASH;
-        StringCopyPadded(txtPtr, GetSpeciesName(sStorage->displayMonSpecies), CHAR_SPACE, 5);
-
-        txtPtr = sStorage->displayMonGenderLvlText;
-        *(txtPtr++) = EXT_CTRL_CODE_BEGIN;
-        *(txtPtr++) = EXT_CTRL_CODE_BACKGROUND;
-        *(txtPtr++) = TEXT_COLOR_WHITE;
-        *(txtPtr++) = EXT_CTRL_CODE_BEGIN;
-        *(txtPtr++) = EXT_CTRL_CODE_TEXT_COLORS;
-        switch (gender)
-        {
-        case MON_MALE:
-            *(txtPtr++) = TEXT_COLOR_RED;
-            *(txtPtr++) = TEXT_COLOR_LIGHT_RED;
-            *(txtPtr++) = TEXT_COLOR_WHITE;
-            *(txtPtr++) = CHAR_MALE;
-            break;
-        case MON_FEMALE:
-            *(txtPtr++) = TEXT_COLOR_GREEN;
-            *(txtPtr++) = TEXT_COLOR_LIGHT_GREEN;
-            *(txtPtr++) = TEXT_COLOR_WHITE;
-            *(txtPtr++) = CHAR_FEMALE;
-            break;
-        default:
-            *(txtPtr++) = TEXT_COLOR_DARK_GRAY;
-            *(txtPtr++) = TEXT_COLOR_LIGHT_GRAY;
-            *(txtPtr++) = TEXT_COLOR_WHITE;
-            *(txtPtr++) = CHAR_SPACER; // Genderless
-            break;
-        }
-
-        *(txtPtr++) = EXT_CTRL_CODE_BEGIN;
-        *(txtPtr++) = EXT_CTRL_CODE_TEXT_COLORS;
-        *(txtPtr++) = TEXT_COLOR_DARK_GRAY;
-        *(txtPtr++) = TEXT_COLOR_LIGHT_GRAY;
-        *(txtPtr++) = TEXT_COLOR_WHITE;
-        *(txtPtr++) = CHAR_SPACE;
-        *(txtPtr++) = CHAR_EXTRA_SYMBOL;
-        *(txtPtr++) = CHAR_LV_2;
-
-        txtPtr = ConvertIntToDecimalStringN(txtPtr, sStorage->displayMonLevel, STR_CONV_MODE_LEFT_ALIGN, 3);
-        txtPtr[0] = CHAR_SPACE;
-        txtPtr[1] = EOS;
+        sStorage->displayMonGender = gender;
+        StringCopy(sStorage->displayMonNameText, sStorage->displayMonName);
 
         if (sStorage->displayMonItemId != ITEM_NONE)
             StringCopyPadded(sStorage->displayMonItemName, GetItemName(sStorage->displayMonItemId), CHAR_SPACE, 8);
@@ -7503,7 +7345,7 @@ static u8 InBoxInput_Normal(void)
         if (JOY_NEW(B_BUTTON))
             return INPUT_PRESSED_B;
 
-        if (gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_LR)
+        if (gSaveBlock2Ptr->optionsButtonMode != OPTIONS_BUTTON_MODE_L_EQUALS_A)
         {
             if (JOY_HELD(L_BUTTON))
                 return INPUT_SCROLL_LEFT;
@@ -7672,7 +7514,7 @@ static u8 InBoxInput_MovingMultiple(void)
     }
     else
     {
-        if (gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_LR)
+        if (gSaveBlock2Ptr->optionsButtonMode != OPTIONS_BUTTON_MODE_L_EQUALS_A)
         {
             if (JOY_HELD(L_BUTTON))
                 return INPUT_SCROLL_LEFT;
@@ -7842,7 +7684,7 @@ static u8 HandleInput_OnBox(void)
         if (JOY_HELD(DPAD_RIGHT))
             return INPUT_SCROLL_RIGHT;
 
-        if (gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_LR)
+        if (gSaveBlock2Ptr->optionsButtonMode != OPTIONS_BUTTON_MODE_L_EQUALS_A)
         {
             if (JOY_HELD(L_BUTTON))
                 return INPUT_SCROLL_LEFT;
@@ -8312,51 +8154,51 @@ static void InitMenu(void)
     sStorage->menuWindow.baseBlock = 92;
 }
 
-static const u8 gPCText_Give[] = _("GIVE");
+static const u8 gPCText_Give[] = _("Give");
 
 static const u8 *const sMenuTexts[] =
 {
-    [MENU_CANCEL]     = COMPOUND_STRING("CANCEL"),
-    [MENU_STORE]      = COMPOUND_STRING("STORE"),
-    [MENU_WITHDRAW]   = COMPOUND_STRING("WITHDRAW"),
-    [MENU_MOVE]       = COMPOUND_STRING("MOVE"),
-    [MENU_SHIFT]      = COMPOUND_STRING("SHIFT"),
-    [MENU_PLACE]      = COMPOUND_STRING("PLACE"),
-    [MENU_SUMMARY]    = COMPOUND_STRING("SUMMARY"),
-    [MENU_RELEASE]    = COMPOUND_STRING("RELEASE"),
-    [MENU_MARK]       = COMPOUND_STRING("MARK"),
-    [MENU_JUMP]       = COMPOUND_STRING("JUMP"),
-    [MENU_WALLPAPER]  = COMPOUND_STRING("WALLPAPER"),
-    [MENU_NAME]       = COMPOUND_STRING("NAME"),
-    [MENU_TAKE]       = COMPOUND_STRING("TAKE"),
+    [MENU_CANCEL]     = COMPOUND_STRING("Cancel"),
+    [MENU_STORE]      = COMPOUND_STRING("Store"),
+    [MENU_WITHDRAW]   = COMPOUND_STRING("Withdraw"),
+    [MENU_MOVE]       = COMPOUND_STRING("Move"),
+    [MENU_SHIFT]      = COMPOUND_STRING("Shift"),
+    [MENU_PLACE]      = COMPOUND_STRING("Place"),
+    [MENU_SUMMARY]    = COMPOUND_STRING("Summary"),
+    [MENU_RELEASE]    = COMPOUND_STRING("Release"),
+    [MENU_MARK]       = COMPOUND_STRING("Mark"),
+    [MENU_JUMP]       = COMPOUND_STRING("Jump"),
+    [MENU_WALLPAPER]  = COMPOUND_STRING("Color"),
+    [MENU_NAME]       = COMPOUND_STRING("Name"),
+    [MENU_TAKE]       = COMPOUND_STRING("Take"),
     [MENU_GIVE]       = gPCText_Give,
     [MENU_GIVE_2]     = gPCText_Give,
-    [MENU_SWITCH]     = COMPOUND_STRING("SWITCH"),
-    [MENU_BAG]        = COMPOUND_STRING("BAG"),
-    [MENU_INFO]       = COMPOUND_STRING("INFO"),
-    [MENU_SCENERY_1]  = COMPOUND_STRING("SCENERY 1"),
-    [MENU_SCENERY_2]  = COMPOUND_STRING("SCENERY 2"),
-    [MENU_SCENERY_3]  = COMPOUND_STRING("SCENERY 3"),
-    [MENU_ETCETERA]   = COMPOUND_STRING("ETCETERA"),
-    [MENU_FRIENDS]    = COMPOUND_STRING("FRIENDS"),
-    [MENU_FOREST]     = COMPOUND_STRING("FOREST"),
-    [MENU_CITY]       = COMPOUND_STRING("CITY"),
-    [MENU_DESERT]     = COMPOUND_STRING("DESERT"),
-    [MENU_SAVANNA]    = COMPOUND_STRING("SAVANNA"),
-    [MENU_CRAG]       = COMPOUND_STRING("CRAG"),
-    [MENU_VOLCANO]    = COMPOUND_STRING("VOLCANO"),
-    [MENU_SNOW]       = COMPOUND_STRING("SNOW"),
-    [MENU_CAVE]       = COMPOUND_STRING("CAVE"),
-    [MENU_BEACH]      = COMPOUND_STRING("BEACH"),
-    [MENU_SEAFLOOR]   = COMPOUND_STRING("SEAFLOOR"),
-    [MENU_RIVER]      = COMPOUND_STRING("RIVER"),
-    [MENU_SKY]        = COMPOUND_STRING("SKY"),
-    [MENU_POLKADOT]   = COMPOUND_STRING("POLKA-DOT"),
-    [MENU_POKECENTER] = COMPOUND_STRING("POKéCENTER"),
-    [MENU_MACHINE]    = COMPOUND_STRING("MACHINE"),
-    [MENU_SIMPLE]     = COMPOUND_STRING("SIMPLE"),
-    [MENU_ITEM]       = COMPOUND_STRING("ITEM"),
-    [MENU_SELECT]     = COMPOUND_STRING("SELECT"),
+    [MENU_SWITCH]     = COMPOUND_STRING("Switch"),
+    [MENU_BAG]        = COMPOUND_STRING("Bag"),
+    [MENU_INFO]       = COMPOUND_STRING("Info"),
+    [MENU_SCENERY_1]  = COMPOUND_STRING("Scenery 1"),
+    [MENU_SCENERY_2]  = COMPOUND_STRING("Scenery 2"),
+    [MENU_SCENERY_3]  = COMPOUND_STRING("Scenery 3"),
+    [MENU_ETCETERA]   = COMPOUND_STRING("Etcetera"),
+    [MENU_FRIENDS]    = COMPOUND_STRING("Friends"),
+    [MENU_FOREST]     = COMPOUND_STRING("Forest"),
+    [MENU_CITY]       = COMPOUND_STRING("City"),
+    [MENU_DESERT]     = COMPOUND_STRING("Desert"),
+    [MENU_SAVANNA]    = COMPOUND_STRING("Savanna"),
+    [MENU_CRAG]       = COMPOUND_STRING("Crag"),
+    [MENU_VOLCANO]    = COMPOUND_STRING("Volcano"),
+    [MENU_SNOW]       = COMPOUND_STRING("Snow"),
+    [MENU_CAVE]       = COMPOUND_STRING("Cave"),
+    [MENU_BEACH]      = COMPOUND_STRING("Beach"),
+    [MENU_SEAFLOOR]   = COMPOUND_STRING("Seafloor"),
+    [MENU_RIVER]      = COMPOUND_STRING("River"),
+    [MENU_SKY]        = COMPOUND_STRING("Sky"),
+    [MENU_POLKADOT]   = COMPOUND_STRING("Pink"),
+    [MENU_POKECENTER] = COMPOUND_STRING("Pokécenter"),
+    [MENU_MACHINE]    = COMPOUND_STRING("Machine"),
+    [MENU_SIMPLE]     = COMPOUND_STRING("Simple"),
+    [MENU_ITEM]       = COMPOUND_STRING("Item"),
+    [MENU_SELECT]     = COMPOUND_STRING("Select"),
 };
 
 static void SetMenuText(u8 textId)
@@ -9021,7 +8863,7 @@ static bool8 MultiMove_CanPlaceSelection(void)
 //------------------------------------------------------------------------------
 
 
-static const u32 sItemInfoFrame_Gfx[] = INCGFX_U32("graphics/pokemon_storage/item_info_frame.png", ".4bpp");
+static const u32 sItemInfoFrame_Gfx[] = INCGFX_U32("graphics/pokemon_storage/fu/item_info_frame.png", ".4bpp");
 
 static const struct OamData sOamData_ItemIcon =
 {

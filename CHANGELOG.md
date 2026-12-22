@@ -7313,3 +7313,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - In de ROM en de battle sim: Lunatone → Lunacrim op lv 40 met Solrock (of Solclipse) in het team; Levitate / Berserk; catch rate 30 en EXP 250, gelijk aan Solclipse. Test: `test/battle/grounded/fu_lunacrim_evolutie.c`.
 - Jordi: "Alles overnemen". Blood Moon, 95/55/120/145/105/30 (550, HP/Atk/Def/SpA/SpD/Spe), genderloos, Mineral, 2,0 m / 320,0 kg, Pokédex, learnset (Crimson Moon bij de evolutie, Lava Plume, Heat Wave lv 52, Gamma Burst lv 60, verder alles van Lunatone) en TM's. Geen `// VOORLOPIG` meer.
 - Conflictmarkeringen uit `fu_data.json` gehaald (stonden op `main`); waarden van Sunova en Dundragoon gelijk aan de ROM gehouden.
+
+### [v.0.0.1605] - Moves die vaker raken spelen per treffer weer de juiste animatie
+- Bij moves die vaker raken bleef de animatiebeurt op 0 staan, dus elke treffer speelde dezelfde variant. Bij Combination waren dat drie linkse jabs; nu linkse jab, rechtse jab en de zware cross met uitval en flits.
+- Centraal hersteld in `CancelerMoveAnimation` (`src/battle_move_resolution.c`): de teller loopt na elke animatie op, zoals bij `attackanimation`. In het spel gemeten vóór en na: ook Double Slap, Comet Punch, Fury Attack, Triple Kick, Beat Up, Arm Thrust, Tail Slap, Triple Axel, Dual Wingbeat, Surging Strikes en Counterfeit Ball (nu elke treffer andere ballen) waren stuk en kloppen nu. Othismos gebruikt de animatie van Arm Thrust en gaat dus mee. Double Kick kiest geen variant en was niet stuk.
+- Moves met een oplaadbeurt nagemeten (Solar Beam, Solar Blade, Fly, Dig, Dive, Bounce, Sky Attack, Skull Bash, Razor Wind, Phantom Force, Shadow Force, Meteor Beam, Electro Shot, Geomancy, Freeze Shock, Ice Burn, Sky Drop): eerst opladen, dan de aanval, ongewijzigd.
+- De omweg in Double Barrel is eruit; die gebruikt nu dezelfde teller.
+- GIF's van beide kanten in `docs/concept/moves/combination/`.

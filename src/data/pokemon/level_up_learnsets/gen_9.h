@@ -26469,9 +26469,24 @@ static const struct LevelUpMove sMrPrimeLevelUpLearnset[] = {
     LEVEL_UP_MOVE(64, MOVE_SWORDS_DANCE),
     LEVEL_UP_END
 };
-static const struct LevelUpMove sJynxRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
-    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+static const struct LevelUpMove sJynxRegionalLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 0, MOVE_SIREN_SONG),
+    LEVEL_UP_MOVE( 1, MOVE_SIREN_SONG),
+    LEVEL_UP_MOVE( 1, MOVE_SWEET_KISS),
+    LEVEL_UP_MOVE( 1, MOVE_LICK),
+    LEVEL_UP_MOVE( 1, MOVE_POUND),
+    LEVEL_UP_MOVE( 1, MOVE_COPYCAT),
+    LEVEL_UP_MOVE( 1, MOVE_GUST),
+    LEVEL_UP_MOVE(12, MOVE_DISARMING_VOICE),
+    LEVEL_UP_MOVE(16, MOVE_COVET),
+    LEVEL_UP_MOVE(20, MOVE_SING),
+    LEVEL_UP_MOVE(24, MOVE_FAKE_TEARS),
+    LEVEL_UP_MOVE(28, MOVE_SNARL),
+    LEVEL_UP_MOVE(34, MOVE_DAZZLING_GLEAM),
+    LEVEL_UP_MOVE(40, MOVE_LOVELY_KISS),
+    LEVEL_UP_MOVE(46, MOVE_NASTY_PLOT),
+    LEVEL_UP_MOVE(52, MOVE_PERISH_SONG),
+    LEVEL_UP_MOVE(58, MOVE_MOONBLAST),
     LEVEL_UP_END
 };
 static const struct LevelUpMove sPoliwagRegionalLevelUpLearnset[] = {

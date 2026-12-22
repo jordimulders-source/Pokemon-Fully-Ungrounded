@@ -7681,3 +7681,13 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1686] - Pick a Card: power 90 naar 80
 - Jordi: "Verlaag de power maar naar 80". De vier bijeffecten blijven gelijk; animatie r1 goedgekeurd.
+
+### [v.0.0.1687] - Jynx (regional) helemaal compleet
+- Jordi: "Allemaal akkoord, zet maar in de ROM". Learnset, TM's (32), categorie Siren, 1,4 m / 32,0 kg en Pokédex in de ROM en de battle sim, geen `// VOORLOPIG` meer; animatie r1 van Siren Song goedgekeurd. Egg moves lopen via Smoochum.
+
+### [v.0.0.1688] - Mamallpa: begonnen (technische velden)
+- Jordi: "Mamallpa bouwen". In de ROM en de battle sim: catch rate 3, EXP 340, EV's 3 Sp. Atk, Slow, genderloos, geen eieren.
+- Voorstellen ronde 1 (stats, ability, signature move, categorie, maten, lore, Pokédex, learnset, TM's) in `docs/concept/POKEMON.md` → Mamallpa; wachten op Jordi. Al die waarden staan nog als `// VOORLOPIG` in de ROM.
+
+### [v.0.0.1689] - Petrify: ontbrekende sectieregel, `make check` linkt weer
+- `data/battle_anim_scripts_fu_petrify.s` miste `.section script_data`; de testbuild brak daardoor bij het linken. Animatie ongewijzigd.

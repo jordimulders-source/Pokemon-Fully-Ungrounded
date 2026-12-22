@@ -17,7 +17,33 @@ u16 FuMix(const u8 *c, u32 times256, bool32 toWhite)
 
 void FuPx(u32 win, u32 color, u32 x, u32 y, u32 w, u32 h)
 {
-    FillWindowPixelRect(win, PIXEL_FILL(color), x, y, w, h);
+    // zelfde als FillWindowPixelRect, maar per tegelrij van 8 pixels tegelijk (veel sneller)
+    u32 stride = gWindows[win].window.width;
+    u32 fill = color * 0x11111111;
+    u32 right = min(x + w, stride * 8);
+    u32 bottom = min(y + h, gWindows[win].window.height * 8);
+    u32 first, last, maskFirst, maskLast;
+
+    if (x >= right)
+        return;
+    first = x / 8;
+    last = (right - 1) / 8;
+    maskFirst = 0xFFFFFFFF << (x % 8 * 4);
+    maskLast = 0xFFFFFFFF >> ((7 - (right - 1) % 8) * 4);
+    if (first == last)
+        maskFirst &= maskLast;
+    for (; y < bottom; y++)
+    {
+        u32 *row = (u32 *)gWindows[win].tileData + (y / 8 * stride + first) * 8 + y % 8;
+
+        *row = (*row & ~maskFirst) | (fill & maskFirst);
+        if (first == last)
+            continue;
+        row += 8;
+        for (u32 t = first + 1; t < last; t++, row += 8)
+            *row = fill;
+        *row = (*row & ~maskLast) | (fill & maskLast);
+    }
 }
 
 void FuPrint(u32 win, u32 font, s32 x, s32 y, u32 fg, u32 shadow, const u8 *str)

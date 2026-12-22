@@ -129,7 +129,12 @@ void VariantDex_Record(u16 species, u32 personality, bool32 isShiny, bool32 caug
 
     if (species == SPECIES_NONE || species >= NUM_SPECIES)
         return;
-    bit = isShiny ? VARIANT_DEX_SHINY : GetVariantFromPersonality(personality);
+    if (isShiny)
+        bit = VARIANT_DEX_SHINY;
+    else if (GetVariantEntry(gSpeciesInfo[species].palette) != NULL)
+        bit = GetVariantFromPersonality(personality);
+    else
+        bit = MON_VARIANT_NORMAL; // soort zonder kleurvarianten: ziet er altijd normaal uit
     gSaveBlock1Ptr->variantDexSeen[species] |= 1 << bit;
     if (caught)
         gSaveBlock1Ptr->variantDexCaught[species] |= 1 << bit;

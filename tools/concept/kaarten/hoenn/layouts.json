@@ -1,0 +1,51 @@
+[
+ {
+  "name": "PetalburgCity",
+  "width": 30,
+  "height": 30,
+  "primary_tileset": "gTileset_General",
+  "secondary_tileset": "gTileset_Petalburg"
+ },
+ {
+  "name": "SlateportCity",
+  "width": 40,
+  "height": 60,
+  "primary_tileset": "gTileset_General",
+  "secondary_tileset": "gTileset_Slateport"
+ },
+ {
+  "name": "MauvilleCity",
+  "width": 40,
+  "height": 20,
+  "primary_tileset": "gTileset_General",
+  "secondary_tileset": "gTileset_Mauville"
+ },
+ {
+  "name": "RustboroCity",
+  "width": 40,
+  "height": 60,
+  "primary_tileset": "gTileset_General",
+  "secondary_tileset": "gTileset_Rustboro"
+ },
+ {
+  "name": "LilycoveCity",
+  "width": 80,
+  "height": 40,
+  "primary_tileset": "gTileset_General",
+  "secondary_tileset": "gTileset_Lilycove"
+ },
+ {
+  "name": "Route112",
+  "width": 40,
+  "height": 60,
+  "primary_tileset": "gTileset_General",
+  "secondary_tileset": "gTileset_Lavaridge"
+ },
+ {
+  "name": "MtChimney",
+  "width": 40,
+  "height": 47,
+  "primary_tileset": "gTileset_General",
+  "secondary_tileset": "gTileset_Lavaridge"
+ }
+]

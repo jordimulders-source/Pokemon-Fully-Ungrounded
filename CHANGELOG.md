@@ -8501,3 +8501,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1864] - Protagonisten ronde 3: acht ontwerpen en de alien
 - Nieuwe ontwerpen met prompts en bijlagen in vakken voor front, rug met worp en overworld (`docs/concept/sprites/protagonist/r3/`).
+
+### [v.0.0.1865] - Realm Trio-thema: versie P ronde 14 (22 dec)
+- Song 650: de terugweg na de percussie (rond 45 s) een maat korter, afsluitende drums zetten eerder in en overlappen. Previews `fu_trio_p14_terug.mp3` en `fu_vs_trio_nieuw_p14.mp3`. Wacht op Jordi.

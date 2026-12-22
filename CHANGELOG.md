@@ -8167,3 +8167,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi over versie 1: "ik ben geen fan, het is een melancholisch traag nummer, niet zoals van die oudere reggaeton die je nog in de club zou draaien, voelt ook niet als een battle theme"; "en een fluit toon die weer teveel wil doen".
 - Nieuw nummer 647 `MUS_FU_VS_GANG_CLUB` (`fu_sfeer.py gang3`, 104 bpm): dezelfde beat, verder helemaal nieuw: korte noten, synthriff, koper, stops en roffels; `fu_synthpluck` (de fluitachtige toon) eruit. Preview `fu_vs_gang_club_v2.mp3`.
 - Nieuwe tool `tools/grounded/energie_studie.py`: tempo, inzetten per seconde en nootlengte vergelijken met Gen 3.
+
+### [v.0.0.1790] - Moonkey is de vaste proefpop in de tests
+- Jordi: "zorg dat wobbuffet meer geen vaste proefpop is, maar dat een bulky pokemon zonder immunities dat wordt".
+- Alle gevechtstests (827 bestanden) gebruiken nu Moonkey: puur Psychic, geen immuniteiten. Alleen in de test-ROM heeft hij een vaste bulky statlijn en Shadow Tag/Telepathy; de echte Moonkey in de game en de battle sim is niet gewijzigd.
+- Vergeleken: Blobble (146 tests nieuw kapot) en Moonkey met zijn echte stats (100 nieuw kapot) vielen af. Met de vaste statlijn slagen er 98 tests meer; falers van 219 naar 146.
+- `tools/grounded/proefpop.py` zet na een upstream-merge nieuwe Wobbuffet-tests om.

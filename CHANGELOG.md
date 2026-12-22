@@ -7471,3 +7471,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1637] - Abra-lijn (regional): lore en voorstellen ronde 2
 - Lore van Jordi voor Abra, Kadabra en Alakazam vastgelegd; voorstellen voor abilities, een signature move met kaarten en Pokédex in `POKEMON.md` → Abra-lijn (open). Alleen documenten.
+
+### [v.0.0.1638] - Hitmonlee en Hitmonchan (regional): voorstellen ronde 1
+- Jordi: "dit worden 2 glass cannons". Eerdere besluiten gebundeld, waarden van het origineel en eerste voorstellen in `POKEMON.md` → Hitmonlee en Hitmonchan (open). Alleen documenten.

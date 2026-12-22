@@ -20,9 +20,9 @@ def verklein():
             out[y,x]=1+int(((pp-k)**2*[2,4,3]).sum(1).argmin())
     return out,m,bg,s
 
-def ogen(o,wakker):
+def ogen(o,wakker,plek=((37,88),(58,91))):
     o=o.copy()
-    for (x0,y0) in ((37,88),(58,91)):
+    for (x0,y0) in plek:
         for y in range(y0,y0+14):
             for x in range(x0,x0+11):
                 if y==y0+13 or x in(x0,x0+10) or o[y,x] in(1,2,12,13,14,15,7,6): o[y,x]=4 if (x+y)%7 else 5
@@ -49,26 +49,26 @@ def bewaar(q,P,n):
     i=Image.fromarray(q.astype(np.uint8),'P'); z=[c for k in P for c in k]; i.putpalette(z+[0]*(768-len(z))); i.save(UIT+n+'.png',transparency=0)
 def poppetje(naam,k):
     im=Image.open(REPO+'docs/concept/sprites/trainers_proef/r2/'+naam+'_overworld.png').convert('RGBA'); return np.array(im)[:,k*16:k*16+16]
-def scene(q,P,tr=True,spk='brendan'):
-    c=grond(240,160,GRAS,4); keien(c,40,140,87,159); 
+def scene(q,P,tr=True,spk='brendan',deur=False):
+    c=grond(240,160,GRAS,4); keien(c,*((96,140,143,159) if deur else (40,140,87,159))); 
     def plak(a,x,y):
         for yy,xx in np.argwhere(a[...,3]>0):
             if 0<=y+yy<c.h and 0<=x+xx<c.w: c.a[y+yy,x+xx]=a[yy,xx]
     t=[tree(1).a,tree(2,OKER[1]).a]
     for i,(x,y) in enumerate([(-10,-8),(18,-14),(-14,22),(204,-6),(222,24)]): plak(t[i%2],x,y)
-    A=rgba(q,P); h,w=q.shape; X,Y=26,146-h
+    A=rgba(q,P); h,w=q.shape; X,Y=(120-w//2 if deur else 26),146-h
     m=q>0                                         # slagschaduw op de grond, rechts en onder
     for yy,xx in np.argwhere(m):
         for d in range(1,8):
             y,x=Y+yy+d//3,X+xx+d
             if yy>h*.6 and 0<=y<160 and x<240 and tuple(c.a[y,x][:3]) in (GRAS[0],GRAS[1],GRAS[2]): c.a[y,x][:3]=GRAS[3]
     plak(A,X,Y)
-    for x,y in((186,132),(206,146),(8,120)): plak(bush(x,None).a,x,y)
+    for x,y in((206,138),(20,142)) if deur else ((186,132),(206,146),(8,120)): plak(bush(x,None).a,x,y)
     def man(a,x,y):
         for k in range(-6,6): c.a[min(159,y+29),x+8+k][:3]=GRAS[3] if y<120 else PAD[3]
         plak(a,x,y)
-    im=Image.open(REPO+f'graphics/object_events/pics/people/{spk}/walking.png'); b=np.array(im.convert('RGBA')); b[np.array(im)==0]=0; man(b[:32,16:32],57,127)   # van achteren
-    if tr: man(poppetje('gids',0),190,96); man(poppetje('marktvrouw',2),212,98)
+    im=Image.open(REPO+f'graphics/object_events/pics/people/{spk}/walking.png'); b=np.array(im.convert('RGBA')); b[np.array(im)==0]=0; man(b[:32,16:32],112 if deur else 57,127)   # van achteren
+    if tr and not deur: man(poppetje('gids',0),190,96); man(poppetje('marktvrouw',2),212,98)
     return c
 if __name__=='__main__':
     (sl,wa),P=sprite(); bewaar(sl,P,'huacasa_ow_slaapt'); bewaar(wa,P,'huacasa_ow_wakker'); print(sl.shape,len(np.unique(wa))-1,'kleuren')

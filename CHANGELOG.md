@@ -8264,3 +8264,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1809] - Realm Trio-thema: alleen de akkoorden (22 dec)
 - `tools/grounded/akkoorden.py`: percussiestuk en climax van het Realm Trio-thema als kale akkoorden (climax in twee varianten) plus de kale melodie, previews `fu_trio_akkoorden_*`. Song 650: climaxmelodie opnieuw gemeten, akkoord per twee maten, percussie zachter met de band. Wacht op Jordi.
+
+### [v.0.0.1810] - Discogrot: optioneel, rond gym 3-4
+- Jordi: "en dit wordt een optioneele"; "ja zat zelf meer te denken aan rond gym 3-4". Vastgelegd in `MAPPING.md`. Precieze plek nog open; voorstel Claude: zijingang aan de Hoge pas (terugweg na gym 3).

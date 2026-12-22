@@ -10066,6 +10066,20 @@ static bool32 IsTeatimeAffected(enum BattlerId battler)
 
 static void TrySetSleep(const u8 *nextInstr, const u8 *failInstr);
 
+// FU: Sauna Session: een andere status houdt niemand wakker (Jordi, 21 dec: alleen Protect, Substitute en Insomnia)
+bool32 IsAffectedBySaunaSession(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Ability abilityDef)
+{
+    u32 status = gBattleMons[battlerDef].status1;
+    bool32 canSleep;
+
+    if (status & STATUS1_SLEEP)
+        return TRUE;
+    gBattleMons[battlerDef].status1 = STATUS1_NONE;
+    canSleep = CanBeSlept(battlerAtk, battlerDef, abilityDef, BLOCKED_BY_SLEEP_CLAUSE);
+    gBattleMons[battlerDef].status1 = status;
+    return canSleep;
+}
+
 // FU: Sauna Session (Yetitowel). Loopt vanaf de gebruiker (gBattlerTarget na trysetrest) het veld rond tot hij weer bij hem is.
 void BS_SaunaSessionNextTarget(void)
 {
@@ -10083,10 +10097,20 @@ void BS_SaunaSessionNextTarget(void)
 
     if (gProtectStructs[gBattlerTarget].protected != PROTECT_NONE
      || gBattleMons[gBattlerTarget].volatiles.substitute
-     || IsSemiInvulnerable(gBattlerTarget, CHECK_ALL))
+     || IsSemiInvulnerable(gBattlerTarget, CHECK_ALL)
+     || !IsAffectedBySaunaSession(gBattlerAttacker, gBattlerTarget, GetBattlerAbility(gBattlerTarget)))
+    {
         gBattlescriptCurrInstr = cmd->unaffectedInstr;
+    }
+    else if (gBattleMons[gBattlerTarget].status1 & STATUS1_SLEEP) // slaapt al: slaapduur blijft, heelt wel
+    {
+        gBattlescriptCurrInstr = cmd->nextInstr;
+    }
     else
+    {
+        gBattleMons[gBattlerTarget].status1 = STATUS1_NONE; // slaap vervangt een andere status, zoals bij Rest
         TrySetSleep(cmd->nextInstr, cmd->unaffectedInstr);
+    }
 }
 
 // FU: Sauna Session: wie in slaap viel, heelt ook helemaal (Jordi, 21 dec)

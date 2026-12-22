@@ -5762,7 +5762,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_HUMAN_LIKE),
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_STURDY, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Abra"),
         .cryId = CRY_ABRA,
@@ -6892,9 +6892,11 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Cookie"),
         .height = 8,
         .weight = 345,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It is a real cookie, baked right through.\n"
+            "If one of its points breaks off, the\n"
+            "heat of its red core slowly bakes a\n"
+            "new one."),
         .pokemonScale = 326,
         .pokemonOffset = 1,
         .trainerScale = 256,
@@ -6951,9 +6953,11 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Iced Cookie"),
         .height = 11,
         .weight = 800,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It is a real cookie, covered in icing\n"
+            "and sprinkles. It decorates others as\n"
+            "well, and those it has decorated fight\n"
+            "with renewed strength."),
         .pokemonScale = 301,
         .pokemonOffset = 3,
         .trainerScale = 256,
@@ -7190,9 +7194,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Shadowboxer"),
         .height = 13,
         .weight = 620,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It shadowboxes rivals nobody else can\n"
+            "see. It bows to each of them first and\n"
+            "apologizes after every single punch."),
         .pokemonScale = 258,
         .pokemonOffset = 6,
         .trainerScale = 256,
@@ -7249,9 +7254,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Gentleman"),
         .height = 15,
         .weight = 600,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Its good manners go a little too far. It\n"
+            "holds the door for its foes and asks after\n"
+            "their family before it raises its cane."),
         .pokemonScale = 268,
         .pokemonOffset = 2,
         .trainerScale = 271,
@@ -7299,7 +7305,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_HUMAN_LIKE),
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_OBLIVIOUS, ABILITY_FOREWARN, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Jynx"),
         .cryId = CRY_JYNX,

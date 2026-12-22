@@ -1182,7 +1182,8 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Learnset Alakazam: 0 signature · 1 signature, Confusion, Kinesis, Teleport, Barrier, Encore, Snarl · 18 Psybeam · 21 Thunder Wave · 23 Taunt · 27 Dazzling Gleam · 30 Recover · 33 Psychic · 38 Dark Pulse · 42 Trick · 46 Nasty Plot · 50 Parting Shot · 54 Skill Swap · 58 Future Sight · 62 Transmutation.
   - TM's Abra: Toxic, Hidden Power, Taunt, Protect, Return, Shadow Ball, Double Team, Facade, Secret Power, Rest, Dark Pulse, Snarl, Substitute, Knock Off, Fake Out. Kadabra ook: Calm Mind, Drain Punch, Sunny Day, Rain Dance, Light Screen, Reflect, Dazzling Gleam, Psychic, Nasty Plot, Trick Room, Shadow Siphon, Charge Beam, Thunder Wave, Will-O-Wisp, Energy Ball, Hex, Flash. Alakazam ook: Hyper Beam, Stored Power, Focus Blast.
   - Egg moves: Encore, Barrier (van het origineel), Fake Tears, Switcheroo, Memento.
-- **Open:** ronde 3.
+- **Besloten (Jordi, 22 dec, letterlijk):** "Pick a Card is goed, maar alle 4 de kaarten hebben een ander side effect naast de damage. Abra gewoon Sturdy". In de ROM en de battle sim: Abra Sturdy; **Pick a Card** (signature Alakazam, Dark, special, 90, 100%, 10 PP, bij de evolutie): de schade is altijd gelijk, de getrokken kaart bepaalt alleen het bijeffect en doet altijd iets: harten heelt de helft van de schade (ook na een KO), schoppen laat het doel terugdeinzen (flinch), klaver verwart, ruiten verlaagt Sp. Def 1 stap. Power 90 en flinch bij schoppen zijn invulling van Claude (80 was "te zwak"; de voltreffer van schoppen raakte de schade). Learnsets, TM's en egg moves van ronde 3 (Jordi zei er niets over). Test `test/battle/grounded/fu_pick_a_card.c`.
+- **Animatie Pick a Card r1 (22 dec, wacht op Jordi):** `docs/concept/moves/pick_a_card/r1/` (vier kaarten schudden, de getrokken kaart draait om en wordt geworpen; symbolen spatten weg, harten vliegen terug naar Alakazam). **Lijn helemaal compleet** (geen `// VOORLOPIG`).
 
 ### Lotad-lijn (gaucho; Lotad → Lombre → Ludicolo, regional; Ground → Ground/Fighting → Ground/Fighting)
 - **Al besloten (9–26 nov, `sprites/lotad_regional/SPEC.md`; Jordi, letterlijk):** "een plant die gaucho is, geen kleding, geen accessoires" · "nee geen vierde fase" · "Gras en water gaat eruit" · "lombre en ludicolo zijn ground/fight" · Lombre "rechtop is prima want hij wordt fighting", ogen "zoals lombre maar dan wat bozer" · Ludicolo: "Waar lombre wat meer boos is, is deze heel comfortabel".
@@ -1230,7 +1231,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Learnset Starmie: 0 Decorate · 1 Decorate, Cosmic Power, Psyshock, Take Down, Tackle, Harden · 4 t/m 56 gelijk aan Staryu · 60 Future Sight.
   - TM's beide: Calm Mind, Stored Power, Toxic, Hidden Power, Sunny Day, Light Screen, Reflect, Protect, Dazzling Gleam, Return, Psychic, Double Team, Facade, Secret Power, Rest, Flash Cannon, Substitute, Power Gem, Flash; alleen Starmie Hyper Beam, Trick Room.
   - Geen egg moves (genderloos).
-- **Open:** ronde 2.
+- **Gekozen (Jordi, 22 dec, letterlijk):** "Akkoord" = heel ronde 2. In de ROM en de battle sim: Pokédex, learnsets (Starmie leert Decorate bij de evolutie) en TM's. **Lijn helemaal compleet** (geen `// VOORLOPIG`).
 
 ### Oddish-lijn (onderwater; Oddish → Gloom → Vileplume, regional; Water/Grass → Water/Fire → Water/Fire)
 - **Al besloten (9–21 nov, `sprites/oddish_regional/SPEC.md`):** Oddish Water/Grass, Gloom en Vileplume Water/Fire; Oddish = kelp ("oddish kelp klinkt goed"), voetjes zijn het hechtorgaan van de kelp; Gloom = minerale bol, de bron in wording; Vileplume = heetwaterbron omringd door anemonen; per diepte aangepast. Water/Fire: "Dat kunnen we wel wijsmaken toch, dat die onderwater leeft". Geen Bellossom-tak (Jordi, 9 nov).
@@ -1388,7 +1389,8 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Ability in plaats van Punk Rock: A **Golden Voice** (nieuwe ability, zelfde effect: eigen geluidsmoves x1,3, geluidsmoves tegen haar x0,5), B Oblivious (van het origineel). Met Forewarn als tweede.
   - Learnset: 0 Siren Song · 1 Siren Song, Sweet Kiss, Lick, Pound, Copycat, Gust · 12 Disarming Voice · 16 Covet · 20 Sing · 24 Fake Tears · 28 Snarl · 34 Dazzling Gleam · 40 Lovely Kiss · 46 Nasty Plot · 52 Perish Song · 58 Moonblast.
   - TM's: Calm Mind, Stored Power, Toxic, Drain Punch, Hidden Power, Taunt, Hyper Beam, Light Screen, Protect, Rain Dance, Dazzling Gleam, Return, Psychic, Shadow Ball, Brick Break, Double Team, Reflect, Nasty Plot, Facade, Secret Power, Rest, Trick Room, Dark Pulse, Play Rough, Snarl, Tailwind, Energy Ball, Substitute, Focus Blast, Knock Off, Fake Out, Flash (die van Jynx zonder de Ice-moves, met Fairy, Dark en Tailwind erbij).
-- **Open:** ronde 2 en de animatie; uit ronde 1 (Jordi zei er niets over): categorie, maten, lore en Pokédex.
+- **Ability (Jordi, 22 dec, letterlijk):** "Oblivious". In de ROM en de battle sim: Oblivious / Forewarn, zoals het origineel.
+- **Open:** learnset en TM's van ronde 2 en de animatie; uit ronde 1 (Jordi zei er niets over): categorie, maten, lore en Pokédex.
 
 ### Pincurchin (regional; potloodzee-egel × zeemijn; Electric → Poison/Rock)
 - **Al besloten (9–23 nov; `sprites/pincurchin_regional/SPEC.md`):** "poison/rock"; "hij wordt hybride, lijkend op een soort onderwater mijn"; "blijft pincurchin, geen evolutie"; gladde staafjes als stekels, drie mijnhoorns, Pincurchins eigen gezicht. De gewone Pincurchin zit niet in de game. Geen nieuwe cry.
@@ -1433,7 +1435,9 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Learnset Mr. Mime: 0 Mach Punch · 1 Mach Punch, Jab, Detect, Quick Guard, Wide Guard, Pound, Copycat, Baton Pass, Encore · 12 Confusion · 16 Role Play · 20 Protect · 24 Feint · 28 Drain Punch · 32 Mimic · 36 Light Screen, Reflect, Safeguard · 38 Zen Headbutt · 40 Sucker Punch · 44 Bulk Up · 48 Counter · 52 Focus Punch.
   - Learnset Mr. Prime: 0 Bartitsu · 1 Bartitsu, After You, Helping Hand en alle lv 1-moves van Mr. Mime · 12 t/m 52 gelijk aan Mr. Mime · nieuw 46 Mirror Coat, 50 Smart Strike (stoot met de punt van zijn stok) en 60 Close Combat (dan laat hij zijn manieren toch even varen).
   - TM's beide: Calm Mind, Stored Power, Toxic, Drain Punch, Hidden Power, Sunny Day, Taunt, Light Screen, Protect, Rain Dance, Dazzling Gleam, Return, Psychic, Shadow Ball, Brick Break, Double Team, Reflect, Nasty Plot, Facade, Secret Power, Rest, Trick Room, Thunder Wave, Substitute, Baton Pass, Focus Blast, Fake Out, Flash (allemaal ook van de gewone Mr. Mime), nieuw Bulk Up, Close Combat, Knock Off, Rock Smash, Strength; alleen Mr. Prime Hyper Beam.
-- **Open:** ronde 2 en de animatie van Bartitsu (Jordi).
+- **Jordi (22 dec, letterlijk), op ronde 2:** "Mr Prime iets meer moves". Verder zei hij er niets over; ronde 2 is zo in de ROM en de battle sim gezet.
+- **Extra moves Mr. Prime (Claude, 22 dec):** 1 Coaching, Circle Throw (de worp uit het bartitsu), Slack Off (theepauze; Mr. Rime heeft die ook) · 54 Psycho Cut (haal met de stok) · 57 Parting Shot (een beleefd afscheid) · 64 Swords Dance (ook als TM). Totaal 35 verschillende moves, Mr. Mime 23. **Geen `// VOORLOPIG` meer.**
+- **Animatie Bartitsu r1 goedgekeurd (Jordi, 22 dec):** "Akkoord". **Lijn helemaal compleet.**
 
 ### Solclipse (evolutie van Solrock, zonsverduistering; Rock/Cosmic)
 - **Al besloten (17 nov–20 dec, `IDEEEN.md` → Cosmic-lijnen, `sprites/solrock_evo/SPEC.md`, `COSMIC.md`):** Rock/Cosmic, zweeft. Jordi, 22 nov: "het gaat er vooral om dat Solrock echt een meteoor is die aan elkaar vast zit en dat deze nu veel meer losgaat, dus de stenen zijn echt los en zweven eromheen" · "Punten afbreken ook wel een goed idee, ouder en gehavender ook". Signature Totality (status, werkt als Reflect: supereffectief wordt neutraal, 5 beurten) zit in de code. Tegenhanger: Lunacrim (Lunatone, nog te bespreken).

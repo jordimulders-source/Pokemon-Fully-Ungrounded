@@ -158,6 +158,14 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 7,
     },
 
+    [ABILITY_BRINE_BATTERY] = // FU: Silicobra-lijn
+    {
+        .name = _("Brine Battery"),
+        .description = COMPOUND_STRING("Ice and Water charge it."),
+        .aiRating = 8,
+        .breakable = TRUE,
+    },
+
     [ABILITY_CARAPACE] = // FU: Glyptot-lijn
     {
         .name = _("Carapace"),

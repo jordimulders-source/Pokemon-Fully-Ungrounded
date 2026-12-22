@@ -227,6 +227,8 @@ extern const u8 BattleScript_TookAttack[];
 extern const u8 BattleScript_SturdyPreventsOHKO[];
 extern const u8 BattleScript_DampStopsExplosion[];
 extern const u8 BattleScript_MoveHPDrain[];
+extern const u8 BattleScript_BrineBatteryHeal[];
+extern const u8 BattleScript_BrineBatteryCharge[];
 extern const u8 BattleScript_AbilityProtectedTarget[];
 extern const u8 BattleScript_FlashFireBoost[];
 extern const u8 BattleScript_AbilityNoStatLoss[];

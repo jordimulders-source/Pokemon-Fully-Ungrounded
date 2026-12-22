@@ -8147,3 +8147,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1785] - Stereo is de standaard
 - Jordi: "ja, maak stereo maar de standaard". Een nieuw spel start met Sound op Stereo in plaats van Mono (`SetDefaultOptions` in `src/new_game.c`). Bestaande saves houden hun eigen instelling; in de opties blijft het te wisselen.
+
+### [v.0.0.1786] - Battle! Gang op de dembow-beat, versie 1
+- Jordi over dembow v5: "Ja, bouw het gevecht". Nieuw nummer 645 `MUS_FU_VS_GANG_DEMBOW` (`fu_sfeer.py gang2`): de goedgekeurde beat ongewijzigd, met één motief door alle delen, strijkers, koper, synth, koor, nylongitaar en trompet. Lus 82 s, 0 wegvallende noten, 0 overlopen. Preview `fu_vs_gang_dembow_v1.mp3`. Het oude Battle! Gang (614) blijft staan.

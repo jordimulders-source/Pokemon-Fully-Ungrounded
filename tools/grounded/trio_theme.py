@@ -2398,7 +2398,7 @@ def song_p():
         a.parts[nw] += [list(e) for e in old[o] if e[0] < end]
     # geneuried thema (16 maten), percussie (3 lijnen van 2 maten + terugweg van 3), thema klapt erin, climax, rust
     A2, L3, P, K, T, Q = 8, 16, 24, 33, 49, 65
-    for part, t, v in (('rl', 0, 31), ('pauk', 0, 47), ('char', 0, 26), ('char', end, 25), ('rh', a.t(T, 0), 117), ('arca', a.t(P, 0), 60), ('arca', a.t(K, 0), 75), ('rh', a.t(Q, 0), 36), ('char', a.t(P, 0), 26), ('char', a.t(Q, 0), 25), ('ira', a.t(K, 0), 60),  ('ira', a.t(K + 8, 0), 75), ('chaj', 0, 123), ('chaj', a.t(4, 0), 122), ('gtr', end, 49), ('arca', a.t(T, 0), 56), ('arca', a.t(Q, 0), 75), ('pauk', end, 46),
+    for part, t, v in (('rl', 0, 31), ('pauk', 0, 47), ('char', 0, 26), ('char', end, 25), ('ira', a.t(T, 0), 60), ('ira', a.t(Q, 0), 75), ('mute', a.t(T, 0), 49), ('mute', a.t(Q, 0), 32), ('rh', a.t(T, 0), 117), ('arca', a.t(P, 0), 60), ('arca', a.t(K, 0), 75), ('rh', a.t(Q, 0), 36), ('char', a.t(P, 0), 26), ('char', a.t(Q, 0), 25), ('ira', a.t(K, 0), 60),  ('ira', a.t(K + 8, 0), 75), ('chaj', 0, 123), ('chaj', a.t(4, 0), 122), ('gtr', end, 49), ('arca', a.t(T, 0), 48), ('arca', a.t(Q, 0), 75), ('pauk', end, 46),
                        ('rl', end, 34)):
         a.cc(part, t, 'prog', v)
     for part, v0, v1 in (('str', 92, 110),):          # climax: de melodie duidelijk boven de band
@@ -2689,7 +2689,9 @@ def song_p():
     def rij_(t):
         return [(n, float(d)) for n, d in (x.split(':') for x in t.split())]
     C1 = rij_('E5:3 D5:1 E5:1 D5:1 B4:1 D5:1 B4:2 G4:1 A4:1 B4:1 A4:1 G4:1 F#4:1 E4:1')
-    C2 = rij_('E5:2 F#5:1 G5:1 F#5:1 E5:1 G5:1 E5:8')
+    # Ronde 13 ("tussen 10 en 12 sec blijft die iets te lang in dezelfde toon hangen"): in zijn clip ligt de E 5,6 tellen, dan drie korte tonen
+    # (F# D F#) en dan pas de herhaling. Stond: E 8 tellen en dan nog eens 3.
+    C2 = rij_('E5:2 F#5:1 G5:1 F#5:1 E5:1 G5:1 E5:6 F#5:.5 D5:.5 F#5:1')
     C3 = rij_('G5:3 G5:1 G5:.5 A5:.5 F#5:1 G5:1 G5:8')
     # Ronde 5: Jordi over de kale melodie: "climax melodie dat is hem! Je had hem dus wel, maar hoezo kwam dit niet naar voren?" Ronde 6: "komt de
     # melodie nu weer niet meer naar voren [...] en de drums sluiten ook niet goed aan op het ritme". Gemeten (stemmeting.py): hoorns een octaaf
@@ -2704,7 +2706,22 @@ def song_p():
             b.n(part, T, tel * 4, d * 4, p(nm), v)
             tel += d
         assert tel == 64
-    for bar, v, v2 in ((14, 114, 86), (14.5, 118, 88), (15, 122, 90)):          # slottoon zwelt aan, door de drums heen
+    # Ronde 13 ("misschien kunnen de 3e en 4e lijn in de volledige climax nog wat instrumentale backing gebruiken, om het episch te maken"): vanaf de
+    # herhaling hoorns en koor in lange tonen en lage strijkers in achtsten, allemaal onder de melodie (E3-C4), zodat die voorop blijft.
+    for m, (h, k, w) in enumerate([('E3', 'B3', 'E3 E3 B3 E3 G3 E3 B3 E3')] * 4 + [('E3', 'C4', 'E3 E3 C4 E3 G3 E3 C4 E3')] * 2 + [('G3', 'B3', ''), ('E3', 'B3', '')]):
+        v = 66 + 3 * m          # gemeten (mel.py): op 88 zakte de melodie van 90 naar 65 procent
+        o = 4 if m == 0 else 0          # maat 8: een tel later, de eerste toon van de melodie heeft daar alle stemmen nodig
+        b.n('ira', T + 8 + m, o, 15.5 - o, p(h), v)
+        b.n('koor', T + 8 + m, o, 15.5 - o, p(k), v)
+        for q, nm in enumerate(w.split()):
+            b.n('mute', T + 8 + m, q * 2, 1.4, p(nm), 52 + 2 * m + (12 if q % 4 == 0 else 0))
+    # "vanaf 17 sec lijken er ook wat hogere tonen weg zijn gevallen": gemeten was er niets weg; de laatste regel krijgt de melodie een octaaf hoger erbij
+    # ("ik probeerde aan het einde ook te verhogen, maar mijn stem is aan de lage kant").
+    tel = 17 + 32
+    for nm, d in C3:
+        b.n('arca', T, tel * 4, d * 4, p(nm) + 12, 88)          # op arca: die gaat bij stemgebrek voor hoorn, koor en str2
+        tel += d
+    for bar, v, v2 in ((7.5, 124, 96), (8, 118, 90), (14, 120, 88), (14.5, 123, 90), (15, 126, 92)):          # slottoon zwelt aan, door de drums heen
         a.cc('str', a.t(T, 0) + int(bar * 16 * F.S), 7, v)
         a.cc('str2', a.t(T, 0) + int(bar * 16 * F.S), 7, v2)
     a.cc('str2', a.t(Q, 0), 7, 86)
@@ -2725,8 +2742,8 @@ def song_p():
             if klap:
                 b.hits('drum', b0 + int(t // 16), KICK, [(t % 16, 116)])
                 b.n('pauk', b0 + int(t // 16), t % 16, 3, p('E2'), 100 + int(t) // 4)
-            if t % (1 if t >= 24 or slot and t >= 16 else 2) == 0:
-                b.n('rh', b0 + int(t // 16), t % 16, 0.9, (64, 62, 59, 57, 55, 52, 50, 47)[int(t / 2) % 8 if t < 24 else int(t - 24)] + TOM, round(96 + 18 * t / 32))
+            if t % (4 if slot else 2) == 0 and (slot or t < 24):          # laatste keer minder toms: daar houden hoorn, koor en de hoge laag de slottoon aan
+                b.n('rh', b0 + int(t // 16), t % 16, 0.9, (64, 62, 59, 57, 55, 52, 50, 47)[int(t / 2) % 8 if t < 24 else int(t - 24)] + TOM, round((86 if slot else 96) + 18 * t / 32))
     for bar in (0, 8):
         b.hits('drum', T + bar, CRASH, [(0, 92)], 4)
     # hoog, snel figuur heel zacht op de achtergrond vanaf 1:19 tot het eind van de climax (Jordi: "hoge achtergrond toon die snel speelt")
@@ -2749,8 +2766,9 @@ def song_p():
     for part, ev in BEND.items():
         a.extra[part] += [(0, F.mido.Message('control_change', control=20, value=12)), (0, F.mido.Message('pitchwheel', pitch=0))]
         a.extra[part] += [(t, F.mido.Message('pitchwheel', pitch=max(-8192, round(8192 * x / 12)))) for t, x in ev]
-    a.breed = {'char': (a.t(P, 0), 0), 'str': (a.t(T, 0), 0), 'str2': (a.t(T, 0), 0), 'arca': (a.t(T, 0), 15), 'gtr': (end, 6)}   # tonen aanhouden (Jordi: "tonen weg te vallen")
-    a.tails = {'gtr': lambda s, d: 6 if s >= end else d, 'arca': lambda s, d: 15 if a.t(T, 0) <= s < a.t(Q, 0) else d}
+    a.breed = {'char': (a.t(P, 0), 0), 'str': (a.t(T, 0), 0), 'str2': (a.t(T, 0), 0), 'arca': (a.t(T, 0), 0), 'gtr': (end, 6)}   # tonen aanhouden (Jordi: "tonen weg te vallen")
+    a.tails = {'gtr': lambda s, d: 6 if s >= end else d, **{k: (lambda s, d, w=w: w if a.t(T, 0) <= s < a.t(Q, 0) else d) for k, w in
+                                                               {'arca': 24, 'mute': 5, 'ira': 15, 'rh': 29}.items()}}          # uitklinktijd van de klank die daar speelt
     keep = {k: list(v) for k, v in a.extra.items()}
     b.finish(A2, END)
     a.strict = True                                          # tweede keer: wat wegviel is eruit

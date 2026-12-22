@@ -7007,10 +7007,10 @@ static const u16 sLombreGauchoEggMoveLearnset[] = {
 static const u16 sLudicoloGauchoEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sMrMimeRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sMrMimeRegionalEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sMrPrimeEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sMrPrimeEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sJynxRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)

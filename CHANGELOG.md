@@ -7621,7 +7621,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe move Bartitsu (Fighting, fysiek, 80, 100%, 10 PP, `EFFECT_BARTITSU`): rekent met de hoogste Attack van gebruiker en doelwit, elk met zijn eigen Attack-stages. Eigen animatie r1 met de wandelstok (`docs/concept/moves/bartitsu/r1/`). Tests slagen.
 - Voorstellen ronde 2 (Pokédex, learnsets, TM's) in `POKEMON.md` → Mime-lijn (open).
 
-### [v.0.0.1672] - Abra-lijn (regional) helemaal compleet: Pick a Card, Sturdy, movesets
+### [v.0.0.1672] - Mime-lijn (regional): Pokédex, learnsets en TM's in de ROM
+- Jordi: "Mr Prime iets meer moves". Zes extra voor Mr. Prime: Coaching, Circle Throw, Slack Off (lv 1), Psycho Cut (54), Parting Shot (57), Swords Dance (64, ook TM).
+- Pokédex, learnsets en TM's van ronde 2 in de ROM en de battle sim; geen `// VOORLOPIG` meer. Egg moves lopen via Mime Jr.
+
+### [v.0.0.1673] - Abra-lijn (regional) helemaal compleet: Pick a Card, Sturdy, movesets
 - Jordi: "Pick a Card is goed, maar alle 4 de kaarten hebben een ander side effect naast de damage. Abra gewoon Sturdy".
 - Nieuwe move **Pick a Card** (`MOVE_PICK_A_CARD`, signature Alakazam): Dark, special, 90, 100%, 10 PP. Schade altijd gelijk; harten heelt de helft van de schade, schoppen flinch, klaver verwart, ruiten Sp. Def -1. Test `test/battle/grounded/fu_pick_a_card.c`; animatie r1 in `docs/concept/moves/pick_a_card/r1/`.
 - Abra: Sturdy. 1 Endure · 1 Sleep Talk · 5 Astonish · 10 Thief · 15 Snarl.

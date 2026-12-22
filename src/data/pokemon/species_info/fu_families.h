@@ -7190,9 +7190,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Shadowboxer"),
         .height = 13,
         .weight = 620,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It shadowboxes rivals nobody else can\n"
+            "see. It bows to each of them first and\n"
+            "apologizes after every single punch."),
         .pokemonScale = 258,
         .pokemonOffset = 6,
         .trainerScale = 256,
@@ -7249,9 +7250,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Gentleman"),
         .height = 15,
         .weight = 600,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Its good manners go a little too far. It\n"
+            "holds the door for its foes and asks after\n"
+            "their family before it raises its cane."),
         .pokemonScale = 268,
         .pokemonOffset = 2,
         .trainerScale = 271,

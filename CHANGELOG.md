@@ -7448,3 +7448,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1631] - Abra-lijn (regional): voorstellen ronde 1
 - Besluiten van november gebundeld, waarden van het origineel en eerste voorstellen in `POKEMON.md` → Abra-lijn (open). Alleen documenten.
+
+### [v.0.0.1632] - Battle! Trainer, ronde 5: twee melodieën tegelijk (schetsen A en B)
+- Jordi: "Doe een nieuwe poging voor een trainer battle theme". Van scratch (`tools/grounded/fu_trainer_battle.py`); alleen de goedgekeurde intro (tot 5 s) blijft, met aan het eind een roffel naar het nieuwe tempo.
+- Loop langzamer dan ronde 4 (188 bpm): **A** (song 624) 141 bpm, 75 s; **B** (song 625) dezelfde noten op 160 bpm, 66 s. Song 626 (oude C) weg.
+- Volgens `LAGEN_STUDIE.md`: steeds twee zelfstandige melodieën tegelijk, eigen basriff, twee delen zonder leidende melodie, per deel een andere bezetting. Verdeling per deel in `docs/concept/muziek/TRAINER_BATTLE.md` §14; previews `fu_vs_trainer_a/b.mp3`.
+- Xylofoon (13) en pizzicato (45) in de `fu`-set (vanilla-samples); `Arr.start_bpm` voor een intro in een ander tempo.

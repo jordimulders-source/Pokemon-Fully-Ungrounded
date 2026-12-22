@@ -162,3 +162,9 @@ een octaaf hoger · 57 s loop. Details: `docs/concept/MUZIEK.md` (Realm Trio sch
   riff met zes slagen tegen vier, dan koor + hoorn · 51 s zampoña's, dan strijkers · 63 s thema een octaaf hoger · 76 s loop.
 - **C** (632, D-mineur, 168 bpm): 0 s nieuwe intro · 13 s thema als koperblok · 24 s twin-gitaar · 36 s licht deel (zampoña's, dan strijkers)
   · 47 s riff + koor · 53 s thema een octaaf hoger · 64 s loop.
+
+## Battle! Trainer, ronde 5 (22 dec): fu_vs_trainer_a/b.mp3 (vervangen ronde 4; c is weg)
+Zelfde noten, **A** loop op 141 bpm, **B** op 160 bpm. Tijden A / B: 0 s intro · 5 / 5 s A: trompet + strijkers, dan strijkers + xylofoon ·
+19 / 17 s B: accordeon + nylongitaar, dan piano + accordeon · 32 / 29 s C: geen leidende melodie · 46 / 41 s D: hoorn + strijkers, dan
+gitaar + trompet · 60 / 53 s X: pauken en stoten · 66 / 59 s E: trompet + piano, dan strijkers + hoorn · 80 / 71 s loop.
+Details: `docs/concept/muziek/TRAINER_BATTLE.md` §14.

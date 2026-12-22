@@ -7287,10 +7287,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe move Zenith (Cosmic, special, 80, 100%, 10 PP; in de zon 1,5x, met Mega Sol altijd) in de game en de battle sim; test in `test/battle/grounded/fu_zenith.c`.
 - Eigen animatie r1 (`data/battle_anim_scripts_fu_zenith.s`, `src/battle_anim_fu_zenith.c`, sprites uit `docs/concept/moves/zenith/maak_gfx.py`), GIF's in `docs/concept/moves/zenith/r1/`.
 
-### [v.0.0.1600] - Volugo en Batango: evolutie, stats, lore en Pokédex
+### [v.0.0.1600] - Volugo: evolutie, stats, lore en Pokédex
 - Jordi: "op level 35 en naast elkaar, moeten 2 hele andere pokemon worden qua stats en moves. Reckless/Motor Drive akkoord, Batango anders, signature moves niet nodig."
-- In de ROM en de battle sim: Emolga evolueert op lv 35, overdag in Volugo en 's nachts in Batango. Volugo Wingsuit, Reckless / Motor Drive, 70/115/60/60/65/140 (HP/Atk/Def/SpA/SpD/Spe); Batango Upside Down, 105/55/95/115/100/40; Pokédex-teksten uit Jordi's lore.
-- Voorstellen voor Batango's abilities, beide learnsets en TM's in `POKEMON.md` → Volugo en Batango (open).
+- In de ROM en de battle sim: Emolga evolueert op lv 35, overdag in Volugo en 's nachts in Batango. Volugo Wingsuit, Reckless / Motor Drive, 70/115/60/60/65/140 (HP/Atk/Def/SpA/SpD/Spe); Pokédex-tekst uit Jordi's lore.
+- Voorstellen voor Volugo's learnset en TM's in `POKEMON.md` → Volugo en Batango (open). Batango loopt in een eigen gesprek.
 
 ### [v.0.0.1601] - Sunova helemaal compleet: learnset en TM's
 - Jordi: "Alles akkoord" (animatie Zenith r1, learnset, TM's).
@@ -7314,11 +7314,21 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Alles overnemen". Blood Moon, 95/55/120/145/105/30 (550, HP/Atk/Def/SpA/SpD/Spe), genderloos, Mineral, 2,0 m / 320,0 kg, Pokédex, learnset (Crimson Moon bij de evolutie, Lava Plume, Heat Wave lv 52, Gamma Burst lv 60, verder alles van Lunatone) en TM's. Geen `// VOORLOPIG` meer.
 - Conflictmarkeringen uit `fu_data.json` gehaald (stonden op `main`); waarden van Sunova en Dundragoon gelijk aan de ROM gehouden.
 
-### [v.0.0.1605] - Batango compleet
+### [v.0.0.1605] - Moves die vaker raken spelen per treffer weer de juiste animatie
+- Bij moves die vaker raken bleef de animatiebeurt op 0 staan, dus elke treffer speelde dezelfde variant. Bij Combination waren dat drie linkse jabs; nu linkse jab, rechtse jab en de zware cross met uitval en flits.
+- Centraal hersteld in `CancelerMoveAnimation` (`src/battle_move_resolution.c`): de teller loopt na elke animatie op, zoals bij `attackanimation`. In het spel gemeten vóór en na: ook Double Slap, Comet Punch, Fury Attack, Triple Kick, Beat Up, Arm Thrust, Tail Slap, Triple Axel, Dual Wingbeat, Surging Strikes en Counterfeit Ball (nu elke treffer andere ballen) waren stuk en kloppen nu. Othismos gebruikt de animatie van Arm Thrust en gaat dus mee. Double Kick kiest geen variant en was niet stuk.
+- Moves met een oplaadbeurt nagemeten (Solar Beam, Solar Blade, Fly, Dig, Dive, Bounce, Sky Attack, Skull Bash, Razor Wind, Phantom Force, Shadow Force, Meteor Beam, Electro Shot, Geomancy, Freeze Shock, Ice Burn, Sky Drop): eerst opladen, dan de aanval, ongewijzigd.
+- De omweg in Double Barrel is eruit; die gebruikt nu dezelfde teller.
+- GIF's van beide kanten in `docs/concept/moves/combination/`.
+
+### [v.0.0.1606] - Sloshie-lijn compleet: learnsets, TM's en egg moves
+- Jordi: "Alles akkoord".
+- Learnsets, TM's en egg moves van Sloshie, Saunowman en Yetitowel in de ROM en de battle sim (voluit in `docs/concept/POKEMON.md`). Yetitowel leert Sauna Session bij de evolutie (lv 38). Egg moves: Ice Shard, Freeze-Dry, Mist, Bestow, Flail, Belly Drum.
+
+### [v.0.0.1607] - Batango compleet
 - Jordi: "fruit vampire en contrary/unaware, akkoord verder, maar nog wat meer status moves". Batango in de game en de battle sim:
   - Fruit Vampire, Contrary / Unaware, 110/50/90/95/110/55 (510, HP/Atk/Def/SpA/SpD/Spe), 1,5 m / 20,0 kg, Pokédex, EXP 179, EV HP 2.
   - Emolga evolueert op lv 35: 's nachts Batango, anders Volugo.
   - Learnset: evolutie Topsy-Turvy; 1 Topsy-Turvy, Confuse Ray, Nuzzle, Tail Whip; 5 Double Team, 10 Quick Attack, 15 Thunder Shock, 18 Shock Wave, 20 Charge, 20 Air Cutter, 25 Acrobatics, 30 Spark, 35 Encore, 36 Yawn, 38 Parabolic Charge, 40 Volt Switch, 41 Eerie Impulse, 43 Slack Off, 45 Light Screen, 47 Giga Drain, 50 Discharge, 53 Air Slash, 55 Strength Sap, 58 Hurricane.
   - TM's: die van Emolga zonder U-turn en Wild Charge, plus Giga Drain, Shadow Ball, Reflect, Trick Room, Hyper Beam en Updraft.
 - Een categorienaam mag nu 13 letters zijn (was 12), voor "Fruit Vampire".
-- Vervangt de voorlopige invulling uit v.0.0.1600 (Upside Down, andere stats en Pokédex-tekst).

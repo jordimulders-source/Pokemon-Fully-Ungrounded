@@ -7478,7 +7478,29 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1639] - Staryu-lijn (regional): voorstellen ronde 1
 - Besluiten van november gebundeld, waarden van het origineel en eerste voorstellen (abilities, stats, evolutie, categorie, signature move) in `POKEMON.md` → Staryu-lijn (open). Alleen documenten.
 
-### [v.0.0.1640] - Regiaqua en Regicosmo: stats, abilities en signature moves
+### [v.0.0.1640] - Dustly-lijn: vergeleken met Toedscool en Wiglett, voorstellen ronde 1
+- Gemeten wat gelijk blijft tussen Tentacool/Toedscool en Diglett/Wiglett (`docs/lessen/TRAINERS.md` → Convergente soorten). Voorstellen voor stats, abilities, evolutie, categorie, maten en Pokédex in `POKEMON.md` → Dustly-lijn (open). Alleen documenten.
+
+### [v.0.0.1641] - Poliwag-lijn (regional): voorstellen ronde 1
+- Besluiten van november gebundeld, waarden van het origineel, zwaktes uit de typetabel en eerste voorstellen plus lore in `POKEMON.md` → Poliwag-lijn (open). Alleen documenten.
+
+### [v.0.0.1642] - Oddish-lijn (onderwater): voorstellen ronde 1
+- Uitgangspunt uit de repo, technische velden en voorstellen voor stats, abilities, evolutie, signature Deep Vent, categorie, maten en lore in `POKEMON.md` → Oddish-lijn (open). Alleen documenten.
+
+### [v.0.0.1643] - Hitmonlee en Hitmonchan (regional): voorstellen ronde 1
+- Jordi: "dit worden 2 glass cannons". Eerdere besluiten gebundeld, waarden van het origineel en eerste voorstellen in `POKEMON.md` → Hitmonlee en Hitmonchan (open). Alleen documenten.
+
+### [v.0.0.1644] - Rufflet-lijn (regional): voorstellen ronde 1
+- Besluiten van november gebundeld, waarden van het origineel en eerste voorstellen voor Rufflet (regional) en Harpiary in `POKEMON.md` → Rufflet-lijn (open). Alleen documenten.
+
+### [v.0.0.1645] - Baltoy-lijn (regional): voorstellen ronde 1
+- Besluiten van november gebundeld, waarden van het origineel, zwaktes uit de typetabel en eerste voorstellen (abilities, stats, categorie, maten, signature Petrify, lore) in `POKEMON.md` → Baltoy-lijn (open). Alleen documenten.
+
+### [v.0.0.1646] - Oricorio-dansen (samba, tango, cumbia): voorstellen ronde 1
+- Uitgangspunt uit de repo, technische velden, zwaktes en voorstellen voor stats, abilities, nectars en dansmoves in `POKEMON.md` → Oricorio-dansen (open). Alleen documenten.
+
+
+### [v.0.0.1647] - Regiaqua en Regicosmo: stats, abilities en signature moves
 - Lore samen met de andere Regi's (Jordi: "Toffe ideeën"): Regiaqua komt uit de draaikolk die ontstond toen Regigigas de continenten versleepte; Regicosmo is het origineel waar de anderen naar gemaakt zijn. Jordi over de stats: "akkoord met de stats"; over signature moves: "Dan kan het wel".
 - In de ROM: stats (HP/Atk/Def/SpA/SpD/Spe) Regiaqua 80/200/100/50/100/50, Regicosmo 80/50/100/200/100/50; categorie Trench / Orrery; maten en technische velden.
 - Nieuwe abilities: Maelstrom (contact = vast in een draaikolk, zoals Whirlpool) en Celestial Body (contactmoves halve schade). Beide Regi's hebben ook Clear Body.

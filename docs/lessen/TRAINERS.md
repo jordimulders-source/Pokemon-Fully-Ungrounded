@@ -49,6 +49,13 @@ Lees vóór werk aan trainers, flags/vars, levelcurve of balans. Opgesplitst uit
 - **Pokédex:** altijd een eigen tekst. Vaak vertelt die waardoor de vorm anders werd (leefgebied, klimaat, eten: Diglett-Alola, Wooper-Paldea, Weezing-Galar), maar minstens zo vaak alleen gedrag van de vorm zelf. Bijna nooit een letterlijke vergelijking met het origineel.
 - **Nieuwe evolutie naast een bestaande** (Perrserker, Runerigus, Clodsire, Sneasler): zelfde stattotaal als de gewone evolutie, met een eigen verdeling. Zonder tegenhanger (Obstagoon, Sirfetch'd, Mr. Rime, Cursola, Overqwil): 507-520.
 
+## Convergente soorten: wat gelijk blijft (gemeten 22 dec, Tentacool/Toedscool- en Diglett/Wiglett-lijn, onze repo)
+- **Bijna gelijk:** stats (Dugtrio en Wugtrio exact; de rest wijkt op 1-3 stats af, Tentacool-lijn mede doordat die bij ons gebufft is), EXP (0-4 verschil), EV, man/vrouw, eicycli; evolutielevel bij Wiglett gelijk (26), bij Toedscool 30 tegen 27.
+- **Altijd anders:** type, egg group (past bij de nieuwe soort), categorie, gewicht, eigen dexnummer en naam.
+- **Abilities:** hooguit een gedeeld (Wiglett: Sand Veil), Toedscool geen. Elke lijn heeft een eigen ding: Toedscool een ability (Mycelium Might), Wugtrio een move (Triple Dive).
+- **Level-up moves:** maar 17-33% gedeeld (3 van 17/18, 4 van 12/14; regional forms 72%), vooral wat bij de vorm hoort (Wrap, Dig).
+- **Pokedex:** per lijn noemt een van de twee teksten het origineel (Toedscool, Wugtrio).
+
 ## Trainer parties (`src/data/trainers.party`)
 - **Taakverdeling:** Jordi doet de echte humor (grap-teams, definitieve dialogen); Claude doet het serieuze werk en schrijft humoristische placeholders. Laat Jordi's grappen staan.
 - **Elk gevecht moet engaging zijn**, serieus óf als grap. De speler mag niet op de automatische piloot raken zoals in de echte games. Placeholders moeten ook al vermakelijk zijn; na de beta wordt alles echt uniek gemaakt.

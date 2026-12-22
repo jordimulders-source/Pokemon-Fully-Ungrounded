@@ -64,3 +64,45 @@ Drawn on a 64×64 pixel grid, the figure about 60 pixels tall, head about 14 pix
 
 AVOID: ordinary realistic street clothes, chibi or child proportions, modern HD pixel art, existing characters from Pokémon or any other game, dreadlocks, braids, hair tied up, shaved sides, long coat, turtleneck, black clothes.
 ```
+
+# Ronde 2b (22 dec): met Brendan en May als grafisch voorbeeld
+Jordi: "ze moeten niet op brendan en may lijken, maar puur qua graphics". Bijlage front: `meting/bijlage_front.png`; bijlage rug: `meting/bijlage_rug.png`. Vervangt de prompts van ronde 2.
+
+## V1 De Koffer
+```
+The attached image shows two official Game Boy Advance trainer sprites, enlarged 12 times. Use them ONLY as a reference for the GRAPHICS: sprite size, pixel size, head-to-body proportions, line thickness, dark outlines, hard-edged shading and small number of colors. Do NOT copy anything about the people: not their faces, hair, hats, headbands, gloves, clothes, colors or poses. Draw ONE completely different, original character with the same graphics.
+
+This is loud, playful, exaggerated Pokémon gym leader fashion: the whole outfit is built around ONE idea, with an oversized, instantly recognizable silhouette.
+THE IDEA: she is dressed as her own suitcase.
+CHARACTER: a woman in her early thirties from a big city, white skin, blue eyes, blond hair in a dramatic asymmetrical bob: very short on one side, on the other side one long razor-sharp point that reaches past her chin.
+OUTFIT: a short, stiff, boxy cape in bright red that looks like a hard-shell suitcase, with thick horizontal ridges and square cream-colored corner guards as big shoulder pads. One giant zipper runs around the waist as a belt. Two huge cream luggage tags as earrings. Under the cape a tight cream bodysuit with one red leg and one cream leg. Chunky red platform boots with small black suitcase wheels under the soles.
+POSE: rolling forward on one boot with the other leg kicked up behind her, one arm stretched out in front holding a Poké Ball, the other arm thrown back for balance, chin up, completely sure of herself.
+
+GRAPHICS (same as the attached sprites): the whole figure is only 55 to 60 pixels tall on a 64×64 pixel grid, so every pixel is as large and chunky as in the attachment. The head with hair is about 17 pixels tall. The eyes are only 2 pixels wide and 3 pixels tall, the mouth is 1 or 2 pixels, a hand is about 5×5 pixels. At most 15 flat colors in total, 2 to 3 clearly different shades per material, bright saturated colors, nearly black outline around the figure. No gradients, no anti-aliasing, no soft texture. Full body, three-quarter view facing left. Show only the new character, enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no text.
+
+AVOID: any resemblance to the two characters in the attachment, ordinary realistic street clothes, finer pixels than in the attachment, modern HD pixel art, existing characters from any game, a separate suitcase or backpack.
+```
+
+## M2 De Jetlag
+```
+The attached image shows two official Game Boy Advance trainer sprites, enlarged 12 times. Use them ONLY as a reference for the GRAPHICS: sprite size, pixel size, head-to-body proportions, line thickness, dark outlines, hard-edged shading and small number of colors. Do NOT copy anything about the people: not their faces, hair, hats, headbands, gloves, clothes, colors or poses. Draw ONE completely different, original character with the same graphics.
+
+This is loud, playful, exaggerated Pokémon gym leader fashion: the whole outfit is built around ONE idea, with an oversized, instantly recognizable silhouette.
+THE IDEA: he is dressed for a long night flight and never changed.
+CHARACTER: a man in his early thirties from a big city, Afro-South American, dark brown skin, a broad nose and full lips, black hair in a very tall sculpted flat-top that leans to one side like a tilted block. Heavy, sleepy eyelids.
+OUTFIT: a cropped turquoise jacket whose collar is one gigantic, puffy neck pillow, wider than his shoulders, that wraps around his neck up to his chin. A hot pink sleep mask pushed up on his forehead, with two big closed eyes drawn on it. Enormously wide, shiny hot pink satin pajama trousers, gathered at the ankles, with one turquoise stripe down one side. Fluffy white slippers on thick platform soles.
+POSE: leaning far back as if he could fall asleep standing up, one hand covering a big yawn, the other arm hanging out to the side with a Poké Ball resting loosely on his fingertips.
+
+GRAPHICS (same as the attached sprites): the whole figure is only 55 to 60 pixels tall on a 64×64 pixel grid, so every pixel is as large and chunky as in the attachment. The head with hair is about 17 pixels tall. The eyes are only 2 pixels wide and 3 pixels tall, the mouth is 1 or 2 pixels, a hand is about 5×5 pixels. At most 15 flat colors in total, 2 to 3 clearly different shades per material, bright saturated colors, nearly black outline around the figure. No gradients, no anti-aliasing, no soft texture. Full body, three-quarter view facing left. Show only the new character, enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no text.
+
+AVOID: any resemblance to the two characters in the attachment, ordinary realistic street clothes, finer pixels than in the attachment, modern HD pixel art, existing characters from any game, dreadlocks, braids, hair tied up, shaved sides, long coat, turtleneck, black clothes.
+```
+
+## Rug (zelfde gesprek, bijlage rug)
+```
+The newly attached image shows two official Game Boy Advance back sprites, enlarged 12 times. Use them ONLY as a reference for the GRAPHICS and the CROP: sprite size, pixel size, how large the head is, and where the body is cut off. Do NOT copy anything about the people or their clothes.
+
+Now draw the back sprite of the character you just made, with exactly the same hair, outfit and colors: seen from behind, turned slightly to the right, close by, shown from the head to the waist only, cut off flat at the bottom edge. The figure is about 50 to 60 pixels tall on a 64×64 pixel grid and the head with hair is about 25 pixels tall. The big shape of the outfit must be clearly recognizable from behind. One hand is raised, ready to throw a Poké Ball.
+
+At most the same 15 flat colors, nearly black outline, hard-edged shading, no gradients, no anti-aliasing, pixels as large and chunky as in the attachment. Show only this character, enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no text.
+```

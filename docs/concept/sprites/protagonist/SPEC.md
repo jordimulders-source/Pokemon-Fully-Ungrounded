@@ -24,6 +24,10 @@ Zelfde rode draad (verkeerd voorbereid), maar nu is het reisding de hele outfit 
 
 **Ontdekken (voorstel):** op het titelscherm beweegt 's nachts soms één ster verkeerd. Druk je dan op een knop (niet Start of A), dan landt hij en staat de alien als extra keuze bij de personages.
 
+## Meting ronde 1: importeerbaar? (`meting/meet.py`, beeld `meting/r1_op_64.png`)
+- Zuiver raster van precies 8 beeldpixels; figuren 109–124 eigen pixels hoog, dus twee keer zo fijn als GBA. Halveren geeft front 55–57 hoog (Brendan en May: 55) en 14–15 kleuren: technisch importeerbaar.
+- Verlies bij halveren: gezicht (ogen worden vlekken), handen en Poké Ball. Daarnaast doffer van kleur dan Brendan en May, zachtere omlijning, en de rug van verder weg getekend (kop kleiner, tot onder de heup).
+
 ## Techniek
 - Gemini tekende ronde 1 op een raster van ±8 beeldpixels (128×128): halveren past in 64×64.
 - `playerGender` blijft M/V (teksten gebruiken het overal); het uiterlijk komt in een nieuw veld achteraan SaveBlock1.

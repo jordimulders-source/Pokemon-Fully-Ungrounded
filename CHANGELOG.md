@@ -8321,3 +8321,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1822] - Protagonist ronde 2: gekkere outfits (voorstel)
 - Jordi over V1 en M2: "een beetje saaie designs, pokemon gaat vaak wat gekker met de fashion"; M2 "lijkt echt 100% op een andere game character".
 - Alle acht ontwerpen opnieuw: de hele outfit draait om een idee (`docs/concept/sprites/protagonist/SPEC.md`), nieuwe Gemini-prompts voor V1 De Koffer en M2 De Jetlag. Beelden van ronde 1 in `r1/`.
+
+### [v.0.0.1823] - Protagonist: importtest en prompts met Brendan en May als grafisch voorbeeld
+- Jordi: "check vooral in hoeverre de sprites importeerbaar zijn"; "ze moeten niet op brendan en may lijken, maar puur qua graphics". Ronde 1 is te halveren naar 64×64 met 15 kleuren, maar gezicht en handen verliezen detail (`docs/concept/sprites/protagonist/SPEC.md`). Nieuwe prompts met twee bijlagen in `PROMPTS.md`.

@@ -1274,6 +1274,37 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Technisch:** de animatie van Revelation Dance is nu voor elke vorm geel; per type kleuren kan los hiervan.
 - **Open:** ronde 1 en de lore (Jordi); daarna Pokédex, learnsets, TM's en egg moves.
 
+### Jynx (regional) (sirene; Smoochum → Jynx; Fairy/Dark)
+- **Al besloten (25 nov, `sprites/jynx_regional/SPEC.md`; Jordi, letterlijk):** "een regional form van jynx, gebaseerd op sirenes uit de odyssee"; "vogelvrouw, zoals in de odyssee"; Fairy/Dark; "Smoochum blijft gewoon" (Ice/Psychic, evolueert in deze Jynx). Geen nieuwe cry.
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 65/50/35/115/95/95 (455); Oblivious / Forewarn; Smoochum evolueert op lv 30; Human Shape; 1,4 m / 40,6 kg.
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 45, EXP 159, EV Sp. Atk 2, Medium Fast, Human-Like, 25 cycli, 100% vrouwelijk. Egg moves lopen via Smoochum.
+- **Smoochum staat nog uit in de ROM** (`P_FAMILY_JYNX FALSE`, samen met de gewone Jynx): bij het invoeren alleen Smoochum aanzetten, met een evolutie naar `SPECIES_JYNX_REGIONAL`.
+- **Verdedigend (uit `types_info.h`):** zwak voor Poison, Steel, Fairy en Cosmic; Ghost ×½, Dark ×¼; immuun voor Dragon en Psychic.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open, advies overal A):**
+  - Stats: A 75/55/60/125/90/100 (505, special sweeper; 50 boven het origineel, omdat onze andere eindvormen rond 500-530 zitten; wijkt af van het patroon "zelfde totaal"); B precies die van het origineel (455).
+  - Abilities: A Punk Rock / Forewarn (Punk Rock: eigen geluidsmoves x1,3, geluidsmoves tegen haar x0,5; Forewarn houdt ze van het origineel: de sirenes in de Odyssee zeggen alles te weten wat er op aarde gebeurt); B Oblivious / Forewarn (zoals het origineel).
+  - Evolutie: lv 30, zoals het origineel.
+  - Signature move: A **Siren Song** (Dark, special, 80, 100%, 10 PP, geluidsmove, bij de evolutie; het doel kan niet meer vluchten of wisselen: wie haar hoort, vaart niet verder; samen met Perish Song, dat Jynx al leert, een echte val); B geen.
+  - Categorie: A Siren, B Songstress.
+  - Maten: 1,4 m / 32,0 kg (zelfde lengte, lichter: half vogel).
+  - Lore (voorstel, geen woorden van Jordi): ze zingt vanaf kliffen aan zee en belooft iedere luisteraar precies wat die het liefst wil weten (zo lokken ze Odysseus ook: met kennis, niet met schoonheid).
+  - Pokédex: "It sings from sea cliffs, promising each / listener whatever they most want to know. / Few who stop to hear the answer ever / sail on."
+- **Open:** ronde 1 en de lore (Jordi); daarna learnset en TM's.
+
+### Pincurchin (regional; potloodzee-egel × zeemijn; Electric → Poison/Rock)
+- **Al besloten (9–23 nov; `sprites/pincurchin_regional/SPEC.md`):** "poison/rock"; "hij wordt hybride, lijkend op een soort onderwater mijn"; "blijft pincurchin, geen evolutie"; gladde staafjes als stekels, drie mijnhoorns, Pincurchins eigen gezicht. De gewone Pincurchin zit niet in de game. Geen nieuwe cry.
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 48/101/95/91/85/15 (435); Lightning Rod / Electric Surge; categorie Sea Urchin; 0,3 m / 1,0 kg.
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 75, EXP 152, EV Attack 2, Medium Fast, Water 1/Amorphous, 20 cycli, 50% vrouwelijk.
+- **Verdedigend (uit `types_info.h`):** Ground ×4; Water, Steel en Psychic ×2; resisteert Normal, Flying, Fire, Bug, Fairy en Cosmic, Poison ×¼.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open):**
+  - Stats: A 75/115/125/75/95/15 (500; bewust hoger dan het origineel, want hij evolueert niet en moet de hele game mee kunnen), B 60/100/115/55/90/15 (435, zelfde totaal als het origineel, zoals bij alle officiële vormen). Allebei een heel trage, fysieke muur die terugslaat.
+  - Abilities: A nieuwe ability **Contact Mine** / Solid Rock. Contact Mine: de eerste tegenstander die hem met een contactmove raakt verliest 1/3 van zijn max HP; één keer per keer dat hij het veld op komt, na wisselen staat de mijn weer scherp. Solid Rock dempt de Ground ×4. B Aftermath / Solid Rock (bestaande abilities; Aftermath ontploft pas als hij KO gaat). Toxic Debris is niet voorgesteld: die heeft de Glimmet-lijn al, die ook Rock/Poison is.
+  - Signature move: A geen (de ability is al eigen; Explosion en Self-Destruct in de learnset), B **Depth Charge** (Rock, fysiek, 100, 100%, 10 PP, priority −3): hij gaat op scherp staan en slaat laat in de beurt toe; wie hem voor die tijd met contact raakt wordt zwaar vergiftigd (werkt zoals Beak Blast).
+  - Categorie: A Sea Mine, B Sea Urchin (zoals het origineel).
+  - Maten: 0,5 m / 15,0 kg (origineel 0,3 m / 1,0 kg; steen is zwaarder).
+  - Advies: overal A.
+- **Open:** ronde 1 en de lore (Jordi); daarna Pokédex, learnset, TM's en egg moves.
+
 ### Mime-lijn (Mime Jr. → Mr. Mime, regional → Mr. Prime; Psychic/Fairy → Fighting/Psychic → Fighting/Psychic)
 - **Al besloten (9–25 nov; `sprites/mrmime_regional/SPEC.md`, `sprites/mr_prime/SPEC.md`; Jordi, letterlijk):** Mime Jr. blijft gewoon · Mr. Mime = bokser: "ja van die vroege rocky marciano achtige boksers", "hij moet meer gentlemanly", "Hij moet geen bokshandschoenen hebben juist, ingetapete vingers" · Mr. Prime: "een oude gentleman wordt met een wandelstok" (bartitsu), naam "hilarisch en perfect", "mr rime is een jolly danser en mr prime wordt een volledige gentleman qua pose", "Kaarsrecht met de stok klaar om te vechten" · beide Fighting/Psychic. Mr. Prime heeft een eigen cry, Mr. Mime niet.
 - **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** Mr. Mime 40/45/65/100/120/90 (460), Galar-Mr. Mime 50/65/65/90/90/100 (460), Mr. Rime 80/85/75/110/100/70 (520). Mr. Mime Soundproof / Filter; Mr. Rime Tangled Feet / Screen Cleaner. Mime Jr. → Mr. Mime als hij Mimic kent (lv 32); Galar-Mr. Mime → Mr. Rime lv 42. 1,3 m / 54,5 kg en 1,5 m / 58,2 kg. Categorie Barrier / Comedian.
@@ -1303,6 +1334,21 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Gekozen (Jordi, 21 dec, letterlijk):** "Alles overnemen" (alle adviezen). In de ROM en de battle sim: stats A 95/145/120/55/105/30 (550), Levitate / Drought, Solrock → Solclipse lv 40 met een Lunatone of Lunacrim in het team, categorie Eclipse, 2,0 m / 310,0 kg, learnset en TM's zoals voorgesteld. Claude: EV Attack 3, Pokédex-schaal voor 2,0 m.
 - **Lore (Jordi, 21 dec, letterlijk):** "Solclipse lore is dat die aan het einde van zijn levensduur zit en daarom uit elkaar is gebrokkeld en eclipsed, maar dat duurt nog duizenden jaren".
 - **Pokédex (Claude, naar de lore; in de ROM):** "It is at the end of its life span, so it has crumbled apart and become eclipsed. Even so, its end is still thousands of years away." **Helemaal compleet** (geen `// VOORLOPIG`).
+
+### Regiaqua (Water) en Regicosmo (Cosmic)
+- **Al besloten (27 nov; `sprites/regiaqua/SPEC.md`, `sprites/regicosmo/SPEC.md`):** Regiaqua = draaikolkgolem diep in een trog, armen zweven los; Regicosmo = losse hemellichamen in golemvorm, zijn zeven stippen zijn een kaart van zijn eigen lichaam. Beide monotype.
+- **Jordi (22 dec, letterlijk):** "Voor lore moet je even helpen mer de andere Regis" · op het voorstel: "Toffe ideeën.  Hebben regis signatures? Alleen eleki en drago toch? Dan kan het wel. En akkoord met de stats". (Regigigas heeft er ook een: Crush Grip; Regirock, Regice en Registeel niet.)
+- **Lore (Claude; "Toffe ideeën"):** elke Regi is één materiaal met één geheim. *Regiaqua, het litteken van de continenten:* toen Regigigas de continenten versleepte scheurde de zeebodem open en stortte de zee erin; van die draaikolk maakte hij Regiaqua. Niemand hoefde hem op te sluiten, de diepte is zijn slot; zijn stippen zijn het enige licht daar beneden. *Regicosmo, het origineel:* ouder dan Regigigas en niet door hem gemaakt; Regigigas maakte de anderen naar zijn voorbeeld en nam de zeven stippen over zonder te weten dat het een kaart was. Past bij Registeel ("metaal niet van deze aarde"). In de game een theorie, geen feit.
+- **In de ROM:** categorie Trench / Orrery; stats (HP/Atk/Def/SpA/SpD/Spe) Regiaqua **80/200/100/50/100/50**, Regicosmo **80/50/100/200/100/50** (580; Defense, Sp. Def, Speed en HP 200 waren al van Regirock, Regice, Regieleki en Regidrago); 2,2 m / 300 kg en 2,4 m / 120 kg; genderloos, geen eieren, catch rate 30, EXP 290, Slow, EV 3 in de hoogste stat (technisch: Claude, naar Regieleki).
+- **Abilities:** Clear Body + **Maelstrom** (Regiaqua, nieuw: wie hem raakt met contact komt vast te zitten zoals bij Whirlpool, altijd) / **Celestial Body** (Regicosmo, nieuw: contactmoves doen halve schade; zelfde effect als Lucario's Aura Guard).
+- **Signature moves:** **Crush Depth** (Water, fysiek, 80, 100%, 10 PP, geen contact, verlaagt altijd Defense) en **Alignment** (Cosmic, special, 130, 100%, 5 PP, raakt twee beurten later zoals Future Sight, gaat door Protect). Animaties r1, wachten op Jordi: `docs/concept/moves/crush_depth/r1/`, `docs/concept/moves/alignment/r1/`.
+- **Voorstel learnsets (Claude, 22 dec; open), opbouw als Regieleki/Regidrago:**
+  - Regiaqua: 1 Aqua Jet · 1 Whirlpool · 6 Curse · 12 Ancient Power · 18 Waterfall · 24 Aqua Ring · 30 Superpower · 36 Crush Depth · 42 Hammer Arm · 48 Aqua Tail · 54 Thrash · 60 Lock-On · 66 Wave Crash · 72 Giga Impact · 78 Explosion.
+  - Regicosmo: 1 Stardust · 1 Gravity · 6 Swift · 12 Ancient Power · 18 Pulsar · 24 Cosmic Power · 30 Power Gem · 36 Alignment · 42 Laser Beam · 48 Space Junk · 54 Meteor Beam · 60 Lock-On · 66 Zap Cannon · 72 Hyper Beam · 78 Explosion.
+- **Voorstel TM's (Claude, 22 dec; open):** samen: Calm Mind, Toxic, Hidden Power, Rain Dance, Hyper Beam, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Earthquake, Brick Break, Rock Tomb, Stone Edge, Heavy Slam, Thunder Wave; HM Strength, Rock Smash. Regiaqua ook Scald, Ice Beam, Blizzard, Hail, Icy Wind, Drain Punch, Bulk Up, Super Splash; HM Surf, Waterfall, Dive. Regicosmo ook Light Screen, Reflect, Sandstorm, Stealth Rock, Thunderbolt, Thunder, Charge Beam, Psychic, Flash Cannon, Power Gem, Earth Power, Focus Blast, Laser Beam, Trick Room; HM Flash.
+- **Voorstel Pokédex (Claude, 22 dec; open):** Regiaqua A "When the continents were pulled apart, / the sea rushed into the torn seafloor. / Regigigas is said to have shaped this / Pokémon from the whirlpool that formed."; B (zonder Regigigas) "When the continents were pulled apart, / the sea rushed into the torn seafloor. / The whirlpool that formed there never / stopped turning, and one day it woke up." Regicosmo "The dots on its body are a map of itself. / One theory holds that it is the oldest of / its kind, and that the others were made / by someone who copied its dots."
+- **Aandachtspunt:** van de bestaande legendaries komen voorlopig alleen Mew, Mewtwo en Zarude in de game (22 okt); de andere Regi's zijn er dus zelf niet.
+- **Nog open:** learnsets, TM's, Pokédex, oordeel over de animaties; plek in de wereld bij de kaarten.
 
 ### Hitmongroove (evolutie van Hitmontop, capoeira; Fighting/Ground) — helemaal compleet
 - **Al besloten (5–7 nov, `IDEEEN.md` → Hitmontop-evolutie, `sprites/hitmontop_evo/SPEC.md`; Jordi, letterlijk):** gewone evolutie van Hitmontop, geen regional form: "zijn japanse naam is zelfs capoeira gebaseerd, dus we gaan hem alleen evolven". Hoorn: "een veel kleiner onderdeel, niet meer functioneel, want de evolutie is zo goed geworden met handen en voeten dat het niet meer nodig is". Type: "dark vind ik niet passen. Ik denk ground het beste omdat die telkens aan de grond zit".

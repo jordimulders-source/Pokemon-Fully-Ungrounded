@@ -7840,3 +7840,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1722] - Kaartprototypes ronde 2: Watervalstad in twee stijlen
 - Jordi over ronde 1: "ik vind dit saai en vanilla". Nieuwe plattegrond met vier hoogtes, drie watervallen, bruggen en een lagune, twee keer gebouwd: met Emerald-tegels en in een volledig eigen tekenstijl (ook Center, Mart en gym). Plus dezelfde eigen tegels als hoogland, sneeuw en nacht.
 - Alleen beelden (`docs/concept/kaarten/proto2/`), niet in de ROM; wacht op Jordi. De eigen stijl is nog te groot voor een tileset (1478 tegels, 29 paletten; grens 1024 en 13).
+
+### [v.0.0.1723] - Realm Trio-thema: versie H, spannender akkoorden (22 dec)
+- Jordi over G: "Beter. Alleen nu is de akkoordprogressie te veilig. De eerste lijn klopt, maar de rest is daarna net teveel hetzelfde voor de 3 lijnen erna (of noem je dat maten)".
+- Song 638 `MUS_FU_VS_TRIO_H` (`trio_theme.py h`): lijn 1 van het thema gelijk, lijn 2-4 nieuwe melodie en akkoorden (Am-F, Dm-Bb, C-D), middendeel in G-mineur, klimmende canon. 0 overlopen, piek 116/127. Preview `fu_vs_trio_nieuw_h.mp3`. Wacht op Jordi.

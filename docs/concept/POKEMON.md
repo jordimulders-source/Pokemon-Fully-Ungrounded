@@ -920,16 +920,16 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Signature move: A **Crescendo** (Fairy, fysiek, geluid, 40, elke beurt op rij sterker; profiteert in het begin van Technician), B **Downbeat** (Fairy, fysiek, 60, 100%, slag met de vinger, profiteert van Technician), C geen. De repo heeft nog geen fysieke Fairy-move van 60 of lager.
 - **Lore Krickestro (Jordi, 21 dec, letterlijk):** "Krickestro is a true maestro of music, wherever it goes, it starts orchestrating and it is able to make every pokemon sing or play music"
 - **Gekozen (Jordi, 21 dec, letterlijk):** "maestro vind ik leuk, level 38, als signature move wil ik een echte orkest concert maestro achtige move". In de ROM: categorie Maestro; Technician / **Maestro** (nieuwe ability: geluidsmoves rekenen met Attack en de Attack-stages; de move blijft special en raakt dus Sp. Def; test `test/battle/grounded/fu_maestro.c`); Kricketune → Krickestro lv 38. Crescendo en Downbeat (ronde 1) vervallen.
-- **Voorstel Pokédex (Claude, 21 dec; open):** "A true maestro of music. Wherever it / goes, it starts orchestrating. It can / make any Pokémon sing or play music."
+- **Pokédex (Claude, 21 dec; akkoord 22 dec):** "A true maestro of music. Wherever it / goes, it starts orchestrating. It can / make any Pokémon sing or play music."
 - **Voorstellen signature move ronde 2 (Claude, 21 dec; keuze open), allemaal Fairy en geluid, dus met Attack via Maestro:**
   - A **Grand Symphony** (special, 50, 100%, 10 PP, raakt alle tegenstanders): het eigen team is het orkest; +10 power voor elke teamgenoot die nog kan vechten (max. 100 met een vol team).
   - B **Concerto** (special, 100%, 10 PP): drie delen, drie beurten achter elkaar: 50, 80 en een finale van 130; hij zit er zolang aan vast.
   - C **Concert Hall** (status, 10 PP): vijf beurten lang wordt het veld een concertzaal: geluidsmoves van iedereen 1,5× zo sterk.
 - **Gekozen (Jordi, 22 dec, letterlijk):** "Concerto lijkt me tof, maak daar een goede animatie bij en zorg dat die iets meer scaled, want nu is die vrij zwak toch? nog geen 90 per beurt". In de ROM: **Concerto** (Fairy, special, geluid, 100%, 10 PP): drie beurten vast met 60, 110 en 170 (samen 340, gemiddeld 113). Missen, Protect of niet kunnen bewegen breekt het concert af; daarna begint het weer bij deel 1. Deel 1 krijgt met Technician 1,5× (90); met Maestro rekent hij met Attack. Test `test/battle/grounded/fu_concerto.c`.
 - **Animatie Concerto r1 goedgekeurd (Jordi, 22 dec: "Animatie goedgekeurd"):** per beurt een eigen deel van hetzelfde concert, met eigen orkestmuziek: `docs/concept/moves/concerto/r1/`.
-- **Voorstel learnset (Claude, 22 dec; open):** bij de evolutie Concerto · 1 Concerto, Growl, Bide, Struggle Bug, Bug Bite, Disarming Voice · 10 Fury Cutter · 14 Leech Life · 18 Sing · 22 Focus Energy · 26 Slash · 30 X-Scissor · 34 Screech · 42 Play Rough · 46 Bug Buzz · 50 Perish Song · 54 Swords Dance · 58 Hyper Voice · 64 Boomburst. Tot lv 34 gelijk aan Kricketune; met Maestro rekenen Concerto, Disarming Voice, Bug Buzz, Hyper Voice en Boomburst met Attack.
-- **Voorstel TM's (Claude, 22 dec; open):** alles van Kricketune plus Play Rough, Dazzling Gleam, U-turn en Snarl. Egg moves: geen, de lijn heeft ze nu ook niet.
-- **Open:** Pokédex, stats, maten, learnset, TM's.
+- **Learnset (Claude, 22 dec; akkoord):** bij de evolutie Concerto · 1 Concerto, Growl, Bide, Struggle Bug, Bug Bite, Disarming Voice · 10 Fury Cutter · 14 Leech Life · 18 Sing · 22 Focus Energy · 26 Slash · 30 X-Scissor · 34 Screech · 42 Play Rough · 46 Bug Buzz · 50 Perish Song · 54 Swords Dance · 58 Hyper Voice · 64 Boomburst. Tot lv 34 gelijk aan Kricketune; met Maestro rekenen Concerto, Disarming Voice, Bug Buzz, Hyper Voice en Boomburst met Attack.
+- **TM's (Claude, 22 dec; akkoord):** alles van Kricketune plus Play Rough, Dazzling Gleam, U-turn en Snarl. Egg moves: geen, de lijn heeft ze nu ook niet.
+- **Compleet (Jordi, 22 dec: "Alles akkoord"):** stats 90/120/80/60/75/105 (530, HP/Atk/Def/SpA/SpD/Spe), EV Attack 3, 1,7 m / 45,0 kg, Pokédex, learnset en TM's in de ROM en de battle sim. Geen `// VOORLOPIG` meer.
 
 ### Lunacrim (evolutie van Lunatone, bloedmaan; Rock/Cosmic)
 - **Al besloten:** Rock/Cosmic (Jordi, 21 nov); "hij is nu de brokkelende blood moon. Hij behoudt alleen oog en neus" (Jordi, 22 nov, `sprites/lunatone_evo/SPEC.md`); signature Crimson Moon (Cosmic, special, 90/100, 10 PP, heelt de helft van de schade, ×1,5 's nachts; Jordi, 20 dec, `COSMIC.md`), in de code met animatie. Tegenhanger: Solclipse (Solrock).
@@ -990,9 +990,9 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Maten: Volugo 1,2 m / 14,0 kg, Batango 1,5 m / 20,0 kg.
 - **Besloten (Jordi, 22 dec, letterlijk, in het Volugo-gesprek):** "op level 35 en naast elkaar, moeten 2 hele andere pokemon worden qua stats en moves. Reckless/Motor Drive akkoord, Batango anders, signature moves niet nodig." In het Batango-gesprek: "geen signature move".
 - **Lore Volugo (Jordi, 22 dec, letterlijk):** "Volugo is the best glider in the pokemon universe, it outspeeds many fliers, because it doesn't have to flap its wings, it knows exactly which windstromen (engels woord kwijt) te volgen om continu hoogte te blijven krijgen" (= air currents).
-- **In de ROM (22 dec):** Emolga evolueert op lv 35: overdag Volugo, 's nachts Batango. Volugo: Wingsuit, Pokédex naar de lore, Reckless / Motor Drive, 70/115/60/60/65/140 (510; sneller dan Crobat en Swellow met 130), 1,2 m / 14,0 kg, EXP 180, EV Speed 2. Stats, categorie en maten heeft Claude ingevuld; Jordi heeft ze nog niet bevestigd.
-- **Volugo, voorstel learnset (Claude, 22 dec; keuze open).** Geen vleugelslagmoves, want hij klappert niet: 0 Floaty Fall · 1 Floaty Fall, Tailwind, Defog, Detect, Thunder Shock · 4 Quick Attack · 7 Tail Whip · 10 Charge · 13 Spark · 16 Pursuit · 19 Double Team · 22 Shock Wave · 26 Electro Ball · 30 Acrobatics · 34 Light Screen · 36 Agility · 39 Take Down · 42 Wild Charge · 45 U-turn · 48 Updraft · 52 Brave Bird · 56 Double-Edge · 60 Extreme Speed · 64 Volt Tackle.
-- **Volugo, voorstel TM's (Claude, 22 dec; keuze open):** die van Emolga, plus Brave Bird, Updraft, Iron Head en Hyper Beam. Egg moves via Emolga.
+- **In de ROM (22 dec):** Emolga evolueert op lv 35: overdag Volugo, 's nachts Batango. Volugo: Wingsuit, Pokédex naar de lore, Reckless / Motor Drive, 70/115/60/60/65/140 (510; sneller dan Crobat en Swellow met 130), 1,2 m / 14,0 kg, EXP 180, EV Speed 2.
+- **Volugo: "Volugo akkoord" (Jordi, 22 dec, letterlijk; op stats, learnset en TM's, alles staat in de ROM).** Learnset: 0 Floaty Fall · 1 Floaty Fall · 1 Tailwind · 1 Defog · 1 Detect · 1 Nuzzle · 1 Tail Whip · 5 Double Team · 10 Quick Attack · 15 Thunder Shock · 18 Shock Wave · 20 Charge · 20 Air Cutter · 25 Acrobatics · 30 Spark · 35 Encore · 36 Agility · 39 Take Down · 42 Wild Charge · 45 U-turn · 48 Updraft · 52 Brave Bird · 56 Double-Edge · 60 Extreme Speed · 64 Volt Tackle. Tot lv 35 gelijk aan Emolga (Jordi, 22 dec: "Trek Volugo gelijk"; de eerste versie volgde een andere Emolga-lijst dan die in de game).
+- **Volugo, TM's:** die van Emolga, plus Brave Bird, Updraft, Iron Head en Hyper Beam. Egg moves via Emolga.
 - **Lore Batango (Jordi, 22 dec, letterlijk):** "Batango heeft zoveel geglide dat die ontzettend comfortabel is geworden in op zijn kop hangen. Hij komt op een dag misschien 10% van de tijd in een normale positie terecht, hij vliegt zelfs ondersteboven"
 - **Batango, voorstellen ronde 2 (Claude, 22 dec; vervangt ronde 1 voor Batango):**
   - Categorie A "Upside Down", B "Fruit Vampire".
@@ -1003,20 +1003,20 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Learnset: Topsy-Turvy bij evolutie en op lv 1; Emolga-moves op hetzelfde level zonder Agility; nieuw 38 Parabolic Charge, 43 Slack Off, 47 Giga Drain, 53 Air Slash, 58 Hurricane.
   - TM's: die van Emolga zonder U-turn en Wild Charge; erbij Giga Drain, Shadow Ball, Reflect, Trick Room, Hyper Beam, Updraft. Geen eigen egg moves (via Emolga).
 - **Besloten Batango (Jordi, 22 dec, letterlijk):** "fruit vampire en contrary/unaware, akkoord verder, maar nog wat meer status moves". Ronde 2 staat zo in de ROM en de battle sim: Fruit Vampire (veld vergroot naar 13 letters), Contrary / Unaware, de rest zoals voorgesteld (ook overdag/'s nachts), EXP 179, EV HP 2 (Claude). Extra statusmoves (keuze Claude): lv 1 Confuse Ray, 36 Yawn, 41 Eerie Impulse, 55 Strength Sap. **Batango is compleet** (geen `// VOORLOPIG`).
-- **Open:** Volugo: stats bevestigen, learnset en TM's.
+- **Open:** niets, allebei compleet.
 
-### Bibuilder (Bibarel-evolutie, bouwvakker-bever; Water/Fighting)
+### Bibuilder (Bibarel-evolutie, bouwvakker-bever; Water/Fighting) — helemaal compleet
 - **Al besloten (23–24 nov, `sprites/bibarel_evo/SPEC.md`):** "druk baasje, heel hard aan het werk, zoals echte bevers"; helm en tuinbroek zijn vacht, geknaagde stam als potlood, pylonstaart.
 - **Lore (Jordi, 21 dec, letterlijk):** "Lore is dat Bibuilder de voorman is in hele groepen van Bibarels en dat hij ontzettend goed is in het regelen van de bouw en ervoor zorgt dat het altijd perfect lukt".
 - **Gekozen (Jordi, 21 dec, letterlijk):** "Overal A met Demolition" (op het voorstel van Claude). In de ROM en de battle sim:
-  - Categorie Builder (Foreman past misschien beter bij de lore, Jordi kiest). Pokédex naar de lore: "The foreman of whole groups of Bibarel. It runs the building work so well that every dam turns out perfectly." (vervangt Pokédex A, die de lore tegensprak).
+  - Categorie Foreman (Jordi, 22 dec; eerst Builder). Pokédex naar de lore: "The foreman of whole groups of Bibarel. It runs the building work so well that every dam turns out perfectly." (vervangt Pokédex A, die de lore tegensprak).
   - Stats 95/115/85/55/80/75 (505; HP/Atk/Def/SpA/SpD/Spe), EV Attack 3.
   - Abilities Foundation / Unaware. **Foundation** (nieuw, `ABILITY_FOUNDATION`): bij elke binnenkomst ligt de eerste laag van zijn Beaver Dam er al (+1 Defense en Sp. Def; de dam breekt ook gewoon als hij flauwvalt).
   - Evolutie: Bibarel gebruikt 10× Beaver Dam en gaat dan een level omhoog (geen minimumlevel; Bibarel leert de move op lv 15).
   - **Demolition** (nieuw, signature; Water, fysiek, 60, 100%, 10 PP, geen contact): +30 power per laag van zijn eigen dam (max. 150); daarna zijn de lagen en hun bonus weg en komt er geen vloed meer. Zonder dam gewoon 60. Lagen van Stockpile tellen niet. Raakt hij niet, dan is de dam ook weg (zoals Spit Up).
   - Water 1/Field, 50% vrouwelijk, 1,6 m / 95,0 kg; catch rate 45, EXP 253, Medium Fast, 15 cycli (technische velden: Claude).
-- **Animatie Demolition r1** (`docs/concept/moves/demolition/r1/`): zijn dam (1–3 lagen) staat er, hij slaat hem in twee klappen kapot, de stammen vliegen tollend op het doelwit met water erachteraan; bij drie lagen een hele vloedgolf. Wacht op Jordi.
-- **Voorstel learnset, TM's en egg moves (Claude, 21 dec; open).** Bibarel-moves op hetzelfde level, nieuw = *schuin*:
+- **Animatie Demolition r1** (`docs/concept/moves/demolition/r1/`): zijn dam (1–3 lagen) staat er, hij slaat hem in twee klappen kapot, de stammen vliegen tollend op het doelwit met water erachteraan; bij drie lagen een hele vloedgolf. Goedgekeurd (Jordi, 22 dec: "Alles goed, Foreman").
+- **Learnset, TM's en egg moves (goedgekeurd, Jordi, 22 dec: "Alles goed, Foreman"; in de ROM en de battle sim).** Bibarel-moves op hetzelfde level, nieuw = *schuin*:
   - Evolutie *Demolition*; lv 1 *Demolition*, Beaver Dam, Water Gun, Aqua Jet, *Rock Smash*, Tackle, Growl; 5 Defense Curl; 9 Rollout; 13 Headbutt; 18 Taunt; 23 Yawn; *26 Brick Break*; 28 Crunch; *31 Liquidation*; 33 Take Down; 38 Super Fang; *40 Body Press*; 43 Swords Dance; *46 Hammer Arm*; 48 Amnesia; *50 Wood Hammer*; 53 Superpower; *56 Wave Crash*; 58 Curse.
   - TM's: alles van Bibarel, plus Brick Break, Bulk Up, Rock Tomb, Drain Punch, Close Combat, Earthquake, High Horsepower, Knock Off, Wood Hammer, Focus Blast.
   - Egg moves: geen eigen; uit het ei komt Bidoof.
@@ -1036,7 +1036,25 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Voorstel Pokédex (Claude, 22 dec; open):** "The ultimate hero among Ledyba and / Ledian. It has helped so many that several / planets know it. In flight, it looks just / like a shooting star."
 - **Voorstel learnset (Claude, 22 dec; open; Ledians moves op hetzelfde level, nieuw vet):** 0 **Hero Dive** · 1 **Hero Dive, Shooting Star, Helping Hand, U-turn**, Fire Punch, Ice Punch, Thunder Punch, Tackle, Supersonic, Swift · 5 Supersonic · 8 Swift · 12 Light Screen, Reflect, Safeguard · 15 Mach Punch · 20 Roost · 24 Struggle Bug · 29 Baton Pass · 30 Pollen Haze · 33 Agility · 38 Bug Buzz · **40 Lunge** · 42 Air Slash · **44 Meteor Mash** · 47 Double-Edge · 52 Drain Punch · **55 Tailwind** · 58 Comet Punch · **64 Supernova**.
 - **Voorstel TM's (Claude, 22 dec; open):** alles van Ledian, plus Bulk Up, Close Combat, X-Scissor en Fly. Egg moves lopen via Ledyba.
-- **Open:** alle keuzes hierboven.
+- **Gekozen (Jordi, 22 dec):** op alle punten het advies overgenomen (knop "Jouw advies overnemen"). In de ROM en de battle sim: categorie Superhero; Iron Fist / **Last Hope** (nieuwe ability); 75/130/65/40/110/110 (HP/Atk/Def/SpA/SpD/Spe, 530), EV Attack 3; Ledian → Ledinaut lv 38; 1,7 m / 52,0 kg; Pokédex, learnset en TM's zoals voorgesteld.
+- **Last Hope, uitwerking (Claude):** Attack +1 als hij binnenkomt in de beurt waarin een teamgenoot is uitgeschakeld of de beurt erna (zelfde teller als Retaliate); later niet meer. Test `test/battle/grounded/fu_last_hope.c`.
+- **Helemaal compleet** (geen `// VOORLOPIG`).
+
+### Silicobra-lijn (Uyuni; Silicobra (regional) → Salticonda; Ground/Electric → Ground/Electric)
+- **Al besloten (3–5 nov, `sprites/silicobra_uyuni/ONTWERP.md`, `sprites/salticonda/SPEC.md`):** Ground/Electric; loom en traag, "Wat meer een wall"; Salticonda: "Ik wil er echt een bulky wall van maken, goede def en HP stat", "een Runerigus idee", opgerold als zoutkegel. Ability (Jordi, 5 nov): "hij mag best erg sterk zijn, maar dan wel erg defensief. Dus dat zout het vriespunt van water verlaagt, dan wordt ijs dus ook water en water laadt hem op. Dus we kunnen prima een ijs/water immuniteit geven en daar iets aan verbinden toch?"
+- **Stats Silicobra (Jordi, 22 dec, letterlijk):** "ik weet niet de originele stats, maar ik wil een beetje defensief". De originele zijn dat al, dus overgenomen: **52/57/75/35/50/46** (HP/Atk/Def/SpA/SpD/Spe, 315). In de ROM.
+- **Technische velden (Claude, 22 dec, gelijk aan Silicobra en Sandaconda, zoals bij officiële regional forms):** catch rate 255 / 120, EXP 63 / 179, EV Defense 1 / 2, Medium Fast, Field/Dragon, 20 cycli, 50% vrouwelijk. In de ROM.
+- **Uitgangspunt in de repo:** Silicobra evolueert op lv 32; Sandaconda 72/107/125/65/70/71 (510); allebei Sand Spit / Shed Skin; 2,2 m / 7,6 kg en 3,8 m / 65,5 kg.
+- **Ground/Electric verdedigend (uit `types_info.h`):** zwak voor Ground, Water, Grass, Ice en Cosmic; met de ability blijven Ground, Grass en Cosmic over. Immuun voor Electric; resisteert Poison, Rock, Flying en Steel.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open):**
+  - Nieuwe ability (hele lijn): immuun voor Ice en Water; zo'n aanval heelt 1/4 van zijn HP en laadt hem op (zijn volgende Electric-aanval ×2, zoals Charge). Naam A "Brine Battery", B "Brine Cell", C "Road Salt".
+  - Tweede ability: A Shed Skin (zoals het origineel; de zoutkorst laat los), B Sturdy.
+  - Stats Salticonda: A 110/75/135/70/95/25 (510, fysieke wall), B 100/70/125/85/110/20 (510, gelijkmatiger en met meer Sp. Atk voor de opgeladen Electric-aanval).
+  - Evolutie: A lv 32 (zoals Silicobra bij ons), B level-up op de zoutvlakte (kan pas als dat gebied er is).
+  - Categorie: A "Salt Snake" / "Salt Cone", B "Brine Snake" / "Battery".
+  - Maten: Silicobra 2,2 m / 10,0 kg, Salticonda 3,8 m / 90,0 kg (zelfde lengte als het origineel, zwaarder door het zout).
+  - Signature move: A geen (de ability is al eigen), B **Brine Spray** (Ground, special, 70, 100%, 10 PP): spuit pekel uit zijn neusgaten; de volgende Electric-aanval op dat doel doet dubbele schade, ook die van een partner.
+- **Open:** alles uit ronde 1, lore; daarna Pokédex, learnset, TM's, egg moves.
 
 ### Hitmongroove (evolutie van Hitmontop, capoeira; Fighting/Ground)
 - **Al besloten (5–7 nov, `IDEEEN.md` → Hitmontop-evolutie, `sprites/hitmontop_evo/SPEC.md`; Jordi, letterlijk):** gewone evolutie van Hitmontop, geen regional form: "zijn japanse naam is zelfs capoeira gebaseerd, dus we gaan hem alleen evolven". Hoorn: "een veel kleiner onderdeel, niet meer functioneel, want de evolutie is zo goed geworden met handen en voeten dat het niet meer nodig is". Type: "dark vind ik niet passen. Ik denk ground het beste omdat die telkens aan de grond zit".
@@ -1062,7 +1080,9 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Categorie: voorkeur nu B "Rhythm".
   - Evolutie C: Hitmontop levelt op een plek met muziek ("op bepaalde plekken van de wereld"); kan pas als die gebieden er zijn.
   - Learnset: 0 en 1 Batucada; 1 Teeter Dance, Triple Kick, Tackle, Feint, Helping Hand, Focus Energy, Fake Out; 4 Quick Attack; 8 Gyro Ball; 12 Detect; 16 Rapid Spin; 21 Wide Guard, Quick Guard; 24 Sucker Punch; 28 Agility; 32 Dig; 36 Close Combat; 40 Counter; 44 Endeavor (tot hier gelijk aan Hitmontop); 48 Encore; 52 Drill Run; 56 Swords Dance; 60 Uproar; 64 Victory Dance.
-- **Open:** animatie Batucada r1, Pokédex, categorie, stats, evolutie, maten, learnset, TM's, egg moves.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "batcuada goed, B, B, level 42 en A". Animatie Batucada r1 goedgekeurd. In de ROM: Pokédex B, categorie Rhythm, evolutie van Hitmontop op lv 42, stats 65/115/105/35/110/90 (520, EV Attack 2).
+- **Voorstel TM's (Claude, 21 dec; open):** Toxic, Hidden Power, Sunny Day, Rain Dance, Sandstorm, Protect, Return, Double Team, Facade, Secret Power, Rest, Sleep Talk, Swagger, Substitute, Hyper Beam, Double-Edge, Seismic Toss, Bulk Up, Swords Dance, Brick Break, Drain Punch, Close Combat, Rolling Thunder, Focus Blast, Fake Out, Knock Off, Earthquake, High Horsepower, Dig, Rock Tomb, Stone Edge, Strength, Rock Smash.
+- **Open:** maten (1,7 m / 62,0 kg), learnset, Triple Kick op lv 20 voor Hitmontop, TM's. Egg moves lopen via Hitmontop.
 
 ## Regional forms (besloten)
 - **Hitmontop: géén regional form, wel een nieuwe evolutie (capoeira), naam Hitmongroove** (Jordi, 7 nov) (Jordi, 5 nov: "zijn japanse naam is zelfs capoeira gebaseerd, dus we gaan hem alleen evolven"; Japans *Kapoerer*). De gewone Hitmontop blijft zoals hij is; hij krijgt een eigen, Braziliaans geïnspireerde evolutie die nog meer capoeira wordt. Hitmontop draait al op zijn kop (*pião de cabeça*), capoeira heeft ook de *ginga*, *bananeira*, *armada*, *negativa* en *meia lua*. **Zonder de rest van de Tyrogue-lijn.** Eerst alleen het ontwerp (Jordi, 5 nov: "ik wil puur naar design kijken, de rest komt daarna"). Richtingen in `IDEEEN.md` (5 nov): A mestre met berimbau (bananeira), B Besouro-kever (armada), C malandro (negativa). **Pose:** eenarmige handstand met V-split; **type Fighting/Ground** (Jordi 5 nov: "omdat die telkens aan de grond zit"; Dark past niet); ontwerp in `docs/concept/sprites/hitmontop_evo/SPEC.md`.

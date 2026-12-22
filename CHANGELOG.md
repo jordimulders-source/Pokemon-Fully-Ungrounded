@@ -7549,7 +7549,17 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe ability **Afterglow** (Gengas): moves x1,3 in de eerste beurt op het veld, ook na terugwisselen (2 tests, geslaagd).
 - Learnsets, TM's en egg moves van Claude (`POKEMON.md` → Dustly-lijn); Jordi mag nog wijzigen.
 
-### [v.0.0.1658] - Realm Trio in de ROM: Kunturay, Pumakay en Yakuray
+### [v.0.0.1658] - Poliwag-lijn (regional): Cinnabar, Quicksilver, stats en evoluties
+- Jordi: "Poison Touch en Cinnabar. Akkoord met A verder". Hele lijn Poison Touch / Cinnabar (nieuwe ability: wie hem met een Fire-aanval raakt is zwaar vergiftigd). Poliwrath 85/125/80/50/75/95 (510); Poliwag en Poliwhirl zoals het origineel. Evoluties lv 25 en Ice Stone; Tadpole / Harlequin / Harlequin.
+- Nieuwe move Quicksilver (Poison, fysiek, 40, 100%, 20 PP, +1 priority, vuistmove) met eigen animatie r1 (`docs/concept/moves/quicksilver/`), wacht op Jordi.
+- Voorstellen ronde 2 (Pokédex, learnsets, TM's, egg moves) in `POKEMON.md` → Poliwag-lijn. Getest: `test/battle/grounded/fu_cinnabar.c`.
+
+### [v.0.0.1659] - Lotad-lijn (gaucho): ronde 1 in de ROM, signature Malambo
+- Jordi: "Alles overnemen, lore is ook akkoord.  Stevige beuker". In de ROM en de battle sim: Lotad 50/45/45/25/50/25, Lombre 75/95/70/35/60/45, Ludicolo 100/120/95/40/80/65 (HP/Atk/Def/SpA/SpD/Spe), Own Tempo / Intimidate → Dancer / Intimidate, lv 14 en Sun Stone, Pampas Weed / Hothead / Laid-Back, 4,0 / 40,0 / 75,0 kg, EV's Attack 1/2/3, verder de technische velden van het origineel.
+- Nieuwe move **Malambo** (Ground, fysiek, 80, 100%, 10 PP, dansmove, Speed +1) met eigen animatie r1 (`docs/concept/moves/malambo/r1/`) en tests (`fu_malambo.c`).
+- Voorstellen ronde 2 (Pokédex, learnsets, TM's, egg moves) in `POKEMON.md` → Lotad-lijn (open).
+
+### [v.0.0.1660] - Realm Trio in de ROM: Kunturay, Pumakay en Yakuray
 - Jordi: "Nooit supereffectief voor Pumakay, lore klopt, bouw maar". In de ROM en de battle sim: stats (600), categorie (Upper World / Living World / Underworld), maten, Pokédex en technische velden.
 - Nieuwe abilities: **Upper Realm** (tegenstanders kunnen hun stats niet verhogen), **Living Realm** (Pumakay en zijn partner worden nooit supereffectief geraakt), **Lower Realm** (tegenstanders kunnen geen HP herstellen, ook niet met items). De AI houdt er rekening mee.
 - Nieuwe signature moves: **Sunfall** (Fire, fysiek 100, telt ook als Flying), **Reclaim** (Grass, special 90, plant Leech Seed), **Undertow** (Ghost, special 90, houdt 4 à 5 beurten vast). Animaties ronde 1 in `docs/concept/moves/{sunfall,reclaim,undertow}/r1/`, wachten op Jordi.

@@ -1196,7 +1196,17 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Categorie: A Pampas Weed / Hothead / Laid-Back, B Ranch Hand / Brawler / Gaucho.
   - Maten: zelfde lengte als het origineel, zwaarder: 4,0 / 40,0 / 75,0 kg.
   - Lore (voorstel, geen woorden van Jordi): Lotad groeit op de droge pampa in plaats van in vijvers en schuilt onder zijn eigen blad voor de zon. Lombre zoekt met iedereen ruzie. Ludicolo heeft niets meer te bewijzen en beslecht ruzies met een stampdans.
-- **Open:** alles van ronde 1 en de lore; daarna EV's (naar de gekozen stats), Pokédex, learnsets, TM's en egg moves.
+- **Gekozen (Jordi, 22 dec, letterlijk):** "Alles overnemen, lore is ook akkoord.  Stevige beuker" = overal A. In de ROM en de battle sim: stats A, Own Tempo / Intimidate → Dancer / Intimidate, lv 14 en Sun Stone, categorie, maten en **Malambo** (test `test/battle/grounded/fu_malambo.c`; animatie r1 in `moves/malambo/r1/`, wacht op Jordi). EV's Attack 1 / 2 / 3 (Claude, naar de stats).
+- **Voorstellen ronde 2 (Claude, 22 dec; keuze open; nog niet in de ROM):**
+  - Pokédex Lotad: "Instead of living in ponds, it grows on / the dry pampas. The broad leaf on its / head shades it from the sun."
+  - Pokédex Lombre: "It is always looking for trouble and / picks a fight with anyone it meets. / Even a passing glance can set it off."
+  - Pokédex Ludicolo: "It has nothing left to prove. When a / quarrel breaks out, it settles things / with a stomping dance."
+  - Learnset Lotad: 1 Astonish, Growl · 3 Mud-Slap · 6 Bullet Seed · 9 Sand Attack · 12 Headbutt · 15 Bulldoze · 18 Leech Seed · 21 Sunny Day · 24 Stomp · 27 Seed Bomb · 30 Synthesis · 33 Dig · 36 Take Down · 42 Earthquake.
+  - Learnset Lombre: 0 Fake Out · 1 Fake Out, Low Kick, Taunt, Astonish, Growl · 3 Mud-Slap · 6 Bullet Seed · 9 Sand Attack · 12 Headbutt · 15 Bulldoze · 16 Low Sweep · 18 Leech Seed · 20 Swagger · 21 Sunny Day · 22 Storm Throw · 24 Stomp · 26 Knock Off · 27 Seed Bomb · 30 Synthesis · 32 Stomping Tantrum · 33 Dig · 35 Drain Punch · 36 Take Down · 39 Scary Face · 42 Earthquake · 45 Close Combat.
+  - Learnset Ludicolo: 0 Malambo · 1 Malambo, Teeter Dance, Slack Off, Body Slam, Fake Out, Low Kick, Taunt, Astonish, Growl · 3 t/m 45 gelijk aan Lombre · 50 Superpower · 54 Victory Dance · 60 Headlong Rush.
+  - TM's hele lijn: Toxic, Hidden Power, Sunny Day, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Swords Dance, Bullet Seed, Solar Beam, Sandstorm, Earthquake, Dig, Rock Tomb, Strength, Rock Smash. Vanaf Lombre ook Taunt, Brick Break, Drain Punch, Bulk Up, Knock Off, Fake Out, Close Combat, High Horsepower, Stone Edge. Alleen Ludicolo ook Hyper Beam en Disco Inferno (dansmove).
+  - Egg moves: Counter, Flail, Tickle, Teeter Dance (allemaal van het origineel).
+- **Open:** ronde 2 en de animatie van Malambo.
 
 ### Staryu-lijn (Staryu → Starmie, regional; Fairy → Fairy/Psychic)
 - **Al besloten (27 nov; `sprites/staryu_regional/SPEC.md`):** koekjes: Staryu is een chocolate chip-koekje, Starmie een versierd koekje ("en staryu kan dan bijv chocolate chip zijn en starmie allerlei versieringen"); "fairy staryu en fairy/psychic starmie doen we". Serieus of grap staat nog open ("serieus/grap geen idee"). Geen nieuwe cries.
@@ -1251,7 +1261,17 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Poliwag: leeft in ijskoude bergbeken en zuigt zich met zijn buik vast aan de stenen. Zo krijgt hij cinnaber binnen; door het ijs op zijn buik zie je de rode spiraal.
   - Poliwhirl: het gif zweet door zijn huid naar buiten en bevriest meteen tot kristallen. Zijn felle kleuren waarschuwen; hij vlucht dus nooit.
   - Poliwrath: heeft vuisten van bevroren gif. Hij hoeft maar zelden te vechten: wie hem kent, loopt om.
-- **Open:** alles van ronde 1 en de lore; daarna Pokédex, learnsets, TM's en egg moves.
+- **Gekozen (Jordi, 22 dec, letterlijk):** "Poison Touch en Cinnabar. Akkoord met A verder". In de ROM en de battle sim: hele lijn Poison Touch / **Cinnabar** (nieuwe ability: wie hem met een Fire-aanval raakt is zwaar vergiftigd, ook zonder contact; niet via een Substitute, niet bij Poison- en Steel-types; test `test/battle/grounded/fu_cinnabar.c`), stats (Poliwrath 85/125/80/50/75/95), lv 25 en Ice Stone, Tadpole / Harlequin / Harlequin, maten, technische velden (EV Poliwrath: Attack 3) en **Quicksilver** met eigen animatie r1 (`docs/concept/moves/quicksilver/r1/`, wacht op Jordi): kwikdruppels schieten naar het doelwit, vormen daar een vuist en spatten na de klap uiteen.
+- **Voorstellen ronde 2 (Claude, 22 dec; keuze open; de lore van ronde 1 heeft Jordi niet apart genoemd):**
+  - Pokédex Poliwag: "It clings to rocks in icy streams with / its belly. The cinnabar it absorbs / shows through the ice as a red spiral."
+  - Pokédex Poliwhirl: "Poison seeps through its skin and / freezes into crystals. Its bright colors / are a warning, so it never flees."
+  - Pokédex Poliwrath: "Its fists are made of frozen poison. It / rarely needs them, as anyone who knows / its colors will take a detour."
+  - Learnset Poliwag: 1 Powder Snow, Hypnosis · 6 Pound · 12 Mud Shot · 15 Poison Gas · 18 Icy Wind · 21 Sludge · 24 Haze · 28 Icicle Spear · 32 Body Slam · 36 Toxic · 40 Earth Power · 44 Icicle Crash · 48 Belly Drum · 54 Double-Edge.
+  - Learnset Poliwhirl: 0 Ice Punch · 1 Ice Punch en verder gelijk aan Poliwag · 34 Poison Jab.
+  - Learnset Poliwrath: 0 Quicksilver · 1 Quicksilver, Mach Punch, Circle Throw, Ice Punch en verder gelijk aan Poliwhirl · 58 Gunk Shot · 64 Ice Hammer. Builds: Belly Drum of Bulk Up + Quicksilver (prioriteit); of recht aanvallen met Ice Punch, Poison Jab en Earthquake (Poison Touch telt mee bij contact).
+  - TM's hele lijn: Toxic, Hail, Hidden Power, Ice Beam, Blizzard, Protect, Rain Dance, Return, Dig, Double Team, Sludge Bomb, Facade, Secret Power, Rest, Acid Rain, Weather Ball, Icy Wind, Substitute, Earth Power, Surf, Waterfall, Dive; vanaf Poliwhirl ook Drain Punch, Earthquake, Brick Break, Poison Jab, Strength, Rock Smash; alleen Poliwrath Taunt, Hyper Beam, Rock Tomb, Bulk Up, Knock Off, Focus Blast, Close Combat.
+  - Egg moves: Mist, Encore, Endeavor, Refresh (van het origineel), Acid Spray.
+- **Open:** animatie Quicksilver, lore en ronde 2.
 
 ### Rufflet-lijn (Rufflet (regional) → Harpiary; Flying → Steel/Flying)
 - **Al besloten (9–20 nov, `sprites/rufflet_regional/SPEC.md`, `sprites/harpij_braviary/SPEC.md`; Jordi, letterlijk):** "steel/flying tof"; "Rufflet wordt puur flying"; "Perrserker idee" (regionale Rufflet → Harpiary, gewone Rufflet → Braviary); Steel zit in "klauwen en snavel allebei"; "de klauwen mogen volledig van steel"; bij Rufflet: "ja het is een regional form dus dat staat buiten kijf". Harpiary heeft een eigen cry, Rufflet die van het origineel.

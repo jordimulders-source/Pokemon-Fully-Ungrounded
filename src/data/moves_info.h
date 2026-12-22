@@ -26906,6 +26906,35 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_Alignment, // FU: data/battle_anim_scripts_fu_alignment.s
     },
+    [MOVE_MALAMBO] = // FU: signature Ludicolo (gaucho) (Jordi, 22 dec: "Alles overnemen")
+    {
+        .name = COMPOUND_STRING("Malambo"),
+        .description = COMPOUND_STRING(
+            "A stomping dance that gets\n"
+            "faster. Ups the user's Speed."),
+        .effect = EFFECT_HIT,
+        .power = 80,
+        .type = TYPE_GROUND,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .danceMove = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_STAT_PLUS,
+            .speed = 1,
+            .self = TRUE,
+            .chance = 100,
+        }),
+        .contestEffect = CONTEST_EFFECT_BETTER_IF_LAST,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Malambo, // FU: data/battle_anim_scripts_fu_malambo.s
+    },
+
     [MOVE_SUNFALL] = // FU: signature Kunturay (Jordi, 22 dec: "Allemaal goede ideeën")
     {
         .name = COMPOUND_STRING("Sunfall"),
@@ -26998,5 +27027,28 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_TwinPuppets, // FU: data/battle_anim_scripts_fu_twin_puppets.s
+    },
+
+    [MOVE_QUICKSILVER] = // FU: signature Poliwrath (regional) (Jordi, 22 dec: "Akkoord met A verder")
+    {
+        .name = COMPOUND_STRING("Quicksilver"),
+        .description = COMPOUND_STRING(
+            "Strikes first with a fist of\n"
+            "fast-flowing mercury."),
+        .effect = EFFECT_HIT,
+        .power = 40,
+        .type = TYPE_POISON,
+        .accuracy = 100,
+        .pp = 20,
+        .target = TARGET_SELECTED,
+        .priority = 1,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .punchingMove = TRUE,
+        .contestEffect = CONTEST_EFFECT_NEXT_APPEAL_EARLIER,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Quicksilver, // FU: data/battle_anim_scripts_fu_quicksilver.s
     },
 };

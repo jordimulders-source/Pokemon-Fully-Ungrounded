@@ -1092,6 +1092,7 @@ extern const u8 gBattleAnimMove_Concerto[]; // FU: data/battle_anim_scripts_fu_c
 extern const u8 gBattleAnimMove_Batucada[]; // FU: data/battle_anim_scripts_fu_batucada.s
 extern const u8 gBattleAnimMove_SaunaSession[]; // FU: data/battle_anim_scripts_fu_sauna_session.s
 extern const u8 gBattleAnimMove_GlitchCity[]; // FU: data/battle_anim_scripts_fu_glitch_city.s
+extern const u8 gBattleAnimMove_Quicksilver[]; // FU: data/battle_anim_scripts_fu_quicksilver.s
 extern const u8 gBattleAnimMove_PolePosition[]; // FU: data/battle_anim_scripts_fu_pole_position.s
 extern const u8 gBattleAnimMove_BoneCrusher[]; // FU: data/battle_anim_scripts_fu_bone_crusher.s
 extern const u8 gBattleAnimMove_Demolition[]; // FU: data/battle_anim_scripts_fu_demolition.s
@@ -1100,6 +1101,7 @@ extern const u8 gBattleAnimMove_TimeStop[]; // FU: data/battle_anim_scripts_fu_t
 extern const u8 gBattleAnimMove_DoubleBarrel[]; // FU: data/battle_anim_scripts_fu_double_barrel.s
 extern const u8 gBattleAnimMove_CrushDepth[]; // FU: data/battle_anim_scripts_fu_crush_depth.s
 extern const u8 gBattleAnimMove_Alignment[]; // FU: data/battle_anim_scripts_fu_alignment.s
+extern const u8 gBattleAnimMove_Malambo[]; // FU: data/battle_anim_scripts_fu_malambo.s
 extern const u8 gBattleAnimMove_Sunfall[]; // FU: data/battle_anim_scripts_fu_sunfall.s
 extern const u8 gBattleAnimMove_Reclaim[]; // FU: data/battle_anim_scripts_fu_reclaim.s
 extern const u8 gBattleAnimMove_Undertow[]; // FU: data/battle_anim_scripts_fu_undertow.s

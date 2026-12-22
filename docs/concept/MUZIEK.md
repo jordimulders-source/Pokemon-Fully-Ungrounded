@@ -194,6 +194,12 @@ Alle drie: 0 wegvallende noten, 0 overlopen, geen fluit.
 - **Realm Trio L (22 dec, song 642):** nieuw arrangement, geen koper, geen gitaarmelodie na de intro. Per deel andere dragers: A 0:12 gitaarriff + pauken + koor (geen melodie), A2 0:23 roep door zampoña's + koor met charango en strijkers, B 0:34 half tempo, koor + strijkers + pauken (geen gitaar), C 0:46 zampoña's + charango (geen gitaar), Z 0:57 korte gitaarriffjes en fluitantwoorden, R 1:08 riff met de roep door strijkers + koor, lus naar B. Nieuwe gitaarklanken in voicegroup `fu`: 32 gedempt, 34/36 open akkoord dat uitsterft, 35 solo die uitsterft. 0 wegvallende noten. `trio_theme.py l`, `previews/fu_vs_trio_nieuw_l.mp3`. Wacht op Jordi.
 - **Jordi (22 dec) over bossa v2 en het dembow-ritme:** "ja dat is het ritme, maar het is steriel, kaal, dof, niet zoals een echt reggaeton nummer denk ik. bossa nova
   village vind ik goed, sla maar op voor nu, die test is geslaagd" → **Bossa nova-dorp v2 goedgekeurd** (613, niet meer wijzigen).
-- **Dembow-ritme v2** (616, `previews/fu_dembow_ritme_v2.mp3`; v1 blijft als preview): zelfde ritme, drums uit lagen van echte opnames op 21 kHz (4-6 dB meer
+- **Dembow-ritme v2** (616, `previews/fu_dembow_ritme_v2.mp3`; v1 blijft als preview): zelfde ritme, drums uit lagen van echte opnames op 21 kHz (2-4 dB meer
   hoog in de opname), korte kamergalm, wisselende klappen, timbale-roffels met een gat voor de 1. 0:00 drums en hihat · 0:20 + conga's · 0:40 + bas ·
   1:01 + korte akkoordstoten (Am F C G). Nog geen melodie, nog geen gevechtsthema. Wacht op Jordi.
+- **Jordi over dembow v2 (22 dec):** "kan je wat meer voor een old school reggaeton sound gaan? beetje Yo Voy van Zion y Lennox achtig, weet niet of je daar iets over kan
+  vinden online" → **Dembow v3, old school** (616, 95 bpm, D-mineur: Dm Bb Gm A, lus 61 s, `previews/fu_dembow_ritme_v3.mp3`): 0:00 riff (pizzicato) en
+  strijkers zonder drums · 0:10 dembow valt in, bas op het ritme van de klap · 0:30 riff weg, nylongitaar en lange strijkers · 0:51 riff, strijkers met een eigen lijn,
+  synth-akkoorden · 1:11 lus. Eigen noten en akkoorden, alleen de klank van die tijd. Gevonden via zoekresultaten (de pagina's zelf zijn vanaf
+  hier niet te openen): 95 bpm (AcousticBrainz, Jog.fm), dunne presetklanken uit Fruity Loops (Remezcla), om de vier maten een andere snare (Red Bull Music Academy),
+  een timbalelijn over de dembow. De pizzicato, nylongitaar en strijkers zijn een keuze van Claude, niet uit die bronnen. Wacht op Jordi.

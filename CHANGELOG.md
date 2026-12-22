@@ -7296,3 +7296,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Alles akkoord" (animatie Zenith r1, learnset, TM's).
 - Learnset: 0 en 1 Zenith · 1 Morning Sun, Cosmic Power, Stardust, Happy Hour, Pound, Tackle, Growth · 4 Ingrain · 7 Absorb · 10 Mega Drain · 13 Leech Seed · 16 Razor Leaf · 19 Worry Seed · 22 Giga Drain · 25 Bullet Seed · 28 Petal Dance · 30 Pollen Haze · 31 Solar Beam · 34 Double-Edge · 36 Solar Flare · 39 Sunny Day · 41 Weather Ball · 43 Leaf Storm · 47 Synthesis · 50 Petal Blizzard · 56 Gamma Burst.
 - TM's: alles van Sunflora plus Laser Beam, Trick Room en Flamethrower. Geen `// VOORLOPIG` meer; game en battle sim.
+
+### [v.0.0.1602] - Ledinaut: technische velden en voorstellen ronde 1
+- Groei Fast, egg group Bug, 50% vrouwelijk, 15 cycli (gelijk aan Ledyba/Ledian), catch rate 45, EXP 250 in de ROM en de battle sim.
+- Voorstellen voor categorie, abilities, stats, evolutie en maten in `POKEMON.md` → Ledinaut (open).
+- Lore (Jordi): "Ledinaut is de ultieme hero onder de Ledyba en Ledian. Zodanig veel gevlogen en geholpen dat die op meerdere planeten bekend is. Als die door de lucht vliegt lijkt het net een shooting star". Voorstel Pokédex, learnset en TM's in `POKEMON.md` (open).
+
+### [v.0.0.1603] - Sloshie-lijn compleet: learnsets, TM's en egg moves
+- Jordi: "Alles akkoord".
+- Learnsets, TM's en egg moves van Sloshie, Saunowman en Yetitowel in de ROM en de battle sim (voluit in `docs/concept/POKEMON.md`). Yetitowel leert Sauna Session bij de evolutie (lv 38). Egg moves: Ice Shard, Freeze-Dry, Mist, Bestow, Flail, Belly Drum.

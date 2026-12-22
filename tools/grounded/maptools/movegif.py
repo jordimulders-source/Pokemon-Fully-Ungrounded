@@ -1,6 +1,7 @@
 """Neemt de animatie van een move op als GIF, in een echt gevecht (wilde Pokémon).
 Gebruik: python3.11 tools/grounded/maptools/movegif.py <uitmap> <SPECIES_GEBRUIKER> <MOVE_X> <uit.gif> [SPECIES_TEGENSTANDER] [--hp N]
 --vijand: de tegenstander gebruikt de move (de gebruiker doet Splash); neemt alleen die animatie op.
+--na N: neem door tot N frames na het eind van de animatie (standaard 40; ±110 voor moves die twee keer raken).
 --eerst MOVE_Y N: gebruikt eerst N beurten MOVE_Y (bijv. dam-lagen), neemt daarna pas op.
 --hp N zet de HP van de gebruiker vóór de beurt op N (voor helende moves die bij volle HP falen).
 Bouwt een test-ROM met testrom.py (lv 5, dus gehoorzaam), wacht op het actiemenu, kiest de move
@@ -13,6 +14,9 @@ args = [a for a in sys.argv[1:]]
 hp = None
 vijand = '--vijand' in args
 if vijand: args.remove('--vijand')
+na_max = 40
+if '--na' in args:
+    i = args.index('--na'); na_max = int(args[i + 1]); del args[i:i + 2]
 eerst, keren = 'MOVE_NONE', 0
 if '--eerst' in args:
     i = args.index('--eerst'); eerst, keren = args[i + 1], int(args[i + 2]); del args[i:i + 3]
@@ -68,7 +72,7 @@ for f in range(6000 if vijand else 3000):
         if eerste is None: eerste = f
     elif actief:
         na += 1
-        if na > 40: break
+        if na > na_max: break
 if not actief: sys.exit('geen animatie gezien')
 fr = [im.resize((480, 320), Image.NEAREST) for im in frames[::2]]
 fr[0].save(gif, save_all=True, append_images=fr[1:], duration=33, loop=0)

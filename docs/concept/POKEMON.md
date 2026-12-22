@@ -190,10 +190,10 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Gekozen (Jordi, 21 dec: "Alle A-opties akkoord", "en bouw animatie voor dubbel barrel"), in de ROM en de battle sim:** stats 110/85/105/135/80/25 (540; HP/Atk/Def/SpA/SpD/Spe), trage tank; nieuwe ability **Artillery** (bal- en bommoves x1,3) / Sniper; Octillery evolueert bij een level-up als hij Flash Cannon kent (lv 46, of eerder met de TM); categorie Artillery; 2,0 m / 180 kg; 50% vrouwelijk; Water 1/Water 2.
 - **Double Barrel (signature):** Steel, special, 2x 60, 100%, 10 PP. Balmove, dus Artillery versterkt hem (2x 78) en Bulletproof blokkeert hem (Jordi, 21 dec: "artillery hoort dat wel te versterken toch?"). Animatie r1: elk schot uit een ander tentakelkanon, het tweede zwaarder; GIF's in `docs/concept/moves/double_barrel/r1/`.
 - **Technische velden (Claude, 21 dec):** catch rate 45, EXP 270, EV Sp. Atk 3, Medium Fast en 20 cycli zoals Octillery.
-- **Voorstel (Claude, 21 dec; open):**
-  - Pokédex A "It is the ultimate underwater weapon. / It goes to war with whole tribes of / Water Pokémon, dead serious about it.", B "It carries a whole array of weapons it / can fire. It leads tribes of Water / Pokémon to war and never jokes about it."
+- **Pokédex, learnset, TM's (Jordi, 22 dec: "alles akkoord, zet het erin"), in de ROM; helemaal compleet, animatie r1 goedgekeurd:**
+  - Pokédex "It is the ultimate underwater weapon. / It goes to war with whole tribes of / Water Pokémon, dead serious about it."
   - Learnset: lv 0 Double Barrel; lv 1 Double Barrel, Water Spout, Sludge Bomb, Iron Defense, Acid Spray en alle lv 1-moves van Octillery (Octazooka, Gunk Shot, Rock Blast, Helping Hand, Water Gun, Wrap, Water Pulse, Focus Energy, Barrage); lv 12-62 gelijk aan Octillery; nieuw 66 Focus Blast, 70 Hydro Cannon.
-  - TM's: alle van Octillery + Shadow Ball, Dark Pulse, Dragon Pulse, Dazzling Gleam, Focus Blast, Heavy Slam. Egg moves: geen eigen (de lijn heeft ze via Remoraid).
+  - TM's: alle van Octillery (ook Seltzer Surge, Lager Lagoon, Vintage Spill, Laser Beam en de tutor-moves) + Shadow Ball, Dark Pulse, Dragon Pulse, Dazzling Gleam, Focus Blast, Heavy Slam. Egg moves: geen eigen (de lijn heeft ze via Remoraid).
 
 ### Koningstiran-lijn (Jordi, 5 nov)
 - **Besloten:** lijn "Inca-rangen, afkomst": **hatun runa** (gewone burger) → **awki** (kroonprins) → **Sapa Inca** (koning). Brainstorm en alternatieven in `IDEEEN.md`; schetsen in `docs/concept/ontwerp/koningstiran/` (v2 = richting).
@@ -989,6 +989,23 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Evolutie *Demolition*; lv 1 *Demolition*, Beaver Dam, Water Gun, Aqua Jet, *Rock Smash*, Tackle, Growl; 5 Defense Curl; 9 Rollout; 13 Headbutt; 18 Taunt; 23 Yawn; *26 Brick Break*; 28 Crunch; *31 Liquidation*; 33 Take Down; 38 Super Fang; *40 Body Press*; 43 Swords Dance; *46 Hammer Arm*; 48 Amnesia; *50 Wood Hammer*; 53 Superpower; *56 Wave Crash*; 58 Curse.
   - TM's: alles van Bibarel, plus Brick Break, Bulk Up, Rock Tomb, Drain Punch, Close Combat, Earthquake, High Horsepower, Knock Off, Wood Hammer, Focus Blast.
   - Egg moves: geen eigen; uit het ei komt Bidoof.
+
+### Ledinaut (evolutie van Ledian, ruimtesuperheld; Bug/Normal → Bug/Normal → Bug/Cosmic)
+- **Al besloten (27 nov, `sprites/ledian_evo/SPEC.md`; Jordi, letterlijk):** "Bug/cosmic, zelfde inspiratie maar een superheld die door de ruimte kan vliegen"; "ja, maar dan nog meer superheld"; "derde fase"; "het mag echt nog meer space robot". Signature Hero Dive (Cosmic, fysiek, contact, 100/100, 10 PP, gaat als eerste als het doelwit onder 1/3 HP zit; Jordi, 20 dec, `COSMIC.md`), in de code met animatie.
+- **Technische velden (Claude, 21 dec):** Fast, egg group Bug, 50% vrouwelijk en 15 cycli zoals Ledyba/Ledian; catch rate 45, EXP 250 (tussen Leavanny 225 en Volcarona 275), kleur rood. In de ROM.
+- **Ledian in de repo:** 55/105/50/35/110/100 (HP/Atk/Def/SpA/SpD/Spe, 455), Iron Fist / Technician, evolueert zelf op lv 20 uit Ledyba, 1,4 m / 35,6 kg.
+- **Bug/Cosmic verdedigend (uit `types_info.h`):** zwak voor Rock (×4), Flying, Poison en Psychic; immuun voor Fairy; resisteert Fighting, Ground, Steel, Water en Grass.
+- **Voorstellen ronde 1 (Claude, 21 dec; keuze open):**
+  - Categorie A "Superhero", B "Star Hero".
+  - Abilities A Iron Fist / Technician (zoals Ledian; Comet Punch is Cosmic en krijgt dan STAB), B Iron Fist / Justified (Attack +1 als hij door Dark geraakt wordt), C Iron Fist / nieuwe ability (werknaam Last Hope: Attack +1 als hij binnenkomt nadat een teamgenoot is uitgeschakeld). Hero Dive is geen vuistmove, dus Iron Fist versterkt hem niet. Advies: C.
+  - Stats (HP/Atk/Def/SpA/SpD/Spe, alle 530) A 75/130/65/40/110/110 (snelle fysieke aanvaller, in het verlengde van Ledian), B 65/120/60/40/110/135 (sneller, slaat minder hard), C 95/125/85/40/110/75 (steviger, trager). Advies: A.
+  - Evolutie A lv 38, B lv 38 's nachts (Ledian gebruikt sterrenlicht als energie), C level-up terwijl hij Comet Punch kent (Ledian leert die nu pas op lv 58; die zou dan naar ±lv 38 gaan). Hero Dive bij de evolutie. Advies: A.
+  - Maten: 1,7 m / 52,0 kg.
+- **Lore (Jordi, 22 dec, letterlijk):** "Ledinaut is de ultieme hero onder de Ledyba en Ledian. Zodanig veel gevlogen en geholpen dat die op meerdere planeten bekend is. Als die door de lucht vliegt lijkt het net een shooting star".
+- **Voorstel Pokédex (Claude, 22 dec; open):** "The ultimate hero among Ledyba and / Ledian. It has helped so many that several / planets know it. In flight, it looks just / like a shooting star."
+- **Voorstel learnset (Claude, 22 dec; open; Ledians moves op hetzelfde level, nieuw vet):** 0 **Hero Dive** · 1 **Hero Dive, Shooting Star, Helping Hand, U-turn**, Fire Punch, Ice Punch, Thunder Punch, Tackle, Supersonic, Swift · 5 Supersonic · 8 Swift · 12 Light Screen, Reflect, Safeguard · 15 Mach Punch · 20 Roost · 24 Struggle Bug · 29 Baton Pass · 30 Pollen Haze · 33 Agility · 38 Bug Buzz · **40 Lunge** · 42 Air Slash · **44 Meteor Mash** · 47 Double-Edge · 52 Drain Punch · **55 Tailwind** · 58 Comet Punch · **64 Supernova**.
+- **Voorstel TM's (Claude, 22 dec; open):** alles van Ledian, plus Bulk Up, Close Combat, X-Scissor en Fly. Egg moves lopen via Ledyba.
+- **Open:** alle keuzes hierboven.
 
 ### Hitmongroove (evolutie van Hitmontop, capoeira; Fighting/Ground)
 - **Al besloten (5–7 nov, `IDEEEN.md` → Hitmontop-evolutie, `sprites/hitmontop_evo/SPEC.md`; Jordi, letterlijk):** gewone evolutie van Hitmontop, geen regional form: "zijn japanse naam is zelfs capoeira gebaseerd, dus we gaan hem alleen evolven". Hoorn: "een veel kleiner onderdeel, niet meer functioneel, want de evolutie is zo goed geworden met handen en voeten dat het niet meer nodig is". Type: "dark vind ik niet passen. Ik denk ground het beste omdat die telkens aan de grond zit".

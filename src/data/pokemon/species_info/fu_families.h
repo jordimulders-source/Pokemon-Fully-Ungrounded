@@ -4875,9 +4875,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Artillery"),
         .height = 20,
         .weight = 1800,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It is the ultimate underwater weapon.\n"
+            "It goes to war with whole tribes of\n"
+            "Water Pokémon, dead serious about it."),
         .pokemonScale = 261,
         .pokemonOffset = 1,
         .trainerScale = 334,
@@ -5563,14 +5564,14 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .baseSpAttack  = 60, // VOORLOPIG
         .baseSpDefense = 60, // VOORLOPIG
         .types = MON_TYPES(TYPE_BUG, TYPE_COSMIC),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
+        .catchRate = 45,
+        .expYield = 250,
         .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
-        .eggCycles = 20,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 15,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .growthRate = GROWTH_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG),
         .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
         .bodyColor = BODY_COLOR_RED,
         .speciesName = _("Ledinaut"),

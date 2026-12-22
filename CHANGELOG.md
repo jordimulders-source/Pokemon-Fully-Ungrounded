@@ -7297,7 +7297,18 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Learnset: 0 en 1 Zenith · 1 Morning Sun, Cosmic Power, Stardust, Happy Hour, Pound, Tackle, Growth · 4 Ingrain · 7 Absorb · 10 Mega Drain · 13 Leech Seed · 16 Razor Leaf · 19 Worry Seed · 22 Giga Drain · 25 Bullet Seed · 28 Petal Dance · 30 Pollen Haze · 31 Solar Beam · 34 Double-Edge · 36 Solar Flare · 39 Sunny Day · 41 Weather Ball · 43 Leaf Storm · 47 Synthesis · 50 Petal Blizzard · 56 Gamma Burst.
 - TM's: alles van Sunflora plus Laser Beam, Trick Room en Flamethrower. Geen `// VOORLOPIG` meer; game en battle sim.
 
-### [v.0.0.1602] - Shuppetto: Puppet Show en Twin Puppets met eigen animatie r1
+### [v.0.0.1602] - Ledinaut: technische velden en voorstellen ronde 1
+- Groei Fast, egg group Bug, 50% vrouwelijk, 15 cycli (gelijk aan Ledyba/Ledian), catch rate 45, EXP 250 in de ROM en de battle sim.
+- Voorstellen voor categorie, abilities, stats, evolutie en maten in `POKEMON.md` → Ledinaut (open).
+- Lore (Jordi): "Ledinaut is de ultieme hero onder de Ledyba en Ledian. Zodanig veel gevlogen en geholpen dat die op meerdere planeten bekend is. Als die door de lucht vliegt lijkt het net een shooting star". Voorstel Pokédex, learnset en TM's in `POKEMON.md` (open).
+
+### [v.0.0.1603] - Krassault helemaal compleet: Pokédex, learnset, TM's
+- Jordi: "alles akkoord, zet het erin". Double Barrel animatie r1 goedgekeurd.
+- Learnset: 0 Double Barrel · 1 Double Barrel, Water Spout, Sludge Bomb, Iron Defense, Acid Spray en de lv 1-moves van Octillery · 12 t/m 62 gelijk aan Octillery · 66 Focus Blast · 70 Hydro Cannon.
+- TM's: alles van Octillery + Shadow Ball, Dark Pulse, Dragon Pulse, Dazzling Gleam, Focus Blast, Heavy Slam. Geen eigen egg moves.
+- Geen `// VOORLOPIG` meer. In de game en de battle sim.
+
+### [v.0.0.1604] - Shuppetto: Puppet Show en Twin Puppets met eigen animatie r1
 - Jordi: "is puppet show niet wat OP? Of hetzelfde als Kangaskhan, dan is het prima, twin puppets ook goed. A prima".
 - Nieuwe ability Puppet Show: werkt precies als Parental Bond (tweede klap van 25%, alleen boven de halve HP). Shuppetto: Prankster / Puppet Show.
 - Nieuwe move Twin Puppets (Ghost, fysiek, 50, raakt twee keer, 100%, 10 PP; in dubbelgevechten elk doelwit één keer). Stapelt niet met Puppet Show. Tests: `test/battle/grounded/fu_shuppetto.c`.

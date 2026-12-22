@@ -170,5 +170,17 @@ zonder leidende melodie · 24 s omgewisselde melodieën.
 ## fu_vs_trio_nieuw_d.mp3: Realm Trio D, compleet nummer uit de kern (634, 22 dec)
 0 s goedgekeurde intro · 12 s riff zonder melodie · 18 s gitaar + zampoña's (twee melodieën) · 29 s duet hoorn/strijkers zonder gitaar of drumstel · 41 s niemand leidt · 52 s twin-gitaarriff + trompet · 63 s motief gaat rond · 69 s laatste refrein (strijkers een octaaf hoger, gitaar de tweede melodie, hoorn een derde lijn) · 81 s loop.
 
+## Battle! Trainer, ronde 5 (22 dec): fu_vs_trainer_a/b.mp3 (vervangen ronde 4; c is weg)
+Zelfde noten, **A** loop op 141 bpm, **B** op 160 bpm. Tijden A / B: 0 s intro · 5 / 5 s A: trompet + strijkers, dan strijkers + xylofoon ·
+19 / 17 s B: accordeon + nylongitaar, dan piano + accordeon · 32 / 29 s C: geen leidende melodie · 46 / 41 s D: hoorn + strijkers, dan
+gitaar + trompet · 60 / 53 s X: pauken en stoten · 66 / 59 s E: trompet + piano, dan strijkers + hoorn · 80 / 71 s loop.
+Details: `docs/concept/muziek/TRAINER_BATTLE.md` §14.
+
+## fu_vs_trio_nieuw_e.mp3: Realm Trio E, D als één geheel (635, 22 dec)
+Zelfde indeling en tijden als D; doorlopende bas en pauken, gedeelde motieven, opmaten tussen de delen.
+
+## fu_vs_trio_nieuw_f.mp3: Realm Trio F, na de intro helemaal opnieuw (636, 22 dec)
+Drop op 0:12 met vol gitaarrefrein; indeling in `docs/concept/MUZIEK.md`.
+
 ## Battle! Trainer, ronde 6 (22 dec): fu_vs_trainer_a/b.mp3 (vervangen ronde 5)
 Het hele nummer uit de intro gevormd; **A** 188 bpm, **B** dezelfde noten op 172 bpm. Tijden en opbouw: `docs/concept/muziek/TRAINER_BATTLE.md` §16.

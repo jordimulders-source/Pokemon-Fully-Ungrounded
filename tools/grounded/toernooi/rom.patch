@@ -1,0 +1,418 @@
+diff --git a/include/test_runner.h b/include/test_runner.h
+index ef708ddd3..7d305f9cd 100644
+--- a/include/test_runner.h
++++ b/include/test_runner.h
+@@ -5,7 +5,7 @@ extern const bool8 gTestRunnerEnabled;
+ #if TESTING
+ extern const bool8 gTestRunnerHeadless;
+ #else
+-#define gTestRunnerHeadless FALSE
++#define gTestRunnerHeadless TRUE
+ #endif
+ extern const bool8 gTestRunnerSkipIsFail;
+ 
+diff --git a/src/battle_anim.c b/src/battle_anim.c
+index 45767171d..51b7915c4 100644
+--- a/src/battle_anim.c
++++ b/src/battle_anim.c
+@@ -373,7 +373,7 @@ void LaunchBattleAnimation(u32 animType, u32 animId)
+ 
+     sFastBattleAnim = IsFastBattleAnim(animType, animId);
+ 
+-    if (gTestRunnerEnabled)
++    if (gTestRunnerHeadless)
+     {
+         TestRunner_Battle_RecordAnimation(animType, animId);
+ 
+diff --git a/src/battle_anim_throw.c b/src/battle_anim_throw.c
+index c7eba11c2..95e28c34e 100644
+--- a/src/battle_anim_throw.c
++++ b/src/battle_anim_throw.c
+@@ -2180,7 +2180,7 @@ void TryShinyAnimation(enum BattlerId battler, struct Pokemon *mon)
+     if (illusionMon != NULL)
+         mon = illusionMon;
+ 
+-    if (IsBattlerSpriteVisible(battler) && IsValidForBattle(mon) && (!gTestRunnerHeadless || gBattleTestRunnerState->forceMoveAnim))
++    if (IsBattlerSpriteVisible(battler) && IsValidForBattle(mon) && (!gTestRunnerHeadless))
+     {
+         if (isShiny)
+         {
+diff --git a/src/battle_controllers.c b/src/battle_controllers.c
+index 1469cb133..7df7560a8 100644
+--- a/src/battle_controllers.c
++++ b/src/battle_controllers.c
+@@ -2670,9 +2670,7 @@ void BtlController_HandlePrintString(enum BattlerId battler)
+     gBattle_BG0_X = 0;
+     gBattle_BG0_Y = 0;
+     stringId = (u16 *)(&gBattleResources->bufferA[battler][2]);
+-    BufferStringBattle(*stringId, battler);
+-
+-    if (gTestRunnerEnabled)
++    if (gTestRunnerHeadless)
+     {
+         TestRunner_Battle_RecordMessage(gDisplayedStringBattle);
+         if (gTestRunnerHeadless || *stringId == STRINGID_CELEBRATEMESSAGE)
+@@ -2782,7 +2780,7 @@ void BtlController_HandleStatusAnimation(enum BattlerId battler)
+ 
+ void BtlController_HandleHitAnimation(enum BattlerId battler)
+ {
+-    if (gSprites[gBattlerSpriteIds[battler]].invisible == TRUE || (gTestRunnerHeadless && !gBattleTestRunnerState->forceMoveAnim))
++    if (gSprites[gBattlerSpriteIds[battler]].invisible == TRUE || (gTestRunnerHeadless))
+     {
+         BtlController_Complete(battler);
+     }
+@@ -2797,7 +2795,7 @@ void BtlController_HandleHitAnimation(enum BattlerId battler)
+ 
+ void BtlController_HandlePlaySE(enum BattlerId battler)
+ {
+-    if (gTestRunnerHeadless && !gBattleTestRunnerState->forceMoveAnim)
++    if (gTestRunnerHeadless)
+     {
+         BtlController_Complete(battler);
+         return;
+@@ -2810,7 +2808,7 @@ void BtlController_HandlePlaySE(enum BattlerId battler)
+ 
+ void BtlController_HandlePlayFanfareOrBGM(enum BattlerId battler)
+ {
+-    if (gTestRunnerHeadless && !gBattleTestRunnerState->forceMoveAnim)
++    if (gTestRunnerHeadless)
+     {
+         BtlController_Complete(battler);
+         return;
+diff --git a/src/battle_interface.c b/src/battle_interface.c
+index 40f9b23d8..a5d04af22 100644
+--- a/src/battle_interface.c
++++ b/src/battle_interface.c
+@@ -2080,6 +2080,8 @@ s32 MoveBattleBar(enum BattlerId battler, u8 healthboxSpriteId, u8 whichBar, u8
+ {
+     s32 currentBarValue;
+ 
++    gBattleSpritesDataPtr->battleBars[battler].currValue = 0;
++    return -1;
+     if (whichBar == HEALTH_BAR) // health bar
+     {
+         u16 hpFraction = B_FAST_HP_DRAIN == FALSE ? 1 : max(gBattleSpritesDataPtr->battleBars[battler].maxValue / (B_HEALTHBAR_PIXELS / 2), 1);
+@@ -2605,7 +2607,7 @@ void CreateAbilityPopUp(enum BattlerId battler, enum Ability ability, bool32 isD
+     if (gBattleScripting.abilityPopupOverwrite)
+         ability = gBattleScripting.abilityPopupOverwrite;
+ 
+-    if (gTestRunnerEnabled)
++    if (gTestRunnerHeadless)
+     {
+         TestRunner_Battle_RecordAbilityPopUp(battler, ability);
+         if (gTestRunnerHeadless)
+@@ -2805,7 +2807,7 @@ void CreateItemPopUp(enum BattlerId battler)
+     struct SpriteTemplate template;
+     const s16 (*coords)[2];
+ 
+-    if (gTestRunnerEnabled)
++    if (gTestRunnerHeadless)
+     {
+         TestRunner_Battle_RecordItemPopUp(battler, gLastUsedItem);
+         if (gTestRunnerHeadless)
+diff --git a/src/battle_main.c b/src/battle_main.c
+index f6257fb37..0f949920b 100644
+--- a/src/battle_main.c
++++ b/src/battle_main.c
+@@ -498,7 +498,7 @@ void CB2_InitBattle(void)
+     m4aMPlayStop(&gMPlayInfo_SE2);
+     m4aMPlayStop(&gMPlayInfo_SE3);
+     if (!gTestRunnerEnabled)
+-        MoveSaveBlocks_ResetHeap();
++        InitHeap(gHeap, HEAP_SIZE);
+     AllocateBattleResources();
+     AllocateBattleSpritesData();
+     AllocateMonSpritesGfx();
+@@ -1757,8 +1757,6 @@ static void CB2_HandleStartMultiBattle(void)
+ void BattleMainCB2(void)
+ {
+     AnimateSprites();
+-    BuildOamBuffer();
+-    RunTextPrinters();
+     UpdatePaletteFade();
+     RunTasks();
+ 
+@@ -1820,22 +1818,8 @@ void VBlankCB_Battle(void)
+     if (!(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_RECORDED)))
+         AdvanceRandom();
+ 
+-    SetGpuReg(REG_OFFSET_BG0HOFS, gBattle_BG0_X);
+-    SetGpuReg(REG_OFFSET_BG0VOFS, gBattle_BG0_Y);
+-    SetGpuReg(REG_OFFSET_BG1HOFS, gBattle_BG1_X);
+-    SetGpuReg(REG_OFFSET_BG1VOFS, gBattle_BG1_Y);
+-    SetGpuReg(REG_OFFSET_BG2HOFS, gBattle_BG2_X);
+-    SetGpuReg(REG_OFFSET_BG2VOFS, gBattle_BG2_Y);
+-    SetGpuReg(REG_OFFSET_BG3HOFS, gBattle_BG3_X);
+-    SetGpuReg(REG_OFFSET_BG3VOFS, gBattle_BG3_Y);
+-    SetGpuReg(REG_OFFSET_WIN0H, gBattle_WIN0H);
+-    SetGpuReg(REG_OFFSET_WIN0V, gBattle_WIN0V);
+-    SetGpuReg(REG_OFFSET_WIN1H, gBattle_WIN1H);
+-    SetGpuReg(REG_OFFSET_WIN1V, gBattle_WIN1V);
+-    LoadOam();
+     ProcessSpriteCopyRequests();
+     TransferPlttBuffer();
+-    ScanlineEffect_InitHBlankDmaTransfer();
+ }
+ 
+ void SpriteCB_VsLetterDummy(struct Sprite *sprite)
+@@ -3658,6 +3642,9 @@ bool32 EndTurnEvents(void) // Called from Battle Script
+     for (u32 i = 0; i < 5; i++)
+         gBattleCommunication[i] = 0;
+ 
++    extern u8 gTourLimit;
++    if (gBattleOutcome == 0 && gBattleResults.battleTurnCounter + 1 >= gTourLimit)
++        gBattleOutcome = B_OUTCOME_FORFEITED;
+     if (gBattleOutcome != 0)
+     {
+         gCurrentActionFuncId = B_ACTION_FINISHED;
+@@ -5295,6 +5282,8 @@ static void HandleEndTurn_FinishBattle(void)
+ {
+     if (gCurrentActionFuncId == B_ACTION_TRY_FINISH || gCurrentActionFuncId == B_ACTION_FINISHED)
+     {
++        extern u16 gTourHp[4];
++        gTourHp[0] = gBattleMons[0].hp, gTourHp[1] = gBattleMons[1].hp, gTourHp[2] = gBattleMons[0].maxHP, gTourHp[3] = gBattleMons[1].maxHP;
+         if (!(gBattleTypeFlags & (BATTLE_TYPE_LINK
+                                   | BATTLE_TYPE_RECORDED_LINK
+                                   | BATTLE_TYPE_FIRST_BATTLE
+diff --git a/src/battle_message.c b/src/battle_message.c
+index e66759c72..f576157b7 100644
+--- a/src/battle_message.c
++++ b/src/battle_message.c
+@@ -4057,7 +4057,7 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
+         gTextFlags.canABSpeedUpPrint = 0;
+     }
+ 
+-    AddTextPrinter(&printerTemplate, speed, NULL);
++    return;
+ 
+     if (copyToVram)
+     {
+diff --git a/src/battle_sim.c b/src/battle_sim.c
+index 2daa49564..c7ded49bf 100644
+--- a/src/battle_sim.c
++++ b/src/battle_sim.c
+@@ -1144,6 +1144,73 @@ static void CB2_BattleSim_AfterBattle(void)
+     SetMainCallback2(CB2_BattleSim_Init);
+ }
+ 
++
++// ---- toernooi ----
++#define TOUR_JOBS 100
++struct TourJob { struct SimSet set[2]; u32 seed; u8 outcome; u8 turns; u16 hp[2]; u16 maxHp[2]; u16 flags; };
++EWRAM_DATA struct TourJob gTourJobs[TOUR_JOBS] = {0};
++EWRAM_DATA vu32 gTourNum = 0;
++EWRAM_DATA vu32 gTourDone = 0;
++EWRAM_DATA vu8 gTourReady = 0;
++EWRAM_DATA u16 gTourHp[4] = {0};
++EWRAM_DATA u8 gTourLimit = 0;
++
++void CB2_Tour(void);
++static void SimInitSaveData(void);
++static void CB2_TourAfter(void)
++{
++    struct TourJob *job = &gTourJobs[gTourDone];
++    u32 i;
++    job->outcome = gBattleOutcome;
++    job->turns = gBattleResults.battleTurnCounter + 1;
++    for (i = 0; i < 2; i++)
++    {
++        job->hp[i] = gTourHp[i];
++        job->maxHp[i] = gTourHp[2 + i];
++    }
++    gTourDone++;
++    SetMainCallback2(CB2_Tour);
++}
++
++void CB2_Tour(void)
++{
++    struct TourJob *job;
++    if (!gTourReady)
++    {
++        SimInitSaveData();
++        gSaveBlock2Ptr->optionsBattleSceneOff = TRUE;
++        gBattleSimAutoplay = TRUE;
++        gTourLimit = 100;
++        gTourReady = TRUE;
++    }
++    if (gTourDone >= gTourNum)
++        return;
++    job = &gTourJobs[gTourDone];
++    SeedRng(job->seed);
++    ZeroPartyMons(gParties[B_TRAINER_PLAYER]);
++    ZeroPartyMons(gParties[B_TRAINER_OPPONENT_A]);
++    SimSetToMon(&job->set[0], &gParties[B_TRAINER_PLAYER][0], 0);
++    SimSetToMon(&job->set[1], &gParties[B_TRAINER_OPPONENT_A][0], 0);
++    {
++        u32 friendship = MAX_FRIENDSHIP;
++        SetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_FRIENDSHIP, &friendship);
++        SetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_FRIENDSHIP, &friendship);
++    }
++    sSim.aiMode = SIM_AI_SMART;
++    SimSetupOpponent();
++    sSimOpponent.partySize = 1;
++    CalculatePlayerPartyCount();
++    CalculateEnemyPartyCount();
++    gBattleTypeFlags = BATTLE_TYPE_TRAINER;
++    TRAINER_BATTLE_PARAM.opponentA = 1;
++    TRAINER_BATTLE_PARAM.defeatTextA = (u8 *)sText_OpponentLost;
++    gIsDebugBattle = TRUE;
++    gDebugAIFlags = sSimOpponent.aiFlags;
++    gBattleEnvironment = BATTLE_ENVIRONMENT_BUILDING;
++    gMain.savedCallback = CB2_TourAfter;
++    SetMainCallback2(CB2_InitBattle);
++}
++
+ // ---------------------------------------------------------------------------
+ // Lijsten opbouwen
+ // ---------------------------------------------------------------------------
+diff --git a/src/decompress.c b/src/decompress.c
+index 8030c7265..cabbf5485 100644
+--- a/src/decompress.c
++++ b/src/decompress.c
+@@ -260,6 +260,7 @@ void HandleLoadSpecialPokePicIsEgg(bool32 isFrontPic, void *dest, enum Species s
+ //  VRAM version
+ void DecompressDataWithHeaderVram(const u32 *src, void *dest)
+ {
++    return; // toernooi: geen beeld
+     union CompressionHeader header;
+     CpuCopy32(src, &header, 8);
+     switch (header.smol.mode)
+@@ -288,6 +289,7 @@ void DecompressDataWithHeaderVram(const u32 *src, void *dest)
+ //  WRAM version
+ void DecompressDataWithHeaderWram(const u32 *src, void *dest)
+ {
++    return; // toernooi: geen beeld
+     union CompressionHeader header;
+     CpuCopy32(src, &header, 8);
+     switch (header.smol.mode)
+diff --git a/src/dma3_manager.c b/src/dma3_manager.c
+index 8ddc36f16..c556199dd 100644
+--- a/src/dma3_manager.c
++++ b/src/dma3_manager.c
+@@ -55,8 +55,6 @@ void ProcessDma3Requests(void)
+ 
+         if (bytesTransferred > 40 * 1024)
+             return; // don't transfer more than 40 KiB
+-        if (*(u8 *)REG_ADDR_VCOUNT > 224)
+-            return; // we're about to leave vblank, stop
+ 
+         switch (sDma3Requests[sDma3RequestCursor].mode)
+         {
+diff --git a/src/m4a.c b/src/m4a.c
+index ede28dce1..201da0c41 100644
+--- a/src/m4a.c
++++ b/src/m4a.c
+@@ -103,6 +103,7 @@ void m4aSoundMain(void)
+ 
+ void m4aSongNumStart(u16 n)
+ {
++    return;
+     const struct MusicPlayer *mplayTable = gMPlayTable;
+     const struct Song *songTable = gSongTable;
+     const struct Song *song = &songTable[n];
+@@ -113,6 +114,7 @@ void m4aSongNumStart(u16 n)
+ 
+ void m4aSongNumStartOrChange(u16 n)
+ {
++    return;
+     const struct MusicPlayer *mplayTable = gMPlayTable;
+     const struct Song *songTable = gSongTable;
+     const struct Song *song = &songTable[n];
+@@ -557,6 +559,7 @@ void MPlayOpen(struct MusicPlayerInfo *mplayInfo, struct MusicPlayerTrack *track
+ 
+ void MPlayStart(struct MusicPlayerInfo *mplayInfo, struct SongHeader *songHeader)
+ {
++    return;
+     s32 i;
+     u8 unk_B;
+     struct MusicPlayerTrack *track;
+diff --git a/src/main.c b/src/main.c
+index 7ec4e57ba..ef32e96f6 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -115,8 +115,7 @@ void AgbMain(void)
+ 
+     gSoftResetDisabled = FALSE;
+ 
+-    if (gFlashMemoryPresent != TRUE)
+-        SetMainCallback2(CB2_FlashNotDetectedScreen);
++    REG_IE = 0; extern void CB2_Tour(void); SetMainCallback2(CB2_Tour);
+ 
+     gLinkTransferringData = FALSE;
+ 
+@@ -168,7 +167,6 @@ void AgbMainLoop(void)
+         }
+ 
+         PlayTimeCounter_Update();
+-        MapMusicMain();
+         WaitForVBlank();
+     }
+ }
+@@ -193,7 +191,11 @@ static void InitMainCallbacks(void)
+ static void CallCallbacks(void)
+ {
+     if (gMain.callback1)
+-        gMain.callback1();
++    {
++        MainCallback cb = gMain.callback1, cb2 = gMain.callback2;
++        for (u32 i = 0; i < 6 && gMain.callback1 == cb && gMain.callback2 == cb2; i++)
++            cb();
++    }
+ 
+     if (gMain.callback2)
+         gMain.callback2();
+@@ -234,7 +236,6 @@ void EnableVCountIntrAtLine150(void)
+ {
+     u16 gpuReg = (GetGpuReg(REG_OFFSET_DISPSTAT) & 0xFF) | (150 << 8);
+     SetGpuReg(REG_OFFSET_DISPSTAT, gpuReg | DISPSTAT_VCOUNT_INTR);
+-    EnableInterrupts(INTR_FLAG_VCOUNT);
+ }
+ 
+ // FRLG commented this out to remove RTC, however Emerald didn't undo this!
+@@ -325,7 +326,6 @@ void InitIntrHandlers(void)
+ 
+     REG_IME = 1;
+ 
+-    EnableInterrupts(INTR_FLAG_VBLANK);
+ }
+ 
+ void SetVBlankCallback(IntrCallback callback)
+@@ -421,6 +421,12 @@ static void IntrDummy(void)
+ 
+ static void WaitForVBlank(void)
+ {
++    if (gMain.vblankCallback)
++        gMain.vblankCallback();
++    gMain.vblankCounter1++;
++    gMain.vblankCounter2++;
++    ProcessDma3Requests();
++    return;
+     gMain.intrCheck &= ~INTR_FLAG_VBLANK;
+ 
+     if (gWirelessCommType != 0)
+diff --git a/src/palette.c b/src/palette.c
+index f84336aac..db33487b6 100644
+--- a/src/palette.c
++++ b/src/palette.c
+@@ -124,7 +124,7 @@ bool32 BeginNormalPaletteFade(u32 selectedPalettes, s8 delay, u8 startY, u8 targ
+         gPaletteFadeSelectedPalettes = selectedPalettes;
+         gPaletteFade.delayCounter = delay;
+         gPaletteFadeDelay = delay;
+-        gPaletteFade.y = startY;
++        gPaletteFade.y = startY = targetY;
+         gPaletteFade.targetY = targetY;
+         gPaletteFade.blendColor = blendColor;
+         gPaletteFade.active = TRUE;
+diff --git a/src/pokemon_animation.c b/src/pokemon_animation.c
+index 4ef8991d6..534f0fad2 100644
+--- a/src/pokemon_animation.c
++++ b/src/pokemon_animation.c
+@@ -533,7 +533,7 @@ static void Task_HandleMonAnimation(u8 taskId)
+         for (i = 2; i < ARRAY_COUNT(sprite->data); i++)
+             sprite->data[i] = 0;
+ 
+-        if (gTestRunnerHeadless && !gBattleTestRunnerState->forceMoveAnim)
++        if (gTestRunnerHeadless)
+             sprite->callback = WaitAnimEnd;
+         else
+             sprite->callback = sMonAnimFunctions[gTasks[taskId].tAnimId];

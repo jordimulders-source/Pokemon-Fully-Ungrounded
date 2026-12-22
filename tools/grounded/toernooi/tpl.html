@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><title>Sielo-toernooi</title>
+<meta name="claude:search" content="Uitslag van een gesimuleerd één-tegen-één-toernooi tussen 137 Pokémon: tierlijst met sprites, volledige ranglijst met Elo, record en winstpercentage, movesets, beste winst en verlies, en alle onderlinge uitslagen per Pokémon. Zoeken, filteren op type en sorteren kan. Ook te vinden als power ranking of battle sim.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Rubik:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1a18);--ink:light-dark(#13211f,#eef5f2);--mut:light-dark(#53635f,#a3b5b0);--line:light-dark(#d9e0dd,#29403b);--soft:light-dark(#eef3f0,#162825);--field:#12453d;--acc:#ff7a5c;--bar:light-dark(#1c7a6a,#4fbfa9);--win:light-dark(#1c7a6a,#4fbfa9);--lose:light-dark(#c4452a,#ff8a6d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tl b,.big{font-family:"Jersey 10",Rubik,monospace;line-height:1.05;margin:0;font-weight:400}
+h1{font-size:clamp(46px,8vw,76px);line-height:.8}h2{font-size:clamp(36px,5vw,48px);margin-bottom:8px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.hero{background:var(--field);color:#fff}.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:end}
+.sp{display:inline-block;width:64px;height:64px;background-image:url(ATLAS);image-rendering:pixelated;flex:none}
+.pod{display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:end;gap:8px;text-align:center}
+.pod button{all:unset;cursor:pointer;display:block}.pod button:focus-visible{outline:3px solid var(--acc)}
+.pod .box{overflow:hidden;aspect-ratio:1;display:grid;place-items:center}
+.pod .st{background:#0c342e;padding:12px 6px;display:block}.pod .p1 .st{background:var(--acc);color:#22100b;padding-bottom:44px}.pod .p2 .st{padding-bottom:24px}
+.pod .st b{display:block;font-size:18px}.pod .st span{font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin-top:24px}.facts div{border-top:2px solid #ffffff55;padding-top:8px}.facts .big{font-size:42px;display:block}.facts span:last-child{font-size:14px;color:#d3e6e0}
+.tl{display:grid;gap:4px;margin-top:16px}.tl>div{display:grid;grid-template-columns:72px minmax(0,1fr);background:var(--soft)}
+.tl>div>b{display:grid;place-content:center;text-align:center;font-size:36px;color:#1a1a1a;font-family:Rubik,sans-serif;font-weight:600}.tl>div>b small{font:500 13px Rubik,sans-serif;display:block}
+.tl section{display:flex;flex-wrap:wrap;padding:4px}
+.tl section button{all:unset;cursor:pointer;width:90px;text-align:center;font-size:13px;line-height:1.15;padding:2px 2px 6px;overflow-wrap:anywhere}
+.tl button:hover,.tl button:focus-visible{background:var(--line)}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}.ctl label{font-size:14px;color:var(--mut);display:grid;gap:4px;flex:1 1 170px}
+input,select{font:16px Rubik,sans-serif;height:44px;padding:0 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;border-radius:4px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:grid;grid-template-columns:44px 68px minmax(140px,1.1fr) minmax(150px,1fr) minmax(220px,1.6fr) minmax(230px,1.6fr);gap:6px 14px;align-items:center;border-top:1px solid var(--line);padding:10px 0;font-size:14px;cursor:pointer}
+.row:hover{background:var(--soft)}.row .rk{font:400 32px "Jersey 10",monospace;text-align:right}
+.row .nm{font-size:17px;font-weight:600;background:none;border:0;padding:0;color:inherit;font-family:inherit;text-align:left;cursor:pointer;display:block;margin-bottom:4px}
+.ty{display:inline-block;color:#fff;font-size:13px;font-weight:500;padding:0 7px;border-radius:3px;margin:0 3px 3px 0;text-shadow:0 1px 1px #0009;line-height:20px}
+.elo{font-weight:600;font-size:17px;font-variant-numeric:tabular-nums}.tr{height:8px;background:var(--line);border-radius:0 4px 4px 0;margin:4px 0}.tr i{display:block;height:8px;background:var(--bar);border-radius:0 4px 4px 0}
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;margin-bottom:5px}.mv span{display:flex;align-items:center;gap:6px}.mv i,.dot{width:10px;height:10px;border-radius:2px;flex:none;border:1px solid #0004}
+.m{color:var(--mut)}.v{display:grid;grid-template-columns:minmax(0,7.6em) minmax(0,1fr);gap:0 6px}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px}
+svg{display:block;width:100%;height:440px;overflow:visible}svg text{fill:var(--mut);font:13px Rubik,sans-serif}svg .lab{fill:var(--ink)}
+.tb{display:grid;grid-template-columns:76px minmax(0,1fr) 52px;gap:8px;align-items:center;font-size:14px;margin:5px 0}.tb div{background:var(--soft)}.tb i{display:block;height:14px;background:var(--bar);border-radius:0 4px 4px 0}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;font-size:14px;border-radius:4px;z-index:9;display:none}
+dialog{border:0;padding:0;width:min(960px,100vw - 24px);max-height:88vh;background:var(--bg);color:var(--ink);border-radius:6px}dialog::backdrop{background:#000a}
+.dh{background:var(--field);color:#fff;padding:16px 20px;display:flex;gap:16px;align-items:center;position:sticky;top:0;z-index:2}.dh h3{font-size:36px}.dh button{margin-left:auto;height:44px;padding:0 16px;font:500 16px Rubik,sans-serif;background:var(--acc);color:#22100b;border:0;border-radius:4px;cursor:pointer}
+.db{padding:16px 20px}.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:3px}
+.gr button{all:unset;cursor:pointer;text-align:center;font-size:13px;line-height:1.2;padding:2px 2px 6px;overflow-wrap:anywhere}.gr b{display:block;font-size:14px}.gr .sp{margin:auto}
+@media(max-width:1000px){.row{grid-template-columns:36px 64px minmax(0,1fr) minmax(0,1fr)}.row .c5{grid-column:1/3;grid-column:1/4}.row .c6{grid-column:4}.row .c5,.row .c6{align-self:start}}
+@media(max-width:760px){.hero .in,.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:34px 64px minmax(0,1fr)}.row .c4,.row .c5,.row .c6{grid-column:1/-1}.tl>div{grid-template-columns:48px minmax(0,1fr)}.tl>div>b{font-size:30px}.tl section button{width:86px}}
+</style></head><body>
+<div class="band hero"><div class="in"><div><h1 id="ttl"></h1><p style="margin-top:14px" id="sub"></p><div class="facts" id="facts"></div></div><div class="pod" id="pod"></div></div></div>
+<div class="band"><div class="in"><h2>Tierlijst</h2><p>Ingedeeld op winstpercentage, binnen elke rij van sterk naar zwak. Tik op een Pokémon voor alle onderlinge uitslagen.</p><div class="tl" id="tl"></div></div></div>
+<div class="band" style="background:var(--soft)"><div class="in two"><div><h2>Kracht tegenover base stats</h2><p id="sct"></p><svg id="sc" role="img" aria-label="Spreidingsdiagram van base stat total en Elo; alle waarden staan ook in de ranglijst"></svg></div><div><h2>Gemiddeld per type</h2><p>Gemiddeld winstpercentage van alle Pokémon met dat type.</p><div id="ty"></div></div></div></div>
+<div class="band"><div class="in"><h2>Ranglijst</h2>
+<div class="ctl"><label>Zoeken op naam, move, item of ability<input id="q" type="search" autocomplete="off"></label><label>Type<select id="ft"><option value="">Alle types</option></select></label><label>Evolutie<select id="fe"><option value="">Alles</option><option value="0">Alleen eindvormen</option><option value="1">Alleen wie nog evolueert</option></select></label><label>Sorteren<select id="so"><option value="r">Ranglijst</option><option value="n">Naam</option><option value="b">Base stat total</option><option value="d">Meeste gelijkspelen</option><option value="tm">Langste gevechten</option></select></label></div>
+<p class="m" id="cnt" aria-live="polite"></p><div id="ls"></div></div></div>
+<div class="band" style="background:var(--soft)"><div class="in"><h2>Zo is het gespeeld</h2><div id="how"></div></div></div>
+<div class="tip" id="tip"></div><dialog id="dlg" aria-labelledby="dn"><div class="dh"><span class="sp" id="ds"></span><div><h3 id="dn"></h3><span id="dx"></span></div><button id="dc">Sluiten</button></div><div class="db"><p id="di"></p><div class="gr" id="dg"></div></div></dialog>
+<script>{
+const {M,meta}=/*DATA*/;
+const $=i=>document.getElementById(i),nf=n=>n.toLocaleString('nl-NL'),pc=n=>n.toLocaleString('nl-NL',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+const TC={Normal:'#8b8b63',Fighting:'#b8352c',Flying:'#7f6fd0',Poison:'#94429b',Ground:'#b08a34',Rock:'#94803a',Bug:'#80901f',Ghost:'#65508c',Steel:'#74748f',Fire:'#d9661c',Water:'#3f74d8',Grass:'#4d9a35',Electric:'#b89200',Psychic:'#d8437a',Ice:'#4a9c9c',Dragon:'#5d38c8',Dark:'#5d4a3c',Fairy:'#c4628c',Cosmic:'#182252'};
+const by=[...M.keys()].sort((a,b)=>M[a].r-M[b].r);
+const sp=(i,z=1)=>`<span class="sp" style="background-position:-${i%12*64}px -${(i/12|0)*64}px${z>1?`;transform:scale(${z})`:''}"></span>`;
+const ty=t=>t.map(x=>`<span class="ty" style="background:${TC[x]}">${x}</span>`).join('');
+const sr=(i,j)=>[parseInt(M[i].W[j],16),parseInt(M[j].W[i],16),parseInt(M[i].D[j],16)];
+const vs=(i,j)=>{if(j==null)return'geen';const[a,b,d]=sr(i,j);return`${M[j].n} <span class="m">(#${M[j].r})</span> ${a}-${b}${d?'-'+d:''}`};
+const [a,b,c]=by;
+$('ttl').textContent=`${M[a].n} is de sterkste van Sielo`;
+$('sub').textContent=`Alle ${meta.N} nieuwe Pokémon vochten één tegen één, tien keer tegen elke andere. ${M[a].n} won ${nf(M[a].w)} van de ${nf(10*(meta.N-1))} gevechten.`;
+$('facts').innerHTML=[[nf(meta.g),'gevechten in de echte gevechtsmotor'],[nf(meta.at).replace('.',','),'beurten gemiddeld'],[nf(meta.dr),`keer gelijk, waarvan ${nf(meta.lim)} door de beurtlimiet`],[nf(meta.mx),'beurten in het langste gevecht']].map(x=>`<div><span class="big">${x[0]}</span><span>${x[1]}</span></div>`).join('');
+$('pod').innerHTML=[[b,2,1.55],[a,1,2.1],[c,3,1.55]].map(([i,n,z])=>`<button class="p${n}" data-i="${i}"><span class="box">${sp(i,z)}</span><span class="st"><b>${n}. ${M[i].n}</b><span>${M[i].e} Elo · ${pc(M[i].p)}</span></span></button>`).join('');
+$('tl').innerHTML=[['S','#ff7f7f','75%+'],['A','#ffbf7f','62,5%+'],['B','#ffe57f','50%+'],['C','#a5e58a','37,5%+'],['D','#8fcbf5','25%+'],['F','#c9b3ee','< 25%']].map(([t,k,x])=>`<div><b style="background:${k}">${t}<small>${x}</small></b><section>${by.filter(i=>M[i].tr==t).map(i=>`<button data-i="${i}" aria-label="${M[i].n}, plek ${M[i].r}">${sp(i)}<br>${M[i].n}</button>`).join('')}</section></div>`).join('');
+const TY=Object.keys(TC).map(t=>{const l=M.filter(m=>m.t.includes(t));return[t,l.reduce((s,m)=>s+m.p,0)/l.length,l.length]}).filter(x=>x[2]).sort((x,y)=>y[1]-x[1]);
+$('ty').innerHTML=TY.map(x=>`<div class="tb" title="${x[2]} Pokémon"><span>${x[0]} <span class="m">${x[2]}</span></span><div><i style="width:${x[1]}%"></i></div><span>${pc(x[1])}</span></div>`).join('');
+$('ft').innerHTML+=Object.keys(TC).sort().map(t=>`<option>${t}</option>`).join('');
+const mn=Math.min(...M.map(m=>m.e)),mx=Math.max(...M.map(m=>m.e));
+const row=i=>{const m=M[i];return`<div class="row" data-i="${i}"><span class="rk">${m.r}</span>${sp(i)}<div><button class="nm">${m.n}</button>${ty(m.t)}<div class="m">Tier ${m.tr} · BST ${m.b}</div></div>
+<div class="c4"><span class="elo">${m.e} Elo</span> · ${pc(m.p)}<div class="tr"><i style="width:${Math.max(2,m.p)}%"></i></div>${nf(m.w)} winst · ${nf(m.l)} verlies · ${m.d} gelijk</div>
+<div class="c5"><div class="mv">${m.ms.map(x=>`<span><i style="background:${TC[x[1]]||'#888'}" title="${x[1]}"></i>${x[0]}</span>`).join('')}</div>${m.it} · ${m.ab}<br><span class="m">${m.na}, ${m.evs}</span></div>
+<div class="c6"><div class="v"><span class="m">Beste winst</span><span>${vs(i,m.bw)}</span><span class="m">Beste verlies</span><span>${vs(i,m.bl)}</span><span class="m">Pijnlijkste</span><span>${vs(i,m.wl)}</span></div></div></div>`};
+const list=()=>{const q=$('q').value.toLowerCase().trim(),t=$('ft').value,e=$('fe').value,s=$('so').value;
+let l=by.filter(i=>{const m=M[i];return(!t||m.t.includes(t))&&(e===''||m.ev==e)&&(!q||[m.n,m.it,m.ab,...m.ms.map(x=>x[0])].join('|').toLowerCase().includes(q))});
+if(s=='n')l.sort((x,y)=>M[x].n.localeCompare(M[y].n));else if(s!='r')l.sort((x,y)=>M[y][s]-M[x][s]);
+$('cnt').textContent=`${l.length} Pokémon. Uitslagen staan als winst-verlies-gelijk.`;$('ls').innerHTML=l.map(row).join('')};
+for(const i of['q','ft','fe','so'])$(i).addEventListener('input',list);list();
+const open=i=>{const m=M[i];$('ds').style.backgroundPosition=`-${i%12*64}px -${(i/12|0)*64}px`;$('dn').textContent=m.n;$('dx').textContent=`#${m.r} · tier ${m.tr} · ${m.e} Elo · ${pc(m.p)}`;
+$('di').textContent=`Won ${m.sw} van de ${meta.N-1} series, verloor er ${m.sl}. Tegenstanders staan op ranglijst; groen is een gewonnen serie, rood een verloren.`;
+$('dg').innerHTML=by.filter(j=>j!=i).map(j=>{const[a,b,d]=sr(i,j),k=a-b;return`<button data-i="${j}" style="background:color-mix(in srgb,var(${k<0?'--lose':'--win'}) ${Math.abs(k)*4.5}%,var(--bg))">${sp(j)}<b>${a}-${b}${d?'-'+d:''}</b>#${M[j].r} ${M[j].n}</button>`}).join('');
+if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0};
+document.addEventListener('click',e=>{const x=e.target.closest('[data-i]');if(x)open(+x.dataset.i);else if(e.target==$('dlg'))$('dlg').close()});$('dc').addEventListener('click',()=>$('dlg').close());
+// regressie BST -> Elo
+const n=M.length,ax=M.reduce((s,m)=>s+m.b,0)/n,ay=M.reduce((s,m)=>s+m.e,0)/n,k=M.reduce((s,m)=>s+(m.b-ax)*(m.e-ay),0)/M.reduce((s,m)=>s+(m.b-ax)**2,0),res=M.map(m=>m.e-(ay+k*(m.b-ax)));
+const o=[...M.keys()].sort((x,y)=>res[y]-res[x]),L=new Set([...o.slice(0,5),...o.slice(-5)]);
+$('sct').textContent=`Elke stip is een Pokémon. Boven de lijn presteert hij beter dan zijn base stat total doet verwachten; ${M[o[0]].n} het meest, ${M[o[n-1]].n} het minst.`;
+const draw=()=>{const w=$('sc').clientWidth,h=440,l=46,b=34,x0=Math.min(...M.map(m=>m.b))-15,x1=Math.max(...M.map(m=>m.b))+15,y0=mn-40,y1=mx+40,X=v=>l+(v-x0)/(x1-x0)*(w-l-8),Y=v=>8+(y1-v)/(y1-y0)*(h-b-8);let s='';
+for(let v=Math.ceil(y0/200)*200;v<=y1;v+=200)s+=`<line x1="${l}" x2="${w}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="0" y="${Y(v)+4}">${v}</text>`;
+for(let v=Math.ceil(x0/100)*100;v<=x1;v+=100)s+=`<text x="${X(v)}" y="${h-12}" text-anchor="middle">${v}</text>`;
+s+=`<text x="${w}" y="${h+6}" text-anchor="end">Base stat total →</text><text x="${l}" y="-2">↑ Elo</text><line x1="${X(x0)}" y1="${Y(ay+k*(x0-ax))}" x2="${X(x1)}" y2="${Y(ay+k*(x1-ax))}" stroke="var(--mut)" stroke-dasharray="5 5"/>`;
+s+=M.map((m,i)=>`<circle cx="${X(m.b)}" cy="${Y(m.e)}" r="5" fill="${L.has(i)?'var(--acc)':'var(--bar)'}" stroke="var(--soft)" stroke-width="2"/>`).join('');
+const used=[];s+=[...L].map(i=>{const m=M[i],r=X(m.b)>w*.72;let y=Y(m.e)+4;const x=X(m.b)+(r?-9:9);while(used.some(u=>Math.abs(u[1]-y)<14&&Math.abs(u[0]-x)<110))y+=14;used.push([x,y]);return`<text class="lab" x="${x}" y="${y}" text-anchor="${r?'end':'start'}">${m.n}</text>`}).join('');
+s+=M.map((m,i)=>`<circle data-i="${i}" cx="${X(m.b)}" cy="${Y(m.e)}" r="12" fill="transparent" style="cursor:pointer"/>`).join('');$('sc').innerHTML=s};
+const ro=new ResizeObserver(draw);ro.observe($('sc'));
+$('sc').addEventListener('pointermove',e=>{const i=e.target.dataset?.i,t=$('tip');if(i==null){t.style.display='none';return}const m=M[i];t.textContent=`${m.n}: BST ${m.b}, Elo ${m.e}, ${pc(m.p)}`;t.style.display='block';t.style.left=Math.min(e.clientX+12,innerWidth-t.offsetWidth-8)+'px';t.style.top=e.clientY+14+'px'});$('sc').addEventListener('pointerleave',()=>$('tip').style.display='none');
+$('how').innerHTML=["<b>Het veld.</b> Alle 137 eigen soorten uit NAMEN.md, ook de tussenvormen en de legendaries. Iedereen is level 100 met IV’s van 31 en 508 tot 510 EV’s. Eén tegen één, dus wisselen kan niet.", "<b>De sets.</b> Per Pokémon zijn eerst 16 sets getest (move, ability, item, nature en EV’s), daarna zijn de beste nog een ronde verder aangepast. Alles in de echte gevechtsmotor: ruim 148.000 proefgevechten. De beste set gaat het toernooi in. One-hit-KO-moves, zelfvernietiging en moves die evasion verhogen deden niet mee.", "<b>De gevechten.</b> De AI van de game bestuurt beide kanten en kent de moves, ability en het item van de tegenstander. Elk paar speelt tien keer: vijf keer aan elke kant. Na 100 beurten is het gelijkspel. Gaan beide Pokémon in dezelfde beurt neer, dan telt dat ook als gelijkspel.", "<b>Percentage, Elo en tiers.</b> Een gelijkspel telt als een halve overwinning. De Elo is in één keer over alle uitslagen berekend (gemiddelde 1500), zodat de volgorde van de gevechten niets uitmaakt. Tiers op percentage: S vanaf 75, A vanaf 62,5, B vanaf 50, C vanaf 37,5, D vanaf 25, F daaronder.", "<b>Beste winst en beste verlies.</b> Beste winst: de hoogst geplaatste tegenstander van wie de serie van tien gewonnen is. Beste verlies: de krapst verloren serie, bij gelijke stand tegen de hoogst geplaatste. Pijnlijkste verlies: de laagst geplaatste tegenstander die de serie won.", "<b>Wat dit niet meet.</b> Dit zegt weinig over teamgevechten. Hazards, wisselmoves en abilities die teamgenoten nodig hebben (zoals Last Hope) doen hier niets, terwijl slaap, Focus Sash en één keer opzetten juist sterker zijn dan normaal."].map(x=>`<p>${x}</p>`).join('');
+addEventListener("claude:export",e=>e.detail.setRows("#ls",by.map(i=>{const m=M[i],p=x=>vs(i,x).replace(/<[^>]+>/g,'');return{Plek:String(m.r),Naam:m.n,Type:m.t.join('/'),Tier:m.tr,Elo:String(m.e),Percentage:pc(m.p),Record:`${m.w}-${m.l}-${m.d}`,Moves:m.ms.map(x=>x[0]).join(', '),Item:m.it,Ability:m.ab,Nature:m.na,EVs:m.evs,'Beste winst':p(m.bw),'Beste verlies':p(m.bl),'Pijnlijkste verlies':p(m.wl)}})));
+}</script></body></html>

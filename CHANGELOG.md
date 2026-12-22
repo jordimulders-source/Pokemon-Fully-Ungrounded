@@ -8253,3 +8253,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1806] - Realm Trio-thema: versie P ronde 2 (22 dec)
 - Song 650 `MUS_FU_VS_TRIO_P`: percussiestuk met drie slagen per tel, climax opnieuw uit twee nieuwe clips van Jordi (geneuried en gefloten), tonen aangehouden, slagwerk versnelt terwijl de melodie doorspeelt, slot klimt, hoog snel strijkersfiguur vanaf 1:19 loopt door. Preview `fu_vs_trio_nieuw_p2.mp3`. Wacht op Jordi.
 - `neurie.py --fluit` voor gefloten opnames; `Arr.breed`/`Arr.tails` voor langer aangehouden noten; programma 49 in `voicegroup_fu` = korte strijkers.
+
+### [v.0.0.1807] - Singles-toernooi van alle 137 soorten
+- Jordi: "doe een singles simulatie van alle nieuwe pokemon tegen elkaar [...] laat iedereen 10 keer tegen elkaar vechten". 93.160 gevechten in de echte gevechtsmotor, sets gezocht met ±148.000 proefgevechten. Gelijkspel na 100 beurten (nooit nodig; langste gevecht 67 beurten).
+- Top 5: Mamallpa (2045 Elo, 93,3%), Lunacrim, Pumakay, Shuppetto, Singulord. Hele lijst met sets, beste winst en beste verlies: `docs/battle_sim/TOERNOOI.md`; pagina: https://claude.ai/artifact/YWwrvbqt8nFmR9fndB8erj
+- Geen balanswijzigingen gedaan. Opnieuw draaien: `tools/grounded/toernooi/README.md`.

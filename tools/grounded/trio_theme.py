@@ -426,7 +426,81 @@ def song_c():
     b.finish(A, END)
 
 
-SONGS = {'a': song_a, 'b': song_b, 'c': song_c}
+# ======================================================================================================================
+def song_kern():
+    """Kern (633), na docs/concept/muziek/LAGEN_STUDIE.md: geen nummer maar partijen. G-mineur, 160. Elke partij los (8 maten),
+    dan samen, dan een deel zonder leidende melodie, dan samen met de melodieën omgewisseld (strijkers hoog, gitaar laag)."""
+    global ORDER
+    tracks, order = list(TRACKS), ORDER
+    tracks[tracks.index(next(t for t in tracks if t[0] == 'koor'))] = ('pauk', 47, 108, 64, 'ds')
+    b = Band('vs_trio_kern', 160, 16, [7, 9, 10, 0, 2, 3, 5])
+    b.a = Arr('vs_trio_kern', 160, tracks)
+    ORDER = ['gtr', 'ira', 'arca', 'bass', 'str', 'pauk', 'hoorn', 'drum', 'gtr2', 'rl', 'char', 'bombo', 'tpt', 'strum', 'rh']
+    # melodie 1: traag en breed; melodie 2: huayno-frasering, beweegt vooral waar melodie 1 blijft liggen
+    M1 = ['D4:6 G4:6 A4:4', 'Bb4:12 A4:2 G4:2', 'G4:8 Bb4:8', 'C5:6 A4:6 F4:4',
+          'Eb5:8 D5:4 C5:4', 'Bb4:12 G4:4', 'A4:6 C5:6 F5:4', 'D5:16']
+    M2 = ['r:4 D5:2 F5:1 G5:1 Bb5:2 G5:2 F5:4', 'G5:3 F5:1 D5:2 F5:2 G5:2 Bb5:2 D6:4', 'Bb5:3 G5:1 F5:2 G5:2 Eb5:4 D5:2 Eb5:2',
+          'F5:3 G5:1 A5:2 C6:2 A5:4 G5:2 F5:2', 'G5:3 F5:1 Eb5:2 G5:2 C6:4 Bb5:2 G5:2', 'Bb5:3 C6:1 Bb5:2 G5:2 F5:2 G5:2 Bb5:4',
+          'A5:3 F5:1 G5:2 A5:2 C6:2 A5:2 F5:2 A5:2', 'D6:4 Bb5:2 A5:2 G5:2 F5:2 D5:2 F5:2']
+    BAS = ['G1 D2 F2 G2 D2 F2 Bb1 C2', 'G1 D2 F2 G2 Bb2 A2 F2 D2', 'Eb2 Bb1 Eb2 G2 F2 Eb2 D2 Bb1', 'F1 C2 F2 A2 G2 F2 C2 A1',
+           'C2 G1 C2 Eb2 D2 C2 Bb1 G1', 'Eb2 Bb1 Eb2 G2 Bb2 G2 F2 Eb2', 'F1 C2 F2 A2 C3 A2 G2 F2', 'G1 D2 G2 F2 D2 C2 Bb1 A1']
+    ROOT = ['G2', 'G2', 'Eb2', 'F2', 'C3', 'Eb2', 'F2', 'G2']
+
+    def bas(b0, lines=BAS):
+        for i, t in enumerate(lines):
+            for k, nm in enumerate(t.split()):
+                b.n('bass', b0 + i, k * 2, 1.7, p(nm), 114 if k in (0, 3) else 102)
+
+    def slag(b0, n=8, riff=True):
+        """Pauken met een vast eigen figuur; gitaarstoten vallen in de gaten van bas en pauken."""
+        for i in range(n):
+            for pos, nm, v in ((0, 'G2', 118), (3, 'G2', 92), (6, 'D3', 108), (10, 'G2', 96), (12, 'F2', 104), (14, 'D3', 100)):
+                b.n('pauk', b0 + i, pos, 1.5, p(nm), v)
+            if riff:
+                r = p(ROOT[i % 8])
+                for pos, ln, off in ((4, 1, 0), (5, 1, 0), (8, 2, 3 if i % 8 in (0, 1, 4) else 0), (13, 1, 0)):
+                    b.n('rl', b0 + i, pos, ln * 0.8, r + 12 + off, 108)
+
+    def kit(b0, n=8):
+        for i in range(n):
+            b.hits('drum', b0 + i, KICK, [(0, 112), (6, 98), (10, 100)])
+            b.hits('drum', b0 + i, SNARE, [(4, 106), (12, 112)])
+            b.shake(b0 + i)
+
+    b.mel(0, M1, ('gtr', 0, 88, 0))
+    b.sikuri(8, M2, 116)
+    bas(16)
+    slag(24)
+    T, Z, T2 = 32, 40, 48
+    b.mel(T, M1, ('gtr', 0, 88, 0))
+    b.sikuri(T, M2, 116)
+    bas(T); slag(T); kit(T)
+    b.hits('drum', T, CRASH, [(0, 80)], 4)
+    # Z: niemand leidt: charango in groepjes van drie, bas-riff, pauken, korte zampoña-roepen links/rechts, hoorn van onder
+    for i in range(8):
+        hi = ['G4 Bb4 D5', 'G4 Bb4 D5', 'F4 A4 C5', 'F4 A4 C5', 'G4 Bb4 Eb5', 'G4 Bb4 Eb5', 'A4 C5 F5', 'A4 C5 F5'][i].split()
+        for k in range(16):
+            b.n('char', Z + i, k, 0.8, p(hi[k % 3 if k < 12 else [0, 2, 1, 2][k - 12]]), 116 if k in (0, 3, 6, 9, 12) else 92)
+        if i % 2 == 1:
+            b.n('ira', Z + i, 4, 1.7, p(['D6', 'C6', 'Bb5', 'C6'][i // 2]), 112)
+            b.n('arca', Z + i, 6, 1.7, p(['Bb5', 'A5', 'G5', 'A5'][i // 2]), 112)
+            b.n('ira', Z + i, 10, 4, p(['G5', 'F5', 'Eb5', 'F5'][i // 2]), 112)
+        if i >= 4:
+            b.n('hoorn', Z + i, 0, 15, p(['Bb3', 'Eb4', 'F4', 'A4'][i - 4]), 88 + i * 3)
+    bas(Z, ['G1 G1 D2 G1 F2 G1 D2 Bb1', 'G1 G1 D2 G1 Bb2 A2 F2 D2', 'F1 F1 C2 F1 Eb2 F1 C2 A1', 'F1 F1 C2 F1 A2 G2 Eb2 C2',
+            'Eb2 Bb1 Eb2 G2 Eb2 D2 Bb1 G1', 'Eb2 Bb1 Eb2 G2 Bb2 A2 G2 Eb2', 'F1 C2 F2 C2 A2 F2 C2 A1', 'F1 G1 A1 Bb1 C2 D2 Eb2 F2'])
+    slag(Z, riff=False)
+    b.roll(Z + 7, 8)
+    # T2: omgewisseld: strijkers melodie 1 een octaaf hoger, gitaar melodie 2 een octaaf lager
+    b.mel(T2, M1, ('str', 12, 116, 0))
+    b.mel(T2, M2, ('gtr', -12, 104, 0))
+    bas(T2); slag(T2, riff=False); kit(T2)
+    b.hits('drum', T2, CRASH, [(0, 80)], 4)
+    b.finish(T, T2 + 8)
+    ORDER = order
+
+
+SONGS = {'a': song_a, 'b': song_b, 'c': song_c, 'kern': song_kern}
 if __name__ == '__main__':
     for k in sys.argv[1:] or SONGS:
         SONGS[k]()

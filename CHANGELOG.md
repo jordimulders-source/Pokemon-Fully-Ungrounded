@@ -7449,7 +7449,36 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1631] - Abra-lijn (regional): voorstellen ronde 1
 - Besluiten van november gebundeld, waarden van het origineel en eerste voorstellen in `POKEMON.md` → Abra-lijn (open). Alleen documenten.
 
-### [v.0.0.1632] - Battle! Trainer, ronde 5: twee melodieën tegelijk (schetsen A en B)
+### [v.0.0.1632] - Gevechtsintro Mamallpa r1 (22 dec)
+- Jordi: "Bouw een gevechtsintro voor Mamallpa, die duidelijk pas bij haar pachamama status". Nieuwe transitie `B_TRANSITION_MAMALLPA` (`src/data/mamallpa_intro.h`), precies vier maten van haar thema (8,3 s); op de eerste bombo is het beeld wit en begint het gevecht. `BattleSetup_StartLegendaryBattle` kiest bij Mamallpa deze intro + Battle! Mamallpa (song 618).
+- Maat 1: de grond klopt en de wereld sluit zich in een chakana (Andeskruis) om de speler. Maat 2: sterrennacht, haar berg groeit uit de aarde (banden in haar eigen palet: sneeuw, rood, roze, oker, turquoise; twee uitlopers als haar armen). Maat 3: nacht → dageraad → dag ("pacha" = wereld én tijd), de banden lichten op, de berg ademt, cantuta's bloeien open. Maat 4: drie treden van de chakana achter de top in goud, groen en blauw (de drie werelden van het Realm Trio, zelfde volgorde als haar gevechtsanimatie), dan licht.
+- Invulling van Claude (wacht op Jordi): chakana, melkweg, akkerterrassen, cantuta's en de kleur per wereld. Geen gezicht en geen Pokémon-sprite in beeld.
+- Art volledig uit `tools/grounded/mamallpa_intro.py`; opnemen met beeld en geluid: `tools/grounded/maptools/introvideo.py`. Video: `docs/concept/intros/mamallpa/r1/`.
+- Gemeten in de emulator: geen weggevallen beelden (alleen tijdens het laden, als het zwart is); kaart en speler staan er na het gevecht weer. Game en battle sim bouwen; ±14,8 MB vrij.
+
+### [v.0.0.1633] - Realm Trio (Kunturay, Pumakay, Yakuray): voorstellen ronde 1
+- Besluiten van november gebundeld, zwaktes uit de typetabel en eerste voorstellen (stats, abilities, signature moves, categorie, maten) in `POKEMON.md` → Realm Trio (open). Alleen documenten.
+
+### [v.0.0.1634] - Shuppetto helemaal compleet: learnset en TM's
+- Jordi: "learnset en TM's akkoord". In de ROM en de battle sim, geen `// VOORLOPIG` meer; egg moves lopen via Shuppet.
+- Learnset: Banette's moves op dezelfde levels, nieuw 0/1 Twin Puppets, 1 Throat Chop, 46 Topsy-Turvy, 50 Spirit Shackle, 54 Foul Play, 64 Poltergeist. TM's: precies die van Banette (35).
+
+### [v.0.0.1635] - Realm Trio: ronde 1 akkoord, lore en nieuwe ability voor Pumakay voorgesteld
+- Jordi: "Allemaal goede ideeën, bedenk ook lore"; Pumakay's ability was gelijk aan Armor Tail (Farigiraf). Voorstellen voor ability, lore en Pokédex in `POKEMON.md` → Realm Trio (open). Alleen documenten.
+
+### [v.0.0.1636] - Realm Trio-thema: kern met losse partijen (22 dec)
+- Jordi akkoord met de ontleding; variatie in opbouw tussen OST-nummers vastgelegd (`MUZIEK_MELODIE.md`). Kern van een nieuw trio-thema (song 633 `MUS_FU_VS_TRIO_KERN`, `trio_theme.py kern`): twee gelijkwaardige melodieën, eigen basriff, eigen paukenfiguur. Wacht op Jordi.
+
+### [v.0.0.1637] - Abra-lijn (regional): lore en voorstellen ronde 2
+- Lore van Jordi voor Abra, Kadabra en Alakazam vastgelegd; voorstellen voor abilities, een signature move met kaarten en Pokédex in `POKEMON.md` → Abra-lijn (open). Alleen documenten.
+
+### [v.0.0.1638] - Lotad-lijn (gaucho): voorstellen ronde 1
+- Uitgangspunt uit de repo, technische velden en voorstellen voor stats, abilities, evolutie, signature Malambo, categorie, maten en lore in `POKEMON.md` → Lotad-lijn (open). Alleen documenten.
+
+### [v.0.0.1639] - Staryu-lijn (regional): voorstellen ronde 1
+- Besluiten van november gebundeld, waarden van het origineel en eerste voorstellen (abilities, stats, evolutie, categorie, signature move) in `POKEMON.md` → Staryu-lijn (open). Alleen documenten.
+
+### [v.0.0.1640] - Battle! Trainer, ronde 5: twee melodieën tegelijk (schetsen A en B)
 - Jordi: "Doe een nieuwe poging voor een trainer battle theme". Van scratch (`tools/grounded/fu_trainer_battle.py`); alleen de goedgekeurde intro (tot 5 s) blijft, met aan het eind een roffel naar het nieuwe tempo.
 - Loop langzamer dan ronde 4 (188 bpm): **A** (song 624) 141 bpm, 75 s; **B** (song 625) dezelfde noten op 160 bpm, 66 s. Song 626 (oude C) weg.
 - Volgens `LAGEN_STUDIE.md`: steeds twee zelfstandige melodieën tegelijk, eigen basriff, twee delen zonder leidende melodie, per deel een andere bezetting. Verdeling per deel in `docs/concept/muziek/TRAINER_BATTLE.md` §14; previews `fu_vs_trainer_a/b.mp3`.

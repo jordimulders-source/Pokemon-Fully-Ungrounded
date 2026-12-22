@@ -7585,3 +7585,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "480 bst, contact mine en toxic debris. Lore mag jij doen, verder A". Stats 70/110/120/75/90/15 (HP/Atk/Def/SpA/SpD/Spe), Contact Mine / Toxic Debris, Sea Mine, 0,5 m / 15,0 kg, geen signature move.
 - **Contact Mine** (nieuw): het eerste contact kost de aanvaller 1/3 van zijn max HP; na wisselen weer scherp. De AI houdt er rekening mee.
 - Lore, Pokédex, learnset (16 moves), 25 TM's en 4 egg moves (`POKEMON.md` → Pincurchin (regional)).
+
+### [v.0.0.1665] - Gevechtsintro Mamallpa r3: de berg verandert vloeiend (22 dec)
+- Jordi over r2: "Hoe de berg Mamallpa wordt gaat misschien iets te haperend. Is daar iets aan te doen of zeg je dat wordt lastig".
+- Oorzaak: de berg wisselde in blokken van 8×8 pixels. Nu gaat het per pixel: een grillige, gloeiende rand trekt van de voet naar de top en daarachter komt Mamallpa tevoorschijn. Ook de barsten groeien per pixel. Volgorde, muziek en lengte (8,3 s) zijn gelijk gebleven.
+- Hersteld uit r2: bij de blauwe puls bleven er rode vierkantjes op haar kraag en rechterzij.
+- Techniek: 325 tiles met 10 mengpaletten, 18.250 pixels op een tijdlijst (±60 KB). Emulator: geen weggevallen beelden in beeld, kaart na het gevecht goed. Video: `docs/concept/intros/mamallpa/r3/`.

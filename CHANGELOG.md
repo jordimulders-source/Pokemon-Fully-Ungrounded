@@ -7321,7 +7321,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - De omweg in Double Barrel is eruit; die gebruikt nu dezelfde teller.
 - GIF's van beide kanten in `docs/concept/moves/combination/`.
 
-### [v.0.0.1606] - Shuppetto: Puppet Show en Twin Puppets met eigen animatie r1
+### [v.0.0.1606] - Sloshie-lijn compleet: learnsets, TM's en egg moves
+- Jordi: "Alles akkoord".
+- Learnsets, TM's en egg moves van Sloshie, Saunowman en Yetitowel in de ROM en de battle sim (voluit in `docs/concept/POKEMON.md`). Yetitowel leert Sauna Session bij de evolutie (lv 38). Egg moves: Ice Shard, Freeze-Dry, Mist, Bestow, Flail, Belly Drum.
+
+### [v.0.0.1607] - Shuppetto: Puppet Show en Twin Puppets met eigen animatie r1
 - Jordi: "is puppet show niet wat OP? Of hetzelfde als Kangaskhan, dan is het prima, twin puppets ook goed. A prima".
 - Nieuwe ability Puppet Show: werkt precies als Parental Bond (tweede klap van 25%, alleen boven de halve HP). Shuppetto: Prankster / Puppet Show.
 - Nieuwe move Twin Puppets (Ghost, fysiek, 50, raakt twee keer, 100%, 10 PP; in dubbelgevechten elk doelwit één keer). Stapelt niet met Puppet Show. Tests: `test/battle/grounded/fu_shuppetto.c`.

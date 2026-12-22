@@ -1106,6 +1106,7 @@ extern const u8 gBattleAnimMove_Sunfall[]; // FU: data/battle_anim_scripts_fu_su
 extern const u8 gBattleAnimMove_Reclaim[]; // FU: data/battle_anim_scripts_fu_reclaim.s
 extern const u8 gBattleAnimMove_Undertow[]; // FU: data/battle_anim_scripts_fu_undertow.s
 extern const u8 gBattleAnimMove_TwinPuppets[]; // FU: data/battle_anim_scripts_fu_twin_puppets.s
+extern const u8 gBattleAnimMove_PickACard[]; // FU: data/battle_anim_scripts_fu_pick_a_card.s
 extern const u8 gBattleAnimGeneral_MonScared[];
 extern const u8 gBattleAnimGeneral_GhostGetOut[];
 extern const u8 gBattleAnimGeneral_SilphScoped[];

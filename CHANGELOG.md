@@ -7580,3 +7580,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Learnsets, TM's en Pokédex van beide in de ROM en de battle sim (Regiaqua versie B); geen `// VOORLOPIG` meer. Lijn compleet.
 - Gevechtsintro: dezelfde transitie als Regirock, Regice en Registeel (`B_TRANSITION_REGIAQUA`, `B_TRANSITION_REGICOSMO`), met hun eigen zeven stippen (opgemeten uit de frontsprite) in hun eigen stipkleur, op Battle! Regi (`MUS_VS_REGI`). Start via `special StartRegiBattle`; ook in het debugmenu.
 - Opnames: `docs/concept/intros/regis/r1/`; patronen naast de andere Regi's: `docs/concept/intros/regis/voorbeeld.png`. ±14,7 MB vrij.
+
+### [v.0.0.1664] - Abra-lijn (regional) helemaal compleet: Pick a Card, Sturdy, movesets
+- Jordi: "Pick a Card is goed, maar alle 4 de kaarten hebben een ander side effect naast de damage. Abra gewoon Sturdy".
+- Nieuwe move **Pick a Card** (`MOVE_PICK_A_CARD`, signature Alakazam): Dark, special, 90, 100%, 10 PP. Schade altijd gelijk; harten heelt de helft van de schade, schoppen flinch, klaver verwart, ruiten Sp. Def -1. Test `test/battle/grounded/fu_pick_a_card.c`; animatie r1 in `docs/concept/moves/pick_a_card/r1/`.
+- Abra: Sturdy. 1 Endure · 1 Sleep Talk · 5 Astonish · 10 Thief · 15 Snarl.
+- Kadabra (0 = bij de evolutie): 0 Confusion · 1 Confusion · 1 Kinesis · 1 Teleport · 1 Snarl · 18 Psybeam · 21 Thunder Wave · 23 Taunt · 27 Dazzling Gleam · 30 Recover · 33 Psychic · 36 Dark Pulse · 40 Trick · 43 Encore · 46 Nasty Plot.
+- Alakazam: 0 Pick A Card · 1 Pick A Card · 1 Confusion · 1 Kinesis · 1 Teleport · 1 Barrier · 1 Encore · 1 Snarl · 18 Psybeam · 21 Thunder Wave · 23 Taunt · 27 Dazzling Gleam · 30 Recover · 33 Psychic · 38 Dark Pulse · 42 Trick · 46 Nasty Plot · 50 Parting Shot · 54 Skill Swap · 58 Future Sight · 62 Transmutation.
+- TM's volgens `POKEMON.md` → Abra-lijn; egg moves Encore, Barrier, Fake Tears, Switcheroo, Memento. Geen `// VOORLOPIG` meer; game en battle sim.

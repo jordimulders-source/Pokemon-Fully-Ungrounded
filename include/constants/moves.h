@@ -1040,6 +1040,7 @@ enum __attribute__((packed)) Move
     MOVE_SUNFALL, // FU: Kunturay
     MOVE_RECLAIM, // FU: Pumakay
     MOVE_UNDERTOW, // FU: Yakuray
+    MOVE_PICK_A_CARD, // FU: Alakazam (regional)
     MOVES_COUNT_GEN9,
 
     // Add any custom moves here, not further down!

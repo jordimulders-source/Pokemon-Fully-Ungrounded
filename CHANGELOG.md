@@ -7347,3 +7347,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
   - Learnset: evolutie Topsy-Turvy; 1 Topsy-Turvy, Confuse Ray, Nuzzle, Tail Whip; 5 Double Team, 10 Quick Attack, 15 Thunder Shock, 18 Shock Wave, 20 Charge, 20 Air Cutter, 25 Acrobatics, 30 Spark, 35 Encore, 36 Yawn, 38 Parabolic Charge, 40 Volt Switch, 41 Eerie Impulse, 43 Slack Off, 45 Light Screen, 47 Giga Drain, 50 Discharge, 53 Air Slash, 55 Strength Sap, 58 Hurricane.
   - TM's: die van Emolga zonder U-turn en Wild Charge, plus Giga Drain, Shadow Ball, Reflect, Trick Room, Hyper Beam en Updraft.
 - Een categorienaam mag nu 13 letters zijn (was 12), voor "Fruit Vampire".
+
+### [v.0.0.1611] - Concerto: animatie goedgekeurd
+- Jordi: "Animatie goedgekeurd" (r1). Voorstel learnset en TM's van Krickestro in `POKEMON.md` (open). Geen wijzigingen in de game.

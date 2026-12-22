@@ -211,3 +211,6 @@ Indeling in `docs/concept/MUZIEK.md`.
 
 ## fu_vs_trio_nieuw_i.mp3: Realm Trio I, G met logische akkoorden (639, 22 dec)
 Indeling in `docs/concept/MUZIEK.md`.
+
+## fu_vs_trio_nieuw_j.mp3: Realm Trio J, thema 2x, andere fase, terug (640, 22 dec)
+Indeling in `docs/concept/MUZIEK.md`.

@@ -58,3 +58,10 @@ kracht w = volume x velocity; zegt niets over hoe hard de sample zelf is).
 - Bas eigen riff, los van de ritmegitaar; gitaar een eigen riff of een melodie, geen doorlopende grondtoon.
 - Minstens twee delen zonder leidende melodie, en per deel een andere bezetting inclusief de ritmesectie.
 - Toets: elke partij alleen afspelen; is hij los niet herkenbaar, dan is het vulling.
+
+## Vorm: hoe vaak komt een melodie terug? (22 dec, `tools/grounded/vorm_studie.py`, benadering per 2 maten)
+Aanleiding: Jordi over trio I: "Betere melodie maar is nu weer gek dat het continu van instrumenten switcht maar niet van melodie, dat moet misschien wat minder. Dus twee keer dat doen en naar de andere fase van het nummer en terugkeren oid, wat doen andwre nummers?".
+- Gewone gevechten (wild, trainer, gym, rivaal, champion, Elite Four; Hoenn en Kanto): 10-43% van de lus herhaalt een eerder stuk; een stuk klinkt per lus meestal 1-2 keer, daarna volgen lang nieuwe stukken.
+- Herhaling op een ander instrument bestaat (Vs. Trainer, Vs. Gym Leader), maar dan één keer per stuk, niet het hele nummer door. Vs. Rival, Vs. Regi en de meeste Kanto-nummers wisselen vrijwel nooit.
+- Kyogre/Groudon, Rayquaza en Regi herhalen veel (70-75%), maar houden daarbij grotendeels hetzelfde instrument en zijn kort.
+- Trio I: het begin van de roep 5 keer (inclusief canon), 7 van de 8 herhalingen op een ander instrument.

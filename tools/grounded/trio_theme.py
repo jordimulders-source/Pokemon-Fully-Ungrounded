@@ -1224,7 +1224,139 @@ def song_i():
     ORDER = order
 
 
-SONGS = {'i': song_i, 'h': song_h, 'g': song_g, 'f': song_f, 'a': song_a, 'b': song_b, 'c': song_c, 'kern': song_kern, 'd': song_d, 'e': lambda: song_d(heel=True)}
+def song_j():
+    """J (640) = I met een andere vorm. Jordi over I (22 dec): "Betere melodie maar is nu weer gek dat het continu van
+    instrumenten switcht maar niet van melodie, dat moet misschien wat minder. Dus twee keer dat doen en naar de andere
+    fase van het nummer en terugkeren oid, wat doen andwre nummers?" (vorm_studie.py). Het thema is altijd de gitaar:
+    A A2 (twee keer) | B hoorn/strijkers, C zampoña's met een eigen melodie | R R2 (twee keer, octaaf hoger) | lus naar B."""
+    global ORDER
+    order = ORDER
+    b = Band('vs_trio_j', 160, 16, [4, 6, 7, 9, 11, 0, 2])
+    a = b.a = Arr('vs_trio_j', 160, [('pauk', 47, 108, 64, 'ds') if t[0] == 'strum' else t for t in TRACKS])
+    ORDER = ['gtr', 'drum', 'bass', 'ira', 'arca', 'str', 'gtr2', 'hoorn', 'tpt', 'pauk', 'rl', 'rh', 'koor', 'bombo', 'char']
+    old, orig = {}, Arr.build
+    Arr.build = lambda self, *x, **k: old.update(self.parts)
+    F.trio()
+    Arr.build = orig
+    end = a.t(8, 0)
+    for o, nw in {'zamp': 'ira', 'zamp2': 'arca', 'lead': 'gtr', 'strum': 'char', 'rl': 'rl', 'bass': 'bass', 'kick': 'drum',
+                  'snare': 'drum', 'bombo': 'bombo', 'chaj': 'chaj'}.items():
+        a.parts[nw] += [list(e) for e in old[o] if e[0] < end]
+    a.cc('char', 0, 'prog', 26)
+    a.cc('char', end, 'prog', 25)
+    a.cc('chaj', 0, 'prog', 123)
+    a.cc('chaj', a.t(4, 0), 'prog', 122)
+    a.parts['chaj'] += [[0, a.t(3, 12), 60, 76]]
+    a.tempo_changes = [(8, 172)]
+    A, A2, B, C, R, R2 = 8, 16, 24, 32, 40, 48
+    END = R2 + 8
+    LOOPJE = 'D5:1 B4:1 A4:1 G4:1 E4:1 D4:1 E4:1 G4:1'
+    ROEP = F.TR_CALL[:2] + ['C6:6 B5:2 A5:4 G5:2 E5:2', 'F#5:8 A5:8', 'G5:3 A5:3 B5:2 D6:6 B5:2', 'C6:6 B5:2 G5:8',
+                            'A5:4 G5:2 A5:2 C6:4 B5:2 A5:2', 'B5:8 r:8']
+    ONDER = ['B4:4 D5:2 E5:2 G5:4 E5:2 D5:2', 'C5:12 r:4', 'A5:6 G5:2 E5:4 E5:2 C5:2', 'D5:8 F#5:8',
+             'D5:3 D5:3 G5:2 B5:6 G5:2', 'G5:6 G5:2 E5:8', 'E5:4 E5:2 E5:2 A5:4 G5:2 E5:2', 'F#5:8 r:8']
+    CHS = ['E2', 'C2', 'A1', 'D2', 'G2', 'C2', 'A1', ('B1', 'D2')]
+    BAS = ['E1 E1 B1 E1 G1 E1 B1 G1', 'C2 C2 G1 C2 E2 D2 C2 B1', 'A1 A1 E2 A1 C2 B1 A1 C2', 'D2 D2 A1 D2 F#2 D2 A1 F#1',
+           'G1 G1 D2 G1 B1 D2 G2 B1', 'C2 C2 G1 C2 E2 D2 C2 B1', 'A1 A1 E2 A1 C2 A1 G1 A1', 'B1 B1 F#1 B1 D2 D2 A1 D2']
+    TEGEN = ['B5:12 A5:4', 'G5:4 E5:2 G5:2 C6:4 B5:2 A5:2', 'E5:4 A5:4 C6:8', 'D6:8 B5:4 A5:4',
+             'B5:8 G5:8', 'E5:4 G5:4 C6:4 D6:4', 'E6:8 C6:8', 'D6:8 A5:4 F#5:4']
+
+    VUL = {1: 'r:4 E5:2 G5:2 C6:4 G5:4', 3: 'r:4 F#5:2 A5:2 D6:4 A5:4', 5: 'r:4 E5:2 G5:2 C6:4 G5:4'}
+
+    def bas(b0, lines):
+        for i, t in enumerate(lines):
+            for k, nm in enumerate(t.split()):
+                b.n('bass', b0 + i, k * 2, 1.7, p(nm), 116 if k in (0, 3, 6) else 102)
+
+    def kracht(b0, roots, vel=106, kwint=False):
+        for i, r in enumerate(roots):
+            for pos, ln in ((0, 2.6), (3, 2.6), (6, 1.7), (8, 3.6), (12, 1.7), (14, 1.7)):
+                x = p(r if isinstance(r, str) else r[pos // 8])
+                b.n('rl', b0 + i, pos, ln, x + 12, vel if pos in (0, 8) else vel - 8)
+                if kwint:
+                    b.n('rh', b0 + i, pos, ln, x + 7, vel - 12)
+
+    def kit(b0, n, snel=False, bombo=True):
+        for i in range(n):
+            b.hits('drum', b0 + i, KICK, [(k, 112 if k in (0, 8) else 96) for k in
+                                          ((0, 2, 3, 6, 8, 10, 11, 14) if snel else (0, 3, 6, 10, 11))])
+            b.hits('drum', b0 + i, SNARE, [(4, 112), (12, 114)])
+            if bombo:
+                b.hits('bombo', b0 + i, BOMBO, [(0, 112), (8, 100)], 2.5)
+            b.shake(b0 + i)
+
+    # A: de roep op twee gitaren, een octaaf lager dan de zampoña's; de strijkers hebben hun eigen melodie
+    b.mel(A, ROEP, ('gtr', -12, 110, 0))
+    b.mel(A, ONDER, ('gtr2', -12, 100, 0))
+    b.mel(A + 7, ['r:8 ' + LOOPJE], ('gtr', 0, 106, 0))
+    b.mel(A, TEGEN, ('str', 0, 112, 0))
+    b.sikuri(A + 3, ['r:8 F#5:2 A5:2 B5:2 D6:2'], 108)
+    bas(A, BAS)
+    kracht(A, CHS)
+    kit(A, 8)
+    b.hits('drum', A, CRASH, [(0, 96)], 4)
+    b.hits('pauk', A, p('E2'), [(0, 120), (3, 104), (6, 112)], 2)
+    # A2: zelfde melodie op dezelfde gitaren; nieuw zijn de hoorn (lange tonen) en de zampoña's in de lange tonen
+    b.mel(A2, ROEP, ('gtr', -12, 112, 0))
+    b.mel(A2, ONDER, ('gtr2', -12, 100, 0))
+    b.mel(A2 + 7, ['r:8 ' + LOOPJE], ('gtr', 0, 106, 0))
+    b.mel(A2, TEGEN, ('str', 0, 106, 0))
+    b.mel(A2, ['G4:16', 'E4:8 G4:8', 'A4:16', 'F#4:16', 'B4:16', 'G4:16', 'A4:8 C5:8', 'B4:8 A4:8'], ('hoorn', 0, 96, 0))
+    for i, t in VUL.items():
+        b.sikuri(A2 + i, [t], 110)
+    bas(A2, BAS)
+    kracht(A2, CHS, 96)
+    kit(A2, 8)
+    # B: hoorn (eigen, brede melodie, niet het ritme van de roep) en strijkers samen; de gitaar antwoordt als de hoorn aanhoudt
+    b.mel(B, ['E4:6 G4:2 C5:8', 'D5:6 C5:2 A4:4 r:4', 'D5:6 B4:2 F#4:8', 'G4:6 A4:2 B4:4 r:4',
+              'E5:6 D5:2 C5:8', 'D5:6 F#5:2 D5:4 r:4', 'G5:6 E5:2 C5:8', 'D5:8 A4:8'], ('hoorn', 0, 114, 0))
+    b.mel(B, ['E5:8 G5:8', 'A5:4 F#5:4 D5:4 E5:4', 'F#5:8 D5:8', 'E5:8 G5:4 B5:4', 'A5:8 C6:8', 'B5:4 D6:4 B5:4 F#5:4',
+              'G5:8 C6:8', 'A5:8 D6:8'], ('str', 0, 110, 0))
+    for i, t in ((1, 'r:4 F#4:2 A4:2 D5:4 A4:2 F#4:2'), (3, 'r:4 E4:2 G4:2 B4:4 A4:2 G4:2'),
+                 (5, 'r:4 B4:2 D5:2 F#5:4 D5:2 B4:2'), (7, 'r:8 D4:2 F#4:2 A4:2 D5:2')):
+        b.mel(B + i, [t], ('gtr', 0, 106, 0))
+    for i, ch in enumerate(('C', 'D', 'Bm', 'Em', 'Am', 'Bm', 'C', 'D')):
+        b.ost(B + i, ch, [0, None, 1, 2, None, 1, 2, None], 57, 88, ('char',), acc=(0, 3))
+    bas(B, ['C2 C2 G1 C2 E2 C2 G1 C2', 'D2 D2 A1 D2 F#2 D2 A1 D2', 'B1 B1 F#1 B1 D2 F#2 D2 B1', 'E1 E1 B1 E1 G1 B1 E2 D2',
+            'A1 A1 E2 A1 C2 E2 A1 A1', 'B1 B1 F#1 B1 D2 F#2 D2 B1', 'C2 C2 G1 C2 E2 G2 E2 C2', 'D2 D2 A1 D2 F#2 A2 F#2 D2'])
+    kracht(B, ['C2', 'D2', 'B1', 'E2', 'A1', 'B1', 'C2', 'D2'], 88)
+    kit(B, 8)
+    # C: de zampoña's met een eigen, gesyncopeerde melodie; gitaar een vast riff eronder, koper bouwt op naar de stop
+    b.sikuri(C, ['r:2 B5:2 B5:2 D6:2 B5:4 A5:4', 'G5:6 A5:2 B5:8', 'r:2 D6:2 D6:2 B5:2 D6:4 B5:4', 'A5:6 F#5:2 A5:8',
+                 'r:2 C6:2 C6:2 E6:2 C6:4 B5:4', 'G5:6 A5:2 C6:8', 'B5:3 B5:3 D6:2 B5:4 F#5:4', 'A5:6 r:10'], 118)
+    b.mel(C, ['%s:2 %s:1 %s:1 %s:2 %s:2 %s:2 %s:2 %s:2 %s:2' % (x, x, x, y, x, z, y, w, x) for x, y, z, w in (
+        ('E4', 'G4', 'B4', 'F#4'), ('E4', 'G4', 'B4', 'F#4'), ('G4', 'B4', 'D5', 'A4'), ('D4', 'F#4', 'A4', 'E4'),
+        ('A4', 'C5', 'E5', 'B4'), ('C4', 'E4', 'G4', 'D4'), ('B3', 'D4', 'F#4', 'A3'))] + ['D4:6 r:2 ' + LOOPJE],
+          ('gtr', 0, 100, 0))
+    b.mel(C, ['G4:16', 'B4:16', 'B4:16', 'A4:16', 'E4:8 A4:8', 'G4:16', 'F#4:8 B4:8', 'A4:6 r:10'], ('hoorn', 0, 104, 0))
+    b.mel(C + 4, ['E5:16', 'E5:16', 'D5:8 F#5:8', 'F#5:6 r:10'], ('tpt', 0, 102, 0))
+    bas(C, ['E1 E1 E2 E1 E1 D2 E2 B1', 'E1 E1 E2 E1 G1 A1 B1 D2', 'G1 G1 G2 G1 B1 D2 G2 D2', 'D2 D2 A1 D2 F#2 D2 A1 G1',
+            'A1 A1 A2 A1 C2 E2 A2 E2', 'C2 C2 G1 C2 E2 G2 E2 C2', 'B1 B1 F#1 B1 D2 F#2 B1 A1'])
+    for i, (g, k) in enumerate((('E2', 'B2'), ('E2', 'B2'), ('G2', 'D2'), ('D2', 'A2'), ('A2', 'E2'), ('C2', 'G2'), ('B2', 'F#2'))):
+        for pos, nm, v in ((0, g, 120), (3, g, 100), (6, k, 110), (10, g, 100), (12, g, 106), (14, k, 102)):
+            b.n('pauk', C + i, pos, 1.6, p(nm), v)
+    kit(C, 7, bombo=False)
+    b.n('bass', C + 7, 0, 5.5, p('D2'), 118); b.n('rl', C + 7, 0, 5.5, p('D3'), 112)
+    b.hits('drum', C + 7, KICK, [(0, 118)]); b.hits('drum', C + 7, CRASH, [(0, 90)], 4)
+    b.roll(C + 7, 8, 70)
+    # R, R2: het thema weer twee keer op de gitaren, nu een octaaf hoger; R2 met de zampoña's erbij
+    for x in (R, R2):
+        b.mel(x, ROEP, ('gtr', 0, 112, 0))
+        b.mel(x, ONDER, ('gtr2', 0, 100, 0))
+        b.mel(x + 7, ['r:8 ' + LOOPJE], ('gtr', 0, 106, 0))
+        b.mel(x, TEGEN, ('hoorn', -12, 112, 0), ('str', -12, 104, 0))
+        bas(x, BAS)
+        kracht(x, CHS)
+        kit(x, 8, snel=True)
+        b.hits('drum', x, CRASH, [(0, 96)], 4)
+    for i, t in VUL.items():
+        b.sikuri(R2 + i, [t], 114)
+    b.roll(END - 1, 8, 70)
+    b.finish(B, END)
+    ORDER = order
+
+
+SONGS = {'j': song_j, 'i': song_i, 'h': song_h, 'g': song_g, 'f': song_f, 'a': song_a, 'b': song_b, 'c': song_c, 'kern': song_kern, 'd': song_d, 'e': lambda: song_d(heel=True)}
 if __name__ == '__main__':
     for k in sys.argv[1:] or SONGS:
         SONGS[k]()

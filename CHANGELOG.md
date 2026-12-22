@@ -8499,6 +8499,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Zoutvlakte: Naclstack erbij, met spiegeling. Ruimte: Cosmodome in plaats van Orbiwatch.
 - Het scherm "Powered by PRET x RHH" blijft (Jordi: "zonder die lui had ik dit nooit kunnen doen").
 
-### [v.0.0.1864] - Jump Scare 80 -> 60 kracht
+### [v.0.0.1864] - Protagonisten ronde 3: acht ontwerpen en de alien
+- Nieuwe ontwerpen met prompts en bijlagen in vakken voor front, rug met worp en overworld (`docs/concept/sprites/protagonist/r3/`).
+
+### [v.0.0.1865] - Jump Scare 80 -> 60 kracht
 - **Jump Scare** (Ghost, fysiek): kracht 80 -> **60**, dus 120 in de eerste beurt (180 met STAB). 30% flinch, 100% accuracy en 10 PP blijven. Zelfde waarde als in Ungrounded (Jordi).
 - Nagemeten, 1v1 met dezelfde sets en seeds: Banette 85% -> 77%, Guarangle 82% -> 73%, Mimikyu 85% -> 76%, Brambleghast 74% -> 62%, Annihilape 86% -> 81%, Shuppetto 79% -> 75%, Dragapult 90% -> 87%.

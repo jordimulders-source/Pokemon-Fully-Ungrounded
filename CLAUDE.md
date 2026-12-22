@@ -165,6 +165,7 @@ Kort houden; details per soort in de SPEC's, oude lange versie in `docs/concept/
 - **Abra-lijn regional (22 dec): begonnen**, lore van Jordi vastgelegd; ronde 2 (abilities, kaarten-signature, Pokédex) en de stats van ronde 1 wachten op Jordi; nog niets in de ROM (`POKEMON.md` → Abra-lijn).
 - **Dustly-lijn (22 dec): begonnen**, vergeleken met de Toedscool- en Wiglett-lijn (`docs/lessen/TRAINERS.md` → Convergente soorten); voorstellen ronde 1 wachten op Jordi; nog niets in de ROM (`POKEMON.md` → Dustly-lijn).
 - **Lotad-lijn (gaucho, 22 dec): begonnen**, voorstellen ronde 1 (stats, abilities, evolutie, signature Malambo, categorie, maten) en lore wachten op Jordi; nog niets in de ROM (`POKEMON.md` → Lotad-lijn).
+- **Oricorio-dansen (22 dec): begonnen**, voorstellen ronde 1 (stats, abilities, nectars, dansmoves) en lore wachten op Jordi; nog niets in de ROM (`POKEMON.md` → Oricorio-dansen).
 - **Staryu-lijn regional (22 dec): begonnen**, voorstellen ronde 1 (abilities, stats, evolutie, categorie, signature) en lore wachten op Jordi; nog niets in de ROM (`POKEMON.md` → Staryu-lijn).
 - **Oddish-lijn regional (22 dec): begonnen**, voorstellen ronde 1 en de lore wachten op Jordi; nog niets in de ROM (`POKEMON.md` → Oddish-lijn).
 - **Poliwag-lijn regional (22 dec): begonnen**, voorstellen ronde 1 (abilities, stats, evolutie, categorie, maten, signature Quicksilver) en lore wachten op Jordi; nog niets in de ROM (`POKEMON.md` → Poliwag-lijn).

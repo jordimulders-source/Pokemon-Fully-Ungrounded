@@ -1260,6 +1260,20 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Lore (voorstel, geen woorden van Jordi): Baltoy is door een verdwenen volk uit één blok steen gehouwen en tolt nog steeds rond door de ruïnes. Claydol bewaakt een poort waarvan niemand meer weet waar die heen leidde; zijn twee staven zweven naast hem.
 - **Open:** alles van ronde 1 en de lore; daarna Pokédex, learnsets en TM's.
 
+### Oricorio-dansen (samba Grass/Flying, tango Dark/Flying, cumbia Water/Flying)
+- **Al besloten (9 en 21 nov; `sprites/oricorio_dansen/STUDIE.md`):** drie nieuwe dansen, geen cueca en marinera. Jordi: samba "echt dezelfde blije look" als de Electric Oricorio en een "pauw achtige tooi"; tango "veel meer naar een gracieuze vrouwelijke look, met een typische jurk en haarstijl die daarbij past". Geen nieuwe cries.
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** alle vier de bestaande vormen gelijk, op het eerste type na: 75/70/70/98/70/93 (476), alleen Dancer, categorie Dancing, 0,6 m / 3,4 kg, zelfde learnset (Revelation Dance lv 40, neemt het eerste type aan). Van vorm wisselen gaat met nectar (vier items).
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 45, EXP 167, Medium Fast, Flying, 20 cycli, 75% vrouwelijk; EV Sp. Atk 2 (bij stats A).
+- **Verdedigend (uit `types_info.h`):** alle drie immuun voor Ground. Samba: Ice ×4; Fire, Poison, Flying en Rock ×2; Fighting en Water ×½, Grass ×¼. Tango: Rock, Electric, Ice en Fairy ×2; Ghost, Dark en Grass ×½; ook immuun voor Psychic. Cumbia: Electric ×4, Rock ×2; Fighting, Bug, Steel, Fire en Water ×½.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open):**
+  - Stats: A precies die van de andere Oricorio's (75/70/70/98/70/93); B zelfde totaal, eigen verdeling: samba 70/65/60/98/65/118 (snel), tango 65/110/65/60/70/106 (fysiek), cumbia 95/60/85/98/85/53 (stevig). Advies: A.
+  - Abilities: A Dancer met een tweede keus: samba Chlorophyll, tango Intimidate, cumbia Swift Swim; B alleen Dancer, zoals de andere vier. Advies: A (Dancer doet in een 1-tegen-1 weinig als de tegenstander niet danst).
+  - Vorm krijgen: A drie nieuwe nectars erbij, zodat alle zeven vormen in elkaar kunnen veranderen; B vaste vormen die je elk op een eigen plek vangt. Advies: A.
+  - Eigen dansmoves: A geen nieuwe; Revelation Dance wordt vanzelf Grass, Dark of Water, plus Petal Dance (samba) en Aqua Step (cumbia); B elk een eigen dansmove. Advies: A.
+  - Categorie en maten: gelijk aan het origineel.
+- **Technisch:** de animatie van Revelation Dance is nu voor elke vorm geel; per type kleuren kan los hiervan.
+- **Open:** ronde 1 en de lore (Jordi); daarna Pokédex, learnsets, TM's en egg moves.
+
 ### Jynx (regional) (sirene; Smoochum → Jynx; Fairy/Dark)
 - **Al besloten (25 nov, `sprites/jynx_regional/SPEC.md`; Jordi, letterlijk):** "een regional form van jynx, gebaseerd op sirenes uit de odyssee"; "vogelvrouw, zoals in de odyssee"; Fairy/Dark; "Smoochum blijft gewoon" (Ice/Psychic, evolueert in deze Jynx). Geen nieuwe cry.
 - **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 65/50/35/115/95/95 (455); Oblivious / Forewarn; Smoochum evolueert op lv 30; Human Shape; 1,4 m / 40,6 kg.

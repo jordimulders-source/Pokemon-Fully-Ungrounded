@@ -7496,5 +7496,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1645] - Baltoy-lijn (regional): voorstellen ronde 1
 - Besluiten van november gebundeld, waarden van het origineel, zwaktes uit de typetabel en eerste voorstellen (abilities, stats, categorie, maten, signature Petrify, lore) in `POKEMON.md` → Baltoy-lijn (open). Alleen documenten.
 
-### [v.0.0.1646] - Jynx (regional): voorstellen ronde 1
+### [v.0.0.1646] - Oricorio-dansen (samba, tango, cumbia): voorstellen ronde 1
+- Uitgangspunt uit de repo, technische velden, zwaktes en voorstellen voor stats, abilities, nectars en dansmoves in `POKEMON.md` → Oricorio-dansen (open). Alleen documenten.
+
+### [v.0.0.1647] - Jynx (regional): voorstellen ronde 1
 - Besluiten van november gebundeld, waarden van het origineel en voorstellen voor stats, abilities, signature Siren Song, categorie, maten, lore en Pokédex in `POKEMON.md` → Jynx (regional) (open). Alleen documenten.

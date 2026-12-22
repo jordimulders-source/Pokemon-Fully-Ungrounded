@@ -79,14 +79,14 @@ class Kaart:
         s.textuur(m,t,R)
     def pad(s,cel,R=PAD,G=GRAS,soort='keien',r=7):
         pm=rond(cel,r); xx,yy=s.xx,s.yy
-        if soort=='keien':
+        if soort in ('keien','keienvol'):
             y_,x_=np.mgrid[0:32,0:32]; row=y_//8; ox=x_+(row%2)*8; i,j=ox%16,y_%8; t=np.where((((ox//16)%2)*3+(row%4)*2)%5==0,2,1); t[(j==0)|(i==0)]=0; t[(j==7)|(i==15)]=3
             for q in ((0,0),(14,0),(0,6),(14,6)): t[(i==q[0])&(j==q[1])]=3
         elif soort=='inca': t=INCATEX
         else:                                   # aangestampte aarde
             t=np.ones((32,32),int); rr=random.Random(5)
             for _ in range(9): x,y=rr.randrange(31),rr.randrange(1,32); t[y,x]=t[y,x+1]=2; t[y-1,x]=0
-        s.tegel(pm,t,R) if soort=='inca' else s.textuur(pm,t,R)
+        s.tegel(pm,t,R) if soort in ('inca','keienvol') else s.textuur(pm,t,R)
         s.zet(pm&edge(pm,3),R[1]); s.zet(pm&edge(pm,1),R[3 if soort!='aarde' else 2])
         kr=(sh(pm,1,0)|sh(pm,-1,0)|sh(pm,0,1)|sh(pm,0,-1))&~pm; s.zet(kr&(((xx+yy)%4)>0),G[2]); return pm
     def water(s,m,W,oever=True,diep=9,golf=None):

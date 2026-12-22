@@ -22,3 +22,8 @@ python3.11 tools/concept/kaarten/rom_test.py bouw <werkmap>
 python3.11 tools/concept/kaarten/rom_test.py beeld <werkmap> terrassenstad 7,41 22,10 UPx3
 ```
 `data/<kaart>/` bevat de GBA-bestanden (`tiles.png`, `paletten.pal`, `metatiles.bin`, `lagen.bin`, `map.bin`, `botsing.bin`).
+
+## Feedback van Jordi (22 dec)
+"voor deze prima, er zitten nog wat typische AI dingetjes in die beter kunnen, wat inconsistenties, maar met deze stijl kunnen we vooruit". **De stijl staat dus; dit is de basis.** Later netter maken (Jordi: "dat komt allemaal wel"):
+- **Zoutvlakte:** "moet wat netter, met wat gekke driehoeken, de treinen zijn niet zo super mooi gelukt, maar het is een basis, de poke center en mart daar vind ik dan wel weer geinig".
+- **Ruïnes:** "een aantal van de huisjes niet consistent en mooi".

@@ -241,3 +241,6 @@ Indeling in `docs/concept/MUZIEK.md`.
 Indeling in `docs/concept/MUZIEK.md`.
 - `fu_dembow_ritme_v3.mp3` (616, 22 dec): old school, met eigen riff in D-mineur.
 - `fu_dembow_ritme_v4.mp3` (616, 22 dec): alleen de beat, daarna met bas.
+
+## fu_vs_trio_nieuw_m2.mp3: Realm Trio M ronde 2 (643, 22 dec)
+Zonder het riffdeel na de intro; `docs/concept/MUZIEK.md`.

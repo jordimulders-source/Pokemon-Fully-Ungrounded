@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw
 
 SONGS = [
  ('Sielo', [  # eigen muziek; van schetsen met varianten alleen de versie die nog in de race is
-  ('MUS_FU_ALTIPLANO', 'Altiplano'), ('MUS_FU_BOSSA_VILLAGE', 'Bossa Nova Village'), ('MUS_FU_RAINFOREST', 'Town at Night'), ('MUS_FU_VS_GANG', 'Battle! Gang'), ('MUS_FU_VS_TRAINER_A', 'Battle! Trainer'),
+  ('MUS_FU_ALTIPLANO', 'Altiplano'), ('MUS_FU_BOSSA_VILLAGE', 'Bossa Nova Village'), ('MUS_FU_RAINFOREST', 'Town at Night'), ('MUS_FU_VS_GANG_FINALE', 'Battle! Gang'), ('MUS_FU_VS_TRAINER_A', 'Battle! Trainer'),
   ('MUS_FU_VS_TRIO_F', 'Battle! Realm Trio'), ('MUS_FU_VS_MAMALLPA_SIKURI_B', 'Battle! Mamallpa'), ('MUS_GROUNDED_VS_KECCLES', 'Battle! Keccles')]),
  ('Battles', [
   ('MUS_VS_WILD', 'Wild Pokémon'), ('MUS_VS_TRAINER', 'Trainer'), ('MUS_VS_GYM_LEADER', 'Gym Leader'), ('MUS_VS_RIVAL', 'Rival'),

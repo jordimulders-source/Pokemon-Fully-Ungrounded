@@ -1057,7 +1057,15 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Categorie: A "Salt Snake" / "Salt Cone", B "Brine Snake" / "Battery".
   - Maten: Silicobra 2,2 m / 10,0 kg, Salticonda 3,8 m / 90,0 kg (zelfde lengte als het origineel, zwaarder door het zout).
   - Signature move: A geen (de ability is al eigen), B **Brine Spray** (Ground, special, 70, 100%, 10 PP): spuit pekel uit zijn neusgaten; de volgende Electric-aanval op dat doel doet dubbele schade, ook die van een partner.
-- **Open:** alles uit ronde 1, lore; daarna Pokédex, learnset, TM's, egg moves.
+- **Gekozen (Jordi, 22 dec, letterlijk):** "Akkoord", "Ja brine spray niet nodig" = overal A. In de ROM en de battle sim: **Brine Battery** (nieuwe ability, hele lijn: Ice en Water doen niets, genezen 1/4 HP en laden hem op, ook bij volle HP; test `test/battle/grounded/fu_brine_battery.c`) / Shed Skin; Salticonda 110/75/135/70/95/25 (510); evolutie lv 32; Salt Snake / Salt Cone; 2,2 m / 10,0 kg en 3,8 m / 90,0 kg; geen signature move.
+- **Voorstellen ronde 2 (Claude, 22 dec; keuze open):**
+  - Pokédex Silicobra: A (noemt het verschil) "After its kind settled on the salt flats, / it began storing brine instead of sand. / Salt crust grows on it while it dozes." B (gedrag) "It curls up among the salt cones, so still / that workers sometimes rake it up with / the salt. Brine sprays from its nose."
+  - Pokédex Salticonda: A "It sits coiled like a cone of salt and / rarely moves. Brine between its coils / stores power, much like a battery." B "It moves so little that people mistake it / for a salt cone. Water and ice only / charge the brine between its coils."
+  - Learnset Silicobra: 1 Wrap, Sand Attack · 5 Minimize · 8 Thunder Shock · 10 Brutal Swing · 15 Bulldoze · 18 Spark · 20 Headbutt · 25 Glare · 28 Salt Cure · 30 Dig · 35 Zing Zap · 38 Recover · 41 Mirror Coat · 45 Coil · 50 Earthquake (9 van de 16 ook bij de gewone Silicobra).
+  - Learnset Salticonda: 0 Body Press · 1 Body Press, Iron Defense, Block, Wrap, Sand Attack · 5 t/m 50 gelijk aan Silicobra · 55 Wild Charge.
+  - TM's beide: Toxic, Hidden Power, Protect, Rain Dance, Thunderbolt, Thunder, Earthquake, Return, Dig, Double Team, Volt Switch, Sandstorm, Stealth Rock, Facade, Secret Power, Rest, Rock Tomb, Charge Beam, Thunder Wave, Wild Charge, Substitute, Earth Power, Stone Edge, Dragon Rush, Strength, Flash, Rock Smash; alleen Salticonda Hyper Beam, Iron Head, Heavy Slam, High Horsepower.
+  - Egg moves: Mud-Slap, Belch, Poison Tail (van het origineel), Yawn.
+- **Open:** ronde 2; Salt Cure is het kenmerk van de Nacli-lijn (Jordi, 3 nov: niet te veel zoals Nacli), dus wel of niet.
 
 ### Solclipse (evolutie van Solrock, zonsverduistering; Rock/Cosmic)
 - **Al besloten (17 nov–20 dec, `IDEEEN.md` → Cosmic-lijnen, `sprites/solrock_evo/SPEC.md`, `COSMIC.md`):** Rock/Cosmic, zweeft. Jordi, 22 nov: "het gaat er vooral om dat Solrock echt een meteoor is die aan elkaar vast zit en dat deze nu veel meer losgaat, dus de stenen zijn echt los en zweven eromheen" · "Punten afbreken ook wel een goed idee, ouder en gehavender ook". Signature Totality (status, werkt als Reflect: supereffectief wordt neutraal, 5 beurten) zit in de code. Tegenhanger: Lunacrim (Lunatone, nog te bespreken).

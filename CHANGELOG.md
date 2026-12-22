@@ -7405,3 +7405,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "batcuada goed, B, B, level 42 en A". Animatie Batucada r1 goedgekeurd.
 - In de ROM en de battle sim: categorie Rhythm, Pokédex B, stats 65/115/105/35/110/90 (520), Hitmontop → Hitmongroove op lv 42 (test `test/battle/grounded/fu_hitmongroove_evolutie.c`).
 - Open: maten, learnset, TM's en Triple Kick voor Hitmontop (`POKEMON.md` → Hitmongroove).
+
+### [v.0.0.1622] - Silicobra-lijn: Brine Battery, stats Salticonda, evolutie
+- Jordi: "Akkoord", "Ja brine spray niet nodig" (overal A).
+- Nieuwe ability **Brine Battery** (`ABILITY_BRINE_BATTERY`, "Ice and Water charge it."): Ice- en Water-moves doen niets, genezen 1/4 HP en laden hem op, zodat zijn volgende Electric-aanval dubbel doet (ook bij volle HP). De AI kent hem. Test: `test/battle/grounded/fu_brine_battery.c`.
+- Silicobra (regional) en Salticonda: Brine Battery / Shed Skin, evolutie lv 32, Salt Snake / Salt Cone, 2,2 m / 10,0 kg en 3,8 m / 90,0 kg; Salticonda 110/75/135/70/95/25 (HP/Atk/Def/SpA/SpD/Spe, 510). Geen signature move. In de game en de battle sim.
+- Voorstellen Pokédex, learnsets, TM's en egg moves in `POKEMON.md` → Silicobra-lijn (open).

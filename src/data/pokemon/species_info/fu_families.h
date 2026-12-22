@@ -5639,21 +5639,21 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_DRAGON),
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_BRINE_BATTERY, ABILITY_SHED_SKIN, ABILITY_NONE },
         .bodyColor = BODY_COLOR_PINK,
         .speciesName = _("Silicobra"),
         .cryId = CRY_SILICOBRA,
         .natDexNum = NATIONAL_DEX_SILICOBRA,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .categoryName = _("Salt Snake"),
+        .height = 22,
+        .weight = 100,
         .description = COMPOUND_STRING(// VOORLOPIG
             "Data on this Pokémon is still being\n"
             "gathered."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .trainerScale = 348,
+        .trainerOffset = 6,
         .frontPic = gMonFrontPic_SilicobraRegional,
         .frontPicSize = MON_COORDS_SIZE(40, 40),
         .frontPicYOffset = 12,
@@ -5675,6 +5675,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_S)
         FOOTPRINT(SilicobraRegional)
+        .evolutions = EVOLUTION({EVO_LEVEL, 32, SPECIES_SALTICONDA}),
         .levelUpLearnset = sSilicobraRegionalLevelUpLearnset,
         .teachableLearnset = sSilicobraRegionalTeachableLearnset,
         .eggMoveLearnset = sSilicobraRegionalEggMoveLearnset,
@@ -5682,12 +5683,12 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_SALTICONDA] = // "Salticonda"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 110,
+        .baseAttack    = 75,
+        .baseDefense   = 135,
+        .baseSpeed     = 25,
+        .baseSpAttack  = 70,
+        .baseSpDefense = 95,
         .types = MON_TYPES(TYPE_GROUND, TYPE_ELECTRIC),
         .catchRate = 120,
         .expYield = 179,
@@ -5697,21 +5698,21 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_DRAGON),
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_BRINE_BATTERY, ABILITY_SHED_SKIN, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Salticonda"),
         .cryId = CRY_SALTICONDA,
         .natDexNum = NATIONAL_DEX_SALTICONDA,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .categoryName = _("Salt Cone"),
+        .height = 38,
+        .weight = 900,
         .description = COMPOUND_STRING(// VOORLOPIG
             "Data on this Pokémon is still being\n"
             "gathered."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .trainerScale = 610,
+        .trainerOffset = 17,
         .frontPic = gMonFrontPic_Salticonda,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 1,

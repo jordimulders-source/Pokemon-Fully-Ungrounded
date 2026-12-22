@@ -190,10 +190,10 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Gekozen (Jordi, 21 dec: "Alle A-opties akkoord", "en bouw animatie voor dubbel barrel"), in de ROM en de battle sim:** stats 110/85/105/135/80/25 (540; HP/Atk/Def/SpA/SpD/Spe), trage tank; nieuwe ability **Artillery** (bal- en bommoves x1,3) / Sniper; Octillery evolueert bij een level-up als hij Flash Cannon kent (lv 46, of eerder met de TM); categorie Artillery; 2,0 m / 180 kg; 50% vrouwelijk; Water 1/Water 2.
 - **Double Barrel (signature):** Steel, special, 2x 60, 100%, 10 PP. Balmove, dus Artillery versterkt hem (2x 78) en Bulletproof blokkeert hem (Jordi, 21 dec: "artillery hoort dat wel te versterken toch?"). Animatie r1: elk schot uit een ander tentakelkanon, het tweede zwaarder; GIF's in `docs/concept/moves/double_barrel/r1/`.
 - **Technische velden (Claude, 21 dec):** catch rate 45, EXP 270, EV Sp. Atk 3, Medium Fast en 20 cycli zoals Octillery.
-- **Voorstel (Claude, 21 dec; open):**
-  - Pokédex A "It is the ultimate underwater weapon. / It goes to war with whole tribes of / Water Pokémon, dead serious about it.", B "It carries a whole array of weapons it / can fire. It leads tribes of Water / Pokémon to war and never jokes about it."
+- **Pokédex, learnset, TM's (Jordi, 22 dec: "alles akkoord, zet het erin"), in de ROM; helemaal compleet, animatie r1 goedgekeurd:**
+  - Pokédex "It is the ultimate underwater weapon. / It goes to war with whole tribes of / Water Pokémon, dead serious about it."
   - Learnset: lv 0 Double Barrel; lv 1 Double Barrel, Water Spout, Sludge Bomb, Iron Defense, Acid Spray en alle lv 1-moves van Octillery (Octazooka, Gunk Shot, Rock Blast, Helping Hand, Water Gun, Wrap, Water Pulse, Focus Energy, Barrage); lv 12-62 gelijk aan Octillery; nieuw 66 Focus Blast, 70 Hydro Cannon.
-  - TM's: alle van Octillery + Shadow Ball, Dark Pulse, Dragon Pulse, Dazzling Gleam, Focus Blast, Heavy Slam. Egg moves: geen eigen (de lijn heeft ze via Remoraid).
+  - TM's: alle van Octillery (ook Seltzer Surge, Lager Lagoon, Vintage Spill, Laser Beam en de tutor-moves) + Shadow Ball, Dark Pulse, Dragon Pulse, Dazzling Gleam, Focus Blast, Heavy Slam. Egg moves: geen eigen (de lijn heeft ze via Remoraid).
 
 ### Koningstiran-lijn (Jordi, 5 nov)
 - **Besloten:** lijn "Inca-rangen, afkomst": **hatun runa** (gewone burger) → **awki** (kroonprins) → **Sapa Inca** (koning). Brainstorm en alternatieven in `IDEEEN.md`; schetsen in `docs/concept/ontwerp/koningstiran/` (v2 = richting).
@@ -925,7 +925,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 
 ### Lunacrim (evolutie van Lunatone, bloedmaan; Rock/Cosmic)
 - **Al besloten:** Rock/Cosmic (Jordi, 21 nov); "hij is nu de brokkelende blood moon. Hij behoudt alleen oog en neus" (Jordi, 22 nov, `sprites/lunatone_evo/SPEC.md`); signature Crimson Moon (Cosmic, special, 90/100, 10 PP, heelt de helft van de schade, ×1,5 's nachts; Jordi, 20 dec, `COSMIC.md`), in de code met animatie. Tegenhanger: Solclipse (Solrock).
-- **Technische velden (Claude, 21 dec):** catch rate 45, Fast en 25 cycli zoals Lunatone; EXP 260 zoals Farigiraf (ook een late evolutie van een losse soort). In de ROM.
+- **Technische velden (Claude, 21 dec):** Fast en 25 cycli zoals Lunatone; catch rate 30 en EXP 250 zoals tegenhanger Solclipse. In de ROM.
 - **Lunatone in de repo:** 90/55/115/105/95/30 (HP/Atk/Def/SpA/SpD/Spe, 490), alleen Levitate, genderloos, Mineral, 1,0 m / 168 kg, geen evolutie.
 - **Rock/Cosmic verdedigend (uit `types_info.h`):** zwak voor Fighting, Ground, Rock, Grass en Psychic; immuun voor Fairy; resisteert Fire (¼), Normal en Flying. Met Levitate valt Ground weg.
 - **Voorstellen ronde 1 (Claude, 21 dec; keuze open):**
@@ -934,7 +934,20 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Stats (HP/Atk/Def/SpA/SpD/Spe, alle 530) A 100/55/125/130/95/25 (trage beuker), B 110/55/120/115/110/20 (muur die zichzelf heelt), C 90/55/95/130/90/70 (afgebrokkeld: minder Defense, meer Speed).
   - Evolutie A lv 40 met Solrock in het team (Solclipse dan andersom), B lv 40 's nachts, C Moon Stone. Crimson Moon bij de evolutie.
   - Genderloos en Mineral zoals Lunatone; 1,5 m / 240,0 kg.
-- **Open:** lore van Jordi, daarna Pokédex; keuzes hierboven; learnset, TM's.
+- **Lore (Jordi, 21 dec, letterlijk):** "Lunacrim is een blood moon, maar wel in de laatste fase van zijn leven, steeds meer aan het afbrokkelen en verhitten, alsnog heeft die waarschijnlijk duizenden jaren" · "mensen zien het verschijnen van een lunacrim als een bad omen, maar het is een heel normaal proces, wat gek lijkt voor onze korte mensenlevens".
+- **Gekozen (Jordi, 21 dec, letterlijk):** "berserk akkoord" · "geen signature move nodig" · "evolutie A idd". In de ROM en de battle sim: Levitate / Berserk; Lunatone evolueert op lv 40 met Solrock in het team. Is Solrock al Solclipse, dan telt die ook (Claude: anders kan het paar niet allebei evolueren).
+- **Signature (Jordi, 21 dec, letterlijk):** "geen extra signature move". Crimson Moon blijft dus gewoon zijn signature.
+- **Solclipse** is in een apart gesprek uitgewerkt (Jordi, 21 dec: "solclipse heb ik in een apart gesprek aangepast"); de evolutie daar is hetzelfde, andersom. Solclipse is 550 (95/145/120/55/105/30), 2,0 m / 310,0 kg, categorie Eclipse.
+- **Voorstel Pokédex (Claude, 21 dec; open):**
+  - A "A blood moon in the last phase of its / life. It crumbles and grows hotter, yet / it likely has thousands of years left."
+  - B "People see it as a bad omen. In truth it / is a normal process that only seems odd / to those with short human lives."
+- **Voorstellen ronde 2 (Claude, 21 dec, gelijkgetrokken met Solclipse; vervangt ronde 1; open):**
+  - Categorie "Blood Moon" (Eclipse is al van Solclipse).
+  - Stats (HP/Atk/Def/SpA/SpD/Spe, alle 550) A 95/55/120/145/105/30 (spiegel van Solclipse), B 110/55/125/120/115/25 (muur die zichzelf heelt), C 90/55/100/145/90/70 (afgebrokkeld, sneller). Advies: A.
+  - Genderloos en Mineral zoals Lunatone; 2,0 m / 320,0 kg.
+  - Learnset: 0 Crimson Moon · 1 Crimson Moon, Lava Plume (hij verhit) · alles van Lunatone op dezelfde levels · nieuw 52 Heat Wave · 60 Gamma Burst.
+  - TM's: alles wat Lunatone kan: Calm Mind, Stored Power, Toxic, Hail, Hidden Power, Ice Beam, Blizzard, Hyper Beam, Light Screen, Protect, Rain Dance, Iron Head, Earthquake, Return, Psychic, Shadow Ball, Double Team, Reflect, Sandstorm, Stealth Rock, Nasty Plot, Facade, Secret Power, Rest, Trick Room, Weather Ball, Rock Tomb, Charge Beam, Icy Wind, Substitute, Baton Pass, Earth Power, Stone Edge, Power Gem, Flash; nieuw Flamethrower, Fire Blast, Heat Wave, Will-O-Wisp, Laser Beam, Heavy Slam. Genderloos, dus geen egg moves.
+- **Gekozen (Jordi, 22 dec, letterlijk):** "Alles overnemen" (alle adviezen, Pokédex A). In de ROM en de battle sim: Blood Moon, 95/55/120/145/105/30 (550), genderloos, Mineral, 2,0 m / 320,0 kg, Pokédex A, learnset en TM's zoals voorgesteld. Claude: EV Sp. Atk 3, Pokédex-schaal zoals Solclipse. **Helemaal compleet** (geen `// VOORLOPIG`).
 
 ### Skinguin (Delibird-evolutie, koningspinguïn op ski's; Ice/Flying → Ice/Water)
 - **Al besloten (19 nov, `IDEEEN.md` → Delibird-evolutie, `sprites/skinguin/SPEC.md`; Jordi, letterlijk):** "een pinguin met voeten als ski's"; "alsof die echt razendsnel van een piste afvliegt"; "de zak verdwijnt"; "hij wordt trouwens ice/water". De muts is "geen accessoire, maar echt zijn hoofdvorm".
@@ -998,6 +1011,23 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Evolutie *Demolition*; lv 1 *Demolition*, Beaver Dam, Water Gun, Aqua Jet, *Rock Smash*, Tackle, Growl; 5 Defense Curl; 9 Rollout; 13 Headbutt; 18 Taunt; 23 Yawn; *26 Brick Break*; 28 Crunch; *31 Liquidation*; 33 Take Down; 38 Super Fang; *40 Body Press*; 43 Swords Dance; *46 Hammer Arm*; 48 Amnesia; *50 Wood Hammer*; 53 Superpower; *56 Wave Crash*; 58 Curse.
   - TM's: alles van Bibarel, plus Brick Break, Bulk Up, Rock Tomb, Drain Punch, Close Combat, Earthquake, High Horsepower, Knock Off, Wood Hammer, Focus Blast.
   - Egg moves: geen eigen; uit het ei komt Bidoof.
+
+### Ledinaut (evolutie van Ledian, ruimtesuperheld; Bug/Normal → Bug/Normal → Bug/Cosmic)
+- **Al besloten (27 nov, `sprites/ledian_evo/SPEC.md`; Jordi, letterlijk):** "Bug/cosmic, zelfde inspiratie maar een superheld die door de ruimte kan vliegen"; "ja, maar dan nog meer superheld"; "derde fase"; "het mag echt nog meer space robot". Signature Hero Dive (Cosmic, fysiek, contact, 100/100, 10 PP, gaat als eerste als het doelwit onder 1/3 HP zit; Jordi, 20 dec, `COSMIC.md`), in de code met animatie.
+- **Technische velden (Claude, 21 dec):** Fast, egg group Bug, 50% vrouwelijk en 15 cycli zoals Ledyba/Ledian; catch rate 45, EXP 250 (tussen Leavanny 225 en Volcarona 275), kleur rood. In de ROM.
+- **Ledian in de repo:** 55/105/50/35/110/100 (HP/Atk/Def/SpA/SpD/Spe, 455), Iron Fist / Technician, evolueert zelf op lv 20 uit Ledyba, 1,4 m / 35,6 kg.
+- **Bug/Cosmic verdedigend (uit `types_info.h`):** zwak voor Rock (×4), Flying, Poison en Psychic; immuun voor Fairy; resisteert Fighting, Ground, Steel, Water en Grass.
+- **Voorstellen ronde 1 (Claude, 21 dec; keuze open):**
+  - Categorie A "Superhero", B "Star Hero".
+  - Abilities A Iron Fist / Technician (zoals Ledian; Comet Punch is Cosmic en krijgt dan STAB), B Iron Fist / Justified (Attack +1 als hij door Dark geraakt wordt), C Iron Fist / nieuwe ability (werknaam Last Hope: Attack +1 als hij binnenkomt nadat een teamgenoot is uitgeschakeld). Hero Dive is geen vuistmove, dus Iron Fist versterkt hem niet. Advies: C.
+  - Stats (HP/Atk/Def/SpA/SpD/Spe, alle 530) A 75/130/65/40/110/110 (snelle fysieke aanvaller, in het verlengde van Ledian), B 65/120/60/40/110/135 (sneller, slaat minder hard), C 95/125/85/40/110/75 (steviger, trager). Advies: A.
+  - Evolutie A lv 38, B lv 38 's nachts (Ledian gebruikt sterrenlicht als energie), C level-up terwijl hij Comet Punch kent (Ledian leert die nu pas op lv 58; die zou dan naar ±lv 38 gaan). Hero Dive bij de evolutie. Advies: A.
+  - Maten: 1,7 m / 52,0 kg.
+- **Lore (Jordi, 22 dec, letterlijk):** "Ledinaut is de ultieme hero onder de Ledyba en Ledian. Zodanig veel gevlogen en geholpen dat die op meerdere planeten bekend is. Als die door de lucht vliegt lijkt het net een shooting star".
+- **Voorstel Pokédex (Claude, 22 dec; open):** "The ultimate hero among Ledyba and / Ledian. It has helped so many that several / planets know it. In flight, it looks just / like a shooting star."
+- **Voorstel learnset (Claude, 22 dec; open; Ledians moves op hetzelfde level, nieuw vet):** 0 **Hero Dive** · 1 **Hero Dive, Shooting Star, Helping Hand, U-turn**, Fire Punch, Ice Punch, Thunder Punch, Tackle, Supersonic, Swift · 5 Supersonic · 8 Swift · 12 Light Screen, Reflect, Safeguard · 15 Mach Punch · 20 Roost · 24 Struggle Bug · 29 Baton Pass · 30 Pollen Haze · 33 Agility · 38 Bug Buzz · **40 Lunge** · 42 Air Slash · **44 Meteor Mash** · 47 Double-Edge · 52 Drain Punch · **55 Tailwind** · 58 Comet Punch · **64 Supernova**.
+- **Voorstel TM's (Claude, 22 dec; open):** alles van Ledian, plus Bulk Up, Close Combat, X-Scissor en Fly. Egg moves lopen via Ledyba.
+- **Open:** alle keuzes hierboven.
 
 ### Hitmongroove (evolutie van Hitmontop, capoeira; Fighting/Ground)
 - **Al besloten (5–7 nov, `IDEEEN.md` → Hitmontop-evolutie, `sprites/hitmontop_evo/SPEC.md`; Jordi, letterlijk):** gewone evolutie van Hitmontop, geen regional form: "zijn japanse naam is zelfs capoeira gebaseerd, dus we gaan hem alleen evolven". Hoorn: "een veel kleiner onderdeel, niet meer functioneel, want de evolutie is zo goed geworden met handen en voeten dat het niet meer nodig is". Type: "dark vind ik niet passen. Ik denk ground het beste omdat die telkens aan de grond zit".

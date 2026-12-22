@@ -112,7 +112,7 @@
 #define P_FAMILY_STARYU                  P_GEN_1_POKEMON
 #define P_FAMILY_MR_MIME                 P_GEN_1_POKEMON // FU: terug (20 dec): Mime-lijn moet terug (POKEMON.md); Mr. Mime (regional) en Mr. Prime
 #define P_FAMILY_SCYTHER                 P_GEN_1_POKEMON
-#define P_FAMILY_JYNX                    FALSE // FU: niet in de dex (was P_GEN_1_POKEMON)
+#define P_FAMILY_JYNX                    P_GEN_1_POKEMON // FU: alleen Smoochum; de gewone Jynx staat uit met FU_JYNX
 #define P_FAMILY_ELECTABUZZ              FALSE // FU: niet in de dex (was P_GEN_1_POKEMON)
 #define P_FAMILY_MAGMAR                  FALSE // FU: niet in de dex (was P_GEN_1_POKEMON)
 #define P_FAMILY_PINSIR                  P_GEN_1_POKEMON
@@ -519,6 +519,7 @@
 #define FU_GOOMY_HISUI                   FALSE // Hisuian Sliggoo en Goodra
 #define FU_AVALUGG_HISUI                 FALSE // Hisuian Avalugg
 #define FU_DUDUNSPARCE                   FALSE // Dudunsparce (Jordi, 8 nov: komt niet in de game; Dunsparce krijgt Dundragoon)
+#define FU_JYNX                          FALSE // gewone Jynx (Jordi, 25 nov: niet in de dex; Smoochum evolueert in de regionale Jynx)
 
 // =====================================================================
 // Fully Ungrounded: legendaries, mythicals, Ultra Beasts en paradoxen.

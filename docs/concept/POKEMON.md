@@ -1145,7 +1145,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Pokedex Gengas: "It never grew hot enough to become a true star. It has been cooling ever since, circled by its own hands and feet."
 - **Besloten (Jordi, 22 dec, letterlijk):** "Stats wil ik B, verder alles akkoord". In de ROM en de battle sim: stats B, abilities A (Levitate + Stench / Flame Body / Afterglow), geen signature move, lv 25/37, categorie, maten, Pokédex, technische velden. Afterglow: x1,3 in de eerste beurt op het veld, zelfde voorwaarde als Fake Out, ook na terugwisselen (test `test/battle/grounded/fu_afterglow.c`).
 - **Stats B uitgewerkt (Claude; ronde 1 noemde alleen Gengas):** Dustly 40/35/40/100/45/50 (310), Hauntflare 60/50/60/115/65/55 (405), Gengas 80/65/75/130/80/70 (500) (HP/Atk/Def/SpA/SpD/Spe).
-- **Learnsets, TM's en egg moves (Claude, 22 dec; in de ROM, Jordi mag nog wijzigen):**
+- **Learnsets, TM's en egg moves (Claude, 22 dec; in de ROM; Jordi: "Akkoord"):**
   - Dustly: 1 Smog, Stardust · 4 Confuse Ray · 8 Poison Gas · 12 Swift · 16 Clear Smog · 18 Icy Wind · 20 Haze · 24 Sludge · 28 Cosmic Power · 32 Venoshock · 36 Dark Pulse · 40 Sludge Bomb · 44 Wormhole · 48 Corrosive Gas (4 van de 15 ook bij Gastly).
   - Hauntflare: zoals Dustly, plus 0/1 Solar Flare, 1 Ember, 30 Flame Burst, 52 Heat Wave.
   - Gengas: zoals Hauntflare (Solar Flare lv 1), plus 0/1 Wormhole, 56 Nasty Plot, 60 Moonblast (zijn manen).
@@ -1383,7 +1383,12 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Maten: 1,4 m / 32,0 kg (zelfde lengte, lichter: half vogel).
   - Lore (voorstel, geen woorden van Jordi): ze zingt vanaf kliffen aan zee en belooft iedere luisteraar precies wat die het liefst wil weten (zo lokken ze Odysseus ook: met kennis, niet met schoonheid).
   - Pokédex: "It sings from sea cliffs, promising each / listener whatever they most want to know. / Few who stop to hear the answer ever / sail on."
-- **Open:** ronde 1 en de lore (Jordi); daarna learnset en TM's.
+- **Besloten (Jordi, 22 dec, letterlijk):** "Ja Jynx mag best een buff dus dat is prima. Punk Rock past qua naam niet. Siren Song goed". In de ROM en de battle sim: stats 75/55/60/125/90/100 (505, HP/Atk/Def/SpA/SpD/Spe), de technische velden, **Siren Song** (test `test/battle/grounded/fu_siren_song.c`; animatie r1 `docs/concept/moves/siren_song/r1/`, wacht op Jordi) en **Smoochum** (aan, evolueert op lv 30 in deze Jynx; de gewone Jynx staat uit met `FU_JYNX`).
+- **Voorstellen ronde 2 (Claude, 22 dec; keuze open):**
+  - Ability in plaats van Punk Rock: A **Golden Voice** (nieuwe ability, zelfde effect: eigen geluidsmoves x1,3, geluidsmoves tegen haar x0,5), B Oblivious (van het origineel). Met Forewarn als tweede.
+  - Learnset: 0 Siren Song · 1 Siren Song, Sweet Kiss, Lick, Pound, Copycat, Gust · 12 Disarming Voice · 16 Covet · 20 Sing · 24 Fake Tears · 28 Snarl · 34 Dazzling Gleam · 40 Lovely Kiss · 46 Nasty Plot · 52 Perish Song · 58 Moonblast.
+  - TM's: Calm Mind, Stored Power, Toxic, Drain Punch, Hidden Power, Taunt, Hyper Beam, Light Screen, Protect, Rain Dance, Dazzling Gleam, Return, Psychic, Shadow Ball, Brick Break, Double Team, Reflect, Nasty Plot, Facade, Secret Power, Rest, Trick Room, Dark Pulse, Play Rough, Snarl, Tailwind, Energy Ball, Substitute, Focus Blast, Knock Off, Fake Out, Flash (die van Jynx zonder de Ice-moves, met Fairy, Dark en Tailwind erbij).
+- **Open:** ronde 2 en de animatie; uit ronde 1 (Jordi zei er niets over): categorie, maten, lore en Pokédex.
 
 ### Pincurchin (regional; potloodzee-egel × zeemijn; Electric → Poison/Rock)
 - **Al besloten (9–23 nov; `sprites/pincurchin_regional/SPEC.md`):** "poison/rock"; "hij wordt hybride, lijkend op een soort onderwater mijn"; "blijft pincurchin, geen evolutie"; gladde staafjes als stekels, drie mijnhoorns, Pincurchins eigen gezicht. De gewone Pincurchin zit niet in de game. Geen nieuwe cry.
@@ -1397,7 +1402,13 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Categorie: A Sea Mine, B Sea Urchin (zoals het origineel).
   - Maten: 0,5 m / 15,0 kg (origineel 0,3 m / 1,0 kg; steen is zwaarder).
   - Advies: overal A.
-- **Open:** ronde 1 en de lore (Jordi); daarna Pokédex, learnset, TM's en egg moves.
+- **Gekozen (Jordi, 22 dec, letterlijk):** "480 bst, contact mine en toxic debris. Lore mag jij doen, verder A". In de ROM en de battle sim: stats **70/110/120/75/90/15** (480, verdeling Claude: A naar rato), **Contact Mine** (nieuw) / Toxic Debris (deelt hij dus met de Glimmet-lijn), geen signature move, Sea Mine, 0,5 m / 15,0 kg, technische velden van het origineel.
+- **Contact Mine, precies:** het eerste contact dat schade doet kost de aanvaller 1/3 van zijn max HP, ook als Pincurchin daarbij KO gaat; bij een move met meer klappen één keer; Magic Guard en Protective Pads beschermen; na wisselen weer scherp. Test: `test/battle/grounded/fu_contact_mine.c`.
+- **Lore (Claude, 22 dec, op verzoek van Jordi):** zijn lijf is begroeid met vulkanisch gesteente van de zeebodem. Hij ligt doodstil tussen de rotsen en graast langzaam algen van de steen, ook die op zijn eigen stekels groeien. De drie hoorns op zijn lijf voelen druk: raakt iets er een aan, dan barst hij los en liggen zijn giftige stekels over de hele zeebodem. Daarna trekt hij zich terug tot de hoorns weer op scherp staan. Kwaadaardig is hij niet, hij wil alleen niet aangeraakt worden.
+- **Pokédex (Claude):** "Volcanic rock has grown over its body. / If anything touches one of its horns, it / bursts, scattering its toxic spines over / the seafloor."
+- **Learnset (Claude; in de ROM, Jordi heeft hem nog niet gezien):** 1 Poison Sting, Harden · 5 Water Gun · 10 Rock Throw · 15 Fury Attack · 18 Spikes · 22 Smack Down · 26 Pin Missile · 30 Recover · 33 Self-Destruct · 35 Curse · 40 Barb Barrage (dubbel op vergiftigde doelen) · 45 Poison Jab · 50 Stone Edge · 55 Acupressure · 60 Explosion. Geen Toxic Spikes, dat is dubbelop met Toxic Debris.
+- **TM's (idem):** Toxic, Hidden Power, Protect, Rain Dance, Scald, Hyper Beam, Earthquake, Return, Double Team, Sludge Bomb, Sandstorm, Stealth Rock, Facade, Secret Power, Rest, Acid Rain, Rock Tomb, Poison Jab, Substitute, Hex, Stone Edge, Power Gem, Rock Smash, Surf, Dive.
+- **Egg moves (idem):** Memento, Sucker Punch (van het origineel), Destiny Bond, Baneful Bunker.
 
 ### Mime-lijn (Mime Jr. → Mr. Mime, regional → Mr. Prime; Psychic/Fairy → Fighting/Psychic → Fighting/Psychic)
 - **Al besloten (9–25 nov; `sprites/mrmime_regional/SPEC.md`, `sprites/mr_prime/SPEC.md`; Jordi, letterlijk):** Mime Jr. blijft gewoon · Mr. Mime = bokser: "ja van die vroege rocky marciano achtige boksers", "hij moet meer gentlemanly", "Hij moet geen bokshandschoenen hebben juist, ingetapete vingers" · Mr. Prime: "een oude gentleman wordt met een wandelstok" (bartitsu), naam "hilarisch en perfect", "mr rime is een jolly danser en mr prime wordt een volledige gentleman qua pose", "Kaarsrecht met de stok klaar om te vechten" · beide Fighting/Psychic. Mr. Prime heeft een eigen cry, Mr. Mime niet.

@@ -6981,7 +6981,11 @@ static const u16 sOricorioTangoEggMoveLearnset[] = { // VOORLOPIG (moves in over
 static const u16 sOricorioSambaEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
     MOVE_UNAVAILABLE,
 };
-static const u16 sPincurchinRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sPincurchinRegionalEggMoveLearnset[] = {
+    MOVE_MEMENTO,
+    MOVE_SUCKER_PUNCH,
+    MOVE_DESTINY_BOND,
+    MOVE_BANEFUL_BUNKER,
     MOVE_UNAVAILABLE,
 };
 static const u16 sStaryuRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)

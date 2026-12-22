@@ -1035,6 +1035,7 @@ enum __attribute__((packed)) Move
     MOVE_POLE_POSITION, // FU: Capykart
     MOVE_CRUSH_DEPTH, // FU: Regiaqua
     MOVE_ALIGNMENT, // FU: Regicosmo
+    MOVE_MALAMBO, // FU: Ludicolo (gaucho)
     MOVES_COUNT_GEN9,
 
     // Add any custom moves here, not further down!

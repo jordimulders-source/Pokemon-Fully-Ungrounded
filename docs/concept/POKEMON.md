@@ -1166,7 +1166,17 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Categorie: A Pampas Weed / Hothead / Laid-Back, B Ranch Hand / Brawler / Gaucho.
   - Maten: zelfde lengte als het origineel, zwaarder: 4,0 / 40,0 / 75,0 kg.
   - Lore (voorstel, geen woorden van Jordi): Lotad groeit op de droge pampa in plaats van in vijvers en schuilt onder zijn eigen blad voor de zon. Lombre zoekt met iedereen ruzie. Ludicolo heeft niets meer te bewijzen en beslecht ruzies met een stampdans.
-- **Open:** alles van ronde 1 en de lore; daarna EV's (naar de gekozen stats), Pokédex, learnsets, TM's en egg moves.
+- **Gekozen (Jordi, 22 dec, letterlijk):** "Alles overnemen, lore is ook akkoord.  Stevige beuker" = overal A. In de ROM en de battle sim: stats A, Own Tempo / Intimidate → Dancer / Intimidate, lv 14 en Sun Stone, categorie, maten en **Malambo** (test `test/battle/grounded/fu_malambo.c`; animatie r1 in `moves/malambo/r1/`, wacht op Jordi). EV's Attack 1 / 2 / 3 (Claude, naar de stats).
+- **Voorstellen ronde 2 (Claude, 22 dec; keuze open; nog niet in de ROM):**
+  - Pokédex Lotad: "Instead of living in ponds, it grows on / the dry pampas. The broad leaf on its / head shades it from the sun."
+  - Pokédex Lombre: "It is always looking for trouble and / picks a fight with anyone it meets. / Even a passing glance can set it off."
+  - Pokédex Ludicolo: "It has nothing left to prove. When a / quarrel breaks out, it settles things / with a stomping dance."
+  - Learnset Lotad: 1 Astonish, Growl · 3 Mud-Slap · 6 Bullet Seed · 9 Sand Attack · 12 Headbutt · 15 Bulldoze · 18 Leech Seed · 21 Sunny Day · 24 Stomp · 27 Seed Bomb · 30 Synthesis · 33 Dig · 36 Take Down · 42 Earthquake.
+  - Learnset Lombre: 0 Fake Out · 1 Fake Out, Low Kick, Taunt, Astonish, Growl · 3 Mud-Slap · 6 Bullet Seed · 9 Sand Attack · 12 Headbutt · 15 Bulldoze · 16 Low Sweep · 18 Leech Seed · 20 Swagger · 21 Sunny Day · 22 Storm Throw · 24 Stomp · 26 Knock Off · 27 Seed Bomb · 30 Synthesis · 32 Stomping Tantrum · 33 Dig · 35 Drain Punch · 36 Take Down · 39 Scary Face · 42 Earthquake · 45 Close Combat.
+  - Learnset Ludicolo: 0 Malambo · 1 Malambo, Teeter Dance, Slack Off, Body Slam, Fake Out, Low Kick, Taunt, Astonish, Growl · 3 t/m 45 gelijk aan Lombre · 50 Superpower · 54 Victory Dance · 60 Headlong Rush.
+  - TM's hele lijn: Toxic, Hidden Power, Sunny Day, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Swords Dance, Bullet Seed, Solar Beam, Sandstorm, Earthquake, Dig, Rock Tomb, Strength, Rock Smash. Vanaf Lombre ook Taunt, Brick Break, Drain Punch, Bulk Up, Knock Off, Fake Out, Close Combat, High Horsepower, Stone Edge. Alleen Ludicolo ook Hyper Beam en Disco Inferno (dansmove).
+  - Egg moves: Counter, Flail, Tickle, Teeter Dance (allemaal van het origineel).
+- **Open:** ronde 2 en de animatie van Malambo.
 
 ### Staryu-lijn (Staryu → Starmie, regional; Fairy → Fairy/Psychic)
 - **Al besloten (27 nov; `sprites/staryu_regional/SPEC.md`):** koekjes: Staryu is een chocolate chip-koekje, Starmie een versierd koekje ("en staryu kan dan bijv chocolate chip zijn en starmie allerlei versieringen"); "fairy staryu en fairy/psychic starmie doen we". Serieus of grap staat nog open ("serieus/grap geen idee"). Geen nieuwe cries.

@@ -7519,3 +7519,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1651] - DJ Rotom: voorstellen ronde 1
 - Uitgangspunt uit de repo, technische velden, zwaktes en voorstellen voor stats, abilities, eigen move Bass Drop, Key Item Boombox, learnset, TM's en Pokédex in `POKEMON.md` → DJ Rotom (open). Alleen documenten.
+
+### [v.0.0.1658] - Lotad-lijn (gaucho): ronde 1 in de ROM, signature Malambo
+- Jordi: "Alles overnemen, lore is ook akkoord.  Stevige beuker". In de ROM en de battle sim: Lotad 50/45/45/25/50/25, Lombre 75/95/70/35/60/45, Ludicolo 100/120/95/40/80/65 (HP/Atk/Def/SpA/SpD/Spe), Own Tempo / Intimidate → Dancer / Intimidate, lv 14 en Sun Stone, Pampas Weed / Hothead / Laid-Back, 4,0 / 40,0 / 75,0 kg, EV's Attack 1/2/3, verder de technische velden van het origineel.
+- Nieuwe move **Malambo** (Ground, fysiek, 80, 100%, 10 PP, dansmove, Speed +1) met eigen animatie r1 (`docs/concept/moves/malambo/r1/`) en tests (`fu_malambo.c`).
+- Voorstellen ronde 2 (Pokédex, learnsets, TM's, egg moves) in `POKEMON.md` → Lotad-lijn (open).

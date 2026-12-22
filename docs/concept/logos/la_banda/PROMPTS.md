@@ -1,7 +1,7 @@
 # Logo La Banda: prompts voor Gemini (22 dec)
 **Geldig: ronde 2 (hieronder).** Jordi over ronde 1: "ik vind dit geen goede pokemon logos, dit lijkt niet op een team aqua/magma/rocket/skull/plasma/neo-plasma logo, iets te overdesigned, meer gta". Kleuren: "zwart wit rood zou ik zeggen". Claude tekent niet zelf, alleen een prompt (Jordi: "nee prompt maar gewoon").
 Opgemeten uit de Aqua- en Magma-logo's in de game: symmetrisch, 1 of 2 kleuren, dikke vormen, de beginletter is het beest.
-Bijlage: `bijlage_coathief.png`.
+Bijlage: `bijlage_coathief.png`. Drie keer frontaal en drie keer van opzij (Jordi: "even nadenken of frontaal of zijkant werkt, misschien allebei proberen").
 
 ## Ronde 2, prompt
 ```
@@ -12,19 +12,22 @@ This is a SYMBOL, not an illustration and not a mascot. It must not look like a 
 Rules:
 - Colours: only black, white and red. All flat.
 - One single bold shape made of a few thick geometric parts. At most 8 parts in total.
-- Seen from the front and perfectly symmetrical, unless stated otherwise.
-- The head is reduced to its essentials: two small round ears, a long narrow snout, two eyes. Eyes are simple cut-out shapes without pupils.
+- The top row is seen from the front and perfectly symmetrical. The bottom row is seen from the side, with the snout pointing left.
+- The head is reduced to its essentials: small round ears, a long narrow snout, and the eyes (two from the front, one from the side). Eyes are simple cut-out shapes without pupils.
 - No fur, no shading, no highlights, no inner detail lines, no teeth, no expression lines, no outline around the outline.
 - It must still be recognisable at 32 x 32 pixels.
 - No text, no body, no clothing, no weapons.
 
 Make one sheet with 6 clearly different emblems in a 3 x 2 grid on a plain light grey background:
+Top row, front view:
 1. The letter B lying on its back, so its two round bumps are the ears and its two holes are the eyes, with the long snout pointing down below it.
 2. The head as one solid black shape, with only two slanted red eyes cut out.
-3. The head as a red shape with a thick black outline, split into a few large flat areas.
-4. The head in white and black, with the snout made of three thick horizontal stripes, like the rings on its tail.
-5. The head formed only by the empty white space inside a solid red circle.
-6. An upright letter B that is also the head in side profile, with the snout pointing left.
+3. The head in white and black, with the snout made of three thick horizontal stripes, like the rings on its tail.
+
+Bottom row, side view:
+4. An upright letter B that is also the head in profile, with the long snout growing out of it to the left.
+5. The head in profile as one solid black shape: one round ear, one slanted red eye, one long snout.
+6. The head in profile formed only by the empty white space inside a solid red circle, with the snout breaking through the edge of the circle.
 ```
 
 ## Ronde 2, het gekozen logo groot (in hetzelfde gesprek, NUMBER vervangen)

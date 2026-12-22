@@ -1,20 +1,24 @@
 # Ronde 7: nieuwe opzet (22 dec) — alleen beelden, wacht op Jordi
 Antwoord op de feedback op de beta-wereld (letterlijk onderaan `../proto6/README.md`). Bouwer: `tools/concept/kaarten/landschap.py`, plekken: `proef7.py` (`proef7.py <map> [plek]` = beeld, met `rom` erbij = budgetmeting). Vrije vormen, hoogtes boven elkaar, paden die zelf hun trappen zoeken, wanden van elke hoogte, omgeving van mist, zee, lucht, sterren of zeebodem.
 
-| Beeld | Plek | Past in het GBA-budget |
-|---|---|---|
-| `inkaklim.png` | Inkapad tot en met de League als één klim: dal, jacaranda's, kale rots, sneeuw | nee, wordt 2–3 aansluitende kaarten |
-| `jungleafdaling.png` | lange route van de sneeuw naar de jungle, langs een rivier met watervallen | nee, wordt 2–3 aansluitende kaarten |
-| `waterval.png` | de enorme waterval: vier stromen, twee trappen, over de rand lopen | nee, iets te groot en te veel verschillende metatiles (1190 van 1024) |
-| `wolken.png` | Wolken: torens van wolk, regenboogbruggen, avondlucht | ja |
-| `ruimte.png` | ruimtegebied: maanrots, koepels, planeten, nevels | bijna (metatiles 1115 van 1024) |
-| `zeeroute.png` | waterroute: eilanden, rifmuren met gaten, donkere duikplekken, wrak, draaikolken | ja |
-| `onderwater.png` | onderwaterroute: koraal, wrak, verzonken tempel | ja |
-| `gletsjergrot.png` | grote grot met zalen, verdiepingen, lussen | nee (metatiles 1370 van 1024) |
-| `zwammenrijk.png` | nieuw idee van Claude: gloeiend zwammenrijk onder de jungle | nee (metatiles 1435 van 1024) |
-| `havenstad.png` | Havenstad: drie niveaus rond de haven, vuurtoren, kranen, schip | nee, te veel verschillende tegels |
+**Harde regel (Jordi, 22 dec: "dat wordt al mooier, maar het moet echt binnen de gba grenzen anders heeft het geen zin"):** elk beeld hier is gerenderd uit de echte GBA-data (tegels, paletten, metatiles) en past volledig, met marge voor gedrag (`proef7.py <map> <plek> rom` moet `PAST` geven). Een plek die niet past, wordt niet getoond.
 
-Nog niets staat in de ROM of is beloopbaar getest. Te doen bij het inbouwen: trappen en paden nalopen (o.a. de zijtakken van de gletsjergrot en het zwammenrijk), kaarten opdelen, duiken/surfen/obstakels aansluiten. De bruggen, trappen en obstakels zijn nu alleen getekend.
+| Beeld | Plek | Tegels getekend (max 1008) | Metatiles (max 1024, streef 960) |
+|---|---|---|---|
+| `waterval.png` | de enorme waterval | 1164 | 774 |
+| `wolken.png` | Wolken | 1103 | 755 |
+| `ruimte.png` | ruimtegebied | 937 | 744 |
+| `zeeroute.png` | waterroute met duikplekken | 743 | 565 |
+| `onderwater.png` | onderwaterroute | 671 | 496 |
+| `gletsjergrot.png` | grote grot met zalen, verdiepingen, lussen | ±1080 | ≤960 |
+| `zwammenrijk.png` | gloeiend zwammenrijk onder de jungle (idee van Claude) | 1294 | 906 |
+| `inkaklim1`–`3.png` | klim van het dal naar de League (1 = onder) | 925 / 1028 / 951 | 761 / 879 / 743 |
+| `jungleafdaling1`–`4.png` | van de sneeuw naar de jungle (1 = boven) | 987 / 1108 / 933 / 920 | 910 / 954 / 835 / 661 |
+| `havenstad1`–`2.png` | havenwijk en bovenstad | 1398 / 1424 | 815 / 930 |
+
+Boven 1008 worden bijna gelijke tegels samengevoegd; zichtbaar anders is dan hooguit 0,1% van het beeld, bij de Havenstad 0,6–0,7%. De delen van één plek overlappen: je wisselt op een stuk dat in beide kaarten hetzelfde is (warp op dezelfde plek).
+
+Nog niets staat in de ROM of is beloopbaar getest. Bij het inbouwen: duiken, surfen, obstakels, sprongranden en de wissels tussen delen aansluiten; één zijtak in het zwammenrijk loopt nog dood.
 
 ## Metroidvania-voorstel (van Claude, nog niet besloten)
 Uitgangspunt blijft `docs/concept/REGIO.md`: een obstakel ruim je één keer op en daarna is het voorgoed weg; geen Pokémon nodig.

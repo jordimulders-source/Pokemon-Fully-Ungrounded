@@ -7204,6 +7204,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "akkoord, dundragoon is na al het dromen over kunnen vliegen met de kleine vleugels erin geslaagd om ook daadwerkleijk te kunnen vliegen, manifesteren werkt dus".
 - Learnset (Yawn bij de evolutie; Snore en Sleep Talk werken altijd met Comatose; tot lv 64 Giga Impact), 35 TM's/HM's en Pokédex-tekst in de ROM en de battle sim. Geen `// VOORLOPIG` meer.
 
-### [v.0.0.1583] - Volugo en Batango: technische velden en voorstellen ronde 1
+### [v.0.0.1583] - Alphyena compleet: categorie, Pokédex, maten, learnset, TM's
+- Jordi: "Alles akkoord, overal A". Animatie Bone Crusher r1 goedgekeurd.
+- Clan Leader, Field, 1,5 m / 82,0 kg; Pokédex: "She leads the clan, and no Mightyena dares to defy her. Her sly laughter is often the last thing her prey hears."
+- Learnset: 0 en 1 Bone Crusher · 1 Pack Howl, Ice Fang, Fire Fang, Thunder Fang, Crunch, Tackle, Thief, Howl · 4 Sand Attack · 7 Bite · 12 Echoed Voice · 15 Sucker Punch · 18 Hone Claws · 21 Yawn · 24 Poison Fang · 28 Confuse Ray · 32 Jaw Lock · 35 Parting Shot · 38 Snarl · 41 Taunt · 46 Play Rough · 50 Psychic Fangs · 54 Beat Up · 58 Close Combat.
+- TM's: alles van Mightyena plus Close Combat, Bulk Up, Knock Off, Jump Scare. Geen `// VOORLOPIG` meer; game en battle sim.
+
+### [v.0.0.1584] - Volugo en Batango: technische velden en voorstellen ronde 1
 - Jordi: "volugo". Technische velden van beide in de ROM en de battle sim: catch rate 45, Medium Fast, Field, 50% vrouwelijk (zoals Emolga), Pokédex-kleur geel (Volugo) en zwart (Batango) in plaats van bruin.
 - Voorstellen (naast elkaar of op een rij, categorie, abilities, stats, maten, signature moves) in `POKEMON.md` → Volugo en Batango (open).

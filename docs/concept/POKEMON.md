@@ -1206,7 +1206,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Learnset Ludicolo: 0 Malambo · 1 Malambo, Teeter Dance, Slack Off, Body Slam, Fake Out, Low Kick, Taunt, Astonish, Growl · 3 t/m 45 gelijk aan Lombre · 50 Superpower · 54 Victory Dance · 60 Headlong Rush.
   - TM's hele lijn: Toxic, Hidden Power, Sunny Day, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Swords Dance, Bullet Seed, Solar Beam, Sandstorm, Earthquake, Dig, Rock Tomb, Strength, Rock Smash. Vanaf Lombre ook Taunt, Brick Break, Drain Punch, Bulk Up, Knock Off, Fake Out, Close Combat, High Horsepower, Stone Edge. Alleen Ludicolo ook Hyper Beam en Disco Inferno (dansmove).
   - Egg moves: Counter, Flail, Tickle, Teeter Dance (allemaal van het origineel).
-- **Open:** ronde 2 en de animatie van Malambo.
+- **Besloten (Jordi, 22 dec, letterlijk):** "Akkoord" (op ronde 2 en de animatie van Malambo). Alles van ronde 2 in de ROM en de battle sim; Malambo-animatie r1 goedgekeurd. **Lijn helemaal compleet** (geen `// VOORLOPIG`).
 
 ### Staryu-lijn (Staryu → Starmie, regional; Fairy → Fairy/Psychic)
 - **Al besloten (27 nov; `sprites/staryu_regional/SPEC.md`):** koekjes: Staryu is een chocolate chip-koekje, Starmie een versierd koekje ("en staryu kan dan bijv chocolate chip zijn en starmie allerlei versieringen"); "fairy staryu en fairy/psychic starmie doen we". Serieus of grap staat nog open ("serieus/grap geen idee"). Geen nieuwe cries.

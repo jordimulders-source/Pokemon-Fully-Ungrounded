@@ -1145,7 +1145,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Pokedex Gengas: "It never grew hot enough to become a true star. It has been cooling ever since, circled by its own hands and feet."
 - **Besloten (Jordi, 22 dec, letterlijk):** "Stats wil ik B, verder alles akkoord". In de ROM en de battle sim: stats B, abilities A (Levitate + Stench / Flame Body / Afterglow), geen signature move, lv 25/37, categorie, maten, Pokédex, technische velden. Afterglow: x1,3 in de eerste beurt op het veld, zelfde voorwaarde als Fake Out, ook na terugwisselen (test `test/battle/grounded/fu_afterglow.c`).
 - **Stats B uitgewerkt (Claude; ronde 1 noemde alleen Gengas):** Dustly 40/35/40/100/45/50 (310), Hauntflare 60/50/60/115/65/55 (405), Gengas 80/65/75/130/80/70 (500) (HP/Atk/Def/SpA/SpD/Spe).
-- **Learnsets, TM's en egg moves (Claude, 22 dec; in de ROM, Jordi mag nog wijzigen):**
+- **Learnsets, TM's en egg moves (Claude, 22 dec; in de ROM; Jordi: "Akkoord"):**
   - Dustly: 1 Smog, Stardust · 4 Confuse Ray · 8 Poison Gas · 12 Swift · 16 Clear Smog · 18 Icy Wind · 20 Haze · 24 Sludge · 28 Cosmic Power · 32 Venoshock · 36 Dark Pulse · 40 Sludge Bomb · 44 Wormhole · 48 Corrosive Gas (4 van de 15 ook bij Gastly).
   - Hauntflare: zoals Dustly, plus 0/1 Solar Flare, 1 Ember, 30 Flame Burst, 52 Heat Wave.
   - Gengas: zoals Hauntflare (Solar Flare lv 1), plus 0/1 Wormhole, 56 Nasty Plot, 60 Moonblast (zijn manen).
@@ -1206,7 +1206,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Learnset Ludicolo: 0 Malambo · 1 Malambo, Teeter Dance, Slack Off, Body Slam, Fake Out, Low Kick, Taunt, Astonish, Growl · 3 t/m 45 gelijk aan Lombre · 50 Superpower · 54 Victory Dance · 60 Headlong Rush.
   - TM's hele lijn: Toxic, Hidden Power, Sunny Day, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Swords Dance, Bullet Seed, Solar Beam, Sandstorm, Earthquake, Dig, Rock Tomb, Strength, Rock Smash. Vanaf Lombre ook Taunt, Brick Break, Drain Punch, Bulk Up, Knock Off, Fake Out, Close Combat, High Horsepower, Stone Edge. Alleen Ludicolo ook Hyper Beam en Disco Inferno (dansmove).
   - Egg moves: Counter, Flail, Tickle, Teeter Dance (allemaal van het origineel).
-- **Open:** ronde 2 en de animatie van Malambo.
+- **Besloten (Jordi, 22 dec, letterlijk):** "Akkoord" (op ronde 2 en de animatie van Malambo). Alles van ronde 2 in de ROM en de battle sim; Malambo-animatie r1 goedgekeurd. **Lijn helemaal compleet** (geen `// VOORLOPIG`).
 
 ### Staryu-lijn (Staryu → Starmie, regional; Fairy → Fairy/Psychic)
 - **Al besloten (27 nov; `sprites/staryu_regional/SPEC.md`):** koekjes: Staryu is een chocolate chip-koekje, Starmie een versierd koekje ("en staryu kan dan bijv chocolate chip zijn en starmie allerlei versieringen"); "fairy staryu en fairy/psychic starmie doen we". Serieus of grap staat nog open ("serieus/grap geen idee"). Geen nieuwe cries.
@@ -1281,7 +1281,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Learnset Poliwrath: 0 Quicksilver · 1 Quicksilver, Mach Punch, Circle Throw, Ice Punch en verder gelijk aan Poliwhirl · 58 Gunk Shot · 64 Ice Hammer. Builds: Belly Drum of Bulk Up + Quicksilver (prioriteit); of recht aanvallen met Ice Punch, Poison Jab en Earthquake (Poison Touch telt mee bij contact).
   - TM's hele lijn: Toxic, Hail, Hidden Power, Ice Beam, Blizzard, Protect, Rain Dance, Return, Dig, Double Team, Sludge Bomb, Facade, Secret Power, Rest, Acid Rain, Weather Ball, Icy Wind, Substitute, Earth Power, Surf, Waterfall, Dive; vanaf Poliwhirl ook Drain Punch, Earthquake, Brick Break, Poison Jab, Strength, Rock Smash; alleen Poliwrath Taunt, Hyper Beam, Rock Tomb, Bulk Up, Knock Off, Focus Blast, Close Combat.
   - Egg moves: Mist, Encore, Endeavor, Refresh (van het origineel), Acid Spray.
-- **Open:** animatie Quicksilver, lore en ronde 2.
+- **Besloten (Jordi, 22 dec, letterlijk):** "Animatie, lore, learnsets, TM's en egg moves akkoord". Pokédex, learnsets, TM's en egg moves van ronde 2 in de ROM en de battle sim; animatie r1 goedgekeurd. **Lijn helemaal compleet** (geen `// VOORLOPIG`).
 
 ### Rufflet-lijn (Rufflet (regional) → Harpiary; Flying → Steel/Flying)
 - **Al besloten (9–20 nov, `sprites/rufflet_regional/SPEC.md`, `sprites/harpij_braviary/SPEC.md`; Jordi, letterlijk):** "steel/flying tof"; "Rufflet wordt puur flying"; "Perrserker idee" (regionale Rufflet → Harpiary, gewone Rufflet → Braviary); Steel zit in "klauwen en snavel allebei"; "de klauwen mogen volledig van steel"; bij Rufflet: "ja het is een regional form dus dat staat buiten kijf". Harpiary heeft een eigen cry, Rufflet die van het origineel.
@@ -1405,9 +1405,10 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Contact Mine, precies:** het eerste contact dat schade doet kost de aanvaller 1/3 van zijn max HP, ook als Pincurchin daarbij KO gaat; bij een move met meer klappen één keer; Magic Guard en Protective Pads beschermen; na wisselen weer scherp. Test: `test/battle/grounded/fu_contact_mine.c`.
 - **Lore (Claude, 22 dec, op verzoek van Jordi):** zijn lijf is begroeid met vulkanisch gesteente van de zeebodem. Hij ligt doodstil tussen de rotsen en graast langzaam algen van de steen, ook die op zijn eigen stekels groeien. De drie hoorns op zijn lijf voelen druk: raakt iets er een aan, dan barst hij los en liggen zijn giftige stekels over de hele zeebodem. Daarna trekt hij zich terug tot de hoorns weer op scherp staan. Kwaadaardig is hij niet, hij wil alleen niet aangeraakt worden.
 - **Pokédex (Claude):** "Volcanic rock has grown over its body. / If anything touches one of its horns, it / bursts, scattering its toxic spines over / the seafloor."
-- **Learnset (Claude; in de ROM, Jordi heeft hem nog niet gezien):** 1 Poison Sting, Harden · 5 Water Gun · 10 Rock Throw · 15 Fury Attack · 18 Spikes · 22 Smack Down · 26 Pin Missile · 30 Recover · 33 Self-Destruct · 35 Curse · 40 Barb Barrage (dubbel op vergiftigde doelen) · 45 Poison Jab · 50 Stone Edge · 55 Acupressure · 60 Explosion. Geen Toxic Spikes, dat is dubbelop met Toxic Debris.
+- **Learnset (Claude; in de ROM):** 1 Poison Sting, Harden · 5 Water Gun · 10 Rock Throw · 15 Fury Attack · 18 Spikes · 22 Smack Down · 26 Pin Missile · 30 Recover · 33 Self-Destruct · 35 Curse · 40 Barb Barrage (dubbel op vergiftigde doelen) · 45 Poison Jab · 50 Stone Edge · 55 Acupressure · 60 Explosion. Geen Toxic Spikes, dat is dubbelop met Toxic Debris.
 - **TM's (idem):** Toxic, Hidden Power, Protect, Rain Dance, Scald, Hyper Beam, Earthquake, Return, Double Team, Sludge Bomb, Sandstorm, Stealth Rock, Facade, Secret Power, Rest, Acid Rain, Rock Tomb, Poison Jab, Substitute, Hex, Stone Edge, Power Gem, Rock Smash, Surf, Dive.
 - **Egg moves (idem):** Memento, Sucker Punch (van het origineel), Destiny Bond, Baneful Bunker.
+- **Akkoord (Jordi, 22 dec, letterlijk):** "Akkoord, Pincurchin is compleet". **Helemaal compleet.**
 
 ### Mime-lijn (Mime Jr. → Mr. Mime, regional → Mr. Prime; Psychic/Fairy → Fighting/Psychic → Fighting/Psychic)
 - **Al besloten (9–25 nov; `sprites/mrmime_regional/SPEC.md`, `sprites/mr_prime/SPEC.md`; Jordi, letterlijk):** Mime Jr. blijft gewoon · Mr. Mime = bokser: "ja van die vroege rocky marciano achtige boksers", "hij moet meer gentlemanly", "Hij moet geen bokshandschoenen hebben juist, ingetapete vingers" · Mr. Prime: "een oude gentleman wordt met een wandelstok" (bartitsu), naam "hilarisch en perfect", "mr rime is een jolly danser en mr prime wordt een volledige gentleman qua pose", "Kaarsrecht met de stok klaar om te vechten" · beide Fighting/Psychic. Mr. Prime heeft een eigen cry, Mr. Mime niet.

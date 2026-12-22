@@ -1,45 +1,42 @@
-// FU: eigen animatie-onderdelen voor Bicycle Kick (signature Hitmonlee (regional)): hij gaat op in vlammen, springt als
-// party-icoon (dat al in omhaalhouding staat) op, draait achterover en haalt zijn gloeiende been over zich heen op het
-// doelwit; zijn voet trekt een boog van vuur. Script in data/battle_anim_scripts_fu_bicycle_kick.s.
-// De grote sprites bewegen niet (docs/lessen/CODE.md). Geen bal (Jordi, 27 nov: geldt voor zijn ontwerp).
-// Beelden: graphics/battle_anims/sprites/fu_bicycle_flame.png (docs/concept/moves/bicycle_kick/maak_gfx.py).
+// FU: eigen animatie-onderdelen voor Bicycle Kick (signature Hitmonlee (regional)): Hitmonlee blijft stilstaan (Jordi,
+// 22 dec); alleen zijn schoppende been (uit zijn frontsprite) komt in vlammen op, gaat naar het doelwit, hangt even
+// achterover en haalt om. Zijn voet trekt een boog van vuur. Script in data/battle_anim_scripts_fu_bicycle_kick.s.
+// Geen bal (Jordi, 27 nov: geldt voor zijn ontwerp).
+// Beelden: graphics/battle_anims/sprites/fu_bicycle_{flame,leg}.png (docs/concept/moves/bicycle_kick/maak_gfx.py).
 #include "global.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_anim_fu_bicycle_kick.h"
 #include "battle_util.h"
 #include "palette.h"
-#include "pokemon.h"
-#include "pokemon_icon.h"
 #include "random.h"
 #include "sprite.h"
 #include "trig.h"
 #include "constants/battle_anim.h"
-#include "constants/pokemon_icon.h"
 #include "constants/rgb.h"
 
 // Geen nieuwe tag: een ongebruikte tag leent alleen zijn paletplek; de kleuren schrijven we zelf.
 #define FUBIKE_PAL    ANIM_TAG_PINK_ORB
 #define FUBIKE_MAX_Y  104 // lager valt over het tekstvak
-#define FUBIKE_LEAP   20  // frames omhoog, naar een punt schuin boven het doelwit
-#define FUBIKE_HANG   6   // even stil in de lucht: de omhaalhouding is te zien
-#define FUBIKE_KICK   9   // frames van de omhaal zelf
-#define FUBIKE_HIT    (FUBIKE_LEAP + FUBIKE_HANG + FUBIKE_KICK)
+#define FUBIKE_LEAP   16  // frames van Hitmonlee naar het doelwit
+#define FUBIKE_HANG   7   // even stil, achterover: de uithaal is te zien
+#define FUBIKE_KICK   8   // frames van de omhaal zelf
+#define FUBIKE_HOLD   7   // het been blijft op het doelwit liggen
+#define FUBIKE_BACK   (-55) // graden met de klok mee bij een trap naar rechts
+#define FUBIKE_DOWN   72
 
-// zelfde volgorde als in maak_gfx.py
-static const u16 sFuBicycleColors[] =
-{
-    RGB(12, 4, 3), RGB(20, 6, 5), RGB(27, 9, 6), RGB(31, 18, 10), RGB(31, 23, 13), RGB(31, 28, 18), RGB_WHITE,
-};
+// het palet van zijn frontsprite: het been en de vlammen gebruiken dezelfde kleuren
+static const u16 sFuBicyclePal[] = INCGFX_U16("graphics/battle_anims/sprites/fu_bicycle_leg.png", ".gbapal");
 
 static const u32 sFuBicycleFlameGfx[] = INCGFX_U32("graphics/battle_anims/sprites/fu_bicycle_flame.png", ".4bpp");
+static const u32 sFuBicycleLegGfx[] = INCGFX_U32("graphics/battle_anims/sprites/fu_bicycle_leg.png", ".4bpp");
 
 static const struct SpriteFrameImage sFuBicycleFlameImages[] =
 {
     overworld_frame(sFuBicycleFlameGfx, 2, 2, 0), overworld_frame(sFuBicycleFlameGfx, 2, 2, 1),
     overworld_frame(sFuBicycleFlameGfx, 2, 2, 2), overworld_frame(sFuBicycleFlameGfx, 2, 2, 3),
 };
-static EWRAM_DATA struct SpriteFrameImage sFuBicycleIconImage[1] = {0}; // het icoon van wie de move gebruikt
+static const struct SpriteFrameImage sFuBicycleLegImages[] = { overworld_frame(sFuBicycleLegGfx, 4, 4, 0) };
 
 static const union AnimCmd sAnim_FuBicycleFlame[] =
 {
@@ -48,8 +45,8 @@ static const union AnimCmd sAnim_FuBicycleFlame[] =
 static const union AnimCmd sAnim_FuBicycleSmall[] = { ANIMCMD_FRAME(1, 6), ANIMCMD_FRAME(2, 6), ANIMCMD_END };
 static const union AnimCmd sAnim_FuBicycleDrop[] = { ANIMCMD_FRAME(3, 1), ANIMCMD_END };
 static const union AnimCmd *const sAnims_FuBicycleFlame[] = { sAnim_FuBicycleFlame, sAnim_FuBicycleSmall, sAnim_FuBicycleDrop };
-static const union AnimCmd sAnim_FuBicycleIcon[] = { ANIMCMD_FRAME(0, 1), ANIMCMD_END };
-static const union AnimCmd *const sAnims_FuBicycleIcon[] = { sAnim_FuBicycleIcon };
+static const union AnimCmd sAnim_FuBicycleLeg[] = { ANIMCMD_FRAME(0, 1), ANIMCMD_END };
+static const union AnimCmd *const sAnims_FuBicycleLeg[] = { sAnim_FuBicycleLeg };
 
 static const struct SpriteTemplate sFuBicycleFlameTemplate =
 {
@@ -58,6 +55,17 @@ static const struct SpriteTemplate sFuBicycleFlameTemplate =
     .oam = &gOamData_AffineOff_ObjNormal_16x16,
     .anims = sAnims_FuBicycleFlame,
     .images = sFuBicycleFlameImages,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+
+static const struct SpriteTemplate sFuBicycleLegTemplate =
+{
+    .tileTag = TAG_NONE,
+    .paletteTag = FUBIKE_PAL,
+    .oam = &gOamData_AffineDouble_ObjNormal_32x32,
+    .anims = sAnims_FuBicycleLeg,
+    .images = sFuBicycleLegImages,
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCallbackDummy,
 };
@@ -81,10 +89,10 @@ void AnimTask_FuBicycleLoadPal(u8 taskId)
         u8 slot = IndexOfSpritePaletteTag(FUBIKE_PAL);
         u32 i;
 
-        for (i = 0; slot != 0xFF && i < ARRAY_COUNT(sFuBicycleColors); i++)
+        for (i = 0; slot != 0xFF && i < 15; i++)
         {
-            gPlttBufferUnfaded[OBJ_PLTT_ID(slot) + 1 + i] = sFuBicycleColors[i];
-            gPlttBufferFaded[OBJ_PLTT_ID(slot) + 1 + i] = sFuBicycleColors[i];
+            gPlttBufferUnfaded[OBJ_PLTT_ID(slot) + 1 + i] = sFuBicyclePal[i + 1];
+            gPlttBufferFaded[OBJ_PLTT_ID(slot) + 1 + i] = sFuBicyclePal[i + 1];
         }
     }
     DestroyAnimVisualTask(taskId);
@@ -145,81 +153,75 @@ void AnimTask_FuBicycleBurst(u8 taskId)
 }
 
 // ---------------------------------------------------------------------------
-// De omhaal. data: 0 tijd, 3 icoon-sprite, 4 richting, 7 palet van het icoon door ons geladen, 8 tag van dat palet
+// De omhaal. data: 0 tijd, 3 been-sprite, 4 richting
+// Het been draait om zijn onderkant (de heup), 16 px onder het midden van de sprite; de voet zit bovenaan.
 // ---------------------------------------------------------------------------
-// graden met de klok mee; schaal 0x100 = normaal, kleiner = groter in beeld
-static void FuBicycle_Pose(struct Sprite *sprite, s32 dir, s32 graden, s32 schaal)
-{
-    // het icoon kijkt naar links met het schoppende been rechtsboven: bij een trap naar rechts ligt hij dus met zijn
-    // rug naar het doelwit, zoals een echte omhaal; bij een trap naar links gespiegeld
-    TrySetSpriteRotScale(sprite, FALSE, dir > 0 ? schaal : -schaal, schaal, -graden * 65536 / 360);
-}
-
 static void AnimTask_FuBicycleKick_Step(u8 taskId)
 {
     s16 *d = gTasks[taskId].data;
-    s32 t = ++d[0], dir = d[4], graden, schaal, x, y;
-    struct Sprite *icoon = d[3] == MAX_SPRITES ? NULL : &gSprites[d[3]];
+    s32 t = ++d[0], dir = d[4], graden, schaal, x, y, hoek, straal;
+    struct Sprite *been = &gSprites[d[3]];
     s32 ax = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
-    s32 ay = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET);
-    s32 tx = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
-    s32 ty = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
-    s32 px = tx - dir * 34, py = ty - 22; // hoogste punt, schuin boven het doelwit
+    s32 ay = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET) + 12;
+    s32 px = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2) - dir * 32;
+    s32 py = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET) + 2;
 
-    if (py < 34) // de vuurboog van de voet blijft in beeld
-        py = 34;
-    if (t >= FUBIKE_HIT)
+    if (py < 46) // de voet en de vuurboog blijven in beeld
+        py = 46;
+    if (py > 84)
+        py = 84;
+    if (t >= FUBIKE_LEAP + FUBIKE_HANG + FUBIKE_KICK + FUBIKE_HOLD)
     {
-        if (icoon != NULL)
-        {
-            if (icoon->oam.affineMode & ST_OAM_AFFINE_ON_MASK)
-                FreeSpriteOamMatrix(icoon);
-            DestroySprite(icoon);
-            if (d[7])
-                FreeSpritePaletteByTag((u16)d[8]);
-        }
+        s32 i;
+
+        // het been gaat op in vlammen, van heup tot voet
+        for (i = 0; i < 4; i++)
+            FuBicycle_Flame(px + dir * i * 11, py - i * 4, 0, -8, 16, 0, i & 1);
+        if (been->oam.affineMode & ST_OAM_AFFINE_ON_MASK)
+            FreeSpriteOamMatrix(been);
+        DestroySprite(been);
         DestroyAnimVisualTask(taskId);
         return;
     }
-    if (t <= FUBIKE_LEAP) // opspringen, achterover draaiend
+    x = px;
+    y = py;
+    graden = FUBIKE_BACK;
+    schaal = 0xC8; // kleiner = groter in beeld
+    if (t <= FUBIKE_LEAP) // in een boog naar het doelwit
     {
-        s32 u = FUBIKE_LEAP - t, n = FUBIKE_LEAP * FUBIKE_LEAP;
+        s32 u = FUBIKE_LEAP - t;
 
-        x = px + (ax - px) * u / FUBIKE_LEAP;
-        y = py + (ay - py) * u * u / n;
-        graden = -70 - 290 * u / FUBIKE_LEAP;
-        schaal = 0xA0 + 0x60 * u / FUBIKE_LEAP;
+        x += (ax - px) * u / FUBIKE_LEAP;
+        y += (ay - py) * u * u / (FUBIKE_LEAP * FUBIKE_LEAP);
+        graden = FUBIKE_BACK * t / FUBIKE_LEAP;
+        schaal = 0xC8 + 0xA0 * u / FUBIKE_LEAP;
     }
-    else if (t <= FUBIKE_LEAP + FUBIKE_HANG)
-    {
-        x = px;
-        y = py;
-        graden = -70;
-        schaal = 0xA0;
-    }
-    else // het been zwaait over hem heen omlaag, op het doelwit
+    else if (t > FUBIKE_LEAP + FUBIKE_HANG)
     {
         s32 u = t - FUBIKE_LEAP - FUBIKE_HANG;
 
-        x = px + dir * 16 * u / FUBIKE_KICK;
-        y = py + (ty - 14 - py) * u / FUBIKE_KICK;
-        graden = -70 + 130 * u / FUBIKE_KICK;
-        schaal = 0xA0 - 0x18 * u / FUBIKE_KICK;
+        if (u > FUBIKE_KICK)
+            u = FUBIKE_KICK;
+        graden += (FUBIKE_DOWN - FUBIKE_BACK) * u / FUBIKE_KICK;
     }
-    if (icoon != NULL)
-    {
-        icoon->invisible = FALSE;
-        icoon->x = x;
-        icoon->y = y;
-        FuBicycle_Pose(icoon, dir, dir * graden, schaal);
-    }
-    // vuur aan de voet: in de rusthouding 42 graden rechtsboven, 17 px van het midden
-    if (t > FUBIKE_LEAP + FUBIKE_HANG || t % 3 == 0)
-    {
-        s32 hoek = (dir * (graden + 42)) * 256 / 360, straal = 17 * 0x100 / schaal;
+    straal = 0x1000 / schaal;
+    hoek = dir * graden * 256 / 360;
+    been->invisible = FALSE;
+    been->x = x + Sin(hoek & 0xFF, straal);
+    been->y = y - Cos(hoek & 0xFF, straal);
+    // de voet wijst in de frontsprite naar links; bij een trap naar rechts dus gespiegeld
+    TrySetSpriteRotScale(been, FALSE, dir > 0 ? -schaal : schaal, schaal, -dir * graden * 65536 / 360);
 
-        FuBicycle_Flame(x + Sin(hoek & 0xFF, straal), y - Cos(hoek & 0xFF, straal), 0, -4, t > FUBIKE_LEAP ? 17 : 11, 0,
-                        t > FUBIKE_LEAP ? 0 : 1);
+    // vlammen aan de heup, zodat het been niet afgesneden lijkt
+    if (t % 3 == 0)
+        FuBicycle_Flame(x + FuBicycle_Rand(3), y - 1, 0, -6, 9, 0, 1);
+    // vuur aan de voet; bij de omhaal een dichte boog
+    if (t % 4 == 1 || (t > FUBIKE_LEAP + FUBIKE_HANG && t <= FUBIKE_LEAP + FUBIKE_HANG + FUBIKE_KICK))
+    {
+        bool32 omhaal = t > FUBIKE_LEAP + FUBIKE_HANG;
+
+        FuBicycle_Flame(x + Sin(hoek & 0xFF, straal * 2 - 4), y - Cos(hoek & 0xFF, straal * 2 - 4), 0, -3,
+                        omhaal ? 18 : 11, 0, omhaal ? 0 : 1);
     }
 }
 
@@ -227,33 +229,18 @@ void AnimTask_FuBicycleKick(u8 taskId)
 {
     s16 *d = gTasks[taskId].data;
     s32 ax = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
-    enum Species species = GetBattlerVisualSpecies(gBattleAnimAttacker);
-    struct SpriteTemplate template;
+    u8 id = MAX_SPRITES;
 
-    d[4] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2) >= ax ? 1 : -1;
-    d[3] = MAX_SPRITES;
-    d[8] = POKE_ICON_BASE_PAL_TAG + GetValidMonIconPalIndex(species);
-    d[7] = (IndexOfSpritePaletteTag((u16)d[8]) == 0xFF);
-    LoadMonIconPalette(species);
-    if (IndexOfSpritePaletteTag((u16)d[8]) != 0xFF)
+    if (IndexOfSpritePaletteTag(FUBIKE_PAL) != 0xFF)
+        id = CreateSprite(&sFuBicycleLegTemplate, ax, 80, FuBicycle_FrontSub());
+    if (id == MAX_SPRITES)
     {
-        u8 id;
-
-        sFuBicycleIconImage[0].data = GetMonIconPtr(species, 0);
-        sFuBicycleIconImage[0].size = TILE_SIZE_4BPP * 16;
-        template = sFuBicycleFlameTemplate;
-        template.paletteTag = (u16)d[8];
-        template.oam = &gOamData_AffineDouble_ObjNormal_32x32;
-        template.anims = sAnims_FuBicycleIcon;
-        template.images = sFuBicycleIconImage;
-        id = CreateSprite(&template, ax, GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET),
-                          FuBicycle_FrontSub());
-        if (id != MAX_SPRITES)
-        {
-            d[3] = id;
-            gSprites[id].oam.priority = GetBattlerSpriteBGPriority(gBattleAnimTarget);
-            gSprites[id].invisible = TRUE;
-        }
+        DestroyAnimVisualTask(taskId);
+        return;
     }
+    d[3] = id;
+    d[4] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2) >= ax ? 1 : -1;
+    gSprites[id].oam.priority = GetBattlerSpriteBGPriority(gBattleAnimTarget);
+    gSprites[id].invisible = TRUE;
     gTasks[taskId].func = AnimTask_FuBicycleKick_Step;
 }

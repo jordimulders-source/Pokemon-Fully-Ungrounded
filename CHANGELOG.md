@@ -7984,3 +7984,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Het boxmenu zegt weer "Wallpaper".
 - Beeld: `docs/concept/interface/menus_r1/pc_wallpapers.png` (in de game). Getest: bladeren, kiezen, terug uit het statusscherm.
 - Code: scènes in `tools/grounded/pc_wallpapers.py`, omgezet door `pc_scherm.py` (max 256 tegels per stuk; nu hoogstens 229).
+
+### [v.0.0.1751] - Realm Trio-thema: versie J, thema 2x, andere fase, terug (22 dec)
+- Jordi over I: "Betere melodie maar is nu weer gek dat het continu van instrumenten switcht maar niet van melodie, dat moet misschien wat minder. Dus twee keer dat doen en naar de andere fase van het nummer en terugkeren oid, wat doen andwre nummers?".
+- Vorm van de Gen 3-gevechtsnummers nagemeten (`tools/grounded/vorm_studie.py`, uitkomst in `LAGEN_STUDIE.md`).
+- Song 640 `MUS_FU_VS_TRIO_J` (`trio_theme.py j`): thema altijd op gitaar, 2x, dan hoorn en zampoña's met eigen melodieën, dan 2x een octaaf hoger; lus naar het hoorndeel. 0 overlopen, piek 115/127; nog 13 slagwerk-/begeleidingsnoten die wegvallen. Preview `fu_vs_trio_nieuw_j.mp3`. Wacht op Jordi.

@@ -8366,3 +8366,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1831] - Kaarten ronde 7: alle proefplekken binnen de GBA-grenzen
 - Jordi: "dat wordt al mooier, maar het moet echt binnen de gba grenzen anders heeft het geen zin". Alle tien plekken passen nu (16 kaarten); de beelden komen uit de echte tegeldata.
 - Bouwer zuiniger (textuur alleen in lege cellen, bomen op effen grond); Inkapad/League in 3 delen, jungle-afdaling in 4, Havenstad in 2.
+
+### [v.0.0.1832] - Trainers van Sielo: Hiker, prompts ronde 1
+- Jordi wil de trainerklassen aanpassen aan Sielo, te beginnen met de Hiker: magerder, actiever, Andes-poncho, getinte huid. Bijlagen en Gemini-prompts (front en overworld) in `docs/concept/sprites/trainers_sielo/`. Nog niets in de ROM.

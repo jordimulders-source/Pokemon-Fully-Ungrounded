@@ -8359,3 +8359,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi over versie 7: "de climax is nu een beetje saaitjes en is nu alleen niks anders dan een toonverhoging, dat mag wat meer met drums enzo spelen als een echte reggaeton climax"; "verder is die goed".
 - Nieuw nummer 654 `MUS_FU_VS_GANG_DRUMS` (`fu_sfeer.py gang9`): alleen de climax (0:49-1:06) is anders: timbales die de melodie beantwoorden, maten waarin alleen de beat overblijft, roffels naar de volgende klap. Preview `fu_vs_gang_drums_v8.mp3`.
 - `recpcm.py` meldt nu ook op welke seconde en aan welke kant (L/R) de hardste pieken zitten.
+
+### [v.0.0.1830] - Trainers van Sielo: Hiker, prompts ronde 1
+- Jordi wil de trainerklassen aanpassen aan Sielo, te beginnen met de Hiker: magerder, actiever, Andes-poncho, getinte huid. Bijlagen en Gemini-prompts (front en overworld) in `docs/concept/sprites/trainers_sielo/`. Nog niets in de ROM.

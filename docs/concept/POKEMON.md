@@ -1002,7 +1002,9 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Voorstel Pokédex (Claude, 22 dec; open):** "The ultimate hero among Ledyba and / Ledian. It has helped so many that several / planets know it. In flight, it looks just / like a shooting star."
 - **Voorstel learnset (Claude, 22 dec; open; Ledians moves op hetzelfde level, nieuw vet):** 0 **Hero Dive** · 1 **Hero Dive, Shooting Star, Helping Hand, U-turn**, Fire Punch, Ice Punch, Thunder Punch, Tackle, Supersonic, Swift · 5 Supersonic · 8 Swift · 12 Light Screen, Reflect, Safeguard · 15 Mach Punch · 20 Roost · 24 Struggle Bug · 29 Baton Pass · 30 Pollen Haze · 33 Agility · 38 Bug Buzz · **40 Lunge** · 42 Air Slash · **44 Meteor Mash** · 47 Double-Edge · 52 Drain Punch · **55 Tailwind** · 58 Comet Punch · **64 Supernova**.
 - **Voorstel TM's (Claude, 22 dec; open):** alles van Ledian, plus Bulk Up, Close Combat, X-Scissor en Fly. Egg moves lopen via Ledyba.
-- **Open:** alle keuzes hierboven.
+- **Gekozen (Jordi, 22 dec):** op alle punten het advies overgenomen (knop "Jouw advies overnemen"). In de ROM en de battle sim: categorie Superhero; Iron Fist / **Last Hope** (nieuwe ability); 75/130/65/40/110/110 (HP/Atk/Def/SpA/SpD/Spe, 530), EV Attack 3; Ledian → Ledinaut lv 38; 1,7 m / 52,0 kg; Pokédex, learnset en TM's zoals voorgesteld.
+- **Last Hope, uitwerking (Claude):** Attack +1 als hij binnenkomt in de beurt waarin een teamgenoot is uitgeschakeld of de beurt erna (zelfde teller als Retaliate); later niet meer. Test `test/battle/grounded/fu_last_hope.c`.
+- **Helemaal compleet** (geen `// VOORLOPIG`).
 
 ### Hitmongroove (evolutie van Hitmontop, capoeira; Fighting/Ground)
 - **Al besloten (5–7 nov, `IDEEEN.md` → Hitmontop-evolutie, `sprites/hitmontop_evo/SPEC.md`; Jordi, letterlijk):** gewone evolutie van Hitmontop, geen regional form: "zijn japanse naam is zelfs capoeira gebaseerd, dus we gaan hem alleen evolven". Hoorn: "een veel kleiner onderdeel, niet meer functioneel, want de evolutie is zo goed geworden met handen en voeten dat het niet meer nodig is". Type: "dark vind ik niet passen. Ik denk ground het beste omdat die telkens aan de grond zit".

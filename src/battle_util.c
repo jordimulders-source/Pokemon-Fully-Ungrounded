@@ -3615,6 +3615,17 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 effect++;
             }
             break;
+        case ABILITY_LAST_HOPE: // FU: Ledinaut; teamgenoot deze of de vorige beurt uitgeschakeld (timer van Retaliate)
+            if (shouldAbilityTrigger
+             && gSideTimers[GetBattlerSide(battler)].retaliateTimer > 0
+             && CompareStat(battler, STAT_ATK, MAX_STAT_STAGE, CMP_LESS_THAN, gLastUsedAbility))
+            {
+                gEffectBattler = gBattlerAbility = battler;
+                SetStatChange(battler, STAT_ATK, 1);
+                BattleScriptCall(BattleScript_AbilityStatChange);
+                effect++;
+            }
+            break;
         case ABILITY_CAFFEINE_KICK: // FU: Guaraneye-lijn
             if (shouldAbilityTrigger && CompareStat(battler, STAT_SPEED, MAX_STAT_STAGE, CMP_LESS_THAN, gLastUsedAbility))
             {

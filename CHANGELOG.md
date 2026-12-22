@@ -8147,3 +8147,23 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1785] - Stereo is de standaard
 - Jordi: "ja, maak stereo maar de standaard". Een nieuw spel start met Sound op Stereo in plaats van Mono (`SetDefaultOptions` in `src/new_game.c`). Bestaande saves houden hun eigen instelling; in de opties blijft het te wisselen.
+
+### [v.0.0.1786] - Battle! Gang op de dembow-beat, versie 1
+- Jordi over dembow v5: "Ja, bouw het gevecht". Nieuw nummer 645 `MUS_FU_VS_GANG_DEMBOW` (`fu_sfeer.py gang2`): de goedgekeurde beat ongewijzigd, met één motief door alle delen, strijkers, koper, synth, koor, nylongitaar en trompet. Lus 82 s, 0 wegvallende noten, 0 overlopen. Preview `fu_vs_gang_dembow_v1.mp3`. Het oude Battle! Gang (614) blijft staan.
+
+### [v.0.0.1787] - Trainerkaart in de eigen stijl
+- De eigen trainerkaart is nieuw (`src/fu_trainer_card.c`): trainer, naam, geld, speeltijd, Pokédex (gevangen en gezien), acht badges (nog niet behaald = donker silhouet) en het team met bewegende iconen.
+- A (of links/rechts) draait de kaart om naar de tellers: stappen, wilde en trainergevechten, gevangen, geëvolueerd, uitgebroede eieren, bezoeken aan het Pokémon Center, hoe vaak Splash gebruikt is en de Hall of Fame-tijd. B sluit altijd meteen.
+- Sterren blijven, en de kaart verandert nog steeds van kleur per ster: blauw, brons, koper, zilver, goud.
+- De kaart van andere spelers (link) gebruikt nog het oude scherm.
+- Besluit Jordi: "de muziek keuzes gaan uiteindelijk weg en naar dj rotom, maar laat voor nu staan" (`docs/concept/PRESENTATIE.md`, `TODO.md`).
+- Beeld: `docs/concept/interface/menus_r1/trainerkaart_in_de_game.png`.
+
+### [v.0.0.1788] - Realm Trio-thema: versie O, afgemaakte zinnen en een eigen climax (22 dec)
+- Jordi over N: "nee, hij is saai, nog steeds onsamenhangend, incompleet, vallen telkens noten weg en er ontstaan motieven die bijna meteen weer stoppen, aan de kale kant ook, vind hem echt nog lang niet goed"; "nja misschien dat ze niet wegvallen, maar ik heb het gevoel dat er ideeen worden gepitched en meteen abandoned"; "en de climax is geen echte climasx"; "het is gewoon dezelfde melodie, lijkt bijna langzamer in een iets andere toon"; "niet dat die nog 1 keer vol erin klapt en daarna overschakelt op een andere melodie die volledig als climax dient voor zo'n vette legendary fight met letterlijke goden".
+- Song 646 `MUS_FU_VS_TRIO_O` (`trio_theme.py o`): doorgeschreven thema, tweede thema, hoofdthema nog een keer vol, dan een eigen climaxmelodie (0:57), rust, lus. 0 afgekapte noten in de emulator, piek 117/127. Nieuw: `tools/grounded/maptools/stemcheck.py`. Preview `fu_vs_trio_nieuw_o.mp3`. Wacht op Jordi.
+
+### [v.0.0.1789] - Battle! Gang versie 2: sneller, met een clubriff
+- Jordi over versie 1: "ik ben geen fan, het is een melancholisch traag nummer, niet zoals van die oudere reggaeton die je nog in de club zou draaien, voelt ook niet als een battle theme"; "en een fluit toon die weer teveel wil doen".
+- Nieuw nummer 647 `MUS_FU_VS_GANG_CLUB` (`fu_sfeer.py gang3`, 104 bpm): dezelfde beat, verder helemaal nieuw: korte noten, synthriff, koper, stops en roffels; `fu_synthpluck` (de fluitachtige toon) eruit. Preview `fu_vs_gang_club_v2.mp3`.
+- Nieuwe tool `tools/grounded/energie_studie.py`: tempo, inzetten per seconde en nootlengte vergelijken met Gen 3.

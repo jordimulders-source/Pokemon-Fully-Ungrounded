@@ -651,6 +651,9 @@ gSongTable::
 	song mus_fu_vs_trio_l, MUSIC_PLAYER_BGM, 0 @ 642
 	song mus_fu_vs_trio_m, MUSIC_PLAYER_BGM, 0 @ 643
 	song mus_fu_vs_trio_n, MUSIC_PLAYER_BGM, 0 @ 644
+	song mus_fu_vs_gang_dembow, MUSIC_PLAYER_BGM, 0 @ 645
+	song mus_fu_vs_trio_o, MUSIC_PLAYER_BGM, 0 @ 646
+	song mus_fu_vs_gang_club, MUSIC_PLAYER_BGM, 0 @ 647
 
 	.align 2
 dummy_song_header:

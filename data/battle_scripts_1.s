@@ -5219,6 +5219,21 @@ BattleScript_MoveHPDrain::
 	waitmessage B_WAIT_TIME_LONG
 	return
 
+@ FU: Brine Battery (Silicobra-lijn): genezen en opladen, of alleen opladen bij volle HP
+BattleScript_BrineBatteryHeal::
+	call BattleScript_MoveHPDrain
+	goto BattleScript_BrineBatteryChargeUp
+
+BattleScript_BrineBatteryCharge::
+	pause B_WAIT_TIME_SHORT
+	call BattleScript_AbilityPopUp
+BattleScript_BrineBatteryChargeUp:
+	setvolatile BS_ABILITY_BATTLER, VOLATILE_CHARGE_TIMER, 1
+	copybyte gEffectBattler, gBattlerAbility
+	printstring STRINGID_BEINGHITCHARGEDPKMNWITHPOWER
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_MoveStatDrain::
 	pause B_WAIT_TIME_SHORT
 	call BattleScript_AbilityPopUp

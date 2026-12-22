@@ -2400,6 +2400,13 @@ bool32 CanAbilityAbsorbMove(struct DamageContext *ctx)
         if (ctx->moveType == TYPE_GROUND)
             battleScript = AbsorbedByDrainHpAbility(ctx->battlerDef);
         break;
+    case ABILITY_BRINE_BATTERY: // FU: Silicobra-lijn; laadt ook op bij volle HP
+        if (ctx->moveType == TYPE_ICE || ctx->moveType == TYPE_WATER)
+        {
+            battleScript = AbsorbedByDrainHpAbility(ctx->battlerDef);
+            battleScript = (battleScript == BattleScript_MoveHPDrain) ? BattleScript_BrineBatteryHeal : BattleScript_BrineBatteryCharge;
+        }
+        break;
     case ABILITY_ACCRETION: // FU: Singulord
         if (ctx->moveType == TYPE_COSMIC)
             battleScript = AbsorbedByDrainHpAbility(ctx->battlerDef);

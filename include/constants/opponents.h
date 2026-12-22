@@ -884,6 +884,18 @@
 #define TRAINER_BIRCH_MOSSDEEP                  886 // Project Grounded: Birch bij de meteoriet (Mossdeep)
 #define TRAINER_BIRCH_UNDERWATER                887 // Project Grounded: Birch onder water bij de Clamperl-stront (Route 124)
 
+// SIELO-TESTKAARTEN BEGIN (sielo_wereld.py)
+#define TRAINER_SIELO_BENITO                       1090
+#define TRAINER_SIELO_INES                         1091
+#define TRAINER_SIELO_MATEO                        1092
+#define TRAINER_SIELO_TOMAS                        1093
+#define TRAINER_SIELO_PALOMA                       1094
+#define TRAINER_SIELO_RUFINO                       1095
+#define TRAINER_SIELO_ANSELMO                      1096
+#define TRAINER_SIELO_BRUNO                        1097
+#define TRAINER_SIELO_EMILIO                       1098
+#define TRAINER_SIELO_RAMON                        1099
+// SIELO-TESTKAARTEN EIND
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space

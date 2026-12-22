@@ -32,9 +32,9 @@ def weg(W,H,*paden,b=2):
             n=max(abs(x1-x0),abs(y1-y0),1)
             for i in range(n+1): x=round(x0+(x1-x0)*i/n); y=round(y0+(y1-y0)*i/n); m[max(0,y):y+b,max(0,x):x+b]=True
     return m
-def klifset(k,maskers,R,tex,G,pm,deksteen=False,n=(6,5)):
+def klifset(k,maskers,R,tex,G,pm,deksteen=False,n=(6,5),vol=False):
     for h_ in maskers:
-        u,tp=k.klif(h_,R,tex,G,deksteen=deksteen); k.zet(tp&edge(tp,3)&~pm,G[0]); k.zet((sh(tp,0,1)|sh(tp,0,-1)|sh(tp,-1,0))&~u&~tp,G[4])
+        u,tp=k.klif(h_,R,tex,G,deksteen=deksteen,vol=vol); k.zet(tp&edge(tp,3)&~pm,G[0]); k.zet((sh(tp,0,1)|sh(tp,0,-1)|sh(tp,-1,0))&~u&~tp,G[4])
 def trapop(k,x,y,R,n=2):
     """zoekt de wand rond (x,y) en zet er de trap in"""
     for q in range(8):
@@ -57,15 +57,16 @@ def strooi(k,verb,objs,kans,seed=1,waar=None):
     for y in range(1,k.H):
         for x in range(k.W):
             if v[y,x] and (waar is None or waar[y,x]) and r.random()<kans: k.zetob(objs[r.randrange(len(objs))],x,y,None); k.dicht[y,x]=True
-def grasveld(k,m,verb,o):
+def grasveld(k,m,verb,o,soort=1):
     v=leeg(k,verb)&m
+    k.grascel|=v; k.grassoort[v]=soort
     for y,x in zip(*np.nonzero(v)): k.zetob(o,x,y,None)
 def bomen(k,verb,pts,objs,schaduw='rond'):
     for x,y in pts:
         v=leeg(k,verb)
         if y<k.H and x+1<k.W and v[max(1,y-1):y+1,x:x+2].all(): k.zetob(objs[(x+y)%len(objs)],x,y,schaduw,(2,1))
-def toon4(k,naam,start,extra=()):
-    U=REPO+'docs/concept/kaarten/proto4/'; os.makedirs(U,exist_ok=True); v,r=k.klaar(U+'data/'+naam); z=k.bereik(start); el=[d for d in k.deuren if d not in z]+[e for e in extra if e not in z]
+def toon4(k,naam,start,extra=(),ronde='proto4'):
+    U=REPO+f'docs/concept/kaarten/{ronde}/'; os.makedirs(U,exist_ok=True); v,r=k.klaar(U+'data/'+naam); z=k.bereik(start); el=[d for d in k.deuren if d not in z]+[e for e in extra if e not in z]
     print('  past:',r['past'],' onbereikbaar:',el or 'niets',' cellen bereikbaar:',len(z)); Image.fromarray(v.a).convert('RGB').resize((k.pw*2,k.ph*2),0).save(U+naam+'.png'); return v,r
 def bescherm(o):
     a=o.a.copy(); a[...,:3]&=0xF8; a[a[...,3]==0]=0
@@ -131,9 +132,9 @@ def grotmond(R,W=48):
     c.outline(R[4]); return c
 ZWART=hx('301828')[0]
 def bordje():
-    c=C(16,16); c.r(6,9,9,15,HOUT[4]); c.r(7,9,8,14,HOUT[1]); c.r(1,1,14,10,HOUT[4]); c.r(2,2,13,9,PLANK[1]); c.r(2,2,13,3,PLANK[0]); c.r(4,5,11,5,HOUT[3]); c.r(4,7,9,7,HOUT[3]); return c
+    c=C(16,16); c.r(6,9,9,15,HOUT[4]); c.r(7,9,8,14,HOUT[1]); c.r(1,1,14,10,HOUT[4]); c.r(2,2,13,9,PLANK[1]); c.r(2,2,13,3,PLANK[0]); c.r(4,5,11,5,HOUT[3]); c.r(4,7,9,7,HOUT[3]); c.soort='bord'; return c
 def item():
-    c=C(16,16); ball(c,7,9,5); return c
+    c=C(16,16); ball(c,7,9,5); c.soort='item'; return c
 def platdak(c,x,y,w,d,R,V):
     """plat dak met opstaande rand, van boven gezien"""
     c.r(x-1,y-1,x+w,y+d,R[4]); c.r(x,y,x+w-1,y+d-1,R[1]); c.r(x,y,x+w-1,y+1,R[0]); c.r(x,y,x+1,y+d-1,R[0]); c.r(x+w-2,y+2,x+w-1,y+d-1,R[2]); c.r(x+4,y+4,x+w-5,y+d-5,R[3]); c.r(x+5,y+7,x+w-5,y+d-5,V[1]); c.r(x+4,y+5,x+w-5,y+6,V[2]); c.r(x,y+d-4,x+w-1,y+d-2,R[0]); c.r(x,y+d-1,x+w-1,y+d-1,R[2])

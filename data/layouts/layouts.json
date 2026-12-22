@@ -114,10 +114,10 @@
     {
       "id": "LAYOUT_START_TOWN",
       "name": "StartTown_Layout",
-      "width": 20,
-      "height": 20,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Petalburg",
+      "width": 72,
+      "height": 66,
+      "primary_tileset": "gTileset_Sielo_startstad0",
+      "secondary_tileset": "gTileset_Sielo_startstad1",
       "border_filepath": "data/layouts/StartTown/border.bin",
       "blockdata_filepath": "data/layouts/StartTown/map.bin",
       "layout_version": "emerald"
@@ -131,6 +131,105 @@
       "secondary_tileset": "gTileset_Petalburg",
       "border_filepath": "data/layouts/TestMap/border.bin",
       "blockdata_filepath": "data/layouts/TestMap/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HOOGVLAKTE",
+      "name": "Hoogvlakte_Layout",
+      "width": 84,
+      "height": 54,
+      "primary_tileset": "gTileset_Sielo_hoogvlakte0",
+      "secondary_tileset": "gTileset_Sielo_hoogvlakte1",
+      "border_filepath": "data/layouts/Hoogvlakte/border.bin",
+      "blockdata_filepath": "data/layouts/Hoogvlakte/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ZOUTVLAKTE",
+      "name": "Zoutvlakte_Layout",
+      "width": 64,
+      "height": 48,
+      "primary_tileset": "gTileset_Sielo_zoutvlakte0",
+      "secondary_tileset": "gTileset_Sielo_zoutvlakte1",
+      "border_filepath": "data/layouts/Zoutvlakte/border.bin",
+      "blockdata_filepath": "data/layouts/Zoutvlakte/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BERGROUTE",
+      "name": "Bergroute_Layout",
+      "width": 80,
+      "height": 62,
+      "primary_tileset": "gTileset_Sielo_bergroute0",
+      "secondary_tileset": "gTileset_Sielo_bergroute1",
+      "border_filepath": "data/layouts/Bergroute/border.bin",
+      "blockdata_filepath": "data/layouts/Bergroute/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SNEEUWBERGEN",
+      "name": "Sneeuwbergen_Layout",
+      "width": 68,
+      "height": 60,
+      "primary_tileset": "gTileset_Sielo_sneeuwbergen0",
+      "secondary_tileset": "gTileset_Sielo_sneeuwbergen1",
+      "border_filepath": "data/layouts/Sneeuwbergen/border.bin",
+      "blockdata_filepath": "data/layouts/Sneeuwbergen/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_RODE_LAGUNE",
+      "name": "RodeLagune_Layout",
+      "width": 74,
+      "height": 48,
+      "primary_tileset": "gTileset_Sielo_lagune0",
+      "secondary_tileset": "gTileset_Sielo_lagune1",
+      "border_filepath": "data/layouts/RodeLagune/border.bin",
+      "blockdata_filepath": "data/layouts/RodeLagune/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_LAGUNEROUTE",
+      "name": "Laguneroute_Layout",
+      "width": 74,
+      "height": 52,
+      "primary_tileset": "gTileset_Sielo_lagune0",
+      "secondary_tileset": "gTileset_Sielo_lagune1",
+      "border_filepath": "data/layouts/Laguneroute/border.bin",
+      "blockdata_filepath": "data/layouts/Laguneroute/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SPOORTUNNEL",
+      "name": "Spoortunnel_Layout",
+      "width": 62,
+      "height": 40,
+      "primary_tileset": "gTileset_Sielo_grotten0",
+      "secondary_tileset": "gTileset_Sielo_grotten1",
+      "border_filepath": "data/layouts/Spoortunnel/border.bin",
+      "blockdata_filepath": "data/layouts/Spoortunnel/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_IJSGROT",
+      "name": "Ijsgrot_Layout",
+      "width": 60,
+      "height": 44,
+      "primary_tileset": "gTileset_Sielo_grotten0",
+      "secondary_tileset": "gTileset_Sielo_grotten1",
+      "border_filepath": "data/layouts/Ijsgrot/border.bin",
+      "blockdata_filepath": "data/layouts/Ijsgrot/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_LAGUNEGROT",
+      "name": "Lagunegrot_Layout",
+      "width": 56,
+      "height": 42,
+      "primary_tileset": "gTileset_Sielo_grotten0",
+      "secondary_tileset": "gTileset_Sielo_grotten1",
+      "border_filepath": "data/layouts/Lagunegrot/border.bin",
+      "blockdata_filepath": "data/layouts/Lagunegrot/map.bin",
       "layout_version": "emerald"
     }
   ]

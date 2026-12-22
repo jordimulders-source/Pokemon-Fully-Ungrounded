@@ -5,7 +5,7 @@ SafariZone_EventScript_OutOfBallsMidBattle::
 	setvar VAR_SAFARI_ZONE_STATE, 1
 #endif
 	special ExitSafariMode
-	setwarp MAP_START_TOWN, 9, 12 @ Fully Ungrounded: plaatshouder; hier de ingang van een nieuwe Safari Zone
+	setwarp MAP_START_TOWN, 28, 53 @ Fully Ungrounded: plaatshouder; hier de ingang van een nieuwe Safari Zone
 	end
 
 SafariZone_EventScript_Exit::
@@ -15,7 +15,7 @@ SafariZone_EventScript_Exit::
 	setvar VAR_SAFARI_ZONE_STATE, 1
 #endif
 	special ExitSafariMode
-	warp MAP_START_TOWN, 9, 12 @ Fully Ungrounded: plaatshouder; hier de ingang van een nieuwe Safari Zone
+	warp MAP_START_TOWN, 28, 53 @ Fully Ungrounded: plaatshouder; hier de ingang van een nieuwe Safari Zone
 	waitstate
 	end
 

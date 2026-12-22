@@ -73,8 +73,8 @@
       "x": 1,
       "y": 6,
       "elevation": 4,
-      "dest_map": "MAP_START_TOWN_POKEMON_CENTER_1F",
-      "dest_warp_id": "2"
+      "dest_map": "MAP_DYNAMIC",
+      "dest_warp_id": "WARP_ID_DYNAMIC"
     }
   ],
   "coord_events": [],

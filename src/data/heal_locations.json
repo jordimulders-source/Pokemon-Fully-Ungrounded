@@ -3,10 +3,26 @@
     {
       "id": "HEAL_LOCATION_START_TOWN",
       "map": "MAP_START_TOWN",
-      "x": 6,
-      "y": 17,
+      "x": 24,
+      "y": 49,
       "respawn_map": "MAP_START_TOWN_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_START_TOWN_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_ZOUTVLAKTE",
+      "map": "MAP_ZOUTVLAKTE",
+      "x": 32,
+      "y": 16,
+      "respawn_map": "MAP_ZOUTVLAKTE_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_ZOUTVLAKTE_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_SNEEUWBERGEN",
+      "map": "MAP_SNEEUWBERGEN",
+      "x": 16,
+      "y": 42,
+      "respawn_map": "MAP_SNEEUWBERGEN_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_SNEEUWBERGEN_NURSE"
     }
   ]
 }

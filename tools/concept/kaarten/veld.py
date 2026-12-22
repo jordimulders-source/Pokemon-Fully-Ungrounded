@@ -4,6 +4,7 @@ from centers2 import *
 import gba
 ROEST=hx('f8c090','d08050','a05840','703c40','382438'); CACT=hx('d8f098','98c860','589850','387050','203848')
 P=16
+SPEL=False                              # True = voor in de game: deuren midden op een cel, items en gedrag apart onthouden (zie spel.py)
 def sh(a,dy,dx,fill=False):
     o=np.full(a.shape,fill); H_,W_=a.shape
     o[max(0,dy):H_+min(0,dy),max(0,dx):W_+min(0,dx)]=a[max(0,-dy):H_-max(0,dy),max(0,-dx):W_-max(0,dx)]; return o
@@ -35,7 +36,7 @@ PIRCA=pircatex(32,32,15,4); ROTS=pircatex(32,32,7,9)
 class Kaart:
     def __init__(s,W,H,naam):
         s.W,s.H,s.naam=W,H,naam; s.pw,s.ph=W*P,H*P; s.g=C(s.pw,s.ph); s.b=C(s.pw,s.ph); s.a=s.g.a; s.yy,s.xx=np.mgrid[0:s.ph,0:s.pw]
-        s.ob=[]; s.dicht=np.zeros((H,W),bool); s.over=np.zeros((H,W),bool); s.bezet=np.zeros((H,W),bool); s.npc=[]; s.ramps=[]; s.niv=np.zeros((H,W),int); s.trap=np.zeros((H,W),bool); s.deuren=[]; s.vul=[]; s.motief=[]
+        s.ob=[]; s.dicht=np.zeros((H,W),bool); s.over=np.zeros((H,W),bool); s.bezet=np.zeros((H,W),bool); s.npc=[]; s.ramps=[]; s.niv=np.zeros((H,W),int); s.trap=np.zeros((H,W),bool); s.deuren=[]; s.vul=[]; s.motief=[]; s.padcel=np.zeros((H,W),bool); s.nat=np.zeros((H*P,W*P),bool); s.grascel=np.zeros((H,W),bool); s.items=[]; s.borden=[]; s.wand=np.zeros((H,W),bool); s.grassoort=np.zeros((H,W),int)
     def m(s,*rs):
         m=np.zeros((s.H,s.W),bool)
         for x0,y0,x1,y1 in rs: m[max(0,y0):y1+1,max(0,x0):x1+1]=True
@@ -78,7 +79,7 @@ class Kaart:
         for q in range(n,min(len(vak),n+spik)): x,y=vak[q][0]*8+3,vak[q][1]*8+3; t[y,x]=t[y,x+1]=0
         s.textuur(m,t,R)
     def pad(s,cel,R=PAD,G=GRAS,soort='keien',r=7):
-        pm=rond(cel,r); xx,yy=s.xx,s.yy
+        pm=rond(cel,r); xx,yy=s.xx,s.yy; s.padcel|=cel
         if soort in ('keien','keienvol'):
             y_,x_=np.mgrid[0:32,0:32]; row=y_//8; ox=x_+(row%2)*8; i,j=ox%16,y_%8; t=np.where((((ox//16)%2)*3+(row%4)*2)%5==0,2,1); t[(j==0)|(i==0)]=0; t[(j==7)|(i==15)]=3
             for q in ((0,0),(14,0),(0,6),(14,6)): t[(i==q[0])&(j==q[1])]=3
@@ -90,7 +91,7 @@ class Kaart:
         s.zet(pm&edge(pm,3),R[1]); s.zet(pm&edge(pm,1),R[3 if soort!='aarde' else 2])
         kr=(sh(pm,1,0)|sh(pm,-1,0)|sh(pm,0,1)|sh(pm,0,-1))&~pm; s.zet(kr&(((xx+yy)%4)>0),G[2]); return pm
     def water(s,m,W,oever=True,diep=9,golf=None):
-        t=np.full((32,32),2); yy,xx=np.mgrid[0:32,0:32]
+        s.nat|=m; t=np.full((32,32),2); yy,xx=np.mgrid[0:32,0:32]
         for k,(px,py,L) in enumerate(golf or ((3,4,9),(19,10,7),(9,19,11),(26,25,6))):
             u=(xx-px)%32; v=(yy-py-(u//4==1))%32; t[(v==0)&(u<L)]=1; t[(v==1)&(u>1)&(u<L-1)]=3
         s.textuur(m,t,W,2)
@@ -117,7 +118,7 @@ class Kaart:
         kk=np.zeros_like(k);
         for y in range(s.H):
             for x in range(s.W): kk[y,x]=k[y,x] and any((not vol) if y+q>=s.H else not k[y+q,x] for q in range(1,n+1))
-        s.dicht|=kk; s.niv+=(k&~kk).astype(int); return u,top
+        s.dicht|=kk; s.wand|=kk; s.niv+=(k&~kk).astype(int); return u,top
     def vrij(s): return getattr(s,'_vrij',np.zeros((s.ph,s.pw),bool))
     def stairs(s,x,y,n=2,R=STEEN,h=2,wang=True):
         X,Y=x*P,y*P; L=n*P; H=h*P
@@ -128,6 +129,10 @@ class Kaart:
     # ---- objecten
     def zetob(s,o,cx,cy,schaduw='gebouw',dicht=None,dx=0,dy=0,deur=None,voor=None):
         """o met de onderrand op de onderrand van cel cy, linkerrand op cel cx (+dx,dy in veelvouden van 8)"""
+        soort=getattr(o,'soort',None)
+        if SPEL and soort=='item': s.items.append((cx,cy)); s.bezet[cy,cx]=True; return      # wordt een echt object
+        if soort=='bord': s.borden.append((cx,cy))
+        if SPEL and deur is not None: dx=round(((deur-cx)*P+8-o.w/2)/8)*8
         x,y=cx*P+dx,(cy+1)*P+dy-o.h; s.ob.append(((cy+1)*P+dy if voor is None else voor,x,y,o,schaduw))
         if dicht: a,b=dicht; X0,X1=max(0,(x+o.w//2)//P-a//2),0; s.dicht[max(0,cy-b+1):cy+1,cx:cx+a]=True
         if dicht and dicht[1]>2:                                # gebouw: alleen de bovenste rij per kolom is 'erachter langs' (als Emerald); dieper verdwijnt de speler
@@ -162,7 +167,7 @@ class Kaart:
             a,b=max(0,-y),max(0,-x); r=s.b.a[max(0,y):y+o.h,max(0,x):x+o.w]; q=o.a[a:a+r.shape[0],b:b+r.shape[1]]; k=q[...,3]>0; r[k]=q[k]
         bv=(s.b.a[...,3]>0);
         for Y in range(s.H):
-            for X in range(s.W): s.over[Y,X]=bv[Y*P:Y*P+P,X*P:X*P+P].any() and not s.dicht[Y,X]
+            for X in range(s.W): s.over[Y,X]=bv[Y*P:Y*P+P,X*P:X*P+P].any() and not s.dicht[Y,X] and not (SPEL and s.grascel[Y,X])
     def klaar(s,uit,log=print):
         s.leg(); r=gba.compileer(s.g.a,s.b.a,uit,s.naam,s.over,log); el=np.where(s.trap,0,3+2*np.clip(s.niv,0,5)); (s.dicht.astype('<u2')<<10|el.astype('<u2')<<12).tofile(uit+'/botsing.bin'); beeld,boven=gba.render(uit)
         orig=s.g.a.copy(); k=s.b.a[...,3]>0; orig[k]=s.b.a[k]; e=np.abs(beeld.astype(int)-(orig[...,:3]&0xF8)).sum(2); r['pixels_anders']=round(float((e>0).mean()*100),2); r['pixels_zichtbaar']=round(float((e>40).mean()*100),2)

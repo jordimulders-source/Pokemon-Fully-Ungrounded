@@ -86,7 +86,7 @@ def ordenen(T,a,P):
     N=[]
     for p,q in enumerate(P): n=np.zeros_like(q); n[perm[p]]=q; N.append(n)
     return [perm[a[i]][q].astype(np.uint8) for i,q in enumerate(T)],N
-def compileer(grond,boven,uit,naam,over=None,log=print):
+def compileer(grond,boven,uit,naam,over=None,log=print,gedrag=None):
     """over: celmasker waar de bovenlaag vóór de speler hoort (kruinen, daken). Schrijft tegels/paletten/metatiles/map naar uit/."""
     h,w=grond.shape[0]//16,grond.shape[1]//16; g=grond.copy(); b=boven.copy(); g[...,:3]&=0xF8; b[...,:3]&=0xF8; b[b[...,3]==0]=0; g[...,3]=255
     def knip(a): return a.reshape(h*2,8,w*2,8,4).transpose(0,2,1,3,4)
@@ -147,16 +147,16 @@ def compileer(grond,boven,uit,naam,over=None,log=print):
     MT={}; mp=np.zeros((h,w),np.uint16); lay=[]
     for y in range(h):
         for x in range(w):
-            k=tuple(ent(plek[L,y*2+j,x*2+i]) for L in (0,1) for j in (0,1) for i in (0,1)); ov=bool(over is not None and over[y,x]); k=(k,ov)
+            k=tuple(ent(plek[L,y*2+j,x*2+i]) for L in (0,1) for j in (0,1) for i in (0,1)); ov=bool(over is not None and over[y,x]); k=(k,ov,int(gedrag[y,x]) if gedrag is not None else 0)
             if k not in MT: MT[k]=len(MT); lay.append(0 if ov else 1)         # 0 NORMAL (voor de speler), 1 COVERED (eronder)
             mp[y,x]=MT[k]
     os.makedirs(uit,exist_ok=True)
     # wegschrijven zoals de game het leest
     ti=np.zeros((1024,8,8),np.uint8); ti[:len(U)]=U[:1024]; im=Image.fromarray(ti.reshape(64,16,8,8).transpose(0,2,1,3).reshape(512,128)); im.putpalette(sum([[i*17]*3 for i in range(16)],[])); im.save(f'{uit}/tiles.png')
     with open(f'{uit}/paletten.pal','w') as f: f.write('\n'.join(' '.join(f'{r},{gg},{bb}' for r,gg,bb in p.tolist()) for p in P))
-    np.array([k[0] for k in MT],'<u2').tofile(f'{uit}/metatiles.bin'); np.array(lay,'<u2').tofile(f'{uit}/lagen.bin'); mp.astype('<u2').tofile(f'{uit}/map.bin'); open(f'{uit}/maat.txt','w').write(f'{w} {h}')
+    np.array([k[0] for k in MT],'<u2').tofile(f'{uit}/metatiles.bin'); np.array([k[2] for k in MT],'<u2').tofile(f'{uit}/gedrag.bin'); np.array(lay,'<u2').tofile(f'{uit}/lagen.bin'); mp.astype('<u2').tofile(f'{uit}/map.bin'); open(f'{uit}/maat.txt','w').write(f'{w} {h}')
     r=dict(naam=naam,cellen=f'{w}x{h}',tegels=len(U),tegels_getekend=echt,paletten=len(P),kleuren=sum(n),metatiles=len(MT),mapdata=(w+15)*(h+14),afwijkend=float((fout>0).mean()*100),samengevoegd=weg)
-    r['past']=len(U)<=MAXT and len(P)<=MAXP and len(MT)<=MAXM and r['mapdata']<=10240
+    r['past']=len(U)<=MAXT and len(P)<=MAXP and len(MT)<=MAXM and (gedrag is not None or r['mapdata']<=10240)
     log(' ',r); return r
 def render(uit):
     """leest ALLEEN de weggeschreven bestanden, zoals de hardware"""

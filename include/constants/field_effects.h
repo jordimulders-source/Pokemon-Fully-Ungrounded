@@ -142,6 +142,8 @@
 #define FLDEFF_PAL_TAG_ASH                0x100D
 #define FLDEFF_PAL_TAG_SAND_PILLAR        0x100E
 #define FLDEFF_PAL_TAG_SMALL_SPARKLE      0x100F
+#define FLDEFF_PAL_TAG_SIELO_GRASS_YELLOW 0x1018 // Fully Ungrounded: droog gras
+#define FLDEFF_PAL_TAG_SIELO_GRASS_SNOW   0x1019 // Fully Ungrounded: besneeuwd gras
 #define FLDEFF_PAL_TAG_HOF_MONITOR        0x1010
 #define FLDEFF_PAL_TAG_UNKNOWN            0x1011
 #define FLDEFF_PAL_TAG_CAVE_DUST          0x1012

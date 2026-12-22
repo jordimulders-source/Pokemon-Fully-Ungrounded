@@ -4817,15 +4817,15 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .cryId = CRY_HITMONGROOVE,
         .natDexNum = NATIONAL_DEX_HITMONGROOVE,
         .categoryName = _("Rhythm"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .height = 17,
+        .weight = 620,
         .description = COMPOUND_STRING(
             "Rhythm and music come first, martial\n"
             "arts second. Some have been seen\n"
             "dancing nonstop for eight months."),
         .pokemonScale = 256,
-        .pokemonOffset = 0,
-        .trainerScale = 256,
+        .pokemonOffset = 1,
+        .trainerScale = 257,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Hitmongroove,
         .frontPicSize = MON_COORDS_SIZE(56, 64),

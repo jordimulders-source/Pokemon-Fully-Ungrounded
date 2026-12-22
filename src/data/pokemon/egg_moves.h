@@ -6852,7 +6852,7 @@ static const u16 sGlyptotEggMoveLearnset[] = {
 static const u16 sGlyptitanEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sHitmongrooveEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sHitmongrooveEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sKrassaultEggMoveLearnset[] = {

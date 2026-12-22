@@ -868,7 +868,10 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Evolutie van Banette: A lv 42 met een Shuppet in het team, B lv 42 zonder voorwaarde, C level-up als hij Phantom Force kent (Banette leert die op lv 56).
   - Signature move: A **Twin Puppets** (Ghost, fysiek, 50, raakt twee keer, zoals Dragon Darts), B geen nieuwe, alleen Marionette van Banette.
   - Maten: 1,8 m / 40,0 kg (Banette 1,1 m / 12,5 kg).
-- **Open:** alle keuzes hierboven; daarna learnset en TM's (egg moves lopen via Shuppet).
+- **Besloten (Jordi, 21 dec, letterlijk):** "is puppet show niet wat OP? Of hetzelfde als Kangaskhan, dan is het prima, twin puppets ook goed. A prima".
+  - Abilities Prankster / **Puppet Show** (precies als Parental Bond hier: tweede klap van 25%, alleen boven de halve HP; telt niet bij moves die al meerdere keren raken). In de ROM en de battle sim.
+  - Signature **Twin Puppets** (Ghost, fysiek, 50 × 2, 100%, 10 PP, geen contact; in dubbelgevechten elk doelwit één keer). In de ROM en de battle sim; animatie r1 wacht op Jordi (`docs/concept/moves/twin_puppets/r1/`).
+- **Open:** geldt "A prima" voor de hele kolom A (ook de snelle stats 75/135/80/65/75/100)? Dan stats, categorie, Pokédex, evolutie en maten in de ROM; daarna learnset en TM's (egg moves lopen via Shuppet).
 
 ### Sunova (kosmische zonnebloem, evolutie van Sunflora; Grass → Grass → Grass/Cosmic) — helemaal compleet
 - **Al besloten (22 nov, `sprites/sunflora_evo/SPEC.md`):** waarom (Jordi): "sunflora heeft een evolutie nodig omdat het een van de allerzwakste pokemon is"; concept (Jordi, letterlijk): "het idee is dus dat Sunflora zo hard is gegaan op de fotosynthese dat die kosmische krachten heeft gekregen"; "hij is heel blij"; hij zweeft ("laten we hem maar zweven, dat is leuk").

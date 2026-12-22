@@ -19,13 +19,13 @@ static void SetTestPartySize(enum BattleTrainer trainer, u8 partySize)
     gPartiesCount[trainer] = partySize;
 }
 
-TEST("Full multi partner party menu stops down navigation at partner party count")
+TEST("Full multi partner party menu wraps down navigation at partner party count")
 {
     SetTestPartySize(B_TRAINER_PLAYER, PARTY_SIZE);
     SetTestPartySize(B_TRAINER_PARTNER, 2);
     gPartyMenu.layout = PARTY_LAYOUT_MULTI_FULL_PARTNER;
 
-    EXPECT_EQ(Test_UpdatePartySelectionSingleLayout(1, TEST_MENU_DIR_DOWN, FALSE, 0), PARTY_SIZE + 1);
+    EXPECT_EQ(Test_UpdatePartySelection(1, TEST_MENU_DIR_DOWN, FALSE), 0);
 }
 
 TEST("Full multi partner party menu allows down navigation through partner party count")
@@ -34,14 +34,14 @@ TEST("Full multi partner party menu allows down navigation through partner party
     SetTestPartySize(B_TRAINER_PARTNER, PARTY_SIZE);
     gPartyMenu.layout = PARTY_LAYOUT_MULTI_FULL_PARTNER;
 
-    EXPECT_EQ(Test_UpdatePartySelectionSingleLayout(1, TEST_MENU_DIR_DOWN, FALSE, 0), 2);
+    EXPECT_EQ(Test_UpdatePartySelection(1, TEST_MENU_DIR_DOWN, FALSE), 2);
 }
 
-TEST("Full multi partner party menu wraps cancel up to partner party count")
+TEST("Full multi partner party menu wraps up to partner party count")
 {
     SetTestPartySize(B_TRAINER_PLAYER, PARTY_SIZE);
     SetTestPartySize(B_TRAINER_PARTNER, 2);
     gPartyMenu.layout = PARTY_LAYOUT_MULTI_FULL_PARTNER;
 
-    EXPECT_EQ(Test_UpdatePartySelectionSingleLayout(PARTY_SIZE + 1, TEST_MENU_DIR_UP, FALSE, 0), 1);
+    EXPECT_EQ(Test_UpdatePartySelection(0, TEST_MENU_DIR_UP, FALSE), 1);
 }

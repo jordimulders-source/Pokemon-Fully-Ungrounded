@@ -55,21 +55,6 @@ static const u8 sRim[3] = {72, 80, 112};
 static const u32 sTabs_Gfx[] = INCGFX_U32("graphics/bag/fu_tabs.png", ".4bpp");
 static const u16 sTabs_Pal[] = INCGFX_U16("graphics/bag/fu_tabs.png", ".gbapal");
 
-// randtegels van de keuzevakjes: 1 = vulling, 2 = lichte lijn, 3 = donkere lijn
-#define FRAME_SIDE(a, b, c, d, e, f, g, h) (a | (b << 4) | (c << 8) | (d << 12) | (e << 16) | (f << 20) | (g << 24) | ((u32)h << 28))
-static const u32 sFrame_Gfx[9][8] =
-{
-    {0, 0, 0, FRAME_SIDE(0,0,0,0,0,3,3,3), FRAME_SIDE(0,0,0,0,3,2,2,2), FRAME_SIDE(0,0,0,3,2,1,1,1), FRAME_SIDE(0,0,0,3,2,1,1,1), FRAME_SIDE(0,0,0,3,2,1,1,1)},
-    {0, 0, 0, 0x33333333, 0x22222222, 0x11111111, 0x11111111, 0x11111111},
-    {0, 0, 0, FRAME_SIDE(3,3,3,0,0,0,0,0), FRAME_SIDE(2,2,2,3,0,0,0,0), FRAME_SIDE(1,1,1,2,3,0,0,0), FRAME_SIDE(1,1,1,2,3,0,0,0), FRAME_SIDE(1,1,1,2,3,0,0,0)},
-    {[0 ... 7] = FRAME_SIDE(0,0,0,3,2,1,1,1)},
-    {[0 ... 7] = 0x11111111},
-    {[0 ... 7] = FRAME_SIDE(1,1,1,2,3,0,0,0)},
-    {FRAME_SIDE(0,0,0,3,2,1,1,1), FRAME_SIDE(0,0,0,3,2,1,1,1), FRAME_SIDE(0,0,0,3,2,1,1,1), FRAME_SIDE(0,0,0,0,3,2,2,2), FRAME_SIDE(0,0,0,0,0,3,3,3), 0, 0, 0},
-    {0x11111111, 0x11111111, 0x11111111, 0x22222222, 0x33333333, 0, 0, 0},
-    {FRAME_SIDE(1,1,1,2,3,0,0,0), FRAME_SIDE(1,1,1,2,3,0,0,0), FRAME_SIDE(1,1,1,2,3,0,0,0), FRAME_SIDE(2,2,2,3,0,0,0,0), FRAME_SIDE(3,3,3,0,0,0,0,0), 0, 0, 0},
-};
-
 static const struct OamData sOam_Icon = {.shape = SPRITE_SHAPE(32x32), .size = SPRITE_SIZE(32x32), .priority = 1};
 static const struct OamData sOam_Tab = {.shape = SPRITE_SHAPE(16x16), .size = SPRITE_SIZE(16x16), .priority = 1};
 
@@ -118,16 +103,7 @@ void FuBag_LoadGraphics(void)
     pal[C_SHADE] = FuMix(sOrange, 80, FALSE);
     LoadPalette(pal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
 
-    // keuzevakjes en meldingen: zelfde kleurnummers als het gewone menu, maar donker
-    LoadPalette(&gStandardMenuPalette, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
-    pal[0] = 0;
-    pal[1] = FuMix(sNavy, 256, FALSE);
-    pal[2] = RGB_WHITE;
-    pal[3] = RGB2(1, 1, 3);
-    LoadPalette(pal, BG_PLTT_ID(15), 4 * sizeof(u16));
-    pal[2] = FuMix(sOrange, 256, FALSE);
-    LoadPalette(pal, BG_PLTT_ID(14), PLTT_SIZE_4BPP);
-    LoadBgTiles(1, sFrame_Gfx, sizeof(sFrame_Gfx), 1);
+    FuLoadMenuFrame(1, 1, 14, 15, FuMix(sOrange, 256, FALSE));
 
     // onderste rij: iconen op de tegels van BG2, vier pixels naar links geschoven
     for (u32 i = 0; i < FU_BAG_COLS; i++)

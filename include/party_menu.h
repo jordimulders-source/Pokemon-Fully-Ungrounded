@@ -53,6 +53,8 @@ struct PartyMenu
 };
 
 #define DATA1_PARTY_MENU_FROM_FIELD -1
+#define PARTY_WIN_MSG 1 // meldingen onderin
+#define PARTY_FRAME_TILE 1 // randtegels op BG2
 
 extern struct PartyMenu gPartyMenu;
 extern bool8 gPartyMenuUseExitCallback;
@@ -150,7 +152,7 @@ bool32 SetUpFieldMove_Dive(void);
 bool32 SetUpFieldMove_RockClimb(void);
 
 #if TESTING
-s8 Test_UpdatePartySelectionSingleLayout(s8 slotId, s8 movementDir, bool8 chooseHalf, u8 lastSelectedSlot);
+s8 Test_UpdatePartySelection(s8 slotId, s8 movementDir, bool8 chooseHalf);
 #endif
 
 #endif // GUARD_PARTY_MENU_H

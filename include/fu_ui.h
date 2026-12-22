@@ -14,5 +14,6 @@ void FuRim(u32 win, u32 x, u32 y, u32 w, u32 h, u32 color);
 void FuStripes(u32 win, u32 c1, u32 c2, u32 left, u32 y0, u32 width, u32 h);
 void FuHeader(u32 win, u32 color, u32 line, u32 white, u32 dark, const u8 *title);
 void FuTypeChip(u32 win, enum Type type, u32 x, u32 y, u32 palNum, u32 color, u32 white, u32 dark);
+void FuLoadMenuFrame(u32 bg, u32 tile, u32 framePal, u32 textPal, u16 accent);
 
 #endif // GUARD_FU_UI_H

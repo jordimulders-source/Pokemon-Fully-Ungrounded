@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fu_ui.h"
+#include "bg.h"
 #include "menu.h"
 #include "palette.h"
 #include "text.h"
@@ -53,7 +54,9 @@ void FuPx(u32 win, u32 color, u32 x, u32 y, u32 w, u32 h)
 void FuPrint(u32 win, u32 font, s32 x, s32 y, u32 fg, u32 shadow, const u8 *str)
 {
     u8 color[3] = {0, fg, shadow};
+    union TextColor saved = SaveTextColors(); // anders verkleurt een melding die nog loopt
     AddTextPrinterParameterized4(win, font, x, y, 0, 0, color, TEXT_SKIP_DRAW, str);
+    RestoreTextColors(saved);
 }
 
 u32 FuPrintRight(u32 win, u32 font, s32 right, s32 y, u32 fg, u32 shadow, const u8 *str)
@@ -143,4 +146,37 @@ void FuTypeChip(u32 win, enum Type type, u32 x, u32 y, u32 palNum, u32 color, u3
             if (sTypeSymbols[type][j] & (1 << i))
                 FuPx(win, white, x + 4 + i, y + 3 + j, 1, 1);
     FuPrint(win, GetFontIdToFit(gTypesInfo[type].name, FONT_SMALL, 0, FU_CHIP_W - 19), x + 16, y, white, dark, gTypesInfo[type].name);
+}
+
+// randtegels van de keuzevakjes: 1 = vulling, 2 = lichte lijn, 3 = donkere lijn
+#define FRAME_SIDE(a, b, c, d, e, f, g, h) (a | (b << 4) | (c << 8) | (d << 12) | (e << 16) | (f << 20) | (g << 24) | ((u32)h << 28))
+static const u32 sFrame_Gfx[9][8] =
+{
+    {0, 0, 0, FRAME_SIDE(0,0,0,0,0,3,3,3), FRAME_SIDE(0,0,0,0,3,2,2,2), FRAME_SIDE(0,0,0,3,2,1,1,1), FRAME_SIDE(0,0,0,3,2,1,1,1), FRAME_SIDE(0,0,0,3,2,1,1,1)},
+    {0, 0, 0, 0x33333333, 0x22222222, 0x11111111, 0x11111111, 0x11111111},
+    {0, 0, 0, FRAME_SIDE(3,3,3,0,0,0,0,0), FRAME_SIDE(2,2,2,3,0,0,0,0), FRAME_SIDE(1,1,1,2,3,0,0,0), FRAME_SIDE(1,1,1,2,3,0,0,0), FRAME_SIDE(1,1,1,2,3,0,0,0)},
+    {[0 ... 7] = FRAME_SIDE(0,0,0,3,2,1,1,1)},
+    {[0 ... 7] = 0x11111111},
+    {[0 ... 7] = FRAME_SIDE(1,1,1,2,3,0,0,0)},
+    {FRAME_SIDE(0,0,0,3,2,1,1,1), FRAME_SIDE(0,0,0,3,2,1,1,1), FRAME_SIDE(0,0,0,3,2,1,1,1), FRAME_SIDE(0,0,0,0,3,2,2,2), FRAME_SIDE(0,0,0,0,0,3,3,3), 0, 0, 0},
+    {0x11111111, 0x11111111, 0x11111111, 0x22222222, 0x33333333, 0, 0, 0},
+    {FRAME_SIDE(1,1,1,2,3,0,0,0), FRAME_SIDE(1,1,1,2,3,0,0,0), FRAME_SIDE(1,1,1,2,3,0,0,0), FRAME_SIDE(2,2,2,3,0,0,0,0), FRAME_SIDE(3,3,3,0,0,0,0,0), 0, 0, 0},
+};
+
+// Donkere keuzevakjes en meldingen: negen randtegels vanaf tile, een randpalet en een tekstpalet
+// met dezelfde kleurnummers als het gewone menu (1 = achtergrond, 2 = tekst, 3 = schaduw).
+void FuLoadMenuFrame(u32 bg, u32 tile, u32 framePal, u32 textPal, u16 accent)
+{
+    static const u8 sNavy[3] = {32, 36, 56};
+    u16 pal[4] = {0, FuMix(sNavy, 256, FALSE), RGB_WHITE, RGB2(1, 1, 3)};
+    static const u16 sBlue[] = {RGB2(19, 25, 31), RGB2(1, 1, 3)};
+    static const u16 sRed[] = {RGB2(31, 14, 12), RGB2(1, 1, 3)};
+
+    LoadPalette(&gStandardMenuPalette, BG_PLTT_ID(textPal), PLTT_SIZE_4BPP);
+    LoadPalette(pal, BG_PLTT_ID(textPal), sizeof(pal));
+    LoadPalette(sRed, BG_PLTT_ID(textPal) + TEXT_COLOR_RED, sizeof(sRed));
+    LoadPalette(sBlue, BG_PLTT_ID(textPal) + TEXT_COLOR_BLUE, sizeof(sBlue));
+    pal[2] = accent;
+    LoadPalette(pal, BG_PLTT_ID(framePal), sizeof(pal));
+    LoadBgTiles(bg, sFrame_Gfx, sizeof(sFrame_Gfx), tile);
 }

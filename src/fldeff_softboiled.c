@@ -88,8 +88,8 @@ static void Task_FinishSoftboiled(u8 taskId)
     AnimatePartySlot(gPartyMenu.slotId, 0);
     gPartyMenu.slotId = gPartyMenu.slotId2;
     AnimatePartySlot(gPartyMenu.slotId2, 1);
-    ClearStdWindowAndFrameToTransparent(6, FALSE);
-    ClearWindowTilemap(6);
+    ClearStdWindowAndFrameToTransparent(PARTY_WIN_MSG, FALSE);
+    ClearWindowTilemap(PARTY_WIN_MSG);
     DisplayPartyMenuStdMessage(PARTY_MSG_CHOOSE_MON);
     gTasks[taskId].func = Task_HandleChooseMonInput;
 }

@@ -6216,34 +6216,35 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_ODDISH_REGIONAL] = // Oddish (regional)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 55,
+        .baseAttack    = 40,
+        .baseDefense   = 55,
+        .baseSpeed     = 30,
+        .baseSpAttack  = 75,
+        .baseSpDefense = 65,
         .types = MON_TYPES(TYPE_WATER, TYPE_GRASS),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .catchRate = 255,
+        .expYield = 64,
+        .evYield_SpAttack = 1,
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
-        .bodyColor = BODY_COLOR_BROWN,
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_GRASS),
+        .abilities = { ABILITY_SWIFT_SWIM, ABILITY_RUN_AWAY, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_GREEN,
         .speciesName = _("Oddish"),
         .cryId = CRY_ODDISH,
         .natDexNum = NATIONAL_DEX_ODDISH,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .categoryName = _("Seaweed"),
+        .height = 5,
+        .weight = 54,
         .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+            "It lives in cold, shallow kelp forests.\n"
+            "It grips the rocks with its feet so the\n"
+            "current cannot carry it away."),
+        .pokemonScale = 423,
+        .pokemonOffset = 19,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_OddishRegional,
@@ -6267,6 +6268,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_S)
         FOOTPRINT(OddishRegional)
+        .evolutions = EVOLUTION({EVO_LEVEL, 21, SPECIES_GLOOM_REGIONAL}),
         .levelUpLearnset = sOddishRegionalLevelUpLearnset,
         .teachableLearnset = sOddishRegionalTeachableLearnset,
         .eggMoveLearnset = sOddishRegionalEggMoveLearnset,
@@ -6274,34 +6276,35 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_GLOOM_REGIONAL] = // Gloom (regional)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 75,
+        .baseAttack    = 50,
+        .baseDefense   = 75,
+        .baseSpeed     = 35,
+        .baseSpAttack  = 85,
+        .baseSpDefense = 75,
         .types = MON_TYPES(TYPE_WATER, TYPE_FIRE),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .catchRate = 120,
+        .expYield = 138,
+        .evYield_SpAttack = 2,
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
-        .bodyColor = BODY_COLOR_BROWN,
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_GRASS),
+        .abilities = { ABILITY_STENCH, ABILITY_FLAME_BODY, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_RED,
         .speciesName = _("Gloom"),
         .cryId = CRY_GLOOM,
         .natDexNum = NATIONAL_DEX_GLOOM,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .categoryName = _("Lava Lump"),
+        .height = 8,
+        .weight = 280,
         .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+            "It sank to the deep sea to settle by a\n"
+            "hot vent. Minerals harden into a lump\n"
+            "on its head, and it drools lava."),
+        .pokemonScale = 329,
+        .pokemonOffset = 13,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_GloomRegional,
@@ -6325,6 +6328,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(GloomRegional)
+        .evolutions = EVOLUTION({EVO_ITEM, ITEM_FIRE_STONE, SPECIES_VILEPLUME_REGIONAL}),
         .levelUpLearnset = sGloomRegionalLevelUpLearnset,
         .teachableLearnset = sGloomRegionalTeachableLearnset,
         .eggMoveLearnset = sGloomRegionalEggMoveLearnset,
@@ -6332,34 +6336,35 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_VILEPLUME_REGIONAL] = // Vileplume (regional)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 100,
+        .baseAttack    = 50,
+        .baseDefense   = 105,
+        .baseSpeed     = 30,
+        .baseSpAttack  = 115,
+        .baseSpDefense = 105,
         .types = MON_TYPES(TYPE_WATER, TYPE_FIRE),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .catchRate = 45,
+        .expYield = 245,
+        .evYield_SpAttack = 3,
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_GRASS),
+        .abilities = { ABILITY_HYDROTHERMAL, ABILITY_FLAME_BODY, ABILITY_NONE },
         .bodyColor = BODY_COLOR_RED,
         .speciesName = _("Vileplume"),
         .cryId = CRY_VILEPLUME,
         .natDexNum = NATIONAL_DEX_VILEPLUME,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .categoryName = _("Sea Vent"),
+        .height = 12,
+        .weight = 320,
         .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+            "The lump on its head burst open into a\n"
+            "hot vent. Anemones grow in its warmth,\n"
+            "and deep-sea creatures gather around."),
         .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonOffset = 4,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_VileplumeRegional,

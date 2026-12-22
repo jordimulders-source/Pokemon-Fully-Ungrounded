@@ -6934,6 +6934,14 @@ static const u16 sHarpiaryEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
     MOVE_UNAVAILABLE,
 };
 static const u16 sOddishRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+    MOVE_SYNTHESIS,
+    MOVE_FLAIL,
+    MOVE_TICKLE,
+    MOVE_ACID_SPRAY,
+    MOVE_MIST,
+    MOVE_CHILLING_WATER,
+    MOVE_AFTER_YOU,
+    MOVE_NATURE_POWER,
     MOVE_UNAVAILABLE,
 };
 static const u16 sGloomRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)

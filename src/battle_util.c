@@ -7920,6 +7920,8 @@ static uq4_12_t GetWeatherDamageModifier(struct DamageContext *ctx)
     {
         if (ctx->moveType != TYPE_FIRE && ctx->moveType != TYPE_WATER)
             return UQ_4_12(1.0);
+        if (ctx->abilities[ctx->battlerAtk] == ABILITY_HYDROTHERMAL) // FU: Vileplume (regional)
+            return UQ_4_12(1.5);
         return (ctx->moveType == TYPE_FIRE) ? UQ_4_12(0.5) : UQ_4_12(1.5);
     }
 

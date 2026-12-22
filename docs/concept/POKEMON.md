@@ -1205,6 +1205,16 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Categorie: A Seaweed / Lava Lump / Sea Vent, B Kelp / Pillow Lava / Hot Spring.
   - Maten: zelfde lengte als het origineel; Gloom en Vileplume zwaarder: 5,4 / 28,0 / 32,0 kg.
   - Lore (voorstel, geen woorden van Jordi): Oddish leeft in koude, ondiepe kelpwouden en houdt zich met zijn voetjes aan de rotsen vast. Als hij groeit, zakt hij naar de diepzee en gaat bij een warme bron zitten; op Gloom's hoofd stollen de mineralen tot een brok, en hij kwijlt lava. Bij Vileplume is die brok opengebarsten tot een echte bron: de anemonen groeien op de warmte, en in de koude diepzee komt van alles op hem af.
+- **Gekozen (Jordi, 22 dec, letterlijk):** "Hydrothermal. Fire stone. Verder A, signature move too much idd". In de ROM en de battle sim: stats A (precies het origineel), Swift Swim / Run Away → Stench / Flame Body → Hydrothermal / Flame Body, lv 21 en Fire Stone, geen signature move, categorie Seaweed / Lava Lump / Sea Vent, 5,4 / 28,0 / 32,0 kg, alle technische velden.
+- **Hydrothermal** (`ABILITY_HYDROTHERMAL` = 349, "Rain powers up Fire moves."): in de regen Fire-moves ×1,5 in plaats van ×0,5; Water-moves gewoon ×1,5. De AI ziet regen als voordeel voor hem.
+- **Voorstellen ronde 2 (Claude, 22 dec; in de ROM als `// VOORLOPIG`, wacht op Jordi):**
+  - Pokédex Oddish: "It lives in cold, shallow kelp forests. It grips the rocks with its feet so the current cannot carry it away." Gloom: "It sank to the deep sea to settle by a hot vent. Minerals harden into a lump on its head, and it drools lava." Vileplume: "The lump on its head burst open into a hot vent. Anemones grow in its warmth, and deep-sea creatures gather around."
+  - Learnset Oddish: 1 Absorb, Growth · 4 Water Gun · 8 Wrap · 12 Mega Drain · 14 Whirlpool · 16 Bubble Beam · 18 Ingrain · 20 Giga Drain · 24 Life Dew · 28 Rain Dance · 32 Brine · 36 Strength Sap · 40 Muddy Water.
+  - Learnset Gloom: alles van Oddish, plus 0/1 Flame Burst · 26 Sludge · 30 Ancient Power · 34 Lava Plume · 38 Stealth Rock · 44 Scald · 48 Earth Power.
+  - Learnset Vileplume: alles van Gloom (Flame Burst op 1), plus 0/1 Heat Wave · 1 Aqua Ring, Stockpile · 52 Sludge Wave · 56 Hydro Pump · 64 Eruption.
+  - TM's hele lijn: Toxic, Hidden Power, Protect, Rain Dance, Giga Drain, Return, Double Team, Facade, Secret Power, Rest, Substitute, Energy Ball, Scald, Flash, Surf, Dive. Alleen Oddish: Sunny Day, Solar Beam, Icy Wind. Vanaf Gloom: Sludge Bomb, Flamethrower, Fire Blast, Heat Wave, Will-O-Wisp, Stealth Rock, Rock Tomb, Earth Power, Power Gem. Vileplume: Hyper Beam, Weather Ball.
+  - Egg moves: Synthesis, Flail, Tickle, Acid Spray, Mist, Chilling Water, After You, Nature Power.
+- **Open:** ronde 2 (Jordi).
 
 ### Poliwag-lijn (Poliwag → Poliwhirl → Poliwrath, regional; hele lijn Ice/Poison)
 - **Al besloten (9–25 nov; volledig in `IDEEEN.md` → Ice/Poison-lijn en de SPEC's):** harlekijnpad (*Atelopus*), ijs met cinnaber (rood kwikerts), eindvorm Poliwrath, Politoed blijft gewoon, duidelijk anders dan Glimmora. Poliwhirl "wat slanker, scherper"; Poliwrath "iets meer een pad, dezelfde boze ogen als poliwrath", "iets meer gevechtspose".

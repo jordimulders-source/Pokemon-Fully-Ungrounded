@@ -1363,7 +1363,8 @@ static bool32 MonBenefitsFromWeather(struct Pokemon *mon, u32 weather)
     }
     else if (weather & B_WEATHER_RAIN)
     {
-        if (ability == ABILITY_SWIFT_SWIM || ability == ABILITY_RAIN_DISH || ability == ABILITY_HYDRATION || ability == ABILITY_DRY_SKIN)
+        if (ability == ABILITY_SWIFT_SWIM || ability == ABILITY_RAIN_DISH || ability == ABILITY_HYDRATION || ability == ABILITY_DRY_SKIN
+         || ability == ABILITY_HYDROTHERMAL) // FU
             return TRUE;
     }
     else if (weather & B_WEATHER_SANDSTORM)

@@ -173,6 +173,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 7,
     },
 
+    [ABILITY_HYDROTHERMAL] = // FU: Vileplume (regional)
+    {
+        .name = _("Hydrothermal"),
+        .description = COMPOUND_STRING("Rain powers up Fire moves."),
+        .aiRating = 7,
+    },
+
     [ABILITY_BRINE_BATTERY] = // FU: Silicobra-lijn
     {
         .name = _("Brine Battery"),

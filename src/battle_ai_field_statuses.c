@@ -174,6 +174,7 @@ static bool32 DoesAbilityBenefitFromWeather(enum Ability ability, u32 weather)
         return (weather & B_WEATHER_ICY_ANY);
     case ABILITY_DRY_SKIN:
     case ABILITY_HYDRATION:
+    case ABILITY_HYDROTHERMAL: // FU
     case ABILITY_RAIN_DISH:
     case ABILITY_SWIFT_SWIM:
         return (weather & B_WEATHER_RAIN);

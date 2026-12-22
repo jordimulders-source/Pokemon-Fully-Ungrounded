@@ -4084,6 +4084,7 @@ static bool32 DoesAbilityBenefitFromSunOrRain(enum BattlerId battler, enum Abili
     {
     case ABILITY_DRY_SKIN:
     case ABILITY_HYDRATION:
+    case ABILITY_HYDROTHERMAL: // FU
     case ABILITY_RAIN_DISH:
     case ABILITY_SWIFT_SWIM:
         return (weather & B_WEATHER_RAIN);

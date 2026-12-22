@@ -8449,3 +8449,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1853] - Toernooi met alle Pokémon in de game
 - 621 soorten en vormen, 1.925.100 gevechten. Top 5: Mamallpa (92,7%), Arceus, Dragapult, Singulord, Pumakay. Volledige ranglijst met sets: `docs/battle_sim/TOERNOOI_ALLES.md`; pagina: https://claude.ai/artifact/JgFPTKC1399b9nsYebQZHj
 - Nieuwe eindvormen winnen gemiddeld iets meer dan bestaande met dezelfde base stats (BST 480-519: 66% tegen 60%; 520-559: 69% tegen 64%). Geen balanswijzigingen gedaan.
+
+### [v.0.0.1854] - Realm Trio-thema: versie P ronde 12 (22 dec)
+- Song 650: percussie (drie lijnen van 8 tellen) en climax (eerste toon 3 tellen, slottoon aan een stuk) op de door Jordi goedgekeurde kale versies; een maat korter. Nieuw: `midi_lagen.py` (nummer laag voor laag). Previews `fu_trio_p12_*`. Wacht op Jordi.

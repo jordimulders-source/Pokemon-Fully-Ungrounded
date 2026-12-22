@@ -1097,7 +1097,21 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Signature moves (alle drie 5 PP, 100% raak): Kunturay **Sunfall** (Fire, fysiek, 100, rekent ook als Flying, zoals Flying Press met twee types), Pumakay **Reclaim** (Grass, special, 90, plant Leech Seed op het doel; de natuur neemt terug wat van haar is), Yakuray **Undertow** (Ghost, special, 90, houdt het doel 4–5 beurten vast met schade per beurt, zoals Whirlpool).
   - Categorie: Upper World / Living World / Underworld.
   - Maten: Kunturay 3,6 m / 180 kg, Pumakay 2,2 m / 190 kg, Yakuray 9,5 m / 400 kg.
-- **Open:** ronde 1 en lore; daarna Pokédex, learnsets, TM's en animaties. Vindplaats en gevecht horen bij het verhaal en de kaarten, later.
+- **Jordi (22 dec, letterlijk), op ronde 1:** "Allemaal goede ideeën, bedenk ook lore. Pumakay is alleen wel nog aan de zwakke kanten denk ik door zn typing, hoe zouden we die nuttiger kunnen maken, de ability is eigenlijk growon die van Farigiraf". Gelezen als: de adviezen (stats A, Upper Realm, Lower Realm, Sunfall, Reclaim, Undertow, categorie, maten) akkoord; alleen Pumakay's ability (was: geen prioriteit, = Armor Tail) opnieuw.
+- **Voorstellen Pumakay's ability (Claude, 22 dec; open):**
+  - A **Living Realm**, nieuwe werking: tegenstanders kunnen hem en zijn partner nooit supereffectief raken (×2 en ×4 worden ×1); zijn resistenties blijven. Lijkt op Type Error (daar vervallen ook de resistenties en is zijn eigen aanval neutraal) en Totality (tijdelijk). Advies: A.
+  - B zet Grassy Terrain bij binnenkomst, en zolang dat ligt Defense en Sp. Def ×1,3; de zwaktes blijven.
+  - C één keer per gevecht: bij een KO komt hij terug met 1/3 HP.
+- **Lore, voorstel (Claude, 22 dec; open):**
+  - Samen: elk bewaakt zijn eigen wereld en ze komen elkaar nooit tegen. Worden ze op dezelfde plek gezien, dan is er iets grondig mis.
+  - Kunturay: leeft boven de wolken en landt bijna nooit; zweeft dagen zonder één vleugelslag. Vliegt hij over, dan zakken alle andere vogels: niemand vliegt boven hem. Verduistert rook de zon, dan stort hij zich brandend omlaag.
+  - Pumakay: loopt al rond zolang er land is; waar hij stapt groeit iets. Voelt de gedachten van alles wat op de grond leeft, dus ook elke boom die valt. Neemt precies terug wat er genomen is: een verlaten mijn is in één nacht bos.
+  - Yakuray: leeft in de diepste meren en ondergrondse rivieren. Eén kop waakt over de levenden, de andere over de doden; ze slapen nooit tegelijk. Zijn staart is al in de onderwereld. Niet kwaadaardig, maar wat hij mee omlaag neemt komt niet terug. Wordt een meer drooggelegd of vergiftigd, dan komt hij boven.
+- **Pokédex, voorstel (Claude, 22 dec; open):**
+  - Kunturay: "It glides above the clouds for days without a single wingbeat. When smoke hides the sun, it dives down in flames."
+  - Pumakay: "It feels the thoughts of all that lives on the land. Whatever is taken from nature, it takes back overnight."
+  - Yakuray: "One head watches over the living, the other over the dead. What it drags into the deep never returns."
+- **Open:** Pumakay's ability, lore en Pokédex; daarna bouwen (abilities, moves en animaties), learnsets en TM's. Vindplaats en gevecht horen bij het verhaal en de kaarten, later.
 
 ### Abra-lijn (Abra → Kadabra → Alakazam, regional; Dark → Dark/Psychic → Dark/Psychic)
 - **Al besloten (10–15 nov; volledig verder in dit document en in de SPEC's):** "wat natuurlijk oplichters zijn"; "Deze lijn is er erg goed in, maar moet ook duidelijk geniepig zijn, veel meer dan de originele"; Abra "puur dark type, is nog geen magiër, maar wil dit wel worden", "een soort van opossum die weinig hoop heeft, tot die evolved"; Kadabra "nog meer een apprentice"; Alakazam "echt een charlatan", één hand toont hij, de andere met de kaart achter zijn rug.

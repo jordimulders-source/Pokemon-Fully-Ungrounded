@@ -679,6 +679,11 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_POISONHEALHPUP]                       = COMPOUND_STRING("The poisoning healed {B_ATK_NAME_WITH_PREFIX2} a little bit!"), // Not in Gen 5+
     [STRINGID_BADDREAMSDMG]                         = COMPOUND_STRING("{B_DEF_NAME_WITH_PREFIX} is tormented!"),
     [STRINGID_TYPEERRORENTERS]                      = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX}'s type can't be read!"), // FU
+    [STRINGID_UPPERREALMENTERS]                     = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} rules the skies! Its foes can't rise above it!"), // FU
+    [STRINGID_UPPERREALMPREVENTS]                   = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX}'s stats can't rise under the Upper Realm!"), // FU
+    [STRINGID_LIVINGREALMENTERS]                    = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} guards the land! Nothing on its side has a weakness!"), // FU
+    [STRINGID_LOWERREALMENTERS]                     = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} opens the underworld! Its foes can't heal!"), // FU
+    [STRINGID_PKMNUNDERTOW]                         = COMPOUND_STRING("{B_EFF_NAME_WITH_PREFIX} was dragged down by the undertow!"), // FU
     [STRINGID_GLITCHCITYSTARTS]                     = COMPOUND_STRING("Type matchups were turned upside down!"), // FU
     [STRINGID_GLITCHCITYSTUCK]                      = COMPOUND_STRING("The battlefield is stuck in Glitch City!"), // FU
     [STRINGID_GLITCHCITYENDS]                       = COMPOUND_STRING("Type matchups returned to normal!"), // FU
@@ -1117,6 +1122,9 @@ const u16 gSwitchInAbilityStringIds[] =
     [B_MSG_SWITCHIN_NEUTRALIZING_GAS] = STRINGID_NEUTRALIZINGGASENTERS,
     [B_MSG_SWITCHIN_PERPETUAL_MOTION] = STRINGID_PERPETUALMOTIONENTERS, // FU
     [B_MSG_SWITCHIN_TYPE_ERROR] = STRINGID_TYPEERRORENTERS, // FU
+    [B_MSG_SWITCHIN_UPPER_REALM] = STRINGID_UPPERREALMENTERS, // FU
+    [B_MSG_SWITCHIN_LIVING_REALM] = STRINGID_LIVINGREALMENTERS, // FU
+    [B_MSG_SWITCHIN_LOWER_REALM] = STRINGID_LOWERREALMENTERS, // FU
 };
 
 const u16 gNoEscapeStringIds[] =
@@ -1285,6 +1293,7 @@ const u16 gWrappedStringIds[NUM_TRAPPING_MOVES] =
     [B_MSG_WRAPPED_STEEL_TRAP]  = STRINGID_PKMNINSTEELTRAP,        // MOVE_STEEL_TRAP (Project Grounded)
     [B_MSG_WRAPPED_HYPHAL_SNARE] = STRINGID_PKMNHYPHALSNARE,       // MOVE_HYPHAL_SNARE (Project Grounded)
     [B_MSG_WRAPPED_BEAR_HUG]    = STRINGID_PKMNBEARHUGGED,         // MOVE_BEAR_HUG (Project Grounded)
+    [B_MSG_WRAPPED_UNDERTOW]    = STRINGID_PKMNUNDERTOW,           // MOVE_UNDERTOW (FU)
 };
 
 const u16 gMistUsedStringIds[] =

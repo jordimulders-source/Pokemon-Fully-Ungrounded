@@ -2427,6 +2427,7 @@ void AnimTask_GetTrappedMoveAnimId(u8 taskId)
         gBattleAnimArgs[0] = TRAP_ANIM_FIRE_SPIN;
         break;
     case MOVE_WHIRLPOOL:
+    case MOVE_UNDERTOW: // FU: Yakuray
         gBattleAnimArgs[0] = TRAP_ANIM_WHIRLPOOL;
         break;
     case MOVE_CLAMP:

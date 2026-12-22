@@ -7792,36 +7792,37 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_KUNTURAY] = // "Kunturay"
     {
-        .baseHP        = 90, // VOORLOPIG
-        .baseAttack    = 90, // VOORLOPIG
-        .baseDefense   = 90, // VOORLOPIG
-        .baseSpeed     = 90, // VOORLOPIG
-        .baseSpAttack  = 90, // VOORLOPIG
-        .baseSpDefense = 90, // VOORLOPIG
+        .baseHP        = 100,
+        .baseAttack    = 130,
+        .baseDefense   = 85,
+        .baseSpeed     = 120,
+        .baseSpAttack  = 80,
+        .baseSpDefense = 85,
         .types = MON_TYPES(TYPE_FIRE, TYPE_FLYING),
-        .catchRate = 3, // VOORLOPIG
-        .expYield = 270, // VOORLOPIG
-        .evYield_HP = 3, // VOORLOPIG
-        .genderRatio = MON_GENDERLESS, // VOORLOPIG
+        .catchRate = 3,
+        .expYield = 290,
+        .evYield_Attack = 3,
+        .genderRatio = MON_GENDERLESS,
         .eggCycles = 120,
         .friendship = 0,
-        .growthRate = GROWTH_SLOW, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_UPPER_REALM, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_YELLOW,
         .speciesName = _("Kunturay"),
         .cryId = CRY_KUNTURAY,
         .natDexNum = NATIONAL_DEX_KUNTURAY,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .categoryName = _("Upper World"),
+        .height = 36,
+        .weight = 1800,
+        .description = COMPOUND_STRING(
+            "It glides above the clouds for days\n"
+            "without a single wingbeat. When smoke\n"
+            "hides the sun, it dives down in flames."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .trainerScale = 610,
+        .trainerOffset = 17,
         .frontPic = gMonFrontPic_Kunturay,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 0,
@@ -7853,36 +7854,37 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_PUMAKAY] = // "Pumakay"
     {
-        .baseHP        = 90, // VOORLOPIG
-        .baseAttack    = 90, // VOORLOPIG
-        .baseDefense   = 90, // VOORLOPIG
-        .baseSpeed     = 90, // VOORLOPIG
-        .baseSpAttack  = 90, // VOORLOPIG
-        .baseSpDefense = 90, // VOORLOPIG
+        .baseHP        = 100,
+        .baseAttack    = 85,
+        .baseDefense   = 95,
+        .baseSpeed     = 95,
+        .baseSpAttack  = 120,
+        .baseSpDefense = 105,
         .types = MON_TYPES(TYPE_GRASS, TYPE_PSYCHIC),
-        .catchRate = 3, // VOORLOPIG
-        .expYield = 270, // VOORLOPIG
-        .evYield_HP = 3, // VOORLOPIG
-        .genderRatio = MON_GENDERLESS, // VOORLOPIG
+        .catchRate = 3,
+        .expYield = 290,
+        .evYield_SpAttack = 3,
+        .genderRatio = MON_GENDERLESS,
         .eggCycles = 120,
         .friendship = 0,
-        .growthRate = GROWTH_SLOW, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_LIVING_REALM, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GREEN,
         .speciesName = _("Pumakay"),
         .cryId = CRY_PUMAKAY,
         .natDexNum = NATIONAL_DEX_PUMAKAY,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .categoryName = _("Living World"),
+        .height = 22,
+        .weight = 1900,
+        .description = COMPOUND_STRING(
+            "It feels the thoughts of all that lives\n"
+            "on the land. Whatever is taken from\n"
+            "nature, it takes back overnight."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .trainerScale = 348,
+        .trainerOffset = 6,
         .frontPic = gMonFrontPic_Pumakay,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 1,
@@ -7914,36 +7916,37 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_YAKURAY] = // "Yakuray"
     {
-        .baseHP        = 90, // VOORLOPIG
-        .baseAttack    = 90, // VOORLOPIG
-        .baseDefense   = 90, // VOORLOPIG
-        .baseSpeed     = 90, // VOORLOPIG
-        .baseSpAttack  = 90, // VOORLOPIG
-        .baseSpDefense = 90, // VOORLOPIG
+        .baseHP        = 125,
+        .baseAttack    = 80,
+        .baseDefense   = 115,
+        .baseSpeed     = 60,
+        .baseSpAttack  = 100,
+        .baseSpDefense = 120,
         .types = MON_TYPES(TYPE_WATER, TYPE_GHOST),
-        .catchRate = 3, // VOORLOPIG
-        .expYield = 270, // VOORLOPIG
-        .evYield_HP = 3, // VOORLOPIG
-        .genderRatio = MON_GENDERLESS, // VOORLOPIG
+        .catchRate = 3,
+        .expYield = 290,
+        .evYield_HP = 3,
+        .genderRatio = MON_GENDERLESS,
         .eggCycles = 120,
         .friendship = 0,
-        .growthRate = GROWTH_SLOW, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_LOWER_REALM, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BLUE,
         .speciesName = _("Yakuray"),
         .cryId = CRY_YAKURAY,
         .natDexNum = NATIONAL_DEX_YAKURAY,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .categoryName = _("Underworld"),
+        .height = 95,
+        .weight = 4000,
+        .description = COMPOUND_STRING(
+            "One head watches over the living, the\n"
+            "other over the dead. What it drags into\n"
+            "the deep never returns."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .trainerScale = 516,
+        .trainerOffset = 13,
         .frontPic = gMonFrontPic_Yakuray,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 0,

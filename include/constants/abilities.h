@@ -370,6 +370,9 @@ enum __attribute__((packed)) Ability
     ABILITY_BRINE_BATTERY = 346, // FU: Silicobra-lijn, Ice- en Water-moves doen niets, genezen 1/4 HP en laden hem op (Charge)
     ABILITY_MAELSTROM = 347, // FU: Regiaqua, wie hem aanraakt komt vast te zitten in een draaikolk (zoals Whirlpool)
     ABILITY_CELESTIAL_BODY = 348, // FU: Regicosmo, contactmoves doen halve schade
+    ABILITY_UPPER_REALM = 349, // FU: Kunturay, tegenstanders kunnen hun stats niet verhogen
+    ABILITY_LIVING_REALM = 350, // FU: Pumakay, tegenstanders raken zijn kant nooit supereffectief
+    ABILITY_LOWER_REALM = 351, // FU: Yakuray, tegenstanders kunnen niet genezen
     ABILITIES_COUNT_GEN9,
     ABILITIES_COUNT = ABILITIES_COUNT_GEN9,
 };

@@ -1605,6 +1605,8 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
     // heal block check
     if (IsHealBlockPreventingMove(battlerAtk, move))
         return 0; // Can't even select heal blocked move
+    if (IsLowerRealmPreventingMove(battlerAtk, move)) // FU: Yakuray
+        return 0;
 
     if (IsExplosionMove(move))
     {
@@ -2941,7 +2943,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
     case EFFECT_HIT_ENEMY_HEAL_ALLY:    // pollen puff
         if (IsTargetingPartner(battlerAtk, battlerDef))
         {
-            if (gBattleMons[battlerDef].volatiles.healBlockTimer)
+            if (IsBattlerHealBlocked(battlerDef))
                 return 0; // cannot even select
             if (AI_BattlerAtMaxHp(battlerDef))
                 ADJUST_SCORE(-10);
@@ -6580,7 +6582,7 @@ static s32 AI_HPAware(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum
          || ((moveType == TYPE_ICE || moveType == TYPE_WATER) && gAiLogicData->abilities[GetPartnerBattler(battlerAtk)] == ABILITY_BRINE_BATTERY)
          || (moveType == TYPE_WATER && (gAiLogicData->abilities[GetPartnerBattler(battlerAtk)] == ABILITY_DRY_SKIN || gAiLogicData->abilities[GetPartnerBattler(battlerAtk)] == ABILITY_WATER_ABSORB)))
         {
-            if (gBattleMons[battlerDef].volatiles.healBlockTimer)
+            if (IsBattlerHealBlocked(battlerDef))
                 return 0;
 
             if (CanTargetFaintAi(GetBattlerLeftFoe(battlerAtk), GetPartnerBattler(battlerAtk))

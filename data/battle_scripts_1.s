@@ -1531,6 +1531,20 @@ BattleScript_MistyTerrainPrevents::
 	setmoveresultflags MOVE_RESULT_FAILED
 	goto BattleScript_MoveEnd
 
+@ FU: Upper Realm (Kunturay)
+BattleScript_UpperRealmPrevents::
+	pause B_WAIT_TIME_SHORT
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_UPPERREALMPREVENTS
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+@ FU: Lower Realm (Yakuray)
+BattleScript_LowerRealmPrevents::
+	pause B_WAIT_TIME_SHORT
+	call BattleScript_AbilityPopUp
+	goto BattleScript_MoveUsedHealBlockPrevents
+
 BattleScript_FlowerVeilProtectsRet::
 	pause B_WAIT_TIME_SHORT
 	call BattleScript_AbilityPopUp

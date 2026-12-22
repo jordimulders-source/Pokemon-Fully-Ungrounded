@@ -160,7 +160,7 @@ static bool32 HandleEndTurnWeatherDamage(enum BattlerId battler)
         break;
     case BATTLE_WEATHER_POLLEN_HAZE: // Project Grounded: Grass herstelt 1/16
         if ((IS_BATTLER_OF_TYPE(battler, TYPE_GRASS) || ability == ABILITY_FAKE_FOLIAGE) // Project Grounded: Sudowoodo doet alsof
-         && !IsBattlerAtMaxHp(battler) && !gBattleMons[battler].volatiles.healBlockTimer)
+         && !IsBattlerAtMaxHp(battler) && !IsBattlerHealBlocked(battler))
         {
             gBattlerAttacker = battler;
             SetHealAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
@@ -171,7 +171,7 @@ static bool32 HandleEndTurnWeatherDamage(enum BattlerId battler)
     case BATTLE_WEATHER_ACID_RAIN: // Project Grounded: Poison herstelt 1/16, de rest (behalve Steel) verliest 1/16
         if (IS_BATTLER_OF_TYPE(battler, TYPE_POISON))
         {
-            if (!IsBattlerAtMaxHp(battler) && !gBattleMons[battler].volatiles.healBlockTimer)
+            if (!IsBattlerAtMaxHp(battler) && !IsBattlerHealBlocked(battler))
             {
                 gBattlerAttacker = battler;
                 SetHealAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
@@ -345,7 +345,7 @@ static bool32 HandleEndTurnWish(enum BattlerId battler)
 
         SetHealAmount(battler, wishHeal);
 
-        if (gBattleMons[battler].volatiles.healBlockTimer)
+        if (IsBattlerHealBlocked(battler))
             BattleScriptCall(BattleScript_WishButHealBlocked);
         else if (gBattleMons[battler].hp == gBattleMons[battler].maxHP)
             BattleScriptCall(BattleScript_WishButFullHp);
@@ -443,7 +443,7 @@ static bool32 HandleEndTurnFirstEventBlock(enum BattlerId battler)
     case FIRST_EVENT_BLOCK_GRASSY_TERRAIN_HEAL:
         if (gFieldTimers.terrain == B_TERRAIN_GRASSY
          && !IsBattlerAtMaxHp(battler)
-         && !gBattleMons[battler].volatiles.healBlockTimer
+         && !IsBattlerHealBlocked(battler)
          && !IsSemiInvulnerable(battler, CHECK_ALL)
          && IsBattlerGrounded(battler, GetBattlerAbility(battler), GetBattlerHoldEffect(battler)))
         {
@@ -490,7 +490,7 @@ static bool32 HandleEndTurnAquaRing(enum BattlerId battler)
     gBattleStruct->eventState.endTurnBattler++;
 
     if (gBattleMons[battler].volatiles.aquaRing
-     && !gBattleMons[battler].volatiles.healBlockTimer
+     && !IsBattlerHealBlocked(battler)
      && !IsBattlerAtMaxHp(battler)
      && IsBattlerPresent(battler))
     {
@@ -509,7 +509,7 @@ static bool32 HandleEndTurnIngrain(enum BattlerId battler)
     gBattleStruct->eventState.endTurnBattler++;
 
     if (gBattleMons[battler].volatiles.root
-     && !gBattleMons[battler].volatiles.healBlockTimer
+     && !IsBattlerHealBlocked(battler)
      && !IsBattlerAtMaxHp(battler)
      && IsBattlerPresent(battler))
     {
@@ -555,7 +555,7 @@ static bool32 HandleEndTurnLeechSeed(enum BattlerId battler)
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_LEECH_SEED_OOZE;
             BattleScriptCall(BattleScript_LeechSeedTurnDrainLiquidOoze);
         }
-        else if (gBattleMons[receiverBattler].volatiles.healBlockTimer)
+        else if (IsBattlerHealBlocked(receiverBattler))
         {
             BattleScriptCall(BattleScript_LeechSeedTurnDrainHealBlock);
         }
@@ -638,7 +638,7 @@ static bool32 HandleEndTurnPoison(enum BattlerId battler)
             if (isToxicPoison && (gBattleMons[battler].status1 & STATUS1_TOXIC_COUNTER) != STATUS1_TOXIC_TURN(15)) // not 16 turns
                 gBattleMons[battler].status1 += STATUS1_TOXIC_TURN(1);
 
-            if (!IsBattlerAtMaxHp(battler) && !gBattleMons[battler].volatiles.healBlockTimer)
+            if (!IsBattlerAtMaxHp(battler) && !IsBattlerHealBlocked(battler))
             {
                 SetHealAmount(battler, GetNonDynamaxMaxHP(battler) / 8);
                 BattleScriptCall(BattleScript_PoisonHealActivates);

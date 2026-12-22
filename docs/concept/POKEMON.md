@@ -1090,7 +1090,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Al besloten (27 nov–18 dec; zie Legendaries in dit document en `sprites/hanan_pacha`, `kay_pacha`, `uku_pacha`):** de drie Inca-werelden: Kunturay = Hanan Pacha (bovenwereld, condor), Pumakay = Kay Pacha (deze wereld, poema), Yakuray = Uku Pacha (onderwereld, tweekoppige slang). Jordi: "Ze moeten echt ook als legendaries ogen, zoals de box legendaries uit andere games"; niet in de parties van gyms of E4; geen Cosmic, "want ze zijn juist aards"; ze worden woedend door de vernietiging van de natuur (`VERHAAL.md`).
 - **Start (Jordi, 22 dec, letterlijk):** "Kunturay, Pumakay en Yakuray gaan we bouwen".
 - **Verdedigend (uit `types_info.h`):** Kunturay Rock ×4, Water en Electric ×2, immuun voor Ground. Pumakay Bug ×4; Fire, Ice, Flying, Poison, Ghost en Dark ×2. Yakuray Grass, Electric, Ghost en Dark ×2, immuun voor Normal en Fighting.
-- **Technische velden (Claude, 22 dec; nog niet in de ROM):** catch rate 3, EXP 290, Slow, genderloos, geen eieren (dus geen egg moves), 120 cycli, friendship 0; EV's 3 op de hoogste stat (Kunturay Attack, Pumakay Sp. Atk, Yakuray HP).
+- **Technische velden (Claude, 22 dec; in de ROM):** catch rate 3, EXP 290, Slow, genderloos, geen eieren (dus geen egg moves), 120 cycli, friendship 0; EV's 3 op de hoogste stat (Kunturay Attack, Pumakay Sp. Atk, Yakuray HP).
 - **Voorstellen ronde 1 (Claude, 22 dec; keuze open; stats HP/Atk/Def/SpA/SpD/Spe):**
   - Stats: A totaal 600, gelijk aan de pseudo's Cosmodome en Singulord: Kunturay 100/130/85/80/85/120 (snelle fysieke aanvaller), Pumakay 100/85/95/120/105/95 (special allrounder), Yakuray 125/80/115/100/120/60 (trage muur). B totaal 580 (gewoon trio-niveau, onder onze pseudo's). Advies: A, met Mamallpa er later boven.
   - Abilities: A drie nieuwe "wetten", elk verbiedt de tegenstanders één ding zolang hij op het veld staat: Kunturay **Upper Realm** (ze kunnen hun stats niet verhogen), Pumakay **Living Realm** (ze kunnen geen moves met prioriteit gebruiken), Yakuray **Lower Realm** (ze kunnen niet genezen). B bestaande abilities: Intimidate / Grassy Surge / Regenerator. Advies: A.
@@ -1098,20 +1098,34 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Categorie: Upper World / Living World / Underworld.
   - Maten: Kunturay 3,6 m / 180 kg, Pumakay 2,2 m / 190 kg, Yakuray 9,5 m / 400 kg.
 - **Jordi (22 dec, letterlijk), op ronde 1:** "Allemaal goede ideeën, bedenk ook lore. Pumakay is alleen wel nog aan de zwakke kanten denk ik door zn typing, hoe zouden we die nuttiger kunnen maken, de ability is eigenlijk growon die van Farigiraf". Gelezen als: de adviezen (stats A, Upper Realm, Lower Realm, Sunfall, Reclaim, Undertow, categorie, maten) akkoord; alleen Pumakay's ability (was: geen prioriteit, = Armor Tail) opnieuw.
-- **Voorstellen Pumakay's ability (Claude, 22 dec; open):**
+- **Voorstellen Pumakay's ability (Claude, 22 dec; A gekozen):**
   - A **Living Realm**, nieuwe werking: tegenstanders kunnen hem en zijn partner nooit supereffectief raken (×2 en ×4 worden ×1); zijn resistenties blijven. Lijkt op Type Error (daar vervallen ook de resistenties en is zijn eigen aanval neutraal) en Totality (tijdelijk). Advies: A.
   - B zet Grassy Terrain bij binnenkomst, en zolang dat ligt Defense en Sp. Def ×1,3; de zwaktes blijven.
   - C één keer per gevecht: bij een KO komt hij terug met 1/3 HP.
-- **Lore, voorstel (Claude, 22 dec; open):**
+- **Lore (Claude, 22 dec; akkoord):**
   - Samen: elk bewaakt zijn eigen wereld en ze komen elkaar nooit tegen. Worden ze op dezelfde plek gezien, dan is er iets grondig mis.
   - Kunturay: leeft boven de wolken en landt bijna nooit; zweeft dagen zonder één vleugelslag. Vliegt hij over, dan zakken alle andere vogels: niemand vliegt boven hem. Verduistert rook de zon, dan stort hij zich brandend omlaag.
   - Pumakay: loopt al rond zolang er land is; waar hij stapt groeit iets. Voelt de gedachten van alles wat op de grond leeft, dus ook elke boom die valt. Neemt precies terug wat er genomen is: een verlaten mijn is in één nacht bos.
   - Yakuray: leeft in de diepste meren en ondergrondse rivieren. Eén kop waakt over de levenden, de andere over de doden; ze slapen nooit tegelijk. Zijn staart is al in de onderwereld. Niet kwaadaardig, maar wat hij mee omlaag neemt komt niet terug. Wordt een meer drooggelegd of vergiftigd, dan komt hij boven.
-- **Pokédex, voorstel (Claude, 22 dec; open):**
+- **Pokédex (Claude, 22 dec; akkoord):**
   - Kunturay: "It glides above the clouds for days without a single wingbeat. When smoke hides the sun, it dives down in flames."
   - Pumakay: "It feels the thoughts of all that lives on the land. Whatever is taken from nature, it takes back overnight."
   - Yakuray: "One head watches over the living, the other over the dead. What it drags into the deep never returns."
-- **Open:** Pumakay's ability, lore en Pokédex; daarna bouwen (abilities, moves en animaties), learnsets en TM's. Vindplaats en gevecht horen bij het verhaal en de kaarten, later.
+- **Jordi (22 dec, letterlijk), op de voorstellen:** "Nooit supereffectief voor Pumakay, lore klopt, bouw maar". Dus Living Realm A, de lore en de Pokédex-teksten hierboven.
+- **In de ROM en de battle sim (22 dec):** stats, abilities, signature moves, categorie, maten, Pokédex en technische velden. Hoe de abilities precies werken:
+  - **Upper Realm:** tegenstanders krijgen geen enkele stat omhoog (moves, abilities, items, Psych Up, Heart Swap, Topsy-Turvy, gestolen boosts); verlagen blijft werken, en Belly Drum kost dan geen HP. Al behaalde verhogingen blijven staan.
+  - **Living Realm:** ×2 en ×4 op hem en zijn partner worden ×1, resistenties en immuniteiten blijven. Mold Breaker gaat erdoorheen. Hazards (Stealth Rock) vallen er niet onder.
+  - **Lower Realm:** tegenstanders herstellen geen HP zolang ze op het veld staan (moves, abilities, items, ook uit de tas). Helende statusmoves mislukken; Giga Drain e.d. doen gewoon schade zonder herstel. Regenerator bij het wisselen werkt nog wel, want dan is hij van het veld.
+  - Alle drie melden zich bij binnenkomst.
+- **Animaties ronde 1 (Claude, 22 dec; wachten op Jordi):** `docs/concept/moves/sunfall/r1/`, `reclaim/r1/`, `undertow/r1/`. Sunfall: rook verduistert de lucht en de zon stort brandend neer. Reclaim: het veld wordt bos, wortels grijpen het doelwit, het leven stroomt terug en er kiemen zaadjes. Undertow: een draaikolk uit de onderwereld, zielen cirkelen omlaag en handen trekken aan het doelwit.
+- **Learnsets en TM's, voorstel (Claude, 22 dec; open, staan voorlopig zo in de ROM):**
+  - Kunturay: 1 Gust, 1 Ember, 1 Whirlwind, 1 Scary Face, 1 Ancient Power, 9 Tailwind, 18 Flame Charge, 27 Acrobatics, 36 Will-O-Wisp, 45 Roost, 54 Sunfall, 63 Sky Spear, 72 Sunny Day, 81 Flare Blitz, 90 Sky Attack.
+    TM's: Toxic, Hidden Power, Hyper Beam, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Sunny Day, Flamethrower, Fire Blast, Heat Wave, Flare Blitz, Will-O-Wisp, Disco Inferno, Solar Beam, Brave Bird, Updraft, Roost, Tailwind, Defog, U-turn, Fly, Swords Dance, Bulk Up, Dragon Claw, Iron Head, Stone Edge, Rock Tomb, Knock Off, Weather Ball, Rock Smash, Strength, Flash.
+  - Pumakay: 1 Confusion, 1 Magical Leaf, 1 Growth, 1 Scary Face, 1 Ancient Power, 9 Leech Seed, 18 Nature Power, 27 Extrasensory, 36 Calm Mind, 45 Synthesis, 54 Reclaim, 63 Earth Power, 72 Grassy Terrain, 81 Psychic, 90 Leaf Storm.
+    TM's: Toxic, Hidden Power, Hyper Beam, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Sunny Day, Giga Drain, Energy Ball, Solar Beam, Bullet Seed, Wood Hammer, Psychic, Calm Mind, Stored Power, Light Screen, Reflect, Trick Room, Earth Power, Earthquake, High Horsepower, Dig, Power Gem, Stealth Rock, Shadow Ball, Dazzling Gleam, Focus Blast, Thunder Wave, Pollen Haze, Knock Off, Cut, Strength, Rock Smash, Flash.
+  - Yakuray: 1 Water Gun, 1 Astonish, 1 Wrap, 1 Scary Face, 1 Ancient Power, 9 Confuse Ray, 18 Water Pulse, 27 Hex, 36 Will-O-Wisp, 45 Aqua Ring, 54 Undertow, 63 Muddy Water, 72 Mean Look, 81 Destiny Bond, 90 Hydro Pump.
+    TM's: Toxic, Hidden Power, Hyper Beam, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Rain Dance, Surf, Waterfall, Dive, Scald, Ice Beam, Blizzard, Icy Wind, Shadow Ball, Hex, Shadow Siphon, Jump Scare, Will-O-Wisp, Dark Pulse, Taunt, Snarl, Knock Off, Nasty Plot, Trick Room, Dragon Pulse, Poison Jab, Sludge Bomb, Super Splash, Acid Rain, Heavy Slam, Earthquake, Strength, Rock Smash.
+- **Open:** learnsets, TM's en de drie animaties. Vindplaats en gevecht horen bij het verhaal en de kaarten, later.
 
 ### Dustly-lijn (Dustly → Hauntflare → Gengas; Cosmic/Poison)
 - **Al besloten (13-15 nov, "Convergente soorten" in dit document):** eigen soorten, geen regional forms; levensloop van een ster: Bok-globule → protoster met jets → bruine dwerg.

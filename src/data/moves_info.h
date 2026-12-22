@@ -26906,6 +26906,77 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_Alignment, // FU: data/battle_anim_scripts_fu_alignment.s
     },
+    [MOVE_SUNFALL] = // FU: signature Kunturay (Jordi, 22 dec: "Allemaal goede ideeën")
+    {
+        .name = COMPOUND_STRING("Sunfall"),
+        .description = COMPOUND_STRING(
+            "Falls like the sun. Fire-\n"
+            "and Flying-type damage."),
+        .effect = EFFECT_TWO_TYPED_MOVE,
+        .power = 100,
+        .type = TYPE_FIRE,
+        .accuracy = 100,
+        .pp = 5,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .argument = { .type = TYPE_FLYING },
+        .makesContact = TRUE,
+        .gravityBanned = TRUE,
+        .contestEffect = CONTEST_EFFECT_BETTER_IF_LAST,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Sunfall, // FU: data/battle_anim_scripts_fu_sunfall.s
+    },
+    [MOVE_RECLAIM] = // FU: signature Pumakay (Jordi, 22 dec: "Allemaal goede ideeën")
+    {
+        .name = COMPOUND_STRING("Reclaim"),
+        .description = COMPOUND_STRING(
+            "Nature takes back its own.\n"
+            "Plants Leech Seed."),
+        .effect = EFFECT_HIT,
+        .power = 90,
+        .type = TYPE_GRASS,
+        .accuracy = 100,
+        .pp = 5,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_LEECH_SEED,
+        }),
+        .contestEffect = CONTEST_EFFECT_BETTER_IF_LAST,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Reclaim, // FU: data/battle_anim_scripts_fu_reclaim.s
+    },
+    [MOVE_UNDERTOW] = // FU: signature Yakuray (Jordi, 22 dec: "Allemaal goede ideeën")
+    {
+        .name = COMPOUND_STRING("Undertow"),
+        .description = COMPOUND_STRING(
+            "Drags the foe down. Traps\n"
+            "and hurts for "BINDING_TURNS" turns."),
+        .effect = EFFECT_HIT,
+        .power = 90,
+        .type = TYPE_GHOST,
+        .accuracy = 100,
+        .pp = 5,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .damagesUnderwater = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_WRAP,
+            .argument.wrapped = B_MSG_WRAPPED_UNDERTOW,
+        }),
+        .contestEffect = CONTEST_EFFECT_BETTER_IF_LAST,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Undertow, // FU: data/battle_anim_scripts_fu_undertow.s
+    },
     [MOVE_TWIN_PUPPETS] = // FU: signature Shuppetto (Jordi, 21 dec: "twin puppets ook goed")
     {
         .name = COMPOUND_STRING("Twin Puppets"),

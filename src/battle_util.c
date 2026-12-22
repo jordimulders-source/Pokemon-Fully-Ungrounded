@@ -1425,6 +1425,29 @@ bool32 IsGravityPreventingMove(enum Move move)
     return IsMoveGravityBanned(move);
 }
 
+// FU: Lower Realm (Yakuray). Zolang hij op het veld staat kan de overkant geen HP herstellen.
+bool32 IsLowerRealmBlockingHeal(enum BattlerId battler)
+{
+    return IsAbilityOnSide(GetOppositeBattler(battler), ABILITY_LOWER_REALM) != 0;
+}
+
+// Helende statusmoves mislukken; moves die schade doen en genezen (Giga Drain) doen gewoon schade, zonder herstel.
+bool32 IsLowerRealmPreventingMove(enum BattlerId battler, enum Move move)
+{
+    return IsHealingMove(move) && IsBattleMoveStatus(move) && IsLowerRealmBlockingHeal(battler);
+}
+
+bool32 IsBattlerHealBlocked(enum BattlerId battler)
+{
+    return gBattleMons[battler].volatiles.healBlockTimer != 0 || IsLowerRealmBlockingHeal(battler);
+}
+
+// FU: Upper Realm (Kunturay). Zolang hij op het veld staat kan de overkant geen stats verhogen.
+bool32 IsUpperRealmBlockingBoosts(enum BattlerId battler)
+{
+    return IsAbilityOnSide(GetOppositeBattler(battler), ABILITY_UPPER_REALM) != 0;
+}
+
 bool32 IsHealBlockPreventingMove(enum BattlerId battler, enum Move move)
 {
     if (!gBattleMons[battler].volatiles.healBlockTimer)
@@ -2478,7 +2501,7 @@ bool32 CanAbilityAbsorbMove(struct DamageContext *ctx)
 
 const u8 *AbsorbedByDrainHpAbility(enum BattlerId battlerDef)
 {
-    if (IsBattlerAtMaxHp(battlerDef) || (GetConfig(B_HEAL_BLOCKING) >= GEN_5 && gBattleMons[battlerDef].volatiles.healBlockTimer))
+    if (IsBattlerAtMaxHp(battlerDef) || (GetConfig(B_HEAL_BLOCKING) >= GEN_5 && IsBattlerHealBlocked(battlerDef)))
     {
         return BattleScript_AbilityProtectedTarget;
     }
@@ -3264,6 +3287,30 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 effect++;
             }
             break;
+        case ABILITY_UPPER_REALM: // FU: Kunturay
+            if (shouldAbilityTrigger)
+            {
+                gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_UPPER_REALM;
+                BattleScriptCall(BattleScript_SwitchInAbilityMsg);
+                effect++;
+            }
+            break;
+        case ABILITY_LIVING_REALM: // FU: Pumakay
+            if (shouldAbilityTrigger)
+            {
+                gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_LIVING_REALM;
+                BattleScriptCall(BattleScript_SwitchInAbilityMsg);
+                effect++;
+            }
+            break;
+        case ABILITY_LOWER_REALM: // FU: Yakuray
+            if (shouldAbilityTrigger)
+            {
+                gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_LOWER_REALM;
+                BattleScriptCall(BattleScript_SwitchInAbilityMsg);
+                effect++;
+            }
+            break;
         case ABILITY_TERAVOLT:
             if (shouldAbilityTrigger)
             {
@@ -3846,7 +3893,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                  && !IsBattlerAtMaxHp(battler)
                  && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERGROUND
                  && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERWATER
-                 && !gBattleMons[battler].volatiles.healBlockTimer)
+                 && !IsBattlerHealBlocked(battler))
                 {
                     BattleScriptCall(BattleScript_IceBodyHeal);
                     SetHealAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
@@ -3860,7 +3907,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             case ABILITY_RAIN_DISH:
                 if (IsBattlerWeatherAffected(GetBattlerHoldEffect(battler), GetWeather(), B_WEATHER_RAIN)
                  && !IsBattlerAtMaxHp(battler)
-                 && !gBattleMons[battler].volatiles.healBlockTimer)
+                 && !IsBattlerHealBlocked(battler))
                 {
                     s32 healAmount = gLastUsedAbility == ABILITY_RAIN_DISH ? 16 : 8;
                     SetHealAmount(battler, GetNonDynamaxMaxHP(battler) / healAmount);
@@ -5022,7 +5069,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
         case ABILITY_HOSPITALITY:
             if (shouldAbilityTrigger
              && IsDoubleBattle()
-             && !gBattleMons[partner].volatiles.healBlockTimer
+             && !IsBattlerHealBlocked(partner)
              && gBattleMons[partner].hp < gBattleMons[partner].maxHP
              && IsBattlerAlive(partner))
             {
@@ -5039,7 +5086,11 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
              && BattlerHasCopyableChanges(partner))
             {
                 for (i = 0; i < NUM_BATTLE_STATS; i++)
+                {
+                    if (gBattleMons[partner].statStages[i] > gBattleMons[battler].statStages[i] && IsUpperRealmBlockingBoosts(battler))
+                        continue; // FU: Kunturay
                     gBattleMons[battler].statStages[i] = gBattleMons[partner].statStages[i];
+                }
                 // Copy crit boosts (Focus Energy, Dragon Cheer, G-Max Chi Strike)
                 gBattleMons[battler].volatiles.focusEnergy = gBattleMons[partner].volatiles.focusEnergy;
                 gBattleMons[battler].volatiles.dragonCheer = gBattleMons[partner].volatiles.dragonCheer;
@@ -9072,6 +9123,21 @@ uq4_12_t CalcTypeEffectivenessMultiplier(struct DamageContext *ctx)
         }
     }
 
+    // FU: Living Realm (Pumakay). Tegenstanders raken hem en zijn partner nooit supereffectief; resistenties blijven.
+    if (modifier > UQ_4_12(1.0) && !IsBattlerAlly(ctx->battlerAtk, ctx->battlerDef))
+    {
+        enum BattlerId holder = ctx->battlerDef;
+
+        if (ctx->abilities[holder] != ABILITY_LIVING_REALM && IsDoubleBattle())
+            holder = GetPartnerBattler(ctx->battlerDef);
+        if (ctx->abilities[holder] == ABILITY_LIVING_REALM && IsBattlerAlive(holder))
+        {
+            modifier = UQ_4_12(1.0);
+            if (ctx->updateFlags)
+                RecordAbilityBattle(holder, ABILITY_LIVING_REALM);
+        }
+    }
+
     if (ctx->updateFlags)
         UpdateMoveResultFlags(modifier, &gBattleStruct->moveResultFlags[ctx->battlerDef]);
     return modifier;
@@ -9101,6 +9167,8 @@ uq4_12_t CalcPartyMonTypeEffectivenessMultiplier(enum Move move, enum Species sp
             modifier = UQ_4_12(0.0);
         if (abilityDef == ABILITY_WONDER_GUARD && modifier <= UQ_4_12(1.0) && GetMovePower(move) != 0)
             modifier = UQ_4_12(0.0);
+        if (abilityDef == ABILITY_LIVING_REALM && modifier > UQ_4_12(1.0)) // FU: Pumakay
+            modifier = UQ_4_12(1.0);
     }
 
     return modifier;
@@ -10247,7 +10315,7 @@ bool32 CanTargetBattler(enum BattlerId battlerAtk, enum BattlerId battlerDef, en
 {
     if (GetMoveEffect(move) == EFFECT_HIT_ENEMY_HEAL_ALLY
     &&  IsBattlerAlly(battlerAtk, battlerDef)
-    &&  gBattleMons[battlerAtk].volatiles.healBlockTimer)
+    &&  IsBattlerHealBlocked(battlerAtk))
         return FALSE;   // Pokémon affected by Heal Block cannot target allies with Pollen Puff
     if (!IsBattlerAlive(battlerDef))
         return FALSE;

@@ -1035,6 +1035,9 @@ enum __attribute__((packed)) Move
     MOVE_POLE_POSITION, // FU: Capykart
     MOVE_CRUSH_DEPTH, // FU: Regiaqua
     MOVE_ALIGNMENT, // FU: Regicosmo
+    MOVE_SUNFALL, // FU: Kunturay
+    MOVE_RECLAIM, // FU: Pumakay
+    MOVE_UNDERTOW, // FU: Yakuray
     MOVES_COUNT_GEN9,
 
     // Add any custom moves here, not further down!

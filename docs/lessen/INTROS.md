@@ -25,3 +25,4 @@ Lees vóór werk aan gevechtstransities, klasse-intro's of films. Opgesplitst ui
 - **Gloed:** 32x32-sprite met `ST_OAM_OBJ_BLEND`, palet naar zwart, `BLDALPHA 16,16` en `BLDCNT_TGT2_ALL`. Zonder TGT2 (bijv. tijdens een fade) worden het zwarte schijven: op tijd verbergen.
 - **Venster per lijn:** hoogstens één `Sqrt` per beeldlijn, anders haalt de scène het beeld niet en loopt de eindfade achter.
 - **Lagen die schudden:** in de tilemap rij 20 = rij 19 en rij 31 = rij 0.
+- **Geen Pokémon in een intro zetten zonder dat Jordi erom vraagt (22 dec, tweede keer):** het grote model stond klunzig in de scène en moest er helemaal uit ("de sprites überhaupt moeten eruit"). Mamallpa is de uitzondering. Laat hem voelen via schaduw, ogen en wat hij met de wereld doet.

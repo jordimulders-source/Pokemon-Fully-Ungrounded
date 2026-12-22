@@ -7715,3 +7715,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1695] - Bicycle Kick r2: Hitmonlee blijft stilstaan
 - Jordi: "Bicycle kick liever met een stilstaande hitmonlee". Hij springt niet meer zelf; zijn schoppende been (uit zijn frontsprite) haalt om op het doelwit en trekt een boog van vuur. Opnames: `docs/concept/moves/bicycle_kick/r2/`.
+
+### [v.0.0.1696] - Gevechtsintro's Realm Trio r2: zonder de Pokémon in beeld
+- Jordi: "De sprites in de intros zien er klunzig uit" / "Nee de sprites überhaupt moeten eruit". Kunturay, Pumakay en Yakuray zijn uit hun intro's; de wereld, het licht, een schaduw (Kunturay) en ogen (Pumakay, Yakuray) doen het werk.
+- Video's `docs/concept/intros/<naam>/r2/`. Wacht op Jordi.

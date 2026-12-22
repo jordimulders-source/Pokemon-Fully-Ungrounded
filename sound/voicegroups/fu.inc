@@ -25,12 +25,12 @@ voice_group fu
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 19
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 20
 	voice_keysplit voicegroup_fu_accordion_keysplit, keysplit_fu_s66  @ 21
-	voice_keysplit voicegroup_fu_schoon_nylon_keysplit, keysplit_fu_s58  @ 22
-	voice_directsound 60, 0, DirectSoundWaveData_fu_schoon_charango_strum, 255, 0, 255, 170  @ 23
+	voice_keysplit voicegroup_fu_nylon_keysplit, keysplit_fu_s58  @ 22
+	voice_directsound 60, 0, DirectSoundWaveData_fu_charango_strum, 255, 0, 255, 170  @ 23
 	voice_keysplit voicegroup_fu_nylon_keysplit, keysplit_fu_s58  @ 24
 	voice_keysplit voicegroup_fu_charango_keysplit, keysplit_fu_s70  @ 25
 	voice_directsound 60, 0, DirectSoundWaveData_fu_charango_strum, 255, 0, 255, 170  @ 26
-	voice_keysplit voicegroup_fu_schoon_charango_keysplit, keysplit_fu_s70  @ 27
+	voice_keysplit voicegroup_fu_charango_keysplit, keysplit_fu_s70  @ 27
 	voice_directsound 60, 0, DirectSoundWaveData_fu_nylonsolo, 255, 0, 255, 200  @ 28
 	voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_overdrive_guitar, 255, 0, 255, 200  @ 29
 	voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_distortion_guitar_high, 255, 0, 255, 165  @ 30

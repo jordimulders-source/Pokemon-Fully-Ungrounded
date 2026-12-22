@@ -8158,3 +8158,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - De kaart van andere spelers (link) gebruikt nog het oude scherm.
 - Besluit Jordi: "de muziek keuzes gaan uiteindelijk weg en naar dj rotom, maar laat voor nu staan" (`docs/concept/PRESENTATIE.md`, `TODO.md`).
 - Beeld: `docs/concept/interface/menus_r1/trainerkaart_in_de_game.png`.
+
+### [v.0.0.1788] - Realm Trio-thema: versie O, afgemaakte zinnen en een eigen climax (22 dec)
+- Jordi over N: "nee, hij is saai, nog steeds onsamenhangend, incompleet, vallen telkens noten weg en er ontstaan motieven die bijna meteen weer stoppen, aan de kale kant ook, vind hem echt nog lang niet goed"; "nja misschien dat ze niet wegvallen, maar ik heb het gevoel dat er ideeen worden gepitched en meteen abandoned"; "en de climax is geen echte climasx"; "het is gewoon dezelfde melodie, lijkt bijna langzamer in een iets andere toon"; "niet dat die nog 1 keer vol erin klapt en daarna overschakelt op een andere melodie die volledig als climax dient voor zo'n vette legendary fight met letterlijke goden".
+- Song 646 `MUS_FU_VS_TRIO_O` (`trio_theme.py o`): doorgeschreven thema, tweede thema, hoofdthema nog een keer vol, dan een eigen climaxmelodie (0:57), rust, lus. 0 afgekapte noten in de emulator, piek 117/127. Nieuw: `tools/grounded/maptools/stemcheck.py`. Preview `fu_vs_trio_nieuw_o.mp3`. Wacht op Jordi.

@@ -229,3 +229,6 @@ Indeling in `docs/concept/MUZIEK.md`.
 
 ## fu_bossa_village_v2.mp3 (613) en fu_dembow_ritme.mp3 (616), 22 dec
 Bossa nova-dorp na Jordi's feedback; het kale dembow-ritme (vier proefjes). Tijden: `docs/concept/MUZIEK.md` (onderaan).
+
+## fu_vs_trio_nieuw_l.mp3: Realm Trio L, nieuw arrangement (642, 22 dec)
+Indeling in `docs/concept/MUZIEK.md`.

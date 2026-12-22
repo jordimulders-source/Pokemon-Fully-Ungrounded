@@ -8006,3 +8006,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1756] - Battle! Trainer, ronde 13: elk deel een nieuwe melodie
 - Jordi: "dezelfde melodie de hele tijd door andere instrumenten. Vergelijk dat met de hoenn en frlg trainer battles hoe zij een nummer opbouwen".
 - Vergeleken met `tools/grounded/opbouw.py` (nieuw): Hoenn en FRLG brengen steeds nieuwe melodieën met een andere begeleiding. Vanaf 0:28 vier nieuwe delen (strijkers, basriff, orgel, hoorn), daarna keert de intro terug. Lus van 46 naar 69 s, 0 weggevallen noten.
+
+### [v.0.0.1757] - Overworld Huacasa af
+- Jordi koos r9 A (mos zoals op de gevechtssprite): `docs/concept/sprites/tempel/overworld/af/`, slapend en wakker. Nog niet in de ROM.

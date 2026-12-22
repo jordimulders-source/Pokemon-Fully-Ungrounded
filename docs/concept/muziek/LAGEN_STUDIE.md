@@ -79,3 +79,10 @@ Jordi: "nee bedoel meer geen instrument dat heel het nummer wil dragen", "want d
 - **Kleine verschillen:** de goede nummers hebben wat meer andere lijnen en meer dragers, en in Ungrounded vaker stukken zonder drager (Regi-honden 23-30%, Wattson 29%, Wallace 29%). Geen harde grens (Samba heeft 1,7 andere lijnen).
 - **Niet te meten uit de noten:** of de klank echt is en past ("1 fluitje" in Samba, "een gitaar die geen gitaar is" in K).
 - **Elektrische gitaar in de goede nummers:** geen in Altiplano en Mamallpa; Keccles 8 maten korte droge riffjes met bends. Trio K: 45 maten melodie zonder bend.
+
+## Waarom Groudon/Kyogre een geheel is (22 dec, uit `mus_vs_kyogre_groudon.mid`)
+- **Een motor:** pauken op twee tonen (G/C) spelen 40 van de 49 maten hetzelfde soort ritme; ook als het motief omhoog gaat blijven ze liggen.
+- **Geen melodie maar een motief:** 2 maten, drie of vier noten, en alle hoge partijen spelen het tegelijk in hetzelfde ritme (kwinten).
+- **Vraag en antwoord met stilte:** in de tweede maat zwijgt het blok en speelt een lage stem herhaalde achtsten.
+- **Ontwikkeling = verplaatsen:** hetzelfde motief een kwart hoger met andere klank, geen nieuw deel met nieuwe instrumenten en een nieuw ritme.
+- Trio K en L deden het omgekeerde: elke 8 maten andere bezetting en ander ritme ("een troep"). Correctie op de tabel hierboven: Zinnia heeft wel steeds dezelfde sterkste partij, maar orgel en strijkers spelen daar even druk naast elkaar.

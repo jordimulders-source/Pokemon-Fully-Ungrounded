@@ -595,6 +595,7 @@ PROGRAMS.update({
     34: '\tvoice_directsound 60, 0, DirectSoundWaveData_sd90_classical_distortion_guitar_low, 255, 253, 110, 165',
     35: '\tvoice_directsound 60, 0, DirectSoundWaveData_sd90_classical_overdrive_guitar, 255, 254, 130, 200',
     36: '\tvoice_directsound 60, 0, DirectSoundWaveData_sd90_classical_distortion_guitar_high, 255, 253, 110, 165',
+    46: '\tvoice_directsound 60, 0, DirectSoundWaveData_sc88pro_timpani, 255, 240, 0, 150',   # droge pauk voor doorlopende ritmes (47 klinkt lang na en kost 2-3 stemmen)
 })
 
 

@@ -6398,6 +6398,8 @@ static const u8 sCavitationPowerTable[] = {40, 60, 80, 100, 120}; // Project Gro
 static const u8 sHeatCrashPowerTable[] = {40, 40, 60, 80, 100, 120};
 static const u8 sTrumpCardPowerTable[] = {200, 80, 60, 50, 40};
 
+static const u8 sConcertoPowerTable[CONCERTO_MOVEMENTS] = {60, 110, 170}; // FU: Concerto (Krickestro)
+
 static inline u32 CalcRolloutBasePower(enum BattlerId battlerAtk, u32 basePower)
 {
     u32 i;
@@ -6526,6 +6528,9 @@ static inline u32 CalcMoveBasePower(struct DamageContext *ctx)
         break;
     case EFFECT_FURY_CUTTER:
         basePower = CalcFuryCutterBasePower(battlerAtk, basePower);
+        break;
+    case EFFECT_CONCERTO: // FU: elk deel sterker
+        basePower = sConcertoPowerTable[min(gBattleMons[battlerAtk].volatiles.rolloutTimer, CONCERTO_MOVEMENTS - 1)];
         break;
     case EFFECT_ROLLOUT:
         basePower = CalcRolloutBasePower(battlerAtk, basePower);

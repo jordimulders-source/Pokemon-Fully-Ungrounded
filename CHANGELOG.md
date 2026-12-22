@@ -8498,3 +8498,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Waterval: Rowmate vaart vooruit, kiepert voorover en gaat kopje onder, met een plons (`Opening_Capsize`).
 - Zoutvlakte: Naclstack erbij, met spiegeling. Ruimte: Cosmodome in plaats van Orbiwatch.
 - Het scherm "Powered by PRET x RHH" blijft (Jordi: "zonder die lui had ik dit nooit kunnen doen").
+
+### [v.0.0.1864] - Protagonisten ronde 3: acht ontwerpen en de alien
+- Nieuwe ontwerpen met prompts en bijlagen in vakken voor front, rug met worp en overworld (`docs/concept/sprites/protagonist/r3/`).

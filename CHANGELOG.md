@@ -8298,3 +8298,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1818] - Realm Trio-thema: versie P ronde 7 (22 dec)
 - Song 650: percussiestuk in de maat van Jordi's clip (klank van de intro); climax laag voor laag opgebouwd vanaf de goedgekeurde kale melodie (`TRIO_LAAG=1..4`, previews `fu_trio_p7_*`). Wacht op Jordi.
 - `tools/grounded/midi_plak.py`: plakt maten uit midi's achter elkaar om lagen los te vergelijken.
+
+### [v.0.0.1818] - Protagonist: acht ontwerpen en een geheime alien (voorstel)
+- Jordi: "4 mogelijke mannen en 4 mogelijke vrouwen [...] geen pallette swaps", met front, back en overworld, en "als secret character een alien [...] die je dan als een soort geheim kan ontdekken in het begin".
+- Voorstellen in `docs/concept/sprites/protagonist/SPEC.md`: per personage een eigen silhouet, kleur en rug; de alien via een ster op het titelscherm. Gemini-prompts voor twee proefpersonages in `PROMPTS.md`. Nog niets in de ROM.

@@ -18,6 +18,7 @@
 - **Dertiger uit Castelia City (Unova)**, klaar met zijn kantoorbaan (**al opgezegd** vóór de reis), in een **quarter-life crisis**, trekt daarom naar deze regio. Heeft nooit echt rondgereisd en weet weinig van natuur. **Nooit de ambitie gehad om trainer te worden**, maar komt in zo'n situatie terecht.
 - **Arc:** van **verwend nest dat nergens tegen kan** tot **voorvechter voor de zwakkeren**. Kantelpunten: armoede zien, de schoonheid van de natuur, zwakkeren die zichzelf niet kunnen verdedigen.
 - **Einde:** raakt zo verknocht aan de regio dat hij niet terugkeert van zijn sabbatical en blijft; als kampioen is er genoeg te doen en te verdienen.
+- **Uiterlijk (Jordi, 22 dec):** keuze uit 4 mannen en 4 vrouwen (geen palette swaps) plus een alien als geheim personage; zie `sprites/protagonist/SPEC.md`.
 
 ## Keccles
 - Keert terug, **inclusief zijn intro**, en is een **echte compagnon die de hele game meegaat**. Drijvende kracht achter de karakterverandering van de protagonist. Past in de regio als Pokémon (camouflage in de jungle) én met zijn filosofische persoonlijkheid.

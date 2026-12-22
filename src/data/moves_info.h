@@ -26619,6 +26619,29 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_HikingTrail, // FU: data/battle_anim_scripts_fu_k.s
     },
 
+    [MOVE_BATUCADA] = // FU: signature Hitmongroove (Jordi, 21 dec: "batucada goed")
+    {
+        .name = COMPOUND_STRING("Batucada"),
+        .description = COMPOUND_STRING(
+            "Samba drums shake the ground\n"
+            "and hit all opposing Pokémon."),
+        .effect = EFFECT_HIT,
+        .power = 75,
+        .type = TYPE_GROUND,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_BOTH,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .soundMove = TRUE,
+        .ignoresSubstitute = B_UPDATED_MOVE_FLAGS >= GEN_6,
+        .contestEffect = CONTEST_EFFECT_STARTLE_PREV_MONS,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Batucada, // FU: data/battle_anim_scripts_fu_batucada.s
+    },
+
     [MOVE_SAUNA_SESSION] = // FU: signature Yetitowel (Jordi, 21 dec: "Yetitowel fully healed en beide kanten in slaap vallen", daarna "ook dat beide gehealed worden")
     {
         .name = COMPOUND_STRING("Sauna Session"),
@@ -26782,10 +26805,32 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .priority = 0,
         .category = DAMAGE_CATEGORY_SPECIAL,
         .strikeCount = 2,
+        .ballisticMove = TRUE,
         .contestEffect = CONTEST_EFFECT_BETTER_IF_LAST,
         .contestCategory = CONTEST_CATEGORY_TOUGH,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_DoubleBarrel, // FU: data/battle_anim_scripts_fu_double_barrel.s
+    },
+
+    [MOVE_ZENITH] = // FU: signature Sunova (Jordi, 21 dec: "alleen zenith")
+    {
+        .name = COMPOUND_STRING("Zenith"),
+        .description = COMPOUND_STRING(
+            "Light falls from the highest\n"
+            "sun. Stronger in sunlight."),
+        .effect = EFFECT_ZENITH,
+        .power = 80,
+        .type = TYPE_COSMIC,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Zenith, // FU: data/battle_anim_scripts_fu_zenith.s
     },
 };

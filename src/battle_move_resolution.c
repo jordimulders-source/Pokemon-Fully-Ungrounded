@@ -1316,6 +1316,7 @@ static enum CancelerResult CancelerMoveFailure(struct BattleCalcValues *cv)
             battleScript = BattleScript_RestIsAlreadyAsleep;
         else if (cv->abilities[cv->battlerAtk] == ABILITY_INSOMNIA
               || cv->abilities[cv->battlerAtk] == ABILITY_VITAL_SPIRIT
+              || cv->abilities[cv->battlerAtk] == ABILITY_CAFFEINE_KICK // FU
               || cv->abilities[cv->battlerAtk] == ABILITY_PURIFYING_SALT)
             battleScript = BattleScript_InsomniaProtects;
         break;
@@ -2932,6 +2933,7 @@ static enum CancelerResult CancelerMoveAnimation(struct BattleCalcValues *cv)
         gBattleMons[cv->battlerAtk].friendship,
         multiHit
     );
+    gBattleScripting.animTurn++; // FU: zoals Cmd_attackanimation; anders spelen moves die vaker raken elke treffer variant 0
 
     #if TESTING
     gCountAllocs = TRUE;
@@ -5358,6 +5360,33 @@ static enum MoveEndResult MoveEndItemsEffectsAll(struct BattleCalcValues *cv)
     return MOVEEND_RESULT_CONTINUE;
 }
 
+// FU: Rhythmic (Jordi, 21 dec: "+1 speed" bij "elke sound move"), van wie de move ook komt
+static enum MoveEndResult MoveEndRhythmic(struct BattleCalcValues *cv)
+{
+    if (IsSoundMove(cv->move) && !gBattleStruct->unableToUseMove && !NoAliveMonsForEitherParty())
+    {
+        while (gBattleStruct->eventState.moveEndBattler < gBattlersCount)
+        {
+            enum BattlerId battler = gBattlersByRawSpeed[gBattleStruct->eventState.moveEndBattler++];
+
+            if (cv->abilities[battler] == ABILITY_RHYTHMIC
+             && IsBattlerAlive(battler)
+             && CompareStat(battler, STAT_SPEED, MAX_STAT_STAGE, CMP_LESS_THAN, cv->abilities[battler]))
+            {
+                gLastUsedAbility = cv->abilities[battler];
+                gEffectBattler = gBattlerAbility = battler;
+                SetStatChange(battler, STAT_SPEED, 1);
+                BattleScriptCall(BattleScript_AbilityStatChange);
+                return MOVEEND_RESULT_RUN_SCRIPT;
+            }
+        }
+    }
+
+    gBattleStruct->eventState.moveEndBattler = 0;
+    gBattleScripting.moveendState++;
+    return MOVEEND_RESULT_CONTINUE;
+}
+
 static enum MoveEndResult MoveEndOpportunist(struct BattleCalcValues *cv)
 {
     while (gBattleStruct->eventState.moveEndBattler < gBattlersCount)
@@ -5781,6 +5810,7 @@ static enum MoveEndResult (*const sMoveEndHandlers[])(struct BattleCalcValues *c
     [MOVEEND_HIT_ESCAPE] = MoveEndHitEscape,
     [MOVEEND_PICKPOCKET] = MoveEndPickpocket,
     [MOVEEND_ITEMS_EFFECTS_ALL] = MoveEndItemsEffectsAll,
+    [MOVEEND_RHYTHMIC] = MoveEndRhythmic,
     [MOVEEND_OPPORTUNIST] = MoveEndOpportunist,
     [MOVEEND_THIRD_MOVE_BLOCK] = MoveEndThirdMoveBlock,
     [MOVEEND_RAMPAGE] = MoveEndRampage,

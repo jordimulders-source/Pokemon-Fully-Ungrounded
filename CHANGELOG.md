@@ -8456,7 +8456,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1855] - Overworlds De Koffer en De Jetlag op Gen 3-maat
 - Proef d: uit Gemini meteen 14x21, niets ingekort. Loopframes gemaakt (`docs/concept/sprites/protagonist/r2/overworld/vel_d.png`, `loop_d.gif`). Nog niet in de ROM.
 
-### [v.0.0.1856] - Tien nieuwe plekken beloopbaar, surfen en duiken, textuur in de grond
+### [v.0.0.1856] - Trainers van Sielo: Fisherman, prompts ronde 1
+- Vijf ideeën voorgelegd; Jordi kiest de vlotvisser uit noordoost-Brazilië met strohoed, gecombineerd met de pechvogel die iets veel te groots aan de haak heeft. Bijlagen en prompts in `docs/concept/sprites/trainers_sielo/fisherman/`.
+
+### [v.0.0.1857] - Tien nieuwe plekken beloopbaar, surfen en duiken, textuur in de grond
 - Jordi over de beelden van ronde 7: "yes degelijke vooruitgang voor nu, de rest gaan we op maatwerk fixen". De tien plekken zitten nu in de ROM (16 kaarten), verbonden met de beta-wereld: de enorme waterval, Wolken, de ruimte, de Zeeroute, de onderwaterroute, de gletsjergrot, het zwammenrijk, het Inkapad (3 delen), de jungleafdaling (4 delen) en Havenstad (2 delen). Een plek met delen wissel je halverwege een trap.
 - Jordi: "zijn die kleuren nou opeens super effen?", "texturen zijn wel echt belangrijk", "want definitie zorgt ervoor dat iets mooi eruit ziet". Gras, sneeuw, wolk, grotvloer en aarden paden hebben nu structuur tot aan de randen, nog steeds binnen de GBA-grenzen (`docs/concept/kaarten/proto7/textuur_voor_na.png`). De onderwatermist is zachter: die spoelde de textuur van de zeebodem weg.
 - Surfen en duiken: een zeeman op de pier van Havenstad geeft HM Surf en HM Dive; de HM in de tas is genoeg, zonder badge (`HM_UNLOCK` in `src/field_move.c`).

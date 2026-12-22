@@ -7627,3 +7627,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1673] - Jynx (regional): Oblivious / Forewarn
 - Jordi: "Oblivious" (in plaats van Punk Rock). In de ROM en de battle sim.
+
+### [v.0.0.1674] - Mime-lijn (regional) helemaal compleet: animatie Bartitsu goedgekeurd
+- Jordi: "Akkoord" op animatie r1 van Bartitsu. Alleen documenten.

@@ -676,6 +676,41 @@ static void HandleSetEffectSecretPower(struct BattleCalcValues *cv, struct SetEf
     }
 }
 
+// FU: Pick a Card (Alakazam regional). Harten heelt de gebruiker en werkt dus altijd; de andere drie raken het
+// doelwit en worden tegengehouden door Shield Dust, Substitute, Ill Omen enz., zoals elk bijeffect.
+static void HandleSetEffectPickACard(struct BattleCalcValues *cv, struct SetEffect *se)
+{
+    if (gBattleStruct->pickedCard == PICKED_CARD_HEARTS)
+    {
+        se->moveEffect = MOVE_EFFECT_ABSORB;
+        SetMoveEffect(cv, se);
+        return;
+    }
+
+    se->primary = FALSE;
+    switch (gBattleStruct->pickedCard)
+    {
+    case PICKED_CARD_SPADES:
+        se->moveEffect = MOVE_EFFECT_FLINCH;
+        break;
+    case PICKED_CARD_CLUBS:
+        se->moveEffect = MOVE_EFFECT_CONFUSION;
+        break;
+    default:
+        if (!IsBattlerAlive(se->effectBattler)
+         || IsMoveEffectBlockedByTarget(cv->abilities[se->effectBattler])
+         || IsIllOmenActiveAgainst(cv->battlerAtk)
+         || IsSheerForceAffected(cv->move, cv->abilities[cv->battlerAtk])
+         || DoesSubstituteBlockMove(cv->battlerAtk, se->effectBattler, cv->move))
+            return;
+        SetStatChange(se->effectBattler, STAT_SPDEF, -1);
+        BattleScriptPush(se->script);
+        gBattlescriptCurrInstr = BattleScript_MoveEffectStatChange;
+        return;
+    }
+    SetMoveEffect(cv, se);
+}
+
 static void HandleSetEffectPsychicNoise(struct BattleCalcValues *cv, struct SetEffect *se)
 {
     enum BattlerId battler = IsAbilityOnSide(se->effectBattler, ABILITY_AROMA_VEIL);
@@ -1522,6 +1557,7 @@ static void (*const sSetEffectHandlers[])(struct BattleCalcValues *cv, struct Se
     [MOVE_EFFECT_PSYCHIC_NOISE] = HandleSetEffectPsychicNoise,
     [MOVE_EFFECT_TERA_BLAST] = HandleSetEffectTeraBlast,
     [MOVE_EFFECT_ORDER_UP] = HandleSetEffectOrderUp,
+    [MOVE_EFFECT_PICK_A_CARD] = HandleSetEffectPickACard, // FU
     [MOVE_EFFECT_ION_DELUGE] = HandleSetEffectIonDeluge,
     [MOVE_EFFECT_HAZE] = HandleSetEffectHaze,
     [MOVE_EFFECT_LEECH_SEED] = HandleSetEffectLeechSeed,
@@ -1683,6 +1719,7 @@ static inline bool32 IgnoreTargetingForMoveEffect(enum MoveEffect moveEffect) //
     case MOVE_EFFECT_SEA_OF_FIRE:
     case MOVE_EFFECT_SWAMP:
     case MOVE_EFFECT_ABSORB:
+    case MOVE_EFFECT_PICK_A_CARD: // FU: harten heelt ook na een KO
         return TRUE;
     default:
         return FALSE;

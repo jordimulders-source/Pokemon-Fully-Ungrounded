@@ -8338,3 +8338,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Tweede kaartenbouwer `tools/concept/kaarten/landschap.py`: vrije vormen, hoogtes boven elkaar, paden die zelf hun trappen zoeken, omgeving van mist, zee, lucht, sterren of zeebodem.
 - Tien proefplekken in `docs/concept/kaarten/proto7/`: Inkapad/League-klim, jungle-afdaling, enorme waterval, Wolken, ruimte, waterroute, onderwaterroute, gletsjergrot, zwammenrijk (nieuw idee), Havenstad. Nog niet in de ROM; budget per plek staat in de README.
 - Metroidvania-voorstel (nog niet besloten) in dezelfde README.
+
+### [v.0.0.1826] - Realm Trio-thema: versie P ronde 8 (22 dec)
+- Song 650: percussiestuk volgt de tonen van Jordi's clip (galop op E, elke lijn sluit af met een korte akkoordwisseling, toms gestemd); climax zonder galop, melodie luider, drums die de lijn vanaf 9 s afsluiten. Previews `fu_trio_p8_*`. Wacht op Jordi.

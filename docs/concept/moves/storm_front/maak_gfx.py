@@ -2,7 +2,7 @@
 Gebruik: python3 docs/concept/moves/storm_front/maak_gfx.py (vanuit de hoofdmap). Wolk: de stoom van Sauna Session, omgekleurd."""
 from PIL import Image
 # 1-4 wolk (donker naar licht), 5-6 vonk, 7-8 wind
-PAL = [(0, 255, 0), (40, 44, 60), (104, 112, 134), (140, 150, 170), (216, 224, 234), (248, 200, 40), (255, 248, 176), (128, 192, 224), (224, 248, 255)]
+PAL = [(0, 255, 0), (40, 44, 60), (104, 112, 134), (140, 150, 170), (216, 224, 234), (248, 200, 40), (255, 248, 176), (104, 88, 200), (184, 176, 248)]
 def nieuw(w, h):
     im = Image.new('P', (w, h), 0); im.putpalette([v for c in PAL + [(0, 0, 0)] * (16 - len(PAL)) for v in c]); return im
 # r3 (Jordi koos wolk D van het keuzevel): de stoomwolk uit Sauna Session in onweersgrijs, vier frames van 32x32

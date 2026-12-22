@@ -7957,3 +7957,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1744] - Huacasa overworld r6 (A/B), Paalwoning goedgekeurd
 - Ronde bergwand achter Huacasa weg: A met hoekige rotswand, B zonder rots (`docs/concept/sprites/tempel/overworld/r6/`).
 - Paalwoning r3 goedgekeurd. Alleen beelden, niets in de ROM.
+
+### [v.0.0.1745] - Storm Front: animatie r4 zonder regen
+- Jordi: "De regen is alleen niet logisch, lijkt een water aanval daardoor". Regen uit de animatie gehaald en de lichtblauwe windstrepen paars gemaakt. Het effect van de move is gelijk gebleven (na de schade begint het te regenen). GIF's in `docs/concept/moves/storm_front/r4/`.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fully Ungrounded: Battle! Trainer. Ronde 13 (22 dec, standaard): intro 9a ("perfect!") + een gewoon
+"""Fully Ungrounded: Battle! Trainer. Ronde 14 (22 dec, standaard): intro 9a ("perfect!") + een gewoon
 trainergevecht: elk deel twee lijnen, de tweede sluit net wat hoger af (zoals Johto en Emerald). Geen eindbaasklank.
 Ronde 6 (argument `heel`): het hele nummer uit de intro gevormd.
 
@@ -104,11 +104,6 @@ R_C_M2 = lijnen(['r:4 G4:4 D4:4 G4:4', 'F4:4 A4:4 F4:4 C4:4', 'r:4 Eb4:4 G4:4 Eb
 R_D_CH = ['Dm', 'Dm', 'Dm', 'Dm', 'F', 'F', 'Gm', 'A7']
 R_D_RIFF = [(0, 0, 3, 0, 5, 0, 3, 0), (0, 0, 7, 0, 5, 3, 0, -2)]
 R_D_RIFF_MAJ = [(0, 0, 4, 0, 7, 0, 4, 0), (0, 0, 7, 0, 4, 7, 4, 0)]
-# E: gesyncopeerde orgelmelodie; trompet laag met lange tonen
-R_E_CH = lijnen(['F', 'C', 'Dm', 'Bb'], 'A7')
-R_E_M1 = lijnen(['A4:2 C5:2 F5:4 r:2 C5:2 A4:4', 'G4:2 C5:2 E5:4 r:2 C5:2 G4:4', 'F4:2 A4:2 D5:4 r:2 A4:2 D5:4', 'D5:6 Bb4:6 F4:4'],
-                'C#5:6 E5:10')
-R_E_M2 = lijnen(['C4:6 F4:10', 'E4:6 C4:10', 'D4:6 F4:10', 'F4:8 D4:8'], 'E4:8 A4:8')
 # F: hoornmelodie, strijkers antwoorden in de gaten, blokgolf-achtsten
 R_F_CH = lijnen(['Bb', 'F', 'Gm', 'Dm'], 'A7')
 R_F_M1 = lijnen(['D4:6 F4:6 Bb4:4', 'A4:12 F4:4', 'G4:6 Bb4:6 G4:4', 'F4:12 r:4'], 'A4:6 C#5:10')
@@ -272,8 +267,8 @@ def build(name, bpm, intro=None):
             for k in range(8):
                 a.n('hat', b, k * 2 + 1, 0.5, 88, v if k % 2 else v - 8)
 
-        delen = [('A', R_A_CH), ('B', R_B_CH), ('C', R_C_CH), ('D', R_D_CH), ('E', R_E_CH), ('F', R_F_CH)]
-        ch_all = [c for _, x in delen for c in x] + ['A7']
+        delen = [('A', R_A_CH), ('B', R_B_CH), ('C', R_C_CH), ('D', R_D_CH), ('F', R_F_CH)]
+        ch_all = [c for _, x in delen for c in x] + ['Dm']
         for i, ch in enumerate(ch_all[:-1]):
             b, k, deel, nx = 6 + i, i % 8, delen[i // 8][0], ch_all[i + 1]
             if deel == 'A':                                   # laag: hoge trompet als leider is "irritant hoog" (Jordi, ronde 11)
@@ -291,48 +286,34 @@ def build(name, bpm, intro=None):
                 drums(a, 'kit', b, [(0, 104), (6, 72), (8, 98)], KICK, ln=1)
                 drums(a, 'kit', b, [(12, 96)] if k < 7 else [(8, 70), (10, 84), (12, 92), (14, 100), (15, 108)], SNARE)
                 hats(b, 44); timp(b, ch, ((0, 0, 100), (6, 0, 78)))
-            elif deel == 'D':
-                q0 = root(ch)
+            elif deel == 'D':                                 # ronde 14: koper alleen als vaste stoot (0-3-6, zoals de intro), elke tweede maat
                 rif = (R_D_RIFF if ch in ('Dm', 'Gm') else R_D_RIFF_MAJ)[k % 2]
                 for j, iv in enumerate(rif):
-                    a.n('bass', b, j * 2, 1.5, q0 + iv, 116 if j % 4 == 0 else 104)
-                    if j in (0, 2, 4, 6):
-                        a.n('trb', b, j * 2, 1.2, place(CH[ch][0], 45) + iv, 100)
-                line2(b, ch, k, -6)
+                    a.n('bass', b, j * 2, 1.5, root(ch) + iv, 116 if j % 4 == 0 else 104)
+                    a.n('organ', b, j * 2, 1.2, place(CH[ch][0], 45) + iv, 104 if j % 4 == 0 else 92)   # riff hoorbaar op kleine speaker
+                    a.n('sqB', b, j * 2, 1.2, place(CH[ch][0], 45) + iv, 104 if j % 4 == 0 else 90)
+                timp(b, ch, ((0, 0, 108), (6, 0, 92), (8, 0, 100)))
                 drums(a, 'kit', b, [(0, 112), (8, 104)], KICK, ln=1); hats(b)
-                if k % 4 == 1:
-                    stabs(b, ch, (8, 11), 94)
-                elif k % 4 == 3:
+                if k % 2:
                     stabs(b, ch, (0, 3, 6), 98)
+                    for q in (0, 3, 6):
+                        a.n('trb', b, q, 1.2, tones(ch, 50)[1], 98)
+                    if k < 7:                                 # toms antwoorden, altijd dezelfde drie slagen
+                        for q, n in ((10, 57), (12, 53), (14, 50)):
+                            a.n('tom', b, q, 0.9, n, 102)
                 if k >= 4:
-                    achtsten(b, ch, 62); drums(a, 'kit', b, [(4, 100), (12, 104)], SNARE)
-            elif deel == 'E':
-                mel('organ', b, R_E_M1[k], 122, legato=0.8); mel('tpt', b, R_E_M2[k], 104)
-                bass(b, ch, nx, 98, False)
-                drums(a, 'kit', b, [(0, 112), (3, 80), (6, 92), (10, 100)], KICK, ln=1)
-                drums(a, 'kit', b, [(4, 106), (12, 106)] + ([(13, 84), (14, 96), (15, 106)] if k == 7 else [(9, 42), (15, 44)]), SNARE)
-                hats(b); timp(b, ch, ((0, 0, 92),))
-                for q, n, v in ((2, CONGA_S, 70), (6, CONGA_O, 88), (10, CONGA_S, 66), (14, CONGA_O, 84)):
-                    a.n('perc', b, q, 0.75, n, v)
+                    achtsten(b, ch, 62)
+                    drums(a, 'kit', b, [(4, 100), (12, 104)] if k < 7 else [(4, 100), (8, 70), (10, 84), (12, 92), (14, 100), (15, 108)], SNARE)
             else:                                             # F: stampende kwarten eronder
                 mel('horn', b, R_F_M1[k], 98, legato=0.95); mel('str', b, R_F_M2[k], 106)
                 bass(b, ch, nx, 96, False); achtsten(b, ch, 60, 62)
                 drums(a, 'kit', b, [(0, 110), (4, 88), (8, 104), (12, 88)], KICK, ln=1)
                 drums(a, 'kit', b, [(4, 92), (12, 96)] + ([(13, 84), (14, 96), (15, 106)] if k == 7 else []), SNARE)
                 hats(b); timp(b, ch, ((0, 0, 100), (12, 0, 84)))
-        e = 6 + len(ch_all) - 1
-        run(e, timpani=False)                                 # de hele intro keert terug (9a), dan opnieuw A
-        for j in range(15):
-            a.n('timp', e, j, 0.9, p('A1'), 60 + j * 3)
-        a.n('kit', e, 0, 2, CRASH, 100); motif(e + 1)
-        e += 2
-        for k in range(4):
-            groove(e + k, k % 2 == 1, fill=k == 3, slot=k == 3)
-            if k == 2:
-                answer(e + k, 0)
-        a.build(6, e + 4, ORDER)
+        e = 6 + len(ch_all) - 1                               # de intro hoort niet in de lus (Jordi, ronde 13)
+        a.build(6, e, ORDER)
         print('  ' + ', '.join('%s %.1f s' % (n, b * 240 / bpm) for n, b in
-                               [(d[0], 6 + 8 * i) for i, d in enumerate(delen)] + [('intro terug', e - 2), ('loop', e + 4)]))
+                               [(d[0], 6 + 8 * i) for i, d in enumerate(delen)] + [('loop', e)]))
         return
 
     # ---- intro 1-4: ronde 4, ongewijzigd ---------------------------------------------------------------------------------

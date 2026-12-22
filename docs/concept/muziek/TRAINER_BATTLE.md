@@ -305,7 +305,7 @@ dat met de hoenn en frlg trainer battles hoe zij een nummer opbouwen"
 | FRLG (`rg_vs_trainer`) | 59 maten | 24 | 11% | vrijwel doorlopend nieuw; begeleiding verandert mee (16en, orgelloopjes, stoten) |
 | Ronde 12 | 36 maten | | | 0:28 was 100% gelijk aan 0:08; bas, orgel en drums liepen overal gelijk door |
 
-## 31. Ronde 13 (22 dec): elk deel een nieuwe melodie (song 624, `fu_trainer_battle.py`) — wacht op Jordi
+## 31. Ronde 13 (22 dec): elk deel een nieuwe melodie (song 624) — veel goedgekeurd, zie §32
 188 bpm, lus 54 maten (69 s), 16 melodieën, herhaling 36%, 0 weggevallen noten, geen harde botsingen in de nieuwe delen. Binnen elk deel blijven het twee
 lijnen met een hoger slot, behalve D.
 | Deel | tijd | melodie | begeleiding |
@@ -318,3 +318,15 @@ lijnen met een hoger slot, behalve D.
 | E | 0:49 | nieuw: gesyncopeerde orgelmelodie, lage trompet eronder | andere kick, conga's |
 | F | 0:59 | nieuw: hoornmelodie, strijkers antwoorden | stampende kwarten, blokgolf-achtsten |
 | intro | 1:09 | 9a keert terug, op 1:17 weer A | |
+
+## 32. Feedback Jordi op ronde 13 (22 dec)
+"Ok er gaan een aantal dingen heel goed. De hoofdmelodie vanaf 12 tot 18 sec ong is echt precies die pokemon trainer akkoordprogressie.
+18 tot 28 ook, uitstekend. De 38 sec basrif ook tof, alleen de trombone etc voelen op random momenten geplaatst. 48 sec stuk voelt out
+of place. Daarna wel weer goed. Maar de intro hoeft niet opnieuw bij een loop. Dat is puur een intro"
+
+## 33. Ronde 14 (22 dec): vaste stoten, zonder deel E, intro uit de lus (song 624, `fu_trainer_battle.py`) — wacht op Jordi
+- **Ongewijzigd, noot voor noot:** intro, A, B, C (0:00–0:38) en F.
+- **D (0:38), basriff:** de bas is dezelfde; orgel en blokgolf spelen de hele riff mee. Trompet, hoorn en trombone spelen samen
+  alleen de stoot uit de intro (0-3-6), elke tweede maat op dezelfde plek; toms antwoorden steeds met dezelfde drie slagen.
+- **E (0:48, orgelmelodie) is geschrapt:** D en E eindigden allebei op A7, dus F sluit direct aan.
+- **Lus:** A tot en met F, 40 maten, 51 s (0:08–0:59); de intro klinkt alleen aan het begin. 0 weggevallen noten.

@@ -8016,3 +8016,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1759] - Realm Trio-thema: versie K, heldhaftiger en lager (22 dec)
 - Jordi over J: "Let op hoge tonen later in het nummer, daarnaast vind ik de akkoordprogressie nog net wat te melancholisch voor zon episch cool uitziend goden trio denk ik. Kijk daar eens naar".
 - Song 641 `MUS_FU_VS_TRIO_K` (`trio_theme.py k`): vorm van J; Em is het enige mineurakkoord (thema Em C, G D, C D, G C-D), na de intro niets boven B5. 0 wegvallende noten, 0 overlopen, piek 116/127. Preview `fu_vs_trio_nieuw_k.mp3`. Wacht op Jordi.
+
+### [v.0.0.1760] - Battle! Trainer, ronde 14: vaste koperstoten, intro uit de lus
+- Jordi over ronde 13: hoofdmelodie en 0:18–0:28 "uitstekend", basriff "tof", maar trombone "op random momenten geplaatst", 0:48 "out of place" en "de intro hoeft niet opnieuw bij een loop".
+- Koper in de basriff speelt nu elke tweede maat dezelfde stoot (uit de intro); het orgeldeel op 0:48 is geschrapt; de lus (51 s) begint bij de hoofdmelodie. De goedgekeurde delen zijn noot voor noot gelijk; 0 weggevallen noten.

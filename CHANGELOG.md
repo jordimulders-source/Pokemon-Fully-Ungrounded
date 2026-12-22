@@ -7325,7 +7325,13 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Alles akkoord".
 - Learnsets, TM's en egg moves van Sloshie, Saunowman en Yetitowel in de ROM en de battle sim (voluit in `docs/concept/POKEMON.md`). Yetitowel leert Sauna Session bij de evolutie (lv 38). Egg moves: Ice Shard, Freeze-Dry, Mist, Bestow, Flail, Belly Drum.
 
-### [v.0.0.1607] - Batango compleet
+### [v.0.0.1607] - Krickestro: signature move Concerto
+- Jordi: "Concerto lijkt me tof, maak daar een goede animatie bij en zorg dat die iets meer scaled, want nu is die vrij zwak toch? nog geen 90 per beurt".
+- **Concerto** (Fairy, special, geluid, 100%, 10 PP): drie beurten achter elkaar 60, 110 en 170 (was voorgesteld als 50/80/130; gemiddeld nu 113). Missen of Protect breekt het concert af. `EFFECT_CONCERTO`, test `test/battle/grounded/fu_concerto.c`.
+- Animatie r1 in drie delen: concertzaal, violen → koper → heel orkest met pauken en bekkens; Krickestro dirigeert op de maat. Eigen muziek per deel (songs 627–629, `tools/grounded/fu_concerto.py`), de gevechtsmuziek pauzeert zolang. Opnames in `docs/concept/moves/concerto/r1/`; wacht op Jordi.
+- Nieuwe tool `tools/grounded/maptools/movevideo.py`: neemt een move van meerdere beurten op met geluid, van beide kanten.
+
+### [v.0.0.1608] - Batango compleet
 - Jordi: "fruit vampire en contrary/unaware, akkoord verder, maar nog wat meer status moves". Batango in de game en de battle sim:
   - Fruit Vampire, Contrary / Unaware, 110/50/90/95/110/55 (510, HP/Atk/Def/SpA/SpD/Spe), 1,5 m / 20,0 kg, Pokédex, EXP 179, EV HP 2.
   - Emolga evolueert op lv 35: 's nachts Batango, anders Volugo.

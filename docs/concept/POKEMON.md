@@ -922,7 +922,9 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - A **Grand Symphony** (special, 50, 100%, 10 PP, raakt alle tegenstanders): het eigen team is het orkest; +10 power voor elke teamgenoot die nog kan vechten (max. 100 met een vol team).
   - B **Concerto** (special, 100%, 10 PP): drie delen, drie beurten achter elkaar: 50, 80 en een finale van 130; hij zit er zolang aan vast.
   - C **Concert Hall** (status, 10 PP): vijf beurten lang wordt het veld een concertzaal: geluidsmoves van iedereen 1,5× zo sterk.
-- **Open:** Pokédex, signature move (daarna eigen animatie), stats, maten, learnset, TM's, egg moves.
+- **Gekozen (Jordi, 22 dec, letterlijk):** "Concerto lijkt me tof, maak daar een goede animatie bij en zorg dat die iets meer scaled, want nu is die vrij zwak toch? nog geen 90 per beurt". In de ROM: **Concerto** (Fairy, special, geluid, 100%, 10 PP): drie beurten vast met 60, 110 en 170 (samen 340, gemiddeld 113). Missen, Protect of niet kunnen bewegen breekt het concert af; daarna begint het weer bij deel 1. Deel 1 krijgt met Technician 1,5× (90); met Maestro rekent hij met Attack. Test `test/battle/grounded/fu_concerto.c`.
+- **Animatie Concerto r1 (22 dec; wacht op Jordi):** per beurt een eigen deel van hetzelfde concert, met eigen orkestmuziek: `docs/concept/moves/concerto/r1/`.
+- **Open:** animatie r1, Pokédex, stats, maten; daarna learnset (met Concerto), TM's, egg moves.
 
 ### Lunacrim (evolutie van Lunatone, bloedmaan; Rock/Cosmic)
 - **Al besloten:** Rock/Cosmic (Jordi, 21 nov); "hij is nu de brokkelende blood moon. Hij behoudt alleen oog en neus" (Jordi, 22 nov, `sprites/lunatone_evo/SPEC.md`); signature Crimson Moon (Cosmic, special, 90/100, 10 PP, heelt de helft van de schade, ×1,5 's nachts; Jordi, 20 dec, `COSMIC.md`), in de code met animatie. Tegenhanger: Solclipse (Solrock).

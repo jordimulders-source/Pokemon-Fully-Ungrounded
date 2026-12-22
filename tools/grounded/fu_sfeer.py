@@ -333,35 +333,76 @@ def gang():
 # 616: alleen het dembow-ritme (Jordi, 22 dec: "maak voor de dembow eerst gewoon het dembow ritme ipv de battle theme").
 # Per 16e: tum op 0 4 8 12, pa op 3 6 11 14. Geen melodie, geen akkoorden. Vier proefjes van 8 maten.
 # ======================================================================================================================
-TUM, PA, TAK = 67, 68, 69
+TUM, PA, TAK, PA2, HAT, HAT_O, TIM_H, TIM_L, OUD = range(67, 76)
+# v3, old school (Jordi over v2: "kan je wat meer voor een old school reggaeton sound gaan? beetje Yo Voy van Zion y Lennox
+# achtig"): alleen de klank van die tijd (2004), eigen noten en akkoorden. Opgezocht: 95 bpm, dunne presetklanken uit Fruity
+# Loops, om de vier maten een andere snare, een timbalelijn over de dembow. v1 en v2 staan in git en in previews/.
+RI_CH = ['Dm', 'Bb', 'Gm', 'A']
+RI_BAS = {'Dm': ('D2', 'A1'), 'Bb': ('Bb1', 'F2'), 'Gm': ('G1', 'D2'), 'A': ('A1', 'E2')}
+RI_RIFF = {'Dm': 'A4:3 D5:3 F5:2 E5:3 D5:3 A4:2', 'Bb': 'Bb4:3 D5:3 F5:2 E5:3 D5:3 Bb4:2',
+           'Gm': 'G4:3 Bb4:3 D5:2 C5:3 Bb4:3 D5:2', 'A': 'A4:3 C#5:3 E5:2 G5:3 E5:3 C#5:2'}
+RI_AK = {'Dm': 'D4 F4 A4', 'Bb': 'D4 F4 Bb4', 'Gm': 'D4 G4 Bb4', 'A': 'C#4 E4 A4'}
+RI_NYL = {'Dm': 'D3:2 A3:2 D4:2 F4:2 A3:2 D4:2 F4:2 D4:2', 'Bb': 'Bb2:2 F3:2 Bb3:2 D4:2 F3:2 Bb3:2 D4:2 F4:2',
+          'Gm': 'G2:2 D3:2 G3:2 Bb3:2 D4:2 Bb3:2 G3:2 Bb3:2', 'A': 'A2:2 E3:2 A3:2 C#4:2 E4:2 C#4:2 A3:2 E3:2'}
+RI_STR = ['F4:10 E4:6', 'D4:16', 'Bb3:8 D4:8', 'C#4:8 E4:8', 'A4:10 G4:6', 'F4:16', 'G4:8 F4:8', 'E4:8 C#4:8']
+RI_TEGEN = ['D5:12 E5:4', 'F5:12 D5:4', 'D5:8 Bb4:8', 'C#5:12 E5:4', 'F5:12 E5:4', 'D5:12 F5:4', 'G5:8 D5:8', 'E5:16']
 
 
 def ritme():
-    a = Arr('dembow', 95, [('kick', 127, 120, 64, 'drum'), ('snare', 127, 112, 64, 'drum'), ('perc', 127, 84, 80, 'drum'),
-                           ('sub', 38, 92, 64, 'ds'), ('reese', 39, 60, 64, 'ds')])
+    a = Arr('dembow', 95, [('kick', 127, 80, 64, 'drum'), ('snare', 127, 127, 64, 'drum'), ('timb', 127, 110, 44, 'drum'),
+                           ('hat', 127, 127, 82, 'drum'), ('sub', 38, 44, 64, 'ds'), ('reese', 39, 46, 64, 'ds'),
+                           ('pizz', 45, 82, 50, 'ds'), ('pluck', 87, 40, 80, 'ds'), ('nyl', 24, 66, 48, 'ds'),
+                           ('str', 48, 40, 76, 'ds')])
+    I, A, B, C, END = 0, 4, 12, 20, 28
 
-    def maat(b, pa, fill=False):
-        drums(a, 'kick', b, [(0, 124), (4, 112), (8, 120), (12, 112)], TUM, ln=2)
-        plek = [(3, 112), (6, 122), (11, 112), (14, 124)]
-        if fill:                                           # laatste maat van de vier: de roffel loopt naar de 1
-            plek += [(12, 92), (13, 100), (15, 116)]
-        drums(a, 'snare', b, sorted(plek), pa, ln=1)
+    def maat(b, i, klap, breek):
+        drums(a, 'kick', b, [(0, 124), (4, 110), (8, 120)] + ([] if breek else [(12, 110)]), TUM, ln=2.5)
+        for x, v in ((3, 110), (6, 122), (11, 108), (14, 124)):
+            if not (breek and x > 11):
+                a.n('snare', b, x, 2, klap, v)
+        if breek:
+            for x, nt, v in ((12, TIM_H, 100), (13, TIM_H, 106), (14, TIM_H, 114), (15, TIM_L, 120)):
+                a.n('snare', b, x, 0.9, nt, v)
+        elif b % 2:                                        # timbalelijn over de dembow heen, om de maat
+            for x, nt, v in ((6, TIM_L, 80), (7, TIM_L, 66), (10, TIM_H, 84), (14, TIM_H, 92)):
+                a.n('timb', b, x, 0.9, nt, v)
+        for x in (2, 6, 10, 14):                           # hihat alleen naast de tel: leeg, zoals toen
+            a.n('hat', b, x, 0.7, HAT, 92 if x % 8 == 2 else 78)
 
-    def hoog(b):
-        drums(a, 'perc', b, [(x, 96 if x % 4 == 2 else 60) for x in range(0, 16, 2)], HH_C)
+    def bas(b, ch, breek):
+        r, k = RI_BAS[ch]
+        for x, ln, nm in ((0, 2.6, r), (3, 2.6, r), (6, 1.6, r), (8, 2.6, r)) + (() if breek else ((11, 2.6, r), (14, 1.6, k))):
+            a.n('sub', b, x, ln, p(nm), 112 if x in (0, 8) else 98)
+            a.n('reese', b, x, ln * 0.85, p(nm), 104 if x in (0, 8) else 90)
 
-    for i in range(8):
-        maat(i, PA)                                        # 1: kaal, snare
-        maat(8 + i, TAK)                                   # 2: kaal, timbale
-        maat(16 + i, PA if i < 4 else TAK, fill=i % 4 == 3)  # 3: wisselt om de 4 maten van klank, met hihat en roffel
-        hoog(16 + i)
-        maat(24 + i, PA if i < 4 else TAK, fill=i % 4 == 3)  # 4: met een simpele bas
-        hoog(24 + i)
-        r = ('C2', 'C2', 'Ab1', 'Bb1')[i % 4]
-        for part, v in (('sub', 112), ('reese', 92)):
-            seg(a, part, 24 + i, '%s:3 %s:3 r:2 %s:3 %s:3 r:2' % (r, r, r, r), 1, v, 0, 0.85)
+    # intro: riff en strijkers alleen, dan een roffel
+    for i, ch in enumerate(RI_CH):
+        seg(a, 'pizz', I + i, RI_RIFF[ch], 1, 100, 0, 0.9)
+        for nm in RI_AK[ch].split()[:2]:
+            a.n('str', I + i, 0, 15.4, p(nm), 78 + 5 * i)
+    for k, x in enumerate((8, 10, 12, 13, 14, 15)):
+        a.n('snare', I + 3, x, 0.9, TIM_H if k < 4 else TIM_L, 84 + 6 * k)
+    for deel, klappen in ((A, (OUD, TAK)), (B, (PA2, OUD)), (C, (TAK, PA))):
+        for i in range(8):
+            b, ch, breek = deel + i, RI_CH[i % 4], i in (3, 7)
+            maat(b, i, klappen[i // 4], breek)
+            bas(b, ch, breek)
+            if deel in (A, C):
+                seg(a, 'pizz', b, RI_RIFF[ch], 1, 104, 0, 0.9)
+            if deel == A and i % 2 == 0:                   # strijkersstoot op het ritme van de klap
+                for x in (3, 6):
+                    for nm in RI_AK[ch].split()[:2]:
+                        a.n('str', b, x, 1.6, p(nm), 96)
+            if deel == B:                                  # leeg deel: nylongitaar gebroken akkoorden, strijkers laag en lang
+                seg(a, 'nyl', b, RI_NYL[ch], 1, 96, 0, 0.95)
+                seg(a, 'str', b, RI_STR[i], 1, 92, 0, 0.97)
+            if deel == C:                                  # alles: strijkers een eigen lange lijn, synth-akkoorden naast de tel
+                seg(a, 'str', b, RI_TEGEN[i], 1, 96, 0, 0.97)
+                for x in (2, 10):
+                    for k, nm in enumerate(RI_AK[ch].split()):
+                        a.n('pluck', b, x, 1.4, p(nm), 92 - 4 * (2 - k))
     a.strict = STRICT
-    a.build(0, 32, ['kick', 'snare', 'sub', 'reese', 'perc'])
+    a.build(A, END, ['kick', 'snare', 'sub', 'reese', 'pizz', 'str', 'nyl', 'pluck', 'timb', 'hat'])
 
 
 # ======================================================================================================================

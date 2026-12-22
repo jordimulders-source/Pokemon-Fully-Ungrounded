@@ -182,6 +182,9 @@ Zelfde indeling en tijden als D; doorlopende bas en pauken, gedeelde motieven, o
 ## fu_vs_trio_nieuw_f.mp3: Realm Trio F, na de intro helemaal opnieuw (636, 22 dec)
 Drop op 0:12 met vol gitaarrefrein; indeling in `docs/concept/MUZIEK.md`.
 
+## Battle! Trainer, ronde 15 (22 dec): fu_vs_trainer_r15.mp3
+Hoorn in plaats van lage trompet op 0:08, volle basriff op 0:38, climax op 0:59. `docs/concept/muziek/TRAINER_BATTLE.md` §34–35.
+
 ## Battle! Trainer, ronde 14 (22 dec): fu_vs_trainer_r14.mp3
 Vaste koperstoten in de basriff, orgeldeel geschrapt, intro niet meer in de lus. `docs/concept/muziek/TRAINER_BATTLE.md` §32–33.
 
@@ -229,3 +232,8 @@ Indeling in `docs/concept/MUZIEK.md`.
 
 ## fu_bossa_village_v2.mp3 (613) en fu_dembow_ritme.mp3 (616), 22 dec
 Bossa nova-dorp na Jordi's feedback; het kale dembow-ritme (vier proefjes). Tijden: `docs/concept/MUZIEK.md` (onderaan).
+- `fu_dembow_ritme_v2.mp3` (616, 22 dec): zelfde ritme, nieuwe drums, met percussie, bas en akkoordstoten.
+
+## fu_vs_trio_nieuw_l.mp3: Realm Trio L, nieuw arrangement (642, 22 dec)
+Indeling in `docs/concept/MUZIEK.md`.
+- `fu_dembow_ritme_v3.mp3` (616, 22 dec): old school, met eigen riff in D-mineur.

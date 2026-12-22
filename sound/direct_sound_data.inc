@@ -9983,26 +9983,6 @@ DirectSoundWaveData_fu_schoon_zampona_79::
 	.incbin "sound/direct_sound_samples/fu/fu_schoon_zampona_79.bin"
 
 	.align 2
-DirectSoundWaveData_fu_schoon_nylon_52::
-	.incbin "sound/direct_sound_samples/fu/fu_schoon_nylon_52.bin"
-
-	.align 2
-DirectSoundWaveData_fu_schoon_nylon_64::
-	.incbin "sound/direct_sound_samples/fu/fu_schoon_nylon_64.bin"
-
-	.align 2
-DirectSoundWaveData_fu_schoon_charango_64::
-	.incbin "sound/direct_sound_samples/fu/fu_schoon_charango_64.bin"
-
-	.align 2
-DirectSoundWaveData_fu_schoon_charango_76::
-	.incbin "sound/direct_sound_samples/fu/fu_schoon_charango_76.bin"
-
-	.align 2
-DirectSoundWaveData_fu_schoon_charango_strum::
-	.incbin "sound/direct_sound_samples/fu/fu_schoon_charango_strum.bin"
-
-	.align 2
 DirectSoundWaveData_fu_schoon_bombo::
 	.incbin "sound/direct_sound_samples/fu/fu_schoon_bombo.bin"
 
@@ -10057,3 +10037,27 @@ DirectSoundWaveData_fu_dembow_pa::
 	.align 2
 DirectSoundWaveData_fu_dembow_tak::
 	.incbin "sound/direct_sound_samples/fu/fu_dembow_tak.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dembow_pa2::
+	.incbin "sound/direct_sound_samples/fu/fu_dembow_pa2.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dembow_hat::
+	.incbin "sound/direct_sound_samples/fu/fu_dembow_hat.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dembow_hat_open::
+	.incbin "sound/direct_sound_samples/fu/fu_dembow_hat_open.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dembow_timb_hi::
+	.incbin "sound/direct_sound_samples/fu/fu_dembow_timb_hi.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dembow_timb_lo::
+	.incbin "sound/direct_sound_samples/fu/fu_dembow_timb_lo.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dembow_oud::
+	.incbin "sound/direct_sound_samples/fu/fu_dembow_oud.bin"

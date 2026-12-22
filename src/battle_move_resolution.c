@@ -3403,6 +3403,7 @@ static enum MoveEndResult MoveEndProtectLikeEffect(struct BattleCalcValues *cv)
 
     if (gProtectStructs[cv->battlerAtk].chargingTurn
      || !IsBattlerAlive(cv->battlerAtk)
+     || GetMoveEffect(cv->move) == EFFECT_ROLLING_THUNDER // Project Grounded: breekt erdoorheen, dus ook geen Spiky Shield e.d.
      || CanBattlerAvoidContactEffects(cv->battlerAtk, cv->battlerDef, cv->abilities[cv->battlerAtk], cv->holdEffects[cv->battlerAtk], cv->move))
     {
         gBattleScripting.moveendState++;

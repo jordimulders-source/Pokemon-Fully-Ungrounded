@@ -65,3 +65,17 @@ Aanleiding: Jordi over trio I: "Betere melodie maar is nu weer gek dat het conti
 - Herhaling op een ander instrument bestaat (Vs. Trainer, Vs. Gym Leader), maar dan één keer per stuk, niet het hele nummer door. Vs. Rival, Vs. Regi en de meeste Kanto-nummers wisselen vrijwel nooit.
 - Kyogre/Groudon, Rayquaza en Regi herhalen veel (70-75%), maar houden daarbij grotendeels hetzelfde instrument en zijn kort.
 - Trio I: het begin van de roep 5 keer (inclusief canon), 7 van de 8 herhalingen op een ander instrument.
+
+## Klopt het dat één dragend instrument het probleem is? (22 dec, `tools/grounded/drager_studie.py`)
+Jordi: "nee bedoel meer geen instrument dat heel het nummer wil dragen", "want daar loop ik telkens tegenaan" "als ik iets afkeur", "in ungrounded is dat wel anders", "maar een fluit is mogelijk een beter dragend nummer dan een wiebelende gitaar die geen gitaar is". Gemeten op 17 Ungrounded-nummers (de meeste goedgekeurd), 3 goede nummers van nu, en 13 afgekeurde of niet gekozen nummers.
+
+| mediaan | aandeel vaakste drager | aantal dragers | zonder drager | andere lijnen met eigen ritme |
+|---|---|---|---|---|
+| Ungrounded | 45% | 4 | 6% | 1,9 |
+| goed in Fully Ungrounded | 59% | 4 | 0% | 1,8 |
+| afgekeurd | 48% | 3 | 0% | 1,4 |
+
+- **Aandeel alleen verklaart het niet:** Shaymin (85%), Zinnia (90%) en Altiplano (72% één programma) hebben ook één duidelijke drager en zijn goedgekeurd.
+- **Kleine verschillen:** de goede nummers hebben wat meer andere lijnen en meer dragers, en in Ungrounded vaker stukken zonder drager (Regi-honden 23-30%, Wattson 29%, Wallace 29%). Geen harde grens (Samba heeft 1,7 andere lijnen).
+- **Niet te meten uit de noten:** of de klank echt is en past ("1 fluitje" in Samba, "een gitaar die geen gitaar is" in K).
+- **Elektrische gitaar in de goede nummers:** geen in Altiplano en Mamallpa; Keccles 8 maten korte droge riffjes met bends. Trio K: 45 maten melodie zonder bend.

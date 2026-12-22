@@ -324,9 +324,31 @@ lijnen met een hoger slot, behalve D.
 18 tot 28 ook, uitstekend. De 38 sec basrif ook tof, alleen de trombone etc voelen op random momenten geplaatst. 48 sec stuk voelt out
 of place. Daarna wel weer goed. Maar de intro hoeft niet opnieuw bij een loop. Dat is puur een intro"
 
-## 33. Ronde 14 (22 dec): vaste stoten, zonder deel E, intro uit de lus (song 624, `fu_trainer_battle.py`) — wacht op Jordi
+## 33. Ronde 14 (22 dec): vaste stoten, zonder deel E, intro uit de lus (song 624) — "steeds dichterbij", zie §34
 - **Ongewijzigd, noot voor noot:** intro, A, B, C (0:00–0:38) en F.
 - **D (0:38), basriff:** de bas is dezelfde; orgel en blokgolf spelen de hele riff mee. Trompet, hoorn en trombone spelen samen
   alleen de stoot uit de intro (0-3-6), elke tweede maat op dezelfde plek; toms antwoorden steeds met dezelfde drie slagen.
 - **E (0:48, orgelmelodie) is geschrapt:** D en E eindigden allebei op A7, dus F sluit direct aan.
 - **Lus:** A tot en met F, 40 maten, 51 s (0:08–0:59); de intro klinkt alleen aan het begin. 0 weggevallen noten.
+
+## 34. Feedback Jordi op ronde 14 (22 dec)
+"we komen steeds dichterbij, vanaf 8 seconden is 1 van de twee tonen, de lagere, niet zo mooi, ik weet niet of dat brass of gitaar is,
+maar dat is een toon die verder niet voorkomt, die speelt niet lekker samen met de ander. Vanaf 38 sec lijken tov de vorige keer dingen
+weggevallen te zijn, maar weet het niet zeker omdat ik nu op speakers luister en eerst op headphones. Het stuk vanaf 48 sec mag nog naar
+een climax toewerken net voor de restet"
+
+## 35. Ronde 15 (22 dec): hoorn in A, volle basriff, climax (song 624, `fu_trainer_battle.py`) — GOEDGEKEURD
+- **A (0:08):** de lage lijn was de trompet, een octaaf omlaag gezet (A3–F4). Dezelfde noten nu op de hoorn, die ook in de intro, B, C
+  en F speelt; even sterk als de strijkers.
+- **D (0:38):** klopt, in ronde 14 waren trombone, pauken, toms en bombo uitgedund. Trombone speelt nu de hele riff mee (behalve waar de
+  stoot valt), pauken, toms en bombo spelen elke maat hetzelfde figuur. Het orgel is er weer uit (geen stemmen vrij).
+- **G (0:59, nieuw, 4 maten):** climax. Het hoornmotief van F klimt per maat (Bb–C–Dm), trompet erbij, slagwerk elke maat dichter; op A7 de
+  stoot uit de intro (0-3-6), dan een strijkersloop met roffel terug naar A.
+- F zelf is ongewijzigd. Lus 44 maten, 56 s (0:08–1:04). 0 weggevallen noten.
+
+## 36. Jordi over ronde 15 (22 dec)
+"ik vind hem voor nu uitstekend". Ronde 15 is de versie; niet meer wijzigen tenzij Jordi iets noemt. Nog niet gekoppeld aan trainergevechten
+(die gebruiken de keuze in het optiemenu, `src/battle_music_options.c`: Hoenn of Kanto).
+
+Daarna: "of het echt een trainer battle is of misschien gym leader, moet blijken nadat ik die meermaals gehoord heb, maar het is iig een geslaagde battle theme".
+Rol (trainer of gym leader) dus open; niet koppelen tot Jordi kiest. "Battle! Trainer" is tot dan de werknaam.

@@ -560,7 +560,7 @@
 #define MUS_FU_VS_MAMALLPA_KOPER_EIND 621 // Fully Ungrounded: schets Battle! Mamallpa, zampoña's + koper, warme overgang vóór de loop (tools/grounded/mamallpa_theme.py)
 #define MUS_FU_VS_MAMALLPA_QUENA_B    622 // Fully Ungrounded: schets Battle! Mamallpa, zampoña's + quena, warm B-deel (tools/grounded/mamallpa_theme.py)
 #define MUS_FU_VS_MAMALLPA_QUENA_EIND 623 // Fully Ungrounded: schets Battle! Mamallpa, zampoña's + quena, warme overgang vóór de loop (tools/grounded/mamallpa_theme.py)
-#define MUS_FU_VS_TRAINER_A           624 // Fully Ungrounded: schets Battle! Trainer ronde 14, compleet nummer (tools/grounded/fu_trainer_battle.py)
+#define MUS_FU_VS_TRAINER_A           624 // Fully Ungrounded: Battle! Trainer, goedgekeurd (ronde 15) (tools/grounded/fu_trainer_battle.py)
 #define MUS_FU_VS_TRAINER_B           625 // Fully Ungrounded: schets Battle! Trainer ronde 9, afgevallen slot B (tools/grounded/fu_trainer_battle.py)
 // 626 vrij (was MUS_FU_VS_TRAINER_C, afgekeurde schets ronde 4)
 #define SE_FU_CONCERTO_1               627 // Fully Ungrounded: Concerto (Krickestro), deel 1 (tools/grounded/fu_concerto.py)
@@ -578,6 +578,7 @@
 #define MUS_FU_VS_TRIO_I             639 // Fully Ungrounded: Battle! Realm Trio I: G met logische akkoorden (tools/grounded/trio_theme.py)
 #define MUS_FU_VS_TRIO_J             640 // Fully Ungrounded: Battle! Realm Trio J: thema 2x, andere fase, terug (tools/grounded/trio_theme.py)
 #define MUS_FU_VS_TRIO_K             641 // Fully Ungrounded: Battle! Realm Trio K: J heldhaftiger en lager (tools/grounded/trio_theme.py)
+#define MUS_FU_VS_TRIO_L             642 // Fully Ungrounded: Battle! Realm Trio L: nieuw arrangement, gitaarriff + zampona/koor (tools/grounded/trio_theme.py)
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

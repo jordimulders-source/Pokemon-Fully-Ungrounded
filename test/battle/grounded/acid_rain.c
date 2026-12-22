@@ -12,13 +12,13 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Acid Rain hurts non-Poison, non-Steel Pokémon and heals Poison types")
 {
     GIVEN {
-        PLAYER(SPECIES_GRIMER) { HP(100); MaxHP(200); Moves(MOVE_ACID_RAIN); }
+        PLAYER(SPECIES_SEVIPER) { HP(100); MaxHP(200); Moves(MOVE_ACID_RAIN); }
         OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_ACID_RAIN); }
     } SCENE {
         MESSAGE("Acid rain started to fall!");
-        MESSAGE("Grimer soaks up\nthe acid rain. Delicious!");
+        MESSAGE("Seviper soaks up\nthe acid rain. Delicious!");
         MESSAGE("The opposing Wobbuffet is corroded\nby the acid rain!");
     } THEN {
         EXPECT_EQ(player->hp, 100 + 200 / 16);
@@ -28,7 +28,7 @@ SINGLE_BATTLE_TEST("Acid Rain hurts non-Poison, non-Steel Pokémon and heals Poi
 SINGLE_BATTLE_TEST("Acid Rain does not hurt Steel types")
 {
     GIVEN {
-        PLAYER(SPECIES_GRIMER) { Moves(MOVE_ACID_RAIN); }
+        PLAYER(SPECIES_SEVIPER) { Moves(MOVE_ACID_RAIN); }
         OPPONENT(SPECIES_STEELIX) { Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_ACID_RAIN); }

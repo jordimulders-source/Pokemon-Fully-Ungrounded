@@ -127,7 +127,7 @@ SINGLE_BATTLE_TEST("Combination hits 20, 20 and a critical 60")
 {
     s16 firstHit, secondHit, thirdHit;
     GIVEN {
-        PLAYER(SPECIES_HITMONCHAN);
+        PLAYER(SPECIES_HITMONTOP);
         OPPONENT(SPECIES_WOBBUFFET) { HP(500); MaxHP(500); }
     } WHEN {
         TURN { MOVE(player, MOVE_COMBINATION); }
@@ -154,7 +154,7 @@ SINGLE_BATTLE_TEST("Spinning Backfist ignores the target's Defense boosts", s16 
     PARAMETRIZE { move = MOVE_CELEBRATE; }
     PARAMETRIZE { move = MOVE_IRON_DEFENSE; }
     GIVEN {
-        PLAYER(SPECIES_HITMONCHAN) { Speed(1); }
+        PLAYER(SPECIES_HITMONTOP) { Speed(1); }
         OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
     } WHEN {
         TURN { MOVE(opponent, move); MOVE(player, MOVE_SPINNING_BACKFIST, criticalHit: FALSE); }
@@ -169,7 +169,7 @@ SINGLE_BATTLE_TEST("Spinning Backfist ignores the target's Defense boosts", s16 
 SINGLE_BATTLE_TEST("Spinning Backfist hits through a Substitute")
 {
     GIVEN {
-        PLAYER(SPECIES_HITMONCHAN) { Speed(1); }
+        PLAYER(SPECIES_HITMONTOP) { Speed(1); }
         OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SUBSTITUTE); MOVE(player, MOVE_SPINNING_BACKFIST); }

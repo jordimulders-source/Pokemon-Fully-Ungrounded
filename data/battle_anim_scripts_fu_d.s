@@ -39,6 +39,8 @@ gBattleAnimMove_Totality::
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 14, 0, RGB(1, 1, 5)
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, (F_PAL_ATTACKER | F_PAL_TARGET), 2, 8, 0, RGB(1, 1, 5)
 	waitforvisualfinish
+	unloadspritegfx ANIM_TAG_FU_ECLIPSE @ 0x2000 bytes: anders passen muur en glinstering er in doubles niet bij
+	unloadspritepal ANIM_TAG_FU_ECLIPSE
 	setalpha 0, 16
 	waitplaysewithpan SE_M_REFLECT, SOUND_PAN_ATTACKER, 4
 	createsprite gMagicCoatWallSpriteTemplate, ANIM_ATTACKER, 1, 40, 0, ANIM_TAG_ORANGE_LIGHT_WALL

@@ -11284,6 +11284,7 @@ bool32 CanMoveSkipAccuracyCalc(struct BattleCalcValues *cv, u32 weather, enum Re
 
     if (gBattleMons[battlerAtk].volatiles.battlerWithSureHit == battlerDef + 1
      || CanMoveSkipAccuracyCheck(battlerAtk, cv->move)
+     || (moveEffect == EFFECT_ROLLING_THUNDER && gProtectStructs[battlerDef].protected != PROTECT_NONE) // Project Grounded: raakt altijd door Protect heen
      || gBattleMons[battlerDef].volatiles.glaiveRush)
     {
         effect = TRUE;

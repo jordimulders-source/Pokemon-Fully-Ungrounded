@@ -182,6 +182,9 @@ Zelfde indeling en tijden als D; doorlopende bas en pauken, gedeelde motieven, o
 ## fu_vs_trio_nieuw_f.mp3: Realm Trio F, na de intro helemaal opnieuw (636, 22 dec)
 Drop op 0:12 met vol gitaarrefrein; indeling in `docs/concept/MUZIEK.md`.
 
+## Battle! Trainer, ronde 13 (22 dec): fu_vs_trainer_r13.mp3
+Vanaf 0:28 telkens een nieuwe melodie, opgebouwd zoals het Hoenn-trainerthema. `docs/concept/muziek/TRAINER_BATTLE.md` §30–31.
+
 ## Battle! Trainer, ronde 12 (22 dec): fu_vs_trainer_r12.mp3
 Ronde 11 met 0:08 en 0:38 een octaaf lager. `docs/concept/muziek/TRAINER_BATTLE.md` §28.
 

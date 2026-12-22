@@ -288,8 +288,33 @@ Harde botsingen (`tools/grounded/dissonantie.py`): A 8% → 0%, A' 9% → 0%. In
 ## 27. Feedback Jordi op ronde 11 (22 dec)
 "Vanaf 8 sec klinkt het gewoon irritant hoog, 28 sec en ertussen veel beter, maar 38 sec komt die hoge irritante toon weer terug."
 
-## 28. Ronde 12 (22 dec): 0:08 en 0:38 lager (song 624, `fu_trainer_battle.py`) — wacht op Jordi
+## 28. Ronde 12 (22 dec): 0:08 en 0:38 lager (song 624) — "wel wat beter", zie §29
 Alleen op 0:08 (A) en 0:38 (C) leidde de trompet hoog (D5–Bb5). Gemeten (`tools/grounded/schel.py`, 2–5 kHz): A 51,6 en C 51,1 dB, tegen 48,8 dB op 0:28.
 - A: trompet en strijkers allebei een octaaf lager.
 - C: trompet een octaaf lager, tweede stem van hoorn naar strijkers; een paar botsende noten eruit.
 Nu zijn A en C niet scheller dan 0:28. Intro, B (0:18), A' (0:28) en groove zijn niet veranderd. 0 weggevallen noten.
+
+## 29. Feedback Jordi op ronde 12 (22 dec)
+"Ja is wel wat beter, maar je doet nu hetzelfde als de realm trio, dezelfde melodie de hele tijd door andere instrumenten. Vergelijk
+dat met de hoenn en frlg trainer battles hoe zij een nummer opbouwen"
+
+## 30. Vergelijking opbouw (`tools/grounded/opbouw.py`, per 4 maten; `vorm_studie.py`)
+| | lus | melodieën | herhaling | opbouw |
+|---|---|---|---|---|
+| Hoenn (`vs_trainer`) | 64 maten | 13 | 43% | elke 8 maten een nieuwe melodie én andere begeleiding; een lijn komt één keer direct terug met een ander slot; basriff-deel (34–41), kaal deel (42–57), hoornmelodie over blokgolf (58–65), pas in 66–73 keert de intro terug |
+| FRLG (`rg_vs_trainer`) | 59 maten | 24 | 11% | vrijwel doorlopend nieuw; begeleiding verandert mee (16en, orgelloopjes, stoten) |
+| Ronde 12 | 36 maten | | | 0:28 was 100% gelijk aan 0:08; bas, orgel en drums liepen overal gelijk door |
+
+## 31. Ronde 13 (22 dec): elk deel een nieuwe melodie (song 624, `fu_trainer_battle.py`) — wacht op Jordi
+188 bpm, lus 54 maten (69 s), 16 melodieën, herhaling 36%, 0 weggevallen noten, geen harde botsingen in de nieuwe delen. Binnen elk deel blijven het twee
+lijnen met een hoger slot, behalve D.
+| Deel | tijd | melodie | begeleiding |
+|---|---|---|---|
+| intro | 0:00 | 9a | |
+| A | 0:08 | trompet + strijkers (ongewijzigd) | groove met orgel |
+| B | 0:18 | vraag en antwoord (ongewijzigd, op één basnoot na) | groove met orgel |
+| C | 0:28 | nieuw: strijkers met lange tonen, hoorn loopt ertussen | geen orgel, open drums |
+| D | 0:38 | nieuw: niemand leidt; basriff + trombone | toms en pauken, korte stoten, daarna blokgolf |
+| E | 0:49 | nieuw: gesyncopeerde orgelmelodie, lage trompet eronder | andere kick, conga's |
+| F | 0:59 | nieuw: hoornmelodie, strijkers antwoorden | stampende kwarten, blokgolf-achtsten |
+| intro | 1:09 | 9a keert terug, op 1:17 weer A | |

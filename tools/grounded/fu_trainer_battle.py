@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fully Ungrounded: Battle! Trainer. Ronde 12 (22 dec, standaard): intro 9a ("perfect!") + een gewoon
+"""Fully Ungrounded: Battle! Trainer. Ronde 13 (22 dec, standaard): intro 9a ("perfect!") + een gewoon
 trainergevecht: elk deel twee lijnen, de tweede sluit net wat hoger af (zoals Johto en Emerald). Geen eindbaasklank.
 Ronde 6 (argument `heel`): het hele nummer uit de intro gevormd.
 
@@ -95,11 +95,24 @@ R_B_CH = lijnen(['Dm', 'Dm', 'C', 'C'], 'A7')
 R_B_LAAG = lijnen(['D4:2 D4:2 D4:2 r:2 F4:2 E4:1 Eb4:1 D4:4', '', 'C4:2 C4:2 C4:2 r:2 E4:2 D4:1 C#4:1 C4:4', ''], '')
 R_B_HOOG = lijnen(['', 'A5:4 F5:2 G5:2 A5:8', '', 'G5:4 E5:2 F5:2 G5:8'], 'G5:4 A5:2 Bb5:2 C#6:8')
 R_B_TPT = lijnen(['r:6 A4:2 D5:8', 'F5:6 D5:2 A4:4 D5:4', 'r:6 G4:2 C5:8', 'E5:6 C5:2 G4:4 C5:4'], 'E5:6 C#5:2 A4:4 E5:4')
-R_C_CH = ['Bb', 'C', 'Dm', 'Dm', 'Bb', 'C', 'Eb', 'A7']
-R_C_M1 = ['D5:6 F5:6 D5:4', 'E5:6 G5:6 E5:4', 'F5:4 F5:4 D5:4 A4:4', 'D5:12 r:4',
-          'D5:6 F5:6 D5:4', 'E5:6 G5:6 E5:4', 'G5:6 Bb5:6 G5:4', 'A5:12 r:4']
-R_C_M2 = ['Bb4:6 Bb4:2 F4:8', 'C5:4 Bb4:2 C5:2 G4:8', 'A4:8 F4:8', 'D4:4 F4:4 A4:4 D5:4',
-          'Bb4:6 Bb4:2 F4:8', 'C5:4 Bb4:2 C5:2 G4:8', 'Eb5:6 Eb5:2 Bb4:8', 'C#5:4 E5:4 G4:4 A4:4']
+# Ronde 13: na A en B telkens een NIEUWE melodie met een andere begeleiding, zoals Emerald en FRLG (tools/grounded/opbouw.py)
+# C: strijkersduet, lange tonen; hoorn loopt ertussen
+R_C_CH = lijnen(['Gm', 'F', 'Eb', 'Dm'], 'A7')
+R_C_M1 = lijnen(['Bb4:8 D5:8', 'C5:12 A4:4', 'G4:8 Bb4:8', 'A4:16'], 'C#5:10 E5:6')
+R_C_M2 = lijnen(['r:4 G4:4 D4:4 G4:4', 'F4:4 A4:4 F4:4 C4:4', 'r:4 Eb4:4 G4:4 Eb4:4', 'F4:4 D4:4 F4:4 D4:4'], 'E4:4 G4:4 A4:8')
+# D: niemand leidt; basriff (halve tonen boven de grondtoon) + trombone, toms, stoten
+R_D_CH = ['Dm', 'Dm', 'Dm', 'Dm', 'F', 'F', 'Gm', 'A7']
+R_D_RIFF = [(0, 0, 3, 0, 5, 0, 3, 0), (0, 0, 7, 0, 5, 3, 0, -2)]
+R_D_RIFF_MAJ = [(0, 0, 4, 0, 7, 0, 4, 0), (0, 0, 7, 0, 4, 7, 4, 0)]
+# E: gesyncopeerde orgelmelodie; trompet laag met lange tonen
+R_E_CH = lijnen(['F', 'C', 'Dm', 'Bb'], 'A7')
+R_E_M1 = lijnen(['A4:2 C5:2 F5:4 r:2 C5:2 A4:4', 'G4:2 C5:2 E5:4 r:2 C5:2 G4:4', 'F4:2 A4:2 D5:4 r:2 A4:2 D5:4', 'D5:6 Bb4:6 F4:4'],
+                'C#5:6 E5:10')
+R_E_M2 = lijnen(['C4:6 F4:10', 'E4:6 C4:10', 'D4:6 F4:10', 'F4:8 D4:8'], 'E4:8 A4:8')
+# F: hoornmelodie, strijkers antwoorden in de gaten, blokgolf-achtsten
+R_F_CH = lijnen(['Bb', 'F', 'Gm', 'Dm'], 'A7')
+R_F_M1 = lijnen(['D4:6 F4:6 Bb4:4', 'A4:12 F4:4', 'G4:6 Bb4:6 G4:4', 'F4:12 r:4'], 'A4:6 C#5:10')
+R_F_M2 = lijnen(['r:8 D5:4 F5:4', 'C5:8 r:8', 'r:8 D5:4 Bb4:4', 'A4:8 D5:8'], 'r:8 E5:8')
 
 
 def build(name, bpm, intro=None):
@@ -176,7 +189,7 @@ def build(name, bpm, intro=None):
         for q, n, v in (((4, 57, 100), (5, 57, 88), (7, 53, 104), (12, 53, 100), (13, 50, 104), (15, 47, 112)) if k % 2 == 0 else
                         ((4, 57, 100), (5, 53, 92), (7, 50, 104), (10, 57, 100), (12, 53, 104), (13, 50, 108), (15, 47, 114))):
             a.n('tom', b, q, 0.9, n, v + vel)
-        drums(a, 'perc', b, [(0, 116), (6, 100), (11, 92)], BOMBO, ln=1.5)
+        drums(a, 'perc', b, [(0, 116), (6, 100), (11, 92)] if not intro or k % 4 != 3 else [(6, 100), (11, 92)], BOMBO, ln=1.5)
 
     def march(b, v0, v1):
         for q in (0, 2, 3, 4, 6, 7, 8, 10, 11, 12, 13, 14, 15):
@@ -201,10 +214,10 @@ def build(name, bpm, intro=None):
             mel(part, b, text, v + dv, legato=0.8, who=part == 'tpt')
 
     # ---- ronde 7: alleen de intro; het stuk van 2-4 s herhaalt ------------------------------------------------------------
-    def motif(b):                                             # maat 2 van de goedgekeurde intro
+    def motif(b, first=True):                                             # maat 2 van de goedgekeurde intro
         for part, sh, v in (('tpt', 0, 114), ('horn', -12, 108), ('str', 12, 100)):
             a.line(part, b, 'D5:2 D5:2 D5:2 r:2 F5:2 E5:1 Eb5:1 D5:4', vel=v, shift=sh, legato=0.7)
-        for pos in ((2, 4, 12) if b == 1 else (0, 2, 4, 12)):
+        for pos in ((2, 4, 12) if first else (0, 2, 4, 12)):
             a.n('timp', b, pos, 1, p('D2'), 112)
         drums(a, 'kit', b, [(0, 116), (2, 110), (4, 116), (12, 116)], KICK, ln=1)
         a.n('kit', b, 12, 2, CRASH, 96)
@@ -250,30 +263,76 @@ def build(name, bpm, intro=None):
             timp(b, ch, ((0, 0, 96),))
             comp(b, ch, off, vel=70)
 
-        delen = [('A', R_A_CH), ('B', R_B_CH), ("A'", R_A_CH), ('C', R_C_CH)]
-        ch_all = [c for _, x in delen for c in x] + ['Dm']
+        def achtsten(b, ch, v=58, lo=60):                     # blokgolf: gebroken akkoord (PSG, kost geen stem)
+            t = tones(ch, lo) + [tones(ch, lo)[0] + 12]
+            for j in range(8):
+                a.n('sqA', b, j * 2, 1.4, t[(0, 1, 2, 3, 2, 1, 2, 1)[j]], v + (12 if j % 4 == 0 else 0))
+
+        def hats(b, v=48):
+            for k in range(8):
+                a.n('hat', b, k * 2 + 1, 0.5, 88, v if k % 2 else v - 8)
+
+        delen = [('A', R_A_CH), ('B', R_B_CH), ('C', R_C_CH), ('D', R_D_CH), ('E', R_E_CH), ('F', R_F_CH)]
+        ch_all = [c for _, x in delen for c in x] + ['A7']
         for i, ch in enumerate(ch_all[:-1]):
-            b, k, deel = 6 + i, i % 8, delen[i // 8][0]
+            b, k, deel, nx = 6 + i, i % 8, delen[i // 8][0], ch_all[i + 1]
             if deel == 'A':                                   # laag: hoge trompet als leider is "irritant hoog" (Jordi, ronde 11)
                 mel('tpt', b, R_A_M1[k], 112, -12); mel('str', b, R_A_M2[k], 104, -12)
-            elif deel == "A'":                                # rollen omgedraaid: strijkers het thema, hoorn eronder
-                mel('str', b, R_A_M1[k], 116); mel('horn', b, R_A_M2[k], 88, -12)
+                onder(b, ch, nx, fill=k == 7, leid=False)
             elif deel == 'B':
                 for part, v in (('horn', 88), ('trb', 100)):
                     mel(part, b, R_B_LAAG[k], v, legato=0.8, who=part == 'horn' and k % 2 == 0)
                 mel('str', b, R_B_HOOG[k], 112, who=k % 2 == 1)
                 mel('tpt', b, R_B_TPT[k], 96)
-            else:
-                mel('tpt', b, R_C_M1[k], 112, -12); mel('str', b, R_C_M2[k], 104)
-            onder(b, ch, ch_all[i + 1], fill=k == 7, leid=deel == 'B')
+                onder(b, ch, nx, fill=k == 7, leid=k != 7)
+            elif deel == 'C':                                 # geen orgel, geen snare op 4: ruimte
+                mel('str', b, R_C_M1[k], 114, legato=0.97); mel('horn', b, R_C_M2[k], 88)
+                bass(b, ch, nx, 92, False)
+                drums(a, 'kit', b, [(0, 104), (6, 72), (8, 98)], KICK, ln=1)
+                drums(a, 'kit', b, [(12, 96)] if k < 7 else [(8, 70), (10, 84), (12, 92), (14, 100), (15, 108)], SNARE)
+                hats(b, 44); timp(b, ch, ((0, 0, 100), (6, 0, 78)))
+            elif deel == 'D':
+                q0 = root(ch)
+                rif = (R_D_RIFF if ch in ('Dm', 'Gm') else R_D_RIFF_MAJ)[k % 2]
+                for j, iv in enumerate(rif):
+                    a.n('bass', b, j * 2, 1.5, q0 + iv, 116 if j % 4 == 0 else 104)
+                    if j in (0, 2, 4, 6):
+                        a.n('trb', b, j * 2, 1.2, place(CH[ch][0], 45) + iv, 100)
+                line2(b, ch, k, -6)
+                drums(a, 'kit', b, [(0, 112), (8, 104)], KICK, ln=1); hats(b)
+                if k % 4 == 1:
+                    stabs(b, ch, (8, 11), 94)
+                elif k % 4 == 3:
+                    stabs(b, ch, (0, 3, 6), 98)
+                if k >= 4:
+                    achtsten(b, ch, 62); drums(a, 'kit', b, [(4, 100), (12, 104)], SNARE)
+            elif deel == 'E':
+                mel('organ', b, R_E_M1[k], 122, legato=0.8); mel('tpt', b, R_E_M2[k], 104)
+                bass(b, ch, nx, 98, False)
+                drums(a, 'kit', b, [(0, 112), (3, 80), (6, 92), (10, 100)], KICK, ln=1)
+                drums(a, 'kit', b, [(4, 106), (12, 106)] + ([(13, 84), (14, 96), (15, 106)] if k == 7 else [(9, 42), (15, 44)]), SNARE)
+                hats(b); timp(b, ch, ((0, 0, 92),))
+                for q, n, v in ((2, CONGA_S, 70), (6, CONGA_O, 88), (10, CONGA_S, 66), (14, CONGA_O, 84)):
+                    a.n('perc', b, q, 0.75, n, v)
+            else:                                             # F: stampende kwarten eronder
+                mel('horn', b, R_F_M1[k], 98, legato=0.95); mel('str', b, R_F_M2[k], 106)
+                bass(b, ch, nx, 96, False); achtsten(b, ch, 60, 62)
+                drums(a, 'kit', b, [(0, 110), (4, 88), (8, 104), (12, 88)], KICK, ln=1)
+                drums(a, 'kit', b, [(4, 92), (12, 96)] + ([(13, 84), (14, 96), (15, 106)] if k == 7 else []), SNARE)
+                hats(b); timp(b, ch, ((0, 0, 100), (12, 0, 84)))
         e = 6 + len(ch_all) - 1
-        for k in range(4):                                    # terug naar de twee groovelijnen van 9a, dan opnieuw A
+        run(e, timpani=False)                                 # de hele intro keert terug (9a), dan opnieuw A
+        for j in range(15):
+            a.n('timp', e, j, 0.9, p('A1'), 60 + j * 3)
+        a.n('kit', e, 0, 2, CRASH, 100); motif(e + 1)
+        e += 2
+        for k in range(4):
             groove(e + k, k % 2 == 1, fill=k == 3, slot=k == 3)
             if k == 2:
                 answer(e + k, 0)
         a.build(6, e + 4, ORDER)
         print('  ' + ', '.join('%s %.1f s' % (n, b * 240 / bpm) for n, b in
-                               [(d[0], 6 + 8 * i) for i, d in enumerate(delen)] + [('groove', e), ('loop', e + 4)]))
+                               [(d[0], 6 + 8 * i) for i, d in enumerate(delen)] + [('intro terug', e - 2), ('loop', e + 4)]))
         return
 
     # ---- intro 1-4: ronde 4, ongewijzigd ---------------------------------------------------------------------------------

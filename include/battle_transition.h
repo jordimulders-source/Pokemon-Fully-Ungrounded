@@ -66,6 +66,9 @@ enum BattleTransition
     B_TRANSITION_KECCLES, // Project Grounded: Keccles, lab vol schoolborden, de camouflage golft weg
     B_TRANSITION_CLASS_INTRO, // Project Grounded (class_intros.h): lichte intro per trainerklasse
     B_TRANSITION_MAMALLPA, // Fully Ungrounded: Mamallpa (src/data/mamallpa_intro.h)
+    B_TRANSITION_KUNTURAY, // Realm Trio, src/data/realm_intro.h
+    B_TRANSITION_PUMAKAY,
+    B_TRANSITION_YAKURAY,
     B_TRANSITION_REGIAQUA, // Fully Ungrounded: stippenpatroon zoals de andere Regi's
     B_TRANSITION_REGICOSMO,
     B_TRANSITION_COUNT

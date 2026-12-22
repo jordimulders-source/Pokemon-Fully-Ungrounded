@@ -7676,7 +7676,31 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuw Key Item Boombox (₽3000): Rotom wordt DJ Rotom en leert Flash Cannon; nog eens gebruiken maakt er weer gewone Rotom van. Icoon: `tools/grounded/rotom_appliance_icons.py`.
 - **Bug opgelost:** Microwave Oven, Washing Machine, Refrigerator, Electric Fan en Lawn Mower gaven sinds de expansion-update wel de move, maar niet de vorm. In de emulator getest met Boombox en Lawn Mower.
 
-### [v.0.0.1685] - Rufflet-lijn (regional): Harpiary met Iron Talons in de ROM, lore en Pokédex
+### [v.0.0.1685] - Revelation Dance kleurt per type
+- Jordi: "Ja, kleur Revelation Dance per type". De bloemen, bollen, golf, klap en ring nemen de kleur van het type van de move aan (`src/battle_anim_fu_revelation_dance.c`); Normal houdt het oude geel. Opgenomen met alle zeven Oricorio's en met de tegenstander als gebruiker: `docs/concept/moves/revelation_dance/r1/`.
+
+### [v.0.0.1686] - Pick a Card: power 90 naar 80
+- Jordi: "Verlaag de power maar naar 80". De vier bijeffecten blijven gelijk; animatie r1 goedgekeurd.
+
+### [v.0.0.1687] - Jynx (regional) helemaal compleet
+- Jordi: "Allemaal akkoord, zet maar in de ROM". Learnset, TM's (32), categorie Siren, 1,4 m / 32,0 kg en Pokédex in de ROM en de battle sim, geen `// VOORLOPIG` meer; animatie r1 van Siren Song goedgekeurd. Egg moves lopen via Smoochum.
+
+### [v.0.0.1688] - Mamallpa: begonnen (technische velden)
+- Jordi: "Mamallpa bouwen". In de ROM en de battle sim: catch rate 3, EXP 340, EV's 3 Sp. Atk, Slow, genderloos, geen eieren.
+- Voorstellen ronde 1 (stats, ability, signature move, categorie, maten, lore, Pokédex, learnset, TM's) in `docs/concept/POKEMON.md` → Mamallpa; wachten op Jordi. Al die waarden staan nog als `// VOORLOPIG` in de ROM.
+
+### [v.0.0.1689] - Petrify: ontbrekende sectieregel, `make check` linkt weer
+- `data/battle_anim_scripts_fu_petrify.s` miste `.section script_data`; de testbuild brak daardoor bij het linken. Animatie ongewijzigd.
+
+### [v.0.0.1690] - Realm Trio helemaal compleet
+- Jordi: "Akkoord" op de animaties (Sunfall, Reclaim, Undertow), learnsets en TM's van Kunturay, Pumakay en Yakuray. Geen `// VOORLOPIG` meer.
+
+### [v.0.0.1691] - Gevechtsintro's voor Kunturay, Pumakay en Yakuray (r1)
+- Jordi: "Bouw nu een gevechtsintro voor alle 3". Drie eigen intro's van 6 seconden op hun thema (`MUS_FU_VS_TRIO_D`): `B_TRANSITION_KUNTURAY`, `B_TRANSITION_PUMAKAY`, `B_TRANSITION_YAKURAY`, automatisch bij `BattleSetup_StartLegendaryBattle`. In de game en de battle sim-build.
+- Kunturay komt boven de wolken uit de zon en duikt brandend; bij Pumakay groeit een kale mijn terug tot bos; bij Yakuray loopt de kaart onder water en gaat de poort van de onderwereld open.
+- Code `src/data/realm_intro.h`, art `tools/grounded/realm_intro.py`, video's in `docs/concept/intros/<naam>/r1/`. Wacht op Jordi.
+
+### [v.0.0.1692] - Rufflet-lijn (regional): Harpiary met Iron Talons in de ROM, lore en Pokédex
 - Jordi: "Harpiary moet een unieke build tov Braviary zijn, maar idd zelfde stat totaal. Verder prima, bedenk jij maar lore". In de ROM en de battle sim: Keen Eye / Sheer Force → Tough Claws / Stakeout, lv 34, Eaglet / Iron Talon, maten, technische velden, lore en Pokédex.
 - Stats Harpiary nu een trage, gepantserde beuker: 80/135/115/40/85/55 (HP/Atk/Def/SpA/SpD/Spe, 510). Stats, learnsets, TM's en egg moves staan als `// VOORLOPIG` (`POKEMON.md` → Rufflet-lijn).
 - Nieuwe signature **Iron Talons** (Steel, fysiek, 65, 100%, 10 PP; dubbele kracht op de helft van de HP of lager; test `fu_iron_talons.c`) met eigen animatie r1: vier stalen klauwen grijpen, en knijpen door als de kracht verdubbelt. Wacht op Jordi.

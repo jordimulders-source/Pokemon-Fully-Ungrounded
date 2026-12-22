@@ -7455,3 +7455,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Invulling van Claude (wacht op Jordi): chakana, melkweg, akkerterrassen, cantuta's en de kleur per wereld. Geen gezicht en geen Pokémon-sprite in beeld.
 - Art volledig uit `tools/grounded/mamallpa_intro.py`; opnemen met beeld en geluid: `tools/grounded/maptools/introvideo.py`. Video: `docs/concept/intros/mamallpa/r1/`.
 - Gemeten in de emulator: geen weggevallen beelden (alleen tijdens het laden, als het zwart is); kaart en speler staan er na het gevecht weer. Game en battle sim bouwen; ±14,8 MB vrij.
+
+### [v.0.0.1633] - Realm Trio (Kunturay, Pumakay, Yakuray): voorstellen ronde 1
+- Besluiten van november gebundeld, zwaktes uit de typetabel en eerste voorstellen (stats, abilities, signature moves, categorie, maten) in `POKEMON.md` → Realm Trio (open). Alleen documenten.

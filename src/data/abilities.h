@@ -129,6 +129,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 7,
     },
 
+    [ABILITY_RHYTHMIC] = // FU: Hitmongroove
+    {
+        .name = _("Rhythmic"),
+        .description = COMPOUND_STRING("Sound moves raise Speed."),
+        .aiRating = 7,
+    },
+
     [ABILITY_CAFFEINE_KICK] = // FU: Guaraneye-lijn
     {
         .name = _("Caffeine Kick"),

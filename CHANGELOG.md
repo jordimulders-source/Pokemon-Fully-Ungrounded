@@ -7570,3 +7570,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Hydrothermal. Fire stone. Verder A, signature move too much idd". Nieuwe ability **Hydrothermal** (Vileplume; regen versterkt zijn Fire-moves ×1,5 in plaats van ze te halveren; test `fu_hydrothermal.c`), AI ziet regen als voordeel.
 - In de ROM en de battle sim: stats gelijk aan het origineel (320 / 395 / 505), Swift Swim / Run Away → Stench / Flame Body → Hydrothermal / Flame Body, lv 21 en Fire Stone, categorie Seaweed / Lava Lump / Sea Vent, maten en technische velden. Geen signature move.
 - Pokédex, learnsets, TM's en egg moves staan als `// VOORLOPIG` in de ROM (`POKEMON.md` → Oddish-lijn, ronde 2).
+
+### [v.0.0.1662] - Pincurchin (regional): data in de ROM, nieuwe ability Contact Mine
+- Jordi: "480 bst, contact mine en toxic debris. Lore mag jij doen, verder A". Stats 70/110/120/75/90/15 (HP/Atk/Def/SpA/SpD/Spe), Contact Mine / Toxic Debris, Sea Mine, 0,5 m / 15,0 kg, geen signature move.
+- **Contact Mine** (nieuw): het eerste contact kost de aanvaller 1/3 van zijn max HP; na wisselen weer scherp. De AI houdt er rekening mee.
+- Lore, Pokédex, learnset (16 moves), 25 TM's en 4 egg moves (`POKEMON.md` → Pincurchin (regional)).

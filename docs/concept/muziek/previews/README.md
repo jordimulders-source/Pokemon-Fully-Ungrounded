@@ -268,3 +268,6 @@ Thema 0:17-0:34, percussie en climax (telkens eerst Jordi's opname), overgang 0:
 
 ## fu_trio_akkoorden_* en fu_trio_climax_melodie_kaal.mp3: Realm Trio P, alleen akkoorden (22 dec)
 Percussiestuk, climax a (akkoord per twee maten), climax b (per vier maten) en de kale climaxmelodie.
+
+## fu_trio_p5_*.mp3 en fu_vs_trio_nieuw_p5.mp3: Realm Trio P ronde 5 (650, 22 dec)
+Galoppercussie a (alleen slagwerk en bas) en b (band speelt zacht mee), climax vanaf de kale melodie.

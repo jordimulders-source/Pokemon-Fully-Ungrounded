@@ -111,3 +111,5 @@ Lees vóór componeren, samples, muziekagents of muziekmerges (en `tools/grounde
 - **Percussie die Jordi voordoet is geen kaal slagwerk:** alleen pauken, kick en toms op vol volume werd "bijna hardcore"; de band speelt het ritme mee, zacht, en de kick alleen op de tel.
 - **Klopt een stuk niet en is het moeilijk te benoemen, haal alles weg en laat eerst alleen de akkoorden horen** (`akkoorden.py`; idee van Jordi). Elke maat een ander akkoord onder zijn melodie = "hele andere akkoordprogressie"; begin met een akkoord per twee of vier maten.
 - **Geneuriede tonen meten t.o.v. zijn eigen grondtoon in dezelfde zin** en over meerdere clips middelen, niet per noot afronden op de toonladder.
+- **Eerst de kale melodie laten goedkeuren, dan pas arrangeren, en na elke laag controleren of ze nog voorop staat** (Realm Trio-climax: de tonen klopten drie rondes lang, maar akkoordwissels per maat, koor en hoorns op gelijk volume maakten hem onherkenbaar).
+- **Slagen op een toon in een geneuriede clip kunnen drums zijn:** vraag het na (Jordi: "sneller wordende drums").

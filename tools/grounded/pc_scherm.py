@@ -83,26 +83,24 @@ for y in range(256):
     for x in range(256):
         if (x+y)%48>=24:im.putpixel((x,y),2)
 wb('stripes.bin',S.kaart(im,3));P3=[NAVY,NAVY,(38,43,67)];print('banen',S.bewaar('stripes.png',P3))
-# ---- BG2: de box; elke wallpaper is een kleur ----
-KL=[('Forest',(56,144,88)),('City',(88,112,168)),('Desert',(208,152,72)),('Savanna',(152,152,48)),('Crag',(152,104,72)),('Volcano',(208,72,48)),
- ('Snow',(96,168,208)),('Cave',(112,88,144)),('Beach',(224,136,104)),('Seafloor',(48,80,176)),('River',(40,128,192)),('Sky',(112,136,216)),
- ('PolkaDot',(216,96,152)),('Pokecenter',(200,56,72)),('Machine',(112,120,136)),('Plain',(64,72,104))]
-# 1 donker, 2 vlak, 3 baan, 4 cel, 5 celrand, 6 kleur, 7 kleur donker, 8 kleur licht
-S=Set();im,d=nieuw(160,144,2)
-for y in range(16,144):
-    for x in range(160):
-        if (x+y)%48<24:im.putpixel((x,y),3)
-d.rectangle([0,0,159,15],fill=6);d.line([0,0,159,0],fill=8);d.rectangle([0,10,159,14],fill=7);d.line([0,15,159,15],fill=1)
-for j in range(5):
-    for i in range(6):vak(d,9+24*i,17+24*j,22,22,4,5)
-wb('box.bin',S.kaart(im,1));print('boxtegels',S.bewaar('box.png',[(0,0,0),DARK,NAVY,(38,43,67),CEL,RAND,TEAL,dark(TEAL,.85),light(TEAL,.4)]))
+# ---- BG2: de box; per wallpaper een titelbalk (palet 1) en een scene (palet 2), zie pc_wallpapers.py ----
+import pc_wallpapers as wp
+os.makedirs(G+'wallpapers',exist_ok=True)
 g=lambda c:'RGB(%d, %d, %d)'%tuple(v>>3 for v in c)
-o=['// Gemaakt door tools/grounded/pc_scherm.py: elke wallpaper is een kleur van dezelfde box','static const u16 sFuBoxPalettes[][2][16] =','{']
-for n,c in KL:
-    p=[(0,0,0),DARK,mix(NAVY,c,.16),mix(NAVY,c,.26),mix(CEL,c,.07),mix(RAND,c,.35),c,dark(c,.85),light(c,.4)]
-    o.append('    [WALLPAPER_%s] = {{%s}},'%({'PolkaDot':'POLKADOT','Pokecenter':'POKECENTER'}.get(n,n.upper()),', '.join(g(x) for x in p)))
-o+=['};','']
-open(R+'/src/data/fu_box_palettes.h','w').write('\n'.join(o))
+o=['// Gemaakt door tools/grounded/pc_scherm.py; de scenes staan in tools/grounded/pc_wallpapers.py','struct FuBoxWallpaper','{','    u16 palettes[2][16];','    const u32 *tiles;','    const u32 *tilemap;','};','']
+tabel=[]
+for naam,enum,kl,f in wp.LIJST:
+    S=Set();n=naam.lower()
+    im,d=nieuw(160,16,6);d.line([0,0,159,0],fill=8);d.rectangle([0,10,159,14],fill=7);d.line([0,15,159,15],fill=1)
+    k=S.kaart(im,1);sc,p=wp.vakjes(*f());k+=S.kaart(sc,2);wb('wallpapers/%s.bin'%n,k)
+    aantal=S.bewaar('wallpapers/%s.png'%n,p);assert aantal<=256,(naam,aantal);print(naam,aantal,end=' ')
+    o+=['static const u32 sFuBoxTiles_%s[] = INCGFX_U32("graphics/pokemon_storage/fu/wallpapers/%s.png", ".4bpp.smol");'%(naam,n),
+        'static const u32 sFuBoxTilemap_%s[] = INCGFX_U32("graphics/pokemon_storage/fu/wallpapers/%s.bin", ".smolTM");'%(naam,n)]
+    q=[(0,0,0),DARK]+[(0,0,0)]*4+[kl,dark(kl,.85),light(kl,.4)]
+    tabel.append('    [WALLPAPER_%s] =\n    {\n        .palettes = {{%s}, {%s}},\n        .tiles = sFuBoxTiles_%s,\n        .tilemap = sFuBoxTilemap_%s,\n    },'%(enum,', '.join(map(g,q)),', '.join(map(g,p)),naam,naam))
+print()
+o+=['','static const struct FuBoxWallpaper sFuBoxWallpapers[] =','{']+tabel+['};','']
+open(R+'/src/data/fu_box_wallpapers.h','w').write('\n'.join(o))
 # ---- pijlen naast de boxnaam: 3 wit, 10 zwart ----
 im,d=nieuw(8,32)
 for q,rij in enumerate((range(0,6),range(5,-1,-1))):

@@ -1078,7 +1078,7 @@ static const struct StorageMessage sMessages[] =
 {
     [MSG_WHAT_YOU_DO]          = {COMPOUND_STRING("What do you want to do?"),    MSG_VAR_NONE},
     [MSG_PICK_A_THEME]         = {COMPOUND_STRING("Pick a set."),       MSG_VAR_NONE},
-    [MSG_PICK_A_WALLPAPER]     = {COMPOUND_STRING("Pick a color."),        MSG_VAR_NONE},
+    [MSG_PICK_A_WALLPAPER]     = {COMPOUND_STRING("Pick a wallpaper."),        MSG_VAR_NONE},
     [MSG_IS_SELECTED]          = {gText_PkmnIsSelected,                          MSG_VAR_MON_NAME_1},
     [MSG_JUMP_TO_WHICH_BOX]    = {COMPOUND_STRING("Jump to which box?"),         MSG_VAR_NONE},
     [MSG_DEPOSIT_IN_WHICH_BOX] = {COMPOUND_STRING("Store in which box?"),      MSG_VAR_NONE},
@@ -1181,9 +1181,7 @@ static const union AffineAnimCmd *const sAffineAnims_ReleaseMon[] =
 };
 
 #include "data/wallpapers.h"
-#include "data/fu_box_palettes.h"
-static const u32 sFuBox_Gfx[] = INCGFX_U32("graphics/pokemon_storage/fu/box.png", ".4bpp.smol");
-static const u16 sFuBox_Tilemap[] = INCBIN_U16("graphics/pokemon_storage/fu/box.bin");
+#include "data/fu_box_wallpapers.h"
 
 static const u16 sUnusedColor = RGB(26, 29, 8);
 
@@ -5571,9 +5569,9 @@ static void LoadWallpaperGfx(u8 boxId, s8 direction)
     wallpaperId = GetBoxWallpaper(sStorage->wallpaperLoadBoxId);
     if (wallpaperId != WALLPAPER_FRIENDS)
     {
-        const u16 *pal = sFuBoxPalettes[wallpaperId][0];
+        const u16 *pal = sFuBoxWallpapers[wallpaperId].palettes[0];
 
-        CpuCopy16(sFuBox_Tilemap, sStorage->wallpaperTilemap, sizeof(sFuBox_Tilemap));
+        DecompressDataWithHeaderWram(sFuBoxWallpapers[wallpaperId].tilemap, sStorage->wallpaperTilemap);
         DrawWallpaper(sStorage->wallpaperTilemap, sStorage->wallpaperLoadDir, sStorage->wallpaperOffset);
 
         if (sStorage->wallpaperLoadDir != 0)
@@ -5581,7 +5579,7 @@ static void LoadWallpaperGfx(u8 boxId, s8 direction)
         else
             CpuCopy16(pal, &gPlttBufferUnfaded[BG_PLTT_ID(4) + BG_PLTT_ID(sStorage->wallpaperOffset * 2)], 2 * PLTT_SIZE_4BPP);
 
-        sStorage->wallpaperTiles = malloc_and_decompress(sFuBox_Gfx, &tilesSize);
+        sStorage->wallpaperTiles = malloc_and_decompress(sFuBoxWallpapers[wallpaperId].tiles, &tilesSize);
         LoadBgTiles(2, sStorage->wallpaperTiles, tilesSize, sStorage->wallpaperOffset << 8);
     }
     else
@@ -8168,7 +8166,7 @@ static const u8 *const sMenuTexts[] =
     [MENU_RELEASE]    = COMPOUND_STRING("Release"),
     [MENU_MARK]       = COMPOUND_STRING("Mark"),
     [MENU_JUMP]       = COMPOUND_STRING("Jump"),
-    [MENU_WALLPAPER]  = COMPOUND_STRING("Color"),
+    [MENU_WALLPAPER]  = COMPOUND_STRING("Wallpaper"),
     [MENU_NAME]       = COMPOUND_STRING("Name"),
     [MENU_TAKE]       = COMPOUND_STRING("Take"),
     [MENU_GIVE]       = gPCText_Give,
@@ -8193,7 +8191,7 @@ static const u8 *const sMenuTexts[] =
     [MENU_SEAFLOOR]   = COMPOUND_STRING("Seafloor"),
     [MENU_RIVER]      = COMPOUND_STRING("River"),
     [MENU_SKY]        = COMPOUND_STRING("Sky"),
-    [MENU_POLKADOT]   = COMPOUND_STRING("Pink"),
+    [MENU_POLKADOT]   = COMPOUND_STRING("Polka-Dot"),
     [MENU_POKECENTER] = COMPOUND_STRING("Pokécenter"),
     [MENU_MACHINE]    = COMPOUND_STRING("Machine"),
     [MENU_SIMPLE]     = COMPOUND_STRING("Simple"),

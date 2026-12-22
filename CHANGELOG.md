@@ -7276,5 +7276,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
   - Egg moves: Parting Shot, Memento, Tickle, Copycat.
 - Ability-naam Right of Might blijft. Lijn helemaal compleet (geen `// VOORLOPIG`).
 
-### [v.0.0.1597] - Ski Jump: animatie r1 goedgekeurd
+### [v.0.0.1597] - Batango: lore en voorstellen ronde 2
+- Lore en besluiten van Jordi vastgelegd (lv 35, naast elkaar met Volugo, geen signature move); nieuwe voorstellen voor categorie, Pokédex, abilities, stats, learnset en TM's in `POKEMON.md` → Volugo en Batango (open).
+
+### [v.0.0.1598] - Ski Jump: animatie r1 goedgekeurd
 - Jordi: "akkoord, dit vind ik een van de weinige sprites die mag bewegen". Alleen documenten.

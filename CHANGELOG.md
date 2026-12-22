@@ -7471,3 +7471,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1637] - Abra-lijn (regional): lore en voorstellen ronde 2
 - Lore van Jordi voor Abra, Kadabra en Alakazam vastgelegd; voorstellen voor abilities, een signature move met kaarten en Pokédex in `POKEMON.md` → Abra-lijn (open). Alleen documenten.
+
+### [v.0.0.1638] - Lotad-lijn (gaucho): voorstellen ronde 1
+- Uitgangspunt uit de repo, technische velden en voorstellen voor stats, abilities, evolutie, signature Malambo, categorie, maten en lore in `POKEMON.md` → Lotad-lijn (open). Alleen documenten.

@@ -8041,3 +8041,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Songs 613 `MUS_FU_BOSSA_VILLAGE`, 614 `MUS_FU_VS_GANG`, 615 `MUS_FU_RAINFOREST` (`tools/grounded/fu_sfeer.py`), alle drie in de jukebox; nog niet aan kaarten of trainers gekoppeld. Indeling per nummer in `docs/concept/MUZIEK.md`, previews in `docs/concept/muziek/previews/`.
 - Zeven nieuwe klanken in de gedeelde set: rhodes, vibrafoon, marimba, kalimba, sologitaar, synthbas en synthpluck.
 - Nieuwe meettool `tools/grounded/balans_per_deel.py` (balans per partij zonder test-ROM). 0 wegvallende noten, 0 overlopen. Eerste versies, wachten op Jordi.
+
+### [v.0.0.1764] - Bossa nova-dorp v2 en het kale dembow-ritme
+- Bossa nova-dorp herschreven na Jordi's feedback en een vergelijking met de dorpen van Hoenn (`docs/concept/muziek/DORPEN_STUDIE.md`): één motief, dalende bas, stil middendeel. Zelfde instrumenten.
+- Nieuw: `MUS_FU_DEMBOW` (616), alleen het dembow-ritme, met drie nieuwe drumklanken die op een kleine speaker hoorbaar zijn (drumkit 67-69).
+- Het regenwoudnummer blijft, als thema voor een dorp of stadje in de nacht (jukebox: "Town at Night").
+- Nieuwe tool: `tools/grounded/dorp_studie.py`.

@@ -10045,3 +10045,15 @@ DirectSoundWaveData_fu_reese::
 	.align 2
 DirectSoundWaveData_fu_nylonsolo::
 	.incbin "sound/direct_sound_samples/fu/fu_nylonsolo.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dembow_kick::
+	.incbin "sound/direct_sound_samples/fu/fu_dembow_kick.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dembow_pa::
+	.incbin "sound/direct_sound_samples/fu/fu_dembow_pa.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dembow_tak::
+	.incbin "sound/direct_sound_samples/fu/fu_dembow_tak.bin"

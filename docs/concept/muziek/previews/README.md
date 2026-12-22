@@ -226,3 +226,6 @@ Indeling in `docs/concept/MUZIEK.md`.
 
 ## fu_bossa_village.mp3, fu_vs_gang.mp3, fu_rainforest.mp3: eerste versies (613-615, 22 dec)
 Indeling in `docs/concept/MUZIEK.md`.
+
+## fu_bossa_village_v2.mp3 (613) en fu_dembow_ritme.mp3 (616), 22 dec
+Bossa nova-dorp na Jordi's feedback; het kale dembow-ritme (vier proefjes). Tijden: `docs/concept/MUZIEK.md` (onderaan).

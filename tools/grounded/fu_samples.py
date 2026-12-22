@@ -244,6 +244,31 @@ def kick():
     return norm(np.tanh(2.2 * a))
 
 
+def dembow_kick():
+    """De 'tum' van de dembow, hoorbaar op een kleine speaker (Jordi, 22 dec: "vrijwel niks dembow/reggaeton aan"; fu_kick zit voor
+    98% onder 250 Hz): zakt van 420 naar 78 Hz, stevig verzadigd zodat er boventonen tot ±1 kHz in zitten, korte tik."""
+    n = int(DRUM * 0.24)
+    t = np.arange(n) / DRUM
+    f = 78 + 340 * np.exp(-t / 0.016)
+    a = np.sin(2 * np.pi * np.cumsum(f) / DRUM) * np.exp(-t / 0.085)
+    a = np.tanh(3.5 * a) + 0.25 * np.tanh(9 * a) * np.exp(-t / 0.05)
+    a += 0.5 * lowpass(np.random.default_rng(1).standard_normal(n), 4000, DRUM) * np.exp(-t / 0.004)
+    return norm(a)
+
+
+def dembow_pa(body, ruis, duur):
+    """De 'pa' van de dembow: korte, droge snare met een toon (timbale-achtig) en een felle ruisklap, samengeperst."""
+    n = int(DRUM * duur)
+    t = np.arange(n) / DRUM
+    f = body * (1 + 0.5 * np.exp(-t / 0.008))
+    ph = 2 * np.pi * np.cumsum(f) / DRUM
+    a = (np.sin(ph) + 0.6 * np.sin(1.58 * ph) + 0.35 * np.sin(2.24 * ph)) * np.exp(-t / 0.045)
+    nz = np.random.default_rng(2).standard_normal(n)
+    nz = lowpass(highpass(nz, 900, DRUM), 6500, DRUM)
+    a = a / np.abs(a).max() + ruis * nz / np.abs(nz).max() * np.exp(-t / 0.055)
+    return norm(np.tanh(2.6 * a))
+
+
 def cajon(kind):
     """Cajón: 'bass' = doffe houten dreun (±85 Hz) met een tik; 'slap' = rand van het slagvlak: houtige 300 Hz-body
     plus ratelende snaren (ruis 1,5-6 kHz)."""
@@ -343,6 +368,9 @@ def bank():
     B['fu_synthpluck'] = ('pluck', 72, lambda: synthpluck(72))
     # slagwerk
     B['fu_kick'] = ('synth_drum', None, kick)
+    B['fu_dembow_kick'] = ('synth_drum', None, dembow_kick)
+    B['fu_dembow_pa'] = ('synth_drum', None, lambda: dembow_pa(215, 1.5, 0.2))
+    B['fu_dembow_tak'] = ('synth_drum', None, lambda: dembow_pa(470, 0.9, 0.16))
     B['fu_snare_rg'] = ('drum', None, lambda: drum_mix(((40, 1.0, 300), (37, 0.7, 0)), 0.25))
     B['fu_bombo'] = ('drum', None, lambda: drum_mix(((41, 1.0, -450), (35, 0.7, 0)), 0.7))
     B['fu_bombo_aro'] = ('drum', None, lambda: drum_mix(((37, 1.0, -200), (77, 0.5, -300)), 0.18))
@@ -523,12 +551,14 @@ DRUMKIT = [
     ('fu_apito', 60, 64, 60),                                                                              # 62
     ('stock:sc88pro_taiko', 60, 64, 0), ('stock:sd90_solo_snare', 64, 64, 120),
     ('fu_schoon_bombo', 60, 64, 120), ('fu_schoon_bombo_aro', 60, 64, 40),                                 # 65-66 schone set
+    ('fu_dembow_kick', 60, 64, 0), ('fu_dembow_pa', 60, 64, 0), ('fu_dembow_tak', 60, 64, 0),               # 67-69 dembow (kleine speaker)
                                # 63-64 rock
 ]
 DRUM_NAMES = ('36 dembow-kick, 37 dembow-snare, 38 clap, 39 bombo, 40 bombo-aro (rand), 41 cajón-bas, 42 cajón-slap,\n'
               '@ 43/44 bongó hoog/laag, 45 conga slap, 46 conga open, 47 tumba, 48/49 güiro lang/kort, 50 shaker,\n'
               '@ 51 claves, 52 cowbell, 53 crash, 54 caixa (snare), 55/56 hihat dicht/open, 57/58 surdo laag/hoog,\n'
-              '@ 59 tamborim, 60/61 agogô hoog/laag, 62 apito, 63 rock-kick (Emerald), 64 rock-snare (Emerald), 65/66 schone bombo/aro')
+              '@ 59 tamborim, 60/61 agogô hoog/laag, 62 apito, 63 rock-kick (Emerald), 64 rock-snare (Emerald), 65/66 schone bombo/aro,\n'
+              '@ 67 dembow-tum, 68 dembow-pa (snare), 69 dembow-tak (timbale)')
 
 
 def write_voicegroup():

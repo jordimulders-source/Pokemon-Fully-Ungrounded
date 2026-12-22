@@ -8280,3 +8280,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1814] - Battle! Gang versie 6: langere intro, doorlopende melodie, echte climax
 - Jordi over versie 5: "ik zou nog 1 loop erbij vet vinden"; de hoofdmelodie "zakt telkens een beetje in"; vanaf 26 s "weer een hoge toon die te lang een melodie wil spelen"; het hoogtepunt "wordt te vroeg afgekapt"; de call and response "gaat uiteindelijk ook te weinig echt een richting op".
 - Nieuw nummer 652 `MUS_FU_VS_GANG_CLIMAX` (`fu_sfeer.py gang7`): derde introloop, hoofdmelodie met doorlopend ritme, laag koperthema in plaats van de hoge lijn, langere opbouw naar een eigen climax van acht maten, call and response die steeds korter wordt. Preview `fu_vs_gang_climax_v6.mp3`.
+
+### [v.0.0.1815] - Realm Trio-thema: versie P ronde 6 (22 dec)
+- Song 650: percussiestuk is nu de percussie uit de goedgekeurde intro (charango-galop, bombo), met een eigen einde per regel; climax met de melodie op strijkers en trompet voorop, op hetzelfde ritme. Previews `fu_trio_p6_*`. Wacht op Jordi.
+- `tools/grounded/stemmeting.py`: meet of een melodie boven de begeleiding uitkomt.

@@ -7246,3 +7246,27 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe move Demolition (Water, fysiek, 60, 100%, 10 PP): sloopt zijn eigen dam, +30 power per laag. Tests in `test/battle/grounded/fu_demolition.c`.
 - Eigen animatie r1 (`data/battle_anim_scripts_fu_demolition.s`, `src/battle_anim_fu_demolition.c`), GIF's in `docs/concept/moves/demolition/r1/`.
 - In de game en de battle sim. Nog open: learnset en TM's (voorstel in `POKEMON.md` → Bibuilder).
+
+### [v.0.0.1591] - Sauna Session: een andere status houdt niemand meer wakker
+- Jordi: "dus idd alleen protect, substitute, insomnia niet, dan geberut er niks. en eens met dat Yetitowerl vast slaapt en de anderen niet".
+- Een burn, paralysis of gif wordt vervangen door slaap (zoals bij Rest) en wie al slaapt, heelt ook. Yetitowel slaapt een vast aantal beurten, de rest de gewone willekeurige duur.
+
+### [v.0.0.1592] - Hitmongroove: technische velden en nieuwe ability Rhythmic
+- Jordi: "Hitmongroove wil ik een ability geven die een +1 stat boost geeft bij elke sound move, ik denk +1 speed, erg leuk in double battles naast iemand die hyper voice doet ofzo, die kan je rhythmic noemen, signature move meer suggesties".
+- Nieuwe ability Rhythmic (`ABILITY_RHYTHMIC` = 343, "Sound moves raise Speed."): Speed +1 na elke sound move die iemand op het veld gebruikt (hijzelf, partner of tegenstander). In de game en de battle sim; test `test/battle/grounded/fu_rhythmic.c`.
+- Technische velden in de ROM en de battle sim (naar Hitmontop): catch rate 45, EXP 182, Medium Fast, 25 cycli, alleen mannelijk, Human-Like, kleur bruin.
+- Voorstellen (stats, evolutie, maten, categorie) en vijf nieuwe ideeën voor de signature move in `POKEMON.md` → Hitmongroove (open).
+
+### [v.0.0.1593] - Batucada: signature move van Hitmongroove met eigen animatie (r1)
+- Jordi: "nee rhythmic is de enige ability, batucada goed, bouw animatie". Rhythmic is de enige ability van Hitmongroove.
+- Nieuwe move Batucada (Ground, fysiek, 75, 100%, 10 PP, sound, raakt beide tegenstanders) in de game en de battle sim.
+- Animatie r1: drie trommels met stokken vallen voor de gebruiker neer en spelen een sambaritme, het veld pulseert groen/goud/blauw, muzieknoten en confetti, bij de slotslag barst de grond onder de tegenstanders open. Battlers blijven op hun plek. `data/battle_anim_scripts_fu_batucada.s`, `src/battle_anim_fu_batucada.c`, sprites uit `docs/concept/moves/batucada/maak_sprites.py`, GIF's (beide kanten en een dubbelgevecht) in `docs/concept/moves/batucada/r1/`. Wacht op Jordi.
+
+### [v.0.0.1594] - Hitmongroove: rug lager, lore
+- Jordi: "de hitmongroove sprite moet ietsje lager zitten". Rugsprite 5 px lager; `fu_data.json` kan `backPicYOffset` per soort overschrijven.
+- Lore van Jordi vastgelegd; voorstellen voor Pokédex, categorie, evolutie en learnset in `POKEMON.md` → Hitmongroove (open).
+
+### [v.0.0.1595] - Volugo en Batango: evolutie, stats, lore en Pokédex
+- Jordi: "op level 35 en naast elkaar, moeten 2 hele andere pokemon worden qua stats en moves. Reckless/Motor Drive akkoord, Batango anders, signature moves niet nodig."
+- In de ROM en de battle sim: Emolga evolueert op lv 35, overdag in Volugo en 's nachts in Batango. Volugo Wingsuit, Reckless / Motor Drive, 70/115/60/60/65/140 (HP/Atk/Def/SpA/SpD/Spe); Batango Upside Down, 105/55/95/115/100/40; Pokédex-teksten uit Jordi's lore.
+- Voorstellen voor Batango's abilities, beide learnsets en TM's in `POKEMON.md` → Volugo en Batango (open).

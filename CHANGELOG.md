@@ -7990,6 +7990,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Vorm van de Gen 3-gevechtsnummers nagemeten (`tools/grounded/vorm_studie.py`, uitkomst in `LAGEN_STUDIE.md`).
 - Song 640 `MUS_FU_VS_TRIO_J` (`trio_theme.py j`): thema altijd op gitaar, 2x, dan hoorn en zampoña's met eigen melodieën, dan 2x een octaaf hoger; lus naar het hoorndeel. 0 overlopen, piek 115/127; nog 13 slagwerk-/begeleidingsnoten die wegvallen. Preview `fu_vs_trio_nieuw_j.mp3`. Wacht op Jordi.
 
-### [v.0.0.1752] - Storm Front: animatie r5, de wolk zelf raakt
+### [v.0.0.1752] - Huacasa overworld r8: mos zoals op de gevechtssprite
+- Terrassen weer van steen; A met evenveel mos als de sprite, B iets meer (`docs/concept/sprites/tempel/overworld/r8/`). Alleen beelden, niets in de ROM.
+
+### [v.0.0.1753] - Huacasa overworld r9: voorste rij rechter
+- Alleen de voorste terrasrij heeft minder bocht (`docs/concept/sprites/tempel/overworld/r9/`). Alleen beelden, niets in de ROM.
+
+### [v.0.0.1754] - Storm Front: animatie r5, de wolk zelf raakt
 - Jordi over r4: "En nu lijkt het niet op water? Wat is eigenlijk hetgeen dat de schade veroorzaakt in deze aanval?" en daarna "De wolk zelf klinkt het meest logisch toch".
 - De windstrepen zijn weg. De wolkjes komen samen boven het doelwit, de wolk weerlicht, komt iets omhoog, stort op het doelwit en spat uiteen in kleine wolkjes. GIF's in `docs/concept/moves/storm_front/r5/`.

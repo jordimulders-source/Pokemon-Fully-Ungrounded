@@ -190,10 +190,10 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Gekozen (Jordi, 21 dec: "Alle A-opties akkoord", "en bouw animatie voor dubbel barrel"), in de ROM en de battle sim:** stats 110/85/105/135/80/25 (540; HP/Atk/Def/SpA/SpD/Spe), trage tank; nieuwe ability **Artillery** (bal- en bommoves x1,3) / Sniper; Octillery evolueert bij een level-up als hij Flash Cannon kent (lv 46, of eerder met de TM); categorie Artillery; 2,0 m / 180 kg; 50% vrouwelijk; Water 1/Water 2.
 - **Double Barrel (signature):** Steel, special, 2x 60, 100%, 10 PP. Balmove, dus Artillery versterkt hem (2x 78) en Bulletproof blokkeert hem (Jordi, 21 dec: "artillery hoort dat wel te versterken toch?"). Animatie r1: elk schot uit een ander tentakelkanon, het tweede zwaarder; GIF's in `docs/concept/moves/double_barrel/r1/`.
 - **Technische velden (Claude, 21 dec):** catch rate 45, EXP 270, EV Sp. Atk 3, Medium Fast en 20 cycli zoals Octillery.
-- **Voorstel (Claude, 21 dec; open):**
-  - Pokédex A "It is the ultimate underwater weapon. / It goes to war with whole tribes of / Water Pokémon, dead serious about it.", B "It carries a whole array of weapons it / can fire. It leads tribes of Water / Pokémon to war and never jokes about it."
+- **Pokédex, learnset, TM's (Jordi, 22 dec: "alles akkoord, zet het erin"), in de ROM; helemaal compleet, animatie r1 goedgekeurd:**
+  - Pokédex "It is the ultimate underwater weapon. / It goes to war with whole tribes of / Water Pokémon, dead serious about it."
   - Learnset: lv 0 Double Barrel; lv 1 Double Barrel, Water Spout, Sludge Bomb, Iron Defense, Acid Spray en alle lv 1-moves van Octillery (Octazooka, Gunk Shot, Rock Blast, Helping Hand, Water Gun, Wrap, Water Pulse, Focus Energy, Barrage); lv 12-62 gelijk aan Octillery; nieuw 66 Focus Blast, 70 Hydro Cannon.
-  - TM's: alle van Octillery + Shadow Ball, Dark Pulse, Dragon Pulse, Dazzling Gleam, Focus Blast, Heavy Slam. Egg moves: geen eigen (de lijn heeft ze via Remoraid).
+  - TM's: alle van Octillery (ook Seltzer Surge, Lager Lagoon, Vintage Spill, Laser Beam en de tutor-moves) + Shadow Ball, Dark Pulse, Dragon Pulse, Dazzling Gleam, Focus Blast, Heavy Slam. Egg moves: geen eigen (de lijn heeft ze via Remoraid).
 
 ### Koningstiran-lijn (Jordi, 5 nov)
 - **Besloten:** lijn "Inca-rangen, afkomst": **hatun runa** (gewone burger) → **awki** (kroonprins) → **Sapa Inca** (koning). Brainstorm en alternatieven in `IDEEEN.md`; schetsen in `docs/concept/ontwerp/koningstiran/` (v2 = richting).
@@ -926,7 +926,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 
 ### Lunacrim (evolutie van Lunatone, bloedmaan; Rock/Cosmic)
 - **Al besloten:** Rock/Cosmic (Jordi, 21 nov); "hij is nu de brokkelende blood moon. Hij behoudt alleen oog en neus" (Jordi, 22 nov, `sprites/lunatone_evo/SPEC.md`); signature Crimson Moon (Cosmic, special, 90/100, 10 PP, heelt de helft van de schade, ×1,5 's nachts; Jordi, 20 dec, `COSMIC.md`), in de code met animatie. Tegenhanger: Solclipse (Solrock).
-- **Technische velden (Claude, 21 dec):** catch rate 45, Fast en 25 cycli zoals Lunatone; EXP 260 zoals Farigiraf (ook een late evolutie van een losse soort). In de ROM.
+- **Technische velden (Claude, 21 dec):** Fast en 25 cycli zoals Lunatone; catch rate 30 en EXP 250 zoals tegenhanger Solclipse. In de ROM.
 - **Lunatone in de repo:** 90/55/115/105/95/30 (HP/Atk/Def/SpA/SpD/Spe, 490), alleen Levitate, genderloos, Mineral, 1,0 m / 168 kg, geen evolutie.
 - **Rock/Cosmic verdedigend (uit `types_info.h`):** zwak voor Fighting, Ground, Rock, Grass en Psychic; immuun voor Fairy; resisteert Fire (¼), Normal en Flying. Met Levitate valt Ground weg.
 - **Voorstellen ronde 1 (Claude, 21 dec; keuze open):**
@@ -935,7 +935,20 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Stats (HP/Atk/Def/SpA/SpD/Spe, alle 530) A 100/55/125/130/95/25 (trage beuker), B 110/55/120/115/110/20 (muur die zichzelf heelt), C 90/55/95/130/90/70 (afgebrokkeld: minder Defense, meer Speed).
   - Evolutie A lv 40 met Solrock in het team (Solclipse dan andersom), B lv 40 's nachts, C Moon Stone. Crimson Moon bij de evolutie.
   - Genderloos en Mineral zoals Lunatone; 1,5 m / 240,0 kg.
-- **Open:** lore van Jordi, daarna Pokédex; keuzes hierboven; learnset, TM's.
+- **Lore (Jordi, 21 dec, letterlijk):** "Lunacrim is een blood moon, maar wel in de laatste fase van zijn leven, steeds meer aan het afbrokkelen en verhitten, alsnog heeft die waarschijnlijk duizenden jaren" · "mensen zien het verschijnen van een lunacrim als een bad omen, maar het is een heel normaal proces, wat gek lijkt voor onze korte mensenlevens".
+- **Gekozen (Jordi, 21 dec, letterlijk):** "berserk akkoord" · "geen signature move nodig" · "evolutie A idd". In de ROM en de battle sim: Levitate / Berserk; Lunatone evolueert op lv 40 met Solrock in het team. Is Solrock al Solclipse, dan telt die ook (Claude: anders kan het paar niet allebei evolueren).
+- **Signature (Jordi, 21 dec, letterlijk):** "geen extra signature move". Crimson Moon blijft dus gewoon zijn signature.
+- **Solclipse** is in een apart gesprek uitgewerkt (Jordi, 21 dec: "solclipse heb ik in een apart gesprek aangepast"); de evolutie daar is hetzelfde, andersom. Solclipse is 550 (95/145/120/55/105/30), 2,0 m / 310,0 kg, categorie Eclipse.
+- **Voorstel Pokédex (Claude, 21 dec; open):**
+  - A "A blood moon in the last phase of its / life. It crumbles and grows hotter, yet / it likely has thousands of years left."
+  - B "People see it as a bad omen. In truth it / is a normal process that only seems odd / to those with short human lives."
+- **Voorstellen ronde 2 (Claude, 21 dec, gelijkgetrokken met Solclipse; vervangt ronde 1; open):**
+  - Categorie "Blood Moon" (Eclipse is al van Solclipse).
+  - Stats (HP/Atk/Def/SpA/SpD/Spe, alle 550) A 95/55/120/145/105/30 (spiegel van Solclipse), B 110/55/125/120/115/25 (muur die zichzelf heelt), C 90/55/100/145/90/70 (afgebrokkeld, sneller). Advies: A.
+  - Genderloos en Mineral zoals Lunatone; 2,0 m / 320,0 kg.
+  - Learnset: 0 Crimson Moon · 1 Crimson Moon, Lava Plume (hij verhit) · alles van Lunatone op dezelfde levels · nieuw 52 Heat Wave · 60 Gamma Burst.
+  - TM's: alles wat Lunatone kan: Calm Mind, Stored Power, Toxic, Hail, Hidden Power, Ice Beam, Blizzard, Hyper Beam, Light Screen, Protect, Rain Dance, Iron Head, Earthquake, Return, Psychic, Shadow Ball, Double Team, Reflect, Sandstorm, Stealth Rock, Nasty Plot, Facade, Secret Power, Rest, Trick Room, Weather Ball, Rock Tomb, Charge Beam, Icy Wind, Substitute, Baton Pass, Earth Power, Stone Edge, Power Gem, Flash; nieuw Flamethrower, Fire Blast, Heat Wave, Will-O-Wisp, Laser Beam, Heavy Slam. Genderloos, dus geen egg moves.
+- **Gekozen (Jordi, 22 dec, letterlijk):** "Alles overnemen" (alle adviezen, Pokédex A). In de ROM en de battle sim: Blood Moon, 95/55/120/145/105/30 (550), genderloos, Mineral, 2,0 m / 320,0 kg, Pokédex A, learnset en TM's zoals voorgesteld. Claude: EV Sp. Atk 3, Pokédex-schaal zoals Solclipse. **Helemaal compleet** (geen `// VOORLOPIG`).
 
 ### Skinguin (Delibird-evolutie, koningspinguïn op ski's; Ice/Flying → Ice/Water)
 - **Al besloten (19 nov, `IDEEEN.md` → Delibird-evolutie, `sprites/skinguin/SPEC.md`; Jordi, letterlijk):** "een pinguin met voeten als ski's"; "alsof die echt razendsnel van een piste afvliegt"; "de zak verdwijnt"; "hij wordt trouwens ice/water". De muts is "geen accessoire, maar echt zijn hoofdvorm".

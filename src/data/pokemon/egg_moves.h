@@ -6855,7 +6855,7 @@ static const u16 sGlyptitanEggMoveLearnset[] = {
 static const u16 sHitmongrooveEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
     MOVE_UNAVAILABLE,
 };
-static const u16 sKrassaultEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sKrassaultEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sShuppettoEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
@@ -6882,7 +6882,7 @@ static const u16 sKrickestroEggMoveLearnset[] = { // VOORLOPIG (moves in overleg
 static const u16 sSolclipseEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
     MOVE_UNAVAILABLE,
 };
-static const u16 sLunacrimEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sLunacrimEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sVolugoEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)

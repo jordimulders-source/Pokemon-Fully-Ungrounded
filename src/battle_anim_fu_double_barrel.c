@@ -89,9 +89,6 @@ void AnimTask_FuBarrelLoadPal(u8 taskId)
 {
     u32 i, slot;
 
-    // animTurn telt bij meervoudige treffers niet door; de teller staat op 1 bij het laatste schot
-    if (!IsContest())
-        gAnimMoveTurn = (gMultiHitCounter == 1);
     if (TryLoadPal(FUB_PAL))
     {
         slot = IndexOfSpritePaletteTag(FUB_PAL);

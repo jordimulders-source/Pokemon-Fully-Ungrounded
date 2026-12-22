@@ -929,8 +929,10 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - B **Concerto** (special, 100%, 10 PP): drie delen, drie beurten achter elkaar: 50, 80 en een finale van 130; hij zit er zolang aan vast.
   - C **Concert Hall** (status, 10 PP): vijf beurten lang wordt het veld een concertzaal: geluidsmoves van iedereen 1,5× zo sterk.
 - **Gekozen (Jordi, 22 dec, letterlijk):** "Concerto lijkt me tof, maak daar een goede animatie bij en zorg dat die iets meer scaled, want nu is die vrij zwak toch? nog geen 90 per beurt". In de ROM: **Concerto** (Fairy, special, geluid, 100%, 10 PP): drie beurten vast met 60, 110 en 170 (samen 340, gemiddeld 113). Missen, Protect of niet kunnen bewegen breekt het concert af; daarna begint het weer bij deel 1. Deel 1 krijgt met Technician 1,5× (90); met Maestro rekent hij met Attack. Test `test/battle/grounded/fu_concerto.c`.
-- **Animatie Concerto r1 (22 dec; wacht op Jordi):** per beurt een eigen deel van hetzelfde concert, met eigen orkestmuziek: `docs/concept/moves/concerto/r1/`.
-- **Open:** animatie r1, Pokédex, stats, maten; daarna learnset (met Concerto), TM's, egg moves.
+- **Animatie Concerto r1 goedgekeurd (Jordi, 22 dec: "Animatie goedgekeurd"):** per beurt een eigen deel van hetzelfde concert, met eigen orkestmuziek: `docs/concept/moves/concerto/r1/`.
+- **Voorstel learnset (Claude, 22 dec; open):** bij de evolutie Concerto · 1 Concerto, Growl, Bide, Struggle Bug, Bug Bite, Disarming Voice · 10 Fury Cutter · 14 Leech Life · 18 Sing · 22 Focus Energy · 26 Slash · 30 X-Scissor · 34 Screech · 42 Play Rough · 46 Bug Buzz · 50 Perish Song · 54 Swords Dance · 58 Hyper Voice · 64 Boomburst. Tot lv 34 gelijk aan Kricketune; met Maestro rekenen Concerto, Disarming Voice, Bug Buzz, Hyper Voice en Boomburst met Attack.
+- **Voorstel TM's (Claude, 22 dec; open):** alles van Kricketune plus Play Rough, Dazzling Gleam, U-turn en Snarl. Egg moves: geen, de lijn heeft ze nu ook niet.
+- **Open:** Pokédex, stats, maten, learnset, TM's.
 
 ### Lunacrim (evolutie van Lunatone, bloedmaan; Rock/Cosmic)
 - **Al besloten:** Rock/Cosmic (Jordi, 21 nov); "hij is nu de brokkelende blood moon. Hij behoudt alleen oog en neus" (Jordi, 22 nov, `sprites/lunatone_evo/SPEC.md`); signature Crimson Moon (Cosmic, special, 90/100, 10 PP, heelt de helft van de schade, ×1,5 's nachts; Jordi, 20 dec, `COSMIC.md`), in de code met animatie. Tegenhanger: Solclipse (Solrock).
@@ -995,7 +997,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Volugo, voorstel learnset (Claude, 22 dec; keuze open).** Geen vleugelslagmoves, want hij klappert niet: 0 Floaty Fall · 1 Floaty Fall, Tailwind, Defog, Detect, Thunder Shock · 4 Quick Attack · 7 Tail Whip · 10 Charge · 13 Spark · 16 Pursuit · 19 Double Team · 22 Shock Wave · 26 Electro Ball · 30 Acrobatics · 34 Light Screen · 36 Agility · 39 Take Down · 42 Wild Charge · 45 U-turn · 48 Updraft · 52 Brave Bird · 56 Double-Edge · 60 Extreme Speed · 64 Volt Tackle.
 - **Volugo, voorstel TM's (Claude, 22 dec; keuze open):** die van Emolga, plus Brave Bird, Updraft, Iron Head en Hyper Beam. Egg moves via Emolga.
 - **Lore Batango (Jordi, 22 dec, letterlijk):** "Batango heeft zoveel geglide dat die ontzettend comfortabel is geworden in op zijn kop hangen. Hij komt op een dag misschien 10% van de tijd in een normale positie terecht, hij vliegt zelfs ondersteboven"
-- **Batango, voorstellen ronde 2 (Claude, 22 dec; keuze open, vervangt ronde 1 voor Batango):**
+- **Batango, voorstellen ronde 2 (Claude, 22 dec; vervangt ronde 1 voor Batango):**
   - Categorie A "Upside Down", B "Fruit Vampire".
   - Pokédex: "It has glided so much that hanging / upside down became its favorite way to / live. It is upright for only a tenth of / the day and even flies on its head."
   - Abilities A nieuwe ability Inversion (werknaam: de typetabel werkt andersom voor aanvallen op hem) / Contrary, B Contrary / Unaware (bestaan allebei). Inversion: halve schade van Rock, Ice en Cosmic; dubbele van Fighting, Flying, Bug, Grass en Steel; Ground neutraal in plaats van immuun.
@@ -1003,7 +1005,8 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Maten 1,5 m / 20,0 kg.
   - Learnset: Topsy-Turvy bij evolutie en op lv 1; Emolga-moves op hetzelfde level zonder Agility; nieuw 38 Parabolic Charge, 43 Slack Off, 47 Giga Drain, 53 Air Slash, 58 Hurricane.
   - TM's: die van Emolga zonder U-turn en Wild Charge; erbij Giga Drain, Shadow Ball, Reflect, Trick Room, Hyper Beam, Updraft. Geen eigen egg moves (via Emolga).
-- **Open:** Batango ronde 2 hierboven; Volugo: stats bevestigen, learnset en TM's; evolutie overdag/'s nachts (staat zo in de ROM, voorstel van Claude, niet apart bevestigd).
+- **Besloten Batango (Jordi, 22 dec, letterlijk):** "fruit vampire en contrary/unaware, akkoord verder, maar nog wat meer status moves". Ronde 2 staat zo in de ROM en de battle sim: Fruit Vampire (veld vergroot naar 13 letters), Contrary / Unaware, de rest zoals voorgesteld (ook overdag/'s nachts), EXP 179, EV HP 2 (Claude). Extra statusmoves (keuze Claude): lv 1 Confuse Ray, 36 Yawn, 41 Eerie Impulse, 55 Strength Sap. **Batango is compleet** (geen `// VOORLOPIG`).
+- **Open:** Volugo: stats bevestigen, learnset en TM's.
 
 ### Bibuilder (Bibarel-evolutie, bouwvakker-bever; Water/Fighting)
 - **Al besloten (23–24 nov, `sprites/bibarel_evo/SPEC.md`):** "druk baasje, heel hard aan het werk, zoals echte bevers"; helm en tuinbroek zijn vacht, geknaagde stam als potlood, pylonstaart.

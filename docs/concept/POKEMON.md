@@ -1274,6 +1274,23 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Technisch:** de animatie van Revelation Dance is nu voor elke vorm geel; per type kleuren kan los hiervan.
 - **Open:** ronde 1 en de lore (Jordi); daarna Pokédex, learnsets, TM's en egg moves.
 
+### DJ Rotom (Rotom-vorm; Electric/Steel)
+- **Al besloten (22 okt–20 dec, `sprites/dj_rotom/SPEC.md`):** de boombox-vorm uit *Pokémon Pokopia*, extra Rotom-vorm naast de bestaande; Electric/Steel ("de speakerkast van metaal"); "hij hoort te zweven" (Jordi, 5 nov); eigen cry (remix van de Rotom-cry).
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** alle vijf apparaatvormen 50/65/107/105/107/86 (520), alleen Levitate, Plasma, 0,3 m / 0,3 kg, en dezelfde learnset als gewone Rotom. Vormwissel met een Key Item (Microwave Oven, Lawn Mower enz., ₽3000); de vorm leert dan zijn eigen move (Overheat, Hydro Pump, Blizzard, Air Slash, Leaf Storm).
+- **Technische velden (Claude, gelijk aan de andere vormen; nog niet in de ROM):** catch rate 45, EXP 182, EV Speed 1 / Sp. Atk 1, Medium Fast, genderloos (dus geen egg moves), Amorphous, 20 cycli, `enemyMonElevation` 6 (staat nu op 0, dus hij zweeft nog niet).
+- **Verdedigend (uit `types_info.h`):** ×4 van Cosmic, ×2 van Fire en Fighting; Ground zou ×4 zijn, maar Levitate maakt hem immuun; immuun voor Poison; Flying en Steel ×¼; Normal, Rock, Bug, Grass, Electric, Psychic, Ice, Dragon en Fairy ×½.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open, advies overal A):**
+  - Stats: A gelijk aan de andere vormen, 50/65/107/105/107/86 (520); B trager en harder, 60/55/107/120/107/71 (520).
+  - Abilities: A Levitate / Punk Rock (geluidsmoves ×1,3, halve schade van geluid; zonder Levitate is Ground wel ×4); B alleen Levitate, zoals de andere vormen.
+  - Eigen move (geleerd bij de vormwissel): A nieuwe move **Bass Drop** (Steel, special, 90, 100%, 10 PP, sound, beide tegenstanders; er is nog geen Steel-aanval met geluid); B Flash Cannon (bestaat al).
+  - Vormwissel: A nieuw Key Item **Boombox** (₽3000, werkt zoals de andere apparaten); B te vinden in de wereld, op een feest.
+  - Categorie: A Plasma (zoals alle Rotoms), B Stereo.
+  - Maten: 0,3 m / 0,3 kg, zoals alle Rotoms.
+  - Learnset: A die van Rotom met twee wissels: lv 35 Metal Sound (was Hex), lv 50 Overdrive (was Discharge); B precies die van Rotom.
+  - TM's: alles wat Rotom kan, plus Flash Cannon en Snarl.
+  - Lore en Pokédex (geen woorden van Jordi): A "Rotom slipped into a boombox and refuses / to leave. When it turns up the bass, the / whole street starts dancing, whether it / wants to or not." B "It takes no requests. It reads the mood / of the crowd, picks the next song itself / and sulks if anyone touches its volume / knob."
+- **Open:** alles hierboven; de verkoopplek van het item kan pas als de gebieden er zijn.
+
 ### Jynx (regional) (sirene; Smoochum → Jynx; Fairy/Dark)
 - **Al besloten (25 nov, `sprites/jynx_regional/SPEC.md`; Jordi, letterlijk):** "een regional form van jynx, gebaseerd op sirenes uit de odyssee"; "vogelvrouw, zoals in de odyssee"; Fairy/Dark; "Smoochum blijft gewoon" (Ice/Psychic, evolueert in deze Jynx). Geen nieuwe cry.
 - **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 65/50/35/115/95/95 (455); Oblivious / Forewarn; Smoochum evolueert op lv 30; Human Shape; 1,4 m / 40,6 kg.

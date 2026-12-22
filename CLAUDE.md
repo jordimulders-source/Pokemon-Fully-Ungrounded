@@ -168,6 +168,7 @@ Kort houden; details per soort in de SPEC's, oude lange versie in `docs/concept/
 - **Lotad-lijn (gaucho, 22 dec): begonnen**, voorstellen ronde 1 (stats, abilities, evolutie, signature Malambo, categorie, maten) en lore wachten op Jordi; nog niets in de ROM (`POKEMON.md` → Lotad-lijn).
 - **Oricorio-dansen (22 dec): begonnen**, voorstellen ronde 1 (stats, abilities, nectars, dansmoves) en lore wachten op Jordi; nog niets in de ROM (`POKEMON.md` → Oricorio-dansen).
 - **Staryu-lijn regional (22 dec): begonnen**, voorstellen ronde 1 (abilities, stats, evolutie, categorie, signature) en lore wachten op Jordi; nog niets in de ROM (`POKEMON.md` → Staryu-lijn).
+- **DJ Rotom (22 dec): begonnen**, voorstellen ronde 1 (stats, abilities, Bass Drop, Boombox-item, learnset, TM's, Pokédex) wachten op Jordi; nog niets in de ROM (`POKEMON.md` → DJ Rotom).
 - **Oddish-lijn regional (22 dec): begonnen**, voorstellen ronde 1 en de lore wachten op Jordi; nog niets in de ROM (`POKEMON.md` → Oddish-lijn).
 - **Pincurchin regional (22 dec): begonnen**, voorstellen ronde 1 (stats, abilities, signature, categorie, maten) en lore wachten op Jordi; nog niets in de ROM (`POKEMON.md` → Pincurchin (regional)).
 - **Poliwag-lijn regional (22 dec): begonnen**, voorstellen ronde 1 (abilities, stats, evolutie, categorie, maten, signature Quicksilver) en lore wachten op Jordi; nog niets in de ROM (`POKEMON.md` → Poliwag-lijn).

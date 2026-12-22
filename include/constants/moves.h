@@ -1041,6 +1041,7 @@ enum __attribute__((packed)) Move
     MOVE_RECLAIM, // FU: Pumakay
     MOVE_UNDERTOW, // FU: Yakuray
     MOVE_SIREN_SONG, // FU: Jynx (regional)
+    MOVE_BARTITSU, // FU: Mr. Prime
     MOVE_PETRIFY, // FU: Claydol (regional)
     MOVES_COUNT_GEN9,
 

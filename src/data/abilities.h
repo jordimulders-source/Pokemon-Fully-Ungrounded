@@ -115,17 +115,10 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .breakable = TRUE,
     },
 
-    [ABILITY_RHYTHMIC] = // FU: Hitmongroove
+    [ABILITY_FULL_THROTTLE] = // FU: Capykart
     {
-        .name = _("Rhythmic"),
-        .description = COMPOUND_STRING("Sound moves raise Speed."),
-        .aiRating = 7,
-    },
-
-    [ABILITY_ROCKET_START] = // FU: Capykart
-    {
-        .name = _("Rocket Start"),
-        .description = COMPOUND_STRING("Priority moves up Attack."),
+        .name = _("Full Throttle"),
+        .description = COMPOUND_STRING("Priority hits raise Attack."),
         .aiRating = 7,
     },
 
@@ -133,6 +126,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     {
         .name = _("Right of Might"),
         .description = COMPOUND_STRING("Raises Sp. Atk after KOs."),
+        .aiRating = 7,
+    },
+
+    [ABILITY_RHYTHMIC] = // FU: Hitmongroove
+    {
+        .name = _("Rhythmic"),
+        .description = COMPOUND_STRING("Sound moves raise Speed."),
         .aiRating = 7,
     },
 

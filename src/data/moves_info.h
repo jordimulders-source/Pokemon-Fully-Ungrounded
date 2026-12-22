@@ -26446,6 +26446,28 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_CrownFlare,
     },
 
+    [MOVE_SKI_JUMP] = // FU: signature Skinguin (Jordi, 21 dec: "akkoord met ski jump A")
+    {
+        .name = COMPOUND_STRING("Ski Jump"),
+        .description = COMPOUND_STRING(
+            "Jumps off a ski ramp. Does\n"
+            "more damage to a slower foe."),
+        .effect = EFFECT_ELECTRO_BALL, // power naar snelheid: 40/60/80/120/150
+        .power = 1,
+        .type = TYPE_ICE,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .contestEffect = CONTEST_EFFECT_BADLY_STARTLE_FRONT_MON,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_SkiJump, // FU: data/battle_anim_scripts_fu_ski_jump.s
+    },
+
     [MOVE_DECOY_DROP] = // FU: signature Guarangle (Jordi, 21 dec: "decoy drop goed")
     {
         .name = COMPOUND_STRING("Decoy Drop"),

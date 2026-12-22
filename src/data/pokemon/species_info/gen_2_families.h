@@ -7051,6 +7051,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .levelUpLearnset = sDelibirdLevelUpLearnset,
         .teachableLearnset = sDelibirdTeachableLearnset,
         .eggMoveLearnset = sDelibirdEggMoveLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 35, SPECIES_SKINGUIN, CONDITIONS({IF_KNOWS_MOVE_TYPE, TYPE_WATER})}), // FU: Skinguin (Jordi, 21 dec)
     },
 #endif //P_FAMILY_DELIBIRD
 

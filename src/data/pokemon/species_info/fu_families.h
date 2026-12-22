@@ -6892,9 +6892,11 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Cookie"),
         .height = 8,
         .weight = 345,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It is a real cookie, baked right through.\n"
+            "If one of its points breaks off, the\n"
+            "heat of its red core slowly bakes a\n"
+            "new one."),
         .pokemonScale = 326,
         .pokemonOffset = 1,
         .trainerScale = 256,
@@ -6951,9 +6953,11 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Iced Cookie"),
         .height = 11,
         .weight = 800,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It is a real cookie, covered in icing\n"
+            "and sprinkles. It decorates others as\n"
+            "well, and those it has decorated fight\n"
+            "with renewed strength."),
         .pokemonScale = 301,
         .pokemonOffset = 3,
         .trainerScale = 256,

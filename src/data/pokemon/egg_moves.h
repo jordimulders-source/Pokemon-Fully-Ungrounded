@@ -6983,10 +6983,10 @@ static const u16 sPincurchinRegionalEggMoveLearnset[] = {
     MOVE_BANEFUL_BUNKER,
     MOVE_UNAVAILABLE,
 };
-static const u16 sStaryuRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sStaryuRegionalEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sStarmieRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sStarmieRegionalEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sLotadGauchoEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)

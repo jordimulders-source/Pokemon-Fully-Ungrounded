@@ -7624,3 +7624,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1672] - Mime-lijn (regional): Pokédex, learnsets en TM's in de ROM
 - Jordi: "Mr Prime iets meer moves". Zes extra voor Mr. Prime: Coaching, Circle Throw, Slack Off (lv 1), Psycho Cut (54), Parting Shot (57), Swords Dance (64, ook TM).
 - Pokédex, learnsets en TM's van ronde 2 in de ROM en de battle sim; geen `// VOORLOPIG` meer. Egg moves lopen via Mime Jr.
+
+### [v.0.0.1673] - Gevechtsintro Mamallpa: terug naar r2 (22 dec)
+- Jordi over r3: "Niet beter en de berg is nu minder mooi vooraf al. Gewoon de vorige pakken dan?" Code en graphics staan weer precies op r2; r3 blijft alleen als video bewaard (`docs/concept/intros/mamallpa/r3/`).

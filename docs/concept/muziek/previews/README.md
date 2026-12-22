@@ -26,7 +26,7 @@ Elk instrument los. Per instrument: **goed / bijna / opnieuw**, en wat er niet k
 Kanttekeningen: de rasgueo is één sample met een kwintakkoord (grondtoon, kwint, octaven; geen terts), dus één
 kanaal per slag en bruikbaar onder mineur en majeur. Cavaquinho in de samba = deze rasgueo een octaaf hoger.
 
-## fu_altiplano_v2.mp3 (nieuwe mix, 22 dec; `fu_altiplano_oude_mix.mp3` = ervoor): route op de altiplano (612, 112 bpm, A-mineur pentatonisch, huayno)
+## fu_altiplano_v4.mp3 (22 dec; intro van 8,6 s, tijden hieronder +8,6 s; v2, v3 a/b en `oude_mix` = eerdere versies): route op de altiplano (612, 112 bpm, A-mineur pentatonisch, huayno)
 Goedgekeurd (22 dec), zonder de oude intro. 0 s A: zampoña solo · 17 s A2: quena + zampoña's in kwarten · 34 s B: relatief
 majeur, lange quena met vibrato, charango-tremolo, lichte groove · 51 s A3: tutti · 69 s terug naar A.
 Instrumenten: quena, 2 zampoña's, charango (rasgueo + tremolo), bas, gitaar-bordoneo, bombo + aro, chajchas (PSG). De wind (PSG) is eruit: dat was de distortion.
@@ -181,6 +181,9 @@ Zelfde indeling en tijden als D; doorlopende bas en pauken, gedeelde motieven, o
 
 ## fu_vs_trio_nieuw_f.mp3: Realm Trio F, na de intro helemaal opnieuw (636, 22 dec)
 Drop op 0:12 met vol gitaarrefrein; indeling in `docs/concept/MUZIEK.md`.
+
+## Battle! Trainer, ronde 12 (22 dec): fu_vs_trainer_r12.mp3
+Ronde 11 met 0:08 en 0:38 een octaaf lager. `docs/concept/muziek/TRAINER_BATTLE.md` §28.
 
 ## Battle! Trainer, ronde 11 (22 dec): fu_vs_trainer_r11.mp3
 Ronde 10 met een nieuwe hoofdmelodie (0:08 en 0:28) zonder dissonanten. `docs/concept/muziek/TRAINER_BATTLE.md` §26.

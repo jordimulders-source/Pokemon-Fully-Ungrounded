@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fully Ungrounded: Battle! Trainer. Ronde 11 (22 dec, standaard): intro 9a ("perfect!") + een gewoon
+"""Fully Ungrounded: Battle! Trainer. Ronde 12 (22 dec, standaard): intro 9a ("perfect!") + een gewoon
 trainergevecht: elk deel twee lijnen, de tweede sluit net wat hoger af (zoals Johto en Emerald). Geen eindbaasklank.
 Ronde 6 (argument `heel`): het hele nummer uit de intro gevormd.
 
@@ -96,10 +96,10 @@ R_B_LAAG = lijnen(['D4:2 D4:2 D4:2 r:2 F4:2 E4:1 Eb4:1 D4:4', '', 'C4:2 C4:2 C4:
 R_B_HOOG = lijnen(['', 'A5:4 F5:2 G5:2 A5:8', '', 'G5:4 E5:2 F5:2 G5:8'], 'G5:4 A5:2 Bb5:2 C#6:8')
 R_B_TPT = lijnen(['r:6 A4:2 D5:8', 'F5:6 D5:2 A4:4 D5:4', 'r:6 G4:2 C5:8', 'E5:6 C5:2 G4:4 C5:4'], 'E5:6 C#5:2 A4:4 E5:4')
 R_C_CH = ['Bb', 'C', 'Dm', 'Dm', 'Bb', 'C', 'Eb', 'A7']
-R_C_M1 = ['D5:6 F5:6 D5:4', 'E5:6 G5:6 E5:4', 'F5:4 E5:4 D5:4 A4:4', 'D5:12 r:4',
+R_C_M1 = ['D5:6 F5:6 D5:4', 'E5:6 G5:6 E5:4', 'F5:4 F5:4 D5:4 A4:4', 'D5:12 r:4',
           'D5:6 F5:6 D5:4', 'E5:6 G5:6 E5:4', 'G5:6 Bb5:6 G5:4', 'A5:12 r:4']
-R_C_M2 = ['Bb4:4 A4:2 Bb4:2 F4:8', 'C5:4 Bb4:2 C5:2 G4:8', 'A4:8 F4:8', 'D4:4 F4:4 A4:4 D5:4',
-          'Bb4:4 A4:2 Bb4:2 F4:8', 'C5:4 Bb4:2 C5:2 G4:8', 'Eb5:4 D5:2 Eb5:2 Bb4:8', 'C#5:4 E5:4 G4:4 A4:4']
+R_C_M2 = ['Bb4:6 Bb4:2 F4:8', 'C5:4 Bb4:2 C5:2 G4:8', 'A4:8 F4:8', 'D4:4 F4:4 A4:4 D5:4',
+          'Bb4:6 Bb4:2 F4:8', 'C5:4 Bb4:2 C5:2 G4:8', 'Eb5:6 Eb5:2 Bb4:8', 'C#5:4 E5:4 G4:4 A4:4']
 
 
 def build(name, bpm, intro=None):
@@ -254,8 +254,8 @@ def build(name, bpm, intro=None):
         ch_all = [c for _, x in delen for c in x] + ['Dm']
         for i, ch in enumerate(ch_all[:-1]):
             b, k, deel = 6 + i, i % 8, delen[i // 8][0]
-            if deel == 'A':                                   # trompet + strijkers, even sterk
-                mel('tpt', b, R_A_M1[k], 112); mel('str', b, R_A_M2[k], 104)
+            if deel == 'A':                                   # laag: hoge trompet als leider is "irritant hoog" (Jordi, ronde 11)
+                mel('tpt', b, R_A_M1[k], 112, -12); mel('str', b, R_A_M2[k], 104, -12)
             elif deel == "A'":                                # rollen omgedraaid: strijkers het thema, hoorn eronder
                 mel('str', b, R_A_M1[k], 116); mel('horn', b, R_A_M2[k], 88, -12)
             elif deel == 'B':
@@ -264,8 +264,8 @@ def build(name, bpm, intro=None):
                 mel('str', b, R_B_HOOG[k], 112, who=k % 2 == 1)
                 mel('tpt', b, R_B_TPT[k], 96)
             else:
-                mel('tpt', b, R_C_M1[k], 112); mel('horn', b, R_C_M2[k], 90)
-            onder(b, ch, ch_all[i + 1], fill=k == 7, leid=deel not in ('A', "A'"))
+                mel('tpt', b, R_C_M1[k], 112, -12); mel('str', b, R_C_M2[k], 104)
+            onder(b, ch, ch_all[i + 1], fill=k == 7, leid=deel == 'B')
         e = 6 + len(ch_all) - 1
         for k in range(4):                                    # terug naar de twee groovelijnen van 9a, dan opnieuw A
             groove(e + k, k % 2 == 1, fill=k == 3, slot=k == 3)

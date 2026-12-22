@@ -24,3 +24,19 @@ voice_group fu_zampona_keysplit
 	voice_directsound 60, 0, DirectSoundWaveData_fu_zampona_67, 255, 0, 255, 185
 	voice_directsound 60, 0, DirectSoundWaveData_fu_zampona_79, 255, 0, 255, 185
 
+voice_group fu_schoon_nylon_keysplit
+	voice_directsound 60, 0, DirectSoundWaveData_fu_schoon_nylon_52, 255, 0, 255, 200
+	voice_directsound 60, 0, DirectSoundWaveData_fu_schoon_nylon_64, 255, 0, 255, 200
+
+voice_group fu_schoon_charango_keysplit
+	voice_directsound 60, 0, DirectSoundWaveData_fu_schoon_charango_64, 255, 0, 255, 175
+	voice_directsound 60, 0, DirectSoundWaveData_fu_schoon_charango_76, 255, 0, 255, 175
+
+voice_group fu_schoon_quena_keysplit
+	voice_directsound 60, 0, DirectSoundWaveData_fu_schoon_quena_69, 255, 0, 255, 190
+	voice_directsound 60, 0, DirectSoundWaveData_fu_schoon_quena_81, 255, 0, 255, 190
+
+voice_group fu_schoon_zampona_keysplit
+	voice_directsound 60, 0, DirectSoundWaveData_fu_schoon_zampona_67, 255, 0, 255, 185
+	voice_directsound 60, 0, DirectSoundWaveData_fu_schoon_zampona_79, 255, 0, 255, 185
+

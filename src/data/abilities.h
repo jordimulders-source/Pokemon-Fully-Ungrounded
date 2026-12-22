@@ -226,6 +226,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 7,
     },
 
+    [ABILITY_AFTERGLOW] = // FU: Gengas (Jordi, 22 dec: "verder alles akkoord")
+    {
+        .name = _("Afterglow"),
+        .description = COMPOUND_STRING("Stronger moves on turn one."),
+        .aiRating = 7,
+    },
+
     [ABILITY_MAESTRO] = // FU: Krickestro
     {
         .name = _("Maestro"),

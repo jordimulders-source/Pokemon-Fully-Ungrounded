@@ -178,3 +178,23 @@ toms en kleur 2–10% in de volste maten.
 ## 13. Feedback Jordi op ronde 4 (19 dec): gestopt
 "wat je nu doet is gewoon niet meer te redden, het nummer is veel te snel en je blijft elke keer opnieuw dezelfde fout maken. Alles tot 5 sec is top, maar daarna gaat die super overhaast door naar elke keer dezelfde instrument die veel te lang dezelfde melodie aanhoudt, stop maar even want ik denk niet dat het jou nog gaat lukken, in een ander gesprek over de mamallpa theme hebben we nu wel een doorbraak"
 - De intro (tot 5 s) is goed. Het thema ligt stil; bij een nieuwe poging eerst de doorbraak uit het Mamallpa-gesprek lezen (`mamallpa_theme.py`, `docs/lessen/MUZIEK.md`).
+
+## 14. Ronde 5 (22 dec): van scratch, twee melodieën tegelijk (songs 624–625, `fu_trainer_battle.py`) — wacht op Jordi
+Jordi (22 dec): "Doe een nieuwe poging voor een trainer battle theme". Van ronde 4 blijft alleen de intro (D-mineur, 188 bpm);
+alleen de laatste twee tellen zijn een roffel in achtste triolen geworden. Die zijn even lang als de 16en op 141 bpm.
+- **Tempo:** loop op **141 bpm (A)** of **160 bpm (B)**; dezelfde noten. Song 626 (oude C) is vrijgemaakt.
+- **Lagen** (`LAGEN_STUDIE.md`): in A, B, D en E klinken twee zelfstandige melodieën tegelijk, elk los te zingen, met een eigen
+  ritme en register en zonder verdubbeling. De bas heeft een eigen lijn (geen grondtoonherhaling), de pauken een vast figuur.
+
+| Deel | maten | tijd A / B | melodie 1 | melodie 2 | begeleiding |
+|---|---|---|---|---|---|
+| A | 4 + 4 | 5 / 5 s | trompet → strijkers (hoog) | strijkers (lopend) → xylofoon (3-3-2) | drums, bas, pauken, later trombonestoten |
+| B | 4 + 4 | 19 / 17 s | accordeon → piano | nylongitaar → accordeon | geen drumstel: conga's, bombo, shaker, bas |
+| C | 8 | 32 / 29 s | geen | geen | chromatische basriff, pauken, xylofoon in 3 tegen 4, pizzicato, trombone met het intromotief |
+| D | 4 + 4 | 46 / 41 s | hoorn → elektrische gitaar | strijkers → trompet | eerst bas + pauken, dan halve-tijd-drums |
+| X | 4 | 60 / 53 s | geen | geen | pauken, bas, stoten hoorn/trombone tegen piano |
+| E | 4 + 3 + 1 | 66 / 59 s | trompet → strijkers | piano → hoorn | volle band; slotloop samen (intromotief) |
+
+- Een eerste versie van deze ronde (één melodie per moment, wel per maat wisselend) is niet opgeleverd: na de ontleding van de
+  Realm Trio-schetsen dezelfde dag was duidelijk dat dat weer "1 toon" zou zijn.
+- Xylofoon (13) en pizzicato (45) toegevoegd aan de `fu`-set (vanilla-samples, geen extra ruimte voor samples).

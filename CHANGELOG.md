@@ -7533,3 +7533,25 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1654] - Realm Trio-thema: versie D, compleet nummer uit de kern (22 dec)
 - Jordi: "Het is lastig om echt goed te horen hoe het klinkt als het geen geheel is". Song 634 `MUS_FU_VS_TRIO_D` (`trio_theme.py d`): goedgekeurde intro + per deel een andere samenstelling, laatste refrein een octaaf hoger. 0 overlopen, piek 120/127. Preview `fu_vs_trio_nieuw_d.mp3`. Wacht op Jordi.
+
+### [v.0.0.1655] - Battle! Trainer, ronde 5: twee melodieën tegelijk (schetsen A en B)
+- Jordi: "Doe een nieuwe poging voor een trainer battle theme". Van scratch (`tools/grounded/fu_trainer_battle.py`); alleen de goedgekeurde intro (tot 5 s) blijft, met aan het eind een roffel naar het nieuwe tempo.
+- Loop langzamer dan ronde 4 (188 bpm): **A** (song 624) 141 bpm, 75 s; **B** (song 625) dezelfde noten op 160 bpm, 66 s. Song 626 (oude C) weg.
+- Volgens `LAGEN_STUDIE.md`: steeds twee zelfstandige melodieën tegelijk, eigen basriff, twee delen zonder leidende melodie, per deel een andere bezetting. Verdeling per deel in `docs/concept/muziek/TRAINER_BATTLE.md` §14; previews `fu_vs_trainer_a/b.mp3`.
+- Xylofoon (13) en pizzicato (45) in de `fu`-set (vanilla-samples); `Arr.start_bpm` voor een intro in een ander tempo.
+
+### [v.0.0.1656] - Staryu-lijn (regional): ronde 1 in de ROM, voorstellen ronde 2
+- Jordi: "Akkoord, het zijn echte koekjes". In de ROM en de battle sim: Well-Baked Body / Natural Cure, Staryu 45/45/65/70/60/55 (340), Starmie 80/50/100/115/105/70 (520, HP/Atk/Def/SpA/SpD/Spe), evolutie met een Shiny Stone, categorie Cookie / Iced Cookie, maten en technische velden van het origineel.
+- Voorstellen voor Pokédex, learnsets en TM's in `POKEMON.md` → Staryu-lijn (open).
+
+### [v.0.0.1657] - Dustly-lijn helemaal compleet
+- Jordi: "Stats wil ik B, verder alles akkoord". In de ROM en de battle sim, geen `// VOORLOPIG` meer: Dustly 40/35/40/100/45/50, Hauntflare 60/50/60/115/65/55, Gengas 80/65/75/130/80/70 (HP/Atk/Def/SpA/SpD/Spe); evolutie lv 25/37; Levitate met Stench / Flame Body / Afterglow; Dust Cloud / Newborn Star / Failed Star; Pokédex, maten, egg group Mineral.
+- Nieuwe ability **Afterglow** (Gengas): moves x1,3 in de eerste beurt op het veld, ook na terugwisselen (2 tests, geslaagd).
+- Learnsets, TM's en egg moves van Claude (`POKEMON.md` → Dustly-lijn); Jordi mag nog wijzigen.
+
+### [v.0.0.1658] - Realm Trio in de ROM: Kunturay, Pumakay en Yakuray
+- Jordi: "Nooit supereffectief voor Pumakay, lore klopt, bouw maar". In de ROM en de battle sim: stats (600), categorie (Upper World / Living World / Underworld), maten, Pokédex en technische velden.
+- Nieuwe abilities: **Upper Realm** (tegenstanders kunnen hun stats niet verhogen), **Living Realm** (Pumakay en zijn partner worden nooit supereffectief geraakt), **Lower Realm** (tegenstanders kunnen geen HP herstellen, ook niet met items). De AI houdt er rekening mee.
+- Nieuwe signature moves: **Sunfall** (Fire, fysiek 100, telt ook als Flying), **Reclaim** (Grass, special 90, plant Leech Seed), **Undertow** (Ghost, special 90, houdt 4 à 5 beurten vast). Animaties ronde 1 in `docs/concept/moves/{sunfall,reclaim,undertow}/r1/`, wachten op Jordi.
+- Learnsets en TM's staan er voorlopig in (`// VOORLOPIG`), voorstel in `POKEMON.md` → Realm Trio.
+- Tests: `test/battle/grounded/fu_realm_trio.c`, alle geslaagd.

@@ -7368,7 +7368,18 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Patroon van de officiële regional forms is het uitgangspunt voor alle vormen die nog komen (`docs/lessen/TRAINERS.md`, `TODO.md`).
 - Voorstellen ronde 1 in `POKEMON.md` → Silicobra-lijn (open).
 
-### [v.0.0.1615] - Capykart: Pole Position, lore en Pokédex van de Capybarrel-lijn
+### [v.0.0.1615] - Volugo compleet: learnset en TM's
+- Jordi: "Volugo akkoord" (stats, learnset, TM's).
+- Learnset: 0 Floaty Fall · 1 Floaty Fall · 1 Tailwind · 1 Defog · 1 Detect · 1 Thunder Shock · 4 Quick Attack · 7 Tail Whip · 10 Charge · 13 Spark · 16 Pursuit · 19 Double Team · 22 Shock Wave · 26 Electro Ball · 30 Acrobatics · 34 Light Screen · 36 Agility · 39 Take Down · 42 Wild Charge · 45 U-turn · 48 Updraft · 52 Brave Bird · 56 Double Edge · 60 Extreme Speed · 64 Volt Tackle.
+- TM's: Baton Pass, Charge Beam, Cut, Defog, Double Team, Energy Ball, Facade, Flash, Hidden Power, Knock Off, Light Screen, Protect, Rain Dance, Rest, Return, Roost, Secret Power, Solar Beam, Substitute, Tailwind, Taunt, Thunder, Thunderbolt, Thunder Wave, Toxic, U-turn, Volt Switch, Wild Charge, Updraft, Brave Bird, Iron Head, Hyper Beam.
+- Egg moves via Emolga. Geen `// VOORLOPIG` meer; game en battle sim.
+
+### [v.0.0.1616] - Volugo: learnset tot lv 35 gelijk aan Emolga
+- Jordi: "Trek Volugo gelijk". De moves tot lv 34 kwamen uit een andere Emolga-lijst dan die in de game.
+- Learnset nu: 0 Floaty Fall · 1 Floaty Fall · 1 Tailwind · 1 Defog · 1 Detect · 1 Nuzzle · 1 Tail Whip · 5 Double Team · 10 Quick Attack · 15 Thunder Shock · 18 Shock Wave · 20 Charge · 20 Air Cutter · 25 Acrobatics · 30 Spark · 35 Encore · 36 Agility · 39 Take Down · 42 Wild Charge · 45 U-turn · 48 Updraft · 52 Brave Bird · 56 Double-Edge · 60 Extreme Speed · 64 Volt Tackle.
+- Weg: Pursuit, Electro Ball en Light Screen (lv 34). Vanaf lv 36 ongewijzigd.
+
+### [v.0.0.1617] - Capykart: Pole Position, lore en Pokédex van de Capybarrel-lijn
 - Jordi: "pole position". Nieuwe signature move Pole Position (Normal, fysiek, 55, 100%, 10 PP, +3 priority): gaat vóór Quick Attack en Extreme Speed en geeft Full Throttle +1. Test in `test/battle/grounded/fu_pole_position.c`.
 - Eigen animatie r1 (`data/battle_anim_scripts_fu_pole_position.s`, `src/battle_anim_fu_pole_position.c`, sprites uit `docs/concept/moves/pole_position/maak_gfx.py`): startlichten van rood naar groen, de kart (party-icoon) rijdt dwars door het doelwit, finishvlag. GIF's in `docs/concept/moves/pole_position/r1/`.
 - Lore van Jordi letterlijk in `POKEMON.md` → Capybarrel-lijn; Pokédexteksten van beide daaruit geschreven, in de ROM en de battle sim.

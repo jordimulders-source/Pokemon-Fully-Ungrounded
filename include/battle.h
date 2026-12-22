@@ -139,7 +139,7 @@ struct SpecialStatus
     u8 multiHitOn:1;
     u8 teraShellAbilityDone:1;
     u8 backUpTarget:3;
-    u8 usedPriorityMove:1; // FU: Rocket Start, vastgelegd bij het begin van de move
+    u8 usedPriorityMove:1; // FU: Full Throttle, vastgelegd bij het begin van de move
     // End of byte
     enum QueuedSwitch queuedSwitch;
     struct StatStages statStageQueue[NUM_BATTLE_STATS];

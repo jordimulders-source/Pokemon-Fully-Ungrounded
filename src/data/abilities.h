@@ -115,10 +115,10 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .breakable = TRUE,
     },
 
-    [ABILITY_ROCKET_START] = // FU: Capykart
+    [ABILITY_FULL_THROTTLE] = // FU: Capykart
     {
-        .name = _("Rocket Start"),
-        .description = COMPOUND_STRING("Priority moves up Attack."),
+        .name = _("Full Throttle"),
+        .description = COMPOUND_STRING("Priority hits raise Attack."),
         .aiRating = 7,
     },
 

@@ -1047,7 +1047,7 @@ static bool32 AI_IsMoveEffectInPlus(enum BattlerId battlerAtk, enum BattlerId ba
     switch (GetMoveEffect(move))
     {
     case EFFECT_RETURN_TO_EARTH: // FU
-        return (!AI_BattlerAtMaxHp(battlerAtk) || GetFirstFaintedPartyIndex(battlerAtk) != PARTY_SIZE) && noOfHitsToKo == 1;
+        return GetFirstFaintedPartyIndex(battlerAtk) != PARTY_SIZE && noOfHitsToKo == 1;
     case EFFECT_FELL_STINGER:
         if (BattlerStatCanRise(battlerAtk, abilityAtk, STAT_ATK) && noOfHitsToKo == 1)
             return TRUE;

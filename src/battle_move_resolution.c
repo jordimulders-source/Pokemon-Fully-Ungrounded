@@ -4765,26 +4765,14 @@ static enum MoveEndResult MoveEndMoveBlock(struct BattleCalcValues *cv)
                 return MOVEEND_RESULT_RUN_SCRIPT;
             }
             break;
-        case EFFECT_RETURN_TO_EARTH: // FU: Mamallpa; wat valt keert naar haar terug, en de aarde geeft een leven terug
+        case EFFECT_RETURN_TO_EARTH: // FU: Mamallpa; na een KO geeft de aarde een leven terug
             if (IsBattlerAlive(cv->battlerAtk)
              && !IsBattlerAlive(battlerDef)
              && IsBattlerTurnDamaged(battlerDef, EXCLUDING_SUBSTITUTES)
-             && !NoAliveMonsForEitherParty())
+             && !NoAliveMonsForEitherParty()
+             && GetFirstFaintedPartyIndex(cv->battlerAtk) != PARTY_SIZE)
             {
-                bool32 canHeal = !IsBattlerAtMaxHp(cv->battlerAtk) && !IsBattlerHealBlocked(cv->battlerAtk);
-
-                if (!canHeal && GetFirstFaintedPartyIndex(cv->battlerAtk) == PARTY_SIZE)
-                    break;
-
-                if (canHeal)
-                {
-                    SetHealAmount(cv->battlerAtk, GetNonDynamaxMaxHP(cv->battlerAtk) / 2);
-                    BattleScriptCall(BattleScript_ReturnToEarthHeal);
-                }
-                else
-                {
-                    BattleScriptCall(BattleScript_ReturnToEarthRevive);
-                }
+                BattleScriptCall(BattleScript_ReturnToEarthRevive);
                 gBattleStruct->eventState.moveEndBattler = 0;
                 gBattleScripting.moveendState++;
                 return MOVEEND_RESULT_RUN_SCRIPT;

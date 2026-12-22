@@ -374,7 +374,6 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_TOTALITYSTART] = COMPOUND_STRING("A corona shields {B_ATK_TEAM2} side!"), // FU
     [STRINGID_TOTALITYENDED] = COMPOUND_STRING("The eclipse over {B_ATK_TEAM2} side has passed!"), // FU
     [STRINGID_SHARETHELOOT] = COMPOUND_STRING("{B_BUFF1} got a share of the loot!"), // FU
-    [STRINGID_RETURNTOEARTHHEAL] = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} took back the life it once gave!"), // FU
     [STRINGID_RETURNTOEARTHREVIVE] = COMPOUND_STRING("The earth gave {B_BUFF1} back its life!"), // FU
     [STRINGID_TOTALITYWOREOFF] = COMPOUND_STRING("{B_DEF_TEAM1} side's Totality wore off!"), // FU
     [STRINGID_JABCOMBO] = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} is setting up a combo!"), // FU

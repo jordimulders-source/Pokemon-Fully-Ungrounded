@@ -27028,8 +27028,8 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("Return to Earth"),
         .description = COMPOUND_STRING(
-            "Reaches all. A KO heals the\n"
-            "user and revives an ally."),
+            "Hits airborne foes too. A KO\n"
+            "revives a fainted ally."),
         .effect = EFFECT_RETURN_TO_EARTH,
         .power = 120,
         .type = TYPE_GROUND,

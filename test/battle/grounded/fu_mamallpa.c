@@ -2,7 +2,7 @@
 #include "test/battle.h"
 
 // FU: Mamallpa. Reap and Sow: wie haar raakt verliest 1/4 van de schade die hij deed.
-// Return to Earth: raakt alles; na een KO heelt ze 1/2 en komt een uitgeschakelde teamgenoot terug met 1/2 HP.
+// Return to Earth: raakt alles; na een KO komt een uitgeschakelde teamgenoot terug met 1/2 HP.
 
 SINGLE_BATTLE_TEST("Reap and Sow (FU) costs the attacker 1/4 of the damage dealt, with or without contact")
 {
@@ -56,7 +56,7 @@ SINGLE_BATTLE_TEST("Return to Earth (FU) hits Flying types and Levitate")
     }
 }
 
-SINGLE_BATTLE_TEST("Return to Earth (FU) heals half and revives a fainted teammate at half HP after a KO")
+SINGLE_BATTLE_TEST("Return to Earth (FU) revives a fainted teammate at half HP after a KO")
 {
     GIVEN {
         PLAYER(SPECIES_MAMALLPA) { HP(100); MaxHP(400); }
@@ -70,15 +70,16 @@ SINGLE_BATTLE_TEST("Return to Earth (FU) heals half and revives a fainted teamma
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RETURN_TO_EARTH, player);
         MESSAGE("The opposing Wobbuffet fainted!");
-        HP_BAR(player, damage: -200);
+        NOT HP_BAR(player);
         MESSAGE("The earth gave Wynaut back its life!");
     } THEN {
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_HP), 100); // geen heal
         EXPECT_EQ(player->species, SPECIES_WYNAUT);
         EXPECT_EQ(player->hp, 100);
     }
 }
 
-SINGLE_BATTLE_TEST("Return to Earth (FU) does not heal or revive without a KO")
+SINGLE_BATTLE_TEST("Return to Earth (FU) does not revive without a KO")
 {
     GIVEN {
         PLAYER(SPECIES_MAMALLPA) { HP(100); MaxHP(400); }

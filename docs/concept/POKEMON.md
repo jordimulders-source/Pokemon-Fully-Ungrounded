@@ -1365,7 +1365,9 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Learnset: A die van Rotom met twee wissels: lv 35 Metal Sound (was Hex), lv 50 Overdrive (was Discharge); B precies die van Rotom.
   - TM's: alles wat Rotom kan, plus Flash Cannon en Snarl.
   - Lore en Pokédex (geen woorden van Jordi): A "Rotom slipped into a boombox and refuses / to leave. When it turns up the bass, the / whole street starts dancing, whether it / wants to or not." B "It takes no requests. It reads the mood / of the crowd, picks the next song itself / and sulks if anyone touches its volume / knob."
-- **Open:** alles hierboven; de verkoopplek van het item kan pas als de gebieden er zijn.
+- **Gekozen (Jordi, 22 dec, letterlijk):** "Zoals de andere Rotom, qua ability en geen signature move. Flash Cannon". In de ROM en de battle sim: alleen Levitate, Flash Cannon als move van de vormwissel, en de rest gelijk aan de andere vormen: 50/65/107/105/107/86 (520), Plasma, 0,3 m / 0,3 kg, en precies de learnset en TM's van Rotom. Bass Drop en Punk Rock vervallen.
+- **Boombox (Claude):** nieuw Key Item (`ITEM_BOOMBOX`, ₽3000, eigen icoon); nog eens gebruiken maakt er weer gewone Rotom van. DJ Rotom zweeft nu (`enemyMonElevation` 6) en heeft zijn eigen cry (`CRY_ROTOM_DJ`).
+- **Open:** Pokédextekst A staat als `// VOORLOPIG` in de ROM (Jordi koos nog niet); verkoopplek van de Boombox (en de andere apparaten) zodra de gebieden er zijn.
 
 ### Jynx (regional) (sirene; Smoochum → Jynx; Fairy/Dark)
 - **Al besloten (25 nov, `sprites/jynx_regional/SPEC.md`; Jordi, letterlijk):** "een regional form van jynx, gebaseerd op sirenes uit de odyssee"; "vogelvrouw, zoals in de odyssee"; Fairy/Dark; "Smoochum blijft gewoon" (Ice/Psychic, evolueert in deze Jynx). Geen nieuwe cry.

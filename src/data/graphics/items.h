@@ -106,6 +106,8 @@ const u32 gItemIcon_ElectricFan[] = INCGFX_U32("graphics/items/icons/rotom_elect
 const u16 gItemIconPalette_ElectricFan[] = INCGFX_U16("graphics/items/icon_palettes/rotom_electric_fan.pal", ".gbapal");
 const u32 gItemIcon_LawnMower[] = INCGFX_U32("graphics/items/icons/rotom_lawn_mower.png", ".4bpp.smol"); // Project Grounded
 const u16 gItemIconPalette_LawnMower[] = INCGFX_U16("graphics/items/icon_palettes/rotom_lawn_mower.pal", ".gbapal");
+const u32 gItemIcon_Boombox[] = INCGFX_U32("graphics/items/icons/rotom_boombox.png", ".4bpp.smol"); // Fully Ungrounded
+const u16 gItemIconPalette_Boombox[] = INCGFX_U16("graphics/items/icon_palettes/rotom_boombox.pal", ".gbapal");
 const u16 gItemIconPalette_Potion[] = INCGFX_U16("graphics/items/icon_palettes/potion.pal", ".gbapal");
 
 const u16 gItemIconPalette_SuperPotion[] = INCGFX_U16("graphics/items/icon_palettes/super_potion.pal", ".gbapal");

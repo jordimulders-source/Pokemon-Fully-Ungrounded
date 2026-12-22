@@ -7628,34 +7628,37 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_ROTOM_DJ] = // "DJ Rotom"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 50,
+        .baseAttack    = 65,
+        .baseDefense   = 107,
+        .baseSpeed     = 86,
+        .baseSpAttack  = 105,
+        .baseSpDefense = 107,
         .types = MON_TYPES(TYPE_ELECTRIC, TYPE_STEEL),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .catchRate = 45,
+        .expYield = 182,
+        .evYield_Speed = 1,
+        .evYield_SpAttack = 1,
+        .genderRatio = MON_GENDERLESS,
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
-        .bodyColor = BODY_COLOR_BROWN,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_AMORPHOUS),
+        .abilities = { ABILITY_LEVITATE, ABILITY_NONE, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_RED,
         .speciesName = _("Rotom"),
-        .cryId = CRY_ROTOM,
+        .cryId = CRY_ROTOM_DJ,
         .natDexNum = NATIONAL_DEX_ROTOM,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .categoryName = _("Plasma"),
+        .height = 3,
+        .weight = 3,
         .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+            "Rotom slipped into a boombox and refuses\n"
+            "to leave. When it turns up the bass, the\n"
+            "whole street starts dancing, whether it\n"
+            "wants to or not."),
+        .pokemonScale = 530,
+        .pokemonOffset = 13,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_RotomDj,
@@ -7667,7 +7670,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
             ANIMCMD_FRAME(0, 10),
         ),
         .frontAnimId = ANIM_V_SHAKE,
-        .enemyMonElevation = 0,
+        .enemyMonElevation = 6,
         .backPic = gMonBackPic_RotomDj,
         .backPicSize = MON_COORDS_SIZE(64, 56),
         .backPicYOffset = 0,
@@ -7676,9 +7679,11 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .shinyPalette = gMonShinyPalette_RotomDj,
         .iconSprite = gMonIcon_RotomDj,
         .iconPalIndex = 5,
-        .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
-        SHADOW(0, 2, SHADOW_SIZE_L)
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 10, SHADOW_SIZE_L)
         FOOTPRINT(RotomDj)
+        .formSpeciesIdTable = sRotomFormSpeciesIdTable,
+        .formChangeTable = sRotomFormChangeTable,
         .levelUpLearnset = sRotomDjLevelUpLearnset,
         .teachableLearnset = sRotomDjTeachableLearnset,
         .eggMoveLearnset = sRotomDjEggMoveLearnset,

@@ -1068,6 +1068,7 @@ enum __attribute__((packed)) Item
     ITEM_COSMIC_GEM,
     ITEM_COSMIC_PLATE,
     ITEM_DATOL_BERRY, // Fully Ungrounded: Cosmic-resistberry (dadel; naam Jordi)
+    ITEM_BOOMBOX, // Fully Ungrounded: Rotom-apparaat, geeft DJ Rotom
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };

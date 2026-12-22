@@ -7448,6 +7448,23 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_LawnMower,
     },
 
+    [ITEM_BOOMBOX] = // Fully Ungrounded: DJ Rotom
+    {
+        .name = ITEM_NAME("Boombox"),
+        .price = 3000,
+        .importance = 1,
+        .secondaryId = 6,
+        .description = COMPOUND_STRING(
+            "A Rotom appliance.\n"
+            "The volume knob\n"
+            "only turns up."),
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_RotomAppliance,
+        .iconPic = gItemIcon_Boombox,
+        .iconPalette = gItemIconPalette_Boombox,
+    },
+
     [ITEM_SILVER_WING] =
     {
         .name = ITEM_NAME("Silver Wing"),

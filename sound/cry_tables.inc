@@ -2670,6 +2670,7 @@ gCryTable::
 	cry Cry_Gengas
 	cry Cry_Harpiary
 	cry Cry_MrPrime
+	cry Cry_RotomDj
 	cry Cry_Regiaqua
 	cry Cry_Regicosmo
 	cry Cry_Kunturay
@@ -5352,6 +5353,7 @@ gCryTable_Reverse::
 	cry_reverse Cry_Gengas
 	cry_reverse Cry_Harpiary
 	cry_reverse Cry_MrPrime
+	cry_reverse Cry_RotomDj
 	cry_reverse Cry_Regiaqua
 	cry_reverse Cry_Regicosmo
 	cry_reverse Cry_Kunturay

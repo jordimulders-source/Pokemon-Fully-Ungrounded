@@ -434,6 +434,8 @@ extern const u32 gItemIcon_ElectricFan[];
 extern const u16 gItemIconPalette_ElectricFan[];
 extern const u32 gItemIcon_LawnMower[];
 extern const u16 gItemIconPalette_LawnMower[];
+extern const u32 gItemIcon_Boombox[];
+extern const u16 gItemIconPalette_Boombox[];
 extern const u16 gItemIconPalette_Potion[];
 extern const u16 gItemIconPalette_SuperPotion[];
 extern const u16 gItemIconPalette_HyperPotion[];

@@ -8394,3 +8394,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1839] - Overworldproef c: personage voluit in de tekst
 - Jordi: "zullen we nog 1 test draaien met alleen norman en flannery en dan prompts die accurater het personage beschrijven? hebben we een a/b/c test". Prompts in `docs/concept/sprites/protagonist/PROMPTS.md`.
+
+### [v.0.0.1840] - Gaten in sprites hersteld, opening r4 (22 dec)
+- Jordi: "picaraio krijgt een wit vlak tussen zijn voelsprieten", "bij kudoro wordt de linkerhoorn in de rug doorzichtig". Beide zaten in de sprite zelf (dus ook in gevechten). Alle eigen soorten en regionale vormen nagekeken op dezelfde twee fouten:
+  - Dichtgelopen gaten in houding 2 weer open: Picaraio, Nocticue, Moonkey, Harpiary, Pitarex, Pitaling, Palpaca, Stinkling, Coathief, Alphyena, Kunturay, Gnometrotter (Rock en Grass), en de regionale Abra, Kadabra, Alakazam en Silicobra.
+  - Doorzichtige stukken in de rug weer wit: Kudoro (hoorn) en Ledinaut (vier handschoenen).
+- Opening: "sunperor kan geen v-create", nu Orbiwatch met Orbital Strike; Singulord doet Draco Meteor (Jordi: "meteor fall heb ik een voorkeur voor"; die naam bestaat niet, Draco Meteor is de enige meteoormove die hij leert) in plaats van Event Horizon. Alle aanvallen in de opening zijn moves die de Pokémon echt leert. Video: `docs/concept/interface/opening/opening_r4.mp4`.

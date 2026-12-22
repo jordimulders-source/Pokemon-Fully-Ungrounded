@@ -223,3 +223,6 @@ Indeling in `docs/concept/MUZIEK.md`.
 
 ## fu_vs_trio_nieuw_k.mp3: Realm Trio K, J heldhaftiger en lager (641, 22 dec)
 Indeling in `docs/concept/MUZIEK.md`.
+
+## fu_bossa_village.mp3, fu_vs_gang.mp3, fu_rainforest.mp3: eerste versies (613-615, 22 dec)
+Indeling in `docs/concept/MUZIEK.md`.

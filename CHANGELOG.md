@@ -8035,3 +8035,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - **Bugs in de sim:** de AI speelde doubles zonder doubles-logica en Smart+Predict voorspelde niets; DJ Rotom, de Oricorio-dansen en andere blijvende vormen ontbraken in de bouwer; moves van voorevoluties waren niet te kiezen; random teams konden Purrpillar, Gnomad of een onpassend Choice-item krijgen; "Saved." stond er ook als het opslaan mislukte; afgekapte teksten in het infovak.
 - **Nieuw in de sim:** opgeven met Run ("Give up this battle?"), en team- en tegenstanderlijsten bladeren per pagina met L/R.
 - **Testscripts:** `battle_sim_autotest.py` (de AI vecht tegen zichzelf en meldt vastlopers) en `battle_sim_animtest.py` (alle move-animaties in doubles, met het aantal sprites). Alle 29 showcase-teams, alle 113 Ungrounded-teams en alle 990 moves gedraaid; geen vastlopers meer. 93 moves mislukten in de testsituatie en hun animatie is dus niet gezien.
+
+### [v.0.0.1763] - Drie nieuwe nummers: bossa nova-dorp, dembow-gevecht en regenachtig oerwoud
+- Jordi: "Bouw een bossa nova village theme, een dembow evil team trainer battle en een heel relaxed theme voor een regenachtig oerwoud".
+- Songs 613 `MUS_FU_BOSSA_VILLAGE`, 614 `MUS_FU_VS_GANG`, 615 `MUS_FU_RAINFOREST` (`tools/grounded/fu_sfeer.py`), alle drie in de jukebox; nog niet aan kaarten of trainers gekoppeld. Indeling per nummer in `docs/concept/MUZIEK.md`, previews in `docs/concept/muziek/previews/`.
+- Zeven nieuwe klanken in de gedeelde set: rhodes, vibrafoon, marimba, kalimba, sologitaar, synthbas en synthpluck.
+- Nieuwe meettool `tools/grounded/balans_per_deel.py` (balans per partij zonder test-ROM). 0 wegvallende noten, 0 overlopen. Eerste versies, wachten op Jordi.

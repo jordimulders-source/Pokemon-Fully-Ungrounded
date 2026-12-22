@@ -183,6 +183,57 @@ def supersaw():
     return full, rate, 60, (len(head), len(full))
 
 
+def aanslag(a, drive):
+    """De tik van de aanslag afronden: anders vult die de 8 bits en blijft voor de toon zelf maar 3-4 bit over (ruis)."""
+    return np.tanh(drive * a / np.abs(a).max())
+
+
+def staaf(prog, note, dur, attack_s=0.0, lp=None):
+    """Vibrafoon/rhodes: FluidR3-toon met het uitsterven eruit gerekend, zodat er een vlakke loop in kan; het uitsterven
+    doet de envelope van de voicegroup (decay). Zo klinkt een lange noot door zonder een sample van 3 s."""
+    n = int(SR * dur)
+    a = fit(render(prog, note, dur + 0.3, 104), n)
+    if lp:
+        a = lowpass(a, lp)
+    t = np.arange(n) / SR
+    w = int(SR * 0.05)
+    e = np.sqrt(np.convolve(a * a, np.ones(w) / w, 'same')) + 1e-9
+    m = (t > 0.35) & (t < dur - 0.1)
+    k = np.polyfit(t[m], np.log(e[m]), 1)[0]                      # uitsterven in het aanhoudende deel
+    return aanslag(a * np.where(t < 0.25, 1, np.exp(-k * (t - 0.25))), 2.5)
+
+
+def reese():
+    """Donkere synthbas (dembow-gang): twee zaagtanden op C2 die zweven (63 en 64 perioden per loop, 27 cent), boventonen tot
+    ±1,4 kHz zodat de lijn ook op de GBA-speaker te volgen is, licht verzadigd."""
+    rate, k = MEL, 64
+    L = int(round(rate * k / 65.406))
+    t = np.arange(L) / rate
+    a = np.zeros(L)
+    for kk, g in ((64, 1.0), (63, 0.5)):
+        f = kk * rate / L
+        for h in range(1, 24):
+            a += g * np.sin(2 * np.pi * h * f * t + 0.5 * h * (kk == 63)) / h / (1 + (h * f / 900) ** 3)
+    a = norm(np.tanh(1.3 * a / np.abs(a).max() * 1.4))
+    head = a[-int(rate * 0.01):] * np.linspace(0, 1, int(rate * 0.01))
+    full = np.concatenate([head, a])
+    return full, rate, 36, (len(head), len(full))
+
+
+def synthpluck(note):
+    """Synthpluck (reggaeton): zaagtand + blok waarvan de boventonen snel uitsterven, 0,45 s."""
+    n = int(SR * 0.45)
+    t = np.arange(n) / SR
+    f = 440 * 2 ** ((note - 69) / 12)
+    a = np.zeros(n)
+    for h in range(1, 12):
+        if h * f > 5000:
+            break
+        g = 1.0 if h % 2 else 0.6
+        a += g / h * np.sin(2 * np.pi * h * f * t) * np.exp(-t * (4.5 + 5.0 * (h - 1)))
+    return a * np.minimum(1, t / 0.002)
+
+
 def kick():
     """Dembow-kick: sinus 170 -> 50 Hz in ±50 ms, korte tik, licht verzadigd, 0,35 s."""
     n = int(DRUM * 0.35)
@@ -281,6 +332,15 @@ def bank():
         B['fu_schoon_' + nm] = B['fu_' + nm]
     B['fu_schoon_bombo'] = ('drum', None, lambda: zonder_waas(drum_mix(((41, 1.0, -450), (35, 0.7, 0)), 0.7), 400, 0.018))
     B['fu_schoon_bombo_aro'] = ('drum', None, lambda: zonder_waas(drum_mix(((37, 1.0, -200), (77, 0.5, -300)), 0.18), 40, 0.03))
+    # 22 dec: bossa nova, dembow-gang en regenwoud (fu_sfeer.py); schoon (geen DPCM), want het zijn zachte partijen
+    for nt in (65, 77):
+        B['fu_vibes_%d' % nt] = ('staaf', nt, lambda nt=nt: staaf(11, nt, 1.6))
+    for nt in (53, 65):
+        B['fu_rhodes_%d' % nt] = ('staaf', nt, lambda nt=nt: staaf(4, nt, 1.6, lp=3200))
+    B['fu_marimba'] = ('pluck', 69, lambda: fit(render(12, 69, 0.6, 104), int(SR * 0.6)))
+    B['fu_kalimba'] = ('pluck', 76, lambda: aanslag(fit(render(108, 76, 0.8, 104), int(SR * 0.8)), 3))
+    B['fu_nylonsolo'] = ('pluck', 69, lambda: aanslag(fit(render(24, 69, 1.1, 112), int(SR * 1.1)), 3))   # solo: zingt boven de begeleiding uit
+    B['fu_synthpluck'] = ('pluck', 72, lambda: synthpluck(72))
     # slagwerk
     B['fu_kick'] = ('synth_drum', None, kick)
     B['fu_snare_rg'] = ('drum', None, lambda: drum_mix(((40, 1.0, 300), (37, 0.7, 0)), 0.25))
@@ -307,8 +367,8 @@ def bank():
     return B
 
 
-SYNTH_MEL = {'fu_808': bass808, 'fu_supersaw': supersaw}
-LOOP_LEN = {'wind': 0.3, 'reed': 0.5, 'brass': 0.25}
+SYNTH_MEL = {'fu_808': bass808, 'fu_supersaw': supersaw, 'fu_reese': reese}
+LOOP_LEN = {'wind': 0.3, 'reed': 0.5, 'brass': 0.25, 'staaf': 0.4}
 COMPRESS_MIN = 4096          # DPCM alleen voor melodische samples vanaf 4 KB (zie compressed_samples.mk)
 
 
@@ -400,6 +460,14 @@ PROGRAMS = {
     27: '\tvoice_keysplit voicegroup_fu_schoon_charango_keysplit, keysplit_fu_s70',
     74: '\tvoice_keysplit voicegroup_fu_schoon_quena_keysplit, keysplit_fu_s75',
     76: '\tvoice_keysplit voicegroup_fu_schoon_zampona_keysplit, keysplit_fu_s73',
+    # 22 dec (fu_sfeer.py): vibrafoon, marimba, rhodes, synthbas, kalimba, synthpluck
+    11: '\tvoice_keysplit voicegroup_fu_vibes_keysplit, keysplit_fu_s71',
+    12: '\tvoice_directsound 60, 0, DirectSoundWaveData_fu_marimba, 255, 0, 255, 150',
+    5: '\tvoice_keysplit voicegroup_fu_rhodes_keysplit, keysplit_fu_s59',
+    28: '\tvoice_directsound 60, 0, DirectSoundWaveData_fu_nylonsolo, 255, 0, 255, 200',
+    39: '\tvoice_directsound 60, 0, DirectSoundWaveData_fu_reese, 255, 0, 255, 120',
+    108: '\tvoice_directsound 60, 0, DirectSoundWaveData_fu_kalimba, 255, 0, 255, 200',
+    87: '\tvoice_directsound 60, 0, DirectSoundWaveData_fu_synthpluck, 255, 0, 255, 150',
     33: '\tvoice_directsound 60, 0, DirectSoundWaveData_sc88pro_fingered_bass, 255, 253, 0, 149',
     38: '\tvoice_directsound 60, 0, DirectSoundWaveData_fu_808, 255, 0, 255, 200',
     47: '\tvoice_directsound 60, 0, DirectSoundWaveData_sc88pro_timpani, 255, 246, 0, 226',   # vanilla
@@ -432,6 +500,8 @@ KEYSPLITS = {   # naam: (tabel, [(sample, release)])
     'trombone': ('fu_s61', [('fu_trombone_55', 150), ('fu_trombone_67', 150)]),
     'quena': ('fu_s75', [('fu_quena_69', 190), ('fu_quena_81', 190)]),
     'zampona': ('fu_s73', [('fu_zampona_67', 185), ('fu_zampona_79', 185)]),
+    'vibes': ('fu_s71', [('fu_vibes_65', 190, 252), ('fu_vibes_77', 190, 251)]),       # derde veld = decay (naar 0)
+    'rhodes': ('fu_s59', [('fu_rhodes_53', 190, 254), ('fu_rhodes_65', 190, 254)]),
     'schoon_nylon': ('fu_s58', [('fu_schoon_nylon_52', 200), ('fu_schoon_nylon_64', 200)]),
     'schoon_charango': ('fu_s70', [('fu_schoon_charango_64', 175), ('fu_schoon_charango_76', 175)]),
     'schoon_quena': ('fu_s75', [('fu_schoon_quena_69', 190), ('fu_schoon_quena_81', 190)]),
@@ -465,7 +535,7 @@ def write_voicegroup():
     lines = ['@ Fully Ungrounded: de gedeelde instrumentenset (gegenereerd door tools/grounded/fu_samples.py).',
              '@ 4/6 PSG (Emerald-gevecht), 17 orgel, 47 pauken, 117 tom, 48 strijkers, 52 koor, 60 hoorn (vanilla), 21 accordeon, 24 nylongitaar, 25 charango, 26 charango-rasgueo (kwintakkoord), 29-31 elektrische gitaar, 33 bas, 38 808,',
              '@ 56 trompet, 57 trombone, 58 tuba, 73 quena, 75 zampona, 78 cuica, 80/82/83 PSG-blokgolven, 81 supersaw,',
-             '@ 121/122 PSG-ruis, 127 drumkit (drumsets/fu.inc).',
+             '@ 5 rhodes, 11 vibrafoon, 12 marimba, 28 nylongitaar solo, 39 synthbas, 87 synthpluck, 108 kalimba, 121/122 PSG-ruis, 127 drumkit (drumsets/fu.inc).',
              'voice_group fu']
     for k in range(128):
         lines.append('%s  @ %d' % (PROGRAMS.get(k, FILLER), k))
@@ -474,7 +544,8 @@ def write_voicegroup():
           '@ in sound/keysplit_tables.inc (t/m noot NN = de lage sample, daarboven de hoge).']
     for name, (table, smp) in KEYSPLITS.items():
         ks.append('voice_group fu_%s_keysplit' % name)
-        ks += ['\tvoice_directsound 60, 0, DirectSoundWaveData_%s, 255, 0, 255, %d' % (s_, r) for s_, r in smp]
+        ks += ['\tvoice_directsound 60, 0, DirectSoundWaveData_%s, 255, %s, %d'
+               % (x[0], '%d, 0' % x[2] if len(x) > 2 else '0, 255', x[1]) for x in smp]
         ks.append('')
     open('sound/voicegroups/keysplits/fu.inc', 'w').write('\n'.join(ks) + '\n')
     kit = ['@ Fully Ungrounded: drumkit van de gedeelde instrumentenset (fu_samples.py):',
@@ -494,7 +565,7 @@ def write_voicegroup():
     # DPCM-lijst: melodische samples (niet in de drumkit) vanaf 4 KB
     drums = {d[0] for d in DRUMKIT}
     big = sorted(n for n in [os.path.basename(f)[:-4] for f in sorted(os.listdir(OUT)) if f.endswith('.wav')]
-                 if n not in drums and not n.startswith(('fu_trio_mix', 'fu_schoon')) and os.path.getsize(OUT + n + '.wav') >= COMPRESS_MIN + 100)
+                 if n not in drums and not n.startswith(('fu_trio_mix', 'fu_schoon', 'fu_vibes', 'fu_rhodes', 'fu_marimba', 'fu_kalimba', 'fu_synthpluck', 'fu_reese', 'fu_nylonsolo')) and os.path.getsize(OUT + n + '.wav') >= COMPRESS_MIN + 100)
     mk = open('sound/compressed_samples.mk').read()
     i = mk.find('\n# Fully Ungrounded: gedeelde instrumentenset')
     if i >= 0:

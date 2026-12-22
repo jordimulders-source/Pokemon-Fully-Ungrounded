@@ -1,21 +1,21 @@
 @ Fully Ungrounded: de gedeelde instrumentenset (gegenereerd door tools/grounded/fu_samples.py).
 @ 4/6 PSG (Emerald-gevecht), 17 orgel, 47 pauken, 117 tom, 48 strijkers, 52 koor, 60 hoorn (vanilla), 21 accordeon, 24 nylongitaar, 25 charango, 26 charango-rasgueo (kwintakkoord), 29-31 elektrische gitaar, 33 bas, 38 808,
 @ 56 trompet, 57 trombone, 58 tuba, 73 quena, 75 zampona, 78 cuica, 80/82/83 PSG-blokgolven, 81 supersaw,
-@ 121/122 PSG-ruis, 127 drumkit (drumsets/fu.inc).
+@ 5 rhodes, 11 vibrafoon, 12 marimba, 28 nylongitaar solo, 39 synthbas, 87 synthpluck, 108 kalimba, 121/122 PSG-ruis, 127 drumkit (drumsets/fu.inc).
 voice_group fu
 	voice_keysplit voicegroup_piano_keysplit, keysplit_piano  @ 0
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 1
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 2
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 3
 	voice_square_2 60, 0, 0, 0, 2, 4, 1  @ 4
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 5
+	voice_keysplit voicegroup_fu_rhodes_keysplit, keysplit_fu_s59  @ 5
 	voice_square_2 60, 0, 3, 0, 1, 7, 1  @ 6
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 7
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 8
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 9
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 10
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 11
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 12
+	voice_keysplit voicegroup_fu_vibes_keysplit, keysplit_fu_s71  @ 11
+	voice_directsound 60, 0, DirectSoundWaveData_fu_marimba, 255, 0, 255, 150  @ 12
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_xylophone, 255, 235, 0, 120  @ 13
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 14
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 15
@@ -31,7 +31,7 @@ voice_group fu
 	voice_keysplit voicegroup_fu_charango_keysplit, keysplit_fu_s70  @ 25
 	voice_directsound 60, 0, DirectSoundWaveData_fu_charango_strum, 255, 0, 255, 170  @ 26
 	voice_keysplit voicegroup_fu_schoon_charango_keysplit, keysplit_fu_s70  @ 27
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 28
+	voice_directsound 60, 0, DirectSoundWaveData_fu_nylonsolo, 255, 0, 255, 200  @ 28
 	voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_overdrive_guitar, 255, 0, 255, 200  @ 29
 	voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_distortion_guitar_high, 255, 0, 255, 165  @ 30
 	voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_distortion_guitar_low, 255, 0, 255, 165  @ 31
@@ -42,7 +42,7 @@ voice_group fu
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 36
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 37
 	voice_directsound 60, 0, DirectSoundWaveData_fu_808, 255, 0, 255, 200  @ 38
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 39
+	voice_directsound 60, 0, DirectSoundWaveData_fu_reese, 255, 0, 255, 120  @ 39
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 40
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 41
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 42
@@ -90,7 +90,7 @@ voice_group fu
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 84
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 85
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 86
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 87
+	voice_directsound 60, 0, DirectSoundWaveData_fu_synthpluck, 255, 0, 255, 150  @ 87
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 88
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 89
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 90
@@ -111,7 +111,7 @@ voice_group fu
 	voice_directsound 60, 0, DirectSoundWaveData_fu_trio_mix_r2, 255, 0, 255, 0  @ 105
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 106
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 107
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 108
+	voice_directsound 60, 0, DirectSoundWaveData_fu_kalimba, 255, 0, 255, 200  @ 108
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 109
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 110
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 111

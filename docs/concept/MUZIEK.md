@@ -157,3 +157,23 @@ PSG-arpeggio als begeleiding in alle varianten; toonsoorten; vibrato bewust klei
 - **Realm Trio J (22 dec, song 640):** melodie en akkoorden van I, andere vorm. Thema altijd op de gitaar: 2x (0:12) | hoorn/strijkers met een eigen brede melodie (0:34), zampoña's met een eigen gesyncopeerde melodie (0:46) | thema 2x, octaaf hoger (0:57) | lus terug naar de hoorn (1:19). Geen canon meer. `trio_theme.py j`, `previews/fu_vs_trio_nieuw_j.mp3`. Wacht op Jordi.
 - **Jordi over J (22 dec):** "Let op hoge tonen later in het nummer, daarnaast vind ik de akkoordprogressie nog net wat te melancholisch voor zon episch cool uitziend goden trio denk ik. Kijk daar eens naar".
 - **Realm Trio K (22 dec, song 641):** vorm en bezetting van J. Em is het enige mineurakkoord: thema Em C, G D, C D, G C-D; hoorndeel C D G Em, C G C D; fluitdeel Em D C D, Em G C D. Na de intro niets boven B5; het laatste thema staat daarom niet meer een octaaf hoger. 0 wegvallende noten. `trio_theme.py k`, `previews/fu_vs_trio_nieuw_k.mp3`. Wacht op Jordi.
+
+## Bossa nova-dorp, dembow-gang en regenachtig oerwoud (22 dec, eerste versies)
+**Jordi letterlijk:** "Bouw een bossa nova village theme, een dembow evil team trainer battle en een heel relaxed theme voor
+een regenachtig oerwoud". Script `tools/grounded/fu_sfeer.py`; alles hieronder is invulling van Claude. Wachten op Jordi.
+Alle drie: 0 wegvallende noten, 0 overlopen, geen fluit.
+- **Bossa nova-dorp** (613 `MUS_FU_BOSSA_VILLAGE`, D-groot, 132 bpm, lus 58 s; `previews/fu_bossa_village.mp3`): 0:00 intro
+  (gitaar) · 0:07 A vibrafoon · 0:22 A' zelfde lijn met ander slot, strijkers met een eigen lijn · 0:37 B strijkers met een
+  nieuwe melodie, piano loopt ertussen · 0:51 C sologitaar met een nieuwe melodie boven rhodes en een dalende bas · 1:05 lus.
+  Gitaar en bas spelen het laatste achtste al op het volgende akkoord; rimclick = bossa-clave.
+- **Battle! Gang** (614 `MUS_FU_VS_GANG`, C-mineur, 104 bpm, lus 74 s; `previews/fu_vs_gang.mp3`): dembow (kick op elke tel,
+  snare op de 4e en 7e van elke acht 16en) loopt door alle delen behalve de breakdown. 0:00 intro · 0:09 riff (synthbas,
+  808, koperstoten, pluck), geen melodie · 0:18 trombone + hoorn laag, pluck met een tweede melodie · 0:37 synth als
+  zangregel met korte herhaalde noten, koor met een lange lijn, koper antwoordt · 0:55 breakdown (pauken, koor) en opbouw ·
+  1:05 strijkers + trompet over Cm-Bb-Ab-G, met een figuur in het ritme van de riff eronder · 1:23 lus.
+- **Regenachtig oerwoud** (615 `MUS_FU_RAINFOREST`, F-groot, 72 bpm, lus 80 s; `previews/fu_rainforest.mp3`): druppels op
+  kalimba (rondje van 7) en marimba (rondje van 5) lopen het hele nummer langs elkaar heen, dus nooit twee maten gelijk.
+  0:00 druppels + rhodes · 0:13 nylongitaar met echo · 0:40 hoorn van ver, vibrafoon ertussendoor · 1:07 vibrafoon, gitaar
+  klimt ertegenin · 1:33 lus. Geen ruis in de muziek: de regen is het weergeluid van de game.
+- **Nieuw in de gedeelde set:** rhodes (5), vibrafoon (11), marimba (12), nylongitaar solo (28), synthbas (39), synthpluck (87),
+  kalimba (108); samen ±90 KB.

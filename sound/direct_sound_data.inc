@@ -10009,3 +10009,39 @@ DirectSoundWaveData_fu_schoon_bombo::
 	.align 2
 DirectSoundWaveData_fu_schoon_bombo_aro::
 	.incbin "sound/direct_sound_samples/fu/fu_schoon_bombo_aro.bin"
+
+	.align 2
+DirectSoundWaveData_fu_vibes_65::
+	.incbin "sound/direct_sound_samples/fu/fu_vibes_65.bin"
+
+	.align 2
+DirectSoundWaveData_fu_vibes_77::
+	.incbin "sound/direct_sound_samples/fu/fu_vibes_77.bin"
+
+	.align 2
+DirectSoundWaveData_fu_rhodes_53::
+	.incbin "sound/direct_sound_samples/fu/fu_rhodes_53.bin"
+
+	.align 2
+DirectSoundWaveData_fu_rhodes_65::
+	.incbin "sound/direct_sound_samples/fu/fu_rhodes_65.bin"
+
+	.align 2
+DirectSoundWaveData_fu_marimba::
+	.incbin "sound/direct_sound_samples/fu/fu_marimba.bin"
+
+	.align 2
+DirectSoundWaveData_fu_kalimba::
+	.incbin "sound/direct_sound_samples/fu/fu_kalimba.bin"
+
+	.align 2
+DirectSoundWaveData_fu_synthpluck::
+	.incbin "sound/direct_sound_samples/fu/fu_synthpluck.bin"
+
+	.align 2
+DirectSoundWaveData_fu_reese::
+	.incbin "sound/direct_sound_samples/fu/fu_reese.bin"
+
+	.align 2
+DirectSoundWaveData_fu_nylonsolo::
+	.incbin "sound/direct_sound_samples/fu/fu_nylonsolo.bin"

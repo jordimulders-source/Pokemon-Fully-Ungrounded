@@ -24,6 +24,14 @@ voice_group fu_zampona_keysplit
 	voice_directsound 60, 0, DirectSoundWaveData_fu_zampona_67, 255, 0, 255, 185
 	voice_directsound 60, 0, DirectSoundWaveData_fu_zampona_79, 255, 0, 255, 185
 
+voice_group fu_vibes_keysplit
+	voice_directsound 60, 0, DirectSoundWaveData_fu_vibes_65, 255, 252, 0, 190
+	voice_directsound 60, 0, DirectSoundWaveData_fu_vibes_77, 255, 251, 0, 190
+
+voice_group fu_rhodes_keysplit
+	voice_directsound 60, 0, DirectSoundWaveData_fu_rhodes_53, 255, 254, 0, 190
+	voice_directsound 60, 0, DirectSoundWaveData_fu_rhodes_65, 255, 254, 0, 190
+
 voice_group fu_schoon_nylon_keysplit
 	voice_directsound 60, 0, DirectSoundWaveData_fu_schoon_nylon_52, 255, 0, 255, 200
 	voice_directsound 60, 0, DirectSoundWaveData_fu_schoon_nylon_64, 255, 0, 255, 200

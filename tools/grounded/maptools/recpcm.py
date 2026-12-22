@@ -38,6 +38,7 @@ xl=np.concatenate(segL).astype(float)
 wr=np.unique(np.concatenate([np.where(abs(np.diff(x))>128)[0],np.where(abs(np.diff(xl))>128)[0]]))   # links of rechts
 print('OVERLOPEN (knapperen): %d, op s: %s'%(len(wr),sorted(set((wr/freq).round(1).tolist()))[:12]) if len(wr)
       else 'overlopen: 0, piek %d/127'%max(abs(x).max(),abs(xl).max()))
+_m=np.maximum(abs(x),abs(xl)); print('hard (>=118) op s:', [(round(t/20,2),int(max(_m[int(t*freq/20):int((t+1)*freq/20)])),"L" if abs(xl[int(t*freq/20):int((t+1)*freq/20)]).max()>=118 else "R") for t in sorted(set((np.where(_m>=118)[0]*20//freq).astype(int).tolist()))][:20])   # waar de pieken zitten
 best=(0,0,x)
 x=(best[2]*256).clip(-32768,32767).astype(np.int16)
 w=wave.open(out,'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(freq); w.writeframes(x.tobytes()); w.close()

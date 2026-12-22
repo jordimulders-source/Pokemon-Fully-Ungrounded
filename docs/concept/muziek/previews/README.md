@@ -26,7 +26,7 @@ Elk instrument los. Per instrument: **goed / bijna / opnieuw**, en wat er niet k
 Kanttekeningen: de rasgueo is één sample met een kwintakkoord (grondtoon, kwint, octaven; geen terts), dus één
 kanaal per slag en bruikbaar onder mineur en majeur. Cavaquinho in de samba = deze rasgueo een octaaf hoger.
 
-## fu_altiplano_v2.mp3 (nieuwe mix, 22 dec; `fu_altiplano_oude_mix.mp3` = ervoor): route op de altiplano (612, 112 bpm, A-mineur pentatonisch, huayno)
+## fu_altiplano_v4.mp3 (22 dec; intro van 8,6 s, tijden hieronder +8,6 s; v2, v3 a/b en `oude_mix` = eerdere versies): route op de altiplano (612, 112 bpm, A-mineur pentatonisch, huayno)
 Goedgekeurd (22 dec), zonder de oude intro. 0 s A: zampoña solo · 17 s A2: quena + zampoña's in kwarten · 34 s B: relatief
 majeur, lange quena met vibrato, charango-tremolo, lichte groove · 51 s A3: tutti · 69 s terug naar A.
 Instrumenten: quena, 2 zampoña's, charango (rasgueo + tremolo), bas, gitaar-bordoneo, bombo + aro, chajchas (PSG). De wind (PSG) is eruit: dat was de distortion.

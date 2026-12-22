@@ -7965,6 +7965,15 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi over H: "Nee ik vind het gek klinken. 1e lijn is telkens goed en dan gaat het een onlogische kant op. Instrumentatie is wel prima, dus het is nu de akkoorden. Het is te willekeurig".
 - Song 639 `MUS_FU_VS_TRIO_I` (`trio_theme.py i`): lijn 1 en instrumentatie gelijk; lijn 2-4 Am D, G C, Am Bm-D, alles in E-mineur. 0 overlopen, piek 115/127; nog 18 slagwerk-/begeleidingsnoten die wegvallen. Preview `fu_vs_trio_nieuw_i.mp3`. Wacht op Jordi.
 
-### [v.0.0.1747] - Battle! Trainer, ronde 12: 0:08 en 0:38 lager
+### [v.0.0.1747] - Huacasa overworld r7: naar Jordi's foto
+- Grasterrassen in een bocht, ruw stapelwerk en dakloze huisjes, recht van voren en van bovenaf gezien (`docs/concept/sprites/tempel/overworld/r7/`). Alleen beelden, niets in de ROM.
+
+### [v.0.0.1748] - Altiplano v4: B met intro, zonder hapering en ruis (22 dec)
+- Jordi over de A/B-test: "Hij hapert op 7 seconden, verder B goed. Beide wel veel ruis op de achtergrond".
+- **Hapering:** in de intro werden de noten vlak vóór elke tel afgekapt, waardoor het 14 keer bijna stilviel (het sterkst rond 7 s). De gitaar en bas klinken nu door: 0 keer.
+- **Ruis:** vooral een ruiswaas in de staart van de bombo (nu 8,5 dB lager), daarnaast compressie op nylongitaar, charango en hoge fluit en ademruis op lange fluittonen. Elf schone samples in de gedeelde set (22, 23, 27, 74, 76, drum 65/66); de oude blijven, dus Mamallpa en de rest zijn ongewijzigd. Shaker zachter, geheel iets harder (piek 110/127).
+- Versie B zit nu in de ROM: intro van 8,6 s die één keer speelt, strijkers en antwoordende nylongitaar in het middendeel. 0 weggevallen noten. Preview `fu_altiplano_v4.mp3`. Wacht op Jordi.
+
+### [v.0.0.1749] - Battle! Trainer, ronde 12: 0:08 en 0:38 lager
 - Jordi: "Vanaf 8 sec klinkt het gewoon irritant hoog, 28 sec en ertussen veel beter, maar 38 sec komt die hoge irritante toon weer terug."
 - De hoge trompet in die twee delen ligt een octaaf lager; de rest is gelijk gebleven. Nieuwe meettool `tools/grounded/schel.py`.

@@ -8048,7 +8048,16 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Het regenwoudnummer blijft, als thema voor een dorp of stadje in de nacht (jukebox: "Town at Night").
 - Nieuwe tool: `tools/grounded/dorp_studie.py`.
 
-### [v.0.0.1765] - De winkel in de eigen stijl
+### [v.0.0.1765] - Battle! Trainer, ronde 15: hoorn, volle basriff en een climax
+- Jordi over ronde 14: "we komen steeds dichterbij"; de lage toon op 0:08 "speelt niet lekker samen met de ander", op 0:38 leken dingen weggevallen, en het slot mag "naar een climax toewerken net voor de restet".
+- Lage lijn op 0:08 van trompet naar hoorn; trombone, pauken, toms en bombo terug in de basriff, op vaste plekken; vier nieuwe maten climax op 0:59. Lus 56 s, 0 weggevallen noten.
+
+### [v.0.0.1766] - Realm Trio-thema: versie L, nieuw arrangement (22 dec)
+- Jordi over K: "nu wil de elektrische gitaar weer veel te veel doen en dat klinkt onnatuurlijk, omdat het een gitaar sound is die als een soort keyboard/blazer gebruikt wordt en dus niet echt gitaarachtig klinkt, en wederom is het samenspel met de blazers niet zo mooi, het is nog steeds niet echt een legendary theme". Daarna: "nee bedoel meer geen instrument dat heel het nummer wil dragen", "want daar loop ik telkens tegenaan" "als ik iets afkeur", "in ungrounded is dat wel anders", "maar een fluit is mogelijk een beter dragend nummer dan een wiebelende gitaar die geen gitaar is".
+- Song 642 `MUS_FU_VS_TRIO_L` (`trio_theme.py l`): per deel andere dragers, geen koper, gitaar alleen riffs. Nieuwe gitaarklanken 32/34/35/36 in voicegroup `fu`. 0 wegvallende noten, 0 overlopen, piek 111/127.
+- `tools/grounded/drager_studie.py`: gemeten wie het nummer draagt in goede en afgekeurde nummers (`LAGEN_STUDIE.md`). Preview `fu_vs_trio_nieuw_l.mp3`. Wacht op Jordi.
+
+### [v.0.0.1767] - De winkel in de eigen stijl
 - Pc-wallpapers ronde 2 goedgekeurd (Jordi: "veel beter, volgende").
 - **Kopen:** raster van twaalf items met de prijs onder elk icoon. Te duur = rode prijs, al in bezit = "Owned". Onderin de uitleg, het aantal in de tas en bij TM's type, Pow, Acc en PP. L/R bladert per scherm.
 - **Buy / Sell / See ya!** zijn knoppen in een balk onderin, zoals bij de pc.

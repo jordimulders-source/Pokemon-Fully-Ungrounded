@@ -35,11 +35,11 @@ voice_group fu
 	voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_overdrive_guitar, 255, 0, 255, 200  @ 29
 	voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_distortion_guitar_high, 255, 0, 255, 165  @ 30
 	voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_distortion_guitar_low, 255, 0, 255, 165  @ 31
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 32
+	voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_distortion_guitar_low, 255, 224, 0, 90  @ 32
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_fingered_bass, 255, 253, 0, 149  @ 33
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 34
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 35
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 36
+	voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_distortion_guitar_low, 255, 253, 110, 165  @ 34
+	voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_overdrive_guitar, 255, 254, 130, 200  @ 35
+	voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_distortion_guitar_high, 255, 253, 110, 165  @ 36
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 37
 	voice_directsound 60, 0, DirectSoundWaveData_fu_808, 255, 0, 255, 200  @ 38
 	voice_directsound 60, 0, DirectSoundWaveData_fu_reese, 255, 0, 255, 120  @ 39

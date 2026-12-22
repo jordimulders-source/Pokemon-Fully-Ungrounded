@@ -8441,3 +8441,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1851] - Realm Trio-thema: ronde 11, clips van Jordi kaal (22 dec)
 - Vier nieuwe clips van Jordi gemeten en kaal omgezet op een geluid (`neurie_tonen.py`, `neurie_kaal.py`, previews `fu_trio_r11_kaal_*`): elke percussielijn is 8 tellen, de eerste climaxtoon is langer. Song 650 ongewijzigd. Wacht op Jordi.
+
+### [v.0.0.1852] - Trainers van Sielo: Fisherman, prompts ronde 1
+- Vijf ideeën voorgelegd; Jordi kiest de vlotvisser uit noordoost-Brazilië met strohoed, gecombineerd met de pechvogel die iets veel te groots aan de haak heeft. Bijlagen en prompts in `docs/concept/sprites/trainers_sielo/fisherman/`.

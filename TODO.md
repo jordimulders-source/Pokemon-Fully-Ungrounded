@@ -26,6 +26,7 @@ Overzicht van alles wat een soort nodig heeft; per punt wie het doet.
   - "voorlopig geen hidden abilities, heb nog geen goede methode bedacht hoe dat een leuke mechanic kan zijn" (kern-ability dus in slot 1 of 2).
   - Signature moves/abilities: "ik zal zeker suggesties doen, maar jouw suggesties zijn ook altijd welkom, al zal ik lang niet alles willen".
   - Movepools: "vergelijkbaar met de Hoenn mons in Ungrounded. Baseer TM compability op de huidige TM loadout in Ungrounded". TM's zelf komen later.
+  - **TM95 Dragon Rush pas later in de game uitdelen** (Jordi, 21 dec: "we zorgen gewoon voor een latere distributie van dragon rush"): Dunsparce evolueert zodra hij die move kent (zelf op lv 35), dus de TM niet vóór dat punt.
   - Cosmic-moves: "kunnen we nu nog gaan doen vooraf" (`docs/concept/COSMIC.md`).
 
 ## Fase 0: skelet (bezig)

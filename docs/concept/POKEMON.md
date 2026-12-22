@@ -897,7 +897,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Voorstel TM's (Claude, 21 dec; open):** Toxic, Hidden Power, Sunny Day, Rain Dance, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Hyper Beam, Dragon Pulse, Dragon Rush, Earthquake, Earth Power, Dig, High Horsepower, Heavy Slam, Rock Tomb, Stone Edge, Stealth Rock, Sandstorm, Roost, Flamethrower, Fire Blast, Ice Beam, Blizzard, Thunderbolt, Thunder, Thunder Wave, Shadow Ball, Fly, Strength, Rock Smash.
 - Egg moves lopen via Dunsparce.
 - **Lore (Jordi, 21 dec, letterlijk):** "akkoord, dundragoon is na al het dromen over kunnen vliegen met de kleine vleugels erin geslaagd om ook daadwerkleijk te kunnen vliegen, manifesteren werkt dus"
-- **In de ROM:** learnset en TM's zoals voorgesteld (akkoord); TM95 blijft leerbaar voor Dunsparce. Pokédex (tekst Claude, naar de lore): "It dreamed so much of flying with its / small wings that one day it actually / could. Proof that manifesting works."
+- **In de ROM:** learnset en TM's zoals voorgesteld (akkoord); TM95 blijft leerbaar voor Dunsparce (Jordi, 21 dec: "akkoord, we zorgen gewoon voor een latere distributie van dragon rush"; staat in `TODO.md`). Pokédex (tekst Claude, naar de lore): "It dreamed so much of flying with its / small wings that one day it actually / could. Proof that manifesting works."
 - **Helemaal compleet** (geen `// VOORLOPIG`).
 
 ### Krickestro (Kricketune-evolutie, dirigent; Bug → Bug → Bug/Fairy)

@@ -7223,7 +7223,14 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Voorstellen signature move in `POKEMON.md` → Capybarrel-lijn (open).
 - `fu_soorten.py` laat ongewijzigde sprites en cries met rust: een herbouw na een datawijziging duurt nu enkele seconden in plaats van ±85.
 
-### [v.0.0.1587] - Skinguin: technische velden, stats, ability en evolutie
+### [v.0.0.1587] - Naslag: hoe officiële regional forms werken
+- Gemeten over 57 officiële regional forms wat gelijk blijft en wat verandert, als voorbereiding op Silicobra (regional) en de andere vormen: `docs/lessen/TRAINERS.md` → Regional forms. Geen wijzigingen in de game.
+
+### [v.0.0.1588] - Dragon Rush-TM later uitdelen (documenten)
+- Jordi: "akkoord, we zorgen gewoon voor een latere distributie van dragon rush". Dunsparce mag TM95 leren; de TM komt later in de game (`TODO.md`).
+- Test voor de evolutie van Dunsparce: `test/battle/grounded/fu_dundragoon.c`.
+
+### [v.0.0.1589] - Skinguin: technische velden, stats, ability en evolutie
 - Jordi: "categorie ski, slush rush als enige, snelheid eerst, level 35, maar pas met een water move (bijv aqua jet)".
 - In de ROM en de battle sim: categorie Ski, alleen Slush Rush, stats 70/115/70/55/65/125 (HP/Atk/Def/SpA/SpD/Spe, 500), EV Speed 2; groeisnelheid Fast, egg groups Water 1/Field, 50% vrouwelijk, 20 cycli, catch rate 45, EXP 175.
 - Delibird evolueert vanaf lv 35 als hij een Water-move kent; daarvoor leert hij nu Aqua Jet op lv 20.

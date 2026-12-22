@@ -7442,3 +7442,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "8px akkoord, maak maar compleet". Rug Capykart 8 px lager; animatie Pole Position r1 blijft zo.
 - Barrel / Kart; Own Tempo/Sturdy → Full Throttle/Own Tempo; Capybarrel 60/55/75/30/50/30 (HP/Atk/Def/SpA/SpD/Spe, 300); evolutie bij een level-up met Rollout (lv 28); Field, 50% vrouwelijk; 0,7 m / 45 kg en 1,5 m / 95 kg.
 - Learnsets, TM's en egg moves in de ROM en de battle sim (voluit in `POKEMON.md` → Capybarrel-lijn); Capykart leert Pole Position bij de evolutie. Geen `// VOORLOPIG` meer.
+
+### [v.0.0.1630] - Muziekstudie: lagen in de originele Gen 3-gevechtsnummers (22 dec)
+- Op verzoek van Jordi (geen nieuwe versies, eerst ontleden): `docs/concept/muziek/LAGEN_STUDIE.md`, tool `tools/grounded/lagen_studie.py`, aanvulling in `docs/lessen/MUZIEK_MELODIE.md`. Alleen documenten en tools.

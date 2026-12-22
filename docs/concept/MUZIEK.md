@@ -124,3 +124,10 @@ PSG-arpeggio als begeleiding in alle varianten; toonsoorten; vibrato bewust klei
   (palm-mute-ostinato). Melodie trager gemaakt (per tel de eerste noot van de hook). Gemeten bovenste stem: strijkers
   39 %, zampoña 29 %, gitaar 12+3 %, charango 7 %. Preview `previews/fu_vs_trio_v6.mp3`. Master -V092 (was 076, piek nu 101).
 - **Jordi over schets 6 (19 dec):** "ok de methodiek klopt, maar ik weet niet of ik fan ben van dit nummer, ik begin binnenkort wel opnieuw". Trio-thema staat stil tot Jordi opnieuw begint.
+- **Realm Trio, nieuwe poging (22 dec):** Jordi: "Nieuwe poging voor de legendary trio theme". Drie schetsen van scratch (`tools/grounded/trio_theme.py`), wachten op Jordi:
+  - **A** (630, E-mineur, 172 bpm): 0 s goedgekeurde intro · 12 s gitaarriff, zampoña's antwoorden, daarna koper · 23 s refrein (hoorn + gitaar)
+    · 34 s stil deel (zampoña's + charango, dan twin-gitaar) · 45 s opbouw · 51 s refrein een octaaf hoger · 62 s loop.
+  - **B** (631, A-mineur, 12/8, 152 bpm, tinku): 0 s nieuwe intro · 13 s thema (hoorn + strijkers) · 25 s thema op twin-gitaar · 38 s
+    riff met zes slagen tegen vier, dan koor + hoorn · 51 s zampoña's, dan strijkers · 63 s thema een octaaf hoger · 76 s loop.
+  - **C** (632, D-mineur, 168 bpm): 0 s nieuwe intro · 13 s thema als koperblok · 24 s twin-gitaar · 36 s licht deel (zampoña's, dan strijkers)
+    · 47 s riff + koor · 53 s thema een octaaf hoger · 64 s loop.

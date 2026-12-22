@@ -7430,7 +7430,15 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Salticonda (0 = bij de evolutie): 0 Body Press · 0 Magnet Rise · 1 Body Press · 1 Magnet Rise · 1 Iron Defense · 1 Block · 1 Wrap · 1 Sand Attack · 5 Minimize · 8 Thunder Shock · 10 Brutal Swing · 15 Bulldoze · 18 Spark · 20 Headbutt · 25 Glare · 28 Salt Cure · 30 Dig · 35 Zing Zap · 38 Recover · 41 Mirror Coat · 45 Coil · 50 Earthquake · 55 Wild Charge.
 - TM's volgens `POKEMON.md` → Silicobra-lijn; egg moves Mud-Slap, Belch, Poison Tail, Yawn. Geen `// VOORLOPIG` meer; game en battle sim.
 
-### [v.0.0.1627] - Capybarrel-lijn helemaal compleet
+### [v.0.0.1627] - Shuppetto: stats en evolutie
+- Jordi: "Doe toch maar de B stats, voor de rest prima".
+- In de ROM en de battle sim: 95/130/95/70/90/50 (HP/Atk/Def/SpA/SpD/Spe, 530), Puppeteer, Pokédex, 1,8 m / 40,0 kg; Banette evolueert op lv 42 met een Shuppet in het team (test `test/battle/grounded/fu_shuppetto_evolutie.c`).
+- Voorstel learnset en TM's in `POKEMON.md` → Shuppetto (open).
+
+### [v.0.0.1628] - Realm Trio-thema: nieuwe poging, drie schetsen (22 dec)
+- Van scratch, `tools/grounded/trio_theme.py`, songs 630-632 (`MUS_FU_VS_TRIO_A/B/C`): A goedgekeurde intro + nieuw nummer, B tinku in 12/8, C zwaar en breed. Previews `docs/concept/muziek/previews/fu_vs_trio_nieuw_a/b/c.mp3`. Schets 6 (617) blijft staan. Gemeten: 0 overlopen, piek 105-107/127. Wacht op Jordi.
+
+### [v.0.0.1629] - Capybarrel-lijn helemaal compleet
 - Jordi: "8px akkoord, maak maar compleet". Rug Capykart 8 px lager; animatie Pole Position r1 blijft zo.
 - Barrel / Kart; Own Tempo/Sturdy → Full Throttle/Own Tempo; Capybarrel 60/55/75/30/50/30 (HP/Atk/Def/SpA/SpD/Spe, 300); evolutie bij een level-up met Rollout (lv 28); Field, 50% vrouwelijk; 0,7 m / 45 kg en 1,5 m / 95 kg.
 - Learnsets, TM's en egg moves in de ROM en de battle sim (voluit in `POKEMON.md` → Capybarrel-lijn); Capykart leert Pole Position bij de evolutie. Geen `// VOORLOPIG` meer.

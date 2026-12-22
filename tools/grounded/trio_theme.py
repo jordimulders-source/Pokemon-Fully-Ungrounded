@@ -1,0 +1,432 @@
+#!/usr/bin/env python3
+"""Fully Ungrounded: Battle! Realm Trio, nieuwe poging (22 dec): drie schetsen, van scratch na schets 6.
+
+Jordi over schets 6: "ok de methodiek klopt, maar ik weet niet of ik fan ben van dit nummer, ik begin binnenkort wel
+opnieuw". Zijn eisen (18 dec): snel, episch, krachtig; elektrische gitaren met Andes-fluiten en percussie, "de gitaar is
+de hoofdmoot en de fluiten ondersteunen"; past bij alle drie; laatste refrein een octaaf hoger; intro 10-20 s.
+Werkwijze: docs/lessen/MUZIEK_MELODIE.md. Alles natuurlijk mineur (geen dominant: "geen andes", v1).
+  a  630 E-mineur, 4/4, 172: de goedgekeurde intro (0-12 s) + een nieuw nummer: riff en antwoord, refrein, stil deel
+  b  631 A-mineur, 12/8, 152: tinku (Boliviaanse strijddans): galop, 6 tegen 4 (hemiola)
+  c  632 D-mineur, 4/4, 168: zwaar en breed: riff 3+3+3+3+2+2, koperblokken in kwinten, koor
+Gebruik: python3 tools/grounded/trio_theme.py [a b c]"""
+import os, sys, random
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fu_themes as F
+from fu_themes import Arr, p, place, CHORD, BOMBO, ARO, CRASH, CAIXA
+
+KICK, SNARE = F.ROCK_KICK, F.ROCK_SNARE
+TRACKS = [('gtr', 29, 106, 48, 'ds'), ('gtr2', 30, 92, 84, 'ds'), ('hoorn', 60, 104, 56, 'ds'), ('tpt', 56, 84, 74, 'ds'),
+          ('str', 48, 90, 80, 'ds'), ('koor', 52, 92, 64, 'ds'), ('ira', 75, 100, 34, 'ds'), ('arca', 75, 98, 94, 'ds'),
+          ('char', 25, 84, 88, 'ds'), ('strum', 26, 82, 44, 'ds'), ('rl', 31, 94, 36, 'ds'), ('rh', 30, 74, 92, 'ds'),
+          ('bass', 33, 108, 64, 'ds'), ('drum', 127, 106, 64, 'drum'), ('bombo', 127, 110, 60, 'drum'),
+          ('chaj', 122, 44, 80, 'psg')]
+ORDER = ['drum', 'gtr', 'hoorn', 'bass', 'rl', 'str', 'gtr2', 'bombo', 'ira', 'arca', 'koor', 'tpt', 'strum', 'char', 'rh']
+
+
+class Band:
+    """Arrangement in eenheden: `n` per maat (16 = 16en in 4/4, 12 = achtsten in 12/8)."""
+
+    def __init__(self, name, bpm, n, scale):
+        self.a, self.N, self.u, self.scale = Arr(name, bpm, TRACKS), n, 16 / n, scale
+
+    def n(self, part, bar, pos, ln, note, vel):
+        self.a.n(part, bar, pos * self.u, ln * self.u, note, vel)
+
+    def seg(self, spec):
+        """Akkoorden van een maat -> [(akkoord, start, lengte)]."""
+        c = spec if isinstance(spec, tuple) else (spec,)
+        return [(ch, i * self.N // len(c), self.N // len(c)) for i, ch in enumerate(c)]
+
+    def at(self, spec, pos):
+        return [c for c, s, l in self.seg(spec) if s <= pos][-1]
+
+    def parse(self, text):
+        pos, out = 0, []
+        for tok in text.split():
+            nm, d = tok.split(':')
+            d = int(d)
+            if nm != 'r':
+                out.append((pos, d, p(nm)))
+            pos += d
+        assert pos == self.N, (pos, text)
+        return out
+
+    def harm(self, note, steps):
+        """Diatonisch `steps` toontrappen omlaag."""
+        k = self.scale.index(note % 12)
+        for _ in range(steps):
+            k -= 1
+            note -= (self.scale[(k + 1) % 7] - self.scale[k % 7]) % 12
+        return note
+
+    def mel(self, b0, lines, *parts):
+        """parts: (partij, octaafverschuiving, vel, toontrappen omlaag)."""
+        beat = 4 if self.N == 16 else 3
+        for i, t in enumerate(lines):
+            for pos, d, nt in self.parse(t):
+                for part, sh, vel, st in parts:
+                    self.n(part, b0 + i, pos, d * 0.94 if d > 1 else 0.85, self.harm(nt, st) + sh,
+                           vel + (6 if pos % beat == 0 else 0))
+
+    def sikuri(self, b0, lines, vel=102, sh=0, fourths=False):
+        """Zampoña's: om en om over links/rechts, of samen in kwarten."""
+        for i, t in enumerate(lines):
+            for k, (pos, d, nt) in enumerate(self.parse(t)):
+                ln = d * 0.9
+                if fourths:
+                    self.n('ira', b0 + i, pos, ln, nt + sh, vel)
+                    self.n('arca', b0 + i, pos, ln, self.harm(nt, 3) + sh, vel - 10)
+                else:
+                    self.n('ira' if k % 2 == 0 else 'arca', b0 + i, pos, ln, nt + sh, vel)
+
+    def riff(self, bar, spec, pat, vel=106, pedal=None, fifth=True, bass=True):
+        """Powerchord-riff: pat = [(pos, lengte, halve tonen boven de grondtoon)]; gitaar links/rechts + bas."""
+        for pos, ln, off in pat:
+            pc = p(pedal) % 12 if pedal else CHORD[self.at(spec, pos)][0]
+            r = place(pc, 40) + off
+            v = vel if ln > 1 or pos % 4 == 0 else vel - 14
+            self.n('rl', bar, pos, ln * 0.85, r + 12, v)                    # 31 klinkt een octaaf lager
+            if fifth:
+                self.n('rh', bar, pos, ln * 0.85, r + 7, v - 8)
+            if self.N == 12 and ln == 1:                     # galop: bas alleen op de tel (kanalen)
+                if pos % 3 == 0:
+                    self.n('bass', bar, pos, 2.2, place(pc, 28) + off, v)
+            elif bass:
+                lo = place(pc, 28) + off
+                self.n('bass', bar, pos, ln * 0.85, lo if lo >= 28 else lo + 12, v)
+
+    def pad(self, part, bar, spec, tones=(1,), lo=60, vel=80):
+        for ch, s, l in self.seg(spec):
+            for t in tones:
+                self.n(part, bar, s, l - 0.4, place(CHORD[ch][1][t], lo), vel)
+
+    def ost(self, bar, spec, shape, lo=57, vel=74, parts=('ira', 'arca'), acc=(0, 3), start=0):
+        """Ostinato uit akkoordtonen; shape = index per eenheid (None = rust)."""
+        for ch, s, l in self.seg(spec):
+            t = sorted(place(x, lo) for x in CHORD[ch][1][:3])
+            t += [x + 12 for x in t]
+            for k in range(l):
+                i = shape[(s + k) % len(shape)]
+                if i is not None and s + k >= start:
+                    self.n(parts[(s + k) % len(parts)], bar, s + k, 0.8, t[i], vel + (12 if (s + k) % 4 in acc else 0))
+
+    def hits(self, part, bar, note, pat, ln=0.75):
+        for x in pat:
+            pos, v = x if isinstance(x, tuple) else (x, 104)
+            self.n(part, bar, pos, ln, note, v)
+
+    def shake(self, bar, vel=56):
+        step = 2 if self.N == 16 else 1
+        for k in range(0, self.N, step):
+            self.a.n('chaj', bar, k * self.u, 0.5, 88, vel + (10 if k % (self.N // 4) == 0 else 0))
+
+    def roll(self, bar, start, v0=66, note=SNARE):
+        for k in range(start, self.N):
+            self.n('drum', bar, k, 0.75, note, v0 + (k - start) * (52 // (self.N - start)))
+
+    def finish(self, loop, end):
+        rnd = random.Random(2)
+        for part in ('ira', 'arca', 'hoorn', 'tpt', 'str', 'char', 'strum', 'gtr2'):
+            for ev in self.a.parts[part]:
+                ev[3] = max(1, min(127, ev[3] + rnd.randint(-5, 5)))
+        self.a.build(loop, end, ORDER)
+
+
+def beat16(b, bar, mode='full', bombo=True, rand=False):
+    if mode == 'full':
+        b.hits('drum', bar, KICK, [(0, 116), (3, 96), (6, 104), (10, 106), (11, 92), (14, 98)])
+        b.hits('drum', bar, SNARE, [(4, 112), (12, 114)])
+    elif mode == 'drive':                                   # dubbel tempo voor het laatste refrein
+        b.hits('drum', bar, KICK, [(k, 112 if k % 4 == 0 else 92) for k in (0, 2, 4, 6, 8, 10, 11, 12, 14, 15)])
+        b.hits('drum', bar, SNARE, [(4, 114), (12, 116)])
+    elif mode == 'half':
+        b.hits('drum', bar, KICK, [(0, 112), (10, 96)])
+        b.hits('drum', bar, SNARE, [(8, 108)])
+    if bombo:
+        b.hits('bombo', bar, BOMBO, [(0, 112), (8, 104)], 2.5)
+        if mode != 'full' or rand:
+            b.hits('bombo', bar, ARO, [(3, 66), (6, 78), (11, 66), (14, 78)])
+    b.shake(bar)
+
+
+# ======================================================================================================================
+def song_a():
+    """Goedgekeurde intro (fu_themes.trio, maat 0-7) + nieuw: V riff/antwoord | R refrein | S stil | O opbouw | R' hoog."""
+    old = {}
+    orig = Arr.build
+    Arr.build = lambda self, *x, **k: old.update(self.parts) or old.update(_wind=self.parts['wind'])
+    F.trio()
+    Arr.build = orig
+    b = Band('vs_trio_a', 160, 16, [4, 6, 7, 9, 11, 0, 2])
+    a = b.a
+    end = a.t(8, 0)
+    ren = {'zamp': 'ira', 'zamp2': 'arca', 'lead': 'gtr', 'strum': 'strum', 'rl': 'rl', 'bass': 'bass', 'kick': 'drum',
+           'snare': 'drum', 'bombo': 'bombo', 'chaj': 'chaj'}
+    for o, nw in ren.items():
+        a.parts[nw] += [list(e) for e in old[o] if e[0] < end]
+    a.tempo_changes = [(8, 172)]
+    a.cc('chaj', 0, 'prog', 123)                             # de wind van de intro op hetzelfde ruisspoor
+    a.cc('chaj', a.t(4, 0), 'prog', 122)
+    a.parts['chaj'] += [[0, a.t(3, 12), 60, 76]]
+    V, R, S, O, R2 = 8, 16, 24, 32, 36
+    END = R2 + 8
+    r1 = [(0, 2, 0), (2, 1, 0), (3, 1, 0), (4, 2, 3), (6, 2, 0), (8, 2, 5), (10, 2, 0), (12, 2, 7), (14, 2, 5)]
+    r2 = [(0, 2, 0), (2, 1, 0), (3, 1, 0), (4, 2, 3), (6, 2, 0), (8, 6, -2)]
+    drv = [(0, 2, 0), (2, 1, 0), (3, 1, 0), (4, 2, 0), (6, 2, 0), (8, 2, 0), (10, 1, 0), (11, 1, 0), (12, 2, 0), (14, 2, 0)]
+    # V: gitaarriff als hoofdzin, fluiten antwoorden; tweede helft hoorn + trompet lang erboven
+    for i in range(8):
+        b.riff(V + i, 'Em', r1 if i % 2 == 0 else r2, pedal='E3') if i < 6 else \
+            b.riff(V + i, ('C', 'D')[i - 6], drv, fifth=False)
+        beat16(b, V + i, rand=i < 4)
+    for i, t in ((1, 'r:8 B5:1 D6:1 E6:2 D6:1 B5:1 A5:2'), (3, 'r:8 E6:1 D6:1 B5:2 A5:1 G5:1 E5:2')):
+        b.sikuri(V + i, [t], 106, fourths=True)
+    b.mel(V + 4, ['E4:12 G4:4', 'A4:6 G4:2 B4:8', 'C5:8 E5:4 D5:4', 'D5:8 A4:4 D5:4'], ('hoorn', 0, 106, 0), ('tpt', 0, 84, 0))
+    b.hits('drum', V, CRASH, [(0, 80)], 4)
+    b.roll(V + 7, 8)
+    # R: refrein: hoorn + leadgitaar samen, strijkers als tegenlijn, zampoña-hoquetus eronder
+    REF = ['G5:6 E5:2 G5:4 A5:4', 'A5:6 F#5:2 D5:4 A5:4', 'B5:12 A5:2 B5:2', 'G5:4 F#5:4 E5:8',
+           'G5:6 E5:2 G5:4 A5:4', 'A5:4 B5:4 D6:8', 'D6:6 B5:2 A5:4 D6:4', 'E6:16']
+    RCH = ['C', 'D', 'Em', 'Em', 'C', 'D', ('G', 'D'), 'Em']
+    CNT = ['r:8 C5:4 E5:4', 'F#5:8 D5:8', 'r:4 G5:4 E5:4 D5:4', 'B4:8 D5:4 B4:4',
+           'C5:8 E5:8', 'F#5:8 A5:8', 'G5:8 F#5:8', 'r:4 G5:4 A5:4 B5:4']
+    def refrain(b0, high):
+        for i in range(8):
+            b.riff(b0 + i, RCH[i], drv, fifth=False)
+            beat16(b, b0 + i, 'drive' if high else 'full', bombo=not high)
+            if not high:
+                b.ost(b0 + i, RCH[i], [0, 2, 1, None, 3, 2, 1, None], 55, 74)
+        if not high:
+            b.mel(b0, REF, ('hoorn', -12, 106, 0), ('gtr', -12, 88, 0))
+            b.mel(b0, CNT, ('str', 0, 72, 0))
+        else:
+            b.mel(b0, REF, ('str', 12, 96, 0), ('hoorn', 0, 104, 0), ('gtr', -12, 102, 0), ('gtr2', -12, 88, 2))
+        b.hits('drum', b0, CRASH, [(0, 82)], 4)
+    refrain(R, False)
+    # S: stil: charango-arpeggio, zampoña's in kwarten, strijkers; bombo als hartslag; vanaf maat 5 komt de band terug
+    SCH = ['Am', 'Em', 'C', 'G', 'Am', 'Em', 'C', 'D']
+    SM = ['E5:6 D5:2 C5:4 A4:4', 'B4:12 D5:4', 'E5:6 G5:2 A5:4 G5:4', 'D5:16',
+          'E5:6 D5:2 E5:4 A5:4', 'G5:8 B5:8', 'C6:6 B5:2 G5:4 E5:4', 'A5:16']
+    for i in range(8):
+        b.ost(S + i, SCH[i], [0, 1, 2, 3, 2, 1, 2, 1] if i < 4 else [0, None, 2, None, 1, None, 2, None], 64, 74, ('char',))
+        b.pad('str', S + i, SCH[i], (0, 2) if i < 4 else (2,), 55, 66 + i * 3)
+        b.n('bass', S + i, 0, 14, place(CHORD[SCH[i]][0], 28), 92)
+        b.hits('bombo', S + i, BOMBO, [(0, 112), (6, 76), (8, 98)], 2.5)
+        if i >= 4:
+            b.pad('koor', S + i, SCH[i], (1,), 57, 70 + i * 3)
+            beat16(b, S + i, 'half', bombo=False)
+    b.sikuri(S, SM[:4], 100, fourths=True)
+    b.mel(S + 4, SM[4:], ('gtr', -12, 104, 0), ('gtr2', -12, 84, 2))
+    # O: opbouw: riff komt terug op één toon, trompet-oproep stijgt, roffel, een tel stilte vóór het refrein
+    for i in range(4):
+        ch = ['C', 'D', 'Em', 'D'][i]
+        stop = 12 if i == 3 else 16
+        b.riff(O + i, ch, [x for x in drv if x[0] < stop], fifth=False)
+        if i < 3:
+            beat16(b, O + i)
+        b.pad('koor', O + i, ch, (0, 2), 57, 80 + i * 6) if i < 3 else None
+    b.mel(O, ['G4:4 C5:4 E5:8', 'F#4:4 A4:4 D5:8', 'G4:4 B4:4 E5:4 G5:4', 'A5:12 r:4'], ('hoorn', 0, 104, 0), ('tpt', 0, 92, 0))
+    for k in range(12):
+        b.n('drum', O + 3, k, 0.75, SNARE, 66 + k * 4)
+    refrain(R2, True)
+    b.roll(END - 1, 8)
+    b.finish(V, END)
+
+
+# ======================================================================================================================
+def song_b():
+    """Tinku in 12/8. Intro | T thema | T2 thema voller | H hemiola-riff | Z zampoña's/charango | T3 octaaf hoger."""
+    b = Band('vs_trio_b', 152, 12, [9, 11, 0, 2, 4, 5, 7])
+    a = b.a
+    T, T2, H, Z, T3 = 8, 16, 24, 32, 40
+    END = T3 + 8
+    TH = ['A4:3 A4:2 C5:1 D5:2 E5:4', 'E5:3 D5:2 C5:1 A4:6', 'G4:3 B4:2 D5:1 G5:6', 'E5:3 D5:2 C5:1 A4:6',
+          'E5:3 E5:2 G5:1 A5:6', 'G5:3 E5:2 D5:1 B4:6', 'C5:3 D5:3 E5:3 G5:3', 'A5:9 r:3']
+    TCH = ['Am', 'Am', 'G', 'Am', 'C', 'G', ('F', 'G'), 'Am']
+    gal = [(k, 1, 0) for k in (0, 2, 3, 5, 6, 8, 9, 11)]             # galop: lang-kort per tel
+    hem = [(k, 2, o) for k, o in zip(range(0, 12, 2), (0, 3, 5, 0, 3, -2))]       # zes slagen tegen vier
+
+    def tinku(bar, ch, vel=100, hemi=False, drums='full'):
+        for q in range(4):
+            for x, l, v in ((0, 1.2, vel), (2, 0.5, vel - 20)):
+                if drums == 'full' and x == 2 and q % 2 == 0:
+                    continue
+                b.n('strum', bar, q * 3 + x, l, place(CHORD[b.at(ch, q * 3)][0], 57), v)
+        b.hits('bombo', bar, BOMBO, [(0, 118), (5, 84), (6, 108)] if drums != 'full' else [(0, 118), (6, 108)], 1)
+        if drums != 'full':
+            b.hits('bombo', bar, ARO, [(2, 66), (3, 78), (8, 66), (9, 78), (11, 66)])
+        if drums == 'full':
+            b.hits('drum', bar, KICK, [(k, 112 if k % 3 == 0 else 92) for k in ((0, 4, 8) if hemi else (0, 2, 5, 6, 8, 11))])
+            b.hits('drum', bar, SNARE, [(k, 112) for k in ((2, 6, 10) if hemi else (3, 9))])
+        b.shake(bar)
+
+    # intro (12,6 s): hartslag en charango alleen; roep van de zampoña's; gitaren zwellen; hemiola-slagen naar het thema
+    CALL = ['r:3 E5:3 A5:6', 'G5:3 E5:3 D5:3 E5:3', 'r:3 E5:3 A5:3 C6:3', 'B5:3 G5:3 A5:6']
+    for i in range(4):
+        b.hits('bombo', i, BOMBO, [(0, 100 + i * 5), (2, 70 + i * 4), (6, 92 + i * 5)], 2.5)
+        b.ost(i, 'Am', [0, None, 2, 1, None, 2], 57, 66 + i * 5, ('char',))
+    b.a.cc('chaj', 0, 'prog', 123)
+    b.a.cc('chaj', a.t(4, 0), 'prog', 122)
+    b.a.parts['chaj'] += [[0, a.t(3, 12), 60, 74]]
+    b.sikuri(0, CALL, 104, fourths=True)
+    b.n('rl', 2, 0, 23.5, p('A3'), 70)
+    for i, ch in enumerate(['Am', 'G', 'F']):
+        tinku(4 + i, ch, 92 + i * 5, drums='full' if i == 2 else '')
+        b.riff(4 + i, ch, gal, 90 + i * 7, fifth=i == 1)
+    b.mel(4, ['A3:9 C4:3', 'D4:9 B3:3', 'C4:6 F4:6'], ('hoorn', 0, 100, 0), ('koor', 12, 78, 0))
+    b.riff(7, 'G', [(k, 2, 0) for k in range(0, 10, 2)], 112, fifth=False)
+    b.hits('drum', 7, KICK, [(k, 112) for k in range(0, 10, 2)])
+    b.hits('drum', 7, SNARE, [(k, 96 + k * 2) for k in range(0, 12, 2)] + [(11, 116)])
+    b.mel(7, ['D5:2 D5:2 D5:2 G5:2 G5:2 B5:2'], ('ira', 0, 108, 0), ('arca', 0, 98, 3))
+    # T: hoorn + leadgitaar; strijkers lang; T2: trompet + tweede gitaar in tertsen, zampoña-antwoorden in de gaten
+    for b0, full in ((T, False), (T2, True)):
+        for i in range(8):
+            tinku(b0 + i, TCH[i], hemi=i % 4 == 3)
+            b.riff(b0 + i, TCH[i], gal if i % 4 != 3 else [(k, 2, 0) for k in range(0, 12, 2)], fifth=False)
+            if full and i >= 4:                              # koor zwelt aan onder de tweede helft
+                b.pad('koor', b0 + i, TCH[i], (0,), 57, 72 + i * 3)
+        b.hits('drum', b0, CRASH, [(0, 80)], 3)
+        if not full:
+            b.mel(b0, TH, ('hoorn', 0, 106, 0), ('str', 0, 84, 0))
+        else:
+            b.mel(b0, TH, ('gtr', 0, 106, 0), ('gtr2', 0, 90, 2))
+            for i, t in ((1, 'r:6 E5:1 G5:1 A5:1 C6:3'), (3, 'r:6 C6:1 A5:1 G5:1 E5:3'), (7, 'r:3 E5:1 G5:1 A5:1 C6:3 A5:3')):
+                b.sikuri(b0 + i, [t], 100)
+    # H: geen melodie: hemiola-riff als hoofdzaak, dan koor + hoorn in lange blokken erboven
+    HCH = ['Am', 'Am', 'F', 'G'] * 2
+    for i in range(8):
+        b.riff(H + i, HCH[i], hem if HCH[i] == 'Am' else [(k, 2, 0) for k in range(0, 12, 2)], 112)
+        b.hits('drum', H + i, KICK, [(0, 114), (4, 100), (8, 106)])
+        b.hits('drum', H + i, SNARE, [(2, 88), (6, 114), (10, 92)])
+        b.hits('bombo', H + i, BOMBO, [(0, 112), (6, 100)], 2)
+        b.shake(H + i)
+    b.hits('drum', H, CRASH, [(0, 82)], 3)
+    b.sikuri(H + 1, ['r:6 A5:1 C6:1 A5:1 G5:1 E5:2'], 106, fourths=True)
+    b.sikuri(H + 3, ['B5:2 B5:2 D6:2 B5:2 G5:2 D5:2'], 106, fourths=True)
+    b.mel(H + 4, ['A4:6 E5:6', 'D5:3 C5:3 A4:6', 'C5:6 F5:6', 'G5:9 D5:3'], ('koor', 0, 104, 0), ('hoorn', 0, 98, 0), ('tpt', -12, 84, 0))
+    # Z: zampoña's dragen de melodie (hoquetus), charango eronder, dan nemen de strijkers over
+    ZM = ['A5:6 G5:3 F5:3', 'G5:6 D5:6', 'E5:6 G5:3 A5:3', 'G5:3 E5:3 B4:6', 'A5:6 C6:3 A5:3', 'B5:6 D6:6', 'C6:6 B5:3 A5:3', 'B5:12']
+    ZCH = ['F', 'G', 'Am', 'Em', 'F', 'G', 'Am', 'G']
+    for i in range(8):
+        tinku(Z + i, ZCH[i], 84 + i * 2, drums='' if i < 4 else 'full')
+        b.riff(Z + i, ZCH[i], gal, 100, fifth=False) if i >= 4 else b.n('bass', Z + i, 0, 11, place(CHORD[ZCH[i]][0], 28), 98)
+        b.pad('koor', Z + i, ZCH[i], (0,), 53, 72 + i * 3)
+    b.sikuri(Z, ZM[:4], 106)
+    b.mel(Z, ['C5:12', 'B4:12', 'C5:12', 'G4:12'], ('str', 0, 74, 0))
+    b.mel(Z + 4, ZM[4:], ('str', 0, 98, 0), ('tpt', -12, 90, 0))
+    b.roll(Z + 7, 6)
+    # T3: laatste refrein een octaaf hoger: strijkers hoog, twee gitaren in tertsen eronder (geen hoorn: kanalen)
+    for i in range(8):
+        tinku(T3 + i, TCH[i], hemi=i % 4 == 3)
+        b.riff(T3 + i, TCH[i], gal if i % 4 != 3 else [(k, 2, 0) for k in range(0, 12, 2)], fifth=False)
+    b.mel(T3, TH, ('str', 12, 100, 0), ('gtr', 0, 108, 0), ('gtr2', 0, 86, 2))
+    b.hits('drum', T3, CRASH, [(0, 84)], 3)
+    b.sikuri(T3 + 7, ['r:9 E5:1 G5:1 A5:1'], 100)
+    b.finish(T, END)
+
+
+# ======================================================================================================================
+def song_c():
+    """Zwaar en breed. Intro | A blok-thema | B gitaarsolo in tertsen | C fluiten/charango in F | D riff + koor | A' hoog."""
+    b = Band('vs_trio_c', 168, 16, [2, 4, 5, 7, 9, 10, 0])
+    a = b.a
+    A, B, C, D, A2 = 9, 17, 25, 33, 37
+    END = A2 + 8
+    acc = [(0, 3), (3, 3), (6, 3), (9, 3), (12, 2), (14, 2)]
+    r1 = [(p_, l, o) for (p_, l), o in zip(acc, (0, 0, 3, 0, 5, 3))]
+    r2 = [(p_, l, o) for (p_, l), o in zip(acc, (0, 0, 3, 0, -2, -2))]
+    flat = [(p_, l, 0) for p_, l in acc]
+    TH = ['D5:6 A5:6 G5:4', 'E5:12 C5:4', 'D5:6 F5:6 A5:4', 'G5:12 F5:2 G5:2',
+          'A5:6 D6:6 C6:4', 'G5:8 E5:8', 'F5:4 D5:4 E5:4 G5:4', 'A5:16']
+    TCH = ['Dm', 'C', 'Bb', 'Gm', 'Dm', 'C', ('Bb', 'C'), 'Dm']
+
+    def heavy(bar, mode='full'):
+        if mode == 'full':
+            b.hits('drum', bar, KICK, [(k, 110) for k in (0, 3, 6, 9, 14)])
+            b.hits('drum', bar, SNARE, [(4, 110), (12, 116)])
+        else:
+            b.hits('drum', bar, KICK, [(k, 112 if k % 4 == 0 else 92) for k in (0, 2, 3, 6, 8, 10, 11, 14)])
+            b.hits('drum', bar, SNARE, [(4, 112), (12, 116)])
+        b.hits('bombo', bar, BOMBO, [(0, 116), (6, 92), (9, 92)], 2.5)
+        b.shake(bar)
+
+    # intro (12,9 s): één diepe toon, wind, een eenzame roep; koor zwelt; dan de riff steeds voller; stop op de laatste tel
+    b.a.cc('chaj', 0, 'prog', 123)
+    b.a.cc('chaj', a.t(4, 0), 'prog', 122)
+    b.a.parts['chaj'] += [[0, a.t(3, 12), 60, 78]]
+    b.n('bass', 0, 0, 62, p('D2'), 84)
+    b.sikuri(0, ['r:4 D5:2 F5:2 A5:8', 'G5:4 F5:2 G5:2 D5:8', 'r:4 D5:2 F5:2 A5:4 C6:4', 'D6:14 r:2'], 104)
+    for i in range(4):
+        b.hits('bombo', i, BOMBO, [(0, 92 + i * 7)] + ([(8, 88 + i * 7)] if i > 1 else []), 4)
+        if i > 1:
+            b.pad('koor', i, 'Dm', (0, 2), 50, 54 + i * 10)
+    b.hits('bombo', 3, BOMBO, [(k, 60 + k * 4) for k in range(10, 16)], 1)
+    for i in range(4):
+        b.riff(4 + i, 'Dm', r1 if i % 2 == 0 else r2, 92 + i * 6, fifth=i < 2)
+        heavy(4 + i) if i > 1 else b.hits('bombo', 4 + i, BOMBO, [(k, 108) for k, _ in acc], 1.5)
+    b.mel(6, ['D4:6 F4:6 G4:4', 'A4:12 C5:4'], ('hoorn', 0, 104, 0), ('tpt', 0, 88, 0))
+    b.riff(8, 'C', [(0, 3, 0), (3, 3, 0), (6, 6, 0)], 116)
+    b.hits('drum', 8, KICK, [0, 3, 6])
+    b.hits('drum', 8, SNARE, [(0, 110), (3, 110), (6, 112), (12, 92), (13, 98), (14, 106), (15, 114)])
+    b.mel(8, ['E5:3 E5:3 G5:6 r:4'], ('hoorn', 0, 106, 0), ('str', 0, 90, 0))
+    # A: het thema als blok (hoorn + trompet, kwart eronder strijkers), charango-tremolo als beweging
+    for i in range(8):
+        b.riff(A + i, TCH[i], flat, 106, fifth=False)
+        heavy(A + i)
+        b.ost(A + i, TCH[i], [0, 1, 2, 3, 2, 1], 64, 64, ('char',))
+    b.mel(A, TH, ('hoorn', -12, 110, 0), ('tpt', -12, 90, 0), ('str', -12, 80, 3))
+    b.hits('drum', A, CRASH, [(0, 82)], 4)
+    b.sikuri(A + 3, ['r:8 D6:1 C6:1 A5:2 G5:2 F5:2'], 100)
+    b.sikuri(A + 7, ['r:4 D5:1 F5:1 G5:1 A5:1 C6:2 D6:2 C6:2 A5:2'], 104)
+    # B: twee gitaren in tertsen, strijkers en koor als vlak
+    BM = ['F5:4 G5:4 A5:8', 'G5:4 F5:4 C5:8', 'D5:4 F5:4 G5:4 A5:4', 'C6:8 A5:8', 'Bb5:6 A5:2 G5:4 F5:4', 'E5:4 G5:4 C6:8',
+          'D6:6 C6:2 A5:4 F5:4', 'G5:4 F5:4 E5:4 C5:4']
+    BCH = ['F', 'C', 'Dm', 'F', 'Gm', 'C', 'Dm', 'C']
+    for i in range(8):
+        b.riff(B + i, BCH[i], [(k, 1 if k % 4 else 2, 0) for k in (0, 2, 3, 4, 6, 7, 8, 10, 11, 12, 14, 15)], 102, fifth=False)
+        heavy(B + i, 'fast')
+        b.pad('str', B + i, BCH[i], (0, 1), 57, 74)
+    b.mel(B, BM, ('gtr', -12, 108, 0), ('gtr2', -12, 94, 2))
+    # C: licht: zampoña's in hoquetus, charango-slag, strijkers antwoorden
+    CM = ['A5:8 C6:4 A5:4', 'G5:12 E5:4', 'F5:8 A5:4 D6:4', 'C6:4 Bb5:4 A5:4 F5:4', 'D5:4 F5:4 Bb5:8', 'A5:4 G5:4 E5:4 C5:4',
+          'D5:4 E5:4 F5:4 A5:4', 'G5:16']
+    CCH = ['F', 'C', 'Dm', 'Bb', 'Bb', 'C', 'Dm', 'C']
+    for i in range(8):
+        for q in range(4):
+            for x, l, v in ((0, 1.6, 96), (2, 0.9, 72), (3, 0.9, 84)):
+                b.n('strum', C + i, q * 4 + x, l, place(CHORD[CCH[i]][0], 57), v)
+        b.n('bass', C + i, 0, 7, place(CHORD[CCH[i]][0], 28), 100)
+        b.n('bass', C + i, 8, 7, place(CHORD[CCH[i]][0] + 7, 28), 92)
+        b.hits('bombo', C + i, BOMBO, [(0, 112), (8, 100)], 2.5)
+        b.hits('bombo', C + i, ARO, [(3, 66), (6, 78), (11, 66), (14, 78)])
+        b.shake(C + i)
+        if i >= 4:
+            b.pad('koor', C + i, CCH[i], (0,), 57, 66 + i * 4)
+            b.hits('drum', C + i, KICK, [(0, 104), (8, 100)])
+    b.sikuri(C, CM[:4], 106)
+    b.mel(C + 4, CM[4:], ('str', 0, 98, 0), ('hoorn', -12, 88, 0))
+    b.roll(C + 7, 8)
+    # D: alleen riff, koor in kwinten; fluitroep uit de intro; stop
+    for i in range(4):
+        b.riff(D + i, 'Dm', (r1, r2, r1)[i] if i < 3 else [(0, 3, 3), (3, 3, 3), (6, 6, 5)], 114)
+        if i < 3:
+            heavy(D + i)
+            b.pad('koor', D + i, ('Dm', 'C', 'Gm')[i], (0, 2), 60, 90 + i * 6)
+    b.hits('drum', D, CRASH, [(0, 80)], 4)
+    b.sikuri(D + 1, ['r:4 D5:2 F5:2 A5:8'], 108)
+    b.hits('drum', D + 3, KICK, [0, 3, 6])
+    b.hits('drum', D + 3, SNARE, [(0, 110), (3, 110), (6, 112), (12, 92), (13, 98), (14, 106), (15, 114)])
+    # A': octaaf hoger, dubbele drums
+    for i in range(8):
+        b.riff(A2 + i, TCH[i], flat, 108, fifth=False)
+        heavy(A2 + i, 'fast')
+    b.mel(A2, TH, ('str', 12, 98, 0), ('hoorn', 0, 106, 0), ('gtr', -12, 100, 0), ('gtr2', -12, 88, 2))
+    b.mel(A2 + 4, TH[4:], ('koor', 0, 92, 0))
+    b.hits('drum', A2, CRASH, [(0, 84)], 4)
+    b.roll(END - 1, 12)
+    b.finish(A, END)
+
+
+SONGS = {'a': song_a, 'b': song_b, 'c': song_c}
+if __name__ == '__main__':
+    for k in sys.argv[1:] or SONGS:
+        SONGS[k]()

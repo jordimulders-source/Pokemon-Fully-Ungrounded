@@ -8066,6 +8066,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Geldt ook voor de BP-winkel en de decoratiewinkel. Verkopen gaat via de tas, met dezelfde aantalstrook.
 - Code: `src/shop.c`, gedeeld met de tas in `src/fu_item_screen.c`. Beeld: `docs/concept/interface/menus_r1/winkel_in_de_game.png`.
 
-### [v.0.0.1768] - Instrumentenset zonder compressie (22 dec)
+### [v.0.0.1768] - Bossa nova-dorp goedgekeurd, dembow-ritme v2
+- Bossa nova-dorp v2 goedgekeurd door Jordi.
+- Dembow-ritme (616) opnieuw geproduceerd: heldere, gelaagde drums (acht samples op 21 kHz, drumkit 67-74), galm, wisselende klappen, conga's, roffels, bas en akkoordstoten.
+
+### [v.0.0.1769] - Instrumentenset zonder compressie (22 dec)
 - Jordi, na Battle! Mamallpa met en zonder compressie: "ik hoor het vooral goed op 6 sec, dus dan is zonder compressie beter".
 - Alle 15 gecomprimeerde samples van de gedeelde set (accordeon, charango, cuica, nylongitaar, quena, supersaw, trombone, zampoña) staan nu ongecomprimeerd in de ROM (+71 KB). Geldt voor alle nummers die ze gebruiken. De vijf dubbele "schone" gitaar- en charangosamples van Altiplano zijn weg (-55 KB); Altiplano klinkt hetzelfde. Keccles heeft een eigen set en is niet veranderd.

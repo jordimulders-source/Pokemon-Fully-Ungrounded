@@ -159,6 +159,8 @@
 #define P_FAMILY_SCYTHER                 TRUE
 #undef P_FAMILY_JYNX
 #define P_FAMILY_JYNX                    TRUE
+#undef FU_JYNX
+#define FU_JYNX                          TRUE
 #undef P_FAMILY_ELECTABUZZ
 #define P_FAMILY_ELECTABUZZ              TRUE
 #undef P_FAMILY_MAGMAR

@@ -6405,34 +6405,35 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_BALTOY_REGIONAL] = // Baltoy (regional)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 50,
+        .baseAttack    = 35,
+        .baseDefense   = 75,
+        .baseSpeed     = 35,
+        .baseSpAttack  = 65,
+        .baseSpDefense = 80,
         .types = MON_TYPES(TYPE_ROCK, TYPE_PSYCHIC),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .catchRate = 255,
+        .expYield = 60,
+        .evYield_SpDefense = 1,
+        .genderRatio = MON_GENDERLESS,
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL),
+        .abilities = { ABILITY_SOLID_ROCK, ABILITY_MAGIC_BOUNCE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Baltoy"),
         .cryId = CRY_BALTOY,
         .natDexNum = NATIONAL_DEX_BALTOY,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .categoryName = _("Monolith"),
+        .height = 5,
+        .weight = 400,
         .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+            "A vanished people carved it out of a\n"
+            "single block of stone. It still spins\n"
+            "through the ruins they left behind."),
+        .pokemonScale = 457,
+        .pokemonOffset = 21,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_BaltoyRegional,
@@ -6456,6 +6457,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(0, 8, SHADOW_SIZE_S)
         FOOTPRINT(BaltoyRegional)
+        .evolutions = EVOLUTION({EVO_LEVEL, 32, SPECIES_CLAYDOL_REGIONAL}),
         .levelUpLearnset = sBaltoyRegionalLevelUpLearnset,
         .teachableLearnset = sBaltoyRegionalTeachableLearnset,
         .eggMoveLearnset = sBaltoyRegionalEggMoveLearnset,
@@ -6463,36 +6465,37 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_CLAYDOL_REGIONAL] = // Claydol (regional)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 75,
+        .baseAttack    = 60,
+        .baseDefense   = 120,
+        .baseSpeed     = 45,
+        .baseSpAttack  = 110,
+        .baseSpDefense = 120,
         .types = MON_TYPES(TYPE_ROCK, TYPE_PSYCHIC),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .catchRate = 90,
+        .expYield = 175,
+        .evYield_SpDefense = 2,
+        .genderRatio = MON_GENDERLESS,
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL),
+        .abilities = { ABILITY_SOLID_ROCK, ABILITY_MAGIC_BOUNCE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Claydol"),
         .cryId = CRY_CLAYDOL,
         .natDexNum = NATIONAL_DEX_CLAYDOL,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .categoryName = _("Gatekeeper"),
+        .height = 15,
+        .weight = 2200,
         .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+            "It stands guard at an ancient gate, with\n"
+            "two staffs floating at its sides. No one\n"
+            "remembers where the gate once led."),
         .pokemonScale = 256,
-        .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .pokemonOffset = 3,
+        .trainerScale = 280,
+        .trainerOffset = 1,
         .frontPic = gMonFrontPic_ClaydolRegional,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 0,
@@ -6811,34 +6814,36 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_PINCURCHIN_REGIONAL] = // Pincurchin (regional)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 70,
+        .baseAttack    = 110,
+        .baseDefense   = 120,
+        .baseSpeed     = 15,
+        .baseSpAttack  = 75,
+        .baseSpDefense = 90,
         .types = MON_TYPES(TYPE_POISON, TYPE_ROCK),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .catchRate = 75,
+        .expYield = 152,
+        .evYield_Attack = 2,
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_1, EGG_GROUP_AMORPHOUS),
+        .abilities = { ABILITY_CONTACT_MINE, ABILITY_TOXIC_DEBRIS, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Pincurchin"),
         .cryId = CRY_PINCURCHIN,
         .natDexNum = NATIONAL_DEX_PINCURCHIN,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .categoryName = _("Sea Mine"),
+        .height = 5,
+        .weight = 150,
+        .description = COMPOUND_STRING(
+            "Volcanic rock has grown over its body.\n"
+            "If anything touches one of its horns, it\n"
+            "bursts, scattering its toxic spines over\n"
+            "the seafloor."),
+        .pokemonScale = 432,
+        .pokemonOffset = 13,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_PincurchinRegional,
@@ -7280,21 +7285,21 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_JYNX_REGIONAL] = // Jynx (regional)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 75,
+        .baseAttack    = 55,
+        .baseDefense   = 60,
+        .baseSpeed     = 100,
+        .baseSpAttack  = 125,
+        .baseSpDefense = 90,
         .types = MON_TYPES(TYPE_FAIRY, TYPE_DARK),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
-        .eggCycles = 20,
+        .catchRate = 45,
+        .expYield = 159,
+        .evYield_SpAttack = 2,
+        .genderRatio = MON_FEMALE,
+        .eggCycles = 25,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_HUMAN_LIKE),
         .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Jynx"),
@@ -7711,9 +7716,11 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Trench"),
         .height = 22,
         .weight = 3000,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "When the continents were pulled apart,\n"
+            "the sea rushed into the torn seafloor.\n"
+            "The whirlpool that formed there never\n"
+            "stopped turning, and one day it woke up."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 365,
@@ -7774,9 +7781,11 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Orrery"),
         .height = 24,
         .weight = 1200,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "The dots on its body are a map of itself.\n"
+            "One theory holds that it is the oldest of\n"
+            "its kind, and that the others were made\n"
+            "by someone who copied its dots."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 369,

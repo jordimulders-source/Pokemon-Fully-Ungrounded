@@ -438,6 +438,8 @@ extern const u8 Debug_EventScript_Legend_G_Marshadow[];
 extern const u8 Debug_EventScript_Legend_Regirock[];
 extern const u8 Debug_EventScript_Legend_Regice[];
 extern const u8 Debug_EventScript_Legend_Registeel[];
+extern const u8 Debug_EventScript_Legend_Regiaqua[];
+extern const u8 Debug_EventScript_Legend_Regicosmo[];
 extern const u8 Debug_EventScript_Legend_Regidrago[];
 extern const u8 Debug_EventScript_Legend_Regieleki[];
 extern const u8 Debug_EventScript_Legend_Regigigas[];
@@ -627,6 +629,8 @@ static const struct DebugMenuOption sDebugMenu_Actions_Legendary[] =
     { COMPOUND_STRING("Regirock"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Regirock },
     { COMPOUND_STRING("Regice"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Regice },
     { COMPOUND_STRING("Registeel"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Registeel },
+    { COMPOUND_STRING("Regiaqua"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Regiaqua },
+    { COMPOUND_STRING("Regicosmo"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Regicosmo },
     { COMPOUND_STRING("Regidrago"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Regidrago },
     { COMPOUND_STRING("Regieleki"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Regieleki },
     { COMPOUND_STRING("Regigigas"), DebugAction_ExecuteScript, Debug_EventScript_Legend_Regigigas },
@@ -873,6 +877,8 @@ static const struct DebugMenuOption sDebugMenu_Actions_BattleTest[] =
     { COMPOUND_STRING("Regirock"),               DebugAction_Util_BattleTest, BT_REGI(SPECIES_REGIROCK) },
     { COMPOUND_STRING("Regice"),                 DebugAction_Util_BattleTest, BT_REGI(SPECIES_REGICE) },
     { COMPOUND_STRING("Registeel"),              DebugAction_Util_BattleTest, BT_REGI(SPECIES_REGISTEEL) },
+    { COMPOUND_STRING("Regiaqua"),               DebugAction_Util_BattleTest, BT_REGI(SPECIES_REGIAQUA) },
+    { COMPOUND_STRING("Regicosmo"),              DebugAction_Util_BattleTest, BT_REGI(SPECIES_REGICOSMO) },
     { COMPOUND_STRING("Regidrago"),              DebugAction_Util_BattleTest, BT_REGI(SPECIES_REGIDRAGO) },
     { COMPOUND_STRING("Regieleki"),              DebugAction_Util_BattleTest, BT_REGI(SPECIES_REGIELEKI) },
     { COMPOUND_STRING("Regigigas"),              DebugAction_Util_BattleTest, BT_REGI(SPECIES_REGIGIGAS) },

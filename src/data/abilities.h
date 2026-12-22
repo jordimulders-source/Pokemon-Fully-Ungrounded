@@ -210,6 +210,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .breakable = TRUE,
     },
 
+    [ABILITY_CONTACT_MINE] = // FU: Pincurchin (regional)
+    {
+        .name = _("Contact Mine"),
+        .description = COMPOUND_STRING("Explodes on first contact."),
+        .aiRating = 7,
+    },
+
     [ABILITY_CINNABAR] = // FU: Poliwag-lijn (regional) (Jordi, 22 dec: "Poison Touch en Cinnabar")
     {
         .name = _("Cinnabar"),

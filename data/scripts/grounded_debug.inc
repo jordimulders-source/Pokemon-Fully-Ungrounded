@@ -21,6 +21,20 @@ Debug_EventScript_Legend_Registeel::
 	releaseall
 	end
 
+Debug_EventScript_Legend_Regiaqua::
+	lockall
+	setwildbattle SPECIES_REGIAQUA, 50
+	special StartRegiBattle
+	releaseall
+	end
+
+Debug_EventScript_Legend_Regicosmo::
+	lockall
+	setwildbattle SPECIES_REGICOSMO, 50
+	special StartRegiBattle
+	releaseall
+	end
+
 Debug_EventScript_Legend_Regidrago::
 	lockall
 	setwildbattle SPECIES_REGIDRAGO, 50

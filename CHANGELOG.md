@@ -7570,3 +7570,32 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Hydrothermal. Fire stone. Verder A, signature move too much idd". Nieuwe ability **Hydrothermal** (Vileplume; regen versterkt zijn Fire-moves ×1,5 in plaats van ze te halveren; test `fu_hydrothermal.c`), AI ziet regen als voordeel.
 - In de ROM en de battle sim: stats gelijk aan het origineel (320 / 395 / 505), Swift Swim / Run Away → Stench / Flame Body → Hydrothermal / Flame Body, lv 21 en Fire Stone, categorie Seaweed / Lava Lump / Sea Vent, maten en technische velden. Geen signature move.
 - Pokédex, learnsets, TM's en egg moves staan als `// VOORLOPIG` in de ROM (`POKEMON.md` → Oddish-lijn, ronde 2).
+
+### [v.0.0.1662] - Baltoy-lijn (regional): ronde 1 in de ROM, Petrify opnieuw
+- Jordi: "Prima, petrify is wel erg zwak. Naam goed idee, maar move moet iets anders doen". Stats, abilities, evolutie, categorie, maten en technische velden in de ROM en de battle sim (`fu_data.json`); Pokédex-teksten voorlopig, learnsets volgen.
+- Drie nieuwe voorstellen voor Petrify in `POKEMON.md` → Baltoy-lijn (open).
+
+### [v.0.0.1663] - Regiaqua en Regicosmo compleet, met gevechtsintro
+- Jordi: "Ja regiaqua b, bouw nog de gevechts intro zoals de andere regis en de regi theme". Animaties van Crush Depth en Alignment r1 goedgekeurd.
+- Learnsets, TM's en Pokédex van beide in de ROM en de battle sim (Regiaqua versie B); geen `// VOORLOPIG` meer. Lijn compleet.
+- Gevechtsintro: dezelfde transitie als Regirock, Regice en Registeel (`B_TRANSITION_REGIAQUA`, `B_TRANSITION_REGICOSMO`), met hun eigen zeven stippen (opgemeten uit de frontsprite) in hun eigen stipkleur, op Battle! Regi (`MUS_VS_REGI`). Start via `special StartRegiBattle`; ook in het debugmenu.
+- Opnames: `docs/concept/intros/regis/r1/`; patronen naast de andere Regi's: `docs/concept/intros/regis/voorbeeld.png`. ±14,7 MB vrij.
+
+### [v.0.0.1664] - Pincurchin (regional): data in de ROM, nieuwe ability Contact Mine
+- Jordi: "480 bst, contact mine en toxic debris. Lore mag jij doen, verder A". Stats 70/110/120/75/90/15 (HP/Atk/Def/SpA/SpD/Spe), Contact Mine / Toxic Debris, Sea Mine, 0,5 m / 15,0 kg, geen signature move.
+- **Contact Mine** (nieuw): het eerste contact kost de aanvaller 1/3 van zijn max HP; na wisselen weer scherp. De AI houdt er rekening mee.
+- Lore, Pokédex, learnset (16 moves), 25 TM's en 4 egg moves (`POKEMON.md` → Pincurchin (regional)).
+
+### [v.0.0.1665] - Jynx (regional): stats, Siren Song en Smoochum in de ROM
+- Jordi: "Ja Jynx mag best een buff dus dat is prima. Punk Rock past qua naam niet. Siren Song goed". Stats 75/55/60/125/90/100 (505) en de technische velden van het origineel.
+- Nieuwe move **Siren Song** (Dark, special, 80, 100%, 10 PP, geluidsmove; het doel kan niet meer wisselen of vluchten) met eigen animatie r1: twee slierten noten zweven naar het doelwit, cirkelen eromheen en sluiten zich (`docs/concept/moves/siren_song/r1/`).
+- Smoochum staat weer aan en evolueert op lv 30 in deze Jynx; de gewone Jynx blijft eruit (`FU_JYNX`).
+- Voorstellen ronde 2 (ability, learnset, TM's) in `POKEMON.md` → Jynx (regional).
+
+### [v.0.0.1666] - Dustly-lijn: learnsets, TM's en egg moves akkoord
+- Jordi: "Akkoord". Niets veranderd in de ROM; alleen documenten.
+
+### [v.0.0.1667] - Rufflet-lijn (regional): Harpiary met Iron Talons in de ROM, lore en Pokédex
+- Jordi: "Harpiary moet een unieke build tov Braviary zijn, maar idd zelfde stat totaal. Verder prima, bedenk jij maar lore". In de ROM en de battle sim: Keen Eye / Sheer Force → Tough Claws / Stakeout, lv 34, Eaglet / Iron Talon, maten, technische velden, lore en Pokédex.
+- Stats Harpiary nu een trage, gepantserde beuker: 80/135/115/40/85/55 (HP/Atk/Def/SpA/SpD/Spe, 510). Stats, learnsets, TM's en egg moves staan als `// VOORLOPIG` (`POKEMON.md` → Rufflet-lijn).
+- Nieuwe signature **Iron Talons** (Steel, fysiek, 65, 100%, 10 PP; dubbele kracht op de helft van de HP of lager; test `fu_iron_talons.c`) met eigen animatie r1: vier stalen klauwen grijpen, en knijpen door als de kracht verdubbelt. Wacht op Jordi.

@@ -1107,9 +1107,11 @@ static const struct SpriteFrameImage sPicTable_Smoochum[] = {
     overworld_ascending_frames(gObjectEventPic_Smoochum, 4, 4),
 };
 #endif //P_GEN_2_CROSS_EVOS
+#if FU_JYNX
 static const struct SpriteFrameImage sPicTable_Jynx[] = {
     overworld_ascending_frames(gObjectEventPic_Jynx, 4, 4),
 };
+#endif //FU_JYNX
 #endif //P_FAMILY_JYNX
 
 #if P_FAMILY_ELECTABUZZ

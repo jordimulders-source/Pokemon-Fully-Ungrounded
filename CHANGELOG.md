@@ -7213,6 +7213,40 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1584] - Calamity: animatie goedgekeurd
 - Jordi: "nee prima, houd maar zo". Calamity-animatie r3 goedgekeurd. Impyre-lijn: nog open zijn de naam Right of Might, learnsets, TM's en egg moves.
 
-### [v.0.0.1585] - Ledinaut: technische velden en voorstellen ronde 1
+### [v.0.0.1585] - Volugo en Batango: technische velden en voorstellen ronde 1
+- Jordi: "volugo". Technische velden van beide in de ROM en de battle sim: catch rate 45, Medium Fast, Field, 50% vrouwelijk (zoals Emolga), Pokédex-kleur geel (Volugo) en zwart (Batango) in plaats van bruin.
+- Voorstellen (naast elkaar of op een rij, categorie, abilities, stats, maten, signature moves) in `POKEMON.md` → Volugo en Batango (open).
+
+### [v.0.0.1586] - Capykart: Full Throttle, alleen aanvallen
+- Jordi: "Full Throttle, ik bedoel met priority moves, priority attacks zoals quick attack, hij krijgt ook een signature move".
+- Rocket Start heet nu **Full Throttle** (`ABILITY_FULL_THROTTLE`); alleen aanvallen met prioriteit geven Attack +1, statusmoves zoals Protect niet meer. Test: `test/battle/grounded/fu_full_throttle.c`.
+- Voorstellen signature move in `POKEMON.md` → Capybarrel-lijn (open).
+- `fu_soorten.py` laat ongewijzigde sprites en cries met rust: een herbouw na een datawijziging duurt nu enkele seconden in plaats van ±85.
+
+### [v.0.0.1587] - Naslag: hoe officiële regional forms werken
+- Gemeten over 57 officiële regional forms wat gelijk blijft en wat verandert, als voorbereiding op Silicobra (regional) en de andere vormen: `docs/lessen/TRAINERS.md` → Regional forms. Geen wijzigingen in de game.
+
+### [v.0.0.1588] - Dragon Rush-TM later uitdelen (documenten)
+- Jordi: "akkoord, we zorgen gewoon voor een latere distributie van dragon rush". Dunsparce mag TM95 leren; de TM komt later in de game (`TODO.md`).
+- Test voor de evolutie van Dunsparce: `test/battle/grounded/fu_dundragoon.c`.
+
+### [v.0.0.1589] - Skinguin: technische velden, stats, ability en evolutie
+- Jordi: "categorie ski, slush rush als enige, snelheid eerst, level 35, maar pas met een water move (bijv aqua jet)".
+- In de ROM en de battle sim: categorie Ski, alleen Slush Rush, stats 70/115/70/55/65/125 (HP/Atk/Def/SpA/SpD/Spe, 500), EV Speed 2; groeisnelheid Fast, egg groups Water 1/Field, 50% vrouwelijk, 20 cycli, catch rate 45, EXP 175.
+- Delibird evolueert vanaf lv 35 als hij een Water-move kent; daarvoor leert hij nu Aqua Jet op lv 20.
+- Nieuwe signature move Ski Jump (Jordi: "akkoord met ski jump A", "en bouw animatie"): Ice, fysiek, 100%, 10 PP, power 40 tot 150 naar hoeveel sneller hij is dan het doelwit. Test in `test/battle/grounded/fu_ski_jump.c`.
+- Eigen animatie r1 (`data/battle_anim_scripts_fu_ski_jump.s`, `src/battle_anim_fu_ski_jump.c`, sprites uit `docs/concept/moves/ski_jump/maak_gfx.py`): sneeuwwolk, schans van sneeuw en ijs, de skier is het party-icoon van de gebruiker. GIF's: `docs/concept/moves/ski_jump/r1/`.
+- Jordi: "learnset, tm's en maten akkoord, pokedex over de kilometershoge bergen". Learnset (23 regels, negen statusmoves), 28 TM's/HM's, 1,3 m / 45,0 kg en de Pokédextekst in de ROM en de battle sim; Skinguin is compleet (geen `// VOORLOPIG`). Lore en besluiten in `POKEMON.md` → Skinguin.
+
+### [v.0.0.1590] - Bibuilder: Foundation, Demolition, stats, evolutie en Pokédex
+- Jordi: "Overal A met Demolition" · "Lore is dat Bibuilder de voorman is in hele groepen van Bibarels en dat hij ontzettend goed is in het regelen van de bouw en ervoor zorgt dat het altijd perfect lukt".
+- Stats 95/115/85/55/80/75 (HP/Atk/Def/SpA/SpD/Spe, 505); categorie Builder; Pokédex naar de lore; Water 1/Field, 50%, 1,6 m / 95,0 kg.
+- Bibarel → Bibuilder: 10× Beaver Dam gebruiken, daarna een level omhoog.
+- Nieuwe ability Foundation: bij elke binnenkomst ligt de eerste laag van de Beaver Dam er al. Tweede ability Unaware.
+- Nieuwe move Demolition (Water, fysiek, 60, 100%, 10 PP): sloopt zijn eigen dam, +30 power per laag. Tests in `test/battle/grounded/fu_demolition.c`.
+- Eigen animatie r1 (`data/battle_anim_scripts_fu_demolition.s`, `src/battle_anim_fu_demolition.c`), GIF's in `docs/concept/moves/demolition/r1/`.
+- In de game en de battle sim. Nog open: learnset en TM's (voorstel in `POKEMON.md` → Bibuilder).
+
+### [v.0.0.1591] - Ledinaut: technische velden en voorstellen ronde 1
 - Groei Fast, egg group Bug, 50% vrouwelijk, 15 cycli (gelijk aan Ledyba/Ledian), catch rate 45, EXP 250 in de ROM en de battle sim.
 - Voorstellen voor categorie, abilities, stats, evolutie en maten in `POKEMON.md` → Ledinaut (open).

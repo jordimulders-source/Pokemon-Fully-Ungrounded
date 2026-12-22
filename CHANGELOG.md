@@ -8202,3 +8202,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi over versie 3: "het is nog steeds erg vlak en kalm, plus het heeft geen intro"; "kijk ook vooral hoe andere muziek uit emerald het doet, want daar heb je dat eigenlijk nooit, dat gevoel".
 - Nieuw nummer 649 `MUS_FU_VS_GANG_AANVAL` (`fu_sfeer.py gang5`, 112 bpm): intro zonder beat met loopjes en klappen, daarna de goedgekeurde beat met een motor die nooit stopt, driestemmig koper tegen strijkers en een climax die elke maat klimt. Preview `fu_vs_gang_aanval_v4.mp3`.
 - Nieuwe tool `tools/grounded/steun_studie.py`: hoe sterk de andere instrumenten het instrument op de voorgrond steunen, gemeten naast Emerald.
+
+### [v.0.0.1797] - Discogrot versie 4: dansvloer in het perspectief van de grot
+- Jordi over versie 3: "ja de vloer die van kleur verandert is tof, alleen hij is een beetje out of place met de rest van de grot, qua perspectief denk ik, weet niet of dat te fixen valt hoor"; "en de cirkels moesten juist niet volledig op vaste afstand".
+- Vloertegels nu schuin van boven gezien, zonder opstaande randjes. Twee varianten: C podium met voorkant, D verzonken in de rots. Lichtvlekken los gestrooid, zonder kale plekken. D is in de emulator belopen (tot en met een wild gevecht), C alleen gerenderd. Niet in de ROM. Wacht op Jordi.

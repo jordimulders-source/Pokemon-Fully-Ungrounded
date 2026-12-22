@@ -1809,7 +1809,8 @@ static bool8 Task_EndCardFlip(struct Task *task)
     return FALSE;
 }
 
-void ShowPlayerTrainerCard(void (*callback)(void))
+// Alleen nog voor kaarten van anderen (link); de eigen kaart staat in fu_trainer_card.c.
+void ShowPlayerTrainerCardLink(void (*callback)(void))
 {
     sData = AllocZeroed(sizeof(*sData));
     sData->callback2 = callback;

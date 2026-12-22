@@ -2099,7 +2099,7 @@ def song_n():
 
 
 def song_o():
-    """O (645). Jordi over N (22 dec): "nee, hij is saai, nog steeds onsamenhangend, incompleet, vallen telkens noten weg en er
+    """O (646). Jordi over N (22 dec): "nee, hij is saai, nog steeds onsamenhangend, incompleet, vallen telkens noten weg en er
     ontstaan motieven die bijna meteen weer stoppen, aan de kale kant ook", "ik heb het gevoel dat er ideeen worden gepitched en
     meteen abandoned". Gemeten (drager/lijn_studie): N had 4,3 aanslagen per maat in het hoge register en 38% bijna lege maten,
     Battle! Trainer 6,7 en 4%, Mamallpa 13,8 en 2%: de roep speelt een maat en ligt dan een maat stil.

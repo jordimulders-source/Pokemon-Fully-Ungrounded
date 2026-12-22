@@ -6562,6 +6562,10 @@ static inline u32 CalcMoveBasePower(struct DamageContext *ctx)
         if (IsEclipseTimeBoosted(GetCategoryBasedOnStats(battlerAtk) == DAMAGE_CATEGORY_PHYSICAL, GetTimeOfDay()))
             basePower = basePower * 3 / 2;
         break;
+    case EFFECT_ZENITH: // FU: Sunova, in de zon (of met Mega Sol) x1,5
+        if (GetAttackerWeather(ctx->holdEffects[ctx->battlerAtk], ctx->abilities[ctx->battlerAtk], ctx->weather) & B_WEATHER_SUN)
+            basePower = basePower * 3 / 2;
+        break;
     case EFFECT_CRIMSON_MOON: // FU: Lunacrim, 's nachts x1,5 (de maankant van Eclipse)
         if (IsEclipseTimeBoosted(FALSE, GetTimeOfDay()))
             basePower = basePower * 3 / 2;

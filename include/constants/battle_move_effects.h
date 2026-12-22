@@ -327,6 +327,7 @@ enum  BattleMoveEffects
     EFFECT_DOCKING, // FU: heelt 1/2 en Def +1
     EFFECT_EVENT_HORIZON, // FU: doelwit kan niet wisselen en verliest 1/8 per beurt zolang de gebruiker staat
     EFFECT_TOTALITY, // FU: Solclipse, side status (zoals Reflect): supereffectieve treffers op deze kant tellen als neutraal
+    EFFECT_ZENITH, // FU: Sunova, x1,5 in de zon (ook met Mega Sol)
     EFFECT_CRIMSON_MOON, // FU: Lunacrim, heelt 1/2 van de schade, x1,5 's nachts (zoals Eclipse)
     EFFECT_HERO_DIVE, // FU: Ledinaut, +1 prioriteit als het doelwit onder 1/3 HP zit
     EFFECT_HERBAL_GIFT, // FU: Curiqui, gebruiker of partner heelt 1/2 en wordt van zijn status genezen

@@ -1026,6 +1026,7 @@ enum __attribute__((packed)) Move
     MOVE_TIME_STOP, // FU: Grainglass-lijn
     MOVE_BONE_CRUSHER, // FU: Alphyena
     MOVE_DOUBLE_BARREL, // FU: Krassault
+    MOVE_ZENITH, // FU: Sunova
     MOVES_COUNT_GEN9,
 
     // Add any custom moves here, not further down!

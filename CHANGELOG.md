@@ -7530,3 +7530,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Prankster bedoelde ik, rest akkoord met Pick a Card. Prankster enige ability ook voor Kadabra." Pick a Card vervalt ("te zwak en te random").
 - In de ROM en de battle sim: Abra 45/20/35/90/60/65 (315), Kadabra 45/35/40/105/65/115 (405), Alakazam 60/50/60/115/90/130 (505, HP/Atk/Def/SpA/SpD/Spe); lv 16 en 37; Drifter / Apprentice / Charlatan; maten en technische velden van het origineel; Pokédex.
 - Voorstellen ability Abra, signature met kaarten, learnsets, TM's en egg moves in `POKEMON.md` → Abra-lijn (open).
+
+### [v.0.0.1654] - Realm Trio-thema: versie D, compleet nummer uit de kern (22 dec)
+- Jordi: "Het is lastig om echt goed te horen hoe het klinkt als het geen geheel is". Song 634 `MUS_FU_VS_TRIO_D` (`trio_theme.py d`): goedgekeurde intro + per deel een andere samenstelling, laatste refrein een octaaf hoger. 0 overlopen, piek 120/127. Preview `fu_vs_trio_nieuw_d.mp3`. Wacht op Jordi.

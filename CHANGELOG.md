@@ -7265,3 +7265,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1594] - Hitmongroove: rug lager, lore
 - Jordi: "de hitmongroove sprite moet ietsje lager zitten". Rugsprite 5 px lager; `fu_data.json` kan `backPicYOffset` per soort overschrijven.
 - Lore van Jordi vastgelegd; voorstellen voor Pokédex, categorie, evolutie en learnset in `POKEMON.md` → Hitmongroove (open).
+
+### [v.0.0.1595] - Batango: lore en voorstellen ronde 2
+- Lore en besluiten van Jordi vastgelegd (lv 35, naast elkaar met Volugo, geen signature move); nieuwe voorstellen voor categorie, Pokédex, abilities, stats, learnset en TM's in `POKEMON.md` → Volugo en Batango (open).

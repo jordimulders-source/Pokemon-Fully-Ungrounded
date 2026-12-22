@@ -74,4 +74,6 @@ void BeaverDam_PrepareFlood(u32 owner, u32 layers); // Project Grounded
 
 bool32 TrySetWeatherReportWeather(void); // Project Grounded: Weather Report
 
+bool32 IsAffectedBySaunaSession(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Ability abilityDef); // FU
+
 #endif // GUARD_BATTLE_SCRIPT_COMMANDS_H

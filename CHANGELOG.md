@@ -7646,3 +7646,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1677] - Oddish-lijn (onderwater) helemaal compleet
 - Jordi: "Eruption past goed". Pokédex, learnsets (Vileplume Eruption lv 64), TM's en egg moves definitief in de ROM en de battle sim, zoals voorgesteld in `POKEMON.md` → Oddish-lijn; Jordi mag nog wijzigen. Geen `// VOORLOPIG` meer.
+
+### [v.0.0.1678] - Regi-intro r2: symmetrische stippen
+- Jordi: "De rondjes zijn niet mooi symmetrisch, de sprite staat in een angle he". De patronen van Regiaqua en Regicosmo staan nu recht van voren: elke rij gespiegeld rond het midden van het scherm, rijen op gelijke afstand. Opnames `docs/concept/intros/regis/r2/`, vergelijking `voorbeeld.png` (r1: `voorbeeld_r1.png`).

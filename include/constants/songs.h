@@ -591,6 +591,7 @@
 #define MUS_FU_VS_GANG_CLIMAX       652 // Fully Ungrounded: Battle! Gang v6: langere intro, doorlopende melodie, echte climax (tools/grounded/fu_sfeer.py)
 #define MUS_FU_VS_GANG_HERHAAL      653 // Fully Ungrounded: Battle! Gang v7: v6, elke toonhoogte twee keer (tools/grounded/fu_sfeer.py)
 #define MUS_FU_VS_GANG_DRUMS        654 // Fully Ungrounded: Battle! Gang v8: v7 met een climax op drums (tools/grounded/fu_sfeer.py)
+#define MUS_FU_VS_GANG_FINALE       655 // Fully Ungrounded: Battle! Gang v9: v7 met een nieuwe climax (tools/grounded/fu_sfeer.py)
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

@@ -8429,6 +8429,16 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1847] - Hiker: overworld in sterkere kleuren
 - Naast de andere Emerald-trainers was de overworld te dof. Versie C (zelfde pixels, meer contrast, zwart haar zoals op de front) gekozen door Jordi en in de ROM.
 
-### [v.0.0.1848] - Hoofdmenu met kaart, begin van de opening (22 dec)
+### [v.0.0.1848] - Realm Trio-thema: versie P ronde 10 (22 dec)
+- Song 650: percussielijn 1 en 3 sluiten af op de percussie zelf, met een langere galop; climax weer op vast tempo, elke toon klinkt door tot de volgende. Previews `fu_trio_p10_*` en `fu_vs_trio_nieuw_p10.mp3`. Wacht op Jordi.
+
+### [v.0.0.1849] - Battle! Gang versie 9: nieuwe climax
+- Jordi over versie 8: "de climax is geen climax, meer een dud, de laatste 2 lijnen zijn wederom herhaling, het bouwt op naar iets en dan een paar wimpy drums".
+- Nieuw nummer 655 `MUS_FU_VS_GANG_FINALE` (`fu_sfeer.py gang10`): climax met een eigen melodie van acht maten zonder herhaling, koor, pauken, de snelle golven uit de intro en een slotmaat waarin iedereen samen hamert. De rest is gelijk aan versie 7. Preview `fu_vs_gang_finale_v9.mp3`.
+
+### [v.0.0.1850] - Battle! Gang goedgekeurd en in de jukebox
+- Jordi over versie 9: "akkoord". Het nummer ligt vast (655 `MUS_FU_VS_GANG_FINALE`) en staat in de jukebox als "Battle! Gang", in plaats van de eerste versie (614).
+
+### [v.0.0.1851] - Hoofdmenu met kaart, begin van de opening (22 dec)
 - **Hoofdmenu** (Jordi koos 2, "kaart is netter"): na A of Start op het titelscherm schuift een kaart met je avontuur in beeld: team, naam, tijd, badges, Pokédex en plaats. De kaart is Continue; eronder New Game en Options. De berg loopt gedimd door op hetzelfde uur van de dag. De team-iconen bewegen als de kaart gekozen is. Zonder save staat het logo op die plek. Omhoog/omlaag loopt rond, B gaat terug naar het titelscherm. Code: `src/fu_main_menu.c` en `TitleBackdrop_*` in `src/title_screen.c`; het oude menu is uit `src/main_menu.c`.
 - **Opening r5:** eerst het copyrightscherm, nu met jaartallen t/m 2027; dan laag in het gras een vallend blaadje met "Sick Blik productions presents", en vandaar gaat de camera langzaam omhoog naar de akkers met Palpaca, Cuyby en Zapacha (vier maten Altiplano erbij, 8,6 s). Art: `tools/grounded/opening_gras.py`; code: `Opening_GrassScene` in `src/data/fu_opening.h`.

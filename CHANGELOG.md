@@ -7595,7 +7595,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1666] - Dustly-lijn: learnsets, TM's en egg moves akkoord
 - Jordi: "Akkoord". Niets veranderd in de ROM; alleen documenten.
 
-### [v.0.0.1667] - Gevechtsintro Mamallpa r3: de berg verandert vloeiend (22 dec)
+### [v.0.0.1667] - Poliwag-lijn (regional) helemaal compleet
+- Jordi: "Animatie, lore, learnsets, TM's en egg moves akkoord". Pokédex, learnsets, TM's en egg moves in de ROM en de battle sim, geen `// VOORLOPIG` meer; animatie van Quicksilver (r1) goedgekeurd.
+
+### [v.0.0.1668] - Gevechtsintro Mamallpa r3: de berg verandert vloeiend (22 dec)
 - Jordi over r2: "Hoe de berg Mamallpa wordt gaat misschien iets te haperend. Is daar iets aan te doen of zeg je dat wordt lastig".
 - Oorzaak: de berg wisselde in blokken van 8×8 pixels. Nu gaat het per pixel: een grillige, gloeiende rand trekt van de voet naar de top en daarachter komt Mamallpa tevoorschijn. Ook de barsten groeien per pixel. Volgorde, muziek en lengte (8,3 s) zijn gelijk gebleven.
 - Hersteld uit r2: bij de blauwe puls bleven er rode vierkantjes op haar kraag en rechterzij.

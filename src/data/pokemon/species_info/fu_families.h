@@ -7361,9 +7361,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Tadpole"),
         .height = 6,
         .weight = 130,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It clings to rocks in icy streams with\n"
+            "its belly. The cinnabar it absorbs\n"
+            "shows through the ice as a red spiral."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -7420,9 +7421,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Harlequin"),
         .height = 10,
         .weight = 190,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Poison seeps through its skin and\n"
+            "freezes into crystals. Its bright colors\n"
+            "are a warning, so it never flees."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -7479,9 +7481,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Harlequin"),
         .height = 13,
         .weight = 500,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Its fists are made of frozen poison. It\n"
+            "rarely needs them, as anyone who knows\n"
+            "its colors will take a detour."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,

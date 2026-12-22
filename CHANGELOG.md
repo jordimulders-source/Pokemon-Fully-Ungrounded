@@ -7848,3 +7848,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1724] - Battle! Trainer, ronde 8: euforische blazers en de hoofdmelodie
 - Jordi koos intro A: "hij hoeft maar 1 keer te herhalen en dan moeten de blazers wat meer euforisch zijn en hoger en dan begint de hoofd melodie".
 - Song 624: groove één keer herhaald, blazers in majeur (Bb–C–F–A7, tot F6), daarna 16 maten hoofdmelodie. 0 weggevallen noten.
+
+### [v.0.0.1725] - Battle! Trainer, ronde 9: alleen het stukje op 6-7 seconden
+- Jordi: "Laten we puur even dat doen en alles erna nog laten", "Want het nummer wordt te euforisch". De euforische blazers en hoofdmelodie van ronde 8 zijn er weer uit.
+- "een typisch pokemon battle ding, dat er 2 lijnen zijn en dan die tweede net wat hoger afsluit": de herhaling is gelijk aan de eerste lijn, alleen het slot van de blazers is hoger. A (624) D D D, B (625) D E F. 0 weggevallen noten.

@@ -1527,6 +1527,7 @@ const struct BattleAnimBackground gBattleAnimBackgroundTable[] =
     [BG_SOULSTEALING_7STAR_STRIKE] = {gBattleAnimBgImage_SoulStealing7StarStrike, gBattleAnimBgPalette_SoulStealing7StarStrike, gBattleAnimBgTilemap_SoulStealing7StarStrike},
     [BG_MALICIOUS_MOONSAULT]       = {gBattleAnimBgImage_MaliciousMoonsault,      gBattleAnimBgPalette_MaliciousMoonsault,      gBattleAnimBgTilemap_MaliciousMoonsault},
     [BG_CLANGOROUS_SOULBLAZE]      = {gBattleAnimBgImage_ClangorousSoulblaze,     gBattleAnimBgPalette_ClangorousSoulblaze,     gBattleAnimBgTilemap_ClangorousSoulblaze},
+    [BG_FU_CONCERT_HALL]           = {gBattleAnimBgImage_FuConcertHall,          gBattleAnimBgPalette_FuConcertHall,          gBattleAnimBgTilemap_FuConcertHall}, // FU
     [BG_SNUGGLE_FOREVER]           = {gBattleAnimBgImage_SnuggleForever,          gBattleAnimBgPalette_SnuggleForever,          gBattleAnimBgTilemap_SnuggleForever},
     [BG_MAX_LIGHTNING]             = {gBattleAnimBgImage_MaxLightning,            gBattleAnimBgPalette_MaxLightning,            gBattleAnimBgTilemap_MaxLightning},
     [BG_GARBAGE_FALLS]             = {gBattleAnimBgImage_Waterfall,               gBattleAnimBgPalette_GarbageFalls,            gBattleAnimBgTilemap_Waterfall},

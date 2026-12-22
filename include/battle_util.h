@@ -337,4 +337,6 @@ bool32 IsVictoryCatchGuaranteed(void);
 bool32 IsBattlerInvolvedInSkyDrop(enum BattlerId battler);
 bool32 IsAsleepOrComatose(enum BattlerId battler, enum Ability ability);
 
+#define CONCERTO_MOVEMENTS 3 // FU: Concerto (Krickestro), delen van het concert
+
 #endif // GUARD_BATTLE_UTIL_H

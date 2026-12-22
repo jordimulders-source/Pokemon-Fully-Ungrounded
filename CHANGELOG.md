@@ -7519,3 +7519,32 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1651] - DJ Rotom: voorstellen ronde 1
 - Uitgangspunt uit de repo, technische velden, zwaktes en voorstellen voor stats, abilities, eigen move Bass Drop, Key Item Boombox, learnset, TM's en Pokédex in `POKEMON.md` → DJ Rotom (open). Alleen documenten.
+
+### [v.0.0.1652] - Gevechtsintro Mamallpa r2: de berg is Mamallpa (22 dec)
+- Jordi over r1: "Hij is prachtig, alleen misschien dat we iets doen waarin we duidelijk kunnen maken dat de berg Mamallpa is. Misschien ogen die openen, of barsten die vormen zodat het duidelijk is dat de berg beweegt, of iets anders". Voorstel Claude (barsten, armen, sneeuw, ogen): "Ja akkoord, denk je dat je het genoeg op Mamallpa kan doen lijken?"
+- Maat 1–3 ongewijzigd. Vanaf het eind van maat 3: gloeiende barsten langs haar eigen omtrek, het gesteente brokkelt van onder naar boven af, haar armen komen omhoog, de sneeuw glijdt van haar kap, en in de schaduw gaan haar ogen langzaam open. De chakana staat als stralenkrans achter haar hoofd. Nog steeds 8,3 s.
+- Zij is niet hertekend: het gekozen model (`gemini_gekozen_r7.png`) 1:1 op zijn eigen raster (199 breed). Afwijking: het gezicht ligt in de schaduw en de lijnen onder de neus zijn weg (Claude; de eindsprite heeft daar ook een ander gezicht).
+- Emulator: geen weggevallen beelden in beeld, kaart en speler na het gevecht goed. Game en battle sim bouwen; ±14,8 MB vrij. Video: `docs/concept/intros/mamallpa/r2/`.
+
+### [v.0.0.1653] - Abra-lijn (regional): Prankster, stats, evoluties en Pokédex
+- Jordi: "Prankster bedoelde ik, rest akkoord met Pick a Card. Prankster enige ability ook voor Kadabra." Pick a Card vervalt ("te zwak en te random").
+- In de ROM en de battle sim: Abra 45/20/35/90/60/65 (315), Kadabra 45/35/40/105/65/115 (405), Alakazam 60/50/60/115/90/130 (505, HP/Atk/Def/SpA/SpD/Spe); lv 16 en 37; Drifter / Apprentice / Charlatan; maten en technische velden van het origineel; Pokédex.
+- Voorstellen ability Abra, signature met kaarten, learnsets, TM's en egg moves in `POKEMON.md` → Abra-lijn (open).
+
+### [v.0.0.1654] - Realm Trio-thema: versie D, compleet nummer uit de kern (22 dec)
+- Jordi: "Het is lastig om echt goed te horen hoe het klinkt als het geen geheel is". Song 634 `MUS_FU_VS_TRIO_D` (`trio_theme.py d`): goedgekeurde intro + per deel een andere samenstelling, laatste refrein een octaaf hoger. 0 overlopen, piek 120/127. Preview `fu_vs_trio_nieuw_d.mp3`. Wacht op Jordi.
+
+### [v.0.0.1655] - Battle! Trainer, ronde 5: twee melodieën tegelijk (schetsen A en B)
+- Jordi: "Doe een nieuwe poging voor een trainer battle theme". Van scratch (`tools/grounded/fu_trainer_battle.py`); alleen de goedgekeurde intro (tot 5 s) blijft, met aan het eind een roffel naar het nieuwe tempo.
+- Loop langzamer dan ronde 4 (188 bpm): **A** (song 624) 141 bpm, 75 s; **B** (song 625) dezelfde noten op 160 bpm, 66 s. Song 626 (oude C) weg.
+- Volgens `LAGEN_STUDIE.md`: steeds twee zelfstandige melodieën tegelijk, eigen basriff, twee delen zonder leidende melodie, per deel een andere bezetting. Verdeling per deel in `docs/concept/muziek/TRAINER_BATTLE.md` §14; previews `fu_vs_trainer_a/b.mp3`.
+- Xylofoon (13) en pizzicato (45) in de `fu`-set (vanilla-samples); `Arr.start_bpm` voor een intro in een ander tempo.
+
+### [v.0.0.1656] - Staryu-lijn (regional): ronde 1 in de ROM, voorstellen ronde 2
+- Jordi: "Akkoord, het zijn echte koekjes". In de ROM en de battle sim: Well-Baked Body / Natural Cure, Staryu 45/45/65/70/60/55 (340), Starmie 80/50/100/115/105/70 (520, HP/Atk/Def/SpA/SpD/Spe), evolutie met een Shiny Stone, categorie Cookie / Iced Cookie, maten en technische velden van het origineel.
+- Voorstellen voor Pokédex, learnsets en TM's in `POKEMON.md` → Staryu-lijn (open).
+
+### [v.0.0.1657] - Dustly-lijn helemaal compleet
+- Jordi: "Stats wil ik B, verder alles akkoord". In de ROM en de battle sim, geen `// VOORLOPIG` meer: Dustly 40/35/40/100/45/50, Hauntflare 60/50/60/115/65/55, Gengas 80/65/75/130/80/70 (HP/Atk/Def/SpA/SpD/Spe); evolutie lv 25/37; Levitate met Stench / Flame Body / Afterglow; Dust Cloud / Newborn Star / Failed Star; Pokédex, maten, egg group Mineral.
+- Nieuwe ability **Afterglow** (Gengas): moves x1,3 in de eerste beurt op het veld, ook na terugwisselen (2 tests, geslaagd).
+- Learnsets, TM's en egg moves van Claude (`POKEMON.md` → Dustly-lijn); Jordi mag nog wijzigen.

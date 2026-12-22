@@ -7841,7 +7841,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi over ronde 1: "ik vind dit saai en vanilla". Nieuwe plattegrond met vier hoogtes, drie watervallen, bruggen en een lagune, twee keer gebouwd: met Emerald-tegels en in een volledig eigen tekenstijl (ook Center, Mart en gym). Plus dezelfde eigen tegels als hoogland, sneeuw en nacht.
 - Alleen beelden (`docs/concept/kaarten/proto2/`), niet in de ROM; wacht op Jordi. De eigen stijl is nog te groot voor een tileset (1478 tegels, 29 paletten; grens 1024 en 13).
 
-### [v.0.0.1723] - Swablu-lijn (regional): compleet, met Storm Front
+### [v.0.0.1723] - Realm Trio-thema: versie H, spannender akkoorden (22 dec)
+- Jordi over G: "Beter. Alleen nu is de akkoordprogressie te veilig. De eerste lijn klopt, maar de rest is daarna net teveel hetzelfde voor de 3 lijnen erna (of noem je dat maten)".
+- Song 638 `MUS_FU_VS_TRIO_H` (`trio_theme.py h`): lijn 1 van het thema gelijk, lijn 2-4 nieuwe melodie en akkoorden (Am-F, Dm-Bb, C-D), middendeel in G-mineur, klimmende canon. 0 overlopen, piek 116/127. Preview `fu_vs_trio_nieuw_h.mp3`. Wacht op Jordi.
+
+### [v.0.0.1724] - Swablu-lijn (regional): compleet, met Storm Front
 - Jordi: "Trage special tank Altaria, rest akkoord. Lore gaat vooral in het verschil qua wolken met origineel. Bouw animatie van de move. Verder goed".
 - Swablu 60/30/60/55/75/45, Static / Fluffy, Static Bird; Altaria 100/60/105/115/105/55, Static / Levitate, Thunderhead (HP/Atk/Def/SpA/SpD/Spe).
 - Nieuwe move **Storm Front** (`MOVE_STORM_FRONT`, signature Altaria): Dragon, special, 80, 100%, 10 PP, daarna regen. Animatie r1 in `docs/concept/moves/storm_front/r1/`, test `test/battle/grounded/fu_storm_front.c`.

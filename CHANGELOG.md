@@ -7861,7 +7861,15 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Zelf denk ik dat er in een eigen stijl veel meer potentie zit om buiten de lijntjes te kleuren. Maak eens een aantal pokemon centers. Paar kleiner, paar groter, verschillende ontwerpen."
 - Dorpje, Treinwagon, Missiepost, Hoogland, Paalwoning, Berghut, Schip, Grote stad, Bolgebouw (`docs/concept/kaarten/proto2/pokemon_centers.png`, `tools/concept/kaarten/centers.py`). Alleen beelden; Jordi legt ze aan een maat voor.
 
-### [v.0.0.1727] - Altiplano: nieuwe mix (22 dec)
+### [v.0.0.1727] - Tas in de nieuwe stijl: raster met itemiconen
+- Jordi: "Oja verkeerd, alle 3 2" (Start 2, Tas 2, Team 2) en "Itemcategorie met l en r switchen als extra mogelijkheid zou lekker zijn ook".
+- **Raster van 6 x 3** met iconen en aantallen, vijf vakiconen bovenin, naam en omschrijving onderin. Bij TM's staan type, power, accuracy en PP er altijd bij.
+- **Bediening:** L/R wisselt van vak bij elke knoppeninstelling; links/rechts aan de rand van het raster doet dat ook. Select pakt een item op en zet het op het gekozen vakje, Start sorteert, B sluit (geen "Close bag"-regel meer).
+- Geldt overal: veld, gevecht, verkopen in de winkel, item geven vanuit het team.
+- Yes, No, Cancel, Use, Give, Toss en Register staan nu in de hele game in gewone letters in plaats van hoofdletters.
+- Code: `src/fu_bag.c`, haakjes in `src/item_menu.c`; vakiconen via `tools/grounded/tas_tabs.py`. Beeld: `docs/concept/interface/menus_r1/tas_in_de_game.png`.
+
+### [v.0.0.1728] - Altiplano: nieuwe mix (22 dec)
 - Jordi: "Het klinkt best oké, maar soms komt er een gekke distortion in, plus sommige noten worden soms vals. Het moet zeker zo relaxed blijven klinken".
 - **Distortion:** het windgeluid (ruiskanaal) onder het middendeel (34–51 s) was laag gerommel, half zo sterk als de fluit; eruit.
 - **Vals:** de vibrato op lange fluittonen sloeg ±1 halve toon uit (gemeten; nu ±13 cent), de tweede zampoña speelde een F# die niet in de toonsoort zit (speelt nu akkoordtonen), en twee gitaarloopjes hadden een G# tegen een A-mineurakkoord.

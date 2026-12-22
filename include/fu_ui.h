@@ -9,4 +9,10 @@ u32 FuPrintRight(u32 win, u32 font, s32 right, s32 y, u32 fg, u32 shadow, const 
 void FuButton(u32 win, u32 x, u32 y, u32 w, u32 h, u32 base, u32 lower, u32 light, u32 edge);
 void FuRim(u32 win, u32 x, u32 y, u32 w, u32 h, u32 color);
 
+#define FU_HEADER_H 18
+#define FU_CHIP_W 56
+void FuStripes(u32 win, u32 c1, u32 c2, u32 left, u32 y0, u32 width, u32 h);
+void FuHeader(u32 win, u32 color, u32 line, u32 white, u32 dark, const u8 *title);
+void FuTypeChip(u32 win, enum Type type, u32 x, u32 y, u32 palNum, u32 color, u32 white, u32 dark);
+
 #endif // GUARD_FU_UI_H

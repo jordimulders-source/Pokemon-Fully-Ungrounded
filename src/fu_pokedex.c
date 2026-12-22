@@ -26,7 +26,6 @@
 #include "constants/rgb.h"
 #include "constants/songs.h"
 #include "battle_main.h"
-#include "data/fu_battle_ui_types.h"
 
 // Fully Ungrounded: Pokédex 1. Elk scherm is één venster over het hele beeld (BG2), palet 0.
 // De balkjes op het stats-tabblad gebruiken palet 1.
@@ -38,7 +37,7 @@ static const u8 sBarColor[6] = {6, 7, 9, 10, 11, 12}; // palet 1: de zes stats (
 #define B_TRACK 13
 
 #define WIN 0
-#define HEADER_H 18
+#define HEADER_H FU_HEADER_H
 #define TABS_Y 146
 
 #define ROWS 7
@@ -91,31 +90,9 @@ static void LoadDexPalettes(void)
     LoadPalette(pal, BG_PLTT_ID(1), PLTT_SIZE_4BPP);
 }
 
-// Schuine banen, direct in de tegels van het venster; x en breedte in tegels.
 static void Stripes(u32 left, u32 y0, u32 width, u32 h)
 {
-    u32 stride = gWindows[WIN].window.width;
-    u32 *tiles = (u32 *)gWindows[WIN].tileData;
-    u32 rows[6] = {0}; // het patroon herhaalt om de 48 pixels en schuift per regel één pixel op
-
-    for (u32 x = 0; x < 48; x++)
-        rows[x / 8] |= ((x + y0) % 48 < 24 ? D_NAVY : D_STRIPE) << (x % 8 * 4);
-
-    for (u32 y = y0; y < y0 + h; y++)
-    {
-        u32 *row = tiles + (y / 8 * stride + left) * 8 + y % 8;
-        u32 t = left % 6, first = rows[0];
-
-        for (u32 i = 0; i < width; i++, row += 8)
-        {
-            *row = rows[t];
-            if (++t == 6)
-                t = 0;
-        }
-        for (t = 0; t < 5; t++)
-            rows[t] = (rows[t] >> 4) | (rows[t + 1] << 28);
-        rows[5] = (rows[5] >> 4) | (first << 28);
-    }
+    FuStripes(WIN, D_NAVY, D_STRIPE, left, y0, width, h);
 }
 
 // Rood vlak links met een schuine rechterkant.
@@ -131,13 +108,7 @@ static void Panel(u32 top, u32 bottom, u32 right0, u32 right1)
 
 static void Header(const u8 *title, const u8 *right)
 {
-    u32 w = GetStringWidth(FONT_NORMAL, title, 0) + 34;
-
-    FuPx(WIN, D_DARK, 0, 0, DISPLAY_WIDTH, HEADER_H - 1);
-    for (u32 y = 0; y < HEADER_H - 1; y++)
-        FuPx(WIN, D_RED, 0, y, w - y, 1);
-    FuPx(WIN, D_LINE, 0, HEADER_H - 1, DISPLAY_WIDTH, 1);
-    FuPrint(WIN, FONT_NORMAL, 8, 1, D_WHITE, D_DARK, title);
+    FuHeader(WIN, D_RED, D_LINE, D_WHITE, D_DARK, title);
     if (right != NULL)
         FuPrintRight(WIN, FONT_SMALL, 234, 2, D_LABEL, D_DARK, right);
 }
@@ -148,22 +119,10 @@ static u8 *NumberText(u8 *dst, u32 number)
     return ConvertIntToDecimalStringN(dst, number, STR_CONV_MODE_LEADING_ZEROS, 4);
 }
 
-#define CHIP_W 56
+#define CHIP_W FU_CHIP_W
 static void TypeChip(enum Type type, u32 x, u32 y, u32 color)
 {
-    u16 pal[3];
-
-    pal[0] = FuMix(sTypeColors[type], 256, FALSE);
-    pal[1] = FuMix(sTypeColors[type], 218, FALSE);
-    pal[2] = FuMix(sTypeColors[type], 100, TRUE);
-    LoadPalette(pal, BG_PLTT_ID(0) + color, sizeof(pal));
-    FuButton(WIN, x, y, CHIP_W, 14, color, color + 1, color + 2, D_DARK);
-    FuPx(WIN, D_DARK, x + 2, y + 1, 11, 12);
-    for (u32 j = 0; j < 8; j++)
-        for (u32 i = 0; i < 8; i++)
-            if (sTypeSymbols[type][j] & (1 << i))
-                FuPx(WIN, D_WHITE, x + 4 + i, y + 3 + j, 1, 1);
-    FuPrint(WIN, GetFontIdToFit(gTypesInfo[type].name, FONT_SMALL, 0, CHIP_W - 19), x + 16, y, D_WHITE, D_DARK, gTypesInfo[type].name);
+    FuTypeChip(WIN, type, x, y, 0, color, D_WHITE, D_DARK);
 }
 
 // dx/dy: afstand tussen twee types; geeft het aantal types

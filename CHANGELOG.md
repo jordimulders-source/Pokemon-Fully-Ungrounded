@@ -7275,3 +7275,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
   - TM's beide: Toxic, Hidden Power, Sunny Day, Taunt, Protect, Light Screen, Reflect, Thunder Wave, Return, Double Team, Facade, Secret Power, Rest, Substitute, Baton Pass, Flamethrower, Fire Blast, Will-O-Wisp, Heat Wave, Dark Pulse, Snarl, Nasty Plot, Shadow Siphon, Knock Off, Fake Out, Dig, Rock Smash; alleen Blasphlamous Hyper Beam, Focus Blast, Earth Power, Strength.
   - Egg moves: Parting Shot, Memento, Tickle, Copycat.
 - Ability-naam Right of Might blijft. Lijn helemaal compleet (geen `// VOORLOPIG`).
+
+### [v.0.0.1597] - Ski Jump: animatie r1 goedgekeurd
+- Jordi: "akkoord, dit vind ik een van de weinige sprites die mag bewegen". Alleen documenten.

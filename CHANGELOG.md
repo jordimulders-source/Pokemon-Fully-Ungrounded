@@ -8379,7 +8379,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1835] - Overworldprompts voor De Koffer en De Jetlag
 - Jordi: "we missen overworld, werp bewegingen alleen voor protags en allies"; De Koffer "past niet bij deze twee gyms" (Bug, Fire), "maar we bewaren het design". Prompts en bijlagen in `docs/concept/sprites/protagonist/`.
 
-### [v.0.0.1836] - Opening r3: Pokémon in de landschappen (22 dec)
+### [v.0.0.1836] - Overworld De Koffer en De Jetlag op maat
+- Jordi: "ze zijn te groot of niet?" Ja: 28 en 31 pixels hoog, Emerald is ±21. Ingekort tot 22 en 23 (`docs/concept/sprites/protagonist/r2/overworld/vel.png`). Nog niet in de ROM.
+
+### [v.0.0.1837] - Opening r3: Pokémon in de landschappen (22 dec)
 - Jordi over r2: "ok erg goed", "de realm trio is wel uitstekend gelukt"; "de werelden zijn nog wat kaal", "wat picapau gooit [is] niet zo mooi, die is duidelijk afgeknipt", "het mamallpa stuk is net iets te lang", "crown flare is idd minder indrukwekkend".
 - **Pokémon in alle zes landschappen**, met hun echte frontsprites (vergelijking met overworldsprites en iconen: `docs/concept/interface/opening/pokemon_in_landschap_vergelijk.png`): akkers Kiskiddo, Palpaca, Cuyby, Zapacha; zoutvlakte Silicobra (regional), Salticonda, Altaria (regional); rode lagune Flamigo, Soulibri; sneeuw Skinguin, Yetitowel, Sloshie, Clionice; jungle Volugo, Mosaguar, Nocticue, Pitaleap; waterval Picaraio, Harpiary, Rowmate. Ze lopen achter bomen langs en spiegelen in zout en water.
 - Charge Beam van Picapau opnieuw getekend: begint als punt bij de snavel, bliksem eromheen, lichtbal op de kop.

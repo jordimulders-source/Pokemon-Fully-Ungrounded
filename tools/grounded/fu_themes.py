@@ -362,7 +362,7 @@ def altiplano():
         root, tones = CHORD[ALT_B_CH[i]]
         arp = [place(t, 64) for t in tones[:3]]
         arp = sorted(arp) + [sorted(arp)[0] + 12]
-        for k in range(16):                                        # tremolo-arpeggio (16en)
+        for k in range(12 if i == 7 else 16):                      # tremolo-arpeggio (16en); maat 8: de gitaarloop neemt over
             a.n('pluck', B + i, k, 0.8, arp[[0, 1, 2, 3, 2, 1, 2, 1][k % 8]], 92 if k % 4 == 0 else 70)
         if i in ALT_B_ECHO:
             e = a.line('zamp', B + i, ALT_B_ECHO[i], vel=100)
@@ -380,6 +380,7 @@ def altiplano():
         vol = dict((t[0], t[2]) for t in a.tracks)[part]
         a.cc(part, a.t(B, 0), 7, round(vol * g))
         a.cc(part, a.t(A3, 0), 7, vol)
+    a.strict = True                                    # geen wegvallende noten (Jordi, 22 dec)
     a.build(A1, END, ['quena', 'zamp', 'bass', 'bombo', 'strum', 'zamp2', 'gtr', 'pluck'])
 
 

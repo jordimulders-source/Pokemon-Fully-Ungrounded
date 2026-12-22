@@ -7836,3 +7836,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1721] - Battle! Trainer, ronde 7: eerst de intro
 - Jordi: "dat stuk tussen 2 en 4 sec moet meer herhalen, laten we daar eerst op focusen". Twee intro's van 14 maten: A (624) herhaalt de groove vier keer, B (625) trompetmotief + groove vier keer.
 - Nieuwe vaste regel (Jordi): "als er geluid wegvalt heeft het dus geen zin om het toe te voegen, we bouwen voor de gba". `Arr.strict` stopt nu bij elke weggevallen noot; beide intro's hebben er 0.
+
+### [v.0.0.1722] - Altiplano: nieuwe mix (22 dec)
+- Jordi: "Het klinkt best oké, maar soms komt er een gekke distortion in, plus sommige noten worden soms vals. Het moet zeker zo relaxed blijven klinken".
+- **Distortion:** het windgeluid (ruiskanaal) onder het middendeel (34–51 s) was laag gerommel, half zo sterk als de fluit; eruit.
+- **Vals:** de vibrato op lange fluittonen sloeg ±1 halve toon uit (gemeten; nu ±13 cent), de tweede zampoña speelde een F# die niet in de toonsoort zit (speelt nu akkoordtonen), en twee gitaarloopjes hadden een G# tegen een A-mineurakkoord.
+- **Mix:** tweede stem heeft geen gaten meer (22 noten vielen weg; nu 0 in alle partijen, `strict`), bas en hoge quena in het slotdeel iets zachter, instrumenten iets verder uit elkaar in stereo. Melodie, tempo en akkoorden zijn gelijk. Piek 92/127, niets overlopen.
+- Previews: `fu_altiplano_v2.mp3` en `fu_altiplano_oude_mix.mp3`. Wacht op Jordi.

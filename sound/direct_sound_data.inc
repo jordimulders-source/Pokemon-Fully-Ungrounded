@@ -1324,30 +1324,30 @@ Cry_Marowak::
 
 .if P_FAMILY_HITMONS == TRUE
 .if P_GEN_2_CROSS_EVOS == TRUE
-.if FU_TYROGUE_HITMONLEE_HITMONCHAN == TRUE
+.if FU_TYROGUE == TRUE
 	.align 2
 Cry_Tyrogue::
 .if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/cries/tyrogue.bin"
 .endif
-.endif @ FU_TYROGUE_HITMONLEE_HITMONCHAN
+.endif @ FU_TYROGUE
 .endif @ P_GEN_2_CROSS_EVOS
 
-.if FU_TYROGUE_HITMONLEE_HITMONCHAN == TRUE || P_FU_SOORTEN == TRUE @ FU: cry voor de regionale vorm
+.if FU_HITMONLEE_HITMONCHAN == TRUE || P_FU_SOORTEN == TRUE @ FU: cry voor de regionale vorm
 	.align 2
 Cry_Hitmonlee::
 .if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/cries/hitmonlee.bin"
 .endif
-.endif @ FU_TYROGUE_HITMONLEE_HITMONCHAN
+.endif @ FU_HITMONLEE_HITMONCHAN
 
-.if FU_TYROGUE_HITMONLEE_HITMONCHAN == TRUE || P_FU_SOORTEN == TRUE @ FU: cry voor de regionale vorm
+.if FU_HITMONLEE_HITMONCHAN == TRUE || P_FU_SOORTEN == TRUE @ FU: cry voor de regionale vorm
 	.align 2
 Cry_Hitmonchan::
 .if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/cries/hitmonchan.bin"
 .endif
-.endif @ FU_TYROGUE_HITMONLEE_HITMONCHAN
+.endif @ FU_HITMONLEE_HITMONCHAN
 
 .if P_GEN_2_CROSS_EVOS == TRUE
 	.align 2

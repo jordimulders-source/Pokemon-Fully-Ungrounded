@@ -102,3 +102,5 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - Trek paden met `door()` tot in de trap, anders stoppen ze ervoor. Laat een klif schuin oplopen in de bovenste klif, geen kaarsrechte zijkant.
 - Smalle paden: `keienvol`, niet `incavlak` (dat toont dan alleen het gebarsten midden).
 - Een stad past alleen met weinig huismodellen met hetzelfde dak en dezelfde trim; letters en kleine details beschermen met `bescherm`, anders verminkt het samenvoegen ze.
+- **Lichtvlekken en ander strooiwerk op vaste onderlinge afstand over de hele grond** (Jordi, 22 dec: "soms heel veel, soms geen"): geen ringen per lichtbron, die overlappen en laten gangen leeg (`strooi()` in `disco.py`).
+- **Stalagmieten zijn geen driehoeken** (Jordi, 22 dec): stapel ongelijke, afgeronde bobbels (`DRUIP` in `disco.py`).

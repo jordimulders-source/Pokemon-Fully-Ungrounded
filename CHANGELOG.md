@@ -8193,3 +8193,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Eén keer A slaat op: de vraag "Would you like to save the game?" en de overschrijfvraag zijn weg. "Saved!" verdwijnt vanzelf of met een knop.
 - Staat er een ander spel op de cartridge, dan waarschuwt de strook en staat de cursor op Back.
 - Geldt ook voor opslaan via scripts. In de emulator getest: leeg bestand, opnieuw opslaan, annuleren, waarschuwing, herladen, scripts. Beeld: `docs/concept/interface/menus_r1/opslaan_in_de_game.png`.
+
+### [v.0.0.1795] - Discogrot versie 3
+- Jordi over versie 2: "de vloer lijkt nu wel een beetje los te geven en de cirkels zijn ook niet echt lekker verdeeld, soms heel veel, soms geen, die stalagmieten, stalactieten zijn ook precieze driehoeken".
+- Lichtvlekken liggen nu op vaste afstand over de hele grond, ook in de gangen. Stalagmieten zijn grillige druipsteen (vijf vormen). Dansvloer in twee varianten: A met gloed en dikke rand, B zonder gloed en gelijk met de grond. Versie 3 is nog niet opnieuw in de emulator belopen. Wacht op Jordi.

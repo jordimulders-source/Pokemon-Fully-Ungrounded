@@ -1197,7 +1197,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Learnset Alakazam: 0 signature · 1 signature, Confusion, Kinesis, Teleport, Barrier, Encore, Snarl · 18 Psybeam · 21 Thunder Wave · 23 Taunt · 27 Dazzling Gleam · 30 Recover · 33 Psychic · 38 Dark Pulse · 42 Trick · 46 Nasty Plot · 50 Parting Shot · 54 Skill Swap · 58 Future Sight · 62 Transmutation.
   - TM's Abra: Toxic, Hidden Power, Taunt, Protect, Return, Shadow Ball, Double Team, Facade, Secret Power, Rest, Dark Pulse, Snarl, Substitute, Knock Off, Fake Out. Kadabra ook: Calm Mind, Drain Punch, Sunny Day, Rain Dance, Light Screen, Reflect, Dazzling Gleam, Psychic, Nasty Plot, Trick Room, Shadow Siphon, Charge Beam, Thunder Wave, Will-O-Wisp, Energy Ball, Hex, Flash. Alakazam ook: Hyper Beam, Stored Power, Focus Blast.
   - Egg moves: Encore, Barrier (van het origineel), Fake Tears, Switcheroo, Memento.
-- **Besloten (Jordi, 22 dec, letterlijk):** "Pick a Card is goed, maar alle 4 de kaarten hebben een ander side effect naast de damage. Abra gewoon Sturdy". In de ROM en de battle sim: Abra Sturdy; **Pick a Card** (signature Alakazam, Dark, special, 90, 100%, 10 PP, bij de evolutie): de schade is altijd gelijk, de getrokken kaart bepaalt alleen het bijeffect en doet altijd iets: harten heelt de helft van de schade (ook na een KO), schoppen laat het doel terugdeinzen (flinch), klaver verwart, ruiten verlaagt Sp. Def 1 stap. Power 90 en flinch bij schoppen zijn invulling van Claude (80 was "te zwak"; de voltreffer van schoppen raakte de schade). Learnsets, TM's en egg moves van ronde 3 (Jordi zei er niets over). Test `test/battle/grounded/fu_pick_a_card.c`.
+- **Besloten (Jordi, 22 dec, letterlijk):** "Pick a Card is goed, maar alle 4 de kaarten hebben een ander side effect naast de damage. Abra gewoon Sturdy". In de ROM en de battle sim: Abra Sturdy; **Pick a Card** (signature Alakazam, Dark, special, 80, 100%, 10 PP, bij de evolutie): de schade is altijd gelijk, de getrokken kaart bepaalt alleen het bijeffect en doet altijd iets: harten heelt de helft van de schade (ook na een KO), schoppen laat het doel terugdeinzen (flinch), klaver verwart, ruiten verlaagt Sp. Def 1 stap. Power eerst 90, daarna op verzoek van Jordi naar 80 ("Verlaag de power maar naar 80"). Flinch bij schoppen is invulling van Claude (de voltreffer raakte de schade). Learnsets, TM's en egg moves van ronde 3 (Jordi zei er niets over). Test `test/battle/grounded/fu_pick_a_card.c`.
 - **Animatie Pick a Card r1 (22 dec, goedgekeurd):** `docs/concept/moves/pick_a_card/r1/` (vier kaarten schudden, de getrokken kaart draait om en wordt geworpen; symbolen spatten weg, harten vliegen terug naar Alakazam). **Lijn helemaal compleet** (geen `// VOORLOPIG`).
 
 ### Lotad-lijn (gaucho; Lotad → Lombre → Ludicolo, regional; Ground → Ground/Fighting → Ground/Fighting)
@@ -1383,7 +1383,6 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Vorm krijgen: A drie nieuwe nectars erbij, zodat alle zeven vormen in elkaar kunnen veranderen; B vaste vormen die je elk op een eigen plek vangt. Advies: A.
   - Eigen dansmoves: A geen nieuwe; Revelation Dance wordt vanzelf Grass, Dark of Water, plus Petal Dance (samba) en Aqua Step (cumbia); B elk een eigen dansmove. Advies: A.
   - Categorie en maten: gelijk aan het origineel.
-- **Technisch:** de animatie van Revelation Dance is nu voor elke vorm geel; per type kleuren kan los hiervan.
 - **Besloten (Jordi, 22 dec, letterlijk):** "Allemaal A en lore is aan jou. Baseer je op de andere oricorio". Alles van A staat in de ROM en de battle sim.
 - **Lore (Claude, naar de andere vier: nectar, dan een dans die de tegenstander inpalmt, dan de aanval):**
   - Samba: "This form of Oricorio has sipped green nectar. It draws opponents into its joyful parade, then buries them under a storm of petals."
@@ -1392,7 +1391,8 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Nectars (keuze Claude voor de namen):** Green Nectar (samba), Black Nectar (tango), Blue Nectar (cumbia); prijs 300, zelfde icoon als de andere met eigen kleuren. Alle zeven vormen wisselen onderling. Wilde dansen kunnen hun eigen nectar bij zich hebben, zoals de andere vier. Vindplaats in Sielo volgt met de gebieden.
 - **Learnset (keuze Claude):** precies die van de andere Oricorio's, plus samba Petal Dance lv 52 en cumbia Aqua Step lv 28.
 - **TM's (keuze Claude):** die van de andere Oricorio's, plus samba Giga Drain, Solar Beam en Energy Ball; tango Snarl, Dark Pulse en Knock Off; cumbia Scald en Surf. Egg moves gelijk aan het origineel (Pluck, Tailwind, Safeguard, Captivate).
-- **Compleet** (geen `// VOORLOPIG`). Los nog open: de gele animatie van Revelation Dance per type kleuren.
+- **Compleet** (geen `// VOORLOPIG`).
+- **Revelation Dance (Jordi, 22 dec: "Ja, kleur Revelation Dance per type"):** de animatie neemt de kleur van het type van de move aan (alle types; Normal houdt het oude geel). Voorbeeld van alle zeven vormen: `docs/concept/moves/revelation_dance/r1/`.
 
 ### DJ Rotom (Rotom-vorm; Electric/Steel)
 - **Al besloten (22 okt–20 dec, `sprites/dj_rotom/SPEC.md`):** de boombox-vorm uit *Pokémon Pokopia*, extra Rotom-vorm naast de bestaande; Electric/Steel ("de speakerkast van metaal"); "hij hoort te zweven" (Jordi, 5 nov); eigen cry (remix van de Rotom-cry).
@@ -1434,7 +1434,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Learnset: 0 Siren Song · 1 Siren Song, Sweet Kiss, Lick, Pound, Copycat, Gust · 12 Disarming Voice · 16 Covet · 20 Sing · 24 Fake Tears · 28 Snarl · 34 Dazzling Gleam · 40 Lovely Kiss · 46 Nasty Plot · 52 Perish Song · 58 Moonblast.
   - TM's: Calm Mind, Stored Power, Toxic, Drain Punch, Hidden Power, Taunt, Hyper Beam, Light Screen, Protect, Rain Dance, Dazzling Gleam, Return, Psychic, Shadow Ball, Brick Break, Double Team, Reflect, Nasty Plot, Facade, Secret Power, Rest, Trick Room, Dark Pulse, Play Rough, Snarl, Tailwind, Energy Ball, Substitute, Focus Blast, Knock Off, Fake Out, Flash (die van Jynx zonder de Ice-moves, met Fairy, Dark en Tailwind erbij).
 - **Ability (Jordi, 22 dec, letterlijk):** "Oblivious". In de ROM en de battle sim: Oblivious / Forewarn, zoals het origineel.
-- **Open:** learnset en TM's van ronde 2 en de animatie; uit ronde 1 (Jordi zei er niets over): categorie, maten, lore en Pokédex.
+- **Besloten (Jordi, 22 dec, letterlijk):** "Allemaal akkoord, zet maar in de ROM": animatie r1 van Siren Song, learnset en TM's van ronde 2, categorie Siren, 1,4 m / 32,0 kg, lore en Pokédex. **Helemaal compleet** (geen `// VOORLOPIG`).
 
 ### Pincurchin (regional; potloodzee-egel × zeemijn; Electric → Poison/Rock)
 - **Al besloten (9–23 nov; `sprites/pincurchin_regional/SPEC.md`):** "poison/rock"; "hij wordt hybride, lijkend op een soort onderwater mijn"; "blijft pincurchin, geen evolutie"; gladde staafjes als stekels, drie mijnhoorns, Pincurchins eigen gezicht. De gewone Pincurchin zit niet in de game. Geen nieuwe cry.

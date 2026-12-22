@@ -13,7 +13,7 @@ SINGLE_BATTLE_TEST("Pick a Card adds the effect of the drawn suit and always dea
     PARAMETRIZE { card = PICKED_CARD_DIAMONDS; }
     GIVEN {
         ASSUME(GetMoveType(MOVE_PICK_A_CARD) == TYPE_DARK);
-        ASSUME(GetMovePower(MOVE_PICK_A_CARD) == 90);
+        ASSUME(GetMovePower(MOVE_PICK_A_CARD) == 80);
         ASSUME(GetMoveCategory(MOVE_PICK_A_CARD) == DAMAGE_CATEGORY_SPECIAL);
         PLAYER(SPECIES_ALAKAZAM_REGIONAL) { Speed(20); HP(10); MaxHP(400); }
         OPPONENT(SPECIES_BLISSEY) { Speed(10); }

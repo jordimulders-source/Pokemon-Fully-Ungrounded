@@ -30,8 +30,7 @@ Voorgesteld door Claude, nog geen reactie van Jordi: lichten die 's nachts gloei
 ## DJ Rotoms jukebox (22 dec, in de ROM)
 - **Jordi, letterlijk:** "een DJ Rotom jukebox mode toevoegen in het menu. Liefste dat je dan een weergave hebt met een blije DJ Rotom en dat je vanuit daar kan kiezen welke miziek je wil luisteren. Mogelijk dat we dan in de game unlockable muziek toevoegen oid".
 - **Scherm (Claude):** JUKEBOX in het startmenu, altijd beschikbaar. Links DJ Rotom (zijn eigen twee frames, niets nieuw getekend), rechts de lijst. Hij danst op de maat van het nummer, de dansvloer wisselt per tel van kleur en de equalizer achter hem volgt de echte geluidskanalen. Staat de muziek stil, dan staat hij stil. Video: `interface/jukebox/jukebox.mp4`.
-- **Bediening:** omhoog/omlaag nummer, links/rechts (of L/R) categorie, A afspelen of stoppen, B terug. Bij het verlaten komt de muziek van de kaart terug.
+- **Bediening:** omhoog/omlaag nummer, links/rechts (of L/R) categorie, A afspelen of stoppen, B terug. Een gekozen nummer speelt door tijdens het rondlopen, ook na warps en op de fiets (Jordi, 22 dec: "Ja laat doorspelen tijdens rondlopen"); gevechten en scènes houden hun eigen muziek, daarna gaat het nummer verder vanaf het begin. Stoppen = de muziek van de kaart terug. Na opnieuw opstarten staat de jukebox uit.
 - **Lijst:** 131 nummers in Sielo, Battles, Towns, Routes, Places en Events. Van de eigen schetsen alleen de versie die nog in de race is (Trainer A en B, Realm Trio F, Mamallpa `_b`). Namen van de schetsen zijn werknamen van Claude.
-- **Vrij te spelen nummers:** kan al (een flag per nummer; op slot staat er "???"), nog bij geen enkel nummer gebruikt. Open: welke nummers en hoe je ze krijgt (Jordi).
-- **Open (Jordi):** moet een gekozen nummer doorspelen terwijl je rondloopt?
+- **Vrij te spelen nummers:** kan al (een flag per nummer; op slot staat er "???"), nog bij geen enkel nummer gebruikt. Jordi (22 dec): "platen vinden in de wereld, maar werken we pas later uit, voor nu alles beschikbaar".
 - **Code:** `src/jukebox.c`; liedlijst en graphics `tools/grounded/jukebox.py` (nieuw nummer = regel erbij, script draaien).

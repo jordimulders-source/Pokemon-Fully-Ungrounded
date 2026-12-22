@@ -58,7 +58,6 @@ enum { C_NONE, C_WHITE, C_SHADOW, C_NAVY, C_ORANGE, C_MINT, C_DIM, C_BAR_LOW, C_
 
 struct Jukebox
 {
-    u16 mapSong;      // wat er speelde toen het scherm openging
     u16 playing;      // MUS_NONE = stil
     u8 changed;       // de speler heeft iets anders opgezet (of gestopt)
     u8 category;
@@ -72,6 +71,7 @@ struct Jukebox
 };
 
 static EWRAM_DATA struct Jukebox *sJukebox = NULL;
+EWRAM_DATA u16 gJukeboxSong = 0;
 
 static void Task_JukeboxMain(u8 taskId);
 
@@ -141,6 +141,20 @@ static const struct SpriteTemplate sNoteTemplate =
     .anims = sAnims_Note,
     .callback = SpriteCB_Note,
 };
+
+// ---------- doorspelen tijdens het rondlopen (aangeroepen vanuit overworld.c, bike.c, field_effect.c) ----------
+u16 Jukebox_OverrideMusic(u16 mapMusic)
+{
+    return gJukeboxSong != 0 ? gJukeboxSong : mapMusic;
+}
+
+// Sommige nummers (zoals de overwinningsmuziek of het titelscherm) kunnen aflopen: dan opnieuw beginnen
+void Jukebox_RestartIfEnded(void)
+{
+    if (gJukeboxSong != 0 && GetCurrentMapMusic() == gJukeboxSong && IsBGMStopped()
+     && IsNotWaitingForBGMStop() && IsFanfareTaskInactive())
+        PlayNewMapMusic(gJukeboxSong);
+}
 
 static bool32 IsUnlocked(const struct JukeboxSong *song)
 {
@@ -386,6 +400,7 @@ static void CB2_JukeboxMain(void)
     RunTasks();
     if (sJukebox == NULL)
         return;
+    Jukebox_RestartIfEnded();
     Dance();
     UpdateBars();
     AnimateSprites();
@@ -399,14 +414,9 @@ static void Task_JukeboxExit(u8 taskId)
     if (gPaletteFade.active)
         return;
 
-    if (sJukebox->changed)
-    {
-        // terug naar de muziek van de kaart; sCurrentMapMusic in sound.c is nooit gewijzigd
-        if (sJukebox->mapSong != MUS_NONE && sJukebox->mapSong != MUS_DUMMY)
-            PlayBGM(sJukebox->mapSong);
-        else
-            m4aMPlayAllStop();
-    }
+    // een gekozen nummer speelt door; na stoppen komt de muziek van de kaart terug
+    if (sJukebox->changed && sJukebox->playing == MUS_NONE)
+        Overworld_PlaySpecialMapMusic();
     FreeAndDestroyMonPicSprite(sJukebox->spriteId);
     ResetSpriteData();
     FreeAllSpritePalettes();
@@ -426,13 +436,15 @@ static void ToggleSong(const struct JukeboxSong *song)
     sJukebox->changed = TRUE;
     if (song->song == sJukebox->playing && IsMusicRunning())
     {
-        m4aMPlayStop(&gMPlayInfo_BGM);
+        StopMapMusic();
+        gJukeboxSong = 0;
         sJukebox->playing = MUS_NONE;
     }
     else
     {
         sJukebox->playing = song->song;
-        PlayBGM(song->song);
+        gJukeboxSong = song->song;
+        PlayNewMapMusic(song->song);
     }
     sJukebox->beat = 0xFFFFFFFF;
     DrawList();
@@ -449,8 +461,6 @@ static void Task_JukeboxMain(u8 taskId)
     if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
-        if (sJukebox->changed)
-            FadeOutBGM(1);
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         gTasks[taskId].func = Task_JukeboxExit;
     }
@@ -529,8 +539,7 @@ void CB2_OpenJukebox(void)
         gMain.state++;
         break;
     case 2:
-        sJukebox->mapSong = GetCurrentMapMusic();
-        sJukebox->playing = IsBGMPausedOrStopped() ? MUS_NONE : sJukebox->mapSong;
+        sJukebox->playing = IsBGMPausedOrStopped() ? MUS_NONE : GetCurrentMapMusic();
         if (FindSong(sJukebox->playing, &sJukebox->category, &sJukebox->cursor) != NULL)
             MoveCursorTo(sJukebox->cursor);
         LoadSpriteSheet(&sNoteSheet);

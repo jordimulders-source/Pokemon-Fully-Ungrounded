@@ -2125,6 +2125,12 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleTvScore = 0, // TODO: Assign points
     },
 
+    [EFFECT_PICK_A_CARD] = // FU: Alakazam (regional)
+    {
+        .battleScript = BattleScript_EffectHit,
+        .battleTvScore = 0, // TODO: Assign points
+    },
+
     [EFFECT_FICKLE_BEAM] =
     {
         .battleScript = BattleScript_EffectHit,

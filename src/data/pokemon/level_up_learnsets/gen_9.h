@@ -25938,19 +25938,54 @@ static const struct LevelUpMove sSalticondaLevelUpLearnset[] = {
     LEVEL_UP_MOVE(55, MOVE_WILD_CHARGE),
     LEVEL_UP_END
 };
-static const struct LevelUpMove sAbraRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
-    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+static const struct LevelUpMove sAbraRegionalLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_ENDURE),
+    LEVEL_UP_MOVE( 1, MOVE_SLEEP_TALK),
+    LEVEL_UP_MOVE( 5, MOVE_ASTONISH),
+    LEVEL_UP_MOVE(10, MOVE_THIEF),
+    LEVEL_UP_MOVE(15, MOVE_SNARL),
     LEVEL_UP_END
 };
-static const struct LevelUpMove sKadabraRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
-    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+static const struct LevelUpMove sKadabraRegionalLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 0, MOVE_CONFUSION),
+    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
+    LEVEL_UP_MOVE( 1, MOVE_KINESIS),
+    LEVEL_UP_MOVE( 1, MOVE_TELEPORT),
+    LEVEL_UP_MOVE( 1, MOVE_SNARL),
+    LEVEL_UP_MOVE(18, MOVE_PSYBEAM),
+    LEVEL_UP_MOVE(21, MOVE_THUNDER_WAVE),
+    LEVEL_UP_MOVE(23, MOVE_TAUNT),
+    LEVEL_UP_MOVE(27, MOVE_DAZZLING_GLEAM),
+    LEVEL_UP_MOVE(30, MOVE_RECOVER),
+    LEVEL_UP_MOVE(33, MOVE_PSYCHIC),
+    LEVEL_UP_MOVE(36, MOVE_DARK_PULSE),
+    LEVEL_UP_MOVE(40, MOVE_TRICK),
+    LEVEL_UP_MOVE(43, MOVE_ENCORE),
+    LEVEL_UP_MOVE(46, MOVE_NASTY_PLOT),
     LEVEL_UP_END
 };
-static const struct LevelUpMove sAlakazamRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
-    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+static const struct LevelUpMove sAlakazamRegionalLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 0, MOVE_PICK_A_CARD),
+    LEVEL_UP_MOVE( 1, MOVE_PICK_A_CARD),
+    LEVEL_UP_MOVE( 1, MOVE_CONFUSION),
+    LEVEL_UP_MOVE( 1, MOVE_KINESIS),
+    LEVEL_UP_MOVE( 1, MOVE_TELEPORT),
+    LEVEL_UP_MOVE( 1, MOVE_BARRIER),
+    LEVEL_UP_MOVE( 1, MOVE_ENCORE),
+    LEVEL_UP_MOVE( 1, MOVE_SNARL),
+    LEVEL_UP_MOVE(18, MOVE_PSYBEAM),
+    LEVEL_UP_MOVE(21, MOVE_THUNDER_WAVE),
+    LEVEL_UP_MOVE(23, MOVE_TAUNT),
+    LEVEL_UP_MOVE(27, MOVE_DAZZLING_GLEAM),
+    LEVEL_UP_MOVE(30, MOVE_RECOVER),
+    LEVEL_UP_MOVE(33, MOVE_PSYCHIC),
+    LEVEL_UP_MOVE(38, MOVE_DARK_PULSE),
+    LEVEL_UP_MOVE(42, MOVE_TRICK),
+    LEVEL_UP_MOVE(46, MOVE_NASTY_PLOT),
+    LEVEL_UP_MOVE(50, MOVE_PARTING_SHOT),
+    LEVEL_UP_MOVE(54, MOVE_SKILL_SWAP),
+    LEVEL_UP_MOVE(58, MOVE_FUTURE_SIGHT),
+    LEVEL_UP_MOVE(62, MOVE_TRANSMUTATION),
     LEVEL_UP_END
 };
 static const struct LevelUpMove sDustlyLevelUpLearnset[] = {

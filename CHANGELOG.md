@@ -7591,3 +7591,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe move **Siren Song** (Dark, special, 80, 100%, 10 PP, geluidsmove; het doel kan niet meer wisselen of vluchten) met eigen animatie r1: twee slierten noten zweven naar het doelwit, cirkelen eromheen en sluiten zich (`docs/concept/moves/siren_song/r1/`).
 - Smoochum staat weer aan en evolueert op lv 30 in deze Jynx; de gewone Jynx blijft eruit (`FU_JYNX`).
 - Voorstellen ronde 2 (ability, learnset, TM's) in `POKEMON.md` → Jynx (regional).
+
+### [v.0.0.1666] - Dustly-lijn: learnsets, TM's en egg moves akkoord
+- Jordi: "Akkoord". Niets veranderd in de ROM; alleen documenten.

@@ -1145,7 +1145,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Pokedex Gengas: "It never grew hot enough to become a true star. It has been cooling ever since, circled by its own hands and feet."
 - **Besloten (Jordi, 22 dec, letterlijk):** "Stats wil ik B, verder alles akkoord". In de ROM en de battle sim: stats B, abilities A (Levitate + Stench / Flame Body / Afterglow), geen signature move, lv 25/37, categorie, maten, Pokédex, technische velden. Afterglow: x1,3 in de eerste beurt op het veld, zelfde voorwaarde als Fake Out, ook na terugwisselen (test `test/battle/grounded/fu_afterglow.c`).
 - **Stats B uitgewerkt (Claude; ronde 1 noemde alleen Gengas):** Dustly 40/35/40/100/45/50 (310), Hauntflare 60/50/60/115/65/55 (405), Gengas 80/65/75/130/80/70 (500) (HP/Atk/Def/SpA/SpD/Spe).
-- **Learnsets, TM's en egg moves (Claude, 22 dec; in de ROM, Jordi mag nog wijzigen):**
+- **Learnsets, TM's en egg moves (Claude, 22 dec; in de ROM; Jordi: "Akkoord"):**
   - Dustly: 1 Smog, Stardust · 4 Confuse Ray · 8 Poison Gas · 12 Swift · 16 Clear Smog · 18 Icy Wind · 20 Haze · 24 Sludge · 28 Cosmic Power · 32 Venoshock · 36 Dark Pulse · 40 Sludge Bomb · 44 Wormhole · 48 Corrosive Gas (4 van de 15 ook bij Gastly).
   - Hauntflare: zoals Dustly, plus 0/1 Solar Flare, 1 Ember, 30 Flame Burst, 52 Heat Wave.
   - Gengas: zoals Hauntflare (Solar Flare lv 1), plus 0/1 Wormhole, 56 Nasty Plot, 60 Moonblast (zijn manen).

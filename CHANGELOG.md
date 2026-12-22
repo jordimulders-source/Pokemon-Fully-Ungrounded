@@ -8010,7 +8010,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1757] - Overworld Huacasa af
 - Jordi koos r9 A (mos zoals op de gevechtssprite): `docs/concept/sprites/tempel/overworld/af/`, slapend en wakker. Nog niet in de ROM.
 
-### [v.0.0.1758] - Pc-wallpapers ronde 2: lichter en ronder
+### [v.0.0.1758] - Storm Front goedgekeurd
+- Jordi: "Ja, Storm Front is goed zo" (animatie r5). De Swablu-lijn (regional) is daarmee helemaal af.
+
+### [v.0.0.1759] - Pc-wallpapers ronde 2: lichter en ronder
 - Jordi over ronde 1: "Vind ze toch minder mooi, beetje te hoekig, te duister".
 - Alle zestien opnieuw getekend: overdag, zachte lichte kleuren en ronde vormen (loofbomen, heuvels, wolken, ronde rotsen). De vakjes zijn nu een lichtere versie van de tekening, met rondere hoeken.
 - Beeld in de game: `docs/concept/interface/menus_r1/pc_wallpapers_r2.png`; ronde 1 blijft bewaard (`pc_wallpapers_r1.png` en `.py`).

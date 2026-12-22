@@ -192,3 +192,41 @@ GRAPHICS: each eye is exactly 1 pixel wide and 2 pixels tall, one dark color, no
 
 AVOID: light skin, a cap, a visor or a plain headband instead of the sleep mask, a hood, round hair, realistic or tall proportions, finer pixels than in the attachment, details that do not fit.
 ```
+
+# Overworld proef d (22 dec): opzet van de Hiker
+Jordi: N, Ghetsis en Colress "niet uit gen 3 komen, dus dan zijn deze nog niet goed genoeg". Doel 19-21 hoog, 14-16 breed. Per personage een nieuw gesprek met twee bijlagen: eigen sprites (`bijlage_ow_v1.png` / `bijlage_ow_m2.png`) en één Emerald-persoon in drie vakken (`bijlage_ow_vak_v1.png` = Flannery, `bijlage_ow_vak_m2.png` = Norman).
+
+## De Koffer (d)
+```
+Two images are attached. IMAGE 1 shows my own character: her battle sprite from the front and from behind. IMAGE 2 shows one official overworld sprite from Pokémon Emerald: three views of one person, each in its own grey box of exactly 16×32 pixels, enlarged 24 times.
+
+Redraw IMAGE 2 so that it shows the character from IMAGE 1. Keep the layout of image 2 exactly: the same three grey boxes of 16×32 pixels, the same pixel size, the same three views (front, back, left side), feet at the same height, head, eyes, body, arms and legs in the same place and the same size. Replace only the hair, the clothes and the colors. The empty space above the head stays empty: the new figure is 20 to 21 pixels tall, exactly like the person in image 2, and no wider than the box.
+
+REPLACE:
+1. HAIR: warm blond and rounded, with one long pointed lock next to the face (front view: on the viewer's left; back view: on the viewer's right).
+2. CAPE: a short, stiff, bright red cape around the shoulders and the upper body, down to the waist, with one darker red horizontal line. Her hands stay visible below it.
+3. SHOULDERS: one small cream block on each shoulder.
+4. LEGS: one red leg and one cream leg (front view: red on the viewer's left; back view: red on the viewer's right), short red boots.
+
+GRAPHICS: exactly those of image 2. Each eye is the same few dark pixels as in image 2. Every item of clothing is only a few pixels, so simplify: leave out every detail of image 1 that is not listed here. Copy the colors from image 1, at most 15 flat colors, no gradients, no anti-aliasing. Every pixel is a clear square as large as in image 2. White background, no shadow, no text.
+
+AVOID: a taller or bigger figure than in image 2, longer legs, finer pixels, anything crossing the edge of a box, copying the hair or clothes of the person in image 2.
+```
+
+## De Jetlag (d)
+```
+Two images are attached. IMAGE 1 shows my own character: his battle sprite from the front and from behind. IMAGE 2 shows one official overworld sprite from Pokémon Emerald: three views of one person, each in its own grey box of exactly 16×32 pixels, enlarged 24 times.
+
+Redraw IMAGE 2 so that it shows the character from IMAGE 1. Keep the layout of image 2 exactly: the same three grey boxes of 16×32 pixels, the same pixel size, the same three views (front, back, left side), feet at the same height, head, eyes, body, arms and legs in the same place and the same size. Replace only the hair, the clothes and the colors. The empty space above the head stays empty: the new figure is 20 to 21 pixels tall, hair included, exactly like the person in image 2, and no wider than the box.
+
+REPLACE:
+1. SKIN: dark brown face, ears and hands.
+2. HAIR: a black flat-top with a flat upper edge, slightly higher on one side (front view: higher on the viewer's left; back view: higher on the viewer's right).
+3. SLEEP MASK: a hot pink sleep mask on his forehead, directly under the hair and above his eyes, 2 or 3 pixels high, with two tiny black marks as closed eyes, and a thin pink band around the head in the side and back view.
+4. JACKET: short and turquoise, with one thick round turquoise collar around the neck.
+5. TROUSERS: wide and hot pink. SHOES: white slippers.
+
+GRAPHICS: exactly those of image 2. Each eye is the same few dark pixels as in image 2. Every item of clothing is only a few pixels, so simplify: leave out every detail of image 1 that is not listed here. Copy the colors from image 1, at most 15 flat colors, no gradients, no anti-aliasing. Every pixel is a clear square as large as in image 2. White background, no shadow, no text.
+
+AVOID: a taller or bigger figure than in image 2, longer legs, finer pixels, anything crossing the edge of a box, copying the hair or clothes of the person in image 2.
+```

@@ -8422,3 +8422,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
   - **And...** en dan **A new type!!** met het Cosmic-logo (de ringplaneet) groot in beeld, gevolgd door de ruimte: planeten, Orbiwatch en Singulord drijven rond, Sunova komt langzaam van onderen.
 - Letters in de stijl van FULLY UNGROUNDED op het titelscherm (Jordi over de eerste versie: "iets minder AI en iets meer pokemon"); achtergronden met de snelheidslijnen van het dubbelgevecht. De opening duurt nu ±57 seconden (was ±42). Overslaan kan nog steeds overal.
 - Alle vier de getoonde moves zijn nieuw en worden echt geleerd door wie ze doet. Video: `docs/concept/interface/opening/opening_r4.mp4`.
+
+### [v.0.0.1846] - Overworldproef d: opzet van de Hiker
+- Jordi: de grotere sprites komen niet uit Gen 3, "dus dan zijn deze nog niet goed genoeg". Nieuwe prompts en bijlagen met vakken van 16x32 (`docs/concept/sprites/protagonist/PROMPTS.md`).
+
+### [v.0.0.1847] - Hiker: overworld in sterkere kleuren
+- Naast de andere Emerald-trainers was de overworld te dof. Versie C (zelfde pixels, meer contrast, zwart haar zoals op de front) gekozen door Jordi en in de ROM.

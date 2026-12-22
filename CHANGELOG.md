@@ -7805,3 +7805,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - **Startmenu** is nu een strook onderin met acht gekleurde knoppen (4x2), bestuurd met alle vier de richtingen: Pokédex, Pokémon, Bag, PokéNav / naam, Save, Options, Jukebox. Exit is weg: B en Start sluiten het menu al.
 - **Debugmenu:** open het startmenu en druk op **Select** (stond eerst als regel bovenaan). De testtools zijn aangepast.
 - Code: `src/start_menu.c`; gedeeld tekengereedschap van gevecht en menu's in `src/fu_ui.c`. Beeld: `docs/concept/interface/menus_r1/start_in_de_game.png`.
+
+### [v.0.0.1716] - Swablu-lijn (regional): begonnen
+- Technische velden van het origineel overgenomen (catch rate 255 / 45, Erratic, Flying/Dragon, 50%, EXP, EV) en evolutie op lv 30, in de game en de battle sim.
+- Voorstellen ronde 1 (stats, abilities, signature Storm Front, categorie, maten) in `POKEMON.md` → Swablu-lijn; wacht op Jordi.

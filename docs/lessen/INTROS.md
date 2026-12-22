@@ -40,3 +40,6 @@ Lees vóór werk aan gevechtstransities, klasse-intro's of films. Opgesplitst ui
   - Grote sprites raken op per beeldlijn (±1210 cycli; affine 64 breed = 138, dubbel vak = 266, gewoon = 64): dubbel vak alleen boven 100%, een straal op een BG-laag met venster.
   - Knoppen tijdens het laden: in de VBlank lezen, anders wordt een korte druk gemist.
   - Drie beeldvlakken los inzoomen kan in mode 4 met een klein ARM-lusje in IWRAM (`Opening_DrawSpan`), zolang elk vlak bol is.
+  - Pokémon in een getekend landschap: frontsprites op ware grootte vallen niet uit de toon (zelfde schaduwstijl); overworldsprites en iconen zijn te grof en alleen goed voor de verte. Tussen de BG-lagen zetten (achter bomen langs) en mee laten schuiven met hun grond. Tabel `sLandMons`.
+  - `sprite->hFlip/vFlip` doet niets zonder lopende animatie: zet `oam.matrixNum` op `ST_OAM_HFLIP`/`ST_OAM_VFLIP`.
+  - Een straal nooit als herhalende strook met een venster afsnijden (Jordi: "duidelijk afgeknipt"): teken hem met een echt begin (punt) en zet een lichtbal op de kop.

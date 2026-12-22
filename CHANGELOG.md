@@ -8378,3 +8378,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1835] - Overworldprompts voor De Koffer en De Jetlag
 - Jordi: "we missen overworld, werp bewegingen alleen voor protags en allies"; De Koffer "past niet bij deze twee gyms" (Bug, Fire), "maar we bewaren het design". Prompts en bijlagen in `docs/concept/sprites/protagonist/`.
+
+### [v.0.0.1836] - Opening r3: Pokémon in de landschappen (22 dec)
+- Jordi over r2: "ok erg goed", "de realm trio is wel uitstekend gelukt"; "de werelden zijn nog wat kaal", "wat picapau gooit [is] niet zo mooi, die is duidelijk afgeknipt", "het mamallpa stuk is net iets te lang", "crown flare is idd minder indrukwekkend".
+- **Pokémon in alle zes landschappen**, met hun echte frontsprites (vergelijking met overworldsprites en iconen: `docs/concept/interface/opening/pokemon_in_landschap_vergelijk.png`): akkers Kiskiddo, Palpaca, Cuyby, Zapacha; zoutvlakte Silicobra (regional), Salticonda, Altaria (regional); rode lagune Flamigo, Soulibri; sneeuw Skinguin, Yetitowel, Sloshie, Clionice; jungle Volugo, Mosaguar, Nocticue, Pitaleap; waterval Picaraio, Harpiary, Rowmate. Ze lopen achter bomen langs en spiegelen in zout en water.
+- Charge Beam van Picapau opnieuw getekend: begint als punt bij de snavel, bliksem eromheen, lichtbal op de kop.
+- Battle shot 3: Sunperor doet nu V-create in plaats van Crown Flare (gekozen uit twaalf proeven).
+- Mamallpa-stuk 1,3 seconde korter. Video: `docs/concept/interface/opening/opening_r3.mp4`.

@@ -7287,7 +7287,22 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe move Zenith (Cosmic, special, 80, 100%, 10 PP; in de zon 1,5x, met Mega Sol altijd) in de game en de battle sim; test in `test/battle/grounded/fu_zenith.c`.
 - Eigen animatie r1 (`data/battle_anim_scripts_fu_zenith.s`, `src/battle_anim_fu_zenith.c`, sprites uit `docs/concept/moves/zenith/maak_gfx.py`), GIF's in `docs/concept/moves/zenith/r1/`.
 
-### [v.0.0.1600] - Krassault helemaal compleet: Pokédex, learnset, TM's
+### [v.0.0.1600] - Volugo en Batango: evolutie, stats, lore en Pokédex
+- Jordi: "op level 35 en naast elkaar, moeten 2 hele andere pokemon worden qua stats en moves. Reckless/Motor Drive akkoord, Batango anders, signature moves niet nodig."
+- In de ROM en de battle sim: Emolga evolueert op lv 35, overdag in Volugo en 's nachts in Batango. Volugo Wingsuit, Reckless / Motor Drive, 70/115/60/60/65/140 (HP/Atk/Def/SpA/SpD/Spe); Batango Upside Down, 105/55/95/115/100/40; Pokédex-teksten uit Jordi's lore.
+- Voorstellen voor Batango's abilities, beide learnsets en TM's in `POKEMON.md` → Volugo en Batango (open).
+
+### [v.0.0.1601] - Sunova helemaal compleet: learnset en TM's
+- Jordi: "Alles akkoord" (animatie Zenith r1, learnset, TM's).
+- Learnset: 0 en 1 Zenith · 1 Morning Sun, Cosmic Power, Stardust, Happy Hour, Pound, Tackle, Growth · 4 Ingrain · 7 Absorb · 10 Mega Drain · 13 Leech Seed · 16 Razor Leaf · 19 Worry Seed · 22 Giga Drain · 25 Bullet Seed · 28 Petal Dance · 30 Pollen Haze · 31 Solar Beam · 34 Double-Edge · 36 Solar Flare · 39 Sunny Day · 41 Weather Ball · 43 Leaf Storm · 47 Synthesis · 50 Petal Blizzard · 56 Gamma Burst.
+- TM's: alles van Sunflora plus Laser Beam, Trick Room en Flamethrower. Geen `// VOORLOPIG` meer; game en battle sim.
+
+### [v.0.0.1602] - Ledinaut: technische velden en voorstellen ronde 1
+- Groei Fast, egg group Bug, 50% vrouwelijk, 15 cycli (gelijk aan Ledyba/Ledian), catch rate 45, EXP 250 in de ROM en de battle sim.
+- Voorstellen voor categorie, abilities, stats, evolutie en maten in `POKEMON.md` → Ledinaut (open).
+- Lore (Jordi): "Ledinaut is de ultieme hero onder de Ledyba en Ledian. Zodanig veel gevlogen en geholpen dat die op meerdere planeten bekend is. Als die door de lucht vliegt lijkt het net een shooting star". Voorstel Pokédex, learnset en TM's in `POKEMON.md` (open).
+
+### [v.0.0.1603] - Krassault helemaal compleet: Pokédex, learnset, TM's
 - Jordi: "alles akkoord, zet het erin". Double Barrel animatie r1 goedgekeurd.
 - Learnset: 0 Double Barrel · 1 Double Barrel, Water Spout, Sludge Bomb, Iron Defense, Acid Spray en de lv 1-moves van Octillery · 12 t/m 62 gelijk aan Octillery · 66 Focus Blast · 70 Hydro Cannon.
 - TM's: alles van Octillery + Shadow Ball, Dark Pulse, Dragon Pulse, Dazzling Gleam, Focus Blast, Heavy Slam. Geen eigen egg moves.

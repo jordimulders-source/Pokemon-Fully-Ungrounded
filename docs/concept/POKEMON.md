@@ -869,16 +869,16 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Maten: 1,8 m / 40,0 kg (Banette 1,1 m / 12,5 kg).
 - **Open:** alle keuzes hierboven; daarna learnset en TM's (egg moves lopen via Shuppet).
 
-### Sunova (kosmische zonnebloem, evolutie van Sunflora; Grass → Grass → Grass/Cosmic)
+### Sunova (kosmische zonnebloem, evolutie van Sunflora; Grass → Grass → Grass/Cosmic) — helemaal compleet
 - **Al besloten (22 nov, `sprites/sunflora_evo/SPEC.md`):** waarom (Jordi): "sunflora heeft een evolutie nodig omdat het een van de allerzwakste pokemon is"; concept (Jordi, letterlijk): "het idee is dus dat Sunflora zo hard is gegaan op de fotosynthese dat die kosmische krachten heeft gekregen"; "hij is heel blij"; hij zweeft ("laten we hem maar zweven, dat is leuk").
 - **Technische velden (Claude, 21 dec):** Medium Slow, egg group Grass, 50% en 20 cycli zoals Sunkern/Sunflora; catch rate 45, EXP 270, EV Sp. Atk 3. In de ROM.
 - **Keuzes (Jordi, 21 dec, op ronde 1 met advies overal A, letterlijk):** "akkoord, BST naar 540 en een cosmic attacking move die profiteert van mega sol".
 - **In de ROM (21 dec):** categorie Sunstar; Pokédex "It took photosynthesis so far that it gained cosmic powers. It floats around, beaming with joy."; Mega Sol / Heliotropism; stats 95/75/75/140/105/50 (HP/Atk/Def/SpA/SpD/Spe, 540; de 15 extra punten door Claude verdeeld: HP, Sp. Atk en Sp. Def elk +5); 1,5 m / 12,0 kg; Sunflora → Sunova bij een level-up terwijl hij Solar Beam kent (lv 31, of eerder met de TM).
 - **Signature move (Jordi, 21 dec, op Solar Storm / Zenith / Daybreak en Starbloom ernaast of niet, letterlijk):** "nee alleen zenith". Starbloom vervalt.
   - **Zenith** (Cosmic, special, 80/100, 10 PP; in de zon 1,5x = 120, met Mega Sol dus altijd). In de game en de battle sim; test in `test/battle/grounded/fu_zenith.c`.
-  - Eigen animatie r1 (wacht op Jordi): de zon komt op bij de gebruiker, klimt naar het hoogste punt recht boven het doelwit en laat zijn licht loodrecht neervallen; `docs/concept/moves/zenith/r1/`.
-- **Voorstel learnset (Claude, 21 dec, keuze open; Sunflora's moves op hetzelfde level, nieuw vet):** lv 0 **Zenith**; lv 1 **Zenith, Morning Sun, Cosmic Power, Stardust, Happy Hour**, Pound, Tackle, Growth; 4 Ingrain; 7 Absorb; 10 Mega Drain; 13 Leech Seed; 16 Razor Leaf; 19 Worry Seed; 22 Giga Drain; 25 Bullet Seed; 28 Petal Dance; 30 Pollen Haze; 31 Solar Beam; 34 Double-Edge; **36 Solar Flare**; 39 Sunny Day; **41 Weather Ball** (met Mega Sol altijd Fire); 43 Leaf Storm; **47 Synthesis**; 50 Petal Blizzard; **56 Gamma Burst**.
-- **Voorstel TM's (Claude, 21 dec, keuze open):** alles wat Sunflora leert, plus Laser Beam, Trick Room en Flamethrower. Egg moves: geen eigen lijst (die zit bij Sunkern).
+  - Eigen animatie r1 (goedgekeurd, Jordi, 21 dec: "Alles akkoord"): de zon komt op bij de gebruiker, klimt naar het hoogste punt recht boven het doelwit en laat zijn licht loodrecht neervallen; `docs/concept/moves/zenith/r1/`.
+- **Learnset (akkoord Jordi, 21 dec: "Alles akkoord"; in de ROM; Sunflora's moves op hetzelfde level, nieuw vet):** lv 0 **Zenith**; lv 1 **Zenith, Morning Sun, Cosmic Power, Stardust, Happy Hour**, Pound, Tackle, Growth; 4 Ingrain; 7 Absorb; 10 Mega Drain; 13 Leech Seed; 16 Razor Leaf; 19 Worry Seed; 22 Giga Drain; 25 Bullet Seed; 28 Petal Dance; 30 Pollen Haze; 31 Solar Beam; 34 Double-Edge; **36 Solar Flare**; 39 Sunny Day; **41 Weather Ball** (met Mega Sol altijd Fire); 43 Leaf Storm; **47 Synthesis**; 50 Petal Blizzard; **56 Gamma Burst**.
+- **TM's (akkoord Jordi, 21 dec; in de ROM):** alles wat Sunflora leert, plus Laser Beam, Trick Room en Flamethrower. Egg moves: geen eigen lijst (die zit bij Sunkern).
 
 ### Dundragoon (evolutie van Dunsparce; Normal/Ground → Dragon/Normal)
 - **Al besloten (8–21 nov, `sprites/dundragoon/SPEC.md`; Jordi, letterlijk):** "een evolutie die ik als kind altijd imagineerde, een lome grappige dragon evolutie van Dunsparce, jaaaren voordat Dudunsparce bestond. Het was meer een Drampa achtige draak". Type Dragon/Normal; komt in plaats van Dudunsparce (uit de ROM). Cry (19 dec): "een remix van dunsparce, maar dan trager, luier, groter, sterker".
@@ -960,25 +960,16 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Al besloten (22–23 nov, `sprites/emolga_evo/SPEC.md` en `emolga_evo_fase3/SPEC.md`; Jordi, letterlijk):** Volugo "gebaseerd op die extreme sport dat mensen in zo'n pak met vleugels naar beneden duiken en vliegen", "echt in een duikvlucht, adrenaline junkie"; Batango "een normale fruitvampier", "die op zijn kop hangt met de vleugels gesloten". "Emolga krijgt dus 2 evoluties"; "of fase 2 evolved in 3 of naast elkar komen te staan, maar dat is iets voor mij om te bedenken."
 - **Technische velden (Claude, 21 dec):** Medium Fast, Field, 50% en 20 cycli zoals Emolga; catch rate 45; Pokédex-kleur geel (Volugo) en zwart (Batango). In de ROM. EXP en EV's volgen na de stats.
 - **Emolga in de repo:** 55/75/60/75/60/103 (428, HP/Atk/Def/SpA/SpD/Spe), Static / Motor Drive, 0,4 m / 5,0 kg, geen evolutie.
-- **Voorstellen ronde 1 (Claude, 21 dec; keuze open):**
-  - Evolutie: A naast elkaar (Emolga lv 32 overdag → Volugo, 's nachts → Batango), B op een rij (Emolga lv 28 → Volugo, lv 44 's nachts → Batango). Advies: A.
-  - Categorie: Volugo "Wingsuit", Batango "Fruit Vampire".
-  - Abilities Volugo: A Reckless / Motor Drive, B nieuwe ability Adrenaline (werknaam: Speed +1 zodra zijn HP onder de helft komt) / Motor Drive. Abilities Batango: A Cheek Pouch / Static (berry eten geneest extra), B Harvest / Static. Advies: overal A.
-  - Stats (HP/Atk/Def/SpA/SpD/Spe), bij naast elkaar: Volugo 70/120/60/65/65/130 (510, snel en breekbaar), Batango 90/60/80/115/90/75 (510, special, heelt zichzelf). Bij op een rij: Volugo 65/105/60/65/60/125 (480), Batango 95/65/85/120/95/80 (540).
-  - Signature Volugo: Terminal Velocity (Flying, fysiek, sterker naarmate hij sneller is dan het doelwit, zoals Electro Ball). Signature Batango: Blood Orange (Grass, special, 80/100, heelt de helft van de schade).
-  - Maten: Volugo 1,2 m / 14,0 kg, Batango 1,5 m / 20,0 kg.
-- **Open:** lore van Jordi, daarna Pokédex; keuzes hierboven; learnset, TM's.
-- **Besloten (Jordi, 22 dec, letterlijk, in het Volugo-gesprek):** "op level 35 en naast elkaar, moeten 2 hele andere pokemon worden qua stats en moves. Reckless/Motor Drive akkoord, Batango anders, signature moves niet nodig." In het Batango-gesprek: "geen signature move".
-- **Lore Batango (Jordi, 22 dec, letterlijk):** "Batango heeft zoveel geglide dat die ontzettend comfortabel is geworden in op zijn kop hangen. Hij komt op een dag misschien 10% van de tijd in een normale positie terecht, hij vliegt zelfs ondersteboven"
-- **Batango, voorstellen ronde 2 (Claude, 22 dec; keuze open, vervangt ronde 1 voor Batango):**
-  - Categorie A "Upside Down", B "Fruit Vampire".
-  - Pokédex: "It has glided so much that hanging / upside down became its favorite way to / live. It is upright for only a tenth of / the day and even flies on its head."
-  - Abilities A nieuwe ability Inversion (werknaam: de typetabel werkt andersom voor aanvallen op hem) / Contrary, B Contrary / Unaware (bestaan allebei). Inversion: halve schade van Rock, Ice en Cosmic; dubbele van Fighting, Flying, Bug, Grass en Steel; Ground neutraal in plaats van immuun.
-  - Stats 110/50/90/95/110/55 (510, HP/Atk/Def/SpA/SpD/Spe): trage, taaie special tank, tegenover de snelle fysieke Volugo.
-  - Maten 1,5 m / 20,0 kg.
-  - Learnset: Topsy-Turvy bij evolutie en op lv 1; Emolga-moves op hetzelfde level zonder Agility; nieuw 38 Parabolic Charge, 43 Slack Off, 47 Giga Drain, 53 Air Slash, 58 Hurricane.
-  - TM's: die van Emolga zonder U-turn en Wild Charge; erbij Giga Drain, Shadow Ball, Reflect, Trick Room, Hyper Beam, Updraft. Geen eigen egg moves (via Emolga).
-- **Open:** Batango ronde 2 hierboven; evolutie overdag/'s nachts (voorstel, niet apart bevestigd).
+- **Keuzes (Jordi, 22 dec, letterlijk):** "op level 35 en naast elkaar, moeten 2 hele andere pokemon worden qua stats en moves. Reckless/Motor Drive akkoord, Batango anders, signature moves niet nodig."
+- **Lore Volugo (Jordi, letterlijk):** "Volugo is the best glider in the pokemon universe, it outspeeds many fliers, because it doesn't have to flap its wings, it knows exactly which windstromen (engels woord kwijt) te volgen om continu hoogte te blijven krijgen" (= air currents).
+- **Lore Batango (Jordi, letterlijk):** "Batango heeft zoveel geglide dat die ontzettend comfortabel is geworden in op zijn kop hangen. Hij komt op een dag misschien 10% van de tijd in een normale positie terecht, hij vliegt zelfs ondersteboven".
+- **In de ROM (22 dec):** Emolga evolueert op lv 35: overdag Volugo, 's nachts Batango. Volugo: Wingsuit, Reckless / Motor Drive, 70/115/60/60/65/140 (510, sneller dan Crobat en Swellow met 130), 1,2 m / 14,0 kg, EXP 180, EV Speed 2. Batango: Upside Down ("Fruit Vampire" past niet, max. 12 tekens), 105/55/95/115/100/40 (510, trage special met veel verdediging), 1,5 m / 20,0 kg, EXP 180, EV Sp. Atk 2. Pokédex-teksten uit de lore. Stats, categorieën en maten zijn door Claude ingevuld; Jordi heeft ze nog niet bevestigd.
+- **Voorstel abilities Batango (Claude, 22 dec; keuze open):** A Contrary / Regenerator (statveranderingen werken ondersteboven; hangend uitrusten geneest hem bij het wisselen), B nieuwe ability (werknaam Upside Down: draait bij binnenkomst alle statveranderingen van de tegenstander om, zoals de move Topsy-Turvy) / Regenerator. Advies: A. (Trick Room bij binnenkomst heeft Mainglass al: Dimensional Warp.)
+- **Voorstel learnsets (Claude, 22 dec; keuze open).** Allebei Emolga t/m lv 34 (1 Thunder Shock · 4 Quick Attack · 7 Tail Whip · 10 Charge · 13 Spark · 16 Pursuit · 19 Double Team · 22 Shock Wave · 26 Electro Ball · 30 Acrobatics · 34 Light Screen), daarna helemaal eigen:
+  - Volugo (geen vleugelslagmoves, want hij klappert niet): 0 Floaty Fall · 1 Floaty Fall, Tailwind, Defog, Detect · 36 Agility · 39 Take Down · 42 Wild Charge · 45 U-turn · 48 Updraft · 52 Brave Bird · 56 Double-Edge · 60 Extreme Speed · 64 Volt Tackle.
+  - Batango: 0 Parabolic Charge · 1 Parabolic Charge, Supersonic, Hypnosis, Stuff Cheeks · 36 Topsy-Turvy · 39 Giga Drain · 42 Slack Off · 45 Air Slash · 48 Discharge · 52 Apple Acid · 56 Hurricane · 60 Leaf Storm (met Contrary: Sp. Atk +2) · 64 Thunder.
+- **Voorstel TM's (Claude, 22 dec; keuze open):** allebei wat Emolga leert; Volugo ook Brave Bird, Updraft, Iron Head en Hyper Beam; Batango ook Giga Drain, Dark Pulse, Shadow Ball en Hyper Beam. Egg moves: die zitten bij Emolga.
+- **Open:** Batango's abilities, learnsets, TM's.
 
 ### Bibuilder (Bibarel-evolutie, bouwvakker-bever; Water/Fighting)
 - **Al besloten (23–24 nov, `sprites/bibarel_evo/SPEC.md`):** "druk baasje, heel hard aan het werk, zoals echte bevers"; helm en tuinbroek zijn vacht, geknaagde stam als potlood, pylonstaart.
@@ -995,6 +986,23 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Evolutie *Demolition*; lv 1 *Demolition*, Beaver Dam, Water Gun, Aqua Jet, *Rock Smash*, Tackle, Growl; 5 Defense Curl; 9 Rollout; 13 Headbutt; 18 Taunt; 23 Yawn; *26 Brick Break*; 28 Crunch; *31 Liquidation*; 33 Take Down; 38 Super Fang; *40 Body Press*; 43 Swords Dance; *46 Hammer Arm*; 48 Amnesia; *50 Wood Hammer*; 53 Superpower; *56 Wave Crash*; 58 Curse.
   - TM's: alles van Bibarel, plus Brick Break, Bulk Up, Rock Tomb, Drain Punch, Close Combat, Earthquake, High Horsepower, Knock Off, Wood Hammer, Focus Blast.
   - Egg moves: geen eigen; uit het ei komt Bidoof.
+
+### Ledinaut (evolutie van Ledian, ruimtesuperheld; Bug/Normal → Bug/Normal → Bug/Cosmic)
+- **Al besloten (27 nov, `sprites/ledian_evo/SPEC.md`; Jordi, letterlijk):** "Bug/cosmic, zelfde inspiratie maar een superheld die door de ruimte kan vliegen"; "ja, maar dan nog meer superheld"; "derde fase"; "het mag echt nog meer space robot". Signature Hero Dive (Cosmic, fysiek, contact, 100/100, 10 PP, gaat als eerste als het doelwit onder 1/3 HP zit; Jordi, 20 dec, `COSMIC.md`), in de code met animatie.
+- **Technische velden (Claude, 21 dec):** Fast, egg group Bug, 50% vrouwelijk en 15 cycli zoals Ledyba/Ledian; catch rate 45, EXP 250 (tussen Leavanny 225 en Volcarona 275), kleur rood. In de ROM.
+- **Ledian in de repo:** 55/105/50/35/110/100 (HP/Atk/Def/SpA/SpD/Spe, 455), Iron Fist / Technician, evolueert zelf op lv 20 uit Ledyba, 1,4 m / 35,6 kg.
+- **Bug/Cosmic verdedigend (uit `types_info.h`):** zwak voor Rock (×4), Flying, Poison en Psychic; immuun voor Fairy; resisteert Fighting, Ground, Steel, Water en Grass.
+- **Voorstellen ronde 1 (Claude, 21 dec; keuze open):**
+  - Categorie A "Superhero", B "Star Hero".
+  - Abilities A Iron Fist / Technician (zoals Ledian; Comet Punch is Cosmic en krijgt dan STAB), B Iron Fist / Justified (Attack +1 als hij door Dark geraakt wordt), C Iron Fist / nieuwe ability (werknaam Last Hope: Attack +1 als hij binnenkomt nadat een teamgenoot is uitgeschakeld). Hero Dive is geen vuistmove, dus Iron Fist versterkt hem niet. Advies: C.
+  - Stats (HP/Atk/Def/SpA/SpD/Spe, alle 530) A 75/130/65/40/110/110 (snelle fysieke aanvaller, in het verlengde van Ledian), B 65/120/60/40/110/135 (sneller, slaat minder hard), C 95/125/85/40/110/75 (steviger, trager). Advies: A.
+  - Evolutie A lv 38, B lv 38 's nachts (Ledian gebruikt sterrenlicht als energie), C level-up terwijl hij Comet Punch kent (Ledian leert die nu pas op lv 58; die zou dan naar ±lv 38 gaan). Hero Dive bij de evolutie. Advies: A.
+  - Maten: 1,7 m / 52,0 kg.
+- **Lore (Jordi, 22 dec, letterlijk):** "Ledinaut is de ultieme hero onder de Ledyba en Ledian. Zodanig veel gevlogen en geholpen dat die op meerdere planeten bekend is. Als die door de lucht vliegt lijkt het net een shooting star".
+- **Voorstel Pokédex (Claude, 22 dec; open):** "The ultimate hero among Ledyba and / Ledian. It has helped so many that several / planets know it. In flight, it looks just / like a shooting star."
+- **Voorstel learnset (Claude, 22 dec; open; Ledians moves op hetzelfde level, nieuw vet):** 0 **Hero Dive** · 1 **Hero Dive, Shooting Star, Helping Hand, U-turn**, Fire Punch, Ice Punch, Thunder Punch, Tackle, Supersonic, Swift · 5 Supersonic · 8 Swift · 12 Light Screen, Reflect, Safeguard · 15 Mach Punch · 20 Roost · 24 Struggle Bug · 29 Baton Pass · 30 Pollen Haze · 33 Agility · 38 Bug Buzz · **40 Lunge** · 42 Air Slash · **44 Meteor Mash** · 47 Double-Edge · 52 Drain Punch · **55 Tailwind** · 58 Comet Punch · **64 Supernova**.
+- **Voorstel TM's (Claude, 22 dec; open):** alles van Ledian, plus Bulk Up, Close Combat, X-Scissor en Fly. Egg moves lopen via Ledyba.
+- **Open:** alle keuzes hierboven.
 
 ### Hitmongroove (evolutie van Hitmontop, capoeira; Fighting/Ground)
 - **Al besloten (5–7 nov, `IDEEEN.md` → Hitmontop-evolutie, `sprites/hitmontop_evo/SPEC.md`; Jordi, letterlijk):** gewone evolutie van Hitmontop, geen regional form: "zijn japanse naam is zelfs capoeira gebaseerd, dus we gaan hem alleen evolven". Hoorn: "een veel kleiner onderdeel, niet meer functioneel, want de evolutie is zo goed geworden met handen en voeten dat het niet meer nodig is". Type: "dark vind ik niet passen. Ik denk ground het beste omdat die telkens aan de grond zit".

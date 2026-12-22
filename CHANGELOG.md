@@ -7585,3 +7585,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "480 bst, contact mine en toxic debris. Lore mag jij doen, verder A". Stats 70/110/120/75/90/15 (HP/Atk/Def/SpA/SpD/Spe), Contact Mine / Toxic Debris, Sea Mine, 0,5 m / 15,0 kg, geen signature move.
 - **Contact Mine** (nieuw): het eerste contact kost de aanvaller 1/3 van zijn max HP; na wisselen weer scherp. De AI houdt er rekening mee.
 - Lore, Pokédex, learnset (16 moves), 25 TM's en 4 egg moves (`POKEMON.md` → Pincurchin (regional)).
+
+### [v.0.0.1665] - Mime-lijn (regional): ronde 1 in de ROM, signature Bartitsu
+- Jordi: "Allemaal A. Benadruk in de lore dat het extreme gentleman zijn misschirn wel te veel. En Mime jr code niet aanpassen. In sielo alleen wordt die deze vorm".
+- In de ROM en de battle sim: Mr. Mime (regional) 60/95/75/60/80/90 en Mr. Prime 80/120/85/60/95/80 (HP/Atk/Def/SpA/SpD/Spe), Technician / Filter, Shadowboxer / Gentleman, maten, technische velden, Mr. Mime → Mr. Prime lv 42.
+- Mime Jr. met Mimic wordt in Sielo deze Mr. Mime (`REGION_SIELO`); zijn bestaande evoluties zijn ongewijzigd.
+- Nieuwe move Bartitsu (Fighting, fysiek, 80, 100%, 10 PP, `EFFECT_BARTITSU`): rekent met de hoogste Attack van gebruiker en doelwit, elk met zijn eigen Attack-stages. Eigen animatie r1 met de wandelstok (`docs/concept/moves/bartitsu/r1/`). Tests slagen.
+- Voorstellen ronde 2 (Pokédex, learnsets, TM's) in `POKEMON.md` → Mime-lijn (open).

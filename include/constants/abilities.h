@@ -358,12 +358,14 @@ enum __attribute__((packed)) Ability
     ABILITY_ACCRETION = 334, // FU: Singulord, Cosmic-moves doen niets en genezen 1/4 HP
     ABILITY_CARAPACE = 335, // FU: Glyptot-lijn, halve schade van Fighting en Ground
     ABILITY_RIGHT_OF_MIGHT = 336, // FU: Blasphlamous, Sp. Atk +1 na een KO (zoals Grim Neigh)
-    ABILITY_ROCKET_START = 337, // FU: Capykart, Attack +1 na elke priority-move die hij gebruikt (werknaam)
+    ABILITY_FULL_THROTTLE = 337, // FU: Capykart, Attack +1 na elke aanval met prioriteit
     ABILITY_CAFFEINE_KICK = 338, // FU: Guaraneye-lijn, slaapt nooit (Insomnia) en Speed +1 bij binnenkomst
     ABILITY_TYPE_ERROR = 339, // FU: Missingraph.-lijn, elke aanval van en op hem is neutraal
     ABILITY_ARTILLERY = 340, // FU: Krassault, bal- en bommoves x1,3
     ABILITY_MAESTRO = 341, // FU: Krickestro, geluidsmoves rekenen met Attack in plaats van Sp. Atk
-    ABILITY_PUPPET_SHOW = 342, // FU: Shuppetto, tweede klap van 25% boven de halve HP (zoals Parental Bond)
+    ABILITY_FOUNDATION = 342, // FU: Bibuilder, de eerste laag van zijn Beaver Dam ligt er al bij binnenkomst
+    ABILITY_RHYTHMIC = 343, // FU: Hitmongroove, Speed +1 na elke sound move op het veld
+    ABILITY_PUPPET_SHOW = 344, // FU: Shuppetto, tweede klap van 25% boven de halve HP (zoals Parental Bond)
     ABILITIES_COUNT_GEN9,
     ABILITIES_COUNT = ABILITIES_COUNT_GEN9,
 };

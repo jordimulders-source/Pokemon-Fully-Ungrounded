@@ -20464,7 +20464,7 @@ WaterfallBubblesOnAttacker:
 	waitforvisualfinish
 	return
 
-RisingWaterHitEffect:
+RisingWaterHitEffect:: @ FU: ook gebruikt door Demolition
 	playsewithpan SE_M_WATERFALL, SOUND_PAN_TARGET
 	createvisualtask AnimTask_ShakeMon2, 5, ANIM_TARGET, 4, 0, 17, 1
 	createsprite gWaterHitSplatSpriteTemplate, ANIM_ATTACKER, 3, 0, 20, ANIM_TARGET, 1

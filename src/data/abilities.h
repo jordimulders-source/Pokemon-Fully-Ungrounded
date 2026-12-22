@@ -115,10 +115,10 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .breakable = TRUE,
     },
 
-    [ABILITY_ROCKET_START] = // FU: Capykart
+    [ABILITY_FULL_THROTTLE] = // FU: Capykart
     {
-        .name = _("Rocket Start"),
-        .description = COMPOUND_STRING("Priority moves up Attack."),
+        .name = _("Full Throttle"),
+        .description = COMPOUND_STRING("Priority hits raise Attack."),
         .aiRating = 7,
     },
 
@@ -129,12 +129,26 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 7,
     },
 
+    [ABILITY_RHYTHMIC] = // FU: Hitmongroove
+    {
+        .name = _("Rhythmic"),
+        .description = COMPOUND_STRING("Sound moves raise Speed."),
+        .aiRating = 7,
+    },
+
     [ABILITY_CAFFEINE_KICK] = // FU: Guaraneye-lijn
     {
         .name = _("Caffeine Kick"),
         .description = COMPOUND_STRING("Never sleeps. Enters faster."),
         .aiRating = 7,
         .breakable = TRUE,
+    },
+
+    [ABILITY_FOUNDATION] = // FU: Bibuilder (Jordi, 21 dec: "Overal A met Demolition")
+    {
+        .name = _("Foundation"),
+        .description = COMPOUND_STRING("Enters with one dam layer."),
+        .aiRating = 7,
     },
 
     [ABILITY_CARAPACE] = // FU: Glyptot-lijn

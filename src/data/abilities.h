@@ -144,6 +144,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .breakable = TRUE,
     },
 
+    [ABILITY_FOUNDATION] = // FU: Bibuilder (Jordi, 21 dec: "Overal A met Demolition")
+    {
+        .name = _("Foundation"),
+        .description = COMPOUND_STRING("Enters with one dam layer."),
+        .aiRating = 7,
+    },
+
     [ABILITY_CARAPACE] = // FU: Glyptot-lijn
     {
         .name = _("Carapace"),

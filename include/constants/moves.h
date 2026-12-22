@@ -1027,6 +1027,7 @@ enum __attribute__((packed)) Move
     MOVE_BONE_CRUSHER, // FU: Alphyena
     MOVE_DOUBLE_BARREL, // FU: Krassault
     MOVE_SKI_JUMP, // FU: Skinguin
+    MOVE_DEMOLITION, // FU: Bibuilder
     MOVE_BATUCADA, // FU: Hitmongroove
     MOVES_COUNT_GEN9,
 

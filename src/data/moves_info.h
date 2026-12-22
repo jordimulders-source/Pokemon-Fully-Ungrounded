@@ -26489,6 +26489,27 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_DecoyDrop, // FU: data/battle_anim_scripts_fu_decoy_drop.s
     },
 
+    [MOVE_DEMOLITION] = // FU: signature Bibuilder (Jordi, 21 dec: "Overal A met Demolition")
+    {
+        .name = COMPOUND_STRING("Demolition"),
+        .description = COMPOUND_STRING(
+            "Tears down its own dam. Each\n"
+            "layer adds to the power."),
+        .effect = EFFECT_DEMOLITION,
+        .power = 60,
+        .type = TYPE_WATER,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Demolition, // FU: data/battle_anim_scripts_fu_demolition.s
+    },
+
     [MOVE_DERAIL] = // FU: signature Wagogogon/Hexpress (Jordi, 21 dec)
     {
         .name = COMPOUND_STRING("Derail"),

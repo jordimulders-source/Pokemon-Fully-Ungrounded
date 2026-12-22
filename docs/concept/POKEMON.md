@@ -1113,6 +1113,24 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Yakuray: "One head watches over the living, the other over the dead. What it drags into the deep never returns."
 - **Open:** Pumakay's ability, lore en Pokédex; daarna bouwen (abilities, moves en animaties), learnsets en TM's. Vindplaats en gevecht horen bij het verhaal en de kaarten, later.
 
+### Dustly-lijn (Dustly → Hauntflare → Gengas; Cosmic/Poison)
+- **Al besloten (13-15 nov, "Convergente soorten" in dit document):** eigen soorten, geen regional forms; levensloop van een ster: Bok-globule → protoster met jets → bruine dwerg.
+- **Start (Jordi, 22 dec, letterlijk):** "Dustly lijn, kijk naar hoe er eerder verschillen zijn tussen toedscool tentscool linnen en diglett en wiglett". Meting: `docs/lessen/TRAINERS.md` → Convergente soorten.
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** Gastly 30/35/30/100/35/80 (310), Haunter 45/50/45/115/55/95 (405), Gengar 60/65/60/130/75/110 (500); lv 25/37; Levitate, Gengar Cursed Body / Perish Body.
+- **Cosmic/Poison verdedigend (uit `types_info.h`):** Psychic x4; Ground, Rock en Cosmic x2; resisteert Fighting, Steel, Fire, Water, Grass en Bug; immuun voor Fairy (met Levitate ook voor Ground).
+- **Technische velden (Claude, 22 dec; nog niet in de ROM):** zoals de Gastly-lijn: catch rate 190/90/45, EXP 62/142/250, EV Sp. Atk 1/2/3, Medium Slow, 50% vrouwelijk, 20 cycli. Anders: egg group Mineral in plaats van Amorphous.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open):**
+  - Stats: A exact die van Gastly, Haunter en Gengar (zoals Wugtrio); B zelfde totalen, trager en steviger: Gengas 80/65/75/130/80/70. Advies: A.
+  - Abilities: A Levitate voor de hele lijn, met als tweede Stench / Flame Body / **Afterglow** (nieuw, alleen Gengas: zijn moves doen x1,3 schade in de eerste beurt nadat hij binnenkomt; een bruine dwerg is heet bij zijn geboorte en koelt daarna alleen maar af; werkt samen met Wormhole, dat hem weer laat wisselen). B alleen een eigen ability voor de hele lijn, zoals Toedscool. Advies: A.
+  - Evolutie: lv 25 en 37, gelijk aan Gastly.
+  - Signature move: A geen (Afterglow is het eigen ding), B wel een. Advies: A.
+  - Categorie: Dust Cloud / Newborn Star / Failed Star.
+  - Maten: 1,3 m / 0,3 kg, 1,6 m / 12 kg, 1,5 m / 150 kg (lengte als het origineel; Gengas veel zwaarder, een bruine dwerg is extreem dicht).
+  - Pokedex Dustly: "Astronomers often mistake it for Gastly. It is a cold cloud of dust from space, and a star may be forming inside it."
+  - Pokedex Hauntflare: "The dust has collapsed into a newborn star. Its hands are hot gas thrown off by the jets that shoot from its body."
+  - Pokedex Gengas: "It never grew hot enough to become a true star. It has been cooling ever since, circled by its own hands and feet."
+- **Daarna (ronde 2):** learnsets (ongeveer een kwart gedeeld met de Gastly-lijn, de rest Cosmic en Poison), TM's en egg moves.
+
 ### Abra-lijn (Abra → Kadabra → Alakazam, regional; Dark → Dark/Psychic → Dark/Psychic)
 - **Al besloten (10–15 nov; volledig verder in dit document en in de SPEC's):** "wat natuurlijk oplichters zijn"; "Deze lijn is er erg goed in, maar moet ook duidelijk geniepig zijn, veel meer dan de originele"; Abra "puur dark type, is nog geen magiër, maar wil dit wel worden", "een soort van opossum die weinig hoop heeft, tot die evolved"; Kadabra "nog meer een apprentice"; Alakazam "echt een charlatan", één hand toont hij, de andere met de kaart achter zijn rug.
 - **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 25/20/20/105/55/90 (315), 40/35/35/120/70/105 (405), 55/50/50/135/95/120 (505); hele lijn Magic Guard / Synchronize; lv 16 en 37 (geen ruil); 0,9 m / 19,5 kg, 1,3 m / 56,5 kg, 1,5 m / 48,0 kg.

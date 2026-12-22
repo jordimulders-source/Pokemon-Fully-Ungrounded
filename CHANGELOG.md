@@ -8113,3 +8113,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1777] - TM-icoon van Cosmic netter
 - Jordi over de TM-iconen: "3e van boven is het netst, maar cosmic is wat slordiger dan de rest". De derde rij (originele schijf, schone rand) zat al in de ROM.
 - Het kleurverloop van Cosmic liep van wit naar bijna zwart; het is nu even zacht als bij de andere types, in donkerblauw. Alleen de TM/HM-kleuren, de typekleur zelf is gelijk. Varianten: `docs/concept/interface/menus_r1/tm_cosmic.png` (vierde = oud, zesde = nu in de ROM).
+
+### [v.0.0.1778] - Battle! Keccles zonder compressie (22 dec)
+- Jordi, na de vergelijking: "ja, zet versie 2 maar op main". De 12 samples van Keccles staan ongecomprimeerd in de ROM (+43 KB); al onze eigen muziek is nu ongecomprimeerd. Gemeten verschil bij Keccles is klein.
+- Bouw: een wijziging in `sound/compressed_samples.mk` bouwt het geluid nu altijd opnieuw.

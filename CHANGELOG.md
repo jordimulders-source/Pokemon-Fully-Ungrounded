@@ -7643,3 +7643,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Akkoord" op ronde 2. In de ROM en de battle sim: Pokédex, learnsets en TM's; geen `// VOORLOPIG` meer. Geen egg moves (genderloos).
 - Staryu: 1 Tackle, Harden · 4 Fairy Wind · 7 Rapid Spin · 8 Confuse Ray · 12 Sweet Scent · 16 Swift · 24 Psybeam · 28 Dazzling Gleam · 32 Light Screen · 36 Power Gem · 40 Psychic · 44 Mystical Fire · 48 Recover · 52 Misty Terrain · 56 Strange Steam.
 - Starmie: 0 Decorate · 1 Decorate, Cosmic Power, Psyshock, Take Down · verder gelijk aan Staryu · 60 Future Sight.
+
+### [v.0.0.1677] - Jynx (regional) helemaal compleet
+- Jordi: "Allemaal akkoord, zet maar in de ROM". Learnset, TM's (32), categorie Siren, 1,4 m / 32,0 kg en Pokédex in de ROM en de battle sim, geen `// VOORLOPIG` meer; animatie r1 van Siren Song goedgekeurd. Egg moves lopen via Smoochum.

@@ -7013,7 +7013,7 @@ static const u16 sMrMimeRegionalEggMoveLearnset[] = {
 static const u16 sMrPrimeEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sJynxRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sJynxRegionalEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sPoliwagRegionalEggMoveLearnset[] = {

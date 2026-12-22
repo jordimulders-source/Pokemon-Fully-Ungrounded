@@ -7310,16 +7310,18 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .speciesName = _("Jynx"),
         .cryId = CRY_JYNX,
         .natDexNum = NATIONAL_DEX_JYNX,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .categoryName = _("Siren"),
+        .height = 14,
+        .weight = 320,
+        .description = COMPOUND_STRING(
+            "It sings from sea cliffs, promising each\n"
+            "listener whatever they most want to know.\n"
+            "Few who stop to hear the answer ever\n"
+            "sail on."),
         .pokemonScale = 256,
-        .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .pokemonOffset = 3,
+        .trainerScale = 300,
+        .trainerOffset = 1,
         .frontPic = gMonFrontPic_JynxRegional,
         .frontPicSize = MON_COORDS_SIZE(56, 64),
         .frontPicYOffset = 1,

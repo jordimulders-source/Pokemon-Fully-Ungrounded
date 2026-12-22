@@ -7351,11 +7351,28 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1611] - Concerto: animatie goedgekeurd
 - Jordi: "Animatie goedgekeurd" (r1). Voorstel learnset en TM's van Krickestro in `POKEMON.md` (open). Geen wijzigingen in de game.
 
-### [v.0.0.1612] - Solclipse: technische velden en voorstellen
+### [v.0.0.1612] - Ledinaut compleet: Last Hope, stats, evolutie, learnset, TM's en Pokédex
+- Jordi: "Jouw advies overnemen".
+- Superhero, 75/130/65/40/110/110 (HP/Atk/Def/SpA/SpD/Spe, 530), 1,7 m / 52,0 kg; Ledian evolueert op lv 38 en leert dan Hero Dive.
+- Nieuwe ability Last Hope: Attack +1 als hij binnenkomt in de beurt waarin een teamgenoot is uitgeschakeld of de beurt erna. Tweede ability naast Iron Fist. Test `test/battle/grounded/fu_last_hope.c`.
+- Learnset tot lv 64 Supernova (met Shooting Star), TM's van Ledian plus Bulk Up, Close Combat, X-Scissor en Fly; Pokédex naar Jordi's lore. Geen `// VOORLOPIG` meer; game en battle sim.
+
+### [v.0.0.1613] - Bibuilder helemaal compleet
+- Jordi: "Alles goed, Foreman". Animatie Demolition r1 goedgekeurd; categorie Foreman.
+- Learnset (Demolition bij de evolutie; Bibarel-moves op hetzelfde level, met o.a. Liquidation lv 31, Body Press 40, Hammer Arm 46, Wood Hammer 50, Wave Crash 56) en TM's in de game en de battle sim. Geen eigen egg moves: uit het ei komt Bidoof.
+
+### [v.0.0.1614] - Silicobra (regional) en Salticonda: technische velden en stats Silicobra
+- Jordi: "ok noteer dit alvast voor de pokemon die er nog aan komen en daarna kan je met silicobra beginnen, ik weet niet de originele stats, maar ik wil een beetje defensief".
+- Silicobra (regional) houdt de originele stats 52/57/75/35/50/46 (HP/Atk/Def/SpA/SpD/Spe): die zijn al defensief.
+- Technische velden gelijk aan Silicobra en Sandaconda: catch rate 255 / 120, EXP 63 / 179, EV Defense 1 / 2, Medium Fast, Field/Dragon, 20 cycli, 50% vrouwelijk. In de game en de battle sim.
+- Patroon van de officiële regional forms is het uitgangspunt voor alle vormen die nog komen (`docs/lessen/TRAINERS.md`, `TODO.md`).
+- Voorstellen ronde 1 in `POKEMON.md` → Silicobra-lijn (open).
+
+### [v.0.0.1615] - Solclipse: technische velden en voorstellen
 - In de ROM en de battle sim: catch rate 30, EXP 250, Fast, 25 cycli, genderloos, egg group Mineral (de laatste vier van Solrock).
 - Voorstellen voor stats, abilities, evolutie, categorie, maten, learnset en TM's in `POKEMON.md` → Solclipse (open).
 
-### [v.0.0.1613] - Solclipse: stats, abilities, evolutie, learnset en TM's
+### [v.0.0.1616] - Solclipse: stats, abilities, evolutie, learnset en TM's
 - Jordi: "Alles overnemen". In de ROM en de battle sim: 95/145/120/55/105/30 (HP/Atk/Def/SpA/SpD/Spe), Levitate / Drought, categorie Eclipse, 2,0 m / 310,0 kg.
 - Solrock evolueert vanaf lv 40 met een Lunatone of Lunacrim in het team.
 - Learnset: Totality bij de evolutie, Orbit lv 1, Barycenter lv 42, Re-Entry lv 64, verder die van Solrock; TM's van Solrock plus Power Gem, Heavy Slam en Laser Beam.

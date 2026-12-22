@@ -8091,3 +8091,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
   - **Rolling Thunder** raakte een doelwit achter Protect niet meer altijd (de code ontbrak) en kreeg schade van Spiky Shield. Dat bleef onopgemerkt omdat de tests Hitmonlee gebruikten, die uit de ROM is; ze gebruiken nu Hitmontop.
   - **Totality** kon in doubles niet al zijn beelden laden; de eclips wordt nu opgeruimd vóór het schild verschijnt.
 - **Nieuwe tests:** elke soort in de ROM met elk van zijn abilities in gevecht (`fu_all_species.c`), en Derail, Full Steam en Petrify, die nog geen test hadden. De animaties van alle moves laden nu volledig in doubles. Acid Rain, Combination en Spinning Backfist worden weer echt getest.
+
+### [v.0.0.1773] - TM-iconen: de originele schijf terug, met een schone rand
+- Jordi over de schijven met typesymbool: "dit is niet netter, omdat een tm toch een iconisch icoon is". Die zijn uit de ROM.
+- Het originele TM- en HM-icoon staat terug. Alleen de rand is opgeruimd: daar zaten lichtgrijze pixels in die op een donkere achtergrond als losse stipjes zichtbaar waren. De schijf en de kleuren per type zijn ongewijzigd.
+- Vergelijking: `docs/concept/interface/menus_r1/tm_iconen_r2.png` (origineel, schone rand = in de ROM, schone rand met onze typekleuren).

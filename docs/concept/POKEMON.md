@@ -190,10 +190,10 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Gekozen (Jordi, 21 dec: "Alle A-opties akkoord", "en bouw animatie voor dubbel barrel"), in de ROM en de battle sim:** stats 110/85/105/135/80/25 (540; HP/Atk/Def/SpA/SpD/Spe), trage tank; nieuwe ability **Artillery** (bal- en bommoves x1,3) / Sniper; Octillery evolueert bij een level-up als hij Flash Cannon kent (lv 46, of eerder met de TM); categorie Artillery; 2,0 m / 180 kg; 50% vrouwelijk; Water 1/Water 2.
 - **Double Barrel (signature):** Steel, special, 2x 60, 100%, 10 PP. Balmove, dus Artillery versterkt hem (2x 78) en Bulletproof blokkeert hem (Jordi, 21 dec: "artillery hoort dat wel te versterken toch?"). Animatie r1: elk schot uit een ander tentakelkanon, het tweede zwaarder; GIF's in `docs/concept/moves/double_barrel/r1/`.
 - **Technische velden (Claude, 21 dec):** catch rate 45, EXP 270, EV Sp. Atk 3, Medium Fast en 20 cycli zoals Octillery.
-- **Voorstel (Claude, 21 dec; open):**
-  - Pokédex A "It is the ultimate underwater weapon. / It goes to war with whole tribes of / Water Pokémon, dead serious about it.", B "It carries a whole array of weapons it / can fire. It leads tribes of Water / Pokémon to war and never jokes about it."
+- **Pokédex, learnset, TM's (Jordi, 22 dec: "alles akkoord, zet het erin"), in de ROM; helemaal compleet, animatie r1 goedgekeurd:**
+  - Pokédex "It is the ultimate underwater weapon. / It goes to war with whole tribes of / Water Pokémon, dead serious about it."
   - Learnset: lv 0 Double Barrel; lv 1 Double Barrel, Water Spout, Sludge Bomb, Iron Defense, Acid Spray en alle lv 1-moves van Octillery (Octazooka, Gunk Shot, Rock Blast, Helping Hand, Water Gun, Wrap, Water Pulse, Focus Energy, Barrage); lv 12-62 gelijk aan Octillery; nieuw 66 Focus Blast, 70 Hydro Cannon.
-  - TM's: alle van Octillery + Shadow Ball, Dark Pulse, Dragon Pulse, Dazzling Gleam, Focus Blast, Heavy Slam. Egg moves: geen eigen (de lijn heeft ze via Remoraid).
+  - TM's: alle van Octillery (ook Seltzer Surge, Lager Lagoon, Vintage Spill, Laser Beam en de tutor-moves) + Shadow Ball, Dark Pulse, Dragon Pulse, Dazzling Gleam, Focus Blast, Heavy Slam. Egg moves: geen eigen (de lijn heeft ze via Remoraid).
 
 ### Koningstiran-lijn (Jordi, 5 nov)
 - **Besloten:** lijn "Inca-rangen, afkomst": **hatun runa** (gewone burger) → **awki** (kroonprins) → **Sapa Inca** (koning). Brainstorm en alternatieven in `IDEEEN.md`; schetsen in `docs/concept/ontwerp/koningstiran/` (v2 = richting).

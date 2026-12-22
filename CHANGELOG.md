@@ -7849,6 +7849,33 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi koos intro A: "hij hoeft maar 1 keer te herhalen en dan moeten de blazers wat meer euforisch zijn en hoger en dan begint de hoofd melodie".
 - Song 624: groove één keer herhaald, blazers in majeur (Bb–C–F–A7, tot F6), daarna 16 maten hoofdmelodie. 0 weggevallen noten.
 
-### [v.0.0.1725] - Battle! Trainer, ronde 9: alleen het stukje op 6-7 seconden
+### [v.0.0.1725] - Swablu-lijn (regional): compleet, met Storm Front
+- Jordi: "Trage special tank Altaria, rest akkoord. Lore gaat vooral in het verschil qua wolken met origineel. Bouw animatie van de move. Verder goed".
+- Swablu 60/30/60/55/75/45, Static / Fluffy, Static Bird; Altaria 100/60/105/115/105/55, Static / Levitate, Thunderhead (HP/Atk/Def/SpA/SpD/Spe).
+- Nieuwe move **Storm Front** (`MOVE_STORM_FRONT`, signature Altaria): Dragon, special, 80, 100%, 10 PP, daarna regen. Animatie r1 in `docs/concept/moves/storm_front/r1/`, test `test/battle/grounded/fu_storm_front.c`.
+- Swablu: 1 Peck · 1 Growl · 3 Thunder Shock · 6 Sing · 9 Charge · 12 Disarming Voice · 15 Mist · 18 Shock Wave · 21 Round · 24 Thunder Wave · 27 Refresh · 30 Air Slash · 33 Cotton Guard · 37 Discharge · 41 Safeguard · 45 Hurricane · 49 Thunder.
+- Altaria: 0 Storm Front · 1 Storm Front · 1 Cotton Guard · 1 Roost · 1 Thunder Shock · 1 Charge · 1 Sing · 1 Peck · 1 Growl · 12 Disarming Voice · 15 Mist · 18 Shock Wave · 21 Round · 24 Thunder Wave · 27 Refresh · 30 Air Slash · 34 Cotton Spore · 38 Discharge · 42 Hyper Voice · 46 Hurricane · 50 Dragon Pulse · 54 Thunder · 58 Perish Song · 64 Draco Meteor.
+- Pokédex, TM's en egg moves: `POKEMON.md` → Swablu-lijn. Game en battle sim.
+
+### [v.0.0.1726] - Negen Pokémon Centers in de eigen stijl
+- Jordi: "Zelf denk ik dat er in een eigen stijl veel meer potentie zit om buiten de lijntjes te kleuren. Maak eens een aantal pokemon centers. Paar kleiner, paar groter, verschillende ontwerpen."
+- Dorpje, Treinwagon, Missiepost, Hoogland, Paalwoning, Berghut, Schip, Grote stad, Bolgebouw (`docs/concept/kaarten/proto2/pokemon_centers.png`, `tools/concept/kaarten/centers.py`). Alleen beelden; Jordi legt ze aan een maat voor.
+
+### [v.0.0.1727] - Tas in de nieuwe stijl: raster met itemiconen
+- Jordi: "Oja verkeerd, alle 3 2" (Start 2, Tas 2, Team 2) en "Itemcategorie met l en r switchen als extra mogelijkheid zou lekker zijn ook".
+- **Raster van 6 x 3** met iconen en aantallen, vijf vakiconen bovenin, naam en omschrijving onderin. Bij TM's staan type, power, accuracy en PP er altijd bij.
+- **Bediening:** L/R wisselt van vak bij elke knoppeninstelling; links/rechts aan de rand van het raster doet dat ook. Select pakt een item op en zet het op het gekozen vakje, Start sorteert, B sluit (geen "Close bag"-regel meer).
+- Geldt overal: veld, gevecht, verkopen in de winkel, item geven vanuit het team.
+- Yes, No, Cancel, Use, Give, Toss en Register staan nu in de hele game in gewone letters in plaats van hoofdletters.
+- Code: `src/fu_bag.c`, haakjes in `src/item_menu.c`; vakiconen via `tools/grounded/tas_tabs.py`. Beeld: `docs/concept/interface/menus_r1/tas_in_de_game.png`.
+
+### [v.0.0.1728] - Altiplano: nieuwe mix (22 dec)
+- Jordi: "Het klinkt best oké, maar soms komt er een gekke distortion in, plus sommige noten worden soms vals. Het moet zeker zo relaxed blijven klinken".
+- **Distortion:** het windgeluid (ruiskanaal) onder het middendeel (34–51 s) was laag gerommel, half zo sterk als de fluit; eruit.
+- **Vals:** de vibrato op lange fluittonen sloeg ±1 halve toon uit (gemeten; nu ±13 cent), de tweede zampoña speelde een F# die niet in de toonsoort zit (speelt nu akkoordtonen), en twee gitaarloopjes hadden een G# tegen een A-mineurakkoord.
+- **Mix:** tweede stem heeft geen gaten meer (22 noten vielen weg; nu 0 in alle partijen, `strict`), bas en hoge quena in het slotdeel iets zachter, instrumenten iets verder uit elkaar in stereo. Melodie, tempo en akkoorden zijn gelijk. Piek 92/127, niets overlopen.
+- Previews: `fu_altiplano_v2.mp3` en `fu_altiplano_oude_mix.mp3`. Wacht op Jordi.
+
+### [v.0.0.1729] - Battle! Trainer, ronde 9: alleen het stukje op 6-7 seconden
 - Jordi: "Laten we puur even dat doen en alles erna nog laten", "Want het nummer wordt te euforisch". De euforische blazers en hoofdmelodie van ronde 8 zijn er weer uit.
 - "een typisch pokemon battle ding, dat er 2 lijnen zijn en dan die tweede net wat hoger afsluit": de herhaling is gelijk aan de eerste lijn, alleen het slot van de blazers is hoger. A (624) D D D, B (625) D E F. 0 weggevallen noten.

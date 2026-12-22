@@ -4,7 +4,7 @@
 Jordi (22 okt): geen nummers namaken, alles origineel in Zuid-/Latijns-Amerikaanse stijlen, één gedeelde set
 instrumenten. Dit script maakt MIDI's (elk loopbaar, met loopmarkers):
   611 MUS_FU_DEMO       instrumentendemo: elk instrument los (zie docs/concept/muziek/previews/README.md)
-  612 MUS_FU_ALTIPLANO  route op de altiplano: huayno (zampoña in kwarten, quena, charango-rasgueo, bombo), wind
+  612 MUS_FU_ALTIPLANO  route op de altiplano: huayno (zampoña's, quena, charango-rasgueo, bombo)
   617 MUS_FU_VS_TRIO    Battle! legendary trio (Kunturay, Pumakay, Yakuray): folk/power metal, gitaar voorop, fluiten steunen
 Gebruik: python3 tools/grounded/fu_themes.py [naam ...]   (namen: demo altiplano trio)"""
 import os, sys
@@ -288,13 +288,30 @@ ALT_B_CH = ['F', 'C', 'G', 'Am', 'F', 'C', 'E', 'Am']
 ALT_B_ECHO = {3: 'r:12 E5:2 G5:1 A5:1', 7: 'r:12 C5:2 D5:1 E5:1'}
 
 
+# tweede zampoña (pentatonisch, dus altijd in de toonladder): twee treden lager. De oude vaste kwart eronder gaf F# bij
+# elke B ('sommige noten worden soms vals', Jordi 22 dec). Botst de trede met het akkoord, dan de akkoordtoon eronder.
+ALT_LOW = {4: 4, 2: 5, 0: 5, 9: 5, 7: 5, 11: 4}      # toonklasse -> halve tonen omlaag (E-C, D-A, C-G, A-E, G-D, B-G)
+
+
+def alt_second(notes, chords, bar0):
+    """Tweede stem onder `notes`: pentatonische terts/kwart, op lange noten altijd een akkoordtoon."""
+    out = []
+    for s, e, n, v in notes:
+        tones = {t % 12 for t in CHORD[chords[s // BAR - bar0]][1]}
+        low = n - ALT_LOW[n % 12]
+        if e - s > S and low % 12 not in tones:
+            low = next(n - k for k in range(3, 10) if (n - k) % 12 in tones)
+        out.append([s, e, low, v])
+    return out
+
+
 def altiplano():
     bpm = 112
     a = Arr('altiplano', bpm, [
-        ('quena', 73, 100, 70, 'ds'), ('zamp', 75, 104, 52, 'ds'), ('zamp2', 75, 84, 76, 'ds'),
-        ('strum', 26, 82, 84, 'ds'), ('pluck', 25, 76, 40, 'ds'), ('bass', 33, 100, 64, 'ds'),
-        ('gtr', 24, 84, 48, 'ds'), ('bombo', 127, 104, 64, 'drum'), ('perc', 127, 72, 80, 'drum'),
-        ('wind', 123, 44, 64, 'psg'), ('shk', 122, 46, 70, 'psg')])
+        ('quena', 73, 100, 70, 'ds'), ('zamp', 75, 104, 50, 'ds'), ('zamp2', 75, 84, 84, 'ds'),
+        ('strum', 26, 82, 90, 'ds'), ('pluck', 25, 76, 34, 'ds'), ('bass', 33, 92, 64, 'ds'),
+        ('gtr', 24, 84, 42, 'ds'), ('bombo', 127, 104, 64, 'drum'),
+        ('shk', 122, 46, 70, 'psg')])
     A1, A2, B, A3, END = 0, 8, 16, 24, 32             # geen intro: Jordi (22 dec) "alleen altiplano na 9 sec"
 
     huayno = [(q * 4 + o, l, v) for q in range(4) for o, l, v in ((0, 2, 108), (2, 1, 70), (3, 1, 86))]
@@ -311,7 +328,7 @@ def altiplano():
                                (7, ARO, 56)):
                 if light and nt == BOMBO and pos in (3,):
                     continue
-                a.n('bombo', b, half + pos, 2.5 if nt == BOMBO else 0.75, nt, v - (12 if light else 0))
+                a.n('bombo', b, half + pos, (0.75 if pos == 3 else 2.5) if nt == BOMBO else 0.5, nt, v - (12 if light else 0))
         if full:
             for k in range(8):                                     # chajchas (shaker) in 8en, PSG
                 a.n('shk', b, k * 2, 0.5, 86, 70 if k % 2 == 0 else 48)
@@ -328,16 +345,16 @@ def altiplano():
         groove(A2 + i, ALT_A_CH[i])
         q = a.line('quena', A2 + i, ALT_A[i], vel=104, shift=12)
         a.copy_to('zamp', q, -12, -2)
-        a.copy_to('zamp2', q, -17, -16)
+        a.copy_to('zamp2', alt_second(q, ALT_A_CH, A2), -12, -16)
         m = a.line('zamp', A3 + i, ALT_A[i], vel=110)
-        a.copy_to('zamp2', m, -5, -12)
-        a.copy_to('quena', m, 12, -10)
+        a.copy_to('zamp2', alt_second(m, ALT_A_CH, A3), 0, -12)
+        a.copy_to('quena', m, 12, -18)
         groove(A3 + i, ALT_A_CH[i])
     for b in (A1 + 3, A2 + 3, A3 + 3):
         bass_run(b, ['G2', 'A2', 'B2', 'C3'])
     for b in (A1 + 7, A2 + 7):
         bass_run(b, ['E2', 'G2', 'A2', 'B2'])
-    bass_run(A3 + 7, ['E2', 'G2', 'G#2', 'A2'])
+    bass_run(A3 + 7, ['E2', 'G2', 'A2', 'B2'])
     # B: weids, relatief majeur; quena lang met vibrato, charango-tremolo, lichte groove; zampoña antwoordt
     for i in range(8):
         a.line('quena', B + i, ALT_B[i], vel=104, legato=0.94)
@@ -345,25 +362,26 @@ def altiplano():
         root, tones = CHORD[ALT_B_CH[i]]
         arp = [place(t, 64) for t in tones[:3]]
         arp = sorted(arp) + [sorted(arp)[0] + 12]
-        for k in range(16):                                        # tremolo-arpeggio (16en)
+        for k in range(12 if i == 7 else 16):                      # tremolo-arpeggio (16en); maat 8: de gitaarloop neemt over
             a.n('pluck', B + i, k, 0.8, arp[[0, 1, 2, 3, 2, 1, 2, 1][k % 8]], 92 if k % 4 == 0 else 70)
         if i in ALT_B_ECHO:
             e = a.line('zamp', B + i, ALT_B_ECHO[i], vel=100)
-            a.copy_to('zamp2', e, -5, -14)
-    bass_run(B + 7, ['E2', 'G2', 'G#2', 'B2'])
-    # wind: lange ruisnoten, zacht onder B
-    for k in range(0, 8, 2):
-        a.n('wind', B + k, 0, 31, 52 if k % 4 == 0 else 50, 90)
-    a.vibrato('quena', depth=26, speed=40, min_len=5)
-    a.vibrato('zamp', depth=14, speed=36, min_len=6)
+            a.copy_to('zamp2', alt_second(e, ALT_B_CH, B), 0, -14)
+    bass_run(B + 7, ['E2', 'G2', 'A2', 'B2'])           # geen G#: het akkoord is hier Am
+    # geen wind meer onder B: PSG-ruis op toets 50-52 is laag gerommel op half de sterkte van de quena (gemeten,
+    # 63% onder 300 Hz); dat was de 'gekke distortion' die er soms in kwam (Jordi, 22 dec)
+    # vibrato: MOD-diepte d = ±d/16 halve toon (m4a: 16 * modM op 1/256 halve toon). Was 26 en 14 = ±160 en ±88 cent (vals)
+    a.vibrato('quena', depth=2, speed=30, min_len=5)
+    a.vibrato('zamp', depth=1, speed=28, min_len=6)
     # dynamiek
-    for part, vol in (('zamp', 104), ('zamp2', 84), ('strum', 82), ('bass', 100), ('bombo', 104), ('perc', 72)):
+    for part, vol in (('zamp', 104), ('zamp2', 84), ('strum', 82), ('bass', 92), ('bombo', 104)):
         a.cc(part, a.t(A1, 0), 7, vol)
     for part, g in (('strum', .8), ('bombo', .82), ('bass', .9)):
         vol = dict((t[0], t[2]) for t in a.tracks)[part]
         a.cc(part, a.t(B, 0), 7, round(vol * g))
         a.cc(part, a.t(A3, 0), 7, vol)
-    a.build(A1, END, ['quena', 'zamp', 'bass', 'bombo', 'strum', 'zamp2', 'gtr', 'pluck', 'perc'])
+    a.strict = True                                    # geen wegvallende noten (Jordi, 22 dec)
+    a.build(A1, END, ['quena', 'zamp', 'bass', 'bombo', 'strum', 'zamp2', 'gtr', 'pluck'])
 
 
 # ======================================================================================================================

@@ -1113,6 +1113,7 @@ extern const u8 gBattleAnimMove_BicycleKick[]; // FU: data/battle_anim_scripts_f
 extern const u8 gBattleAnimMove_IceBreaker[]; // FU: data/battle_anim_scripts_fu_ice_breaker.s
 extern const u8 gBattleAnimMove_SirenSong[]; // FU: data/battle_anim_scripts_fu_siren_song.s
 extern const u8 gBattleAnimMove_TwinPuppets[]; // FU: data/battle_anim_scripts_fu_twin_puppets.s
+extern const u8 gBattleAnimMove_StormFront[]; // FU: data/battle_anim_scripts_fu_storm_front.s
 extern const u8 gBattleAnimMove_PickACard[]; // FU: data/battle_anim_scripts_fu_pick_a_card.s
 extern const u8 gBattleAnimGeneral_MonScared[];
 extern const u8 gBattleAnimGeneral_GhostGetOut[];

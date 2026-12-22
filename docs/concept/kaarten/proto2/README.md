@@ -10,6 +10,9 @@ Dezelfde plattegrond (46×50 cellen, vier hoogtes, drie watervallen, 14 gebouwen
 | `watervalstad_eigen.png` | eigen stijl: alles zelf getekend, geen Emerald-tegels |
 | `gebouwen_eigen.png` | Center, Mart, gym en huizen in de eigen stijl |
 | `streken_eigen.png` | dezelfde eigen tegels met andere paletten: hoogland, sneeuw, nacht |
+| `pokemon_centers.png` | negen Centers, klein tot groot (`centers.py`); vaste herkenning: Poké Ball, rood, gestreepte luifel, glazen schuifdeur |
+
+**Eigen stijl (Jordi, 22 dec):** "Zelf denk ik dat er in een eigen stijl veel meer potentie zit om buiten de lijntjes te kleuren." De Centers hebben 20–37 kleuren per stuk (één palet = 15), dus twee of drie paletten per gebouw.
 
 **Budget** (grens: 1024 tegels, 13 paletten). Emerald: 298 tegels, 15 paletten, 78 cellen met meer dan twee lagen. Eigen stijl: 1478 tegels, 29 paletten; past nog niet. Bij de eigen telling zijn slagschaduwen, bomen op tussenposities, lantaarns, bloemen en de varianten van de huizen niet meegerekend.
 

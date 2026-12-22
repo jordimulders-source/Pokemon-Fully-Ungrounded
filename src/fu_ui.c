@@ -1,9 +1,13 @@
 #include "global.h"
 #include "fu_ui.h"
 #include "menu.h"
+#include "palette.h"
 #include "text.h"
 #include "window.h"
 #include "constants/rgb.h"
+#include "battle_main.h"
+#include "data.h"
+#include "data/fu_battle_ui_types.h"
 
 // Fully Ungrounded: gedeeld tekengereedschap van de eigen interface (gevecht, startmenu, ...).
 
@@ -82,4 +86,61 @@ void FuRim(u32 win, u32 x, u32 y, u32 w, u32 h, u32 color)
     FuPx(win, color, x + w - 1, y, 1, 1);
     FuPx(win, color, x, y + h - 1, 1, 1);
     FuPx(win, color, x + w - 1, y + h - 1, 1, 1);
+}
+
+// Schuine banen, direct in de tegels van het venster; x en breedte in tegels.
+void FuStripes(u32 win, u32 c1, u32 c2, u32 left, u32 y0, u32 width, u32 h)
+{
+    u32 stride = gWindows[win].window.width;
+    u32 *tiles = (u32 *)gWindows[win].tileData;
+    u32 rows[6] = {0}; // het patroon herhaalt om de 48 pixels en schuift per regel één pixel op
+
+    for (u32 x = 0; x < 48; x++)
+        rows[x / 8] |= ((x + y0) % 48 < 24 ? c1 : c2) << (x % 8 * 4);
+
+    for (u32 y = y0; y < y0 + h; y++)
+    {
+        u32 *row = tiles + (y / 8 * stride + left) * 8 + y % 8;
+        u32 t = left % 6, first = rows[0];
+
+        for (u32 i = 0; i < width; i++, row += 8)
+        {
+            *row = rows[t];
+            if (++t == 6)
+                t = 0;
+        }
+        for (t = 0; t < 5; t++)
+            rows[t] = (rows[t] >> 4) | (rows[t + 1] << 28);
+        rows[5] = (rows[5] >> 4) | (first << 28);
+    }
+}
+
+// Kop van een eigen scherm: donkere balk met de titel op een schuin gekleurd vlak.
+void FuHeader(u32 win, u32 color, u32 line, u32 white, u32 dark, const u8 *title)
+{
+    u32 w = GetStringWidth(FONT_NORMAL, title, 0) + 34;
+
+    FuPx(win, dark, 0, 0, DISPLAY_WIDTH, FU_HEADER_H - 1);
+    for (u32 y = 0; y < FU_HEADER_H - 1; y++)
+        FuPx(win, color, 0, y, w - y, 1);
+    FuPx(win, line, 0, FU_HEADER_H - 1, DISPLAY_WIDTH, 1);
+    FuPrint(win, FONT_NORMAL, 8, 1, white, dark, title);
+}
+
+// Typeblokje van FU_CHIP_W bij 14; gebruikt drie kleuren vanaf color in BG-palet pal.
+void FuTypeChip(u32 win, enum Type type, u32 x, u32 y, u32 palNum, u32 color, u32 white, u32 dark)
+{
+    u16 pal[3];
+
+    pal[0] = FuMix(sTypeColors[type], 256, FALSE);
+    pal[1] = FuMix(sTypeColors[type], 218, FALSE);
+    pal[2] = FuMix(sTypeColors[type], 100, TRUE);
+    LoadPalette(pal, BG_PLTT_ID(palNum) + color, sizeof(pal));
+    FuButton(win, x, y, FU_CHIP_W, 14, color, color + 1, color + 2, dark);
+    FuPx(win, dark, x + 2, y + 1, 11, 12);
+    for (u32 j = 0; j < 8; j++)
+        for (u32 i = 0; i < 8; i++)
+            if (sTypeSymbols[type][j] & (1 << i))
+                FuPx(win, white, x + 4 + i, y + 3 + j, 1, 1);
+    FuPrint(win, GetFontIdToFit(gTypesInfo[type].name, FONT_SMALL, 0, FU_CHIP_W - 19), x + 16, y, white, dark, gTypesInfo[type].name);
 }

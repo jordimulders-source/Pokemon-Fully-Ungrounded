@@ -26,11 +26,11 @@ Elk instrument los. Per instrument: **goed / bijna / opnieuw**, en wat er niet k
 Kanttekeningen: de rasgueo is één sample met een kwintakkoord (grondtoon, kwint, octaven; geen terts), dus één
 kanaal per slag en bruikbaar onder mineur en majeur. Cavaquinho in de samba = deze rasgueo een octaaf hoger.
 
-## fu_altiplano.mp3: route op de altiplano (612, 112 bpm, A-mineur pentatonisch, huayno)
+## fu_altiplano_v2.mp3 (nieuwe mix, 22 dec; `fu_altiplano_oude_mix.mp3` = ervoor): route op de altiplano (612, 112 bpm, A-mineur pentatonisch, huayno)
 Goedgekeurd (22 dec), zonder de oude intro. 0 s A: zampoña solo · 17 s A2: quena + zampoña's in kwarten · 34 s B: relatief
 majeur, lange quena met vibrato, charango-tremolo, lichte groove · 51 s A3: tutti · 69 s terug naar A.
-Instrumenten: quena, 2 zampoña's, charango (rasgueo + tremolo), bas, gitaar-bordoneo, bombo + aro, chajchas (PSG), wind (PSG).
-**Beoordelen:** voelt het als een open hoogvlakte en een reis die begint (tred, licht melancholisch)? Is de wind te veel/te weinig?
+Instrumenten: quena, 2 zampoña's, charango (rasgueo + tremolo), bas, gitaar-bordoneo, bombo + aro, chajchas (PSG). De wind (PSG) is eruit: dat was de distortion.
+**Beoordelen:** voelt het als een open hoogvlakte en een reis die begint (tred, licht melancholisch)?
 Is de zampoña-melodie pakkend genoeg om vaak te horen?
 
 ## fu_vs_wild.mp3: wild gevecht in de Andes (613, 160 bpm, E-mineur) (AFGEKEURD, 22 dec)

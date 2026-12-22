@@ -7434,3 +7434,27 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Doe toch maar de B stats, voor de rest prima".
 - In de ROM en de battle sim: 95/130/95/70/90/50 (HP/Atk/Def/SpA/SpD/Spe, 530), Puppeteer, Pokédex, 1,8 m / 40,0 kg; Banette evolueert op lv 42 met een Shuppet in het team (test `test/battle/grounded/fu_shuppetto_evolutie.c`).
 - Voorstel learnset en TM's in `POKEMON.md` → Shuppetto (open).
+
+### [v.0.0.1628] - Realm Trio-thema: nieuwe poging, drie schetsen (22 dec)
+- Van scratch, `tools/grounded/trio_theme.py`, songs 630-632 (`MUS_FU_VS_TRIO_A/B/C`): A goedgekeurde intro + nieuw nummer, B tinku in 12/8, C zwaar en breed. Previews `docs/concept/muziek/previews/fu_vs_trio_nieuw_a/b/c.mp3`. Schets 6 (617) blijft staan. Gemeten: 0 overlopen, piek 105-107/127. Wacht op Jordi.
+
+### [v.0.0.1629] - Capybarrel-lijn helemaal compleet
+- Jordi: "8px akkoord, maak maar compleet". Rug Capykart 8 px lager; animatie Pole Position r1 blijft zo.
+- Barrel / Kart; Own Tempo/Sturdy → Full Throttle/Own Tempo; Capybarrel 60/55/75/30/50/30 (HP/Atk/Def/SpA/SpD/Spe, 300); evolutie bij een level-up met Rollout (lv 28); Field, 50% vrouwelijk; 0,7 m / 45 kg en 1,5 m / 95 kg.
+- Learnsets, TM's en egg moves in de ROM en de battle sim (voluit in `POKEMON.md` → Capybarrel-lijn); Capykart leert Pole Position bij de evolutie. Geen `// VOORLOPIG` meer.
+
+### [v.0.0.1630] - Muziekstudie: lagen in de originele Gen 3-gevechtsnummers (22 dec)
+- Op verzoek van Jordi (geen nieuwe versies, eerst ontleden): `docs/concept/muziek/LAGEN_STUDIE.md`, tool `tools/grounded/lagen_studie.py`, aanvulling in `docs/lessen/MUZIEK_MELODIE.md`. Alleen documenten en tools.
+
+### [v.0.0.1631] - Abra-lijn (regional): voorstellen ronde 1
+- Besluiten van november gebundeld, waarden van het origineel en eerste voorstellen in `POKEMON.md` → Abra-lijn (open). Alleen documenten.
+
+### [v.0.0.1632] - Gevechtsintro Mamallpa r1 (22 dec)
+- Jordi: "Bouw een gevechtsintro voor Mamallpa, die duidelijk pas bij haar pachamama status". Nieuwe transitie `B_TRANSITION_MAMALLPA` (`src/data/mamallpa_intro.h`), precies vier maten van haar thema (8,3 s); op de eerste bombo is het beeld wit en begint het gevecht. `BattleSetup_StartLegendaryBattle` kiest bij Mamallpa deze intro + Battle! Mamallpa (song 618).
+- Maat 1: de grond klopt en de wereld sluit zich in een chakana (Andeskruis) om de speler. Maat 2: sterrennacht, haar berg groeit uit de aarde (banden in haar eigen palet: sneeuw, rood, roze, oker, turquoise; twee uitlopers als haar armen). Maat 3: nacht → dageraad → dag ("pacha" = wereld én tijd), de banden lichten op, de berg ademt, cantuta's bloeien open. Maat 4: drie treden van de chakana achter de top in goud, groen en blauw (de drie werelden van het Realm Trio, zelfde volgorde als haar gevechtsanimatie), dan licht.
+- Invulling van Claude (wacht op Jordi): chakana, melkweg, akkerterrassen, cantuta's en de kleur per wereld. Geen gezicht en geen Pokémon-sprite in beeld.
+- Art volledig uit `tools/grounded/mamallpa_intro.py`; opnemen met beeld en geluid: `tools/grounded/maptools/introvideo.py`. Video: `docs/concept/intros/mamallpa/r1/`.
+- Gemeten in de emulator: geen weggevallen beelden (alleen tijdens het laden, als het zwart is); kaart en speler staan er na het gevecht weer. Game en battle sim bouwen; ±14,8 MB vrij.
+
+### [v.0.0.1633] - Realm Trio (Kunturay, Pumakay, Yakuray): voorstellen ronde 1
+- Besluiten van november gebundeld, zwaktes uit de typetabel en eerste voorstellen (stats, abilities, signature moves, categorie, maten) in `POKEMON.md` → Realm Trio (open). Alleen documenten.

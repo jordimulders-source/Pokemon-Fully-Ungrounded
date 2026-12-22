@@ -39,4 +39,5 @@ def ana(song):
     tot=sum(share.values())
     print(song); print('   bovenste stem:', ', '.join('%s %d%%'%(k,100*v//tot) for k,v in share.most_common(6)))
     print('   per 4 maten:', ' | '.join(persec))
-for s in sys.argv[1:]: ana(s)
+if __name__ == "__main__":
+    for s in sys.argv[1:]: ana(s)

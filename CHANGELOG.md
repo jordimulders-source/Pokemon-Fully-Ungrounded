@@ -7922,3 +7922,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Twee proeftrainers met front (64×64) en overworld (9 frames): Gids en Marktvrouw (`docs/concept/sprites/trainers_proef/`). Voorbeelden, geen vaste klassen.
 - Overworld Huacasa r1, 147×141 px, slapend en wakker, verkleind uit het goedgekeurde model (`docs/concept/sprites/tempel/overworld/r1/`).
 - Oordeel van Jordi over de Pokémon Centers r2 vastgelegd. Alleen beelden, niets in de ROM.
+
+### [v.0.0.1737] - Huacasa overworld frontaal, oordeel over de trainers
+- Overworld Huacasa r2 recht van voren, 148×145 px, uit de muurvlakken van het goedgekeurde model (`docs/concept/sprites/tempel/overworld/r2/`).
+- Zelfgetekende proeftrainers: "niet goed" (Jordi). Gemini-prompts voor front en overworld klaargezet (`docs/concept/sprites/trainers_proef/PROMPTS.md`). Alleen beelden, niets in de ROM.

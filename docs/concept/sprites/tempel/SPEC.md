@@ -74,3 +74,4 @@ Rondes in `sprite/rN/`.
 - r1 (`overworld/r1/`, script `tools/concept/kaarten/huacasa_ow.py`): het bevroren model zelf verkleind naar 147×141 px, kleuren uit `normal.pal`, niet hertekend; alleen de ogen als bovenlaag (trapezium, goud, zonder zwart kader, zoals goedgekeurd). Twee standen: slaapt (donkere ramen) en wakker. De deur past om de speler. Scène op schermformaat 240×160 (`huacasa_scene.png`) en `huacasa_wakker.gif`.
 - 14 kleuren, 248 tegels (±8 KB per stand; alleen de oogtegels verschillen). Nog niet in de ROM; daar wordt hij uit meerdere sprites van 64×64 opgebouwd of als kaarttegels gelegd (nog niet getest).
 - Oordeel Jordi: open.
+- Jordi over r1: "Huacasa moet dan frontaal he". → r2 (`overworld/r2/`, `tools/concept/kaarten/huacasa_front.py`): recht van voren, 148×145 px, opgebouwd uit rechtgetrokken muurvlakken van het model; indeling van de terrassen en de bovenvlakken door Claude. Oordeel Jordi: open.

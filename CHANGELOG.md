@@ -8369,3 +8369,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1832] - Trainers van Sielo: Hiker, prompts ronde 1
 - Jordi wil de trainerklassen aanpassen aan Sielo, te beginnen met de Hiker: magerder, actiever, Andes-poncho, getinte huid. Bijlagen en Gemini-prompts (front en overworld) in `docs/concept/sprites/trainers_sielo/`. Nog niets in de ROM.
+
+### [v.0.0.1833] - De Koffer en De Jetlag worden kandidaat-gym leaders
+- Jordi: "ik wil deze ontwerpen wel behouden, al zijn dit geen protags", "al vind ik de dame meer dan de man". Voorstel voor haar type: Bug (gym 6). De protagonisten worden opnieuw ontworpen.

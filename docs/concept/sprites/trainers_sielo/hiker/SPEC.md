@@ -6,3 +6,7 @@ Rest blijft als de oude hiker: hoed met rode veer, rode halsdoek, rugzak, wandel
 **Ingevuld door Claude (geen besluit van Jordi):** actief = stevige pas bergop; poncho groen (de kleur van zijn oude vest) met geweven banden in rood en geel.
 
 Bijlagen: `bijlage_front.png` (`graphics/trainers/front_pics/hiker.png`, 12x), `bijlage_overworld.png` (3 stilstaande frames, 16x). Prompts: `PROMPTS.md`.
+
+## Ronde 1 (22 dec): in de ROM, oordeel Jordi volgt
+Overzicht `r1/vel.png`, loopje in de game `r1/loopt_in_game.gif`, oude sprites in `oud/`. Front pixel voor pixel het model; alleen gerepareerd: een ingesloten wit pixeltje, vijf huidkleurige pixels in de stok, een los grijs pixeltje. Overworld in twee kleurversies: A van Gemini (bruiner), B in de kleuren van de front (in de ROM).
+De Hiker-intro (cape, "HO HO HO") is ongewijzigd en gebruikt vanzelf de nieuwe front.

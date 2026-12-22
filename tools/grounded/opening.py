@@ -188,7 +188,7 @@ def lagoon():
     Z = 900 / d
     gx, gz = (xx - 256) * Z / 90 + 200, Z * 4
     N = lambda cell, seed: noise((160, 512), 1, seed)  # vervangen hieronder door bemonstering in de wereld
-    big = noise((420, 1200), 40, 80); sm = noise((420, 1200), 9, 81); str_ = noise((420, 1200), 5, 82)
+    big = noise((420, 1200), 40, 80); sm = noise((420, 1200), 9, 77); str_ = noise((420, 1200), 5, 82)
     S = lambda t, sx, sz: t[(np.clip(gz * sz, 0, 1e6).astype(int)) % 420, (np.clip(gx * sx + 300, 0, 1e6).astype(int)) % 1200]
     isl = S(big, 1.6, 1.2) + (S(sm, 2.4, 2.4) - .5) * .28
     rip = S(str_, 1.0, 5.0)
@@ -405,10 +405,10 @@ BLOCK.update({
     'C': '.######. ######## ###..### ###..... ###..... ###..... ###..... ###..... ###..### ######## .######.',
     '!': '###..... ###..... ###..... ###..... ###..... ###..... ###..... ........ ........ ###..... ###.....',
     '.': '........ ........ ........ ........ ........ ........ ........ ........ ........ ###..... ###.....'})
-PROMO_NAMES = {'promo_forms': ['Altaria', 'Vileplume', 'Poliwrath', 'Alakazam'],
+PROMO_NAMES = {'promo_forms': ['Vileplume', 'Poliwrath', 'Altaria', 'Alakazam'],
                'promo_evos': ['Ledinaut', 'Krassault', 'Shuppetto', 'Krickestro', 'Sunova', 'Dundragoon']}
-PROMO_AT = {'promo_forms': [(60, 81), (180, 81), (60, 147), (180, 147)],
-            'promo_evos': [(42, 81), (120, 81), (198, 81), (42, 147), (120, 147), (198, 147)]}
+PROMO_AT = {'promo_forms': [(60, 77), (180, 77), (60, 149), (180, 149)],
+            'promo_evos': [(42, 77), (120, 77), (198, 77), (42, 149), (120, 149), (198, 149)]}
 
 
 def double(g):
@@ -474,15 +474,15 @@ def promo(name, tones, streak, cloud, parts):
     bar = cloud[2]
     if name in PROMO_AT:                               # balken op BG1, namen op BG0 (voor de Pokemon langs)
         font = np.array(Image.open(os.path.join(REPO, 'graphics/fonts/latin_normal.png')))
-        for y0 in (81, 147):
-            mid[y0:y0 + 13] = 1; mid[y0] = 2; mid[y0 + 12] = 2
+        for y0 in (77, 149):
+            mid[y0:y0 + 11] = 1; mid[y0] = 2; mid[y0 + 10] = 2
         for k, (nm, (cx, y0)) in enumerate(zip(PROMO_NAMES[name], PROMO_AT[name])):
             glyphs = []
             for ch in nm:                              # het gewone font van de game
                 i = (0xBB + ord(ch) - 65) if ch.isupper() else (0xD5 + ord(ch) - 97)
                 g = font[i // 16 * 16:i // 16 * 16 + 16, i % 16 * 16:i % 16 * 16 + 16] == 1
                 glyphs += [g[:, :np.where(g.any(0))[0].max() + 1], np.zeros((16, 1), bool)]
-            m = np.concatenate(glyphs, 1)[3:14]
+            m = np.concatenate(glyphs, 1)[3:min(14, 162 - y0)]
             full = np.zeros((160, W), bool); x0 = int(cx - m.shape[1] / 2)
             full[y0 + 1:y0 + 1 + m.shape[0], x0:x0 + m.shape[1]] = m
             top[grow(full, 1) & (mid == 1)] = 12; top[full] = (3, 4, 5, 6, 10, 11)[k]
@@ -504,12 +504,12 @@ def promo_moves():
 
 def promo_forms():
     return promo('promo_forms', [(6, 26, 48), (8, 52, 76), (12, 90, 104), (28, 134, 130), (92, 188, 164)], [(50, 160, 146), (96, 200, 172), (176, 236, 206)],
-                 [(16, 70, 84), (12, 52, 68), (8, 36, 54), (4, 20, 34)], [('NEW REGIONAL FORMS!!', 7, 0)])
+                 [(16, 70, 84), (12, 52, 68), (8, 36, 54), (4, 20, 34)], [('NEW REGIONAL FORMS!!', 2, 0)])
 
 
 def promo_evos():
     return promo('promo_evos', [(16, 8, 46), (36, 16, 84), (66, 32, 132), (104, 56, 178), (160, 108, 220)], [(122, 72, 196), (164, 112, 226), (212, 172, 250)],
-                 [(58, 30, 104), (42, 20, 80), (28, 12, 58), (14, 6, 34)], [('NEW EVOLUTIONS!!', 7, 0)])
+                 [(58, 30, 104), (42, 20, 80), (28, 12, 58), (14, 6, 34)], [('NEW EVOLUTIONS!!', 2, 0)])
 
 
 def sphere(img, cx, cy, r, first, n, seed, bands=0., rough=3., sun=(-.62, -.62, .48)):

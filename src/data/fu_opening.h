@@ -764,20 +764,20 @@ static const struct PromoMon sPromoMoves[] =
 
 static const struct PromoMon sPromoForms[] =
 {
-    {SPECIES_ALTARIA, 31, 51, 0, 1, -1}, {SPECIES_ALTARIA_REGIONAL, 89, 51, 1, 2, 0},
-    {SPECIES_VILEPLUME, 151, 51, 0, 1, -1}, {SPECIES_VILEPLUME_REGIONAL, 209, 51, 2, 2, 1},
-    {SPECIES_POLIWRATH, 31, 117, 0, 1, -1}, {SPECIES_POLIWRATH_REGIONAL, 89, 117, 3, 2, 2},
-    {SPECIES_ALAKAZAM, 151, 117, 0, 1, -1}, {SPECIES_ALAKAZAM_REGIONAL, 209, 117, 4, 2, 3},
+    {SPECIES_VILEPLUME, 31, 45, 0, 1, -1}, {SPECIES_VILEPLUME_REGIONAL, 89, 45, 1, 2, 0},
+    {SPECIES_POLIWRATH, 151, 45, 0, 1, -1}, {SPECIES_POLIWRATH_REGIONAL, 209, 45, 2, 2, 1},
+    {SPECIES_ALTARIA, 31, 119, 0, 1, -1}, {SPECIES_ALTARIA_REGIONAL, 89, 119, 3, 2, 2},
+    {SPECIES_ALAKAZAM, 151, 119, 0, 1, -1}, {SPECIES_ALAKAZAM_REGIONAL, 209, 119, 4, 2, 3},
 };
 
 static const struct PromoMon sPromoEvos[] =
 {
-    {SPECIES_LEDIAN, 42, 51, 0, 1, -1}, {SPECIES_LEDINAUT, 42, 51, 2, 1, 0, TRUE},
-    {SPECIES_OCTILLERY, 120, 51, 0, 1, -1}, {SPECIES_KRASSAULT, 120, 51, 3, 1, 1, TRUE},
-    {SPECIES_BANETTE, 198, 51, 0, 1, -1}, {SPECIES_SHUPPETTO, 198, 51, 4, 1, 2, TRUE},
-    {SPECIES_KRICKETUNE, 42, 117, 0, 1, -1}, {SPECIES_KRICKESTRO, 42, 117, 5, 1, 3, TRUE},
-    {SPECIES_SUNFLORA, 120, 117, 0, 1, -1}, {SPECIES_SUNOVA, 120, 117, 6, 1, 4, TRUE},
-    {SPECIES_DUNSPARCE, 198, 117, 0, 1, -1}, {SPECIES_DUNDRAGOON, 198, 117, 7, 1, 5, TRUE},
+    {SPECIES_LEDIAN, 42, 45, 0, 1, -1}, {SPECIES_LEDINAUT, 42, 45, 2, 1, 0, TRUE},
+    {SPECIES_OCTILLERY, 120, 45, 0, 1, -1}, {SPECIES_KRASSAULT, 120, 45, 3, 1, 1, TRUE},
+    {SPECIES_BANETTE, 198, 45, 0, 1, -1}, {SPECIES_SHUPPETTO, 198, 45, 4, 1, 2, TRUE},
+    {SPECIES_KRICKETUNE, 42, 119, 0, 1, -1}, {SPECIES_KRICKESTRO, 42, 119, 5, 1, 3, TRUE},
+    {SPECIES_SUNFLORA, 120, 119, 0, 1, -1}, {SPECIES_SUNOVA, 120, 119, 6, 1, 4, TRUE},
+    {SPECIES_DUNSPARCE, 198, 119, 0, 1, -1}, {SPECIES_DUNDRAGOON, 198, 119, 7, 1, 5, TRUE},
 };
 
 static const struct PromoMon sPromoSpace[] =
@@ -904,7 +904,7 @@ static void Opening_PromoScene(s32 t, s32 last, s32 length)
     }
     else
     {
-        sRI->vofs[0] = shake / 2;     // hier staan ook de namen op, voor de Pokémon langs
+        sRI->hofs[0] = shake / 2;     // hier staan ook de namen op, voor de Pokémon langs
     }
 }
 

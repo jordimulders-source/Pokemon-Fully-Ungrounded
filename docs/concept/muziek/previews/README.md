@@ -154,3 +154,11 @@ Details: `docs/concept/muziek/TRAINER_BATTLE.md` §12.
 ## fu_vs_trio_v6.mp3: Realm Trio schets 6 (19 dec)
 Intro 0–12 s ongewijzigd · 12 s A: hoorn + strijkers · 23 s B: twin-gitaar · 34 s C: zampoña's + koor · 45 s A': refrein
 een octaaf hoger · 57 s loop. Details: `docs/concept/MUZIEK.md` (Realm Trio schets 6).
+
+## fu_vs_trio_nieuw_a/b/c.mp3: Realm Trio, nieuwe poging (22 dec)
+- **A** (630, E-mineur, 172 bpm): 0 s goedgekeurde intro · 12 s gitaarriff, zampoña's antwoorden, daarna koper · 23 s refrein (hoorn + gitaar)
+  · 34 s stil deel (zampoña's + charango, dan twin-gitaar) · 45 s opbouw · 51 s refrein een octaaf hoger · 62 s loop.
+- **B** (631, A-mineur, 12/8, 152 bpm, tinku): 0 s nieuwe intro · 13 s thema (hoorn + strijkers) · 25 s thema op twin-gitaar · 38 s
+  riff met zes slagen tegen vier, dan koor + hoorn · 51 s zampoña's, dan strijkers · 63 s thema een octaaf hoger · 76 s loop.
+- **C** (632, D-mineur, 168 bpm): 0 s nieuwe intro · 13 s thema als koperblok · 24 s twin-gitaar · 36 s licht deel (zampoña's, dan strijkers)
+  · 47 s riff + koor · 53 s thema een octaaf hoger · 64 s loop.

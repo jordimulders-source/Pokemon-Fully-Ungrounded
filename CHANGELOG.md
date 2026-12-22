@@ -7405,3 +7405,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "batcuada goed, B, B, level 42 en A". Animatie Batucada r1 goedgekeurd.
 - In de ROM en de battle sim: categorie Rhythm, Pokédex B, stats 65/115/105/35/110/90 (520), Hitmontop → Hitmongroove op lv 42 (test `test/battle/grounded/fu_hitmongroove_evolutie.c`).
 - Open: maten, learnset, TM's en Triple Kick voor Hitmontop (`POKEMON.md` → Hitmongroove).
+
+### [v.0.0.1622] - Realm Trio-thema: nieuwe poging, drie schetsen (22 dec)
+- Van scratch, `tools/grounded/trio_theme.py`, songs 630-632 (`MUS_FU_VS_TRIO_A/B/C`): A goedgekeurde intro + nieuw nummer, B tinku in 12/8, C zwaar en breed. Previews `docs/concept/muziek/previews/fu_vs_trio_nieuw_a/b/c.mp3`. Schets 6 (617) blijft staan. Gemeten: 0 overlopen, piek 105-107/127. Wacht op Jordi.

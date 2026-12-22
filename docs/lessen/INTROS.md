@@ -44,3 +44,5 @@ Lees vóór werk aan gevechtstransities, klasse-intro's of films. Opgesplitst ui
   - `sprite->hFlip/vFlip` doet niets zonder lopende animatie: zet `oam.matrixNum` op `ST_OAM_HFLIP`/`ST_OAM_VFLIP`.
   - Een straal nooit als herhalende strook met een venster afsnijden (Jordi: "duidelijk afgeknipt"): teken hem met een echt begin (punt) en zet een lichtbal op de kop.
   - Aanvallen in de opening alleen met een move die de Pokémon echt leert (Jordi over Sunperor met V-create: "hoort dat niet te kunnen"): learnset en TM-lijst nakijken.
+  - Schermen met tekst in de opening: letters en achtergrond uit wat er al is (blokletters van het titelscherm, snelheidslijnen van het gevecht). Een gewoon computerfont met verloop en zonnestralen vond Jordi "AI" en uit de toon vallen.
+  - Een stuk tilemap leegmaken: niet met 0 (dat is de eerste tegel van het charblock, vaak van een andere laag), maar met de lege tegel van die laag.

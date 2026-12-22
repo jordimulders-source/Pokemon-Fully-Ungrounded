@@ -4,9 +4,12 @@
 //                     zoutvlakte, rode lagune, sneeuwbergen, jungle, de grote waterval
 //   2. dubbelgevecht  Battle! Trainer (188 bpm, maat = 76,25 beelden), zijn intro van 6 maten: Wagogogon en Gengas vliegen erin en
 //                     vallen aan (Flash Cannon, Shadow Ball), dan Nocticue en Picapau (Psybeam, Charge Beam); alles botst
-//   3. battle shots   maat 7-14 (het hoofdthema): vier echte aanvalsanimaties (src/fu_opening_shots.c)
-//   4. de scherf      maat 15-17: het Realm Trio als schaduwen in een gebroken beeld; hun ogen lichten op, inzoomen tot zwart
-//   5. Mamallpa       maat 18-21, schermvullend; dan zwart en het titelscherm
+//   3. battle shots   maat 8-15: vier echte aanvalsanimaties (src/fu_opening_shots.c)
+//      eromheen (Jordi: "even lekker grappig onszelf gaan prijzen"): maat 7 "New moves!!", maat 16-17 "New regional forms!!",
+//                     maat 18-20 "New evolutions!!", maat 21 "And...", maat 22-23 "A new type!!" met het
+//                     Cosmic-logo, maat 24-26 de ruimte met Orbiwatch, Singulord en Sunova
+//   4. de scherf      maat 27-30: het Realm Trio als schaduwen in een gebroken beeld; hun ogen lichten op, inzoomen tot zwart
+//   5. Mamallpa       daarna, schermvullend; dan zwart en het titelscherm
 // A, B, Start en Select slaan over. Tijd = echte VBlanks sinds de start van het nummer. Art: tools/grounded/opening.py.
 // Een landschap is één beeld van het hele videogeheugen: het wordt tijdens het vorige uitgepakt in het werkgeheugen en springt er in
 // één keer in. Het bewegen gebeurt daarom in de VBlank (anders zou het beeld tijdens het uitpakken haperen).
@@ -27,6 +30,14 @@ static const u32 sLand_FallsA[] = INCGFX_U32("graphics/opening/falls_a.bin", ".s
 static const u32 sLand_FallsB[] = INCGFX_U32("graphics/opening/falls_b.bin", ".smol");
 static const u32 sLand_DuelA[] = INCGFX_U32("graphics/opening/duel_a.bin", ".smol");
 static const u32 sLand_DuelB[] = INCGFX_U32("graphics/opening/duel_b.bin", ".smol");
+static const u32 sLand_MovesA[] = INCGFX_U32("graphics/opening/promo_moves_a.bin", ".smol");
+static const u32 sLand_MovesB[] = INCGFX_U32("graphics/opening/promo_moves_b.bin", ".smol");
+static const u32 sLand_FormsA[] = INCGFX_U32("graphics/opening/promo_forms_a.bin", ".smol");
+static const u32 sLand_FormsB[] = INCGFX_U32("graphics/opening/promo_forms_b.bin", ".smol");
+static const u32 sLand_EvosA[] = INCGFX_U32("graphics/opening/promo_evos_a.bin", ".smol");
+static const u32 sLand_EvosB[] = INCGFX_U32("graphics/opening/promo_evos_b.bin", ".smol");
+static const u32 sLand_SpaceA[] = INCGFX_U32("graphics/opening/promo_space_a.bin", ".smol");
+static const u32 sLand_SpaceB[] = INCGFX_U32("graphics/opening/promo_space_b.bin", ".smol");
 static const u32 sOpening_ProjGfx[] = INCGFX_U32("graphics/opening/projectiles.png", ".4bpp.smol");
 static const u32 sOpening_LifeGfx[] = INCGFX_U32("graphics/opening/life.png", ".4bpp");
 static const u16 sOpening_FlamigoPal[] = INCGFX_U16("graphics/pokemon/flamigo/overworld_normal.pal", ".gbapal");
@@ -37,10 +48,17 @@ static const u32 sOpening_BigGfx[] = INCGFX_U32("graphics/opening/mamallpa.png",
 #define OP_FIELD_LEN  (2 * OP_BAR)
 #define OP_LAND_END   (OP_FIELD_LEN + 5 * OP_BAR)
 #define OP_B(n)       (((n) * 4880) >> 8)       // tel n van Battle! Trainer (19,06 beelden)
-#define OP_SHOTS      OP_B(24)                  // maat 7
-#define OP_SHARD      OP_B(56)                  // maat 15
-#define OP_BIG        OP_B(69)
-#define OP_END        OP_B(84)
+#define OP_MOVES      OP_B(24)                  // maat 7: "New moves!!"
+#define OP_SHOTS_BEAT 28
+#define OP_SHOTS      OP_B(OP_SHOTS_BEAT)       // maat 8
+#define OP_FORMS      OP_B(60)                  // maat 16: "New regional forms!!"
+#define OP_EVOS       OP_B(68)                  // maat 18: "New evolutions!!"
+#define OP_AND        OP_B(80)                  // maat 21: "And..."
+#define OP_TYPE       OP_B(84)                  // maat 22: "A new type!!" met het Cosmic-logo
+#define OP_SPACE      OP_B(91)                  // maat 24: de ruimte
+#define OP_SHARD      OP_B(104)                 // maat 27
+#define OP_BIG        OP_B(117)
+#define OP_END        OP_B(132)
 #define OP_LIFE       16                        // sprites in een landschap
 #define OP_STAGE_SIZE 0x10000
 #define OP_MONS       4                         // Pokémon in een landschap (frontsprites, twee houdingen)
@@ -48,8 +66,8 @@ static const u32 sOpening_BigGfx[] = INCGFX_U32("graphics/opening/mamallpa.png",
 #define OP_MON_TILE   512
 #define OP_MON_PAL    2                         // 2-5, hun spiegelingen 6-9
 
-enum { LAND_FIELD, LAND_SALT, LAND_LAGOON, LAND_SNOW, LAND_JUNGLE, LAND_FALLS, LAND_DUEL };
-enum { PART_LANDS, PART_DUEL, PART_SHOTS, PART_SHARD, PART_BIG };
+enum { LAND_FIELD, LAND_SALT, LAND_LAGOON, LAND_SNOW, LAND_JUNGLE, LAND_FALLS, LAND_DUEL, LAND_MOVES, LAND_FORMS, LAND_EVOS, LAND_SPACE };
+enum { PART_LANDS, PART_DUEL, PART_MOVES, PART_SHOTS, PART_FORMS, PART_EVOS, PART_SPACE, PART_SHARD, PART_BIG };
 
 struct Land
 {
@@ -66,6 +84,10 @@ static const struct Land sLands[] =
     [LAND_JUNGLE] = {{sLand_JungleA, sLand_JungleB}, sLandCnt_jungle, sLandPal_jungle},
     [LAND_FALLS] = {{sLand_FallsA, sLand_FallsB}, sLandCnt_falls, sLandPal_falls},
     [LAND_DUEL] = {{sLand_DuelA, sLand_DuelB}, sLandCnt_duel, sLandPal_duel},
+    [LAND_MOVES] = {{sLand_MovesA, sLand_MovesB}, sLandCnt_promo_moves, sLandPal_promo_moves},
+    [LAND_FORMS] = {{sLand_FormsA, sLand_FormsB}, sLandCnt_promo_forms, sLandPal_promo_forms},
+    [LAND_EVOS] = {{sLand_EvosA, sLand_EvosB}, sLandCnt_promo_evos, sLandPal_promo_evos},
+    [LAND_SPACE] = {{sLand_SpaceA, sLand_SpaceB}, sLandCnt_promo_space, sLandPal_promo_space},
 };
 
 struct Opening
@@ -518,7 +540,7 @@ static void Opening_Place(u32 which, u32 m, s32 x, s32 y, s32 zoom, u32 angle, b
     SetOamMatrix(m, c, s, -s, c);
     // dubbel zo groot vak alleen als het moet: per beeldlijn is er maar plaats voor een paar grote
     mode = (zoom > 256 || (angle & 0x3F)) ? ST_OAM_AFFINE_DOUBLE : (zoom == 256 && angle == 0) ? ST_OAM_AFFINE_OFF : ST_OAM_AFFINE_NORMAL;
-    if ((zoom <= 256 && which >= OBJ_LIGHT))
+    if (zoom <= 256 && which >= OBJ_LIGHT && sOpening.part == PART_DUEL)
         mode = ST_OAM_AFFINE_NORMAL;
     sprite->oam.affineMode = mode;
     sprite->oam.matrixNum = (mode == ST_OAM_AFFINE_OFF) ? 0 : m;
@@ -706,14 +728,253 @@ static void Opening_DuelScene(s32 t, s32 last)
 }
 
 // ---------------------------------------------------------------- battle shots
-static const u8 sShotEnd[] = {10, 16, 23, 32};   // tellen na OP_SHOTS: de langste animaties krijgen de meeste tijd
+static const u8 sShotEnd[] = {10, 16, 25, 32};   // tellen na OP_SHOTS: de langste animaties krijgen de meeste tijd
 static const struct FuShot sShots[] =
 {
     {SPECIES_PYROWYRM, SPECIES_COSMODOME, MOVE_GRAND_FINALE, BATTLE_ENVIRONMENT_GRASS, FALSE, 34},
     {SPECIES_KUDORO, SPECIES_GLYPTITAN, MOVE_TWIN_BLADES, BATTLE_ENVIRONMENT_CAVE, FALSE, 4},
-    {SPECIES_ORBIWATCH, SPECIES_PITAREX, MOVE_ORBITAL_STRIKE, BATTLE_ENVIRONMENT_GRASS, TRUE, 10},
-    {SPECIES_SINGULORD, SPECIES_MOSAGUAR, MOVE_DRACO_METEOR, BATTLE_ENVIRONMENT_CAVE, TRUE, 2},
+    {SPECIES_MALHYDRA, SPECIES_PITAREX, MOVE_GLITCH_CITY, BATTLE_ENVIRONMENT_GRASS, TRUE, 2},
+    {SPECIES_CRYOMET, SPECIES_MOSAGUAR, MOVE_MOONFALL, BATTLE_ENVIRONMENT_CAVE, TRUE, 10},
 };
+
+// ---------------------------------------------------------------- New moves!!, New regional forms!!, New evolutions!!
+// Eén systeem: de snelheidslijnen van het dubbelgevecht (BG3, BG2), wolken of balken (BG1), letters (BG0) en Pokémon op de tel. Bij een evolutie
+// staan oud en nieuw op dezelfde plek: de oude wordt wit, wisselt snel met de nieuwe en die springt eruit.
+#define OP_PROMO_MONS  12
+#define OBJ_PROMO_STAR OP_PROMO_MONS      // twee keer 8 vonken
+#define OP_PROMO_STARS 16
+STATIC_ASSERT(OBJ_PROMO_STAR + OP_PROMO_STARS <= RI_PARTS + RI_BLOCKS + RI_FLAMES, sOpeningPromoSprites);
+
+struct PromoMon
+{
+    u16 species;
+    u8 x, y;                   // midden
+    u8 beat;                   // op deze tel verschijnt hij (0 = staat er al)
+    u8 frames;                 // 2 = beweegt
+    s8 name;                   // naam die met hem oplicht (-1 = geen)
+    u8 from;                   // evolueert uit de vorige in de lijst
+};
+
+static const u8 sPromoNameColor[] = {3, 4, 5, 6, 10, 11};   // in het palet van BG0 (12 = de balk)
+
+static const struct PromoMon sPromoMoves[] =
+{
+    {SPECIES_PYROWYRM, 34, 124, 0, 2, -1}, {SPECIES_KUDORO, 91, 124, 1, 2, -1}, {SPECIES_MALHYDRA, 149, 124, 2, 2, -1}, {SPECIES_CRYOMET, 206, 124, 3, 2, -1},
+};
+
+static const struct PromoMon sPromoForms[] =
+{
+    {SPECIES_VILEPLUME, 31, 45, 0, 1, -1}, {SPECIES_VILEPLUME_REGIONAL, 89, 45, 1, 2, 0},
+    {SPECIES_POLIWRATH, 151, 45, 0, 1, -1}, {SPECIES_POLIWRATH_REGIONAL, 209, 45, 2, 2, 1},
+    {SPECIES_ALTARIA, 31, 119, 0, 1, -1}, {SPECIES_ALTARIA_REGIONAL, 89, 119, 3, 2, 2},
+    {SPECIES_ALAKAZAM, 151, 119, 0, 1, -1}, {SPECIES_ALAKAZAM_REGIONAL, 209, 119, 4, 2, 3},
+};
+
+static const struct PromoMon sPromoEvos[] =
+{
+    {SPECIES_LEDIAN, 42, 45, 0, 1, -1}, {SPECIES_LEDINAUT, 42, 45, 2, 1, 0, TRUE},
+    {SPECIES_OCTILLERY, 120, 45, 0, 1, -1}, {SPECIES_KRASSAULT, 120, 45, 3, 1, 1, TRUE},
+    {SPECIES_BANETTE, 198, 45, 0, 1, -1}, {SPECIES_SHUPPETTO, 198, 45, 4, 1, 2, TRUE},
+    {SPECIES_KRICKETUNE, 42, 119, 0, 1, -1}, {SPECIES_KRICKESTRO, 42, 119, 5, 1, 3, TRUE},
+    {SPECIES_SUNFLORA, 120, 119, 0, 1, -1}, {SPECIES_SUNOVA, 120, 119, 6, 1, 4, TRUE},
+    {SPECIES_DUNSPARCE, 198, 119, 0, 1, -1}, {SPECIES_DUNDRAGOON, 198, 119, 7, 1, 5, TRUE},
+};
+
+static const struct PromoMon sPromoSpace[] =
+{
+    {SPECIES_ORBIWATCH, 58, 100, 0, 2, -1}, {SPECIES_SINGULORD, 176, 56, 0, 2, -1}, {SPECIES_SUNOVA, 122, 0, 0, 2, -1},
+};
+
+static const struct { const struct PromoMon *mons; u8 count; } sPromos[] =
+{
+    {sPromoMoves, ARRAY_COUNT(sPromoMoves)}, {sPromoForms, ARRAY_COUNT(sPromoForms)}, {sPromoEvos, ARRAY_COUNT(sPromoEvos)},
+    {sPromoSpace, ARRAY_COUNT(sPromoSpace)},
+};
+
+static void Opening_LoadPromo(u32 land)
+{
+    const struct PromoMon *mon = sPromos[land - LAND_MOVES].mons;
+    u32 i, tile = 0, c, count = sPromos[land - LAND_MOVES].count;
+    u8 *obj = (u8 *)&sRI->parts;
+
+    c = (land == LAND_SPACE) ? RGB_BLACK : RGB_WHITE;      // zwart of een flits tijdens het uitpakken
+    CpuFill16(c, gPlttBufferFaded, PLTT_SIZE);
+    CpuFill16(c, (void *)PLTT, PLTT_SIZE);
+    SetVBlankCallback(VBlankCB_OpeningKeys);
+    DmaStop(0);
+    DecompressDataWithHeaderWram(sLands[land].gfx[0], sOpening.stage);
+    DecompressDataWithHeaderWram(sLands[land].gfx[1], sOpening.stage + OP_STAGE_SIZE / 2);
+    Opening_ShowLand(land);
+    SetGpuReg(REG_OFFSET_MOSAIC, 0);
+    sRI->window = FALSE;
+    memset(obj, MAX_SPRITES, OBJ_COUNT);
+    for (i = 0; i < count; i++)
+    {
+        HandleLoadSpecialPokePic(TRUE, sOpening.stage, mon[i].species, 0);
+        CpuCopy32(sOpening.stage, (void *)(OBJ_VRAM0 + tile * TILE_SIZE_4BPP), mon[i].frames * 64 * TILE_SIZE_4BPP);
+        obj[i] = Realm_Sprite(SPRITE_SHAPE(64x64), SPRITE_SIZE(64x64), tile, i, (mon[i].y > 80) ? 1 : 2, 20 - i);
+        if (obj[i] < MAX_SPRITES)
+            gSprites[obj[i]].data[0] = tile;
+        tile += mon[i].frames * 64;
+    }
+    DecompressDataWithHeaderWram(sOpening_ProjGfx, sOpening.stage);
+    CpuCopy32(sOpening.stage + 5 * 64 * TILE_SIZE_4BPP, (void *)(OBJ_VRAM0 + tile * TILE_SIZE_4BPP), 8 * TILE_SIZE_4BPP);
+    for (i = 0; i < OP_PROMO_STARS; i++)
+    {
+        obj[OBJ_PROMO_STAR + i] = Realm_Sprite(SPRITE_SHAPE(16x16), SPRITE_SIZE(16x16), tile, 15, 1, 1);
+        if (obj[OBJ_PROMO_STAR + i] < MAX_SPRITES)
+            gSprites[obj[OBJ_PROMO_STAR + i]].data[0] = tile;
+    }
+    SetVBlankCallback(VBlankCB_OpeningDuel);
+}
+
+static void Opening_PromoScene(s32 t, s32 last, s32 length)
+{
+    const struct Land *land = &sLands[sOpening.land];
+    const struct PromoMon *mon = sPromos[sOpening.land - LAND_MOVES].mons;
+    u32 i, c, count = sPromos[sOpening.land - LAND_MOVES].count, burst = 0;
+    s32 white = max(16 - (Realm_Ramp(t, 0, 14) >> 4), Realm_Ramp(t, length - 5, length - 1) >> 4), shake = 0;
+    u8 *obj = (u8 *)&sRI->parts;
+
+    Opening_LandPalette(land->pal, RGB_WHITE, white);
+    for (c = 0; c < OP_PROMO_STARS; c++)
+        Realm_PlaceSprite(obj[OBJ_PROMO_STAR + c], 0, 0, FALSE);
+    for (i = 0; i < count; i++)
+    {
+        s32 at = OP_B(mon[i].beat), age = t - at, zoom = 256, y = mon[i].y, k = white;
+        const u16 *pal = GetMonSpritePalFromSpecies(mon[i].species, FALSE, FALSE);
+        bool32 show = (mon[i].beat == 0 || age >= 0);
+        u32 tile = (obj[i] < MAX_SPRITES) ? gSprites[obj[i]].data[0] : 0;
+
+        if (mon[i].from && age < 0)                        // nog niet: alleen als wit silhouet, om en om met zijn voorganger
+        {
+            show = (age > -12 && ((age >> 1) & 1));
+            zoom = 176 - age * -4;
+            k = 16;
+        }
+        else if (i + 1 < count && mon[i + 1].from)         // de voorganger
+        {
+            s32 left = OP_B(mon[i + 1].beat) - t;
+            show = (left > 0 && !(left < 12 && ((-left >> 1) & 1)));
+            k = max(k, 16 - (Realm_Ramp(left, 10, 24) >> 4));
+            if (left < 12)
+                zoom = 256 - (12 - left) * 8;
+        }
+        else if (mon[i].beat != 0 || sOpening.land == LAND_MOVES)   // hij springt erin
+        {
+            zoom = 256 + (Realm_Ramp(8 - age, 0, 8) >> 1);
+            k = max(k, 16 - (Realm_Ramp(age, 2, 14) >> 4));
+            if (age >= 0 && age < 20)
+                y -= Sin(age * 128 / 20, 8);
+            if (age >= 0 && age < 6)
+                shake = (age & 1) ? 2 : -2;
+            if (last < at && age >= 0 && mon[i].beat != 0)
+                PlaySE(mon[i].from ? SE_SHINY : SE_M_MEGA_KICK2);
+            if (age >= 0 && age < 26 && burst < 2)         // vonken
+            {
+                for (c = 0; c < 8; c++)
+                {
+                    u8 id = obj[OBJ_PROMO_STAR + burst * 8 + c];
+                    s32 r = 14 + Realm_Ease(age, 0, 26) * 34 / 256;
+                    if (id < MAX_SPRITES)
+                        Realm_PartFrame(id, gSprites[id].data[0] + (age > 14) * 4);
+                    Realm_PlaceSprite(id, mon[i].x + Cos((c * 32 + 12 + age) & 0xFF, r), mon[i].y + Sin((c * 32 + 12 + age) & 0xFF, r), age < 20 || (age & 1));
+                }
+                burst++;
+            }
+        }
+        if (mon[i].frames == 2)
+            Realm_PartFrame(obj[i], tile + ((age > 14 && (age / 14) & 1) ? 64 : 0));
+        Opening_Place(i, i, mon[i].x, y, zoom, 0, show);
+        for (c = 1; c < 16; c++)
+            gPlttBufferFaded[OBJ_PLTT_ID(i) + c] = Tapu_Blend(pal[c], RGB_WHITE, k);
+        if (mon[i].name >= 0 && age < 0)                   // zijn naam is nog onzichtbaar
+            gPlttBufferFaded[48 + sPromoNameColor[mon[i].name]] = gPlttBufferFaded[48 + 12];
+    }
+    for (c = 1; c < 16; c++)
+        gPlttBufferFaded[OBJ_PLTT_ID(15) + c] = sProjPal[0][c];
+    // de lijnen razen voorbij, de letters vallen erin
+    sRI->hofs[3] = (sOpening.land == LAND_FORMS) ? -t * 3 : t * 3;
+    sRI->hofs[2] = sRI->hofs[3] * 2;
+    if (sOpening.land == LAND_MOVES)
+    {
+        sRI->hofs[1] = t * 4;
+        sRI->vofs[0] = Realm_Lerp(80, 0, Realm_Ease(t, 2, 14)) + shake;
+        sRI->vofs[1] = shake;
+    }
+    else
+    {
+        sRI->hofs[0] = shake / 2;     // hier staan ook de namen op, voor de Pokémon langs
+    }
+}
+
+// And... / A new type!! / de ruimte: één beeld. Eerst alles zwart op de woorden na, dan springt het licht aan
+static void Opening_SpaceScene(s32 t, s32 last)
+{
+    const struct Land *land = &sLands[LAND_SPACE];
+    const s32 type = OP_TYPE - OP_AND, space = OP_SPACE - OP_AND, end = OP_SHARD - OP_AND;
+    s32 white = (t >= type) ? 16 - (Realm_Ramp(t, type, type + 16) >> 4) : 0;
+    s32 dark = (t < type) ? 16 : 0, away = Realm_Ramp(t, space - 14, space + 12), out = Realm_Ramp(t, end - 14, end - 2) >> 4;
+    s32 i, c, float_ = t - space;
+    u8 *obj = (u8 *)&sRI->parts;
+
+    for (i = 0; i < 4; i++)
+        for (c = 1; c < 16; c++)
+            gPlttBufferFaded[i * 16 + c] = Tapu_Blend(Tapu_Blend(Tapu_Blend(land->pal[i][c], RGB_BLACK, max(dark, (i == 1) ? 9 - (away * 9 >> 8) : 0)), RGB_WHITE, white), RGB_BLACK, out);   // planeten gedimd achter de letters
+    gPlttBufferFaded[0] = RGB_BLACK;
+    if (t < type)                                          // And, en dan op elke tel een punt
+    {
+        gPlttBufferFaded[48 + 5] = Tapu_Blend(RGB_BLACK, RGB_WHITE, Realm_Ramp(t, 2, 12) >> 4);
+        for (i = 0; i < 3; i++)
+            gPlttBufferFaded[48 + 6 + i] = (t >= OP_B(1) + i * 14) ? RGB_WHITE : RGB_BLACK;
+    }
+    else if (last < type)                                  // het woord eruit, het logo erin
+    {
+        u8 *map = (u8 *)VRAM + ((land->cnt[3] >> 8) & 31) * 0x800;
+        CpuFill16(*(u16 *)(map + 19 * 64), map + 7 * 64, 5 * 64);   // de lege tegel van deze laag
+        PlaySE(SE_M_MEGA_KICK2);
+    }
+    // het logo deint; daarna schuiven de letters weg en blijft de ruimte over
+    away = away * away >> 8;
+    sRI->bg0 = (away < 256);
+    sRI->bg1 = (t >= type && away < 256);
+    sRI->vofs[0] = away * 60 >> 8;
+    sRI->vofs[1] = (away * 146 >> 8) + ((t < type + 10) ? ((t & 2) ? 2 : -2) : (away == 0) ? Sin((t * 3) & 0xFF, 2) : 0);
+    sRI->hofs[3] = t / 12;
+    sRI->hofs[2] = t / 24;
+    for (i = 0; i < 3; i++)
+    {
+        const struct PromoMon *mon = &sPromoSpace[i];
+        const u16 *pal = GetMonSpritePalFromSpecies(mon->species, FALSE, FALSE);
+        s32 x = mon->x + Sin((t * 2 + i * 90) & 0xFF, 3), y = mon->y + Sin((t * 3 + i * 70) & 0xFF, 4), k;
+        if (i == 2)                                        // Sunova komt langzaam van onderen
+            y = 200 - (Realm_Ease(float_, 16, end - space - 24) * 98 >> 8);
+        else                                               // de andere twee drijven rustig het beeld in
+            x += (i ? 1 : -1) * (256 - Realm_Ease(float_, -8, 40)) * 110 / 256;
+        if (obj[i] < MAX_SPRITES)
+            Realm_PartFrame(obj[i], gSprites[obj[i]].data[0] + ((t / 32 + i) & 1) * 64);
+        Realm_PlaceSprite(obj[i], x, y, float_ > -8 && y < 192 && x > -32 && x < DISPLAY_WIDTH + 32);
+        for (c = 1; c < 16; c++)
+        {
+            k = Tapu_Blend(pal[c], RGB_BLACK, out);
+            gPlttBufferFaded[OBJ_PLTT_ID(i) + c] = k;
+        }
+    }
+    for (c = 1; c < 16; c++)
+        gPlttBufferFaded[OBJ_PLTT_ID(15) + c] = Tapu_Blend(sProjPal[0][c], RGB_BLACK, out);
+    for (i = 0; i < OP_PROMO_STARS; i++)                   // een paar sterren fonkelen
+    {
+        s32 phase = (t + i * 23) % 92;
+        u8 id = obj[OBJ_PROMO_STAR + i];
+        if (id < MAX_SPRITES)
+        {
+            Realm_PartFrame(id, gSprites[id].data[0] + (phase < 5 || phase > 12) * 4);
+            gSprites[id].oam.priority = 2;
+            gSprites[id].subpriority = 40;
+        }
+        Realm_PlaceSprite(id, (i * 97 + (t + i * 23) / 92 * 61) % 240, (i * 53 + (t + i * 23) / 92 * 37) % 150, t >= type && i < 8 && phase < 18);
+    }
+}
 
 // ---------------------------------------------------------------- bitmapscènes (mode 4): de scherf en Mamallpa
 static void VBlankCB_Bitmap(void)
@@ -978,7 +1239,7 @@ static void Opening_Shots(s32 t)
 {
     u32 shot = 0;
 
-    while (shot < ARRAY_COUNT(sShots) - 1 && t >= OP_B(24 + sShotEnd[shot]))
+    while (shot < ARRAY_COUNT(sShots) - 1 && t >= OP_B(OP_SHOTS_BEAT + sShotEnd[shot]))
         shot++;
 
     if (sOpening.shot == 0xFF)       // het gevechtsgeheugen is groot: eerst het onze terug
@@ -1009,11 +1270,17 @@ static void CB2_Opening(void)
         Opening_End();
         return;
     }
-    if (sOpening.part == PART_DUEL && t >= OP_SHOTS)
+    if (sOpening.part == PART_DUEL && t >= OP_MOVES)
+    {
+        Opening_LoadPromo(LAND_MOVES);
+        sOpening.part = PART_MOVES;
+        sRI->last = OP_MOVES - 1;
+    }
+    if (sOpening.part == PART_MOVES && t >= OP_SHOTS)
         sOpening.part = PART_SHOTS;
     if (sOpening.part == PART_SHOTS)
     {
-        if (t < OP_SHARD)
+        if (t < OP_FORMS)
         {
             Opening_Shots(t);
             return;
@@ -1025,6 +1292,29 @@ static void CB2_Opening(void)
             Opening_End();
             return;
         }
+        Opening_LoadPromo(LAND_FORMS);
+        sRI->last = OP_FORMS - 1;
+        sOpening.part = PART_FORMS;
+    }
+    if (sOpening.part == PART_FORMS && t >= OP_EVOS)
+    {
+        Opening_LoadPromo(LAND_EVOS);
+        sRI->last = OP_EVOS - 1;
+        sOpening.part = PART_EVOS;
+    }
+    if (sOpening.part == PART_EVOS && t >= OP_AND)
+    {
+        Opening_LoadPromo(LAND_SPACE);
+        sRI->last = OP_AND - 1;
+        sOpening.part = PART_SPACE;
+    }
+    if (sOpening.part == PART_SPACE && t >= OP_SHARD)
+    {
+        SetVBlankCallback(VBlankCB_OpeningKeys);
+        DmaStop(0);
+        SetGpuReg(REG_OFFSET_DISPCNT, 0);
+        SetGpuReg(REG_OFFSET_BLDCNT, 0);
+        SetGpuReg(REG_OFFSET_BG2CNT, 0);
         gPaletteFade.bufferTransferDisabled = TRUE;
         Opening_LoadShards();
         sRI->last = -1;
@@ -1049,6 +1339,14 @@ static void CB2_Opening(void)
     sRI->last = t;
     if (sOpening.part == PART_DUEL)
         Opening_DuelScene(t, last);
+    else if (sOpening.part == PART_MOVES)
+        Opening_PromoScene(t - OP_MOVES, last - OP_MOVES, OP_SHOTS - OP_MOVES);
+    else if (sOpening.part == PART_FORMS)
+        Opening_PromoScene(t - OP_FORMS, last - OP_FORMS, OP_EVOS - OP_FORMS);
+    else if (sOpening.part == PART_EVOS)
+        Opening_PromoScene(t - OP_EVOS, last - OP_EVOS, OP_AND - OP_EVOS);
+    else if (sOpening.part == PART_SPACE)
+        Opening_SpaceScene(t - OP_AND, last - OP_AND);
     else if (sOpening.part == PART_SHARD)
         Opening_ShardScene(t - OP_SHARD, last - OP_SHARD);
     else

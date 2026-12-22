@@ -8413,3 +8413,28 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1844] - Overworlds v3: schouders heel, maat gemeten
 - Jordi: "schouders lijken bij A wederom afgekapt"; "zijn alle trainer sprites 20/21?" Vrijwel allemaal 19-21. Nieuwe versie zonder weggehaalde kolommen, lang en kort: `docs/concept/sprites/protagonist/r2/overworld/vel_v3.png`.
+
+### [v.0.0.1845] - Opening: New moves, New regional forms, New evolutions en A new type (22 dec)
+- Jordi: "misschien moeten nog even lekker grappig onszelf gaan prijzen". Rond de battle shots staan nu vijf schermen, alles op de tel van de muziek:
+  - **New moves!!** met Pyrowyrm, Kudoro, Malhydra en Cryomet; daarna de vier aanvallen: Grand Finale, Twin Blades, **Glitch City** (Malhydra, in plaats van Orbiwatch) en **Moonfall** (Cryomet, in plaats van Singulord).
+  - **New regional forms!!**: Altaria, Vileplume, Poliwrath en Alakazam naast hun bekende vorm.
+  - **New evolutions!!**: Ledian, Octillery, Banette, Kricketune, Sunflora en Dunsparce evolueren snel achter elkaar.
+  - **And...** en dan **A new type!!** met het Cosmic-logo (de ringplaneet) groot in beeld, gevolgd door de ruimte: planeten, Orbiwatch en Singulord drijven rond, Sunova komt langzaam van onderen.
+- Letters in de stijl van FULLY UNGROUNDED op het titelscherm (Jordi over de eerste versie: "iets minder AI en iets meer pokemon"); achtergronden met de snelheidslijnen van het dubbelgevecht. De opening duurt nu ±57 seconden (was ±42). Overslaan kan nog steeds overal.
+- Alle vier de getoonde moves zijn nieuw en worden echt geleerd door wie ze doet. Video: `docs/concept/interface/opening/opening_r4.mp4`.
+
+### [v.0.0.1846] - Overworldproef d: opzet van de Hiker
+- Jordi: de grotere sprites komen niet uit Gen 3, "dus dan zijn deze nog niet goed genoeg". Nieuwe prompts en bijlagen met vakken van 16x32 (`docs/concept/sprites/protagonist/PROMPTS.md`).
+
+### [v.0.0.1847] - Hiker: overworld in sterkere kleuren
+- Naast de andere Emerald-trainers was de overworld te dof. Versie C (zelfde pixels, meer contrast, zwart haar zoals op de front) gekozen door Jordi en in de ROM.
+
+### [v.0.0.1848] - Realm Trio-thema: versie P ronde 10 (22 dec)
+- Song 650: percussielijn 1 en 3 sluiten af op de percussie zelf, met een langere galop; climax weer op vast tempo, elke toon klinkt door tot de volgende. Previews `fu_trio_p10_*` en `fu_vs_trio_nieuw_p10.mp3`. Wacht op Jordi.
+
+### [v.0.0.1849] - Battle! Gang versie 9: nieuwe climax
+- Jordi over versie 8: "de climax is geen climax, meer een dud, de laatste 2 lijnen zijn wederom herhaling, het bouwt op naar iets en dan een paar wimpy drums".
+- Nieuw nummer 655 `MUS_FU_VS_GANG_FINALE` (`fu_sfeer.py gang10`): climax met een eigen melodie van acht maten zonder herhaling, koor, pauken, de snelle golven uit de intro en een slotmaat waarin iedereen samen hamert. De rest is gelijk aan versie 7. Preview `fu_vs_gang_finale_v9.mp3`.
+
+### [v.0.0.1850] - Battle! Gang goedgekeurd en in de jukebox
+- Jordi over versie 9: "akkoord". Het nummer ligt vast (655 `MUS_FU_VS_GANG_FINALE`) en staat in de jukebox als "Battle! Gang", in plaats van de eerste versie (614).

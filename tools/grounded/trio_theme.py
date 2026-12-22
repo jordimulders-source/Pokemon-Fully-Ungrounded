@@ -2412,8 +2412,8 @@ def song_p():
     for t, v in ((0, 112), (a.t(24, 0), 124), (a.t(34, 0), 112)):
         a.cc('pauk', t, 7, v)
     a.parts['chaj'] += [[0, a.t(3, 12), 60, 76]]
-    # climax (50-66): eerste regel breder. Nagemeten in clip 2: E D E D B D B duurt 3,34 s voor 9 tellen (162 bpm), de rest loopt op 172
-    a.tempo_changes = [(8, 172), (50, 158), (52.25, 166), (54, 172), (58, 158), (60.25, 166), (62, 172)]
+    # ronde 10: geen tempowisselingen in de climax ("nu vertraagt het tempo ipv dat de akkoorden langer vast gehouden worden"); de tonen liggen aan (breed)
+    a.tempo_changes = [(8, 172)]
     A2, L3, P, K, T, Q = 8, 16, 24, 34, 50, 66              # geneuried thema (16 maten), percussie, thema klapt erin, climax, rust
     END = Q + 8
     BEND = {'gtr': [], 'rl': [], 'rh': []}
@@ -2643,19 +2643,24 @@ def song_p():
             b.hits('bombo', P, 39, [(k, 118)], 1.8)
             b.hits('drum', P, SNARE, [(k, 108 + 3 * q)])
 
-    def roffel(van, tot, v0, v1):
-        """Snare in zestienden, aanzwellend."""
-        for k in range(van, tot):
-            b.hits('drum', P, SNARE, [(k, round(v0 + (v1 - v0) * (k - van) / max(1, tot - van - 1)))], 0.8)
+    # Ronde 10: "lijn 1 en 3 zijn nog niet gefixed te snel afgekapt door instrumenten die teveel verschillen en te langzaam zijn": de galop loopt nu
+    # door en dezelfde charango, bas en bombo spelen zelf het slot, in het tempo van lijn 2. Geen hoorn of strijkers in lijn 1 en 3.
+    def slot(noten):
+        """Einde van lijn 1 en 3 op de percussie zelf: elke slag een zestiende-paar (tu-du) op de grondtoon."""
+        for q, (k, d, nm) in enumerate(noten):
+            for o in range(d):
+                if o < 3:
+                    b.n('char', P, k + o, 0.5, p(nm), 120 if o == 0 else 98)
+            b.n('bass', P, k, 1.1 if d == 2 else 2.1, p(nm) - 24 if nm == 'B3' else p('E1'), 116)
+            b.hits('bombo', P, 39, [(k, 120)], 1.8)
+            b.hits('drum', P, SNARE, [(k, 106 + 3 * q)])
 
-    galop(0, 6)
-    slagen([(24, 4, 'E4', 'G4'), (28, 4, 'B3', 'D4'), (32, 8, 'E4', 'G4')])
-    roffel(36, 40, 70, 104)
+    galop(0, 8)
+    slot([(32, 4, 'E4'), (36, 2, 'B3'), (38, 2, 'E4')])
     galop(10, 16)
     slagen([(64, 2, 'A4', 'C5'), (66, 2, 'B4', 'D5'), (68, 2, 'D5', 'F#5'), (70, 2, 'E5', 'G5')])
-    galop(18, 23)
-    slagen([(92, 2, 'E4', 'G4'), (94, 2, 'E4', 'G4'), (96, 2, 'E4', 'G4'), (98, 2, 'E4', 'G4'), (100, 2, 'B3', 'D4'), (102, 10, 'B3', 'D4')])
-    roffel(106, 112, 66, 104)
+    galop(18, 25)
+    slot([(100, 2, 'E4'), (102, 2, 'E4'), (104, 2, 'E4'), (106, 2, 'E4'), (108, 2, 'B3'), (110, 2, 'B3')])
     crash(P)
     # terugweg: B en C rollend, D, een adem, dan E die een hele maat blijft liggen terwijl snare en pauk versnellen, het thema in; geen fluiten, geen gitaar
     for h, d, nm, terts in ((112, 8, 'B3', 'D4'), (120, 8, 'C4', 'E4'), (128, 6, 'D4', 'F#4'), (136, 24, 'E4', 'G4')):
@@ -2699,7 +2704,7 @@ def song_p():
     C1 = ['E5:8 D5:4 E5:4', 'D5:4 B4:4 D5:4 r:4', 'r:4 G4:4 A4:4 B4:4', 'A4:4 G4:4 F#4:4 E4:4']
     # Ronde 4 ("hele andere akkoordprogressie [...] gaan minder op en neer?"): beide clips opnieuw gemeten t.o.v. zijn eigen E. Regel 2 is
     # E F# G | F# E G E (niet D), regel 4 blijft dicht bij elkaar: G A A | G F# A G (niet tot de hoge B). Akkoord per twee maten in plaats van per maat.
-    C2 = ['E5:8 F#5:4 G5:4', 'F#5:4 E5:4 G5:4 r:4', 'r:4 E5:8 r:4', 'E5:16']
+    C2 = ['E5:8 F#5:4 G5:4', 'F#5:4 E5:4 G5:4 r:4', 'r:4 E5:12', 'E5:16']
     # Ronde 9 ("vanaf 17 seconden zijn de akkoorden ook niet meer correct en de toon zou door moeten zetten over de drums van 20 sec heen"): opnieuw
     # gemeten: G bijna drie tellen, G, heel kort A, F#, G, en dan een G die blijft liggen tot het eind.
     C3 = ['G5:12 G5:4', 'G5:2 A5:2 F#5:4 G5:4 r:4', 'r:16', 'r:16']
@@ -2710,10 +2715,17 @@ def song_p():
     # Ronde 8, Jordi over de lagen van ronde 7: "bij de climax zou vanaf 9 seconden er dus meer drums in moeten komen om de lijn af te sluiten, de
     # galop moet niet in de climax want leidt af". Dus: melodie, rechte bas, kick en snare op de tellen; geen charango, geen bombo met rand, geen ruis.
     # str2 speelt exact hetzelfde: dezelfde klank als de goedgekeurde kale melodie, alleen luider (climax was zachter dan het thema)
-    for part, v in (('str', 122), ('str2', 110)):
-        b.mel(T, C1 + C2 + C1 + C3, (part, 0, v, 0))
+    for part, v in (('str', 122), ('str2', 100)):
+        # volle lengte tot aan de volgende toon (ronde 8 hield elke kwart maar 3/4 aan, b.mel nog steeds 94%)
+        for i, regel in enumerate(C1 + C2 + C1 + C3):
+            pos = 0
+            for tok in regel.split():
+                nm, d = tok.split(':')
+                if nm != 'r':
+                    b.n(part, T + i, pos, int(d), p(nm), v)
+                pos += int(d)
         for bar, nt in ((1, 'B4'), (5, 'E5'), (9, 'B4')):          # over de maatstreep
-            b.n(part, T + bar, 12, 7.8, p(nt), v)
+            b.n(part, T + bar, 12, 8, p(nt), v)
         b.n(part, T + 13, 12, 35, p('G5'), 124)          # slottoon door de drums heen, zwelt aan
     for bar, v, v2 in ((13.75, 114, 86), (14.5, 118, 88), (15, 122, 90)):
         a.cc('str', a.t(T, 0) + int((bar) * 16 * F.S), 7, v)
@@ -2760,7 +2772,7 @@ def song_p():
     for part, ev in BEND.items():
         a.extra[part] += [(0, F.mido.Message('control_change', control=20, value=12)), (0, F.mido.Message('pitchwheel', pitch=0))]
         a.extra[part] += [(t, F.mido.Message('pitchwheel', pitch=max(-8192, round(8192 * x / 12)))) for t, x in ev]
-    a.breed = {'str': (a.t(T, 0), 3), 'str2': (a.t(T, 0), 3), 'arca': (a.t(T, 0), 15), 'gtr': (end, 6)}   # tonen aanhouden (Jordi: "tonen weg te vallen")
+    a.breed = {'str': (a.t(T, 0), 0), 'str2': (a.t(T, 0), 0), 'arca': (a.t(T, 0), 15), 'gtr': (end, 6)}   # tonen aanhouden (Jordi: "tonen weg te vallen")
     a.tails = {'gtr': lambda s, d: 6 if s >= end else d, 'arca': lambda s, d: 15 if a.t(T, 0) <= s < a.t(Q, 0) else d}
     keep = {k: list(v) for k, v in a.extra.items()}
     b.finish(A2, END)

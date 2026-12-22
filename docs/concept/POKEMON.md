@@ -1113,6 +1113,24 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Yakuray: "One head watches over the living, the other over the dead. What it drags into the deep never returns."
 - **Open:** Pumakay's ability, lore en Pokédex; daarna bouwen (abilities, moves en animaties), learnsets en TM's. Vindplaats en gevecht horen bij het verhaal en de kaarten, later.
 
+### Dustly-lijn (Dustly → Hauntflare → Gengas; Cosmic/Poison)
+- **Al besloten (13-15 nov, "Convergente soorten" in dit document):** eigen soorten, geen regional forms; levensloop van een ster: Bok-globule → protoster met jets → bruine dwerg.
+- **Start (Jordi, 22 dec, letterlijk):** "Dustly lijn, kijk naar hoe er eerder verschillen zijn tussen toedscool tentscool linnen en diglett en wiglett". Meting: `docs/lessen/TRAINERS.md` → Convergente soorten.
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** Gastly 30/35/30/100/35/80 (310), Haunter 45/50/45/115/55/95 (405), Gengar 60/65/60/130/75/110 (500); lv 25/37; Levitate, Gengar Cursed Body / Perish Body.
+- **Cosmic/Poison verdedigend (uit `types_info.h`):** Psychic x4; Ground, Rock en Cosmic x2; resisteert Fighting, Steel, Fire, Water, Grass en Bug; immuun voor Fairy (met Levitate ook voor Ground).
+- **Technische velden (Claude, 22 dec; nog niet in de ROM):** zoals de Gastly-lijn: catch rate 190/90/45, EXP 62/142/250, EV Sp. Atk 1/2/3, Medium Slow, 50% vrouwelijk, 20 cycli. Anders: egg group Mineral in plaats van Amorphous.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open):**
+  - Stats: A exact die van Gastly, Haunter en Gengar (zoals Wugtrio); B zelfde totalen, trager en steviger: Gengas 80/65/75/130/80/70. Advies: A.
+  - Abilities: A Levitate voor de hele lijn, met als tweede Stench / Flame Body / **Afterglow** (nieuw, alleen Gengas: zijn moves doen x1,3 schade in de eerste beurt nadat hij binnenkomt; een bruine dwerg is heet bij zijn geboorte en koelt daarna alleen maar af; werkt samen met Wormhole, dat hem weer laat wisselen). B alleen een eigen ability voor de hele lijn, zoals Toedscool. Advies: A.
+  - Evolutie: lv 25 en 37, gelijk aan Gastly.
+  - Signature move: A geen (Afterglow is het eigen ding), B wel een. Advies: A.
+  - Categorie: Dust Cloud / Newborn Star / Failed Star.
+  - Maten: 1,3 m / 0,3 kg, 1,6 m / 12 kg, 1,5 m / 150 kg (lengte als het origineel; Gengas veel zwaarder, een bruine dwerg is extreem dicht).
+  - Pokedex Dustly: "Astronomers often mistake it for Gastly. It is a cold cloud of dust from space, and a star may be forming inside it."
+  - Pokedex Hauntflare: "The dust has collapsed into a newborn star. Its hands are hot gas thrown off by the jets that shoot from its body."
+  - Pokedex Gengas: "It never grew hot enough to become a true star. It has been cooling ever since, circled by its own hands and feet."
+- **Daarna (ronde 2):** learnsets (ongeveer een kwart gedeeld met de Gastly-lijn, de rest Cosmic en Poison), TM's en egg moves.
+
 ### Abra-lijn (Abra → Kadabra → Alakazam, regional; Dark → Dark/Psychic → Dark/Psychic)
 - **Al besloten (10–15 nov; volledig verder in dit document en in de SPEC's):** "wat natuurlijk oplichters zijn"; "Deze lijn is er erg goed in, maar moet ook duidelijk geniepig zijn, veel meer dan de originele"; Abra "puur dark type, is nog geen magiër, maar wil dit wel worden", "een soort van opossum die weinig hoop heeft, tot die evolved"; Kadabra "nog meer een apprentice"; Alakazam "echt een charlatan", één hand toont hij, de andere met de kaart achter zijn rug.
 - **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 25/20/20/105/55/90 (315), 40/35/35/120/70/105 (405), 55/50/50/135/95/120 (505); hele lijn Magic Guard / Synchronize; lv 16 en 37 (geen ruil); 0,9 m / 19,5 kg, 1,3 m / 56,5 kg, 1,5 m / 48,0 kg.
@@ -1164,6 +1182,38 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Signature move Starmie: A geen nieuwe; hij leert Decorate bij de evolutie (bestaat: Attack en Sp. Atk +2 voor het doel, dus voor een partner; alleen Alcremie leert die en die zit niet in de game). B **Sugar Rush** (Fairy, status, 10 PP): Sp. Atk en Speed +1 voor de gebruiker.
   - Advies: overal A.
 - **Open:** ronde 1 en de lore (Jordi); daarna Pokédex, learnsets en TM's.
+
+### Oddish-lijn (onderwater; Oddish → Gloom → Vileplume, regional; Water/Grass → Water/Fire → Water/Fire)
+- **Al besloten (9–21 nov, `sprites/oddish_regional/SPEC.md`):** Oddish Water/Grass, Gloom en Vileplume Water/Fire; Oddish = kelp ("oddish kelp klinkt goed"), voetjes zijn het hechtorgaan van de kelp; Gloom = minerale bol, de bron in wording; Vileplume = heetwaterbron omringd door anemonen; per diepte aangepast. Water/Fire: "Dat kunnen we wel wijsmaken toch, dat die onderwater leeft". Geen Bellossom-tak (Jordi, 9 nov).
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 55/40/55/75/65/30 (320), 75/50/75/85/75/35 (395), 100/50/105/115/105/30 (505); Chlorophyll / Run Away → Chlorophyll / Stench → Effect Spore / Corrosion; lv 21 en Leaf Stone; 0,5 m / 5,4 kg, 0,8 m / 8,6 kg, 1,2 m / 18,6 kg; Weed / Weed / Flower.
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 255 / 120 / 45, EXP 64 / 138 / 245, EV Sp. Atk 1 / 2 / 3, Medium Slow, Grass, 20 cycli, 50% vrouwelijk.
+- **Verdedigend (uit `types_info.h`):** Oddish (Water/Grass) zwak voor Flying, Poison en Bug; Water ×¼, Ground en Steel ×½. Gloom en Vileplume (Water/Fire) zwak voor Electric, Ground en Rock; Fire, Ice en Steel ×¼, Bug en Fairy ×½.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open, advies overal A):**
+  - Stats: A precies het origineel (trage, taaie special attacker); B sneller en brozer: Oddish 45/35/45/80/50/65 (320), Gloom 60/45/60/100/65/65 (395), Vileplume 80/45/75/130/85/90 (505).
+  - Abilities: A Oddish Swift Swim / Run Away → Gloom Stench / Flame Body → Vileplume Steam Engine / Flame Body; B zelfde, maar Vileplume krijgt in plaats van Steam Engine een nieuwe ability **Hydrothermal** (regen versterkt ook zijn Fire-moves in plaats van ze te verzwakken). Steam Engine: Speed +6 als hij door een Fire- of Water-move geraakt wordt.
+  - Evolutie: lv 21 zoals het origineel, daarna A Fire Stone, B Water Stone.
+  - Signature Vileplume: A **Deep Vent** (Fire, special, 80, 100%, 10 PP, bij de evolutie; regen versterkt hem ×1,5 in plaats van hem te verzwakken), tegenhanger van Hydro Steam; B geen. Niet samen met Hydrothermal (dubbelop).
+  - Categorie: A Seaweed / Lava Lump / Sea Vent, B Kelp / Pillow Lava / Hot Spring.
+  - Maten: zelfde lengte als het origineel; Gloom en Vileplume zwaarder: 5,4 / 28,0 / 32,0 kg.
+  - Lore (voorstel, geen woorden van Jordi): Oddish leeft in koude, ondiepe kelpwouden en houdt zich met zijn voetjes aan de rotsen vast. Als hij groeit, zakt hij naar de diepzee en gaat bij een warme bron zitten; op Gloom's hoofd stollen de mineralen tot een brok, en hij kwijlt lava. Bij Vileplume is die brok opengebarsten tot een echte bron: de anemonen groeien op de warmte, en in de koude diepzee komt van alles op hem af.
+
+### Poliwag-lijn (Poliwag → Poliwhirl → Poliwrath, regional; hele lijn Ice/Poison)
+- **Al besloten (9–25 nov; volledig in `IDEEEN.md` → Ice/Poison-lijn en de SPEC's):** harlekijnpad (*Atelopus*), ijs met cinnaber (rood kwikerts), eindvorm Poliwrath, Politoed blijft gewoon, duidelijk anders dan Glimmora. Poliwhirl "wat slanker, scherper"; Poliwrath "iets meer een pad, dezelfde boze ogen als poliwrath", "iets meer gevechtspose".
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 40/50/40/40/40/90 (300), 65/65/65/50/50/90 (385), 90/95/95/70/90/70 (510); hele lijn Water Absorb / Swift Swim; lv 25 en Water Stone; Tadpole; 0,6 m / 12,4 kg, 1,0 m / 20,0 kg, 1,3 m / 54,0 kg.
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 255 / 120 / 45, EXP en EV's (Speed 1 / Speed 2 / Defense 3) zoals het origineel, Medium Slow, Water 1, 20 cycli, 50% vrouwelijk. Kiest Jordi stats A, dan bij Poliwrath EV Attack 3.
+- **Verdedigend (uit `types_info.h`):** ×2 van Fire, Ground, Rock, Steel en Psychic; ×½ van Grass, Ice, Poison, Bug, Fairy en Cosmic; Fighting neutraal.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open):**
+  - Abilities (hele lijn): A Poison Touch / Water Absorb (het gif zit op de huid; padden nemen water op door hun huid, en het origineel heeft hem ook); B nieuwe ability **Cinnabar** / Water Absorb (raakt een Fire-aanval hem, dan komt er kwikdamp vrij en is de aanvaller zwaar vergiftigd; de schade blijft gewoon). Toxic Debris bewust niet: dat is Glimmora's ability. Advies: A.
+  - Stats: Poliwag en Poliwhirl gelijk aan het origineel. Poliwrath: A 85/125/80/50/75/95 (510, snellere fysieke aanvaller, slanker dan het origineel), B precies het origineel. Advies: A.
+  - Evolutie: lv 25, daarna A Ice Stone (zoals het origineel met Water Stone), B lv 38. Advies: A.
+  - Categorie: A Tadpole / Harlequin / Harlequin, B hele lijn Tadpole. Advies: A.
+  - Maten: zelfde lengte als het origineel; 0,6 m / 13,0 kg, 1,0 m / 19,0 kg, 1,3 m / 50,0 kg.
+  - Signature Poliwrath: A **Quicksilver** (Poison, fysiek, 40, 100%, 20 PP, +1 priority, vuistmove, bij de evolutie; quicksilver = kwik; er is nog geen aanvallende Poison-move met prioriteit), B geen. Advies: A.
+- **Lore, voorstel (Claude, 22 dec; open):**
+  - Poliwag: leeft in ijskoude bergbeken en zuigt zich met zijn buik vast aan de stenen. Zo krijgt hij cinnaber binnen; door het ijs op zijn buik zie je de rode spiraal.
+  - Poliwhirl: het gif zweet door zijn huid naar buiten en bevriest meteen tot kristallen. Zijn felle kleuren waarschuwen; hij vlucht dus nooit.
+  - Poliwrath: heeft vuisten van bevroren gif. Hij hoeft maar zelden te vechten: wie hem kent, loopt om.
+- **Open:** alles van ronde 1 en de lore; daarna Pokédex, learnsets, TM's en egg moves.
 
 ### Baltoy-lijn (Tiwanaku; Baltoy → Claydol, regional; Rock/Psychic → Rock/Psychic)
 - **Al besloten (21–24 nov, `sprites/baltoy_regional/SPEC.md`):** Rock/Psychic, beide fases; inspiratie Tiwanaku-monoliet; "moet herkenbaar zijn vanwege de ogen, het silhouet mag veranderen". Claydol komt van de figuur op de Zonnepoort: stralenkrans en twee losse staven. Geen nieuwe cries.

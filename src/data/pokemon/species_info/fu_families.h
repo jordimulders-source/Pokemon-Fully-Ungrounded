@@ -7009,9 +7009,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Pampas Weed"),
         .height = 5,
         .weight = 40,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Instead of living in ponds, it grows on\n"
+            "the dry pampas. The broad leaf on its\n"
+            "head shades it from the sun."),
         .pokemonScale = 406,
         .pokemonOffset = 19,
         .trainerScale = 256,
@@ -7068,9 +7069,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Hothead"),
         .height = 12,
         .weight = 400,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It is always looking for trouble and\n"
+            "picks a fight with anyone it meets.\n"
+            "Even a passing glance can set it off."),
         .pokemonScale = 277,
         .pokemonOffset = 9,
         .trainerScale = 256,
@@ -7129,9 +7131,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Laid-Back"),
         .height = 15,
         .weight = 750,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It has nothing left to prove. When a\n"
+            "quarrel breaks out, it settles things\n"
+            "with a stomping dance."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 268,

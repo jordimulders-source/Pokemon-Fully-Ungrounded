@@ -8184,7 +8184,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuw nummer 648 `MUS_FU_VS_GANG_KRETEN` (`fu_sfeer.py gang4`): dezelfde beat, geen melodie. De basriff is het nummer, elk ander instrument roept hooguit drie noten per twee maten. Preview `fu_vs_gang_kreten_v3.mp3`.
 - Nieuwe controle `tools/grounded/lijn_check.py`: hoeveel van een nummer een enkel instrument een doorlopende lijn speelt (eerdere nummers 87-100%, dit nummer 11%).
 
-### [v.0.0.1793] - Opslaan in de eigen stijl
+### [v.0.0.1793] - Vier plekken van Sielo als testkaarten
+- Startstad, Hoogvlakte, Rode lagune en Sneeuwbergen in de eigen stijl, binnen het GBA-budget en in de emulator belopen; nog niet in de ROM (`docs/concept/kaarten/proto4/`).
+- In de rode lagune staan Flamigo's (eerst gewone flamingo's; Jordi: "je bent toch niet vergeten dat we een pokemon game aan het maken zijn toch?").
+
+### [v.0.0.1794] - Opslaan in de eigen stijl
 - Jordi: "ga door met het opslagscherm". Opslaan gebeurt nu in dezelfde donkere strook als het startmenu: plaats, badges, Pokédex en speeltijd links, Save en Back rechts (`src/start_menu.c`).
 - Eén keer A slaat op: de vraag "Would you like to save the game?" en de overschrijfvraag zijn weg. "Saved!" verdwijnt vanzelf of met een knop.
 - Staat er een ander spel op de cartridge, dan waarschuwt de strook en staat de cursor op Back.

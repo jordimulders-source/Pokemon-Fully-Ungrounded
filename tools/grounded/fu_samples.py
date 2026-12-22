@@ -260,12 +260,15 @@ def pers(a, drive):
 
 
 def dembow_kick():
-    """De 'tum': synthdreun die van 300 naar 58 Hz zakt + een echte basdrum (FluidR3 36) voor de klop en de tik."""
-    n = int(SR * 0.28)
+    """De 'tum' (v4): de hoorbare synthdreun van v1 (420 -> 62 Hz, verzadigd: boventonen tot ±1 kHz, dus ook op een kleine speaker)
+    met de tik van een echte basdrum (FluidR3 36)."""
+    n = int(SR * 0.26)
     t = np.arange(n) / SR
-    a = np.sin(2 * np.pi * np.cumsum(58 + 250 * np.exp(-t / 0.018)) / SR) * np.exp(-t / 0.11)
+    a = np.sin(2 * np.pi * np.cumsum(62 + 350 * np.exp(-t / 0.017)) / SR) * np.exp(-t / 0.10)
+    a = np.tanh(3.5 * a) + 0.25 * np.tanh(9 * a) * np.exp(-t / 0.05)
     echt = render('drum', 36, 0.4, 124)
-    return pers(a + 0.7 * highpass(fit(echt / np.abs(echt).max(), n), 120) + 1.6 * highpass(highpass(fit(echt / np.abs(echt).max(), n), 2500), 2500), 2.6)
+    echt = fit(echt / np.abs(echt).max(), n)
+    return pers(a + 1.2 * highpass(highpass(echt, 2000), 2000), 1.6)
 
 
 def dembow_pa(lagen, duur, galm, seed):

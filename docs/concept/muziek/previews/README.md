@@ -237,3 +237,4 @@ Bossa nova-dorp na Jordi's feedback; het kale dembow-ritme (vier proefjes). Tijd
 ## fu_vs_trio_nieuw_l.mp3: Realm Trio L, nieuw arrangement (642, 22 dec)
 Indeling in `docs/concept/MUZIEK.md`.
 - `fu_dembow_ritme_v3.mp3` (616, 22 dec): old school, met eigen riff in D-mineur.
+- `fu_dembow_ritme_v4.mp3` (616, 22 dec): alleen de beat, daarna met bas.

@@ -7238,11 +7238,39 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Eigen animatie r1 (`data/battle_anim_scripts_fu_ski_jump.s`, `src/battle_anim_fu_ski_jump.c`, sprites uit `docs/concept/moves/ski_jump/maak_gfx.py`): sneeuwwolk, schans van sneeuw en ijs, de skier is het party-icoon van de gebruiker. GIF's: `docs/concept/moves/ski_jump/r1/`.
 - Jordi: "learnset, tm's en maten akkoord, pokedex over de kilometershoge bergen". Learnset (23 regels, negen statusmoves), 28 TM's/HM's, 1,3 m / 45,0 kg en de Pokédextekst in de ROM en de battle sim; Skinguin is compleet (geen `// VOORLOPIG`). Lore en besluiten in `POKEMON.md` → Skinguin.
 
-### [v.0.0.1590] - Solclipse: technische velden en voorstellen
+### [v.0.0.1590] - Bibuilder: Foundation, Demolition, stats, evolutie en Pokédex
+- Jordi: "Overal A met Demolition" · "Lore is dat Bibuilder de voorman is in hele groepen van Bibarels en dat hij ontzettend goed is in het regelen van de bouw en ervoor zorgt dat het altijd perfect lukt".
+- Stats 95/115/85/55/80/75 (HP/Atk/Def/SpA/SpD/Spe, 505); categorie Builder; Pokédex naar de lore; Water 1/Field, 50%, 1,6 m / 95,0 kg.
+- Bibarel → Bibuilder: 10× Beaver Dam gebruiken, daarna een level omhoog.
+- Nieuwe ability Foundation: bij elke binnenkomst ligt de eerste laag van de Beaver Dam er al. Tweede ability Unaware.
+- Nieuwe move Demolition (Water, fysiek, 60, 100%, 10 PP): sloopt zijn eigen dam, +30 power per laag. Tests in `test/battle/grounded/fu_demolition.c`.
+- Eigen animatie r1 (`data/battle_anim_scripts_fu_demolition.s`, `src/battle_anim_fu_demolition.c`), GIF's in `docs/concept/moves/demolition/r1/`.
+- In de game en de battle sim. Nog open: learnset en TM's (voorstel in `POKEMON.md` → Bibuilder).
+
+### [v.0.0.1591] - Sauna Session: een andere status houdt niemand meer wakker
+- Jordi: "dus idd alleen protect, substitute, insomnia niet, dan geberut er niks. en eens met dat Yetitowerl vast slaapt en de anderen niet".
+- Een burn, paralysis of gif wordt vervangen door slaap (zoals bij Rest) en wie al slaapt, heelt ook. Yetitowel slaapt een vast aantal beurten, de rest de gewone willekeurige duur.
+
+### [v.0.0.1592] - Hitmongroove: technische velden en nieuwe ability Rhythmic
+- Jordi: "Hitmongroove wil ik een ability geven die een +1 stat boost geeft bij elke sound move, ik denk +1 speed, erg leuk in double battles naast iemand die hyper voice doet ofzo, die kan je rhythmic noemen, signature move meer suggesties".
+- Nieuwe ability Rhythmic (`ABILITY_RHYTHMIC` = 343, "Sound moves raise Speed."): Speed +1 na elke sound move die iemand op het veld gebruikt (hijzelf, partner of tegenstander). In de game en de battle sim; test `test/battle/grounded/fu_rhythmic.c`.
+- Technische velden in de ROM en de battle sim (naar Hitmontop): catch rate 45, EXP 182, Medium Fast, 25 cycli, alleen mannelijk, Human-Like, kleur bruin.
+- Voorstellen (stats, evolutie, maten, categorie) en vijf nieuwe ideeën voor de signature move in `POKEMON.md` → Hitmongroove (open).
+
+### [v.0.0.1593] - Batucada: signature move van Hitmongroove met eigen animatie (r1)
+- Jordi: "nee rhythmic is de enige ability, batucada goed, bouw animatie". Rhythmic is de enige ability van Hitmongroove.
+- Nieuwe move Batucada (Ground, fysiek, 75, 100%, 10 PP, sound, raakt beide tegenstanders) in de game en de battle sim.
+- Animatie r1: drie trommels met stokken vallen voor de gebruiker neer en spelen een sambaritme, het veld pulseert groen/goud/blauw, muzieknoten en confetti, bij de slotslag barst de grond onder de tegenstanders open. Battlers blijven op hun plek. `data/battle_anim_scripts_fu_batucada.s`, `src/battle_anim_fu_batucada.c`, sprites uit `docs/concept/moves/batucada/maak_sprites.py`, GIF's (beide kanten en een dubbelgevecht) in `docs/concept/moves/batucada/r1/`. Wacht op Jordi.
+
+### [v.0.0.1594] - Hitmongroove: rug lager, lore
+- Jordi: "de hitmongroove sprite moet ietsje lager zitten". Rugsprite 5 px lager; `fu_data.json` kan `backPicYOffset` per soort overschrijven.
+- Lore van Jordi vastgelegd; voorstellen voor Pokédex, categorie, evolutie en learnset in `POKEMON.md` → Hitmongroove (open).
+
+### [v.0.0.1595] - Solclipse: technische velden en voorstellen
 - In de ROM en de battle sim: catch rate 30, EXP 250, Fast, 25 cycli, genderloos, egg group Mineral (de laatste vier van Solrock).
 - Voorstellen voor stats, abilities, evolutie, categorie, maten, learnset en TM's in `POKEMON.md` → Solclipse (open).
 
-### [v.0.0.1591] - Solclipse: stats, abilities, evolutie, learnset en TM's
+### [v.0.0.1596] - Solclipse: stats, abilities, evolutie, learnset en TM's
 - Jordi: "Alles overnemen". In de ROM en de battle sim: 95/145/120/55/105/30 (HP/Atk/Def/SpA/SpD/Spe), Levitate / Drought, categorie Eclipse, 2,0 m / 310,0 kg.
 - Solrock evolueert vanaf lv 40 met een Lunatone of Lunacrim in het team.
 - Learnset: Totality bij de evolutie, Orbit lv 1, Barycenter lv 42, Re-Entry lv 64, verder die van Solrock; TM's van Solrock plus Power Gem, Heavy Slam en Laser Beam.

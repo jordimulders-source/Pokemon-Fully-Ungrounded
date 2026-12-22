@@ -129,12 +129,26 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 7,
     },
 
+    [ABILITY_RHYTHMIC] = // FU: Hitmongroove
+    {
+        .name = _("Rhythmic"),
+        .description = COMPOUND_STRING("Sound moves raise Speed."),
+        .aiRating = 7,
+    },
+
     [ABILITY_CAFFEINE_KICK] = // FU: Guaraneye-lijn
     {
         .name = _("Caffeine Kick"),
         .description = COMPOUND_STRING("Never sleeps. Enters faster."),
         .aiRating = 7,
         .breakable = TRUE,
+    },
+
+    [ABILITY_FOUNDATION] = // FU: Bibuilder (Jordi, 21 dec: "Overal A met Demolition")
+    {
+        .name = _("Foundation"),
+        .description = COMPOUND_STRING("Enters with one dam layer."),
+        .aiRating = 7,
     },
 
     [ABILITY_CARAPACE] = // FU: Glyptot-lijn

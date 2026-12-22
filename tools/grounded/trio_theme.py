@@ -1686,7 +1686,7 @@ def song_m():
     Opzet zoals Groudon/Kyogre: een ritme (pauken + bas + drums) dat nooit stopt, en daarop een kort motief van 2 maten dat
     strijkers en fluiten SAMEN in blok spelen (kale kwinten/kwarten), daarna hetzelfde een kwart hoger. In de maten waarin
     het blok zwijgt, spreekt de riff. Een ensemble voor het hele nummer; geen charango, geen solo-gitaar, geen koormelodie.
-    A riff | A2 roep (maat 16-19 gelijk aan L) | B motief Em, dan Am | C klimmen, stop | D riff + stoten | R roep | motief
+    A2 roep, direct na de intro (eerste 4 maten gelijk aan L maat 16-19) | B motief Em, dan Am | C klimmen, stop | D riff + stoten | R roep | motief
     Am | roep | klimmen. Lus naar A2."""
     global ORDER
     order = ORDER
@@ -1710,7 +1710,7 @@ def song_m():
         a.cc(part, t, 'prog', v)
     a.parts['chaj'] += [[0, a.t(3, 12), 60, 76]]
     a.tempo_changes = [(8, 172)]
-    A, A2, B, C, D, R, B2, R2, K = 8, 16, 24, 32, 36, 40, 44, 48, 52
+    A2, B, C, D, R, B2, R2, K = 8, 16, 24, 28, 32, 36, 40, 44
     END = K + 4
     BEND = {'gtr': [], 'rl': [], 'rh': []}
 
@@ -1772,14 +1772,7 @@ def song_m():
     def crash(bar):
         b.hits('drum', bar, CRASH, [(0, 96)], 4)
 
-    # A: riff op de motor; de strijkers zetten in twee stemmen alleen de slagen van de riff aan (geen melodie)
-    riff(A, [EM, CC, EM, EE, EM, CC, AM, EE], 119)
-    motor(A, 'ECEEECAE')
-    blok(A, ['E4:4 r:4 B4:4 r:4', 'G4:4 r:12'] * 2 + ['E4:4 r:4 B4:4 r:4', 'G4:4 r:4 G4:4 r:4', 'A4:4 r:4 A4:4 r:4', 'B4:8 r:8'],
-         ['B3:4 r:4 E4:4 r:4', 'E4:4 r:12'] * 2 + ['B3:4 r:4 E4:4 r:4', 'E4:4 r:4 E4:4 r:4', 'E4:4 r:4 E4:4 r:4', 'E4:8 r:8'], 112, fluit=False)
-    crash(A)
-    b.roll(A + 7, 8, 72)
-    # A2: maat 16-19 noot voor noot zoals in L (Jordi: "waar het juist wel weer werkt")
+    # A2: direct na de intro (Jordi, 22 dec: "wat begint op 23 sec mag meteen na de intro komen"); noot voor noot zoals L maat 16-19 (Jordi: "waar het juist wel weer werkt")
     riff(A2, ['E2:4 r:12', 'r:16', 'G2:4 r:12', 'r:16'], 100)
     for i, ch in enumerate(('Em', 'C', 'G', 'D')):
         b.ost(A2 + i, ch, [None, None, 1, None, 2, None, 1, None], 57, 92, ('char',), acc=(2,))

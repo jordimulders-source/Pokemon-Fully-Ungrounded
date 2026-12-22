@@ -210,3 +210,4 @@ Alle drie: 0 wegvallende noten, 0 overlopen, geen fluit.
   Gemeten (`ritme_profiel.py`): de pa stak in v1 22 dB boven de rest uit, in v2/v3 9-10 dB; bas, riff en strijkers speelden precies op de pa → **Dembow v4** (616, `previews/fu_dembow_ritme_v4.mp3`): 0:00 alleen de beat ·
   0:20 + een bas van drie eigen tonen die met de tum meespeelt en op de pa zwijgt, om de 4 maten een andere klap. Tum en pa ±35% sterker dan v1. Geen riff, strijkers of percussie.
   De basnoten van "Yo Voy" niet overgenomen: leidt nu af van de beat, en we maken geen nummers na (regel bovenaan). Wacht op Jordi.
+- **Jordi over M (22 dec):** "wat begint op 23 sec mag meteen na de intro komen". Ronde 2 (nog song 643): riffdeel 0:12-0:23 eruit, alle andere noten gelijk; motief nu op 0:23, klim 0:34, roep 0:46, lus van 0:12 naar 1:08. `previews/fu_vs_trio_nieuw_m2.mp3`. Wacht op Jordi.

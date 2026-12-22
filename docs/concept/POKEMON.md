@@ -1201,6 +1201,21 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Poliwrath: heeft vuisten van bevroren gif. Hij hoeft maar zelden te vechten: wie hem kent, loopt om.
 - **Open:** alles van ronde 1 en de lore; daarna Pokédex, learnsets, TM's en egg moves.
 
+### Rufflet-lijn (Rufflet (regional) → Harpiary; Flying → Steel/Flying)
+- **Al besloten (9–20 nov, `sprites/rufflet_regional/SPEC.md`, `sprites/harpij_braviary/SPEC.md`; Jordi, letterlijk):** "steel/flying tof"; "Rufflet wordt puur flying"; "Perrserker idee" (regionale Rufflet → Harpiary, gewone Rufflet → Braviary); Steel zit in "klauwen en snavel allebei"; "de klauwen mogen volledig van steel"; bij Rufflet: "ja het is een regional form dus dat staat buiten kijf". Harpiary heeft een eigen cry, Rufflet die van het origineel.
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** Rufflet 70/83/50/37/50/60 (350), Braviary 100/123/75/57/75/80 (510); Keen Eye / Sheer Force (derde slot Hustle, Defiant); lv 34; 0,5 m / 10,5 kg en 1,5 m / 41,0 kg; Eaglet / Valiant. De andere Steel/Flying in de dex is Skarmory (65/80/140/40/90/70), een muur.
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 190 / 60, EXP 70 / 179, EV Attack 1 / 2, Slow, Flying, 20 cycli, alleen mannelijk.
+- **Verdedigend (uit `types_info.h`):** Rufflet (Flying) zwak voor Rock, Electric en Ice, immuun voor Ground. Harpiary (Steel/Flying) zwak voor Fire, Electric en Cosmic; immuun voor Poison en Ground; Bug en Grass ×¼; Normal, Flying, Steel, Psychic, Dragon en Fairy ×½.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open):**
+  - Stats Rufflet: precies het origineel, 70/83/50/37/50/60 (350).
+  - Stats Harpiary: A 90/130/85/45/75/85 (510, sterke en stevige fysieke aanvaller), B 80/120/70/45/70/125 (510, snelle aanvaller; die rol hebben Volugo en Terroraxe al). Advies: A.
+  - Abilities: A Rufflet Keen Eye / Sheer Force → Harpiary Tough Claws / Stakeout (contactmoves ×1,3 / dubbele schade op wie net wordt ingewisseld), B hele lijn Keen Eye / Sheer Force, zoals het origineel. Advies: A.
+  - Evolutie: lv 34, zoals het origineel.
+  - Categorie: A Eaglet / Iron Talon, B Eaglet / Harpy. Advies: A.
+  - Maten: Rufflet gelijk aan het origineel, Harpiary 1,6 m / 65,0 kg (zwaarder dan Braviary door het staal).
+  - Signature move Harpiary: A **Iron Talons** (Steel, fysiek, 65, 100%, 10 PP, contact, bij de evolutie; dubbele kracht als het doel op de helft van zijn HP of lager zit, zoals Brine), B geen. Advies: A.
+- **Open:** ronde 1 en de lore; daarna Pokédex, learnsets, TM's en egg moves.
+
 ### Solclipse (evolutie van Solrock, zonsverduistering; Rock/Cosmic)
 - **Al besloten (17 nov–20 dec, `IDEEEN.md` → Cosmic-lijnen, `sprites/solrock_evo/SPEC.md`, `COSMIC.md`):** Rock/Cosmic, zweeft. Jordi, 22 nov: "het gaat er vooral om dat Solrock echt een meteoor is die aan elkaar vast zit en dat deze nu veel meer losgaat, dus de stenen zijn echt los en zweven eromheen" · "Punten afbreken ook wel een goed idee, ouder en gehavender ook". Signature Totality (status, werkt als Reflect: supereffectief wordt neutraal, 5 beurten) zit in de code. Tegenhanger: Lunacrim (Lunatone, nog te bespreken).
 - **Technische velden (Claude, 21 dec):** catch rate 30, EXP 250 (tussen Gigalith en Rhyperior); van Solrock zelf: Fast, 25 cycli, genderloos, egg group Mineral. In de ROM en de battle sim. Genderloos, dus geen egg moves.

@@ -7483,3 +7483,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1641] - Poliwag-lijn (regional): voorstellen ronde 1
 - Besluiten van november gebundeld, waarden van het origineel, zwaktes uit de typetabel en eerste voorstellen plus lore in `POKEMON.md` → Poliwag-lijn (open). Alleen documenten.
+
+### [v.0.0.1642] - Rufflet-lijn (regional): voorstellen ronde 1
+- Besluiten van november gebundeld, waarden van het origineel en eerste voorstellen voor Rufflet (regional) en Harpiary in `POKEMON.md` → Rufflet-lijn (open). Alleen documenten.

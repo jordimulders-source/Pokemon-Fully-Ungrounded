@@ -47,6 +47,21 @@ Versie 2 (`r2/overworld/vel_v2.png`, `*_v2_standen.png`): kolommen uit het midde
 Jordi over v2: "schouders lijken bij A wederom afgekapt", "a lijkt wel goed bij de vrouw, al is ze wat smal nu? en de man is ietwat gek qua verhouding? ze zijn ook allemaal langer dan norman en flannery?" Versie 3 (`ow_v3.py`, `r2/overworld/vel_v3.png`): vak 32x32, geen kolommen weg, geen trapje van schouder/arm weg; lang (24/26) en kort (22/23). Gemeten: 208 van de 239 staande mensen in de repo zijn 19-21 hoog, breedte 14 (120x) of 16; alle gemeten gym leaders/Elite Four 19-21; uitschieters N 29, Ghetsis 26, Colress 25. Jordi: N, Ghetsis en Colress komen niet uit Gen 3, "dus dan zijn deze nog niet goed genoeg": maat is 19-21 hoog, 14-16 breed. Proef d in `PROMPTS.md` volgt de opzet van de Hiker (die kwam op 14x21 uit Gemini): één Emerald-persoon in drie vakken van 16x32.
 **Resultaat proef d:** allebei meteen 14x21 op een zuiver raster (22,2 beeldpixels). `ow_d.py` neemt elke pixel over (15 kleuren) en maakt de zes loopframes: `r2/overworld/v1d_overworld.png`, `m2d_overworld.png` (144x32, klaar voor de game), vellen `vel_d.png` en `vel_d_emerald.png`, `loop_d.gif`. Enige ingreep: de oogjes op zijn slaapmasker van halve naar hele pixels. Wacht op Jordi; nog niet in de ROM.
 
+## Ronde 3 (22 dec): negen protagonisten, tussen ronde 1 en 2 in
+Jordi: "ok we hebben de methode [...] wil vandaag nog de 9 protags afmaken". Ontwerpen van Claude, nog niet beoordeeld; werktitels. Prompts en bijlagen in `r3/` (`PROMPTS.md`, `maak.py`), vakkenrecept voor front (64x64), rug met worp (4 vakken) en overworld (3 vakken). De rug-prompt met vier vakken is nog niet bewezen.
+
+| Nr | Werktitel | Grote vorm | Kleuren |
+|---|---|---|---|
+| M1 blond | De Kraag | reuzenkraag tot voorbij de oren | kobalt, geel |
+| M2 zwart | De Tuinbroek | dreads als fontein, wijde tuinbroek | oranje, paars |
+| M3 mestizo | De Sjerp | lange sjerp met twee zwaaiende einden | zeegroen, wit, koraal |
+| M4 bruin/groen | De Jaspanden | lange open jas met twee punten | bladgroen, creme, roest |
+| V1 blond | De Ballonmouw | bolle mouwen, dikke vlecht | roze, navy |
+| V2 zwart | De Jumpsuit | twee afro-puffs, klokpijpen | geel, hemelsblauw |
+| V3 mestiza | De Scheve Jas | jas schuin afgesneden tot de knie | rood, wit, zwart |
+| V4 bruin/groen | De Trui | reuzentrui van een schouder | lila, mint |
+| Alien | De Bezoeker | veel te groot kantoorpak | mosterd, lila, turquoise |
+
 ## Techniek
 - Gemini tekende ronde 1 op een raster van ±8 beeldpixels (128×128): halveren past in 64×64.
 - `playerGender` blijft M/V (teksten gebruiken het overal); het uiterlijk komt in een nieuw veld achteraan SaveBlock1.

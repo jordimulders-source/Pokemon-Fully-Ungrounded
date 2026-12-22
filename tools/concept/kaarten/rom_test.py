@@ -2,7 +2,8 @@
 python3.11 tools/concept/kaarten/rom_test.py bouw <werkmap>  |  beeld <werkmap> <kaart> x y ...
 Alle aangeraakte bestanden worden daarna teruggezet; pokeemerald.gba daarna opnieuw bouwen."""
 import sys,os,subprocess,json,numpy as np
-R=os.path.normpath(os.path.dirname(os.path.abspath(__file__))+'/../../..')+'/'; D=R+'docs/concept/kaarten/proto3/data/'; K=['zoutvlakte','paaldorp','terrassenstad','ruines','watervalstad']
+R=os.path.normpath(os.path.dirname(os.path.abspath(__file__))+'/../../..')+'/'; RONDE=os.environ.get('RONDE','proto3'); D=R+f'docs/concept/kaarten/{RONDE}/data/'      # RONDE=proto4 voor de plekken van Sielo
+ST={'proto3':{'zoutvlakte':(20,26),'paaldorp':(22,15),'terrassenstad':(22,44),'ruines':(21,45),'watervalstad':(7,48)},'proto4':{'startstad':(28,53),'hoogvlakte':(57,28),'rode_lagune':(11,25),'sneeuwbergen':(25,47)}}[RONDE]; K=list(ST)
 RAAK=['src/tilesets.c','include/tilesets.h','data/layouts/layouts.json','data/maps/TestMap/map.json','data/maps/TestMap/scripts.inc']
 def zet(w):
     from PIL import Image
@@ -20,7 +21,9 @@ def zet(w):
 const struct Tileset gTileset_Proto_{k}{s} = {{ .isCompressed = FALSE, .isSecondary = {'TRUE' if s else 'FALSE'}, .tiles = sT_{k}{s}, .palettes = (const u16 (*)[16])sP_{k}{s}, .metatiles = sM_{k}{s}, .metatileAttributes = sA_{k}{s}, .callback = NULL }};\n'''; h+=f'extern const struct Tileset gTileset_Proto_{k}{s};\n'
         lay+=',\n    '+json.dumps(dict(id=f'LAYOUT_PROTO_{k.upper()}',name=f'Proto_{k}_Layout',width=W,height=H,primary_tileset=f'gTileset_Proto_{k}0',secondary_tileset=f'gTileset_Proto_{k}1',border_filepath=o+'_border.bin',blockdata_filepath=o+'_map.bin',layout_version='emerald'))
     open(R+RAAK[0],'a').write(c); s=open(R+RAAK[1]).read(); i=s.rindex('#endif'); open(R+RAAK[1],'w').write(s[:i]+h+s[i:]); i=L.rindex(']'); open(R+RAAK[2],'w').write(L[:i].rstrip()+lay+'\n  '+L[i:])
-    j=json.load(open(R+RAAK[3])); j['connections']=None; j['object_events']=j['warp_events']=j['bg_events']=[]; j['show_map_name']=False; json.dump(j,open(R+RAAK[3],'w'),indent=2)
+    j=json.load(open(R+RAAK[3])); j['connections']=None; j['object_events']=j['warp_events']=j['bg_events']=[]; j['show_map_name']=False
+    if (q:=os.environ.get('MONS')): j['object_events']=[dict(graphics_id=f'OBJ_EVENT_GFX_SPECIES({n.upper()})',x=x,y=y,elevation=3,movement_type='MOVEMENT_TYPE_FACE_'+('DOWN','UP','LEFT','RIGHT')[r],movement_range_x=0,movement_range_y=0,trainer_type='TRAINER_TYPE_NONE',trainer_sight_or_berry_tree_id='0',script='0x0',flag='0') for n,x,y,r in json.load(open(D+q+'/pokemon.json'))]      # MONS=<kaart>: de Pokémon van die kaart als echte objecten (alleen die kaart bekijken)
+    json.dump(j,open(R+RAAK[3],'w'),indent=2)
     s=open(R+RAAK[4]).read().replace('TestMap_MapScripts::\n\t.byte 0','TestMap_MapScripts::\n\tmap_script MAP_SCRIPT_ON_TRANSITION, TestMap_Proto\n\t.byte 0\nTestMap_Proto:\n\tsetmaplayoutindex VAR_0x8009\n\tend',1); open(R+RAAK[4],'w').write(s)
 def terug():
     subprocess.run(['git','checkout','--']+RAAK,cwd=R,check=True)
@@ -29,8 +32,7 @@ if __name__=='__main__':
     w=sys.argv[2]
     if sys.argv[1]=='bouw':
         if subprocess.run(['git','diff','--quiet','--']+RAAK,cwd=R).returncode: sys.exit('RAAK-bestanden zijn al gewijzigd')
-        st={'zoutvlakte':(20,26),'paaldorp':(22,15),'terrassenstad':(22,44),'ruines':(21,45),'watervalstad':(7,48)}
-        try: zet(w); subprocess.run([sys.executable,R+'tools/grounded/maptools/testrom.py',w]+[f'setvar VAR_0x8009, LAYOUT_PROTO_{k.upper()}; warpsilent MAP_TEST_MAP, {st[k][0]}, {st[k][1]}; waitstate' for k in K],check=True)
+        try: zet(w); subprocess.run([sys.executable,R+'tools/grounded/maptools/testrom.py',w]+[f'setvar VAR_0x8009, LAYOUT_PROTO_{k.upper()}; warpsilent MAP_TEST_MAP, {ST[k][0]}, {ST[k][1]}; waitstate' for k in K],check=True)
         finally: terug()
     else:
         sys.path.insert(0,R+'tools/grounded/maptools'); from emu import *

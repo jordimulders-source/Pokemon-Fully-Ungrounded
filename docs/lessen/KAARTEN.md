@@ -94,3 +94,9 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **De stijl van proto3 is de basis (Jordi, 22 dec: "met deze stijl kunnen we vooruit").** Feedback per kaart staat in `proto3/README.md`.
 - **Niet té geometrisch (Jordi, 22 dec: "dingen té geometrisch maken wordt sws een aandachtspunt"):** geen perfecte driehoeken (zouthopen), achthoekige eilanden of rechthoekige meren; geef oevers per rij een eigen grens (`OEVER`/`EILAND` in `waterval.py`).
 - **Lantaarns en palen naast het pad**, niet erop. Smalle paden: `soort='keienvol'`, anders blijft alleen het midden met steen gevuld en lijkt het een ladder.
+
+### Plekken van Sielo (proto4, 22 dec)
+- **Dieren op een kaart zijn Pokémon:** nooit een gewoon dier tekenen (flamingo's in de rode lagune → Flamigo). Gebruik `graphics/pokemon/<naam>/overworld.png` via `k.mensen('pokemon/<naam>',x,y,richting)`; het worden objecten, geen tegels, max 16 tegelijk rond de speler (speler en NPC's tellen mee).
+- Trek paden met `door()` tot in de trap, anders stoppen ze ervoor. Laat een klif schuin oplopen in de bovenste klif, geen kaarsrechte zijkant.
+- Smalle paden: `keienvol`, niet `incavlak` (dat toont dan alleen het gebarsten midden).
+- Een stad past alleen met weinig huismodellen met hetzelfde dak en dezelfde trim; letters en kleine details beschermen met `bescherm`, anders verminkt het samenvoegen ze.

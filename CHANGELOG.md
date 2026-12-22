@@ -8095,7 +8095,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1773] - Dembow v3: old-school reggaetonklank
 - `MUS_FU_DEMBOW` (616): drogere drums met om de vier maten een andere snare, timbalelijn, bas op het ritme van de klap, eigen riff in D-mineur. Preview `fu_dembow_ritme_v3.mp3`.
 
-### [v.0.0.1774] - Testkaarten in de eigen stijl die echt in de game passen
+### [v.0.0.1774] - TM-iconen: de originele schijf terug, met een schone rand
+- Jordi over de schijven met typesymbool: "dit is niet netter, omdat een tm toch een iconisch icoon is". Die zijn uit de ROM.
+- Het originele TM- en HM-icoon staat terug. Alleen de rand is opgeruimd: daar zaten lichtgrijze pixels in die op een donkere achtergrond als losse stipjes zichtbaar waren. De schijf en de kleuren per type zijn ongewijzigd.
+- Vergelijking: `docs/concept/interface/menus_r1/tm_iconen_r2.png` (origineel, schone rand = in de ROM, schone rand met onze typekleuren).
+
+### [v.0.0.1775] - Testkaarten in de eigen stijl die echt in de game passen
 - Vier testkaarten in de eigen stijl van Sielo (`docs/concept/kaarten/proto3/`): spoordorp op een zoutvlakte, paaldorp in de jungle, Inca-terrassenstad en verlaten ruïnes met de slapende Huacasa.
 - Nieuwe omzetter (`tools/concept/kaarten/gba.py`): elke kaart blijft binnen 1024 tegels, 13 paletten en 1024 metatiles, en het beeld wordt uit die GBA-bestanden teruggelezen. De watervalstad van ronde 2 gebruikte nog 1478 tegels en 29 paletten.
 - Alle vier tijdelijk in de ROM gezet en in de emulator belopen (`emulator.png`); daarbij gevonden en opgelost: speler verdween achter daken, en een dichte zwarte poort. De kaarten staan niet in de ROM.

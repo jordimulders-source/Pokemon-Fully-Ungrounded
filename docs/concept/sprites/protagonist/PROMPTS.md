@@ -141,3 +141,54 @@ GRAPHICS (same as image 2): each view fits in a box of 16 pixels wide and 32 pix
 
 AVOID: realistic or tall proportions, finer pixels than in image 2, the running pose of image 1, details that do not fit.
 ```
+
+# Overworld proef c (22 dec): alleen Flannery/Norman, personage helemaal in tekst
+Jordi: "nog 1 test draaien met alleen norman en flannery en dan prompts die accurater het personage beschrijven". Bijlage: alleen `r2/bijlage_ow_stijl.png`, nieuw gesprek per personage.
+
+## De Koffer (c)
+```
+The attached image shows two official Pokémon Emerald overworld people, enlarged 18 times, each from the front, from behind and from the side. Use it ONLY as a reference for the GRAPHICS: size, pixel size, chibi proportions, simple dot eyes, outline, shading and the three viewing angles. Do not copy anything about those two people.
+
+Draw the overworld sprite of a completely different person with the same graphics: three views of the SAME person, side by side on one baseline:
+1. facing down: straight front view, both eyes visible;
+2. facing up: straight back view, no face visible;
+3. facing left: pure side view, one eye visible.
+
+THE PERSON: an adult woman who is dressed as her own hard-shell travel suitcase.
+SKIN: light. EYES: dark blue.
+HAIR: warm blond, smooth and rounded on top. Cut very short on one side, with the ear visible; on the other side one long straight lock hangs down past the chin and ends in a sharp point. In the front view the long lock is on the viewer's left, in the back view on the viewer's right, in the side view it hangs in front of the ear.
+CAPE: bright red, short, stiff and boxy, like a hard shell around her upper body. It lies OVER her shoulders and covers the chest, the upper arms and the back, all the way around, and ends at the waist. It is wider at the bottom than at the top. In the front view it is closed at the neck and opens in the middle in a narrow upside-down V that shows a little cream below. In the back view it is one closed red shape. Two or three dark red horizontal lines run all the way around it, like the ridges of a suitcase.
+SHOULDERS: on each shoulder, on top of the red cape, one square cream-colored block with a brown outline, like the corner protectors of a suitcase, sticking out to the side.
+BELOW THE CAPE: cream sleeves with small light hands just visible under the edge of the cape, a cream waist, one completely red leg and one completely cream leg. In the front view the red leg is on the viewer's left, in the back view on the viewer's right.
+BOOTS: thick bright red ankle boots with tiny black wheels under the soles.
+
+SIZE (very important): exactly as small as the people in the attachment. From the top of the hair to the soles she is 21 pixels tall: 11 pixels for the head with hair, 10 pixels for everything below it. Each view is at most 16 pixels wide, hands included.
+
+GRAPHICS: each eye is exactly 1 pixel wide and 2 pixels tall, one dark color, no white, no mouth, no nose. Standing still, both feet on the ground, arms down at the sides, empty hands. Very large, chunky pixels exactly like in the attachment. At most 15 flat colors, 2 to 3 shades per material, dark outline, no gradients, no anti-aliasing. Show it enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no text.
+
+AVOID: a superhero or knight cape hanging behind the back, armor, a dress, a cape longer than the waist, realistic or tall proportions, finer pixels than in the attachment, details that do not fit.
+```
+
+## De Jetlag (c)
+```
+The attached image shows two official Pokémon Emerald overworld people, enlarged 18 times, each from the front, from behind and from the side. Use it ONLY as a reference for the GRAPHICS: size, pixel size, chibi proportions, simple dot eyes, outline, shading and the three viewing angles. Do not copy anything about those two people.
+
+Draw the overworld sprite of a completely different person with the same graphics: three views of the SAME person, side by side on one baseline:
+1. facing down: straight front view, both eyes visible;
+2. facing up: straight back view, no face visible;
+3. facing left: pure side view, one eye visible.
+
+THE PERSON: an adult Black man, Afro-South American, still dressed for a long night flight.
+SKIN: dark brown on the face, ears and hands, with an even darker brown for the shadow. EYES: black.
+HAIR: black with a dark grey highlight on top, a tall flat-top with a flat upper edge and straight sides, like a block, leaning slightly to one side: in the front view the highest corner is on the viewer's left, in the back view on the viewer's right.
+SLEEP MASK: a hot pink sleep mask pushed up on his forehead, below the hair and above his own eyes, about 3 pixels tall. Two small black curved lines are drawn on it, like two closed sleeping eyes. A thin hot pink band runs from the mask around the whole head and is visible in the side view and in the back view. His own dark brown forehead and his own black eyes are visible below the mask.
+JACKET: turquoise and puffy, very short, ending at the waist, with long sleeves. Its collar is one gigantic smooth, thick, round turquoise neck pillow that lies around the neck like a ring, as wide as the shoulders and touching the chin in the front view. In the back view the collar is one big plump roll that hides the neck.
+TROUSERS: hot pink, shiny and very wide, like balloons, narrow at the ankles, with one thin turquoise stripe down the outside of the leg.
+SHOES: big, round, fluffy white slippers with a light grey shadow and a dark sole.
+
+SIZE (very important): exactly as small as the people in the attachment. From the top of the hair to the soles he is 22 pixels tall: 12 pixels for the head with hair, 10 pixels for everything below it. Each view is at most 16 pixels wide, hands included.
+
+GRAPHICS: each eye is exactly 1 pixel wide and 2 pixels tall, one dark color, no white, no mouth, no nose. Standing still, both feet on the ground, arms down at the sides, empty hands. Very large, chunky pixels exactly like in the attachment. At most 15 flat colors, 2 to 3 shades per material, dark outline, no gradients, no anti-aliasing. Show it enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no text.
+
+AVOID: light skin, a cap, a visor or a plain headband instead of the sleep mask, a hood, round hair, realistic or tall proportions, finer pixels than in the attachment, details that do not fit.
+```

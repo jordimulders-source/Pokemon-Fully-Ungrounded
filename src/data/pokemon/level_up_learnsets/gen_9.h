@@ -26580,9 +26580,20 @@ static const struct LevelUpMove sHitmonchanRegionalLevelUpLearnset[] = { // VOOR
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_END
 };
-static const struct LevelUpMove sRotomDjLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
-    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+static const struct LevelUpMove sRotomDjLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_DOUBLE_TEAM),
+    LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
+    LEVEL_UP_MOVE( 5, MOVE_THUNDER_SHOCK),
+    LEVEL_UP_MOVE(10, MOVE_CONFUSE_RAY),
+    LEVEL_UP_MOVE(15, MOVE_CHARGE),
+    LEVEL_UP_MOVE(20, MOVE_ELECTRO_BALL),
+    LEVEL_UP_MOVE(25, MOVE_THUNDER_WAVE),
+    LEVEL_UP_MOVE(30, MOVE_SHOCK_WAVE),
+    LEVEL_UP_MOVE(35, MOVE_HEX),
+    LEVEL_UP_MOVE(40, MOVE_SUBSTITUTE),
+    LEVEL_UP_MOVE(45, MOVE_TRICK),
+    LEVEL_UP_MOVE(50, MOVE_DISCHARGE),
+    LEVEL_UP_MOVE(55, MOVE_UPROAR),
     LEVEL_UP_END
 };
 static const struct LevelUpMove sRegiaquaLevelUpLearnset[] = {

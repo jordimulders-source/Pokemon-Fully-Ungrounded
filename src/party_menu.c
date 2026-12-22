@@ -7048,19 +7048,19 @@ void ItemUseCB_FormChange_ConsumedOnUse(u8 taskId, TaskFunc task)
 // Project Grounded: losse Rotom-apparaten (Key Items uit Lilycove). Het apparaat geeft Rotom
 // die vorm; is Rotom al die vorm, dan wordt hij weer gewone Rotom. Hergebruikt de vormwissel en
 // de signature moves van de Rotom Catalog (FORM_CHANGE_ITEM_USE_MULTICHOICE).
-static const u16 sRotomApplianceMoves[] = {ROTOM_BASE_MOVE, ROTOM_HEAT_MOVE, ROTOM_WASH_MOVE, ROTOM_FROST_MOVE, ROTOM_FAN_MOVE, ROTOM_MOW_MOVE};
-static const u16 sRotomApplianceSpecies[] = {SPECIES_ROTOM, SPECIES_ROTOM_HEAT, SPECIES_ROTOM_WASH, SPECIES_ROTOM_FROST, SPECIES_ROTOM_FAN, SPECIES_ROTOM_MOW};
+static const u16 sRotomApplianceMoves[] = {ROTOM_BASE_MOVE, ROTOM_HEAT_MOVE, ROTOM_WASH_MOVE, ROTOM_FROST_MOVE, ROTOM_FAN_MOVE, ROTOM_MOW_MOVE, ROTOM_DJ_MOVE};
+static const u16 sRotomApplianceSpecies[] = {SPECIES_ROTOM, SPECIES_ROTOM_HEAT, SPECIES_ROTOM_WASH, SPECIES_ROTOM_FROST, SPECIES_ROTOM_FAN, SPECIES_ROTOM_MOW, SPECIES_ROTOM_DJ};
 
 bool32 IsRotomApplianceItem(u16 itemId)
 {
-    return itemId >= ITEM_MICROWAVE_OVEN && itemId <= ITEM_LAWN_MOWER;
+    return (itemId >= ITEM_MICROWAVE_OVEN && itemId <= ITEM_LAWN_MOWER) || itemId == ITEM_BOOMBOX;
 }
 
 void ItemUseCB_RotomAppliance(u8 taskId, TaskFunc task)
 {
-    struct Pokemon *mon = &gPlayerParty[gPartyMenu.slotId];
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
     u32 currentSpecies = GetMonData(mon, MON_DATA_SPECIES);
-    u32 targetSpecies = currentSpecies;
+    bool32 changed = FALSE;
     u32 form = GetItemSecondaryId(gSpecialVar_ItemId);
 
     if (form >= 1 && form < ARRAY_COUNT(sRotomApplianceSpecies)
@@ -7073,17 +7073,17 @@ void ItemUseCB_RotomAppliance(u8 taskId, TaskFunc task)
         gSpecialVar_0x8000 = sRotomApplianceMoves[form];
         u16 savedItemId = gSpecialVar_ItemId;
         gSpecialVar_ItemId = ITEM_ROTOM_CATALOG;
-        targetSpecies = GetFormChangeTargetSpecies(mon, FORM_CHANGE_ITEM_USE_MULTICHOICE);
+        changed = TryFormChange(mon, FORM_CHANGE_ITEM_USE_MULTICHOICE, B_TRAINER_PLAYER); // slaat de vorm op en herberekent de stats
         gSpecialVar_ItemId = savedItemId;
     }
 
-    if (targetSpecies != currentSpecies)
+    if (changed)
     {
         gPartyMenuUseExitCallback = TRUE;
         SetWordTaskArg(taskId, tNextFunc, (u32)task);
         gTasks[taskId].func = Task_TryItemUseFormChange;
         gTasks[taskId].tState = 0;
-        gTasks[taskId].tTargetSpecies = targetSpecies;
+        gTasks[taskId].tTargetSpecies = GetMonData(mon, MON_DATA_SPECIES);
         gTasks[taskId].tAnimWait = 0;
     }
     else

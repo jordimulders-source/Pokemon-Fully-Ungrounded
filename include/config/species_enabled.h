@@ -506,7 +506,8 @@
 #define FU_GRIMER_ALOLA                  FALSE // Alolan Grimer en Muk
 #define FU_VOLTORB_HISUI                 FALSE // Hisuian Voltorb en Electrode
 #define FU_MAROWAK_ALOLA                 FALSE // Alolan Marowak
-#define FU_TYROGUE_HITMONLEE_HITMONCHAN  FALSE // Tyrogue, Hitmonlee en Hitmonchan (alleen Hitmontop blijft)
+#define FU_TYROGUE                       TRUE  // Tyrogue (Jordi, 22 dec); wordt Hitmonlee/Hitmonchan (regional) of Hitmontop
+#define FU_HITMONLEE_HITMONCHAN          FALSE // gewone Hitmonlee en Hitmonchan (alleen de regionale vormen en Hitmontop blijven)
 #define FU_WEEZING_GALAR                 FALSE // Galarian Weezing
 #define FU_TAUROS_PALDEA                 FALSE // Paldean Tauros (3 vormen)
 #define FU_WOOPER_PALDEA                 FALSE // Paldean Wooper en Clodsire

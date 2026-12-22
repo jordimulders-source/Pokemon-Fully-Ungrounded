@@ -7665,7 +7665,18 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe items Green, Black en Blue Nectar (eigen kleuren): alle zeven vormen wisselen onderling. Getest in de emulator (Baile → samba, tango → cumbia; op de eigen vorm geen effect). Nog niet te vinden in de wereld.
 - Learnset van de andere Oricorio's plus Petal Dance lv 52 (samba) en Aqua Step lv 28 (cumbia); TM's plus Giga Drain/Solar Beam/Energy Ball, Snarl/Dark Pulse/Knock Off en Scald/Surf; egg moves gelijk.
 
-### [v.0.0.1683] - Rufflet-lijn (regional): Harpiary met Iron Talons in de ROM, lore en Pokédex
+### [v.0.0.1683] - Hitmonlee en Hitmonchan (regional): ronde 1 in de ROM, Bicycle Kick en Ice Breaker, Tyrogue terug
+- Jordi: "A, nieuwe ability is overkill? Gewoon bestaande. Signature moves wel prima Glassblown en sculpture"; lore vastgelegd in `POKEMON.md`. Glass cannons met het totaal van het origineel (455): Hitmonlee 45/140/40/35/60/135 (Reckless / Unburden), Hitmonchan 50/145/45/35/65/115 (Iron Fist / Inner Focus).
+- Nieuwe moves met eigen animatie r1 (wachten op Jordi): **Bicycle Kick** (Fire 130, 90%; halve HP kwijt bij een misser) en **Ice Breaker** (Ice 110; eigen Defense -1; een slaande ijskubus, zoals zijn vuist).
+- Tyrogue staat weer in de ROM en evolueert op lv 20 naar Hitmonlee (regional), Hitmonchan (regional) of Hitmontop. `FU_TYROGUE_HITMONLEE_HITMONCHAN` is gesplitst in `FU_TYROGUE` (aan) en `FU_HITMONLEE_HITMONCHAN` (uit).
+- Pokédex, learnsets en TM's voorgesteld (ronde 2, open).
+
+### [v.0.0.1684] - DJ Rotom in de ROM, Boombox, en de Rotom-apparaten gerepareerd
+- Jordi: "Zoals de andere Rotom, qua ability en geen signature move. Flash Cannon". Stats 50/65/107/105/107/86 (HP/Atk/Def/SpA/SpD/Spe), Levitate, Plasma, 0,3 m / 0,3 kg, learnset en TM's van Rotom. Eigen cry (`CRY_ROTOM_DJ`) en hij zweeft nu. Pokédextekst nog `// VOORLOPIG`.
+- Nieuw Key Item Boombox (₽3000): Rotom wordt DJ Rotom en leert Flash Cannon; nog eens gebruiken maakt er weer gewone Rotom van. Icoon: `tools/grounded/rotom_appliance_icons.py`.
+- **Bug opgelost:** Microwave Oven, Washing Machine, Refrigerator, Electric Fan en Lawn Mower gaven sinds de expansion-update wel de move, maar niet de vorm. In de emulator getest met Boombox en Lawn Mower.
+
+### [v.0.0.1685] - Rufflet-lijn (regional): Harpiary met Iron Talons in de ROM, lore en Pokédex
 - Jordi: "Harpiary moet een unieke build tov Braviary zijn, maar idd zelfde stat totaal. Verder prima, bedenk jij maar lore". In de ROM en de battle sim: Keen Eye / Sheer Force → Tough Claws / Stakeout, lv 34, Eaglet / Iron Talon, maten, technische velden, lore en Pokédex.
 - Stats Harpiary nu een trage, gepantserde beuker: 80/135/115/40/85/55 (HP/Atk/Def/SpA/SpD/Spe, 510). Stats, learnsets, TM's en egg moves staan als `// VOORLOPIG` (`POKEMON.md` → Rufflet-lijn).
 - Nieuwe signature **Iron Talons** (Steel, fysiek, 65, 100%, 10 PP; dubbele kracht op de helft van de HP of lager; test `fu_iron_talons.c`) met eigen animatie r1: vier stalen klauwen grijpen, en knijpen door als de kracht verdubbelt. Wacht op Jordi.

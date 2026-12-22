@@ -6,6 +6,7 @@ Jordi: "draai als je de analyse klaar hebt dezelfde maar dan met alle pokemon in
 - **Sets:** ±45 per soort plus drie verfijnrondes; signature move verplicht bij de nieuwe soorten.
 - **Beperking:** 1v1 zegt weinig over teamgevechten. Focus Sash (209 sets) en Eviolite (184 sets) zijn hier sterker dan in een team.
 - Vervangt voor conclusies `TOERNOOI.md` (alleen de 137 nieuwe, avondklok, slechtere sets).
+- **Na dit toernooi gewijzigd:** Kricketune, Ledian, Mightyena, Delibird, Solrock, Lunatone, Octillery en Banette hebben lagere stats (`docs/concept/POKEMON.md`, onderaan); hun cijfers hieronder zijn van ervoor.
 - Vetgedrukt = nieuw. Opnieuw draaien: `tools/grounded/toernooi/README.md`.
 
 | # | Pokémon | Type | Tier | Elo | % | W-V-G | Item | Ability | Moves | Beste winst | Beste verlies |

@@ -1652,3 +1652,19 @@ tijdelijk vervangen. Elk heeft in de nieuwe regio een eigen plek nodig (`IF_IN_M
 - Kecleon → leguaan-evolutie (nieuw, Jordi 9 nov): op de Galápagos-locatie.
 - Alolan Exeggutor (Exeggcute): was Route 119; nu tijdelijk level-up met een Dragon-type in het team. Plek: de
   waspalmenvallei (zie "Bestaande soorten in de regio").
+
+## Ungrounded-buffs verlaagd bij soorten met een nieuwe evolutie (22 dec)
+Jordi: "haal alle pokemon die in ungrounded gebuffed zijn 30% van hun buff aan BST weg", "die nu een nieuwe evo hebben he". Aanleiding: met Eviolite waren ze in het 1v1-toernooi soms even sterk als hun evolutie. Eraf naar verhouding van de stats die Ungrounded verhoogde (afgerond). Deze waarden vervangen oudere vermeldingen hierboven.
+
+| Pokémon | Origineel | Ungrounded | Nu | Eraf | Stats nu (HP/Atk/Def/SpA/SpD/Spe) | 1v1 voor → na |
+|---|---|---|---|---|---|---|
+| Kricketune | 384 | 484 | 454 | 30 | 84/99/65/55/65/86 | 77,4% → 70,8% |
+| Ledian | 390 | 455 | 435 | 20 | 55/89/50/35/110/96 | 56,0% → 51,1% |
+| Mightyena | 420 | 485 | 465 | 20 | 80/104/70/60/71/80 | 69,9% → 66,4% |
+| Delibird | 330 | 380 | 365 | 15 | 45/76/45/65/45/89 | 33,8% → 31,0% |
+| Solrock | 460 | 500 | 488 | 12 | 90/120/102/55/91/30 | 70,3% → 68,2% |
+| Lunatone | 460 | 490 | 481 | 9 | 90/55/108/104/94/30 | 74,9% → 74,0% |
+| Octillery | 480 | 500 | 494 | 6 | 96/85/75/118/75/45 | 73,0% → 71,6% |
+| Banette | 455 | 475 | 469 | 6 | 64/115/74/63/71/82 | 82,4% → 81,8% |
+
+Geen BST-buff in Ungrounded, dus ongewijzigd: Hitmontop, Tyrogue, Mime Jr., Smoochum, Sunflora, Dunsparce, Bibarel, Emolga. De evoluties zelf zijn niet gewijzigd.

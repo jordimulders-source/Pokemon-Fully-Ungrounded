@@ -7472,5 +7472,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1637] - Abra-lijn (regional): lore en voorstellen ronde 2
 - Lore van Jordi voor Abra, Kadabra en Alakazam vastgelegd; voorstellen voor abilities, een signature move met kaarten en Pokédex in `POKEMON.md` → Abra-lijn (open). Alleen documenten.
 
-### [v.0.0.1638] - Dustly-lijn: vergeleken met Toedscool en Wiglett, voorstellen ronde 1
+### [v.0.0.1638] - Lotad-lijn (gaucho): voorstellen ronde 1
+- Uitgangspunt uit de repo, technische velden en voorstellen voor stats, abilities, evolutie, signature Malambo, categorie, maten en lore in `POKEMON.md` → Lotad-lijn (open). Alleen documenten.
+
+### [v.0.0.1639] - Staryu-lijn (regional): voorstellen ronde 1
+- Besluiten van november gebundeld, waarden van het origineel en eerste voorstellen (abilities, stats, evolutie, categorie, signature move) in `POKEMON.md` → Staryu-lijn (open). Alleen documenten.
+
+### [v.0.0.1640] - Dustly-lijn: vergeleken met Toedscool en Wiglett, voorstellen ronde 1
 - Gemeten wat gelijk blijft tussen Tentacool/Toedscool en Diglett/Wiglett (`docs/lessen/TRAINERS.md` → Convergente soorten). Voorstellen voor stats, abilities, evolutie, categorie, maten en Pokédex in `POKEMON.md` → Dustly-lijn (open). Alleen documenten.

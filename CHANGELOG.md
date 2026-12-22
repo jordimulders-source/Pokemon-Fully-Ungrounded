@@ -7907,3 +7907,13 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Teksten van het teamscherm en de statnamen (Max HP, Attack, Sp. Atk, ...) in gewone letters.
 - Opgelost: Select (hele team genezen) liep in de code door naar het wisselen van partnerteam; er ontbrak een `break`.
 - Code: `src/fu_party.c`, haakjes in `src/party_menu.c`. Beeld: `docs/concept/interface/menus_r1/team_in_de_game.png`.
+
+### [v.0.0.1735] - Statusscherm in de nieuwe stijl: alles op één beeld
+- Laatste van de menu's uit ronde 1 (na startmenu, Pokédex, tas en team), volgens de schets `stat.png`.
+- **Altijd in beeld:** de Pokémon, level met EXP-balk, status, types, ability, helditem en de vier moves in hun typekleur met PP.
+- **Vier tabbladen** met links/rechts of L/R: Stats (balken op basis van het level: vol = base stat 180), IVs (S t/m F), EVs, Info (nummer, nature met wat hij doet, waar gevangen, OT, EXP tot het volgende level, wat de ability doet). Stats die door de nature stijgen zijn rood, die dalen blauw.
+- **A** = moves bekijken (power, accuracy, categorie, uitleg) en verplaatsen; **Start** = move opnieuw leren; **Select** op het Info-tabblad = hernoemen; omhoog/omlaag = volgende Pokémon.
+- Een nieuwe move leren: de nieuwe move staat boven de vier oude, in hetzelfde scherm.
+- Weg: de contestpagina en het aantal ribbons. Markeringen (pc) staan er alleen als er een gezet is.
+- Geldt overal: veld, gevecht, wilde Pokémon (L), pc, move relearner.
+- Code: `src/pokemon_summary_screen.c` opnieuw opgebouwd (4887 → ±2050 regels), `FuTypeButton` in `src/fu_ui.c`. Beeld: `docs/concept/interface/menus_r1/status_in_de_game.png`.

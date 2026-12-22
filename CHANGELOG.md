@@ -7608,7 +7608,20 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1669] - Pincurchin (regional): helemaal compleet
 - Jordi: "Akkoord, Pincurchin is compleet" (lore, Pokédex, learnset, TM's en egg moves). Alleen documenten.
 
-### [v.0.0.1670] - Staryu-lijn (regional) helemaal compleet
+### [v.0.0.1670] - Gevechtsintro Mamallpa r3: de berg verandert vloeiend (22 dec)
+- Jordi over r2: "Hoe de berg Mamallpa wordt gaat misschien iets te haperend. Is daar iets aan te doen of zeg je dat wordt lastig".
+- Oorzaak: de berg wisselde in blokken van 8×8 pixels. Nu gaat het per pixel: een grillige, gloeiende rand trekt van de voet naar de top en daarachter komt Mamallpa tevoorschijn. Ook de barsten groeien per pixel. Volgorde, muziek en lengte (8,3 s) zijn gelijk gebleven.
+- Hersteld uit r2: bij de blauwe puls bleven er rode vierkantjes op haar kraag en rechterzij.
+- Techniek: 325 tiles met 10 mengpaletten, 18.250 pixels op een tijdlijst (±60 KB). Emulator: geen weggevallen beelden in beeld, kaart na het gevecht goed. Video: `docs/concept/intros/mamallpa/r3/`.
+
+### [v.0.0.1671] - Mime-lijn (regional): ronde 1 in de ROM, signature Bartitsu
+- Jordi: "Allemaal A. Benadruk in de lore dat het extreme gentleman zijn misschirn wel te veel. En Mime jr code niet aanpassen. In sielo alleen wordt die deze vorm".
+- In de ROM en de battle sim: Mr. Mime (regional) 60/95/75/60/80/90 en Mr. Prime 80/120/85/60/95/80 (HP/Atk/Def/SpA/SpD/Spe), Technician / Filter, Shadowboxer / Gentleman, maten, technische velden, Mr. Mime → Mr. Prime lv 42.
+- Mime Jr. met Mimic wordt in Sielo deze Mr. Mime (`REGION_SIELO`); zijn bestaande evoluties zijn ongewijzigd.
+- Nieuwe move Bartitsu (Fighting, fysiek, 80, 100%, 10 PP, `EFFECT_BARTITSU`): rekent met de hoogste Attack van gebruiker en doelwit, elk met zijn eigen Attack-stages. Eigen animatie r1 met de wandelstok (`docs/concept/moves/bartitsu/r1/`). Tests slagen.
+- Voorstellen ronde 2 (Pokédex, learnsets, TM's) in `POKEMON.md` → Mime-lijn (open).
+
+### [v.0.0.1672] - Staryu-lijn (regional) helemaal compleet
 - Jordi: "Akkoord" op ronde 2. In de ROM en de battle sim: Pokédex, learnsets en TM's; geen `// VOORLOPIG` meer. Geen egg moves (genderloos).
 - Staryu: 1 Tackle, Harden · 4 Fairy Wind · 7 Rapid Spin · 8 Confuse Ray · 12 Sweet Scent · 16 Swift · 24 Psybeam · 28 Dazzling Gleam · 32 Light Screen · 36 Power Gem · 40 Psychic · 44 Mystical Fire · 48 Recover · 52 Misty Terrain · 56 Strange Steam.
 - Starmie: 0 Decorate · 1 Decorate, Cosmic Power, Psyshock, Take Down · verder gelijk aan Staryu · 60 Future Sight.

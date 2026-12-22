@@ -7784,5 +7784,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1710] - Mamallpa: Return to Earth zonder heal, rug iets lager
 - Jordi: "too much for return to earth, doe maar alleen de revive en geen heal. Mamallpa klein beetje naar beneden nog". Return to Earth geeft na een KO alleen nog een uitgeschakelde teamgenoot terug met 1/2 HP; is er geen, dan is het een gewone aanval. De rugsprite staat 4 pixels lager, zodat hij niet meer boven het tekstvak zweeft.
 
-### [v.0.0.1711] - Mamallpa: animatie en rug goedgekeurd
+### [v.0.0.1711] - Gevechtsintro's Realm Trio r3: schaduwen en een inzoom
+- Jordi over r2: "De achtergronden zijn top, het idee met de schaduw van Kunturay is top, alleen het mist iets. De ogen passen niet echt." Richting: "een stuk achtergrond (...) waar dingen gebeuren, bijv de vlammen bij Yakuray en dat er dan een schaduw of een extreme inzoom ofzo is naar een gevechtstransitie", zonder "assets die knullig getekend zijn en niet lijken".
+- Achtergronden gelijk, ogen eruit. Kunturay: zijn schaduw schiet over de wolken naar de zon. Pumakay: stap voor stap groeit het bos naar je toe, dan valt zijn schaduw erover. Yakuray: blauwe vlammen gaan een voor een aan en werpen zijn schaduw in de poort.
+- Slot bij alle drie: extreme inzoom, de schaduw in. Schaduwen = omtrek van de gekozen modellen.
+- Nog steeds 6 seconden op het thema. Video's in `docs/concept/intros/<naam>/r3/`.
+
+### [v.0.0.1712] - Mamallpa: animatie en rug goedgekeurd
 - Jordi: "Ik bedoelde de rug, animatie is goed zo". Return to Earth r1 en de lagere rug zijn definitief; Mamallpa is af. Alleen documenten.

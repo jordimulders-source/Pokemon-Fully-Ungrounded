@@ -6,7 +6,9 @@ D='docs/concept/sprites/protagonist/r2/overworld/'; G='graphics/object_events/pi
 # rijen weg (alle standen gelijk), kolommen weg per stand
 R={'v1':([4,13,16,18,22,24],[[1,16],[1,16],[]]),'m2':([2,10,15,18,20,23,25,28],[[1],[15],[]]),
    # b = prompt zonder eigen sprites als bijlage (alleen Flannery/Norman + tekst)
-   'v1b':([4,14,17,22],[[1,9,17],[1,9,17],[]]),'m2b':([2,4,5,8,14,18,20,25,27],[[1,16],[1,16],[]])}
+   'v1b':([4,14,17,22],[[1,9,17],[1,9,17],[]]),'m2b':([2,4,5,8,14,18,20,25,27],[[1,16],[1,16],[]]),
+   # c = zonder eigen sprites, personage voluit in de tekst
+   'v1c':([2,5,10,14,17,20,22,24,25,28],[[0,17],[0,17],[]]),'m2c':([1,5,13,15,18,20,24,26],[[1],[15],[]])}
 def buiten(g):
     m=g.min(2)>=240; H,W=m.shape; bg=np.zeros_like(m); st=[(y,x) for y in range(H) for x in range(W) if m[y,x] and (y in(0,H-1) or x in(0,W-1))]
     while st:
@@ -26,8 +28,9 @@ for n,(rw,kw) in R.items():
         o=np.zeros((32,16),int); h,w=q.shape; o[31-h:31,(16-w)//2:(16-w)//2+w]=q; f.append(o)
     F=np.concatenate(f,1); im=Image.fromarray(F.astype(np.uint8),'P'); im.putpalette(([255,0,255]+P.flatten().tolist()+[0]*768)[:768]); im.save(D+n+'_standen.png',bits=4)
     C=np.vstack([[255,255,255],P]).astype(np.uint8); rijen.append((np.pad(np.concatenate(b,1),((32-b[0].shape[0],0),(0,0))),F,C)); print(n,F.shape,'hoog',32-np.where(F.any(1))[0].min())
-s=8; W=Image.new('RGB',((60+6+48+12)*2*s,66*s),'white')
+s=8; W=Image.new('RGB',(3*122*s,69*s),'white')
 def plak(a,x,y): W.paste(Image.fromarray(a.astype(np.uint8)).resize((a.shape[1]*s,a.shape[0]*s),0),(x*s,y*s))
-for j,(b,F,C) in enumerate(rijen):   # links a (met eigen sprites), rechts b (zonder)
-    x=(j//2)*126; y=(j%2)*33; plak(C[b],x,y); plak(C[F],x+66,y)
-W.save(D+'vel_a_b.png')
+for j,(b,F,C) in enumerate(rijen):   # a (met eigen sprites) | b (zonder) | c (zonder, uitgebreide tekst)
+    x=(j//2)*122; y=(j%2)*35; plak(C[b],x,y)
+    for k in range(3): plak(C[F[:,k*16:k*16+16]],x+62+k*17,y)
+W.save(D+'vel_abc.png')

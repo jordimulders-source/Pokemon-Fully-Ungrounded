@@ -4293,6 +4293,27 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 }
             }
             break;
+        case ABILITY_MAELSTROM: // FU: Regiaqua
+            if (IsBattlerAlive(gBattlerAttacker)
+             && !gSpecialStatuses[gBattlerAttacker].attackerInParty
+             && !gBattleStruct->unableToUseMove
+             && !gBattleMons[gBattlerAttacker].volatiles.wrapped
+             && IsBattlerTurnDamaged(gBattlerTarget, EXCLUDING_SUBSTITUTES)
+             && !CanBattlerAvoidContactEffects(gBattlerAttacker, gBattlerTarget, GetBattlerAbility(gBattlerAttacker), GetBattlerHoldEffect(gBattlerAttacker), move))
+            {
+                gEffectBattler = gBattlerAttacker;
+                gBattlerAbility = gBattlerTarget;
+                SetWrapTurns(gBattlerAttacker, GetBattlerHoldEffect(gBattlerTarget));
+                gBattleMons[gBattlerAttacker].volatiles.wrapped = TRUE;
+                gBattleMons[gBattlerAttacker].volatiles.wrappedMove = MOVE_WHIRLPOOL; // tekst en animatie per beurt
+                gBattleMons[gBattlerAttacker].volatiles.wrappedBy = gBattlerTarget;
+                gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_WRAPPED_WHIRLPOOL;
+                gBattleScripting.animArg1 = MOVE_WHIRLPOOL & 0xFF;
+                gBattleScripting.animArg2 = MOVE_WHIRLPOOL >> 8;
+                BattleScriptCall(BattleScript_MaelstromActivates);
+                effect++;
+            }
+            break;
         case ABILITY_ROUGH_SKIN:
         case ABILITY_IRON_BARBS:
             if (IsBattlerAlive(gBattlerAttacker)
@@ -8073,6 +8094,7 @@ static inline uq4_12_t GetDefenderAbilitiesModifier(struct DamageContext *ctx)
             recordAbility = TRUE;
         }
         break;
+    case ABILITY_CELESTIAL_BODY: // FU: Regicosmo
     case ABILITY_AURA_GUARD: // Project Grounded: Lucario, Fluffy zonder vuurzwakte; Long Reach maakt geen contact
         if (IsMoveMakingContact(ctx->battlerAtk, ctx->battlerDef, ctx->abilities[ctx->battlerAtk], ctx->holdEffects[ctx->battlerAtk], ctx->move))
         {

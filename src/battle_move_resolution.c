@@ -1696,6 +1696,8 @@ static enum CancelerResult CancelerInterruptibleMoves(struct BattleCalcValues *c
             gBattleStruct->futureSight[cv->battlerDef].counter = 2;
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SUPER_SPLASH;
         }
+        else if (cv->move == MOVE_ALIGNMENT) // FU
+            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_ALIGNMENT;
         else if (gCurrentMove == MOVE_DOOM_DESIRE)
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_DOOM_DESIRE;
         else

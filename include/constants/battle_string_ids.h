@@ -827,6 +827,8 @@ enum StringID
     STRINGID_GLITCHCITYSTUCK, // FU
     STRINGID_DEMOLITIONDAMGONE, // FU: Bibuilder
     STRINGID_FOUNDATIONDAM, // FU: Bibuilder
+    STRINGID_ALIGNMENTSTARTS, // FU: Regicosmo
+    STRINGID_ALIGNMENTHITS, // FU: Regicosmo
     STRINGID_COUNT
 };
 
@@ -1038,6 +1040,7 @@ enum FutureMoveUsedStringID
     B_MSG_FUTURE_SIGHT,
     B_MSG_DOOM_DESIRE,
     B_MSG_SUPER_SPLASH, // Project Grounded
+    B_MSG_ALIGNMENT, // FU
 };
 
 // gItemSwapStringIds

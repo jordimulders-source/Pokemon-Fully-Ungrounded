@@ -72,7 +72,7 @@ for i,k in enumerate(K):
     bw=min(won,key=lambda j:(rank[j]),default=None); bl=min(lost,key=lambda j:(w[j][i]-w[i][j],rank[j]),default=None); wl=max(lost,key=lambda j:rank[j],default=None)
     M.append(dict(n=naam(k),nw=int(bool(o['sprite'])),t=[nice(x) for x in o['types']],r=rank[i],e=elo[i],p=round(P[i]*100,1),w=W_[i],l=L_[i],d=D_[i],tr=tier[i],b=sum(o['stats']),ev=int(bool(o['evos'])),tm=round(tpm[i]/T[i],1),
       bw=bw,bl=bl,wl=wl,sw=len(won),sl=len(lost),it=IN.get(it,nice(it)),ab=AN.get(ab,nice(ab)),na=nice(na),evs=' / '.join('%d %s'%(v,s) for v,s in zip(ev,STN) if v),
-      ms=[[sets.MV[m]['name'],nice(sets.MV[m]['type'])] for m in ms],W=''.join('%x'%x for x in w[i]),D=''.join('%x'%x for x in d[i])))
+      ms=[[sets.MV[m]['name'],nice(sets.MV[m]['type'])] for m in ms if m!='NONE'],W=''.join('%x'%x for x in w[i]),D=''.join('%x'%x for x in d[i])))
 meta=dict(N=N,kol=KOL,nw=sum(m['nw'] for m in M),g=len(R['res']),lim=lim,dr=out[3]+lim,at=round(sum(turns)/len(turns),1),mx=max(turns),long=sum(t>=30 for t in turns))
 print(meta)
 json.dump(dict(M=M,meta=meta),open(W+'page.json','w'),ensure_ascii=False,separators=(',',':'))

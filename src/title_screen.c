@@ -11,6 +11,7 @@
 #include "intro.h"
 #include "m4a.h"
 #include "main.h"
+#include "malloc.h"
 #include "main_menu.h"
 #include "palette.h"
 #include "random.h"
@@ -104,6 +105,8 @@ struct TitleScreen
     u8 light;       // 0 nacht .. 255 dag
     u8 eyes;
     bool8 leaving;
+    u8 dim;         // 0..255: hoe donker de achtergrond is (hoofdmenu)
+    bool8 allColors; // alle paletten in één beeld
 };
 
 static EWRAM_DATA struct TitleScreen sTitle = {0};
@@ -369,6 +372,8 @@ static u32 MixColor(u32 a, u32 b, u32 k)   // k = 0..256
 
 static void SetColor(u32 i, u32 color)
 {
+    if (sTitle.dim != 0 && i / 16 != OBJ_PLTT_ID(PAL_VERSION) / 16)
+        color = MixColor(color, RGB(1, 1, 4), sTitle.dim);
     gPlttBufferUnfaded[i] = color;
     if (!gPaletteFade.active)
         gPlttBufferFaded[i] = color;
@@ -396,7 +401,7 @@ static void UpdateColors(void)
     // elk beeld een kwart van de paletten; in het begin alles
     for (p = 0; p < ARRAY_COUNT(sPals); p++)
     {
-        if (sTitle.time > 4 && (p & 3) != part)
+        if (sTitle.time > 4 && (p & 3) != part && !sTitle.allColors)
             continue;
         for (i = 1; i < 16; i++)
             SetColor(sPals[p].offset + i, MixColor(sPals[p].pal[sTitle.from][i], sPals[p].pal[sTitle.to][i], sTitle.k));
@@ -507,6 +512,14 @@ static void UpdateScene(void)
     UpdateColors();
 }
 
+static void StartSkyDma(void)
+{
+    DmaCopy16(3, sTitle.lines[0], sTitle.lines[1], sizeof(sTitle.lines[1]));
+    SetGpuReg(REG_OFFSET_BG3HOFS, sTitle.lines[1][0]);
+    DmaSet(0, &sTitle.lines[1][1], REG_ADDR_BG3HOFS,
+           ((DMA_ENABLE | DMA_START_HBLANK | DMA_REPEAT | DMA_SRC_INC | DMA_DEST_RELOAD | DMA_16BIT) << 16) | 1);
+}
+
 static void VBlankCB(void)
 {
     DmaStop(0);
@@ -520,19 +533,14 @@ static void VBlankCB(void)
     SetGpuReg(REG_OFFSET_BG2HOFS, sTitle.bgH[2]);
     SetGpuReg(REG_OFFSET_BG2VOFS, sTitle.bgV[2]);
     if (!sTitle.leaving)
-    {
-        DmaCopy16(3, sTitle.lines[0], sTitle.lines[1], sizeof(sTitle.lines[1]));
-        SetGpuReg(REG_OFFSET_BG3HOFS, sTitle.lines[1][0]);
-        DmaSet(0, &sTitle.lines[1][1], REG_ADDR_BG3HOFS,
-               ((DMA_ENABLE | DMA_START_HBLANK | DMA_REPEAT | DMA_SRC_INC | DMA_DEST_RELOAD | DMA_16BIT) << 16) | 1);
-    }
+        StartSkyDma();
 }
 
-static void CreateTitleSprites(void)
+static void CreateTitleSprites(bool32 logo)
 {
     u32 i, id;
 
-    for (i = 0; i < 3; i++)
+    for (i = 0; logo && i < 3; i++)
         CreateTitleSprite(&sTemplate_Logo, 56 + i * 64, 32, 1, PAL_LOGO, i, 0);
     for (i = 0; i < NUM_CLOUDS; i++)
     {
@@ -551,9 +559,80 @@ static void CreateTitleSprites(void)
         CreateTitleSprite(&sTemplate_Petal, 0, 0, 5, (i & 1) ? PAL_LILA : PAL_CANTUTA, 0, i);
 }
 
+static void LoadTitleSpriteGfx(void)
+{
+    gReservedSpritePaletteCount = PAL_COUNT;
+    for (u32 i = 0; i < ARRAY_COUNT(sSheets_Title); i++)
+        LoadCompressedSpriteSheet(&sSheets_Title[i]);
+    LoadPalette(sTitlePal_Logo, OBJ_PLTT_ID(PAL_LOGO), PLTT_SIZE_4BPP);
+    LoadPalette(sTitlePal_Start, OBJ_PLTT_ID(PAL_START), PLTT_SIZE_4BPP);
+}
+
+// ---------------------------------------------------------------- achtergrond van het hoofdmenu
+// Hetzelfde uitzicht, op hetzelfde uur, gedimd. BG0 en SB_HER zijn van het menu: de akkers gaan naar BG1 en de bergtegels
+// naar blok 3, zodat tegels 592 t/m 1535 vrij zijn voor het venster.
+#define MOUNTAIN_TILES 178 // daarna komen de tegels van Mamallpa
+
+void TitleBackdrop_Init(bool32 showLogo)
+{
+    void *tiles = AllocZeroed(GetDecompressedDataSize(sTitleMountainTiles));
+
+    if (tiles != NULL)
+    {
+        DecompressDataWithHeaderWram(sTitleMountainTiles, tiles);
+        DmaCopy32(3, tiles, (void *)BG_CHAR_ADDR(3), MOUNTAIN_TILES * TILE_SIZE_4BPP);
+        Free(tiles);
+    }
+    DecompressDataWithHeaderVram(sTitleSkyTiles, (void *)BG_CHAR_ADDR(0));
+    DecompressDataWithHeaderVram(sTitleSkyMap, (void *)BG_SCREEN_ADDR(SB_SKY));
+    DecompressDataWithHeaderVram(sTitleLandMap, (void *)BG_SCREEN_ADDR(SB_LAND));
+    DecompressDataWithHeaderVram(sTitleMountainMap, (void *)BG_SCREEN_ADDR(SB_MOUNTAIN));
+    LoadTitleSpriteGfx();
+
+    sTitle.rise = RISE_FRAMES;
+    sTitle.leaving = FALSE;
+    sTitle.dim = 90;
+    CreateTitleSprites(showLogo);
+    for (u32 i = 0; i < MAX_SPRITES; i++)
+    {
+        if (gSprites[i].inUse && gSprites[i].oam.priority == 0 && gSprites[i].template != &sTemplate_Logo)
+            gSprites[i].oam.priority = 1; // bloemen en blaadjes horen bij de akkers, achter de kaart
+    }
+    for (u32 i = 0; showLogo && i < 3; i++)
+        CreateTitleSprite(&sTemplate_Version, 56 + i * 64, 69, 0, PAL_VERSION, i, 0);
+    sTitle.allColors = TRUE;
+    UpdateScene();
+    sTitle.allColors = FALSE;
+
+    SetGpuReg(REG_OFFSET_BG3VOFS, 0);
+    SetGpuReg(REG_OFFSET_BG1CNT, BGCNT_PRIORITY(1) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(SB_LAND) | BGCNT_16COLOR | BGCNT_TXT256x256);
+    SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(2) | BGCNT_CHARBASE(3) | BGCNT_SCREENBASE(SB_MOUNTAIN) | BGCNT_16COLOR | BGCNT_TXT256x256);
+    SetGpuReg(REG_OFFSET_BG3CNT, BGCNT_PRIORITY(3) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(SB_SKY) | BGCNT_16COLOR | BGCNT_TXT256x256);
+}
+
+void TitleBackdrop_Update(void)
+{
+    sTitle.day++;
+    UpdateScene();
+}
+
+void TitleBackdrop_VBlank(void)
+{
+    DmaStop(0);
+    SetGpuReg(REG_OFFSET_BG1HOFS, sTitle.bgH[0]);
+    SetGpuReg(REG_OFFSET_BG1VOFS, sTitle.bgV[0]);
+    SetGpuReg(REG_OFFSET_BG2HOFS, sTitle.bgH[2]);
+    SetGpuReg(REG_OFFSET_BG2VOFS, sTitle.bgV[2]);
+    StartSkyDma();
+}
+
+void TitleBackdrop_Stop(void)
+{
+    DmaStop(0);
+}
+
 void CB2_InitTitleScreen(void)
 {
-    u32 i;
 
     if (IS_FRLG)
     {
@@ -588,16 +667,12 @@ void CB2_InitTitleScreen(void)
         ResetTasks();
         ResetSpriteData();
         FreeAllSpritePalettes();
-        gReservedSpritePaletteCount = PAL_COUNT;
-        for (i = 0; i < ARRAY_COUNT(sSheets_Title); i++)
-            LoadCompressedSpriteSheet(&sSheets_Title[i]);
-        LoadPalette(sTitlePal_Logo, OBJ_PLTT_ID(PAL_LOGO), PLTT_SIZE_4BPP);
-        LoadPalette(sTitlePal_Start, OBJ_PLTT_ID(PAL_START), PLTT_SIZE_4BPP);
+        LoadTitleSpriteGfx();
         gMain.state = 2;
         break;
     case 2:
         memset(&sTitle, 0, sizeof(sTitle));
-        CreateTitleSprites();
+        CreateTitleSprites(TRUE);
         UpdateScene();
         gTasks[CreateTask(Task_TitleScreenPhase1, 0)].tCounter = PHASE1_FRAMES;
         gMain.state = 3;
@@ -733,7 +808,7 @@ static void Task_TitleScreenPhase3(u8 taskId)
     if (JOY_NEW(A_BUTTON) || JOY_NEW(START_BUTTON))
     {
         FadeOutBGM(4);
-        LeaveTitleScreen(CB2_GoToMainMenu, RGB_WHITEALPHA);
+        LeaveTitleScreen(CB2_GoToMainMenu, BATTLE_SIM ? RGB_WHITEALPHA : RGB_BLACK);
     }
     else if (JOY_HELD(CLEAR_SAVE_BUTTON_COMBO) == CLEAR_SAVE_BUTTON_COMBO)
     {

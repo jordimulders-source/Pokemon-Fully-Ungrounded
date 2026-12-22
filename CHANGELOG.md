@@ -8438,3 +8438,27 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1850] - Battle! Gang goedgekeurd en in de jukebox
 - Jordi over versie 9: "akkoord". Het nummer ligt vast (655 `MUS_FU_VS_GANG_FINALE`) en staat in de jukebox als "Battle! Gang", in plaats van de eerste versie (614).
+
+### [v.0.0.1851] - Realm Trio-thema: ronde 11, clips van Jordi kaal (22 dec)
+- Vier nieuwe clips van Jordi gemeten en kaal omgezet op een geluid (`neurie_tonen.py`, `neurie_kaal.py`, previews `fu_trio_r11_kaal_*`): elke percussielijn is 8 tellen, de eerste climaxtoon is langer. Song 650 ongewijzigd. Wacht op Jordi.
+
+### [v.0.0.1852] - Hoofdmenu met kaart, begin van de opening (22 dec)
+- **Hoofdmenu** (Jordi koos 2, "kaart is netter"): na A of Start op het titelscherm schuift een kaart met je avontuur in beeld: team, naam, tijd, badges, Pokédex en plaats. De kaart is Continue; eronder New Game en Options. De berg loopt gedimd door op hetzelfde uur van de dag. De team-iconen bewegen als de kaart gekozen is. Zonder save staat het logo op die plek. Omhoog/omlaag loopt rond, B gaat terug naar het titelscherm. Code: `src/fu_main_menu.c` en `TitleBackdrop_*` in `src/title_screen.c`; het oude menu is uit `src/main_menu.c`.
+- **Opening r5:** eerst het copyrightscherm, nu met jaartallen t/m 2027; dan laag in het gras een vallend blaadje met "Sick Blik productions presents", en vandaar gaat de camera langzaam omhoog naar de akkers met Palpaca, Cuyby en Zapacha (vier maten Altiplano erbij, 8,6 s). Art: `tools/grounded/opening_gras.py`; code: `Opening_GrassScene` in `src/data/fu_opening.h`.
+
+### [v.0.0.1853] - Toernooi met alle Pokémon in de game
+- 621 soorten en vormen, 1.925.100 gevechten. Top 5: Mamallpa (92,7%), Arceus, Dragapult, Singulord, Pumakay. Volledige ranglijst met sets: `docs/battle_sim/TOERNOOI_ALLES.md`; pagina: https://claude.ai/artifact/JgFPTKC1399b9nsYebQZHj
+- Nieuwe eindvormen winnen gemiddeld iets meer dan bestaande met dezelfde base stats (BST 480-519: 66% tegen 60%; 520-559: 69% tegen 64%). Geen balanswijzigingen gedaan.
+
+### [v.0.0.1854] - Realm Trio-thema: versie P ronde 12 (22 dec)
+- Song 650: percussie (drie lijnen van 8 tellen) en climax (eerste toon 3 tellen, slottoon aan een stuk) op de door Jordi goedgekeurde kale versies; een maat korter. Nieuw: `midi_lagen.py` (nummer laag voor laag). Previews `fu_trio_p12_*`. Wacht op Jordi.
+
+### [v.0.0.1855] - Overworlds De Koffer en De Jetlag op Gen 3-maat
+- Proef d: uit Gemini meteen 14x21, niets ingekort. Loopframes gemaakt (`docs/concept/sprites/protagonist/r2/overworld/vel_d.png`, `loop_d.gif`). Nog niet in de ROM.
+
+### [v.0.0.1856] - Tien nieuwe plekken beloopbaar, surfen en duiken, textuur in de grond
+- Jordi over de beelden van ronde 7: "yes degelijke vooruitgang voor nu, de rest gaan we op maatwerk fixen". De tien plekken zitten nu in de ROM (16 kaarten), verbonden met de beta-wereld: de enorme waterval, Wolken, de ruimte, de Zeeroute, de onderwaterroute, de gletsjergrot, het zwammenrijk, het Inkapad (3 delen), de jungleafdaling (4 delen) en Havenstad (2 delen). Een plek met delen wissel je halverwege een trap.
+- Jordi: "zijn die kleuren nou opeens super effen?", "texturen zijn wel echt belangrijk", "want definitie zorgt ervoor dat iets mooi eruit ziet". Gras, sneeuw, wolk, grotvloer en aarden paden hebben nu structuur tot aan de randen, nog steeds binnen de GBA-grenzen (`docs/concept/kaarten/proto7/textuur_voor_na.png`). De onderwatermist is zachter: die spoelde de textuur van de zeebodem weg.
+- Surfen en duiken: een zeeman op de pier van Havenstad geeft HM Surf en HM Dive; de HM in de tas is genoeg, zonder badge (`HM_UNLOCK` in `src/field_move.c`).
+- In de emulator gecontroleerd: alle 223 overgangen heen en terug zonder fouten, surfen, en duiken en bovenkomen in alle vier de stroken van de Zeeroute.
+- Voorlopige keuzes van Claude (allemaal te wijzigen) en wat nog ontbreekt: `docs/concept/kaarten/proto7/README.md`.

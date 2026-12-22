@@ -7471,3 +7471,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1637] - Abra-lijn (regional): lore en voorstellen ronde 2
 - Lore van Jordi voor Abra, Kadabra en Alakazam vastgelegd; voorstellen voor abilities, een signature move met kaarten en Pokédex in `POKEMON.md` → Abra-lijn (open). Alleen documenten.
+
+### [v.0.0.1638] - Poliwag-lijn (regional): voorstellen ronde 1
+- Besluiten van november gebundeld, waarden van het origineel, zwaktes uit de typetabel en eerste voorstellen plus lore in `POKEMON.md` → Poliwag-lijn (open). Alleen documenten.

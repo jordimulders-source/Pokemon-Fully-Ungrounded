@@ -18,7 +18,7 @@ enum {
     WALLPAPER_FRIENDS, // The one received as a gift from Walda's parents.
     WALLPAPER_COUNT
 };
-#define MAX_DEFAULT_WALLPAPER WALLPAPER_SAVANNA
+#define MAX_DEFAULT_WALLPAPER WALLPAPER_PLAIN
 
 static const u16 sWallpaperPalettes_Forest[][16] =
 {
@@ -196,7 +196,7 @@ static const struct Wallpaper sWallpapers[WALLPAPER_COUNT - 1] =
     [WALLPAPER_PLAIN]      = WALLPAPER_ENTRY(Plain),
 };
 
-static const u8 sArrow_Gfx[] = INCGFX_U8("graphics/pokemon_storage/arrow.png", ".4bpp");
+static const u8 sArrow_Gfx[] = INCGFX_U8("graphics/pokemon_storage/fu/arrow.png", ".4bpp");
 
 static const u16 sWallpaperPalettes_Zigzagoon[][16] =
 {

@@ -1,10 +1,12 @@
 #include "global.h"
+#include "fu_ui.h"
 #include "dma3.h"
 #include "graphics.h"
 #include "main.h"
 #include "window.h"
 #include "list_menu.h"
 #include "mon_markings.h"
+#include "constants/rgb.h"
 #include "constants/songs.h"
 #include "sound.h"
 #include "sprite.h"
@@ -294,9 +296,10 @@ void InitMonMarkingsMenu(struct MonMarkingsMenu *ptr)
 
 static void BufferMenuWindowTiles(void)
 {
-    const struct TilesPal *frame = GetWindowFrameTilesPal(gSaveBlock2Ptr->optionsWindowFrameType);
-    sMenu->frameTiles = frame->tiles;
-    sMenu->framePalette = frame->pal;
+    static const u16 sFrame_Pal[16] = {0, RGB(4, 4, 7), RGB(6, 18, 19), RGB(1, 1, 3)};
+
+    sMenu->frameTiles = FuMenuFrameTiles();
+    sMenu->framePalette = sFrame_Pal;
     sMenu->tileLoadState = 0;
     CpuFill16(0, sMenu->windowSpriteTiles, sizeof(sMenu->windowSpriteTiles));
 }

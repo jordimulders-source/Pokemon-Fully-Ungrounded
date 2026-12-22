@@ -7693,7 +7693,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Plasma"),
         .height = 3,
         .weight = 3,
-        .description = COMPOUND_STRING(// VOORLOPIG
+        .description = COMPOUND_STRING(
             "Rotom slipped into a boombox and refuses\n"
             "to leave. When it turns up the bass, the\n"
             "whole street starts dancing, whether it\n"

@@ -7758,3 +7758,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1705] - Mamallpa: voorstellen ronde 2
 - Jordi: "Three realms ook meh, laten we iets meer de Pachamama lore kant op gaan". Nieuwe voorstellen voor ability, signature move, lore en Pokédex in `POKEMON.md` → Mamallpa. Alleen documenten.
+
+### [v.0.0.1706] - DJ Rotom compleet, en DJ Rotoms jukebox in het startmenu
+- Jordi: "Pokedex A, want hij wil zeker requests." Tekst A is definitief; DJ Rotom heeft geen `// VOORLOPIG` meer.
+- **Jukebox** (JUKEBOX in het startmenu): DJ Rotom danst op de maat, met een dansvloer die per tel van kleur wisselt en een equalizer die de echte geluidskanalen volgt. 131 nummers in zes categorieën (Sielo, Battles, Towns, Routes, Places, Events); A speelt of stopt, B gaat terug en zet de muziek van de kaart weer aan.
+- Nummers kunnen achter een flag ("???"), nog nergens gebruikt. Nieuw nummer: regel in `tools/grounded/jukebox.py`. Details en open vragen: `docs/concept/PRESENTATIE.md`.
+- Startmenu met negen regels past nu in beeld (vak zonder witruimte boven en onder).
+- Ungrounded nagekeken: de Rotom-apparaten werken daar wel; de fout ontstond pas door een latere expansion-versie. Niets gewijzigd.

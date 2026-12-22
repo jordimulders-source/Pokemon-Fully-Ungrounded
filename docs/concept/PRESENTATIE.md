@@ -26,3 +26,12 @@ Voorgesteld door Claude, nog geen reactie van Jordi: lichten die 's nachts gloei
 - **Ronde 3, in de ROM** (`interface/r3/`): Jordi koos het symbool plus de inforegel met de fontmix ("a wel het netst he qua font"). Daarna dun op de knoppen gekozen ("vet is juist minder netjes voor mijn gevoel"); schakelaar: `FU_BUTTON_FONT_BOLD` in `include/fu_battle_ui.h`. Code `src/fu_battle_ui.c`, graphics `tools/grounded/gevechtsinterface.py`. Later dezelfde stijl voor tas, team en startmenu.
 - **L schakelt alle move-info** (v0.0.1704, Jordi: "clean kan maken", "zeker niet dubbelop"): standaard alleen vier hoge moveknoppen; L toont inforegel + vak met accuracy en uitleg en verbergt het L-knopje.
 - **Techniek (vooraf genoteerd):** het menuvak onderin blijft 48 px hoog (de rugsprites eindigen daar). Bij de bouw nog na te gaan: genoeg BG-paletten voor vier typekleuren tegelijk (A, B), dubbelgevechten (vier HP-balken), status- en balicoontjes, de L-knop met move-info.
+
+## DJ Rotoms jukebox (22 dec, in de ROM)
+- **Jordi, letterlijk:** "een DJ Rotom jukebox mode toevoegen in het menu. Liefste dat je dan een weergave hebt met een blije DJ Rotom en dat je vanuit daar kan kiezen welke miziek je wil luisteren. Mogelijk dat we dan in de game unlockable muziek toevoegen oid".
+- **Scherm (Claude):** JUKEBOX in het startmenu, altijd beschikbaar. Links DJ Rotom (zijn eigen twee frames, niets nieuw getekend), rechts de lijst. Hij danst op de maat van het nummer, de dansvloer wisselt per tel van kleur en de equalizer achter hem volgt de echte geluidskanalen. Staat de muziek stil, dan staat hij stil. Video: `interface/jukebox/jukebox.mp4`.
+- **Bediening:** omhoog/omlaag nummer, links/rechts (of L/R) categorie, A afspelen of stoppen, B terug. Bij het verlaten komt de muziek van de kaart terug.
+- **Lijst:** 131 nummers in Sielo, Battles, Towns, Routes, Places en Events. Van de eigen schetsen alleen de versie die nog in de race is (Trainer A en B, Realm Trio F, Mamallpa `_b`). Namen van de schetsen zijn werknamen van Claude.
+- **Vrij te spelen nummers:** kan al (een flag per nummer; op slot staat er "???"), nog bij geen enkel nummer gebruikt. Open: welke nummers en hoe je ze krijgt (Jordi).
+- **Open (Jordi):** moet een gekozen nummer doorspelen terwijl je rondloopt?
+- **Code:** `src/jukebox.c`; liedlijst en graphics `tools/grounded/jukebox.py` (nieuw nummer = regel erbij, script draaien).

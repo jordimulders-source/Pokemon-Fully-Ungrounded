@@ -362,6 +362,9 @@ PROGRAMS = {
     6: '\tvoice_square_2 60, 0, 3, 0, 1, 7, 1',                     # PSG-tegenstem uit Emerald-gevechten (75%)
     117: '\tvoice_directsound 60, 0, DirectSoundWaveData_unused_sc55_tom, 255, 210, 77, 204',   # tom (vanilla, melodisch: fills)
     17: '\tvoice_directsound 60, 0, DirectSoundWaveData_sc88pro_organ2, 255, 0, 255, 127',   # vanilla orgel (Emerald-gevecht)
+    # vanilla-klanken voor Battle! Trainer ronde 5 (geen extra ROM): xylofoon, pizzicato
+    13: '\tvoice_directsound 60, 0, DirectSoundWaveData_sc88pro_xylophone, 255, 235, 0, 120',
+    45: '\tvoice_directsound 60, 0, DirectSoundWaveData_sc88pro_pizzicato_strings, 255, 226, 0, 100',
     21: '\tvoice_keysplit voicegroup_fu_accordion_keysplit, keysplit_fu_s66',
     24: '\tvoice_keysplit voicegroup_fu_nylon_keysplit, keysplit_fu_s58',
     25: '\tvoice_keysplit voicegroup_fu_charango_keysplit, keysplit_fu_s70',

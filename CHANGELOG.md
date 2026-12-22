@@ -7671,5 +7671,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Tyrogue staat weer in de ROM en evolueert op lv 20 naar Hitmonlee (regional), Hitmonchan (regional) of Hitmontop. `FU_TYROGUE_HITMONLEE_HITMONCHAN` is gesplitst in `FU_TYROGUE` (aan) en `FU_HITMONLEE_HITMONCHAN` (uit).
 - Pokédex, learnsets en TM's voorgesteld (ronde 2, open).
 
-### [v.0.0.1684] - Revelation Dance kleurt per type
+### [v.0.0.1684] - DJ Rotom in de ROM, Boombox, en de Rotom-apparaten gerepareerd
+- Jordi: "Zoals de andere Rotom, qua ability en geen signature move. Flash Cannon". Stats 50/65/107/105/107/86 (HP/Atk/Def/SpA/SpD/Spe), Levitate, Plasma, 0,3 m / 0,3 kg, learnset en TM's van Rotom. Eigen cry (`CRY_ROTOM_DJ`) en hij zweeft nu. Pokédextekst nog `// VOORLOPIG`.
+- Nieuw Key Item Boombox (₽3000): Rotom wordt DJ Rotom en leert Flash Cannon; nog eens gebruiken maakt er weer gewone Rotom van. Icoon: `tools/grounded/rotom_appliance_icons.py`.
+- **Bug opgelost:** Microwave Oven, Washing Machine, Refrigerator, Electric Fan en Lawn Mower gaven sinds de expansion-update wel de move, maar niet de vorm. In de emulator getest met Boombox en Lawn Mower.
+
+### [v.0.0.1685] - Revelation Dance kleurt per type
 - Jordi: "Ja, kleur Revelation Dance per type". De bloemen, bollen, golf, klap en ring nemen de kleur van het type van de move aan (`src/battle_anim_fu_revelation_dance.c`); Normal houdt het oude geel. Opgenomen met alle zeven Oricorio's en met de tegenstander als gebruiker: `docs/concept/moves/revelation_dance/r1/`.

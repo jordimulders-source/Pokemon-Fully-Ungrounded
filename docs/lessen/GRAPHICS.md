@@ -66,3 +66,4 @@ Lees vóór werk aan sprites, trainerfoto's, overworld-sprites, vormen of kleurv
 - **`testrom.py` kent geen `--help`:** elk eerste argument is de uitmap en start meteen een volledige build.
 - **Protagonist is geen gym leader (Jordi, 22 dec):** "loud, exaggerated gym leader fashion" in de prompt gaf ontwerpen die hij wil houden, maar "dit [zijn] geen protags". Die promptzin dus alleen voor gym leaders; ronde 1 (gewone kleding) was weer te saai.
 - **Werpbewegingen (rug, 4 frames) alleen voor protagonisten en bondgenoten (Jordi, 22 dec);** andere trainers hebben front + overworld nodig.
+- **Overworld-mensen uit Gemini (22 dec):** met Emerald-gym leaders als bijlage is het raster zuiver en de stijl goed, maar hij tekent ze 28–31 hoog ondanks "21 pixels" in de prompt; 6–8 rijen uit haar/lijf/benen schrappen werkt (`docs/concept/sprites/protagonist/ow_omzet.py`), voeten op rij 30.

@@ -40,6 +40,9 @@ Jordi: "voordat we iets over de sprites designs zeggen, kan je iets met de sprit
 - Naar 64×64 en 15 kleuren zonder hertekenen: losse rijen/kolommen geschrapt, gezicht en Poké Ball-hand beschermd. V1 front 49×62, M2 front 33×62; ruggen onderaan 2-3 rijen geknipt, V1-rug 6 kolommen smaller.
 - Rug krijgt een eigen palet (front en rug apart op 15 kleuren).
 
+## Overworld De Koffer en De Jetlag (Gemini, 22 dec)
+Jordi: "ze zijn te groot of niet?" Gemeten (`ow_raster.py`): zuiver raster, maar 18×28 en 17×31 pixels; Emerald-gym leaders zijn 14×20 à 21 in een vak van 16×32. Passend gemaakt (`ow_omzet.py`) tot 16×22 en 16×23 door rijen en kolommen te schrappen, hoofd en ogen heel: `r2/overworld/vel.png`, `*_standen.png`. Wacht op Jordi; daarna loopframes.
+
 ## Techniek
 - Gemini tekende ronde 1 op een raster van ±8 beeldpixels (128×128): halveren past in 64×64.
 - `playerGender` blijft M/V (teksten gebruiken het overal); het uiterlijk komt in een nieuw veld achteraan SaveBlock1.

@@ -1183,6 +1183,83 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Advies: overal A.
 - **Open:** ronde 1 en de lore (Jordi); daarna Pokédex, learnsets en TM's.
 
+### Oddish-lijn (onderwater; Oddish → Gloom → Vileplume, regional; Water/Grass → Water/Fire → Water/Fire)
+- **Al besloten (9–21 nov, `sprites/oddish_regional/SPEC.md`):** Oddish Water/Grass, Gloom en Vileplume Water/Fire; Oddish = kelp ("oddish kelp klinkt goed"), voetjes zijn het hechtorgaan van de kelp; Gloom = minerale bol, de bron in wording; Vileplume = heetwaterbron omringd door anemonen; per diepte aangepast. Water/Fire: "Dat kunnen we wel wijsmaken toch, dat die onderwater leeft". Geen Bellossom-tak (Jordi, 9 nov).
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 55/40/55/75/65/30 (320), 75/50/75/85/75/35 (395), 100/50/105/115/105/30 (505); Chlorophyll / Run Away → Chlorophyll / Stench → Effect Spore / Corrosion; lv 21 en Leaf Stone; 0,5 m / 5,4 kg, 0,8 m / 8,6 kg, 1,2 m / 18,6 kg; Weed / Weed / Flower.
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 255 / 120 / 45, EXP 64 / 138 / 245, EV Sp. Atk 1 / 2 / 3, Medium Slow, Grass, 20 cycli, 50% vrouwelijk.
+- **Verdedigend (uit `types_info.h`):** Oddish (Water/Grass) zwak voor Flying, Poison en Bug; Water ×¼, Ground en Steel ×½. Gloom en Vileplume (Water/Fire) zwak voor Electric, Ground en Rock; Fire, Ice en Steel ×¼, Bug en Fairy ×½.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open, advies overal A):**
+  - Stats: A precies het origineel (trage, taaie special attacker); B sneller en brozer: Oddish 45/35/45/80/50/65 (320), Gloom 60/45/60/100/65/65 (395), Vileplume 80/45/75/130/85/90 (505).
+  - Abilities: A Oddish Swift Swim / Run Away → Gloom Stench / Flame Body → Vileplume Steam Engine / Flame Body; B zelfde, maar Vileplume krijgt in plaats van Steam Engine een nieuwe ability **Hydrothermal** (regen versterkt ook zijn Fire-moves in plaats van ze te verzwakken). Steam Engine: Speed +6 als hij door een Fire- of Water-move geraakt wordt.
+  - Evolutie: lv 21 zoals het origineel, daarna A Fire Stone, B Water Stone.
+  - Signature Vileplume: A **Deep Vent** (Fire, special, 80, 100%, 10 PP, bij de evolutie; regen versterkt hem ×1,5 in plaats van hem te verzwakken), tegenhanger van Hydro Steam; B geen. Niet samen met Hydrothermal (dubbelop).
+  - Categorie: A Seaweed / Lava Lump / Sea Vent, B Kelp / Pillow Lava / Hot Spring.
+  - Maten: zelfde lengte als het origineel; Gloom en Vileplume zwaarder: 5,4 / 28,0 / 32,0 kg.
+  - Lore (voorstel, geen woorden van Jordi): Oddish leeft in koude, ondiepe kelpwouden en houdt zich met zijn voetjes aan de rotsen vast. Als hij groeit, zakt hij naar de diepzee en gaat bij een warme bron zitten; op Gloom's hoofd stollen de mineralen tot een brok, en hij kwijlt lava. Bij Vileplume is die brok opengebarsten tot een echte bron: de anemonen groeien op de warmte, en in de koude diepzee komt van alles op hem af.
+
+### Poliwag-lijn (Poliwag → Poliwhirl → Poliwrath, regional; hele lijn Ice/Poison)
+- **Al besloten (9–25 nov; volledig in `IDEEEN.md` → Ice/Poison-lijn en de SPEC's):** harlekijnpad (*Atelopus*), ijs met cinnaber (rood kwikerts), eindvorm Poliwrath, Politoed blijft gewoon, duidelijk anders dan Glimmora. Poliwhirl "wat slanker, scherper"; Poliwrath "iets meer een pad, dezelfde boze ogen als poliwrath", "iets meer gevechtspose".
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 40/50/40/40/40/90 (300), 65/65/65/50/50/90 (385), 90/95/95/70/90/70 (510); hele lijn Water Absorb / Swift Swim; lv 25 en Water Stone; Tadpole; 0,6 m / 12,4 kg, 1,0 m / 20,0 kg, 1,3 m / 54,0 kg.
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 255 / 120 / 45, EXP en EV's (Speed 1 / Speed 2 / Defense 3) zoals het origineel, Medium Slow, Water 1, 20 cycli, 50% vrouwelijk. Kiest Jordi stats A, dan bij Poliwrath EV Attack 3.
+- **Verdedigend (uit `types_info.h`):** ×2 van Fire, Ground, Rock, Steel en Psychic; ×½ van Grass, Ice, Poison, Bug, Fairy en Cosmic; Fighting neutraal.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open):**
+  - Abilities (hele lijn): A Poison Touch / Water Absorb (het gif zit op de huid; padden nemen water op door hun huid, en het origineel heeft hem ook); B nieuwe ability **Cinnabar** / Water Absorb (raakt een Fire-aanval hem, dan komt er kwikdamp vrij en is de aanvaller zwaar vergiftigd; de schade blijft gewoon). Toxic Debris bewust niet: dat is Glimmora's ability. Advies: A.
+  - Stats: Poliwag en Poliwhirl gelijk aan het origineel. Poliwrath: A 85/125/80/50/75/95 (510, snellere fysieke aanvaller, slanker dan het origineel), B precies het origineel. Advies: A.
+  - Evolutie: lv 25, daarna A Ice Stone (zoals het origineel met Water Stone), B lv 38. Advies: A.
+  - Categorie: A Tadpole / Harlequin / Harlequin, B hele lijn Tadpole. Advies: A.
+  - Maten: zelfde lengte als het origineel; 0,6 m / 13,0 kg, 1,0 m / 19,0 kg, 1,3 m / 50,0 kg.
+  - Signature Poliwrath: A **Quicksilver** (Poison, fysiek, 40, 100%, 20 PP, +1 priority, vuistmove, bij de evolutie; quicksilver = kwik; er is nog geen aanvallende Poison-move met prioriteit), B geen. Advies: A.
+- **Lore, voorstel (Claude, 22 dec; open):**
+  - Poliwag: leeft in ijskoude bergbeken en zuigt zich met zijn buik vast aan de stenen. Zo krijgt hij cinnaber binnen; door het ijs op zijn buik zie je de rode spiraal.
+  - Poliwhirl: het gif zweet door zijn huid naar buiten en bevriest meteen tot kristallen. Zijn felle kleuren waarschuwen; hij vlucht dus nooit.
+  - Poliwrath: heeft vuisten van bevroren gif. Hij hoeft maar zelden te vechten: wie hem kent, loopt om.
+- **Open:** alles van ronde 1 en de lore; daarna Pokédex, learnsets, TM's en egg moves.
+
+### Rufflet-lijn (Rufflet (regional) → Harpiary; Flying → Steel/Flying)
+- **Al besloten (9–20 nov, `sprites/rufflet_regional/SPEC.md`, `sprites/harpij_braviary/SPEC.md`; Jordi, letterlijk):** "steel/flying tof"; "Rufflet wordt puur flying"; "Perrserker idee" (regionale Rufflet → Harpiary, gewone Rufflet → Braviary); Steel zit in "klauwen en snavel allebei"; "de klauwen mogen volledig van steel"; bij Rufflet: "ja het is een regional form dus dat staat buiten kijf". Harpiary heeft een eigen cry, Rufflet die van het origineel.
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** Rufflet 70/83/50/37/50/60 (350), Braviary 100/123/75/57/75/80 (510); Keen Eye / Sheer Force (derde slot Hustle, Defiant); lv 34; 0,5 m / 10,5 kg en 1,5 m / 41,0 kg; Eaglet / Valiant. De andere Steel/Flying in de dex is Skarmory (65/80/140/40/90/70), een muur.
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 190 / 60, EXP 70 / 179, EV Attack 1 / 2, Slow, Flying, 20 cycli, alleen mannelijk.
+- **Verdedigend (uit `types_info.h`):** Rufflet (Flying) zwak voor Rock, Electric en Ice, immuun voor Ground. Harpiary (Steel/Flying) zwak voor Fire, Electric en Cosmic; immuun voor Poison en Ground; Bug en Grass ×¼; Normal, Flying, Steel, Psychic, Dragon en Fairy ×½.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open):**
+  - Stats Rufflet: precies het origineel, 70/83/50/37/50/60 (350).
+  - Stats Harpiary: A 90/130/85/45/75/85 (510, sterke en stevige fysieke aanvaller), B 80/120/70/45/70/125 (510, snelle aanvaller; die rol hebben Volugo en Terroraxe al). Advies: A.
+  - Abilities: A Rufflet Keen Eye / Sheer Force → Harpiary Tough Claws / Stakeout (contactmoves ×1,3 / dubbele schade op wie net wordt ingewisseld), B hele lijn Keen Eye / Sheer Force, zoals het origineel. Advies: A.
+  - Evolutie: lv 34, zoals het origineel.
+  - Categorie: A Eaglet / Iron Talon, B Eaglet / Harpy. Advies: A.
+  - Maten: Rufflet gelijk aan het origineel, Harpiary 1,6 m / 65,0 kg (zwaarder dan Braviary door het staal).
+  - Signature move Harpiary: A **Iron Talons** (Steel, fysiek, 65, 100%, 10 PP, contact, bij de evolutie; dubbele kracht als het doel op de helft van zijn HP of lager zit, zoals Brine), B geen. Advies: A.
+- **Open:** ronde 1 en de lore; daarna Pokédex, learnsets, TM's en egg moves.
+
+### Hitmonlee en Hitmonchan (regional; gloeiend glas, Fire · ijssculptuur, Ice)
+- **Al besloten (27 nov–20 dec, `IDEEEN.md` → Regionale Hitmonlee en Hitmonchan, SPEC's in `sprites/hitmonlee_regional` en `sprites/hitmonchan_regional`):** Hitmonlee puur Fire, "we maken hem van glas gloeiend en geblazen", omhaalpose, "ook soort knipoog naar 'de man van glas' wat vaak met voetballers gezegd wordt"; Hitmonchan puur Ice, "soort ijssculptuur met handschoenen als kubussen". "Tyrogue blijft hetzelfde".
+- **Rol (Jordi, 22 dec, letterlijk):** "Hitmonchan en Hitmonlee, dit worden 2 glass cannons".
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** Hitmonlee 50/120/53/35/110/87 (455), Unburden / Reckless / Limber, 1,5 m / 49,8 kg; Hitmonchan 50/105/79/35/110/76 (455), Keen Eye / Iron Fist / Inner Focus, 1,4 m / 50,2 kg.
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 45, EXP 159, Medium Fast, Human-Like, 25 cycli, alleen mannelijk; EV's 2 Attack voor Hitmonlee; Hitmonchan heeft er in het origineel 2 op Sp. Def, voorstel: 2 Attack.
+- **Verdedigend (uit `types_info.h`):** Hitmonlee zwak voor Water, Ground en Rock. Hitmonchan zwak voor Fighting, Rock, Steel en Fire; resisteert alleen Ice en Cosmic.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open):**
+  - Stats: A totaal 455 zoals het origineel (en zoals alle officiële regional forms): Hitmonlee 45/140/40/35/60/135, Hitmonchan 50/145/45/35/65/115. B totaal 520 zoals Hitmongroove: Hitmonlee 50/155/50/45/70/150, Hitmonchan 55/160/55/45/75/130. Advies: A.
+  - Abilities: A nieuwe ability **Glass Cannon** voor allebei (zijn aanvallen doen ×1,3 schade, hij krijgt zelf ook ×1,3 schade), met als tweede ability Reckless (Hitmonlee) en Iron Fist (Hitmonchan). B alleen bestaande van het origineel: Reckless / Unburden en Iron Fist / Inner Focus. Advies: A.
+  - Signature moves: A Hitmonlee **Bicycle Kick** (Fire, fysiek, 130, 90%, 10 PP; mist hij, dan verliest hij de helft van zijn HP, zoals High Jump Kick) en Hitmonchan **Ice Breaker** (Ice, fysiek, stoot, 110, 100%, 10 PP; zijn eigen Defense daalt 1 stap). B geen; dan Blaze Kick en Ice Punch. Advies: A.
+  - Hoe te krijgen: Tyrogue staat nu uit de ROM (Jordi, 22 okt: Tyrogue-lijn niet). A Tyrogue terug: lv 20 naar Hitmonlee, Hitmonchan (beide regional) of Hitmontop, verdeeld naar Attack en Defense zoals in het origineel. B zonder Tyrogue, allebei in het wild. Advies: A.
+  - Categorie: A Kicking / Punching (zoals het origineel), B Glassblown / Sculpture.
+  - Maten: zelfde lengte als het origineel, 1,5 m / 45,0 kg en 1,4 m / 60,0 kg.
+- **Open:** ronde 1 en de lore; daarna Pokédex, learnsets, TM's en egg moves.
+
+### Baltoy-lijn (Tiwanaku; Baltoy → Claydol, regional; Rock/Psychic → Rock/Psychic)
+- **Al besloten (21–24 nov, `sprites/baltoy_regional/SPEC.md`):** Rock/Psychic, beide fases; inspiratie Tiwanaku-monoliet; "moet herkenbaar zijn vanwege de ogen, het silhouet mag veranderen". Claydol komt van de figuur op de Zonnepoort: stralenkrans en twee losse staven. Geen nieuwe cries.
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 50/40/65/55/75/55 (340) en 75/70/105/85/120/75 (530); allebei Well-Baked Body / Magic Bounce; lv 32; categorie Clay Doll; 0,5 m / 21,5 kg en 1,5 m / 108,0 kg.
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 255 / 90, EXP zoals het origineel, EV Sp. Def 1 / 2, Medium Fast, Mineral, 20 cycli, genderloos (dus geen egg moves).
+- **Verdedigend (uit `types_info.h`):** zwak voor Ground, Water, Grass, Steel, Bug, Ghost en Dark (zeven, allemaal ×2); resisteert Normal, Flying, Poison, Fire, Psychic en Cosmic; geen immuniteiten.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open, advies overal A):**
+  - Abilities (hele lijn): A Solid Rock / Magic Bounce (Solid Rock verzacht de zeven zwaktes; Magic Bounce blijft van het origineel), B Levitate / Magic Bounce (geen Ground-zwakte). Well-Baked Body vervalt in beide: hij is van steen, niet van gebakken klei.
+  - Stats: A Baltoy 50/35/75/65/80/35 (340), Claydol 75/60/120/110/120/45 (530): trage special muur die ook hard slaat; B precies de stats van het origineel.
+  - Evolutie: lv 32, zoals het origineel.
+  - Categorie: A Monolith / Gatekeeper, B Clay Doll (zoals het origineel).
+  - Maten: zelfde lengte als het origineel, zwaarder: 40,0 / 220,0 kg.
+  - Signature move Claydol: A **Petrify** (Rock, status, 100%, 10 PP, bij de evolutie; het doel wordt puur Rock en verliest 1 stap Speed), daarna slaat zijn Earth Power supereffectief in; naar de mythe dat Viracocha de eerste mensen in steen veranderde. B geen.
+  - Lore (voorstel, geen woorden van Jordi): Baltoy is door een verdwenen volk uit één blok steen gehouwen en tolt nog steeds rond door de ruïnes. Claydol bewaakt een poort waarvan niemand meer weet waar die heen leidde; zijn twee staven zweven naast hem.
+- **Open:** alles van ronde 1 en de lore; daarna Pokédex, learnsets en TM's.
+
 ### Jynx (regional) (sirene; Smoochum → Jynx; Fairy/Dark)
 - **Al besloten (25 nov, `sprites/jynx_regional/SPEC.md`; Jordi, letterlijk):** "een regional form van jynx, gebaseerd op sirenes uit de odyssee"; "vogelvrouw, zoals in de odyssee"; Fairy/Dark; "Smoochum blijft gewoon" (Ice/Psychic, evolueert in deze Jynx). Geen nieuwe cry.
 - **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 65/50/35/115/95/95 (455); Oblivious / Forewarn; Smoochum evolueert op lv 30; Human Shape; 1,4 m / 40,6 kg.

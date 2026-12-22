@@ -5648,9 +5648,11 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Salt Snake"),
         .height = 22,
         .weight = 100,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It made the dry salt flats a part of its\n"
+            "own body. The brine it stores conducts\n"
+            "electricity, while its dry salt crust\n"
+            "keeps the charge inside."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 348,
@@ -5707,9 +5709,11 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Salt Cone"),
         .height = 38,
         .weight = 900,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It stayed coiled for so long that its\n"
+            "body fused into one block. It charges\n"
+            "its salt with electricity to hover just\n"
+            "above the ground."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 610,

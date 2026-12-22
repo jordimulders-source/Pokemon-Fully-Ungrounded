@@ -6894,10 +6894,14 @@ static const u16 sBatangoEggMoveLearnset[] = {
 static const u16 sLedinautEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sSilicobraRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sSilicobraRegionalEggMoveLearnset[] = {
+    MOVE_MUD_SLAP,
+    MOVE_BELCH,
+    MOVE_POISON_TAIL,
+    MOVE_YAWN,
     MOVE_UNAVAILABLE,
 };
-static const u16 sSalticondaEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sSalticondaEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sAbraRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)

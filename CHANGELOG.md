@@ -7982,7 +7982,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "De pc wallpapers in de box hoeven niet weg, die waren leuk, kunnen we wel herontwerpen". De effen kleuren uit v0.0.1743 zijn weer weg.
 - **Zestien nieuwe wallpapers** op de oude thema's: Forest, City, Desert, Savanna, Crag, Volcano, Snow, Cave, Beach, Seafloor, River, Sky, Polka-Dot, Pokécenter, Machine en Simple. De hele box is nu één scène; de vakjes zijn een iets donkerder versie ervan. Boxen 1 t/m 14 beginnen elk met een andere.
 - Het boxmenu zegt weer "Wallpaper".
-- Beeld: `docs/concept/interface/menus_r1/pc_wallpapers.png` (in de game). Getest: bladeren, kiezen, terug uit het statusscherm.
+- Beeld: `docs/concept/interface/menus_r1/pc_wallpapers_r1.png` (in de game). Getest: bladeren, kiezen, terug uit het statusscherm.
 - Code: scènes in `tools/grounded/pc_wallpapers.py`, omgezet door `pc_scherm.py` (max 256 tegels per stuk; nu hoogstens 229).
 
 ### [v.0.0.1751] - Realm Trio-thema: versie J, thema 2x, andere fase, terug (22 dec)
@@ -8017,6 +8017,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi over J: "Let op hoge tonen later in het nummer, daarnaast vind ik de akkoordprogressie nog net wat te melancholisch voor zon episch cool uitziend goden trio denk ik. Kijk daar eens naar".
 - Song 641 `MUS_FU_VS_TRIO_K` (`trio_theme.py k`): vorm van J; Em is het enige mineurakkoord (thema Em C, G D, C D, G C-D), na de intro niets boven B5. 0 wegvallende noten, 0 overlopen, piek 116/127. Preview `fu_vs_trio_nieuw_k.mp3`. Wacht op Jordi.
 
-### [v.0.0.1760] - Battle! Trainer, ronde 14: vaste koperstoten, intro uit de lus
+### [v.0.0.1760] - Pc-wallpapers ronde 2: lichter en ronder
+- Jordi over ronde 1: "Vind ze toch minder mooi, beetje te hoekig, te duister".
+- Alle zestien opnieuw getekend: overdag, zachte lichte kleuren en ronde vormen (loofbomen, heuvels, wolken, ronde rotsen). De vakjes zijn nu een lichtere versie van de tekening, met rondere hoeken.
+- Beeld in de game: `docs/concept/interface/menus_r1/pc_wallpapers_r2.png`; ronde 1 blijft bewaard (`pc_wallpapers_r1.png` en `.py`).
+
+### [v.0.0.1761] - Battle! Trainer, ronde 14: vaste koperstoten, intro uit de lus
 - Jordi over ronde 13: hoofdmelodie en 0:18–0:28 "uitstekend", basriff "tof", maar trombone "op random momenten geplaatst", 0:48 "out of place" en "de intro hoeft niet opnieuw bij een loop".
 - Koper in de basriff speelt nu elke tweede maat dezelfde stoot (uit de intro); het orgeldeel op 0:48 is geschrapt; de lus (51 s) begint bij de hoofdmelodie. De goedgekeurde delen zijn noot voor noot gelijk; 0 weggevallen noten.

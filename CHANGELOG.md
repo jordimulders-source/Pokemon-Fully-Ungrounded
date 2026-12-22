@@ -7598,7 +7598,23 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1667] - Poliwag-lijn (regional) helemaal compleet
 - Jordi: "Animatie, lore, learnsets, TM's en egg moves akkoord". Pokédex, learnsets, TM's en egg moves in de ROM en de battle sim, geen `// VOORLOPIG` meer; animatie van Quicksilver (r1) goedgekeurd.
 
-### [v.0.0.1668] - Mime-lijn (regional): ronde 1 in de ROM, signature Bartitsu
+### [v.0.0.1668] - Lotad-lijn (gaucho) helemaal compleet
+- Jordi: "Akkoord" op ronde 2 en de Malambo-animatie. In de ROM en de battle sim, geen `// VOORLOPIG` meer: Pokédex, learnsets, TM's en egg moves.
+- Lotad: 1 Astonish, Growl · 3 Mud-Slap · 6 Bullet Seed · 9 Sand Attack · 12 Headbutt · 15 Bulldoze · 18 Leech Seed · 21 Sunny Day · 24 Stomp · 27 Seed Bomb · 30 Synthesis · 33 Dig · 36 Take Down · 42 Earthquake.
+- Lombre: 0 Fake Out · 1 Fake Out, Low Kick, Taunt, Astonish, Growl · 3 Mud-Slap · 6 Bullet Seed · 9 Sand Attack · 12 Headbutt · 15 Bulldoze · 16 Low Sweep · 18 Leech Seed · 20 Swagger · 21 Sunny Day · 22 Storm Throw · 24 Stomp · 26 Knock Off · 27 Seed Bomb · 30 Synthesis · 32 Stomping Tantrum · 33 Dig · 35 Drain Punch · 36 Take Down · 39 Scary Face · 42 Earthquake · 45 Close Combat.
+- Ludicolo: 0 Malambo · 1 Malambo, Teeter Dance, Slack Off, Body Slam, Fake Out, Low Kick, Taunt, Astonish, Growl · 3 Mud-Slap · 6 Bullet Seed · 9 Sand Attack · 12 Headbutt · 15 Bulldoze · 16 Low Sweep · 18 Leech Seed · 20 Swagger · 21 Sunny Day · 22 Storm Throw · 24 Stomp · 26 Knock Off · 27 Seed Bomb · 30 Synthesis · 32 Stomping Tantrum · 33 Dig · 35 Drain Punch · 36 Take Down · 39 Scary Face · 42 Earthquake · 45 Close Combat · 50 Superpower · 54 Victory Dance · 60 Headlong Rush.
+- TM's Lotad 19, Lombre 28, Ludicolo 30 (ook Hyper Beam en Disco Inferno); egg moves Counter, Flail, Tickle, Teeter Dance.
+
+### [v.0.0.1669] - Pincurchin (regional): helemaal compleet
+- Jordi: "Akkoord, Pincurchin is compleet" (lore, Pokédex, learnset, TM's en egg moves). Alleen documenten.
+
+### [v.0.0.1670] - Gevechtsintro Mamallpa r3: de berg verandert vloeiend (22 dec)
+- Jordi over r2: "Hoe de berg Mamallpa wordt gaat misschien iets te haperend. Is daar iets aan te doen of zeg je dat wordt lastig".
+- Oorzaak: de berg wisselde in blokken van 8×8 pixels. Nu gaat het per pixel: een grillige, gloeiende rand trekt van de voet naar de top en daarachter komt Mamallpa tevoorschijn. Ook de barsten groeien per pixel. Volgorde, muziek en lengte (8,3 s) zijn gelijk gebleven.
+- Hersteld uit r2: bij de blauwe puls bleven er rode vierkantjes op haar kraag en rechterzij.
+- Techniek: 325 tiles met 10 mengpaletten, 18.250 pixels op een tijdlijst (±60 KB). Emulator: geen weggevallen beelden in beeld, kaart na het gevecht goed. Video: `docs/concept/intros/mamallpa/r3/`.
+
+### [v.0.0.1671] - Mime-lijn (regional): ronde 1 in de ROM, signature Bartitsu
 - Jordi: "Allemaal A. Benadruk in de lore dat het extreme gentleman zijn misschirn wel te veel. En Mime jr code niet aanpassen. In sielo alleen wordt die deze vorm".
 - In de ROM en de battle sim: Mr. Mime (regional) 60/95/75/60/80/90 en Mr. Prime 80/120/85/60/95/80 (HP/Atk/Def/SpA/SpD/Spe), Technician / Filter, Shadowboxer / Gentleman, maten, technische velden, Mr. Mime → Mr. Prime lv 42.
 - Mime Jr. met Mimic wordt in Sielo deze Mr. Mime (`REGION_SIELO`); zijn bestaande evoluties zijn ongewijzigd.

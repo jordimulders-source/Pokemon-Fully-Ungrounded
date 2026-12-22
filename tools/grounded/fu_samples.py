@@ -594,6 +594,15 @@ DRUM_NAMES = ('36 dembow-kick, 37 dembow-snare, 38 clap, 39 bombo, 40 bombo-aro 
               '@ 70 dembow-pa 2, 71/72 heldere hihat dicht/open, 73/74 timbales hoog/laag')
 
 
+# gitaar als gitaar (22 dec): 32 gedempte aanslag (palm-mute), 34/36 open powerchord dat uitsterft, 35 sologitaar die uitsterft
+PROGRAMS.update({
+    32: '\tvoice_directsound 60, 0, DirectSoundWaveData_sd90_classical_distortion_guitar_low, 255, 224, 0, 90',
+    34: '\tvoice_directsound 60, 0, DirectSoundWaveData_sd90_classical_distortion_guitar_low, 255, 253, 110, 165',
+    35: '\tvoice_directsound 60, 0, DirectSoundWaveData_sd90_classical_overdrive_guitar, 255, 254, 130, 200',
+    36: '\tvoice_directsound 60, 0, DirectSoundWaveData_sd90_classical_distortion_guitar_high, 255, 253, 110, 165',
+})
+
+
 def write_voicegroup():
     lines = ['@ Fully Ungrounded: de gedeelde instrumentenset (gegenereerd door tools/grounded/fu_samples.py).',
              '@ 4/6 PSG (Emerald-gevecht), 17 orgel, 47 pauken, 117 tom, 48 strijkers, 52 koor, 60 hoorn (vanilla), 21 accordeon, 24 nylongitaar, 25 charango, 26 charango-rasgueo (kwintakkoord), 29-31 elektrische gitaar, 33 bas, 38 808,',

@@ -179,7 +179,7 @@ toms en kleur 2–10% in de volste maten.
 "wat je nu doet is gewoon niet meer te redden, het nummer is veel te snel en je blijft elke keer opnieuw dezelfde fout maken. Alles tot 5 sec is top, maar daarna gaat die super overhaast door naar elke keer dezelfde instrument die veel te lang dezelfde melodie aanhoudt, stop maar even want ik denk niet dat het jou nog gaat lukken, in een ander gesprek over de mamallpa theme hebben we nu wel een doorbraak"
 - De intro (tot 5 s) is goed. Het thema ligt stil; bij een nieuwe poging eerst de doorbraak uit het Mamallpa-gesprek lezen (`mamallpa_theme.py`, `docs/lessen/MUZIEK.md`).
 
-## 14. Ronde 5 (22 dec): van scratch, twee melodieën tegelijk (songs 624–625, `fu_trainer_battle.py`) — wacht op Jordi
+## 14. Ronde 5 (22 dec): van scratch, twee melodieën tegelijk (songs 624–625) — afgekeurd, zie §15
 Jordi (22 dec): "Doe een nieuwe poging voor een trainer battle theme". Van ronde 4 blijft alleen de intro (D-mineur, 188 bpm);
 alleen de laatste twee tellen zijn een roffel in achtste triolen geworden. Die zijn even lang als de 16en op 141 bpm.
 - **Tempo:** loop op **141 bpm (A)** of **160 bpm (B)**; dezelfde noten. Song 626 (oude C) is vrijgemaakt.
@@ -198,3 +198,26 @@ alleen de laatste twee tellen zijn een roffel in achtste triolen geworden. Die z
 - Een eerste versie van deze ronde (één melodie per moment, wel per maat wisselend) is niet opgeleverd: na de ontleding van de
   Realm Trio-schetsen dezelfde dag was duidelijk dat dat weer "1 toon" zou zijn.
 - Xylofoon (13) en pizzicato (45) toegevoegd aan de `fu`-set (vanilla-samples, geen extra ruimte voor samples).
+
+## 15. Feedback Jordi op ronde 5 (22 dec)
+"Na de intro lijkt het een heel ander nummer te worden. Geef die intro eens een paar maten meer, je hebt dan de percussie en die
+trompet, dan moet je eigenlijk nog een lijn percussie en dan de trompetten iets epischer, en dan komt de hoofdmoot en probeer de
+rest van het nummer uit de intro te vormen. Die 1e vind ik te whimsical. Net Banjo game muziek, de tweede ook, niet echt trainer
+battles."
+
+## 16. Ronde 6 (22 dec): het hele nummer uit de intro gevormd (songs 624–625, `fu_trainer_battle.py`) — wacht op Jordi
+Bouwstenen uit de intro: **X** = motief D D D – F E Eb D, **G** = groove (bas in achtsten, drums, pauken, orgel op de offbeat, stoten),
+**R** = de loop van 16en. Eén tempo voor het hele nummer: **A** 188 bpm (het tempo van de goedgekeurde intro), **B** 172 bpm (dezelfde noten).
+Alleen klanken uit de intro plus trombone; xylofoon, pizzicato, accordeon, nylongitaar en piano zijn eruit.
+
+| Deel | maten | tijd A / B | wat er gebeurt |
+|---|---|---|---|
+| intro 1–4 | 4 | 0 / 0 s | R, X, G G: noot voor noot ronde 4 |
+| intro 5–6 | 2 | 5 / 6 s | tweede slagwerklijn: pauken en toms in vraag en antwoord, marssnare, bombo; hoorn en trombone zwellen aan |
+| intro 7–10 | 4 | 8 / 8 s | trompetten op X in vierstemmige akkoorden (trompet, trompet, hoorn, trombone), Dm–Bb–Eb–A7, loop omhoog |
+| A | 8 | 13 / 14 s | hoofdthema = X op halve snelheid (trompet + hoorn), strijkers de tweede melodie, G eronder |
+| A2 | 8 | 23 / 25 s | thema hoger op strijkers, hoorn de tweede melodie |
+| B | 8 | 33 / 36 s | breed, halve tijd: hoorn + strijkers, dan trompet + hoorn; staartje F E Eb D |
+| C | 8 | 43 / 47 s | niemand leidt: tweede slagwerklijn, X laag in bas, trombone en hoorn, stoten, later R op blokgolf |
+| D | 8 | 54 / 59 s | X op eigen snelheid gaat per maat rond, orgel speelt een doorlopende tweede melodie |
+| E | 8 | 64 / 70 s | de epische trompetten met strijkers ertegen, thema hoog, R loopt terug naar A |

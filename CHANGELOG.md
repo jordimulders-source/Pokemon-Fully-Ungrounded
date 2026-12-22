@@ -7594,3 +7594,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1666] - Dustly-lijn: learnsets, TM's en egg moves akkoord
 - Jordi: "Akkoord". Niets veranderd in de ROM; alleen documenten.
+
+### [v.0.0.1667] - Battle! Trainer, ronde 6: het hele nummer uit de intro gevormd
+- Jordi over ronde 5: "Na de intro lijkt het een heel ander nummer te worden"; "te whimsical. Net Banjo game muziek [...] niet echt trainer battles".
+- Intro van 4 naar 10 maten: de eerste 4 ongewijzigd, dan een tweede slagwerklijn (2 maten) en trompetten in akkoorden op het intromotief (4 maten), daarna het hoofdthema.
+- Alle delen komen uit de intro (motief, groove, loop); één tempo; alleen klanken uit de intro plus trombone. **A** (624) 188 bpm, **B** (625) 172 bpm. Opbouw en tijden: `docs/concept/muziek/TRAINER_BATTLE.md` §16.

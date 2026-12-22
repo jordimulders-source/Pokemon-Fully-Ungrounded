@@ -685,6 +685,7 @@ extern const u8 BattleScript_EffectStatChange[];
 extern const u8 BattleScript_EffectStatChangeHalfHp[];
 extern const u8 BattleScript_EffectPsychUp[];
 extern const u8 BattleScript_EffectFutureSight[];
+extern const u8 BattleScript_MaelstromActivates[]; // FU
 extern const u8 BattleScript_EffectTeleport[];
 extern const u8 BattleScript_EffectSoftboiled[];
 extern const u8 BattleScript_EffectSwallow[];

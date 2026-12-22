@@ -7496,7 +7496,28 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1645] - Baltoy-lijn (regional): voorstellen ronde 1
 - Besluiten van november gebundeld, waarden van het origineel, zwaktes uit de typetabel en eerste voorstellen (abilities, stats, categorie, maten, signature Petrify, lore) in `POKEMON.md` → Baltoy-lijn (open). Alleen documenten.
 
-### [v.0.0.1646] - Gevechtsintro Mamallpa r2: de berg is Mamallpa (22 dec)
+### [v.0.0.1646] - Oricorio-dansen (samba, tango, cumbia): voorstellen ronde 1
+- Uitgangspunt uit de repo, technische velden, zwaktes en voorstellen voor stats, abilities, nectars en dansmoves in `POKEMON.md` → Oricorio-dansen (open). Alleen documenten.
+
+### [v.0.0.1647] - Jynx (regional): voorstellen ronde 1
+- Besluiten van november gebundeld, waarden van het origineel en voorstellen voor stats, abilities, signature Siren Song, categorie, maten, lore en Pokédex in `POKEMON.md` → Jynx (regional) (open). Alleen documenten.
+
+### [v.0.0.1648] - Pincurchin (regional): voorstellen ronde 1
+- Besluiten van november gebundeld, waarden van het origineel, zwaktes en eerste voorstellen (stats, abilities, signature move, categorie, maten) in `POKEMON.md` → Pincurchin (regional) (open). Alleen documenten.
+
+
+### [v.0.0.1649] - Regiaqua en Regicosmo: stats, abilities en signature moves
+- Lore samen met de andere Regi's (Jordi: "Toffe ideeën"): Regiaqua komt uit de draaikolk die ontstond toen Regigigas de continenten versleepte; Regicosmo is het origineel waar de anderen naar gemaakt zijn. Jordi over de stats: "akkoord met de stats"; over signature moves: "Dan kan het wel".
+- In de ROM: stats (HP/Atk/Def/SpA/SpD/Spe) Regiaqua 80/200/100/50/100/50, Regicosmo 80/50/100/200/100/50; categorie Trench / Orrery; maten en technische velden.
+- Nieuwe abilities: Maelstrom (contact = vast in een draaikolk, zoals Whirlpool) en Celestial Body (contactmoves halve schade). Beide Regi's hebben ook Clear Body.
+- Nieuwe moves: Crush Depth (Water, fysiek, 80, verlaagt altijd Defense) en Alignment (Cosmic, special, 130, raakt twee beurten later), met eigen animaties r1 (`docs/concept/moves/crush_depth/r1/`, `docs/concept/moves/alignment/r1/`); de planeten van Alignment komen uit het model van Regicosmo.
+- Voorstellen voor learnsets, TM's en Pokédex in `POKEMON.md`. Vijf nieuwe tests (`fu_regis.c`) slagen; game en battle sim bouwen; ±14,8 MB vrij.
+- `movevideo.py` neemt nu meerdere moves tegelijk op uit één ROM.
+
+### [v.0.0.1650] - Mime-lijn (Mr. Mime regional → Mr. Prime): voorstellen ronde 1
+- Besluiten van november gebundeld, waarden van het origineel, zwaktes uit de typetabel en eerste voorstellen (stats, abilities, evolutie, signature Bartitsu, categorie, maten, lore) in `POKEMON.md` → Mime-lijn (open). Alleen documenten.
+
+### [v.0.0.1651] - Gevechtsintro Mamallpa r2: de berg is Mamallpa (22 dec)
 - Jordi over r1: "Hij is prachtig, alleen misschien dat we iets doen waarin we duidelijk kunnen maken dat de berg Mamallpa is. Misschien ogen die openen, of barsten die vormen zodat het duidelijk is dat de berg beweegt, of iets anders". Voorstel Claude (barsten, armen, sneeuw, ogen): "Ja akkoord, denk je dat je het genoeg op Mamallpa kan doen lijken?"
 - Maat 1–3 ongewijzigd. Vanaf het eind van maat 3: gloeiende barsten langs haar eigen omtrek, het gesteente brokkelt van onder naar boven af, haar armen komen omhoog, de sneeuw glijdt van haar kap, en in de schaduw gaan haar ogen langzaam open. De chakana staat als stralenkrans achter haar hoofd. Nog steeds 8,3 s.
 - Zij is niet hertekend: het gekozen model (`gemini_gekozen_r7.png`) 1:1 op zijn eigen raster (199 breed). Afwijking: het gezicht ligt in de schaduw en de lijnen onder de neus zijn weg (Claude; de eindsprite heeft daar ook een ander gezicht).

@@ -33,7 +33,7 @@ def rf():
         frames.append(e.img.to_pil().convert('RGB'))
         info.append(bool(trans()))
 e.core.run_frame = rf
-e.press('START', after=30); e.press('A', after=30)
+e.press('START', after=30); e.press('SELECT', after=30)
 for _ in range(5): e.press('DOWN', after=6)
 e.press('A', after=30)
 for _ in range(k - 1): e.press('DOWN', after=6)

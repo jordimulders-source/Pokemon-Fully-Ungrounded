@@ -21,8 +21,8 @@ def load(e,path):
     e.core.load_raw_state(open(path,'rb').read())
 
 def debug_script(e, k, settle=300):
-    """Start debug-script k (1-8) via START -> DEBUG -> Scripts."""
-    e.press('START', after=30); e.press('A', after=30)
+    """Start debug-script k (1-8) via START -> SELECT -> Scripts."""
+    e.press('START', after=30); e.press('SELECT', after=30)
     for _ in range(5): e.press('DOWN', after=6)
     e.press('A', after=30)
     for _ in range(k - 1): e.press('DOWN', after=6)

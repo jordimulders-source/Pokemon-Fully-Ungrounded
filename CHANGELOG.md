@@ -7800,7 +7800,20 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "alleen altiplano na 9 sec, Keccles en Mamallpa zijn goed". La Paz, Samba, Reggaeton Gang en Battle! Wild Sielo zijn uit de jukebox (songs staan nog in de ROM, nergens gebruikt).
 - Altiplano (612) begint nu meteen bij het goede deel: de intro van 4 maten is eruit, de rest is noot voor noot gelijk.
 
-### [v.0.0.1715] - Kaartprototypes ronde 1: zes plekken in één gebouwenstijl
+### [v.0.0.1715] - Startmenu in de nieuwe stijl
+- Jordi: "Start 2 is heerlijk intuïtief, pokedex 1, uiteindelijk ook area, cry etc etc". Later: "Base stats tabblad zeker in pokedex", "Knowledge is power".
+- **Startmenu** is nu een strook onderin met acht gekleurde knoppen (4x2), bestuurd met alle vier de richtingen: Pokédex, Pokémon, Bag, PokéNav / naam, Save, Options, Jukebox. Exit is weg: B en Start sluiten het menu al.
+- **Debugmenu:** open het startmenu en druk op **Select** (stond eerst als regel bovenaan). De testtools zijn aangepast.
+- Code: `src/start_menu.c`; gedeeld tekengereedschap van gevecht en menu's in `src/fu_ui.c`. Beeld: `docs/concept/interface/menus_r1/start_in_de_game.png`.
+
+### [v.0.0.1716] - Vier afgekeurde Sielo-nummers uit de ROM
+- Jordi: "Haal die vier ook helemaal uit de ROM". La Paz, Samba, Reggaeton Gang en Battle! Wild Sielo zijn weg (MIDI's, constanten, songtabel en de code in `fu_themes.py`). Songnummers 613–616 zijn vrij; de andere nummers houden hun nummer. De gedeelde instrumenten blijven.
+
+### [v.0.0.1717] - Realm Trio-thema: versie G, de roep van de intro als hoofdthema (22 dec)
+- Jordi over F: "Nee, het wordt nog steeds een ander nummer". Daarna: "De melodie in de eerste 4 seconden. Die mag het worden, maar dan gespeeld door elektrische gitaar, meer instrumenten etc. En we bouwen het nummer op zoals we afgesproken hebben, dus rijker, niet 1 instrument die alles bepaalt".
+- Song 637 `MUS_FU_VS_TRIO_G` (`trio_theme.py g`): intro ongewijzigd, alles daarna uit de zampoña-roep; tweede melodie 73% van de tijd aanwezig. 0 overlopen, piek 120/127. Preview `fu_vs_trio_nieuw_g.mp3`. Wacht op Jordi.
+
+### [v.0.0.1718] - Kaartprototypes ronde 1: zes plekken in één gebouwenstijl
 - Beelden (nog niet in de ROM) van Startstad, Hoogvlakte, Zoutvlakte met schroothoop, Sneeuwbergen, Woestijndorp en Ruïnestad: `docs/concept/kaarten/proto1/`.
 - Alle gebouwen komen uit Emerald; per streek andere dak- en muurkleuren. Voorstel voor een eigen Sielo-Center en -Mart met pannendak. Overzicht: `gebouwen.png`.
 - Nieuw getekend: zoutkorst, rails, Inca-muur, sneeuw op daken. Budget per kaart geteld: Startstad gebruikt nog te veel paletten.

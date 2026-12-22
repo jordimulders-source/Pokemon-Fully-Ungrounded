@@ -549,10 +549,7 @@
 #define MUS_GROUNDED_VS_KECCLES     610 // Project Grounded: Battle! Keccles, eigen compositie in salsa dura-stijl (tools/grounded/keccles_theme.py). Fully Ungrounded: alle andere eigen Ungrounded-muziek (610-725) is weg; Keccles schoof op naar 610
 #define MUS_FU_DEMO                   611 // Fully Ungrounded: instrumentendemo van de gedeelde instrumentenset (fu_samples.py) (tools/grounded/fu_themes.py)
 #define MUS_FU_ALTIPLANO              612 // Fully Ungrounded: schets: route op de altiplano (huayno) (tools/grounded/fu_themes.py)
-#define MUS_FU_VS_WILD                613 // Fully Ungrounded: schets: wild gevecht in de Andes (tools/grounded/fu_themes.py)
-#define MUS_FU_LA_PAZ                 614 // Fully Ungrounded: schets: La Paz (caporales/saya-fanfare) (tools/grounded/fu_themes.py)
-#define MUS_FU_BENDE                  615 // Fully Ungrounded: schets: reggaeton-bende (tools/grounded/fu_themes.py)
-#define MUS_FU_SAMBA                  616 // Fully Ungrounded: schets: samba/batucada (tools/grounded/fu_themes.py)
+// 613-616 vrij: Wild Sielo, La Paz, Reggaeton Gang en Samba afgekeurd (Jordi, 22 dec)
 #define MUS_FU_VS_TRIO                617 // Fully Ungrounded: schets: Battle! legendary trio (Kunturay, Pumakay, Yakuray), folk/power metal (tools/grounded/fu_themes.py)
 #define MUS_FU_VS_MAMALLPA_SIKURI_B   618 // Fully Ungrounded: schets Battle! Mamallpa, alleen zampoña's (sikuri), warm B-deel (tools/grounded/mamallpa_theme.py)
 #define MUS_FU_VS_MAMALLPA_SIKURI_EIND 619 // Fully Ungrounded: schets Battle! Mamallpa, alleen zampoña's (sikuri), warme overgang vóór de loop (tools/grounded/mamallpa_theme.py)
@@ -573,6 +570,7 @@
 #define MUS_FU_VS_TRIO_D             634 // Fully Ungrounded: Battle! Realm Trio D: compleet nummer uit de kern (tools/grounded/trio_theme.py)
 #define MUS_FU_VS_TRIO_E             635 // Fully Ungrounded: Battle! Realm Trio E: D als één geheel (tools/grounded/trio_theme.py)
 #define MUS_FU_VS_TRIO_F             636 // Fully Ungrounded: Battle! Realm Trio F: na de intro helemaal opnieuw (tools/grounded/trio_theme.py)
+#define MUS_FU_VS_TRIO_G             637 // Fully Ungrounded: Battle! Realm Trio G: de zampona-roep van de intro als hoofdthema (tools/grounded/trio_theme.py)
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

@@ -8438,3 +8438,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1850] - Battle! Gang goedgekeurd en in de jukebox
 - Jordi over versie 9: "akkoord". Het nummer ligt vast (655 `MUS_FU_VS_GANG_FINALE`) en staat in de jukebox als "Battle! Gang", in plaats van de eerste versie (614).
+
+### [v.0.0.1851] - Realm Trio-thema: ronde 11, clips van Jordi kaal (22 dec)
+- Vier nieuwe clips van Jordi gemeten en kaal omgezet op een geluid (`neurie_tonen.py`, `neurie_kaal.py`, previews `fu_trio_r11_kaal_*`): elke percussielijn is 8 tellen, de eerste climaxtoon is langer. Song 650 ongewijzigd. Wacht op Jordi.

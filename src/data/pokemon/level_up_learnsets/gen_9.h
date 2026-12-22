@@ -25596,9 +25596,27 @@ static const struct LevelUpMove sSunovaLevelUpLearnset[] = {
     LEVEL_UP_MOVE(56, MOVE_GAMMA_BURST),
     LEVEL_UP_END
 };
-static const struct LevelUpMove sKrickestroLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
-    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+static const struct LevelUpMove sKrickestroLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 0, MOVE_CONCERTO),
+    LEVEL_UP_MOVE( 1, MOVE_CONCERTO),
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_MOVE( 1, MOVE_BIDE),
+    LEVEL_UP_MOVE( 1, MOVE_STRUGGLE_BUG),
+    LEVEL_UP_MOVE( 1, MOVE_BUG_BITE),
+    LEVEL_UP_MOVE( 1, MOVE_DISARMING_VOICE),
+    LEVEL_UP_MOVE(10, MOVE_FURY_CUTTER),
+    LEVEL_UP_MOVE(14, MOVE_LEECH_LIFE),
+    LEVEL_UP_MOVE(18, MOVE_SING),
+    LEVEL_UP_MOVE(22, MOVE_FOCUS_ENERGY),
+    LEVEL_UP_MOVE(26, MOVE_SLASH),
+    LEVEL_UP_MOVE(30, MOVE_X_SCISSOR),
+    LEVEL_UP_MOVE(34, MOVE_SCREECH),
+    LEVEL_UP_MOVE(42, MOVE_PLAY_ROUGH),
+    LEVEL_UP_MOVE(46, MOVE_BUG_BUZZ),
+    LEVEL_UP_MOVE(50, MOVE_PERISH_SONG),
+    LEVEL_UP_MOVE(54, MOVE_SWORDS_DANCE),
+    LEVEL_UP_MOVE(58, MOVE_HYPER_VOICE),
+    LEVEL_UP_MOVE(64, MOVE_BOOMBURST),
     LEVEL_UP_END
 };
 static const struct LevelUpMove sSolclipseLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)

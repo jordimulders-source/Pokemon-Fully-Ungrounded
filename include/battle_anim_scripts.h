@@ -1106,6 +1106,7 @@ extern const u8 gBattleAnimMove_Alignment[]; // FU: data/battle_anim_scripts_fu_
 extern const u8 gBattleAnimMove_Bartitsu[]; // FU: data/battle_anim_scripts_fu_bartitsu.s
 extern const u8 gBattleAnimMove_Malambo[]; // FU: data/battle_anim_scripts_fu_malambo.s
 extern const u8 gBattleAnimMove_Sunfall[]; // FU: data/battle_anim_scripts_fu_sunfall.s
+extern const u8 gBattleAnimMove_ReturnToEarth[]; // FU: data/battle_anim_scripts_fu_return_to_earth.s
 extern const u8 gBattleAnimMove_Reclaim[]; // FU: data/battle_anim_scripts_fu_reclaim.s
 extern const u8 gBattleAnimMove_Undertow[]; // FU: data/battle_anim_scripts_fu_undertow.s
 extern const u8 gBattleAnimMove_BicycleKick[]; // FU: data/battle_anim_scripts_fu_bicycle_kick.s

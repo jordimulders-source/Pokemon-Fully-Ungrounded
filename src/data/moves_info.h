@@ -27024,6 +27024,28 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_Reclaim, // FU: data/battle_anim_scripts_fu_reclaim.s
     },
+    [MOVE_RETURN_TO_EARTH] = // FU: signature Mamallpa (Jordi, 22 dec: "Reap and Sow en Return to Earth")
+    {
+        .name = COMPOUND_STRING("Return to Earth"),
+        .description = COMPOUND_STRING(
+            "Reaches all. A KO heals the\n"
+            "user and revives an ally."),
+        .effect = EFFECT_RETURN_TO_EARTH,
+        .power = 120,
+        .type = TYPE_GROUND,
+        .accuracy = 100,
+        .pp = 5,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .damagesAirborne = TRUE,
+        .ignoreTypeIfFlyingAndUngrounded = TRUE, // alles keert naar haar terug, ook wat vliegt of zweeft
+        .contestEffect = CONTEST_EFFECT_BETTER_IF_LAST,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_ReturnToEarth, // FU: data/battle_anim_scripts_fu_return_to_earth.s
+    },
     [MOVE_UNDERTOW] = // FU: signature Yakuray (Jordi, 22 dec: "Allemaal goede ideeën")
     {
         .name = COMPOUND_STRING("Undertow"),

@@ -4,7 +4,8 @@ Gestart 22 dec. Uitgangspunten van Jordi: "3d 60fps etc gaan we niet doen. Ik wi
 
 | Onderdeel | Jordi (22 dec) | Stand |
 |---|---|---|
-| Gevechtsinterface | "ook tof, misschien goede om mee te beginnen, iets andere layout van alle menus etc" | richting B (donker) zit in de ROM (v0.0.1701); dun font op de knoppen (Jordi) |
+| Gevechtsinterface | "ook tof, misschien goede om mee te beginnen, iets andere layout van alle menus etc" | richting B (donker) zit in de ROM (v0.0.1701); goedgekeurd (Jordi: "Ik ben tevreden") |
+| Menu's (Pokédex, tas, team, enz.) | "pokedex, bag etc ook allemaal een andere layout geven, het moet echt als een nieuwe game voelen" | schetsen ronde 1 wachten op Jordi |
 | Gevechtsachtergronden per gebied | "wil ik zeker doen, gebaseerd ook op onze maps" | wacht op kaarten/tilesets |
 | Achtergronden die leven (dag/avond/nacht, wolken, water, spiegeling) | "leuk zolang het niet teveel afleidt" | na de achtergronden |
 | Arena's voor gyms en legendaries | "ook tof" | later |
@@ -34,3 +35,12 @@ Voorgesteld door Claude, nog geen reactie van Jordi: lichten die 's nachts gloei
 - **Lijst:** 131 nummers in Sielo, Battles, Towns, Routes, Places en Events. Van de eigen schetsen alleen de versie die nog in de race is (Trainer A en B, Realm Trio F, Mamallpa `_b`). Namen van de schetsen zijn werknamen van Claude.
 - **Vrij te spelen nummers:** kan al (een flag per nummer; op slot staat er "???"), nog bij geen enkel nummer gebruikt. Jordi (22 dec): "platen vinden in de wereld, maar werken we pas later uit, voor nu alles beschikbaar".
 - **Code:** `src/jukebox.c`; liedlijst en graphics `tools/grounded/jukebox.py` (nieuw nummer = regel erbij, script draaien).
+
+## Menu's
+- **Ronde 1** (`interface/menus_r1/`, `maak.py`), schetsen, wacht op Jordi. Zelfde stijl als het gevecht; elk scherm krijgt een eigen kleur (Pokédex rood, team groen, tas oranje, status blauw).
+  - Startmenu: **1** schuine balken rechts; **2** knoppen onderin zoals in het gevecht.
+  - Tas: **1** lijst met de vakken als iconen links; **2** raster met itemiconen.
+  - Team: **1** zes kaarten 2x3; **2** lijst links met de gekozen Pokémon groot rechts.
+  - Pokédex: **1** lijst met iconen en de grote sprite; **2** raster met iconen (gezien maar niet gevangen = schim).
+  - Pokédexpagina: info en stats (stats, abilities, evoluties). Statusscherm: stats, ability, item en moves op één scherm.
+  - Advies Claude: Start 1, Tas 1, Team 2, Pokédex 1.

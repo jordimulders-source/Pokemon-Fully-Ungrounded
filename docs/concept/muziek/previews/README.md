@@ -248,3 +248,4 @@ Zonder het riffdeel na de intro; `docs/concept/MUZIEK.md`.
 
 ## fu_vs_trio_nieuw_n.mp3: Realm Trio N, een boog met climax (644, 22 dec)
 Indeling in `docs/concept/MUZIEK.md`.
+- `fu_vs_gang_dembow_v1.mp3` (645, 22 dec): gevecht tegen de gang op de beat van dembow v5 (stereo).

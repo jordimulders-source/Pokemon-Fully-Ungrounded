@@ -1515,6 +1515,16 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Extra moves Mr. Prime (Claude, 22 dec):** 1 Coaching, Circle Throw (de worp uit het bartitsu), Slack Off (theepauze; Mr. Rime heeft die ook) · 54 Psycho Cut (haal met de stok) · 57 Parting Shot (een beleefd afscheid) · 64 Swords Dance (ook als TM). Totaal 35 verschillende moves, Mr. Mime 23. **Geen `// VOORLOPIG` meer.**
 - **Animatie Bartitsu r1 goedgekeurd (Jordi, 22 dec):** "Akkoord". **Lijn helemaal compleet.**
 
+### Swablu-lijn (Swablu → Altaria, regional, onweerswolk; Electric/Flying → Electric/Dragon)
+- **Eerdere woorden van Jordi over het ontwerp:** "het moet echt static zijn, kleine vonkjes idd in en op de wolk"; "nieuwsgierig is een goede blik voor Swablu, hij is zich van geen kwaad bewust". Altaria heeft een shelf cloud. "Zuid Amerikaanse link hoeft niet". Meer in `IDEEEN.md` → Onweerswolk-Swablu-lijn.
+- **In de ROM (22 dec), overgenomen van het origineel:** catch rate 255 / 45, groei Erratic, egg groups Flying/Dragon, 50% vrouwelijk, EXP 62 / 172, EV Sp. Def 1 / 2, evolutie lv 30.
+- **Voorstellen ronde 1 (Claude, open; volgorde HP/Atk/Def/SpA/SpD/Spe):**
+  - Stats (totaal als het origineel in onze repo, 325 / 540): Swablu 60/30/60/55/75/45. Altaria A (voorkeur) trage special tank 100/60/105/115/105/55; B snelle special aanvaller 80/60/80/125/80/115.
+  - Abilities: Swablu Static / Fluffy; Altaria Static / Levitate.
+  - Signature Altaria: Storm Front (Dragon, special, 80, 100%, 10 PP, bij de evolutie; na de klap gaat het 5 beurten regenen, zodat Thunder en Hurricane niet missen).
+  - Categorie: Static Bird / Thunderhead. Maten: 0,4 m / 1,6 kg en 1,2 m / 28,0 kg.
+- **Open:** ronde 1 en de lore van Jordi; daarna Pokédex, learnsets, TM's en egg moves.
+
 ### Solclipse (evolutie van Solrock, zonsverduistering; Rock/Cosmic)
 - **Al besloten (17 nov–20 dec, `IDEEEN.md` → Cosmic-lijnen, `sprites/solrock_evo/SPEC.md`, `COSMIC.md`):** Rock/Cosmic, zweeft. Jordi, 22 nov: "het gaat er vooral om dat Solrock echt een meteoor is die aan elkaar vast zit en dat deze nu veel meer losgaat, dus de stenen zijn echt los en zweven eromheen" · "Punten afbreken ook wel een goed idee, ouder en gehavender ook". Signature Totality (status, werkt als Reflect: supereffectief wordt neutraal, 5 beurten) zit in de code. Tegenhanger: Lunacrim (Lunatone, nog te bespreken).
 - **Technische velden (Claude, 21 dec):** catch rate 30, EXP 250 (tussen Gigalith en Rhyperior); van Solrock zelf: Fast, 25 cycli, genderloos, egg group Mineral. In de ROM en de battle sim. Genderloos, dus geen egg moves.

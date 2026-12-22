@@ -4,7 +4,7 @@ Gestart 22 dec. Uitgangspunten van Jordi: "3d 60fps etc gaan we niet doen. Ik wi
 
 | Onderdeel | Jordi (22 dec) | Stand |
 |---|---|---|
-| Gevechtsinterface | "ook tof, misschien goede om mee te beginnen, iets andere layout van alle menus etc" | ronde 1: drie richtingen, wacht op keuze |
+| Gevechtsinterface | "ook tof, misschien goede om mee te beginnen, iets andere layout van alle menus etc" | richting B (donker); ronde 2 (type en font) wacht op Jordi |
 | Gevechtsachtergronden per gebied | "wil ik zeker doen, gebaseerd ook op onze maps" | wacht op kaarten/tilesets |
 | Achtergronden die leven (dag/avond/nacht, wolken, water, spiegeling) | "leuk zolang het niet teveel afleidt" | na de achtergronden |
 | Arena's voor gyms en legendaries | "ook tof" | later |
@@ -18,4 +18,9 @@ Voorgesteld door Claude, nog geen reactie van Jordi: lichten die 's nachts gloei
   - **B, strak donker:** donkere schuine balken tegen de schermrand; acties op één rij, moves als knoppen in de typekleur.
   - **C, Emerald opgefrist:** groen/wit; grote Battle-knop, moves als lijst met type, categorie, power en accuracy ernaast.
   - Layout en stijl zijn los te combineren.
+- **Jordi over ronde 1 (22 dec):** "Ik houd van kleur dus vind die zwarte tof. Vind het op zich wel intuïtief, maar wel als je Pokemon kennis hebt. Wat heb je nog als suggestie om het type te tonen. En qua font? Deze behouden, of andere suggesties?" → verder met B.
+- **Ronde 2** (`interface/r2/`, `types.png`, `fonts.png`, `maak.py`), schetsen, wacht op Jordi:
+  - Type: **1** symbool + PP op elke knop; **2** naamplaatje en PP van de gekozen move rechts; **3** symbool op elke knop + regel erboven met type, categorie, power en PP (advies Claude).
+  - Font: **a** huidig; **b** vet (automatisch verdikt: m en w lopen dicht, moeten met de hand opnieuw); **c** vette hoofdletters (ook M en N lopen dicht).
+  - Symbolen: `graphics/battle_interface/<type>_indicator.png` (8×8); Cosmic heeft er nog geen.
 - **Techniek:** het menuvak onderin blijft 48 px hoog (de rugsprites eindigen daar). Bij de bouw nog na te gaan: genoeg BG-paletten voor vier typekleuren tegelijk (A, B), dubbelgevechten (vier HP-balken), status- en balicoontjes, de L-knop met move-info.

@@ -7730,3 +7730,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1699] - Hitmonlee en Hitmonchan (regional): helemaal compleet
 - Jordi: "Animaties goedgekeurd, rest akkoord, zet maar in de ROM". Pokédex, learnsets (Bicycle Kick en Ice Breaker op lv 44) en TM's (29 en 31) in de ROM en de battle sim; Tyrogue op lv 20 en de maten akkoord. Egg moves via Tyrogue.
+
+### [v.0.0.1700] - Gevechtsinterface: richting B gekozen, ronde 2 (type en font, schetsen)
+- Jordi: "Ik houd van kleur dus vind die zwarte tof." Drie manieren om het type te tonen (symbool per knop, naamplaatje, symbool + inforegel) en drie fonts (huidig, vet, vette hoofdletters) in `docs/concept/interface/r2/`. Nog niets in de code.

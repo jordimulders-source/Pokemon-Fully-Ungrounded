@@ -3,6 +3,7 @@
 #include "decompress.h"
 #include "event_data.h"
 #include "fu_bag.h"
+#include "fu_item_screen.h"
 #include "fu_ui.h"
 #include "item.h"
 #include "item_icon.h"
@@ -26,17 +27,14 @@
 // Elk icoon houdt zijn eigen palet: de bovenste twee rijen zijn sprites (12 OBJ-paletten),
 // de onderste rij staat op BG2 (6 BG-paletten). BG1 is voor keuzevakjes en meldingen.
 
-enum { C_NAVY = 1, C_STRIPE, C_WHITE, C_DARK, C_LABEL, C_ORANGE, C_CELL, C_LINE, C_ACTIVE, C_RIM, C_SHADE, C_TYPE };
-
-#define WIN 0
+#define WIN FU_ITEM_WIN
 #define SHOWN (FU_BAG_COLS * FU_BAG_ROWS)
 #define OBJ_ICONS (SHOWN - FU_BAG_COLS)
-#define CELL_X(i) (2 + (i) % FU_BAG_COLS * 40)
+#define CELL_X(i) FU_CELL_X((i) % FU_BAG_COLS)
 #define CELL_Y(i) (21 + (i) / FU_BAG_COLS * 32)
-#define CELL_W 36
+#define CELL_W FU_CELL_W
 #define CELL_H 29
-#define ICON_SIZE 0x120 // 3 bij 3 tegels
-#define FOOTER_Y 118
+#define FOOTER_Y FU_FOOTER_Y
 #define TAB_X(i) (113 + (i) * 25)
 
 #define TAG_ICONS 0x2F00
@@ -45,12 +43,7 @@ enum { C_NAVY = 1, C_STRIPE, C_WHITE, C_DARK, C_LABEL, C_ORANGE, C_CELL, C_LINE,
 #define BG_ICON_TILE 0x110
 #define BG_ICON_PAL 2
 
-static const u8 sNavy[3] = {32, 36, 56};
-static const u8 sStripe[3] = {38, 43, 67};
-static const u8 sLabel[3] = {168, 176, 208};
 static const u8 sOrange[3] = {224, 144, 40};
-static const u8 sCell[3] = {24, 27, 43};
-static const u8 sRim[3] = {72, 80, 112};
 
 static const u32 sTabs_Gfx[] = INCGFX_U32("graphics/bag/fu_tabs.png", ".4bpp");
 static const u16 sTabs_Pal[] = INCGFX_U16("graphics/bag/fu_tabs.png", ".gbapal");
@@ -84,24 +77,12 @@ static u32 Top(void)
 
 void FuBag_LoadGraphics(void)
 {
-    u16 pal[16] = {0};
     u16 *map = (u16 *)gBagMenu->tilemapBuffer;
 
     sGrabbed = -1;
     sUploadIcons = FALSE;
     memset(sIconItems, 0, sizeof(sIconItems));
-    pal[C_NAVY] = FuMix(sNavy, 256, FALSE);
-    pal[C_STRIPE] = FuMix(sStripe, 256, FALSE);
-    pal[C_WHITE] = RGB_WHITE;
-    pal[C_DARK] = RGB2(1, 1, 3);
-    pal[C_LABEL] = FuMix(sLabel, 256, FALSE);
-    pal[C_ORANGE] = FuMix(sOrange, 256, FALSE);
-    pal[C_CELL] = FuMix(sCell, 256, FALSE);
-    pal[C_LINE] = FuMix(sOrange, 64, TRUE);
-    pal[C_ACTIVE] = FuMix(sOrange, 154, FALSE);
-    pal[C_RIM] = FuMix(sRim, 256, FALSE);
-    pal[C_SHADE] = FuMix(sOrange, 80, FALSE);
-    LoadPalette(pal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
+    FuItem_LoadPalette(sOrange);
 
     FuLoadMenuFrame(1, 1, 14, 15, FuMix(sOrange, 256, FALSE));
 
@@ -155,17 +136,17 @@ void FuBag_CreateSprites(void)
 static void LoadIcons(void)
 {
     static EWRAM_DATA u16 sOldTop = 0;
-    u32 (*icons)[ICON_SIZE / 4] = gBagMenu->fuIcons;
+    u32 (*icons)[FU_ICON_SIZE / 4] = gBagMenu->fuIcons;
     u32 top = Top(), count = Count();
 
     if (top == sOldTop + FU_BAG_COLS)
     {
-        memmove(icons[0], icons[FU_BAG_COLS], OBJ_ICONS * ICON_SIZE);
+        memmove(icons[0], icons[FU_BAG_COLS], OBJ_ICONS * FU_ICON_SIZE);
         memmove(&sIconItems[0], &sIconItems[FU_BAG_COLS], OBJ_ICONS * sizeof(sIconItems[0]));
     }
     else if (top + FU_BAG_COLS == sOldTop)
     {
-        memmove(icons[FU_BAG_COLS], icons[0], OBJ_ICONS * ICON_SIZE);
+        memmove(icons[FU_BAG_COLS], icons[0], OBJ_ICONS * FU_ICON_SIZE);
         memmove(&sIconItems[FU_BAG_COLS], &sIconItems[0], OBJ_ICONS * sizeof(sIconItems[0]));
     }
     sOldTop = top;
@@ -184,7 +165,7 @@ static void LoadIcons(void)
         }
         else
         {
-            memset(icons[i], 0, ICON_SIZE);
+            memset(icons[i], 0, FU_ICON_SIZE);
         }
         sIconItems[i] = item;
         if (i < OBJ_ICONS)
@@ -199,9 +180,8 @@ void FuBag_VBlank(void)
         return;
     sUploadIcons = FALSE;
     for (u32 i = 0; i < OBJ_ICONS; i++)
-        for (u32 row = 0; row < 3; row++)
-            CpuFastCopy(gBagMenu->fuIcons[i] + row * 24, (void *)(OBJ_VRAM0 + (sObjTile + i * 16 + row * 4) * TILE_SIZE_4BPP), 0x60);
-    CpuFastCopy(gBagMenu->fuIcons[OBJ_ICONS], (void *)(BG_CHAR_ADDR(2) + BG_ICON_TILE * TILE_SIZE_4BPP), FU_BAG_COLS * ICON_SIZE);
+        FuItem_CopyIconToSprite(gBagMenu->fuIcons[i], sObjTile + i * 16);
+    CpuFastCopy(gBagMenu->fuIcons[OBJ_ICONS], (void *)(BG_CHAR_ADDR(2) + BG_ICON_TILE * TILE_SIZE_4BPP), FU_BAG_COLS * FU_ICON_SIZE);
 }
 
 // ---------- tekenen ----------
@@ -214,12 +194,10 @@ static void DrawCell(u32 i)
     struct ItemSlot slot;
     u8 text[12];
 
-    FuPx(WIN, active ? C_WHITE : C_RIM, x + 1, y, CELL_W - 2, CELL_H);
-    FuPx(WIN, active ? C_WHITE : C_RIM, x, y + 1, CELL_W, CELL_H - 2);
-    FuPx(WIN, fill, x + 1, y + 1, CELL_W - 2, CELL_H - 2);
+    FuItem_DrawCell(x, y, CELL_H, active);
     if (pos == sGrabbed)
     {
-        FuPx(WIN, C_ORANGE, x + 1, y + 1, CELL_W - 2, CELL_H - 2);
+        FuPx(WIN, C_ACCENT, x + 1, y + 1, CELL_W - 2, CELL_H - 2);
         FuPx(WIN, fill, x + 3, y + 3, CELL_W - 6, CELL_H - 6);
     }
     if (pos >= Count())
@@ -252,77 +230,31 @@ static void DrawArrows(void)
     }
 }
 
-static void DrawFooterBox(void)
-{
-    FuPx(WIN, C_LINE, 0, FOOTER_Y - 1, DISPLAY_WIDTH, 1);
-    FuPx(WIN, C_DARK, 0, FOOTER_Y, DISPLAY_WIDTH, DISPLAY_HEIGHT - FOOTER_Y);
-}
-
-// drukt regels af met 13 pixels ertussen, zodat er drie in de strook passen
-static void PrintLines(u32 font, u32 x, u32 color, const u8 *str)
-{
-    u8 line[100];
-
-    for (u32 y = FOOTER_Y; y < DISPLAY_HEIGHT - 12; y += 13)
-    {
-        u32 n = 0;
-
-        while (*str != EOS && *str != CHAR_NEWLINE && n < sizeof(line) - 1)
-            line[n++] = *str++;
-        line[n] = EOS;
-        FuPrint(WIN, font, x, y, color, C_DARK, line);
-        if (*str++ == EOS)
-            return;
-    }
-}
-
-static u8 *Number(u8 *dst, const u8 *label, u32 value)
-{
-    dst = StringCopy(dst, label);
-    if (value == 0)
-        return StringCopy(dst, COMPOUND_STRING("-"));
-    return ConvertIntToDecimalStringN(dst, value, STR_CONV_MODE_LEFT_ALIGN, 3);
-}
-
 void FuBag_DrawFooter(bool32 description)
 {
     struct ItemSlot slot;
     u8 text[40];
     const u8 *name;
 
-    DrawFooterBox();
+    FuItem_DrawFooterBox();
     if (Count() == 0)
     {
-        PrintLines(FONT_NORMAL, 8, C_LABEL, COMPOUND_STRING("Nothing in here yet."));
+        FuItem_PrintLines(FONT_NORMAL, 8, C_LABEL, COMPOUND_STRING("Nothing in here yet."));
         CopyWindowToVram(WIN, COPYWIN_GFX);
         return;
     }
     slot = GetBagItemIdAndQuantity(gBagPosition.pocket, Position());
     if (gBagPosition.pocket == POCKET_TM_HM)
     {
-        enum Move move = ItemIdToBattleMoveId(slot.itemId);
-        u32 power = GetMovePower(move), index = GetItemTMHMIndex(slot.itemId);
-        u8 *end;
-
-        name = GetMoveName(move);
-        FuRim(WIN, 7, FOOTER_Y + 15, FU_CHIP_W, 14, C_RIM);
-        FuTypeChip(WIN, GetMoveType(move), 7, FOOTER_Y + 15, 0, C_TYPE, C_WHITE, C_DARK);
-        if (index > NUM_TECHNICAL_MACHINES)
-            Number(text, COMPOUND_STRING("HM"), index - NUM_TECHNICAL_MACHINES);
-        else
-            Number(text, COMPOUND_STRING("TM"), index);
-        FuPrint(WIN, FONT_SMALL_NARROWER, 65, FOOTER_Y + 15, C_LABEL, C_DARK, text);
-        end = Number(text, COMPOUND_STRING("Pow "), power <= 1 ? 0 : power);
-        end = Number(end, COMPOUND_STRING(" Acc "), GetMoveAccuracy(move));
-        Number(end, COMPOUND_STRING(" PP "), GetMovePP(move));
-        FuPrint(WIN, FONT_SMALL_NARROWER, 8, FOOTER_Y + 28, C_LABEL, C_DARK, text);
+        name = GetMoveName(ItemIdToBattleMoveId(slot.itemId));
+        FuItem_PrintMoveInfo(slot.itemId);
     }
     else
     {
         name = GetItemName(slot.itemId);
         if (gBagPosition.pocket != POCKET_KEY_ITEMS && !GetItemImportance(slot.itemId))
         {
-            Number(text, COMPOUND_STRING("x"), slot.quantity);
+            FuItem_Number(text, COMPOUND_STRING("x"), slot.quantity);
             FuPrint(WIN, FONT_SMALL, 8, FOOTER_Y + 15, C_LABEL, C_DARK, text);
         }
         else if (gSaveBlock1Ptr->registeredItem == slot.itemId)
@@ -334,17 +266,17 @@ void FuBag_DrawFooter(bool32 description)
             FuPrint(WIN, FONT_SMALL, 8, FOOTER_Y + 15, C_LABEL, C_DARK, COMPOUND_STRING("On L"));
         }
     }
-    FuPrint(WIN, GetFontIdToFit(name, FONT_NORMAL, 0, 78), 8, FOOTER_Y, C_WHITE, C_SHADE, name);
+    FuItem_PrintName(name);
     if (description)
-        PrintLines(FONT_NARROW, 92, C_WHITE, GetItemDescription(slot.itemId));
+        FuItem_PrintLines(FONT_NARROW, 92, C_WHITE, GetItemDescription(slot.itemId));
     CopyWindowToVram(WIN, COPYWIN_GFX);
 }
 
 // vraag of melding in de strook onderin
 void FuBag_Message(const u8 *str)
 {
-    DrawFooterBox();
-    PrintLines(FONT_NORMAL, 8, C_WHITE, str);
+    FuItem_DrawFooterBox();
+    FuItem_PrintLines(FONT_NORMAL, 8, C_WHITE, str);
     CopyWindowToVram(WIN, COPYWIN_GFX);
 }
 
@@ -360,13 +292,13 @@ static void DrawCells(void)
 void FuBag_Draw(void)
 {
     FuStripes(WIN, C_NAVY, C_STRIPE, 0, FU_HEADER_H, 30, FOOTER_Y - 1 - FU_HEADER_H);
-    FuHeader(WIN, C_ORANGE, C_LINE, C_WHITE, C_DARK, gPocketNamesStringsTable[gBagPosition.pocket]);
+    FuHeader(WIN, C_ACCENT, C_LINE, C_WHITE, C_DARK, gPocketNamesStringsTable[gBagPosition.pocket]);
     for (u32 i = 0; i < POCKETS_COUNT; i++)
     {
         bool32 active = (i == gBagPosition.pocket);
 
         if (active)
-            FuPx(WIN, C_ORANGE, TAB_X(i), 0, 24, FU_HEADER_H - 1);
+            FuPx(WIN, C_ACCENT, TAB_X(i), 0, 24, FU_HEADER_H - 1);
         gSprites[sTabSprites[i]].oam.paletteNum = IndexOfSpritePaletteTag(active ? TAG_TABS : TAG_TABS_DIM);
         gSprites[sTabSprites[i]].y = active ? 8 : 9;
     }

@@ -8057,6 +8057,15 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Song 642 `MUS_FU_VS_TRIO_L` (`trio_theme.py l`): per deel andere dragers, geen koper, gitaar alleen riffs. Nieuwe gitaarklanken 32/34/35/36 in voicegroup `fu`. 0 wegvallende noten, 0 overlopen, piek 111/127.
 - `tools/grounded/drager_studie.py`: gemeten wie het nummer draagt in goede en afgekeurde nummers (`LAGEN_STUDIE.md`). Preview `fu_vs_trio_nieuw_l.mp3`. Wacht op Jordi.
 
-### [v.0.0.1767] - Bossa nova-dorp goedgekeurd, dembow-ritme v2
+### [v.0.0.1767] - De winkel in de eigen stijl
+- Pc-wallpapers ronde 2 goedgekeurd (Jordi: "veel beter, volgende").
+- **Kopen:** raster van twaalf items met de prijs onder elk icoon. Te duur = rode prijs, al in bezit = "Owned". Onderin de uitleg, het aantal in de tas en bij TM's type, Pow, Acc en PP. L/R bladert per scherm.
+- **Buy / Sell / See ya!** zijn knoppen in een balk onderin, zoals bij de pc.
+- **Minder herhaling:** bij het aantal staan het totaal en je nieuwe saldo; A koopt of verkoopt meteen. De ja/nee-vraag en de wachtteksten zijn weg.
+- Je kunt niet meer items kiezen dan er in de tas passen. Premier Balls krijg je nog steeds.
+- Geldt ook voor de BP-winkel en de decoratiewinkel. Verkopen gaat via de tas, met dezelfde aantalstrook.
+- Code: `src/shop.c`, gedeeld met de tas in `src/fu_item_screen.c`. Beeld: `docs/concept/interface/menus_r1/winkel_in_de_game.png`.
+
+### [v.0.0.1768] - Bossa nova-dorp goedgekeurd, dembow-ritme v2
 - Bossa nova-dorp v2 goedgekeurd door Jordi.
 - Dembow-ritme (616) opnieuw geproduceerd: heldere, gelaagde drums (acht samples op 21 kHz, drumkit 67-74), galm, wisselende klappen, conga's, roffels, bas en akkoordstoten.

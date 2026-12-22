@@ -19,6 +19,7 @@
 #include "international_string_util.h"
 #include "item.h"
 #include "fu_bag.h"
+#include "fu_item_screen.h"
 #include "item_menu_icons.h"
 #include "item_use.h"
 #include "lilycove_lady.h"
@@ -115,14 +116,9 @@ static void Task_TossItemFromBag(u8 taskId);
 static void ItemMenu_Cancel(u8);
 static void HandleErrorMessage(u8);
 static void PrintItemCantBeHeld(u8);
-static void DisplayCurrentMoneyWindow(void);
-static void DisplaySellItemPriceAndConfirm(u8);
-static void InitSellHowManyInput(u8);
-static void AskSellItems(u8);
-static void RemoveMoneyWindow(void);
 static void Task_ChooseHowManyToSell(u8);
 static void SellItem(u8);
-static void WaitAfterItemSell(u8);
+static void DrawSellFooter(u8);
 static void TryDepositItem(u8);
 static void Task_ChooseHowManyToDeposit(u8 taskId);
 static void WaitDepositErrorMessage(u8);
@@ -151,8 +147,6 @@ static void Task_ItemContext_Deposit(u8);
 static void Task_ItemContext_GiveToPC(u8);
 static void ConfirmToss(u8);
 static void CancelToss(u8);
-static void ConfirmSell(u8);
-static void CancelSell(u8);
 static void Task_FadeAndCloseBagMenuIfMulch(u8 taskId);
 
 static const u8 sText_Var1CantBeHeldHere[] = _("The {STR_VAR_1} can't be held\nhere.");
@@ -283,7 +277,6 @@ static const TaskFunc sContextMenuFuncs[] =
 
 static const struct YesNoFuncTable sYesNoTossFunctions = {ConfirmToss, CancelToss};
 
-static const struct YesNoFuncTable sYesNoSellItemFunctions = {ConfirmSell, CancelSell};
 
 // WIN_BAG vult het hele scherm; fu_bag.c tekent erin
 static const struct WindowTemplate sDefaultBagWindows[] =
@@ -365,24 +358,6 @@ static const struct WindowTemplate sContextMenuWindowTemplates[] =
         .height = 2,
         .paletteNum = 15,
         .baseBlock = 0x8C,
-    },
-    [ITEMWIN_QUANTITY_WIDE] = { // Used for quantity and price of items to Sell
-        .bg = 1,
-        .tilemapLeft = 18,
-        .tilemapTop = 11,
-        .width = 10,
-        .height = 2,
-        .paletteNum = 15,
-        .baseBlock = 0xF4,
-    },
-    [ITEMWIN_MONEY] = {
-        .bg = 1,
-        .tilemapLeft = 1,
-        .tilemapTop = 1,
-        .width = 10,
-        .height = 2,
-        .paletteNum = 15,
-        .baseBlock = 0xE0,
     },
 };
 
@@ -747,14 +722,6 @@ static void PrintItemQuantity(u8 windowId, s16 quantity)
 }
 
 // Prints the quantity of items to be sold and the amount that would be earned
-static void PrintItemSoldAmount(int windowId, int numSold, int moneyEarned)
-{
-    ConvertIntToDecimalStringN(gStringVar1, numSold, STR_CONV_MODE_LEADING_ZEROS, MAX_ITEM_DIGITS);
-    StringExpandPlaceholders(gStringVar4, gText_xVar1);
-    AddTextPrinterParameterized(windowId, FONT_NORMAL, gStringVar4, 0, 1, TEXT_SKIP_DRAW, 0);
-    PrintMoneyAmount(windowId, CalculateMoneyTextHorizontalPosition(moneyEarned), 1, moneyEarned, 0);
-}
-
 static void Task_BagMenu_HandleInput(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
@@ -1544,67 +1511,33 @@ bool8 UseRegisteredKeyItemLOnField(void)
 
 #undef tUsingRegisteredKeyItem
 
+// Fully Ungrounded: aantal kiezen met totaal en nieuw saldo erbij, A verkoopt meteen (geen extra vragen)
 static void Task_ItemContext_Sell(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
+    u32 price = GetItemSellPrice(gSpecialVar_ItemId);
 
     if (GetItemPrice(gSpecialVar_ItemId) == 0 || GetItemImportance(gSpecialVar_ItemId))
     {
-        CopyItemName(gSpecialVar_ItemId, gStringVar2);
-        StringExpandPlaceholders(gStringVar4, gText_CantBuyKeyItem);
-        DisplayItemMessage(taskId, FONT_NORMAL, gStringVar4, CloseItemMessage);
+        PlaySE(SE_FAILURE);
+        ReturnToItemList(taskId);
+        FuItem_Note(COMPOUND_STRING("I can't buy that."));
+        return;
     }
-    else
-    {
-        tItemCount = 1;
-        if (tQuantity == 1)
-        {
-            DisplayCurrentMoneyWindow();
-            DisplaySellItemPriceAndConfirm(taskId);
-        }
-        else
-        {
-            u32 maxQuantity = MAX_MONEY / GetItemSellPrice(gSpecialVar_ItemId);
-
-            if (tQuantity > maxQuantity)
-                tQuantity = maxQuantity;
-
-            CopyItemName(gSpecialVar_ItemId, gStringVar2);
-            StringExpandPlaceholders(gStringVar4, gText_HowManyToSell);
-            DisplayItemMessage(taskId, FONT_NORMAL, gStringVar4, InitSellHowManyInput);
-        }
-    }
-}
-
-static void DisplaySellItemPriceAndConfirm(u8 taskId)
-{
-    s16 *data = gTasks[taskId].data;
-
-    ConvertIntToDecimalStringN(gStringVar1, GetItemSellPrice(gSpecialVar_ItemId) * tItemCount, STR_CONV_MODE_LEFT_ALIGN, MAX_MONEY_DIGITS);
-    StringExpandPlaceholders(gStringVar4, gText_ICanPayVar1);
-    DisplayItemMessage(taskId, FONT_NORMAL, gStringVar4, AskSellItems);
-}
-
-static void AskSellItems(u8 taskId)
-{
-    BagMenu_YesNo(taskId, ITEMWIN_YESNO_HIGH, &sYesNoSellItemFunctions);
-}
-
-static void CancelSell(u8 taskId)
-{
-    RemoveMoneyWindow();
-    RemoveItemMessageWindow(ITEMWIN_MESSAGE);
-    ReturnToItemList(taskId);
-}
-
-static void InitSellHowManyInput(u8 taskId)
-{
-    s16 *data = gTasks[taskId].data;
-    u8 windowId = BagMenu_AddWindow(ITEMWIN_QUANTITY_WIDE);
-
-    PrintItemSoldAmount(windowId, 1, GetItemSellPrice(gSpecialVar_ItemId) * tItemCount);
-    DisplayCurrentMoneyWindow();
+    tItemCount = 1;
+    if (price != 0 && tQuantity > MAX_MONEY / price)
+        tQuantity = MAX_MONEY / price;
+    DrawSellFooter(taskId);
     gTasks[taskId].func = Task_ChooseHowManyToSell;
+}
+
+static void DrawSellFooter(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    u32 total = GetItemSellPrice(gSpecialVar_ItemId) * tItemCount;
+
+    FuItem_DrawQuantity(GetItemName(gSpecialVar_ItemId), CountTotalItemQuantityInBag(gSpecialVar_ItemId), tItemCount, total,
+                        min(GetMoney(&gSaveBlock1Ptr->money) + total, MAX_MONEY), FALSE, COMPOUND_STRING("A Sell   B Back"));
 }
 
 static void Task_ChooseHowManyToSell(u8 taskId)
@@ -1613,57 +1546,36 @@ static void Task_ChooseHowManyToSell(u8 taskId)
 
     if (AdjustQuantityAccordingToDPadInput(&tItemCount, tQuantity) == TRUE)
     {
-        PrintItemSoldAmount(gBagMenu->windowIds[ITEMWIN_QUANTITY_WIDE], tItemCount, GetItemSellPrice(gSpecialVar_ItemId) * tItemCount);
+        DrawSellFooter(taskId);
     }
     else if (JOY_NEW(A_BUTTON))
     {
-        PlaySE(SE_RG_BALL_CLICK);
-        BagMenu_RemoveWindow(ITEMWIN_QUANTITY_WIDE);
-        DisplaySellItemPriceAndConfirm(taskId);
+        SellItem(taskId);
     }
     else if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_RG_BALL_CLICK);
-        RemoveMoneyWindow();
-        BagMenu_RemoveWindow(ITEMWIN_QUANTITY_WIDE);
-        RemoveItemMessageWindow(ITEMWIN_MESSAGE);
         ReturnToItemList(taskId);
     }
-}
-
-static void ConfirmSell(u8 taskId)
-{
-    s16 *data = gTasks[taskId].data;
-
-    CopyItemName(gSpecialVar_ItemId, gStringVar2);
-    ConvertIntToDecimalStringN(gStringVar1, GetItemSellPrice(gSpecialVar_ItemId) * tItemCount, STR_CONV_MODE_LEFT_ALIGN, MAX_MONEY_DIGITS);
-    StringExpandPlaceholders(gStringVar4, gText_TurnedOverVar1ForVar2);
-    DisplayItemMessage(taskId, FONT_NORMAL, gStringVar4, SellItem);
 }
 
 static void SellItem(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
+    u32 total = GetItemSellPrice(gSpecialVar_ItemId) * tItemCount;
+    u8 text[48], *end;
 
     PlaySE(SE_SHOP);
     RemoveBagItem(gSpecialVar_ItemId, tItemCount);
-    AddMoney(&gSaveBlock1Ptr->money, GetItemSellPrice(gSpecialVar_ItemId) * tItemCount);
+    AddMoney(&gSaveBlock1Ptr->money, total);
     UpdatePocketItemList(gBagPosition.pocket);
     UpdatePocketListPosition(gBagPosition.pocket);
     FuBag_Draw();
-    FuBag_Message(gText_EmptyString2);
-    PrintMoneyAmountInMoneyBox(gBagMenu->windowIds[ITEMWIN_MONEY], GetMoney(&gSaveBlock1Ptr->money), 0);
-    gTasks[taskId].func = WaitAfterItemSell;
-}
-
-static void WaitAfterItemSell(u8 taskId)
-{
-    if (JOY_NEW(A_BUTTON | B_BUTTON))
-    {
-        PlaySE(SE_RG_BALL_CLICK);
-        RemoveMoneyWindow();
-        CloseItemMessage(taskId);
-    }
+    end = FuItem_Price(StringCopy(text, COMPOUND_STRING("Sold for ")), total, FALSE);
+    end = StringCopy(end, COMPOUND_STRING("!\nYou have "));
+    FuItem_Price(end, GetMoney(&gSaveBlock1Ptr->money), FALSE);
+    FuItem_Note(text);
+    gTasks[taskId].func = Task_BagMenu_HandleInput;
 }
 
 static void Task_ItemContext_Deposit(u8 taskId)
@@ -1940,17 +1852,6 @@ static void RemoveItemMessageWindow(u8 windowType)
 void BagMenu_YesNo(u8 taskId, u8 windowType, const struct YesNoFuncTable *funcTable)
 {
     CreateYesNoMenuWithCallbacks(taskId, &sContextMenuWindowTemplates[windowType], 1, 0, 2, 1, 14, funcTable);
-}
-
-static void DisplayCurrentMoneyWindow(void)
-{
-    u8 windowId = BagMenu_AddWindow(ITEMWIN_MONEY);
-    PrintMoneyAmountInMoneyBoxWithBorder(windowId, 1, 14, GetMoney(&gSaveBlock1Ptr->money));
-}
-
-static void RemoveMoneyWindow(void)
-{
-    BagMenu_RemoveWindow(ITEMWIN_MONEY);
 }
 
 static const u8 sText_SortItemsHow[] = _("Sort items how?");

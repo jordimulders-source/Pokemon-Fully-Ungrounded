@@ -65,6 +65,8 @@ REGIONAAL = {
     'Hitmonlee (regional)': ('HITMONLEE', 'REGIONAL'), 'Hitmonchan (regional)': ('HITMONCHAN', 'REGIONAL'),
     '"DJ Rotom"': ('ROTOM', 'DJ'),
 }
+# regionale vormen met een eigen cry (Jordi, 19 dec: "Ja eigen cries")
+REGIONAAL_EIGEN_CRY = {'ROTOM_DJ'}
 AL_IN_ROM = {'Grimer (regional)', 'Muk (regional)'}
 STARTERS = {'PALPACA', 'LLAMAULER', 'CHOLUCHA', 'BANDOLINGO', 'COATHIEF', 'VIGILOOT', 'NOCTICUE', 'MOONKEY', 'CURIQUI'}
 # vormen van één eigen soort (zelfde dexnummer; de eerste is de basis)
@@ -226,7 +228,7 @@ for s in soorten:
     s['iconPal'] = icoonpalet(ic)
     voetafdruk(f'{GP}/voetafdruk/af/{st}.png', f'{d}/footprint.png')
     s['kleur'] = lichaamskleur(im)
-    if not s['regional']:
+    if not s['regional'] or s['const'] in REGIONAAL_EIGEN_CRY:
         shutil.copy(cries[st], f'sound/direct_sound_samples/cries/{st}.wav')
         s['cry'] = f'CRY_{s["const"]}' if s['const'] not in ('GNOMETROTTER_ICE', 'GNOMETROTTER_GRASS') else 'CRY_GNOMETROTTER_ROCK'
     else:
@@ -238,7 +240,7 @@ for s in soorten:
     s['symbool'] = pascal(s['const'])
 
 eigen = [s for s in soorten if s['eigen_dex']]
-eigen_cry = [s for s in soorten if not s['regional'] and s['const'] not in ('GNOMETROTTER_ICE', 'GNOMETROTTER_GRASS')]
+eigen_cry = [s for s in soorten if (not s['regional'] or s['const'] in REGIONAAL_EIGEN_CRY) and s['const'] not in ('GNOMETROTTER_ICE', 'GNOMETROTTER_GRASS')]
 
 # ---------------------------------------------------------------- code schrijven
 def regio(path, begin, end, body):
@@ -363,6 +365,9 @@ for s in soorten:
     if leg:
         L += ['        .isSubLegendary = TRUE,' if s['const'].startswith('REGI') else '        .isRestrictedLegendary = TRUE,',
               '        .isFrontierBanned = TRUE,', '        .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,']
+    for k in ('formSpeciesIdTable', 'formChangeTable'):  # vorm die met een item wisselt (DJ Rotom)
+        if k in d:
+            L.append(f'        .{k} = {d[k]},')
     if d.get('evolutions'):
         L += ['        .evolutions = EVOLUTION(' + ',\n                                '.join(('{%s, %s, SPECIES_%s, CONDITIONS({%s})}' if len(e) == 4 else '{%s, %s, SPECIES_%s}') % tuple(e) for e in d['evolutions']) + '),']
     L += [f'        .levelUpLearnset = s{s["symbool"]}LevelUpLearnset,',

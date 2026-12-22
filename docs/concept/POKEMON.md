@@ -1127,6 +1127,22 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
     TM's: Toxic, Hidden Power, Hyper Beam, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Rain Dance, Surf, Waterfall, Dive, Scald, Ice Beam, Blizzard, Icy Wind, Shadow Ball, Hex, Shadow Siphon, Jump Scare, Will-O-Wisp, Dark Pulse, Taunt, Snarl, Knock Off, Nasty Plot, Trick Room, Dragon Pulse, Poison Jab, Sludge Bomb, Super Splash, Acid Rain, Heavy Slam, Earthquake, Strength, Rock Smash.
 - **Open:** learnsets, TM's en de drie animaties. Vindplaats en gevecht horen bij het verhaal en de kaarten, later.
 
+### Mamallpa (Ground/Fairy)
+- **Al besloten (zie Legendaries in dit document en `sprites/pachamama/SPEC.md`):** Pachamama, opper-legendary; "de berg die leeft", kleuren van de Vinicunca, neutraal androgyn masker. Jordi over haar thema: "je staat letterlijk met een almighty being als het gaat om de aarde". Niet in de parties van gyms of E4, geen Cosmic.
+- **Start (Jordi, 22 dec, letterlijk):** "Mamallpa bouwen".
+- **Verdedigend (uit `types_info.h`):** Water, Grass, Ice, Steel en Cosmic ×2; Fighting, Bug, Rock en Dark ×½; immuun voor Electric en Dragon.
+- **Technische velden (Claude, 22 dec; in de ROM):** catch rate 3, EXP 340 (zoals Rayquaza), EV's 3 Sp. Atk, Slow, genderloos, geen eieren (dus geen egg moves), 120 cycli, friendship 0.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open; stats HP/Atk/Def/SpA/SpD/Spe):**
+  - Stats: A totaal 680 (niveau box legendary, 80 boven het Realm Trio): 130/80/130/140/130/70, trage special tank. B totaal 720 (boven alles in de dex): 140/90/140/150/140/60. Advies: A.
+  - Ability: A nieuw, **Three Realms**: de drie werelden zijn delen van haar, dus elke beurt geldt één wet van het Realm Trio, in vaste volgorde: Upper (tegenstanders kunnen hun stats niet verhogen), Living (niets raakt haar kant supereffectief), Lower (tegenstanders kunnen niet genezen), en dan opnieuw. Begint bij binnenkomst met Upper; het spel meldt elke wissel, dus de speler kan eromheen plannen. B dezelfde ability met alle drie de wetten tegelijk, altijd. C bestaand: Solid Rock (supereffectief doet een kwart minder). Advies: A.
+  - Signature move: A **Upheaval** (Ground, special, 100, 100%, 5 PP, beide tegenstanders): de wereld keert om (het Inca-begrip *pachakuti*); daarna is het hele veld leeg: weer, terrein, hazards, schermen, Tailwind en Trick Room, aan beide kanten. B geen eigen move; Geomancy wordt haar kernmove. Advies: A (met Geomancy laat in de learnset).
+  - Categorie: Mother Earth. Maten: 20,0 m / 999,9 kg (groter dan Yakuray, 9,5 m).
+  - Lore: ze slaapt al eeuwen als berg. Dorpen zijn op haar hellingen gebouwd en niemand weet nog dat de berg leeft; toch gieten mensen uit gewoonte de eerste slok op de grond. Alles wat leeft komt uit haar voort en keert naar haar terug. Kunturay, Pumakay en Yakuray bewaken elk een deel van haar; komen die drie bij elkaar, dan wordt zij wakker.
+  - Pokédex: "For ages it slept as a mountain, and / villages grew on its slopes. All life / comes from it and returns to it."
+  - Learnset: 1 Mud-Slap, 1 Fairy Wind, 1 Growth, 1 Scary Face, 1 Ancient Power, 9 Nature Power, 18 Misty Terrain, 27 Dazzling Gleam, 36 Earth Power, 45 Synthesis, 54 Upheaval, 63 Nature's Madness, 72 Grassy Terrain, 81 Fleur Cannon, 90 Geomancy. Geen stem- of bijtmoves (ze heeft geen mond).
+  - TM's (37): Toxic, Hidden Power, Hyper Beam, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Sunny Day, Rain Dance, Sandstorm, Hail, Weather Ball, Earthquake, Earth Power, Rock Tomb, Stone Edge, Stealth Rock, Power Gem, Heavy Slam, Dazzling Gleam, Energy Ball, Giga Drain, Solar Beam, Pollen Haze, Psychic, Calm Mind, Stored Power, Light Screen, Reflect, Trick Room, Defog, Strength, Rock Smash, Flash.
+- **Open:** alles van ronde 1. Vindplaats en gevecht horen bij het verhaal en de kaarten, later.
+
 ### Dustly-lijn (Dustly → Hauntflare → Gengas; Cosmic/Poison)
 - **Al besloten (13-15 nov, "Convergente soorten" in dit document):** eigen soorten, geen regional forms; levensloop van een ster: Bok-globule → protoster met jets → bruine dwerg.
 - **Start (Jordi, 22 dec, letterlijk):** "Dustly lijn, kijk naar hoe er eerder verschillen zijn tussen toedscool tentscool linnen en diglett en wiglett". Meting: `docs/lessen/TRAINERS.md` → Convergente soorten.
@@ -1181,7 +1197,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Learnset Alakazam: 0 signature · 1 signature, Confusion, Kinesis, Teleport, Barrier, Encore, Snarl · 18 Psybeam · 21 Thunder Wave · 23 Taunt · 27 Dazzling Gleam · 30 Recover · 33 Psychic · 38 Dark Pulse · 42 Trick · 46 Nasty Plot · 50 Parting Shot · 54 Skill Swap · 58 Future Sight · 62 Transmutation.
   - TM's Abra: Toxic, Hidden Power, Taunt, Protect, Return, Shadow Ball, Double Team, Facade, Secret Power, Rest, Dark Pulse, Snarl, Substitute, Knock Off, Fake Out. Kadabra ook: Calm Mind, Drain Punch, Sunny Day, Rain Dance, Light Screen, Reflect, Dazzling Gleam, Psychic, Nasty Plot, Trick Room, Shadow Siphon, Charge Beam, Thunder Wave, Will-O-Wisp, Energy Ball, Hex, Flash. Alakazam ook: Hyper Beam, Stored Power, Focus Blast.
   - Egg moves: Encore, Barrier (van het origineel), Fake Tears, Switcheroo, Memento.
-- **Besloten (Jordi, 22 dec, letterlijk):** "Pick a Card is goed, maar alle 4 de kaarten hebben een ander side effect naast de damage. Abra gewoon Sturdy". In de ROM en de battle sim: Abra Sturdy; **Pick a Card** (signature Alakazam, Dark, special, 90, 100%, 10 PP, bij de evolutie): de schade is altijd gelijk, de getrokken kaart bepaalt alleen het bijeffect en doet altijd iets: harten heelt de helft van de schade (ook na een KO), schoppen laat het doel terugdeinzen (flinch), klaver verwart, ruiten verlaagt Sp. Def 1 stap. Power 90 en flinch bij schoppen zijn invulling van Claude (80 was "te zwak"; de voltreffer van schoppen raakte de schade). Learnsets, TM's en egg moves van ronde 3 (Jordi zei er niets over). Test `test/battle/grounded/fu_pick_a_card.c`.
+- **Besloten (Jordi, 22 dec, letterlijk):** "Pick a Card is goed, maar alle 4 de kaarten hebben een ander side effect naast de damage. Abra gewoon Sturdy". In de ROM en de battle sim: Abra Sturdy; **Pick a Card** (signature Alakazam, Dark, special, 80, 100%, 10 PP, bij de evolutie): de schade is altijd gelijk, de getrokken kaart bepaalt alleen het bijeffect en doet altijd iets: harten heelt de helft van de schade (ook na een KO), schoppen laat het doel terugdeinzen (flinch), klaver verwart, ruiten verlaagt Sp. Def 1 stap. Power eerst 90, daarna op verzoek van Jordi naar 80 ("Verlaag de power maar naar 80"). Flinch bij schoppen is invulling van Claude (de voltreffer raakte de schade). Learnsets, TM's en egg moves van ronde 3 (Jordi zei er niets over). Test `test/battle/grounded/fu_pick_a_card.c`.
 - **Animatie Pick a Card r1 (22 dec, goedgekeurd):** `docs/concept/moves/pick_a_card/r1/` (vier kaarten schudden, de getrokken kaart draait om en wordt geworpen; symbolen spatten weg, harten vliegen terug naar Alakazam). **Lijn helemaal compleet** (geen `// VOORLOPIG`).
 
 ### Lotad-lijn (gaucho; Lotad → Lombre → Ludicolo, regional; Ground → Ground/Fighting → Ground/Fighting)
@@ -1367,7 +1383,6 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Vorm krijgen: A drie nieuwe nectars erbij, zodat alle zeven vormen in elkaar kunnen veranderen; B vaste vormen die je elk op een eigen plek vangt. Advies: A.
   - Eigen dansmoves: A geen nieuwe; Revelation Dance wordt vanzelf Grass, Dark of Water, plus Petal Dance (samba) en Aqua Step (cumbia); B elk een eigen dansmove. Advies: A.
   - Categorie en maten: gelijk aan het origineel.
-- **Technisch:** de animatie van Revelation Dance is nu voor elke vorm geel; per type kleuren kan los hiervan.
 - **Besloten (Jordi, 22 dec, letterlijk):** "Allemaal A en lore is aan jou. Baseer je op de andere oricorio". Alles van A staat in de ROM en de battle sim.
 - **Lore (Claude, naar de andere vier: nectar, dan een dans die de tegenstander inpalmt, dan de aanval):**
   - Samba: "This form of Oricorio has sipped green nectar. It draws opponents into its joyful parade, then buries them under a storm of petals."
@@ -1376,7 +1391,8 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Nectars (keuze Claude voor de namen):** Green Nectar (samba), Black Nectar (tango), Blue Nectar (cumbia); prijs 300, zelfde icoon als de andere met eigen kleuren. Alle zeven vormen wisselen onderling. Wilde dansen kunnen hun eigen nectar bij zich hebben, zoals de andere vier. Vindplaats in Sielo volgt met de gebieden.
 - **Learnset (keuze Claude):** precies die van de andere Oricorio's, plus samba Petal Dance lv 52 en cumbia Aqua Step lv 28.
 - **TM's (keuze Claude):** die van de andere Oricorio's, plus samba Giga Drain, Solar Beam en Energy Ball; tango Snarl, Dark Pulse en Knock Off; cumbia Scald en Surf. Egg moves gelijk aan het origineel (Pluck, Tailwind, Safeguard, Captivate).
-- **Compleet** (geen `// VOORLOPIG`). Los nog open: de gele animatie van Revelation Dance per type kleuren.
+- **Compleet** (geen `// VOORLOPIG`).
+- **Revelation Dance (Jordi, 22 dec: "Ja, kleur Revelation Dance per type"):** de animatie neemt de kleur van het type van de move aan (alle types; Normal houdt het oude geel). Voorbeeld van alle zeven vormen: `docs/concept/moves/revelation_dance/r1/`.
 
 ### DJ Rotom (Rotom-vorm; Electric/Steel)
 - **Al besloten (22 okt–20 dec, `sprites/dj_rotom/SPEC.md`):** de boombox-vorm uit *Pokémon Pokopia*, extra Rotom-vorm naast de bestaande; Electric/Steel ("de speakerkast van metaal"); "hij hoort te zweven" (Jordi, 5 nov); eigen cry (remix van de Rotom-cry).
@@ -1393,7 +1409,9 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Learnset: A die van Rotom met twee wissels: lv 35 Metal Sound (was Hex), lv 50 Overdrive (was Discharge); B precies die van Rotom.
   - TM's: alles wat Rotom kan, plus Flash Cannon en Snarl.
   - Lore en Pokédex (geen woorden van Jordi): A "Rotom slipped into a boombox and refuses / to leave. When it turns up the bass, the / whole street starts dancing, whether it / wants to or not." B "It takes no requests. It reads the mood / of the crowd, picks the next song itself / and sulks if anyone touches its volume / knob."
-- **Open:** alles hierboven; de verkoopplek van het item kan pas als de gebieden er zijn.
+- **Gekozen (Jordi, 22 dec, letterlijk):** "Zoals de andere Rotom, qua ability en geen signature move. Flash Cannon". In de ROM en de battle sim: alleen Levitate, Flash Cannon als move van de vormwissel, en de rest gelijk aan de andere vormen: 50/65/107/105/107/86 (520), Plasma, 0,3 m / 0,3 kg, en precies de learnset en TM's van Rotom. Bass Drop en Punk Rock vervallen.
+- **Boombox (Claude):** nieuw Key Item (`ITEM_BOOMBOX`, ₽3000, eigen icoon); nog eens gebruiken maakt er weer gewone Rotom van. DJ Rotom zweeft nu (`enemyMonElevation` 6) en heeft zijn eigen cry (`CRY_ROTOM_DJ`).
+- **Open:** Pokédextekst A staat als `// VOORLOPIG` in de ROM (Jordi koos nog niet); verkoopplek van de Boombox (en de andere apparaten) zodra de gebieden er zijn.
 
 ### Jynx (regional) (sirene; Smoochum → Jynx; Fairy/Dark)
 - **Al besloten (25 nov, `sprites/jynx_regional/SPEC.md`; Jordi, letterlijk):** "een regional form van jynx, gebaseerd op sirenes uit de odyssee"; "vogelvrouw, zoals in de odyssee"; Fairy/Dark; "Smoochum blijft gewoon" (Ice/Psychic, evolueert in deze Jynx). Geen nieuwe cry.
@@ -1416,7 +1434,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Learnset: 0 Siren Song · 1 Siren Song, Sweet Kiss, Lick, Pound, Copycat, Gust · 12 Disarming Voice · 16 Covet · 20 Sing · 24 Fake Tears · 28 Snarl · 34 Dazzling Gleam · 40 Lovely Kiss · 46 Nasty Plot · 52 Perish Song · 58 Moonblast.
   - TM's: Calm Mind, Stored Power, Toxic, Drain Punch, Hidden Power, Taunt, Hyper Beam, Light Screen, Protect, Rain Dance, Dazzling Gleam, Return, Psychic, Shadow Ball, Brick Break, Double Team, Reflect, Nasty Plot, Facade, Secret Power, Rest, Trick Room, Dark Pulse, Play Rough, Snarl, Tailwind, Energy Ball, Substitute, Focus Blast, Knock Off, Fake Out, Flash (die van Jynx zonder de Ice-moves, met Fairy, Dark en Tailwind erbij).
 - **Ability (Jordi, 22 dec, letterlijk):** "Oblivious". In de ROM en de battle sim: Oblivious / Forewarn, zoals het origineel.
-- **Open:** learnset en TM's van ronde 2 en de animatie; uit ronde 1 (Jordi zei er niets over): categorie, maten, lore en Pokédex.
+- **Besloten (Jordi, 22 dec, letterlijk):** "Allemaal akkoord, zet maar in de ROM": animatie r1 van Siren Song, learnset en TM's van ronde 2, categorie Siren, 1,4 m / 32,0 kg, lore en Pokédex. **Helemaal compleet** (geen `// VOORLOPIG`).
 
 ### Pincurchin (regional; potloodzee-egel × zeemijn; Electric → Poison/Rock)
 - **Al besloten (9–23 nov; `sprites/pincurchin_regional/SPEC.md`):** "poison/rock"; "hij wordt hybride, lijkend op een soort onderwater mijn"; "blijft pincurchin, geen evolutie"; gladde staafjes als stekels, drie mijnhoorns, Pincurchins eigen gezicht. De gewone Pincurchin zit niet in de game. Geen nieuwe cry.

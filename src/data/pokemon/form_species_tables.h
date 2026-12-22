@@ -1255,6 +1255,9 @@ static const u16 sRotomFormSpeciesIdTable[] = {
     SPECIES_ROTOM_FROST,
     SPECIES_ROTOM_FAN,
     SPECIES_ROTOM_MOW,
+#if P_FU_SOORTEN
+    SPECIES_ROTOM_DJ,
+#endif
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_ROTOM

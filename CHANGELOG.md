@@ -7879,3 +7879,13 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1729] - Battle! Trainer, ronde 9: alleen het stukje op 6-7 seconden
 - Jordi: "Laten we puur even dat doen en alles erna nog laten", "Want het nummer wordt te euforisch". De euforische blazers en hoofdmelodie van ronde 8 zijn er weer uit.
 - "een typisch pokemon battle ding, dat er 2 lijnen zijn en dan die tweede net wat hoger afsluit": de herhaling is gelijk aan de eerste lijn, alleen het slot van de blazers is hoger. A (624) D D D, B (625) D E F. 0 weggevallen noten.
+
+### [v.0.0.1730] - Team in de nieuwe stijl: lijst links, de gekozen Pokémon groot rechts
+- Jordi: "Oja verkeerd, alle 3 2" (Team 2).
+- **Links** zes schuine balken met icoon, naam, HP-balk, status en helditem-teken; **rechts** de gekozen Pokémon groot, met level, HP, types en helditem. Flauwgevallen = rode balk, de Pokémon die je verplaatst krijgt een oranje rand, die van een partner zijn blauw.
+- **Bediening:** omhoog/omlaag loopt rond door de lijst, B sluit (geen Cancel-knop meer). Wisselen: de iconen glijden langs elkaar in plaats van dat de vakken het beeld uit schuiven.
+- Vragen staan rechts in de kop; alleen meldingen krijgen nog een vak onderin. Bij TM's en stenen staat Able!/Not able/Learned onder de naam.
+- Geldt overal: veld, gevecht (enkel en dubbel), items, TM's, een half team kiezen, en het voorstellen van een partner.
+- Teksten van het teamscherm en de statnamen (Max HP, Attack, Sp. Atk, ...) in gewone letters.
+- Opgelost: Select (hele team genezen) liep in de code door naar het wisselen van partnerteam; er ontbrak een `break`.
+- Code: `src/fu_party.c`, haakjes in `src/party_menu.c`. Beeld: `docs/concept/interface/menus_r1/team_in_de_game.png`.

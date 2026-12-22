@@ -8411,7 +8411,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1843] - Overworlds opnieuw ingekort, armen en handen heel
 - Jordi: "A lijken de schouders en arm afgeknipt?" Dat kwam door het inkorten; versie 2 in `docs/concept/sprites/protagonist/r2/overworld/vel_v2.png`, met ook De Jetlag b met donkere huid.
 
-### [v.0.0.1844] - Opening: New moves, New regional forms, New evolutions en A new type (22 dec)
+### [v.0.0.1844] - Overworlds v3: schouders heel, maat gemeten
+- Jordi: "schouders lijken bij A wederom afgekapt"; "zijn alle trainer sprites 20/21?" Vrijwel allemaal 19-21. Nieuwe versie zonder weggehaalde kolommen, lang en kort: `docs/concept/sprites/protagonist/r2/overworld/vel_v3.png`.
+
+### [v.0.0.1845] - Opening: New moves, New regional forms, New evolutions en A new type (22 dec)
 - Jordi: "misschien moeten nog even lekker grappig onszelf gaan prijzen". Rond de battle shots staan nu vijf schermen, alles op de tel van de muziek:
   - **New moves!!** met Pyrowyrm, Kudoro, Malhydra en Cryomet; daarna de vier aanvallen: Grand Finale, Twin Blades, **Glitch City** (Malhydra, in plaats van Orbiwatch) en **Moonfall** (Cryomet, in plaats van Singulord).
   - **New regional forms!!**: Altaria, Vileplume, Poliwrath en Alakazam naast hun bekende vorm.

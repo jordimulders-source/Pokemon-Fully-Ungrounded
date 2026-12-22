@@ -35,14 +35,14 @@
       "y": 5,
       "elevation": 0,
       "dest_map": "MAP_SNEEUWBERGEN",
-      "dest_warp_id": "10"
+      "dest_warp_id": "14"
     },
     {
       "x": 4,
       "y": 5,
       "elevation": 0,
       "dest_map": "MAP_SNEEUWBERGEN",
-      "dest_warp_id": "10"
+      "dest_warp_id": "14"
     }
   ],
   "coord_events": [],

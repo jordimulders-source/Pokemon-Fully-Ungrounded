@@ -50,6 +50,29 @@ StartTown_EventScript_StopEast::
 	releaseall
 	end
 
+StartTown_EventScript_StopPass::
+	lockall
+	msgbox StartTown_Text_StopPass, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, StartTown_Movement_Right
+	waitmovement 0
+	releaseall
+	end
+
+StartTown_EventScript_StopJungle::
+	lockall
+	msgbox StartTown_Text_StopJungle, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Sielo_Movement_Up
+	waitmovement 0
+	releaseall
+	end
+
+Sielo_Movement_Up::
+	walk_up
+	walk_up
+	step_end
+
 StartTown_Movement_Right:
 	walk_right
 	walk_right
@@ -144,6 +167,17 @@ StartTown_Text_ScientistLater:
 	.string "East of town the road climbs up to\n"
 	.string "the snow. Both ways are fine.\l"
 	.string "Neither is flat.$"
+
+StartTown_Text_StopPass:
+	.string "The high pass is snowed in on this\n"
+	.string "side. They say it can be crossed\l"
+	.string "from the desert village.$"
+
+StartTown_Text_StopJungle:
+	.string "The stairs down to the jungle are\n"
+	.string "closed until somebody has walked\l"
+	.string "them from below. Nobody has\l"
+	.string "volunteered.$"
 
 StartTown_Text_Stop:
 	.string "The scientist on the square is\n"

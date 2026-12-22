@@ -6,6 +6,8 @@ from PIL import Image
 R=os.path.normpath(os.path.dirname(os.path.abspath(__file__))+'/../../..')+'/'
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from sielo_inhoud import *
+from sielo_regio import R as REGIO,KL,WAREN
+import unicodedata
 w=sys.argv[1] if len(sys.argv)>1 else '/tmp/sielo_werk'
 if len(sys.argv)<2: subprocess.run([sys.executable,R+'tools/concept/kaarten/spel.py',w],check=True)
 rd=lambda p:open(R+p).read()
@@ -17,10 +19,62 @@ def blok(p,s,voor=None,c='//'):
     elif voor is None: t=t.rstrip('\n')+'\n\n'+n
     else: i=t.rindex(voor); t=t[:i]+n+t[i:]
     wr(p,t)
+# ---- de rest van de regio (sielo_regio.py) omzetten naar dezelfde vorm als sielo_inhoud.py
+sys.path.insert(0,R+'tools/concept/kaarten')
+def discogrot():
+    """de goedgekeurde discogrot (docs/concept/kaarten/disco): uitgang en dansvloer (wilde Pokémon) krijgen gedrag, paletten bewegen via tileset_anims.c"""
+    B=R+'docs/concept/kaarten/disco/data/discogrot/'; o=w+'/discogrot/'; os.makedirs(o,exist_ok=True); W,H=map(int,open(B+'maat.txt').read().split())
+    for f in ('tiles.png','paletten.pal'): shutil.copy(B+f,o+f)
+    m=np.fromfile(B+'metatiles.bin','<u2').reshape(-1,8); la=np.fromfile(B+'lagen.bin','<u2'); mp=np.fromfile(B+'map.bin','<u2').reshape(H,W); bo=np.fromfile(B+'botsing.bin','<u2').reshape(H,W)>>10&3; da=np.fromfile(B+'dans.bin',np.uint8).reshape(H,W)>0
+    e=rd('include/constants/metatile_behaviors.h'); e=re.sub(r'//.*','',e[e.index('enum'):]); MB=re.findall(r'\bMB_\w+',e); g=np.zeros(len(m),'<u2'); g[np.unique(mp[da])]=MB.index('MB_CAVE'); assert not set(mp[da])&set(mp[~da]); u=[x for x in range(W) if not bo[H-1,x]]
+    for x in u: m=np.vstack([m,m[mp[H-1,x]]]); la=np.append(la,la[mp[H-1,x]]).astype('<u2'); g=np.append(g,MB.index('MB_SOUTH_ARROW_WARP')).astype('<u2'); mp[H-1,x]=len(m)-1
+    m.astype('<u2').tofile(o+'metatiles.bin'); la.tofile(o+'lagen.bin'); g.tofile(o+'gedrag.bin'); (mp|bo<<10|3<<12).astype('<u2').tofile(w+'/discogrot.map'); np.full(4,np.bincount(mp[:6].ravel()).argmax()|0xC00,'<u2').tofile(w+'/discogrot.border')
+    json.dump(dict(discogrot=dict(W=W,H=H,groep='discogrot',deuren=[],items=[],borden=[],npc=[],uit=dict(zuid=[(x,H-1) for x in u]),start=(u[0],H-3),off=(0,0),mens=[],gebouwen=[])),open(w+'/discogrot.json','w'))
+discogrot()
+GROEPEN+=['grotten2','ruinestad','verlaten_ruines','discogrot']+[k for k in REGIO if os.path.exists(f'{w}/{k}.json') and k not in('ruinestad','verlaten_ruines','discogrot')]
+Q={}
+for g in GROEPEN: Q.update(json.load(open(f'{w}/{g}.json')))
+ascii_=lambda t:unicodedata.normalize('NFD',t).encode('ascii','ignore').decode()
+VER={}                                                        # (plek, uitgang) -> (plek, uitgang)
+for k,q in REGIO.items():
+    for u,z in q['v'].items(): a,b=z.split('.'); VER[k,u]=(a,b); VER[a,b]=(k,u)
+def nr(k): return KAART[k][1] if k in KAART else k.upper()
+PIC={}; KAMERS=[('HOUSE1',0),('SMALL',0),('HOUSE2',0),('BED',0)]; NIEUW=set(REGIO)
+scherm={**{k:v[2][7:].replace('_',' ') for k,v in KAART.items()},**{k:q['scherm'] for k,q in REGIO.items()}}; scherm['startstad']='STARTSTAD'
+def niveaus(l,lo,hi,vis=False):
+    m=(lo+hi+1)//2; return [(s,*((lo,m) if i<4 and not vis else (m,hi))) for i,s in enumerate(l.split())]
+for k,q in REGIO.items():
+    ID=k.upper(); naam=''.join(t.capitalize() for t in k.split('_')); Z=Q[k]; ox,oy=Z['off']; KAART[k]=(naam,ID,'MAPSEC_'+re.sub(r'[^A-Z]+','_',ascii_(q['scherm'])),q['mus'],q['typ'],q.get('weer','WEATHER_NONE' if q['typ']=='UNDERGROUND' else 'WEATHER_SUNNY'))
+    I=dict(uit={},items=q.get('i','').split()); INHOUD[k]=I; deur={}; d=q.get('d',{})
+    if 'mart' in q: I.update(mart=q['mart'],waren=WAREN[q['tier']].split())
+    if 'pc' in q: I['pc']=q['pc']
+    for n,x,y in Z.get('gebouwen',()):
+        c=(x-ox,y-oy)
+        if n.startswith('pc_'): deur[c]=ID+'_POKEMON_CENTER_1F'
+        elif n.startswith('mart'): deur[c]=ID+'_MART'
+        elif n=='boot': Z['uit']['boot']=[(x,y)]; Z['deuren']=[c_ for c_ in Z['deuren'] if tuple(c_)!=(x,y)]
+        elif n in d: deur[c]='dicht:'+d[n]
+    for c,t in d.items():
+        if isinstance(c,tuple): deur[c]='dicht:'+t
+    if 'pcd' in q: deur[q['pcd']]=ID+'_POKEMON_CENTER_1F'; deur[q['martd']]=ID+'_MART'
+    I['deur']=deur; I['huizen']=[(KAMERS[(i*3+len(k))%4][0],*h) for i,h in enumerate(q.get('h',()))]
+    if 'var' in q: I['script']=f'{naam}_MapScripts::\n\tmap_script MAP_SCRIPT_ON_TRANSITION, {naam}_OnTransition\n\t.byte 0\n\n{naam}_OnTransition:\n\tsetvar {q["var"]}, 1\n\tend\n\n'
+    pl=[(x-ox,y-oy) for x,y in Z.get('mens',())]; pl=pl or [(Z['start'][0]-ox,Z['start'][1]-oy-6-7*i) for i in range(9)]; i=0; I['trainers']=[]; I['npc']=[]
+    for kl,nm,team,*t in q.get('t',()):
+        gfx,cls,pic,mu,sx=KL[kl]; I['trainers'].append((gfx,*pl[i%len(pl)],cls,nm,sx,mu,[(a.split()[0],int(a.split()[1])) for a in team.split(',')],*t)); PIC[nm]=pic; i+=1
+    for gfx,t,*xy in q.get('n',()): I['npc'].append((gfx,*(xy or pl[i%len(pl)]),t)); i+=1
+    if Z['borden']:                                           # wegwijzers: één per uitgang aan de rand
+        for u in [u for u in Z['uit'] if 'BOVEN' not in u][:len(Z['borden'])]:
+            x,y=Z['uit'][u][0]; r_='West' if x==ox else 'East' if x==Z['W']-9 else 'North' if y==oy else 'South'; I.setdefault('borden',[]).append(f"{q['scherm']}|{r_}: {scherm[VER[k,u][0]]}")
+    if 'w' in q: WILD[k]=dict(land=niveaus(q['w'],*q['lv']),kans=q.get('kans',16),**(dict(vis=niveaus(q['vis'],*q['lv'],True)) if 'vis' in q else {}))
+for (k,u),(a,b) in VER.items(): INHOUD[k]['uit'][u]=(nr(a),b)
+DANSERS=[('ORICORIO_POM_POM',18,16,'JOG_IN_PLACE_DOWN'),('ORICORIO_BAILE',22,16,'JOG_IN_PLACE_DOWN'),('SPINDA',20,18,'ROTATE_CLOCKWISE'),('ORICORIO_PAU',24,18,'JOG_IN_PLACE_LEFT'),('ORICORIO_SENSU',16,18,'JOG_IN_PLACE_RIGHT'),('QUAQUAVAL',20,11,'JOG_IN_PLACE_DOWN')]
+def rest(p,rx,hoog,laag):                                     # vrije nummers buiten het eigen blok
+    t=rd(p); a='// SIELO-TESTKAARTEN BEGIN'; t=t[:t.index(a)]+t[t.index('// SIELO-TESTKAARTEN EIND'):]; u={int(z) for z in re.findall(rx,t)}; return [n for n in range(laag,hoog) if n not in u]
 # ---- tegelsets
-D={}; C='// Gemaakt door tools/grounded/maptools/sielo_wereld.py; niet met de hand wijzigen.\n'; H=''
+D=Q; C='// Gemaakt door tools/grounded/maptools/sielo_wereld.py; niet met de hand wijzigen.\n'; H=''
 for g in GROEPEN:
-    D.update(json.load(open(f'{w}/{g}.json'))); d=f'{w}/{g}/'; o=f'data/tilesets/sielo/{g}/'; os.makedirs(R+o,exist_ok=True); im=Image.open(d+'tiles.png')
+    d=f'{w}/{g}/'; o=f'data/tilesets/sielo/{g}/'; os.makedirs(R+o,exist_ok=True); im=Image.open(d+'tiles.png')
     P=np.zeros((16,16),'<u2')
     for i,l in enumerate(open(d+'paletten.pal')): P[i]=[(int(r)>>3)|(int(q)>>3)<<5|(int(b)>>3)<<10 for r,q,b in (z.split(',') for z in l.split())]
     P.tofile(R+o+'palettes.bin'); m=np.fromfile(d+'metatiles.bin','<u2').reshape(-1,8); assert len(m)<=1024,(g,len(m)); n=len(m); m=np.vstack([m,np.zeros((1024-n,8),'<u2')])
@@ -42,9 +96,35 @@ static const u16 sAttributes_{N}[] = INCBIN_U16("{o}metatile_attributes{s}.bin")
     .palettes = (const u16 (*)[16])sPalettes_Sielo_{g},
     .metatiles = sMetatiles_{N},
     .metatileAttributes = sAttributes_{N},
-    .callback = NULL,
+    .callback = {'InitTilesetAnim_Disco' if g=='discogrot' and s else 'NULL'},
 }};
 '''
+a=json.load(open(R+'docs/concept/kaarten/disco/data/discogrot/palanim.json')); n=len(a['paletten']); shutil.copy(R+'docs/concept/kaarten/disco/data/discogrot/palanim.bin',R+'data/tilesets/sielo/discogrot/palanim.bin')
+blok('src/tileset_anims.c',f"""static const u16 sDiscoPals[] = INCBIN_U16("data/tilesets/sielo/discogrot/palanim.bin");
+static const u8 sDiscoPalNums[{n}] = {{ {', '.join(map(str,a['paletten']))} }};
+
+// Discogrot: de lichten zijn paletwissels, er bewegen geen tegels
+static void TilesetAnim_Disco(u16 timer)
+{{
+    u32 i, stap = timer / {a['frames']};
+
+    if (timer % {a['frames']} != 0)
+        return;
+    for (i = 0; i < {n}; i++)
+    {{
+        CpuCopy16(&sDiscoPals[(stap * {n} + i) * 16], &gPlttBufferUnfaded[BG_PLTT_ID(sDiscoPalNums[i])], PLTT_SIZE_4BPP);
+        if (!gPaletteFade.active && FindTaskIdByFunc(Task_BattleTransition_Intro) == TASK_NONE)
+            CpuCopy16(&sDiscoPals[(stap * {n} + i) * 16], &gPlttBufferFaded[BG_PLTT_ID(sDiscoPalNums[i])], PLTT_SIZE_4BPP);
+    }}
+}}
+
+void InitTilesetAnim_Disco(void)
+{{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = {a['stappen']*a['frames']};
+    sSecondaryTilesetAnimCallback = TilesetAnim_Disco;
+}}
+"""); blok('include/tileset_anims.h','void InitTilesetAnim_Disco(void);\n','#endif')
 wr('src/data/tilesets/sielo.h',C); blok('src/tilesets.c','#include "data/tilesets/sielo.h"'); blok('include/tilesets.h',H,'#endif')
 # ---- layouts
 L=json.loads(rd('data/layouts/layouts.json')); lay={l['id']:l for l in L['layouts'] if 'id' in l}
@@ -69,12 +149,13 @@ def bereik(d,el,s):
             z[n]=z[c]+1; q.append(n)
     return z
 def esc(s): return s.replace('Pokemon','POKéMON').replace('Poke Ball','POKé BALL').replace('Pokedex','POKéDEX').replace('"','')
-def tekst(label,s):
+def tekst(label,s,bord=False):
     """alinea's gescheiden met '|'; breekt zelf af op 34 tekens"""
     uit=[]; al=[textwrap.wrap(p.strip(),34,break_on_hyphens=False) for p in esc(s).split('|')]
     for i,r in enumerate(al):
         for j,q in enumerate(r):
             e='$' if i==len(al)-1 and j==len(r)-1 else '\\p' if j==len(r)-1 else '\\n' if j==0 else '\\l'; uit.append(f'\t.string "{q}{e}"\n')
+    if bord and len(al)==2 and len(al[0])==len(al[1])==1: uit=[f'\t.string "{al[0][0]}\\n"\n',f'\t.string "{al[1][0]}$"\n']
     return f'{label}:\n'+''.join(uit)+'\n'
 def obj(gfx,x,y,el,script,flag='0',mv='MOVEMENT_TYPE_FACE_DOWN',tr=None,rx=0,ry=0,lid=None,item=None):
     o=dict(local_id=lid) if lid else {}
@@ -103,7 +184,7 @@ def standplaats(soort,n):
     ok,el=STAN[soort]; c=ok[(n*7+2)%len(ok)]; return c,el[c[1],c[0]]
 FL=[]                                                         # items die op de grond liggen: vlagnaam
 TR=[]                                                         # trainers
-GRFX=lambda s:'OBJ_EVENT_GFX_'+s.upper()
+GRFX=lambda s:f'OBJ_EVENT_GFX_SPECIES({s[5:]})' if s.startswith('poke:') else 'OBJ_EVENT_GFX_'+s.upper()
 for k,(naam,ID,sec,muziek,typ,weer) in KAART.items():
     q=D[k]; I=INHOUD[k]; ox,oy=q['off']; d,el,mt=cellen(lay['LAYOUT_'+ID]); T=lambda x,y:(x+ox,y+oy); scr=I.get('script',''); txt=''; ob=[]; wa=[]; bg=[]; co=[]; WN={}
     E=lambda x,y:3 if el[y,x]==1 else el[y,x]
@@ -138,6 +219,7 @@ for k,(naam,ID,sec,muziek,typ,weer) in KAART.items():
         gfx,x,y,t,*ex=n; ex=ex[0] if ex else {}; c=plek(x,y); s=ex.get('script',f'{naam}_EventScript_Npc{i}')
         ob.append(obj(GRFX(gfx),*c,E(*c),s,mv=ex.get('mv','MOVEMENT_TYPE_LOOK_AROUND'),lid=ex.get('lid')))
         if t: scr+=f'{s}::\n\tmsgbox {naam}_Text_Npc{i}, MSGBOX_NPC\n\tend\n\n'; txt+=tekst(f'{naam}_Text_Npc{i}',t)
+    if k=='discogrot': ob+=[obj(f'OBJ_EVENT_GFX_SPECIES({s})',x,y,3,'0x0',mv='MOVEMENT_TYPE_'+t) for s,x,y,t in DANSERS]; bezet|={(x,y) for s,x,y,t in DANSERS}
     for gfx,x,y,cls,nm,sexe,mus,team,t1,t2,t3 in I.get('trainers',()):
         c=plek(x,y); tid=f'TRAINER_SIELO_{nm.upper()}'; TR.append((tid,nm,cls,sexe,mus,team)); s=f'{naam}_EventScript_{nm}'
         ob.append(obj(GRFX(gfx),*c,E(*c),s,mv='MOVEMENT_TYPE_LOOK_AROUND',tr=3)); scr+=f'{s}::\n\ttrainerbattle_single {tid}, {naam}_Text_{nm}Intro, {naam}_Text_{nm}Defeat\n\tmsgbox {naam}_Text_{nm}Post, MSGBOX_AUTOCLOSE\n\tend\n\n'
@@ -146,7 +228,7 @@ for k,(naam,ID,sec,muziek,typ,weer) in KAART.items():
     for (x,y),it in zip(q['items'],I.get('items',())):
         f=f'FLAG_ITEM_{ID}_{it}'; FL.append(f); assert (x,y) in los,(k,x,y); ob.append(obj(GRFX('item_ball'),x,y,E(x,y),'Common_EventScript_FindItem',f,item='ITEM_'+it,rx=1,ry=1))
     assert len(q['borden'])==len(I.get('borden',())),(k,'borden',q['borden'])
-    for i,((x,y),t) in enumerate(zip(q['borden'],I.get('borden',())),1): bg.append(sign(x,y,f'{naam}_EventScript_Sign{i}')); scr+=f'{naam}_EventScript_Sign{i}::\n\tmsgbox {naam}_Text_Sign{i}, MSGBOX_SIGN\n\tend\n\n'; txt+=tekst(f'{naam}_Text_Sign{i}',t)
+    for i,((x,y),t) in enumerate(zip(q['borden'],I.get('borden',())),1): bg.append(sign(x,y,f'{naam}_EventScript_Sign{i}')); scr+=f'{naam}_EventScript_Sign{i}::\n\tmsgbox {naam}_Text_Sign{i}, MSGBOX_SIGN\n\tend\n\n'; txt+=tekst(f'{naam}_Text_Sign{i}',t,True)
     for lb,t in I.get('teksten',{}).items(): txt+=tekst(lb,t)
     for n,s,var in I.get('stop',()): co+=[dict(type='trigger',x=x,y=y,elevation=int(el[y,x]),var=var,var_value='0',script=s) for x,y in q['uit'][n]]
     assert len(ob)<=63,(k,len(ob)); I['klaar']=(naam,'MAP_'+ID,ID,ob,wa,bg,scr+txt,co,sec,muziek,typ,weer)
@@ -193,12 +275,19 @@ for v in ('1F','2F'):
     kaart(n,'START_TOWN_PLAYERS_HOUSE_'+v,j['layout'],'MUS_LITTLEROOT','MAPSEC_START_TOWN','INDOOR',j['object_events'],wa,j['bg_events'],'')
 wr('src/data/heal_locations.json',json.dumps(dict(heal_locations=HEAL),indent=2)+'\n')
 # ---- registratie
-j=json.loads(rd('data/maps/map_groups.json')); g=j['gMapGroup_FullyUngrounded']; j['gMapGroup_FullyUngrounded']=[m for m in g if m.startswith('StartTown') and m.split('_')[-1][:5]!='House' and m in g[:4] or m.startswith('Stock_') or m=='TestMap']; j['gMapGroup_FullyUngrounded']+=[m for m in MAPS if m not in j['gMapGroup_FullyUngrounded']]
-print('kaarten in de groep:',len(j['gMapGroup_FullyUngrounded'])); assert len(j['gMapGroup_FullyUngrounded'])<=127; wr('data/maps/map_groups.json',json.dumps(j,indent=2)+'\n')
+j=json.loads(rd('data/maps/map_groups.json')); G1,G2,G3='gMapGroup_FullyUngrounded','gMapGroup_SieloWereld','gMapGroup_SieloHuizen'; g=j[G1]; oud=[m for m in g if m.startswith('StartTown') and m.split('_')[-1][:5]!='House' and m in g[:4] or m.startswith('Stock_') or m=='TestMap']
+nieuw=lambda m:m.split('_')[0] in {KAART[k][0] for k in NIEUW}
+j[G1]=oud+[m for m in MAPS if m not in oud and not nieuw(m)]; j[G2]=[m for m in MAPS if nieuw(m) and '_House' not in m]; j[G3]=[m for m in MAPS if nieuw(m) and '_House' in m]
+for a,b in ((G1,G2),(G2,G3)):
+    if b not in j['group_order']: j['group_order'].insert(j['group_order'].index(a)+1,b)
+print('kaarten per groep:',*(len(j[q]) for q in (G1,G2,G3))); assert max(len(j[q]) for q in (G1,G2,G3))<=127; wr('data/maps/map_groups.json',json.dumps(j,indent=2)+'\n')
 blok('data/event_scripts.s',''.join(f'\t.include "data/maps/{m}/scripts.inc"\n' for m in MAPS if m!='StartTown'),'\t.include "data/maps/TestMap/scripts.inc"',c='@')
-blok('include/constants/flags.h',''.join(f'#define {f:<46} FLAG_GROUNDED({1900+i})\n' for i,f in enumerate(FL)),'#endif')
-blok('include/constants/opponents.h',''.join(f'#define {t[0]:<42} {1090+i}\n' for i,t in enumerate(TR)),'// NOTE: Because each Trainer') if '// NOTE: Because each Trainer' in rd('include/constants/opponents.h') else blok('include/constants/opponents.h',''.join(f'#define {t[0]:<42} {1090+i}\n' for i,t in enumerate(TR)),'#define TRAINERS_COUNT_EMERALD'); assert len(TR)<=10
-blok('src/data/trainers.party','\n'.join(f'=== {tid} ===\nName: {nm.upper()}\nClass: {cls}\nPic: {cls}\nGender: {sx}\nMusic: {mu}\nDouble Battle: No\nAI: Check Bad Move / Try To Faint\n\n'+'\n'.join(f'{s}\nLevel: {l}\nIVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe\n' for s,l in tm) for tid,nm,cls,sx,mu,tm in TR),c='/*')
+vl=[1900+i for i in range(100)]; vl=rest('include/constants/flags.h',r'FLAG_GROUNDED\((\d+)\)',2048,1900)+rest('include/constants/flags.h',r'FLAG_GROUNDED\((\d+)\)',1900,1000)[::-1]; assert len(set(FL))==len(FL)
+blok('include/constants/flags.h',''.join(f'#define {f:<46} FLAG_GROUNDED({vl[i]})\n' for i,f in enumerate(FL)),'#endif')
+nrs=rest('include/constants/opponents.h',r'#define TRAINER_\w+\s+(\d+)',1200,1000); nrs=[n for n in nrs if n>=1090]+[n for n in nrs if n<1090]; assert len(TR)<=len(nrs),(len(TR),len(nrs)); print('trainernummers over',len(nrs)-len(TR),'vlaggen over',len(vl)-len(FL))
+blok('include/constants/opponents.h',''.join(f'#define {t[0]:<42} {nrs[i]}\n' for i,t in enumerate(TR)),'// NOTE: Because each Trainer' if '// NOTE: Because each Trainer' in rd('include/constants/opponents.h') else '#define TRAINERS_COUNT_EMERALD')
+IV=lambda tm:min(31,8+max(l for _,l in tm)//4)
+blok('src/data/trainers.party','\n'.join(f'=== {tid} ===\nName: {nm.upper()}\nClass: {cls}\nPic: {PIC.get(nm,cls)}\nGender: {sx}\nMusic: {mu}\nDouble Battle: No\nAI: Check Bad Move / Try To Faint\n\n'+'\n'.join(f'{s}\nLevel: {l}\nIVs: {IV(tm)} HP / {IV(tm)} Atk / {IV(tm)} Def / {IV(tm)} SpA / {IV(tm)} SpD / {IV(tm)} Spe\n' for s,l in tm) for tid,nm,cls,sx,mu,tm in TR),c='/*')
 j=json.loads(rd('src/data/wild_encounters.json')); E_=j['wild_encounter_groups'][0]['encounters']; E_[:]=[e for e in E_ if not e['base_label'].startswith('gSielo')]
 def mons(l,n,vol):
     uit=[]                                                      # l: (soort, laagste, hoogste) op volgorde van zeldzaamheid

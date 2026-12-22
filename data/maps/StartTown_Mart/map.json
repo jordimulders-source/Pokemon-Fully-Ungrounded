@@ -62,14 +62,14 @@
       "y": 7,
       "elevation": 0,
       "dest_map": "MAP_START_TOWN",
-      "dest_warp_id": "19"
+      "dest_warp_id": "25"
     },
     {
       "x": 4,
       "y": 7,
       "elevation": 0,
       "dest_map": "MAP_START_TOWN",
-      "dest_warp_id": "19"
+      "dest_warp_id": "25"
     }
   ],
   "coord_events": [],

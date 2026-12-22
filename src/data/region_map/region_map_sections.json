@@ -441,8 +441,8 @@
       "height": 1
     },
     {
-      "id": "MAPSEC_GRANITE_CAVE",
-      "name": "GRANITE CAVE",
+      "id": "MAPSEC_WOESTIJNROUTE",
+      "name": "WOESTIJNROUTE",
       "x": 1,
       "y": 13,
       "width": 1,
@@ -481,8 +481,8 @@
       "height": 1
     },
     {
-      "id": "MAPSEC_RUSTURF_TUNNEL",
-      "name": "RUSTURF TUNNEL",
+      "id": "MAPSEC_WOESTIJNDORP",
+      "name": "WOESTIJNDORP",
       "x": 2,
       "y": 5,
       "width": 1,
@@ -497,24 +497,24 @@
       "height": 1
     },
     {
-      "id": "MAPSEC_NEW_MAUVILLE",
-      "name": "NEW MAUVILLE",
+      "id": "MAPSEC_KRATERVALLEI",
+      "name": "KRATERVALLEI",
       "x": 8,
       "y": 7,
       "width": 1,
       "height": 1
     },
     {
-      "id": "MAPSEC_METEOR_FALLS",
-      "name": "METEOR FALLS",
+      "id": "MAPSEC_HOGE_PAS",
+      "name": "HOGE PAS",
       "x": 0,
       "y": 3,
       "width": 1,
       "height": 1
     },
     {
-      "id": "MAPSEC_METEOR_FALLS2",
-      "name": "METEOR FALLS",
+      "id": "MAPSEC_CACTUSWOESTIJN",
+      "name": "CACTUSWOESTIJN",
       "x": 1,
       "y": 2,
       "width": 1,
@@ -537,8 +537,8 @@
       "height": 1
     },
     {
-      "id": "MAPSEC_SHOAL_CAVE",
-      "name": "SHOAL CAVE",
+      "id": "MAPSEC_SNEEUWTOPPEN",
+      "name": "SNEEUWTOPPEN",
       "x": 24,
       "y": 4,
       "width": 1,
@@ -569,16 +569,16 @@
       "height": 1
     },
     {
-      "id": "MAPSEC_MIRAGE_ISLAND",
-      "name": "MIRAGE ISLAND",
+      "id": "MAPSEC_KLOVEN",
+      "name": "KLOVEN",
       "x": 17,
       "y": 10,
       "width": 1,
       "height": 1
     },
     {
-      "id": "MAPSEC_CAVE_OF_ORIGIN",
-      "name": "CAVE OF ORIGIN",
+      "id": "MAPSEC_WIJNVALLEI",
+      "name": "WIJNVALLEI",
       "x": 21,
       "y": 7,
       "width": 1,
@@ -593,16 +593,16 @@
       "height": 1
     },
     {
-      "id": "MAPSEC_FIERY_PATH",
-      "name": "FIERY PATH",
+      "id": "MAPSEC_MEREN",
+      "name": "MEREN",
       "x": 6,
       "y": 3,
       "width": 1,
       "height": 1
     },
     {
-      "id": "MAPSEC_FIERY_PATH2",
-      "name": "FIERY PATH",
+      "id": "MAPSEC_GLETSJER",
+      "name": "GLETSJER",
       "x": 7,
       "y": 3,
       "width": 1,
@@ -617,16 +617,16 @@
       "height": 1
     },
     {
-      "id": "MAPSEC_JAGGED_PASS2",
-      "name": "JAGGED PASS",
+      "id": "MAPSEC_GLETSJERGROT",
+      "name": "GLETSJERGROT",
       "x": 7,
       "y": 2,
       "width": 1,
       "height": 1
     },
     {
-      "id": "MAPSEC_SEALED_CHAMBER",
-      "name": "SEALED CHAMBER",
+      "id": "MAPSEC_KUSTPAD",
+      "name": "KUSTPAD",
       "x": 11,
       "y": 10,
       "width": 1,
@@ -641,32 +641,32 @@
       "height": 1
     },
     {
-      "id": "MAPSEC_SCORCHED_SLAB",
-      "name": "SCORCHED SLAB",
+      "id": "MAPSEC_HAVENSTAD",
+      "name": "HAVENSTAD",
       "x": 13,
       "y": 0,
       "width": 1,
       "height": 1
     },
     {
-      "id": "MAPSEC_ISLAND_CAVE",
-      "name": "ISLAND CAVE",
+      "id": "MAPSEC_WATERVALROUTE",
+      "name": "WATERVALROUTE",
       "x": 0,
       "y": 10,
       "width": 1,
       "height": 1
     },
     {
-      "id": "MAPSEC_DESERT_RUINS",
-      "name": "DESERT RUINS",
+      "id": "MAPSEC_WATERVAL",
+      "name": "WATERVAL",
       "x": 8,
       "y": 3,
       "width": 1,
       "height": 1
     },
     {
-      "id": "MAPSEC_ANCIENT_TOMB",
-      "name": "ANCIENT TOMB",
+      "id": "MAPSEC_KRIMPWERELD",
+      "name": "KRIMPWERELD",
       "x": 13,
       "y": 2,
       "width": 1,
@@ -1072,7 +1072,7 @@
     },
     {
       "id": "MAPSEC_POKEMON_MANSION",
-      "name": "POK\u00e9MON MANSION"
+      "name": "POKéMON MANSION"
     },
     {
       "id": "MAPSEC_KANTO_SAFARI_ZONE",
@@ -1084,7 +1084,7 @@
     },
     {
       "id": "MAPSEC_POKEMON_LEAGUE",
-      "name": "POK\u00e9MON LEAGUE"
+      "name": "POKéMON LEAGUE"
     },
     {
       "id": "MAPSEC_ROCK_TUNNEL",
@@ -1104,7 +1104,7 @@
     },
     {
       "id": "MAPSEC_POKEMON_TOWER",
-      "name": "POK\u00e9MON TOWER"
+      "name": "POKéMON TOWER"
     },
     {
       "id": "MAPSEC_CERULEAN_CAVE",
@@ -1648,20 +1648,20 @@
       "height": 1
     },
     {
-      "id": "MAPSEC_CRYSTAL_CAVITY",
-      "name": "CRYSTAL CAVITY"
+      "id": "MAPSEC_JUNGLE_AFDALING",
+      "name": "JUNGLE-AFDALING"
     },
     {
       "id": "MAPSEC_OUTER_SPACE",
       "name": "OUTER SPACE"
     },
     {
-      "id": "MAPSEC_FLOWER_PARADISE",
-      "name": "FLOWER PARADISE"
+      "id": "MAPSEC_STRANDROUTE",
+      "name": "STRANDROUTE"
     },
     {
-      "id": "MAPSEC_LIBERTY_GARDEN",
-      "name": "LIBERTY GARDEN"
+      "id": "MAPSEC_STRANDSTAD",
+      "name": "STRANDSTAD"
     },
     {
       "id": "MAPSEC_FORTREE_JUNGLE",
@@ -1672,32 +1672,32 @@
       "height": 2
     },
     {
-      "id": "MAPSEC_TOADSTOOL_HOLLOW",
-      "name": "TOADSTOOL HOLLOW",
+      "id": "MAPSEC_GLITCH_CITY",
+      "name": "GLITCH CITY",
       "x": 0,
       "y": 8,
       "width": 1,
       "height": 1
     },
     {
-      "id": "MAPSEC_SAFARI_FAIRY_FOREST",
-      "name": "FAIRY FOREST",
+      "id": "MAPSEC_TAFELBERG",
+      "name": "TAFELBERG",
       "x": 16,
       "y": 2,
       "width": 1,
       "height": 1
     },
     {
-      "id": "MAPSEC_SAFARI_THUNDER_PLAINS",
-      "name": "THUNDER PLAINS",
+      "id": "MAPSEC_RIVIERROUTE",
+      "name": "RIVIERROUTE",
       "x": 16,
       "y": 2,
       "width": 1,
       "height": 1
     },
     {
-      "id": "MAPSEC_SAFARI_HAUNTED_CAMP",
-      "name": "HAUNTED CAMP",
+      "id": "MAPSEC_VERDRONKEN_WOUD",
+      "name": "VERDRONKEN WOUD",
       "x": 16,
       "y": 2,
       "width": 1,
@@ -1712,8 +1712,8 @@
       "height": 1
     },
     {
-      "id": "MAPSEC_NOTHING_ISLAND",
-      "name": "NOTHING ISLAND",
+      "id": "MAPSEC_SPOORROUTE",
+      "name": "SPOORROUTE",
       "x": 0,
       "y": 10,
       "width": 1,
@@ -1728,124 +1728,124 @@
       "height": 1
     },
     {
-      "id": "MAPSEC_SS_AGAVE",
-      "name": "S.S. AGAVE",
+      "id": "MAPSEC_SCHROOTHOOP",
+      "name": "SCHROOTHOOP",
       "x": 18,
       "y": 12,
       "width": 1,
       "height": 1
     },
     {
-      "id": "MAPSEC_FLOATING_MARKET",
-      "name": "FLOATING MARKET",
+      "id": "MAPSEC_SPOOKTUNNEL",
+      "name": "SPOOKTUNNEL",
       "x": 13,
       "y": 9,
       "width": 1,
       "height": 1
     },
     {
-      "id": "MAPSEC_SEA_TEMPLE",
-      "name": "SEA TEMPLE",
+      "id": "MAPSEC_MEERROUTE",
+      "name": "MEERROUTE",
       "x": 24,
       "y": 10,
       "width": 1,
       "height": 1
     },
     {
-      "id": "MAPSEC_STEAM_ISLAND",
-      "name": "STEAM ISLAND",
+      "id": "MAPSEC_HOOG_MEER",
+      "name": "HOOG MEER",
       "x": 20,
       "y": 9,
       "width": 1,
       "height": 1
     },
     {
-      "id": "MAPSEC_PARADISO_RESORT",
-      "name": "PARADISO RESORT",
+      "id": "MAPSEC_KLEURENBERG",
+      "name": "KLEURENBERG",
       "x": 24,
       "y": 11,
       "width": 1,
       "height": 1
     },
     {
-      "id": "MAPSEC_WHIRL_ISLAND",
-      "name": "WHIRL ISLAND",
+      "id": "MAPSEC_WOLKEN",
+      "name": "WOLKEN",
       "x": 21,
       "y": 3,
       "width": 1,
       "height": 1
     },
     {
-      "id": "MAPSEC_TAPU_ISLE",
-      "name": "TAPU ISLE",
+      "id": "MAPSEC_RUINESTAD",
+      "name": "RUÏNESTAD",
       "x": 15,
       "y": 8,
       "width": 2,
       "height": 2
     },
     {
-      "id": "MAPSEC_FULLMOON_ISLAND",
-      "name": "FULLMOON ISLAND",
+      "id": "MAPSEC_INKAPAD",
+      "name": "INKAPAD",
       "x": 1,
       "y": 11,
       "width": 2,
       "height": 2
     },
     {
-      "id": "MAPSEC_BEACON_ISLE",
-      "name": "BEACON ISLE",
+      "id": "MAPSEC_VERLATEN_RUINES",
+      "name": "VERLATEN RUÏNES",
       "x": 14,
       "y": 11,
       "width": 1,
       "height": 1
     },
     {
-      "id": "MAPSEC_TAO_ISLAND",
-      "name": "TAO ISLAND",
+      "id": "MAPSEC_LEAGUE",
+      "name": "LEAGUE",
       "x": 26,
       "y": 10,
       "width": 2,
       "height": 1
     },
     {
-      "id": "MAPSEC_SPACETIME_CAVE",
-      "name": "SPACETIME CAVE",
+      "id": "MAPSEC_PSYCHIC_TEMPEL",
+      "name": "PSYCHIC TEMPEL",
       "x": 26,
       "y": 4,
       "width": 1,
       "height": 1
     },
     {
-      "id": "MAPSEC_CHARGESTONE_CAVE",
-      "name": "CHARGESTONE CAVE",
+      "id": "MAPSEC_HAVEN",
+      "name": "HAVEN",
       "x": 26,
       "y": 4,
       "width": 1,
       "height": 1
     },
     {
-      "id": "MAPSEC_NATIONAL_PARK",
-      "name": "NATIONAL PARK"
+      "id": "MAPSEC_GALAPAGOS",
+      "name": "GALÁPAGOS"
     },
     {
-      "id": "MAPSEC_ILEX_FOREST",
-      "name": "ILEX FOREST"
+      "id": "MAPSEC_NEVELWOUD",
+      "name": "NEVELWOUD"
     },
     {
-      "id": "MAPSEC_UNCHARTED_ISLE",
-      "name": "???"
+      "id": "MAPSEC_DIEPE_JUNGLE",
+      "name": "DIEPE JUNGLE"
     },
     {
-      "id": "MAPSEC_GLIMWOOD_TANGLE",
-      "name": "GLIMWOOD TANGLE"
+      "id": "MAPSEC_FAIRY_WERELD",
+      "name": "FAIRY WERELD"
     },
     {
-      "id": "MAPSEC_BALLONLEA",
-      "name": "BALLONLEA"
+      "id": "MAPSEC_ONWEERSMOERAS",
+      "name": "ONWEERSMOERAS"
     },
     {
-      "id": "MAPSEC_AREA_ZERO",
-      "name": "AREA ZERO"
+      "id": "MAPSEC_SMELTKROES",
+      "name": "SMELTKROES"
     },
     {
       "id": "MAPSEC_START_TOWN",

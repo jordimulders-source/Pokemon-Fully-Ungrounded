@@ -302,9 +302,9 @@ def bouw():
     for x0,y0,x1,y1,W_ in pans:
         c_=k.m((x0,y0,x1,y1)); m=rond(c_,3); k.dicht|=c_; k.zet((sh(m,2,0)|sh(m,-2,0)|sh(m,0,2)|sh(m,0,-2)|sh(m,1,1)|sh(m,-1,-1))&~m,Z[0]); k.zet((sh(m,3,0)|sh(m,4,0)|sh(m,0,3)|sh(m,0,4))&~(sh(m,2,0)|sh(m,0,2)|m),Z[2])
         k.zet(m,W_[1]); k.zet(m&(((k.xx+2*k.yy)%32<3)|((k.xx+2*k.yy)%32==6)),W_[0]); k.zet(m&~sh(m,5,0),W_[2]); k.zet(m&~sh(m,3,0),W_[3]); k.zet(m&edge(m,1)&~sh(m,-1,0),Z[3])
-    k.pad(k.m((9,17,20,19),(18,16,26,17),(25,16,34,17),(17,19,20,22),(18,22,21,25),(19,25,22,28),(18,27,21,31),(4,31,10,32),(9,30,15,32),(13,29,19,31),(20,30,25,32),(24,31,30,32)),WITP,Z)
+    k.pad(k.m((9,17,20,19),(18,16,26,17),(25,16,34,17),(17,19,20,22),(18,22,21,25),(19,25,22,28),(18,27,21,31),(4,31,10,32),(9,30,15,32),(13,29,19,31),(20,30,25,32),(24,31,30,32),(17,31,18,41)),WITP,Z)
     RY=20*P; rails_h(k,0,37*P+8,RY); cx,cy=37*P+8,14*P; boogspoor(k,cx,cy,6*P+8,math.pi/2,0); rails_v(k,43*P+8,8*P,14*P)
-    rails_h(k,20*P+8,28*P-1,15*P); rails_h(k,28*P+8,36*P-1,15*P); rails_h(k,10*P+8,18*P-1,27*P); rails_h(k,20*P,28*P+7,39*P)
+    rails_h(k,20*P+8,28*P-1,15*P); rails_h(k,28*P+8,36*P-1,15*P); rails_h(k,10*P+8,18*P-1,27*P); rails_h(k,20*P+8,28*P+7,39*P)
     G=PUNA
     def top_(tp,u): k.gras(tp,G,6,5); k.zet(tp&edge(tp,3),G[0]); k.zet((sh(tp,0,1)|sh(tp,0,-1)|sh(tp,-1,0))&~u&~tp,G[4])
     u,tp=k.klif(kl,KLEI,ROTS,G); top_(tp,u)
@@ -328,10 +328,10 @@ def bouw():
     k.zetob(zoutgym(),23,30,'gebouw',(9,5),deur=27)
     k.zetob(locwrak(),20,39,'gebouw',(8,3)); k.zetob(kopwagon(ROEST,ROEST,ROEST),29,38,'gebouw',(3,5)); k.zetob(kopwagon(ROEST,ROEST,ROEST),32,40,'gebouw',(3,5))
     k.zetob(watertoren(),37,18,'gebouw',(3,1)); k.zetob(buffer(),20,15,None,(1,1))
-    for x,y in ((1,31),(17,34),(16,36),(17,39),(36,36),(17,11),(18,13),(21,20) if 0 else (25,11)): k.zetob(zouthoop(),x,y,None,(2,1))
+    for x,y in ((1,31),(17,34),(15,36),(36,36),(17,11),(18,13),(21,20) if 0 else (25,11)): k.zetob(zouthoop(),x,y,None,(2,1))
     CA=[cactus(),cactus(40,((1,14,12),),True),cactus(32,(),False)]
     for i,x,y in ((0,1,4),(1,5,3),(0,9,5),(2,12,3),(1,16,4),(0,19,5),(2,22,3),(0,26,3),(1,31,4),(2,34,3),(0,38,4),(1,41,3),(1,46,3),(0,41,27),(2,43,26),(1,44,30),(0,39,35),(2,45,35),(2,1,15),(1,39,12),(2,36,22)): k.zetob(CA[i],x,y,None,(2,1))
-    for x,y in ((17,17),(16,33),(35,17)): l=C(8,40); lamp(l,0,1); k.zetob(l,x,y,None,(1,1))
+    for x,y in ((17,17),(16,34),(35,17)): l=C(8,40); lamp(l,0,1); k.zetob(l,x,y,None,(1,1))
     for q in (('mom',6,32),('hiker',22,17),('old_man',14,21),('girl_1',27,34),('fisherman',37,39),('brendan/walking',18,25)): k.mensen(*q)
     return k
 def toon(k,naam,start,extra=()):

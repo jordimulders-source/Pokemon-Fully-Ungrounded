@@ -35,14 +35,14 @@
       "y": 8,
       "elevation": 0,
       "dest_map": "MAP_START_TOWN",
-      "dest_warp_id": "17"
+      "dest_warp_id": "23"
     },
     {
       "x": 9,
       "y": 8,
       "elevation": 0,
       "dest_map": "MAP_START_TOWN",
-      "dest_warp_id": "17"
+      "dest_warp_id": "23"
     },
     {
       "x": 8,

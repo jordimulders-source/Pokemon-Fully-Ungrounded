@@ -61,6 +61,29 @@ StartTown_EventScript_StopEast::
 	releaseall
 	end
 
+StartTown_EventScript_StopPass::
+	lockall
+	msgbox StartTown_Text_StopPass, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, StartTown_Movement_Right
+	waitmovement 0
+	releaseall
+	end
+
+StartTown_EventScript_StopJungle::
+	lockall
+	msgbox StartTown_Text_StopJungle, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Sielo_Movement_Up
+	waitmovement 0
+	releaseall
+	end
+
+Sielo_Movement_Up::
+	walk_up
+	walk_up
+	step_end
+
 StartTown_Movement_Right:
 	walk_right
 	walk_right
@@ -88,12 +111,15 @@ Hoogvlakte_EventScript_FishermanDone::
 INHOUD=dict(
  startstad=dict(
   uit=dict(west=('HOOGVLAKTE','oost'),oost=('BERGROUTE','west')),script=STARTER,
-  stop=[('west','StartTown_EventScript_StopWest','VAR_SIELO_STARTER'),('oost','StartTown_EventScript_StopEast','VAR_SIELO_STARTER')],
+  stop=[('west','StartTown_EventScript_StopWest','VAR_SIELO_STARTER'),('oost','StartTown_EventScript_StopEast','VAR_SIELO_STARTER'),('meer','StartTown_EventScript_StopEast','VAR_SIELO_STARTER'),
+   ('pas','StartTown_EventScript_StopPass','VAR_SIELO_PAS'),('jungle','StartTown_EventScript_StopJungle','VAR_SIELO_JUNGLE')],
   teksten=dict(
    StartTown_Text_ScientistIntro="Ah, someone without a Pokemon! Perfect.|I have three of them here and only two hands. Would you take one off me?|Have a good look and pick the one you like.",
    StartTown_Text_ReceivedStarter="{PLAYER} received {STR_VAR_1}!",
    StartTown_Text_ScientistBalls="You two look good together. Here, take these as well. There is plenty of tall grass outside town.",
    StartTown_Text_ScientistLater="West of town is the high plain, and behind that the salt flat.|East of town the road climbs up to the snow. Both ways are fine. Neither is flat.",
+   StartTown_Text_StopPass="The high pass is snowed in on this side. They say it can be crossed from the desert village.",
+   StartTown_Text_StopJungle="The stairs down to the jungle are closed until somebody has walked them from below. Nobody has volunteered.",
    StartTown_Text_Stop="The scientist on the square is waving at you. Better see what that is about first."),
   deur={(16,48):'START_TOWN_POKEMON_CENTER_1F',(40,48):'START_TOWN_MART',(10,48):'START_TOWN_PLAYERS_HOUSE_1F',
    (20,31):('CableStation','CABLE_STATION','HOUSE1','worker_m',"The cable car to the upper town is not running yet.|The cable is fine. The car is fine. We are waiting for a form."),
@@ -170,7 +196,17 @@ INHOUD=dict(
   items=['SUPER_POTION','GREAT_BALL','ETHER','NEVER_MELT_ICE'],
   borden=["Uphill: SNEEUWBERGEN|Downhill: the city|Sideways: not recommended","SNEEUWBERGEN, just ahead. Please stamp your feet before entering."]),
  sneeuwbergen=dict(
-  uit=dict(west=('BERGROUTE','oost'),grot=('IJSGROT','oost')),
+  uit=dict(west=('BERGROUTE','oost'),grot=('IJSGROT','oost')),stop=[('zuid','Sneeuwbergen_EventScript_StopSouth','VAR_SIELO_JUNGLE')],
+  script='''Sneeuwbergen_EventScript_StopSouth::
+	lockall
+	msgbox Sneeuwbergen_Text_StopSouth, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Sielo_Movement_Up
+	waitmovement 0
+	releaseall
+	end
+
+''',teksten=dict(Sneeuwbergen_Text_StopSouth="The path down to the jungle is iced over. From below it should be climbable, slowly."),
   deur={(8,41):'SNEEUWBERGEN_POKEMON_CENTER_1F',(38,40):'SNEEUWBERGEN_MART',(25,20):"dicht:The door is frozen shut. A note says: GYM closed for now. It is not personal."},
   huizen=[('HOUSE1','woman_3',"We heat the house with one stove and a lot of complaining."),('BED','man_1',"I am not getting up until spring. I made an agreement with myself."),
    ('HOUSE2','little_girl',"I built the snowman by the road! He has a better hat than Dad."),('SMALL','expert_f',"I knit. You can never have too many scarves. My husband is under there somewhere."),

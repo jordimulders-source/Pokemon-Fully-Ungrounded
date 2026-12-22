@@ -35,14 +35,14 @@
       "y": 5,
       "elevation": 0,
       "dest_map": "MAP_RODE_LAGUNE",
-      "dest_warp_id": "1"
+      "dest_warp_id": "3"
     },
     {
       "x": 4,
       "y": 5,
       "elevation": 0,
       "dest_map": "MAP_RODE_LAGUNE",
-      "dest_warp_id": "1"
+      "dest_warp_id": "3"
     }
   ],
   "coord_events": [],

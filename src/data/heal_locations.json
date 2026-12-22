@@ -23,6 +23,86 @@
       "y": 42,
       "respawn_map": "MAP_SNEEUWBERGEN_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_SNEEUWBERGEN_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_WOESTIJNDORP",
+      "map": "MAP_WOESTIJNDORP",
+      "x": 29,
+      "y": 31,
+      "respawn_map": "MAP_WOESTIJNDORP_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_WOESTIJNDORP_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_HAVENSTAD",
+      "map": "MAP_HAVENSTAD",
+      "x": 32,
+      "y": 32,
+      "respawn_map": "MAP_HAVENSTAD_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_HAVENSTAD_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_STRANDSTAD",
+      "map": "MAP_STRANDSTAD",
+      "x": 32,
+      "y": 27,
+      "respawn_map": "MAP_STRANDSTAD_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_STRANDSTAD_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_RUINESTAD",
+      "map": "MAP_RUINESTAD",
+      "x": 15,
+      "y": 47,
+      "respawn_map": "MAP_RUINESTAD_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_RUINESTAD_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_LEAGUE",
+      "map": "MAP_LEAGUE",
+      "x": 21,
+      "y": 43,
+      "respawn_map": "MAP_LEAGUE_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_LEAGUE_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_HAVEN",
+      "map": "MAP_HAVEN",
+      "x": 28,
+      "y": 32,
+      "respawn_map": "MAP_HAVEN_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_HAVEN_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_GALAPAGOS",
+      "map": "MAP_GALAPAGOS",
+      "x": 39,
+      "y": 42,
+      "respawn_map": "MAP_GALAPAGOS_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_GALAPAGOS_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_SMELTKROES",
+      "map": "MAP_SMELTKROES",
+      "x": 34,
+      "y": 38,
+      "respawn_map": "MAP_SMELTKROES_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_SMELTKROES_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_RIVIERROUTE",
+      "map": "MAP_RIVIERROUTE",
+      "x": 30,
+      "y": 27,
+      "respawn_map": "MAP_RIVIERROUTE_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_RIVIERROUTE_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_DIEPEJUNGLE",
+      "map": "MAP_DIEPEJUNGLE",
+      "x": 26,
+      "y": 34,
+      "respawn_map": "MAP_DIEPEJUNGLE_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_DIEPEJUNGLE_NURSE"
     }
   ]
 }

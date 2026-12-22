@@ -1450,3 +1450,29 @@ void InitTilesetAnim_CeladonGym(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_CeladonGym;
 }
 
+// SIELO-TESTKAARTEN BEGIN (sielo_wereld.py)
+static const u16 sDiscoPals[] = INCBIN_U16("data/tilesets/sielo/discogrot/palanim.bin");
+static const u8 sDiscoPalNums[13] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+
+// Discogrot: de lichten zijn paletwissels, er bewegen geen tegels
+static void TilesetAnim_Disco(u16 timer)
+{
+    u32 i, stap = timer / 4;
+
+    if (timer % 4 != 0)
+        return;
+    for (i = 0; i < 13; i++)
+    {
+        CpuCopy16(&sDiscoPals[(stap * 13 + i) * 16], &gPlttBufferUnfaded[BG_PLTT_ID(sDiscoPalNums[i])], PLTT_SIZE_4BPP);
+        if (!gPaletteFade.active && FindTaskIdByFunc(Task_BattleTransition_Intro) == TASK_NONE)
+            CpuCopy16(&sDiscoPals[(stap * 13 + i) * 16], &gPlttBufferFaded[BG_PLTT_ID(sDiscoPalNums[i])], PLTT_SIZE_4BPP);
+    }
+}
+
+void InitTilesetAnim_Disco(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 384;
+    sSecondaryTilesetAnimCallback = TilesetAnim_Disco;
+}
+// SIELO-TESTKAARTEN EIND

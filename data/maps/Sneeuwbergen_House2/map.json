@@ -17,8 +17,8 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_MAN_1",
-      "x": 6,
-      "y": 3,
+      "x": 9,
+      "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -35,14 +35,14 @@
       "y": 7,
       "elevation": 0,
       "dest_map": "MAP_SNEEUWBERGEN",
-      "dest_warp_id": "4"
+      "dest_warp_id": "8"
     },
     {
       "x": 4,
       "y": 7,
       "elevation": 0,
       "dest_map": "MAP_SNEEUWBERGEN",
-      "dest_warp_id": "4"
+      "dest_warp_id": "8"
     }
   ],
   "coord_events": [],

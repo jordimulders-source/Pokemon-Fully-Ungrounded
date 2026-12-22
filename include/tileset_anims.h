@@ -41,4 +41,7 @@ void InitTilesetAnim_CeladonGym(void);
 void InitTilesetAnim_SilphCo(void);
 void InitTilesetAnim_MtEmber(void);
 
+// SIELO-TESTKAARTEN BEGIN (sielo_wereld.py)
+void InitTilesetAnim_Disco(void);
+// SIELO-TESTKAARTEN EIND
 #endif // GUARD_TILESET_ANIMS_H

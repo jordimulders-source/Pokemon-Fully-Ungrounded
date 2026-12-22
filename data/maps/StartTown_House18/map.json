@@ -17,7 +17,7 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_CAMPER",
-      "x": 2,
+      "x": 1,
       "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
@@ -35,14 +35,14 @@
       "y": 7,
       "elevation": 0,
       "dest_map": "MAP_START_TOWN",
-      "dest_warp_id": "25"
+      "dest_warp_id": "31"
     },
     {
       "x": 4,
       "y": 7,
       "elevation": 0,
       "dest_map": "MAP_START_TOWN",
-      "dest_warp_id": "25"
+      "dest_warp_id": "31"
     }
   ],
   "coord_events": [],

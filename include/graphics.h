@@ -3134,6 +3134,9 @@ extern const u16 gBattleAnimBgPalette_RockDay[];
 extern const u32 gBattleAnimBgTilemap_RockField[];
 extern const u16 gBattleAnimBgPalette_RockAfternoon[];
 extern const u16 gBattleAnimBgPalette_RockNight[];
+extern const u32 gBattleAnimBgImage_FuConcertHall[]; // FU
+extern const u16 gBattleAnimBgPalette_FuConcertHall[];
+extern const u32 gBattleAnimBgTilemap_FuConcertHall[];
 extern const u32 gBattleAnimBgImage_SnuggleForever[];
 extern const u16 gBattleAnimBgPalette_SnuggleForever[];
 extern const u32 gBattleAnimBgTilemap_SnuggleForever[];

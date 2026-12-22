@@ -7287,10 +7287,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe move Zenith (Cosmic, special, 80, 100%, 10 PP; in de zon 1,5x, met Mega Sol altijd) in de game en de battle sim; test in `test/battle/grounded/fu_zenith.c`.
 - Eigen animatie r1 (`data/battle_anim_scripts_fu_zenith.s`, `src/battle_anim_fu_zenith.c`, sprites uit `docs/concept/moves/zenith/maak_gfx.py`), GIF's in `docs/concept/moves/zenith/r1/`.
 
-### [v.0.0.1600] - Volugo en Batango: evolutie, stats, lore en Pokédex
+### [v.0.0.1600] - Volugo: evolutie, stats, lore en Pokédex
 - Jordi: "op level 35 en naast elkaar, moeten 2 hele andere pokemon worden qua stats en moves. Reckless/Motor Drive akkoord, Batango anders, signature moves niet nodig."
-- In de ROM en de battle sim: Emolga evolueert op lv 35, overdag in Volugo en 's nachts in Batango. Volugo Wingsuit, Reckless / Motor Drive, 70/115/60/60/65/140 (HP/Atk/Def/SpA/SpD/Spe); Batango Upside Down, 105/55/95/115/100/40; Pokédex-teksten uit Jordi's lore.
-- Voorstellen voor Batango's abilities, beide learnsets en TM's in `POKEMON.md` → Volugo en Batango (open).
+- In de ROM en de battle sim: Emolga evolueert op lv 35, overdag in Volugo en 's nachts in Batango. Volugo Wingsuit, Reckless / Motor Drive, 70/115/60/60/65/140 (HP/Atk/Def/SpA/SpD/Spe); Pokédex-tekst uit Jordi's lore.
+- Voorstellen voor Volugo's learnset en TM's in `POKEMON.md` → Volugo en Batango (open). Batango loopt in een eigen gesprek.
 
 ### [v.0.0.1601] - Sunova helemaal compleet: learnset en TM's
 - Jordi: "Alles akkoord" (animatie Zenith r1, learnset, TM's).
@@ -7321,7 +7321,17 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - De omweg in Double Barrel is eruit; die gebruikt nu dezelfde teller.
 - GIF's van beide kanten in `docs/concept/moves/combination/`.
 
-### [v.0.0.1606] - Capykart: Pole Position, lore en Pokédex van de Capybarrel-lijn
+### [v.0.0.1606] - Sloshie-lijn compleet: learnsets, TM's en egg moves
+- Jordi: "Alles akkoord".
+- Learnsets, TM's en egg moves van Sloshie, Saunowman en Yetitowel in de ROM en de battle sim (voluit in `docs/concept/POKEMON.md`). Yetitowel leert Sauna Session bij de evolutie (lv 38). Egg moves: Ice Shard, Freeze-Dry, Mist, Bestow, Flail, Belly Drum.
+
+### [v.0.0.1607] - Krickestro: signature move Concerto
+- Jordi: "Concerto lijkt me tof, maak daar een goede animatie bij en zorg dat die iets meer scaled, want nu is die vrij zwak toch? nog geen 90 per beurt".
+- **Concerto** (Fairy, special, geluid, 100%, 10 PP): drie beurten achter elkaar 60, 110 en 170 (was voorgesteld als 50/80/130; gemiddeld nu 113). Missen of Protect breekt het concert af. `EFFECT_CONCERTO`, test `test/battle/grounded/fu_concerto.c`.
+- Animatie r1 in drie delen: concertzaal, violen → koper → heel orkest met pauken en bekkens; Krickestro dirigeert op de maat. Eigen muziek per deel (songs 627–629, `tools/grounded/fu_concerto.py`), de gevechtsmuziek pauzeert zolang. Opnames in `docs/concept/moves/concerto/r1/`; wacht op Jordi.
+- Nieuwe tool `tools/grounded/maptools/movevideo.py`: neemt een move van meerdere beurten op met geluid, van beide kanten.
+
+### [v.0.0.1608] - Capykart: Pole Position, lore en Pokédex van de Capybarrel-lijn
 - Jordi: "pole position". Nieuwe signature move Pole Position (Normal, fysiek, 55, 100%, 10 PP, +3 priority): gaat vóór Quick Attack en Extreme Speed en geeft Full Throttle +1. Test in `test/battle/grounded/fu_pole_position.c`.
 - Eigen animatie r1 (`data/battle_anim_scripts_fu_pole_position.s`, `src/battle_anim_fu_pole_position.c`, sprites uit `docs/concept/moves/pole_position/maak_gfx.py`): startlichten van rood naar groen, de kart (party-icoon) rijdt dwars door het doelwit, finishvlag. GIF's in `docs/concept/moves/pole_position/r1/`.
 - Lore van Jordi letterlijk in `POKEMON.md` → Capybarrel-lijn; Pokédexteksten van beide daaruit geschreven, in de ROM en de battle sim.

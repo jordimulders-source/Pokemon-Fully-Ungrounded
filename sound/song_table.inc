@@ -633,6 +633,9 @@ gSongTable::
 	song mus_fu_vs_trainer_a, MUSIC_PLAYER_BGM, 0 @ 624
 	song mus_fu_vs_trainer_b, MUSIC_PLAYER_BGM, 0 @ 625
 	song mus_fu_vs_trainer_c, MUSIC_PLAYER_BGM, 0 @ 626
+	song se_fu_concerto_1, MUSIC_PLAYER_SE2, 2 @ 627
+	song se_fu_concerto_2, MUSIC_PLAYER_SE2, 2 @ 628
+	song se_fu_concerto_3, MUSIC_PLAYER_SE2, 2 @ 629
 
 	.align 2
 dummy_song_header:

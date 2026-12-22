@@ -26468,6 +26468,31 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_SkiJump, // FU: data/battle_anim_scripts_fu_ski_jump.s
     },
 
+    [MOVE_CONCERTO] = // FU: signature Krickestro (Jordi, 22 dec: "Concerto lijkt me tof")
+    {
+        .name = COMPOUND_STRING("Concerto"),
+        .description = COMPOUND_STRING(
+            "A concert in three parts, each\n"
+            "far mightier than the last."),
+        .effect = EFFECT_CONCERTO,
+        .power = 60, // 60, 110, 170: sConcertoPowerTable
+        .type = TYPE_FAIRY,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .soundMove = TRUE,
+        .ignoresSubstitute = TRUE,
+        .instructBanned = TRUE,
+        .parentalBondBanned = TRUE,
+        .contestEffect = CONTEST_EFFECT_REPETITION_NOT_BORING,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Concerto, // FU: data/battle_anim_scripts_fu_concerto.s
+    },
+
     [MOVE_DECOY_DROP] = // FU: signature Guarangle (Jordi, 21 dec: "decoy drop goed")
     {
         .name = COMPOUND_STRING("Decoy Drop"),

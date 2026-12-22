@@ -1232,6 +1232,12 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleTvScore = 3,
     },
 
+    [EFFECT_CONCERTO] = // FU: Krickestro
+    {
+        .battleScript = BattleScript_EffectHit,
+        .battleTvScore = 3,
+    },
+
     [EFFECT_SAUNA_SESSION] = // FU: Sauna Session (Yetitowel)
     {
         .battleScript = BattleScript_EffectSaunaSession,

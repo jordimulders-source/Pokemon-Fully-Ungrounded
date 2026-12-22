@@ -7745,3 +7745,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1702] - Gevechtsinterface: dun font op de knoppen
 - Jordi: "Nee vet is juist minder netjes voor mijn gevoel". `FU_BUTTON_FONT_BOLD` staat nu op `FALSE`: overal het gewone font (a).
+
+### [v.0.0.1703] - Revelation Dance per type goedgekeurd
+- Jordi: "Akkoord". De Oricorio-dansen zijn helemaal af. Alleen documenten.

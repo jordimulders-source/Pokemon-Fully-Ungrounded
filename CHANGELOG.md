@@ -7331,7 +7331,13 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Animatie r1 in drie delen: concertzaal, violen → koper → heel orkest met pauken en bekkens; Krickestro dirigeert op de maat. Eigen muziek per deel (songs 627–629, `tools/grounded/fu_concerto.py`), de gevechtsmuziek pauzeert zolang. Opnames in `docs/concept/moves/concerto/r1/`; wacht op Jordi.
 - Nieuwe tool `tools/grounded/maptools/movevideo.py`: neemt een move van meerdere beurten op met geluid, van beide kanten.
 
-### [v.0.0.1608] - Ledinaut compleet: Last Hope, stats, evolutie, learnset, TM's en Pokédex
+### [v.0.0.1608] - Shuppetto: Puppet Show en Twin Puppets met eigen animatie r1
+- Jordi: "is puppet show niet wat OP? Of hetzelfde als Kangaskhan, dan is het prima, twin puppets ook goed. A prima".
+- Nieuwe ability Puppet Show: werkt precies als Parental Bond (tweede klap van 25%, alleen boven de halve HP). Shuppetto: Prankster / Puppet Show.
+- Nieuwe move Twin Puppets (Ghost, fysiek, 50, raakt twee keer, 100%, 10 PP; in dubbelgevechten elk doelwit één keer). Stapelt niet met Puppet Show. Tests: `test/battle/grounded/fu_shuppetto.c`.
+- Eigen animatie r1: de twee mini-Shuppets van de sprite zakken om beurten aan hun touwtjes en zwaaien tegen het doelwit. GIF's van beide kanten: `docs/concept/moves/twin_puppets/r1/`.
+
+### [v.0.0.1609] - Ledinaut compleet: Last Hope, stats, evolutie, learnset, TM's en Pokédex
 - Jordi: "Jouw advies overnemen".
 - Superhero, 75/130/65/40/110/110 (HP/Atk/Def/SpA/SpD/Spe, 530), 1,7 m / 52,0 kg; Ledian evolueert op lv 38 en leert dan Hero Dive.
 - Nieuwe ability Last Hope: Attack +1 als hij binnenkomt in de beurt waarin een teamgenoot is uitgeschakeld of de beurt erna. Tweede ability naast Iron Fist. Test `test/battle/grounded/fu_last_hope.c`.

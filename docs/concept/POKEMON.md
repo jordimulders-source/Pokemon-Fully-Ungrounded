@@ -1316,7 +1316,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 ### Baltoy-lijn (Tiwanaku; Baltoy → Claydol, regional; Rock/Psychic → Rock/Psychic)
 - **Al besloten (21–24 nov, `sprites/baltoy_regional/SPEC.md`):** Rock/Psychic, beide fases; inspiratie Tiwanaku-monoliet; "moet herkenbaar zijn vanwege de ogen, het silhouet mag veranderen". Claydol komt van de figuur op de Zonnepoort: stralenkrans en twee losse staven. Geen nieuwe cries.
 - **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 50/40/65/55/75/55 (340) en 75/70/105/85/120/75 (530); allebei Well-Baked Body / Magic Bounce; lv 32; categorie Clay Doll; 0,5 m / 21,5 kg en 1,5 m / 108,0 kg.
-- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 255 / 90, EXP zoals het origineel, EV Sp. Def 1 / 2, Medium Fast, Mineral, 20 cycli, genderloos (dus geen egg moves).
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; in de ROM):** catch rate 255 / 90, EXP zoals het origineel, EV Sp. Def 1 / 2, Medium Fast, Mineral, 20 cycli, genderloos (dus geen egg moves).
 - **Verdedigend (uit `types_info.h`):** zwak voor Ground, Water, Grass, Steel, Bug, Ghost en Dark (zeven, allemaal ×2); resisteert Normal, Flying, Poison, Fire, Psychic en Cosmic; geen immuniteiten.
 - **Voorstellen ronde 1 (Claude, 22 dec; keuze open, advies overal A):**
   - Abilities (hele lijn): A Solid Rock / Magic Bounce (Solid Rock verzacht de zeven zwaktes; Magic Bounce blijft van het origineel), B Levitate / Magic Bounce (geen Ground-zwakte). Well-Baked Body vervalt in beide: hij is van steen, niet van gebakken klei.
@@ -1326,7 +1326,15 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Maten: zelfde lengte als het origineel, zwaarder: 40,0 / 220,0 kg.
   - Signature move Claydol: A **Petrify** (Rock, status, 100%, 10 PP, bij de evolutie; het doel wordt puur Rock en verliest 1 stap Speed), daarna slaat zijn Earth Power supereffectief in; naar de mythe dat Viracocha de eerste mensen in steen veranderde. B geen.
   - Lore (voorstel, geen woorden van Jordi): Baltoy is door een verdwenen volk uit één blok steen gehouwen en tolt nog steeds rond door de ruïnes. Claydol bewaakt een poort waarvan niemand meer weet waar die heen leidde; zijn twee staven zweven naast hem.
-- **Open:** alles van ronde 1 en de lore; daarna Pokédex, learnsets en TM's.
+- **Jordi (22 dec, letterlijk), op ronde 1:** "Prima, petrify is wel erg zwak. Naam goed idee, maar move moet iets anders doen". Gelezen als: de adviezen A en de lore akkoord. In de ROM en de battle sim: Solid Rock / Magic Bounce, stats A, lv 32, Monolith / Gatekeeper, maten, technische velden.
+- **Petrify, voorstellen ronde 2 (Claude, 22 dec; keuze open, advies A):**
+  - A Rock, status, 90%, 10 PP: het doel versteent in stappen. Einde van deze beurt Speed -1, einde van de volgende beurt nog eens -1, en in de beurt daarna is het helemaal steen en kan het niets doen; dan breekt het los. Wisselen stopt het verstenen. Werkt niet op Rock-types.
+  - B Rock, special, 90, 100%, 10 PP: verlaagt altijd de Speed van het doel 1 stap.
+  - C Rock, special, 80, 100%, 10 PP: 30% kans dat het doel verlamd raakt.
+- **Pokédex, voorstel (Claude, naar de lore; in de ROM als `// VOORLOPIG`):**
+  - Baltoy: "A vanished people carved it out of a single block of stone. It still spins through the ruins they left behind."
+  - Claydol: "It stands guard at an ancient gate, with two staffs floating at its sides. No one remembers where the gate once led."
+- **Open:** Petrify en de Pokédex-teksten; daarna learnsets en TM's.
 
 ### Oricorio-dansen (samba Grass/Flying, tango Dark/Flying, cumbia Water/Flying)
 - **Al besloten (9 en 21 nov; `sprites/oricorio_dansen/STUDIE.md`):** drie nieuwe dansen, geen cueca en marinera. Jordi: samba "echt dezelfde blije look" als de Electric Oricorio en een "pauw achtige tooi"; tango "veel meer naar een gracieuze vrouwelijke look, met een typische jurk en haarstijl die daarbij past". Geen nieuwe cries.

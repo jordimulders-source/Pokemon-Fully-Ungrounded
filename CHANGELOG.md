@@ -7337,7 +7337,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe move Twin Puppets (Ghost, fysiek, 50, raakt twee keer, 100%, 10 PP; in dubbelgevechten elk doelwit één keer). Stapelt niet met Puppet Show. Tests: `test/battle/grounded/fu_shuppetto.c`.
 - Eigen animatie r1: de twee mini-Shuppets van de sprite zakken om beurten aan hun touwtjes en zwaaien tegen het doelwit. GIF's van beide kanten: `docs/concept/moves/twin_puppets/r1/`.
 
-### [v.0.0.1609] - Ledinaut compleet: Last Hope, stats, evolutie, learnset, TM's en Pokédex
+### [v.0.0.1609] - Animatie Sauna Session goedgekeurd
+- Jordi: "Animatie goedgekeurd" (r1). De Sloshie-lijn is daarmee helemaal af.
+
+### [v.0.0.1610] - Ledinaut compleet: Last Hope, stats, evolutie, learnset, TM's en Pokédex
 - Jordi: "Jouw advies overnemen".
 - Superhero, 75/130/65/40/110/110 (HP/Atk/Def/SpA/SpD/Spe, 530), 1,7 m / 52,0 kg; Ledian evolueert op lv 38 en leert dan Hero Dive.
 - Nieuwe ability Last Hope: Attack +1 als hij binnenkomt in de beurt waarin een teamgenoot is uitgeschakeld of de beurt erna. Tweede ability naast Iron Fist. Test `test/battle/grounded/fu_last_hope.c`.

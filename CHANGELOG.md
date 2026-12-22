@@ -7789,3 +7789,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Achtergronden gelijk, ogen eruit. Kunturay: zijn schaduw schiet over de wolken naar de zon. Pumakay: stap voor stap groeit het bos naar je toe, dan valt zijn schaduw erover. Yakuray: blauwe vlammen gaan een voor een aan en werpen zijn schaduw in de poort.
 - Slot bij alle drie: extreme inzoom, de schaduw in. Schaduwen = omtrek van de gekozen modellen.
 - Nog steeds 6 seconden op het thema. Video's in `docs/concept/intros/<naam>/r3/`.
+
+### [v.0.0.1712] - Startmenu in de nieuwe stijl
+- Jordi: "Start 2 is heerlijk intuïtief, pokedex 1, uiteindelijk ook area, cry etc etc". Later: "Base stats tabblad zeker in pokedex", "Knowledge is power".
+- **Startmenu** is nu een strook onderin met acht gekleurde knoppen (4x2), bestuurd met alle vier de richtingen: Pokédex, Pokémon, Bag, PokéNav / naam, Save, Options, Jukebox. Exit is weg: B en Start sluiten het menu al.
+- **Debugmenu:** open het startmenu en druk op **Select** (stond eerst als regel bovenaan). De testtools zijn aangepast.
+- Code: `src/start_menu.c`; gedeeld tekengereedschap van gevecht en menu's in `src/fu_ui.c`. Beeld: `docs/concept/interface/menus_r1/start_in_de_game.png`.

@@ -2600,35 +2600,39 @@ def song_p():
     # P: Jordi's percussiestuk, ronde 3 ("meer een soort gallopperend/rollend geluid, met aan het einde van elke lijn en echt percussie einde
     # van de lijn, die is erg messy overgenomen"). Drie regels van twee maten: 1) zes keer galop, dan twee zware slagen met een korte opmaat |
     # 2) zes keer galop, dan vier achtsten omhoog A B D E | 3) vijf keer galop, dan zes achtsten E E E E B B. Daarna B C D E in halve noten.
-    # Alleen slagwerk met de bas op een toon; de band komt er pas bij op de regeleinden.
+    # Ronde 4 (over ronde 3: "te hard en te weinig, lijkt nergens op, veel minder goed dan eerst, bijna hardcore"): weer de band van ronde 2
+    # (strijkers, gedempte gitaar, bas, pauken, loopje), zachter, kick alleen op de tel; de regeleinden van ronde 3 blijven.
     def galoptel(bar, k, zwaar):
-        """Een tel galop: slag op de tel, dan een roffeltje dat op de derde zestiende landt (tu-drrrum)."""
-        b.n('bass', bar, k, 0.9, p('E1'), 118)
-        b.n('bass', bar, k + 2, 1.5, p('E1'), 110)
-        b.n('pauk', bar, k, 0.9, p('E2'), 127 if zwaar else 120)
-        b.n('pauk', bar, k + 2, 1.5, p('E2'), 118)
-        b.hits('drum', bar, KICK, [(k, 122 if zwaar else 112), (k + 2, 100)])
-        for o, v, nt in ((1, 92, 'B2'), (1.5, 100, 'A2'), (2, 116, 'E2')):
-            b.n('char', bar, k + o, 0.45 if o < 2 else 1.5, p(nt) + 12, v)
-        b.hits('drum', bar, SNARE, [(k + 1, 62), (k + 1.5, 70)], 0.45)
+        """Een tel galop: tu-du-dum, licht en rollend; de derde slag is langer."""
+        for o, d, v in ((0, 0.8, 104), (1, 0.8, 90), (2, 1.6, 98)):
+            v += 6 if zwaar and o == 0 else 0
+            b.n('str', bar, k + o, d, p('E4'), v)
+            b.n('mute', bar, k + o, 0.8, p('E3'), v)
+            b.n('bass', bar, k + o, d, p('E1'), v - 2)
+            b.n('pauk', bar, k + o, 0.8, p('E2') if o != 1 else p('B2'), v - 6)
+        for o, v, nt in ((1, 66, 'B3'), (1.5, 72, 'A3'), (2, 84, 'E3')):          # tomroffeltje, zacht op de achtergrond
+            b.n('char', bar, k + o, 0.45 if o < 2 else 1.5, p(nt), v)
+        b.hits('drum', bar, KICK, [(k, 98 if zwaar else 88)])
 
-    def slagen(bar, noten, v=122, trom=SNARE):
+    def slagen(bar, noten, v=112, trom=SNARE):
         """Regeleinde: de hele band samen op dezelfde slagen."""
         for k, d, nm in noten:
             x = p(nm)
             b.n('str', bar, k, d * 0.8, x + 12 if x < 60 else x, v)
             b.n('rl', bar, k, d * 0.8, F.place(x % 12, 52), v)
             b.n('bass', bar, k, d * 0.8, F.place(x % 12, 28), v)
-            b.n('pauk', bar, k, min(d, 2) * 0.8, F.place(x % 12, 36), 127)
-            b.hits('drum', bar, KICK, [(k, 122)])
-            b.hits('drum', bar, trom, [(k, 118)])
+            b.n('pauk', bar, k, min(d, 2) * 0.8, F.place(x % 12, 36), 112)
+            b.hits('drum', bar, KICK, [(k, 100)])
+            b.hits('drum', bar, trom, [(k, 94)])
 
     for bar, tellen in ((0, 4), (1, 2), (2, 4), (3, 2), (4, 4), (5, 1)):
         for q in range(tellen):
             galoptel(P + bar, q * 4, q % 2 == 0)
         b.shake(P + bar)
     slagen(P + 1, [(8, 4, 'E4'), (12, 2, 'B3'), (14, 1, 'E4'), (15, 1, 'E4')])
-    b.hits('drum', P + 1, CRASH, [(8, 104)], 4)
+    b.hits('drum', P + 1, CRASH, [(8, 84)], 4)
+    figuur(P, 'EEEEEE', 80)
+    b.mel(P + 4, ['B4:16', 'B4:4 r:12'], ('koor', 0, 88, 0))
     slagen(P + 3, [(8, 2, 'A4'), (10, 2, 'B4'), (12, 2, 'D5'), (14, 2, 'E4')])
     slagen(P + 5, [(4, 2, 'E4'), (6, 2, 'E4'), (8, 2, 'E4'), (10, 2, 'E4'), (12, 2, 'B3'), (14, 2, 'B3')])
     # overgang: B en C rollend, D lang, E als landing, dan een tel adem met een tomloop het thema in; geen fluiten
@@ -2641,17 +2645,17 @@ def song_p():
         b.hits('drum', P + 6, KICK, [(h, 116)])
         b.n('bass', P + 6, h, 7.4, F.place(p(nm) % 12, 28), 118)
         b.n('rl', P + 6, h, 7.4, F.place(p(nm) % 12, 52), 116)
-        b.hits('drum', P + 6, SNARE, [(h + k, 58 + 3 * (h + k)) for k in range(8)], 0.7)
+        b.hits('drum', P + 6, SNARE, [(h + k, 50 + 3 * (h + k)) for k in range(8)], 0.7)
     for h, d, nm in ((0, 8, 'D4'), (8, 6, 'E4')):
         b.n('str', P + 7, h, d * 0.9, p(nm), 124)
         b.n('str2', P + 7, h, d * 0.9, p(nm) + 12, 118)
         b.n('koor', P + 7, h, d * 0.9, p(nm) + 7 if nm == 'D4' else p(nm) + 3, 112)
         b.n('bass', P + 7, h, d * 0.9, F.place(p(nm) % 12, 28), 122)
         b.n('rl', P + 7, h, d * 0.9, F.place(p(nm) % 12, 52), 122)
-        b.n('pauk', P + 7, h, 2, F.place(p(nm) % 12, 36), 127)
-        b.hits('drum', P + 7, CRASH, [(h, 100)], 4)
-        b.hits('drum', P + 7, KICK, [(h, 122)])
-    b.hits('drum', P + 7, SNARE, [(12, 100), (12.5, 92), (13, 104), (13.5, 98), (14, 112), (15, 120)], 0.45)
+        b.n('pauk', P + 7, h, 2, F.place(p(nm) % 12, 36), 114)
+        b.hits('drum', P + 7, CRASH, [(h, 88)], 4)
+        b.hits('drum', P + 7, KICK, [(h, 106)])
+    b.hits('drum', P + 7, SNARE, [(12, 80), (12.5, 74), (13, 86), (13.5, 80), (14, 96), (15, 106)], 0.45)
     for k, nm in ((12, 'B3'), (13, 'A3'), (14, 'G3'), (15, 'E3')):
         b.n('char', P + 7, k, 0.8, p(nm), 118)
     # K: het hele geneuriede thema, na een korte stilte, zo sterk mogelijk; strijkers samen op de melodie
@@ -2677,12 +2681,14 @@ def song_p():
     # melodie mee met strijkers en hoorns, ligt het snelle figuur erboven, en zijn de eigen noten van Claude eruit: op de slagen houdt de melodie
     # zijn slottoon aan (E, tweede keer B) in plaats van een nieuw loopje.
     C1 = ['E5:8 D5:4 E5:4', 'D5:4 B4:4 D5:4 r:4', 'r:4 G4:4 A4:4 B4:4', 'A4:4 G4:4 F#4:4 E4:4']
-    C2 = ['E5:8 F#5:4 G5:4', 'F#5:4 D5:4 G5:4 r:4', 'r:4 E5:8 r:4', 'E5:16']
-    C3 = ['G5:8 A5:4 B5:4', 'A5:4 F#5:4 B5:4 r:4', 'r:4 B5:8 r:4', 'B5:16']
-    AK = 'EBGDCDEE' + 'EBGDEDGB'
+    # Ronde 4 ("hele andere akkoordprogressie [...] gaan minder op en neer?"): beide clips opnieuw gemeten t.o.v. zijn eigen E. Regel 2 is
+    # E F# G | F# E G E (niet D), regel 4 blijft dicht bij elkaar: G A A | G F# A G (niet tot de hoge B). Akkoord per twee maten in plaats van per maat.
+    C2 = ['E5:8 F#5:4 G5:4', 'F#5:4 E5:4 G5:4 r:4', 'r:4 E5:8 r:4', 'E5:16']
+    C3 = ['G5:8 A5:4 A5:4', 'G5:4 F#5:4 A5:4 r:4', 'r:4 G5:8 r:4', 'G5:16']
+    AK = {'a': 'EEGGCCEE' + 'EEGGEECC', 'b': 'EEEECCCC' * 2}[os.environ.get('TRIO_AK', 'a')]      # a = per twee maten, b = per vier maten
     for part, sh, v in (('str', 0, 127), ('arca', -12, 124), ('koor', -12, 122)):
         b.mel(T, C1 + C2 + C1 + C3, (part, sh, v, 0))
-        for bar, nt in ((1, 'B4'), (5, 'E5'), (6, 'E5'), (9, 'B4'), (13, 'B5'), (14, 'B5')):          # over de maatstreep
+        for bar, nt in ((1, 'B4'), (5, 'E5'), (6, 'E5'), (9, 'B4'), (13, 'G5'), (14, 'G5')):          # over de maatstreep
             b.n(part, T + bar, 12, 3.6 if bar in (6, 14) else 7.5, p(nt) + sh, v)
     ST = {6: (0, 4, 8, 12), 14: (0, 4, 8, 12, 13, 14), 7: (0, 4, 8, 10, 12, 13, 14, 15),          # hier versnelt het slagwerk
           15: (0, 1, 2, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15)}
@@ -2706,7 +2712,7 @@ def song_p():
             b.hits('drum', T + i, CRASH, [(BEK[i], 112)], 4)
     # hoog, snel strijkersfiguur op de achtergrond; begint met de noten die op 1:19 een keer klonken en stopt niet meer (Jordi:
     # "op 1:19 komt er wel een vet instrument bij die ook meteen wordt afgekapt", "hoge achtergrond toon die snel speelt")
-    for i, (hi, la) in enumerate((('B5', 'G5'), ('B5', 'F#5'), ('B5', 'G5'), ('A5', 'F#5'), ('E6', 'C6'), ('F#6', 'D6'), ('G6', 'D6'), ('F#6', 'D#6'))):
+    for i, (hi, la) in enumerate((('B5', 'G5'), ('B5', 'G5'), ('D6', 'B5'), ('D6', 'B5'), ('E6', 'B5'), ('E6', 'B5'), ('E6', 'C6'), ('E6', 'C6'))):
         for k in range(16):
             b.n('gtr', T + 8 + i, k, 0.5, p(hi if k % 2 == 0 else la), 76 + (10 if k % 4 == 0 else 0))
     # Q: rust: het geneuriede thema zacht, dezelfde melodie als regel 3 en 4; het ritme van 0:45 komt halverwege terug

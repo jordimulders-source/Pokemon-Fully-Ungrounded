@@ -108,3 +108,6 @@ Lees vóór componeren, samples, muziekagents of muziekmerges (en `tools/grounde
 - **Lijken twee geneuriede regels bijna gelijk (een halve toon verschil), ga uit van herhaling:** zijn stemming loopt op; regel 3 was gewoon regel 1.
 - **Melodie van Jordi onherkenbaar terwijl de tonen kloppen = de begeleiding ligt in hetzelfde register.** Tegenlijnen en trillers boven of onder de melodie, volume van de melodiepartijen omhoog, niets erbij verzinnen.
 - **Delen naast zijn opname zetten** (eerst zijn clip, dan het nummer in één mp3) maakt vergelijken makkelijk.
+- **Percussie die Jordi voordoet is geen kaal slagwerk:** alleen pauken, kick en toms op vol volume werd "bijna hardcore"; de band speelt het ritme mee, zacht, en de kick alleen op de tel.
+- **Klopt een stuk niet en is het moeilijk te benoemen, haal alles weg en laat eerst alleen de akkoorden horen** (`akkoorden.py`; idee van Jordi). Elke maat een ander akkoord onder zijn melodie = "hele andere akkoordprogressie"; begin met een akkoord per twee of vier maten.
+- **Geneuriede tonen meten t.o.v. zijn eigen grondtoon in dezelfde zin** en over meerdere clips middelen, niet per noot afronden op de toonladder.

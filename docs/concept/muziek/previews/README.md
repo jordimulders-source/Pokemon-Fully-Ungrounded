@@ -265,3 +265,6 @@ Percussie met drie slagen per tel, climax opnieuw uit Jordi's geneuriede en gefl
 
 ## fu_trio_p3_deel1-4 en fu_vs_trio_nieuw_p3.mp3: Realm Trio P ronde 3 (650, 22 dec)
 Thema 0:17-0:34, percussie en climax (telkens eerst Jordi's opname), overgang 0:41-0:51.
+
+## fu_trio_akkoorden_* en fu_trio_climax_melodie_kaal.mp3: Realm Trio P, alleen akkoorden (22 dec)
+Percussiestuk, climax a (akkoord per twee maten), climax b (per vier maten) en de kale climaxmelodie.

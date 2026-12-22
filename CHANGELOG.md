@@ -8009,3 +8009,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1757] - Overworld Huacasa af
 - Jordi koos r9 A (mos zoals op de gevechtssprite): `docs/concept/sprites/tempel/overworld/af/`, slapend en wakker. Nog niet in de ROM.
+
+### [v.0.0.1758] - Storm Front goedgekeurd
+- Jordi: "Ja, Storm Front is goed zo" (animatie r5). De Swablu-lijn (regional) is daarmee helemaal af.

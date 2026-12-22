@@ -7880,7 +7880,25 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Laten we puur even dat doen en alles erna nog laten", "Want het nummer wordt te euforisch". De euforische blazers en hoofdmelodie van ronde 8 zijn er weer uit.
 - "een typisch pokemon battle ding, dat er 2 lijnen zijn en dan die tweede net wat hoger afsluit": de herhaling is gelijk aan de eerste lijn, alleen het slot van de blazers is hoger. A (624) D D D, B (625) D E F. 0 weggevallen noten.
 
-### [v.0.0.1730] - Team in de nieuwe stijl: lijst links, de gekozen Pokémon groot rechts
+### [v.0.0.1730] - Altiplano: A/B-test met intro (22 dec)
+- Jordi over v2: "V2 is zeker goed. Hij begint alleen wat te abrupt. Vind je hem perfect of zou je nog iets willen toevoegen? Zo ja. A b test".
+- **A:** intro van 4 maten (8,6 s): nylongitaar alleen, dan bas, charango en bombo erbij, opmaat van de zampoña. Hij speelt één keer; de loop slaat hem over.
+- **B:** dezelfde intro, plus strijkers en een antwoordende nylongitaar in het middendeel. In beide 0 weggevallen noten.
+- Alleen previews (`fu_altiplano_v3_a.mp3`, `fu_altiplano_v3_b.mp3`); in de ROM zit nog v2. Wacht op Jordi.
+
+### [v.0.0.1731] - Battle! Trainer, ronde 10: verder op intro 9a
+- Jordi: "9a is perfect!", "echt een reguliere trainer battle in gedachten houden, het is dus geen boss fight".
+- Song 624: intro 9a + loop van 46 s (A, B, A', C, groove). Elk deel is twee lijnen, de tweede sluit net wat hoger af. 0 weggevallen noten.
+
+### [v.0.0.1732] - Pokémon Centers ronde 2: volume en Emerald-kijkhoek
+- Jordi over ronde 1: "Enige kritiek punt is dat ze tov de originele tiles net iets te plat zijn, verder wel mooi", "En soms net wat te smal/puntig", "Plus hoeken vaak onafgemaakt", "Die jij maakt zijn echt volledig front aanzicht en normaal ietsje meer van bovenaf".
+- Alle negen opnieuw: dak van boven (achtervlak, nok, voorvlak), lagere muren met schuine zijvlakken, uitstekende ingang, bredere vormen, gesloten randen en een schaduw in de vorm van het gebouw (`docs/concept/kaarten/proto2/pokemon_centers_r2.png`, `tools/concept/kaarten/centers2.py`). Alleen beelden.
+
+### [v.0.0.1733] - Storm Front: nieuwe animatie (r2)
+- Jordi over r1: "Ik vind dit een beetje lelijk. Zo'n grote wolk is clumsy. Ik heb liever een paar kleine wolkjes boven de tegenstander die dan samen komen".
+- r2: vijf kleine wolkjes ontstaan boven het doelwit, komen samen en worden donker; weerlicht, valwind en regen; daarna lossen ze op. GIF's in `docs/concept/moves/storm_front/r2/`.
+
+### [v.0.0.1734] - Team in de nieuwe stijl: lijst links, de gekozen Pokémon groot rechts
 - Jordi: "Oja verkeerd, alle 3 2" (Team 2).
 - **Links** zes schuine balken met icoon, naam, HP-balk, status en helditem-teken; **rechts** de gekozen Pokémon groot, met level, HP, types en helditem. Flauwgevallen = rode balk, de Pokémon die je verplaatst krijgt een oranje rand, die van een partner zijn blauw.
 - **Bediening:** omhoog/omlaag loopt rond door de lijst, B sluit (geen Cancel-knop meer). Wisselen: de iconen glijden langs elkaar in plaats van dat de vakken het beeld uit schuiven.

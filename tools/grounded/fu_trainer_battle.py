@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Fully Ungrounded: Battle! Trainer. Ronde 9 (22 dec, standaard): alleen de eerste 6 maten, twee gelijke
-lijnen waarvan de tweede hoger afsluit (SLOT: a D D D, b D E F). Ronde 8 (euforische blazers + hoofdmelodie erna, "te euforisch"): commit eafcba942.
+"""Fully Ungrounded: Battle! Trainer. Ronde 10 (22 dec, standaard): intro 9a ("perfect!") + een gewoon
+trainergevecht: elk deel twee lijnen, de tweede sluit net wat hoger af (zoals Johto en Emerald). Geen eindbaasklank.
 Ronde 6 (argument `heel`): het hele nummer uit de intro gevormd.
 
 Jordi over ronde 5: "Na de intro lijkt het een heel ander nummer te worden. Geef die intro eens een paar maten meer, je hebt
@@ -76,12 +76,29 @@ E_STR = ['F4:4 A4:4 D5:4 F5:4', 'D5:6 C5:2 Bb4:4 F4:4', 'G4:4 Bb4:4 Eb5:4 G5:4']
 RUN = ['D6', 'C#6', 'Bb5', 'A5', 'G5', 'F5', 'E5', 'D5', 'C#5', 'D5', 'E5', 'F5', 'G5', 'A5', 'Bb5', 'C#6']
 
 
-# Twee gelijke lijnen (groove met vijf blazersstoten), de tweede sluit net wat hoger af (Jordi 22 dec).
-# Lijn 1 eindigt op A4 A4 A4 (trompet) / D4 D4 D4 (hoorn); hier het slot van lijn 2: (plek, trompet, hoorn)
-SLOT = {
-    'gelijk': [(0, 'D5', 'F4'), (3, 'D5', 'F4'), (6, 'D5', 'F4')],
-    'trap': [(0, 'D5', 'F4'), (3, 'E5', 'G4'), (6, 'F5', 'A4')],
-}
+# ---- ronde 10: elk deel = twee lijnen van 4 maten; lijn 2 herhaalt lijn 1 en sluit net wat hoger af (Jordi 22 dec) ----------
+# Slot van de groovelijnen: lijn 1 A4 A4 A4 (trompet) / D4 (hoorn), lijn 2: (plek, trompet, hoorn). 9a: "perfect!"
+SLOT = [(0, 'D5', 'F4'), (3, 'D5', 'F4'), (6, 'D5', 'F4')]
+
+
+def lijnen(regel, slot):
+    """regel = 4 maten, slot = laatste maat van lijn 2."""
+    return regel + regel[:3] + [slot]
+
+
+R_A_CH = lijnen(['Dm', 'Dm', 'Bb', 'Eb'], 'A7')
+R_A_M1 = lijnen(['D5:6 F5:6 E5:4', 'D5:2 E5:2 F5:4 A4:8', 'Bb4:6 D5:6 C5:4', 'Eb5:12 D5:4'], 'E5:8 G5:8')
+R_A_M2 = lijnen(['A5:6 F5:6 G5:4', 'A5:8 F5:4 E5:4', 'F5:6 Bb5:6 A5:4', 'G5:4 Bb5:4 G5:4 F5:4'], 'G5:4 A5:4 C#6:8')
+# B: vraag laag (het intromotief op hoorn + trombone), antwoord hoog (strijkers)
+R_B_CH = lijnen(['Dm', 'Dm', 'C', 'C'], 'A7')
+R_B_LAAG = lijnen(['D4:2 D4:2 D4:2 r:2 F4:2 E4:1 Eb4:1 D4:4', '', 'C4:2 C4:2 C4:2 r:2 E4:2 D4:1 C#4:1 C4:4', ''], '')
+R_B_HOOG = lijnen(['', 'A5:4 F5:2 G5:2 A5:8', '', 'G5:4 E5:2 F5:2 G5:8'], 'G5:4 A5:2 Bb5:2 C#6:8')
+R_B_TPT = lijnen(['r:6 A4:2 D5:8', 'F5:6 D5:2 A4:4 D5:4', 'r:6 G4:2 C5:8', 'E5:6 C5:2 G4:4 C5:4'], 'E5:6 C#5:2 A4:4 E5:4')
+R_C_CH = ['Bb', 'C', 'Dm', 'Dm', 'Bb', 'C', 'Eb', 'A7']
+R_C_M1 = ['D5:6 F5:6 D5:4', 'E5:6 G5:6 E5:4', 'F5:4 E5:4 D5:4 A4:4', 'D5:12 r:4',
+          'D5:6 F5:6 D5:4', 'E5:6 G5:6 E5:4', 'G5:6 Bb5:6 G5:4', 'A5:12 r:4']
+R_C_M2 = ['Bb4:4 A4:2 Bb4:2 F4:8', 'C5:4 Bb4:2 C5:2 G4:8', 'A4:8 F4:8', 'D4:4 F4:4 A4:4 D5:4',
+          'Bb4:4 A4:2 Bb4:2 F4:8', 'C5:4 Bb4:2 C5:2 G4:8', 'Eb5:4 D5:2 Eb5:2 Bb4:8', 'C#5:4 E5:4 G4:4 A4:4']
 
 
 def build(name, bpm, intro=None):
@@ -191,11 +208,11 @@ def build(name, bpm, intro=None):
         drums(a, 'kit', b, [(0, 116), (2, 110), (4, 116), (12, 116)], KICK, ln=1)
         a.n('kit', b, 12, 2, CRASH, 96)
 
-    def groove(b, second, fill=False):                        # maat 3 / 4 van de goedgekeurde intro
+    def groove(b, second, fill=False, slot=False):                        # maat 3 / 4 van de goedgekeurde intro
         bass(b, 'Dm', 'Dm'); drive(b, fill=fill); timp(b, 'Dm')
         comp(b, 'Dm', vel=76)
-        if b == 5:
-            for q, hi, lo in SLOT[intro]:
+        if slot:
+            for q, hi, lo in SLOT:
                 a.n('tpt', b, q, 1.2, p(hi), 96); a.n('horn', b, q, 1.2, p(lo), 90)
         elif second:
             stabs(b, 'Dm', (0, 3, 6))
@@ -218,10 +235,44 @@ def build(name, bpm, intro=None):
         a.n('kit', 0, 0, 2, CRASH, 100)
         motif(1)
         for k in range(4):                                    # groove (2 maten), een keer herhaald met de toms erbij
-            groove(2 + k, k % 2 == 1, fill=k == 3)
+            groove(2 + k, k % 2 == 1, fill=k == 3, slot=k == 3)
             if k == 2:
                 answer(4, 0)
-        a.build(2, 6, ORDER)                                  # alles hierna ligt stil tot dit stuk goed is (Jordi 22 dec)
+
+        def onder(b, ch, nx, fill=False, off=((2, 1), (6, 1), (10, 1), (14, 1))):   # de groove, licht: geen toms of bekkens
+            bass(b, ch, nx, 96)
+            drums(a, 'kit', b, [(0, 112), (8, 104), (10, 86)], KICK, ln=1)
+            drums(a, 'kit', b, [(4, 108), (12, 108)] + ([(8, 70), (10, 84), (13, 92), (14, 100), (15, 108)] if fill else [(15, 44)]), SNARE)
+            for k in range(8):
+                a.n('hat', b, k * 2 + 1, 0.5, 88, 54 if k % 2 else 44)
+            a.n('perc', b, 2, 0.75, CONGA_S, 70); a.n('perc', b, 6, 0.75, CONGA_O, 88)
+            timp(b, ch, ((0, 0, 96),))
+            comp(b, ch, off, vel=70)
+
+        delen = [('A', R_A_CH), ('B', R_B_CH), ("A'", R_A_CH), ('C', R_C_CH)]
+        ch_all = [c for _, x in delen for c in x] + ['Dm']
+        for i, ch in enumerate(ch_all[:-1]):
+            b, k, deel = 6 + i, i % 8, delen[i // 8][0]
+            if deel == 'A':                                   # trompet + strijkers, even sterk
+                mel('tpt', b, R_A_M1[k], 112); mel('str', b, R_A_M2[k], 104)
+            elif deel == "A'":                                # rollen omgedraaid: strijkers het thema, hoorn eronder
+                mel('str', b, R_A_M1[k], 116); mel('horn', b, R_A_M2[k], 88, -12)
+            elif deel == 'B':
+                for part, v in (('horn', 88), ('trb', 100)):
+                    mel(part, b, R_B_LAAG[k], v, legato=0.8, who=part == 'horn' and k % 2 == 0)
+                mel('str', b, R_B_HOOG[k], 112, who=k % 2 == 1)
+                mel('tpt', b, R_B_TPT[k], 96)
+            else:
+                mel('tpt', b, R_C_M1[k], 112); mel('horn', b, R_C_M2[k], 90)
+            onder(b, ch, ch_all[i + 1], fill=k == 7)
+        e = 6 + len(ch_all) - 1
+        for k in range(4):                                    # terug naar de twee groovelijnen van 9a, dan opnieuw A
+            groove(e + k, k % 2 == 1, fill=k == 3, slot=k == 3)
+            if k == 2:
+                answer(e + k, 0)
+        a.build(6, e + 4, ORDER)
+        print('  ' + ', '.join('%s %.1f s' % (n, b * 240 / bpm) for n, b in
+                               [(d[0], 6 + 8 * i) for i, d in enumerate(delen)] + [('groove', e), ('loop', e + 4)]))
         return
 
     # ---- intro 1-4: ronde 4, ongewijzigd ---------------------------------------------------------------------------------
@@ -396,7 +447,7 @@ def build(name, bpm, intro=None):
     print('  melodie per maat:', ' | '.join('+'.join(lead.get(b, ['-'])) for b in range(END)))
 
 
-SONGS = {'a': (188, 'gelijk'), 'b': (188, 'trap')}            # ronde 9: alleen de eerste 6 maten
+SONGS = {'a': (188, True)}                                    # ronde 10; song 625 = afgevallen slot B van ronde 9
 HEEL = {'a': 188, 'b': 172}                                   # ronde 6: het hele nummer (argument `heel`)
 
 if __name__ == '__main__':

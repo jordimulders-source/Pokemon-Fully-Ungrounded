@@ -1245,6 +1245,20 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Maten: zelfde lengte als het origineel, 1,5 m / 45,0 kg en 1,4 m / 60,0 kg.
 - **Open:** ronde 1 en de lore; daarna Pokédex, learnsets, TM's en egg moves.
 
+### Oricorio-dansen (samba Grass/Flying, tango Dark/Flying, cumbia Water/Flying)
+- **Al besloten (9 en 21 nov; `sprites/oricorio_dansen/STUDIE.md`):** drie nieuwe dansen, geen cueca en marinera. Jordi: samba "echt dezelfde blije look" als de Electric Oricorio en een "pauw achtige tooi"; tango "veel meer naar een gracieuze vrouwelijke look, met een typische jurk en haarstijl die daarbij past". Geen nieuwe cries.
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** alle vier de bestaande vormen gelijk, op het eerste type na: 75/70/70/98/70/93 (476), alleen Dancer, categorie Dancing, 0,6 m / 3,4 kg, zelfde learnset (Revelation Dance lv 40, neemt het eerste type aan). Van vorm wisselen gaat met nectar (vier items).
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 45, EXP 167, Medium Fast, Flying, 20 cycli, 75% vrouwelijk; EV Sp. Atk 2 (bij stats A).
+- **Verdedigend (uit `types_info.h`):** alle drie immuun voor Ground. Samba: Ice ×4; Fire, Poison, Flying en Rock ×2; Fighting en Water ×½, Grass ×¼. Tango: Rock, Electric, Ice en Fairy ×2; Ghost, Dark en Grass ×½; ook immuun voor Psychic. Cumbia: Electric ×4, Rock ×2; Fighting, Bug, Steel, Fire en Water ×½.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open):**
+  - Stats: A precies die van de andere Oricorio's (75/70/70/98/70/93); B zelfde totaal, eigen verdeling: samba 70/65/60/98/65/118 (snel), tango 65/110/65/60/70/106 (fysiek), cumbia 95/60/85/98/85/53 (stevig). Advies: A.
+  - Abilities: A Dancer met een tweede keus: samba Chlorophyll, tango Intimidate, cumbia Swift Swim; B alleen Dancer, zoals de andere vier. Advies: A (Dancer doet in een 1-tegen-1 weinig als de tegenstander niet danst).
+  - Vorm krijgen: A drie nieuwe nectars erbij, zodat alle zeven vormen in elkaar kunnen veranderen; B vaste vormen die je elk op een eigen plek vangt. Advies: A.
+  - Eigen dansmoves: A geen nieuwe; Revelation Dance wordt vanzelf Grass, Dark of Water, plus Petal Dance (samba) en Aqua Step (cumbia); B elk een eigen dansmove. Advies: A.
+  - Categorie en maten: gelijk aan het origineel.
+- **Technisch:** de animatie van Revelation Dance is nu voor elke vorm geel; per type kleuren kan los hiervan.
+- **Open:** ronde 1 en de lore (Jordi); daarna Pokédex, learnsets, TM's en egg moves.
+
 ### Solclipse (evolutie van Solrock, zonsverduistering; Rock/Cosmic)
 - **Al besloten (17 nov–20 dec, `IDEEEN.md` → Cosmic-lijnen, `sprites/solrock_evo/SPEC.md`, `COSMIC.md`):** Rock/Cosmic, zweeft. Jordi, 22 nov: "het gaat er vooral om dat Solrock echt een meteoor is die aan elkaar vast zit en dat deze nu veel meer losgaat, dus de stenen zijn echt los en zweven eromheen" · "Punten afbreken ook wel een goed idee, ouder en gehavender ook". Signature Totality (status, werkt als Reflect: supereffectief wordt neutraal, 5 beurten) zit in de code. Tegenhanger: Lunacrim (Lunatone, nog te bespreken).
 - **Technische velden (Claude, 21 dec):** catch rate 30, EXP 250 (tussen Gigalith en Rhyperior); van Solrock zelf: Fast, 25 cycli, genderloos, egg group Mineral. In de ROM en de battle sim. Genderloos, dus geen egg moves.

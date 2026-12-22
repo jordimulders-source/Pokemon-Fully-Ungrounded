@@ -4914,12 +4914,12 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_SHUPPETTO] = // "Shuppetto" (Banette)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 95,
+        .baseAttack    = 130,
+        .baseDefense   = 95,
+        .baseSpeed     = 50,
+        .baseSpAttack  = 70,
+        .baseSpDefense = 90,
         .types = MON_TYPES(TYPE_GHOST, TYPE_DARK),
         .catchRate = 45,
         .expYield = 248,
@@ -4934,12 +4934,13 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .speciesName = _("Shuppetto"),
         .cryId = CRY_SHUPPETTO,
         .natDexNum = NATIONAL_DEX_SHUPPETTO,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .categoryName = _("Puppeteer"),
+        .height = 18,
+        .weight = 400,
+        .description = COMPOUND_STRING(
+            "It climbed out through the open zipper\n"
+            "of Banette's mouth. It still wears its\n"
+            "old body like a garment."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,

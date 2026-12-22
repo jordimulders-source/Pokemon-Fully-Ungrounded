@@ -8370,5 +8370,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1832] - Trainers van Sielo: Hiker, prompts ronde 1
 - Jordi wil de trainerklassen aanpassen aan Sielo, te beginnen met de Hiker: magerder, actiever, Andes-poncho, getinte huid. Bijlagen en Gemini-prompts (front en overworld) in `docs/concept/sprites/trainers_sielo/`. Nog niets in de ROM.
 
-### [v.0.0.1833] - De Koffer en De Jetlag worden kandidaat-gym leaders
+### [v.0.0.1833] - Realm Trio-thema: versie P ronde 9 (22 dec)
+- Song 650: percussiestuk weer in de klank van de intro, zonder gitaar; lijn 1 en 3 twee tellen langer, terugweg naar het thema een maat langer. Climax: eerste regel breder, slot vanaf 17 s opnieuw uit Jordi's clip, slottoon door de drums heen, vollere drumfill. Previews `fu_trio_p9_*` en `fu_vs_trio_nieuw_p9.mp3`. Wacht op Jordi.
+
+### [v.0.0.1834] - De Koffer en De Jetlag worden kandidaat-gym leaders
 - Jordi: "ik wil deze ontwerpen wel behouden, al zijn dit geen protags", "al vind ik de dame meer dan de man". Voorstel voor haar type: Bug (gym 6). De protagonisten worden opnieuw ontworpen.

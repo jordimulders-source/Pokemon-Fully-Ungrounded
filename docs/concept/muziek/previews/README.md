@@ -275,3 +275,4 @@ Galoppercussie a (alleen slagwerk en bas) en b (band speelt zacht mee), climax v
 
 ## fu_trio_p6_*.mp3 en fu_vs_trio_nieuw_p6.mp3: Realm Trio P ronde 6 (650, 22 dec)
 Percussiestuk met de percussie uit de intro (vanaf 6 s), climax met de melodie voorop op hetzelfde ritme.
+- `fu_vs_gang_herhaal_v7.mp3` (653, 22 dec): v6 met elke toonhoogte twee keer en een nieuw stuk op 0:28-0:36 (stereo).

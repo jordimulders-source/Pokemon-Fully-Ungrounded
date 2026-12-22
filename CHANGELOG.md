@@ -8284,3 +8284,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1815] - Realm Trio-thema: versie P ronde 6 (22 dec)
 - Song 650: percussiestuk is nu de percussie uit de goedgekeurde intro (charango-galop, bombo), met een eigen einde per regel; climax met de melodie op strijkers en trompet voorop, op hetzelfde ritme. Previews `fu_trio_p6_*`. Wacht op Jordi.
 - `tools/grounded/stemmeting.py`: meet of een melodie boven de begeleiding uitkomt.
+
+### [v.0.0.1816] - Battle! Gang versie 7: elke toonhoogte twee keer
+- Jordi over versie 6: "de melodie verandert te snel van octaaf, die mag telkens 1 keer dezelfde toonhoogte herhalen"; en "nog niet helemaal tevreden met het stuk tussen 28 en 36 sec".
+- Nieuw nummer 653 `MUS_FU_VS_GANG_HERHAAL` (`fu_sfeer.py gang8`): hoofdmelodie en climax herhalen elke toonhoogte een keer; 0:28-0:36 speelt nu de hoofdmelodie laag, in vraag en antwoord. Preview `fu_vs_gang_herhaal_v7.mp3`.

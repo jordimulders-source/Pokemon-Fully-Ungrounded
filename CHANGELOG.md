@@ -7977,3 +7977,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1749] - Battle! Trainer, ronde 12: 0:08 en 0:38 lager
 - Jordi: "Vanaf 8 sec klinkt het gewoon irritant hoog, 28 sec en ertussen veel beter, maar 38 sec komt die hoge irritante toon weer terug."
 - De hoge trompet in die twee delen ligt een octaaf lager; de rest is gelijk gebleven. Nieuwe meettool `tools/grounded/schel.py`.
+
+### [v.0.0.1750] - Pc-wallpapers terug, herontworpen
+- Jordi: "De pc wallpapers in de box hoeven niet weg, die waren leuk, kunnen we wel herontwerpen". De effen kleuren uit v0.0.1743 zijn weer weg.
+- **Zestien nieuwe wallpapers** op de oude thema's: Forest, City, Desert, Savanna, Crag, Volcano, Snow, Cave, Beach, Seafloor, River, Sky, Polka-Dot, Pokécenter, Machine en Simple. De hele box is nu één scène; de vakjes zijn een iets donkerder versie ervan. Boxen 1 t/m 14 beginnen elk met een andere.
+- Het boxmenu zegt weer "Wallpaper".
+- Beeld: `docs/concept/interface/menus_r1/pc_wallpapers.png` (in de game). Getest: bladeren, kiezen, terug uit het statusscherm.
+- Code: scènes in `tools/grounded/pc_wallpapers.py`, omgezet door `pc_scherm.py` (max 256 tegels per stuk; nu hoogstens 229).

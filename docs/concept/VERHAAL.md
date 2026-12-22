@@ -8,6 +8,8 @@
 ## Tegenstanders
 - Geen één evil team, maar **verschillende gangs** (die verschillen in serieusheid) en een **overheid** die de natuur vernietigt (bossen kappen, ruïnes weghalen), waardoor de **legendaries woedend worden**.
 - Een van de gangs zou **reggaeton-thema's** kunnen krijgen (Jordi; zie `MUZIEK.md`).
+- **La Banda (Jordi, 22 dec, letterlijk: "La Banda is een goede en ze hebben een Coathief logo, ondanks dat het een starter is"):** de gang van Battle! Gang (655 `MUS_FU_VS_GANG_FINALE`). Spaanse naam op Jordi's verzoek; een groep coati's heet in het Spaans ook een *banda*. Logo: het hoofd van Coathief ("het hoofd zou ik graag als logo willen", "die moet je wel gaan hertekenen"), via Gemini; prompts en ronde 1 in `docs/concept/logos/la_banda/`. Jordi wil er een gevechtsintro aan koppelen.
+  - **Nog open:** wat ze doen, hoe serieus ze zijn, wie de leider is, welke Pokémon ze gebruiken. Voorstellen van Claude (22 dec, niet gekozen): nachtgang met avondklok (La Queda), tolheffers (El Peaje), waterverkopers (La Sequía), jonge zakkenrollers.
 - **De overheid heeft geen echte bad guy: het systeem is de tegenstander** ("beetje The Wire-achtig"). Het systeem laat mensen met een grijze moraliteit foute dingen doen; er is geen schurk aan de top. Er zijn uiteindelijk wel slechte mensen.
 
 ## Conclusie

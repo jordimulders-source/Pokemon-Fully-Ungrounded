@@ -73,6 +73,8 @@ def wolkland(k,T,d=26):
             for i in range(32):
                 e=math.hypot(i-cx,(j-cy)*1.3)
                 if R-1<=e<R and j<=cy+1: t[j,i]=2 if i>cx-2 else 0
+    for x,y,b in ((18,4,7),(20,5,8),(1,19,6),(2,20,8),(12,28,5),(26,13,5),(13,14,4)):     # zachte plooien
+        t[y,x:min(32,x+b)]=2; t[y-1,x+1:min(32,x+b-1)]=0
     k.textuur(m,t,W_); k.zet(m&edge(m,4)&~sh(m,-5,0),W_[0]); k.zet(m&edge(m,3),W_[0]); return m
 WOLKR=hx('ffffff','fff4f8','f8d8f0','d8b0e8','a088d0'); NEVELP=hx('783090','c04890','c04890','c04890','c04890')
 def achtergrond(k,soort,seed=3):

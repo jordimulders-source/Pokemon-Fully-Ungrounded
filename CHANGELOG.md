@@ -8446,7 +8446,50 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - **Hoofdmenu** (Jordi koos 2, "kaart is netter"): na A of Start op het titelscherm schuift een kaart met je avontuur in beeld: team, naam, tijd, badges, Pokédex en plaats. De kaart is Continue; eronder New Game en Options. De berg loopt gedimd door op hetzelfde uur van de dag. De team-iconen bewegen als de kaart gekozen is. Zonder save staat het logo op die plek. Omhoog/omlaag loopt rond, B gaat terug naar het titelscherm. Code: `src/fu_main_menu.c` en `TitleBackdrop_*` in `src/title_screen.c`; het oude menu is uit `src/main_menu.c`.
 - **Opening r5:** eerst het copyrightscherm, nu met jaartallen t/m 2027; dan laag in het gras een vallend blaadje met "Sick Blik productions presents", en vandaar gaat de camera langzaam omhoog naar de akkers met Palpaca, Cuyby en Zapacha (vier maten Altiplano erbij, 8,6 s). Art: `tools/grounded/opening_gras.py`; code: `Opening_GrassScene` in `src/data/fu_opening.h`.
 
-### [v.0.0.1853] - Opening r6: feedback van Jordi (22 dec)
+### [v.0.0.1853] - Toernooi met alle Pokémon in de game
+- 621 soorten en vormen, 1.925.100 gevechten. Top 5: Mamallpa (92,7%), Arceus, Dragapult, Singulord, Pumakay. Volledige ranglijst met sets: `docs/battle_sim/TOERNOOI_ALLES.md`; pagina: https://claude.ai/artifact/JgFPTKC1399b9nsYebQZHj
+- Nieuwe eindvormen winnen gemiddeld iets meer dan bestaande met dezelfde base stats (BST 480-519: 66% tegen 60%; 520-559: 69% tegen 64%). Geen balanswijzigingen gedaan.
+
+### [v.0.0.1854] - Realm Trio-thema: versie P ronde 12 (22 dec)
+- Song 650: percussie (drie lijnen van 8 tellen) en climax (eerste toon 3 tellen, slottoon aan een stuk) op de door Jordi goedgekeurde kale versies; een maat korter. Nieuw: `midi_lagen.py` (nummer laag voor laag). Previews `fu_trio_p12_*`. Wacht op Jordi.
+
+### [v.0.0.1855] - Overworlds De Koffer en De Jetlag op Gen 3-maat
+- Proef d: uit Gemini meteen 14x21, niets ingekort. Loopframes gemaakt (`docs/concept/sprites/protagonist/r2/overworld/vel_d.png`, `loop_d.gif`). Nog niet in de ROM.
+
+### [v.0.0.1856] - Trainers van Sielo: Fisherman, prompts ronde 1
+- Vijf ideeën voorgelegd; Jordi kiest de vlotvisser uit noordoost-Brazilië met strohoed, gecombineerd met de pechvogel die iets veel te groots aan de haak heeft. Bijlagen en prompts in `docs/concept/sprites/trainers_sielo/fisherman/`.
+
+### [v.0.0.1857] - Tien nieuwe plekken beloopbaar, surfen en duiken, textuur in de grond
+- Jordi over de beelden van ronde 7: "yes degelijke vooruitgang voor nu, de rest gaan we op maatwerk fixen". De tien plekken zitten nu in de ROM (16 kaarten), verbonden met de beta-wereld: de enorme waterval, Wolken, de ruimte, de Zeeroute, de onderwaterroute, de gletsjergrot, het zwammenrijk, het Inkapad (3 delen), de jungleafdaling (4 delen) en Havenstad (2 delen). Een plek met delen wissel je halverwege een trap.
+- Jordi: "zijn die kleuren nou opeens super effen?", "texturen zijn wel echt belangrijk", "want definitie zorgt ervoor dat iets mooi eruit ziet". Gras, sneeuw, wolk, grotvloer en aarden paden hebben nu structuur tot aan de randen, nog steeds binnen de GBA-grenzen (`docs/concept/kaarten/proto7/textuur_voor_na.png`). De onderwatermist is zachter: die spoelde de textuur van de zeebodem weg.
+- Surfen en duiken: een zeeman op de pier van Havenstad geeft HM Surf en HM Dive; de HM in de tas is genoeg, zonder badge (`HM_UNLOCK` in `src/field_move.c`).
+- In de emulator gecontroleerd: alle 223 overgangen heen en terug zonder fouten, surfen, en duiken en bovenkomen in alle vier de stroken van de Zeeroute.
+- Voorlopige keuzes van Claude (allemaal te wijzigen) en wat nog ontbreekt: `docs/concept/kaarten/proto7/README.md`.
+
+### [v.0.0.1858] - Realm Trio-thema: versie P ronde 13 (22 dec)
+- Song 650, alleen de climax: middentoon korter met een aanloop uit de clip van Jordi, laatste regel met de melodie een octaaf hoger erbij, en hoorns, koor en lage strijkers in de herhaling. Previews `fu_trio_p13_climax.mp3` en `fu_vs_trio_nieuw_p13.mp3`. Wacht op Jordi.
+
+### [v.0.0.1859] - La Banda: naam en logo van de gang
+- Jordi: "La Banda is een goede en ze hebben een Coathief logo, ondanks dat het een starter is". Vastgelegd in `VERHAAL.md`; hoort bij Battle! Gang. Invulling en gevechtsintro volgen.
+
+### [v.0.0.1860] - Ungrounded-buffs 30% lager bij Pokémon met een nieuwe evolutie
+- Alleen de BST-buff uit Ungrounded, en alleen bij soorten die nu een nieuwe evolutie hebben. De 1v1-cijfers zijn gemeten met dezelfde sets en seeds.
+
+| Pokémon | Origineel | Ungrounded | Nu | Eraf | Stats nu (HP/Atk/Def/SpA/SpD/Spe) | 1v1 voor → na |
+|---|---|---|---|---|---|---|
+| Kricketune | 384 | 484 | 454 | 30 | 84/99/65/55/65/86 | 77,4% → 70,8% |
+| Ledian | 390 | 455 | 435 | 20 | 55/89/50/35/110/96 | 56,0% → 51,1% |
+| Mightyena | 420 | 485 | 465 | 20 | 80/104/70/60/71/80 | 69,9% → 66,4% |
+| Delibird | 330 | 380 | 365 | 15 | 45/76/45/65/45/89 | 33,8% → 31,0% |
+| Solrock | 460 | 500 | 488 | 12 | 90/120/102/55/91/30 | 70,3% → 68,2% |
+| Lunatone | 460 | 490 | 481 | 9 | 90/55/108/104/94/30 | 74,9% → 74,0% |
+| Octillery | 480 | 500 | 494 | 6 | 96/85/75/118/75/45 | 73,0% → 71,6% |
+| Banette | 455 | 475 | 469 | 6 | 64/115/74/63/71/82 | 82,4% → 81,8% |
+
+### [v.0.0.1861] - Logo La Banda: hoofd van Coathief
+- Jordi: "het hoofd zou ik graag als logo willen", "die moet je wel gaan hertekenen". Ronde 1 (zes opzetten met het overgetrokken sprite-hoofd) in `docs/concept/logos/la_banda/r1/`; hertekenen gaat via Gemini, prompts in `PROMPTS.md` daar.
+
+### [v.0.0.1862] - Opening r6: feedback van Jordi (22 dec)
 - "Sick Blik productions presents" groter en in de blokletters van het titelscherm en "New moves!!".
 - Het gras: elke halm buigt nu zelf in de wind (16 beelden, vlaag van links naar rechts, voet staat stil) in plaats van dat het beeld golft. Kost 416 KB ROM.
 - Waterval: Rowmate vaart vooruit, kiepert voorover en gaat kopje onder, met een plons (`Opening_Capsize`).

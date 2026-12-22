@@ -1262,12 +1262,12 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
 
     [SPECIES_KRICKETUNE] =
     {
-        .baseHP        = 87,
-        .baseAttack    = 105,
-        .baseDefense   = 71,
-        .baseSpeed     = 95,
+        .baseHP        = 84,
+        .baseAttack    = 99,
+        .baseDefense   = 65,
+        .baseSpeed     = 86,
         .baseSpAttack  = 55,
-        .baseSpDefense = 71,
+        .baseSpDefense = 65,
         .types = MON_TYPES(TYPE_BUG),
         .catchRate = 45,
         .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 134 : 159,

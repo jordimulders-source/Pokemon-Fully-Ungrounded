@@ -1230,9 +1230,9 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
     [SPECIES_LEDIAN] =
     {
         .baseHP        = 55,
-        .baseAttack    = 105,
+        .baseAttack    = 89,
         .baseDefense   = 50,
-        .baseSpeed     = 100,
+        .baseSpeed     = 96,
         .baseSpAttack  = 35,
         .baseSpDefense = 110,
         .types = MON_TYPES(TYPE_BUG, TYPE_NORMAL),
@@ -6895,11 +6895,11 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
 
     [SPECIES_OCTILLERY] =
     {
-        .baseHP        = 100,
+        .baseHP        = 96,
         .baseAttack    = 85,
         .baseDefense   = 75,
         .baseSpeed     = 45,
-        .baseSpAttack  = 120,
+        .baseSpAttack  = 118,
         .baseSpDefense = 75,
         .types = MON_TYPES(TYPE_WATER),
         .catchRate = 75,
@@ -6988,9 +6988,9 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
     [SPECIES_DELIBIRD] =
     {
         .baseHP        = 45,
-        .baseAttack    = 85,
+        .baseAttack    = 76,
         .baseDefense   = 45,
-        .baseSpeed     = 95,
+        .baseSpeed     = 89,
         .baseSpAttack  = 65,
         .baseSpDefense = 45,
         .types = MON_TYPES(TYPE_ICE, TYPE_FLYING),

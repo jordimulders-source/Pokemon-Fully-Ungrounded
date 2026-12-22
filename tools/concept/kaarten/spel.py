@@ -75,15 +75,18 @@ def kaarten():
     }
     import wereld
     for n,S in wereld.PLEK.items(): D0[n]=dict(auto=True,f=lambda n=n,S=S:wereld.plek(S,n),m=(8,8,6,6),obj=[o for o in wereld.BIO[S['b']]['bm']()]+wereld.steen_(S['b'])[:1])
+    D0['strandstad']['extra']=dict(zee=([(30,46),(31,46)],S_))    # aanlegplaats van de zeeroute
     return D0
-GROEP=dict(startstad=['startstad'],hoogvlakte=['hoogvlakte'],zoutvlakte=['zoutvlakte'],bergroute=['bergroute'],sneeuwbergen=['sneeuwbergen'],lagune=['rode_lagune','laguneroute'],grotten=['spoortunnel','ijsgrot','lagunegrot'],grotten2=['kratergrot','gletsjergrot','spooktunnel'],ruinestad=['ruinestad'],verlaten_ruines=['verlaten_ruines'])
+GROEP=dict(startstad=['startstad'],hoogvlakte=['hoogvlakte'],zoutvlakte=['zoutvlakte'],bergroute=['bergroute'],sneeuwbergen=['sneeuwbergen'],lagune=['rode_lagune','laguneroute'],grotten=['spoortunnel','ijsgrot','lagunegrot'],grotten2=['kratergrot','spooktunnel'],ruinestad=['ruinestad'],verlaten_ruines=['verlaten_ruines'])
 from wereld import PLEK
 GROEP.update({n:[n] for n in PLEK})
+from nieuw7 import NAMEN,PLEKVAN
+GROEP.update({n:[n] for n in PLEKVAN})
 def wereld_start(n): return PLEK[n]['start']
 def maak(naam,d):
     k0=d['f'](); l,r,b,o=d['m']; uit={}
     if d.get('auto'):                                       # uitgangen, grotten en boten komen uit de beschrijving
-        d['uit']={n:[(x,y,s) for x,y in cs] for n,(cs,s) in k0.uitgang.items()}|{n:[(x,y,'MB_NON_ANIMATED_DOOR')] for n,(x,y) in k0.grot2.items()}
+        d['uit']={n:[(x,y,s) for x,y in cs] for n,(cs,s) in k0.uitgang.items()}|{n:[(x,y,'MB_NON_ANIMATED_DOOR')] for n,(x,y) in k0.grot2.items()}|{n:[(x,y,s) for x,y in cs] for n,(cs,s) in d.get('extra',{}).items()}
         d['start']=next(iter(k0.uitgang.values()))[0][0] if k0.uitgang else wereld_start(naam)
     for n,cs in d['uit'].items(): uit[n]=[(x,(k0.grot if hasattr(k0,'grot') and k0.grot[0]==x else next((x,y) for y in range(2,40) if not k0.dicht[y,x] and k0.dicht[y-1,x] and k0.bezet[y,x]))[1] if y is None else y,s) for x,y,s in cs]
     k=verruim(k0,l,r,b,o); T=lambda x,y:(x+l,y+b)
@@ -116,8 +119,8 @@ def bereik(k):
             if 1 in(a,b) or a and b and a!=b or (a==0)!=(b==0) and q[1]==y: continue
             zien.add(q); st.append(q)
     return zien
-def groep(naam,leden,uit,defs):
-    ks=[maak(n,defs[n]) for n in leden]; W=max(k.W for k in ks); H=sum(k.H for k in ks); g=np.zeros((H*P,W*P,4),np.uint8); b=g.copy(); ov=np.zeros((H,W),bool); ge=np.zeros((H,W),int); y=0
+def groep(naam,leden,uit,defs,ks=None):
+    ks=ks or [maak(n,defs[n]) for n in leden]; W=max(k.W for k in ks); H=sum(k.H for k in ks); g=np.zeros((H*P,W*P,4),np.uint8); b=g.copy(); ov=np.zeros((H,W),bool); ge=np.zeros((H,W),int); y=0
     for k in ks:
         g[y*P:(y+k.H)*P,:k.pw]=k.g.a; b[y*P:(y+k.H)*P,:k.pw]=k.b.a; ov[y:y+k.H,:k.W]=k.over; ge[y:y+k.H,:k.W]=k.geb[0]; k.y0=y
         if k.W<W: g[y*P:(y+k.H)*P,k.pw:]=np.tile(k.g.a[:32,:32],((k.H+1)//2,(W-k.W+1)//2,1))[:k.H*P,:(W-k.W)*P]
@@ -126,10 +129,18 @@ def groep(naam,leden,uit,defs):
     for n,k in zip(leden,ks):
         m=mp[k.y0:k.y0+k.H,:k.W]; _,d,el=k.geb; (m|d.astype('<u2')<<10|el.astype('<u2')<<12).astype('<u2').tofile(f'{uit}/{n}.map'); rand=[]
         for i in range(4): c=np.bincount(m[i//2::2,i%2::2].ravel()); rand.append(int(c.argmax()))
-        (np.array(rand,'<u2')|0x0C00).astype('<u2').tofile(f'{uit}/{n}.border'); z=bereik(k); L=dict(k.uit,deur=[(x,y-1) for x,y in k.deuren]); los={a:[c for c in cs if c not in z] for a,cs in L.items()}; it=[c for c in k.items if c not in z]
-        info[n]=dict(W=k.W,H=k.H,groep=naam,past=bool(r['past']),deuren=L['deur'],items=k.items,borden=k.borden,npc=k.npc,uit=k.uit,start=k.start,off=k.off,mens=k.mens,gebouwen=k.gebouwen); print(' ',n,k.W,'x',k.H,(k.W+15)*(k.H+14),'past',r['past'],'onbereikbaar',{a:c for a,c in los.items() if c and not(a=='deur' and len(c)==0)},'items',it)
+        rc=getattr(k,'randc',None)
+        if rc: ry=int(np.clip(rc[1]-k.a0,0,k.H-2))//2*2; rx=rc[0]//2*2; rand=[int(m[ry+i//2,rx+i%2])&1023 for i in range(4)]
+        (np.array(rand,'<u2')|0x0C00).astype('<u2').tofile(f'{uit}/{n}.border'); z=bereik(k) if not hasattr(k,'nr7') else {(x,y) for x in range(k.W) for y in range(k.H)}; L=dict(k.uit,deur=[(x,y-1) for x,y in k.deuren]); los={a:[c for c in cs if c not in z] for a,cs in L.items()}; it=[c for c in k.items if c not in z]
+        info[n]=dict(W=k.W,H=k.H,groep=naam,past=bool(r['past']),deuren=L['deur'],items=k.items,borden=k.borden,npc=k.npc,uit=k.uit,start=k.start,off=k.off,mens=k.mens,gebouwen=k.gebouwen,**(dict(richt=k.richt,naar=k.naar,bordnaar=k.bordnaar) if hasattr(k,'nr7') else {})); print(' ',n,k.W,'x',k.H,(k.W+15)*(k.H+14),'past',r['past'],'onbereikbaar',{a:c for a,c in los.items() if c and not(a=='deur' and len(c)==0)},'items',it)
         im=Image.fromarray(beeld[k.y0*P:(k.y0+k.H)*P,:k.pw]); im.save(f'{uit}/{n}.png')
     json.dump(info,open(f'{uit}/{naam}.json','w'),default=int); return r
 if __name__=='__main__':
     U=sys.argv[1]; os.makedirs(U,exist_ok=True); D=kaarten()
-    for g in sys.argv[2:] or GROEP: groep(g,GROEP[g],U,D)
+    import nieuw7; al=set()
+    for g in sys.argv[2:] or GROEP:
+        if g not in PLEKVAN: groep(g,GROEP[g],U,D); continue
+        p=PLEKVAN[g][0]                                         # alle delen van één plek tegelijk
+        if p in al: continue
+        al.add(p); print(p)
+        for nm,k in zip(NAMEN[p],nieuw7.delen(p)): groep(nm,[nm],U,D,[k])

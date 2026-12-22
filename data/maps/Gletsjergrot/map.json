@@ -17,9 +17,9 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 18,
-      "y": 8,
-      "elevation": 3,
+      "x": 8,
+      "y": 13,
+      "elevation": 5,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
       "movement_range_y": 1,
@@ -30,9 +30,9 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 49,
-      "y": 7,
-      "elevation": 3,
+      "x": 81,
+      "y": 18,
+      "elevation": 7,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
       "movement_range_y": 1,
@@ -43,9 +43,9 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 35,
-      "y": 14,
-      "elevation": 3,
+      "x": 58,
+      "y": 11,
+      "elevation": 9,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
       "movement_range_y": 1,
@@ -53,52 +53,86 @@
       "trainer_sight_or_berry_tree_id": "ITEM_ICE_HEAL",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_GLETSJERGROT_ICE_HEAL"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 10,
+      "y": 34,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_NEVER_MELT_ICE",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_GLETSJERGROT_NEVER_MELT_ICE"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 30,
+      "y": 15,
+      "elevation": 5,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_MAX_REVIVE",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_GLETSJERGROT_MAX_REVIVE"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 72,
+      "y": 72,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_ICY_ROCK",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_GLETSJERGROT_ICY_ROCK"
     }
   ],
   "warp_events": [
     {
-      "x": 16,
-      "y": 43,
+      "x": 12,
+      "y": 80,
       "elevation": 0,
       "dest_map": "MAP_GLETSJER",
       "dest_warp_id": "2"
     },
     {
-      "x": 17,
-      "y": 43,
+      "x": 13,
+      "y": 80,
       "elevation": 0,
       "dest_map": "MAP_GLETSJER",
       "dest_warp_id": "2"
     },
     {
-      "x": 18,
-      "y": 43,
-      "elevation": 0,
-      "dest_map": "MAP_GLETSJER",
-      "dest_warp_id": "2"
-    },
-    {
-      "x": 46,
-      "y": 43,
+      "x": 78,
+      "y": 80,
       "elevation": 0,
       "dest_map": "MAP_KUSTPAD",
       "dest_warp_id": "1"
     },
     {
-      "x": 47,
-      "y": 43,
-      "elevation": 0,
-      "dest_map": "MAP_KUSTPAD",
-      "dest_warp_id": "1"
-    },
-    {
-      "x": 48,
-      "y": 43,
+      "x": 79,
+      "y": 80,
       "elevation": 0,
       "dest_map": "MAP_KUSTPAD",
       "dest_warp_id": "1"
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 80,
+      "y": 77,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Gletsjergrot_EventScript_Sign1"
+    }
+  ]
 }

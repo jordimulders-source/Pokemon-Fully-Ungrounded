@@ -1453,7 +1453,7 @@ void FogHorizontal_Main(void)
         }
         else
         {
-            Weather_SetTargetBlendCoeffs(4, 16, 0);
+            Weather_SetTargetBlendCoeffs(1, 15, 0); // Fully Ungrounded: was (4, 16); zachter, anders spoelt de mist de textuur van de zeebodem weg
         }
         gWeatherPtr->initStep++;
         break;

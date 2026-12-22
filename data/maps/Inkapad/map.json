@@ -16,9 +16,9 @@
   "connections": null,
   "object_events": [
     {
-      "graphics_id": "OBJ_EVENT_GFX_HIKER",
-      "x": 14,
-      "y": 56,
+      "graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN",
+      "x": 9,
+      "y": 55,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -29,10 +29,10 @@
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN",
-      "x": 44,
-      "y": 42,
-      "elevation": 5,
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(NATU)",
+      "x": 14,
+      "y": 10,
+      "elevation": 7,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
@@ -42,23 +42,10 @@
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_SPECIES(NATU)",
-      "x": 36,
-      "y": 56,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "Inkapad_EventScript_Npc3",
-      "flag": "0"
-    },
-    {
       "graphics_id": "OBJ_EVENT_GFX_HIKER",
-      "x": 28,
-      "y": 27,
-      "elevation": 7,
+      "x": 33,
+      "y": 29,
+      "elevation": 5,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
@@ -68,36 +55,10 @@
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_MAN_3",
-      "x": 59,
-      "y": 57,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "3",
-      "script": "Inkapad_EventScript_Leocadio",
-      "flag": "0"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
-      "x": 63,
-      "y": 15,
-      "elevation": 9,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NORMAL",
-      "trainer_sight_or_berry_tree_id": "3",
-      "script": "Inkapad_EventScript_Wenceslao",
-      "flag": "0"
-    },
-    {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 53,
-      "y": 11,
-      "elevation": 9,
+      "x": 11,
+      "y": 12,
+      "elevation": 7,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
       "movement_range_y": 1,
@@ -108,9 +69,9 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 44,
-      "y": 18,
-      "elevation": 9,
+      "x": 13,
+      "y": 27,
+      "elevation": 5,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
       "movement_range_y": 1,
@@ -118,103 +79,47 @@
       "trainer_sight_or_berry_tree_id": "ITEM_HYPER_POTION",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_INKAPAD_HYPER_POTION"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 36,
-      "y": 10,
-      "elevation": 9,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_RARE_BONE",
-      "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_ITEM_INKAPAD_RARE_BONE"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 13,
-      "y": 18,
-      "elevation": 9,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_DRAGON_FANG",
-      "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_ITEM_INKAPAD_DRAGON_FANG"
     }
   ],
   "warp_events": [
     {
-      "x": 8,
+      "x": 0,
+      "y": 53,
+      "elevation": 0,
+      "dest_map": "MAP_RUINESTAD",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 0,
       "y": 54,
       "elevation": 0,
       "dest_map": "MAP_RUINESTAD",
       "dest_warp_id": "3"
     },
     {
-      "x": 8,
-      "y": 55,
+      "x": 35,
+      "y": 6,
       "elevation": 0,
-      "dest_map": "MAP_RUINESTAD",
+      "dest_map": "MAP_INKAPAD2",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 36,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_INKAPAD2",
       "dest_warp_id": "3"
-    },
-    {
-      "x": 69,
-      "y": 16,
-      "elevation": 0,
-      "dest_map": "MAP_LEAGUE",
-      "dest_warp_id": "1"
-    },
-    {
-      "x": 69,
-      "y": 17,
-      "elevation": 0,
-      "dest_map": "MAP_LEAGUE",
-      "dest_warp_id": "1"
-    },
-    {
-      "x": 22,
-      "y": 6,
-      "elevation": 0,
-      "dest_map": "MAP_VERLATEN_RUINES",
-      "dest_warp_id": "1"
-    },
-    {
-      "x": 23,
-      "y": 6,
-      "elevation": 0,
-      "dest_map": "MAP_VERLATEN_RUINES",
-      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],
   "bg_events": [
     {
       "type": "sign",
-      "x": 12,
-      "y": 53,
+      "x": 5,
+      "y": 55,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Inkapad_EventScript_Sign1"
-    },
-    {
-      "type": "sign",
-      "x": 65,
-      "y": 15,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Inkapad_EventScript_Sign2"
-    },
-    {
-      "type": "sign",
-      "x": 21,
-      "y": 10,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Inkapad_EventScript_Sign3"
     }
   ]
 }

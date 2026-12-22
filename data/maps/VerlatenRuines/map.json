@@ -34,15 +34,15 @@
       "x": 29,
       "y": 53,
       "elevation": 0,
-      "dest_map": "MAP_INKAPAD",
-      "dest_warp_id": "5"
+      "dest_map": "MAP_INKAPAD2",
+      "dest_warp_id": "1"
     },
     {
       "x": 30,
       "y": 53,
       "elevation": 0,
-      "dest_map": "MAP_INKAPAD",
-      "dest_warp_id": "5"
+      "dest_map": "MAP_INKAPAD2",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],

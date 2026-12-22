@@ -8452,3 +8452,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1854] - Realm Trio-thema: versie P ronde 12 (22 dec)
 - Song 650: percussie (drie lijnen van 8 tellen) en climax (eerste toon 3 tellen, slottoon aan een stuk) op de door Jordi goedgekeurde kale versies; een maat korter. Nieuw: `midi_lagen.py` (nummer laag voor laag). Previews `fu_trio_p12_*`. Wacht op Jordi.
+
+### [v.0.0.1855] - Overworlds De Koffer en De Jetlag op Gen 3-maat
+- Proef d: uit Gemini meteen 14x21, niets ingekort. Loopframes gemaakt (`docs/concept/sprites/protagonist/r2/overworld/vel_d.png`, `loop_d.gif`). Nog niet in de ROM.

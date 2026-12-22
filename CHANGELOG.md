@@ -7287,10 +7287,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe move Zenith (Cosmic, special, 80, 100%, 10 PP; in de zon 1,5x, met Mega Sol altijd) in de game en de battle sim; test in `test/battle/grounded/fu_zenith.c`.
 - Eigen animatie r1 (`data/battle_anim_scripts_fu_zenith.s`, `src/battle_anim_fu_zenith.c`, sprites uit `docs/concept/moves/zenith/maak_gfx.py`), GIF's in `docs/concept/moves/zenith/r1/`.
 
-### [v.0.0.1600] - Volugo en Batango: evolutie, stats, lore en Pokédex
+### [v.0.0.1600] - Volugo: evolutie, stats, lore en Pokédex
 - Jordi: "op level 35 en naast elkaar, moeten 2 hele andere pokemon worden qua stats en moves. Reckless/Motor Drive akkoord, Batango anders, signature moves niet nodig."
-- In de ROM en de battle sim: Emolga evolueert op lv 35, overdag in Volugo en 's nachts in Batango. Volugo Wingsuit, Reckless / Motor Drive, 70/115/60/60/65/140 (HP/Atk/Def/SpA/SpD/Spe); Batango Upside Down, 105/55/95/115/100/40; Pokédex-teksten uit Jordi's lore.
-- Voorstellen voor Batango's abilities, beide learnsets en TM's in `POKEMON.md` → Volugo en Batango (open).
+- In de ROM en de battle sim: Emolga evolueert op lv 35, overdag in Volugo en 's nachts in Batango. Volugo Wingsuit, Reckless / Motor Drive, 70/115/60/60/65/140 (HP/Atk/Def/SpA/SpD/Spe); Pokédex-tekst uit Jordi's lore.
+- Voorstellen voor Volugo's learnset en TM's in `POKEMON.md` → Volugo en Batango (open). Batango loopt in een eigen gesprek.
 
 ### [v.0.0.1601] - Sunova helemaal compleet: learnset en TM's
 - Jordi: "Alles akkoord" (animatie Zenith r1, learnset, TM's).

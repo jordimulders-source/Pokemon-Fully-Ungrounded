@@ -8317,3 +8317,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Bug hersteld: Pikachu, Koffing, Goomy, Rufflet, Charjabug, Dewpider en Salandit hebben een evolutie die uit de ROM is gehaald; zodra de game die controleerde (ook tijdens gevechten) kwam er een foutscherm. De controles gebruiken nu `IsSpeciesEnabled` (`pokemon.c`, `battle_util.c`, `daycare.c`).
 - Toernooi (`tools/grounded/toernooi/`): ROM draait onder `qemu-arm` in plaats van mGBA (±800 gevechten/s in plaats van ±106), altijd overdag, bredere setzoeker, signature moves verplicht, optie `alle` voor alle 621 soorten en vormen. Uitslag volgt.
 - Correctie op v.0.0.1807: Lunacrim stond te hoog (avondklok, Crimson Moon x1,5) en Pyrowyrm en Cryomet te laag (slechte sets).
+
+### [v.0.0.1822] - Protagonist ronde 2: gekkere outfits (voorstel)
+- Jordi over V1 en M2: "een beetje saaie designs, pokemon gaat vaak wat gekker met de fashion"; M2 "lijkt echt 100% op een andere game character".
+- Alle acht ontwerpen opnieuw: de hele outfit draait om een idee (`docs/concept/sprites/protagonist/SPEC.md`), nieuwe Gemini-prompts voor V1 De Koffer en M2 De Jetlag. Beelden van ronde 1 in `r1/`.

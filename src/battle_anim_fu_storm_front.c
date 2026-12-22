@@ -1,6 +1,6 @@
-// FU: animatie van Storm Front (signature Altaria, regional), r4. Een paar kleine onweerswolkjes ontstaan recht boven
-// het doelwit en komen samen; bij het samenkomen wordt de wolk donker en weerlicht hij, een paarse valwind slaat neer op het
-// doelwit. Geen regen in de animatie: dat leek een Water-aanval (Jordi). Daarna lossen de wolkjes op.
+// FU: animatie van Storm Front (signature Altaria, regional), r5. Een paar kleine onweerswolkjes ontstaan recht boven
+// het doelwit en komen samen; de samengekomen wolk wordt donker en weerlicht, stort dan zelf op het doelwit en spat uiteen.
+// De wolk is dus wat raakt; niets valt eruit (strepen of regen leken een Water-aanval, Jordi).
 // Tekeningen: docs/concept/moves/storm_front/maak_gfx.py. Script: data/battle_anim_scripts_fu_storm_front.s.
 #include "global.h"
 #include "battle_anim.h"
@@ -21,10 +21,12 @@
 #define FUSF_PUFFS   3   // laatste frame van fu_storm_cloud.png: losse pluisjes (0-2 = klein, middel, groot)
 #define FUSF_DRIFT   24  // de wolkjes gaan naar elkaar toe
 #define FUSF_MERGE   44  // samen: weerlicht
-#define FUSF_WIND    54  // valwind
+#define FUSF_LIFT    50  // de wolk haalt uit: een stukje omhoog
+#define FUSF_FALL    60  // en stort neer
 #define FUSF_HIT     68  // inslag (zelfde moment als in het script)
-#define FUSF_LEAVE   90 // de wolkjes lossen op
-#define FUSF_END     106
+#define FUSF_BURST   71  // spat uiteen
+#define FUSF_END     94
+#define FUSF_BITS    8   // wegvliegende wolkjes
 
 // begin- en eindplek per wolkje ten opzichte van het midden van de wolk, het frame waarop het ontstaat en de grootte.
 // Ze ontstaan al boven het doelwit, niet ernaast (Jordi).
@@ -38,13 +40,13 @@ static const struct { s8 fromX, fromY, toX, toY; u8 start, size; } sFuSfClouds[F
 static const u16 sFuSfColors[] =
 {
     RGB(5, 5, 7), RGB(13, 14, 16), RGB(17, 18, 21), RGB(27, 28, 29),
-    RGB(31, 25, 5), RGB(31, 31, 22), RGB(13, 11, 25), RGB(23, 22, 31),
+    RGB(31, 25, 5), RGB(31, 31, 22),
 };
-#define FUSF_CLOUD_COLORS 4 // de rest is van de vonken en de wind en doet niet mee met het weerlicht
+#define FUSF_CLOUD_COLORS 4 // de rest is van de vonken en doet niet mee met het weerlicht
 
 static const u32 sFuSfCloudGfx[] = INCGFX_U32("graphics/battle_anims/sprites/fu_storm_cloud.png", ".4bpp");
 static const u32 sFuSfSparkGfx[] = INCGFX_U32("graphics/battle_anims/sprites/fu_storm_spark.png", ".4bpp");
-static const u32 sFuSfWindGfx[] = INCGFX_U32("graphics/battle_anims/sprites/fu_storm_wind.png", ".4bpp");
+
 
 static const struct SpriteFrameImage sFuSfCloudImages[] =
 {
@@ -55,16 +57,9 @@ static const struct SpriteFrameImage sFuSfSparkImages[] =
 {
     overworld_frame(sFuSfSparkGfx, 1, 1, 0), overworld_frame(sFuSfSparkGfx, 1, 1, 1), overworld_frame(sFuSfSparkGfx, 1, 1, 2),
 };
-static const struct SpriteFrameImage sFuSfWindImages[] =
-{
-    overworld_frame(sFuSfWindGfx, 2, 4, 0),
-};
-
 #define FUSF_STILL(n) static const union AnimCmd sAnim_FuSf##n[] = { ANIMCMD_FRAME(n, 1), ANIMCMD_END }
 FUSF_STILL(0); FUSF_STILL(1); FUSF_STILL(2); FUSF_STILL(3);
 static const union AnimCmd *const sAnims_FuSf[] = { sAnim_FuSf0, sAnim_FuSf1, sAnim_FuSf2, sAnim_FuSf3 };
-static const union AnimCmd sAnim_FuSfWindFlip[] = { ANIMCMD_FRAME(0, 1, .hFlip = TRUE), ANIMCMD_END };
-static const union AnimCmd *const sAnims_FuSfWind[] = { sAnim_FuSf0, sAnim_FuSfWindFlip };
 static const union AnimCmd sAnim_FuSfSpark[] =
 {
     ANIMCMD_FRAME(2, 3), ANIMCMD_FRAME(0, 3), ANIMCMD_FRAME(1, 3), ANIMCMD_FRAME(2, 3), ANIMCMD_END,
@@ -72,7 +67,7 @@ static const union AnimCmd sAnim_FuSfSpark[] =
 static const union AnimCmd *const sAnims_FuSfSpark[] = { sAnim_FuSfSpark };
 
 static void SpriteCB_FuSfSpark(struct Sprite *sprite);
-static void SpriteCB_FuSfWind(struct Sprite *sprite);
+static void SpriteCB_FuSfBit(struct Sprite *sprite);
 
 static const struct SpriteTemplate sFuSfCloudTemplate =
 {
@@ -96,15 +91,15 @@ static const struct SpriteTemplate sFuSfSparkTemplate =
     .callback = SpriteCB_FuSfSpark,
 };
 
-static const struct SpriteTemplate sFuSfWindTemplate =
+static const struct SpriteTemplate sFuSfBitTemplate =
 {
     .tileTag = TAG_NONE,
     .paletteTag = FUSF_PAL,
-    .oam = &gOamData_AffineOff_ObjNormal_16x32,
-    .anims = sAnims_FuSfWind,
-    .images = sFuSfWindImages,
+    .oam = &gOamData_AffineOff_ObjNormal_32x32,
+    .anims = sAnims_FuSf,
+    .images = sFuSfCloudImages,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = SpriteCB_FuSfWind,
+    .callback = SpriteCB_FuSfBit,
 };
 
 // dark: hoe ver de wolk al samengepakt en dus donker is (0-16); flash: weerlicht (0-16)
@@ -125,9 +120,8 @@ static void FuSf_SetPal(u32 dark, u32 flash)
         BlendPalette(OBJ_PLTT_ID(slot) + 1, FUSF_CLOUD_COLORS, dark, RGB(3, 5, 10));
 }
 
-// data: 0 tijd, 1 kant (1 = van links, -1 = van rechts), 2/3 doelwit, 4 hoogte van de wolk, 5.. wolkjes
+// data: 0 tijd, 2/3 doelwit, 4 hoogte van de wolk, 5.. wolkjes
 #define tTime     data[0]
-#define tSide     data[1]
 #define tDestX    data[2]
 #define tDestY    data[3]
 #define tCloudY   data[4]
@@ -148,24 +142,29 @@ static void SpriteCB_FuSfSpark(struct Sprite *sprite)
         DestroyAnimSprite(sprite);
 }
 
-// data: 0 tijd, 1 beginpunt x, 2 beginpunt y, 3 dx, 4 dy (over 12 frames)
-static void SpriteCB_FuSfWind(struct Sprite *sprite)
+// wegvliegend wolkje; data: 0 tijd, 1/2 beginpunt, 3/4 afstand x en y
+static void SpriteCB_FuSfBit(struct Sprite *sprite)
 {
-    s32 t = ++sprite->data[0];
+    s32 t = ++sprite->data[0], u;
 
-    if (t > 12)
+    if (t > 20)
     {
         DestroyAnimSprite(sprite);
         return;
     }
-    sprite->x = sprite->data[1] + sprite->data[3] * t / 12;
-    sprite->y = sprite->data[2] + sprite->data[4] * t / 12;
+    if (t == 7)
+        StartSpriteAnim(sprite, 0);
+    else if (t == 14)
+        StartSpriteAnim(sprite, FUSF_PUFFS);
+    u = t * (40 - t); // 0-400, remt af
+    sprite->x = sprite->data[1] + sprite->data[3] * u / 400;
+    sprite->y = sprite->data[2] + sprite->data[4] * u / 400;
 }
 
 static void AnimTask_FuStormFront_Step(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
-    s32 t = ++task->tTime, i, dark = 0, flash = 0;
+    s32 t = ++task->tTime, i, dark = 0, flash = 0, cloudY = task->tCloudY;
 
     if (t >= FUSF_END)
     {
@@ -178,6 +177,13 @@ static void AnimTask_FuStormFront_Step(u8 taskId)
         return;
     }
 
+    if (t >= FUSF_HIT)
+        cloudY = task->tDestY;
+    else if (t >= FUSF_FALL) // versnelt naar beneden
+        cloudY += -6 + (task->tDestY - task->tCloudY + 6) * (t - FUSF_FALL) * (t - FUSF_FALL) / ((FUSF_HIT - FUSF_FALL) * (FUSF_HIT - FUSF_FALL));
+    else if (t >= FUSF_LIFT)
+        cloudY -= min(t - FUSF_LIFT, 6);
+
     for (i = 0; i < FUSF_CLOUDS; i++)
     {
         s32 age = t - sFuSfClouds[i].start, u = 0, size = sFuSfClouds[i].size, x, y;
@@ -188,8 +194,8 @@ static void AnimTask_FuStormFront_Step(u8 taskId)
         sprite = &gSprites[task->tCloud(i)];
         if (age < size * 4) // ontstaat
             size = age / 4;
-        if (t >= FUSF_LEAVE + i * 3) // valt uiteen in pluisjes en is weg
-            size = (t < FUSF_LEAVE + i * 3 + 6) ? FUSF_PUFFS : -1;
+        if (t >= FUSF_BURST)
+            size = -1;
         sprite->invisible = (size < 0);
         if (size < 0)
             continue;
@@ -207,15 +213,17 @@ static void AnimTask_FuStormFront_Step(u8 taskId)
             y += Sin((t * 6 + i * 50) & 0xFF, 2); // zweeft
         if (t >= FUSF_MERGE && t < FUSF_MERGE + 8) // botst zacht en veert terug
             x += (sFuSfClouds[i].toX > 0 ? 1 : sFuSfClouds[i].toX < 0 ? -1 : 0) * Sin((t - FUSF_MERGE) * 16, 4);
+        if (t >= FUSF_HIT) // plat op het doelwit
+            x += x / 3;
         sprite->x = task->tDestX + x;
-        sprite->y = task->tCloudY + y;
+        sprite->y = cloudY + y;
     }
 
     // pakt samen = donkerder, met weerlicht bij het samenkomen en bij de inslag
     if (t >= FUSF_DRIFT)
         dark = min((t - FUSF_DRIFT) / 3, 8);
-    if (t >= FUSF_LEAVE)
-        dark = max(8 - (t - FUSF_LEAVE) / 2, 0);
+    if (t >= FUSF_BURST)
+        dark = max(8 - (t - FUSF_BURST) / 2, 0);
     if ((t >= FUSF_MERGE && t < FUSF_MERGE + 3) || (t >= FUSF_MERGE + 6 && t < FUSF_MERGE + 8))
         flash = 9;
     else if (t >= FUSF_HIT && t < FUSF_HIT + 6)
@@ -223,7 +231,7 @@ static void AnimTask_FuStormFront_Step(u8 taskId)
     FuSf_SetPal(dark, flash);
 
     // vonkjes in en op de wolk
-    if (t >= FUSF_MERGE - 8 && t < FUSF_LEAVE - 6 && t % 5 == 0)
+    if (t >= FUSF_MERGE - 8 && t < FUSF_FALL && t % 4 == 0)
     {
         u8 id = FuSf_CreateSprite(&sFuSfSparkTemplate, task->tDestX - 20 + Random2() % 40, task->tCloudY - 4 + Random2() % 14, 0);
 
@@ -231,21 +239,24 @@ static void AnimTask_FuStormFront_Step(u8 taskId)
             gSprites[id].oam.priority = 1;
     }
 
-    // valwind: strepen uit de wolk op het doelwit
-    if (t >= FUSF_WIND && t < FUSF_WIND + 26 && t % 2 == 0)
+    // spat uiteen: wolkjes vliegen alle kanten op
+    if (t == FUSF_BURST)
     {
-        u8 id = FuSf_CreateSprite(&sFuSfWindTemplate, task->tDestX - 18 + Random2() % 36 - task->tSide * 6, task->tCloudY + 18, 2);
-
-        if (id != MAX_SPRITES)
+        for (i = 0; i < FUSF_BITS; i++)
         {
-            struct Sprite *sprite = &gSprites[id];
+            u8 id = FuSf_CreateSprite(&sFuSfBitTemplate, task->tDestX, task->tDestY, 2);
 
-            sprite->data[1] = sprite->x;
-            sprite->data[2] = sprite->y;
-            sprite->data[3] = task->tSide * 14;
-            sprite->data[4] = max(task->tDestY + 14 - sprite->y, 24);
-            sprite->oam.priority = 1;
-            StartSpriteAnim(sprite, task->tSide > 0 ? 1 : 0); // de streep zelf loopt naar linksonder
+            if (id != MAX_SPRITES)
+            {
+                struct Sprite *sprite = &gSprites[id];
+
+                sprite->data[1] = sprite->x + Cos(i * 32 + 16, 12);
+                sprite->data[2] = sprite->y + Sin(i * 32 + 16, 8);
+                sprite->data[3] = Cos(i * 32 + 16, 38 + (i & 1) * 8);
+                sprite->data[4] = Sin(i * 32 + 16, 26 + (i & 1) * 6);
+                sprite->oam.priority = 1;
+                StartSpriteAnim(sprite, 1);
+            }
         }
     }
 }
@@ -257,7 +268,6 @@ void AnimTask_FuStormFront(u8 taskId)
 
     TryLoadPal(FUSF_PAL);
     FuSf_SetPal(0, 0);
-    task->tSide = IsOnPlayerSide(gBattleAnimAttacker) ? 1 : -1;
     task->tDestX = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
     task->tDestY = min(GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET), 84);
     task->tCloudY = max(task->tDestY - 38, 15);

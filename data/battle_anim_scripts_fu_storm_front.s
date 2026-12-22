@@ -23,15 +23,15 @@ gBattleAnimMove_StormFront::
 	delay 39
 	@ frame 44: de wolkjes zijn samen, weerlicht
 	playsewithpan SE_THUNDER2, SOUND_PAN_TARGET
-	delay 9
-	@ frame 54: valwind
+	delay 15
+	@ frame 60: de wolk stort neer
 	playsewithpan SE_M_GUST2, SOUND_PAN_TARGET
-	delay 12
+	delay 6
 	@ frame 68: inslag
 	playsewithpan SE_THUNDER, SOUND_PAN_TARGET
 	create_basic_hitsplat_sprite ANIM_TARGET, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=0
-	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 4, 0, 14, 1
-	delay 28
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 5, 0, 14, 1
+	delay 14
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 2, 6, 0, RGB(4, 6, 11)
 	waitforvisualfinish
 	end

@@ -7996,6 +7996,13 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1753] - Huacasa overworld r9: voorste rij rechter
 - Alleen de voorste terrasrij heeft minder bocht (`docs/concept/sprites/tempel/overworld/r9/`). Alleen beelden, niets in de ROM.
 
-### [v.0.0.1754] - Battle! Trainer, ronde 13: elk deel een nieuwe melodie
+### [v.0.0.1754] - Storm Front: animatie r5, de wolk zelf raakt
+- Jordi over r4: "En nu lijkt het niet op water? Wat is eigenlijk hetgeen dat de schade veroorzaakt in deze aanval?" en daarna "De wolk zelf klinkt het meest logisch toch".
+- De windstrepen zijn weg. De wolkjes komen samen boven het doelwit, de wolk weerlicht, komt iets omhoog, stort op het doelwit en spat uiteen in kleine wolkjes. GIF's in `docs/concept/moves/storm_front/r5/`.
+
+### [v.0.0.1755] - Altiplano v4 goedgekeurd (22 dec)
+- Jordi: "Ik vind deze goed". Alleen documentatie; v4 zat al in de ROM.
+
+### [v.0.0.1756] - Battle! Trainer, ronde 13: elk deel een nieuwe melodie
 - Jordi: "dezelfde melodie de hele tijd door andere instrumenten. Vergelijk dat met de hoenn en frlg trainer battles hoe zij een nummer opbouwen".
 - Vergeleken met `tools/grounded/opbouw.py` (nieuw): Hoenn en FRLG brengen steeds nieuwe melodieën met een andere begeleiding. Vanaf 0:28 vier nieuwe delen (strijkers, basriff, orgel, hoorn), daarna keert de intro terug. Lus van 46 naar 69 s, 0 weggevallen noten.

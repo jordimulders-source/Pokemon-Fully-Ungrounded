@@ -8230,3 +8230,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - 3 Pokémon Centers, 3 winkels, alle huizen open, 10 trainers, 24 items, wilde Pokémon lv 3-18, vissen. Hoog gras beweegt mee in de kleur van de kaart.
 - Voorlopig: werknamen, teksten, levels en muziek zijn van Claude; gyms zijn op slot; interieurs zijn nog van Emerald. Details: `docs/concept/kaarten/proto5/README.md`.
 - ROM-ruimte: ±14,5 MB vrij.
+
+### [v.0.0.1802] - Discogrot: dansvloer gekozen
+- Jordi kiest dansvloer D ("D, in de rots"). Versie 5 met D in de emulator belopen: alle kamers en gangen bereikbaar, wild gevecht (Spinda) op de dansvloer. Nog niet in de ROM; plek op de kaart van Sielo volgt later.

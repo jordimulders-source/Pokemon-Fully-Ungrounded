@@ -649,6 +649,7 @@ gSongTable::
 	song mus_fu_vs_trio_j, MUSIC_PLAYER_BGM, 0 @ 640
 	song mus_fu_vs_trio_k, MUSIC_PLAYER_BGM, 0 @ 641
 	song mus_fu_vs_trio_l, MUSIC_PLAYER_BGM, 0 @ 642
+	song mus_fu_vs_trio_m, MUSIC_PLAYER_BGM, 0 @ 643
 
 	.align 2
 dummy_song_header:

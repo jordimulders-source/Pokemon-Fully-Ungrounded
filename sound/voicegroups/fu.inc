@@ -49,7 +49,7 @@ voice_group fu
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 43
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 44
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_pizzicato_strings, 255, 226, 0, 100  @ 45
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 46
+	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_timpani, 255, 240, 0, 150  @ 46
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_timpani, 255, 246, 0, 226  @ 47
 	voice_keysplit voicegroup_strings_keysplit, keysplit_strings  @ 48
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 49

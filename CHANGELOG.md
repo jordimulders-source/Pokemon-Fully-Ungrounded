@@ -8109,3 +8109,18 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1776] - Dembow v4: de beat voorop
 - `MUS_FU_DEMBOW` (616): riff, strijkers en percussie eruit; alleen de beat en een bas die op de klap zwijgt. Hardere tum, dubbele klap. Preview `fu_dembow_ritme_v4.mp3`.
 - Nieuwe tool `tools/grounded/ritme_profiel.py`: meet in een opname of het ritme boven de rest uitsteekt.
+
+### [v.0.0.1777] - TM-icoon van Cosmic netter
+- Jordi over de TM-iconen: "3e van boven is het netst, maar cosmic is wat slordiger dan de rest". De derde rij (originele schijf, schone rand) zat al in de ROM.
+- Het kleurverloop van Cosmic liep van wit naar bijna zwart; het is nu even zacht als bij de andere types, in donkerblauw. Alleen de TM/HM-kleuren, de typekleur zelf is gelijk. Varianten: `docs/concept/interface/menus_r1/tm_cosmic.png` (vierde = oud, zesde = nu in de ROM).
+
+### [v.0.0.1778] - Realm Trio-thema: versie M, een doorlopend ritme (22 dec)
+- Jordi over L: "Ik ben bang dat ik je met heroisch telkens de verkeerde richting op heb gestuurd, want de koren vallen nu ook niet lekker erin, tot aan 24 sec, waar het juist wel weer werkt, maar rond 29 sec wil de fluit denk ik weer iets teveel de melodie dragen, vanaf 34 sec komt een stuk waar ik niet zo fan van ben, de koren die teveel willen doen, daarna komt er een soort banjo ritme in, wat lekker klinkt maar niet past, daarna een soort distorted gitaar die echt als een scheet klinkt, en op 1 onderliggend ritme na is het echt een troep".
+- Song 643 `MUS_FU_VS_TRIO_M` (`trio_theme.py m`): opzet zoals Groudon/Kyogre (ontleed in `LAGEN_STUDIE.md`). Voicegroup `fu`: droge pauk op 46. Wat niet paste is geschrapt: 0 wegvallende noten, 0 overlopen, piek 107/127. Preview `fu_vs_trio_nieuw_m.mp3`. Wacht op Jordi.
+
+### [v.0.0.1779] - Realm Trio-thema: versie M ronde 2 (22 dec)
+- Jordi: "wat begint op 23 sec mag meteen na de intro komen". Riffdeel 0:12-0:23 eruit, overige noten gelijk (song 643, `fu_vs_trio_nieuw_m2.mp3`). 0 overlopen, piek 115/127. Wacht op Jordi.
+
+### [v.0.0.1780] - Dembow v5: drums met lijf en breedte
+- `MUS_FU_DEMBOW` (616): zelfde ritme, nieuwe drumklank (hardere en langere tum, klap met een lijf, minder schel hoog, brede klaplaag links en rechts). Previews `fu_dembow_ritme_v5_stereo.mp3` en `_mono.mp3`.
+- `recaudio.py`/`batchrec.py`: `STEREO=1` neemt op zoals met Sound = Stereo; tot nu toe waren alle previews mono.

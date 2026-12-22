@@ -8471,3 +8471,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1859] - La Banda: naam en logo van de gang
 - Jordi: "La Banda is een goede en ze hebben een Coathief logo, ondanks dat het een starter is". Vastgelegd in `VERHAAL.md`; hoort bij Battle! Gang. Invulling en gevechtsintro volgen.
+
+### [v.0.0.1860] - Logo La Banda: hoofd van Coathief
+- Jordi: "het hoofd zou ik graag als logo willen", "die moet je wel gaan hertekenen". Ronde 1 (zes opzetten met het overgetrokken sprite-hoofd) in `docs/concept/logos/la_banda/r1/`; hertekenen gaat via Gemini, prompts in `PROMPTS.md` daar.

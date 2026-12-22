@@ -1332,18 +1332,18 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - A Rock, status, 90%, 10 PP: het doel versteent in stappen. Einde van deze beurt Speed -1, einde van de volgende beurt nog eens -1, en in de beurt daarna is het helemaal steen en kan het niets doen; dan breekt het los. Wisselen stopt het verstenen. Werkt niet op Rock-types.
   - B Rock, special, 90, 100%, 10 PP: verlaagt altijd de Speed van het doel 1 stap.
   - C Rock, special, 80, 100%, 10 PP: 30% kans dat het doel verlamd raakt.
-- **Pokédex, voorstel (Claude, naar de lore; in de ROM als `// VOORLOPIG`):**
+- **Pokédex, voorstel (Claude, naar de lore; akkoord, in de ROM):**
   - Baltoy: "A vanished people carved it out of a single block of stone. It still spins through the ruins they left behind."
   - Claydol: "It stands guard at an ancient gate, with two staffs floating at its sides. No one remembers where the gate once led."
-- **Petrify (Jordi, 22 dec, letterlijk): "C".** Rock, special, 80, 100%, 10 PP, 30% kans op verlamming; Claydol leert hem bij de evolutie. In de ROM en de battle sim. Animatie r1 (`docs/concept/moves/petrify/r1/`, wacht op Jordi): de ogen van Claydol lichten op, steen kruipt vanaf de voeten over het doelwit, de korst valt weg en er staat een grijs beeld; dan de klap en komt de kleur terug.
-- **Learnsets, voorstel (Claude, 22 dec; in de ROM als `// VOORLOPIG`):**
+- **Petrify (Jordi, 22 dec, letterlijk): "C".** Rock, special, 80, 100%, 10 PP, 30% kans op verlamming; Claydol leert hem bij de evolutie. In de ROM en de battle sim. Animatie r1 (`docs/concept/moves/petrify/r1/`, goedgekeurd): de ogen van Claydol lichten op, steen kruipt vanaf de voeten over het doelwit, de korst valt weg en er staat een grijs beeld; dan de klap en komt de kleur terug.
+- **Learnsets, voorstel (Claude, 22 dec; akkoord, in de ROM):**
   - Baltoy: 1 Harden, Rock Throw, Rapid Spin · 4 Confusion · 7 Rock Tomb · 10 Power Trick · 13 Psybeam · 16 Ancient Power · 19 Imprison · 22 Cosmic Power · 25 Extrasensory · 28 Power Gem · 31 Self-Destruct · 34 Guard Split, Power Split · 37 Earth Power · 40 Future Sight · 44 Explosion.
   - Claydol: 0 Petrify · 1 Petrify, Recover, Stealth Rock, Block, Harden, Rock Throw, Rapid Spin · 4–44 zoals Baltoy · 48 Trick Room · 52 Psychic · 56 Wide Guard · 60 Meteor Beam.
   - Ten opzichte van het origineel: Mud-Slap, Sandstorm, Scorching Sands, Transmutation en Teleport eruit; Rock Throw, Power Gem, Block, Trick Room, Psychic, Wide Guard en Meteor Beam erin.
-- **TM's, voorstel (Claude, 22 dec; in de ROM):**
+- **TM's, voorstel (Claude, 22 dec; akkoord, in de ROM):**
   - Hele lijn: Calm Mind, Stored Power, Toxic, Hidden Power, Sunny Day, Rain Dance, Light Screen, Reflect, Protect, Solar Beam, Earthquake, Return, Psychic, Shadow Ball, Double Team, Sandstorm, Stealth Rock, Rock Tomb, Facade, Secret Power, Rest, Substitute, Trick Room, Charge Beam, Dazzling Gleam, Ice Beam, Earth Power, Power Gem, Laser Beam, Flash.
   - Alleen Claydol: Hyper Beam, Stone Edge, Heavy Slam, Strength, Rock Smash.
-- **Open:** animatie r1, Pokédex-teksten, learnsets en TM's (egg moves niet: genderloos).
+- **Jordi (22 dec, letterlijk):** "Akkoord met alles, maak de Baltoy-lijn compleet" (animatie r1, Pokédex, learnsets, TM's). **Helemaal compleet** (geen `// VOORLOPIG`); geen egg moves (genderloos).
 
 ### Oricorio-dansen (samba Grass/Flying, tango Dark/Flying, cumbia Water/Flying)
 - **Al besloten (9 en 21 nov; `sprites/oricorio_dansen/STUDIE.md`):** drie nieuwe dansen, geen cueca en marinera. Jordi: samba "echt dezelfde blije look" als de Electric Oricorio en een "pauw achtige tooi"; tango "veel meer naar een gracieuze vrouwelijke look, met een typische jurk en haarstijl die daarbij past". Geen nieuwe cries.

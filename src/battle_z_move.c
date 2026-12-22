@@ -269,6 +269,7 @@ bool32 MoveSelectionDisplayZMove(enum Move zmove, enum BattlerId battler)
     gBattleStruct->zmove.viewing = TRUE;
     if (zmove != MOVE_NONE)
     {
+        FuUi_SetInfoOpen(TRUE);
         FuUi_SetMoveSlot(0, GetBattleMoveType(zmove));
         // Clear move slots
         for (i = 0; i < MAX_MON_MOVES; ++i)

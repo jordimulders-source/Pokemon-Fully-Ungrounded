@@ -3074,6 +3074,10 @@ void TryToAddMoveInfoWindow(void)
         gBattleStruct->moveInfoSpriteId = CreateSprite(&sSpriteTemplate_MoveInfoWindow, LAST_BALL_WIN_X_0, LAST_USED_WIN_Y + 32, 6);
         gSprites[gBattleStruct->moveInfoSpriteId].sHide = FALSE;
     }
+    else if (gSprites[gBattleStruct->moveInfoSpriteId].callback == SpriteCB_MoveInfoWin)
+    {
+        gSprites[gBattleStruct->moveInfoSpriteId].sHide = FALSE; // FU: hij schoof net weg
+    }
 }
 
 void TryToHideMoveInfoWindow(void)
@@ -3090,6 +3094,14 @@ static void DestroyMoveInfoWinGfx(struct Sprite *sprite)
     DestroySprite(sprite);
     TryFreeAbilityPopUpPalette(); // Project Grounded: gedeeld met de ability-popups; alleen vrij als niemand het gebruikt
     gBattleStruct->moveInfoSpriteId = MAX_SPRITES;
+}
+
+// FU: meteen weg in plaats van wegschuiven
+void RemoveMoveInfoWindow(void)
+{
+    u32 spriteId = gBattleStruct->moveInfoSpriteId;
+    if (spriteId < MAX_SPRITES && gSprites[spriteId].inUse && gSprites[spriteId].callback == SpriteCB_MoveInfoWin)
+        DestroyMoveInfoWinGfx(&gSprites[spriteId]);
 }
 
 static void SpriteCB_LastUsedBallWin(struct Sprite *sprite)

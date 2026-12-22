@@ -50,7 +50,7 @@
 #include "pokedex.h"
 #include "test/battle.h"
 
-#define MOVE_DESC_BOX 0, 46, 19, 53 // FU: rand om B_WIN_MOVE_DESCRIPTION
+#define MOVE_DESC_BOX 0, 47, 19, 53 // FU: rand om B_WIN_MOVE_DESCRIPTION
 
 static void ShowWildMonInfo(enum BattlerId battler); // Project Grounded
 static void Controller_WaitForDebug(enum BattlerId battler);
@@ -96,6 +96,7 @@ static void Task_UpdateLvlInHealthbox(u8);
 static void PrintLinkStandbyMsg(void);
 
 static void ReloadMoveNames(enum BattlerId battler);
+static void SetMoveInfoOpen(enum BattlerId battler, bool32 open);
 static u32 CheckTypeEffectiveness(enum BattlerId battlerAtk, enum BattlerId battlerDef);
 static u32 CheckTargetTypeEffectiveness(enum BattlerId battler);
 static void MoveSelectionDisplayMoveEffectiveness(u32 foeEffectiveness, enum BattlerId battler);
@@ -487,8 +488,12 @@ void HandleInputChooseTarget(enum BattlerId battler)
             gBattleStruct->gimmick.playerSelect = 0;
             gBattleStruct->zmove.viewing = TRUE;
             ReloadMoveNames(battler);
+            TryToAddMoveInfoWindow();
         }
-        TryToAddMoveInfoWindow();
+        else
+        {
+            SetMoveInfoOpen(battler, FuUi_IsInfoOpen());
+        }
         DoBounceEffect(battler, BOUNCE_HEALTHBOX, 7, 1);
         DoBounceEffect(battler, BOUNCE_MON, 7, 1);
         EndBounceEffect(gMultiUsePlayerCursor, BOUNCE_HEALTHBOX);
@@ -641,6 +646,7 @@ void HandleInputShowEntireFieldTargets(enum BattlerId battler)
         gBattlerControllerFuncs[battler] = HandleInputChooseMove;
         DoBounceEffect(battler, BOUNCE_HEALTHBOX, 7, 1);
         DoBounceEffect(battler, BOUNCE_MON, 7, 1);
+        SetMoveInfoOpen(battler, FuUi_IsInfoOpen());
     }
 }
 
@@ -670,6 +676,7 @@ void HandleInputShowTargets(enum BattlerId battler)
         gBattlerControllerFuncs[battler] = HandleInputChooseMove;
         DoBounceEffect(battler, BOUNCE_HEALTHBOX, 7, 1);
         DoBounceEffect(battler, BOUNCE_MON, 7, 1);
+        SetMoveInfoOpen(battler, FuUi_IsInfoOpen());
     }
 }
 
@@ -705,6 +712,42 @@ static bool32 CanSelectBattler(enum MoveTarget target)
     return FALSE;
 }
 
+static void HideMoveDescriptionBox(void)
+{
+    if (!gBattleStruct->descriptionSubmenu)
+        return;
+    gBattleStruct->descriptionSubmenu = FALSE;
+    FillWindowPixelBuffer(B_WIN_MOVE_DESCRIPTION, PIXEL_FILL(0));
+    HandleBattleWindow(MOVE_DESC_BOX, WINDOW_CLEAR);
+}
+
+// FU: L schakelt alles tegelijk: inforegel, vak met uitleg en (andersom) het L-knopje
+static void SetMoveInfoOpen(enum BattlerId battler, bool32 open)
+{
+    HideMoveDescriptionBox();
+    FuUi_BeginBatch();
+    FuUi_SetInfoOpen(open);
+    MoveSelectionDisplayMoveNames(battler);
+    MoveSelectionCreateCursorAt(gMoveSelectionCursor[battler], 0);
+    if (B_SHOW_EFFECTIVENESS)
+        MoveSelectionDisplayMoveEffectiveness(CheckTargetTypeEffectiveness(battler), battler);
+    else
+        FuUi_SetEffectiveness(NULL, FU_EFF_NEUTRAL);
+    MoveSelectionDisplayMoveType(battler);
+    if (open)
+    {
+        gBattleStruct->descriptionSubmenu = TRUE;
+        TryMoveSelectionDisplayMoveDescription(battler);
+        FuUi_EndBatch();
+        RemoveMoveInfoWindow();
+    }
+    else
+    {
+        FuUi_EndBatch();
+        TryToAddMoveInfoWindow();
+    }
+}
+
 void HandleInputChooseMove(enum BattlerId battler)
 {
     u32 canSelectTarget = 0;
@@ -715,8 +758,10 @@ void HandleInputChooseMove(enum BattlerId battler)
     else
         gPlayerDpadHoldFrames = 0;
 
-    if (JOY_NEW(A_BUTTON) && !gBattleStruct->descriptionSubmenu)
+    if (JOY_NEW(A_BUTTON)) // FU: ook meteen kiezen als de info open staat; de inforegel blijft dan bij het kiezen van een doel
     {
+        HideMoveDescriptionBox();
+        CopyBgTilemapBufferToVram(0);
         TryToHideMoveInfoWindow();
         PlaySE(SE_RG_BALL_CLICK);
 
@@ -911,29 +956,17 @@ void HandleInputChooseMove(enum BattlerId battler)
     }
     else if (gBattleStruct->descriptionSubmenu)
     {
-        if (JOY_NEW(B_MOVE_DESCRIPTION_BUTTON) || JOY_NEW(A_BUTTON) || JOY_NEW(B_BUTTON))
+        if (JOY_NEW(B_MOVE_DESCRIPTION_BUTTON) || JOY_NEW(B_BUTTON))
         {
-            gBattleStruct->descriptionSubmenu = FALSE;
-            if (gCategoryIconSpriteId != 0xFF)
-            {
-                DestroySprite(&gSprites[gCategoryIconSpriteId]);
-                gCategoryIconSpriteId = 0xFF;
-            }
-
-            FillWindowPixelBuffer(B_WIN_MOVE_DESCRIPTION, PIXEL_FILL(0));
-            HandleBattleWindow(MOVE_DESC_BOX, WINDOW_CLEAR); // FU: zelfde rand als de andere vakken
-            CopyBgTilemapBufferToVram(0);
             PlaySE(SE_RG_BALL_CLICK);
-            if (B_SHOW_EFFECTIVENESS)
-                MoveSelectionDisplayMoveEffectiveness(CheckTargetTypeEffectiveness(battler), battler);
-            MoveSelectionDisplayMoveType(battler);
+            SetMoveInfoOpen(battler, FALSE);
         }
     }
     else if (JOY_NEW(B_MOVE_DESCRIPTION_BUTTON) &&
         !(B_MOVE_DESCRIPTION_BUTTON == L_BUTTON && gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_L_EQUALS_A))
     {
-        gBattleStruct->descriptionSubmenu = TRUE;
-        TryMoveSelectionDisplayMoveDescription(battler);
+        PlaySE(SE_RG_BALL_CLICK);
+        SetMoveInfoOpen(battler, TRUE);
     }
     else if (JOY_NEW(START_BUTTON) && !gFungalControlChoosing)
     {
@@ -1764,52 +1797,17 @@ static void MoveSelectionDisplayMoveDescription(enum BattlerId battler)
 {
     struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct*)(&gBattleResources->bufferA[battler][4]);
     enum Move move = moveInfo->moves[gMoveSelectionCursor[battler]];
-    u16 pwr = GetMovePower(move);
-    u16 acc = GetMoveAccuracy(move);
-    enum DamageCategory cat = GetBattleMoveCategory(move);
+    u32 acc = GetMoveAccuracy(move);
 
     if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX || IsGimmickSelected(battler, GIMMICK_DYNAMAX))
     {
-        pwr = GetMaxMovePower(move, move);
         move = GetMaxMove(battler, move);
         acc = 0;
     }
 
-    u8 pwr_num[3], acc_num[3];
-    u8 cat_desc[7] = _("CAT: ");
-    u8 pwr_desc[7] = _("PWR: ");
-    u8 acc_desc[7] = _("ACC: ");
-    u8 cat_start[] = _("{CLEAR_TO 3}");
-    u8 pwr_start[] = _("{CLEAR_TO 52}");
-    u8 acc_start[] = _("{CLEAR_TO 98}");
+    FuUi_DrawMoveDescription(GetMoveDescription(move), acc); // FU: categorie en power staan al in de inforegel
     HandleBattleWindow(MOVE_DESC_BOX, 0);
-    if (pwr < 2)
-        StringCopy(pwr_num, gText_BattleSwitchWhich5);
-    else
-        ConvertIntToDecimalStringN(pwr_num, pwr, STR_CONV_MODE_LEFT_ALIGN, 3);
-    if (acc < 2)
-        StringCopy(acc_num, gText_BattleSwitchWhich5);
-    else
-        ConvertIntToDecimalStringN(acc_num, acc, STR_CONV_MODE_LEFT_ALIGN, 3);
-    StringCopy(gDisplayedStringBattle, cat_start);
-    StringAppend(gDisplayedStringBattle, cat_desc);
-    StringAppend(gDisplayedStringBattle, pwr_start);
-    StringAppend(gDisplayedStringBattle, pwr_desc);
-    StringAppend(gDisplayedStringBattle, pwr_num);
-    StringAppend(gDisplayedStringBattle, acc_start);
-    StringAppend(gDisplayedStringBattle, acc_desc);
-    StringAppend(gDisplayedStringBattle, acc_num);
-    u8 *descStart = StringAppend(gDisplayedStringBattle, gText_NewLine);
-    u8 *descEnd = StringAppend(gDisplayedStringBattle, GetMoveDescription(move));
-    WrapFontIdToFit(descStart, descEnd, FONT_NORMAL, WindowWidthPx(B_WIN_MOVE_DESCRIPTION) - 4);
-    BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MOVE_DESCRIPTION);
-
-    if (gCategoryIconSpriteId == 0xFF)
-        gCategoryIconSpriteId = CreateSprite(&gSpriteTemplate_CategoryIcons, 42, 64, 1);
-
-    StartSpriteAnim(&gSprites[gCategoryIconSpriteId], cat);
-
-    CopyWindowToVram(B_WIN_MOVE_DESCRIPTION, COPYWIN_FULL);
+    FuUi_ShowMoveDescription();
 }
 
 void MoveSelectionCreateCursorAt(u8 cursorPosition, u8 baseTileNum)
@@ -2133,6 +2131,7 @@ void PlayerHandleChooseMove(enum BattlerId battler)
 void InitMoveSelectionsVarsAndStrings(enum BattlerId battler)
 {
     LoadTypeIcons(battler);
+    FuUi_SetInfoOpen(FALSE);
     MoveSelectionDisplayMoveNames(battler);
     gMultiUsePlayerCursor = 0xFF;
     MoveSelectionCreateCursorAt(gMoveSelectionCursor[battler], 0);

@@ -27135,7 +27135,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Attacks with a drawn card.\n"
             "Each suit adds its own effect."),
         .effect = EFFECT_PICK_A_CARD,
-        .power = 90,
+        .power = 80,
         .type = TYPE_DARK,
         .accuracy = 100,
         .pp = 10,

@@ -12,6 +12,8 @@
 	.include "asm/macros/battle_anim_script.inc"
 	.include "constants/constants.inc"
 
+	.section script_data, "aw", %progbits
+
 
 @ FU: animatie van Petrify (signature Claydol (regional)); onderdelen in src/battle_anim_fu_petrify.c.
 @ De ogen van de gebruiker lichten op. Steen kruipt vanaf de voeten over het doelwit; de korst valt weg en er

@@ -8233,3 +8233,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1802] - Discogrot: dansvloer gekozen
 - Jordi kiest dansvloer D ("D, in de rots"). Versie 5 met D in de emulator belopen: alle kamers en gangen bereikbaar, wild gevecht (Spinda) op de dansvloer. Nog niet in de ROM; plek op de kaart van Sielo volgt later.
+
+### [v.0.0.1803] - Realm Trio-thema: versie P, door Jordi geneuried (22 dec)
+- Song 650 `MUS_FU_VS_TRIO_P` (`trio_theme.py p`): hoofdmelodie (16 maten), percussiestuk en climax uit de opnames van Jordi, omgezet met `neurie.py`. Tot 0:19 noot voor noot gelijk aan O. Thema, percussie met steeds snellere trom, thema krachtiger met eigen tegendeuntjes, climax 1:08, rust, lus. Preview `fu_vs_trio_nieuw_p.mp3`. Wacht op Jordi.

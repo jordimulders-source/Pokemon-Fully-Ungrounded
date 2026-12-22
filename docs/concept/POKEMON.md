@@ -1084,6 +1084,20 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Sprite Salticonda in het gevecht een paar pixels omhoog met een schaduw eronder (zwevers hebben die in Gen 3).
 - **Besloten (Jordi, 22 dec, letterlijk):** "Nee sprite niet veranderen. Het is pokemon lore. Je gaat toch ook niet dode Indian elephants verwerken in sprites. Magnet Rise en Salt Cure uitstekend". In de ROM en de battle sim: Pokédex van ronde 3, learnsets, TM's en egg moves van ronde 2 met Salt Cure (lv 28) en Magnet Rise (Salticonda, bij de evolutie en lv 1). **Lijn helemaal compleet** (geen `// VOORLOPIG`).
 
+### Abra-lijn (Abra → Kadabra → Alakazam, regional; Dark → Dark/Psychic → Dark/Psychic)
+- **Al besloten (10–15 nov; volledig verder in dit document en in de SPEC's):** "wat natuurlijk oplichters zijn"; "Deze lijn is er erg goed in, maar moet ook duidelijk geniepig zijn, veel meer dan de originele"; Abra "puur dark type, is nog geen magiër, maar wil dit wel worden", "een soort van opossum die weinig hoop heeft, tot die evolved"; Kadabra "nog meer een apprentice"; Alakazam "echt een charlatan", één hand toont hij, de andere met de kaart achter zijn rug.
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 25/20/20/105/55/90 (315), 40/35/35/120/70/105 (405), 55/50/50/135/95/120 (505); hele lijn Magic Guard / Synchronize; lv 16 en 37 (geen ruil); 0,9 m / 19,5 kg, 1,3 m / 56,5 kg, 1,5 m / 48,0 kg.
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 200 / 100 / 50, EXP en EV's (Sp. Atk 1 / 2 / 3) zoals het origineel, Medium Slow, Human-Like, 20 cycli, 25% vrouwelijk.
+- **Verdedigend (uit `types_info.h`):** Abra (Dark) zwak voor Fighting, Bug en Fairy. Kadabra en Alakazam (Dark/Psychic): Bug ×4, Fairy ×2, immuun voor Psychic, verder neutraal.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open):**
+  - Abilities: A Abra Pickpocket / Magic Guard → Kadabra en Alakazam Magician / Magic Guard; B hele lijn Prankster / Magic Guard. Magician steelt het item van het doel bij een rake aanval, zolang hij zelf niets vasthoudt.
+  - Stats: A Abra 45/20/35/90/60/65 (315, trager en taaier), Kadabra 45/35/40/105/65/115 (405), Alakazam 60/50/60/115/90/130 (505, sneller en minder kracht dan het origineel); B precies de stats van het origineel.
+  - Evolutie: lv 16 en lv 37, zoals het origineel.
+  - Categorie: A Drifter / Apprentice / Charlatan, B Street / Trickster / Swindler.
+  - Maten: gelijk aan het origineel.
+  - Signature move Alakazam: A **Sleight of Hand** (Dark, special, 80, 100%, 10 PP, bij de evolutie; raakt de laagste van Defense en Sp. Def van het doel: hij toont één hand en slaat toe met de andere), B geen.
+- **Open:** ronde 1 en lore; daarna Pokédex, learnsets, TM's en egg moves.
+
 ### Solclipse (evolutie van Solrock, zonsverduistering; Rock/Cosmic)
 - **Al besloten (17 nov–20 dec, `IDEEEN.md` → Cosmic-lijnen, `sprites/solrock_evo/SPEC.md`, `COSMIC.md`):** Rock/Cosmic, zweeft. Jordi, 22 nov: "het gaat er vooral om dat Solrock echt een meteoor is die aan elkaar vast zit en dat deze nu veel meer losgaat, dus de stenen zijn echt los en zweven eromheen" · "Punten afbreken ook wel een goed idee, ouder en gehavender ook". Signature Totality (status, werkt als Reflect: supereffectief wordt neutraal, 5 beurten) zit in de code. Tegenhanger: Lunacrim (Lunatone, nog te bespreken).
 - **Technische velden (Claude, 21 dec):** catch rate 30, EXP 250 (tussen Gigalith en Rhyperior); van Solrock zelf: Fast, 25 cycli, genderloos, egg group Mineral. In de ROM en de battle sim. Genderloos, dus geen egg moves.

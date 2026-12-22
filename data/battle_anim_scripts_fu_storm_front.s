@@ -31,9 +31,7 @@ gBattleAnimMove_StormFront::
 	playsewithpan SE_THUNDER, SOUND_PAN_TARGET
 	create_basic_hitsplat_sprite ANIM_TARGET, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=0
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 4, 0, 14, 1
-	createvisualtask AnimTask_CreateRaindrops, 2, 0, 2, 45
-	delay 40
+	delay 28
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 2, 6, 0, RGB(4, 6, 11)
 	waitforvisualfinish
-	stopsound
 	end

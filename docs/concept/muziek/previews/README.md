@@ -208,3 +208,6 @@ Indeling in `docs/concept/MUZIEK.md`.
 
 ## fu_vs_trio_nieuw_h.mp3: Realm Trio H, G met spannender akkoorden (638, 22 dec)
 Indeling in `docs/concept/MUZIEK.md`.
+
+## fu_vs_trio_nieuw_i.mp3: Realm Trio I, G met logische akkoorden (639, 22 dec)
+Indeling in `docs/concept/MUZIEK.md`.

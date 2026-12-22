@@ -7639,5 +7639,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Alakazam: 0 Pick A Card · 1 Pick A Card · 1 Confusion · 1 Kinesis · 1 Teleport · 1 Barrier · 1 Encore · 1 Snarl · 18 Psybeam · 21 Thunder Wave · 23 Taunt · 27 Dazzling Gleam · 30 Recover · 33 Psychic · 38 Dark Pulse · 42 Trick · 46 Nasty Plot · 50 Parting Shot · 54 Skill Swap · 58 Future Sight · 62 Transmutation.
 - TM's volgens `POKEMON.md` → Abra-lijn; egg moves Encore, Barrier, Fake Tears, Switcheroo, Memento. Geen `// VOORLOPIG` meer; game en battle sim.
 
-### [v.0.0.1676] - Oddish-lijn (onderwater) helemaal compleet
+### [v.0.0.1676] - Staryu-lijn (regional) helemaal compleet
+- Jordi: "Akkoord" op ronde 2. In de ROM en de battle sim: Pokédex, learnsets en TM's; geen `// VOORLOPIG` meer. Geen egg moves (genderloos).
+- Staryu: 1 Tackle, Harden · 4 Fairy Wind · 7 Rapid Spin · 8 Confuse Ray · 12 Sweet Scent · 16 Swift · 24 Psybeam · 28 Dazzling Gleam · 32 Light Screen · 36 Power Gem · 40 Psychic · 44 Mystical Fire · 48 Recover · 52 Misty Terrain · 56 Strange Steam.
+- Starmie: 0 Decorate · 1 Decorate, Cosmic Power, Psyshock, Take Down · verder gelijk aan Staryu · 60 Future Sight.
+
+### [v.0.0.1677] - Oddish-lijn (onderwater) helemaal compleet
 - Jordi: "Eruption past goed". Pokédex, learnsets (Vileplume Eruption lv 64), TM's en egg moves definitief in de ROM en de battle sim, zoals voorgesteld in `POKEMON.md` → Oddish-lijn; Jordi mag nog wijzigen. Geen `// VOORLOPIG` meer.

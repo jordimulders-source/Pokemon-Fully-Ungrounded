@@ -7519,3 +7519,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1651] - DJ Rotom: voorstellen ronde 1
 - Uitgangspunt uit de repo, technische velden, zwaktes en voorstellen voor stats, abilities, eigen move Bass Drop, Key Item Boombox, learnset, TM's en Pokédex in `POKEMON.md` → DJ Rotom (open). Alleen documenten.
+
+### [v.0.0.1652] - Gevechtsintro Mamallpa r2: de berg is Mamallpa (22 dec)
+- Jordi over r1: "Hij is prachtig, alleen misschien dat we iets doen waarin we duidelijk kunnen maken dat de berg Mamallpa is. Misschien ogen die openen, of barsten die vormen zodat het duidelijk is dat de berg beweegt, of iets anders". Voorstel Claude (barsten, armen, sneeuw, ogen): "Ja akkoord, denk je dat je het genoeg op Mamallpa kan doen lijken?"
+- Maat 1–3 ongewijzigd. Vanaf het eind van maat 3: gloeiende barsten langs haar eigen omtrek, het gesteente brokkelt van onder naar boven af, haar armen komen omhoog, de sneeuw glijdt van haar kap, en in de schaduw gaan haar ogen langzaam open. De chakana staat als stralenkrans achter haar hoofd. Nog steeds 8,3 s.
+- Zij is niet hertekend: het gekozen model (`gemini_gekozen_r7.png`) 1:1 op zijn eigen raster (199 breed). Afwijking: het gezicht ligt in de schaduw en de lijnen onder de neus zijn weg (Claude; de eindsprite heeft daar ook een ander gezicht).
+- Emulator: geen weggevallen beelden in beeld, kaart en speler na het gevecht goed. Game en battle sim bouwen; ±14,8 MB vrij. Video: `docs/concept/intros/mamallpa/r2/`.

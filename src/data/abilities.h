@@ -181,6 +181,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .breakable = TRUE,
     },
 
+    [ABILITY_CINNABAR] = // FU: Poliwag-lijn (regional) (Jordi, 22 dec: "Poison Touch en Cinnabar")
+    {
+        .name = _("Cinnabar"),
+        .description = COMPOUND_STRING("Toxic fumes if hit by Fire."),
+        .aiRating = 5,
+    },
+
     [ABILITY_CARAPACE] = // FU: Glyptot-lijn
     {
         .name = _("Carapace"),

@@ -1247,7 +1247,17 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Poliwag: leeft in ijskoude bergbeken en zuigt zich met zijn buik vast aan de stenen. Zo krijgt hij cinnaber binnen; door het ijs op zijn buik zie je de rode spiraal.
   - Poliwhirl: het gif zweet door zijn huid naar buiten en bevriest meteen tot kristallen. Zijn felle kleuren waarschuwen; hij vlucht dus nooit.
   - Poliwrath: heeft vuisten van bevroren gif. Hij hoeft maar zelden te vechten: wie hem kent, loopt om.
-- **Open:** alles van ronde 1 en de lore; daarna Pokédex, learnsets, TM's en egg moves.
+- **Gekozen (Jordi, 22 dec, letterlijk):** "Poison Touch en Cinnabar. Akkoord met A verder". In de ROM en de battle sim: hele lijn Poison Touch / **Cinnabar** (nieuwe ability: wie hem met een Fire-aanval raakt is zwaar vergiftigd, ook zonder contact; niet via een Substitute, niet bij Poison- en Steel-types; test `test/battle/grounded/fu_cinnabar.c`), stats (Poliwrath 85/125/80/50/75/95), lv 25 en Ice Stone, Tadpole / Harlequin / Harlequin, maten, technische velden (EV Poliwrath: Attack 3) en **Quicksilver** met eigen animatie r1 (`docs/concept/moves/quicksilver/r1/`, wacht op Jordi): kwikdruppels schieten naar het doelwit, vormen daar een vuist en spatten na de klap uiteen.
+- **Voorstellen ronde 2 (Claude, 22 dec; keuze open; de lore van ronde 1 heeft Jordi niet apart genoemd):**
+  - Pokédex Poliwag: "It clings to rocks in icy streams with / its belly. The cinnabar it absorbs / shows through the ice as a red spiral."
+  - Pokédex Poliwhirl: "Poison seeps through its skin and / freezes into crystals. Its bright colors / are a warning, so it never flees."
+  - Pokédex Poliwrath: "Its fists are made of frozen poison. It / rarely needs them, as anyone who knows / its colors will take a detour."
+  - Learnset Poliwag: 1 Powder Snow, Hypnosis · 6 Pound · 12 Mud Shot · 15 Poison Gas · 18 Icy Wind · 21 Sludge · 24 Haze · 28 Icicle Spear · 32 Body Slam · 36 Toxic · 40 Earth Power · 44 Icicle Crash · 48 Belly Drum · 54 Double-Edge.
+  - Learnset Poliwhirl: 0 Ice Punch · 1 Ice Punch en verder gelijk aan Poliwag · 34 Poison Jab.
+  - Learnset Poliwrath: 0 Quicksilver · 1 Quicksilver, Mach Punch, Circle Throw, Ice Punch en verder gelijk aan Poliwhirl · 58 Gunk Shot · 64 Ice Hammer. Builds: Belly Drum of Bulk Up + Quicksilver (prioriteit); of recht aanvallen met Ice Punch, Poison Jab en Earthquake (Poison Touch telt mee bij contact).
+  - TM's hele lijn: Toxic, Hail, Hidden Power, Ice Beam, Blizzard, Protect, Rain Dance, Return, Dig, Double Team, Sludge Bomb, Facade, Secret Power, Rest, Acid Rain, Weather Ball, Icy Wind, Substitute, Earth Power, Surf, Waterfall, Dive; vanaf Poliwhirl ook Drain Punch, Earthquake, Brick Break, Poison Jab, Strength, Rock Smash; alleen Poliwrath Taunt, Hyper Beam, Rock Tomb, Bulk Up, Knock Off, Focus Blast, Close Combat.
+  - Egg moves: Mist, Encore, Endeavor, Refresh (van het origineel), Acid Spray.
+- **Open:** animatie Quicksilver, lore en ronde 2.
 
 ### Rufflet-lijn (Rufflet (regional) → Harpiary; Flying → Steel/Flying)
 - **Al besloten (9–20 nov, `sprites/rufflet_regional/SPEC.md`, `sprites/harpij_braviary/SPEC.md`; Jordi, letterlijk):** "steel/flying tof"; "Rufflet wordt puur flying"; "Perrserker idee" (regionale Rufflet → Harpiary, gewone Rufflet → Braviary); Steel zit in "klauwen en snavel allebei"; "de klauwen mogen volledig van steel"; bij Rufflet: "ja het is een regional form dus dat staat buiten kijf". Harpiary heeft een eigen cry, Rufflet die van het origineel.

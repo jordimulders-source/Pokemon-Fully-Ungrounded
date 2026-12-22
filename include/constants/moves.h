@@ -1035,6 +1035,7 @@ enum __attribute__((packed)) Move
     MOVE_POLE_POSITION, // FU: Capykart
     MOVE_CRUSH_DEPTH, // FU: Regiaqua
     MOVE_ALIGNMENT, // FU: Regicosmo
+    MOVE_QUICKSILVER, // FU: Poliwrath (regional)
     MOVE_MALAMBO, // FU: Ludicolo (gaucho)
     MOVES_COUNT_GEN9,
 

@@ -7586,7 +7586,16 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - **Contact Mine** (nieuw): het eerste contact kost de aanvaller 1/3 van zijn max HP; na wisselen weer scherp. De AI houdt er rekening mee.
 - Lore, Pokédex, learnset (16 moves), 25 TM's en 4 egg moves (`POKEMON.md` → Pincurchin (regional)).
 
-### [v.0.0.1665] - Gevechtsintro Mamallpa r3: de berg verandert vloeiend (22 dec)
+### [v.0.0.1665] - Jynx (regional): stats, Siren Song en Smoochum in de ROM
+- Jordi: "Ja Jynx mag best een buff dus dat is prima. Punk Rock past qua naam niet. Siren Song goed". Stats 75/55/60/125/90/100 (505) en de technische velden van het origineel.
+- Nieuwe move **Siren Song** (Dark, special, 80, 100%, 10 PP, geluidsmove; het doel kan niet meer wisselen of vluchten) met eigen animatie r1: twee slierten noten zweven naar het doelwit, cirkelen eromheen en sluiten zich (`docs/concept/moves/siren_song/r1/`).
+- Smoochum staat weer aan en evolueert op lv 30 in deze Jynx; de gewone Jynx blijft eruit (`FU_JYNX`).
+- Voorstellen ronde 2 (ability, learnset, TM's) in `POKEMON.md` → Jynx (regional).
+
+### [v.0.0.1666] - Dustly-lijn: learnsets, TM's en egg moves akkoord
+- Jordi: "Akkoord". Niets veranderd in de ROM; alleen documenten.
+
+### [v.0.0.1667] - Gevechtsintro Mamallpa r3: de berg verandert vloeiend (22 dec)
 - Jordi over r2: "Hoe de berg Mamallpa wordt gaat misschien iets te haperend. Is daar iets aan te doen of zeg je dat wordt lastig".
 - Oorzaak: de berg wisselde in blokken van 8×8 pixels. Nu gaat het per pixel: een grillige, gloeiende rand trekt van de voet naar de top en daarachter komt Mamallpa tevoorschijn. Ook de barsten groeien per pixel. Volgorde, muziek en lengte (8,3 s) zijn gelijk gebleven.
 - Hersteld uit r2: bij de blauwe puls bleven er rode vierkantjes op haar kraag en rechterzij.

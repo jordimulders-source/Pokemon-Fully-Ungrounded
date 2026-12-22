@@ -178,3 +178,6 @@ Details: `docs/concept/muziek/TRAINER_BATTLE.md` §14.
 
 ## fu_vs_trio_nieuw_e.mp3: Realm Trio E, D als één geheel (635, 22 dec)
 Zelfde indeling en tijden als D; doorlopende bas en pauken, gedeelde motieven, opmaten tussen de delen.
+
+## fu_vs_trio_nieuw_f.mp3: Realm Trio F, na de intro helemaal opnieuw (636, 22 dec)
+Drop op 0:12 met vol gitaarrefrein; indeling in `docs/concept/MUZIEK.md`.

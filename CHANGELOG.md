@@ -7755,3 +7755,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - **L:** inforegel (type, categorie, power, effectiviteit, PP) en het vak met accuracy en uitleg verschijnen samen, het L-knopje verdwijnt meteen. Nog eens L (of B) maakt alles weer schoon. Categorie en power staan niet meer dubbel; het vak is een rij lager.
 - A kiest de move nu ook als de info open staat (eerst sloot A alleen het vak). In dubbelgevechten blijft de inforegel dan staan bij het kiezen van een doel, met de effectiviteit per doel.
 - Beeld: `docs/concept/interface/r3/L_dicht_en_open.png`.
+
+### [v.0.0.1705] - Mamallpa: voorstellen ronde 2
+- Jordi: "Three realms ook meh, laten we iets meer de Pachamama lore kant op gaan". Nieuwe voorstellen voor ability, signature move, lore en Pokédex in `POKEMON.md` → Mamallpa. Alleen documenten.

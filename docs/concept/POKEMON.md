@@ -1147,7 +1147,14 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Pokédex: "For ages it slept as a mountain, and / villages grew on its slopes. All life / comes from it and returns to it."
   - Learnset: 1 Mud-Slap, 1 Fairy Wind, 1 Growth, 1 Scary Face, 1 Ancient Power, 9 Nature Power, 18 Misty Terrain, 27 Dazzling Gleam, 36 Earth Power, 45 Synthesis, 54 Upheaval, 63 Nature's Madness, 72 Grassy Terrain, 81 Fleur Cannon, 90 Geomancy. Geen stem- of bijtmoves (ze heeft geen mond).
   - TM's (37): Toxic, Hidden Power, Hyper Beam, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Sunny Day, Rain Dance, Sandstorm, Hail, Weather Ball, Earthquake, Earth Power, Rock Tomb, Stone Edge, Stealth Rock, Power Gem, Heavy Slam, Dazzling Gleam, Energy Ball, Giga Drain, Solar Beam, Pollen Haze, Psychic, Calm Mind, Stored Power, Light Screen, Reflect, Trick Room, Defog, Strength, Rock Smash, Flash.
-- **Open:** alles van ronde 1. Vindplaats en gevecht horen bij het verhaal en de kaarten, later.
+- **Jordi (22 dec, letterlijk), op ronde 1:** "Wat bedoel je met Upheaval? Three realms ook meh, laten we iets meer de Pachamama lore kant op gaan. Ze is geowon de Pachamama van de poke wereld". Three Realms vervalt; Upheaval vervangen door nieuwe voorstellen.
+- **Voorstellen ronde 2 (Claude, 22 dec; keuze open):** uitgangspunt: de aarde geeft, neemt terug, en wie haar iets aandoet krijgt dat terug.
+  - Ability: A **Reap and Sow**: wie haar met een aanval raakt, verliest zelf een kwart van de schade die hij deed (elke aanval, niet alleen contact zoals Rough Skin). B **Fertile Earth**: zet Grassy Terrain, en dat blijft liggen zolang zij op het veld staat; iedereen op de grond heelt elke beurt, ook de tegenstander. Advies: A.
+  - Signature move: A **Return to Earth** (Ground, special, 100, 100%, 5 PP): schakelt ze er iemand mee uit, dan heelt ze de helft van haar HP; alles keert naar haar terug. B **Mother's Wrath** (Ground, special, 90, 100%, 5 PP): 135 als ze die beurt al geraakt is; ze is geduldig, tot je haar pijn doet. Advies: A.
+  - Lore (vervangt ronde 1): alles wat groeit komt uit haar. Mensen geven haar de eerste slok en een deel van de oogst, en zij geeft terug. Nemen ze alleen maar, dan geeft de grond niets meer en beeft de aarde. Ze slaapt als berg; de meeste mensen denken dat het maar een gebruik is.
+  - Pokédex: "All that grows comes from it, and all / that dies returns to it. People still / pour their first sip out for it."
+  - Learnset: als ronde 1, met de gekozen signature op lv 54.
+- **Open:** stats, ability, signature move, categorie, maten, lore, Pokédex, learnset en TM's. Vindplaats en gevecht horen bij het verhaal en de kaarten, later.
 
 ### Dustly-lijn (Dustly → Hauntflare → Gengas; Cosmic/Poison)
 - **Al besloten (13-15 nov, "Convergente soorten" in dit document):** eigen soorten, geen regional forms; levensloop van een ster: Bok-globule → protoster met jets → bruine dwerg.

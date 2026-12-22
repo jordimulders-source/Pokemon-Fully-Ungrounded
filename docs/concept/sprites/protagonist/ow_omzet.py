@@ -4,7 +4,9 @@ from PIL import Image
 sys.path.insert(0,'docs/concept/sprites/protagonist'); from omzet import index
 D='docs/concept/sprites/protagonist/r2/overworld/'; G='graphics/object_events/pics/people/gym_leaders/'
 # rijen weg (alle standen gelijk), kolommen weg per stand
-R={'v1':([4,13,16,18,22,24],[[1,16],[1,16],[]]),'m2':([2,10,15,18,20,23,25,28],[[1],[15],[]])}
+R={'v1':([4,13,16,18,22,24],[[1,16],[1,16],[]]),'m2':([2,10,15,18,20,23,25,28],[[1],[15],[]]),
+   # b = prompt zonder eigen sprites als bijlage (alleen Flannery/Norman + tekst)
+   'v1b':([4,14,17,22],[[1,9,17],[1,9,17],[]]),'m2b':([2,4,5,8,14,18,20,25,27],[[1,16],[1,16],[]])}
 def buiten(g):
     m=g.min(2)>=240; H,W=m.shape; bg=np.zeros_like(m); st=[(y,x) for y in range(H) for x in range(W) if m[y,x] and (y in(0,H-1) or x in(0,W-1))]
     while st:
@@ -24,9 +26,8 @@ for n,(rw,kw) in R.items():
         o=np.zeros((32,16),int); h,w=q.shape; o[31-h:31,(16-w)//2:(16-w)//2+w]=q; f.append(o)
     F=np.concatenate(f,1); im=Image.fromarray(F.astype(np.uint8),'P'); im.putpalette(([255,0,255]+P.flatten().tolist()+[0]*768)[:768]); im.save(D+n+'_standen.png',bits=4)
     C=np.vstack([[255,255,255],P]).astype(np.uint8); rijen.append((np.pad(np.concatenate(b,1),((32-b[0].shape[0],0),(0,0))),F,C)); print(n,F.shape,'hoog',32-np.where(F.any(1))[0].min())
-s=9; W=Image.new('RGB',((60+8+48+8+48+8)*s,(66)*s),'white')
-for j,(b,F,C) in enumerate(rijen):
-    W.paste(Image.fromarray(C[b]).resize((60*s,32*s),0),(0,j*33*s)); W.paste(Image.fromarray(C[F]).resize((48*s,32*s),0),(68*s,j*33*s))
-    e=Image.open(G+('flannery','norman')[j]+'.png').crop((0,0,48,32)); m=np.array(e)>0; e=np.array(e.convert('RGB')); e[~m]=255
-    W.paste(Image.fromarray(e).resize((48*s,32*s),0),(124*s,j*33*s))
-W.save(D+'vel.png')
+s=8; W=Image.new('RGB',((60+6+48+12)*2*s,66*s),'white')
+def plak(a,x,y): W.paste(Image.fromarray(a.astype(np.uint8)).resize((a.shape[1]*s,a.shape[0]*s),0),(x*s,y*s))
+for j,(b,F,C) in enumerate(rijen):   # links a (met eigen sprites), rechts b (zonder)
+    x=(j//2)*126; y=(j%2)*33; plak(C[b],x,y); plak(C[F],x+66,y)
+W.save(D+'vel_a_b.png')

@@ -1,7 +1,7 @@
 import numpy as np
 from PIL import Image
 D='docs/concept/sprites/protagonist/r2/overworld/'
-for n in('v1','m2'):
+for n in('v1','m2','v1b','m2b'):
     a=np.array(Image.open(D+n+'_gemini.png').convert('RGB')).astype(int); r=[]
     for ax in(1,0):
         d=np.abs(np.diff(a,axis=ax)).sum(2).sum(1-ax).astype(float);d-=d.mean();t=np.arange(len(d))

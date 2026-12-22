@@ -46,6 +46,7 @@ Lees vóór werk aan trainers, flags/vars, levelcurve of balans. Opgesplitst uit
 - **Abilities:** 44 van 57 houden er minstens een; maar 9 houden precies dezelfde set.
 - **Level-up moves:** gemiddeld 72% van de set zit ook bij het origineel (38-100%).
 - **Meestal anders:** gewicht (47/57). Wisselend: lengte (22/57 anders), categorie (18/53 anders), EV (11/53 anders).
+- **Pokédex:** altijd een eigen tekst. Vaak vertelt die waardoor de vorm anders werd (leefgebied, klimaat, eten: Diglett-Alola, Wooper-Paldea, Weezing-Galar), maar minstens zo vaak alleen gedrag van de vorm zelf. Bijna nooit een letterlijke vergelijking met het origineel.
 - **Nieuwe evolutie naast een bestaande** (Perrserker, Runerigus, Clodsire, Sneasler): zelfde stattotaal als de gewone evolutie, met een eigen verdeling. Zonder tegenhanger (Obstagoon, Sirfetch'd, Mr. Rime, Cursola, Overqwil): 507-520.
 
 ## Trainer parties (`src/data/trainers.party`)

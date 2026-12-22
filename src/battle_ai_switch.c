@@ -630,6 +630,10 @@ static bool32 FindMonThatAbsorbsOpponentsMove(struct SwitchAiContext *switchCont
             absorbingTypeAbilities[numAbsorbingAbilities++] = ABILITY_EELEVATE;
         }
     }
+    if (incomingType == TYPE_ICE || incomingType == TYPE_WATER)
+    {
+        absorbingTypeAbilities[numAbsorbingAbilities++] = ABILITY_BRINE_BATTERY; // FU
+    }
     if (incomingType == TYPE_COSMIC)
     {
         absorbingTypeAbilities[numAbsorbingAbilities++] = ABILITY_ACCRETION; // FU

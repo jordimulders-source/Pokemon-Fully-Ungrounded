@@ -7406,5 +7406,23 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - In de ROM en de battle sim: categorie Rhythm, Pokédex B, stats 65/115/105/35/110/90 (520), Hitmontop → Hitmongroove op lv 42 (test `test/battle/grounded/fu_hitmongroove_evolutie.c`).
 - Open: maten, learnset, TM's en Triple Kick voor Hitmontop (`POKEMON.md` → Hitmongroove).
 
-### [v.0.0.1622] - Realm Trio-thema: nieuwe poging, drie schetsen (22 dec)
+### [v.0.0.1622] - Hitmongroove compleet: maten, learnset, TM's; Triple Kick voor Hitmontop
+- Jordi: "Ja" (op maten, learnset, TM's en Triple Kick).
+- 1,7 m / 62,0 kg. Learnset: bij de evolutie Batucada · 1 Batucada, Teeter Dance, Triple Kick, Tackle, Feint, Helping Hand, Focus Energy, Fake Out · 4 Quick Attack · 8 Gyro Ball · 12 Detect · 16 Rapid Spin · 20 Triple Kick · 21 Wide Guard, Quick Guard · 24 Sucker Punch · 28 Agility · 32 Dig · 36 Close Combat · 40 Counter · 44 Endeavor · 48 Encore · 52 Drill Run · 56 Swords Dance · 60 Uproar · 64 Victory Dance.
+- Hitmontop leert Triple Kick nu ook op lv 20. 33 TM's en tutormoves (`POKEMON.md` → Hitmongroove). Geen `// VOORLOPIG` meer; game en battle sim.
+
+### [v.0.0.1623] - Silicobra-lijn: Brine Battery, stats Salticonda, evolutie
+- Jordi: "Akkoord", "Ja brine spray niet nodig" (overal A).
+- Nieuwe ability **Brine Battery** (`ABILITY_BRINE_BATTERY`, "Ice and Water charge it."): Ice- en Water-moves doen niets, genezen 1/4 HP en laden hem op, zodat zijn volgende Electric-aanval dubbel doet (ook bij volle HP). De AI kent hem. Test: `test/battle/grounded/fu_brine_battery.c`.
+- Silicobra (regional) en Salticonda: Brine Battery / Shed Skin, evolutie lv 32, Salt Snake / Salt Cone, 2,2 m / 10,0 kg en 3,8 m / 90,0 kg; Salticonda 110/75/135/70/95/25 (HP/Atk/Def/SpA/SpD/Spe, 510). Geen signature move. In de game en de battle sim.
+- Voorstellen Pokédex, learnsets, TM's en egg moves in `POKEMON.md` → Silicobra-lijn (open).
+
+### [v.0.0.1624] - Capykart: snelle stats en rug iets lager
+- Jordi: "De rug sprite mag ietsje lager, snelle versie akkoord". Stats 85/105/85/40/70/115 (HP/Atk/Def/SpA/SpD/Spe, 500); rug in het gevecht 4 px lager.
+- Voorstel learnset, TM's en egg moves staat in `POKEMON.md` → Capybarrel-lijn, wacht op Jordi.
+
+### [v.0.0.1625] - Silicobra-lijn: lore
+- Lore van Jordi voor Silicobra (regional) en Salticonda vastgelegd, met de technische aanvulling over pekel, zoutkorst en zweven; nieuwe Pokédex-voorstellen in `POKEMON.md` → Silicobra-lijn (open). Alleen documenten.
+
+### [v.0.0.1626] - Realm Trio-thema: nieuwe poging, drie schetsen (22 dec)
 - Van scratch, `tools/grounded/trio_theme.py`, songs 630-632 (`MUS_FU_VS_TRIO_A/B/C`): A goedgekeurde intro + nieuw nummer, B tinku in 12/8, C zwaar en breed. Previews `docs/concept/muziek/previews/fu_vs_trio_nieuw_a/b/c.mp3`. Schets 6 (617) blijft staan. Gemeten: 0 overlopen, piek 105-107/127. Wacht op Jordi.

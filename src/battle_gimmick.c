@@ -371,10 +371,10 @@ void UpdateIndicatorLevelData(u32 healthboxId, u32 level)
 
 static const s8 sIndicatorPositions[][2] =
 {
-    [B_POSITION_PLAYER_LEFT] = {49, -9},
-    [B_POSITION_OPPONENT_LEFT] = {40, -9},
-    [B_POSITION_PLAYER_RIGHT] = {48, -9},
-    [B_POSITION_OPPONENT_RIGHT] = {40, -9},
+    [B_POSITION_PLAYER_LEFT] = {75, -7},
+    [B_POSITION_OPPONENT_LEFT] = {62, -7},
+    [B_POSITION_PLAYER_RIGHT] = {75, -7},
+    [B_POSITION_OPPONENT_RIGHT] = {62, -7},
 };
 
 void CreateIndicatorSprite(enum BattlerId battler)

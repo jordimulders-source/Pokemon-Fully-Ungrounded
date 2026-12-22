@@ -1328,7 +1328,7 @@ void StartHealthboxSlideIn(enum BattlerId battler)
 
     healthboxSprite->sSpeedX = 5;
     healthboxSprite->sSpeedY = 0;
-    healthboxSprite->x2 = 0x73;
+    healthboxSprite->x2 = 125; // FU: bredere vakken (veelvoud van sSpeedX)
     healthboxSprite->y2 = 0;
     healthboxSprite->callback = SpriteCB_HealthboxSlideIn;
     if (!IsOnPlayerSide(battler))

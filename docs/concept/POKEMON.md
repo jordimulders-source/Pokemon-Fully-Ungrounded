@@ -1436,7 +1436,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - TM's beide: Calm Mind, Stored Power, Toxic, Drain Punch, Hidden Power, Sunny Day, Taunt, Light Screen, Protect, Rain Dance, Dazzling Gleam, Return, Psychic, Shadow Ball, Brick Break, Double Team, Reflect, Nasty Plot, Facade, Secret Power, Rest, Trick Room, Thunder Wave, Substitute, Baton Pass, Focus Blast, Fake Out, Flash (allemaal ook van de gewone Mr. Mime), nieuw Bulk Up, Close Combat, Knock Off, Rock Smash, Strength; alleen Mr. Prime Hyper Beam.
 - **Jordi (22 dec, letterlijk), op ronde 2:** "Mr Prime iets meer moves". Verder zei hij er niets over; ronde 2 is zo in de ROM en de battle sim gezet.
 - **Extra moves Mr. Prime (Claude, 22 dec):** 1 Coaching, Circle Throw (de worp uit het bartitsu), Slack Off (theepauze; Mr. Rime heeft die ook) · 54 Psycho Cut (haal met de stok) · 57 Parting Shot (een beleefd afscheid) · 64 Swords Dance (ook als TM). Totaal 35 verschillende moves, Mr. Mime 23. **Geen `// VOORLOPIG` meer.**
-- **Open:** de animatie van Bartitsu (Jordi).
+- **Animatie Bartitsu r1 goedgekeurd (Jordi, 22 dec):** "Akkoord". **Lijn helemaal compleet.**
 
 ### Solclipse (evolutie van Solrock, zonsverduistering; Rock/Cosmic)
 - **Al besloten (17 nov–20 dec, `IDEEEN.md` → Cosmic-lijnen, `sprites/solrock_evo/SPEC.md`, `COSMIC.md`):** Rock/Cosmic, zweeft. Jordi, 22 nov: "het gaat er vooral om dat Solrock echt een meteoor is die aan elkaar vast zit en dat deze nu veel meer losgaat, dus de stenen zijn echt los en zweven eromheen" · "Punten afbreken ook wel een goed idee, ouder en gehavender ook". Signature Totality (status, werkt als Reflect: supereffectief wordt neutraal, 5 beurten) zit in de code. Tegenhanger: Lunacrim (Lunatone, nog te bespreken).

@@ -7628,7 +7628,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1673] - Jynx (regional): Oblivious / Forewarn
 - Jordi: "Oblivious" (in plaats van Punk Rock). In de ROM en de battle sim.
 
-### [v.0.0.1674] - Abra-lijn (regional) helemaal compleet: Pick a Card, Sturdy, movesets
+### [v.0.0.1674] - Mime-lijn (regional) helemaal compleet: animatie Bartitsu goedgekeurd
+- Jordi: "Akkoord" op animatie r1 van Bartitsu. Alleen documenten.
+
+### [v.0.0.1675] - Abra-lijn (regional) helemaal compleet: Pick a Card, Sturdy, movesets
 - Jordi: "Pick a Card is goed, maar alle 4 de kaarten hebben een ander side effect naast de damage. Abra gewoon Sturdy".
 - Nieuwe move **Pick a Card** (`MOVE_PICK_A_CARD`, signature Alakazam): Dark, special, 90, 100%, 10 PP. Schade altijd gelijk; harten heelt de helft van de schade, schoppen flinch, klaver verwart, ruiten Sp. Def -1. Test `test/battle/grounded/fu_pick_a_card.c`; animatie r1 in `docs/concept/moves/pick_a_card/r1/`.
 - Abra: Sturdy. 1 Endure · 1 Sleep Talk · 5 Astonish · 10 Thief · 15 Snarl.

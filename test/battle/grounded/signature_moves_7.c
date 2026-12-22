@@ -168,7 +168,7 @@ SINGLE_BATTLE_TEST("Rolling Thunder breaks through Protect and Detect")
     PARAMETRIZE { move = MOVE_DETECT; }
     PARAMETRIZE { move = MOVE_SPIKY_SHIELD; }
     GIVEN {
-        PLAYER(SPECIES_HITMONLEE);
+        PLAYER(SPECIES_HITMONTOP);
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(opponent, move); MOVE(player, MOVE_ROLLING_THUNDER); }
@@ -183,7 +183,7 @@ SINGLE_BATTLE_TEST("Rolling Thunder breaks through Protect and Detect")
 SINGLE_BATTLE_TEST("Rolling Thunder never misses a protecting target")
 {
     GIVEN {
-        PLAYER(SPECIES_HITMONLEE);
+        PLAYER(SPECIES_HITMONTOP);
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(opponent, MOVE_PROTECT); MOVE(player, MOVE_ROLLING_THUNDER, hit: FALSE); }
@@ -197,13 +197,13 @@ SINGLE_BATTLE_TEST("Rolling Thunder never misses a protecting target")
 SINGLE_BATTLE_TEST("Rolling Thunder can miss a target that is not protecting")
 {
     GIVEN {
-        PLAYER(SPECIES_HITMONLEE);
+        PLAYER(SPECIES_HITMONTOP);
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_ROLLING_THUNDER, hit: FALSE); }
     } SCENE {
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_ROLLING_THUNDER, player);
-        MESSAGE("Hitmonlee's attack missed!");
+        MESSAGE("The opposing Wobbuffet avoided the attack!");
     }
 }
 

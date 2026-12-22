@@ -7932,3 +7932,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1739] - Huacasa overworld r3: helemaal van voren
 - Deur, latei, ogen, puntgevels, bovenste laag en bergwand zonder schuine diepte (`docs/concept/sprites/tempel/overworld/r3/`). Alleen beelden, niets in de ROM.
+
+### [v.0.0.1740] - Battle! Trainer, ronde 11: hoofdmelodie niet meer vals
+- Jordi: "Hoofdmelodie is dissonant en klinkt daardoor vals", "de start vanaf 8 sec is echt vals". Beide melodielijnen herschreven met alleen akkoordtonen; de rest is gelijk gebleven.
+- Nieuwe tool `tools/grounded/dissonantie.py`: noemt per maat elke botsende samenklank over alle sporen. Hoofdmelodie van 8% naar 0%.

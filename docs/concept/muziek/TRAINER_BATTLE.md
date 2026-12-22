@@ -263,7 +263,7 @@ De stoten zijn in beide lijnen gelijk (Bb, C), alleen de laatste drie verschille
 "Johto trainer battle theme is een goed voorbeeld van het idee wat ik bedoel" / "9a is perfect!" / "Dat is precies waar ik op doelde" /
 "Nu daarmee verder gaan en echt een reguliere trainer battle in gedachten houden, het is dus geen boss fight"
 
-## 24. Ronde 10 (22 dec): een gewoon trainergevecht op intro 9a (song 624, `fu_trainer_battle.py`) — wacht op Jordi
+## 24. Ronde 10 (22 dec): een gewoon trainergevecht op intro 9a (song 624) — hoofdmelodie vals, zie §25
 188 bpm, intro 7,7 s, loop 46 s, 0 weggevallen noten. Elk deel is 2 × 4 maten: lijn 2 herhaalt lijn 1 en sluit hoger af. Gemeten: Emerald
 (`mus_vs_trainer`, maat 10–13 en 14–17) doet hetzelfde: drie maten vrijwel gelijk, slot C# → Bb wordt C# → Eb. Het Johto-thema zit niet in de repo.
 | Deel | tijd | wat |
@@ -275,3 +275,12 @@ De stoten zijn in beide lijnen gelijk (Bb, C), alleen de laatste drie verschille
 | C | 0:38 | trompet + hoorn over Bb–C–Dm |
 | groove | 0:49 | de twee groovelijnen van 9a, dan terug naar A (0:54) |
 Geen boss fight: geen bekkens, toms of brede koperakkoorden in A–C, alleen lichte pauk op de eerste tel. Twee melodieën ± even sterk (solo-meting).
+
+## 25. Feedback Jordi op ronde 10 (22 dec)
+"Hoofdmelodie is dissonant en klinkt daardoor vals" / "Het wordt later wel beter, maar de start vanaf 8 sec is echt vals"
+
+## 26. Ronde 11 (22 dec): hoofdmelodie herschreven (song 624, `fu_trainer_battle.py`) — wacht op Jordi
+Gemeten: de instrumenten zelf zijn zuiver (≤ 7 cent). Het lag aan de noten: op zware tellen lagen tonen buiten het akkoord (E+G op Dm, A+C op Bb),
+lijn 2 hield G tegen C# aan, en de bas liep met Eb door de E van de melodie.
+Nieuw in A (0:08) en A' (0:28): alleen akkoordtonen, tweede stem in tertsen/sexten, Dm–Dm–Bb–C, lijn 2 eindigt op A7 en hoger; bas zonder halve-toonloopje.
+Harde botsingen (`tools/grounded/dissonantie.py`): A 8% → 0%, A' 9% → 0%. Intro, B, C en groove zijn niet veranderd. 0 weggevallen noten.

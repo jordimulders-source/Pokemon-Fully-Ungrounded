@@ -259,6 +259,7 @@ static enum FieldEffectOutcome BenefitsFromSun(enum BattlerId battler)
      || HasLightSensitiveMove(battler)
      || HasDamagingMoveOfType(battler, TYPE_FIRE)
      || HasMoveWithEffect(battler, EFFECT_WEATHER_BALL)
+     || HasMoveWithEffect(battler, EFFECT_ZENITH) // FU
      || HasMoveWithEffect(battler, EFFECT_HYDRO_STEAM))
         return FIELD_EFFECT_POSITIVE;
 

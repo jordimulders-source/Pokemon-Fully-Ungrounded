@@ -4801,16 +4801,16 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .baseSpAttack  = 60, // VOORLOPIG
         .baseSpDefense = 60, // VOORLOPIG
         .types = MON_TYPES(TYPE_FIGHTING, TYPE_GROUND),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
+        .catchRate = 45,
+        .expYield = 182,
         .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
-        .eggCycles = 20,
+        .genderRatio = MON_MALE,
+        .eggCycles = 25,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
-        .bodyColor = BODY_COLOR_GRAY,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_HUMAN_LIKE),
+        .abilities = { ABILITY_RHYTHMIC, ABILITY_NONE, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Hitmongroove"),
         .cryId = CRY_HITMONGROOVE,
         .natDexNum = NATIONAL_DEX_HITMONGROOVE,
@@ -4836,7 +4836,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .enemyMonElevation = 0,
         .backPic = gMonBackPic_Hitmongroove,
         .backPicSize = MON_COORDS_SIZE(56, 64),
-        .backPicYOffset = 0,
+        .backPicYOffset = 5,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .palette = gMonPalette_Hitmongroove,
         .shinyPalette = gMonShinyPalette_Hitmongroove,
@@ -4875,9 +4875,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Artillery"),
         .height = 20,
         .weight = 1800,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It is the ultimate underwater weapon.\n"
+            "It goes to war with whole tribes of\n"
+            "Water Pokémon, dead serious about it."),
         .pokemonScale = 261,
         .pokemonOffset = 1,
         .trainerScale = 334,
@@ -4968,34 +4969,34 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_SKINGUIN] = // "Skinguin" (Delibird)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 70,
+        .baseAttack    = 115,
+        .baseDefense   = 70,
+        .baseSpeed     = 125,
+        .baseSpAttack  = 55,
+        .baseSpDefense = 65,
         .types = MON_TYPES(TYPE_ICE, TYPE_WATER),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .catchRate = 45,
+        .expYield = 175,
+        .evYield_Speed = 2,
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .growthRate = GROWTH_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_1, EGG_GROUP_FIELD),
+        .abilities = { ABILITY_SLUSH_RUSH, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_RED,
         .speciesName = _("Skinguin"),
         .cryId = CRY_SKINGUIN,
         .natDexNum = NATIONAL_DEX_SKINGUIN,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .categoryName = _("Ski"),
+        .height = 13,
+        .weight = 450,
+        .description = COMPOUND_STRING(
+            "It skis down mountains that are\n"
+            "kilometers high in mere seconds."),
+        .pokemonScale = 272,
+        .pokemonOffset = 3,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Skinguin,
@@ -5144,36 +5145,37 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_BIBUILDER] = // "Bibuilder" (Bibarel)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 95,
+        .baseAttack    = 115,
+        .baseDefense   = 85,
+        .baseSpeed     = 75,
+        .baseSpAttack  = 55,
+        .baseSpDefense = 80,
         .types = MON_TYPES(TYPE_WATER, TYPE_FIGHTING),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
-        .eggCycles = 20,
+        .catchRate = 45,
+        .expYield = 253,
+        .evYield_Attack = 3,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 15,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_1, EGG_GROUP_FIELD),
+        .abilities = { ABILITY_FOUNDATION, ABILITY_UNAWARE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Bibuilder"),
         .cryId = CRY_BIBUILDER,
         .natDexNum = NATIONAL_DEX_BIBUILDER,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .categoryName = _("Builder"),
+        .height = 16,
+        .weight = 950,
+        .description = COMPOUND_STRING(
+            "The foreman of whole groups of Bibarel.\n"
+            "It runs the building work so well that\n"
+            "every dam turns out perfectly."),
+        .pokemonScale = 259,
+        .pokemonOffset = 1,
+        .trainerScale = 296,
+        .trainerOffset = 1,
         .frontPic = gMonFrontPic_Bibuilder,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 0,
@@ -5377,36 +5379,37 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_LUNACRIM] = // "Lunacrim" (Lunatone)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 95,
+        .baseAttack    = 55,
+        .baseDefense   = 120,
+        .baseSpeed     = 30,
+        .baseSpAttack  = 145,
+        .baseSpDefense = 105,
         .types = MON_TYPES(TYPE_ROCK, TYPE_COSMIC),
-        .catchRate = 45,
-        .expYield = 260,
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .catchRate = 30,
+        .expYield = 250,
+        .evYield_SpAttack = 3,
+        .genderRatio = MON_GENDERLESS,
         .eggCycles = 25,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL),
+        .abilities = { ABILITY_LEVITATE, ABILITY_BERSERK, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Lunacrim"),
         .cryId = CRY_LUNACRIM,
         .natDexNum = NATIONAL_DEX_LUNACRIM,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .categoryName = _("Blood Moon"),
+        .height = 20,
+        .weight = 3200,
+        .description = COMPOUND_STRING(
+            "A blood moon in the last phase of its\n"
+            "life. It crumbles and grows hotter, yet\n"
+            "it likely has thousands of years left."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .trainerScale = 334,
+        .trainerOffset = 4,
         .frontPic = gMonFrontPic_Lunacrim,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 3,
@@ -5435,34 +5438,36 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_VOLUGO] = // "Volugo" (Emolga)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 70,
+        .baseAttack    = 115,
+        .baseDefense   = 60,
+        .baseSpeed     = 140,
+        .baseSpAttack  = 60,
+        .baseSpDefense = 65,
         .types = MON_TYPES(TYPE_ELECTRIC, TYPE_FLYING),
         .catchRate = 45,
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
+        .expYield = 180,
+        .evYield_Speed = 2,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_RECKLESS, ABILITY_MOTOR_DRIVE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_YELLOW,
         .speciesName = _("Volugo"),
         .cryId = CRY_VOLUGO,
         .natDexNum = NATIONAL_DEX_VOLUGO,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .categoryName = _("Wingsuit"),
+        .height = 12,
+        .weight = 140,
+        .description = COMPOUND_STRING(
+            "It never has to flap its wings. Knowing\n"
+            "exactly which air currents to follow,\n"
+            "it keeps gaining height and outspeeds\n"
+            "many other flying Pokémon."),
+        .pokemonScale = 282,
+        .pokemonOffset = 4,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Volugo,
@@ -5558,14 +5563,14 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .baseSpAttack  = 60, // VOORLOPIG
         .baseSpDefense = 60, // VOORLOPIG
         .types = MON_TYPES(TYPE_BUG, TYPE_COSMIC),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
+        .catchRate = 45,
+        .expYield = 250,
         .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
-        .eggCycles = 20,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 15,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .growthRate = GROWTH_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG),
         .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
         .bodyColor = BODY_COLOR_RED,
         .speciesName = _("Ledinaut"),

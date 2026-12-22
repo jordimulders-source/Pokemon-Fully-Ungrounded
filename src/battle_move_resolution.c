@@ -1316,6 +1316,7 @@ static enum CancelerResult CancelerMoveFailure(struct BattleCalcValues *cv)
             battleScript = BattleScript_RestIsAlreadyAsleep;
         else if (cv->abilities[cv->battlerAtk] == ABILITY_INSOMNIA
               || cv->abilities[cv->battlerAtk] == ABILITY_VITAL_SPIRIT
+              || cv->abilities[cv->battlerAtk] == ABILITY_CAFFEINE_KICK // FU
               || cv->abilities[cv->battlerAtk] == ABILITY_PURIFYING_SALT)
             battleScript = BattleScript_InsomniaProtects;
         break;
@@ -2932,6 +2933,7 @@ static enum CancelerResult CancelerMoveAnimation(struct BattleCalcValues *cv)
         gBattleMons[cv->battlerAtk].friendship,
         multiHit
     );
+    gBattleScripting.animTurn++; // FU: zoals Cmd_attackanimation; anders spelen moves die vaker raken elke treffer variant 0
 
     #if TESTING
     gCountAllocs = TRUE;
@@ -4402,6 +4404,30 @@ static enum MoveEndResult MoveEndMoveBlock(struct BattleCalcValues *cv)
 
         switch (cv->moveEffect)
         {
+        case EFFECT_DEMOLITION: // FU: de dam is weg, dus ook zijn Defense en Sp. Def (en geen vloed meer bij flauwvallen)
+            if (!gBattleStruct->unableToUseMove
+             && IsBattlerAlive(cv->battlerAtk)
+             && gBattleMons[cv->battlerAtk].volatiles.beaverDam
+             && gBattleMons[cv->battlerAtk].volatiles.stockpileCounter > 0)
+            {
+                u32 layers = gBattleMons[cv->battlerAtk].volatiles.stockpileCounter;
+                u32 def = min(layers, gBattleMons[cv->battlerAtk].volatiles.stockpileDef);
+                u32 spDef = min(layers, gBattleMons[cv->battlerAtk].volatiles.stockpileSpDef);
+
+                gBattleMons[cv->battlerAtk].volatiles.stockpileCounter = 0;
+                gBattleMons[cv->battlerAtk].volatiles.beaverDam = FALSE;
+                gBattleMons[cv->battlerAtk].volatiles.stockpileDef = 0;
+                gBattleMons[cv->battlerAtk].volatiles.stockpileSpDef = 0;
+                if (def > 0)
+                    SetStatChange(cv->battlerAtk, STAT_DEF, -1 * (s32)def);
+                if (spDef > 0)
+                    SetStatChange(cv->battlerAtk, STAT_SPDEF, -1 * (s32)spDef);
+                BattleScriptCall(BattleScript_DemolitionDamGone);
+                gBattleStruct->eventState.moveEndBattler = 0;
+                gBattleScripting.moveendState++;
+                return MOVEEND_RESULT_RUN_SCRIPT;
+            }
+            break;
         case EFFECT_SPIT_UP:
         case EFFECT_SWALLOW:
             if (!gBattleStruct->unableToUseMove)
@@ -5334,6 +5360,33 @@ static enum MoveEndResult MoveEndItemsEffectsAll(struct BattleCalcValues *cv)
     return MOVEEND_RESULT_CONTINUE;
 }
 
+// FU: Rhythmic (Jordi, 21 dec: "+1 speed" bij "elke sound move"), van wie de move ook komt
+static enum MoveEndResult MoveEndRhythmic(struct BattleCalcValues *cv)
+{
+    if (IsSoundMove(cv->move) && !gBattleStruct->unableToUseMove && !NoAliveMonsForEitherParty())
+    {
+        while (gBattleStruct->eventState.moveEndBattler < gBattlersCount)
+        {
+            enum BattlerId battler = gBattlersByRawSpeed[gBattleStruct->eventState.moveEndBattler++];
+
+            if (cv->abilities[battler] == ABILITY_RHYTHMIC
+             && IsBattlerAlive(battler)
+             && CompareStat(battler, STAT_SPEED, MAX_STAT_STAGE, CMP_LESS_THAN, cv->abilities[battler]))
+            {
+                gLastUsedAbility = cv->abilities[battler];
+                gEffectBattler = gBattlerAbility = battler;
+                SetStatChange(battler, STAT_SPEED, 1);
+                BattleScriptCall(BattleScript_AbilityStatChange);
+                return MOVEEND_RESULT_RUN_SCRIPT;
+            }
+        }
+    }
+
+    gBattleStruct->eventState.moveEndBattler = 0;
+    gBattleScripting.moveendState++;
+    return MOVEEND_RESULT_CONTINUE;
+}
+
 static enum MoveEndResult MoveEndOpportunist(struct BattleCalcValues *cv)
 {
     while (gBattleStruct->eventState.moveEndBattler < gBattlersCount)
@@ -5757,6 +5810,7 @@ static enum MoveEndResult (*const sMoveEndHandlers[])(struct BattleCalcValues *c
     [MOVEEND_HIT_ESCAPE] = MoveEndHitEscape,
     [MOVEEND_PICKPOCKET] = MoveEndPickpocket,
     [MOVEEND_ITEMS_EFFECTS_ALL] = MoveEndItemsEffectsAll,
+    [MOVEEND_RHYTHMIC] = MoveEndRhythmic,
     [MOVEEND_OPPORTUNIST] = MoveEndOpportunist,
     [MOVEEND_THIRD_MOVE_BLOCK] = MoveEndThirdMoveBlock,
     [MOVEEND_RAMPAGE] = MoveEndRampage,

@@ -325,8 +325,8 @@ DOUBLE_BATTLE_TEST("Lure Light redirects attacks and dazzles only the attackers"
 SINGLE_BATTLE_TEST("Beaver Dam bursts when Bibarel faints and floods the foe")
 {
     GIVEN {
-        PLAYER(SPECIES_BIBAREL) { HP(1); }
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_BIBAREL) { HP(1); Speed(2); }
+        PLAYER(SPECIES_WOBBUFFET) { Speed(2); }
         OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
     } WHEN {
         TURN { MOVE(player, MOVE_BEAVER_DAM); MOVE(opponent, MOVE_TACKLE); SEND_OUT(player, 1); }

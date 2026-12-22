@@ -690,6 +690,13 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .encourageEncore = TRUE,
     },
 
+    [EFFECT_DEMOLITION] = // FU
+    {
+        .battleScript = BattleScript_EffectHit,
+        .battleTvScore = 3,
+        .encourageEncore = TRUE,
+    },
+
     [EFFECT_SWALLOW] =
     {
         .battleScript = BattleScript_EffectSwallow,
@@ -1211,6 +1218,12 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleTvScore = 7,
         .battleFactoryStyle = FACTORY_STYLE_ENDURANCE,
         .encourageEncore = TRUE,
+    },
+
+    [EFFECT_ZENITH] = // FU: Zenith (Sunova)
+    {
+        .battleScript = BattleScript_EffectHit,
+        .battleTvScore = 3,
     },
 
     [EFFECT_CRIMSON_MOON] = // FU: Crimson Moon (Lunacrim)

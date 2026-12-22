@@ -3595,6 +3595,26 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 effect++;
             }
             break;
+        case ABILITY_FOUNDATION: // FU: Bibuilder, de eerste laag van de dam ligt er al
+            if (shouldAbilityTrigger && gBattleMons[battler].volatiles.stockpileCounter == 0)
+            {
+                gBattleMons[battler].volatiles.stockpileCounter = 1;
+                gBattleMons[battler].volatiles.beaverDam = TRUE;
+                gEffectBattler = gBattlerAbility = battler;
+                if (gBattleMons[battler].statStages[STAT_DEF] < MAX_STAT_STAGE)
+                {
+                    gBattleMons[battler].volatiles.stockpileDef++;
+                    SetStatChange(battler, STAT_DEF, 1);
+                }
+                if (gBattleMons[battler].statStages[STAT_SPDEF] < MAX_STAT_STAGE)
+                {
+                    gBattleMons[battler].volatiles.stockpileSpDef++;
+                    SetStatChange(battler, STAT_SPDEF, 1);
+                }
+                BattleScriptCall(BattleScript_FoundationActivates);
+                effect++;
+            }
+            break;
         case ABILITY_CAFFEINE_KICK: // FU: Guaraneye-lijn
             if (shouldAbilityTrigger && CompareStat(battler, STAT_SPEED, MAX_STAT_STAGE, CMP_LESS_THAN, gLastUsedAbility))
             {
@@ -6555,6 +6575,10 @@ static inline u32 CalcMoveBasePower(struct DamageContext *ctx)
     case EFFECT_SPIT_UP:
         basePower = 100 * gBattleMons[battlerAtk].volatiles.stockpileCounter;
         break;
+    case EFFECT_DEMOLITION: // FU: alleen lagen van een Beaver Dam tellen, niet die van Stockpile
+        if (gBattleMons[battlerAtk].volatiles.beaverDam)
+            basePower += 30 * gBattleMons[battlerAtk].volatiles.stockpileCounter;
+        break;
     case EFFECT_REVENGE:
         if (gProtectStructs[battlerAtk].revengeDoubled & 1u << battlerDef)
             basePower *= 2;
@@ -6566,6 +6590,10 @@ static inline u32 CalcMoveBasePower(struct DamageContext *ctx)
         break;
     case EFFECT_ECLIPSE: // Project Grounded: Solrock overdag, Lunatone 's nachts
         if (IsEclipseTimeBoosted(GetCategoryBasedOnStats(battlerAtk) == DAMAGE_CATEGORY_PHYSICAL, GetTimeOfDay()))
+            basePower = basePower * 3 / 2;
+        break;
+    case EFFECT_ZENITH: // FU: Sunova, in de zon (of met Mega Sol) x1,5
+        if (GetAttackerWeather(ctx->holdEffects[ctx->battlerAtk], ctx->abilities[ctx->battlerAtk], ctx->weather) & B_WEATHER_SUN)
             basePower = basePower * 3 / 2;
         break;
     case EFFECT_CRIMSON_MOON: // FU: Lunacrim, 's nachts x1,5 (de maankant van Eclipse)

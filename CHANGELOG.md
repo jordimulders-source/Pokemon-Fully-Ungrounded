@@ -7525,3 +7525,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Maat 1–3 ongewijzigd. Vanaf het eind van maat 3: gloeiende barsten langs haar eigen omtrek, het gesteente brokkelt van onder naar boven af, haar armen komen omhoog, de sneeuw glijdt van haar kap, en in de schaduw gaan haar ogen langzaam open. De chakana staat als stralenkrans achter haar hoofd. Nog steeds 8,3 s.
 - Zij is niet hertekend: het gekozen model (`gemini_gekozen_r7.png`) 1:1 op zijn eigen raster (199 breed). Afwijking: het gezicht ligt in de schaduw en de lijnen onder de neus zijn weg (Claude; de eindsprite heeft daar ook een ander gezicht).
 - Emulator: geen weggevallen beelden in beeld, kaart en speler na het gevecht goed. Game en battle sim bouwen; ±14,8 MB vrij. Video: `docs/concept/intros/mamallpa/r2/`.
+
+### [v.0.0.1653] - Abra-lijn (regional): Prankster, stats, evoluties en Pokédex
+- Jordi: "Prankster bedoelde ik, rest akkoord met Pick a Card. Prankster enige ability ook voor Kadabra." Pick a Card vervalt ("te zwak en te random").
+- In de ROM en de battle sim: Abra 45/20/35/90/60/65 (315), Kadabra 45/35/40/105/65/115 (405), Alakazam 60/50/60/115/90/130 (505, HP/Atk/Def/SpA/SpD/Spe); lv 16 en 37; Drifter / Apprentice / Charlatan; maten en technische velden van het origineel; Pokédex.
+- Voorstellen ability Abra, signature met kaarten, learnsets, TM's en egg moves in `POKEMON.md` → Abra-lijn (open).

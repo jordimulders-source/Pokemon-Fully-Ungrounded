@@ -7733,3 +7733,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1700] - Gevechtsinterface: richting B gekozen, ronde 2 (type en font, schetsen)
 - Jordi: "Ik houd van kleur dus vind die zwarte tof." Drie manieren om het type te tonen (symbool per knop, naamplaatje, symbool + inforegel) en drie fonts (huidig, vet, vette hoofdletters) in `docs/concept/interface/r2/`. Nog niets in de code.
+
+### [v.0.0.1701] - Gevechtsinterface: eigen, donkere interface in de ROM
+- Jordi: "Ja, bouw het symbool plus inforegel met die fontmix, a wel het netst he qua font".
+- **Actiemenu:** vier gekleurde knoppen op een rij (Battle, Pokémon, Bag, Run); links/rechts (of omhoog/omlaag) erdoorheen, B naar Run blijft.
+- **Moves:** elke knop in de kleur van het type met het typesymbool; erboven een inforegel met type, categorie, power, effectiviteit (groen/rood) en PP (kleurt bij weinig PP). Nieuw symbool voor Cosmic (ringplaneet).
+- **Healthboxes:** donkere vakken tegen de schermrand, HP-balk van 48 naar 96 pixels, exp-balk over de hele onderrand, status tussen naam en level. In dubbelgevechten wisselt Start nog steeds tussen balk en cijfers.
+- Berichten, ja/nee, level-up en move-info (L) in dezelfde stijl; ook evolutie, ei uitbroeden en ruilen (zelfde tekstvak).
+- **Font:** vet op de knoppen, het gewone font voor de rest. Omschakelen: `FU_BUTTON_FONT_BOLD` in `include/fu_battle_ui.h`; beide in `docs/concept/interface/r3/knopfont_vet_en_dun.png`.
+- Code: `src/fu_battle_ui.c`; graphics en fonts uit `tools/grounded/gevechtsinterface.py`. Geldt ook voor de battle sim.

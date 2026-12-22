@@ -425,6 +425,7 @@ static bool32 SimIsBuildableSpecies(u32 species)
         return FALSE;
     forms = info->formSpeciesIdTable;
     if (forms != NULL && forms[0] != species
+     && species != SPECIES_ORICORIO_SAMBA && species != SPECIES_ORICORIO_TANGO && species != SPECIES_ORICORIO_CUMBIA
      && !info->isAlolanForm && !info->isGalarianForm && !info->isHisuianForm && !info->isPaldeanForm)
         return FALSE;
     return TRUE;

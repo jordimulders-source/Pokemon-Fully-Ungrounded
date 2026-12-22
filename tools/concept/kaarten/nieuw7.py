@@ -102,7 +102,7 @@ def delen(n):
             if bin_((x,y)) and (x,y-q.a0) not in dd: q.geb[1][y-q.a0,x]=True
         q.gebouwen=[(a,int(x),int(y-q.a0)) for a,x,y in k.gebouwen if (x,y-q.a0) in dd]
         q.borden=[lokaal(c) for c,u in bord if u in q.uit]; q.bordnaar=[u for c,u in bord if u in q.uit]; q.npc=[]; q.off=(0,0)
-        ps=k.p[q.a0:q.b0]; na=(sh(ps,1,0)|sh(ps,-1,0)|sh(ps,0,1)|sh(ps,0,-1)) if ps.any() else np.ones_like(ps); uc=[c for cs in q.uit.values() for c in cs]+sorted(dd)
+        ps=k.p[q.a0:q.b0]; na=(sh(ps,1,0)|sh(ps,-1,0)|sh(ps,0,1)|sh(ps,0,-1)) if ps.any() else np.ones_like(ps); uc=[c for cs in q.uit.values() for c in cs]+sorted(dd)+q.items+[(x+i,y+1) for x,y in q.borden for i in (0,)]
         cs=[c for c in sorted(los) if na[c[1],c[0]] and not ps[c[1],c[0]] and G_[c[1],c[0]] in(0,MBN['MB_CAVE'],MBN['MB_NO_SURFACING']) and E[c[1],c[0]] and all(abs(c[0]-a)+abs(c[1]-b)>4 for a,b in uc)]; r.shuffle(cs); m=[]
         while cs and len(m)<9: c=max(cs,key=lambda c:min([abs(c[0]-a)+abs(c[1]-b) for a,b in m] or [0])) if m else cs[0]; m.append(c); cs.remove(c)
         q.mens=m; q.randc=RAND.get(n); q.y0=0; q.nr7=True

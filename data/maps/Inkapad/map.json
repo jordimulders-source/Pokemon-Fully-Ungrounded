@@ -17,7 +17,7 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN",
-      "x": 6,
+      "x": 9,
       "y": 55,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
@@ -30,9 +30,9 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(NATU)",
-      "x": 38,
-      "y": 43,
-      "elevation": 5,
+      "x": 14,
+      "y": 10,
+      "elevation": 7,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
@@ -43,9 +43,9 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HIKER",
-      "x": 29,
-      "y": 12,
-      "elevation": 7,
+      "x": 33,
+      "y": 29,
+      "elevation": 5,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,

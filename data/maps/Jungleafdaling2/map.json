@@ -17,9 +17,9 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
-      "x": 14,
-      "y": 30,
-      "elevation": 11,
+      "x": 25,
+      "y": 11,
+      "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
@@ -30,9 +30,9 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(TOUCANNON)",
-      "x": 30,
-      "y": 9,
-      "elevation": 3,
+      "x": 14,
+      "y": 30,
+      "elevation": 11,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,

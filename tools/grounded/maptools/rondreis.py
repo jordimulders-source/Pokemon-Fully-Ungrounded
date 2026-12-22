@@ -27,7 +27,9 @@ def ga(n,w):
     x,y=w['x'],w['y']; r=richting(n,x,y); 
     if r=='UP' and not pijl(n,x,y): 
         if not l.loop((x,y+1)): return None
-    elif not l.loop((x,y)): return None
+    else:
+        buren=[(t['x'],t['y']) for t in info(n)[0]['warp_events'] if (t['dest_map'],t['dest_warp_id'])==(w['dest_map'],w['dest_warp_id']) and l.weg((t['x'],t['y']))]   # brede uitgang: elke cel is goed
+        if not l.loop((x,y) if l.weg((x,y)) or not buren else buren[0]): return None
     if l.plek()[0]==n: l.e.press(r,hold=20,after=150)
     else: l.e.run(150)
     return l.plek()[0]

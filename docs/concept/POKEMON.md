@@ -126,7 +126,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Bestaande legendaries: voorlopig alleen Mew, Mewtwo en Zarude** (Jordi, 22 okt: de meeste legendaries komen niet in deze game).
 - In het verhaal worden de legendaries woedend door de vernietiging van de natuur (zie `VERHAAL.md`).
 - **Trionaam (Jordi, 18 dec): "Realm Trio"** (Kunturay, Pumakay, Yakuray; Mamallpa los). Zie NAMEN.md.
-- **Gevechtsintro Mamallpa (22 dec), r1, wacht op Jordi:** Jordi: "Bouw een gevechtsintro voor Mamallpa, die duidelijk pas bij haar pachamama status". Vier maten van haar thema: de wereld sluit in een chakana, haar berg groeit uit de aarde, nacht wordt dag en alles bloeit, drie treden licht (goud/groen/blauw = Realm Trio). Beeldkeuzes zijn van Claude. Video `intros/mamallpa/r1/`, code `src/data/mamallpa_intro.h`.
+- **Gevechtsintro Mamallpa (22 dec), r1, wacht op Jordi:** Jordi: "Bouw een gevechtsintro voor Mamallpa, die duidelijk pas bij haar pachamama status". Vier maten van haar thema: de wereld sluit in een chakana, haar berg groeit uit de aarde, nacht wordt dag en alles bloeit, drie treden licht (goud/groen/blauw = Realm Trio). Beeldkeuzes zijn van Claude. Video `intros/mamallpa/r1/`, code `src/data/mamallpa_intro.h`. Jordi over r1: "Hij is prachtig", maar het moet duidelijk zijn "dat de berg Mamallpa is". **r2 (wacht op Jordi):** barsten, armen, sneeuw van haar kap en ogen die opengaan ("Ja akkoord" op dat voorstel), haar vorm 1:1 uit het gekozen model r7; video `intros/mamallpa/r2/`.
 - **Pacha-kwartet (Jordi, 27 nov):** "nee legendaries komen niet in de parties van gyms of E4. We geven geen pokemon van deze 4 cosmic want ze zijn juist aards." "Ze moeten echt ook als legendaries ogen, zoals de box legendaries uit andere games." Werkwijze: eerst sparren over ontwerp en types per Pokémon, "daarna gaan we ze 1 voor 1 designen". Jordi (27 nov): "we gaan geen godenbeelden namaken, we maken pokemon he, net als dat groudon een behemoth is en kyogre een leviathan" (dus geen Virgen del Cerro-gestalte of Inti-masker). **Hanan Pacha (condor) = Fire/Flying** (Jordi, 27 nov: "condor fire/flying klinkt goed"). **Kay Pacha (poema) = Grass/Psychic** (Jordi, 27 nov: "Grass vind ik goed maar ik twijfel tussen rock en psychic"; daarna "psychic, wel veel zwaktes dan maar is niet anders"; Dark viel af: "maar dark is evil"). **Uku Pacha (slang) = Water/Ghost** (Jordi, 27 nov: "Water/Ghost goed"; driehoek Fire > Grass > Water); ontwerp: "anaconda, met 2 koppen en kleine vleugels", twee koppen aan de nek, lijf loopt uit in geest, "diepblauw en grijs tinten [...] maar geen grijze brei" (`sprites/uku_pacha/SPEC.md`). Nog open: Pachamama als wezen (opties: megatherium, kolossale lama/vicuña). Correctie: Amaru als thema van de Dragon-gym was nooit van Jordi ("Ik heb helemaal niet gezegd dat een gym een Amaru thema krijgt").
 
 ## Overige fakemon (besloten)
@@ -1151,7 +1151,16 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Pokédex Abra: "It lives on the street without much / talent to speak of. It plays dead so / that nothing bothers to attack it."
   - Pokédex Kadabra: "Once its psychic powers awakened, it / became a stage magician. It performs / illusions, but swindles no one yet."
   - Pokédex Alakazam: "It swindles everyone it meets with its / cards and illusions. Few people have / ever managed to spot one."
-- **Open:** ronde 2; stats, evolutie, categorie en maten van ronde 1 (Jordi zei er niets over); daarna learnsets, TM's en egg moves.
+- **Gekozen (Jordi, 22 dec, letterlijk):** "Prankster bedoelde ik, rest akkoord met Pick a Card. Prankster enige ability ook voor Kadabra. Abra moet een andere ability, hij rent niet, hij ligt vooral, magic guard past ook niet want Abra heeft heen psychic krachten. Ben alleen nog niet eens met pick a card, te zwak en te random. Card is puur het bij effect dat de move heeft". In de ROM en de battle sim: Prankster als enige ability van Kadabra en Alakazam, stats A, lv 16 / 37, Drifter / Apprentice / Charlatan, maten, technische velden en Pokédex van ronde 2. Pick a Card vervalt.
+- **Voorstellen ronde 3 (Claude, 22 dec; keuze open):**
+  - Ability Abra: A **Play Dead** (nieuw; een klap die hem vanaf volle HP zou uitschakelen laat hem met 1 HP liggen, zoals Sturdy), B Comatose (bestaat; telt altijd als slapend, geen andere status), C Sturdy.
+  - Signature Alakazam: A **Card Trick** (Dark, special, 95, 100%, 10 PP; de kaarten zijn de aanval: toont de ene, raakt met de andere, dus altijd de laagste van Defense en Sp. Def), B **Stacked Deck** (Dark, special, 80, 100%, 10 PP; de kaart is het bijeffect maar gestoken, dus nooit willekeurig: bij de helft van zijn HP of minder harten, heelt de helft van de schade; anders schoppen, altijd een voltreffer).
+  - Learnset Abra (geen psychische moves, want geen krachten): 1 Endure, Sleep Talk · 5 Astonish · 10 Thief · 15 Snarl.
+  - Learnset Kadabra: 0 Confusion · 1 Confusion, Kinesis, Teleport, Snarl · 18 Psybeam · 21 Thunder Wave · 23 Taunt · 27 Dazzling Gleam · 30 Recover · 33 Psychic · 36 Dark Pulse · 40 Trick · 43 Encore · 46 Nasty Plot.
+  - Learnset Alakazam: 0 signature · 1 signature, Confusion, Kinesis, Teleport, Barrier, Encore, Snarl · 18 Psybeam · 21 Thunder Wave · 23 Taunt · 27 Dazzling Gleam · 30 Recover · 33 Psychic · 38 Dark Pulse · 42 Trick · 46 Nasty Plot · 50 Parting Shot · 54 Skill Swap · 58 Future Sight · 62 Transmutation.
+  - TM's Abra: Toxic, Hidden Power, Taunt, Protect, Return, Shadow Ball, Double Team, Facade, Secret Power, Rest, Dark Pulse, Snarl, Substitute, Knock Off, Fake Out. Kadabra ook: Calm Mind, Drain Punch, Sunny Day, Rain Dance, Light Screen, Reflect, Dazzling Gleam, Psychic, Nasty Plot, Trick Room, Shadow Siphon, Charge Beam, Thunder Wave, Will-O-Wisp, Energy Ball, Hex, Flash. Alakazam ook: Hyper Beam, Stored Power, Focus Blast.
+  - Egg moves: Encore, Barrier (van het origineel), Fake Tears, Switcheroo, Memento.
+- **Open:** ronde 3.
 
 ### Lotad-lijn (gaucho; Lotad → Lombre → Ludicolo, regional; Ground → Ground/Fighting → Ground/Fighting)
 - **Al besloten (9–26 nov, `sprites/lotad_regional/SPEC.md`; Jordi, letterlijk):** "een plant die gaucho is, geen kleding, geen accessoires" · "nee geen vierde fase" · "Gras en water gaat eruit" · "lombre en ludicolo zijn ground/fight" · Lombre "rechtop is prima want hij wordt fighting", ogen "zoals lombre maar dan wat bozer" · Ludicolo: "Waar lombre wat meer boos is, is deze heel comfortabel".
@@ -1273,6 +1282,23 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Categorie en maten: gelijk aan het origineel.
 - **Technisch:** de animatie van Revelation Dance is nu voor elke vorm geel; per type kleuren kan los hiervan.
 - **Open:** ronde 1 en de lore (Jordi); daarna Pokédex, learnsets, TM's en egg moves.
+
+### DJ Rotom (Rotom-vorm; Electric/Steel)
+- **Al besloten (22 okt–20 dec, `sprites/dj_rotom/SPEC.md`):** de boombox-vorm uit *Pokémon Pokopia*, extra Rotom-vorm naast de bestaande; Electric/Steel ("de speakerkast van metaal"); "hij hoort te zweven" (Jordi, 5 nov); eigen cry (remix van de Rotom-cry).
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** alle vijf apparaatvormen 50/65/107/105/107/86 (520), alleen Levitate, Plasma, 0,3 m / 0,3 kg, en dezelfde learnset als gewone Rotom. Vormwissel met een Key Item (Microwave Oven, Lawn Mower enz., ₽3000); de vorm leert dan zijn eigen move (Overheat, Hydro Pump, Blizzard, Air Slash, Leaf Storm).
+- **Technische velden (Claude, gelijk aan de andere vormen; nog niet in de ROM):** catch rate 45, EXP 182, EV Speed 1 / Sp. Atk 1, Medium Fast, genderloos (dus geen egg moves), Amorphous, 20 cycli, `enemyMonElevation` 6 (staat nu op 0, dus hij zweeft nog niet).
+- **Verdedigend (uit `types_info.h`):** ×4 van Cosmic, ×2 van Fire en Fighting; Ground zou ×4 zijn, maar Levitate maakt hem immuun; immuun voor Poison; Flying en Steel ×¼; Normal, Rock, Bug, Grass, Electric, Psychic, Ice, Dragon en Fairy ×½.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open, advies overal A):**
+  - Stats: A gelijk aan de andere vormen, 50/65/107/105/107/86 (520); B trager en harder, 60/55/107/120/107/71 (520).
+  - Abilities: A Levitate / Punk Rock (geluidsmoves ×1,3, halve schade van geluid; zonder Levitate is Ground wel ×4); B alleen Levitate, zoals de andere vormen.
+  - Eigen move (geleerd bij de vormwissel): A nieuwe move **Bass Drop** (Steel, special, 90, 100%, 10 PP, sound, beide tegenstanders; er is nog geen Steel-aanval met geluid); B Flash Cannon (bestaat al).
+  - Vormwissel: A nieuw Key Item **Boombox** (₽3000, werkt zoals de andere apparaten); B te vinden in de wereld, op een feest.
+  - Categorie: A Plasma (zoals alle Rotoms), B Stereo.
+  - Maten: 0,3 m / 0,3 kg, zoals alle Rotoms.
+  - Learnset: A die van Rotom met twee wissels: lv 35 Metal Sound (was Hex), lv 50 Overdrive (was Discharge); B precies die van Rotom.
+  - TM's: alles wat Rotom kan, plus Flash Cannon en Snarl.
+  - Lore en Pokédex (geen woorden van Jordi): A "Rotom slipped into a boombox and refuses / to leave. When it turns up the bass, the / whole street starts dancing, whether it / wants to or not." B "It takes no requests. It reads the mood / of the crowd, picks the next song itself / and sulks if anyone touches its volume / knob."
+- **Open:** alles hierboven; de verkoopplek van het item kan pas als de gebieden er zijn.
 
 ### Jynx (regional) (sirene; Smoochum → Jynx; Fairy/Dark)
 - **Al besloten (25 nov, `sprites/jynx_regional/SPEC.md`; Jordi, letterlijk):** "een regional form van jynx, gebaseerd op sirenes uit de odyssee"; "vogelvrouw, zoals in de odyssee"; Fairy/Dark; "Smoochum blijft gewoon" (Ice/Psychic, evolueert in deze Jynx). Geen nieuwe cry.

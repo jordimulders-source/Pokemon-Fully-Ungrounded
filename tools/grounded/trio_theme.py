@@ -127,7 +127,7 @@ class Band:
     def finish(self, loop, end):
         rnd = random.Random(2)
         for part in ('ira', 'arca', 'hoorn', 'tpt', 'str', 'char', 'strum', 'gtr2'):
-            for ev in self.a.parts[part]:
+            for ev in self.a.parts.get(part, []):
                 ev[3] = max(1, min(127, ev[3] + rnd.randint(-5, 5)))
         self.a.build(loop, end, ORDER)
 
@@ -500,7 +500,164 @@ def song_kern():
     ORDER = order
 
 
-SONGS = {'a': song_a, 'b': song_b, 'c': song_c, 'kern': song_kern}
+# ======================================================================================================================
+def song_d():
+    """D (634): compleet nummer uit de kern (22 dec, Jordi: "Het is lastig om echt goed te horen hoe het klinkt als het geen
+    geheel is"). E-mineur (kern 3 halve tonen lager, zodat de goedgekeurde intro ongewijzigd past), 160 -> 168 bpm.
+    Per deel een andere samenstelling: intro | X riff zonder melodie | T gitaar + zampoña's | N duet hoorn/strijkers,
+    Andes-slagwerk | Z niemand leidt | G twin-gitaarriff + trompet | O motief gaat rond | T2 omgewisseld, octaaf hoger."""
+    global ORDER
+    order = ORDER
+    tracks = [('pauk', 47, 108, 64, 'ds') if t[0] == 'strum' else t for t in TRACKS]
+    b = Band('vs_trio_d', 160, 16, [4, 6, 7, 9, 11, 0, 2])
+    a = b.a = Arr('vs_trio_d', 160, tracks)
+    ORDER = ['gtr', 'ira', 'arca', 'bass', 'str', 'hoorn', 'pauk', 'drum', 'tpt', 'gtr2', 'rl', 'bombo', 'koor', 'char', 'rh']
+    names = 'C C# D D# E F F# G G# A A# B'.split()
+
+    def tr(text, d=-3):
+        out = []
+        for tok in text.split():
+            nm, *ln = tok.split(':')
+            if nm != 'r':
+                k = p(nm) + d
+                nm = names[k % 12] + str(k // 12 - 1)
+            out.append(':'.join([nm] + ln))
+        return ' '.join(out)
+
+    # ---- intro 0-7: goedgekeurd (fu_themes.trio), noot voor noot; charango-rasgueo en -tokkel delen een spoor ----
+    old, orig = {}, Arr.build
+    Arr.build = lambda self, *x, **k: old.update(self.parts)
+    F.trio()
+    Arr.build = orig
+    end = a.t(8, 0)
+    for o, nw in {'zamp': 'ira', 'zamp2': 'arca', 'lead': 'gtr', 'strum': 'char', 'rl': 'rl', 'bass': 'bass', 'kick': 'drum',
+                  'snare': 'drum', 'bombo': 'bombo', 'chaj': 'chaj'}.items():
+        a.parts[nw] += [list(e) for e in old[o] if e[0] < end]
+    a.cc('char', 0, 'prog', 26)
+    a.cc('char', end, 'prog', 25)
+    a.cc('chaj', 0, 'prog', 123)
+    a.cc('chaj', a.t(4, 0), 'prog', 122)
+    a.parts['chaj'] += [[0, a.t(3, 12), 60, 76]]
+    a.tempo_changes = [(8, 168)]
+    X, T, N, Z, G, O, T2 = 8, 12, 20, 28, 36, 44, 48
+    END = T2 + 8
+
+    def bas(b0, lines, ln=1.7):
+        for i, t in enumerate(lines):
+            toks = t.split()
+            st = 16 // len(toks)
+            for k, nm in enumerate(toks):
+                if nm != '-':
+                    n = p(nm)
+                    b.n('bass', b0 + i, k * st, ln * st / 2, n if n >= 28 else n + 12, 114 if k in (0, 3) else 102)
+
+    def slag(b0, roots, vel=0):
+        """Pauken met een vast eigen figuur; gitaarstoten in de gaten van bas en pauken (roots: None = geen gitaar)."""
+        for i, r in enumerate(roots):
+            for pos, nm, v in ((0, 'E2', 118), (3, 'E2', 92), (6, 'B2', 108), (10, 'E2', 96), (12, 'D2', 104), (14, 'B2', 100)):
+                b.n('pauk', b0 + i, pos, 1.5, p(nm), v + vel)
+            if r:
+                for pos, ln, off in ((4, 1, 0), (5, 1, 0), (8, 2, 3 if r in ('E2', 'A2') else 0), (13, 1, 0)):
+                    b.n('rl', b0 + i, pos, ln * 0.8, p(r) + 12 + off, 108)
+
+    def kit(b0, n, drive=False):
+        for i in range(n):
+            b.hits('drum', b0 + i, KICK, [(0, 112), (6, 98), (10, 100)] + ([(3, 92), (8, 100), (14, 94)] if drive else []))
+            b.hits('drum', b0 + i, SNARE, [(4, 106), (12, 112)])
+            b.shake(b0 + i)
+
+    M1 = [tr(x) for x in ('D4:6 G4:6 A4:4', 'Bb4:12 A4:2 G4:2', 'G4:8 Bb4:8', 'C5:6 A4:6 F4:4',
+                          'Eb5:8 D5:4 C5:4', 'Bb4:12 G4:4', 'A4:6 C5:6 F5:4', 'D5:16')]
+    M2 = [tr(x) for x in ('r:4 D5:2 F5:1 G5:1 Bb5:2 G5:2 F5:4', 'G5:3 F5:1 D5:2 F5:2 G5:2 Bb5:2 D6:4',
+                          'Bb5:3 G5:1 F5:2 G5:2 Eb5:4 D5:2 Eb5:2', 'F5:3 G5:1 A5:2 C6:2 A5:4 G5:2 F5:2',
+                          'G5:3 F5:1 Eb5:2 G5:2 C6:4 Bb5:2 G5:2', 'Bb5:3 C6:1 Bb5:2 G5:2 F5:2 G5:2 Bb5:4',
+                          'A5:3 F5:1 G5:2 A5:2 C6:2 A5:2 F5:2 A5:2', 'D6:4 Bb5:2 A5:2 G5:2 F5:2 D5:2 F5:2')]
+    BAS = [tr(x) for x in ('G1 D2 F2 G2 D2 F2 Bb1 C2', 'G1 D2 F2 G2 Bb2 A2 F2 D2', 'Eb2 Bb1 Eb2 G2 F2 Eb2 D2 Bb1',
+                           'F1 C2 F2 A2 G2 F2 C2 A1', 'C2 G1 C2 Eb2 D2 C2 Bb1 G1', 'Eb2 Bb1 Eb2 G2 Bb2 G2 F2 Eb2',
+                           'F1 C2 F2 A2 C3 A2 G2 F2', 'G1 D2 G2 F2 D2 C2 Bb1 A1')]
+    ROOT = ['E2', 'E2', 'C2', 'D2', 'A2', 'C2', 'D2', 'E2']
+
+    # X: bas, pauken en gitaarstoten alleen; in maat 3-4 een korte roep
+    bas(X, BAS[:2] * 2)
+    slag(X, ['E2'] * 4)
+    kit(X + 2, 2)
+    b.sikuri(X + 3, ['r:4 E5:2 G5:2 A5:2 B5:2 D6:4'], 110, fourths=True)
+    # T: melodie 1 op gitaar, melodie 2 op zampoña's, even sterk
+    b.mel(T, M1, ('gtr', 0, 90, 0))
+    b.sikuri(T, M2, 116)
+    bas(T, BAS)
+    slag(T, ROOT)
+    kit(T, 8)
+    b.hits('drum', T, CRASH, [(0, 80)], 4)
+    # N: duet, geen gitaren en geen drumstel: hoorn en strijkers met elk een eigen melodie, charango, bombo; bas in kwarten
+    N1 = ['E4:4 G4:4 C5:8', 'B4:4 A4:4 F#4:8', 'F#4:6 B4:6 D5:4', 'E5:8 B4:8', 'C5:4 B4:4 G4:8', 'A4:6 D5:6 F#5:4', 'D5:12 B4:4',
+          'A4:12 r:4']
+    N2 = ['r:8 E5:2 D5:2 E5:2 G5:2', 'F#5:6 E5:2 D5:2 E5:2 F#5:4', 'D5:4 B4:4 F#5:2 E5:2 B4:4', 'G5:6 F#5:2 E5:2 G5:2 B5:4',
+          'E5:4 G5:4 C6:2 B5:2 G5:4', 'F#5:4 A5:2 F#5:2 D5:4 A5:4', 'B5:6 A5:2 G5:4 D5:4', 'F#5:4 E5:2 D5:2 A5:8']
+    b.mel(N, N1, ('hoorn', 0, 108, 0))
+    b.mel(N, N2, ('str', 0, 112, 0))
+    bas(N, ['C2 G2 E2 G1', 'D2 A1 F#2 A2', 'B1 F#2 D2 F#1', 'E2 B1 G2 E2', 'C2 E2 G2 E2', 'D2 F#2 A2 F#2', 'G1 B1 D2 G2', 'D2 A2 F#2 D2'], 1.8)
+    NCH = ['C', 'D', 'Bm', 'Em', 'C', 'D', 'G', 'D']
+    CHORD.setdefault('Bm', (11, (11, 2, 6)))
+    for i in range(8):
+        b.ost(N + i, NCH[i], [0, None, 1, 2, None, 1, 2, None], 57, 84, ('char',), acc=(0, 3))
+        b.hits('bombo', N + i, BOMBO, [(0, 116), (6, 84), (8, 104)], 2.5)
+        b.hits('bombo', N + i, ARO, [(3, 72), (11, 72), (14, 80)])
+        b.shake(N + i)
+    # Z: niemand leidt: charango in groepjes van drie, bas, pauken, korte zampoña-roepen, hoorn van onder
+    for i in range(8):
+        hi = tr(['G4 Bb4 D5', 'G4 Bb4 D5', 'F4 A4 C5', 'F4 A4 C5', 'G4 Bb4 Eb5', 'G4 Bb4 Eb5', 'A4 C5 F5', 'A4 C5 F5'][i]).split()
+        for k in range(16):
+            b.n('char', Z + i, k, 0.8, p(hi[k % 3 if k < 12 else [0, 2, 1, 2][k - 12]]), 116 if k in (0, 3, 6, 9, 12) else 92)
+        if i % 2 == 1:
+            b.n('ira', Z + i, 4, 1.7, p(['B5', 'A5', 'G5', 'A5'][i // 2]), 112)
+            b.n('arca', Z + i, 6, 1.7, p(['G5', 'F#5', 'E5', 'F#5'][i // 2]), 112)
+            b.n('ira', Z + i, 10, 4, p(['E5', 'D5', 'C5', 'D5'][i // 2]), 112)
+        if i >= 4:
+            b.n('hoorn', Z + i, 0, 15, p(['G3', 'C4', 'D4', 'F#4'][i - 4]), 88 + i * 3)
+    bas(Z, [tr(x) for x in ('G1 G1 D2 G1 F2 G1 D2 Bb1', 'G1 G1 D2 G1 Bb2 A2 F2 D2', 'F1 F1 C2 F1 Eb2 F1 C2 A1', 'F1 F1 C2 F1 A2 G2 Eb2 C2',
+                            'Eb2 Bb1 Eb2 G2 Eb2 D2 Bb1 G1', 'Eb2 Bb1 Eb2 G2 Bb2 A2 G2 Eb2', 'F1 C2 F2 C2 A2 F2 C2 A1',
+                            'F1 G1 A1 Bb1 C2 D2 Eb2 F2')])
+    slag(Z, [None] * 8)
+    b.roll(Z + 7, 8)
+    # G: de gitaren zelf zijn de riff (twee stemmen in tertsen), de trompet zingt er lang overheen; bas springt in octaven
+    GR = ['E4:2 E4:1 G4:1 A4:2 G4:2 B4:4 A4:2 G4:2', 'E4:2 E4:1 G4:1 A4:2 B4:2 D5:4 B4:4',
+          'C4:2 C4:1 E4:1 F#4:2 E4:2 G4:4 F#4:2 E4:2', 'D4:2 D4:1 F#4:1 A4:2 F#4:2 D5:4 A4:4']
+    GR += GR[:2] + ['C5:2 C5:1 B4:1 A4:2 G4:2 A4:4 B4:2 C5:2', 'D5:2 D5:1 C5:1 B4:2 A4:2 F#4:4 D4:4']
+    GT = ['E5:12 D5:4', 'B4:16', 'E5:8 G5:8', 'F#5:12 E5:2 D5:2', 'E5:12 D5:4', 'G5:8 B5:8', 'A5:6 F#5:6 E5:4', 'F#5:8 A5:8']
+    b.mel(G, GR, ('gtr', 0, 92, 0), ('gtr2', 0, 88, 2))
+    b.mel(G, GT, ('tpt', 0, 116, 0))
+    bas(G, ['E1 - E2 E1 - E1 D2 E2', 'E1 - E2 E1 - G1 A1 B1', 'C2 - C2 G1 - C2 B1 G1', 'D2 - D2 A1 - D2 E2 F#2',
+            'E1 - E2 E1 - E1 D2 E2', 'E1 - E2 E1 - G1 A1 B1', 'A1 - A2 A1 - G1 A1 B1', 'D2 - D2 A1 - A1 B1 C2'])
+    kit(G, 8, drive=True)
+    b.hits('drum', G, CRASH, [(0, 80)], 4)
+    # O: de kop van melodie 1 gaat rond (hoorn, zampoña's, trompet, allen), pauken; stop vóór het laatste refrein
+    b.mel(O, ['B3:6 E4:6 F#4:4'], ('hoorn', 0, 112, 0))
+    b.sikuri(O + 1, ['B4:6 E5:6 G5:4'], 114, fourths=True)
+    b.mel(O + 2, ['D5:6 G5:6 A5:4'], ('tpt', 0, 114, 0), ('hoorn', -12, 104, 0))
+    b.mel(O + 3, ['B5:3 B5:3 A5:6 r:4'], ('str', 0, 114, 0), ('tpt', -12, 106, 0), ('gtr', -12, 92, 0))
+    slag(O, [None] * 3)
+    bas(O, ['E1 - - - E1 - G1 A1', 'E1 - - - E1 - G1 B1', 'G1 - - - G1 - A1 B1'])
+    for i in range(3):
+        b.pad('koor', O + i, ('Em', 'Em', 'G')[i], (0, 2), 52, 78 + i * 10)
+    b.n('bass', O + 3, 0, 2.5, p('G1'), 116); b.n('bass', O + 3, 3, 2.5, p('G1'), 112); b.n('bass', O + 3, 6, 5, p('D2'), 116)
+    b.hits('drum', O + 3, KICK, [0, 3, 6])
+    b.hits('drum', O + 3, SNARE, [(0, 110), (3, 110), (6, 112), (12, 92), (13, 98), (14, 106), (15, 114)])
+    # T2: laatste refrein: strijkers melodie 1 een octaaf hoger, gitaar melodie 2 een octaaf lager, hoorn een derde lijn
+    H3 = ['r:8 G4:4 F#4:4', 'E4:8 D4:4 B3:4', 'C4:4 E4:4 G4:8', 'F#4:8 A4:8', 'E4:4 A4:4 C5:8', 'G4:4 E4:4 C4:8', 'D4:8 A4:4 F#4:4', 'G4:8 B4:8']
+    b.mel(T2, M1, ('str', 12, 120, 0))
+    b.mel(T2, M2, ('gtr', -12, 98, 0))
+    b.mel(T2, H3, ('hoorn', 0, 92, 0))
+    bas(T2, BAS)
+    slag(T2, [None] * 8)
+    kit(T2, 8, drive=True)
+    b.hits('drum', T2, CRASH, [(0, 84)], 4)
+    b.roll(END - 1, 12)
+    b.finish(X, END)
+    ORDER = order
+
+
+SONGS = {'a': song_a, 'b': song_b, 'c': song_c, 'kern': song_kern, 'd': song_d}
 if __name__ == '__main__':
     for k in sys.argv[1:] or SONGS:
         SONGS[k]()

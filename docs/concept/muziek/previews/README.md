@@ -245,3 +245,6 @@ Indeling in `docs/concept/MUZIEK.md`.
 
 ## fu_vs_trio_nieuw_m2.mp3: Realm Trio M ronde 2 (643, 22 dec)
 Zonder het riffdeel na de intro; `docs/concept/MUZIEK.md`.
+
+## fu_vs_trio_nieuw_n.mp3: Realm Trio N, een boog met climax (644, 22 dec)
+Indeling in `docs/concept/MUZIEK.md`.

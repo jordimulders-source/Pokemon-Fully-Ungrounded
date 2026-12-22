@@ -1859,7 +1859,246 @@ def song_m():
     ORDER = order
 
 
-SONGS = {'m': song_m, 'l': song_l, 'k': song_k, 'j': song_j, 'i': song_i, 'h': song_h, 'g': song_g, 'f': song_f, 'a': song_a, 'b': song_b, 'c': song_c, 'kern': song_kern, 'd': song_d, 'e': lambda: song_d(heel=True)}
+def song_n():
+    """N (644). Jordi over M ronde 2 (22 dec): "tot 20 sec is het goed en daarna wordt het onsamenhangend, telkens een paar
+    deuntjes gespeeld door andere instrumenten, het is geen samenhangend nummer, het bouwt nergens naar op, voelt niet als een
+    legendary theme". Tot 20 s gelijk aan M. Daarna een doorlopende melodie van 32 maten door steeds hetzelfde ensemble (fluiten
+    boven, strijkers een octaaf lager, tweede stem eronder), een vast gitaarpatroon, en alleen lagen erbij:
+    Jordi: "de meeste legendary themes bouwen op naar iets rond de minuut waar er een flinke climax in komt" (Regi's, dogs,
+    Giratina; gemeten met boog_studie.py: eerst een dal van 30-45%, dan de klim).
+    Opzet na 0:20 volgens Deoxys (Jordi: "kijk vooral naar deoxys", "die doet het uitstekend"): een loopje (gedempte gitaar +
+    PSG) dat nooit stopt en alleen van toon verandert, met daarover lange noten.
+    Vorm volgens Jordi: hoofdmelodie, die ontwikkelt, climax "rond de 50sec-1 minuut", "dan even tot rust", "dan hoor je de
+    melodie op een andere manier terugkomen en dan krijg je een soort reset".
+    A2 thema | V hetzelfde thema een toon hoger (F#m), fluiten een kwint boven de strijkers | H 0:34 thema nog een keer op volle
+    sterkte (Am), dan slagen samen (Bm) als aanloop | T climax 0:45-0:59 (Em): de roep op halve snelheid | Q rust: loopje, pauken, lange noten | R de roep terug met
+    andere akkoorden, eerst kaal, dan met de motor | S stop, reset naar A2."""
+    global ORDER
+    order = ORDER
+    b = Band('vs_trio_n', 160, 16, [4, 6, 7, 9, 11, 0, 2])
+    a = b.a = Arr('vs_trio_n', 160, [
+        ('gtr', 29, 106, 64, 'ds'), ('rl', 34, 98, 30, 'ds'), ('rh', 36, 80, 98, 'ds'), ('mute', 32, 100, 44, 'ds'),
+        ('koor', 52, 104, 64, 'ds'), ('str', 48, 92, 76, 'ds'), ('str2', 48, 86, 44, 'ds'), ('ira', 75, 100, 34, 'ds'),
+        ('arca', 75, 98, 94, 'ds'), ('char', 25, 84, 88, 'ds'), ('pauk', 46, 112, 64, 'ds'), ('bass', 33, 108, 64, 'ds'),
+        ('drum', 127, 106, 64, 'drum'), ('bombo', 127, 110, 60, 'drum'), ('chaj', 122, 44, 80, 'psg'), ('puls', 82, 52, 44, 'psg')])
+    ORDER = ['drum', 'rl', 'rh', 'gtr', 'mute', 'bass', 'pauk', 'ira', 'str', 'str2', 'arca', 'koor', 'char', 'bombo']
+    old, orig = {}, Arr.build
+    Arr.build = lambda self, *x, **k: old.update(self.parts)
+    F.trio()
+    Arr.build = orig
+    end = a.t(8, 0)
+    for o, nw in {'zamp': 'ira', 'zamp2': 'arca', 'lead': 'gtr', 'strum': 'char', 'rl': 'rl', 'bass': 'bass', 'kick': 'drum',
+                  'snare': 'drum', 'bombo': 'bombo', 'chaj': 'chaj'}.items():
+        a.parts[nw] += [list(e) for e in old[o] if e[0] < end]
+    for part, t, v in (('rl', 0, 31), ('pauk', 0, 47), ('char', 0, 26), ('char', end, 25), ('chaj', 0, 123), ('chaj', a.t(4, 0), 122), ('gtr', end, 35), ('pauk', end, 46),
+                       ('rl', end, 34)):
+        a.cc(part, t, 'prog', v)
+    a.parts['chaj'] += [[0, a.t(3, 12), 60, 76]]
+    a.tempo_changes = [(8, 172)]
+    A2, V, H, T, Q, R, S = 8, 16, 24, 32, 42, 46, 54     # thema, toon hoger, slagen, climax (0:45), rust, terugkeer, stop
+    END = S + 1
+    BEND = {'gtr': [], 'rl': [], 'rh': []}
+
+    def buig(part, bar, pos, van, duur, stappen=5):
+        """Van `van` halve tonen naar 0 in `duur` 16en (slide of opgetrokken snaar)."""
+        t0 = a.t(bar, pos)
+        for k in range(stappen + 1):
+            BEND[part].append((t0 + int(duur * F.S * k / stappen), van * (1 - k / stappen)))
+
+    def riff(b0, lines, vel=108, kaal=()):
+        """'E2:2' = open powerchord, 'm' = gedempte 16e op de laatst genoemde grondtoon van de maat, 'r:n' = rust.
+        kaal = maten zonder kwint: daar speelt het blok de kwinten al (stemmen)."""
+        for i, t in enumerate(lines):
+            pos, ped = 0, None
+            for tok in t.split():
+                if tok == 'm':
+                    b.n('mute', b0 + i, pos, 0.8, ped + 12, vel - (10 if pos % 2 else 2))
+                    pos += 1
+                    continue
+                nm, d = tok.split(':')
+                d = int(d)
+                if nm != 'r':
+                    x = p(nm)
+                    ped = ped or x
+                    v = vel + (8 if pos % 8 == 0 else 0)
+                    b.n('rl', b0 + i, pos, d * 0.92, x + 12, v)
+                    if i not in kaal:
+                        b.n('rh', b0 + i, pos, d * 0.92, x + 7, v - 10)
+                    if d >= 4 and pos == 0:
+                        for part in ('rl', 'rh'):
+                            buig(part, b0 + i, pos, -2, 0.8, 4)
+                pos += d
+            assert pos == 16, (pos, t)
+
+    EM, EE = 'E2:2 m m G2:2 A2:2 B2:2 m m A2:2 G2:2', 'E2:4 m m E2:2 m m E2:2 G2:2 A2:2'
+    CC, AM = 'C3:4 m m C3:2 m m C3:2 B2:2 G2:2', 'A2:2 m m C3:2 D3:2 E3:2 m m D3:2 C3:2'
+    BAS = {'E': 'E1 E1 B1 E1 G1 E1 B1 G1', 'C': 'C2 C2 G1 C2 E2 D2 C2 B1', 'A': 'A1 A1 E2 A1 C2 A1 E2 C2',
+           'B': 'B1 B1 F#1 B1 D2 B1 F#1 A1',
+           'G': 'G1 G1 D2 G1 B1 D2 G2 D2', 'D': 'D2 D2 A1 D2 F#2 D2 A1 B1'}
+
+    GR = {'E': 'E2', 'C': 'C3', 'G': 'G2', 'D': 'D3', 'A': 'A2', 'B': 'B2'}
+
+    def slag(r, soort='vol'):
+        """Een vast gitaarpatroon voor het hele nummer, alleen de grondtoon beweegt mee."""
+        x = GR[r]
+        return {'dicht': f'{x}:2 m m m m m m {x}:2 m m m m m m', 'vol': f'{x}:4 m m {x}:2 m m m m {x}:2 m m',
+                'open': f'{x}:6 m m {x}:4 m m m m'}[soort]
+
+    def motor(b0, roots, stop=(), snare=None, snel=False, kick=True):
+        """Het ritme dat het hele nummer doorloopt: bas in achtsten, pauken in twee tonen (zoals Groudon), vaste drums."""
+        for i, r in enumerate(roots):
+            if i in stop:
+                continue
+            for k, nm in enumerate(BAS[r].split()):
+                b.n('bass', b0 + i, k * 2, 1.7, p(nm), 116 if k in (0, 3, 6) else 102)
+            lo, hi = {'E': ('E2', 'B2'), 'C': ('C2', 'G2'), 'A': ('A2', 'E2'), 'G': ('G2', 'D2'), 'D': ('D2', 'A2'), 'B': ('B1', 'F#2')}[r]
+            for pos in range(0, 16, 2):
+                b.n('pauk', b0 + i, pos, 1.2, p(hi if pos in (2, 8, 14) else lo), 120 if pos == 0 else 108 if pos in (6, 12) else 94)
+            if kick:
+                b.hits('drum', b0 + i, KICK, [(k, 112 if k in (0, 8) else 96) for k in
+                                              ((0, 2, 3, 6, 8, 10, 11, 14) if snel else (0, 3, 6, 10, 11))])
+            if snare is None or i in snare:
+                b.hits('drum', b0 + i, SNARE, [(4, 112), (12, 114)])
+            b.shake(b0 + i)
+
+    def blok(b0, hoog, laag, vel=116, fluit=True):
+        """Strijkers en fluiten samen, zelfde ritme, twee stemmen; fluiten een octaaf hoger."""
+        b.mel(b0, hoog, ('str', 0, vel, 0), *([('ira', 12, vel - 4, 0)] if fluit else []))
+        b.mel(b0, laag, ('str2', 0, vel - 6, 0), *([('arca', 12, vel - 10, 0)] if fluit else []))
+
+    def crash(bar):
+        b.hits('drum', bar, CRASH, [(0, 96)], 4)
+
+    # A2: direct na de intro (Jordi, 22 dec: "wat begint op 23 sec mag meteen na de intro komen"); noot voor noot zoals L maat 16-19 (Jordi: "waar het juist wel weer werkt")
+    riff(A2, ['E2:4 r:12', 'r:16', 'G2:4 r:12', 'r:16'], 100)
+    for i, ch in enumerate(('Em', 'C', 'G', 'D')):
+        b.ost(A2 + i, ch, [None, None, 1, None, 2, None, 1, None], 57, 92, ('char',), acc=(2,))
+        for k, nm in enumerate(BAS['ECGD'[i]].split()):
+            b.n('bass', A2 + i, k * 2, 1.7, p(nm), 116 if k in (0, 3, 6) else 102)
+        for pos, v in ((0, 122), (8, 108)):
+            b.n('pauk', A2 + i, pos, 1.6, p(('E2', 'C2', 'G2', 'D2')[i]), v)
+        b.hits('drum', A2 + i, KICK, [(k, 112 if k in (0, 8) else 96) for k in (0, 3, 6, 10, 11)])
+        b.hits('drum', A2 + i, SNARE, [(4, 112), (12, 114)])
+        b.shake(A2 + i)
+    b.mel(A2, ['E4:8 G4:8', 'G4:4 E4:4 C4:8', 'D4:8 G4:8', 'F#4:4 A4:4 D4:8'], ('str', 0, 92, 0))
+    b.mel(A2, F.TR_CALL[:2] + ['B5:6 A5:2 G5:4 A5:2 B5:2', 'F#5:8 A5:8'], ('ira', 0, 116, 0), ('koor', -12, 100, 0))
+    crash(A2)
+    # daarna neemt het ensemble over: strijkers de roep laag, fluiten alleen een kort antwoord in twee stemmen
+    riff(A2 + 4, ['E2:4 r:12', CC, 'A2:4 r:12', 'D3:4 r:12'], 104, kaal=(0, 2, 3))
+    motor(A2 + 4, 'ECAD')
+    b.mel(A2 + 4, ['E4:4 G4:2 A4:2 B4:4 A4:2 G4:2', 'E4:4 r:12', 'D4:4 E4:2 G4:2 A4:4 G4:2 E4:2', 'E4:8 F#4:4 A4:4'], ('str', 0, 116, 0))
+    b.mel(A2 + 4, ['B3:4 D4:2 E4:2 E4:4 E4:2 D4:2', 'C4:4 r:12', 'A3:4 B3:2 D4:2 E4:4 D4:2 B3:2', 'B3:8 D4:4 F#4:4'], ('str2', 0, 108, 0))
+    for i in (1,):
+        b.mel(A2 + 4 + i, ['r:6 G5:2 r:2 A5:2 G5:2 E5:2'], ('ira', 0, 112, 0))
+        b.mel(A2 + 4 + i, ['r:6 E5:2 r:2 E5:2 D5:2 B4:2'], ('arca', 0, 104, 0))
+
+    def lijn(b0, regels, vel=112, fluit=True, koor=False):
+        """De melodie, altijd door dezelfde groep: fluiten, strijkers een octaaf lager, tweede stem een terts eronder."""
+        b.mel(b0, regels, ('str', -12, vel + 4, 0), ('str2', -12, vel - 8, 2), *([('ira', 0, vel, 0)] if fluit else []),
+              *([('koor', -12, vel - 8, 0)] if koor else []))
+
+    MIN = 'E A B F# G#'.split()                              # mineur; C, D en G krijgen een kwint waar mineur de septiem heeft
+
+    def loop(b0, roots, vel=94, hoog=False, gitaar=True):
+        """Het loopje: noten en ritme van onze eigen riff EM (E . e e G A B e e A G), alleen de grondtoon beweegt. Alleen de
+        werkwijze komt van Deoxys, geen noten (Jordi: "niet kopieren he, ons ritme aanhouden")."""
+        for i, r in enumerate(roots):
+            lo = F.place(p(r + '4') % 12, 48)
+            t = [lo + o for o in ((0, 3, 5, 7) if r in MIN else (0, 2, 4, 7))]
+            for pos, k in zip((0, 2, 3, 4, 6, 8, 10, 11, 12, 14), (0, 0, 0, 1, 2, 3, 0, 0, 2, 1)):
+                if gitaar:
+                    b.n('mute', b0 + i, pos, 0.8, t[k], vel + (12 if pos in (0, 8) else 0))
+                b.n('puls', b0 + i, pos, 0.8, t[k] + (12 if hoog else 0), vel)
+
+    def drijf(b0, roots, bas=True, drums='vol', pauk=range(0, 16, 2)):
+        """Vaste bas, pauken en drums onder het loopje."""
+        for i, r in enumerate(roots):
+            lo, pl = F.place(p(r + '4') % 12, 28), F.place(p(r + '4') % 12, 36)
+            for k, o in enumerate((0, 0, 12, 0, 0, 10, 12, 7) if r in MIN else (0, 0, 12, 0, 0, 7, 12, 7)):
+                if bas:
+                    b.n('bass', b0 + i, k * 2, 1.7, lo + o, 118 if k in (0, 3, 6) else 104)
+            for pos in pauk:
+                b.n('pauk', b0 + i, pos, 1.2, pl + (7 if pos in (2, 8, 14) else 0), 120 if pos == 0 else 108 if pos in (6, 12) else 94)
+            if drums:
+                kick = (0, 2, 3, 6, 8, 10, 11, 14) if drums == 'snel' else (0, 3, 6, 10, 11)
+                b.hits('drum', b0 + i, KICK, [(k, 112 if k in (0, 8) else 96) for k in kick])
+                b.hits('drum', b0 + i, SNARE, [(4, 112), (12, 114)])
+            b.shake(b0 + i)
+
+    loop(A2 + 6, 'AD', 84)                                  # het loopje komt er zacht onder en stopt daarna niet meer
+    # V: hetzelfde thema, een toon hoger, strijkers met de fluiten er een kwint boven
+    V1 = ['F#4:4 A4:2 B4:2 C#5:4 B4:2 A4:2', 'F#4:16', 'E4:4 F#4:2 A4:2 B4:4 A4:2 F#4:2', 'F#4:16']
+    V2 = ['C#5:4 E5:2 F#5:2 G#5:4 F#5:2 E5:2', 'C#5:16', 'B4:4 C#5:2 E5:2 F#5:4 E5:2 C#5:2', 'C#5:16']
+    for k in (0, 4):
+        b.mel(V + k, V1, ('str', 0, 120, 0), *([('koor', 0, 100, 0)] if k else []))
+        b.mel(V + k, V2, ('ira', 0, 112, 0))
+    loop(V, ['F#'] * 8)
+    drijf(V, ['F#'] * 8)
+    riff(V, ['F#2:6 r:10', 'r:16'] * 4, 104)
+    crash(V)
+    b.roll(V + 7, 8, 66)
+    # H (0:34): Jordi over Deoxys: "35 sec is idd nog de melodie 1 keer op de climax en dan rond 45 sec de ultieme climax".
+    # Vier maten het thema, weer hoger (Am), met powerchords; dan vier maten slagen, iedereen in hetzelfde ritme (Bm)
+    b.mel(H, ['A4:4 C5:2 D5:2 E5:4 D5:2 C5:2', 'A4:16', 'G4:4 A4:2 C5:2 D5:4 C5:2 A4:2', 'A4:16'], ('str', 0, 124, 0), ('koor', 0, 106, 0))
+    b.mel(H, ['E5:4 G5:2 A5:2 B5:4 A5:2 G5:2', 'E5:16', 'D5:4 E5:2 G5:2 A5:4 G5:2 E5:2', 'E5:16'], ('ira', 0, 118, 0))
+    riff(H, ['A2:6 r:2 A2:4 r:4', 'A2:6 r:2 A2:4 G2:4', 'A2:6 r:2 A2:4 r:4', 'A2:3 A2:3 A2:2 r:8'], 114, kaal=(0, 2))
+    loop(H, 'AAAA', 104, gitaar=False)
+    drijf(H, 'AAAA', drums='snel')
+    crash(H)
+    b0, r = H + 4, 'B'
+    for i, t in enumerate(['B4:4 D5:2 E5:2 F#5:4 r:4', 'D5:4 E5:2 F#5:2 A5:4 r:4', 'B4:4 D5:2 E5:2 F#5:2 E5:2 F#5:4',
+                           'A5:4 A5:4 A5:2 A5:2 A5:2 A5:2']):
+        for pos, d, nt in b.parse(t):                       # de kop van de roep als korte slagen, iedereen samen
+            for part, sh, v in (('ira', 0, 118), ('str', -12, 124), ('rl', -12, 114), ('rh', -17, 102)):
+                b.n(part, b0 + i, pos, d * 0.7, nt + sh, v)
+    loop(b0, [r] * 4, 104, gitaar=False)
+    drijf(b0, [r] * 4, pauk=(0, 4, 8, 12))
+    crash(b0)
+    b.roll(H + 7, 8, 70)
+    # T: de climax. De roep op halve snelheid; daaronder loopt alles door
+    lijn(T, ['E5:8 G5:4 A5:4', 'B5:8 A5:4 G5:4', 'E5:16', 'F#5:8 G5:4 A5:4', 'B5:8 G5:4 A5:4', 'A5:8 F#5:8', 'G5:8 A5:4 B5:4',
+             'A5:12 F#5:4', 'G5:8 F#5:8', 'E5:16'], 110, koor=True)
+    riff(T, [f'{GR[r]}:6 r:2 {GR[r]}:4 r:4' for r in 'EGCDEDCDCE'], 106, kaal=range(10))
+    loop(T, 'EGCDEDCDCE', 96, hoog=True)
+    drijf(T, 'EGCDEDCDCE', drums='snel')
+    for k in (0, 4, 8):
+        crash(T + k)
+    # Q: rust. Loopje en pauken blijven, bas en drums weg, lange lage noten
+    b.mel(Q, ['E4:16', 'F#4:16', 'G4:16', 'F#4:16'], ('str', 0, 96, 0), ('koor', 0, 84, 0))
+    b.mel(Q, ['B3:16', 'B3:16', 'B3:16', 'B3:16'], ('str2', 0, 88, 0))
+    loop(Q, 'EEEE', 84)
+    drijf(Q, 'EEEE', bas=False, drums=None)
+    crash(Q)
+    # R: de roep komt terug met andere akkoorden (Am C G D); eerst kaal, daarna met bas en drums en een tweede stem
+    R1 = F.TR_CALL[:1] + ['E5:16', 'D5:4 E5:2 G5:2 A5:4 G5:2 E5:2', 'F#5:16']
+    b.mel(R, R1, ('ira', 0, 104, 0))
+    b.mel(R, ['A3:16', 'G4:16', 'D4:16', 'F#4:16'], ('str', 0, 96, 0))
+    b.mel(R + 4, R1[:3] + ['F#5:8 A5:8'], ('ira', 0, 116, 0), ('str', -12, 114, 0))
+    b.mel(R + 4, ['A4:4 C5:2 E5:2 E5:4 E5:2 C5:2', 'C5:16', 'B4:4 B4:2 D5:2 D5:4 D5:2 B4:2', 'A4:8 F#4:8'], ('str2', -12, 104, 0), ('koor', -12, 92, 0))
+    loop(R, 'ACGDACGD', 92)
+    drijf(R, 'ACGD', bas=False, drums=None)
+    drijf(R + 4, 'ACGD')
+    crash(R + 4)
+    b.roll(R + 7, 8, 70)
+    # S: een stop, dan reset
+    for pos, ln in ((0, 2.6), (3, 2.6), (6, 1.8)):
+        b.n('bass', S, pos, ln, p('E1'), 118)
+        b.n('pauk', S, pos, ln, p('E2'), 120)
+        b.hits('drum', S, KICK, [(pos, 116)])
+    riff(S, ['E2:3 E2:3 E2:2 r:8'], 116)
+    b.roll(S, 8, 70)
+    for part, ev in BEND.items():
+        a.extra[part] += [(0, F.mido.Message('control_change', control=20, value=12)), (0, F.mido.Message('pitchwheel', pitch=0))]
+        a.extra[part] += [(t, F.mido.Message('pitchwheel', pitch=max(-8192, round(8192 * x / 12)))) for t, x in ev]
+    keep = {k: list(v) for k, v in a.extra.items()}
+    b.finish(A2, END)
+    a.strict = True                                          # tweede keer: wat wegviel is eruit
+    a.build(A2, END, ORDER)
+    assert {k: len(v) for k, v in a.extra.items()} == {k: len(v) for k, v in keep.items()}
+    ORDER = order
+
+
+SONGS = {'n': song_n, 'm': song_m, 'l': song_l, 'k': song_k, 'j': song_j, 'i': song_i, 'h': song_h, 'g': song_g, 'f': song_f, 'a': song_a, 'b': song_b, 'c': song_c, 'kern': song_kern, 'd': song_d, 'e': lambda: song_d(heel=True)}
 if __name__ == '__main__':
     for k in sys.argv[1:] or SONGS:
         SONGS[k]()

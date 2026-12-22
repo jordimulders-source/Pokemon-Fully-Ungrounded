@@ -4781,8 +4781,9 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 }
             }
             break;
-        case ABILITY_ROCKET_START: // FU: Capykart (Jordi, 21 dec: "+1 attack boost voor elke priority move die die gebruikt")
+        case ABILITY_FULL_THROTTLE: // FU: Capykart (Jordi, 21 dec: "+1 attack boost voor elke priority move", bedoeld: "priority attacks zoals quick attack")
             if (gSpecialStatuses[battler].usedPriorityMove
+             && !IsBattleMoveStatus(move)
              && !gBattleStruct->unableToUseMove
              && IsBattlerAlive(battler)
              && !NoAliveMonsForEitherParty()
@@ -6994,6 +6995,10 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
         if (IsBitingMove(move))
            modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
         break;
+    case ABILITY_ARTILLERY: // FU: Krassault
+        if (IsBallisticMove(move))
+           modifier = uq4_12_multiply(modifier, UQ_4_12(1.3));
+        break;
     case ABILITY_MEGA_LAUNCHER:
         if (IsPulseMove(move))
            modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
@@ -7277,6 +7282,11 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
     {
         atkStat = gBattleMons[battlerDef].speed;
         atkStage = gBattleMons[battlerDef].statStages[STAT_SPEED];
+    }
+    else if (ctx->abilities[battlerAtk] == ABILITY_MAESTRO && IsSoundMove(move)) // FU: Krickestro, Attack met de Attack-stages
+    {
+        atkStat = gBattleMons[battlerAtk].attack;
+        atkStage = gBattleMons[battlerAtk].statStages[STAT_ATK];
     }
     else if (moveEffect == EFFECT_BODY_PRESS)
     {

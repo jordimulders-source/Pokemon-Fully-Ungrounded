@@ -115,10 +115,10 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .breakable = TRUE,
     },
 
-    [ABILITY_ROCKET_START] = // FU: Capykart
+    [ABILITY_FULL_THROTTLE] = // FU: Capykart
     {
-        .name = _("Rocket Start"),
-        .description = COMPOUND_STRING("Priority moves up Attack."),
+        .name = _("Full Throttle"),
+        .description = COMPOUND_STRING("Priority hits raise Attack."),
         .aiRating = 7,
     },
 
@@ -151,6 +151,20 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .description = COMPOUND_STRING("Its matchups are all neutral."),
         .aiRating = 7,
         .breakable = TRUE,
+    },
+
+    [ABILITY_ARTILLERY] = // FU: Krassault (Jordi, 21 dec: "Alle A-opties akkoord")
+    {
+        .name = _("Artillery"),
+        .description = COMPOUND_STRING("Powers up ball/bomb moves."),
+        .aiRating = 7,
+    },
+
+    [ABILITY_MAESTRO] = // FU: Krickestro
+    {
+        .name = _("Maestro"),
+        .description = COMPOUND_STRING("Sound moves use Attack."),
+        .aiRating = 7,
     },
 
     [ABILITY_PLOWSHARE] = // FU: Harvestilt

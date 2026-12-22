@@ -238,3 +238,4 @@ Bossa nova-dorp na Jordi's feedback; het kale dembow-ritme (vier proefjes). Tijd
 Indeling in `docs/concept/MUZIEK.md`.
 - `fu_dembow_ritme_v3.mp3` (616, 22 dec): old school, met eigen riff in D-mineur.
 - `fu_dembow_ritme_v4.mp3` (616, 22 dec): alleen de beat, daarna met bas.
+- `fu_dembow_ritme_v5_stereo.mp3` / `_mono.mp3` (616, 22 dec): zelfde noten als v4, nieuwe drumklank.

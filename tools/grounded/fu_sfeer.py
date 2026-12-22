@@ -336,31 +336,32 @@ def gang():
 TUM, PA, TAK, PA2, HAT, HAT_O, TIM_H, TIM_L, OUD = range(67, 76)
 # v4 (Jordi over v3: "het kenmerkende dembow ritme is nu zelfs weg, je hebt allerlei andere dingen toegevoegd, maar het belangrijkste
 # is dus die dembow beat"). v1-v3 staan in git en in previews/. Regel: op 3, 6, 11 en 14 speelt ALLEEN de pa; de bas gaat met de tum
-# mee en zwijgt daar. Controle op de opname: ritme_profiel.py (v1: pa 22 dB boven de rest, v2/v3: 9-10 dB).
+# mee en zwijgt daar. v5: zelfde noten (Jordi: "je hebt het ritme nu, netjes"), nieuwe klank. Controle op de opname: ritme_profiel.py (v1: pa 22 dB boven de rest, v2/v3: 9-10 dB).
 RI_BAS = ['D2', 'D2', 'Bb1', 'C2']
 
 
 def ritme():
-    a = Arr('dembow', 95, [('kick', 127, 92, 64, 'drum'), ('snare', 127, 127, 64, 'drum'), ('laag2', 127, 127, 64, 'drum'),
+    a = Arr('dembow', 95, [('kick', 127, 112, 64, 'drum'), ('snare', 127, 127, 64, 'drum'), ('links', 127, 62, 64, 'drum'), ('rechts', 127, 62, 64, 'drum'),
                            ('hat', 127, 60, 82, 'drum'), ('sub', 38, 60, 64, 'ds'), ('reese', 39, 44, 64, 'ds')])
 
-    def maat(b, klap, onder):
-        drums(a, 'kick', b, [(0, 127), (4, 118), (8, 125), (12, 118)], TUM, ln=2.5)
+    def maat(b, klap):
+        drums(a, 'kick', b, [(0, 127), (4, 118), (8, 125), (12, 118)], TUM, ln=2.9)
         for x, v in ((3, 116), (6, 127), (11, 116), (14, 127)):
             a.n('snare', b, x, 1.9, klap, v)
-            a.n('laag2', b, x, 1.9, onder, v - 6)          # twee klappen op elkaar: meer klap zonder langere galm
+            a.n('links', b, x, 2.4, OUD, v)                # brede klaplaag links en rechts: diepte in plaats van plat
+            a.n('rechts', b, x + 0.12, 2.3, PA2, v)
         for x in (2, 10):
             a.n('hat', b, x, 0.7, HAT, 84)
 
     for i in range(24):
-        maat(i, *((TAK, OUD) if i < 8 or i % 8 < 4 else (PA2, OUD)))      # vanaf 2: om de 4 maten een andere klap
+        maat(i, TAK if i < 8 or i % 8 < 4 else PA)      # vanaf 2: om de 4 maten een andere klap
         if i >= 8:                                         # bas: samen met de tum, stil op de pa
             nt = RI_BAS[i % 4]
             for x, ln, v in ((0, 2.6, 118), (4, 1.6, 104), (8, 2.6, 114), (12, 1.6, 104)):
                 a.n('sub', i, x, ln, p(nt), v)
                 a.n('reese', i, x, ln, p(nt), v - 6)
     a.strict = STRICT
-    a.build(0, 24, ['kick', 'snare', 'laag2', 'sub', 'reese', 'hat'])
+    a.build(0, 24, ['kick', 'snare', 'links', 'rechts', 'sub', 'reese', 'hat'])
 
 
 # ======================================================================================================================

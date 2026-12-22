@@ -208,3 +208,7 @@ Alle drie: 0 wegvallende noten, 0 overlopen, geen fluit.
   Gemeten (`ritme_profiel.py`): de pa stak in v1 22 dB boven de rest uit, in v2/v3 9-10 dB; bas, riff en strijkers speelden precies op de pa → **Dembow v4** (616, `previews/fu_dembow_ritme_v4.mp3`): 0:00 alleen de beat ·
   0:20 + een bas van drie eigen tonen die met de tum meespeelt en op de pa zwijgt, om de 4 maten een andere klap. Tum en pa ±35% sterker dan v1. Geen riff, strijkers of percussie.
   De basnoten van "Yo Voy" niet overgenomen: leidt nu af van de beat, en we maken geen nummers na (regel bovenaan). Wacht op Jordi.
+- **Jordi over dembow v4 (22 dec):** "je hebt het ritme nu, netjes, nu nog aan de sound werken, het klinkt wat blikkerig en wat plat, het beukt nog niet goed genoeg" → **het ritme
+  ligt vast** (tum 0 4 8 12, pa 3 6 11 14, niets anders op de pa). **Dembow v5** (616, zelfde noten, `previews/fu_dembow_ritme_v5_stereo.mp3` en `_mono.mp3`): tum met harde stoot
+  en langere dreun, klap met een lijf (gestemde trom eronder), schel hoog 4-5 dB lager en midden 5-6 dB meer, brede klaplaag links/rechts met donkere galm. Pa-contrast 21-22 dB. Wacht op Jordi.
+- **Mono/stereo (22 dec):** een nieuw spel staat op Sound = Mono, en alle previews tot en met dembow v4 zijn dus mono opgenomen. Voorstel aan Jordi: standaard Stereo.

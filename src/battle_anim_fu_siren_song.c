@@ -141,7 +141,7 @@ void AnimTask_FuSirenSongNotes(u8 taskId)
     s32 i = task->tCount++;
     s16 x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
     s16 y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET) - 10;
-    u8 spriteId = CreateSprite(&sFuSirenSongNoteTemplate, x, y, 3);
+    u8 spriteId = CreateSpriteUnchecked(&sFuSirenSongNoteTemplate, x, y, 3);
 
     if (spriteId != MAX_SPRITES)
     {

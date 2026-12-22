@@ -5403,7 +5403,7 @@ static u8 FuFx_Create(struct Sprite *mon, u32 kind, u32 frame, s16 x, s16 y, boo
     if (sFuTemplates[kind].paletteTag != TAG_NONE && LoadSpritePalette(&sFuFxPalette) == 0xFF)
         return MAX_SPRITES;
 
-    id = CreateSprite(&sFuTemplates[kind], mon->x + x, mon->y + y, 0);
+    id = CreateSpriteUnchecked(&sFuTemplates[kind], mon->x + x, mon->y + y, 0);
     if (id == MAX_SPRITES)
         return MAX_SPRITES;
     fx = &gSprites[id];

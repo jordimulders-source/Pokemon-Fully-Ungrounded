@@ -84,7 +84,7 @@ static const struct SpriteTemplate sFuTalonSparkTemplate =
 static struct Sprite *FuTalon_CreateSprite(const struct SpriteTemplate *template, s16 x, s16 y, u8 layer)
 {
     u8 sub = GetBattlerSpriteSubpriority(gBattleAnimTarget);
-    u8 spriteId = CreateSprite(template, x, y, (sub > 3 ? sub - 3 : 0) + layer);
+    u8 spriteId = CreateSpriteUnchecked(template, x, y, (sub > 3 ? sub - 3 : 0) + layer);
     struct Sprite *s;
 
     if (spriteId == MAX_SPRITES)

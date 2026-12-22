@@ -65,7 +65,7 @@ static const struct SpriteTemplate sFuBoneShardTemplate =
 static struct Sprite *FuBone_CreateSprite(const struct SpriteTemplate *template, s16 x, s16 y, u8 anim)
 {
     u8 sub = GetBattlerSpriteSubpriority(gBattleAnimTarget);
-    u8 spriteId = CreateSprite(template, x, y, sub > 1 ? sub - 1 : 0);
+    u8 spriteId = CreateSpriteUnchecked(template, x, y, sub > 1 ? sub - 1 : 0);
     struct Sprite *s;
 
     if (spriteId == MAX_SPRITES)

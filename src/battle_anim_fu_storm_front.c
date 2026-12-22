@@ -129,7 +129,7 @@ static void FuSf_SetPal(u32 dark, u32 flash)
 
 static u8 FuSf_CreateSprite(const struct SpriteTemplate *template, s32 x, s32 y, u8 sub)
 {
-    u8 spriteId = CreateSprite(template, x, y, sub);
+    u8 spriteId = CreateSpriteUnchecked(template, x, y, sub);
 
     if (spriteId != MAX_SPRITES)
         gAnimVisualTaskCount++; // telt mee voor waitforvisualfinish; opruimen met DestroyAnimSprite

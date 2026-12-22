@@ -75,7 +75,7 @@ static struct Sprite *FuAl_CreateBody(u32 i, void (*callback)(struct Sprite *))
 {
     u8 sa = GetBattlerSpriteSubpriority(gBattleAnimAttacker), st = GetBattlerSpriteSubpriority(gBattleAnimTarget);
     u8 sub = min(sa, st);
-    u8 spriteId = CreateSprite(&sFuAlBodyTemplate, -32, -32, sub > 9 ? sub - 9 + i : i);
+    u8 spriteId = CreateSpriteUnchecked(&sFuAlBodyTemplate, -32, -32, sub > 9 ? sub - 9 + i : i);
     struct Sprite *sprite;
 
     if (spriteId == MAX_SPRITES)

@@ -138,7 +138,7 @@ static void FuSki_Snow(s32 x, s32 y, s32 vx, s32 vy, s32 frames, s32 gravity)
 
     if (IndexOfSpritePaletteTag(FUSKI_PAL) == 0xFF)
         return;
-    spriteId = CreateSprite(&sFuSkiSnowTemplate, x, y, FuSki_FrontSub());
+    spriteId = CreateSpriteUnchecked(&sFuSkiSnowTemplate, x, y, FuSki_FrontSub());
     if (spriteId == MAX_SPRITES)
         return;
     gAnimVisualTaskCount++;
@@ -278,7 +278,7 @@ void AnimTask_FuSkiJump(u8 taskId)
         u8 id = MAX_SPRITES;
 
         if (IndexOfSpritePaletteTag(FUSKI_PAL) != 0xFF)
-            id = CreateSprite(&sFuSkiRampTemplate, d[5] - d[4] * (i == 0 ? 96 : 32), d[6] + 32, sub + 1);
+            id = CreateSpriteUnchecked(&sFuSkiRampTemplate, d[5] - d[4] * (i == 0 ? 96 : 32), d[6] + 32, sub + 1);
         d[1 + i] = id;
         if (id != MAX_SPRITES)
         {
@@ -305,7 +305,7 @@ void AnimTask_FuSkiJump(u8 taskId)
         template.paletteTag = (u16)d[8];
         template.oam = &gOamData_AffineDouble_ObjNormal_32x32;
         template.images = sFuSkiIconImage;
-        id = CreateSprite(&template, d[5], d[6], sub);
+        id = CreateSpriteUnchecked(&template, d[5], d[6], sub);
         if (id != MAX_SPRITES)
         {
             d[3] = id;

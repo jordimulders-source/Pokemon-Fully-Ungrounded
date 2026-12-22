@@ -107,7 +107,7 @@ static struct Sprite *FuK_CreateSprite(const struct SpriteTemplate *template, s1
 
     if (IndexOfSpritePaletteTag(FUK_PAL) == 0xFF)
         return NULL;
-    spriteId = CreateSprite(template, x, y, sub);
+    spriteId = CreateSpriteUnchecked(template, x, y, sub);
     if (spriteId == MAX_SPRITES)
         return NULL;
     gAnimVisualTaskCount++;

@@ -121,7 +121,7 @@ static struct Sprite *FuTwin_CreateSprite(const struct SpriteTemplate *template,
 {
     u8 sa = GetBattlerSpriteSubpriority(gBattleAnimAttacker), st = GetBattlerSpriteSubpriority(gBattleAnimTarget);
     u8 sub = sa < st ? sa : st;
-    u8 spriteId = CreateSprite(template, x, y, (sub > 5 ? sub - 4 : 1) + layer);
+    u8 spriteId = CreateSpriteUnchecked(template, x, y, (sub > 5 ? sub - 4 : 1) + layer);
     struct Sprite *s;
 
     if (spriteId == MAX_SPRITES)

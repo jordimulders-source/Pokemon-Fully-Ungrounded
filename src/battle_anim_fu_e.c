@@ -972,7 +972,7 @@ static u8 FuE_NovaSprite(const struct SpriteTemplate *template, s16 x, s16 y, u8
 
     if (!TryLoadSpriteAssets(template))
         return MAX_SPRITES;
-    id = CreateSprite(template, x, y, subpriority);
+    id = CreateSpriteUnchecked(template, x, y, subpriority);
     if (id != MAX_SPRITES)
         gSprites[id].oam.priority = GetBattlerSpriteBGPriority(gBattleAnimAttacker);
     return id;

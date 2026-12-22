@@ -113,7 +113,7 @@ static void AnimTask_FuPetrifyCrust_Step(u8 taskId)
     sub = GetBattlerSpriteSubpriority(gBattleAnimTarget);
     if (IndexOfSpritePaletteTag(ANIM_TAG_ROCKS) == 0xFF)
         return;
-    spriteId = CreateSprite(&sFuPetrifyRockTemplate, x, min(y, FUPET_MAX_Y - 8), sub > 3 ? sub - 3 : 1);
+    spriteId = CreateSpriteUnchecked(&sFuPetrifyRockTemplate, x, min(y, FUPET_MAX_Y - 8), sub > 3 ? sub - 3 : 1);
     if (spriteId == MAX_SPRITES)
         return;
     gAnimVisualTaskCount++;

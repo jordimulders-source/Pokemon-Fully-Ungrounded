@@ -143,7 +143,7 @@ static struct Sprite *FuCon_CreateSprite(const struct SpriteTemplate *template, 
         free += !gSprites[i].inUse;
     if (free < FUCON_MIN_FREE)
         return NULL;
-    spriteId = CreateSprite(template, x, y, (sub > 6 ? sub - 5 : 1) + layer);
+    spriteId = CreateSpriteUnchecked(template, x, y, (sub > 6 ? sub - 5 : 1) + layer);
     if (spriteId == MAX_SPRITES)
         return NULL;
     gAnimVisualTaskCount++;

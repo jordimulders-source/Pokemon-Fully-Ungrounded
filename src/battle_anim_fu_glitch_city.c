@@ -139,7 +139,7 @@ static struct Sprite *FuGC_CreateSprite(const struct SpriteTemplate *template, s
 
     if (pal == 0xFF)
         return NULL;
-    spriteId = CreateSprite(template, x, y, sub);
+    spriteId = CreateSpriteUnchecked(template, x, y, sub);
     if (spriteId == MAX_SPRITES)
         return NULL;
     gAnimVisualTaskCount++; // telt mee voor waitforvisualfinish; opruimen met DestroyAnimSprite

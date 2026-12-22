@@ -71,7 +71,7 @@ static const struct SpriteTemplate sFuTpStringTemplate =
 
 static u8 FuTp_CreateSprite(const struct SpriteTemplate *template, u8 sub)
 {
-    u8 spriteId = CreateSprite(template, 0, -40, sub);
+    u8 spriteId = CreateSpriteUnchecked(template, 0, -40, sub);
 
     if (spriteId != MAX_SPRITES)
     {

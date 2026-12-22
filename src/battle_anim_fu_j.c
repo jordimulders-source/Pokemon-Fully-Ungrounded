@@ -145,7 +145,7 @@ static struct Sprite *FuJ_CreateSprite(const struct SpriteTemplate *template, s1
     if (!TryLoadPal(sFuJPalTags[color]))
         return NULL;
     pal = IndexOfSpritePaletteTag(sFuJPalTags[color]);
-    spriteId = CreateSprite(template, x, y, sub);
+    spriteId = CreateSpriteUnchecked(template, x, y, sub);
     if (spriteId == MAX_SPRITES)
         return NULL;
     gAnimVisualTaskCount++;

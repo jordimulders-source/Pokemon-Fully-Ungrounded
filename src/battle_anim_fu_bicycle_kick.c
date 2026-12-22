@@ -119,7 +119,7 @@ static void FuBicycle_Flame(s32 x, s32 y, s32 vx, s32 vy, s32 frames, s32 gravit
 
     if (IndexOfSpritePaletteTag(FUBIKE_PAL) == 0xFF)
         return;
-    id = CreateSprite(&sFuBicycleFlameTemplate, x, y, FuBicycle_FrontSub() + 1);
+    id = CreateSpriteUnchecked(&sFuBicycleFlameTemplate, x, y, FuBicycle_FrontSub() + 1);
     if (id == MAX_SPRITES)
         return;
     gAnimVisualTaskCount++;
@@ -232,7 +232,7 @@ void AnimTask_FuBicycleKick(u8 taskId)
     u8 id = MAX_SPRITES;
 
     if (IndexOfSpritePaletteTag(FUBIKE_PAL) != 0xFF)
-        id = CreateSprite(&sFuBicycleLegTemplate, ax, 80, FuBicycle_FrontSub());
+        id = CreateSpriteUnchecked(&sFuBicycleLegTemplate, ax, 80, FuBicycle_FrontSub());
     if (id == MAX_SPRITES)
     {
         DestroyAnimVisualTask(taskId);

@@ -37,7 +37,7 @@ static const struct SpriteTemplate sFuUndSoulTemplate =
 static struct Sprite *FuUnd_Create(const struct SpriteTemplate *template, s16 x, s16 y, bool32 front)
 {
     u8 battlerSub = GetBattlerSpriteSubpriority(gBattleAnimTarget);
-    u8 spriteId = CreateSprite(template, x, y, front ? (battlerSub > 3 ? battlerSub - 3 : 0) : battlerSub + 1);
+    u8 spriteId = CreateSpriteUnchecked(template, x, y, front ? (battlerSub > 3 ? battlerSub - 3 : 0) : battlerSub + 1);
     s32 i;
 
     if (spriteId == MAX_SPRITES)

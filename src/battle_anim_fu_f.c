@@ -36,7 +36,7 @@ static struct Sprite *FuF_CreateLateSprite(const struct SpriteTemplate *template
 
     if (!TryLoadSpriteAssets(template))
         return NULL;
-    spriteId = CreateSprite(template, x, y, subpriority);
+    spriteId = CreateSpriteUnchecked(template, x, y, subpriority);
     if (spriteId == MAX_SPRITES)
         return NULL;
     gAnimVisualTaskCount++;

@@ -45,3 +45,4 @@ Jordi, 17 dec: "Ga het raamwerk voor een battle Sim bouwen. Beetje pokemon showd
 - Eerste start: titelscherm → A/START → sim-menu (een lege save wordt automatisch klaargezet).
 - `python3 tools/grounded/battle_sim_check.py`: zijn alle showcase-sets nog geldig (soort, ability, moves, EV's, items)? Draaien na een wijziging in learnsets of abilities. Met soortnamen erachter: wat kan die soort leren.
 - `python3.11 tools/grounded/battle_sim_autotest.py <uitvoermap>`: de AI vecht tegen zichzelf met alle showcase-teams (±75 s); `--ungrounded` voor de 113 Ungrounded-teams, `--traag` met move-animaties. Meldt vastlopers en crashschermen met screenshot. Ook handig om de gevechtsmotor van de game zelf te testen.
+- `python3.11 tools/grounded/battle_sim_animtest.py`: speelt alle eigen moves af in doubles en telt de sprites (max. 64); `--alles` voor alle 990 moves (±100 s).

@@ -44,7 +44,7 @@ static void AnimTask_FuCrushBubbles_Step(u8 taskId)
     }
     if (data[0] % 2 == 0)
     {
-        u8 spriteId = CreateSprite(&sFuCrushBubbleTemplate, Random() % DISPLAY_WIDTH, 60 + Random() % 48, 2);
+        u8 spriteId = CreateSpriteUnchecked(&sFuCrushBubbleTemplate, Random() % DISPLAY_WIDTH, 60 + Random() % 48, 2);
 
         if (spriteId != MAX_SPRITES)
         {

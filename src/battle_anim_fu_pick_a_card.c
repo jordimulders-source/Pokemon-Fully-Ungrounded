@@ -80,7 +80,7 @@ static const struct SpriteTemplate sFuPcSuitTemplate =
 
 static u8 FuPc_CreateSprite(const struct SpriteTemplate *template, u8 sub)
 {
-    u8 spriteId = CreateSprite(template, 0, -40, sub);
+    u8 spriteId = CreateSpriteUnchecked(template, 0, -40, sub);
 
     if (spriteId != MAX_SPRITES)
     {

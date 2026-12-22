@@ -98,7 +98,7 @@ static struct Sprite *FuIceBreaker_CreateSprite(const struct SpriteTemplate *tem
 
     if (IndexOfSpritePaletteTag(template->paletteTag) == 0xFF)
         return NULL;
-    spriteId = CreateSprite(template, x, y, (sub > 5 ? sub - 4 : 1) + layer);
+    spriteId = CreateSpriteUnchecked(template, x, y, (sub > 5 ? sub - 4 : 1) + layer);
     if (spriteId == MAX_SPRITES)
         return NULL;
     gAnimVisualTaskCount++;

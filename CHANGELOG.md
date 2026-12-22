@@ -8025,3 +8025,13 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1761] - Battle! Trainer, ronde 14: vaste koperstoten, intro uit de lus
 - Jordi over ronde 13: hoofdmelodie en 0:18–0:28 "uitstekend", basriff "tof", maar trombone "op random momenten geplaatst", 0:48 "out of place" en "de intro hoeft niet opnieuw bij een loop".
 - Koper in de basriff speelt nu elke tweede maat dezelfde stoot (uit de intro); het orgeldeel op 0:48 is geschrapt; de lus (51 s) begint bij de hoofdmelodie. De goedgekeurde delen zijn noot voor noot gelijk; 0 weggevallen noten.
+
+### [v.0.0.1762] - Battle sim afgerond: 29 showcase-teams en een flinke bugronde
+- Jordi: "Alles is klaar om de battle simulator af te gaan ronden. Check of alles klopt, of er niks mist, geen obvious bugs zijn. Maak daarna een rijtje test teams voor jezelf en tegenstanders".
+- **29 showcase-teams** (17 singles, 12 doubles; lijst in `docs/battle_sim/SHOWCASE_TEAMS.md`): kiezen als eigen team én als tegenstander ("Random showcase" of op naam), of in de Team Builder laden en aanpassen. Bron `src/data/battle_sim/showcase.party`; `tools/grounded/battle_sim_check.py` controleert soort, ability, moves, EV's en items van alle 174 sets.
+- **Bugs die ook in de game zelf zaten:**
+  - Twee animaties tegelijk op dezelfde Pokémon (bijv. twee K.O.'s in één beurt, of uitgeschakeld worden tijdens een animatie) gaf een blauw crashscherm ("disabled species: 1") of een gevecht dat eeuwig bleef hangen. Een lopende animatie wordt nu eerst afgerond (`EndMonAnimation`).
+  - Time Stop liet de game in doubles vastlopen ("Out of sprite slots"). Alle eigen animaties laten nu een deeltje weg als alle 64 sprites op zijn.
+- **Bugs in de sim:** de AI speelde doubles zonder doubles-logica en Smart+Predict voorspelde niets; DJ Rotom, de Oricorio-dansen en andere blijvende vormen ontbraken in de bouwer; moves van voorevoluties waren niet te kiezen; random teams konden Purrpillar, Gnomad of een onpassend Choice-item krijgen; "Saved." stond er ook als het opslaan mislukte; afgekapte teksten in het infovak.
+- **Nieuw in de sim:** opgeven met Run ("Give up this battle?"), en team- en tegenstanderlijsten bladeren per pagina met L/R.
+- **Testscripts:** `battle_sim_autotest.py` (de AI vecht tegen zichzelf en meldt vastlopers) en `battle_sim_animtest.py` (alle move-animaties in doubles, met het aantal sprites). Alle 29 showcase-teams, alle 113 Ungrounded-teams en alle 990 moves gedraaid; geen vastlopers meer. 93 moves mislukten in de testsituatie en hun animatie is dus niet gezien.

@@ -149,7 +149,7 @@ static u8 FuTime_Sub(u32 layer)
 // Partikel aanmaken; telt mee voor waitforvisualfinish (opruimen met DestroyAnimSprite).
 static struct Sprite *FuTime_CreateSprite(const struct SpriteTemplate *template, s16 x, s16 y, u32 layer, u8 anim)
 {
-    u8 spriteId = CreateSprite(template, x, y, FuTime_Sub(layer));
+    u8 spriteId = CreateSpriteUnchecked(template, x, y, FuTime_Sub(layer));
     struct Sprite *s;
     s32 i;
 

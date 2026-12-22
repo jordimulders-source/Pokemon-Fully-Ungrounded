@@ -37,7 +37,7 @@ static u8 FuCreateChild(const struct SpriteTemplate *template, s16 x, s16 y, u8 
 
     if (!TryLoadSpriteAssets(template))
         return MAX_SPRITES;
-    spriteId = CreateSprite(template, x, y, subpriority);
+    spriteId = CreateSpriteUnchecked(template, x, y, subpriority);
     if (spriteId != MAX_SPRITES)
         gAnimVisualTaskCount++;
     return spriteId;

@@ -68,7 +68,7 @@ static struct Sprite *FuK_CreateSprite(u32 form, s32 x, s32 y, u32 subpriority, 
     u32 spriteId;
 
     TryLoadSpriteAssets(&sFuKTrailTemplates[form]);
-    spriteId = CreateSprite(&sFuKTrailTemplates[form], x, y, subpriority);
+    spriteId = CreateSpriteUnchecked(&sFuKTrailTemplates[form], x, y, subpriority);
     if (spriteId == MAX_SPRITES)
         return NULL;
     gAnimVisualTaskCount++;

@@ -120,7 +120,7 @@ static u8 FuZenith_Sub(bool32 front, u32 layer)
 // Partikel aanmaken; telt mee voor waitforvisualfinish (opruimen met DestroyAnimSprite).
 static struct Sprite *FuZenith_CreateSprite(const struct SpriteTemplate *template, s16 x, s16 y, u8 sub, u8 anim)
 {
-    u8 spriteId = CreateSprite(template, x, y, sub);
+    u8 spriteId = CreateSpriteUnchecked(template, x, y, sub);
     struct Sprite *s;
     s32 i;
 

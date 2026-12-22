@@ -159,7 +159,7 @@ static void FuSauna_StonesPos(s16 *x, s16 *y)
 // layer 0 (voorste) t/m 3, altijd vóór de battlers
 static struct Sprite *FuSauna_CreateSprite(const struct SpriteTemplate *template, s16 x, s16 y, u8 layer, u8 anim)
 {
-    u8 spriteId = CreateSprite(template, x, y, 1 + layer);
+    u8 spriteId = CreateSpriteUnchecked(template, x, y, 1 + layer);
     struct Sprite *s;
 
     if (spriteId == MAX_SPRITES)

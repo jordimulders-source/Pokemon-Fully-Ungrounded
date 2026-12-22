@@ -5,6 +5,7 @@ python3.11 tools/grounded/battle_sim_autotest.py [uitvoermap] [--ungrounded] [--
   standaard: elk showcase-team één keer aan elke kant + een paar random/Ungrounded-gevechten, zonder move-animaties
   --ungrounded    in plaats daarvan alle 113 Ungrounded-teams als tegenstander (±200 seconden)
   --traag    met move-animaties
+  --doubles  alleen de doubles-gevechten
 Verdeeld over 4 processen; stopt met nieuwe gevechten na --seconden (standaard 90) en meldt wat niet gedraaid is.
 Een gevecht dat 3600 beeldjes lang niet verandert (schade, beurt, actieve Pokémon) is 'VAST': screenshot in de uitvoermap."""
 import argparse, os, re, subprocess, sys, time
@@ -47,7 +48,7 @@ def open_menu(syms, anims=False):
     return e
 
 
-def start(e, syms, kind, player, opponent, seed):
+def start(e, syms, kind, player, opponent, seed, autoplay=1):
     """Zet het laatste gevecht klaar en kies 'Play again' (regel 5)."""
     m, sim = e.core.memory, syms['sSim']
     m.u32[syms['gRngValue']] = seed * 0x9E3779B1 & 0xFFFFFFFF
@@ -55,7 +56,7 @@ def start(e, syms, kind, player, opponent, seed):
     m.u16[sim + 4], m.u16[sim + 6] = player, opponent
     m.u8[sim + 14] = seed % 3
     m.u8[sim + 15] |= 1
-    m.u8[syms['gBattleSimAutoplay']] = 1
+    m.u8[syms['gBattleSimAutoplay']] = autoplay
     for _ in range(9):
         e.press('UP', after=4)
     for _ in range(4):
@@ -123,6 +124,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('outdir', nargs='?', default='.')
     p.add_argument('--ungrounded', action='store_true')
+    p.add_argument('--doubles', action='store_true')
     p.add_argument('--traag', action='store_true')
     p.add_argument('--seconden', type=int, default=90)
     p.add_argument('--zaad', type=int, default=1)
@@ -141,6 +143,8 @@ def main():
     jobs += [('showcase - ungrounded s', 'singles', RANDOM_SHOWCASE, RANDOM_UNGROUNDED), ('showcase - ungrounded d', 'doubles', RANDOM_SHOWCASE, RANDOM_UNGROUNDED)]
     if a.ungrounded:
         jobs = [('ungrounded %d' % n, 'doubles' if n % 3 == 0 else 'singles', RANDOM_SHOWCASE, UNGROUNDED + n) for n in range(113)]
+    if a.doubles:
+        jobs = [j for j in jobs if 'doubles' in j[1]]
     jobs = [j + (a.zaad * 1000 + n + 1,) for n, j in enumerate(jobs)]
     deadline = time.time() + a.seconden
     with Pool(4) as pool:

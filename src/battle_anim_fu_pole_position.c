@@ -140,7 +140,7 @@ static struct Sprite *FuPole_CreateSprite(const struct SpriteTemplate *template,
 
     if (IndexOfSpritePaletteTag(template->paletteTag) == 0xFF)
         return NULL;
-    spriteId = CreateSprite(template, x, y, (sub > 5 ? sub - 4 : 1) + layer);
+    spriteId = CreateSpriteUnchecked(template, x, y, (sub > 5 ? sub - 4 : 1) + layer);
     if (spriteId == MAX_SPRITES)
         return NULL;
     gAnimVisualTaskCount++;
@@ -289,7 +289,7 @@ void AnimTask_FuPoleRace(u8 taskId)
         template.oam = &gOamData_AffineDouble_ObjNormal_32x32;
         template.anims = sAnims_FuPoleIcon;
         template.images = sFuPoleIconImage;
-        id = CreateSprite(&template, d[3], d[4], sub > 5 ? sub - 3 : 2);
+        id = CreateSpriteUnchecked(&template, d[3], d[4], sub > 5 ? sub - 3 : 2);
         if (id == MAX_SPRITES && d[7])
             FreeSpritePaletteByTag((u16)d[8]);
     }

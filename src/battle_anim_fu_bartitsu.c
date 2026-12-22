@@ -85,7 +85,7 @@ static struct Sprite *FuBartitsu_CreateSprite(const struct SpriteTemplate *templ
 {
     u8 sa = GetBattlerSpriteSubpriority(gBattleAnimAttacker), st = GetBattlerSpriteSubpriority(gBattleAnimTarget);
     u8 sub = sa < st ? sa : st;
-    u8 spriteId = CreateSprite(template, x, y, (sub > 5 ? sub - 4 : 1) + layer);
+    u8 spriteId = CreateSpriteUnchecked(template, x, y, (sub > 5 ? sub - 4 : 1) + layer);
 
     if (spriteId == MAX_SPRITES)
         return NULL;

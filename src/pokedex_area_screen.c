@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fu_pokedex.h"
 #include "bg.h"
 #include "decompress.h"
 #include "event_data.h"
@@ -732,12 +733,14 @@ static void Task_ShowPokedexAreaScreen(u8 taskId)
         CreateAreaMarkerSprites();
         break;
     case 7:
-        if (!OW_TIME_OF_DAY_ENCOUNTERS)
+        if (!OW_TIME_OF_DAY_ENCOUNTERS && !FU_POKEDEX)
             LoadAreaUnknownGraphics();
         break;
     case 8:
-        if (!OW_TIME_OF_DAY_ENCOUNTERS)
+        if (!OW_TIME_OF_DAY_ENCOUNTERS && !FU_POKEDEX)
             CreateAreaUnknownSprites();
+        if (FU_POKEDEX)
+            FuDex_DrawAreaBars(sPokedexAreaScreen->species, ShouldShowAreaUnknownLabel());
         break;
     case 9:
         BeginNormalPaletteFade(PALETTES_ALL & ~(0x14), 0, 16, 0, RGB_BLACK);
@@ -845,7 +848,7 @@ static void Task_HandlePokedexAreaScreenInput(u8 taskId)
         }
         else if (JOY_NEW(DPAD_RIGHT) || (JOY_NEW(R_BUTTON) && gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_LR))
         {
-            if (!GetSetPokedexFlag(SpeciesToNationalPokedexNum(sPokedexAreaScreen->species), FLAG_GET_CAUGHT))
+            if (!FU_POKEDEX && !GetSetPokedexFlag(SpeciesToNationalPokedexNum(sPokedexAreaScreen->species), FLAG_GET_CAUGHT))
             {
                 PlaySE(SE_FAILURE);
                 return;

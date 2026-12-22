@@ -103,3 +103,5 @@ Lees vóór C-code in gevechten, menu's/eigen schermen of event-scripts. Opgespl
 - **Na een mislukte `make` (22 dec):** een half geschreven `.o` (bijna leeg, zoals `party_menu.o` van 588 bytes) geeft daarna een stroom "undefined reference"; dat ene bestand uit `build/emerald/src/` verwijderen en opnieuw bouwen.
 - **Vensters herindelen in gevecht (22 dec):** meerdere vensters hertekenen kost ±9 frames; kopieer je per venster naar VRAM, dan zie je de halve wissel. Eerst alles tekenen, dan in één keer kopiëren (`FuUi_BeginBatch`/`FuUi_EndBatch`). Per frame een screenshot maken laat dit zien.
 - **Eigen menu's (22 dec):** gedeelde knoppen/tekst/randen in `src/fu_ui.c` (`FuButton`, `FuRim`, `FuPrint`, `FuMix`). In de overworld zijn BG-palet 13 en 14 vrij zolang er geen vensterrand (14) staat; meer kleuren in één venster: per rij een ander palet met `PutWindowRectTilemapOverridePalette`.
+
+- **Eigen schermen (Pokédex, 22 dec):** teken met `FuPx` (per tegelrij), nooit met `%` of `/` per pixel: dat kostte 14 frames. `ShowBg` onthoudt BG's van een vorig scherm; verberg ze expliciet met `HideBg`, anders staat er rommel overheen.

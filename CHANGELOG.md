@@ -7820,6 +7820,15 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Les van Jordi over de oude mock-ups van La Paz/altiplano: gebouwen niet consistent en de bergen kloppen niet met het perspectief. Afgekeurd, staat in `docs/lessen/KAARTEN.md`.
 - Bouwscripts: `tools/concept/kaarten/`.
 
-### [v.0.0.1719] - Swablu-lijn (regional): begonnen
+### [v.0.0.1719] - Pokédex in de nieuwe stijl, met stats-tabblad
+- Jordi: "pokedex 1, uiteindelijk ook area, cry etc etc", "Base stats tabblad zeker in pokedex", "Knowledge is power".
+- **Lijst:** grote sprite met nummer en types links, zeven rijen met icoon en balletje rechts. Links/rechts = een pagina, Start = naar het einde of het begin, Select = zoeken. Omhoog/omlaag vasthouden scrolt steeds sneller; de grote sprite laadt pas als je stilstaat.
+- **Pagina per Pokémon** met tabbladen Info, Stats, Area, Cry, Size en Colors.
+- **Stats:** zes balken, totaal, abilities en de evoluties met icoon en methode (ook "Lv35 day" / "Lv35 night"). Ook zichtbaar als je de soort alleen gezien hebt; een evolutie die je nog niet zag is een "?".
+- Area, Cry, Size, Colors en de pagina na het vangen in dezelfde stijl. Het zoekscherm heeft alleen nieuwe kleuren, de indeling is nog de oude.
+- **Bug opgelost (bestond al):** bij soorten zonder kleurvarianten kon Colors "???" tonen voor een gewone, gevangen Pokémon.
+- Code: `src/fu_pokedex.c`, haakjes in `src/pokedex.c` (`FU_POKEDEX`). `FuPx` in `src/fu_ui.c` tekent nu per tegelrij en is veel sneller. Beeld: `docs/concept/interface/menus_r1/pokedex_in_de_game.png`.
+
+### [v.0.0.1720] - Swablu-lijn (regional): begonnen
 - Technische velden van het origineel overgenomen (catch rate 255 / 45, Erratic, Flying/Dragon, 50%, EXP, EV) en evolutie op lv 30, in de game en de battle sim.
 - Voorstellen ronde 1 (stats, abilities, signature Storm Front, categorie, maten) in `POKEMON.md` → Swablu-lijn; wacht op Jordi.

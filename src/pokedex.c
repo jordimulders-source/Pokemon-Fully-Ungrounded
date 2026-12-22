@@ -6,6 +6,7 @@
 #include "data.h"
 #include "decompress.h"
 #include "event_data.h"
+#include "fu_pokedex.h"
 #include "gpu_regs.h"
 #include "graphics.h"
 #include "international_string_util.h"
@@ -50,6 +51,7 @@ static EWRAM_DATA u16 sDexFormDexNum = 0;
 static EWRAM_DATA u16 sDexFormSpecies = SPECIES_NONE;
 static void BuildColorsScreenForms(void);
 static u16 DexInfoSpecies(void);
+static u32 FuDexNumber(void);
 static void SetDexInfoSpecies(u16 species);
 static bool32 DexFormSeen(u16 species);
 static u16 CreateDexInfoMonSprite(s16 x, s16 y, u16 paletteSlot);
@@ -724,7 +726,11 @@ static const u8 sText_DexSearchTypeNone[] = _("NONE");
 
 ALIGNED(4) static const u8 sExpandedPlaceholder_PokedexDescription[] = _("");
 
+#if FU_POKEDEX
+static const u16 sSizeScreenSilhouette_Pal[16] = {[1 ... 15] = RGB(13, 14, 19)}; // licht, want de achtergrond is donker
+#else
 static const u16 sSizeScreenSilhouette_Pal[] = INCGFX_U16("graphics/pokedex/size_silhouette.pal", ".gbapal");
+#endif
 
 const struct BgTemplate sInfoScreen_BgTemplate[] =
 {
@@ -1554,12 +1560,18 @@ void Task_HandlePokedexInput(u8 taskId)
         if (JOY_NEW(A_BUTTON) && sPokedexView->pokedexList[sPokedexView->selectedPokemon].seen)
         {
             HandleDestroyStatBars_HGSS();
+            if (FU_POKEDEX)
+                FuDex_UpdateListPic();
             UpdateSelectedMonSpriteId();
             BeginNormalPaletteFade(~(1 << (gSprites[sPokedexView->selectedMonSpriteId].oam.paletteNum + 16)), 0, 0, 0x10, RGB_BLACK);
             gSprites[sPokedexView->selectedMonSpriteId].callback = SpriteCB_MoveMonForInfoScreen;
             gTasks[taskId].func = Task_OpenInfoScreenAfterMonMovement;
             PlaySE(SE_PIN);
             FreeWindowAndBgBuffers();
+        }
+        else if (FU_POKEDEX && JOY_NEW(START_BUTTON))
+        {
+            sPokedexView->selectedPokemon = FuDex_JumpToEnd(sPokedexView->selectedPokemon);
         }
         else if (JOY_NEW(START_BUTTON))
         {
@@ -1591,6 +1603,10 @@ void Task_HandlePokedexInput(u8 taskId)
             BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
             gTasks[taskId].func = Task_ClosePokedex;
             PlaySE(SE_PC_OFF);
+        }
+        else if (FU_POKEDEX)
+        {
+            sPokedexView->selectedPokemon = FuDex_ListInput(sPokedexView->selectedPokemon);
         }
         else
         {
@@ -1774,6 +1790,8 @@ static void Task_HandleSearchResultsInput(u8 taskId)
             u32 a;
 
             HandleDestroyStatBars_HGSS();
+            if (FU_POKEDEX)
+                FuDex_UpdateListPic();
             UpdateSelectedMonSpriteId();
             a = (1 << (gSprites[sPokedexView->selectedMonSpriteId].oam.paletteNum + 16));
             gSprites[sPokedexView->selectedMonSpriteId].callback = SpriteCB_MoveMonForInfoScreen;
@@ -1781,6 +1799,10 @@ static void Task_HandleSearchResultsInput(u8 taskId)
             gTasks[taskId].func = Task_OpenSearchResultsInfoScreenAfterMonMovement;
             PlaySE(SE_PIN);
             FreeWindowAndBgBuffers();
+        }
+        else if (FU_POKEDEX && JOY_NEW(START_BUTTON))
+        {
+            sPokedexView->selectedPokemon = FuDex_JumpToEnd(sPokedexView->selectedPokemon);
         }
         else if (JOY_NEW(START_BUTTON))
         {
@@ -1807,6 +1829,10 @@ static void Task_HandleSearchResultsInput(u8 taskId)
             BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
             gTasks[taskId].func = Task_ReturnToPokedexFromSearchResults;
             PlaySE(SE_PC_OFF);
+        }
+        else if (FU_POKEDEX)
+        {
+            sPokedexView->selectedPokemon = FuDex_ListInput(sPokedexView->selectedPokemon);
         }
         else
         {
@@ -1952,6 +1978,9 @@ static void Task_ClosePokedexFromSearchResultsStartMenu(u8 taskId)
 // For loading main pokedex page or Pokédex search results
 static bool8 LoadPokedexListPage(u8 page)
 {
+    if (FU_POKEDEX)
+        return FuDex_LoadList(page);
+
     switch (gMain.state)
     {
     case 0:
@@ -3188,6 +3217,7 @@ static u8 LoadInfoScreen(struct PokedexListItem *item, u8 monSpriteId)
     u8 taskId;
 
     sPokedexListItem = item;
+    FuDex_ResetTabs();
     gAreaTimeOfDay = GetTimeOfDayForDex();
     taskId = CreateTask(Task_LoadInfoScreen, 0);
     gTasks[taskId].tScrolling = FALSE;
@@ -3227,6 +3257,14 @@ static u8 StartInfoScreenScroll(struct PokedexListItem *item, u8 taskId)
     return taskId;
 }
 
+// het nummer zoals de lijst het toont
+static u32 FuDexNumber(void)
+{
+    if (sPokedexView->dexMode == DEX_MODE_HOENN)
+        return NationalToRegionalOrder(sPokedexListItem->dexNum);
+    return sPokedexListItem->dexNum;
+}
+
 void Task_LoadInfoScreen(u8 taskId)
 {
     if (Task_TryLoadInfoScreen_HGSS(taskId))
@@ -3246,13 +3284,18 @@ void Task_LoadInfoScreen(u8 taskId)
             r2 = 0;
             if (gTasks[taskId].tMonSpriteDone)
                 r2 += DISPCNT_OBJ_ON;
-            if (gTasks[taskId].tBgLoaded)
+            if (gTasks[taskId].tBgLoaded && !FU_POKEDEX)
                 r2 |= DISPCNT_BG1_ON;
             ResetOtherVideoRegisters(r2);
             gMain.state = 1;
         }
         break;
     case 1:
+        if (FU_POKEDEX)
+        {
+            gMain.state++;
+            break;
+        }
         DecompressAndLoadBgGfxUsingHeap(3, gPokedexMenu_Gfx, 0x2000, 0, 0);
         CopyToBgTilemapBuffer(3, gPokedexInfoScreen_Tilemap, 0, 0);
         FillWindowPixelBuffer(WIN_INFO, PIXEL_FILL(0));
@@ -3263,6 +3306,12 @@ void Task_LoadInfoScreen(u8 taskId)
         gMain.state++;
         break;
     case 2:
+        if (FU_POKEDEX)
+        {
+            FuDex_DrawInfoScreen(DexInfoSpecies(), FuDexNumber(), sPokedexListItem->owned);
+            gMain.state = 5;
+            break;
+        }
         LoadScreenSelectBarMain(0xD);
         HighlightScreenSelectBarItem(sPokedexView->selectedScreen, 0xD);
         LoadPokedexBgPalette(sPokedexView->isSearchResults);
@@ -3293,7 +3342,7 @@ void Task_LoadInfoScreen(u8 taskId)
         {
             u32 preservedPalettes = 0;
 
-            if (gTasks[taskId].tBgLoaded)
+            if (gTasks[taskId].tBgLoaded && !FU_POKEDEX)
                 preservedPalettes = 0x14; // each bit represents a palette index
             if (gTasks[taskId].tMonSpriteDone)
                 preservedPalettes |= (1 << (gSprites[gTasks[taskId].tMonSpriteId].oam.paletteNum + 16));
@@ -3308,9 +3357,17 @@ void Task_LoadInfoScreen(u8 taskId)
         SetGpuReg(REG_OFFSET_BLDY, 0);
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON);
         HideBg(0);
-        ShowBg(1);
         ShowBg(2);
-        ShowBg(3);
+        if (FU_POKEDEX)
+        {
+            HideBg(1);
+            HideBg(3);
+        }
+        else
+        {
+            ShowBg(1);
+            ShowBg(3);
+        }
         gMain.state++;
         break;
     case 8:
@@ -3329,7 +3386,7 @@ void Task_LoadInfoScreen(u8 taskId)
         }
         break;
     case 9:
-        if (!IsCryPlayingOrClearCrySongs())
+        if (FU_POKEDEX || !IsCryPlayingOrClearCrySongs()) // FU: niet op de cry wachten
             gMain.state++;
         break;
     case 10:
@@ -3402,18 +3459,25 @@ void Task_HandleInfoScreenInput(u8 taskId)
     if (TryHandleInfoScreenInput_HGSS(taskId))
         return;
 
+    if (FU_POKEDEX)
+    {
+        if (FuDex_HandleTabs(DexInfoSpecies(), FuDexNumber(), sPokedexListItem->owned) || FuDex_SelectedScreen() < 0)
+            return;
+        sPokedexView->selectedScreen = FuDex_SelectedScreen();
+    }
+
     if (JOY_NEW(A_BUTTON))
     {
         switch (sPokedexView->selectedScreen)
         {
         case AREA_SCREEN:
-            BeginNormalPaletteFade(PALETTES_ALL & ~(0x14), 0, 0, 16, RGB_BLACK);
+            BeginNormalPaletteFade(FU_POKEDEX ? PALETTES_ALL : PALETTES_ALL & ~(0x14), 0, 0, 16, RGB_BLACK);
             sPokedexView->screenSwitchState = 1;
             gTasks[taskId].func = Task_SwitchScreensFromInfoScreen;
             PlaySE(SE_PIN);
             break;
         case CRY_SCREEN:
-            BeginNormalPaletteFade(PALETTES_ALL & ~(0x14), 0, 0, 0x10, RGB_BLACK);
+            BeginNormalPaletteFade(FU_POKEDEX ? PALETTES_ALL : PALETTES_ALL & ~(0x14), 0, 0, 0x10, RGB_BLACK);
             sPokedexView->screenSwitchState = 2;
             gTasks[taskId].func = Task_SwitchScreensFromInfoScreen;
             PlaySE(SE_PIN);
@@ -3425,14 +3489,14 @@ void Task_HandleInfoScreenInput(u8 taskId)
             }
             else
             {
-                BeginNormalPaletteFade(PALETTES_ALL & ~(0x14), 0, 0, 0x10, RGB_BLACK);
+                BeginNormalPaletteFade(FU_POKEDEX ? PALETTES_ALL : PALETTES_ALL & ~(0x14), 0, 0, 0x10, RGB_BLACK);
                 sPokedexView->screenSwitchState = 3;
                 gTasks[taskId].func = Task_SwitchScreensFromInfoScreen;
                 PlaySE(SE_PIN);
             }
             break;
         case COLORS_SCREEN:
-            BeginNormalPaletteFade(PALETTES_ALL & ~(0x14), 0, 0, 0x10, RGB_BLACK);
+            BeginNormalPaletteFade(FU_POKEDEX ? PALETTES_ALL : PALETTES_ALL & ~(0x14), 0, 0, 0x10, RGB_BLACK);
             sPokedexView->screenSwitchState = 4;
             gTasks[taskId].func = Task_SwitchScreensFromInfoScreen;
             PlaySE(SE_PIN);
@@ -3464,6 +3528,7 @@ void Task_SwitchScreensFromInfoScreen(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
+        FuDex_LeaveInfoScreen();
         FreeAndDestroyMonPicSprite(gTasks[taskId].tMonSpriteId);
         switch (sPokedexView->screenSwitchState)
         {
@@ -3488,6 +3553,7 @@ void Task_LoadInfoScreenWaitForFade(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
+        FuDex_LeaveInfoScreen();
         FreeAndDestroyMonPicSprite(gTasks[taskId].tMonSpriteId);
         gTasks[taskId].func = Task_LoadInfoScreen;
     }
@@ -3497,6 +3563,7 @@ static void Task_ExitInfoScreen(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
+        FuDex_LeaveInfoScreen();
         FreeAndDestroyMonPicSprite(gTasks[taskId].tMonSpriteId);
         FreeInfoScreenWindowAndBgBuffers();
         DestroyTask(taskId);
@@ -3517,14 +3584,21 @@ void Task_LoadAreaScreen(u8 taskId)
             sPokedexView->currentPage = PAGE_AREA;
             gPokedexVBlankCB = gMain.vblankCallback;
             SetVBlankCallback(NULL);
-            ResetOtherVideoRegisters(DISPCNT_BG1_ON);
+            ResetOtherVideoRegisters(FU_POKEDEX ? 0 : DISPCNT_BG1_ON);
             sPokedexView->selectedScreen = AREA_SCREEN;
             gMain.state = 1;
         }
         break;
     case 1:
-        LoadScreenSelectBarSubmenu(0xD);
-        HighlightSubmenuScreenSelectBarItem(0, 0xD);
+        if (FU_POKEDEX)
+        {
+            HideBg(1);
+        }
+        else
+        {
+            LoadScreenSelectBarSubmenu(0xD);
+            HighlightSubmenuScreenSelectBarItem(0, 0xD);
+        }
         LoadPokedexBgPalette(sPokedexView->isSearchResults);
         SetGpuReg(REG_OFFSET_BG1CNT, BGCNT_PRIORITY(0) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(13) | BGCNT_16COLOR | BGCNT_TXT256x256);
         gMain.state++;
@@ -3606,12 +3680,21 @@ void Task_LoadCryScreen(u8 taskId)
             sPokedexView->currentPage = PAGE_CRY;
             gPokedexVBlankCB = gMain.vblankCallback;
             SetVBlankCallback(NULL);
-            ResetOtherVideoRegisters(DISPCNT_BG1_ON);
+            ResetOtherVideoRegisters(FU_POKEDEX ? 0 : DISPCNT_BG1_ON);
             sPokedexView->selectedScreen = CRY_SCREEN;
             gMain.state = 1;
         }
         break;
     case 1:
+        if (FU_POKEDEX)
+        {
+            FuDex_DrawCryScreen(DexInfoSpecies(), FuDexNumber(), sPokedexListItem->owned);
+            PutWindowTilemap(WIN_VU_METER);
+            PutWindowTilemap(WIN_CRY_WAVE);
+            ResetPaletteFade();
+            gMain.state = 5;
+            break;
+        }
         DecompressAndLoadBgGfxUsingHeap(3, &gPokedexMenu_Gfx, 0x2000, 0, 0);
         CopyToBgTilemapBuffer(3, &gPokedexCryScreen_Tilemap, 0, 0);
         FillWindowPixelBuffer(WIN_INFO, PIXEL_FILL(0));
@@ -3666,10 +3749,14 @@ void Task_LoadCryScreen(u8 taskId)
             cryMeter.yPos = 3;
             if (LoadCryMeter(&cryMeter, 3))
                 gMain.state++;
+            if (FU_POKEDEX)
+                FuDex_LoadCryPalettes();
             CopyWindowToVram(WIN_VU_METER, COPYWIN_GFX);
             CopyWindowToVram(WIN_INFO, COPYWIN_FULL);
             CopyBgTilemapBufferToVram(0);
             CopyBgTilemapBufferToVram(1);
+            HideBg(1);
+            HideBg(3);
             CopyBgTilemapBufferToVram(2);
             CopyBgTilemapBufferToVram(3);
         }
@@ -3685,9 +3772,12 @@ void Task_LoadCryScreen(u8 taskId)
         SetGpuReg(REG_OFFSET_BLDY, 0);
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON);
         ShowBg(0);
-        ShowBg(1);
         ShowBg(2);
-        ShowBg(3);
+        if (!FU_POKEDEX)
+        {
+            ShowBg(1);
+            ShowBg(3);
+        }
         gMain.state++;
         break;
     case 10:
@@ -3810,12 +3900,18 @@ void Task_LoadSizeScreen(u8 taskId)
             sPokedexView->currentPage = PAGE_SIZE;
             gPokedexVBlankCB = gMain.vblankCallback;
             SetVBlankCallback(NULL);
-            ResetOtherVideoRegisters(DISPCNT_BG1_ON);
+            ResetOtherVideoRegisters(FU_POKEDEX ? 0 : DISPCNT_BG1_ON);
             sPokedexView->selectedScreen = SIZE_SCREEN;
             gMain.state = 1;
         }
         break;
     case 1:
+        if (FU_POKEDEX)
+        {
+            FuDex_DrawSizeScreen(DexInfoSpecies(), FuDexNumber(), sPokedexListItem->owned);
+            gMain.state = 4;
+            break;
+        }
         DecompressAndLoadBgGfxUsingHeap(3, gPokedexMenu_Gfx, 0x2000, 0, 0);
         CopyToBgTilemapBuffer(3, gPokedexSizeScreen_Tilemap, 0, 0);
         FillWindowPixelBuffer(WIN_INFO, PIXEL_FILL(0));
@@ -3879,9 +3975,17 @@ void Task_LoadSizeScreen(u8 taskId)
         SetGpuReg(REG_OFFSET_BLDY, 0);
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON);
         HideBg(0);
-        ShowBg(1);
         ShowBg(2);
-        ShowBg(3);
+        if (FU_POKEDEX)
+        {
+            HideBg(1);
+            HideBg(3);
+        }
+        else
+        {
+            ShowBg(1);
+            ShowBg(3);
+        }
         gMain.state++;
         break;
     case 9:
@@ -4120,6 +4224,22 @@ static void DrawColorsScreenSlot(u8 taskId)
     }
     LoadPalette(pal, OBJ_PLTT_ID(gSprites[gTasks[taskId].tColorSpriteId].oam.paletteNum), PLTT_SIZE_4BPP);
 
+    if (FU_POKEDEX)
+    {
+        struct FuDexColors colors = {name, line, slot, ColorsScreenSlotCount()};
+
+        for (u32 i = 0; i < colors.count; i++)
+        {
+            colors.seen |= ColorsScreenSeen(sColorSlotBits[i]) << i;
+            colors.caught |= ((gSaveBlock1Ptr->variantDexCaught[species] >> sColorSlotBits[i]) & 1) << i;
+        }
+        colors.up = sColorFormIndex > 0;
+        colors.down = sColorFormIndex + 1 < sColorFormCount;
+        GetColorsScreenRarityLine(line, slot);
+        FuDex_DrawColorsScreen(species, FuDexNumber(), sPokedexListItem->owned, &colors);
+        return;
+    }
+
     FillWindowPixelRect(WIN_INFO, PIXEL_FILL(0), 0, 112, DISPLAY_WIDTH, 32);
     FillWindowPixelRect(WIN_INFO, PIXEL_FILL(0), 16, 40, 16, 16);
     FillWindowPixelRect(WIN_INFO, PIXEL_FILL(0), 208, 40, 16, 16);
@@ -4158,7 +4278,7 @@ static void Task_LoadColorsScreen(u8 taskId)
             sPokedexView->currentPage = PAGE_SIZE;
             gPokedexVBlankCB = gMain.vblankCallback;
             SetVBlankCallback(NULL);
-            ResetOtherVideoRegisters(DISPCNT_BG1_ON);
+            ResetOtherVideoRegisters(FU_POKEDEX ? 0 : DISPCNT_BG1_ON);
             sPokedexView->selectedScreen = COLORS_SCREEN;
             gTasks[taskId].tColorSlot = 0;
             BuildColorsScreenForms();
@@ -4166,6 +4286,11 @@ static void Task_LoadColorsScreen(u8 taskId)
         }
         break;
     case 1:
+        if (FU_POKEDEX)
+        {
+            gMain.state = 3;
+            break;
+        }
         DecompressAndLoadBgGfxUsingHeap(3, gPokedexMenu_Gfx, 0x2000, 0, 0);
         CopyToBgTilemapBuffer(3, gPokedexSizeScreen_Tilemap, 0, 0);
         FillWindowPixelBuffer(WIN_INFO, PIXEL_FILL(0));
@@ -4187,7 +4312,8 @@ static void Task_LoadColorsScreen(u8 taskId)
         gSprites[spriteId].oam.priority = 0;
         gTasks[taskId].tColorSpriteId = spriteId;
         DrawColorsScreenSlot(taskId);
-        CopyWindowToVram(WIN_INFO, COPYWIN_FULL);
+        if (!FU_POKEDEX)
+            CopyWindowToVram(WIN_INFO, COPYWIN_FULL);
         CopyBgTilemapBufferToVram(1);
         CopyBgTilemapBufferToVram(2);
         CopyBgTilemapBufferToVram(3);
@@ -4204,9 +4330,17 @@ static void Task_LoadColorsScreen(u8 taskId)
         SetGpuReg(REG_OFFSET_BLDY, 0);
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON);
         HideBg(0);
-        ShowBg(1);
         ShowBg(2);
-        ShowBg(3);
+        if (FU_POKEDEX)
+        {
+            HideBg(1);
+            HideBg(3);
+        }
+        else
+        {
+            ShowBg(1);
+            ShowBg(3);
+        }
         gMain.state++;
         break;
     case 7:
@@ -4433,6 +4567,13 @@ static void Task_DisplayCaughtMonDexPage(u8 taskId)
         }
         break;
     case 1:
+        if (FU_POKEDEX)
+        {
+            ResetPaletteFade();
+            FuDex_DrawCaughtMon(species, IsNationalPokedexEnabled() ? dexNum : NationalToRegionalOrder(dexNum));
+            gTasks[taskId].tState = 4;
+            break;
+        }
         DecompressAndLoadBgGfxUsingHeap(3, gPokedexMenu_Gfx, 0x2000, 0, 0);
         CopyToBgTilemapBuffer(3, gPokedexInfoScreen_Tilemap, 0, 0);
         FillWindowPixelBuffer(WIN_INFO, PIXEL_FILL(0));
@@ -4470,7 +4611,8 @@ static void Task_DisplayCaughtMonDexPage(u8 taskId)
         SetGpuReg(REG_OFFSET_BLDY, 0);
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON);
         ShowBg(2);
-        ShowBg(3);
+        if (!FU_POKEDEX)
+            ShowBg(3);
         gTasks[taskId].tState++;
         break;
     case 6:
@@ -4494,6 +4636,10 @@ void Task_HandleCaughtMonPageInput(u8 taskId)
         HandleCaughtMonPageTypeIcons_HGSS();
     }
     else if (TryHandleCaughtMonPageFlicker_HGSS(taskId))
+    {
+        return;
+    }
+    else if (FU_POKEDEX)
     {
         return;
     }

@@ -365,6 +365,7 @@ enum __attribute__((packed)) Ability
     ABILITY_MAESTRO = 341, // FU: Krickestro, geluidsmoves rekenen met Attack in plaats van Sp. Atk
     ABILITY_FOUNDATION = 342, // FU: Bibuilder, de eerste laag van zijn Beaver Dam ligt er al bij binnenkomst
     ABILITY_RHYTHMIC = 343, // FU: Hitmongroove, Speed +1 na elke sound move op het veld
+    ABILITY_PUPPET_SHOW = 344, // FU: Shuppetto, tweede klap van 25% boven de halve HP (zoals Parental Bond)
     ABILITIES_COUNT_GEN9,
     ABILITIES_COUNT = ABILITIES_COUNT_GEN9,
 };

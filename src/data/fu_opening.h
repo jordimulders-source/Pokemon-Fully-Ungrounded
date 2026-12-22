@@ -7,7 +7,7 @@
 //   3. battle shots   maat 8-15: vier echte aanvalsanimaties (src/fu_opening_shots.c)
 //      eromheen (Jordi: "even lekker grappig onszelf gaan prijzen"): maat 7 "New moves!!", maat 16-17 "New regional forms!!",
 //                     maat 18-20 "New evolutions!!", maat 21 "And...", maat 22-23 "A new type!!" met het
-//                     Cosmic-logo, maat 24-26 de ruimte met Orbiwatch, Singulord en Sunova
+//                     Cosmic-logo, maat 24-26 de ruimte met Cosmodome, Singulord en Sunova
 //   4. de scherf      maat 27-30: het Realm Trio als schaduwen in een gebroken beeld; hun ogen lichten op, inzoomen tot zwart
 //   5. Mamallpa       daarna, schermvullend; dan zwart en het titelscherm
 // A, B, Start en Select slaan over. Tijd = echte VBlanks sinds de start van het nummer. Art: tools/grounded/opening.py.
@@ -19,7 +19,7 @@
 #include "fu_opening_grass_pal.h"
 #include "decompress.h"
 
-static const u32 sOpening_GrassTiles[] = INCGFX_U32("graphics/opening/grass.png", ".4bpp.smol");
+static const u32 sOpening_GrassTiles[] = INCGFX_U32("graphics/opening/grass.png", ".4bpp");
 static const u32 sOpening_GrassMap[] = INCGFX_U32("graphics/opening/grass_map.bin", ".smolTM");
 static const u32 sOpening_PresentsGfx[] = INCGFX_U32("graphics/opening/presents.png", ".4bpp");
 static const u32 sOpening_LeafGfx[] = INCGFX_U32("graphics/opening/leaf.png", ".4bpp");
@@ -111,7 +111,7 @@ struct Opening
     u8 sun;
     u8 flowers[ARRAY_COUNT(sMamallpaFlowers)];
     u8 life[OP_LIFE];
-    u8 presents[2], leaf;
+    u8 presents[3], leaf;
     u8 page, shot;
     volatile u8 skip;          // er is op een knop gedrukt (ook tijdens het laden)
     u16 keys;
@@ -166,6 +166,7 @@ static const struct LandMon sLandMons[] =
     {SPECIES_SALTICONDA, LAND_SALT, 1, 172, 112, -25, 0, FALSE, FALSE, 28, 61},
     {SPECIES_SILICOBRA_REGIONAL, LAND_SALT, 1, 60, 106, -20, 0, TRUE, FALSE, 24, 39},
     {SPECIES_ALTARIA_REGIONAL, LAND_SALT, 2, 120, 34, -10, 0, FALSE, TRUE, 14, 0},
+    {SPECIES_NACLSTACK, LAND_SALT, 1, 222, 90, -12, 0, FALSE, FALSE, 0, 37},
 
     {SPECIES_FLAMIGO, LAND_LAGOON, 1, 196, 104, -26, 0, FALSE, FALSE, 0, 59},
     {SPECIES_SOULIBRI, LAND_LAGOON, 1, 84, 44, 22, -3, TRUE, TRUE, 6, 0},
@@ -181,7 +182,7 @@ static const struct LandMon sLandMons[] =
     {SPECIES_PITALEAP, LAND_JUNGLE, 1, 60, 122, -26, 0, FALSE, FALSE, 26, 0},
 
     {SPECIES_PICARAIO, LAND_FALLS, 1, 64, 74, 18, -3, TRUE, TRUE, 8, 0},
-    {SPECIES_ROWMATE, LAND_FALLS, 1, 140, 112, 10, 0, FALSE, TRUE, 12, 0},
+    {SPECIES_ROWMATE, LAND_FALLS, 1, 140, 104, -22, 0, FALSE, TRUE, 12, 0},   // tweede: zie Opening_Capsize
     {SPECIES_HARPIARY, LAND_FALLS, 1, 202, 38, -9, 2, FALSE, TRUE, 1, 0},
 };
 
@@ -254,7 +255,10 @@ static void Opening_MonScene(s32 t, u16 shade, s32 dark, u16 to, s32 k)
 // ---------------------------------------------------------------- het gras
 // Laag in het gras valt een blaadje, "Sick Blik productions presents", en dan gaat de camera langzaam omhoog naar de akkers.
 #define OP_TILE_PRESENTS 128
-#define OP_TILE_LEAF     256
+#define OP_TILE_LEAF     320
+#define OP_GRASS_TILES   (32 * OP_GRASS_H / 8)
+#define OP_GRASS_FRAMES  16                     // de wind: elke halm buigt zelf (opening_gras.py)
+#define OP_GRASS_VRAM    (BG_CHAR_ADDR(1) + 80 * TILE_SIZE_4BPP)   // na de lucht en de akkers
 
 // verschuift een sprite van de akkers mee met de camera (rise = zoveel pixels moet de camera nog omhoog)
 static void Opening_RaiseSprite(u8 id, s32 rise, bool32 hidden)
@@ -279,7 +283,7 @@ static s32 Opening_GrassScene(s32 t)
             ri->lineMode = RI_LINES_NONE;
             ri->bldcnt = 0;
             ri->vofs[0] = ri->vofs[2] = ri->vofs[3] = 0;
-            for (i = 0; i < 2; i++)
+            for (i = 0; i < 3; i++)
                 Realm_PlaceSprite(sOpening.presents[i], 0, 0, FALSE);
             Realm_PlaceSprite(sOpening.leaf, 0, 0, FALSE);
         }
@@ -297,24 +301,26 @@ static s32 Opening_GrassScene(s32 t)
     }
     ri->bldcnt = BLDCNT_TGT2_ALL;
     ri->bldalpha = BLDALPHA_BLEND(text, 16 - text);
-    for (i = 0; i < 2; i++)
-        Realm_PlaceSprite(sOpening.presents[i], 88 + i * 64, 66, text != 0);
+    for (i = 0; i < 3; i++)
+        Realm_PlaceSprite(sOpening.presents[i], 56 + i * 64, 66, text != 0);
 
-    // per beeldlijn: de wind trekt aan de punten, onderin staat het stil
+    // de wind: om de acht beelden een nieuw beeld, in vier stukken
+    if (!(t & 1))
+    {
+        u32 part = (t / 2) & 3, size = OP_GRASS_TILES / 4 * TILE_SIZE_4BPP;
+        DmaCopy32(3, (const u8 *)sOpening_GrassTiles + ((t / 8) % OP_GRASS_FRAMES * 4 + part) * size, (void *)(OP_GRASS_VRAM + part * size), size);
+    }
+    // per beeldlijn een eigen hoogte: boven en onder het gras een lege rij
     ri->vofs[0] = rise;
     ri->lineMode = RI_LINES_WAVE;
     for (y = 0; y < DISPLAY_HEIGHT; y++)
     {
         u16 *line = &ri->lines[0][y * 6];
         s32 row = y + 48 - (OP_GRASS_H * up >> 8);
-        s32 bend = OP_GRASS_H - row;
 
         if (row < 0 || row >= OP_GRASS_H)
-        {
-            row = 240;                                                     // leeg
-            bend = 0;
-        }
-        line[0] = (gSineTable[(t * 2 + row / 3) & 0xFF] + gSineTable[(t * 5 / 4 + 90) & 0xFF]) * bend >> 14;
+            row = 240;
+        line[0] = 0;
         line[1] = row - y;
         line[2] = ri->hofs[2];
         line[3] = rise * 3 / 4;
@@ -362,7 +368,8 @@ static bool32 Opening_LoadField(void)
         Opening_UnpackMons(LAND_FIELD);
         break;
     case 2:
-        DecompressDataWithHeaderVram(sOpening_GrassTiles, (void *)(BG_CHAR_ADDR(1) + 80 * TILE_SIZE_4BPP));   // na de lucht en de akkers
+        CpuCopy32(sOpening_GrassTiles, (void *)OP_GRASS_VRAM, OP_GRASS_TILES * TILE_SIZE_4BPP);
+        CpuFill32(0, (void *)(OP_GRASS_VRAM + OP_GRASS_TILES * TILE_SIZE_4BPP), TILE_SIZE_4BPP);
         DecompressDataWithHeaderVram(sOpening_GrassMap, (void *)BG_SCREEN_ADDR(30));
         CpuCopy32(sOpening_PresentsGfx, (void *)(OBJ_VRAM0 + OP_TILE_PRESENTS * TILE_SIZE_4BPP), sizeof(sOpening_PresentsGfx));
         CpuCopy32(sOpening_LeafGfx, (void *)(OBJ_VRAM0 + OP_TILE_LEAF * TILE_SIZE_4BPP), sizeof(sOpening_LeafGfx));
@@ -383,7 +390,7 @@ static bool32 Opening_LoadField(void)
         for (i = 0; i < ARRAY_COUNT(sOpening.mon); i++)
             if (sOpening.mon[i] < MAX_SPRITES)
                 gSprites[sOpening.mon[i]].oam.priority++;   // achter het gras (BG1), voor de akkers (BG0)
-        for (i = 0; i < 2; i++)
+        for (i = 0; i < 3; i++)
         {
             sOpening.presents[i] = Realm_Sprite(SPRITE_SHAPE(64x64), SPRITE_SIZE(64x64), OP_TILE_PRESENTS + i * 64, 1, 0, 2);
             if (sOpening.presents[i] < MAX_SPRITES)
@@ -473,12 +480,12 @@ static void Opening_ShowLand(u32 land)
     ResetSpriteData();
     memset(sOpening.life, MAX_SPRITES, sizeof(sOpening.life));
     Opening_ShowMons(land);
-    if (land == LAND_LAGOON || land == LAND_SNOW)
+    if (land == LAND_LAGOON || land == LAND_SNOW || land == LAND_FALLS)
     {
         CpuCopy32(sOpening_LifeGfx, (void *)OBJ_VRAM0, sizeof(sOpening_LifeGfx));
         for (i = 0; i < OP_LIFE; i++)
         {
-            if (land == LAND_SNOW)
+            if (land != LAND_LAGOON)               // vlokken, of druppels van de plons
                 sOpening.life[i] = Realm_Sprite(SPRITE_SHAPE(8x8), SPRITE_SIZE(8x8), 16 + (i & 1), 1, 0, 0);
             else if (i < 12)   // even = Flamigo, oneven = zijn spiegeling
                 sOpening.life[i] = Realm_Sprite(SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), 0, i & 1, 1, 10 + (i & 1));
@@ -497,7 +504,7 @@ static void Opening_LandPalette(const u16 (*pal)[16], u16 to, s32 k)
     for (i = 1; i < 16; i++)
     {
         gPlttBufferFaded[OBJ_PLTT_ID(0) + i] = Tapu_Blend(sOpening_FlamigoPal[i], to, k);
-        gPlttBufferFaded[OBJ_PLTT_ID(1) + i] = (sOpening.land == LAND_SNOW) ? RGB_WHITE : Tapu_Blend(Tapu_Blend(sOpening_FlamigoPal[i], RGB(22, 6, 7), 10), to, k);
+        gPlttBufferFaded[OBJ_PLTT_ID(1) + i] = (sOpening.land != LAND_LAGOON) ? RGB_WHITE : Tapu_Blend(Tapu_Blend(sOpening_FlamigoPal[i], RGB(22, 6, 7), 10), to, k);
     }
 }
 
@@ -517,6 +524,34 @@ static void Opening_GroundLines(s32 t, s32 horizon, s32 camera, s32 farX)
         line[3] = 0;
         line[4] = ri->hofs[3];
         line[5] = 0;
+    }
+}
+
+// Rowmate peddelt vooruit, kiepert voorover en gaat kopje onder in de nevel; dan een plons
+static void Opening_Capsize(s32 t)
+{
+    u8 id = sOpening.mon[2];
+    s32 i, x, tip = Realm_Ramp(t, 42, 78), sink = Realm_Ramp(t, 58, 86);
+
+    if (id >= MAX_SPRITES)
+        return;
+    x = 206 - min(t, 50) * 3 / 2;
+    if (tip != 0)
+    {
+        struct Sprite *sprite = &gSprites[id];
+        u32 angle = (tip * tip >> 8) * 100 / 256;      // eerst traag, dan houdt niets hem meer
+        s32 c = Cos(angle, 256), s = Sin(angle, 256);
+        SetOamMatrix(30, c, -s, s, c);
+        sprite->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
+        sprite->oam.matrixNum = 30;
+        CalcCenterToCornerVec(sprite, sprite->oam.shape, sprite->oam.size, ST_OAM_AFFINE_DOUBLE);
+        x -= tip * 10 >> 8;
+    }
+    Realm_PlaceSprite(id, x, 94 + (tip == 0 ? Sin((t * 5) & 0xFF, 2) : 0) + (sink * sink >> 8) * 80 / 256, sink < 256);
+    for (i = 0; i < OP_LIFE; i++)
+    {
+        s32 age = t - 72 - (i & 3) * 2, vx = (i * 2 - OP_LIFE + 1);
+        Realm_PlaceSprite(sOpening.life[i], x - 6 + vx * age / 12, 126 - age * (28 + i * 7 % 16) / 12 + age * age / 14, age > 0 && age < 36);
     }
 }
 
@@ -579,6 +614,7 @@ static void Opening_LandScene(s32 t)
         ri->vofs[3] = -t * 5;
         ri->vofs[2] = ri->vofs[1] = Realm_Lerp(14, 0, Realm_Ease(t, 0, OP_BAR));
         ri->vofs[0] = ri->vofs[1] / 2;
+        Opening_Capsize(t);
         break;
     }
 }
@@ -909,7 +945,7 @@ static const struct PromoMon sPromoEvos[] =
 
 static const struct PromoMon sPromoSpace[] =
 {
-    {SPECIES_ORBIWATCH, 58, 100, 0, 2, -1}, {SPECIES_SINGULORD, 176, 56, 0, 2, -1}, {SPECIES_SUNOVA, 122, 0, 0, 2, -1},
+    {SPECIES_COSMODOME, 58, 100, 0, 2, -1}, {SPECIES_SINGULORD, 176, 56, 0, 2, -1}, {SPECIES_SUNOVA, 122, 0, 0, 2, -1},
 };
 
 static const struct { const struct PromoMon *mons; u8 count; } sPromos[] =

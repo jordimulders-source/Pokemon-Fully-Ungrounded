@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fully Ungrounded: het begin van de opening: het copyrightscherm (jaartallen t/m 2027) en het gras met het vallende blaadje.
 
-Uitvoer: graphics/opening/grass.png + grass_map.bin (één laag, 256 breed, GRASS_H hoog), presents.png, leaf.png,
+Uitvoer: graphics/opening/grass.png + grass_map.bin (16 beelden wind, 256 breed, 208 hoog), presents.png, leaf.png,
 src/data/fu_opening_grass_pal.h en, met `copyright` als tweede argument, graphics/intro/copyright.png/.bin (eenmalig gedaan).
 `python3.11 tools/grounded/opening_gras.py [voorbeeldmap]`"""
 import os, sys
@@ -9,8 +9,10 @@ import numpy as np
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mamallpa_intro import grad, rgb15, save_sheet, REPO
-from realm_intro import pack
-from opening import double, grow, tiles8
+from opening import BLOCK, TITLE, title, tiles8, grow
+BLOCK.update({'K': '###..### ###..### ###.###. ######.. #####... #####... ######.. ###.###. ###..### ###..### ###..###',
+              'B': '#######. ######## ###..### ###..### ###..### #######. ###..### ###..### ###..### ######## #######.'})
+FRAMES = 16                                            # de wind: elke halm buigt zelf, rondlopend
 OUT = os.path.join(REPO, 'graphics/opening')
 W, H, TIPS = 256, 208, 48                              # de bovenste TIPS rijen zijn losse punten
 
@@ -32,8 +34,9 @@ def blade(img, x, base, length, lean, width, tone):
             img[Y, X % W] = max(2, min(14, t))
 
 
-def grass():
-    r = np.random.default_rng(5)
+def grass(f=0):
+    a = 2 * np.pi * f / FRAMES
+    r, q = np.random.default_rng(5), np.random.default_rng(6)
     img = np.zeros((H, W), int)
     y, x = np.mgrid[0:H, 0:W]
     edge = np.full(W, TIPS + 14.)                      # het donker erachter: ook halmen, geen rechte rand
@@ -46,7 +49,10 @@ def grass():
         for k in range(count):
             px = (k + r.uniform(-.4, .4)) * W / count
             top = H * (1 - r.uniform(lo, hi)) + depth * 4
-            blade(img, px, H + 20, H + 20 - top, r.uniform(-1, 1) * (16 + depth * 12) + 8, width * r.uniform(.8, 1.2), tone + int(r.integers(-1, 1)))
+            lean = r.uniform(-1, 1) * (16 + depth * 12) + 8
+            p = -2 * np.pi * px / W + q.uniform(-.9, .9)   # de vlaag trekt van links naar rechts, elke halm net anders
+            lean += (2.5 + depth * 1.1) * (np.sin(a + p) + .35 * np.sin(2 * a + q.uniform(0, 6.3)))
+            blade(img, px, H + 20, H + 20 - top, lean, width * r.uniform(.8, 1.2), tone + int(r.integers(-1, 1)))
     return img
 
 
@@ -54,27 +60,12 @@ GRASS = grad([(6, 14, 30), (8, 28, 40), (14, 52, 54), (30, 88, 66), (66, 134, 84
 
 
 def presents():
-    font = np.array(Image.open(os.path.join(REPO, 'graphics/fonts/latin_normal.png')))
-    def line(s):
-        out = []
-        for ch in s:
-            if ch == ' ':
-                out.append(np.zeros((16, 4), bool)); continue
-            i = (0xBB + ord(ch) - 65) if ch.isupper() else (0xD5 + ord(ch) - 97)
-            g = font[i // 16 * 16:i // 16 * 16 + 16, i % 16 * 16:i % 16 * 16 + 16] == 1
-            out += [g[:, :np.where(g.any(0))[0].max() + 1], np.zeros((16, 1), bool)]
-        return np.concatenate(out[:-1], 1)
-    big, small = double(line('Sick Blik')), line('productions presents')
-    print('Sick Blik', big.shape, 'productions presents', small.shape)
-    out = np.zeros((64, 128), int)
-    for m, y0, c in ((big, 4, (1, 2)), (small, 36, (1, 1))):
-        f = np.zeros((64, 128), bool); x0 = (128 - m.shape[1]) // 2
-        f[y0:y0 + m.shape[0], x0:x0 + m.shape[1]] = m
-        e = grow(f, 1); e |= np.roll(e, 1, 0)
-        out[e] = 3
-        ys = np.mgrid[0:64, 0:128][0]
-        out[f] = np.where(ys < y0 + m.shape[0] * .55, c[0], c[1])[f]
-    return out
+    """192x64: dezelfde blokletters als FULLY UNGROUNDED en NEW MOVES!!"""
+    out = np.zeros((160, W), int)
+    title(out, 'SICK BLIK', 96, 4, 1, (1, 2, 3, 4))
+    title(out, 'PRODUCTIONS PRESENTS', 96, 42, 0, (1, 2, 3, 4))
+    assert not out[64:].any() and not out[:, 192:].any()
+    return out[:64, :192]
 
 
 def leaf():
@@ -99,7 +90,7 @@ def leaf():
 
 
 LEAF = [(120, 58, 30), (176, 62, 34), (212, 92, 36), (226, 128, 44), (242, 164, 60), (255, 206, 104), (255, 232, 160), (52, 22, 34)]
-TEXT = [(255, 252, 232), (255, 226, 132), (10, 14, 34)]
+TEXT = TITLE + [(22, 16, 44)]
 
 
 def copyright():
@@ -129,11 +120,12 @@ def main():
     if 'copyright' in sys.argv[2:]:
         copyright()
     g, t, l = grass(), presents(), leaf()
-    sheet, (m,) = pack([(g, 2)], 900, 'gras')
-    m[H // 8:] = 0
+    sheet = sum((tiles8(grass(f)) for f in range(FRAMES)), [])   # alle vakjes van alle beelden: de game ververst alleen tegels
     save_sheet(sheet, f'{OUT}/grass.png')
-    np.where((m & 0x3FF) > 0, m + 80, 80).astype('<u2').tofile(f'{OUT}/grass_map.bin')   # charblock 1 vanaf tegel 80
-    save_sheet(tiles8(t[:, :64]) + tiles8(t[:, 64:]), f'{OUT}/presents.png')
+    m = np.full((32, 32), 80 + W * H // 64)            # daaronder de lege tegel
+    m[:H // 8] = 80 + np.arange(W * H // 64).reshape(-1, 32)
+    (m | 2 << 12).astype('<u2').tofile(f'{OUT}/grass_map.bin')   # charblock 1 vanaf tegel 80, palet 2
+    save_sheet(sum((tiles8(t[:, k:k + 64]) for k in (0, 64, 128)), []), f'{OUT}/presents.png')
     save_sheet(tiles8(l), f'{OUT}/leaf.png')
     with open(f'{REPO}/src/data/fu_opening_grass_pal.h', 'w') as f:
         f.write('// Gemaakt door tools/grounded/opening_gras.py; niet met de hand aanpassen.\n')
@@ -142,7 +134,7 @@ def main():
             f.write(f'static const u16 sOpeningPal_{n}[16] = {{' + ', '.join('0x%04X' % rgb15(c) for c in q) + '};\n')
     if prev:
         a = np.array([(90, 90, 120)] + [tuple(int(v) for v in c) for c in GRASS] + [(0, 0, 0)], np.uint8)[g]
-        for img, pal, x, y in ((t, TEXT, 56, 80), (l, LEAF, 180, 130)):
+        for img, pal, x, y in ((t, TEXT, 24, 80), (l, LEAF, 180, 130)):
             b = np.array([(0, 0, 0)] + pal, np.uint8)[img]; h, w = img.shape
             a[y:y + h, x:x + w] = np.where((img > 0)[..., None], b, a[y:y + h, x:x + w])
         Image.fromarray(a).resize((768, 624), 0).save(f'{prev}/gras.png')

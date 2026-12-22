@@ -186,6 +186,10 @@ void SetDynamicMoveCategory(enum BattlerId battlerAtk, enum BattlerId battlerDef
 bool32 CanFling(enum BattlerId battlerAtk, enum Ability abilityAtk);
 bool32 IsTelekinesisBannedSpecies(enum Species species);
 bool32 IsHealBlockPreventingMove(enum BattlerId battler, enum Move move);
+bool32 IsLowerRealmBlockingHeal(enum BattlerId battler); // FU: Yakuray
+bool32 IsLowerRealmPreventingMove(enum BattlerId battler, enum Move move); // FU: Yakuray
+bool32 IsBattlerHealBlocked(enum BattlerId battler); // FU: Heal Block of Lower Realm
+bool32 IsUpperRealmBlockingBoosts(enum BattlerId battler); // FU: Kunturay
 bool32 IsGravityPreventingMove(enum Move move);
 bool32 IsBelchPreventingMove(enum BattlerId battler, enum Move move);
 bool32 HasEnoughHpToEatBerry(enum BattlerId battler, enum Ability ability, u32 hpFraction, enum Item itemId);

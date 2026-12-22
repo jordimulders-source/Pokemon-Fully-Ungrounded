@@ -1080,6 +1080,8 @@ static void Cmd_typecalc(void)
     ctx.terrain = gFieldTimers.terrain;
     ctx.abilities[ctx.battlerAtk] = GetBattlerAbility(gBattlerAttacker);
     ctx.abilities[ctx.battlerDef] = GetBattlerAbility(gBattlerTarget);
+    if (IsDoubleBattle()) // FU: Living Realm (Pumakay)
+        ctx.abilities[GetPartnerBattler(gBattlerTarget)] = GetBattlerAbility(GetPartnerBattler(gBattlerTarget));
     ctx.holdEffects[ctx.battlerAtk] = GetBattlerHoldEffect(gBattlerAttacker);
     ctx.holdEffects[ctx.battlerDef] = GetBattlerHoldEffect(gBattlerTarget);
     CalcTypeEffectivenessMultiplier(&ctx);
@@ -2012,6 +2014,8 @@ static void Cmd_jumpifvolatile(void)
     const u8 *jumpInstr = cmd->jumpInstr;
 
     if (GetBattlerVolatile(battler, cmd->_volatile) != 0 && IsBattlerAlive(battler))
+        gBattlescriptCurrInstr = jumpInstr;
+    else if (cmd->_volatile == VOLATILE_HEAL_BLOCK_TIMER && IsBattlerAlive(battler) && IsLowerRealmBlockingHeal(battler)) // FU: Yakuray
         gBattlescriptCurrInstr = jumpInstr;
     else
         gBattlescriptCurrInstr = cmd->nextInstr;
@@ -4468,7 +4472,7 @@ static bool32 TryCheekPouch(enum BattlerId battler, enum Item itemId, const u8 *
 {
     if (GetItemPocket(itemId) == POCKET_BERRIES
         && GetBattlerAbility(battler) == ABILITY_CHEEK_POUCH
-        && !gBattleMons[battler].volatiles.healBlockTimer
+        && !IsBattlerHealBlocked(battler)
         && GetBattlerPartyState(battler)->ateBerry
         && !IsBattlerAtMaxHp(battler))
     {
@@ -6836,6 +6840,8 @@ static void Cmd_copyfoestats(void)
 
     for (i = 0; i < NUM_BATTLE_STATS; i++)
     {
+        if (gBattleMons[gBattlerTarget].statStages[i] > gBattleMons[gBattlerAttacker].statStages[i] && IsUpperRealmBlockingBoosts(gBattlerAttacker))
+            continue; // FU: Kunturay
         gBattleMons[gBattlerAttacker].statStages[i] = gBattleMons[gBattlerTarget].statStages[i];
     }
     if (GetConfig(B_PSYCH_UP_CRIT_RATIO) >= GEN_6)
@@ -7320,7 +7326,7 @@ static void Cmd_trywish(void)
 {
     CMD_ARGS(const u8 *failInstr);
 
-    if (gBattleMons[gBattlerTarget].volatiles.healBlockTimer)
+    if (IsBattlerHealBlocked(gBattlerTarget))
     {
         gBattlescriptCurrInstr = cmd->failInstr;
     }
@@ -8912,8 +8918,11 @@ static void Cmd_swapstatstages(void)
     s8 atkStatStage = gBattleMons[gBattlerAttacker].statStages[stat];
     s8 defStatStage = gBattleMons[gBattlerTarget].statStages[stat];
 
-    gBattleMons[gBattlerAttacker].statStages[stat] = defStatStage;
-    gBattleMons[gBattlerTarget].statStages[stat] = atkStatStage;
+    // FU: Upper Realm (Kunturay): wie er beter van zou worden houdt zijn eigen stand
+    if (defStatStage < atkStatStage || !IsUpperRealmBlockingBoosts(gBattlerAttacker))
+        gBattleMons[gBattlerAttacker].statStages[stat] = defStatStage;
+    if (atkStatStage < defStatStage || !IsUpperRealmBlockingBoosts(gBattlerTarget))
+        gBattleMons[gBattlerTarget].statStages[stat] = atkStatStage;
 
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
@@ -10118,7 +10127,7 @@ void BS_SaunaSessionHealTarget(void)
 {
     NATIVE_ARGS(const u8 *failInstr);
 
-    if (IsBattlerAtMaxHp(gBattlerTarget) || gBattleMons[gBattlerTarget].volatiles.healBlockTimer)
+    if (IsBattlerAtMaxHp(gBattlerTarget) || IsBattlerHealBlocked(gBattlerTarget))
     {
         gBattlescriptCurrInstr = cmd->failInstr;
         return;
@@ -10553,7 +10562,9 @@ void BS_HealOneSixth(void)
 {
     NATIVE_ARGS(const u8* failInstr);
     SetHealAmount(gBattlerTarget, gBattleMons[gBattlerTarget].maxHP / 6);
-    if (gBattleMons[gBattlerTarget].hp == gBattleMons[gBattlerTarget].maxHP)
+    if (IsLowerRealmBlockingHeal(gBattlerTarget)) // FU: Yakuray
+        gBattlescriptCurrInstr = cmd->failInstr;
+    else if (gBattleMons[gBattlerTarget].hp == gBattleMons[gBattlerTarget].maxHP)
         gBattlescriptCurrInstr = cmd->failInstr;    // fail
     else
         gBattlescriptCurrInstr = cmd->nextInstr;    // can heal
@@ -11375,6 +11386,8 @@ void BS_InvertStatStages(void)
     NATIVE_ARGS();
     for (u32 i = 0; i < NUM_BATTLE_STATS; i++)
     {
+        if (gBattleMons[gBattlerTarget].statStages[i] < DEFAULT_STAT_STAGE && IsUpperRealmBlockingBoosts(gBattlerTarget))
+            continue; // FU: Kunturay
         if (gBattleMons[gBattlerTarget].statStages[i] < DEFAULT_STAT_STAGE) // Negative becomes positive.
             gBattleMons[gBattlerTarget].statStages[i] = DEFAULT_STAT_STAGE + (DEFAULT_STAT_STAGE - gBattleMons[gBattlerTarget].statStages[i]);
         else if (gBattleMons[gBattlerTarget].statStages[i] > DEFAULT_STAT_STAGE) // Positive becomes negative.
@@ -12099,7 +12112,9 @@ void BS_TryHealQuarterHealth(void)
     NATIVE_ARGS(u8 battler, const u8 *failInstr);
     enum BattlerId battler = GetBattlerForBattleScript(cmd->battler);
     SetHealAmount(battler, GetNonDynamaxMaxHP(battler) / 4);
-    if (gBattleMons[battler].hp == gBattleMons[battler].maxHP)
+    if (IsLowerRealmBlockingHeal(battler)) // FU: Yakuray
+        gBattlescriptCurrInstr = cmd->failInstr;
+    else if (gBattleMons[battler].hp == gBattleMons[battler].maxHP)
         gBattlescriptCurrInstr = cmd->failInstr;    // fail
     else
         gBattlescriptCurrInstr = cmd->nextInstr;   // can heal
@@ -13107,7 +13122,7 @@ void BS_TryWindChimeHeal(void)
      || battler >= gBattlersCount
      || !IsBattlerAlive(battler)
      || IsBattlerAtMaxHp(battler)
-     || gBattleMons[battler].volatiles.healBlockTimer)
+     || IsBattlerHealBlocked(battler))
     {
         gBattlescriptCurrInstr = cmd->failInstr;
         return;

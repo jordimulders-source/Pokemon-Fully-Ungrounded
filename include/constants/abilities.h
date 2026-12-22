@@ -372,7 +372,10 @@ enum __attribute__((packed)) Ability
     ABILITY_CELESTIAL_BODY = 348, // FU: Regicosmo, contactmoves doen halve schade
     ABILITY_AFTERGLOW = 349, // FU: Gengas, moves x1,3 in zijn eerste beurt op het veld
     ABILITY_CINNABAR = 350, // FU: Poliwag-lijn (regional), wie hem met een Fire-aanval raakt is zwaar vergiftigd
-    ABILITY_HYDROTHERMAL = 351, // FU: Vileplume (regional), regen versterkt zijn Fire-moves in plaats van ze te verzwakken
+    ABILITY_UPPER_REALM = 351, // FU: Kunturay, tegenstanders kunnen hun stats niet verhogen
+    ABILITY_LIVING_REALM = 352, // FU: Pumakay, tegenstanders raken zijn kant nooit supereffectief
+    ABILITY_LOWER_REALM = 353, // FU: Yakuray, tegenstanders kunnen niet genezen
+    ABILITY_HYDROTHERMAL = 354, // FU: Vileplume (regional), regen versterkt zijn Fire-moves in plaats van ze te verzwakken
     ABILITIES_COUNT_GEN9,
     ABILITIES_COUNT = ABILITIES_COUNT_GEN9,
 };

@@ -1242,11 +1242,19 @@ bool32 CannotUseItemsInBattle(enum Item itemId, struct Pokemon *mon)
             return TRUE;
     }
 
+    // FU: Lower Realm (Yakuray): geen HP herstellen bij wie op het veld staat, ook niet met items
+    if (battlerTarget < gBattlersCount && hp != 0
+     && (battleUsage == EFFECT_ITEM_RESTORE_HP || battleUsage == EFFECT_ITEM_HEAL_AND_CURE_STATUS)
+     && IsLowerRealmBlockingHeal(battlerTarget))
+        return TRUE;
+
     // battleUsage checks
     switch (battleUsage)
     {
     case EFFECT_ITEM_INCREASE_STAT:
         if (hp == 0 || gPartyMenu.slotId > 1)
+            cannotUse = TRUE;
+        else if (IsUpperRealmBlockingBoosts(battlerTarget)) // FU: Kunturay
             cannotUse = TRUE;
         else if (CompareStat(battlerTarget, GetItemEffect(itemId)[1], MAX_STAT_STAGE, CMP_EQUAL, GetBattlerAbility(battlerTarget)))
             cannotUse = TRUE;

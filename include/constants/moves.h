@@ -1036,6 +1036,10 @@ enum __attribute__((packed)) Move
     MOVE_CRUSH_DEPTH, // FU: Regiaqua
     MOVE_ALIGNMENT, // FU: Regicosmo
     MOVE_QUICKSILVER, // FU: Poliwrath (regional)
+    MOVE_MALAMBO, // FU: Ludicolo (gaucho)
+    MOVE_SUNFALL, // FU: Kunturay
+    MOVE_RECLAIM, // FU: Pumakay
+    MOVE_UNDERTOW, // FU: Yakuray
     MOVES_COUNT_GEN9,
 
     // Add any custom moves here, not further down!

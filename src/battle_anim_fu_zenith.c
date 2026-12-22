@@ -30,7 +30,7 @@ enum
 
 static EWRAM_DATA u8 sFuZenithState = 0;
 
-static const u16 sFuZenithPal[16] =
+const u16 gFuZenithPal[16] =
 {
     RGB(0, 31, 0),
     RGB(13, 4, 3), RGB(24, 8, 2), RGB(31, 14, 2), RGB(31, 20, 4), RGB(31, 26, 9), RGB(31, 30, 17), RGB_WHITE, // zon
@@ -38,7 +38,7 @@ static const u16 sFuZenithPal[16] =
     RGB(27, 11, 8), RGB(31, 23, 14), RGB(18, 6, 12),
 };
 
-static const u32 sFuZenithSunGfx[] = INCGFX_U32("graphics/battle_anims/sprites/fu_zenith_sun.png", ".4bpp");
+const u32 gFuZenithSunGfx[] = INCGFX_U32("graphics/battle_anims/sprites/fu_zenith_sun.png", ".4bpp");
 static const u32 sFuZenithBeamGfx[] = INCGFX_U32("graphics/battle_anims/sprites/fu_zenith_beam.png", ".4bpp");
 static const u32 sFuZenithPoolGfx[] = INCGFX_U32("graphics/battle_anims/sprites/fu_zenith_pool.png", ".4bpp");
 static const u32 sFuZenithSparkGfx[] = INCGFX_U32("graphics/battle_anims/sprites/fu_zenith_spark.png", ".4bpp");
@@ -46,7 +46,7 @@ static const u32 sFuZenithSparkGfx[] = INCGFX_U32("graphics/battle_anims/sprites
 // alleen het huidige frame staat per sprite in VRAM (tileTag TAG_NONE + .images)
 static const struct SpriteFrameImage sFuZenithSunImages[] =
 {
-    overworld_frame(sFuZenithSunGfx, 8, 8, 0), overworld_frame(sFuZenithSunGfx, 8, 8, 1), overworld_frame(sFuZenithSunGfx, 8, 8, 2),
+    overworld_frame(gFuZenithSunGfx, 8, 8, 0), overworld_frame(gFuZenithSunGfx, 8, 8, 1), overworld_frame(gFuZenithSunGfx, 8, 8, 2),
 };
 static const struct SpriteFrameImage sFuZenithBeamImages[] =
 {
@@ -154,7 +154,7 @@ void AnimTask_FuZenithInit(u8 taskId)
 
     sFuZenithState = FUZENITH_RISING;
     if (TryLoadPal(FUZENITH_PAL_TAG) && (slot = IndexOfSpritePaletteTag(FUZENITH_PAL_TAG)) != 0xFF)
-        LoadPalette(sFuZenithPal, OBJ_PLTT_ID(slot), sizeof(sFuZenithPal));
+        LoadPalette(gFuZenithPal, OBJ_PLTT_ID(slot), PLTT_SIZE_4BPP);
     DestroyAnimVisualTask(taskId);
 }
 

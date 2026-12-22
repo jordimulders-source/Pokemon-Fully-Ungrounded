@@ -182,6 +182,35 @@ static bool32 CheckSpecificMoveCondition(struct BattleCalcValues *cv, struct Sta
 
 }
 
+// FU: Upper Realm (Kunturay). De tegenstanders van de houder krijgen geen stats omhoog, van wie de verhoging ook komt.
+static bool32 IsUpperRealmBlocked(struct BattleCalcValues *cv, struct StatChange *st)
+{
+    enum BattlerId holder;
+
+    for (holder = B_BATTLER_0; holder < gBattlersCount; holder++)
+    {
+        if (cv->abilities[holder] == ABILITY_UPPER_REALM && !IsBattlerAlly(holder, cv->battlerDef) && IsBattlerAlive(holder))
+            break;
+    }
+    if (holder >= gBattlersCount)
+        return FALSE;
+
+    if (!st->onlyChecking)
+    {
+        for (u32 i = 0; i < st->statStageAmount; i++) // één melding voor alle verhogingen samen
+        {
+            if (st->statStageQueue[i].stage > 0)
+                st->statStageQueue[i].done = TRUE;
+        }
+        st->script = BattleScript_UpperRealmPrevents;
+        gBattleScripting.battler = cv->battlerDef;
+        gBattlerAbility = holder;
+        gLastUsedAbility = ABILITY_UPPER_REALM;
+        RecordAbilityBattle(holder, ABILITY_UPPER_REALM);
+    }
+    return TRUE;
+}
+
 bool32 CanAnyStatChange(struct BattleCalcValues *cv, struct StatChange *st)
 {
     u32 numAdditionalEffects = GetMoveAdditionalEffectCount(cv->move);
@@ -210,6 +239,9 @@ bool32 CanAnyStatChange(struct BattleCalcValues *cv, struct StatChange *st)
             SetStatChange(cv->battlerDef, st->stat, st->stage);
 
             if (statChangeBlockedOnBattler) // Still need to collect stats for proper failure
+                continue;
+
+            if (st->stage > 0 && IsUpperRealmBlocked(cv, st)) // FU: Kunturay
                 continue;
 
             // Workaround for contrary
@@ -279,6 +311,13 @@ enum StatChangeResult TryStatChange(struct BattleCalcValues *cv, struct StatChan
                 result = STAT_CHANGE_WORKED;
                 break;
             }
+        }
+        else if (st->stage > 0 && IsUpperRealmBlocked(cv, st)) // FU: Kunturay
+        {
+            if (st->silentFailure)
+                continue;
+            result = STAT_CHANGE_BLOCKED_BY_TARGET;
+            break;
         }
         else if (IncreaseStat(cv, st) == STAT_CHANGE_WORKED)
         {

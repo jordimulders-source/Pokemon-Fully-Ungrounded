@@ -1090,7 +1090,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Al besloten (27 nov–18 dec; zie Legendaries in dit document en `sprites/hanan_pacha`, `kay_pacha`, `uku_pacha`):** de drie Inca-werelden: Kunturay = Hanan Pacha (bovenwereld, condor), Pumakay = Kay Pacha (deze wereld, poema), Yakuray = Uku Pacha (onderwereld, tweekoppige slang). Jordi: "Ze moeten echt ook als legendaries ogen, zoals de box legendaries uit andere games"; niet in de parties van gyms of E4; geen Cosmic, "want ze zijn juist aards"; ze worden woedend door de vernietiging van de natuur (`VERHAAL.md`).
 - **Start (Jordi, 22 dec, letterlijk):** "Kunturay, Pumakay en Yakuray gaan we bouwen".
 - **Verdedigend (uit `types_info.h`):** Kunturay Rock ×4, Water en Electric ×2, immuun voor Ground. Pumakay Bug ×4; Fire, Ice, Flying, Poison, Ghost en Dark ×2. Yakuray Grass, Electric, Ghost en Dark ×2, immuun voor Normal en Fighting.
-- **Technische velden (Claude, 22 dec; nog niet in de ROM):** catch rate 3, EXP 290, Slow, genderloos, geen eieren (dus geen egg moves), 120 cycli, friendship 0; EV's 3 op de hoogste stat (Kunturay Attack, Pumakay Sp. Atk, Yakuray HP).
+- **Technische velden (Claude, 22 dec; in de ROM):** catch rate 3, EXP 290, Slow, genderloos, geen eieren (dus geen egg moves), 120 cycli, friendship 0; EV's 3 op de hoogste stat (Kunturay Attack, Pumakay Sp. Atk, Yakuray HP).
 - **Voorstellen ronde 1 (Claude, 22 dec; keuze open; stats HP/Atk/Def/SpA/SpD/Spe):**
   - Stats: A totaal 600, gelijk aan de pseudo's Cosmodome en Singulord: Kunturay 100/130/85/80/85/120 (snelle fysieke aanvaller), Pumakay 100/85/95/120/105/95 (special allrounder), Yakuray 125/80/115/100/120/60 (trage muur). B totaal 580 (gewoon trio-niveau, onder onze pseudo's). Advies: A, met Mamallpa er later boven.
   - Abilities: A drie nieuwe "wetten", elk verbiedt de tegenstanders één ding zolang hij op het veld staat: Kunturay **Upper Realm** (ze kunnen hun stats niet verhogen), Pumakay **Living Realm** (ze kunnen geen moves met prioriteit gebruiken), Yakuray **Lower Realm** (ze kunnen niet genezen). B bestaande abilities: Intimidate / Grassy Surge / Regenerator. Advies: A.
@@ -1098,20 +1098,34 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Categorie: Upper World / Living World / Underworld.
   - Maten: Kunturay 3,6 m / 180 kg, Pumakay 2,2 m / 190 kg, Yakuray 9,5 m / 400 kg.
 - **Jordi (22 dec, letterlijk), op ronde 1:** "Allemaal goede ideeën, bedenk ook lore. Pumakay is alleen wel nog aan de zwakke kanten denk ik door zn typing, hoe zouden we die nuttiger kunnen maken, de ability is eigenlijk growon die van Farigiraf". Gelezen als: de adviezen (stats A, Upper Realm, Lower Realm, Sunfall, Reclaim, Undertow, categorie, maten) akkoord; alleen Pumakay's ability (was: geen prioriteit, = Armor Tail) opnieuw.
-- **Voorstellen Pumakay's ability (Claude, 22 dec; open):**
+- **Voorstellen Pumakay's ability (Claude, 22 dec; A gekozen):**
   - A **Living Realm**, nieuwe werking: tegenstanders kunnen hem en zijn partner nooit supereffectief raken (×2 en ×4 worden ×1); zijn resistenties blijven. Lijkt op Type Error (daar vervallen ook de resistenties en is zijn eigen aanval neutraal) en Totality (tijdelijk). Advies: A.
   - B zet Grassy Terrain bij binnenkomst, en zolang dat ligt Defense en Sp. Def ×1,3; de zwaktes blijven.
   - C één keer per gevecht: bij een KO komt hij terug met 1/3 HP.
-- **Lore, voorstel (Claude, 22 dec; open):**
+- **Lore (Claude, 22 dec; akkoord):**
   - Samen: elk bewaakt zijn eigen wereld en ze komen elkaar nooit tegen. Worden ze op dezelfde plek gezien, dan is er iets grondig mis.
   - Kunturay: leeft boven de wolken en landt bijna nooit; zweeft dagen zonder één vleugelslag. Vliegt hij over, dan zakken alle andere vogels: niemand vliegt boven hem. Verduistert rook de zon, dan stort hij zich brandend omlaag.
   - Pumakay: loopt al rond zolang er land is; waar hij stapt groeit iets. Voelt de gedachten van alles wat op de grond leeft, dus ook elke boom die valt. Neemt precies terug wat er genomen is: een verlaten mijn is in één nacht bos.
   - Yakuray: leeft in de diepste meren en ondergrondse rivieren. Eén kop waakt over de levenden, de andere over de doden; ze slapen nooit tegelijk. Zijn staart is al in de onderwereld. Niet kwaadaardig, maar wat hij mee omlaag neemt komt niet terug. Wordt een meer drooggelegd of vergiftigd, dan komt hij boven.
-- **Pokédex, voorstel (Claude, 22 dec; open):**
+- **Pokédex (Claude, 22 dec; akkoord):**
   - Kunturay: "It glides above the clouds for days without a single wingbeat. When smoke hides the sun, it dives down in flames."
   - Pumakay: "It feels the thoughts of all that lives on the land. Whatever is taken from nature, it takes back overnight."
   - Yakuray: "One head watches over the living, the other over the dead. What it drags into the deep never returns."
-- **Open:** Pumakay's ability, lore en Pokédex; daarna bouwen (abilities, moves en animaties), learnsets en TM's. Vindplaats en gevecht horen bij het verhaal en de kaarten, later.
+- **Jordi (22 dec, letterlijk), op de voorstellen:** "Nooit supereffectief voor Pumakay, lore klopt, bouw maar". Dus Living Realm A, de lore en de Pokédex-teksten hierboven.
+- **In de ROM en de battle sim (22 dec):** stats, abilities, signature moves, categorie, maten, Pokédex en technische velden. Hoe de abilities precies werken:
+  - **Upper Realm:** tegenstanders krijgen geen enkele stat omhoog (moves, abilities, items, Psych Up, Heart Swap, Topsy-Turvy, gestolen boosts); verlagen blijft werken, en Belly Drum kost dan geen HP. Al behaalde verhogingen blijven staan.
+  - **Living Realm:** ×2 en ×4 op hem en zijn partner worden ×1, resistenties en immuniteiten blijven. Mold Breaker gaat erdoorheen. Hazards (Stealth Rock) vallen er niet onder.
+  - **Lower Realm:** tegenstanders herstellen geen HP zolang ze op het veld staan (moves, abilities, items, ook uit de tas). Helende statusmoves mislukken; Giga Drain e.d. doen gewoon schade zonder herstel. Regenerator bij het wisselen werkt nog wel, want dan is hij van het veld.
+  - Alle drie melden zich bij binnenkomst.
+- **Animaties ronde 1 (Claude, 22 dec; wachten op Jordi):** `docs/concept/moves/sunfall/r1/`, `reclaim/r1/`, `undertow/r1/`. Sunfall: rook verduistert de lucht en de zon stort brandend neer. Reclaim: het veld wordt bos, wortels grijpen het doelwit, het leven stroomt terug en er kiemen zaadjes. Undertow: een draaikolk uit de onderwereld, zielen cirkelen omlaag en handen trekken aan het doelwit.
+- **Learnsets en TM's, voorstel (Claude, 22 dec; open, staan voorlopig zo in de ROM):**
+  - Kunturay: 1 Gust, 1 Ember, 1 Whirlwind, 1 Scary Face, 1 Ancient Power, 9 Tailwind, 18 Flame Charge, 27 Acrobatics, 36 Will-O-Wisp, 45 Roost, 54 Sunfall, 63 Sky Spear, 72 Sunny Day, 81 Flare Blitz, 90 Sky Attack.
+    TM's: Toxic, Hidden Power, Hyper Beam, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Sunny Day, Flamethrower, Fire Blast, Heat Wave, Flare Blitz, Will-O-Wisp, Disco Inferno, Solar Beam, Brave Bird, Updraft, Roost, Tailwind, Defog, U-turn, Fly, Swords Dance, Bulk Up, Dragon Claw, Iron Head, Stone Edge, Rock Tomb, Knock Off, Weather Ball, Rock Smash, Strength, Flash.
+  - Pumakay: 1 Confusion, 1 Magical Leaf, 1 Growth, 1 Scary Face, 1 Ancient Power, 9 Leech Seed, 18 Nature Power, 27 Extrasensory, 36 Calm Mind, 45 Synthesis, 54 Reclaim, 63 Earth Power, 72 Grassy Terrain, 81 Psychic, 90 Leaf Storm.
+    TM's: Toxic, Hidden Power, Hyper Beam, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Sunny Day, Giga Drain, Energy Ball, Solar Beam, Bullet Seed, Wood Hammer, Psychic, Calm Mind, Stored Power, Light Screen, Reflect, Trick Room, Earth Power, Earthquake, High Horsepower, Dig, Power Gem, Stealth Rock, Shadow Ball, Dazzling Gleam, Focus Blast, Thunder Wave, Pollen Haze, Knock Off, Cut, Strength, Rock Smash, Flash.
+  - Yakuray: 1 Water Gun, 1 Astonish, 1 Wrap, 1 Scary Face, 1 Ancient Power, 9 Confuse Ray, 18 Water Pulse, 27 Hex, 36 Will-O-Wisp, 45 Aqua Ring, 54 Undertow, 63 Muddy Water, 72 Mean Look, 81 Destiny Bond, 90 Hydro Pump.
+    TM's: Toxic, Hidden Power, Hyper Beam, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Rain Dance, Surf, Waterfall, Dive, Scald, Ice Beam, Blizzard, Icy Wind, Shadow Ball, Hex, Shadow Siphon, Jump Scare, Will-O-Wisp, Dark Pulse, Taunt, Snarl, Knock Off, Nasty Plot, Trick Room, Dragon Pulse, Poison Jab, Sludge Bomb, Super Splash, Acid Rain, Heavy Slam, Earthquake, Strength, Rock Smash.
+- **Open:** learnsets, TM's en de drie animaties. Vindplaats en gevecht horen bij het verhaal en de kaarten, later.
 
 ### Dustly-lijn (Dustly → Hauntflare → Gengas; Cosmic/Poison)
 - **Al besloten (13-15 nov, "Convergente soorten" in dit document):** eigen soorten, geen regional forms; levensloop van een ster: Bok-globule → protoster met jets → bruine dwerg.
@@ -1182,7 +1196,17 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Categorie: A Pampas Weed / Hothead / Laid-Back, B Ranch Hand / Brawler / Gaucho.
   - Maten: zelfde lengte als het origineel, zwaarder: 4,0 / 40,0 / 75,0 kg.
   - Lore (voorstel, geen woorden van Jordi): Lotad groeit op de droge pampa in plaats van in vijvers en schuilt onder zijn eigen blad voor de zon. Lombre zoekt met iedereen ruzie. Ludicolo heeft niets meer te bewijzen en beslecht ruzies met een stampdans.
-- **Open:** alles van ronde 1 en de lore; daarna EV's (naar de gekozen stats), Pokédex, learnsets, TM's en egg moves.
+- **Gekozen (Jordi, 22 dec, letterlijk):** "Alles overnemen, lore is ook akkoord.  Stevige beuker" = overal A. In de ROM en de battle sim: stats A, Own Tempo / Intimidate → Dancer / Intimidate, lv 14 en Sun Stone, categorie, maten en **Malambo** (test `test/battle/grounded/fu_malambo.c`; animatie r1 in `moves/malambo/r1/`, wacht op Jordi). EV's Attack 1 / 2 / 3 (Claude, naar de stats).
+- **Voorstellen ronde 2 (Claude, 22 dec; keuze open; nog niet in de ROM):**
+  - Pokédex Lotad: "Instead of living in ponds, it grows on / the dry pampas. The broad leaf on its / head shades it from the sun."
+  - Pokédex Lombre: "It is always looking for trouble and / picks a fight with anyone it meets. / Even a passing glance can set it off."
+  - Pokédex Ludicolo: "It has nothing left to prove. When a / quarrel breaks out, it settles things / with a stomping dance."
+  - Learnset Lotad: 1 Astonish, Growl · 3 Mud-Slap · 6 Bullet Seed · 9 Sand Attack · 12 Headbutt · 15 Bulldoze · 18 Leech Seed · 21 Sunny Day · 24 Stomp · 27 Seed Bomb · 30 Synthesis · 33 Dig · 36 Take Down · 42 Earthquake.
+  - Learnset Lombre: 0 Fake Out · 1 Fake Out, Low Kick, Taunt, Astonish, Growl · 3 Mud-Slap · 6 Bullet Seed · 9 Sand Attack · 12 Headbutt · 15 Bulldoze · 16 Low Sweep · 18 Leech Seed · 20 Swagger · 21 Sunny Day · 22 Storm Throw · 24 Stomp · 26 Knock Off · 27 Seed Bomb · 30 Synthesis · 32 Stomping Tantrum · 33 Dig · 35 Drain Punch · 36 Take Down · 39 Scary Face · 42 Earthquake · 45 Close Combat.
+  - Learnset Ludicolo: 0 Malambo · 1 Malambo, Teeter Dance, Slack Off, Body Slam, Fake Out, Low Kick, Taunt, Astonish, Growl · 3 t/m 45 gelijk aan Lombre · 50 Superpower · 54 Victory Dance · 60 Headlong Rush.
+  - TM's hele lijn: Toxic, Hidden Power, Sunny Day, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Swords Dance, Bullet Seed, Solar Beam, Sandstorm, Earthquake, Dig, Rock Tomb, Strength, Rock Smash. Vanaf Lombre ook Taunt, Brick Break, Drain Punch, Bulk Up, Knock Off, Fake Out, Close Combat, High Horsepower, Stone Edge. Alleen Ludicolo ook Hyper Beam en Disco Inferno (dansmove).
+  - Egg moves: Counter, Flail, Tickle, Teeter Dance (allemaal van het origineel).
+- **Open:** ronde 2 en de animatie van Malambo.
 
 ### Staryu-lijn (Staryu → Starmie, regional; Fairy → Fairy/Psychic)
 - **Al besloten (27 nov; `sprites/staryu_regional/SPEC.md`):** koekjes: Staryu is een chocolate chip-koekje, Starmie een versierd koekje ("en staryu kan dan bijv chocolate chip zijn en starmie allerlei versieringen"); "fairy staryu en fairy/psychic starmie doen we". Serieus of grap staat nog open ("serieus/grap geen idee"). Geen nieuwe cries.
@@ -1221,7 +1245,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Maten: zelfde lengte als het origineel; Gloom en Vileplume zwaarder: 5,4 / 28,0 / 32,0 kg.
   - Lore (voorstel, geen woorden van Jordi): Oddish leeft in koude, ondiepe kelpwouden en houdt zich met zijn voetjes aan de rotsen vast. Als hij groeit, zakt hij naar de diepzee en gaat bij een warme bron zitten; op Gloom's hoofd stollen de mineralen tot een brok, en hij kwijlt lava. Bij Vileplume is die brok opengebarsten tot een echte bron: de anemonen groeien op de warmte, en in de koude diepzee komt van alles op hem af.
 - **Gekozen (Jordi, 22 dec, letterlijk):** "Hydrothermal. Fire stone. Verder A, signature move too much idd". In de ROM en de battle sim: stats A (precies het origineel), Swift Swim / Run Away → Stench / Flame Body → Hydrothermal / Flame Body, lv 21 en Fire Stone, geen signature move, categorie Seaweed / Lava Lump / Sea Vent, 5,4 / 28,0 / 32,0 kg, alle technische velden.
-- **Hydrothermal** (`ABILITY_HYDROTHERMAL` = 351, "Rain powers up Fire moves."): in de regen Fire-moves ×1,5 in plaats van ×0,5; Water-moves gewoon ×1,5. De AI ziet regen als voordeel voor hem.
+- **Hydrothermal** (`ABILITY_HYDROTHERMAL` = 354, "Rain powers up Fire moves."): in de regen Fire-moves ×1,5 in plaats van ×0,5; Water-moves gewoon ×1,5. De AI ziet regen als voordeel voor hem.
 - **Voorstellen ronde 2 (Claude, 22 dec; in de ROM als `// VOORLOPIG`, wacht op Jordi):**
   - Pokédex Oddish: "It lives in cold, shallow kelp forests. It grips the rocks with its feet so the current cannot carry it away." Gloom: "It sank to the deep sea to settle by a hot vent. Minerals harden into a lump on its head, and it drools lava." Vileplume: "The lump on its head burst open into a hot vent. Anemones grow in its warmth, and deep-sea creatures gather around."
   - Learnset Oddish: 1 Absorb, Growth · 4 Water Gun · 8 Wrap · 12 Mega Drain · 14 Whirlpool · 16 Bubble Beam · 18 Ingrain · 20 Giga Drain · 24 Life Dew · 28 Rain Dance · 32 Brine · 36 Strength Sap · 40 Muddy Water.

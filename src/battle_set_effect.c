@@ -136,7 +136,8 @@ static void HandleSetEffectAbsorb(struct BattleCalcValues *cv, struct SetEffect 
             BattleScriptPush(se->script);
             gBattlescriptCurrInstr = BattleScript_EffectAbsorbLiquidOoze;
         }
-        else if (!IsBattlerAtMaxHp(cv->battlerAtk) || GetConfig(B_ABSORB_MESSAGE) < GEN_5)
+        else if (!IsLowerRealmBlockingHeal(cv->battlerAtk) // FU: Yakuray
+              && (!IsBattlerAtMaxHp(cv->battlerAtk) || GetConfig(B_ABSORB_MESSAGE) < GEN_5))
         {
             SetHealAmount(cv->battlerAtk, healAmount);
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_ABSORB;
@@ -827,7 +828,7 @@ static void HandleSetEffectTwinTails(struct BattleCalcValues *cv, struct SetEffe
             }
         }
     }
-    if (bestStat == 0)
+    if (bestStat == 0 || IsUpperRealmBlockingBoosts(cv->battlerAtk)) // FU: Kunturay
     {
         gBattlescriptCurrInstr = se->script;
     }
@@ -1427,6 +1428,8 @@ static void HandleSetEffectStealStats(struct BattleCalcValues *cv, struct SetEff
     {
         s32 stageToSteal = gBattleMons[se->effectBattler].statStages[stat];
 
+        if (IsUpperRealmBlockingBoosts(cv->battlerAtk)) // FU: Kunturay
+            break;
         if (stageToSteal > DEFAULT_STAT_STAGE && gBattleMons[cv->battlerAtk].statStages[stat] != MAX_STAT_STAGE)
         {
             atLeastOneStatStolen = TRUE;

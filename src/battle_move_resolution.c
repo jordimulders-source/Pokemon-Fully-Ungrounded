@@ -353,6 +353,16 @@ static enum CancelerResult CancelerVolatileBlocked(struct BattleCalcValues *cv)
         gBattlescriptCurrInstr = BattleScript_MoveUsedHealBlockPrevents;
         result = CANCELER_RESULT_FAILURE;
     }
+    else if (GetActiveGimmick(cv->battlerAtk) != GIMMICK_Z_MOVE
+          && IsLowerRealmPreventingMove(cv->battlerAtk, cv->move)) // FU: Yakuray
+    {
+        gBattlerAbility = IsAbilityOnSide(GetOppositeBattler(cv->battlerAtk), ABILITY_LOWER_REALM) - 1;
+        gLastUsedAbility = ABILITY_LOWER_REALM;
+        gBattleScripting.battler = cv->battlerAtk;
+        CancelMultiTurnMoves(cv->battlerAtk);
+        gBattlescriptCurrInstr = BattleScript_LowerRealmPrevents;
+        result = CANCELER_RESULT_FAILURE;
+    }
     else if (IsGravityPreventingMove(GetActiveGimmick(cv->battlerAtk) == GIMMICK_Z_MOVE ? gBattleStruct->baseMove : cv->move))
     {
         gBattleScripting.battler = cv->battlerAtk;
@@ -1513,6 +1523,10 @@ static enum CancelerResult CancelerMoveEffectFailureTarget(struct BattleCalcValu
             else if (gBattleMons[cv->battlerDef].maxHP == gBattleMons[cv->battlerDef].hp)
             {
                 battleScript = BattleScript_AlreadyAtFullHp;
+            }
+            else if (IsLowerRealmBlockingHeal(cv->battlerDef)) // FU: Yakuray
+            {
+                battleScript = BattleScript_ButItFailed;
             }
             else
             {
@@ -4551,7 +4565,7 @@ static enum MoveEndResult MoveEndMoveBlock(struct BattleCalcValues *cv)
                     }
                 }
 
-                if (best == PARTY_SIZE)
+                if (best == PARTY_SIZE || IsBattlerHealBlocked(cv->battlerAtk)) // FU: Heal Block en Lower Realm
                 {
                     BattleScriptCall(BattleScript_KnockedOff);
                     return MOVEEND_RESULT_RUN_SCRIPT;

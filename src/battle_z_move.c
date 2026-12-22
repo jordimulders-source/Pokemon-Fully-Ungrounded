@@ -509,7 +509,8 @@ void SetZEffect(const u8 *nextInstr)
         gBattlescriptCurrInstr = BattleScript_ZEffectPrintString;
         break;
     case Z_EFFECT_RECOVER_HP:
-        if (gBattleMons[gBattlerAttacker].hp != gBattleMons[gBattlerAttacker].maxHP)
+        if (gBattleMons[gBattlerAttacker].hp != gBattleMons[gBattlerAttacker].maxHP
+         && !IsLowerRealmBlockingHeal(gBattlerAttacker)) // FU: Yakuray
         {
             SetHealAmount(gBattlerAttacker, gBattleMons[gBattlerAttacker].maxHP);
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_Z_RECOVER_HP;

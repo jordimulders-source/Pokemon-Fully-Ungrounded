@@ -214,7 +214,8 @@ static bool32 FirstEventBlockEvents(struct BattleCalcValues *calcValues)
     switch (gBattleStruct->eventState.battlerSwitchIn)
     {
     case FIRST_EVENT_BLOCK_HEALING_WISH:
-        if (!gBattleStruct->battlerState[battler].switchIn || !CanBattlerBeHealed(battler))
+        if (!gBattleStruct->battlerState[battler].switchIn || !CanBattlerBeHealed(battler)
+         || IsLowerRealmBlockingHeal(battler)) // FU: Yakuray, blijft bewaard
         {
             effect = FALSE;
         }

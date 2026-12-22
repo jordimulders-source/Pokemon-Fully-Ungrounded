@@ -6981,34 +6981,34 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_LOTAD_GAUCHO] = // Lotad (gaucho)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 50,
+        .baseAttack    = 45,
+        .baseDefense   = 45,
+        .baseSpeed     = 25,
+        .baseSpAttack  = 25,
+        .baseSpDefense = 50,
         .types = MON_TYPES(TYPE_GROUND),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
-        .eggCycles = 20,
+        .catchRate = 255,
+        .expYield = 44,
+        .evYield_Attack = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 15,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_1, EGG_GROUP_GRASS),
+        .abilities = { ABILITY_OWN_TEMPO, ABILITY_INTIMIDATE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Lotad"),
         .cryId = CRY_LOTAD,
         .natDexNum = NATIONAL_DEX_LOTAD,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .categoryName = _("Pampas Weed"),
+        .height = 5,
+        .weight = 40,
         .description = COMPOUND_STRING(// VOORLOPIG
             "Data on this Pokémon is still being\n"
             "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonScale = 406,
+        .pokemonOffset = 19,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_LotadGaucho,
@@ -7032,6 +7032,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(LotadGaucho)
+        .evolutions = EVOLUTION({EVO_LEVEL, 14, SPECIES_LOMBRE_GAUCHO}),
         .levelUpLearnset = sLotadGauchoLevelUpLearnset,
         .teachableLearnset = sLotadGauchoTeachableLearnset,
         .eggMoveLearnset = sLotadGauchoEggMoveLearnset,
@@ -7039,34 +7040,34 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_LOMBRE_GAUCHO] = // Lombre (gaucho)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 75,
+        .baseAttack    = 95,
+        .baseDefense   = 70,
+        .baseSpeed     = 45,
+        .baseSpAttack  = 35,
+        .baseSpDefense = 60,
         .types = MON_TYPES(TYPE_GROUND, TYPE_FIGHTING),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
-        .eggCycles = 20,
+        .catchRate = 120,
+        .expYield = 119,
+        .evYield_Attack = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 15,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_1, EGG_GROUP_GRASS),
+        .abilities = { ABILITY_OWN_TEMPO, ABILITY_INTIMIDATE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Lombre"),
         .cryId = CRY_LOMBRE,
         .natDexNum = NATIONAL_DEX_LOMBRE,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .categoryName = _("Hothead"),
+        .height = 12,
+        .weight = 400,
         .description = COMPOUND_STRING(// VOORLOPIG
             "Data on this Pokémon is still being\n"
             "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .pokemonScale = 277,
+        .pokemonOffset = 9,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_LombreGaucho,
@@ -7092,6 +7093,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_M)
         FOOTPRINT(LombreGaucho)
+        .evolutions = EVOLUTION({EVO_ITEM, ITEM_SUN_STONE, SPECIES_LUDICOLO_GAUCHO}),
         .levelUpLearnset = sLombreGauchoLevelUpLearnset,
         .teachableLearnset = sLombreGauchoTeachableLearnset,
         .eggMoveLearnset = sLombreGauchoEggMoveLearnset,
@@ -7099,36 +7101,36 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_LUDICOLO_GAUCHO] = // Ludicolo (gaucho)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 100,
+        .baseAttack    = 120,
+        .baseDefense   = 95,
+        .baseSpeed     = 65,
+        .baseSpAttack  = 40,
+        .baseSpDefense = 80,
         .types = MON_TYPES(TYPE_GROUND, TYPE_FIGHTING),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
-        .eggCycles = 20,
+        .catchRate = 45,
+        .expYield = 240,
+        .evYield_Attack = 3,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 15,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_1, EGG_GROUP_GRASS),
+        .abilities = { ABILITY_DANCER, ABILITY_INTIMIDATE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Ludicolo"),
         .cryId = CRY_LUDICOLO,
         .natDexNum = NATIONAL_DEX_LUDICOLO,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .categoryName = _("Laid-Back"),
+        .height = 15,
+        .weight = 750,
         .description = COMPOUND_STRING(// VOORLOPIG
             "Data on this Pokémon is still being\n"
             "gathered."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .trainerScale = 268,
+        .trainerOffset = -1,
         .frontPic = gMonFrontPic_LudicoloGaucho,
         .frontPicSize = MON_COORDS_SIZE(56, 64),
         .frontPicYOffset = 1,
@@ -7805,36 +7807,37 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_KUNTURAY] = // "Kunturay"
     {
-        .baseHP        = 90, // VOORLOPIG
-        .baseAttack    = 90, // VOORLOPIG
-        .baseDefense   = 90, // VOORLOPIG
-        .baseSpeed     = 90, // VOORLOPIG
-        .baseSpAttack  = 90, // VOORLOPIG
-        .baseSpDefense = 90, // VOORLOPIG
+        .baseHP        = 100,
+        .baseAttack    = 130,
+        .baseDefense   = 85,
+        .baseSpeed     = 120,
+        .baseSpAttack  = 80,
+        .baseSpDefense = 85,
         .types = MON_TYPES(TYPE_FIRE, TYPE_FLYING),
-        .catchRate = 3, // VOORLOPIG
-        .expYield = 270, // VOORLOPIG
-        .evYield_HP = 3, // VOORLOPIG
-        .genderRatio = MON_GENDERLESS, // VOORLOPIG
+        .catchRate = 3,
+        .expYield = 290,
+        .evYield_Attack = 3,
+        .genderRatio = MON_GENDERLESS,
         .eggCycles = 120,
         .friendship = 0,
-        .growthRate = GROWTH_SLOW, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_UPPER_REALM, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_YELLOW,
         .speciesName = _("Kunturay"),
         .cryId = CRY_KUNTURAY,
         .natDexNum = NATIONAL_DEX_KUNTURAY,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .categoryName = _("Upper World"),
+        .height = 36,
+        .weight = 1800,
+        .description = COMPOUND_STRING(
+            "It glides above the clouds for days\n"
+            "without a single wingbeat. When smoke\n"
+            "hides the sun, it dives down in flames."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .trainerScale = 610,
+        .trainerOffset = 17,
         .frontPic = gMonFrontPic_Kunturay,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 0,
@@ -7866,36 +7869,37 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_PUMAKAY] = // "Pumakay"
     {
-        .baseHP        = 90, // VOORLOPIG
-        .baseAttack    = 90, // VOORLOPIG
-        .baseDefense   = 90, // VOORLOPIG
-        .baseSpeed     = 90, // VOORLOPIG
-        .baseSpAttack  = 90, // VOORLOPIG
-        .baseSpDefense = 90, // VOORLOPIG
+        .baseHP        = 100,
+        .baseAttack    = 85,
+        .baseDefense   = 95,
+        .baseSpeed     = 95,
+        .baseSpAttack  = 120,
+        .baseSpDefense = 105,
         .types = MON_TYPES(TYPE_GRASS, TYPE_PSYCHIC),
-        .catchRate = 3, // VOORLOPIG
-        .expYield = 270, // VOORLOPIG
-        .evYield_HP = 3, // VOORLOPIG
-        .genderRatio = MON_GENDERLESS, // VOORLOPIG
+        .catchRate = 3,
+        .expYield = 290,
+        .evYield_SpAttack = 3,
+        .genderRatio = MON_GENDERLESS,
         .eggCycles = 120,
         .friendship = 0,
-        .growthRate = GROWTH_SLOW, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_LIVING_REALM, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GREEN,
         .speciesName = _("Pumakay"),
         .cryId = CRY_PUMAKAY,
         .natDexNum = NATIONAL_DEX_PUMAKAY,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .categoryName = _("Living World"),
+        .height = 22,
+        .weight = 1900,
+        .description = COMPOUND_STRING(
+            "It feels the thoughts of all that lives\n"
+            "on the land. Whatever is taken from\n"
+            "nature, it takes back overnight."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .trainerScale = 348,
+        .trainerOffset = 6,
         .frontPic = gMonFrontPic_Pumakay,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 1,
@@ -7927,36 +7931,37 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_YAKURAY] = // "Yakuray"
     {
-        .baseHP        = 90, // VOORLOPIG
-        .baseAttack    = 90, // VOORLOPIG
-        .baseDefense   = 90, // VOORLOPIG
-        .baseSpeed     = 90, // VOORLOPIG
-        .baseSpAttack  = 90, // VOORLOPIG
-        .baseSpDefense = 90, // VOORLOPIG
+        .baseHP        = 125,
+        .baseAttack    = 80,
+        .baseDefense   = 115,
+        .baseSpeed     = 60,
+        .baseSpAttack  = 100,
+        .baseSpDefense = 120,
         .types = MON_TYPES(TYPE_WATER, TYPE_GHOST),
-        .catchRate = 3, // VOORLOPIG
-        .expYield = 270, // VOORLOPIG
-        .evYield_HP = 3, // VOORLOPIG
-        .genderRatio = MON_GENDERLESS, // VOORLOPIG
+        .catchRate = 3,
+        .expYield = 290,
+        .evYield_HP = 3,
+        .genderRatio = MON_GENDERLESS,
         .eggCycles = 120,
         .friendship = 0,
-        .growthRate = GROWTH_SLOW, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_LOWER_REALM, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BLUE,
         .speciesName = _("Yakuray"),
         .cryId = CRY_YAKURAY,
         .natDexNum = NATIONAL_DEX_YAKURAY,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .categoryName = _("Underworld"),
+        .height = 95,
+        .weight = 4000,
+        .description = COMPOUND_STRING(
+            "One head watches over the living, the\n"
+            "other over the dead. What it drags into\n"
+            "the deep never returns."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .trainerScale = 516,
+        .trainerOffset = 13,
         .frontPic = gMonFrontPic_Yakuray,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 0,

@@ -136,6 +136,28 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 7,
     },
 
+    [ABILITY_UPPER_REALM] = // FU: Kunturay (Realm Trio)
+    {
+        .name = _("Upper Realm"),
+        .description = COMPOUND_STRING("Foes can't raise stats."),
+        .aiRating = 9,
+    },
+
+    [ABILITY_LIVING_REALM] = // FU: Pumakay (Jordi, 22 dec: "Nooit supereffectief voor Pumakay")
+    {
+        .name = _("Living Realm"),
+        .description = COMPOUND_STRING("Halts super effective hits."),
+        .breakable = TRUE,
+        .aiRating = 9,
+    },
+
+    [ABILITY_LOWER_REALM] = // FU: Yakuray (Realm Trio)
+    {
+        .name = _("Lower Realm"),
+        .description = COMPOUND_STRING("Foes can't restore HP."),
+        .aiRating = 9,
+    },
+
     [ABILITY_CELESTIAL_BODY] = // FU: Regicosmo
     {
         .name = _("Celestial Body"),

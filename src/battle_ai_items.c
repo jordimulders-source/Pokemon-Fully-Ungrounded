@@ -57,6 +57,13 @@ bool32 ShouldUseItem(enum BattlerId battler)
         if (itemEffects == NULL)
             continue;
 
+        // FU: Lower Realm (Yakuray) en Upper Realm (Kunturay): het item zou niets doen
+        if ((GetItemBattleUsage(item) == EFFECT_ITEM_HEAL_AND_CURE_STATUS || GetItemBattleUsage(item) == EFFECT_ITEM_RESTORE_HP)
+         && IsLowerRealmBlockingHeal(battler))
+            continue;
+        if (GetItemBattleUsage(item) == EFFECT_ITEM_INCREASE_STAT && IsUpperRealmBlockingBoosts(battler))
+            continue;
+
         switch (GetItemBattleUsage(item))
         {
         case EFFECT_ITEM_HEAL_AND_CURE_STATUS:

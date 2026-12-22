@@ -7712,3 +7712,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1694] - Presentatie: plan en gevechtsinterface ronde 1 (schetsen)
 - Jordi wil de game mooier en origineler maken zonder 3D/60 fps en met zo weinig mogelijk Gemini; besluiten en volgorde in `docs/concept/PRESENTATIE.md` (achtergronden per gebied op basis van onze kaarten, arena's, eigen interface, titelscherm en game-intro).
 - Gevechtsinterface ronde 1: drie richtingen als schets (`docs/concept/interface/r1/`): A weefsel, B strak donker, C Emerald opgefrist. Wacht op Jordi; nog niets in de code.
+
+### [v.0.0.1695] - Bicycle Kick r2: Hitmonlee blijft stilstaan
+- Jordi: "Bicycle kick liever met een stilstaande hitmonlee". Hij springt niet meer zelf; zijn schoppende been (uit zijn frontsprite) haalt om op het doelwit en trekt een boog van vuur. Opnames: `docs/concept/moves/bicycle_kick/r2/`.

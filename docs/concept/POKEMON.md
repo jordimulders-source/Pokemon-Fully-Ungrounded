@@ -1274,6 +1274,23 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Technisch:** de animatie van Revelation Dance is nu voor elke vorm geel; per type kleuren kan los hiervan.
 - **Open:** ronde 1 en de lore (Jordi); daarna Pokédex, learnsets, TM's en egg moves.
 
+### DJ Rotom (Rotom-vorm; Electric/Steel)
+- **Al besloten (22 okt–20 dec, `sprites/dj_rotom/SPEC.md`):** de boombox-vorm uit *Pokémon Pokopia*, extra Rotom-vorm naast de bestaande; Electric/Steel ("de speakerkast van metaal"); "hij hoort te zweven" (Jordi, 5 nov); eigen cry (remix van de Rotom-cry).
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** alle vijf apparaatvormen 50/65/107/105/107/86 (520), alleen Levitate, Plasma, 0,3 m / 0,3 kg, en dezelfde learnset als gewone Rotom. Vormwissel met een Key Item (Microwave Oven, Lawn Mower enz., ₽3000); de vorm leert dan zijn eigen move (Overheat, Hydro Pump, Blizzard, Air Slash, Leaf Storm).
+- **Technische velden (Claude, gelijk aan de andere vormen; nog niet in de ROM):** catch rate 45, EXP 182, EV Speed 1 / Sp. Atk 1, Medium Fast, genderloos (dus geen egg moves), Amorphous, 20 cycli, `enemyMonElevation` 6 (staat nu op 0, dus hij zweeft nog niet).
+- **Verdedigend (uit `types_info.h`):** ×4 van Cosmic, ×2 van Fire en Fighting; Ground zou ×4 zijn, maar Levitate maakt hem immuun; immuun voor Poison; Flying en Steel ×¼; Normal, Rock, Bug, Grass, Electric, Psychic, Ice, Dragon en Fairy ×½.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open, advies overal A):**
+  - Stats: A gelijk aan de andere vormen, 50/65/107/105/107/86 (520); B trager en harder, 60/55/107/120/107/71 (520).
+  - Abilities: A Levitate / Punk Rock (geluidsmoves ×1,3, halve schade van geluid; zonder Levitate is Ground wel ×4); B alleen Levitate, zoals de andere vormen.
+  - Eigen move (geleerd bij de vormwissel): A nieuwe move **Bass Drop** (Steel, special, 90, 100%, 10 PP, sound, beide tegenstanders; er is nog geen Steel-aanval met geluid); B Flash Cannon (bestaat al).
+  - Vormwissel: A nieuw Key Item **Boombox** (₽3000, werkt zoals de andere apparaten); B te vinden in de wereld, op een feest.
+  - Categorie: A Plasma (zoals alle Rotoms), B Stereo.
+  - Maten: 0,3 m / 0,3 kg, zoals alle Rotoms.
+  - Learnset: A die van Rotom met twee wissels: lv 35 Metal Sound (was Hex), lv 50 Overdrive (was Discharge); B precies die van Rotom.
+  - TM's: alles wat Rotom kan, plus Flash Cannon en Snarl.
+  - Lore en Pokédex (geen woorden van Jordi): A "Rotom slipped into a boombox and refuses / to leave. When it turns up the bass, the / whole street starts dancing, whether it / wants to or not." B "It takes no requests. It reads the mood / of the crowd, picks the next song itself / and sulks if anyone touches its volume / knob."
+- **Open:** alles hierboven; de verkoopplek van het item kan pas als de gebieden er zijn.
+
 ### Jynx (regional) (sirene; Smoochum → Jynx; Fairy/Dark)
 - **Al besloten (25 nov, `sprites/jynx_regional/SPEC.md`; Jordi, letterlijk):** "een regional form van jynx, gebaseerd op sirenes uit de odyssee"; "vogelvrouw, zoals in de odyssee"; Fairy/Dark; "Smoochum blijft gewoon" (Ice/Psychic, evolueert in deze Jynx). Geen nieuwe cry.
 - **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 65/50/35/115/95/95 (455); Oblivious / Forewarn; Smoochum evolueert op lv 30; Human Shape; 1,4 m / 40,6 kg.
@@ -1304,6 +1321,21 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Maten: 0,5 m / 15,0 kg (origineel 0,3 m / 1,0 kg; steen is zwaarder).
   - Advies: overal A.
 - **Open:** ronde 1 en de lore (Jordi); daarna Pokédex, learnset, TM's en egg moves.
+
+### Mime-lijn (Mime Jr. → Mr. Mime, regional → Mr. Prime; Psychic/Fairy → Fighting/Psychic → Fighting/Psychic)
+- **Al besloten (9–25 nov; `sprites/mrmime_regional/SPEC.md`, `sprites/mr_prime/SPEC.md`; Jordi, letterlijk):** Mime Jr. blijft gewoon · Mr. Mime = bokser: "ja van die vroege rocky marciano achtige boksers", "hij moet meer gentlemanly", "Hij moet geen bokshandschoenen hebben juist, ingetapete vingers" · Mr. Prime: "een oude gentleman wordt met een wandelstok" (bartitsu), naam "hilarisch en perfect", "mr rime is een jolly danser en mr prime wordt een volledige gentleman qua pose", "Kaarsrecht met de stok klaar om te vechten" · beide Fighting/Psychic. Mr. Prime heeft een eigen cry, Mr. Mime niet.
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** Mr. Mime 40/45/65/100/120/90 (460), Galar-Mr. Mime 50/65/65/90/90/100 (460), Mr. Rime 80/85/75/110/100/70 (520). Mr. Mime Soundproof / Filter; Mr. Rime Tangled Feet / Screen Cleaner. Mime Jr. → Mr. Mime als hij Mimic kent (lv 32); Galar-Mr. Mime → Mr. Rime lv 42. 1,3 m / 54,5 kg en 1,5 m / 58,2 kg. Categorie Barrier / Comedian.
+- **Technische velden (gelijk aan Mr. Mime en Mr. Rime, uitgangspunt regional forms; nog niet in de ROM):** catch rate 45 / 45, EXP 161 / 182, Medium Fast, Human-Like, 25 cycli, 50% vrouwelijk; EV's 2 / 3 op de hoogste stat. Egg moves lopen via Mime Jr.
+- **Verdedigend (uit `types_info.h`):** Fighting/Psychic zwak voor Flying, Ghost en Fairy; resisteert Fighting en Rock; de rest neutraal (ook Dark, Bug, Psychic en Cosmic).
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open, advies overal A):**
+  - Stats: A Mr. Mime 60/95/75/60/80/90 (460), Mr. Prime 80/120/85/60/95/80 (520): fysieke, technische vechter. B Mr. Mime precies de stats van het origineel, Mr. Prime 80/60/85/120/95/80 (520): special.
+  - Abilities: A Technician / Filter voor allebei (Filter van het origineel; Technician staat bij het origineel op de derde plek). B Mr. Mime Technician / Filter, Mr. Prime **Fair Play** (nieuw) / Filter: zolang hij op het veld staat, tellen stat-veranderingen voor niemand, ook niet voor hemzelf.
+  - Evolutie: Mime Jr. die Mimic kent wordt A altijd deze Mr. Mime (de gewone Mr. Mime komt niet in de game: regel van 25 nov, `DEX_IN_ROM.md`), B alleen in Sielo. Mr. Mime → Mr. Prime lv 42, zoals Mr. Rime.
+  - Signature Mr. Prime (bij de evolutie): A **Bartitsu** (Fighting, fysiek, 80, 100%, 10 PP): rekent met de hoogste Attack van de twee, die van hemzelf of die van het doel. B Bartitsu plus een eigen move voor Mr. Mime: **Shadowbox** (Psychic, fysiek, 70, 10 PP, punch, mist nooit). C geen.
+  - Categorie: A Shadowboxer / Gentleman, B Boxer / Gentleman.
+  - Maten: zelfde lengte als het origineel; Mr. Mime 1,3 m / 62,0 kg, Mr. Prime 1,5 m / 60,0 kg.
+  - Lore (voorstel, geen woorden van Jordi): Mr. Mime bokst tegen tegenstanders die er niet zijn; wie lang genoeg kijkt, voelt de klappen. Mr. Prime is gestopt met boksen, begroet eerst zijn tegenstander en beslist het gevecht dan met één haal van zijn stok.
+- **Open:** ronde 1 en de lore (Jordi); of Mime Jr. nog met een Ice Stone Galar-Mr. Mime kan worden (staat nu nog in de code); daarna Pokédex, learnsets en TM's.
 
 ### Solclipse (evolutie van Solrock, zonsverduistering; Rock/Cosmic)
 - **Al besloten (17 nov–20 dec, `IDEEEN.md` → Cosmic-lijnen, `sprites/solrock_evo/SPEC.md`, `COSMIC.md`):** Rock/Cosmic, zweeft. Jordi, 22 nov: "het gaat er vooral om dat Solrock echt een meteoor is die aan elkaar vast zit en dat deze nu veel meer losgaat, dus de stenen zijn echt los en zweven eromheen" · "Punten afbreken ook wel een goed idee, ouder en gehavender ook". Signature Totality (status, werkt als Reflect: supereffectief wordt neutraal, 5 beurten) zit in de code. Tegenhanger: Lunacrim (Lunatone, nog te bespreken).

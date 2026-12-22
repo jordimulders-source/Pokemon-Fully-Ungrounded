@@ -7513,3 +7513,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe moves: Crush Depth (Water, fysiek, 80, verlaagt altijd Defense) en Alignment (Cosmic, special, 130, raakt twee beurten later), met eigen animaties r1 (`docs/concept/moves/crush_depth/r1/`, `docs/concept/moves/alignment/r1/`); de planeten van Alignment komen uit het model van Regicosmo.
 - Voorstellen voor learnsets, TM's en Pokédex in `POKEMON.md`. Vijf nieuwe tests (`fu_regis.c`) slagen; game en battle sim bouwen; ±14,8 MB vrij.
 - `movevideo.py` neemt nu meerdere moves tegelijk op uit één ROM.
+
+### [v.0.0.1650] - Mime-lijn (Mr. Mime regional → Mr. Prime): voorstellen ronde 1
+- Besluiten van november gebundeld, waarden van het origineel, zwaktes uit de typetabel en eerste voorstellen (stats, abilities, evolutie, signature Bartitsu, categorie, maten, lore) in `POKEMON.md` → Mime-lijn (open). Alleen documenten.
+
+### [v.0.0.1651] - DJ Rotom: voorstellen ronde 1
+- Uitgangspunt uit de repo, technische velden, zwaktes en voorstellen voor stats, abilities, eigen move Bass Drop, Key Item Boombox, learnset, TM's en Pokédex in `POKEMON.md` → DJ Rotom (open). Alleen documenten.

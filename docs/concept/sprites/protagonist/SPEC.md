@@ -28,6 +28,12 @@ Zelfde rode draad (verkeerd voorbereid), maar nu is het reisding de hele outfit 
 - Zuiver raster van precies 8 beeldpixels; figuren 109–124 eigen pixels hoog, dus twee keer zo fijn als GBA. Halveren geeft front 55–57 hoog (Brendan en May: 55) en 14–15 kleuren: technisch importeerbaar.
 - Verlies bij halveren: gezicht (ogen worden vlekken), handen en Poké Ball. Daarnaast doffer van kleur dan Brendan en May, zachtere omlijning, en de rug van verder weg getekend (kop kleiner, tot onder de heup).
 
+## Meting ronde 2b: importeerbaar (`omzet.py`, resultaat `r2/uit/`, vel `r2/uit/vel.png`)
+Jordi: "voordat we iets over de sprites designs zeggen, kan je iets met de sprites op technisch vlak?" (over het ontwerp nog geen oordeel).
+- Zuiver raster van 80×80 (12,8 beeldpixels per pixel). Natief: V1 front 55×70, rug 70×67; M2 front 38×74, rug 63×66.
+- Naar 64×64 en 15 kleuren zonder hertekenen: losse rijen/kolommen geschrapt, gezicht en Poké Ball-hand beschermd. V1 front 49×62, M2 front 33×62; ruggen onderaan 2-3 rijen geknipt, V1-rug 6 kolommen smaller.
+- Rug krijgt een eigen palet (front en rug apart op 15 kleuren).
+
 ## Techniek
 - Gemini tekende ronde 1 op een raster van ±8 beeldpixels (128×128): halveren past in 64×64.
 - `playerGender` blijft M/V (teksten gebruiken het overal); het uiterlijk komt in een nieuw veld achteraan SaveBlock1.

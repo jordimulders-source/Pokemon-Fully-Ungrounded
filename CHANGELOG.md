@@ -7664,3 +7664,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Allemaal A en lore is aan jou. Baseer je op de andere oricorio". In de ROM en de battle sim, geen `// VOORLOPIG` meer: stats en technische velden als de andere vier; Dancer met Chlorophyll (samba), Intimidate (tango) of Swift Swim (cumbia); Pokédex-teksten van Claude.
 - Nieuwe items Green, Black en Blue Nectar (eigen kleuren): alle zeven vormen wisselen onderling. Getest in de emulator (Baile → samba, tango → cumbia; op de eigen vorm geen effect). Nog niet te vinden in de wereld.
 - Learnset van de andere Oricorio's plus Petal Dance lv 52 (samba) en Aqua Step lv 28 (cumbia); TM's plus Giga Drain/Solar Beam/Energy Ball, Snarl/Dark Pulse/Knock Off en Scald/Surf; egg moves gelijk.
+
+### [v.0.0.1683] - Hitmonlee en Hitmonchan (regional): ronde 1 in de ROM, Bicycle Kick en Ice Breaker, Tyrogue terug
+- Jordi: "A, nieuwe ability is overkill? Gewoon bestaande. Signature moves wel prima Glassblown en sculpture"; lore vastgelegd in `POKEMON.md`. Glass cannons met het totaal van het origineel (455): Hitmonlee 45/140/40/35/60/135 (Reckless / Unburden), Hitmonchan 50/145/45/35/65/115 (Iron Fist / Inner Focus).
+- Nieuwe moves met eigen animatie r1 (wachten op Jordi): **Bicycle Kick** (Fire 130, 90%; halve HP kwijt bij een misser) en **Ice Breaker** (Ice 110; eigen Defense -1; een slaande ijskubus, zoals zijn vuist).
+- Tyrogue staat weer in de ROM en evolueert op lv 20 naar Hitmonlee (regional), Hitmonchan (regional) of Hitmontop. `FU_TYROGUE_HITMONLEE_HITMONCHAN` is gesplitst in `FU_TYROGUE` (aan) en `FU_HITMONLEE_HITMONCHAN` (uit).
+- Pokédex, learnsets en TM's voorgesteld (ronde 2, open).

@@ -34,7 +34,7 @@ Per lijn de leden zoals in `out.json`; vormen (Unown-letters, Rotom-vormen, Vivi
 
 **Terug (Jordi, 27 nov: "ik heb al 3 keer gezegd dat die in de dex moet"):** Minior (wordt Cosmic/Flying, geen evolutie, wordt gebufft; in de code nog Rock/Flying tot het Cosmic-type erin zit). Niet meer bij Categorie C.
 
-**Extra:** Hitmontop (zonder Tyrogue, Hitmonlee, Hitmonchan); Mew, Mewtwo, Zarude.
+**Extra:** Tyrogue (22 dec) en Hitmontop (zonder de gewone Hitmonlee en Hitmonchan); Mew, Mewtwo, Zarude.
 
 Aantal soortconstanten met data in de ROM: 582 (incl. vormen); verschillende National Dex-nummers: 440.
 
@@ -54,7 +54,7 @@ Aantal soortconstanten met data in de ROM: 582 (incl. vormen); verschillende Nat
 - `FU_GRIMER_ALOLA`: Alolan Grimer en Muk
 - `FU_VOLTORB_HISUI`: Hisuian Voltorb en Electrode
 - `FU_MAROWAK_ALOLA`: Alolan Marowak
-- `FU_TYROGUE_HITMONLEE_HITMONCHAN`: Tyrogue, Hitmonlee en Hitmonchan (alleen Hitmontop blijft)
+- `FU_HITMONLEE_HITMONCHAN`: gewone Hitmonlee en Hitmonchan (Hitmontop en de regionale vormen blijven; Tyrogue is sinds 22 dec terug, `FU_TYROGUE`)
 - `FU_WEEZING_GALAR`: Galarian Weezing
 - `FU_TAUROS_PALDEA`: Paldean Tauros (3 vormen)
 - `FU_WOOPER_PALDEA`: Paldean Wooper en Clodsire

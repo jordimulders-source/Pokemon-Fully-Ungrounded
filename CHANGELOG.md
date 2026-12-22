@@ -8391,3 +8391,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Charge Beam van Picapau opnieuw getekend: begint als punt bij de snavel, bliksem eromheen, lichtbal op de kop.
 - Battle shot 3: Sunperor doet nu V-create in plaats van Crown Flare (gekozen uit twaalf proeven).
 - Mamallpa-stuk 1,3 seconde korter. Video: `docs/concept/interface/opening/opening_r3.mp4`.
+
+### [v.0.0.1839] - Overworldproef c: personage voluit in de tekst
+- Jordi: "zullen we nog 1 test draaien met alleen norman en flannery en dan prompts die accurater het personage beschrijven? hebben we een a/b/c test". Prompts in `docs/concept/sprites/protagonist/PROMPTS.md`.

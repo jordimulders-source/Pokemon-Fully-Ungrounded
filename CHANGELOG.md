@@ -8218,3 +8218,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1799] - Realm Trio-thema: feedback op O en omzetter voor geneurie (22 dec)
 - Feedback van Jordi op O vastgelegd (`docs/concept/MUZIEK.md`). Nieuw: `tools/grounded/neurie.py` zet een geneuriede opname om naar noten, voor de zinseinden van versie P.
+
+### [v.0.0.1800] - Discogrot versie 5: lichtvlekken wisselen af
+- Jordi over versie 4: "ja nice! zorg dat de spotlichten op de grond elkaar voldoende afwisselen qua kleur, dus niet dat er 4 in dezelfde kleur naast of onder elkaar zitten".
+- Elke lichtvlek kiest een kleur die zijn buren niet hebben: de dichtstbijzijnde buur is nooit dezelfde kleur, en van de vier naaste buren hoogstens één. Zes kleuren, ongeveer even vaak. Alleen gerenderd, niet opnieuw in de emulator belopen. Niet in de ROM. Keuze dansvloer C of D nog open.

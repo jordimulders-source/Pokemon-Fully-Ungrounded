@@ -103,5 +103,6 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - Smalle paden: `keienvol`, niet `incavlak` (dat toont dan alleen het gebarsten midden).
 - Een stad past alleen met weinig huismodellen met hetzelfde dak en dezelfde trim; letters en kleine details beschermen met `bescherm`, anders verminkt het samenvoegen ze.
 - **Lichtvlekken en ander strooiwerk los verdelen** (Jordi, 22 dec: eerst "soms heel veel, soms geen", daarna "moesten juist niet volledig op vaste afstand"): afstand per plek laten wisselen (20–54 px, golvende dichtheid), maar geen kale plekken (`strooi()` in `disco.py`).
+- **Gekleurd strooiwerk: buren nooit dezelfde kleur** (Jordi, 22 dec): kleur niet uit hoek of positie rekenen (geeft groepjes), maar per vlek de kleur kiezen die de buren niet hebben, en dat meten (`strooi()` in `disco.py`).
 - **Vloertegels in de kijkhoek van de kaart** (Jordi, 22 dec: "out of place [...] qua perspectief"): niet vierkant met een opstaand randje (leest als recht van voren), maar 16×12 met smalle voegen, en een rand met diepte: voorkant bij een podium, achterwand bij een kuil (`dansvloer()` in `disco.py`).
 - **Stalagmieten zijn geen driehoeken** (Jordi, 22 dec): stapel ongelijke, afgeronde bobbels (`DRUIP` in `disco.py`).

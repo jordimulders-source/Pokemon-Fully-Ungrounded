@@ -7287,10 +7287,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe move Zenith (Cosmic, special, 80, 100%, 10 PP; in de zon 1,5x, met Mega Sol altijd) in de game en de battle sim; test in `test/battle/grounded/fu_zenith.c`.
 - Eigen animatie r1 (`data/battle_anim_scripts_fu_zenith.s`, `src/battle_anim_fu_zenith.c`, sprites uit `docs/concept/moves/zenith/maak_gfx.py`), GIF's in `docs/concept/moves/zenith/r1/`.
 
-### [v.0.0.1600] - Volugo en Batango: evolutie, stats, lore en Pokédex
+### [v.0.0.1600] - Volugo: evolutie, stats, lore en Pokédex
 - Jordi: "op level 35 en naast elkaar, moeten 2 hele andere pokemon worden qua stats en moves. Reckless/Motor Drive akkoord, Batango anders, signature moves niet nodig."
-- In de ROM en de battle sim: Emolga evolueert op lv 35, overdag in Volugo en 's nachts in Batango. Volugo Wingsuit, Reckless / Motor Drive, 70/115/60/60/65/140 (HP/Atk/Def/SpA/SpD/Spe); Batango Upside Down, 105/55/95/115/100/40; Pokédex-teksten uit Jordi's lore.
-- Voorstellen voor Batango's abilities, beide learnsets en TM's in `POKEMON.md` → Volugo en Batango (open).
+- In de ROM en de battle sim: Emolga evolueert op lv 35, overdag in Volugo en 's nachts in Batango. Volugo Wingsuit, Reckless / Motor Drive, 70/115/60/60/65/140 (HP/Atk/Def/SpA/SpD/Spe); Pokédex-tekst uit Jordi's lore.
+- Voorstellen voor Volugo's learnset en TM's in `POKEMON.md` → Volugo en Batango (open). Batango loopt in een eigen gesprek.
 
 ### [v.0.0.1601] - Sunova helemaal compleet: learnset en TM's
 - Jordi: "Alles akkoord" (animatie Zenith r1, learnset, TM's).
@@ -7302,7 +7302,30 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Voorstellen voor categorie, abilities, stats, evolutie en maten in `POKEMON.md` → Ledinaut (open).
 - Lore (Jordi): "Ledinaut is de ultieme hero onder de Ledyba en Ledian. Zodanig veel gevlogen en geholpen dat die op meerdere planeten bekend is. Als die door de lucht vliegt lijkt het net een shooting star". Voorstel Pokédex, learnset en TM's in `POKEMON.md` (open).
 
-### [v.0.0.1603] - Ledinaut compleet: Last Hope, stats, evolutie, learnset, TM's en Pokédex
+### [v.0.0.1603] - Krassault helemaal compleet: Pokédex, learnset, TM's
+- Jordi: "alles akkoord, zet het erin". Double Barrel animatie r1 goedgekeurd.
+- Learnset: 0 Double Barrel · 1 Double Barrel, Water Spout, Sludge Bomb, Iron Defense, Acid Spray en de lv 1-moves van Octillery · 12 t/m 62 gelijk aan Octillery · 66 Focus Blast · 70 Hydro Cannon.
+- TM's: alles van Octillery + Shadow Ball, Dark Pulse, Dragon Pulse, Dazzling Gleam, Focus Blast, Heavy Slam. Geen eigen egg moves.
+- Geen `// VOORLOPIG` meer. In de game en de battle sim.
+
+### [v.0.0.1604] - Lunacrim compleet
+- Jordi: "berserk akkoord", "evolutie A idd", "geen extra signature move" (Crimson Moon blijft).
+- In de ROM en de battle sim: Lunatone → Lunacrim op lv 40 met Solrock (of Solclipse) in het team; Levitate / Berserk; catch rate 30 en EXP 250, gelijk aan Solclipse. Test: `test/battle/grounded/fu_lunacrim_evolutie.c`.
+- Jordi: "Alles overnemen". Blood Moon, 95/55/120/145/105/30 (550, HP/Atk/Def/SpA/SpD/Spe), genderloos, Mineral, 2,0 m / 320,0 kg, Pokédex, learnset (Crimson Moon bij de evolutie, Lava Plume, Heat Wave lv 52, Gamma Burst lv 60, verder alles van Lunatone) en TM's. Geen `// VOORLOPIG` meer.
+- Conflictmarkeringen uit `fu_data.json` gehaald (stonden op `main`); waarden van Sunova en Dundragoon gelijk aan de ROM gehouden.
+
+### [v.0.0.1605] - Moves die vaker raken spelen per treffer weer de juiste animatie
+- Bij moves die vaker raken bleef de animatiebeurt op 0 staan, dus elke treffer speelde dezelfde variant. Bij Combination waren dat drie linkse jabs; nu linkse jab, rechtse jab en de zware cross met uitval en flits.
+- Centraal hersteld in `CancelerMoveAnimation` (`src/battle_move_resolution.c`): de teller loopt na elke animatie op, zoals bij `attackanimation`. In het spel gemeten vóór en na: ook Double Slap, Comet Punch, Fury Attack, Triple Kick, Beat Up, Arm Thrust, Tail Slap, Triple Axel, Dual Wingbeat, Surging Strikes en Counterfeit Ball (nu elke treffer andere ballen) waren stuk en kloppen nu. Othismos gebruikt de animatie van Arm Thrust en gaat dus mee. Double Kick kiest geen variant en was niet stuk.
+- Moves met een oplaadbeurt nagemeten (Solar Beam, Solar Blade, Fly, Dig, Dive, Bounce, Sky Attack, Skull Bash, Razor Wind, Phantom Force, Shadow Force, Meteor Beam, Electro Shot, Geomancy, Freeze Shock, Ice Burn, Sky Drop): eerst opladen, dan de aanval, ongewijzigd.
+- De omweg in Double Barrel is eruit; die gebruikt nu dezelfde teller.
+- GIF's van beide kanten in `docs/concept/moves/combination/`.
+
+### [v.0.0.1606] - Sloshie-lijn compleet: learnsets, TM's en egg moves
+- Jordi: "Alles akkoord".
+- Learnsets, TM's en egg moves van Sloshie, Saunowman en Yetitowel in de ROM en de battle sim (voluit in `docs/concept/POKEMON.md`). Yetitowel leert Sauna Session bij de evolutie (lv 38). Egg moves: Ice Shard, Freeze-Dry, Mist, Bestow, Flail, Belly Drum.
+
+### [v.0.0.1607] - Ledinaut compleet: Last Hope, stats, evolutie, learnset, TM's en Pokédex
 - Jordi: "Jouw advies overnemen".
 - Superhero, 75/130/65/40/110/110 (HP/Atk/Def/SpA/SpD/Spe, 530), 1,7 m / 52,0 kg; Ledian evolueert op lv 38 en leert dan Hero Dive.
 - Nieuwe ability Last Hope: Attack +1 als hij binnenkomt in de beurt waarin een teamgenoot is uitgeschakeld of de beurt erna. Tweede ability naast Iron Fist. Test `test/battle/grounded/fu_last_hope.c`.

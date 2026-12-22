@@ -279,8 +279,17 @@ Geen boss fight: geen bekkens, toms of brede koperakkoorden in A–C, alleen lic
 ## 25. Feedback Jordi op ronde 10 (22 dec)
 "Hoofdmelodie is dissonant en klinkt daardoor vals" / "Het wordt later wel beter, maar de start vanaf 8 sec is echt vals"
 
-## 26. Ronde 11 (22 dec): hoofdmelodie herschreven (song 624, `fu_trainer_battle.py`) — wacht op Jordi
+## 26. Ronde 11 (22 dec): hoofdmelodie herschreven (song 624) — "irritant hoog", zie §27
 Gemeten: de instrumenten zelf zijn zuiver (≤ 7 cent). Het lag aan de noten: op zware tellen lagen tonen buiten het akkoord (E+G op Dm, A+C op Bb),
 lijn 2 hield G tegen C# aan, en de bas liep met Eb door de E van de melodie.
 Nieuw in A (0:08) en A' (0:28): alleen akkoordtonen, tweede stem in tertsen/sexten, Dm–Dm–Bb–C, lijn 2 eindigt op A7 en hoger; bas zonder halve-toonloopje.
 Harde botsingen (`tools/grounded/dissonantie.py`): A 8% → 0%, A' 9% → 0%. Intro, B, C en groove zijn niet veranderd. 0 weggevallen noten.
+
+## 27. Feedback Jordi op ronde 11 (22 dec)
+"Vanaf 8 sec klinkt het gewoon irritant hoog, 28 sec en ertussen veel beter, maar 38 sec komt die hoge irritante toon weer terug."
+
+## 28. Ronde 12 (22 dec): 0:08 en 0:38 lager (song 624, `fu_trainer_battle.py`) — wacht op Jordi
+Alleen op 0:08 (A) en 0:38 (C) leidde de trompet hoog (D5–Bb5). Gemeten (`tools/grounded/schel.py`, 2–5 kHz): A 51,6 en C 51,1 dB, tegen 48,8 dB op 0:28.
+- A: trompet en strijkers allebei een octaaf lager.
+- C: trompet een octaaf lager, tweede stem van hoorn naar strijkers; een paar botsende noten eruit.
+Nu zijn A en C niet scheller dan 0:28. Intro, B (0:18), A' (0:28) en groove zijn niet veranderd. 0 weggevallen noten.

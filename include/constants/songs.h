@@ -557,7 +557,7 @@
 #define MUS_FU_VS_MAMALLPA_KOPER_EIND 621 // Fully Ungrounded: schets Battle! Mamallpa, zampoña's + koper, warme overgang vóór de loop (tools/grounded/mamallpa_theme.py)
 #define MUS_FU_VS_MAMALLPA_QUENA_B    622 // Fully Ungrounded: schets Battle! Mamallpa, zampoña's + quena, warm B-deel (tools/grounded/mamallpa_theme.py)
 #define MUS_FU_VS_MAMALLPA_QUENA_EIND 623 // Fully Ungrounded: schets Battle! Mamallpa, zampoña's + quena, warme overgang vóór de loop (tools/grounded/mamallpa_theme.py)
-#define MUS_FU_VS_TRAINER_A           624 // Fully Ungrounded: schets Battle! Trainer ronde 11, compleet nummer (tools/grounded/fu_trainer_battle.py)
+#define MUS_FU_VS_TRAINER_A           624 // Fully Ungrounded: schets Battle! Trainer ronde 12, compleet nummer (tools/grounded/fu_trainer_battle.py)
 #define MUS_FU_VS_TRAINER_B           625 // Fully Ungrounded: schets Battle! Trainer ronde 9, afgevallen slot B (tools/grounded/fu_trainer_battle.py)
 // 626 vrij (was MUS_FU_VS_TRAINER_C, afgekeurde schets ronde 4)
 #define SE_FU_CONCERTO_1               627 // Fully Ungrounded: Concerto (Krickestro), deel 1 (tools/grounded/fu_concerto.py)

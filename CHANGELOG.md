@@ -7957,3 +7957,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1744] - Huacasa overworld r6 (A/B), Paalwoning goedgekeurd
 - Ronde bergwand achter Huacasa weg: A met hoekige rotswand, B zonder rots (`docs/concept/sprites/tempel/overworld/r6/`).
 - Paalwoning r3 goedgekeurd. Alleen beelden, niets in de ROM.
+
+### [v.0.0.1745] - Battle! Trainer, ronde 12: 0:08 en 0:38 lager
+- Jordi: "Vanaf 8 sec klinkt het gewoon irritant hoog, 28 sec en ertussen veel beter, maar 38 sec komt die hoge irritante toon weer terug."
+- De hoge trompet in die twee delen ligt een octaaf lager; de rest is gelijk gebleven. Nieuwe meettool `tools/grounded/schel.py`.

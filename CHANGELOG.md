@@ -7879,3 +7879,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1729] - Battle! Trainer, ronde 9: alleen het stukje op 6-7 seconden
 - Jordi: "Laten we puur even dat doen en alles erna nog laten", "Want het nummer wordt te euforisch". De euforische blazers en hoofdmelodie van ronde 8 zijn er weer uit.
 - "een typisch pokemon battle ding, dat er 2 lijnen zijn en dan die tweede net wat hoger afsluit": de herhaling is gelijk aan de eerste lijn, alleen het slot van de blazers is hoger. A (624) D D D, B (625) D E F. 0 weggevallen noten.
+
+### [v.0.0.1730] - Altiplano: A/B-test met intro (22 dec)
+- Jordi over v2: "V2 is zeker goed. Hij begint alleen wat te abrupt. Vind je hem perfect of zou je nog iets willen toevoegen? Zo ja. A b test".
+- **A:** intro van 4 maten (8,6 s): nylongitaar alleen, dan bas, charango en bombo erbij, opmaat van de zampoña. Hij speelt één keer; de loop slaat hem over.
+- **B:** dezelfde intro, plus strijkers en een antwoordende nylongitaar in het middendeel. In beide 0 weggevallen noten.
+- Alleen previews (`fu_altiplano_v3_a.mp3`, `fu_altiplano_v3_b.mp3`); in de ROM zit nog v2. Wacht op Jordi.

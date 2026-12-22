@@ -7708,3 +7708,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Harpiary moet een unieke build tov Braviary zijn, maar idd zelfde stat totaal. Verder prima, bedenk jij maar lore". In de ROM en de battle sim: Keen Eye / Sheer Force → Tough Claws / Stakeout, lv 34, Eaglet / Iron Talon, maten, technische velden, lore en Pokédex.
 - Stats Harpiary nu een trage, gepantserde beuker: 80/135/115/40/85/55 (HP/Atk/Def/SpA/SpD/Spe, 510). Stats, learnsets, TM's en egg moves staan als `// VOORLOPIG` (`POKEMON.md` → Rufflet-lijn).
 - Nieuwe signature **Iron Talons** (Steel, fysiek, 65, 100%, 10 PP; dubbele kracht op de helft van de HP of lager; test `fu_iron_talons.c`) met eigen animatie r1: vier stalen klauwen grijpen, en knijpen door als de kracht verdubbelt. Wacht op Jordi.
+
+### [v.0.0.1694] - Presentatie: plan en gevechtsinterface ronde 1 (schetsen)
+- Jordi wil de game mooier en origineler maken zonder 3D/60 fps en met zo weinig mogelijk Gemini; besluiten en volgorde in `docs/concept/PRESENTATIE.md` (achtergronden per gebied op basis van onze kaarten, arena's, eigen interface, titelscherm en game-intro).
+- Gevechtsinterface ronde 1: drie richtingen als schets (`docs/concept/interface/r1/`): A weefsel, B strak donker, C Emerald opgefrist. Wacht op Jordi; nog niets in de code.

@@ -1,0 +1,21 @@
+# Presentatie: de game mooier en origineler maken
+
+Gestart 22 dec. Uitgangspunten van Jordi: "3d 60fps etc gaan we niet doen. Ik wil ook zo weinig mogelijk dingen doen waar we Gemini voor nodig hebben. Voor veel dingen hebben we eerst maps en misschien nieuwe tilesets nodig ook, dus dat komt nog".
+
+| Onderdeel | Jordi (22 dec) | Stand |
+|---|---|---|
+| Gevechtsinterface | "ook tof, misschien goede om mee te beginnen, iets andere layout van alle menus etc" | ronde 1: drie richtingen, wacht op keuze |
+| Gevechtsachtergronden per gebied | "wil ik zeker doen, gebaseerd ook op onze maps" | wacht op kaarten/tilesets |
+| Achtergronden die leven (dag/avond/nacht, wolken, water, spiegeling) | "leuk zolang het niet teveel afleidt" | na de achtergronden |
+| Arena's voor gyms en legendaries | "ook tof" | later |
+| Eigen titelscherm en game-intro | "kunnen we ook vast aan werken, plus game intro" | nog te beginnen; heeft geen kaarten nodig |
+
+Voorgesteld door Claude, nog geen reactie van Jordi: lichten die 's nachts gloeien, mist/zonnestralen/wolkenschaduwen, bewegende wereld, één groot moment per gebied, cutscenes met grote beelden, portretten, eigen Pokédex/tas/teamscherm.
+
+## Gevechtsinterface
+- **Ronde 1** (`interface/r1/`, `overzicht.png`, script `maak.py`): schetsen op 240×160 met de echte fonts over een echt gevecht. Nog niets in de code.
+  - **A, weefsel:** crème vakken met een geweven rand, wijnrood; acties 2×2, moves 2×2 met een typekleur en PP bij elke move.
+  - **B, strak donker:** donkere schuine balken tegen de schermrand; acties op één rij, moves als knoppen in de typekleur.
+  - **C, Emerald opgefrist:** groen/wit; grote Battle-knop, moves als lijst met type, categorie, power en accuracy ernaast.
+  - Layout en stijl zijn los te combineren.
+- **Techniek:** het menuvak onderin blijft 48 px hoog (de rugsprites eindigen daar). Bij de bouw nog na te gaan: genoeg BG-paletten voor vier typekleuren tegelijk (A, B), dubbelgevechten (vier HP-balken), status- en balicoontjes, de L-knop met move-info.

@@ -49,3 +49,5 @@ Wat in de conceptdocumenten staat, is **besloten** door Jordi. Losse ideeën sta
 - **Techniek:** eigen typenummer (niet `TYPE_MYSTERY`, dat is de codemarkering voor "geen type"); tabel in `src/data/types_info.h`.
 - Typetabel als afbeelding: `typetabel_cosmic.png`.
 - **Soorten en moves per stuk (lijst van Jordi, 20 nov, met latere besluiten): `COSMIC.md`.**
+
+- **Presentatie** (gevechtsinterface, achtergronden, titelscherm, game-intro): `PRESENTATIE.md`.

@@ -8294,3 +8294,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1817] - Battle! Gang versie 7: elke toonhoogte twee keer
 - Jordi over versie 6: "de melodie verandert te snel van octaaf, die mag telkens 1 keer dezelfde toonhoogte herhalen"; en "nog niet helemaal tevreden met het stuk tussen 28 en 36 sec".
 - Nieuw nummer 653 `MUS_FU_VS_GANG_HERHAAL` (`fu_sfeer.py gang8`): hoofdmelodie en climax herhalen elke toonhoogte een keer; 0:28-0:36 speelt nu de hoofdmelodie laag, in vraag en antwoord. Preview `fu_vs_gang_herhaal_v7.mp3`.
+
+### [v.0.0.1818] - Realm Trio-thema: versie P ronde 7 (22 dec)
+- Song 650: percussiestuk in de maat van Jordi's clip (klank van de intro); climax laag voor laag opgebouwd vanaf de goedgekeurde kale melodie (`TRIO_LAAG=1..4`, previews `fu_trio_p7_*`). Wacht op Jordi.
+- `tools/grounded/midi_plak.py`: plakt maten uit midi's achter elkaar om lagen los te vergelijken.

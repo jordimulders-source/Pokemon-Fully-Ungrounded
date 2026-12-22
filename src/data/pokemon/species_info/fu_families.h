@@ -7711,9 +7711,11 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Trench"),
         .height = 22,
         .weight = 3000,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "When the continents were pulled apart,\n"
+            "the sea rushed into the torn seafloor.\n"
+            "The whirlpool that formed there never\n"
+            "stopped turning, and one day it woke up."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 365,
@@ -7774,9 +7776,11 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Orrery"),
         .height = 24,
         .weight = 1200,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "The dots on its body are a map of itself.\n"
+            "One theory holds that it is the oldest of\n"
+            "its kind, and that the others were made\n"
+            "by someone who copied its dots."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 369,

@@ -7575,7 +7575,13 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Prima, petrify is wel erg zwak. Naam goed idee, maar move moet iets anders doen". Stats, abilities, evolutie, categorie, maten en technische velden in de ROM en de battle sim (`fu_data.json`); Pokédex-teksten voorlopig, learnsets volgen.
 - Drie nieuwe voorstellen voor Petrify in `POKEMON.md` → Baltoy-lijn (open).
 
-### [v.0.0.1663] - Pincurchin (regional): data in de ROM, nieuwe ability Contact Mine
+### [v.0.0.1663] - Regiaqua en Regicosmo compleet, met gevechtsintro
+- Jordi: "Ja regiaqua b, bouw nog de gevechts intro zoals de andere regis en de regi theme". Animaties van Crush Depth en Alignment r1 goedgekeurd.
+- Learnsets, TM's en Pokédex van beide in de ROM en de battle sim (Regiaqua versie B); geen `// VOORLOPIG` meer. Lijn compleet.
+- Gevechtsintro: dezelfde transitie als Regirock, Regice en Registeel (`B_TRANSITION_REGIAQUA`, `B_TRANSITION_REGICOSMO`), met hun eigen zeven stippen (opgemeten uit de frontsprite) in hun eigen stipkleur, op Battle! Regi (`MUS_VS_REGI`). Start via `special StartRegiBattle`; ook in het debugmenu.
+- Opnames: `docs/concept/intros/regis/r1/`; patronen naast de andere Regi's: `docs/concept/intros/regis/voorbeeld.png`. ±14,7 MB vrij.
+
+### [v.0.0.1664] - Pincurchin (regional): data in de ROM, nieuwe ability Contact Mine
 - Jordi: "480 bst, contact mine en toxic debris. Lore mag jij doen, verder A". Stats 70/110/120/75/90/15 (HP/Atk/Def/SpA/SpD/Spe), Contact Mine / Toxic Debris, Sea Mine, 0,5 m / 15,0 kg, geen signature move.
 - **Contact Mine** (nieuw): het eerste contact kost de aanvaller 1/3 van zijn max HP; na wisselen weer scherp. De AI houdt er rekening mee.
 - Lore, Pokédex, learnset (16 moves), 25 TM's en 4 egg moves (`POKEMON.md` → Pincurchin (regional)).

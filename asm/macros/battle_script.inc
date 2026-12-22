@@ -1425,6 +1425,11 @@
 	.byte \battler
 	.endm
 
+	.macro tryreturntoearthrevive, failInstr:req @ FU: Mamallpa
+	callnative BS_TryReturnToEarthRevive
+	.4byte \failInstr
+	.endm
+
 	.macro tryrevivalblessing, failInstr:req
 	callnative BS_TryRevivalBlessing
 	.4byte \failInstr

@@ -7066,7 +7066,7 @@ static const u16 sPumakayEggMoveLearnset[] = {
 static const u16 sYakurayEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sMamallpaEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sMamallpaEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 #endif //P_FU_SOORTEN

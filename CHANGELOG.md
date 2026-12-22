@@ -7765,3 +7765,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nummers kunnen achter een flag ("???"), nog nergens gebruikt. Nieuw nummer: regel in `tools/grounded/jukebox.py`. Details en open vragen: `docs/concept/PRESENTATIE.md`.
 - Startmenu met negen regels past nu in beeld (vak zonder witruimte boven en onder).
 - Ungrounded nagekeken: de Rotom-apparaten werken daar wel; de fout ontstond pas door een latere expansion-versie. Niets gewijzigd.
+
+### [v.0.0.1707] - Mamallpa: compleet
+- Jordi: "Reap and Sow en Return to Earth, rest akkoord, behalve het effect van return to earth, voelt wat zwakjes voor een Arceus type Pokemon". Alle akkoord bevonden data in de ROM en de battle sim; geen `// VOORLOPIG` meer.
+- Nieuwe ability **Reap and Sow** (`ABILITY_REAP_AND_SOW`): wie haar met een aanval raakt verliest 1/4 van de schade die hij deed, ook zonder contact.
+- Nieuwe move **Return to Earth** (`EFFECT_RETURN_TO_EARTH`), met een sterker effect dan het voorstel: Ground, special, 120, raakt ook Flying-types en zwevers; na een KO heelt ze 1/2 van haar HP en komt een uitgeschakelde teamgenoot terug met 1/2 HP. Effect en animatie r1 (`docs/concept/moves/return_to_earth/r1/`) wachten op Jordi. De AI kent beide gevolgen.
+- Tests: `test/battle/grounded/fu_mamallpa.c`.

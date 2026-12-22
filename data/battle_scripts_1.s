@@ -4084,6 +4084,29 @@ BattleScript_KnockedOff::
 	return
 
 @ FU: Share the Loot (Vigiloot)
+@ FU: Return to Earth (Mamallpa), na een KO
+BattleScript_ReturnToEarthHeal::
+	playanimation BS_ATTACKER, B_ANIM_WISH_HEAL
+	waitanimation
+	healthbarupdate BS_ATTACKER
+	datahpupdate BS_ATTACKER, ASSURANCE_DOUBLE
+	printstring STRINGID_RETURNTOEARTHHEAL
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_ReturnToEarthRevive::
+	tryreturntoearthrevive BattleScript_ReturnToEarthRet
+	printstring STRINGID_RETURNTOEARTHREVIVE
+	waitmessage B_WAIT_TIME_LONG
+	jumpifbyte CMP_EQUAL, gBattleCommunication, FALSE, BattleScript_ReturnToEarthRet
+	getswitchedmondata BS_SCRIPTING
+	switchindataupdate BS_SCRIPTING
+	hpthresholds BS_SCRIPTING
+	switchinanim BS_SCRIPTING, FALSE, FALSE
+	waitstate
+	switchineffects BS_SCRIPTING
+	switchinevents
+BattleScript_ReturnToEarthRet:
+	return
+
 BattleScript_ShareTheLootActive::
 	playanimation BS_EFFECT_BATTLER, B_ANIM_ITEM_KNOCKOFF
 	printstring STRINGID_PKMNKNOCKEDOFF

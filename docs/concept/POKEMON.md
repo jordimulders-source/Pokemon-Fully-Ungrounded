@@ -1154,7 +1154,13 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Lore (vervangt ronde 1): alles wat groeit komt uit haar. Mensen geven haar de eerste slok en een deel van de oogst, en zij geeft terug. Nemen ze alleen maar, dan geeft de grond niets meer en beeft de aarde. Ze slaapt als berg; de meeste mensen denken dat het maar een gebruik is.
   - Pokédex: "All that grows comes from it, and all / that dies returns to it. People still / pour their first sip out for it."
   - Learnset: als ronde 1, met de gekozen signature op lv 54.
-- **Open:** stats, ability, signature move, categorie, maten, lore, Pokédex, learnset en TM's. Vindplaats en gevecht horen bij het verhaal en de kaarten, later.
+- **Jordi (22 dec, letterlijk), op ronde 2:** "Reap and Sow en Return to Earth, rest akkoord, behalve het effect van return to earth, voelt wat zwakjes voor een Arceus type Pokemon".
+- **In de ROM (22 dec), helemaal compleet:**
+  - Akkoord: stats 680 (130/80/130/140/130/70, HP/Atk/Def/SpA/SpD/Spe), categorie Mother Earth, 20,0 m / 999,9 kg, lore en Pokédex van ronde 2, learnset (signature op lv 54), 37 TM's, geen egg moves.
+  - Ability **Reap and Sow** (enige ability): elke aanval die haar raakt, met of zonder contact, kost de aanvaller 1/4 van de schade die hij deed. Magic Guard houdt dat tegen; een Substitute vóór haar ook.
+  - Signature **Return to Earth**, sterker effect (voorstel van Claude, al in de ROM, **wacht op Jordi**): Ground, special, 120, 100%, 5 PP. Raakt ook Flying-types en zwevers (Flying telt dan neutraal, zoals bij Thousand Arrows). Schakelt ze er iemand mee uit, dan heelt ze de helft van haar HP én komt de eerste uitgeschakelde teamgenoot terug met de helft van zijn HP (in een dubbelgevecht meteen terug op het veld als hij daar stond). Geen keuzemenu.
+  - Animatie r1 (wacht op Jordi): `docs/concept/moves/return_to_earth/r1/` (beide kanten). De grond splijt onder het doelwit, zijn leven stroomt naar haar terug, daarna bloeit alles op.
+- **Later:** vindplaats en gevecht (verhaal en kaarten).
 
 ### Dustly-lijn (Dustly → Hauntflare → Gengas; Cosmic/Poison)
 - **Al besloten (13-15 nov, "Convergente soorten" in dit document):** eigen soorten, geen regional forms; levensloop van een ster: Bok-globule → protoster met jets → bruine dwerg.

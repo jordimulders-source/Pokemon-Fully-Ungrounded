@@ -341,6 +341,7 @@ enum  BattleMoveEffects
     EFFECT_DEMOLITION, // FU: Bibuilder, sloopt zijn eigen Beaver Dam: +30 power per laag, de lagen zijn daarna weg
     EFFECT_BARTITSU, // FU: Mr. Prime, rekent met de hoogste Attack van gebruiker en doelwit (met hun stages)
     EFFECT_PICK_A_CARD, // FU: Alakazam (regional), trekt een van vier kaarten; de kaart bepaalt alleen het bijeffect
+    EFFECT_RETURN_TO_EARTH, // FU: Mamallpa, na een KO heelt ze 1/2 en komt een uitgeschakelde teamgenoot terug met 1/2 HP
     EFFECT_SPECIES_POWER_OVERRIDE, // Uses argument field to for the species, power and (number of hits, used only for multi hit moves)
     EFFECT_SCALE_SHOT,
     EFFECT_SECRET_POWER,

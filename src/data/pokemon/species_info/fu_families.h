@@ -8046,12 +8046,12 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_MAMALLPA] = // "Mamallpa"
     {
-        .baseHP        = 90, // VOORLOPIG
-        .baseAttack    = 90, // VOORLOPIG
-        .baseDefense   = 90, // VOORLOPIG
-        .baseSpeed     = 90, // VOORLOPIG
-        .baseSpAttack  = 90, // VOORLOPIG
-        .baseSpDefense = 90, // VOORLOPIG
+        .baseHP        = 130,
+        .baseAttack    = 80,
+        .baseDefense   = 130,
+        .baseSpeed     = 70,
+        .baseSpAttack  = 140,
+        .baseSpDefense = 130,
         .types = MON_TYPES(TYPE_GROUND, TYPE_FAIRY),
         .catchRate = 3,
         .expYield = 340,
@@ -8061,21 +8061,22 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = 0,
         .growthRate = GROWTH_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_REAP_AND_SOW, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Mamallpa"),
         .cryId = CRY_MAMALLPA,
         .natDexNum = NATIONAL_DEX_MAMALLPA,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .categoryName = _("Mother Earth"),
+        .height = 200,
+        .weight = 9999,
+        .description = COMPOUND_STRING(
+            "All that grows comes from it, and all\n"
+            "that dies returns to it. People still\n"
+            "pour their first sip out for it."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .trainerScale = 4852,
+        .trainerOffset = 20,
         .frontPic = gMonFrontPic_Mamallpa,
         .frontPicSize = MON_COORDS_SIZE(64, 56),
         .frontPicYOffset = 1,

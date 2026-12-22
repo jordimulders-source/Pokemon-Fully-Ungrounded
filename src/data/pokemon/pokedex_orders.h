@@ -1663,7 +1663,6 @@ const u16 gPokedexOrder_Weight[] =
     //NATIONAL_DEX_FLORGES_ORANGE,
     //NATIONAL_DEX_FLORGES_BLUE,
     //NATIONAL_DEX_FLORGES_WHITE,
-    NATIONAL_DEX_MAMALLPA, // FU
     // 22.3 lbs / 10.1 kg
     NATIONAL_DEX_PURRLOIN,
     // 22.5 lbs / 10.2 kg
@@ -3140,6 +3139,7 @@ const u16 gPokedexOrder_Weight[] =
     NATIONAL_DEX_CELESTEELA,
     NATIONAL_DEX_COSMODOME, // FU
     NATIONAL_DEX_SINGULORD, // FU
+    NATIONAL_DEX_MAMALLPA, // FU
 };
 
 const u16 gPokedexOrder_Height[] =
@@ -3859,7 +3859,6 @@ const u16 gPokedexOrder_Height[] =
     NATIONAL_DEX_BUZZQUITO, // FU
     NATIONAL_DEX_ERRORLOG, // FU
     NATIONAL_DEX_BRAINGLASS, // FU
-    NATIONAL_DEX_MAMALLPA, // FU
     // 3'07" / 1.1m
     NATIONAL_DEX_CHARMELEON,
     NATIONAL_DEX_BUTTERFREE,
@@ -4616,6 +4615,7 @@ const u16 gPokedexOrder_Height[] =
     NATIONAL_DEX_WAILORD,
     // 65'07" / 20m
     NATIONAL_DEX_ETERNATUS,
+    NATIONAL_DEX_MAMALLPA, // FU
     // 328'01" / 100m
     //NATIONAL_DEX_ETERNATUS_ETERNAMAX,
 };

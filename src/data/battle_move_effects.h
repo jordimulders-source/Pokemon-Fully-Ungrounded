@@ -1260,6 +1260,13 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .encourageEncore = TRUE,
     },
 
+    [EFFECT_RETURN_TO_EARTH] = // FU: Return to Earth (Mamallpa)
+    {
+        .battleScript = BattleScript_EffectHit,
+        .battleTvScore = 4,
+        .battleFactoryStyle = FACTORY_STYLE_HIGH_RISK,
+    },
+
     [EFFECT_SHARE_THE_LOOT] = // FU: Share the Loot (Vigiloot)
     {
         .battleScript = BattleScript_EffectHit,

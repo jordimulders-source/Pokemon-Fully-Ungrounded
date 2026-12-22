@@ -8332,3 +8332,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1824] - Protagonist: importtest en prompts met Brendan en May als grafisch voorbeeld
 - Jordi: "check vooral in hoeverre de sprites importeerbaar zijn"; "ze moeten niet op brendan en may lijken, maar puur qua graphics". Ronde 1 is te halveren naar 64×64 met 15 kleuren, maar gezicht en handen verliezen detail (`docs/concept/sprites/protagonist/SPEC.md`). Nieuwe prompts met twee bijlagen in `PROMPTS.md`.
+
+### [v.0.0.1825] - Kaarten ronde 7: nieuwe opzet als proef (alleen beelden)
+- Feedback van Jordi op de beta-wereld letterlijk vastgelegd (`docs/concept/kaarten/proto6/README.md`).
+- Tweede kaartenbouwer `tools/concept/kaarten/landschap.py`: vrije vormen, hoogtes boven elkaar, paden die zelf hun trappen zoeken, omgeving van mist, zee, lucht, sterren of zeebodem.
+- Tien proefplekken in `docs/concept/kaarten/proto7/`: Inkapad/League-klim, jungle-afdaling, enorme waterval, Wolken, ruimte, waterroute, onderwaterroute, gletsjergrot, zwammenrijk (nieuw idee), Havenstad. Nog niet in de ROM; budget per plek staat in de README.
+- Metroidvania-voorstel (nog niet besloten) in dezelfde README.

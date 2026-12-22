@@ -26,3 +26,11 @@ De indeling van elke plek, tussenroutes (woestijnroute, meerroute, spoorroute, k
 | Controleren | `rondreis.py` (loopt elke uitgang en deur heen en terug), `looptest.py`; `overzicht.py` maakt `wereld.png` |
 
 Getest in de emulator: 209 overgangen heen en terug zonder fouten, de poorten, een trainergevecht, een wild gevecht en de boot.
+
+## Feedback Jordi (22 dec, letterlijk)
+- "nee nog niet. Ik zie al wat algemne dingen die beter kunnen, er is weinig variatie in kleur, het is veel bruin en groen, bijna elke map is vierkant, de huizen zijn overal ongeveer hetzelfde verdeeld, de kaarten zijn vrij plat, de grotten zijn te klein (1 gang telkens) en er is nog veel te weinig een metroidvania gevoel, er zijn vgm ook geen lange avontuurlijke routes, het wolkgebied lijkt niet echt op wolken, inkapad en league zijn saai en voelen niet als een echte klim, werk aan de winkel nog"
+- "er zijn ook geen water routes, ook geen onderwater routes, nog een dive spots en diving dingen, plus ik mis nog ruimte gebieden"
+- "ik mis ook een enorme waterval"
+- "en veel van de omgevingen zijn aan de saaie kant, daar kunnen we juist nu creatiever mee werken nu we niet aan de vaste tilesets vast zitten"
+
+Vervolg: `../proto7/README.md`.

@@ -7478,5 +7478,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1639] - Staryu-lijn (regional): voorstellen ronde 1
 - Besluiten van november gebundeld, waarden van het origineel en eerste voorstellen (abilities, stats, evolutie, categorie, signature move) in `POKEMON.md` → Staryu-lijn (open). Alleen documenten.
 
-### [v.0.0.1640] - Hitmonlee en Hitmonchan (regional): voorstellen ronde 1
+### [v.0.0.1640] - Dustly-lijn: vergeleken met Toedscool en Wiglett, voorstellen ronde 1
+- Gemeten wat gelijk blijft tussen Tentacool/Toedscool en Diglett/Wiglett (`docs/lessen/TRAINERS.md` → Convergente soorten). Voorstellen voor stats, abilities, evolutie, categorie, maten en Pokédex in `POKEMON.md` → Dustly-lijn (open). Alleen documenten.
+
+### [v.0.0.1641] - Hitmonlee en Hitmonchan (regional): voorstellen ronde 1
 - Jordi: "dit worden 2 glass cannons". Eerdere besluiten gebundeld, waarden van het origineel en eerste voorstellen in `POKEMON.md` → Hitmonlee en Hitmonchan (open). Alleen documenten.

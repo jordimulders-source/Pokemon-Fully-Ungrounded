@@ -8270,3 +8270,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1811] - Realm Trio-thema: versie P ronde 5 (22 dec)
 - Song 650: climax opnieuw opgebouwd vanaf de goedgekeurde kale melodie, versnellende drums aan het eind van elke helft, percussiestuk als galop (bombo, caixa, toms) in twee versies. Previews `fu_trio_p5_*`. Wacht op Jordi.
+
+### [v.0.0.1812] - Titelscherm en hoofdmenu: schetsen ronde 1 (22 dec)
+- `docs/concept/interface/titel_r1/` (`titel_schetsen.png`, `hoofdmenu_schetsen.png`, `maak.py`): A de berg in nacht/ochtend/dag, B Mamallpa slaapt en doet haar ogen open, C de drie werelden van het Realm Trio tegelijk, D om de beurt; hoofdmenu 1 (strook onder het titelbeeld) en 2 (kaart met je avontuur). Opgebouwd uit de lagen van de gevechtsintro's. Nog niets in de ROM; wacht op Jordi.

@@ -7595,7 +7595,77 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1666] - Dustly-lijn: learnsets, TM's en egg moves akkoord
 - Jordi: "Akkoord". Niets veranderd in de ROM; alleen documenten.
 
-### [v.0.0.1667] - Rufflet-lijn (regional): Harpiary met Iron Talons in de ROM, lore en Pokédex
+### [v.0.0.1667] - Poliwag-lijn (regional) helemaal compleet
+- Jordi: "Animatie, lore, learnsets, TM's en egg moves akkoord". Pokédex, learnsets, TM's en egg moves in de ROM en de battle sim, geen `// VOORLOPIG` meer; animatie van Quicksilver (r1) goedgekeurd.
+
+### [v.0.0.1668] - Lotad-lijn (gaucho) helemaal compleet
+- Jordi: "Akkoord" op ronde 2 en de Malambo-animatie. In de ROM en de battle sim, geen `// VOORLOPIG` meer: Pokédex, learnsets, TM's en egg moves.
+- Lotad: 1 Astonish, Growl · 3 Mud-Slap · 6 Bullet Seed · 9 Sand Attack · 12 Headbutt · 15 Bulldoze · 18 Leech Seed · 21 Sunny Day · 24 Stomp · 27 Seed Bomb · 30 Synthesis · 33 Dig · 36 Take Down · 42 Earthquake.
+- Lombre: 0 Fake Out · 1 Fake Out, Low Kick, Taunt, Astonish, Growl · 3 Mud-Slap · 6 Bullet Seed · 9 Sand Attack · 12 Headbutt · 15 Bulldoze · 16 Low Sweep · 18 Leech Seed · 20 Swagger · 21 Sunny Day · 22 Storm Throw · 24 Stomp · 26 Knock Off · 27 Seed Bomb · 30 Synthesis · 32 Stomping Tantrum · 33 Dig · 35 Drain Punch · 36 Take Down · 39 Scary Face · 42 Earthquake · 45 Close Combat.
+- Ludicolo: 0 Malambo · 1 Malambo, Teeter Dance, Slack Off, Body Slam, Fake Out, Low Kick, Taunt, Astonish, Growl · 3 Mud-Slap · 6 Bullet Seed · 9 Sand Attack · 12 Headbutt · 15 Bulldoze · 16 Low Sweep · 18 Leech Seed · 20 Swagger · 21 Sunny Day · 22 Storm Throw · 24 Stomp · 26 Knock Off · 27 Seed Bomb · 30 Synthesis · 32 Stomping Tantrum · 33 Dig · 35 Drain Punch · 36 Take Down · 39 Scary Face · 42 Earthquake · 45 Close Combat · 50 Superpower · 54 Victory Dance · 60 Headlong Rush.
+- TM's Lotad 19, Lombre 28, Ludicolo 30 (ook Hyper Beam en Disco Inferno); egg moves Counter, Flail, Tickle, Teeter Dance.
+
+### [v.0.0.1669] - Pincurchin (regional): helemaal compleet
+- Jordi: "Akkoord, Pincurchin is compleet" (lore, Pokédex, learnset, TM's en egg moves). Alleen documenten.
+
+### [v.0.0.1670] - Gevechtsintro Mamallpa r3: de berg verandert vloeiend (22 dec)
+- Jordi over r2: "Hoe de berg Mamallpa wordt gaat misschien iets te haperend. Is daar iets aan te doen of zeg je dat wordt lastig".
+- Oorzaak: de berg wisselde in blokken van 8×8 pixels. Nu gaat het per pixel: een grillige, gloeiende rand trekt van de voet naar de top en daarachter komt Mamallpa tevoorschijn. Ook de barsten groeien per pixel. Volgorde, muziek en lengte (8,3 s) zijn gelijk gebleven.
+- Hersteld uit r2: bij de blauwe puls bleven er rode vierkantjes op haar kraag en rechterzij.
+- Techniek: 325 tiles met 10 mengpaletten, 18.250 pixels op een tijdlijst (±60 KB). Emulator: geen weggevallen beelden in beeld, kaart na het gevecht goed. Video: `docs/concept/intros/mamallpa/r3/`.
+
+### [v.0.0.1671] - Mime-lijn (regional): ronde 1 in de ROM, signature Bartitsu
+- Jordi: "Allemaal A. Benadruk in de lore dat het extreme gentleman zijn misschirn wel te veel. En Mime jr code niet aanpassen. In sielo alleen wordt die deze vorm".
+- In de ROM en de battle sim: Mr. Mime (regional) 60/95/75/60/80/90 en Mr. Prime 80/120/85/60/95/80 (HP/Atk/Def/SpA/SpD/Spe), Technician / Filter, Shadowboxer / Gentleman, maten, technische velden, Mr. Mime → Mr. Prime lv 42.
+- Mime Jr. met Mimic wordt in Sielo deze Mr. Mime (`REGION_SIELO`); zijn bestaande evoluties zijn ongewijzigd.
+- Nieuwe move Bartitsu (Fighting, fysiek, 80, 100%, 10 PP, `EFFECT_BARTITSU`): rekent met de hoogste Attack van gebruiker en doelwit, elk met zijn eigen Attack-stages. Eigen animatie r1 met de wandelstok (`docs/concept/moves/bartitsu/r1/`). Tests slagen.
+- Voorstellen ronde 2 (Pokédex, learnsets, TM's) in `POKEMON.md` → Mime-lijn (open).
+
+### [v.0.0.1672] - Mime-lijn (regional): Pokédex, learnsets en TM's in de ROM
+- Jordi: "Mr Prime iets meer moves". Zes extra voor Mr. Prime: Coaching, Circle Throw, Slack Off (lv 1), Psycho Cut (54), Parting Shot (57), Swords Dance (64, ook TM).
+- Pokédex, learnsets en TM's van ronde 2 in de ROM en de battle sim; geen `// VOORLOPIG` meer. Egg moves lopen via Mime Jr.
+
+### [v.0.0.1673] - Jynx (regional): Oblivious / Forewarn
+- Jordi: "Oblivious" (in plaats van Punk Rock). In de ROM en de battle sim.
+
+### [v.0.0.1674] - Mime-lijn (regional) helemaal compleet: animatie Bartitsu goedgekeurd
+- Jordi: "Akkoord" op animatie r1 van Bartitsu. Alleen documenten.
+
+### [v.0.0.1675] - Abra-lijn (regional) helemaal compleet: Pick a Card, Sturdy, movesets
+- Jordi: "Pick a Card is goed, maar alle 4 de kaarten hebben een ander side effect naast de damage. Abra gewoon Sturdy".
+- Nieuwe move **Pick a Card** (`MOVE_PICK_A_CARD`, signature Alakazam): Dark, special, 90, 100%, 10 PP. Schade altijd gelijk; harten heelt de helft van de schade, schoppen flinch, klaver verwart, ruiten Sp. Def -1. Test `test/battle/grounded/fu_pick_a_card.c`; animatie r1 in `docs/concept/moves/pick_a_card/r1/`.
+- Abra: Sturdy. 1 Endure · 1 Sleep Talk · 5 Astonish · 10 Thief · 15 Snarl.
+- Kadabra (0 = bij de evolutie): 0 Confusion · 1 Confusion · 1 Kinesis · 1 Teleport · 1 Snarl · 18 Psybeam · 21 Thunder Wave · 23 Taunt · 27 Dazzling Gleam · 30 Recover · 33 Psychic · 36 Dark Pulse · 40 Trick · 43 Encore · 46 Nasty Plot.
+- Alakazam: 0 Pick A Card · 1 Pick A Card · 1 Confusion · 1 Kinesis · 1 Teleport · 1 Barrier · 1 Encore · 1 Snarl · 18 Psybeam · 21 Thunder Wave · 23 Taunt · 27 Dazzling Gleam · 30 Recover · 33 Psychic · 38 Dark Pulse · 42 Trick · 46 Nasty Plot · 50 Parting Shot · 54 Skill Swap · 58 Future Sight · 62 Transmutation.
+- TM's volgens `POKEMON.md` → Abra-lijn; egg moves Encore, Barrier, Fake Tears, Switcheroo, Memento. Geen `// VOORLOPIG` meer; game en battle sim.
+
+### [v.0.0.1676] - Staryu-lijn (regional) helemaal compleet
+- Jordi: "Akkoord" op ronde 2. In de ROM en de battle sim: Pokédex, learnsets en TM's; geen `// VOORLOPIG` meer. Geen egg moves (genderloos).
+- Staryu: 1 Tackle, Harden · 4 Fairy Wind · 7 Rapid Spin · 8 Confuse Ray · 12 Sweet Scent · 16 Swift · 24 Psybeam · 28 Dazzling Gleam · 32 Light Screen · 36 Power Gem · 40 Psychic · 44 Mystical Fire · 48 Recover · 52 Misty Terrain · 56 Strange Steam.
+- Starmie: 0 Decorate · 1 Decorate, Cosmic Power, Psyshock, Take Down · verder gelijk aan Staryu · 60 Future Sight.
+
+### [v.0.0.1677] - Oddish-lijn (onderwater) helemaal compleet
+- Jordi: "Eruption past goed". Pokédex, learnsets (Vileplume Eruption lv 64), TM's en egg moves definitief in de ROM en de battle sim, zoals voorgesteld in `POKEMON.md` → Oddish-lijn; Jordi mag nog wijzigen. Geen `// VOORLOPIG` meer.
+
+### [v.0.0.1678] - Regi-intro r2: symmetrische stippen
+- Jordi: "De rondjes zijn niet mooi symmetrisch, de sprite staat in een angle he". De patronen van Regiaqua en Regicosmo staan nu recht van voren: elke rij gespiegeld rond het midden van het scherm, rijen op gelijke afstand. Opnames `docs/concept/intros/regis/r2/`, vergelijking `voorbeeld.png` (r1: `voorbeeld_r1.png`).
+
+### [v.0.0.1679] - Baltoy-lijn (regional): Petrify in de ROM, learnsets en TM's voorgesteld
+- Jordi koos C: Petrify (signature Claydol (regional)) is Rock, special, 80, 100%, 10 PP, 30% kans op verlamming. Eigen animatie r1 (steen kruipt over het doelwit, grijs beeld, klap), van beide kanten opgenomen: `docs/concept/moves/petrify/r1/`.
+- Learnsets (voorlopig) en TM's van Baltoy en Claydol in de ROM en de battle sim; voorstel in `POKEMON.md` → Baltoy-lijn (open).
+
+### [v.0.0.1680] - Baltoy-lijn (regional) helemaal compleet
+- Jordi: "Akkoord met alles, maak de Baltoy-lijn compleet". Petrify-animatie r1, Pokédex, learnsets en TM's van Baltoy en Claydol zijn definitief; geen `// VOORLOPIG` meer in de ROM en de battle sim. Geen egg moves (genderloos).
+
+### [v.0.0.1681] - Gevechtsintro Mamallpa: terug naar r2 (22 dec)
+- Jordi over r3: "Niet beter en de berg is nu minder mooi vooraf al. Gewoon de vorige pakken dan?" Code en graphics staan weer precies op r2; r3 blijft alleen als video bewaard (`docs/concept/intros/mamallpa/r3/`).
+
+### [v.0.0.1682] - Oricorio-dansen (samba, tango, cumbia) compleet, drie nieuwe nectars
+- Jordi: "Allemaal A en lore is aan jou. Baseer je op de andere oricorio". In de ROM en de battle sim, geen `// VOORLOPIG` meer: stats en technische velden als de andere vier; Dancer met Chlorophyll (samba), Intimidate (tango) of Swift Swim (cumbia); Pokédex-teksten van Claude.
+- Nieuwe items Green, Black en Blue Nectar (eigen kleuren): alle zeven vormen wisselen onderling. Getest in de emulator (Baile → samba, tango → cumbia; op de eigen vorm geen effect). Nog niet te vinden in de wereld.
+- Learnset van de andere Oricorio's plus Petal Dance lv 52 (samba) en Aqua Step lv 28 (cumbia); TM's plus Giga Drain/Solar Beam/Energy Ball, Snarl/Dark Pulse/Knock Off en Scald/Surf; egg moves gelijk.
+
+### [v.0.0.1683] - Rufflet-lijn (regional): Harpiary met Iron Talons in de ROM, lore en Pokédex
 - Jordi: "Harpiary moet een unieke build tov Braviary zijn, maar idd zelfde stat totaal. Verder prima, bedenk jij maar lore". In de ROM en de battle sim: Keen Eye / Sheer Force → Tough Claws / Stakeout, lv 34, Eaglet / Iron Talon, maten, technische velden, lore en Pokédex.
 - Stats Harpiary nu een trage, gepantserde beuker: 80/135/115/40/85/55 (HP/Atk/Def/SpA/SpD/Spe, 510). Stats, learnsets, TM's en egg moves staan als `// VOORLOPIG` (`POKEMON.md` → Rufflet-lijn).
 - Nieuwe signature **Iron Talons** (Steel, fysiek, 65, 100%, 10 PP; dubbele kracht op de helft van de HP of lager; test `fu_iron_talons.c`) met eigen animatie r1: vier stalen klauwen grijpen, en knijpen door als de kracht verdubbelt. Wacht op Jordi.

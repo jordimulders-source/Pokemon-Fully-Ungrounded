@@ -64,4 +64,5 @@ Af en van de lijst (met namen): o.a. Flytron â†’ Buzzquito, Rufflet (regional) â
 
 ## Presentatie (Jordi, 22 dec)
 - **Jukebox, platen (later, Jordi 22 dec):** "platen vinden in de wereld, maar werken we pas later uit, voor nu alles beschikbaar". Techniek ligt klaar (flag per nummer, `tools/grounded/jukebox.py`).
+- **Gevechtsmuziek kiezen naar DJ Rotom (later, Jordi 22 dec):** "de muziek keuzes gaan uiteindelijk weg en naar dj rotom, maar laat voor nu staan". Uit `src/option_menu.c`, naar `src/jukebox.c`.
 - Gevechtsinterface zit in de ROM; zelfde stijl voor tas, team en startmenu; eigen titelscherm en game-intro, daarna (na de kaarten) achtergronden per gebied en arena's: `docs/concept/PRESENTATIE.md`.

@@ -121,3 +121,4 @@ Lees vóór C-code in gevechten, menu's/eigen schermen of event-scripts. Opgespl
 - **Itemiconen van 3×3 tegels in een 32×32-sprite:** eerst alle 16 tegels in OBJ-VRAM leegmaken, anders staan er resten van de kaart naast het icoon (winkel, 22 dec).
 - `{A_BUTTON}` in eigen schermen heeft een eigen palet nodig en wordt anders onleesbaar; gewoon "A Buy   B Back" schrijven.
 - **Twee builds tegelijk (game + sim) delen gegenereerde bestanden:** schrijf zo'n bestand eerst in de eigen buildmap en verplaats het dan (`audio_rules.mk`); "undefined reference to mus_..." of "unknown pseudo-op" = een half gelezen `.s`: `.s` en midi-`.o` weggooien en opnieuw bouwen.
+- **Scherm verticaal omklappen (trainerkaart):** alles op één BG, per regel BG0VOFS via `ScanlineEffect_SetParams` (16 bits); buiten de kaart naar een lege tegelrij wijzen (y ≥ 160). Sprites tijdens het omklappen verbergen, en vóór lang tekenwerk beide regelbuffers gelijk vullen.

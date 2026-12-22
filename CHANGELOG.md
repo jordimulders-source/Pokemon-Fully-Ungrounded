@@ -7868,3 +7868,14 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Geldt overal: veld, gevecht, verkopen in de winkel, item geven vanuit het team.
 - Yes, No, Cancel, Use, Give, Toss en Register staan nu in de hele game in gewone letters in plaats van hoofdletters.
 - Code: `src/fu_bag.c`, haakjes in `src/item_menu.c`; vakiconen via `tools/grounded/tas_tabs.py`. Beeld: `docs/concept/interface/menus_r1/tas_in_de_game.png`.
+
+### [v.0.0.1728] - Altiplano: nieuwe mix (22 dec)
+- Jordi: "Het klinkt best oké, maar soms komt er een gekke distortion in, plus sommige noten worden soms vals. Het moet zeker zo relaxed blijven klinken".
+- **Distortion:** het windgeluid (ruiskanaal) onder het middendeel (34–51 s) was laag gerommel, half zo sterk als de fluit; eruit.
+- **Vals:** de vibrato op lange fluittonen sloeg ±1 halve toon uit (gemeten; nu ±13 cent), de tweede zampoña speelde een F# die niet in de toonsoort zit (speelt nu akkoordtonen), en twee gitaarloopjes hadden een G# tegen een A-mineurakkoord.
+- **Mix:** tweede stem heeft geen gaten meer (22 noten vielen weg; nu 0 in alle partijen, `strict`), bas en hoge quena in het slotdeel iets zachter, instrumenten iets verder uit elkaar in stereo. Melodie, tempo en akkoorden zijn gelijk. Piek 92/127, niets overlopen.
+- Previews: `fu_altiplano_v2.mp3` en `fu_altiplano_oude_mix.mp3`. Wacht op Jordi.
+
+### [v.0.0.1729] - Battle! Trainer, ronde 9: alleen het stukje op 6-7 seconden
+- Jordi: "Laten we puur even dat doen en alles erna nog laten", "Want het nummer wordt te euforisch". De euforische blazers en hoofdmelodie van ronde 8 zijn er weer uit.
+- "een typisch pokemon battle ding, dat er 2 lijnen zijn en dan die tweede net wat hoger afsluit": de herhaling is gelijk aan de eerste lijn, alleen het slot van de blazers is hoger. A (624) D D D, B (625) D E F. 0 weggevallen noten.

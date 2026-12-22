@@ -237,7 +237,7 @@ De rest van het nummer volgt pas als de intro staat; ronde 6 is terug te bouwen 
 "Ik bedoel A idd, maar hij hoeft maar 1 keer te herhalen en dan moeten de blazers wat meer euforisch zijn en hoger en dan begint de
 hoofd melodie"
 
-## 20. Ronde 8 (22 dec): intro + hoofdmelodie (song 624, `fu_trainer_battle.py`) — wacht op Jordi
+## 20. Ronde 8 (22 dec): intro + hoofdmelodie (song 624) — te euforisch, zie §21
 188 bpm, 0 weggevallen noten.
 | Tijd | maten | wat |
 |---|---|---|
@@ -246,3 +246,15 @@ hoofd melodie"
 | 0:05,1 | 2 | groove herhaald, met toms erbij |
 | 0:07,7 | 4 | blazers in majeur, Bb–C–F–A7, motief stijgt per maat; top F6 (ronde 7: Eb6, Dm–Bb–Eb–A7); strijkers in achtsten eronder |
 | 0:12,8 | 16 | hoofdmelodie A en A2 van ronde 6 (toms, een deel van conga's en orgel geschrapt); daarna herhaalt het fragment vanaf hier |
+
+## 21. Feedback Jordi op ronde 8 (22 dec)
+"Nee ik bedoel dat stukje op 6-7 sec aan het einde van de eerste herhaling. Laten we puur even dat doen en alles erna nog laten"
+"Want het nummer wordt te euforisch"
+"Nja euforisch is een groot woord, het is geeoon een typisch pokemon battle ding, dat er 2 lijnen zijn en dan die tweede net wat hoger
+afsluit"
+
+## 22. Ronde 9 (22 dec): twee lijnen, de tweede sluit net wat hoger af (songs 624–625, `fu_trainer_battle.py`) — wacht op Jordi
+De eerste 6 maten (7,7 s, 188 bpm); alles erna is weggelaten. Lijn 1 = groove op 2,6–5,1 s, lijn 2 = dezelfde groove op 5,1–7,7 s (met toms).
+De stoten zijn in beide lijnen gelijk (Bb, C), alleen de laatste drie verschillen: lijn 1 sluit af op A A A, lijn 2 hoger:
+- **A:** D D D.  **B:** D E F (loopt op).
+0 weggevallen noten. (Een eerdere versie met driestemmige stoten een octaaf hoger is niet gestuurd: veel te groot.)

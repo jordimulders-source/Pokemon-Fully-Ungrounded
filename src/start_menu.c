@@ -33,6 +33,7 @@
 #include "party_menu.h"
 #include "pokedex.h"
 #include "pokenav.h"
+#include "region_map.h"
 #include "safari_zone.h"
 #include "save.h"
 #include "scanline_effect.h"
@@ -97,8 +98,8 @@ EWRAM_DATA static s8 sInitStartMenuData[2] = {0};
 
 EWRAM_DATA static u8 (*sSaveDialogCallback)(void) = NULL;
 EWRAM_DATA static u8 sSaveDialogTimer = 0;
-EWRAM_DATA static bool8 sSavingComplete = FALSE;
-EWRAM_DATA static u8 sSaveInfoWindowId = 0;
+EWRAM_DATA static bool8 sSaveBack = FALSE; // cursor in de opslagstrook: Save of Back
+EWRAM_DATA static bool8 sSaveFailed = FALSE;
 
 // Menu action callbacks
 static bool8 StartMenuPokedexCallback(void);
@@ -126,19 +127,10 @@ static bool8 BattlePyramidRetireCallback(void);
 static bool8 HandleStartMenuInput(void);
 
 // Save dialog callbacks
-static u8 SaveConfirmSaveCallback(void);
-static u8 SaveYesNoCallback(void);
-static u8 SaveConfirmInputCallback(void);
-static u8 SaveFileExistsCallback(void);
-static u8 SaveConfirmOverwriteDefaultNoCallback(void);
-static u8 SaveConfirmOverwriteCallback(void);
-static u8 SaveOverwriteInputCallback(void);
-static u8 SaveSavingMessageCallback(void);
-static u8 SaveDoSaveCallback(void);
-static u8 SaveSuccessCallback(void);
-static u8 SaveReturnSuccessCallback(void);
-static u8 SaveErrorCallback(void);
-static u8 SaveReturnErrorCallback(void);
+static u8 SaveOpenCallback(void);
+static u8 SaveChooseCallback(void);
+static u8 SaveWriteCallback(void);
+static u8 SaveDoneCallback(void);
 static u8 BattlePyramidConfirmRetireCallback(void);
 static u8 BattlePyramidRetireYesNoCallback(void);
 static u8 BattlePyramidRetireInputCallback(void);
@@ -239,16 +231,6 @@ static const struct WindowTemplate sWindowTemplates_LinkBattleSave[] =
     DUMMY_WIN_TEMPLATE
 };
 
-static const struct WindowTemplate sSaveInfoWindowTemplate = {
-    .bg = 0,
-    .tilemapLeft = 1,
-    .tilemapTop = 1,
-    .width = 14,
-    .height = 10,
-    .paletteNum = 15,
-    .baseBlock = 8
-};
-
 // Local functions
 static void BuildStartMenuActions(void);
 static void AddStartMenuAction(u8 action);
@@ -272,16 +254,10 @@ static void InitSave(void);
 static u8 RunSaveCallback(void);
 static void ShowSaveMessage(const u8 *message, u8 (*saveCallback)(void));
 static void HideSaveMessageWindow(void);
-static void HideSaveInfoWindow(void);
-static void SaveStartTimer(void);
-static bool8 SaveSuccesTimer(void);
-static bool8 SaveErrorTimer(void);
 static void InitBattlePyramidRetire(void);
 static void VBlankCB_LinkBattleSave(void);
 static bool32 InitSaveWindowAfterLinkBattle(u8 *par1);
 static void CB2_SaveAfterLinkBattle(void);
-static void ShowSaveInfoWindow(void);
-static void RemoveSaveInfoWindow(void);
 static void HideStartMenuWindow(void);
 static void HideStartMenuDebug(void);
 
@@ -976,19 +952,16 @@ static bool8 BattlePyramidRetireCallback(void)
 static void InitSave(void)
 {
     SaveMapView();
-    sSaveDialogCallback = SaveConfirmSaveCallback;
-    sSavingComplete = FALSE;
+    sSaveDialogCallback = SaveOpenCallback;
 }
 
 static u8 RunSaveCallback(void)
 {
-    // True if text is still printing
     if (RunTextPrintersAndIsPrinter0Active() == TRUE)
     {
         return SAVE_IN_PROGRESS;
     }
 
-    sSavingComplete = FALSE;
     return sSaveDialogCallback();
 }
 
@@ -1003,7 +976,6 @@ static void ShowSaveMessage(const u8 *message, u8 (*saveCallback)(void))
     StringExpandPlaceholders(gStringVar4, message);
     LoadMessageBoxAndFrameGfx(0, TRUE);
     AddTextPrinterForMessage(TRUE);
-    sSavingComplete = TRUE;
     sSaveDialogCallback = saveCallback;
 }
 
@@ -1033,235 +1005,182 @@ static void HideSaveMessageWindow(void)
     ClearDialogWindowAndFrame(0, TRUE);
 }
 
-static void HideSaveInfoWindow(void)
+// Fully Ungrounded: opslaan gebeurt in dezelfde strook als het startmenu: links waar je bent, rechts
+// Save en Back. Eén keer A is genoeg; alleen als er een bestand van een ander spel staat, waarschuwt
+// de strook en staat de cursor op Back.
+enum { V_NAVY = 1, V_WHITE, V_DARK, V_LABEL, V_SAVE, V_BACK = V_SAVE + 3, V_WARN = V_BACK + 3 };
+#define SAVE_BUTTON_X 180
+#define SAVE_BUTTON_Y(i) (5 + (i) * 21)
+
+// gDifferentSaveFile staat na elk nieuw spel aan, ook als er nog niets opgeslagen was
+static bool32 WouldEraseOtherGame(void)
 {
-    RemoveSaveInfoWindow();
+    return gDifferentSaveFile && gSaveFileStatus != SAVE_STATUS_EMPTY && gSaveFileStatus != SAVE_STATUS_CORRUPT;
 }
 
-static void SaveStartTimer(void)
+static void DrawSaveButtonRims(void)
 {
-    sSaveDialogTimer = 60;
+    for (u32 i = 0; i < 2; i++)
+        FuRim(GetStartMenuWindowId(), SAVE_BUTTON_X, SAVE_BUTTON_Y(i), START_BUTTON_W, START_BUTTON_H, i == sSaveBack ? V_WHITE : V_NAVY);
 }
 
-static bool8 SaveSuccesTimer(void)
+static u32 PrintSaveInfo(u32 x, u32 y, const u8 *label, const u8 *value)
 {
-    sSaveDialogTimer--;
+    u32 win = GetStartMenuWindowId();
 
-    if (JOY_HELD(A_BUTTON))
+    FuPrint(win, FONT_NORMAL, x, y, V_LABEL, V_DARK, label);
+    x += GetStringWidth(FONT_NORMAL, label, 0) + 5;
+    FuPrint(win, FONT_NORMAL, x, y, V_WHITE, V_DARK, value);
+    return x + GetStringWidth(FONT_NORMAL, value, 0) + 12;
+}
+
+static void DrawSaveStrip(void)
+{
+    static const u8 sNavy[3] = {32, 36, 56};
+    static const u8 sLabel[3] = {168, 176, 208};
+    static const u8 *const sButtons[] = {COMPOUND_STRING("Save"), COMPOUND_STRING("Back")};
+    static const u8 sActions[] = {MENU_ACTION_SAVE, MENU_ACTION_EXIT};
+    u32 win = AddStartMenuWindow(0), x, badges = 0;
+    u16 pal[16] = {0};
+    u8 text[32], *end;
+
+    pal[V_NAVY] = FuMix(sNavy, 256, FALSE);
+    pal[V_WHITE] = RGB_WHITE;
+    pal[V_DARK] = RGB2(1, 1, 3);
+    pal[V_LABEL] = FuMix(sLabel, 256, FALSE);
+    pal[V_WARN] = RGB2(31, 17, 15);
+    FillWindowPixelBuffer(win, PIXEL_FILL(V_NAVY));
+    FuPx(win, V_DARK, 0, 0, DISPLAY_WIDTH, 1);
+
+    for (u32 i = 0; i < 2; i++)
+    {
+        const u8 *color = sStartMenuColors[sActions[i]];
+        u32 c = V_SAVE + i * 3;
+
+        pal[c] = FuMix(color, 256, FALSE);
+        pal[c + 1] = FuMix(color, 218, FALSE);
+        pal[c + 2] = FuMix(color, 100, TRUE);
+        FuButton(win, SAVE_BUTTON_X, SAVE_BUTTON_Y(i), START_BUTTON_W, START_BUTTON_H, c, c + 1, c + 2, V_DARK);
+        FuPrint(win, FONT_NORMAL, SAVE_BUTTON_X + (START_BUTTON_W - GetStringWidth(FONT_NORMAL, sButtons[i], 0) + 1) / 2, SAVE_BUTTON_Y(i) + 1, V_WHITE, V_DARK, sButtons[i]);
+    }
+
+    GetMapNameGeneric(gStringVar4, gMapHeader.regionMapSectionId);
+    FuPrint(win, FONT_NORMAL, 8, 2, V_WHITE, V_DARK, gStringVar4);
+    if (WouldEraseOtherGame())
+    {
+        FuPrint(win, FONT_NORMAL, 8, 16, V_WARN, V_DARK, COMPOUND_STRING("Another game is saved here."));
+        FuPrint(win, FONT_NORMAL, 8, 30, V_WARN, V_DARK, COMPOUND_STRING("Saving erases it for good!"));
+    }
+    else
+    {
+        for (u32 i = 0; i < NUM_BADGES; i++)
+            badges += FlagGet(FLAG_BADGE01_GET + i);
+        ConvertIntToDecimalStringN(text, badges, STR_CONV_MODE_LEFT_ALIGN, 1);
+        x = PrintSaveInfo(8, 16, COMPOUND_STRING("Badges"), text);
+        if (FlagGet(FLAG_SYS_POKEDEX_GET))
+        {
+            ConvertIntToDecimalStringN(text, GetNationalPokedexCount(FLAG_GET_CAUGHT), STR_CONV_MODE_LEFT_ALIGN, 4);
+            PrintSaveInfo(x, 16, COMPOUND_STRING("Pokédex"), text);
+        }
+        end = ConvertIntToDecimalStringN(text, gSaveBlock2Ptr->playTimeHours, STR_CONV_MODE_LEFT_ALIGN, 3);
+        end = StringCopy(end, COMPOUND_STRING(":"));
+        ConvertIntToDecimalStringN(end, gSaveBlock2Ptr->playTimeMinutes, STR_CONV_MODE_LEADING_ZEROS, 2);
+        PrintSaveInfo(8, 30, COMPOUND_STRING("Play time"), text);
+    }
+    DrawSaveButtonRims();
+    LoadPalette(pal, BG_PLTT_ID(START_PAL_ROW(0)), PLTT_SIZE_4BPP);
+    PutWindowTilemap(win);
+    CopyWindowToVram(win, COPYWIN_FULL);
+}
+
+static void DrawSaveNote(const u8 *line1, const u8 *line2)
+{
+    u32 win = GetStartMenuWindowId();
+
+    FuPx(win, V_NAVY, 0, 1, DISPLAY_WIDTH, 47);
+    FuPrint(win, FONT_NORMAL, 8, line2 ? 9 : 16, V_WHITE, V_DARK, line1);
+    if (line2)
+        FuPrint(win, FONT_NORMAL, 8, 24, V_LABEL, V_DARK, line2);
+    CopyWindowToVram(win, COPYWIN_GFX);
+}
+
+static void StartSaving(void)
+{
+    DrawSaveNote(COMPOUND_STRING("Saving..."), COMPOUND_STRING("Don't turn off the power."));
+    sSaveDialogTimer = 2; // eerst de melding op het scherm, het opslaan zelf houdt de game even vast
+    sSaveDialogCallback = SaveWriteCallback;
+}
+
+static u8 SaveOpenCallback(void)
+{
+    sSaveBack = WouldEraseOtherGame();
+    DrawSaveStrip();
+    sSaveDialogCallback = SaveChooseCallback;
+    return SAVE_IN_PROGRESS;
+}
+
+static u8 SaveChooseCallback(void)
+{
+    if (JOY_NEW(B_BUTTON) || (JOY_NEW(A_BUTTON) && sSaveBack))
+    {
+        PlaySE(SE_SELECT);
+        ClearStartMenu();
+        return SAVE_CANCELED;
+    }
+    if (JOY_NEW(A_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        StartSaving();
+    }
+    else if (JOY_NEW(DPAD_UP | DPAD_DOWN))
     {
         PlaySE(SE_RG_BALL_CLICK);
-        return TRUE;
+        sSaveBack ^= TRUE;
+        DrawSaveButtonRims();
+        CopyWindowToVram(GetStartMenuWindowId(), COPYWIN_GFX);
     }
-    if (sSaveDialogTimer == 0)
-    {
-        return TRUE;
-    }
-
-    return FALSE;
-}
-
-static bool8 SaveErrorTimer(void)
-{
-    if (sSaveDialogTimer != 0)
-    {
-        sSaveDialogTimer--;
-    }
-    else if (JOY_HELD(A_BUTTON))
-    {
-        return TRUE;
-    }
-
-    return FALSE;
-}
-
-static u8 SaveConfirmSaveCallback(void)
-{
-    ClearStartMenu();
-    ShowSaveInfoWindow();
-
-    if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
-    {
-        ShowSaveMessage(gText_BattlePyramidConfirmRest, SaveYesNoCallback);
-    }
-    else
-    {
-        ShowSaveMessage(gText_ConfirmSave, SaveYesNoCallback);
-    }
-
     return SAVE_IN_PROGRESS;
 }
 
-static u8 SaveYesNoCallback(void)
+static u8 SaveWriteCallback(void)
 {
-    DisplayYesNoMenuDefaultYes(); // Show Yes/No menu
-    sSaveDialogCallback = SaveConfirmInputCallback;
-    return SAVE_IN_PROGRESS;
-}
+    u32 status;
 
-static u8 SaveConfirmInputCallback(void)
-{
-    switch (Menu_ProcessInputNoWrapClearOnChoose())
-    {
-    case 0: // Yes
-        switch (gSaveFileStatus)
-        {
-        case SAVE_STATUS_EMPTY:
-        case SAVE_STATUS_CORRUPT:
-            if (gDifferentSaveFile == FALSE && !SKIP_SAVE_CONFIRMATION)
-            {
-                sSaveDialogCallback = SaveFileExistsCallback;
-                return SAVE_IN_PROGRESS;
-            }
-
-            sSaveDialogCallback = SaveSavingMessageCallback;
-            return SAVE_IN_PROGRESS;
-        default:
-            if (SKIP_SAVE_CONFIRMATION)
-                sSaveDialogCallback = SaveSavingMessageCallback;
-            else
-                sSaveDialogCallback = SaveFileExistsCallback;
-            return SAVE_IN_PROGRESS;
-        }
-    case MENU_B_PRESSED:
-    case 1: // No
-        HideSaveInfoWindow();
-        HideSaveMessageWindow();
-        return SAVE_CANCELED;
-    }
-
-    return SAVE_IN_PROGRESS;
-}
-
-// A different save file exists
-static u8 SaveFileExistsCallback(void)
-{
-    if (gDifferentSaveFile == TRUE)
-    {
-        ShowSaveMessage(gText_DifferentSaveFile, SaveConfirmOverwriteDefaultNoCallback);
-    }
-    else
-    {
-        ShowSaveMessage(gText_AlreadySavedFile, SaveConfirmOverwriteCallback);
-    }
-
-    return SAVE_IN_PROGRESS;
-}
-
-static u8 SaveConfirmOverwriteDefaultNoCallback(void)
-{
-    DisplayYesNoMenuWithDefault(1); // Show Yes/No menu (No selected as default)
-    sSaveDialogCallback = SaveOverwriteInputCallback;
-    return SAVE_IN_PROGRESS;
-}
-
-static u8 SaveConfirmOverwriteCallback(void)
-{
-    DisplayYesNoMenuDefaultYes(); // Show Yes/No menu
-    sSaveDialogCallback = SaveOverwriteInputCallback;
-    return SAVE_IN_PROGRESS;
-}
-
-static u8 SaveOverwriteInputCallback(void)
-{
-    switch (Menu_ProcessInputNoWrapClearOnChoose())
-    {
-    case 0: // Yes
-        sSaveDialogCallback = SaveSavingMessageCallback;
+    if (IsDma3ManagerBusyWithBgCopy() || sSaveDialogTimer-- != 0)
         return SAVE_IN_PROGRESS;
-    case MENU_B_PRESSED:
-    case 1: // No
-        HideSaveInfoWindow();
-        HideSaveMessageWindow();
-        return SAVE_CANCELED;
-    }
-
-    return SAVE_IN_PROGRESS;
-}
-
-static u8 SaveSavingMessageCallback(void)
-{
-    ShowSaveMessage(gText_SavingDontTurnOff, SaveDoSaveCallback);
-    return SAVE_IN_PROGRESS;
-}
-
-static u8 SaveDoSaveCallback(void)
-{
-    u8 saveStatus;
 
     IncrementGameStat(GAME_STAT_SAVED_GAME);
     PausePyramidChallenge();
-
-    if (gDifferentSaveFile == TRUE)
-    {
-        saveStatus = TrySavingData(SAVE_OVERWRITE_DIFFERENT_FILE);
-        gDifferentSaveFile = FALSE;
-    }
-    else
-    {
-        saveStatus = TrySavingData(SAVE_NORMAL);
-    }
-
-    if (saveStatus == SAVE_STATUS_OK)
-        ShowSaveMessage(gText_PlayerSavedGame, SaveSuccessCallback);
-    else
-        ShowSaveMessage(gText_SaveError, SaveErrorCallback);
-
-    SaveStartTimer();
-    return SAVE_IN_PROGRESS;
-}
-
-static u8 SaveSuccessCallback(void)
-{
-    if (!IsTextPrinterActiveOnWindow(0))
-    {
-        PlaySE(SE_SAVE);
-        sSaveDialogCallback = SaveReturnSuccessCallback;
-    }
-
-    return SAVE_IN_PROGRESS;
-}
-
-static u8 SaveReturnSuccessCallback(void)
-{
-    if (!IsSEPlaying() && SaveSuccesTimer())
-    {
-        HideSaveInfoWindow();
-        return SAVE_SUCCESS;
-    }
-    else
-    {
-        return SAVE_IN_PROGRESS;
-    }
-}
-
-static u8 SaveErrorCallback(void)
-{
-    if (!IsTextPrinterActiveOnWindow(0))
+    status = TrySavingData(gDifferentSaveFile ? SAVE_OVERWRITE_DIFFERENT_FILE : SAVE_NORMAL);
+    gDifferentSaveFile = FALSE;
+    sSaveFailed = status != SAVE_STATUS_OK;
+    if (sSaveFailed)
     {
         PlaySE(SE_BOO);
-        sSaveDialogCallback = SaveReturnErrorCallback;
-    }
-
-    return SAVE_IN_PROGRESS;
-}
-
-static u8 SaveReturnErrorCallback(void)
-{
-    if (!SaveErrorTimer())
-    {
-        return SAVE_IN_PROGRESS;
+        DrawSaveNote(COMPOUND_STRING("Saving failed."), COMPOUND_STRING("Your progress is not saved.   A Continue"));
     }
     else
     {
-        HideSaveInfoWindow();
-        return SAVE_ERROR;
+        PlaySE(SE_SAVE);
+        DrawSaveNote(COMPOUND_STRING("Saved!"), NULL);
     }
+    sSaveDialogTimer = 40;
+    sSaveDialogCallback = SaveDoneCallback;
+    return SAVE_IN_PROGRESS;
+}
+
+// Gelukt: sluit vanzelf, of meteen met een knop. Mislukt: blijft staan tot A of B.
+static u8 SaveDoneCallback(void)
+{
+    if (!JOY_NEW(A_BUTTON | B_BUTTON) && (sSaveFailed || --sSaveDialogTimer != 0))
+        return SAVE_IN_PROGRESS;
+    ClearStartMenu();
+    return sSaveFailed ? SAVE_ERROR : SAVE_SUCCESS;
 }
 
 static void InitBattlePyramidRetire(void)
 {
     sSaveDialogCallback = BattlePyramidConfirmRetireCallback;
-    sSavingComplete = FALSE;
 }
 
 static u8 BattlePyramidConfirmRetireCallback(void)
@@ -1429,73 +1348,6 @@ static void Task_SaveAfterLinkBattle(u8 taskId)
     }
 }
 
-static void ShowSaveInfoWindow(void)
-{
-    struct WindowTemplate saveInfoWindow = sSaveInfoWindowTemplate;
-    enum Gender gender;
-    u8 color;
-    u32 xOffset;
-    u32 yOffset;
-
-    if (!FlagGet(FLAG_SYS_POKEDEX_GET))
-    {
-        saveInfoWindow.height -= 2;
-    }
-
-    sSaveInfoWindowId = AddWindow(&saveInfoWindow);
-    DrawStdWindowFrame(sSaveInfoWindowId, FALSE);
-
-    gender = gSaveBlock2Ptr->playerGender;
-    color = TEXT_COLOR_RED;  // Red when female, blue when male.
-
-    if (gender == MALE)
-        color = TEXT_COLOR_BLUE;
-
-    // Print region name
-    yOffset = 1;
-    BufferSaveMenuText(SAVE_MENU_LOCATION, gStringVar4, TEXT_COLOR_GREEN);
-    AddTextPrinterParameterized(sSaveInfoWindowId, FONT_NORMAL, gStringVar4, 0, yOffset, TEXT_SKIP_DRAW, NULL);
-
-    // Print player name
-    yOffset += 16;
-    AddTextPrinterParameterized(sSaveInfoWindowId, FONT_NORMAL, gText_SavingPlayer, 0, yOffset, TEXT_SKIP_DRAW, NULL);
-    BufferSaveMenuText(SAVE_MENU_NAME, gStringVar4, color);
-    xOffset = GetStringRightAlignXOffset(FONT_NORMAL, gStringVar4, 0x70);
-    PrintPlayerNameOnWindow(sSaveInfoWindowId, gStringVar4, xOffset, yOffset);
-
-    // Print badge count
-    yOffset += 16;
-    AddTextPrinterParameterized(sSaveInfoWindowId, FONT_NORMAL, gText_SavingBadges, 0, yOffset, TEXT_SKIP_DRAW, NULL);
-    BufferSaveMenuText(SAVE_MENU_BADGES, gStringVar4, color);
-    xOffset = GetStringRightAlignXOffset(FONT_NORMAL, gStringVar4, 0x70);
-    AddTextPrinterParameterized(sSaveInfoWindowId, FONT_NORMAL, gStringVar4, xOffset, yOffset, TEXT_SKIP_DRAW, NULL);
-
-    if (FlagGet(FLAG_SYS_POKEDEX_GET) == TRUE)
-    {
-        // Print Pokédex count
-        yOffset += 16;
-        AddTextPrinterParameterized(sSaveInfoWindowId, FONT_NORMAL, gText_SavingPokedex, 0, yOffset, TEXT_SKIP_DRAW, NULL);
-        BufferSaveMenuText(SAVE_MENU_CAUGHT, gStringVar4, color);
-        xOffset = GetStringRightAlignXOffset(FONT_NORMAL, gStringVar4, 0x70);
-        AddTextPrinterParameterized(sSaveInfoWindowId, FONT_NORMAL, gStringVar4, xOffset, yOffset, TEXT_SKIP_DRAW, NULL);
-    }
-
-    // Print play time
-    yOffset += 16;
-    AddTextPrinterParameterized(sSaveInfoWindowId, FONT_NORMAL, gText_SavingTime, 0, yOffset, TEXT_SKIP_DRAW, NULL);
-    BufferSaveMenuText(SAVE_MENU_PLAY_TIME, gStringVar4, color);
-    xOffset = GetStringRightAlignXOffset(FONT_NORMAL, gStringVar4, 0x70);
-    AddTextPrinterParameterized(sSaveInfoWindowId, FONT_NORMAL, gStringVar4, xOffset, yOffset, TEXT_SKIP_DRAW, NULL);
-
-    CopyWindowToVram(sSaveInfoWindowId, COPYWIN_GFX);
-}
-
-static void RemoveSaveInfoWindow(void)
-{
-    ClearStdWindowAndFrame(sSaveInfoWindowId, FALSE);
-    RemoveWindow(sSaveInfoWindowId);
-}
-
 static void Task_WaitForBattleTowerLinkSave(u8 taskId)
 {
     if (!FuncIsActiveTask(Task_LinkFullSave))
@@ -1558,7 +1410,7 @@ static bool8 StartMenuDexNavCallback(void)
 void Script_ForceSaveGame(struct ScriptContext *ctx)
 {
     SaveGame();
-    ShowSaveInfoWindow();
+    DrawSaveStrip();
     gMenuCallback = SaveCallback;
-    sSaveDialogCallback = SaveSavingMessageCallback;
+    StartSaving();
 }

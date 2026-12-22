@@ -8183,3 +8183,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi over versie 2: "nee het is elke keer hetzelfde, want nu doe je het weer 1 synth de hele melodie laten spelen"; "je wil bijna altijd hetzelfde idee nummer maken".
 - Nieuw nummer 648 `MUS_FU_VS_GANG_KRETEN` (`fu_sfeer.py gang4`): dezelfde beat, geen melodie. De basriff is het nummer, elk ander instrument roept hooguit drie noten per twee maten. Preview `fu_vs_gang_kreten_v3.mp3`.
 - Nieuwe controle `tools/grounded/lijn_check.py`: hoeveel van een nummer een enkel instrument een doorlopende lijn speelt (eerdere nummers 87-100%, dit nummer 11%).
+
+### [v.0.0.1793] - Opslaan in de eigen stijl
+- Jordi: "ga door met het opslagscherm". Opslaan gebeurt nu in dezelfde donkere strook als het startmenu: plaats, badges, Pokédex en speeltijd links, Save en Back rechts (`src/start_menu.c`).
+- Eén keer A slaat op: de vraag "Would you like to save the game?" en de overschrijfvraag zijn weg. "Saved!" verdwijnt vanzelf of met een knop.
+- Staat er een ander spel op de cartridge, dan waarschuwt de strook en staat de cursor op Back.
+- Geldt ook voor opslaan via scripts. In de emulator getest: leeg bestand, opnieuw opslaan, annuleren, waarschuwing, herladen, scripts. Beeld: `docs/concept/interface/menus_r1/opslaan_in_de_game.png`.

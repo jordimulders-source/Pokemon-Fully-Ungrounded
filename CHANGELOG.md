@@ -7458,3 +7458,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1633] - Realm Trio (Kunturay, Pumakay, Yakuray): voorstellen ronde 1
 - Besluiten van november gebundeld, zwaktes uit de typetabel en eerste voorstellen (stats, abilities, signature moves, categorie, maten) in `POKEMON.md` → Realm Trio (open). Alleen documenten.
+
+### [v.0.0.1634] - Realm Trio-thema: kern met losse partijen (22 dec)
+- Jordi akkoord met de ontleding; variatie in opbouw tussen OST-nummers vastgelegd (`MUZIEK_MELODIE.md`). Kern van een nieuw trio-thema (song 633 `MUS_FU_VS_TRIO_KERN`, `trio_theme.py kern`): twee gelijkwaardige melodieën, eigen basriff, eigen paukenfiguur. Wacht op Jordi.

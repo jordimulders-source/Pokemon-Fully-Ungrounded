@@ -1367,7 +1367,6 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Vorm krijgen: A drie nieuwe nectars erbij, zodat alle zeven vormen in elkaar kunnen veranderen; B vaste vormen die je elk op een eigen plek vangt. Advies: A.
   - Eigen dansmoves: A geen nieuwe; Revelation Dance wordt vanzelf Grass, Dark of Water, plus Petal Dance (samba) en Aqua Step (cumbia); B elk een eigen dansmove. Advies: A.
   - Categorie en maten: gelijk aan het origineel.
-- **Technisch:** de animatie van Revelation Dance is nu voor elke vorm geel; per type kleuren kan los hiervan.
 - **Besloten (Jordi, 22 dec, letterlijk):** "Allemaal A en lore is aan jou. Baseer je op de andere oricorio". Alles van A staat in de ROM en de battle sim.
 - **Lore (Claude, naar de andere vier: nectar, dan een dans die de tegenstander inpalmt, dan de aanval):**
   - Samba: "This form of Oricorio has sipped green nectar. It draws opponents into its joyful parade, then buries them under a storm of petals."
@@ -1376,7 +1375,8 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Nectars (keuze Claude voor de namen):** Green Nectar (samba), Black Nectar (tango), Blue Nectar (cumbia); prijs 300, zelfde icoon als de andere met eigen kleuren. Alle zeven vormen wisselen onderling. Wilde dansen kunnen hun eigen nectar bij zich hebben, zoals de andere vier. Vindplaats in Sielo volgt met de gebieden.
 - **Learnset (keuze Claude):** precies die van de andere Oricorio's, plus samba Petal Dance lv 52 en cumbia Aqua Step lv 28.
 - **TM's (keuze Claude):** die van de andere Oricorio's, plus samba Giga Drain, Solar Beam en Energy Ball; tango Snarl, Dark Pulse en Knock Off; cumbia Scald en Surf. Egg moves gelijk aan het origineel (Pluck, Tailwind, Safeguard, Captivate).
-- **Compleet** (geen `// VOORLOPIG`). Los nog open: de gele animatie van Revelation Dance per type kleuren.
+- **Compleet** (geen `// VOORLOPIG`).
+- **Revelation Dance (Jordi, 22 dec: "Ja, kleur Revelation Dance per type"):** de animatie neemt de kleur van het type van de move aan (alle types; Normal houdt het oude geel). Voorbeeld van alle zeven vormen: `docs/concept/moves/revelation_dance/r1/`.
 
 ### DJ Rotom (Rotom-vorm; Electric/Steel)
 - **Al besloten (22 okt–20 dec, `sprites/dj_rotom/SPEC.md`):** de boombox-vorm uit *Pokémon Pokopia*, extra Rotom-vorm naast de bestaande; Electric/Steel ("de speakerkast van metaal"); "hij hoort te zweven" (Jordi, 5 nov); eigen cry (remix van de Rotom-cry).

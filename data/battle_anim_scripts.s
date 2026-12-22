@@ -10089,6 +10089,7 @@ gBattleAnimMove_Purify::
 	end
 
 gBattleAnimMove_RevelationDance::
+	createvisualtask AnimTask_FuRevelationDanceColor, 5 @ FU: typekleur
 	monbg ANIM_TARGET
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 15, RGB_BLACK
 	waitforvisualfinish

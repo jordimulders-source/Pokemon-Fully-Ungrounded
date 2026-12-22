@@ -8341,3 +8341,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1826] - Realm Trio-thema: versie P ronde 8 (22 dec)
 - Song 650: percussiestuk volgt de tonen van Jordi's clip (galop op E, elke lijn sluit af met een korte akkoordwisseling, toms gestemd); climax zonder galop, melodie luider, drums die de lijn vanaf 9 s afsluiten. Previews `fu_trio_p8_*`. Wacht op Jordi.
+
+### [v.0.0.1827] - Battle! Gang versie 8: climax op drums
+- Jordi over versie 7: "de climax is nu een beetje saaitjes en is nu alleen niks anders dan een toonverhoging, dat mag wat meer met drums enzo spelen als een echte reggaeton climax"; "verder is die goed".
+- Nieuw nummer 654 `MUS_FU_VS_GANG_DRUMS` (`fu_sfeer.py gang9`): alleen de climax (0:49-1:06) is anders: timbales die de melodie beantwoorden, maten waarin alleen de beat overblijft, roffels naar de volgende klap. Preview `fu_vs_gang_drums_v8.mp3`.
+- `recpcm.py` meldt nu ook op welke seconde en aan welke kant (L/R) de hardste pieken zitten.

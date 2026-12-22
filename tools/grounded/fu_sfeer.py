@@ -10,12 +10,13 @@ battle en een heel relaxed theme voor een regenachtig oerwoud"). Alles origineel
   651 MUS_FU_VS_GANG_DUISTER v5: v4 met donkere tonen, zelfde ritmes en opbouw
   652 MUS_FU_VS_GANG_CLIMAX v6: langere intro, doorlopende melodie, echte climax
   653 MUS_FU_VS_GANG_HERHAAL v7: v6, elke toonhoogte twee keer
+  654 MUS_FU_VS_GANG_DRUMS v8: v7 met een climax op drums
   616 MUS_FU_DEMBOW        alleen het dembow-ritme, 95 bpm
   615 MUS_FU_RAINFOREST     regenachtig oerwoud, F-groot, 72 bpm
 Elk nummer heeft een andere opbouw (OST-regel): bossa = AA'BA' + 4 maten adem, een motief en een dalende bas; dembow =
 riff voorop, daarna twee melodieën tegelijk; regenwoud = druppelpatronen van 7 en 5 tellen die nooit gelijk lopen, met
 losse frases erboven. De regen zelf is het weergeluid van de game: geen ruis in de muziek.
-Gebruik: python3.11 tools/grounded/fu_sfeer.py [bossa gang gang2 gang3 gang4 gang5 gang6 gang7 gang8 ritme regen]"""
+Gebruik: python3.11 tools/grounded/fu_sfeer.py [bossa gang gang2 gang3 gang4 gang5 gang6 gang7 gang8 gang9 ritme regen]"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fu_themes import (Arr, p, place, drums, S, BAR, KICK, SNARE, CLAP, ARO, CAJ_B, SHAKER, CRASH, HH_C, TUMBA, CONGA_O,
@@ -930,9 +931,9 @@ G7_K = [('Dm', G7_TOP, 0), ('Ebm', G7_TOP, 1), ('Fm', G7_TOP, 3), ('A7b9', G7_KL
         ('Dm', G7_TOP, 0), ('Fm', G7_TOP, 3), ('F#m', G7_TOP, 4), ('A7b9', G7_KLIM, 3)]
 
 
-def gang7(herhaal=False):
+def gang7(herhaal=False, slag=False):
     LIJN_R, LIJN_K = (G8_R, G8_K) if herhaal else (G7_R, G7_K)
-    a = Arr('vs_gang_herhaal' if herhaal else 'vs_gang_climax', 112, DE_SPOREN[:5] + [('sub', 38, 74, 64, 'ds'), ('reese', 39, 52, 64, 'ds'),
+    a = Arr('vs_gang_drums' if slag else 'vs_gang_herhaal' if herhaal else 'vs_gang_climax', 112, DE_SPOREN[:5] + [('sub', 38, 74, 64, 'ds'), ('reese', 39, 52, 64, 'ds'),
         ('koor', 52, 62, 92, 'ds'), ('str', 48, 74, 80, 'ds'), ('tpt', 56, 98, 48, 'ds'), ('trb', 57, 72, 36, 'ds'), ('horn', 60, 70, 72, 'ds'),
         ('timp', 46, 124, 64, 'ds'), ('blok1', 80, 22, 44, 'psg'), ('blok2', 4, 26, 88, 'psg'), ('tik', 121, 20, 84, 'psg')])
     I, R, A, B, K, C, END = 0, 5, 13, 17, 23, 31, 36
@@ -1055,7 +1056,9 @@ def gang7(herhaal=False):
             for t in ('D4', 'F4' if i == 0 else 'Ab4'):
                 a.n('koor', B + i, 0, 15, p(t), 112)
     # ---- K: climax: eigen brede melodie in blok door strijkers, trompet en hoorn, elke maat hoger
-    for i, (ch, tx, tr) in enumerate(LIJN_K):
+    for i, (ch, tx, tr) in enumerate(LIJN_K if slag else ()):
+        gang9_climax(a, K + i, i, ch, tr, motor, stoot, blok)
+    for i, (ch, tx, tr) in enumerate(() if slag else LIJN_K):
         de_maat(a, K + i, PA if i % 2 else TAK)
         motor(K + i, ch, v=10)
         blok(K + i, ch, tx, tr, [('str', 0, 0), ('tpt', 1, 0), ('horn', 0, -12)], 116,
@@ -1111,6 +1114,56 @@ G8_LAAG = [('Gm', KOP_1, KOP_2, -7), ('Gm', KOP_1, KOP_2, -7), ('G#m', G7_KOP, K
 
 def gang8():
     gang7(herhaal=True)
+
+
+# 654: v8 = v7 met een andere climax (Jordi over v7: "de climax is nu een beetje saaitjes en is nu alleen niks anders dan een
+# toonverhoging, dat mag wat meer met drums enzo spelen als een echte reggaeton climax"; "verder is die goed"). De rest is noot voor noot v7.
+# Twee keer vier maten: melodie voluit | halve melodie, timbales antwoorden | melodie voluit | alles weg behalve de beat, roffel -> drop.
+K_HALF = 'A4:2 D5:2 F5:3 r:9'
+
+
+def gang9_climax(a, b, i, ch, tr, motor, stoot, blok):
+    deel, fase = i // 4, i % 4
+    def tim(plekken, v=112):
+        for x, t in plekken:                               # op of vlak na de tum op het zachtere spoor 'hat': samen met de tum loopt links anders vol
+            rechts = x % 4 <= 1.5
+            a.n('hat' if rechts else 'kick', b, x, 0.45 if x % 1 or rechts else 0.9, TIM_H if t == 'h' else TIM_L, 122 if rechts else v)
+    de_maat(a, b, PA if fase in (0, 2) else TAK, tum=fase != 3)
+    if fase in (0, 2):                                     # voluit: melodie in blok, open hihat na de tel
+        motor(b, ch, v=10)
+        blok(b, ch, G7_TOP, tr, [('str', 0, 0), ('tpt', 1, 0), ('horn', 0, -12)], 116, {('horn', 13), ('horn', 12), ('horn', 0)})
+        if fase == 0:
+            a.n('links', b, 0, 6, CRASH, 100)
+        tim([(7, 'h'), (15, 'l')] if fase == 0 else [(5, 'h'), (7, 'l'), (13, 'h'), (15, 'l')], 100)
+    elif fase == 1:                                        # halve melodie; timbales antwoorden, koper prikt mee
+        motor(b, ch, v=4)
+        for part in ('blok1', 'blok2', 'tik'):             # onder de timbales zwijgen de blokgolven
+            a.parts[part] = [e for e in a.parts[part] if not (e[0] // BAR == b and e[0] % BAR >= 8 * S)]
+        blok(b, ch, K_HALF, tr, [('str', 0, 0), ('tpt', 1, 0), ('horn', 0, -12)], 116, {('horn', 0)})
+        tim(((8, 'h'), (9, 'h'), (10, 'l'), (12, 'h'), (12.5, 'h'), (13, 'l'), (15, 'l'), (15.5, 'l')) if deel == 0 else
+            ((8, 'h'), (8.5, 'h'), (9, 'l'), (9.5, 'l'), (10, 'h'), (12, 'h'), (12.5, 'l'), (13, 'h'), (13.5, 'l'), (15, 'h'), (15.5, 'l')), 98)
+        stoot(b, ch, ((8, 0.9), (12, 0.9)), 100, ('tpt',))
+    else:                                                  # alles weg: een klap, kale beat met timbales, dan de roffel
+        for x in (0, 4):
+            a.n('kick', b, x, 2.9, TUM, 127)
+            a.n('sub', b, x, 2.4, p(G7_AK[ch][0]), 122)
+        stoot(b, ch, ((0, 1.5),), 120)
+        tim(((2, 'h'), (5, 'h'), (7, 'l')) if deel == 0 else ((1, 'h'), (2, 'h'), (5, 'h'), (5.5, 'l'), (7, 'l'), (7.5, 'l')), 98)
+        if deel == 0:                                      # roffel: 16en, dan 32sten, een gat vlak voor de drop
+            rol = [8, 9, 10] + [k / 2 for k in range(24, 28)] + [15]
+        else:                                              # tweede keer langer en zonder gat: hij valt in de call and response
+            rol = [k / 2 for k in range(16, 32) if k / 2 not in (11, 14)]
+        for x in (8, 10, 12) if deel == 0 else (8, 10, 12, 13):
+            a.n('sub', b, x, 1.2 if x < 13 else 0.8, p(G7_AK[ch][0]) + (12 if x == 13 else 0), 120)
+        for k, x in enumerate(rol):
+            v = 72 + 44 * k // (len(rol) - 1)
+            a.n('snare', b, x, 0.45, TAK, v)
+            if k % 2 == 0:
+                a.n('kick', b, x, 0.45, TIM_H if k % 4 < 2 else TIM_L, v)
+
+
+def gang9():
+    gang7(herhaal=True, slag=True)
 
 
 # ======================================================================================================================
@@ -1197,7 +1250,7 @@ def regen():
 
 
 STRICT = True
-SONGS = {'bossa': bossa, 'gang': gang, 'gang2': gang2, 'gang3': gang3, 'gang4': gang4, 'gang5': gang5, 'gang6': gang6, 'gang7': gang7, 'gang8': gang8, 'ritme': ritme, 'regen': regen}
+SONGS = {'bossa': bossa, 'gang': gang, 'gang2': gang2, 'gang3': gang3, 'gang4': gang4, 'gang5': gang5, 'gang6': gang6, 'gang7': gang7, 'gang8': gang8, 'gang9': gang9, 'ritme': ritme, 'regen': regen}
 
 if __name__ == '__main__':
     args = sys.argv[1:]

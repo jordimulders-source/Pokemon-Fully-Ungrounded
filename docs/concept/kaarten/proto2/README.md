@@ -20,3 +20,5 @@ Dezelfde plattegrond (46×50 cellen, vier hoogtes, drie watervallen, 14 gebouwen
 **Looproutes:** `python3 tools/concept/kaarten/watervalstad.py` controleert of elke deur bereikbaar is via paden, trappen en bruggen (alle 14 goed). Nog niet in de emulator.
 
 **Maken:** `wv_emerald.py` en `wv_eigen.py` (tekenset in `eigen.py`), plattegrond in `watervalstad.py`.
+
+**Oordeel Jordi over de Centers r2 (22 dec):** "Ja beter, al is paalwoning er nog niet. Maar dit was het idee en je kan idd heel netjes assets bouwen. Ik denk dat dit de manier gaat worden omdat we dan creatiever kunnen zijn met omgevingen." Paalwoning: nog open wat er niet klopt.

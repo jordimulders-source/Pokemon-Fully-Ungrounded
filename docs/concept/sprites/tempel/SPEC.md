@@ -68,3 +68,9 @@ Rondes in `sprite/rN/`.
 - Jordi: "nee ik bedoel helemaal bovenin de sprite" → het bedoelde was de bovenrand van de topgevels (x33–42, y3–10), niet de latei. k15: topgevels uit het model (linkerpunt, dal, schuine rechternok). De schuine latei (k14) is wel model-trouw en blijft tenzij Jordi anders zegt.
 - k15 (verse maker): linkerpunt + dal als silhouet (alpha −15 px, x39–46 y3–7); rechterdeel bovenlijn (x47–51) nog plat (lag buiten de zone). Maker: in het model is de buitenste bovenrand de donkere achterplaat, vrijwel horizontaal (±0,5 px over 10 px); punt en dal zijn daar binnenlijnen. Voorgelegd aan Jordi.
 - Jordi over k15: "geen probleem, commit en push naar main". `af/huacasa.png` = `sprite/k15/`.
+
+## Overworld (22 dec)
+- Jordi: "kan je een overworld Huacasa bouwen? Die mag namelijk groter dan een reguliere Pokemon"; eerder (27 nov): "De tempel mag zelfs zeer groot, dat men erin zou trappen alsof het een echte poort is naar een gebouw".
+- r1 (`overworld/r1/`, script `tools/concept/kaarten/huacasa_ow.py`): het bevroren model zelf verkleind naar 147×141 px, kleuren uit `normal.pal`, niet hertekend; alleen de ogen als bovenlaag (trapezium, goud, zonder zwart kader, zoals goedgekeurd). Twee standen: slaapt (donkere ramen) en wakker. De deur past om de speler. Scène op schermformaat 240×160 (`huacasa_scene.png`) en `huacasa_wakker.gif`.
+- 14 kleuren, 248 tegels (±8 KB per stand; alleen de oogtegels verschillen). Nog niet in de ROM; daar wordt hij uit meerdere sprites van 64×64 opgebouwd of als kaarttegels gelegd (nog niet getest).
+- Oordeel Jordi: open.

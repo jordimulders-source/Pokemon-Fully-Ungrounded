@@ -7917,3 +7917,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Weg: de contestpagina en het aantal ribbons. Markeringen (pc) staan er alleen als er een gezet is.
 - Geldt overal: veld, gevecht, wilde Pokémon (L), pc, move relearner.
 - Code: `src/pokemon_summary_screen.c` opnieuw opgebouwd (4887 → ±2050 regels), `FuTypeButton` in `src/fu_ui.c`. Beeld: `docs/concept/interface/menus_r1/status_in_de_game.png`.
+
+### [v.0.0.1736] - Proef: eigen trainers en overworld Huacasa
+- Twee proeftrainers met front (64×64) en overworld (9 frames): Gids en Marktvrouw (`docs/concept/sprites/trainers_proef/`). Voorbeelden, geen vaste klassen.
+- Overworld Huacasa r1, 147×141 px, slapend en wakker, verkleind uit het goedgekeurde model (`docs/concept/sprites/tempel/overworld/r1/`).
+- Oordeel van Jordi over de Pokémon Centers r2 vastgelegd. Alleen beelden, niets in de ROM.

@@ -112,13 +112,15 @@ def muurtje(x0,x1,y0,yb,seed):
     for y in range(y0+T_[(x1-x0)//4],yb+1): p(x1+1,y,6)
     S[0]=None
 def bouw(wakker):
-    A[:]=0
+    global BOCHT
+    A[:]=0; BOCHT=9
     terras(43,108,19,34,46,4); ruine(47,68,16,30,9,False,5); ruine(82,104,14,30,9,False,8)
     terras(28,123,45,61,75,9); ruine(35,56,40,57,11,True,6); muurtje(74,97,48,57,13); 
     terras(14,137,75,92,109,14); ruine(19,43,65,87,13,True,12); ruine(107,131,63,87,13,True,21)
-    terras(3,148,109,125,145,31)
+    if GROEN[0]<2: mos(117,92,10,4); BOCHT=4                        # voorste rij rechter (Jordi)
+    terras(3,148,109 if BOCHT==9 else 105,125,145,31)
     if GROEN[0]<2:                                                  # grote pluk rechts, kleine links, zoals de sprite
-        for x,y,n,q in ((114,125,27,9),(9,125,10,3),(117,92,10,4)): mos(x,y,n,q)
+        for x,y,n,q in ((114,125,27,9),(9,125,10,3)): mos(x,y,n,q)
     S[0]=0; voorgebouw(wakker); S[0]=None
     al=A>0; q=np.pad(al,1); b=al&~(q[:-2,1:-1]&q[2:,1:-1]&q[1:-1,:-2]&q[1:-1,2:]); A[b]=1
     return A.copy()
@@ -130,7 +132,7 @@ src=src.replace("stenen(48,103,94,145,1,8,17);","pirca(48,103,94,145,1,17,None,1
 from huacasa_bouw import rh,schaduw,mos
 exec(src)
 if __name__=='__main__':
-    P=pal(); U=D+'overworld/r8/'; H.UIT=U; T=[]
+    P=pal(); U=D+'overworld/r9/'; H.UIT=U; T=[]
     for g,n in ((0,'A_mos_als_sprite'),(1,'B_iets_meer_mos')):
         GROEN[0]=g; u=[bouw(0),bouw(1)]; bewaar(u[0],P,n+'_slaapt'); bewaar(u[1],P,n+'_wakker'); print(n,len(np.unique(u[1]))-1,'kleuren')
         ims=[Image.fromarray(scene(z,P,deur=True).a).convert('RGB').resize((960,640),0) for z in u]; T.append(ims[1])

@@ -7992,3 +7992,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1752] - Huacasa overworld r8: mos zoals op de gevechtssprite
 - Terrassen weer van steen; A met evenveel mos als de sprite, B iets meer (`docs/concept/sprites/tempel/overworld/r8/`). Alleen beelden, niets in de ROM.
+
+### [v.0.0.1753] - Huacasa overworld r9: voorste rij rechter
+- Alleen de voorste terrasrij heeft minder bocht (`docs/concept/sprites/tempel/overworld/r9/`). Alleen beelden, niets in de ROM.

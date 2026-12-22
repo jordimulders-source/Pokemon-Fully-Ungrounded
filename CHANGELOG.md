@@ -7331,11 +7331,31 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Animatie r1 in drie delen: concertzaal, violen → koper → heel orkest met pauken en bekkens; Krickestro dirigeert op de maat. Eigen muziek per deel (songs 627–629, `tools/grounded/fu_concerto.py`), de gevechtsmuziek pauzeert zolang. Opnames in `docs/concept/moves/concerto/r1/`; wacht op Jordi.
 - Nieuwe tool `tools/grounded/maptools/movevideo.py`: neemt een move van meerdere beurten op met geluid, van beide kanten.
 
-### [v.0.0.1608] - Solclipse: technische velden en voorstellen
+### [v.0.0.1608] - Shuppetto: Puppet Show en Twin Puppets met eigen animatie r1
+- Jordi: "is puppet show niet wat OP? Of hetzelfde als Kangaskhan, dan is het prima, twin puppets ook goed. A prima".
+- Nieuwe ability Puppet Show: werkt precies als Parental Bond (tweede klap van 25%, alleen boven de halve HP). Shuppetto: Prankster / Puppet Show.
+- Nieuwe move Twin Puppets (Ghost, fysiek, 50, raakt twee keer, 100%, 10 PP; in dubbelgevechten elk doelwit één keer). Stapelt niet met Puppet Show. Tests: `test/battle/grounded/fu_shuppetto.c`.
+- Eigen animatie r1: de twee mini-Shuppets van de sprite zakken om beurten aan hun touwtjes en zwaaien tegen het doelwit. GIF's van beide kanten: `docs/concept/moves/twin_puppets/r1/`.
+
+### [v.0.0.1609] - Animatie Sauna Session goedgekeurd
+- Jordi: "Animatie goedgekeurd" (r1). De Sloshie-lijn is daarmee helemaal af.
+
+### [v.0.0.1610] - Batango compleet
+- Jordi: "fruit vampire en contrary/unaware, akkoord verder, maar nog wat meer status moves". Batango in de game en de battle sim:
+  - Fruit Vampire, Contrary / Unaware, 110/50/90/95/110/55 (510, HP/Atk/Def/SpA/SpD/Spe), 1,5 m / 20,0 kg, Pokédex, EXP 179, EV HP 2.
+  - Emolga evolueert op lv 35: 's nachts Batango, anders Volugo.
+  - Learnset: evolutie Topsy-Turvy; 1 Topsy-Turvy, Confuse Ray, Nuzzle, Tail Whip; 5 Double Team, 10 Quick Attack, 15 Thunder Shock, 18 Shock Wave, 20 Charge, 20 Air Cutter, 25 Acrobatics, 30 Spark, 35 Encore, 36 Yawn, 38 Parabolic Charge, 40 Volt Switch, 41 Eerie Impulse, 43 Slack Off, 45 Light Screen, 47 Giga Drain, 50 Discharge, 53 Air Slash, 55 Strength Sap, 58 Hurricane.
+  - TM's: die van Emolga zonder U-turn en Wild Charge, plus Giga Drain, Shadow Ball, Reflect, Trick Room, Hyper Beam en Updraft.
+- Een categorienaam mag nu 13 letters zijn (was 12), voor "Fruit Vampire".
+
+### [v.0.0.1611] - Concerto: animatie goedgekeurd
+- Jordi: "Animatie goedgekeurd" (r1). Voorstel learnset en TM's van Krickestro in `POKEMON.md` (open). Geen wijzigingen in de game.
+
+### [v.0.0.1612] - Solclipse: technische velden en voorstellen
 - In de ROM en de battle sim: catch rate 30, EXP 250, Fast, 25 cycli, genderloos, egg group Mineral (de laatste vier van Solrock).
 - Voorstellen voor stats, abilities, evolutie, categorie, maten, learnset en TM's in `POKEMON.md` → Solclipse (open).
 
-### [v.0.0.1609] - Solclipse: stats, abilities, evolutie, learnset en TM's
+### [v.0.0.1613] - Solclipse: stats, abilities, evolutie, learnset en TM's
 - Jordi: "Alles overnemen". In de ROM en de battle sim: 95/145/120/55/105/30 (HP/Atk/Def/SpA/SpD/Spe), Levitate / Drought, categorie Eclipse, 2,0 m / 310,0 kg.
 - Solrock evolueert vanaf lv 40 met een Lunatone of Lunacrim in het team.
 - Learnset: Totality bij de evolutie, Orbit lv 1, Barycenter lv 42, Re-Entry lv 64, verder die van Solrock; TM's van Solrock plus Power Gem, Heavy Slam en Laser Beam.

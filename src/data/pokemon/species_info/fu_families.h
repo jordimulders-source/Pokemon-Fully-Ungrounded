@@ -4926,7 +4926,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = 35,
         .growthRate = GROWTH_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_AMORPHOUS),
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_PRANKSTER, ABILITY_PUPPET_SHOW, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Shuppetto"),
         .cryId = CRY_SHUPPETTO,
@@ -5500,35 +5500,37 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_BATANGO] = // "Batango" (Emolga)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 110,
+        .baseAttack    = 50,
+        .baseDefense   = 90,
+        .baseSpeed     = 55,
+        .baseSpAttack  = 95,
+        .baseSpDefense = 110,
         .types = MON_TYPES(TYPE_ELECTRIC, TYPE_FLYING),
         .catchRate = 45,
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
+        .expYield = 179,
+        .evYield_HP = 2,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_CONTRARY, ABILITY_UNAWARE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BLACK,
         .speciesName = _("Batango"),
         .cryId = CRY_BATANGO,
         .natDexNum = NATIONAL_DEX_BATANGO,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
-        .trainerScale = 256,
+        .categoryName = _("Fruit Vampire"),
+        .height = 15,
+        .weight = 200,
+        .description = COMPOUND_STRING(
+            "It has glided so much that hanging\n"
+            "upside down became its favorite way to\n"
+            "live. It is upright for only a tenth of\n"
+            "the day and even flies on its head."),
+        .pokemonScale = 268,
+        .pokemonOffset = 2,
+        .trainerScale = 271,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Batango,
         .frontPicSize = MON_COORDS_SIZE(32, 64),

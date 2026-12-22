@@ -627,6 +627,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_STONE_STATUE             0x1197 // Project Grounded: stenen beelden (Tapu-heiligdom)
 #define OBJ_EVENT_PAL_TAG_RUIN_SEAL               0x1198 // Project Grounded: zegel voor de Beasts of Ruin-schrijnen (tools/grounded/ruin_seal_sprite.py)
 #define OBJ_EVENT_PAL_TAG_MEGA_FOREST             0x1199 // Project Grounded: Mega Forest (tools/grounded/mega_forest_sprites.py)
+#define OBJ_EVENT_PAL_TAG_HIKER                   0x119B // Sielo: Hiker met poncho (docs/concept/sprites/trainers_sielo/)
 #define OBJ_EVENT_PAL_TAG_HOOPA_RING              0x119A // Project Grounded: Hoopa-ring (Hoopa-quest, tools/grounded/hoopa_ring_sprite.py)
 
 #if OW_FOLLOWERS_POKEBALLS

@@ -8401,5 +8401,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
   - Doorzichtige stukken in de rug weer wit: Kudoro (hoorn) en Ledinaut (vier handschoenen).
 - Opening: "sunperor kan geen v-create", nu Orbiwatch met Orbital Strike; Singulord doet Draco Meteor (Jordi: "meteor fall heb ik een voorkeur voor"; die naam bestaat niet, Draco Meteor is de enige meteoormove die hij leert) in plaats van Event Horizon. Alle aanvallen in de opening zijn moves die de Pokémon echt leert. Video: `docs/concept/interface/opening/opening_r4.mp4`.
 
-### [v.0.0.1841] - Overworldproef a/b/c naast elkaar
+### [v.0.0.1841] - Hiker van Sielo in de game
+- Jordi leverde het Gemini-model (front + overworld). Magere, actieve hiker met Andes-poncho en getinte huid vervangt de oude Hiker overal: gevecht, kaart en zijn klasse-intro. Overworld met zes nieuwe loopframes en een eigen palet, in de kleuren van de front (versie A met Gemini's bruinere kleuren staat klaar).
+- Recept en omzetscript voor de volgende trainers: `docs/concept/sprites/trainers_sielo/`. Getest in de emulator (aanlopen, intro, gevecht). ROM: ±12 MB vrij.
+
+### [v.0.0.1842] - Overworldproef a/b/c naast elkaar
 - Jordi over c: "gok dat dit de minste van de 3 is". Alle drie ingekort op één vel: `docs/concept/sprites/protagonist/r2/overworld/vel_abc.png`. Advies Claude: a.

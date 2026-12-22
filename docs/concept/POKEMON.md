@@ -1230,7 +1230,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Learnset Starmie: 0 Decorate · 1 Decorate, Cosmic Power, Psyshock, Take Down, Tackle, Harden · 4 t/m 56 gelijk aan Staryu · 60 Future Sight.
   - TM's beide: Calm Mind, Stored Power, Toxic, Hidden Power, Sunny Day, Light Screen, Reflect, Protect, Dazzling Gleam, Return, Psychic, Double Team, Facade, Secret Power, Rest, Flash Cannon, Substitute, Power Gem, Flash; alleen Starmie Hyper Beam, Trick Room.
   - Geen egg moves (genderloos).
-- **Open:** ronde 2.
+- **Gekozen (Jordi, 22 dec, letterlijk):** "Akkoord" = heel ronde 2. In de ROM en de battle sim: Pokédex, learnsets (Starmie leert Decorate bij de evolutie) en TM's. **Lijn helemaal compleet** (geen `// VOORLOPIG`).
 
 ### Oddish-lijn (onderwater; Oddish → Gloom → Vileplume, regional; Water/Grass → Water/Fire → Water/Fire)
 - **Al besloten (9–21 nov, `sprites/oddish_regional/SPEC.md`):** Oddish Water/Grass, Gloom en Vileplume Water/Fire; Oddish = kelp ("oddish kelp klinkt goed"), voetjes zijn het hechtorgaan van de kelp; Gloom = minerale bol, de bron in wording; Vileplume = heetwaterbron omringd door anemonen; per diepte aangepast. Water/Fire: "Dat kunnen we wel wijsmaken toch, dat die onderwater leeft". Geen Bellossom-tak (Jordi, 9 nov).
@@ -1254,7 +1254,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Learnset Vileplume: alles van Gloom (Flame Burst op 1), plus 0/1 Heat Wave · 1 Aqua Ring, Stockpile · 52 Sludge Wave · 56 Hydro Pump · 64 Eruption.
   - TM's hele lijn: Toxic, Hidden Power, Protect, Rain Dance, Giga Drain, Return, Double Team, Facade, Secret Power, Rest, Substitute, Energy Ball, Scald, Flash, Surf, Dive. Alleen Oddish: Sunny Day, Solar Beam, Icy Wind. Vanaf Gloom: Sludge Bomb, Flamethrower, Fire Blast, Heat Wave, Will-O-Wisp, Stealth Rock, Rock Tomb, Earth Power, Power Gem. Vileplume: Hyper Beam, Weather Ball.
   - Egg moves: Synthesis, Flail, Tickle, Acid Spray, Mist, Chilling Water, After You, Nature Power.
-- **Open:** ronde 2 (Jordi).
+- **Gekozen (Jordi, 22 dec, letterlijk):** "Eruption past goed". Over de Pokédex, de rest van de learnsets, de TM's en egg moves zei hij niets; die staan er zoals voorgesteld definitief in en Jordi mag ze nog wijzigen. **Helemaal compleet** (geen `// VOORLOPIG`).
 
 ### Poliwag-lijn (Poliwag → Poliwhirl → Poliwrath, regional; hele lijn Ice/Poison)
 - **Al besloten (9–25 nov; volledig in `IDEEEN.md` → Ice/Poison-lijn en de SPEC's):** harlekijnpad (*Atelopus*), ijs met cinnaber (rood kwikerts), eindvorm Poliwrath, Politoed blijft gewoon, duidelijk anders dan Glimmora. Poliwhirl "wat slanker, scherper"; Poliwrath "iets meer een pad, dezelfde boze ogen als poliwrath", "iets meer gevechtspose".

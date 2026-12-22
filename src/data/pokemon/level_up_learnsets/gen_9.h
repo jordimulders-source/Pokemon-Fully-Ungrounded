@@ -26065,7 +26065,7 @@ static const struct LevelUpMove sHarpiaryLevelUpLearnset[] = { // VOORLOPIG (mov
     LEVEL_UP_MOVE( 1, MOVE_GROWL),
     LEVEL_UP_END
 };
-static const struct LevelUpMove sOddishRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+static const struct LevelUpMove sOddishRegionalLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_ABSORB),
     LEVEL_UP_MOVE( 1, MOVE_GROWTH),
     LEVEL_UP_MOVE( 4, MOVE_WATER_GUN),
@@ -26082,7 +26082,7 @@ static const struct LevelUpMove sOddishRegionalLevelUpLearnset[] = { // VOORLOPI
     LEVEL_UP_MOVE(40, MOVE_MUDDY_WATER),
     LEVEL_UP_END
 };
-static const struct LevelUpMove sGloomRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+static const struct LevelUpMove sGloomRegionalLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 0, MOVE_FLAME_BURST),
     LEVEL_UP_MOVE( 1, MOVE_ABSORB),
     LEVEL_UP_MOVE( 1, MOVE_GROWTH),
@@ -26107,7 +26107,7 @@ static const struct LevelUpMove sGloomRegionalLevelUpLearnset[] = { // VOORLOPIG
     LEVEL_UP_MOVE(48, MOVE_EARTH_POWER),
     LEVEL_UP_END
 };
-static const struct LevelUpMove sVileplumeRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+static const struct LevelUpMove sVileplumeRegionalLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 0, MOVE_HEAT_WAVE),
     LEVEL_UP_MOVE( 1, MOVE_ABSORB),
     LEVEL_UP_MOVE( 1, MOVE_GROWTH),
@@ -26192,14 +26192,48 @@ static const struct LevelUpMove sPincurchinRegionalLevelUpLearnset[] = {
     LEVEL_UP_MOVE(60, MOVE_EXPLOSION),
     LEVEL_UP_END
 };
-static const struct LevelUpMove sStaryuRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+static const struct LevelUpMove sStaryuRegionalLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_MOVE( 1, MOVE_HARDEN),
+    LEVEL_UP_MOVE( 4, MOVE_FAIRY_WIND),
+    LEVEL_UP_MOVE( 7, MOVE_RAPID_SPIN),
+    LEVEL_UP_MOVE( 8, MOVE_CONFUSE_RAY),
+    LEVEL_UP_MOVE(12, MOVE_SWEET_SCENT),
+    LEVEL_UP_MOVE(16, MOVE_SWIFT),
+    LEVEL_UP_MOVE(24, MOVE_PSYBEAM),
+    LEVEL_UP_MOVE(28, MOVE_DAZZLING_GLEAM),
+    LEVEL_UP_MOVE(32, MOVE_LIGHT_SCREEN),
+    LEVEL_UP_MOVE(36, MOVE_POWER_GEM),
+    LEVEL_UP_MOVE(40, MOVE_PSYCHIC),
+    LEVEL_UP_MOVE(44, MOVE_MYSTICAL_FIRE),
+    LEVEL_UP_MOVE(48, MOVE_RECOVER),
+    LEVEL_UP_MOVE(52, MOVE_MISTY_TERRAIN),
+    LEVEL_UP_MOVE(56, MOVE_STRANGE_STEAM),
     LEVEL_UP_END
 };
-static const struct LevelUpMove sStarmieRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+static const struct LevelUpMove sStarmieRegionalLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 0, MOVE_DECORATE),
+    LEVEL_UP_MOVE( 1, MOVE_DECORATE),
+    LEVEL_UP_MOVE( 1, MOVE_COSMIC_POWER),
+    LEVEL_UP_MOVE( 1, MOVE_PSYSHOCK),
+    LEVEL_UP_MOVE( 1, MOVE_TAKE_DOWN),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
-    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_MOVE( 1, MOVE_HARDEN),
+    LEVEL_UP_MOVE( 4, MOVE_FAIRY_WIND),
+    LEVEL_UP_MOVE( 7, MOVE_RAPID_SPIN),
+    LEVEL_UP_MOVE( 8, MOVE_CONFUSE_RAY),
+    LEVEL_UP_MOVE(12, MOVE_SWEET_SCENT),
+    LEVEL_UP_MOVE(16, MOVE_SWIFT),
+    LEVEL_UP_MOVE(24, MOVE_PSYBEAM),
+    LEVEL_UP_MOVE(28, MOVE_DAZZLING_GLEAM),
+    LEVEL_UP_MOVE(32, MOVE_LIGHT_SCREEN),
+    LEVEL_UP_MOVE(36, MOVE_POWER_GEM),
+    LEVEL_UP_MOVE(40, MOVE_PSYCHIC),
+    LEVEL_UP_MOVE(44, MOVE_MYSTICAL_FIRE),
+    LEVEL_UP_MOVE(48, MOVE_RECOVER),
+    LEVEL_UP_MOVE(52, MOVE_MISTY_TERRAIN),
+    LEVEL_UP_MOVE(56, MOVE_STRANGE_STEAM),
+    LEVEL_UP_MOVE(60, MOVE_FUTURE_SIGHT),
     LEVEL_UP_END
 };
 static const struct LevelUpMove sLotadGauchoLevelUpLearnset[] = {

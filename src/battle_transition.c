@@ -133,6 +133,8 @@ static void Task_Magma(u8);
 static void Task_Regice(u8);
 static void Task_Registeel(u8);
 static void Task_Regirock(u8);
+static void Task_Regiaqua(u8);
+static void Task_Regicosmo(u8);
 static void Task_Kyogre(u8);
 static void Task_RouteWave(u8); // Project Grounded
 static void Task_RouteBubbles(u8); // Project Grounded
@@ -187,6 +189,8 @@ static bool8 Regi_Init(struct Task *);
 static bool8 Regice_SetGfx(struct Task *);
 static bool8 Registeel_SetGfx(struct Task *);
 static bool8 Regirock_SetGfx(struct Task *);
+static bool8 Regiaqua_SetGfx(struct Task *);
+static bool8 Regicosmo_SetGfx(struct Task *);
 static bool8 WeatherTrio_BgFadeBlack(struct Task *);
 static bool8 WeatherTrio_WaitFade(struct Task *);
 static bool8 Kyogre_Init(struct Task *);
@@ -335,6 +339,11 @@ static const u16 sRegirock_Palette[] = INCGFX_U16("graphics/battle_transitions/r
 static const u32 sRegice_Tilemap[] = INCBIN_U32("graphics/battle_transitions/regice.bin");
 static const u32 sRegisteel_Tilemap[] = INCBIN_U32("graphics/battle_transitions/registeel.bin");
 static const u32 sRegirock_Tilemap[] = INCBIN_U32("graphics/battle_transitions/regirock.bin");
+// Fully Ungrounded: Regiaqua en Regicosmo (docs/concept/intros/regis/maak_regi_intro.py)
+static const u16 sRegiaqua_Palette[] = INCGFX_U16("graphics/battle_transitions/regiaqua.pal", ".gbapal");
+static const u32 sRegiaqua_Tilemap[] = INCBIN_U32("graphics/battle_transitions/regiaqua.bin");
+static const u16 sRegicosmo_Palette[] = INCGFX_U16("graphics/battle_transitions/regicosmo.pal", ".gbapal");
+static const u32 sRegicosmo_Tilemap[] = INCBIN_U32("graphics/battle_transitions/regicosmo.bin");
 static const u32 sKyogre_Tileset[] = INCGFX_U32("graphics/battle_transitions/kyogre.png", ".4bpp.smol");
 static const u32 sKyogre_Tilemap[] = INCGFX_U32("graphics/battle_transitions/kyogre.bin", ".smolTM");
 static const u32 sGroudon_Tileset[] = INCGFX_U32("graphics/battle_transitions/groudon.png", ".4bpp.smol");
@@ -388,6 +397,8 @@ static const TaskFunc sTasks_Main[B_TRANSITION_COUNT] =
     [B_TRANSITION_REGICE] = Task_Regice,
     [B_TRANSITION_REGISTEEL] = Task_Registeel,
     [B_TRANSITION_REGIROCK] = Task_Regirock,
+    [B_TRANSITION_REGIAQUA] = Task_Regiaqua,
+    [B_TRANSITION_REGICOSMO] = Task_Regicosmo,
     [B_TRANSITION_KYOGRE] = Task_Kyogre,
     [B_TRANSITION_GROUDON] = Task_Groudon,
     [B_TRANSITION_RAYQUAZA] = Task_Rayquaza,
@@ -498,6 +509,26 @@ static const TransitionStateFunc sRegirock_Funcs[] =
 {
     Regi_Init,
     Regirock_SetGfx,
+    PatternWeave_Blend1,
+    PatternWeave_Blend2,
+    PatternWeave_FinishAppear,
+    PatternWeave_CircularMask
+};
+
+static const TransitionStateFunc sRegiaqua_Funcs[] =
+{
+    Regi_Init,
+    Regiaqua_SetGfx,
+    PatternWeave_Blend1,
+    PatternWeave_Blend2,
+    PatternWeave_FinishAppear,
+    PatternWeave_CircularMask
+};
+
+static const TransitionStateFunc sRegicosmo_Funcs[] =
+{
+    Regi_Init,
+    Regicosmo_SetGfx,
     PatternWeave_Blend1,
     PatternWeave_Blend2,
     PatternWeave_FinishAppear,
@@ -1320,6 +1351,16 @@ static void Task_Regirock(u8 taskId)
     while (sRegirock_Funcs[gTasks[taskId].tState](&gTasks[taskId]));
 }
 
+static void Task_Regiaqua(u8 taskId)
+{
+    while (sRegiaqua_Funcs[gTasks[taskId].tState](&gTasks[taskId]));
+}
+
+static void Task_Regicosmo(u8 taskId)
+{
+    while (sRegicosmo_Funcs[gTasks[taskId].tState](&gTasks[taskId]));
+}
+
 static void Task_Kyogre(u8 taskId)
 {
     while (sKyogre_Funcs[gTasks[taskId].tState](&gTasks[taskId]));
@@ -1485,6 +1526,33 @@ static bool8 Regirock_SetGfx(struct Task *task)
     GetBg0TilesDst(&tilemap, &tileset);
     LoadPalette(sRegirock_Palette, BG_PLTT_ID(15), sizeof(sRegirock_Palette));
     CpuCopy16(sRegirock_Tilemap, tilemap, 0x500);
+    SetSinWave((s16*)gScanlineEffectRegBuffers[0], 0, task->tSinIndex, 132, task->tAmplitude, DISPLAY_HEIGHT);
+
+    task->tState++;
+    return FALSE;
+}
+
+static bool8 Regiaqua_SetGfx(struct Task *task)
+{
+    u16 *tilemap, *tileset;
+
+    GetBg0TilesDst(&tilemap, &tileset);
+    LoadPalette(sRegiaqua_Palette, BG_PLTT_ID(15), sizeof(sRegiaqua_Palette));
+    CpuCopy16(sRegiaqua_Tilemap, tilemap, 0x500);
+    SetSinWave((s16*)gScanlineEffectRegBuffers[0], 0, task->tSinIndex, 132, task->tAmplitude, DISPLAY_HEIGHT);
+
+    task->tState++;
+    return FALSE;
+}
+
+static bool8 Regicosmo_SetGfx(struct Task *task)
+{
+    u16 *tilemap, *tileset;
+
+    GetBg0TilesDst(&tilemap, &tileset);
+    LoadPalette(sRegicosmo_Palette, BG_PLTT_ID(15), sizeof(sRegicosmo_Palette));
+    CpuCopy16(sRegicosmo_Tilemap, tilemap, 0x500);
+    SetGpuReg(REG_OFFSET_BG0VOFS, 512 - 4); // vier rijen stippen: 4 px omlaag, dan staan ze in het midden
     SetSinWave((s16*)gScanlineEffectRegBuffers[0], 0, task->tSinIndex, 132, task->tAmplitude, DISPLAY_HEIGHT);
 
     task->tState++;

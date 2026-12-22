@@ -1125,7 +1125,15 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Categorie: A Drifter / Apprentice / Charlatan, B Street / Trickster / Swindler.
   - Maten: gelijk aan het origineel.
   - Signature move Alakazam: A **Sleight of Hand** (Dark, special, 80, 100%, 10 PP, bij de evolutie; raakt de laagste van Defense en Sp. Def van het doel: hij toont één hand en slaat toe met de andere), B geen.
-- **Open:** ronde 1 en lore; daarna Pokédex, learnsets, TM's en egg moves.
+- **Lore en keuzes (Jordi, 22 dec, letterlijk):** "Nieuwe ability is niet nodig, gewoon trickster vanaf Kadabra. Abra is een arme sloeber die op straat ligt en nog niet veel talent heeft. Speelt fainted om ervoor te zorgen dat die niet aangevallen wordt. Kadabra heeft psychische krachten gekregen en is een goochelaar geworden. Licht nog geen mensen actief op, maar is wel gewoon een illusionist. Alakazam is echt een oplichter geworden, houdt iedereen voor de gek en is amper te spotten. Signature move moet iets met kaarten zijn"
+- **Voorstellen ronde 2 (Claude, 22 dec; keuze open):**
+  - "trickster": er is geen ability met die naam in de game; gevraagd wat Jordi bedoelt (Prankster, Magician, of de categorie Trickster).
+  - Tweede ability vanaf Kadabra: A Illusion (bestaat; vermomt zich als een teamgenoot), B Magic Guard. Abra: A Run Away / Magic Guard, B Pickpocket / Magic Guard.
+  - Signature Alakazam: A **Pick a Card** (Dark, special, 80, 100%, 10 PP; trekt elke keer een kaart: harten heelt de helft van de schade, schoppen is altijd een voltreffer, klaver verwart, ruiten verlaagt Sp. Def 1 stap); B **Card Trick** (Dark, special, 80, 100%, 10 PP; twee kaarten, raakt de laagste van Defense en Sp. Def).
+  - Pokédex Abra: "It lives on the street without much / talent to speak of. It plays dead so / that nothing bothers to attack it."
+  - Pokédex Kadabra: "Once its psychic powers awakened, it / became a stage magician. It performs / illusions, but swindles no one yet."
+  - Pokédex Alakazam: "It swindles everyone it meets with its / cards and illusions. Few people have / ever managed to spot one."
+- **Open:** ronde 2; stats, evolutie, categorie en maten van ronde 1 (Jordi zei er niets over); daarna learnsets, TM's en egg moves.
 
 ### Solclipse (evolutie van Solrock, zonsverduistering; Rock/Cosmic)
 - **Al besloten (17 nov–20 dec, `IDEEEN.md` → Cosmic-lijnen, `sprites/solrock_evo/SPEC.md`, `COSMIC.md`):** Rock/Cosmic, zweeft. Jordi, 22 nov: "het gaat er vooral om dat Solrock echt een meteoor is die aan elkaar vast zit en dat deze nu veel meer losgaat, dus de stenen zijn echt los en zweven eromheen" · "Punten afbreken ook wel een goed idee, ouder en gehavender ook". Signature Totality (status, werkt als Reflect: supereffectief wordt neutraal, 5 beurten) zit in de code. Tegenhanger: Lunacrim (Lunatone, nog te bespreken).

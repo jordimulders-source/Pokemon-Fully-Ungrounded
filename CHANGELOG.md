@@ -7468,3 +7468,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1636] - Realm Trio-thema: kern met losse partijen (22 dec)
 - Jordi akkoord met de ontleding; variatie in opbouw tussen OST-nummers vastgelegd (`MUZIEK_MELODIE.md`). Kern van een nieuw trio-thema (song 633 `MUS_FU_VS_TRIO_KERN`, `trio_theme.py kern`): twee gelijkwaardige melodieën, eigen basriff, eigen paukenfiguur. Wacht op Jordi.
+
+### [v.0.0.1637] - Abra-lijn (regional): lore en voorstellen ronde 2
+- Lore van Jordi voor Abra, Kadabra en Alakazam vastgelegd; voorstellen voor abilities, een signature move met kaarten en Pokédex in `POKEMON.md` → Abra-lijn (open). Alleen documenten.

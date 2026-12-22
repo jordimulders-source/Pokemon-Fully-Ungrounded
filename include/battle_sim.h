@@ -11,6 +11,8 @@
 
 struct Trainer;
 
+extern u8 gBattleSimAutoplay; // alleen in de sim-ROM: de AI speelt ook de spelerskant (testscripts)
+
 void CB2_BattleSim_Init(void);
 const struct Trainer *BattleSim_GetOpponent(void);
 

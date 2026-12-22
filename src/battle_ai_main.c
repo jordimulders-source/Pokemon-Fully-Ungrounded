@@ -312,7 +312,7 @@ void BattleAI_SetupFlags(void)
     else
         gAiThinkingStruct->aiFlags[B_BATTLER_0] = 0; // player has no AI
 
-    if (DEBUG_OVERWORLD_MENU && gIsDebugBattle)
+    if (DEBUG_OVERWORLD_MENU && gIsDebugBattle && !BATTLE_SIM) // battle sim: gewone route, anders mist de AI haar doubles-logica en voorspelling
     {
         gAiThinkingStruct->aiFlags[B_BATTLER_1] = gDebugAIFlags;
         gAiThinkingStruct->aiFlags[B_BATTLER_3] = gDebugAIFlags;

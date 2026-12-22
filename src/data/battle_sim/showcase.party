@@ -1,0 +1,2039 @@
+/* Battle sim: showcase-teams, kant-en-klaar voor jezelf en als tegenstander.
+   Showdown-achtig formaat; elke regel "Title" is de naam in het menu (max. 20 tekens), "Double Battle: Yes" = doublesteam.
+   Omgezet door tools/grounded/battle_sim_teams.py (die ook controleert of alles klopt). */
+
+/* Title: Sielo All-Stars */
+=== TRAINER_SIELO_ALL_STARS ===
+Name: SHOWCASE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer
+
+Cholucha @ Leftovers
+Ability: Stamina
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Showstopper
+- Drain Punch
+- Knock Off
+- Bulk Up
+
+Vigiloot @ Scope Lens
+Ability: Super Luck
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Share The Loot
+- Night Slash
+- Sucker Punch
+- Swords Dance
+
+Curiqui @ Heavy Duty Boots
+Ability: Triage
+Level: 100
+Nature: Calm
+EVs: 252 HP / 4 Def / 252 SpD
+- Moonblast
+- Stored Power
+- Calm Mind
+- Herbal Gift
+
+Sunperor @ Heat Rock
+Ability: Drought
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Crown Flare
+- Eruption
+- Psychic
+- Solar Beam
+
+Zapacha @ Life Orb
+Ability: Electric Surge
+Level: 100
+Nature: Timid
+EVs: 4 HP / 252 SpA / 252 Spe
+- Rising Voltage
+- Volt Switch
+- Grass Knot
+- Nasty Plot
+
+Harvestilt @ Rocky Helmet
+Ability: Plowshare
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Earthquake
+- Lunge
+- Leech Seed
+- Swords Dance
+
+/* Title: Deep Space */
+=== TRAINER_DEEP_SPACE ===
+Name: SHOWCASE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer
+
+Singulord @ Life Orb
+Ability: Gravity Well
+Level: 100
+Nature: Timid
+EVs: 4 HP / 252 SpA / 252 Spe
+- Event Horizon
+- Draco Meteor
+- Fire Blast
+- Nasty Plot
+
+Cosmodome @ Leftovers
+Ability: Levitate
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Orbital Strike
+- Flash Cannon
+- Docking
+- Stealth Rock
+
+Gengas @ Focus Sash
+Ability: Afterglow
+Level: 100
+Nature: Timid
+EVs: 4 HP / 252 SpA / 252 Spe
+- Solar Flare
+- Sludge Bomb
+- Thunderbolt
+- Nasty Plot
+
+Lunacrim @ Sitrus Berry
+Ability: Berserk
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Crimson Moon
+- Power Gem
+- Earth Power
+- Calm Mind
+
+Cryomet @ Heavy Duty Boots
+Ability: Perpetual Motion
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Moonfall
+- Icicle Crash
+- Earthquake
+- Recover
+
+Ledinaut @ Expert Belt
+Ability: Last Hope
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Hero Dive
+- U Turn
+- Close Combat
+- Swords Dance
+
+/* Title: Haunted Fairground */
+=== TRAINER_HAUNTED_FAIRGROUND ===
+Name: SHOWCASE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer
+
+Hexpress @ Life Orb
+Ability: Speed Boost
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Derail
+- Full Steam
+- Earthquake
+- Protect
+
+Shuppetto @ Leftovers
+Ability: Puppet Show
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Twin Puppets
+- Knock Off
+- Sucker Punch
+- Will O Wisp
+
+Huacasa @ Weakness Policy
+Ability: Solid Rock
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Shadow Ball
+- Power Gem
+- Earth Power
+- Will O Wisp
+
+Soulibri @ Expert Belt
+Ability: Soul Heart
+Level: 100
+Nature: Timid
+EVs: 4 HP / 252 SpA / 252 Spe
+- Shadow Ball
+- Air Slash
+- Dazzling Gleam
+- Calm Mind
+
+Bootoo @ Black Sludge
+Ability: Shadow Tag
+Level: 100
+Nature: Calm
+EVs: 252 HP / 4 Def / 252 SpD
+- Perish Song
+- Hypnosis
+- Protect
+- Night Shade
+
+Mimikyu_Disguised @ Red Card
+Ability: Disguise
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Play Rough
+- Shadow Claw
+- Shadow Sneak
+- Swords Dance
+
+/* Title: Carnaval */
+=== TRAINER_CARNAVAL ===
+Name: SHOWCASE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer
+
+Hitmongroove @ Life Orb
+Ability: Rhythmic
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Batucada
+- Close Combat
+- Rock Slide
+- Victory Dance
+
+Krickestro @ Leftovers
+Ability: Maestro
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Concerto
+- Boomburst
+- X Scissor
+- Swords Dance
+
+Oricorio_Samba @ Heavy Duty Boots
+Ability: Dancer
+Level: 100
+Nature: Timid
+EVs: 4 HP / 252 SpA / 252 Spe
+- Revelation Dance
+- Hurricane
+- Roost
+- Teeter Dance
+
+Ludicolo_Gaucho @ Sitrus Berry
+Ability: Dancer
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Malambo
+- Drain Punch
+- Seed Bomb
+- Swords Dance
+
+Rotom_Dj @ Metronome
+Ability: Levitate
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Thunderbolt
+- Volt Switch
+- Shadow Ball
+- Nasty Plot
+
+Exploud @ Choice Specs
+Ability: Galvanize
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Boomburst
+- Flash Cannon
+- Flamethrower
+- Ice Beam
+
+/* Title: Prehistoric Park */
+=== TRAINER_PREHISTORIC_PARK ===
+Name: SHOWCASE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer
+
+Terroraxe @ Focus Sash
+Ability: Sharpness
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Stone Axe
+- Sacred Sword
+- Mighty Cleave
+- Swords Dance
+
+Glyptitan @ Leftovers
+Ability: Carapace
+Level: 100
+Nature: Impish
+EVs: 252 HP / 252 Def / 4 SpD
+- Stealth Rock
+- Body Press
+- Rock Slide
+- Slack Off
+
+Mosaguar @ Rocky Helmet
+Ability: Regenerator
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Accelerock
+- U Turn
+- Play Rough
+- Head Smash
+
+Pitarex @ Lum Berry
+Ability: Grass Pelt
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Dragon Hammer
+- Leaf Blade
+- Earthquake
+- Dragon Dance
+
+Dundragoon @ Sitrus Berry
+Ability: Serene Grace
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Body Slam
+- Dragon Rush
+- Glare
+- Roost
+
+Tyranitar @ Choice Band
+Ability: Sand Stream
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Stone Edge
+- Crunch
+- Earthquake
+- Ice Fang
+
+/* Title: Speed Demons */
+=== TRAINER_SPEED_DEMONS ===
+Name: SHOWCASE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer
+
+Capykart @ Silk Scarf
+Ability: Full Throttle
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Pole Position
+- Extreme Speed
+- Straight Line
+- Earthquake
+
+Volugo @ Choice Band
+Ability: Reckless
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Volt Tackle
+- Brave Bird
+- Double Edge
+- U Turn
+
+Buzzquito @ Black Sludge
+Ability: Poison Touch
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Gunk Shot
+- Zing Zap
+- Lunge
+- Swords Dance
+
+Skinguin @ Life Orb
+Ability: Slush Rush
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Ski Jump
+- Wave Crash
+- Aqua Jet
+- Swords Dance
+
+Hitmonlee_Regional @ Focus Sash
+Ability: Reckless
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Bicycle Kick
+- High Jump Kick
+- Sucker Punch
+- Swords Dance
+
+Malhydra @ Expert Belt
+Ability: Type Error
+Level: 100
+Nature: Timid
+EVs: 4 HP / 252 SpA / 252 Spe
+- Bug Buzz
+- Thunderbolt
+- Dark Pulse
+- Nasty Plot
+
+/* Title: The Great Wall */
+=== TRAINER_THE_GREAT_WALL ===
+Name: SHOWCASE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer
+
+Blobble @ Leftovers
+Ability: Unaware
+Level: 100
+Nature: Bold
+EVs: 252 HP / 252 Def / 4 SpD
+- Scald
+- Slack Off
+- Haze
+- Yawn
+
+Salticonda @ Rocky Helmet
+Ability: Brine Battery
+Level: 100
+Nature: Bold
+EVs: 252 HP / 252 Def / 4 SpD
+- Earthquake
+- Volt Switch
+- Recover
+- Stealth Rock
+
+Claydol_Regional @ Light Clay
+Ability: Magic Bounce
+Level: 100
+Nature: Calm
+EVs: 252 HP / 4 Def / 252 SpD
+- Petrify
+- Psychic
+- Reflect
+- Recover
+
+Lanymph @ Heavy Duty Boots
+Ability: Serene Grace
+Level: 100
+Nature: Calm
+EVs: 252 HP / 4 Def / 252 SpD
+- Moonblast
+- Air Slash
+- Quiver Dance
+- Moonlight
+
+Pincurchin_Regional @ Black Sludge
+Ability: Toxic Debris
+Level: 100
+Nature: Impish
+EVs: 252 HP / 252 Def / 4 SpD
+- Spikes
+- Barb Barrage
+- Stone Edge
+- Recover
+
+Garganacl @ Shed Shell
+Ability: Purifying Salt
+Level: 100
+Nature: Careful
+EVs: 252 HP / 4 Def / 252 SpD
+- Salt Cure
+- Iron Defense
+- Recover
+- Protect
+
+/* Title: Most Wanted */
+=== TRAINER_MOST_WANTED ===
+Name: SHOWCASE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer
+
+Vigiloot @ Life Orb
+Ability: Pickpocket
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Share The Loot
+- Play Rough
+- Sucker Punch
+- Swords Dance
+
+Alakazam_Regional @ Focus Sash
+Ability: Prankster
+Level: 100
+Nature: Timid
+EVs: 4 HP / 252 SpA / 252 Spe
+- Pick A Card
+- Psychic
+- Parting Shot
+- Nasty Plot
+
+Weavile @ Choice Band
+Ability: Pressure
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Knock Off
+- Icicle Crash
+- Ice Shard
+- Overkill
+
+Krookodile @ Choice Scarf
+Ability: Moxie
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Earthquake
+- Crunch
+- Stone Edge
+- Overkill
+
+Bombirdier @ Rocky Helmet
+Ability: Rocky Payload
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Stone Edge
+- Brave Bird
+- Parting Shot
+- Roost
+
+Thievul @ Black Glasses
+Ability: Stakeout
+Level: 100
+Nature: Timid
+EVs: 4 HP / 252 SpA / 252 Spe
+- Dark Pulse
+- Parting Shot
+- Nasty Plot
+- Taunt
+
+/* Title: Fight Night */
+=== TRAINER_FIGHT_NIGHT ===
+Name: SHOWCASE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer
+
+Cholucha @ Punching Glove
+Ability: Stamina
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Showstopper
+- Drain Punch
+- Ice Punch
+- Bulk Up
+
+Hitmonchan_Regional @ Focus Sash
+Ability: Iron Fist
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Ice Breaker
+- Drain Punch
+- Mach Punch
+- Thunder Punch
+
+Mr_Prime @ Leftovers
+Ability: Technician
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Bartitsu
+- Mach Punch
+- Psycho Cut
+- Swords Dance
+
+Machamp @ Flame Orb
+Ability: Guts
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Close Combat
+- Fire Punch
+- Bullet Punch
+- Knock Off
+
+Alphyena @ Life Orb
+Ability: Intimidate
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Bone Crusher
+- Crunch
+- Sucker Punch
+- Bulk Up
+
+Bibuilder @ Sitrus Berry
+Ability: Foundation
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Demolition
+- Beaver Dam
+- Close Combat
+- Aqua Jet
+
+/* Title: All You Can Eat */
+=== TRAINER_ALL_YOU_CAN_EAT ===
+Name: SHOWCASE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer
+
+Starmie_Regional @ Leftovers
+Ability: Well Baked Body
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Strange Steam
+- Psychic
+- Mystical Fire
+- Recover
+
+Blobble @ Sitrus Berry
+Ability: Unaware
+Level: 100
+Nature: Calm
+EVs: 252 HP / 4 Def / 252 SpD
+- Scald
+- Ice Beam
+- Curse
+- Slack Off
+
+Pitarex @ Expert Belt
+Ability: Grass Pelt
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Grav Apple
+- Dragon Claw
+- Strength Sap
+- Swords Dance
+
+Rowmate @ Big Root
+Ability: Swift Swim
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Giga Drain
+- Scald
+- Leech Seed
+- Synthesis
+
+Sinistcha_Masterpiece @ Heavy Duty Boots
+Ability: Hospitality
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Matcha Gotcha
+- Shadow Ball
+- Calm Mind
+- Strength Sap
+
+Scovillain @ Life Orb
+Ability: Spicy Spray
+Level: 100
+Nature: Timid
+EVs: 4 HP / 252 SpA / 252 Spe
+- Fire Blast
+- Energy Ball
+- Spicy Extract
+- Leech Seed
+
+/* Title: System Failure */
+=== TRAINER_SYSTEM_FAILURE ===
+Name: SHOWCASE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer
+
+Malhydra @ Wide Lens
+Ability: Type Error
+Level: 100
+Nature: Timid
+EVs: 4 HP / 252 SpA / 252 Spe
+- Glitch City
+- Zap Cannon
+- Bug Buzz
+- Laser Beam
+
+Magnezone @ Air Balloon
+Ability: Sturdy
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Thunderbolt
+- Flash Cannon
+- Volt Switch
+- Machine Learning
+
+Porygon_Z @ Life Orb
+Ability: Adaptability
+Level: 100
+Nature: Timid
+EVs: 4 HP / 252 SpA / 252 Spe
+- Thunderbolt
+- Shadow Ball
+- Ice Beam
+- Nasty Plot
+
+Buzzquito @ Focus Sash
+Ability: Static
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Poison Jab
+- Zing Zap
+- U Turn
+- Machine Learning
+
+Cosmodome @ Assault Vest
+Ability: Download
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Orbital Strike
+- Steel Beam
+- Thunderbolt
+- Draco Meteor
+
+Rotom_Dj @ Leftovers
+Ability: Levitate
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Discharge
+- Dark Pulse
+- Will O Wisp
+- Hex
+
+/* Title: Second Chances */
+=== TRAINER_SECOND_CHANCES ===
+Name: SHOWCASE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer
+
+Dundragoon @ Leftovers
+Ability: Comatose
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Outrage
+- Body Slam
+- Sleep Talk
+- Coil
+
+Skinguin @ Icy Rock
+Ability: Slush Rush
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Hail
+- Ski Jump
+- Liquidation
+- Ice Shard
+
+Krassault @ Choice Specs
+Ability: Artillery
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Octazooka
+- Aura Sphere
+- Double Barrel
+- Ice Beam
+
+Shuppetto @ Mental Herb
+Ability: Prankster
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Twin Puppets
+- Knock Off
+- Will O Wisp
+- Encore
+
+Sunova @ Life Orb
+Ability: Mega Sol
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Zenith
+- Solar Beam
+- Earth Power
+- Morning Sun
+
+Batango @ Leftovers
+Ability: Contrary
+Level: 100
+Nature: Calm
+EVs: 252 HP / 4 Def / 252 SpD
+- Hurricane
+- Thunderbolt
+- Topsy Turvy
+- Roost
+
+/* Title: Familiar Faces */
+=== TRAINER_FAMILIAR_FACES ===
+Name: SHOWCASE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer
+
+Alakazam_Regional @ Life Orb
+Ability: Prankster
+Level: 100
+Nature: Timid
+EVs: 4 HP / 252 SpA / 252 Spe
+- Pick A Card
+- Psychic
+- Focus Blast
+- Thunder Wave
+
+Poliwrath_Regional @ Black Sludge
+Ability: Poison Touch
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Ice Hammer
+- Gunk Shot
+- Quicksilver
+- Bulk Up
+
+Vileplume_Regional @ Damp Rock
+Ability: Hydrothermal
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Eruption
+- Scald
+- Rain Dance
+- Strength Sap
+
+Claydol_Regional @ Leftovers
+Ability: Solid Rock
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Petrify
+- Psychic
+- Earth Power
+- Calm Mind
+
+Altaria_Regional @ Choice Specs
+Ability: Levitate
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Storm Front
+- Thunder
+- Hurricane
+- Ice Beam
+
+Harpiary @ Assault Vest
+Ability: Tough Claws
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Iron Talons
+- Brave Bird
+- Close Combat
+- U Turn
+
+/* Title: Old Guard */
+=== TRAINER_OLD_GUARD ===
+Name: SHOWCASE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer
+
+Tyranitar @ Leftovers
+Ability: Sand Stream
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Rock Slide
+- Crunch
+- Earthquake
+- Dragon Dance
+
+Gyarados @ Lum Berry
+Ability: Intimidate
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Waterfall
+- Dragon Dance
+- Earthquake
+- Ice Fang
+
+Alakazam @ Life Orb
+Ability: Magic Guard
+Level: 100
+Nature: Timid
+EVs: 4 HP / 252 SpA / 252 Spe
+- Psychic
+- Focus Blast
+- Shadow Ball
+- Recover
+
+Dragonite @ Heavy Duty Boots
+Ability: Multiscale
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Outrage
+- Extreme Speed
+- Fire Punch
+- Dragon Dance
+
+Gengar @ Focus Sash
+Ability: Cursed Body
+Level: 100
+Nature: Timid
+EVs: 4 HP / 252 SpA / 252 Spe
+- Shadow Ball
+- Sludge Bomb
+- Destiny Bond
+- Will O Wisp
+
+Scizor @ Choice Band
+Ability: Technician
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Bullet Punch
+- U Turn
+- Close Combat
+- Night Slash
+
+/* Title: Hoenn Reunion */
+=== TRAINER_HOENN_REUNION ===
+Name: SHOWCASE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer
+
+Salamence @ Life Orb
+Ability: Intimidate
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Dragon Claw
+- Dual Wingbeat
+- Earthquake
+- Dragon Dance
+
+Metagross @ Assault Vest
+Ability: Clear Body
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Meteor Mash
+- Bullet Punch
+- Earthquake
+- Zen Headbutt
+
+Milotic @ Leftovers
+Ability: Marvel Scale
+Level: 100
+Nature: Bold
+EVs: 252 HP / 252 Def / 4 SpD
+- Scald
+- Ice Beam
+- Recover
+- Haze
+
+Breloom @ Focus Sash
+Ability: Technician
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Spore
+- Mach Punch
+- Bullet Seed
+- Swords Dance
+
+Flygon @ Choice Scarf
+Ability: Tinted Lens
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Earthquake
+- Dragon Claw
+- U Turn
+- Stone Edge
+
+Sableye @ Rocky Helmet
+Ability: Prankster
+Level: 100
+Nature: Impish
+EVs: 252 HP / 252 Def / 4 SpD
+- Will O Wisp
+- Recover
+- Knock Off
+- Taunt
+
+/* Title: Old Meets New */
+=== TRAINER_OLD_MEETS_NEW ===
+Name: SHOWCASE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer
+
+Garchomp @ Rocky Helmet
+Ability: Rough Skin
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Earthquake
+- Dragon Claw
+- Stealth Rock
+- Swords Dance
+
+Hoatoxin @ Black Sludge
+Ability: Merciless
+Level: 100
+Nature: Timid
+EVs: 4 HP / 252 SpA / 252 Spe
+- Toxic
+- Sludge Bomb
+- Dark Pulse
+- Nasty Plot
+
+Kudoro @ Scope Lens
+Ability: Sharpness
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Twin Blades
+- Sacred Sword
+- Double Edge
+- Kings Shield
+
+Blasphlamous @ Life Orb
+Ability: Right Of Might
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Calamity
+- Fiery Wrath
+- Earth Power
+- Nasty Plot
+
+Milotic @ Flame Orb
+Ability: Marvel Scale
+Level: 100
+Nature: Bold
+EVs: 252 HP / 252 Def / 4 SpD
+- Scald
+- Ice Beam
+- Recover
+- Light Screen
+
+Guarangle @ Sitrus Berry
+Ability: Caffeine Kick
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Decoy Drop
+- Phantom Force
+- Sucker Punch
+- Strength Sap
+
+/* Title: Gods of Sielo */
+=== TRAINER_GODS_OF_SIELO ===
+Name: SHOWCASE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer
+
+Kunturay @ Heavy Duty Boots
+Ability: Upper Realm
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Sunfall
+- Sky Spear
+- Swords Dance
+- Roost
+
+Pumakay @ Leftovers
+Ability: Living Realm
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Reclaim
+- Psychic
+- Earth Power
+- Calm Mind
+
+Yakuray @ Sitrus Berry
+Ability: Lower Realm
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Undertow
+- Scald
+- Ice Beam
+- Will O Wisp
+
+Mamallpa @ Power Herb
+Ability: Reap And Sow
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Return To Earth
+- Dazzling Gleam
+- Geomancy
+- Synthesis
+
+Regiaqua @ Choice Band
+Ability: Maelstrom
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Crush Depth
+- Superpower
+- Earthquake
+- Aqua Jet
+
+Regicosmo @ Life Orb
+Ability: Celestial Body
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Alignment
+- Meteor Beam
+- Thunderbolt
+- Earth Power
+
+/* Title: Endless Summer */
+=== TRAINER_ENDLESS_SUMMER ===
+Name: SHOWCASE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: Yes
+AI: Smart Trainer
+
+Sunperor @ Heat Rock
+Ability: Drought
+Level: 100
+Nature: Timid
+EVs: 4 HP / 252 SpA / 252 Spe
+- Heat Wave
+- Eruption
+- Solar Beam
+- Protect
+
+Sunova @ Life Orb
+Ability: Heliotropism
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Zenith
+- Solar Beam
+- Earth Power
+- Protect
+
+Leafeon @ Miracle Seed
+Ability: Chlorophyll
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Leaf Blade
+- Double Edge
+- Swords Dance
+- Protect
+
+Rowmate @ Leftovers
+Ability: Hospitality
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Hydro Steam
+- Energy Ball
+- Helping Hand
+- Life Dew
+
+Scovillain @ Focus Sash
+Ability: Chlorophyll
+Level: 100
+Nature: Timid
+EVs: 4 HP / 252 SpA / 252 Spe
+- Overheat
+- Solar Beam
+- Rage Powder
+- Protect
+
+Solclipse @ Weakness Policy
+Ability: Levitate
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Re Entry
+- Rock Slide
+- Flare Blitz
+- Protect
+
+/* Title: Rainy Season */
+=== TRAINER_RAINY_SEASON ===
+Name: SHOWCASE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: Yes
+AI: Smart Trainer
+
+Picaraio @ Damp Rock
+Ability: Drizzle
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Supercell Slam
+- Brave Bird
+- Tailwind
+- Protect
+
+Vileplume_Regional @ Sitrus Berry
+Ability: Hydrothermal
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Eruption
+- Muddy Water
+- Heat Wave
+- Protect
+
+Kingdra @ Life Orb
+Ability: Swift Swim
+Level: 100
+Nature: Timid
+EVs: 4 HP / 252 SpA / 252 Spe
+- Surf
+- Ice Beam
+- Dragon Pulse
+- Protect
+
+Salticonda @ Leftovers
+Ability: Brine Battery
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- High Horsepower
+- Zing Zap
+- Earthquake
+- Protect
+
+Altaria_Regional @ Assault Vest
+Ability: Levitate
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Storm Front
+- Thunder
+- Hurricane
+- Ice Beam
+
+Oricorio_Cumbia @ Expert Belt
+Ability: Swift Swim
+Level: 100
+Nature: Timid
+EVs: 4 HP / 252 SpA / 252 Spe
+- Revelation Dance
+- Hurricane
+- Helping Hand
+- Protect
+
+/* Title: Ski Trip */
+=== TRAINER_SKI_TRIP ===
+Name: SHOWCASE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: Yes
+AI: Smart Trainer
+
+Gnometrotter_Ice @ Icy Rock
+Ability: Snow Warning
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Hiking Trail
+- Ice Hammer
+- Follow Me
+- Protect
+
+Skinguin @ Life Orb
+Ability: Slush Rush
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Ski Jump
+- Liquidation
+- Fake Out
+- Protect
+
+Ninetales_Alola @ Light Clay
+Ability: Snow Warning
+Level: 100
+Nature: Timid
+EVs: 4 HP / 252 SpA / 252 Spe
+- Blizzard
+- Dazzling Gleam
+- Aurora Veil
+- Protect
+
+Yetitowel @ Leftovers
+Ability: Storm Drain
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Ice Hammer
+- Fire Punch
+- Sauna Session
+- Sleep Talk
+
+Cryomet @ Sitrus Berry
+Ability: Perpetual Motion
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Moonfall
+- Mountain Gale
+- Recover
+- Protect
+
+Hitmonchan_Regional @ Focus Sash
+Ability: Iron Fist
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Ice Punch
+- Drain Punch
+- Fake Out
+- Quick Guard
+
+/* Title: Dust Devils */
+=== TRAINER_DUST_DEVILS ===
+Name: SHOWCASE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: Yes
+AI: Smart Trainer
+
+Gnometrotter_Rock @ Smooth Rock
+Ability: Sand Stream
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Hiking Trail
+- Stone Edge
+- Follow Me
+- Wide Guard
+
+Excadrill @ Life Orb
+Ability: Sand Rush
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- High Horsepower
+- Iron Head
+- Rock Slide
+- Protect
+
+Mainglass @ Safety Goggles
+Ability: Magician
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Sandsear Storm
+- Psychic
+- Shore Up
+- Protect
+
+Garchomp @ Bright Powder
+Ability: Sand Veil
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Dragon Claw
+- Earthquake
+- Rock Slide
+- Protect
+
+Tyranitar @ Assault Vest
+Ability: Sand Stream
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Rock Slide
+- Knock Off
+- High Horsepower
+- Iron Head
+
+Cosmodome @ Leftovers
+Ability: Levitate
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Orbital Strike
+- Flash Cannon
+- Docking
+- Protect
+
+/* Title: Jungle Run */
+=== TRAINER_JUNGLE_RUN ===
+Name: SHOWCASE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: Yes
+AI: Smart Trainer
+
+Gnometrotter_Grass @ Leftovers
+Ability: Pollen Season
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Hiking Trail
+- Wood Hammer
+- Follow Me
+- Protect
+
+Pitarex @ Terrain Extender
+Ability: Jungle Runner
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Grassy Terrain
+- Grassy Glide
+- Breaking Swipe
+- Protect
+
+Harvestilt @ Assault Vest
+Ability: Long Reach
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Lunge
+- High Horsepower
+- Stone Edge
+- U Turn
+
+Lanymph @ Focus Sash
+Ability: Serene Grace
+Level: 100
+Nature: Timid
+EVs: 4 HP / 252 SpA / 252 Spe
+- Bug Buzz
+- Air Slash
+- Tailwind
+- Pollen Haze
+
+Guarangle @ Life Orb
+Ability: Caffeine Kick
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Power Whip
+- Phantom Force
+- Fake Out
+- Shadow Sneak
+
+Rowmate @ Sitrus Berry
+Ability: Hospitality
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Pollen Puff
+- Giga Drain
+- Grassy Terrain
+- Life Dew
+
+/* Title: Time Out */
+=== TRAINER_TIME_OUT ===
+Name: SHOWCASE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: Yes
+AI: Smart Trainer
+
+Mainglass @ Focus Sash
+Ability: Dimensional Warp
+Level: 100
+Nature: Quiet
+EVs: 252 HP / 252 SpA / 4 SpD
+IVs: 0 Spe
+- Time Stop
+- Sandsear Storm
+- Expanding Force
+- Protect
+
+Krassault @ Life Orb
+Ability: Artillery
+Level: 100
+Nature: Quiet
+EVs: 252 HP / 252 SpA / 4 SpD
+IVs: 0 Spe
+- Octazooka
+- Water Spout
+- Double Barrel
+- Protect
+
+Yetitowel @ Leftovers
+Ability: Thick Fat
+Level: 100
+Nature: Brave
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 0 Spe
+- Ice Hammer
+- Flare Blitz
+- High Horsepower
+- Protect
+
+Huacasa @ Weakness Policy
+Ability: Solid Rock
+Level: 100
+Nature: Quiet
+EVs: 252 HP / 252 SpA / 4 SpD
+IVs: 0 Spe
+- Shadow Ball
+- Power Gem
+- Trick Room
+- Wide Guard
+
+Lunacrim @ Sitrus Berry
+Ability: Levitate
+Level: 100
+Nature: Quiet
+EVs: 252 HP / 252 SpA / 4 SpD
+IVs: 0 Spe
+- Crimson Moon
+- Meteor Beam
+- Trick Room
+- Protect
+
+Curiqui @ Mental Herb
+Ability: Triage
+Level: 100
+Nature: Relaxed
+EVs: 252 HP / 4 Def / 252 SpD
+IVs: 0 Spe
+- Heal Pulse
+- Moonblast
+- Trick Room
+- Helping Hand
+
+/* Title: Street Parade */
+=== TRAINER_STREET_PARADE ===
+Name: SHOWCASE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: Yes
+AI: Smart Trainer
+
+Hitmongroove @ Leftovers
+Ability: Rhythmic
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Batucada
+- Close Combat
+- Fake Out
+- Victory Dance
+
+Oricorio_Tango @ Focus Sash
+Ability: Dancer
+Level: 100
+Nature: Timid
+EVs: 4 HP / 252 SpA / 252 Spe
+- Revelation Dance
+- Hurricane
+- Tailwind
+- Protect
+
+Ludicolo_Gaucho @ Sitrus Berry
+Ability: Dancer
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Malambo
+- Close Combat
+- Fake Out
+- Protect
+
+Oricorio_Samba @ Life Orb
+Ability: Dancer
+Level: 100
+Nature: Timid
+EVs: 4 HP / 252 SpA / 252 Spe
+- Revelation Dance
+- Petal Dance
+- Air Slash
+- Protect
+
+Oricorio_Cumbia @ Expert Belt
+Ability: Dancer
+Level: 100
+Nature: Timid
+EVs: 4 HP / 252 SpA / 252 Spe
+- Revelation Dance
+- Air Slash
+- Helping Hand
+- Protect
+
+Krickestro @ Wide Lens
+Ability: Maestro
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Boomburst
+- Play Rough
+- X Scissor
+- Protect
+
+/* Title: Power Grid */
+=== TRAINER_POWER_GRID ===
+Name: SHOWCASE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: Yes
+AI: Smart Trainer
+
+Zapacha @ Life Orb
+Ability: Electric Surge
+Level: 100
+Nature: Timid
+EVs: 4 HP / 252 SpA / 252 Spe
+- Discharge
+- Rising Voltage
+- Encore
+- Protect
+
+Volugo @ Focus Sash
+Ability: Motor Drive
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Volt Tackle
+- Brave Bird
+- Tailwind
+- Protect
+
+Picaraio @ Sitrus Berry
+Ability: Lightning Rod
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Supercell Slam
+- Brave Bird
+- U Turn
+- Protect
+
+Salticonda @ Leftovers
+Ability: Shed Skin
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Earthquake
+- Zing Zap
+- Stone Edge
+- Protect
+
+Rotom_Dj @ Eject Button
+Ability: Levitate
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Discharge
+- Volt Switch
+- Will O Wisp
+- Protect
+
+Exploud @ Throat Spray
+Ability: Galvanize
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Hyper Voice
+- Flash Cannon
+- Fake Out
+- Protect
+
+/* Title: Shaky Ground */
+=== TRAINER_SHAKY_GROUND ===
+Name: SHOWCASE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: Yes
+AI: Smart Trainer
+
+Garchomp @ Life Orb
+Ability: Rough Skin
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Earthquake
+- Dragon Claw
+- Rock Slide
+- Protect
+
+Pyrowyrm @ Focus Sash
+Ability: Levitate
+Level: 100
+Nature: Timid
+EVs: 4 HP / 252 SpA / 252 Spe
+- Heat Wave
+- Dazzling Gleam
+- Tailwind
+- Protect
+
+Solclipse @ Sitrus Berry
+Ability: Levitate
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Earthquake
+- Re Entry
+- Rock Slide
+- Protect
+
+Gyarados @ Leftovers
+Ability: Intimidate
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Waterfall
+- Earthquake
+- Dragon Dance
+- Protect
+
+Dragonite @ Assault Vest
+Ability: Multiscale
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Dragon Claw
+- Extreme Speed
+- Earthquake
+- Rock Slide
+
+Harpiary @ Lum Berry
+Ability: Tough Claws
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Iron Head
+- Brave Bird
+- Tailwind
+- Protect
+
+/* Title: Best Friends */
+=== TRAINER_BEST_FRIENDS ===
+Name: SHOWCASE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: Yes
+AI: Smart Trainer
+
+Cuychu @ Sitrus Berry
+Ability: Fluffy
+Level: 100
+Nature: Impish
+EVs: 252 HP / 252 Def / 4 SpD
+- Follow Me
+- Helping Hand
+- Play Rough
+- Slack Off
+
+Starmie_Regional @ Focus Sash
+Ability: Natural Cure
+Level: 100
+Nature: Timid
+EVs: 4 HP / 252 SpA / 252 Spe
+- Decorate
+- Dazzling Gleam
+- Psychic
+- Protect
+
+Shuppetto @ Life Orb
+Ability: Puppet Show
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Twin Puppets
+- Knock Off
+- Shadow Sneak
+- Protect
+
+Curiqui @ Leftovers
+Ability: Healer
+Level: 100
+Nature: Calm
+EVs: 252 HP / 4 Def / 252 SpD
+- Heal Pulse
+- Lunar Blessing
+- Moonblast
+- Protect
+
+Kudoro @ Choice Scarf
+Ability: Intimidate
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Twin Blades
+- Close Combat
+- Double Edge
+- Earthquake
+
+Rowmate @ Rocky Helmet
+Ability: Hospitality
+Level: 100
+Nature: Calm
+EVs: 252 HP / 4 Def / 252 SpD
+- Life Dew
+- Pollen Puff
+- Scald
+- Helping Hand
+
+/* Title: Golden Oldies */
+=== TRAINER_GOLDEN_OLDIES ===
+Name: SHOWCASE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: Yes
+AI: Smart Trainer
+
+Arcanine @ Safety Goggles
+Ability: Intimidate
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Flare Blitz
+- Extreme Speed
+- Will O Wisp
+- Protect
+
+Metagross @ Life Orb
+Ability: Clear Body
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Meteor Mash
+- Bullet Punch
+- Zen Headbutt
+- Protect
+
+Salamence @ Sitrus Berry
+Ability: Intimidate
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Dual Wingbeat
+- Dragon Claw
+- Tailwind
+- Protect
+
+Politoed @ Leftovers
+Ability: Drizzle
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Scald
+- Ice Beam
+- Encore
+- Protect
+
+Breloom @ Focus Sash
+Ability: Technician
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Spore
+- Mach Punch
+- Bullet Seed
+- Protect
+
+Magnezone @ Assault Vest
+Ability: Magnet Pull
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Thunder
+- Flash Cannon
+- Volt Switch
+- Tri Attack
+
+/* Title: Gods at War */
+=== TRAINER_GODS_AT_WAR ===
+Name: SHOWCASE
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: Yes
+AI: Smart Trainer
+
+Mamallpa @ Leftovers
+Ability: Reap And Sow
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Return To Earth
+- Dazzling Gleam
+- Trick Room
+- Protect
+
+Kunturay @ Life Orb
+Ability: Upper Realm
+Level: 100
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+- Sunfall
+- Brave Bird
+- Tailwind
+- Protect
+
+Pumakay @ Expert Belt
+Ability: Living Realm
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Reclaim
+- Psychic
+- Earth Power
+- Protect
+
+Yakuray @ Sitrus Berry
+Ability: Lower Realm
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Muddy Water
+- Undertow
+- Will O Wisp
+- Protect
+
+Regiaqua @ Assault Vest
+Ability: Maelstrom
+Level: 100
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+- Waterfall
+- Crush Depth
+- Drain Punch
+- Aqua Jet
+
+Regicosmo @ Focus Sash
+Ability: Celestial Body
+Level: 100
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+- Alignment
+- Pulsar
+- Thunderbolt
+- Protect

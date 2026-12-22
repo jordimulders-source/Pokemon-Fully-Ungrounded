@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle.h"
+#include "battle_sim.h"
 #include "battle_ai_main.h"
 #include "battle_ai_util.h"
 #include "battle_anim.h"
@@ -58,6 +59,8 @@ static void AnimateMonAfterKnockout(enum BattlerId battler);
 
 bool32 IsAiVsAiBattle(void)
 {
+    if (BATTLE_SIM && gBattleSimAutoplay) // alleen voor de testscripts (tools/grounded/battle_sim_autotest.py)
+        return TRUE;
     return (B_FLAG_AI_VS_AI_BATTLE && FlagGet(B_FLAG_AI_VS_AI_BATTLE));
 }
 
@@ -69,6 +72,8 @@ bool32 BattlerIsPlayer(enum BattlerId battlerId)
 
 bool32 BattlerIsPartner(enum BattlerId battlerId)
 {
+    if (BATTLE_SIM && gBattleSimAutoplay) // de speler, bestuurd door de AI: er is geen partner met een naam
+        return FALSE;
     return (gBattlerBattleController[battlerId] == BATTLE_CONTROLLER_PLAYER_PARTNER
          || gBattlerBattleController[battlerId] == BATTLE_CONTROLLER_RECORDED_PARTNER
          || gBattlerBattleController[battlerId] == BATTLE_CONTROLLER_LINK_PARTNER);
@@ -2431,6 +2436,7 @@ void BtlController_HandleSwitchInAnim(enum BattlerId battler)
 
 void BtlController_HandleReturnMonToBall(enum BattlerId battler)
 {
+    EndMonAnimation(&gSprites[gBattlerSpriteIds[battler]]);
     if (gBattleResources->bufferA[battler][1] == 0)
     {
         gBattleSpritesDataPtr->healthBoxesData[battler].animationState = 0;
@@ -2579,6 +2585,7 @@ void BtlController_HandleFaintAnimation(enum BattlerId battler)
         if (!gBattleSpritesDataPtr->healthBoxesData[battler].specialAnimActive)
         {
             gBattleSpritesDataPtr->healthBoxesData[battler].animationState = 0;
+            EndMonAnimation(&gSprites[gBattlerSpriteIds[battler]]);
             if (IsOnPlayerSide(battler))
             {
                 HandleLowHpMusicChange(GetBattlerMon(battler), battler);
@@ -3091,6 +3098,7 @@ static void LaunchKOAnimation(enum BattlerId battlerId, u16 animId, bool32 isFro
     enum Species species = GetBattlerVisualSpecies(battlerId);
     u32 spriteId = gBattlerSpriteIds[battlerId];
 
+    EndMonAnimation(&gSprites[spriteId]);
     gBattleStruct->battlerKOAnimsRunning++;
 
     if (isFront)

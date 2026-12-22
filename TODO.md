@@ -40,7 +40,7 @@ Overzicht van alles wat een soort nodig heeft; per punt wie het doet.
 7. Dex halveren (±400–500 soorten + Zuid-Amerikaanse lijnen, zie `docs/concept/IDEEEN.md`); families uitzetten via de expansion-config.
 8. Vanilla-systemen die niet bij de QoL-filosofie passen: contests/Pokéblocks, Berry Blender en andere minigames, secret bases, Mystery Gift/e-Reader, Record Mixing/Union Room (eerst aan Jordi voorleggen).
 
-## Battle sim (raamwerk af, 17 dec; `docs/battle_sim/BATTLE_SIM.md`)
+## Battle sim (af, 22 dec; `docs/battle_sim/BATTLE_SIM.md`)
 - Volgende stappen staan in BATTLE_SIM.md → "Nog niet" (link-gevechten, formats/clausules, team preview, zoeken in de bouwer, slimmere random sets, statistieken, eigen titel).
 
 ## Fase 1: concept

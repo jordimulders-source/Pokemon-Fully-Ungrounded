@@ -281,7 +281,7 @@ $(OW_KEEP_STAMP): tools/grounded/ow_species_keep.py $(OW_KEEP_DEPS)
 # gemaakt uit de bewaarde ungrounded.party, zodat types/BST van de vervangingshints die van de huidige data zijn.
 SIM_TEAMS_HEADER := $(DATA_SRC_SUBDIR)/battle_sim/ungrounded_teams.h
 AUTO_GEN_TARGETS += $(SIM_TEAMS_HEADER)
-$(SIM_TEAMS_HEADER): $(DATA_SRC_SUBDIR)/battle_sim/ungrounded.party tools/grounded/battle_sim_teams.py $(wildcard $(DATA_SRC_SUBDIR)/pokemon/species_info/*.h) $(TRAINERPROC)
+$(SIM_TEAMS_HEADER): $(DATA_SRC_SUBDIR)/battle_sim/ungrounded.party $(DATA_SRC_SUBDIR)/battle_sim/showcase.party tools/grounded/battle_sim_teams.py $(wildcard $(DATA_SRC_SUBDIR)/pokemon/species_info/*.h) $(TRAINERPROC)
 	VERBOSE=0 python3 tools/grounded/battle_sim_teams.py
 	@touch $@
 

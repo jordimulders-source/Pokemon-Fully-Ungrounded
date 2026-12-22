@@ -5,8 +5,13 @@ mgba.log.silence()
 from PIL import Image
 KEYS={'A':0,'B':1,'SELECT':2,'START':3,'RIGHT':4,'LEFT':5,'UP':6,'DOWN':7,'R':8,'L':9}
 class Emu:
-    def __init__(self, rom):
+    def __init__(self, rom, sav=None):
+        """sav: pad naar een .sav (nieuw = 131072 bytes 0xFF); nodig om in het spel te kunnen saven."""
         self.core=mgba.core.load_path(rom)
+        if sav:
+            import mgba.vfs
+            self._sav=mgba.vfs.open_path(sav,'r+'); self.core.load_save(self._sav)
+            self.core._core.clearCoreCallbacks(self.core._core)  # anders segfault zodra het spel saved (python-binding past niet bij libmgba)
         self.img=mgba.image.Image(240,160); self.core.set_video_buffer(self.img)
         self.core.reset()
     def run(self,n):

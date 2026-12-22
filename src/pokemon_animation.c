@@ -513,6 +513,11 @@ enum BackAnim GetSpeciesBackAnimSet(enum Species species)
 #define ANIM_SPRITE(taskId)   ((struct Sprite *)((gTasks[taskId].tPtrHi << 16) | (gTasks[taskId].tPtrLo)))
 #endif //MODERN || BUGFIX
 
+static bool32 IsFuFxOfMon(struct Sprite *fx, struct Sprite *mon);
+static void FuFx_Destroy(struct Sprite *fx);
+static void ResetSpriteAfterAnim(struct Sprite *sprite);
+static void SetAffineData(struct Sprite *sprite, s16 xScale, s16 yScale, u16 rotation);
+
 static void Task_HandleMonAnimation(u8 taskId)
 {
     u32 i;
@@ -548,6 +553,45 @@ static void Task_HandleMonAnimation(u8 taskId)
         if (gBattleStruct->battlerKOAnimsRunning > 0)
             gBattleStruct->battlerKOAnimsRunning--;
         DestroyTask(taskId);
+    }
+}
+
+// Rondt een nog lopende animatie op deze sprite meteen af. Nodig voordat er een nieuwe animatie, het flauwvallen of het
+// terugroepen op dezelfde sprite begint: die gebruiken dezelfde data-velden (soort in data[2]), en een animatie waarvan
+// de callback vervangen wordt, eindigt nooit (Cmd_waitanimation blijft dan op battlerKOAnimsRunning wachten).
+void EndMonAnimation(struct Sprite *sprite)
+{
+    u32 i, j;
+
+    for (i = 0; i < NUM_TASKS; i++)
+    {
+        if (!gTasks[i].isActive || gTasks[i].func != Task_HandleMonAnimation || ANIM_SPRITE(i) != sprite)
+            continue;
+
+        if (gTasks[i].tState != 0)
+        {
+            for (j = 0; j < MAX_SPRITES; j++)
+            {
+                if (gSprites[j].inUse && IsFuFxOfMon(&gSprites[j], sprite))
+                    FuFx_Destroy(&gSprites[j]);
+            }
+            if (sprite->oam.affineMode == ST_OAM_AFFINE_DOUBLE)
+            {
+                SetAffineData(sprite, 256, 256, 0);
+                ResetSpriteAfterAnim(sprite);
+            }
+            BlendPalette(OBJ_PLTT_ID(sprite->oam.paletteNum), 16, 0, RGB_BLACK);
+            sprite->x2 = 0;
+            sprite->y2 = 0;
+            sprite->data[0] = gTasks[i].tBattlerId;
+            sprite->data[1] = 0;
+            sprite->data[2] = gTasks[i].tSpeciesId;
+            sprite->invisible = gBattleSpritesDataPtr->battlerData[gTasks[i].tBattlerId].invisible;
+            sprite->callback = SpriteCallbackDummy;
+        }
+        if (gBattleStruct->battlerKOAnimsRunning > 0)
+            gBattleStruct->battlerKOAnimsRunning--;
+        DestroyTask(i);
     }
 }
 
@@ -5301,6 +5345,12 @@ static const struct SpriteTemplate sFuTemplates[] =
 static bool32 FuFxAllowed(void)
 {
     return gMain.inBattle && !sIsSummaryAnim && !gTestRunnerHeadless;
+}
+
+static bool32 IsFuFxOfMon(struct Sprite *fx, struct Sprite *mon)
+{
+    return fx->template >= sFuTemplates && fx->template < &sFuTemplates[ARRAY_COUNT(sFuTemplates)]
+        && &gSprites[fx->sFxMon] == mon;
 }
 
 static void FuFx_SetFrame(struct Sprite *fx, u32 frame)

@@ -55,6 +55,7 @@
 #define SIM_NUM_TEAMS   6   // team n staat in pc-box n (de pc is in de sim verder ongebruikt)
 #define SIM_LIST_ROWS   7
 #define SIM_MAX_LIST    1600
+#define SIM_MOVE_BUF    600
 
 enum SimLevelMode
 {
@@ -77,6 +78,7 @@ enum SimPage
     PAGE_MAIN,
     PAGE_TEAMS,         // teamlijst (bouwer of teamkeuze voor een gevecht)
     PAGE_OPPONENT,      // tegenstander kiezen
+    PAGE_SHOWCASE,      // showcase-team in een plek van de bouwer laden
     PAGE_TEAM,          // 6 plekken van een team
     PAGE_EDIT,          // één Pokémon bewerken
     PAGE_STATS,         // EV's of IV's
@@ -127,7 +129,10 @@ enum
 
 #define OPPONENT_RANDOM             0xFF
 #define OPPONENT_RANDOM_UNGROUNDED  0xFE
+#define OPPONENT_RANDOM_SHOWCASE    0xFD    // (ook als eigen team)
 #define OPPONENT_UNGROUNDED         0x100   // + index in sSimUngroundedTrainers
+#define OPPONENT_SHOWCASE           0x200   // + index in sSimShowcaseTrainers (ook als eigen team)
+#define TEAM_LOAD_SHOWCASE          PARTY_SIZE // extra regel onder de zes plekken van een team
 
 // Eén Pokémon zoals de bouwer hem kent (de sim-versie van een Showdown-set)
 struct SimSet
@@ -148,8 +153,8 @@ struct SimState
     u8 page;
     u8 listTaskId;
     u8 battleKind;      // MAIN_RANDOM_* of MAIN_TEAM_* van het laatste gevecht
-    u8 playerTeam;
-    u16 opponentTeam;   // eigen team, OPPONENT_RANDOM(_UNGROUNDED) of OPPONENT_UNGROUNDED + n
+    u16 playerTeam;     // eigen team, OPPONENT_RANDOM_SHOWCASE of OPPONENT_SHOWCASE + n
+    u16 opponentTeam;   // eigen team, OPPONENT_RANDOM(_UNGROUNDED/_SHOWCASE), OPPONENT_UNGROUNDED + n of OPPONENT_SHOWCASE + n
     u8 team;            // team in de bouwer
     u8 slot;            // plek in de bouwer
     u8 moveSlot;
@@ -171,6 +176,7 @@ struct SimState
 };
 
 static EWRAM_DATA struct SimState sSim = {0};
+EWRAM_DATA u8 gBattleSimAutoplay = FALSE; // testscripts: de AI speelt ook de spelerskant
 static EWRAM_DATA struct Trainer sSimOpponent = {0};
 static EWRAM_DATA struct ListMenuItem *sListItems = NULL;
 static EWRAM_DATA u16 *sPickIds = NULL;          // soort/move/item per regel in de kieslijsten
@@ -213,7 +219,11 @@ static const u8 sText_Saved[] = _("Saved.");
 static const u8 sText_Won[] = _("Last battle:\nwon");
 static const u8 sText_Lost[] = _("Last battle:\nlost");
 static const u8 sText_Draw[] = _("Last battle:\ndraw");
-static const u8 sText_NoTeam[] = _("Build a team in the\nTeam Builder first.");
+static const u8 sText_Forfeited[] = _("Last battle:\nforfeited");
+static const u8 sText_SaveFailed[] = _("Saving failed!");
+static const u8 sText_RandomShowcase[] = _("Random showcase");
+static const u8 sText_LoadShowcase[] = _("Load showcase team");
+static const u8 sText_ReplaceTeam[] = _("Replace Team {STR_VAR_1} with");
 
 static const u8 *const sMainNames[MAIN_COUNT] =
 {
@@ -230,14 +240,14 @@ static const u8 *const sMainNames[MAIN_COUNT] =
 
 static const u8 *const sMainInfo[MAIN_COUNT] =
 {
-    [MAIN_RANDOM_SINGLES] = COMPOUND_STRING("Two random\nteams of six.\nSingle battle."),
-    [MAIN_RANDOM_DOUBLES] = COMPOUND_STRING("Two random\nteams of six.\nDouble battle."),
-    [MAIN_TEAM_SINGLES]   = COMPOUND_STRING("Your own team\nvs. a random,\nsaved or\nUngrounded\nteam. Singles."),
-    [MAIN_TEAM_DOUBLES]   = COMPOUND_STRING("Your own team\nvs. a random,\nsaved or\nUngrounded\nteam. Doubles."),
-    [MAIN_AGAIN]          = COMPOUND_STRING("Repeat the last\nbattle setup.\nRandom teams\nare new."),
-    [MAIN_BUILDER]        = COMPOUND_STRING("Build up to six\nteams. They are\nstored in the\nPC boxes."),
-    [MAIN_LEVEL]          = COMPOUND_STRING("{LEFT_ARROW}{RIGHT_ARROW}: level of\nall Pokémon.\nAs built: random\nteams are Lv100."),
-    [MAIN_AI]             = COMPOUND_STRING("{LEFT_ARROW}{RIGHT_ARROW}: how the\nopponent thinks."),
+    [MAIN_RANDOM_SINGLES] = COMPOUND_STRING("Two random\nteams of six.\nSingles."),
+    [MAIN_RANDOM_DOUBLES] = COMPOUND_STRING("Two random\nteams of six.\nDoubles."),
+    [MAIN_TEAM_SINGLES]   = COMPOUND_STRING("Your team or\na showcase\nvs. any foe.\nSingles."),
+    [MAIN_TEAM_DOUBLES]   = COMPOUND_STRING("Your team or\na showcase\nvs. any foe.\nDoubles."),
+    [MAIN_AGAIN]          = COMPOUND_STRING("Repeat last\nbattle setup.\nRandom teams\nare new."),
+    [MAIN_BUILDER]        = COMPOUND_STRING("Build up to\nsix teams.\nThey live in\nthe PC boxes."),
+    [MAIN_LEVEL]          = COMPOUND_STRING("{LEFT_ARROW}{RIGHT_ARROW}: level.\nAs built:\nrandom teams\nare Lv 100."),
+    [MAIN_AI]             = COMPOUND_STRING("{LEFT_ARROW}{RIGHT_ARROW}: how the\nfoe thinks."),
     [MAIN_SAVE]           = COMPOUND_STRING("Save teams."),
 };
 
@@ -407,7 +417,48 @@ static void SimSetTitle(const u8 *text)
 static bool32 SimIsFullyEvolved(u32 species)
 {
     const struct Evolution *evos = GetSpeciesEvolutions(species);
-    return evos == NULL || evos[0].method == EVOLUTIONS_END;
+    u32 i;
+
+    // evolueren pas als hun gebied er is, dus nog zonder evolutie in de data
+    if (species == SPECIES_PURRPILLAR || species == SPECIES_GNOMAD)
+        return FALSE;
+    for (i = 0; evos != NULL && evos[i].method != EVOLUTIONS_END; i++)
+        if (IsSpeciesEnabled(evos[i].targetSpecies)) // evolutie die uit de ROM is telt niet
+            return FALSE;
+    return TRUE;
+}
+
+// Blijvende vormen met eigen stats, types, abilities of moves (dus geen gevechts- of kleurvormen)
+static bool32 SimIsPermanentForm(u32 species)
+{
+    switch (species)
+    {
+    case SPECIES_ORICORIO_POM_POM:
+    case SPECIES_ORICORIO_PAU:
+    case SPECIES_ORICORIO_SENSU:
+    case SPECIES_ORICORIO_SAMBA:
+    case SPECIES_ORICORIO_TANGO:
+    case SPECIES_ORICORIO_CUMBIA:
+    case SPECIES_ROTOM_HEAT:
+    case SPECIES_ROTOM_WASH:
+    case SPECIES_ROTOM_FROST:
+    case SPECIES_ROTOM_FAN:
+    case SPECIES_ROTOM_MOW:
+    case SPECIES_ROTOM_DJ:
+    case SPECIES_DEOXYS_ATTACK:
+    case SPECIES_DEOXYS_DEFENSE:
+    case SPECIES_DEOXYS_SPEED:
+    case SPECIES_URSALUNA_BLOODMOON:
+    case SPECIES_BASCULIN_BLUE_STRIPED:
+    case SPECIES_BASCULIN_WHITE_STRIPED:
+    case SPECIES_BASCULEGION_F:
+    case SPECIES_TOXTRICITY_LOW_KEY:
+    case SPECIES_SQUAWKABILLY_YELLOW:
+    case SPECIES_SQUAWKABILLY_WHITE:
+        return TRUE;
+    default:
+        return FALSE;
+    }
 }
 
 // Soorten die je in de bouwer kunt kiezen: alles wat in de ROM aanstaat, zonder vormen die alleen in
@@ -425,7 +476,7 @@ static bool32 SimIsBuildableSpecies(u32 species)
         return FALSE;
     forms = info->formSpeciesIdTable;
     if (forms != NULL && forms[0] != species
-     && species != SPECIES_ORICORIO_SAMBA && species != SPECIES_ORICORIO_TANGO && species != SPECIES_ORICORIO_CUMBIA
+     && !SimIsPermanentForm(species)
      && !info->isAlolanForm && !info->isGalarianForm && !info->isHisuianForm && !info->isPaldeanForm)
         return FALSE;
     return TRUE;
@@ -452,14 +503,14 @@ static void SimBuildPools(void)
     }
 }
 
-// Alle moves die een soort kan leren (level-up, tutor/TM en egg), zonder dubbele. Geeft het aantal.
+// Alle moves die een soort kan leren (level-up, tutor/TM en egg, ook via zijn voorevoluties), zonder
+// dubbele. Geeft het aantal.
 static u32 SimGetLearnableMoves(u32 species, u16 *out, u32 max)
 {
     static EWRAM_DATA u8 seen[(MOVES_COUNT + 7) / 8] = {0};
-    const struct LevelUpMove *levelUp = GetSpeciesLevelUpLearnset(species);
-    const u16 *teach = GetSpeciesTeachableLearnset(species);
-    const u16 *egg = GetSpeciesEggMoves(species);
-    u32 count = 0, i, move;
+    const struct LevelUpMove *levelUp;
+    const u16 *teach, *egg;
+    u32 count = 0, i, move, stage;
 
     memset(seen, 0, sizeof(seen));
 #define ADD_MOVE(m)                                                     \
@@ -472,12 +523,18 @@ static u32 SimGetLearnableMoves(u32 species, u16 *out, u32 max)
             out[count++] = move;                                        \
         }                                                               \
     }
-    for (i = 0; levelUp != NULL && levelUp[i].move != LEVEL_UP_MOVE_END; i++)
-        ADD_MOVE(levelUp[i].move);
-    for (i = 0; teach != NULL && teach[i] != MOVE_UNAVAILABLE; i++)
-        ADD_MOVE(teach[i]);
-    for (i = 0; egg != NULL && egg[i] != MOVE_UNAVAILABLE; i++)
-        ADD_MOVE(egg[i]);
+    for (stage = 0; stage < 3 && species != SPECIES_NONE; stage++, species = GetSpeciesPreEvolution(species))
+    {
+        levelUp = GetSpeciesLevelUpLearnset(species);
+        teach = GetSpeciesTeachableLearnset(species);
+        egg = GetSpeciesEggMoves(species);
+        for (i = 0; levelUp != NULL && levelUp[i].move != LEVEL_UP_MOVE_END; i++)
+            ADD_MOVE(levelUp[i].move);
+        for (i = 0; teach != NULL && teach[i] != MOVE_UNAVAILABLE; i++)
+            ADD_MOVE(teach[i]);
+        for (i = 0; egg != NULL && egg[i] != MOVE_UNAVAILABLE; i++)
+            ADD_MOVE(egg[i]);
+    }
 #undef ADD_MOVE
     return count;
 }
@@ -630,11 +687,23 @@ static bool32 SimItemBlocksStatusMoves(u32 item)
         || item == ITEM_CHOICE_SPECS || item == ITEM_CHOICE_SCARF;
 }
 
+// Choice Band bij een special set (of andersom) en een nature die de gebruikte aanvalsstat verlaagt zijn zonde
+static bool32 SimItemFitsAttacks(u32 item, u32 physical, u32 special)
+{
+    if (item == ITEM_CHOICE_BAND)
+        return special == 0;
+    if (item == ITEM_CHOICE_SPECS)
+        return physical == 0;
+    return TRUE;
+}
+
 static void SimRandomSet(struct SimSet *set, u32 species, u16 *moveBuf)
 {
     u32 count, i, j, tries, move;
     u32 type1 = GetSpeciesType(species, 0), type2 = GetSpeciesType(species, 1);
-    u32 picked = 0;
+    u32 picked = 0, physical = 0, special = 0;
+    u32 mainCategory = gSpeciesInfo[species].baseAttack >= gSpeciesInfo[species].baseSpAttack ? DAMAGE_CATEGORY_PHYSICAL : DAMAGE_CATEGORY_SPECIAL;
+    bool32 status = FALSE;
 
     memset(set, 0, sizeof(*set));
     set->species = species;
@@ -651,9 +720,9 @@ static void SimRandomSet(struct SimSet *set, u32 species, u16 *moveBuf)
         set->ivs[i] = MAX_PER_STAT_IVS;
     }
 
-    count = SimGetLearnableMoves(species, moveBuf, 400);
+    count = SimGetLearnableMoves(species, moveBuf, SIM_MOVE_BUF);
     // eerst twee aanvallen van het eigen type, dan willekeurig (zonder dubbele)
-    for (tries = 0; tries < 60 && picked < MAX_MON_MOVES && count != 0; tries++)
+    for (tries = 0; tries < 200 && picked < MAX_MON_MOVES && count != 0; tries++)
     {
         bool32 dup = FALSE;
         move = moveBuf[Random() % count];
@@ -662,7 +731,9 @@ static void SimRandomSet(struct SimSet *set, u32 species, u16 *moveBuf)
         if (picked < 2 && (GetMovePower(move) < 60
                            || (GetMoveType(move) != type1 && GetMoveType(move) != type2)))
             continue;
-        if (picked >= 2 && tries < 40 && GetMovePower(move) == 0 && (Random() % 2))
+        if (tries < 150 && GetMovePower(move) != 0 && GetMoveCategory(move) != mainCategory)
+            continue; // aanvallen met de beste aanvalsstat (lukt dat niet, dan alles)
+        if (picked >= 2 && tries < 150 && GetMovePower(move) == 0 && (Random() % 2))
             continue; // iets meer aanvallen dan statusmoves
         for (j = 0; j < picked; j++)
             if (set->moves[j] == move)
@@ -679,21 +750,26 @@ static void SimRandomSet(struct SimSet *set, u32 species, u16 *moveBuf)
         if (!dup)
             set->moves[picked++] = moveBuf[i];
     }
-    // statusmoves + Assault Vest of Choice-item gaat niet samen: ander item kiezen
     for (i = 0; i < picked; i++)
     {
         if (GetMoveCategory(set->moves[i]) == DAMAGE_CATEGORY_STATUS)
-        {
-            while (SimItemBlocksStatusMoves(set->item))
-                set->item = sRandomItems[Random() % ARRAY_COUNT(sRandomItems)];
-            break;
-        }
+            status = TRUE;
+        else if (GetMoveCategory(set->moves[i]) == DAMAGE_CATEGORY_PHYSICAL)
+            physical++;
+        else
+            special++;
     }
+    // statusmoves + Assault Vest of Choice-item gaat niet samen: ander item kiezen
+    while ((status && SimItemBlocksStatusMoves(set->item)) || !SimItemFitsAttacks(set->item, physical, special))
+        set->item = sRandomItems[Random() % ARRAY_COUNT(sRandomItems)];
+    while ((physical > special && gNaturesInfo[set->nature].statDown == STAT_ATK && gNaturesInfo[set->nature].statUp != STAT_ATK)
+        || (special > physical && gNaturesInfo[set->nature].statDown == STAT_SPATK && gNaturesInfo[set->nature].statUp != STAT_SPATK))
+        set->nature = Random() % NUM_NATURES;
 }
 
 static void SimRandomParty(struct Pokemon *party, u32 level)
 {
-    u16 *moveBuf = Alloc(400 * sizeof(u16));
+    u16 *moveBuf = Alloc(SIM_MOVE_BUF * sizeof(u16));
     struct SimSet set;
     u16 chosen[PARTY_SIZE];
     u32 i, j, species;
@@ -703,12 +779,12 @@ static void SimRandomParty(struct Pokemon *party, u32 level)
     for (i = 0; i < PARTY_SIZE; i++)
     {
         bool32 dup;
-        do // soortclausule: geen dubbele soorten
+        do // soortclausule: geen dubbele soorten (ook geen twee vormen van dezelfde)
         {
             species = sRandomPool[Random() % sRandomPoolCount];
             dup = FALSE;
             for (j = 0; j < i; j++)
-                if (chosen[j] == species)
+                if (gSpeciesInfo[chosen[j]].natDexNum == gSpeciesInfo[species].natDexNum)
                     dup = TRUE;
         } while (dup);
         chosen[i] = species;
@@ -746,6 +822,7 @@ struct SimSpeciesHint
 };
 
 #include "data/battle_sim/ungrounded_teams.h"
+#include "data/battle_sim/showcase_teams.h"
 
 #define SIM_NUM_UNGROUNDED ARRAY_COUNT(sSimUngroundedTrainers)
 
@@ -872,6 +949,88 @@ static void SimUngroundedParty(u32 n, u32 level)
 }
 
 // ---------------------------------------------------------------------------
+// Showcase-teams (kant-en-klaar, voor jezelf en als tegenstander; src/data/battle_sim/showcase.party)
+// ---------------------------------------------------------------------------
+
+#define SIM_NUM_SHOWCASE ARRAY_COUNT(sSimShowcaseTrainers)
+
+static void SimTrainerMonToSet(const struct TrainerMon *mon, struct SimSet *set)
+{
+    static const u8 sEvOrder[NUM_STATS] = {STAT_HP, STAT_ATK, STAT_DEF, STAT_SPATK, STAT_SPDEF, STAT_SPEED}; // Showdown-volgorde
+    u32 i;
+
+    memset(set, 0, sizeof(*set));
+    set->species = mon->species;
+    set->item = mon->heldItem;
+    set->level = mon->lvl;
+    set->nature = mon->nature;
+    set->shiny = mon->isShiny;
+    for (i = 0; i < NUM_ABILITY_SLOTS; i++)
+        if (mon->ability != ABILITY_NONE && GetSpeciesAbility(mon->species, i) == mon->ability)
+            set->abilityNum = i;
+    for (i = 0; i < NUM_STATS; i++)
+    {
+        if (mon->ev != NULL)
+            set->evs[sEvOrder[i]] = mon->ev[i];
+        set->ivs[i] = (mon->iv >> (5 * i)) & MAX_PER_STAT_IVS;
+    }
+    for (i = 0; i < MAX_MON_MOVES; i++)
+        set->moves[i] = mon->moves[i];
+}
+
+static bool32 SimShowcaseIsDoubles(u32 n)
+{
+    return sSimShowcaseTrainers[n].battleType == TRAINER_BATTLE_TYPE_DOUBLES;
+}
+
+static bool32 SimIsDoublesKind(void)
+{
+    return sSim.battleKind == MAIN_RANDOM_DOUBLES || sSim.battleKind == MAIN_TEAM_DOUBLES;
+}
+
+static void SimShowcaseParty(struct Pokemon *party, u32 n, u32 level)
+{
+    struct SimSet set;
+    u32 i;
+
+    ZeroPartyMons(party);
+    for (i = 0; i < sSimShowcaseTrainers[n].partySize; i++)
+    {
+        SimTrainerMonToSet(&sSimShowcaseTrainers[n].party[i], &set);
+        SimSetToMon(&set, &party[i], level);
+    }
+}
+
+// Willekeurig showcase-team voor dit soort gevecht, niet hetzelfde als `not`
+static u32 SimRandomShowcase(u32 not)
+{
+    u32 n;
+    do
+    {
+        n = Random() % SIM_NUM_SHOWCASE;
+    } while (n == not || SimShowcaseIsDoubles(n) != SimIsDoublesKind());
+    return n;
+}
+
+static void SimLoadShowcase(u32 team, u32 n)
+{
+    struct Pokemon *mon = AllocZeroed(sizeof(struct Pokemon));
+    struct SimSet set;
+    u32 i;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        ZeroBoxMonData(SimBoxMon(team, i));
+        if (i >= sSimShowcaseTrainers[n].partySize)
+            continue;
+        SimTrainerMonToSet(&sSimShowcaseTrainers[n].party[i], &set);
+        SimSetToMon(&set, mon, 0);
+        *SimBoxMon(team, i) = mon->box;
+    }
+    Free(mon);
+}
+
+// ---------------------------------------------------------------------------
 // Gevecht
 // ---------------------------------------------------------------------------
 
@@ -922,11 +1081,20 @@ static void Task_SimStartBattle(u8 taskId)
 
 static void SimStartBattle(void)
 {
-    bool32 doubles = (sSim.battleKind == MAIN_RANDOM_DOUBLES || sSim.battleKind == MAIN_TEAM_DOUBLES);
+    bool32 doubles = SimIsDoublesKind();
+    u32 showcase = SIM_NUM_SHOWCASE; // showcase-team van de speler (SIM_NUM_SHOWCASE = geen)
     bool32 randomPlayer = (sSim.battleKind == MAIN_RANDOM_SINGLES || sSim.battleKind == MAIN_RANDOM_DOUBLES);
 
     if (randomPlayer)
         SimRandomParty(gParties[B_TRAINER_PLAYER], SimLevel(TRUE));
+    else if (sSim.playerTeam == OPPONENT_RANDOM_SHOWCASE || sSim.playerTeam >= OPPONENT_SHOWCASE)
+    {
+        if (sSim.playerTeam >= OPPONENT_SHOWCASE)
+            showcase = sSim.playerTeam - OPPONENT_SHOWCASE;
+        else // een vast gekozen tegenstander niet ook zelf krijgen
+            showcase = SimRandomShowcase(sSim.opponentTeam >= OPPONENT_SHOWCASE ? sSim.opponentTeam - OPPONENT_SHOWCASE : SIM_NUM_SHOWCASE);
+        SimShowcaseParty(gParties[B_TRAINER_PLAYER], showcase, SimLevel(FALSE));
+    }
     else
         SimTeamParty(gParties[B_TRAINER_PLAYER], sSim.playerTeam, SimLevel(FALSE));
 
@@ -935,6 +1103,10 @@ static void SimStartBattle(void)
         SimRandomParty(gParties[B_TRAINER_OPPONENT_A], SimLevel(TRUE));
     else if (sSim.opponentTeam == OPPONENT_RANDOM_UNGROUNDED)
         SimUngroundedParty(Random() % SIM_NUM_UNGROUNDED, SimLevel(FALSE));
+    else if (sSim.opponentTeam == OPPONENT_RANDOM_SHOWCASE)
+        SimShowcaseParty(gParties[B_TRAINER_OPPONENT_A], SimRandomShowcase(showcase), SimLevel(FALSE));
+    else if (sSim.opponentTeam >= OPPONENT_SHOWCASE)
+        SimShowcaseParty(gParties[B_TRAINER_OPPONENT_A], sSim.opponentTeam - OPPONENT_SHOWCASE, SimLevel(FALSE));
     else if (sSim.opponentTeam >= OPPONENT_UNGROUNDED)
         SimUngroundedParty(sSim.opponentTeam - OPPONENT_UNGROUNDED, SimLevel(FALSE));
     else
@@ -1077,6 +1249,26 @@ static void SimFormatTeamsRow(u32 i)
     StringAppend(dst, COMPOUND_STRING(")"));
 }
 
+// Voor een gevecht: "Random showcase" + de teams voor singles of doubles. Anders (bouwer): allemaal.
+static u32 SimAddShowcaseRows(u32 n, bool32 forBattle)
+{
+    u32 i;
+
+    if (forBattle)
+    {
+        sListItems[n].name = sText_RandomShowcase;
+        sListItems[n++].id = OPPONENT_RANDOM_SHOWCASE;
+    }
+    for (i = 0; i < SIM_NUM_SHOWCASE; i++)
+    {
+        if (forBattle && SimShowcaseIsDoubles(i) != SimIsDoublesKind())
+            continue;
+        sListItems[n].name = sSimShowcaseTitles[i];
+        sListItems[n++].id = OPPONENT_SHOWCASE + i;
+    }
+    return n;
+}
+
 // Bouwt sListItems voor een pagina. Geeft het aantal regels.
 static u32 SimBuildList(u8 page)
 {
@@ -1103,6 +1295,11 @@ static u32 SimBuildList(u8 page)
             sListItems[n].name = sRowText[i];
             sListItems[n++].id = i;
         }
+        if (sSim.pickForBattle)
+            n = SimAddShowcaseRows(n, TRUE);
+        break;
+    case PAGE_SHOWCASE:
+        n = SimAddShowcaseRows(n, FALSE);
         break;
     case PAGE_OPPONENT:
         sListItems[n].name = sText_RandomTeam;
@@ -1115,6 +1312,7 @@ static u32 SimBuildList(u8 page)
             sListItems[n].name = sRowText[i];
             sListItems[n++].id = i;
         }
+        n = SimAddShowcaseRows(n, TRUE);
         sListItems[n].name = COMPOUND_STRING("Random Ungrounded");
         sListItems[n++].id = OPPONENT_RANDOM_UNGROUNDED;
         for (i = 0; i < SIM_NUM_UNGROUNDED; i++)
@@ -1130,6 +1328,8 @@ static u32 SimBuildList(u8 page)
             sListItems[n].name = species ? GetSpeciesName(species) : sText_Empty;
             sListItems[n++].id = i;
         }
+        sListItems[n].name = sText_LoadShowcase;
+        sListItems[n++].id = TEAM_LOAD_SHOWCASE;
         break;
     case PAGE_EDIT:
         for (i = 0; i < EDIT_COUNT; i++)
@@ -1344,9 +1544,12 @@ static void SimDrawInfo(s32 id)
             SimPrint(WIN_INFO, sText_Lost, 0, 80);
         else if (sSim.lastOutcome == B_OUTCOME_DREW)
             SimPrint(WIN_INFO, sText_Draw, 0, 80);
+        else if (sSim.lastOutcome == B_OUTCOME_FORFEITED)
+            SimPrint(WIN_INFO, sText_Forfeited, 0, 80);
         break;
     case PAGE_TEAMS:
     case PAGE_OPPONENT:
+    case PAGE_SHOWCASE:
         SimHidePic();
         if (id >= 0 && id < SIM_NUM_TEAMS)
         {
@@ -1364,6 +1567,17 @@ static void SimDrawInfo(s32 id)
         else if (id == OPPONENT_RANDOM_UNGROUNDED)
         {
             SimPrint(WIN_INFO, COMPOUND_STRING("A random\nUngrounded\ntrainer."), 0, 0);
+        }
+        else if (id == OPPONENT_RANDOM_SHOWCASE)
+        {
+            SimPrint(WIN_INFO, COMPOUND_STRING("A random\nready-made\nteam."), 0, 0);
+        }
+        else if (id >= OPPONENT_SHOWCASE)
+        {
+            const struct Trainer *showcase = &sSimShowcaseTrainers[id - OPPONENT_SHOWCASE];
+            for (i = 0; i < showcase->partySize; i++)
+                SimPrint(WIN_INFO, GetSpeciesName(showcase->party[i].species), 0, i * 14);
+            SimPrint(WIN_INFO, SimShowcaseIsDoubles(id - OPPONENT_SHOWCASE) ? COMPOUND_STRING("(Doubles)") : COMPOUND_STRING("(Singles)"), 0, 6 * 14);
         }
         else if (id >= OPPONENT_UNGROUNDED)
         {
@@ -1397,7 +1611,10 @@ static void SimDrawInfo(s32 id)
         else
         {
             SimHidePic();
-            SimPrint(WIN_INFO, COMPOUND_STRING("A: add a\nPokémon."), 0, 0);
+            if (id == TEAM_LOAD_SHOWCASE)
+                SimPrint(WIN_INFO, COMPOUND_STRING("Fill this team\nwith a ready-\nmade one."), 0, 0);
+            else
+                SimPrint(WIN_INFO, COMPOUND_STRING("A: add a\nPokémon."), 0, 0);
         }
         break;
     case PAGE_EDIT:
@@ -1460,6 +1677,10 @@ static void SimSetPageTitle(void)
         ConvertIntToDecimalStringN(gStringVar1, sSim.team + 1, STR_CONV_MODE_LEFT_ALIGN, 1);
         SimSetTitle(sText_Team);
         break;
+    case PAGE_SHOWCASE:
+        ConvertIntToDecimalStringN(gStringVar1, sSim.team + 1, STR_CONV_MODE_LEFT_ALIGN, 1);
+        SimSetTitle(sText_ReplaceTeam);
+        break;
     case PAGE_EDIT:
         SimSetTitle(sText_Edit);
         break;
@@ -1518,7 +1739,7 @@ static void SimOpenPage(u8 page)
     template.cursorShadowPal = 3;
     template.lettersSpacing = 0;
     template.itemVerticalPadding = 0;
-    template.scrollMultiple = (page >= PAGE_PICK_SPECIES) ? LIST_MULTIPLE_SCROLL_L_R : LIST_NO_MULTIPLE_SCROLL;
+    template.scrollMultiple = (page >= PAGE_PICK_SPECIES || page == PAGE_TEAMS || page == PAGE_OPPONENT || page == PAGE_SHOWCASE) ? LIST_MULTIPLE_SCROLL_L_R : LIST_NO_MULTIPLE_SCROLL;
     template.fontId = FONT_NORMAL;
     template.cursorKind = CURSOR_BLACK_ARROW;
     SimSetPageTitle();
@@ -1788,17 +2009,6 @@ static void SimHandleA(s32 id)
             return;
         case MAIN_TEAM_SINGLES:
         case MAIN_TEAM_DOUBLES:
-            for (i = 0; i < SIM_NUM_TEAMS; i++)
-                if (SimTeamCount(i) != 0)
-                    break;
-            if (i == SIM_NUM_TEAMS)
-            {
-                PlaySE(SE_FAILURE);
-                FillWindowPixelBuffer(WIN_INFO, PIXEL_FILL(1));
-                SimPrint(WIN_INFO, sText_NoTeam, 0, 0);
-                CopyWindowToVram(WIN_INFO, COPYWIN_FULL);
-                return;
-            }
             PlaySE(SE_SELECT);
             sSim.battleKind = id;
             sSim.pickForBattle = TRUE;
@@ -1820,10 +2030,10 @@ static void SimHandleA(s32 id)
             sSim.aiMode = (sSim.aiMode + 1) % SIM_AI_MODES;
             break;
         case MAIN_SAVE:
-            TrySavingData(SAVE_NORMAL);
-            PlaySE(SE_SAVE);
+            i = TrySavingData(SAVE_NORMAL);
+            PlaySE(i == SAVE_STATUS_OK ? SE_SAVE : SE_FAILURE);
             FillWindowPixelBuffer(WIN_INFO, PIXEL_FILL(1));
-            SimPrint(WIN_INFO, sText_Saved, 0, 0);
+            SimPrint(WIN_INFO, i == SAVE_STATUS_OK ? sText_Saved : sText_SaveFailed, 0, 0);
             CopyWindowToVram(WIN_INFO, COPYWIN_FULL);
             return;
         }
@@ -1851,7 +2061,15 @@ static void SimHandleA(s32 id)
     case PAGE_TEAM:
         PlaySE(SE_SELECT);
         SimBuildPools();
-        SimOpenEditor(sSim.team, id);
+        if (id == TEAM_LOAD_SHOWCASE)
+            SimOpenPage(PAGE_SHOWCASE);
+        else
+            SimOpenEditor(sSim.team, id);
+        break;
+    case PAGE_SHOWCASE:
+        PlaySE(SE_SELECT);
+        SimLoadShowcase(sSim.team, id - OPPONENT_SHOWCASE);
+        SimOpenPage(PAGE_TEAM);
         break;
     case PAGE_EDIT:
         PlaySE(SE_SELECT);
@@ -1941,6 +2159,7 @@ static void SimHandleB(void)
         SimOpenPage(PAGE_TEAMS);
         break;
     case PAGE_EDIT:
+    case PAGE_SHOWCASE:
         SimOpenPage(PAGE_TEAM);
         break;
     case PAGE_STATS:

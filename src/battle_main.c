@@ -3879,7 +3879,7 @@ static void HandleTurnActionSelectionState(void)
                         gChosenActionByBattler[battler] = B_ACTION_NOTHING_FAINTED; // Not fainted, but it cannot move, because of the throwing ball.
                         gBattleCommunication[battler] = STATE_WAIT_ACTION_CONFIRMED_STANDBY;
                     }
-                    else if (B_RUN_TRAINER_BATTLE
+                    else if ((B_RUN_TRAINER_BATTLE || BATTLE_SIM)
                           && gBattleTypeFlags & BATTLE_TYPE_DOUBLE
                           && position == B_POSITION_PLAYER_RIGHT
                           && gChosenActionByBattler[GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)] == B_ACTION_RUN
@@ -5259,7 +5259,7 @@ static void HandleEndTurn_RanFromBattle(void)
     }
     else if (CanPlayerForfeitNormalTrainerBattle())
     {
-        gBattlescriptCurrInstr = BattleScript_ForfeitBattleGaveMoney;
+        gBattlescriptCurrInstr = BATTLE_SIM ? BattleScript_PrintPlayerForfeited : BattleScript_ForfeitBattleGaveMoney;
         gBattleOutcome = B_OUTCOME_FORFEITED;
     }
     else
@@ -5964,7 +5964,7 @@ s32 Factorial(s32 n)
 
 bool32 CanPlayerForfeitNormalTrainerBattle(void)
 {
-    if (!B_RUN_TRAINER_BATTLE)
+    if (!B_RUN_TRAINER_BATTLE && !BATTLE_SIM) // battle sim: opgeven mag (Run)
         return FALSE;
 
     if (gBattleTypeFlags & BATTLE_TYPE_FRONTIER)

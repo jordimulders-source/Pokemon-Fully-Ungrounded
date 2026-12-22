@@ -206,6 +206,7 @@ enum AnimFunctionIDs
 };
 
 enum BackAnim GetSpeciesBackAnimSet(enum Species species);
+void EndMonAnimation(struct Sprite *sprite);
 void LaunchAnimationTaskForFrontSprite(struct Sprite *sprite, enum AnimFunctionIDs frontAnimId);
 void StartMonSummaryAnimation(struct Sprite *sprite, enum AnimFunctionIDs frontAnimId);
 void LaunchAnimationTaskForBackSprite(struct Sprite *sprite, enum BackAnim backAnimSet);

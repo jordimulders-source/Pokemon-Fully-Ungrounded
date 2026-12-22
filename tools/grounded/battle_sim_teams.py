@@ -14,6 +14,8 @@ Gebruik (alleen opnieuw draaien als de pool of de teams veranderen):
    Foto's, klassen en muziek die in Fully Ungrounded niet meer bestaan krijgen een standaardwaarde.
 4. Per gebruikte soort ook types en BST uit de huidige species_info, zodat de sim een soort die niet (meer)
    in de ROM zit kan vervangen door een vergelijkbare (zelfde types, BST het dichtst in de buurt).
+5. Zet ook showcase.party (kant-en-klare teams, met de hand te bewerken) om -> showcase_teams.h. Een onbekende
+   naam is daar een fout; learnsets en abilities controleren: python3 tools/grounded/battle_sim_check.py.
 """
 import os, re, subprocess, sys, glob
 
@@ -21,6 +23,8 @@ REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 OUT_DIR = os.path.join(REPO, 'src/data/battle_sim')
 PARTY_OUT = os.path.join(OUT_DIR, 'ungrounded.party')
 H_OUT = os.path.join(OUT_DIR, 'ungrounded_teams.h')
+SHOW_PARTY = os.path.join(OUT_DIR, 'showcase.party')
+SHOW_OUT = os.path.join(OUT_DIR, 'showcase_teams.h')
 
 
 def pool_ids():
@@ -90,6 +94,7 @@ def main():
     if len(sys.argv) > 1:
         missing = extract(sys.argv[1])
     build_header(missing)
+    build_showcase()
 
 
 def extract(path):
@@ -106,12 +111,12 @@ def extract(path):
     return missing
 
 
-def build_header(missing):
-
+def convert(party, out):
+    """.party -> C (trainerproc), met volgnummers i.p.v. trainer-id's. Geeft (C-tekst, volgorde, vervangen constanten)."""
     cpp = subprocess.run(['arm-none-eabi-cpp', '-I', os.path.join(REPO, 'include'), '-traditional-cpp', '-DMODERN=1', '-'],
-                         input=open(PARTY_OUT).read(), capture_output=True, text=True, check=True).stdout
-    tmp = H_OUT + '.tmp'
-    proc = subprocess.run([os.path.join(REPO, 'tools/trainerproc/trainerproc'), '-o', tmp, '-i', 'src/data/battle_sim/ungrounded.party', '-'],
+                         input=open(party).read(), capture_output=True, text=True, check=True).stdout
+    tmp = '%s.%d.tmp' % (out, os.getpid())
+    proc = subprocess.run([os.path.join(REPO, 'tools/trainerproc/trainerproc'), '-o', tmp, '-i', os.path.relpath(party, REPO), '-'],
                           input=cpp, capture_output=True, text=True)
     if proc.returncode:
         print(proc.stdout, proc.stderr)
@@ -149,6 +154,33 @@ def build_header(missing):
             replaced.append(m.group(0))
             return fallback
         c = re.sub(r'\b' + prefix + r'[A-Z0-9_]+\b', fix, c)
+    return c, order, replaced
+
+
+def write_if_changed(path, new):
+    if not os.path.exists(path) or open(path).read() != new:  # alleen schrijven bij een wijziging
+        open(path, 'w').write(new)
+
+
+def build_showcase():
+    titles = re.findall(r'/\* Title: (.*?) \*/', open(SHOW_PARTY).read())
+    c, order, replaced = convert(SHOW_PARTY, SHOW_OUT)
+    if replaced:
+        sys.exit('showcase.party: onbekende namen: ' + ', '.join(sorted(set(replaced))))
+    if len(titles) != len(order):
+        sys.exit('showcase.party: %d titels voor %d teams' % (len(titles), len(order)))
+    write_if_changed(SHOW_OUT,
+        '// Battle sim: showcase-teams. NIET met de hand aanpassen:\n'
+        '// gegenereerd door tools/grounded/battle_sim_teams.py uit src/data/battle_sim/showcase.party.\n\n'
+        'static const u8 *const sSimShowcaseTitles[] =\n{\n'
+        + ''.join('    COMPOUND_STRING("%s"),\n' % x for x in titles) + '};\n\n'
+        'static const struct Trainer sSimShowcaseTrainers[] =\n{\n' + c.rstrip() + '\n};\n')
+    if os.environ.get('VERBOSE', '1') == '1':
+        print('showcase-teams:', len(order))
+
+
+def build_header(missing):
+    c, order, replaced = convert(PARTY_OUT, H_OUT)
 
     species_used = sorted(set(re.findall(r'\.species = (SPECIES_[A-Z0-9_]+)', c)))
     hints = species_hints(species_used)
@@ -168,8 +200,7 @@ def build_header(missing):
                 f.write('    {%s, %s, %s, %d},\n' % (sp, t1, t2, bst))
         f.write('};\n')
     new = f.getvalue()
-    if not os.path.exists(H_OUT) or open(H_OUT).read() != new:  # alleen schrijven bij een wijziging
-        open(H_OUT, 'w').write(new)
+    write_if_changed(H_OUT, new)
     if os.environ.get('VERBOSE', '1') == '1':
         print('trainers:', len(order), '| niet gevonden in Ungrounded:', missing)
         print('soorten:', len(species_used), '| zonder types/BST:', [s for s in species_used if s not in hints])

@@ -1387,7 +1387,8 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Ability in plaats van Punk Rock: A **Golden Voice** (nieuwe ability, zelfde effect: eigen geluidsmoves x1,3, geluidsmoves tegen haar x0,5), B Oblivious (van het origineel). Met Forewarn als tweede.
   - Learnset: 0 Siren Song · 1 Siren Song, Sweet Kiss, Lick, Pound, Copycat, Gust · 12 Disarming Voice · 16 Covet · 20 Sing · 24 Fake Tears · 28 Snarl · 34 Dazzling Gleam · 40 Lovely Kiss · 46 Nasty Plot · 52 Perish Song · 58 Moonblast.
   - TM's: Calm Mind, Stored Power, Toxic, Drain Punch, Hidden Power, Taunt, Hyper Beam, Light Screen, Protect, Rain Dance, Dazzling Gleam, Return, Psychic, Shadow Ball, Brick Break, Double Team, Reflect, Nasty Plot, Facade, Secret Power, Rest, Trick Room, Dark Pulse, Play Rough, Snarl, Tailwind, Energy Ball, Substitute, Focus Blast, Knock Off, Fake Out, Flash (die van Jynx zonder de Ice-moves, met Fairy, Dark en Tailwind erbij).
-- **Open:** ronde 2 en de animatie; uit ronde 1 (Jordi zei er niets over): categorie, maten, lore en Pokédex.
+- **Ability (Jordi, 22 dec, letterlijk):** "Oblivious". In de ROM en de battle sim: Oblivious / Forewarn, zoals het origineel.
+- **Open:** learnset en TM's van ronde 2 en de animatie; uit ronde 1 (Jordi zei er niets over): categorie, maten, lore en Pokédex.
 
 ### Pincurchin (regional; potloodzee-egel × zeemijn; Electric → Poison/Rock)
 - **Al besloten (9–23 nov; `sprites/pincurchin_regional/SPEC.md`):** "poison/rock"; "hij wordt hybride, lijkend op een soort onderwater mijn"; "blijft pincurchin, geen evolutie"; gladde staafjes als stekels, drie mijnhoorns, Pincurchins eigen gezicht. De gewone Pincurchin zit niet in de game. Geen nieuwe cry.

@@ -188,7 +188,7 @@ def lagoon():
     Z = 900 / d
     gx, gz = (xx - 256) * Z / 90 + 200, Z * 4
     N = lambda cell, seed: noise((160, 512), 1, seed)  # vervangen hieronder door bemonstering in de wereld
-    big = noise((420, 1200), 40, 80); sm = noise((420, 1200), 9, 81); str_ = noise((420, 1200), 5, 82)
+    big = noise((420, 1200), 40, 80); sm = noise((420, 1200), 9, 77); str_ = noise((420, 1200), 5, 82)
     S = lambda t, sx, sz: t[(np.clip(gz * sz, 0, 1e6).astype(int)) % 420, (np.clip(gx * sx + 300, 0, 1e6).astype(int)) % 1200]
     isl = S(big, 1.6, 1.2) + (S(sm, 2.4, 2.4) - .5) * .28
     rip = S(str_, 1.0, 5.0)
@@ -387,7 +387,199 @@ def falls():
 
 
 # ---------------------------------------------------------------- inpakken
-NAMES = ['salt', 'lagoon', 'snow', 'jungle', 'falls', 'duel']
+# ---------------------------------------------------------------- de schermen: New moves!!, New regional forms!!, New evolutions!!, And...
+# Letters: dezelfde blokletters als FULLY UNGROUNDED op het titelscherm. Achtergrond: de snelheidslijnen van het dubbelgevecht (BG3, BG2),
+# elk scherm in een eigen kleur. BG1 wolken of balken, BG0 letters. Namen onder de Pokemon hebben elk een eigen kleur (3-6, 10, 11):
+# de game kleurt ze pas in als de Pokemon er is.
+from titelscherm import G as BLOCK
+BLOCK = dict(BLOCK)
+BLOCK.update({
+    'M': '###.....### ####...#### #####.##### ########### ########### ###.###.### ###..#..### ###.....### ###.....### ###.....### ###.....###',
+    'W': '###.....### ###.....### ###.....### ###.....### ###..#..### ###.###.### ########### ########### #####.##### ####...#### ###.....###',
+    'V': '###..### ###..### ###..### ###..### ###..### ###..### ###..### ###..### .######. ..####.. ..####..',
+    'S': '.######. ######## ###..### ###..... #######. .####### ....#### ....#### ###..### ######## .######.',
+    'I': '###..... ###..... ###..... ###..... ###..... ###..... ###..... ###..... ###..... ###..... ###.....',
+    'T': '######## ######## ..####.. ..####.. ..####.. ..####.. ..####.. ..####.. ..####.. ..####.. ..####..',
+    'P': '#######. ######## ###..### ###..### ###..### ######## #######. ###..... ###..... ###..... ###.....',
+    'A': '..####.. .######. ###..### ###..### ###..### ######## ######## ###..### ###..### ###..### ###..###',
+    'C': '.######. ######## ###..### ###..... ###..... ###..... ###..... ###..... ###..### ######## .######.',
+    '!': '###..... ###..... ###..... ###..... ###..... ###..... ###..... ........ ........ ###..... ###.....',
+    '.': '........ ........ ........ ........ ........ ........ ........ ........ ........ ###..... ###.....'})
+PROMO_NAMES = {'promo_forms': ['Vileplume', 'Poliwrath', 'Altaria', 'Alakazam'],
+               'promo_evos': ['Ledinaut', 'Krassault', 'Shuppetto', 'Krickestro', 'Sunova', 'Dundragoon']}
+PROMO_AT = {'promo_forms': [(60, 77), (180, 77), (60, 149), (180, 149)],
+            'promo_evos': [(42, 77), (120, 77), (198, 77), (42, 149), (120, 149), (198, 149)]}
+
+
+def double(g):
+    """Scale2x: vergroten zonder kartels, hoeken blijven pixelhoeken"""
+    u, d = np.pad(g, ((1, 0), (0, 0)))[:-1], np.pad(g, ((0, 1), (0, 0)))[1:]
+    l, r = np.pad(g, ((0, 0), (1, 0)))[:, :-1], np.pad(g, ((0, 0), (0, 1)))[:, 1:]
+    q = np.zeros((g.shape[0] * 2, g.shape[1] * 2), bool)
+    q[0::2, 0::2] = np.where((l == u) & (l != d) & (u != r), u, g)
+    q[0::2, 1::2] = np.where((u == r) & (u != l) & (r != d), r, g)
+    q[1::2, 0::2] = np.where((d == l) & (d != r) & (l != u), l, g)
+    q[1::2, 1::2] = np.where((r == d) & (r != u) & (d != l), d, g)
+    return q
+
+
+def lettering(text, doubles):
+    out = []
+    for ch in text:
+        if ch == ' ':
+            out.append(np.zeros((11, 5), bool)); continue
+        g = np.array([[q == '#' for q in r] for r in BLOCK[ch].split()])
+        out += [g[:, :np.where(g.any(0))[0].max() + 1], np.zeros((11, 2), bool)]
+    m = np.pad(np.concatenate(out[:-1], 1), 1)
+    for _ in range(doubles):
+        m = double(m)
+    e = 1 << doubles
+    return m[e:-e, e:-e]
+
+
+def grow(m, d):
+    out = m.copy()
+    for a in range(-d, d + 1):
+        for b in range(-d, d + 1):
+            if a * a + b * b <= d * d + 1:
+                out |= np.roll(np.roll(m, a, 0), b, 1)
+    return out
+
+
+TITLE = [(255, 252, 224), (255, 222, 98), (242, 160, 40)]
+
+
+def title(img, text, cx, y, doubles, ids, edge=None):
+    """licht boven, donker onder, donkere rand die onderaan dikker is: zoals op het titelscherm"""
+    l = lettering(text, doubles); h, w = l.shape; x = cx - w // 2
+    print(text, w, 'x', h)
+    m = np.zeros((160, W), bool); m[y:y + h, x:x + w] = l
+    e = edge or 1 << doubles
+    o = grow(m, e)
+    for k in range(1, e + 1):
+        o |= np.roll(o, 1, 0)
+    k = (np.mgrid[0:160, 0:W][0] - y) / h
+    if ids[3]:
+        img[o] = ids[3]
+    img[m] = np.where(k < .3, ids[0], np.where(k < .55, ids[1], ids[2]))[m]
+    return img
+
+
+def promo(name, tones, streak, cloud, parts):
+    back = streaks(7, ((64, 16, .5), (128, 8, .3), (64, 4, .3)), 0, 8)
+    fast = streaks(8, ((64, 4, .6), (128, 2, .5)), .60, 4)
+    mid, top = np.zeros((160, W), int), np.zeros((160, W), int)
+    for t, y0, dbl in parts:
+        title(top, t, 120, y0, dbl, (1, 2, 7, 8))
+    bar = cloud[2]
+    if name in PROMO_AT:                               # balken op BG1, namen op BG0 (voor de Pokemon langs)
+        font = np.array(Image.open(os.path.join(REPO, 'graphics/fonts/latin_normal.png')))
+        for y0 in (77, 149):
+            mid[y0:y0 + 11] = 1; mid[y0] = 2; mid[y0 + 10] = 2
+        for k, (nm, (cx, y0)) in enumerate(zip(PROMO_NAMES[name], PROMO_AT[name])):
+            glyphs = []
+            for ch in nm:                              # het gewone font van de game
+                i = (0xBB + ord(ch) - 65) if ch.isupper() else (0xD5 + ord(ch) - 97)
+                g = font[i // 16 * 16:i // 16 * 16 + 16, i % 16 * 16:i % 16 * 16 + 16] == 1
+                glyphs += [g[:, :np.where(g.any(0))[0].max() + 1], np.zeros((16, 1), bool)]
+            m = np.concatenate(glyphs, 1)[3:min(14, 162 - y0)]
+            full = np.zeros((160, W), bool); x0 = int(cx - m.shape[1] / 2)
+            full[y0 + 1:y0 + 1 + m.shape[0], x0:x0 + m.shape[1]] = m
+            top[grow(full, 1) & (mid == 1)] = 12; top[full] = (3, 4, 5, 6, 10, 11)[k]
+        edge = [bar, mix(bar, (255, 255, 255), .5)]
+    else:                                              # dezelfde wolkenrand als in het gevecht
+        r = np.random.default_rng(12)
+        c = [(k * 16 + r.uniform(-6, 6), y0 + r.uniform(-7, 7), r.uniform(10, 20)) for y0 in (168, -4) for k in range(16)]
+        mid = puffs(160, c, 4, 1, 13, rough=.6, dark=1.0, light_=(0, -.6, .5))
+        edge = grad(cloud, 4)
+    ink = (22, 16, 44)
+    text = TITLE[:2] + [(255, 255, 255)] * 4 + [TITLE[2], ink, ink, (255, 255, 255), (255, 255, 255), bar]
+    return [back, fast, mid, top], [grad(tones, 8), grad(streak, 4), edge, text]
+
+
+def promo_moves():
+    return promo('promo_moves', [(66, 10, 30), (132, 20, 36), (200, 44, 34), (238, 104, 40), (255, 178, 84)], [(255, 196, 70), (255, 230, 140), (255, 250, 220)],
+                 [(110, 26, 46), (78, 16, 40), (50, 10, 32), (28, 6, 22)], [('NEW MOVES!!', 40, 1)])
+
+
+def promo_forms():
+    return promo('promo_forms', [(6, 26, 48), (8, 52, 76), (12, 90, 104), (28, 134, 130), (92, 188, 164)], [(50, 160, 146), (96, 200, 172), (176, 236, 206)],
+                 [(16, 70, 84), (12, 52, 68), (8, 36, 54), (4, 20, 34)], [('NEW REGIONAL FORMS!!', 2, 0)])
+
+
+def promo_evos():
+    return promo('promo_evos', [(16, 8, 46), (36, 16, 84), (66, 32, 132), (104, 56, 178), (160, 108, 220)], [(122, 72, 196), (164, 112, 226), (212, 172, 250)],
+                 [(58, 30, 104), (42, 20, 80), (28, 12, 58), (14, 6, 34)], [('NEW EVOLUTIONS!!', 2, 0)])
+
+
+def sphere(img, cx, cy, r, first, n, seed, bands=0., rough=3., sun=(-.62, -.62, .48)):
+    """bol met licht van linksboven, in n tinten (licht naar donker), met banden of vlekken"""
+    Y, X = np.mgrid[0:160, 0:W].astype(float)
+    x, y = (X - cx) / r, (Y - cy) / r
+    q = x * x + y * y; m = q < 1
+    z = np.sqrt(np.clip(1 - q, 0, 1))
+    v = 1 - np.clip(x * sun[0] + y * sun[1] + z * sun[2], -.15, 1)
+    nz = fbm(160, W, 24, seed) - .5
+    v = v * (n - .6) + nz * rough + bands * np.sin(y * 9 + x * 2.6 + nz * 6)
+    v = v + (BAYER[Y.astype(int) % 4, X.astype(int) % 4] - .5) * .8
+    img[m] = (first + np.clip(np.floor(v), 0, n - 1)).astype(int)[m]
+    return m
+
+
+def ring(img, cx, cy, a, b, tilt, ids, body):
+    """ring om een planeet: eerst alles, dan het deel achter de bol weg"""
+    Y, X = np.mgrid[0:160, 0:W].astype(float)
+    c, s_ = np.cos(tilt), np.sin(tilt)
+    u, v = (X - cx) * c + (Y - cy) * s_, -(X - cx) * s_ + (Y - cy) * c
+    e = np.hypot(u / a, v / b)
+    on = (e > .74) & (e < 1) & (~body | (v > 0))
+    img[on] = np.where(e > .95, ids[2], np.where(e > .88, ids[0], np.where(e > .85, ids[2], ids[1])))[on]
+    return on
+
+
+def promo_space():
+    """And... (zwart), A new type!! met het Cosmic-logo (de ringplaneet), daarna de ruimte zelf. Zelfde soort hemel als het titelscherm."""
+    Y, X = np.mgrid[0:160, 0:W].astype(float)
+    d = BAYER[Y.astype(int) % 4, X.astype(int) % 4] - .5
+    n = fbm(160, W, 64, 21)
+    band = np.exp(-((Y - 78 - 26 * np.sin((X + 30) * 2 * np.pi / W)) / 30) ** 2)      # nevelband, sluit rond op 256
+    v = band * (n * 2.1 - .35) * 7 + d * .9
+    sky = 1 + np.clip(np.floor(v + .6), 0, 7).astype(int)
+    r = np.random.default_rng(5)
+    for k in range(110):
+        x, y, b = r.integers(0, W), r.integers(0, 160), r.random()
+        sky[y, x] = 9 if b > .45 else 10
+        if b > .93:
+            for a_, b_ in ((0, 1), (1, 0), (0, -1), (-1, 0)):
+                sky[(y + a_) % 160, (x + b_) % W] = 11
+            sky[y, x] = 9
+    far = np.zeros((160, W), int)
+    sphere(far, 214, 170, 74, 1, 6, 33, bands=.55, rough=2.2)
+    m = sphere(far, 42, 40, 17, 7, 5, 8, bands=.5, rough=1.2)
+    ring(far, 42, 40, 32, 9, -.42, (12, 13, 14), m)
+    sphere(far, 132, 24, 7, 12, 3, 9, rough=2.)
+    logo = np.zeros((160, W), int)
+    m = sphere(logo, 120, 92, 33, 1, 6, 12, bands=.35, rough=1.4)
+    on = ring(logo, 120, 92, 74, 21, -.42, (7, 8, 9), m)
+    logo[grow(m | on, 2) & ~(m | on)] = 10
+    title(logo, 'COSMIC', 120, 82, 1, (11, 12, 13, 10), 3)
+    top = np.zeros((160, W), int)
+    title(top, 'A NEW TYPE!!', 120, 12, 1, (1, 2, 3, 4))
+    word = lettering('AND...', 1); x0 = 120 - word.shape[1] // 2
+    cols = np.zeros(word.shape, int); cols[word] = 5
+    left = word.shape[1] - (3 * 6 + 2 * 4)
+    for k in range(3):
+        cols[:, left + k * 10:left + k * 10 + 6][word[:, left + k * 10:left + k * 10 + 6]] = 6 + k
+    top[64:64 + word.shape[0], x0:x0 + word.shape[1]] = cols
+    dark = [(6, 7, 24), (12, 12, 40), (22, 18, 60), (36, 26, 84), (54, 36, 110), (78, 50, 138), (108, 70, 164), (144, 100, 190)]
+    P = [dark + [(255, 255, 255), (150, 160, 214), (120, 130, 200)],
+         grad([(176, 236, 232), (84, 176, 200), (40, 104, 160), (24, 54, 112), (10, 20, 56)], 6) + grad([(255, 224, 170), (238, 150, 104), (176, 78, 90), (70, 28, 64)], 5) + [(238, 226, 214), (184, 164, 178), (104, 88, 124)],
+         grad([(150, 176, 255), (88, 108, 214), (56, 64, 144), (34, 40, 100), (18, 20, 60)], 6) + [(255, 255, 255), (196, 204, 250), (112, 122, 200), (10, 10, 32), (255, 255, 255), (232, 236, 255), (176, 186, 240)],
+         TITLE + [(22, 16, 44)] + [(255, 255, 255)] * 4]
+    return [sky, far, logo, top], P
+
+
+NAMES = ['salt', 'lagoon', 'snow', 'jungle', 'falls', 'duel', 'promo_moves', 'promo_forms', 'promo_evos', 'promo_space']
 # laag -> eerste charblock; de lagen staan in één geheugenbeeld van 64 KB (tiles t/m 0xD7FF, tilemaps vanaf screenblock 27)
 def pack_scene(name, layers):
     ram = np.zeros(0x10000, np.uint8)

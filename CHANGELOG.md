@@ -8404,3 +8404,24 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1841] - Hiker van Sielo in de game
 - Jordi leverde het Gemini-model (front + overworld). Magere, actieve hiker met Andes-poncho en getinte huid vervangt de oude Hiker overal: gevecht, kaart en zijn klasse-intro. Overworld met zes nieuwe loopframes en een eigen palet, in de kleuren van de front (versie A met Gemini's bruinere kleuren staat klaar).
 - Recept en omzetscript voor de volgende trainers: `docs/concept/sprites/trainers_sielo/`. Getest in de emulator (aanlopen, intro, gevecht). ROM: ±12 MB vrij.
+
+### [v.0.0.1842] - Overworldproef a/b/c naast elkaar
+- Jordi over c: "gok dat dit de minste van de 3 is". Alle drie ingekort op één vel: `docs/concept/sprites/protagonist/r2/overworld/vel_abc.png`. Advies Claude: a.
+
+### [v.0.0.1843] - Overworlds opnieuw ingekort, armen en handen heel
+- Jordi: "A lijken de schouders en arm afgeknipt?" Dat kwam door het inkorten; versie 2 in `docs/concept/sprites/protagonist/r2/overworld/vel_v2.png`, met ook De Jetlag b met donkere huid.
+
+### [v.0.0.1844] - Overworlds v3: schouders heel, maat gemeten
+- Jordi: "schouders lijken bij A wederom afgekapt"; "zijn alle trainer sprites 20/21?" Vrijwel allemaal 19-21. Nieuwe versie zonder weggehaalde kolommen, lang en kort: `docs/concept/sprites/protagonist/r2/overworld/vel_v3.png`.
+
+### [v.0.0.1845] - Opening: New moves, New regional forms, New evolutions en A new type (22 dec)
+- Jordi: "misschien moeten nog even lekker grappig onszelf gaan prijzen". Rond de battle shots staan nu vijf schermen, alles op de tel van de muziek:
+  - **New moves!!** met Pyrowyrm, Kudoro, Malhydra en Cryomet; daarna de vier aanvallen: Grand Finale, Twin Blades, **Glitch City** (Malhydra, in plaats van Orbiwatch) en **Moonfall** (Cryomet, in plaats van Singulord).
+  - **New regional forms!!**: Altaria, Vileplume, Poliwrath en Alakazam naast hun bekende vorm.
+  - **New evolutions!!**: Ledian, Octillery, Banette, Kricketune, Sunflora en Dunsparce evolueren snel achter elkaar.
+  - **And...** en dan **A new type!!** met het Cosmic-logo (de ringplaneet) groot in beeld, gevolgd door de ruimte: planeten, Orbiwatch en Singulord drijven rond, Sunova komt langzaam van onderen.
+- Letters in de stijl van FULLY UNGROUNDED op het titelscherm (Jordi over de eerste versie: "iets minder AI en iets meer pokemon"); achtergronden met de snelheidslijnen van het dubbelgevecht. De opening duurt nu ±57 seconden (was ±42). Overslaan kan nog steeds overal.
+- Alle vier de getoonde moves zijn nieuw en worden echt geleerd door wie ze doet. Video: `docs/concept/interface/opening/opening_r4.mp4`.
+
+### [v.0.0.1846] - Overworldproef d: opzet van de Hiker
+- Jordi: de grotere sprites komen niet uit Gen 3, "dus dan zijn deze nog niet goed genoeg". Nieuwe prompts en bijlagen met vakken van 16x32 (`docs/concept/sprites/protagonist/PROMPTS.md`).

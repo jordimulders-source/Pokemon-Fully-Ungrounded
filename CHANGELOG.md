@@ -8013,7 +8013,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1758] - Storm Front goedgekeurd
 - Jordi: "Ja, Storm Front is goed zo" (animatie r5). De Swablu-lijn (regional) is daarmee helemaal af.
 
-### [v.0.0.1759] - Pc-wallpapers ronde 2: lichter en ronder
+### [v.0.0.1759] - Realm Trio-thema: versie K, heldhaftiger en lager (22 dec)
+- Jordi over J: "Let op hoge tonen later in het nummer, daarnaast vind ik de akkoordprogressie nog net wat te melancholisch voor zon episch cool uitziend goden trio denk ik. Kijk daar eens naar".
+- Song 641 `MUS_FU_VS_TRIO_K` (`trio_theme.py k`): vorm van J; Em is het enige mineurakkoord (thema Em C, G D, C D, G C-D), na de intro niets boven B5. 0 wegvallende noten, 0 overlopen, piek 116/127. Preview `fu_vs_trio_nieuw_k.mp3`. Wacht op Jordi.
+
+### [v.0.0.1760] - Pc-wallpapers ronde 2: lichter en ronder
 - Jordi over ronde 1: "Vind ze toch minder mooi, beetje te hoekig, te duister".
 - Alle zestien opnieuw getekend: overdag, zachte lichte kleuren en ronde vormen (loofbomen, heuvels, wolken, ronde rotsen). De vakjes zijn nu een lichtere versie van de tekening, met rondere hoeken.
 - Beeld in de game: `docs/concept/interface/menus_r1/pc_wallpapers_r2.png`; ronde 1 blijft bewaard (`pc_wallpapers_r1.png` en `.py`).

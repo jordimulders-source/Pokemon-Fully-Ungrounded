@@ -574,6 +574,7 @@
 #define MUS_FU_VS_TRIO_H             638 // Fully Ungrounded: Battle! Realm Trio H: G met spannender akkoorden (tools/grounded/trio_theme.py)
 #define MUS_FU_VS_TRIO_I             639 // Fully Ungrounded: Battle! Realm Trio I: G met logische akkoorden (tools/grounded/trio_theme.py)
 #define MUS_FU_VS_TRIO_J             640 // Fully Ungrounded: Battle! Realm Trio J: thema 2x, andere fase, terug (tools/grounded/trio_theme.py)
+#define MUS_FU_VS_TRIO_K             641 // Fully Ungrounded: Battle! Realm Trio K: J heldhaftiger en lager (tools/grounded/trio_theme.py)
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

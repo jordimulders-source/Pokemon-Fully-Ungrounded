@@ -8486,6 +8486,19 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 | Octillery | 480 | 500 | 494 | 6 | 96/85/75/118/75/45 | 73,0% → 71,6% |
 | Banette | 455 | 475 | 469 | 6 | 64/115/74/63/71/82 | 82,4% → 81,8% |
 
-### [v.0.0.1861] - Jump Scare 80 -> 60 kracht
+### [v.0.0.1861] - Logo La Banda: hoofd van Coathief
+- Jordi: "het hoofd zou ik graag als logo willen", "die moet je wel gaan hertekenen". Ronde 1 (zes opzetten met het overgetrokken sprite-hoofd) in `docs/concept/logos/la_banda/r1/`; hertekenen gaat via Gemini, prompts in `PROMPTS.md` daar.
+
+### [v.0.0.1862] - Logo La Banda: prompt ronde 2
+- Ronde 1 afgekeurd (Jordi: "iets te overdesigned, meer gta"). Nieuwe Gemini-prompt: een simpel teken zoals de echte teamlogos, in zwart, wit en rood (`docs/concept/logos/la_banda/PROMPTS.md`).
+
+### [v.0.0.1863] - Opening r6: feedback van Jordi (22 dec)
+- "Sick Blik productions presents" groter en in de blokletters van het titelscherm en "New moves!!".
+- Het gras: elke halm buigt nu zelf in de wind (16 beelden, vlaag van links naar rechts, voet staat stil) in plaats van dat het beeld golft. Kost 416 KB ROM.
+- Waterval: Rowmate vaart vooruit, kiepert voorover en gaat kopje onder, met een plons (`Opening_Capsize`).
+- Zoutvlakte: Naclstack erbij, met spiegeling. Ruimte: Cosmodome in plaats van Orbiwatch.
+- Het scherm "Powered by PRET x RHH" blijft (Jordi: "zonder die lui had ik dit nooit kunnen doen").
+
+### [v.0.0.1864] - Jump Scare 80 -> 60 kracht
 - **Jump Scare** (Ghost, fysiek): kracht 80 -> **60**, dus 120 in de eerste beurt (180 met STAB). 30% flinch, 100% accuracy en 10 PP blijven. Zelfde waarde als in Ungrounded (Jordi).
 - Nagemeten, 1v1 met dezelfde sets en seeds: Banette 85% -> 77%, Guarangle 82% -> 73%, Mimikyu 85% -> 76%, Brambleghast 74% -> 62%, Annihilape 86% -> 81%, Shuppetto 79% -> 75%, Dragapult 90% -> 87%.

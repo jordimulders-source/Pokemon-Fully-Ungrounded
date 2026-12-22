@@ -115,3 +115,10 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **In een deur- of grotopening mag niets over de speler heen liggen** (`k.over` uit), anders verdwijnt zijn hoofd als hij ervoor staat.
 - Bit 8 en 9 van de metatile-attributen kiezen de kleur van het meebewegende gras (geel, wit); `SetSieloGrassPalette` in `field_effect_helpers.c`.
 - 's Nachts is de overworld donker (echte klok): voor beelden overdag de uren in `localTimeOffset` verschuiven.
+
+### Hele regio als beta (proto6, 22 dec)
+- **Een plek is één blokje in `wereld.py` + één blok in `sielo_regio.py`**; huizen, borden, mensen en deuren koppelen zichzelf. Niet in `data/maps/` wijzigen. Werkwijze en tabel: `docs/concept/kaarten/proto6/README.md`.
+- **`rondreis.py` na elke wijziging aan verbindingen:** loopt alle uitgangen en deuren in een halve minuut af. Test-ROM met `OW_FLAG_NO_TRAINER_SEE` en `WE_FLAG_NO_ENCOUNTER` op vrije flags (daarna config terugzetten).
+- Soorten altijd toetsen aan de lijst die echt aanstaat (`species_enabled.h`); vormnamen (`_REGIONAL`, `MIMIKYU_DISGUISED`, `CASTFORM_NORMAL`) verschillen.
+- Max 127 kaarten per groep: buitenkaarten en huizen staan in `gMapGroup_SieloWereld` en `gMapGroup_SieloHuizen`.
+- `make` nooit via een pijp naar `head`: die breekt de build af en laat halve `.o`-bestanden achter (daarna "undefined reference"); uitvoer naar een bestand schrijven.

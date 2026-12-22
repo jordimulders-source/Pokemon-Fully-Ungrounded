@@ -30,7 +30,7 @@ v=Image.new('RGB',(X,Y),(38,58,92)); d=ImageDraw.Draw(v); f=ImageFont.truetype('
 def punt(k,u):
     cel=K[k][0]['uit'].get(u); i=KLEIN[k]; V=K[k][0]; ox,oy=C[k][0]-x0-i.width/2,C[k][1]-y0-i.height/2
     if not cel: return C[k][0]-x0,C[k][1]-y0
-    a,b=cel[0]; return ox+min(max((a-V['off'][0])*P,0),i.width),oy+min(max((b-V['off'][1])*P,0),i.height)
+    a,b=cel[0]; return ox+min(max((a+.5)*P,0),i.width),oy+min(max((b+.5)*P,0),i.height)
 L=[]
 for k,q in REG.items():
     for u,z in q['v'].items():
@@ -46,5 +46,5 @@ for k,u,a,b in L:
     p,q=punt(k,u),punt(a,b); d.line([p,q],fill=(20,24,40),width=9); d.line([p,q],fill=(255,214,90),width=5)
     for x,y in (p,q): d.ellipse([x-6,y-6,x+6,y+6],fill=(255,240,190),outline=(20,24,40),width=2)
 for k in KLEIN:
-    x,y=C[k][0]-x0-KLEIN[k].width/2,C[k][1]-y0-KLEIN[k].height/2-19; n=REG[k]['scherm'] if k in REG else k.replace('_',' ').upper(); d.text((x,y),n,font=f,fill='white',stroke_width=2,stroke_fill=(20,24,40))
+    x,y=C[k][0]-x0-KLEIN[k].width/2,C[k][1]-y0-KLEIN[k].height/2-19; n=REG[k]['scherm'] if k in REG and k not in ('discogrot','kratergrot') else k.replace('_',' ').upper(); d.text((x,y),n,font=f,fill='white',stroke_width=2,stroke_fill=(20,24,40))
 v.save(uit); print(v.size,len(KLEIN),'kaarten',len(L),'verbindingen')

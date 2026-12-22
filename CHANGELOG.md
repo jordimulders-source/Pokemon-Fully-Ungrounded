@@ -8317,3 +8317,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Bug hersteld: Pikachu, Koffing, Goomy, Rufflet, Charjabug, Dewpider en Salandit hebben een evolutie die uit de ROM is gehaald; zodra de game die controleerde (ook tijdens gevechten) kwam er een foutscherm. De controles gebruiken nu `IsSpeciesEnabled` (`pokemon.c`, `battle_util.c`, `daycare.c`).
 - Toernooi (`tools/grounded/toernooi/`): ROM draait onder `qemu-arm` in plaats van mGBA (±800 gevechten/s in plaats van ±106), altijd overdag, bredere setzoeker, signature moves verplicht, optie `alle` voor alle 621 soorten en vormen. Uitslag volgt.
 - Correctie op v.0.0.1807: Lunacrim stond te hoog (avondklok, Crimson Moon x1,5) en Pyrowyrm en Cryomet te laag (slechte sets).
+
+### [v.0.0.1822] - Hele regio als beta-wereld (22 dec)
+- Jordi: "bouw verder", "een hele beta wereld bouwen is niks mis mee". Alle plekken van regiokaart v5 staan in de ROM en zijn te voet (en per boot) verbonden: 44 nieuwe plekken bovenop de 10 van v0.0.1801, 63 verbindingen. Overzicht op schaal: `docs/concept/kaarten/proto6/wereld.png`.
+- Nieuw: Woestijndorp, Kratervallei, Hoge pas (met de discogrot, bewegend licht), Cactuswoestijn, Sneeuwtoppen, Kloven, Wijnvallei, Meren, Gletsjer, Havenstad, Waterval, Krimpwereld, Strandstad, Glitch City, Schroothoop, Spooktunnel, Hoog meer, Kleurenberg, Wolken, Ruïnestad, Verlaten ruïnes, League, Psychic tempel, Haven, Galápagos, Nevelwoud, Fairy wereld, Onweersmoeras, Smeltkroes, Tafelberg, Verdronken woud, Diepe jungle, Jungle-afdaling en de routes en grotten ertussen.
+- 78 bewoonde huizen, 53 trainers, 133 items, wilde Pokémon per plek (lv 16–70), gesprekken, borden, Centers en winkels. Alles van Claude en voorlopig.
+- Gyms, League, fabriek en tempel zijn nog op slot. De Hoge pas en de Jungle-afdaling gaan vanaf de Startstad pas open als je er van de andere kant bent geweest.
+- Kaartnamen: 42 oude Hoenn-namen hernoemd. Trainernummers zijn hiermee op. ROM: ±12,1 MB vrij.
+- Tools: `bouwer.py`, `wereld.py`, `overzicht.py`, `sielo_regio.py`, `rondreis.py` (loopt alle 209 overgangen heen en terug, 0 fouten).

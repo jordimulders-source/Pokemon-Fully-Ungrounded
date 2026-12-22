@@ -179,6 +179,8 @@ Reactie Jordi (15 dec): "Ik vind dit een best goede basis, mooie startlocatie oo
 - Nog te doen voor de game (later, als de eerste kaarten gebouwd worden): land/kust/routes uit tegels van 8×8 opbouwen (max. 256 verschillende) en `map.bin` laten wegschrijven; `region_map_layout.h` (plek per vak) en `region_map_sections.json` (namen, Fly-punten).
 
 ## Speelbare testkaarten (22 dec)
+**De hele regiokaart v5 staat nu als snelle schets in de ROM** (54 plekken, verbonden): `kaarten/proto6/README.md`, overzicht `kaarten/proto6/wereld.png`.
+
 Zeven plekken uit het begin van de regio zijn verbonden en speelbaar in de ROM: zie `kaarten/proto5/README.md`. Volgorde en verbindingen zijn voorlopig.
 
 ## Discogrot (22 dec)

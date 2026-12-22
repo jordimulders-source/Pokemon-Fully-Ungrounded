@@ -7879,3 +7879,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1729] - Battle! Trainer, ronde 9: alleen het stukje op 6-7 seconden
 - Jordi: "Laten we puur even dat doen en alles erna nog laten", "Want het nummer wordt te euforisch". De euforische blazers en hoofdmelodie van ronde 8 zijn er weer uit.
 - "een typisch pokemon battle ding, dat er 2 lijnen zijn en dan die tweede net wat hoger afsluit": de herhaling is gelijk aan de eerste lijn, alleen het slot van de blazers is hoger. A (624) D D D, B (625) D E F. 0 weggevallen noten.
+
+### [v.0.0.1730] - Battle! Trainer, ronde 10: verder op intro 9a
+- Jordi: "9a is perfect!", "echt een reguliere trainer battle in gedachten houden, het is dus geen boss fight".
+- Song 624: intro 9a + loop van 46 s (A, B, A', C, groove). Elk deel is twee lijnen, de tweede sluit net wat hoger af. 0 weggevallen noten.

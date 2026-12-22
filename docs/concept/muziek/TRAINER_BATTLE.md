@@ -253,8 +253,25 @@ hoofd melodie"
 "Nja euforisch is een groot woord, het is geeoon een typisch pokemon battle ding, dat er 2 lijnen zijn en dan die tweede net wat hoger
 afsluit"
 
-## 22. Ronde 9 (22 dec): twee lijnen, de tweede sluit net wat hoger af (songs 624–625, `fu_trainer_battle.py`) — wacht op Jordi
+## 22. Ronde 9 (22 dec): twee lijnen, de tweede sluit net wat hoger af (songs 624–625) — **A goedgekeurd: "9a is perfect!"**
 De eerste 6 maten (7,7 s, 188 bpm); alles erna is weggelaten. Lijn 1 = groove op 2,6–5,1 s, lijn 2 = dezelfde groove op 5,1–7,7 s (met toms).
 De stoten zijn in beide lijnen gelijk (Bb, C), alleen de laatste drie verschillen: lijn 1 sluit af op A A A, lijn 2 hoger:
 - **A:** D D D.  **B:** D E F (loopt op).
 0 weggevallen noten. (Een eerdere versie met driestemmige stoten een octaaf hoger is niet gestuurd: veel te groot.)
+
+## 23. Feedback Jordi op ronde 9 (22 dec)
+"Johto trainer battle theme is een goed voorbeeld van het idee wat ik bedoel" / "9a is perfect!" / "Dat is precies waar ik op doelde" /
+"Nu daarmee verder gaan en echt een reguliere trainer battle in gedachten houden, het is dus geen boss fight"
+
+## 24. Ronde 10 (22 dec): een gewoon trainergevecht op intro 9a (song 624, `fu_trainer_battle.py`) — wacht op Jordi
+188 bpm, intro 7,7 s, loop 46 s, 0 weggevallen noten. Elk deel is 2 × 4 maten: lijn 2 herhaalt lijn 1 en sluit hoger af. Gemeten: Emerald
+(`mus_vs_trainer`, maat 10–13 en 14–17) doet hetzelfde: drie maten vrijwel gelijk, slot C# → Bb wordt C# → Eb. Het Johto-thema zit niet in de repo.
+| Deel | tijd | wat |
+|---|---|---|
+| intro | 0:00 | 9a, noot voor noot |
+| A | 0:08 | trompet + strijkers samen, slot D → G |
+| B | 0:18 | vraag en antwoord: intromotief laag op hoorn/trombone, strijkers antwoorden, trompet ertussen |
+| A' | 0:28 | thema op strijkers, tweede melodie op hoorn |
+| C | 0:38 | trompet + hoorn over Bb–C–Dm |
+| groove | 0:49 | de twee groovelijnen van 9a, dan terug naar A (0:54) |
+Geen boss fight: geen bekkens, toms of brede koperakkoorden in A–C, alleen lichte pauk op de eerste tel. Twee melodieën ± even sterk (solo-meting).

@@ -7700,7 +7700,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Kunturay komt boven de wolken uit de zon en duikt brandend; bij Pumakay groeit een kale mijn terug tot bos; bij Yakuray loopt de kaart onder water en gaat de poort van de onderwereld open.
 - Code `src/data/realm_intro.h`, art `tools/grounded/realm_intro.py`, video's in `docs/concept/intros/<naam>/r1/`. Wacht op Jordi.
 
-### [v.0.0.1692] - Rufflet-lijn (regional): Harpiary met Iron Talons in de ROM, lore en Pokédex
+### [v.0.0.1692] - Realm Trio-thema: versies E en F (22 dec)
+- E (song 635 `MUS_FU_VS_TRIO_E`): de stukken van D met doorlopende bas en pauken, na Jordi over D: "Het zijn leuke stukken, maar het voelt niet echt als een geheel meer". Afgekeurd: "Aan het einde van de intro komt er dus een stuk elektrische gitaar maar die kapt gelijk af naar alleen een baslijn. Dat is een beetje een drop teasen die uitblijft. Schrap alles na de intro en begin opnieuw".
+- F (song 636 `MUS_FU_VS_TRIO_F`, `trio_theme.py f`): intro ongewijzigd, alles daarna nieuw; het gitaarloopje van de intro landt direct in een vol gitaarrefrein. 0 overlopen, piek 115/127. Preview `fu_vs_trio_nieuw_f.mp3`. Wacht op Jordi.
+
+### [v.0.0.1693] - Rufflet-lijn (regional): Harpiary met Iron Talons in de ROM, lore en Pokédex
 - Jordi: "Harpiary moet een unieke build tov Braviary zijn, maar idd zelfde stat totaal. Verder prima, bedenk jij maar lore". In de ROM en de battle sim: Keen Eye / Sheer Force → Tough Claws / Stakeout, lv 34, Eaglet / Iron Talon, maten, technische velden, lore en Pokédex.
 - Stats Harpiary nu een trage, gepantserde beuker: 80/135/115/40/85/55 (HP/Atk/Def/SpA/SpD/Spe, 510). Stats, learnsets, TM's en egg moves staan als `// VOORLOPIG` (`POKEMON.md` → Rufflet-lijn).
 - Nieuwe signature **Iron Talons** (Steel, fysiek, 65, 100%, 10 PP; dubbele kracht op de helft van de HP of lager; test `fu_iron_talons.c`) met eigen animatie r1: vier stalen klauwen grijpen, en knijpen door als de kracht verdubbelt. Wacht op Jordi.

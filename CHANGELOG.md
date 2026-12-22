@@ -7351,7 +7351,13 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1611] - Concerto: animatie goedgekeurd
 - Jordi: "Animatie goedgekeurd" (r1). Voorstel learnset en TM's van Krickestro in `POKEMON.md` (open). Geen wijzigingen in de game.
 
-### [v.0.0.1612] - Krickestro compleet: stats, Pokédex, learnset, TM's
+### [v.0.0.1612] - Ledinaut compleet: Last Hope, stats, evolutie, learnset, TM's en Pokédex
+- Jordi: "Jouw advies overnemen".
+- Superhero, 75/130/65/40/110/110 (HP/Atk/Def/SpA/SpD/Spe, 530), 1,7 m / 52,0 kg; Ledian evolueert op lv 38 en leert dan Hero Dive.
+- Nieuwe ability Last Hope: Attack +1 als hij binnenkomt in de beurt waarin een teamgenoot is uitgeschakeld of de beurt erna. Tweede ability naast Iron Fist. Test `test/battle/grounded/fu_last_hope.c`.
+- Learnset tot lv 64 Supernova (met Shooting Star), TM's van Ledian plus Bulk Up, Close Combat, X-Scissor en Fly; Pokédex naar Jordi's lore. Geen `// VOORLOPIG` meer; game en battle sim.
+
+### [v.0.0.1613] - Krickestro compleet: stats, Pokédex, learnset, TM's
 - Jordi: "Alles akkoord".
 - Stats 90/120/80/60/75/105 (HP/Atk/Def/SpA/SpD/Spe, 530), EV Attack 3, 1,7 m / 45,0 kg; Pokédex: "A true maestro of music. Wherever it goes, it starts orchestrating. It can make any Pokémon sing or play music."
 - Learnset: evolutie Concerto · 1 Concerto, Growl, Bide, Struggle Bug, Bug Bite, Disarming Voice · 10 Fury Cutter · 14 Leech Life · 18 Sing · 22 Focus Energy · 26 Slash · 30 X-Scissor · 34 Screech · 42 Play Rough · 46 Bug Buzz · 50 Perish Song · 54 Swords Dance · 58 Hyper Voice · 64 Boomburst.

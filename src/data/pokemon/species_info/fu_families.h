@@ -5559,32 +5559,34 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_LEDINAUT] = // "Ledinaut" (Ledian)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 75,
+        .baseAttack    = 130,
+        .baseDefense   = 65,
+        .baseSpeed     = 110,
+        .baseSpAttack  = 40,
+        .baseSpDefense = 110,
         .types = MON_TYPES(TYPE_BUG, TYPE_COSMIC),
         .catchRate = 45,
         .expYield = 250,
-        .evYield_HP = 1, // VOORLOPIG
+        .evYield_Attack = 3,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 15,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG),
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_IRON_FIST, ABILITY_LAST_HOPE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_RED,
         .speciesName = _("Ledinaut"),
         .cryId = CRY_LEDINAUT,
         .natDexNum = NATIONAL_DEX_LEDINAUT,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .categoryName = _("Superhero"),
+        .height = 17,
+        .weight = 520,
+        .description = COMPOUND_STRING(
+            "The ultimate hero among Ledyba and\n"
+            "Ledian. It has helped so many that\n"
+            "several planets know it. In flight, it\n"
+            "looks just like a shooting star."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,

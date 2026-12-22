@@ -7210,17 +7210,24 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Learnset: 0 en 1 Bone Crusher · 1 Pack Howl, Ice Fang, Fire Fang, Thunder Fang, Crunch, Tackle, Thief, Howl · 4 Sand Attack · 7 Bite · 12 Echoed Voice · 15 Sucker Punch · 18 Hone Claws · 21 Yawn · 24 Poison Fang · 28 Confuse Ray · 32 Jaw Lock · 35 Parting Shot · 38 Snarl · 41 Taunt · 46 Play Rough · 50 Psychic Fangs · 54 Beat Up · 58 Close Combat.
 - TM's: alles van Mightyena plus Close Combat, Bulk Up, Knock Off, Jump Scare. Geen `// VOORLOPIG` meer; game en battle sim.
 
-### [v.0.0.1584] - Hitmongroove: technische velden en nieuwe ability Rhythmic
+### [v.0.0.1584] - Calamity: animatie goedgekeurd
+- Jordi: "nee prima, houd maar zo". Calamity-animatie r3 goedgekeurd. Impyre-lijn: nog open zijn de naam Right of Might, learnsets, TM's en egg moves.
+
+### [v.0.0.1585] - Volugo en Batango: technische velden en voorstellen ronde 1
+- Jordi: "volugo". Technische velden van beide in de ROM en de battle sim: catch rate 45, Medium Fast, Field, 50% vrouwelijk (zoals Emolga), Pokédex-kleur geel (Volugo) en zwart (Batango) in plaats van bruin.
+- Voorstellen (naast elkaar of op een rij, categorie, abilities, stats, maten, signature moves) in `POKEMON.md` → Volugo en Batango (open).
+
+### [v.0.0.1586] - Hitmongroove: technische velden en nieuwe ability Rhythmic
 - Jordi: "Hitmongroove wil ik een ability geven die een +1 stat boost geeft bij elke sound move, ik denk +1 speed, erg leuk in double battles naast iemand die hyper voice doet ofzo, die kan je rhythmic noemen, signature move meer suggesties".
 - Nieuwe ability Rhythmic (`ABILITY_RHYTHMIC` = 342, "Sound moves raise Speed."): Speed +1 na elke sound move die iemand op het veld gebruikt (hijzelf, partner of tegenstander). In de game en de battle sim; test `test/battle/grounded/fu_rhythmic.c`.
 - Technische velden in de ROM en de battle sim (naar Hitmontop): catch rate 45, EXP 182, Medium Fast, 25 cycli, alleen mannelijk, Human-Like, kleur bruin.
 - Voorstellen (stats, evolutie, maten, categorie) en vijf nieuwe ideeën voor de signature move in `POKEMON.md` → Hitmongroove (open).
 
-### [v.0.0.1585] - Batucada: signature move van Hitmongroove met eigen animatie (r1)
+### [v.0.0.1587] - Batucada: signature move van Hitmongroove met eigen animatie (r1)
 - Jordi: "nee rhythmic is de enige ability, batucada goed, bouw animatie". Rhythmic is de enige ability van Hitmongroove.
 - Nieuwe move Batucada (Ground, fysiek, 75, 100%, 10 PP, sound, raakt beide tegenstanders) in de game en de battle sim.
 - Animatie r1: drie trommels met stokken vallen voor de gebruiker neer en spelen een sambaritme, het veld pulseert groen/goud/blauw, muzieknoten en confetti, bij de slotslag barst de grond onder de tegenstanders open. Battlers blijven op hun plek. `data/battle_anim_scripts_fu_batucada.s`, `src/battle_anim_fu_batucada.c`, sprites uit `docs/concept/moves/batucada/maak_sprites.py`, GIF's (beide kanten en een dubbelgevecht) in `docs/concept/moves/batucada/r1/`. Wacht op Jordi.
 
-### [v.0.0.1586] - Hitmongroove: rug lager, lore
+### [v.0.0.1588] - Hitmongroove: rug lager, lore
 - Jordi: "de hitmongroove sprite moet ietsje lager zitten". Rugsprite 5 px lager; `fu_data.json` kan `backPicYOffset` per soort overschrijven.
 - Lore van Jordi vastgelegd; voorstellen voor Pokédex, categorie, evolutie en learnset in `POKEMON.md` → Hitmongroove (open).

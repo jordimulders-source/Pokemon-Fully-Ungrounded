@@ -523,7 +523,11 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Jordi (21 dec, letterlijk):** "grim neigh is alleen voor paarden, dus moet je een nieuwe maken, calamity nieuwe animatie", "en de rest akkoord", "blasphlamous A". In de ROM: nieuwe ability **Right of Might** (naam: Claude; Sp. Atk +1 na een KO, werkt als Grim Neigh) → Blasphlamous Right of Might / Competitive; stats Impyre 55/40/50/75/55/55 (330), Blasphlamous 95/60/85/115/90/65 (510, special en bulky) (HP/Atk/Def/SpA/SpD/Spe), EV Sp. Atk 1/2; maten 0,5 m / 8,0 kg en 1,8 m / 95,0 kg. Eigen animatie Calamity r1 (`data/battle_anim_scripts_fu_l.s`, GIF `docs/concept/moves/calamity/r1/`): donkerrood scherm, Blasphlamous gloeit op, helse dwaallichten naar het doelwit, paarse helvlammen onder het doelwit, drie flitsen rood/geel/lichtblauw (brand, verlamming, bevriezing); wacht op Jordi.
 - **Jordi (21 dec, letterlijk):** "ja is iets aan de lange kant". Calamity r2: 2,9 s i.p.v. 5,8 s (drie vuurballen i.p.v. de rondcirkelende dwaallichten, twee golven helvlammen, snellere fades en flitsen); GIF `docs/concept/moves/calamity/r2/`.
 - **Jordi (21 dec, letterlijk):** "maar je hebt nu dingen geschrapt, hij moest alleen sneller". Calamity r3: alles van r1 terug (vier dwaallichten, drie golven helvlammen, vier vlammen, drie flitsen), alleen sneller: 3,7 s i.p.v. 5,8 s (dwaallichten zweven korter en vliegen 3× zo snel, snellere fades, schud en flitsen); GIF `docs/concept/moves/calamity/r3/`.
-- **Open:** animatie Calamity r3 (Jordi), naam Right of Might (Jordi), learnset, TM's, egg moves.
+- **Jordi (21 dec, letterlijk):** "nee prima, houd maar zo". Calamity r3 goedgekeurd.
+- **Open:** naam Right of Might (Jordi), learnset, TM's, egg moves.
+- **Voorstel learnset (Claude, 22 dec; open).** Beide (zelfde levels): 1 Scratch, 1 Ember, 4 Fake Tears, 8 Fire Spin, 12 Snarl, 15 Spite, 18 Incinerate, 22 Torment, 25 Will-O-Wisp, 28 Burning Jealousy, 31 Nasty Plot, 35 Flamethrower, 39 Dark Pulse, 44 Fire Blast. Alleen Blasphlamous: Calamity bij de evolutie (lv 32), 48 Fiery Wrath, 54 Overheat.
+- **Voorstel TM's (Claude, 22 dec; open, Ungrounded-TM-lijst):** beide Toxic, Hidden Power, Sunny Day, Taunt, Protect, Light Screen, Reflect, Thunder Wave, Return, Double Team, Facade, Secret Power, Rest, Substitute, Baton Pass, Flamethrower, Fire Blast, Will-O-Wisp, Heat Wave, Dark Pulse, Snarl, Nasty Plot, Shadow Siphon, Knock Off, Fake Out, Dig, Rock Smash; alleen Blasphlamous Hyper Beam, Focus Blast, Earth Power, Strength.
+- **Voorstel egg moves (Claude, 22 dec; open):** Parting Shot, Memento, Tickle, Copycat.
 
 ### Mate-lijn (Sipmate → Rowmate; Grass/Water → Grass/Water) — helemaal compleet
 - **Al besloten (16–17 nov, `IDEEEN.md` → Mate-lijn, `sprites/mate/SPEC.md`, `sprites/mate_fase2/SPEC.md`):** Sipmate = mate-kalebas met handen en voeten, masker met aña-aña-hoorntjes, oogholen waar het groen van de bladeren uit komt; Rowmate = kano met een bladerventje dat roeit met twee bombillas als peddels, voorin de yerba, achterin warm water. Lore Rowmate (Jordi, 16 nov, letterlijk): "het ventje zit aan de onderkant vast aan de kalebas en levert uit zijn eigen lichaam wat ongelimiteerd kan bijvullen dus de mate poeder. Water kan die zelf ook creëren, want hij is grass/water"; het ventje was in fase 1 "vooral de drijvende kracht".
@@ -928,6 +932,19 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Genderloos en Mineral zoals Lunatone; 1,5 m / 240,0 kg.
 - **Open:** lore van Jordi, daarna Pokédex; keuzes hierboven; learnset, TM's.
 
+
+### Volugo en Batango (evoluties van Emolga; alle drie Electric/Flying)
+- **Al besloten (22–23 nov, `sprites/emolga_evo/SPEC.md` en `emolga_evo_fase3/SPEC.md`; Jordi, letterlijk):** Volugo "gebaseerd op die extreme sport dat mensen in zo'n pak met vleugels naar beneden duiken en vliegen", "echt in een duikvlucht, adrenaline junkie"; Batango "een normale fruitvampier", "die op zijn kop hangt met de vleugels gesloten". "Emolga krijgt dus 2 evoluties"; "of fase 2 evolved in 3 of naast elkar komen te staan, maar dat is iets voor mij om te bedenken."
+- **Technische velden (Claude, 21 dec):** Medium Fast, Field, 50% en 20 cycli zoals Emolga; catch rate 45; Pokédex-kleur geel (Volugo) en zwart (Batango). In de ROM. EXP en EV's volgen na de stats.
+- **Emolga in de repo:** 55/75/60/75/60/103 (428, HP/Atk/Def/SpA/SpD/Spe), Static / Motor Drive, 0,4 m / 5,0 kg, geen evolutie.
+- **Voorstellen ronde 1 (Claude, 21 dec; keuze open):**
+  - Evolutie: A naast elkaar (Emolga lv 32 overdag → Volugo, 's nachts → Batango), B op een rij (Emolga lv 28 → Volugo, lv 44 's nachts → Batango). Advies: A.
+  - Categorie: Volugo "Wingsuit", Batango "Fruit Vampire".
+  - Abilities Volugo: A Reckless / Motor Drive, B nieuwe ability Adrenaline (werknaam: Speed +1 zodra zijn HP onder de helft komt) / Motor Drive. Abilities Batango: A Cheek Pouch / Static (berry eten geneest extra), B Harvest / Static. Advies: overal A.
+  - Stats (HP/Atk/Def/SpA/SpD/Spe), bij naast elkaar: Volugo 70/120/60/65/65/130 (510, snel en breekbaar), Batango 90/60/80/115/90/75 (510, special, heelt zichzelf). Bij op een rij: Volugo 65/105/60/65/60/125 (480), Batango 95/65/85/120/95/80 (540).
+  - Signature Volugo: Terminal Velocity (Flying, fysiek, sterker naarmate hij sneller is dan het doelwit, zoals Electro Ball). Signature Batango: Blood Orange (Grass, special, 80/100, heelt de helft van de schade).
+  - Maten: Volugo 1,2 m / 14,0 kg, Batango 1,5 m / 20,0 kg.
+- **Open:** lore van Jordi, daarna Pokédex; keuzes hierboven; learnset, TM's.
 
 ### Hitmongroove (evolutie van Hitmontop, capoeira; Fighting/Ground)
 - **Al besloten (5–7 nov, `IDEEEN.md` → Hitmontop-evolutie, `sprites/hitmontop_evo/SPEC.md`; Jordi, letterlijk):** gewone evolutie van Hitmontop, geen regional form: "zijn japanse naam is zelfs capoeira gebaseerd, dus we gaan hem alleen evolven". Hoorn: "een veel kleiner onderdeel, niet meer functioneel, want de evolutie is zo goed geworden met handen en voeten dat het niet meer nodig is". Type: "dark vind ik niet passen. Ik denk ground het beste omdat die telkens aan de grond zit".

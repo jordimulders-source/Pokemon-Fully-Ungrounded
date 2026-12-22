@@ -5,19 +5,29 @@
 //   maat 2  sterrennacht: de aarde groeit omhoog tot haar berg (de gesteentebanden van haar eigen palet)
 //   maat 3  'pacha' is ook tijd: nacht -> dageraad -> dag; de banden lichten van onder naar boven op, de berg ademt en
 //           op de akkers bloeien cantuta's open
-//   maat 4  de drie treden van de chakana achter haar top: goud, groen, blauw (de drie werelden van het Realm Trio, zelfde
-//           volgorde als haar gevechtsanimatie), dan licht
+//   maat 4  de berg IS Mamallpa: barsten langs haar omtrek, het gesteente brokkelt af, haar armen komen omhoog, de sneeuw
+//           glijdt van haar kap en in de schaduw gaan haar ogen langzaam open. Achter haar de drie treden van de chakana:
+//           goud, groen, blauw (de drie werelden van het Realm Trio, zelfde volgorde als haar gevechtsanimatie), dan licht
 // Art en paletten: tools/grounded/mamallpa_intro.py.
 
 #include "mamallpa_intro_pal.h"
 
 static const u32 sMamallpa_SkyTiles[] = INCGFX_U32("graphics/battle_transitions/mamallpa_sky.png", ".4bpp.smol");
 static const u32 sMamallpa_MountainTiles[] = INCGFX_U32("graphics/battle_transitions/mamallpa_mountain.png", ".4bpp.smol");
-static const u32 sMamallpa_LandTiles[] = INCGFX_U32("graphics/battle_transitions/mamallpa_land.png", ".4bpp.smol");
+static const u32 sMamallpa_FarTiles[] = INCGFX_U32("graphics/battle_transitions/mamallpa_far.png", ".4bpp.smol");
 static const u32 sMamallpa_SkyMap[] = INCGFX_U32("graphics/battle_transitions/mamallpa_sky_map.bin", ".smolTM");
 static const u32 sMamallpa_FarMap[] = INCGFX_U32("graphics/battle_transitions/mamallpa_far_map.bin", ".smolTM");
 static const u32 sMamallpa_MountainMap[] = INCGFX_U32("graphics/battle_transitions/mamallpa_mountain_map.bin", ".smolTM");
 static const u32 sMamallpa_LandMap[] = INCGFX_U32("graphics/battle_transitions/mamallpa_land_map.bin", ".smolTM");
+// maat 4: tilemaps (32x20) en per tile wanneer hij verandert (barst, dan zij); wordt tijdens het spelen in BG1 geschreven
+static const u16 sMamallpa_CrackMap[] = INCBIN_U16("graphics/battle_transitions/mamallpa_crack_map.bin");
+static const u16 sMamallpa_LowMap[] = INCBIN_U16("graphics/battle_transitions/mamallpa_low_map.bin");       // armen nog laag
+static const u16 sMamallpa_NoArmMap[] = INCBIN_U16("graphics/battle_transitions/mamallpa_noarm_map.bin");   // armen zijn sprites
+static const u8 sMamallpa_Reveal[] = INCBIN_U8("graphics/battle_transitions/mamallpa_reveal.bin");
+static const u8 sMamallpa_ArmLeftGfx[] = INCGFX_U8("graphics/battle_transitions/mamallpa_arm_left.png", ".4bpp");
+static const u8 sMamallpa_ArmRightGfx[] = INCGFX_U8("graphics/battle_transitions/mamallpa_arm_right.png", ".4bpp");
+static const u8 sMamallpa_LidsGfx[] = INCGFX_U8("graphics/battle_transitions/mamallpa_lids.png", ".4bpp");
+static const u8 sMamallpa_RockGfx[] = INCGFX_U8("graphics/battle_transitions/mamallpa_rock.png", ".4bpp");
 static const u8 sMamallpa_SunGfx[] = INCGFX_U8("graphics/battle_transitions/mamallpa_sun.png", ".4bpp");
 static const u8 sMamallpa_FlowerGfx[] = INCGFX_U8("graphics/battle_transitions/mamallpa_flower.png", ".4bpp");
 static const u8 sMamallpa_PetalGfx[] = INCGFX_U8("graphics/battle_transitions/mamallpa_petal.png", ".4bpp");
@@ -25,13 +35,30 @@ static const u8 sMamallpa_PetalGfx[] = INCGFX_U8("graphics/battle_transitions/ma
 #define MM_TAG_SUN    0x7B01
 #define MM_TAG_FLOWER 0x7B02
 #define MM_TAG_PETAL  0x7B03
+#define MM_TAG_ARM_L  0x7B04
+#define MM_TAG_ARM_R  0x7B05
+#define MM_TAG_LIDS   0x7B06
+#define MM_TAG_ROCK   0x7B07
 #define MM_PETALS     14
-#define MM_OBJPAL     13    // OBJ-paletten 13-15 (de kaartsprites zijn dan verborgen)
+#define MM_ROCKS      20
+#define MM_OBJPAL_BODY 10   // haar lijf (armen), = BG-palet 4
+#define MM_OBJPAL_FACE 11   // oogleden, = BG-palet 5
+#define MM_OBJPAL_ROCK 12
+#define MM_OBJPAL_SNOW 9
+#define MM_OBJPAL     13    // zon, cantuta, lila (de kaartsprites zijn dan weg)
+#define MM_BGPAL_BODY 4
+#define MM_BGPAL_FACE 5
+#define MM_BGPAL_CRACK 6    // de berg, met kleur 4 als gloed
+#define MM_HER_X      23    // haar model (199 breed) op de berg
+#define MM_ARM_LOW    11    // zoveel lager liggen de armen in sMamallpa_LowMap
 
 #define MM_BEAT(n)    (((n) * 7645) >> 8)   // 120 bpm bij 59,73 beelden per seconde
 #define MM_CLOSED     MM_BEAT(3) + 16       // chakana dicht: laden
 #define MM_SUN_Y      51                    // eindstand van de zon = midden van de chakana
 #define MM_TILT       14                    // zover kijkt de camera aan het eind van maat 3 omhoog (dan past het hele kruis)
+#define MM_REVEAL     (MM_BEAT(10) + 14)    // de eerste barst
+#define MM_ARMS       (MM_REVEAL + 60)      // armen komen omhoog (alle tiles eromheen zijn dan van haar)
+#define MM_EYES       (MM_REVEAL + 104)     // ogen gaan open
 #define MM_BLANK_ROW  200                   // lege rij in elke tilemap
 
 enum { MM_BG_SKY, MM_BG_FAR, MM_BG_MOUNTAIN, MM_BG_LAND, MM_BG_COUNT };
@@ -42,9 +69,11 @@ struct MamallpaIntro
     u16 lines[2][DISPLAY_HEIGHT + 1] ALIGNED(4);   // [0] opbouw, [1] wat de HBlank-DMA leest
     u16 field[PLTT_SIZE / 2];                      // kleuren van de kaart bij de start
     s16 fieldY2[MAX_SPRITES];
-    bool8 ours[MAX_SPRITES];
     u8 flowers[ARRAY_COUNT(sMamallpaFlowers)];
     u8 petals[MM_PETALS];
+    u8 rocks[MM_ROCKS];
+    u8 arms[3];
+    u8 lids[2];
     u8 sun;
     u8 state, loadStep;
     u8 lineMode;
@@ -222,6 +251,22 @@ static void Mamallpa_Palettes(s32 t)
     Mamallpa_TintColors(BG_PLTT_ID(MM_BG_MOUNTAIN) + 8, 8, k, RGB(8, 16, 31));
     Mamallpa_TintColors(BG_PLTT_ID(MM_BG_LAND) + 1, 15, k, RGB(8, 16, 31));
 
+    // haar eigen paletten volgen de lichtpulsen van de berg; de barsten gloeien
+    CpuCopy16(&gPlttBufferFaded[BG_PLTT_ID(MM_BG_MOUNTAIN)], &gPlttBufferFaded[BG_PLTT_ID(MM_BGPAL_CRACK)], PLTT_SIZE_4BPP);
+    CpuCopy16(&gPlttBufferFaded[BG_PLTT_ID(MM_BG_MOUNTAIN)], &gPlttBufferFaded[OBJ_PLTT_ID(MM_OBJPAL_ROCK)], PLTT_SIZE_4BPP);
+    gPlttBufferFaded[BG_PLTT_ID(MM_BGPAL_CRACK) + 4] = Tapu_Blend(RGB(31, 20, 4), RGB(31, 31, 22), 8 + Sin((t * 9) & 0xFF, 7));
+    // brokken (kleur 1-3): steen in de roze/rode tinten; de sneeuwbrokken houden kleur 1-3 van de berg
+    gPlttBufferFaded[OBJ_PLTT_ID(MM_OBJPAL_ROCK) + 1] = gPlttBufferFaded[BG_PLTT_ID(MM_BG_MOUNTAIN) + 8];
+    gPlttBufferFaded[OBJ_PLTT_ID(MM_OBJPAL_ROCK) + 2] = gPlttBufferFaded[BG_PLTT_ID(MM_BG_MOUNTAIN) + 6];
+    gPlttBufferFaded[OBJ_PLTT_ID(MM_OBJPAL_ROCK) + 3] = gPlttBufferFaded[BG_PLTT_ID(MM_BG_MOUNTAIN) + 7];
+    CpuCopy16(&gPlttBufferFaded[BG_PLTT_ID(MM_BG_MOUNTAIN)], &gPlttBufferFaded[OBJ_PLTT_ID(MM_OBJPAL_SNOW)], PLTT_SIZE_4BPP);
+    CpuCopy16(sMamallpaPal_Body, &gPlttBufferFaded[BG_PLTT_ID(MM_BGPAL_BODY)], PLTT_SIZE_4BPP);
+    CpuCopy16(sMamallpaPal_Face, &gPlttBufferFaded[BG_PLTT_ID(MM_BGPAL_FACE)], PLTT_SIZE_4BPP);
+    Mamallpa_TintColors(BG_PLTT_ID(MM_BGPAL_BODY), 32, Mamallpa_Pulse(t, MM_BEAT(12), 7, 34), RGB(31, 25, 6));
+    Mamallpa_TintColors(BG_PLTT_ID(MM_BGPAL_BODY), 32, Mamallpa_Pulse(t, MM_BEAT(13), 6, 34), RGB(12, 31, 12));
+    Mamallpa_TintColors(BG_PLTT_ID(MM_BGPAL_BODY), 16, Mamallpa_Pulse(t, MM_BEAT(14), 6, 34), RGB(8, 16, 31));   // het gezicht niet: de ogen
+    CpuCopy16(&gPlttBufferFaded[BG_PLTT_ID(MM_BGPAL_BODY)], &gPlttBufferFaded[OBJ_PLTT_ID(MM_OBJPAL_BODY)], 2 * PLTT_SIZE_4BPP);
+
     CpuCopy16(sMamallpaPal_Sun, &gPlttBufferFaded[OBJ_PLTT_ID(MM_OBJPAL)], PLTT_SIZE_4BPP);
     if (t >= MM_BEAT(12))   // de zon gaat op in het licht (alleen BG3 zit in de blend, anders worden de bloemen mee wit)
         Mamallpa_TintColors(OBJ_PLTT_ID(MM_OBJPAL), 16, sMM->bldy / 2 + (t >= MM_BEAT(15) ? sMM->bldy / 2 : 0), RGB_WHITE);
@@ -238,15 +283,37 @@ static void Mamallpa_Palettes(s32 t)
             white = 16;
             color = Tapu_Blend(RGB_WHITE, RGB_BLACK, (t - MM_BEAT(16) - 2) * 16 / 12);
         }
-        Mamallpa_TintColors(0, BG_PLTT_ID(MM_BG_COUNT), white, color);
-        Mamallpa_TintColors(OBJ_PLTT_ID(MM_OBJPAL), 3 * 16, white, color);
+        Mamallpa_TintColors(0, BG_PLTT_ID(MM_BGPAL_CRACK + 1), white, color);
+        Mamallpa_TintColors(OBJ_PLTT_ID(MM_OBJPAL_SNOW), 7 * 16, white, color);
     }
 }
 
 // ---------------------------------------------------------------- sprites
 static const struct OamData sOam_MamallpaSun = {.shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64), .priority = 3, .paletteNum = MM_OBJPAL};
 static const struct OamData sOam_MamallpaFlower = {.shape = SPRITE_SHAPE(16x16), .size = SPRITE_SIZE(16x16), .priority = 0, .paletteNum = MM_OBJPAL + 1};
-static const struct OamData sOam_MamallpaPetal = {.shape = SPRITE_SHAPE(8x8), .size = SPRITE_SIZE(8x8), .priority = 0, .paletteNum = MM_OBJPAL + 1};
+static const struct OamData sOam_MamallpaPetal = {.shape = SPRITE_SHAPE(8x8), .size = SPRITE_SIZE(8x8), .priority = 2, .paletteNum = MM_OBJPAL + 1};
+
+// armen en oogleden: prioriteit 1 = voor de berg, achter de akkers
+static const struct OamData sOam_MamallpaArm = {.shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64), .priority = 1, .paletteNum = MM_OBJPAL_BODY};
+static const struct OamData sOam_MamallpaArmSide = {.shape = SPRITE_SHAPE(32x64), .size = SPRITE_SIZE(32x64), .priority = 1, .paletteNum = MM_OBJPAL_BODY};
+static const struct OamData sOam_MamallpaLid = {.shape = SPRITE_SHAPE(16x16), .size = SPRITE_SIZE(16x16), .priority = 1, .paletteNum = MM_OBJPAL_FACE};
+static const struct OamData sOam_MamallpaRock = {.shape = SPRITE_SHAPE(8x8), .size = SPRITE_SIZE(8x8), .priority = 1, .paletteNum = MM_OBJPAL_ROCK};
+
+static const union AnimCmd sAnim_Mamallpa0[] = {ANIMCMD_FRAME(0, 1), ANIMCMD_END};
+static const union AnimCmd sAnim_Mamallpa1[] = {ANIMCMD_FRAME(1, 1), ANIMCMD_END};
+static const union AnimCmd sAnim_Mamallpa4[] = {ANIMCMD_FRAME(4, 1), ANIMCMD_END};
+static const union AnimCmd sAnim_Mamallpa8[] = {ANIMCMD_FRAME(8, 1), ANIMCMD_END};
+static const union AnimCmd sAnim_Mamallpa12[] = {ANIMCMD_FRAME(12, 1), ANIMCMD_END};
+static const union AnimCmd sAnim_Mamallpa16[] = {ANIMCMD_FRAME(16, 1), ANIMCMD_END};
+static const union AnimCmd sAnim_Mamallpa20[] = {ANIMCMD_FRAME(20, 1), ANIMCMD_END};
+static const union AnimCmd sAnim_Mamallpa64[] = {ANIMCMD_FRAME(64, 1), ANIMCMD_END};
+static const union AnimCmd *const sAnims_MamallpaArmMain[] = {sAnim_Mamallpa0};
+static const union AnimCmd *const sAnims_MamallpaArmSide[] = {sAnim_Mamallpa64};
+static const union AnimCmd *const sAnims_MamallpaRock[] = {sAnim_Mamallpa0, sAnim_Mamallpa1};
+static const union AnimCmd *const sAnims_MamallpaLids[] =   // per oog: dicht, half, bijna open
+{
+    sAnim_Mamallpa0, sAnim_Mamallpa4, sAnim_Mamallpa8, sAnim_Mamallpa12, sAnim_Mamallpa16, sAnim_Mamallpa20
+};
 
 static const union AnimCmd sAnim_MamallpaFlower[] =
 {
@@ -282,8 +349,37 @@ static const struct SpriteTemplate sTemplate_MamallpaPetal =
     .tileTag = MM_TAG_PETAL, .paletteTag = TAG_NONE, .oam = &sOam_MamallpaPetal, .anims = sAnims_MamallpaPetal,
     .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy,
 };
+static const struct SpriteTemplate sTemplate_MamallpaArmLeft =
+{
+    .tileTag = MM_TAG_ARM_L, .paletteTag = TAG_NONE, .oam = &sOam_MamallpaArm, .anims = sAnims_MamallpaArmMain,
+    .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy,
+};
+static const struct SpriteTemplate sTemplate_MamallpaArmRight =
+{
+    .tileTag = MM_TAG_ARM_R, .paletteTag = TAG_NONE, .oam = &sOam_MamallpaArm, .anims = sAnims_MamallpaArmMain,
+    .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy,
+};
+static const struct SpriteTemplate sTemplate_MamallpaArmRightSide =
+{
+    .tileTag = MM_TAG_ARM_R, .paletteTag = TAG_NONE, .oam = &sOam_MamallpaArmSide, .anims = sAnims_MamallpaArmSide,
+    .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy,
+};
+static const struct SpriteTemplate sTemplate_MamallpaLid =
+{
+    .tileTag = MM_TAG_LIDS, .paletteTag = TAG_NONE, .oam = &sOam_MamallpaLid, .anims = sAnims_MamallpaLids,
+    .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy,
+};
+static const struct SpriteTemplate sTemplate_MamallpaRock =
+{
+    .tileTag = MM_TAG_ROCK, .paletteTag = TAG_NONE, .oam = &sOam_MamallpaRock, .anims = sAnims_MamallpaRock,
+    .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy,
+};
 static const struct SpriteSheet sSheets_Mamallpa[] =
 {
+    {sMamallpa_ArmLeftGfx, sizeof(sMamallpa_ArmLeftGfx), MM_TAG_ARM_L},
+    {sMamallpa_ArmRightGfx, sizeof(sMamallpa_ArmRightGfx), MM_TAG_ARM_R},
+    {sMamallpa_LidsGfx, sizeof(sMamallpa_LidsGfx), MM_TAG_LIDS},
+    {sMamallpa_RockGfx, sizeof(sMamallpa_RockGfx), MM_TAG_ROCK},
     {sMamallpa_SunGfx, sizeof(sMamallpa_SunGfx), MM_TAG_SUN},
     {sMamallpa_FlowerGfx, sizeof(sMamallpa_FlowerGfx), MM_TAG_FLOWER},
     {sMamallpa_PetalGfx, sizeof(sMamallpa_PetalGfx), MM_TAG_PETAL},
@@ -291,13 +387,111 @@ static const struct SpriteSheet sSheets_Mamallpa[] =
 
 static u8 Mamallpa_CreateSprite(const struct SpriteTemplate *template, s32 x, s32 y, u32 subpriority)
 {
-    u32 id;
     if (GetSpriteTileStartByTag(template->tileTag) == 0xFFFF)   // geen OBJ-ruimte: dan zonder deze sprite
         return MAX_SPRITES;
-    id = CreateSprite(template, x, y, subpriority);
-    if (id < MAX_SPRITES)
-        sMM->ours[id] = TRUE;
-    return id;
+    return CreateSprite(template, x, y, subpriority);
+}
+
+// maat 4: de berg wordt Mamallpa. Eerst de tiles (barst -> zij), dan komen haar armen los als sprites
+static void Mamallpa_RevealTiles(s32 t)
+{
+    static const u16 sEyeStep = 6;
+    u16 *map = (u16 *)BG_SCREEN_ADDR(30);
+    s32 age = t - MM_REVEAL, i, x, y;
+
+    if (age < 0)
+        return;
+    if (sMM->last <= MM_REVEAL + 120)
+    {
+        for (i = 0; i < 32 * 20; i++)
+        {
+            if (age >= sMamallpa_Reveal[i * 2 + 1])
+                map[i] = (t >= MM_ARMS) ? sMamallpa_NoArmMap[i] : sMamallpa_LowMap[i];
+            else if (age >= sMamallpa_Reveal[i * 2])
+                map[i] = sMamallpa_CrackMap[i];
+        }
+        CpuCopy16(&map[19 * 32], &map[20 * 32], 32 * 2);   // rij 20 = rij 19, tegen het schudden
+    }
+
+    if (t >= MM_ARMS)
+    {
+        // omhoog met een kleine doorzwaai, daarna zweven ze zacht op haar adem
+        s32 k = Mamallpa_EaseOut(t, MM_ARMS, 34), a = t - MM_ARMS;
+        s32 left = Mamallpa_Lerp(MM_ARM_LOW, -3, k), right = Mamallpa_Lerp(MM_ARM_LOW, -2, Mamallpa_EaseOut(t, MM_ARMS + 6, 34));
+        if (a > 34)
+        {
+            left += Sin(((a - 34) * 3) & 0xFF, 2);
+            right += Sin(((a - 34) * 3 + 40) & 0xFF, 2);
+        }
+        if (sMM->arms[0] == MAX_SPRITES)
+        {
+            sMM->arms[0] = Mamallpa_CreateSprite(&sTemplate_MamallpaArmLeft, MM_HER_X + 32, 0, 6);
+            sMM->arms[1] = Mamallpa_CreateSprite(&sTemplate_MamallpaArmRight, MM_HER_X + 66 + 32, 0, 6);
+            sMM->arms[2] = Mamallpa_CreateSprite(&sTemplate_MamallpaArmRightSide, MM_HER_X + 66 + 64 + 16, 0, 6);
+        }
+        y = MAMALLPA_PEAK_Y + 60 + 32 + sMM->mountainOff;
+        for (i = 0; i < 3; i++)
+            if (sMM->arms[i] < MAX_SPRITES)
+                gSprites[sMM->arms[i]].y = y + (i == 0 ? left - 6 : right);   // blok links begint 6 px hoger
+    }
+
+    // oogleden: dicht zodra haar kap er staat, dan langzaam open
+    if (age >= 66 && t < MM_EYES + 3 * sEyeStep)
+    {
+        u32 frame = max(t - MM_EYES + sEyeStep, 0) / sEyeStep;
+        for (i = 0; i < 2; i++)
+        {
+            x = MM_HER_X + (i == 0 ? 70 : 88) + 8;
+            y = MAMALLPA_PEAK_Y + (i == 0 ? 28 : 27) + 8;
+            if (sMM->lids[i] == MAX_SPRITES)
+                sMM->lids[i] = Mamallpa_CreateSprite(&sTemplate_MamallpaLid, x, y, 8);
+            if (sMM->lids[i] < MAX_SPRITES)
+            {
+                struct Sprite *sprite = &gSprites[sMM->lids[i]];
+                sprite->y = y + sMM->mountainOff;
+                sprite->invisible = (age < 71);   // staat klaar; de tiles eronder komen op 72 (mamallpa_intro.py)
+                StartSpriteAnimIfDifferent(sprite, i * 3 + min(frame, 2));
+            }
+        }
+    }
+    else if (t >= MM_EYES + 3 * sEyeStep)
+    {
+        for (i = 0; i < 2; i++)
+            if (sMM->lids[i] < MAX_SPRITES)
+                gSprites[sMM->lids[i]].invisible = TRUE;
+    }
+
+    // brokken steen, en als laatste de sneeuw van haar kap
+    for (i = 0; i < MM_ROCKS; i++)
+    {
+        bool32 snow = (i >= 13);
+        s32 start = snow ? 62 + (i - 13) * 3 : 16 + i * 4, a = age - start, dir;
+        if (a < 0 || a > 60)
+        {
+            if (sMM->rocks[i] < MAX_SPRITES)
+                gSprites[sMM->rocks[i]].invisible = TRUE;
+            continue;
+        }
+        x = snow ? 88 + ((i * 29) & 63) : 24 + ((i * 53) % 192);
+        y = snow ? 44 + ((i * 7) & 15) : 78 + ((i * 11) & 31);
+        dir = (x < MAMALLPA_PEAK_X) ? -1 : 1;
+        if (sMM->rocks[i] == MAX_SPRITES)
+        {
+            sMM->rocks[i] = Mamallpa_CreateSprite(&sTemplate_MamallpaRock, x, y, 4);
+            if (sMM->rocks[i] < MAX_SPRITES)
+            {
+                StartSpriteAnim(&gSprites[sMM->rocks[i]], i & 1);
+                if (snow)
+                    gSprites[sMM->rocks[i]].oam.paletteNum = MM_OBJPAL_SNOW;
+            }
+        }
+        if (sMM->rocks[i] < MAX_SPRITES)
+        {
+            gSprites[sMM->rocks[i]].x = x + dir * a * (2 + (i % 3)) / 5;
+            gSprites[sMM->rocks[i]].y = y + sMM->mountainOff - a / 2 + a * a / 14;
+            gSprites[sMM->rocks[i]].invisible = (gSprites[sMM->rocks[i]].y > DISPLAY_HEIGHT);
+        }
+    }
 }
 
 static void Mamallpa_UpdateSprites(s32 t)
@@ -346,21 +540,6 @@ static void Mamallpa_UpdateSprites(s32 t)
     }
 }
 
-// alles wat niet van ons is blijft weg. Alleen de sprites: ObjectEvent.invisible blijft ongemoeid, dus na het gevecht
-// staat iedereen er weer
-static void Mamallpa_HideFieldSprites(void)
-{
-    u32 i;
-    for (i = 0; i < MAX_SPRITES; i++)
-    {
-        if (gSprites[i].inUse && !sMM->ours[i])
-        {
-            gSprites[i].invisible = TRUE;
-            gSprites[i].callback = SpriteCallbackDummy;
-        }
-    }
-}
-
 // ---------------------------------------------------------------- de drie delen
 static void Mamallpa_FieldScene(s32 t)
 {
@@ -389,6 +568,9 @@ static bool32 Mamallpa_Load(void)
     {
     case 0:
         CpuFill16(RGB_BLACK, gPlttBufferFaded, PLTT_SIZE);
+        // alle kaartsprites weg (alle OBJ-ruimte voor ons). ObjectEvent blijft ongemoeid: na het gevecht maakt de kaart
+        // haar sprites opnieuw aan en staat iedereen er weer
+        ResetSpriteData();
         sMM->lineMode = MM_LINES_NONE;
         sMM->bldcnt = 0;
         sMM->bldy = 0;
@@ -401,7 +583,7 @@ static bool32 Mamallpa_Load(void)
         DecompressDataWithHeaderVram(sMamallpa_MountainTiles, (void *)BG_CHAR_ADDR(1));
         break;
     case 3:
-        DecompressDataWithHeaderVram(sMamallpa_LandTiles, (void *)BG_CHAR_ADDR(2));
+        DecompressDataWithHeaderVram(sMamallpa_FarTiles, (void *)BG_CHAR_ADDR(3));
         break;
     case 4:
         DecompressDataWithHeaderVram(sMamallpa_SkyMap, (void *)BG_SCREEN_ADDR(28));
@@ -413,9 +595,9 @@ static bool32 Mamallpa_Load(void)
         break;
     default:
         SetGpuReg(REG_OFFSET_BG3CNT, BGCNT_PRIORITY(3) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(28) | BGCNT_16COLOR | BGCNT_TXT256x256);
-        SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(2) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(29) | BGCNT_16COLOR | BGCNT_TXT256x256);
+        SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(2) | BGCNT_CHARBASE(3) | BGCNT_SCREENBASE(29) | BGCNT_16COLOR | BGCNT_TXT256x256);
         SetGpuReg(REG_OFFSET_BG1CNT, BGCNT_PRIORITY(1) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(30) | BGCNT_16COLOR | BGCNT_TXT256x256);
-        SetGpuReg(REG_OFFSET_BG0CNT, BGCNT_PRIORITY(0) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(31) | BGCNT_16COLOR | BGCNT_TXT256x256);
+        SetGpuReg(REG_OFFSET_BG0CNT, BGCNT_PRIORITY(0) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(31) | BGCNT_16COLOR | BGCNT_TXT256x256);
         SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_BG_ALL_ON | DISPCNT_OBJ_ON);
         sMM->landscape = TRUE;
         return TRUE;
@@ -442,13 +624,14 @@ static void Mamallpa_LandscapeScene(s32 t)
         sMM->tilt = Mamallpa_Lerp(0, MM_TILT, (256 - Cos(min(max(t - MM_BEAT(10), 0) * 128 / (MM_BEAT(12) - MM_BEAT(10)), 128), 256)) / 2);
         sMM->farOff += sMM->tilt * 3 / 4;
         sMM->landOff += sMM->tilt / 2;
+        sMM->mountainOff = off + sMM->tilt - sMM->shake;
         Mamallpa_MountainLines(off + sMM->tilt - sMM->shake, breath);
         sMM->lineMode = MM_LINES_MOUNTAIN;
     }
     else
     {
         // maat 4: een trede per wereld; alleen de lucht en de zon lichten op, dus het kruis staat achter de berg
-        static const s16 sRadius[] = {0, 36, 45, 51, 400};
+        static const s16 sRadius[] = {0, 48, 57, 66, 400};
         s32 beat = min((t * 256 / 7645) - 12, 3), age, radius, thud;
 
         beat = max(beat, 0);
@@ -462,7 +645,8 @@ static void Mamallpa_LandscapeScene(s32 t)
         sMM->tilt = MM_TILT;
         sMM->farOff = MM_TILT * 3 / 4;
         sMM->landOff = MM_TILT / 2;
-        sMM->mountainOff = MM_TILT + thud;
+        // zij richt zich op
+        sMM->mountainOff = Mamallpa_Lerp(MM_TILT, 2, (256 - Cos(min(max(t - MM_BEAT(12), 0) * 128 / 44, 128), 256)) / 2) + thud;
         Mamallpa_ChakanaWindow(MAMALLPA_PEAK_X, MM_SUN_Y, radius);
         sMM->lineMode = MM_LINES_WINDOW;
         sMM->bldcnt = (t < MM_BEAT(16)) ? (BLDCNT_TGT1_BG3 | BLDCNT_TGT1_BD | BLDCNT_EFFECT_LIGHTEN) : 0;
@@ -492,6 +676,9 @@ static void Task_Mamallpa(u8 taskId)
             sMM->fieldY2[i] = gSprites[i].y2;
         memset(sMM->flowers, MAX_SPRITES, sizeof(sMM->flowers));
         memset(sMM->petals, MAX_SPRITES, sizeof(sMM->petals));
+        memset(sMM->rocks, MAX_SPRITES, sizeof(sMM->rocks));
+        memset(sMM->arms, MAX_SPRITES, sizeof(sMM->arms));
+        memset(sMM->lids, MAX_SPRITES, sizeof(sMM->lids));
         sMM->sun = MAX_SPRITES;
         sMM->camX = sTransitionData->cameraX;
         sMM->camY = sTransitionData->cameraY;
@@ -514,7 +701,6 @@ static void Task_Mamallpa(u8 taskId)
         gPaletteFade.bufferTransferDisabled = FALSE;
         break;
     case 2:
-        Mamallpa_HideFieldSprites();
         if (Mamallpa_Load())
         {
             // voortaan licht het venster juist op
@@ -527,8 +713,8 @@ static void Task_Mamallpa(u8 taskId)
     case 3:
         t = max(t, MM_BEAT(4));
         gPaletteFade.bufferTransferDisabled = TRUE;
-        Mamallpa_HideFieldSprites();
         Mamallpa_LandscapeScene(t);
+        Mamallpa_RevealTiles(t);
         Mamallpa_UpdateSprites(t);
         Mamallpa_Palettes(t);
         gPaletteFade.bufferTransferDisabled = FALSE;
@@ -541,11 +727,7 @@ static void Task_Mamallpa(u8 taskId)
         ClearGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_WIN0_ON | DISPCNT_WIN1_ON | DISPCNT_OBJWIN_ON);
         SetGpuReg(REG_OFFSET_BLDCNT, 0);
         SetGpuReg(REG_OFFSET_BLDY, 0);
-        for (i = 0; i < MAX_SPRITES; i++)
-            if (sMM->ours[i])
-                DestroySprite(&gSprites[i]);
-        for (i = 0; i < ARRAY_COUNT(sSheets_Mamallpa); i++)
-            FreeSpriteTilesByTag(sSheets_Mamallpa[i].tag);
+        ResetSpriteData();
         FREE_AND_SET_NULL(sMM);
         FadeScreenBlack();
         DestroyTask(taskId);

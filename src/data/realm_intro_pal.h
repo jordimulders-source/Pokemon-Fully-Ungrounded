@@ -5,8 +5,35 @@
 #define PUMAKAY_H 80
 #define YAKURAY_H 89
 #define PUMAKAY_EYE 1 // kleurnummer van zijn ogen en strepen
-#define YAKURAY_EYE 3
+#define PUMAKAY_EYE_X 10
+#define PUMAKAY_EYE_Y 21
+#define YAKURAY_EYE_L_X 91
+#define YAKURAY_EYE_L_Y 22
+#define YAKURAY_EYE_R_X 134
+#define YAKURAY_EYE_R_Y 5
+#define YAKURAY_EYE 14 // links; rechts = 15
 
+static const struct RealmBlock sRealmBlocks_Kunturay[] =
+{
+    {-37, -46, 64, 64},
+    {26, -46, 64, 64},
+    {-37, 17, 64, 64},
+    {26, 17, 64, 64},
+    {-37, 64, 64, 32},
+    {26, 64, 64, 32},
+    {65, -62, 16, 32},
+    {65, -31, 16, 32},
+    {65, 0, 16, 32},
+    {65, 32, 16, 32},
+    {65, 64, 16, 32},
+};
+static const struct RealmBlock sRealmBlocks_Pumakay[] =
+{
+    {-5, -8, 64, 64},
+    {42, -8, 32, 64},
+    {-5, 39, 64, 32},
+    {42, 39, 32, 32},
+};
 static const u16 sRealmPal_Kunturay[1][16] =
 {
     {0x0000, 0x1A36, 0x77BD, 0x0843, 0x56F8, 0x0CA9, 0x26DA, 0x254B, 0x3177, 0x0D6F, 0x1CC7, 0x5F19, 0x1CB1, 0x3676, 0x42F9, 0x15D2},
@@ -17,7 +44,7 @@ static const u16 sRealmPal_Pumakay[1][16] =
 };
 static const u16 sRealmPal_Yakuray[1][16] =
 {
-    {0x0000, 0x2D07, 0x7FFF, 0x271C, 0x5ECE, 0x0400, 0x45CA, 0x73B8, 0x477C, 0x32B7, 0x62F2, 0x1883, 0x3569, 0x5A6F, 0x4E2C, 0x6B53},
+    {0x0000, 0x4E2C, 0x7FFF, 0x0400, 0x6B53, 0x32B7, 0x2D07, 0x62F2, 0x477C, 0x73B8, 0x5EAF, 0x45AA, 0x1883, 0x3569, 0x271C, 0x271C},
 };
 static const u16 sRealmPal_KunSky[3][16] =
 {

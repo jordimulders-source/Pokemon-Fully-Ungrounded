@@ -1165,6 +1165,21 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Advies: overal A.
 - **Open:** ronde 1 en de lore (Jordi); daarna Pokédex, learnsets en TM's.
 
+### Baltoy-lijn (Tiwanaku; Baltoy → Claydol, regional; Rock/Psychic → Rock/Psychic)
+- **Al besloten (21–24 nov, `sprites/baltoy_regional/SPEC.md`):** Rock/Psychic, beide fases; inspiratie Tiwanaku-monoliet; "moet herkenbaar zijn vanwege de ogen, het silhouet mag veranderen". Claydol komt van de figuur op de Zonnepoort: stralenkrans en twee losse staven. Geen nieuwe cries.
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 50/40/65/55/75/55 (340) en 75/70/105/85/120/75 (530); allebei Well-Baked Body / Magic Bounce; lv 32; categorie Clay Doll; 0,5 m / 21,5 kg en 1,5 m / 108,0 kg.
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 255 / 90, EXP zoals het origineel, EV Sp. Def 1 / 2, Medium Fast, Mineral, 20 cycli, genderloos (dus geen egg moves).
+- **Verdedigend (uit `types_info.h`):** zwak voor Ground, Water, Grass, Steel, Bug, Ghost en Dark (zeven, allemaal ×2); resisteert Normal, Flying, Poison, Fire, Psychic en Cosmic; geen immuniteiten.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open, advies overal A):**
+  - Abilities (hele lijn): A Solid Rock / Magic Bounce (Solid Rock verzacht de zeven zwaktes; Magic Bounce blijft van het origineel), B Levitate / Magic Bounce (geen Ground-zwakte). Well-Baked Body vervalt in beide: hij is van steen, niet van gebakken klei.
+  - Stats: A Baltoy 50/35/75/65/80/35 (340), Claydol 75/60/120/110/120/45 (530): trage special muur die ook hard slaat; B precies de stats van het origineel.
+  - Evolutie: lv 32, zoals het origineel.
+  - Categorie: A Monolith / Gatekeeper, B Clay Doll (zoals het origineel).
+  - Maten: zelfde lengte als het origineel, zwaarder: 40,0 / 220,0 kg.
+  - Signature move Claydol: A **Petrify** (Rock, status, 100%, 10 PP, bij de evolutie; het doel wordt puur Rock en verliest 1 stap Speed), daarna slaat zijn Earth Power supereffectief in; naar de mythe dat Viracocha de eerste mensen in steen veranderde. B geen.
+  - Lore (voorstel, geen woorden van Jordi): Baltoy is door een verdwenen volk uit één blok steen gehouwen en tolt nog steeds rond door de ruïnes. Claydol bewaakt een poort waarvan niemand meer weet waar die heen leidde; zijn twee staven zweven naast hem.
+- **Open:** alles van ronde 1 en de lore; daarna Pokédex, learnsets en TM's.
+
 ### Solclipse (evolutie van Solrock, zonsverduistering; Rock/Cosmic)
 - **Al besloten (17 nov–20 dec, `IDEEEN.md` → Cosmic-lijnen, `sprites/solrock_evo/SPEC.md`, `COSMIC.md`):** Rock/Cosmic, zweeft. Jordi, 22 nov: "het gaat er vooral om dat Solrock echt een meteoor is die aan elkaar vast zit en dat deze nu veel meer losgaat, dus de stenen zijn echt los en zweven eromheen" · "Punten afbreken ook wel een goed idee, ouder en gehavender ook". Signature Totality (status, werkt als Reflect: supereffectief wordt neutraal, 5 beurten) zit in de code. Tegenhanger: Lunacrim (Lunatone, nog te bespreken).
 - **Technische velden (Claude, 21 dec):** catch rate 30, EXP 250 (tussen Gigalith en Rhyperior); van Solrock zelf: Fast, 25 cycli, genderloos, egg group Mineral. In de ROM en de battle sim. Genderloos, dus geen egg moves.

@@ -7477,3 +7477,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1639] - Staryu-lijn (regional): voorstellen ronde 1
 - Besluiten van november gebundeld, waarden van het origineel en eerste voorstellen (abilities, stats, evolutie, categorie, signature move) in `POKEMON.md` → Staryu-lijn (open). Alleen documenten.
+
+### [v.0.0.1640] - Baltoy-lijn (regional): voorstellen ronde 1
+- Besluiten van november gebundeld, waarden van het origineel, zwaktes uit de typetabel en eerste voorstellen (abilities, stats, categorie, maten, signature Petrify, lore) in `POKEMON.md` → Baltoy-lijn (open). Alleen documenten.

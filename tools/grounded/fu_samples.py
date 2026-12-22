@@ -7,8 +7,8 @@ fanfare/salsa (trombone; trompet en tuba zijn de vanilla-samples), nylongitaar, 
 -snare, supersaw-stab) en samba (surdo, tamborim, caixa, agogô, cuíca, apito; cavaquinho = de charango).
 
 Bronnen: FluidR3 (GM-soundfont, via fluidsynth) en een paar gesynthetiseerde klanken (808, kick, cajón, surdo,
-tamborim, supersaw) met exacte loops. Melodische samples op 11.025 Hz (DPCM via sound/compressed_samples.mk),
-slagwerk op 16.000 Hz onverpakt (DPCM is slecht voor transiënten). Alles in sound/direct_sound_samples/fu/.
+tamborim, supersaw) met exacte loops. Melodische samples op 11.025 Hz,
+slagwerk op 16.000 Hz; alles ongecomprimeerd (geen DPCM, 22 dec). Alles in sound/direct_sound_samples/fu/.
 De voicegroup (sound/voicegroups/fu.inc + drumsets/fu.inc + keysplits/fu_*.inc) schrijft dit script ook.
 
 Vereist: apt-get install fluidsynth fluid-soundfont-gm; pip install mido numpy.
@@ -372,8 +372,6 @@ def bank():
         B['fu_schoon_quena_%d' % nt] = ('wind', nt, lambda nt=nt, br=br: windy(nt, ((75, 1.0),), 1.3, breath=br, rest=0.02))
     for nt, br in ((67, 0.28), (79, 0.22)):
         B['fu_schoon_zampona_%d' % nt] = ('wind', nt, lambda nt=nt, br=br: windy(nt, ((75, 1.0),), 1.3, breath=br, rest=0.02))
-    for nm in ('nylon_52', 'nylon_64', 'charango_64', 'charango_76', 'charango_strum'):
-        B['fu_schoon_' + nm] = B['fu_' + nm]
     B['fu_schoon_bombo'] = ('drum', None, lambda: zonder_waas(drum_mix(((41, 1.0, -450), (35, 0.7, 0)), 0.7), 400, 0.018))
     B['fu_schoon_bombo_aro'] = ('drum', None, lambda: zonder_waas(drum_mix(((37, 1.0, -200), (77, 0.5, -300)), 0.18), 40, 0.03))
     # 22 dec: bossa nova, dembow-gang en regenwoud (fu_sfeer.py); schoon (geen DPCM), want het zijn zachte partijen
@@ -422,7 +420,6 @@ def bank():
 
 SYNTH_MEL = {'fu_808': bass808, 'fu_supersaw': supersaw, 'fu_reese': reese}
 LOOP_LEN = {'wind': 0.3, 'reed': 0.5, 'brass': 0.25, 'staaf': 0.4}
-COMPRESS_MIN = 4096          # DPCM alleen voor melodische samples vanaf 4 KB (zie compressed_samples.mk)
 
 
 def make(name, kind, note, fn):
@@ -512,10 +509,10 @@ PROGRAMS = {
     29: '\tvoice_directsound 60, 0, DirectSoundWaveData_sd90_classical_overdrive_guitar, 255, 0, 255, 200',
     30: '\tvoice_directsound 60, 0, DirectSoundWaveData_sd90_classical_distortion_guitar_high, 255, 0, 255, 165',
     31: '\tvoice_directsound 60, 0, DirectSoundWaveData_sd90_classical_distortion_guitar_low, 255, 0, 255, 165',
-    # schone (ongecomprimeerde) varianten: 22 nylon, 23 charango-rasgueo, 27 charango, 74 quena, 76 zampoña
-    22: '\tvoice_keysplit voicegroup_fu_schoon_nylon_keysplit, keysplit_fu_s58',
-    23: '\tvoice_directsound 60, 0, DirectSoundWaveData_fu_schoon_charango_strum, 255, 0, 255, 170',
-    27: '\tvoice_keysplit voicegroup_fu_schoon_charango_keysplit, keysplit_fu_s70',
+    # 74/76 quena en zampoña met ademruis alleen in de aanzet; 22/23/27 = 24/26/25 (sinds 22 dec comprimeert niets meer)
+    22: '\tvoice_keysplit voicegroup_fu_nylon_keysplit, keysplit_fu_s58',
+    23: '\tvoice_directsound 60, 0, DirectSoundWaveData_fu_charango_strum, 255, 0, 255, 170',
+    27: '\tvoice_keysplit voicegroup_fu_charango_keysplit, keysplit_fu_s70',
     74: '\tvoice_keysplit voicegroup_fu_schoon_quena_keysplit, keysplit_fu_s75',
     76: '\tvoice_keysplit voicegroup_fu_schoon_zampona_keysplit, keysplit_fu_s73',
     # 22 dec (fu_sfeer.py): vibrafoon, marimba, rhodes, synthbas, kalimba, synthpluck
@@ -560,8 +557,6 @@ KEYSPLITS = {   # naam: (tabel, [(sample, release)])
     'zampona': ('fu_s73', [('fu_zampona_67', 185), ('fu_zampona_79', 185)]),
     'vibes': ('fu_s71', [('fu_vibes_65', 190, 252), ('fu_vibes_77', 190, 251)]),       # derde veld = decay (naar 0)
     'rhodes': ('fu_s59', [('fu_rhodes_53', 190, 254), ('fu_rhodes_65', 190, 254)]),
-    'schoon_nylon': ('fu_s58', [('fu_schoon_nylon_52', 200), ('fu_schoon_nylon_64', 200)]),
-    'schoon_charango': ('fu_s70', [('fu_schoon_charango_64', 175), ('fu_schoon_charango_76', 175)]),
     'schoon_quena': ('fu_s75', [('fu_schoon_quena_69', 190), ('fu_schoon_quena_81', 190)]),
     'schoon_zampona': ('fu_s73', [('fu_schoon_zampona_67', 185), ('fu_schoon_zampona_79', 185)]),
 }
@@ -634,19 +629,7 @@ def write_voicegroup():
         if 'keysplit %s,' % table not in tables:
             tables = tables.rstrip('\n') + '\n\nkeysplit %s, 0\n\tsplit 0, %d\n\tsplit 1, 127\n' % (table, int(table[-2:]))
     open('sound/keysplit_tables.inc', 'w').write(tables)
-    # DPCM-lijst: melodische samples (niet in de drumkit) vanaf 4 KB
-    drums = {d[0] for d in DRUMKIT}
-    big = sorted(n for n in [os.path.basename(f)[:-4] for f in sorted(os.listdir(OUT)) if f.endswith('.wav')]
-                 if n not in drums and not n.startswith(('fu_trio_mix', 'fu_schoon', 'fu_vibes', 'fu_rhodes', 'fu_marimba', 'fu_kalimba', 'fu_synthpluck', 'fu_reese', 'fu_nylonsolo')) and os.path.getsize(OUT + n + '.wav') >= COMPRESS_MIN + 100)
-    mk = open('sound/compressed_samples.mk').read()
-    i = mk.find('\n# Fully Ungrounded: gedeelde instrumentenset')
-    if i >= 0:
-        mk = mk[:i] + '\n'
-    mk = (mk.rstrip('\n') + '\n\n# Fully Ungrounded: gedeelde instrumentenset (fu_samples.py), melodische samples als DPCM\n'
-          'FU_COMPRESSED_SAMPLES := \\\n\t' + ' '.join(big) + '\n\n'
-          'FU_COMPRESSED_SAMPLE_BINS := $(patsubst %,sound/direct_sound_samples/fu/%.bin,$(FU_COMPRESSED_SAMPLES))\n'
-          '$(FU_COMPRESSED_SAMPLE_BINS): sound/%.bin: sound/%.wav sound/compressed_samples.mk\n\t$(WAV2AGB) -b -c $< $@\n')
-    open('sound/compressed_samples.mk', 'w').write(mk)
+    # Geen DPCM: compressie gaf ruis bij gitaar en fluit en scheelde maar 71 KB (Jordi, 22 dec).
     vgi = open('sound/voice_groups.inc').read()
     for after, inc in (('drumsets/keccles.inc"\n', 'drumsets/fu.inc'), ('keysplits/keccles_guitar.inc"\n', 'keysplits/fu.inc')):
         if inc not in vgi:

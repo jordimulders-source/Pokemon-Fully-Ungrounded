@@ -8070,6 +8070,15 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Bossa nova-dorp v2 goedgekeurd door Jordi.
 - Dembow-ritme (616) opnieuw geproduceerd: heldere, gelaagde drums (acht samples op 21 kHz, drumkit 67-74), galm, wisselende klappen, conga's, roffels, bas en akkoordstoten.
 
-### [v.0.0.1769] - Battle! Trainer goedgekeurd (ronde 15)
+### [v.0.0.1769] - Nieuwe TM-iconen en een assortiment dat leegloopt
+- Jordi: de TM's zien er "een beetje lofi" uit. Elk type heeft nu een eigen schijf in de typekleur met het typesymbool in het midden; HM's hebben een gouden ring. Te zien in de winkel, de tas en overal waar een TM-icoon staat. Script `tools/grounded/tm_iconen.py`, drie versies in `docs/concept/interface/menus_r1/tm_iconen_r1.png` (rij 3 en 4 zitten in de ROM).
+- Jordi: "zodra die gekocht is verdwijnt die uit het assortiment, zelfde met TMs". Een gekochte TM of key item (zoals de Escape Rope) staat niet meer in de winkel; de Escape Rope is gratis en toont "Free".
+- **Bouw:** game en battle sim tegelijk bouwen kon stil halve muziekbestanden opleveren als er nummers gewijzigd waren (gedeelde `.s`). `audio_rules.mk` schrijft nu eerst in de eigen buildmap.
+
+### [v.0.0.1770] - Instrumentenset zonder compressie (22 dec)
+- Jordi, na Battle! Mamallpa met en zonder compressie: "ik hoor het vooral goed op 6 sec, dus dan is zonder compressie beter".
+- Alle 15 gecomprimeerde samples van de gedeelde set (accordeon, charango, cuica, nylongitaar, quena, supersaw, trombone, zampoña) staan nu ongecomprimeerd in de ROM (+71 KB). Geldt voor alle nummers die ze gebruiken. De vijf dubbele "schone" gitaar- en charangosamples van Altiplano zijn weg (-55 KB); Altiplano klinkt hetzelfde. Keccles heeft een eigen set en is niet veranderd.
+
+### [v.0.0.1771] - Battle! Trainer goedgekeurd (ronde 15)
 - Jordi: "ik vind hem voor nu uitstekend". In de jukebox staat nu alleen deze versie, als "Battle! Trainer"; de afgevallen versie B is uit de lijst.
 - Of het de trainer- of de gym leader-battle wordt, is nog open. Jordi: "of het echt een trainer battle is of misschien gym leader, moet blijken nadat ik die meermaals gehoord heb, maar het is iig een geslaagde battle theme".

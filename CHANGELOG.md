@@ -7808,3 +7808,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1716] - Vier afgekeurde Sielo-nummers uit de ROM
 - Jordi: "Haal die vier ook helemaal uit de ROM". La Paz, Samba, Reggaeton Gang en Battle! Wild Sielo zijn weg (MIDI's, constanten, songtabel en de code in `fu_themes.py`). Songnummers 613–616 zijn vrij; de andere nummers houden hun nummer. De gedeelde instrumenten blijven.
+
+### [v.0.0.1717] - Realm Trio-thema: versie G, de roep van de intro als hoofdthema (22 dec)
+- Jordi over F: "Nee, het wordt nog steeds een ander nummer". Daarna: "De melodie in de eerste 4 seconden. Die mag het worden, maar dan gespeeld door elektrische gitaar, meer instrumenten etc. En we bouwen het nummer op zoals we afgesproken hebben, dus rijker, niet 1 instrument die alles bepaalt".
+- Song 637 `MUS_FU_VS_TRIO_G` (`trio_theme.py g`): intro ongewijzigd, alles daarna uit de zampoña-roep; tweede melodie 73% van de tijd aanwezig. 0 overlopen, piek 120/127. Preview `fu_vs_trio_nieuw_g.mp3`. Wacht op Jordi.

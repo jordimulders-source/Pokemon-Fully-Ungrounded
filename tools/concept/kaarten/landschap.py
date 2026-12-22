@@ -103,7 +103,7 @@ def achtergrond(k,soort,seed=3):
     else: k.nat|=v; k.water(v,R,False)
 def paar(b): B=BIO[b]; return B['G'],B['PP']
 def gebied(S,naam):
-    W,H=S['m']; k=Kaart(W,H,naam); r=random.Random(S.get('seed',5)); L,T,wand=hoogtes(S); N=len(T); WH=wanden(S,N); bio=(S['bio']+[S['bio'][-1]]*N)[:N]; bt=S.get('buiten','rots'); zweef=bt in BUITEN; k.L=L
+    W,H=S['m']; k=Kaart(W,H,naam); r=random.Random(S.get('seed',5)); L,T,wand=hoogtes(S); N=len(T); WH=wanden(S,N); bio=(S['bio']+[S['bio'][-1]]*N)[:N]; bt=S.get('buiten','rots'); zweef=bt in BUITEN; k.L=L; k.zuinig=True; k.padramp=[BIO[b]['PP'] for b in bio]
     leegm=np.zeros((H,W),bool); land=(L>=0)&~wand if not zweef else (L>=0)&~(neer(np.zeros_like(wand),0)|np.any([neer(T[n],WH[n])&~T[n]&(L<n) for n in range(1,N)]+[leegm],0))
     if bt=='rots':
         rots=L<0; 
@@ -197,22 +197,31 @@ def gebied(S,naam):
     for x,y in k.houd: k.zetob(item(),x,y,None,(1,1))
     # begroeiing per hoogte
     verb=p|nat|(L<0)|wd|bez; k.p=p; k.trappen=trap
+    c_=k.a[...,:3].reshape(H,16,W,16,3).transpose(0,2,1,3,4); k.rein=(c_==c_[:,:,:1,:1]).all((-1,-2,-3))    # effen cellen: daar mag een boom staan
     for n in range(N):
         B=BIO[bio[n]]; hier=(L==n); anders=verb|~hier; BM=B['bm'](); area=hier.sum(); f=S.get('dicht',1)*B['dicht']
         for cx,cy,a,b in S.get('bos',()): m=vlek(W,H,cx,cy,a,b,int(cx),.3)&leeg(k,anders); m.any() and bosrand(k,m,BM[:1])
-        pts=[(int(x),int(y)) for y,x in zip(*np.nonzero(hier))]; r.shuffle(pts); bomen(k,anders,pts[:int(area*.05*f)],BM); bio[n] not in('stad','baai') and bomen(k,anders,pts[-int(area/120)-1:],steen_(bio[n]))
+        pts=[(int(x),int(y)) for y,x in zip(*np.nonzero(hier))]; r.shuffle(pts); bomen_(k,anders,pts[:int(area*.08*f)],BM); bio[n] not in('stad','baai') and bomen_(k,anders,pts[-int(area/100)-1:],steen_(bio[n]))
         rm=pts[:]; r.shuffle(rm); gm=leegm.copy(); gp=[]
         for x,y in rm[:400]:
             if len(gp)>=area/S.get('gras',150): break
             if all(abs(x-a)+abs(y-b)*1.5>10 for a,b in gp): gp.append((x,y)); gm|=vlek(W,H,x,y,r.uniform(2.5,5),r.uniform(1.5,3),x,.3)
         near=nat|sh(nat,1,0)|sh(nat,-1,0)
         if B['gr']: grasveld(k,gm&hier,anders|near,pol(B['gr']) if not callable(B['gr']) else B['gr'](),B['so'])
-        strooi(k,anders,B['st'](),S.get('strooi',.05),S.get('seed',7)+n)
+        strooi(k,anders|~k.rein,B['st'](),S.get('strooi',.05),S.get('seed',7)+n)
     if bt=='bos':
         m=(L<0)&~k.bezet; BM=BIO[bio[0]]['bm'](); bosrand(k,m,BM)
     if S.get('na'): S['na'](k)
     return k
 LUCHT_=[hx(*[c]*5)[0] for c in ('68a8f0','98c0f8','d8c8f8','f8d0d8','c8e0ff')]
+def bomen_(k,verb,pts,objs):
+    """als bomen, maar het hele beeld (ook kruin en schaduw) staat op effen grond en niet over een andere boom"""
+    vol=getattr(k,'vol',None); vol=k.vol=np.zeros((k.H,k.W),bool) if vol is None else vol; v=leeg(k,verb)
+    for x,y in pts:
+        o=objs[(x+y)%len(objs)]; w,h=(o.w+15)//16,(o.h+15)//16
+        if x+w>=k.W or y-h+1<1 or y+1>=k.H: continue
+        z=(slice(y-h+1,y+1),slice(x,x+w))
+        if k.rein[y-h+1:y+2,x:x+w+1].all() and not vol[z].any() and v[y,x:x+w].all() and not k.bezet[z].any(): k.zetob(o,x,y,'rond',(w,1)); vol[z]=True; v[z]=False
 DK_=hx('584868','483858','382848','281c38','180c28')
 def sprongrand(k,x0,x1,y,B):
     """lage rand waar je alleen omlaag overheen springt"""

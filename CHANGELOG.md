@@ -8338,3 +8338,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Tweede kaartenbouwer `tools/concept/kaarten/landschap.py`: vrije vormen, hoogtes boven elkaar, paden die zelf hun trappen zoeken, omgeving van mist, zee, lucht, sterren of zeebodem.
 - Tien proefplekken in `docs/concept/kaarten/proto7/`: Inkapad/League-klim, jungle-afdaling, enorme waterval, Wolken, ruimte, waterroute, onderwaterroute, gletsjergrot, zwammenrijk (nieuw idee), Havenstad. Nog niet in de ROM; budget per plek staat in de README.
 - Metroidvania-voorstel (nog niet besloten) in dezelfde README.
+
+### [v.0.0.1826] - Kaarten ronde 7: alle proefplekken binnen de GBA-grenzen
+- Jordi: "dat wordt al mooier, maar het moet echt binnen de gba grenzen anders heeft het geen zin". Alle tien plekken passen nu (16 kaarten); de beelden komen uit de echte tegeldata.
+- Bouwer zuiniger (textuur alleen in lege cellen, bomen op effen grond); Inkapad/League in 3 delen, jungle-afdaling in 4, Havenstad in 2.

@@ -262,3 +262,6 @@ Stereo. Indeling in `docs/concept/MUZIEK.md`. Wacht op Jordi.
 
 ## fu_vs_trio_nieuw_p2.mp3: Realm Trio P ronde 2 (650, 22 dec)
 Percussie met drie slagen per tel, climax opnieuw uit Jordi's geneuriede en gefloten clip, hoog snel strijkersfiguur vanaf 1:19 loopt door. Rest gelijk aan P.
+
+## fu_trio_p3_deel1-4 en fu_vs_trio_nieuw_p3.mp3: Realm Trio P ronde 3 (650, 22 dec)
+Thema 0:17-0:34, percussie en climax (telkens eerst Jordi's opname), overgang 0:41-0:51.

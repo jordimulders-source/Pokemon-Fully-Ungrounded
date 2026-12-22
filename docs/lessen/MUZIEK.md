@@ -104,3 +104,7 @@ Lees vóór componeren, samples, muziekagents of muziekmerges (en `tools/grounde
 - **Geneuried ritme als spectrogram bekijken, niet alleen de lijst van `neurie.py`:** korte herhaalde slagen smelten in de lijst samen (Realm Trio P: twee slagen per tel gelezen, het waren er drie). Gefloten opname: `--fluit`. Twee clips van hetzelfde stuk naast elkaar leggen; waar ze verschillen kiest de toonladder.
 - **Aangehouden melodie met lange uitklank (strijkers 48): `detach` kapt kwarten tot de helft in.** Oplossing: `a.breed = {partij: (vanaf_tick, gat)}`; snelle strijkersfiguren met programma 49 (korte uitklank); wisselt een partij van klank, dan `a.tails`.
 - **Een solist kan niet tegelijk melodie en slagwerk voordoen:** stopt de melodie in een clip voor slagen, vraag of ze moet doorlopen (Jordi, 22 dec: ja).
+- **Geneuried ritme heeft zinnen:** zoek eerst de regeleinden (waar verandert het patroon?) vóór je een patroon doortrekt; bij Realm Trio P miste daardoor het einde van regel 1 ("erg messy overgenomen").
+- **Lijken twee geneuriede regels bijna gelijk (een halve toon verschil), ga uit van herhaling:** zijn stemming loopt op; regel 3 was gewoon regel 1.
+- **Melodie van Jordi onherkenbaar terwijl de tonen kloppen = de begeleiding ligt in hetzelfde register.** Tegenlijnen en trillers boven of onder de melodie, volume van de melodiepartijen omhoog, niets erbij verzinnen.
+- **Delen naast zijn opname zetten** (eerst zijn clip, dan het nummer in één mp3) maakt vergelijken makkelijk.

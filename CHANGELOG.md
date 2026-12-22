@@ -8400,3 +8400,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
   - Dichtgelopen gaten in houding 2 weer open: Picaraio, Nocticue, Moonkey, Harpiary, Pitarex, Pitaling, Palpaca, Stinkling, Coathief, Alphyena, Kunturay, Gnometrotter (Rock en Grass), en de regionale Abra, Kadabra, Alakazam en Silicobra.
   - Doorzichtige stukken in de rug weer wit: Kudoro (hoorn) en Ledinaut (vier handschoenen).
 - Opening: "sunperor kan geen v-create", nu Orbiwatch met Orbital Strike; Singulord doet Draco Meteor (Jordi: "meteor fall heb ik een voorkeur voor"; die naam bestaat niet, Draco Meteor is de enige meteoormove die hij leert) in plaats van Event Horizon. Alle aanvallen in de opening zijn moves die de Pokémon echt leert. Video: `docs/concept/interface/opening/opening_r4.mp4`.
+
+### [v.0.0.1841] - Opening: New moves, New regional forms, New evolutions en A new type (22 dec)
+- Jordi: "misschien moeten nog even lekker grappig onszelf gaan prijzen". Rond de battle shots staan nu vijf schermen, alles op de tel van de muziek:
+  - **New moves!!** met Pyrowyrm, Kudoro, Malhydra en Cryomet; daarna de vier aanvallen: Grand Finale, Twin Blades, **Glitch City** (Malhydra, in plaats van Orbiwatch) en **Moonfall** (Cryomet, in plaats van Singulord).
+  - **New regional forms!!**: Altaria, Vileplume, Poliwrath en Alakazam naast hun bekende vorm.
+  - **New evolutions!!**: Ledian, Octillery, Banette, Kricketune, Sunflora en Dunsparce evolueren snel achter elkaar.
+  - **And...** en dan **A new type!!** met het Cosmic-logo (de ringplaneet) groot in beeld, gevolgd door de ruimte: planeten, Orbiwatch en Singulord drijven rond, Sunova komt langzaam van onderen.
+- Letters in de stijl van FULLY UNGROUNDED op het titelscherm (Jordi over de eerste versie: "iets minder AI en iets meer pokemon"); achtergronden met de snelheidslijnen van het dubbelgevecht. De opening duurt nu ±57 seconden (was ±42). Overslaan kan nog steeds overal.
+- Alle vier de getoonde moves zijn nieuw en worden echt geleerd door wie ze doet. Video: `docs/concept/interface/opening/opening_r4.mp4`.

@@ -214,4 +214,4 @@ Alle drie: 0 wegvallende noten, 0 overlopen, geen fluit.
 - **Jordi over dembow v4 (22 dec):** "je hebt het ritme nu, netjes, nu nog aan de sound werken, het klinkt wat blikkerig en wat plat, het beukt nog niet goed genoeg" → **het ritme
   ligt vast** (tum 0 4 8 12, pa 3 6 11 14, niets anders op de pa). **Dembow v5** (616, zelfde noten, `previews/fu_dembow_ritme_v5_stereo.mp3` en `_mono.mp3`): tum met harde stoot
   en langere dreun, klap met een lijf (gestemde trom eronder), schel hoog 4-5 dB lager en midden 5-6 dB meer, brede klaplaag links/rechts met donkere galm. Pa-contrast 21-22 dB. Wacht op Jordi.
-- **Mono/stereo (22 dec):** een nieuw spel staat op Sound = Mono, en alle previews tot en met dembow v4 zijn dus mono opgenomen. Voorstel aan Jordi: standaard Stereo.
+- **Mono/stereo (22 dec):** een nieuw spel staat op Sound = Mono, en alle previews tot en met dembow v4 zijn dus mono opgenomen. Jordi: "ja, maak stereo maar de standaard" → een nieuw spel start nu op Stereo (`SetDefaultOptions`); bestaande saves houden hun instelling.

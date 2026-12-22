@@ -8173,3 +8173,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Alle gevechtstests (827 bestanden) gebruiken nu Moonkey: puur Psychic, geen immuniteiten. Alleen in de test-ROM heeft hij een vaste bulky statlijn en Shadow Tag/Telepathy; de echte Moonkey in de game en de battle sim is niet gewijzigd.
 - Vergeleken: Blobble (146 tests nieuw kapot) en Moonkey met zijn echte stats (100 nieuw kapot) vielen af. Met de vaste statlijn slagen er 98 tests meer; falers van 219 naar 146.
 - `tools/grounded/proefpop.py` zet na een upstream-merge nieuwe Wobbuffet-tests om.
+
+### [v.0.0.1791] - Proefkaart: discogrot
+- Jordi: "een disco cave, met disco lampen, ballen en wilde pokemon in dans themas". Grot met draaiende spiegelballen, schijnwerpers, lichtvlekken en een dansvloer waarop de wilde Pokémon zitten. Alle lichten zijn paletwissels (39 KB). In de emulator belopen; staat niet in de ROM.
+- Jordi over versie 1: "Vind het ook nog niet kleurrijk genoeg". Versie 2 geeft elke lichtvlek een eigen kleur en zet regenbooglicht op wanden, stalagmieten en kristallen. Wacht op Jordi.
+- Beeld, film en uitleg: `docs/concept/kaarten/disco/`. Scripts `disco.py` en `disco_rom.py`; `gba.py` kan paletten beter inpakken (`PROEF`).

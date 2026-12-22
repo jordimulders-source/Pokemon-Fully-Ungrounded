@@ -84,3 +84,4 @@ Lees vóór componeren, samples, muziekagents of muziekmerges (en `tools/grounde
 - **Per deel andere instrumenten is geen oplossing voor "1 instrument draagt alles" (Jordi over trio L, 22 dec: "op 1 onderliggend ritme na is het echt een troep"):** houd een ritme en een ensemble vast en laat partijen SAMEN een kort motief spelen; ontwikkel door te verplaatsen (`LAGEN_STUDIE.md`, Groudon).
 - **Overdrive-gitaar (35) laag (E3) met bends klinkt "als een scheet" (Jordi):** niet gebruiken.
 - **Stemverdeler rekent met het programma van het spoor, niet met een wissel halverwege:** zet het programma dat het langst speelt in de sporenlijst en de introklank als `prog` op tick 0. Doorlopende pauken: programma 46 (droog) in plaats van 47.
+- **Overlopen (8-bit-mixer slaat om) verschijnt pas in de opname:** `balans_per_deel.py` ziet het niet. Eerst `-V` in `midi.cfg` omlaag; één partij zachter hielp bij dembow v3 niet.

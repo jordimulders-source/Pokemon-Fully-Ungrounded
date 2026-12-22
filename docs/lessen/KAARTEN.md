@@ -84,3 +84,10 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Gebouwen: van voren én van bovenaf (Jordi, 22 dec: "te frontaal"):** vloeren, terrassen en daken krijgen echte diepte (12+ px per bovenvlak), muren worden lager; een randje van 3–5 px leest als plat.
 - **Gebouw op pixelmaat bouwen, niet een tekening verkleinen (Jordi, 22 dec: "nog teveel een tekening en nog niet genoeg een sprite/een gebouw"):** losse blokken van 8 px hoog met lichtkant, schaduwkant en voeg, dikke lichte dekranden, slagschaduw; geen dunne zwarte lijnen om gladde vlakken. Geldt ook voor Huacasa in de overworld (`huacasa_bouw.py`).
 - **Inca-bouw leest westers met rechte banken en nette bakstenen (Jordi, 22 dec: "te hoekig", "te westers"):** ongelijke stapelstenen (`pirca()` in `huacasa_terras.py`), terrassen in een lichte bocht met gras, dakloze huisjes zonder doorlopende lichte daklijst.
+
+### Eigen stijl binnen het GBA-budget (22 dec, `docs/concept/kaarten/proto3/README.md`)
+- **Nooit een kaartbeeld tonen dat niet in de game kan (Jordi, 22 dec: "je kan niet dingen maken die niet in de game kunnen, dat slaat nergens op"):** teken met `veld.py`, zet om met `gba.py`; het beeld wordt uit de GBA-bestanden teruggelezen. Budget: 1024 tegels, 13 paletten, 1024 metatiles.
+- **Tegels sparen:** objecten op het 8px-raster; textuur alleen in tegels die verder leeg zijn; vaste schaduwvorm op effen grond; graspollen binnen één tegel; varianten door alleen het palet te wisselen (roestige wagon) zijn bijna gratis. Samenvoegen van bijna gelijke tegels pas als laatste (spiegelt anders letters zoals "MART").
+- **Botsing:** achter een gebouw hooguit de bovenste rij beloopbaar, anders verdwijnt de speler achter het dak. Alleen de emulator liet dit zien: loop een nieuwe kaart met `rom_test.py beeld … x,y` naar elke deur.
+- **Een poort waar je doorheen loopt is open** (pad en speler zichtbaar), geen zwart gat.
+- **Huacasa alleen tussen natuur en andere ruïnes, nooit in een bewoonde stad** (Jordi, 22 dec).

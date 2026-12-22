@@ -239,3 +239,4 @@ Indeling in `docs/concept/MUZIEK.md`.
 
 ## fu_vs_trio_nieuw_m.mp3: Realm Trio M, een doorlopend ritme (643, 22 dec)
 Indeling in `docs/concept/MUZIEK.md`.
+- `fu_dembow_ritme_v3.mp3` (616, 22 dec): old school, met eigen riff in D-mineur.

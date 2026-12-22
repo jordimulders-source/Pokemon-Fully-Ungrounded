@@ -175,3 +175,6 @@ Zelfde noten, **A** loop op 141 bpm, **B** op 160 bpm. Tijden A / B: 0 s intro �
 19 / 17 s B: accordeon + nylongitaar, dan piano + accordeon · 32 / 29 s C: geen leidende melodie · 46 / 41 s D: hoorn + strijkers, dan
 gitaar + trompet · 60 / 53 s X: pauken en stoten · 66 / 59 s E: trompet + piano, dan strijkers + hoorn · 80 / 71 s loop.
 Details: `docs/concept/muziek/TRAINER_BATTLE.md` §14.
+
+## fu_vs_trio_nieuw_e.mp3: Realm Trio E, D als één geheel (635, 22 dec)
+Zelfde indeling en tijden als D; doorlopende bas en pauken, gedeelde motieven, opmaten tussen de delen.

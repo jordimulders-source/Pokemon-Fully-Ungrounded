@@ -28,6 +28,22 @@ static const u16 sMamallpaPal_Land[3][16] = // nacht, dageraad, dag
 };
 static const u16 sMamallpaPal_Body[16] = {0x0000, 0x2656, 0x77DD, 0x1484, 0x4EB1, 0x31C9, 0x210E, 0x466D, 0x2554, 0x41F7, 0x6319, 0x2128, 0x35B4, 0x2A98, 0x2DAE, 0x21F3};
 static const u16 sMamallpaPal_Face[16] = {0x0000, 0x2575, 0x7BDE, 0x1084, 0x56D6, 0x1D09, 0x3E10, 0x6F59, 0x254C, 0x14C7, 0x4254, 0x2D8D, 0x73BE, 0x35F1, 0x4E94, 0x5F18};
+
+// mengpaletten (vanaf BG-palet 6): plek van elke kleur in het BG-palet; kleur 15 = gloed
+#define MM_CHANGE_TILE 22
+static const u8 sMamallpa_MixSrc[][14] =
+{
+    {33, 34, 37, 40, 42, 43, 44, 66, 67, 70, 75, 76, 77, 81},
+    {37, 40, 41, 42, 43, 47, 69, 70, 71, 72, 76, 77, 79, 88},
+    {42, 43, 44, 45, 46, 47, 67, 69, 71, 75, 77, 79, 88, 93},
+    {37, 40, 41, 42, 43, 70, 77, 81, 83, 85, 88, 89, 92, 93},
+    {37, 40, 41, 70, 73, 81, 83, 85, 86, 87, 91, 92, 94, 95},
+    {33, 34, 35, 37, 38, 39, 70, 81, 83, 85, 88, 89, 90, 92},
+    {33, 34, 35, 39, 66, 74, 83, 85, 87, 88, 89, 91, 93, 94},
+    {42, 43, 44, 45, 46, 66, 68, 70, 72, 73, 76, 77, 78, 87},
+    {39, 43, 44, 45, 46, 47, 71, 72, 73, 76, 77, 87, 88, 93},
+    {42, 43, 45, 46, 67, 69, 71, 72, 73, 75, 76, 78, 88, 93},
+};
 static const u16 sMamallpaPal_Sun[16] = {0x0000, 0x77FF, 0x57BF, 0x375F, 0x2EDF, 0x325D};
 static const u16 sMamallpaPal_Cantuta[16] = {0x0000, 0x2AAE, 0x1DA7, 0x3A1E, 0x24DB, 0x2F5F, 0x1A7C};
 static const u16 sMamallpaPal_Lila[16] = {0x0000, 0x2AAE, 0x1DA7, 0x773F, 0x621B, 0x57BF, 0x2EFD};

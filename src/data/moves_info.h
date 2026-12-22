@@ -26906,6 +26906,27 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_Alignment, // FU: data/battle_anim_scripts_fu_alignment.s
     },
+    [MOVE_BARTITSU] = // FU: signature Mr. Prime (Jordi, 22 dec: "Allemaal A")
+    {
+        .name = COMPOUND_STRING("Bartitsu"),
+        .description = COMPOUND_STRING(
+            "Cane fighting. Uses the foe's\n"
+            "Attack if that is higher."),
+        .effect = EFFECT_BARTITSU,
+        .power = 80,
+        .type = TYPE_FIGHTING,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .contestEffect = CONTEST_EFFECT_APPEAL_AS_GOOD_AS_PREV_ONE,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Bartitsu, // FU: data/battle_anim_scripts_fu_bartitsu.s
+    },
     [MOVE_MALAMBO] = // FU: signature Ludicolo (gaucho) (Jordi, 22 dec: "Alles overnemen")
     {
         .name = COMPOUND_STRING("Malambo"),

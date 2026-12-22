@@ -1048,6 +1048,7 @@ enum __attribute__((packed)) Move
     MOVE_BICYCLE_KICK, // FU: Hitmonlee (regional)
     MOVE_ICE_BREAKER, // FU: Hitmonchan (regional)
     MOVE_RETURN_TO_EARTH, // FU: Mamallpa
+    MOVE_STORM_FRONT, // FU: Altaria (regional)
     MOVES_COUNT_GEN9,
 
     // Add any custom moves here, not further down!

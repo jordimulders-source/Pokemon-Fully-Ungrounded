@@ -7832,3 +7832,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1720] - Swablu-lijn (regional): begonnen
 - Technische velden van het origineel overgenomen (catch rate 255 / 45, Erratic, Flying/Dragon, 50%, EXP, EV) en evolutie op lv 30, in de game en de battle sim.
 - Voorstellen ronde 1 (stats, abilities, signature Storm Front, categorie, maten) in `POKEMON.md` → Swablu-lijn; wacht op Jordi.
+
+### [v.0.0.1721] - Swablu-lijn (regional): compleet, met Storm Front
+- Jordi: "Trage special tank Altaria, rest akkoord. Lore gaat vooral in het verschil qua wolken met origineel. Bouw animatie van de move. Verder goed".
+- Swablu 60/30/60/55/75/45, Static / Fluffy, Static Bird; Altaria 100/60/105/115/105/55, Static / Levitate, Thunderhead (HP/Atk/Def/SpA/SpD/Spe).
+- Nieuwe move **Storm Front** (`MOVE_STORM_FRONT`, signature Altaria): Dragon, special, 80, 100%, 10 PP, daarna regen. Animatie r1 in `docs/concept/moves/storm_front/r1/`, test `test/battle/grounded/fu_storm_front.c`.
+- Swablu: 1 Peck · 1 Growl · 3 Thunder Shock · 6 Sing · 9 Charge · 12 Disarming Voice · 15 Mist · 18 Shock Wave · 21 Round · 24 Thunder Wave · 27 Refresh · 30 Air Slash · 33 Cotton Guard · 37 Discharge · 41 Safeguard · 45 Hurricane · 49 Thunder.
+- Altaria: 0 Storm Front · 1 Storm Front · 1 Cotton Guard · 1 Roost · 1 Thunder Shock · 1 Charge · 1 Sing · 1 Peck · 1 Growl · 12 Disarming Voice · 15 Mist · 18 Shock Wave · 21 Round · 24 Thunder Wave · 27 Refresh · 30 Air Slash · 34 Cotton Spore · 38 Discharge · 42 Hyper Voice · 46 Hurricane · 50 Dragon Pulse · 54 Thunder · 58 Perish Song · 64 Draco Meteor.
+- Pokédex, TM's en egg moves: `POKEMON.md` → Swablu-lijn. Game en battle sim.

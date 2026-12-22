@@ -8041,3 +8041,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Songs 613 `MUS_FU_BOSSA_VILLAGE`, 614 `MUS_FU_VS_GANG`, 615 `MUS_FU_RAINFOREST` (`tools/grounded/fu_sfeer.py`), alle drie in de jukebox; nog niet aan kaarten of trainers gekoppeld. Indeling per nummer in `docs/concept/MUZIEK.md`, previews in `docs/concept/muziek/previews/`.
 - Zeven nieuwe klanken in de gedeelde set: rhodes, vibrafoon, marimba, kalimba, sologitaar, synthbas en synthpluck.
 - Nieuwe meettool `tools/grounded/balans_per_deel.py` (balans per partij zonder test-ROM). 0 wegvallende noten, 0 overlopen. Eerste versies, wachten op Jordi.
+
+### [v.0.0.1764] - Battle! Trainer, ronde 15: hoorn, volle basriff en een climax
+- Jordi over ronde 14: "we komen steeds dichterbij"; de lage toon op 0:08 "speelt niet lekker samen met de ander", op 0:38 leken dingen weggevallen, en het slot mag "naar een climax toewerken net voor de restet".
+- Lage lijn op 0:08 van trompet naar hoorn; trombone, pauken, toms en bombo terug in de basriff, op vaste plekken; vier nieuwe maten climax op 0:59. Lus 56 s, 0 weggevallen noten.

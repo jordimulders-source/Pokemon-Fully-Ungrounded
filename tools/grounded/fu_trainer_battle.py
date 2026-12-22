@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fully Ungrounded: Battle! Trainer. Ronde 14 (22 dec, standaard): intro 9a ("perfect!") + een gewoon
+"""Fully Ungrounded: Battle! Trainer. Ronde 15 (22 dec, standaard): intro 9a ("perfect!") + een gewoon
 trainergevecht: elk deel twee lijnen, de tweede sluit net wat hoger af (zoals Johto en Emerald). Geen eindbaasklank.
 Ronde 6 (argument `heel`): het hele nummer uit de intro gevormd.
 
@@ -108,6 +108,12 @@ R_D_RIFF_MAJ = [(0, 0, 4, 0, 7, 0, 4, 0), (0, 0, 7, 0, 4, 7, 4, 0)]
 R_F_CH = lijnen(['Bb', 'F', 'Gm', 'Dm'], 'A7')
 R_F_M1 = lijnen(['D4:6 F4:6 Bb4:4', 'A4:12 F4:4', 'G4:6 Bb4:6 G4:4', 'F4:12 r:4'], 'A4:6 C#5:10')
 R_F_M2 = lijnen(['r:8 D5:4 F5:4', 'C5:8 r:8', 'r:8 D5:4 Bb4:4', 'A4:8 D5:8'], 'r:8 E5:8')
+
+# G: climax voor de lus: het hoornmotief van F klimt per maat (Bb-C-Dm), dan de stoot uit de intro en een aanloop
+R_G_CH = ['Bb', 'C', 'Dm', 'A7']
+R_G_M1 = ['D4:6 F4:6 Bb4:4', 'E4:6 G4:6 C5:4', 'F4:6 A4:6 D5:4', 'E5:3 E5:3 E5:10']
+R_G_M2 = ['F4:6 Bb4:6 D5:4', 'G4:6 C5:6 E5:4', 'A4:6 D5:6 F5:4', 'r:8 A4:1 C#5:1 E5:1 G5:1 A5:1 G5:1 A5:1 C#6:1']
+R_G_M3 = ['Bb3:6 D4:6 F4:4', 'C4:6 E4:6 G4:4', 'D4:6 F4:6 A4:4', 'C#4:3 C#4:3 C#4:10']
 
 
 def build(name, bpm, intro=None):
@@ -267,12 +273,12 @@ def build(name, bpm, intro=None):
             for k in range(8):
                 a.n('hat', b, k * 2 + 1, 0.5, 88, v if k % 2 else v - 8)
 
-        delen = [('A', R_A_CH), ('B', R_B_CH), ('C', R_C_CH), ('D', R_D_CH), ('F', R_F_CH)]
+        delen = [('A', R_A_CH), ('B', R_B_CH), ('C', R_C_CH), ('D', R_D_CH), ('F', R_F_CH), ('G', R_G_CH)]
         ch_all = [c for _, x in delen for c in x] + ['Dm']
         for i, ch in enumerate(ch_all[:-1]):
             b, k, deel, nx = 6 + i, i % 8, delen[i // 8][0], ch_all[i + 1]
-            if deel == 'A':                                   # laag: hoge trompet als leider is "irritant hoog" (Jordi, ronde 11)
-                mel('tpt', b, R_A_M1[k], 112, -12); mel('str', b, R_A_M2[k], 104, -12)
+            if deel == 'A':                                   # lage lijn op hoorn: een trompet op A3-F4 komt verder niet voor en mengt niet (Jordi, ronde 14)
+                mel('horn', b, R_A_M1[k], 78, -12); mel('str', b, R_A_M2[k], 104, -12)
                 onder(b, ch, nx, fill=k == 7, leid=False)
             elif deel == 'B':
                 for part, v in (('horn', 88), ('trb', 100)):
@@ -290,20 +296,33 @@ def build(name, bpm, intro=None):
                 rif = (R_D_RIFF if ch in ('Dm', 'Gm') else R_D_RIFF_MAJ)[k % 2]
                 for j, iv in enumerate(rif):
                     a.n('bass', b, j * 2, 1.5, root(ch) + iv, 116 if j % 4 == 0 else 104)
-                    a.n('organ', b, j * 2, 1.2, place(CH[ch][0], 45) + iv, 104 if j % 4 == 0 else 92)   # riff hoorbaar op kleine speaker
                     a.n('sqB', b, j * 2, 1.2, place(CH[ch][0], 45) + iv, 104 if j % 4 == 0 else 90)
-                timp(b, ch, ((0, 0, 108), (6, 0, 92), (8, 0, 100)))
+                    if k % 2 == 0 or j >= 4:                  # trombone speelt de hele riff mee, behalve waar de stoot valt
+                        a.n('trb', b, j * 2, 1.2, place(CH[ch][0], 45) + iv, 100)
+                timp(b, ch, [(0, 0, 112), (3, 0, 90), (6, 0, 102), (8, 7, 94), (11, 7, 86), (14, 0, 104)])   # elke maat dezelfde
+                for q, n, v in ((4, 57, 94), (5, 57, 82), (12, 53, 94), (13, 50, 98)):
+                    a.n('tom', b, q, 0.9, n, v)
+                drums(a, 'perc', b, [(6, 100), (11, 92)], BOMBO, ln=1.5)
                 drums(a, 'kit', b, [(0, 112), (8, 104)], KICK, ln=1); hats(b)
                 if k % 2:
                     stabs(b, ch, (0, 3, 6), 98)
                     for q in (0, 3, 6):
                         a.n('trb', b, q, 1.2, tones(ch, 50)[1], 98)
-                    if k < 7:                                 # toms antwoorden, altijd dezelfde drie slagen
-                        for q, n in ((10, 57), (12, 53), (14, 50)):
-                            a.n('tom', b, q, 0.9, n, 102)
                 if k >= 4:
                     achtsten(b, ch, 62)
                     drums(a, 'kit', b, [(4, 100), (12, 104)] if k < 7 else [(4, 100), (8, 70), (10, 84), (12, 92), (14, 100), (15, 108)], SNARE)
+            elif deel == 'G':                                 # climax: trompet erbij, slagwerk elke maat dichter
+                mel('tpt', b, R_G_M1[k], 100 + 5 * k, legato=0.85); mel('str', b, R_G_M2[k], 104 + 5 * k)
+                mel('horn', b, R_G_M3[k], 90 + 4 * k, legato=0.85)
+                bass(b, ch, nx, 100 + 4 * k, False); achtsten(b, ch, 64 + 4 * k, 62)
+                drums(a, 'kit', b, [(q, 112 if q % 8 == 0 else 96) for q in (0, 4, 8, 12)], KICK, ln=1)
+                sn = [(4, 12), (4, 6, 12, 14), (2, 4, 6, 8, 10, 12, 14), range(8, 16)][k]
+                drums(a, 'kit', b, [(q, (60 if k < 3 else 28) + 6 * k + (q * 4 if k == 3 else 28 if q % 8 == 4 else 0)) for q in sn], SNARE)
+                if k < 3:
+                    hats(b, 52); timp(b, ch, [((0, 0, 104), (12, 0, 88)), ((0, 0, 108), (6, 0, 90), (12, 0, 96)),
+                                              ((0, 0, 112), (4, 0, 92), (8, 0, 104), (12, 0, 104))][k])
+                else:
+                    timp(b, ch, [(q, 0, 104) for q in (0, 3, 6)] + [(q, 0, 40 + q * 5) for q in (8, 9, 14, 15)])
             else:                                             # F: stampende kwarten eronder
                 mel('horn', b, R_F_M1[k], 98, legato=0.95); mel('str', b, R_F_M2[k], 106)
                 bass(b, ch, nx, 96, False); achtsten(b, ch, 60, 62)

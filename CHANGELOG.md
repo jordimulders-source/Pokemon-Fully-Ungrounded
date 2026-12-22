@@ -7266,7 +7266,28 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "de hitmongroove sprite moet ietsje lager zitten". Rugsprite 5 px lager; `fu_data.json` kan `backPicYOffset` per soort overschrijven.
 - Lore van Jordi vastgelegd; voorstellen voor Pokédex, categorie, evolutie en learnset in `POKEMON.md` → Hitmongroove (open).
 
-### [v.0.0.1595] - Volugo en Batango: evolutie, stats, lore en Pokédex
+### [v.0.0.1595] - Double Barrel is een balmove
+- Jordi: "artillery hoort dat wel te versterken toch?". Artillery versterkt Double Barrel nu (2x 60 wordt 2x 78); Bulletproof blokkeert hem. Test uitgebreid.
+
+### [v.0.0.1596] - Impyre-lijn helemaal compleet
+- Jordi: "akkoord, right of might prima". Learnsets, TM's en egg moves van Impyre en Blasphlamous in de ROM:
+  - Beide: 1 Scratch, 1 Ember, 4 Fake Tears, 8 Fire Spin, 12 Snarl, 15 Spite, 18 Incinerate, 22 Torment, 25 Will-O-Wisp, 28 Burning Jealousy, 31 Nasty Plot, 35 Flamethrower, 39 Dark Pulse, 44 Fire Blast. Blasphlamous: Calamity bij de evolutie, 48 Fiery Wrath, 54 Overheat.
+  - TM's beide: Toxic, Hidden Power, Sunny Day, Taunt, Protect, Light Screen, Reflect, Thunder Wave, Return, Double Team, Facade, Secret Power, Rest, Substitute, Baton Pass, Flamethrower, Fire Blast, Will-O-Wisp, Heat Wave, Dark Pulse, Snarl, Nasty Plot, Shadow Siphon, Knock Off, Fake Out, Dig, Rock Smash; alleen Blasphlamous Hyper Beam, Focus Blast, Earth Power, Strength.
+  - Egg moves: Parting Shot, Memento, Tickle, Copycat.
+- Ability-naam Right of Might blijft. Lijn helemaal compleet (geen `// VOORLOPIG`).
+
+### [v.0.0.1597] - Batango: lore en voorstellen ronde 2
+- Lore en besluiten van Jordi vastgelegd (lv 35, naast elkaar met Volugo, geen signature move); nieuwe voorstellen voor categorie, Pokédex, abilities, stats, learnset en TM's in `POKEMON.md` → Volugo en Batango (open).
+
+### [v.0.0.1598] - Ski Jump: animatie r1 goedgekeurd
+- Jordi: "akkoord, dit vind ik een van de weinige sprites die mag bewegen". Alleen documenten.
+
+### [v.0.0.1599] - Zenith: signature move van Sunova met eigen animatie (r1)
+- Jordi: "nee alleen zenith". Starbloom vervalt.
+- Nieuwe move Zenith (Cosmic, special, 80, 100%, 10 PP; in de zon 1,5x, met Mega Sol altijd) in de game en de battle sim; test in `test/battle/grounded/fu_zenith.c`.
+- Eigen animatie r1 (`data/battle_anim_scripts_fu_zenith.s`, `src/battle_anim_fu_zenith.c`, sprites uit `docs/concept/moves/zenith/maak_gfx.py`), GIF's in `docs/concept/moves/zenith/r1/`.
+
+### [v.0.0.1600] - Volugo en Batango: evolutie, stats, lore en Pokédex
 - Jordi: "op level 35 en naast elkaar, moeten 2 hele andere pokemon worden qua stats en moves. Reckless/Motor Drive akkoord, Batango anders, signature moves niet nodig."
 - In de ROM en de battle sim: Emolga evolueert op lv 35, overdag in Volugo en 's nachts in Batango. Volugo Wingsuit, Reckless / Motor Drive, 70/115/60/60/65/140 (HP/Atk/Def/SpA/SpD/Spe); Batango Upside Down, 105/55/95/115/100/40; Pokédex-teksten uit Jordi's lore.
 - Voorstellen voor Batango's abilities, beide learnsets en TM's in `POKEMON.md` → Volugo en Batango (open).

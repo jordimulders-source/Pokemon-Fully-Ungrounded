@@ -26783,10 +26783,32 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .priority = 0,
         .category = DAMAGE_CATEGORY_SPECIAL,
         .strikeCount = 2,
+        .ballisticMove = TRUE,
         .contestEffect = CONTEST_EFFECT_BETTER_IF_LAST,
         .contestCategory = CONTEST_CATEGORY_TOUGH,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_DoubleBarrel, // FU: data/battle_anim_scripts_fu_double_barrel.s
+    },
+
+    [MOVE_ZENITH] = // FU: signature Sunova (Jordi, 21 dec: "alleen zenith")
+    {
+        .name = COMPOUND_STRING("Zenith"),
+        .description = COMPOUND_STRING(
+            "Light falls from the highest\n"
+            "sun. Stronger in sunlight."),
+        .effect = EFFECT_ZENITH,
+        .power = 80,
+        .type = TYPE_COSMIC,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Zenith, // FU: data/battle_anim_scripts_fu_zenith.s
     },
 };

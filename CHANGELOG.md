@@ -8047,3 +8047,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuw: `MUS_FU_DEMBOW` (616), alleen het dembow-ritme, met drie nieuwe drumklanken die op een kleine speaker hoorbaar zijn (drumkit 67-69).
 - Het regenwoudnummer blijft, als thema voor een dorp of stadje in de nacht (jukebox: "Town at Night").
 - Nieuwe tool: `tools/grounded/dorp_studie.py`.
+
+### [v.0.0.1765] - De winkel in de eigen stijl
+- Pc-wallpapers ronde 2 goedgekeurd (Jordi: "veel beter, volgende").
+- **Kopen:** raster van twaalf items met de prijs onder elk icoon. Te duur = rode prijs, al in bezit = "Owned". Onderin de uitleg, het aantal in de tas en bij TM's type, Pow, Acc en PP. L/R bladert per scherm.
+- **Buy / Sell / See ya!** zijn knoppen in een balk onderin, zoals bij de pc.
+- **Minder herhaling:** bij het aantal staan het totaal en je nieuwe saldo; A koopt of verkoopt meteen. De ja/nee-vraag en de wachtteksten zijn weg.
+- Je kunt niet meer items kiezen dan er in de tas passen. Premier Balls krijg je nog steeds.
+- Geldt ook voor de BP-winkel en de decoratiewinkel. Verkopen gaat via de tas, met dezelfde aantalstrook.
+- Code: `src/shop.c`, gedeeld met de tas in `src/fu_item_screen.c`. Beeld: `docs/concept/interface/menus_r1/winkel_in_de_game.png`.

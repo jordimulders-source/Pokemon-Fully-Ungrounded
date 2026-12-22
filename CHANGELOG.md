@@ -7650,5 +7650,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1678] - Regi-intro r2: symmetrische stippen
 - Jordi: "De rondjes zijn niet mooi symmetrisch, de sprite staat in een angle he". De patronen van Regiaqua en Regicosmo staan nu recht van voren: elke rij gespiegeld rond het midden van het scherm, rijen op gelijke afstand. Opnames `docs/concept/intros/regis/r2/`, vergelijking `voorbeeld.png` (r1: `voorbeeld_r1.png`).
 
-### [v.0.0.1679] - Gevechtsintro Mamallpa: terug naar r2 (22 dec)
+### [v.0.0.1679] - Baltoy-lijn (regional): Petrify in de ROM, learnsets en TM's voorgesteld
+- Jordi koos C: Petrify (signature Claydol (regional)) is Rock, special, 80, 100%, 10 PP, 30% kans op verlamming. Eigen animatie r1 (steen kruipt over het doelwit, grijs beeld, klap), van beide kanten opgenomen: `docs/concept/moves/petrify/r1/`.
+- Learnsets (voorlopig) en TM's van Baltoy en Claydol in de ROM en de battle sim; voorstel in `POKEMON.md` → Baltoy-lijn (open).
+
+### [v.0.0.1680] - Gevechtsintro Mamallpa: terug naar r2 (22 dec)
 - Jordi over r3: "Niet beter en de berg is nu minder mooi vooraf al. Gewoon de vorige pakken dan?" Code en graphics staan weer precies op r2; r3 blijft alleen als video bewaard (`docs/concept/intros/mamallpa/r3/`).

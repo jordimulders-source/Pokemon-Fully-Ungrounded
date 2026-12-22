@@ -8206,3 +8206,15 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1797] - Discogrot versie 4: dansvloer in het perspectief van de grot
 - Jordi over versie 3: "ja de vloer die van kleur verandert is tof, alleen hij is een beetje out of place met de rest van de grot, qua perspectief denk ik, weet niet of dat te fixen valt hoor"; "en de cirkels moesten juist niet volledig op vaste afstand".
 - Vloertegels nu schuin van boven gezien, zonder opstaande randjes. Twee varianten: C podium met voorkant, D verzonken in de rots. Lichtvlekken los gestrooid, zonder kale plekken. D is in de emulator belopen (tot en met een wild gevecht), C alleen gerenderd. Niet in de ROM. Wacht op Jordi.
+
+### [v.0.0.1798] - Move relearner op één scherm
+- Jordi: "ja en maak lekker intuitief, handig". Links de moves die de Pokémon kan leren, rechts de vier die hij kent, onderin type, categorie, power, accuracy, PP en uitleg (`src/move_relearner.c`).
+- A kiest een move, nog een keer A vervangt er een; heeft hij een vrije plek, dan leert hij hem meteen. Onderin staat oud tegenover nieuw (groen/rood). Alle ja/nee-vragen en "1, 2, and... Poof!" zijn uit dit scherm.
+- Kun je de oude move hier niet terughalen, dan staat er in rood "Gone for good if replaced!".
+- L/R wisselt van bron: Level en de TM's die in je tas zitten (`P_TM_MOVES_RELEARNER` aan). Select sorteert: Newest, Power, Type, A-Z. Links/rechts bladert per zes.
+- De NPC (`Common_EventScript_MoveRelearner`): Pokémon kiezen, alles op één scherm (ook Egg en Tutor), daarna meteen de volgende; het keuzemenu vooraf is weg.
+- Contestgegevens staan niet meer in dit scherm; oude vensters en teksten opgeruimd.
+- In de emulator getest: via het statusscherm, via de NPC uit de pc en uit het team, vrije plek, lege lijst, sorteren, waarschuwing, sluiten. Beeld: `docs/concept/interface/menus_r1/relearner_in_de_game.png`.
+
+### [v.0.0.1799] - Realm Trio-thema: feedback op O en omzetter voor geneurie (22 dec)
+- Feedback van Jordi op O vastgelegd (`docs/concept/MUZIEK.md`). Nieuw: `tools/grounded/neurie.py` zet een geneuriede opname om naar noten, voor de zinseinden van versie P.

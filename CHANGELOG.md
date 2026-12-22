@@ -7266,7 +7266,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "de hitmongroove sprite moet ietsje lager zitten". Rugsprite 5 px lager; `fu_data.json` kan `backPicYOffset` per soort overschrijven.
 - Lore van Jordi vastgelegd; voorstellen voor Pokédex, categorie, evolutie en learnset in `POKEMON.md` → Hitmongroove (open).
 
-### [v.0.0.1595] - Impyre-lijn helemaal compleet
+### [v.0.0.1595] - Double Barrel is een balmove
+- Jordi: "artillery hoort dat wel te versterken toch?". Artillery versterkt Double Barrel nu (2x 60 wordt 2x 78); Bulletproof blokkeert hem. Test uitgebreid.
+
+### [v.0.0.1596] - Impyre-lijn helemaal compleet
 - Jordi: "akkoord, right of might prima". Learnsets, TM's en egg moves van Impyre en Blasphlamous in de ROM:
   - Beide: 1 Scratch, 1 Ember, 4 Fake Tears, 8 Fire Spin, 12 Snarl, 15 Spite, 18 Incinerate, 22 Torment, 25 Will-O-Wisp, 28 Burning Jealousy, 31 Nasty Plot, 35 Flamethrower, 39 Dark Pulse, 44 Fire Blast. Blasphlamous: Calamity bij de evolutie, 48 Fiery Wrath, 54 Overheat.
   - TM's beide: Toxic, Hidden Power, Sunny Day, Taunt, Protect, Light Screen, Reflect, Thunder Wave, Return, Double Team, Facade, Secret Power, Rest, Substitute, Baton Pass, Flamethrower, Fire Blast, Will-O-Wisp, Heat Wave, Dark Pulse, Snarl, Nasty Plot, Shadow Siphon, Knock Off, Fake Out, Dig, Rock Smash; alleen Blasphlamous Hyper Beam, Focus Blast, Earth Power, Strength.

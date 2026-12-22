@@ -82,16 +82,21 @@ def lamp(g,naar=1,omlaag=True):
             if -5.5<u<5 and abs(v)<4+(u>1)*1.2:
                 k=straal(g,0) if u>3 else MT[1] if v<-1.5 else MT[2] if v<2 else MT[3]; X=7+x if naar>0 else 8-x; c.p(X,13+y,k)
     c.outline(MT[4]); return c
+# druipsteen: elke kolom is een stapel ongelijke bobbels (midden x, midden y, halve breedte, halve hoogte), van boven naar beneden
+DRUIP=[(16,[(8,5,2.4,3.6),(7,10,3.6,4),(9,15,3.6,4.2),(7.5,21,5.2,4.8),(8.5,26,6.4,4)]),                       # krom en hoog
+ (16,[(7,15,3.8,4),(9.5,20,4.6,4),(7.5,25.5,6.8,4.6)]),                                                       # stomp
+ (32,[(20,14,2.8,4),(21,19,4,4.4),(20,25,6,4.6),(9,6,3,4.4),(10.5,12,4,4.6),(8.5,18,4.8,5),(10,25,7.4,5.2)]), # twee, aan de voet vergroeid
+ (32,[(24,19,2.6,3.4),(24.5,25.5,5,4),(15,9,4.4,4.4),(13.5,14,4.6,4.6),(16,20,6,5),(14.5,25.5,8.4,4.8),(5,22,2.6,3.6),(5.5,26.5,4,3.2)]), # groepje
+ (16,[(8,21,4,3.4),(6.5,26,5.6,4),(11.5,27,3.6,3)])]                                                          # lage bult
 def stalag(s=0,z=0):
-    RK_=[wand(z,t) for t in range(4)]
-    c=C(16,32) if s<2 else C(32,32); r=random.Random(s+3)
-    for m,h,b in (((7.5,26,6.5),) if s==0 else ((7.5,17,6.5),) if s==1 else ((9.5,27,7.5),(23,16,6.5))):
-        for y in range(h):
-            w=b*(.16+.84*(y/h)**.8); Y=30-h+y; w+=(y%6==5)*.8
-            for x in range(int(m-w),int(m+w)+2):
-                u=(x-m)/max(w,1)
-                if abs(u)<=1: c.p(x,Y,RK_[min(3,(0 if u<-.35 else 1 if u<.3 else 2)+(y%6==5))])
-        c.p(int(m),30-h,RK_[0])
+    W,B=DRUIP[s]; c=C(W,32); R=[wand(z,t) for t in range(4)]
+    for n,(mx,my,a,b) in enumerate(B):
+        for y in range(32):
+            for x in range(W):
+                u,v=(x-mx)/a,(y-my)/b; rand=.1*math.sin(y*1.9+n*2.3)
+                if y<31 and abs(u)**2.2+abs(v)**(2.2 if v<0 else 3)<=1+rand:
+                    l=u*.8+v*.55; c.p(x,y,R[0 if l<-.55 and u<.2 else 1 if l<.18 else 2 if l<.78 else 3])
+        c.p(int(mx-a*.35),int(my+b*.35),R[0])                                                                 # natte glans
     c.outline(RK[4]); return c
 def rots():
     c=C(16,16)
@@ -111,7 +116,7 @@ def rijen(W,H,*blok):
     return m
 def bouw():
     W,H=41,46; k=Kaart(W,H,'Discogrot'); k.ramps=[VL,RK]; alles=np.ones((k.ph,k.pw),bool)
-    O=rijen(W,H,(8,[(14,26),(11,29),(10,31),(9,31),[(3,6),(8,32)],[(2,6),(8,32)],[(2,7),(8,32)],(2,33),(2,33),[(3,7),(8,33)],[(3,6),(8,33)],[(8,32),(35,38)],[(9,31),(35,38)],(9,39),(8,39),[(8,32),(34,39)],[(9,31),(34,38)],[(10,30),(35,37)],[(10,14),(17,24),(26,30)]]),
+    O=rijen(W,H,(8,[(14,26),(11,29),(10,31),(9,31),[(3,6),(8,32)],[(2,6),(8,32)],[(2,7),(8,32)],(2,33),(2,33),[(3,6),(9,33)],[(3,6),(9,33)],[(9,32),(35,38)],[(9,31),(35,38)],(9,39),(9,39),[(9,32),(34,39)],[(9,31),(34,38)],[(10,30),(35,37)],[(10,14),(17,24),(26,30)]]),
         (27,[[(10,13),(27,30)],[(9,13),(27,30)],[(9,12),(26,30)],[(9,12),(26,29)],[(9,12),(26,29)],[(9,13),(26,29)],[(8,13),(25,30)],[(8,15),(23,31)],(7,31),(6,32),(6,32),(7,32),(8,31),(10,29),(11,20),(12,17),(13,16),(13,16),(13,16)]))
     wand_m=np.zeros_like(O)
     for y in range(H):
@@ -138,8 +143,13 @@ def bouw():
         for dx in (-2,-1,0,1,2): rr|=sh(ran,dy,dx)
     g2=rr.copy(); g1=rr.copy()
     for q in range(12): g2|=sh(g2,1,0)|sh(g2,-1,0)|sh(g2,0,1)|sh(g2,0,-1); g1=g2.copy() if q==5 else g1
-    kaal=(k.a[...,:3]==np.array(VL[1])).all(2); k.zet(g2&kaal,gloed(1)); k.zet(g1&kaal,gloed(0))
-    k.zet(rr&~ran,MT[4]); k.zet(sh(ran,1,0)&~ran,MT[2]); k.zet((sh(ran,-1,0)|sh(ran,0,1)|sh(ran,0,-1))&~ran,MT[3])
+    kaal=(k.a[...,:3]==np.array(VL[1])).all(2); A_=os.environ.get('RAND','A')=='A'
+    if A_: k.zet(g2&kaal,gloed(1)); k.zet(g1&kaal,gloed(0))
+    if not A_:                                            # gelijk met de grond: smalle voeg, geen dikke onderrand
+        rr=ran.copy()
+        for q in ((1,0),(-1,0),(0,1),(0,-1)): rr|=sh(ran,*q)
+        k.zet((sh(rr,1,0)|sh(rr,-1,0)|sh(rr,0,1)|sh(rr,0,-1))&~rr,VL[0]); k.zet(rr&~ran,MT[4])
+    if A_: k.zet(rr&~ran,MT[4]); k.zet(sh(ran,1,0)&~ran,MT[2]); k.zet((sh(ran,-1,0)|sh(ran,0,1)|sh(ran,0,-1))&~ran,MT[3])
     for y in range(H):
         for x in range(W):
             if D[y,x]:
@@ -153,15 +163,21 @@ def bouw():
                 q=((i-7.5)/7.6)**2+((j-3.5)/3.9)**2
                 if q<=1: o.p(i,j,vlek(p,1 if q<.38 else 0))
         return o
-    ST=[st(p) for p in range(6)]; plek=[[] for _ in range(6)]
-    for i,(R_,n) in enumerate(((132,18),(164,24),(196,30),(228,30))):
-        for j in range(n):
-            h=2*math.pi*(j+.5*(i%2))/n; x=int((cx+R_*math.cos(h)-8)//8*8); y=int((cy+R_*.72*math.sin(h)-4)//8*8); plek[(j if i%2 else -j)%6].append((x,y))
-    for bx,by,ro in ((4.5*16,18*16,3),(37*16,22*16,3),(17*16,37.5*16,4)):                  # kleine ballen
-        for i in range(ro):
-            n=(6,12,18,24)[i]
-            for j in range(n): h=2*math.pi*(j+.5*(i%2))/n; R_=26+i*32; plek[(j if i%2 else -j)%6].append((int((bx+R_*math.cos(h)-8)//8*8),int((by+R_*.7*math.sin(h)-4)//8*8)))
-    for p in range(6): k.motief.append((VL[1],ST[p],plek[p]))
+    ST=[st(p) for p in range(6)]; ballen=((cx,cy),(4.5*16,18*16),(37*16,22*16),(17*16,37.5*16)); legvol=k.vulop
+    def strooi():
+        """vaste onderlinge afstand over alle vrije grond (ook de gangen); de fase draait om de dichtstbijzijnde bal"""
+        vrij_=(k.a[...,:3]==np.array(VL[1])).all(2)
+        for vb,x,y,o,sc in k.ob:
+            a,b=max(0,-y),max(0,-x); q=o.a[a:,b:,3]>0; r_=vrij_[max(0,y):y+o.h,max(0,x):x+o.w]; r_&=~q[:r_.shape[0],:r_.shape[1]]
+        kan=[(x,y) for y in range(0,k.ph-8,8) for x in range(0,k.pw-16,8) if vrij_[y:y+8,x:x+16].all()]; K=np.array(kan,float); af=np.full(len(K),1e9); r=random.Random(4); i=r.randrange(len(K)); MIN=37
+        while af.max()>=MIN**2 or i is not None and af.max()==1e9:                 # steeds de plek die net ver genoeg van de rest ligt
+            x,y=kan[i]; h,d,(bx,by)=min(((math.atan2((y+4-b)*1.4,x+8-a),math.hypot(x+8-a,(y+4-b)*1.4),(a,b)) for a,b in ballen),key=lambda q:q[1])
+            p=int((h/(2*math.pi)+.5)*12+(d//40)*2)%6; k.motief.insert(0,(VL[1],ST[p],[(x,y)])); af=np.minimum(af,((K-[x,y])**2*[1,1.7]).sum(1)); af[i]=0
+            over_=np.flatnonzero(af>=MIN**2)
+            if not len(over_): break
+            w=af[over_]+np.array([r.random()*160 for _ in over_]); i=int(over_[w.argmin()])
+        legvol()
+    k.vulop=strooi
     # rots
     tt=np.ones((32,32),int)
     for x,y,n in ((2,3,5),(17,6,6),(9,17,4),(25,21,5),(3,27,3)):
@@ -200,7 +216,7 @@ def bouw():
         schaduw(x*16+8,y*16+30,10,4); k.zetob(bal(32,10,x),x-1,y,None,dx=8,dy=0,voor=9998)
     # lampen en stenen
     for lx,ly,g,ri,oml in L: k.zetob(lamp(g,ri,bool(oml)),lx,ly,None,(1,1))
-    for s,x,y in ((2,11,10),(0,29,10),(1,28,9),(0,8,17),(1,32,19),(2,17,26),(0,24,26),(1,23,26),(1,3,18),(0,38,24),(2,8,37),(0,31,36),(1,30,37),(0,11,40),(1,26,40),(0,2,14),(1,35,24)): k.zetob(stalag(s,(x*3+y)%6),x,y,None,(2 if s==2 else 1,1))
+    for s,x,y in ((2,11,10),(3,28,10),(0,8,17),(1,32,19),(3,16,26),(2,23,26),(4,3,18),(0,38,24),(3,8,37),(2,30,37),(0,11,40),(4,26,40),(1,2,14),(4,35,24),(4,20,38)): k.zetob(stalag(s,(x*3+y)%6),x,y,None,(DRUIP[s][0]//16,1))
     for x,y in ((14,9),(30,24),(11,25),(39,21),(6,18),(22,40),(24,35),(30,33),(9,29)): k.zetob(rots(),x,y,None,(1,1))
     k.D=D; k.mensen('brendan/walking',15,42); return k
 def animatie(uit):

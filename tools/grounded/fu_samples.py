@@ -390,6 +390,7 @@ def bank():
     B['fu_dembow_pa'] = ('helder', None, lambda: dembow_pa(((40, 1.0, 250), (39, 0.55, 0), (65, 0.5, 0)), 0.26, 0.45, 5))
     B['fu_dembow_pa2'] = ('helder', None, lambda: dembow_pa(((40, 1.0, 120), (38, 0.6, 300), (37, 0.6, 0)), 0.26, 0.45, 6))
     B['fu_dembow_tak'] = ('helder', None, lambda: dembow_pa(((65, 1.0, 200), (37, 0.8, 0), (39, 0.4, 0)), 0.24, 0.4, 7))
+    B['fu_dembow_oud'] = ('helder', None, lambda: dembow_pa(((38, 1.0, 450), (37, 0.9, 150)), 0.15, 0.12, 10))   # old school: kort, droog, dun
     B['fu_dembow_hat'] = ('helder', None, lambda: hoog(42, 0.07))
     B['fu_dembow_hat_open'] = ('helder', None, lambda: hoog(46, 0.22))
     B['fu_dembow_timb_hi'] = ('helder', None, lambda: dembow_pa(((65, 1.0, 0),), 0.3, 0.3, 8))
@@ -578,7 +579,7 @@ DRUMKIT = [
     ('fu_schoon_bombo', 60, 64, 120), ('fu_schoon_bombo_aro', 60, 64, 40),                                 # 65-66 schone set
     ('fu_dembow_kick', 60, 64, 0), ('fu_dembow_pa', 60, 64, 0), ('fu_dembow_tak', 60, 64, 0),               # 67-69 dembow
     ('fu_dembow_pa2', 60, 64, 0), ('fu_dembow_hat', 60, 78, 0), ('fu_dembow_hat_open', 60, 78, 0),         # 70-72
-    ('fu_dembow_timb_hi', 60, 40, 0), ('fu_dembow_timb_lo', 60, 48, 0),                                   # 73-74
+    ('fu_dembow_timb_hi', 60, 40, 0), ('fu_dembow_timb_lo', 60, 48, 0), ('fu_dembow_oud', 60, 64, 0),                                   # 73-74
                                # 63-64 rock
 ]
 DRUM_NAMES = ('36 dembow-kick, 37 dembow-snare, 38 clap, 39 bombo, 40 bombo-aro (rand), 41 cajón-bas, 42 cajón-slap,\n'
@@ -586,7 +587,7 @@ DRUM_NAMES = ('36 dembow-kick, 37 dembow-snare, 38 clap, 39 bombo, 40 bombo-aro 
               '@ 51 claves, 52 cowbell, 53 crash, 54 caixa (snare), 55/56 hihat dicht/open, 57/58 surdo laag/hoog,\n'
               '@ 59 tamborim, 60/61 agogô hoog/laag, 62 apito, 63 rock-kick (Emerald), 64 rock-snare (Emerald), 65/66 schone bombo/aro,\n'
               '@ 67 dembow-tum, 68 dembow-pa (snare), 69 dembow-tak (timbale),\n'
-              '@ 70 dembow-pa 2, 71/72 heldere hihat dicht/open, 73/74 timbales hoog/laag')
+              '@ 70 dembow-pa 2, 71/72 heldere hihat dicht/open, 73/74 timbales hoog/laag, 75 droge old-school snare')
 
 
 # gitaar als gitaar (22 dec): 32 gedempte aanslag (palm-mute), 34/36 open powerchord dat uitsterft, 35 sologitaar die uitsterft

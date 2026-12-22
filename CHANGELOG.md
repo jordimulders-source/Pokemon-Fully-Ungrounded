@@ -8092,7 +8092,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
   - **Totality** kon in doubles niet al zijn beelden laden; de eclips wordt nu opgeruimd vóór het schild verschijnt.
 - **Nieuwe tests:** elke soort in de ROM met elk van zijn abilities in gevecht (`fu_all_species.c`), en Derail, Full Steam en Petrify, die nog geen test hadden. De animaties van alle moves laden nu volledig in doubles. Acid Rain, Combination en Spinning Backfist worden weer echt getest.
 
-### [v.0.0.1773] - TM-iconen: de originele schijf terug, met een schone rand
+### [v.0.0.1773] - Dembow v3: old-school reggaetonklank
+- `MUS_FU_DEMBOW` (616): drogere drums met om de vier maten een andere snare, timbalelijn, bas op het ritme van de klap, eigen riff in D-mineur. Preview `fu_dembow_ritme_v3.mp3`.
+
+### [v.0.0.1774] - TM-iconen: de originele schijf terug, met een schone rand
 - Jordi over de schijven met typesymbool: "dit is niet netter, omdat een tm toch een iconisch icoon is". Die zijn uit de ROM.
 - Het originele TM- en HM-icoon staat terug. Alleen de rand is opgeruimd: daar zaten lichtgrijze pixels in die op een donkere achtergrond als losse stipjes zichtbaar waren. De schijf en de kleuren per type zijn ongewijzigd.
 - Vergelijking: `docs/concept/interface/menus_r1/tm_iconen_r2.png` (origineel, schone rand = in de ROM, schone rand met onze typekleuren).

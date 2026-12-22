@@ -10057,3 +10057,7 @@ DirectSoundWaveData_fu_dembow_timb_hi::
 	.align 2
 DirectSoundWaveData_fu_dembow_timb_lo::
 	.incbin "sound/direct_sound_samples/fu/fu_dembow_timb_lo.bin"
+
+	.align 2
+DirectSoundWaveData_fu_dembow_oud::
+	.incbin "sound/direct_sound_samples/fu/fu_dembow_oud.bin"

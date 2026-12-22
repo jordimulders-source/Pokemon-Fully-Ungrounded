@@ -8299,6 +8299,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Song 650: percussiestuk in de maat van Jordi's clip (klank van de intro); climax laag voor laag opgebouwd vanaf de goedgekeurde kale melodie (`TRIO_LAAG=1..4`, previews `fu_trio_p7_*`). Wacht op Jordi.
 - `tools/grounded/midi_plak.py`: plakt maten uit midi's achter elkaar om lagen los te vergelijken.
 
+### [v.0.0.1818] - Protagonist: acht ontwerpen en een geheime alien (voorstel)
+- Jordi: "4 mogelijke mannen en 4 mogelijke vrouwen [...] geen pallette swaps", met front, back en overworld, en "als secret character een alien [...] die je dan als een soort geheim kan ontdekken in het begin".
+- Voorstellen in `docs/concept/sprites/protagonist/SPEC.md`: per personage een eigen silhouet, kleur en rug; de alien via een ster op het titelscherm. Gemini-prompts voor twee proefpersonages in `PROMPTS.md`. Nog niets in de ROM.
+
 ### [v.0.0.1819] - Eigen opening (22 dec)
 - Nieuwe opening in plaats van die van Emerald (`src/data/fu_opening.h`, start na het "Powered by"-scherm). Jordi: "een opening cutscene mag je ook maken, verzin maar iets leuks, en laat daar ook een kleine rol voor de realm trio in".
 - Eén cantutablaadje waait in 34 seconden door de drie werelden, vier maten per wereld op Altiplano: dageraad op de akkers (bloemen gaan open, de wind neemt het mee), boven de wolken (Kunturays schaduw vliegt voorbij en zijn kielzog slingert het rond), het bos (Pumakay staat er even en is dan weg), de diepte (vlammen gaan aan, Yakuray in de poort). Alles dooft, de lichtjes stijgen op en dan komt de sterrenhemel van het titelscherm.

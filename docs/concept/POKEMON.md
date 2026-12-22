@@ -126,7 +126,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Bestaande legendaries: voorlopig alleen Mew, Mewtwo en Zarude** (Jordi, 22 okt: de meeste legendaries komen niet in deze game).
 - In het verhaal worden de legendaries woedend door de vernietiging van de natuur (zie `VERHAAL.md`).
 - **Trionaam (Jordi, 18 dec): "Realm Trio"** (Kunturay, Pumakay, Yakuray; Mamallpa los). Zie NAMEN.md.
-- **Gevechtsintro Mamallpa (22 dec), r1, wacht op Jordi:** Jordi: "Bouw een gevechtsintro voor Mamallpa, die duidelijk pas bij haar pachamama status". Vier maten van haar thema: de wereld sluit in een chakana, haar berg groeit uit de aarde, nacht wordt dag en alles bloeit, drie treden licht (goud/groen/blauw = Realm Trio). Beeldkeuzes zijn van Claude. Video `intros/mamallpa/r1/`, code `src/data/mamallpa_intro.h`. Jordi over r1: "Hij is prachtig", maar het moet duidelijk zijn "dat de berg Mamallpa is". **r2:** barsten, armen, sneeuw van haar kap en ogen die opengaan ("Ja akkoord" op dat voorstel), haar vorm 1:1 uit het gekozen model r7; video `intros/mamallpa/r2/`. Jordi: "Hoe de berg Mamallpa wordt gaat misschien iets te haperend". **r3 (wacht op Jordi):** verandert per pixel met een gloeiende rand; video `intros/mamallpa/r3/`.
+- **Gevechtsintro Mamallpa (22 dec), r1, wacht op Jordi:** Jordi: "Bouw een gevechtsintro voor Mamallpa, die duidelijk pas bij haar pachamama status". Vier maten van haar thema: de wereld sluit in een chakana, haar berg groeit uit de aarde, nacht wordt dag en alles bloeit, drie treden licht (goud/groen/blauw = Realm Trio). Beeldkeuzes zijn van Claude. Video `intros/mamallpa/r1/`, code `src/data/mamallpa_intro.h`. Jordi over r1: "Hij is prachtig", maar het moet duidelijk zijn "dat de berg Mamallpa is". **r2:** barsten, armen, sneeuw van haar kap en ogen die opengaan ("Ja akkoord" op dat voorstel), haar vorm 1:1 uit het gekozen model r7; video `intros/mamallpa/r2/`. Jordi: "Hoe de berg Mamallpa wordt gaat misschien iets te haperend". r3 (per pixel, gloeiende rand; video `intros/mamallpa/r3/`) afgekeurd: "Niet beter en de berg is nu minder mooi vooraf al. Gewoon de vorige pakken dan?" **In de ROM: r2.**
 - **Pacha-kwartet (Jordi, 27 nov):** "nee legendaries komen niet in de parties van gyms of E4. We geven geen pokemon van deze 4 cosmic want ze zijn juist aards." "Ze moeten echt ook als legendaries ogen, zoals de box legendaries uit andere games." Werkwijze: eerst sparren over ontwerp en types per Pokémon, "daarna gaan we ze 1 voor 1 designen". Jordi (27 nov): "we gaan geen godenbeelden namaken, we maken pokemon he, net als dat groudon een behemoth is en kyogre een leviathan" (dus geen Virgen del Cerro-gestalte of Inti-masker). **Hanan Pacha (condor) = Fire/Flying** (Jordi, 27 nov: "condor fire/flying klinkt goed"). **Kay Pacha (poema) = Grass/Psychic** (Jordi, 27 nov: "Grass vind ik goed maar ik twijfel tussen rock en psychic"; daarna "psychic, wel veel zwaktes dan maar is niet anders"; Dark viel af: "maar dark is evil"). **Uku Pacha (slang) = Water/Ghost** (Jordi, 27 nov: "Water/Ghost goed"; driehoek Fire > Grass > Water); ontwerp: "anaconda, met 2 koppen en kleine vleugels", twee koppen aan de nek, lijf loopt uit in geest, "diepblauw en grijs tinten [...] maar geen grijze brei" (`sprites/uku_pacha/SPEC.md`). Nog open: Pachamama als wezen (opties: megatherium, kolossale lama/vicuña). Correctie: Amaru als thema van de Dragon-gym was nooit van Jordi ("Ik heb helemaal niet gezegd dat een gym een Amaru thema krijgt").
 
 ## Overige fakemon (besloten)
@@ -1343,18 +1343,18 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - A Rock, status, 90%, 10 PP: het doel versteent in stappen. Einde van deze beurt Speed -1, einde van de volgende beurt nog eens -1, en in de beurt daarna is het helemaal steen en kan het niets doen; dan breekt het los. Wisselen stopt het verstenen. Werkt niet op Rock-types.
   - B Rock, special, 90, 100%, 10 PP: verlaagt altijd de Speed van het doel 1 stap.
   - C Rock, special, 80, 100%, 10 PP: 30% kans dat het doel verlamd raakt.
-- **Pokédex, voorstel (Claude, naar de lore; in de ROM als `// VOORLOPIG`):**
+- **Pokédex, voorstel (Claude, naar de lore; akkoord, in de ROM):**
   - Baltoy: "A vanished people carved it out of a single block of stone. It still spins through the ruins they left behind."
   - Claydol: "It stands guard at an ancient gate, with two staffs floating at its sides. No one remembers where the gate once led."
-- **Petrify (Jordi, 22 dec, letterlijk): "C".** Rock, special, 80, 100%, 10 PP, 30% kans op verlamming; Claydol leert hem bij de evolutie. In de ROM en de battle sim. Animatie r1 (`docs/concept/moves/petrify/r1/`, wacht op Jordi): de ogen van Claydol lichten op, steen kruipt vanaf de voeten over het doelwit, de korst valt weg en er staat een grijs beeld; dan de klap en komt de kleur terug.
-- **Learnsets, voorstel (Claude, 22 dec; in de ROM als `// VOORLOPIG`):**
+- **Petrify (Jordi, 22 dec, letterlijk): "C".** Rock, special, 80, 100%, 10 PP, 30% kans op verlamming; Claydol leert hem bij de evolutie. In de ROM en de battle sim. Animatie r1 (`docs/concept/moves/petrify/r1/`, goedgekeurd): de ogen van Claydol lichten op, steen kruipt vanaf de voeten over het doelwit, de korst valt weg en er staat een grijs beeld; dan de klap en komt de kleur terug.
+- **Learnsets, voorstel (Claude, 22 dec; akkoord, in de ROM):**
   - Baltoy: 1 Harden, Rock Throw, Rapid Spin · 4 Confusion · 7 Rock Tomb · 10 Power Trick · 13 Psybeam · 16 Ancient Power · 19 Imprison · 22 Cosmic Power · 25 Extrasensory · 28 Power Gem · 31 Self-Destruct · 34 Guard Split, Power Split · 37 Earth Power · 40 Future Sight · 44 Explosion.
   - Claydol: 0 Petrify · 1 Petrify, Recover, Stealth Rock, Block, Harden, Rock Throw, Rapid Spin · 4–44 zoals Baltoy · 48 Trick Room · 52 Psychic · 56 Wide Guard · 60 Meteor Beam.
   - Ten opzichte van het origineel: Mud-Slap, Sandstorm, Scorching Sands, Transmutation en Teleport eruit; Rock Throw, Power Gem, Block, Trick Room, Psychic, Wide Guard en Meteor Beam erin.
-- **TM's, voorstel (Claude, 22 dec; in de ROM):**
+- **TM's, voorstel (Claude, 22 dec; akkoord, in de ROM):**
   - Hele lijn: Calm Mind, Stored Power, Toxic, Hidden Power, Sunny Day, Rain Dance, Light Screen, Reflect, Protect, Solar Beam, Earthquake, Return, Psychic, Shadow Ball, Double Team, Sandstorm, Stealth Rock, Rock Tomb, Facade, Secret Power, Rest, Substitute, Trick Room, Charge Beam, Dazzling Gleam, Ice Beam, Earth Power, Power Gem, Laser Beam, Flash.
   - Alleen Claydol: Hyper Beam, Stone Edge, Heavy Slam, Strength, Rock Smash.
-- **Open:** animatie r1, Pokédex-teksten, learnsets en TM's (egg moves niet: genderloos).
+- **Jordi (22 dec, letterlijk):** "Akkoord met alles, maak de Baltoy-lijn compleet" (animatie r1, Pokédex, learnsets, TM's). **Helemaal compleet** (geen `// VOORLOPIG`); geen egg moves (genderloos).
 
 ### Oricorio-dansen (samba Grass/Flying, tango Dark/Flying, cumbia Water/Flying)
 - **Al besloten (9 en 21 nov; `sprites/oricorio_dansen/STUDIE.md`):** drie nieuwe dansen, geen cueca en marinera. Jordi: samba "echt dezelfde blije look" als de Electric Oricorio en een "pauw achtige tooi"; tango "veel meer naar een gracieuze vrouwelijke look, met een typische jurk en haarstijl die daarbij past". Geen nieuwe cries.
@@ -1368,7 +1368,15 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Eigen dansmoves: A geen nieuwe; Revelation Dance wordt vanzelf Grass, Dark of Water, plus Petal Dance (samba) en Aqua Step (cumbia); B elk een eigen dansmove. Advies: A.
   - Categorie en maten: gelijk aan het origineel.
 - **Technisch:** de animatie van Revelation Dance is nu voor elke vorm geel; per type kleuren kan los hiervan.
-- **Open:** ronde 1 en de lore (Jordi); daarna Pokédex, learnsets, TM's en egg moves.
+- **Besloten (Jordi, 22 dec, letterlijk):** "Allemaal A en lore is aan jou. Baseer je op de andere oricorio". Alles van A staat in de ROM en de battle sim.
+- **Lore (Claude, naar de andere vier: nectar, dan een dans die de tegenstander inpalmt, dan de aanval):**
+  - Samba: "This form of Oricorio has sipped green nectar. It draws opponents into its joyful parade, then buries them under a storm of petals."
+  - Tango: "It holds its opponents' gaze with slow, elegant steps. Once they are lost in the dance, it strikes from the dark and leaves without a sound."
+  - Cumbia: "This form of Oricorio has sipped blue nectar. It sways its skirt of feathers like waves, then sweeps its opponents away in a surge of water."
+- **Nectars (keuze Claude voor de namen):** Green Nectar (samba), Black Nectar (tango), Blue Nectar (cumbia); prijs 300, zelfde icoon als de andere met eigen kleuren. Alle zeven vormen wisselen onderling. Wilde dansen kunnen hun eigen nectar bij zich hebben, zoals de andere vier. Vindplaats in Sielo volgt met de gebieden.
+- **Learnset (keuze Claude):** precies die van de andere Oricorio's, plus samba Petal Dance lv 52 en cumbia Aqua Step lv 28.
+- **TM's (keuze Claude):** die van de andere Oricorio's, plus samba Giga Drain, Solar Beam en Energy Ball; tango Snarl, Dark Pulse en Knock Off; cumbia Scald en Surf. Egg moves gelijk aan het origineel (Pluck, Tailwind, Safeguard, Captivate).
+- **Compleet** (geen `// VOORLOPIG`). Los nog open: de gele animatie van Revelation Dance per type kleuren.
 
 ### DJ Rotom (Rotom-vorm; Electric/Steel)
 - **Al besloten (22 okt–20 dec, `sprites/dj_rotom/SPEC.md`):** de boombox-vorm uit *Pokémon Pokopia*, extra Rotom-vorm naast de bestaande; Electric/Steel ("de speakerkast van metaal"); "hij hoort te zweven" (Jordi, 5 nov); eigen cry (remix van de Rotom-cry).

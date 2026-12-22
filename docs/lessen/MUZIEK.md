@@ -122,4 +122,5 @@ Lees vóór componeren, samples, muziekagents of muziekmerges (en `tools/grounde
 - **Tom (programma 117) klinkt 4 halve tonen lager dan zijn toets:** voor gestemde slagen toets +4. Meet bij elke trommelsample eerst de toonhoogte voordat hij een melodie moet volgen.
 - **Geneuriede percussie heeft ook tonen:** meet per slag de toonhoogte en laat trommels, bas en akkoorden die samen volgen; een ritme overnemen uit een ander stuk neemt ook de akkoorden daarvan mee.
 - **"Te kort" kan aan het doorklinken liggen, niet aan het aantal tellen:** meet in de clip ook hoe lang de slottonen liggen en waar stilte zit (omhullende per 40 ms), niet alleen de aanzetten.
-- **Zegt Jordi "te snel" over een deel, meet dan het tempo per regel in zijn clip:** hij rekt een openingsregel op (162 tegen 172 bpm). `a.tempo_changes` kan per kwartmaat wisselen.
+- **"Te snel" of "langer aanhouden" = eerst de klinkende lengte van de noten nakijken** (`b.mel` houdt 94% aan en `detach` haalt er de uitklinktijd af: een kwart klonk maar 3/4), niet het tempo verlagen: dat keurde Jordi af. Volle lengte: `b.n` met de hele duur plus `a.breed` met gat 0.
+- **Een slot van een percussielijn blijft op de percussie zelf, in hetzelfde tempo:** andere, tragere instrumenten klinken als afkappen.

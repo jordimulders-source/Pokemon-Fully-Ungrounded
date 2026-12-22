@@ -7238,6 +7238,15 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Eigen animatie r1 (`data/battle_anim_scripts_fu_ski_jump.s`, `src/battle_anim_fu_ski_jump.c`, sprites uit `docs/concept/moves/ski_jump/maak_gfx.py`): sneeuwwolk, schans van sneeuw en ijs, de skier is het party-icoon van de gebruiker. GIF's: `docs/concept/moves/ski_jump/r1/`.
 - Jordi: "learnset, tm's en maten akkoord, pokedex over de kilometershoge bergen". Learnset (23 regels, negen statusmoves), 28 TM's/HM's, 1,3 m / 45,0 kg en de Pokédextekst in de ROM en de battle sim; Skinguin is compleet (geen `// VOORLOPIG`). Lore en besluiten in `POKEMON.md` → Skinguin.
 
-### [v.0.0.1590] - Sauna Session: een andere status houdt niemand meer wakker
+### [v.0.0.1590] - Bibuilder: Foundation, Demolition, stats, evolutie en Pokédex
+- Jordi: "Overal A met Demolition" · "Lore is dat Bibuilder de voorman is in hele groepen van Bibarels en dat hij ontzettend goed is in het regelen van de bouw en ervoor zorgt dat het altijd perfect lukt".
+- Stats 95/115/85/55/80/75 (HP/Atk/Def/SpA/SpD/Spe, 505); categorie Builder; Pokédex naar de lore; Water 1/Field, 50%, 1,6 m / 95,0 kg.
+- Bibarel → Bibuilder: 10× Beaver Dam gebruiken, daarna een level omhoog.
+- Nieuwe ability Foundation: bij elke binnenkomst ligt de eerste laag van de Beaver Dam er al. Tweede ability Unaware.
+- Nieuwe move Demolition (Water, fysiek, 60, 100%, 10 PP): sloopt zijn eigen dam, +30 power per laag. Tests in `test/battle/grounded/fu_demolition.c`.
+- Eigen animatie r1 (`data/battle_anim_scripts_fu_demolition.s`, `src/battle_anim_fu_demolition.c`), GIF's in `docs/concept/moves/demolition/r1/`.
+- In de game en de battle sim. Nog open: learnset en TM's (voorstel in `POKEMON.md` → Bibuilder).
+
+### [v.0.0.1591] - Sauna Session: een andere status houdt niemand meer wakker
 - Jordi: "dus idd alleen protect, substitute, insomnia niet, dan geberut er niks. en eens met dat Yetitowerl vast slaapt en de anderen niet".
 - Een burn, paralysis of gif wordt vervangen door slaap (zoals bij Rest) en wie al slaapt, heelt ook. Yetitowel slaapt een vast aantal beurten, de rest de gewone willekeurige duur.

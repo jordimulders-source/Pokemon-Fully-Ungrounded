@@ -7282,7 +7282,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1598] - Ski Jump: animatie r1 goedgekeurd
 - Jordi: "akkoord, dit vind ik een van de weinige sprites die mag bewegen". Alleen documenten.
 
-### [v.0.0.1599] - Shuppetto: Puppet Show en Twin Puppets met eigen animatie r1
+### [v.0.0.1599] - Zenith: signature move van Sunova met eigen animatie (r1)
+- Jordi: "nee alleen zenith". Starbloom vervalt.
+- Nieuwe move Zenith (Cosmic, special, 80, 100%, 10 PP; in de zon 1,5x, met Mega Sol altijd) in de game en de battle sim; test in `test/battle/grounded/fu_zenith.c`.
+- Eigen animatie r1 (`data/battle_anim_scripts_fu_zenith.s`, `src/battle_anim_fu_zenith.c`, sprites uit `docs/concept/moves/zenith/maak_gfx.py`), GIF's in `docs/concept/moves/zenith/r1/`.
+
+### [v.0.0.1600] - Shuppetto: Puppet Show en Twin Puppets met eigen animatie r1
 - Jordi: "is puppet show niet wat OP? Of hetzelfde als Kangaskhan, dan is het prima, twin puppets ook goed. A prima".
 - Nieuwe ability Puppet Show: werkt precies als Parental Bond (tweede klap van 25%, alleen boven de halve HP). Shuppetto: Prankster / Puppet Show.
 - Nieuwe move Twin Puppets (Ghost, fysiek, 50, raakt twee keer, 100%, 10 PP; in dubbelgevechten elk doelwit één keer). Stapelt niet met Puppet Show. Tests: `test/battle/grounded/fu_shuppetto.c`.

@@ -1029,6 +1029,7 @@ enum __attribute__((packed)) Move
     MOVE_SKI_JUMP, // FU: Skinguin
     MOVE_DEMOLITION, // FU: Bibuilder
     MOVE_BATUCADA, // FU: Hitmongroove
+    MOVE_ZENITH, // FU: Sunova
     MOVE_TWIN_PUPPETS, // FU: Shuppetto
     MOVES_COUNT_GEN9,
 

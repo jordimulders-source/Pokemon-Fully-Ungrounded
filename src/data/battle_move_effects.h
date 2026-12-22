@@ -1220,6 +1220,12 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .encourageEncore = TRUE,
     },
 
+    [EFFECT_ZENITH] = // FU: Zenith (Sunova)
+    {
+        .battleScript = BattleScript_EffectHit,
+        .battleTvScore = 3,
+    },
+
     [EFFECT_CRIMSON_MOON] = // FU: Crimson Moon (Lunacrim)
     {
         .battleScript = BattleScript_EffectHit,

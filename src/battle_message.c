@@ -383,6 +383,8 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_TWINTAILSSNATCH]                      = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} snatched\n{B_DEF_NAME_WITH_PREFIX2}'s\l{B_BUFF1} boost!"), // Project Grounded: Twin Tails
     [STRINGID_SUPERSPLASHNOTHING]                   = COMPOUND_STRING("But nothing happened… yet!"), // Project Grounded: Super Splash
     [STRINGID_SUPERSPLASHTSUNAMI]                   = COMPOUND_STRING("A tsunami crashed into\n{B_DEF_NAME_WITH_PREFIX2}!"), // Project Grounded: Super Splash
+    [STRINGID_ALIGNMENTSTARTS]                      = COMPOUND_STRING("The planets began to align!"), // FU: Alignment
+    [STRINGID_ALIGNMENTHITS]                        = COMPOUND_STRING("The planets are aligned!"), // FU: Alignment
     [STRINGID_HOLEUP]                               = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} ducked back\ninto its hole!"),
     [STRINGID_BEAVERDAMFLOOD]                       = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} was swept\naway by the flood!"),
     [STRINGID_DEMOLITIONDAMGONE] = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} tore down\nits own dam!"), // FU
@@ -1395,6 +1397,7 @@ const u16 gFutureMoveUsedStringIds[] =
     [B_MSG_FUTURE_SIGHT] = STRINGID_PKMNFORESAWATTACK,
     [B_MSG_DOOM_DESIRE]  = STRINGID_PKMNCHOSEXASDESTINY,
     [B_MSG_SUPER_SPLASH] = STRINGID_SUPERSPLASHNOTHING, // Project Grounded
+    [B_MSG_ALIGNMENT]    = STRINGID_ALIGNMENTSTARTS, // FU
 };
 
 const u16 gBallEscapeStringIds[] =

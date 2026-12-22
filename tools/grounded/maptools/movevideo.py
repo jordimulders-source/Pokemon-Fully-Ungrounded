@@ -1,22 +1,31 @@
 """Video met geluid + GIF's van een move die meerdere beurten duurt (Concerto, Rollout), van beide kanten.
 Gebruik: python3.11 tools/grounded/maptools/movevideo.py <uitmap> <SPECIES_GEBRUIKER> <MOVE_X> <naam> <beurten> [SPECIES_TEGENSTANDER]
+Meerdere moves uit één ROM: zet er ' + ' tussen (per move de vijf/zes argumenten na <uitmap>); alles wordt tegelijk opgenomen (max. 4 moves).
 Bouwt één test-ROM en neemt daarna 'speler' en 'vijand' tegelijk op (twee processen). Per kant: <naam>_<kant>.mp4,
-<naam>_<kant>_<beurt>.gif en in <uitmap>/<kant>/ losse frames (f<beurt>_<frame>.png, elke 12 frames; frame 0 = begin van de animatie).
+<naam>_<kant>_<beurt>.gif en in <uitmap>/<naam>_<kant>/ losse frames (f<beurt>_<frame>.png, elke 12 frames; frame 0 = begin van de animatie).
 De gebruiker is lv 50, de andere battler lv 100 (overleeft alle beurten) en doet Splash. Bouw daarna de gewone ROM opnieuw (make -j4)."""
 import os, sys, time, subprocess, wave
 os.environ['TZ'] = 'Etc/GMT-1'; time.tzset()
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 sys.path.insert(0, HERE)
-kant = None
-if sys.argv[1] in ('speler', 'vijand'): kant = sys.argv.pop(1)
-out, user, move, naam, beurten = sys.argv[1:6]; beurten = int(beurten); foe = sys.argv[6] if len(sys.argv) > 6 else 'SPECIES_SLOWPOKE'
+kant, nr = None, 0
+if sys.argv[1] in ('speler', 'vijand'): kant = sys.argv.pop(1); nr = int(sys.argv.pop(1))
 if kant is None:
+    out, groepen = sys.argv[1], [[]]
+    for a in sys.argv[2:]:
+        if a == '+': groepen.append([])
+        else: groepen[-1].append(a)
     zet = 'setflag FLAG_SYS_POKEMON_GET; givemon %s, %d, move1=%s, move2=%s, move3=MOVE_NONE, move4=MOVE_NONE; setwildbattle %s, %d; dowildbattle'
-    r = subprocess.run(['python3.11', HERE + '/testrom.py', out, zet % (user, 50, move, 'MOVE_SPLASH', foe, 100), zet % (foe, 100, 'MOVE_SPLASH', move, user, 50)], capture_output=True, text=True)
+    scripts = []
+    for g in groepen:
+        user, move, foe = g[0], g[1], g[4] if len(g) > 4 else 'SPECIES_SLOWPOKE'
+        scripts += [zet % (user, 50, move, 'MOVE_SPLASH', foe, 100), zet % (foe, 100, 'MOVE_SPLASH', move, user, 50)]
+    r = subprocess.run(['python3.11', HERE + '/testrom.py', out, *scripts], capture_output=True, text=True)
     if r.returncode: sys.exit(r.stdout[-1500:] + r.stderr[-1500:])
     open(out + '/test.nm', 'w').write(subprocess.run(['arm-none-eabi-nm', REPO + '/pokeemerald.elf'], capture_output=True, text=True).stdout)
-    ps = [subprocess.Popen(['python3.11', os.path.abspath(__file__), k, *sys.argv[1:]]) for k in ('speler', 'vijand')]
+    ps = [subprocess.Popen(['python3.11', os.path.abspath(__file__), k, str(2 * i + j), out, *g]) for i, g in enumerate(groepen) for j, k in enumerate(('speler', 'vijand'))]
     sys.exit(max(p.wait() for p in ps))
+out, user, move, naam, beurten = sys.argv[1:6]; beurten = int(beurten)
 import numpy as np
 from PIL import Image
 from emu import Emu, load
@@ -26,7 +35,7 @@ for l in open(out + '/test.nm'):
     if len(w) == 3:
         sym[w[2]] = int(w[0], 16)
         if w[2] == 'HandleInputChooseAction': keuze.add(int(w[0], 16) & ~1)
-os.makedirs(f'{out}/{kant}', exist_ok=True)
+werk = f'{out}/{naam}_{kant}'; os.makedirs(werk, exist_ok=True)
 e = Emu(out + '/test.gba'); load(e, out + '/intro.bin'); mem = e.core.memory
 RATE = 32768; buf = e.core.get_audio_channels(); buf.set_rate(RATE)
 rec, frames, on = [], [], [False]; orig = e.core.run_frame
@@ -41,7 +50,7 @@ ctrl = lambda: mem.u32[sym['gBattlerControllerFuncs']] & ~1
 e.press('START', after=30); e.press('A', after=30)
 for _ in range(5): e.press('DOWN', after=6)
 e.press('A', after=30)
-if kant == 'vijand': e.press('DOWN', after=6)
+for _ in range(nr): e.press('DOWN', after=6)
 e.press('A', after=30)
 def menu():
     for f in range(4000):
@@ -69,10 +78,10 @@ for f in range(beurten * 1500):
 on[0] = False
 for i, (b, z) in enumerate(zip(begin, eind), 1):
     print(f'{kant} beurt {i}: {z - b} frames = {(z - b) / 59.73:.1f} s')
-    for f in range(b, z + 8, 12): frames[f].save(f'{out}/{kant}/f{i}_{f - b:03d}.png')
+    for f in range(b, z + 8, 12): frames[f].save(f'{werk}/f{i}_{f - b:03d}.png')
     fr = [im.resize((480, 320), Image.NEAREST) for im in frames[b - 6:z + 40:2]]
     fr[0].save(f'{out}/{naam}_{kant}_{i}.gif', save_all=True, append_images=fr[1:], duration=33, loop=0)
-vid, wav = f'{out}/{kant}/v.mp4', f'{out}/{kant}/geluid.wav'
+vid, wav = f'{werk}/v.mp4', f'{werk}/geluid.wav'
 p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '240x160', '-r', '59.7275', '-i', '-',
                       '-vf', 'scale=720:480:flags=neighbor', '-pix_fmt', 'yuv420p', '-c:v', 'libx264', '-crf', '20', vid], stdin=subprocess.PIPE)
 for im in frames: p.stdin.write(im.tobytes())

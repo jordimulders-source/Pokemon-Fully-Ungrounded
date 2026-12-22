@@ -3870,6 +3870,7 @@ BattleScript_RemoveHazardsRet:
 
 BattleScript_MonTookFutureAttack::
 	jumpifbyte CMP_EQUAL, cMULTISTRING_CHOOSER, B_MSG_SUPER_SPLASH, BattleScript_SuperSplashTsunami
+	jumpifbyte CMP_EQUAL, cMULTISTRING_CHOOSER, B_MSG_ALIGNMENT, BattleScript_AlignmentHits
 	printstring STRINGID_PKMNTOOKATTACK
 	waitmessage B_WAIT_TIME_LONG
 BattleScript_MonTookFutureAttackAfterMsg::
@@ -5458,6 +5459,14 @@ BattleScript_RoughSkinActivates::
 	waitmessage B_WAIT_TIME_LONG
 	call BattleScript_HurtAttackerNoMsg
 	waitabilitypopup
+	return
+
+@ FU: Maelstrom (Regiaqua)
+BattleScript_MaelstromActivates::
+	call BattleScript_AbilityPopUp
+	playanimation BS_ATTACKER, B_ANIM_TURN_TRAP, sB_ANIM_ARG1
+	printfromtable gWrappedStringIds
+	waitmessage B_WAIT_TIME_LONG
 	return
 
 BattleScript_RockyHelmetActivates::
@@ -7320,6 +7329,12 @@ BattleScript_EyeSpotsConfuse:
 @ Super Splash: de tsunami van de vorige beurt slaat in (via de future-attack-route)
 BattleScript_SuperSplashTsunami::
 	printstring STRINGID_SUPERSPLASHTSUNAMI
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MonTookFutureAttackAfterMsg
+
+@ FU: Alignment (Regicosmo)
+BattleScript_AlignmentHits::
+	printstring STRINGID_ALIGNMENTHITS
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_MonTookFutureAttackAfterMsg
 

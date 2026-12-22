@@ -7703,3 +7703,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1692] - Realm Trio-thema: versies E en F (22 dec)
 - E (song 635 `MUS_FU_VS_TRIO_E`): de stukken van D met doorlopende bas en pauken, na Jordi over D: "Het zijn leuke stukken, maar het voelt niet echt als een geheel meer". Afgekeurd: "Aan het einde van de intro komt er dus een stuk elektrische gitaar maar die kapt gelijk af naar alleen een baslijn. Dat is een beetje een drop teasen die uitblijft. Schrap alles na de intro en begin opnieuw".
 - F (song 636 `MUS_FU_VS_TRIO_F`, `trio_theme.py f`): intro ongewijzigd, alles daarna nieuw; het gitaarloopje van de intro landt direct in een vol gitaarrefrein. 0 overlopen, piek 115/127. Preview `fu_vs_trio_nieuw_f.mp3`. Wacht op Jordi.
+
+### [v.0.0.1693] - Presentatie: plan en gevechtsinterface ronde 1 (schetsen)
+- Jordi wil de game mooier en origineler maken zonder 3D/60 fps en met zo weinig mogelijk Gemini; besluiten en volgorde in `docs/concept/PRESENTATIE.md` (achtergronden per gebied op basis van onze kaarten, arena's, eigen interface, titelscherm en game-intro).
+- Gevechtsinterface ronde 1: drie richtingen als schets (`docs/concept/interface/r1/`): A weefsel, B strak donker, C Emerald opgefrist. Wacht op Jordi; nog niets in de code.

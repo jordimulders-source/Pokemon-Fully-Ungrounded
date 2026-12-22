@@ -8094,3 +8094,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1773] - Dembow v3: old-school reggaetonklank
 - `MUS_FU_DEMBOW` (616): drogere drums met om de vier maten een andere snare, timbalelijn, bas op het ritme van de klap, eigen riff in D-mineur. Preview `fu_dembow_ritme_v3.mp3`.
+
+### [v.0.0.1774] - Testkaarten in de eigen stijl die echt in de game passen
+- Vier testkaarten in de eigen stijl van Sielo (`docs/concept/kaarten/proto3/`): spoordorp op een zoutvlakte, paaldorp in de jungle, Inca-terrassenstad en verlaten ruïnes met de slapende Huacasa.
+- Nieuwe omzetter (`tools/concept/kaarten/gba.py`): elke kaart blijft binnen 1024 tegels, 13 paletten en 1024 metatiles, en het beeld wordt uit die GBA-bestanden teruggelezen. De watervalstad van ronde 2 gebruikte nog 1478 tegels en 29 paletten.
+- Alle vier tijdelijk in de ROM gezet en in de emulator belopen (`emulator.png`); daarbij gevonden en opgelost: speler verdween achter daken, en een dichte zwarte poort. De kaarten staan niet in de ROM.
+- Huacasa hoort tussen natuur en andere ruïnes, nooit in een bewoonde stad (Jordi).

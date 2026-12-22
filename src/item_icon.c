@@ -8,6 +8,7 @@
 #include "move.h"
 #include "sprite.h"
 #include "constants/items.h"
+#include "data/graphics/fu_tm_icons.h"
 
 // EWRAM vars
 EWRAM_DATA u8 *gItemIconDecompressionBuffer = NULL;
@@ -154,6 +155,14 @@ u8 AddCustomItemIconSprite(const struct SpriteTemplate *customSpriteTemplate, u1
     }
 }
 
+// Fully Ungrounded: elk type een eigen schijf met het typesymbool
+static enum Type GetTMHMIconType(enum Item itemId)
+{
+    enum Type type = GetMoveType(GetItemTMHMMoveId(itemId));
+
+    return sFuTMIcons[type] == NULL ? TYPE_NORMAL : type;
+}
+
 const void *GetItemIconPic(enum Item itemId)
 {
     if (itemId == ITEM_LIST_END)
@@ -162,9 +171,9 @@ const void *GetItemIconPic(enum Item itemId)
         return gItemsInfo[0].iconPic;
     if (gItemsInfo[itemId].pocket == POCKET_TM_HM)
     {
-        if (GetItemTMHMIndex(itemId) > NUM_TECHNICAL_MACHINES)
-            return gItemIcon_HM;
-        return gItemIcon_TM;
+        const u32 *const *icons = GetItemTMHMIndex(itemId) > NUM_TECHNICAL_MACHINES ? sFuHMIcons : sFuTMIcons;
+
+        return icons[GetTMHMIconType(itemId)];
     }
 
     return gItemsInfo[itemId].iconPic;
@@ -177,7 +186,7 @@ const u16 *GetItemIconPalette(enum Item itemId)
     if (itemId >= ITEMS_COUNT)
         return gItemsInfo[0].iconPalette;
     if (gItemsInfo[itemId].pocket == POCKET_TM_HM)
-        return gTypesInfo[GetMoveType(GetItemTMHMMoveId(itemId))].paletteTMHM;
+        return (GetItemTMHMIndex(itemId) > NUM_TECHNICAL_MACHINES ? sFuHMPals : sFuTMPals)[GetTMHMIconType(itemId)];
 
     return gItemsInfo[itemId].iconPalette;
 }

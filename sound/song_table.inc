@@ -619,10 +619,10 @@ gSongTable::
 	song mus_grounded_vs_keccles, MUSIC_PLAYER_BGM, 0 @ 610; Fully Ungrounded: de overige eigen Ungrounded-muziek is weg
 	song mus_fu_demo, MUSIC_PLAYER_BGM, 0 @ 611
 	song mus_fu_altiplano, MUSIC_PLAYER_BGM, 0 @ 612
-	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 613: mus_fu_vs_wild weg (afgekeurd door Jordi, 22 dec)
-	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 614: mus_fu_la_paz weg (afgekeurd door Jordi, 22 dec)
-	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 615: mus_fu_bende weg (afgekeurd door Jordi, 22 dec)
-	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 616: mus_fu_samba weg (afgekeurd door Jordi, 22 dec)
+	song mus_fu_bossa_village, MUSIC_PLAYER_BGM, 0 @ 613
+	song mus_fu_vs_gang, MUSIC_PLAYER_BGM, 0 @ 614
+	song mus_fu_rainforest, MUSIC_PLAYER_BGM, 0 @ 615
+	song mus_fu_dembow, MUSIC_PLAYER_BGM, 0 @ 616
 	song mus_fu_vs_trio, MUSIC_PLAYER_BGM, 0 @ 617
 	song mus_fu_vs_mamallpa_sikuri_b, MUSIC_PLAYER_BGM, 0 @ 618
 	song mus_fu_vs_mamallpa_sikuri_eind, MUSIC_PLAYER_BGM, 0 @ 619
@@ -648,6 +648,7 @@ gSongTable::
 	song mus_fu_vs_trio_i, MUSIC_PLAYER_BGM, 0 @ 639
 	song mus_fu_vs_trio_j, MUSIC_PLAYER_BGM, 0 @ 640
 	song mus_fu_vs_trio_k, MUSIC_PLAYER_BGM, 0 @ 641
+	song mus_fu_vs_trio_l, MUSIC_PLAYER_BGM, 0 @ 642
 
 	.align 2
 dummy_song_header:

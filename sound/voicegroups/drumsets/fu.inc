@@ -2,7 +2,9 @@
 @ 36 dembow-kick, 37 dembow-snare, 38 clap, 39 bombo, 40 bombo-aro (rand), 41 cajón-bas, 42 cajón-slap,
 @ 43/44 bongó hoog/laag, 45 conga slap, 46 conga open, 47 tumba, 48/49 güiro lang/kort, 50 shaker,
 @ 51 claves, 52 cowbell, 53 crash, 54 caixa (snare), 55/56 hihat dicht/open, 57/58 surdo laag/hoog,
-@ 59 tamborim, 60/61 agogô hoog/laag, 62 apito, 63 rock-kick (Emerald), 64 rock-snare (Emerald), 65/66 schone bombo/aro
+@ 59 tamborim, 60/61 agogô hoog/laag, 62 apito, 63 rock-kick (Emerald), 64 rock-snare (Emerald), 65/66 schone bombo/aro,
+@ 67 dembow-tum, 68 dembow-pa (snare), 69 dembow-tak (timbale),
+@ 70 dembow-pa 2, 71/72 heldere hihat dicht/open, 73/74 timbales hoog/laag
 voice_group fu_drumset, 36
 	voice_directsound 60, 64, DirectSoundWaveData_fu_kick, 255, 0, 255, 0
 	voice_directsound 60, 64, DirectSoundWaveData_fu_snare_rg, 255, 0, 255, 60
@@ -35,4 +37,12 @@ voice_group fu_drumset, 36
 	voice_directsound_no_resample 64, 64, DirectSoundWaveData_sd90_solo_snare, 255, 0, 255, 120
 	voice_directsound 60, 64, DirectSoundWaveData_fu_schoon_bombo, 255, 0, 255, 120
 	voice_directsound 60, 64, DirectSoundWaveData_fu_schoon_bombo_aro, 255, 0, 255, 40
+	voice_directsound 60, 64, DirectSoundWaveData_fu_dembow_kick, 255, 0, 255, 0
+	voice_directsound 60, 64, DirectSoundWaveData_fu_dembow_pa, 255, 0, 255, 0
+	voice_directsound 60, 64, DirectSoundWaveData_fu_dembow_tak, 255, 0, 255, 0
+	voice_directsound 60, 64, DirectSoundWaveData_fu_dembow_pa2, 255, 0, 255, 0
+	voice_directsound 60, 78, DirectSoundWaveData_fu_dembow_hat, 255, 0, 255, 0
+	voice_directsound 60, 78, DirectSoundWaveData_fu_dembow_hat_open, 255, 0, 255, 0
+	voice_directsound 60, 40, DirectSoundWaveData_fu_dembow_timb_hi, 255, 0, 255, 0
+	voice_directsound 60, 48, DirectSoundWaveData_fu_dembow_timb_lo, 255, 0, 255, 0
 

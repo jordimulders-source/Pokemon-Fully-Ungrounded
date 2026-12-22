@@ -549,7 +549,10 @@
 #define MUS_GROUNDED_VS_KECCLES     610 // Project Grounded: Battle! Keccles, eigen compositie in salsa dura-stijl (tools/grounded/keccles_theme.py). Fully Ungrounded: alle andere eigen Ungrounded-muziek (610-725) is weg; Keccles schoof op naar 610
 #define MUS_FU_DEMO                   611 // Fully Ungrounded: instrumentendemo van de gedeelde instrumentenset (fu_samples.py) (tools/grounded/fu_themes.py)
 #define MUS_FU_ALTIPLANO              612 // Fully Ungrounded: schets: route op de altiplano (huayno) (tools/grounded/fu_themes.py)
-// 613-616 vrij: Wild Sielo, La Paz, Reggaeton Gang en Samba afgekeurd (Jordi, 22 dec)
+#define MUS_FU_BOSSA_VILLAGE          613 // Fully Ungrounded: schets: dorp, bossa nova (tools/grounded/fu_sfeer.py)
+#define MUS_FU_VS_GANG                614 // Fully Ungrounded: schets: gevecht tegen de gang, dembow (tools/grounded/fu_sfeer.py)
+#define MUS_FU_RAINFOREST             615 // Fully Ungrounded: schets: regenachtig oerwoud (tools/grounded/fu_sfeer.py)
+#define MUS_FU_DEMBOW                 616 // Fully Ungrounded: proef: alleen het dembow-ritme (tools/grounded/fu_sfeer.py)
 #define MUS_FU_VS_TRIO                617 // Fully Ungrounded: schets: Battle! legendary trio (Kunturay, Pumakay, Yakuray), folk/power metal (tools/grounded/fu_themes.py)
 #define MUS_FU_VS_MAMALLPA_SIKURI_B   618 // Fully Ungrounded: schets Battle! Mamallpa, alleen zampoña's (sikuri), warm B-deel (tools/grounded/mamallpa_theme.py)
 #define MUS_FU_VS_MAMALLPA_SIKURI_EIND 619 // Fully Ungrounded: schets Battle! Mamallpa, alleen zampoña's (sikuri), warme overgang vóór de loop (tools/grounded/mamallpa_theme.py)
@@ -557,7 +560,7 @@
 #define MUS_FU_VS_MAMALLPA_KOPER_EIND 621 // Fully Ungrounded: schets Battle! Mamallpa, zampoña's + koper, warme overgang vóór de loop (tools/grounded/mamallpa_theme.py)
 #define MUS_FU_VS_MAMALLPA_QUENA_B    622 // Fully Ungrounded: schets Battle! Mamallpa, zampoña's + quena, warm B-deel (tools/grounded/mamallpa_theme.py)
 #define MUS_FU_VS_MAMALLPA_QUENA_EIND 623 // Fully Ungrounded: schets Battle! Mamallpa, zampoña's + quena, warme overgang vóór de loop (tools/grounded/mamallpa_theme.py)
-#define MUS_FU_VS_TRAINER_A           624 // Fully Ungrounded: schets Battle! Trainer ronde 14, compleet nummer (tools/grounded/fu_trainer_battle.py)
+#define MUS_FU_VS_TRAINER_A           624 // Fully Ungrounded: Battle! Trainer, goedgekeurd (ronde 15) (tools/grounded/fu_trainer_battle.py)
 #define MUS_FU_VS_TRAINER_B           625 // Fully Ungrounded: schets Battle! Trainer ronde 9, afgevallen slot B (tools/grounded/fu_trainer_battle.py)
 // 626 vrij (was MUS_FU_VS_TRAINER_C, afgekeurde schets ronde 4)
 #define SE_FU_CONCERTO_1               627 // Fully Ungrounded: Concerto (Krickestro), deel 1 (tools/grounded/fu_concerto.py)
@@ -575,6 +578,7 @@
 #define MUS_FU_VS_TRIO_I             639 // Fully Ungrounded: Battle! Realm Trio I: G met logische akkoorden (tools/grounded/trio_theme.py)
 #define MUS_FU_VS_TRIO_J             640 // Fully Ungrounded: Battle! Realm Trio J: thema 2x, andere fase, terug (tools/grounded/trio_theme.py)
 #define MUS_FU_VS_TRIO_K             641 // Fully Ungrounded: Battle! Realm Trio K: J heldhaftiger en lager (tools/grounded/trio_theme.py)
+#define MUS_FU_VS_TRIO_L             642 // Fully Ungrounded: Battle! Realm Trio L: nieuw arrangement, gitaarriff + zampona/koor (tools/grounded/trio_theme.py)
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

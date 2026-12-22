@@ -37,10 +37,11 @@ $(SOUND_BIN_DIR)/%.bin: sound/%.wav
 # Data following the colon in said file corresponds to arguments passed into mid2agb
 MID_CFG_PATH := $(MID_SUBDIR)/midi.cfg
 
+# Eerst in de eigen buildmap, dan verplaatsen: game en battle sim bouwen soms tegelijk en delen de .s
 # $1: Source path no extension, $2 Options
 define MID_RULE
 $(MID_ASM_DIR)/$1.s: $(MID_SUBDIR)/$1.mid $(MID_CFG_PATH) $(EXPANSION_BATTLE_CONFIG)
-	$(MID) $$< $$@ $2
+	$(MID) $$< $(MID_BUILDDIR)/$1.s $2 && mv $(MID_BUILDDIR)/$1.s $$@
 endef
 #                            source path,                             remaining text (options)
 define MID_EXPANSION

@@ -8035,3 +8035,50 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - **Bugs in de sim:** de AI speelde doubles zonder doubles-logica en Smart+Predict voorspelde niets; DJ Rotom, de Oricorio-dansen en andere blijvende vormen ontbraken in de bouwer; moves van voorevoluties waren niet te kiezen; random teams konden Purrpillar, Gnomad of een onpassend Choice-item krijgen; "Saved." stond er ook als het opslaan mislukte; afgekapte teksten in het infovak.
 - **Nieuw in de sim:** opgeven met Run ("Give up this battle?"), en team- en tegenstanderlijsten bladeren per pagina met L/R.
 - **Testscripts:** `battle_sim_autotest.py` (de AI vecht tegen zichzelf en meldt vastlopers) en `battle_sim_animtest.py` (alle move-animaties in doubles, met het aantal sprites). Alle 29 showcase-teams, alle 113 Ungrounded-teams en alle 990 moves gedraaid; geen vastlopers meer. 93 moves mislukten in de testsituatie en hun animatie is dus niet gezien.
+
+### [v.0.0.1763] - Drie nieuwe nummers: bossa nova-dorp, dembow-gevecht en regenachtig oerwoud
+- Jordi: "Bouw een bossa nova village theme, een dembow evil team trainer battle en een heel relaxed theme voor een regenachtig oerwoud".
+- Songs 613 `MUS_FU_BOSSA_VILLAGE`, 614 `MUS_FU_VS_GANG`, 615 `MUS_FU_RAINFOREST` (`tools/grounded/fu_sfeer.py`), alle drie in de jukebox; nog niet aan kaarten of trainers gekoppeld. Indeling per nummer in `docs/concept/MUZIEK.md`, previews in `docs/concept/muziek/previews/`.
+- Zeven nieuwe klanken in de gedeelde set: rhodes, vibrafoon, marimba, kalimba, sologitaar, synthbas en synthpluck.
+- Nieuwe meettool `tools/grounded/balans_per_deel.py` (balans per partij zonder test-ROM). 0 wegvallende noten, 0 overlopen. Eerste versies, wachten op Jordi.
+
+### [v.0.0.1764] - Bossa nova-dorp v2 en het kale dembow-ritme
+- Bossa nova-dorp herschreven na Jordi's feedback en een vergelijking met de dorpen van Hoenn (`docs/concept/muziek/DORPEN_STUDIE.md`): één motief, dalende bas, stil middendeel. Zelfde instrumenten.
+- Nieuw: `MUS_FU_DEMBOW` (616), alleen het dembow-ritme, met drie nieuwe drumklanken die op een kleine speaker hoorbaar zijn (drumkit 67-69).
+- Het regenwoudnummer blijft, als thema voor een dorp of stadje in de nacht (jukebox: "Town at Night").
+- Nieuwe tool: `tools/grounded/dorp_studie.py`.
+
+### [v.0.0.1765] - Battle! Trainer, ronde 15: hoorn, volle basriff en een climax
+- Jordi over ronde 14: "we komen steeds dichterbij"; de lage toon op 0:08 "speelt niet lekker samen met de ander", op 0:38 leken dingen weggevallen, en het slot mag "naar een climax toewerken net voor de restet".
+- Lage lijn op 0:08 van trompet naar hoorn; trombone, pauken, toms en bombo terug in de basriff, op vaste plekken; vier nieuwe maten climax op 0:59. Lus 56 s, 0 weggevallen noten.
+
+### [v.0.0.1766] - Realm Trio-thema: versie L, nieuw arrangement (22 dec)
+- Jordi over K: "nu wil de elektrische gitaar weer veel te veel doen en dat klinkt onnatuurlijk, omdat het een gitaar sound is die als een soort keyboard/blazer gebruikt wordt en dus niet echt gitaarachtig klinkt, en wederom is het samenspel met de blazers niet zo mooi, het is nog steeds niet echt een legendary theme". Daarna: "nee bedoel meer geen instrument dat heel het nummer wil dragen", "want daar loop ik telkens tegenaan" "als ik iets afkeur", "in ungrounded is dat wel anders", "maar een fluit is mogelijk een beter dragend nummer dan een wiebelende gitaar die geen gitaar is".
+- Song 642 `MUS_FU_VS_TRIO_L` (`trio_theme.py l`): per deel andere dragers, geen koper, gitaar alleen riffs. Nieuwe gitaarklanken 32/34/35/36 in voicegroup `fu`. 0 wegvallende noten, 0 overlopen, piek 111/127.
+- `tools/grounded/drager_studie.py`: gemeten wie het nummer draagt in goede en afgekeurde nummers (`LAGEN_STUDIE.md`). Preview `fu_vs_trio_nieuw_l.mp3`. Wacht op Jordi.
+
+### [v.0.0.1767] - De winkel in de eigen stijl
+- Pc-wallpapers ronde 2 goedgekeurd (Jordi: "veel beter, volgende").
+- **Kopen:** raster van twaalf items met de prijs onder elk icoon. Te duur = rode prijs, al in bezit = "Owned". Onderin de uitleg, het aantal in de tas en bij TM's type, Pow, Acc en PP. L/R bladert per scherm.
+- **Buy / Sell / See ya!** zijn knoppen in een balk onderin, zoals bij de pc.
+- **Minder herhaling:** bij het aantal staan het totaal en je nieuwe saldo; A koopt of verkoopt meteen. De ja/nee-vraag en de wachtteksten zijn weg.
+- Je kunt niet meer items kiezen dan er in de tas passen. Premier Balls krijg je nog steeds.
+- Geldt ook voor de BP-winkel en de decoratiewinkel. Verkopen gaat via de tas, met dezelfde aantalstrook.
+- Code: `src/shop.c`, gedeeld met de tas in `src/fu_item_screen.c`. Beeld: `docs/concept/interface/menus_r1/winkel_in_de_game.png`.
+
+### [v.0.0.1768] - Bossa nova-dorp goedgekeurd, dembow-ritme v2
+- Bossa nova-dorp v2 goedgekeurd door Jordi.
+- Dembow-ritme (616) opnieuw geproduceerd: heldere, gelaagde drums (acht samples op 21 kHz, drumkit 67-74), galm, wisselende klappen, conga's, roffels, bas en akkoordstoten.
+
+### [v.0.0.1769] - Nieuwe TM-iconen en een assortiment dat leegloopt
+- Jordi: de TM's zien er "een beetje lofi" uit. Elk type heeft nu een eigen schijf in de typekleur met het typesymbool in het midden; HM's hebben een gouden ring. Te zien in de winkel, de tas en overal waar een TM-icoon staat. Script `tools/grounded/tm_iconen.py`, drie versies in `docs/concept/interface/menus_r1/tm_iconen_r1.png` (rij 3 en 4 zitten in de ROM).
+- Jordi: "zodra die gekocht is verdwijnt die uit het assortiment, zelfde met TMs". Een gekochte TM of key item (zoals de Escape Rope) staat niet meer in de winkel; de Escape Rope is gratis en toont "Free".
+- **Bouw:** game en battle sim tegelijk bouwen kon stil halve muziekbestanden opleveren als er nummers gewijzigd waren (gedeelde `.s`). `audio_rules.mk` schrijft nu eerst in de eigen buildmap.
+
+### [v.0.0.1770] - Instrumentenset zonder compressie (22 dec)
+- Jordi, na Battle! Mamallpa met en zonder compressie: "ik hoor het vooral goed op 6 sec, dus dan is zonder compressie beter".
+- Alle 15 gecomprimeerde samples van de gedeelde set (accordeon, charango, cuica, nylongitaar, quena, supersaw, trombone, zampoña) staan nu ongecomprimeerd in de ROM (+71 KB). Geldt voor alle nummers die ze gebruiken. De vijf dubbele "schone" gitaar- en charangosamples van Altiplano zijn weg (-55 KB); Altiplano klinkt hetzelfde. Keccles heeft een eigen set en is niet veranderd.
+
+### [v.0.0.1771] - Battle! Trainer goedgekeurd (ronde 15)
+- Jordi: "ik vind hem voor nu uitstekend". In de jukebox staat nu alleen deze versie, als "Battle! Trainer"; de afgevallen versie B is uit de lijst.
+- Of het de trainer- of de gym leader-battle wordt, is nog open. Jordi: "of het echt een trainer battle is of misschien gym leader, moet blijken nadat ik die meermaals gehoord heb, maar het is iig een geslaagde battle theme".

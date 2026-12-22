@@ -7,7 +7,7 @@
 - **Legendary-trio-thema (Jordi, 18 dec):** "een epische battle theme met elektrische gitaren en andes fluiten"; "tierramystica zit het dichtst in de buurt [...] Dat is folk metal power metal met andes fluiten en percussie, mag iets minder power metal"; "de gitaar is de hoofdmoot en de fluiten ondersteunen"; andere instrumenten: "ligt eraan hoe het klinkt"; "snel, episch, krachtig. De persoonlijkheid van deze pokemon verschillen, zoals bij andere trios ook is, dus moet bij alle drie kunnen passen. Later in het nummer de hoofdmelodie 1 octaaf hoger zoals veel nummers bij hun laatste refrein doen". Eén thema voor alle drie (voor nu); Mamallpa krijgt iets heel anders (ander gesprek). Intro 10–20 s in sync met een pre-battle-cutscene: "korte cutscene [...] een soort introductie van een omgeving, dan de pokemon die langzaam in beeld komt en dan erin vliegt voor battle" (Mewtwo in Ungrounded als maatstaf); "andere beelden, zelfde muziek". Schets 1 (30 s): song 617 `MUS_FU_VS_TRIO`, `previews/fu_vs_trio_v1.mp3`. Jordi over schets 1: "Het is niet mooi. Ik hoor er geen andes in. De fluiten zijn vals en het deuntje klinkt best wel vergelijkbaar met alles uit ungrounded". Schets 2: `previews/fu_vs_trio_v2.mp3` (wat er anders is: README daar). Jordi over v2: "wat je eigenlijk consistent heel vaak met dit soort nummers doet is de melodie laten bepalen door 1 enkel instrument, bijvoorbeeld door een fluitje eerder, nu door een gitaar achtige synth die daardoor helemaal niet meer als gitaar klinkt, waardoor het teveel chiptune is en niet goed een muzikaal nummer, de intro tot aan 12 seconden vind ik wel vet". Schets 3: `previews/fu_vs_trio_v3.mp3`. Jordi over v3: "ik vind nog steeds dat 1 toon teveel de melodie bepaalt, er komt uiteindelijk wel meer in, maar het is bij veel van de nummers die je maakt hetzelfde, bestudeer hoe andere originele legendary themes dat doen, zoals de dogs, groudon, deoxys etc"; Kanto-vogels niet ("die hebben geen origineel theme"), Rayquaza en Groudon zijn hetzelfde nummer. Studie: `muziek/LEGENDARY_STUDIE.md`. Schets 4: `previews/fu_vs_trio_v4.mp3`.
 
 ## Stijlen
-- **Kijk goed naar wat de GBA-klank kan namaken** (Jordi): niet elke stijl komt er even mooi uit. Ervaring uit Ungrounded: noten met (eigen) samples werken, gesampelde opnames blijven dof; max. 16 sporen per nummer; eigen samples max. 11 kHz (DPCM); korte stoten van een aangehouden sample klinken als accordeon.
+- **Kijk goed naar wat de GBA-klank kan namaken** (Jordi): niet elke stijl komt er even mooi uit. Ervaring uit Ungrounded: noten met (eigen) samples werken, gesampelde opnames blijven dof; max. 16 sporen per nummer; eigen samples max. 11 kHz; korte stoten van een aangehouden sample klinken als accordeon.
 
 - **Ook iconische artiesten en wat er echt geluisterd wordt** (Jordi): niet alleen 'traditionele' stijlen. Bijv. **Soda Stereo** (Argentijnse rock, hoor je overal in Latijns-Amerika), en stijlen die niet uit Zuid-Amerika komen maar er wel fervent gedraaid worden, zoals **bachata** en **salsa**.
 
@@ -49,7 +49,7 @@
   78 cuíca, 81 supersaw, 80/82/83 PSG-blokgolven, 121–123 PSG-ruis (güiro/hihat, shaker, wind/riser).
   Drumkit 36–62: dembow-kick/-snare/clap, bombo + aro, cajón, bongó, conga's, güiro, shaker, claves, cowbell, crash,
   caixa, hihats, surdo laag/hoog, tamborim, agogô, apito.
-- **Techniek:** melodisch 11 kHz + DPCM, slagwerk 16 kHz onverpakt; grondtonen gemeten (±4 cent); 808 en supersaw
+- **Techniek:** melodisch 11 kHz, slagwerk 16 kHz, alles ongecomprimeerd (sinds 22 dec); grondtonen gemeten (±4 cent); 808 en supersaw
   gesynthetiseerd met exacte loops (geheel aantal perioden). Kosten: ±186 KB samples + ±17 KB voor zes nummers.
 - **Schetsen (611–616, previews in `docs/concept/muziek/previews/`):** instrumentendemo, altiplano-route (huayno),
   wild gevecht (Andes + fanfare), La Paz (caporales/saya), reggaeton-bende, samba. Oordeel: feedback van 22 dec hieronder.
@@ -157,3 +157,43 @@ PSG-arpeggio als begeleiding in alle varianten; toonsoorten; vibrato bewust klei
 - **Realm Trio J (22 dec, song 640):** melodie en akkoorden van I, andere vorm. Thema altijd op de gitaar: 2x (0:12) | hoorn/strijkers met een eigen brede melodie (0:34), zampoña's met een eigen gesyncopeerde melodie (0:46) | thema 2x, octaaf hoger (0:57) | lus terug naar de hoorn (1:19). Geen canon meer. `trio_theme.py j`, `previews/fu_vs_trio_nieuw_j.mp3`. Wacht op Jordi.
 - **Jordi over J (22 dec):** "Let op hoge tonen later in het nummer, daarnaast vind ik de akkoordprogressie nog net wat te melancholisch voor zon episch cool uitziend goden trio denk ik. Kijk daar eens naar".
 - **Realm Trio K (22 dec, song 641):** vorm en bezetting van J. Em is het enige mineurakkoord: thema Em C, G D, C D, G C-D; hoorndeel C D G Em, C G C D; fluitdeel Em D C D, Em G C D. Na de intro niets boven B5; het laatste thema staat daarom niet meer een octaaf hoger. 0 wegvallende noten. `trio_theme.py k`, `previews/fu_vs_trio_nieuw_k.mp3`. Wacht op Jordi.
+
+## Bossa nova-dorp, dembow-gang en regenachtig oerwoud (22 dec, eerste versies)
+**Jordi letterlijk:** "Bouw een bossa nova village theme, een dembow evil team trainer battle en een heel relaxed theme voor
+een regenachtig oerwoud". Script `tools/grounded/fu_sfeer.py`; alles hieronder is invulling van Claude. Wachten op Jordi.
+Alle drie: 0 wegvallende noten, 0 overlopen, geen fluit.
+- **Bossa nova-dorp** (613 `MUS_FU_BOSSA_VILLAGE`, D-groot, 132 bpm, lus 58 s; `previews/fu_bossa_village.mp3`): 0:00 intro
+  (gitaar) · 0:07 A vibrafoon · 0:22 A' zelfde lijn met ander slot, strijkers met een eigen lijn · 0:37 B strijkers met een
+  nieuwe melodie, piano loopt ertussen · 0:51 C sologitaar met een nieuwe melodie boven rhodes en een dalende bas · 1:05 lus.
+  Gitaar en bas spelen het laatste achtste al op het volgende akkoord; rimclick = bossa-clave.
+- **Battle! Gang** (614 `MUS_FU_VS_GANG`, C-mineur, 104 bpm, lus 74 s; `previews/fu_vs_gang.mp3`): dembow (kick op elke tel,
+  snare op de 4e en 7e van elke acht 16en) loopt door alle delen behalve de breakdown. 0:00 intro · 0:09 riff (synthbas,
+  808, koperstoten, pluck), geen melodie · 0:18 trombone + hoorn laag, pluck met een tweede melodie · 0:37 synth als
+  zangregel met korte herhaalde noten, koor met een lange lijn, koper antwoordt · 0:55 breakdown (pauken, koor) en opbouw ·
+  1:05 strijkers + trompet over Cm-Bb-Ab-G, met een figuur in het ritme van de riff eronder · 1:23 lus.
+- **Regenachtig oerwoud** (615 `MUS_FU_RAINFOREST`, F-groot, 72 bpm, lus 80 s; `previews/fu_rainforest.mp3`): druppels op
+  kalimba (rondje van 7) en marimba (rondje van 5) lopen het hele nummer langs elkaar heen, dus nooit twee maten gelijk.
+  0:00 druppels + rhodes · 0:13 nylongitaar met echo · 0:40 hoorn van ver, vibrafoon ertussendoor · 1:07 vibrafoon, gitaar
+  klimt ertegenin · 1:33 lus. Geen ruis in de muziek: de regen is het weergeluid van de game.
+- **Nieuw in de gedeelde set:** rhodes (5), vibrafoon (11), marimba (12), nylongitaar solo (28), synthbas (39), synthpluck (87),
+  kalimba (108); samen ±90 KB.
+- **Jordi over het bossa nova-dorp (22 dec):** "bossa nova village zijn mooie instrumenten, maar het nummer lijkt een beetje richtingloos, vanaf 36 sec
+  is er ook weer een toon die teveel melodie wil spelen, waardoor het nummer een beetje de mellowheid verliest die bossa nova hoort te hebben,
+  vergelijk ook eens hoe dorpjes in hoenn zo'n nummer maken?" → **v2** (zelfde nummer 613, 124 bpm, lus 70 s, `previews/fu_bossa_village_v2.mp3`, v1 blijft
+  als preview): 0:08 thema op vibrafoon · 0:23 thema, gitaar een sext eronder · 0:39 stil middendeel · 0:54 thema op piano · 1:10 vier maten adem ·
+  1:17 lus. Onderbouwing: `muziek/DORPEN_STUDIE.md`. Wacht op Jordi.
+- **Jordi over het gevecht tegen de gang (22 dec):** "tegen de gang is een ok battle theme, maar er is vrijwel niks dembow/reggaeton aan, kan je zoiets wel
+  maken of moet ik dat opgeven?" en daarna "maak voor de dembow eerst gewoon het dembow ritme ipv de battle theme" → **dembow-ritme** (616 `MUS_FU_DEMBOW`,
+  95 bpm, `previews/fu_dembow_ritme.mp3`): 0:00 kaal met snare · 0:20 kaal met timbale · 0:40 wisselend, met hihat en roffels · 1:01 met simpele bas.
+  Nieuwe klanken (drumkit 67-69), want de oude tum zat voor 98% onder 250 Hz. Pas na Jordi's akkoord komt er een gevechtsthema op. 614 blijft staan.
+- **Jordi over het regenwoudnummer (22 dec):** "Die rainforest klinkt meer als een village of stadje in de nacht dan echt een rainforest, wel mooi. Ik wil deze
+  sowieso wel behouden, ook omdat je hier nu aan een melodieus concept blijft vasthouden ipv telkens wisselen of 1 instrument een hele melodie wil laten
+  dragen, hier zit echt een goede samenwerking in qua instrumenten" → **behouden**, bestemd voor een dorp of stadje in de nacht; in de jukebox "Town at Night"
+  (naam van Claude). De code heet nog `MUS_FU_RAINFOREST`. Een echt regenwoudthema is er dus nog niet.
+- **Jordi over K (22 dec):** "nu wil de elektrische gitaar weer veel te veel doen en dat klinkt onnatuurlijk, omdat het een gitaar sound is die als een soort keyboard/blazer gebruikt wordt en dus niet echt gitaarachtig klinkt, en wederom is het samenspel met de blazers niet zo mooi, het is nog steeds niet echt een legendary theme". Daarna: "nee bedoel meer geen instrument dat heel het nummer wil dragen", "want daar loop ik telkens tegenaan" "als ik iets afkeur", "in ungrounded is dat wel anders", "maar een fluit is mogelijk een beter dragend nummer dan een wiebelende gitaar die geen gitaar is".
+- **Realm Trio L (22 dec, song 642):** nieuw arrangement, geen koper, geen gitaarmelodie na de intro. Per deel andere dragers: A 0:12 gitaarriff + pauken + koor (geen melodie), A2 0:23 roep door zampoña's + koor met charango en strijkers, B 0:34 half tempo, koor + strijkers + pauken (geen gitaar), C 0:46 zampoña's + charango (geen gitaar), Z 0:57 korte gitaarriffjes en fluitantwoorden, R 1:08 riff met de roep door strijkers + koor, lus naar B. Nieuwe gitaarklanken in voicegroup `fu`: 32 gedempt, 34/36 open akkoord dat uitsterft, 35 solo die uitsterft. 0 wegvallende noten. `trio_theme.py l`, `previews/fu_vs_trio_nieuw_l.mp3`. Wacht op Jordi.
+- **Jordi (22 dec) over bossa v2 en het dembow-ritme:** "ja dat is het ritme, maar het is steriel, kaal, dof, niet zoals een echt reggaeton nummer denk ik. bossa nova
+  village vind ik goed, sla maar op voor nu, die test is geslaagd" → **Bossa nova-dorp v2 goedgekeurd** (613, niet meer wijzigen).
+- **Dembow-ritme v2** (616, `previews/fu_dembow_ritme_v2.mp3`; v1 blijft als preview): zelfde ritme, drums uit lagen van echte opnames op 21 kHz (4-6 dB meer
+  hoog in de opname), korte kamergalm, wisselende klappen, timbale-roffels met een gat voor de 1. 0:00 drums en hihat · 0:20 + conga's · 0:40 + bas ·
+  1:01 + korte akkoordstoten (Am F C G). Nog geen melodie, nog geen gevechtsthema. Wacht op Jordi.

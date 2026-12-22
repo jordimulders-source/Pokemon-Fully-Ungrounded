@@ -8468,3 +8468,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1858] - Realm Trio-thema: versie P ronde 13 (22 dec)
 - Song 650, alleen de climax: middentoon korter met een aanloop uit de clip van Jordi, laatste regel met de melodie een octaaf hoger erbij, en hoorns, koor en lage strijkers in de herhaling. Previews `fu_trio_p13_climax.mp3` en `fu_vs_trio_nieuw_p13.mp3`. Wacht op Jordi.
+
+### [v.0.0.1859] - La Banda: naam en logo van de gang
+- Jordi: "La Banda is een goede en ze hebben een Coathief logo, ondanks dat het een starter is". Vastgelegd in `VERHAAL.md`; hoort bij Battle! Gang. Invulling en gevechtsintro volgen.

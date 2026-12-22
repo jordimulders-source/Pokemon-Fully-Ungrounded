@@ -7405,3 +7405,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "batcuada goed, B, B, level 42 en A". Animatie Batucada r1 goedgekeurd.
 - In de ROM en de battle sim: categorie Rhythm, Pokédex B, stats 65/115/105/35/110/90 (520), Hitmontop → Hitmongroove op lv 42 (test `test/battle/grounded/fu_hitmongroove_evolutie.c`).
 - Open: maten, learnset, TM's en Triple Kick voor Hitmontop (`POKEMON.md` → Hitmongroove).
+
+### [v.0.0.1622] - Capykart: snelle stats en rug iets lager
+- Jordi: "De rug sprite mag ietsje lager, snelle versie akkoord". Stats 85/105/85/40/70/115 (HP/Atk/Def/SpA/SpD/Spe, 500); rug in het gevecht 4 px lager.
+- Voorstel learnset, TM's en egg moves staat in `POKEMON.md` → Capybarrel-lijn, wacht op Jordi.

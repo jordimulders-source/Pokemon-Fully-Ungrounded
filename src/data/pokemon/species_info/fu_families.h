@@ -6423,7 +6423,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Monolith"),
         .height = 5,
         .weight = 400,
-        .description = COMPOUND_STRING(// VOORLOPIG
+        .description = COMPOUND_STRING(
             "A vanished people carved it out of a\n"
             "single block of stone. It still spins\n"
             "through the ruins they left behind."),
@@ -6483,7 +6483,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Gatekeeper"),
         .height = 15,
         .weight = 2200,
-        .description = COMPOUND_STRING(// VOORLOPIG
+        .description = COMPOUND_STRING(
             "It stands guard at an ancient gate, with\n"
             "two staffs floating at its sides. No one\n"
             "remembers where the gate once led."),

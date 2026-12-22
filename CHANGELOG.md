@@ -7654,7 +7654,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi koos C: Petrify (signature Claydol (regional)) is Rock, special, 80, 100%, 10 PP, 30% kans op verlamming. Eigen animatie r1 (steen kruipt over het doelwit, grijs beeld, klap), van beide kanten opgenomen: `docs/concept/moves/petrify/r1/`.
 - Learnsets (voorlopig) en TM's van Baltoy en Claydol in de ROM en de battle sim; voorstel in `POKEMON.md` → Baltoy-lijn (open).
 
-### [v.0.0.1680] - Oricorio-dansen (samba, tango, cumbia) compleet, drie nieuwe nectars
+### [v.0.0.1680] - Baltoy-lijn (regional) helemaal compleet
+- Jordi: "Akkoord met alles, maak de Baltoy-lijn compleet". Petrify-animatie r1, Pokédex, learnsets en TM's van Baltoy en Claydol zijn definitief; geen `// VOORLOPIG` meer in de ROM en de battle sim. Geen egg moves (genderloos).
+
+### [v.0.0.1681] - Oricorio-dansen (samba, tango, cumbia) compleet, drie nieuwe nectars
 - Jordi: "Allemaal A en lore is aan jou. Baseer je op de andere oricorio". In de ROM en de battle sim, geen `// VOORLOPIG` meer: stats en technische velden als de andere vier; Dancer met Chlorophyll (samba), Intimidate (tango) of Swift Swim (cumbia); Pokédex-teksten van Claude.
 - Nieuwe items Green, Black en Blue Nectar (eigen kleuren): alle zeven vormen wisselen onderling. Getest in de emulator (Baile → samba, tango → cumbia; op de eigen vorm geen effect). Nog niet te vinden in de wereld.
 - Learnset van de andere Oricorio's plus Petal Dance lv 52 (samba) en Aqua Step lv 28 (cumbia); TM's plus Giga Drain/Solar Beam/Energy Ball, Snarl/Dark Pulse/Knock Off en Scald/Surf; egg moves gelijk.

@@ -26138,7 +26138,7 @@ static const struct LevelUpMove sVileplumeRegionalLevelUpLearnset[] = {
     LEVEL_UP_MOVE(64, MOVE_ERUPTION),
     LEVEL_UP_END
 };
-static const struct LevelUpMove sBaltoyRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+static const struct LevelUpMove sBaltoyRegionalLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
     LEVEL_UP_MOVE( 1, MOVE_ROCK_THROW),
     LEVEL_UP_MOVE( 1, MOVE_RAPID_SPIN),
@@ -26159,7 +26159,7 @@ static const struct LevelUpMove sBaltoyRegionalLevelUpLearnset[] = { // VOORLOPI
     LEVEL_UP_MOVE(44, MOVE_EXPLOSION),
     LEVEL_UP_END
 };
-static const struct LevelUpMove sClaydolRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+static const struct LevelUpMove sClaydolRegionalLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 0, MOVE_PETRIFY),
     LEVEL_UP_MOVE( 1, MOVE_PETRIFY),
     LEVEL_UP_MOVE( 1, MOVE_RECOVER),

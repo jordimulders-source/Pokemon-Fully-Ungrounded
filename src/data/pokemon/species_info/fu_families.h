@@ -7325,16 +7325,18 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .speciesName = _("Jynx"),
         .cryId = CRY_JYNX,
         .natDexNum = NATIONAL_DEX_JYNX,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .categoryName = _("Siren"),
+        .height = 14,
+        .weight = 320,
+        .description = COMPOUND_STRING(
+            "It sings from sea cliffs, promising each\n"
+            "listener whatever they most want to know.\n"
+            "Few who stop to hear the answer ever\n"
+            "sail on."),
         .pokemonScale = 256,
-        .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .pokemonOffset = 3,
+        .trainerScale = 300,
+        .trainerOffset = 1,
         .frontPic = gMonFrontPic_JynxRegional,
         .frontPicSize = MON_COORDS_SIZE(56, 64),
         .frontPicYOffset = 1,
@@ -8042,14 +8044,14 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .baseSpAttack  = 90, // VOORLOPIG
         .baseSpDefense = 90, // VOORLOPIG
         .types = MON_TYPES(TYPE_GROUND, TYPE_FAIRY),
-        .catchRate = 3, // VOORLOPIG
-        .expYield = 270, // VOORLOPIG
-        .evYield_HP = 3, // VOORLOPIG
-        .genderRatio = MON_GENDERLESS, // VOORLOPIG
+        .catchRate = 3,
+        .expYield = 340,
+        .evYield_SpAttack = 3,
+        .genderRatio = MON_GENDERLESS,
         .eggCycles = 120,
         .friendship = 0,
-        .growthRate = GROWTH_SLOW, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED), // VOORLOPIG
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
         .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Mamallpa"),

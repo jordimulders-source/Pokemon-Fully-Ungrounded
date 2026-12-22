@@ -2943,6 +2943,10 @@ static void SetBattlerStatStagesForSwitchin(enum BattlerId battler, enum Battler
     case ABILITY_INTREPID_SWORD:
         gBattleMons[battler].statStages[STAT_ATK] += 1;
         break;
+    case ABILITY_LAST_HOPE: // FU
+        if (gSideTimers[GetBattlerSide(battler)].retaliateTimer > 0)
+            gBattleMons[battler].statStages[STAT_ATK] += 1;
+        break;
     case ABILITY_DAUNTLESS_SHIELD:
         gBattleMons[battler].statStages[STAT_DEF] += 1;
         break;

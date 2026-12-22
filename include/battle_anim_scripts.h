@@ -1094,6 +1094,7 @@ extern const u8 gBattleAnimMove_SaunaSession[]; // FU: data/battle_anim_scripts_
 extern const u8 gBattleAnimMove_GlitchCity[]; // FU: data/battle_anim_scripts_fu_glitch_city.s
 extern const u8 gBattleAnimMove_Quicksilver[]; // FU: data/battle_anim_scripts_fu_quicksilver.s
 extern const u8 gBattleAnimMove_PolePosition[]; // FU: data/battle_anim_scripts_fu_pole_position.s
+extern const u8 gBattleAnimMove_IronTalons[]; // FU: data/battle_anim_scripts_fu_iron_talons.s
 extern const u8 gBattleAnimMove_BoneCrusher[]; // FU: data/battle_anim_scripts_fu_bone_crusher.s
 extern const u8 gBattleAnimMove_Demolition[]; // FU: data/battle_anim_scripts_fu_demolition.s
 extern const u8 gBattleAnimMove_Zenith[]; // FU: data/battle_anim_scripts_fu_zenith.s

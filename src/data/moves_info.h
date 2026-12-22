@@ -26764,6 +26764,28 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_PolePosition, // FU: data/battle_anim_scripts_fu_pole_position.s
     },
 
+    [MOVE_IRON_TALONS] = // FU: signature Harpiary (Jordi, 22 dec: "Verder prima")
+    {
+        .name = COMPOUND_STRING("Iron Talons"),
+        .description = COMPOUND_STRING(
+            "A steel grip. Double damage\n"
+            "to a foe at half HP or less."),
+        .effect = EFFECT_BRINE,
+        .power = 65,
+        .type = TYPE_STEEL,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .contestEffect = CONTEST_EFFECT_BADLY_STARTLE_FRONT_MON,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_IronTalons, // FU: data/battle_anim_scripts_fu_iron_talons.s
+    },
+
     [MOVE_BONE_CRUSHER] = // FU: signature Alphyena (Jordi, 21 dec: "Bone Crusher goed")
     {
         .name = COMPOUND_STRING("Bone Crusher"),

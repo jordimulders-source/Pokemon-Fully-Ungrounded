@@ -6105,34 +6105,36 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_RUFFLET_REGIONAL] = // Rufflet (regional)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 70,
+        .baseAttack    = 83,
+        .baseDefense   = 50,
+        .baseSpeed     = 60,
+        .baseSpAttack  = 37,
+        .baseSpDefense = 50,
         .types = MON_TYPES(TYPE_FLYING),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .catchRate = 190,
+        .expYield = 70,
+        .evYield_Attack = 1,
+        .genderRatio = MON_MALE,
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FLYING),
+        .abilities = { ABILITY_KEEN_EYE, ABILITY_SHEER_FORCE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_PINK,
         .speciesName = _("Rufflet"),
         .cryId = CRY_RUFFLET,
         .natDexNum = NATIONAL_DEX_RUFFLET,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .categoryName = _("Eaglet"),
+        .height = 5,
+        .weight = 105,
+        .description = COMPOUND_STRING(
+            "It grew up where the jungle is too\n"
+            "dense to soar, so it learned to wait.\n"
+            "It hones its claws on ironwood, but\n"
+            "rarely sits still for long."),
+        .pokemonScale = 432,
+        .pokemonOffset = 13,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_RuffletRegional,
@@ -6156,6 +6158,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(0, 2, SHADOW_SIZE_S)
         FOOTPRINT(RuffletRegional)
+        .evolutions = EVOLUTION({EVO_LEVEL, 34, SPECIES_HARPIARY}),
         .levelUpLearnset = sRuffletRegionalLevelUpLearnset,
         .teachableLearnset = sRuffletRegionalTeachableLearnset,
         .eggMoveLearnset = sRuffletRegionalEggMoveLearnset,
@@ -6163,36 +6166,38 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_HARPIARY] = // "Harpiary"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 80, // VOORLOPIG
+        .baseAttack    = 135, // VOORLOPIG
+        .baseDefense   = 115, // VOORLOPIG
+        .baseSpeed     = 55, // VOORLOPIG
+        .baseSpAttack  = 40, // VOORLOPIG
+        .baseSpDefense = 85, // VOORLOPIG
         .types = MON_TYPES(TYPE_STEEL, TYPE_FLYING),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .catchRate = 60,
+        .expYield = 179,
+        .evYield_Attack = 2,
+        .genderRatio = MON_MALE,
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FLYING),
+        .abilities = { ABILITY_TOUGH_CLAWS, ABILITY_STAKEOUT, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Harpiary"),
         .cryId = CRY_HARPIARY,
         .natDexNum = NATIONAL_DEX_HARPIARY,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .categoryName = _("Iron Talon"),
+        .height = 16,
+        .weight = 650,
+        .description = COMPOUND_STRING(
+            "Years of honing on ironwood turned its\n"
+            "beak and claws to steel. It perches\n"
+            "motionless for days, and its grip\n"
+            "closes only once."),
+        .pokemonScale = 259,
+        .pokemonOffset = 1,
+        .trainerScale = 296,
+        .trainerOffset = 1,
         .frontPic = gMonFrontPic_Harpiary,
         .frontPicSize = MON_COORDS_SIZE(40, 64),
         .frontPicYOffset = 0,

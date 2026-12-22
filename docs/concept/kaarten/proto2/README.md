@@ -11,6 +11,7 @@ Dezelfde plattegrond (46×50 cellen, vier hoogtes, drie watervallen, 14 gebouwen
 | `gebouwen_eigen.png` | Center, Mart, gym en huizen in de eigen stijl |
 | `streken_eigen.png` | dezelfde eigen tegels met andere paletten: hoogland, sneeuw, nacht |
 | `pokemon_centers.png` | negen Centers, klein tot groot (`centers.py`); vaste herkenning: Poké Ball, rood, gestreepte luifel, glazen schuifdeur |
+| `pokemon_centers_r2.png` | dezelfde negen opnieuw, met volume en de Emerald-kijkhoek (`centers2.py`); 26–42 kleuren per stuk |
 
 **Eigen stijl (Jordi, 22 dec):** "Zelf denk ik dat er in een eigen stijl veel meer potentie zit om buiten de lijntjes te kleuren." De Centers hebben 20–37 kleuren per stuk (één palet = 15), dus twee of drie paletten per gebouw.
 

@@ -2,7 +2,7 @@
 #define GUARD_CONFIG_SAVE_H
 
 // Menu configs
-#define SKIP_SAVE_CONFIRMATION              FALSE   // If TRUE, skips the "There is already a saved file" confirmation when overwriting a save.
+#define SKIP_SAVE_CONFIRMATION              TRUE    // Fully Ungrounded: vervallen, het opslagscherm (start_menu.c) vraagt dit nooit meer.
 
 // SaveBlock1 configs
 #define FREE_EXTRA_SEEN_FLAGS_SAVEBLOCK1    FALSE   // Free up unused Pokédex seen flags (52 bytes).

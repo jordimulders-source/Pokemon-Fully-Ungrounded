@@ -82,7 +82,7 @@ class Kaart:
         if soort in ('keien','keienvol'):
             y_,x_=np.mgrid[0:32,0:32]; row=y_//8; ox=x_+(row%2)*8; i,j=ox%16,y_%8; t=np.where((((ox//16)%2)*3+(row%4)*2)%5==0,2,1); t[(j==0)|(i==0)]=0; t[(j==7)|(i==15)]=3
             for q in ((0,0),(14,0),(0,6),(14,6)): t[(i==q[0])&(j==q[1])]=3
-        elif soort=='inca': t=INCATEX
+        elif soort in ('inca','incavlak'): t=INCATEX
         else:                                   # aangestampte aarde
             t=np.ones((32,32),int); rr=random.Random(5)
             for _ in range(9): x,y=rr.randrange(31),rr.randrange(1,32); t[y,x]=t[y,x+1]=2; t[y-1,x]=0
@@ -167,11 +167,12 @@ class Kaart:
         s.leg(); r=gba.compileer(s.g.a,s.b.a,uit,s.naam,s.over,log); el=np.where(s.trap,0,3+2*np.clip(s.niv,0,5)); (s.dicht.astype('<u2')<<10|el.astype('<u2')<<12).tofile(uit+'/botsing.bin'); beeld,boven=gba.render(uit)
         orig=s.g.a.copy(); k=s.b.a[...,3]>0; orig[k]=s.b.a[k]; e=np.abs(beeld.astype(int)-(orig[...,:3]&0xF8)).sum(2); r['pixels_anders']=round(float((e>0).mean()*100),2); r['pixels_zichtbaar']=round(float((e>40).mean()*100),2)
         v=C(s.pw,s.ph); v.a[...,:3]=beeld; v.a[...,3]=255
-        for k,x,y,ri in s.npc:
-            q=persoon(k,ri); X,Y=x*P,y*P-16
+        import json; mon=[(k[8:],x,y,ri) for k,x,y,ri in s.npc if k.startswith('pokemon/')]; json.dump(mon,open(uit+'/pokemon.json','w'))
+        for k,x,y,ri in sorted(s.npc,key=lambda q:q[2]):
+            q=persoon(k,ri); X,Y=x*P-(q.w-16)//2,y*P-16
             for j in range(32):
-                for i in range(16):
-                    if q.a[j,i,3] and 0<=Y+j<s.ph and not boven[Y+j,X+i]: v.p(X+i,Y+j,tuple(int(z) for z in q.a[j,i,:3]))
+                for i in range(q.w):
+                    if q.a[j,i,3] and 0<=Y+j<s.ph and 0<=X+i<s.pw and not boven[Y+j,X+i]: v.p(X+i,Y+j,tuple(int(z) for z in q.a[j,i,:3]))
         log('  anders dan de tekening: %.2f%% van de pixels, duidelijk zichtbaar %.2f%%'%(r['pixels_anders'],r['pixels_zichtbaar'])); return v,r
     def bereik(s,start):
         """welke cellen haalt de speler? niveauwissel alleen via een trap, trap alleen van boven/onder"""
@@ -186,6 +187,13 @@ class Kaart:
                 zien.add(q); st.append(q)
         return zien
 def persoon(k,ri=0):
+    if k.startswith('pokemon/'):                                # overworldsprite van een Pokémon; ri: 0 onder, 1 boven, 2 links, 3 rechts
+        a=np.array(Image.open(REPO+f'graphics/{k}/overworld.png'))[:32,min(ri,2)*64:min(ri,2)*64+32]; p=[tuple(map(int,l.split())) for l in open(REPO+f'graphics/{k}/overworld_normal.pal').read().split('\n')[3:19]]; c=C(32,32)
+        if ri==3: a=a[:,::-1]
+        for y in range(32):
+            for x in range(32):
+                if a[y,x]: c.p(x,y,p[a[y,x]])
+        return c
     im=Image.open(REPO+f'graphics/object_events/pics/people/{k}.png'); a=np.array(im)[:32,ri*16:ri*16+16]; p=np.array(im.getpalette()).reshape(-1,3); c=C(16,32)
     if a.shape[0]<32: a=np.vstack([np.zeros((32-a.shape[0],16),a.dtype),a])
     for y in range(32):

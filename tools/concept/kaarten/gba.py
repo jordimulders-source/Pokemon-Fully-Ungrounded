@@ -3,6 +3,7 @@ Wat niet past, kan dus niet op het plaatje staan.
 Invoer: grond (h,w,4) dekkend, boven (h,w,4) met doorzicht, dicht/boven-speler per cel. Grenzen: include/fieldmap.h, src/field_door.c."""
 import numpy as np, os
 from PIL import Image
+BESCHERM=set()                          # tegels die niet met een lijkende tegel mogen samengaan (letters, cabines); zie sielo.bescherm
 MAXT,MAXP,MAXM=1024-16,13,1024          # laatste 16 tegels zijn van de deuranimatie (DOOR_TILE_START_SIZE2)
 PROEF=0                                 # >0: zoveel volgordes proberen als de paletten niet passen
 W3=np.array([.30,.59,.11])**.5
@@ -117,7 +118,7 @@ def compileer(grond,boven,uit,naam,over=None,log=print):
     weg=0
     if echt>MAXT:                                         # laatste redmiddel: bijna gelijke tegels samenvoegen
         weg=echt-MAXT; nodes=sorted({(u,int(a[i])) for i,(u,f) in enumerate(ref)}); geb={n:0 for n in nodes}
-        for i,(u,f) in enumerate(ref): geb[u,int(a[i])]+=cnt[i]
+        for i,(u,f) in enumerate(ref): geb[u,int(a[i])]+=cnt[i]*(1000 if T[i].tobytes() in BESCHERM else 1)
         per={}; [per.setdefault(u,[]).append(p) for u,p in nodes]          # een tegel mag alleen weg als hij in één palet voorkomt
         Q=np.stack([np.where((U[u]>0)[...,None],P[p][U[u]],[255,0,255]) for u,p in nodes]).astype(np.float32)*W3.astype(np.float32); nr={n:k for k,n in enumerate(nodes)}; par=[]; plat=[np.stack([fn(q) for q in Q]).reshape(len(Q),-1) for _,fn in flips]; kw=(plat[0]**2).sum(1)
         for f in range(4):

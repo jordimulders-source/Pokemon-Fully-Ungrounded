@@ -96,3 +96,9 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Lantaarns en palen naast het pad**, niet erop. Smalle paden: `soort='keienvol'`, anders blijft alleen het midden met steen gevuld en lijkt het een ladder.
 - **Bewegend licht = paletwissels (22 dec, `disco.py`):** geef elk licht een unieke plaatshouderkleur, compileer met `gba.py`, zoek die kleuren terug in de paletten en schrijf per stap de echte kleur (`palanim.bin`). Werkt alleen als `afwijkend` 0 is: bij te veel paletten voegt `gba.py` kleuren samen en krijgen lichten een verkeerde kleur. `gba.PROEF=4000` pakt beter in; daarna helpt minder kleurzones of gedeelde donkere tinten.
 - **Discokleuren: niet alles op één grondkleur** (Jordi, 22 dec: "niet kleurrijk genoeg"): ook wanden, stenen en rots gekleurd licht geven, niet alleen de lampen.
+
+### Plekken van Sielo (proto4, 22 dec)
+- **Dieren op een kaart zijn Pokémon:** nooit een gewoon dier tekenen (flamingo's in de rode lagune → Flamigo). Gebruik `graphics/pokemon/<naam>/overworld.png` via `k.mensen('pokemon/<naam>',x,y,richting)`; het worden objecten, geen tegels, max 16 tegelijk rond de speler (speler en NPC's tellen mee).
+- Trek paden met `door()` tot in de trap, anders stoppen ze ervoor. Laat een klif schuin oplopen in de bovenste klif, geen kaarsrechte zijkant.
+- Smalle paden: `keienvol`, niet `incavlak` (dat toont dan alleen het gebarsten midden).
+- Een stad past alleen met weinig huismodellen met hetzelfde dak en dezelfde trim; letters en kleine details beschermen met `bescherm`, anders verminkt het samenvoegen ze.

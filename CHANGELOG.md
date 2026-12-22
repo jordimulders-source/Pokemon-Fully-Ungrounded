@@ -8231,7 +8231,13 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Voorlopig: werknamen, teksten, levels en muziek zijn van Claude; gyms zijn op slot; interieurs zijn nog van Emerald. Details: `docs/concept/kaarten/proto5/README.md`.
 - ROM-ruimte: ±14,5 MB vrij.
 
-### [v.0.0.1802] - Battle! Gang versie 5: donkerder
+### [v.0.0.1802] - Discogrot: dansvloer gekozen
+- Jordi kiest dansvloer D ("D, in de rots"). Versie 5 met D in de emulator belopen: alle kamers en gangen bereikbaar, wild gevecht (Spinda) op de dansvloer. Nog niet in de ROM; plek op de kaart van Sielo volgt later.
+
+### [v.0.0.1803] - Realm Trio-thema: versie P, door Jordi geneuried (22 dec)
+- Song 650 `MUS_FU_VS_TRIO_P` (`trio_theme.py p`): hoofdmelodie (16 maten), percussiestuk en climax uit de opnames van Jordi, omgezet met `neurie.py`. Tot 0:19 noot voor noot gelijk aan O. Thema, percussie met steeds snellere trom, thema krachtiger met eigen tegendeuntjes, climax 1:08, rust, lus. Preview `fu_vs_trio_nieuw_p.mp3`. Wacht op Jordi.
+
+### [v.0.0.1804] - Battle! Gang versie 5: donkerder
 - Jordi over versie 4: "Deze battle gang begint zeker ergens op te lijken, het begin ritme vind ik sterk, net als de reprise rond 50 sec, maar hij mag nog wat wat meer evil in zijn geheel. Opbouw nummer is goed, we komen in de buurt nu".
-- Nieuw nummer 650 `MUS_FU_VS_GANG_DUISTER` (`fu_sfeer.py gang6`): zelfde ritmes en opbouw, donkere tonen (mineur, tritonus, kleine secunde), lagere stemmen, koor op 0:43. Preview `fu_vs_gang_duister_v5.mp3`.
+- Nieuw nummer 651 `MUS_FU_VS_GANG_DUISTER` (`fu_sfeer.py gang6`): zelfde ritmes en opbouw, donkere tonen (mineur, tritonus, kleine secunde), lagere stemmen, koor op 0:43. Preview `fu_vs_gang_duister_v5.mp3`.
 - Nieuwe tool `tools/grounded/duister_studie.py`: hoe duister de samenklanken en de ligging zijn, naast Emerald.

@@ -25,7 +25,7 @@ def one(rom, st, k, song, sec, start, out):
     run([PY, os.path.join(HERE, 'recaudio.py'), rom, st, str(k), str(sec), base + '.wav'])
     ac = run([PY, os.path.join(HERE, 'audiocheck.py'), base + '.wav'])
     mp3 = base + '_preview.mp3'
-    n = min(sec - start, 90)
+    n = min(sec - start, 150)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', str(start + 0.1), '-i', base + '.wav', '-t', str(n),
                     '-af', 'afade=t=in:d=0.05,afade=t=out:st=%g:d=2' % (n - 2), '-b:a', '160k', mp3])
     vd = subprocess.run(['ffmpeg', '-i', mp3, '-af', 'volumedetect', '-f', 'null', '-'], capture_output=True, text=True).stderr

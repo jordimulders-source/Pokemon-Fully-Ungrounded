@@ -7,7 +7,7 @@ battle en een heel relaxed theme voor een regenachtig oerwoud"). Alles origineel
   647 MUS_FU_VS_GANG_CLUB   v2 daarvan: sneller, korte noten, clubriff, 104 bpm
   648 MUS_FU_VS_GANG_KRETEN v3: geen melodie; de basriff is het nummer, korte kreten eromheen
   649 MUS_FU_VS_GANG_AANVAL v4: echte intro, motor die niet stopt, kopersectie tegen strijkers
-  650 MUS_FU_VS_GANG_DUISTER v5: v4 met donkere tonen, zelfde ritmes en opbouw
+  651 MUS_FU_VS_GANG_DUISTER v5: v4 met donkere tonen, zelfde ritmes en opbouw
   616 MUS_FU_DEMBOW        alleen het dembow-ritme, 95 bpm
   615 MUS_FU_RAINFOREST     regenachtig oerwoud, F-groot, 72 bpm
 Elk nummer heeft een andere opbouw (OST-regel): bossa = AA'BA' + 4 maten adem, een motief en een dalende bas; dembow =
@@ -882,7 +882,7 @@ def gang5(duister=False):
 
 
 # ======================================================================================================================
-# 650: v5 = v4 donkerder (Jordi: "deze battle gang begint zeker ergens op te lijken, het begin ritme vind ik sterk, net als de reprise
+# 651: v5 = v4 donkerder (Jordi: "deze battle gang begint zeker ergens op te lijken, het begin ritme vind ik sterk, net als de reprise
 # rond 50 sec, maar hij mag nog wat wat meer evil in zijn geheel. Opbouw nummer is goed"). Alle ritmes en de opbouw gelijk aan v4;
 # anders zijn alleen de tonen: mineur in plaats van majeur, schuivend met halve tonen, tritonus en kleine secunde, blokgolven en
 # strijkers lager, lage trombone in plaats van synth, koor in tritonus in de dreiging. Meten: duister_studie.py.

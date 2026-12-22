@@ -26055,7 +26055,7 @@ static const struct LevelUpMove sGengasLevelUpLearnset[] = {
     LEVEL_UP_MOVE(60, MOVE_MOONBLAST),
     LEVEL_UP_END
 };
-static const struct LevelUpMove sRuffletRegionalLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+static const struct LevelUpMove sRuffletRegionalLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_LEER),
     LEVEL_UP_MOVE( 1, MOVE_PECK),
     LEVEL_UP_MOVE( 6, MOVE_HONE_CLAWS),
@@ -26072,7 +26072,7 @@ static const struct LevelUpMove sRuffletRegionalLevelUpLearnset[] = { // VOORLOP
     LEVEL_UP_MOVE(60, MOVE_BRAVE_BIRD),
     LEVEL_UP_END
 };
-static const struct LevelUpMove sHarpiaryLevelUpLearnset[] = { // VOORLOPIG (moves in overleg)
+static const struct LevelUpMove sHarpiaryLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 0, MOVE_IRON_TALONS),
     LEVEL_UP_MOVE( 1, MOVE_IRON_TALONS),
     LEVEL_UP_MOVE( 1, MOVE_METAL_CLAW),

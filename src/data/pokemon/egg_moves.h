@@ -6937,10 +6937,10 @@ static const u16 sHauntflareEggMoveLearnset[] = {
 static const u16 sGengasEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sRuffletRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sRuffletRegionalEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sHarpiaryEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sHarpiaryEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sOddishRegionalEggMoveLearnset[] = {

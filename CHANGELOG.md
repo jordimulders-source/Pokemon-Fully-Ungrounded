@@ -7724,3 +7724,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi over ronde 5: "Na de intro lijkt het een heel ander nummer te worden"; "te whimsical. Net Banjo game muziek [...] niet echt trainer battles".
 - Intro van 4 naar 10 maten: de eerste 4 ongewijzigd, dan een tweede slagwerklijn (2 maten) en trompetten in akkoorden op het intromotief (4 maten), daarna het hoofdthema.
 - Alle delen komen uit de intro (motief, groove, loop); één tempo; alleen klanken uit de intro plus trombone. **A** (624) 188 bpm, **B** (625) 172 bpm. Opbouw en tijden: `docs/concept/muziek/TRAINER_BATTLE.md` §16.
+
+### [v.0.0.1698] - Rufflet-lijn (regional) helemaal compleet
+- Jordi: "Close Combat wel, verder prima". Harpiary leert Close Combat via TM; stats, learnsets, TM's en de animatie van Iron Talons akkoord. In de ROM en de battle sim, geen `// VOORLOPIG` meer.

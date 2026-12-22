@@ -6166,12 +6166,12 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_HARPIARY] = // "Harpiary"
     {
-        .baseHP        = 80, // VOORLOPIG
-        .baseAttack    = 135, // VOORLOPIG
-        .baseDefense   = 115, // VOORLOPIG
-        .baseSpeed     = 55, // VOORLOPIG
-        .baseSpAttack  = 40, // VOORLOPIG
-        .baseSpDefense = 85, // VOORLOPIG
+        .baseHP        = 80,
+        .baseAttack    = 135,
+        .baseDefense   = 115,
+        .baseSpeed     = 55,
+        .baseSpAttack  = 40,
+        .baseSpDefense = 85,
         .types = MON_TYPES(TYPE_STEEL, TYPE_FLYING),
         .catchRate = 60,
         .expYield = 179,

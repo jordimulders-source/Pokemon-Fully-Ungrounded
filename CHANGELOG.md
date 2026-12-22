@@ -8280,3 +8280,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1814] - Battle! Gang versie 6: langere intro, doorlopende melodie, echte climax
 - Jordi over versie 5: "ik zou nog 1 loop erbij vet vinden"; de hoofdmelodie "zakt telkens een beetje in"; vanaf 26 s "weer een hoge toon die te lang een melodie wil spelen"; het hoogtepunt "wordt te vroeg afgekapt"; de call and response "gaat uiteindelijk ook te weinig echt een richting op".
 - Nieuw nummer 652 `MUS_FU_VS_GANG_CLIMAX` (`fu_sfeer.py gang7`): derde introloop, hoofdmelodie met doorlopend ritme, laag koperthema in plaats van de hoge lijn, langere opbouw naar een eigen climax van acht maten, call and response die steeds korter wordt. Preview `fu_vs_gang_climax_v6.mp3`.
+
+### [v.0.0.1815] - Foutscherm bij evoluties die uit de ROM zijn, toernooi 8x sneller
+- Bug hersteld: Pikachu, Koffing, Goomy, Rufflet, Charjabug, Dewpider en Salandit hebben een evolutie die uit de ROM is gehaald; zodra de game die controleerde (ook tijdens gevechten) kwam er een foutscherm. De controles gebruiken nu `IsSpeciesEnabled` (`pokemon.c`, `battle_util.c`, `daycare.c`).
+- Toernooi (`tools/grounded/toernooi/`): ROM draait onder `qemu-arm` in plaats van mGBA (±800 gevechten/s in plaats van ±106), altijd overdag, bredere setzoeker, signature moves verplicht, optie `alle` voor alle 621 soorten en vormen. Uitslag volgt.
+- Correctie op v.0.0.1807: Lunacrim stond te hoog (avondklok, Crimson Moon x1,5) en Pyrowyrm en Cryomet te laag (slechte sets).

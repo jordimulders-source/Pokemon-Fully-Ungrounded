@@ -5,6 +5,7 @@ Jordi: "doe een singles simulatie van alle nieuwe pokemon tegen elkaar [...] laa
 - **Opzet:** 137 soorten, elk paar 10× (5× per kant) = 93.160 gevechten, één tegen één, lv 100, IV 31, AI aan beide kanten (`AI_FLAG_SMART_TRAINER`), gelijkspel na 100 beurten (nooit nodig geweest; langste gevecht 67 beurten). Dubbele KO = gelijkspel.
 - **Sets:** gezocht met ±148.000 proefgevechten in de gevechtsmotor zelf (training vroeg gestopt). Geen OHKO-, zelfvernietigings- en evasionmoves.
 - **Elo:** Bradley-Terry over alle uitslagen, gemiddelde 1500. Tiers op winstpercentage (S 75, A 62,5, B 50, C 37,5, D 25).
+- **Correctie (22 dec):** dit toernooi draaide op de avondklok (Crimson Moon x1,5; overdag Lunacrim ±76% in plaats van 86%) en de setzoeker miste goede sets: Pyrowyrm haalt 77% met Pixilate, Nasty Plot, Boomburst en Focus Sash, Cryomet 65% met Choice Band. Nasty Plot en Roost voegen bij Bootoo niets toe.
 - **Beperking:** 1v1 zegt weinig over teamgevechten (geen wissels, hazards of teamabilities; Focus Sash, slaap en Destiny Bond extra sterk). De versnelde ROM is niet naast een onversnelde gelegd.
 - **Opnieuw draaien:** `tools/grounded/toernooi/README.md`.
 

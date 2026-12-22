@@ -1183,6 +1183,21 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Advies: overal A.
 - **Open:** ronde 1 en de lore (Jordi); daarna Pokédex, learnsets en TM's.
 
+### Oddish-lijn (onderwater; Oddish → Gloom → Vileplume, regional; Water/Grass → Water/Fire → Water/Fire)
+- **Al besloten (9–21 nov, `sprites/oddish_regional/SPEC.md`):** Oddish Water/Grass, Gloom en Vileplume Water/Fire; Oddish = kelp ("oddish kelp klinkt goed"), voetjes zijn het hechtorgaan van de kelp; Gloom = minerale bol, de bron in wording; Vileplume = heetwaterbron omringd door anemonen; per diepte aangepast. Water/Fire: "Dat kunnen we wel wijsmaken toch, dat die onderwater leeft". Geen Bellossom-tak (Jordi, 9 nov).
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 55/40/55/75/65/30 (320), 75/50/75/85/75/35 (395), 100/50/105/115/105/30 (505); Chlorophyll / Run Away → Chlorophyll / Stench → Effect Spore / Corrosion; lv 21 en Leaf Stone; 0,5 m / 5,4 kg, 0,8 m / 8,6 kg, 1,2 m / 18,6 kg; Weed / Weed / Flower.
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 255 / 120 / 45, EXP 64 / 138 / 245, EV Sp. Atk 1 / 2 / 3, Medium Slow, Grass, 20 cycli, 50% vrouwelijk.
+- **Verdedigend (uit `types_info.h`):** Oddish (Water/Grass) zwak voor Flying, Poison en Bug; Water ×¼, Ground en Steel ×½. Gloom en Vileplume (Water/Fire) zwak voor Electric, Ground en Rock; Fire, Ice en Steel ×¼, Bug en Fairy ×½.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open, advies overal A):**
+  - Stats: A precies het origineel (trage, taaie special attacker); B sneller en brozer: Oddish 45/35/45/80/50/65 (320), Gloom 60/45/60/100/65/65 (395), Vileplume 80/45/75/130/85/90 (505).
+  - Abilities: A Oddish Swift Swim / Run Away → Gloom Stench / Flame Body → Vileplume Steam Engine / Flame Body; B zelfde, maar Vileplume krijgt in plaats van Steam Engine een nieuwe ability **Hydrothermal** (regen versterkt ook zijn Fire-moves in plaats van ze te verzwakken). Steam Engine: Speed +6 als hij door een Fire- of Water-move geraakt wordt.
+  - Evolutie: lv 21 zoals het origineel, daarna A Fire Stone, B Water Stone.
+  - Signature Vileplume: A **Deep Vent** (Fire, special, 80, 100%, 10 PP, bij de evolutie; regen versterkt hem ×1,5 in plaats van hem te verzwakken), tegenhanger van Hydro Steam; B geen. Niet samen met Hydrothermal (dubbelop).
+  - Categorie: A Seaweed / Lava Lump / Sea Vent, B Kelp / Pillow Lava / Hot Spring.
+  - Maten: zelfde lengte als het origineel; Gloom en Vileplume zwaarder: 5,4 / 28,0 / 32,0 kg.
+  - Lore (voorstel, geen woorden van Jordi): Oddish leeft in koude, ondiepe kelpwouden en houdt zich met zijn voetjes aan de rotsen vast. Als hij groeit, zakt hij naar de diepzee en gaat bij een warme bron zitten; op Gloom's hoofd stollen de mineralen tot een brok, en hij kwijlt lava. Bij Vileplume is die brok opengebarsten tot een echte bron: de anemonen groeien op de warmte, en in de koude diepzee komt van alles op hem af.
+- **Open:** alles van ronde 1 en de lore; daarna Pokédex, learnsets, TM's en egg moves.
+
 ### Solclipse (evolutie van Solrock, zonsverduistering; Rock/Cosmic)
 - **Al besloten (17 nov–20 dec, `IDEEEN.md` → Cosmic-lijnen, `sprites/solrock_evo/SPEC.md`, `COSMIC.md`):** Rock/Cosmic, zweeft. Jordi, 22 nov: "het gaat er vooral om dat Solrock echt een meteoor is die aan elkaar vast zit en dat deze nu veel meer losgaat, dus de stenen zijn echt los en zweven eromheen" · "Punten afbreken ook wel een goed idee, ouder en gehavender ook". Signature Totality (status, werkt als Reflect: supereffectief wordt neutraal, 5 beurten) zit in de code. Tegenhanger: Lunacrim (Lunatone, nog te bespreken).
 - **Technische velden (Claude, 21 dec):** catch rate 30, EXP 250 (tussen Gigalith en Rhyperior); van Solrock zelf: Fast, 25 cycli, genderloos, egg group Mineral. In de ROM en de battle sim. Genderloos, dus geen egg moves.

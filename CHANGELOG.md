@@ -7480,3 +7480,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1640] - Dustly-lijn: vergeleken met Toedscool en Wiglett, voorstellen ronde 1
 - Gemeten wat gelijk blijft tussen Tentacool/Toedscool en Diglett/Wiglett (`docs/lessen/TRAINERS.md` → Convergente soorten). Voorstellen voor stats, abilities, evolutie, categorie, maten en Pokédex in `POKEMON.md` → Dustly-lijn (open). Alleen documenten.
+
+### [v.0.0.1639] - Oddish-lijn (onderwater): voorstellen ronde 1
+- Uitgangspunt uit de repo, technische velden en voorstellen voor stats, abilities, evolutie, signature Deep Vent, categorie, maten en lore in `POKEMON.md` → Oddish-lijn (open). Alleen documenten.

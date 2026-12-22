@@ -8378,3 +8378,29 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1835] - Overworldprompts voor De Koffer en De Jetlag
 - Jordi: "we missen overworld, werp bewegingen alleen voor protags en allies"; De Koffer "past niet bij deze twee gyms" (Bug, Fire), "maar we bewaren het design". Prompts en bijlagen in `docs/concept/sprites/protagonist/`.
+
+### [v.0.0.1836] - Overworld De Koffer en De Jetlag op maat
+- Jordi: "ze zijn te groot of niet?" Ja: 28 en 31 pixels hoog, Emerald is ±21. Ingekort tot 22 en 23 (`docs/concept/sprites/protagonist/r2/overworld/vel.png`). Nog niet in de ROM.
+
+### [v.0.0.1837] - Overworldproef: met en zonder eigen sprites als bijlage
+- Jordi over de ingekorte overworlds: "dat is best goed gelukt"; daarna een proef "met alleen norman/flannery en de tekst". Vergelijking in `docs/concept/sprites/protagonist/r2/overworld/vel_a_b.png`.
+
+### [v.0.0.1838] - Opening r3: Pokémon in de landschappen (22 dec)
+- Jordi over r2: "ok erg goed", "de realm trio is wel uitstekend gelukt"; "de werelden zijn nog wat kaal", "wat picapau gooit [is] niet zo mooi, die is duidelijk afgeknipt", "het mamallpa stuk is net iets te lang", "crown flare is idd minder indrukwekkend".
+- **Pokémon in alle zes landschappen**, met hun echte frontsprites (vergelijking met overworldsprites en iconen: `docs/concept/interface/opening/pokemon_in_landschap_vergelijk.png`): akkers Kiskiddo, Palpaca, Cuyby, Zapacha; zoutvlakte Silicobra (regional), Salticonda, Altaria (regional); rode lagune Flamigo, Soulibri; sneeuw Skinguin, Yetitowel, Sloshie, Clionice; jungle Volugo, Mosaguar, Nocticue, Pitaleap; waterval Picaraio, Harpiary, Rowmate. Ze lopen achter bomen langs en spiegelen in zout en water.
+- Charge Beam van Picapau opnieuw getekend: begint als punt bij de snavel, bliksem eromheen, lichtbal op de kop.
+- Battle shot 3: Sunperor doet nu V-create in plaats van Crown Flare (gekozen uit twaalf proeven).
+- Mamallpa-stuk 1,3 seconde korter. Video: `docs/concept/interface/opening/opening_r3.mp4`.
+
+### [v.0.0.1839] - Overworldproef c: personage voluit in de tekst
+- Jordi: "zullen we nog 1 test draaien met alleen norman en flannery en dan prompts die accurater het personage beschrijven? hebben we een a/b/c test". Prompts in `docs/concept/sprites/protagonist/PROMPTS.md`.
+
+### [v.0.0.1840] - Gaten in sprites hersteld, opening r4 (22 dec)
+- Jordi: "picaraio krijgt een wit vlak tussen zijn voelsprieten", "bij kudoro wordt de linkerhoorn in de rug doorzichtig". Beide zaten in de sprite zelf (dus ook in gevechten). Alle eigen soorten en regionale vormen nagekeken op dezelfde twee fouten:
+  - Dichtgelopen gaten in houding 2 weer open: Picaraio, Nocticue, Moonkey, Harpiary, Pitarex, Pitaling, Palpaca, Stinkling, Coathief, Alphyena, Kunturay, Gnometrotter (Rock en Grass), en de regionale Abra, Kadabra, Alakazam en Silicobra.
+  - Doorzichtige stukken in de rug weer wit: Kudoro (hoorn) en Ledinaut (vier handschoenen).
+- Opening: "sunperor kan geen v-create", nu Orbiwatch met Orbital Strike; Singulord doet Draco Meteor (Jordi: "meteor fall heb ik een voorkeur voor"; die naam bestaat niet, Draco Meteor is de enige meteoormove die hij leert) in plaats van Event Horizon. Alle aanvallen in de opening zijn moves die de Pokémon echt leert. Video: `docs/concept/interface/opening/opening_r4.mp4`.
+
+### [v.0.0.1841] - Hiker van Sielo in de game
+- Jordi leverde het Gemini-model (front + overworld). Magere, actieve hiker met Andes-poncho en getinte huid vervangt de oude Hiker overal: gevecht, kaart en zijn klasse-intro. Overworld met zes nieuwe loopframes en een eigen palet, in de kleuren van de front (versie A met Gemini's bruinere kleuren staat klaar).
+- Recept en omzetscript voor de volgende trainers: `docs/concept/sprites/trainers_sielo/`. Getest in de emulator (aanlopen, intro, gevecht). ROM: ±12 MB vrij.

@@ -7670,3 +7670,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe moves met eigen animatie r1 (wachten op Jordi): **Bicycle Kick** (Fire 130, 90%; halve HP kwijt bij een misser) en **Ice Breaker** (Ice 110; eigen Defense -1; een slaande ijskubus, zoals zijn vuist).
 - Tyrogue staat weer in de ROM en evolueert op lv 20 naar Hitmonlee (regional), Hitmonchan (regional) of Hitmontop. `FU_TYROGUE_HITMONLEE_HITMONCHAN` is gesplitst in `FU_TYROGUE` (aan) en `FU_HITMONLEE_HITMONCHAN` (uit).
 - Pokédex, learnsets en TM's voorgesteld (ronde 2, open).
+
+### [v.0.0.1684] - Revelation Dance kleurt per type
+- Jordi: "Ja, kleur Revelation Dance per type". De bloemen, bollen, golf, klap en ring nemen de kleur van het type van de move aan (`src/battle_anim_fu_revelation_dance.c`); Normal houdt het oude geel. Opgenomen met alle zeven Oricorio's en met de tegenstander als gebruiker: `docs/concept/moves/revelation_dance/r1/`.

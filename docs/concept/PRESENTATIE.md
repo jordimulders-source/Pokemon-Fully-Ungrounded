@@ -45,4 +45,4 @@ Voorgesteld door Claude, nog geen reactie van Jordi: lichten die 's nachts gloei
   - Pokédexpagina: info en stats (stats, abilities, evoluties). Statusscherm: stats, ability, item en moves op één scherm.
   - Advies Claude: Start 1, Tas 1, Team 2, Pokédex 1.
 - **Jordi (22 dec):** "Start 2 is heerlijk intuïtief, pokedex 1, uiteindelijk ook area, cry etc etc"; "Base stats tabblad zeker in pokedex"; "Knowledge is power"; "Die bag wordt heerlijk om doorheen te scrolled in vergelijking met het origineel". Tas (1 of 2) en team (1 of 2) nog niet gekozen.
-- **Startmenu, in de ROM** (v0.0.1712): `src/start_menu.c`, BG-paletten 13 en 14 (één per rij), debugmenu achter Select, Exit weg (B/Start sluit). Gedeelde tekenfuncties: `src/fu_ui.c`.
+- **Startmenu, in de ROM** (v0.0.1715): `src/start_menu.c`, BG-paletten 13 en 14 (één per rij), debugmenu achter Select, Exit weg (B/Start sluit). Gedeelde tekenfuncties: `src/fu_ui.c`.

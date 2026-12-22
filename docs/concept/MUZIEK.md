@@ -52,7 +52,7 @@
 - **Techniek:** melodisch 11 kHz + DPCM, slagwerk 16 kHz onverpakt; grondtonen gemeten (±4 cent); 808 en supersaw
   gesynthetiseerd met exacte loops (geheel aantal perioden). Kosten: ±186 KB samples + ±17 KB voor zes nummers.
 - **Schetsen (611–616, previews in `docs/concept/muziek/previews/`):** instrumentendemo, altiplano-route (huayno),
-  wild gevecht (Andes + fanfare), La Paz (caporales/saya), reggaeton-bende, samba. Wachten op Jordi's oordeel.
+  wild gevecht (Andes + fanfare), La Paz (caporales/saya), reggaeton-bende, samba. Oordeel: feedback van 22 dec hieronder.
 - **Wat (technisch) werkte:** één kwintakkoord-sample voor de rasgueo (1 kanaal per slag, mineur én majeur); hoquetus
   met twee zampoña-sporen links/rechts; PSG voor shaker/ganzá/hihat/wind spaart kanalen.
 - **Lastig:** samba is vol (surdo's, caixa, tamborim, agogô, cuíca, cavaquinho, melodie): agogô/cuíca vallen in de
@@ -72,6 +72,12 @@ Algemeen: "prima testronde, de muziek gaat wel goedkomen". **Muziek staat even o
 - **Bende (615):** wel ok, maar het typische reggaeton-dembow ontbreekt, en een fluitje hoort daar niet de hoofdtoon te hebben.
 - **Samba (616):** klinkt tof, maar is geen samba. De cuíca is geinig opgelost.
 - **Algemeen:** niet elk nummer moet een fluitje de melodie laten spelen. Let op valse fluiten (quena/zampoña-samples of stemming nakijken).
+
+## Feedback Jordi op de Sielo-nummers in de jukebox (22 dec)
+Letterlijk: "Altiplano vanaf 9 sec goed. La paz is echt vreselijk en mag weg, Samba is weer hetzelfde probleem als heel vaak dat 1 fluitje het hele nummer bepaalt en het is geen samba, reggaeton zelfde dus mag ook weg, wild battle ook weer dat fluitje. Realm trio en trainer zijn we nog aan het werken. Dus alleen altiplano na 9 sec, Keccles en Mamallpa zijn goed".
+- **Goed:** Altiplano (612, intro van 4 maten eruit, begint nu bij het goede deel), Battle! Mamallpa (618), Battle! Keccles (610).
+- **Afgekeurd:** La Paz (614), Samba (616), Reggaeton (615), Wild gevecht (613). Uit de jukebox; niet als basis voor een nieuwe versie gebruiken, opnieuw beginnen volgens `docs/lessen/MUZIEK_MELODIE.md`. Songs en previews staan nog in de repo en de ROM.
+- **Nog bezig:** Realm Trio en Trainer.
 
 ## Battle! Mamallpa (18 dec, schets v1)
 **Jordi letterlijk (18 dec):** "Gezien ze echt de pachamama is, wordt een theme niet episch of super snel, maar meer gewoon

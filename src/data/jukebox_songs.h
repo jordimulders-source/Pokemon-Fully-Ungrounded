@@ -2,10 +2,6 @@
 static const struct JukeboxSong sSongs_Sielo[] =
 {
     {MUS_FU_ALTIPLANO, 0, COMPOUND_STRING("Altiplano")},
-    {MUS_FU_LA_PAZ, 0, COMPOUND_STRING("La Paz")},
-    {MUS_FU_SAMBA, 0, COMPOUND_STRING("Samba")},
-    {MUS_FU_BENDE, 0, COMPOUND_STRING("Reggaeton Gang")},
-    {MUS_FU_VS_WILD, 0, COMPOUND_STRING("Battle! Wild Sielo")},
     {MUS_FU_VS_TRAINER_A, 0, COMPOUND_STRING("Battle! Trainer A")},
     {MUS_FU_VS_TRAINER_B, 0, COMPOUND_STRING("Battle! Trainer B")},
     {MUS_FU_VS_TRIO_F, 0, COMPOUND_STRING("Battle! Realm Trio")},

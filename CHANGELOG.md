@@ -7790,7 +7790,17 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Slot bij alle drie: extreme inzoom, de schaduw in. Schaduwen = omtrek van de gekozen modellen.
 - Nog steeds 6 seconden op het thema. Video's in `docs/concept/intros/<naam>/r3/`.
 
-### [v.0.0.1712] - Startmenu in de nieuwe stijl
+### [v.0.0.1712] - Mamallpa: animatie en rug goedgekeurd
+- Jordi: "Ik bedoelde de rug, animatie is goed zo". Return to Earth r1 en de lagere rug zijn definitief; Mamallpa is af. Alleen documenten.
+
+### [v.0.0.1713] - Gevechtsintro's Realm Trio goedgekeurd
+- Jordi over r3: "Ja super nice".
+
+### [v.0.0.1714] - Sielo-muziek: vier nummers afgekeurd, Altiplano zonder intro
+- Jordi: "alleen altiplano na 9 sec, Keccles en Mamallpa zijn goed". La Paz, Samba, Reggaeton Gang en Battle! Wild Sielo zijn uit de jukebox (songs staan nog in de ROM, nergens gebruikt).
+- Altiplano (612) begint nu meteen bij het goede deel: de intro van 4 maten is eruit, de rest is noot voor noot gelijk.
+
+### [v.0.0.1715] - Startmenu in de nieuwe stijl
 - Jordi: "Start 2 is heerlijk intuïtief, pokedex 1, uiteindelijk ook area, cry etc etc". Later: "Base stats tabblad zeker in pokedex", "Knowledge is power".
 - **Startmenu** is nu een strook onderin met acht gekleurde knoppen (4x2), bestuurd met alle vier de richtingen: Pokédex, Pokémon, Bag, PokéNav / naam, Save, Options, Jukebox. Exit is weg: B en Start sluiten het menu al.
 - **Debugmenu:** open het startmenu en druk op **Select** (stond eerst als regel bovenaan). De testtools zijn aangepast.

@@ -7265,3 +7265,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1594] - Hitmongroove: rug lager, lore
 - Jordi: "de hitmongroove sprite moet ietsje lager zitten". Rugsprite 5 px lager; `fu_data.json` kan `backPicYOffset` per soort overschrijven.
 - Lore van Jordi vastgelegd; voorstellen voor Pokédex, categorie, evolutie en learnset in `POKEMON.md` → Hitmongroove (open).
+
+### [v.0.0.1595] - Moves die vaker raken spelen per treffer weer de juiste animatie
+- Bij moves die vaker raken bleef de animatiebeurt op 0 staan, dus elke treffer speelde dezelfde variant. Bij Combination waren dat drie linkse jabs; nu linkse jab, rechtse jab en de zware cross met uitval en flits.
+- Centraal hersteld in `CancelerMoveAnimation` (`src/battle_move_resolution.c`): de teller loopt na elke animatie op, zoals bij `attackanimation`. In het spel gemeten vóór en na: ook Double Slap, Comet Punch, Fury Attack, Triple Kick, Beat Up, Arm Thrust, Tail Slap, Triple Axel, Dual Wingbeat, Surging Strikes en Counterfeit Ball (nu elke treffer andere ballen) waren stuk en kloppen nu. Othismos gebruikt de animatie van Arm Thrust en gaat dus mee. Double Kick kiest geen variant en was niet stuk.
+- De omweg in Double Barrel is eruit; die gebruikt nu dezelfde teller.
+- GIF's van beide kanten in `docs/concept/moves/combination/`.

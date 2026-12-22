@@ -7586,7 +7586,16 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - **Contact Mine** (nieuw): het eerste contact kost de aanvaller 1/3 van zijn max HP; na wisselen weer scherp. De AI houdt er rekening mee.
 - Lore, Pokédex, learnset (16 moves), 25 TM's en 4 egg moves (`POKEMON.md` → Pincurchin (regional)).
 
-### [v.0.0.1665] - Mime-lijn (regional): ronde 1 in de ROM, signature Bartitsu
+### [v.0.0.1665] - Jynx (regional): stats, Siren Song en Smoochum in de ROM
+- Jordi: "Ja Jynx mag best een buff dus dat is prima. Punk Rock past qua naam niet. Siren Song goed". Stats 75/55/60/125/90/100 (505) en de technische velden van het origineel.
+- Nieuwe move **Siren Song** (Dark, special, 80, 100%, 10 PP, geluidsmove; het doel kan niet meer wisselen of vluchten) met eigen animatie r1: twee slierten noten zweven naar het doelwit, cirkelen eromheen en sluiten zich (`docs/concept/moves/siren_song/r1/`).
+- Smoochum staat weer aan en evolueert op lv 30 in deze Jynx; de gewone Jynx blijft eruit (`FU_JYNX`).
+- Voorstellen ronde 2 (ability, learnset, TM's) in `POKEMON.md` → Jynx (regional).
+
+### [v.0.0.1666] - Dustly-lijn: learnsets, TM's en egg moves akkoord
+- Jordi: "Akkoord". Niets veranderd in de ROM; alleen documenten.
+
+### [v.0.0.1667] - Mime-lijn (regional): ronde 1 in de ROM, signature Bartitsu
 - Jordi: "Allemaal A. Benadruk in de lore dat het extreme gentleman zijn misschirn wel te veel. En Mime jr code niet aanpassen. In sielo alleen wordt die deze vorm".
 - In de ROM en de battle sim: Mr. Mime (regional) 60/95/75/60/80/90 en Mr. Prime 80/120/85/60/95/80 (HP/Atk/Def/SpA/SpD/Spe), Technician / Filter, Shadowboxer / Gentleman, maten, technische velden, Mr. Mime → Mr. Prime lv 42.
 - Mime Jr. met Mimic wordt in Sielo deze Mr. Mime (`REGION_SIELO`); zijn bestaande evoluties zijn ongewijzigd.

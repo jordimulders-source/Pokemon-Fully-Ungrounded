@@ -27027,6 +27027,33 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_Undertow, // FU: data/battle_anim_scripts_fu_undertow.s
     },
+
+    [MOVE_SIREN_SONG] = // FU: signature Jynx (regional) (Jordi, 22 dec: "Siren Song goed")
+    {
+        .name = COMPOUND_STRING("Siren Song"),
+        .description = COMPOUND_STRING(
+            "An enthralling song. Those\n"
+            "who hear it cannot leave."),
+        .effect = EFFECT_HIT,
+        .power = 80,
+        .type = TYPE_DARK,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .soundMove = TRUE,
+        .ignoresSubstitute = B_UPDATED_MOVE_FLAGS >= GEN_6,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_PREVENT_ESCAPE,
+            .chance = 100,
+        }),
+        .contestEffect = CONTEST_EFFECT_BETTER_IF_LAST,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_SirenSong, // FU: data/battle_anim_scripts_fu_siren_song.s
+    },
     [MOVE_TWIN_PUPPETS] = // FU: signature Shuppetto (Jordi, 21 dec: "twin puppets ook goed")
     {
         .name = COMPOUND_STRING("Twin Puppets"),

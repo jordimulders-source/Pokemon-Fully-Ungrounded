@@ -16872,10 +16872,11 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sSmoochumLevelUpLearnset,
         .teachableLearnset = sSmoochumTeachableLearnset,
         .eggMoveLearnset = sSmoochumEggMoveLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_JYNX}),
+        .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_JYNX_REGIONAL}), // FU (Jordi, 25 nov: "Smoochum blijft gewoon")
     },
 #endif //P_GEN_2_CROSS_EVOS
 
+#if FU_JYNX
     [SPECIES_JYNX] =
     {
         .baseHP        = 65,
@@ -16948,6 +16949,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sJynxLevelUpLearnset,
         .teachableLearnset = sJynxTeachableLearnset,
     },
+#endif //FU_JYNX
 #endif //P_FAMILY_JYNX
 
 #if P_FAMILY_ELECTABUZZ

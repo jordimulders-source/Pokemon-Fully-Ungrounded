@@ -8069,3 +8069,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1768] - Bossa nova-dorp goedgekeurd, dembow-ritme v2
 - Bossa nova-dorp v2 goedgekeurd door Jordi.
 - Dembow-ritme (616) opnieuw geproduceerd: heldere, gelaagde drums (acht samples op 21 kHz, drumkit 67-74), galm, wisselende klappen, conga's, roffels, bas en akkoordstoten.
+
+### [v.0.0.1769] - Battle! Trainer goedgekeurd (ronde 15)
+- Jordi: "ik vind hem voor nu uitstekend". In de jukebox staat nu alleen deze versie, als "Battle! Trainer"; de afgevallen versie B is uit de lijst.
+- Of het de trainer- of de gym leader-battle wordt, is nog open. Jordi: "of het echt een trainer battle is of misschien gym leader, moet blijken nadat ik die meermaals gehoord heb, maar het is iig een geslaagde battle theme".

@@ -337,7 +337,7 @@ maar dat is een toon die verder niet voorkomt, die speelt niet lekker samen met 
 weggevallen te zijn, maar weet het niet zeker omdat ik nu op speakers luister en eerst op headphones. Het stuk vanaf 48 sec mag nog naar
 een climax toewerken net voor de restet"
 
-## 35. Ronde 15 (22 dec): hoorn in A, volle basriff, climax (song 624, `fu_trainer_battle.py`) — wacht op Jordi
+## 35. Ronde 15 (22 dec): hoorn in A, volle basriff, climax (song 624, `fu_trainer_battle.py`) — GOEDGEKEURD
 - **A (0:08):** de lage lijn was de trompet, een octaaf omlaag gezet (A3–F4). Dezelfde noten nu op de hoorn, die ook in de intro, B, C
   en F speelt; even sterk als de strijkers.
 - **D (0:38):** klopt, in ronde 14 waren trombone, pauken, toms en bombo uitgedund. Trombone speelt nu de hele riff mee (behalve waar de
@@ -345,3 +345,10 @@ een climax toewerken net voor de restet"
 - **G (0:59, nieuw, 4 maten):** climax. Het hoornmotief van F klimt per maat (Bb–C–Dm), trompet erbij, slagwerk elke maat dichter; op A7 de
   stoot uit de intro (0-3-6), dan een strijkersloop met roffel terug naar A.
 - F zelf is ongewijzigd. Lus 44 maten, 56 s (0:08–1:04). 0 weggevallen noten.
+
+## 36. Jordi over ronde 15 (22 dec)
+"ik vind hem voor nu uitstekend". Ronde 15 is de versie; niet meer wijzigen tenzij Jordi iets noemt. Nog niet gekoppeld aan trainergevechten
+(die gebruiken de keuze in het optiemenu, `src/battle_music_options.c`: Hoenn of Kanto).
+
+Daarna: "of het echt een trainer battle is of misschien gym leader, moet blijken nadat ik die meermaals gehoord heb, maar het is iig een geslaagde battle theme".
+Rol (trainer of gym leader) dus open; niet koppelen tot Jordi kiest. "Battle! Trainer" is tot dan de werknaam.

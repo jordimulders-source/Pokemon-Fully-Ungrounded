@@ -166,3 +166,6 @@ een octaaf hoger · 57 s loop. Details: `docs/concept/MUZIEK.md` (Realm Trio sch
 ## fu_vs_trio_kern*.mp3: Realm Trio, kern (633, 22 dec)
 Losse partijen (1 melodie gitaar, 2 melodie zampoña's, 3 bas, 4 pauken + gitaarstoten) en 5 samen: 0 s alles samen · 12 s
 zonder leidende melodie · 24 s omgewisselde melodieën.
+
+## fu_vs_trio_nieuw_d.mp3: Realm Trio D, compleet nummer uit de kern (634, 22 dec)
+0 s goedgekeurde intro · 12 s riff zonder melodie · 18 s gitaar + zampoña's (twee melodieën) · 29 s duet hoorn/strijkers zonder gitaar of drumstel · 41 s niemand leidt · 52 s twin-gitaarriff + trompet · 63 s motief gaat rond · 69 s laatste refrein (strijkers een octaaf hoger, gitaar de tweede melodie, hoorn een derde lijn) · 81 s loop.

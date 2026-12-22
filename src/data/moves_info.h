@@ -26928,4 +26928,27 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_TwinPuppets, // FU: data/battle_anim_scripts_fu_twin_puppets.s
     },
+
+    [MOVE_QUICKSILVER] = // FU: signature Poliwrath (regional) (Jordi, 22 dec: "Akkoord met A verder")
+    {
+        .name = COMPOUND_STRING("Quicksilver"),
+        .description = COMPOUND_STRING(
+            "Strikes first with a fist of\n"
+            "fast-flowing mercury."),
+        .effect = EFFECT_HIT,
+        .power = 40,
+        .type = TYPE_POISON,
+        .accuracy = 100,
+        .pp = 20,
+        .target = TARGET_SELECTED,
+        .priority = 1,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .punchingMove = TRUE,
+        .contestEffect = CONTEST_EFFECT_NEXT_APPEAL_EARLIER,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Quicksilver, // FU: data/battle_anim_scripts_fu_quicksilver.s
+    },
 };

@@ -335,6 +335,7 @@ for s in soorten:
     L += [f'        .genderRatio = {gender},{V("gender")}',
           f'        .eggCycles = {d.get("eggCycles", 120 if leg else 20)},',
           f'        .friendship = {d.get("friendship", "0" if leg else "STANDARD_FRIENDSHIP")},',
+          *([f'        .itemRare = {d["itemRare"]},'] if d.get('itemRare') else []),
           f'        .growthRate = {d.get("growthRate", "GROWTH_SLOW" if leg else "GROWTH_MEDIUM_FAST")},{V("growthRate")}',
           f'        .eggGroups = MON_EGG_GROUPS({", ".join(d.get("eggGroups", ["EGG_GROUP_NO_EGGS_DISCOVERED"] if leg else ["EGG_GROUP_FIELD"]))}),{V("eggGroups")}',
           f'        .abilities = {{ {", ".join(ab)} }},{V("abilities")}',
@@ -371,7 +372,10 @@ for s in soorten:
         L += ['        .evolutions = EVOLUTION(' + ',\n                                '.join(('{%s, %s, SPECIES_%s, CONDITIONS({%s})}' if len(e) == 4 else '{%s, %s, SPECIES_%s}') % tuple(e) for e in d['evolutions']) + '),']
     L += [f'        .levelUpLearnset = s{s["symbool"]}LevelUpLearnset,',
           f'        .teachableLearnset = s{s["symbool"]}TeachableLearnset,',
-          f'        .eggMoveLearnset = s{s["symbool"]}EggMoveLearnset,', '    },', '']
+          f'        .eggMoveLearnset = s{s["symbool"]}EggMoveLearnset,']
+    if d.get('formTables'):  # vormen die met een item in elkaar veranderen (Oricorio)
+        L += [f'        .formSpeciesIdTable = s{d["formTables"]}FormSpeciesIdTable,', f'        .formChangeTable = s{d["formTables"]}FormChangeTable,']
+    L += ['    },', '']
     out += L
 out += ['#endif //P_FU_SOORTEN', '', '#ifdef __INTELLISENSE__', '};', '#endif', '']
 open('src/data/pokemon/species_info/fu_families.h', 'w').write('\n'.join(out))

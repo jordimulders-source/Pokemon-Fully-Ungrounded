@@ -6423,7 +6423,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Monolith"),
         .height = 5,
         .weight = 400,
-        .description = COMPOUND_STRING(// VOORLOPIG
+        .description = COMPOUND_STRING(
             "A vanished people carved it out of a\n"
             "single block of stone. It still spins\n"
             "through the ruins they left behind."),
@@ -6483,7 +6483,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Gatekeeper"),
         .height = 15,
         .weight = 2200,
-        .description = COMPOUND_STRING(// VOORLOPIG
+        .description = COMPOUND_STRING(
             "It stands guard at an ancient gate, with\n"
             "two staffs floating at its sides. No one\n"
             "remembers where the gate once led."),
@@ -6635,34 +6635,37 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_ORICORIO_CUMBIA] = // Oricorio (cumbia)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 75,
+        .baseAttack    = 70,
+        .baseDefense   = 70,
+        .baseSpeed     = 93,
+        .baseSpAttack  = 98,
+        .baseSpDefense = 70,
         .types = MON_TYPES(TYPE_WATER, TYPE_FLYING),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .catchRate = 45,
+        .expYield = 167,
+        .evYield_SpAttack = 2,
+        .genderRatio = PERCENT_FEMALE(75),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .itemRare = ITEM_BLUE_NECTAR,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FLYING),
+        .abilities = { ABILITY_DANCER, ABILITY_SWIFT_SWIM, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BLUE,
         .speciesName = _("Oricorio"),
         .cryId = CRY_ORICORIO_BAILE,
         .natDexNum = NATIONAL_DEX_ORICORIO,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .categoryName = _("Dancing"),
+        .height = 6,
+        .weight = 34,
+        .description = COMPOUND_STRING(
+            "This form of Oricorio has sipped\n"
+            "blue nectar. It sways its skirt of\n"
+            "feathers like waves, then sweeps its\n"
+            "opponents away in a surge of water."),
+        .pokemonScale = 422,
+        .pokemonOffset = 12,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_OricorioCumbia,
@@ -6689,38 +6692,43 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .levelUpLearnset = sOricorioCumbiaLevelUpLearnset,
         .teachableLearnset = sOricorioCumbiaTeachableLearnset,
         .eggMoveLearnset = sOricorioCumbiaEggMoveLearnset,
+        .formSpeciesIdTable = sOricorioFormSpeciesIdTable,
+        .formChangeTable = sOricorioFormChangeTable,
     },
 
     [SPECIES_ORICORIO_TANGO] = // Oricorio (tango)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 75,
+        .baseAttack    = 70,
+        .baseDefense   = 70,
+        .baseSpeed     = 93,
+        .baseSpAttack  = 98,
+        .baseSpDefense = 70,
         .types = MON_TYPES(TYPE_DARK, TYPE_FLYING),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .catchRate = 45,
+        .expYield = 167,
+        .evYield_SpAttack = 2,
+        .genderRatio = PERCENT_FEMALE(75),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .itemRare = ITEM_BLACK_NECTAR,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FLYING),
+        .abilities = { ABILITY_DANCER, ABILITY_INTIMIDATE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BLACK,
         .speciesName = _("Oricorio"),
         .cryId = CRY_ORICORIO_BAILE,
         .natDexNum = NATIONAL_DEX_ORICORIO,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .categoryName = _("Dancing"),
+        .height = 6,
+        .weight = 34,
+        .description = COMPOUND_STRING(
+            "It holds its opponents' gaze with slow,\n"
+            "elegant steps. Once they are lost in\n"
+            "the dance, it strikes from the dark\n"
+            "and leaves without a sound."),
+        .pokemonScale = 422,
+        .pokemonOffset = 12,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_OricorioTango,
@@ -6747,38 +6755,43 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .levelUpLearnset = sOricorioTangoLevelUpLearnset,
         .teachableLearnset = sOricorioTangoTeachableLearnset,
         .eggMoveLearnset = sOricorioTangoEggMoveLearnset,
+        .formSpeciesIdTable = sOricorioFormSpeciesIdTable,
+        .formChangeTable = sOricorioFormChangeTable,
     },
 
     [SPECIES_ORICORIO_SAMBA] = // Oricorio (samba)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 75,
+        .baseAttack    = 70,
+        .baseDefense   = 70,
+        .baseSpeed     = 93,
+        .baseSpAttack  = 98,
+        .baseSpDefense = 70,
         .types = MON_TYPES(TYPE_GRASS, TYPE_FLYING),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .catchRate = 45,
+        .expYield = 167,
+        .evYield_SpAttack = 2,
+        .genderRatio = PERCENT_FEMALE(75),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
-        .bodyColor = BODY_COLOR_GRAY,
+        .itemRare = ITEM_GREEN_NECTAR,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FLYING),
+        .abilities = { ABILITY_DANCER, ABILITY_CHLOROPHYLL, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_GREEN,
         .speciesName = _("Oricorio"),
         .cryId = CRY_ORICORIO_BAILE,
         .natDexNum = NATIONAL_DEX_ORICORIO,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .categoryName = _("Dancing"),
+        .height = 6,
+        .weight = 34,
+        .description = COMPOUND_STRING(
+            "This form of Oricorio has sipped\n"
+            "green nectar. It draws opponents into\n"
+            "its joyful parade, then buries them\n"
+            "under a storm of petals."),
+        .pokemonScale = 422,
+        .pokemonOffset = 12,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_OricorioSamba,
@@ -6805,6 +6818,8 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .levelUpLearnset = sOricorioSambaLevelUpLearnset,
         .teachableLearnset = sOricorioSambaTeachableLearnset,
         .eggMoveLearnset = sOricorioSambaEggMoveLearnset,
+        .formSpeciesIdTable = sOricorioFormSpeciesIdTable,
+        .formChangeTable = sOricorioFormChangeTable,
     },
 
     [SPECIES_PINCURCHIN_REGIONAL] = // Pincurchin (regional)

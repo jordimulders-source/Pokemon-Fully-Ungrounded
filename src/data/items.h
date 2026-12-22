@@ -4802,6 +4802,60 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_PurpleNectar,
     },
 
+    [ITEM_GREEN_NECTAR] =
+    {
+        .name = ITEM_NAME("Green Nectar"),
+        .price = 300,
+        .holdEffectParam = 0,
+        .description = COMPOUND_STRING(
+            "Flower nectar that\n"
+            "changes the form\n"
+            "of certain Pokémon."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_NECTAR,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_FormChange_ConsumedOnUse,
+        .flingPower = 10,
+        .iconPic = gItemIcon_Nectar,
+        .iconPalette = gItemIconPalette_GreenNectar,
+    },
+
+    [ITEM_BLACK_NECTAR] =
+    {
+        .name = ITEM_NAME("Black Nectar"),
+        .price = 300,
+        .holdEffectParam = 0,
+        .description = COMPOUND_STRING(
+            "Flower nectar that\n"
+            "changes the form\n"
+            "of certain Pokémon."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_NECTAR,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_FormChange_ConsumedOnUse,
+        .flingPower = 10,
+        .iconPic = gItemIcon_Nectar,
+        .iconPalette = gItemIconPalette_BlackNectar,
+    },
+
+    [ITEM_BLUE_NECTAR] =
+    {
+        .name = ITEM_NAME("Blue Nectar"),
+        .price = 300,
+        .holdEffectParam = 0,
+        .description = COMPOUND_STRING(
+            "Flower nectar that\n"
+            "changes the form\n"
+            "of certain Pokémon."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_NECTAR,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_FormChange_ConsumedOnUse,
+        .flingPower = 10,
+        .iconPic = gItemIcon_Nectar,
+        .iconPalette = gItemIconPalette_BlueNectar,
+    },
+
 // Plates
 
     [ITEM_FLAME_PLATE] =

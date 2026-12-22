@@ -421,129 +421,6 @@ def make_rocks():
     return [np.array([[0 if c == '.' else int(c) for c in l] for l in t]) for t in rows]
 
 
-# ---------------------------------------------------------------- de berg wordt Mamallpa, per pixel
-# Kleuren krijgen een vast nummer: 0 leeg, 1-15 berg, 16-30 lijf, 31-45 gezicht, 46 gloed. Elke tile die verandert is uniek en
-# heeft een mengpalet waar berg, gloed en zij samen in passen; de game zet dan pixel voor pixel om.
-GLOW, MIXPALS, MIXFIRST = 46, 10, 6
-
-
-def fnoise(r, cell):
-    """Vloeiende ruis (0-1) met korrel `cell`."""
-    a = r.random((H // cell + 3, W // cell + 3)).astype(np.float32)
-    im = Image.fromarray(a, 'F').resize((a.shape[1] * cell, a.shape[0] * cell), Image.BICUBIC)
-    return np.array(im)[cell:cell + H, cell:cell + W]
-
-
-def pack_palettes(need, weight, rgb):
-    """Verdeelt de tiles over MIXPALS paletten van 14 kleuren (+ gloed) met zo min mogelijk kleurverschil (k-modes)."""
-    cells = list(need)
-    w = np.array([weight[c][:46] for c in cells], float); w[:, 0] = 0
-    d = ((rgb[:46, None] - rgb[None, :46]) ** 2).sum(-1); d[:, 0] = 1e9
-    d = np.minimum(d, 1e9)
-    best = None
-    for seed in range(12):
-        r = np.random.default_rng(seed)
-        lab = r.integers(0, MIXPALS, len(cells))
-        if seed % 2:                                   # start van dichtbij elkaar liggende tiles
-            mid = r.permutation(len(cells))[:MIXPALS]
-            lab = np.array([np.argmin([abs(c[0] - cells[q][0]) * 2 + abs(c[1] - cells[q][1]) for q in mid]) for c in cells])
-        for _ in range(14):
-            pals = []
-            for i in range(MIXPALS):
-                tot = w[lab == i].sum(0) if (lab == i).any() else w[r.integers(len(cells))]
-                p = []
-                near = np.full(46, 3e4)
-                for _k in range(14):                   # steeds de kleur die het meeste scheelt
-                    gain = (np.maximum(near[:, None] - d, 0) * tot[:, None]).sum(0); gain[0] = -1; gain[p] = -1
-                    q = int(np.argmax(gain)); p.append(q); near = np.minimum(near, d[:, q])
-                pals.append(p)
-            cost = np.stack([w @ d[:, p].min(1) for p in pals], 1)
-            new = cost.argmin(1)
-            if (new == lab).all():
-                break
-            lab = new
-        c = cost.min(1).sum()
-        if best is None or c < best[0]:
-            best = (c, [sorted(p) for p in pals], {k: int(l) for k, l in zip(cells, lab)})
-    print('kleurverschil per pixel (rms)', round(float(np.sqrt(best[0] / w.sum())), 2))
-    return best[1], best[2]
-
-
-def make_change(mount, crack, edge, low, pl, noarm, pn, cover, her, mrgb):
-    ident = lambda a, pm: np.where(a > 0, a + np.where(np.kron(pm, np.ones((8, 8), int)) == 5, 30, 15), 0)
-    start = mount.copy()
-    lowid, armid = ident(low, pl), ident(noarm, pn)
-    closed = lowid.copy()
-    lids = make_lids(her)
-    for e, (x0, y0, _, _) in enumerate(EYES):           # onder de sneeuw zijn haar ogen nog dicht
-        img = np.block([[lids[e * 12], lids[e * 12 + 1]], [lids[e * 12 + 2], lids[e * 12 + 3]]])
-        sl = np.s_[HY + y0 - 1:HY + y0 + 15, HX + x0 - 1:HX + x0 + 15]
-        closed[sl] = np.where(img > 0, img + 30, closed[sl])
-    target = np.where(cover, start, closed)
-    target[:, 240:] = start[:, 240:]
-    change = target != start
-    cells = [(ty, tx) for ty in range(20) for tx in range(30) if change[ty * 8:ty * 8 + 8, tx * 8:tx * 8 + 8].any()]
-    crackid = np.where(change & (crack != start), np.where(edge, GLOW, 7), 0)
-    rgb = np.zeros((47, 3)); rgb[1:16], rgb[16:31], rgb[31:46], rgb[46] = mrgb[1:], her['palB'], her['palF'], (255, 220, 110)
-    need, weight = {}, {}
-    for ty, tx in cells:
-        sl = np.s_[ty * 8:ty * 8 + 8, tx * 8:tx * 8 + 8]
-        n = np.bincount(np.concatenate([start[sl].ravel(), target[sl].ravel(), crackid[sl].ravel()]), minlength=47)
-        need[ty, tx] = set(np.flatnonzero(n[1:46]) + 1); weight[ty, tx] = n
-    pals, where = pack_palettes(need, weight, rgb)
-    lut = {}
-    for i, p in enumerate(pals):
-        q = np.zeros(47, int)
-        for k in range(1, 46):
-            q[k] = p.index(k) + 1 if k in p else int(np.argmin([((rgb[k] - rgb[v]) ** 2).sum() for v in p])) + 1
-        q[GLOW] = 15
-        lut[i] = q
-    lost = sum(weight[c][k] for c in cells for k in need[c] if k not in pals[where[c]])
-    print('mengpaletten', len(pals), 'tiles', len(cells), 'benaderde pixels', lost)
-    # wanneer: van de voet naar de top, met een grillige rand (klonten, geen blokken)
-    r = np.random.default_rng(12)
-    z = fnoise(r, 16) * 9 + fnoise(r, 6) * 7 + fnoise(r, 3) * 4 + r.random((H, W)) * 2.5
-    z -= np.median(z)
-    T = 25 + (150 - yy) * .43 + np.clip(z, -9, 9) + np.abs(xx - 120) * .03
-    T[yy > 80] = np.minimum(T[yy > 80], 57)
-    T = np.clip(T, 20, 88).astype(int)
-    TC = np.minimum(26, np.hypot(xx - 120, (yy - 80) * 1.3) / 5.5).astype(int)
-    def events(time, vals, sel):
-        ev = []
-        for n, (ty, tx) in enumerate(cells):
-            sl = np.s_[ty * 8:ty * 8 + 8, tx * 8:tx * 8 + 8]
-            for j, i in zip(*np.where(sel[sl])):
-                ev.append((time[sl][j, i], r.integers(0, 1 << 20), n * 64 + j * 8 + i, lut[where[ty, tx]][vals[sl][j, i]]))
-        ev.sort()
-        count = np.cumsum(np.bincount([e[0] for e in ev], minlength=96))
-        return np.array([e[2] for e in ev], '<u2'), np.array([e[3] for e in ev], np.uint8), count.astype('<u2')
-    out = dict(change=events(T, target, change), crack=events(TC, crackid, crackid > 0))
-    # tiles: vast deel van de berg, de veranderende tiles, en wat er na afloop onder de armen en oogleden zit
-    static = mount.copy()
-    for ty, tx in cells:
-        static[ty * 8:ty * 8 + 8, tx * 8:tx * 8 + 8] = 0
-    sheet, maps = tiles_of([(static, 2)], 1024)
-    m = maps[0]
-    first = len(sheet)
-    for n, (ty, tx) in enumerate(cells):
-        sheet.append(lut[where[ty, tx]][start[ty * 8:ty * 8 + 8, tx * 8:tx * 8 + 8]])
-        m[ty, tx] = first + n | (MIXFIRST + where[ty, tx]) << 12
-    m[20] = m[19]
-    final = m.copy()
-    for ty, tx in cells:
-        sl = np.s_[ty * 8:ty * 8 + 8, tx * 8:tx * 8 + 8]
-        if (np.where(cover[sl], target[sl], armid[sl]) != target[sl]).any():
-            final[ty, tx] = len(sheet) | int(pn[ty, tx]) << 12
-            sheet.append(noarm[sl])
-    final[20] = final[19]
-    assert len(sheet) <= 1024, len(sheet)
-    diff = np.argwhere(final != m)[:, 0]
-    assert not ((diff == 8) | (diff == 9)).any(), diff  # rij 0-9 ogen, 10+ armen
-    src = [[(k + 32 if k < 16 else k - 15 + 64 if k < 31 else k - 30 + 80) for k in p] for p in pals]
-    print('berg', len(sheet), 'tiles; pixels', len(out['change'][0]), 'barst', len(out['crack'][0]))
-    return sheet, m, final, first, src, out
-
-
 # ---------------------------------------------------------------- paletten
 def mix(a, b, k):
     return tuple(a[i] + (b[i] - a[i]) * k for i in range(3))
@@ -671,18 +548,13 @@ def main():
         for i, (a, b) in enumerate(((mount, np.full((20, 32), 2)), (crack, pc), (low, pl), (noarm, pn))):
             o.paste(show(a, b), (i % 2 * 720, i // 2 * 480))
         o.save(sys.argv[1].replace('.png', '_her.png'))
-    for name, names, layers, limit in (('sky', ['sky', 'land'], [(sky, 0), (fore, 3)], 512), ('far', ['far'], [(far, 1)], 192)):
+    for name, names, layers, limit in (('sky', ['sky', 'land'], [(sky, 0), (fore, 3)], 512), ('far', ['far'], [(far, 1)], 192),
+                                       ('mountain', ['mountain', 'crack', 'low', 'noarm'], [(mount, 2), (crack, pc), (low, pl), (noarm, pn)], 1024)):
         sheet, maps = tiles_of(layers, limit)
         save_sheet(sheet, f'{OUT}/mamallpa_{name}.png')
         for m, nm in zip(maps, names):
-            m.astype('<u2').tofile(f'{OUT}/mamallpa_{nm}_map.bin')
+            (m if nm in ('sky', 'land', 'far', 'mountain') else m[:20]).astype('<u2').tofile(f'{OUT}/mamallpa_{nm}_map.bin')
         print(name, len(sheet), 'tiles')
-    sheet, m, final, first, mix, events = make_change(mount, crack, edge, low, pl, noarm, pn, cover, her, np.array(pals['Mountain'][2], float))
-    save_sheet(sheet, f'{OUT}/mamallpa_mountain.png')
-    m.astype('<u2').tofile(f'{OUT}/mamallpa_mountain_map.bin')
-    final.astype('<u2').tofile(f'{OUT}/mamallpa_final_map.bin')
-    for k, (pos, val, count) in events.items():
-        pos.tofile(f'{OUT}/mamallpa_{k}_pos.bin'); val.tofile(f'{OUT}/mamallpa_{k}_val.bin'); count.tofile(f'{OUT}/mamallpa_{k}_count.bin')
     save_indexed(make_sun(), f'{OUT}/mamallpa_sun.png')
     save_indexed(make_flower(), f'{OUT}/mamallpa_flower.png')
     save_indexed(make_petal(), f'{OUT}/mamallpa_petal.png')
@@ -690,6 +562,20 @@ def main():
     save_sheet(make_arm_sheet(her, 'armR', 66, 60, [64, 32]), f'{OUT}/mamallpa_arm_right.png')
     save_sheet((make_lids(her) + [np.zeros((8, 8), int)] * 8)[:32], f'{OUT}/mamallpa_lids.png')
     save_sheet((make_rocks() + [np.zeros((8, 8), int)] * 14)[:16], f'{OUT}/mamallpa_rock.png')
+    # wanneer elke tile verandert (beelden na MM_REVEAL_START): eerst de barsten van het midden uit, dan brokkelt het
+    # gesteente af (onder eerst), als laatste glijdt de sneeuw van haar kap
+    rr = np.random.default_rng(9)
+    tc, th = np.zeros((20, 32), int), np.zeros((20, 32), int)
+    for ty in range(20):
+        for tx in range(32):
+            dist = np.hypot(tx * 8 + 4 - 120, (ty * 8 + 4 - 80) * 1.3)
+            tc[ty, tx] = min(26, int(dist / 5.5 + rr.integers(0, 4)))
+            th[ty, tx] = 44 + (9 - ty) * 4.2 + rr.integers(0, 14) if ty < 10 else 28 + (19 - ty) * 1.3 + abs(tx - 15) * .4 + rr.integers(0, 14)
+    for x0, y0, x1, y1 in EYES:                        # rond de ogen tegelijk met de oogleden
+        th[(y0 + HY - 2) // 8:(y1 + HY + 2) // 8 + 1, (x0 + HX - 2) // 8:(x1 + HX + 2) // 8 + 1] = 72
+    arms = cells(np.abs(quant(her['low'][0], her['palB'])[0] - quant(her['noarm'][0], her['palB'])[0]) * her['low'][1] > 0)
+    assert th[10:][arms[10:]].max() < 60, th[10:][arms[10:]].max()   # MM_ARMS
+    np.stack([tc, th], -1).astype(np.uint8).tofile(f'{OUT}/mamallpa_reveal.bin')
     top = [int(np.argmax(mount[:, x] > 0)) for x in range(240)]
     slots = [(int(x), int(fg_top(x)) + 11 * k + 1) for x, k in FLOWERS]
     with open(f'{REPO}/src/data/mamallpa_intro_pal.h', 'w') as f:
@@ -702,11 +588,6 @@ def main():
             f.write('};\n')
         for k, v in (('Body', her['palB']), ('Face', her['palF'])):
             f.write(f'static const u16 sMamallpaPal_{k}[16] = {{0x0000, ' + ', '.join('0x%04X' % rgb15(c) for c in v) + '};\n')
-        f.write(f'\n// mengpaletten (vanaf BG-palet {MIXFIRST}): plek van elke kleur in het BG-palet; kleur 15 = gloed\n#define MM_CHANGE_TILE {first}\n')
-        f.write('static const u8 sMamallpa_MixSrc[][14] =\n{\n')
-        for p in mix:
-            f.write('    {' + ', '.join(str(v) for v in p + [p[0]] * (14 - len(p))) + '},\n')
-        f.write('};\n')
         for k, v in OBJ.items():
             f.write(f'static const u16 sMamallpaPal_{k}[16] = {{' + ', '.join('0x%04X' % rgb15(c) for c in v) + '};\n')
         f.write('\n// bloemen: x en y van de voet, van het midden naar buiten\nstatic const u8 sMamallpaFlowers[][2] =\n{\n')

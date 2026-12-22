@@ -8410,3 +8410,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1843] - Overworlds opnieuw ingekort, armen en handen heel
 - Jordi: "A lijken de schouders en arm afgeknipt?" Dat kwam door het inkorten; versie 2 in `docs/concept/sprites/protagonist/r2/overworld/vel_v2.png`, met ook De Jetlag b met donkere huid.
+
+### [v.0.0.1844] - Overworlds v3: schouders heel, maat gemeten
+- Jordi: "schouders lijken bij A wederom afgekapt"; "zijn alle trainer sprites 20/21?" Vrijwel allemaal 19-21. Nieuwe versie zonder weggehaalde kolommen, lang en kort: `docs/concept/sprites/protagonist/r2/overworld/vel_v3.png`.

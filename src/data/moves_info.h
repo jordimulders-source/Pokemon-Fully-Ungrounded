@@ -26858,4 +26858,27 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_Zenith, // FU: data/battle_anim_scripts_fu_zenith.s
     },
+
+    [MOVE_TWIN_PUPPETS] = // FU: signature Shuppetto (Jordi, 21 dec: "twin puppets ook goed")
+    {
+        .name = COMPOUND_STRING("Twin Puppets"),
+        .description = COMPOUND_STRING(
+            "Two puppets attack in turn.\n"
+            "Two targets are hit once each."),
+        .effect = EFFECT_HIT,
+        .power = 50,
+        .type = TYPE_GHOST,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SMART,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .strikeCount = 2,
+        .parentalBondBanned = TRUE,
+        .contestEffect = CONTEST_EFFECT_REPETITION_NOT_BORING,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_TwinPuppets, // FU: data/battle_anim_scripts_fu_twin_puppets.s
+    },
 };

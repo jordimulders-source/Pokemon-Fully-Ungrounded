@@ -7889,3 +7889,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1731] - Battle! Trainer, ronde 10: verder op intro 9a
 - Jordi: "9a is perfect!", "echt een reguliere trainer battle in gedachten houden, het is dus geen boss fight".
 - Song 624: intro 9a + loop van 46 s (A, B, A', C, groove). Elk deel is twee lijnen, de tweede sluit net wat hoger af. 0 weggevallen noten.
+
+### [v.0.0.1732] - Storm Front: nieuwe animatie (r2)
+- Jordi over r1: "Ik vind dit een beetje lelijk. Zo'n grote wolk is clumsy. Ik heb liever een paar kleine wolkjes boven de tegenstander die dan samen komen".
+- r2: vijf kleine wolkjes ontstaan boven het doelwit, komen samen en worden donker; weerlicht, valwind en regen; daarna lossen ze op. GIF's in `docs/concept/moves/storm_front/r2/`.

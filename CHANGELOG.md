@@ -7792,3 +7792,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1712] - Mamallpa: animatie en rug goedgekeurd
 - Jordi: "Ik bedoelde de rug, animatie is goed zo". Return to Earth r1 en de lagere rug zijn definitief; Mamallpa is af. Alleen documenten.
+
+### [v.0.0.1713] - Gevechtsintro's Realm Trio goedgekeurd
+- Jordi over r3: "Ja super nice".

@@ -26742,6 +26742,28 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_TimeStop, // FU: data/battle_anim_scripts_fu_time_stop.s
     },
 
+    [MOVE_POLE_POSITION] = // FU: signature Capykart (Jordi, 22 dec: "pole position")
+    {
+        .name = COMPOUND_STRING("Pole Position"),
+        .description = COMPOUND_STRING(
+            "Races ahead of even other\n"
+            "priority moves to strike."),
+        .effect = EFFECT_HIT,
+        .power = 55,
+        .type = TYPE_NORMAL,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 3,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .contestEffect = CONTEST_EFFECT_NEXT_APPEAL_EARLIER,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_PolePosition, // FU: data/battle_anim_scripts_fu_pole_position.s
+    },
+
     [MOVE_BONE_CRUSHER] = // FU: signature Alphyena (Jordi, 21 dec: "Bone Crusher goed")
     {
         .name = COMPOUND_STRING("Bone Crusher"),

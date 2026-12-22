@@ -7385,7 +7385,23 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Learnset: evolutie Concerto · 1 Concerto, Growl, Bide, Struggle Bug, Bug Bite, Disarming Voice · 10 Fury Cutter · 14 Leech Life · 18 Sing · 22 Focus Energy · 26 Slash · 30 X-Scissor · 34 Screech · 42 Play Rough · 46 Bug Buzz · 50 Perish Song · 54 Swords Dance · 58 Hyper Voice · 64 Boomburst.
 - TM's: alles van Kricketune plus Play Rough, Dazzling Gleam, U-turn en Snarl. Geen `// VOORLOPIG` meer; game en battle sim.
 
-### [v.0.0.1618] - Hitmongroove: Pokédex, categorie, stats en evolutie
+### [v.0.0.1618] - Solclipse: technische velden en voorstellen
+- In de ROM en de battle sim: catch rate 30, EXP 250, Fast, 25 cycli, genderloos, egg group Mineral (de laatste vier van Solrock).
+- Voorstellen voor stats, abilities, evolutie, categorie, maten, learnset en TM's in `POKEMON.md` → Solclipse (open).
+
+### [v.0.0.1619] - Solclipse: stats, abilities, evolutie, learnset en TM's
+- Jordi: "Alles overnemen". In de ROM en de battle sim: 95/145/120/55/105/30 (HP/Atk/Def/SpA/SpD/Spe), Levitate / Drought, categorie Eclipse, 2,0 m / 310,0 kg.
+- Solrock evolueert vanaf lv 40 met een Lunatone of Lunacrim in het team.
+- Learnset: Totality bij de evolutie, Orbit lv 1, Barycenter lv 42, Re-Entry lv 64, verder die van Solrock; TM's van Solrock plus Power Gem, Heavy Slam en Laser Beam.
+- Lore (Jordi): "aan het einde van zijn levensduur zit en daarom uit elkaar is gebrokkeld en eclipsed, maar dat duurt nog duizenden jaren"; Pokédex-tekst daarnaar. Solclipse is helemaal compleet.
+
+### [v.0.0.1620] - Capykart: Pole Position, lore en Pokédex van de Capybarrel-lijn
+- Jordi: "pole position". Nieuwe signature move Pole Position (Normal, fysiek, 55, 100%, 10 PP, +3 priority): gaat vóór Quick Attack en Extreme Speed en geeft Full Throttle +1. Test in `test/battle/grounded/fu_pole_position.c`.
+- Eigen animatie r1 (`data/battle_anim_scripts_fu_pole_position.s`, `src/battle_anim_fu_pole_position.c`, sprites uit `docs/concept/moves/pole_position/maak_gfx.py`): startlichten van rood naar groen, de kart (party-icoon) rijdt dwars door het doelwit, finishvlag. GIF's in `docs/concept/moves/pole_position/r1/`.
+- Lore van Jordi letterlijk in `POKEMON.md` → Capybarrel-lijn; Pokédexteksten van beide daaruit geschreven, in de ROM en de battle sim.
+- Nog open: categorie, overige abilities, stats, evolutie, egg group, maten, learnset, TM's, egg moves.
+
+### [v.0.0.1621] - Hitmongroove: Pokédex, categorie, stats en evolutie
 - Jordi: "batcuada goed, B, B, level 42 en A". Animatie Batucada r1 goedgekeurd.
 - In de ROM en de battle sim: categorie Rhythm, Pokédex B, stats 65/115/105/35/110/90 (520), Hitmontop → Hitmongroove op lv 42 (test `test/battle/grounded/fu_hitmongroove_evolutie.c`).
 - Open: maten, learnset, TM's en Triple Kick voor Hitmontop (`POKEMON.md` → Hitmongroove).

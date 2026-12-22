@@ -39,7 +39,7 @@ Lees vóór werk aan trainers, flags/vars, levelcurve of balans. Opgesplitst uit
 
 
 ## Regional forms: wat officieel gelijk blijft (gemeten 22 dec)
-Naslag, geen regel voor onze eigen vormen. 57 officiële vormen (Alola/Galar/Hisui/Paldea) uit de data van Pokémon Showdown; catch rate, groei, categorie en EV over 53 vormen uit onze repo.
+**Uitgangspunt voor alle regional forms die nog komen (Jordi, 22 dec: "noteer dit alvast voor de pokemon die er nog aan komen").** Technische velden (catch rate, groei, egg groups, man/vrouw, EXP) neemt Claude over van het origineel in de repo; types, stats, abilities, moves, categorie en maten bespreken. Vergelijk met onze eigen repo-waarden (Altaria is hier 540, Claydol 530), niet met de officiële. 57 officiële vormen (Alola/Galar/Hisui/Paldea) uit de data van Pokémon Showdown; catch rate, groei, categorie en EV over 53 vormen uit onze repo.
 - **Altijd gelijk:** stattotaal (57/57), egg groups, man/vrouw-verdeling, dexnummer, catch rate, groeisnelheid. Cry op één na (Slowpoke-Galar).
 - **Types:** altijd anders. 21 houden alle oude types en krijgen er een bij, 16 houden er een, 20 houden niets.
 - **Stats:** 21 van 57 exact dezelfde zes; de rest schuift binnen hetzelfde totaal.
@@ -77,3 +77,4 @@ Naslag, geen regel voor onze eigen vormen. 57 officiële vormen (Alola/Galar/His
 - **Move-types ook uit de repo** (`src/data/moves_info.h`), nooit uit het geheugen: Moonblast is hier Cosmic (Jordi), niet Fairy (fout gemaakt bij de Axolaunch-lijn, 21 dec).
 - **`IF_SPECIES_IN_PARTY` met de eigen soort (21 dec):** de expansion telde de evoluerende Pokémon zelf mee; opgelost in `src/pokemon.c` (pointervergelijking), getest met Errorlog. Bij een nieuwe teamvoorwaarde altijd nagaan of hij zichzelf meetelt (`IF_TYPE_IN_PARTY` doet dat nog wel).
 - **TM's van eigen soorten (21 dec):** `make_teachables.py` gaf eigen TM's (Updraft, Disco Inferno, Pollen Haze, ...) automatisch op type of verwante moves, ook buiten de goedgekeurde lijst om. Sinds 21 dec krijgt een eigen soort met een `tm`-lijst in `fu_data.json` precies die lijst (plus Mimic/Return uit de algemene lijst); extra TM = daar toevoegen. Tutor-moves uit de eigen learnset komen er wel vanzelf bij.
+- **Learnset van een bestaande soort uit de juiste lijst (22 dec):** de game gebruikt GEN_LATEST = `gen_9.h`; `gen_1.h` t/m `gen_8.h` staan er ook maar tellen niet (Volugo's eerste learnset volgde een oudere Emolga-lijst).

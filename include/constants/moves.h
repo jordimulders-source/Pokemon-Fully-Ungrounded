@@ -1032,6 +1032,7 @@ enum __attribute__((packed)) Move
     MOVE_BATUCADA, // FU: Hitmongroove
     MOVE_ZENITH, // FU: Sunova
     MOVE_TWIN_PUPPETS, // FU: Shuppetto
+    MOVE_POLE_POSITION, // FU: Capykart
     MOVES_COUNT_GEN9,
 
     // Add any custom moves here, not further down!

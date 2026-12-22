@@ -6870,28 +6870,28 @@ static const u16 sDundragoonEggMoveLearnset[] = {
 static const u16 sAlphyenaEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sBibuilderEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sBibuilderEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sSunovaEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sKrickestroEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sKrickestroEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sSolclipseEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sSolclipseEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sLunacrimEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sVolugoEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sVolugoEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sBatangoEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sLedinautEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sLedinautEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sSilicobraRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)

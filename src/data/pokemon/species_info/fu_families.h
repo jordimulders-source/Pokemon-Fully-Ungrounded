@@ -3449,9 +3449,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Unknown"), // VOORLOPIG
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "The barrel hinders more than it helps,\n"
+            "so it stands still or rolls downhill.\n"
+            "All it wants is a peaceful life."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -3507,9 +3508,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Unknown"), // VOORLOPIG
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It gnawed its barrel into a kart. It\n"
+            "races across the entire map, hoping for\n"
+            "an invite from the Mushroom Kingdom."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -4794,16 +4796,16 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_HITMONGROOVE] = // "Hitmongroove" (Hitmontop)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 65,
+        .baseAttack    = 115,
+        .baseDefense   = 105,
+        .baseSpeed     = 90,
+        .baseSpAttack  = 35,
+        .baseSpDefense = 110,
         .types = MON_TYPES(TYPE_FIGHTING, TYPE_GROUND),
         .catchRate = 45,
         .expYield = 182,
-        .evYield_HP = 1, // VOORLOPIG
+        .evYield_Attack = 2,
         .genderRatio = MON_MALE,
         .eggCycles = 25,
         .friendship = STANDARD_FRIENDSHIP,
@@ -4814,12 +4816,13 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .speciesName = _("Hitmongroove"),
         .cryId = CRY_HITMONGROOVE,
         .natDexNum = NATIONAL_DEX_HITMONGROOVE,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Rhythm"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Rhythm and music come first, martial\n"
+            "arts second. Some have been seen\n"
+            "dancing nonstop for eight months."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -5165,7 +5168,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .speciesName = _("Bibuilder"),
         .cryId = CRY_BIBUILDER,
         .natDexNum = NATIONAL_DEX_BIBUILDER,
-        .categoryName = _("Builder"),
+        .categoryName = _("Foreman"),
         .height = 16,
         .weight = 950,
         .description = COMPOUND_STRING(
@@ -5263,16 +5266,16 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_KRICKESTRO] = // "Krickestro" (Kricketune)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 90,
+        .baseAttack    = 120,
+        .baseDefense   = 80,
+        .baseSpeed     = 105,
+        .baseSpAttack  = 60,
+        .baseSpDefense = 75,
         .types = MON_TYPES(TYPE_BUG, TYPE_FAIRY),
         .catchRate = 45,
         .expYield = 225,
-        .evYield_HP = 1, // VOORLOPIG
+        .evYield_Attack = 3,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 15,
         .friendship = STANDARD_FRIENDSHIP,
@@ -5284,15 +5287,16 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .cryId = CRY_KRICKESTRO,
         .natDexNum = NATIONAL_DEX_KRICKESTRO,
         .categoryName = _("Maestro"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .height = 17,
+        .weight = 450,
+        .description = COMPOUND_STRING(
+            "A true maestro of music. Wherever it\n"
+            "goes, it starts orchestrating. It can\n"
+            "make any Pokémon sing or play music."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .trainerScale = 290,
+        .trainerOffset = 2,
         .frontPic = gMonFrontPic_Krickestro,
         .frontPicSize = MON_COORDS_SIZE(56, 64),
         .frontPicYOffset = 0,
@@ -5321,36 +5325,38 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_SOLCLIPSE] = // "Solclipse" (Solrock)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 95,
+        .baseAttack    = 145,
+        .baseDefense   = 120,
+        .baseSpeed     = 30,
+        .baseSpAttack  = 55,
+        .baseSpDefense = 105,
         .types = MON_TYPES(TYPE_ROCK, TYPE_COSMIC),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
-        .eggCycles = 20,
+        .catchRate = 30,
+        .expYield = 250,
+        .evYield_Attack = 3,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 25,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .growthRate = GROWTH_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL),
+        .abilities = { ABILITY_LEVITATE, ABILITY_DROUGHT, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Solclipse"),
         .cryId = CRY_SOLCLIPSE,
         .natDexNum = NATIONAL_DEX_SOLCLIPSE,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .categoryName = _("Eclipse"),
+        .height = 20,
+        .weight = 3100,
+        .description = COMPOUND_STRING(
+            "It is at the end of its life span, so it\n"
+            "has crumbled apart and become eclipsed.\n"
+            "Even so, its end is still thousands of\n"
+            "years away."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .trainerScale = 334,
+        .trainerOffset = 4,
         .frontPic = gMonFrontPic_Solclipse,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 1,
@@ -5558,32 +5564,34 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_LEDINAUT] = // "Ledinaut" (Ledian)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 75,
+        .baseAttack    = 130,
+        .baseDefense   = 65,
+        .baseSpeed     = 110,
+        .baseSpAttack  = 40,
+        .baseSpDefense = 110,
         .types = MON_TYPES(TYPE_BUG, TYPE_COSMIC),
         .catchRate = 45,
         .expYield = 250,
-        .evYield_HP = 1, // VOORLOPIG
+        .evYield_Attack = 3,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 15,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG),
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_IRON_FIST, ABILITY_LAST_HOPE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_RED,
         .speciesName = _("Ledinaut"),
         .cryId = CRY_LEDINAUT,
         .natDexNum = NATIONAL_DEX_LEDINAUT,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .categoryName = _("Superhero"),
+        .height = 17,
+        .weight = 520,
+        .description = COMPOUND_STRING(
+            "The ultimate hero among Ledyba and\n"
+            "Ledian. It has helped so many that\n"
+            "several planets know it. In flight, it\n"
+            "looks just like a shooting star."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -5616,21 +5624,21 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_SILICOBRA_REGIONAL] = // "Silicobra" (regional)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 52,
+        .baseAttack    = 57,
+        .baseDefense   = 75,
+        .baseSpeed     = 46,
+        .baseSpAttack  = 35,
+        .baseSpDefense = 50,
         .types = MON_TYPES(TYPE_GROUND, TYPE_ELECTRIC),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .catchRate = 255,
+        .expYield = 63,
+        .evYield_Defense = 1,
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_DRAGON),
         .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
         .bodyColor = BODY_COLOR_PINK,
         .speciesName = _("Silicobra"),
@@ -5681,14 +5689,14 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .baseSpAttack  = 60, // VOORLOPIG
         .baseSpDefense = 60, // VOORLOPIG
         .types = MON_TYPES(TYPE_GROUND, TYPE_ELECTRIC),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .catchRate = 120,
+        .expYield = 179,
+        .evYield_Defense = 2,
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_DRAGON),
         .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Salticonda"),

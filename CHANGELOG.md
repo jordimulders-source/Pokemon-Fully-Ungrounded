@@ -8489,7 +8489,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1861] - Logo La Banda: hoofd van Coathief
 - Jordi: "het hoofd zou ik graag als logo willen", "die moet je wel gaan hertekenen". Ronde 1 (zes opzetten met het overgetrokken sprite-hoofd) in `docs/concept/logos/la_banda/r1/`; hertekenen gaat via Gemini, prompts in `PROMPTS.md` daar.
 
-### [v.0.0.1862] - Opening r6: feedback van Jordi (22 dec)
+### [v.0.0.1862] - Logo La Banda: prompt ronde 2
+- Ronde 1 afgekeurd (Jordi: "iets te overdesigned, meer gta"). Nieuwe Gemini-prompt: een simpel teken zoals de echte teamlogos, in zwart, wit en rood (`docs/concept/logos/la_banda/PROMPTS.md`).
+
+### [v.0.0.1863] - Opening r6: feedback van Jordi (22 dec)
 - "Sick Blik productions presents" groter en in de blokletters van het titelscherm en "New moves!!".
 - Het gras: elke halm buigt nu zelf in de wind (16 beelden, vlaag van links naar rechts, voet staat stil) in plaats van dat het beeld golft. Kost 416 KB ROM.
 - Waterval: Rowmate vaart vooruit, kiepert voorover en gaat kopje onder, met een plons (`Opening_Capsize`).

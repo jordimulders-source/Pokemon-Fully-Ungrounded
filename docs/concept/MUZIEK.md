@@ -222,3 +222,8 @@ Alle drie: 0 wegvallende noten, 0 overlopen, geen fluit.
   0:20 strijkers met lange lijn boven het motief (tweede keer hoger slot) · 0:41 koper speelt het motief in blok, synth antwoordt, koor eronder · 1:01 leeg: nylongitaar en lage strijkers ·
   1:12 climax: strijkers en trompet tegelijk, motief eronder · 1:32 lus naar 0:10. Het script weigert elke inzet op de pa behalve de pa zelf. Pa/tum in de opname binnen ±10% van v5;
   pa-contrast 19 / 17 / 17,5 / 14 dB (climax het laagst). Wacht op Jordi; nog niet in de jukebox of aan trainers gekoppeld.
+- **Jordi over Battle! Gang op dembow v1 (22 dec):** "ik ben geen fan, het is een melancholisch traag nummer, niet zoals van die oudere reggaeton die je nog in de club zou draaien, voelt ook niet als een
+  battle theme" en "en een fluit toon die weer teveel wil doen". Gemeten (`energie_studie.py`): 2,5 inzetmomenten/s en noten van 0,25-0,55 s, Gen 3-gevechten ±7 en 0,15 s. De "fluit" is waarschijnlijk
+  `fu_synthpluck` (98% een boventoon; niet bevestigd door Jordi) → **v2** (647 `MUS_FU_VS_GANG_CLUB`, `fu_sfeer.py gang3`, 104 bpm, `previews/fu_vs_gang_club_v2.mp3`), nieuw geschreven:
+  0:00 loopje omhoog, beat met koperstoten, stop en roffel · 0:09 synthriff met herhaalde tonen, tweede keer met koper ertussen · 0:28 trompet en hoorn, strijkers staccato antwoorden · 0:46 break: beat, bas, pauken, lage
+  riff · 0:56 riff klimt elke maat (Bb C Dm), koper in blok, stop en roffel · 1:14 lus naar 0:09. Beat en drumklank gelijk aan dembow v5, alleen sneller. Nootlengte 0,12 s, 4,8 inzetmomenten/s. Wacht op Jordi.

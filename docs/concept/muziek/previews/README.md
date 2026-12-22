@@ -271,3 +271,4 @@ Percussiestuk, climax a (akkoord per twee maten), climax b (per vier maten) en d
 
 ## fu_trio_p5_*.mp3 en fu_vs_trio_nieuw_p5.mp3: Realm Trio P ronde 5 (650, 22 dec)
 Galoppercussie a (alleen slagwerk en bas) en b (band speelt zacht mee), climax vanaf de kale melodie.
+- `fu_vs_gang_climax_v6.mp3` (652, 22 dec): gevecht tegen de gang, langere intro, doorlopende melodie, echte climax (stereo).

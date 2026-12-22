@@ -658,6 +658,7 @@ gSongTable::
 	song mus_fu_vs_gang_aanval, MUSIC_PLAYER_BGM, 0 @ 649
 	song mus_fu_vs_trio_p, MUSIC_PLAYER_BGM, 0 @ 650
 	song mus_fu_vs_gang_duister, MUSIC_PLAYER_BGM, 0 @ 651
+	song mus_fu_vs_gang_climax, MUSIC_PLAYER_BGM, 0 @ 652
 
 	.align 2
 dummy_song_header:

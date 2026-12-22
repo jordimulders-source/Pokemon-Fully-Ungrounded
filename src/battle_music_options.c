@@ -11,30 +11,30 @@
 // (Emerald/FRLG/Crystal) en Keccles; de eigen Ungrounded-muziek is weg.
 const struct BattleMusicOption gWildBattleMusicOptions[] =
 {
-    { COMPOUND_STRING("ROTATE"),       MUS_NONE }, // standaard: elk gevecht het volgende uit sWildRotation
-    { COMPOUND_STRING("HOENN"),        MUS_VS_WILD },
-    { COMPOUND_STRING("KANTO"),        MUS_RG_VS_WILD },
-    { COMPOUND_STRING("GROUDON"),      MUS_VS_KYOGRE_GROUDON },
-    { COMPOUND_STRING("REGI"),         MUS_VS_REGI },
-    { COMPOUND_STRING("RAYQUAZA"),     MUS_VS_RAYQUAZA },
-    { COMPOUND_STRING("MEW"),          MUS_VS_MEW },
-    { COMPOUND_STRING("KANTO BIRDS"),  MUS_RG_VS_LEGEND },
-    { COMPOUND_STRING("MEWTWO"),       MUS_RG_VS_MEWTWO },
-    { COMPOUND_STRING("DEOXYS"),       MUS_RG_VS_DEOXYS },
-    { COMPOUND_STRING("LEGEND DOGS"),  MUS_C_VS_LEGEND_BEAST },
-    { COMPOUND_STRING("KECCLES"),      MUS_GROUNDED_VS_KECCLES },
+    { COMPOUND_STRING("Rotate"),       MUS_NONE }, // standaard: elk gevecht het volgende uit sWildRotation
+    { COMPOUND_STRING("Hoenn"),        MUS_VS_WILD },
+    { COMPOUND_STRING("Kanto"),        MUS_RG_VS_WILD },
+    { COMPOUND_STRING("Groudon"),      MUS_VS_KYOGRE_GROUDON },
+    { COMPOUND_STRING("Regi"),         MUS_VS_REGI },
+    { COMPOUND_STRING("Rayquaza"),     MUS_VS_RAYQUAZA },
+    { COMPOUND_STRING("Mew"),          MUS_VS_MEW },
+    { COMPOUND_STRING("Kanto birds"),  MUS_RG_VS_LEGEND },
+    { COMPOUND_STRING("Mewtwo"),       MUS_RG_VS_MEWTWO },
+    { COMPOUND_STRING("Deoxys"),       MUS_RG_VS_DEOXYS },
+    { COMPOUND_STRING("Legend dogs"),  MUS_C_VS_LEGEND_BEAST },
+    { COMPOUND_STRING("Keccles"),      MUS_GROUNDED_VS_KECCLES },
 };
 
 const struct BattleMusicOption gTrainerBattleMusicOptions[] =
 {
-    { COMPOUND_STRING("ROTATE"),       MUS_NONE }, // standaard: elk gevecht het volgende uit sTrainerRotation
-    { COMPOUND_STRING("HOENN"),        MUS_VS_TRAINER },
-    { COMPOUND_STRING("KANTO"),        MUS_RG_VS_TRAINER },
-    { COMPOUND_STRING("KANTO GYM"),    MUS_RG_VS_GYM_LEADER },
-    { COMPOUND_STRING("KANTO CHAMP"),  MUS_RG_VS_CHAMPION },
-    { COMPOUND_STRING("DEOXYS"),       MUS_RG_VS_DEOXYS },
-    { COMPOUND_STRING("LEGEND DOGS"),  MUS_C_VS_LEGEND_BEAST },
-    { COMPOUND_STRING("KECCLES"),      MUS_GROUNDED_VS_KECCLES },
+    { COMPOUND_STRING("Rotate"),       MUS_NONE }, // standaard: elk gevecht het volgende uit sTrainerRotation
+    { COMPOUND_STRING("Hoenn"),        MUS_VS_TRAINER },
+    { COMPOUND_STRING("Kanto"),        MUS_RG_VS_TRAINER },
+    { COMPOUND_STRING("Kanto Gym"),    MUS_RG_VS_GYM_LEADER },
+    { COMPOUND_STRING("Kanto Champ"),  MUS_RG_VS_CHAMPION },
+    { COMPOUND_STRING("Deoxys"),       MUS_RG_VS_DEOXYS },
+    { COMPOUND_STRING("Legend dogs"),  MUS_C_VS_LEGEND_BEAST },
+    { COMPOUND_STRING("Keccles"),      MUS_GROUNDED_VS_KECCLES },
 };
 
 // Project Grounded (Jordi: "3/4 wild pokemon/trainer battle themes rouleren, zodat muziek spannend blijft"):

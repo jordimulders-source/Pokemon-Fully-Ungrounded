@@ -4,7 +4,7 @@ Gestart 22 dec. Uitgangspunten van Jordi: "3d 60fps etc gaan we niet doen. Ik wi
 
 | Onderdeel | Jordi (22 dec) | Stand |
 |---|---|---|
-| Gevechtsinterface | "ook tof, misschien goede om mee te beginnen, iets andere layout van alle menus etc" | richting B (donker) zit in de ROM (v0.0.1701); keuze vet of dun knopfont ligt bij Jordi |
+| Gevechtsinterface | "ook tof, misschien goede om mee te beginnen, iets andere layout van alle menus etc" | richting B (donker) zit in de ROM (v0.0.1701); dun font op de knoppen (Jordi) |
 | Gevechtsachtergronden per gebied | "wil ik zeker doen, gebaseerd ook op onze maps" | wacht op kaarten/tilesets |
 | Achtergronden die leven (dag/avond/nacht, wolken, water, spiegeling) | "leuk zolang het niet teveel afleidt" | na de achtergronden |
 | Arena's voor gyms en legendaries | "ook tof" | later |
@@ -23,5 +23,5 @@ Voorgesteld door Claude, nog geen reactie van Jordi: lichten die 's nachts gloei
   - Type: **1** symbool + PP op elke knop; **2** naamplaatje en PP van de gekozen move rechts; **3** symbool op elke knop + regel erboven met type, categorie, power en PP (advies Claude).
   - Font: **a** huidig; **b** vet (automatisch verdikt: m en w lopen dicht, moeten met de hand opnieuw); **c** vette hoofdletters (ook M en N lopen dicht).
   - Symbolen: `graphics/battle_interface/<type>_indicator.png` (8×8); Cosmic heeft er nog geen.
-- **Ronde 3, in de ROM** (`interface/r3/`): Jordi koos het symbool plus de inforegel met de fontmix ("a wel het netst he qua font"). Vet of dun op de knoppen: `FU_BUTTON_FONT_BOLD` in `include/fu_battle_ui.h`. Code `src/fu_battle_ui.c`, graphics `tools/grounded/gevechtsinterface.py`. Later dezelfde stijl voor tas, team en startmenu.
+- **Ronde 3, in de ROM** (`interface/r3/`): Jordi koos het symbool plus de inforegel met de fontmix ("a wel het netst he qua font"). Daarna dun op de knoppen gekozen ("vet is juist minder netjes voor mijn gevoel"); schakelaar: `FU_BUTTON_FONT_BOLD` in `include/fu_battle_ui.h`. Code `src/fu_battle_ui.c`, graphics `tools/grounded/gevechtsinterface.py`. Later dezelfde stijl voor tas, team en startmenu.
 - **Techniek (vooraf genoteerd):** het menuvak onderin blijft 48 px hoog (de rugsprites eindigen daar). Bij de bouw nog na te gaan: genoeg BG-paletten voor vier typekleuren tegelijk (A, B), dubbelgevechten (vier HP-balken), status- en balicoontjes, de L-knop met move-info.

@@ -7742,3 +7742,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Berichten, ja/nee, level-up en move-info (L) in dezelfde stijl; ook evolutie, ei uitbroeden en ruilen (zelfde tekstvak).
 - **Font:** vet op de knoppen, het gewone font voor de rest. Omschakelen: `FU_BUTTON_FONT_BOLD` in `include/fu_battle_ui.h`; beide in `docs/concept/interface/r3/knopfont_vet_en_dun.png`.
 - Code: `src/fu_battle_ui.c`; graphics en fonts uit `tools/grounded/gevechtsinterface.py`. Geldt ook voor de battle sim.
+
+### [v.0.0.1702] - Gevechtsinterface: dun font op de knoppen
+- Jordi: "Nee vet is juist minder netjes voor mijn gevoel". `FU_BUTTON_FONT_BOLD` staat nu op `FALSE`: overal het gewone font (a).

@@ -63,4 +63,4 @@ Af en van de lijst (met namen): o.a. Flytron â†’ Buzzquito, Rufflet (regional) â
 - "dundragoon doet dat het beste van alle sprites die we gemaakt hebben, princadee en zapacha ook, zijn helaas nog wel wat meer sprites waar we het niet goed gedaan hebben en die mogelijk verbeterd moeten worden, maar dat is voor een ander moment." Jordi: "skinguin is trouwens ook uitstekend, die 4 lijken het meest alsof ze uit een pokemon game komen". Maatstaf: Dundragoon, Princadee, Zapacha, Skinguin + echte Gen 3 (`anim_front_gba.png`). Ook de Bibarel-evolutie (r19) gaat mee; regels uit `sprites/bibarel_evo/stijl_gen123/STUDIE_BESTE4.md` (alleen overgangen en lijntinten, palet en lijnposities blijven).
 
 ## Presentatie (Jordi, 22 dec)
-- Gevechtsinterface zit in de ROM (alleen nog: vet of dun knopfont, Jordi); zelfde stijl voor tas, team en startmenu; eigen titelscherm en game-intro, daarna (na de kaarten) achtergronden per gebied en arena's: `docs/concept/PRESENTATIE.md`.
+- Gevechtsinterface zit in de ROM; zelfde stijl voor tas, team en startmenu; eigen titelscherm en game-intro, daarna (na de kaarten) achtergronden per gebied en arena's: `docs/concept/PRESENTATIE.md`.

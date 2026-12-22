@@ -6,7 +6,7 @@
 
 // TRUE = vet font op de gekleurde knoppen, FALSE = het gewone, dunne font.
 #ifndef FU_BUTTON_FONT_BOLD
-#define FU_BUTTON_FONT_BOLD TRUE
+#define FU_BUTTON_FONT_BOLD FALSE
 #endif
 
 void FuUi_LoadWindowFrame(void);

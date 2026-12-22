@@ -8273,3 +8273,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1812] - Titelscherm en hoofdmenu: schetsen ronde 1 (22 dec)
 - `docs/concept/interface/titel_r1/` (`titel_schetsen.png`, `hoofdmenu_schetsen.png`, `maak.py`): A de berg in nacht/ochtend/dag, B Mamallpa slaapt en doet haar ogen open, C de drie werelden van het Realm Trio tegelijk, D om de beurt; hoofdmenu 1 (strook onder het titelbeeld) en 2 (kaart met je avontuur). Opgebouwd uit de lagen van de gevechtsintro's. Nog niets in de ROM; wacht op Jordi.
+
+### [v.0.0.1813] - Discogrot: plek gekozen
+- Jordi over de ingang van de discogrot: "Aan de Hoge pas". Optioneel, rond gym 3-4. Vastgelegd in `MAPPING.md`.

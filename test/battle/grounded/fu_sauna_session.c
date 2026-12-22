@@ -58,10 +58,47 @@ SINGLE_BATTLE_TEST("Sauna Session: Protect en Insomnia houden de tegenstander wa
     }
 }
 
-SINGLE_BATTLE_TEST("Sauna Session: faalt als de gebruiker niet kan slapen")
+SINGLE_BATTLE_TEST("Sauna Session: een andere status houdt niemand wakker; wie al slaapt heelt ook")
+{
+    u32 status;
+    PARAMETRIZE { status = STATUS1_BURN; }
+    PARAMETRIZE { status = STATUS1_PARALYSIS; }
+    PARAMETRIZE { status = STATUS1_TOXIC_POISON; }
+    PARAMETRIZE { status = STATUS1_SLEEP_TURN(3); }
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Speed(10); Moves(MOVE_SAUNA_SESSION); }
+        OPPONENT(SPECIES_WOBBUFFET) { Speed(5); HP(50); MaxHP(300); Status1(status); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SAUNA_SESSION); }
+    } THEN {
+        EXPECT(opponent->status1 & STATUS1_SLEEP);
+        EXPECT(!(opponent->status1 & ~STATUS1_SLEEP));
+        EXPECT_EQ(opponent->hp, 300);
+    }
+}
+
+SINGLE_BATTLE_TEST("Sauna Session: Substitute houdt de tegenstander wakker, zonder heling")
 {
     GIVEN {
-        PLAYER(SPECIES_HOOTHOOT) { Ability(ABILITY_INSOMNIA); HP(1); Moves(MOVE_SAUNA_SESSION); }
+        PLAYER(SPECIES_WOBBUFFET) { Speed(5); Moves(MOVE_SAUNA_SESSION); }
+        OPPONENT(SPECIES_WOBBUFFET) { Speed(10); HP(200); MaxHP(300); }
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_SUBSTITUTE); MOVE(player, MOVE_SAUNA_SESSION); }
+    } THEN {
+        EXPECT(player->status1 & STATUS1_SLEEP);
+        EXPECT_EQ(opponent->status1, STATUS1_NONE);
+        EXPECT_EQ(opponent->hp, 125);
+    }
+}
+
+SINGLE_BATTLE_TEST("Sauna Session: faalt als de gebruiker niet kan slapen")
+{
+    enum Species species;
+    enum Ability ability;
+    PARAMETRIZE { species = SPECIES_HOOTHOOT; ability = ABILITY_INSOMNIA; }
+    PARAMETRIZE { species = SPECIES_GUARANEYE; ability = ABILITY_CAFFEINE_KICK; }
+    GIVEN {
+        PLAYER(species) { Ability(ability); HP(1); Moves(MOVE_SAUNA_SESSION); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(player, MOVE_SAUNA_SESSION); }

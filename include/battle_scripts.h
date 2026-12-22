@@ -115,6 +115,7 @@ extern const u8 BattleScript_WishButFullHp[];
 extern const u8 BattleScript_WishComesTrue[];
 extern const u8 BattleScript_IngrainTurnHeal[];
 extern const u8 BattleScript_KnockedOff[];
+extern const u8 BattleScript_ReturnToEarthRevive[]; // FU
 extern const u8 BattleScript_ShareTheLootActive[]; // FU
 extern const u8 BattleScript_EffectHerbalGift[]; // FU
 extern const u8 BattleScript_EffectSaunaSession[]; // FU

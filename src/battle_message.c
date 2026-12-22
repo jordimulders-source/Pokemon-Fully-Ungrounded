@@ -10,6 +10,7 @@
 #include "data.h"
 #include "event_data.h"
 #include "frontier_util.h"
+#include "fu_battle_ui.h"
 #include "graphics.h"
 #include "international_string_util.h"
 #include "item.h"
@@ -373,6 +374,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_TOTALITYSTART] = COMPOUND_STRING("A corona shields {B_ATK_TEAM2} side!"), // FU
     [STRINGID_TOTALITYENDED] = COMPOUND_STRING("The eclipse over {B_ATK_TEAM2} side has passed!"), // FU
     [STRINGID_SHARETHELOOT] = COMPOUND_STRING("{B_BUFF1} got a share of the loot!"), // FU
+    [STRINGID_RETURNTOEARTHREVIVE] = COMPOUND_STRING("The earth gave {B_BUFF1} back its life!"), // FU
     [STRINGID_TOTALITYWOREOFF] = COMPOUND_STRING("{B_DEF_TEAM1} side's Totality wore off!"), // FU
     [STRINGID_JABCOMBO] = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} is setting up a combo!"), // FU
     [STRINGID_TOTEMGAZEREADY]                       = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} stared into\nthe future. It didn't blink."),
@@ -1977,7 +1979,7 @@ static const struct BattleWindowText sTextOnWindowsInfo_Normal[] =
     [B_WIN_MOVE_DESCRIPTION] = {
         .fillValue = PIXEL_FILL(0xE),
         .fontId = FONT_NARROW,
-        .x = 0,
+        .x = 2,
         .y = 1,
         .letterSpacing = 0,
         .lineSpacing = 0,
@@ -2261,7 +2263,7 @@ static const struct BattleWindowText sTextOnWindowsInfo_KantoTutorial[] =
     [B_WIN_MOVE_DESCRIPTION] = {
         .fillValue = PIXEL_FILL(0xE),
         .fontId = FONT_NARROW,
-        .x = 0,
+        .x = 2,
         .y = 1,
         .letterSpacing = 0,
         .lineSpacing = 0,
@@ -2541,7 +2543,7 @@ static const struct BattleWindowText sTextOnWindowsInfo_Arena[] =
     [B_WIN_MOVE_DESCRIPTION] = {
         .fillValue = PIXEL_FILL(0xE),
         .fontId = FONT_NARROW,
-        .x = 0,
+        .x = 2,
         .y = 1,
         .letterSpacing = 0,
         .lineSpacing = 0,
@@ -3991,6 +3993,9 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
     struct TextPrinterTemplate printerTemplate;
     u8 speed;
 
+    if (FuUi_PutTextOnWindow(text, windowId)) // FU: knoppen, vraag
+        return;
+
     if (windowId & B_WIN_COPYTOVRAM)
     {
         windowId &= ~B_WIN_COPYTOVRAM;
@@ -4013,17 +4018,6 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
     printerTemplate.letterSpacing = textInfo[windowId].letterSpacing;
     printerTemplate.lineSpacing = textInfo[windowId].lineSpacing;
     printerTemplate.color = textInfo[windowId].color;
-
-    if (B_WIN_MOVE_NAME_1 <= windowId && windowId <= B_WIN_MOVE_NAME_4)
-    {
-        // We cannot check the actual width of the window because
-        // B_WIN_MOVE_NAME_1 and B_WIN_MOVE_NAME_3 are 16 wide for
-        // Z-move details.
-        if (gBattleStruct->zmove.viewing && windowId == B_WIN_MOVE_NAME_1)
-            printerTemplate.fontId = GetFontIdToFit(text, printerTemplate.fontId, printerTemplate.letterSpacing, 16 * TILE_WIDTH);
-        else
-            printerTemplate.fontId = GetFontIdToFit(text, printerTemplate.fontId, printerTemplate.letterSpacing, 8 * TILE_WIDTH);
-    }
 
     if (printerTemplate.x == 0xFF)
     {
@@ -4066,25 +4060,6 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
         PutWindowTilemap(windowId);
         CopyWindowToVram(windowId, COPYWIN_FULL);
     }
-}
-
-void SetPPNumbersPaletteInMoveSelection(enum BattlerId battler)
-{
-    struct ChooseMoveStruct *chooseMoveStruct = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
-    const u16 *palPtr = gPPTextPalette;
-    u8 var;
-
-    if (!gBattleStruct->zmove.viewing)
-        var = GetCurrentPPToMaxPPState(chooseMoveStruct->currentPP[gMoveSelectionCursor[battler]],
-                         chooseMoveStruct->maxPP[gMoveSelectionCursor[battler]]);
-    else
-        var = 3;
-
-    gPlttBufferUnfaded[BG_PLTT_ID(5) + 12] = palPtr[(var * 2) + 0];
-    gPlttBufferUnfaded[BG_PLTT_ID(5) + 11] = palPtr[(var * 2) + 1];
-
-    CpuCopy16(&gPlttBufferUnfaded[BG_PLTT_ID(5) + 12], &gPlttBufferFaded[BG_PLTT_ID(5) + 12], PLTT_SIZEOF(1));
-    CpuCopy16(&gPlttBufferUnfaded[BG_PLTT_ID(5) + 11], &gPlttBufferFaded[BG_PLTT_ID(5) + 11], PLTT_SIZEOF(1));
 }
 
 u8 GetCurrentPPToMaxPPState(u8 currentPP, u8 maxPP)

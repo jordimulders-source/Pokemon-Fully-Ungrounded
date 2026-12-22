@@ -1,12 +1,13 @@
 // Fully Ungrounded: de gevechtsintro's van het Realm Trio (B_TRANSITION_KUNTURAY / _PUMAKAY / _YAKURAY). Ingevoegd in
 // src/battle_transition.c, na mamallpa_intro.h. Eén motor, drie werelden. Vier maten van hun thema (MUS_FU_VS_TRIO_D,
 // 160 bpm): sikuri-roep, de lange kreet op tel 6-8, bombo op 0, 9, 12 en 14; op tel 16 zet de band in en begint het gevecht.
-//   Kunturay  zijn schaduw glijdt over de kaart en het licht slokt haar op; boven de wolken komt hij uit de zon aanzweven;
-//             rook verduistert de zon en hij wordt een silhouet; op de bombo breekt het vuur door en hij duikt op je af
-//   Pumakay   op elke dreun verliest de kaart kleur; een kale mijn bij nacht, alleen zijn ogen en strepen gloeien; vanaf de
-//             kreet groeit het bos in golven vanuit zijn poten terug en wordt het dag; hij springt
-//   Yakuray   het water stijgt over de kaart; de camera zakt langs de rotsen; eerst gaat de ene kop open, dan de andere (ze
-//             slapen nooit tegelijk); de poort van Uku Pacha licht achter hem op, zielen cirkelen, alles golft en hij stijgt op
+//   Kunturay  zijn schaduw glijdt over de kaart; boven de wolken schiet ze over de wolkenzee naar de zon; rook, dan vuur
+//   Pumakay   op elke dreun verliest de kaart kleur; in de kale mijn slaat zijn onzichtbare stap na stap groen uit de grond,
+//             zigzag naar de camera toe, tot het bos terug is; dan valt zijn schaduw over de bomen
+//   Yakuray   het water stijgt over de kaart; de camera zakt langs de rotsen; blauwe vlammen gaan een voor een aan en hun
+//             licht werpt zijn schaduw in de poort
+// Slot (tel 14-16), bij alle drie: het beeld met zijn schaduw als bitmap (mode 4) en een extreme inzoom, het donker in.
+// Bewust zonder Pokémon-sprites (Jordi, 22 dec: "de sprites überhaupt moeten eruit"): schaduwen = omtrek van het model.
 // Tijd = echte VBlanks sinds de start (Tapu_Elapsed). Art en paletten: tools/grounded/realm_intro.py.
 
 struct RealmBlock { s8 x, y; u8 w, h; };
@@ -31,17 +32,20 @@ static const u32 sRealm_PumForestMap[] = INCGFX_U32("graphics/battle_transitions
 static const u32 sRealm_PumFrontMap[] = INCGFX_U32("graphics/battle_transitions/realm_pum_front_map.bin", ".smolTM");
 static const u32 sRealm_YakDeepTiles[] = INCGFX_U32("graphics/battle_transitions/realm_yak_deep.png", ".4bpp.smol");
 static const u32 sRealm_YakWallTiles[] = INCGFX_U32("graphics/battle_transitions/realm_yak_wall.png", ".4bpp.smol");
-static const u32 sRealm_YakurayTiles[] = INCGFX_U32("graphics/battle_transitions/realm_yakuray.png", ".4bpp.smol");
 static const u32 sRealm_YakFloorTiles[] = INCGFX_U32("graphics/battle_transitions/realm_yak_floor.png", ".4bpp.smol");
 static const u32 sRealm_YakWaterTiles[] = INCGFX_U32("graphics/battle_transitions/realm_yak_water.png", ".4bpp.smol");
 static const u32 sRealm_YakDeepMap[] = INCGFX_U32("graphics/battle_transitions/realm_yak_deep_map.bin", ".smolTM");
 static const u32 sRealm_YakWallMap[] = INCGFX_U32("graphics/battle_transitions/realm_yak_wall_map.bin", ".smolTM");
-static const u32 sRealm_YakurayMap[] = INCGFX_U32("graphics/battle_transitions/realm_yakuray_map.bin", ".smolTM");
 static const u32 sRealm_YakFloorMap[] = INCGFX_U32("graphics/battle_transitions/realm_yak_floor_map.bin", ".smolTM");
 static const u32 sRealm_YakWaterMap[] = INCGFX_U32("graphics/battle_transitions/realm_yak_water_map.bin", ".smolTM");
-static const u32 sRealm_KunturayGfx[] = INCGFX_U32("graphics/battle_transitions/realm_kunturay.png", ".4bpp.smol");
-static const u32 sRealm_PumakayGfx[] = INCGFX_U32("graphics/battle_transitions/realm_pumakay.png", ".4bpp.smol");
-static const u32 sRealm_GlowGfx[] = INCGFX_U32("graphics/battle_transitions/realm_glow.png", ".4bpp");
+static const u32 sRealm_SilKunFlatGfx[] = INCGFX_U32("graphics/battle_transitions/realm_sil_kunflat.png", ".4bpp.smol");
+static const u32 sRealm_SilKunUpGfx[] = INCGFX_U32("graphics/battle_transitions/realm_sil_kunup.png", ".4bpp.smol");
+static const u32 sRealm_SilPumakayGfx[] = INCGFX_U32("graphics/battle_transitions/realm_sil_pumakay.png", ".4bpp.smol");
+static const u32 sRealm_SilYakurayGfx[] = INCGFX_U32("graphics/battle_transitions/realm_sil_yakuray.png", ".4bpp.smol");
+static const u32 sRealm_FlameGfx[] = INCGFX_U32("graphics/battle_transitions/realm_flame.png", ".4bpp.smol");
+static const u32 sRealm_StillKunturay[] = INCGFX_U32("graphics/battle_transitions/realm_kunturay_still.png", ".8bpp.smol");
+static const u32 sRealm_StillPumakay[] = INCGFX_U32("graphics/battle_transitions/realm_pumakay_still.png", ".8bpp.smol");
+static const u32 sRealm_StillYakuray[] = INCGFX_U32("graphics/battle_transitions/realm_yakuray_still.png", ".8bpp.smol");
 static const u32 sRealm_EmberGfx[] = INCGFX_U32("graphics/battle_transitions/realm_ember.png", ".4bpp");
 static const u32 sRealm_LeafGfx[] = INCGFX_U32("graphics/battle_transitions/realm_leaf.png", ".4bpp");
 static const u32 sRealm_BubbleGfx[] = INCGFX_U32("graphics/battle_transitions/realm_bubble.png", ".4bpp");
@@ -52,15 +56,17 @@ static const u32 sRealm_SoulGfx[] = INCGFX_U32("graphics/battle_transitions/real
 #define RI_START       RI_BEAT(4)            // de wereld in beeld
 #define RI_END         (RI_BEAT(16) + 2)
 #define RI_PARTS       20
-#define RI_BLOCKS      11
-#define RI_OBJPAL_MON  10
-#define RI_OBJPAL_PART 11
-#define RI_OBJPAL_GLOW 12                    // en 13
-#define RI_TILE_MON    0                     // OBJ-tiles: Kunturay 400
-#define RI_TILE_GLOW   448
-#define RI_TILE_PART   464
-#define RI_TILE_SOUL   480
-#define RI_WALK_Y      147                   // Pumakays poten
+#define RI_STILL_SIZE  (DISPLAY_WIDTH * DISPLAY_HEIGHT)
+#define RI_BLOCKS      17
+#define RI_FLAMES      8
+#define RI_ZOOM        RI_BEAT(14)           // vanaf hier het slotbeeld
+#define RI_OBJPAL_SIL   10
+#define RI_OBJPAL_PART  11
+#define RI_OBJPAL_FLAME 12
+#define RI_TILE_SIL    0                     // schaduw(en)
+#define RI_TILE_FLAME  512                   // 8 standen van 32 tiles
+#define RI_TILE_PART   960
+#define RI_TILE_SOUL   976
 
 enum { RI_KUNTURAY, RI_PUMAKAY, RI_YAKURAY };
 enum { RI_LINES_NONE, RI_LINES_WINDOW, RI_LINES_WAVE };   // venster = WIN0H + WIN1H per lijn; golf = BG1-3 per lijn
@@ -71,9 +77,10 @@ struct RealmArt
     const u32 *maps[4];       // BG3, BG2, BG1, BG0
     u8 charBase[4];
     const u16 (*pals[4])[16]; // BG-palet 0-3, standen
-    const u32 *mon;
-    const u16 *monPal;
     const u16 *partPal;
+    const u32 *still;         // slotbeeld, 240x160 bitmap
+    const u16 *stillPal;
+    u8 zoomX, zoomY;          // punt waar de camera op inzoomt
 };
 
 static const struct RealmArt sRealmArt[] =
@@ -83,21 +90,21 @@ static const struct RealmArt sRealmArt[] =
         .tiles = {sRealm_KunSkyTiles, sRealm_KunSeaTiles, sRealm_KunSmokeTiles, NULL},
         .maps = {sRealm_KunSkyMap, sRealm_KunSeaMap, sRealm_KunSmokeMap, sRealm_KunFrontMap}, .charBase = {0, 1, 2, 2},
         .pals = {sRealmPal_KunSky, sRealmPal_KunSea, sRealmPal_KunSmoke, sRealmPal_KunFront},
-        .mon = sRealm_KunturayGfx, .monPal = sRealmPal_Kunturay[0], .partPal = sRealmPal_Ember[0],
+        .partPal = sRealmPal_Ember[0], .still = sRealm_StillKunturay, .stillPal = sRealmStillPal_kunturay, .zoomX = 126, .zoomY = 92,
     },
     [RI_PUMAKAY] =
     {
         .tiles = {sRealm_PumSkyTiles, sRealm_PumMineTiles, sRealm_PumForestTiles, sRealm_PumFrontTiles},
         .maps = {sRealm_PumSkyMap, sRealm_PumMineMap, sRealm_PumForestMap, sRealm_PumFrontMap}, .charBase = {0, 1, 2, 3},
         .pals = {sRealmPal_PumSky, sRealmPal_PumMine, sRealmPal_PumForest, sRealmPal_PumFront},
-        .mon = sRealm_PumakayGfx, .monPal = sRealmPal_Pumakay[0], .partPal = sRealmPal_Leaf[0],
+        .partPal = sRealmPal_Leaf[0], .still = sRealm_StillPumakay, .stillPal = sRealmStillPal_pumakay, .zoomX = 122, .zoomY = 82,
     },
     [RI_YAKURAY] =
     {
-        .tiles = {sRealm_YakDeepTiles, sRealm_YakWallTiles, sRealm_YakurayTiles, sRealm_YakFloorTiles},
-        .maps = {sRealm_YakDeepMap, sRealm_YakWallMap, sRealm_YakurayMap, sRealm_YakFloorMap}, .charBase = {0, 1, 2, 3},
+        .tiles = {sRealm_YakDeepTiles, sRealm_YakWallTiles, NULL, sRealm_YakFloorTiles},
+        .maps = {sRealm_YakDeepMap, sRealm_YakWallMap, NULL, sRealm_YakFloorMap}, .charBase = {0, 1, 2, 3},
         .pals = {sRealmPal_YakDeep, sRealmPal_YakWall, NULL, sRealmPal_YakFloor},
-        .monPal = sRealmPal_Yakuray[0], .partPal = sRealmPal_Soul[0],
+        .partPal = sRealmPal_Soul[0], .still = sRealm_StillYakuray, .stillPal = sRealmStillPal_yakuray, .zoomX = 119, .zoomY = 100,
     },
 };
 
@@ -111,8 +118,11 @@ struct RealmIntro
     s32 last;
     u16 bldcnt, bldalpha, win0v, winin, winout;
     u8 bldy, lineMode, who, loadStep;
-    bool8 window, bg1, bg0;
-    u8 blocks[RI_BLOCKS], parts[RI_PARTS], glow[2];
+    bool8 window, bg1, bg0, zoomed;
+    s16 affine[4];
+    s32 affineX, affineY;
+    u8 *still;                                           // uitgepakt slotbeeld (heap)
+    u8 parts[RI_PARTS], blocks[RI_BLOCKS], flames[RI_FLAMES];
 };
 
 static EWRAM_DATA struct RealmIntro *sRI = NULL;
@@ -128,6 +138,18 @@ static void VBlankCB_Realm(void)
     TransferPlttBuffer();
     if (ri == NULL)
         return;
+    if (ri->zoomed)
+    {
+        SetGpuReg(REG_OFFSET_BLDCNT, ri->bldcnt);
+        SetGpuReg(REG_OFFSET_BLDY, ri->bldy);
+        SetGpuReg(REG_OFFSET_BG2PA, ri->affine[0]);
+        SetGpuReg(REG_OFFSET_BG2PB, ri->affine[1]);
+        SetGpuReg(REG_OFFSET_BG2PC, ri->affine[2]);
+        SetGpuReg(REG_OFFSET_BG2PD, ri->affine[3]);
+        REG_BG2X = ri->affineX;
+        REG_BG2Y = ri->affineY;
+        return;
+    }
     for (i = 0; i < 4; i++)
     {
         SetGpuReg(REG_OFFSET_BG0HOFS + i * 4, ri->hofs[i]);
@@ -195,24 +217,6 @@ static void Realm_BgPal(u32 n, u32 a, u32 b, s32 k, u16 to, s32 m)
         gPlttBufferFaded[n * 16 + i] = Tapu_Blend(Tapu_Blend(pal[a][i], pal[b][i], k), to, m);
 }
 
-static void Realm_MonPal(u32 dest, u16 dark, s32 k, u16 to, s32 m)
-{
-    const u16 *pal = sRealmArt[sRI->who].monPal;
-    u32 i;
-    for (i = 1; i < 16; i++)
-        gPlttBufferFaded[dest + i] = Tapu_Blend(Tapu_Blend(pal[i], dark, k), to, m);
-}
-
-static void Realm_GlowPal(u32 n, u32 r, u32 g, u32 b, s32 k)
-{
-    u32 i;
-    for (i = 1; i < 16; i++)
-    {
-        u32 level = i * k;   // max 15 * 256
-        gPlttBufferFaded[OBJ_PLTT_ID(RI_OBJPAL_GLOW + n) + i] = RGB(r * level / 3840, g * level / 3840, b * level / 3840);
-    }
-}
-
 static void Realm_Shake(s32 t, s32 beat, s32 power, s32 *shake)
 {
     static const s8 sThud[] = {4, 6, 4, 1, -3, -4, -2, 0, 2, 2, 1, 0};
@@ -249,25 +253,31 @@ static u8 Realm_Sprite(u32 shape, u32 size, u32 tile, u32 palette, u32 priority,
     return id;
 }
 
-static void Realm_CreateSprites(void)
-{
-    const struct RealmBlock *blocks = (sRI->who == RI_KUNTURAY) ? sRealmBlocks_Kunturay : sRealmBlocks_Pumakay;
-    u32 i, tile = RI_TILE_MON, count = (sRI->who == RI_KUNTURAY) ? ARRAY_COUNT(sRealmBlocks_Kunturay)
-                                     : (sRI->who == RI_PUMAKAY) ? ARRAY_COUNT(sRealmBlocks_Pumakay) : 0;
+#define RI_FLAT ARRAY_COUNT(sRealmBlocks_KunFlat)   // Kunturay: eerst de platte schaduw, dan de rechtopstaande
 
-    memset(sRI->blocks, MAX_SPRITES, sizeof(sRI->blocks));
+// een schaduw: donkere, doorschijnende sprites in de vorm van het model
+static void Realm_CreateShadow(const struct RealmBlock *blocks, u32 count, u32 first, u32 tile, u32 priority)
+{
+    u32 i;
     for (i = 0; i < count; i++)
     {
         u32 w = blocks[i].w, h = blocks[i].h;
         u32 shape = (w == h) ? ST_OAM_SQUARE : (w > h) ? ST_OAM_H_RECTANGLE : ST_OAM_V_RECTANGLE;
-        u32 size = (max(w, h) == 64) ? 3 : 2;   // 64x64, 64x32, 32x64 = 3; 32x32, 16x32 = 2
-        sRI->blocks[i] = Realm_Sprite(shape, size, tile, RI_OBJPAL_MON, 1, 20);
+        u8 id = Realm_Sprite(shape, (max(w, h) == 64) ? 3 : 2, tile, RI_OBJPAL_SIL, priority, 20);
+        sRI->blocks[first + i] = id;
         tile += w * h / 64;
-        if (sRI->blocks[i] == MAX_SPRITES)
+        if (id == MAX_SPRITES)
             continue;
-        gSprites[sRI->blocks[i]].data[0] = blocks[i].x;
-        gSprites[sRI->blocks[i]].data[1] = blocks[i].y;
+        gSprites[id].oam.objMode = ST_OAM_OBJ_BLEND;
+        gSprites[id].data[0] = blocks[i].x;
+        gSprites[id].data[1] = blocks[i].y;
     }
+}
+
+static void Realm_CreateSprites(void)
+{
+    u32 i;
+
     for (i = 0; i < RI_PARTS; i++)
     {
         if (sRI->who == RI_YAKURAY && i < RI_PARTS / 2)
@@ -275,11 +285,22 @@ static void Realm_CreateSprites(void)
         else
             sRI->parts[i] = Realm_Sprite(SPRITE_SHAPE(8x8), SPRITE_SIZE(8x8), RI_TILE_PART, RI_OBJPAL_PART, 1, 10);
     }
-    for (i = 0; i < 2; i++)
+    memset(sRI->blocks, MAX_SPRITES, sizeof(sRI->blocks));
+    memset(sRI->flames, MAX_SPRITES, sizeof(sRI->flames));
+    if (sRI->who == RI_KUNTURAY)
     {
-        sRI->glow[i] = Realm_Sprite(SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), RI_TILE_GLOW, RI_OBJPAL_GLOW + i, 1, 5);
-        if (sRI->glow[i] != MAX_SPRITES)
-            gSprites[sRI->glow[i]].oam.objMode = ST_OAM_OBJ_BLEND;
+        Realm_CreateShadow(sRealmBlocks_KunFlat, ARRAY_COUNT(sRealmBlocks_KunFlat), 0, RI_TILE_SIL, 1);
+        Realm_CreateShadow(sRealmBlocks_KunUp, ARRAY_COUNT(sRealmBlocks_KunUp), RI_FLAT, RI_TILE_SIL + 288, 1);
+    }
+    else if (sRI->who == RI_PUMAKAY)
+    {
+        Realm_CreateShadow(sRealmBlocks_Pumakay, ARRAY_COUNT(sRealmBlocks_Pumakay), 0, RI_TILE_SIL, 1);
+    }
+    else
+    {
+        Realm_CreateShadow(sRealmBlocks_Yakuray, ARRAY_COUNT(sRealmBlocks_Yakuray), 0, RI_TILE_SIL, 3);
+        for (i = 0; i < RI_FLAMES; i++)
+            sRI->flames[i] = Realm_Sprite(SPRITE_SHAPE(32x64), SPRITE_SIZE(32x64), RI_TILE_FLAME, RI_OBJPAL_FLAME, 1, 12);
     }
 }
 
@@ -292,27 +313,28 @@ static void Realm_PlaceSprite(u8 id, s32 x, s32 y, bool32 show)
     gSprites[id].invisible = !show || x < -64 || x > DISPLAY_WIDTH + 64 || y < -60 || y > DISPLAY_HEIGHT + 63;
 }
 
-// het model op (cx, cy) met zoom 256 = 1:1 (max 512)
-static void Realm_PlaceMon(s32 cx, s32 cy, s32 zoom, bool32 show)
+// schaduw met midden (cx, cy), zoom 256 = ware grootte (nooit groter)
+static void Realm_PlaceShadow(u32 first, u32 count, s32 cx, s32 cy, s32 zoom, bool32 show)
 {
-    u32 i, mode = (zoom == 256) ? ST_OAM_AFFINE_OFF : (zoom < 256) ? ST_OAM_AFFINE_NORMAL : ST_OAM_AFFINE_DOUBLE;
-
-    if (zoom != 256)
-        SetOamMatrix(0, 65536 / zoom, 0, 0, 65536 / zoom);
-    for (i = 0; i < RI_BLOCKS; i++)
+    u32 i, matrix = (first != 0);
+    if (show)
+        SetOamMatrix(matrix, 65536 / zoom, 0, 0, 65536 / zoom);
+    for (i = first; i < first + count; i++)
     {
         struct Sprite *sprite;
         if (sRI->blocks[i] == MAX_SPRITES)
             continue;
         sprite = &gSprites[sRI->blocks[i]];
-        if (sprite->oam.affineMode != mode)
-        {
-            sprite->oam.affineMode = mode;
-            sprite->oam.matrixNum = 0;
-            CalcCenterToCornerVec(sprite, sprite->oam.shape, sprite->oam.size, mode);
-        }
+        sprite->oam.affineMode = show ? ST_OAM_AFFINE_NORMAL : ST_OAM_AFFINE_OFF;
+        sprite->oam.matrixNum = show ? matrix : 0;
         Realm_PlaceSprite(sRI->blocks[i], cx + ((sprite->data[0] * zoom) >> 8), cy + ((sprite->data[1] * zoom) >> 8), show);
     }
+}
+
+// hoe donker de schaduw is: 0-16
+static void Realm_ShadowDepth(s32 k)
+{
+    sRI->bldalpha = BLDALPHA_BLEND(k, 16 - k);
 }
 
 static void Realm_PartFrame(u8 id, u32 tile)
@@ -473,16 +495,34 @@ static bool32 Realm_Load(void)
     else if (i == 5)
     {
         for (i = 0; i < 4; i++)
-            DecompressDataWithHeaderVram(art->maps[i], (void *)BG_SCREEN_ADDR(28 + i));
+            if (art->maps[i] != NULL)
+                DecompressDataWithHeaderVram(art->maps[i], (void *)BG_SCREEN_ADDR(28 + i));
     }
     else if (i == 6)
     {
-        if (art->mon != NULL)
-            DecompressDataWithHeaderVram(art->mon, (void *)(OBJ_VRAM0 + RI_TILE_MON * TILE_SIZE_4BPP));
+        if (ri->who == RI_KUNTURAY)
+        {
+            DecompressDataWithHeaderVram(sRealm_SilKunFlatGfx, (void *)(OBJ_VRAM0 + RI_TILE_SIL * TILE_SIZE_4BPP));
+            DecompressDataWithHeaderVram(sRealm_SilKunUpGfx, (void *)(OBJ_VRAM0 + (RI_TILE_SIL + 288) * TILE_SIZE_4BPP));
+        }
+        else if (ri->who == RI_PUMAKAY)
+        {
+            DecompressDataWithHeaderVram(sRealm_SilPumakayGfx, (void *)(OBJ_VRAM0 + RI_TILE_SIL * TILE_SIZE_4BPP));
+        }
+        else
+        {
+            DecompressDataWithHeaderVram(sRealm_SilYakurayGfx, (void *)(OBJ_VRAM0 + RI_TILE_SIL * TILE_SIZE_4BPP));
+            DecompressDataWithHeaderVram(sRealm_FlameGfx, (void *)(OBJ_VRAM0 + RI_TILE_FLAME * TILE_SIZE_4BPP));
+        }
+    }
+    else if (i == 7)
+    {
+        ri->still = Alloc(RI_STILL_SIZE);   // geen ruimte: dan zonder inzoom (alleen de fade)
+        if (ri->still != NULL)
+            DecompressDataWithHeaderWram(art->still, ri->still);
     }
     else
     {
-        CpuCopy16(sRealm_GlowGfx, (void *)(OBJ_VRAM0 + RI_TILE_GLOW * TILE_SIZE_4BPP), sizeof(sRealm_GlowGfx));
         CpuCopy16((ri->who == RI_KUNTURAY) ? sRealm_EmberGfx : (ri->who == RI_PUMAKAY) ? sRealm_LeafGfx : sRealm_BubbleGfx,
                   (void *)(OBJ_VRAM0 + RI_TILE_PART * TILE_SIZE_4BPP), (ri->who == RI_YAKURAY) ? sizeof(sRealm_BubbleGfx) : sizeof(sRealm_EmberGfx));
         CpuCopy16(sRealm_SoulGfx, (void *)(OBJ_VRAM0 + RI_TILE_SOUL * TILE_SIZE_4BPP), sizeof(sRealm_SoulGfx));
@@ -494,256 +534,323 @@ static bool32 Realm_Load(void)
         memset(ri->vofs, 0, sizeof(ri->vofs));
         ri->bg0 = TRUE;
         ri->bg1 = FALSE;
-        ri->bldcnt = BLDCNT_EFFECT_NONE | BLDCNT_TGT2_ALL;   // alleen de gloed-sprites mengen
-        ri->bldalpha = BLDALPHA_BLEND(16, 16);
+        ri->bldcnt = BLDCNT_EFFECT_NONE | BLDCNT_TGT2_ALL;   // alleen de schaduw mengt
+        Realm_ShadowDepth(0);
         Realm_CreateSprites();
         return TRUE;
     }
     return FALSE;
 }
 
-// het laatste stuk: alles naar wit of zwart
-static void Realm_FadeOut(s32 t, s32 from, u32 effect)
+// ---------------- het slot: het beeld met de schaduw als bitmap, en de camera erin
+static void Realm_ZoomScene(s32 t)
 {
-    s32 k = Realm_Ramp(t, from, RI_BEAT(16)) >> 4;
-    if (k == 0)
-        return;
-    sRI->bldcnt = BLDCNT_TGT1_ALL | effect | BLDCNT_TGT2_ALL;
-    sRI->bldy = k;
+    struct RealmIntro *ri = sRI;
+    const struct RealmArt *art = &sRealmArt[ri->who];
+    s32 k, zoom, inv, angle = 0, i, flash;
+
+    if (!ri->zoomed)
+    {
+        if (ri->still == NULL)   // geen geheugen: gewoon donker worden
+        {
+            ri->bldcnt = BLDCNT_TGT1_ALL | BLDCNT_EFFECT_DARKEN;
+            ri->bldy = Realm_Ramp(t, RI_ZOOM, RI_BEAT(16)) >> 4;
+            return;
+        }
+        VBlankIntrWait();   // in de VBlank wisselen; de flits van de tel dekt het af
+        DmaStop(0);
+        ResetSpriteData();
+        SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_4 | DISPCNT_BG2_ON);
+        SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(0));
+        DmaCopy32(3, ri->still, (void *)BG_VRAM, RI_STILL_SIZE);
+        ri->zoomed = TRUE;
+    }
+    // eerst een langzame aanloop, dan steeds harder erin
+    k = Realm_Ramp(t, RI_BEAT(14) + 10, RI_BEAT(16) - 4);
+    k = (((k * k) >> 8) * k) >> 8;
+    zoom = 256 + Realm_Ramp(t, RI_ZOOM, RI_BEAT(15)) / 9 + k * 13;   // tot ruim 14x
+    inv = 65536 / zoom;
+    if (ri->who == RI_YAKURAY)   // de draaikolk in
+        angle = (Realm_Ramp(t, RI_BEAT(15), RI_BEAT(16)) * 72) >> 8;
+    ri->affine[0] = (gSineTable[(angle + 64) & 0xFF] * inv) >> 8;
+    ri->affine[1] = -(gSineTable[angle & 0xFF] * inv) >> 8;
+    ri->affine[2] = (gSineTable[angle & 0xFF] * inv) >> 8;
+    ri->affine[3] = ri->affine[0];
+    ri->affineX = (art->zoomX << 8) - ri->affine[0] * art->zoomX - ri->affine[1] * art->zoomY;
+    ri->affineY = (art->zoomY << 8) - ri->affine[2] * art->zoomX - ri->affine[3] * art->zoomY;
+
+    flash = Realm_Hit(t, 14, 20) >> 4;
+    for (i = 1; i < 256; i++)
+        gPlttBufferFaded[i] = Tapu_Blend(art->stillPal[i], (ri->who == RI_YAKURAY) ? RGB(26, 31, 31) : RGB(31, 31, 26), flash);
+    gPlttBufferFaded[0] = RGB_BLACK;
+    ri->bldcnt = BLDCNT_TGT1_ALL | BLDCNT_EFFECT_DARKEN;
+    ri->bldy = Realm_Ramp(t, RI_BEAT(16) - 10, RI_BEAT(16)) >> 4;
 }
 
 // ---------------- Kunturay: Hanan Pacha
 static void Realm_KunturayScene(s32 t)
 {
     struct RealmIntro *ri = sRI;
-    s32 i, white, dusk, fire, dark, x, y, zoom, off, hit, shake = 0;
+    s32 i, white, dusk, fire, rays, off, wake, shake = 0, sx = 0, sy = 0;
     u16 light = RGB(31, 31, 28);
 
-    white = 16 - (Realm_Ramp(t, RI_START, RI_BEAT(5) + 6) >> 4);
-    dusk = Realm_Ramp(t, RI_BEAT(9), RI_BEAT(11)) >> 4;
-    hit = max(Realm_Hit(t, 12, 20), Realm_Hit(t, 14, 24));
-    fire = max(Realm_Hit(t, 12, 22) >> 4, Realm_Ease(t, RI_BEAT(13) + 12, RI_BEAT(14) + 2) >> 4);
-    if (hit > 200)
-        white = max(white, (hit - 200) >> 4);
+    white = 16 - (Realm_Ramp(t, RI_START, RI_BEAT(5)) >> 4);
+    dusk = Realm_Ramp(t, RI_BEAT(8) + 12, RI_BEAT(10) + 12) >> 4;
+    fire = Realm_Hit(t, 12, 34) >> 4;
+    fire = max(fire, Realm_Ramp(t, RI_BEAT(13) + 8, RI_BEAT(14)) >> 4);
+    if (Realm_Hit(t, 12, 20) > 200)
+        white = 3;
+    rays = (Realm_Ramp(t, RI_BEAT(6), RI_BEAT(6) + 10) - Realm_Ramp(t, RI_BEAT(8), RI_BEAT(8) + 12)) >> 5;   // stralen op de kreet
     for (i = 0; i < 4; i++)
     {
-        if (dusk < 16)
+        if (dusk == 0)
+            Realm_BgPal(i, 0, 2, rays, light, white);
+        else if (dusk < 16)
             Realm_BgPal(i, 0, 1, dusk, light, white);
         else
             Realm_BgPal(i, 1, 2, fire, light, white);
     }
     gPlttBufferFaded[0] = gPlttBufferFaded[8];
-    // hij is eerst donker tegen de zon, wordt dan verlicht, verdwijnt in de rook en vlamt op
-    dark = 13 - (Realm_Ramp(t, RI_BEAT(7), RI_BEAT(8) + 8) * 13 >> 8);
-    dark = max(dark, dusk * 14 / 16);
-    if (dusk == 16)
-        dark = 14 - fire * 14 / 16;
-    Realm_MonPal(OBJ_PLTT_ID(RI_OBJPAL_MON), (dusk != 0) ? RGB(3, 1, 2) : RGB(14, 6, 8), dark, light, white);
     for (i = 1; i < 16; i++)
         gPlttBufferFaded[OBJ_PLTT_ID(RI_OBJPAL_PART) + i] = sRealmArt[ri->who].partPal[i];
+    gPlttBufferFaded[OBJ_PLTT_ID(RI_OBJPAL_SIL) + 1] = (t < RI_BEAT(9)) ? RGB(9, 5, 13) : RGB(3, 1, 2);
 
-    Realm_Shake(t, 12, 3, &shake);
-    Realm_Shake(t, 14, 5, &shake);
-    // de camera stijgt uit de wolken op
-    off = Realm_Lerp(64, 0, Realm_Ease(t, RI_START, RI_BEAT(8)));
+    Realm_Shake(t, 12, 4, &shake);
+    // de camera stijgt uit de wolken op en vliegt eroverheen
+    off = Realm_Lerp(64, 0, Realm_Ease(t, RI_START, RI_BEAT(7)));
     ri->vofs[2] = off + shake;
     ri->vofs[0] = off + max(off / 8, 0) - 4 + shake;
     ri->vofs[3] = -(off >> 3);
-    ri->hofs[2] = -(t >> 1);
-    ri->hofs[0] = -t - (t >> 1);
+    ri->hofs[2] = -t;
+    ri->hofs[0] = -t * 5 / 2;
     ri->hofs[1] = t >> 1;
-    i = Realm_Ease(t, RI_BEAT(8) + 10, RI_BEAT(12));
-    i = Realm_Lerp(96, 4, i) + Realm_Lerp(0, 60, Realm_Ease(t, RI_BEAT(14), RI_BEAT(16)));
-    ri->vofs[1] = -i;
+    ri->vofs[1] = -Realm_Lerp(96, 34, Realm_Ease(t, RI_BEAT(8) + 10, RI_BEAT(12)));
     ri->bg1 = (t >= RI_BEAT(8) + 10);
 
-    // hij komt uit de zon aanzweven, zonder een vleugelslag
-    i = Realm_Ease(t, RI_BEAT(5), RI_BEAT(9));
-    zoom = Realm_Lerp(36, 256, i);
-    x = 124 + (Cos((t * 2) & 0xFF, 14) * (256 - i) >> 8) + Sin((t * 2) & 0xFF, 3);
-    y = Realm_Lerp(58, 78, i) + Sin((t * 3) & 0xFF, 3) + shake;
-    if (t >= RI_BEAT(15))   // de duik
+    // zijn schaduw schiet van achter de camera over de wolkenzee naar de horizon
+    if (t >= RI_BEAT(5) && t < RI_BEAT(8) + 8)
     {
-        i = Realm_Ramp(t, RI_BEAT(15), RI_BEAT(16));
-        i = (i * i) >> 8;
-        zoom = Realm_Lerp(256, 512, i);
-        y += i >> 3;
+        s32 k = Realm_Ease(t, RI_BEAT(5), RI_BEAT(8)), zoom = Realm_Lerp(256, 26, k);
+        sx = Realm_Lerp(230, 124, k) - Sin((k / 2) & 0xFF, 34);
+        sy = Realm_Lerp(200, 93, k);
+        Realm_PlaceShadow(0, RI_FLAT, sx, sy, zoom, TRUE);
+        Realm_ShadowDepth(min(9, Realm_Ramp(t, RI_BEAT(8) - 6, RI_BEAT(8) + 8) == 0 ? 9 : 9 - (Realm_Ramp(t, RI_BEAT(8) - 6, RI_BEAT(8) + 8) * 9 >> 8)));
+        wake = zoom >> 5;
     }
-    else if (t >= RI_BEAT(14) + 12)   // even terug
+    else
     {
-        y -= Realm_Ease(t, RI_BEAT(14) + 12, RI_BEAT(15)) >> 5;
+        Realm_PlaceShadow(0, RI_FLAT, 0, 0, 256, FALSE);
+        wake = 0;
     }
-    Realm_PlaceMon(x, y, zoom, t >= RI_BEAT(5));
+    // de wolken golven in zijn kielzog
+    ri->lineMode = RI_LINES_WAVE;
+    for (i = 0; i < DISPLAY_HEIGHT; i++)
+    {
+        u16 *line = &ri->lines[0][i * 6];
+        s32 d = abs(i - sy);
+        line[0] = ri->hofs[1];
+        line[1] = ri->vofs[1];
+        line[2] = ri->hofs[2] + ((wake != 0 && d < 40) ? Sin((i * 9 - t * 10) & 0xFF, wake * (40 - d) / 40) : 0);
+        line[3] = ri->vofs[2];
+        line[4] = 0;
+        line[5] = ri->vofs[3];
+    }
+    // op de klap staat hij een tel lang voor de zon
+    i = Realm_Hit(t, 12, 34);
+    Realm_PlaceShadow(RI_FLAT, ARRAY_COUNT(sRealmBlocks_KunUp), 124, 78 + shake, Realm_Lerp(236, 150, i), i > 0);
+    if (i > 0)
+        Realm_ShadowDepth(min(15, i >> 3));
 
     for (i = 0; i < RI_PARTS; i++)   // vonken
     {
         s32 age = (t * (3 + (i & 1)) / 2 + i * 37) % 128, px = (i * 71 + 23) % 240;
         Realm_PartFrame(ri->parts[i], RI_TILE_PART + min(age / 32, 3));
-        Realm_PlaceSprite(ri->parts[i], px + Sin((age * 3 + i * 50) & 0xFF, 10), 168 - age * 5 / 4, t >= RI_BEAT(12) + (i & 7) * 3 && t < RI_BEAT(15) && age > 2);
+        Realm_PlaceSprite(ri->parts[i], px + Sin((age * 3 + i * 50) & 0xFF, 10), 168 - age * 5 / 4, t >= RI_BEAT(10) + (i & 7) * 5 && age > 2);
     }
-    Realm_PlaceSprite(ri->glow[0], 0, 0, FALSE);
-    Realm_PlaceSprite(ri->glow[1], 0, 0, FALSE);
-    Realm_FadeOut(t, RI_BEAT(15) + 6, BLDCNT_EFFECT_LIGHTEN);
 }
 
 // ---------------- Pumakay: Kay Pacha
-// halve breedte van het teruggegroeide stuk op lijn dy (-1 = niets)
-static s32 Realm_GrowthEdge(s32 radius, s32 dy)
-{
-    s32 h = radius * radius - dy * dy * 2;
-    return (h <= 0) ? -1 : Sqrt(h);
-}
+#define RI_STEPS 7
 
 static void Realm_PumakayScene(s32 t)
 {
-    static const u8 sBeat[] = {6, 9, 12, 14};
-    static const s16 sRadius[] = {70, 122, 190, 330};
-    struct RealmIntro *ri = sRI;
-    s32 i, black, day, dark, x = 122, y, zoom = 256, radius = 0, ring = 0, shake = 0, glow, pulse = 0;
-
-    black = 16 - (Realm_Ramp(t, RI_START, RI_BEAT(5)) >> 4);
-    for (i = 0; i < 4; i++)
+    // elke tel een stap, zigzag van achter in het dal naar de camera toe
+    static const struct { u8 x, y, r; } sSteps[RI_STEPS] =
     {
-        s32 k = Realm_Ease(t, RI_BEAT(sBeat[i]), RI_BEAT(sBeat[i]) + 30), prev = (i == 0) ? 0 : sRadius[i - 1];
-        if (t >= RI_BEAT(sBeat[i]))
-        {
-            radius = Realm_Lerp(prev, sRadius[i], k);
-            ring = radius + 3 + ((256 - k) >> 4);
-            pulse = 256 - k;
-        }
-        if (i > 0)
-            Realm_Shake(t, sBeat[i], 2 + i, &shake);
+        {146, 117, 22}, {96, 121, 34}, {156, 126, 50}, {76, 131, 70}, {172, 138, 96}, {70, 146, 130}, {128, 154, 230},
+    };
+    struct RealmIntro *ri = sRI;
+    s32 i, j, black, day, shake = 0, pulse = 0, step, age, radius[RI_STEPS], inverse[RI_STEPS], count = 0;
+    bool32 full = t >= RI_BEAT(12) + 6;
+
+    black = 16 - (Realm_Ramp(t, RI_START, RI_BEAT(5) - 4) >> 4);
+    for (i = 0; i < RI_STEPS; i++)
+    {
+        s32 start = RI_BEAT(5 + i);
+        if (t < start)
+            break;
+        radius[i] = Realm_Lerp(6, sSteps[i].r, Realm_Ease(t, start, start + 26));
+        if (i == RI_STEPS - 1)
+            radius[i] += Realm_Ramp(t, start + 10, RI_BEAT(12) + 6);
+        inverse[i] = 300 / radius[i];
+        pulse = Realm_Hit(t, 5 + i, 20);
+        Realm_Shake(t, 5 + i, 1 + i / 2, &shake);
+        count++;
     }
-    day = Realm_Ramp(t, RI_BEAT(6), RI_BEAT(14)) >> 4;
+    day = Realm_Ramp(t, RI_BEAT(7), RI_BEAT(13)) >> 4;
     for (i = 0; i < 4; i++)
         Realm_BgPal(i, 0, 1, day, RGB_BLACK, black);
-    for (i = 1; i < 16; i++)   // het nieuwe groen licht bij elke golf op
+    for (i = 1; i < 16; i++)   // het nieuwe groen licht bij elke stap op
         gPlttBufferFaded[2 * 16 + i] = Tapu_Blend(gPlttBufferFaded[2 * 16 + i], RGB(28, 31, 16), pulse >> 5);
     gPlttBufferFaded[0] = gPlttBufferFaded[1];
-    dark = 15 - (Realm_Ramp(t, RI_BEAT(6), RI_BEAT(9) + 8) * 15 >> 8);
-    Realm_MonPal(OBJ_PLTT_ID(RI_OBJPAL_MON), RGB(1, 2, 4), dark, RGB_BLACK, black);
-    glow = Realm_Ramp(t, RI_BEAT(4) + 12, RI_BEAT(5) + 8);
-    // ogen en strepen: zijn eigen paars, ook in het donker
-    gPlttBufferFaded[OBJ_PLTT_ID(RI_OBJPAL_MON) + PUMAKAY_EYE] =
-        Tapu_Blend(RGB(1, 2, 4), Tapu_Blend(sRealmPal_Pumakay[0][PUMAKAY_EYE], RGB(31, 20, 31), pulse >> 5), glow >> 4);
     for (i = 1; i < 16; i++)
         gPlttBufferFaded[OBJ_PLTT_ID(RI_OBJPAL_PART) + i] = sRealmArt[ri->who].partPal[i];
-    Realm_GlowPal(0, 26, 8, 30, ((glow * (200 + Cos((t * 5) & 0xFF, 50))) >> 8) * (256 - Realm_Ramp(t, RI_BEAT(9), RI_BEAT(11))) >> 8);
+    gPlttBufferFaded[OBJ_PLTT_ID(RI_OBJPAL_SIL) + 1] = RGB(0, 2, 3);
 
     // het bos: BG1 binnen het venster; daaromheen een ring van licht
-    ri->bg1 = (radius > 0);
-    if (radius >= 300)   // overal bos: geen venster meer nodig
-        radius = 0;
-    ri->window = (radius > 0);
+    ri->bg1 = (count > 0);
+    ri->window = (count > 0 && !full);
     ri->winin = WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN1_BG0 | WININ_WIN1_BG2 | WININ_WIN1_BG3 | WININ_WIN1_OBJ | WININ_WIN1_CLR;
     ri->winout = WINOUT_WIN01_BG0 | WINOUT_WIN01_BG2 | WINOUT_WIN01_BG3 | WINOUT_WIN01_OBJ;
     ri->win0v = WIN_RANGE(0, DISPLAY_HEIGHT);
-    ri->lineMode = (radius > 0) ? RI_LINES_WINDOW : RI_LINES_NONE;
+    ri->lineMode = ri->window ? RI_LINES_WINDOW : RI_LINES_NONE;
+    ri->bldcnt = BLDCNT_TGT2_ALL;
     ri->bldy = 0;
-    if (radius > 0)
+    if (ri->window)
     {
         ri->bldcnt = BLDCNT_TGT1_BG2 | BLDCNT_TGT1_BG3 | BLDCNT_EFFECT_LIGHTEN | BLDCNT_TGT2_ALL;
         ri->bldy = 3 + (pulse >> 5);
-        for (i = 0; i < DISPLAY_HEIGHT; i++)
+        s16 left[DISPLAY_HEIGHT + 1], right[DISPLAY_HEIGHT + 1];
+        for (i = 0; i <= DISPLAY_HEIGHT; i++)
         {
-            // hoogstens één wortel per lijn (anders haalt hij het beeld niet); daarna de rafelige rand
-            s32 a = Realm_GrowthEdge(radius, i - 138), b = (a > 24) ? a + (ring - radius) * radius / a : Realm_GrowthEdge(ring, i - 138);
-            s32 rag = Sin((i * 11 + t / 3) & 0xFF, 5) + Sin((i * 27 + t) & 0xFF, 3);
-            if (a > 0)
-                a += rag;
-            if (b > 0)
-                b += rag;
-            ri->lines[0][i * 2] = (a <= 0) ? 0 : WIN_RANGE(max(x - a, 0), min(x + a, DISPLAY_WIDTH));
-            ri->lines[0][i * 2 + 1] = (b <= 0) ? 0 : WIN_RANGE(max(x - b, 0), min(x + b, DISPLAY_WIDTH));
+            left[i] = DISPLAY_WIDTH;
+            right[i] = 0;
+            for (j = 0; j < count; j++)   // ronde vlekken (parabool: geen wortels nodig)
+            {
+                s32 dy = i - sSteps[j].y, w;
+                if (dy < -radius[j] || dy > radius[j])
+                    continue;
+                w = radius[j] - ((dy * dy * inverse[j]) >> 8);
+                if (w <= 0)
+                    continue;
+                left[i] = min(left[i], sSteps[j].x - w);
+                right[i] = max(right[i], sSteps[j].x + w);
+            }
+            // geen platte trappen waar twee vlekken samenkomen: van lijn tot lijn hoogstens 7 breder
+            if (i > 0 && left[i - 1] < right[i - 1] && left[i] < right[i])
+            {
+                left[i] = max(left[i], left[i - 1] - 7);
+                right[i] = min(right[i], right[i - 1] + 7);
+            }
+        }
+        for (i = DISPLAY_HEIGHT - 1; i >= 0; i--)
+        {
+            s32 a, b;
+            if (left[i + 1] < right[i + 1] && left[i] < right[i])
+            {
+                left[i] = max(left[i], left[i + 1] - 7);
+                right[i] = min(right[i], right[i + 1] + 7);
+            }
+            if (left[i] >= right[i])
+            {
+                ri->lines[0][i * 2] = ri->lines[0][i * 2 + 1] = 0;
+                continue;
+            }
+            // rafelige rand
+            a = left[i] - Sin((i * 11 + t / 3) & 0xFF, 5) - Sin((i * 27 + t) & 0xFF, 3);
+            b = right[i] + Sin((i * 13 + 40 + t / 3) & 0xFF, 5) + Sin((i * 23 + t) & 0xFF, 3);
+            a = min(max(a, 0), DISPLAY_WIDTH);
+            b = min(max(b, 0), DISPLAY_WIDTH);
+            ri->lines[0][i * 2] = (a < b) ? WIN_RANGE(a, b) : 0;
+            j = 3 + (pulse >> 5);
+            ri->lines[0][i * 2 + 1] = (a < b) ? WIN_RANGE(max(a - j, 0), min(b + j, DISPLAY_WIDTH)) : 0;
         }
     }
     for (i = 1; i < 4; i++)
         ri->vofs[i] = shake;
-    i = Realm_Ease(t, RI_BEAT(12), RI_BEAT(14));   // de varens vooraan
-    ri->vofs[0] = -Realm_Lerp(90, 0, i);
+    ri->vofs[0] = -Realm_Lerp(90, 0, Realm_Ease(t, RI_BEAT(11) + 8, RI_BEAT(13)));   // de varens vooraan
     ri->hofs[0] = Sin((t * 2) & 0xFF, 2);
-    ri->bg0 = (t >= RI_BEAT(12));
+    ri->bg0 = (t >= RI_BEAT(11) + 8);
 
-    y = RI_WALK_Y - PUMAKAY_H / 2 - shake;
-    if (t >= RI_BEAT(15))   // de sprong
-    {
-        i = Realm_Ramp(t, RI_BEAT(15), RI_BEAT(16));
-        zoom = Realm_Lerp(256, 512, (i * i) >> 8);
-        y -= Realm_Ease(t, RI_BEAT(15), RI_BEAT(16)) * 34 >> 8;
-    }
-    else if (t >= RI_BEAT(14) + 10)   // door de poten
-    {
-        y += Realm_Ease(t, RI_BEAT(14) + 10, RI_BEAT(15)) >> 6;
-    }
-    Realm_PlaceMon(x, y, zoom, TRUE);
-    Realm_PlaceSprite(ri->glow[0], x - PUMAKAY_W / 2 + PUMAKAY_EYE_X, y - PUMAKAY_H / 2 + PUMAKAY_EYE_Y, glow > 0 && t < RI_BEAT(11));
-    Realm_PlaceSprite(ri->glow[1], 0, 0, FALSE);
+    // zijn schaduw valt over het bos en groeit
+    i = Realm_Ease(t, RI_BEAT(12), RI_BEAT(14));
+    j = Realm_Lerp(120, 256, i);
+    Realm_PlaceShadow(0, ARRAY_COUNT(sRealmBlocks_Pumakay), 122, 150 - (j * 64 >> 8), j, t >= RI_BEAT(12));
+    if (t >= RI_BEAT(12))
+        Realm_ShadowDepth(i * 15 >> 8);
 
-    for (i = 0; i < RI_PARTS; i++)   // bladeren en paarse vonken cirkelen om hem heen omhoog
+    // bij elke stap spatten bladeren op
+    step = min(max((t - RI_BEAT(5)) * 256 / 5734, 0), RI_STEPS - 1);
+    age = t - RI_BEAT(5 + step);
+    for (i = 0; i < RI_PARTS; i++)
     {
-        s32 age = (t * 2 + i * 29) % 144, r = 24 + age * 2 / 3;
-        Realm_PartFrame(ri->parts[i], RI_TILE_PART + ((i % 5 == 4) ? 3 : (age / 8 + i) % 3));
-        if (ri->parts[i] != MAX_SPRITES)
-            gSprites[ri->parts[i]].subpriority = (((age * 2 + i * 40) & 0xFF) < 128) ? 10 : 30;   // voor of achter hem langs
-        Realm_PlaceSprite(ri->parts[i], x + Cos((age * 2 + i * 40) & 0xFF, r), 146 - age + Sin((age * 2 + i * 40) & 0xFF, r / 4),
-                          t >= RI_BEAT(6) + 8 + i * 4);
-    }
-    if (t >= RI_BEAT(15) + 6)
-    {
-        Realm_FadeOut(t, RI_BEAT(15) + 6, BLDCNT_EFFECT_LIGHTEN);
+        s32 a = i * 256 / RI_PARTS, x, y;
+        if (full)   // daarna dwarrelen ze naar beneden
+        {
+            s32 fall = (t + i * 23) % 170;
+            x = (i * 53 + 17) % 240 + Sin((fall * 3 + i * 40) & 0xFF, 12);
+            y = fall - 6;
+        }
+        else
+        {
+            x = sSteps[step].x + (Cos(a, 5 + (i & 3)) * age * (3 + step) >> 4);
+            y = sSteps[step].y - 4 - age * (3 + (i & 3)) * (4 + step) / 8 + age * age / 7;
+        }
+        Realm_PartFrame(ri->parts[i], RI_TILE_PART + ((i % 5 == 4) ? 3 : (t / 5 + i) % 3));
+        Realm_PlaceSprite(ri->parts[i], x, y, count > 0 && age >= 0);
     }
 }
 
 // ---------------- Yakuray: Uku Pacha
 static void Realm_YakurayScene(s32 t)
 {
+    // de vlammen gaan van buiten naar binnen aan, de laatste vlak voor de poort: beat in halve tellen
+    static const struct { u8 x, y, beat2; } sFlames[RI_FLAMES] =
+    {
+        {24, 138, 12}, {216, 136, 13}, {46, 144, 15}, {198, 144, 16}, {64, 146, 18}, {182, 146, 19}, {82, 148, 21}, {164, 148, 22},
+    };
     struct RealmIntro *ri = sRI;
-    s32 i, black, deep, gate, y, amp, sink, body, eyeL, eyeR;
+    s32 i, black, deep, gate, amp, sink, flicker;
     u16 night = RGB(0, 1, 5);
 
     black = 16 - (Realm_Ramp(t, RI_START, RI_BEAT(4) + 14) >> 4);
-    deep = Realm_Ramp(t, RI_BEAT(5), RI_BEAT(6) + 4) >> 4;
-    gate = (Realm_Ramp(t, RI_BEAT(9), RI_BEAT(9) + 10) * 6 + Realm_Ramp(t, RI_BEAT(12), RI_BEAT(12) + 8) * 6
-          + Realm_Ramp(t, RI_BEAT(14), RI_BEAT(14) + 8) * 4) >> 8;
+    deep = Realm_Ramp(t, RI_BEAT(4) + 16, RI_BEAT(6)) >> 4;
+    flicker = ((Sin((t * 23) & 0xFF, 5) + Sin((t * 37 + 50) & 0xFF, 4)) >> 3);   // vuurlicht beeft
+    gate = 0;   // elke vlam geeft een beetje licht
+    for (i = 0; i < RI_FLAMES; i++)
+        gate += Realm_Ramp(t, RI_BEAT(sFlames[i].beat2) / 2, RI_BEAT(sFlames[i].beat2) / 2 + 8) * 7 / 4;
+    gate = min(gate >> 8, 14);
+    if (gate > 4)
+        gate = min(max(gate + flicker, 0), 16);
     for (i = 0; i < 4; i++)
     {
-        if (i == 2)
+        if (i == 2)   // BG1 is hier leeg
             continue;
         if (gate == 0)
             Realm_BgPal(i, 0, 1, deep, night, black);
         else
-            Realm_BgPal(i, 1, 2, gate, RGB(26, 31, 31), max(Realm_Hit(t, 12, 14), Realm_Hit(t, 14, 16)) >> 6);
+            Realm_BgPal(i, 1, 2, gate, RGB(26, 31, 31), Realm_Hit(t, 12, 14) >> 6);
     }
     gPlttBufferFaded[0] = gPlttBufferFaded[5];
-    body = 15 - gate * 15 / 16;
-    Realm_MonPal(2 * 16, RGB(1, 2, 5), body, night, black);
-    // de ene kop wordt wakker op de kreet, de andere pas later
-    eyeL = Realm_Ramp(t, RI_BEAT(6) + 4, RI_BEAT(6) + 14);
-    eyeR = Realm_Ramp(t, RI_BEAT(8), RI_BEAT(8) + 10);
-    gPlttBufferFaded[2 * 16 + YAKURAY_EYE] = Tapu_Blend(RGB(1, 2, 5), RGB(31, 28, 10), eyeL >> 4);
-    gPlttBufferFaded[2 * 16 + YAKURAY_EYE + 1] = Tapu_Blend(RGB(1, 2, 5), RGB(31, 28, 10), eyeR >> 4);
-    i = 256 - Realm_Ramp(t, RI_BEAT(12), RI_BEAT(14));   // in het licht geen gloed meer
-    Realm_GlowPal(0, 28, 22, 5, (eyeL * i >> 8) * (220 + Cos((t * 4) & 0xFF, 36)) >> 8);
-    Realm_GlowPal(1, 28, 22, 5, (eyeR * i >> 8) * (220 + Cos((t * 4 + 90) & 0xFF, 36)) >> 8);
     for (i = 1; i < 16; i++)
+    {
         gPlttBufferFaded[OBJ_PLTT_ID(RI_OBJPAL_PART) + i] = Tapu_Blend(sRealmArt[ri->who].partPal[i], night, max(black, 8 - gate));
+        gPlttBufferFaded[OBJ_PLTT_ID(RI_OBJPAL_FLAME) + i] = sRealmPal_Flame[0][i];
+    }
+    gPlttBufferFaded[OBJ_PLTT_ID(RI_OBJPAL_SIL) + 1] = RGB(0, 1, 3);
 
     // de camera zakt langs de rotsen naar de bodem
-    sink = Realm_Ease(t, RI_BEAT(3), RI_BEAT(7));
+    sink = Realm_Ease(t, RI_BEAT(3), RI_BEAT(6));
     ri->vofs[2] = Realm_Lerp(0, 300, sink) & 0xFF;
     ri->vofs[0] = -Realm_Lerp(90, 0, sink);
-    ri->bg1 = (t >= RI_BEAT(6));
-    y = 62 + Sin((t * 3) & 0xFF, 2) - (Realm_Ease(t, RI_BEAT(12), RI_BEAT(13)) * 5 >> 8);
-    i = Realm_Ramp(t, RI_BEAT(14) + 8, RI_BEAT(16));
-    y -= (i * i >> 8) * 46 >> 8;
-    amp = 1 + (Realm_Hit(t, 9, 30) >> 6) + (Realm_Hit(t, 12, 36) >> 5) + (Realm_Hit(t, 14, 30) >> 5) + (i >> 4);
+    amp = 1 + (Realm_Hit(t, 9, 30) >> 6) + (Realm_Hit(t, 12, 36) >> 6);
     ri->lineMode = RI_LINES_WAVE;
     for (i = 0; i < DISPLAY_HEIGHT; i++)
     {
         u16 *line = &ri->lines[0][i * 6];
         s32 phase = i * 4 + t * 5;
-        line[0] = Sin(phase & 0xFF, amp);
-        line[1] = -y;
+        line[0] = 0;
+        line[1] = 0;
         line[2] = Sin((phase + 60) & 0xFF, amp / 2);
         line[3] = ri->vofs[2];
         line[4] = Sin((phase + 128) & 0xFF, amp);
@@ -751,18 +858,29 @@ static void Realm_YakurayScene(s32 t)
     }
     ri->hofs[0] = Sin((t * 2) & 0xFF, 1);
 
-    i = y + YAKURAY_EYE_L_Y;
-    Realm_PlaceSprite(ri->glow[0], YAKURAY_EYE_L_X - Sin((i * 4 + t * 5) & 0xFF, amp), i, eyeL > 0 && t < RI_BEAT(14));
-    i = y + YAKURAY_EYE_R_Y;
-    Realm_PlaceSprite(ri->glow[1], YAKURAY_EYE_R_X - Sin((i * 4 + t * 5) & 0xFF, amp), i, eyeR > 0 && t < RI_BEAT(14));
-
-    for (i = 0; i < RI_PARTS / 2; i++)   // zielen: uit de poort, in een steeds wijdere kring
+    for (i = 0; i < RI_FLAMES; i++)
     {
-        s32 age = t - RI_BEAT(9) - i * 9, a = age * 2 + i * 103, r = 12 + age * 2 / 3;
+        s32 age = t - RI_BEAT(sFlames[i].beat2) / 2;
+        Realm_PartFrame(ri->flames[i], RI_TILE_FLAME + ((t / 4 + i * 3) & 7) * 32);
+        Realm_PlaceSprite(ri->flames[i], sFlames[i].x, sFlames[i].y - 26 + max(0, 24 - age * 3), age >= 0);
+        if (ri->flames[i] != MAX_SPRITES)
+            gSprites[ri->flames[i]].oam.priority = 1;
+    }
+
+    // het vuurlicht werpt zijn schaduw in de poort: hij groeit en beeft mee met de vlammen
+    i = Realm_Ease(t, RI_BEAT(9), RI_BEAT(14));
+    {
+        s32 zoom = min(Realm_Lerp(130, 250, i) + flicker * 3, 256);
+        Realm_PlaceShadow(0, ARRAY_COUNT(sRealmBlocks_Yakuray), 122 + Sin((t * 3) & 0xFF, 2), 138 - (zoom * 62 >> 8), zoom, t >= RI_BEAT(9));
+        Realm_ShadowDepth(min(Realm_Ramp(t, RI_BEAT(9), RI_BEAT(11)) * 13 >> 8, 13));
+    }
+
+    for (i = 0; i < RI_PARTS / 2; i++)   // vlammetjes die loskomen en omhoog drijven
+    {
+        s32 from = i % RI_FLAMES, age = (t + i * 31) % 96;
         Realm_PartFrame(ri->parts[i], RI_TILE_SOUL + ((t / 6 + i) & 3) * 4);
-        if (ri->parts[i] != MAX_SPRITES)
-            gSprites[ri->parts[i]].oam.priority = (Sin(a & 0xFF, 16) > 0) ? 1 : 2;   // achter hem langs, dan ervoor
-        Realm_PlaceSprite(ri->parts[i], 122 + Cos(a & 0xFF, r), 76 + Sin(a & 0xFF, r / 2) - age / 8, age > 0);
+        Realm_PlaceSprite(ri->parts[i], sFlames[from].x + Sin((age * 4 + i * 60) & 0xFF, 6), sFlames[from].y - 40 - age,
+                          t >= RI_BEAT(sFlames[from].beat2) / 2 + 20 && age < 80);
     }
     for (; i < RI_PARTS; i++)   // luchtbellen
     {
@@ -770,12 +888,13 @@ static void Realm_YakurayScene(s32 t)
         Realm_PartFrame(ri->parts[i], RI_TILE_PART + (i & 1));
         Realm_PlaceSprite(ri->parts[i], (i * 83 + 11) % 232 + Sin((age * 4 + i * 30) & 0xFF, 5), 170 - age, TRUE);
     }
-    Realm_FadeOut(t, RI_BEAT(15), BLDCNT_EFFECT_DARKEN);
 }
 
 static void Realm_Scene(s32 t)
 {
-    if (sRI->who == RI_KUNTURAY)
+    if (t >= RI_ZOOM)
+        Realm_ZoomScene(t);
+    else if (sRI->who == RI_KUNTURAY)
         Realm_KunturayScene(t);
     else if (sRI->who == RI_PUMAKAY)
         Realm_PumakayScene(t);
@@ -836,8 +955,10 @@ static void Task_RealmIntro(u8 taskId)
         SetGpuReg(REG_OFFSET_BLDCNT, 0);
         SetGpuReg(REG_OFFSET_BLDY, 0);
         ResetSpriteData();
-        FREE_AND_SET_NULL(sRI);
         FadeScreenBlack();
+        SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP);   // het slot staat in mode 4
+        TRY_FREE_AND_SET_NULL(sRI->still);
+        FREE_AND_SET_NULL(sRI);
         DestroyTask(taskId);
         return;
     }

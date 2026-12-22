@@ -21,6 +21,7 @@
 #include "decompress.h"
 #include "task.h"
 #include "util.h"
+#include "fu_battle_ui.h"
 #include "gpu_regs.h"
 #include "battle_message.h"
 #include "pokedex.h"
@@ -44,9 +45,8 @@
 #define STAT_STAGE(battler, stat) (gBattleMons[battler].statStages[stat - 1])
 
 // Function Declarations
-static void ZMoveSelectionDisplayPpNumber(enum BattlerId battler);
 static void ZMoveSelectionDisplayPower(enum Move move, enum Move zMove);
-static void ZMoveSelectionDisplayMoveType(enum Move zMove, enum BattlerId battler);
+static void ZMoveSelectionDisplayInfo(enum Move move, enum Move zMove);
 
 // Const Data
 static const struct SignatureZMove sSignatureZMoves[] =
@@ -269,6 +269,8 @@ bool32 MoveSelectionDisplayZMove(enum Move zmove, enum BattlerId battler)
     gBattleStruct->zmove.viewing = TRUE;
     if (zmove != MOVE_NONE)
     {
+        FuUi_SetInfoOpen(TRUE);
+        FuUi_SetMoveSlot(0, GetBattleMoveType(zmove));
         // Clear move slots
         for (i = 0; i < MAX_MON_MOVES; ++i)
         {
@@ -377,8 +379,7 @@ bool32 MoveSelectionDisplayZMove(enum Move zmove, enum BattlerId battler)
         }
         BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MOVE_NAME_1);
 
-        ZMoveSelectionDisplayPpNumber(battler);
-        ZMoveSelectionDisplayMoveType(zmove, battler);
+        ZMoveSelectionDisplayInfo(move, zmove);
         MoveSelectionCreateCursorAt(0, 0);
         return TRUE;
     }
@@ -402,33 +403,14 @@ static void ZMoveSelectionDisplayPower(enum Move move, enum Move zMove)
     }
 }
 
-static void ZMoveSelectionDisplayPpNumber(enum BattlerId battler)
+static void ZMoveSelectionDisplayInfo(enum Move move, enum Move zMove) // FU: inforegel
 {
-    u8 *txtPtr;
+    u32 power = 0;
 
-    if (gBattleResources->bufferA[battler][2] == TRUE) // Check if we didn't want to display pp number
-        return;
-
-    SetPPNumbersPaletteInMoveSelection(battler);
-    txtPtr = ConvertIntToDecimalStringN(gDisplayedStringBattle, 1, STR_CONV_MODE_RIGHT_ALIGN, 2);
-    *(txtPtr)++ = CHAR_SLASH;
-    ConvertIntToDecimalStringN(txtPtr, 1, STR_CONV_MODE_RIGHT_ALIGN, 2);
-    BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_PP_REMAINING);
-}
-
-static void ZMoveSelectionDisplayMoveType(enum Move zMove, enum BattlerId battler)
-{
-    u8 *txtPtr, *end;
-    enum Type zMoveType = GetBattleMoveType(zMove);
-
-    txtPtr = StringCopy(gDisplayedStringBattle, gText_MoveInterfaceType);
-    *(txtPtr)++ = EXT_CTRL_CODE_BEGIN;
-    *(txtPtr)++ = EXT_CTRL_CODE_FONT;
-    *(txtPtr)++ = FONT_NORMAL;
-
-    end = StringCopy(txtPtr, gTypesInfo[zMoveType].name);
-    PrependFontIdToFit(txtPtr, end, FONT_NORMAL, WindowWidthPx(B_WIN_MOVE_TYPE) - 25);
-    BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MOVE_TYPE);
+    if (GetMoveCategory(move) != DAMAGE_CATEGORY_STATUS)
+        power = zMove >= MOVE_CATASTROPIKA ? GetMovePower(zMove) : GetZMovePower(move);
+    FuUi_SetEffectiveness(NULL, FU_EFF_NEUTRAL);
+    FuUi_DrawMoveInfo(GetBattleMoveType(zMove), GetMoveCategory(move), power, 1, 1);
 }
 
 #define Z_EFFECT_BS_LENGTH  5

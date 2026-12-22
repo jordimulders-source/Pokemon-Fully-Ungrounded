@@ -34,6 +34,7 @@
 #include "heal_location.h"
 #include "io_reg.h"
 #include "item.h"
+#include "jukebox.h"
 #include "item_icon.h"
 #include "line_break.h"
 #include "link.h"
@@ -1236,7 +1237,7 @@ void Overworld_PlaySpecialMapMusic(void)
             music = (IS_FRLG ? MUS_RG_SURF : MUS_SURF);
     }
 
-    music = GetNightMusicFromTrack(music);
+    music = Jukebox_OverrideMusic(GetNightMusicFromTrack(music));
 
     if (music != GetCurrentMapMusic())
         PlayNewMapMusic(music);
@@ -1266,14 +1267,14 @@ static void TransitionMapMusic(void)
     {
         u16 newMusic = GetWarpDestinationMusic();
         u16 currentMusic = GetCurrentMapMusic();
-        if (newMusic != MUS_ABNORMAL_WEATHER && newMusic != MUS_NONE)
+        if (gJukeboxSong == 0 && newMusic != MUS_ABNORMAL_WEATHER && newMusic != MUS_NONE)
         {
             if (currentMusic == MUS_UNDERWATER || currentMusic == (IS_FRLG ? MUS_RG_SURF : MUS_SURF))
                 return;
             if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
                 newMusic = (IS_FRLG ? MUS_RG_SURF : MUS_SURF);
         }
-        newMusic = GetNightMusicFromTrack(newMusic);
+        newMusic = Jukebox_OverrideMusic(GetNightMusicFromTrack(newMusic));
         if (newMusic != currentMusic)
         {
             if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE))
@@ -1287,8 +1288,9 @@ static void TransitionMapMusic(void)
 void Overworld_ChangeMusicToDefault(void)
 {
     u16 currentMusic = GetCurrentMapMusic();
-    if (currentMusic != GetCurrLocationDefaultMusic())
-        FadeOutAndPlayNewMapMusic(GetCurrLocationDefaultMusic(), 8);
+    u16 newMusic = Jukebox_OverrideMusic(GetCurrLocationDefaultMusic());
+    if (currentMusic != newMusic)
+        FadeOutAndPlayNewMapMusic(newMusic, 8);
 }
 
 void Overworld_ChangeMusicTo(u16 newMusic)
@@ -1308,7 +1310,7 @@ u8 GetMapMusicFadeoutSpeed(void)
 void TryFadeOutOldMapMusic(void)
 {
     u16 currentMusic = GetCurrentMapMusic();
-    u16 warpMusic = GetNightMusicFromTrack(GetWarpDestinationMusic());
+    u16 warpMusic = Jukebox_OverrideMusic(GetNightMusicFromTrack(GetWarpDestinationMusic()));
     if (FlagGet(FLAG_DONT_TRANSITION_MUSIC) != TRUE && warpMusic != currentMusic)
         FadeOutMapMusic(GetMapMusicFadeoutSpeed());
 }
@@ -1792,6 +1794,7 @@ void CB2_Overworld(void)
     if (fading)
         SetVBlankCallback(NULL);
     OverworldBasic();
+    Jukebox_RestartIfEnded();
     if (fading)
     {
         SetFieldVBlankCallback();
@@ -1835,6 +1838,7 @@ void CB2_NewGame(void)
 {
     FieldClearVBlankHBlankCallbacks();
     StopMapMusic();
+    gJukeboxSong = 0;
     ResetSafariZoneFlag_();
     NewGameInitData();
     ResetInitialPlayerAvatarState();
@@ -2020,6 +2024,7 @@ void CB2_ContinueSavedGame(void)
 
     FieldClearVBlankHBlankCallbacks();
     StopMapMusic();
+    gJukeboxSong = 0;
     ResetSafariZoneFlag_();
     if (gSaveFileStatus == SAVE_STATUS_ERROR)
         ResetWinStreaks();

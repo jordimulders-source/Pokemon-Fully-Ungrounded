@@ -1,0 +1,46 @@
+# Presentatie: de game mooier en origineler maken
+
+Gestart 22 dec. Uitgangspunten van Jordi: "3d 60fps etc gaan we niet doen. Ik wil ook zo weinig mogelijk dingen doen waar we Gemini voor nodig hebben. Voor veel dingen hebben we eerst maps en misschien nieuwe tilesets nodig ook, dus dat komt nog".
+
+| Onderdeel | Jordi (22 dec) | Stand |
+|---|---|---|
+| Gevechtsinterface | "ook tof, misschien goede om mee te beginnen, iets andere layout van alle menus etc" | richting B (donker) zit in de ROM (v0.0.1701); goedgekeurd (Jordi: "Ik ben tevreden") |
+| Menu's (Pokédex, tas, team, enz.) | "pokedex, bag etc ook allemaal een andere layout geven, het moet echt als een nieuwe game voelen" | schetsen ronde 1 wachten op Jordi |
+| Gevechtsachtergronden per gebied | "wil ik zeker doen, gebaseerd ook op onze maps" | wacht op kaarten/tilesets |
+| Achtergronden die leven (dag/avond/nacht, wolken, water, spiegeling) | "leuk zolang het niet teveel afleidt" | na de achtergronden |
+| Arena's voor gyms en legendaries | "ook tof" | later |
+| Eigen titelscherm en game-intro | "kunnen we ook vast aan werken, plus game intro" | nog te beginnen; heeft geen kaarten nodig |
+
+Voorgesteld door Claude, nog geen reactie van Jordi: lichten die 's nachts gloeien, mist/zonnestralen/wolkenschaduwen, bewegende wereld, één groot moment per gebied, cutscenes met grote beelden, portretten, eigen Pokédex/tas/teamscherm.
+
+## Gevechtsinterface
+- **Ronde 1** (`interface/r1/`, `overzicht.png`, script `maak.py`): schetsen op 240×160 met de echte fonts over een echt gevecht. Nog niets in de code.
+  - **A, weefsel:** crème vakken met een geweven rand, wijnrood; acties 2×2, moves 2×2 met een typekleur en PP bij elke move.
+  - **B, strak donker:** donkere schuine balken tegen de schermrand; acties op één rij, moves als knoppen in de typekleur.
+  - **C, Emerald opgefrist:** groen/wit; grote Battle-knop, moves als lijst met type, categorie, power en accuracy ernaast.
+  - Layout en stijl zijn los te combineren.
+- **Jordi over ronde 1 (22 dec):** "Ik houd van kleur dus vind die zwarte tof. Vind het op zich wel intuïtief, maar wel als je Pokemon kennis hebt. Wat heb je nog als suggestie om het type te tonen. En qua font? Deze behouden, of andere suggesties?" → verder met B.
+- **Ronde 2** (`interface/r2/`, `types.png`, `fonts.png`, `maak.py`), schetsen, wacht op Jordi:
+  - Type: **1** symbool + PP op elke knop; **2** naamplaatje en PP van de gekozen move rechts; **3** symbool op elke knop + regel erboven met type, categorie, power en PP (advies Claude).
+  - Font: **a** huidig; **b** vet (automatisch verdikt: m en w lopen dicht, moeten met de hand opnieuw); **c** vette hoofdletters (ook M en N lopen dicht).
+  - Symbolen: `graphics/battle_interface/<type>_indicator.png` (8×8); Cosmic heeft er nog geen.
+- **Ronde 3, in de ROM** (`interface/r3/`): Jordi koos het symbool plus de inforegel met de fontmix ("a wel het netst he qua font"). Daarna dun op de knoppen gekozen ("vet is juist minder netjes voor mijn gevoel"); schakelaar: `FU_BUTTON_FONT_BOLD` in `include/fu_battle_ui.h`. Code `src/fu_battle_ui.c`, graphics `tools/grounded/gevechtsinterface.py`. Later dezelfde stijl voor tas, team en startmenu.
+- **L schakelt alle move-info** (v0.0.1704, Jordi: "clean kan maken", "zeker niet dubbelop"): standaard alleen vier hoge moveknoppen; L toont inforegel + vak met accuracy en uitleg en verbergt het L-knopje.
+- **Techniek (vooraf genoteerd):** het menuvak onderin blijft 48 px hoog (de rugsprites eindigen daar). Bij de bouw nog na te gaan: genoeg BG-paletten voor vier typekleuren tegelijk (A, B), dubbelgevechten (vier HP-balken), status- en balicoontjes, de L-knop met move-info.
+
+## DJ Rotoms jukebox (22 dec, in de ROM)
+- **Jordi, letterlijk:** "een DJ Rotom jukebox mode toevoegen in het menu. Liefste dat je dan een weergave hebt met een blije DJ Rotom en dat je vanuit daar kan kiezen welke miziek je wil luisteren. Mogelijk dat we dan in de game unlockable muziek toevoegen oid".
+- **Scherm (Claude):** JUKEBOX in het startmenu, altijd beschikbaar. Links DJ Rotom (zijn eigen twee frames, niets nieuw getekend), rechts de lijst. Hij danst op de maat van het nummer, de dansvloer wisselt per tel van kleur en de equalizer achter hem volgt de echte geluidskanalen. Staat de muziek stil, dan staat hij stil. Video: `interface/jukebox/jukebox.mp4`.
+- **Bediening:** omhoog/omlaag nummer, links/rechts (of L/R) categorie, A afspelen of stoppen, B terug. Een gekozen nummer speelt door tijdens het rondlopen, ook na warps en op de fiets (Jordi, 22 dec: "Ja laat doorspelen tijdens rondlopen"); gevechten en scènes houden hun eigen muziek, daarna gaat het nummer verder vanaf het begin. Stoppen = de muziek van de kaart terug. Na opnieuw opstarten staat de jukebox uit.
+- **Lijst:** 131 nummers in Sielo, Battles, Towns, Routes, Places en Events. Van de eigen schetsen alleen de versie die nog in de race is (Trainer A en B, Realm Trio F, Mamallpa `_b`). Namen van de schetsen zijn werknamen van Claude.
+- **Vrij te spelen nummers:** kan al (een flag per nummer; op slot staat er "???"), nog bij geen enkel nummer gebruikt. Jordi (22 dec): "platen vinden in de wereld, maar werken we pas later uit, voor nu alles beschikbaar".
+- **Code:** `src/jukebox.c`; liedlijst en graphics `tools/grounded/jukebox.py` (nieuw nummer = regel erbij, script draaien).
+
+## Menu's
+- **Ronde 1** (`interface/menus_r1/`, `maak.py`), schetsen, wacht op Jordi. Zelfde stijl als het gevecht; elk scherm krijgt een eigen kleur (Pokédex rood, team groen, tas oranje, status blauw).
+  - Startmenu: **1** schuine balken rechts; **2** knoppen onderin zoals in het gevecht.
+  - Tas: **1** lijst met de vakken als iconen links; **2** raster met itemiconen.
+  - Team: **1** zes kaarten 2x3; **2** lijst links met de gekozen Pokémon groot rechts.
+  - Pokédex: **1** lijst met iconen en de grote sprite; **2** raster met iconen (gezien maar niet gevangen = schim).
+  - Pokédexpagina: info en stats (stats, abilities, evoluties). Statusscherm: stats, ability, item en moves op één scherm.
+  - Advies Claude: Start 1, Tas 1, Team 2, Pokédex 1.

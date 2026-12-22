@@ -210,6 +210,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .breakable = TRUE,
     },
 
+    [ABILITY_REAP_AND_SOW] = // FU: Mamallpa (Jordi, 22 dec: "Reap and Sow en Return to Earth")
+    {
+        .name = _("Reap and Sow"),
+        .description = COMPOUND_STRING("Attackers share the pain."),
+        .aiRating = 9,
+    },
+
     [ABILITY_CONTACT_MINE] = // FU: Pincurchin (regional)
     {
         .name = _("Contact Mine"),

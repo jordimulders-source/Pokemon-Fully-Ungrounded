@@ -28,6 +28,7 @@
 #include "list_menu.h"
 #include "load_save.h"
 #include "mail.h"
+#include "jukebox.h"
 #include "main.h"
 #include "match_call.h"
 #include "menu.h"
@@ -4324,7 +4325,7 @@ void ForcePlayerOntoBike(void)
     if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_ON_FOOT)
         SetPlayerAvatarTransitionFlags(PLAYER_AVATAR_FLAG_ACRO_BIKE);
     Overworld_SetSavedMusic(IS_FRLG ? MUS_RG_CYCLING : MUS_CYCLING);
-    Overworld_ChangeMusicTo(IS_FRLG ? MUS_RG_CYCLING : MUS_CYCLING);
+    Overworld_ChangeMusicTo(Jukebox_OverrideMusic(IS_FRLG ? MUS_RG_CYCLING : MUS_CYCLING));
 }
 
 bool8 IsPlayerNotInTrainerTowerLobby(void)

@@ -6937,10 +6937,10 @@ static const u16 sHauntflareEggMoveLearnset[] = {
 static const u16 sGengasEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sRuffletRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sRuffletRegionalEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sHarpiaryEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sHarpiaryEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sOddishRegionalEggMoveLearnset[] = {
@@ -7042,10 +7042,10 @@ static const u16 sPoliwhirlRegionalEggMoveLearnset[] = {
 static const u16 sPoliwrathRegionalEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sHitmonleeRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sHitmonleeRegionalEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sHitmonchanRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sHitmonchanRegionalEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sRotomDjEggMoveLearnset[] = {
@@ -7066,7 +7066,7 @@ static const u16 sPumakayEggMoveLearnset[] = {
 static const u16 sYakurayEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sMamallpaEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sMamallpaEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 #endif //P_FU_SOORTEN

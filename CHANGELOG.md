@@ -7703,3 +7703,99 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1692] - Realm Trio-thema: versies E en F (22 dec)
 - E (song 635 `MUS_FU_VS_TRIO_E`): de stukken van D met doorlopende bas en pauken, na Jordi over D: "Het zijn leuke stukken, maar het voelt niet echt als een geheel meer". Afgekeurd: "Aan het einde van de intro komt er dus een stuk elektrische gitaar maar die kapt gelijk af naar alleen een baslijn. Dat is een beetje een drop teasen die uitblijft. Schrap alles na de intro en begin opnieuw".
 - F (song 636 `MUS_FU_VS_TRIO_F`, `trio_theme.py f`): intro ongewijzigd, alles daarna nieuw; het gitaarloopje van de intro landt direct in een vol gitaarrefrein. 0 overlopen, piek 115/127. Preview `fu_vs_trio_nieuw_f.mp3`. Wacht op Jordi.
+
+### [v.0.0.1693] - Rufflet-lijn (regional): Harpiary met Iron Talons in de ROM, lore en Pokédex
+- Jordi: "Harpiary moet een unieke build tov Braviary zijn, maar idd zelfde stat totaal. Verder prima, bedenk jij maar lore". In de ROM en de battle sim: Keen Eye / Sheer Force → Tough Claws / Stakeout, lv 34, Eaglet / Iron Talon, maten, technische velden, lore en Pokédex.
+- Stats Harpiary nu een trage, gepantserde beuker: 80/135/115/40/85/55 (HP/Atk/Def/SpA/SpD/Spe, 510). Stats, learnsets, TM's en egg moves staan als `// VOORLOPIG` (`POKEMON.md` → Rufflet-lijn).
+- Nieuwe signature **Iron Talons** (Steel, fysiek, 65, 100%, 10 PP; dubbele kracht op de helft van de HP of lager; test `fu_iron_talons.c`) met eigen animatie r1: vier stalen klauwen grijpen, en knijpen door als de kracht verdubbelt. Wacht op Jordi.
+
+### [v.0.0.1694] - Presentatie: plan en gevechtsinterface ronde 1 (schetsen)
+- Jordi wil de game mooier en origineler maken zonder 3D/60 fps en met zo weinig mogelijk Gemini; besluiten en volgorde in `docs/concept/PRESENTATIE.md` (achtergronden per gebied op basis van onze kaarten, arena's, eigen interface, titelscherm en game-intro).
+- Gevechtsinterface ronde 1: drie richtingen als schets (`docs/concept/interface/r1/`): A weefsel, B strak donker, C Emerald opgefrist. Wacht op Jordi; nog niets in de code.
+
+### [v.0.0.1695] - Bicycle Kick r2: Hitmonlee blijft stilstaan
+- Jordi: "Bicycle kick liever met een stilstaande hitmonlee". Hij springt niet meer zelf; zijn schoppende been (uit zijn frontsprite) haalt om op het doelwit en trekt een boog van vuur. Opnames: `docs/concept/moves/bicycle_kick/r2/`.
+
+### [v.0.0.1696] - Gevechtsintro's Realm Trio r2: zonder de Pokémon in beeld
+- Jordi: "De sprites in de intros zien er klunzig uit" / "Nee de sprites überhaupt moeten eruit". Kunturay, Pumakay en Yakuray zijn uit hun intro's; de wereld, het licht, een schaduw (Kunturay) en ogen (Pumakay, Yakuray) doen het werk.
+- Video's `docs/concept/intros/<naam>/r2/`. Wacht op Jordi.
+
+### [v.0.0.1697] - Battle! Trainer, ronde 6: het hele nummer uit de intro gevormd
+- Jordi over ronde 5: "Na de intro lijkt het een heel ander nummer te worden"; "te whimsical. Net Banjo game muziek [...] niet echt trainer battles".
+- Intro van 4 naar 10 maten: de eerste 4 ongewijzigd, dan een tweede slagwerklijn (2 maten) en trompetten in akkoorden op het intromotief (4 maten), daarna het hoofdthema.
+- Alle delen komen uit de intro (motief, groove, loop); één tempo; alleen klanken uit de intro plus trombone. **A** (624) 188 bpm, **B** (625) 172 bpm. Opbouw en tijden: `docs/concept/muziek/TRAINER_BATTLE.md` §16.
+
+### [v.0.0.1698] - Rufflet-lijn (regional) helemaal compleet
+- Jordi: "Close Combat wel, verder prima". Harpiary leert Close Combat via TM; stats, learnsets, TM's en de animatie van Iron Talons akkoord. In de ROM en de battle sim, geen `// VOORLOPIG` meer.
+
+### [v.0.0.1699] - Hitmonlee en Hitmonchan (regional): helemaal compleet
+- Jordi: "Animaties goedgekeurd, rest akkoord, zet maar in de ROM". Pokédex, learnsets (Bicycle Kick en Ice Breaker op lv 44) en TM's (29 en 31) in de ROM en de battle sim; Tyrogue op lv 20 en de maten akkoord. Egg moves via Tyrogue.
+
+### [v.0.0.1700] - Gevechtsinterface: richting B gekozen, ronde 2 (type en font, schetsen)
+- Jordi: "Ik houd van kleur dus vind die zwarte tof." Drie manieren om het type te tonen (symbool per knop, naamplaatje, symbool + inforegel) en drie fonts (huidig, vet, vette hoofdletters) in `docs/concept/interface/r2/`. Nog niets in de code.
+
+### [v.0.0.1701] - Gevechtsinterface: eigen, donkere interface in de ROM
+- Jordi: "Ja, bouw het symbool plus inforegel met die fontmix, a wel het netst he qua font".
+- **Actiemenu:** vier gekleurde knoppen op een rij (Battle, Pokémon, Bag, Run); links/rechts (of omhoog/omlaag) erdoorheen, B naar Run blijft.
+- **Moves:** elke knop in de kleur van het type met het typesymbool; erboven een inforegel met type, categorie, power, effectiviteit (groen/rood) en PP (kleurt bij weinig PP). Nieuw symbool voor Cosmic (ringplaneet).
+- **Healthboxes:** donkere vakken tegen de schermrand, HP-balk van 48 naar 96 pixels, exp-balk over de hele onderrand, status tussen naam en level. In dubbelgevechten wisselt Start nog steeds tussen balk en cijfers.
+- Berichten, ja/nee, level-up en move-info (L) in dezelfde stijl; ook evolutie, ei uitbroeden en ruilen (zelfde tekstvak).
+- **Font:** vet op de knoppen, het gewone font voor de rest. Omschakelen: `FU_BUTTON_FONT_BOLD` in `include/fu_battle_ui.h`; beide in `docs/concept/interface/r3/knopfont_vet_en_dun.png`.
+- Code: `src/fu_battle_ui.c`; graphics en fonts uit `tools/grounded/gevechtsinterface.py`. Geldt ook voor de battle sim.
+
+### [v.0.0.1702] - Gevechtsinterface: dun font op de knoppen
+- Jordi: "Nee vet is juist minder netjes voor mijn gevoel". `FU_BUTTON_FONT_BOLD` staat nu op `FALSE`: overal het gewone font (a).
+
+### [v.0.0.1703] - Revelation Dance per type goedgekeurd
+- Jordi: "Akkoord". De Oricorio-dansen zijn helemaal af. Alleen documenten.
+
+### [v.0.0.1704] - Gevechtsinterface: L schakelt alle move-info
+- Jordi: "Het moet slim blijven en zeker niet dubbelop", "Ik zou die hele balk dan triggerable willen maken. Dat wanneer je die info niet nodig hebt dat je het clean kan maken", "zodra je dan op l hebt gedrukt verdwijnt ook de l move info op dat moment".
+- **Standaard dicht:** alleen de vier moveknoppen, nu hoger zodat ze de hele strook vullen.
+- **L:** inforegel (type, categorie, power, effectiviteit, PP) en het vak met accuracy en uitleg verschijnen samen, het L-knopje verdwijnt meteen. Nog eens L (of B) maakt alles weer schoon. Categorie en power staan niet meer dubbel; het vak is een rij lager.
+- A kiest de move nu ook als de info open staat (eerst sloot A alleen het vak). In dubbelgevechten blijft de inforegel dan staan bij het kiezen van een doel, met de effectiviteit per doel.
+- Beeld: `docs/concept/interface/r3/L_dicht_en_open.png`.
+
+### [v.0.0.1705] - Mamallpa: voorstellen ronde 2
+- Jordi: "Three realms ook meh, laten we iets meer de Pachamama lore kant op gaan". Nieuwe voorstellen voor ability, signature move, lore en Pokédex in `POKEMON.md` → Mamallpa. Alleen documenten.
+
+### [v.0.0.1706] - DJ Rotom compleet, en DJ Rotoms jukebox in het startmenu
+- Jordi: "Pokedex A, want hij wil zeker requests." Tekst A is definitief; DJ Rotom heeft geen `// VOORLOPIG` meer.
+- **Jukebox** (JUKEBOX in het startmenu): DJ Rotom danst op de maat, met een dansvloer die per tel van kleur wisselt en een equalizer die de echte geluidskanalen volgt. 131 nummers in zes categorieën (Sielo, Battles, Towns, Routes, Places, Events); A speelt of stopt, B gaat terug en zet de muziek van de kaart weer aan.
+- Nummers kunnen achter een flag ("???"), nog nergens gebruikt. Nieuw nummer: regel in `tools/grounded/jukebox.py`. Details en open vragen: `docs/concept/PRESENTATIE.md`.
+- Startmenu met negen regels past nu in beeld (vak zonder witruimte boven en onder).
+- Ungrounded nagekeken: de Rotom-apparaten werken daar wel; de fout ontstond pas door een latere expansion-versie. Niets gewijzigd.
+
+### [v.0.0.1707] - Jukebox speelt door tijdens het rondlopen
+- Jordi: "Ja laat doorspelen tijdens rondlopen, platen vinden in de wereld, maar werken we pas later uit, voor nu alles beschikbaar."
+- Een gekozen nummer blijft spelen na het sluiten van de jukebox: ook na warps, op de fiets en bij surfen. Gevechten en scènes houden hun eigen muziek; daarna begint het nummer opnieuw. Stoppen in de jukebox zet de muziek van de kaart weer aan.
+- Platen vinden staat in `TODO.md` voor later.
+
+### [v.0.0.1708] - Mamallpa: compleet
+- Jordi: "Reap and Sow en Return to Earth, rest akkoord, behalve het effect van return to earth, voelt wat zwakjes voor een Arceus type Pokemon". Alle akkoord bevonden data in de ROM en de battle sim; geen `// VOORLOPIG` meer.
+- Nieuwe ability **Reap and Sow** (`ABILITY_REAP_AND_SOW`): wie haar met een aanval raakt verliest 1/4 van de schade die hij deed, ook zonder contact.
+- Nieuwe move **Return to Earth** (`EFFECT_RETURN_TO_EARTH`), met een sterker effect dan het voorstel: Ground, special, 120, raakt ook Flying-types en zwevers; na een KO heelt ze 1/2 van haar HP en komt een uitgeschakelde teamgenoot terug met 1/2 HP. Effect en animatie r1 (`docs/concept/moves/return_to_earth/r1/`) wachten op Jordi. De AI kent beide gevolgen.
+- Tests: `test/battle/grounded/fu_mamallpa.c`.
+
+### [v.0.0.1709] - Menu's: schetsen ronde 1
+- Jordi over de gevechtsinterface: "Ja ziet er netjes uit, goed gecentreerd, niks buiten het scherm. Ik ben tevreden." En: "We gaan pokedex, bag etc ook allemaal een andere layout geven, het moet echt als een nieuwe game voelen".
+- Schetsen op 240x160 met de echte fonts, sprites en iconen: startmenu, tas, team en Pokédex in twee layouts, Pokédexpagina (info en stats) en statusscherm. Elk scherm heeft de kleur van zijn knop. `docs/concept/interface/menus_r1/` (`vel_1.png`, `vel_2.png`). Nog niets in de code.
+
+### [v.0.0.1710] - Mamallpa: Return to Earth zonder heal, rug iets lager
+- Jordi: "too much for return to earth, doe maar alleen de revive en geen heal. Mamallpa klein beetje naar beneden nog". Return to Earth geeft na een KO alleen nog een uitgeschakelde teamgenoot terug met 1/2 HP; is er geen, dan is het een gewone aanval. De rugsprite staat 4 pixels lager, zodat hij niet meer boven het tekstvak zweeft.
+
+### [v.0.0.1711] - Gevechtsintro's Realm Trio r3: schaduwen en een inzoom
+- Jordi over r2: "De achtergronden zijn top, het idee met de schaduw van Kunturay is top, alleen het mist iets. De ogen passen niet echt." Richting: "een stuk achtergrond (...) waar dingen gebeuren, bijv de vlammen bij Yakuray en dat er dan een schaduw of een extreme inzoom ofzo is naar een gevechtstransitie", zonder "assets die knullig getekend zijn en niet lijken".
+- Achtergronden gelijk, ogen eruit. Kunturay: zijn schaduw schiet over de wolken naar de zon. Pumakay: stap voor stap groeit het bos naar je toe, dan valt zijn schaduw erover. Yakuray: blauwe vlammen gaan een voor een aan en werpen zijn schaduw in de poort.
+- Slot bij alle drie: extreme inzoom, de schaduw in. Schaduwen = omtrek van de gekozen modellen.
+- Nog steeds 6 seconden op het thema. Video's in `docs/concept/intros/<naam>/r3/`.
+
+### [v.0.0.1712] - Mamallpa: animatie en rug goedgekeurd
+- Jordi: "Ik bedoelde de rug, animatie is goed zo". Return to Earth r1 en de lagere rug zijn definitief; Mamallpa is af. Alleen documenten.
+
+### [v.0.0.1713] - Gevechtsintro's Realm Trio goedgekeurd
+- Jordi over r3: "Ja super nice".
+
+### [v.0.0.1714] - Sielo-muziek: vier nummers afgekeurd, Altiplano zonder intro
+- Jordi: "alleen altiplano na 9 sec, Keccles en Mamallpa zijn goed". La Paz, Samba, Reggaeton Gang en Battle! Wild Sielo zijn uit de jukebox (songs staan nog in de ROM, nergens gebruikt).
+- Altiplano (612) begint nu meteen bij het goede deel: de intro van 4 maten is eruit, de rest is noot voor noot gelijk.

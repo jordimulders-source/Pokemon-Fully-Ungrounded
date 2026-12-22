@@ -1,4 +1,5 @@
 #include "global.h"
+#include "jukebox.h"
 #include "bike.h"
 #include "event_object_movement.h"
 #include "field_player_avatar.h"
@@ -1282,7 +1283,7 @@ void GetOnOffBike(u8 transitionFlags)
         EndORASDowsing();
         SetPlayerAvatarTransitionFlags(transitionFlags);
         Overworld_SetSavedMusic(IS_FRLG ? MUS_RG_CYCLING : MUS_CYCLING);
-        Overworld_ChangeMusicTo(IS_FRLG ? MUS_RG_CYCLING : MUS_CYCLING);
+        Overworld_ChangeMusicTo(Jukebox_OverrideMusic(IS_FRLG ? MUS_RG_CYCLING : MUS_CYCLING));
     }
 }
 

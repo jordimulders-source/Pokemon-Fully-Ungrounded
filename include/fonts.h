@@ -26,6 +26,10 @@ extern const u16 gFontSmallNarrowerLatinGlyphs[];
 extern const u8 gFontShortNarrowLatinGlyphWidths[];
 extern const u16 gFontShortNarrowLatinGlyphs[];
 extern const u8 gFontShortNarrowerLatinGlyphWidths[];
+extern const u16 gFontFuBoldLatinGlyphs[]; // FU
+extern const u8 gFontFuBoldLatinGlyphWidths[];
+extern const u16 gFontFuBoldNarrowLatinGlyphs[];
+extern const u8 gFontFuBoldNarrowLatinGlyphWidths[];
 extern const u16 gFontShortNarrowerLatinGlyphs[];
 
 #endif // GUARD_FONTS_H

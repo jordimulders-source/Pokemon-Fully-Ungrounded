@@ -42,6 +42,11 @@ static void DecompressGlyph_Narrower(u16, bool32);
 static void DecompressGlyph_SmallNarrower(u16, bool32);
 static void DecompressGlyph_ShortNarrow(u16, bool32);
 static void DecompressGlyph_ShortNarrower(u16, bool32);
+static u16 FontFunc_FuBold(struct TextPrinter *);
+static u16 FontFunc_FuBoldNarrow(struct TextPrinter *);
+static void DecompressGlyph_FuBold(u16, const u16 *, const u8 *);
+static u32 GetGlyphWidth_FuBold(u16, bool32);
+static u32 GetGlyphWidth_FuBoldNarrow(u16, bool32);
 static u32 GetGlyphWidth_Small(u16, bool32);
 static u32 GetGlyphWidth_Normal(u16, bool32);
 static u32 GetGlyphWidth_Short(u16, bool32);
@@ -87,6 +92,8 @@ static const struct GlyphWidthFunc sGlyphWidthFuncs[] =
     { FONT_SMALL_NARROWER, GetGlyphWidth_SmallNarrower },
     { FONT_SHORT_NARROW,   GetGlyphWidth_ShortNarrow },
     { FONT_SHORT_NARROWER, GetGlyphWidth_ShortNarrower },
+    { FONT_FU_BOLD,        GetGlyphWidth_FuBold },
+    { FONT_FU_BOLD_NARROW, GetGlyphWidth_FuBoldNarrow },
 };
 
 struct
@@ -269,6 +276,28 @@ static const struct FontInfo sFontInfos[] =
         .color.accent = 1,
         .color.shadow = 3,
     },
+    [FONT_FU_BOLD] = {
+        .fontFunction = FontFunc_FuBold,
+        .maxLetterWidth = 8,
+        .maxLetterHeight = 16,
+        .letterSpacing = 0,
+        .lineSpacing = 0,
+        .color.foreground = 2,
+        .color.background = 1,
+        .color.accent = 1,
+        .color.shadow = 3,
+    },
+    [FONT_FU_BOLD_NARROW] = {
+        .fontFunction = FontFunc_FuBoldNarrow,
+        .maxLetterWidth = 7,
+        .maxLetterHeight = 16,
+        .letterSpacing = 0,
+        .lineSpacing = 0,
+        .color.foreground = 2,
+        .color.background = 1,
+        .color.accent = 1,
+        .color.shadow = 3,
+    },
 };
 
 static const u8 sMenuCursorDimensions[][2] =
@@ -287,6 +316,8 @@ static const u8 sMenuCursorDimensions[][2] =
     [FONT_SMALL_NARROWER] = { 8,   8 },
     [FONT_SHORT_NARROW]   = { 8,  14 },
     [FONT_SHORT_NARROWER] = { 8,  14 },
+    [FONT_FU_BOLD]        = { 8,  15 },
+    [FONT_FU_BOLD_NARROW] = { 8,  15 },
 };
 
 // these three arrays are most for readability, ie instead of returning a magic number 8
@@ -1161,6 +1192,26 @@ static u16 FontFunc_ShortNarrower(struct TextPrinter *textPrinter)
     return RenderText(textPrinter);
 }
 
+static u16 FontFunc_FuBold(struct TextPrinter *textPrinter)
+{
+    if (textPrinter->hasFontIdBeenSet == FALSE)
+    {
+        textPrinter->fontId = FONT_FU_BOLD;
+        textPrinter->hasFontIdBeenSet = TRUE;
+    }
+    return RenderText(textPrinter);
+}
+
+static u16 FontFunc_FuBoldNarrow(struct TextPrinter *textPrinter)
+{
+    if (textPrinter->hasFontIdBeenSet == FALSE)
+    {
+        textPrinter->fontId = FONT_FU_BOLD_NARROW;
+        textPrinter->hasFontIdBeenSet = TRUE;
+    }
+    return RenderText(textPrinter);
+}
+
 void TextPrinterInitDownArrowCounters(struct TextPrinter *textPrinter)
 {
     if (gTextFlags.autoScroll == 1)
@@ -1612,6 +1663,12 @@ static u16 RenderText(struct TextPrinter *textPrinter)
             break;
         case FONT_SHORT_NARROWER:
             DecompressGlyph_ShortNarrower(currChar, textPrinter->japanese);
+            break;
+        case FONT_FU_BOLD:
+            DecompressGlyph_FuBold(currChar, gFontFuBoldLatinGlyphs, gFontFuBoldLatinGlyphWidths);
+            break;
+        case FONT_FU_BOLD_NARROW:
+            DecompressGlyph_FuBold(currChar, gFontFuBoldNarrowLatinGlyphs, gFontFuBoldNarrowLatinGlyphWidths);
             break;
         case FONT_BRAILLE:
             break;
@@ -2596,6 +2653,28 @@ static u32 GetGlyphWidth_ShortNarrower(u16 glyphId, bool32 isJapanese)
         return gFontShortNarrowerLatinGlyphWidths[glyphId];
 }
 
+// FU: vette knopfonts, alleen Latijnse tekens
+static void DecompressGlyph_FuBold(u16 glyphId, const u16 *glyphs, const u8 *widths)
+{
+    glyphs += 0x20 * glyphId;
+    gCurGlyph.width = widths[glyphId];
+    DecompressGlyphTile(glyphs, gCurGlyph.gfxBufferTop);
+    DecompressGlyphTile(glyphs + 0x8, gCurGlyph.gfxBufferTop + 8);
+    DecompressGlyphTile(glyphs + 0x10, gCurGlyph.gfxBufferBottom);
+    DecompressGlyphTile(glyphs + 0x18, gCurGlyph.gfxBufferBottom + 8);
+    gCurGlyph.height = 15;
+}
+
+static u32 GetGlyphWidth_FuBold(u16 glyphId, bool32 isJapanese)
+{
+    return gFontFuBoldLatinGlyphWidths[glyphId];
+}
+
+static u32 GetGlyphWidth_FuBoldNarrow(u16 glyphId, bool32 isJapanese)
+{
+    return gFontFuBoldNarrowLatinGlyphWidths[glyphId];
+}
+
 static const s8 sNarrowerFontIds[] =
 {
     [FONT_SMALL] = FONT_SMALL_NARROW,
@@ -2612,6 +2691,8 @@ static const s8 sNarrowerFontIds[] =
     [FONT_SMALL_NARROWER] = -1,
     [FONT_SHORT_NARROW] = FONT_SHORT_NARROWER,
     [FONT_SHORT_NARROWER] = -1,
+    [FONT_FU_BOLD] = FONT_FU_BOLD_NARROW,
+    [FONT_FU_BOLD_NARROW] = FONT_NARROW,
 };
 
 // If the narrowest font ID doesn't fit the text, we still return that

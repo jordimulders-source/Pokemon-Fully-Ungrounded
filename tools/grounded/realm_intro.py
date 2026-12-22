@@ -2,15 +2,14 @@
 """Fully Ungrounded: art voor de drie gevechtsintro's van het Realm Trio (src/data/realm_intro.h).
 
 Kunturay = boven de wolken (B_TRANSITION_KUNTURAY), Pumakay = de kale mijn die weer bos wordt (B_TRANSITION_PUMAKAY),
-Yakuray = de diepte (B_TRANSITION_YAKURAY). De drie zelf zijn de gekozen Gemini-modellen, 1:1 op hun eigen raster
-(Kunturay 160, de andere twee 100 pixels), niets hertekend; de werelden worden hier getekend.
+Yakuray = de diepte (B_TRANSITION_YAKURAY). De drie zelf zijn de gekozen Gemini-modellen, X
 Uitvoer: graphics/battle_transitions/realm_*.png + *_map.bin en src/data/realm_intro_pal.h.
-Gebruik: python3.11 tools/grounded/realm_intro.py [voorbeeld.png]"""
+Gebruik: python3.11 tools/grounded/realm_intro.py"""
 import os, sys
 import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from mamallpa_intro import noise, clean, ridge, kmeans, quant, grad, mix, light, rgb15, save_indexed, save_sheet, BAYER, REPO, OUT
+from mamallpa_intro import noise, clean, ridge, grad, mix, light, rgb15, save_sheet, BAYER, REPO, OUT
 
 W = 256
 SPR = os.path.join(REPO, 'docs/concept/sprites')
@@ -22,25 +21,107 @@ def grid(h, w=W):
 
 
 # ---------------------------------------------------------------- de modellen
-def model(path, n, fix=None):
-    from PIL import ImageDraw
-    src = np.array(Image.open(os.path.join(SPR, path)).convert('RGB'))
-    p = src.shape[0] / n
-    ix = (np.arange(n) * p + p / 2).astype(int)
-    im = Image.fromarray(src[ix][:, ix])
-    ff = im.copy()
-    for x in range(0, n, 3):                           # achtergrond = alles wat vanaf de rand bereikbaar is
+def silhouette(path, w, h, ghost=False):
+    """Omtrek van een gekozen Gemini-model (volle 1024 pixels, niets getekend), verkleind tot w x h."""
+    from PIL import ImageDraw, ImageFilter
+    ff = Image.open(os.path.join(SPR, path)).convert('RGB')
+    rgb = np.array(ff)
+    n = ff.size[0]
+    for x in range(0, n, 32):                          # achtergrond = alles wat vanaf de rand bereikbaar is
         for pt in ((x, 0), (x, n - 1), (0, x), (n - 1, x)):
             if min(ff.getpixel(pt)) > 225:
                 ImageDraw.floodfill(ff, pt, (255, 0, 255), thresh=40)
-    mask = (np.array(ff) != (255, 0, 255)).any(2)
-    rgb = np.array(im).astype(float)
-    if fix:
-        fix(rgb, mask)
-    # vergrendelde lichte resten: losse randpixels
-    nb = sum(np.roll(mask, s, a) for s, a in ((1, 0), (-1, 0), (1, 1), (-1, 1)))
-    mask &= nb >= 1
-    return rgb, mask
+    m = (np.array(ff) != (255, 0, 255)).any(2)
+    if ghost:                                          # Yakuray: ingesloten wit en zijn spookvlam (licht werpt geen schaduw) eruit
+        m[n * 4 // 10:] &= rgb[n * 4 // 10:].min(2) < 236
+        m[:, n * 74 // 100:] &= rgb[:, n * 74 // 100:, 1] < 135
+        b = Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(9)).filter(ImageFilter.MaxFilter(9)).convert('RGB')
+        ImageDraw.floodfill(b, (n * 45 // 100, n * 80 // 100), (255, 0, 0))   # alleen wat aan het lijf vastzit
+        m = np.array(b)[..., 1] == 0
+        m &= np.array(b)[..., 0] > 0
+    ys, xs = np.where(m)
+    print(path, 'verhouding', round((xs.max() - xs.min() + 1) / (ys.max() - ys.min() + 1), 3), 'gebruikt', round(w / h, 3))
+    im = Image.fromarray((m[ys.min():ys.max() + 1, xs.min():xs.max() + 1] * 255).astype(np.uint8))
+    return (np.array(im.resize((w, h), Image.BOX)) > 127).astype(int)
+
+
+def make_flame():
+    """Vlam 32x64, 8 standen die rondlopen: een taps toelopende gloed waar ruis doorheen omhoog trekt (niets getekend)."""
+    y, x = np.mgrid[0:64, 0:32].astype(float)
+    r = np.random.default_rng(4)
+    big = np.zeros((64, 32))
+    for cell, amp in ((16, .55), (8, .45)):            # ruis die in de hoogte rondloopt
+        g = r.random((64 // cell, 32 // cell + 2))
+        gy, gx = y / cell, x / cell
+        iy, ix = gy.astype(int), gx.astype(int)
+        fy, fx = gy - iy, gx - ix
+        fy, fx = fy * fy * (3 - 2 * fy), fx * fx * (3 - 2 * fx)
+        G = lambda a, b: g[a % g.shape[0], b]
+        big += amp * ((G(iy, ix) * (1 - fx) + G(iy, ix + 1) * fx) * (1 - fy) + (G(iy + 1, ix) * (1 - fx) + G(iy + 1, ix + 1) * fx) * fy)
+    out = []
+    for f in range(8):
+        n = np.roll(big, -f * 8, 0)
+        up = np.minimum(1, (63 - y) / 56)                             # 0 onder, 1 boven
+        sway = 3.0 * np.sin(f * np.pi / 4 + up * 4) * up
+        half = 11.5 * (1 - up) ** .75 * (.55 + .45 * np.minimum(1, up * 7))
+        body = 1 - np.abs(x - 15.5 - sway) / np.maximum(half + 2, .1)
+        v = body * 1.25 - up * .55 - (n - .35) * (.5 + 1.5 * up)
+        v[:3] = -1
+        out.append(np.where(v > .62, 1, np.where(v > .42, 2, np.where(v > .24, 3, np.where(v > .08, 4, np.where(v > -.03, 5, 0))))))
+    return out
+
+
+def blocks_of(cols, rws):
+    """(x, y, breed, hoog); buren overlappen 1 pixel, zodat er bij het schalen geen naden ontstaan"""
+    return [(x, y, w, h) for y, h in rws for x, w in cols]
+
+
+def save_blocks(img, bl, name):
+    big = np.pad(img, 80)
+    save_sheet([big[80 + y + a:88 + y + a, 80 + x + b:88 + x + b] for x, y, w, h in bl for a in range(0, h, 8) for b in range(0, w, 8)],
+               f'{OUT}/realm_{name}.png')
+
+
+def compose(ls):
+    """lagen (beeld, palet, dx, dy, rondlopend) op elkaar, 240x160 RGB"""
+    a = np.zeros((160, 240, 3))
+    for img, pal, dx, dy, wrap in ls:
+        pp = np.array(([(0, 0, 0)] + [tuple(c) for c in pal] + [(0, 0, 0)] * 16)[:16], float)
+        for yy in range(160):
+            if 0 <= yy - dy < img.shape[0]:
+                xs = np.arange(240) - dx
+                row = img[yy - dy, xs % img.shape[1]] if wrap else np.where((xs >= 0) & (xs < img.shape[1]), img[yy - dy, np.clip(xs, 0, img.shape[1] - 1)], 0)
+                a[yy][row > 0] = pp[row[row > 0]]
+    return a
+
+
+def cast(a, sil, x, y, col, k):
+    """schaduw met deklaag k op het beeld"""
+    for yy in range(sil.shape[0]):
+        for xx in range(sil.shape[1]):
+            if sil[yy, xx] and 0 <= y + yy < 160 and 0 <= x + xx < 240:
+                a[y + yy, x + xx] = a[y + yy, x + xx] * (1 - k) + np.array(col, float) * k
+    return a
+
+
+def save_still(a, name, P):
+    """slotbeeld voor de inzoom: bitmap van 240x160 met 256 kleuren (mode 4), als rij van 600 'tiles' in geheugenvolgorde"""
+    q = (np.round(a / 255 * 31)).astype(int)
+    key = q[..., 0] | q[..., 1] << 5 | q[..., 2] << 10
+    cols, inv = np.unique(key, return_inverse=True)
+    print(name, 'slotbeeld', len(cols), 'kleuren')
+    if len(cols) > 255:
+        c = np.stack([cols & 31, cols >> 5 & 31, cols >> 10 & 31], 1).astype(float)
+        cnt = np.bincount(inv.ravel())
+        keep = np.argsort(-cnt)[:255]
+        near = ((c[:, None] - c[keep][None]) ** 2).sum(2).argmin(1)
+        inv, cols = near[inv], cols[keep]
+    idx = (inv.reshape(-1) + 1).astype(np.uint8)
+    sheet = np.concatenate([idx[k * 64:k * 64 + 64].reshape(8, 8) for k in range(600)])
+    im = Image.fromarray(sheet, 'P')
+    im.putpalette(sum([[int(c & 31) * 8, int(c >> 5 & 31) * 8, int(c >> 10 & 31) * 8] for c in np.concatenate([[0], cols])], []) + [0] * 3 * (255 - len(cols)))
+    im.save(f'{OUT}/realm_{name}_still.png')
+    P[name] = np.concatenate([[0], cols, np.zeros(255 - len(cols), int)])
 
 
 # ---------------------------------------------------------------- bolle vormen (wolken, rook, boomkruinen)
@@ -385,8 +466,6 @@ def make_soul():
                 d = abs(xx - cx)
                 if d <= hw:
                     img[yy, xx] = 3 if d > hw - 1 else 2 if d > hw - 2.3 or yy < 7 else 1
-        for ex in (6, 9):
-            img[10:12, ex] = 4
         out.append(img)
     return out
 
@@ -416,46 +495,10 @@ def pack(layers, limit, name):
 
 def main():
     P = {}                                             # paletten: naam -> standen
-    # ---- modellen
-    kr, km = model('hanan_pacha/gemini/r7.png', 160)
-    pr, pm = model('kay_pacha/referenties/gemini_gekozen_r10a.png', 100)
-
-    def yellow(rgb, mask):                             # Jordi, 29 nov: "ja, maak de linkse ook maar geel"
-        for yy in range(24, 34):
-            for xx in range(14, 26):
-                if rgb[yy, xx].min() > 185 and mask[yy, xx]:
-                    rgb[yy, xx] = (232, 200, 72)
-        mask[40:, 60:] &= rgb[40:, 60:].min(2) < 236   # wit tussen de geestvlammen is achtergrond
-    yr, ym = model('uku_pacha/gemini/r2.png', 100, yellow)
-
-    def index(rgb, mask, keep=(), seed=3):
-        px = rgb[mask]
-        w = [px] + [np.repeat(np.array([k], float), 60, 0) for k in keep]
-        pal = kmeans(np.concatenate(w), 15, seed)
-        for k in keep:
-            j = ((pal - np.array(k)) ** 2).sum(1).argmin()
-            pal[j] = k
-        i, _ = quant(rgb, pal)
-        return np.where(mask, i, 0), pal
-    ki, kp = index(kr, km)
-    pi_, pp = index(pr, pm, [(150, 60, 170)])
-    pi_[31, 23] = pi_[32, 22] = ((pp - np.array((150, 60, 170))) ** 2).sum(1).argmin() + 1   # zijn oog: het paars van zijn strepen
-    peye = (32 - np.where(pi_.any(1))[0][0], 22.5 - np.where(pi_.any(0))[0][0])
-    yi, yp = index(yr, ym, [(232, 200, 72)])
-    # zijn twee koppen gaan om de beurt open: elk oog een eigen kleurnummer (14 links, 15 rechts)
-    yp = kmeans(yr[ym & (((yr - np.array([232, 200, 72])) ** 2).sum(2) > 2500)], 13)
-    yi, _ = quant(yr, np.concatenate([yp, [(232, 200, 72)]]))
-    yp = np.concatenate([yp, [(232, 200, 72)] * 2])
-    yi[yi == 14] = yi[24, 24] if yi[24, 24] < 14 else 1
-    yi[28:30, 20] = 14
-    yi[12, 63:65] = yi[13, 63] = 15
-    yi = np.where(ym, yi, 0)
-    print('oogpixels', (yi == 14).sum(), (yi == 15).sum(), np.argwhere(yi >= 14).tolist())
-    P['Kunturay'], P['Pumakay'], P['Yakuray'] = [kp], [pp], [yp]
-    crop = lambda a: a[np.where(a.any(1))[0][0]:np.where(a.any(1))[0][-1] + 1, np.where(a.any(0))[0][0]:np.where(a.any(0))[0][-1] + 1]
-    eyeL, eyeR = [tuple(np.argwhere(yi == e).mean(0) - (np.where(yi.any(1))[0][0], 0)) for e in (14, 15)]
-    ki, pi_, yi = crop(ki), crop(pi_), crop(yi)
-    print('maten', ki.shape, pi_.shape, yi.shape)
+    # ---- schaduwen, uit de gekozen modellen
+    KM, PM, YM = 'hanan_pacha/gemini/r7.png', 'kay_pacha/referenties/gemini_gekozen_r10a.png', 'uku_pacha/gemini/r2.png'
+    ki, kun_up, kun_flat = silhouette(KM, 138, 157), silhouette(KM, 141, 160), silhouette(KM, 190, 92)
+    pum_sil, yak_sil = silhouette(PM, 116, 127), silhouette(YM, 110, 124, True)
 
     # ---- Kunturay
     sky, sea, smoke, front = kun_sky(), kun_sea(), kun_smoke(), kun_front()
@@ -503,37 +546,7 @@ def main():
     P['Ember'] = [[(255, 250, 200), (255, 190, 70), (232, 92, 36)]]
     P['Leaf'] = [[(196, 226, 104), (110, 176, 78), (56, 112, 66), (255, 240, 160), (150, 60, 170), (224, 140, 232)]]
     P['Soul'] = [[(236, 255, 250), (142, 236, 230), (70, 168, 196), (18, 40, 72)]]
-
-    if len(sys.argv) > 1:
-        def comp(ls, bg=(0, 0, 0)):
-            a = np.zeros((160, W, 3)) + bg
-            for img, pal, (dx, dy) in ls:
-                im = np.zeros((160, W), int)
-                src = img
-                for yy in range(160):
-                    sy = yy - dy
-                    if 0 <= sy < src.shape[0]:
-                        for xx in range(max(0, dx), min(W, dx + src.shape[1])):
-                            im[yy, xx] = src[sy, xx - dx]
-                pp = np.array(([(0, 0, 0)] + [tuple(c) for c in pal] + [(0, 0, 0)] * 16)[:16], float)
-                a = np.where((im > 0)[..., None], pp[im], a)
-            return Image.fromarray(a.astype(np.uint8)).crop((0, 0, 240, 160))
-        z = (0, 0)
-        kx = (124 - ki.shape[1] // 2, 0)
-        dark = lambda p, k: [mix(c, (18, 10, 14), k) for c in p]
-        S = [comp([(sky, P['KunSky'][0], z), (sea, P['KunSea'][0], z), (front, P['KunFront'][0], z)]),
-             comp([(sky, P['KunSky'][1], z), (sea, P['KunSea'][1], z), (smoke, P['KunSmoke'][1], (0, 20)), (ki, dark(kp, .85), kx), (front, P['KunFront'][1], z)]),
-             comp([(sky, P['KunSky'][2], z), (sea, P['KunSea'][2], z), (smoke, P['KunSmoke'][2], (0, 88)), (ki, kp, kx), (front, P['KunFront'][2], z)]),
-             comp([(psky, P['PumSky'][0], z), (mine, P['PumMine'][0], z), (pi_, dark(pp, .8), (82, 58))]),
-             comp([(psky, P['PumSky'][1], z), (mine, P['PumMine'][1], z), (pi_, pp, (82, 58))]),
-             comp([(psky, P['PumSky'][1], z), (mine, P['PumMine'][1], z), (forest, P['PumForest'][1], z), (pi_, pp, (82, 58)), (pfront, P['PumFront'][1], z)]),
-             comp([(deep, P['YakDeep'][0], z), (np.concatenate([walls, walls]), P['YakWall'][0], z)]),
-             comp([(deep, P['YakDeep'][1], z), (np.concatenate([walls, walls]), P['YakWall'][1], z), (yi, dark(yp, .85), (76, 62)), (floor, P['YakFloor'][1], z)]),
-             comp([(deep, P['YakDeep'][2], z), (np.concatenate([walls, walls]), P['YakWall'][2], z), (yi, yp, (76, 62)), (floor, P['YakFloor'][2], z)])]
-        o = Image.new('RGB', (1440, 960))
-        for i, q in enumerate(S):
-            o.paste(q.resize((480, 320), 0), (i % 3 * 480, i // 3 * 320))
-        o.save(sys.argv[1])
+    P['Flame'] = [[(240, 255, 250), (150, 244, 236), (70, 196, 220), (36, 118, 176), (22, 58, 116)]]
 
     def bank(name, layers, limit, names):
         sheet, maps = pack(layers, limit, name)
@@ -552,18 +565,7 @@ def main():
     bank('pum_front', [(pfront, 3)], 256, ['pum_front'])
     bank('yak_deep', [(deep, 0)], 512, ['yak_deep'])
     bank('yak_wall', [(np.concatenate([walls, walls]), 1)], 512, ['yak_wall'])
-    yb = np.zeros((160, W), int); yx = np.where(ym.any(0))[0][0]; yb[0:yi.shape[0], 76:76 + yi.shape[1]] = yi
-    bank('yakuray', [(yb, 2)], 512, ['yakuray'])
     bank('yak_floor', [(floor, 3)], 256, ['yak_floor'])
-    # (x, y, breed, hoog); buren overlappen 1 pixel, zodat er bij het schalen geen naden ontstaan. Rechterstrook van
-    # Kunturay 16 breed: anders passen de vergrote blokken niet in de OBJ-tijd van een beeldlijn (1210 cycli)
-    blocks = {'Kunturay': (ki, [(x, y, 64, h) for y, h in ((0, 64), (63, 64), (126, 32)) for x in (0, 63)]
-                           + [(126, y, 16, 32) for y in (0, 31, 62, 94, 126)]),
-              'Pumakay': (pi_, [(0, 0, 64, 64), (63, 0, 32, 64), (0, 63, 64, 32), (63, 63, 32, 32)])}
-    for nm, (im, bl) in blocks.items():
-        big = np.pad(im, 64)
-        save_sheet([big[64 + y + a:72 + y + a, 64 + x + b:72 + x + b] for x, y, w, h in bl for a in range(0, h, 8) for b in range(0, w, 8)],
-                   f'{OUT}/realm_{nm.lower()}.png')
     # de schaduw over de kaart: zijn eigen omtrek, liggend; BG0 van de kaart (1 kleur)
     flat = ki[::2] > 0                                 # plat op de grond: half zo hoog (dan past hij onder het beeld)
     shade = np.zeros((160, W), int); shade[:flat.shape[0], 51:51 + ki.shape[1]] = flat
@@ -576,27 +578,41 @@ def main():
         if (xx // 4) % 5 == 0:
             wat[t + 7, xx] = 2
     bank('yak_water', [(wat, 15)], 384, ['yak_water'])
-    g = np.mgrid[0:32, 0:32] - 15.5                    # gloed (optellend gemengd, dus naar zwart)
-    glow = np.round(15 * np.clip(1 - np.hypot(g[0], g[1]) / 16, 0, 1) ** 1.6).astype(int)
-    save_sheet([glow[a:a + 8, b:b + 8] for a in range(0, 32, 8) for b in range(0, 32, 8)], f'{OUT}/realm_glow.png')
+    BL = {'KunFlat': blocks_of([(0, 64), (63, 64), (126, 64)], [(0, 64), (63, 32)]),
+          'KunUp': blocks_of([(0, 64), (63, 64)], [(0, 64), (63, 64), (126, 32)]) + blocks_of([(126, 16)], [(k * 32, 32) for k in range(5)]),
+          'Pumakay': blocks_of([(0, 64), (63, 64)], [(0, 64), (63, 64)]),
+          'Yakuray': blocks_of([(0, 64), (63, 64)], [(0, 64), (63, 64)])}
+    SIL = {'KunFlat': kun_flat, 'KunUp': kun_up, 'Pumakay': pum_sil, 'Yakuray': yak_sil}
+    for nm in BL:
+        save_blocks(SIL[nm], BL[nm], 'sil_' + nm.lower())
+    save_sheet([f[a:a + 8, b:b + 8] for f in make_flame() for a in range(0, 64, 8) for b in range(0, 32, 8)], f'{OUT}/realm_flame.png')
+    # ---- slotbeelden (tel 14): dezelfde lagen als in beeld, met de schaduw erin; daarop zoomt de camera in
+    ST = {}
+    a = compose([(sky, P['KunSky'][2], 0, 0, True), (sea, P['KunSea'][2], 57, 0, True), (smoke, P['KunSmoke'][2], -156, 34, True), (front, P['KunFront'][2], 14, 4, True)])
+    save_still(cast(a, kun_up, 54, 2, (22, 6, 12), .94), 'kunturay', ST)
+    a = compose([(psky, P['PumSky'][1], 0, 0, True), (forest, P['PumForest'][1], 0, 0, True), (pfront, P['PumFront'][1], 0, 0, True)])
+    save_still(cast(a, pum_sil, 64, 23, (2, 12, 14), .93), 'pumakay', ST)
+    a = compose([(deep, P['YakDeep'][2], 0, 0, True), (np.concatenate([walls, walls]), P['YakWall'][2], 0, -44, True)])
+    a = cast(a, yak_sil, 67, 14, (4, 10, 26), .85)
+    for i, (x, y) in enumerate(((24, 138), (216, 136), (46, 144), (198, 144), (64, 146), (182, 146), (82, 148), (164, 148))):   # sFlames
+        spr = make_flame()[(78 + i * 3) & 7]; pf = np.array([(0, 0, 0)] + P['Flame'][0])
+        yy, xx = np.where(spr > 0); ok = y - 58 + yy < 160
+        a[(y - 58 + yy)[ok], (x - 16 + xx)[ok]] = pf[spr[yy, xx]][ok]
+    fl = compose([(floor, P['YakFloor'][2], 0, 0, True)]); m = floor[:, :240] > 0
+    a[m] = fl[m]
+    save_still(a, 'yakuray', ST)
     save_sheet([rows(t) for t in EMBER], f'{OUT}/realm_ember.png')
     save_sheet([rows(t) for t in LEAF], f'{OUT}/realm_leaf.png')
     save_sheet([rows(t) for t in BUBBLE] , f'{OUT}/realm_bubble.png')
     save_sheet([t[a:a + 8, b:b + 8] for t in make_soul() for a in (0, 8) for b in (0, 8)], f'{OUT}/realm_soul.png')
 
-    near = lambda pal, c: int(((np.array(pal) - np.array(c)) ** 2).sum(1).argmin()) + 1
     with open(f'{REPO}/src/data/realm_intro_pal.h', 'w') as fh:
         fh.write('// Gemaakt door tools/grounded/realm_intro.py; niet met de hand aanpassen.\n')
-        fh.write(f'#define KUNTURAY_W {ki.shape[1]}\n#define KUNTURAY_H {ki.shape[0]}\n#define PUMAKAY_W {pi_.shape[1]}\n#define PUMAKAY_H {pi_.shape[0]}\n')
-        fh.write(f'#define YAKURAY_H {yi.shape[0]}\n#define PUMAKAY_EYE {near(pp, (150, 60, 170))} // kleurnummer van zijn ogen en strepen\n')
-        for nm, (ey, ex) in (('PUMAKAY_EYE', peye), ('YAKURAY_EYE_L', (eyeL[0], eyeL[1] - yx + 76)), ('YAKURAY_EYE_R', (eyeR[0], eyeR[1] - yx + 76))):
-            fh.write(f'#define {nm}_X {round(float(ex))}\n#define {nm}_Y {round(float(ey))}\n')
-        fh.write('#define YAKURAY_EYE 14 // links; rechts = 15\n\n')
-        for nm, (im, bl) in blocks.items():            # midden van elk blok t.o.v. het midden van het model
-            fh.write(f'static const struct RealmBlock sRealmBlocks_{nm}[] =\n{{\n')
-            for x, y, w, h in bl:
-                fh.write(f'    {{{x + w // 2 - im.shape[1] // 2}, {y + h // 2 - im.shape[0] // 2}, {w}, {h}}},\n')
-            fh.write('};\n')
+        for nm, bl in BL.items():                      # midden van elk blok t.o.v. het midden van de schaduw
+            h_, w_ = SIL[nm].shape
+            fh.write(f'static const struct RealmBlock sRealmBlocks_{nm}[] = {{' + ', '.join(f'{{{x + w // 2 - w_ // 2}, {y + h // 2 - h_ // 2}, {w}, {h}}}' for x, y, w, h in bl) + '};\n')
+        for nm, q in ST.items():
+            fh.write(f'static const u16 sRealmStillPal_{nm}[256] = {{' + ', '.join('0x%04X' % c for c in q) + '};\n')
         for k, v_ in P.items():
             fh.write(f'static const u16 sRealmPal_{k}[{len(v_)}][16] =\n{{\n')
             for q in v_:

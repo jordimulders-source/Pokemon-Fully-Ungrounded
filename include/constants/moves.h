@@ -1025,6 +1025,7 @@ enum __attribute__((packed)) Move
     MOVE_TWIN_BLADES, // FU: Kudoro
     MOVE_GLITCH_CITY, // FU: Malhydra
     MOVE_TIME_STOP, // FU: Grainglass-lijn
+    MOVE_IRON_TALONS, // FU: Harpiary
     MOVE_BONE_CRUSHER, // FU: Alphyena
     MOVE_DOUBLE_BARREL, // FU: Krassault
     MOVE_SKI_JUMP, // FU: Skinguin
@@ -1046,6 +1047,7 @@ enum __attribute__((packed)) Move
     MOVE_PETRIFY, // FU: Claydol (regional)
     MOVE_BICYCLE_KICK, // FU: Hitmonlee (regional)
     MOVE_ICE_BREAKER, // FU: Hitmonchan (regional)
+    MOVE_RETURN_TO_EARTH, // FU: Mamallpa
     MOVES_COUNT_GEN9,
 
     // Add any custom moves here, not further down!

@@ -377,6 +377,7 @@ enum __attribute__((packed)) Ability
     ABILITY_LOWER_REALM = 353, // FU: Yakuray, tegenstanders kunnen niet genezen
     ABILITY_HYDROTHERMAL = 354, // FU: Vileplume (regional), regen versterkt zijn Fire-moves in plaats van ze te verzwakken
     ABILITY_CONTACT_MINE = 355, // FU: Pincurchin (regional), het eerste contact kost de aanvaller 1/3 HP (1x per keer op het veld)
+    ABILITY_REAP_AND_SOW = 356, // FU: Mamallpa, wie haar raakt verliest 1/4 van de schade die hij deed
     ABILITIES_COUNT_GEN9,
     ABILITIES_COUNT = ABILITIES_COUNT_GEN9,
 };

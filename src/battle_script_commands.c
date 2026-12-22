@@ -10264,6 +10264,38 @@ void BS_TryRevivalBlessing(void)
     }
 }
 
+// FU: Return to Earth (Mamallpa). De eerste uitgeschakelde teamgenoot komt terug met de helft van zijn HP, zonder keuzemenu.
+void BS_TryReturnToEarthRevive(void)
+{
+    NATIVE_ARGS(const u8 *failInstr);
+    u32 index = GetFirstFaintedPartyIndex(gBattlerAttacker);
+    struct Pokemon *party = GetBattlerParty(gBattlerAttacker);
+    enum BattlerId partner = GetPartnerBattler(gBattlerAttacker);
+    u16 hp;
+
+    if (index == PARTY_SIZE)
+    {
+        gBattlescriptCurrInstr = cmd->failInstr;
+        return;
+    }
+
+    hp = max(1, GetMonData(&party[index], MON_DATA_MAX_HP) / 2);
+    BtlController_EmitSetMonData(gBattlerAttacker, B_COMM_TO_CONTROLLER, REQUEST_HP_BATTLE, 1u << index, sizeof(hp), &hp);
+    MarkBattlerForControllerExec(gBattlerAttacker);
+    PREPARE_SPECIES_BUFFER(gBattleTextBuff1, GetMonData(&party[index], MON_DATA_SPECIES));
+
+    // Stond hij nog op het veld (dubbelgevecht), dan komt hij daar terug (zoals Revival Blessing)
+    gBattleCommunication[MULTIUSE_STATE] = FALSE;
+    if (IsDoubleBattle() && gBattlerPartyIndexes[partner] == index)
+    {
+        gAbsentBattlerFlags &= ~(1u << partner);
+        gBattleStruct->monToSwitchIntoId[partner] = index;
+        gBattleScripting.battler = partner;
+        gBattleCommunication[MULTIUSE_STATE] = TRUE;
+    }
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
 void BS_JumpIfCommanderActive(void)
 {
     NATIVE_ARGS(u8 battler, const u8 *jumpInstr);

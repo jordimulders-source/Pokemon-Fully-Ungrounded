@@ -29,6 +29,8 @@ enum {
     FONT_SMALL_NARROWER,
     FONT_SHORT_NARROW,
     FONT_SHORT_NARROWER,
+    FONT_FU_BOLD,        // FU: vet, voor de knoppen in het gevecht (gevechtsinterface.py)
+    FONT_FU_BOLD_NARROW,
 };
 
 #define FONT_MALE FONT_NORMAL

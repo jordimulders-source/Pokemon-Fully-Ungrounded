@@ -7246,3 +7246,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe move Demolition (Water, fysiek, 60, 100%, 10 PP): sloopt zijn eigen dam, +30 power per laag. Tests in `test/battle/grounded/fu_demolition.c`.
 - Eigen animatie r1 (`data/battle_anim_scripts_fu_demolition.s`, `src/battle_anim_fu_demolition.c`), GIF's in `docs/concept/moves/demolition/r1/`.
 - In de game en de battle sim. Nog open: learnset en TM's (voorstel in `POKEMON.md` → Bibuilder).
+
+### [v.0.0.1591] - Impyre-lijn helemaal compleet
+- Jordi: "akkoord, right of might prima". Learnsets, TM's en egg moves van Impyre en Blasphlamous in de ROM:
+  - Beide: 1 Scratch, 1 Ember, 4 Fake Tears, 8 Fire Spin, 12 Snarl, 15 Spite, 18 Incinerate, 22 Torment, 25 Will-O-Wisp, 28 Burning Jealousy, 31 Nasty Plot, 35 Flamethrower, 39 Dark Pulse, 44 Fire Blast. Blasphlamous: Calamity bij de evolutie, 48 Fiery Wrath, 54 Overheat.
+  - TM's beide: Toxic, Hidden Power, Sunny Day, Taunt, Protect, Light Screen, Reflect, Thunder Wave, Return, Double Team, Facade, Secret Power, Rest, Substitute, Baton Pass, Flamethrower, Fire Blast, Will-O-Wisp, Heat Wave, Dark Pulse, Snarl, Nasty Plot, Shadow Siphon, Knock Off, Fake Out, Dig, Rock Smash; alleen Blasphlamous Hyper Beam, Focus Blast, Earth Power, Strength.
+  - Egg moves: Parting Shot, Memento, Tickle, Copycat.
+- Ability-naam Right of Might blijft. Lijn helemaal compleet (geen `// VOORLOPIG`).

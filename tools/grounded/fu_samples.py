@@ -552,6 +552,7 @@ PROGRAMS = {
     38: '\tvoice_directsound 60, 0, DirectSoundWaveData_fu_808, 255, 0, 255, 200',
     47: '\tvoice_directsound 60, 0, DirectSoundWaveData_sc88pro_timpani, 255, 246, 0, 226',   # vanilla
     48: '\tvoice_keysplit voicegroup_strings_keysplit, keysplit_strings',                   # vanilla
+    49: '\tvoice_directsound 60, 0, DirectSoundWaveData_sc88pro_string_ensemble_84, 255, 0, 255, 60',   # strijkers kort (snelle figuren, 1 stem)
     56: '\tvoice_keysplit voicegroup_trumpet_keysplit, keysplit_trumpet',
     57: '\tvoice_keysplit voicegroup_fu_trombone_keysplit, keysplit_fu_s61',
     58: '\tvoice_keysplit voicegroup_tuba_keysplit, keysplit_tuba',

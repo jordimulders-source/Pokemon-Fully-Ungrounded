@@ -259,3 +259,6 @@ Stereo, 0:12 thema, 0:34 tweede thema, 0:51 thema vol, 0:57 climax, 1:13 rust. W
 ## fu_vs_trio_nieuw_p.mp3: Realm Trio P, melodie, percussie en climax door Jordi geneuried (650, 22 dec)
 Stereo. Indeling in `docs/concept/MUZIEK.md`. Wacht op Jordi.
 - `fu_vs_gang_duister_v5.mp3` (651, 22 dec): gevecht tegen de gang, v4 met donkere tonen (stereo).
+
+## fu_vs_trio_nieuw_p2.mp3: Realm Trio P ronde 2 (650, 22 dec)
+Percussie met drie slagen per tel, climax opnieuw uit Jordi's geneuriede en gefloten clip, hoog snel strijkersfiguur vanaf 1:19 loopt door. Rest gelijk aan P.

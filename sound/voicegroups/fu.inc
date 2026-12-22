@@ -52,7 +52,7 @@ voice_group fu
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_timpani, 255, 240, 0, 150  @ 46
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_timpani, 255, 246, 0, 226  @ 47
 	voice_keysplit voicegroup_strings_keysplit, keysplit_strings  @ 48
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 49
+	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_string_ensemble_84, 255, 0, 255, 60  @ 49
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 50
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 51
 	voice_directsound 60, 0, DirectSoundWaveData_classical_choir_voice_ahhs, 255, 0, 255, 165  @ 52

@@ -2369,15 +2369,15 @@ def song_o():
 def song_p():
     """P (650). De melodie is van Jordi: geneuried (docs/concept/muziek/neurie_realm_trio.ogg, 22 dec), omgezet met neurie.py; hij
     zat precies op 172 bpm. Vier regels van vier maten: E G A B A G E | hoge E, dan 6+6+4 omlaag naar F# | als regel 1 maar hoger
-    (C), slot F# G | hoge E, E B G, slot op de HOGE F#. Daarna zijn percussiestuk: elke tel twee slagen vlak na elkaar (0 1, 4 5, 8 9,
-    12 13), om de vier maten een oplopende reeks achtsten vanaf 6, aan het eind een klim B C D E in halve noten.
+    (C), slot F# G | hoge E, E B G, slot op de HOGE F#. Daarna zijn percussiestuk: elke tel DRIE slagen (zestienden 0 1 2; in ronde 1 miste de
+    derde: "trager tempo dan ik in gedachten had (tonen weggevallen?)"), dan een oplopende reeks achtsten, dan een op dezelfde toon, aan het eind een klim B C D E in halve noten.
     Over O: "tot aan 20 sec is alles perfect"; "tot aan 45 sec gaat het opeens alle kanten op"; het ritme van 0:45 "had graag die wat
     langer gewild"; hoofdthema "nog net niet hard genoeg" en "aan de melancholische kant"; "Rond 1:07 is wel een tof moment"; de
     climax niet "het idee dat je krijgt bij dat deoxys stuk".
     A2 thema 16 maten | P percussie | trom die steeds sneller gaat | K 0:45 het hele thema nog een keer, krachtiger, met fluiten die een eigen
     deuntje spelen (Jordi: "een partij krachtiger en wat meer ondersteuning van andere deuntjes die niet per se het zelfde meespelen") | T 1:08
-    climax: ook van Jordi (neurie_realm_trio_climax.ogg), een melodie in kwarten: E E- | D E D B | D B- G | A B A G, herhaald, dan
-    omhoog: E- F# | G F# D G | A- | G- F# | G F# D E | B-, slot B in achtsten. Zijn eigen percussieritme hakt eronder door.
+    climax: ook van Jordi (zie bij T; eerste clip neurie_realm_trio_climax.ogg was een voorloper), een melodie in kwarten.
+    Zijn eigen percussieritme hakt eronder door.
     Q rust: het thema zacht terug."""
     global ORDER
     order = ORDER
@@ -2387,7 +2387,7 @@ def song_p():
         ('koor', 52, 104, 64, 'ds'), ('str', 48, 92, 76, 'ds'), ('str2', 48, 86, 44, 'ds'), ('ira', 75, 100, 34, 'ds'),
         ('arca', 75, 98, 94, 'ds'), ('char', 25, 84, 88, 'ds'), ('pauk', 46, 112, 64, 'ds'), ('bass', 33, 108, 64, 'ds'),
         ('drum', 127, 106, 64, 'drum'), ('bombo', 127, 110, 60, 'drum'), ('chaj', 122, 44, 80, 'psg'), ('puls', 82, 52, 44, 'psg')])
-    ORDER = ['drum', 'rl', 'rh', 'gtr', 'bass', 'str', 'ira', 'koor', 'pauk', 'arca', 'str2', 'mute', 'char', 'bombo']
+    ORDER = ['drum', 'rl', 'rh', 'bass', 'str', 'gtr', 'arca', 'pauk', 'ira', 'koor', 'str2', 'mute', 'char', 'bombo']
     old, orig = {}, Arr.build
     Arr.build = lambda self, *x, **k: old.update(self.parts)
     F.trio()
@@ -2396,7 +2396,7 @@ def song_p():
     for o, nw in {'zamp': 'ira', 'zamp2': 'arca', 'lead': 'gtr', 'strum': 'char', 'rl': 'rl', 'bass': 'bass', 'kick': 'drum',
                   'snare': 'drum', 'bombo': 'bombo', 'chaj': 'chaj'}.items():
         a.parts[nw] += [list(e) for e in old[o] if e[0] < end]
-    for part, t, v in (('rl', 0, 31), ('pauk', 0, 47), ('char', 0, 26), ('char', end, 25), ('chaj', 0, 123), ('chaj', a.t(4, 0), 122), ('gtr', end, 35), ('pauk', end, 46),
+    for part, t, v in (('rl', 0, 31), ('pauk', 0, 47), ('char', 0, 26), ('char', end, 25), ('chaj', 0, 123), ('chaj', a.t(4, 0), 122), ('gtr', end, 49), ('arca', a.t(48, 0), 60), ('arca', a.t(64, 0), 75), ('pauk', end, 46),
                        ('rl', end, 34)):
         a.cc(part, t, 'prog', v)
     a.parts['chaj'] += [[0, a.t(3, 12), 60, 76]]
@@ -2559,7 +2559,7 @@ def song_p():
         motor(b0, roots, snel=snel)
         figuur(b0, roots, fig)
 
-    GAL = (0, 1, 4, 5, 8, 9, 12, 13)                          # Jordi's percussieritme
+    GAL = (0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14)                          # Jordi's percussieritme
 
     def galop(b0, roots, vel=112, pos=None, snare=True):
         """Bas, powerchord, pauken en trom slaan samen Jordi's ritme; gedempte gitaar vult de zestienden ertussen."""
@@ -2567,18 +2567,17 @@ def song_p():
             ps = pos[i] if pos and pos[i] else GAL
             x, lo, pl = p(GR[r]), F.place(p(GR[r]) % 12, 28), F.place(p(GR[r]) % 12, 36)
             for q, k in enumerate(ps):
-                d = (ps[q + 1] if q + 1 < len(ps) else 16) - k
-                kort = d == 1
-                b.n('bass', b0 + i, k, d * 0.9, lo, vel + (0 if kort else 6))
-                b.n('pauk', b0 + i, k, min(d, 2) * 0.8, pl, vel + (-6 if kort else 8))
-                if not kort:
-                    b.n('rl', b0 + i, k, min(d, 2) * 0.9, x + 12, vel)
-            b.hits('drum', b0 + i, KICK, [(k, 108 if k % 4 == 0 else 120) for k in ps])
+                d = min(2, (ps[q + 1] if q + 1 < len(ps) else 16) - k)
+                op = k % 4 == 0 or d == 2 and ps[q - 1] != k - 1            # op de tel, of een losse achtste uit het loopje
+                b.n('bass', b0 + i, k, d * 0.85, lo, vel + (6 if op else 0))
+                b.n('pauk', b0 + i, k, 0.8, pl, vel + (8 if op else -4))
+                if op:
+                    b.n('rl', b0 + i, k, 1.8, x + 12, vel)
+                else:
+                    b.n('mute', b0 + i, k, 0.8, x + 12, vel)
+            b.hits('drum', b0 + i, KICK, [(k, 120 if k % 4 == 0 else 106) for k in ps])
             if snare:
-                b.hits('drum', b0 + i, SNARE, [(k, 112) for k in ps if k in (5, 13)])
-            for k in range(16):
-                if k not in ps and k - 1 not in ps:
-                    b.n('mute', b0 + i, k, 0.8, x + 12, vel - (14 if k % 2 else 6))
+                b.hits('drum', b0 + i, SNARE, [(k, 114) for k in ps if k in (4, 12)])
             b.shake(b0 + i)
 
     # regel 3 en 4 van het thema; het ritme van 0:45 loopt hier al en gaat door
@@ -2594,13 +2593,13 @@ def song_p():
     crash(L3 + 4)
     b.roll(L3 + 7, 8, 68)
     # P: Jordi's percussiestuk
-    V1, V2 = (0, 1, 4, 5, 6, 8, 10, 12, 14), (0, 1, 4, 5, 6, 8, 10, 12, 14)
-    galop(P, 'EEEEEE', 112, [None, None, None, V1, None, V2])
-    g = 'E4:1 E4:3 ' * 4
-    b.mel(P, [g, g, g, 'E4:1 E4:3 E4:1 E4:1 E4:2 G4:2 A4:2 B4:2 D5:2', g, 'E4:1 E4:3 E4:1 E4:1 G4:2 A4:2 B4:2 D5:2 E5:2'], ('str', 0, 114, 0))
+    V1, V2 = (0, 1, 2, 4, 5, 6, 8, 10, 12, 14), (0, 1, 2, 4, 6, 8, 10, 12, 14)
+    galop(P, 'EEEEEE', 120, [None, None, None, V1, None, V2])
+    g = 'E4:1 E4:1 E4:2 ' * 4
+    b.mel(P, [g, g, g, 'E4:1 E4:1 E4:2 ' * 2 + 'A4:2 B4:2 D5:2 E4:2', g, 'E4:1 E4:1 E4:2 E4:2 E4:2 E4:2 E4:2 B4:2 B4:2'], ('str', 0, 122, 0))
     b.mel(P + 2, ['B4:16', 'B4:6 r:10', 'B4:16', 'B4:6 r:10'], ('koor', 0, 92, 0))
-    for i in (3, 5):
-        b.mel(P + i, ['r:6 ' + ('E5:2 G5:2 A5:2 B5:2 B5:2' if i == 3 else 'G5:2 A5:2 B5:2 B5:2 B5:2')], ('ira', 0, 112, 0))
+    b.mel(P + 3, ['r:8 E5:2 G5:2 B5:2 r:2'], ('ira', 0, 116, 0))
+    b.mel(P + 5, ['r:4 G5:2 G5:2 G5:2 G5:2 B5:2 B5:2'], ('ira', 0, 116, 0))
     figuur(P, 'EEEEEE', 84)
     b.mel(P + 6, ['B4:8 C5:8', 'D5:8 E5:6 r:2'], ('str', 0, 120, 0), ('koor', 0, 106, 0), ('ira', 0, 110, 0))
     for i, (g1, g2) in enumerate((('B', 'C'), ('D', 'E'))):
@@ -2631,27 +2630,49 @@ def song_p():
         crash(K + k)
     b.roll(K + 7, 12, 84)
     b.roll(K + 15, 8, 72)
-    # T: climax: Jordi's melodie in kwarten, zijn percussieritme eronder in bas, gitaar, pauken en trom
-    CA = ['F#5:1 E5:3 E5:12', 'D5:4 E5:4 D5:4 B4:4', 'D5:4 B4:8 G4:4', 'A4:4 B4:4 A4:4 G4:4',
-          'E4:4 E5:12', 'D5:4 E5:4 D5:4 B4:4', 'D5:4 B4:12', 'G4:8 G4:4 G4:4']
-    CB = ['F#5:1 E5:1 F#5:1 E5:9 F#5:4', 'G5:4 F#5:4 D5:4 G5:4', 'A5:16', 'G5:12 F#5:4', 'G5:4 F#5:4 D5:4 E5:4', 'B4:16',
-          'B4:2 B4:2 B4:2 B4:2 B4:2 D5:4 C#5:2', 'E5:2 D#5:2 D5:4 B4:8']
-    AK = 'EDGACDBE' + 'CGDEGEBB'
-    b.mel(T, CA + CB, ('str', 0, 127, 0))
-    b.mel(T, ['r:4 E5:12'] + CA[1:], ('koor', 0, 116, 0))
-    # ondersteuning: fluiten met een eigen lijn die beweegt waar de melodie ligt; bij de klim ook het koor
-    b.mel(T, ['r:8 G5:2 A5:2 B5:4', 'A5:12 F#5:4', 'B5:8 D5:2 G5:2 B5:4', 'E5:12 C5:4',
-              'r:8 E5:2 G5:2 A5:4', 'A5:12 F#5:4', 'F#5:8 D5:2 F#5:2 B5:4', 'B5:8 B5:4 B5:4'], ('ira', 0, 114, 0))
-    b.mel(T + 8, ['r:4 G4:12', 'B4:16', 'F#4:16', 'B4:16', 'B4:16', 'G4:16', 'F#4:16', 'F#4:8 F#4:8'], ('koor', 0, 116, 0))
-    b.mel(T + 8, ['r:4 G5:2 E5:2 G5:4 A5:4', 'B5:12 r:4', 'r:4 F#5:2 A5:2 D5:2 F#5:2 A5:2 F#5:2', 'B5:12 A5:4', 'B5:12 r:4',
-                  'r:4 E5:2 G5:2 B5:2 G5:2 E5:2 G5:2', 'F#5:16', 'F#5:8 r:8'], ('ira', 0, 114, 0))
-    galop(T, AK, 120, [None] * 14 + [V1, None])
+    # T: climax, melodie van Jordi (neurie_realm_trio_climax_2.ogg geneuried, _fluit.ogg gefloten; samen bepalen ze de tonen):
+    # E- D E | D B D B- | G A B | A G F# E | E- F# G | F# D G E- | E! en door (brug van
+    # Claude); dan opnieuw, en de laatste vier maten
+    # een terts hoger ("ik probeerde aan het einde ook te verhogen, maar mijn stem is aan de lage kant"), slot klimt.
+    # "aan het einde van de maat versnelt de percussie, maar moet de melodie niet stoppen, maar dat kan ik eenstemmig natuurlijk niet nadoen".
+    # Groot opgezet ("niet goed vertaald naar hoe episch ik de voiceclip probeerde te maken"): strijkers en hoorns in octaven, tonen aangehouden,
+    # in maat 7-8 en 15-16 slaat de percussie zijn uithalen en versnelt, de melodie speelt eroverheen door.
+    C1 = ['E5:8 D5:4 E5:4', 'D5:4 B4:4 D5:4 r:4', 'r:4 G4:4 A4:4 B4:4', 'A4:4 G4:4 F#4:4 E4:4']
+    C2 = ['E5:8 F#5:4 G5:4', 'F#5:4 D5:4 G5:4 r:4', 'r:4 E5:4 F#5:4 G5:4', 'A5:8 G5:4 F#5:4']
+    C3 = ['G5:8 A5:4 B5:4', 'A5:4 F#5:4 B5:4 r:4', 'r:4 B5:4 A5:4 B5:4', 'C6:4 B5:4 C6:4 D6:4']
+    AK = 'EBGDCDED' + 'EBGDCDGD'
+    for part, sh, v in (('str', 0, 127), ('arca', -12, 124)):
+        b.mel(T, C1 + C2 + C1 + C3, (part, sh, v, 0))
+        for bar, nt in ((1, 'B4'), (5, 'E5'), (9, 'B4'), (13, 'G5')):          # over de maatstreep
+            b.n(part, T + bar, 12, 7.5, p(nt) + sh, v)
+    KO = ['G4:16', 'F#4:16', 'D4:16', 'D4:16', 'G4:16', 'A4:16', 'B4:16', 'A4:16']
+    b.mel(T, KO + KO[:4] + ['G4:16', 'A4:16', 'G4:16', 'A4:16'], ('koor', 0, 118, 0))
+    ST = {6: (0, 4, 8, 12), 14: (0, 4, 8, 12, 13, 14), 7: (0, 4, 8, 10, 12, 13, 14, 15),          # hier versnelt het slagwerk
+          15: (0, 1, 2, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15)}
+    BEK = {0: 0, 4: 0, 6: 4, 8: 0, 12: 0, 14: 4}
+    for i, ro in enumerate(AK):
+        x, lo, pl = p(GR[ro]), F.place(p(GR[ro]) % 12, 28), F.place(p(GR[ro]) % 12, 36)
+        slagen = ST.get(i, GAL)
+        for k in (0, 8):
+            b.n('rl', T + i, k, 7.2, x + 12, 124)
+        for k in GAL:
+            b.n('bass', T + i, k, 0.8, lo, 122 if k % 4 == 0 else 112)
+        for k in (GAL if i not in ST else (0, 4, 8, 12)):
+            b.n('pauk', T + i, k, 0.8, pl, 126 if k % 4 == 0 else 112)
+        b.hits('drum', T + i, KICK, [(k, 122 if k % 4 == 0 else 104) for k in slagen])
+        if i not in ST:
+            b.hits('drum', T + i, SNARE, [(4, 118), (12, 120)])
+            b.shake(T + i)
+        else:
+            b.hits('drum', T + i, SNARE, [(k, (98 if i in (6, 14) else 106) + k) for k in slagen], 0.8)
+        if i in BEK:
+            b.hits('drum', T + i, CRASH, [(BEK[i], 112)], 4)
+    # hoog, snel strijkersfiguur op de achtergrond; begint met de noten die op 1:19 een keer klonken en stopt niet meer (Jordi:
+    # "op 1:19 komt er wel een vet instrument bij die ook meteen wordt afgekapt", "hoge achtergrond toon die snel speelt")
+    for i, (hi, la) in enumerate((('F#5', 'E5'), ('F#5', 'D5'), ('B5', 'G5'), ('A5', 'F#5'), ('G5', 'E5'), ('A5', 'F#5'), ('B5', 'G5'), ('A5', 'F#5'))):
+        for k in range(16):
+            b.n('gtr', T + 8 + i, k, 0.5, p(hi if k % 2 == 0 else la), 94 + (12 if k % 4 == 0 else 0))
     figuur(T, AK, 100)
-    for k in range(0, 16, 4):
-        crash(T + k)
-    for k in (3, 7, 11):
-        b.roll(T + k, 12, 84)
-    b.roll(T + 15, 4, 66)
     # Q: rust: het geneuriede thema zacht, dezelfde melodie als regel 3 en 4; het ritme van 0:45 komt halverwege terug
     b.mel(Q, R3, ('ira', 12, 104, 0))
     b.mel(Q, ['C4:16', 'B3:16', 'E4:16', 'D4:16'], ('str', 0, 94, 0))
@@ -2674,6 +2695,8 @@ def song_p():
     for part, ev in BEND.items():
         a.extra[part] += [(0, F.mido.Message('control_change', control=20, value=12)), (0, F.mido.Message('pitchwheel', pitch=0))]
         a.extra[part] += [(t, F.mido.Message('pitchwheel', pitch=max(-8192, round(8192 * x / 12)))) for t, x in ev]
+    a.breed = {'str': (a.t(T, 0), 12), 'arca': (a.t(T, 0), 15), 'gtr': (end, 6)}   # tonen aanhouden (Jordi: "tonen weg te vallen")
+    a.tails = {'gtr': lambda s, d: 6 if s >= end else d, 'arca': lambda s, d: 15 if a.t(T, 0) <= s < a.t(Q, 0) else d}
     keep = {k: list(v) for k, v in a.extra.items()}
     b.finish(A2, END)
     a.strict = True                                          # tweede keer: wat wegviel is eruit

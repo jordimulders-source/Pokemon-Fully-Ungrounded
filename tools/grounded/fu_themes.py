@@ -125,15 +125,22 @@ class Arr:
                 tail[name] = release_ticks(r if r is not None else 200, TPB, self.bpm)
             elif kind == 'drum':
                 tail[name] = 3
+        eind = dict(tail)
+        for k, fn in getattr(self, 'tails', {}).items():       # {partij: f(tick, standaard)}: uitklinktijd na een klankwissel
+            eind[k] = lambda s, fn=fn, d=tail[k]: fn(s, d)
         for k in self.parts:
             self.parts[k] = dedupe(self.parts[k])
         for name, prog, vol, pan, kind in self.tracks:
             if kind == 'ds' and name not in getattr(self, 'ring', ()):      # ring = noten mogen in elkaar doorklinken
-                self.parts[name] = detach(self.parts[name], tail[name])
+                van, gap = getattr(self, 'breed', {}).get(name, (1 << 30, 0))   # breed = {partij: (tick, gat)}: vanaf daar langer aangehouden noten
+                ev = detach(self.parts[name], tail[name])
+                if 0 < van < 1 << 30:
+                    ev = [e for e in ev if e[0] < van] + detach([e for e in self.parts[name] if e[0] >= van], gap)
+                self.parts[name] = ev
         ds = {k: self.parts[k] for k in order}
         missing = [t[0] for t in self.tracks if t[4] in ('ds', 'drum') and t[0] not in order and self.parts[t[0]]]
         assert not missing, 'niet in de stemverdeler: %s' % missing
-        kept = allocate(ds, order, tail)
+        kept = allocate(ds, order, eind)
         print('%s: %d sporen, %.1f s intro, %.1f s loop' % (self.name, len(self.tracks), loop * 240 / self.bpm,
                                                               (end - loop) * 240 / self.bpm))
         for k in order:

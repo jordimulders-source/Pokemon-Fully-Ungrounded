@@ -1,10 +1,12 @@
-"""neurie.py <opname (m4a/mp3/wav/mp4)> [bpm=172] [start_s]: zet geneurie of getududu van Jordi om naar noten.
+"""neurie.py <opname (m4a/mp3/wav/mp4)> [bpm=172] [start_s] [--fluit]: zet geneurie of getududu van Jordi om naar noten.
 Toonhoogte per 10 ms (YIN), gesplitst op stiltes, nieuwe aanzetten ('tu', 'du') en toonsprongen. Print per noot: tijd, duur, toon,
 afwijking in cent en plek op het raster van het nummer. Corrigeert voor vals of hoger/lager zingen (gemiddelde stemming).
 De uitkomst is een schatting: altijd naast de bedoelde plek in het nummer leggen."""
 import subprocess, sys
 import numpy as np
 SR, HOP, W = 16000, 160, 800
+LO, HI = (400, 3000) if '--fluit' in sys.argv else (70, 900)       # --fluit: gefloten in plaats van geneuried
+sys.argv = [a for a in sys.argv if a != '--fluit']
 NM = 'C C# D D# E F F# G G# A A# B'.split()
 
 
@@ -13,7 +15,7 @@ def lees(f):
     return np.frombuffer(p.stdout, np.float32).astype(float)
 
 
-def yin(x, lo=70, hi=900):
+def yin(x, lo=LO, hi=HI):
     a, b = SR // hi, SR // lo
     f0, rms = [], []
     for s in range(0, len(x) - W - b, HOP):

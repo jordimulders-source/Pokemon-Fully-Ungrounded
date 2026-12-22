@@ -72,7 +72,7 @@ def allocate(parts, order, tail, drum_len=None, drum_parts=(), max_voices=MAX_VO
         t = tail.get(name, 0) if isinstance(tail, dict) else tail    # tail mag per partij (dict)
         for e in parts.get(name, []):
             s = e[0]
-            en = (s + drum_len) if (name in drum_parts and drum_len) else e[1] + t
+            en = (s + drum_len) if (name in drum_parts and drum_len) else e[1] + (t(s) if callable(t) else t)   # tail mag per tick verschillen (klankwissel)
             pts = [s] + [b[0] for b in busy if s < b[0] < en]
             if all(sum(1 for b in busy if b[0] <= p < b[1]) < max_voices for p in pts):
                 kept.append(e)

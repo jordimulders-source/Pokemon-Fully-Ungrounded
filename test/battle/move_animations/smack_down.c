@@ -7,8 +7,8 @@ SINGLE_BATTLE_TEST("Move Animation Test: Smack Down works when used 15 times in 
     FORCE_MOVE_ANIM(TRUE);
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         for (j = 0; j < nTurns; j++)
         {

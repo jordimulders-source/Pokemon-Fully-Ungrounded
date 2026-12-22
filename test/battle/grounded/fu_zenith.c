@@ -22,7 +22,7 @@ SINGLE_BATTLE_TEST("Zenith is 1,5x zo sterk in de zon en altijd met Mega Sol", s
     PARAMETRIZE { ability = ABILITY_MEGA_SOL; weather = MOVE_RAIN_DANCE; }
     GIVEN {
         PLAYER(SPECIES_SUNOVA) { Ability(ability); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, weather); MOVE(player, MOVE_CELEBRATE); }
         TURN { MOVE(player, MOVE_ZENITH); }

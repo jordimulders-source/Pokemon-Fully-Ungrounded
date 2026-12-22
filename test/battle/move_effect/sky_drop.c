@@ -11,13 +11,13 @@ SINGLE_BATTLE_TEST("Sky Drop does no damage to Flying type Pokémon")
     GIVEN {
         ASSUME(gSpeciesInfo[SPECIES_PIDGEY].weight < 2000);
         ASSUME(GetSpeciesType(SPECIES_PIDGEY, 1) == TYPE_FLYING);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_PIDGEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SKY_DROP); }
         TURN { SKIP_TURN(player); }
     } SCENE {
-        MESSAGE("Wobbuffet took the opposing Pidgey into the sky!");
+        MESSAGE("Moonkey took the opposing Pidgey into the sky!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SKY_DROP, player);
         NOT HP_BAR(opponent);
     }
@@ -26,8 +26,8 @@ SINGLE_BATTLE_TEST("Sky Drop does no damage to Flying type Pokémon")
 SINGLE_BATTLE_TEST("Sky Drop fails if target is behind a substitute")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SUBSTITUTE); MOVE(player, MOVE_SKY_DROP); }
     } SCENE {
@@ -39,8 +39,8 @@ SINGLE_BATTLE_TEST("Sky Drop fails if target is behind a substitute")
 SINGLE_BATTLE_TEST("Sky Drop fails if target is in a Semi-Invulnerable state")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_FLY); MOVE(player, MOVE_SKY_DROP); }
     } SCENE {
@@ -52,10 +52,10 @@ SINGLE_BATTLE_TEST("Sky Drop fails if target is in a Semi-Invulnerable state")
 DOUBLE_BATTLE_TEST("Sky Drop is cancelled if Gravity activated")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {
             MOVE(playerLeft, MOVE_SKY_DROP, target: opponentLeft);
@@ -64,7 +64,7 @@ DOUBLE_BATTLE_TEST("Sky Drop is cancelled if Gravity activated")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SKY_DROP, playerLeft);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_GRAVITY, playerRight);
-        MESSAGE("Wobbuffet fell from the sky due to the gravity!");
+        MESSAGE("Moonkey fell from the sky due to the gravity!");
     }
 }
 
@@ -72,7 +72,7 @@ SINGLE_BATTLE_TEST("Sky Drop fails on targets heavier or equal than 200kg")
 {
     GIVEN {
         ASSUME(gSpeciesInfo[SPECIES_METAGROSS].weight >= 2000);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_METAGROSS);
     } WHEN {
         TURN { MOVE(player, MOVE_SKY_DROP); }
@@ -85,8 +85,8 @@ SINGLE_BATTLE_TEST("Sky Drop fails on targets heavier or equal than 200kg")
 SINGLE_BATTLE_TEST("Sky Drop cancels targets two turn moves")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {
             MOVE(opponent, MOVE_SOLAR_BEAM);
@@ -104,8 +104,8 @@ SINGLE_BATTLE_TEST("Sky Drop cancels targets two turn moves")
 SINGLE_BATTLE_TEST("Sky Drop stops the confusion count until the target is dropped")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_THRASH); }
         TURN { SKIP_TURN(player); }
@@ -126,8 +126,8 @@ SINGLE_BATTLE_TEST("Sky Drop stops the confusion count until the target is dropp
 SINGLE_BATTLE_TEST("Sky Drop fails if the targe is in a semi-invulnerable state")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_FLY); MOVE(player, MOVE_SKY_DROP); }
     } SCENE {
@@ -139,8 +139,8 @@ SINGLE_BATTLE_TEST("Sky Drop fails if the targe is in a semi-invulnerable state"
 DOUBLE_BATTLE_TEST("Sky Drop will be canceled if it is electrified and holding a target with Volt Absorb")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_LANTURN) { Ability(ABILITY_VOLT_ABSORB); }
         OPPONENT(SPECIES_MACHAMP) { Ability(ABILITY_NO_GUARD); }
     } WHEN {
@@ -157,8 +157,8 @@ DOUBLE_BATTLE_TEST("Sky Drop will be canceled if it is electrified and holding a
 SINGLE_BATTLE_TEST("Sky Drop fails if the target fainted while it was held on air")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); Status1(STATUS1_BURN); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { HP(1); Status1(STATUS1_BURN); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(player, MOVE_SKY_DROP); SEND_OUT(opponent, 1); }
@@ -173,8 +173,8 @@ DOUBLE_BATTLE_TEST("Sky Drop will be canceled if it is electrified and holding a
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_ELECTRIFY) == EFFECT_ELECTRIFY);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WATTREL) { Ability(ABILITY_VOLT_ABSORB); }
         OPPONENT(SPECIES_MACHAMP) { Ability(ABILITY_NO_GUARD); }
     } WHEN {
@@ -193,10 +193,10 @@ DOUBLE_BATTLE_TEST("Sky Drop does not trigger Volt Absorb on it's charge turn")
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_ELECTRIFY) == EFFECT_ELECTRIFY);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_LANTURN) { Ability(ABILITY_VOLT_ABSORB); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponentRight, MOVE_ELECTRIFY, target: playerLeft); MOVE(playerLeft, MOVE_SKY_DROP, target: opponentLeft); }
         TURN { SKIP_TURN(playerLeft); }
@@ -213,7 +213,7 @@ SINGLE_BATTLE_TEST("Sky Drop: If target was locked into a move that would confus
 {
     GIVEN {
         PLAYER(SPECIES_TORKOAL) { Ability(ABILITY_DROUGHT); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_THRASH); MOVE(opponent, MOVE_SKY_DROP);}
         TURN { SKIP_TURN(opponent); }
@@ -230,11 +230,11 @@ SINGLE_BATTLE_TEST("Sky Drop: If target was locked into a move that would confus
 DOUBLE_BATTLE_TEST("Sky Drop: If target was locked into a move that would confuse, the target will be freed and confusion occurs immediately (attacker faints due to status)")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); MaxHP(2); Status1(STATUS1_BURN); }
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { HP(1); MaxHP(2); Status1(STATUS1_BURN); }
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {
             MOVE(playerLeft, MOVE_THRASH, target: opponentRight);
@@ -252,10 +252,10 @@ DOUBLE_BATTLE_TEST("Sky Drop: If target was locked into a move that would confus
 {
     GIVEN {
         PLAYER(SPECIES_SHARPEDO) { Ability(ABILITY_ROUGH_SKIN); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); MaxHP(2); }
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { HP(1); MaxHP(2); }
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {
             MOVE(playerLeft, MOVE_THRASH, target: opponentRight);
@@ -279,7 +279,7 @@ SINGLE_BATTLE_TEST("Sky Drop: Flying types will still get confused if they rampa
     GIVEN {
         ASSUME(gSpeciesInfo[SPECIES_PIDGEY].weight < 2000);
         ASSUME(GetSpeciesType(SPECIES_PIDGEY, 1) == TYPE_FLYING);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_PIDGEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_THRASH); MOVE(player, MOVE_SKY_DROP); }
@@ -305,12 +305,12 @@ DOUBLE_BATTLE_TEST("Sky Drop user and target can't activate Eject items while th
         ASSUME(gSpeciesInfo[SPECIES_VULLABY].weight < 2000);
         ASSUME(GetSpeciesType(SPECIES_VULLABY, 0) == TYPE_FLYING || GetSpeciesType(SPECIES_VULLABY, 1) == TYPE_FLYING);
         ASSUME(MoveHasAdditionalEffectWithChance(MOVE_BREAKING_SWIPE, MOVE_EFFECT_STAT_MINUS, 100));
-        PLAYER(SPECIES_WOBBUFFET) { Item(item); }
+        PLAYER(SPECIES_MOONKEY) { Item(item); }
         PLAYER(SPECIES_MACHAMP) { Ability(ABILITY_NO_GUARD); }
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_VULLABY) { Item(item); } // Flying type used here so Sky Drop doesn't damage
         OPPONENT(SPECIES_MACHAMP) { Ability(ABILITY_NO_GUARD); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_SKY_DROP, target: opponentLeft);
                MOVE(opponentRight, MOVE_BREAKING_SWIPE);
@@ -336,9 +336,9 @@ SINGLE_BATTLE_TEST("Sky Drop does not mistake a replacement using Fly for its or
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_FLY) == EFFECT_SEMI_INVULNERABLE);
         ASSUME(GetTwoTurnMoveSemiInvulnerability(MOVE_FLY) == STATE_ON_AIR);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(2); HP(1); Status1(STATUS1_BURN); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(3); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(2); HP(1); Status1(STATUS1_BURN); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(3); }
     } WHEN {
         TURN { MOVE(player, MOVE_SKY_DROP); SEND_OUT(opponent, 1); }
         TURN { MOVE(opponent, MOVE_FLY); SKIP_TURN(player); }
@@ -357,11 +357,11 @@ SINGLE_BATTLE_TEST("Sky Drop does not mistake a replacement using Fly for its or
 DOUBLE_BATTLE_TEST("Sky Drop does not mistake a replacement being held by another battler's Sky Drop for its original target")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); }
         PLAYER(SPECIES_WYNAUT) { Speed(4); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(2); HP(1); Status1(STATUS1_BURN); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(3); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(3); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(2); HP(1); Status1(STATUS1_BURN); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(3); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(3); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_SKY_DROP, target: opponentLeft); SEND_OUT(opponentLeft, 2); }
         TURN { MOVE(playerRight, MOVE_SKY_DROP, target: opponentLeft); SKIP_TURN(playerLeft); }

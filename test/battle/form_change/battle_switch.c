@@ -5,8 +5,8 @@ SINGLE_BATTLE_TEST("Aegislash reverts to Shield Form upon switching out")
 {
     GIVEN {
         PLAYER(SPECIES_AEGISLASH_SHIELD);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
         TURN { SWITCH(player, 1); }
@@ -15,7 +15,7 @@ SINGLE_BATTLE_TEST("Aegislash reverts to Shield Form upon switching out")
         ABILITY_POPUP(player, ABILITY_STANCE_CHANGE);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_FORM_CHANGE, player);
         MESSAGE("Aegislash used Scratch!");
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("The opposing Moonkey used Celebrate!");
     } THEN {
         EXPECT_EQ(player->species, SPECIES_AEGISLASH_SHIELD);
     }
@@ -31,7 +31,7 @@ SINGLE_BATTLE_TEST("Meloetta reverts to Aria Form upon switching out")
     
     GIVEN {
         PLAYER(SPECIES_MELOETTA_ARIA);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_HONCHKROW) { Ability(ABILITY_INSOMNIA); }
     } WHEN {
         TURN { MOVE(player, MOVE_RELIC_SONG); }

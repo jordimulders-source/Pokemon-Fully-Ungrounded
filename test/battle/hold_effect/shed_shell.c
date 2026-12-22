@@ -9,7 +9,7 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Shed Shell allows switching out even when trapped by Mean Look")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_SHED_SHELL); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_SHED_SHELL); }
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_GASTLY);
     } WHEN {
@@ -17,7 +17,7 @@ SINGLE_BATTLE_TEST("Shed Shell allows switching out even when trapped by Mean Lo
         TURN { SWITCH(player, 1); MOVE(opponent, MOVE_CELEBRATE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_MEAN_LOOK, opponent);
-        SWITCH_OUT_MESSAGE("Wobbuffet");
+        SWITCH_OUT_MESSAGE("Moonkey");
         SEND_IN_MESSAGE("Wynaut");
     }
 }
@@ -25,13 +25,13 @@ SINGLE_BATTLE_TEST("Shed Shell allows switching out even when trapped by Mean Lo
 SINGLE_BATTLE_TEST("Shed Shell allows switching out even when trapped by Shadow Tag")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_SHED_SHELL); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_SHED_SHELL); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_SHADOW_TAG); }
+        OPPONENT(SPECIES_MOONKEY) { Ability(ABILITY_SHADOW_TAG); }
     } WHEN {
         TURN { SWITCH(player, 1); MOVE(opponent, MOVE_CELEBRATE); }
     } SCENE {
-        SWITCH_OUT_MESSAGE("Wobbuffet");
+        SWITCH_OUT_MESSAGE("Moonkey");
         SEND_IN_MESSAGE("Wynaut");
     }
 }
@@ -54,14 +54,14 @@ SINGLE_BATTLE_TEST("Shed Shell does not allow Teleport when trapped")
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_TELEPORT) == EFFECT_TELEPORT);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_SHED_SHELL); Moves(MOVE_TELEPORT, MOVE_SPLASH, MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_SHED_SHELL); Moves(MOVE_TELEPORT, MOVE_SPLASH, MOVE_CELEBRATE); }
         OPPONENT(SPECIES_GASTLY);
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE); MOVE(opponent, MOVE_MEAN_LOOK); }
         TURN { MOVE(player, MOVE_TELEPORT); MOVE(opponent, MOVE_CELEBRATE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_MEAN_LOOK, opponent);
-        MESSAGE("Wobbuffet used Teleport!");
+        MESSAGE("Moonkey used Teleport!");
         MESSAGE("But it failed!");
     }
 }

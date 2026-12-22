@@ -41,8 +41,8 @@ SINGLE_BATTLE_TEST("Fury Cutter's base power resets if the chain has been broken
 {
     s16 damage[2];
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FURY_CUTTER); }
         TURN { MOVE(opponent, MOVE_PROTECT); }
@@ -65,9 +65,9 @@ SINGLE_BATTLE_TEST("Fury Cutter's base power resets if the it is used again but 
 {
     s16 damage[2];
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FURY_CUTTER); }
         TURN { SWITCH(player, 1); }
@@ -87,8 +87,8 @@ SINGLE_BATTLE_TEST("Fury Cutter's power is reset if the user misses")
     s16 damage[2];
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FURY_CUTTER); }
         TURN { MOVE(player, MOVE_FURY_CUTTER, hit: FALSE); }
@@ -108,9 +108,9 @@ SINGLE_BATTLE_TEST("Fury Cutter's power is reset if the user is switched out")
     s16 damage[2];
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FURY_CUTTER); }
         TURN { SWITCH(player, 1); }
@@ -120,7 +120,7 @@ SINGLE_BATTLE_TEST("Fury Cutter's power is reset if the user is switched out")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FURY_CUTTER, player);
         HP_BAR(opponent, captureDamage: &damage[0]);
         SEND_IN_MESSAGE("Wynaut");
-        SEND_IN_MESSAGE("Wobbuffet");
+        SEND_IN_MESSAGE("Moonkey");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FURY_CUTTER, player);
         HP_BAR(opponent, captureDamage: &damage[1]);
     } THEN {
@@ -133,8 +133,8 @@ SINGLE_BATTLE_TEST("Fury Cutter's power is reset if the trainer uses an item")
     s16 damage[2];
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FURY_CUTTER); }
         TURN { USE_ITEM(player, ITEM_X_DEFENSE); }
@@ -155,7 +155,7 @@ SINGLE_BATTLE_TEST("Fury Cutter counter is the same for both hits of Parental Bo
     s16 damage[4];
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_PARENTAL_BOND); }
+        PLAYER(SPECIES_MOONKEY) { Ability(ABILITY_PARENTAL_BOND); }
         OPPONENT(SPECIES_REGIROCK);
     } WHEN {
         TURN { MOVE(player, MOVE_FURY_CUTTER); }
@@ -178,9 +178,9 @@ SINGLE_BATTLE_TEST("Fury Cutter's base power resets if original user is forced t
 {
     s16 damage[2];
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_FURY_CUTTER); }
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_FURY_CUTTER); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_RED_CARD); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_FURY_CUTTER); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_FURY_CUTTER); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_RED_CARD); }
     } WHEN {
         TURN { MOVE(player, MOVE_FURY_CUTTER); }
         TURN { MOVE(player, MOVE_FURY_CUTTER); }

@@ -10,10 +10,10 @@ DOUBLE_BATTLE_TEST("Restore HP Item effects do not miss timing (Berries)")
 
     GIVEN {
         ASSUME(gItemsInfo[ITEM_BERRY_JUICE].holdEffect == HOLD_EFFECT_RESTORE_HP);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT) { MaxHP(100); HP(51); Item(item); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_FIRE_PLEDGE, target: opponentRight); MOVE(playerRight, MOVE_GRASS_PLEDGE, target: opponentRight); }
     } SCENE {
@@ -21,7 +21,7 @@ DOUBLE_BATTLE_TEST("Restore HP Item effects do not miss timing (Berries)")
         MESSAGE("A sea of fire enveloped the opposing side!");
         MESSAGE("The opposing Wynaut was hurt by the sea of fire!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, opponentLeft);
-        MESSAGE("The opposing Wobbuffet was hurt by the sea of fire!");
+        MESSAGE("The opposing Moonkey was hurt by the sea of fire!");
     }
 }
 
@@ -33,10 +33,10 @@ DOUBLE_BATTLE_TEST("Restore HP Item effects do not miss timing (Held Items)")
 
     GIVEN {
         ASSUME(gItemsInfo[ITEM_BERRY_JUICE].holdEffect == HOLD_EFFECT_RESTORE_HP);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT) { MaxHP(100); HP(51); Item(item); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_FIRE_PLEDGE, target: opponentRight); MOVE(playerRight, MOVE_GRASS_PLEDGE, target: opponentRight); }
     } SCENE {
@@ -44,7 +44,7 @@ DOUBLE_BATTLE_TEST("Restore HP Item effects do not miss timing (Held Items)")
         MESSAGE("A sea of fire enveloped the opposing side!");
         MESSAGE("The opposing Wynaut was hurt by the sea of fire!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponentLeft);
-        MESSAGE("The opposing Wobbuffet was hurt by the sea of fire!");
+        MESSAGE("The opposing Moonkey was hurt by the sea of fire!");
     }
 }
 
@@ -59,10 +59,10 @@ DOUBLE_BATTLE_TEST("Restore HP Item effects do not miss timing after a recoil mo
         ASSUME(GetMoveRecoil(MOVE_TAKE_DOWN) == 25);
         ASSUME(gItemsInfo[ITEM_ORAN_BERRY].holdEffect == HOLD_EFFECT_RESTORE_HP);
         ASSUME(gItemsInfo[ITEM_SITRUS_BERRY].holdEffect == HOLD_EFFECT_RESTORE_PCT_HP);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT) { MaxHP(100); HP(51); Item(item); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {
             MOVE(opponentLeft, MOVE_TAKE_DOWN, target: playerLeft);
@@ -91,10 +91,10 @@ DOUBLE_BATTLE_TEST("Restore HP Item effects do not miss timing after a recoil mo
     GIVEN {
         ASSUME(GetMoveRecoil(MOVE_TAKE_DOWN) == 25);
         ASSUME(gItemsInfo[ITEM_BERRY_JUICE].holdEffect == HOLD_EFFECT_RESTORE_HP);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT) { MaxHP(100); HP(51); Item(item); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {
             MOVE(opponentLeft, MOVE_TAKE_DOWN, target: playerLeft);
@@ -119,7 +119,7 @@ SINGLE_BATTLE_TEST("Sitrus Berry restores HP immediately after Leech Seed damage
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_LEECH_SEED) == EFFECT_LEECH_SEED);
         ASSUME(gItemsInfo[ITEM_SITRUS_BERRY].holdEffect == HOLD_EFFECT_RESTORE_PCT_HP);
-        PLAYER(SPECIES_WOBBUFFET) { MaxHP(80); HP(41); Item(ITEM_SITRUS_BERRY); }
+        PLAYER(SPECIES_MOONKEY) { MaxHP(80); HP(41); Item(ITEM_SITRUS_BERRY); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(opponent, MOVE_LEECH_SEED); }
@@ -136,8 +136,8 @@ SINGLE_BATTLE_TEST("Sitrus Berry restores HP immediately after Leech Seed damage
 SINGLE_BATTLE_TEST("Healing berry animates on the correct battler at battle start")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); MaxHP(400); Item(ITEM_ORAN_BERRY); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { HP(1); MaxHP(400); Item(ITEM_ORAN_BERRY); }
     } WHEN {
         TURN {  }
     } SCENE {

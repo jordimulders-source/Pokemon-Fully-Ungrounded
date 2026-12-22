@@ -10,9 +10,9 @@ SINGLE_BATTLE_TEST("Stomping Tantrum will deal double damage if user flinched on
 {
     s16 damage[3];
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_STOMPING_TANTRUM); SWITCH(opponent, 1); }
         TURN { MOVE(opponent, MOVE_FAKE_OUT); MOVE(player, MOVE_CELEBRATE); }
@@ -40,8 +40,8 @@ SINGLE_BATTLE_TEST("Stomping Tantrum will deal double damage if user failed to a
 {
     s16 damage[3];
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(100); Item(ITEM_POTION); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(10); Item(ITEM_LUM_BERRY); }
+        PLAYER(SPECIES_MOONKEY) { Speed(100); Item(ITEM_POTION); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(10); Item(ITEM_LUM_BERRY); }
     } WHEN {
         TURN { MOVE(player, MOVE_STOMPING_TANTRUM); MOVE(opponent, MOVE_THUNDER_WAVE); }
         TURN { MOVE(player, MOVE_CELEBRATE, WITH_RNG(RNG_PARALYSIS, TRUE)); MOVE(opponent, MOVE_TRICK); }
@@ -69,8 +69,8 @@ SINGLE_BATTLE_TEST("Stomping Tantrum will not deal double damage if target prote
 {
     s16 damage[2];
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_STOMPING_TANTRUM); }
         TURN { MOVE(opponent, MOVE_PROTECT); MOVE(player, MOVE_STOMPING_TANTRUM); }
@@ -80,7 +80,7 @@ SINGLE_BATTLE_TEST("Stomping Tantrum will not deal double damage if target prote
         HP_BAR(opponent, captureDamage: &damage[0]);
 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PROTECT, opponent);
-        MESSAGE("The opposing Wobbuffet protected itself!");
+        MESSAGE("The opposing Moonkey protected itself!");
 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STOMPING_TANTRUM, player);
         HP_BAR(opponent, captureDamage: &damage[1]);
@@ -93,8 +93,8 @@ SINGLE_BATTLE_TEST("Stomping Tantrum will deal double damage if user failed a Pr
 {
     s16 damage[2];
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_STOMPING_TANTRUM); }
         TURN { MOVE(player, MOVE_PROTECT); }
@@ -118,8 +118,8 @@ SINGLE_BATTLE_TEST("Stomping Tantrum will not deal double if it missed")
 {
     s16 damage[2];
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_BRIGHTPOWDER); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_BRIGHTPOWDER); }
     } WHEN {
         TURN { MOVE(player, MOVE_STOMPING_TANTRUM); }
         TURN { MOVE(player, MOVE_STOMPING_TANTRUM, hit: FALSE); }
@@ -127,7 +127,7 @@ SINGLE_BATTLE_TEST("Stomping Tantrum will not deal double if it missed")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STOMPING_TANTRUM, player);
         HP_BAR(opponent, captureDamage: &damage[0]);
-        MESSAGE("The opposing Wobbuffet avoided the attack!");
+        MESSAGE("The opposing Moonkey avoided the attack!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STOMPING_TANTRUM, player);
         HP_BAR(opponent, captureDamage: &damage[1]);
     } THEN {
@@ -139,9 +139,9 @@ SINGLE_BATTLE_TEST("Stomping Tantrum will deal double damage if user was immune 
 {
     s16 damage[2];
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_PIDGEY);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_STOMPING_TANTRUM); SWITCH(opponent, 1); }
         TURN { MOVE(player, MOVE_STOMPING_TANTRUM); SWITCH(opponent, 0); }
@@ -162,9 +162,9 @@ DOUBLE_BATTLE_TEST("Stomping Tantrum will not deal double damage if spread moved
     s16 damage[2];
     GIVEN {
         ASSUME(GetMoveTarget(MOVE_EARTHQUAKE) == TARGET_FOES_AND_ALLY);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_PIDGEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_STOMPING_TANTRUM, target: opponentLeft); }
@@ -188,7 +188,7 @@ SINGLE_BATTLE_TEST("Stomping Tantrum will deal double damage if hit into an immu
     s16 damage[2];
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_ELECTRIFY) == EFFECT_ELECTRIFY);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_ELECTIVIRE) { Ability(ABILITY_MOTOR_DRIVE); }
     } WHEN {
         TURN { MOVE(player, MOVE_STOMPING_TANTRUM); }

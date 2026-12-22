@@ -9,7 +9,7 @@ SINGLE_BATTLE_TEST("Vital Spirit prevents sleep")
         ASSUME(GetMoveEffect(MOVE_SPORE) == EFFECT_NON_VOLATILE_STATUS);
         ASSUME(GetMoveNonVolatileStatus(MOVE_SPORE) == MOVE_EFFECT_SLEEP);
         PLAYER(SPECIES_MANKEY) { Ability(ABILITY_VITAL_SPIRIT); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SPORE); }
     } SCENE {

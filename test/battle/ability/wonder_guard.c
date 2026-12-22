@@ -19,7 +19,7 @@ SINGLE_BATTLE_TEST("Wonder Guard activates when targeted by moves not super effe
     PARAMETRIZE { move = MOVE_FAIRY_WIND; }
     GIVEN {
         PLAYER(SPECIES_SHEDINJA) { Ability(ABILITY_WONDER_GUARD); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, move); }
     } SCENE {
@@ -38,7 +38,7 @@ SINGLE_BATTLE_TEST("Wonder Guard does not activate when targeted by moves super 
     PARAMETRIZE { move = MOVE_PURSUIT; }
     GIVEN {
         PLAYER(SPECIES_SHEDINJA) { Ability(ABILITY_WONDER_GUARD); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, move); }
     } SCENE {

@@ -14,8 +14,8 @@ SINGLE_BATTLE_TEST("Shell Bell recovers 1/8 of HP from after the last hit from a
     s16 shellBellRecovery = 0;
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); Item(ITEM_SHELL_BELL); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { HP(1); Item(ITEM_SHELL_BELL); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_BULLET_SEED); }
     } SCENE {
@@ -34,8 +34,8 @@ SINGLE_BATTLE_TEST("Shell Bell recovers 1/8 of HP from after the last hit from a
 SINGLE_BATTLE_TEST("Shell Bell recovers no HP if the move did no damage")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); Item(ITEM_SHELL_BELL); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); Item(ITEM_SHELL_BELL); }
+        OPPONENT(SPECIES_MOONKEY) { HP(1); }
     } WHEN {
         TURN { MOVE(player, MOVE_FALSE_SWIPE); }
     } SCENE {
@@ -51,8 +51,8 @@ SINGLE_BATTLE_TEST("Shell Bell recovers no HP if the move did no damage")
 SINGLE_BATTLE_TEST("Shell Bell activates if it hits a Substitute")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); Item(ITEM_SHELL_BELL); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { HP(1); Item(ITEM_SHELL_BELL); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SUBSTITUTE); MOVE(player, MOVE_SCRATCH); }
     } SCENE {
@@ -67,8 +67,8 @@ SINGLE_BATTLE_TEST("Shell Bell activates if it hits a Substitute")
 SINGLE_BATTLE_TEST("Shell Bell activates after Absorb")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); Item(ITEM_SHELL_BELL); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { HP(1); Item(ITEM_SHELL_BELL); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_ABSORB); }
     } SCENE {
@@ -83,7 +83,7 @@ SINGLE_BATTLE_TEST("Shell Bell activates after Absorb")
 SINGLE_BATTLE_TEST("Shell Bell activates after Rough Skin")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_SHELL_BELL); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_SHELL_BELL); }
         OPPONENT(SPECIES_GIBLE) { Ability(ABILITY_ROUGH_SKIN); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
@@ -99,7 +99,7 @@ SINGLE_BATTLE_TEST("Shell Bell activates after Rough Skin")
 SINGLE_BATTLE_TEST("Shell Bell does not activate on Future Sight if the original user is on the field")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); Item(ITEM_SHELL_BELL); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); Item(ITEM_SHELL_BELL); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(player, MOVE_FUTURE_SIGHT); }
@@ -119,8 +119,8 @@ SINGLE_BATTLE_TEST("Shell Bell does not activate on Future Sight if the original
 SINGLE_BATTLE_TEST("Shell Bell restores 1/8 HP of damage dealt")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Level(16); Item(ITEM_SHELL_BELL); HP(10); }
-        OPPONENT(SPECIES_WOBBUFFET) { Level(16); }
+        PLAYER(SPECIES_MOONKEY) { Level(16); Item(ITEM_SHELL_BELL); HP(10); }
+        OPPONENT(SPECIES_MOONKEY) { Level(16); }
     } WHEN {
         TURN { MOVE(player, MOVE_SEISMIC_TOSS); }
     } SCENE {
@@ -134,15 +134,15 @@ SINGLE_BATTLE_TEST("Shell Bell doesn't restore HP for damage dealt by a foreseen
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_FUTURE_SIGHT) == EFFECT_FUTURE_SIGHT);
-        PLAYER(SPECIES_WOBBUFFET) { Level(16); Item(ITEM_SHELL_BELL); HP(10); }
-        OPPONENT(SPECIES_WOBBUFFET) { Level(16); }
+        PLAYER(SPECIES_MOONKEY) { Level(16); Item(ITEM_SHELL_BELL); HP(10); }
+        OPPONENT(SPECIES_MOONKEY) { Level(16); }
     } WHEN {
         TURN { MOVE(player, MOVE_FUTURE_SIGHT); }
         TURN {}
         TURN {}
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FUTURE_SIGHT, player);
-        MESSAGE("The opposing Wobbuffet took the Future Sight attack!");
+        MESSAGE("The opposing Moonkey took the Future Sight attack!");
         HP_BAR(opponent);
         NONE_OF {
             HP_BAR(player);
@@ -154,7 +154,7 @@ SINGLE_BATTLE_TEST("Shell Bell does not activate on Future Sight if the original
 {
     GIVEN {
         PLAYER(SPECIES_WYNAUT);
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); Item(ITEM_SHELL_BELL); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); Item(ITEM_SHELL_BELL); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(player, MOVE_FUTURE_SIGHT); }
@@ -178,7 +178,7 @@ SINGLE_BATTLE_TEST("Shell Bell does not activate on Future Sight if the original
     s16 healed = 0;
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); Item(ITEM_SHELL_BELL); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); Item(ITEM_SHELL_BELL); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(player, MOVE_FUTURE_SIGHT); }
@@ -210,7 +210,7 @@ DOUBLE_BATTLE_TEST("Shell Bell heals accumulated damage for spread moves")
     GIVEN {
         ASSUME(GetMoveTarget(MOVE_DISCHARGE) == TARGET_FOES_AND_ALLY);
         PLAYER(SPECIES_ARIADOS) { MaxHP(maxHp); HP(initHp); Item(ITEM_SHELL_BELL); }
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_GYARADOS);
         OPPONENT(SPECIES_CHANSEY);
     } WHEN {
@@ -254,8 +254,8 @@ SINGLE_BATTLE_TEST("Shell Bell restores 1/8 HP at move end, one strike")
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_DRAGON_RAGE) == EFFECT_FIXED_HP_DAMAGE);
         ASSUME(GetMoveFixedHPDamage(MOVE_DRAGON_RAGE) == 40);
-        PLAYER(SPECIES_WOBBUFFET) { MaxHP(maxHp); HP(hp); Item(ITEM_SHELL_BELL); }
-        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(maxHp); HP(opponentHp); }
+        PLAYER(SPECIES_MOONKEY) { MaxHP(maxHp); HP(hp); Item(ITEM_SHELL_BELL); }
+        OPPONENT(SPECIES_MOONKEY) { MaxHP(maxHp); HP(opponentHp); }
     } WHEN {
         TURN { MOVE(player, MOVE_DRAGON_RAGE); }
     } SCENE {
@@ -274,8 +274,8 @@ SINGLE_BATTLE_TEST("Shell Bell restores 1/8 HP at move end, one strike")
 SINGLE_BATTLE_TEST("Shell Bell recovers only 1 damage if the move only did 1 damage")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); Item(ITEM_SHELL_BELL); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); Item(ITEM_SHELL_BELL); }
+        OPPONENT(SPECIES_MOONKEY) { HP(1); }
     } WHEN {
         TURN { MOVE(player, MOVE_DRAGON_RAGE); }
     } SCENE {
@@ -297,14 +297,14 @@ SINGLE_BATTLE_TEST("A Pokémon that steals a Shell Bell with Thief or Covet reco
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_THIEF) == EFFECT_STEAL_ITEM);
         ASSUME(GetMoveEffect(MOVE_COVET) == EFFECT_STEAL_ITEM);
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_SHELL_BELL); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_SHELL_BELL); }
     } WHEN {
         TURN { MOVE(player, move); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, move, player);
         HP_BAR(opponent, captureDamage: &results[i].damage);
-        MESSAGE("Wobbuffet stole the opposing Wobbuffet's Shell Bell!");
+        MESSAGE("Moonkey stole the opposing Moonkey's Shell Bell!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
         HP_BAR(player, captureDamage: &results[i].recovery);
     } THEN {
@@ -321,14 +321,14 @@ SINGLE_BATTLE_TEST("A Pokémon that steals a Shell Bell with Magician recovers H
 
     GIVEN {
         PLAYER(SPECIES_DELPHOX) { HP(1); Ability(ABILITY_MAGICIAN); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_SHELL_BELL); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_SHELL_BELL); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         HP_BAR(opponent, captureDamage: &damage);
         ABILITY_POPUP(player, ABILITY_MAGICIAN);
-        MESSAGE("Delphox stole the opposing Wobbuffet's Shell Bell!");
+        MESSAGE("Delphox stole the opposing Moonkey's Shell Bell!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
         HP_BAR(player, captureDamage: &recovery);
     } THEN {

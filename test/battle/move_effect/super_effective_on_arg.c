@@ -9,7 +9,7 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Freeze Dry is super effective on water types")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_SHELLDER);
     } WHEN {
         TURN { MOVE(player, MOVE_FREEZE_DRY); }

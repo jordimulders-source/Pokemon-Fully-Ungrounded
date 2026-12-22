@@ -7,7 +7,7 @@ SINGLE_BATTLE_TEST("Unburden doubles speed once user uses item")
         ASSUME(GetItemHoldEffect(ITEM_GRASSY_SEED) == HOLD_EFFECT_TERRAIN_SEED);
         ASSUME(GetMoveEffect(MOVE_U_TURN) == EFFECT_HIT_ESCAPE);
         PLAYER(SPECIES_DRIFBLIM) { Ability(ABILITY_UNBURDEN); Item(ITEM_GRASSY_SEED); Speed(5); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(7); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(7); }
         OPPONENT(SPECIES_RILLABOOM) { Speed(7); Ability(ABILITY_GRASSY_SURGE); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_U_TURN); SEND_OUT(opponent, 1); }
@@ -28,7 +28,7 @@ SINGLE_BATTLE_TEST("Unburden doubles speed once user gets their item knocked off
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_KNOCK_OFF) == EFFECT_KNOCK_OFF);
         PLAYER(SPECIES_DRIFBLIM) { Ability(ABILITY_UNBURDEN); Item(ITEM_POTION); Speed(5); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(7); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(7); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_KNOCK_OFF); }
         TURN {}
@@ -49,7 +49,7 @@ SINGLE_BATTLE_TEST("Unburden doesn't activate when item is consumed in Neutraliz
         ASSUME(GetMoveEffect(MOVE_KNOCK_OFF) == EFFECT_KNOCK_OFF);
         PLAYER(SPECIES_DRIFBLIM) { Ability(ABILITY_UNBURDEN); Item(ITEM_POTION); Speed(5); }
         OPPONENT(SPECIES_WEEZING) { Speed(7); Ability(ABILITY_NEUTRALIZING_GAS); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(7); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(7); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_KNOCK_OFF); }
         TURN { MOVE(opponent, MOVE_U_TURN); SEND_OUT(opponent, 1); }
@@ -75,7 +75,7 @@ SINGLE_BATTLE_TEST("Unburden doubling speed effect is ignored by Neutralizing Ga
         ASSUME(GetMoveEffect(MOVE_U_TURN) == EFFECT_HIT_ESCAPE);
         ASSUME(GetMoveEffect(MOVE_KNOCK_OFF) == EFFECT_KNOCK_OFF);
         PLAYER(SPECIES_DRIFBLIM) { Ability(ABILITY_UNBURDEN); Item(ITEM_POTION); Speed(5); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(7); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(7); }
         OPPONENT(SPECIES_WEEZING) { Speed(7); Ability(ABILITY_NEUTRALIZING_GAS); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_KNOCK_OFF); }
@@ -106,7 +106,7 @@ SINGLE_BATTLE_TEST("Unburden doesn't activate when item is removed in Magic Room
         ASSUME(GetMoveEffect(MOVE_MAGIC_ROOM) == EFFECT_MAGIC_ROOM);
         ASSUME(GetMoveEffect(MOVE_KNOCK_OFF) == EFFECT_KNOCK_OFF);
         PLAYER(SPECIES_DRIFBLIM) { Ability(ABILITY_UNBURDEN); Item(ITEM_POTION); Speed(5); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(7); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(7); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_MAGIC_ROOM); }
         TURN { MOVE(opponent, MOVE_KNOCK_OFF); }
@@ -128,7 +128,7 @@ SINGLE_BATTLE_TEST("Unburden doesn't activate when item is removed in Embargo")
         ASSUME(GetMoveEffect(MOVE_EMBARGO) == EFFECT_EMBARGO);
         ASSUME(GetMoveEffect(MOVE_KNOCK_OFF) == EFFECT_KNOCK_OFF);
         PLAYER(SPECIES_DRIFBLIM) { Ability(ABILITY_UNBURDEN); Item(ITEM_POTION); Speed(5); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(7); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(7); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_EMBARGO); }
         TURN { MOVE(opponent, MOVE_KNOCK_OFF); }
@@ -150,7 +150,7 @@ SINGLE_BATTLE_TEST("Unburden speed boost is removed after regaining an item with
         ASSUME(GetMoveEffect(MOVE_FLING) == EFFECT_FLING);
         ASSUME(GetMoveEffect(MOVE_RECYCLE) == EFFECT_RECYCLE);
         PLAYER(SPECIES_DRIFBLIM) { Ability(ABILITY_UNBURDEN); Item(ITEM_POTION); Speed(5); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(7); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(7); }
     } WHEN {
         TURN { MOVE(player, MOVE_FLING); }
         TURN {}
@@ -175,7 +175,7 @@ SINGLE_BATTLE_TEST("Unburden speed boost is removed after regaining an item with
         ASSUME(GetMoveEffect(MOVE_KNOCK_OFF) == EFFECT_KNOCK_OFF);
         ASSUME(GetMoveEffect(MOVE_TRICK) == EFFECT_TRICK);
         PLAYER(SPECIES_DRIFBLIM) { Ability(ABILITY_UNBURDEN); Item(ITEM_POTION); Speed(5); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_POTION); Speed(7); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_POTION); Speed(7); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_KNOCK_OFF); }
         TURN { MOVE(player, MOVE_TRICK); }
@@ -197,7 +197,7 @@ SINGLE_BATTLE_TEST("Unburden speed boost is removed after regaining an item with
         ASSUME(GetMoveEffect(MOVE_KNOCK_OFF) == EFFECT_KNOCK_OFF);
         ASSUME(GetMoveEffect(MOVE_THIEF) == EFFECT_STEAL_ITEM);
         PLAYER(SPECIES_DRIFBLIM) { Ability(ABILITY_UNBURDEN); Item(ITEM_POTION); Speed(5); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_POTION); Speed(7); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_POTION); Speed(7); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_KNOCK_OFF); }
         TURN { MOVE(player, MOVE_THIEF); }
@@ -219,8 +219,8 @@ DOUBLE_BATTLE_TEST("Unburden speed boost is removed after regaining an item with
         ASSUME(GetMoveEffect(MOVE_FLING) == EFFECT_FLING);
         PLAYER(SPECIES_DRIFBLIM) { Ability(ABILITY_UNBURDEN); Item(ITEM_POTION); Speed(5); }
         PLAYER(SPECIES_ORANGURU) { Ability(ABILITY_SYMBIOSIS); Item(ITEM_ORAN_BERRY); Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(7); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(7); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_FLING, target: opponentLeft); }
         TURN {}
@@ -239,7 +239,7 @@ SINGLE_BATTLE_TEST("Unburden reactivates after consuming an item again")
         ASSUME(GetMoveEffect(MOVE_FLING) == EFFECT_FLING);
         ASSUME(GetMoveEffect(MOVE_RECYCLE) == EFFECT_RECYCLE);
         PLAYER(SPECIES_DRIFBLIM) { Ability(ABILITY_UNBURDEN); Item(ITEM_POTION); Speed(5); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(7); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(7); }
     } WHEN {
         TURN { MOVE(player, MOVE_FLING); }
         TURN {}

@@ -2,7 +2,7 @@
 #include "test/battle.h"
 
 // Project Grounded: tiende ronde moves (TM99 Disco Inferno, TM100 Super Splash, Overkill).
-// Let op: Wobbuffet is in deze rom Psychic/Normal.
+// Let op: Moonkey is in deze rom Psychic/Normal.
 
 TEST("Project Grounded moves round 10 have the agreed data")
 {
@@ -37,7 +37,7 @@ SINGLE_BATTLE_TEST("Super Splash does nothing on the first turn and hits at the 
 {
     GIVEN {
         PLAYER(SPECIES_GYARADOS);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SUPER_SPLASH); }
         TURN { MOVE(player, MOVE_CELEBRATE); }
@@ -46,7 +46,7 @@ SINGLE_BATTLE_TEST("Super Splash does nothing on the first turn and hits at the 
         MESSAGE("But nothing happened… yet!");
         NOT HP_BAR(opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
-        MESSAGE("A tsunami crashed into the opposing Wobbuffet!");
+        MESSAGE("A tsunami crashed into the opposing Moonkey!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SUPER_SPLASH, player);
         HP_BAR(opponent);
     }
@@ -61,7 +61,7 @@ SINGLE_BATTLE_TEST("Super Splash uses the user's Attack", s16 damage)
     PARAMETRIZE { atk = 100; spAtk = 200; }
     GIVEN {
         PLAYER(SPECIES_GYARADOS) { Attack(atk); SpAttack(spAtk); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SUPER_SPLASH); }
         TURN { MOVE(player, MOVE_CELEBRATE); }
@@ -79,7 +79,7 @@ SINGLE_BATTLE_TEST("Super Splash fails while a tsunami is already on its way")
 {
     GIVEN {
         PLAYER(SPECIES_GYARADOS);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SUPER_SPLASH); }
         TURN { MOVE(player, MOVE_SUPER_SPLASH); }
@@ -97,14 +97,14 @@ SINGLE_BATTLE_TEST("Disco Inferno can confuse the target")
 {
     GIVEN {
         PLAYER(SPECIES_MAGMAR);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_DISCO_INFERNO, WITH_RNG(RNG_SECONDARY_EFFECT, TRUE)); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISCO_INFERNO, player);
         HP_BAR(opponent);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_CONFUSION, opponent);
-        MESSAGE("The opposing Wobbuffet became confused!");
+        MESSAGE("The opposing Moonkey became confused!");
     }
 }
 
@@ -112,7 +112,7 @@ SINGLE_BATTLE_TEST("Disco Inferno can confuse the target")
 SINGLE_BATTLE_TEST("Disco Inferno is copied by Dancer")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_ORICORIO) { Ability(ABILITY_DANCER); }
     } WHEN {
         TURN { MOVE(player, MOVE_DISCO_INFERNO, WITH_RNG(RNG_SECONDARY_EFFECT, FALSE)); }
@@ -130,14 +130,14 @@ SINGLE_BATTLE_TEST("Overkill stores the overflow damage and hits the next switch
     PARAMETRIZE { hp = 1; }
     PARAMETRIZE { hp = 11; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { HP(hp); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { HP(hp); }
         OPPONENT(SPECIES_BLISSEY);
     } WHEN {
         TURN { MOVE(player, MOVE_OVERKILL); SEND_OUT(opponent, 1); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_OVERKILL, player);
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("The opposing Moonkey fainted!");
         MESSAGE("The leftover beating is waiting for the next one in line…");
         HP_BAR(opponent, captureDamage: &results[i].damage);
         MESSAGE("The leftover beating hit the opposing Blissey!");
@@ -152,15 +152,15 @@ SINGLE_BATTLE_TEST("Overkill's leftover beating is capped at half of the switch-
 {
     s16 damage;
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { HP(1); }
         OPPONENT(SPECIES_WYNAUT) { MaxHP(40); HP(40); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(player, MOVE_OVERKILL); SEND_OUT(opponent, 1); }
         TURN { SWITCH(opponent, 2); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("The opposing Moonkey fainted!");
         HP_BAR(opponent, captureDamage: &damage);
         MESSAGE("The leftover beating hit the opposing Wynaut!");
         NOT MESSAGE("The leftover beating hit the opposing Wynaut!");
@@ -174,13 +174,13 @@ SINGLE_BATTLE_TEST("Overkill's leftover beating is capped at half of the switch-
 SINGLE_BATTLE_TEST("Overkill's leftover beating does not hit a switch-in with Heavy-Duty Boots")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { HP(1); }
         OPPONENT(SPECIES_WYNAUT) { Item(ITEM_HEAVY_DUTY_BOOTS); }
     } WHEN {
         TURN { MOVE(player, MOVE_OVERKILL); SEND_OUT(opponent, 1); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("The opposing Moonkey fainted!");
         NONE_OF {
             MESSAGE("The leftover beating hit the opposing Wynaut!");
             HP_BAR(opponent);
@@ -194,7 +194,7 @@ SINGLE_BATTLE_TEST("Overkill's leftover beating does not hit a switch-in with He
 SINGLE_BATTLE_TEST("Overkill stores nothing if the target survives")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_BLISSEY);
     } WHEN {
         TURN { MOVE(player, MOVE_OVERKILL); }

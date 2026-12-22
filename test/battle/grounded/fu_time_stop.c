@@ -16,14 +16,14 @@ TEST("Time Stop: Psychic, special, 40 power, 100 acc, 10 PP, priority +3")
 SINGLE_BATTLE_TEST("Time Stop kost het doelwit zijn beurt en werkt alleen in de eerste beurt")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); }
     } WHEN {
         TURN { MOVE(player, MOVE_TIME_STOP); MOVE(opponent, MOVE_CELEBRATE); }
         TURN { MOVE(player, MOVE_TIME_STOP); MOVE(opponent, MOVE_CELEBRATE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TIME_STOP, player);
-        MESSAGE("The opposing Wobbuffet flinched and couldn't move!");
+        MESSAGE("The opposing Moonkey flinched and couldn't move!");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_TIME_STOP, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
     }

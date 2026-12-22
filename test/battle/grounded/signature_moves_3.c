@@ -3,7 +3,7 @@
 
 // Project Grounded: derde ronde signature moves (Beedrill, Nidoking, Nidoqueen, Fearow, Kabutops, Sawk,
 // Throh, Carnivine, Kingler) en de herziene Bonemerang/Bone Club/Pay Day.
-// Let op: Wobbuffet is in deze rom Psychic/Normal.
+// Let op: Moonkey is in deze rom Psychic/Normal.
 
 TEST("Project Grounded signature moves round 3 have the agreed data")
 {
@@ -48,7 +48,7 @@ SINGLE_BATTLE_TEST("Twin Lance strikes twice")
 {
     GIVEN {
         PLAYER(SPECIES_BEEDRILL);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_TWIN_LANCE, WITH_RNG(RNG_SECONDARY_EFFECT, FALSE)); }
     } SCENE {
@@ -67,7 +67,7 @@ SINGLE_BATTLE_TEST("Twin Lance turns regular poison into bad poison")
     GIVEN {
         PLAYER(SPECIES_BEEDRILL);
         // Veel HP: twee super-effectieve klappen + gifschade waren een KO (en flauwvallen wist de status)
-        OPPONENT(SPECIES_WOBBUFFET) { Status1(STATUS1_POISON); MaxHP(999); HP(999); }
+        OPPONENT(SPECIES_MOONKEY) { Status1(STATUS1_POISON); MaxHP(999); HP(999); }
     } WHEN {
         TURN { MOVE(player, MOVE_TWIN_LANCE, WITH_RNG(RNG_SECONDARY_EFFECT, effect)); }
     } THEN {
@@ -108,7 +108,7 @@ SINGLE_BATTLE_TEST("Tyrant Horn gets STAB from either Poison or Ground", s16 dam
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_SOAK) == EFFECT_SOAK);
         PLAYER(species) { Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); }
     } WHEN {
         TURN { MOVE(opponent, move); MOVE(player, MOVE_TYRANT_HORN, WITH_RNG(RNG_SECONDARY_EFFECT, FALSE)); }
     } SCENE {
@@ -128,7 +128,7 @@ SINGLE_BATTLE_TEST("Queen's Weight uses the user's Defense instead of its Attack
     PARAMETRIZE { atk = 150; def = 179; }
     GIVEN {
         PLAYER(SPECIES_NIDOQUEEN) { Attack(atk); Defense(def); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_QUEENS_WEIGHT); }
     } SCENE {
@@ -144,7 +144,7 @@ SINGLE_BATTLE_TEST("Mawashi Geri hits through Protect")
 {
     GIVEN {
         PLAYER(SPECIES_SAWK) { Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_PROTECT); MOVE(player, MOVE_MAWASHI_GERI); }
     } SCENE {
@@ -158,14 +158,14 @@ SINGLE_BATTLE_TEST("Mawashi Geri hits through Substitute")
 {
     GIVEN {
         PLAYER(SPECIES_SAWK) { Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SUBSTITUTE); }
         TURN { MOVE(player, MOVE_MAWASHI_GERI); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SUBSTITUTE, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_MAWASHI_GERI, player);
-        NOT MESSAGE("The substitute took damage for the opposing Wobbuffet!");
+        NOT MESSAGE("The substitute took damage for the opposing Moonkey!");
         HP_BAR(opponent);
     }
 }
@@ -175,7 +175,7 @@ SINGLE_BATTLE_TEST("Ippon always crits and drags out a replacement")
 {
     GIVEN {
         PLAYER(SPECIES_THROH);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_BULBASAUR);
     } WHEN {
         TURN { MOVE(player, MOVE_IPPON); }
@@ -194,7 +194,7 @@ SINGLE_BATTLE_TEST("Flytrap recovers 50% of the damage dealt")
     s16 healed;
     GIVEN {
         PLAYER(SPECIES_CARNIVINE) { HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FLYTRAP); }
     } SCENE {
@@ -213,8 +213,8 @@ SINGLE_BATTLE_TEST("Flytrap doubles in power against Bug and Flying types", s16 
     PARAMETRIZE { species = SPECIES_CATERPIE; move = MOVE_FLYTRAP; }
     PARAMETRIZE { species = SPECIES_PIDGEY; move = MOVE_SEED_BOMB; }
     PARAMETRIZE { species = SPECIES_PIDGEY; move = MOVE_FLYTRAP; }
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; move = MOVE_SEED_BOMB; }
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; move = MOVE_FLYTRAP; }
+    PARAMETRIZE { species = SPECIES_MOONKEY; move = MOVE_SEED_BOMB; }
+    PARAMETRIZE { species = SPECIES_MOONKEY; move = MOVE_FLYTRAP; }
     GIVEN {
         ASSUME(GetMovePower(MOVE_SEED_BOMB) == 80);
         ASSUME(GetMoveType(MOVE_SEED_BOMB) == TYPE_GRASS);
@@ -238,7 +238,7 @@ SINGLE_BATTLE_TEST("Colossal Claw harshly lowers the user's Attack")
 {
     GIVEN {
         PLAYER(SPECIES_KINGLER);
-        OPPONENT(SPECIES_WOBBUFFET) { HP(9999); MaxHP(9999); }
+        OPPONENT(SPECIES_MOONKEY) { HP(9999); MaxHP(9999); }
     } WHEN {
         TURN { MOVE(player, MOVE_COLOSSAL_CLAW, hit: TRUE); }
     } SCENE {

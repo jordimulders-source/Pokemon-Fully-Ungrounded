@@ -12,8 +12,8 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Fungal Control forces the target's chosen move for 3 turns")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(20); Moves(MOVE_FUNGAL_CONTROL, MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(10); Moves(MOVE_TACKLE, MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Speed(20); Moves(MOVE_FUNGAL_CONTROL, MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(10); Moves(MOVE_TACKLE, MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_FUNGAL_CONTROL); MOVE(opponent, MOVE_TACKLE); }
         TURN { MOVE(opponent, MOVE_CELEBRATE); }
@@ -21,7 +21,7 @@ SINGLE_BATTLE_TEST("Fungal Control forces the target's chosen move for 3 turns")
         TURN { MOVE(opponent, MOVE_TACKLE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FUNGAL_CONTROL, player);
-        MESSAGE("The opposing Wobbuffet is now\na fungus puppet!\pIt can only use Celebrate!");
+        MESSAGE("The opposing Moonkey is now\na fungus puppet!\pIt can only use Celebrate!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
@@ -33,8 +33,8 @@ SINGLE_BATTLE_TEST("Fungal Control prefers a self-destructive move")
 {
     GIVEN {
         ASSUME(IsExplosionMove(MOVE_EXPLOSION));
-        PLAYER(SPECIES_WOBBUFFET) { Speed(20); Moves(MOVE_FUNGAL_CONTROL, MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(10); Moves(MOVE_TACKLE, MOVE_CELEBRATE, MOVE_EXPLOSION); }
+        PLAYER(SPECIES_MOONKEY) { Speed(20); Moves(MOVE_FUNGAL_CONTROL, MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(10); Moves(MOVE_TACKLE, MOVE_CELEBRATE, MOVE_EXPLOSION); }
     } WHEN {
         TURN { MOVE(player, MOVE_FUNGAL_CONTROL); MOVE(opponent, MOVE_TACKLE); }
     } SCENE {
@@ -46,8 +46,8 @@ SINGLE_BATTLE_TEST("Fungal Control prefers a self-destructive move")
 SINGLE_BATTLE_TEST("Fungal Control fails on a target that is already controlled")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(20); Moves(MOVE_FUNGAL_CONTROL, MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(10); Moves(MOVE_TACKLE, MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Speed(20); Moves(MOVE_FUNGAL_CONTROL, MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(10); Moves(MOVE_TACKLE, MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_FUNGAL_CONTROL); MOVE(opponent, MOVE_TACKLE); }
         TURN { MOVE(player, MOVE_FUNGAL_CONTROL); MOVE(opponent, MOVE_CELEBRATE); }
@@ -62,8 +62,8 @@ SINGLE_BATTLE_TEST("Fungal Control overrides an ongoing Uproar")
 {
     GIVEN {
         ASSUME(MoveHasAdditionalEffectSelf(MOVE_UPROAR, MOVE_EFFECT_UPROAR));
-        PLAYER(SPECIES_WOBBUFFET) { Speed(10); Moves(MOVE_FUNGAL_CONTROL, MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(20); Moves(MOVE_UPROAR, MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Speed(10); Moves(MOVE_FUNGAL_CONTROL, MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(20); Moves(MOVE_UPROAR, MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_UPROAR); MOVE(player, MOVE_FUNGAL_CONTROL); }
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_CELEBRATE); }
@@ -78,13 +78,13 @@ SINGLE_BATTLE_TEST("Fungal Control overrides an ongoing Uproar")
 SINGLE_BATTLE_TEST("Fungal Control ends with its own message")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(20); Moves(MOVE_FUNGAL_CONTROL, MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(10); Moves(MOVE_TACKLE, MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Speed(20); Moves(MOVE_FUNGAL_CONTROL, MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(10); Moves(MOVE_TACKLE, MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_FUNGAL_CONTROL); MOVE(opponent, MOVE_TACKLE); }
         TURN { MOVE(opponent, MOVE_CELEBRATE); }
         TURN { MOVE(opponent, MOVE_CELEBRATE); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet\nshook off the fungus!\pIt's back in control!");
+        MESSAGE("The opposing Moonkey\nshook off the fungus!\pIt's back in control!");
     }
 }

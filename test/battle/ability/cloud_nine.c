@@ -11,20 +11,20 @@ SINGLE_BATTLE_TEST("Cloud Nine/Air Lock prevent basic weather effects, but witho
         ASSUME(GetMoveEffect(MOVE_SANDSTORM) == EFFECT_WEATHER);
         ASSUME(GetMoveWeatherType(MOVE_SANDSTORM) == BATTLE_WEATHER_SANDSTORM);
         PLAYER(species) { Ability(ability); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SANDSTORM); }
         TURN {}
     } SCENE {
         ABILITY_POPUP(player, ability);
         MESSAGE("The effects of the weather disappeared.");
-        MESSAGE("The opposing Wobbuffet used Sandstorm!");
+        MESSAGE("The opposing Moonkey used Sandstorm!");
         MESSAGE("The sandstorm is raging.");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_SANDSTORM_CONTINUES);
         NONE_OF {
             HP_BAR(player);
             HP_BAR(opponent);
-            MESSAGE("The opposing Wobbuffet is buffeted by the sandstorm!");
+            MESSAGE("The opposing Moonkey is buffeted by the sandstorm!");
         }
         MESSAGE("The sandstorm is raging.");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_SANDSTORM_CONTINUES);

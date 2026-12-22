@@ -35,8 +35,8 @@ SINGLE_BATTLE_TEST("Setting level doesn't overwrite set stats")
     PARAMETRIZE { level = 50; }
     PARAMETRIZE { level = 99; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(5); MaxHP(10); Attack(10); Defense(10); Speed(10); SpAttack(10); SpDefense(10); Level(level); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { HP(5); MaxHP(10); Attack(10); Defense(10); Speed(10); SpAttack(10); SpDefense(10); Level(level); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE); MOVE(opponent, MOVE_CELEBRATE); }
     } THEN {
@@ -54,7 +54,7 @@ SINGLE_BATTLE_TEST("Changing forms doesn't overwrite set stats (not HP)")
 {
     GIVEN {
         PLAYER(SPECIES_DIANCIE) { Attack(10); Defense(10); Speed(10); SpAttack(10); SpDefense(10); Item(ITEM_DIANCITE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
     } SCENE {
@@ -72,7 +72,7 @@ SINGLE_BATTLE_TEST("Changing forms doesn't overwrite set stats (HP)")
 {
     GIVEN {
         PLAYER(SPECIES_TERAPAGOS) { HP(5); MaxHP(10); TeraType(TYPE_STELLAR); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_TERA); MOVE(opponent, MOVE_CELEBRATE); }
     } THEN {
@@ -84,10 +84,10 @@ SINGLE_BATTLE_TEST("Changing forms doesn't overwrite set stats (HP)")
 MULTI_BATTLE_TEST("Multi Battle Tests register partner's status1")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        PARTNER(SPECIES_WOBBUFFET);
-        OPPONENT_A(SPECIES_WOBBUFFET);
-        OPPONENT_B(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PARTNER(SPECIES_MOONKEY);
+        OPPONENT_A(SPECIES_MOONKEY);
+        OPPONENT_B(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_WILL_O_WISP, target: playerRight); }
     } SCENE {

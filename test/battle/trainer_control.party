@@ -39,7 +39,7 @@ Gender: Male
 Music: Male
 Battle Type: Singles
 
-Bubbles (Wobbuffet) (F) @ Assault Vest
+Bubbles (Moonkey) (F) @ Assault Vest
 Hasty Nature
 Level: 67
 Ability: Telepathy
@@ -54,7 +54,7 @@ Dynamax Level: 5
 - Solar Beam
 - Explosion
 
-Wobbuffet
+Moonkey
 Level: 5
 Ability: Shadow Tag
 Dynamax Level: 10
@@ -124,7 +124,7 @@ Party Size: 1
 
 Wynaut
 
-Wobbuffet
+Moonkey
 
 Eevee
 
@@ -141,7 +141,7 @@ Party Size: 3
 
 Wynaut
 
-Wobbuffet
+Moonkey
 Tags: Lead
 
 Eevee
@@ -168,7 +168,7 @@ Pool Rules: Weather Doubles
 Wynaut
 Tags: Lead
 
-Wobbuffet
+Moonkey
 Tags: Lead
 
 Vulpix
@@ -206,7 +206,7 @@ Pool Rules: Basic
 Wynaut
 Tags: Lead
 
-Wobbuffet
+Moonkey
 Tags: Lead
 
 Eevee
@@ -225,7 +225,7 @@ Pool Prune: Test
 
 Wynaut
 
-Wobbuffet
+Moonkey
 Tags: Lead
 
 Eevee
@@ -244,7 +244,7 @@ Pool Pick Functions: Lowest
 Wynaut
 Tags: Ace
 
-Wobbuffet
+Moonkey
 
 Eevee
 Tags: Lead
@@ -260,7 +260,7 @@ Party Size: 2
 
 Wynaut
 
-Wobbuffet
+Moonkey
 
 === 13 ===
 Name: Test10
@@ -273,7 +273,7 @@ Party Size: 2
 
 Wynaut
 
-Wobbuffet
+Moonkey
 
 === 14 ===
 Name: Test11
@@ -286,7 +286,7 @@ Party Size: 6
 
 Wynaut
 
-Wobbuffet
+Moonkey
 
 Eevee
 

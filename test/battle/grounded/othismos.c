@@ -7,7 +7,7 @@ SINGLE_BATTLE_TEST("Othismos hits 5 times at full HP")
     GIVEN {
         ASSUME(GetMovePower(MOVE_OTHISMOS) == 20);
         PLAYER(SPECIES_FALINKS) { HP(100); MaxHP(100); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(500); MaxHP(500); }
+        OPPONENT(SPECIES_MOONKEY) { HP(500); MaxHP(500); }
     } WHEN {
         TURN { MOVE(player, MOVE_OTHISMOS); }
     } SCENE {
@@ -20,7 +20,7 @@ SINGLE_BATTLE_TEST("Othismos hits 3 times at half HP")
 {
     GIVEN {
         PLAYER(SPECIES_FALINKS) { HP(50); MaxHP(100); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(500); MaxHP(500); }
+        OPPONENT(SPECIES_MOONKEY) { HP(500); MaxHP(500); }
     } WHEN {
         TURN { MOVE(player, MOVE_OTHISMOS); }
     } SCENE {
@@ -33,7 +33,7 @@ SINGLE_BATTLE_TEST("Othismos hits once below a quarter HP")
 {
     GIVEN {
         PLAYER(SPECIES_FALINKS) { HP(20); MaxHP(100); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(500); MaxHP(500); }
+        OPPONENT(SPECIES_MOONKEY) { HP(500); MaxHP(500); }
     } WHEN {
         TURN { MOVE(player, MOVE_OTHISMOS); }
     } SCENE {

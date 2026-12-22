@@ -16,7 +16,7 @@ SINGLE_BATTLE_TEST("Float Stone halves the holder's weight", s16 damage)
         ASSUME(GetMoveEffect(MOVE_SOAK) == EFFECT_SOAK);
         ASSUME(GetMoveArgType(MOVE_SOAK) == TYPE_WATER);
         ASSUME(GetSpeciesWeight(SPECIES_DURALUDON) == 400);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_DURALUDON) { Ability(ABILITY_STALWART); Item(item); }
     } WHEN {
         TURN { MOVE(player, MOVE_SOAK); } // To remove super-effectiveness, as it was messing with calculations.
@@ -37,7 +37,7 @@ WILD_BATTLE_TEST("Float Stone doesn't affect Heavy Ball's multiplier", u32 catch
 
     GIVEN {
         ASSUME(GetSpeciesWeight(SPECIES_SCIZOR) == 1180);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_SCIZOR) { Ability(ABILITY_TECHNICIAN); Item(item); }
     } WHEN {
         TURN { USE_ITEM(player, ITEM_HEAVY_BALL); }

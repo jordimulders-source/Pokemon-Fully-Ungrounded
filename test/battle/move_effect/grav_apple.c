@@ -10,15 +10,15 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Grav Apple lowers the target's Defense by 1 stage")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_GRAV_APPLE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_GRAV_APPLE, player);
         HP_BAR(opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Wobbuffet's Defense fell!");
+        MESSAGE("The opposing Moonkey's Defense fell!");
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_DEF], DEFAULT_STAT_STAGE - 1);
     }
@@ -56,8 +56,8 @@ SINGLE_BATTLE_TEST("Grav Apple's power increases by 50% under Gravity's effect",
     PARAMETRIZE { setupMove = MOVE_GRAVITY; }
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_GRAVITY) == EFFECT_GRAVITY);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, setupMove); }
         TURN { MOVE(player, MOVE_GRAV_APPLE); }

@@ -13,8 +13,8 @@ SINGLE_BATTLE_TEST("MinimizeDoubleDamage flag makes moves cause double damage to
         ASSUME_STAT_CHANGE(MOVE_MINIMIZE, evasion: +1);
         #endif
         ASSUME(MoveIncreasesPowerToMinimizedTargets(MOVE_STEAMROLLER));
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(2); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(2); }
     } WHEN {
         if (useMinimize)
             TURN { MOVE(opponent, MOVE_MINIMIZE); MOVE(player, MOVE_STEAMROLLER); }
@@ -35,8 +35,8 @@ SINGLE_BATTLE_TEST("MinimizeDoubleDamage flag allows moves to skip accuracy chec
         WITH_CONFIG(B_MINIMIZE_EVASION, GEN_5);
         ASSUME(GetMoveAccuracy(MOVE_STEAMROLLER) > 0);
         ASSUME(MoveIncreasesPowerToMinimizedTargets(MOVE_STEAMROLLER));
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(2); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(2); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_MINIMIZE); MOVE(player, MOVE_STEAMROLLER); }
     } SCENE {

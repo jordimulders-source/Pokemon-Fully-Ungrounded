@@ -8,7 +8,7 @@ SINGLE_BATTLE_TEST("Perpetual Motion prevents Speed drops")
 {
     GIVEN {
         PLAYER(SPECIES_CRYOMET) { Ability(ABILITY_PERPETUAL_MOTION); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SCARY_FACE); }
     } THEN {
@@ -20,7 +20,7 @@ SINGLE_BATTLE_TEST("Perpetual Motion shows its pop-up when a Speed drop is block
 {
     GIVEN {
         PLAYER(SPECIES_CRYOMET) { Ability(ABILITY_PERPETUAL_MOTION); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SCARY_FACE); }
     } SCENE {
@@ -33,7 +33,7 @@ SINGLE_BATTLE_TEST("Perpetual Motion prevents flinching")
 {
     GIVEN {
         PLAYER(SPECIES_CRYOMET) { Ability(ABILITY_PERPETUAL_MOTION); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_FAKE_OUT); MOVE(player, MOVE_CELEBRATE); }
     } SCENE {
@@ -45,9 +45,9 @@ SINGLE_BATTLE_TEST("Perpetual Motion prevents flinching")
 SINGLE_BATTLE_TEST("Perpetual Motion ignores entry hazards")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_CRYOMET) { Ability(ABILITY_PERPETUAL_MOTION); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_STEALTH_ROCK); }
         TURN { SWITCH(player, 1); }
@@ -60,13 +60,13 @@ SINGLE_BATTLE_TEST("Perpetual Motion cannot be trapped")
 {
     GIVEN {
         PLAYER(SPECIES_CRYOMET) { Ability(ABILITY_PERPETUAL_MOTION); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_MEAN_LOOK); }
         TURN { SWITCH(player, 1); }
     } THEN {
-        EXPECT_EQ(player->species, SPECIES_WOBBUFFET);
+        EXPECT_EQ(player->species, SPECIES_MOONKEY);
     }
 }
 
@@ -135,7 +135,7 @@ DOUBLE_BATTLE_TEST("Ill Omen does not stop a status move's own effect (Scary Fac
     GIVEN {
         PLAYER(SPECIES_HARVESTILT);
         PLAYER(SPECIES_PRINCADEE);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_BOOTOO) { Ability(ABILITY_ILL_OMEN); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_SCARY_FACE, target: opponentLeft); }
@@ -168,7 +168,7 @@ DOUBLE_BATTLE_TEST("Perpetual Motion pop-up in the full showcase sequence")
 SINGLE_BATTLE_TEST("Perpetual Motion announces itself on switch-in like Mold Breaker")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_CRYOMET) { Ability(ABILITY_PERPETUAL_MOTION); }
     } WHEN {
         TURN { }

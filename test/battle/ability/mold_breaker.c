@@ -8,7 +8,7 @@ SINGLE_BATTLE_TEST("Mold Breaker cancels damage reduction from Ice Scales", s16 
     PARAMETRIZE { ability = ABILITY_MOLD_BREAKER; }
     GIVEN {
         ASSUME(GetMoveCategory(MOVE_PSYCHIC) == DAMAGE_CATEGORY_SPECIAL);
-        PLAYER(SPECIES_WOBBUFFET) { Ability(ability); }
+        PLAYER(SPECIES_MOONKEY) { Ability(ability); }
         OPPONENT(SPECIES_FROSMOTH) { Ability(ABILITY_ICE_SCALES); }
     } WHEN {
         TURN { MOVE(player, MOVE_PSYCHIC); }
@@ -31,7 +31,7 @@ DOUBLE_BATTLE_TEST("Mold Breaker will deactivate if user faints")
         PLAYER(SPECIES_PINSIR) { HP(1); Ability(ABILITY_MOLD_BREAKER); }
         PLAYER(SPECIES_ALTARIA) { Ability(ABILITY_COTTON_DOWN); }
         OPPONENT(SPECIES_BELDUM) { Ability(ABILITY_CLEAR_BODY); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, move, target: playerRight); }
     } SCENE {

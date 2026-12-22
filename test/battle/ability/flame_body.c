@@ -9,7 +9,7 @@ SINGLE_BATTLE_TEST("Flame Body inflicts burn on contact")
     GIVEN {
         ASSUME(MoveMakesContact(MOVE_SCRATCH));
         ASSUME(!MoveMakesContact(MOVE_SWIFT));
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_MAGMAR) { Ability(ABILITY_FLAME_BODY); }
     } WHEN {
         TURN { MOVE(player, move); }
@@ -17,13 +17,13 @@ SINGLE_BATTLE_TEST("Flame Body inflicts burn on contact")
         if (MoveMakesContact(move)) {
             ABILITY_POPUP(opponent, ABILITY_FLAME_BODY);
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_BRN, player);
-            MESSAGE("Wobbuffet was burned!");
+            MESSAGE("Moonkey was burned!");
             STATUS_ICON(player, burn: TRUE);
         } else {
             NONE_OF {
                 ABILITY_POPUP(opponent, ABILITY_FLAME_BODY);
                 ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_BRN, player);
-                MESSAGE("Wobbuffet was burned!");
+                MESSAGE("Moonkey was burned!");
                 STATUS_ICON(player, burn: TRUE);
             }
         }
@@ -39,14 +39,14 @@ SINGLE_BATTLE_TEST("Flame Body triggers 1/3 times (Gen3) or 30% (Gen 4+) of the 
     GIVEN {
         WITH_CONFIG(B_ABILITY_TRIGGER_CHANCE, config);
         ASSUME(MoveMakesContact(MOVE_SCRATCH));
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_MAGMAR) { Ability(ABILITY_FLAME_BODY); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
         ABILITY_POPUP(opponent, ABILITY_FLAME_BODY);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_BRN, player);
-        MESSAGE("Wobbuffet was burned!");
+        MESSAGE("Moonkey was burned!");
         STATUS_ICON(player, burn: TRUE);
     }
 }

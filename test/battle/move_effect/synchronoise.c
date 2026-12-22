@@ -4,8 +4,8 @@
 ASSUMPTIONS
 {
     ASSUME(GetMoveEffect(MOVE_SYNCHRONOISE) == EFFECT_SYNCHRONOISE);
-    ASSUME(GetSpeciesType(SPECIES_WOBBUFFET, 0) == TYPE_PSYCHIC);
-    ASSUME(GetSpeciesType(SPECIES_WOBBUFFET, 1) == TYPE_PSYCHIC);
+    ASSUME(GetSpeciesType(SPECIES_MOONKEY, 0) == TYPE_PSYCHIC);
+    ASSUME(GetSpeciesType(SPECIES_MOONKEY, 1) == TYPE_PSYCHIC);
     ASSUME(GetSpeciesType(SPECIES_BULBASAUR, 0) == TYPE_GRASS);
     ASSUME(GetSpeciesType(SPECIES_BULBASAUR, 1) == TYPE_POISON);
     ASSUME(GetSpeciesType(SPECIES_ARCANINE, 0) == TYPE_FIRE);
@@ -15,10 +15,10 @@ ASSUMPTIONS
 DOUBLE_BATTLE_TEST("Synchronoise hits all Pokemon that share a type with the attacker")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_SYNCHRONOISE); }
     } SCENE {
@@ -32,7 +32,7 @@ DOUBLE_BATTLE_TEST("Synchronoise hits all Pokemon that share a type with the att
 DOUBLE_BATTLE_TEST("Synchronoise will fail if there is no corresponding typing on the field")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_BULBASAUR);
         OPPONENT(SPECIES_BULBASAUR);
         OPPONENT(SPECIES_BULBASAUR);
@@ -40,7 +40,7 @@ DOUBLE_BATTLE_TEST("Synchronoise will fail if there is no corresponding typing o
         TURN { MOVE(playerLeft, MOVE_SYNCHRONOISE); }
     } SCENE {
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SYNCHRONOISE, playerLeft);
-        MESSAGE("Wobbuffet used Synchronoise!");
+        MESSAGE("Moonkey used Synchronoise!");
         MESSAGE("It doesn't affect Bulbasaur…");
         MESSAGE("It doesn't affect the opposing Bulbasaur…");
         MESSAGE("It doesn't affect the opposing Bulbasaur…");
@@ -51,9 +51,9 @@ DOUBLE_BATTLE_TEST("Synchronoise will fail if there is no corresponding typing o
 DOUBLE_BATTLE_TEST("Synchronoise will hit if there is at least one target")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_BULBASAUR);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_BULBASAUR);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_SYNCHRONOISE); }
@@ -71,15 +71,15 @@ DOUBLE_BATTLE_TEST("Synchronoise will hit if there is at least one target")
 DOUBLE_BATTLE_TEST("Synchronoise will fail if the corresponding typing mon protects")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_BULBASAUR);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_BULBASAUR);
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_PROTECT); MOVE(playerLeft, MOVE_SYNCHRONOISE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PROTECT, opponentLeft);
-        MESSAGE("The opposing Wobbuffet protected itself!");
+        MESSAGE("The opposing Moonkey protected itself!");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SYNCHRONOISE, playerLeft);
     }
 }
@@ -89,9 +89,9 @@ DOUBLE_BATTLE_TEST("Synchronoise will fail for a typeless user even if a target 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_BURN_UP) == EFFECT_FAIL_IF_NOT_ARG_TYPE);
         PLAYER(SPECIES_ARCANINE) { Moves(MOVE_BURN_UP, MOVE_SYNCHRONOISE); }
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_ARCANINE) { Moves(MOVE_BURN_UP, MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {
             MOVE(playerLeft, MOVE_BURN_UP, target: opponentRight);
@@ -108,9 +108,9 @@ DOUBLE_BATTLE_TEST("Synchronoise will fail for a typeless user even if a target 
     } SCENE {
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SYNCHRONOISE, playerLeft);
         MESSAGE("Arcanine used Synchronoise!");
-        MESSAGE("It doesn't affect Wobbuffet…");
+        MESSAGE("It doesn't affect Moonkey…");
         MESSAGE("It doesn't affect the opposing Arcanine…");
-        MESSAGE("It doesn't affect the opposing Wobbuffet…");
+        MESSAGE("It doesn't affect the opposing Moonkey…");
         NOT MESSAGE("But it failed!");
     }
 }

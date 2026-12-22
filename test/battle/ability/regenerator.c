@@ -9,15 +9,15 @@ SINGLE_BATTLE_TEST("Regenerator heals 1/3 of max HP upon switching out")
     PARAMETRIZE { currHP = 3; }
     GIVEN {
         PLAYER(SPECIES_SLOWBRO) { Ability(ABILITY_REGENERATOR); HP(currHP); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { SWITCH(player, 1); }
         TURN { SWITCH(player, 0); }
     } SCENE {
         SWITCH_OUT_MESSAGE("Slowbro");
-        SEND_IN_MESSAGE("Wobbuffet");
-        SWITCH_OUT_MESSAGE("Wobbuffet");
+        SEND_IN_MESSAGE("Moonkey");
+        SWITCH_OUT_MESSAGE("Moonkey");
         SEND_IN_MESSAGE("Slowbro");
     } THEN {
         EXPECT_EQ(player->hp, player->maxHP / 3 + currHP);
@@ -34,15 +34,15 @@ SINGLE_BATTLE_TEST("Regenerator heals 1/3 of max HP upon switching out but doesn
     PARAMETRIZE { currHP = 1; }
     GIVEN {
         PLAYER(SPECIES_SLOWBRO) { Ability(ABILITY_REGENERATOR); HP(currHP); MaxHP(5); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { SWITCH(player, 1); }
         TURN { SWITCH(player, 0); }
     } SCENE {
         SWITCH_OUT_MESSAGE("Slowbro");
-        SEND_IN_MESSAGE("Wobbuffet");
-        SWITCH_OUT_MESSAGE("Wobbuffet");
+        SEND_IN_MESSAGE("Moonkey");
+        SWITCH_OUT_MESSAGE("Moonkey");
         SEND_IN_MESSAGE("Slowbro");
     } THEN {
         EXPECT_LE(player->hp, player->maxHP);
@@ -53,10 +53,10 @@ SINGLE_BATTLE_TEST("Regenerator heals the user and not a fainted party member wh
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_U_TURN) == EFFECT_HIT_ESCAPE);
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); }
         PLAYER(SPECIES_SLOWBRO) { Ability(ABILITY_REGENERATOR); HP(1); MaxHP(300); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_POUND); SEND_OUT(player, 1); }
         TURN { MOVE(player, MOVE_U_TURN); MOVE(opponent, MOVE_CELEBRATE); SEND_OUT(player, 2); }

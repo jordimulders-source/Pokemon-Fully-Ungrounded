@@ -6,8 +6,8 @@ TO_DO_BATTLE_TEST("TODO: Write No Retreat (Move Effect) test titles")
 SINGLE_BATTLE_TEST("No Retreat raises user's Atk/Def/Sp.Atk/Sp.Def/Speed unless No Retreat was already used by user")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_NO_RETREAT); }
         TURN { MOVE(player, MOVE_NO_RETREAT); }
@@ -30,15 +30,15 @@ SINGLE_BATTLE_TEST("No Retreat does not cause a freeze if a stat changing move i
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_CURSE) == EFFECT_CURSE);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_NO_RETREAT); }
         TURN { MOVE(player, MOVE_CURSE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_NO_RETREAT, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CURSE, player);
-        MESSAGE("Wobbuffet's Speed fell!");
+        MESSAGE("Moonkey's Speed fell!");
     } THEN {
         EXPECT_EQ(player->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 2);
         EXPECT_EQ(player->statStages[STAT_DEF], DEFAULT_STAT_STAGE + 2);
@@ -50,8 +50,8 @@ SINGLE_BATTLE_TEST("No Retreat does not cause a freeze if a stat changing move i
 SINGLE_BATTLE_TEST("No Retreat won't fail if user is prevented from escaping")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_MEAN_LOOK);  MOVE(player, MOVE_NO_RETREAT); }
     } SCENE {
@@ -64,7 +64,7 @@ SINGLE_BATTLE_TEST("No Retreat won't fail if user is prevented from escaping")
 SINGLE_BATTLE_TEST("No Retreat won't activate Protean if it fails due to already being used by the user")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_KECLEON) { Ability(ABILITY_PROTEAN); }
     } WHEN {
         TURN { MOVE(player, MOVE_NO_RETREAT); MOVE(opponent, MOVE_SKILL_SWAP); }

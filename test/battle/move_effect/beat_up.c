@@ -13,12 +13,12 @@ SINGLE_BATTLE_TEST("Beat Up hits the target for each non-fainted, non-statused m
 
     GIVEN {
         WITH_CONFIG(B_BEAT_UP, gen);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
         PLAYER(SPECIES_PICHU)
         PLAYER(SPECIES_PIKACHU) { Status1(STATUS1_POISON); }
         PLAYER(SPECIES_RAICHU)
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_BEAT_UP); }
     } SCENE {
@@ -30,7 +30,7 @@ SINGLE_BATTLE_TEST("Beat Up hits the target for each non-fainted, non-statused m
         MESSAGE("The Pokémon was hit 4 times!");
     } THEN {
         if (gen == GEN_5) {
-            EXPECT_EQ(gBattleStruct->beatUpSpecies[0], SPECIES_WOBBUFFET);
+            EXPECT_EQ(gBattleStruct->beatUpSpecies[0], SPECIES_MOONKEY);
             EXPECT_EQ(gBattleStruct->beatUpSpecies[1], SPECIES_WYNAUT);
             EXPECT_EQ(gBattleStruct->beatUpSpecies[2], SPECIES_PICHU);
             EXPECT_EQ(gBattleStruct->beatUpSpecies[3], SPECIES_RAICHU);
@@ -47,12 +47,12 @@ SINGLE_BATTLE_TEST("Beat Up hits the target for each non-fainted, non-statused m
 SINGLE_BATTLE_TEST("Beat Up doesn't consider Comatose as a status")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_KOMALA) { Ability(ABILITY_COMATOSE); }
         PLAYER(SPECIES_WYNAUT) { HP(0); }
         PLAYER(SPECIES_WYNAUT) { Status1(STATUS1_POISON); }
         PLAYER(SPECIES_WYNAUT) { Status1(STATUS1_SLEEP); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_BEAT_UP); }
     } SCENE {
@@ -67,14 +67,14 @@ SINGLE_BATTLE_TEST("Beat Up doesn't list party member's name (Gen5+)")
 {
     GIVEN {
         WITH_CONFIG(B_BEAT_UP, GEN_5);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_BEAT_UP); }
     } SCENE {
         NONE_OF {
-            MESSAGE("Wobbuffet's attack!");
+            MESSAGE("Moonkey's attack!");
             MESSAGE("Wynaut's attack!");
         }
         MESSAGE("The Pokémon was hit 2 times!");
@@ -90,9 +90,9 @@ SINGLE_BATTLE_TEST("Beat Up's damage is Dark-typed (Gen5+)", s16 damage)
     ASSUME(GetMoveType(MOVE_BEAT_UP) == TYPE_DARK);
     GIVEN {
         WITH_CONFIG(B_BEAT_UP, GEN_5);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(targetIsFairy ? SPECIES_SYLVEON : SPECIES_WOBBUFFET);
+        OPPONENT(targetIsFairy ? SPECIES_SYLVEON : SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_BEAT_UP); }
     } SCENE {
@@ -138,7 +138,7 @@ SINGLE_BATTLE_TEST("Beat Up's damage considers stat stage changes (Gen5+)", s16 
         WITH_CONFIG(B_BEAT_UP, GEN_5);
         PLAYER(SPECIES_UMBREON);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { if (boosted) { MOVE(player, MOVE_SWORDS_DANCE); } else { MOVE(player, MOVE_CELEBRATE); } }
         TURN { MOVE(player, MOVE_BEAT_UP); }
@@ -166,7 +166,7 @@ SINGLE_BATTLE_TEST("Beat Up's damage considers Huge Power and Choice Band (Gen5+
         WITH_CONFIG(B_BEAT_UP, GEN_5);
         PLAYER(SPECIES_AZUMARILL) { Ability(ability); Item(item); Moves(MOVE_BEAT_UP); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_BEAT_UP); }
     } SCENE {
@@ -184,16 +184,16 @@ SINGLE_BATTLE_TEST("Beat Up lists each party member's name")
 {
     GIVEN {
         WITH_CONFIG(B_BEAT_UP, GEN_3);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
         PLAYER(SPECIES_WYNAUT) { HP(0); }
         PLAYER(SPECIES_WYNAUT) { Status1(STATUS1_POISON); }
         PLAYER(SPECIES_PIKACHU);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_BEAT_UP); }
     } SCENE {
-        MESSAGE("Wobbuffet's attack!");
+        MESSAGE("Moonkey's attack!");
         MESSAGE("Wynaut's attack!");
         NOT MESSAGE("Wynaut's attack!");
         MESSAGE("Pikachu's attack!");
@@ -202,7 +202,7 @@ SINGLE_BATTLE_TEST("Beat Up lists each party member's name")
 
 SINGLE_BATTLE_TEST("Beat Up's damage is typeless (up to Gen4)", s16 damage)
 {
-    enum Species defender = SPECIES_WOBBUFFET;
+    enum Species defender = SPECIES_MOONKEY;
     enum Type type1, type2;
 
     PARAMETRIZE { defender = SPECIES_BLISSEY; }   // Normal
@@ -229,7 +229,7 @@ SINGLE_BATTLE_TEST("Beat Up's damage is typeless (up to Gen4)", s16 damage)
         type1 = GetSpeciesType(defender, 0);
         type2 = GetSpeciesType(defender, 1);
         ASSUME(type2 == type1 || type2 == TYPE_MYSTERY); // Ensure monotype targets
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(defender);
     } WHEN {
         TURN { MOVE(player, MOVE_BEAT_UP); }
@@ -248,9 +248,9 @@ SINGLE_BATTLE_TEST("Beat Up's damage doesn't consider STAB")
     GIVEN {
         WITH_CONFIG(B_BEAT_UP, GEN_3);
         damage = 0;
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT) { HP(0); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_BEAT_UP); }
     } SCENE {
@@ -275,7 +275,7 @@ SINGLE_BATTLE_TEST("Beat Up's base power is the same for each strike")
         PLAYER(SPECIES_WYNAUT) { HP(0); }
         PLAYER(SPECIES_WYNAUT) { HP(0); }
         PLAYER(SPECIES_WYNAUT) { HP(0); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_BEAT_UP); }
     } SCENE {
@@ -327,9 +327,9 @@ SINGLE_BATTLE_TEST("Beat Up ignores stat stage changes", s16 damage)
 
     GIVEN {
         WITH_CONFIG(B_BEAT_UP, GEN_3);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { if (boosted) { MOVE(player, MOVE_SWORDS_DANCE); } else { MOVE(player, MOVE_CELEBRATE); } }
         TURN { MOVE(player, MOVE_BEAT_UP); }
@@ -355,7 +355,7 @@ SINGLE_BATTLE_TEST("Beat Up ignores Huge Power", s16 damage)
         WITH_CONFIG(B_BEAT_UP, GEN_3);
         PLAYER(SPECIES_AZUMARILL) { Ability(ability); Moves(MOVE_BEAT_UP); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_BEAT_UP); }
     } SCENE {
@@ -378,7 +378,7 @@ SINGLE_BATTLE_TEST("Beat Up ignores Choice Band", s16 damage)
         WITH_CONFIG(B_BEAT_UP, GEN_3);
         PLAYER(SPECIES_URSARING) { Item(item); Moves(MOVE_BEAT_UP); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_BEAT_UP); }
     } SCENE {

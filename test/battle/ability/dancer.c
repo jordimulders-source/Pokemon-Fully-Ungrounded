@@ -5,7 +5,7 @@ SINGLE_BATTLE_TEST("Dancer can copy a dance move immediately after it was used a
 {
     GIVEN {
         ASSUME(IsDanceMove(MOVE_QUIVER_DANCE));
-        PLAYER(SPECIES_WOBBUFFET)
+        PLAYER(SPECIES_MOONKEY)
         OPPONENT(SPECIES_ORICORIO) { Ability(ABILITY_DANCER); }
     } WHEN {
         TURN { MOVE(player, MOVE_QUIVER_DANCE); }
@@ -23,7 +23,7 @@ SINGLE_BATTLE_TEST("Dancer can copy Teeter Dance")
 {
     GIVEN {
         ASSUME(IsDanceMove(MOVE_TEETER_DANCE));
-        PLAYER(SPECIES_WOBBUFFET)
+        PLAYER(SPECIES_MOONKEY)
         OPPONENT(SPECIES_ORICORIO) { Ability(ABILITY_DANCER); Item(ITEM_LUM_BERRY); }
     } WHEN {
         TURN { MOVE(player, MOVE_TEETER_DANCE); }
@@ -39,7 +39,7 @@ DOUBLE_BATTLE_TEST("Dancer can copy Teeter Dance and confuse both opposing targe
     GIVEN {
         ASSUME(IsDanceMove(MOVE_TEETER_DANCE));
         ASSUME(gItemsInfo[ITEM_LUM_BERRY].holdEffect == HOLD_EFFECT_CURE_STATUS);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT) { Item(ITEM_LUM_BERRY); }
         OPPONENT(SPECIES_ORICORIO) { Ability(ABILITY_DANCER); Item(ITEM_LUM_BERRY); }
         OPPONENT(SPECIES_SLOWPOKE) { Ability(ABILITY_OWN_TEMPO); }
@@ -49,7 +49,7 @@ DOUBLE_BATTLE_TEST("Dancer can copy Teeter Dance and confuse both opposing targe
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TEETER_DANCE, playerLeft);
         ABILITY_POPUP(opponentLeft, ABILITY_DANCER);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TEETER_DANCE, opponentLeft);
-        MESSAGE("Wobbuffet became confused!");
+        MESSAGE("Moonkey became confused!");
         MESSAGE("Wynaut became confused!");
     }
 }
@@ -114,7 +114,7 @@ DOUBLE_BATTLE_TEST("Dancer triggers from slowest to fastest during Trick Room (G
         ASSUME(GetMoveEffect(MOVE_TRICK_ROOM) == EFFECT_TRICK_ROOM);
         ASSUME(IsDanceMove(MOVE_DRAGON_DANCE));
         PLAYER(SPECIES_ORICORIO) { Ability(ABILITY_DANCER); Speed(10); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); }
         OPPONENT(SPECIES_ORICORIO) { Ability(ABILITY_DANCER); Speed(20); }
         OPPONENT(SPECIES_ORICORIO) { Ability(ABILITY_DANCER); Speed(5); }
     } WHEN {
@@ -143,7 +143,7 @@ DOUBLE_BATTLE_TEST("Dancer triggering ignores Lagging Tail")
         ASSUME(IsDanceMove(MOVE_DRAGON_DANCE));
         ASSUME(gItemsInfo[ITEM_LAGGING_TAIL].holdEffect == HOLD_EFFECT_LAGGING_TAIL);
         PLAYER(SPECIES_ORICORIO) { Ability(ABILITY_DANCER); Speed(10); Item(ITEM_LAGGING_TAIL); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(30); }
+        PLAYER(SPECIES_MOONKEY) { Speed(30); }
         OPPONENT(SPECIES_ORICORIO) { Ability(ABILITY_DANCER); Speed(5); }
         OPPONENT(SPECIES_ORICORIO) { Ability(ABILITY_DANCER); Speed(20); }
     } WHEN {
@@ -168,13 +168,13 @@ SINGLE_BATTLE_TEST("Dancer doesn't trigger if the original user flinches")
     GIVEN {
         ASSUME(MoveHasAdditionalEffectWithChance(MOVE_FAKE_OUT, MOVE_EFFECT_FLINCH, 100));
         ASSUME(IsDanceMove(MOVE_DRAGON_DANCE));
-        PLAYER(SPECIES_WOBBUFFET)
+        PLAYER(SPECIES_MOONKEY)
         OPPONENT(SPECIES_ORICORIO) { Ability(ABILITY_DANCER); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_FAKE_OUT); MOVE(player, MOVE_DRAGON_DANCE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FAKE_OUT, opponent);
-        MESSAGE("Wobbuffet flinched and couldn't move!");
+        MESSAGE("Moonkey flinched and couldn't move!");
         NONE_OF {
             ABILITY_POPUP(opponent, ABILITY_DANCER);
             ANIMATION(ANIM_TYPE_MOVE, MOVE_DRAGON_DANCE, opponent);
@@ -191,7 +191,7 @@ DOUBLE_BATTLE_TEST("Dancer still triggers if another dancer flinches")
         PLAYER(SPECIES_ORICORIO) { Ability(ABILITY_DANCER); Speed(10); }
         PLAYER(SPECIES_WYNAUT) { Speed(5); }
         OPPONENT(SPECIES_ORICORIO) { Ability(ABILITY_DANCER); Speed(20); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(3); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(3); }
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_FAKE_OUT, target: playerLeft); MOVE(playerRight, MOVE_DRAGON_DANCE); }
     } SCENE {
@@ -257,10 +257,10 @@ DOUBLE_BATTLE_TEST("Dancer doesn't trigger on a snatched move")
     GIVEN {
         ASSUME(IsDanceMove(MOVE_DRAGON_DANCE));
         ASSUME(GetMoveEffect(MOVE_SNATCH) == EFFECT_SNATCH);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_ORICORIO);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponentRight, MOVE_SNATCH); MOVE(playerRight, MOVE_DRAGON_DANCE); }
     } SCENE {
@@ -282,10 +282,10 @@ DOUBLE_BATTLE_TEST("Dancer doesn't trigger when an ally snatches the move")
         ASSUME(IsDanceMove(MOVE_DRAGON_DANCE));
         ASSUME(GetMoveEffect(MOVE_SNATCH) == EFFECT_SNATCH);
         ASSUME(MoveCanBeSnatched(MOVE_DRAGON_DANCE));
-        PLAYER(SPECIES_WOBBUFFET) { Speed(30); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(20); }
+        PLAYER(SPECIES_MOONKEY) { Speed(30); }
+        PLAYER(SPECIES_MOONKEY) { Speed(20); }
         OPPONENT(SPECIES_ORICORIO) { Ability(ABILITY_DANCER); Speed(10); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(5); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_SNATCH); MOVE(playerRight, MOVE_DRAGON_DANCE); }
     } SCENE {
@@ -308,10 +308,10 @@ DOUBLE_BATTLE_TEST("Dancer doesn't activate if the original move missed")
 {
     GIVEN {
         ASSUME_STAT_CHANGE(MOVE_DOUBLE_TEAM, evasion: +1);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_ORICORIO) { Ability(ABILITY_DANCER); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_DOUBLE_TEAM); MOVE(playerLeft, MOVE_FIERY_DANCE, target: opponentLeft, hit: FALSE); }
     } SCENE {
@@ -337,11 +337,11 @@ DOUBLE_BATTLE_TEST("Dancer doesn't activate after Neutralizing Gas leaves the fi
 
     GIVEN {
         ASSUME(GetItemHoldEffect(ITEM_EJECT_BUTTON) == HOLD_EFFECT_EJECT_BUTTON);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_GYARADOS) { Ability(ABILITY_INTIMIDATE); }
         OPPONENT(SPECIES_ORICORIO) { Ability(ABILITY_DANCER); }
         OPPONENT(SPECIES_WEEZING) { Ability(ABILITY_NEUTRALIZING_GAS); HP(hp); Item(ITEM_EJECT_BUTTON); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_FIERY_DANCE, target: opponentRight); SEND_OUT(opponentRight, 2); }
     } SCENE {
@@ -369,10 +369,10 @@ DOUBLE_BATTLE_TEST("Dancer can activate after Neutralizing Gas enters the field 
     GIVEN {
         WITH_CONFIG(B_DANCER_ORDER, GEN_7);
         ASSUME(GetItemHoldEffect(ITEM_EJECT_BUTTON) == HOLD_EFFECT_EJECT_BUTTON);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(10); }
+        PLAYER(SPECIES_MOONKEY) { Speed(10); }
         PLAYER(SPECIES_ORICORIO) { Ability(ABILITY_DANCER); Speed(speedPlayerRight); }
         OPPONENT(SPECIES_ORICORIO) { Ability(ABILITY_DANCER); Speed(5); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_EJECT_BUTTON); Speed(3); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_EJECT_BUTTON); Speed(3); }
         OPPONENT(SPECIES_WEEZING) { Ability(ABILITY_NEUTRALIZING_GAS); Speed(3); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_FIERY_DANCE, target: opponentRight); SEND_OUT(opponentRight, 2); }
@@ -421,10 +421,10 @@ DOUBLE_BATTLE_TEST("Dancer triggers on Instructed dance moves")
         ASSUME(IsDanceMove(MOVE_DRAGON_DANCE));
         ASSUME(!IsMoveInstructBanned(MOVE_DRAGON_DANCE));
         ASSUME(GetMoveEffect(MOVE_INSTRUCT) == EFFECT_INSTRUCT);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_ORICORIO);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerRight, MOVE_DRAGON_DANCE); MOVE(playerLeft, MOVE_INSTRUCT, target: playerRight); }
     } SCENE {
@@ -448,10 +448,10 @@ DOUBLE_BATTLE_TEST("Dancer-called move doesn't update move to be Instructed")
         ASSUME(IsDanceMove(MOVE_DRAGON_DANCE));
         ASSUME(!IsMoveInstructBanned(MOVE_SCRATCH));
         ASSUME(GetMoveEffect(MOVE_INSTRUCT) == EFFECT_INSTRUCT);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_ORICORIO);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_SCRATCH, target: playerLeft); MOVE(playerRight, MOVE_DRAGON_DANCE); MOVE(opponentRight, MOVE_INSTRUCT, target: opponentLeft); }
     } SCENE {
@@ -475,10 +475,10 @@ DOUBLE_BATTLE_TEST("Dancer-called moves do not update move to be called by Mimic
     GIVEN {
         ASSUME(IsDanceMove(MOVE_DRAGON_DANCE));
         ASSUME(GetMoveEffect(MOVE_MIMIC) == EFFECT_MIMIC);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(10); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(30); }
+        PLAYER(SPECIES_MOONKEY) { Speed(10); }
+        PLAYER(SPECIES_MOONKEY) { Speed(30); }
         OPPONENT(SPECIES_ORICORIO) { Ability(ABILITY_DANCER); Speed(50); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(5); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); }
     } WHEN {
         TURN {
             MOVE(opponentLeft, MOVE_SCRATCH, target: playerLeft);
@@ -494,8 +494,8 @@ DOUBLE_BATTLE_TEST("Dancer-called moves do not update move to be called by Mimic
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DRAGON_DANCE, opponentLeft);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentLeft);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_MIMIC, playerLeft);
-        MESSAGE("Wobbuffet learned Scratch!");
-        NOT MESSAGE("Wobbuffet learned Dragon Dance!");
+        MESSAGE("Moonkey learned Scratch!");
+        NOT MESSAGE("Moonkey learned Dragon Dance!");
     }
 }
 
@@ -504,10 +504,10 @@ DOUBLE_BATTLE_TEST("Dancer-called moves doesn't update move to be called by Mirr
     GIVEN {
         ASSUME(IsDanceMove(MOVE_DRAGON_DANCE));
         ASSUME(GetMoveEffect(MOVE_MIRROR_MOVE) == EFFECT_MIRROR_MOVE);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(10); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(30); }
+        PLAYER(SPECIES_MOONKEY) { Speed(10); }
+        PLAYER(SPECIES_MOONKEY) { Speed(30); }
         OPPONENT(SPECIES_ORICORIO) { Ability(ABILITY_DANCER); Speed(50); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(5); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); }
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_SCRATCH, target: playerLeft); MOVE(playerRight, MOVE_DRAGON_DANCE); }
         TURN { MOVE(playerLeft, MOVE_MIRROR_MOVE, target: opponentLeft); }
@@ -519,10 +519,10 @@ DOUBLE_BATTLE_TEST("Dancer-called moves doesn't update move to be called by Mirr
         ABILITY_POPUP(opponentLeft, ABILITY_DANCER);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DRAGON_DANCE, opponentLeft);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentLeft);
-        MESSAGE("Wobbuffet used Mirror Move!");
-        MESSAGE("Wobbuffet used Scratch!");
+        MESSAGE("Moonkey used Mirror Move!");
+        MESSAGE("Moonkey used Scratch!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerLeft);
-        NOT MESSAGE("Wobbuffet used Dragon Dance!");
+        NOT MESSAGE("Moonkey used Dragon Dance!");
     }
 }
 
@@ -551,21 +551,21 @@ DOUBLE_BATTLE_TEST("Dancer doesn't call a move that didn't execute due to Powder
 DOUBLE_BATTLE_TEST("Dancer still activates after Red Card")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) ;
+        PLAYER(SPECIES_MOONKEY) ;
         PLAYER(SPECIES_ORICORIO) { Ability(ABILITY_DANCER); }
         PLAYER(SPECIES_CHANSEY);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_RED_CARD); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_RED_CARD); }
         OPPONENT(SPECIES_BULBASAUR);
         OPPONENT(SPECIES_SHUCKLE);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_FIERY_DANCE, target: opponentLeft); }
     } SCENE {
-        MESSAGE("Wobbuffet used Fiery Dance!");
+        MESSAGE("Moonkey used Fiery Dance!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FIERY_DANCE, playerLeft);
         HP_BAR(opponentLeft);
         // Red card trigger
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponentLeft);
-        MESSAGE("The opposing Wobbuffet held up its Red Card against Wobbuffet!");
+        MESSAGE("The opposing Moonkey held up its Red Card against Moonkey!");
         MESSAGE("Chansey was dragged out!");
         // Dancer
         ABILITY_POPUP(playerRight, ABILITY_DANCER);
@@ -580,7 +580,7 @@ DOUBLE_BATTLE_TEST("Dancer still activates after Red Card even if blocked by Suc
         PLAYER(SPECIES_OCTILLERY) { Ability(ABILITY_SUCTION_CUPS); }
         PLAYER(SPECIES_ORICORIO) { Ability(ABILITY_DANCER); }
         PLAYER(SPECIES_CHANSEY);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_RED_CARD); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_RED_CARD); }
         OPPONENT(SPECIES_BULBASAUR);
         OPPONENT(SPECIES_SHUCKLE);
     } WHEN {
@@ -591,7 +591,7 @@ DOUBLE_BATTLE_TEST("Dancer still activates after Red Card even if blocked by Suc
         HP_BAR(opponentLeft);
         // red card trigger
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponentLeft);
-        MESSAGE("The opposing Wobbuffet held up its Red Card against Octillery!");
+        MESSAGE("The opposing Moonkey held up its Red Card against Octillery!");
         MESSAGE("Octillery is anchored in place with its suction cups!");
         NOT MESSAGE("Chansey was dragged out!");
         // Dancer
@@ -650,10 +650,10 @@ DOUBLE_BATTLE_TEST("Dancer-called damaging moves are considered for Counter/Mirr
             ASSUME(GetMoveCategory(danceMove) == DAMAGE_CATEGORY_PHYSICAL);
         else if (retaliateMove == MOVE_MIRROR_COAT)
             ASSUME(GetMoveCategory(danceMove) == DAMAGE_CATEGORY_SPECIAL);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(30); }
+        PLAYER(SPECIES_MOONKEY) { Speed(30); }
         PLAYER(SPECIES_ORICORIO) { Ability(ABILITY_DANCER); Speed(20); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(5); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(10); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(10); }
     } WHEN {
         TURN { MOVE(playerLeft, danceMove, target: opponentLeft); MOVE(opponentLeft, retaliateMove); }
     } SCENE {
@@ -674,7 +674,7 @@ SINGLE_BATTLE_TEST("Dancer copies a status Z-Move's base move without gaining an
         ASSUME(IsDanceMove(MOVE_SWORDS_DANCE));
         ASSUME_STAT_CHANGE(MOVE_SCREECH, defense: -2);
         ASSUME(GetMoveZEffect(MOVE_SWORDS_DANCE) == Z_EFFECT_RESET_STATS);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_NORMALIUM_Z); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_NORMALIUM_Z); }
         OPPONENT(SPECIES_ORICORIO) { Ability(ABILITY_DANCER); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCREECH); }
@@ -704,7 +704,7 @@ SINGLE_BATTLE_TEST("Dancer user may hit itself in confusion instead of copying a
         WITH_CONFIG(B_CONFUSION_SELF_DMG_CHANCE, genConfig);
         ASSUME(IsDanceMove(MOVE_DRAGON_DANCE));
         ASSUME(GetMoveEffect(MOVE_CONFUSE_RAY) == EFFECT_CONFUSE);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(30); }
+        PLAYER(SPECIES_MOONKEY) { Speed(30); }
         OPPONENT(SPECIES_ORICORIO) { Ability(ABILITY_DANCER); Speed(10); }
     } WHEN {
         TURN { MOVE(player, MOVE_CONFUSE_RAY); }
@@ -731,7 +731,7 @@ SINGLE_BATTLE_TEST("Dancer can still copy a move even if it's being forced into 
         ASSUME(IsDanceMove(MOVE_SWORDS_DANCE));
         ASSUME(IsDanceMove(MOVE_PETAL_DANCE));
         ASSUME(MoveHasAdditionalEffectSelf(MOVE_PETAL_DANCE, MOVE_EFFECT_THRASH));
-        PLAYER(SPECIES_WOBBUFFET) { Speed(30); }
+        PLAYER(SPECIES_MOONKEY) { Speed(30); }
         OPPONENT(SPECIES_ORICORIO) { Ability(ABILITY_DANCER); Speed(10); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_PETAL_DANCE); }
@@ -754,7 +754,7 @@ SINGLE_BATTLE_TEST("Dancer can still copy a move even if it's being forced into 
     GIVEN {
         ASSUME(IsDanceMove(MOVE_SWORDS_DANCE));
         ASSUME(GetMoveEffect(MOVE_ROLLOUT) == EFFECT_ROLLOUT);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(30); }
+        PLAYER(SPECIES_MOONKEY) { Speed(30); }
         OPPONENT(SPECIES_ORICORIO) { Ability(ABILITY_DANCER); Speed(10); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_ROLLOUT); }
@@ -777,7 +777,7 @@ SINGLE_BATTLE_TEST("Dancer can still copy a move even if it's being forced into 
     GIVEN {
         ASSUME(IsDanceMove(MOVE_SWORDS_DANCE));
         ASSUME(GetItemHoldEffect(ITEM_CHOICE_BAND) == HOLD_EFFECT_CHOICE_BAND);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(30); }
+        PLAYER(SPECIES_MOONKEY) { Speed(30); }
         OPPONENT(SPECIES_ORICORIO) { Ability(ABILITY_DANCER); Speed(10); Item(ITEM_CHOICE_BAND); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SCRATCH); }
@@ -800,7 +800,7 @@ SINGLE_BATTLE_TEST("Dancer can still copy a move even if it's being forced into 
     GIVEN {
         ASSUME(IsDanceMove(MOVE_SWORDS_DANCE));
         ASSUME(GetMoveEffect(MOVE_ENCORE) == EFFECT_ENCORE);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(30); }
+        PLAYER(SPECIES_MOONKEY) { Speed(30); }
         OPPONENT(SPECIES_ORICORIO) { Ability(ABILITY_DANCER); Speed(10); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SCRATCH); }
@@ -826,7 +826,7 @@ SINGLE_BATTLE_TEST("Dancer tries to copy a status move but fails if it's under T
     GIVEN {
         ASSUME(IsDanceMove(MOVE_SWORDS_DANCE));
         ASSUME(GetMoveEffect(MOVE_TAUNT) == EFFECT_TAUNT);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(30); }
+        PLAYER(SPECIES_MOONKEY) { Speed(30); }
         OPPONENT(SPECIES_ORICORIO) { Ability(ABILITY_DANCER); Speed(10); }
     } WHEN {
         TURN { MOVE(player, MOVE_TAUNT); }
@@ -850,7 +850,7 @@ SINGLE_BATTLE_TEST("Dancer can still copy status moves if the user is holding an
     GIVEN {
         ASSUME(IsDanceMove(MOVE_SWORDS_DANCE));
         ASSUME(GetItemHoldEffect(ITEM_ASSAULT_VEST) == HOLD_EFFECT_ASSAULT_VEST);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(30); }
+        PLAYER(SPECIES_MOONKEY) { Speed(30); }
         OPPONENT(SPECIES_ORICORIO) { Ability(ABILITY_DANCER); Speed(10); Item(ITEM_ASSAULT_VEST); }
     } WHEN {
         TURN { MOVE(player, MOVE_SWORDS_DANCE); MOVE(opponent, MOVE_SCRATCH); }
@@ -870,18 +870,18 @@ DOUBLE_BATTLE_TEST("Dancer copies Lunar Dance after the original user faints, bu
     GIVEN {
         WITH_CONFIG(B_HEALING_WISH_SWITCH, GEN_7);
         ASSUME(GetMoveEffect(MOVE_LUNAR_DANCE) == EFFECT_LUNAR_DANCE);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(50); }
+        PLAYER(SPECIES_MOONKEY) { Speed(50); }
         PLAYER(SPECIES_ORICORIO) { Ability(ABILITY_DANCER); Speed(20); }
         PLAYER(SPECIES_WYNAUT) { Speed(5); }
         PLAYER(SPECIES_CHANSEY) { Speed(5); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(10); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(10); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(10); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(10); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_LUNAR_DANCE); SEND_OUT(playerLeft, 2); SEND_OUT(playerRight, 3); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_LUNAR_DANCE, playerLeft);
         HP_BAR(playerLeft, hp: 0);
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Moonkey fainted!");
         ABILITY_POPUP(playerRight, ABILITY_DANCER);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_LUNAR_DANCE, playerRight);
         HP_BAR(playerRight, hp: 0);
@@ -900,10 +900,10 @@ DOUBLE_BATTLE_TEST("Dancer doesn't activate Feather Dance if it was reflected by
     GIVEN {
         ASSUME(IsDanceMove(MOVE_FEATHER_DANCE));
         ASSUME(GetMoveEffect(MOVE_MAGIC_COAT) == EFFECT_MAGIC_COAT);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(20); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(10); }
+        PLAYER(SPECIES_MOONKEY) { Speed(20); }
+        PLAYER(SPECIES_MOONKEY) { Speed(10); }
         if (useMagicCoat)
-            OPPONENT(SPECIES_WOBBUFFET) { Speed(30); }
+            OPPONENT(SPECIES_MOONKEY) { Speed(30); }
         else
             OPPONENT(SPECIES_ESPEON) { Ability(ABILITY_MAGIC_BOUNCE); Speed(30); }
         OPPONENT(SPECIES_ORICORIO) { Ability(ABILITY_DANCER); Speed(5); }

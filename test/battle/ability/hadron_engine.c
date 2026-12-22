@@ -5,7 +5,7 @@ SINGLE_BATTLE_TEST("Hadron Engine creates Electric Terrain when entering the bat
 {
     GIVEN {
         PLAYER(SPECIES_MIRAIDON) { Ability(ABILITY_HADRON_ENGINE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {}
     } SCENE {
@@ -17,7 +17,7 @@ SINGLE_BATTLE_TEST("Hadron Engine creates Electric Terrain when entering the bat
 SINGLE_BATTLE_TEST("Hadron Engine activates when entering battle on Electric Terrain")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_MIRAIDON) { Ability(ABILITY_HADRON_ENGINE); }
         OPPONENT(SPECIES_TAPU_KOKO) { Ability(ABILITY_ELECTRIC_SURGE); }
     } WHEN {
@@ -60,7 +60,7 @@ SINGLE_BATTLE_TEST("Hadron Engine boosts the Pokemon's Special Attack on Electri
         ASSUME(GetMoveTerrainType(MOVE_GRASSY_TERRAIN) == B_TERRAIN_GRASSY);
         ASSUME(GetMoveCategory(MOVE_POWER_GEM) == DAMAGE_CATEGORY_SPECIAL);
         PLAYER(SPECIES_MIRAIDON) { Ability(ABILITY_HADRON_ENGINE); Item(airBalloon ? ITEM_AIR_BALLOON : ITEM_NONE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         if (overrideTerrain)
             TURN { MOVE(opponent, MOVE_GRASSY_TERRAIN); }

@@ -9,7 +9,7 @@ SINGLE_BATTLE_TEST("Slow Start halves physical damage during the first five turn
     GIVEN {
         ASSUME(GetMoveCategory(MOVE_SCRATCH) == DAMAGE_CATEGORY_PHYSICAL);
         PLAYER(SPECIES_VAROOM) { Ability(ability); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
@@ -28,7 +28,7 @@ SINGLE_BATTLE_TEST("Slow Start does not reduce special damage", s16 damage)
     GIVEN {
         ASSUME(GetMoveCategory(MOVE_ECHOED_VOICE) == DAMAGE_CATEGORY_SPECIAL);
         PLAYER(SPECIES_VAROOM) { Ability(ability); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_ECHOED_VOICE); }
     } SCENE {
@@ -48,8 +48,8 @@ SINGLE_BATTLE_TEST("Slow Start lasts five turns and resets after switching out",
     GIVEN {
         ASSUME(GetMoveCategory(MOVE_SCRATCH) == DAMAGE_CATEGORY_PHYSICAL);
         PLAYER(SPECIES_VAROOM) { Ability(ABILITY_SLOW_START); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
         TURN {}
@@ -83,7 +83,7 @@ SINGLE_BATTLE_TEST("Slow Start halves Body Press damage", s16 damage)
         ASSUME(GetMoveEffect(MOVE_BODY_PRESS) == EFFECT_BODY_PRESS);
         ASSUME(GetMoveCategory(MOVE_BODY_PRESS) == DAMAGE_CATEGORY_PHYSICAL);
         PLAYER(SPECIES_VAROOM) { Ability(ability); Defense(200); }
-        OPPONENT(SPECIES_WOBBUFFET) { Defense(100); }
+        OPPONENT(SPECIES_MOONKEY) { Defense(100); }
     } WHEN {
         TURN { MOVE(player, MOVE_BODY_PRESS); }
     } SCENE {
@@ -103,7 +103,7 @@ SINGLE_BATTLE_TEST("Slow Start halves Foul Play damage", s16 damage)
         ASSUME(GetMoveEffect(MOVE_FOUL_PLAY) == EFFECT_FOUL_PLAY);
         ASSUME(GetMoveCategory(MOVE_FOUL_PLAY) == DAMAGE_CATEGORY_PHYSICAL);
         PLAYER(SPECIES_VAROOM) { Ability(ability); }
-        OPPONENT(SPECIES_WOBBUFFET) { Attack(200); }
+        OPPONENT(SPECIES_MOONKEY) { Attack(200); }
     } WHEN {
         TURN { MOVE(player, MOVE_FOUL_PLAY); }
     } SCENE {

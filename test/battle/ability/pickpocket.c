@@ -13,7 +13,7 @@ DOUBLE_BATTLE_TEST("Pickpocket checks contact/effect per target for spread moves
         ASSUME(GetSpeciesType(SPECIES_CLEFAIRY, 0) == TYPE_FAIRY);
         ASSUME(GetMoveType(MOVE_BREAKING_SWIPE) == TYPE_DRAGON);
         ASSUME(GetMoveTarget(MOVE_BREAKING_SWIPE) == TARGET_BOTH);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_MAGOST_BERRY); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_MAGOST_BERRY); }
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_SNEASEL) { Ability(ABILITY_PICKPOCKET); }
         OPPONENT(SPECIES_CLEFAIRY);
@@ -21,7 +21,7 @@ DOUBLE_BATTLE_TEST("Pickpocket checks contact/effect per target for spread moves
         TURN { MOVE(playerLeft, MOVE_BREAKING_SWIPE); }
     } SCENE {
         ABILITY_POPUP(opponentLeft, ABILITY_PICKPOCKET);
-        MESSAGE("The opposing Sneasel stole Wobbuffet's Magost Berry!");
+        MESSAGE("The opposing Sneasel stole Moonkey's Magost Berry!");
     } THEN {
         EXPECT(opponentLeft->item == ITEM_MAGOST_BERRY);
         EXPECT(playerLeft->item == ITEM_NONE);
@@ -32,7 +32,7 @@ DOUBLE_BATTLE_TEST("Pickpocket activates for the fastest itemless target when bo
 {
     GIVEN {
         ASSUME(GetMoveTarget(MOVE_BREAKING_SWIPE) == TARGET_BOTH);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(20); Item(ITEM_MAGOST_BERRY); }
+        PLAYER(SPECIES_MOONKEY) { Speed(20); Item(ITEM_MAGOST_BERRY); }
         PLAYER(SPECIES_WYNAUT) { Speed(10); }
         OPPONENT(SPECIES_SNEASEL) { Speed(40); Ability(ABILITY_PICKPOCKET); }
         OPPONENT(SPECIES_SNEASEL) { Speed(30); Ability(ABILITY_PICKPOCKET); }
@@ -40,7 +40,7 @@ DOUBLE_BATTLE_TEST("Pickpocket activates for the fastest itemless target when bo
         TURN { MOVE(playerLeft, MOVE_BREAKING_SWIPE); }
     } SCENE {
         ABILITY_POPUP(opponentLeft, ABILITY_PICKPOCKET);
-        MESSAGE("The opposing Sneasel stole Wobbuffet's Magost Berry!");
+        MESSAGE("The opposing Sneasel stole Moonkey's Magost Berry!");
     } THEN {
         EXPECT(opponentLeft->item == ITEM_MAGOST_BERRY);
         EXPECT(opponentRight->item == ITEM_NONE);
@@ -54,7 +54,7 @@ SINGLE_BATTLE_TEST("Pickpocket steals the attacker's item unless it already has 
     PARAMETRIZE { targetHasItem = FALSE; }
     PARAMETRIZE { targetHasItem = TRUE; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_MAGOST_BERRY); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_MAGOST_BERRY); }
         OPPONENT(SPECIES_SNEASEL) { Ability(ABILITY_PICKPOCKET); Item(targetHasItem ? ITEM_EVIOLITE : ITEM_NONE); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
@@ -62,11 +62,11 @@ SINGLE_BATTLE_TEST("Pickpocket steals the attacker's item unless it already has 
         if (targetHasItem) {
             NONE_OF {
                 ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-                MESSAGE("The opposing Sneasel stole Wobbuffet's Magost Berry!");
+                MESSAGE("The opposing Sneasel stole Moonkey's Magost Berry!");
             }
         } else {
             ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-            MESSAGE("The opposing Sneasel stole Wobbuffet's Magost Berry!");
+            MESSAGE("The opposing Sneasel stole Moonkey's Magost Berry!");
         }
     } THEN {
         if (targetHasItem) {
@@ -82,7 +82,7 @@ SINGLE_BATTLE_TEST("Pickpocket steals the attacker's item unless it already has 
 SINGLE_BATTLE_TEST("Pickpocket does not activate if the user faints")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_MAGOST_BERRY); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_MAGOST_BERRY); }
         OPPONENT(SPECIES_SNEASEL) { Ability(ABILITY_PICKPOCKET); HP(1); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
@@ -90,7 +90,7 @@ SINGLE_BATTLE_TEST("Pickpocket does not activate if the user faints")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         NONE_OF {
             ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-            MESSAGE("The opposing Sneasel stole Wobbuffet's Magost Berry!");
+            MESSAGE("The opposing Sneasel stole Moonkey's Magost Berry!");
         }
         MESSAGE("The opposing Sneasel fainted!");
     } THEN {
@@ -120,7 +120,7 @@ SINGLE_BATTLE_TEST("Pickpocket cannot steal restricted held items")
 {
     GIVEN {
         ASSUME(gItemsInfo[ITEM_NORMALIUM_Z].holdEffect == HOLD_EFFECT_Z_CRYSTAL);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_NORMALIUM_Z); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_NORMALIUM_Z); }
         OPPONENT(SPECIES_SNEASEL) { Ability(ABILITY_PICKPOCKET); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
@@ -139,7 +139,7 @@ SINGLE_BATTLE_TEST("Pickpocket activates after the final hit of a multi-strike m
     GIVEN {
         ASSUME(IsMultiHitMove(MOVE_FURY_SWIPES));
         ASSUME(MoveMakesContact(MOVE_FURY_SWIPES));
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_MAGOST_BERRY); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_MAGOST_BERRY); }
         OPPONENT(SPECIES_SNEASEL) { Ability(ABILITY_PICKPOCKET); }
     } WHEN {
         TURN { MOVE(player, MOVE_FURY_SWIPES, WITH_RNG(RNG_HITS, 3)); }
@@ -149,7 +149,7 @@ SINGLE_BATTLE_TEST("Pickpocket activates after the final hit of a multi-strike m
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FURY_SWIPES, player);
         MESSAGE("The Pokémon was hit 3 times!");
         ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-        MESSAGE("The opposing Sneasel stole Wobbuffet's Magost Berry!");
+        MESSAGE("The opposing Sneasel stole Moonkey's Magost Berry!");
     } THEN {
         EXPECT(opponent->item == ITEM_MAGOST_BERRY);
         EXPECT(player->item == ITEM_NONE);
@@ -178,14 +178,14 @@ SINGLE_BATTLE_TEST("Pickpocket activates after Sticky Barb transfers")
 {
     GIVEN {
         ASSUME(gItemsInfo[ITEM_STICKY_BARB].holdEffect == HOLD_EFFECT_STICKY_BARB);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_SNEASEL) { Ability(ABILITY_PICKPOCKET); Item(ITEM_STICKY_BARB); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
-        MESSAGE("The Sticky Barb attached itself to Wobbuffet!");
+        MESSAGE("The Sticky Barb attached itself to Moonkey!");
         ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-        MESSAGE("The opposing Sneasel stole Wobbuffet's Sticky Barb!");
+        MESSAGE("The opposing Sneasel stole Moonkey's Sticky Barb!");
     } THEN {
         EXPECT(opponent->item == ITEM_STICKY_BARB);
         EXPECT(player->item == ITEM_NONE);
@@ -200,14 +200,14 @@ SINGLE_BATTLE_TEST("Pickpocket activates after Thief or Covet steals an item")
     GIVEN {
         ASSUME(GetMoveEffect(move) == EFFECT_STEAL_ITEM);
         ASSUME(MoveMakesContact(move));
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_SNEASEL) { Ability(ABILITY_PICKPOCKET); Item(ITEM_MAGOST_BERRY); }
     } WHEN {
         TURN { MOVE(player, move); }
     } SCENE {
-        MESSAGE("Wobbuffet stole the opposing Sneasel's Magost Berry!");
+        MESSAGE("Moonkey stole the opposing Sneasel's Magost Berry!");
         ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-        MESSAGE("The opposing Sneasel stole Wobbuffet's Magost Berry!");
+        MESSAGE("The opposing Sneasel stole Moonkey's Magost Berry!");
     } THEN {
         EXPECT(opponent->item == ITEM_MAGOST_BERRY);
         EXPECT(player->item == ITEM_NONE);
@@ -219,7 +219,7 @@ SINGLE_BATTLE_TEST("Pickpocket activates after Focus Sash is consumed")
     GIVEN {
         ASSUME(MoveMakesContact(MOVE_SEISMIC_TOSS));
         ASSUME(gItemsInfo[ITEM_FOCUS_SASH].holdEffect == HOLD_EFFECT_FOCUS_SASH);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_MAGOST_BERRY); Level(100); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_MAGOST_BERRY); Level(100); }
         OPPONENT(SPECIES_SNEASEL) { Ability(ABILITY_PICKPOCKET); Item(ITEM_FOCUS_SASH); MaxHP(6); HP(6); }
     } WHEN {
         TURN { MOVE(player, MOVE_SEISMIC_TOSS); }
@@ -227,7 +227,7 @@ SINGLE_BATTLE_TEST("Pickpocket activates after Focus Sash is consumed")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SEISMIC_TOSS, player);
         MESSAGE("The opposing Sneasel hung on using its Focus Sash!");
         ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-        MESSAGE("The opposing Sneasel stole Wobbuffet's Magost Berry!");
+        MESSAGE("The opposing Sneasel stole Moonkey's Magost Berry!");
     } THEN {
         EXPECT(opponent->item == ITEM_MAGOST_BERRY);
         EXPECT(player->item == ITEM_NONE);
@@ -242,13 +242,13 @@ SINGLE_BATTLE_TEST("Pickpocket activates after Knock Off, Bug Bite, or Pluck")
     PARAMETRIZE { move = MOVE_PLUCK; }
     GIVEN {
         ASSUME(MoveMakesContact(move));
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_MAGOST_BERRY); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_MAGOST_BERRY); }
         OPPONENT(SPECIES_SNEASEL) { Ability(ABILITY_PICKPOCKET); Item(ITEM_ORAN_BERRY); }
     } WHEN {
         TURN { MOVE(player, move); }
     } SCENE {
         ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-        MESSAGE("The opposing Sneasel stole Wobbuffet's Magost Berry!");
+        MESSAGE("The opposing Sneasel stole Moonkey's Magost Berry!");
     } THEN {
         EXPECT(opponent->item == ITEM_MAGOST_BERRY);
         EXPECT(player->item == ITEM_NONE);
@@ -259,14 +259,14 @@ SINGLE_BATTLE_TEST("Pickpocket steals Life Orb after it activates")
 {
     GIVEN {
         ASSUME(gItemsInfo[ITEM_LIFE_ORB].holdEffect == HOLD_EFFECT_LIFE_ORB);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_LIFE_ORB); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_LIFE_ORB); }
         OPPONENT(SPECIES_SNEASEL) { Ability(ABILITY_PICKPOCKET); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
-        MESSAGE("Wobbuffet lost some of its HP!");
+        MESSAGE("Moonkey lost some of its HP!");
         ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-        MESSAGE("The opposing Sneasel stole Wobbuffet's Life Orb!");
+        MESSAGE("The opposing Sneasel stole Moonkey's Life Orb!");
     } THEN {
         EXPECT(opponent->item == ITEM_LIFE_ORB);
         EXPECT(player->item == ITEM_NONE);
@@ -277,7 +277,7 @@ SINGLE_BATTLE_TEST("Pickpocket steals Shell Bell after it heals the user")
 {
     GIVEN {
         ASSUME(gItemsInfo[ITEM_SHELL_BELL].holdEffect == HOLD_EFFECT_SHELL_BELL);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_SHELL_BELL); MaxHP(100); HP(66); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_SHELL_BELL); MaxHP(100); HP(66); }
         OPPONENT(SPECIES_SNEASEL) { Ability(ABILITY_PICKPOCKET); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
@@ -286,7 +286,7 @@ SINGLE_BATTLE_TEST("Pickpocket steals Shell Bell after it heals the user")
         HP_BAR(opponent);
         HP_BAR(player);
         ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-        MESSAGE("The opposing Sneasel stole Wobbuffet's Shell Bell!");
+        MESSAGE("The opposing Sneasel stole Moonkey's Shell Bell!");
     } THEN {
         EXPECT(opponent->item == ITEM_SHELL_BELL);
         EXPECT(player->item == ITEM_NONE);
@@ -297,13 +297,13 @@ SINGLE_BATTLE_TEST("Pickpocket does not prevent King's Rock or Razor Fang flinch
 {
     GIVEN {
         ASSUME(gItemsInfo[ITEM_KINGS_ROCK].holdEffect == HOLD_EFFECT_FLINCH);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(20); Item(ITEM_KINGS_ROCK); }
+        PLAYER(SPECIES_MOONKEY) { Speed(20); Item(ITEM_KINGS_ROCK); }
         OPPONENT(SPECIES_SNEASEL) { Speed(10); Ability(ABILITY_PICKPOCKET); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH, WITH_RNG(RNG_HOLD_EFFECT_FLINCH, 1)); MOVE(opponent, MOVE_SCRATCH); }
     } SCENE {
         ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-        MESSAGE("The opposing Sneasel stole Wobbuffet's King's Rock!");
+        MESSAGE("The opposing Sneasel stole Moonkey's King's Rock!");
         MESSAGE("The opposing Sneasel flinched and couldn't move!");
     } THEN {
         EXPECT(opponent->item == ITEM_KINGS_ROCK);
@@ -345,7 +345,7 @@ SINGLE_BATTLE_TEST("Pickpocket activates after an Item was knocked off")
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_KNOCK_OFF) == EFFECT_KNOCK_OFF);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_POTION); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_POTION); }
         OPPONENT(SPECIES_SNEASEL) { Item(ITEM_POTION); Ability(ABILITY_PICKPOCKET); }
     } WHEN {
         TURN { MOVE(player, MOVE_KNOCK_OFF); }
@@ -361,15 +361,15 @@ SINGLE_BATTLE_TEST("Pickpocket activates after an Item was knocked off")
 SINGLE_BATTLE_TEST("Pickpocket can steal the attacker's Air Balloon")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_AIR_BALLOON); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_AIR_BALLOON); }
         OPPONENT(SPECIES_SNEASEL) { Ability(ABILITY_PICKPOCKET); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
-        MESSAGE("Wobbuffet floats in the air with its Air Balloon!");
+        MESSAGE("Moonkey floats in the air with its Air Balloon!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-        MESSAGE("The opposing Sneasel stole Wobbuffet's Air Balloon!");
+        MESSAGE("The opposing Sneasel stole Moonkey's Air Balloon!");
     } THEN {
         EXPECT_EQ(player->item, ITEM_NONE);
         EXPECT_EQ(opponent->item, ITEM_AIR_BALLOON);
@@ -381,7 +381,7 @@ SINGLE_BATTLE_TEST("Pickpocket steals from the original U-turn user before it sw
     GIVEN {
         ASSUME(MoveMakesContact(MOVE_U_TURN));
         ASSUME(GetMoveEffect(MOVE_U_TURN) == EFFECT_HIT_ESCAPE);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_POTION); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_POTION); }
         PLAYER(SPECIES_WYNAUT) { Item(ITEM_POKE_BALL); }
         OPPONENT(SPECIES_SNEASEL) { Ability(ABILITY_PICKPOCKET); }
     } WHEN {
@@ -391,7 +391,7 @@ SINGLE_BATTLE_TEST("Pickpocket steals from the original U-turn user before it sw
         ANIMATION(ANIM_TYPE_MOVE, MOVE_U_TURN, player);
         HP_BAR(opponent);
         ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-        MESSAGE("The opposing Sneasel stole Wobbuffet's Potion!");
+        MESSAGE("The opposing Sneasel stole Moonkey's Potion!");
     } THEN {
         EXPECT(opponent->item == ITEM_POTION);
         EXPECT(player->item == ITEM_NONE);
@@ -402,20 +402,20 @@ SINGLE_BATTLE_TEST("Pickpocket steals the attacker's item even after Red Card fo
 {
     GIVEN {
         ASSUME(gItemsInfo[ITEM_RED_CARD].holdEffect == HOLD_EFFECT_RED_CARD);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_POKE_BALL); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_POKE_BALL); }
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_SNEASEL) { Ability(ABILITY_PICKPOCKET); Item(ITEM_RED_CARD); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
         TURN { SWITCH(player, 0); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
-        MESSAGE("The opposing Sneasel held up its Red Card against Wobbuffet!");
+        MESSAGE("The opposing Sneasel held up its Red Card against Moonkey!");
         MESSAGE("Wynaut was dragged out!");
         ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-        MESSAGE("The opposing Sneasel stole Wobbuffet's Poké Ball!");
+        MESSAGE("The opposing Sneasel stole Moonkey's Poké Ball!");
     } THEN {
         EXPECT(opponent->item == ITEM_POKE_BALL);
         EXPECT(player->item == ITEM_NONE);
@@ -426,9 +426,9 @@ SINGLE_BATTLE_TEST("Pickpocket does not activate if its user switches out with E
 {
     GIVEN {
         ASSUME(gItemsInfo[ITEM_EJECT_BUTTON].holdEffect == HOLD_EFFECT_EJECT_BUTTON);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_POTION); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_POTION); }
         OPPONENT(SPECIES_SNEASEL) { Ability(ABILITY_PICKPOCKET); Item(ITEM_EJECT_BUTTON); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); SEND_OUT(opponent, 1); }
     } SCENE {
@@ -437,7 +437,7 @@ SINGLE_BATTLE_TEST("Pickpocket does not activate if its user switches out with E
         MESSAGE("The opposing Sneasel is switched out with the Eject Button!");
         NONE_OF {
             ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-            MESSAGE("The opposing Sneasel stole Wobbuffet's Potion!");
+            MESSAGE("The opposing Sneasel stole Moonkey's Potion!");
         }
     } THEN {
         EXPECT(opponent->item == ITEM_NONE);

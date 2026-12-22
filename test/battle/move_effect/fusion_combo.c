@@ -16,10 +16,10 @@ DOUBLE_BATTLE_TEST("Fusion Flare and Fusion Bolt double in power if the other mo
     PARAMETRIZE { firstMove = MOVE_CELEBRATE;    secondMove = MOVE_FUSION_FLARE; }
     PARAMETRIZE { firstMove = MOVE_FUSION_BOLT;  secondMove = MOVE_FUSION_FLARE; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(100); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(90); Attack(100); SpAttack(100); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1000); MaxHP(1000); Defense(100); SpDefense(100); Speed(20); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(10); }
+        PLAYER(SPECIES_MOONKEY) { Speed(100); }
+        PLAYER(SPECIES_MOONKEY) { Speed(90); Attack(100); SpAttack(100); }
+        OPPONENT(SPECIES_MOONKEY) { HP(1000); MaxHP(1000); Defense(100); SpDefense(100); Speed(20); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(10); }
     } WHEN {
         TURN {
             MOVE(playerLeft, firstMove, target: opponentLeft);
@@ -43,10 +43,10 @@ DOUBLE_BATTLE_TEST("Fusion Flare and Fusion Bolt do not double in power if anoth
     PARAMETRIZE { firstMove = MOVE_CELEBRATE;    secondMove = MOVE_FUSION_FLARE; }
     PARAMETRIZE { firstMove = MOVE_FUSION_BOLT;  secondMove = MOVE_FUSION_FLARE; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(100); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(80); Attack(100); SpAttack(100); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1000); MaxHP(1000); Defense(100); SpDefense(100); Speed(20); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(90); }
+        PLAYER(SPECIES_MOONKEY) { Speed(100); }
+        PLAYER(SPECIES_MOONKEY) { Speed(80); Attack(100); SpAttack(100); }
+        OPPONENT(SPECIES_MOONKEY) { HP(1000); MaxHP(1000); Defense(100); SpDefense(100); Speed(20); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(90); }
     } WHEN {
         TURN {
             MOVE(playerLeft, firstMove, target: opponentLeft);
@@ -73,10 +73,10 @@ DOUBLE_BATTLE_TEST("Fusion Flare and Fusion Bolt double in power if the same Pok
     PARAMETRIZE { useInstruct = TRUE;  firstMove = MOVE_FUSION_BOLT;  secondMove = MOVE_FUSION_FLARE; }
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_INSTRUCT) == EFFECT_INSTRUCT);
-        PLAYER(SPECIES_WOBBUFFET) { Attack(100); SpAttack(100); Speed(50); }
+        PLAYER(SPECIES_MOONKEY) { Attack(100); SpAttack(100); Speed(50); }
         PLAYER(SPECIES_ORANGURU) { Speed(100); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1000); MaxHP(1000); Defense(100); SpDefense(100); Speed(20); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(10); }
+        OPPONENT(SPECIES_MOONKEY) { HP(1000); MaxHP(1000); Defense(100); SpDefense(100); Speed(20); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(10); }
     } WHEN {
         TURN { MOVE(playerLeft, firstMove, target: opponentLeft); }
         TURN {

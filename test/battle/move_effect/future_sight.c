@@ -198,7 +198,7 @@ SINGLE_BATTLE_TEST("Future Sight ignores Wonder Guard (Gen 2-4)")
     PARAMETRIZE { genConfig = GEN_4; }
     GIVEN {
         WITH_CONFIG(B_UPDATED_MOVE_TYPES, genConfig);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_SHEDINJA) { Ability(ABILITY_WONDER_GUARD); }
     } WHEN {
         TURN { MOVE(player, MOVE_FUTURE_SIGHT); }
@@ -214,7 +214,7 @@ SINGLE_BATTLE_TEST("Future Sight ignores Wonder Guard (Gen 2-4)")
 SINGLE_BATTLE_TEST("Future Sight doesn't ignore Wonder Guard (Gen 5+)")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_SHEDINJA) { Ability(ABILITY_WONDER_GUARD); }
     } WHEN {
         TURN { MOVE(player, MOVE_FUTURE_SIGHT); }
@@ -231,8 +231,8 @@ SINGLE_BATTLE_TEST("Future Sight will miss timing if target faints before it is 
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_MEMENTO) == EFFECT_MEMENTO);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(player, MOVE_FUTURE_SIGHT); }
@@ -244,7 +244,7 @@ SINGLE_BATTLE_TEST("Future Sight will miss timing if target faints before it is 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_MEMENTO, opponent);
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("The opposing Moonkey fainted!");
         MESSAGE("2 sent out Wynaut!");
         NOT MESSAGE("The opposing Wynaut took the Future Sight attack!");
     }
@@ -254,8 +254,8 @@ SINGLE_BATTLE_TEST("Future Sight will miss timing if target faints by residual d
 {
     GIVEN {
         ASSUME(MoveHasAdditionalEffect(MOVE_WRAP, MOVE_EFFECT_WRAP));
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { HP(10); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { HP(10); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(player, MOVE_FUTURE_SIGHT); }
@@ -266,7 +266,7 @@ SINGLE_BATTLE_TEST("Future Sight will miss timing if target faints by residual d
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FUTURE_SIGHT, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_WRAP, player);
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("The opposing Moonkey fainted!");
         MESSAGE("2 sent out Wynaut!");
         NOT MESSAGE("The opposing Wynaut took the Future Sight attack!");
     }
@@ -277,7 +277,7 @@ SINGLE_BATTLE_TEST("Future Sight breaks Focus Sash and doesn't make the holder e
     GIVEN {
         ASSUME(GetMovePower(MOVE_PSYCHIC) > 0);
         ASSUME(gItemsInfo[ITEM_FOCUS_SASH].holdEffect == HOLD_EFFECT_FOCUS_SASH);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_PIDGEY) { Level(1); Item(ITEM_FOCUS_SASH); }
     } WHEN {
         TURN { MOVE(player, MOVE_FUTURE_SIGHT); }
@@ -295,7 +295,7 @@ SINGLE_BATTLE_TEST("Future Sight does not trigger Protean")
 {
     GIVEN {
         PLAYER(SPECIES_KECLEON) { Ability(ABILITY_PROTEAN); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FUTURE_SIGHT); }
     } SCENE {
@@ -308,8 +308,8 @@ SINGLE_BATTLE_TEST("Future Sight set up is not blocked by Protect")
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_PROTECT) == EFFECT_PROTECT);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_PROTECT); MOVE(player, MOVE_FUTURE_SIGHT); }
     } SCENE {
@@ -322,9 +322,9 @@ SINGLE_BATTLE_TEST("Future Sight does not trigger Red Card")
 {
     GIVEN {
         ASSUME(gItemsInfo[ITEM_RED_CARD].holdEffect == HOLD_EFFECT_RED_CARD);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_RED_CARD); }
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_RED_CARD); }
     } WHEN {
         TURN { MOVE(player, MOVE_FUTURE_SIGHT); }
         TURN {}
@@ -341,9 +341,9 @@ SINGLE_BATTLE_TEST("Future Sight does not trigger Eject Button")
 {
     GIVEN {
         ASSUME(gItemsInfo[ITEM_EJECT_BUTTON].holdEffect == HOLD_EFFECT_EJECT_BUTTON);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_EJECT_BUTTON); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_EJECT_BUTTON); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FUTURE_SIGHT); }
         TURN {}
@@ -361,8 +361,8 @@ SINGLE_BATTLE_TEST("Future Sight does not trigger Rowap Berry")
     GIVEN {
         ASSUME(gItemsInfo[ITEM_ROWAP_BERRY].holdEffect == HOLD_EFFECT_ROWAP_BERRY);
         ASSUME(GetMoveCategory(MOVE_FUTURE_SIGHT) == DAMAGE_CATEGORY_SPECIAL);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_ROWAP_BERRY); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_ROWAP_BERRY); }
     } WHEN {
         TURN { MOVE(player, MOVE_FUTURE_SIGHT); }
         TURN {}
@@ -379,7 +379,7 @@ SINGLE_BATTLE_TEST("Future Sight does not trigger Cursed Body")
 {
     PASSES_RANDOMLY(10, 10, RNG_CURSED_BODY);
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_FRILLISH) { Ability(ABILITY_CURSED_BODY); }
     } WHEN {
         TURN { MOVE(player, MOVE_FUTURE_SIGHT); }
@@ -401,16 +401,16 @@ SINGLE_BATTLE_TEST("Future Sight flying type attacker in party receives no boost
 
     PARAMETRIZE { species = SPECIES_PIDGEY; terrain = FALSE; }
     PARAMETRIZE { species = SPECIES_PIDGEY; terrain = TRUE; }
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; terrain = FALSE; }
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; terrain = TRUE; }
+    PARAMETRIZE { species = SPECIES_MOONKEY; terrain = FALSE; }
+    PARAMETRIZE { species = SPECIES_MOONKEY; terrain = TRUE; }
 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_PSYCHIC_TERRAIN) == EFFECT_TERRAIN);
         ASSUME(GetMoveTerrainType(MOVE_PSYCHIC_TERRAIN) == B_TERRAIN_PSYCHIC);
         ASSUME(gSpeciesInfo[SPECIES_PIDGEY].types[0] == TYPE_FLYING || gSpeciesInfo[SPECIES_PIDGEY].types[1] == TYPE_FLYING);
         PLAYER(species);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         enum Move move = terrain ? MOVE_PSYCHIC_TERRAIN : MOVE_CELEBRATE;
         TURN { MOVE(opponent, move); MOVE(player, MOVE_FUTURE_SIGHT); }
@@ -434,9 +434,9 @@ SINGLE_BATTLE_TEST("Future Sight is affected by Beads of Ruin on the original sl
     s16 damage[2];
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_CHI_YU) { Ability(ABILITY_BEADS_OF_RUIN); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FUTURE_SIGHT); }
         TURN {}
@@ -459,14 +459,14 @@ SINGLE_BATTLE_TEST("Toxic Chain can inflict bad poison from Future Sight if the 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_FUTURE_SIGHT) == EFFECT_FUTURE_SIGHT);
         PLAYER(SPECIES_OKIDOGI) { Ability(ABILITY_TOXIC_CHAIN); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FUTURE_SIGHT); }
         TURN {}
         TURN {}
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FUTURE_SIGHT, player);
-        MESSAGE("The opposing Wobbuffet took the Future Sight attack!");
+        MESSAGE("The opposing Moonkey took the Future Sight attack!");
         HP_BAR(opponent);
         ABILITY_POPUP(player, ABILITY_TOXIC_CHAIN);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PSN, opponent);
@@ -481,15 +481,15 @@ SINGLE_BATTLE_TEST("Toxic Chain does not trigger from Future Sight if the user i
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_FUTURE_SIGHT) == EFFECT_FUTURE_SIGHT);
         PLAYER(SPECIES_OKIDOGI) { Ability(ABILITY_TOXIC_CHAIN); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FUTURE_SIGHT); }
         TURN { SWITCH(player, 1); }
         TURN {}
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FUTURE_SIGHT, player);
-        MESSAGE("The opposing Wobbuffet took the Future Sight attack!");
+        MESSAGE("The opposing Moonkey took the Future Sight attack!");
         HP_BAR(opponent);
         NONE_OF {
             ABILITY_POPUP(player, ABILITY_TOXIC_CHAIN);

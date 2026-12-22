@@ -4,7 +4,7 @@
 
 WILD_BATTLE_TEST("Front anims work")
 {
-    enum Species species = SPECIES_WOBBUFFET;
+    enum Species species = SPECIES_MOONKEY;
     for (enum AnimFunctionIDs animId = 0; animId < ANIM_COUNT; animId++)
     {
         for (enum Species tempSpecies = SPECIES_NONE + 1; tempSpecies < NUM_SPECIES; tempSpecies++)
@@ -18,7 +18,7 @@ WILD_BATTLE_TEST("Front anims work")
     }
     GIVEN {
         FORCE_MOVE_ANIM(TRUE);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(species) { Shiny(TRUE); }
     } WHEN {
         TURN { }

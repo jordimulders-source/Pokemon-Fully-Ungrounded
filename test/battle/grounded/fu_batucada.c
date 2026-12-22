@@ -17,9 +17,9 @@ DOUBLE_BATTLE_TEST("Batucada hits both foes, not the ally, and raises Rhythmic's
 {
     GIVEN {
         PLAYER(SPECIES_HITMONGROOVE) { Ability(ABILITY_RHYTHMIC); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_BATUCADA); }
     } SCENE {

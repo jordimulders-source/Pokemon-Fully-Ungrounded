@@ -13,13 +13,13 @@ SINGLE_BATTLE_TEST("Acid Rain hurts non-Poison, non-Steel Pokémon and heals Poi
 {
     GIVEN {
         PLAYER(SPECIES_SEVIPER) { HP(100); MaxHP(200); Moves(MOVE_ACID_RAIN); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_ACID_RAIN); }
     } SCENE {
         MESSAGE("Acid rain started to fall!");
         MESSAGE("Seviper soaks up\nthe acid rain. Delicious!");
-        MESSAGE("The opposing Wobbuffet is corroded\nby the acid rain!");
+        MESSAGE("The opposing Moonkey is corroded\nby the acid rain!");
     } THEN {
         EXPECT_EQ(player->hp, 100 + 200 / 16);
     }
@@ -48,8 +48,8 @@ SINGLE_BATTLE_TEST("Acid Rain weakens Fire and Water moves and boosts Poison mov
     PARAMETRIZE { move = MOVE_ACID; weatherMove = MOVE_ACID_RAIN; }
     GIVEN {
         ASSUME(GetMoveType(MOVE_ACID) == TYPE_POISON);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(20); Moves(MOVE_EMBER, MOVE_WATER_GUN, MOVE_ACID, MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(10); Moves(MOVE_ACID_RAIN, MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Speed(20); Moves(MOVE_EMBER, MOVE_WATER_GUN, MOVE_ACID, MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(10); Moves(MOVE_ACID_RAIN, MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(opponent, weatherMove); MOVE(player, MOVE_CELEBRATE); }
         TURN { MOVE(player, move); }
@@ -67,8 +67,8 @@ SINGLE_BATTLE_TEST("Acid Rain makes Thunder never miss")
 {
     PASSES_RANDOMLY(100, 100, RNG_ACCURACY);
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_ACID_RAIN, MOVE_THUNDER); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_ACID_RAIN, MOVE_THUNDER); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_ACID_RAIN); }
         TURN { MOVE(player, MOVE_THUNDER); }
@@ -80,8 +80,8 @@ SINGLE_BATTLE_TEST("Acid Rain makes Thunder never miss")
 SINGLE_BATTLE_TEST("Acid Rain makes Heal Bell fail")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_POISON); Moves(MOVE_ACID_RAIN, MOVE_HEAL_BELL); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Status1(STATUS1_POISON); Moves(MOVE_ACID_RAIN, MOVE_HEAL_BELL); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_ACID_RAIN); }
         TURN { MOVE(player, MOVE_HEAL_BELL); }
@@ -96,7 +96,7 @@ SINGLE_BATTLE_TEST("Air Pollution summons Acid Rain on switch-in")
 {
     GIVEN {
         PLAYER(SPECIES_KOFFING) { Ability(ABILITY_AIR_POLLUTION); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { }
     } SCENE {
@@ -108,8 +108,8 @@ SINGLE_BATTLE_TEST("Air Pollution summons Acid Rain on switch-in")
 SINGLE_BATTLE_TEST("Defog blows Acid Rain away")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(20); Moves(MOVE_ACID_RAIN, MOVE_DEFOG); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(10); Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Speed(20); Moves(MOVE_ACID_RAIN, MOVE_DEFOG); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(10); Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_ACID_RAIN); }
         TURN { MOVE(player, MOVE_DEFOG); }
@@ -124,7 +124,7 @@ SINGLE_BATTLE_TEST("Forecast makes Castform immune to Acid Rain and Sandstorm da
     PARAMETRIZE { move = MOVE_ACID_RAIN; }
     PARAMETRIZE { move = MOVE_SANDSTORM; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_ACID_RAIN, MOVE_SANDSTORM); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_ACID_RAIN, MOVE_SANDSTORM); }
         OPPONENT(SPECIES_CASTFORM) { Ability(ABILITY_FORECAST); Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, move); }

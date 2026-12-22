@@ -12,16 +12,16 @@ SINGLE_BATTLE_TEST("Substitute creates a Substitute at the cost of 1/4 users max
     s16 costHP = 0;
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SUBSTITUTE); }
     } SCENE {
         maxHP = GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_HP);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SUBSTITUTE, player);
         HP_BAR(player, captureDamage: &costHP);
-        MESSAGE("Wobbuffet put in a substitute!");
+        MESSAGE("Moonkey put in a substitute!");
     }THEN {
         EXPECT_EQ(maxHP / 4, costHP);
     }
@@ -30,9 +30,9 @@ SINGLE_BATTLE_TEST("Substitute creates a Substitute at the cost of 1/4 users max
 SINGLE_BATTLE_TEST("Substitute fails if the user doesn't have enough HP")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SUBSTITUTE); }
     } SCENE {
@@ -44,9 +44,9 @@ SINGLE_BATTLE_TEST("Substitute's HP cost can trigger a berry")
 {
     GIVEN {
         ASSUME(gItemsInfo[ITEM_SITRUS_BERRY].battleUsage == EFFECT_ITEM_RESTORE_HP);
-        PLAYER(SPECIES_WOBBUFFET) { HP(300); Item(ITEM_SITRUS_BERRY); }
+        PLAYER(SPECIES_MOONKEY) { HP(300); Item(ITEM_SITRUS_BERRY); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SUBSTITUTE); }
     } SCENE {
@@ -57,14 +57,14 @@ SINGLE_BATTLE_TEST("Substitute's HP cost can trigger a berry")
 SINGLE_BATTLE_TEST("Substitute's HP cost doesn't trigger effects that trigger on damage taken")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_AIR_BALLOON); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_AIR_BALLOON); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SUBSTITUTE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SUBSTITUTE, player);
-        MESSAGE("Wobbuffet put in a substitute!");
-        NOT MESSAGE("Wobbuffet's Air Balloon popped!");
+        MESSAGE("Moonkey put in a substitute!");
+        NOT MESSAGE("Moonkey's Air Balloon popped!");
     }
 }
 
@@ -72,9 +72,9 @@ SINGLE_BATTLE_TEST("Baton Pass passes Substitutes")
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_BATON_PASS) == EFFECT_BATON_PASS);
-        PLAYER(SPECIES_WOBBUFFET) { MaxHP(400); HP(400); }
+        PLAYER(SPECIES_MOONKEY) { MaxHP(400); HP(400); }
         PLAYER(SPECIES_WYNAUT) { MaxHP(200); HP(200); Defense(999); }
-        OPPONENT(SPECIES_WOBBUFFET) { Attack(1); }
+        OPPONENT(SPECIES_MOONKEY) { Attack(1); }
     } WHEN {
         TURN { MOVE(player, MOVE_SUBSTITUTE); }
         TURN { MOVE(player, MOVE_BATON_PASS); SEND_OUT(player, 1); }

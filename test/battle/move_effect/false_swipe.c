@@ -9,8 +9,8 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("False Swipe always leaves the target with at least 1 HP")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Attack(999); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(100); MaxHP(100); Defense(1); }
+        PLAYER(SPECIES_MOONKEY) { Attack(999); }
+        OPPONENT(SPECIES_MOONKEY) { HP(100); MaxHP(100); Defense(1); }
     } WHEN {
         TURN { MOVE(player, MOVE_FALSE_SWIPE); }
     } SCENE {
@@ -26,14 +26,14 @@ SINGLE_BATTLE_TEST("False Swipe still hits the target if it has 1 HP")
     GIVEN {
         ASSUME(MoveMakesContact(MOVE_FALSE_SWIPE));
         ASSUME(GetItemHoldEffect(ITEM_ROCKY_HELMET) == HOLD_EFFECT_ROCKY_HELMET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); Item(ITEM_ROCKY_HELMET); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { HP(1); Item(ITEM_ROCKY_HELMET); }
     } WHEN {
         TURN { MOVE(player, MOVE_FALSE_SWIPE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FALSE_SWIPE, player);
         HP_BAR(player);
-        MESSAGE("Wobbuffet was hurt by the opposing Wobbuffet's Rocky Helmet!");
+        MESSAGE("Moonkey was hurt by the opposing Moonkey's Rocky Helmet!");
     } THEN {
         EXPECT_EQ(opponent->hp, 1);
     }
@@ -49,8 +49,8 @@ SINGLE_BATTLE_TEST("False Swipe does not reduce its damage when hitting a substi
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_SUBSTITUTE) == EFFECT_SUBSTITUTE);
         ASSUME(!MoveIgnoresSubstitute(MOVE_FALSE_SWIPE));
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(101); MaxHP(400); Speed(2); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { HP(101); MaxHP(400); Speed(2); }
     } WHEN {
         TURN {
             MOVE(opponent, substitute ? MOVE_SUBSTITUTE : MOVE_CELEBRATE);

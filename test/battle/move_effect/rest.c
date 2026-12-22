@@ -9,8 +9,8 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Rest causes the user to fall asleep and restores HP to full")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); MaxHP(300); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { HP(1); MaxHP(300); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_REST); }
     } SCENE {
@@ -24,8 +24,8 @@ SINGLE_BATTLE_TEST("Rest causes the user to fall asleep and restores HP to full"
 SINGLE_BATTLE_TEST("Rest fails if the user is at full HP")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(300); MaxHP(300); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { HP(300); MaxHP(300); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_REST); }
     } SCENE {
@@ -42,7 +42,7 @@ SINGLE_BATTLE_TEST("Rest fails if the user is protected by Leaf Guard")
         ASSUME(GetMoveWeatherType(MOVE_SUNNY_DAY) == BATTLE_WEATHER_SUN);
         ASSUME(B_LEAF_GUARD_PREVENTS_REST >= GEN_5);
         PLAYER(SPECIES_CHIKORITA) { Ability(ABILITY_LEAF_GUARD); HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SUNNY_DAY); MOVE(player, MOVE_REST); }
     } SCENE {
@@ -56,7 +56,7 @@ SINGLE_BATTLE_TEST("Rest fails if the user is protected by Shields Down")
 {
     GIVEN {
         PLAYER(SPECIES_MINIOR_METEOR) { Ability(ABILITY_SHIELDS_DOWN); HP(299); MaxHP(300); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_REST); }
     } SCENE {
@@ -79,7 +79,7 @@ SINGLE_BATTLE_TEST("Rest fails if the user is protected by Electric/Misty Terrai
 
         ASSUME(GetSpeciesType(SPECIES_WYNAUT, 0) != TYPE_FLYING && GetSpeciesType(SPECIES_WYNAUT, 1) != TYPE_FLYING);
         PLAYER(SPECIES_WYNAUT) { HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, move); MOVE(player, MOVE_REST); }
     } SCENE {
@@ -93,7 +93,7 @@ SINGLE_BATTLE_TEST("Rest fails if the user is protected by Sweet Veil")
 {
     GIVEN {
         PLAYER(SPECIES_BOUNSWEET) { Ability(ABILITY_SWEET_VEIL); HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_REST); }
     } SCENE {
@@ -106,10 +106,10 @@ SINGLE_BATTLE_TEST("Rest fails if the user is protected by Sweet Veil")
 DOUBLE_BATTLE_TEST("Rest fails if the user is protected by ally's Sweet Veil")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); }
         PLAYER(SPECIES_BOUNSWEET) { Ability(ABILITY_SWEET_VEIL); }
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_REST); }
     } SCENE {
@@ -123,8 +123,8 @@ SINGLE_BATTLE_TEST("Rest doesn't fail if the user is protected by Safeguard")
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_SAFEGUARD) == EFFECT_SAFEGUARD);
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { HP(1); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SAFEGUARD); }
         TURN { MOVE(player, MOVE_REST); }
@@ -141,7 +141,7 @@ DOUBLE_BATTLE_TEST("Rest doesn't fail if the user is protected by Flower Veil")
         ASSUME(GetSpeciesType(SPECIES_CHIKORITA, 0) == TYPE_GRASS || GetSpeciesType(SPECIES_CHIKORITA, 1) == TYPE_GRASS);
         PLAYER(SPECIES_CHIKORITA) { HP(1); }
         PLAYER(SPECIES_FLORGES) { Ability(ABILITY_FLOWER_VEIL); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_REST); }

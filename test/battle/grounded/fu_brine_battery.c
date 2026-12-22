@@ -12,7 +12,7 @@ SINGLE_BATTLE_TEST("Brine Battery heals 25% and charges when hit by Ice or Water
         ASSUME(GetMoveType(MOVE_ICE_BEAM) == TYPE_ICE);
         ASSUME(GetMoveType(MOVE_SURF) == TYPE_WATER);
         PLAYER(SPECIES_SALTICONDA) { Ability(ABILITY_BRINE_BATTERY); HP(1); MaxHP(100); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, move); }
     } SCENE {
@@ -30,7 +30,7 @@ SINGLE_BATTLE_TEST("Brine Battery doubles only the next Electric move, also when
     GIVEN {
         ASSUME(GetMoveType(MOVE_THUNDER_SHOCK) == TYPE_ELECTRIC);
         PLAYER(SPECIES_SALTICONDA) { Ability(ABILITY_BRINE_BATTERY); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(999); MaxHP(999); }
+        OPPONENT(SPECIES_MOONKEY) { HP(999); MaxHP(999); }
     } WHEN {
         TURN { MOVE(player, MOVE_THUNDER_SHOCK, secondaryEffect: FALSE); }
         TURN { MOVE(opponent, MOVE_SURF); }
@@ -52,7 +52,7 @@ SINGLE_BATTLE_TEST("Brine Battery does not absorb other types")
 {
     GIVEN {
         PLAYER(SPECIES_SALTICONDA) { Ability(ABILITY_BRINE_BATTERY); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_DRAGON_PULSE); }
     } SCENE {

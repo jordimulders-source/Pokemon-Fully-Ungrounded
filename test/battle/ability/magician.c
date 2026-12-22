@@ -7,7 +7,7 @@ SINGLE_BATTLE_TEST("Magician gets self-damage recoil after stealing Life Orb")
         ASSUME(gItemsInfo[ITEM_LIFE_ORB].holdEffect == HOLD_EFFECT_LIFE_ORB);
         ASSUME(GetMoveCategory(MOVE_SCRATCH) != DAMAGE_CATEGORY_STATUS);
         PLAYER(SPECIES_DELPHOX) { Ability(ABILITY_MAGICIAN); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_LIFE_ORB); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_LIFE_ORB); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
         TURN { MOVE(player, MOVE_SCRATCH); }
@@ -15,7 +15,7 @@ SINGLE_BATTLE_TEST("Magician gets self-damage recoil after stealing Life Orb")
         // 1st turn
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         ABILITY_POPUP(player, ABILITY_MAGICIAN);
-        MESSAGE("Delphox stole the opposing Wobbuffet's Life Orb!");
+        MESSAGE("Delphox stole the opposing Moonkey's Life Orb!");
         HP_BAR(player);
         MESSAGE("Delphox lost some of its HP!");
         // 2nd turn - Life Orb recoil happens now
@@ -42,9 +42,9 @@ DOUBLE_BATTLE_TEST("Magician prioritizes opponents over allies among valid targe
     GIVEN {
         ASSUME(GetMoveTarget(MOVE_SURF) == TARGET_FOES_AND_ALLY);
         PLAYER(SPECIES_DELPHOX) { Speed(1); Ability(ABILITY_MAGICIAN); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(playerRightSpeed); Item(ITEM_POKE_BALL); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(opponentLeftSpeed); Item(ITEM_GREAT_BALL); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(opponentRightSpeed); Item(ITEM_ULTRA_BALL); }
+        PLAYER(SPECIES_MOONKEY) { Speed(playerRightSpeed); Item(ITEM_POKE_BALL); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(opponentLeftSpeed); Item(ITEM_GREAT_BALL); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(opponentRightSpeed); Item(ITEM_ULTRA_BALL); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_SURF); }
     } SCENE {
@@ -61,9 +61,9 @@ DOUBLE_BATTLE_TEST("Magician follows Trick Room order when choosing between foe 
         ASSUME(GetMoveTarget(MOVE_SURF) == TARGET_FOES_AND_ALLY);
         ASSUME(GetMoveEffect(MOVE_TRICK_ROOM) == EFFECT_TRICK_ROOM);
         PLAYER(SPECIES_DELPHOX) { Speed(3); Ability(ABILITY_MAGICIAN); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(5); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(4); Item(ITEM_GREAT_BALL); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(2); Item(ITEM_ULTRA_BALL); }
+        PLAYER(SPECIES_MOONKEY) { Speed(5); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(4); Item(ITEM_GREAT_BALL); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(2); Item(ITEM_ULTRA_BALL); }
     } WHEN {
         TURN { MOVE(playerRight, MOVE_TRICK_ROOM); }
         TURN { MOVE(playerLeft, MOVE_SURF); }
@@ -82,9 +82,9 @@ DOUBLE_BATTLE_TEST("Magician can steal from ally if no opponent is a valid targe
     GIVEN {
         ASSUME(GetMoveTarget(MOVE_SURF) == TARGET_FOES_AND_ALLY);
         PLAYER(SPECIES_DELPHOX) { Speed(1); Ability(ABILITY_MAGICIAN); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(2); Item(ITEM_POKE_BALL); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(3); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(4); }
+        PLAYER(SPECIES_MOONKEY) { Speed(2); Item(ITEM_POKE_BALL); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(3); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(4); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_SURF); }
     } SCENE {
@@ -106,9 +106,9 @@ DOUBLE_BATTLE_TEST("Magician is blocked by Sticky Hold unless the target faints"
     GIVEN {
         ASSUME(GetMoveTarget(MOVE_SURF) == TARGET_FOES_AND_ALLY);
         PLAYER(SPECIES_DELPHOX) { Speed(1); Ability(ABILITY_MAGICIAN); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(2); Item(ITEM_POKE_BALL); }
+        PLAYER(SPECIES_MOONKEY) { Speed(2); Item(ITEM_POKE_BALL); }
         OPPONENT(SPECIES_MUK) { Speed(4); HP(stickyHoldTargetFaints ? 1 : 600); Ability(ABILITY_STICKY_HOLD); Item(ITEM_GREAT_BALL); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(3); Item(ITEM_ULTRA_BALL); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(3); Item(ITEM_ULTRA_BALL); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_SURF); }
     } SCENE {
@@ -130,7 +130,7 @@ SINGLE_BATTLE_TEST("Magician does not activate with Fling")
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_FLING) == EFFECT_FLING);
         PLAYER(SPECIES_DELPHOX) { Ability(ABILITY_MAGICIAN); Item(ITEM_PECHA_BERRY); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_POKE_BALL); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_POKE_BALL); }
     } WHEN {
         TURN { MOVE(player, MOVE_FLING); }
     } SCENE {
@@ -147,7 +147,7 @@ SINGLE_BATTLE_TEST("Magician does not activate with Natural Gift")
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_NATURAL_GIFT) == EFFECT_NATURAL_GIFT);
         PLAYER(SPECIES_DELPHOX) { Ability(ABILITY_MAGICIAN); Item(ITEM_PECHA_BERRY); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_POKE_BALL); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_POKE_BALL); }
     } WHEN {
         TURN { MOVE(player, MOVE_NATURAL_GIFT); }
     } SCENE {
@@ -164,7 +164,7 @@ SINGLE_BATTLE_TEST("Magician does not activate with Future Sight or Doom Desire"
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_FUTURE_SIGHT) == EFFECT_FUTURE_SIGHT);
         PLAYER(SPECIES_DELPHOX) { Ability(ABILITY_MAGICIAN); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_POKE_BALL); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_POKE_BALL); }
     } WHEN {
         TURN { MOVE(player, MOVE_FUTURE_SIGHT); }
         TURN {}
@@ -183,7 +183,7 @@ SINGLE_BATTLE_TEST("Magician activates after the last hit of a multi-hit move")
     GIVEN {
         ASSUME(GetMoveStrikeCount(MOVE_DOUBLE_KICK) == 2);
         PLAYER(SPECIES_DELPHOX) { Ability(ABILITY_MAGICIAN); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_POKE_BALL); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_POKE_BALL); }
     } WHEN {
         TURN { MOVE(player, MOVE_DOUBLE_KICK); }
     } SCENE {
@@ -203,7 +203,7 @@ SINGLE_BATTLE_TEST("Magician steals before switching with U-turn")
         ASSUME(GetMoveEffect(MOVE_U_TURN) == EFFECT_HIT_ESCAPE);
         PLAYER(SPECIES_DELPHOX) { Ability(ABILITY_MAGICIAN); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_POKE_BALL); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_POKE_BALL); }
     } WHEN {
         TURN { MOVE(player, MOVE_U_TURN); SEND_OUT(player, 1); }
     } SCENE {
@@ -221,7 +221,7 @@ SINGLE_BATTLE_TEST("Magician does not activate if user faints from Rocky Helmet 
     GIVEN {
         ASSUME(gItemsInfo[ITEM_ROCKY_HELMET].holdEffect == HOLD_EFFECT_ROCKY_HELMET);
         PLAYER(SPECIES_DELPHOX) { HP(1); Ability(ABILITY_MAGICIAN); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_ROCKY_HELMET); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_ROCKY_HELMET); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
@@ -241,13 +241,13 @@ SINGLE_BATTLE_TEST("Magician allows activation of stolen Throat Spray")
         ASSUME(GetItemHoldEffect(ITEM_THROAT_SPRAY) == HOLD_EFFECT_THROAT_SPRAY);
         ASSUME(IsSoundMove(MOVE_HYPER_VOICE));
         PLAYER(SPECIES_DELPHOX) { Ability(ABILITY_MAGICIAN); Item(ITEM_NONE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_THROAT_SPRAY); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_THROAT_SPRAY); }
     } WHEN {
         TURN { MOVE(player, MOVE_HYPER_VOICE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HYPER_VOICE, player);
         ABILITY_POPUP(player, ABILITY_MAGICIAN);
-        MESSAGE("Delphox stole the opposing Wobbuffet's Throat Spray!");
+        MESSAGE("Delphox stole the opposing Moonkey's Throat Spray!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
     } THEN {
         EXPECT_EQ(player->item, ITEM_NONE);

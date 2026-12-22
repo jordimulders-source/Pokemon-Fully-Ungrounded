@@ -7,7 +7,7 @@ SINGLE_BATTLE_TEST("Illusion can only imitate Normal Form terapagos")
     GIVEN {
         PLAYER(SPECIES_ZOROARK) { Moves(MOVE_CELEBRATE); }
         PLAYER(SPECIES_TERAPAGOS) { Moves(MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         //  Zoroark is out, should be normal form Terapagos
         //  Switch to Terapagos which enters Terastal Form
@@ -28,7 +28,7 @@ SINGLE_BATTLE_TEST("Illusion breaks if the target faints")
     GIVEN {
         PLAYER(SPECIES_ZOROARK) { HP(1); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SCRATCH); SEND_OUT(player, 1); }
     } SCENE {
@@ -45,7 +45,7 @@ SINGLE_BATTLE_TEST("Illusion does not break if the attacker faints without takin
         ASSUME(GetMoveEffect(MOVE_FINAL_GAMBIT) == EFFECT_FINAL_GAMBIT);
         PLAYER(SPECIES_ZOROARK) { HP(1); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FINAL_GAMBIT); SEND_OUT(player, 1); }
     } SCENE {
@@ -63,7 +63,7 @@ SINGLE_BATTLE_TEST("Illusion cannot imitate if the user is on the last slot")
     GIVEN {
         PLAYER(SPECIES_WYNAUT);
         PLAYER(SPECIES_ZOROARK);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { SWITCH(player, 1); }
     } THEN {
@@ -75,8 +75,8 @@ SINGLE_BATTLE_TEST("Illusion cannot imitate if the user is on the last slot")
 ONE_VS_TWO_BATTLE_TEST("Illusion works for the second opponent trainer in a battle with two opponent trainers")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT_A(SPECIES_WYNAUT);
         OPPONENT_B(SPECIES_ZOROARK) { Ability(ABILITY_ILLUSION); }
         OPPONENT_B(SPECIES_WYNAUT);
@@ -91,14 +91,14 @@ ONE_VS_TWO_BATTLE_TEST("Illusion works for the second opponent trainer in a batt
 MULTI_BATTLE_TEST("Illusion works when the user's partner and disguise are in the same party slot")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_ZOROARK) { Ability(ABILITY_ILLUSION); }
         PLAYER(SPECIES_WYNAUT);
-        PARTNER(SPECIES_WOBBUFFET);
-        PARTNER(SPECIES_WOBBUFFET);
-        PARTNER(SPECIES_WOBBUFFET);
-        OPPONENT_A(SPECIES_WOBBUFFET);
-        OPPONENT_B(SPECIES_WOBBUFFET);
+        PARTNER(SPECIES_MOONKEY);
+        PARTNER(SPECIES_MOONKEY);
+        PARTNER(SPECIES_MOONKEY);
+        OPPONENT_A(SPECIES_MOONKEY);
+        OPPONENT_B(SPECIES_MOONKEY);
     } WHEN {
         TURN { SWITCH(playerRight, 2); }
         TURN { SWITCH(playerLeft, 1); }
@@ -128,7 +128,7 @@ SINGLE_BATTLE_TEST("Illusion breaks if affected by Gastro Acid")
         ASSUME(GetMoveEffect(MOVE_GASTRO_ACID) == EFFECT_GASTRO_ACID);
         PLAYER(SPECIES_ZOROARK);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_GASTRO_ACID); }
     } SCENE {
@@ -143,7 +143,7 @@ SINGLE_BATTLE_TEST("Illusion breaks if user loses Illusion due to Worry Seed")
         ASSUME(GetMoveEffect(MOVE_WORRY_SEED) == EFFECT_OVERWRITE_ABILITY);
         PLAYER(SPECIES_ZOROARK);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_WORRY_SEED); }
     } SCENE {
@@ -157,7 +157,7 @@ SINGLE_BATTLE_TEST("Illusion breaks when hit through a substitute")
     GIVEN {
         WITH_CONFIG(B_INFILTRATOR_SUBSTITUTE, GEN_6);
         PLAYER(SPECIES_DRAGAPULT) { Ability(ABILITY_INFILTRATOR); Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(2); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(2); }
         OPPONENT(SPECIES_ZOROARK) { Speed(2); }
         OPPONENT(SPECIES_WYNAUT) { Speed(2); }
     } WHEN {
@@ -175,7 +175,7 @@ SINGLE_BATTLE_TEST("Illusion does not break if indirect damage causes the user t
     GIVEN {
         PLAYER(SPECIES_ZOROARK) { HP(1); Status1(STATUS1_POISON); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { SEND_OUT(player, 1); }
     } SCENE {

@@ -17,7 +17,7 @@ SINGLE_BATTLE_TEST("Malambo raises the user's Speed by one stage")
 {
     GIVEN {
         PLAYER(SPECIES_LUDICOLO_GAUCHO) { Ability(ABILITY_INTIMIDATE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_MALAMBO); }
     } SCENE {
@@ -34,8 +34,8 @@ DOUBLE_BATTLE_TEST("Malambo is copied by Dancer")
     GIVEN {
         PLAYER(SPECIES_LUDICOLO_GAUCHO) { Ability(ABILITY_INTIMIDATE); }
         PLAYER(SPECIES_LUDICOLO_GAUCHO) { Ability(ABILITY_DANCER); }
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_MALAMBO, target: opponentLeft); }
     } SCENE {

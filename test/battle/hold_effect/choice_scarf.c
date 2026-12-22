@@ -17,8 +17,8 @@ SINGLE_BATTLE_TEST("Choice Scarf boosts Speed by 50%")
     PARAMETRIZE { item = ITEM_CHOICE_SCARF; opponentSpeed = 151; playerFirst = FALSE; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(100); Item(item); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(opponentSpeed); }
+        PLAYER(SPECIES_MOONKEY) { Speed(100); Item(item); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(opponentSpeed); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); MOVE(opponent, MOVE_SCRATCH); }
     } SCENE {
@@ -49,8 +49,8 @@ SINGLE_BATTLE_TEST("Choice Scarf forces Struggle when its locked move becomes un
         ASSUME(GetMoveEffect(MOVE_TAUNT) == EFFECT_TAUNT);
         ASSUME(GetMoveEffect(MOVE_TORMENT) == EFFECT_TORMENT);
         ASSUME(GetMoveEffect(MOVE_DISABLE) == EFFECT_DISABLE);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(2); Item(ITEM_CHOICE_SCARF); Moves(selectedMove); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(2); Item(ITEM_CHOICE_SCARF); Moves(selectedMove); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         TURN { MOVE(player, selectedMove); MOVE(opponent, restrictingMove); }
         TURN { FORCED_MOVE(player); }
@@ -69,8 +69,8 @@ SINGLE_BATTLE_TEST("Magic Room and Embargo remove Choice Scarf's move lock")
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_MAGIC_ROOM) == EFFECT_MAGIC_ROOM);
         ASSUME(GetMoveEffect(MOVE_EMBARGO) == EFFECT_EMBARGO);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(2); Item(ITEM_CHOICE_SCARF); Moves(MOVE_SCRATCH, MOVE_WATER_GUN); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(2); Item(ITEM_CHOICE_SCARF); Moves(MOVE_SCRATCH, MOVE_WATER_GUN); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); MOVE(opponent, setupMove); }
         TURN { MOVE(player, MOVE_WATER_GUN); }

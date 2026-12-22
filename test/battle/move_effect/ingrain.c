@@ -9,14 +9,14 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Ingrain fails if already rooted")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_INGRAIN); }
         TURN { MOVE(player, MOVE_INGRAIN); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_INGRAIN, player);
-        MESSAGE("Wobbuffet planted its roots!");
+        MESSAGE("Moonkey planted its roots!");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_INGRAIN, player);
         MESSAGE("But it failed!");
     }
@@ -25,8 +25,8 @@ SINGLE_BATTLE_TEST("Ingrain fails if already rooted")
 SINGLE_BATTLE_TEST("Ingrain restores 1/16th HP at the end of turn")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(50); MaxHP(128); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { HP(50); MaxHP(128); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_INGRAIN); }
     } SCENE {
@@ -45,8 +45,8 @@ SINGLE_BATTLE_TEST("Ingrain restores 30% more HP when holding Big Root")
 
     GIVEN {
         ASSUME(gItemsInfo[ITEM_BIG_ROOT].holdEffect == HOLD_EFFECT_BIG_ROOT);
-        PLAYER(SPECIES_WOBBUFFET) { HP(50); MaxHP(128); Item(item); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { HP(50); MaxHP(128); Item(item); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_INGRAIN); }
     } SCENE {
@@ -60,8 +60,8 @@ SINGLE_BATTLE_TEST("Ingrain can be used under Heal Block but will not heal the u
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_HEAL_BLOCK) == EFFECT_HEAL_BLOCK);
-        PLAYER(SPECIES_WOBBUFFET) { HP(50); MaxHP(128); Speed(50); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
+        PLAYER(SPECIES_MOONKEY) { HP(50); MaxHP(128); Speed(50); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_HEAL_BLOCK); MOVE(player, MOVE_INGRAIN); }
     } SCENE {
@@ -74,9 +74,9 @@ SINGLE_BATTLE_TEST("Ingrain can be used under Heal Block but will not heal the u
 SINGLE_BATTLE_TEST("Ingrain prevents regular switching out")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_INGRAIN); }
     } SCENE {
@@ -91,9 +91,9 @@ SINGLE_BATTLE_TEST("Ingrain does not prevent switching out with Flip Turn")
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_FLIP_TURN) == EFFECT_HIT_ESCAPE);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_INGRAIN, MOVE_FLIP_TURN); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_INGRAIN, MOVE_FLIP_TURN); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_INGRAIN); }
         TURN { MOVE(player, MOVE_FLIP_TURN); SEND_OUT(player, 1); }
@@ -111,9 +111,9 @@ SINGLE_BATTLE_TEST("Ingrain's effect is passed by Baton Pass")
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_BATON_PASS) == EFFECT_BATON_PASS);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_INGRAIN, MOVE_BATON_PASS); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_INGRAIN, MOVE_BATON_PASS); }
         PLAYER(SPECIES_WYNAUT) { HP(50); MaxHP(128); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_INGRAIN); }
         TURN { MOVE(player, MOVE_BATON_PASS); SEND_OUT(player, 1); }
@@ -144,9 +144,9 @@ SINGLE_BATTLE_TEST("Ingrain prevents Red Card and forced switch moves from switc
         ASSUME(GetMoveEffect(MOVE_DRAGON_TAIL) == EFFECT_HIT_SWITCH_TARGET);
         ASSUME(GetMoveEffect(MOVE_CIRCLE_THROW) == EFFECT_HIT_SWITCH_TARGET);
         ASSUME(gItemsInfo[ITEM_RED_CARD].holdEffect == HOLD_EFFECT_RED_CARD);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(redCard ? ITEM_RED_CARD : ITEM_NONE); }
+        OPPONENT(SPECIES_MOONKEY) { Item(redCard ? ITEM_RED_CARD : ITEM_NONE); }
     } WHEN {
         TURN { MOVE(player, MOVE_INGRAIN); }
         if (redCard)
@@ -160,7 +160,7 @@ SINGLE_BATTLE_TEST("Ingrain prevents Red Card and forced switch moves from switc
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
         }
     } THEN {
-        EXPECT_EQ(player->species, SPECIES_WOBBUFFET);
+        EXPECT_EQ(player->species, SPECIES_MOONKEY);
         if (redCard)
             EXPECT_EQ(opponent->item, ITEM_NONE);
     }

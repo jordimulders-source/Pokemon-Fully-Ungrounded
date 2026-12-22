@@ -14,17 +14,17 @@ SINGLE_BATTLE_TEST("Strength Sap lowers Attack by 1 and restores HP based on tar
     PARAMETRIZE { atkStat = 50; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(200); }
-        OPPONENT(SPECIES_WOBBUFFET) { Attack(atkStat); }
+        PLAYER(SPECIES_MOONKEY) { HP(200); }
+        OPPONENT(SPECIES_MOONKEY) { Attack(atkStat); }
     } WHEN {
         TURN { MOVE(player, MOVE_STRENGTH_SAP); }
     } SCENE {
-        MESSAGE("Wobbuffet used Strength Sap!");
+        MESSAGE("Moonkey used Strength Sap!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STRENGTH_SAP, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Wobbuffet's Attack fell!");
+        MESSAGE("The opposing Moonkey's Attack fell!");
         HP_BAR(player, captureDamage: &results[i].hp);
-        MESSAGE("The opposing Wobbuffet had its energy drained!");
+        MESSAGE("The opposing Moonkey had its energy drained!");
     } THEN {
         EXPECT_EQ(results[i].hp * -1, atkStat);
     }
@@ -39,20 +39,20 @@ SINGLE_BATTLE_TEST("Strength Sap works exactly the same when attacker is behind 
     PARAMETRIZE { atkStat = 50; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(200); }
-        OPPONENT(SPECIES_WOBBUFFET) { Attack(atkStat); }
+        PLAYER(SPECIES_MOONKEY) { HP(200); }
+        OPPONENT(SPECIES_MOONKEY) { Attack(atkStat); }
     } WHEN {
         TURN { MOVE(player, MOVE_SUBSTITUTE); }
         TURN { MOVE(player, MOVE_STRENGTH_SAP); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SUBSTITUTE, player);
-        MESSAGE("Wobbuffet used Strength Sap!");
+        MESSAGE("Moonkey used Strength Sap!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STRENGTH_SAP, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Wobbuffet's Attack fell!");
+        MESSAGE("The opposing Moonkey's Attack fell!");
         HP_BAR(player, captureDamage: &results[i].hp);
-        NOT MESSAGE("The substitute took damage for the opposing Wobbuffet!");
-        MESSAGE("The opposing Wobbuffet had its energy drained!");
+        NOT MESSAGE("The substitute took damage for the opposing Moonkey!");
+        MESSAGE("The opposing Moonkey had its energy drained!");
     } THEN {
         EXPECT_EQ(results[i].hp * -1, atkStat);
     }
@@ -71,8 +71,8 @@ SINGLE_BATTLE_TEST("Strength Sap lowers Attack by 1 and restores HP based on tar
     GIVEN {
         ASSUME_STAT_CHANGE(MOVE_WORK_UP, attack: +1, spAtk: +1);
         ASSUME_STAT_CHANGE(MOVE_GROWL, attack: -1);
-        PLAYER(SPECIES_WOBBUFFET) { HP(50); }
-        OPPONENT(SPECIES_WOBBUFFET) { Attack(60); }
+        PLAYER(SPECIES_MOONKEY) { HP(50); }
+        OPPONENT(SPECIES_MOONKEY) { Attack(60); }
     } WHEN {
         if (statStage > DEFAULT_STAT_STAGE) { // +
             for (j = statStage; j > DEFAULT_STAT_STAGE; j--) {
@@ -94,12 +94,12 @@ SINGLE_BATTLE_TEST("Strength Sap lowers Attack by 1 and restores HP based on tar
                 ANIMATION(ANIM_TYPE_MOVE, MOVE_GROWL, player);
             }
         }
-        MESSAGE("Wobbuffet used Strength Sap!");
+        MESSAGE("Moonkey used Strength Sap!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STRENGTH_SAP, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Wobbuffet's Attack fell!");
+        MESSAGE("The opposing Moonkey's Attack fell!");
         HP_BAR(player, captureDamage: &results[i].hp);
-        MESSAGE("The opposing Wobbuffet had its energy drained!");
+        MESSAGE("The opposing Moonkey had its energy drained!");
     } THEN {
         if (statStage < DEFAULT_STAT_STAGE) {
             EXPECT_EQ(results[i].hp * -1, (60 * gStatStageRatios[statStage + 1][0] / gStatStageRatios[statStage + 1][1]));
@@ -118,8 +118,8 @@ SINGLE_BATTLE_TEST("Strength Sap fails if target is at -6 Atk")
 {
     GIVEN {
         ASSUME_STAT_CHANGE(MOVE_CHARM, attack: -2);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_CHARM); }
         TURN { MOVE(player, MOVE_CHARM); }
@@ -129,15 +129,15 @@ SINGLE_BATTLE_TEST("Strength Sap fails if target is at -6 Atk")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CHARM, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CHARM, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CHARM, player);
-        MESSAGE("Wobbuffet used Strength Sap!");
+        MESSAGE("Moonkey used Strength Sap!");
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_STRENGTH_SAP, player);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-            MESSAGE("The opposing Wobbuffet's Attack fell!");
+            MESSAGE("The opposing Moonkey's Attack fell!");
             HP_BAR(player);
-            MESSAGE("The opposing Wobbuffet had its energy drained!");
+            MESSAGE("The opposing Moonkey had its energy drained!");
         }
-        MESSAGE("The opposing Wobbuffet's Attack won't go any lower!");
+        MESSAGE("The opposing Moonkey's Attack won't go any lower!");
     }
 }
 
@@ -145,7 +145,7 @@ SINGLE_BATTLE_TEST("Strength Sap will restore HP if target has Contrary and is a
 {
     GIVEN {
         ASSUME_STAT_CHANGE(MOVE_CHARM, attack: -2);
-        PLAYER(SPECIES_WOBBUFFET) { MaxHP(300); HP(1); }
+        PLAYER(SPECIES_MOONKEY) { MaxHP(300); HP(1); }
         OPPONENT(SPECIES_SNIVY) { Ability(ABILITY_CONTRARY); Attack(50); }
     } WHEN {
         TURN { MOVE(player, MOVE_CHARM); }
@@ -171,17 +171,17 @@ SINGLE_BATTLE_TEST("Strength Sap restores more HP if Big Root is held", s16 hp)
 
     GIVEN {
         ASSUME(gItemsInfo[ITEM_BIG_ROOT].holdEffect == HOLD_EFFECT_BIG_ROOT);
-        PLAYER(SPECIES_WOBBUFFET) { HP(200); Item(item); }
-        OPPONENT(SPECIES_WOBBUFFET) { Attack(100); }
+        PLAYER(SPECIES_MOONKEY) { HP(200); Item(item); }
+        OPPONENT(SPECIES_MOONKEY) { Attack(100); }
     } WHEN {
         TURN { MOVE(player, MOVE_STRENGTH_SAP); }
     } SCENE {
-        MESSAGE("Wobbuffet used Strength Sap!");
+        MESSAGE("Moonkey used Strength Sap!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STRENGTH_SAP, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Wobbuffet's Attack fell!");
+        MESSAGE("The opposing Moonkey's Attack fell!");
         HP_BAR(player, captureDamage: &results[i].hp);
-        MESSAGE("The opposing Wobbuffet had its energy drained!");
+        MESSAGE("The opposing Moonkey had its energy drained!");
     } FINALLY {
         EXPECT_GT(abs(results[1].hp), abs(results[0].hp));
     }
@@ -235,8 +235,8 @@ SINGLE_BATTLE_TEST("Strength Sap fails if Heal Block applies")
 {
     GIVEN {
         ASSUME(B_HEAL_BLOCKING >= GEN_6);
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { HP(1); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_HEAL_BLOCK); MOVE(player, MOVE_STRENGTH_SAP); }
     } SCENE {
@@ -254,22 +254,22 @@ SINGLE_BATTLE_TEST("Strength Sap will drain users HP if target has Liquid Ooze")
     PARAMETRIZE { atkStat = 490; } // Checks that attacker can faint with no problems.
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_TENTACOOL) { Attack(atkStat); Ability(ABILITY_LIQUID_OOZE); }
     } WHEN {
         TURN { MOVE(player, MOVE_STRENGTH_SAP); if (atkStat == 490) { SEND_OUT(player, 1); } }
     } SCENE {
-        MESSAGE("Wobbuffet used Strength Sap!");
+        MESSAGE("Moonkey used Strength Sap!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STRENGTH_SAP, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
         MESSAGE("The opposing Tentacool's Attack fell!");
         ABILITY_POPUP(opponent, ABILITY_LIQUID_OOZE);
         HP_BAR(player, captureDamage: &lostHp);
-        MESSAGE("Wobbuffet sucked up the liquid ooze!");
+        MESSAGE("Moonkey sucked up the liquid ooze!");
         if (atkStat >= 490) {
-            MESSAGE("Wobbuffet fainted!");
-            SEND_IN_MESSAGE("Wobbuffet");
+            MESSAGE("Moonkey fainted!");
+            SEND_IN_MESSAGE("Moonkey");
         }
     } THEN {
         EXPECT_EQ(lostHp, atkStat);
@@ -279,8 +279,8 @@ SINGLE_BATTLE_TEST("Strength Sap will drain users HP if target has Liquid Ooze")
 SINGLE_BATTLE_TEST("Strength Sap fails if move missed")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_BRIGHT_POWDER); };
+        PLAYER(SPECIES_MOONKEY) { HP(1); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_BRIGHT_POWDER); };
     } WHEN {
         TURN {  MOVE(player, MOVE_STRENGTH_SAP, hit: FALSE); }
     } SCENE {

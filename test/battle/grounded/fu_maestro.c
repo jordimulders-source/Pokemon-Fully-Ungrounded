@@ -15,7 +15,7 @@ SINGLE_BATTLE_TEST("Maestro makes sound moves use Attack instead of Sp. Atk", s1
         ASSUME(IsSoundMove(MOVE_HYPER_VOICE));
         ASSUME(!IsSoundMove(MOVE_SWIFT));
         PLAYER(SPECIES_KRICKESTRO) { Ability(ability); Attack(200); SpAttack(100); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, move); }
     } SCENE {
@@ -33,7 +33,7 @@ SINGLE_BATTLE_TEST("Maestro uses the Attack stages for sound moves", s16 damage)
     PARAMETRIZE { dance = TRUE; }
     GIVEN {
         PLAYER(SPECIES_KRICKESTRO) { Ability(ABILITY_MAESTRO); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, dance ? MOVE_SWORDS_DANCE : MOVE_CELEBRATE); }
         TURN { MOVE(player, MOVE_HYPER_VOICE); }

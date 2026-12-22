@@ -10,13 +10,13 @@ SINGLE_BATTLE_TEST("Sappy Seed can seed the target")
 {
     GIVEN {
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SAPPY_SEED); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SAPPY_SEED, player);
-        MESSAGE("The opposing Wobbuffet was seeded!");
-        MESSAGE("The opposing Wobbuffet's health is sapped by Leech Seed!");
+        MESSAGE("The opposing Moonkey was seeded!");
+        MESSAGE("The opposing Moonkey's health is sapped by Leech Seed!");
     }
 }
 
@@ -24,7 +24,7 @@ SINGLE_BATTLE_TEST("Sappy Seed is not going to seed the target if it fails")
 {
     GIVEN {
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {
             MOVE(opponent, MOVE_SAND_ATTACK);
@@ -33,8 +33,8 @@ SINGLE_BATTLE_TEST("Sappy Seed is not going to seed the target if it fails")
     } SCENE {
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SAPPY_SEED, player);
-            MESSAGE("The opposing Wobbuffet was seeded!");
-            MESSAGE("The opposing Wobbuffet's health is sapped by Leech Seed!");
+            MESSAGE("The opposing Moonkey was seeded!");
+            MESSAGE("The opposing Moonkey's health is sapped by Leech Seed!");
         }
     }
 }

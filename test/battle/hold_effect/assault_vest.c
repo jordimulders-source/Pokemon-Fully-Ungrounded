@@ -15,8 +15,8 @@ SINGLE_BATTLE_TEST("Assault Vest boosts Sp. Def by 50%", s16 damage)
 
     GIVEN {
         ASSUME(GetMoveCategory(MOVE_WATER_GUN) == DAMAGE_CATEGORY_SPECIAL);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); Item(item); Moves(MOVE_SCRATCH); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(2); Moves(MOVE_WATER_GUN); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); Item(item); Moves(MOVE_SCRATCH); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(2); Moves(MOVE_WATER_GUN); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); MOVE(opponent, MOVE_WATER_GUN); }
     } SCENE {
@@ -40,8 +40,8 @@ SINGLE_BATTLE_TEST("A Pokémon that receives an Assault Vest through Trick or Sw
         ASSUME(GetMoveEffect(MOVE_TRICK) == EFFECT_TRICK);
         ASSUME(GetMoveEffect(MOVE_SWITCHEROO) == EFFECT_TRICK);
         ASSUME(GetMoveEffect(MOVE_ENCORE) == EFFECT_ENCORE);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); Moves(transferMove, MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(2); Item(ITEM_ASSAULT_VEST); Moves(MOVE_ENCORE, MOVE_SCRATCH); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); Moves(transferMove, MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(2); Item(ITEM_ASSAULT_VEST); Moves(MOVE_ENCORE, MOVE_SCRATCH); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SCRATCH); MOVE(player, transferMove); }
         TURN { MOVE(opponent, MOVE_ENCORE); FORCED_MOVE(player); }
@@ -66,9 +66,9 @@ DOUBLE_BATTLE_TEST("A Pokémon that receives an Assault Vest through Trick or Sw
         ASSUME(GetMoveEffect(MOVE_SWITCHEROO) == EFFECT_TRICK);
         ASSUME(GetMoveEffect(MOVE_INSTRUCT) == EFFECT_INSTRUCT);
         ASSUME(!IsMoveInstructBanned(transferMove));
-        PLAYER(SPECIES_WOBBUFFET) { Speed(30); Moves(transferMove, MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Speed(30); Moves(transferMove, MOVE_CELEBRATE); }
         PLAYER(SPECIES_WYNAUT) { Speed(20); Moves(MOVE_INSTRUCT, MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(10); Item(ITEM_ASSAULT_VEST); Moves(MOVE_SCRATCH); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(10); Item(ITEM_ASSAULT_VEST); Moves(MOVE_SCRATCH); }
         OPPONENT(SPECIES_WYNAUT) { Speed(5); }
     } WHEN {
         TURN { MOVE(playerLeft, transferMove, target: opponentLeft); MOVE(playerRight, MOVE_INSTRUCT, target: playerLeft); MOVE(opponentLeft, MOVE_SCRATCH, target: playerLeft); }
@@ -85,11 +85,11 @@ DOUBLE_BATTLE_TEST("A Pokémon that receives an Assault Vest through Trick or Sw
 SINGLE_BATTLE_TEST("Assault Vest forces Struggle after the holder exhausts its only damaging move")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) {
+        PLAYER(SPECIES_MOONKEY) {
             Item(ITEM_ASSAULT_VEST);
             MovesWithPP({MOVE_SCRATCH, 1}, {MOVE_CELEBRATE, 10}, {MOVE_GROWL, 10}, {MOVE_SPLASH, 10});
         }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
         TURN { FORCED_MOVE(player); }
@@ -103,8 +103,8 @@ SINGLE_BATTLE_TEST("Assault Vest forces Struggle when Torment blocks the holder'
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_TORMENT) == EFFECT_TORMENT);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(2); Item(ITEM_ASSAULT_VEST); Moves(MOVE_SCRATCH, MOVE_CELEBRATE, MOVE_GROWL, MOVE_SPLASH); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(2); Item(ITEM_ASSAULT_VEST); Moves(MOVE_SCRATCH, MOVE_CELEBRATE, MOVE_GROWL, MOVE_SPLASH); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); MOVE(opponent, MOVE_TORMENT); }
         TURN { FORCED_MOVE(player); }

@@ -9,8 +9,8 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Geomancy does not boost stats on first turn")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_GEOMANCY); }
     } SCENE {
@@ -26,8 +26,8 @@ SINGLE_BATTLE_TEST("Geomancy does not boost stats on first turn")
 SINGLE_BATTLE_TEST("Geomancy takes 2 turns to increase Sp. Atk, Sp. Def and Speed by 2 stages")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_GEOMANCY); }
         TURN { SKIP_TURN(player); }
@@ -46,8 +46,8 @@ SINGLE_BATTLE_TEST("Geomancy takes 2 turns to increase Sp. Atk, Sp. Def and Spee
 SINGLE_BATTLE_TEST("Geomancy only takes 1 turn when holding Power Herb")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_POWER_HERB); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_POWER_HERB); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_GEOMANCY); }
     } SCENE {
@@ -65,8 +65,8 @@ SINGLE_BATTLE_TEST("Geomancy fails on the second turn if the user falls for Taun
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_TAUNT) == EFFECT_TAUNT);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_GEOMANCY); MOVE(opponent, MOVE_TAUNT); }
         TURN { SKIP_TURN(player); }

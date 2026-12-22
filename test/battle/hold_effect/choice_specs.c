@@ -15,8 +15,8 @@ SINGLE_BATTLE_TEST("Choice Specs boost special damage by 50%", s16 damage)
 
     GIVEN {
         ASSUME(GetMoveCategory(MOVE_WATER_GUN) == DAMAGE_CATEGORY_SPECIAL);
-        PLAYER(SPECIES_WOBBUFFET) { Item(item); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(item); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_WATER_GUN); }
     } SCENE {
@@ -40,8 +40,8 @@ SINGLE_BATTLE_TEST("Choice Specs force Struggle when their locked move becomes u
         ASSUME(GetMoveEffect(MOVE_TAUNT) == EFFECT_TAUNT);
         ASSUME(GetMoveEffect(MOVE_TORMENT) == EFFECT_TORMENT);
         ASSUME(GetMoveEffect(MOVE_DISABLE) == EFFECT_DISABLE);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(2); Item(ITEM_CHOICE_SPECS); Moves(selectedMove); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(2); Item(ITEM_CHOICE_SPECS); Moves(selectedMove); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         TURN { MOVE(player, selectedMove); MOVE(opponent, restrictingMove); }
         TURN { FORCED_MOVE(player); }
@@ -60,8 +60,8 @@ SINGLE_BATTLE_TEST("Magic Room and Embargo remove Choice Specs' move lock")
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_MAGIC_ROOM) == EFFECT_MAGIC_ROOM);
         ASSUME(GetMoveEffect(MOVE_EMBARGO) == EFFECT_EMBARGO);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(2); Item(ITEM_CHOICE_SPECS); Moves(MOVE_SCRATCH, MOVE_WATER_GUN); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(2); Item(ITEM_CHOICE_SPECS); Moves(MOVE_SCRATCH, MOVE_WATER_GUN); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); MOVE(opponent, setupMove); }
         TURN { MOVE(player, MOVE_WATER_GUN); }

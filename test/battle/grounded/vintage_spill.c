@@ -9,23 +9,23 @@ SINGLE_BATTLE_TEST("Vintage Spill confuses the target 50% of the time on the fir
     GIVEN {
         ASSUME(MoveHasAdditionalEffect(MOVE_VINTAGE_SPILL, MOVE_EFFECT_CONFUSION) == TRUE);
         ASSUME(GetMovePower(MOVE_VINTAGE_SPILL) == 60);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_VINTAGE_SPILL); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_VINTAGE_SPILL, player);
         HP_BAR(opponent);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_CONFUSION, opponent);
-        MESSAGE("The opposing Wobbuffet became confused!");
+        MESSAGE("The opposing Moonkey became confused!");
     }
 }
 
 SINGLE_BATTLE_TEST("Vintage Spill always confuses from the second hit on, even with other moves in between")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_VINTAGE_SPILL, WITH_RNG(RNG_SECONDARY_EFFECT, FALSE)); }
         TURN { MOVE(player, MOVE_CELEBRATE); }
@@ -38,7 +38,7 @@ SINGLE_BATTLE_TEST("Vintage Spill always confuses from the second hit on, even w
         ANIMATION(ANIM_TYPE_MOVE, MOVE_VINTAGE_SPILL, player);
         HP_BAR(opponent);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_CONFUSION, opponent);
-        MESSAGE("The opposing Wobbuffet became confused!");
+        MESSAGE("The opposing Moonkey became confused!");
     }
 }
 
@@ -46,8 +46,8 @@ SINGLE_BATTLE_TEST("Vintage Spill's confusion chance resets when the target swit
 {
     PASSES_RANDOMLY(50, 100, RNG_SECONDARY_EFFECT);
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(player, MOVE_VINTAGE_SPILL, WITH_RNG(RNG_SECONDARY_EFFECT, FALSE)); }
@@ -59,6 +59,6 @@ SINGLE_BATTLE_TEST("Vintage Spill's confusion chance resets when the target swit
         ANIMATION(ANIM_TYPE_MOVE, MOVE_VINTAGE_SPILL, player);
         HP_BAR(opponent);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_CONFUSION, opponent);
-        MESSAGE("The opposing Wobbuffet became confused!");
+        MESSAGE("The opposing Moonkey became confused!");
     }
 }

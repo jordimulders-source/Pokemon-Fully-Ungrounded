@@ -10,30 +10,30 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Axe Kick confuses the target")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_AXE_KICK); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_AXE_KICK, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_CONFUSION, opponent);
-        MESSAGE("The opposing Wobbuffet became confused!");
+        MESSAGE("The opposing Moonkey became confused!");
     }
 }
 
 SINGLE_BATTLE_TEST("Axe Kick deals damage half the hp to user if def battler protected")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_PROTECT); MOVE(player, MOVE_AXE_KICK); }
     } SCENE {
         s32 maxHP = GetMonData(&PLAYER_PARTY[0], MON_DATA_MAX_HP);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PROTECT, opponent);
-        MESSAGE("The opposing Wobbuffet protected itself!");
-        MESSAGE("The opposing Wobbuffet protected itself!");
-        MESSAGE("Wobbuffet kept going and crashed!");
+        MESSAGE("The opposing Moonkey protected itself!");
+        MESSAGE("The opposing Moonkey protected itself!");
+        MESSAGE("Moonkey kept going and crashed!");
         HP_BAR(player, hp: maxHP / 2);
     }
 }
@@ -41,15 +41,15 @@ SINGLE_BATTLE_TEST("Axe Kick deals damage half the hp to user if def battler pro
 SINGLE_BATTLE_TEST("Axe Kick deals damage half the hp to user if it fails")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_AXE_KICK, hit: FALSE); }
     } SCENE {
         s32 maxHP = GetMonData(&PLAYER_PARTY[0], MON_DATA_MAX_HP);
-        MESSAGE("Wobbuffet used Axe Kick!");
-        MESSAGE("The opposing Wobbuffet avoided the attack!");
-        MESSAGE("Wobbuffet kept going and crashed!");
+        MESSAGE("Moonkey used Axe Kick!");
+        MESSAGE("The opposing Moonkey avoided the attack!");
+        MESSAGE("Moonkey kept going and crashed!");
         HP_BAR(player, hp: maxHP / 2);
     }
 }
@@ -64,13 +64,13 @@ SINGLE_BATTLE_TEST("Axe Kick still deals crash damage when boosted by Sheer Forc
     GIVEN {
         ASSUME(MoveIsAffectedBySheerForce(MOVE_AXE_KICK));
         PLAYER(SPECIES_TAUROS) { Ability(ability); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_AXE_KICK, hit: FALSE); }
     } SCENE {
         s32 maxHP = GetMonData(&PLAYER_PARTY[0], MON_DATA_MAX_HP);
         MESSAGE("Tauros used Axe Kick!");
-        MESSAGE("The opposing Wobbuffet avoided the attack!");
+        MESSAGE("The opposing Moonkey avoided the attack!");
         MESSAGE("Tauros kept going and crashed!");
         HP_BAR(player, hp: maxHP / 2);
     }

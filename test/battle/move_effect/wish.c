@@ -14,7 +14,7 @@ SINGLE_BATTLE_TEST("Wish restores 50% of the user's HP when not switching")
     GIVEN {
         WITH_CONFIG(B_WISH_HP_SOURCE, config);
         PLAYER(SPECIES_WYNAUT) { HP(50); MaxHP(100); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_WISH); }
         TURN {}
@@ -32,18 +32,18 @@ SINGLE_BATTLE_TEST("Wish restores 50% of the user's HP when switching (Gen5+)")
     GIVEN {
         WITH_CONFIG(B_WISH_HP_SOURCE, GEN_5);
         PLAYER(SPECIES_WYNAUT) { HP(50); MaxHP(100); }
-        PLAYER(SPECIES_WOBBUFFET) { HP(100); MaxHP(200); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { HP(100); MaxHP(200); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_WISH); }
         TURN { SWITCH(player, 1); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_WISH, player);
         SWITCH_OUT_MESSAGE("Wynaut");
-        SEND_IN_MESSAGE("Wobbuffet");
+        SEND_IN_MESSAGE("Moonkey");
         MESSAGE("Wynaut's wish came true!");
         HP_BAR(player, damage: -50);
-        MESSAGE("Wobbuffet's HP was restored.");
+        MESSAGE("Moonkey's HP was restored.");
     }
 }
 
@@ -52,26 +52,26 @@ SINGLE_BATTLE_TEST("Wish restores 50% of the recipient's HP when switching (Gen3
     GIVEN {
         WITH_CONFIG(B_WISH_HP_SOURCE, GEN_4);
         PLAYER(SPECIES_WYNAUT) { HP(50); MaxHP(100); }
-        PLAYER(SPECIES_WOBBUFFET) { HP(100); MaxHP(200); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { HP(100); MaxHP(200); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_WISH); }
         TURN { SWITCH(player, 1); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_WISH, player);
         SWITCH_OUT_MESSAGE("Wynaut");
-        SEND_IN_MESSAGE("Wobbuffet");
+        SEND_IN_MESSAGE("Moonkey");
         MESSAGE("Wynaut's wish came true!");
         HP_BAR(player, damage: -100);
-        MESSAGE("Wobbuffet's HP was restored.");
+        MESSAGE("Moonkey's HP was restored.");
     }
 }
 
 SINGLE_BATTLE_TEST("Wish heals the user at the end of the next turn")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_WISH); MOVE(opponent, MOVE_POUND); }
         TURN {}
@@ -81,7 +81,7 @@ SINGLE_BATTLE_TEST("Wish heals the user at the end of the next turn")
         HP_BAR(player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
-        MESSAGE("Wobbuffet's wish came true!");
+        MESSAGE("Moonkey's wish came true!");
         HP_BAR(player);
     }
 }
@@ -89,8 +89,8 @@ SINGLE_BATTLE_TEST("Wish heals the user at the end of the next turn")
 SINGLE_BATTLE_TEST("Wish is blocked by Heal Block")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_WISH); MOVE(opponent, MOVE_POUND); }
         TURN { MOVE(opponent, MOVE_HEAL_BLOCK); }
@@ -100,7 +100,7 @@ SINGLE_BATTLE_TEST("Wish is blocked by Heal Block")
         HP_BAR(player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HEAL_BLOCK, opponent);
-        MESSAGE("Wobbuffet was prevented from healing!");
+        MESSAGE("Moonkey was prevented from healing!");
         NOT HP_BAR(player);
     }
 }

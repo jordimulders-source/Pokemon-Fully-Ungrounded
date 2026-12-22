@@ -16,8 +16,8 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Autotomize increases Speed by 2 stages")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_AUTOTOMIZE); }
     } SCENE {
@@ -33,7 +33,7 @@ SINGLE_BATTLE_TEST("Autotomize decreases weight by 100kg (220 lbs.) each time it
 
     GIVEN {
         ASSUME(GetSpeciesWeight(SPECIES_METANG) == 2025);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_METANG);
     } WHEN {
         TURN { MOVE(player, MOVE_LOW_KICK); }
@@ -64,7 +64,7 @@ SINGLE_BATTLE_TEST("Autotomize cannot decrease weight below 0.1kg (0.2 lbs)")
     GIVEN {
         ASSUME(GetSpeciesWeight(SPECIES_DURALUDON) == 400);
         PLAYER(SPECIES_DURALUDON) { Ability(ABILITY_STALWART); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_AUTOTOMIZE); }
         TURN { MOVE(player, MOVE_AUTOTOMIZE); }
@@ -83,7 +83,7 @@ SINGLE_BATTLE_TEST("Autotomize's weight reduction cannot be Baton Passed")
         ASSUME(GetSpeciesWeight(SPECIES_DURALUDON) == 400);
         PLAYER(SPECIES_DURALUDON) { Ability(ABILITY_STALWART); }
         PLAYER(SPECIES_DURALUDON) { Ability(ABILITY_STALWART); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_AUTOTOMIZE); }
         TURN { MOVE(player, MOVE_BATON_PASS); SEND_OUT(player, 1); }
@@ -103,7 +103,7 @@ SINGLE_BATTLE_TEST("Autotomize's weight reduction cannot be removed by Haze")
     GIVEN {
         ASSUME(GetSpeciesWeight(SPECIES_DURALUDON) == 400);
         PLAYER(SPECIES_DURALUDON) { Ability(ABILITY_STALWART); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_AUTOTOMIZE); }
         TURN { MOVE(opponent, MOVE_HAZE); }
@@ -129,7 +129,7 @@ SINGLE_BATTLE_TEST("Autotomize's weight reduction is reset upon form change (Gen
         ASSUME(GetSpeciesWeight(SPECIES_AEGISLASH_BLADE) == 530);
         WITH_CONFIG(B_AUTOTOMIZE_FORM_CHANGE, gen);
         PLAYER(SPECIES_AEGISLASH_SHIELD) { Ability(ABILITY_STANCE_CHANGE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_AUTOTOMIZE); }
         TURN { MOVE(player, MOVE_SCRATCH); }
@@ -153,8 +153,8 @@ SINGLE_BATTLE_TEST("Autotomize's weight reduction is reset upon switch")
     GIVEN {
         ASSUME(GetSpeciesWeight(SPECIES_DURALUDON) == 400);
         PLAYER(SPECIES_DURALUDON) { Ability(ABILITY_STALWART); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_AUTOTOMIZE); }
         TURN { SWITCH(player, 1); }
@@ -171,7 +171,7 @@ SINGLE_BATTLE_TEST("Autotomize's weight reduction is reset upon fainting")
         ASSUME(GetSpeciesWeight(SPECIES_DURALUDON) == 400);
         PLAYER(SPECIES_DURALUDON) { Ability(ABILITY_STALWART); HP(1); }
         PLAYER(SPECIES_RABSCA);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_AUTOTOMIZE); }
         TURN { MOVE(opponent, MOVE_SCRATCH); SEND_OUT(player, 1); }
@@ -196,7 +196,7 @@ WILD_BATTLE_TEST("Autotomize doesn't affect Heavy Ball's multiplier", u32 catchi
 
     GIVEN {
         ASSUME(GetSpeciesWeight(SPECIES_SCIZOR) == 1180);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_SCIZOR) { Ability(ABILITY_TECHNICIAN); }
     } WHEN {
         if (usedAutotomize)

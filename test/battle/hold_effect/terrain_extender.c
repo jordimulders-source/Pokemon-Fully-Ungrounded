@@ -24,8 +24,8 @@ SINGLE_BATTLE_TEST("Terrain created by moves lasts 5 turns without Terrain Exten
     PARAMETRIZE { move = MOVE_PSYCHIC_TERRAIN; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(100); Moves(move); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(50); }
+        PLAYER(SPECIES_MOONKEY) { Speed(100); Moves(move); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(50); }
     } WHEN {
         TURN { MOVE(player, move); MOVE(opponent, MOVE_CELEBRATE); }
         TURN {}
@@ -63,8 +63,8 @@ SINGLE_BATTLE_TEST("Terrain created by moves lasts 5 turns without Terrain Exten
 SINGLE_BATTLE_TEST("Terrain Extender does not extend terrain created by another Pokémon")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(50); Item(ITEM_TERRAIN_EXTENDER); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); Moves(MOVE_ELECTRIC_TERRAIN); }
+        PLAYER(SPECIES_MOONKEY) { Speed(50); Item(ITEM_TERRAIN_EXTENDER); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); Moves(MOVE_ELECTRIC_TERRAIN); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_ELECTRIC_TERRAIN); MOVE(player, MOVE_CELEBRATE); }
         TURN {}
@@ -86,8 +86,8 @@ SINGLE_BATTLE_TEST("Terrain Extender does not extend terrain created by another 
 SINGLE_BATTLE_TEST("Terrain Extender does not extend terrain if the holder has Klutz")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(100); Ability(ABILITY_KLUTZ); Item(ITEM_TERRAIN_EXTENDER); Moves(MOVE_ELECTRIC_TERRAIN); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(50); }
+        PLAYER(SPECIES_MOONKEY) { Speed(100); Ability(ABILITY_KLUTZ); Item(ITEM_TERRAIN_EXTENDER); Moves(MOVE_ELECTRIC_TERRAIN); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(50); }
     } WHEN {
         TURN { MOVE(player, MOVE_ELECTRIC_TERRAIN); MOVE(opponent, MOVE_CELEBRATE); }
         TURN {}
@@ -116,8 +116,8 @@ SINGLE_BATTLE_TEST("Terrain Extender makes terrain created by moves last 8 turns
     PARAMETRIZE { move = MOVE_PSYCHIC_TERRAIN; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(100); Item(ITEM_TERRAIN_EXTENDER); Moves(move); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(50); }
+        PLAYER(SPECIES_MOONKEY) { Speed(100); Item(ITEM_TERRAIN_EXTENDER); Moves(move); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(50); }
     } WHEN {
         TURN { MOVE(player, move); MOVE(opponent, MOVE_CELEBRATE); }
         TURN {}
@@ -167,7 +167,7 @@ SINGLE_BATTLE_TEST("Terrain Extender makes terrain created by abilities last 8 t
 
     GIVEN {
         PLAYER(species) { Speed(100); Ability(ability); Item(ITEM_TERRAIN_EXTENDER); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(50); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(50); }
     } WHEN {
         TURN {}
         TURN {}

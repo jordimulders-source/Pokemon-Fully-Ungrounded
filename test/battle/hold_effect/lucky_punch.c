@@ -14,7 +14,7 @@ SINGLE_BATTLE_TEST("Lucky Punch increases critical hit ratio by 2 stages for Cha
         WITH_CONFIG(B_CRIT_CHANCE, genConfig);
         ASSUME(gItemsInfo[ITEM_LUCKY_PUNCH].holdEffect == HOLD_EFFECT_LUCKY_PUNCH);
         ASSUME(GetSpeciesBaseSpeed(SPECIES_CHANSEY) == 50);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_CHANSEY) { Item(ITEM_LUCKY_PUNCH); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SCRATCH); }

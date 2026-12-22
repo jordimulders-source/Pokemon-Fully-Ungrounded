@@ -21,13 +21,13 @@ TO_DO_BATTLE_TEST("Assist called move does not get boosted by Normalize");
 SINGLE_BATTLE_TEST("Assist fails if there are no valid moves to choose from")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_ASSIST, MOVE_CELEBRATE, MOVE_METRONOME, MOVE_ME_FIRST); }
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_ASSIST, MOVE_ENDURE, MOVE_DRAGON_TAIL, MOVE_SPOTLIGHT); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_ASSIST, MOVE_CELEBRATE, MOVE_METRONOME, MOVE_ME_FIRST); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_ASSIST, MOVE_ENDURE, MOVE_DRAGON_TAIL, MOVE_SPOTLIGHT); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_ASSIST); }
     } SCENE {
-        MESSAGE("Wobbuffet used Assist!");
+        MESSAGE("Moonkey used Assist!");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_ASSIST, player);
         MESSAGE("But it failed!");
     }
@@ -39,8 +39,8 @@ SINGLE_BATTLE_TEST("Assisted move triggers correct weakness berry")
     PARAMETRIZE { item = ITEM_CHILAN_BERRY; }
     PARAMETRIZE { item = ITEM_PASSHO_BERRY; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_ASSIST, MOVE_NONE, MOVE_NONE, MOVE_NONE); }
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_SURF, MOVE_NONE, MOVE_NONE, MOVE_NONE); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_ASSIST, MOVE_NONE, MOVE_NONE, MOVE_NONE); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_SURF, MOVE_NONE, MOVE_NONE, MOVE_NONE); }
         OPPONENT(SPECIES_ARON) { Item(item); }
     } WHEN {
         TURN { MOVE(player, MOVE_ASSIST); }
@@ -59,10 +59,10 @@ DOUBLE_BATTLE_TEST("Assist can only call the current moves of a Transformed part
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_TRANSFORM) == EFFECT_TRANSFORM);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(3); Moves(MOVE_ASSIST); }
+        PLAYER(SPECIES_MOONKEY) { Speed(3); Moves(MOVE_ASSIST); }
         PLAYER(SPECIES_DITTO) { Speed(4); Moves(MOVE_TRANSFORM); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(2); Moves(MOVE_SCRATCH); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(2); Moves(MOVE_SCRATCH); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         TURN {
             MOVE(playerRight, MOVE_TRANSFORM, target: opponentLeft);

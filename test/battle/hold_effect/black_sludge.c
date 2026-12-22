@@ -11,7 +11,7 @@ SINGLE_BATTLE_TEST("Black Sludge recovers 1/16 HP for Poison-type holders")
     GIVEN {
         ASSUME(GetSpeciesType(SPECIES_EKANS, 0) == TYPE_POISON);
         PLAYER(SPECIES_EKANS) { MaxHP(160); HP(1); Item(ITEM_BLACK_SLUDGE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {}
     } SCENE {
@@ -24,10 +24,10 @@ SINGLE_BATTLE_TEST("Black Sludge recovers 1/16 HP for Poison-type holders")
 SINGLE_BATTLE_TEST("Black Sludge deals 1/8 max HP to non-Poison-type holders")
 {
     GIVEN {
-        ASSUME(GetSpeciesType(SPECIES_WOBBUFFET, 0) != TYPE_POISON);
-        ASSUME(GetSpeciesType(SPECIES_WOBBUFFET, 1) != TYPE_POISON);
-        PLAYER(SPECIES_WOBBUFFET) { MaxHP(160); HP(160); Item(ITEM_BLACK_SLUDGE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        ASSUME(GetSpeciesType(SPECIES_MOONKEY, 0) != TYPE_POISON);
+        ASSUME(GetSpeciesType(SPECIES_MOONKEY, 1) != TYPE_POISON);
+        PLAYER(SPECIES_MOONKEY) { MaxHP(160); HP(160); Item(ITEM_BLACK_SLUDGE); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {}
     } SCENE {
@@ -41,7 +41,7 @@ SINGLE_BATTLE_TEST("Black Sludge does nothing if a Poison-type holder is at full
     GIVEN {
         ASSUME(GetSpeciesType(SPECIES_EKANS, 0) == TYPE_POISON);
         PLAYER(SPECIES_EKANS) { Item(ITEM_BLACK_SLUDGE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {}
     } SCENE {
@@ -65,7 +65,7 @@ SINGLE_BATTLE_TEST("Black Sludge does not heal a Poison-type holder under Heal B
         ASSUME(GetSpeciesType(SPECIES_EKANS, 0) == TYPE_POISON);
         ASSUME(GetMoveEffect(MOVE_HEAL_BLOCK) == EFFECT_HEAL_BLOCK);
         PLAYER(SPECIES_EKANS) { MaxHP(160); HP(1); Item(ITEM_BLACK_SLUDGE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_HEAL_BLOCK); }
     } SCENE {
@@ -88,7 +88,7 @@ SINGLE_BATTLE_TEST("Black Sludge does not damage a non-Poison-type holder with M
     GIVEN {
         ASSUME(GetSpeciesType(SPECIES_CLEFABLE, 0) != TYPE_POISON);
         PLAYER(SPECIES_CLEFABLE) { Ability(ABILITY_MAGIC_GUARD); MaxHP(160); HP(160); Item(ITEM_BLACK_SLUDGE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {}
     } SCENE {
@@ -104,7 +104,7 @@ SINGLE_BATTLE_TEST("Black Sludge has no effect if the holder has Klutz")
     GIVEN {
         ASSUME(GetSpeciesType(SPECIES_EKANS, 0) == TYPE_POISON);
         PLAYER(SPECIES_EKANS) { Ability(ABILITY_KLUTZ); MaxHP(160); HP(1); Item(ITEM_BLACK_SLUDGE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {}
     } SCENE {
@@ -122,7 +122,7 @@ SINGLE_BATTLE_TEST("Black Sludge has no effect while Magic Room is active")
         ASSUME(GetSpeciesType(SPECIES_EKANS, 0) == TYPE_POISON);
         ASSUME(GetMoveEffect(MOVE_MAGIC_ROOM) == EFFECT_MAGIC_ROOM);
         PLAYER(SPECIES_EKANS) { MaxHP(160); HP(1); Item(ITEM_BLACK_SLUDGE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_MAGIC_ROOM); }
     } SCENE {
@@ -142,7 +142,7 @@ SINGLE_BATTLE_TEST("Black Sludge deals 1/8 max HP after its holder loses the Poi
         ASSUME(GetMoveFixedHPDamage(MOVE_SONIC_BOOM) == 20);
         ASSUME(GetMoveEffect(MOVE_SOAK) == EFFECT_SOAK);
         PLAYER(SPECIES_EKANS) { MaxHP(160); HP(160); Item(ITEM_BLACK_SLUDGE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SONIC_BOOM); }
         TURN { MOVE(opponent, MOVE_SOAK); }

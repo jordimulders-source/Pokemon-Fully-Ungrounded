@@ -9,15 +9,15 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Recoil if miss: Jump Kick has 50% recoil on miss")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_JUMP_KICK, hit: FALSE); }
     } SCENE {
         s32 maxHP = GetMonData(&PLAYER_PARTY[0], MON_DATA_MAX_HP);
-        MESSAGE("Wobbuffet used Jump Kick!");
-        MESSAGE("The opposing Wobbuffet avoided the attack!");
-        MESSAGE("Wobbuffet kept going and crashed!");
+        MESSAGE("Moonkey used Jump Kick!");
+        MESSAGE("The opposing Moonkey avoided the attack!");
+        MESSAGE("Moonkey kept going and crashed!");
         HP_BAR(player, damage: maxHP / 2);
     }
 }
@@ -26,8 +26,8 @@ SINGLE_BATTLE_TEST("Recoil if miss: Jump Kick has 50% recoil on protect")
 {
     GIVEN {
         ASSUME(!MoveIgnoresProtect(MOVE_JUMP_KICK));
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_PROTECT); MOVE(player, MOVE_JUMP_KICK, hit: FALSE); }
     } SCENE {
@@ -42,8 +42,8 @@ SINGLE_BATTLE_TEST("Recoil if miss: Jump Kick has no recoil if no target")
 {
     GIVEN {
         WITH_CONFIG(B_HEALING_WISH_SWITCH, GEN_5);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(opponent, MOVE_HEALING_WISH); MOVE(player, MOVE_JUMP_KICK, hit: FALSE); SEND_OUT(opponent, 1); }
@@ -65,9 +65,9 @@ SINGLE_BATTLE_TEST("Recoil if miss: Jump Kick's recoil happens after Spiky Shiel
 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_SPIKY_SHIELD) == EFFECT_PROTECT);
-        PLAYER(SPECIES_WOBBUFFET) { HP(hp); MaxHP(maxHp); }
+        PLAYER(SPECIES_MOONKEY) { HP(hp); MaxHP(maxHp); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         if (!faintOnJumpKick && !faintOnSpiky) {
             TURN { MOVE(opponent, MOVE_SPIKY_SHIELD); MOVE(player, MOVE_JUMP_KICK, hit: FALSE); }
@@ -77,22 +77,22 @@ SINGLE_BATTLE_TEST("Recoil if miss: Jump Kick's recoil happens after Spiky Shiel
         TURN {}
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPIKY_SHIELD, opponent);
-        MESSAGE("Wobbuffet used Jump Kick!");
-        MESSAGE("The opposing Wobbuffet protected itself!");
+        MESSAGE("Moonkey used Jump Kick!");
+        MESSAGE("The opposing Moonkey protected itself!");
         HP_BAR(player, damage: maxHp / 8);
-        MESSAGE("Wobbuffet was hurt!");
+        MESSAGE("Moonkey was hurt!");
         if (faintOnSpiky){
-            MESSAGE("Wobbuffet fainted!");
+            MESSAGE("Moonkey fainted!");
             SEND_IN_MESSAGE("Wynaut");
             NONE_OF {
-                MESSAGE("Wobbuffet kept going and crashed!");
+                MESSAGE("Moonkey kept going and crashed!");
                 HP_BAR(player);
             }
         } else {
-            MESSAGE("Wobbuffet kept going and crashed!");
+            MESSAGE("Moonkey kept going and crashed!");
             HP_BAR(player);
             if (faintOnJumpKick) {
-                MESSAGE("Wobbuffet fainted!");
+                MESSAGE("Moonkey fainted!");
                 SEND_IN_MESSAGE("Wynaut");
             }
         }
@@ -103,16 +103,16 @@ SINGLE_BATTLE_TEST("Recoil if miss: Jump Kick recoil happens after Spiky Shield 
 {
     GIVEN {
         ASSUME(!MoveIgnoresProtect(MOVE_JUMP_KICK));
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SPIKY_SHIELD); MOVE(player, MOVE_JUMP_KICK); }
     } SCENE {
         s32 maxHP = GetMonData(&PLAYER_PARTY[0], MON_DATA_MAX_HP);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPIKY_SHIELD, opponent);
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_JUMP_KICK, player);
-        MESSAGE("Wobbuffet was hurt!");
-        MESSAGE("Wobbuffet kept going and crashed!");
+        MESSAGE("Moonkey was hurt!");
+        MESSAGE("Moonkey kept going and crashed!");
         HP_BAR(player, damage: maxHP / 2);
     }
 }
@@ -120,14 +120,14 @@ SINGLE_BATTLE_TEST("Recoil if miss: Jump Kick recoil happens after Spiky Shield 
 SINGLE_BATTLE_TEST("Recoil if miss: Supercell Slam causes recoil if it is absorbed")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_PIKACHU) { Ability(ABILITY_LIGHTNING_ROD); }
     } WHEN {
         TURN { MOVE(player, MOVE_SUPERCELL_SLAM); }
     } SCENE {
         s32 maxHP = GetMonData(&PLAYER_PARTY[0], MON_DATA_MAX_HP);
         ABILITY_POPUP(opponent, ABILITY_LIGHTNING_ROD);
-        MESSAGE("Wobbuffet kept going and crashed!");
+        MESSAGE("Moonkey kept going and crashed!");
         HP_BAR(player, damage: maxHP / 2);
     }
 }

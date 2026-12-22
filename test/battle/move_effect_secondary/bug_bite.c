@@ -35,8 +35,8 @@ SINGLE_BATTLE_TEST("Bug Bite eats the target's berry and immediately gains its e
     PARAMETRIZE { item = ITEM_SALAC_BERRY; effect = HOLD_EFFECT_SPEED_UP; statId = STAT_SPEED; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(399); MaxHP(400); Status1(status1); Moves(MOVE_SLEEP_TALK, MOVE_BUG_BITE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(item); }
+        PLAYER(SPECIES_MOONKEY) { HP(399); MaxHP(400); Status1(status1); Moves(MOVE_SLEEP_TALK, MOVE_BUG_BITE); }
+        OPPONENT(SPECIES_MOONKEY) { Item(item); }
     } WHEN {
         // Chesto Berry can only be applied if the Pokémon is asleep and uses Sleep Talk.
         if (item == ITEM_CHESTO_BERRY) {
@@ -48,45 +48,45 @@ SINGLE_BATTLE_TEST("Bug Bite eats the target's berry and immediately gains its e
     } SCENE {
         if (item == ITEM_CHESTO_BERRY)
         {
-            MESSAGE("Wobbuffet used Sleep Talk!");
+            MESSAGE("Moonkey used Sleep Talk!");
         }
-        MESSAGE("Wobbuffet used Bug Bite!");
+        MESSAGE("Moonkey used Bug Bite!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BUG_BITE, player);
         HP_BAR(opponent);
         if (status1 != STATUS1_NONE) {
             if (status1 == STATUS1_BURN) {
-                MESSAGE("Wobbuffet's Rawst Berry cured its burn!");
+                MESSAGE("Moonkey's Rawst Berry cured its burn!");
             } else if (status1 == STATUS1_SLEEP) {
-                MESSAGE("Wobbuffet's Chesto Berry woke it up!");
+                MESSAGE("Moonkey's Chesto Berry woke it up!");
             } else if (status1 == STATUS1_PARALYSIS) {
-                MESSAGE("Wobbuffet's Cheri Berry cured its paralysis!");
+                MESSAGE("Moonkey's Cheri Berry cured its paralysis!");
             } else if (status1 == STATUS1_TOXIC_POISON || status1 == STATUS1_POISON) {
-                MESSAGE("Wobbuffet's Pecha Berry cured its poison!");
+                MESSAGE("Moonkey's Pecha Berry cured its poison!");
             } else if (status1 == STATUS1_FROSTBITE) {
-                MESSAGE("Wobbuffet's Aspear Berry cured its frostbite!");
+                MESSAGE("Moonkey's Aspear Berry cured its frostbite!");
             }
             NOT STATUS_ICON(player, status1);
         }
         else if (statId != 0) {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
             if (statId == STAT_ATK) {
-                MESSAGE("The Liechi Berry boosted Wobbuffet's Attack!");
+                MESSAGE("The Liechi Berry boosted Moonkey's Attack!");
             } else if (statId == STAT_DEF) {
                 if (item == ITEM_GANLON_BERRY) {
-                    MESSAGE("The Ganlon Berry boosted Wobbuffet's Defense!");
+                    MESSAGE("The Ganlon Berry boosted Moonkey's Defense!");
                 } else {
-                    MESSAGE("The Kee Berry boosted Wobbuffet's Defense!");
+                    MESSAGE("The Kee Berry boosted Moonkey's Defense!");
                 }
             } else if (statId == STAT_SPDEF) {
                 if (item == ITEM_APICOT_BERRY) {
-                    MESSAGE("The Apicot Berry boosted Wobbuffet's Sp. Def!");
+                    MESSAGE("The Apicot Berry boosted Moonkey's Sp. Def!");
                 } else {
-                    MESSAGE("The Maranga Berry boosted Wobbuffet's Sp. Def!");
+                    MESSAGE("The Maranga Berry boosted Moonkey's Sp. Def!");
                 }
             } else if (statId == STAT_SPEED) {
-                MESSAGE("The Salac Berry boosted Wobbuffet's Speed!");
+                MESSAGE("The Salac Berry boosted Moonkey's Speed!");
             } else if (statId == STAT_SPATK) {
-                MESSAGE("The Petaya Berry boosted Wobbuffet's Sp. Atk!");
+                MESSAGE("The Petaya Berry boosted Moonkey's Sp. Atk!");
             }
         }
     } THEN {
@@ -109,16 +109,16 @@ SINGLE_BATTLE_TEST("Tanga Berry activates before Bug Bite")
     GIVEN {
         ASSUME(gItemsInfo[ITEM_TANGA_BERRY].holdEffect == HOLD_EFFECT_RESIST_BERRY);
         ASSUME(gItemsInfo[ITEM_TANGA_BERRY].holdEffectParam == TYPE_BUG);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_TANGA_BERRY); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_TANGA_BERRY); }
     } WHEN {
         TURN { MOVE(player, MOVE_BUG_BITE); }
     } SCENE {
-        MESSAGE("Wobbuffet used Bug Bite!");
+        MESSAGE("Moonkey used Bug Bite!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BUG_BITE, player);
         HP_BAR(opponent);
-        MESSAGE("The opposing Wobbuffet's Tanga Berry lessened the damage it took!");
+        MESSAGE("The opposing Moonkey's Tanga Berry lessened the damage it took!");
     } THEN {
         EXPECT_EQ(player->item, ITEM_NONE);
     }
@@ -127,7 +127,7 @@ SINGLE_BATTLE_TEST("Tanga Berry activates before Bug Bite")
 SINGLE_BATTLE_TEST("Bug Bite ignores Unnerve")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); }
         OPPONENT(SPECIES_TYRANITAR) { Ability(ABILITY_UNNERVE); Item(ITEM_ORAN_BERRY); }
     } WHEN {
         TURN { MOVE(player, MOVE_BUG_BITE); }

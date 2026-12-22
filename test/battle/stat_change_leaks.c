@@ -19,7 +19,7 @@ AI_SINGLE_BATTLE_TEST("Type-absorbing ability checks don't queue stat increases"
         ASSUME_STAT_CHANGE(MOVE_GROWL, attack: -1);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_OMNISCIENT);
         PLAYER(species) { Ability(ability); Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(absorbedMove, MOVE_GROWL); Speed(2); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(absorbedMove, MOVE_GROWL); Speed(2); }
     } WHEN {
         TURN { EXPECT_MOVE(opponent, MOVE_GROWL); }
     } THEN {
@@ -46,7 +46,7 @@ AI_SINGLE_BATTLE_TEST("Type-absorbing abilities only increase a stat once after 
         ASSUME(GetMoveType(MOVE_VINE_WHIP) == TYPE_GRASS);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_OMNISCIENT);
         PLAYER(species) { Ability(ability); Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(absorbedMove); Speed(2); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(absorbedMove); Speed(2); }
     } WHEN {
         TURN { EXPECT_MOVE(opponent, absorbedMove); }
     } THEN {

@@ -6,9 +6,9 @@
 SINGLE_BATTLE_TEST("Plowshare clears hazards on both sides and the foe's screens on entry")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_HARVESTILT) { Ability(ABILITY_PLOWSHARE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SPIKES); MOVE(opponent, MOVE_STEALTH_ROCK); }
         TURN { MOVE(opponent, MOVE_REFLECT); }
@@ -29,9 +29,9 @@ SINGLE_BATTLE_TEST("Plowshare removes Electric Terrain but leaves Grassy Terrain
     PARAMETRIZE { move = MOVE_ELECTRIC_TERRAIN; }
     PARAMETRIZE { move = MOVE_GRASSY_TERRAIN; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_HARVESTILT) { Ability(ABILITY_PLOWSHARE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, move); }
         TURN { SWITCH(player, 1); }
@@ -51,9 +51,9 @@ SINGLE_BATTLE_TEST("Plowshare removes Electric Terrain but leaves Grassy Terrain
 SINGLE_BATTLE_TEST("Plowshare does not trigger on an empty field")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_HARVESTILT) { Ability(ABILITY_PLOWSHARE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { SWITCH(player, 1); }
         TURN { MOVE(opponent, MOVE_STEALTH_ROCK); }

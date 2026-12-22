@@ -12,8 +12,8 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Laser Beam goes through Protect")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_LASER_BEAM); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_PROTECT); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_LASER_BEAM); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_PROTECT); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_PROTECT); MOVE(player, MOVE_LASER_BEAM); }
     } SCENE {
@@ -26,8 +26,8 @@ SINGLE_BATTLE_TEST("Laser Beam goes through Protect")
 SINGLE_BATTLE_TEST("Laser Beam breaks Light Screen")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(10); Moves(MOVE_LASER_BEAM); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(20); Moves(MOVE_LIGHT_SCREEN); }
+        PLAYER(SPECIES_MOONKEY) { Speed(10); Moves(MOVE_LASER_BEAM); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(20); Moves(MOVE_LIGHT_SCREEN); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_LIGHT_SCREEN); MOVE(player, MOVE_LASER_BEAM); }
     } SCENE {
@@ -43,8 +43,8 @@ SINGLE_BATTLE_TEST("Laser Beam ignores the target's Sp. Def boosts", s16 damage)
     PARAMETRIZE { move = MOVE_CELEBRATE; }
     PARAMETRIZE { move = MOVE_AMNESIA; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(10); Moves(MOVE_LASER_BEAM); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(20); Moves(MOVE_CELEBRATE, MOVE_AMNESIA); }
+        PLAYER(SPECIES_MOONKEY) { Speed(10); Moves(MOVE_LASER_BEAM); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(20); Moves(MOVE_CELEBRATE, MOVE_AMNESIA); }
     } WHEN {
         TURN { MOVE(opponent, move); MOVE(player, MOVE_LASER_BEAM); }
     } SCENE {

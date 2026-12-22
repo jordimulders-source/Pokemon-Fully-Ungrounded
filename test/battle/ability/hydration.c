@@ -15,7 +15,7 @@ SINGLE_BATTLE_TEST("Hydration cures non-volatile Status conditions if it is rain
 
     GIVEN {
         PLAYER(SPECIES_VAPOREON) { Ability(ABILITY_HYDRATION); Status1(status); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {
             if (status == STATUS1_NONE)

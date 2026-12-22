@@ -7,8 +7,8 @@ SINGLE_BATTLE_TEST("Absorb recovers 50% of the damage dealt")
     s16 healed;
     GIVEN {
         ASSUME(MoveHasAdditionalEffect(MOVE_ABSORB, MOVE_EFFECT_ABSORB));
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { HP(1); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_ABSORB); }
     } SCENE {
@@ -25,12 +25,12 @@ SINGLE_BATTLE_TEST("Absorb fails if Heal Block applies")
 {
     GIVEN {
         ASSUME(B_HEAL_BLOCKING >= GEN_6);
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { HP(1); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_HEAL_BLOCK); MOVE(player, MOVE_ABSORB); }
     } SCENE {
-        MESSAGE("Wobbuffet was prevented from healing!");
+        MESSAGE("Moonkey was prevented from healing!");
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_ABSORB, player);
             HP_BAR(opponent);
@@ -44,8 +44,8 @@ SINGLE_BATTLE_TEST("Matcha Gatcha restores HP before applying burn to target")
     GIVEN {
         ASSUME(MoveHasAdditionalEffect(MOVE_MATCHA_GOTCHA, MOVE_EFFECT_ABSORB));
         ASSUME(MoveHasAdditionalEffect(MOVE_MATCHA_GOTCHA, MOVE_EFFECT_BURN));
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { HP(1); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_MATCHA_GOTCHA); }
     } SCENE {
@@ -67,7 +67,7 @@ DOUBLE_BATTLE_TEST("Matcha Gatcha recovers 50% of the damage dealt from both tar
     GIVEN {
         ASSUME(MoveHasAdditionalEffect(MOVE_MATCHA_GOTCHA, MOVE_EFFECT_ABSORB));
         PLAYER(SPECIES_PIKACHU) { HP(1); }
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_STARYU);
         OPPONENT(SPECIES_STARYU);
     } WHEN {
@@ -90,8 +90,8 @@ SINGLE_BATTLE_TEST("Draining Kiss recovers 75% of the damage dealt")
     s16 healed;
     GIVEN {
         ASSUME(MoveHasAdditionalEffect(MOVE_DRAINING_KISS, MOVE_EFFECT_ABSORB));
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { HP(1); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_DRAINING_KISS); }
     } SCENE {
@@ -107,15 +107,15 @@ SINGLE_BATTLE_TEST("Absorb does not drain any HP if user flinched")
 {
     GIVEN {
         ASSUME(MoveHasAdditionalEffect(MOVE_ABSORB, MOVE_EFFECT_ABSORB));
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_FAKE_OUT); MOVE(player, MOVE_ABSORB); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FAKE_OUT, opponent);
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_ABSORB, player);
-            MESSAGE("The opposing Wobbuffet had its energy drained!");
+            MESSAGE("The opposing Moonkey had its energy drained!");
         }
     }
 }
@@ -126,8 +126,8 @@ SINGLE_BATTLE_TEST("Absorb recovers 50% of the damage dealt to a Substitute")
     s16 healing;
     GIVEN {
         ASSUME(MoveHasAdditionalEffect(MOVE_ABSORB, MOVE_EFFECT_ABSORB));
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { HP(1); }
     } WHEN {
         TURN { MOVE(player, MOVE_SUBSTITUTE); MOVE(opponent, MOVE_ABSORB); }
     } SCENE {
@@ -144,14 +144,14 @@ SINGLE_BATTLE_TEST("Absorb does not drain any HP if user does 0 damage")
 {
     GIVEN {
         ASSUME(MoveHasAdditionalEffect(MOVE_ABSORB, MOVE_EFFECT_ABSORB));
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); }
+        OPPONENT(SPECIES_MOONKEY) { HP(1); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_ENDURE); MOVE(player, MOVE_ABSORB); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ENDURE, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ABSORB, player);
-        NOT MESSAGE("The opposing Wobbuffet had its energy drained!");
+        NOT MESSAGE("The opposing Moonkey had its energy drained!");
     }
 }
 
@@ -159,7 +159,7 @@ SINGLE_BATTLE_TEST("Absorb does not drain any HP if the move is blocked by Disgu
 {
     GIVEN {
         ASSUME(MoveHasAdditionalEffect(MOVE_ABSORB, MOVE_EFFECT_ABSORB));
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); }
         OPPONENT(SPECIES_MIMIKYU) { Ability(ABILITY_DISGUISE); }
     } WHEN {
         TURN { MOVE(player, MOVE_ABSORB); }
@@ -211,15 +211,15 @@ SINGLE_BATTLE_TEST("Absorb does not play the draining message at full HP in Gen5
     GIVEN {
         ASSUME(MoveHasAdditionalEffect(MOVE_ABSORB, MOVE_EFFECT_ABSORB));
         WITH_CONFIG(B_ABSORB_MESSAGE, genConfig);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_ABSORB); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ABSORB, player);
         if (genConfig < GEN_5)
-            MESSAGE("The opposing Wobbuffet had its energy drained!");
+            MESSAGE("The opposing Moonkey had its energy drained!");
         else
-            NOT MESSAGE("The opposing Wobbuffet had its energy drained!");
+            NOT MESSAGE("The opposing Moonkey had its energy drained!");
     }
 }

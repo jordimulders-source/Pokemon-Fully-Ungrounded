@@ -10,14 +10,14 @@ SINGLE_BATTLE_TEST("Mental Herb cures infatuation")
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_ATTRACT) == EFFECT_ATTRACT);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_MENTAL_HERB); Gender(MON_MALE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Gender(MON_FEMALE); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_MENTAL_HERB); Gender(MON_MALE); }
+        OPPONENT(SPECIES_MOONKEY) { Gender(MON_FEMALE); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_ATTRACT); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ATTRACT, opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("Wobbuffet cured its infatuation status using its Mental Herb!");
+        MESSAGE("Moonkey cured its infatuation status using its Mental Herb!");
     } THEN {
         EXPECT(player->volatiles.infatuation == 0);
     }
@@ -28,14 +28,14 @@ SINGLE_BATTLE_TEST("Mental Herb cures Torment volatile status (Gen 5+)")
     GIVEN {
         WITH_CONFIG(B_MENTAL_HERB, GEN_5);
         ASSUME(GetMoveEffect(MOVE_TORMENT) == EFFECT_TORMENT);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_MENTAL_HERB); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_MENTAL_HERB); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_TORMENT); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TORMENT, opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("Wobbuffet is no longer tormented!");
+        MESSAGE("Moonkey is no longer tormented!");
     } THEN {
         EXPECT(player->volatiles.torment == FALSE);
     }
@@ -46,14 +46,14 @@ SINGLE_BATTLE_TEST("Mental Herb clears the Torment timer set by G-Max Meltdown (
     GIVEN {
         WITH_CONFIG(B_MENTAL_HERB, GEN_5);
         ASSUME(MoveHasAdditionalEffect(MOVE_G_MAX_MELTDOWN, MOVE_EFFECT_TORMENT_SIDE));
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_MENTAL_HERB); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_MENTAL_HERB); }
         OPPONENT(SPECIES_MELMETAL) { GigantamaxFactor(TRUE); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_IRON_HEAD, gimmick: GIMMICK_DYNAMAX); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_G_MAX_MELTDOWN, opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("Wobbuffet is no longer tormented!");
+        MESSAGE("Moonkey is no longer tormented!");
     } THEN {
         EXPECT(player->volatiles.torment == FALSE);
         EXPECT(player->volatiles.tormentTimer == 0);
@@ -65,15 +65,15 @@ SINGLE_BATTLE_TEST("Mental Herb cures Disable volatile status (Gen 5+)")
     GIVEN {
         WITH_CONFIG(B_MENTAL_HERB, GEN_5);
         ASSUME(GetMoveEffect(MOVE_DISABLE) == EFFECT_DISABLE);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_MENTAL_HERB); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_MENTAL_HERB); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); }
         TURN { MOVE(opponent, MOVE_DISABLE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("Wobbuffet's move is no longer disabled!");
+        MESSAGE("Moonkey's move is no longer disabled!");
     } THEN {
         EXPECT(player->volatiles.disabledMove == MOVE_NONE);
         EXPECT(player->volatiles.disableTimer == 0);
@@ -91,15 +91,15 @@ SINGLE_BATTLE_TEST("Mental Herb cures Heal Block volatile status (Gen 5+)")
         WITH_CONFIG(B_MENTAL_HERB, GEN_5);
         ASSUME(GetMoveEffect(MOVE_HEAL_BLOCK) == EFFECT_HEAL_BLOCK);
         ASSUME(MoveHasAdditionalEffect(MOVE_PSYCHIC_NOISE, MOVE_EFFECT_PSYCHIC_NOISE));
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_MENTAL_HERB); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_MENTAL_HERB); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, move); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, move, opponent);
-        MESSAGE("Wobbuffet was prevented from healing!");
+        MESSAGE("Moonkey was prevented from healing!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("Wobbuffet is no longer prevented from healing!");
+        MESSAGE("Moonkey is no longer prevented from healing!");
     } THEN {
         EXPECT(player->volatiles.healBlockTimer == 0);
     }
@@ -110,15 +110,15 @@ SINGLE_BATTLE_TEST("Mental Herb cures Encore volatile status (Gen 5+)")
     GIVEN {
         WITH_CONFIG(B_MENTAL_HERB, GEN_5);
         ASSUME(GetMoveEffect(MOVE_ENCORE) == EFFECT_ENCORE);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_MENTAL_HERB); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_MENTAL_HERB); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_ENCORE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ENCORE, opponent);
-        MESSAGE("Wobbuffet must do an encore!");
+        MESSAGE("Moonkey must do an encore!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("Wobbuffet ended its encore!");
+        MESSAGE("Moonkey ended its encore!");
     } THEN {
         EXPECT(player->volatiles.encoredMove == MOVE_NONE);
         EXPECT(player->volatiles.encoreTimer == 0);
@@ -130,15 +130,15 @@ SINGLE_BATTLE_TEST("Mental Herb cures Taunt volatile status (Gen 5+)")
     GIVEN {
         WITH_CONFIG(B_MENTAL_HERB, GEN_5);
         ASSUME(GetMoveEffect(MOVE_TAUNT) == EFFECT_TAUNT);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_MENTAL_HERB); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_MENTAL_HERB); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_TAUNT); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TAUNT, opponent);
-        MESSAGE("Wobbuffet fell for the taunt!");
+        MESSAGE("Moonkey fell for the taunt!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("Wobbuffet shook off the taunt!");
+        MESSAGE("Moonkey shook off the taunt!");
     } THEN {
         EXPECT(player->volatiles.tauntTimer == 0);
     }
@@ -148,9 +148,9 @@ DOUBLE_BATTLE_TEST("Mental Herb cures volatile statuses in the following order -
 {
     GIVEN {
         WITH_CONFIG(B_MENTAL_HERB, GEN_5);
-        PLAYER(SPECIES_WOBBUFFET) { Gender(MON_MALE); }
+        PLAYER(SPECIES_MOONKEY) { Gender(MON_MALE); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET) { Gender(MON_FEMALE); }
+        OPPONENT(SPECIES_MOONKEY) { Gender(MON_FEMALE); }
         OPPONENT(SPECIES_WYNAUT) { Item(ITEM_MENTAL_HERB); };
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_CELEBRATE);
@@ -167,12 +167,12 @@ DOUBLE_BATTLE_TEST("Mental Herb cures volatile statuses in the following order -
                MOVE(opponentRight, MOVE_TRICK, target: playerLeft); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, playerLeft);
-        MESSAGE("Wobbuffet cured its infatuation status using its Mental Herb!");
-        MESSAGE("Wobbuffet is no longer tormented!");
-        MESSAGE("Wobbuffet's move is no longer disabled!");
-        MESSAGE("Wobbuffet is no longer prevented from healing!");
-        MESSAGE("Wobbuffet ended its encore!");
-        MESSAGE("Wobbuffet shook off the taunt!");
+        MESSAGE("Moonkey cured its infatuation status using its Mental Herb!");
+        MESSAGE("Moonkey is no longer tormented!");
+        MESSAGE("Moonkey's move is no longer disabled!");
+        MESSAGE("Moonkey is no longer prevented from healing!");
+        MESSAGE("Moonkey ended its encore!");
+        MESSAGE("Moonkey shook off the taunt!");
     } THEN {
         EXPECT(playerLeft->volatiles.infatuation == 0);
         EXPECT(playerLeft->volatiles.torment == FALSE);

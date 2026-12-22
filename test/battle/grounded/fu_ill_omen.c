@@ -7,7 +7,7 @@ SINGLE_BATTLE_TEST("Ill Omen prevents the foe's secondary effects on Bootoo")
 {
     GIVEN {
         PLAYER(SPECIES_BOOTOO) { Ability(ABILITY_ILL_OMEN); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_NUZZLE); }
     } SCENE {
@@ -20,7 +20,7 @@ SINGLE_BATTLE_TEST("Ill Omen prevents the foe's secondary self-boosts")
 {
     GIVEN {
         PLAYER(SPECIES_BOOTOO) { Ability(ABILITY_ILL_OMEN); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_FLAME_CHARGE); }
     } THEN {
@@ -32,7 +32,7 @@ SINGLE_BATTLE_TEST("Ill Omen does not block primary effects or Bootoo's own seco
 {
     GIVEN {
         PLAYER(SPECIES_BOOTOO) { Ability(ABILITY_ILL_OMEN); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FLAME_CHARGE); MOVE(opponent, MOVE_OVERHEAT); }
     } THEN {

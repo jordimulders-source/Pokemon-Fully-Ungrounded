@@ -24,7 +24,7 @@ WILD_BATTLE_TEST("Capture: Incapacitated catch bonus apply correcly with all gen
     GIVEN {
         WITH_CONFIG(B_INCAPACITATED_CATCH_BONUS, gen);
         WITH_CONFIG(B_MISSING_BADGE_CATCH_MALUS, GEN_7);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_CLEFFA) {Status1(status);}
     } WHEN {
         TURN { USE_ITEM(player, ITEM_POKE_BALL); }
@@ -55,7 +55,7 @@ WILD_BATTLE_TEST("Capture: Low level catch bonus apply correcly with all gen con
     GIVEN {
         WITH_CONFIG(B_LOW_LEVEL_CATCH_BONUS, gen);
         WITH_CONFIG(B_MISSING_BADGE_CATCH_MALUS, GEN_7);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_CLEFFA) {Level(level);}
     } WHEN {
         TURN { USE_ITEM(player, ITEM_POKE_BALL); }
@@ -91,7 +91,7 @@ WILD_BATTLE_TEST("Capture: Missing badge malus apply correcly in gen 8")
                 FlagClear(FLAG_BADGE01_GET + j);
         }
         WITH_CONFIG(B_MISSING_BADGE_CATCH_MALUS, GEN_8);
-        PLAYER(SPECIES_WOBBUFFET) {Level(playerLevel);}
+        PLAYER(SPECIES_MOONKEY) {Level(playerLevel);}
         OPPONENT(SPECIES_CLEFFA);
     } WHEN {
         TURN { USE_ITEM(player, ITEM_POKE_BALL); }
@@ -128,7 +128,7 @@ WILD_BATTLE_TEST("Capture: Missing badge malus apply correcly in gen 9")
                 FlagClear(FLAG_BADGE01_GET + j);
         }
         WITH_CONFIG(B_MISSING_BADGE_CATCH_MALUS, GEN_9);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_CLEFFA)  {Level(level);};
     } WHEN {
         TURN { USE_ITEM(player, ITEM_QUICK_BALL); }
@@ -192,7 +192,7 @@ WILD_BATTLE_TEST("Capture: when CRITICAL_CAPTURE_IF_OWNED is enabled, capture of
             GetSetPokedexFlag(NATIONAL_DEX_CATERPIE, FLAG_SET_CAUGHT);
         WITH_CONFIG(B_MISSING_BADGE_CATCH_MALUS, GEN_7);
         WITH_CONFIG(B_CRITICAL_CAPTURE_IF_OWNED, GEN_9);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_CATERPIE);
     } WHEN {
         TURN { USE_ITEM(player, item, WITH_RNG(RNG_BALLTHROW_SHAKE, 0)); }
@@ -226,7 +226,7 @@ WILD_BATTLE_TEST("Capture: when CRITICAL_CAPTURE_IF_OWNED is enabled, failed cap
         GetSetPokedexFlag(NATIONAL_DEX_CATERPIE, FLAG_SET_CAUGHT);
         WITH_CONFIG(B_MISSING_BADGE_CATCH_MALUS, GEN_7);
         WITH_CONFIG(B_CRITICAL_CAPTURE_IF_OWNED, GEN_9);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_CATERPIE);
     } WHEN {
         TURN { USE_ITEM(player, ITEM_POKE_BALL, WITH_RNG(RNG_BALLTHROW_SHAKE, success ? 0 : MAX_u16)); }
@@ -253,8 +253,8 @@ WILD_BATTLE_TEST("Capture: ball data is properly set in captured pokemon")
     }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { USE_ITEM(player, item, WITH_RNG(RNG_BALLTHROW_SHAKE, 0)); }
     } SCENE {

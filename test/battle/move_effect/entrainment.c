@@ -17,8 +17,8 @@ AI_DOUBLE_BATTLE_TEST("AI prefers Entrainment'ing good abilities onto partner wi
 SINGLE_BATTLE_TEST("Entrainment changes the target's Ability to match the user's")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); }
-        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_SHADOW_TAG); }
+        PLAYER(SPECIES_MOONKEY) { Ability(ABILITY_TELEPATHY); }
+        OPPONENT(SPECIES_MOONKEY) { Ability(ABILITY_SHADOW_TAG); }
     } WHEN {
         TURN { MOVE(player, MOVE_ENTRAINMENT); }
     } THEN {
@@ -31,7 +31,7 @@ SINGLE_BATTLE_TEST("Entrainment fails if the user's ability has cantBeCopied fla
     GIVEN {
         ASSUME(gAbilitiesInfo[ABILITY_MULTITYPE].cantBeCopied);
         PLAYER(SPECIES_ARCEUS)   { Ability(ABILITY_MULTITYPE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_SHADOW_TAG); }
+        OPPONENT(SPECIES_MOONKEY) { Ability(ABILITY_SHADOW_TAG); }
     } WHEN {
         TURN { MOVE(player, MOVE_ENTRAINMENT); }
     } SCENE {
@@ -46,7 +46,7 @@ SINGLE_BATTLE_TEST("Entrainment fails if the target's ability has cantBeOverwrit
 {
     GIVEN {
         ASSUME(gAbilitiesInfo[ABILITY_MULTITYPE].cantBeOverwritten);
-        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); }
+        PLAYER(SPECIES_MOONKEY) { Ability(ABILITY_TELEPATHY); }
         OPPONENT(SPECIES_ARCEUS)  { Ability(ABILITY_MULTITYPE); }
     } WHEN {
         TURN { MOVE(player, MOVE_ENTRAINMENT); }
@@ -61,7 +61,7 @@ SINGLE_BATTLE_TEST("Entrainment fails if the target's ability has cantBeOverwrit
 SINGLE_BATTLE_TEST("Entrainment causes primal weather to revert")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); }
+        PLAYER(SPECIES_MOONKEY) { Ability(ABILITY_TELEPATHY); }
         OPPONENT(SPECIES_GROUDON) { Item(ITEM_RED_ORB); }
     } WHEN {
         TURN { MOVE(player, MOVE_ENTRAINMENT); }
@@ -77,13 +77,13 @@ SINGLE_BATTLE_TEST("Entrainment fails on Dynamaxed Pokémon")
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_ENTRAINMENT) == EFFECT_ENTRAINMENT);
-        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_SHADOW_TAG); }
-        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_TELEPATHY); }
+        PLAYER(SPECIES_MOONKEY) { Ability(ABILITY_SHADOW_TAG); }
+        OPPONENT(SPECIES_MOONKEY) { Ability(ABILITY_TELEPATHY); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH, gimmick: GIMMICK_DYNAMAX); MOVE(opponent, MOVE_ENTRAINMENT); }
     } SCENE {
-        MESSAGE("Wobbuffet used Max Strike!");
-        MESSAGE("The opposing Wobbuffet used Entrainment!");
+        MESSAGE("Moonkey used Max Strike!");
+        MESSAGE("The opposing Moonkey used Entrainment!");
         MESSAGE("But it failed!");
     } THEN {
         EXPECT_EQ(player->ability, ABILITY_SHADOW_TAG);

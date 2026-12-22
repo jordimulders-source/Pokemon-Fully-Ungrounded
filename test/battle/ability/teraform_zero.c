@@ -5,7 +5,7 @@ DOUBLE_BATTLE_TEST("Teraform Zero clears weather and terrain upon activation")
 {
     GIVEN {
         PLAYER(SPECIES_TERAPAGOS_TERASTAL);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_KYOGRE) { Ability(ABILITY_DRIZZLE); }
         OPPONENT(SPECIES_TAPU_KOKO) { Ability(ABILITY_ELECTRIC_SURGE); }
     } WHEN {
@@ -21,7 +21,7 @@ DOUBLE_BATTLE_TEST("Teraform Zero can be supressed")
 {
     GIVEN {
         PLAYER(SPECIES_TERAPAGOS_TERASTAL);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WEEZING) { Ability(ABILITY_NEUTRALIZING_GAS); }
         OPPONENT(SPECIES_KYOGRE) { Ability(ABILITY_DRIZZLE); }
         OPPONENT(SPECIES_TAPU_KOKO) { Ability(ABILITY_ELECTRIC_SURGE); }
@@ -60,11 +60,11 @@ SINGLE_BATTLE_TEST("Teraform Zero cannot be swapped")
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_SKILL_SWAP) == EFFECT_SKILL_SWAP);
         PLAYER(SPECIES_TERAPAGOS);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_TERA); MOVE(opponent, MOVE_SKILL_SWAP); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Skill Swap!");
+        MESSAGE("The opposing Moonkey used Skill Swap!");
         MESSAGE("But it failed!");
     }
 }
@@ -74,11 +74,11 @@ SINGLE_BATTLE_TEST("Teraform Zero cannot be copied")
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_ROLE_PLAY) == EFFECT_ROLE_PLAY);
         PLAYER(SPECIES_TERAPAGOS);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_TERA); MOVE(opponent, MOVE_ROLE_PLAY); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Role Play!");
+        MESSAGE("The opposing Moonkey used Role Play!");
         MESSAGE("But it failed!");
     }
 }
@@ -105,7 +105,7 @@ SINGLE_BATTLE_TEST("Teraform Zero doesn't activate if there is no weather or ter
 {
     GIVEN {
         PLAYER(SPECIES_TERAPAGOS_TERASTAL);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_TERA); }
     } SCENE {
@@ -121,7 +121,7 @@ SINGLE_BATTLE_TEST("Teraform Zero doesn't reactivate when Terapagos-Stellar swit
         ASSUME(GetMoveEffect(MOVE_RAIN_DANCE) == EFFECT_WEATHER);
         ASSUME(GetMoveWeatherType(MOVE_RAIN_DANCE) == BATTLE_WEATHER_RAIN);
         PLAYER(SPECIES_TERAPAGOS_TERASTAL);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_KYOGRE) { Ability(ABILITY_DRIZZLE); }
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_TERA); }

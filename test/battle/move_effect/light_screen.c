@@ -13,8 +13,8 @@ SINGLE_BATTLE_TEST("Light Screen reduces special damage", s16 damage)
     PARAMETRIZE { move = MOVE_LIGHT_SCREEN; }
     GIVEN {
         ASSUME(GetMoveCategory(MOVE_WATER_GUN) == DAMAGE_CATEGORY_SPECIAL);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, move); MOVE(opponent, MOVE_WATER_GUN); }
     } SCENE {
@@ -31,8 +31,8 @@ SINGLE_BATTLE_TEST("Light Screen applies for 5 turns")
     s16 damage[6];
     GIVEN {
         ASSUME(GetMoveCategory(MOVE_WATER_GUN) == DAMAGE_CATEGORY_SPECIAL);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_LIGHT_SCREEN); MOVE(opponent, MOVE_WATER_GUN); }
         TURN { MOVE(opponent, MOVE_WATER_GUN); }
@@ -66,14 +66,14 @@ SINGLE_BATTLE_TEST("Light Screen applies for 5 turns")
 SINGLE_BATTLE_TEST("Light Screen fails if already active")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_LIGHT_SCREEN); }
         TURN { MOVE(player, MOVE_LIGHT_SCREEN); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_LIGHT_SCREEN, player);
-        MESSAGE("Wobbuffet used Light Screen!");
+        MESSAGE("Moonkey used Light Screen!");
         MESSAGE("But it failed!");
     }
 }

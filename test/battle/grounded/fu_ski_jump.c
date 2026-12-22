@@ -16,7 +16,7 @@ SINGLE_BATTLE_TEST("Ski Jump's power depends on how much faster the user is", s1
         ASSUME(GetMoveCategory(MOVE_SKI_JUMP) == DAMAGE_CATEGORY_PHYSICAL);
         ASSUME(MoveMakesContact(MOVE_SKI_JUMP));
         PLAYER(SPECIES_SKINGUIN) { Speed(speed); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); }
     } WHEN {
         TURN { MOVE(player, MOVE_SKI_JUMP); }
     } SCENE {
@@ -37,7 +37,7 @@ SINGLE_BATTLE_TEST("Ski Jump counts Slush Rush's doubled Speed", s16 damage)
     PARAMETRIZE { move = MOVE_HAIL; }
     GIVEN {
         PLAYER(SPECIES_SKINGUIN) { Speed(200); Ability(ABILITY_SLUSH_RUSH); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); }
     } WHEN {
         TURN { MOVE(player, move); }
         TURN { MOVE(player, MOVE_SKI_JUMP); }

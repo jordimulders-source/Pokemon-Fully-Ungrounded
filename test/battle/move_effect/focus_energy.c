@@ -11,23 +11,23 @@ SINGLE_BATTLE_TEST("Focus Energy increases the user's critical hit ratio by 1 st
     bool32 useFocusEnergy = 0;
     u32 genConfig = 0, chance = 0;
     for (u32 j = GEN_1; j <= GEN_9; j++) {
-        PARAMETRIZE { genConfig = j; useFocusEnergy = FALSE; chance = j >= GEN_7 ? 24 : 16; } // ~4.16%/6.25% with Wobbuffet's base speed
+        PARAMETRIZE { genConfig = j; useFocusEnergy = FALSE; chance = j >= GEN_7 ? 24 : 16; } // ~4.16%/6.25% with Moonkey's base speed
         PARAMETRIZE { genConfig = j; useFocusEnergy = TRUE;
             if (j >= GEN_6)
                 chance = 2; // 50% / 25%
             else if (j >= GEN_3)
                 chance = 4; // 25%
             else
-                chance = 8; // 12.5% with Wobbuffet's base speed
+                chance = 8; // 12.5% with Moonkey's base speed
         }
     }
     PASSES_RANDOMLY(1, chance, RNG_CRITICAL_HIT);
     GIVEN {
         WITH_CONFIG(B_CRIT_CHANCE, (genConfig == GEN_1)? GEN_2 : genConfig);
         WITH_CONFIG(B_FOCUS_ENERGY_CRIT_RATIO, genConfig);
-        ASSUME(GetSpeciesBaseSpeed(SPECIES_WOBBUFFET) == 33);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        ASSUME(GetSpeciesBaseSpeed(SPECIES_MOONKEY) == 33);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         if (useFocusEnergy)
             TURN { MOVE(player, MOVE_FOCUS_ENERGY); }
@@ -52,9 +52,9 @@ SINGLE_BATTLE_TEST("Focus Energy multiplies crit chance by 4 with gen 1 crit cha
     GIVEN {
         WITH_CONFIG(B_CRIT_CHANCE, GEN_1);
         WITH_CONFIG(B_FOCUS_ENERGY_CRIT_RATIO, genConfig);
-        ASSUME(GetSpeciesBaseSpeed(SPECIES_WOBBUFFET) == 33);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        ASSUME(GetSpeciesBaseSpeed(SPECIES_MOONKEY) == 33);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         if (useFocusEnergy)
             TURN { MOVE(player, MOVE_FOCUS_ENERGY); }
@@ -71,16 +71,16 @@ DOUBLE_BATTLE_TEST("Focus Energy fails if critical hit stage was already increas
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_DRAGON_CHEER) == EFFECT_DRAGON_CHEER);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerRight, MOVE_DRAGON_CHEER, target: playerLeft); }
         TURN { MOVE(playerLeft, MOVE_FOCUS_ENERGY); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DRAGON_CHEER, playerRight);
-        MESSAGE("Wobbuffet is getting pumped!");
+        MESSAGE("Moonkey is getting pumped!");
         MESSAGE("But it failed!");
     } THEN {
         EXPECT(playerLeft->volatiles.dragonCheer);
@@ -92,9 +92,9 @@ SINGLE_BATTLE_TEST("Baton Pass passes Focus Energy's effect")
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_BATON_PASS) == EFFECT_BATON_PASS);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_CATERPIE);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FOCUS_ENERGY); }
         TURN { MOVE(player, MOVE_BATON_PASS); SEND_OUT(player, 1); }

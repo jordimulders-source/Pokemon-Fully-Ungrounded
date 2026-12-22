@@ -5,7 +5,7 @@ SINGLE_BATTLE_TEST("Soundproof makes sound moves fail against the ability user")
 {
     GIVEN {
         ASSUME(IsSoundMove(MOVE_BOOMBURST));
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_EXPLOUD) { Ability(ABILITY_SOUNDPROOF); }
     } WHEN {
         TURN { MOVE(player, MOVE_BOOMBURST); }

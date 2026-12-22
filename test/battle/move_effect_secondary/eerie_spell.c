@@ -9,8 +9,8 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Eerie Spell reduces the PP of the target's last move by 3")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SCRATCH); MOVE(player, MOVE_EERIE_SPELL); }
     } SCENE {
@@ -18,7 +18,7 @@ SINGLE_BATTLE_TEST("Eerie Spell reduces the PP of the target's last move by 3")
         HP_BAR(player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EERIE_SPELL, player);
         HP_BAR(opponent);
-        MESSAGE("The opposing Wobbuffet lost 3 PP from Scratch!");
+        MESSAGE("The opposing Moonkey lost 3 PP from Scratch!");
     } THEN {
         EXPECT_EQ(opponent->pp[0], GetMovePP(MOVE_SCRATCH) - 4); // 1 from Scratch use + 3 from Eerie Spell
     }
@@ -27,8 +27,8 @@ SINGLE_BATTLE_TEST("Eerie Spell reduces the PP of the target's last move by 3")
 SINGLE_BATTLE_TEST("Eerie Spell reduces the PP of a Max Move's base move by 3")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SCRATCH, gimmick: GIMMICK_DYNAMAX); MOVE(player, MOVE_EERIE_SPELL); }
     } SCENE {
@@ -36,7 +36,7 @@ SINGLE_BATTLE_TEST("Eerie Spell reduces the PP of a Max Move's base move by 3")
         HP_BAR(player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EERIE_SPELL, player);
         HP_BAR(opponent);
-        MESSAGE("The opposing Wobbuffet lost 3 PP from Scratch!");
+        MESSAGE("The opposing Moonkey lost 3 PP from Scratch!");
     } THEN {
         EXPECT_EQ(opponent->pp[0], GetMovePP(MOVE_SCRATCH) - 4); // 1 from Max Move use + 3 from Eerie Spell
     }
@@ -45,7 +45,7 @@ SINGLE_BATTLE_TEST("Eerie Spell reduces the PP of a Max Move's base move by 3")
 SINGLE_BATTLE_TEST("Eerie Spell's PP reduction is blocked by Shield Dust")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_VIVILLON) { Ability(ABILITY_SHIELD_DUST); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SCRATCH); MOVE(player, MOVE_EERIE_SPELL); }
@@ -64,8 +64,8 @@ SINGLE_BATTLE_TEST("Eerie Spell's PP reduction is blocked by Covert Cloak")
 {
     GIVEN {
         ASSUME(gItemsInfo[ITEM_COVERT_CLOAK].holdEffect == HOLD_EFFECT_COVERT_CLOAK);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_COVERT_CLOAK); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_COVERT_CLOAK); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SCRATCH); MOVE(player, MOVE_EERIE_SPELL); }
     } SCENE {
@@ -73,7 +73,7 @@ SINGLE_BATTLE_TEST("Eerie Spell's PP reduction is blocked by Covert Cloak")
         HP_BAR(player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EERIE_SPELL, player);
         HP_BAR(opponent);
-        NOT MESSAGE("The opposing Wobbuffet lost 3 PP from Scratch!");
+        NOT MESSAGE("The opposing Moonkey lost 3 PP from Scratch!");
     } THEN {
         EXPECT_EQ(opponent->pp[0], GetMovePP(MOVE_SCRATCH) - 1);
     }
@@ -82,8 +82,8 @@ SINGLE_BATTLE_TEST("Eerie Spell's PP reduction is blocked by Covert Cloak")
 SINGLE_BATTLE_TEST("Eerie Spell does not reduce PP if the target faints")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { HP(1); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SCRATCH); MOVE(player, MOVE_EERIE_SPELL); }
     } SCENE {
@@ -91,7 +91,7 @@ SINGLE_BATTLE_TEST("Eerie Spell does not reduce PP if the target faints")
         HP_BAR(player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EERIE_SPELL, player);
         HP_BAR(opponent);
-        NOT MESSAGE("The opposing Wobbuffet lost 3 PP from Scratch!");
+        NOT MESSAGE("The opposing Moonkey lost 3 PP from Scratch!");
     } THEN {
         EXPECT_EQ(opponent->pp[0], GetMovePP(MOVE_SCRATCH) - 1); // Eerie Spell's PP reduction happens after fainting checks
     }

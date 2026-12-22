@@ -14,9 +14,9 @@ DOUBLE_BATTLE_TEST("Follow Me redirects single target moves used by opponents to
     PARAMETRIZE { moveUser = opponentLeft; partner = opponentRight; }
     PARAMETRIZE { moveUser = opponentRight; partner = opponentLeft; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_SCRATCH, target: moveUser);
@@ -54,9 +54,9 @@ DOUBLE_BATTLE_TEST("Spotlight redirects single target moves used by the opposing
     PARAMETRIZE { moveTarget = opponentLeft; }
     PARAMETRIZE { moveTarget = opponentRight; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_SPOTLIGHT, target: moveTarget);

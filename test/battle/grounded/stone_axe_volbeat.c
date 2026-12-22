@@ -9,7 +9,7 @@ SINGLE_BATTLE_TEST("Stone Axe rocks deal 25% to Fire/Electric Volbeat")
         ASSUME(GetSpeciesType(SPECIES_VOLBEAT, 0) == TYPE_FIRE);
         ASSUME(GetSpeciesType(SPECIES_VOLBEAT, 1) == TYPE_ELECTRIC);
         PLAYER(SPECIES_SANDSLASH);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_VOLBEAT) { HP(400); MaxHP(400); }
     } WHEN {
         TURN { MOVE(player, MOVE_STONE_AXE); }

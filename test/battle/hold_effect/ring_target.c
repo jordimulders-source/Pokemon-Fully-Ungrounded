@@ -11,7 +11,7 @@ SINGLE_BATTLE_TEST("Ring Target removes a holder's type immunity")
     GIVEN {
         ASSUME(GetMoveType(MOVE_TACKLE) == TYPE_NORMAL);
         ASSUME(GetSpeciesType(SPECIES_GASTLY, 0) == TYPE_GHOST || GetSpeciesType(SPECIES_GASTLY, 1) == TYPE_GHOST);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_GASTLY) { Item(ITEM_RING_TARGET); }
     } WHEN {
         TURN { MOVE(player, MOVE_TACKLE); }
@@ -26,7 +26,7 @@ SINGLE_BATTLE_TEST("Ring Target lets Ground-type moves hit Flying-type holders")
     GIVEN {
         ASSUME(GetMoveType(MOVE_EARTHQUAKE) == TYPE_GROUND);
         ASSUME(GetSpeciesType(SPECIES_PIDGEY, 0) == TYPE_FLYING || GetSpeciesType(SPECIES_PIDGEY, 1) == TYPE_FLYING);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_PIDGEY) { Item(ITEM_RING_TARGET); }
     } WHEN {
         TURN { MOVE(player, MOVE_EARTHQUAKE); }
@@ -44,7 +44,7 @@ SINGLE_BATTLE_TEST("Ring Target does not make Flying-type holders grounded")
         ASSUME(gItemsInfo[ITEM_GRASSY_SEED].holdEffect == HOLD_EFFECT_TERRAIN_SEED);
         ASSUME(gItemsInfo[ITEM_GRASSY_SEED].holdEffectParam == HOLD_EFFECT_PARAM_GRASSY_TERRAIN);
         ASSUME(GetSpeciesType(SPECIES_PIDGEY, 0) == TYPE_FLYING || GetSpeciesType(SPECIES_PIDGEY, 1) == TYPE_FLYING);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_PIDGEY) { Item(ITEM_RING_TARGET); MaxHP(100); HP(1); }
     } WHEN {
         TURN { MOVE(player, MOVE_GRASSY_TERRAIN); }

@@ -249,6 +249,7 @@ Zonder het riffdeel na de intro; `docs/concept/MUZIEK.md`.
 ## fu_vs_trio_nieuw_n.mp3: Realm Trio N, een boog met climax (644, 22 dec)
 Indeling in `docs/concept/MUZIEK.md`.
 - `fu_vs_gang_dembow_v1.mp3` (645, 22 dec): gevecht tegen de gang op de beat van dembow v5 (stereo).
+- `fu_vs_gang_club_v2.mp3` (647, 22 dec): gevecht tegen de gang, sneller, met een clubriff (stereo).
 
 ## fu_vs_trio_nieuw_o.mp3: Realm Trio O, afgemaakte zinnen en een eigen climaxmelodie (646, 22 dec)
 Stereo, 0:12 thema, 0:34 tweede thema, 0:51 thema vol, 0:57 climax, 1:13 rust. Wacht op Jordi.

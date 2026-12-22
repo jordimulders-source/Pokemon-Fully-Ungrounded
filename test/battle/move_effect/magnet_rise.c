@@ -10,7 +10,7 @@ SINGLE_BATTLE_TEST("Magnet Rise rises the user into the air, avoiding Ground-typ
 {
     GIVEN {
         ASSUME(GetMoveType(MOVE_EARTHQUAKE) == TYPE_GROUND);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(player, MOVE_MAGNET_RISE); MOVE(opponent, MOVE_EARTHQUAKE); }
@@ -27,7 +27,7 @@ SINGLE_BATTLE_TEST("Magnet Rise fails if the user is Rooted")
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_INGRAIN) == EFFECT_INGRAIN);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(player, MOVE_INGRAIN); }

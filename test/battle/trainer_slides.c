@@ -8,8 +8,8 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Before First Turn")
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_BEFORE_FIRST_TURN);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN {}
     } SCENE {
@@ -23,8 +23,8 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Defender Takes First Critical Hit
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_DEFENDER_TAKES_FIRST_CRITICAL_HIT);
         ASSUME(GetMoveEffect(MOVE_LASER_FOCUS) == EFFECT_LASER_FOCUS);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_LASER_FOCUS); }
         TURN { MOVE(player, MOVE_SCRATCH); }
@@ -41,8 +41,8 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Attacker Lands First Critical Hit
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_ATTACKER_LANDS_FIRST_CRITICAL_HIT);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { EXPECT_MOVE(opponent, MOVE_SURGING_STRIKES); }
     } SCENE {
@@ -58,10 +58,10 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Defender Takes First Super Effect
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_DEFENDER_TAKES_FIRST_SUPER_EFFECTIVE_HIT);
         ASSUME(GetMoveType(MOVE_BITE) == TYPE_DARK);
-        ASSUME(GetSpeciesType(SPECIES_WOBBUFFET, 0) == TYPE_PSYCHIC);
-        ASSUME(GetSpeciesType(SPECIES_WOBBUFFET, 0) == TYPE_PSYCHIC);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        ASSUME(GetSpeciesType(SPECIES_MOONKEY, 0) == TYPE_PSYCHIC);
+        ASSUME(GetSpeciesType(SPECIES_MOONKEY, 0) == TYPE_PSYCHIC);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_BITE); }
     } SCENE {
@@ -76,10 +76,10 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Attacker Lands First Super Effect
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_ATTACKER_LANDS_FIRST_SUPER_EFFECTIVE_HIT);
         ASSUME(GetMoveType(MOVE_BITE) == TYPE_DARK);
-        ASSUME(GetSpeciesType(SPECIES_WOBBUFFET, 0) == TYPE_PSYCHIC);
-        ASSUME(GetSpeciesType(SPECIES_WOBBUFFET, 0) == TYPE_PSYCHIC);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        ASSUME(GetSpeciesType(SPECIES_MOONKEY, 0) == TYPE_PSYCHIC);
+        ASSUME(GetSpeciesType(SPECIES_MOONKEY, 0) == TYPE_PSYCHIC);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { EXPECT_MOVE(opponent, MOVE_BITE); }
     } SCENE {
@@ -95,7 +95,7 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Defender Takes First STAB Hit")
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_DEFENDER_TAKES_FIRST_STAB_MOVE);
         ASSUME((GetMoveType(MOVE_VINE_WHIP)) == GetSpeciesType(SPECIES_BULBASAUR, 0));
         PLAYER(SPECIES_BULBASAUR);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_VINE_WHIP); }
     } SCENE {
@@ -111,7 +111,7 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Attacker Lands First STAB Hit")
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_ATTACKER_LANDS_FIRST_STAB_MOVE);
         ASSUME((GetMoveType(MOVE_VINE_WHIP)) == GetSpeciesType(SPECIES_BULBASAUR, 0));
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_BULBASAUR);
     } WHEN {
         TURN { EXPECT_MOVE(opponent, MOVE_VINE_WHIP); }
@@ -126,13 +126,13 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Defender Takes First Down")
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_DEFENDER_TAKES_FIRST_DOWN);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT) { Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { EXPECT_MOVE(opponent, MOVE_HEALING_WISH); EXPECT_SEND_OUT(opponent,1); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("The opposing Moonkey fainted!");
         MESSAGE("Trainer A: This message plays after the defender loses one mon.{PAUSE_UNTIL_PRESS}");
     }
 }
@@ -142,13 +142,13 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Attacker Lands First Down")
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_ATTACKER_LANDS_FIRST_DOWN);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_HEALING_WISH); SEND_OUT(player,1); }
     } SCENE {
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Moonkey fainted!");
         MESSAGE("Trainer A: This message plays after the attacker KOs one opponent mon.{PAUSE_UNTIL_PRESS}");
     }
 }
@@ -193,13 +193,13 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Opponent Last Switchin")
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_OPPONENT_LAST_SWITCHIN);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_HEALING_WISH); SEND_OUT(player,1); }
     } SCENE {
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Moonkey fainted!");
         MESSAGE("Trainer A: This message plays after the opponent switches in their last Pokemon.{PAUSE_UNTIL_PRESS}");
     }
 }
@@ -209,13 +209,13 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Self Last Switchin")
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_SELF_LAST_SWITCHIN);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT) { Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { EXPECT_MOVE(opponent, MOVE_HEALING_WISH); EXPECT_SEND_OUT(opponent,1); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("The opposing Moonkey fainted!");
         MESSAGE("Trainer A: This message plays after the battler switches in their last Pokemon.{PAUSE_UNTIL_PRESS}");
     }
 }
@@ -226,9 +226,9 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Opponent Last Half Hp")
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_OPPONENT_LAST_HALF_HP);
         ASSUME(GetMoveEffect(MOVE_SUPER_FANG) == EFFECT_FIXED_PERCENT_DAMAGE);
-        ASSUME(GetSpeciesBaseHP(SPECIES_WOBBUFFET) == 190);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        ASSUME(GetSpeciesBaseHP(SPECIES_MOONKEY) == 190);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { EXPECT_MOVE(opponent, MOVE_SUPER_FANG); }
     } SCENE {
@@ -242,9 +242,9 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Self Last Half Hp")
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_SELF_LAST_HALF_HP);
         ASSUME(GetMoveEffect(MOVE_SUPER_FANG) == EFFECT_FIXED_PERCENT_DAMAGE);
-        ASSUME(GetSpeciesBaseHP(SPECIES_WOBBUFFET) == 190);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        ASSUME(GetSpeciesBaseHP(SPECIES_MOONKEY) == 190);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_SUPER_FANG); }
     } SCENE {
@@ -258,8 +258,8 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Opponent Last Low Hp")
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_OPPONENT_LAST_LOW_HP);
         ASSUME(GetMoveEffect(MOVE_FALSE_SWIPE) == EFFECT_FALSE_SWIPE);
-        PLAYER(SPECIES_WOBBUFFET) { Defense(1); Speed(2); }
-        OPPONENT(SPECIES_WOBBUFFET) { Attack(999); Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { Defense(1); Speed(2); }
+        OPPONENT(SPECIES_MOONKEY) { Attack(999); Speed(1); }
     } WHEN {
         TURN { EXPECT_MOVE(opponent, MOVE_FALSE_SWIPE); }
     } SCENE {
@@ -273,8 +273,8 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Self Last Low Hp")
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_SELF_LAST_LOW_HP);
         ASSUME(GetMoveEffect(MOVE_FALSE_SWIPE) == EFFECT_FALSE_SWIPE);
-        PLAYER(SPECIES_WOBBUFFET) { Attack(999); Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Defense(1); Speed(2); }
+        PLAYER(SPECIES_MOONKEY) { Attack(999); Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { Defense(1); Speed(2); }
     } WHEN {
         TURN { MOVE(player, MOVE_FALSE_SWIPE); }
     } SCENE {
@@ -287,7 +287,7 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Attacker Mega Evolution")
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_ATTACKER_MEGA_EVOLUTION);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_LOPUNNY) { Item(ITEM_LOPUNNITE); }
     } WHEN {
         TURN { EXPECT_MOVE(opponent, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
@@ -303,14 +303,14 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Attacker Z Move")
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_ATTACKER_Z_MOVE);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_NORMALIUM_Z); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_NORMALIUM_Z); }
     } WHEN {
         TURN { EXPECT_MOVE(opponent, MOVE_QUICK_ATTACK, gimmick: GIMMICK_Z_MOVE); }
     } SCENE {
         MESSAGE("Trainer A: This message plays before the attacker activates the Z-Move gimmick.{PAUSE_UNTIL_PRESS}");
-        MESSAGE("The opposing Wobbuffet surrounded itself with its Z-Power!");
-        MESSAGE("The opposing Wobbuffet unleashes its full-force Z-Move!");
+        MESSAGE("The opposing Moonkey surrounded itself with its Z-Power!");
+        MESSAGE("The opposing Moonkey unleashes its full-force Z-Move!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BREAKNECK_BLITZ, opponent);
     }
 }
@@ -320,8 +320,8 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Attacker Dynamax")
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_ATTACKER_DYNAMAX);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
     } WHEN {
             TURN { EXPECT_MOVE(opponent, MOVE_CELEBRATE, gimmick: GIMMICK_DYNAMAX); }
     } SCENE {
@@ -335,8 +335,8 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Attacker Tera")
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_ATTACKER_TERA);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
     } WHEN {
             TURN { EXPECT_MOVE(opponent, MOVE_CELEBRATE, gimmick: GIMMICK_TERA); }
     } SCENE {
@@ -352,7 +352,7 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Opponent Mega Evolution")
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_OPPONENT_MEGA_EVOLUTION);
         PLAYER(SPECIES_LOPUNNY) {Item(ITEM_LOPUNNITE); };
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
     } SCENE {
@@ -367,14 +367,14 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Opponent Z Move")
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_OPPONENT_Z_MOVE);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_NORMALIUM_Z); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_NORMALIUM_Z); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_QUICK_ATTACK, gimmick: GIMMICK_Z_MOVE); }
     } SCENE {
         MESSAGE("Trainer A: This message plays before the opponent activates the Z-Move gimmick.{PAUSE_UNTIL_PRESS}");
-        MESSAGE("Wobbuffet surrounded itself with its Z-Power!");
-        MESSAGE("Wobbuffet unleashes its full-force Z-Move!");
+        MESSAGE("Moonkey surrounded itself with its Z-Power!");
+        MESSAGE("Moonkey unleashes its full-force Z-Move!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BREAKNECK_BLITZ, player);
     }
 }
@@ -384,8 +384,8 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Opponent Dynamax")
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_OPPONENT_DYNAMAX);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
     } WHEN {
             TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_DYNAMAX); }
     } SCENE {
@@ -399,8 +399,8 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Opponent Tera")
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_OPPONENT_TERA);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
     } WHEN {
             TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_TERA); }
     } SCENE {
@@ -417,10 +417,10 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Before First Turn")
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_BEFORE_FIRST_TURN);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { }
     } SCENE {
@@ -438,10 +438,10 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Defender Takes First Critical Hit
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_DEFENDER_TAKES_FIRST_CRITICAL_HIT);
         ASSUME(GetMoveEffect(MOVE_LASER_FOCUS) == EFFECT_LASER_FOCUS);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_LASER_FOCUS); }
         TURN { MOVE(playerLeft, MOVE_SCRATCH, target: opponentLeft); }
@@ -461,10 +461,10 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Attacker Lands First Critical Hit
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_ATTACKER_LANDS_FIRST_CRITICAL_HIT);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { EXPECT_MOVE(opponentLeft, MOVE_SURGING_STRIKES); }
     } SCENE {
@@ -485,8 +485,8 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Defender Takes First STAB Hit")
         ASSUME((GetMoveType(MOVE_VINE_WHIP)) == GetSpeciesType(SPECIES_BULBASAUR, 0));
         PLAYER(SPECIES_BULBASAUR);
         PLAYER(SPECIES_BULBASAUR);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_VINE_WHIP, target: opponentLeft); }
     } SCENE {
@@ -505,8 +505,8 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Attacker Lands First STAB Hit")
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_ATTACKER_LANDS_FIRST_STAB_MOVE);
         ASSUME((GetMoveType(MOVE_VINE_WHIP)) == GetSpeciesType(SPECIES_BULBASAUR, 0));
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
         OPPONENT(SPECIES_BULBASAUR);
         OPPONENT(SPECIES_BULBASAUR);
     } WHEN {
@@ -530,12 +530,12 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Defender Takes First Super Effect
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_DEFENDER_TAKES_FIRST_SUPER_EFFECTIVE_HIT);
         ASSUME(GetMoveType(MOVE_BITE) == TYPE_DARK);
-        ASSUME(GetSpeciesType(SPECIES_WOBBUFFET, 0) == TYPE_PSYCHIC);
-        ASSUME(GetSpeciesType(SPECIES_WOBBUFFET, 0) == TYPE_PSYCHIC);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        ASSUME(GetSpeciesType(SPECIES_MOONKEY, 0) == TYPE_PSYCHIC);
+        ASSUME(GetSpeciesType(SPECIES_MOONKEY, 0) == TYPE_PSYCHIC);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_BITE, target: opponentLeft); }
         TURN { MOVE(playerRight, MOVE_BITE, target: opponentRight); }
@@ -555,12 +555,12 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Attacker Lands First Super Effect
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_ATTACKER_LANDS_FIRST_SUPER_EFFECTIVE_HIT);
         ASSUME(GetMoveType(MOVE_BITE) == TYPE_DARK);
-        ASSUME(GetSpeciesType(SPECIES_WOBBUFFET, 0) == TYPE_PSYCHIC);
-        ASSUME(GetSpeciesType(SPECIES_WOBBUFFET, 0) == TYPE_PSYCHIC);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        ASSUME(GetSpeciesType(SPECIES_MOONKEY, 0) == TYPE_PSYCHIC);
+        ASSUME(GetSpeciesType(SPECIES_MOONKEY, 0) == TYPE_PSYCHIC);
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { EXPECT_MOVE(opponentLeft, MOVE_BITE); }
         TURN { EXPECT_MOVE(opponentRight, MOVE_BITE); }
@@ -579,15 +579,15 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Defender Takes First Down")
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_DEFENDER_TAKES_FIRST_DOWN);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { EXPECT_MOVE(opponentLeft, MOVE_HEALING_WISH); EXPECT_SEND_OUT(opponentLeft,2); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("The opposing Moonkey fainted!");
         MESSAGE("Trainer A: This message plays after the defender loses one mon.{PAUSE_UNTIL_PRESS}");
         NONE_OF {
             MESSAGE("Trainer A: This message plays after the defender loses one mon.{PAUSE_UNTIL_PRESS}");
@@ -600,15 +600,15 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Attacker Lands First Down")
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_ATTACKER_LANDS_FIRST_DOWN);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_HEALING_WISH); SEND_OUT(playerLeft,2); }
     } SCENE {
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Moonkey fainted!");
         MESSAGE("Trainer A: This message plays after the attacker KOs one opponent mon.{PAUSE_UNTIL_PRESS}");
         NONE_OF {
             MESSAGE("Trainer A: This message plays after the attacker KOs one opponent mon.{PAUSE_UNTIL_PRESS}");
@@ -667,15 +667,15 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Self Last Switchin")
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_SELF_LAST_SWITCHIN);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { EXPECT_MOVE(opponentLeft, MOVE_HEALING_WISH); EXPECT_SEND_OUT(opponentLeft,2); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("The opposing Moonkey fainted!");
         MESSAGE("Trainer A: This message plays after the battler switches in their last Pokemon.{PAUSE_UNTIL_PRESS}");
         NONE_OF {
             MESSAGE("Trainer A: This message plays after the battler switches in their last Pokemon.{PAUSE_UNTIL_PRESS}");
@@ -688,15 +688,15 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Opponent Last Switchin")
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_OPPONENT_LAST_SWITCHIN);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_HEALING_WISH); SEND_OUT(playerLeft,2); }
     } SCENE {
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Moonkey fainted!");
         MESSAGE("Trainer A: This message plays after the opponent switches in their last Pokemon.{PAUSE_UNTIL_PRESS}");
         NONE_OF {
             MESSAGE("Trainer A: This message plays after the opponent switches in their last Pokemon.{PAUSE_UNTIL_PRESS}");
@@ -710,11 +710,11 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Self Last Half Hp")
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_SELF_LAST_HALF_HP);
         ASSUME(GetMoveEffect(MOVE_SUPER_FANG) == EFFECT_FIXED_PERCENT_DAMAGE);
-        ASSUME(GetSpeciesBaseHP(SPECIES_WOBBUFFET) == 190);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(2); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(4); Moves(MOVE_MEMENTO); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(3); }
+        ASSUME(GetSpeciesBaseHP(SPECIES_MOONKEY) == 190);
+        PLAYER(SPECIES_MOONKEY) { Speed(2); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(4); Moves(MOVE_MEMENTO); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(3); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_SUPER_FANG, target: opponentRight); }
     } SCENE {
@@ -731,11 +731,11 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Opponent Last Half Hp")
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_OPPONENT_LAST_HALF_HP);
         ASSUME(GetMoveEffect(MOVE_SUPER_FANG) == EFFECT_FIXED_PERCENT_DAMAGE);
-        ASSUME(GetSpeciesBaseHP(SPECIES_WOBBUFFET) == 190);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(4); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(3); Moves(MOVE_MEMENTO); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(2); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        ASSUME(GetSpeciesBaseHP(SPECIES_MOONKEY) == 190);
+        PLAYER(SPECIES_MOONKEY) { Speed(4); }
+        PLAYER(SPECIES_MOONKEY) { Speed(3); Moves(MOVE_MEMENTO); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(2); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         TURN {
             MOVE(playerRight, MOVE_MEMENTO, target: playerLeft);
@@ -754,10 +754,10 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Self Last Low Hp")
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_SELF_LAST_LOW_HP);
         ASSUME(GetMoveEffect(MOVE_FALSE_SWIPE) == EFFECT_FALSE_SWIPE);
-        PLAYER(SPECIES_WOBBUFFET) { Attack(999); Speed(2); }
-        PLAYER(SPECIES_WOBBUFFET) { Attack(999); Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Defense(1); Speed(4); Moves(MOVE_MEMENTO);}
-        OPPONENT(SPECIES_WOBBUFFET) { Defense(1); Speed(3); }
+        PLAYER(SPECIES_MOONKEY) { Attack(999); Speed(2); }
+        PLAYER(SPECIES_MOONKEY) { Attack(999); Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { Defense(1); Speed(4); Moves(MOVE_MEMENTO);}
+        OPPONENT(SPECIES_MOONKEY) { Defense(1); Speed(3); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_FALSE_SWIPE, target: opponentRight); }
     } SCENE {
@@ -774,10 +774,10 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Opponent Last Low Hp")
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_OPPONENT_LAST_LOW_HP);
         ASSUME(GetMoveEffect(MOVE_FALSE_SWIPE) == EFFECT_FALSE_SWIPE);
-        PLAYER(SPECIES_WOBBUFFET) { Defense(1); Speed(4); }
-        PLAYER(SPECIES_WOBBUFFET) { Defense(1); Speed(3); Moves(MOVE_MEMENTO); }
-        OPPONENT(SPECIES_WOBBUFFET) { Attack(999); Speed(2); }
-        OPPONENT(SPECIES_WOBBUFFET) { Attack(999); Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { Defense(1); Speed(4); }
+        PLAYER(SPECIES_MOONKEY) { Defense(1); Speed(3); Moves(MOVE_MEMENTO); }
+        OPPONENT(SPECIES_MOONKEY) { Attack(999); Speed(2); }
+        OPPONENT(SPECIES_MOONKEY) { Attack(999); Speed(1); }
     } WHEN {
         TURN {
             MOVE(playerRight, MOVE_MEMENTO, target: playerLeft);
@@ -796,8 +796,8 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Attacker Mega Evolution")
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_ATTACKER_MEGA_EVOLUTION);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_LOPUNNY) { Item(ITEM_LOPUNNITE); };
         OPPONENT(SPECIES_LOPUNNY);
     } WHEN {
@@ -817,10 +817,10 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Attacker Z Move")
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_ATTACKER_Z_MOVE);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_NORMALIUM_Z); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_NORMALIUM_Z); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { EXPECT_MOVE(opponentLeft, MOVE_QUICK_ATTACK, gimmick: GIMMICK_Z_MOVE); }
     } SCENE {
@@ -828,8 +828,8 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Attacker Z Move")
         NONE_OF {
             MESSAGE("Trainer A: This message plays before the attacker activates the Z-Move gimmick.{PAUSE_UNTIL_PRESS}");
         }
-        MESSAGE("The opposing Wobbuffet surrounded itself with its Z-Power!");
-        MESSAGE("The opposing Wobbuffet unleashes its full-force Z-Move!");
+        MESSAGE("The opposing Moonkey surrounded itself with its Z-Power!");
+        MESSAGE("The opposing Moonkey unleashes its full-force Z-Move!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BREAKNECK_BLITZ, opponentLeft);
     }
 }
@@ -839,10 +839,10 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Attacker Dynamax")
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_ATTACKER_DYNAMAX);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
     } WHEN {
             TURN { EXPECT_MOVE(opponentLeft, MOVE_CELEBRATE, gimmick: GIMMICK_DYNAMAX); }
     } SCENE {
@@ -859,10 +859,10 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Attacker Tera")
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_ATTACKER_TERA);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
     } WHEN {
             TURN { EXPECT_MOVE(opponentLeft, MOVE_CELEBRATE, gimmick: GIMMICK_TERA); }
     } SCENE {
@@ -882,8 +882,8 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Opponent Mega Evolution")
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_OPPONENT_MEGA_EVOLUTION);
         PLAYER(SPECIES_LOPUNNY) { Item(ITEM_LOPUNNITE); };
         PLAYER(SPECIES_LOPUNNY);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
     } SCENE {
@@ -901,10 +901,10 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Opponent Z Move")
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_OPPONENT_Z_MOVE);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_NORMALIUM_Z); }
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_NORMALIUM_Z); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_QUICK_ATTACK, gimmick: GIMMICK_Z_MOVE); }
     } SCENE {
@@ -912,8 +912,8 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Opponent Z Move")
         NONE_OF {
             MESSAGE("Trainer A: This message plays before the opponent activates the Z-Move gimmick.{PAUSE_UNTIL_PRESS}");
         }
-        MESSAGE("Wobbuffet surrounded itself with its Z-Power!");
-        MESSAGE("Wobbuffet unleashes its full-force Z-Move!");
+        MESSAGE("Moonkey surrounded itself with its Z-Power!");
+        MESSAGE("Moonkey unleashes its full-force Z-Move!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BREAKNECK_BLITZ, playerLeft);
     }
 }
@@ -923,10 +923,10 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Opponent Dynamax")
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_OPPONENT_DYNAMAX);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
             TURN { MOVE(playerLeft, MOVE_CELEBRATE, gimmick: GIMMICK_DYNAMAX); }
     } SCENE {
@@ -943,10 +943,10 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Opponent Tera")
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_OPPONENT_TERA);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
             TURN { MOVE(playerLeft, MOVE_CELEBRATE, gimmick: GIMMICK_TERA); }
     } SCENE {
@@ -967,10 +967,10 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Before First Turn")
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_BEFORE_FIRST_TURN);
-        PLAYER(SPECIES_WOBBUFFET);
-        PARTNER(SPECIES_WOBBUFFET);
-        OPPONENT_A(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
-        OPPONENT_B(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY);
+        PARTNER(SPECIES_MOONKEY);
+        OPPONENT_A(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
+        OPPONENT_B(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { }
     } SCENE {
@@ -987,18 +987,18 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Defender Takes First Critical Hit")
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_DEFENDER_TAKES_FIRST_CRITICAL_HIT);
         ASSUME(GetMoveEffect(MOVE_LASER_FOCUS) == EFFECT_LASER_FOCUS);
-        PLAYER(SPECIES_WOBBUFFET);
-        PARTNER(SPECIES_WOBBUFFET);
-        OPPONENT_A(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
-        OPPONENT_B(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY);
+        PARTNER(SPECIES_MOONKEY);
+        OPPONENT_A(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
+        OPPONENT_B(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_LASER_FOCUS); }
         TURN { MOVE(playerLeft, MOVE_SURF, target: opponentLeft); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_LASER_FOCUS, playerLeft);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SURF, playerLeft);
-        MESSAGE("A critical hit on the opposing Wobbuffet!");
-        MESSAGE("A critical hit on the opposing Wobbuffet!");
+        MESSAGE("A critical hit on the opposing Moonkey!");
+        MESSAGE("A critical hit on the opposing Moonkey!");
         MESSAGE("Trainer A: This message plays after the defender takes their first critical hit.{PAUSE_UNTIL_PRESS}");
         MESSAGE("Trainer B: This message plays after the defender takes their first critical hit.{PAUSE_UNTIL_PRESS}");
         // Note: Planned PR for additional slides will change slides from using "Player/Opponent" side to "Attacker/Target" side
@@ -1012,10 +1012,10 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Attacker Lands First Critical Hit")
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_ATTACKER_LANDS_FIRST_CRITICAL_HIT);
         TIE_BREAK_TARGET(TARGET_TIE_LO, 0);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
-        PARTNER(SPECIES_WOBBUFFET) { Speed(2); }
-        OPPONENT_A(SPECIES_WOBBUFFET) { Speed(4); }
-        OPPONENT_B(SPECIES_WOBBUFFET) { Speed(3); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); }
+        PARTNER(SPECIES_MOONKEY) { Speed(2); }
+        OPPONENT_A(SPECIES_MOONKEY) { Speed(4); }
+        OPPONENT_B(SPECIES_MOONKEY) { Speed(3); }
     } WHEN {
         TURN {
             MOVE(playerLeft, MOVE_ENDURE);
@@ -1164,13 +1164,13 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Defender Takes First Down")
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_DEFENDER_TAKES_FIRST_DOWN);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); }
         PARTNER(SPECIES_RATICATE) { Speed(2); }
         PARTNER(SPECIES_RATTATA) { Speed(2); }
-        OPPONENT_A(SPECIES_WOBBUFFET) { Speed(4); }
+        OPPONENT_A(SPECIES_MOONKEY) { Speed(4); }
         OPPONENT_A(SPECIES_WYNAUT) { Speed(4); }
         OPPONENT_B(SPECIES_WYNAUT) { Speed(3); }
-        OPPONENT_B(SPECIES_WOBBUFFET) { Speed(3); }
+        OPPONENT_B(SPECIES_MOONKEY) { Speed(3); }
     } WHEN {
         TURN {
             EXPECT_MOVE(playerRight, MOVE_HEALING_WISH); EXPECT_SEND_OUT(playerRight,1);
@@ -1178,7 +1178,7 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Defender Takes First Down")
             EXPECT_MOVE(opponentRight, MOVE_HEALING_WISH); EXPECT_SEND_OUT(opponentRight,1);
         }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("The opposing Moonkey fainted!");
         MESSAGE("Trainer A: This message plays after the defender loses one mon.{PAUSE_UNTIL_PRESS}");
         MESSAGE("The opposing Wynaut fainted!");
         MESSAGE("Trainer B: This message plays after the defender loses one mon.{PAUSE_UNTIL_PRESS}");
@@ -1192,14 +1192,14 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Attacker Lands First Down")
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_ATTACKER_LANDS_FIRST_DOWN);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(4); }
+        PLAYER(SPECIES_MOONKEY) { Speed(4); }
         PLAYER(SPECIES_WYNAUT) { Speed(4); }
         PARTNER(SPECIES_RATICATE) { Speed(3); }
         PARTNER(SPECIES_RATTATA) { Speed(3); }
-        OPPONENT_A(SPECIES_WOBBUFFET) { Speed(2); }
+        OPPONENT_A(SPECIES_MOONKEY) { Speed(2); }
         OPPONENT_A(SPECIES_WYNAUT) { Speed(2); }
         OPPONENT_B(SPECIES_WYNAUT) { Speed(1); }
-        OPPONENT_B(SPECIES_WOBBUFFET) { Speed(1); }
+        OPPONENT_B(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         TURN {
             MOVE(playerLeft, MOVE_HEALING_WISH); SEND_OUT(playerLeft,1);
@@ -1208,11 +1208,11 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Attacker Lands First Down")
             EXPECT_MOVE(opponentRight, MOVE_HEALING_WISH); EXPECT_SEND_OUT(opponentRight,1);
         }
     } SCENE {
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Moonkey fainted!");
         MESSAGE("Trainer A: This message plays after the attacker KOs one opponent mon.{PAUSE_UNTIL_PRESS}");
         MESSAGE("Raticate fainted!");
         MESSAGE("Trainer B: This message plays after the attacker KOs one opponent mon.{PAUSE_UNTIL_PRESS}");
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("The opposing Moonkey fainted!");
         MESSAGE("Trainer Partner: This message plays after the attacker KOs one opponent mon.{PAUSE_UNTIL_PRESS}");
     }
 }
@@ -1289,13 +1289,13 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Self Last Switchin")
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_SELF_LAST_SWITCHIN);
         TIE_BREAK_TARGET(TARGET_TIE_HI, 0);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); }
         PARTNER(SPECIES_RATICATE) { Speed(3); }
         PARTNER(SPECIES_RATTATA) { Speed(3); }
-        OPPONENT_A(SPECIES_WOBBUFFET) { Speed(4); }
+        OPPONENT_A(SPECIES_MOONKEY) { Speed(4); }
         OPPONENT_A(SPECIES_WYNAUT) { Speed(4); }
         OPPONENT_B(SPECIES_WYNAUT) { Speed(2); }
-        OPPONENT_B(SPECIES_WOBBUFFET) { Speed(2); }
+        OPPONENT_B(SPECIES_MOONKEY) { Speed(2); }
     } WHEN {
         TURN {
             EXPECT_MOVE(opponentLeft, MOVE_MEMENTO); EXPECT_SEND_OUT(opponentLeft,1);
@@ -1303,7 +1303,7 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Self Last Switchin")
             EXPECT_MOVE(opponentRight, MOVE_MEMENTO); EXPECT_SEND_OUT(opponentRight,1);
         }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("The opposing Moonkey fainted!");
         MESSAGE("Raticate fainted!");
         MESSAGE("The opposing Wynaut fainted!");
         MESSAGE("Trainer A: This message plays after the battler switches in their last Pokemon.{PAUSE_UNTIL_PRESS}");
@@ -1318,14 +1318,14 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Opponent Last Switchin")
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_OPPONENT_LAST_SWITCHIN);
         TIE_BREAK_TARGET(TARGET_TIE_HI, 0);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(4); }
+        PLAYER(SPECIES_MOONKEY) { Speed(4); }
         PLAYER(SPECIES_WYNAUT) { Speed(4); }
         PARTNER(SPECIES_RATICATE) { Speed(2); }
         PARTNER(SPECIES_RATTATA) { Speed(2); }
-        OPPONENT_A(SPECIES_WOBBUFFET) { Speed(3); }
+        OPPONENT_A(SPECIES_MOONKEY) { Speed(3); }
         OPPONENT_A(SPECIES_WYNAUT) { Speed(3); }
         OPPONENT_B(SPECIES_WYNAUT) { Speed(1); }
-        OPPONENT_B(SPECIES_WOBBUFFET) { Speed(1); }
+        OPPONENT_B(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         TURN {
             MOVE(playerLeft, MOVE_MEMENTO, target: opponentRight); SEND_OUT(playerLeft,1);
@@ -1334,8 +1334,8 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Opponent Last Switchin")
             EXPECT_MOVE(opponentRight, MOVE_CELEBRATE);
         }
     } SCENE {
-        MESSAGE("Wobbuffet fainted!");
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("Moonkey fainted!");
+        MESSAGE("The opposing Moonkey fainted!");
         MESSAGE("Raticate fainted!");
         MESSAGE("Trainer A: This message plays after the opponent switches in their last Pokemon.{PAUSE_UNTIL_PRESS}");
         MESSAGE("Trainer Partner: This message plays after the opponent switches in their last Pokemon.{PAUSE_UNTIL_PRESS}");
@@ -1349,12 +1349,12 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Self Last Half Hp")
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_SELF_LAST_HALF_HP);
         ASSUME(GetMoveEffect(MOVE_SUPER_FANG) == EFFECT_FIXED_PERCENT_DAMAGE);
-        ASSUME(GetSpeciesBaseHP(SPECIES_WOBBUFFET) == 190);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(4); HP(1); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(4); }
-        PARTNER(SPECIES_WOBBUFFET) { Speed(3); }
-        OPPONENT_A(SPECIES_WOBBUFFET) { Speed(2); Moves(MOVE_SURF); }
-        OPPONENT_B(SPECIES_WOBBUFFET) { Speed(1); Moves(MOVE_SUPER_FANG); }
+        ASSUME(GetSpeciesBaseHP(SPECIES_MOONKEY) == 190);
+        PLAYER(SPECIES_MOONKEY) { Speed(4); HP(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(4); }
+        PARTNER(SPECIES_MOONKEY) { Speed(3); }
+        OPPONENT_A(SPECIES_MOONKEY) { Speed(2); Moves(MOVE_SURF); }
+        OPPONENT_B(SPECIES_MOONKEY) { Speed(1); Moves(MOVE_SUPER_FANG); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_SUPER_FANG, target: opponentLeft); SEND_OUT(playerLeft, 1);
             MOVE(playerRight, MOVE_SUPER_FANG, target: opponentRight); }
@@ -1371,11 +1371,11 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Opponent Last Half Hp")
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_OPPONENT_LAST_HALF_HP);
         ASSUME(GetMoveEffect(MOVE_SUPER_FANG) == EFFECT_FIXED_PERCENT_DAMAGE);
-        ASSUME(GetSpeciesBaseHP(SPECIES_WOBBUFFET) == 190);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
-        PARTNER(SPECIES_WOBBUFFET) { Speed(2); }
-        OPPONENT_A(SPECIES_WOBBUFFET) { Speed(3); }
-        OPPONENT_B(SPECIES_WOBBUFFET) { Speed(4); }
+        ASSUME(GetSpeciesBaseHP(SPECIES_MOONKEY) == 190);
+        PLAYER(SPECIES_MOONKEY) { Speed(1); }
+        PARTNER(SPECIES_MOONKEY) { Speed(2); }
+        OPPONENT_A(SPECIES_MOONKEY) { Speed(3); }
+        OPPONENT_B(SPECIES_MOONKEY) { Speed(4); }
     } WHEN {
         TURN {
             MOVE(playerLeft, MOVE_BELLY_DRUM);
@@ -1396,10 +1396,10 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Self Last Low Hp")
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_SELF_LAST_LOW_HP);
         ASSUME(GetMoveEffect(MOVE_FALSE_SWIPE) == EFFECT_FALSE_SWIPE);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(4); MaxHP(400); HP(201); }
-        PARTNER(SPECIES_WOBBUFFET) { Speed(3); MaxHP(400); HP(201); }
-        OPPONENT_A(SPECIES_WOBBUFFET) { Speed(2); MaxHP(400); HP(201); }
-        OPPONENT_B(SPECIES_WOBBUFFET) { Speed(1); MaxHP(400); HP(201); }
+        PLAYER(SPECIES_MOONKEY) { Speed(4); MaxHP(400); HP(201); }
+        PARTNER(SPECIES_MOONKEY) { Speed(3); MaxHP(400); HP(201); }
+        OPPONENT_A(SPECIES_MOONKEY) { Speed(2); MaxHP(400); HP(201); }
+        OPPONENT_B(SPECIES_MOONKEY) { Speed(1); MaxHP(400); HP(201); }
     } WHEN {
         TURN {
             EXPECT_MOVE(opponentLeft, MOVE_BELLY_DRUM);
@@ -1426,11 +1426,11 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Opponent Last Low Hp")
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_OPPONENT_LAST_LOW_HP);
         ASSUME(GetMoveEffect(MOVE_SUPER_FANG) == EFFECT_FIXED_PERCENT_DAMAGE);
-        ASSUME(GetSpeciesBaseHP(SPECIES_WOBBUFFET) == 190);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); MaxHP(400); HP(201); }
-        PARTNER(SPECIES_WOBBUFFET) { Speed(2); MaxHP(400); HP(201); }
-        OPPONENT_A(SPECIES_WOBBUFFET) { Speed(4); MaxHP(400); HP(201); }
-        OPPONENT_B(SPECIES_WOBBUFFET) { Speed(3); MaxHP(400); HP(201); }
+        ASSUME(GetSpeciesBaseHP(SPECIES_MOONKEY) == 190);
+        PLAYER(SPECIES_MOONKEY) { Speed(1); MaxHP(400); HP(201); }
+        PARTNER(SPECIES_MOONKEY) { Speed(2); MaxHP(400); HP(201); }
+        OPPONENT_A(SPECIES_MOONKEY) { Speed(4); MaxHP(400); HP(201); }
+        OPPONENT_B(SPECIES_MOONKEY) { Speed(3); MaxHP(400); HP(201); }
     } WHEN {
         TURN {
             EXPECT_MOVE(opponentLeft, MOVE_BELLY_DRUM);
@@ -1456,7 +1456,7 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Attacker Mega Evolution")
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_ATTACKER_MEGA_EVOLUTION);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(4); }
+        PLAYER(SPECIES_MOONKEY) { Speed(4); }
         PARTNER(SPECIES_AERODACTYL) { Speed(2); Item(ITEM_AERODACTYLITE); }
         OPPONENT_A(SPECIES_LOPUNNY) { Speed(3); Item(ITEM_LOPUNNITE); }
         OPPONENT_B(SPECIES_MEDICHAM) { Speed(1); Item(ITEM_MEDICHAMITE); }
@@ -1485,10 +1485,10 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Attacker Z Move")
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_ATTACKER_Z_MOVE);
         TIE_BREAK_TARGET(TARGET_TIE_LO, 0);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(4); }
-        PARTNER(SPECIES_WOBBUFFET) { Speed(2); Item(ITEM_NORMALIUM_Z); }
-        OPPONENT_A(SPECIES_WOBBUFFET) { Speed(3); Item(ITEM_NORMALIUM_Z); }
-        OPPONENT_B(SPECIES_WOBBUFFET) { Speed(1); Item(ITEM_NORMALIUM_Z); }
+        PLAYER(SPECIES_MOONKEY) { Speed(4); }
+        PARTNER(SPECIES_MOONKEY) { Speed(2); Item(ITEM_NORMALIUM_Z); }
+        OPPONENT_A(SPECIES_MOONKEY) { Speed(3); Item(ITEM_NORMALIUM_Z); }
+        OPPONENT_B(SPECIES_MOONKEY) { Speed(1); Item(ITEM_NORMALIUM_Z); }
     } WHEN {
         TURN {
             EXPECT_MOVE(opponentLeft, MOVE_QUICK_ATTACK, gimmick: GIMMICK_Z_MOVE);
@@ -1497,18 +1497,18 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Attacker Z Move")
         }
     } SCENE {
         MESSAGE("Trainer A: This message plays before the attacker activates the Z-Move gimmick.{PAUSE_UNTIL_PRESS}");
-        MESSAGE("The opposing Wobbuffet surrounded itself with its Z-Power!");
-        MESSAGE("The opposing Wobbuffet unleashes its full-force Z-Move!");
+        MESSAGE("The opposing Moonkey surrounded itself with its Z-Power!");
+        MESSAGE("The opposing Moonkey unleashes its full-force Z-Move!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BREAKNECK_BLITZ, opponentLeft);
 
         MESSAGE("Trainer Partner: This message plays before the attacker activates the Z-Move gimmick.{PAUSE_UNTIL_PRESS}");
-        MESSAGE("Wobbuffet surrounded itself with its Z-Power!");
-        MESSAGE("Wobbuffet unleashes its full-force Z-Move!");
+        MESSAGE("Moonkey surrounded itself with its Z-Power!");
+        MESSAGE("Moonkey unleashes its full-force Z-Move!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BREAKNECK_BLITZ, playerRight);
 
         MESSAGE("Trainer B: This message plays before the attacker activates the Z-Move gimmick.{PAUSE_UNTIL_PRESS}");
-        MESSAGE("The opposing Wobbuffet surrounded itself with its Z-Power!");
-        MESSAGE("The opposing Wobbuffet unleashes its full-force Z-Move!");
+        MESSAGE("The opposing Moonkey surrounded itself with its Z-Power!");
+        MESSAGE("The opposing Moonkey unleashes its full-force Z-Move!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BREAKNECK_BLITZ, opponentRight);
     }
 }
@@ -1523,10 +1523,10 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Attacker Dynamax")
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_ATTACKER_DYNAMAX);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(4); }
-        PARTNER(SPECIES_WOBBUFFET) { Speed(2); DynamaxLevel(10); }
-        OPPONENT_A(SPECIES_WOBBUFFET) { Speed(3); DynamaxLevel(dynamaxLevelA); }
-        OPPONENT_B(SPECIES_WOBBUFFET) { Speed(1); DynamaxLevel(dynamaxLevelB); }
+        PLAYER(SPECIES_MOONKEY) { Speed(4); }
+        PARTNER(SPECIES_MOONKEY) { Speed(2); DynamaxLevel(10); }
+        OPPONENT_A(SPECIES_MOONKEY) { Speed(3); DynamaxLevel(dynamaxLevelA); }
+        OPPONENT_B(SPECIES_MOONKEY) { Speed(1); DynamaxLevel(dynamaxLevelB); }
     } WHEN {
             TURN {
                 if (dynamaxLevelA == 10)
@@ -1562,10 +1562,10 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Attacker Tera")
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_ATTACKER_TERA);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(4); }
-        PARTNER(SPECIES_WOBBUFFET) { Speed(2); }
-        OPPONENT_A(SPECIES_WOBBUFFET) { Speed(3); Moves(MOVE_CELEBRATE); }
-        OPPONENT_B(SPECIES_WOBBUFFET) { Speed(1); Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Speed(4); }
+        PARTNER(SPECIES_MOONKEY) { Speed(2); }
+        OPPONENT_A(SPECIES_MOONKEY) { Speed(3); Moves(MOVE_CELEBRATE); }
+        OPPONENT_B(SPECIES_MOONKEY) { Speed(1); Moves(MOVE_CELEBRATE); }
     } WHEN {
             TURN {
                 EXPECT_MOVE(opponentLeft, MOVE_CELEBRATE, gimmick: GIMMICK_TERA);
@@ -1643,10 +1643,10 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Opponent Z Move")
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_OPPONENT_Z_MOVE);
         TIE_BREAK_TARGET(TARGET_TIE_LO, 0);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(4); Item(ITEM_NORMALIUM_Z); }
-        PARTNER(SPECIES_WOBBUFFET) { Speed(2); Item(ITEM_NORMALIUM_Z); }
-        OPPONENT_A(SPECIES_WOBBUFFET) { Speed(3); Item(ITEM_NORMALIUM_Z); }
-        OPPONENT_B(SPECIES_WOBBUFFET) { Speed(1); Item(ITEM_NORMALIUM_Z); }
+        PLAYER(SPECIES_MOONKEY) { Speed(4); Item(ITEM_NORMALIUM_Z); }
+        PARTNER(SPECIES_MOONKEY) { Speed(2); Item(ITEM_NORMALIUM_Z); }
+        OPPONENT_A(SPECIES_MOONKEY) { Speed(3); Item(ITEM_NORMALIUM_Z); }
+        OPPONENT_B(SPECIES_MOONKEY) { Speed(1); Item(ITEM_NORMALIUM_Z); }
     } WHEN {
         TURN {
             MOVE(playerLeft, MOVE_QUICK_ATTACK, gimmick: GIMMICK_Z_MOVE, target: opponentLeft);
@@ -1665,13 +1665,13 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Opponent Z Move")
             MESSAGE("Trainer Partner: This message plays before the opponent activates the Z-Move gimmick.{PAUSE_UNTIL_PRESS}");
             MESSAGE("Trainer A: This message plays before the opponent activates the Z-Move gimmick.{PAUSE_UNTIL_PRESS}");
         }
-        MESSAGE("Wobbuffet surrounded itself with its Z-Power!");
-        MESSAGE("Wobbuffet unleashes its full-force Z-Move!");
+        MESSAGE("Moonkey surrounded itself with its Z-Power!");
+        MESSAGE("Moonkey unleashes its full-force Z-Move!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BREAKNECK_BLITZ, playerLeft);
 
         MESSAGE("Trainer Partner: This message plays before the opponent activates the Z-Move gimmick.{PAUSE_UNTIL_PRESS}");
-        MESSAGE("The opposing Wobbuffet surrounded itself with its Z-Power!");
-        MESSAGE("The opposing Wobbuffet unleashes its full-force Z-Move!");
+        MESSAGE("The opposing Moonkey surrounded itself with its Z-Power!");
+        MESSAGE("The opposing Moonkey unleashes its full-force Z-Move!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BREAKNECK_BLITZ, opponentLeft);
 
         NONE_OF {
@@ -1680,12 +1680,12 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Opponent Z Move")
             MESSAGE("Trainer B: This message plays before the opponent activates the Z-Move gimmick.{PAUSE_UNTIL_PRESS}");
         }
 
-        MESSAGE("Wobbuffet surrounded itself with its Z-Power!");
-        MESSAGE("Wobbuffet unleashes its full-force Z-Move!");
+        MESSAGE("Moonkey surrounded itself with its Z-Power!");
+        MESSAGE("Moonkey unleashes its full-force Z-Move!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BREAKNECK_BLITZ, playerRight);
 
-        MESSAGE("The opposing Wobbuffet surrounded itself with its Z-Power!");
-        MESSAGE("The opposing Wobbuffet unleashes its full-force Z-Move!");
+        MESSAGE("The opposing Moonkey surrounded itself with its Z-Power!");
+        MESSAGE("The opposing Moonkey unleashes its full-force Z-Move!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BREAKNECK_BLITZ, opponentRight);
     }
 }
@@ -1695,10 +1695,10 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Opponent Dynamax")
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_OPPONENT_DYNAMAX);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(4); }
-        PARTNER(SPECIES_WOBBUFFET) { Speed(2); DynamaxLevel(10); }
-        OPPONENT_A(SPECIES_WOBBUFFET) { Speed(3); DynamaxLevel(10); }
-        OPPONENT_B(SPECIES_WOBBUFFET) { Speed(1); Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Speed(4); }
+        PARTNER(SPECIES_MOONKEY) { Speed(2); DynamaxLevel(10); }
+        OPPONENT_A(SPECIES_MOONKEY) { Speed(3); DynamaxLevel(10); }
+        OPPONENT_B(SPECIES_MOONKEY) { Speed(1); Moves(MOVE_CELEBRATE); }
     } WHEN {
             TURN {
                 EXPECT_MOVE(opponentLeft, MOVE_CELEBRATE, gimmick: GIMMICK_DYNAMAX);
@@ -1720,10 +1720,10 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Opponent Tera")
     GIVEN {
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_OPPONENT_TERA);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(4); }
-        PARTNER(SPECIES_WOBBUFFET) { Speed(2); }
-        OPPONENT_A(SPECIES_WOBBUFFET) { Speed(3); Moves(MOVE_CELEBRATE); }
-        OPPONENT_B(SPECIES_WOBBUFFET) { Speed(1); Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Speed(4); }
+        PARTNER(SPECIES_MOONKEY) { Speed(2); }
+        OPPONENT_A(SPECIES_MOONKEY) { Speed(3); Moves(MOVE_CELEBRATE); }
+        OPPONENT_B(SPECIES_MOONKEY) { Speed(1); Moves(MOVE_CELEBRATE); }
     } WHEN {
             TURN {
                 MOVE(playerLeft, MOVE_CELEBRATE, gimmick: GIMMICK_TERA);

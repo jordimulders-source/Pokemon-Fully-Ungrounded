@@ -26,7 +26,7 @@ DOUBLE_BATTLE_TEST("Flower Veil prevents status on allied Grass-types - right ta
     PARAMETRIZE { move = MOVE_HYPNOSIS; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_COMFEY) { Ability(ABILITY_FLOWER_VEIL); }
         OPPONENT(SPECIES_CHIKORITA);
@@ -50,7 +50,7 @@ DOUBLE_BATTLE_TEST("Flower Veil prevents status on allied Grass-types - left tar
     PARAMETRIZE { move = MOVE_HYPNOSIS; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_CHIKORITA);
         OPPONENT(SPECIES_COMFEY) { Ability(ABILITY_FLOWER_VEIL); }
@@ -68,7 +68,7 @@ DOUBLE_BATTLE_TEST("Flower Veil's stat reduction protection considers Contrary")
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_SWAGGER) == EFFECT_SWAGGER);
         ASSUME(GetSpeciesType(SPECIES_SNIVY, 0) == TYPE_GRASS || GetSpeciesType(SPECIES_SNIVY, 1) == TYPE_GRASS);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_COMFEY) { Ability(ABILITY_FLOWER_VEIL); }
         OPPONENT(SPECIES_SNIVY) { Ability(ABILITY_CONTRARY); }
@@ -95,7 +95,7 @@ DOUBLE_BATTLE_TEST("Flower Veil does not prevent self-inflicted stat drops - mov
         ASSUME_STAT_CHANGE(MOVE_CURSE, attack: +1, defense: +1, speed: -1);
         PLAYER(SPECIES_CHIKORITA);
         PLAYER(SPECIES_COMFEY) { Ability(ABILITY_FLOWER_VEIL); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(playerLeft, move, target: opponentLeft); }
@@ -124,7 +124,7 @@ DOUBLE_BATTLE_TEST("Flower Veil does not prevent self-inflicted stat drops - abi
         ASSUME(GetMoveCategory(MOVE_SCRATCH) == DAMAGE_CATEGORY_PHYSICAL);
         PLAYER(SPECIES_SLUGMA) { Ability(ABILITY_WEAK_ARMOR); }
         PLAYER(SPECIES_COMFEY) { Ability(ABILITY_FLOWER_VEIL); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_FORESTS_CURSE, target: playerLeft); }

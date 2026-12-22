@@ -34,7 +34,7 @@ SINGLE_BATTLE_TEST("Techno Blast changes type depending on the drive the user ho
     PARAMETRIZE { species = SPECIES_DRATINI; item = ITEM_CHILL_DRIVE; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(item); }
+        PLAYER(SPECIES_MOONKEY) { Item(item); }
         OPPONENT(species);
     } WHEN {
         TURN { MOVE(player, MOVE_TECHNO_BLAST); }
@@ -58,7 +58,7 @@ SINGLE_BATTLE_TEST("Judgment changes type depending on the Plate the user holds"
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_JUDGMENT) == EFFECT_CHANGE_TYPE_ON_ITEM);
         ASSUME(GetMoveEffectArg_HoldEffect(MOVE_JUDGMENT) == HOLD_EFFECT_PLATE);
-        PLAYER(SPECIES_WOBBUFFET) { Item(item); }
+        PLAYER(SPECIES_MOONKEY) { Item(item); }
         OPPONENT(species);
     } WHEN {
         TURN { MOVE(player, MOVE_JUDGMENT); }
@@ -82,7 +82,7 @@ SINGLE_BATTLE_TEST("Multi-Attack changes type depending on the Memory the user h
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_MULTI_ATTACK) == EFFECT_CHANGE_TYPE_ON_ITEM);
         ASSUME(GetMoveEffectArg_HoldEffect(MOVE_MULTI_ATTACK) == HOLD_EFFECT_MEMORY);
-        PLAYER(SPECIES_WOBBUFFET) { Item(item); }
+        PLAYER(SPECIES_MOONKEY) { Item(item); }
         OPPONENT(species);
     } WHEN {
         TURN { MOVE(player, MOVE_MULTI_ATTACK); }

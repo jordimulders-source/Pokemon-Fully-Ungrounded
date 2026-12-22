@@ -142,7 +142,7 @@ SINGLE_BATTLE_TEST("Inverse battle reverses type matchups")
     GIVEN {
         FLAG_SET(B_FLAG_INVERSE_BATTLE);
         ASSUME(GetMoveEffect(MOVE_WORRY_SEED) == EFFECT_OVERWRITE_ABILITY);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(species);
     }
     WHEN {

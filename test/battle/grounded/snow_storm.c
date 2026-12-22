@@ -9,12 +9,12 @@ SINGLE_BATTLE_TEST("Snow Storm deals 1/16 damage per turn to non-Ice types")
     GIVEN {
         ASSUME(GetSpeciesType(SPECIES_GLALIE, 0) == TYPE_ICE);
         PLAYER(SPECIES_GLALIE);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_HAIL); }
     } SCENE {
         MESSAGE("A snow storm started!");
-        MESSAGE("The opposing Wobbuffet is buffeted by the snow storm!");
+        MESSAGE("The opposing Moonkey is buffeted by the snow storm!");
         HP_BAR(opponent, captureDamage: &damage);
     } THEN { EXPECT_EQ(damage, opponent->maxHP / 16); }
 }
@@ -25,7 +25,7 @@ SINGLE_BATTLE_TEST("Snow Storm multiplies the defense of Ice-types by 1.5x", s16
     PARAMETRIZE { move = MOVE_HAIL; }
     PARAMETRIZE { move = MOVE_CELEBRATE; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_GLALIE);
     } WHEN {
         TURN { MOVE(opponent, move); }
@@ -41,7 +41,7 @@ SINGLE_BATTLE_TEST("Snowscape stays harmless")
 {
     GIVEN {
         PLAYER(SPECIES_GLALIE);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SNOWSCAPE); }
     } SCENE {

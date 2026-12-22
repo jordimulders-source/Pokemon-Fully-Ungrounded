@@ -12,7 +12,7 @@ SINGLE_BATTLE_TEST("Psycho Shift burn is blocked by Substitute unless the user h
         ASSUME(GetMoveEffect(MOVE_PSYCHO_SHIFT) == EFFECT_PSYCHO_SHIFT);
         ASSUME(GetMoveEffect(MOVE_SUBSTITUTE) == EFFECT_SUBSTITUTE);
         PLAYER(SPECIES_DRAGAPULT) { Ability(ability); Status1(STATUS1_BURN); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SUBSTITUTE); MOVE(player, MOVE_PSYCHO_SHIFT); }
     } SCENE {
@@ -55,7 +55,7 @@ SINGLE_BATTLE_TEST("Psycho Shift burn is blocked by Safeguard unless the user ha
         ASSUME(GetMoveEffect(MOVE_PSYCHO_SHIFT) == EFFECT_PSYCHO_SHIFT);
         ASSUME(GetMoveEffect(MOVE_SAFEGUARD) == EFFECT_SAFEGUARD);
         PLAYER(SPECIES_DRAGAPULT) { Ability(ability); Status1(STATUS1_BURN); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SAFEGUARD); MOVE(player, MOVE_PSYCHO_SHIFT); }
     } SCENE {
@@ -91,7 +91,7 @@ SINGLE_BATTLE_TEST("Psycho Shift triggers Synchronize before curing the user (Ge
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_PSYCHO_SHIFT) == EFFECT_PSYCHO_SHIFT);
-        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_BURN); }
+        PLAYER(SPECIES_MOONKEY) { Status1(STATUS1_BURN); }
         OPPONENT(SPECIES_ABRA) { Ability(ABILITY_SYNCHRONIZE); }
     } WHEN {
         TURN { MOVE(player, MOVE_PSYCHO_SHIFT); }

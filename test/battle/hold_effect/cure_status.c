@@ -15,8 +15,8 @@ SINGLE_BATTLE_TEST("Pecha and Lum Berries cure poison")
 
     GIVEN {
         ASSUME(gItemsInfo[ITEM_PECHA_BERRY].holdEffect == HOLD_EFFECT_CURE_PSN);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(item); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(item); }
     } WHEN {
         TURN { MOVE(player, MOVE_POISON_POWDER); }
     } SCENE {
@@ -37,8 +37,8 @@ SINGLE_BATTLE_TEST("Pecha and Lum Berries cure bad poison")
 
     GIVEN {
         ASSUME(gItemsInfo[ITEM_PECHA_BERRY].holdEffect == HOLD_EFFECT_CURE_PSN);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(item); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(item); }
     } WHEN {
         TURN { MOVE(player, MOVE_TOXIC); }
     } SCENE {
@@ -59,8 +59,8 @@ SINGLE_BATTLE_TEST("Rawst and Lum Berries cure burn")
 
     GIVEN {
         ASSUME(gItemsInfo[ITEM_RAWST_BERRY].holdEffect == HOLD_EFFECT_CURE_BRN);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(item); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(item); }
     } WHEN {
         TURN { MOVE(player, MOVE_WILL_O_WISP); }
     } SCENE {
@@ -81,8 +81,8 @@ SINGLE_BATTLE_TEST("Aspear and Lum Berries cure freeze or frostbite")
 
     GIVEN {
         ASSUME(gItemsInfo[ITEM_ASPEAR_BERRY].holdEffect == HOLD_EFFECT_CURE_FRZ);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(item); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(item); }
     } WHEN {
         TURN { MOVE(player, MOVE_ICE_PUNCH); }
     } SCENE {
@@ -103,8 +103,8 @@ SINGLE_BATTLE_TEST("Chesto and Lum Berries cure sleep")
 
     GIVEN {
         ASSUME(gItemsInfo[ITEM_CHESTO_BERRY].holdEffect == HOLD_EFFECT_CURE_SLP);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(item); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(item); }
     } WHEN {
         TURN { MOVE(player, MOVE_HYPNOSIS); }
     } SCENE {
@@ -121,8 +121,8 @@ SINGLE_BATTLE_TEST("Chesto Berry cures sleep when Yawn takes effect")
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_YAWN) == EFFECT_YAWN);
         ASSUME(gItemsInfo[ITEM_CHESTO_BERRY].holdEffect == HOLD_EFFECT_CURE_SLP);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_CHESTO_BERRY); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_CHESTO_BERRY); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_YAWN); }
         TURN { MOVE(opponent, MOVE_CELEBRATE); }
@@ -145,7 +145,7 @@ SINGLE_BATTLE_TEST("Chesto and Lum Berries don't trigger if the holder has Comat
     GIVEN {
         ASSUME(gItemsInfo[ITEM_CHESTO_BERRY].holdEffect == HOLD_EFFECT_CURE_SLP);
         ASSUME(gItemsInfo[ITEM_LUM_BERRY].holdEffect == HOLD_EFFECT_CURE_STATUS);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_KOMALA) { Ability(ABILITY_COMATOSE); Item(item); }
     } WHEN {
         TURN { }
@@ -165,8 +165,8 @@ SINGLE_BATTLE_TEST("Cheri and Lum Berries cure paralysis")
 
     GIVEN {
         ASSUME(gItemsInfo[ITEM_CHERI_BERRY].holdEffect == HOLD_EFFECT_CURE_PAR);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(item); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(item); }
     } WHEN {
         TURN { MOVE(player, MOVE_THUNDER_WAVE); }
     } SCENE {
@@ -187,8 +187,8 @@ SINGLE_BATTLE_TEST("Perism and Lum Berries cure confusion")
 
     GIVEN {
         ASSUME(gItemsInfo[ITEM_PERSIM_BERRY].holdEffect == HOLD_EFFECT_CURE_CONFUSION);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(item); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(item); }
     } WHEN {
         TURN { MOVE(player, MOVE_CONFUSE_RAY); }
     } SCENE {
@@ -216,8 +216,8 @@ SINGLE_BATTLE_TEST("Berry hold effect cures status if a Pokémon enters a battle
         ASSUME(gItemsInfo[ITEM_CHERI_BERRY].holdEffect == HOLD_EFFECT_CURE_PAR);
         ASSUME(gItemsInfo[ITEM_PECHA_BERRY].holdEffect == HOLD_EFFECT_CURE_PSN);
         ASSUME(gItemsInfo[ITEM_CHESTO_BERRY].holdEffect == HOLD_EFFECT_CURE_SLP);
-        PLAYER(SPECIES_WOBBUFFET) { Status1(status); Item(ITEM_LUM_BERRY); }
-        OPPONENT(SPECIES_WOBBUFFET) { Status1(status); Item(item); }
+        PLAYER(SPECIES_MOONKEY) { Status1(status); Item(ITEM_LUM_BERRY); }
+        OPPONENT(SPECIES_MOONKEY) { Status1(status); Item(item); }
     } WHEN {
         TURN {}
     } SCENE {
@@ -236,15 +236,15 @@ SINGLE_BATTLE_TEST("Opponent Pokemon can be further poisoned with Toxic spikes a
     GIVEN {
         ASSUME(gItemsInfo[ITEM_PECHA_BERRY].holdEffect == HOLD_EFFECT_CURE_PSN);
         ASSUME(gItemsInfo[ITEM_LUM_BERRY].holdEffect == HOLD_EFFECT_CURE_STATUS);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT) { Item(item); }
     } WHEN {
         TURN { MOVE(player, MOVE_TOXIC_SPIKES); }
         TURN { SWITCH(opponent, 1); }
         TURN { SWITCH(opponent, 0); }
     } SCENE {
-        MESSAGE("Wobbuffet used Toxic Spikes!");
+        MESSAGE("Moonkey used Toxic Spikes!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TOXIC_SPIKES, player);
         MESSAGE("Toxic spikes were scattered on the ground all around the opposing side!");
         // 1st switch-in
@@ -259,7 +259,7 @@ SINGLE_BATTLE_TEST("Opponent Pokemon can be further poisoned with Toxic spikes a
         }
         STATUS_ICON(opponent, poison: FALSE);
         // 2nd switch-in
-        MESSAGE("2 sent out Wobbuffet!");
+        MESSAGE("2 sent out Moonkey!");
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PSN, opponent);
         STATUS_ICON(opponent, poison: TRUE);
     }
@@ -276,27 +276,27 @@ SINGLE_BATTLE_TEST("Player Pokemon can be further poisoned with Toxic spikes aft
     GIVEN {
         ASSUME(gItemsInfo[ITEM_PECHA_BERRY].holdEffect == HOLD_EFFECT_CURE_PSN);
         ASSUME(gItemsInfo[ITEM_LUM_BERRY].holdEffect == HOLD_EFFECT_CURE_STATUS);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET) { Item(item); }
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY) { Item(item); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_TOXIC_SPIKES); }
         TURN { SWITCH(player, 1); }
         TURN { SWITCH(player, 2); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Toxic Spikes!");
+        MESSAGE("The opposing Moonkey used Toxic Spikes!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TOXIC_SPIKES, opponent);
         MESSAGE("Toxic spikes were scattered on the ground all around your side!");
         // 1st switch-in
-        SEND_IN_MESSAGE("Wobbuffet");
+        SEND_IN_MESSAGE("Moonkey");
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PSN, player);
         STATUS_ICON(player, poison: TRUE);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, player);
         if (item == ITEM_PECHA_BERRY) {
-            MESSAGE("Wobbuffet's Pecha Berry cured its poison!");
+            MESSAGE("Moonkey's Pecha Berry cured its poison!");
         } else {
-            MESSAGE("Wobbuffet's Lum Berry cured its poison!");
+            MESSAGE("Moonkey's Lum Berry cured its poison!");
         }
         STATUS_ICON(player, poison: FALSE);
         // 2nd switch-in
@@ -309,13 +309,13 @@ SINGLE_BATTLE_TEST("Player Pokemon can be further poisoned with Toxic spikes aft
 DOUBLE_BATTLE_TEST("Lum Berry correctly cures all battlers if multiple fainted the previous turn")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_CATERPIE) { HP(1); }
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_LUM_BERRY); Status1(STATUS1_BURN); }
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_LUM_BERRY); Status1(STATUS1_POISON); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_LUM_BERRY); Status1(STATUS1_BURN); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_LUM_BERRY); Status1(STATUS1_POISON); }
         OPPONENT(SPECIES_CATERPIE) { HP(1); }
         OPPONENT(SPECIES_CATERPIE) { HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_LUM_BERRY); Status1(STATUS1_PARALYSIS); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_LUM_BERRY); Status1(STATUS1_PARALYSIS); }
         OPPONENT(SPECIES_CATERPIE);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_EXPLOSION);
@@ -336,14 +336,14 @@ SINGLE_BATTLE_TEST("Lum Berry properly cures a battler affected by only confusio
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_CONFUSE_RAY) == EFFECT_CONFUSE);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_LUM_BERRY); Speed(2); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_LUM_BERRY); Speed(2); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CONFUSE_RAY); MOVE(player, MOVE_CELEBRATE, WITH_RNG(RNG_FROZEN, 0)); }
         TURN { MOVE(opponent, MOVE_SWITCHEROO); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, player);
-        MESSAGE("Wobbuffet's Lum Berry snapped it out of its confusion!");
+        MESSAGE("Moonkey's Lum Berry snapped it out of its confusion!");
     } THEN {
         EXPECT_EQ(player->status1, STATUS1_NONE);
         EXPECT(player->volatiles.confusionTimer == 0);
@@ -362,8 +362,8 @@ SINGLE_BATTLE_TEST("Lum Berry properly cures a battler affected by a non-volatil
 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_CONFUSE_RAY) == EFFECT_CONFUSE);
-        PLAYER(SPECIES_WOBBUFFET) { Status1(status); Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_LUM_BERRY); Speed(2); }
+        PLAYER(SPECIES_MOONKEY) { Status1(status); Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_LUM_BERRY); Speed(2); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CONFUSE_RAY); MOVE(player, MOVE_CELEBRATE, WITH_RNG(RNG_FROZEN, 0)); }
         TURN { MOVE(opponent, MOVE_SWITCHEROO); }
@@ -372,25 +372,25 @@ SINGLE_BATTLE_TEST("Lum Berry properly cures a battler affected by a non-volatil
         switch (status)
         {
             case STATUS1_BURN:
-                MESSAGE("Wobbuffet's Lum Berry cured its burn!");
+                MESSAGE("Moonkey's Lum Berry cured its burn!");
                 break;
             case STATUS1_FREEZE:
-                MESSAGE("Wobbuffet's Lum Berry defrosted it!");
+                MESSAGE("Moonkey's Lum Berry defrosted it!");
                 break;
             case STATUS1_PARALYSIS:
-                MESSAGE("Wobbuffet's Lum Berry cured its paralysis!");
+                MESSAGE("Moonkey's Lum Berry cured its paralysis!");
                 break;
             case STATUS1_POISON:
-                MESSAGE("Wobbuffet's Lum Berry cured its poison!");
+                MESSAGE("Moonkey's Lum Berry cured its poison!");
                 break;
             case STATUS1_TOXIC_POISON:
-                MESSAGE("Wobbuffet's Lum Berry cured its poison!");
+                MESSAGE("Moonkey's Lum Berry cured its poison!");
                 break;
             case STATUS1_SLEEP:
-                MESSAGE("Wobbuffet's Lum Berry woke it up!");
+                MESSAGE("Moonkey's Lum Berry woke it up!");
                 break;
         }
-        MESSAGE("Wobbuffet's Lum Berry snapped it out of its confusion!");
+        MESSAGE("Moonkey's Lum Berry snapped it out of its confusion!");
     } THEN {
         EXPECT_EQ(player->status1, STATUS1_NONE);
         EXPECT(player->volatiles.confusionTimer == 0);

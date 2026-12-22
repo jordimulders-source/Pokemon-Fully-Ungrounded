@@ -37,8 +37,8 @@ SINGLE_BATTLE_TEST("Foul Play uses the user's held item Attack modifier", s16 da
 
     GIVEN {
         ASSUME(GetItemHoldEffect(ITEM_CHOICE_BAND) == HOLD_EFFECT_CHOICE_BAND);
-        PLAYER(SPECIES_WOBBUFFET) { Item(item); }
-        OPPONENT(SPECIES_WOBBUFFET) { Attack(150); }
+        PLAYER(SPECIES_MOONKEY) { Item(item); }
+        OPPONENT(SPECIES_MOONKEY) { Attack(150); }
     } WHEN {
         TURN { MOVE(player, MOVE_FOUL_PLAY); }
     } SCENE {
@@ -58,7 +58,7 @@ SINGLE_BATTLE_TEST("Foul Play uses the user's Ability Attack modifier", s16 dama
 
     GIVEN {
         PLAYER(SPECIES_DIGGERSBY) { Ability(ability); }
-        OPPONENT(SPECIES_WOBBUFFET) { Attack(150); }
+        OPPONENT(SPECIES_MOONKEY) { Attack(150); }
     } WHEN {
         TURN { MOVE(player, MOVE_FOUL_PLAY); }
     } SCENE {
@@ -77,8 +77,8 @@ SINGLE_BATTLE_TEST("Foul Play uses the user's burn Attack modifier", s16 damage)
     PARAMETRIZE { status1 = STATUS1_BURN; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Status1(status1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Attack(150); }
+        PLAYER(SPECIES_MOONKEY) { Status1(status1); }
+        OPPONENT(SPECIES_MOONKEY) { Attack(150); }
     } WHEN {
         TURN { MOVE(player, MOVE_FOUL_PLAY); }
     } SCENE {

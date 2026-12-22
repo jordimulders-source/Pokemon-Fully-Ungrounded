@@ -12,8 +12,8 @@ SINGLE_BATTLE_TEST("Endure does not prevent multiple hits and stat changes occur
 {
     GIVEN {
         ASSUME(IsMultiHitMove(MOVE_SCALE_SHOT));
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { HP(1); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_ENDURE); MOVE(player, MOVE_SCALE_SHOT); }
     } SCENE {
@@ -25,21 +25,21 @@ SINGLE_BATTLE_TEST("Endure does not prevent multiple hits and stat changes occur
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCALE_SHOT, player);
         MESSAGE("The Pokémon was hit 5 times!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Wobbuffet's Defense fell!");
+        MESSAGE("Moonkey's Defense fell!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Wobbuffet's Speed rose!");
+        MESSAGE("Moonkey's Speed rose!");
     }
 }
 
 DOUBLE_BATTLE_TEST("Endure is not transferred to a mon that is switched in due to Eject Button")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT) { HP(1); Item(ITEM_EJECT_BUTTON); }
         OPPONENT(SPECIES_SQUIRTLE) { HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {
             MOVE(opponentRight, MOVE_ENDURE);
@@ -61,31 +61,31 @@ DOUBLE_BATTLE_TEST("Endure is not transferred to a mon that is switched in due t
 SINGLE_BATTLE_TEST("Endure only lasts for one turn")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { HP(1); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_ENDURE); MOVE(player, MOVE_POUND); }
         TURN { MOVE(player, MOVE_POUND); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ENDURE, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_POUND, player);
-        MESSAGE("The opposing Wobbuffet endured the hit!");
+        MESSAGE("The opposing Moonkey endured the hit!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_POUND, player);
-        NOT MESSAGE("The opposing Wobbuffet endured the hit!");
+        NOT MESSAGE("The opposing Moonkey endured the hit!");
     }
 }
 
 SINGLE_BATTLE_TEST("Endure takes precedence over False Swipe (Gen 5+)")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { HP(1); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_ENDURE); MOVE(player, MOVE_FALSE_SWIPE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ENDURE, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FALSE_SWIPE, player);
-        MESSAGE("The opposing Wobbuffet endured the hit!");
+        MESSAGE("The opposing Moonkey endured the hit!");
         // No message for False Swipe, but Endure message should still happen
     }
 }
@@ -94,7 +94,7 @@ SINGLE_BATTLE_TEST("Endure takes precedence over Sturdy (Gen 5+)")
 {
     GIVEN {
         WITH_CONFIG(B_STURDY, GEN_5);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_ARON) { HP(1); MaxHP(1); Ability(ABILITY_STURDY); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_ENDURE); MOVE(player, MOVE_POUND); }
@@ -110,14 +110,14 @@ SINGLE_BATTLE_TEST("Endure takes precedence over Focus Sash/Focus Band")
 {
     GIVEN {
         ASSUME(GetItemHoldEffect(ITEM_FOCUS_SASH) == HOLD_EFFECT_FOCUS_SASH);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); MaxHP(1); Item(ITEM_FOCUS_SASH); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { HP(1); MaxHP(1); Item(ITEM_FOCUS_SASH); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_ENDURE); MOVE(player, MOVE_POUND); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ENDURE, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_POUND, player);
-        MESSAGE("The opposing Wobbuffet endured the hit!");
+        MESSAGE("The opposing Moonkey endured the hit!");
         NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
     }
 }

@@ -20,11 +20,11 @@ SINGLE_BATTLE_TEST("Battle Bond transforms player's Greninja - Singles")
         WITH_CONFIG(B_BATTLE_BOND, GEN_8);
         PLAYER(SPECIES_GRENINJA_BATTLE_BOND);
         if (monsCountPlayer == 2) {
-            PLAYER(SPECIES_WOBBUFFET);
+            PLAYER(SPECIES_MOONKEY);
         }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); }
+        OPPONENT(SPECIES_MOONKEY) { HP(1); }
         if (monsCountOpponent == 2) {
-            OPPONENT(SPECIES_WOBBUFFET);
+            OPPONENT(SPECIES_MOONKEY);
         }
     } WHEN {
         if (monsCountOpponent == 2) {
@@ -35,7 +35,7 @@ SINGLE_BATTLE_TEST("Battle Bond transforms player's Greninja - Singles")
 
     } SCENE {
         HP_BAR(opponent);
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("The opposing Moonkey fainted!");
         if (monsCountOpponent != 1) {
             ABILITY_POPUP(player, ABILITY_BATTLE_BOND);
             MESSAGE("Greninja became fully charged due to its bond with its trainer!");
@@ -71,11 +71,11 @@ SINGLE_BATTLE_TEST("Battle Bond transforms opponent's Greninja - Singles")
         WITH_CONFIG(B_BATTLE_BOND, GEN_8);
         OPPONENT(SPECIES_GRENINJA_BATTLE_BOND);
         if (monsCountOpponent == 2) {
-            OPPONENT(SPECIES_WOBBUFFET);
+            OPPONENT(SPECIES_MOONKEY);
         }
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); }
         if (monsCountPlayer == 2) {
-            PLAYER(SPECIES_WOBBUFFET);
+            PLAYER(SPECIES_MOONKEY);
         }
     } WHEN {
         if (monsCountPlayer == 2) {
@@ -86,7 +86,7 @@ SINGLE_BATTLE_TEST("Battle Bond transforms opponent's Greninja - Singles")
 
     } SCENE {
         HP_BAR(player);
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Moonkey fainted!");
         if (monsCountPlayer != 1) {
             ABILITY_POPUP(opponent, ABILITY_BATTLE_BOND);
             MESSAGE("The opposing Greninja became fully charged due to its bond with its trainer!");
@@ -118,14 +118,14 @@ DOUBLE_BATTLE_TEST("Battle Bond transforms player's Greninja when fainting its A
     GIVEN {
         WITH_CONFIG(B_BATTLE_BOND, GEN_8);
         PLAYER(SPECIES_GRENINJA_BATTLE_BOND);
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); }
         if (monsCountPlayer == 3) {
-            PLAYER(SPECIES_WOBBUFFET);
+            PLAYER(SPECIES_MOONKEY);
         }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY) { HP(1); }
+        OPPONENT(SPECIES_MOONKEY);
         if (monsCountOpponent == 3) {
-            OPPONENT(SPECIES_WOBBUFFET);
+            OPPONENT(SPECIES_MOONKEY);
         }
     } WHEN {
         if (monsCountPlayer == 3) {
@@ -136,7 +136,7 @@ DOUBLE_BATTLE_TEST("Battle Bond transforms player's Greninja when fainting its A
 
     } SCENE {
         HP_BAR(playerRight);
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Moonkey fainted!");
         ABILITY_POPUP(playerLeft, ABILITY_BATTLE_BOND);
         MESSAGE("Greninja became fully charged due to its bond with its trainer!");
         MESSAGE("Greninja became Ash-Greninja!");
@@ -150,13 +150,13 @@ SINGLE_BATTLE_TEST("Battle Bond increases Atk, SpAtk and Speed by 1 stage (Gen9+
     GIVEN {
         WITH_CONFIG(B_BATTLE_BOND, GEN_9);
         PLAYER(SPECIES_GRENINJA_BATTLE_BOND) { Ability(ABILITY_BATTLE_BOND); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY) { HP(1); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_WATER_GUN); SEND_OUT(opponent, 1); }
     } SCENE {
         HP_BAR(opponent);
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("The opposing Moonkey fainted!");
         ABILITY_POPUP(player, ABILITY_BATTLE_BOND);
     } THEN {
         EXPECT(player->species != SPECIES_GRENINJA_ASH);
@@ -171,8 +171,8 @@ SINGLE_BATTLE_TEST("Battle Bond increases a Stat even if only one can be increas
     GIVEN {
         WITH_CONFIG(B_BATTLE_BOND, GEN_9);
         PLAYER(SPECIES_GRENINJA_BATTLE_BOND) { Ability(ABILITY_BATTLE_BOND); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY) { HP(1); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_DRAGON_DANCE); }
         TURN { MOVE(player, MOVE_DRAGON_DANCE); }
@@ -183,7 +183,7 @@ SINGLE_BATTLE_TEST("Battle Bond increases a Stat even if only one can be increas
         TURN { MOVE(player, MOVE_WATER_GUN); SEND_OUT(opponent, 1); }
     } SCENE {
         HP_BAR(opponent);
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("The opposing Moonkey fainted!");
         ABILITY_POPUP(player, ABILITY_BATTLE_BOND);
     } THEN {
         EXPECT(player->species != SPECIES_GRENINJA_ASH);

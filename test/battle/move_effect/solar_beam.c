@@ -16,7 +16,7 @@ SINGLE_BATTLE_TEST("Solar Beam does not need a charging turn if Sun is up")
 
     GIVEN {
         PLAYER(SPECIES_TORKOAL) { Ability(ability); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SOLAR_BEAM); }
         if (ability == ABILITY_WHITE_SMOKE) {
@@ -45,7 +45,7 @@ SINGLE_BATTLE_TEST("Solar Beam does half damage if Sandstorm is up (Gen3+)", s16
     GIVEN {
         WITH_CONFIG(B_SANDSTORM_SOLAR_BEAM, config);
         PLAYER(SPECIES_HIPPOWDON) { Ability(ability); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SOLAR_BEAM); }
         TURN { SKIP_TURN(player); }
@@ -66,7 +66,7 @@ SINGLE_BATTLE_TEST("Solar Beam does not need a charging turn in Primal Sun")
 {
     GIVEN {
         PLAYER(SPECIES_GROUDON) { Item(ITEM_RED_ORB); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SOLAR_BEAM); }
     } SCENE {

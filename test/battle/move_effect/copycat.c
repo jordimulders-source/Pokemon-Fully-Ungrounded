@@ -31,8 +31,8 @@ SINGLE_BATTLE_TEST("Copycat deducts power points from itself, not the copied mov
     ASSUME(GetMovePP(MOVE_COPYCAT) == 20);
     ASSUME(GetMovePP(MOVE_POUND) == 35);
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_COPYCAT); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_POUND); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_COPYCAT); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_POUND); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_POUND); MOVE(player, MOVE_COPYCAT); }
     } SCENE {
@@ -45,10 +45,10 @@ SINGLE_BATTLE_TEST("Copycat deducts power points from itself, not the copied mov
 DOUBLE_BATTLE_TEST("Copycat can copy a move that fainted its target")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(4); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(3); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); Speed(2); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(4); }
+        PLAYER(SPECIES_MOONKEY) { Speed(3); }
+        OPPONENT(SPECIES_MOONKEY) { HP(1); Speed(2); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         TURN {
             MOVE(playerLeft, MOVE_SCRATCH, target: opponentLeft);
@@ -66,14 +66,14 @@ DOUBLE_BATTLE_TEST("(DYNAMAX) Dynamaxed Pokemon can have their base moves copied
 {
     GIVEN {
         WITH_CONFIG(B_MEGA_EVO_TURN_ORDER, GEN_7); // TODO: Decouple this config from other gimmicks
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_TRICK_ROOM, gimmick: GIMMICK_DYNAMAX, target: opponentLeft); MOVE(playerRight, MOVE_COPYCAT, target: opponentLeft); }
     } SCENE {
-        MESSAGE("Wobbuffet used Max Guard!");
+        MESSAGE("Moonkey used Max Guard!");
         MESSAGE("Wynaut used Trick Room!");
     }
 }

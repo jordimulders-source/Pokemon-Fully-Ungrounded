@@ -6,9 +6,9 @@
 SINGLE_BATTLE_TEST("Gravity Well lowers the opponent's Speed by one stage on switch-in")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_SINGULORD) { Ability(ABILITY_GRAVITY_WELL); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { SWITCH(player, 1); }
     } SCENE {
@@ -24,9 +24,9 @@ DOUBLE_BATTLE_TEST("Gravity Well lowers the Speed of both opponents but not of t
 {
     GIVEN {
         PLAYER(SPECIES_STELLET) { Ability(ABILITY_GRAVITY_WELL); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {}
     } SCENE {

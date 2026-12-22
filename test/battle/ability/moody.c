@@ -13,7 +13,7 @@ SINGLE_BATTLE_TEST("Moody randomly raises the user's Attack, Defense, Sp. Atk, S
     GIVEN {
         WITH_CONFIG(B_MOODY_ACC_EVASION, config);
         PLAYER(SPECIES_OCTILLERY) { Ability(ABILITY_MOODY); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {}
     } SCENE {
@@ -38,7 +38,7 @@ SINGLE_BATTLE_TEST("Moody randomly lowers the user's Attack, Defense, Sp. Atk, S
     GIVEN {
         WITH_CONFIG(B_MOODY_ACC_EVASION, config);
         PLAYER(SPECIES_OCTILLERY) { Ability(ABILITY_MOODY); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {}
     } SCENE {
@@ -62,7 +62,7 @@ SINGLE_BATTLE_TEST("Moody randomly raises the holder's Attack, Defense, Sp. Atk,
     GIVEN {
         WITH_CONFIG(B_MOODY_ACC_EVASION, config);
         PLAYER(SPECIES_OCTILLERY) { Ability(ABILITY_MOODY); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {}
     } SCENE {
@@ -78,9 +78,9 @@ SINGLE_BATTLE_TEST("Moody randomly raises the holder's Attack, Defense, Sp. Atk,
 SINGLE_BATTLE_TEST("Moody activates at the end of the turn when switched in")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_OCTILLERY) { Ability(ABILITY_MOODY); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { SWITCH(player, 1); }
     } SCENE {

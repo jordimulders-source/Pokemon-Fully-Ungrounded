@@ -15,7 +15,7 @@ SINGLE_BATTLE_TEST("Sonic Boom deals fixed damage", s16 damage)
 
     GIVEN {
         ASSUME(GetMoveFixedHPDamage(MOVE_SONIC_BOOM) == 20);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(mon);
     } WHEN {
         TURN { MOVE(player, MOVE_SONIC_BOOM); }
@@ -35,7 +35,7 @@ SINGLE_BATTLE_TEST("Sonic Boom affects ghost types (Gen1)")
     GIVEN {
         WITH_CONFIG(B_FIXED_DMG_IGNORES_TYPE, GEN_1);
         ASSUME(GetMoveFixedHPDamage(MOVE_SONIC_BOOM) == 20);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_GASTLY);
     } WHEN {
         TURN { MOVE(player, MOVE_SONIC_BOOM); }
@@ -50,7 +50,7 @@ SINGLE_BATTLE_TEST("Sonic Boom affects ghost types (Gen1)")
 SINGLE_BATTLE_TEST("Sonic Boom doesn't affect ghost types (Gen2+)")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_GASTLY);
     } WHEN {
         TURN { MOVE(player, MOVE_SONIC_BOOM); }
@@ -68,7 +68,7 @@ SINGLE_BATTLE_TEST("Dragon Rage is unaffected by type immunities (Gen 1)")
         WITH_CONFIG(B_FIXED_DMG_IGNORES_TYPE, GEN_1);
         ASSUME(GetMoveFixedHPDamage(MOVE_DRAGON_RAGE) == 40);
         ASSUME(GetSpeciesType(SPECIES_CLEFAIRY, 0) == TYPE_FAIRY);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_CLEFAIRY);
     } WHEN {
         TURN { MOVE(player, MOVE_DRAGON_RAGE); }

@@ -5,9 +5,9 @@ SINGLE_BATTLE_TEST("Hazards are applied based on order of set up")
 {
     GIVEN {
         PLAYER(SPECIES_WYNAUT);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_GRIMER);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_TOXIC_SPIKES); }
         TURN { MOVE(opponent, MOVE_STEALTH_ROCK); }
@@ -21,10 +21,10 @@ SINGLE_BATTLE_TEST("Hazards are applied based on order of set up")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STEALTH_ROCK, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STICKY_WEB, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPIKES, opponent);
-        MESSAGE("Wobbuffet was poisoned!");
-        MESSAGE("Pointed stones dug into Wobbuffet!");
-        MESSAGE("Wobbuffet was caught in a sticky web!");
-        MESSAGE("Wobbuffet was hurt by the spikes!");
+        MESSAGE("Moonkey was poisoned!");
+        MESSAGE("Pointed stones dug into Moonkey!");
+        MESSAGE("Moonkey was caught in a sticky web!");
+        MESSAGE("Moonkey was hurt by the spikes!");
         MESSAGE("The toxic spikes disappeared from the ground around your side!");
         MESSAGE("Pointed stones dug into Wynaut!");
         MESSAGE("Wynaut was caught in a sticky web!");
@@ -44,9 +44,9 @@ SINGLE_BATTLE_TEST("Hazards are applied correctly after a battler faints")
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_FINAL_GAMBIT) == EFFECT_FINAL_GAMBIT);
         PLAYER(SPECIES_WYNAUT);
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_STEALTH_ROCK);
                MOVE(player, MOVE_FINAL_GAMBIT);
@@ -56,8 +56,8 @@ SINGLE_BATTLE_TEST("Hazards are applied correctly after a battler faints")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STEALTH_ROCK, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FINAL_GAMBIT, player);
         MESSAGE("Wynaut fainted!");
-        MESSAGE("Pointed stones dug into Wobbuffet!");
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Pointed stones dug into Moonkey!");
+        MESSAGE("Moonkey fainted!");
         MESSAGE("Pointed stones dug into Wynaut!");
     }
 }
@@ -67,7 +67,7 @@ SINGLE_BATTLE_TEST("Toxic Spikes can be removed after fainting to other hazards"
     GIVEN {
         PLAYER(SPECIES_WYNAUT);
         PLAYER(SPECIES_GRIMER) { HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_STEALTH_ROCK); }
         TURN { MOVE(opponent, MOVE_TOXIC_SPIKES); }
@@ -99,9 +99,9 @@ SINGLE_BATTLE_TEST("Toxic Spikes can be removed after fainting to other hazards"
 SINGLE_BATTLE_TEST("Hazards can trigger Emergency Exit and other hazards don't activate")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_GOLISOPOD) { HP(105); MaxHP(200); Ability(ABILITY_EMERGENCY_EXIT); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_STEALTH_ROCK); }
         TURN { MOVE(opponent, MOVE_TOXIC_SPIKES); }
@@ -120,11 +120,11 @@ SINGLE_BATTLE_TEST("Hazards can trigger Emergency Exit and other hazards don't a
             MESSAGE("Golisopod was caught in a sticky web!");
             MESSAGE("Golisopod was hurt by the spikes!");
         }
-        MESSAGE("Pointed stones dug into Wobbuffet!");
-        MESSAGE("Wobbuffet was poisoned!");
-        MESSAGE("Wobbuffet was caught in a sticky web!");
-        MESSAGE("Wobbuffet was hurt by the spikes!");
-        NOT MESSAGE("Pointed stones dug into Wobbuffet!"); // Because the previous switch in effects instruction is still kept
+        MESSAGE("Pointed stones dug into Moonkey!");
+        MESSAGE("Moonkey was poisoned!");
+        MESSAGE("Moonkey was caught in a sticky web!");
+        MESSAGE("Moonkey was hurt by the spikes!");
+        NOT MESSAGE("Pointed stones dug into Moonkey!"); // Because the previous switch in effects instruction is still kept
     }
 }
 
@@ -132,12 +132,12 @@ DOUBLE_BATTLE_TEST("Hazards can trigger Emergency Exit and hazards still activat
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_FINAL_GAMBIT) == EFFECT_FINAL_GAMBIT);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); HP(1); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(2); HP(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); HP(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(2); HP(1); }
         PLAYER(SPECIES_GOLISOPOD) { Speed(10); HP(105); MaxHP(200); Ability(ABILITY_EMERGENCY_EXIT); }
         PLAYER(SPECIES_WYNAUT) { Speed(5); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(10); }
-        OPPONENT(SPECIES_WOBBUFFET)  { Speed(10); }
+        PLAYER(SPECIES_MOONKEY) { Speed(10); }
+        OPPONENT(SPECIES_MOONKEY)  { Speed(10); }
         OPPONENT(SPECIES_WYNAUT)  { Speed(5); }
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_STEALTH_ROCK); MOVE(opponentRight, MOVE_TOXIC_SPIKES); }
@@ -159,10 +159,10 @@ DOUBLE_BATTLE_TEST("Hazards can trigger Emergency Exit and hazards still activat
             MESSAGE("Golisopod was caught in a sticky web!");
             MESSAGE("Golisopod was hurt by the spikes!");
         }
-        MESSAGE("Pointed stones dug into Wobbuffet!");
-        MESSAGE("Wobbuffet was poisoned!");
-        MESSAGE("Wobbuffet was caught in a sticky web!");
-        MESSAGE("Wobbuffet was hurt by the spikes!");
+        MESSAGE("Pointed stones dug into Moonkey!");
+        MESSAGE("Moonkey was poisoned!");
+        MESSAGE("Moonkey was caught in a sticky web!");
+        MESSAGE("Moonkey was hurt by the spikes!");
         MESSAGE("Pointed stones dug into Wynaut!");
         MESSAGE("Wynaut was poisoned!");
         MESSAGE("Wynaut was caught in a sticky web!");

@@ -13,10 +13,10 @@ DOUBLE_BATTLE_TEST("Assurance doubles in power if False Swipe connected but didn
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_FALSE_SWIPE) == EFFECT_FALSE_SWIPE);
         ASSUME(GetMoveEffect(MOVE_RECOVER) == EFFECT_RESTORE_HP);
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { HP(1); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_ASSURANCE, target: playerRight); }
         TURN {
@@ -41,10 +41,10 @@ DOUBLE_BATTLE_TEST("Assurance does not double in power if the target's damage is
 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_SUBSTITUTE) == EFFECT_SUBSTITUTE);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_HOPPIP) { Ability(ABILITY_INFILTRATOR); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_ASSURANCE, target: playerLeft); }
         TURN {
@@ -75,8 +75,8 @@ SINGLE_BATTLE_TEST("Assurance doubles in power if the target has been damaged by
 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_STEALTH_ROCK) == EFFECT_STEALTH_ROCK);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(5); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(5); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
         OPPONENT(SPECIES_WYNAUT) { MaxHP(500); HP(500); Speed(1); }
     } WHEN {
         if (hazards)
@@ -100,8 +100,8 @@ SINGLE_BATTLE_TEST("Assurance doubles in power if the target took damage from co
 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_CONFUSE_RAY) == EFFECT_CONFUSE);
-        PLAYER(SPECIES_WOBBUFFET) { MaxHP(500); HP(500); Speed(2); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { MaxHP(500); HP(500); Speed(2); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_ASSURANCE); }
         TURN { MOVE(opponent, MOVE_CONFUSE_RAY); }
@@ -127,8 +127,8 @@ SINGLE_BATTLE_TEST("Assurance doubles in power if the target has been damaged by
 
     GIVEN {
         ASSUME(gItemsInfo[ITEM_LIFE_ORB].holdEffect == HOLD_EFFECT_LIFE_ORB);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_LIFE_ORB); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_LIFE_ORB); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_ASSURANCE); }
         TURN { MOVE(player, MOVE_POUND); MOVE(opponent, MOVE_ASSURANCE); }
@@ -149,8 +149,8 @@ SINGLE_BATTLE_TEST("Assurance doubles in power if the target has been damaged by
 
     GIVEN {
         ASSUME(GetMoveRecoil(MOVE_TAKE_DOWN) > 0);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_ASSURANCE); }
         TURN { MOVE(player, MOVE_TAKE_DOWN); MOVE(opponent, MOVE_ASSURANCE); }
@@ -171,8 +171,8 @@ SINGLE_BATTLE_TEST("Assurance doubles in power if the target has been damaged by
 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_JUMP_KICK) == EFFECT_RECOIL_IF_MISS);
-        PLAYER(SPECIES_WOBBUFFET) { MaxHP(999); HP(999); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { MaxHP(999); HP(999); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_ASSURANCE); }
         TURN {
@@ -197,8 +197,8 @@ SINGLE_BATTLE_TEST("Assurance doubles in power if the target has been damaged by
 
     GIVEN {
         ASSUME(gItemsInfo[ITEM_ROCKY_HELMET].holdEffect == HOLD_EFFECT_ROCKY_HELMET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_ROCKY_HELMET); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_ROCKY_HELMET); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_ASSURANCE); }
         TURN { MOVE(player, MOVE_POUND); MOVE(opponent, MOVE_ASSURANCE); }
@@ -219,7 +219,7 @@ SINGLE_BATTLE_TEST("Assurance doubles in power if the target has been damaged by
     s16 hits[2];
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_GIBLE) { Ability(ABILITY_ROUGH_SKIN); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_ASSURANCE); }
@@ -242,7 +242,7 @@ SINGLE_BATTLE_TEST("Assurance doubles in power if the target has been damaged by
     s16 hits[2];
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { MaxHP(999); HP(999); };
+        PLAYER(SPECIES_MOONKEY) { MaxHP(999); HP(999); };
         OPPONENT(SPECIES_TOGEDEMARU) { Ability(ABILITY_IRON_BARBS); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_ASSURANCE); }
@@ -266,7 +266,7 @@ SINGLE_BATTLE_TEST("Assurance doubles in power if the target has been damaged by
 
     GIVEN {
         ASSUME(MoveHasAdditionalEffect(MOVE_ABSORB, MOVE_EFFECT_ABSORB));
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_TENTACOOL) { Ability(ABILITY_LIQUID_OOZE); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_ASSURANCE); }
@@ -288,10 +288,10 @@ DOUBLE_BATTLE_TEST("Assurance doubles in power if the target has been damaged by
     s16 hits[2];
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_VOLTORB) { HP(1); Ability(ABILITY_AFTERMATH); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponentRight, MOVE_ASSURANCE, target: playerLeft); }
         TURN {
@@ -316,10 +316,10 @@ DOUBLE_BATTLE_TEST("Assurance doubles in power if the target has been damaged by
     s16 hits[2];
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_PYUKUMUKU) { HP(1); Ability(ABILITY_INNARDS_OUT); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponentRight, MOVE_ASSURANCE, target: playerLeft); }
         TURN {
@@ -345,8 +345,8 @@ SINGLE_BATTLE_TEST("Assurance doubles in power if the target has been damaged by
 
     GIVEN {
         ASSUME(gItemsInfo[ITEM_JABOCA_BERRY].holdEffect == HOLD_EFFECT_JABOCA_BERRY);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_JABOCA_BERRY); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_JABOCA_BERRY); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_ASSURANCE); }
         TURN { MOVE(player, MOVE_POUND); MOVE(opponent, MOVE_ASSURANCE); }
@@ -370,8 +370,8 @@ SINGLE_BATTLE_TEST("Assurance doubles in power if the target has been damaged by
     GIVEN {
         ASSUME(GetMoveCategory(MOVE_SWIFT) == DAMAGE_CATEGORY_SPECIAL);
         ASSUME(gItemsInfo[ITEM_ROWAP_BERRY].holdEffect == HOLD_EFFECT_ROWAP_BERRY);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_ROWAP_BERRY); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_ROWAP_BERRY); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_ASSURANCE); }
         TURN { MOVE(player, MOVE_SWIFT); MOVE(opponent, MOVE_ASSURANCE); }
@@ -394,10 +394,10 @@ DOUBLE_BATTLE_TEST("Assurance doubles in power if the target has been damaged by
 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_SPIKY_SHIELD) == EFFECT_PROTECT);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_ASSURANCE, target: playerLeft); }
         TURN {
@@ -426,9 +426,9 @@ DOUBLE_BATTLE_TEST("Assurance doubles in power if Ice Face has been broken by at
         ASSUME(GetMoveEffect(MOVE_HAIL) == EFFECT_WEATHER);
         ASSUME(GetMoveWeatherType(MOVE_HAIL) == BATTLE_WEATHER_HAIL);
         PLAYER(SPECIES_EISCUE) { Speed(1); Ability(ABILITY_ICE_FACE); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(2); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(9); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(10); }
+        PLAYER(SPECIES_MOONKEY) { Speed(2); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(9); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(10); }
     } WHEN {
         TURN { MOVE(opponentRight, MOVE_POUND, target: playerLeft); }
         TURN {
@@ -465,8 +465,8 @@ DOUBLE_BATTLE_TEST("Assurance doubles in power if Disguise has been broken")
     GIVEN {
         PLAYER(SPECIES_MIMIKYU_DISGUISED) { Speed(1); Ability(ABILITY_DISGUISE); }
         PLAYER(SPECIES_MIMIKYU_DISGUISED) { Speed(2); Ability(ABILITY_DISGUISE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(3); };
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(4); };
+        OPPONENT(SPECIES_MOONKEY) { Speed(3); };
+        OPPONENT(SPECIES_MOONKEY) { Speed(4); };
     } WHEN {
         TURN { MOVE(opponentRight, MOVE_WATER_GUN, target: playerLeft); }
         TURN { MOVE(opponentLeft, MOVE_ASSURANCE, target: playerLeft); }
@@ -498,9 +498,9 @@ DOUBLE_BATTLE_TEST("Assurance doubles in power if the target has been damaged by
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_POWDER) == EFFECT_POWDER);
         ASSUME(GetMoveType(MOVE_EMBER) == TYPE_FIRE);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_VIVILLON);
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_ASSURANCE, target: playerLeft); }
@@ -528,10 +528,10 @@ DOUBLE_BATTLE_TEST("Assurance doubles in power if the target has been damaged by
 
     GIVEN {
         ASSUME(MoveHasAdditionalEffect(MOVE_EMBER, MOVE_EFFECT_BURN));
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerRight, MOVE_ASSURANCE, target: opponentRight); }
         TURN {
@@ -557,8 +557,8 @@ SINGLE_BATTLE_TEST("Assurance does not double in power if HP was reduced by Bell
 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_BELLY_DRUM) == EFFECT_BELLY_DRUM);
-        PLAYER(SPECIES_WOBBUFFET) { MaxHP(999); HP(999); };
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { MaxHP(999); HP(999); };
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_BELLY_DRUM); MOVE(opponent, MOVE_ASSURANCE); }
         TURN { MOVE(opponent, MOVE_ASSURANCE); }
@@ -579,8 +579,8 @@ SINGLE_BATTLE_TEST("Assurance does not double in power if the target was damaged
 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_PAIN_SPLIT) == EFFECT_PAIN_SPLIT);
-        PLAYER(SPECIES_WOBBUFFET) { HP(500); MaxHP(1000); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(500); MaxHP(1000); }
+        PLAYER(SPECIES_MOONKEY) { HP(500); MaxHP(1000); }
+        OPPONENT(SPECIES_MOONKEY) { HP(500); MaxHP(1000); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_ASSURANCE); }
         TURN { MOVE(player, MOVE_PAIN_SPLIT); MOVE(opponent, MOVE_ASSURANCE); }
@@ -604,8 +604,8 @@ SINGLE_BATTLE_TEST("Assurance doubles in power if the target has been damaged in
 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_CONFUSE_RAY) == EFFECT_CONFUSE);
-        PLAYER(SPECIES_WOBBUFFET) { HP(500); MaxHP(500); Speed(2); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { HP(500); MaxHP(500); Speed(2); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CONFUSE_RAY); }
         TURN {
@@ -635,8 +635,8 @@ SINGLE_BATTLE_TEST("Assurance does not double in power if the target was damaged
     PARAMETRIZE { previousDamage = TRUE; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(500); MaxHP(500); Speed(2); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { HP(500); MaxHP(500); Speed(2); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         if (previousDamage)
             TURN { MOVE(opponent, MOVE_SCRATCH); }

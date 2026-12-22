@@ -10,14 +10,14 @@ SINGLE_BATTLE_TEST("Terrain Boost: Expanding Force's power increases by 50% if t
         ASSUME(GetMoveEffect(MOVE_EXPANDING_FORCE) == EFFECT_TERRAIN_BOOST);
         ASSUME(GetMoveTerrainBoost_Percent(MOVE_EXPANDING_FORCE) == 50);
         ASSUME(GetMoveTerrainBoost_GroundCheck(MOVE_EXPANDING_FORCE) == GROUND_CHECK_USER);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         if (terrain)
             TURN { MOVE(player, MOVE_PSYCHIC_TERRAIN); }
         TURN { MOVE(player, MOVE_EXPANDING_FORCE); }
     } SCENE {
-        MESSAGE("Wobbuffet used Expanding Force!");
+        MESSAGE("Moonkey used Expanding Force!");
         HP_BAR(opponent, captureDamage: &results[i].damage);
     } FINALLY {
         if (B_TERRAIN_TYPE_BOOST >= GEN_8)
@@ -35,9 +35,9 @@ DOUBLE_BATTLE_TEST("Terrain Boost: Expanding Force hits both foes in Psychic Ter
         ASSUME(GetMoveEffect(MOVE_EXPANDING_FORCE) == EFFECT_TERRAIN_BOOST);
         ASSUME(GetMoveTerrainBoost_HitsBothFoes(MOVE_EXPANDING_FORCE));
         ASSUME(GetMoveTerrainBoost_GroundCheck(MOVE_EXPANDING_FORCE) == GROUND_CHECK_USER);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_EXPANDING_FORCE, target: opponentLeft); MOVE(playerRight, MOVE_PSYCHIC_TERRAIN); }
@@ -62,7 +62,7 @@ SINGLE_BATTLE_TEST("Terrain Boost: Rising Voltage doubles in power if target is 
         ASSUME(GetMoveTerrainBoost_Percent(MOVE_RISING_VOLTAGE) == 100);
         ASSUME(GetMoveTerrainBoost_GroundCheck(MOVE_RISING_VOLTAGE) == GROUND_CHECK_TARGET);
         PLAYER(SPECIES_PIDGEY); // User flying type so there is no 30% electric terrain boost
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_RISING_VOLTAGE); MOVE(opponent, MOVE_ELECTRIC_TERRAIN); }
         TURN { MOVE(player, MOVE_RISING_VOLTAGE); MOVE(opponent, MOVE_MAGNET_RISE); }
@@ -92,10 +92,10 @@ SINGLE_BATTLE_TEST("Terrain Boost: Misty Explosion increases in power by 50% whe
         ASSUME(GetMoveEffect(MOVE_MISTY_EXPLOSION) == EFFECT_TERRAIN_BOOST);
         ASSUME(GetMoveTerrainBoost_Percent(MOVE_MISTY_EXPLOSION) == 50);
         ASSUME(GetMoveTerrainBoost_GroundCheck(MOVE_MISTY_EXPLOSION) == GROUND_CHECK_USER);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_MISTY_EXPLOSION); SEND_OUT(player, 1); MOVE(opponent, MOVE_MISTY_TERRAIN); }
         TURN { MOVE(player, MOVE_MISTY_EXPLOSION); SEND_OUT(player, 2); }
@@ -127,8 +127,8 @@ SINGLE_BATTLE_TEST("Terrain Boost: Psyblade power increases by 50% regardless if
         ASSUME(GetMoveEffect(MOVE_PSYBLADE) == EFFECT_TERRAIN_BOOST);
         ASSUME(GetMoveTerrainBoost_Percent(MOVE_PSYBLADE) == 50);
         ASSUME(GetMoveTerrainBoost_GroundCheck(MOVE_PSYBLADE) == GROUND_CHECK_NONE);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_PSYBLADE); MOVE(opponent, MOVE_ELECTRIC_TERRAIN); }
         TURN { MOVE(player, MOVE_PSYBLADE); MOVE(opponent, MOVE_MAGNET_RISE); }

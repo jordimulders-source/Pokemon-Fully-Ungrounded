@@ -14,7 +14,7 @@ SINGLE_BATTLE_TEST("Chilly Reception sets up snow and switches the user out")
     GIVEN {
         PLAYER(SPECIES_SLOWKING_GALAR);
         PLAYER(SPECIES_SLOWPOKE_GALAR);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_CHILLY_RECEPTION); SEND_OUT(player, 1); }
     } SCENE {
@@ -59,7 +59,7 @@ SINGLE_BATTLE_TEST("Chilly Reception does not switch the user out if no replacem
 {
     GIVEN {
         PLAYER(SPECIES_SLOWKING_GALAR);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_CHILLY_RECEPTION); }
     } SCENE {
@@ -75,7 +75,7 @@ SINGLE_BATTLE_TEST("Chilly Reception does not switch the user out if replacement
     GIVEN {
         PLAYER(SPECIES_SLOWKING_GALAR);
         PLAYER(SPECIES_SLOWPOKE_GALAR) { HP(0); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_CHILLY_RECEPTION); }
     } SCENE {
@@ -90,7 +90,7 @@ SINGLE_BATTLE_TEST("Chilly Reception changes the weather, even if the user canno
 {
     GIVEN {
         PLAYER(SPECIES_SLOWKING_GALAR);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_CHILLY_RECEPTION); }
     } SCENE {
@@ -109,7 +109,7 @@ SINGLE_BATTLE_TEST("Chilly Reception switches the user out even if it can't chan
 {
     GIVEN {
         PLAYER(SPECIES_SLOWKING_GALAR);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_NINETALES_ALOLA) { Ability(ABILITY_SNOW_WARNING); }
     } WHEN {
         TURN { MOVE(player, MOVE_CHILLY_RECEPTION); SEND_OUT(player, 1); }
@@ -118,7 +118,7 @@ SINGLE_BATTLE_TEST("Chilly Reception switches the user out even if it can't chan
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CHILLY_RECEPTION, player);
         MESSAGE("But it failed!"); // According to jpwiki, this is the correct message
         MESSAGE("Slowking went back to 1!");
-        SEND_IN_MESSAGE("Wobbuffet");
+        SEND_IN_MESSAGE("Moonkey");
     }
 }
 
@@ -141,8 +141,8 @@ SINGLE_BATTLE_TEST("Chilly Reception doesn't announce its move if it's called by
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_SLEEP_TALK) == EFFECT_SLEEP_TALK);
         PLAYER(SPECIES_SLOWKING_GALAR) { Status1(STATUS1_SLEEP); Moves(MOVE_SLEEP_TALK, MOVE_CHILLY_RECEPTION); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SLEEP_TALK); SEND_OUT(player, 1); }
     } SCENE {
@@ -154,6 +154,6 @@ SINGLE_BATTLE_TEST("Chilly Reception doesn't announce its move if it's called by
         MESSAGE("It started to snow!");
 #endif
         MESSAGE("Slowking went back to 1!");
-        SEND_IN_MESSAGE("Wobbuffet");
+        SEND_IN_MESSAGE("Moonkey");
     }
 }

@@ -9,10 +9,10 @@ ASSUMPTIONS
 DOUBLE_BATTLE_TEST("Fairy Lock prevents all Pokémon from switching out on their next turn")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_FAIRY_LOCK); }
     } THEN {
@@ -27,8 +27,8 @@ SINGLE_BATTLE_TEST("Fairy Lock does not prevent switch out via Dragon Tail")
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_DRAGON_TAIL) == EFFECT_HIT_SWITCH_TARGET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(player, MOVE_FAIRY_LOCK); }
@@ -45,8 +45,8 @@ SINGLE_BATTLE_TEST("Fairy Lock does not prevent switch out via Whirlwind")
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_WHIRLWIND) == EFFECT_ROAR);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(player, MOVE_FAIRY_LOCK); }
@@ -63,8 +63,8 @@ SINGLE_BATTLE_TEST("Fairy Lock does not prevent switch out via Eject Button")
 {
     GIVEN {
         ASSUME(gItemsInfo[ITEM_EJECT_BUTTON].holdEffect == HOLD_EFFECT_EJECT_BUTTON);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_EJECT_BUTTON); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_EJECT_BUTTON); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(player, MOVE_FAIRY_LOCK); }
@@ -72,7 +72,7 @@ SINGLE_BATTLE_TEST("Fairy Lock does not prevent switch out via Eject Button")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
-        MESSAGE("The opposing Wobbuffet is switched out with the Eject Button!");
+        MESSAGE("The opposing Moonkey is switched out with the Eject Button!");
         MESSAGE("2 sent out Wynaut!");
     } THEN {
         EXPECT_EQ(opponent->species, SPECIES_WYNAUT);
@@ -83,16 +83,16 @@ SINGLE_BATTLE_TEST("Fairy Lock does not prevent switch out via Red Card")
 {
     GIVEN {
         ASSUME(gItemsInfo[ITEM_RED_CARD].holdEffect == HOLD_EFFECT_RED_CARD);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_RED_CARD); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_RED_CARD); }
     } WHEN {
         TURN { MOVE(player, MOVE_FAIRY_LOCK); }
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
-        MESSAGE("The opposing Wobbuffet held up its Red Card against Wobbuffet!");
+        MESSAGE("The opposing Moonkey held up its Red Card against Moonkey!");
         MESSAGE("Wynaut was dragged out!");
     } THEN {
         EXPECT_EQ(player->species, SPECIES_WYNAUT);
@@ -105,7 +105,7 @@ SINGLE_BATTLE_TEST("Fairy Lock prevents a replacement for a fainted Pokémon fro
     GIVEN {
         PLAYER(SPECIES_KLEFKI) { HP(1); Speed(3); }
         PLAYER(SPECIES_WYNAUT) { Speed(2); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         TURN { MOVE(player, MOVE_FAIRY_LOCK); MOVE(opponent, MOVE_SCRATCH); SEND_OUT(player, 1); }
     } SCENE {
@@ -122,9 +122,9 @@ SINGLE_BATTLE_TEST("Fairy Lock does not prevent switch out via Baton Pass")
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_BATON_PASS) == EFFECT_BATON_PASS);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FAIRY_LOCK); }
         TURN { MOVE(player, MOVE_BATON_PASS); SEND_OUT(player, 1); }

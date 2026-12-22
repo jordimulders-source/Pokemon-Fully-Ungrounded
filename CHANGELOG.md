@@ -8249,3 +8249,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Bij een Pokémon krijgt het scherm de kleur van zijn type; speler blauw, box groenblauw.
 - Oude graphics en teksten van het naamscherm uit de ROM (de bronbestanden staan er nog).
 - In de emulator getest: bijnaam via het statusscherm en via een script, boxnaam in de pc, spelersnaam, code en Walda; volle naam, tussenvoegen, wissen, teruggaan. Niet getest: rivaalnaam en ei dat uitkomt. Beeld: `docs/concept/interface/menus_r1/naamscherm_in_de_game.png`.
+
+### [v.0.0.1806] - Realm Trio-thema: versie P ronde 2 (22 dec)
+- Song 650 `MUS_FU_VS_TRIO_P`: percussiestuk met drie slagen per tel, climax opnieuw uit twee nieuwe clips van Jordi (geneuried en gefloten), tonen aangehouden, slagwerk versnelt terwijl de melodie doorspeelt, slot klimt, hoog snel strijkersfiguur vanaf 1:19 loopt door. Preview `fu_vs_trio_nieuw_p2.mp3`. Wacht op Jordi.
+- `neurie.py --fluit` voor gefloten opnames; `Arr.breed`/`Arr.tails` voor langer aangehouden noten; programma 49 in `voicegroup_fu` = korte strijkers.

@@ -7519,3 +7519,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1651] - DJ Rotom: voorstellen ronde 1
 - Uitgangspunt uit de repo, technische velden, zwaktes en voorstellen voor stats, abilities, eigen move Bass Drop, Key Item Boombox, learnset, TM's en Pokédex in `POKEMON.md` → DJ Rotom (open). Alleen documenten.
+
+### [v.0.0.1652] - Abra-lijn (regional): Prankster, stats, evoluties en Pokédex
+- Jordi: "Prankster bedoelde ik, rest akkoord met Pick a Card. Prankster enige ability ook voor Kadabra." Pick a Card vervalt ("te zwak en te random").
+- In de ROM en de battle sim: Abra 45/20/35/90/60/65 (315), Kadabra 45/35/40/105/65/115 (405), Alakazam 60/50/60/115/90/130 (505, HP/Atk/Def/SpA/SpD/Spe); lv 16 en 37; Drifter / Apprentice / Charlatan; maten en technische velden van het origineel; Pokédex.
+- Voorstellen ability Abra, signature met kaarten, learnsets, TM's en egg moves in `POKEMON.md` → Abra-lijn (open).

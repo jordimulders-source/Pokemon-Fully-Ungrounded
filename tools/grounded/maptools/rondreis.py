@@ -10,16 +10,26 @@ for g in G:
         try: NAAM[json.load(open(R+f'data/maps/{n}/map.json'))['id']]=n
         except FileNotFoundError: pass
 l=Loper(sys.argv[1],'reis'+sys.argv[2]); l.stap('s'+sys.argv[2]); l.e.run(200); mijn=set(sys.argv[3].split(','))-{'-'}; gezien=set(); n_ok=0
+def pijl(n,x,y):
+    """pijl-warp in de eigen tegelsets van Sielo: de richting staat in het gedrag"""
+    j,b=info(n); T=LAY[j['layout']]['primary_tileset']
+    if 'Sielo_' not in T: return None
+    m=int(b[y,x]&1023); a=np.fromfile(R+f"data/tilesets/sielo/{T.split('Sielo_')[1][:-1]}/metatile_attributes{m//512}.bin",'<u2')[m%512]&255
+    return {MB[q]:r for q,r in (('MB_NORTH_ARROW_WARP','UP'),('MB_SOUTH_ARROW_WARP','DOWN'),('MB_WEST_ARROW_WARP','LEFT'),('MB_EAST_ARROW_WARP','RIGHT'))}.get(int(a))
+e_=open(R+'include/constants/metatile_behaviors.h').read(); MB={q:i for i,q in enumerate(re.findall(r'\bMB_\w+',re.sub(r'//.*','',e_[e_.index('enum'):])))}
 def richting(n,x,y):
     j,b=info(n); H,W=b.shape
+    if pijl(n,x,y): return pijl(n,x,y)
     if not buiten(n) or j['map_type']=='MAP_TYPE_UNDERGROUND': return 'DOWN'
     return 'LEFT' if x<=8 else 'RIGHT' if x>=W-9 else 'DOWN' if y>=H-7 else 'UP'
 def ga(n,w):
     """loopt naar warp w van kaart n en erdoor; geeft de nieuwe kaart"""
     x,y=w['x'],w['y']; r=richting(n,x,y); 
-    if r=='UP' and y>7: 
+    if r=='UP' and not pijl(n,x,y): 
         if not l.loop((x,y+1)): return None
-    elif not l.loop((x,y)): return None
+    else:
+        buren=[(t['x'],t['y']) for t in info(n)[0]['warp_events'] if (t['dest_map'],t['dest_warp_id'])==(w['dest_map'],w['dest_warp_id']) and l.weg((t['x'],t['y']))]   # brede uitgang: elke cel is goed
+        if not l.loop((x,y) if l.weg((x,y)) or not buren else buren[0]): return None
     if l.plek()[0]==n: l.e.press(r,hold=20,after=150)
     else: l.e.run(150)
     return l.plek()[0]

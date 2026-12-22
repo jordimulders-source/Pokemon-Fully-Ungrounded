@@ -1620,8 +1620,8 @@
       "height": 1
     },
     {
-      "id": "MAPSEC_COLDSTEP_CAVE",
-      "name": "COLDSTEP CAVE"
+      "id": "MAPSEC_ZWAMMENRIJK",
+      "name": "ZWAMMENRIJK"
     },
     {
       "id": "MAPSEC_ROUTE_135",
@@ -1652,8 +1652,8 @@
       "name": "JUNGLE-AFDALING"
     },
     {
-      "id": "MAPSEC_OUTER_SPACE",
-      "name": "OUTER SPACE"
+      "id": "MAPSEC_RUIMTE",
+      "name": "RUIMTE"
     },
     {
       "id": "MAPSEC_STRANDROUTE",
@@ -1876,8 +1876,8 @@
       "name": "BERGROUTE"
     },
     {
-      "id": "MAPSEC_CROWN_TUNDRA",
-      "name": "CROWN TUNDRA"
+      "id": "MAPSEC_ZEEROUTE",
+      "name": "ZEEROUTE"
     },
     {
       "id": "MAPSEC_LAGUNEROUTE",

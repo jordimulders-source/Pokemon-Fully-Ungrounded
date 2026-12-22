@@ -8459,7 +8459,14 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1856] - Trainers van Sielo: Fisherman, prompts ronde 1
 - Vijf ideeën voorgelegd; Jordi kiest de vlotvisser uit noordoost-Brazilië met strohoed, gecombineerd met de pechvogel die iets veel te groots aan de haak heeft. Bijlagen en prompts in `docs/concept/sprites/trainers_sielo/fisherman/`.
 
-### [v.0.0.1857] - Ungrounded-buffs 30% lager bij Pokémon met een nieuwe evolutie
+### [v.0.0.1857] - Tien nieuwe plekken beloopbaar, surfen en duiken, textuur in de grond
+- Jordi over de beelden van ronde 7: "yes degelijke vooruitgang voor nu, de rest gaan we op maatwerk fixen". De tien plekken zitten nu in de ROM (16 kaarten), verbonden met de beta-wereld: de enorme waterval, Wolken, de ruimte, de Zeeroute, de onderwaterroute, de gletsjergrot, het zwammenrijk, het Inkapad (3 delen), de jungleafdaling (4 delen) en Havenstad (2 delen). Een plek met delen wissel je halverwege een trap.
+- Jordi: "zijn die kleuren nou opeens super effen?", "texturen zijn wel echt belangrijk", "want definitie zorgt ervoor dat iets mooi eruit ziet". Gras, sneeuw, wolk, grotvloer en aarden paden hebben nu structuur tot aan de randen, nog steeds binnen de GBA-grenzen (`docs/concept/kaarten/proto7/textuur_voor_na.png`). De onderwatermist is zachter: die spoelde de textuur van de zeebodem weg.
+- Surfen en duiken: een zeeman op de pier van Havenstad geeft HM Surf en HM Dive; de HM in de tas is genoeg, zonder badge (`HM_UNLOCK` in `src/field_move.c`).
+- In de emulator gecontroleerd: alle 223 overgangen heen en terug zonder fouten, surfen, en duiken en bovenkomen in alle vier de stroken van de Zeeroute.
+- Voorlopige keuzes van Claude (allemaal te wijzigen) en wat nog ontbreekt: `docs/concept/kaarten/proto7/README.md`.
+
+### [v.0.0.1858] - Ungrounded-buffs 30% lager bij Pokémon met een nieuwe evolutie
 - Alleen de BST-buff uit Ungrounded, en alleen bij soorten die nu een nieuwe evolutie hebben. De 1v1-cijfers zijn gemeten met dezelfde sets en seeds.
 
 | Pokémon | Origineel | Ungrounded | Nu | Eraf | Stats nu (HP/Atk/Def/SpA/SpD/Spe) | 1v1 voor → na |

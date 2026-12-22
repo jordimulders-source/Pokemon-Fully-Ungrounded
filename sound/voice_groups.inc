@@ -208,3 +208,4 @@
 .include "sound/voicegroups/drumsets/rg_credits.inc"
 .include "sound/voicegroups/grounded_keccles.inc"
 .include "sound/voicegroups/fu.inc"
+.include "sound/voicegroups/fu_concerto.inc"

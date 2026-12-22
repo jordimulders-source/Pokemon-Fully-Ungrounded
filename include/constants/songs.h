@@ -563,6 +563,9 @@
 #define MUS_FU_VS_TRAINER_A           624 // Fully Ungrounded: schets Battle! Trainer A (tools/grounded/fu_trainer_battle.py)
 #define MUS_FU_VS_TRAINER_B           625 // Fully Ungrounded: schets Battle! Trainer B (tools/grounded/fu_trainer_battle.py)
 #define MUS_FU_VS_TRAINER_C           626 // Fully Ungrounded: schets Battle! Trainer C (tools/grounded/fu_trainer_battle.py)
+#define SE_FU_CONCERTO_1               627 // Fully Ungrounded: Concerto (Krickestro), deel 1 (tools/grounded/fu_concerto.py)
+#define SE_FU_CONCERTO_2               628 // Fully Ungrounded: Concerto (Krickestro), deel 2 (tools/grounded/fu_concerto.py)
+#define SE_FU_CONCERTO_3               629 // Fully Ungrounded: Concerto (Krickestro), deel 3 (tools/grounded/fu_concerto.py)
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

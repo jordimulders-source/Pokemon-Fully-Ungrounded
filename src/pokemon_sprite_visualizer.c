@@ -431,6 +431,7 @@ const u8 gMoveBackgroundNames[BG_COUNT][MOVE_BACKGROUND_NAME_LENGTH] =
     [BG_SOULSTEALING_7STAR_STRIKE] = _("Soul-Stealing 7-Star Strike"),
     [BG_MALICIOUS_MOONSAULT]       = _("Malicious Moonsault"),
     [BG_CLANGOROUS_SOULBLAZE]      = _("Clangorous Soulblaze"),
+    [BG_FU_CONCERT_HALL]           = _("Concert Hall"),
     [BG_SNUGGLE_FOREVER]           = _("Snuggle Forever"),
     [BG_MAX_LIGHTNING]             = _("Max Lightning"),
     [BG_GARBAGE_FALLS]             = _("Garbage Falls"),

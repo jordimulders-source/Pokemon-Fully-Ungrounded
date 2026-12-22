@@ -6336,6 +6336,18 @@ static void SetSameMoveTurnValues(enum BattleMoveEffects moveEffect)
             gBattleMons[gBattlerAttacker].volatiles.rolloutTimer = 0;
         }
         break;
+    case EFFECT_CONCERTO: // FU: zoals Rollout, maar drie delen
+        if (increment && ++gBattleMons[gBattlerAttacker].volatiles.rolloutTimer < CONCERTO_MOVEMENTS)
+        {
+            gBattleMons[gBattlerAttacker].volatiles.multipleTurns = TRUE;
+            gLockedMoves[gBattlerAttacker] = gCurrentMove;
+        }
+        else
+        {
+            gBattleMons[gBattlerAttacker].volatiles.multipleTurns = FALSE;
+            gBattleMons[gBattlerAttacker].volatiles.rolloutTimer = 0;
+        }
+        break;
     case EFFECT_ECHOED_VOICE:
         if (!gBattleStruct->unableToUseMove) // Increment even if targets unaffected
             gBattleStruct->incrementEchoedVoice = TRUE;

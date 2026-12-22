@@ -26446,6 +26446,28 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_CrownFlare,
     },
 
+    [MOVE_SKI_JUMP] = // FU: signature Skinguin (Jordi, 21 dec: "akkoord met ski jump A")
+    {
+        .name = COMPOUND_STRING("Ski Jump"),
+        .description = COMPOUND_STRING(
+            "Jumps off a ski ramp. Does\n"
+            "more damage to a slower foe."),
+        .effect = EFFECT_ELECTRO_BALL, // power naar snelheid: 40/60/80/120/150
+        .power = 1,
+        .type = TYPE_ICE,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .contestEffect = CONTEST_EFFECT_BADLY_STARTLE_FRONT_MON,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_SkiJump, // FU: data/battle_anim_scripts_fu_ski_jump.s
+    },
+
     [MOVE_DECOY_DROP] = // FU: signature Guarangle (Jordi, 21 dec: "decoy drop goed")
     {
         .name = COMPOUND_STRING("Decoy Drop"),
@@ -26465,6 +26487,27 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_DecoyDrop, // FU: data/battle_anim_scripts_fu_decoy_drop.s
+    },
+
+    [MOVE_DEMOLITION] = // FU: signature Bibuilder (Jordi, 21 dec: "Overal A met Demolition")
+    {
+        .name = COMPOUND_STRING("Demolition"),
+        .description = COMPOUND_STRING(
+            "Tears down its own dam. Each\n"
+            "layer adds to the power."),
+        .effect = EFFECT_DEMOLITION,
+        .power = 60,
+        .type = TYPE_WATER,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Demolition, // FU: data/battle_anim_scripts_fu_demolition.s
     },
 
     [MOVE_DERAIL] = // FU: signature Wagogogon/Hexpress (Jordi, 21 dec)
@@ -26574,6 +26617,29 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_HikingTrail, // FU: data/battle_anim_scripts_fu_k.s
+    },
+
+    [MOVE_BATUCADA] = // FU: signature Hitmongroove (Jordi, 21 dec: "batucada goed")
+    {
+        .name = COMPOUND_STRING("Batucada"),
+        .description = COMPOUND_STRING(
+            "Samba drums shake the ground\n"
+            "and hit all opposing Pokémon."),
+        .effect = EFFECT_HIT,
+        .power = 75,
+        .type = TYPE_GROUND,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_BOTH,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .soundMove = TRUE,
+        .ignoresSubstitute = B_UPDATED_MOVE_FLAGS >= GEN_6,
+        .contestEffect = CONTEST_EFFECT_STARTLE_PREV_MONS,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Batucada, // FU: data/battle_anim_scripts_fu_batucada.s
     },
 
     [MOVE_SAUNA_SESSION] = // FU: signature Yetitowel (Jordi, 21 dec: "Yetitowel fully healed en beide kanten in slaap vallen", daarna "ook dat beide gehealed worden")

@@ -804,7 +804,8 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Gekozen (Jordi, 21 dec, letterlijk):** "Sauna Session zorgt ervoor dat Yetitowel fully healed en beide kanten in slaap vallen, trage fysieke beuker akkoord, 20 en 38 ook, egg group A en gesalcht en maten ook" · "de lijn moet een water immunity hebben" · "ik heb een ability water immunity gegeven in ungrounded" · "doe dan maar storm drain voor de yeti lijn". In de ROM: stats Sloshie 60/45/50/50/55/30 (290), Saunowman 80/75/70/65/70/45 (405), Yetitowel 110/125/95/65/85/50 (530) (HP/Atk/Def/SpA/SpD/Spe); evolutie lv 20 en 38; Mineral/Human-Like; 50% vrouwelijk; 0,6 m / 15 kg, 1,2 m / 60 kg, 2,4 m / 220 kg; hele lijn **Storm Drain** (immuun voor Water, Sp. Atk +1; in Ungrounded ook Numel/Camerupt). EV HP 1 / HP 2 / Attack 3 en Pokédex-schaal: Claude.
 - **Sauna Session (in de code, nog niet in een learnset):** Fire, status, 5 PP; Yetitowel heelt helemaal en slaapt zoals bij Rest (2 beurten, status genezen), daarna valt iedereen op het veld in slaap, in een dubbelgevecht ook de teamgenoot. Werkt ook bij volle HP; Protect, Substitute en Insomnia e.d. houden een doelwit wakker; faalt als Yetitowel zelf niet kan slapen. Type, PP en deze randgevallen: Claude. Eigen animatie r1 (`docs/concept/moves/sauna_session/r1/`): stapel stenen valt neer en gaat gloeien, houten lepel giet water op, stoom vult het veld; wacht op Jordi.
 - **Gekozen (Jordi, 21 dec, letterlijk):** "Maak de animatie" · "categorie A ja, pokedex akkoord, thick fat ook". In de ROM: Snowman / Sauna / Sauna Yeti; Pokédex Sloshie B, Saunowman A, Yetitowel B; hele lijn Storm Drain / Thick Fat.
-- **Sauna Session aangepast (Jordi, 21 dec, letterlijk):** "We doen ook dat beide gehealed worden. Zodat je het iets strategischer moet gebruiken". Iedereen die in slaap valt, heelt nu ook helemaal (in een dubbelgevecht ook de teamgenoot). Wie wakker blijft (Protect, Substitute, Insomnia, al een andere status) heelt niet: Claude.
+- **Sauna Session aangepast (Jordi, 21 dec, letterlijk):** "We doen ook dat beide gehealed worden. Zodat je het iets strategischer moet gebruiken". Iedereen die in slaap valt, heelt nu ook helemaal (in een dubbelgevecht ook de teamgenoot). Wie wakker blijft, heelt niet.
+- **Wie blijft wakker (Jordi, 21 dec, letterlijk):** "dus idd alleen protect, substitute, insomnia niet, dan geberut er niks. en eens met dat Yetitowerl vast slaapt en de anderen niet". Slapen gebeurt ook bij volle HP. Een andere status (burn, paralysis, gif) wordt vervangen door slaap; wie al slaapt, houdt zijn slaapduur en heelt. Wat slaap altijd tegenhoudt (Vital Spirit, Safeguard, Electric/Misty Terrain, onbereikbaar door Dig/Fly) houdt ook hier wakker: Claude.
 - **Open:** level van Sauna Session, learnset, TM's, egg moves; akkoord op animatie r1.
 
 ### Alphyena (Mightyena-evolutie, clanleider-hyena; Dark/Fighting)
@@ -897,7 +898,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Voorstel TM's (Claude, 21 dec; open):** Toxic, Hidden Power, Sunny Day, Rain Dance, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Hyper Beam, Dragon Pulse, Dragon Rush, Earthquake, Earth Power, Dig, High Horsepower, Heavy Slam, Rock Tomb, Stone Edge, Stealth Rock, Sandstorm, Roost, Flamethrower, Fire Blast, Ice Beam, Blizzard, Thunderbolt, Thunder, Thunder Wave, Shadow Ball, Fly, Strength, Rock Smash.
 - Egg moves lopen via Dunsparce.
 - **Lore (Jordi, 21 dec, letterlijk):** "akkoord, dundragoon is na al het dromen over kunnen vliegen met de kleine vleugels erin geslaagd om ook daadwerkleijk te kunnen vliegen, manifesteren werkt dus"
-- **In de ROM:** learnset en TM's zoals voorgesteld (akkoord); TM95 blijft leerbaar voor Dunsparce. Pokédex (tekst Claude, naar de lore): "It dreamed so much of flying with its / small wings that one day it actually / could. Proof that manifesting works."
+- **In de ROM:** learnset en TM's zoals voorgesteld (akkoord); TM95 blijft leerbaar voor Dunsparce (Jordi, 21 dec: "akkoord, we zorgen gewoon voor een latere distributie van dragon rush"; staat in `TODO.md`). Pokédex (tekst Claude, naar de lore): "It dreamed so much of flying with its / small wings that one day it actually / could. Proof that manifesting works."
 - **Helemaal compleet** (geen `// VOORLOPIG`).
 
 ### Krickestro (Kricketune-evolutie, dirigent; Bug → Bug → Bug/Fairy)
@@ -934,6 +935,25 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Genderloos en Mineral zoals Lunatone; 1,5 m / 240,0 kg.
 - **Open:** lore van Jordi, daarna Pokédex; keuzes hierboven; learnset, TM's.
 
+### Skinguin (Delibird-evolutie, koningspinguïn op ski's; Ice/Flying → Ice/Water)
+- **Al besloten (19 nov, `IDEEEN.md` → Delibird-evolutie, `sprites/skinguin/SPEC.md`; Jordi, letterlijk):** "een pinguin met voeten als ski's"; "alsof die echt razendsnel van een piste afvliegt"; "de zak verdwijnt"; "hij wordt trouwens ice/water". De muts is "geen accessoire, maar echt zijn hoofdvorm".
+- **Technische velden (Claude, 21 dec):** groeisnelheid Fast, egg groups Water 1/Field, 50% vrouwelijk, 20 cycli en catch rate 45 zoals Delibird; EXP 175 (naar Weavile 179 en Mismagius 173, ook evoluties van een losse Johto-soort). In de ROM.
+- **Voorstellen (Claude, 21 dec; keuze open; lore van Jordi volgt nog):**
+  - Categorie A "Downhill", B "Ski".
+  - Abilities A Slush Rush / Moxie, B Slush Rush / Reckless (Wave Crash, Brave Bird), C nieuwe ability "Downhill" (werknaam: na elke eigen Ice-move die raakt Speed +1) / Slush Rush. Delibird heeft Vital Spirit / Hustle.
+  - Stats (HP/Atk/Def/SpA/SpD/Spe; Delibird is 45/85/45/65/45/95, 380): A 70/115/70/55/65/125 (500, snelheid eerst), B 80/125/75/50/70/100 (500, hardere klap), C 75/100/70/100/65/100 (510, gemengd). Ter vergelijking (repo): Weavile 70/120/65/45/85/125 (510), Floatzel 85/105/55/85/50/115 (495), Barraskewda 61/123/60/60/50/136 (490).
+  - Evolutie A lv 32, B level-up terwijl het sneeuwt, C level-up met een Water-move.
+  - Maten 1,3 m / 45,0 kg (Delibird 0,9 m / 16,0 kg).
+  - Signature move A geen, B een Ice-move (fysiek, 80, 100%, +1 priority in sneeuw).
+- **Gekozen (Jordi, 21 dec, letterlijk):** "categorie ski, slush rush als enige, snelheid eerst, level 35, maar pas met een water move (bijv aqua jet) en we moeten een ski sprong signature move". In de ROM: categorie Ski, alleen Slush Rush, stats **70/115/70/55/65/125** (HP/Atk/Def/SpA/SpD/Spe, 500), EV Speed 2 (Claude); Delibird evolueert vanaf lv 35 als hij een Water-move kent (elke Water-move, ook Rain Dance, die hier Water is). Delibird leerde zelf geen Water-move met levelen: **Aqua Jet op lv 20** toegevoegd (level: Claude).
+- **Lore (Jordi, 21 dec, letterlijk):** "Skinguin is, when a Delibird finishes giving presents during the holidays, it goes back to the mountains, only few of them start skiing as a pastime and become really good at it, these eventually evolve into Skinguin. Skinguin go down mountains that are kilometers high in bare seconds"
+- **Voorstel signature move (Claude, 21 dec; open), werknaam Ski Jump, Ice, fysiek, contact:** A power naar snelheid (zoals Electro Ball: 40 tot 150, hoe sneller dan het doelwit, hoe harder; Slush Rush telt mee), 100%, 10 PP; B 85, 100%, 10 PP, telt ook als Flying (zoals Flying Press; knipoog naar Delibirds oude type); C 110, 95%, 10 PP, beurt 1 omhoog, beurt 2 landen, in sneeuw of hagel meteen in één beurt.
+- **Voorstel Pokédex (Claude, 21 dec; open):** A "After the holidays, a few Delibird take up skiing in the mountains. Those that become really good at it evolve into Skinguin."; B "It skis down mountains that are kilometers high in mere seconds."
+- **Signature move gekozen (Jordi, 21 dec, letterlijk):** "akkoord met ski jump A", "en bouw animatie". In de ROM en de battle sim: **Ski Jump** (`MOVE_SKI_JUMP`; Ice, fysiek, contact, 100%, 10 PP; power 40/60/80/120/150 naar hoeveel keer sneller Skinguin is, Slush Rush telt mee). Animatie r1 (`docs/concept/moves/ski_jump/r1/`) wacht op Jordi: Skinguin verdwijnt in een sneeuwwolk, raast als party-icoon van een schans van sneeuw en ijs, springt en landt op het doelwit.
+- **Learnset ronde 2 (Jordi, 21 dec, letterlijk: "graag nog wat status moves voor skinguin"; voorstel Claude, open; [s] = statusmove):** 0 en 1 Ski Jump · 1 Present · 1 Bestow [s] (cadeaus uitdelen) · 1 Happy Hour [s] (feestdagen) · 1 Ice Shard · 1 Powder Snow · 15 Ice Punch · 18 Focus Energy [s] · 20 Aqua Jet · 22 Haze [s] · 25 Drill Peck · 30 Icicle Crash · 36 Hail [s] (Slush Rush) · 38 Agility [s] · 40 Flip Turn · 42 Detect [s] · 45 Aurora Veil [s] (alleen in hagel/sneeuw) · 48 Liquidation · 52 Ice Spinner · 54 Swords Dance [s] · 56 Brave Bird · 60 Wave Crash.
+- **Voorstel TM's (Claude, 21 dec; open):** Hail, Ice Beam, Blizzard, Icy Wind, Cold Shoulder, Rain Dance, Scald, Weather Ball, Toxic, Hidden Power, Hyper Beam, Protect, U-turn, Return, Brick Break, Double Team, Brave Bird, Facade, Secret Power, Rest, Substitute, Baton Pass, Fake Out, Swords Dance, Super Splash; HM Surf, Waterfall, Dive. Geen Fly, Roost, Tailwind of Updraft (geen Flying meer). Egg moves lopen via Delibird.
+- **Akkoord (Jordi, 21 dec, letterlijk):** "learnset, tm's en maten akkoord, pokedex over de kilometershoge bergen". In de ROM en de battle sim: learnset ronde 2, TM's, 1,3 m / 45,0 kg (Pokédex-schaal als Toxicroak en Bronzong, Claude), Pokédex B; geen eigen egg moves (broedt als Delibird). **Skinguin is compleet** (geen `// VOORLOPIG`).
+- **Open:** animatie Ski Jump r1.
 
 ### Volugo en Batango (evoluties van Emolga; alle drie Electric/Flying)
 - **Al besloten (22–23 nov, `sprites/emolga_evo/SPEC.md` en `emolga_evo_fase3/SPEC.md`; Jordi, letterlijk):** Volugo "gebaseerd op die extreme sport dat mensen in zo'n pak met vleugels naar beneden duiken en vliegen", "echt in een duikvlucht, adrenaline junkie"; Batango "een normale fruitvampier", "die op zijn kop hangt met de vleugels gesloten". "Emolga krijgt dus 2 evoluties"; "of fase 2 evolved in 3 of naast elkar komen te staan, maar dat is iets voor mij om te bedenken."
@@ -947,6 +967,48 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Signature Volugo: Terminal Velocity (Flying, fysiek, sterker naarmate hij sneller is dan het doelwit, zoals Electro Ball). Signature Batango: Blood Orange (Grass, special, 80/100, heelt de helft van de schade).
   - Maten: Volugo 1,2 m / 14,0 kg, Batango 1,5 m / 20,0 kg.
 - **Open:** lore van Jordi, daarna Pokédex; keuzes hierboven; learnset, TM's.
+
+### Bibuilder (Bibarel-evolutie, bouwvakker-bever; Water/Fighting)
+- **Al besloten (23–24 nov, `sprites/bibarel_evo/SPEC.md`):** "druk baasje, heel hard aan het werk, zoals echte bevers"; helm en tuinbroek zijn vacht, geknaagde stam als potlood, pylonstaart.
+- **Lore (Jordi, 21 dec, letterlijk):** "Lore is dat Bibuilder de voorman is in hele groepen van Bibarels en dat hij ontzettend goed is in het regelen van de bouw en ervoor zorgt dat het altijd perfect lukt".
+- **Gekozen (Jordi, 21 dec, letterlijk):** "Overal A met Demolition" (op het voorstel van Claude). In de ROM en de battle sim:
+  - Categorie Builder (Foreman past misschien beter bij de lore, Jordi kiest). Pokédex naar de lore: "The foreman of whole groups of Bibarel. It runs the building work so well that every dam turns out perfectly." (vervangt Pokédex A, die de lore tegensprak).
+  - Stats 95/115/85/55/80/75 (505; HP/Atk/Def/SpA/SpD/Spe), EV Attack 3.
+  - Abilities Foundation / Unaware. **Foundation** (nieuw, `ABILITY_FOUNDATION`): bij elke binnenkomst ligt de eerste laag van zijn Beaver Dam er al (+1 Defense en Sp. Def; de dam breekt ook gewoon als hij flauwvalt).
+  - Evolutie: Bibarel gebruikt 10× Beaver Dam en gaat dan een level omhoog (geen minimumlevel; Bibarel leert de move op lv 15).
+  - **Demolition** (nieuw, signature; Water, fysiek, 60, 100%, 10 PP, geen contact): +30 power per laag van zijn eigen dam (max. 150); daarna zijn de lagen en hun bonus weg en komt er geen vloed meer. Zonder dam gewoon 60. Lagen van Stockpile tellen niet. Raakt hij niet, dan is de dam ook weg (zoals Spit Up).
+  - Water 1/Field, 50% vrouwelijk, 1,6 m / 95,0 kg; catch rate 45, EXP 253, Medium Fast, 15 cycli (technische velden: Claude).
+- **Animatie Demolition r1** (`docs/concept/moves/demolition/r1/`): zijn dam (1–3 lagen) staat er, hij slaat hem in twee klappen kapot, de stammen vliegen tollend op het doelwit met water erachteraan; bij drie lagen een hele vloedgolf. Wacht op Jordi.
+- **Voorstel learnset, TM's en egg moves (Claude, 21 dec; open).** Bibarel-moves op hetzelfde level, nieuw = *schuin*:
+  - Evolutie *Demolition*; lv 1 *Demolition*, Beaver Dam, Water Gun, Aqua Jet, *Rock Smash*, Tackle, Growl; 5 Defense Curl; 9 Rollout; 13 Headbutt; 18 Taunt; 23 Yawn; *26 Brick Break*; 28 Crunch; *31 Liquidation*; 33 Take Down; 38 Super Fang; *40 Body Press*; 43 Swords Dance; *46 Hammer Arm*; 48 Amnesia; *50 Wood Hammer*; 53 Superpower; *56 Wave Crash*; 58 Curse.
+  - TM's: alles van Bibarel, plus Brick Break, Bulk Up, Rock Tomb, Drain Punch, Close Combat, Earthquake, High Horsepower, Knock Off, Wood Hammer, Focus Blast.
+  - Egg moves: geen eigen; uit het ei komt Bidoof.
+
+### Hitmongroove (evolutie van Hitmontop, capoeira; Fighting/Ground)
+- **Al besloten (5–7 nov, `IDEEEN.md` → Hitmontop-evolutie, `sprites/hitmontop_evo/SPEC.md`; Jordi, letterlijk):** gewone evolutie van Hitmontop, geen regional form: "zijn japanse naam is zelfs capoeira gebaseerd, dus we gaan hem alleen evolven". Hoorn: "een veel kleiner onderdeel, niet meer functioneel, want de evolutie is zo goed geworden met handen en voeten dat het niet meer nodig is". Type: "dark vind ik niet passen. Ik denk ground het beste omdat die telkens aan de grond zit".
+- **Technische velden (Claude, 21 dec, naar Hitmontop):** catch rate 45, EXP 182, Medium Fast, 25 cycli, alleen mannelijk en egg group Human-Like (allebei zoals Hitmontop), kleur bruin. In de ROM.
+- **Voorstellen (Claude, 21 dec; keuze open; stats HP/Atk/Def/SpA/SpD/Spe):**
+  - Categorie: A "Capoeira", B "Rhythm".
+  - Stats (Hitmontop 50/95/95/35/110/70 = 455): A 65/115/105/35/110/90 (520, stevig allround), B 60/130/80/35/90/125 (520, snelle aanvaller).
+  - Evolutie: A na 20× Rapid Spin gebruiken (Hitmontop leert die op lv 16), B lv 38.
+  - Maten: 1,7 m / 62,0 kg (Hitmontop 1,4 m / 48,0 kg).
+- **Let op:** Hitmontop leert Triple Kick nu alleen bij de evolutie uit Tyrogue, en Tyrogue staat uit de ROM; zonder aanpassing krijgt hij die move niet via level-up.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "Hitmongroove wil ik een ability geven die een +1 stat boost geeft bij elke sound move, ik denk +1 speed, erg leuk in double battles naast iemand die hyper voice doet ofzo, die kan je rhythmic noemen, signature move meer suggesties". In de ROM (`ABILITY_RHYTHMIC` = 343, "Sound moves raise Speed."): werkt bij elke sound move op het veld, ook die van hemzelf en van tegenstanders, ook als die mist of op Protect stuit; niet als de move niet uitgevoerd wordt. Het voorstel Ginga vervalt.
+- **Meer voorstellen signature move (Claude, 21 dec; keuze open, A Roda Kick en B Armada; **Batucada gekozen**):**
+  - D **Batucada** (Ground, fysiek, 75, 100%, 10 PP, sound): raakt beide tegenstanders; door Rhythmic elke keer Speed +1.
+  - E **Call and Response** (Fighting, fysiek, 70, 100%, 10 PP): krijgt prioriteit +1 als de vorige move op het veld een sound move was.
+  - F **Breakbeat** (Ground, fysiek, 40, 100%, 10 PP): +20 kracht per Speed-verhoging, dus tot 160.
+  - G **Esquiva** (Fighting, status, prioriteit +4, sound): beschermt zoals Protect; door Rhythmic ook Speed +1.
+  - H **Berimbau** (Normal, status, sound, 10 PP): hijzelf en zijn partner krijgen Attack +1 en Sp. Atk +1.
+- **Gekozen (Jordi, 21 dec, letterlijk):** "nee rhythmic is de enige ability, batucada goed, bouw animatie". Rhythmic staat alleen in slot 1. Signature move **Batucada** in de ROM (`MOVE_BATUCADA`: Ground, fysiek, 75, 100%, 10 PP, sound, raakt beide tegenstanders, gaat door Substitute zoals andere sound moves). Eigen animatie r1: drie trommels spelen een sambaritme, het veld kleurt mee, muzieknoten vliegen naar de tegenstanders, bij de slotslag barst de grond onder hen open; GIF's in `docs/concept/moves/batucada/r1/`.
+- **Lore (Jordi, 21 dec, letterlijk):** "Lore is dat Hitmongroove op bepaalde plekken van de wereld zodanig in de muziek zijn op gegaan dat de martial arts op een 2e plek zijn gekomen van het ritme en de muziek. Er zijn Hitmongroove gezien die 8 maanden op rij non stop aan het dansen waren".
+- **Positie (Jordi, 21 dec):** "de hitmongroove sprite moet ietsje lager zitten". Rug 5 px lager (`backPicYOffset` in `fu_data.json`, gaat voor `positie.tsv`); de front staat al onderaan het platform en is niet gewijzigd.
+- **Voorstellen na de lore (Claude, 21 dec; keuze open):**
+  - Pokédex A "In certain parts of the world, it got so / absorbed in music that martial arts now / come second to rhythm."; B "Rhythm and music come first, martial / arts second. Some have been seen / dancing nonstop for eight months.".
+  - Categorie: voorkeur nu B "Rhythm".
+  - Evolutie C: Hitmontop levelt op een plek met muziek ("op bepaalde plekken van de wereld"); kan pas als die gebieden er zijn.
+  - Learnset: 0 en 1 Batucada; 1 Teeter Dance, Triple Kick, Tackle, Feint, Helping Hand, Focus Energy, Fake Out; 4 Quick Attack; 8 Gyro Ball; 12 Detect; 16 Rapid Spin; 21 Wide Guard, Quick Guard; 24 Sucker Punch; 28 Agility; 32 Dig; 36 Close Combat; 40 Counter; 44 Endeavor (tot hier gelijk aan Hitmontop); 48 Encore; 52 Drill Run; 56 Swords Dance; 60 Uproar; 64 Victory Dance.
+- **Open:** animatie Batucada r1, Pokédex, categorie, stats, evolutie, maten, learnset, TM's, egg moves.
 
 ## Regional forms (besloten)
 - **Hitmontop: géén regional form, wel een nieuwe evolutie (capoeira), naam Hitmongroove** (Jordi, 7 nov) (Jordi, 5 nov: "zijn japanse naam is zelfs capoeira gebaseerd, dus we gaan hem alleen evolven"; Japans *Kapoerer*). De gewone Hitmontop blijft zoals hij is; hij krijgt een eigen, Braziliaans geïnspireerde evolutie die nog meer capoeira wordt. Hitmontop draait al op zijn kop (*pião de cabeça*), capoeira heeft ook de *ginga*, *bananeira*, *armada*, *negativa* en *meia lua*. **Zonder de rest van de Tyrogue-lijn.** Eerst alleen het ontwerp (Jordi, 5 nov: "ik wil puur naar design kijken, de rest komt daarna"). Richtingen in `IDEEEN.md` (5 nov): A mestre met berimbau (bananeira), B Besouro-kever (armada), C malandro (negativa). **Pose:** eenarmige handstand met V-split; **type Fighting/Ground** (Jordi 5 nov: "omdat die telkens aan de grond zit"; Dark past niet); ontwerp in `docs/concept/sprites/hitmontop_evo/SPEC.md`.

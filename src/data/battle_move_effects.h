@@ -690,6 +690,13 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .encourageEncore = TRUE,
     },
 
+    [EFFECT_DEMOLITION] = // FU
+    {
+        .battleScript = BattleScript_EffectHit,
+        .battleTvScore = 3,
+        .encourageEncore = TRUE,
+    },
+
     [EFFECT_SWALLOW] =
     {
         .battleScript = BattleScript_EffectSwallow,

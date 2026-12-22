@@ -2069,7 +2069,8 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
     case EFFECT_SAUNA_SESSION: // FU: gebruiker moet kunnen slapen, en er moet iets te helen of in slaap te krijgen zijn
         if (!CanBeSlept(battlerAtk, battlerAtk, aiData->abilities[battlerAtk], NOT_BLOCKED_BY_SLEEP_CLAUSE)
          || (AI_BattlerAtMaxHp(battlerAtk)
-          && (!AI_BattlerAtMaxHp(battlerDef) || !CanBeSlept(battlerAtk, battlerDef, aiData->abilities[battlerDef], BLOCKED_BY_SLEEP_CLAUSE))))
+          && (!AI_BattlerAtMaxHp(battlerDef) || (gBattleMons[battlerDef].status1 & STATUS1_SLEEP)
+           || !IsAffectedBySaunaSession(battlerAtk, battlerDef, aiData->abilities[battlerDef]))))
             ADJUST_SCORE(-10);
         break;
     case EFFECT_HERBAL_GIFT: // FU: faalt bij volle HP zonder status
@@ -4738,7 +4739,7 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
     case EFFECT_SAUNA_SESSION: // FU: wie in slaap valt heelt ook helemaal: alleen goed als de gebruiker er meer HP mee wint dan de tegenstander
         if (ShouldRecover(battlerAtk, battlerDef, move, 100))
         {
-            if (!CanBeSlept(battlerAtk, battlerDef, aiData->abilities[battlerDef], BLOCKED_BY_SLEEP_CLAUSE))
+            if (!IsAffectedBySaunaSession(battlerAtk, battlerDef, aiData->abilities[battlerDef]))
                 ADJUST_SCORE(WEAK_EFFECT); // tegenstander blijft wakker en heelt niet
             else if (aiData->hpPercents[battlerAtk] < aiData->hpPercents[battlerDef])
                 ADJUST_SCORE(GOOD_EFFECT);

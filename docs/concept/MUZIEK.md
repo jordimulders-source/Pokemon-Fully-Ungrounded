@@ -75,8 +75,8 @@ Algemeen: "prima testronde, de muziek gaat wel goedkomen". **Muziek staat even o
 
 ## Feedback Jordi op de Sielo-nummers in de jukebox (22 dec)
 Letterlijk: "Altiplano vanaf 9 sec goed. La paz is echt vreselijk en mag weg, Samba is weer hetzelfde probleem als heel vaak dat 1 fluitje het hele nummer bepaalt en het is geen samba, reggaeton zelfde dus mag ook weg, wild battle ook weer dat fluitje. Realm trio en trainer zijn we nog aan het werken. Dus alleen altiplano na 9 sec, Keccles en Mamallpa zijn goed".
-- **Goed:** Altiplano (612, intro van 4 maten eruit, begint nu bij het goede deel), Battle! Mamallpa (618), Battle! Keccles (610).
-- **Afgekeurd:** La Paz (614), Samba (616), Reggaeton (615), Wild gevecht (613). Uit de jukebox; niet als basis voor een nieuwe versie gebruiken, opnieuw beginnen volgens `docs/lessen/MUZIEK_MELODIE.md`. Songs en previews staan nog in de repo en de ROM.
+- **Goed:** Altiplano (612, intro van 4 maten eruit, begint nu bij het goede deel; Jordi: "moet een betere mix krijgen, maar dat doe ik in een ander gesprek"), Battle! Mamallpa (618), Battle! Keccles (610).
+- **Afgekeurd:** La Paz (614), Samba (616), Reggaeton (615), Wild gevecht (613). Uit de jukebox; niet als basis voor een nieuwe versie gebruiken, opnieuw beginnen volgens `docs/lessen/MUZIEK_MELODIE.md`. Ook uit de ROM en `fu_themes.py` gehaald (Jordi, 22 dec: "Haal die vier ook helemaal uit de ROM"); alleen de previews staan nog in `previews/`, de gedeelde instrumenten (808, surdo, cuíca e.d.) blijven. Songnummers 613–616 zijn vrij.
 - **Nog bezig:** Realm Trio en Trainer.
 
 ## Battle! Mamallpa (18 dec, schets v1)

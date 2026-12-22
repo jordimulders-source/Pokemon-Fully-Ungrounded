@@ -116,3 +116,4 @@ Lees vóór componeren, samples, muziekagents of muziekmerges (en `tools/grounde
 - **Slagen op een toon in een geneuriede clip kunnen drums zijn:** vraag het na (Jordi: "sneller wordende drums").
 - **Doet Jordi iets na dat bekend klinkt, zoek het eerst in het nummer zelf** (het percussiestuk was de galop van de charango uit de intro, vijf rondes te laat gevonden).
 - **Ligt de melodie voorop? Meten met `tools/grounded/stemmeting.py`:** melodie minstens 11 dB boven de begeleiding op haar eigen tonen en minstens 3 dB in totaal (250-5000 Hz), in elke maat. Een tweede stem op dezelfde melodie in unisono zetten, niet een octaaf lager.
+- **Een goedgekeurde kale melodie uitbreiden: één laag per keer, elke laag als los stukje sturen** (`tools/grounded/midi_plak.py`), nooit alles tegelijk eromheen. De meting met `stemmeting.py` is een ondergrens, geen bewijs: ronde 6 haalde hem ruim en was voor Jordi toch verkeerd.

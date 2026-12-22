@@ -2399,7 +2399,7 @@ def song_p():
     for part, t, v in (('rl', 0, 31), ('pauk', 0, 47), ('char', 0, 26), ('char', end, 25), ('char', a.t(24, 0), 26), ('char', a.t(64, 0), 25), ('ira', a.t(32, 0), 60),  ('ira', a.t(40, 0), 75), ('chaj', 0, 123), ('chaj', a.t(4, 0), 122), ('gtr', end, 49), ('arca', a.t(48, 0), 56), ('arca', a.t(64, 0), 75), ('pauk', end, 46),
                        ('rl', end, 34)):
         a.cc(part, t, 'prog', v)
-    for part, v0, v1 in (('str', 92, 118),):          # climax: de melodie duidelijk boven de band
+    for part, v0, v1 in (('str', 92, 110),):          # climax: de melodie duidelijk boven de band
         for t, v in ((0, v0), (end, v0), (a.t(48, 0), v1), (a.t(64, 0), v0)):
             a.cc(part, t, 7, v)
     for t, v in ((0, 84), (end, 84), (a.t(24, 0), 112), (a.t(48, 0), 92), (a.t(64, 0), 84)):          # charango voorop in het percussiestuk
@@ -2608,22 +2608,24 @@ def song_p():
     # Dus intro maat 4-7: charango-galop (0 2 3 per tel, sample 26), bombo met rand, bas in achtsten met octaafsprong, ruis op de tegentel, gitaar op de
     # tel, en de Emerald-kick en -snare van maat 6. Regeleinden zoals hij ze voordeed, met de snareroffel van intro maat 7.
     def introritme(bar, ch, tellen=(0, 1, 2, 3), v=0, gitaar=True, kit=True, bas=True):
-        """Het ritme van intro maat 4-7 op grondtoon ch, alleen in de genoemde tellen."""
+        """Klank van intro maat 4-7 op grondtoon ch, maar in de maat van Jordi's clip (ronde 7: "nu moet je die percussie nog omzetten naar de maat
+        die ik in gedachten had, dit is net teveel copy paste"): per tel tu-du-dum op 0 1 2 (gemeten: tweede slag 75-90 ms na de eerste, dan een
+        rol naar de derde), de intro heeft 0 2 3. Alleen in de genoemde tellen."""
         gr = p({'E': 'E4', 'D': 'D4', 'C': 'C4'}[ch])
         lo = F.place(gr % 12, 28)
         for q in tellen:
-            for o, vv in ((0, 116), (2, 84), (3, 94)):
+            for o, vv in ((0, 118), (1, 90), (2, 106)):
                 b.n('char', bar, q * 4 + o, 0.5, gr, vv + v)
             if bas:
                 b.n('bass', bar, q * 4, 1.1, lo, 112 + v)
                 b.n('bass', bar, q * 4 + 2, 1.1, lo + 12 * (q % 2), 98 + v)
             if gitaar:
                 b.n('rl', bar, q * 4, 0.8, gr if ch != 'E' else gr - 12, 100 + v)
-            for o in (1, 3):
+            for o in (1, 2):
                 a.n('chaj', bar, q * 4 + o, 0.5, 88, 60)
-        for part, nt, k, d, vv in (('bombo', 39, 0, 2.5, 120), ('bombo', 40, 3, 0.8, 74), ('bombo', 40, 6, 0.8, 88), ('bombo', 39, 8, 2.5, 114), ('bombo', 40, 11, 0.8, 74),
-                                   ('bombo', 40, 14, 0.8, 88)) + ((('drum', KICK, 0, 0.8, 112), ('drum', KICK, 3, 0.8, 96), ('drum', SNARE, 4, 0.8, 110), ('drum', KICK, 8, 0.8, 108),
-                                   ('drum', KICK, 11, 0.8, 96), ('drum', SNARE, 12, 0.8, 110)) if kit else ()):
+        for part, nt, k, d, vv in (('bombo', 39, 0, 1.8, 120), ('bombo', 40, 2, 0.8, 84), ('bombo', 40, 4, 0.8, 80), ('bombo', 40, 6, 0.8, 88), ('bombo', 39, 8, 1.8, 114),
+                                   ('bombo', 40, 10, 0.8, 84), ('bombo', 40, 12, 0.8, 80), ('bombo', 40, 14, 0.8, 88)) + ((('drum', KICK, 0, 0.8, 112), ('drum', KICK, 2, 0.8, 92), ('drum', SNARE, 4, 0.8, 110), ('drum', KICK, 8, 0.8, 108),
+                                   ('drum', KICK, 10, 0.8, 92), ('drum', SNARE, 12, 0.8, 110)) if kit else ()):
             if k // 4 in tellen and not (nt == 40 and bar >= T + 8):          # tweede helft climax: geen stem over voor de rand van de bombo
                 b.n(part, bar, k, d, nt, vv + v)
 
@@ -2712,27 +2714,31 @@ def song_p():
     # melodie nu weer niet meer naar voren [...] en de drums sluiten ook niet goed aan op het ritme". Gemeten (stemmeting.py): hoorns een octaaf
     # lager en het snelle figuur namen in de tweede helft 5-10 dB weg. Nu: strijkers dubbel en trompet op PRECIES dezelfde toon, niets in dat
     # register ernaast, en eronder het introritme (rechte achtsten met de galop van de charango), dat met de kwarten van de melodie meeloopt.
-    for part, v in (('str', 122), ('arca', 104)):
+    # TRIO_LAAG (ronde 7, Jordi: "climax is weer verkeerd, waarom gaat dat nu telkens fout?"): 1 = kale melodie met bas, 2 = ook de galop,
+    # 3 = ook drums, 4 = ook trompet. Zo wijst hij de laag aan waar het misgaat.
+    LAAG = int(os.environ.get('TRIO_LAAG', '3'))
+    for part, v in (('str', 118), ('arca', 100))[:2 if LAAG > 3 else 1]:
         b.mel(T, C1 + C2 + C1 + C3, (part, 0, v, 0))
-        for bar, nt in ((1, 'B4'), (5, 'E5'), (6, 'E5'), (9, 'B4'), (13, 'G5'), (14, 'G5')):          # over de maatstreep
-            b.n(part, T + bar, 12, 3.6 if bar in (6, 14) else 7.5, p(nt), v)
+        for bar, nt in ((1, 'B4'), (5, 'E5'), (9, 'B4'), (13, 'G5')):          # over de maatstreep
+            b.n(part, T + bar, 12, 7.5, p(nt), v)
     # drums waar de melodie blijft liggen, op de plekken uit zijn clip: 1) een slag, stilte, dan steeds sneller; 2) een slag, dan op elke tel een korte
     # roffel en een lange roffel als slot
     SNEL = [0, 4, 12, 14, 16, 18, 20, 21, 22, 23] + [24 + k / 2 for k in range(14)]
     SUPER = [0, 4] + [q + o for q in (8, 12, 16, 20) for o in (0, 0.5, 1, 1.5)] + [24 + k / 2 for k in range(16)]
     for i in range(16):
-        if i % 8 < 6:
-            introritme(T + i, 'E', v=-8, gitaar=False)
+        if LAAG == 1:
+            for k in range(0, 16, 2):
+                b.n('bass', T + i, k, 1.1, p('E1') + 12 * (k % 8 == 6), 104 if k % 4 == 0 else 90)
         else:
-            introritme(T + i, 'E' if i % 8 == 6 else 'C', v=-8, gitaar=False, kit=False)
-    for b0, rij in ((T + 6, SNEL), (T + 14, SUPER)):
+            introritme(T + i, 'E', v=-8, gitaar=False, kit=LAAG > 2 and i % 8 < 6)
+    for b0, rij in ((T + 6, SNEL), (T + 14, SUPER)) if LAAG > 2 else ():
         for q, t in enumerate(rij):
             kort = 0.45 if t % 1 or t + 0.5 in rij else 0.8
             b.hits('drum', b0 + int(t // 16), SNARE, [(t % 16, round(92 + 32 * q / len(rij)))], kort)
             if t % 4 == 0:
                 b.hits('drum', b0 + int(t // 16), KICK, [(t % 16, 110)])
-    for bar in (0, 8):
-        b.hits('drum', T + bar, CRASH, [(0, 96)], 4)
+    for bar in (0, 8) if LAAG > 2 else ():
+        b.hits('drum', T + bar, CRASH, [(0, 84)], 4)
     # hoog, snel figuur heel zacht op de achtergrond vanaf 1:19 tot het eind van de climax (Jordi: "hoge achtergrond toon die snel speelt")
     for i in range(8):
         for k in range(16):

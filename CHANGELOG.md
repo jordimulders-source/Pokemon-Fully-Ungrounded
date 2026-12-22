@@ -7922,3 +7922,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Twee proeftrainers met front (64×64) en overworld (9 frames): Gids en Marktvrouw (`docs/concept/sprites/trainers_proef/`). Voorbeelden, geen vaste klassen.
 - Overworld Huacasa r1, 147×141 px, slapend en wakker, verkleind uit het goedgekeurde model (`docs/concept/sprites/tempel/overworld/r1/`).
 - Oordeel van Jordi over de Pokémon Centers r2 vastgelegd. Alleen beelden, niets in de ROM.
+
+### [v.0.0.1737] - Storm Front: keuzevel voor de wolkjes
+- Jordi over r2: "Nee vind de wolken niet mooi". Vier bestaande wolken, omgekleurd, in een gevechtsbeeld: `docs/concept/moves/storm_front/wolkkeuze/wolkkeuze.png`. Nog niets gewijzigd in de ROM.

@@ -1082,7 +1082,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Pokédex Salticonda: "It stayed coiled for so long that its / body fused into one block. It charges / its salt with electricity to hover just / above the ground."
   - Learnset Salticonda: ook Magnet Rise bij de evolutie en op lv 1 (zweeft, 5 beurten immuun voor Ground); verder ronde 2.
   - Sprite Salticonda in het gevecht een paar pixels omhoog met een schaduw eronder (zwevers hebben die in Gen 3).
-- **Open:** ronde 3, learnsets/TM's/egg moves van ronde 2, en Salt Cure wel of niet (kenmerk van de Nacli-lijn; Jordi, 3 nov: niet te veel zoals Nacli).
+- **Besloten (Jordi, 22 dec, letterlijk):** "Nee sprite niet veranderen. Het is pokemon lore. Je gaat toch ook niet dode Indian elephants verwerken in sprites. Magnet Rise en Salt Cure uitstekend". In de ROM en de battle sim: Pokédex van ronde 3, learnsets, TM's en egg moves van ronde 2 met Salt Cure (lv 28) en Magnet Rise (Salticonda, bij de evolutie en lv 1). **Lijn helemaal compleet** (geen `// VOORLOPIG`).
 
 ### Solclipse (evolutie van Solrock, zonsverduistering; Rock/Cosmic)
 - **Al besloten (17 nov–20 dec, `IDEEEN.md` → Cosmic-lijnen, `sprites/solrock_evo/SPEC.md`, `COSMIC.md`):** Rock/Cosmic, zweeft. Jordi, 22 nov: "het gaat er vooral om dat Solrock echt een meteoor is die aan elkaar vast zit en dat deze nu veel meer losgaat, dus de stenen zijn echt los en zweven eromheen" · "Punten afbreken ook wel een goed idee, ouder en gehavender ook". Signature Totality (status, werkt als Reflect: supereffectief wordt neutraal, 5 beurten) zit in de code. Tegenhanger: Lunacrim (Lunatone, nog te bespreken).

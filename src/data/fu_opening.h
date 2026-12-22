@@ -16,8 +16,13 @@
 
 #include "fu_opening_shots.h"
 #include "fu_opening_pal.h"
+#include "fu_opening_grass_pal.h"
 #include "decompress.h"
 
+static const u32 sOpening_GrassTiles[] = INCGFX_U32("graphics/opening/grass.png", ".4bpp.smol");
+static const u32 sOpening_GrassMap[] = INCGFX_U32("graphics/opening/grass_map.bin", ".smolTM");
+static const u32 sOpening_PresentsGfx[] = INCGFX_U32("graphics/opening/presents.png", ".4bpp");
+static const u32 sOpening_LeafGfx[] = INCGFX_U32("graphics/opening/leaf.png", ".4bpp");
 static const u32 sLand_SaltA[] = INCGFX_U32("graphics/opening/salt_a.bin", ".smol");
 static const u32 sLand_SaltB[] = INCGFX_U32("graphics/opening/salt_b.bin", ".smol");
 static const u32 sLand_LagoonA[] = INCGFX_U32("graphics/opening/lagoon_a.bin", ".smol");
@@ -45,6 +50,10 @@ static const u32 sOpening_ShardGfx[] = INCGFX_U32("graphics/opening/shards.png",
 static const u32 sOpening_BigGfx[] = INCGFX_U32("graphics/opening/mamallpa.png", ".8bpp.smol");
 
 #define OP_BAR        128                       // Altiplano
+#define OP_GRASS      (4 * OP_BAR)              // het gras met het blaadje; daarna begint de klok van de landschappen
+#define OP_GRASS_RISE 330                       // de camera gaat omhoog
+#define OP_GRASS_END  (OP_GRASS + 30)
+#define OP_GRASS_H    208                       // hoogte van het gras, met 48 rijen losse punten bovenaan
 #define OP_FIELD_LEN  (2 * OP_BAR)
 #define OP_LAND_END   (OP_FIELD_LEN + 5 * OP_BAR)
 #define OP_B(n)       (((n) * 4880) >> 8)       // tel n van Battle! Trainer (19,06 beelden)
@@ -102,6 +111,7 @@ struct Opening
     u8 sun;
     u8 flowers[ARRAY_COUNT(sMamallpaFlowers)];
     u8 life[OP_LIFE];
+    u8 presents[2], leaf;
     u8 page, shot;
     volatile u8 skip;          // er is op een knop gedrukt (ook tijdens het laden)
     u16 keys;
@@ -241,7 +251,98 @@ static void Opening_MonScene(s32 t, u16 shade, s32 dark, u16 to, s32 k)
     }
 }
 
-// ---------------------------------------------------------------- maat 1-2: de akkers
+// ---------------------------------------------------------------- het gras
+// Laag in het gras valt een blaadje, "Sick Blik productions presents", en dan gaat de camera langzaam omhoog naar de akkers.
+#define OP_TILE_PRESENTS 128
+#define OP_TILE_LEAF     256
+
+// verschuift een sprite van de akkers mee met de camera (rise = zoveel pixels moet de camera nog omhoog)
+static void Opening_RaiseSprite(u8 id, s32 rise, bool32 hidden)
+{
+    if (id >= MAX_SPRITES)
+        return;
+    gSprites[id].y2 = -rise;
+    gSprites[id].invisible = hidden || gSprites[id].y - rise < -32;
+}
+
+// t = beelden sinds de start; geeft terug hoeveel pixels de camera nog omhoog moet
+static s32 Opening_GrassScene(s32 t)
+{
+    struct RealmIntro *ri = sRI;
+    s32 i, y, black, text, up, rise, fall, sway, turn;
+
+    if (t >= OP_GRASS_END)
+    {
+        if (ri->bg1)
+        {
+            ri->bg1 = FALSE;
+            ri->lineMode = RI_LINES_NONE;
+            ri->bldcnt = 0;
+            ri->vofs[0] = ri->vofs[2] = ri->vofs[3] = 0;
+            for (i = 0; i < 2; i++)
+                Realm_PlaceSprite(sOpening.presents[i], 0, 0, FALSE);
+            Realm_PlaceSprite(sOpening.leaf, 0, 0, FALSE);
+        }
+        return 0;
+    }
+    up = 128 - Cos(Realm_Ramp(t, OP_GRASS_RISE, OP_GRASS_END) / 2, 128);   // 0-256, rustig weg en rustig aan
+    rise = 160 - (160 * up >> 8);
+    black = 16 - (Realm_Ramp(t, 0, 60) >> 4);
+    text = min(Realm_Ramp(t, 120, 165), 256 - Realm_Ramp(t, OP_GRASS_RISE - 30, OP_GRASS_RISE + 15)) >> 4;
+    for (i = 1; i < 16; i++)
+    {
+        gPlttBufferFaded[BG_PLTT_ID(2) + i] = Tapu_Blend(sOpeningPal_Grass[i], RGB_BLACK, black);
+        gPlttBufferFaded[OBJ_PLTT_ID(0) + i] = Tapu_Blend(sOpeningPal_Leaf[i], RGB_BLACK, black);
+        gPlttBufferFaded[OBJ_PLTT_ID(1) + i] = sOpeningPal_Presents[i];
+    }
+    ri->bldcnt = BLDCNT_TGT2_ALL;
+    ri->bldalpha = BLDALPHA_BLEND(text, 16 - text);
+    for (i = 0; i < 2; i++)
+        Realm_PlaceSprite(sOpening.presents[i], 88 + i * 64, 66, text != 0);
+
+    // per beeldlijn: de wind trekt aan de punten, onderin staat het stil
+    ri->vofs[0] = rise;
+    ri->lineMode = RI_LINES_WAVE;
+    for (y = 0; y < DISPLAY_HEIGHT; y++)
+    {
+        u16 *line = &ri->lines[0][y * 6];
+        s32 row = y + 48 - (OP_GRASS_H * up >> 8);
+        s32 bend = OP_GRASS_H - row;
+
+        if (row < 0 || row >= OP_GRASS_H)
+        {
+            row = 240;                                                     // leeg
+            bend = 0;
+        }
+        line[0] = (gSineTable[(t * 2 + row / 3) & 0xFF] + gSineTable[(t * 5 / 4 + 90) & 0xFF]) * bend >> 14;
+        line[1] = row - y;
+        line[2] = ri->hofs[2];
+        line[3] = rise * 3 / 4;
+        line[4] = ri->hofs[3];
+        line[5] = rise / 2;
+    }
+
+    // het blaadje schommelt omlaag en blijft tussen de halmen hangen
+    fall = Realm_Ramp(t, 36, 300);
+    sway = 256 - Realm_Ramp(t, 230, 300);
+    turn = Sin((t * 3 / 2) & 0xFF, 34) * sway >> 8;
+    if (sOpening.leaf < MAX_SPRITES)
+    {
+        struct Sprite *sprite = &gSprites[sOpening.leaf];
+        s32 flat = 256 + (Cos((t * 3) & 0xFF, 150) + 150) * sway / 256;    // kantelt: dwars op de nerf smaller
+        s32 c = Cos((turn + 20) & 0xFF, 256), s = Sin((turn + 20) & 0xFF, 256);
+
+        SetOamMatrix(30, c, s, -s * flat / 256, c * flat / 256);
+        sprite->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
+        sprite->oam.matrixNum = 30;
+        CalcCenterToCornerVec(sprite, sprite->oam.shape, sprite->oam.size, ST_OAM_AFFINE_DOUBLE);
+        y = Realm_Lerp(-24, 128, fall) - (abs(Sin((t * 3 / 2) & 0xFF, 9)) * sway >> 8) + (OP_GRASS_H * up >> 8);
+        Realm_PlaceSprite(sOpening.leaf, 150 - (fall * 44 >> 8) + (Sin((t * 3 / 2 + 64) & 0xFF, 38) * sway >> 8), y, t > 30 && y < DISPLAY_HEIGHT + 24);
+    }
+    return rise;
+}
+
+// ---------------------------------------------------------------- de akkers
 static bool32 Opening_LoadField(void)
 {
     u32 i;
@@ -260,16 +361,35 @@ static bool32 Opening_LoadField(void)
                 LoadSpriteSheet(&sSheets_Mamallpa[i]);
         Opening_UnpackMons(LAND_FIELD);
         break;
+    case 2:
+        DecompressDataWithHeaderVram(sOpening_GrassTiles, (void *)(BG_CHAR_ADDR(1) + 80 * TILE_SIZE_4BPP));   // na de lucht en de akkers
+        DecompressDataWithHeaderVram(sOpening_GrassMap, (void *)BG_SCREEN_ADDR(30));
+        CpuCopy32(sOpening_PresentsGfx, (void *)(OBJ_VRAM0 + OP_TILE_PRESENTS * TILE_SIZE_4BPP), sizeof(sOpening_PresentsGfx));
+        CpuCopy32(sOpening_LeafGfx, (void *)(OBJ_VRAM0 + OP_TILE_LEAF * TILE_SIZE_4BPP), sizeof(sOpening_LeafGfx));
+        for (i = 21; i < 32; i++)   // de akkers lopen door achter het gras
+            CpuCopy16((void *)(BG_SCREEN_ADDR(31) + 20 * 64), (void *)(BG_SCREEN_ADDR(31) + i * 64), 64);
+        break;
     default:
         SetGpuReg(REG_OFFSET_BG3CNT, BGCNT_PRIORITY(3) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(28) | BGCNT_16COLOR | BGCNT_TXT256x256);
         SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(2) | BGCNT_CHARBASE(3) | BGCNT_SCREENBASE(29) | BGCNT_16COLOR | BGCNT_TXT256x256);
-        SetGpuReg(REG_OFFSET_BG0CNT, BGCNT_PRIORITY(0) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(31) | BGCNT_16COLOR | BGCNT_TXT256x256);
+        SetGpuReg(REG_OFFSET_BG1CNT, BGCNT_PRIORITY(0) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(30) | BGCNT_16COLOR | BGCNT_TXT256x256);
+        SetGpuReg(REG_OFFSET_BG0CNT, BGCNT_PRIORITY(1) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(31) | BGCNT_16COLOR | BGCNT_TXT256x256);
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG3_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
         sRI->bg0 = TRUE;
-        sRI->bg1 = FALSE;
+        sRI->bg1 = TRUE;
         memset(sOpening.flowers, MAX_SPRITES, sizeof(sOpening.flowers));
         sOpening.sun = Mamallpa_CreateSprite(&sTemplate_MamallpaSun, 172, 140, 20);
         Opening_ShowMons(LAND_FIELD);
+        for (i = 0; i < ARRAY_COUNT(sOpening.mon); i++)
+            if (sOpening.mon[i] < MAX_SPRITES)
+                gSprites[sOpening.mon[i]].oam.priority++;   // achter het gras (BG1), voor de akkers (BG0)
+        for (i = 0; i < 2; i++)
+        {
+            sOpening.presents[i] = Realm_Sprite(SPRITE_SHAPE(64x64), SPRITE_SIZE(64x64), OP_TILE_PRESENTS + i * 64, 1, 0, 2);
+            if (sOpening.presents[i] < MAX_SPRITES)
+                gSprites[sOpening.presents[i]].oam.objMode = ST_OAM_OBJ_BLEND;
+        }
+        sOpening.leaf = Realm_Sprite(SPRITE_SHAPE(32x32), SPRITE_SIZE(32x32), OP_TILE_LEAF, 0, 0, 1);
         return TRUE;
     }
     return FALSE;
@@ -279,7 +399,7 @@ static void Opening_FieldScene(s32 t)
 {
     static const u16 (*const sPals[])[16] = {sMamallpaPal_Sky, sMamallpaPal_Far, NULL, sMamallpaPal_Land};
     struct RealmIntro *ri = sRI;
-    s32 i, p, from = 0, k, black, white, dark;
+    s32 i, p, from = 0, k, white, dark, rise;
 
     k = Realm_Ramp(t, 10, OP_BAR) >> 4;             // nacht wordt ochtend wordt dag
     if (t >= OP_BAR)
@@ -287,12 +407,11 @@ static void Opening_FieldScene(s32 t)
         from = 1;
         k = Realm_Ramp(t, OP_BAR, OP_FIELD_LEN + 30) >> 4;
     }
-    black = 16 - (Realm_Ramp(t, 0, 50) >> 4);
     white = Realm_Ramp(t, OP_FIELD_LEN - 8, OP_FIELD_LEN) >> 4;
-    dark = max(black, 8 - (Realm_Ramp(t, 0, OP_BAR) >> 5));
+    dark = 8 - (Realm_Ramp(t, 0, OP_BAR) >> 5);
     for (p = 0; p < 4; p++)
         for (i = 1; i < 16 && sPals[p] != NULL; i++)
-            gPlttBufferFaded[p * 16 + i] = Tapu_Blend(Tapu_Blend(Tapu_Blend(sPals[p][from][i], sPals[p][from + 1][i], k), RGB_BLACK, black), RGB_WHITE, white);
+            gPlttBufferFaded[p * 16 + i] = Tapu_Blend(Tapu_Blend(sPals[p][from][i], sPals[p][from + 1][i], k), RGB_WHITE, white);
     for (i = 1; i < 16; i++)
     {
         gPlttBufferFaded[OBJ_PLTT_ID(MM_OBJPAL) + i] = Tapu_Blend(sMamallpaPal_Sun[i], RGB_WHITE, white);
@@ -301,11 +420,17 @@ static void Opening_FieldScene(s32 t)
     }
     Opening_MonScene(t - OP_BAR, RGB(2, 2, 8), dark, RGB_WHITE, white);
     gPlttBufferFaded[0] = gPlttBufferFaded[10];
-    ri->lineMode = RI_LINES_NONE;
     ri->hofs[0] = t / 16;
     ri->hofs[2] = t / 40;
+    rise = Opening_GrassScene(t + OP_GRASS);
+    for (i = 0; i < (s32)ARRAY_COUNT(sOpening.mon); i++)
+        if (sOpening.mon[i] < MAX_SPRITES)
+            Opening_RaiseSprite(sOpening.mon[i], rise, gSprites[sOpening.mon[i]].invisible);
     if (sOpening.sun < MAX_SPRITES)
+    {
         gSprites[sOpening.sun].y = Realm_Lerp(146, 72, Realm_Ease(t, 24, OP_FIELD_LEN));
+        Opening_RaiseSprite(sOpening.sun, rise, FALSE);
+    }
     for (i = 0; i < (s32)ARRAY_COUNT(sMamallpaFlowers); i++)   // de cantuta's gaan open, van het midden naar buiten
     {
         struct Sprite *sprite;
@@ -316,6 +441,7 @@ static void Opening_FieldScene(s32 t)
             {
                 gSprites[sOpening.flowers[i]].oam.paletteNum = MM_OBJPAL + 1 + (i % 3 == 1);
                 gSprites[sOpening.flowers[i]].hFlip = i & 1;
+                gSprites[sOpening.flowers[i]].oam.priority = 1;
             }
         }
         if (sOpening.flowers[i] >= MAX_SPRITES)
@@ -323,6 +449,7 @@ static void Opening_FieldScene(s32 t)
         sprite = &gSprites[sOpening.flowers[i]];
         sprite->x = sMamallpaFlowers[i][0] - ri->hofs[0] - (Sin((t * 3 + sMamallpaFlowers[i][0]) & 0xFF, 2) + 2) / 2;
         sprite->y = sMamallpaFlowers[i][1] - 7;
+        Opening_RaiseSprite(sOpening.flowers[i], rise, FALSE);
     }
 }
 
@@ -458,7 +585,7 @@ static void Opening_LandScene(s32 t)
 
 static void VBlankCB_OpeningLands(void)
 {
-    s32 t = Opening_Time() + 1;   // het volgende beeld
+    s32 t = Opening_Time() + 1 - OP_GRASS;   // het volgende beeld
 
     VBlankCB_OpeningKeys();
     VBlankCB_Realm();
@@ -1203,6 +1330,7 @@ void CB2_InitOpening(void)
 
 static void Opening_Lands(s32 t)
 {
+    t -= OP_GRASS;
     if (sOpening.step != 0xFF)
     {
         if (Opening_LoadField())

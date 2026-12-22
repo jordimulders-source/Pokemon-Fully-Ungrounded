@@ -8428,3 +8428,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1847] - Hiker: overworld in sterkere kleuren
 - Naast de andere Emerald-trainers was de overworld te dof. Versie C (zelfde pixels, meer contrast, zwart haar zoals op de front) gekozen door Jordi en in de ROM.
+
+### [v.0.0.1848] - Hoofdmenu met kaart, begin van de opening (22 dec)
+- **Hoofdmenu** (Jordi koos 2, "kaart is netter"): na A of Start op het titelscherm schuift een kaart met je avontuur in beeld: team, naam, tijd, badges, Pokédex en plaats. De kaart is Continue; eronder New Game en Options. De berg loopt gedimd door op hetzelfde uur van de dag. De team-iconen bewegen als de kaart gekozen is. Zonder save staat het logo op die plek. Omhoog/omlaag loopt rond, B gaat terug naar het titelscherm. Code: `src/fu_main_menu.c` en `TitleBackdrop_*` in `src/title_screen.c`; het oude menu is uit `src/main_menu.c`.
+- **Opening r5:** eerst het copyrightscherm, nu met jaartallen t/m 2027; dan laag in het gras een vallend blaadje met "Sick Blik productions presents", en vandaar gaat de camera langzaam omhoog naar de akkers met Palpaca, Cuyby en Zapacha (vier maten Altiplano erbij, 8,6 s). Art: `tools/grounded/opening_gras.py`; code: `Opening_GrassScene` in `src/data/fu_opening.h`.

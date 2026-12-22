@@ -7845,7 +7845,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi over G: "Beter. Alleen nu is de akkoordprogressie te veilig. De eerste lijn klopt, maar de rest is daarna net teveel hetzelfde voor de 3 lijnen erna (of noem je dat maten)".
 - Song 638 `MUS_FU_VS_TRIO_H` (`trio_theme.py h`): lijn 1 van het thema gelijk, lijn 2-4 nieuwe melodie en akkoorden (Am-F, Dm-Bb, C-D), middendeel in G-mineur, klimmende canon. 0 overlopen, piek 116/127. Preview `fu_vs_trio_nieuw_h.mp3`. Wacht op Jordi.
 
-### [v.0.0.1724] - Altiplano: nieuwe mix (22 dec)
+### [v.0.0.1724] - Battle! Trainer, ronde 8: euforische blazers en de hoofdmelodie
+- Jordi koos intro A: "hij hoeft maar 1 keer te herhalen en dan moeten de blazers wat meer euforisch zijn en hoger en dan begint de hoofd melodie".
+- Song 624: groove één keer herhaald, blazers in majeur (Bb–C–F–A7, tot F6), daarna 16 maten hoofdmelodie. 0 weggevallen noten.
+
+### [v.0.0.1725] - Altiplano: nieuwe mix (22 dec)
 - Jordi: "Het klinkt best oké, maar soms komt er een gekke distortion in, plus sommige noten worden soms vals. Het moet zeker zo relaxed blijven klinken".
 - **Distortion:** het windgeluid (ruiskanaal) onder het middendeel (34–51 s) was laag gerommel, half zo sterk als de fluit; eruit.
 - **Vals:** de vibrato op lange fluittonen sloeg ±1 halve toon uit (gemeten; nu ±13 cent), de tweede zampoña speelde een F# die niet in de toonsoort zit (speelt nu akkoordtonen), en twee gitaarloopjes hadden een G# tegen een A-mineurakkoord.

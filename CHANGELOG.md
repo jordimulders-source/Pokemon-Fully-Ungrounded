@@ -8128,3 +8128,22 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1781] - Dembow v5: drums met lijf en breedte
 - `MUS_FU_DEMBOW` (616): zelfde ritme, nieuwe drumklank (hardere en langere tum, klap met een lijf, minder schel hoog, brede klaplaag links en rechts). Previews `fu_dembow_ritme_v5_stereo.mp3` en `_mono.mp3`.
 - `recaudio.py`/`batchrec.py`: `STEREO=1` neemt op zoals met Sound = Stereo; tot nu toe waren alle previews mono.
+
+### [v.0.0.1782] - Optiescherm in de eigen stijl
+- Het optiescherm (`src/option_menu.c`) is helemaal nieuw en donker, zoals de andere menu's. Alle keuzes staan naast elkaar; onderaan staat wat de gekozen stand doet.
+- Kader: onderaan staat meteen een voorbeeld. Gevechtsmuziek: met A luister je naar het gekozen nummer; bij het sluiten komt de gewone muziek terug.
+- Nieuw bij Text speed: Instant (alle tekst in één keer). Fast blijft de standaard.
+- Namen korter en in gewone letters: "Battle scene" heet nu "Animations", "Button mode" heet "Buttons".
+- Beeld: `docs/concept/interface/menus_r1/opties_in_de_game.png`.
+
+### [v.0.0.1783] - Realm Trio-thema: versie N, een boog met climax (22 dec)
+- Jordi over M ronde 2: "tot 20 sec is het goed en daarna wordt het onsamenhangend, telkens een paar deuntjes gespeeld door andere instrumenten, het is geen samenhangend nummer, het bouwt nergens naar op, voelt niet als een legendary theme". Daarna: "de meeste legendary themes bouwen op naar iets rond de minuut waar er een flinke climax in komt"; "kijk vooral naar deoxys": "die heeft een hoofd melodie, deze ontwikkelt en rond de 50sec-1 minuut komt daar een climax, dan even tot rust, dan hoor je de melodie op een andere manier terugkomen en dan krijg je een soort reset"; "35 sec is idd nog de melodie 1 keer op de climax en dan rond 45 sec de ultieme climax"; "niet kopieren he, ons ritme aanhouden, we hebben al een basis, maar nu moet het een hele theme worden".
+- Song 644 `MUS_FU_VS_TRIO_N` (`trio_theme.py n`): tot 0:20 gelijk, daarna loopje, thema dat ontwikkelt, climax 0:45, rust, terugkeer, reset. 0 wegvallende noten, 0 overlopen, piek 118/127. Nieuw: `tools/grounded/boog_studie.py`. Preview `fu_vs_trio_nieuw_n.mp3`. Wacht op Jordi.
+
+### [v.0.0.1784] - Watervalstad in de eigen stijl, nu passend voor de GBA
+- De watervalstad van ronde 2 opnieuw gebouwd (`docs/concept/kaarten/proto3/watervalstad.png`): zelfde plattegrond, gebouwen met volume (koloniale pannendaken, zonnegym, Center met klokgevel), 1008 tegels en 13 paletten (was 1478 en 29). In de emulator belopen, niet in de ROM.
+- Oevers en eiland grillig in plaats van rechthoekig. Jordi: "dingen té geometrisch maken wordt sws een aandachtspunt" (in de kaartlessen).
+- Jordi over de testkaarten: "met deze stijl kunnen we vooruit". Later netter: zoutvlakte ("gekke driehoeken", treinen) en de huisjes bij de ruïnes.
+
+### [v.0.0.1785] - Stereo is de standaard
+- Jordi: "ja, maak stereo maar de standaard". Een nieuw spel start met Sound op Stereo in plaats van Mono (`SetDefaultOptions` in `src/new_game.c`). Bestaande saves houden hun eigen instelling; in de opties blijft het te wisselen.

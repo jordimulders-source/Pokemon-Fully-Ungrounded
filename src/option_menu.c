@@ -1,169 +1,356 @@
 #include "global.h"
 #include "option_menu.h"
+#include "battle_music_options.h"
 #include "bg.h"
+#include "event_data.h"
+#include "fu_item_screen.h"
+#include "fu_ui.h"
 #include "gpu_regs.h"
-#include "international_string_util.h"
 #include "main.h"
 #include "menu.h"
+#include "menu_helpers.h"
+#include "overworld.h"
 #include "palette.h"
 #include "scanline_effect.h"
+#include "sound.h"
 #include "sprite.h"
-#include "strings.h"
 #include "string_util.h"
 #include "task.h"
 #include "text.h"
 #include "text_window.h"
 #include "window.h"
 #include "gba/m4a_internal.h"
-#include "battle_music_options.h"
-#include "event_data.h"
-#include "constants/vars.h"
 #include "constants/rgb.h"
+#include "constants/songs.h"
+#include "constants/vars.h"
 
-#define tMenuSelection data[0]
-#define tTextSpeed data[1]
-#define tBattleSceneOff data[2]
-#define tBattleStyle data[3]
-#define tSound data[4]
-#define tButtonMode data[5]
-#define tWindowFrameType data[6]
-#define tWildMusic data[7]
-#define tTrainerMusic data[8]
+// Fully Ungrounded: optiescherm in de eigen stijl. Alle keuzes staan naast elkaar, onderaan staat wat
+// de gekozen stand doet; bij het kader een voorbeeld, bij de muziek speelt A het nummer af.
+// B bewaart en sluit.
 
 enum
 {
-    MENUITEM_TEXTSPEED,
-    MENUITEM_BATTLESCENE,
-    MENUITEM_BATTLESTYLE,
-    MENUITEM_SOUND,
-    MENUITEM_BUTTONMODE,
-    MENUITEM_FRAMETYPE,
-    MENUITEM_WILDMUSIC,    // Project Grounded
-    MENUITEM_TRAINERMUSIC, // Project Grounded
-    // Project Grounded: CANCEL is weg; B sluit het menu
-    MENUITEM_COUNT,
+    OPT_TEXT_SPEED,
+    OPT_ANIMATIONS,
+    OPT_BATTLE_STYLE,
+    OPT_SOUND,
+    OPT_BUTTONS,
+    OPT_FRAME,
+    OPT_WILD_MUSIC,
+    OPT_TRAINER_MUSIC,
+    OPT_COUNT
 };
 
-enum
+enum { WIN = FU_ITEM_WIN, WIN_FRAME }; // het hele beeld; het voorbeeld van het kader
+
+#define ROW_Y(row) (20 + (row) * 13)
+#define ROW_H 13
+#define VALUE_X 88
+#define FOOT_Y 126
+#define FRAME_TILE 0x60 // na de 56 tegels van WIN_FRAME
+
+struct Option
 {
-    WIN_HEADER,
-    WIN_OPTIONS
+    const u8 *name;
+    const u8 *choices[4];
+    const u8 *help[4];
 };
 
-#define YPOS_TEXTSPEED    (MENUITEM_TEXTSPEED * 16)
-#define YPOS_BATTLESCENE  (MENUITEM_BATTLESCENE * 16)
-#define YPOS_BATTLESTYLE  (MENUITEM_BATTLESTYLE * 16)
-#define YPOS_SOUND        (MENUITEM_SOUND * 16)
-#define YPOS_BUTTONMODE   (MENUITEM_BUTTONMODE * 16)
-#define YPOS_FRAMETYPE    (MENUITEM_FRAMETYPE * 16)
-#define YPOS_WILDMUSIC    (MENUITEM_WILDMUSIC * 16)
-#define YPOS_TRAINERMUSIC (MENUITEM_TRAINERMUSIC * 16)
+static const u8 sSlate[3] = {112, 124, 168};
 
-static void Task_OptionMenuFadeIn(u8 taskId);
-static void Task_OptionMenuProcessInput(u8 taskId);
-static void Task_OptionMenuSave(u8 taskId);
-static void Task_OptionMenuFadeOut(u8 taskId);
-static void HighlightOptionMenuItem(u8 selection);
-static u8 TextSpeed_ProcessInput(u8 selection);
-static void TextSpeed_DrawChoices(u8 selection);
-static u8 BattleScene_ProcessInput(u8 selection);
-static void BattleScene_DrawChoices(u8 selection);
-static u8 BattleStyle_ProcessInput(u8 selection);
-static void BattleStyle_DrawChoices(u8 selection);
-static u8 Sound_ProcessInput(u8 selection);
-static void Sound_DrawChoices(u8 selection);
-static u8 FrameType_ProcessInput(u8 selection);
-static void FrameType_DrawChoices(u8 selection);
-static u8 ButtonMode_ProcessInput(u8 selection);
-static void ButtonMode_DrawChoices(u8 selection);
-static void DrawHeaderText(void);
-static u8 BattleMusic_ProcessInput(u8 selection, u8 count, const struct BattleMusicOption *list);
-static void BattleMusic_DrawChoice(const u8 *name, u8 y);
-static void DrawOptionMenuTexts(void);
-static void DrawBgWindowFrames(void);
-
-EWRAM_DATA static bool8 sArrowPressed = FALSE;
-
-static const u8 gText_Option[]             = _("OPTION");
-static const u8 gText_TextSpeedSlow[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}SLOW");
-static const u8 gText_TextSpeedMid[]       = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}MID");
-static const u8 gText_TextSpeedFast[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}FAST");
-static const u8 gText_BattleSceneOn[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}ON");
-static const u8 gText_BattleSceneOff[]     = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}OFF");
-static const u8 gText_BattleStyleShift[]   = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}SHIFT");
-static const u8 gText_BattleStyleSet[]     = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}SET");
-static const u8 gText_SoundMono[]          = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}MONO");
-static const u8 gText_SoundStereo[]        = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}STEREO");
-static const u8 gText_FrameType[]          = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}TYPE");
-static const u8 gText_FrameTypeNumber[]    = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}");
-static const u8 gText_ButtonTypeNormal[]   = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}NORMAL");
-static const u8 gText_ButtonTypeLR[]       = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}LR");
-static const u8 gText_ButtonTypeLEqualsA[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}L=A");
-
-static const u16 sOptionMenuText_Pal[] = INCGFX_U16("graphics/interface/option_menu_text.pal", ".gbapal");
-// note: this is only used in the Japanese release
-static const u8 sEqualSignGfx[] = INCGFX_U8("graphics/interface/option_menu_equals_sign.png", ".4bpp");
-
-static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
+static const struct Option sOptions[OPT_COUNT] =
 {
-    [MENUITEM_TEXTSPEED]   = COMPOUND_STRING("TEXT SPEED"),
-    [MENUITEM_BATTLESCENE] = COMPOUND_STRING("BATTLE SCENE"),
-    [MENUITEM_BATTLESTYLE] = COMPOUND_STRING("BATTLE STYLE"),
-    [MENUITEM_SOUND]       = COMPOUND_STRING("SOUND"),
-    [MENUITEM_BUTTONMODE]  = COMPOUND_STRING("BUTTON MODE"),
-    [MENUITEM_FRAMETYPE]   = COMPOUND_STRING("FRAME"),
-    [MENUITEM_WILDMUSIC]   = COMPOUND_STRING("WILD MUSIC"),
-    [MENUITEM_TRAINERMUSIC] = COMPOUND_STRING("TRAINER MUSIC"),
+    [OPT_TEXT_SPEED] = {
+        COMPOUND_STRING("Text speed"),
+        {COMPOUND_STRING("Slow"), COMPOUND_STRING("Mid"), COMPOUND_STRING("Fast"), COMPOUND_STRING("Instant")},
+        {COMPOUND_STRING("Text appears slowly."), COMPOUND_STRING("Text appears at a normal pace."),
+         COMPOUND_STRING("Text appears quickly."), COMPOUND_STRING("Text appears all at once.")}},
+    [OPT_ANIMATIONS] = {
+        COMPOUND_STRING("Animations"),
+        {COMPOUND_STRING("On"), COMPOUND_STRING("Off")},
+        {COMPOUND_STRING("Moves are animated in battle."), COMPOUND_STRING("Moves aren't animated in battle.")}},
+    [OPT_BATTLE_STYLE] = {
+        COMPOUND_STRING("Battle style"),
+        {COMPOUND_STRING("Shift"), COMPOUND_STRING("Set")},
+        {COMPOUND_STRING("When a Trainer sends out a new\nPokémon, you may switch too."),
+         COMPOUND_STRING("When a Trainer sends out a new\nPokémon, yours stays in.")}},
+    [OPT_SOUND] = {
+        COMPOUND_STRING("Sound"),
+        {COMPOUND_STRING("Mono"), COMPOUND_STRING("Stereo")},
+        {COMPOUND_STRING("For a single speaker."), COMPOUND_STRING("For headphones.")}},
+    [OPT_BUTTONS] = {
+        COMPOUND_STRING("Buttons"),
+        {COMPOUND_STRING("Normal"), COMPOUND_STRING("L/R"), COMPOUND_STRING("L=A")},
+        {COMPOUND_STRING("L shows move info in battle."), COMPOUND_STRING("Like Normal, but L and R also turn\npages in more menus."),
+         COMPOUND_STRING("L does the same as A.\nNo move info in battle.")}},
+    [OPT_FRAME] = {COMPOUND_STRING("Frame")},
+    [OPT_WILD_MUSIC] = {COMPOUND_STRING("Wild music")},
+    [OPT_TRAINER_MUSIC] = {COMPOUND_STRING("Trainer music")},
 };
 
-static const struct WindowTemplate sOptionMenuWinTemplates[] =
+static const struct BgTemplate sBgTemplates[] =
 {
-    [WIN_HEADER] = {
-        .bg = 1,
-        .tilemapLeft = 2,
-        .tilemapTop = 1,
-        .width = 26,
-        .height = 2,
-        .paletteNum = 1,
-        .baseBlock = 2
-    },
-    [WIN_OPTIONS] = {
-        .bg = 0,
-        .tilemapLeft = 2,
-        .tilemapTop = 3,  // Project Grounded: was 5; titel en opties staan samen in één kader
-        .width = 26,
-        .height = 16,     // Project Grounded: was 14 (8 regels i.p.v. 7)
-        .paletteNum = 1,
-        .baseBlock = 0x36
-    },
+    {.bg = 0, .charBaseIndex = 0, .mapBaseIndex = 31, .priority = 2, .baseTile = 0},
+    {.bg = 1, .charBaseIndex = 2, .mapBaseIndex = 30, .priority = 1, .baseTile = 0},
+};
+
+static const struct WindowTemplate sWindowTemplates[] =
+{
+    [WIN] = {.bg = 0, .tilemapLeft = 0, .tilemapTop = 0, .width = 30, .height = 20, .paletteNum = 0, .baseBlock = 1},
+    [WIN_FRAME] = {.bg = 1, .tilemapLeft = 1, .tilemapTop = 17, .width = 28, .height = 2, .paletteNum = 2, .baseBlock = 1},
     DUMMY_WIN_TEMPLATE
 };
 
-static const struct BgTemplate sOptionMenuBgTemplates[] =
+static EWRAM_DATA u8 sValues[OPT_COUNT] = {0};
+static EWRAM_DATA u8 sRow = 0;
+static EWRAM_DATA bool8 sPlayedMusic = FALSE;
+
+static void Task_Options(u8 taskId);
+
+static const struct BattleMusicOption *MusicList(u32 opt)
 {
+    return opt == OPT_WILD_MUSIC ? gWildBattleMusicOptions : gTrainerBattleMusicOptions;
+}
+
+static u32 CountChoices(u32 opt)
+{
+    u32 n = 0;
+
+    if (opt == OPT_FRAME)
+        return WINDOW_FRAMES_COUNT;
+    if (opt == OPT_WILD_MUSIC)
+        return gWildBattleMusicOptionsCount;
+    if (opt == OPT_TRAINER_MUSIC)
+        return gTrainerBattleMusicOptionsCount;
+    while (n < ARRAY_COUNT(sOptions[opt].choices) && sOptions[opt].choices[n] != NULL)
+        n++;
+    return n;
+}
+
+static void DrawArrow(u32 x, u32 y, bool32 right)
+{
+    for (u32 i = 0; i < 4; i++)
+        FuPx(WIN, C_WHITE, right ? x + i : x + 3 - i, y + i, 1, 7 - 2 * i);
+}
+
+// keuze op een blokje: gekozen gevuld (wit op de actieve rij), anders alleen tekst; geeft de breedte
+static u32 DrawChoice(u32 x, u32 y, const u8 *str, bool32 chosen, bool32 active)
+{
+    u32 w = GetStringWidth(FONT_NORMAL, str, 0) + 8;
+    u32 fill = active ? C_WHITE : C_ACCENT;
+
+    if (!chosen)
     {
-        .bg = 1,
-        .charBaseIndex = 1,
-        .mapBaseIndex = 30,
-        .screenSize = 0,
-        .paletteMode = 0,
-        .priority = 0,
-        .baseTile = 0
-    },
-    {
-        .bg = 0,
-        .charBaseIndex = 1,
-        .mapBaseIndex = 31,
-        .screenSize = 0,
-        .paletteMode = 0,
-        .priority = 1,
-        .baseTile = 0
+        FuPrint(WIN, FONT_NORMAL, x + 4, y - 1, C_LABEL, C_DARK, str);
+        return w;
     }
-};
+    FuPx(WIN, fill, x + 1, y + 1, w - 2, ROW_H - 2);
+    FuPx(WIN, fill, x, y + 2, w, ROW_H - 4);
+    FuPrint(WIN, FONT_NORMAL, x + 4, y - 1, active ? C_DARK : C_WHITE, active ? C_LABEL : C_SHADE, str);
+    return w;
+}
 
-static const u16 sOptionMenuBg_Pal[] = {RGB(17, 18, 31)};
+static void DrawRow(u32 opt)
+{
+    bool32 active = opt == sRow;
+    u32 y = ROW_Y(opt), x = VALUE_X;
 
-static void MainCB2(void)
+    if (active)
+        FuPx(WIN, C_ACTIVE, 4, y, DISPLAY_WIDTH - 8, ROW_H);
+    else
+        FuStripes(WIN, C_NAVY, C_STRIPE, 0, y, DISPLAY_WIDTH / 8, ROW_H);
+    FuPrint(WIN, FONT_NORMAL, 8, y - 1, active ? C_WHITE : C_LABEL, C_DARK, sOptions[opt].name);
+
+    if (sOptions[opt].choices[0] == NULL)
+    {
+        u8 number[4];
+        const u8 *str = number;
+
+        if (opt == OPT_FRAME)
+            ConvertIntToDecimalStringN(number, sValues[opt] + 1, STR_CONV_MODE_LEFT_ALIGN, 2);
+        else
+            str = MusicList(opt)[sValues[opt]].name;
+        x += DrawChoice(x, y, str, TRUE, active);
+        if (active)
+        {
+            DrawArrow(VALUE_X - 7, y + 3, FALSE);
+            DrawArrow(x + 3, y + 3, TRUE);
+        }
+        return;
+    }
+
+    for (u32 i = 0; i < CountChoices(opt); i++)
+        x += DrawChoice(x, y, sOptions[opt].choices[i], i == sValues[opt], active) + 2;
+}
+
+static void LoadFramePreview(void)
+{
+    const struct TilesPal *frame = GetWindowFrameTilesPal(sValues[OPT_FRAME]);
+
+    LoadBgTiles(1, frame->tiles, 0x120, FRAME_TILE);
+    LoadPalette(frame->pal, BG_PLTT_ID(1), PLTT_SIZE_4BPP);
+}
+
+static void DrawFooter(void)
+{
+    const u8 *help = NULL;
+
+    FuPx(WIN, C_LINE, 0, FOOT_Y - 1, DISPLAY_WIDTH, 1);
+    FuPx(WIN, C_DARK, 0, FOOT_Y, DISPLAY_WIDTH, DISPLAY_HEIGHT - FOOT_Y);
+    if (sRow == OPT_FRAME)
+    {
+        LoadFramePreview();
+        ShowBg(1);
+        return;
+    }
+    HideBg(1);
+    if (sRow == OPT_WILD_MUSIC || sRow == OPT_TRAINER_MUSIC)
+    {
+        if (MusicList(sRow)[sValues[sRow]].song == MUS_NONE)
+            help = COMPOUND_STRING("The music changes every battle.");
+        else
+            help = sRow == OPT_WILD_MUSIC ? COMPOUND_STRING("Plays in battles with wild Pokémon.\nA Listen") : COMPOUND_STRING("Plays in battles with Trainers.\nA Listen");
+    }
+    else
+    {
+        help = sOptions[sRow].help[sValues[sRow]];
+    }
+    for (u32 y = FOOT_Y + 2; ; y += 14)
+    {
+        u8 line[60];
+        u32 n = 0;
+
+        while (*help != EOS && *help != CHAR_NEWLINE && n < sizeof(line) - 1)
+            line[n++] = *help++;
+        line[n] = EOS;
+        FuPrint(WIN, FONT_NORMAL, 8, y, C_WHITE, C_SHADE, line);
+        if (*help++ != CHAR_NEWLINE)
+            break;
+    }
+}
+
+static void PlayChosenMusic(void)
+{
+    u32 song = MusicList(sRow)[sValues[sRow]].song;
+
+    if (song == MUS_NONE)
+        return;
+    PlayNewMapMusic(song);
+    sPlayedMusic = TRUE;
+}
+
+static void ChangeValue(s32 step)
+{
+    u32 count = CountChoices(sRow);
+
+    sValues[sRow] = (sValues[sRow] + count + step) % count;
+    if (sRow == OPT_SOUND)
+        SetPokemonCryStereo(sValues[OPT_SOUND]);
+    if (sPlayedMusic && sRow >= OPT_WILD_MUSIC)
+        PlayChosenMusic();
+    else
+        PlaySE(SE_SELECT);
+    DrawRow(sRow);
+    DrawFooter();
+    CopyWindowToVram(WIN, COPYWIN_GFX);
+}
+
+static void MoveCursor(s32 step)
+{
+    u32 old = sRow;
+
+    PlaySE(SE_SELECT);
+    sRow = (sRow + OPT_COUNT + step) % OPT_COUNT;
+    DrawRow(old);
+    DrawRow(sRow);
+    DrawFooter();
+    CopyWindowToVram(WIN, COPYWIN_GFX);
+}
+
+static void LoadValues(void)
+{
+    u32 wild = VarGet(VAR_BATTLE_MUSIC_WILD), trainer = VarGet(VAR_BATTLE_MUSIC_TRAINER);
+
+    sValues[OPT_TEXT_SPEED] = gSaveBlock2Ptr->optionsTextSpeed;
+    sValues[OPT_ANIMATIONS] = gSaveBlock2Ptr->optionsBattleSceneOff;
+    sValues[OPT_BATTLE_STYLE] = gSaveBlock2Ptr->optionsBattleStyle;
+    sValues[OPT_SOUND] = gSaveBlock2Ptr->optionsSound;
+    sValues[OPT_BUTTONS] = gSaveBlock2Ptr->optionsButtonMode;
+    sValues[OPT_FRAME] = gSaveBlock2Ptr->optionsWindowFrameType;
+    sValues[OPT_WILD_MUSIC] = wild;
+    sValues[OPT_TRAINER_MUSIC] = trainer;
+    for (u32 i = 0; i < OPT_COUNT; i++)
+    {
+        if (sValues[i] >= CountChoices(i))
+            sValues[i] = 0;
+    }
+}
+
+static void SaveValues(void)
+{
+    gSaveBlock2Ptr->optionsTextSpeed = sValues[OPT_TEXT_SPEED];
+    gSaveBlock2Ptr->optionsBattleSceneOff = sValues[OPT_ANIMATIONS];
+    gSaveBlock2Ptr->optionsBattleStyle = sValues[OPT_BATTLE_STYLE];
+    gSaveBlock2Ptr->optionsSound = sValues[OPT_SOUND];
+    gSaveBlock2Ptr->optionsButtonMode = sValues[OPT_BUTTONS];
+    gSaveBlock2Ptr->optionsWindowFrameType = sValues[OPT_FRAME];
+    VarSet(VAR_BATTLE_MUSIC_WILD, sValues[OPT_WILD_MUSIC]);
+    VarSet(VAR_BATTLE_MUSIC_TRAINER, sValues[OPT_TRAINER_MUSIC]);
+}
+
+static void Task_Close(u8 taskId)
+{
+    if (gPaletteFade.active)
+        return;
+    DestroyTask(taskId);
+    FreeAllWindowBuffers();
+    SetMainCallback2(gMain.savedCallback);
+}
+
+static void Task_Options(u8 taskId)
+{
+    if (gPaletteFade.active)
+        return;
+    if (JOY_NEW(B_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        SaveValues();
+        if (sPlayedMusic)
+        {
+            if (gMain.savedCallback == CB2_ReturnToFieldWithOpenMenu)
+                Overworld_PlaySpecialMapMusic();
+            else
+                FadeOutBGM(4); // hoofdmenu
+        }
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        gTasks[taskId].func = Task_Close;
+    }
+    else if (JOY_REPEAT(DPAD_UP))
+    {
+        MoveCursor(-1);
+    }
+    else if (JOY_REPEAT(DPAD_DOWN))
+    {
+        MoveCursor(1);
+    }
+    else if (JOY_REPEAT(DPAD_LEFT))
+    {
+        ChangeValue(-1);
+    }
+    else if (JOY_REPEAT(DPAD_RIGHT))
+    {
+        ChangeValue(1);
+    }
+    else if (JOY_NEW(A_BUTTON))
+    {
+        if (sRow >= OPT_WILD_MUSIC)
+            PlayChosenMusic();
+        else
+            ChangeValue(1);
+    }
+}
+
+static void CB2_Options(void)
 {
     RunTasks();
     AnimateSprites();
@@ -171,7 +358,7 @@ static void MainCB2(void)
     UpdatePaletteFade();
 }
 
-static void VBlankCB(void)
+static void VBlankCB_Options(void)
 {
     LoadOam();
     ProcessSpriteCopyRequests();
@@ -180,562 +367,54 @@ static void VBlankCB(void)
 
 void CB2_InitOptionMenu(void)
 {
-    switch (gMain.state)
+    SetVBlankHBlankCallbacksToNull();
+    ScanlineEffect_Stop();
+    SetGpuReg(REG_OFFSET_DISPCNT, 0);
+    DmaClearLarge16(3, (void *)(VRAM), VRAM_SIZE, 0x1000);
+    DmaClear32(3, OAM, OAM_SIZE);
+    ResetTempTileDataBuffers();
+    FreeAllSpritePalettes();
+    ResetPaletteFade();
+    ResetSpriteData();
+    ResetTasks();
+    ClearScheduledBgCopiesToVram();
+
+    ResetBgsAndClearDma3BusyFlags(0);
+    InitBgsFromTemplates(0, sBgTemplates, ARRAY_COUNT(sBgTemplates));
+    for (u32 bg = 0; bg < 2; bg++)
     {
-    default:
-    case 0:
-        SetVBlankCallback(NULL);
-        gMain.state++;
-        break;
-    case 1:
-        DmaClearLarge16(3, (void *)(VRAM), VRAM_SIZE, 0x1000);
-        DmaClear32(3, OAM, OAM_SIZE);
-        DmaClear16(3, PLTT, PLTT_SIZE);
-        SetGpuReg(REG_OFFSET_DISPCNT, 0);
-        ResetBgsAndClearDma3BusyFlags(0);
-        InitBgsFromTemplates(0, sOptionMenuBgTemplates, ARRAY_COUNT(sOptionMenuBgTemplates));
-        ChangeBgX(0, 0, BG_COORD_SET);
-        ChangeBgY(0, 0, BG_COORD_SET);
-        ChangeBgX(1, 0, BG_COORD_SET);
-        ChangeBgY(1, 0, BG_COORD_SET);
-        ChangeBgX(2, 0, BG_COORD_SET);
-        ChangeBgY(2, 0, BG_COORD_SET);
-        ChangeBgX(3, 0, BG_COORD_SET);
-        ChangeBgY(3, 0, BG_COORD_SET);
-        InitWindows(sOptionMenuWinTemplates);
-        DeactivateAllTextPrinters();
-        SetGpuReg(REG_OFFSET_WIN0H, 0);
-        SetGpuReg(REG_OFFSET_WIN0V, 0);
-        SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG0);
-        SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_BG1 | WINOUT_WIN01_CLR);
-        SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG0 | BLDCNT_EFFECT_DARKEN);
-        SetGpuReg(REG_OFFSET_BLDALPHA, 0);
-        SetGpuReg(REG_OFFSET_BLDY, 4);
-        SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_WIN0_ON | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
-        ShowBg(0);
-        ShowBg(1);
-        gMain.state++;
-        break;
-    case 2:
-        ResetPaletteFade();
-        ScanlineEffect_Stop();
-        ResetTasks();
-        ResetSpriteData();
-        gMain.state++;
-        break;
-    case 3:
-        LoadBgTiles(1, GetWindowFrameTilesPal(gSaveBlock2Ptr->optionsWindowFrameType)->tiles, 0x120, 0x1A2);
-        gMain.state++;
-        break;
-    case 4:
-        LoadPalette(sOptionMenuBg_Pal, BG_PLTT_ID(0), sizeof(sOptionMenuBg_Pal));
-        LoadPalette(GetWindowFrameTilesPal(gSaveBlock2Ptr->optionsWindowFrameType)->pal, BG_PLTT_ID(7), PLTT_SIZE_4BPP);
-        gMain.state++;
-        break;
-    case 5:
-        LoadPalette(sOptionMenuText_Pal, BG_PLTT_ID(1), sizeof(sOptionMenuText_Pal));
-        gMain.state++;
-        break;
-    case 6:
-        PutWindowTilemap(WIN_HEADER);
-        DrawHeaderText();
-        gMain.state++;
-        break;
-    case 7:
-        gMain.state++;
-        break;
-    case 8:
-        PutWindowTilemap(WIN_OPTIONS);
-        DrawOptionMenuTexts();
-        gMain.state++;
-    case 9:
-        DrawBgWindowFrames();
-        gMain.state++;
-        break;
-    case 10:
-    {
-        u8 taskId = CreateTask(Task_OptionMenuFadeIn, 0);
-
-        gTasks[taskId].tMenuSelection = 0;
-        gTasks[taskId].tTextSpeed = gSaveBlock2Ptr->optionsTextSpeed;
-        gTasks[taskId].tBattleSceneOff = gSaveBlock2Ptr->optionsBattleSceneOff;
-        gTasks[taskId].tBattleStyle = gSaveBlock2Ptr->optionsBattleStyle;
-        gTasks[taskId].tSound = gSaveBlock2Ptr->optionsSound;
-        gTasks[taskId].tButtonMode = gSaveBlock2Ptr->optionsButtonMode;
-        gTasks[taskId].tWindowFrameType = gSaveBlock2Ptr->optionsWindowFrameType;
-        gTasks[taskId].tWildMusic = VarGet(VAR_BATTLE_MUSIC_WILD) < gWildBattleMusicOptionsCount ? VarGet(VAR_BATTLE_MUSIC_WILD) : 0;
-        gTasks[taskId].tTrainerMusic = VarGet(VAR_BATTLE_MUSIC_TRAINER) < gTrainerBattleMusicOptionsCount ? VarGet(VAR_BATTLE_MUSIC_TRAINER) : 0;
-
-        TextSpeed_DrawChoices(gTasks[taskId].tTextSpeed);
-        BattleScene_DrawChoices(gTasks[taskId].tBattleSceneOff);
-        BattleStyle_DrawChoices(gTasks[taskId].tBattleStyle);
-        Sound_DrawChoices(gTasks[taskId].tSound);
-        ButtonMode_DrawChoices(gTasks[taskId].tButtonMode);
-        FrameType_DrawChoices(gTasks[taskId].tWindowFrameType);
-        BattleMusic_DrawChoice(gWildBattleMusicOptions[gTasks[taskId].tWildMusic].name, YPOS_WILDMUSIC);
-        BattleMusic_DrawChoice(gTrainerBattleMusicOptions[gTasks[taskId].tTrainerMusic].name, YPOS_TRAINERMUSIC);
-        HighlightOptionMenuItem(gTasks[taskId].tMenuSelection);
-
-        CopyWindowToVram(WIN_OPTIONS, COPYWIN_FULL);
-        gMain.state++;
-        break;
+        ChangeBgX(bg, 0, BG_COORD_SET);
+        ChangeBgY(bg, 0, BG_COORD_SET);
     }
-    case 11:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
-        SetVBlankCallback(VBlankCB);
-        SetMainCallback2(MainCB2);
-        return;
-    }
-}
-
-static void Task_OptionMenuFadeIn(u8 taskId)
-{
-    if (!gPaletteFade.active)
-        gTasks[taskId].func = Task_OptionMenuProcessInput;
-}
-
-static void Task_OptionMenuProcessInput(u8 taskId)
-{
-    if (JOY_NEW(B_BUTTON))
-    {
-        gTasks[taskId].func = Task_OptionMenuSave;
-    }
-    else if (JOY_NEW(DPAD_UP))
-    {
-        if (gTasks[taskId].tMenuSelection > 0)
-            gTasks[taskId].tMenuSelection--;
-        else
-            gTasks[taskId].tMenuSelection = MENUITEM_COUNT - 1;
-        HighlightOptionMenuItem(gTasks[taskId].tMenuSelection);
-    }
-    else if (JOY_NEW(DPAD_DOWN))
-    {
-        if (gTasks[taskId].tMenuSelection < MENUITEM_COUNT - 1)
-            gTasks[taskId].tMenuSelection++;
-        else
-            gTasks[taskId].tMenuSelection = 0;
-        HighlightOptionMenuItem(gTasks[taskId].tMenuSelection);
-    }
-    else
-    {
-        u8 previousOption;
-
-        switch (gTasks[taskId].tMenuSelection)
-        {
-        case MENUITEM_TEXTSPEED:
-            previousOption = gTasks[taskId].tTextSpeed;
-            gTasks[taskId].tTextSpeed = TextSpeed_ProcessInput(gTasks[taskId].tTextSpeed);
-
-            if (previousOption != gTasks[taskId].tTextSpeed)
-                TextSpeed_DrawChoices(gTasks[taskId].tTextSpeed);
-            break;
-        case MENUITEM_BATTLESCENE:
-            previousOption = gTasks[taskId].tBattleSceneOff;
-            gTasks[taskId].tBattleSceneOff = BattleScene_ProcessInput(gTasks[taskId].tBattleSceneOff);
-
-            if (previousOption != gTasks[taskId].tBattleSceneOff)
-                BattleScene_DrawChoices(gTasks[taskId].tBattleSceneOff);
-            break;
-        case MENUITEM_BATTLESTYLE:
-            previousOption = gTasks[taskId].tBattleStyle;
-            gTasks[taskId].tBattleStyle = BattleStyle_ProcessInput(gTasks[taskId].tBattleStyle);
-
-            if (previousOption != gTasks[taskId].tBattleStyle)
-                BattleStyle_DrawChoices(gTasks[taskId].tBattleStyle);
-            break;
-        case MENUITEM_SOUND:
-            previousOption = gTasks[taskId].tSound;
-            gTasks[taskId].tSound = Sound_ProcessInput(gTasks[taskId].tSound);
-
-            if (previousOption != gTasks[taskId].tSound)
-                Sound_DrawChoices(gTasks[taskId].tSound);
-            break;
-        case MENUITEM_BUTTONMODE:
-            previousOption = gTasks[taskId].tButtonMode;
-            gTasks[taskId].tButtonMode = ButtonMode_ProcessInput(gTasks[taskId].tButtonMode);
-
-            if (previousOption != gTasks[taskId].tButtonMode)
-                ButtonMode_DrawChoices(gTasks[taskId].tButtonMode);
-            break;
-        case MENUITEM_FRAMETYPE:
-            previousOption = gTasks[taskId].tWindowFrameType;
-            gTasks[taskId].tWindowFrameType = FrameType_ProcessInput(gTasks[taskId].tWindowFrameType);
-
-            if (previousOption != gTasks[taskId].tWindowFrameType)
-                FrameType_DrawChoices(gTasks[taskId].tWindowFrameType);
-            break;
-        case MENUITEM_WILDMUSIC:
-            previousOption = gTasks[taskId].tWildMusic;
-            gTasks[taskId].tWildMusic = BattleMusic_ProcessInput(gTasks[taskId].tWildMusic, gWildBattleMusicOptionsCount, gWildBattleMusicOptions);
-
-            if (previousOption != gTasks[taskId].tWildMusic)
-                BattleMusic_DrawChoice(gWildBattleMusicOptions[gTasks[taskId].tWildMusic].name, YPOS_WILDMUSIC);
-            break;
-        case MENUITEM_TRAINERMUSIC:
-            previousOption = gTasks[taskId].tTrainerMusic;
-            gTasks[taskId].tTrainerMusic = BattleMusic_ProcessInput(gTasks[taskId].tTrainerMusic, gTrainerBattleMusicOptionsCount, gTrainerBattleMusicOptions);
-
-            if (previousOption != gTasks[taskId].tTrainerMusic)
-                BattleMusic_DrawChoice(gTrainerBattleMusicOptions[gTasks[taskId].tTrainerMusic].name, YPOS_TRAINERMUSIC);
-            break;
-        default:
-            return;
-        }
-
-        if (sArrowPressed)
-        {
-            sArrowPressed = FALSE;
-            CopyWindowToVram(WIN_OPTIONS, COPYWIN_GFX);
-        }
-    }
-}
-
-static void Task_OptionMenuSave(u8 taskId)
-{
-    gSaveBlock2Ptr->optionsTextSpeed = gTasks[taskId].tTextSpeed;
-    gSaveBlock2Ptr->optionsBattleSceneOff = gTasks[taskId].tBattleSceneOff;
-    gSaveBlock2Ptr->optionsBattleStyle = gTasks[taskId].tBattleStyle;
-    gSaveBlock2Ptr->optionsSound = gTasks[taskId].tSound;
-    gSaveBlock2Ptr->optionsButtonMode = gTasks[taskId].tButtonMode;
-    gSaveBlock2Ptr->optionsWindowFrameType = gTasks[taskId].tWindowFrameType;
-    VarSet(VAR_BATTLE_MUSIC_WILD, gTasks[taskId].tWildMusic);
-    VarSet(VAR_BATTLE_MUSIC_TRAINER, gTasks[taskId].tTrainerMusic);
-
-    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-    gTasks[taskId].func = Task_OptionMenuFadeOut;
-}
-
-static void Task_OptionMenuFadeOut(u8 taskId)
-{
-    if (!gPaletteFade.active)
-    {
-        DestroyTask(taskId);
-        FreeAllWindowBuffers();
-        SetMainCallback2(gMain.savedCallback);
-    }
-}
-
-static void HighlightOptionMenuItem(u8 index)
-{
-    SetGpuReg(REG_OFFSET_WIN0H, WIN_RANGE(16, DISPLAY_WIDTH - 16));
-    SetGpuReg(REG_OFFSET_WIN0V, WIN_RANGE(index * 16 + 24, index * 16 + 40)); // Project Grounded: was +40/+56 (lijst staat hoger)
-}
-
-static void DrawOptionMenuChoice(const u8 *text, u8 x, u8 y, u8 style)
-{
-    u8 dst[16];
-    u16 i;
-
-    for (i = 0; *text != EOS && i < ARRAY_COUNT(dst) - 1; i++)
-        dst[i] = *(text++);
-
-    if (style != 0)
-    {
-        dst[2] = TEXT_COLOR_RED;
-        dst[5] = TEXT_COLOR_LIGHT_RED;
-    }
-
-    dst[i] = EOS;
-    AddTextPrinterParameterized(WIN_OPTIONS, FONT_NORMAL, dst, x, y + 1, TEXT_SKIP_DRAW, NULL);
-}
-
-static u8 TextSpeed_ProcessInput(u8 selection)
-{
-    if (JOY_NEW(DPAD_RIGHT))
-    {
-        if (selection <= 1)
-            selection++;
-        else
-            selection = 0;
-
-        sArrowPressed = TRUE;
-    }
-    if (JOY_NEW(DPAD_LEFT))
-    {
-        if (selection != 0)
-            selection--;
-        else
-            selection = 2;
-
-        sArrowPressed = TRUE;
-    }
-    return selection;
-}
-
-static void TextSpeed_DrawChoices(u8 selection)
-{
-    u8 styles[3];
-    s32 widthSlow, widthMid, widthFast, xMid;
-
-    styles[0] = 0;
-    styles[1] = 0;
-    styles[2] = 0;
-    styles[selection] = 1;
-
-    DrawOptionMenuChoice(gText_TextSpeedSlow, 104, YPOS_TEXTSPEED, styles[0]);
-
-    widthSlow = GetStringWidth(FONT_NORMAL, gText_TextSpeedSlow, 0);
-    widthMid = GetStringWidth(FONT_NORMAL, gText_TextSpeedMid, 0);
-    widthFast = GetStringWidth(FONT_NORMAL, gText_TextSpeedFast, 0);
-
-    widthMid -= 94;
-    xMid = (widthSlow - widthMid - widthFast) / 2 + 104;
-    DrawOptionMenuChoice(gText_TextSpeedMid, xMid, YPOS_TEXTSPEED, styles[1]);
-
-    DrawOptionMenuChoice(gText_TextSpeedFast, GetStringRightAlignXOffset(FONT_NORMAL, gText_TextSpeedFast, 198), YPOS_TEXTSPEED, styles[2]);
-}
-
-static u8 BattleScene_ProcessInput(u8 selection)
-{
-    if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT))
-    {
-        selection ^= 1;
-        sArrowPressed = TRUE;
-    }
-
-    return selection;
-}
-
-static void BattleScene_DrawChoices(u8 selection)
-{
-    u8 styles[2];
-
-    styles[0] = 0;
-    styles[1] = 0;
-    styles[selection] = 1;
-
-    DrawOptionMenuChoice(gText_BattleSceneOn, 104, YPOS_BATTLESCENE, styles[0]);
-    DrawOptionMenuChoice(gText_BattleSceneOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_BattleSceneOff, 198), YPOS_BATTLESCENE, styles[1]);
-}
-
-static u8 BattleStyle_ProcessInput(u8 selection)
-{
-    if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT))
-    {
-        selection ^= 1;
-        sArrowPressed = TRUE;
-    }
-
-    return selection;
-}
-
-static void BattleStyle_DrawChoices(u8 selection)
-{
-    u8 styles[2];
-
-    styles[0] = 0;
-    styles[1] = 0;
-    styles[selection] = 1;
-
-    DrawOptionMenuChoice(gText_BattleStyleShift, 104, YPOS_BATTLESTYLE, styles[0]);
-    DrawOptionMenuChoice(gText_BattleStyleSet, GetStringRightAlignXOffset(FONT_NORMAL, gText_BattleStyleSet, 198), YPOS_BATTLESTYLE, styles[1]);
-}
-
-static u8 Sound_ProcessInput(u8 selection)
-{
-    if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT))
-    {
-        selection ^= 1;
-        SetPokemonCryStereo(selection);
-        sArrowPressed = TRUE;
-    }
-
-    return selection;
-}
-
-static void Sound_DrawChoices(u8 selection)
-{
-    u8 styles[2];
-
-    styles[0] = 0;
-    styles[1] = 0;
-    styles[selection] = 1;
-
-    DrawOptionMenuChoice(gText_SoundMono, 104, YPOS_SOUND, styles[0]);
-    DrawOptionMenuChoice(gText_SoundStereo, GetStringRightAlignXOffset(FONT_NORMAL, gText_SoundStereo, 198), YPOS_SOUND, styles[1]);
-}
-
-static u8 FrameType_ProcessInput(u8 selection)
-{
-    if (JOY_NEW(DPAD_RIGHT))
-    {
-        if (selection < WINDOW_FRAMES_COUNT - 1)
-            selection++;
-        else
-            selection = 0;
-
-        LoadBgTiles(1, GetWindowFrameTilesPal(selection)->tiles, 0x120, 0x1A2);
-        LoadPalette(GetWindowFrameTilesPal(selection)->pal, BG_PLTT_ID(7), PLTT_SIZE_4BPP);
-        sArrowPressed = TRUE;
-    }
-    if (JOY_NEW(DPAD_LEFT))
-    {
-        if (selection != 0)
-            selection--;
-        else
-            selection = WINDOW_FRAMES_COUNT - 1;
-
-        LoadBgTiles(1, GetWindowFrameTilesPal(selection)->tiles, 0x120, 0x1A2);
-        LoadPalette(GetWindowFrameTilesPal(selection)->pal, BG_PLTT_ID(7), PLTT_SIZE_4BPP);
-        sArrowPressed = TRUE;
-    }
-    return selection;
-}
-
-static void FrameType_DrawChoices(u8 selection)
-{
-    u8 text[16] = {EOS};
-    u8 n = selection + 1;
-    u16 i;
-
-    for (i = 0; gText_FrameTypeNumber[i] != EOS && i <= 5; i++)
-        text[i] = gText_FrameTypeNumber[i];
-
-    // Convert a number to decimal string
-    if (n / 10 != 0)
-    {
-        text[i] = n / 10 + CHAR_0;
-        i++;
-        text[i] = n % 10 + CHAR_0;
-        i++;
-    }
-    else
-    {
-        text[i] = n % 10 + CHAR_0;
-        i++;
-        text[i] = CHAR_SPACER;
-        i++;
-    }
-
-    text[i] = EOS;
-
-    DrawOptionMenuChoice(gText_FrameType, 104, YPOS_FRAMETYPE, 0);
-    DrawOptionMenuChoice(text, 128, YPOS_FRAMETYPE, 1);
-}
-
-static u8 ButtonMode_ProcessInput(u8 selection)
-{
-    if (JOY_NEW(DPAD_RIGHT))
-    {
-        if (selection <= 1)
-            selection++;
-        else
-            selection = 0;
-
-        sArrowPressed = TRUE;
-    }
-    if (JOY_NEW(DPAD_LEFT))
-    {
-        if (selection != 0)
-            selection--;
-        else
-            selection = 2;
-
-        sArrowPressed = TRUE;
-    }
-    return selection;
-}
-
-static void ButtonMode_DrawChoices(u8 selection)
-{
-    s32 widthNormal, widthLR, widthLA, xLR;
-    u8 styles[3];
-
-    styles[0] = 0;
-    styles[1] = 0;
-    styles[2] = 0;
-    styles[selection] = 1;
-
-    DrawOptionMenuChoice(gText_ButtonTypeNormal, 104, YPOS_BUTTONMODE, styles[0]);
-
-    widthNormal = GetStringWidth(FONT_NORMAL, gText_ButtonTypeNormal, 0);
-    widthLR = GetStringWidth(FONT_NORMAL, gText_ButtonTypeLR, 0);
-    widthLA = GetStringWidth(FONT_NORMAL, gText_ButtonTypeLEqualsA, 0);
-
-    widthLR -= 94;
-    xLR = (widthNormal - widthLR - widthLA) / 2 + 104;
-    DrawOptionMenuChoice(gText_ButtonTypeLR, xLR, YPOS_BUTTONMODE, styles[1]);
-
-    DrawOptionMenuChoice(gText_ButtonTypeLEqualsA, GetStringRightAlignXOffset(FONT_NORMAL, gText_ButtonTypeLEqualsA, 198), YPOS_BUTTONMODE, styles[2]);
-}
-
-// Project Grounded: muziekkeuze, met links/rechts door de lijst bladeren.
-// Thema's die nog verborgen zijn (Yoshi/Wario/Mario vóór ?????) worden overgeslagen.
-static u8 BattleMusic_ProcessInput(u8 selection, u8 count, const struct BattleMusicOption *list)
-{
-    u32 i;
-
-    if (JOY_NEW(DPAD_RIGHT))
-    {
-        for (i = 0; i < count; i++)
-        {
-            selection = (selection + 1 < count) ? selection + 1 : 0;
-            if (IsBattleMusicOptionUnlocked(&list[selection]))
-                break;
-        }
-        sArrowPressed = TRUE;
-    }
-    if (JOY_NEW(DPAD_LEFT))
-    {
-        for (i = 0; i < count; i++)
-        {
-            selection = (selection != 0) ? selection - 1 : count - 1;
-            if (IsBattleMusicOptionUnlocked(&list[selection]))
-                break;
-        }
-        sArrowPressed = TRUE;
-    }
-    return selection;
-}
-
-static void BattleMusic_DrawChoice(const u8 *name, u8 y)
-{
-    u8 text[24];
-    u8 *end = StringCopy(text, COMPOUND_STRING("{COLOR RED}{SHADOW LIGHT_RED}"));
-
-    StringCopy(end, name);
-    FillWindowPixelRect(WIN_OPTIONS, PIXEL_FILL(1), 104, y, 96, 16);
-    AddTextPrinterParameterized(WIN_OPTIONS, FONT_NORMAL, text, 104, y + 1, TEXT_SKIP_DRAW, NULL);
-}
-
-static void DrawHeaderText(void)
-{
-    FillWindowPixelBuffer(WIN_HEADER, PIXEL_FILL(1));
-    AddTextPrinterParameterized(WIN_HEADER, FONT_NORMAL, gText_Option, 8, 1, TEXT_SKIP_DRAW, NULL);
-    CopyWindowToVram(WIN_HEADER, COPYWIN_FULL);
-}
-
-static void DrawOptionMenuTexts(void)
-{
-    u8 i;
-
-    FillWindowPixelBuffer(WIN_OPTIONS, PIXEL_FILL(1));
-    for (i = 0; i < MENUITEM_COUNT; i++)
-        AddTextPrinterParameterized(WIN_OPTIONS, FONT_NORMAL, sOptionMenuItemsNames[i], 8, (i * 16) + 1, TEXT_SKIP_DRAW, NULL);
-    CopyWindowToVram(WIN_OPTIONS, COPYWIN_FULL);
-}
-
-#define TILE_TOP_CORNER_L 0x1A2
-#define TILE_TOP_EDGE     0x1A3
-#define TILE_TOP_CORNER_R 0x1A4
-#define TILE_LEFT_EDGE    0x1A5
-#define TILE_RIGHT_EDGE   0x1A7
-#define TILE_BOT_CORNER_L 0x1A8
-#define TILE_BOT_EDGE     0x1A9
-#define TILE_BOT_CORNER_R 0x1AA
-
-static void DrawBgWindowFrames(void)
-{
-    //                     bg, tile,              x, y, width, height, palNum
-    // Project Grounded: titel (rij 1-2) en optielijst (rij 3-18) samen in één kader van rij 0 t/m 19
-    FillBgTilemapBufferRect(1, TILE_TOP_CORNER_L,  1,  0,  1,  1,  7);
-    FillBgTilemapBufferRect(1, TILE_TOP_EDGE,      2,  0, 26,  1,  7);
-    FillBgTilemapBufferRect(1, TILE_TOP_CORNER_R, 28,  0,  1,  1,  7);
-    FillBgTilemapBufferRect(1, TILE_LEFT_EDGE,     1,  1,  1, 18,  7);
-    FillBgTilemapBufferRect(1, TILE_RIGHT_EDGE,   28,  1,  1, 18,  7);
-    FillBgTilemapBufferRect(1, TILE_BOT_CORNER_L,  1, 19,  1,  1,  7);
-    FillBgTilemapBufferRect(1, TILE_BOT_EDGE,      2, 19, 26,  1,  7);
-    FillBgTilemapBufferRect(1, TILE_BOT_CORNER_R, 28, 19,  1,  1,  7);
-
-    CopyBgTilemapBufferToVram(1);
+    SetGpuReg(REG_OFFSET_BLDCNT, 0);
+    InitWindows(sWindowTemplates);
+    DeactivateAllTextPrinters();
+
+    LoadValues();
+    sRow = 0;
+    sPlayedMusic = FALSE;
+    FuItem_LoadPalette(sSlate);
+    FuStripes(WIN, C_NAVY, C_STRIPE, 0, 0, DISPLAY_WIDTH / 8, FOOT_Y);
+    FuHeader(WIN, C_ACCENT, C_LINE, C_WHITE, C_DARK, COMPOUND_STRING("Options"));
+    for (u32 i = 0; i < OPT_COUNT; i++)
+        DrawRow(i);
+
+    LoadPalette(gStandardMenuPalette, BG_PLTT_ID(2), PLTT_SIZE_4BPP);
+    FillWindowPixelBuffer(WIN_FRAME, PIXEL_FILL(1));
+    FuPrint(WIN_FRAME, FONT_NORMAL, 4, 1, 2, 3, COMPOUND_STRING("Small boxes will look like this."));
+    PutWindowTilemap(WIN_FRAME);
+    DrawTextBorderOuter(WIN_FRAME, FRAME_TILE, 1);
+    CopyWindowToVram(WIN_FRAME, COPYWIN_FULL);
+
+    DrawFooter();
+    PutWindowTilemap(WIN);
+    CopyWindowToVram(WIN, COPYWIN_FULL);
+    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
+    ShowBg(0);
+
+    CreateTask(Task_Options, 0);
+    BlendPalettes(PALETTES_ALL, 16, RGB_BLACK);
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+    SetVBlankCallback(VBlankCB_Options);
+    SetMainCallback2(CB2_Options);
 }

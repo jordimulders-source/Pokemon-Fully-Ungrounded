@@ -91,3 +91,6 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Botsing:** achter een gebouw hooguit de bovenste rij beloopbaar, anders verdwijnt de speler achter het dak. Alleen de emulator liet dit zien: loop een nieuwe kaart met `rom_test.py beeld … x,y` naar elke deur.
 - **Een poort waar je doorheen loopt is open** (pad en speler zichtbaar), geen zwart gat.
 - **Huacasa alleen tussen natuur en andere ruïnes, nooit in een bewoonde stad** (Jordi, 22 dec).
+- **De stijl van proto3 is de basis (Jordi, 22 dec: "met deze stijl kunnen we vooruit").** Feedback per kaart staat in `proto3/README.md`.
+- **Niet té geometrisch (Jordi, 22 dec: "dingen té geometrisch maken wordt sws een aandachtspunt"):** geen perfecte driehoeken (zouthopen), achthoekige eilanden of rechthoekige meren; geef oevers per rij een eigen grens (`OEVER`/`EILAND` in `waterval.py`).
+- **Lantaarns en palen naast het pad**, niet erop. Smalle paden: `soort='keienvol'`, anders blijft alleen het midden met steen gevuld en lijkt het een ladder.

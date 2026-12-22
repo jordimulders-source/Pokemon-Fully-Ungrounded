@@ -1,0 +1,60 @@
+# Studie: hoe de originele Gen 3-gevechtsnummers uit lagen bestaan (22 dec)
+
+Aanleiding, Jordi over de Realm Trio-schetsen A/B/C: "Ze zijn niet slecht, maar de manier waarop het nummer is samengesteld
+blijft weer telkens hetzelfde"; hij citeert: "Don't you just love the multiple musical sections and how you can pick each one
+out and hear them all clearly? That's what lots of the themes in the newer games are missing.."; "Wederom is het 1 toon die de
+algemene melodie drijft. Als je de Gen 3 nummers die origineel zijn ontleedt zal je zien dat het anders is. Elite Four theme
+misschien als uitzondering, maar die hoenn trumpets kunnen dat nummer goed dragen, plus er gebeurt genoeg anders op de
+achtergrond. Maak niet meteen nieuwe versies maar ontleed het allemaal even".
+
+Meten/lezen: `python3.11 tools/grounded/lagen_studie.py [--tweede | --score maat0 maat1] <song>` (partituur per spoor met
+kracht w = volume x velocity; zegt niets over hoe hard de sample zelf is).
+
+## Wat er in de originelen gebeurt
+1. **Twee melodieën tegelijk, bijna even sterk.** Trainer (maat 10-19): hoorn/trompet zingt lange tonen (w 100-104), de
+   strijkers spelen tegelijk een ándere, lopende melodie (w 96) met een eigen ritme. Wild (maat 10-15): trompet 100 +
+   strijkers 92, die op andere momenten bewegen. Aqua/Magma (10-13): orgel 108 + strijkers 96. Gym Leader (10-13):
+   strijkers 100 + hoorn 100. Je kunt beide los meezingen.
+2. **De bas is een eigen partij:** altijd doorlopende achtsten (w 108), 3-5 verschillende tonen per 2 maten; in de
+   riffdelen draagt hij het nummer (Trainer maat 8: C F# F D# F D# D# F).
+3. **De pauken spelen een vast eigen figuur** (Trainer: 0-6-16-22-30), geen drumbegeleiding; in Super-Ancient 8 slagen per
+   maat, en in maat 4-7 en 32-39 zijn pauken (met bas) vrijwel alles wat je hoort.
+4. **Delen zonder leidende melodie:** Super-Ancient (0-7 klok + pauken, 32-39 pauken), Trainer (44-55 paukenroffels met losse
+   hoorn- en blokgolffiguren), Aqua/Magma (44-67: harp, golf en tuba als verweven patronen).
+5. **Een deel is een andere samenstelling, niet dezelfde band met een andere solist.** Aqua/Magma: strijkersstoten ->
+   orgel + strijkers -> accordeon + twee blokgolven -> strijkersduet -> harp/golf/tuba -> accordeon. Motieven verhuizen ook:
+   Super-Ancient geeft hetzelfde blok van trompet (12-15) aan strijkers een kwart hoger (16-19), dan antwoordt de fluit.
+6. **Weinig, heldere lagen:** 3-4 verschillende stemmen, elk in een eigen register. Regi (12-13): de melodie komt een halve
+   tel later zacht terug als echo, met twee blokgolfpatronen erboven en een slapbas eronder.
+7. **Elite Four** (Jordi's uitzondering): de trompet is inderdaad de baas (w 112), maar een tweede trompet (106) loopt eerst
+   gelijk op en breekt dan los in een eigen dalende lijn (maat 10-13); daarna strijkers + een chromatisch lopende
+   blokgolf (14-17).
+
+## Wat wij doen (A/B/C)
+1. **Eén melodie, de rest volgt de akkoorden.** Schets A, refrein (16-19): hoorn 90 + gitaar 77 spelen precies hetzelfde; de
+   tweede melodie (strijkers) staat op 53, dus ±40% zwakker, en valt vooral in de gaten.
+2. **De bas en de ritmegitaar zijn samen één partij** (zelfde ritme en grondtoon), 2,1-2,6 verschillende tonen per 2 maten.
+3. **De "drukke" laag is een gebroken akkoord** (charango/zampoña): beweging, maar geen eigen melodie.
+4. **Wisselen van instrument is geen gelaagdheid.** `melodie_check.py` meet alleen wie de bovenste stem speelt; A/B/C haalden
+   die eis terwijl er nog steeds één lijn het nummer trekt.
+5. **De ritmesectie loopt vrijwel overal door:** alleen de solist wisselt.
+
+| | 2e melodie: sterkte t.o.v. de 1e | bas: tonen per 2 maten |
+|---|---|---|
+| Trainer | 0,85 | 3,1 |
+| Aqua/Magma-leider | 0,83 | 4,5 |
+| Aqua/Magma | 0,73 | 5,1 |
+| Elite Four | 0,72 | 3,6 |
+| Wild | 0,65 | 3,7 |
+| **Trio A / B / C** | **0,61 / geen / 0,54** | **2,5 / 2,1 / 2,6** |
+| Mamallpa `_b` (goedgekeurde richting) | 0,89 | 5,2 |
+
+(Automatische meting: de aanwezigheid van een tweede melodie onderschat hij, bijvoorbeeld bij Super-Ancient en Champion die op
+0 uitkomen; de voorbeelden hierboven zijn uit de partituur gelezen. Bij Mamallpa telt het zampoña-patroon mee als tweede stem.)
+
+## Voorstel voor de volgende poging (nog niet besproken met Jordi)
+- Eerst twee of drie partijen schrijven die elk los te zingen zijn, dan pas instrumenten kiezen; geen partij verdubbelen.
+- Tweede melodie minstens 85% van de kracht van de eerste, ander ritme, ander register.
+- Bas eigen riff, los van de ritmegitaar; gitaar een eigen riff of een melodie, geen doorlopende grondtoon.
+- Minstens twee delen zonder leidende melodie, en per deel een andere bezetting inclusief de ritmesectie.
+- Toets: elke partij alleen afspelen; is hij los niet herkenbaar, dan is het vulling.

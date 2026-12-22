@@ -131,3 +131,4 @@ PSG-arpeggio als begeleiding in alle varianten; toonsoorten; vibrato bewust klei
     riff met zes slagen tegen vier, dan koor + hoorn · 51 s zampoña's, dan strijkers · 63 s thema een octaaf hoger · 76 s loop.
   - **C** (632, D-mineur, 168 bpm): 0 s nieuwe intro · 13 s thema als koperblok · 24 s twin-gitaar · 36 s licht deel (zampoña's, dan strijkers)
     · 47 s riff + koor · 53 s thema een octaaf hoger · 64 s loop.
+- **Jordi over A/B/C (22 dec):** "Ze zijn niet slecht, maar de manier waarop het nummer is samengesteld blijft weer telkens hetzelfde"; "Wederom is het 1 toon die de algemene melodie drijft"; "Maak niet meteen nieuwe versies maar ontleed het allemaal even". Ontleding: `muziek/LAGEN_STUDIE.md`; volgende stap in overleg.

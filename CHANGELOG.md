@@ -7438,5 +7438,13 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1628] - Realm Trio-thema: nieuwe poging, drie schetsen (22 dec)
 - Van scratch, `tools/grounded/trio_theme.py`, songs 630-632 (`MUS_FU_VS_TRIO_A/B/C`): A goedgekeurde intro + nieuw nummer, B tinku in 12/8, C zwaar en breed. Previews `docs/concept/muziek/previews/fu_vs_trio_nieuw_a/b/c.mp3`. Schets 6 (617) blijft staan. Gemeten: 0 overlopen, piek 105-107/127. Wacht op Jordi.
 
-### [v.0.0.1629] - Abra-lijn (regional): voorstellen ronde 1
+### [v.0.0.1629] - Capybarrel-lijn helemaal compleet
+- Jordi: "8px akkoord, maak maar compleet". Rug Capykart 8 px lager; animatie Pole Position r1 blijft zo.
+- Barrel / Kart; Own Tempo/Sturdy → Full Throttle/Own Tempo; Capybarrel 60/55/75/30/50/30 (HP/Atk/Def/SpA/SpD/Spe, 300); evolutie bij een level-up met Rollout (lv 28); Field, 50% vrouwelijk; 0,7 m / 45 kg en 1,5 m / 95 kg.
+- Learnsets, TM's en egg moves in de ROM en de battle sim (voluit in `POKEMON.md` → Capybarrel-lijn); Capykart leert Pole Position bij de evolutie. Geen `// VOORLOPIG` meer.
+
+### [v.0.0.1630] - Muziekstudie: lagen in de originele Gen 3-gevechtsnummers (22 dec)
+- Op verzoek van Jordi (geen nieuwe versies, eerst ontleden): `docs/concept/muziek/LAGEN_STUDIE.md`, tool `tools/grounded/lagen_studie.py`, aanvulling in `docs/lessen/MUZIEK_MELODIE.md`. Alleen documenten en tools.
+
+### [v.0.0.1631] - Abra-lijn (regional): voorstellen ronde 1
 - Besluiten van november gebundeld, waarden van het origineel en eerste voorstellen in `POKEMON.md` → Abra-lijn (open). Alleen documenten.

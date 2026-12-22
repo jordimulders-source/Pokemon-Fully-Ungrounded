@@ -6716,10 +6716,15 @@ static const u16 sSingulordEggMoveLearnset[] = {
     MOVE_HEAL_PULSE,
     MOVE_UNAVAILABLE,
 };
-static const u16 sCapybarrelEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sCapybarrelEggMoveLearnset[] = {
+    MOVE_CURSE,
+    MOVE_ENDURE,
+    MOVE_FEINT,
+    MOVE_LAST_RESORT,
+    MOVE_WISH,
     MOVE_UNAVAILABLE,
 };
-static const u16 sCapykartEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sCapykartEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sHuacasaEggMoveLearnset[] = {

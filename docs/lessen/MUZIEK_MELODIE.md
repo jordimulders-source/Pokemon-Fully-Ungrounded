@@ -9,6 +9,11 @@ De fout die steeds terugkomt: Claude schrijft een melodie, geeft die aan één i
 begeleiding onder. Ook als er daarna lagen bij komen, blijft het "één toontje met instrumentatie erachter". Een
 melodie verdubbelen, harmoniseren of met effecten aankleden lost het **niet** op (Realm Trio v1–v5, Mamallpa v1–v3).
 
+**Aanvulling (22 dec, Jordi over Realm Trio A/B/C: "Wederom is het 1 toon die de algemene melodie drijft"): de melodie laten
+wisselen van instrument is niet genoeg en `melodie_check.py` toetst dit niet.** Originele Gen 3-nummers hebben twee melodieën
+tegelijk die bijna even sterk zijn, een bas met een eigen riff en delen zonder leidende melodie. Lees
+`docs/concept/muziek/LAGEN_STUDIE.md` en meet met `lagen_studie.py --tweede` vóór je iets nieuws schrijft.
+
 ## Wat de doorbraak was (Mamallpa v3 → v4)
 1. **Niet de bronnen op internet.** Online staat vrijwel geen bruikbare analyse van Pokémon-muziek (vooral meningen
    van fans; Splice, Smogon en Famiboards zijn vanuit de sessie niet eens bereikbaar). Niet op wachten.

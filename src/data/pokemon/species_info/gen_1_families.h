@@ -14071,7 +14071,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 
 #if P_FAMILY_HITMONS
 #if P_GEN_2_CROSS_EVOS
-#if FU_TYROGUE_HITMONLEE_HITMONCHAN
+#if FU_TYROGUE
     [SPECIES_TYROGUE] =
     {
         .baseHP        = 35,
@@ -14141,14 +14141,14 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sTyrogueLevelUpLearnset,
         .teachableLearnset = sTyrogueTeachableLearnset,
         .eggMoveLearnset = sTyrogueEggMoveLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 20, SPECIES_HITMONCHAN, CONDITIONS({IF_ATK_LT_DEF})},
-                                {EVO_LEVEL, 20, SPECIES_HITMONLEE, CONDITIONS({IF_ATK_GT_DEF})},
+        .evolutions = EVOLUTION({EVO_LEVEL, 20, SPECIES_HITMONCHAN_REGIONAL, CONDITIONS({IF_ATK_LT_DEF})},
+                                {EVO_LEVEL, 20, SPECIES_HITMONLEE_REGIONAL, CONDITIONS({IF_ATK_GT_DEF})},
                                 {EVO_LEVEL, 20, SPECIES_HITMONTOP, CONDITIONS({IF_ATK_EQ_DEF})}),
     },
-#endif //FU_TYROGUE_HITMONLEE_HITMONCHAN
+#endif //FU_TYROGUE
 #endif //P_GEN_2_CROSS_EVOS
 
-#if FU_TYROGUE_HITMONLEE_HITMONCHAN
+#if FU_HITMONLEE_HITMONCHAN
     [SPECIES_HITMONLEE] =
     {
         .baseHP        = 50,
@@ -14219,9 +14219,9 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sHitmonleeLevelUpLearnset,
         .teachableLearnset = sHitmonleeTeachableLearnset,
     },
-#endif //FU_TYROGUE_HITMONLEE_HITMONCHAN
+#endif //FU_HITMONLEE_HITMONCHAN
 
-#if FU_TYROGUE_HITMONLEE_HITMONCHAN
+#if FU_HITMONLEE_HITMONCHAN
     [SPECIES_HITMONCHAN] =
     {
         .baseHP        = 50,
@@ -14300,7 +14300,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sHitmonchanLevelUpLearnset,
         .teachableLearnset = sHitmonchanTeachableLearnset,
     },
-#endif //FU_TYROGUE_HITMONLEE_HITMONCHAN
+#endif //FU_HITMONLEE_HITMONCHAN
 
 #if P_GEN_2_CROSS_EVOS
     [SPECIES_HITMONTOP] =

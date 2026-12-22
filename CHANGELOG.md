@@ -7570,3 +7570,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "Hydrothermal. Fire stone. Verder A, signature move too much idd". Nieuwe ability **Hydrothermal** (Vileplume; regen versterkt zijn Fire-moves ×1,5 in plaats van ze te halveren; test `fu_hydrothermal.c`), AI ziet regen als voordeel.
 - In de ROM en de battle sim: stats gelijk aan het origineel (320 / 395 / 505), Swift Swim / Run Away → Stench / Flame Body → Hydrothermal / Flame Body, lv 21 en Fire Stone, categorie Seaweed / Lava Lump / Sea Vent, maten en technische velden. Geen signature move.
 - Pokédex, learnsets, TM's en egg moves staan als `// VOORLOPIG` in de ROM (`POKEMON.md` → Oddish-lijn, ronde 2).
+
+### [v.0.0.1662] - Hitmonlee en Hitmonchan (regional): ronde 1 in de ROM, Bicycle Kick en Ice Breaker, Tyrogue terug
+- Jordi: "A, nieuwe ability is overkill? Gewoon bestaande. Signature moves wel prima Glassblown en sculpture"; lore vastgelegd in `POKEMON.md`. Glass cannons met het totaal van het origineel (455): Hitmonlee 45/140/40/35/60/135 (Reckless / Unburden), Hitmonchan 50/145/45/35/65/115 (Iron Fist / Inner Focus).
+- Nieuwe moves met eigen animatie r1 (wachten op Jordi): **Bicycle Kick** (Fire 130, 90%; halve HP kwijt bij een misser) en **Ice Breaker** (Ice 110; eigen Defense -1; een slaande ijskubus, zoals zijn vuist).
+- Tyrogue staat weer in de ROM en evolueert op lv 20 naar Hitmonlee (regional), Hitmonchan (regional) of Hitmontop. `FU_TYROGUE_HITMONLEE_HITMONCHAN` is gesplitst in `FU_TYROGUE` (aan) en `FU_HITMONLEE_HITMONCHAN` (uit).
+- Pokédex, learnsets en TM's voorgesteld (ronde 2, open).

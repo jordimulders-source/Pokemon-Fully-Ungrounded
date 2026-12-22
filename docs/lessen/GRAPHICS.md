@@ -66,3 +66,4 @@ Lees vóór werk aan sprites, trainerfoto's, overworld-sprites, vormen of kleurv
 - **`testrom.py` kent geen `--help`:** elk eerste argument is de uitmap en start meteen een volledige build.
 - **Protagonist is geen gym leader (Jordi, 22 dec):** "loud, exaggerated gym leader fashion" in de prompt gaf ontwerpen die hij wil houden, maar "dit [zijn] geen protags". Die promptzin dus alleen voor gym leaders; ronde 1 (gewone kleding) was weer te saai.
 - **Werpbewegingen (rug, 4 frames) alleen voor protagonisten en bondgenoten (Jordi, 22 dec);** andere trainers hebben front + overworld nodig.
+- **Bestaande trainer aanpassen via Gemini (22 dec, Hiker):** oude sprite als bijlage plus KEEP/CHANGE geeft in één keer een zuiver 64×64-raster; recept en script in `docs/concept/sprites/trainers_sielo/README.md`. Geen bronbestanden wijzigen terwijl `make` loopt: de build breekt dan halverwege af.

@@ -118,6 +118,7 @@ const u32 gObjectEventPic_RunningTriathleteM[] = INCGFX_U32("graphics/object_eve
 const u32 gObjectEventPic_RunningTriathleteF[] = INCGFX_U32("graphics/object_events/pics/people/running_triathlete_f.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_TuberF[] = INCGFX_U32("graphics/object_events/pics/people/tuber_f.png", ".4bpp", "-mwidth 2 -mheight 2");
 const u32 gObjectEventPic_TuberM[] = INCGFX_U32("graphics/object_events/pics/people/tuber_m.png", ".4bpp", "-mwidth 2 -mheight 2");
+const u16 gObjectEventPal_Hiker[] = INCGFX_U16("graphics/object_events/pics/people/hiker.png", ".gbapal");
 const u32 gObjectEventPic_Hiker[] = INCGFX_U32("graphics/object_events/pics/people/hiker.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_CyclingTriathleteM[] = INCGFX_U32("graphics/object_events/pics/people/cycling_triathlete_m.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u32 gObjectEventPic_CyclingTriathleteF[] = INCGFX_U32("graphics/object_events/pics/people/cycling_triathlete_f.png", ".4bpp", "-mwidth 4 -mheight 4");

@@ -600,6 +600,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Cynthia,               OBJ_EVENT_PAL_TAG_CYNTHIA}, // Project Grounded (strandresort)
     {gObjectEventPal_Turd,                  OBJ_EVENT_PAL_TAG_TURD}, // Project Grounded (strandresort)
     {gObjectEventPal_StoneStatue,           OBJ_EVENT_PAL_TAG_STONE_STATUE}, // Project Grounded: stenen Tapu-beelden (tools/grounded/statue_sprites.py)
+    {gObjectEventPal_Hiker,                 OBJ_EVENT_PAL_TAG_HIKER},
     {gObjectEventPal_HoopaRing,             OBJ_EVENT_PAL_TAG_HOOPA_RING}, // Project Grounded: Hoopa-ring (Hoopa-quest, tools/grounded/hoopa_ring_sprite.py)
     {gObjectEventPal_RuinSeal,              OBJ_EVENT_PAL_TAG_RUIN_SEAL}, // Project Grounded: zegel voor de Beasts of Ruin-schrijnen (tools/grounded/ruin_seal_sprite.py)
     {gObjectEventPal_MegaForest,            OBJ_EVENT_PAL_TAG_MEGA_FOREST}, // Project Grounded: Mega Forest (tools/grounded/mega_forest_sprites.py)

@@ -7806,6 +7806,20 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - **Debugmenu:** open het startmenu en druk op **Select** (stond eerst als regel bovenaan). De testtools zijn aangepast.
 - Code: `src/start_menu.c`; gedeeld tekengereedschap van gevecht en menu's in `src/fu_ui.c`. Beeld: `docs/concept/interface/menus_r1/start_in_de_game.png`.
 
-### [v.0.0.1716] - Swablu-lijn (regional): begonnen
+### [v.0.0.1716] - Vier afgekeurde Sielo-nummers uit de ROM
+- Jordi: "Haal die vier ook helemaal uit de ROM". La Paz, Samba, Reggaeton Gang en Battle! Wild Sielo zijn weg (MIDI's, constanten, songtabel en de code in `fu_themes.py`). Songnummers 613–616 zijn vrij; de andere nummers houden hun nummer. De gedeelde instrumenten blijven.
+
+### [v.0.0.1717] - Realm Trio-thema: versie G, de roep van de intro als hoofdthema (22 dec)
+- Jordi over F: "Nee, het wordt nog steeds een ander nummer". Daarna: "De melodie in de eerste 4 seconden. Die mag het worden, maar dan gespeeld door elektrische gitaar, meer instrumenten etc. En we bouwen het nummer op zoals we afgesproken hebben, dus rijker, niet 1 instrument die alles bepaalt".
+- Song 637 `MUS_FU_VS_TRIO_G` (`trio_theme.py g`): intro ongewijzigd, alles daarna uit de zampoña-roep; tweede melodie 73% van de tijd aanwezig. 0 overlopen, piek 120/127. Preview `fu_vs_trio_nieuw_g.mp3`. Wacht op Jordi.
+
+### [v.0.0.1718] - Kaartprototypes ronde 1: zes plekken in één gebouwenstijl
+- Beelden (nog niet in de ROM) van Startstad, Hoogvlakte, Zoutvlakte met schroothoop, Sneeuwbergen, Woestijndorp en Ruïnestad: `docs/concept/kaarten/proto1/`.
+- Alle gebouwen komen uit Emerald; per streek andere dak- en muurkleuren. Voorstel voor een eigen Sielo-Center en -Mart met pannendak. Overzicht: `gebouwen.png`.
+- Nieuw getekend: zoutkorst, rails, Inca-muur, sneeuw op daken. Budget per kaart geteld: Startstad gebruikt nog te veel paletten.
+- Les van Jordi over de oude mock-ups van La Paz/altiplano: gebouwen niet consistent en de bergen kloppen niet met het perspectief. Afgekeurd, staat in `docs/lessen/KAARTEN.md`.
+- Bouwscripts: `tools/concept/kaarten/`.
+
+### [v.0.0.1719] - Swablu-lijn (regional): begonnen
 - Technische velden van het origineel overgenomen (catch rate 255 / 45, Erratic, Flying/Dragon, 50%, EXP, EV) en evolutie op lv 30, in de game en de battle sim.
 - Voorstellen ronde 1 (stats, abilities, signature Storm Front, categorie, maten) in `POKEMON.md` → Swablu-lijn; wacht op Jordi.

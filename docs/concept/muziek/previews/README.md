@@ -184,3 +184,6 @@ Drop op 0:12 met vol gitaarrefrein; indeling in `docs/concept/MUZIEK.md`.
 
 ## Battle! Trainer, ronde 6 (22 dec): fu_vs_trainer_a/b.mp3 (vervangen ronde 5)
 Het hele nummer uit de intro gevormd; **A** 188 bpm, **B** dezelfde noten op 172 bpm. Tijden en opbouw: `docs/concept/muziek/TRAINER_BATTLE.md` §16.
+
+## fu_vs_trio_nieuw_g.mp3: Realm Trio G, de zampoña-roep van de intro als hoofdthema (637, 22 dec)
+Indeling in `docs/concept/MUZIEK.md`.

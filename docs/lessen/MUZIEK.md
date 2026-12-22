@@ -120,3 +120,5 @@ Lees vóór componeren, samples, muziekagents of muziekmerges (en `tools/grounde
 - **Een goedgekeurde kale melodie uitbreiden: één laag per keer, elke laag als los stukje sturen** (`tools/grounded/midi_plak.py`), nooit alles tegelijk eromheen. De meting met `stemmeting.py` is een ondergrens, geen bewijs: ronde 6 haalde hem ruim en was voor Jordi toch verkeerd.
 - **Tom (programma 117) klinkt 4 halve tonen lager dan zijn toets:** voor gestemde slagen toets +4. Meet bij elke trommelsample eerst de toonhoogte voordat hij een melodie moet volgen.
 - **Geneuriede percussie heeft ook tonen:** meet per slag de toonhoogte en laat trommels, bas en akkoorden die samen volgen; een ritme overnemen uit een ander stuk neemt ook de akkoorden daarvan mee.
+- **"Te kort" kan aan het doorklinken liggen, niet aan het aantal tellen:** meet in de clip ook hoe lang de slottonen liggen en waar stilte zit (omhullende per 40 ms), niet alleen de aanzetten.
+- **Zegt Jordi "te snel" over een deel, meet dan het tempo per regel in zijn clip:** hij rekt een openingsregel op (162 tegen 172 bpm). `a.tempo_changes` kan per kwartmaat wisselen.

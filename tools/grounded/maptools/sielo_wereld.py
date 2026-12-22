@@ -38,6 +38,8 @@ ascii_=lambda t:unicodedata.normalize('NFD',t).encode('ascii','ignore').decode()
 VER={}                                                        # (plek, uitgang) -> (plek, uitgang)
 for k,q in REGIO.items():
     for u,z in q['v'].items(): a,b=z.split('.'); VER[k,u]=(a,b); VER[a,b]=(k,u)
+for k in Q:                                                   # wissels tussen delen van één plek (nieuw7.py)
+    for u,(a,b) in Q[k].get('naar',{}).items(): VER[k,u]=(a,b)
 def nr(k): return KAART[k][1] if k in KAART else k.upper()
 PIC={}; KAMERS=[('HOUSE1',0),('SMALL',0),('HOUSE2',0),('BED',0)]; NIEUW=set(REGIO)
 scherm={**{k:v[2][7:].replace('_',' ') for k,v in KAART.items()},**{k:q['scherm'] for k,q in REGIO.items()}}; scherm['startstad']='STARTSTAD'
@@ -63,10 +65,18 @@ for k,q in REGIO.items():
     for kl,nm,team,*t in q.get('t',()):
         gfx,cls,pic,mu,sx=KL[kl]; I['trainers'].append((gfx,*pl[i%len(pl)],cls,nm,sx,mu,[(a.split()[0],int(a.split()[1])) for a in team.split(',')],*t)); PIC[nm]=pic; i+=1
     for gfx,t,*xy in q.get('n',()): I['npc'].append((gfx,*(xy or pl[i%len(pl)]),t)); i+=1
-    if Z['borden']:                                           # wegwijzers: één per uitgang aan de rand
+    if 'geef' in q: gfx,x,y,f,*g=q['geef']; I['npc'].append((gfx,x,y,'',dict(script=f'{naam}_EventScript_Geef'))); I['geef']=(f,*g)
+    if 'dive' in q:                                           # duiken en bovenkomen: per strook een vaste plek op de andere kaart
+        s=f'{naam}_MapScripts::\n\tmap_script MAP_SCRIPT_ON_DIVE_WARP, {naam}_OnDive\n\t.byte 0\n\n{naam}_OnDive:\n\tgetplayerxy VAR_TEMP_0, VAR_TEMP_1\n'; e=''
+        for i,(g,doel,x,y) in enumerate(q['dive']): s+=f'\tgoto_if_lt VAR_TEMP_0, {g}, {naam}_OnDive{i}\n' if i<len(q['dive'])-1 else f'\tgoto {naam}_OnDive{i}\n'; e+=f'\n{naam}_OnDive{i}:\n\tsetdivewarp MAP_{doel.upper()}, {x}, {y}\n\tend\n'
+        I['script']=s+e+'\n'
+    if 'bordnaar' in Z:
+        I['borden']=[f"{q['scherm']}|{dict(W='West',O='East',N='North',Z='South')[Z['richt'][u]]}: {scherm[VER[k,u][0]]}" for u in Z['bordnaar']]
+    elif Z['borden']:                                           # wegwijzers: één per uitgang aan de rand
         for u in [u for u in Z['uit'] if 'BOVEN' not in u][:len(Z['borden'])]:
             x,y=Z['uit'][u][0]; r_='West' if x==ox else 'East' if x==Z['W']-9 else 'North' if y==oy else 'South'; I.setdefault('borden',[]).append(f"{q['scherm']}|{r_}: {scherm[VER[k,u][0]]}")
     if 'w' in q: WILD[k]=dict(land=niveaus(q['w'],*q['lv']),kans=q.get('kans',16),**(dict(vis=niveaus(q['vis'],*q['lv'],True)) if 'vis' in q else {}))
+    if 'surf' in q: WILD.setdefault(k,{})['surf']=niveaus(q['surf'],*q['lv'])
 for (k,u),(a,b) in VER.items(): INHOUD[k]['uit'][u]=(nr(a),b)
 DANSERS=[('ORICORIO_POM_POM',18,16,'JOG_IN_PLACE_DOWN'),('ORICORIO_BAILE',22,16,'JOG_IN_PLACE_DOWN'),('SPINDA',20,18,'ROTATE_CLOCKWISE'),('ORICORIO_PAU',24,18,'JOG_IN_PLACE_LEFT'),('ORICORIO_SENSU',16,18,'JOG_IN_PLACE_RIGHT'),('QUAQUAVAL',20,11,'JOG_IN_PLACE_DOWN')]
 def rest(p,rx,hoog,laag):                                     # vrije nummers buiten het eigen blok
@@ -138,14 +148,16 @@ wr('data/layouts/layouts.json',json.dumps(L,indent=2,ensure_ascii=False)+'\n')
 # ---- hulp voor kaarten
 def cellen(l):
     m=np.fromfile(R+l['blockdata_filepath'],'<u2').reshape(l['height'],l['width']); return m>>10&3,m>>12,m&1023
-def bereik(d,el,s):
+def bereik(d,el,s,water=False):
     z={s:0}; q=[s]
     for c in q:
         for a,b in ((0,1),(0,-1),(1,0),(-1,0)):
             n=(c[0]+a,c[1]+b)
             if n in z or not(0<=n[0]<d.shape[1] and 0<=n[1]<d.shape[0]) or d[n[1],n[0]]: continue
             h,i=el[c[1],c[0]],el[n[1],n[0]]
-            if 1 in(h,i) or h and i and h!=i or (h==0)!=(i==0) and b==0: continue
+            if 1 in(h,i):
+                if not water or h!=i and {h,i}!={1,3}: continue
+            elif h and i and h!=i or (h==0)!=(i==0) and b==0: continue
             z[n]=z[c]+1; q.append(n)
     return z
 def esc(s): return s.replace('Pokemon','POKéMON').replace('Poke Ball','POKé BALL').replace('Pokedex','POKéDEX').replace('"','')
@@ -190,7 +202,7 @@ for k,(naam,ID,sec,muziek,typ,weer) in KAART.items():
     E=lambda x,y:3 if el[y,x]==1 else el[y,x]
     for n,cs in q['uit'].items():
         WN[n]=len(wa)+len(cs)//2
-        for c in cs: wa.append(warp(*c,*I['uit'][n]))
+        for i,c in enumerate(cs): wa.append(warp(*c,*I['uit'][n])); n in q.get('naar',{}) and wa[-1].update(cel=i)   # delen: cel voor cel, zo verspringt er niets
     I['wn']=WN; I['q']=q; huis=0
     deuren={tuple(c) for c in q['deuren']}; vast={T(*c):v for c,v in I.get('deur',{}).items()}; assert set(vast)<=deuren,(k,set(vast)-deuren)
     for c in sorted(deuren,key=lambda c:(-c[1],c[0])):
@@ -202,15 +214,15 @@ for k,(naam,ID,sec,muziek,typ,weer) in KAART.items():
         wa.append(warp(*c,hid,0)); p,e=standplaats(soort,huis+i); s=f'{hn}_EventScript_Npc::\n\tmsgbox {hn}_Text_Npc, MSGBOX_NPC\n\tend\n\n'+tekst(f'{hn}_Text_Npc',t)
         kaart(hn,hid,BIN[soort],I.get('binnenmuziek',muziek),sec,'INDOOR',[obj(GRFX(gfx),*p,e,f'{hn}_EventScript_Npc',mv='MOVEMENT_TYPE_LOOK_AROUND')],[warp(*m,ID,i) for m in MAT[soort]],[],s)
     assert huis==len(I.get('huizen',())),(k,'huizen',huis,len(I.get('huizen',())))
-    los=bereik(d,el,tuple(q['start'])); bezet=set()
+    nat='richt' in q; los=bereik(d,el,tuple(q['start']),nat); bezet=set()
     def plek(x,y,gras=False):
         """dichtstbijzijnde bereikbare plek (kaartcoördinaat van de tekening) die geen doorgang afsluit"""
         X,Y=T(x,y)
         for c in sorted(los,key=lambda c:abs(c[0]-X)+abs(c[1]-Y))[:80]:
-            if c in bezet or el[c[1],c[0]]==0 or any(c==(a['x'],a['y']) for a in wa): continue
+            if c in bezet or el[c[1],c[0]] in(0,1) or any(c==(a['x'],a['y']) for a in wa): continue
             d2=d.copy(); d2[c[1],c[0]]=1
             for b in bezet: d2[b[1],b[0]]=1
-            if len(bereik(d2,el,tuple(q['start'])))>=len(los)-1-len(bezet): bezet.add(c); return c
+            if len(bereik(d2,el,tuple(q['start']),nat))>=len(los)-1-len(bezet): bezet.add(c); return c
         raise SystemExit(f'geen plek {k} {x},{y}')
     for a,x,y,ri in q['npc']:                                   # Pokémon in het veld
         if 'lamigo' in a.lower(): bezet.add((x,y)); ob.append(obj('OBJ_EVENT_GFX_SPECIES(FLAMIGO)',x,y,E(x,y),f'{naam}_EventScript_Flamigo',mv='MOVEMENT_TYPE_FACE_'+('DOWN','UP','LEFT','RIGHT')[ri]))
@@ -219,6 +231,9 @@ for k,(naam,ID,sec,muziek,typ,weer) in KAART.items():
         gfx,x,y,t,*ex=n; ex=ex[0] if ex else {}; c=plek(x,y); s=ex.get('script',f'{naam}_EventScript_Npc{i}')
         ob.append(obj(GRFX(gfx),*c,E(*c),s,mv=ex.get('mv','MOVEMENT_TYPE_LOOK_AROUND'),lid=ex.get('lid')))
         if t: scr+=f'{s}::\n\tmsgbox {naam}_Text_Npc{i}, MSGBOX_NPC\n\tend\n\n'; txt+=tekst(f'{naam}_Text_Npc{i}',t)
+    if 'geef' in I:
+        f,t1,its,t2=I['geef']; n_=f'{naam}_EventScript_Geef'; FL.append(f'FLAG_SIELO_{f}')
+        scr+=f'{n_}::\n\tlock\n\tfaceplayer\n\tgoto_if_set FLAG_SIELO_{f}, {n_}Klaar\n\tmsgbox {naam}_Text_Geef, MSGBOX_DEFAULT\n'+''.join(f'\tgiveitem ITEM_{i}\n' for i in its.split())+f'\tsetflag FLAG_SIELO_{f}\n{n_}Klaar:\n\tmsgbox {naam}_Text_GeefKlaar, MSGBOX_DEFAULT\n\trelease\n\tend\n\n'; txt+=tekst(f'{naam}_Text_Geef',t1)+tekst(f'{naam}_Text_GeefKlaar',t2)
     if k=='discogrot': ob+=[obj(f'OBJ_EVENT_GFX_SPECIES({s})',x,y,3,'0x0',mv='MOVEMENT_TYPE_'+t) for s,x,y,t in DANSERS]; bezet|={(x,y) for s,x,y,t in DANSERS}
     for gfx,x,y,cls,nm,sexe,mus,team,t1,t2,t3 in I.get('trainers',()):
         c=plek(x,y); tid=f'TRAINER_SIELO_{nm.upper()}'; TR.append((tid,nm,cls,sexe,mus,team)); s=f'{naam}_EventScript_{nm}'
@@ -237,7 +252,8 @@ for k,I in INHOUD.items():                                      # nu alle nummer
     naam,mid,ID,ob,wa,bg,scr,co,sec,muziek,typ,weer=I['klaar']
     for q in wa:
         doel=ID2.get(q['dest_map'][4:])
-        if doel: q['dest_warp_id']=str(INHOUD[doel]['wn'][q['dest_warp_id']])
+        c=q.pop('cel',None)
+        if doel: q['dest_warp_id']=str(INHOUD[doel]['wn'][q['dest_warp_id']]-(c==0))
     kaart(naam,ID,'LAYOUT_'+ID,muziek,sec,typ,ob,wa,bg,scr,co,[dict(map='MAP_'+KAART[m][1],offset=0,direction=r) for m,r in I.get('vast',())] or None,weer,typ in('TOWN','ROUTE'))
 # ---- Pokémon Centers, winkels, spelershuis
 def pas(naam,fn):
@@ -296,6 +312,7 @@ def mons(l,n,vol):
 for k,W in WILD.items():
     e=dict(map='MAP_'+KAART[k][1],base_label='gSielo'+KAART[k][0])
     if 'land' in W: e['land_mons']=dict(encounter_rate=W.get('kans',18),mons=mons(W['land'],12,None))
+    if 'surf' in W: e['water_mons']=dict(encounter_rate=6,mons=mons(W['surf'],5,None))
     if 'vis' in W: e['fishing_mons']=dict(encounter_rate=30,mons=mons(W['vis'],10,(0,1,0,1,2,0,1,2,2,2)))
     E_.append(e)
 wr('src/data/wild_encounters.json',json.dumps(j,indent=2,ensure_ascii=False)+'\n')

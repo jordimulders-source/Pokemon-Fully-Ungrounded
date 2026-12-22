@@ -16,10 +16,10 @@
   "connections": null,
   "object_events": [
     {
-      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
-      "x": 14,
-      "y": 17,
-      "elevation": 3,
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
+      "x": 30,
+      "y": 16,
+      "elevation": 5,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
       "movement_range_y": 0,
@@ -29,9 +29,22 @@
       "flag": "0"
     },
     {
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
+      "x": 68,
+      "y": 64,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Wolken_EventScript_Npc2",
+      "flag": "0"
+    },
+    {
       "graphics_id": "OBJ_EVENT_GFX_CAMPER",
       "x": 47,
-      "y": 32,
+      "y": 45,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -43,8 +56,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 27,
-      "y": 12,
+      "x": 38,
+      "y": 42,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
@@ -56,9 +69,9 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 42,
-      "y": 12,
-      "elevation": 3,
+      "x": 29,
+      "y": 16,
+      "elevation": 5,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
       "movement_range_y": 1,
@@ -69,22 +82,9 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 41,
-      "y": 52,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_SHARP_BEAK",
-      "script": "Common_EventScript_FindItem",
-      "flag": "FLAG_ITEM_WOLKEN_SHARP_BEAK"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 24,
-      "y": 51,
-      "elevation": 3,
+      "x": 66,
+      "y": 53,
+      "elevation": 7,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
       "movement_range_y": 1,
@@ -96,29 +96,27 @@
   ],
   "warp_events": [
     {
-      "x": 32,
-      "y": 55,
+      "x": 33,
+      "y": 79,
       "elevation": 0,
       "dest_map": "MAP_KLEURENBERG",
       "dest_warp_id": "5"
     },
     {
-      "x": 33,
-      "y": 55,
+      "x": 34,
+      "y": 79,
       "elevation": 0,
       "dest_map": "MAP_KLEURENBERG",
       "dest_warp_id": "5"
+    },
+    {
+      "x": 61,
+      "y": 12,
+      "elevation": 0,
+      "dest_map": "MAP_RUIMTE",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
-  "bg_events": [
-    {
-      "type": "sign",
-      "x": 31,
-      "y": 52,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Wolken_EventScript_Sign1"
-    }
-  ]
+  "bg_events": []
 }

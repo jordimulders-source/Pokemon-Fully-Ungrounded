@@ -33,6 +33,22 @@ def pircatex(w=64,h=32,n=30,seed=4):
     R=np.roll; rechts=(R(q,-1,1)!=q); onder=(R(q,-1,0)!=q); links=(R(q,1,1)!=q); boven=(R(q,1,0)!=q); t=b.copy()
     t[(links|boven)]=np.maximum(0,b-1)[links|boven]; b2=(R(rechts|onder,-1,1)|R(rechts|onder,-1,0)); t[b2]=np.minimum(3,b+1)[b2]; t[rechts|onder]=4; return t
 PIRCA=pircatex(32,32,15,4); ROTS=pircatex(32,32,7,9)
+MOT=(((1,4,2),(2,3,2),(2,2,2),(3,4,2),(4,3,2),(4,2,2),(3,3,0)),((2,5,2),(3,4,2),(4,5,2),(5,4,2),(6,5,2),(3,3,0),(5,3,0)),((1,2,2),(2,1,2),(3,2,2),(5,6,2),(6,5,2)),((2,3,0),(3,3,0),(4,3,0),(3,2,0),(3,4,2),(4,4,2)),((4,1,2),(4,2,2),(5,3,2),(1,6,2),(2,5,2),(2,6,0)))
+def grond(seed,n=7,spik=4):
+    """grond met structuur: in elke 8px-tegel een plukje, spriet of lichtvlek (32 px periode)"""
+    t=np.ones((32,32),int); r=random.Random(seed*7+1); so=[0,1,2,3,4]*4; r.shuffle(so)
+    for q in range(16):
+        X,Y=q%4*8,q//4*8; dx,dy=r.randrange(2),r.randrange(-1,2)
+        for x,y,z in MOT[so[q]]: t[Y+min(7,max(0,y+dy)),X+min(7,x+dx)]=z
+        if r.random()<.5: a,b=r.randrange(7),r.randrange(8); t[Y+b,X+a]=t[Y+b,X+a+1]=0 if q%2 else 2
+    return t
+def aarde():
+    """aangestampte aarde met steentjes en sporen (16 px periode)"""
+    t=np.ones((16,16),int)
+    for x,y,b in ((1,2,3),(9,1,4),(5,6,3),(12,8,3),(2,11,4),(9,13,3)): t[y,x:x+b]=2
+    for x,y in ((1,1),(2,1),(10,0),(11,0),(5,5),(13,7),(3,10),(4,10),(10,12),(7,3),(14,4),(0,7),(7,9),(15,14)): t[y,x]=0
+    for x,y in ((3,3),(12,2),(14,9),(5,12)): t[y,x]=2
+    return t
 class Kaart:
     def __init__(s,W,H,naam):
         s.W,s.H,s.naam=W,H,naam; s.pw,s.ph=W*P,H*P; s.g=C(s.pw,s.ph); s.b=C(s.pw,s.ph); s.a=s.g.a; s.yy,s.xx=np.mgrid[0:s.ph,0:s.pw]
@@ -72,6 +88,9 @@ class Kaart:
             if pad_ and t.shape==(32,32): t=t[:16,:16]
             vol=np.kron((C_==kk).all((-1,-2))&vrij,np.ones((16,16),bool)) if zuinig and not pad_ else np.kron((T==kk).all((-1,-2)),np.ones((8,8),bool)); h,w=t.shape; v=t[s.yy%h,s.xx%w]
             for i in np.unique(v): s.zet(vol&(v==i),R[i])
+            if zuinig and any(R is q for q in getattr(s,'kwart',[])):   # randcellen en cellen met een voorwerp: patroon van één cel, dus geen extra metatiles
+                k2=(a[...,0].astype(int)<<16)|(a[...,1].astype(int)<<8)|a[...,2]; T2=k2.reshape(s.H*2,8,s.W*2,8).transpose(0,2,1,3); r_=np.kron((T2==kk).all((-1,-2)),np.ones((8,8),bool)); v=t[s.yy%16,s.xx%16]
+                for i in np.unique(v): s.zet(r_&(v==i),R[i])
     def tegel(s,m,t,R):
         """naadloze indextegel in masker m"""
         h,w=t.shape; v=t[s.yy%h,s.xx%w]
@@ -82,6 +101,7 @@ class Kaart:
             x,y=vak[q][0]*8+1,vak[q][1]*8+2; so=q%3
             for dx,dy,z in (((0,1,2),(1,2,2),(2,1,2),(3,0,2),(1,1,0)),((1,1,2),(2,2,2),(3,2,2),(4,1,2),(5,0,2),(2,1,0)),((0,3,2),(1,2,2),(4,0,2),(5,1,2)))[so]: t[y+dy,x+dx]=z
         for q in range(n,min(len(vak),n+spik)): x,y=vak[q][0]*8+3,vak[q][1]*8+3; t[y,x]=t[y,x+1]=0
+        if getattr(s,'zuinig',False) and spik: t=grond(seed,n,spik); s.kwart=getattr(s,'kwart',[])+[R]
         s.textuur(m,t,R)
     def pad(s,cel,R=PAD,G=GRAS,soort='keien',r=7):
         pm=rond(cel,r); xx,yy=s.xx,s.yy; s.padcel|=cel
@@ -92,6 +112,7 @@ class Kaart:
         else:                                   # aangestampte aarde
             t=np.ones((32,32),int); rr=random.Random(5)
             for _ in range(9): x,y=rr.randrange(31),rr.randrange(1,32); t[y,x]=t[y,x+1]=2; t[y-1,x]=0
+        if getattr(s,'zuinig',False) and soort=='aarde': t=aarde()
         if getattr(s,'zuinig',False) and soort=='keienvol': t=t[:16,:16]
         s.tegel(pm,t,R) if soort in ('inca','keienvol') else s.textuur(pm,t,R)
         s.zet(pm&edge(pm,3),R[1]); s.zet(pm&edge(pm,1),R[3 if soort!='aarde' else 2])

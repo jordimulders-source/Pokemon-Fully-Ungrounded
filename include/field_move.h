@@ -15,6 +15,7 @@ enum FieldMoveUnlockType
     CANT_UNLOCK,
     ALWAYS_UNLOCKED,
     BADGE_UNLOCK,
+    HM_UNLOCK, // Fully Ungrounded: open zodra de HM in de tas zit
     FIELD_MOVE_UNLOCK_COUNT
 };
 

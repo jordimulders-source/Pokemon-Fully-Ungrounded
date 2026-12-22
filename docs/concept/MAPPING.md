@@ -180,3 +180,7 @@ Reactie Jordi (15 dec): "Ik vind dit een best goede basis, mooie startlocatie oo
 
 ## Speelbare testkaarten (22 dec)
 Zeven plekken uit het begin van de regio zijn verbonden en speelbaar in de ROM: zie `kaarten/proto5/README.md`. Volgorde en verbindingen zijn voorlopig.
+
+## Discogrot (22 dec)
+- **Besloten (Jordi):** "en dit wordt een optioneele"; "ja zat zelf meer te denken aan rond gym 3-4". Dansvloer D, zie `kaarten/disco/README.md`.
+- **Voorstel Claude (open):** zijingang aan de Hoge pas, de terugweg van Woestijndorp (gym 3) naar Startstad. Wilde Pokémon rond lv 28-32 (ace gym 3 ±30, gym 4 ±36). Alternatief: bij Hoog meer, op weg naar Ruïnestad (gym 4).

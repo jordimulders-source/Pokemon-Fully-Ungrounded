@@ -289,3 +289,4 @@ Percussiestuk in de introklank zonder gitaar, lijn 1 en 3 en de terugweg langer;
 
 ## fu_trio_p10_*.mp3 en fu_vs_trio_nieuw_p10.mp3: Realm Trio P ronde 10 (650, 22 dec)
 Lijn 1 en 3 sluiten af op de percussie zelf; climax op vast tempo met tonen op volle lengte; het hele nummer.
+- `fu_vs_gang_finale_v9.mp3` (655, 22 dec): v7 met een nieuwe climax voor het hele ensemble (stereo).

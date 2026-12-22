@@ -8431,3 +8431,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1848] - Realm Trio-thema: versie P ronde 10 (22 dec)
 - Song 650: percussielijn 1 en 3 sluiten af op de percussie zelf, met een langere galop; climax weer op vast tempo, elke toon klinkt door tot de volgende. Previews `fu_trio_p10_*` en `fu_vs_trio_nieuw_p10.mp3`. Wacht op Jordi.
+
+### [v.0.0.1849] - Battle! Gang versie 9: nieuwe climax
+- Jordi over versie 8: "de climax is geen climax, meer een dud, de laatste 2 lijnen zijn wederom herhaling, het bouwt op naar iets en dan een paar wimpy drums".
+- Nieuw nummer 655 `MUS_FU_VS_GANG_FINALE` (`fu_sfeer.py gang10`): climax met een eigen melodie van acht maten zonder herhaling, koor, pauken, de snelle golven uit de intro en een slotmaat waarin iedereen samen hamert. De rest is gelijk aan versie 7. Preview `fu_vs_gang_finale_v9.mp3`.

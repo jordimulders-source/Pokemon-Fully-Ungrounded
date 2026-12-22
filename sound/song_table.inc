@@ -661,6 +661,7 @@ gSongTable::
 	song mus_fu_vs_gang_climax, MUSIC_PLAYER_BGM, 0 @ 652
 	song mus_fu_vs_gang_herhaal, MUSIC_PLAYER_BGM, 0 @ 653
 	song mus_fu_vs_gang_drums, MUSIC_PLAYER_BGM, 0 @ 654
+	song mus_fu_vs_gang_finale, MUSIC_PLAYER_BGM, 0 @ 655
 
 	.align 2
 dummy_song_header:

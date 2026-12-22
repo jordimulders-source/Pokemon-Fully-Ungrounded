@@ -7929,3 +7929,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1738] - Storm Front: keuzevel voor de wolkjes
 - Jordi over r2: "Nee vind de wolken niet mooi". Vier bestaande wolken, omgekleurd, in een gevechtsbeeld: `docs/concept/moves/storm_front/wolkkeuze/wolkkeuze.png`. Nog niets gewijzigd in de ROM.
+
+### [v.0.0.1739] - Huacasa overworld r3: helemaal van voren
+- Deur, latei, ogen, puntgevels, bovenste laag en bergwand zonder schuine diepte (`docs/concept/sprites/tempel/overworld/r3/`). Alleen beelden, niets in de ROM.

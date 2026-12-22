@@ -3,7 +3,7 @@ daarna dezelfde verkleining als huacasa_ow.py. Bovenvlakken (kijkhoek van Emeral
 import huacasa_ow as H
 from huacasa_ow import *
 from PIL import ImageFilter, ImageEnhance
-UIT2=D+'overworld/r2/'; LIJN=(28,26,22)
+UIT2=D+'overworld/r3/'; LIJN=(28,26,22)
 M=Image.open(D+'referenties/model.webp').convert('RGB')
 def coef(dst,src):
     A=[];b=[]
@@ -31,28 +31,33 @@ ZIJ2=[(652,492),(835,410),(856,545),(658,636)]
 VR2=[(556,500),(640,492),(646,636),(578,622)]
 BAND=[(250,452),(640,484),(640,515),(330,492)]
 T3=[(560,275),(698,300),(702,420),(600,372)]; Z3=[(708,304),(775,286),(790,390),(712,424)]
-T4=[(600,186),(748,192),(752,258),(604,232)]
+T4=[(600,186),(748,192),(750,236),(604,218)]
 ROTS=[(790,215),(868,200),(905,420),(800,360)]; 
 def spiegel(q): return [q[1],q[0],q[3],q[2]]
-def gevel(src,x0,x1,yt,yb,licht=1.):
+def gevel(src,x0,x1,yt,yb,licht=1.,raam=True):
     l0,t0,t1,r0=src; c=(x0+x1)/2; k=(x1-x0)*.11
     dak=[(c-k,yt),(c+k,yt),(c+k,yt-12),(c-k,yt-12)]
     # dikte van de muur: achterrand die net boven de voorkant uitsteekt
     v=[(x0+8,yb-12),(c-k,yt-12),(c+k,yt-12),(x1-8,yb-12),(x1,yb),(x0,yb)]
     vlak([(385,300),(420,295),(465,410),(430,420)],[(x0,yt-12),(x1,yt-12),(x1,yb),(x0,yb)],1.0,True,v)
     vlak([t0,t1,r0,l0],[(c-k,yt),(c+k,yt),(x1,yb),(x0,yb)],licht)
+    # recht van voren: linkerhelft gespiegeld, eigen raam in het midden
+    ci=int(c); b=int(ci-x0)+4; h=K.crop((ci-b,int(yt)-16,ci,int(yb)+4)).transpose(0); m=Image.new('L',h.size,0)
+    ImageDraw.Draw(m).polygon([(0,0),(k+3,0),(b,h.height-20),(b,h.height),(0,h.height)],fill=255); K.paste(h,(ci,int(yt)-16),m)
+    if raam:
+        y=int(yt+(yb-yt)*.5); T.rectangle((ci-17,y-6,ci+16,y+44),fill=(176,170,152)); T.rectangle((ci-13,y,ci+12,y+38),fill=(34,32,30)); T.rectangle((ci-13,y,ci+12,y+6),fill=(84,79,68))
 def bouw():
     # bergwand
-    berg=[(372,150),(470,78),(790,78),(842,190),(858,330),(912,480),(936,720),(88,720),(118,500),(196,430),(238,270),(330,240)]
+    berg=[(318,140),(360,84),(664,84),(706,140),(730,240),(806,280),(836,430),(906,480),(936,720),(88,720),(118,480),(188,430),(218,280),(294,240)]
     vlak(ROTS,[(80,70),(940,70),(940,720),(80,720)],1.05,True,berg)
     # top
-    boven(452,792,142,168)
-    gevel([(610,162),(636,104),(660,104),(684,164)],478,600,66,158); gevel([(686,164),(722,92),(742,90),(764,170)],624,762,50,158)
-    vlak(T4,[(452,168),(792,168),(800,300),(444,300)],1.06); mos(690,164,96)
+    boven(340,684,142,168)
+    gevel([(610,162),(636,104),(660,104),(684,164)],372,498,60,158,1.0,False); gevel([(686,164),(722,92),(742,90),(764,170)],526,652,60,158,1.0,False)
+    vlak(T4,[(340,168),(684,168),(690,300),(334,300)],1.06); mos(560,164,96)
     # derde laag
     boven(268,772,282,310)
-    vlak([(592,248),(674,254),(674,274),(592,266)],[(520,252),(650,252),(650,298),(520,298)]); 
-    gevel([(456,252),(502,150),(520,146),(560,264)],318,470,168,300)
+    vlak([(592,248),(674,254),(674,274),(592,266)],[(622,256),(748,256),(748,300),(622,300)]); 
+    gevel([(456,252),(502,150),(520,146),(560,264)],272,412,172,300)
     vlak(spiegel(Z3),[(262,310),(440,310),(440,480),(252,480)],1.36,False); vlak(VR2,[(440,310),(640,310),(640,480),(440,480)],1.0,False); vlak(Z3,[(640,310),(778,310),(788,480),(640,480)],1.36,False)
     T.line([(262,310),(778,310),(788,480),(252,480),(262,310)],fill=LIJN,width=5,joint='curve'); mos(480,306,130)
     # tweede laag
@@ -68,6 +73,12 @@ def bouw():
     vlak([(206,560),(478,588),(528,950),(126,878)],[(356,566),(668,566),(720,964),(304,964)],1.04)
     vlak([(222,492),(478,520),(478,540),(222,508)],[(352,484),(672,484),(690,510),(334,510)],1.17)
     vlak([(200,512),(474,546),(474,574),(198,546)],[(334,510),(690,510),(690,566),(334,566)],1.08); mos(560,506,110)
+    # deur recht van voren: rechterstijl van het model, gespiegeld; latei zonder zijkant
+    ST=[(370,744),(406,750),(428,938),(384,932)]
+    T.polygon([(440,700),(584,700),(596,964),(428,964)],fill=(34,32,30)); T.polygon([(440,700),(584,700),(586,726),(438,726)],fill=(66,60,54))
+    vlak(ST,[(578,700),(626,700),(642,964),(588,964)],1.08); vlak(spiegel(ST),[(398,700),(446,700),(436,964),(382,964)],1.08)
+    vlak([(236,692),(404,714),(404,742),(236,720)],[(378,664),(646,664),(646,712),(378,712)],1.12)
+
 def reduceer():
     p=UIT2+'opbouw.png'; K.save(p); o=H.verklein.__globals__['Image'].open; 
     H.Image.open=lambda f,*a: o(p) if str(f).endswith('model.webp') else o(f,*a)
@@ -76,7 +87,7 @@ def reduceer():
 if __name__=='__main__':
     bouw(); q=reduceer(); P=pal(); u=[]
     for w in (0,1):
-        z=ogen(q,w,((62,89),(86,89))); ys,xs=np.nonzero(z); z=z[ys.min():ys.max()+1,xs.min():xs.max()+1]; u.append(z)
+        z=ogen(q,w,((62,87),(87,87)),True); ys,xs=np.nonzero(z); z=z[ys.min():ys.max()+1,xs.min():xs.max()+1]; u.append(z)
     H.UIT=UIT2; bewaar(u[0],P,'huacasa_ow_slaapt'); bewaar(u[1],P,'huacasa_ow_wakker'); print(u[0].shape,len(np.unique(u[1]))-1,'kleuren')
     ims=[Image.fromarray(scene(z,P,deur=True).a).convert('RGB').resize((960,640),0) for z in u]
     v=Image.new('RGB',(960*2+48,640+32),(32,30,48)); v.paste(ims[0],(16,16)); v.paste(ims[1],(992,16)); v.save(UIT2+'huacasa_scene.png')

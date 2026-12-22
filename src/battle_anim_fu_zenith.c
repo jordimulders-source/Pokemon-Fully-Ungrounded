@@ -3,6 +3,7 @@
 // Script in data/battle_anim_scripts_fu_zenith.s. Beide battlers blijven op hun plek (docs/lessen/CODE.md).
 // De frames staan in graphics/battle_anims/sprites/fu_zenith_*.png (getekend door docs/concept/moves/zenith/maak_gfx.py).
 #include "global.h"
+#include "battle.h"
 #include "battle_anim.h"
 #include "battle_anim_fu_zenith.h"
 #include "palette.h"
@@ -127,7 +128,8 @@ static struct Sprite *FuZenith_CreateSprite(const struct SpriteTemplate *templat
         return NULL;
     gAnimVisualTaskCount++;
     s = &gSprites[spriteId];
-    s->oam.priority = GetBattlerSpriteBGPriority(gBattleAnimTarget);
+    // zelfde laag als de battlersprites, anders staat "achter het doelwit" toch ervoor
+    s->oam.priority = max(gSprites[gBattlerSpriteIds[gBattleAnimAttacker]].oam.priority, gSprites[gBattlerSpriteIds[gBattleAnimTarget]].oam.priority);
     for (i = 0; i < 8; i++)
         s->data[i] = 0;
     StartSpriteAnim(s, anim);

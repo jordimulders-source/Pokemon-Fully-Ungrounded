@@ -8281,7 +8281,39 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi over versie 5: "ik zou nog 1 loop erbij vet vinden"; de hoofdmelodie "zakt telkens een beetje in"; vanaf 26 s "weer een hoge toon die te lang een melodie wil spelen"; het hoogtepunt "wordt te vroeg afgekapt"; de call and response "gaat uiteindelijk ook te weinig echt een richting op".
 - Nieuw nummer 652 `MUS_FU_VS_GANG_CLIMAX` (`fu_sfeer.py gang7`): derde introloop, hoofdmelodie met doorlopend ritme, laag koperthema in plaats van de hoge lijn, langere opbouw naar een eigen climax van acht maten, call and response die steeds korter wordt. Preview `fu_vs_gang_climax_v6.mp3`.
 
-### [v.0.0.1815] - Foutscherm bij evoluties die uit de ROM zijn, toernooi 8x sneller
+### [v.0.0.1815] - Realm Trio-thema: versie P ronde 6 (22 dec)
+- Song 650: percussiestuk is nu de percussie uit de goedgekeurde intro (charango-galop, bombo), met een eigen einde per regel; climax met de melodie op strijkers en trompet voorop, op hetzelfde ritme. Previews `fu_trio_p6_*`. Wacht op Jordi.
+- `tools/grounded/stemmeting.py`: meet of een melodie boven de begeleiding uitkomt.
+
+### [v.0.0.1816] - Titelscherm: de berg van Mamallpa (22 dec)
+- Nieuw titelscherm (`src/title_screen.c`, art `tools/grounded/titelscherm.py`). Jordi: "de berg en dan dat het langzaam verandert van tijd en dan soms mamallpa die langzaam verschijnt, haar ogen opent, een paar seconden starat en weer een berg wordt", "dat de lucht wel bweegt, zodat het geen still image is", "maar dat je echt naar een omgeving kijkt".
+- Nacht, ochtend, dag en avond lopen in ruim een minuut in elkaar over; sterren en wolken trekken voorbij, de camera deint licht mee, wind door de cantuta's en blaadjes overdag, vuurvliegjes 's nachts, de zon komt achter de top op en gaat er weer onder. Na 12 tot 27 seconden verschijnt Mamallpa voor het eerst (daarna na 25 tot 45 seconden), op elk uur van de dag.
+- Nieuwe letters FULLY UNGROUNDED en Press Start in het gewone lettertype; de copyrightregel onderin is weg (staat al op het copyrightscherm). Het rode "SEL New Game"-label staat uit (`QUICKSTART_HUD`); Select start nog steeds meteen een nieuw spel.
+- Beeld: `docs/concept/interface/titelscherm/`. Opnemen: `tools/grounded/maptools/titelvideo.py`. Hoofdmenu 1 of 2: nog te kiezen.
+
+### [v.0.0.1817] - Battle! Gang versie 7: elke toonhoogte twee keer
+- Jordi over versie 6: "de melodie verandert te snel van octaaf, die mag telkens 1 keer dezelfde toonhoogte herhalen"; en "nog niet helemaal tevreden met het stuk tussen 28 en 36 sec".
+- Nieuw nummer 653 `MUS_FU_VS_GANG_HERHAAL` (`fu_sfeer.py gang8`): hoofdmelodie en climax herhalen elke toonhoogte een keer; 0:28-0:36 speelt nu de hoofdmelodie laag, in vraag en antwoord. Preview `fu_vs_gang_herhaal_v7.mp3`.
+
+### [v.0.0.1818] - Realm Trio-thema: versie P ronde 7 (22 dec)
+- Song 650: percussiestuk in de maat van Jordi's clip (klank van de intro); climax laag voor laag opgebouwd vanaf de goedgekeurde kale melodie (`TRIO_LAAG=1..4`, previews `fu_trio_p7_*`). Wacht op Jordi.
+- `tools/grounded/midi_plak.py`: plakt maten uit midi's achter elkaar om lagen los te vergelijken.
+
+### [v.0.0.1818] - Protagonist: acht ontwerpen en een geheime alien (voorstel)
+- Jordi: "4 mogelijke mannen en 4 mogelijke vrouwen [...] geen pallette swaps", met front, back en overworld, en "als secret character een alien [...] die je dan als een soort geheim kan ontdekken in het begin".
+- Voorstellen in `docs/concept/sprites/protagonist/SPEC.md`: per personage een eigen silhouet, kleur en rug; de alien via een ster op het titelscherm. Gemini-prompts voor twee proefpersonages in `PROMPTS.md`. Nog niets in de ROM.
+
+### [v.0.0.1819] - Eigen opening (22 dec)
+- Nieuwe opening in plaats van die van Emerald (`src/data/fu_opening.h`, start na het "Powered by"-scherm). Jordi: "een opening cutscene mag je ook maken, verzin maar iets leuks, en laat daar ook een kleine rol voor de realm trio in".
+- Eén cantutablaadje waait in 34 seconden door de drie werelden, vier maten per wereld op Altiplano: dageraad op de akkers (bloemen gaan open, de wind neemt het mee), boven de wolken (Kunturays schaduw vliegt voorbij en zijn kielzog slingert het rond), het bos (Pumakay staat er even en is dan weg), de diepte (vlammen gaan aan, Yakuray in de poort). Alles dooft, de lichtjes stijgen op en dan komt de sterrenhemel van het titelscherm.
+- De drie blijven schaduwen, zoals in hun gevechtsintro's. A, B, Start en Select slaan de opening over.
+- Hergebruikt de landschappen van de intro's van Mamallpa en het Realm Trio (alleen het blaadje is nieuw). Naad van een pixel in Kunturays schaduw weg, ook in zijn gevechtsintro. Titelscherm komt nu op vanuit zwart.
+- De oude Emerald-opening staat nog in de code (`src/intro.c`) maar wordt niet meer gestart. Video: `docs/concept/interface/opening/opening_r1.mp4`.
+
+### [v.0.0.1820] - Titelscherm: berg en Mamallpa staan stil (22 dec)
+- Jordi: "mamallpa en de achtergrond schuiven licht naar links en rechts, dat is een beetje gek". De camera-deining is eruit: berg, Mamallpa, verre bergen en akkers staan stil. Lucht, wolken, wind in de bloemen, blaadjes en vuurvliegjes bewegen nog.
+
+### [v.0.0.1821] - Foutscherm bij evoluties die uit de ROM zijn, toernooi 8x sneller
 - Bug hersteld: Pikachu, Koffing, Goomy, Rufflet, Charjabug, Dewpider en Salandit hebben een evolutie die uit de ROM is gehaald; zodra de game die controleerde (ook tijdens gevechten) kwam er een foutscherm. De controles gebruiken nu `IsSpeciesEnabled` (`pokemon.c`, `battle_util.c`, `daycare.c`).
 - Toernooi (`tools/grounded/toernooi/`): ROM draait onder `qemu-arm` in plaats van mGBA (±800 gevechten/s in plaats van ±106), altijd overdag, bredere setzoeker, signature moves verplicht, optie `alle` voor alle 621 soorten en vormen. Uitslag volgt.
 - Correctie op v.0.0.1807: Lunacrim stond te hoog (avondklok, Crimson Moon x1,5) en Pyrowyrm en Cryomet te laag (slechte sets).

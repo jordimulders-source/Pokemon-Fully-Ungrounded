@@ -7598,7 +7598,17 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1667] - Poliwag-lijn (regional) helemaal compleet
 - Jordi: "Animatie, lore, learnsets, TM's en egg moves akkoord". Pokédex, learnsets, TM's en egg moves in de ROM en de battle sim, geen `// VOORLOPIG` meer; animatie van Quicksilver (r1) goedgekeurd.
 
-### [v.0.0.1668] - Staryu-lijn (regional) helemaal compleet
+### [v.0.0.1668] - Lotad-lijn (gaucho) helemaal compleet
+- Jordi: "Akkoord" op ronde 2 en de Malambo-animatie. In de ROM en de battle sim, geen `// VOORLOPIG` meer: Pokédex, learnsets, TM's en egg moves.
+- Lotad: 1 Astonish, Growl · 3 Mud-Slap · 6 Bullet Seed · 9 Sand Attack · 12 Headbutt · 15 Bulldoze · 18 Leech Seed · 21 Sunny Day · 24 Stomp · 27 Seed Bomb · 30 Synthesis · 33 Dig · 36 Take Down · 42 Earthquake.
+- Lombre: 0 Fake Out · 1 Fake Out, Low Kick, Taunt, Astonish, Growl · 3 Mud-Slap · 6 Bullet Seed · 9 Sand Attack · 12 Headbutt · 15 Bulldoze · 16 Low Sweep · 18 Leech Seed · 20 Swagger · 21 Sunny Day · 22 Storm Throw · 24 Stomp · 26 Knock Off · 27 Seed Bomb · 30 Synthesis · 32 Stomping Tantrum · 33 Dig · 35 Drain Punch · 36 Take Down · 39 Scary Face · 42 Earthquake · 45 Close Combat.
+- Ludicolo: 0 Malambo · 1 Malambo, Teeter Dance, Slack Off, Body Slam, Fake Out, Low Kick, Taunt, Astonish, Growl · 3 Mud-Slap · 6 Bullet Seed · 9 Sand Attack · 12 Headbutt · 15 Bulldoze · 16 Low Sweep · 18 Leech Seed · 20 Swagger · 21 Sunny Day · 22 Storm Throw · 24 Stomp · 26 Knock Off · 27 Seed Bomb · 30 Synthesis · 32 Stomping Tantrum · 33 Dig · 35 Drain Punch · 36 Take Down · 39 Scary Face · 42 Earthquake · 45 Close Combat · 50 Superpower · 54 Victory Dance · 60 Headlong Rush.
+- TM's Lotad 19, Lombre 28, Ludicolo 30 (ook Hyper Beam en Disco Inferno); egg moves Counter, Flail, Tickle, Teeter Dance.
+
+### [v.0.0.1669] - Pincurchin (regional): helemaal compleet
+- Jordi: "Akkoord, Pincurchin is compleet" (lore, Pokédex, learnset, TM's en egg moves). Alleen documenten.
+
+### [v.0.0.1670] - Staryu-lijn (regional) helemaal compleet
 - Jordi: "Akkoord" op ronde 2. In de ROM en de battle sim: Pokédex, learnsets en TM's; geen `// VOORLOPIG` meer. Geen egg moves (genderloos).
 - Staryu: 1 Tackle, Harden · 4 Fairy Wind · 7 Rapid Spin · 8 Confuse Ray · 12 Sweet Scent · 16 Swift · 24 Psybeam · 28 Dazzling Gleam · 32 Light Screen · 36 Power Gem · 40 Psychic · 44 Mystical Fire · 48 Recover · 52 Misty Terrain · 56 Strange Steam.
 - Starmie: 0 Decorate · 1 Decorate, Cosmic Power, Psyshock, Take Down · verder gelijk aan Staryu · 60 Future Sight.

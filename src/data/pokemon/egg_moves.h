@@ -6989,13 +6989,17 @@ static const u16 sStaryuRegionalEggMoveLearnset[] = {
 static const u16 sStarmieRegionalEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sLotadGauchoEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sLotadGauchoEggMoveLearnset[] = {
+    MOVE_COUNTER,
+    MOVE_FLAIL,
+    MOVE_TICKLE,
+    MOVE_TEETER_DANCE,
     MOVE_UNAVAILABLE,
 };
-static const u16 sLombreGauchoEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sLombreGauchoEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sLudicoloGauchoEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sLudicoloGauchoEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sMrMimeRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)

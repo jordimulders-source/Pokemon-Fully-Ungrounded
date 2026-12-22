@@ -43,3 +43,4 @@ Lees vóór werk aan gevechtstransities, klasse-intro's of films. Opgesplitst ui
   - Pokémon in een getekend landschap: frontsprites op ware grootte vallen niet uit de toon (zelfde schaduwstijl); overworldsprites en iconen zijn te grof en alleen goed voor de verte. Tussen de BG-lagen zetten (achter bomen langs) en mee laten schuiven met hun grond. Tabel `sLandMons`.
   - `sprite->hFlip/vFlip` doet niets zonder lopende animatie: zet `oam.matrixNum` op `ST_OAM_HFLIP`/`ST_OAM_VFLIP`.
   - Een straal nooit als herhalende strook met een venster afsnijden (Jordi: "duidelijk afgeknipt"): teken hem met een echt begin (punt) en zet een lichtbal op de kop.
+  - Aanvallen in de opening alleen met een move die de Pokémon echt leert (Jordi over Sunperor met V-create: "hoort dat niet te kunnen"): learnset en TM-lijst nakijken.

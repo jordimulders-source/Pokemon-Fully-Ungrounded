@@ -1005,18 +1005,18 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Besloten Batango (Jordi, 22 dec, letterlijk):** "fruit vampire en contrary/unaware, akkoord verder, maar nog wat meer status moves". Ronde 2 staat zo in de ROM en de battle sim: Fruit Vampire (veld vergroot naar 13 letters), Contrary / Unaware, de rest zoals voorgesteld (ook overdag/'s nachts), EXP 179, EV HP 2 (Claude). Extra statusmoves (keuze Claude): lv 1 Confuse Ray, 36 Yawn, 41 Eerie Impulse, 55 Strength Sap. **Batango is compleet** (geen `// VOORLOPIG`).
 - **Open:** niets, allebei compleet.
 
-### Bibuilder (Bibarel-evolutie, bouwvakker-bever; Water/Fighting)
+### Bibuilder (Bibarel-evolutie, bouwvakker-bever; Water/Fighting) — helemaal compleet
 - **Al besloten (23–24 nov, `sprites/bibarel_evo/SPEC.md`):** "druk baasje, heel hard aan het werk, zoals echte bevers"; helm en tuinbroek zijn vacht, geknaagde stam als potlood, pylonstaart.
 - **Lore (Jordi, 21 dec, letterlijk):** "Lore is dat Bibuilder de voorman is in hele groepen van Bibarels en dat hij ontzettend goed is in het regelen van de bouw en ervoor zorgt dat het altijd perfect lukt".
 - **Gekozen (Jordi, 21 dec, letterlijk):** "Overal A met Demolition" (op het voorstel van Claude). In de ROM en de battle sim:
-  - Categorie Builder (Foreman past misschien beter bij de lore, Jordi kiest). Pokédex naar de lore: "The foreman of whole groups of Bibarel. It runs the building work so well that every dam turns out perfectly." (vervangt Pokédex A, die de lore tegensprak).
+  - Categorie Foreman (Jordi, 22 dec; eerst Builder). Pokédex naar de lore: "The foreman of whole groups of Bibarel. It runs the building work so well that every dam turns out perfectly." (vervangt Pokédex A, die de lore tegensprak).
   - Stats 95/115/85/55/80/75 (505; HP/Atk/Def/SpA/SpD/Spe), EV Attack 3.
   - Abilities Foundation / Unaware. **Foundation** (nieuw, `ABILITY_FOUNDATION`): bij elke binnenkomst ligt de eerste laag van zijn Beaver Dam er al (+1 Defense en Sp. Def; de dam breekt ook gewoon als hij flauwvalt).
   - Evolutie: Bibarel gebruikt 10× Beaver Dam en gaat dan een level omhoog (geen minimumlevel; Bibarel leert de move op lv 15).
   - **Demolition** (nieuw, signature; Water, fysiek, 60, 100%, 10 PP, geen contact): +30 power per laag van zijn eigen dam (max. 150); daarna zijn de lagen en hun bonus weg en komt er geen vloed meer. Zonder dam gewoon 60. Lagen van Stockpile tellen niet. Raakt hij niet, dan is de dam ook weg (zoals Spit Up).
   - Water 1/Field, 50% vrouwelijk, 1,6 m / 95,0 kg; catch rate 45, EXP 253, Medium Fast, 15 cycli (technische velden: Claude).
-- **Animatie Demolition r1** (`docs/concept/moves/demolition/r1/`): zijn dam (1–3 lagen) staat er, hij slaat hem in twee klappen kapot, de stammen vliegen tollend op het doelwit met water erachteraan; bij drie lagen een hele vloedgolf. Wacht op Jordi.
-- **Voorstel learnset, TM's en egg moves (Claude, 21 dec; open).** Bibarel-moves op hetzelfde level, nieuw = *schuin*:
+- **Animatie Demolition r1** (`docs/concept/moves/demolition/r1/`): zijn dam (1–3 lagen) staat er, hij slaat hem in twee klappen kapot, de stammen vliegen tollend op het doelwit met water erachteraan; bij drie lagen een hele vloedgolf. Goedgekeurd (Jordi, 22 dec: "Alles goed, Foreman").
+- **Learnset, TM's en egg moves (goedgekeurd, Jordi, 22 dec: "Alles goed, Foreman"; in de ROM en de battle sim).** Bibarel-moves op hetzelfde level, nieuw = *schuin*:
   - Evolutie *Demolition*; lv 1 *Demolition*, Beaver Dam, Water Gun, Aqua Jet, *Rock Smash*, Tackle, Growl; 5 Defense Curl; 9 Rollout; 13 Headbutt; 18 Taunt; 23 Yawn; *26 Brick Break*; 28 Crunch; *31 Liquidation*; 33 Take Down; 38 Super Fang; *40 Body Press*; 43 Swords Dance; *46 Hammer Arm*; 48 Amnesia; *50 Wood Hammer*; 53 Superpower; *56 Wave Crash*; 58 Curse.
   - TM's: alles van Bibarel, plus Brick Break, Bulk Up, Rock Tomb, Drain Punch, Close Combat, Earthquake, High Horsepower, Knock Off, Wood Hammer, Focus Blast.
   - Egg moves: geen eigen; uit het ei komt Bidoof.
@@ -1065,6 +1065,22 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Evolutie C: Hitmontop levelt op een plek met muziek ("op bepaalde plekken van de wereld"); kan pas als die gebieden er zijn.
   - Learnset: 0 en 1 Batucada; 1 Teeter Dance, Triple Kick, Tackle, Feint, Helping Hand, Focus Energy, Fake Out; 4 Quick Attack; 8 Gyro Ball; 12 Detect; 16 Rapid Spin; 21 Wide Guard, Quick Guard; 24 Sucker Punch; 28 Agility; 32 Dig; 36 Close Combat; 40 Counter; 44 Endeavor (tot hier gelijk aan Hitmontop); 48 Encore; 52 Drill Run; 56 Swords Dance; 60 Uproar; 64 Victory Dance.
 - **Open:** animatie Batucada r1, Pokédex, categorie, stats, evolutie, maten, learnset, TM's, egg moves.
+
+### Silicobra-lijn (Uyuni; Silicobra (regional) → Salticonda; Ground/Electric → Ground/Electric)
+- **Al besloten (3–5 nov, `sprites/silicobra_uyuni/ONTWERP.md`, `sprites/salticonda/SPEC.md`):** Ground/Electric; loom en traag, "Wat meer een wall"; Salticonda: "Ik wil er echt een bulky wall van maken, goede def en HP stat", "een Runerigus idee", opgerold als zoutkegel. Ability (Jordi, 5 nov): "hij mag best erg sterk zijn, maar dan wel erg defensief. Dus dat zout het vriespunt van water verlaagt, dan wordt ijs dus ook water en water laadt hem op. Dus we kunnen prima een ijs/water immuniteit geven en daar iets aan verbinden toch?"
+- **Stats Silicobra (Jordi, 22 dec, letterlijk):** "ik weet niet de originele stats, maar ik wil een beetje defensief". De originele zijn dat al, dus overgenomen: **52/57/75/35/50/46** (HP/Atk/Def/SpA/SpD/Spe, 315). In de ROM.
+- **Technische velden (Claude, 22 dec, gelijk aan Silicobra en Sandaconda, zoals bij officiële regional forms):** catch rate 255 / 120, EXP 63 / 179, EV Defense 1 / 2, Medium Fast, Field/Dragon, 20 cycli, 50% vrouwelijk. In de ROM.
+- **Uitgangspunt in de repo:** Silicobra evolueert op lv 32; Sandaconda 72/107/125/65/70/71 (510); allebei Sand Spit / Shed Skin; 2,2 m / 7,6 kg en 3,8 m / 65,5 kg.
+- **Ground/Electric verdedigend (uit `types_info.h`):** zwak voor Ground, Water, Grass, Ice en Cosmic; met de ability blijven Ground, Grass en Cosmic over. Immuun voor Electric; resisteert Poison, Rock, Flying en Steel.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open):**
+  - Nieuwe ability (hele lijn): immuun voor Ice en Water; zo'n aanval heelt 1/4 van zijn HP en laadt hem op (zijn volgende Electric-aanval ×2, zoals Charge). Naam A "Brine Battery", B "Brine Cell", C "Road Salt".
+  - Tweede ability: A Shed Skin (zoals het origineel; de zoutkorst laat los), B Sturdy.
+  - Stats Salticonda: A 110/75/135/70/95/25 (510, fysieke wall), B 100/70/125/85/110/20 (510, gelijkmatiger en met meer Sp. Atk voor de opgeladen Electric-aanval).
+  - Evolutie: A lv 32 (zoals Silicobra bij ons), B level-up op de zoutvlakte (kan pas als dat gebied er is).
+  - Categorie: A "Salt Snake" / "Salt Cone", B "Brine Snake" / "Battery".
+  - Maten: Silicobra 2,2 m / 10,0 kg, Salticonda 3,8 m / 90,0 kg (zelfde lengte als het origineel, zwaarder door het zout).
+  - Signature move: A geen (de ability is al eigen), B **Brine Spray** (Ground, special, 70, 100%, 10 PP): spuit pekel uit zijn neusgaten; de volgende Electric-aanval op dat doel doet dubbele schade, ook die van een partner.
+- **Open:** alles uit ronde 1, lore; daarna Pokédex, learnset, TM's, egg moves.
 
 ## Regional forms (besloten)
 - **Hitmontop: géén regional form, wel een nieuwe evolutie (capoeira), naam Hitmongroove** (Jordi, 7 nov) (Jordi, 5 nov: "zijn japanse naam is zelfs capoeira gebaseerd, dus we gaan hem alleen evolven"; Japans *Kapoerer*). De gewone Hitmontop blijft zoals hij is; hij krijgt een eigen, Braziliaans geïnspireerde evolutie die nog meer capoeira wordt. Hitmontop draait al op zijn kop (*pião de cabeça*), capoeira heeft ook de *ginga*, *bananeira*, *armada*, *negativa* en *meia lua*. **Zonder de rest van de Tyrogue-lijn.** Eerst alleen het ontwerp (Jordi, 5 nov: "ik wil puur naar design kijken, de rest komt daarna"). Richtingen in `IDEEEN.md` (5 nov): A mestre met berimbau (bananeira), B Besouro-kever (armada), C malandro (negativa). **Pose:** eenarmige handstand met V-split; **type Fighting/Ground** (Jordi 5 nov: "omdat die telkens aan de grond zit"; Dark past niet); ontwerp in `docs/concept/sprites/hitmontop_evo/SPEC.md`.

@@ -7783,3 +7783,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1710] - Mamallpa: Return to Earth zonder heal, rug iets lager
 - Jordi: "too much for return to earth, doe maar alleen de revive en geen heal. Mamallpa klein beetje naar beneden nog". Return to Earth geeft na een KO alleen nog een uitgeschakelde teamgenoot terug met 1/2 HP; is er geen, dan is het een gewone aanval. De rugsprite staat 4 pixels lager, zodat hij niet meer boven het tekstvak zweeft.
+
+### [v.0.0.1711] - Mamallpa: animatie en rug goedgekeurd
+- Jordi: "Ik bedoelde de rug, animatie is goed zo". Return to Earth r1 en de lagere rug zijn definitief; Mamallpa is af. Alleen documenten.

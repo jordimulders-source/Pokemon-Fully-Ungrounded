@@ -4,6 +4,7 @@ Invoer: grond (h,w,4) dekkend, boven (h,w,4) met doorzicht, dicht/boven-speler p
 import numpy as np, os
 from PIL import Image
 MAXT,MAXP,MAXM=1024-16,13,1024          # laatste 16 tegels zijn van de deuranimatie (DOOR_TILE_START_SIZE2)
+PROEF=0                                 # >0: zoveel volgordes proberen als de paletten niet passen
 W3=np.array([.30,.59,.11])**.5
 def _d(a,b): return (((a[:,None]-b[None])*W3)**2).sum(-1)
 def reduce15(cols,wt,n=15):
@@ -26,6 +27,17 @@ def paletten(T,cnt,n=MAXP,it=14,log=print):
         m=min((q for q in bak if len(q|s)<=15),key=lambda q:len(q|s)-len(q),default=None)
         if m is None: bak.append(set(s))
         else: m|=s
+    if len(bak)>n and PROEF:                                # beter inpakken: andere volgordes proberen
+        import random; r=random.Random(1); top=[s for s in uniek if not any(s<q for q in uniek)]
+        for _ in range(PROEF):
+            o=sorted(top,key=lambda s:-len(s)+r.random()*8); b=[]
+            for s in o:
+                m=min((q for q in b if len(q|s)<=15),key=lambda q:len(q|s)-len(q)+r.random()*.5,default=None)
+                if m is None: b.append(set(s))
+                else: m|=s
+                if len(b)>=len(bak): break
+            if len(b)<len(bak): bak=b
+            if len(bak)<=n: break
     vooraf=len(bak); P=[np.array(sorted(b)) for b in bak]
     alles,inv=np.unique(np.concatenate([u for u,_ in H]),axis=0,return_inverse=True); g=np.cumsum([0]+[len(u) for u,_ in H]); hist=np.zeros((len(H),len(alles)))
     for i,(u,k) in enumerate(H): hist[i,inv[g[i]:g[i+1]]]=k

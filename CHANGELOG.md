@@ -8105,3 +8105,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe omzetter (`tools/concept/kaarten/gba.py`): elke kaart blijft binnen 1024 tegels, 13 paletten en 1024 metatiles, en het beeld wordt uit die GBA-bestanden teruggelezen. De watervalstad van ronde 2 gebruikte nog 1478 tegels en 29 paletten.
 - Alle vier tijdelijk in de ROM gezet en in de emulator belopen (`emulator.png`); daarbij gevonden en opgelost: speler verdween achter daken, en een dichte zwarte poort. De kaarten staan niet in de ROM.
 - Huacasa hoort tussen natuur en andere ruïnes, nooit in een bewoonde stad (Jordi).
+
+### [v.0.0.1776] - Dembow v4: de beat voorop
+- `MUS_FU_DEMBOW` (616): riff, strijkers en percussie eruit; alleen de beat en een bas die op de klap zwijgt. Hardere tum, dubbele klap. Preview `fu_dembow_ritme_v4.mp3`.
+- Nieuwe tool `tools/grounded/ritme_profiel.py`: meet in een opname of het ritme boven de rest uitsteekt.
+
+### [v.0.0.1777] - TM-icoon van Cosmic netter
+- Jordi over de TM-iconen: "3e van boven is het netst, maar cosmic is wat slordiger dan de rest". De derde rij (originele schijf, schone rand) zat al in de ROM.
+- Het kleurverloop van Cosmic liep van wit naar bijna zwart; het is nu even zacht als bij de andere types, in donkerblauw. Alleen de TM/HM-kleuren, de typekleur zelf is gelijk. Varianten: `docs/concept/interface/menus_r1/tm_cosmic.png` (vierde = oud, zesde = nu in de ROM).

@@ -205,3 +205,8 @@ Alle drie: 0 wegvallende noten, 0 overlopen, geen fluit.
   synth-akkoorden · 1:11 lus. Eigen noten en akkoorden, alleen de klank van die tijd. Gevonden via zoekresultaten (de pagina's zelf zijn vanaf
   hier niet te openen): 95 bpm (AcousticBrainz, Jog.fm), dunne presetklanken uit Fruity Loops (Remezcla), om de vier maten een andere snare (Red Bull Music Academy),
   een timbalelijn over de dembow. De pizzicato, nylongitaar en strijkers zijn een keuze van Claude, niet uit die bronnen. Wacht op Jordi.
+- **Jordi over dembow v3 (22 dec):** "het kenmerkende dembow ritme is nu zelfs weg, je hebt allerlei andere dingen toegevoegd, maar het belangrijkste is dus die dembow
+  beat, die weg is en nog niet genoeg impact zou hebben, als die wel zou kloppen, kan je niet wat noten van dat nummer vinden die de bas tonen? of leidt het dan af".
+  Gemeten (`ritme_profiel.py`): de pa stak in v1 22 dB boven de rest uit, in v2/v3 9-10 dB; bas, riff en strijkers speelden precies op de pa → **Dembow v4** (616, `previews/fu_dembow_ritme_v4.mp3`): 0:00 alleen de beat ·
+  0:20 + een bas van drie eigen tonen die met de tum meespeelt en op de pa zwijgt, om de 4 maten een andere klap. Tum en pa ±35% sterker dan v1. Geen riff, strijkers of percussie.
+  De basnoten van "Yo Voy" niet overgenomen: leidt nu af van de beat, en we maken geen nummers na (regel bovenaan). Wacht op Jordi.

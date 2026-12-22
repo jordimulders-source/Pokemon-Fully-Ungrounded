@@ -7519,3 +7519,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1651] - DJ Rotom: voorstellen ronde 1
 - Uitgangspunt uit de repo, technische velden, zwaktes en voorstellen voor stats, abilities, eigen move Bass Drop, Key Item Boombox, learnset, TM's en Pokédex in `POKEMON.md` → DJ Rotom (open). Alleen documenten.
+
+### [v.0.0.1652] - Staryu-lijn (regional): ronde 1 in de ROM, voorstellen ronde 2
+- Jordi: "Akkoord, het zijn echte koekjes". In de ROM en de battle sim: Well-Baked Body / Natural Cure, Staryu 45/45/65/70/60/55 (340), Starmie 80/50/100/115/105/70 (520, HP/Atk/Def/SpA/SpD/Spe), evolutie met een Shiny Stone, categorie Cookie / Iced Cookie, maten en technische velden van het origineel.
+- Voorstellen voor Pokédex, learnsets en TM's in `POKEMON.md` → Staryu-lijn (open).

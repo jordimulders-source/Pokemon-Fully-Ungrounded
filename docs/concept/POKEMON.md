@@ -1181,7 +1181,15 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Maten: gelijk aan het origineel.
   - Signature move Starmie: A geen nieuwe; hij leert Decorate bij de evolutie (bestaat: Attack en Sp. Atk +2 voor het doel, dus voor een partner; alleen Alcremie leert die en die zit niet in de game). B **Sugar Rush** (Fairy, status, 10 PP): Sp. Atk en Speed +1 voor de gebruiker.
   - Advies: overal A.
-- **Open:** ronde 1 en de lore (Jordi); daarna Pokédex, learnsets en TM's.
+- **Gekozen (Jordi, 22 dec, letterlijk):** "Akkoord, het zijn echte koekjes" = overal A. In de ROM: Well-Baked Body / Natural Cure, stats A, Shiny Stone, Cookie / Iced Cookie, maten en technische velden van het origineel. Decorate volgt met de learnset.
+- **Voorstellen ronde 2 (Claude, 22 dec; keuze open):**
+  - Pokédex Staryu: "It is a real cookie, baked right through. / If one of its points breaks off, the / heat of its red core slowly bakes a / new one."
+  - Pokédex Starmie: "It is a real cookie, covered in icing / and sprinkles. It decorates others as / well, and those it has decorated fight / with renewed strength."
+  - Learnset Staryu: 1 Tackle, Harden · 4 Fairy Wind · 7 Rapid Spin · 8 Confuse Ray · 12 Sweet Scent · 16 Swift · 24 Psybeam · 28 Dazzling Gleam · 32 Light Screen · 36 Power Gem · 40 Psychic · 44 Mystical Fire · 48 Recover · 52 Misty Terrain · 56 Strange Steam (10 van de 16 ook bij de gewone Staryu; Mystical Fire en Strange Steam = de hitte en damp van een vers gebakken koekje).
+  - Learnset Starmie: 0 Decorate · 1 Decorate, Cosmic Power, Psyshock, Take Down, Tackle, Harden · 4 t/m 56 gelijk aan Staryu · 60 Future Sight.
+  - TM's beide: Calm Mind, Stored Power, Toxic, Hidden Power, Sunny Day, Light Screen, Reflect, Protect, Dazzling Gleam, Return, Psychic, Double Team, Facade, Secret Power, Rest, Flash Cannon, Substitute, Power Gem, Flash; alleen Starmie Hyper Beam, Trick Room.
+  - Geen egg moves (genderloos).
+- **Open:** ronde 2.
 
 ### Oddish-lijn (onderwater; Oddish → Gloom → Vileplume, regional; Water/Grass → Water/Fire → Water/Fire)
 - **Al besloten (9–21 nov, `sprites/oddish_regional/SPEC.md`):** Oddish Water/Grass, Gloom en Vileplume Water/Fire; Oddish = kelp ("oddish kelp klinkt goed"), voetjes zijn het hechtorgaan van de kelp; Gloom = minerale bol, de bron in wording; Vileplume = heetwaterbron omringd door anemonen; per diepte aangepast. Water/Fire: "Dat kunnen we wel wijsmaken toch, dat die onderwater leeft". Geen Bellossom-tak (Jordi, 9 nov).

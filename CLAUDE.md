@@ -167,7 +167,7 @@ Kort houden; details per soort in de SPEC's, oude lange versie in `docs/concept/
 - **Dustly-lijn (22 dec): begonnen**, vergeleken met de Toedscool- en Wiglett-lijn (`docs/lessen/TRAINERS.md` → Convergente soorten); voorstellen ronde 1 wachten op Jordi; nog niets in de ROM (`POKEMON.md` → Dustly-lijn).
 - **Lotad-lijn (gaucho, 22 dec): begonnen**, voorstellen ronde 1 (stats, abilities, evolutie, signature Malambo, categorie, maten) en lore wachten op Jordi; nog niets in de ROM (`POKEMON.md` → Lotad-lijn).
 - **Oricorio-dansen (22 dec): begonnen**, voorstellen ronde 1 (stats, abilities, nectars, dansmoves) en lore wachten op Jordi; nog niets in de ROM (`POKEMON.md` → Oricorio-dansen).
-- **Staryu-lijn regional (22 dec): begonnen**, voorstellen ronde 1 (abilities, stats, evolutie, categorie, signature) en lore wachten op Jordi; nog niets in de ROM (`POKEMON.md` → Staryu-lijn).
+- **Staryu-lijn regional (22 dec):** echte koekjes (Jordi); stats, Well-Baked Body / Natural Cure, Shiny Stone, Cookie / Iced Cookie en technische velden in de ROM; ronde 2 (Pokédex, learnsets met Decorate, TM's) wacht op Jordi (`POKEMON.md` → Staryu-lijn).
 - **DJ Rotom (22 dec): begonnen**, voorstellen ronde 1 (stats, abilities, Bass Drop, Boombox-item, learnset, TM's, Pokédex) wachten op Jordi; nog niets in de ROM (`POKEMON.md` → DJ Rotom).
 - **Oddish-lijn regional (22 dec): begonnen**, voorstellen ronde 1 en de lore wachten op Jordi; nog niets in de ROM (`POKEMON.md` → Oddish-lijn).
 - **Pincurchin regional (22 dec): begonnen**, voorstellen ronde 1 (stats, abilities, signature, categorie, maten) en lore wachten op Jordi; nog niets in de ROM (`POKEMON.md` → Pincurchin (regional)).

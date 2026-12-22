@@ -3449,9 +3449,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Unknown"), // VOORLOPIG
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "The barrel hinders more than it helps,\n"
+            "so it stands still or rolls downhill.\n"
+            "All it wants is a peaceful life."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -3507,9 +3508,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Unknown"), // VOORLOPIG
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It gnawed its barrel into a kart. It\n"
+            "races across the entire map, hoping for\n"
+            "an invite from the Mushroom Kingdom."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,

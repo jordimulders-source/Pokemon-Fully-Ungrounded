@@ -7246,3 +7246,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe move Demolition (Water, fysiek, 60, 100%, 10 PP): sloopt zijn eigen dam, +30 power per laag. Tests in `test/battle/grounded/fu_demolition.c`.
 - Eigen animatie r1 (`data/battle_anim_scripts_fu_demolition.s`, `src/battle_anim_fu_demolition.c`), GIF's in `docs/concept/moves/demolition/r1/`.
 - In de game en de battle sim. Nog open: learnset en TM's (voorstel in `POKEMON.md` → Bibuilder).
+
+### [v.0.0.1591] - Capykart: Pole Position, lore en Pokédex van de Capybarrel-lijn
+- Jordi: "pole position". Nieuwe signature move Pole Position (Normal, fysiek, 55, 100%, 10 PP, +3 priority): gaat vóór Quick Attack en Extreme Speed en geeft Full Throttle +1. Test in `test/battle/grounded/fu_pole_position.c`.
+- Eigen animatie r1 (`data/battle_anim_scripts_fu_pole_position.s`, `src/battle_anim_fu_pole_position.c`, sprites uit `docs/concept/moves/pole_position/maak_gfx.py`): startlichten van rood naar groen, de kart (party-icoon) rijdt dwars door het doelwit, finishvlag. GIF's in `docs/concept/moves/pole_position/r1/`.
+- Lore van Jordi letterlijk in `POKEMON.md` → Capybarrel-lijn; Pokédexteksten van beide daaruit geschreven, in de ROM en de battle sim.
+- Nog open: categorie, overige abilities, stats, evolutie, egg group, maten, learnset, TM's, egg moves.

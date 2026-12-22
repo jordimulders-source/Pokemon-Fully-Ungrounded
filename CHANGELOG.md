@@ -7621,7 +7621,14 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe move Bartitsu (Fighting, fysiek, 80, 100%, 10 PP, `EFFECT_BARTITSU`): rekent met de hoogste Attack van gebruiker en doelwit, elk met zijn eigen Attack-stages. Eigen animatie r1 met de wandelstok (`docs/concept/moves/bartitsu/r1/`). Tests slagen.
 - Voorstellen ronde 2 (Pokédex, learnsets, TM's) in `POKEMON.md` → Mime-lijn (open).
 
-### [v.0.0.1672] - Staryu-lijn (regional) helemaal compleet
+### [v.0.0.1672] - Mime-lijn (regional): Pokédex, learnsets en TM's in de ROM
+- Jordi: "Mr Prime iets meer moves". Zes extra voor Mr. Prime: Coaching, Circle Throw, Slack Off (lv 1), Psycho Cut (54), Parting Shot (57), Swords Dance (64, ook TM).
+- Pokédex, learnsets en TM's van ronde 2 in de ROM en de battle sim; geen `// VOORLOPIG` meer. Egg moves lopen via Mime Jr.
+
+### [v.0.0.1673] - Jynx (regional): Oblivious / Forewarn
+- Jordi: "Oblivious" (in plaats van Punk Rock). In de ROM en de battle sim.
+
+### [v.0.0.1674] - Staryu-lijn (regional) helemaal compleet
 - Jordi: "Akkoord" op ronde 2. In de ROM en de battle sim: Pokédex, learnsets en TM's; geen `// VOORLOPIG` meer. Geen egg moves (genderloos).
 - Staryu: 1 Tackle, Harden · 4 Fairy Wind · 7 Rapid Spin · 8 Confuse Ray · 12 Sweet Scent · 16 Swift · 24 Psybeam · 28 Dazzling Gleam · 32 Light Screen · 36 Power Gem · 40 Psychic · 44 Mystical Fire · 48 Recover · 52 Misty Terrain · 56 Strange Steam.
 - Starmie: 0 Decorate · 1 Decorate, Cosmic Power, Psyshock, Take Down · verder gelijk aan Staryu · 60 Future Sight.

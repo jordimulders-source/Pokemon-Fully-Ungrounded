@@ -1387,7 +1387,8 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Ability in plaats van Punk Rock: A **Golden Voice** (nieuwe ability, zelfde effect: eigen geluidsmoves x1,3, geluidsmoves tegen haar x0,5), B Oblivious (van het origineel). Met Forewarn als tweede.
   - Learnset: 0 Siren Song · 1 Siren Song, Sweet Kiss, Lick, Pound, Copycat, Gust · 12 Disarming Voice · 16 Covet · 20 Sing · 24 Fake Tears · 28 Snarl · 34 Dazzling Gleam · 40 Lovely Kiss · 46 Nasty Plot · 52 Perish Song · 58 Moonblast.
   - TM's: Calm Mind, Stored Power, Toxic, Drain Punch, Hidden Power, Taunt, Hyper Beam, Light Screen, Protect, Rain Dance, Dazzling Gleam, Return, Psychic, Shadow Ball, Brick Break, Double Team, Reflect, Nasty Plot, Facade, Secret Power, Rest, Trick Room, Dark Pulse, Play Rough, Snarl, Tailwind, Energy Ball, Substitute, Focus Blast, Knock Off, Fake Out, Flash (die van Jynx zonder de Ice-moves, met Fairy, Dark en Tailwind erbij).
-- **Open:** ronde 2 en de animatie; uit ronde 1 (Jordi zei er niets over): categorie, maten, lore en Pokédex.
+- **Ability (Jordi, 22 dec, letterlijk):** "Oblivious". In de ROM en de battle sim: Oblivious / Forewarn, zoals het origineel.
+- **Open:** learnset en TM's van ronde 2 en de animatie; uit ronde 1 (Jordi zei er niets over): categorie, maten, lore en Pokédex.
 
 ### Pincurchin (regional; potloodzee-egel × zeemijn; Electric → Poison/Rock)
 - **Al besloten (9–23 nov; `sprites/pincurchin_regional/SPEC.md`):** "poison/rock"; "hij wordt hybride, lijkend op een soort onderwater mijn"; "blijft pincurchin, geen evolutie"; gladde staafjes als stekels, drie mijnhoorns, Pincurchins eigen gezicht. De gewone Pincurchin zit niet in de game. Geen nieuwe cry.
@@ -1432,7 +1433,9 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Learnset Mr. Mime: 0 Mach Punch · 1 Mach Punch, Jab, Detect, Quick Guard, Wide Guard, Pound, Copycat, Baton Pass, Encore · 12 Confusion · 16 Role Play · 20 Protect · 24 Feint · 28 Drain Punch · 32 Mimic · 36 Light Screen, Reflect, Safeguard · 38 Zen Headbutt · 40 Sucker Punch · 44 Bulk Up · 48 Counter · 52 Focus Punch.
   - Learnset Mr. Prime: 0 Bartitsu · 1 Bartitsu, After You, Helping Hand en alle lv 1-moves van Mr. Mime · 12 t/m 52 gelijk aan Mr. Mime · nieuw 46 Mirror Coat, 50 Smart Strike (stoot met de punt van zijn stok) en 60 Close Combat (dan laat hij zijn manieren toch even varen).
   - TM's beide: Calm Mind, Stored Power, Toxic, Drain Punch, Hidden Power, Sunny Day, Taunt, Light Screen, Protect, Rain Dance, Dazzling Gleam, Return, Psychic, Shadow Ball, Brick Break, Double Team, Reflect, Nasty Plot, Facade, Secret Power, Rest, Trick Room, Thunder Wave, Substitute, Baton Pass, Focus Blast, Fake Out, Flash (allemaal ook van de gewone Mr. Mime), nieuw Bulk Up, Close Combat, Knock Off, Rock Smash, Strength; alleen Mr. Prime Hyper Beam.
-- **Open:** ronde 2 en de animatie van Bartitsu (Jordi).
+- **Jordi (22 dec, letterlijk), op ronde 2:** "Mr Prime iets meer moves". Verder zei hij er niets over; ronde 2 is zo in de ROM en de battle sim gezet.
+- **Extra moves Mr. Prime (Claude, 22 dec):** 1 Coaching, Circle Throw (de worp uit het bartitsu), Slack Off (theepauze; Mr. Rime heeft die ook) · 54 Psycho Cut (haal met de stok) · 57 Parting Shot (een beleefd afscheid) · 64 Swords Dance (ook als TM). Totaal 35 verschillende moves, Mr. Mime 23. **Geen `// VOORLOPIG` meer.**
+- **Open:** de animatie van Bartitsu (Jordi).
 
 ### Solclipse (evolutie van Solrock, zonsverduistering; Rock/Cosmic)
 - **Al besloten (17 nov–20 dec, `IDEEEN.md` → Cosmic-lijnen, `sprites/solrock_evo/SPEC.md`, `COSMIC.md`):** Rock/Cosmic, zweeft. Jordi, 22 nov: "het gaat er vooral om dat Solrock echt een meteoor is die aan elkaar vast zit en dat deze nu veel meer losgaat, dus de stenen zijn echt los en zweven eromheen" · "Punten afbreken ook wel een goed idee, ouder en gehavender ook". Signature Totality (status, werkt als Reflect: supereffectief wordt neutraal, 5 beurten) zit in de code. Tegenhanger: Lunacrim (Lunatone, nog te bespreken).

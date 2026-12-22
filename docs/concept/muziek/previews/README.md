@@ -293,3 +293,6 @@ Lijn 1 en 3 sluiten af op de percussie zelf; climax op vast tempo met tonen op v
 
 ## fu_trio_r11_kaal_*.mp3: Realm Trio, Jordi's clips van ronde 11 kaal (22 dec)
 Percussie (vier lijnen, alleen charango) en climax (alleen strijkers) met de eerste toon 3 of 4 tellen.
+
+## fu_trio_p12_*.mp3 en fu_vs_trio_nieuw_p12.mp3: Realm Trio P ronde 12 (650, 22 dec)
+Percussie en climax op de goedgekeurde kale versies, elk eerst met weinig lagen en dan compleet; het hele nummer.

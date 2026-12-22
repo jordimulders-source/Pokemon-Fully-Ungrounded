@@ -106,3 +106,38 @@ Now draw the back sprite of the character you just made, with exactly the same h
 
 At most the same 15 flat colors, nearly black outline, hard-edged shading, no gradients, no anti-aliasing, pixels as large and chunky as in the attachment. Show only this character, enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no text.
 ```
+
+# Overworld (22 dec): De Koffer en De Jetlag
+Nieuw gesprek per personage, twee bijlagen: eerst `r2/bijlage_ow_v1.png` of `r2/bijlage_ow_m2.png`, dan `r2/bijlage_ow_stijl.png`. Loopframes maken we zelf uit de drie standen (alleen voeten 1 px).
+
+## De Koffer
+```
+Two images are attached. IMAGE 1 (one person, two large sprites) shows my own character: her battle sprite from the front and from behind. IMAGE 2 (six small sprites) shows two official Pokémon Emerald overworld people, enlarged 18 times, each from the front, from behind and from the side. Use image 2 ONLY as a reference for the GRAPHICS: size, pixel size, chibi proportions, outline, shading and the three viewing angles. Do not copy anything about those two people.
+
+Draw the overworld sprite of the character from IMAGE 1 with the graphics of image 2: three views of the SAME person, side by side on one baseline:
+1. facing down: straight front view, both eyes visible, symmetrical pose;
+2. facing up: straight back view, no face visible;
+3. facing left: pure side view, one eye visible.
+
+KEEP RECOGNIZABLE: blond hair, short on one side and with one long sharp point hanging down on the other side (in the front view the long point is on the viewer's left, in the back view on the viewer's right); the wide, stiff red cape with a few dark horizontal ridges; the two square cream shoulder pieces sticking out; one red leg and one cream leg (red on the viewer's left in the front view, on the viewer's right in the back view); red boots with tiny dark wheels.
+
+GRAPHICS (same as image 2): each view fits in a box of 16 pixels wide and 32 pixels tall; the figure is about 21 pixels tall and at most 16 pixels wide. The head with hair is more than half of the figure. Each eye is exactly 1 pixel wide and 2 pixels tall, no mouth, no nose. Standing still with both feet on the ground, arms at the sides, no Poké Ball. Very large, chunky pixels exactly like in image 2. Copy the colors from image 1, at most 15 colors, no gradients, no anti-aliasing. Show it enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no text.
+
+AVOID: realistic or tall proportions, finer pixels than in image 2, the running pose of image 1, details that do not fit.
+```
+
+## De Jetlag
+```
+Two images are attached. IMAGE 1 (one person, two large sprites) shows my own character: his battle sprite from the front and from behind. IMAGE 2 (six small sprites) shows two official Pokémon Emerald overworld people, enlarged 18 times, each from the front, from behind and from the side. Use image 2 ONLY as a reference for the GRAPHICS: size, pixel size, chibi proportions, outline, shading and the three viewing angles. Do not copy anything about those two people.
+
+Draw the overworld sprite of the character from IMAGE 1 with the graphics of image 2: three views of the SAME person, side by side on one baseline:
+1. facing down: straight front view, both eyes visible, symmetrical pose;
+2. facing up: straight back view, no face visible;
+3. facing left: pure side view, one eye visible.
+
+KEEP RECOGNIZABLE: the tall black flat-top hair that leans to one side; the hot pink sleep mask on his forehead with its band around the head; the gigantic puffy turquoise collar, wider than his shoulders, right under his chin; the cropped turquoise jacket; the very wide hot pink trousers; the white fluffy slippers. In all three views his hands are down, he is not yawning.
+
+GRAPHICS (same as image 2): each view fits in a box of 16 pixels wide and 32 pixels tall; the figure is about 23 pixels tall and at most 16 pixels wide. The head with hair is more than half of the figure. Each eye is exactly 1 pixel wide and 2 pixels tall, no mouth, no nose. Standing still with both feet on the ground, arms at the sides, no Poké Ball. Very large, chunky pixels exactly like in image 2. Copy the colors from image 1, at most 15 colors, no gradients, no anti-aliasing. Show it enlarged so every pixel is a clear square. Plain white background, no ground, no shadow, no text.
+
+AVOID: realistic or tall proportions, finer pixels than in image 2, the running pose of image 1, details that do not fit.
+```

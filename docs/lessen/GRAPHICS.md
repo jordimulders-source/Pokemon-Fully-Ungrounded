@@ -65,3 +65,4 @@ Lees vóór werk aan sprites, trainerfoto's, overworld-sprites, vormen of kleurv
 - **Trainers uit Gemini importeren (22 dec):** met Brendan/May als grafische bijlage tekent Gemini op een zuiver raster van 80×80; `docs/concept/sprites/protagonist/omzet.py` haalt dat terug en schrapt rijen/kolommen naar 64×64 (gezicht beschermd). Zonder bijlage was het raster 128×128 en ging het gezicht bij halveren verloren.
 - **`testrom.py` kent geen `--help`:** elk eerste argument is de uitmap en start meteen een volledige build.
 - **Protagonist is geen gym leader (Jordi, 22 dec):** "loud, exaggerated gym leader fashion" in de prompt gaf ontwerpen die hij wil houden, maar "dit [zijn] geen protags". Die promptzin dus alleen voor gym leaders; ronde 1 (gewone kleding) was weer te saai.
+- **Werpbewegingen (rug, 4 frames) alleen voor protagonisten en bondgenoten (Jordi, 22 dec);** andere trainers hebben front + overworld nodig.

@@ -8375,3 +8375,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1834] - De Koffer en De Jetlag worden kandidaat-gym leaders
 - Jordi: "ik wil deze ontwerpen wel behouden, al zijn dit geen protags", "al vind ik de dame meer dan de man". Voorstel voor haar type: Bug (gym 6). De protagonisten worden opnieuw ontworpen.
+
+### [v.0.0.1835] - Overworldprompts voor De Koffer en De Jetlag
+- Jordi: "we missen overworld, werp bewegingen alleen voor protags en allies"; De Koffer "past niet bij deze twee gyms" (Bug, Fire), "maar we bewaren het design". Prompts en bijlagen in `docs/concept/sprites/protagonist/`.

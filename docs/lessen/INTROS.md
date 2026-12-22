@@ -34,3 +34,9 @@ Lees vóór werk aan gevechtstransities, klasse-intro's of films. Opgesplitst ui
 - **Opening (22 dec, `src/data/fu_opening.h`):** landschappen van bestaande intro's zijn als film te hergebruiken door het bestand in `battle_transition.c` in te voegen en `sRI`/`VBlankCB_Realm` te delen; elke scène blijft een functie van `t` en wisselt op hele maten (112 bpm = 128 beelden per maat). Eén klein ding dat door alle scènes reist maakt er één verhaal van. Laden onder een effen kleur die bij de overgang past (licht, mist, water).
 - **Affiene blokken naast elkaar:** plek berekenen met `/ 256` (rondt naar het midden af), niet `>> 8`: anders bij sommige zooms een naad van een pixel.
 - **Overslaan testen:** ook drukken tijdens het laden, met een druk van 6 beelden (2 beelden vallen soms binnen een laadstap).
+- **Opening r2 (22 dec, `src/data/fu_opening.h`, `src/fu_opening_shots.c`, `tools/grounded/opening.py`):**
+  - Een aanvalsanimatie draait ook buiten een gevecht: gevechtsgeheugen klaarzetten, twee sprites maken, `LaunchBattleAnimation`, elk beeld `gAnimScriptCallback`. Sprite 0 moet een lege sprite zijn: de healthboxnummers staan op 0 en het script maakt "de healthbox" onzichtbaar (anders verdwijnt je eigen Pokémon).
+  - Snelle landschapswissels: het volgende beeld (64 KB videogeheugen) tijdens het vorige uitpakken in de heap en in één keer kopiëren; het bewegen in de VBlank zetten, dan hapert er niets. `compresSmol` crasht op 64 KB: in twee helften.
+  - Grote sprites raken op per beeldlijn (±1210 cycli; affine 64 breed = 138, dubbel vak = 266, gewoon = 64): dubbel vak alleen boven 100%, een straal op een BG-laag met venster.
+  - Knoppen tijdens het laden: in de VBlank lezen, anders wordt een korte druk gemist.
+  - Drie beeldvlakken los inzoomen kan in mode 4 met een klein ARM-lusje in IWRAM (`Opening_DrawSpan`), zolang elk vlak bol is.

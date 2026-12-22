@@ -7849,7 +7849,19 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi koos intro A: "hij hoeft maar 1 keer te herhalen en dan moeten de blazers wat meer euforisch zijn en hoger en dan begint de hoofd melodie".
 - Song 624: groove één keer herhaald, blazers in majeur (Bb–C–F–A7, tot F6), daarna 16 maten hoofdmelodie. 0 weggevallen noten.
 
-### [v.0.0.1725] - Altiplano: nieuwe mix (22 dec)
+### [v.0.0.1725] - Swablu-lijn (regional): compleet, met Storm Front
+- Jordi: "Trage special tank Altaria, rest akkoord. Lore gaat vooral in het verschil qua wolken met origineel. Bouw animatie van de move. Verder goed".
+- Swablu 60/30/60/55/75/45, Static / Fluffy, Static Bird; Altaria 100/60/105/115/105/55, Static / Levitate, Thunderhead (HP/Atk/Def/SpA/SpD/Spe).
+- Nieuwe move **Storm Front** (`MOVE_STORM_FRONT`, signature Altaria): Dragon, special, 80, 100%, 10 PP, daarna regen. Animatie r1 in `docs/concept/moves/storm_front/r1/`, test `test/battle/grounded/fu_storm_front.c`.
+- Swablu: 1 Peck · 1 Growl · 3 Thunder Shock · 6 Sing · 9 Charge · 12 Disarming Voice · 15 Mist · 18 Shock Wave · 21 Round · 24 Thunder Wave · 27 Refresh · 30 Air Slash · 33 Cotton Guard · 37 Discharge · 41 Safeguard · 45 Hurricane · 49 Thunder.
+- Altaria: 0 Storm Front · 1 Storm Front · 1 Cotton Guard · 1 Roost · 1 Thunder Shock · 1 Charge · 1 Sing · 1 Peck · 1 Growl · 12 Disarming Voice · 15 Mist · 18 Shock Wave · 21 Round · 24 Thunder Wave · 27 Refresh · 30 Air Slash · 34 Cotton Spore · 38 Discharge · 42 Hyper Voice · 46 Hurricane · 50 Dragon Pulse · 54 Thunder · 58 Perish Song · 64 Draco Meteor.
+- Pokédex, TM's en egg moves: `POKEMON.md` → Swablu-lijn. Game en battle sim.
+
+### [v.0.0.1726] - Negen Pokémon Centers in de eigen stijl
+- Jordi: "Zelf denk ik dat er in een eigen stijl veel meer potentie zit om buiten de lijntjes te kleuren. Maak eens een aantal pokemon centers. Paar kleiner, paar groter, verschillende ontwerpen."
+- Dorpje, Treinwagon, Missiepost, Hoogland, Paalwoning, Berghut, Schip, Grote stad, Bolgebouw (`docs/concept/kaarten/proto2/pokemon_centers.png`, `tools/concept/kaarten/centers.py`). Alleen beelden; Jordi legt ze aan een maat voor.
+
+### [v.0.0.1727] - Altiplano: nieuwe mix (22 dec)
 - Jordi: "Het klinkt best oké, maar soms komt er een gekke distortion in, plus sommige noten worden soms vals. Het moet zeker zo relaxed blijven klinken".
 - **Distortion:** het windgeluid (ruiskanaal) onder het middendeel (34–51 s) was laag gerommel, half zo sterk als de fluit; eruit.
 - **Vals:** de vibrato op lange fluittonen sloeg ±1 halve toon uit (gemeten; nu ±13 cent), de tweede zampoña speelde een F# die niet in de toonsoort zit (speelt nu akkoordtonen), en twee gitaarloopjes hadden een G# tegen een A-mineurakkoord.

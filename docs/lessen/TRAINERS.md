@@ -39,7 +39,7 @@ Lees vóór werk aan trainers, flags/vars, levelcurve of balans. Opgesplitst uit
 
 
 ## Regional forms: wat officieel gelijk blijft (gemeten 22 dec)
-Naslag, geen regel voor onze eigen vormen. 57 officiële vormen (Alola/Galar/Hisui/Paldea) uit de data van Pokémon Showdown; catch rate, groei, categorie en EV over 53 vormen uit onze repo.
+**Uitgangspunt voor alle regional forms die nog komen (Jordi, 22 dec: "noteer dit alvast voor de pokemon die er nog aan komen").** Technische velden (catch rate, groei, egg groups, man/vrouw, EXP) neemt Claude over van het origineel in de repo; types, stats, abilities, moves, categorie en maten bespreken. Vergelijk met onze eigen repo-waarden (Altaria is hier 540, Claydol 530), niet met de officiële. 57 officiële vormen (Alola/Galar/Hisui/Paldea) uit de data van Pokémon Showdown; catch rate, groei, categorie en EV over 53 vormen uit onze repo.
 - **Altijd gelijk:** stattotaal (57/57), egg groups, man/vrouw-verdeling, dexnummer, catch rate, groeisnelheid. Cry op één na (Slowpoke-Galar).
 - **Types:** altijd anders. 21 houden alle oude types en krijgen er een bij, 16 houden er een, 20 houden niets.
 - **Stats:** 21 van 57 exact dezelfde zes; de rest schuift binnen hetzelfde totaal.

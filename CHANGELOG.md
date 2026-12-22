@@ -7268,3 +7268,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1595] - Double Barrel is een balmove
 - Jordi: "artillery hoort dat wel te versterken toch?". Artillery versterkt Double Barrel nu (2x 60 wordt 2x 78); Bulletproof blokkeert hem. Test uitgebreid.
+
+### [v.0.0.1596] - Silicobra (regional) en Salticonda: technische velden en stats Silicobra
+- Jordi: "ok noteer dit alvast voor de pokemon die er nog aan komen en daarna kan je met silicobra beginnen, ik weet niet de originele stats, maar ik wil een beetje defensief".
+- Silicobra (regional) houdt de originele stats 52/57/75/35/50/46 (HP/Atk/Def/SpA/SpD/Spe): die zijn al defensief.
+- Technische velden gelijk aan Silicobra en Sandaconda: catch rate 255 / 120, EXP 63 / 179, EV Defense 1 / 2, Medium Fast, Field/Dragon, 20 cycli, 50% vrouwelijk. In de game en de battle sim.
+- Patroon van de officiële regional forms is het uitgangspunt voor alle vormen die nog komen (`docs/lessen/TRAINERS.md`, `TODO.md`).
+- Voorstellen ronde 1 in `POKEMON.md` → Silicobra-lijn (open).

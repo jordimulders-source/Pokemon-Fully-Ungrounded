@@ -8174,7 +8174,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Vergeleken: Blobble (146 tests nieuw kapot) en Moonkey met zijn echte stats (100 nieuw kapot) vielen af. Met de vaste statlijn slagen er 98 tests meer; falers van 219 naar 146.
 - `tools/grounded/proefpop.py` zet na een upstream-merge nieuwe Wobbuffet-tests om.
 
-### [v.0.0.1791] - Battle! Gang versie 3: basriff met korte kreten, geen melodie
+### [v.0.0.1791] - Proefkaart: discogrot
+- Jordi: "een disco cave, met disco lampen, ballen en wilde pokemon in dans themas". Grot met draaiende spiegelballen, schijnwerpers, lichtvlekken en een dansvloer waarop de wilde Pokémon zitten. Alle lichten zijn paletwissels (39 KB). In de emulator belopen; staat niet in de ROM.
+- Jordi over versie 1: "Vind het ook nog niet kleurrijk genoeg". Versie 2 geeft elke lichtvlek een eigen kleur en zet regenbooglicht op wanden, stalagmieten en kristallen. Wacht op Jordi.
+- Beeld, film en uitleg: `docs/concept/kaarten/disco/`. Scripts `disco.py` en `disco_rom.py`; `gba.py` kan paletten beter inpakken (`PROEF`).
+
+### [v.0.0.1792] - Battle! Gang versie 3: basriff met korte kreten, geen melodie
 - Jordi over versie 2: "nee het is elke keer hetzelfde, want nu doe je het weer 1 synth de hele melodie laten spelen"; "je wil bijna altijd hetzelfde idee nummer maken".
 - Nieuw nummer 648 `MUS_FU_VS_GANG_KRETEN` (`fu_sfeer.py gang4`): dezelfde beat, geen melodie. De basriff is het nummer, elk ander instrument roept hooguit drie noten per twee maten. Preview `fu_vs_gang_kreten_v3.mp3`.
 - Nieuwe controle `tools/grounded/lijn_check.py`: hoeveel van een nummer een enkel instrument een doorlopende lijn speelt (eerdere nummers 87-100%, dit nummer 11%).

@@ -1,0 +1,19 @@
+# Discogrot (proef, 22 dec)
+Jordi: "Ik had net iets raars bedacht en wil kijken of zoiets echt gaat werken, een disco cave, met disco lampen, ballen en wilde pokemon in dans themas". Over de eerste versie: "Vind het ook nog niet kleurrijk genoeg".
+
+**Uitkomst: het werkt op de GBA.** In de emulator belopen, met dansende Pokémon op de kaart en een wild gevecht. De kaart staat niet in de ROM; plek in de regio, naam en vindlijst zijn geen besluit.
+
+- **Beeld:** `discogrot.png` (hele kaart, één moment), `discogrot.mp4` (emulator).
+- **Techniek:** alle lichten zijn paletwissels, er bewegen geen tegels. Elk licht heeft een vaste plek in een palet; `palanim.bin` heeft 96 stappen van 4 frames (6,4 s, tel van 32 frames = 112 bpm). Kost 39 KB en vrijwel geen rekentijd.
+- **Budget:** 635 van 1008 tegels, 13 van 13 paletten, 618 van 1024 metatiles. **De paletten zijn vol:** nog een extra lichtkleur kan alleen als er ergens een af gaat.
+- **Kleurrijker (versie 2):** elke lichtvlek een eigen kleur, regenbooglicht langs de wanden en stalagmieten, kristallen in de rots, gloed om de dansvloer, fellere stralen.
+- **Geen stroboscoop:** kleuren vloeien in elkaar over, geen hard geflits (fotosensitiviteit).
+- **Keuzes van Claude (geen besluit):** de dansvloer; wilde Pokémon alleen op de dansvloer (de vloer is hier het hoge gras); lampjesslinger; twee zijkamers.
+- **Wild in de proef:** alle zeven Oricorio's, Spinda, Lotad en Lombre (gaucho), Hitmontop. Dansend op de kaart: de vier gewone Oricorio's, Spinda, Quaquaval. Onze eigen soorten hebben geen overworldsprite en kunnen dus alleen in gevechten verschijnen.
+- **Nog niet:** eigen muziek (de proef heeft de gewone testmuziek), gevechtsachtergrond, trainers.
+
+```
+python3 tools/concept/kaarten/disco.py
+python3.11 tools/concept/kaarten/disco_rom.py bouw <werkmap>
+python3.11 tools/concept/kaarten/disco_rom.py film <werkmap>
+```

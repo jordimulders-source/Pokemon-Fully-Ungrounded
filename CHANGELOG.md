@@ -7644,5 +7644,15 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Staryu: 1 Tackle, Harden · 4 Fairy Wind · 7 Rapid Spin · 8 Confuse Ray · 12 Sweet Scent · 16 Swift · 24 Psybeam · 28 Dazzling Gleam · 32 Light Screen · 36 Power Gem · 40 Psychic · 44 Mystical Fire · 48 Recover · 52 Misty Terrain · 56 Strange Steam.
 - Starmie: 0 Decorate · 1 Decorate, Cosmic Power, Psyshock, Take Down · verder gelijk aan Staryu · 60 Future Sight.
 
-### [v.0.0.1677] - Jynx (regional) helemaal compleet
+### [v.0.0.1677] - Oddish-lijn (onderwater) helemaal compleet
+- Jordi: "Eruption past goed". Pokédex, learnsets (Vileplume Eruption lv 64), TM's en egg moves definitief in de ROM en de battle sim, zoals voorgesteld in `POKEMON.md` → Oddish-lijn; Jordi mag nog wijzigen. Geen `// VOORLOPIG` meer.
+
+### [v.0.0.1678] - Regi-intro r2: symmetrische stippen
+- Jordi: "De rondjes zijn niet mooi symmetrisch, de sprite staat in een angle he". De patronen van Regiaqua en Regicosmo staan nu recht van voren: elke rij gespiegeld rond het midden van het scherm, rijen op gelijke afstand. Opnames `docs/concept/intros/regis/r2/`, vergelijking `voorbeeld.png` (r1: `voorbeeld_r1.png`).
+
+### [v.0.0.1679] - Baltoy-lijn (regional): Petrify in de ROM, learnsets en TM's voorgesteld
+- Jordi koos C: Petrify (signature Claydol (regional)) is Rock, special, 80, 100%, 10 PP, 30% kans op verlamming. Eigen animatie r1 (steen kruipt over het doelwit, grijs beeld, klap), van beide kanten opgenomen: `docs/concept/moves/petrify/r1/`.
+- Learnsets (voorlopig) en TM's van Baltoy en Claydol in de ROM en de battle sim; voorstel in `POKEMON.md` → Baltoy-lijn (open).
+
+### [v.0.0.1680] - Jynx (regional) helemaal compleet
 - Jordi: "Allemaal akkoord, zet maar in de ROM". Learnset, TM's (32), categorie Siren, 1,4 m / 32,0 kg en Pokédex in de ROM en de battle sim, geen `// VOORLOPIG` meer; animatie r1 van Siren Song goedgekeurd. Egg moves lopen via Smoochum.

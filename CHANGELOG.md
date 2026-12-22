@@ -7845,7 +7845,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi over G: "Beter. Alleen nu is de akkoordprogressie te veilig. De eerste lijn klopt, maar de rest is daarna net teveel hetzelfde voor de 3 lijnen erna (of noem je dat maten)".
 - Song 638 `MUS_FU_VS_TRIO_H` (`trio_theme.py h`): lijn 1 van het thema gelijk, lijn 2-4 nieuwe melodie en akkoorden (Am-F, Dm-Bb, C-D), middendeel in G-mineur, klimmende canon. 0 overlopen, piek 116/127. Preview `fu_vs_trio_nieuw_h.mp3`. Wacht op Jordi.
 
-### [v.0.0.1724] - Tas in de nieuwe stijl: raster met itemiconen
+### [v.0.0.1724] - Battle! Trainer, ronde 8: euforische blazers en de hoofdmelodie
+- Jordi koos intro A: "hij hoeft maar 1 keer te herhalen en dan moeten de blazers wat meer euforisch zijn en hoger en dan begint de hoofd melodie".
+- Song 624: groove één keer herhaald, blazers in majeur (Bb–C–F–A7, tot F6), daarna 16 maten hoofdmelodie. 0 weggevallen noten.
+
+### [v.0.0.1725] - Tas in de nieuwe stijl: raster met itemiconen
 - Jordi: "Oja verkeerd, alle 3 2" (Start 2, Tas 2, Team 2) en "Itemcategorie met l en r switchen als extra mogelijkheid zou lekker zijn ook".
 - **Raster van 6 x 3** met iconen en aantallen, vijf vakiconen bovenin, naam en omschrijving onderin. Bij TM's staan type, power, accuracy en PP er altijd bij.
 - **Bediening:** L/R wisselt van vak bij elke knoppeninstelling; links/rechts aan de rand van het raster doet dat ook. Select pakt een item op en zet het op het gekozen vakje, Start sorteert, B sluit (geen "Close bag"-regel meer).

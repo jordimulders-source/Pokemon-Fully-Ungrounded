@@ -1196,6 +1196,23 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Categorie: A Seaweed / Lava Lump / Sea Vent, B Kelp / Pillow Lava / Hot Spring.
   - Maten: zelfde lengte als het origineel; Gloom en Vileplume zwaarder: 5,4 / 28,0 / 32,0 kg.
   - Lore (voorstel, geen woorden van Jordi): Oddish leeft in koude, ondiepe kelpwouden en houdt zich met zijn voetjes aan de rotsen vast. Als hij groeit, zakt hij naar de diepzee en gaat bij een warme bron zitten; op Gloom's hoofd stollen de mineralen tot een brok, en hij kwijlt lava. Bij Vileplume is die brok opengebarsten tot een echte bron: de anemonen groeien op de warmte, en in de koude diepzee komt van alles op hem af.
+
+### Poliwag-lijn (Poliwag → Poliwhirl → Poliwrath, regional; hele lijn Ice/Poison)
+- **Al besloten (9–25 nov; volledig in `IDEEEN.md` → Ice/Poison-lijn en de SPEC's):** harlekijnpad (*Atelopus*), ijs met cinnaber (rood kwikerts), eindvorm Poliwrath, Politoed blijft gewoon, duidelijk anders dan Glimmora. Poliwhirl "wat slanker, scherper"; Poliwrath "iets meer een pad, dezelfde boze ogen als poliwrath", "iets meer gevechtspose".
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 40/50/40/40/40/90 (300), 65/65/65/50/50/90 (385), 90/95/95/70/90/70 (510); hele lijn Water Absorb / Swift Swim; lv 25 en Water Stone; Tadpole; 0,6 m / 12,4 kg, 1,0 m / 20,0 kg, 1,3 m / 54,0 kg.
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 255 / 120 / 45, EXP en EV's (Speed 1 / Speed 2 / Defense 3) zoals het origineel, Medium Slow, Water 1, 20 cycli, 50% vrouwelijk. Kiest Jordi stats A, dan bij Poliwrath EV Attack 3.
+- **Verdedigend (uit `types_info.h`):** ×2 van Fire, Ground, Rock, Steel en Psychic; ×½ van Grass, Ice, Poison, Bug, Fairy en Cosmic; Fighting neutraal.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open):**
+  - Abilities (hele lijn): A Poison Touch / Water Absorb (het gif zit op de huid; padden nemen water op door hun huid, en het origineel heeft hem ook); B nieuwe ability **Cinnabar** / Water Absorb (raakt een Fire-aanval hem, dan komt er kwikdamp vrij en is de aanvaller zwaar vergiftigd; de schade blijft gewoon). Toxic Debris bewust niet: dat is Glimmora's ability. Advies: A.
+  - Stats: Poliwag en Poliwhirl gelijk aan het origineel. Poliwrath: A 85/125/80/50/75/95 (510, snellere fysieke aanvaller, slanker dan het origineel), B precies het origineel. Advies: A.
+  - Evolutie: lv 25, daarna A Ice Stone (zoals het origineel met Water Stone), B lv 38. Advies: A.
+  - Categorie: A Tadpole / Harlequin / Harlequin, B hele lijn Tadpole. Advies: A.
+  - Maten: zelfde lengte als het origineel; 0,6 m / 13,0 kg, 1,0 m / 19,0 kg, 1,3 m / 50,0 kg.
+  - Signature Poliwrath: A **Quicksilver** (Poison, fysiek, 40, 100%, 20 PP, +1 priority, vuistmove, bij de evolutie; quicksilver = kwik; er is nog geen aanvallende Poison-move met prioriteit), B geen. Advies: A.
+- **Lore, voorstel (Claude, 22 dec; open):**
+  - Poliwag: leeft in ijskoude bergbeken en zuigt zich met zijn buik vast aan de stenen. Zo krijgt hij cinnaber binnen; door het ijs op zijn buik zie je de rode spiraal.
+  - Poliwhirl: het gif zweet door zijn huid naar buiten en bevriest meteen tot kristallen. Zijn felle kleuren waarschuwen; hij vlucht dus nooit.
+  - Poliwrath: heeft vuisten van bevroren gif. Hij hoeft maar zelden te vechten: wie hem kent, loopt om.
 - **Open:** alles van ronde 1 en de lore; daarna Pokédex, learnsets, TM's en egg moves.
 
 ### Solclipse (evolutie van Solrock, zonsverduistering; Rock/Cosmic)

@@ -8082,3 +8082,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1771] - Battle! Trainer goedgekeurd (ronde 15)
 - Jordi: "ik vind hem voor nu uitstekend". In de jukebox staat nu alleen deze versie, als "Battle! Trainer"; de afgevallen versie B is uit de lijst.
 - Of het de trainer- of de gym leader-battle wordt, is nog open. Jordi: "of het echt een trainer battle is of misschien gym leader, moet blijken nadat ik die meermaals gehoord heb, maar het is iig een geslaagde battle theme".
+
+### [v.0.0.1772] - Controle: werken alle moves, Pokémon en abilities?
+- Jordi: "werken alle moves, pokemon en abilities?"
+- Volledige testset gedraaid (6349 tests: 5494 geslaagd, 219 gefaald). De falers buiten de AI-groep nagelopen: vrijwel allemaal door onze eigen wijzigingen (types, power, uitgezette soorten; Wobbuffet is hier Psychic/Normal en dus immuun voor Ghost). De AI-groep is alleen vergeleken met `main` van vóór de sim-ronde (gelijk).
+- **Drie echte bugs, alle drie ook in de game, gerepareerd:**
+  - **Move relearner:** de lijst had 60 plekken zonder controle, maar Sunperor heeft 70 level-up moves en Mew/Arceus leren meer dan 60 TM's; dan werd er ander geheugen overschreven. Nu 130 plekken.
+  - **Rolling Thunder** raakte een doelwit achter Protect niet meer altijd (de code ontbrak) en kreeg schade van Spiky Shield. Dat bleef onopgemerkt omdat de tests Hitmonlee gebruikten, die uit de ROM is; ze gebruiken nu Hitmontop.
+  - **Totality** kon in doubles niet al zijn beelden laden; de eclips wordt nu opgeruimd vóór het schild verschijnt.
+- **Nieuwe tests:** elke soort in de ROM met elk van zijn abilities in gevecht (`fu_all_species.c`), en Derail, Full Steam en Petrify, die nog geen test hadden. De animaties van alle moves laden nu volledig in doubles. Acid Rain, Combination en Spinning Backfist worden weer echt getest.

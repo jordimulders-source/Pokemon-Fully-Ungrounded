@@ -883,9 +883,9 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Abilities Prankster / **Puppet Show** (precies als Parental Bond hier: tweede klap van 25%, alleen boven de halve HP; telt niet bij moves die al meerdere keren raken). In de ROM en de battle sim.
   - Signature **Twin Puppets** (Ghost, fysiek, 50 × 2, 100%, 10 PP, geen contact; in dubbelgevechten elk doelwit één keer). In de ROM en de battle sim; animatie r1 wacht op Jordi (`docs/concept/moves/twin_puppets/r1/`).
 - **Besloten (Jordi, 22 dec, letterlijk):** "Doe toch maar de B stats, voor de rest prima". In de ROM en de battle sim: **95/130/95/70/90/50** (HP/Atk/Def/SpA/SpD/Spe, 530, groot en traag), Puppeteer, Pokédex A, Banette evolueert op lv 42 met een Shuppet in het team, 1,8 m / 40,0 kg. Animatie Twin Puppets r1 opgevat als goedgekeurd ("voor de rest prima").
-- **Voorstel learnset (Claude, 22 dec; open):** 0 Twin Puppets · 1 Twin Puppets, Throat Chop · alles van Banette op dezelfde levels (1 Marionette, Dark Void, Magic Coat, Knock Off, Taunt, Thunder Wave, Tailwind, Encore, Screech, Night Shade, Spite · 16 Will-O-Wisp · 19 Shadow Sneak · 22 Hex · 26 Curse · 30 Shadow Ball · 32 Shadow Siphon · 33 Pain Split · 36 Role Play · 40 Sucker Punch · 44 Memento · 48 Trick · 52 Destiny Bond · 56 Phantom Force · 60 Grudge) · nieuw: 46 Topsy-Turvy, 50 Spirit Shackle (het doelwit kan niet wisselen), 54 Foul Play (gebruikt de Attack van het doelwit), 64 Poltergeist.
-- **Voorstel TM's (Claude, 22 dec; open):** precies die van Banette: Calm Mind, Toxic, Hidden Power, Sunny Day, Taunt, Hyper Beam, Protect, Rain Dance, Dazzling Gleam, Thunderbolt, Thunder, Return, Psychic, Shadow Ball, Double Team, Nasty Plot, Facade, Secret Power, Rest, Overkill, Trick Room, Dark Pulse, Shadow Siphon, Snarl, Charge Beam, Thunder Wave, Icy Wind, Will-O-Wisp, Hex, Substitute, Knock Off, Swords Dance, Jump Scare, Counterfeit Ball, Flash.
-- **Open:** learnset en TM's; egg moves lopen via Shuppet.
+- **Voorstel learnset (Claude, 22 dec; akkoord):** 0 Twin Puppets · 1 Twin Puppets, Throat Chop · alles van Banette op dezelfde levels (1 Marionette, Dark Void, Magic Coat, Knock Off, Taunt, Thunder Wave, Tailwind, Encore, Screech, Night Shade, Spite · 16 Will-O-Wisp · 19 Shadow Sneak · 22 Hex · 26 Curse · 30 Shadow Ball · 32 Shadow Siphon · 33 Pain Split · 36 Role Play · 40 Sucker Punch · 44 Memento · 48 Trick · 52 Destiny Bond · 56 Phantom Force · 60 Grudge) · nieuw: 46 Topsy-Turvy, 50 Spirit Shackle (het doelwit kan niet wisselen), 54 Foul Play (gebruikt de Attack van het doelwit), 64 Poltergeist.
+- **Voorstel TM's (Claude, 22 dec; akkoord):** precies die van Banette: Calm Mind, Toxic, Hidden Power, Sunny Day, Taunt, Hyper Beam, Protect, Rain Dance, Dazzling Gleam, Thunderbolt, Thunder, Return, Psychic, Shadow Ball, Double Team, Nasty Plot, Facade, Secret Power, Rest, Overkill, Trick Room, Dark Pulse, Shadow Siphon, Snarl, Charge Beam, Thunder Wave, Icy Wind, Will-O-Wisp, Hex, Substitute, Knock Off, Swords Dance, Jump Scare, Counterfeit Ball, Flash.
+- **Gekozen (Jordi, 22 dec, letterlijk):** "learnset en TM's akkoord". In de ROM en de battle sim; egg moves lopen via Shuppet. **Helemaal compleet** (geen `// VOORLOPIG`).
 
 ### Sunova (kosmische zonnebloem, evolutie van Sunflora; Grass → Grass → Grass/Cosmic) — helemaal compleet
 - **Al besloten (22 nov, `sprites/sunflora_evo/SPEC.md`):** waarom (Jordi): "sunflora heeft een evolutie nodig omdat het een van de allerzwakste pokemon is"; concept (Jordi, letterlijk): "het idee is dus dat Sunflora zo hard is gegaan op de fotosynthese dat die kosmische krachten heeft gekregen"; "hij is heel blij"; hij zweeft ("laten we hem maar zweven, dat is leuk").
@@ -1097,7 +1097,21 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Signature moves (alle drie 5 PP, 100% raak): Kunturay **Sunfall** (Fire, fysiek, 100, rekent ook als Flying, zoals Flying Press met twee types), Pumakay **Reclaim** (Grass, special, 90, plant Leech Seed op het doel; de natuur neemt terug wat van haar is), Yakuray **Undertow** (Ghost, special, 90, houdt het doel 4–5 beurten vast met schade per beurt, zoals Whirlpool).
   - Categorie: Upper World / Living World / Underworld.
   - Maten: Kunturay 3,6 m / 180 kg, Pumakay 2,2 m / 190 kg, Yakuray 9,5 m / 400 kg.
-- **Open:** ronde 1 en lore; daarna Pokédex, learnsets, TM's en animaties. Vindplaats en gevecht horen bij het verhaal en de kaarten, later.
+- **Jordi (22 dec, letterlijk), op ronde 1:** "Allemaal goede ideeën, bedenk ook lore. Pumakay is alleen wel nog aan de zwakke kanten denk ik door zn typing, hoe zouden we die nuttiger kunnen maken, de ability is eigenlijk growon die van Farigiraf". Gelezen als: de adviezen (stats A, Upper Realm, Lower Realm, Sunfall, Reclaim, Undertow, categorie, maten) akkoord; alleen Pumakay's ability (was: geen prioriteit, = Armor Tail) opnieuw.
+- **Voorstellen Pumakay's ability (Claude, 22 dec; open):**
+  - A **Living Realm**, nieuwe werking: tegenstanders kunnen hem en zijn partner nooit supereffectief raken (×2 en ×4 worden ×1); zijn resistenties blijven. Lijkt op Type Error (daar vervallen ook de resistenties en is zijn eigen aanval neutraal) en Totality (tijdelijk). Advies: A.
+  - B zet Grassy Terrain bij binnenkomst, en zolang dat ligt Defense en Sp. Def ×1,3; de zwaktes blijven.
+  - C één keer per gevecht: bij een KO komt hij terug met 1/3 HP.
+- **Lore, voorstel (Claude, 22 dec; open):**
+  - Samen: elk bewaakt zijn eigen wereld en ze komen elkaar nooit tegen. Worden ze op dezelfde plek gezien, dan is er iets grondig mis.
+  - Kunturay: leeft boven de wolken en landt bijna nooit; zweeft dagen zonder één vleugelslag. Vliegt hij over, dan zakken alle andere vogels: niemand vliegt boven hem. Verduistert rook de zon, dan stort hij zich brandend omlaag.
+  - Pumakay: loopt al rond zolang er land is; waar hij stapt groeit iets. Voelt de gedachten van alles wat op de grond leeft, dus ook elke boom die valt. Neemt precies terug wat er genomen is: een verlaten mijn is in één nacht bos.
+  - Yakuray: leeft in de diepste meren en ondergrondse rivieren. Eén kop waakt over de levenden, de andere over de doden; ze slapen nooit tegelijk. Zijn staart is al in de onderwereld. Niet kwaadaardig, maar wat hij mee omlaag neemt komt niet terug. Wordt een meer drooggelegd of vergiftigd, dan komt hij boven.
+- **Pokédex, voorstel (Claude, 22 dec; open):**
+  - Kunturay: "It glides above the clouds for days without a single wingbeat. When smoke hides the sun, it dives down in flames."
+  - Pumakay: "It feels the thoughts of all that lives on the land. Whatever is taken from nature, it takes back overnight."
+  - Yakuray: "One head watches over the living, the other over the dead. What it drags into the deep never returns."
+- **Open:** Pumakay's ability, lore en Pokédex; daarna bouwen (abilities, moves en animaties), learnsets en TM's. Vindplaats en gevecht horen bij het verhaal en de kaarten, later.
 
 ### Abra-lijn (Abra → Kadabra → Alakazam, regional; Dark → Dark/Psychic → Dark/Psychic)
 - **Al besloten (10–15 nov; volledig verder in dit document en in de SPEC's):** "wat natuurlijk oplichters zijn"; "Deze lijn is er erg goed in, maar moet ook duidelijk geniepig zijn, veel meer dan de originele"; Abra "puur dark type, is nog geen magiër, maar wil dit wel worden", "een soort van opossum die weinig hoop heeft, tot die evolved"; Kadabra "nog meer een apprentice"; Alakazam "echt een charlatan", één hand toont hij, de andere met de kaart achter zijn rug.
@@ -1111,7 +1125,45 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Categorie: A Drifter / Apprentice / Charlatan, B Street / Trickster / Swindler.
   - Maten: gelijk aan het origineel.
   - Signature move Alakazam: A **Sleight of Hand** (Dark, special, 80, 100%, 10 PP, bij de evolutie; raakt de laagste van Defense en Sp. Def van het doel: hij toont één hand en slaat toe met de andere), B geen.
-- **Open:** ronde 1 en lore; daarna Pokédex, learnsets, TM's en egg moves.
+- **Lore en keuzes (Jordi, 22 dec, letterlijk):** "Nieuwe ability is niet nodig, gewoon trickster vanaf Kadabra. Abra is een arme sloeber die op straat ligt en nog niet veel talent heeft. Speelt fainted om ervoor te zorgen dat die niet aangevallen wordt. Kadabra heeft psychische krachten gekregen en is een goochelaar geworden. Licht nog geen mensen actief op, maar is wel gewoon een illusionist. Alakazam is echt een oplichter geworden, houdt iedereen voor de gek en is amper te spotten. Signature move moet iets met kaarten zijn"
+- **Voorstellen ronde 2 (Claude, 22 dec; keuze open):**
+  - "trickster": er is geen ability met die naam in de game; gevraagd wat Jordi bedoelt (Prankster, Magician, of de categorie Trickster).
+  - Tweede ability vanaf Kadabra: A Illusion (bestaat; vermomt zich als een teamgenoot), B Magic Guard. Abra: A Run Away / Magic Guard, B Pickpocket / Magic Guard.
+  - Signature Alakazam: A **Pick a Card** (Dark, special, 80, 100%, 10 PP; trekt elke keer een kaart: harten heelt de helft van de schade, schoppen is altijd een voltreffer, klaver verwart, ruiten verlaagt Sp. Def 1 stap); B **Card Trick** (Dark, special, 80, 100%, 10 PP; twee kaarten, raakt de laagste van Defense en Sp. Def).
+  - Pokédex Abra: "It lives on the street without much / talent to speak of. It plays dead so / that nothing bothers to attack it."
+  - Pokédex Kadabra: "Once its psychic powers awakened, it / became a stage magician. It performs / illusions, but swindles no one yet."
+  - Pokédex Alakazam: "It swindles everyone it meets with its / cards and illusions. Few people have / ever managed to spot one."
+- **Open:** ronde 2; stats, evolutie, categorie en maten van ronde 1 (Jordi zei er niets over); daarna learnsets, TM's en egg moves.
+
+### Lotad-lijn (gaucho; Lotad → Lombre → Ludicolo, regional; Ground → Ground/Fighting → Ground/Fighting)
+- **Al besloten (9–26 nov, `sprites/lotad_regional/SPEC.md`; Jordi, letterlijk):** "een plant die gaucho is, geen kleding, geen accessoires" · "nee geen vierde fase" · "Gras en water gaat eruit" · "lombre en ludicolo zijn ground/fight" · Lombre "rechtop is prima want hij wordt fighting", ogen "zoals lombre maar dan wat bozer" · Ludicolo: "Waar lombre wat meer boos is, is deze heel comfortabel".
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 45/30/40/45/55/25 (240), 70/70/60/60/70/50 (380), 90/90/70/80/100/70 (500); Lotad en Lombre Rain Dish / Swift Swim / Own Tempo, Ludicolo Rain Dish / Dancer / Water Compaction; lv 14 en Water Stone; 0,5 m / 2,6 kg, 1,2 m / 32,5 kg, 1,5 m / 55,0 kg; Water Weed / Jolly / Carefree. Signature-achtige dansmove van Ludicolo: Aqua Step bij de evolutie.
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 255 / 120 / 45, EXP 44 / 119 / 240, Medium Slow, Water 1/Grass, 15 cycli, 50% vrouwelijk.
+- **Verdedigend (uit `types_info.h`):** Lotad (Ground) zwak voor Water, Grass en Ice. Lombre en Ludicolo: zwak voor Water, Grass, Ice, Flying, Psychic en Fairy; Rock ×¼, Poison, Bug en Dark ×½, immuun voor Electric.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open, advies overal A):**
+  - Stats: A Lotad 50/45/45/25/50/25 (240), Lombre 75/95/70/35/60/45 (380), Ludicolo 100/120/95/40/80/65 (500, stevige fysieke beuker); B Lotad 40/50/35/25/45/45 (240), Lombre 65/95/55/35/55/75 (380), Ludicolo 80/125/75/40/75/105 (500, snelle fysieke danser).
+  - Abilities: A Lotad en Lombre Own Tempo / Intimidate → Ludicolo Dancer / Intimidate; B Own Tempo / Guts → Dancer / Guts.
+  - Evolutie: lv 14 zoals het origineel, daarna A Sun Stone, B lv 34.
+  - Signature Ludicolo: A **Malambo** (Ground, fysiek, 80, 100%, 10 PP, dansmove, bij de evolutie; verhoogt zijn Speed 1 stap), naar de stampdans van de gaucho's; tegenhanger van Aqua Step; B geen.
+  - Categorie: A Pampas Weed / Hothead / Laid-Back, B Ranch Hand / Brawler / Gaucho.
+  - Maten: zelfde lengte als het origineel, zwaarder: 4,0 / 40,0 / 75,0 kg.
+  - Lore (voorstel, geen woorden van Jordi): Lotad groeit op de droge pampa in plaats van in vijvers en schuilt onder zijn eigen blad voor de zon. Lombre zoekt met iedereen ruzie. Ludicolo heeft niets meer te bewijzen en beslecht ruzies met een stampdans.
+- **Open:** alles van ronde 1 en de lore; daarna EV's (naar de gekozen stats), Pokédex, learnsets, TM's en egg moves.
+
+### Staryu-lijn (Staryu → Starmie, regional; Fairy → Fairy/Psychic)
+- **Al besloten (27 nov; `sprites/staryu_regional/SPEC.md`):** koekjes: Staryu is een chocolate chip-koekje, Starmie een versierd koekje ("en staryu kan dan bijv chocolate chip zijn en starmie allerlei versieringen"); "fairy staryu en fairy/psychic starmie doen we". Serieus of grap staat nog open ("serieus/grap geen idee"). Geen nieuwe cries.
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 30/45/55/70/55/85 (340) en 60/60/85/115/85/115 (520); Natural Cure / Volt Absorb en Natural Cure / Electromorphosis; Water Stone; categorie Star Shape / Mysterious; 0,8 m / 34,5 kg en 1,1 m / 80,0 kg.
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 225 / 60, EXP 68 / 182, EV Speed 1 / 2, Slow, Water 3, 20 cycli, genderloos (dus geen egg moves).
+- **Verdedigend (uit `types_info.h`):** Staryu (Fairy) zwak voor Poison, Steel en Cosmic; resisteert Fighting, Bug en Dark; immuun voor Dragon. Starmie (Fairy/Psychic) zwak voor Poison, Steel, Ghost en Cosmic; resisteert Psychic, Fighting ×0,25; immuun voor Dragon.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open):**
+  - Abilities (hele lijn): A Well-Baked Body / Natural Cure (Well-Baked Body: immuun voor Fire en Defense +2 als hij door Fire geraakt wordt; Baltoy en Claydol hebben die nu ook), B Sweet Veil / Natural Cure (het eigen team kan niet in slaap vallen).
+  - Stats: A Staryu 45/45/65/70/60/55 (340), Starmie 80/50/100/115/105/70 (520): trager en steviger dan het origineel, zelfde Sp. Atk; B precies de stats van het origineel (snelle special sweeper).
+  - Evolutie: A Shiny Stone, B Water Stone (zoals het origineel).
+  - Categorie: A Cookie / Iced Cookie, B Star Shape / Mysterious (zoals het origineel).
+  - Maten: gelijk aan het origineel.
+  - Signature move Starmie: A geen nieuwe; hij leert Decorate bij de evolutie (bestaat: Attack en Sp. Atk +2 voor het doel, dus voor een partner; alleen Alcremie leert die en die zit niet in de game). B **Sugar Rush** (Fairy, status, 10 PP): Sp. Atk en Speed +1 voor de gebruiker.
+  - Advies: overal A.
+- **Open:** ronde 1 en de lore (Jordi); daarna Pokédex, learnsets en TM's.
 
 ### Solclipse (evolutie van Solrock, zonsverduistering; Rock/Cosmic)
 - **Al besloten (17 nov–20 dec, `IDEEEN.md` → Cosmic-lijnen, `sprites/solrock_evo/SPEC.md`, `COSMIC.md`):** Rock/Cosmic, zweeft. Jordi, 22 nov: "het gaat er vooral om dat Solrock echt een meteoor is die aan elkaar vast zit en dat deze nu veel meer losgaat, dus de stenen zijn echt los en zweven eromheen" · "Punten afbreken ook wel een goed idee, ouder en gehavender ook". Signature Totality (status, werkt als Reflect: supereffectief wordt neutraal, 5 beurten) zit in de code. Tegenhanger: Lunacrim (Lunatone, nog te bespreken).

@@ -52,7 +52,7 @@ kracht w = volume x velocity; zegt niets over hoe hard de sample zelf is).
 (Automatische meting: de aanwezigheid van een tweede melodie onderschat hij, bijvoorbeeld bij Super-Ancient en Champion die op
 0 uitkomen; de voorbeelden hierboven zijn uit de partituur gelezen. Bij Mamallpa telt het zampoña-patroon mee als tweede stem.)
 
-## Voorstel voor de volgende poging (nog niet besproken met Jordi)
+## Voorstel voor de volgende poging (Jordi, 22 dec: "Ik denk dat je analyse klopt ja")
 - Eerst twee of drie partijen schrijven die elk los te zingen zijn, dan pas instrumenten kiezen; geen partij verdubbelen.
 - Tweede melodie minstens 85% van de kracht van de eerste, ander ritme, ander register.
 - Bas eigen riff, los van de ritmegitaar; gitaar een eigen riff of een melodie, geen doorlopende grondtoon.

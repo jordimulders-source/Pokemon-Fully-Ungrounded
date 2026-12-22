@@ -569,6 +569,7 @@
 #define MUS_FU_VS_TRIO_A             630 // Fully Ungrounded: Battle! Realm Trio, nieuwe poging A: goedgekeurde intro + riff/antwoord, E-mineur (tools/grounded/trio_theme.py)
 #define MUS_FU_VS_TRIO_B             631 // Fully Ungrounded: Battle! Realm Trio, nieuwe poging B: tinku in 12/8, A-mineur (tools/grounded/trio_theme.py)
 #define MUS_FU_VS_TRIO_C             632 // Fully Ungrounded: Battle! Realm Trio, nieuwe poging C: zwaar en breed, D-mineur (tools/grounded/trio_theme.py)
+#define MUS_FU_VS_TRIO_KERN          633 // Fully Ungrounded: Realm Trio, kern: losse partijen en samen (tools/grounded/trio_theme.py)
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

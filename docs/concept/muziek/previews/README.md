@@ -162,3 +162,7 @@ een octaaf hoger · 57 s loop. Details: `docs/concept/MUZIEK.md` (Realm Trio sch
   riff met zes slagen tegen vier, dan koor + hoorn · 51 s zampoña's, dan strijkers · 63 s thema een octaaf hoger · 76 s loop.
 - **C** (632, D-mineur, 168 bpm): 0 s nieuwe intro · 13 s thema als koperblok · 24 s twin-gitaar · 36 s licht deel (zampoña's, dan strijkers)
   · 47 s riff + koor · 53 s thema een octaaf hoger · 64 s loop.
+
+## fu_vs_trio_kern*.mp3: Realm Trio, kern (633, 22 dec)
+Losse partijen (1 melodie gitaar, 2 melodie zampoña's, 3 bas, 4 pauken + gitaarstoten) en 5 samen: 0 s alles samen · 12 s
+zonder leidende melodie · 24 s omgewisselde melodieën.

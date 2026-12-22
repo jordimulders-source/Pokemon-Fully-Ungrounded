@@ -8267,3 +8267,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1810] - Discogrot: optioneel, rond gym 3-4
 - Jordi: "en dit wordt een optioneele"; "ja zat zelf meer te denken aan rond gym 3-4". Vastgelegd in `MAPPING.md`. Precieze plek nog open; voorstel Claude: zijingang aan de Hoge pas (terugweg na gym 3).
+
+### [v.0.0.1811] - Realm Trio-thema: versie P ronde 5 (22 dec)
+- Song 650: climax opnieuw opgebouwd vanaf de goedgekeurde kale melodie, versnellende drums aan het eind van elke helft, percussiestuk als galop (bombo, caixa, toms) in twee versies. Previews `fu_trio_p5_*`. Wacht op Jordi.

@@ -8202,3 +8202,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi over versie 3: "het is nog steeds erg vlak en kalm, plus het heeft geen intro"; "kijk ook vooral hoe andere muziek uit emerald het doet, want daar heb je dat eigenlijk nooit, dat gevoel".
 - Nieuw nummer 649 `MUS_FU_VS_GANG_AANVAL` (`fu_sfeer.py gang5`, 112 bpm): intro zonder beat met loopjes en klappen, daarna de goedgekeurde beat met een motor die nooit stopt, driestemmig koper tegen strijkers en een climax die elke maat klimt. Preview `fu_vs_gang_aanval_v4.mp3`.
 - Nieuwe tool `tools/grounded/steun_studie.py`: hoe sterk de andere instrumenten het instrument op de voorgrond steunen, gemeten naast Emerald.
+
+### [v.0.0.1797] - Move relearner op één scherm
+- Jordi: "ja en maak lekker intuitief, handig". Links de moves die de Pokémon kan leren, rechts de vier die hij kent, onderin type, categorie, power, accuracy, PP en uitleg (`src/move_relearner.c`).
+- A kiest een move, nog een keer A vervangt er een; heeft hij een vrije plek, dan leert hij hem meteen. Onderin staat oud tegenover nieuw (groen/rood). Alle ja/nee-vragen en "1, 2, and... Poof!" zijn uit dit scherm.
+- Kun je de oude move hier niet terughalen, dan staat er in rood "Gone for good if replaced!".
+- L/R wisselt van bron: Level en de TM's die in je tas zitten (`P_TM_MOVES_RELEARNER` aan). Select sorteert: Newest, Power, Type, A-Z. Links/rechts bladert per zes.
+- De NPC (`Common_EventScript_MoveRelearner`): Pokémon kiezen, alles op één scherm (ook Egg en Tutor), daarna meteen de volgende; het keuzemenu vooraf is weg.
+- Contestgegevens staan niet meer in dit scherm; oude vensters en teksten opgeruimd.
+- In de emulator getest: via het statusscherm, via de NPC uit de pc en uit het team, vrije plek, lege lijst, sorteren, waarschuwing, sluiten. Beeld: `docs/concept/interface/menus_r1/relearner_in_de_game.png`.

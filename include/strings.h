@@ -547,24 +547,6 @@ extern const u8 BattleFrontier_Lounge7_Text_FirePunchDesc[];
 
 extern const u8 gText_YourPartnerHasRetired[];
 
-extern const u8 gText_MoveRelearnerPkmnLearnedMove[];
-extern const u8 gText_MoveRelearnerPkmnTryingToLearnMove[];
-extern const u8 gText_MoveRelearnerWhichMoveToForget[];
-extern const u8 gText_MoveRelearnerStopTryingToTeachMove[];
-extern const u8 gText_MoveRelearnerAndPoof[];
-extern const u8 gText_MoveRelearnerPkmnForgotMoveAndLearnedNew[];
-extern const u8 gText_TeachWhichMoveToPkmn[];
-extern const u8 gText_MoveRelearnerGiveUp[];
-extern const u8 gText_MoveRelearnerStop[];
-extern const u8 gText_MoveRelearnerTeachMoveConfirm[];
-extern const u8 gText_MoveRelearnerTeachMoveConfirmUseTm[];
-extern const u8 gText_MoveRelearnerBattleMoves[];
-extern const u8 gText_MoveRelearnerPP[];
-extern const u8 gText_MoveRelearnerPower[];
-extern const u8 gText_MoveRelearnerAccuracy[];
-extern const u8 gText_MoveRelearnerContestMovesTitle[];
-extern const u8 gText_MoveRelearnerAppeal[];
-extern const u8 gText_MoveRelearnerJam[];
 
 extern const u8 gText_DadsAdvice[];
 extern const u8 gText_PlayerUsedVar2[];
@@ -2052,11 +2034,6 @@ extern const u8 gText_ExpShareOn[];
 extern const u8 gText_ExpShareOff[];
 
 // Move Relearner
-extern const u8 MoveRelearner_Text_LevelUpMoveLWR[];
-extern const u8 MoveRelearner_Text_EggMoveLWR[];
-extern const u8 MoveRelearner_Text_TMMoveLWR[];
-extern const u8 MoveRelearner_Text_TutorMoveLWR[];
-extern const u8 MoveRelearner_Text_MoveLWR[];
 
 extern const u8 gText_Ghost[];
 extern const u8 gText_Boulderbadge[];

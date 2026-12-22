@@ -1,261 +1,95 @@
 #include "global.h"
-#include "main.h"
 #include "battle.h"
+#include "battle_main.h"
 #include "battle_util.h"
 #include "bg.h"
 #include "chooseboxmon.h"
-#include "contest_effect.h"
-#include "data.h"
-#include "decompress.h"
 #include "event_data.h"
 #include "field_screen_effect.h"
+#include "fu_item_screen.h"
+#include "fu_ui.h"
 #include "gpu_regs.h"
 #include "item.h"
-#include "move_relearner.h"
-#include "list_menu.h"
+#include "line_break.h"
+#include "main.h"
 #include "malloc.h"
 #include "menu.h"
 #include "menu_helpers.h"
-#include "menu_specialized.h"
+#include "move.h"
+#include "move_relearner.h"
 #include "overworld.h"
 #include "palette.h"
-#include "party_menu.h"
-#include "pokemon_storage_system.h"
+#include "pokemon.h"
+#include "pokemon_icon.h"
 #include "pokemon_summary_screen.h"
+#include "party_menu.h"
+#include "scanline_effect.h"
 #include "script.h"
 #include "sound.h"
 #include "sprite.h"
 #include "string_util.h"
 #include "strings.h"
 #include "task.h"
+#include "text.h"
+#include "window.h"
 #include "constants/party_menu.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 #include "data/tutor_moves.h"
 
-// The different versions of hearts are selected using animation
-// commands.
-enum {
-    APPEAL_HEART_EMPTY,
-    APPEAL_HEART_FULL,
-    JAM_HEART_EMPTY,
-    JAM_HEART_FULL,
-};
+// Fully Ungrounded: moves terugleren op één scherm. Links de moves die hij kan leren, rechts de vier
+// die hij kent, onderin de uitleg. A kiest een move, nog een keer A vervangt er een (of hij gaat meteen
+// in een lege plek); geen ja/nee-vragen. L/R wisselt van bron, Select sorteert, links/rechts bladert.
 
-#define TAG_MODE_ARROWS 5325
-#define TAG_LIST_ARROWS 5425
-#define GFXTAG_UI       5525
-#define PALTAG_UI       5526
+#define WIN FU_ITEM_WIN
+#define ROWS 6
+#define ROW_Y(i) (24 + (i) * 16)
+#define ROW_H 15
+#define LIST_X 4
+#define LIST_W 118
+#define SCROLL_X 124
+#define KNOWN_X 132
+#define KNOWN_W 104
+#define KNOWN_ROW(slot) (2 + (slot))
+#define FOOTER_Y 120
+#define PAL_ROW(i) (1 + (i)) // elke rij een eigen palet, zodat elk type zijn eigen kleur heeft
+#define PAL_FOOTER 7
+#define C_LIST_TYPE 12
+#define C_MON_TYPE 13
+#define C_KNOWN_TYPE 14
+#define C_GREEN C_STRIPE     // alleen in PAL_FOOTER
+#define ICON_X 148
+#define ICON_Y 36
 
-#define BATTLE_INFO 0
-#define CONTEST_INFO 1
-#define RETURN_FROM_MOVE_SELECT 2
+enum { SORT_DEFAULT, SORT_POWER, SORT_TYPE, SORT_NAME, SORT_COUNT };
 
 struct RelearnType
 {
     bool32 (*isActive)(void);
-    bool32 (*hasMoveToRelearn)(struct BoxPokemon*);
-    u32 (*getMoves)(struct BoxPokemon *, enum Move *);
-    const u8 *moveText;
+    bool32 (*hasMoveToRelearn)(struct BoxPokemon *);
+    u32 (*getMoves)(struct BoxPokemon *, u16 *);
+    const u8 *name;
 };
 
 static EWRAM_DATA struct
 {
-    u8 heartSpriteIds[16];
-    u16 movesToLearn[MAX_RELEARNER_MOVES];
-    struct ListMenuItem menuItems[MAX_RELEARNER_MOVES + 1];
-    u8 mainTask;
-    u8 numMenuChoices;
-    u8 numToShowAtOnce;
-    u8 moveListMenuTask;
-    u8 moveListScrollArrowTask;
-    u8 moveDisplayArrowTask;
-    u16 scrollOffset;
-    u8 categoryIconSpriteId;
-} *sMoveRelearnerStruct = {0};
+    u16 moves[MAX_RELEARNER_MOVES];
+    u16 scratch[MAX_RELEARNER_MOVES];
+    struct BoxPokemon copy;
+    struct BoxPokemon *boxMon;
+    u8 count;
+    u8 offset;
+    u8 cursor;     // plek in de lijst
+    u8 slot;       // plek bij de bekende moves
+    u8 newSlot;    // net geleerd; MAX_MON_MOVES = geen
+    u8 mode;       // gRelearnMode
+    bool8 picking; // kiest welke move weg mag
+} *sRelearner = NULL;
 
-static EWRAM_DATA struct {
-    u16 listOffset;
-    u16 listRow;
-} sMoveRelearnerScrollState = {0};
-
+static EWRAM_DATA u8 sSort = SORT_DEFAULT;
 EWRAM_DATA enum MoveRelearnerStates gMoveRelearnerState = MOVE_RELEARNER_LEVEL_UP_MOVES;
 EWRAM_DATA enum RelearnMode gRelearnMode = RELEARN_MODE_NONE;
 
-static const u16 sUI_Pal[] = INCGFX_U16("graphics/interface/ui_learn_move.png", ".gbapal");
-
-// The arrow sprites in this spritesheet aren't used. The scroll-arrow system provides its own
-// arrow sprites.
-static const u8 sUI_Tiles[] = INCGFX_U8("graphics/interface/ui_learn_move.png", ".4bpp");
-
-static const struct OamData sHeartSpriteOamData =
-{
-    .y = 0,
-    .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = ST_OAM_OBJ_NORMAL,
-    .mosaic = FALSE,
-    .bpp = ST_OAM_4BPP,
-    .shape = SPRITE_SHAPE(8x8),
-    .x = 0,
-    .matrixNum = 0,
-    .size = SPRITE_SIZE(8x8),
-    .tileNum = 0,
-    .priority = 0,
-    .paletteNum = 0,
-    .affineParam = 0,
-};
-
-static const struct OamData sUnusedOam1 =
-{
-    .y = 0,
-    .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = ST_OAM_OBJ_NORMAL,
-    .mosaic = FALSE,
-    .bpp = ST_OAM_4BPP,
-    .shape = SPRITE_SHAPE(8x16),
-    .x = 0,
-    .matrixNum = 0,
-    .size = SPRITE_SIZE(8x16),
-    .tileNum = 0,
-    .priority = 0,
-    .paletteNum = 0,
-    .affineParam = 0,
-};
-
-static const struct OamData sUnusedOam2 =
-{
-    .y = 0,
-    .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = ST_OAM_OBJ_NORMAL,
-    .mosaic = FALSE,
-    .bpp = ST_OAM_4BPP,
-    .shape = SPRITE_SHAPE(16x8),
-    .x = 0,
-    .matrixNum = 0,
-    .size = SPRITE_SIZE(16x8),
-    .tileNum = 0,
-    .priority = 0,
-    .paletteNum = 0,
-    .affineParam = 0,
-};
-
-static const struct SpriteSheet sMoveRelearnerSpriteSheet =
-{
-    .data = sUI_Tiles,
-    .size = sizeof(sUI_Tiles),
-    .tag = GFXTAG_UI
-};
-
-static const struct SpritePalette sMoveRelearnerPalette =
-{
-    .data = sUI_Pal,
-    .tag = PALTAG_UI
-};
-
-static const struct ScrollArrowsTemplate sDisplayModeArrowsTemplate =
-{
-    .firstArrowType = SCROLL_ARROW_LEFT,
-    .firstX = 27,
-    .firstY = 16,
-    .secondArrowType = SCROLL_ARROW_RIGHT,
-    .secondX = 117,
-    .secondY = 16,
-    .fullyUpThreshold = -1,
-    .fullyDownThreshold = -1,
-    .tileTag = TAG_MODE_ARROWS,
-    .palTag = TAG_MODE_ARROWS,
-    .palNum = 0,
-};
-
-static const struct ScrollArrowsTemplate sMoveListScrollArrowsTemplate =
-{
-    .firstArrowType = SCROLL_ARROW_UP,
-    .firstX = 192,
-    .firstY = 8,
-    .secondArrowType = SCROLL_ARROW_DOWN,
-    .secondX = 192,
-    .secondY = 104,
-    .fullyUpThreshold = 0,
-    .fullyDownThreshold = 0,
-    .tileTag = TAG_LIST_ARROWS,
-    .palTag = TAG_LIST_ARROWS,
-    .palNum = 0,
-};
-
-static const union AnimCmd sHeartSprite_AppealEmptyFrame[] =
-{
-    ANIMCMD_FRAME(8, 5, FALSE, FALSE),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sHeartSprite_AppealFullFrame[] =
-{
-    ANIMCMD_FRAME(9, 5, FALSE, FALSE),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sHeartSprite_JamEmptyFrame[] =
-{
-    ANIMCMD_FRAME(10, 5, FALSE, FALSE),
-    ANIMCMD_END
-};
-
-static const union AnimCmd sHeartSprite_JamFullFrame[] =
-{
-    ANIMCMD_FRAME(11, 5, FALSE, FALSE),
-    ANIMCMD_END
-};
-
-static const union AnimCmd *const sHeartSpriteAnimationCommands[] =
-{
-    [APPEAL_HEART_EMPTY] = sHeartSprite_AppealEmptyFrame,
-    [APPEAL_HEART_FULL] = sHeartSprite_AppealFullFrame,
-    [JAM_HEART_EMPTY] = sHeartSprite_JamEmptyFrame,
-    [JAM_HEART_FULL] = sHeartSprite_JamFullFrame,
-};
-
-static const struct SpriteTemplate sConstestMoveHeartSprite =
-{
-    .tileTag = GFXTAG_UI,
-    .paletteTag = PALTAG_UI,
-    .oam = &sHeartSpriteOamData,
-    .anims = sHeartSpriteAnimationCommands,
-};
-
-static const struct BgTemplate sMoveRelearnerMenuBackgroundTemplates[] =
-{
-    {
-        .bg = 0,
-        .charBaseIndex = 0,
-        .mapBaseIndex = 31,
-        .screenSize = 0,
-        .paletteMode = 0,
-        .priority = 0,
-        .baseTile = 0,
-    },
-    {
-        .bg = 1,
-        .charBaseIndex = 0,
-        .mapBaseIndex = 30,
-        .screenSize = 0,
-        .paletteMode = 0,
-        .priority = 1,
-        .baseTile = 0,
-    },
-};
-
-static void StoreMoveText(void);
-static void CreateLearnableMovesList(void);
-static void CreateUISprites(void);
-static void CB2_MoveRelearnerMain(void);
-static void Task_WaitForFadeOut(u8 taskId);
-static void CB2_InitLearnMoveReturnFromSelectMove(void);
-static void InitMoveRelearnerBackgroundLayers(void);
-static void AddScrollArrows(void);
-static void ShowTeachMoveText();
-static s32 GetCurrentSelectedMove(void);
-static void FreeMoveRelearnerResources(void);
-static void RemoveScrollArrows(void);
 static bool32 IsLevelUpMoveRelearnerActive(void);
 static bool32 IsEggMoveRelearnerActive(void);
 static bool32 IsTMMoveRelearnerActive(void);
@@ -269,638 +103,646 @@ static u32 GetRelearnerEggMoves(struct BoxPokemon *mon, u16 *moves);
 static u32 GetRelearnerTMMoves(struct BoxPokemon *mon, u16 *moves);
 static u32 GetRelearnerTutorMoves(struct BoxPokemon *mon, u16 *moves);
 
-static void Task_MoveRelearner_HandleInput(u8 taskId);
-static void Task_MoveRelearner_LearnMove(u8 taskId);
-static void Task_MoveRelearner_Quit(u8 taskId);
-static void SortMovesAlphabetically(u16 *moves, u32 numMoves);
-static void QuickSortMoves(u16 *moves, s32 left, s32 right);
-
 static const struct RelearnType sRelearnTypes[MOVE_RELEARNER_COUNT] =
 {
     [MOVE_RELEARNER_LEVEL_UP_MOVES] = {
         .isActive = IsLevelUpMoveRelearnerActive,
         .hasMoveToRelearn = HasRelearnerLevelUpMoves,
         .getMoves = GetRelearnerLevelUpMoves,
-        .moveText = MoveRelearner_Text_LevelUpMoveLWR
+        .name = COMPOUND_STRING("Level"),
     },
     [MOVE_RELEARNER_EGG_MOVES] = {
         .isActive = IsEggMoveRelearnerActive,
         .hasMoveToRelearn = HasRelearnerEggMoves,
         .getMoves = GetRelearnerEggMoves,
-        .moveText = MoveRelearner_Text_EggMoveLWR
+        .name = COMPOUND_STRING("Egg"),
     },
     [MOVE_RELEARNER_TM_MOVES] = {
         .isActive = IsTMMoveRelearnerActive,
         .hasMoveToRelearn = HasRelearnerTMMoves,
         .getMoves = GetRelearnerTMMoves,
-        .moveText = MoveRelearner_Text_TMMoveLWR
+        .name = COMPOUND_STRING("TM"),
     },
     [MOVE_RELEARNER_TUTOR_MOVES] = {
         .isActive = IsTutorMoveRelearnerActive,
         .hasMoveToRelearn = HasRelearnerTutorMoves,
         .getMoves = GetRelearnerTutorMoves,
-        .moveText = MoveRelearner_Text_TutorMoveLWR
+        .name = COMPOUND_STRING("Tutor"),
     },
 };
 
-static void VBlankCB_MoveRelearner(void)
+static const u8 sAccent[3] = {72, 128, 216};
+
+static const struct BgTemplate sBgTemplates[] =
+{
+    {.bg = 0, .charBaseIndex = 0, .mapBaseIndex = 31, .priority = 2, .baseTile = 0},
+};
+
+static const struct WindowTemplate sWindowTemplates[] =
+{
+    [WIN] = {.bg = 0, .tilemapLeft = 0, .tilemapTop = 0, .width = 30, .height = 20, .paletteNum = 0, .baseBlock = 1},
+    DUMMY_WIN_TEMPLATE
+};
+
+// ---------- gegevens ----------
+
+static bool32 IsSourceUsable(enum MoveRelearnerStates state)
+{
+    return sRelearner->mode == RELEARN_MODE_SCRIPT || sRelearnTypes[state].isActive();
+}
+
+static enum Move KnownMove(u32 slot)
+{
+    return GetBoxMonData(sRelearner->boxMon, MON_DATA_MOVE1 + slot);
+}
+
+static enum Move SelectedMove(void)
+{
+    return sRelearner->count ? sRelearner->moves[sRelearner->cursor] : MOVE_NONE;
+}
+
+// hoort b voor a te staan?
+static bool32 ShouldSwap(enum Move a, enum Move b)
+{
+    switch (sSort)
+    {
+    case SORT_POWER:
+        return GetMovePower(b) > GetMovePower(a);
+    case SORT_TYPE:
+        if (GetMoveType(a) != GetMoveType(b))
+            return GetMoveType(b) < GetMoveType(a);
+        return GetMovePower(b) > GetMovePower(a);
+    default:
+        return StringCompare(GetMoveName(b), GetMoveName(a)) < 0;
+    }
+}
+
+static void BuildList(void)
+{
+    u16 *moves = sRelearner->moves;
+    u32 count = sRelearnTypes[gMoveRelearnerState].getMoves(sRelearner->boxMon, moves);
+
+    if (sSort == SORT_DEFAULT)
+    {
+        // level-up: de nieuwste bovenaan; TM's en de rest in hun eigen volgorde
+        if (gMoveRelearnerState == MOVE_RELEARNER_LEVEL_UP_MOVES)
+        {
+            for (u32 i = 0; i < count / 2; i++)
+            {
+                u16 move = moves[i];
+                moves[i] = moves[count - 1 - i];
+                moves[count - 1 - i] = move;
+            }
+        }
+    }
+    else
+    {
+        for (u32 i = 1; i < count; i++)
+        {
+            u16 move = moves[i];
+            u32 j = i;
+
+            for (; j > 0 && ShouldSwap(moves[j - 1], move); j--)
+                moves[j] = moves[j - 1];
+            moves[j] = move;
+        }
+    }
+    sRelearner->count = count;
+    if (sRelearner->cursor >= count)
+        sRelearner->cursor = count ? count - 1 : 0;
+}
+
+static void ClampOffset(void)
+{
+    if (sRelearner->cursor < sRelearner->offset)
+        sRelearner->offset = sRelearner->cursor;
+    else if (sRelearner->cursor >= sRelearner->offset + ROWS)
+        sRelearner->offset = sRelearner->cursor - ROWS + 1;
+    if (sRelearner->offset + ROWS > sRelearner->count)
+        sRelearner->offset = sRelearner->count > ROWS ? sRelearner->count - ROWS : 0;
+}
+
+// kan hij deze move na het vergeten hier weer terughalen?
+static bool32 CanGetBack(u32 slot)
+{
+    enum Move move = KnownMove(slot);
+    u32 none = MOVE_NONE;
+
+    sRelearner->copy = *sRelearner->boxMon;
+    SetBoxMonData(&sRelearner->copy, MON_DATA_MOVE1 + slot, &none);
+    for (u32 state = 0; state < MOVE_RELEARNER_COUNT; state++)
+    {
+        u32 count;
+
+        if (!IsSourceUsable(state))
+            continue;
+        count = sRelearnTypes[state].getMoves(&sRelearner->copy, sRelearner->scratch);
+        for (u32 i = 0; i < count; i++)
+            if (sRelearner->scratch[i] == move)
+                return TRUE;
+    }
+    return FALSE;
+}
+
+// ---------- tekenen ----------
+
+static u32 CountSources(void)
+{
+    u32 n = 0;
+
+    for (u32 state = 0; state < MOVE_RELEARNER_COUNT; state++)
+        n += IsSourceUsable(state);
+    return n;
+}
+
+static void DrawHeader(const u8 *note, u32 color)
+{
+    static const u8 *const sSortNames[] = {NULL, COMPOUND_STRING("Power"), COMPOUND_STRING("Type"), COMPOUND_STRING("A-Z")};
+    u32 x = 236, sources = CountSources();
+
+    FuHeader(WIN, C_ACCENT, C_LINE, C_WHITE, C_DARK, COMPOUND_STRING("Relearn"));
+    if (note != NULL)
+    {
+        FuPrintRight(WIN, GetFontIdToFit(note, FONT_SMALL, 0, 150), x, 1, color, C_DARK, note);
+        return;
+    }
+    if (sources > 1)
+    {
+        for (s32 i = MOVE_RELEARNER_COUNT - 1; i >= 0; i--)
+        {
+            bool32 active = i == gMoveRelearnerState;
+            u32 w = GetStringWidth(FONT_SMALL, sRelearnTypes[i].name, 0) + 6;
+
+            if (!IsSourceUsable(i))
+                continue;
+            x -= w;
+            if (active)
+                FuPx(WIN, C_ACCENT, x, 2, w, 13);
+            FuPrint(WIN, FONT_SMALL, x + 3, 1, active ? C_WHITE : C_LABEL, active ? C_SHADE : C_DARK, sRelearnTypes[i].name);
+            x -= 2;
+        }
+        x -= 6;
+    }
+    if (sources <= 2)
+    {
+        u8 text[24];
+        const u8 *name = sSortNames[sSort];
+
+        if (name == NULL)
+            name = gMoveRelearnerState == MOVE_RELEARNER_LEVEL_UP_MOVES ? COMPOUND_STRING("Newest") : COMPOUND_STRING("Number");
+        StringCopy(StringCopy(text, COMPOUND_STRING("Select: ")), name);
+        FuPrintRight(WIN, FONT_SMALL, x, 1, C_LABEL, C_DARK, text);
+    }
+}
+
+static void PrintPower(u32 right, u32 y, u32 color, enum Move move)
+{
+    u8 text[8];
+
+    FuItem_Number(text, gText_EmptyString2, GetMovePower(move) <= 1 ? 0 : GetMovePower(move));
+    FuPrintRight(WIN, FONT_SMALL, right, y, color, C_DARK, text);
+}
+
+static void DrawMoveRow(u32 row, u32 x, u32 w, enum Move move, u32 typeColor, u32 fill, u32 textColor)
+{
+    u32 y = ROW_Y(row);
+
+    FuPx(WIN, fill, x + 1, y, w - 2, ROW_H);
+    FuPx(WIN, fill, x, y + 1, w, ROW_H - 2);
+    if (move == MOVE_NONE)
+        return;
+    FuTypeSymbol(WIN, GetMoveType(move), x + 2, y + 2, PAL_ROW(row), typeColor, C_WHITE, C_DARK);
+    FuPrint(WIN, GetFontIdToFit(GetMoveName(move), FONT_NORMAL, 0, w - 38), x + 17, y, textColor, C_DARK, GetMoveName(move));
+    PrintPower(x + w - 3, y, textColor == C_WHITE ? C_LABEL : textColor, move);
+}
+
+static void DrawList(void)
+{
+    FuStripes(WIN, C_NAVY, C_STRIPE, 0, FU_HEADER_H, 16, FOOTER_Y - FU_HEADER_H);
+    for (u32 row = 0; row < ROWS; row++)
+    {
+        u32 i = sRelearner->offset + row;
+        u32 fill = C_CELL;
+
+        if (i >= sRelearner->count)
+            break;
+        if (i == sRelearner->cursor)
+            fill = sRelearner->picking ? C_ACTIVE : C_ACCENT;
+        DrawMoveRow(row, LIST_X, LIST_W, sRelearner->moves[i], C_LIST_TYPE, fill, C_WHITE);
+        if (i == sRelearner->cursor && !sRelearner->picking)
+            FuRim(WIN, LIST_X, ROW_Y(row), LIST_W, ROW_H, C_WHITE);
+    }
+    if (sRelearner->count == 0)
+        FuPrint(WIN, FONT_SMALL, LIST_X + 6, ROW_Y(0), C_LABEL, C_DARK, COMPOUND_STRING("Nothing left to learn."));
+    if (sRelearner->count > ROWS)
+    {
+        u32 h = ROWS * 16 - 1;
+        u32 thumb = max(6, h * ROWS / sRelearner->count);
+
+        FuPx(WIN, C_DARK, SCROLL_X, ROW_Y(0), 2, h);
+        FuPx(WIN, C_LABEL, SCROLL_X, ROW_Y(0) + (h - thumb) * sRelearner->offset / (sRelearner->count - ROWS), 2, thumb);
+    }
+}
+
+static void DrawKnown(void)
+{
+    struct BoxPokemon *boxMon = sRelearner->boxMon;
+    enum Species species = GetBoxMonData(boxMon, MON_DATA_SPECIES);
+    u8 text[32];
+
+    FuPx(WIN, C_DARK, 128, FU_HEADER_H, DISPLAY_WIDTH - 128, FOOTER_Y - FU_HEADER_H);
+    FuPx(WIN, C_LINE, 128, FU_HEADER_H, 1, FOOTER_Y - FU_HEADER_H);
+    GetBoxMonData(boxMon, MON_DATA_NICKNAME, text);
+    StringGet_Nickname(text);
+    FuPrint(WIN, GetFontIdToFit(text, FONT_NORMAL, 0, 68), 168, ROW_Y(0) - 2, C_WHITE, C_DARK, text);
+    ConvertIntToDecimalStringN(StringCopy(text, COMPOUND_STRING("Lv")), GetLevelFromBoxMonExp(boxMon), STR_CONV_MODE_LEFT_ALIGN, 3);
+    FuPrint(WIN, FONT_SMALL, 168, ROW_Y(1) - 2, C_LABEL, C_DARK, text);
+    // de types van de Pokémon zelf: zo zie je meteen welke moves daarbij passen
+    FuTypeSymbol(WIN, GetSpeciesType(species, 0), 200, ROW_Y(1), PAL_ROW(1), C_MON_TYPE, C_WHITE, C_NAVY);
+    if (GetSpeciesType(species, 1) != GetSpeciesType(species, 0))
+        FuTypeSymbol(WIN, GetSpeciesType(species, 1), 215, ROW_Y(1), PAL_ROW(1), C_KNOWN_TYPE, C_WHITE, C_NAVY);
+
+    for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
+    {
+        enum Move move = KnownMove(slot);
+        bool32 active = sRelearner->picking && slot == sRelearner->slot;
+        u32 row = KNOWN_ROW(slot);
+
+        DrawMoveRow(row, KNOWN_X, KNOWN_W, move, C_KNOWN_TYPE, active ? C_ACCENT : C_NAVY, C_WHITE);
+        if (move == MOVE_NONE)
+            FuPrint(WIN, FONT_SMALL, KNOWN_X + 17, ROW_Y(row), C_RIM, C_DARK, COMPOUND_STRING("Free slot"));
+        if (active)
+            FuRim(WIN, KNOWN_X, ROW_Y(row), KNOWN_W, ROW_H, C_WHITE);
+        else if (slot == sRelearner->newSlot)
+            FuRim(WIN, KNOWN_X, ROW_Y(row), KNOWN_W, ROW_H, C_LINE);
+    }
+}
+
+static void PrintDescription(enum Move move)
+{
+    u8 *text = Alloc(256);
+
+    if (text == NULL)
+        return;
+    StringCopy(text, GetMoveDescription(move));
+    for (u8 *c = text; *c != EOS; c++)
+        if (*c == CHAR_NEWLINE)
+            *c = CHAR_SPACE;
+    BreakStringAutomatic(text, 228, 2, FONT_SMALL, HIDE_SCROLL_PROMPT);
+    FuPrint(WIN, FONT_SMALL, 6, FOOTER_Y + 14, C_WHITE, C_DARK, text);
+    Free(text);
+}
+
+static u32 PrintCompare(u32 x, const u8 *label, u32 old, u32 new)
+{
+    u8 text[16];
+    u32 color = C_WHITE;
+
+    if (old != 0 && new != 0 && old != new) // een streepje is niet beter of slechter
+        color = new > old ? C_GREEN : C_RED;
+    FuPrint(WIN, FONT_SMALL, x, FOOTER_Y + 1, C_LABEL, C_DARK, label);
+    x += GetStringWidth(FONT_SMALL, label, 0) + 3;
+    StringCopy(FuItem_Number(text, gText_EmptyString2, old), COMPOUND_STRING("{RIGHT_ARROW}"));
+    FuPrint(WIN, FONT_SMALL, x, FOOTER_Y + 1, C_LABEL, C_DARK, text);
+    x += GetStringWidth(FONT_SMALL, text, 0);
+    FuItem_Number(text, gText_EmptyString2, new);
+    FuPrint(WIN, FONT_SMALL, x, FOOTER_Y + 1, color, C_DARK, text);
+    return x + GetStringWidth(FONT_SMALL, text, 0) + 8;
+}
+
+static u32 ShownPower(enum Move move)
+{
+    return GetMovePower(move) <= 1 ? 0 : GetMovePower(move);
+}
+
+static void DrawFooter(void)
+{
+    static const u8 *const sCategories[] =
+    {
+        [DAMAGE_CATEGORY_PHYSICAL] = COMPOUND_STRING("Physical"),
+        [DAMAGE_CATEGORY_SPECIAL] = COMPOUND_STRING("Special"),
+        [DAMAGE_CATEGORY_STATUS] = COMPOUND_STRING("Status"),
+    };
+    enum Move move = SelectedMove();
+    u8 text[40], *end;
+
+    FuPx(WIN, C_DARK, 0, FOOTER_Y, DISPLAY_WIDTH, DISPLAY_HEIGHT - FOOTER_Y);
+    FuPx(WIN, C_LINE, 0, FOOTER_Y, DISPLAY_WIDTH, 1);
+    if (sRelearner->picking)
+    {
+        // de oude move met wat er verandert
+        enum Move old = KnownMove(sRelearner->slot);
+        u32 x = 6;
+
+        x = PrintCompare(x, COMPOUND_STRING("Power"), ShownPower(old), ShownPower(move));
+        x = PrintCompare(x, COMPOUND_STRING("Acc"), GetMoveAccuracy(old), GetMoveAccuracy(move));
+        x = PrintCompare(x, COMPOUND_STRING("PP"), GetMovePP(old), GetMovePP(move));
+        FuPrintRight(WIN, FONT_SMALL, 235, FOOTER_Y + 1, C_LABEL, C_DARK, sCategories[GetBattleMoveCategory(old)]);
+        PrintDescription(old);
+        return;
+    }
+    if (move == MOVE_NONE)
+        return;
+    FuRim(WIN, 6, FOOTER_Y + 2, FU_CHIP_W, 13, C_RIM);
+    FuTypeButton(WIN, GetMoveType(move), 6, FOOTER_Y + 2, FU_CHIP_W, 13, PAL_FOOTER, C_TYPE, C_WHITE, C_DARK);
+    FuPrint(WIN, GetFontIdToFit(gTypesInfo[GetMoveType(move)].name, FONT_SMALL, 0, FU_CHIP_W - 19), 22, FOOTER_Y + 1, C_WHITE, C_DARK, gTypesInfo[GetMoveType(move)].name);
+    FuPrint(WIN, FONT_SMALL, 68, FOOTER_Y + 1, C_LABEL, C_DARK, sCategories[GetBattleMoveCategory(move)]);
+    end = FuItem_Number(text, COMPOUND_STRING("Power "), ShownPower(move));
+    end = FuItem_Number(end, COMPOUND_STRING("  Acc "), GetMoveAccuracy(move));
+    FuItem_Number(end, COMPOUND_STRING("  PP "), GetMovePP(move));
+    FuPrintRight(WIN, FONT_SMALL, 235, FOOTER_Y + 1, C_WHITE, C_DARK, text);
+    PrintDescription(move);
+}
+
+static void DrawAll(void)
+{
+    u8 text[40];
+
+    if (sRelearner->picking)
+    {
+        if (CanGetBack(sRelearner->slot))
+            DrawHeader(COMPOUND_STRING("Replace which move?"), C_WHITE);
+        else
+            DrawHeader(COMPOUND_STRING("Gone for good if replaced!"), C_RED);
+    }
+    else if (sRelearner->newSlot != MAX_MON_MOVES)
+    {
+        StringCopy(StringCopy(StringCopy(text, COMPOUND_STRING("Learned ")), GetMoveName(KnownMove(sRelearner->newSlot))), COMPOUND_STRING("!"));
+        DrawHeader(text, C_LINE);
+    }
+    else
+    {
+        DrawHeader(NULL, 0);
+    }
+    DrawList();
+    DrawKnown();
+    DrawFooter();
+    CopyWindowToVram(WIN, COPYWIN_GFX);
+}
+
+// ---------- bediening ----------
+
+static void LearnInSlot(u32 slot)
+{
+    struct BoxPokemon *boxMon = sRelearner->boxMon;
+    enum Move move = SelectedMove();
+    u32 pp = GetMovePP(move), oldPp = GetBoxMonData(boxMon, MON_DATA_PP1 + slot);
+
+    if (KnownMove(slot) == MOVE_NONE)
+        oldPp = 0;
+    RemoveBoxMonPPBonus(boxMon, slot);
+    SetBoxMonData(boxMon, MON_DATA_MOVE1 + slot, &move);
+    if (sRelearner->mode == RELEARN_MODE_SCRIPT || P_SUMMARY_MOVE_RELEARNER_FULL_PP || pp < oldPp)
+        SetBoxMonData(boxMon, MON_DATA_PP1 + slot, &pp);
+    if (sRelearner->mode == RELEARN_MODE_SCRIPT)
+        gSpecialVar_Result = TRUE;
+    PlaySE(SE_SUCCESS);
+    sRelearner->picking = FALSE;
+    sRelearner->newSlot = slot;
+    BuildList();
+    ClampOffset();
+    DrawAll();
+}
+
+static void MoveCursor(s32 delta, bool32 wrap)
+{
+    s32 count = sRelearner->count, pos = sRelearner->cursor + delta;
+
+    if (count == 0)
+        return;
+    if (pos < 0)
+        pos = wrap && sRelearner->cursor == 0 ? count - 1 : 0;
+    else if (pos >= count)
+        pos = wrap && sRelearner->cursor == count - 1 ? 0 : count - 1;
+    if (pos == sRelearner->cursor && sRelearner->newSlot == MAX_MON_MOVES)
+        return;
+    PlaySE(SE_RG_BALL_CLICK);
+    sRelearner->cursor = pos;
+    sRelearner->newSlot = MAX_MON_MOVES;
+    ClampOffset();
+    DrawAll();
+}
+
+static void RestartList(void)
+{
+    PlaySE(SE_RG_BALL_CLICK);
+    sRelearner->cursor = 0;
+    sRelearner->offset = 0;
+    sRelearner->newSlot = MAX_MON_MOVES;
+    BuildList();
+    ClampOffset();
+    DrawAll();
+}
+
+static void ChangeSource(s32 step)
+{
+    u32 state = gMoveRelearnerState;
+
+    do
+        state = (state + MOVE_RELEARNER_COUNT + step) % MOVE_RELEARNER_COUNT;
+    while (!IsSourceUsable(state));
+    if (state == gMoveRelearnerState)
+        return;
+    gMoveRelearnerState = state;
+    RestartList();
+}
+
+static void Task_Close(u8 taskId)
+{
+    u32 mode = sRelearner->mode;
+
+    if (gPaletteFade.active)
+        return;
+    DestroyTask(taskId);
+    FreeAllWindowBuffers();
+    FREE_AND_SET_NULL(sRelearner);
+    ResetSpriteData();
+    FreeAllSpritePalettes();
+    gRelearnMode = RELEARN_MODE_NONE;
+    if (mode != RELEARN_MODE_SCRIPT && gInitialSummaryScreenCallback != NULL)
+        ShowPokemonSummaryScreen(SUMMARY_MODE_RELEARNER_BATTLE, gParties[B_TRAINER_PLAYER], gSpecialVar_0x8004, gPartiesCount[B_TRAINER_PLAYER] - 1, gInitialSummaryScreenCallback);
+    else
+        SetMainCallback2(CB2_ReturnToField);
+}
+
+static void HandlePicking(void)
+{
+    if (JOY_NEW(B_BUTTON))
+    {
+        PlaySE(SE_RG_BALL_CLICK);
+        sRelearner->picking = FALSE;
+        DrawAll();
+    }
+    else if (JOY_NEW(A_BUTTON))
+    {
+        LearnInSlot(sRelearner->slot);
+    }
+    else if (JOY_REPEAT(DPAD_UP | DPAD_DOWN))
+    {
+        PlaySE(SE_RG_BALL_CLICK);
+        sRelearner->slot = (sRelearner->slot + (JOY_REPEAT(DPAD_UP) ? MAX_MON_MOVES - 1 : 1)) % MAX_MON_MOVES;
+        DrawAll();
+    }
+}
+
+static void Task_Relearner(u8 taskId)
+{
+    if (gPaletteFade.active)
+        return;
+    if (sRelearner->picking)
+    {
+        HandlePicking();
+        return;
+    }
+    if (JOY_NEW(B_BUTTON))
+    {
+        PlaySE(SE_RG_BALL_CLICK);
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        gTasks[taskId].func = Task_Close;
+    }
+    else if (JOY_NEW(A_BUTTON) && sRelearner->count != 0)
+    {
+        for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
+        {
+            if (KnownMove(slot) == MOVE_NONE)
+            {
+                LearnInSlot(slot);
+                return;
+            }
+        }
+        PlaySE(SE_RG_BALL_CLICK);
+        sRelearner->picking = TRUE;
+        sRelearner->newSlot = MAX_MON_MOVES;
+        DrawAll();
+    }
+    else if (JOY_NEW(SELECT_BUTTON))
+    {
+        sSort = (sSort + 1) % SORT_COUNT;
+        RestartList();
+    }
+    else if (JOY_NEW(L_BUTTON))
+        ChangeSource(-1);
+    else if (JOY_NEW(R_BUTTON))
+        ChangeSource(1);
+    else if (JOY_REPEAT(DPAD_UP))
+        MoveCursor(-1, JOY_NEW(DPAD_UP));
+    else if (JOY_REPEAT(DPAD_DOWN))
+        MoveCursor(1, JOY_NEW(DPAD_DOWN));
+    else if (JOY_REPEAT(DPAD_LEFT))
+        MoveCursor(-ROWS, FALSE);
+    else if (JOY_REPEAT(DPAD_RIGHT))
+        MoveCursor(ROWS, FALSE);
+}
+
+static void VBlankCB_Relearner(void)
 {
     LoadOam();
     ProcessSpriteCopyRequests();
     TransferPlttBuffer();
 }
 
-// Script arguments: The Pokémon to teach is in VAR_0x8004
-void TeachMoveRelearnerMove(void)
+static void CB2_Relearner(void)
 {
-    LockPlayerFieldControls();
-    CreateTask(Task_WaitForFadeOut, 10);
-    gRelearnMode = RELEARN_MODE_SCRIPT;
-    // Fade to black
-    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
+    RunTasks();
+    AnimateSprites();
+    BuildOamBuffer();
+    UpdatePaletteFade();
+}
+
+static void LoadPalettes(void)
+{
+    static const u8 sGreen[3] = {112, 224, 128};
+    u16 green = FuMix(sGreen, 256, FALSE);
+
+    FuItem_LoadPalette(sAccent);
+    for (u32 i = 1; i <= PAL_FOOTER; i++)
+        LoadPalette(&gPlttBufferUnfaded[BG_PLTT_ID(0)], BG_PLTT_ID(i), PLTT_SIZE_4BPP);
+    LoadPalette(&green, BG_PLTT_ID(PAL_FOOTER) + C_GREEN, sizeof(green));
+}
+
+void CB2_InitLearnMove(void)
+{
+    struct BoxPokemon *boxMon;
+    u32 icon;
+
+    SetVBlankHBlankCallbacksToNull();
+    ScanlineEffect_Stop();
+    SetGpuReg(REG_OFFSET_DISPCNT, 0);
+    DmaClearLarge16(3, (void *)(VRAM), VRAM_SIZE, 0x1000);
+    DmaClear32(3, OAM, OAM_SIZE);
+    ResetTempTileDataBuffers();
+    FreeAllSpritePalettes();
+    ResetPaletteFade();
+    ResetSpriteData();
+    ResetTasks();
+    ClearScheduledBgCopiesToVram();
+    ResetBgsAndClearDma3BusyFlags(0);
+    InitBgsFromTemplates(0, sBgTemplates, ARRAY_COUNT(sBgTemplates));
+    ChangeBgX(0, 0, BG_COORD_SET);
+    ChangeBgY(0, 0, BG_COORD_SET);
+    SetGpuReg(REG_OFFSET_BLDCNT, 0);
+    InitWindows(sWindowTemplates);
+    DeactivateAllTextPrinters();
+
+    sRelearner = AllocZeroed(sizeof(*sRelearner));
+    boxMon = sRelearner->boxMon = GetSelectedBoxMonFromPcOrParty();
+    sRelearner->mode = gRelearnMode;
+    sRelearner->newSlot = MAX_MON_MOVES;
+    if (sRelearner->mode == RELEARN_MODE_SCRIPT)
+        gSpecialVar_Result = FALSE;
+    // begin bij een bron waar iets te leren valt
+    for (u32 i = 0; i < MOVE_RELEARNER_COUNT; i++)
+    {
+        u32 state = (gMoveRelearnerState + i) % MOVE_RELEARNER_COUNT;
+
+        if (IsSourceUsable(state) && sRelearnTypes[state].hasMoveToRelearn(boxMon))
+        {
+            gMoveRelearnerState = state;
+            break;
+        }
+    }
+    BuildList();
+
+    LoadPalettes();
+    LoadMonIconPalettes();
+    icon = CreateMonIcon(GetBoxMonData(boxMon, MON_DATA_SPECIES), SpriteCB_MonIcon, ICON_X, ICON_Y, 0, GetBoxMonData(boxMon, MON_DATA_PERSONALITY));
+    gSprites[icon].oam.priority = 0;
+    PutWindowTilemap(WIN);
+    for (u32 row = 0; row < ROWS; row++)
+        PutWindowRectTilemapOverridePalette(WIN, 0, ROW_Y(row) / 8, DISPLAY_TILE_WIDTH, 2, PAL_ROW(row));
+    PutWindowRectTilemapOverridePalette(WIN, 0, FOOTER_Y / 8, DISPLAY_TILE_WIDTH, 5, PAL_FOOTER);
+    DrawAll();
+    CopyWindowToVram(WIN, COPYWIN_MAP);
+
+    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
+    ShowBg(0);
+    CreateTask(Task_Relearner, 0);
+    BlendPalettes(PALETTES_ALL, 16, RGB_BLACK);
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+    SetVBlankCallback(VBlankCB_Relearner);
+    SetMainCallback2(CB2_Relearner);
 }
 
 static void Task_WaitForFadeOut(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
+        DestroyTask(taskId);
         SetMainCallback2(CB2_InitLearnMove);
         gFieldCallback = FieldCB_ContinueScriptHandleMusic;
-        DestroyTask(taskId);
     }
 }
 
-#define tState      data[0]
-#define tPartyIndex data[1]
-#define tMove       data[2]
-#define tRecoverPp  data[3]
-#define tCategory   data[4]
-
-static void CB2_InitLearnMove_Basic(void)
+// Vanuit een script: de Pokémon staat in VAR_0x8004; VAR_RESULT wordt TRUE als hij iets leerde
+void TeachMoveRelearnerMove(void)
 {
-    switch (gMain.state)
-    {
-    case 0:
-        ResetSpriteData();
-        FreeAllSpritePalettes();
-        ClearScheduledBgCopiesToVram();
-        SetVBlankCallback(VBlankCB_MoveRelearner);
-        gMain.state++;
-        break;
-    case 1:
-        InitMoveRelearnerBackgroundLayers();
-        InitMoveRelearnerWindows(gTasks[sMoveRelearnerStruct->mainTask].tCategory == CONTEST_INFO);
-        gMain.state++;
-        break;
-    case 2:
-        LoadSpriteSheet(&sMoveRelearnerSpriteSheet);
-        LoadSpritePalette(&sMoveRelearnerPalette);
-        CreateUISprites();
-        gMain.state++;
-        break;
-    case 3:
-        StoreMoveText();
-        CreateLearnableMovesList();
-        sMoveRelearnerStruct->moveListMenuTask = ListMenuInit(&gMultiuseListMenuTemplate, sMoveRelearnerScrollState.listOffset, sMoveRelearnerScrollState.listRow);
-        gMain.state++;
-        break;
-    case 4:
-        ShowTeachMoveText();
-        MoveRelearnerShowHideHearts(GetCurrentSelectedMove());
-        SetBackdropFromColor(RGB_BLACK);
-        BeginNormalPaletteFade(PALETTES_ALL, -2, 16, 0, RGB_BLACK);
-        gMain.state++;
-        break;
-    case 5:
-        UpdatePaletteFade();
-        if (!gPaletteFade.active)
-            gMain.state++;
-        break;
-    default:
-        if (gTasks[sMoveRelearnerStruct->mainTask].tState)
-        {
-            gTasks[sMoveRelearnerStruct->mainTask].func = Task_MoveRelearner_LearnMove;
-        }
-        else
-        {
-            AddScrollArrows();
-            gTasks[sMoveRelearnerStruct->mainTask].func = Task_MoveRelearner_HandleInput;
-        }
-        if (gRelearnMode == RELEARN_MODE_SCRIPT)
-            gTasks[sMoveRelearnerStruct->mainTask].tRecoverPp = TRUE;
-        else
-            gTasks[sMoveRelearnerStruct->mainTask].tRecoverPp = P_SUMMARY_MOVE_RELEARNER_FULL_PP;
-        SetVBlankCallback(VBlankCB_MoveRelearner);
-        SetMainCallback2(CB2_MoveRelearnerMain);
-        break;
-    }
+    LockPlayerFieldControls();
+    CreateTask(Task_WaitForFadeOut, 10);
+    gRelearnMode = RELEARN_MODE_SCRIPT;
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
 }
 
-void CB2_InitLearnMove(void)
-{
-    ResetTasks();
-    sMoveRelearnerStruct = AllocZeroed(sizeof(*sMoveRelearnerStruct));
-    sMoveRelearnerStruct->mainTask = CreateTask(TaskDummy, 1);
-    sMoveRelearnerScrollState.listOffset = 0;
-    sMoveRelearnerScrollState.listRow = 0;
-    gTasks[sMoveRelearnerStruct->mainTask].tState = 0;
-    gTasks[sMoveRelearnerStruct->mainTask].tPartyIndex = gSpecialVar_0x8004;
-    gTasks[sMoveRelearnerStruct->mainTask].tMove = MOVE_NONE;
-    if (!C_HIDE_CONTEST_DATA && gRelearnMode == RELEARN_MODE_PSS_PAGE_CONTEST_MOVES)
-        gTasks[sMoveRelearnerStruct->mainTask].tCategory = CONTEST_INFO;
-    else
-        gTasks[sMoveRelearnerStruct->mainTask].tCategory = BATTLE_INFO;
-    SetMainCallback2(CB2_InitLearnMove_Basic);
-}
-
-static void CB2_InitLearnMoveReturnFromSelectMove(void)
-{
-    ResetTasks();
-    sMoveRelearnerStruct = AllocZeroed(sizeof(*sMoveRelearnerStruct));
-    sMoveRelearnerStruct->mainTask = CreateTask(TaskDummy, 1);
-    gTasks[sMoveRelearnerStruct->mainTask].tState = GetLearnMoveResumeAfterSummaryScreenState();
-    gTasks[sMoveRelearnerStruct->mainTask].tPartyIndex = gSpecialVar_0x8008;
-    gTasks[sMoveRelearnerStruct->mainTask].tMove = gSpecialVar_0x8009;
-    gTasks[sMoveRelearnerStruct->mainTask].tCategory = gSpecialVar_0x800A;
-    SetMainCallback2(CB2_InitLearnMove_Basic);
-}
-
-static bool32 GameHasDifferentRelearners(void)
-{
-    if (P_ENABLE_MOVE_RELEARNERS || P_TM_MOVES_RELEARNER)
-        return TRUE;
-    if (P_FLAG_EGG_MOVES || P_FLAG_TUTOR_MOVES)
-        return TRUE;
-    return FALSE;
-}
-
-static void StoreMoveText(void)
-{
-    if (GameHasDifferentRelearners() || gRelearnMode == RELEARN_MODE_SCRIPT)
-        StringCopy(gStringVar3, sRelearnTypes[gMoveRelearnerState].moveText);
-    else
-        StringCopy(gStringVar3, MoveRelearner_Text_MoveLWR);
-}
-
-static void InitMoveRelearnerBackgroundLayers(void)
-{
-    ResetVramOamAndBgCntRegs();
-    ResetBgsAndClearDma3BusyFlags(0);
-    InitBgsFromTemplates(0, sMoveRelearnerMenuBackgroundTemplates, ARRAY_COUNT(sMoveRelearnerMenuBackgroundTemplates));
-    ResetAllBgsCoordinates();
-    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 |
-                                  DISPCNT_OBJ_1D_MAP |
-                                  DISPCNT_OBJ_ON);
-    ShowBg(0);
-    ShowBg(1);
-    SetGpuReg(REG_OFFSET_BLDCNT, 0);
-}
-
-static void CB2_MoveRelearnerMain(void)
-{
-    RunTasks();
-    AnimateSprites();
-    BuildOamBuffer();
-    RunTextPrinters();
-    DoScheduledBgTilemapCopiesToVram();
-    UpdatePaletteFade();
-}
-
-static bool32 ShouldConsumeTmItem(enum Move move)
-{
-    if (gMoveRelearnerState != MOVE_RELEARNER_TM_MOVES || gRelearnMode == RELEARN_MODE_SCRIPT)
-        return FALSE;
-    if (I_REUSABLE_TMS || P_ENABLE_ALL_TM_MOVES)
-        return FALSE;
-    return TRUE;
-}
-
-static void FreeMoveRelearnerResources(void)
-{
-    RemoveScrollArrows();
-    DestroyListMenuTask(sMoveRelearnerStruct->moveListMenuTask, &sMoveRelearnerScrollState.listOffset, &sMoveRelearnerScrollState.listRow);
-    FreeAllWindowBuffers();
-    FREE_AND_SET_NULL(sMoveRelearnerStruct);
-    ResetSpriteData();
-    FreeAllSpritePalettes();
-}
-
-static void UIAskConfirmation(void)
-{
-    MoveRelearnerCreateYesNoMenu();
-}
-
-static s32 UIWaitConfirmation(void)
-{
-    return Menu_ProcessInputNoWrapClearOnChoose();
-}
-
-static void UIPrintMessage(const u8 *message)
-{
-    StringExpandPlaceholders(gStringVar4, message);
-    MoveRelearnerPrintMessage(gStringVar4);
-}
-
-static void UIPlayFanfare(u32 songId)
-{
-    PlayFanfare(songId);
-}
-
-static void UIShowMoveList(u8 taskId)
-{
-    gSpecialVar_0x8008 = gTasks[taskId].tPartyIndex;
-    gSpecialVar_0x8009 = gTasks[taskId].tMove;
-    gSpecialVar_0x800A = gTasks[taskId].tCategory;
-    ShowSelectMovePokemonSummaryScreen(gParties[B_TRAINER_PLAYER], gTasks[taskId].tPartyIndex, CB2_InitLearnMoveReturnFromSelectMove, gTasks[taskId].tMove);
-    DestroyTask(taskId);
-    FreeMoveRelearnerResources();
-}
-
-static void RedrawMoveList(void)
-{
-    CreateLearnableMovesList();
-    if (sMoveRelearnerScrollState.listOffset > sMoveRelearnerStruct->numMenuChoices - sMoveRelearnerStruct->numToShowAtOnce)
-        sMoveRelearnerScrollState.listOffset = sMoveRelearnerStruct->numMenuChoices - sMoveRelearnerStruct->numToShowAtOnce;
-    DestroyListMenuTask(sMoveRelearnerStruct->moveListMenuTask, NULL, NULL);
-    sMoveRelearnerStruct->moveListMenuTask = ListMenuInit(&gMultiuseListMenuTemplate, sMoveRelearnerScrollState.listOffset, sMoveRelearnerScrollState.listRow);
-    ShowTeachMoveText();
-}
-
-static void UIEndTask(u8 taskId)
-{
-    if (gSpecialVar_Result == TRUE && ShouldConsumeTmItem(gTasks[taskId].tMove))
-    {
-        enum Item item = GetTMHMItemIdFromMoveId(gTasks[taskId].tMove);
-        if (!GetItemImportance(item))
-            RemoveBagItem(item, 1);
-    }
-    if (gRelearnMode == RELEARN_MODE_SCRIPT && gSpecialVar_Result == TRUE)
-    {
-        gTasks[taskId].func = Task_MoveRelearner_Quit;
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-        return;
-    }
-    if (gSpecialVar_Result == TRUE)
-        RedrawMoveList();
-    else
-        ShowTeachMoveText();
-    AddScrollArrows();
-    gTasks[taskId].func = Task_MoveRelearner_HandleInput;
-}
-
-static const struct MoveLearnUI sMoveLearnUI =
-{
-    .askConfirmation = UIAskConfirmation,
-    .waitConfirmation = UIWaitConfirmation,
-    .printMessage = UIPrintMessage,
-    .playFanfare = UIPlayFanfare,
-    .showMoveList = UIShowMoveList,
-    .endTask = UIEndTask
-};
-
-static void Task_MoveRelearner_Quit(u8 taskId)
-{
-    if (gPaletteFade.active)
-        return;
-
-    if (gInitialSummaryScreenCallback != NULL)
-    {
-        if (gRelearnMode == RELEARN_MODE_PSS_PAGE_CONTEST_MOVES)
-            ShowPokemonSummaryScreen(SUMMARY_MODE_RELEARNER_CONTEST, gParties[B_TRAINER_PLAYER], gTasks[taskId].tPartyIndex, gPartiesCount[B_TRAINER_PLAYER] - 1, gInitialSummaryScreenCallback);
-        else
-            ShowPokemonSummaryScreen(SUMMARY_MODE_RELEARNER_BATTLE, gParties[B_TRAINER_PLAYER], gTasks[taskId].tPartyIndex, gPartiesCount[B_TRAINER_PLAYER] - 1, gInitialSummaryScreenCallback);
-    }
-    else
-    {
-        SetMainCallback2(CB2_ReturnToField);
-    }
-
-    FreeMoveRelearnerResources();
-    gRelearnMode = RELEARN_MODE_NONE;
-    DestroyTask(taskId);
-}
-
-static void Task_MoveRelearner_Giveup_Answer(u8 taskId)
-{
-    switch (Menu_ProcessInputNoWrapClearOnChoose())
-    {
-    case 0: // Yes
-        if (gRelearnMode == RELEARN_MODE_SCRIPT)
-            gSpecialVar_Result = FALSE;
-        gTasks[taskId].func = Task_MoveRelearner_Quit;
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-        break;
-    case 1: // No
-    case MENU_B_PRESSED:
-        gTasks[taskId].func = Task_MoveRelearner_HandleInput;
-        ShowTeachMoveText();
-        AddScrollArrows();
-        break;
-    }
-}
-
-static void Task_MoveRelearner_Giveup_Prompt(u8 taskId)
-{
-
-    if (IsTextPrinterActiveOnWindow(RELEARNERWIN_MSG))
-        return;
-
-    MoveRelearnerCreateYesNoMenu();
-    gTasks[taskId].func = Task_MoveRelearner_Giveup_Answer;
-}
-
-
-
-static void Task_MoveRelearner_LearnMove(u8 taskId)
-{
-    if (IsTextPrinterActiveOnWindow(RELEARNERWIN_MSG))
-        return;
-    gTasks[taskId].tState = LearnMove(&sMoveLearnUI, taskId);
-}
-
-static bool32 UpdateMoveRelearnerState(void)
-{
-    u32 state;
-    struct BoxPokemon *boxmon = GetSelectedBoxMonFromPcOrParty();
-    for (u32 i = 1; i < MOVE_RELEARNER_COUNT; i++)
-    {
-        state = (gMoveRelearnerState + i) % MOVE_RELEARNER_COUNT;
-        if (CanBoxMonRelearnMoves(boxmon, state))
-        {
-            gMoveRelearnerState = state;
-            StoreMoveText();
-            return TRUE;
-        }
-    }
-    return FALSE;
-}
-
-static void Task_MoveRelearner_HandleInput(u8 taskId)
-{
-    s32 itemId = ListMenu_ProcessInput(sMoveRelearnerStruct->moveListMenuTask);
-    ListMenuGetScrollAndRow(sMoveRelearnerStruct->moveListMenuTask, &sMoveRelearnerScrollState.listOffset, &sMoveRelearnerScrollState.listRow);
-
-    switch (itemId)
-    {
-    case LIST_NOTHING_CHOSEN:
-        if (JOY_NEW(SELECT_BUTTON) && gRelearnMode != RELEARN_MODE_SCRIPT)
-        {
-            if (UpdateMoveRelearnerState())
-            {
-                PlaySE(SE_SUCCESS);
-                sMoveRelearnerScrollState.listOffset = 0;
-                sMoveRelearnerScrollState.listRow = 0;
-                RedrawMoveList();
-            }
-            else if (GameHasDifferentRelearners())
-            {
-                PlaySE(SE_FAILURE);
-            }
-        }
-        else if (!C_HIDE_CONTEST_DATA)
-        {
-            if (!(JOY_NEW(DPAD_LEFT | DPAD_RIGHT)) && !GetLRKeysPressed())
-                break;
-
-            PlaySE(SE_RG_BALL_CLICK);
-
-            if (gTasks[taskId].tCategory == BATTLE_INFO)
-            {
-                PutWindowTilemap(RELEARNERWIN_DESC_CONTEST);
-                gTasks[taskId].tCategory = CONTEST_INFO;
-            }
-            else
-            {
-                PutWindowTilemap(RELEARNERWIN_DESC_BATTLE);
-                gTasks[taskId].tCategory = BATTLE_INFO;
-            }
-
-            MoveRelearnerShowHideHearts(GetCurrentSelectedMove());
-
-            ScheduleBgCopyTilemapToVram(1);
-
-            if (B_SHOW_CATEGORY_ICON == TRUE)
-                MoveRelearnerShowHideCategoryIcon(GetCurrentSelectedMove());
-            AddScrollArrows();
-        }
-        break;
-    case LIST_CANCEL:
-        PlaySE(SE_RG_BALL_CLICK);
-        RemoveScrollArrows();
-        gTasks[taskId].func = Task_MoveRelearner_Giveup_Prompt;
-        if (gRelearnMode == RELEARN_MODE_SCRIPT)
-            StringExpandPlaceholders(gStringVar4, gText_MoveRelearnerGiveUp);
-        else
-            StringExpandPlaceholders(gStringVar4, gText_MoveRelearnerStop);
-        MoveRelearnerPrintMessage(gStringVar4);
-        break;
-    default:
-        PlaySE(SE_RG_BALL_CLICK);
-        RemoveScrollArrows();
-        StringCopy(gStringVar2, GetMoveName(itemId));
-        gTasks[taskId].func = Task_MoveRelearner_LearnMove;
-        gTasks[taskId].tMove = GetCurrentSelectedMove();
-        gTasks[taskId].tState = GetLearnMoveStartAfterPromptState();
-        const u8 *message = gText_MoveRelearnerTeachMoveConfirm;
-        if (ShouldConsumeTmItem(gTasks[taskId].tMove))
-        {
-            enum Item item = GetTMHMItemIdFromMoveId(gTasks[taskId].tMove);
-            StringCopy(gStringVar3, GetItemName(item));
-            if (!GetItemImportance(item))
-                message = gText_MoveRelearnerTeachMoveConfirmUseTm;
-        }
-        UIPrintMessage(message);
-        break;
-    }
-}
-
-static s32 GetCurrentSelectedMove(void)
-{
-    return sMoveRelearnerStruct->menuItems[sMoveRelearnerScrollState.listRow + sMoveRelearnerScrollState.listOffset].id;
-}
-
-static void ShowTeachMoveText(void)
-{
-    StringExpandPlaceholders(gStringVar4, gText_TeachWhichMoveToPkmn);
-    FillWindowPixelBuffer(RELEARNERWIN_MSG, 0x11);
-    AddTextPrinterParameterized(RELEARNERWIN_MSG, FONT_NORMAL, gStringVar4, 0, 1, 0, NULL);
-}
-
-static void CreateUISprites(void)
-{
-    int i;
-
-    sMoveRelearnerStruct->moveDisplayArrowTask = TASK_NONE;
-    sMoveRelearnerStruct->moveListScrollArrowTask = TASK_NONE;
-
-    sMoveRelearnerStruct->categoryIconSpriteId = 0xFF;
-    LoadCompressedSpriteSheet(&gSpriteSheet_CategoryIcons);
-    LoadSpritePalette(&gSpritePal_CategoryIcons);
-
-    // These are the appeal hearts.
-    for (i = 0; i < 8; i++)
-        sMoveRelearnerStruct->heartSpriteIds[i] = CreateSprite(&sConstestMoveHeartSprite, (i - (i / 4) * 4) * 8 + 104, (i / 4) * 8 + 36, 0);
-
-    // These are the jam harts.
-    // The animation is used to toggle between full/empty heart sprites.
-    for (i = 0; i < 8; i++)
-    {
-        sMoveRelearnerStruct->heartSpriteIds[i + 8] = CreateSprite(&sConstestMoveHeartSprite, (i - (i / 4) * 4) * 8 + 104, (i / 4) * 8 + 52, 0);
-        StartSpriteAnim(&gSprites[sMoveRelearnerStruct->heartSpriteIds[i + 8]], 2);
-    }
-
-    for (i = 0; i < 16; i++)
-        gSprites[sMoveRelearnerStruct->heartSpriteIds[i]].invisible = TRUE;
-}
-
-static void AddScrollArrows(void)
-{
-    if (!C_HIDE_CONTEST_DATA && sMoveRelearnerStruct->moveDisplayArrowTask == TASK_NONE)
-        sMoveRelearnerStruct->moveDisplayArrowTask = AddScrollIndicatorArrowPair(&sDisplayModeArrowsTemplate, &sMoveRelearnerStruct->scrollOffset);
-
-    if (sMoveRelearnerStruct->moveListScrollArrowTask == TASK_NONE)
-    {
-        gTempScrollArrowTemplate = sMoveListScrollArrowsTemplate;
-        gTempScrollArrowTemplate.fullyDownThreshold = sMoveRelearnerStruct->numMenuChoices - sMoveRelearnerStruct->numToShowAtOnce;
-        sMoveRelearnerStruct->moveListScrollArrowTask = AddScrollIndicatorArrowPair(&gTempScrollArrowTemplate, &sMoveRelearnerScrollState.listOffset);
-    }
-}
-
-static void RemoveScrollArrows(void)
-{
-    if (!C_HIDE_CONTEST_DATA && sMoveRelearnerStruct->moveDisplayArrowTask != TASK_NONE)
-    {
-        RemoveScrollIndicatorArrowPair(sMoveRelearnerStruct->moveDisplayArrowTask);
-        sMoveRelearnerStruct->moveDisplayArrowTask = TASK_NONE;
-    }
-
-    if (sMoveRelearnerStruct->moveListScrollArrowTask != TASK_NONE)
-    {
-        RemoveScrollIndicatorArrowPair(sMoveRelearnerStruct->moveListScrollArrowTask);
-        sMoveRelearnerStruct->moveListScrollArrowTask = TASK_NONE;
-    }
-}
-
-static void CreateLearnableMovesList(void)
-{
-    s32 i;
-
-    struct BoxPokemon *boxmon = GetSelectedBoxMonFromPcOrParty();
-    if (gRelearnMode == RELEARN_MODE_SCRIPT || sRelearnTypes[gMoveRelearnerState].isActive())
-        sMoveRelearnerStruct->numMenuChoices = sRelearnTypes[gMoveRelearnerState].getMoves(boxmon, sMoveRelearnerStruct->movesToLearn);
-
-    if (P_SORT_MOVES)
-        SortMovesAlphabetically(sMoveRelearnerStruct->movesToLearn, sMoveRelearnerStruct->numMenuChoices);
-
-    for (i = 0; i < sMoveRelearnerStruct->numMenuChoices; i++)
-    {
-        sMoveRelearnerStruct->menuItems[i].name = GetMoveName(sMoveRelearnerStruct->movesToLearn[i]);
-        sMoveRelearnerStruct->menuItems[i].id = sMoveRelearnerStruct->movesToLearn[i];
-    }
-
-    GetBoxMonData(boxmon, MON_DATA_NICKNAME, gStringVar1);
-
-    sMoveRelearnerStruct->menuItems[sMoveRelearnerStruct->numMenuChoices].name = gText_Cancel;
-    sMoveRelearnerStruct->menuItems[sMoveRelearnerStruct->numMenuChoices].id = LIST_CANCEL;
-    sMoveRelearnerStruct->numMenuChoices++;
-    sMoveRelearnerStruct->numToShowAtOnce = LoadMoveRelearnerMovesList(sMoveRelearnerStruct->menuItems, sMoveRelearnerStruct->numMenuChoices);
-}
-
-void MoveRelearnerShowHideHearts(s32 move)
-{
-    u16 numHearts;
-    u16 i;
-
-    if (gTasks[sMoveRelearnerStruct->mainTask].tCategory == BATTLE_INFO || move == LIST_CANCEL)
-    {
-        for (i = 0; i < 16; i++)
-            gSprites[sMoveRelearnerStruct->heartSpriteIds[i]].invisible = TRUE;
-    }
-    else
-    {
-        numHearts = (u8)(gContestEffects[GetMoveContestEffect(move)].appeal / 10);
-
-        if (numHearts == 0xFF)
-            numHearts = 0;
-
-        for (i = 0; i < 8; i++)
-        {
-            if (i < numHearts)
-                StartSpriteAnim(&gSprites[sMoveRelearnerStruct->heartSpriteIds[i]], 1);
-            else
-                StartSpriteAnim(&gSprites[sMoveRelearnerStruct->heartSpriteIds[i]], 0);
-            gSprites[sMoveRelearnerStruct->heartSpriteIds[i]].invisible = FALSE;
-        }
-
-        numHearts = (u8)(gContestEffects[GetMoveContestEffect(move)].jam / 10);
-
-        if (numHearts == 0xFF)
-            numHearts = 0;
-
-        for (i = 0; i < 8; i++)
-        {
-            if (i < numHearts)
-                StartSpriteAnim(&gSprites[sMoveRelearnerStruct->heartSpriteIds[i + 8]], 3);
-            else
-                StartSpriteAnim(&gSprites[sMoveRelearnerStruct->heartSpriteIds[i + 8]], 2);
-            gSprites[sMoveRelearnerStruct->heartSpriteIds[i + 8]].invisible = FALSE;
-        }
-    }
-}
-
-void MoveRelearnerShowHideCategoryIcon(s32 moveId)
-{
-    if (gTasks[sMoveRelearnerStruct->mainTask].tCategory == CONTEST_INFO || moveId == LIST_CANCEL)
-    {
-        if (sMoveRelearnerStruct->categoryIconSpriteId != 0xFF)
-            DestroySprite(&gSprites[sMoveRelearnerStruct->categoryIconSpriteId]);
-
-        sMoveRelearnerStruct->categoryIconSpriteId = 0xFF;
-    }
-    else
-    {
-        if (sMoveRelearnerStruct->categoryIconSpriteId == 0xFF)
-            sMoveRelearnerStruct->categoryIconSpriteId = CreateSprite(&gSpriteTemplate_CategoryIcons, 66, 40, 0);
-
-        gSprites[sMoveRelearnerStruct->categoryIconSpriteId].invisible = FALSE;
-        StartSpriteAnim(&gSprites[sMoveRelearnerStruct->categoryIconSpriteId], GetBattleMoveCategory(moveId));
-    }
-}
-
-static void QuickSortMoves(u16 *moves, s32 left, s32 right)
-{
-    if (left >= right)
-        return;
-
-    u16 pivot = moves[(left + right) / 2];
-    s32 i = left, j = right;
-
-    while (i <= j)
-    {
-        while (moves[i] != MOVE_NONE && StringCompare(GetMoveName(moves[i]), GetMoveName(pivot)) < 0)
-            i++;
-        while (moves[j] != MOVE_NONE && StringCompare(GetMoveName(moves[j]), GetMoveName(pivot)) > 0)
-            j--;
-
-        if (i <= j)
-        {
-            u16 temp = moves[i];
-            moves[i] = moves[j];
-            moves[j] = temp;
-            i++;
-            j--;
-        }
-    }
-
-    QuickSortMoves(moves, left, j);
-    QuickSortMoves(moves, i, right);
-}
-
-static void SortMovesAlphabetically(u16 *moves, u32 numMoves)
-{
-    if (numMoves > 1)
-        QuickSortMoves(moves, 0, numMoves - 1);
-}
+// ---------- welke moves ----------
 
 static bool32 IsTmAvailable(enum Item item)
 {
@@ -1019,8 +861,10 @@ void Special_HasMoveToRelearn(void)
         gSpecialVar_Result = FALSE;
 }
 
+// Alleen voor het statusscherm
 bool32 CanBoxMonRelearnMoves(struct BoxPokemon *boxMon, enum MoveRelearnerStates state)
 {
+    gRelearnMode = RELEARN_MODE_NONE; // kan nog op SCRIPT staan als er bij de NPC niets gekozen is
     if (!sRelearnTypes[state].isActive())
         return FALSE;
     if (GetBoxMonData(boxMon, MON_DATA_IS_EGG))
@@ -1028,9 +872,15 @@ bool32 CanBoxMonRelearnMoves(struct BoxPokemon *boxMon, enum MoveRelearnerStates
     return sRelearnTypes[state].hasMoveToRelearn(boxMon);
 }
 
+// Bij een move relearner in de wereld telt elke bron mee (je wisselt daar met L/R)
 bool32 HasMoveToRelearn(struct BoxPokemon *boxMon, enum MoveRelearnerStates state)
 {
-    return sRelearnTypes[state].hasMoveToRelearn(boxMon);
+    if (gRelearnMode != RELEARN_MODE_SCRIPT)
+        return sRelearnTypes[state].hasMoveToRelearn(boxMon);
+    for (u32 i = 0; i < MOVE_RELEARNER_COUNT; i++)
+        if (sRelearnTypes[i].hasMoveToRelearn(boxMon))
+            return TRUE;
+    return FALSE;
 }
 
 static bool32 HasRelearnerLevelUpMoves(struct BoxPokemon *boxMon)

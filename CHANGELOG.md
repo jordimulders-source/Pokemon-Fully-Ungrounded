@@ -7337,7 +7337,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe move Twin Puppets (Ghost, fysiek, 50, raakt twee keer, 100%, 10 PP; in dubbelgevechten elk doelwit één keer). Stapelt niet met Puppet Show. Tests: `test/battle/grounded/fu_shuppetto.c`.
 - Eigen animatie r1: de twee mini-Shuppets van de sprite zakken om beurten aan hun touwtjes en zwaaien tegen het doelwit. GIF's van beide kanten: `docs/concept/moves/twin_puppets/r1/`.
 
-### [v.0.0.1609] - Batango compleet
+### [v.0.0.1609] - Animatie Sauna Session goedgekeurd
+- Jordi: "Animatie goedgekeurd" (r1). De Sloshie-lijn is daarmee helemaal af.
+
+### [v.0.0.1610] - Batango compleet
 - Jordi: "fruit vampire en contrary/unaware, akkoord verder, maar nog wat meer status moves". Batango in de game en de battle sim:
   - Fruit Vampire, Contrary / Unaware, 110/50/90/95/110/55 (510, HP/Atk/Def/SpA/SpD/Spe), 1,5 m / 20,0 kg, Pokédex, EXP 179, EV HP 2.
   - Emolga evolueert op lv 35: 's nachts Batango, anders Volugo.

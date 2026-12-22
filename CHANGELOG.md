@@ -7170,11 +7170,50 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Eigen animatie r1: een bot voor het doelwit barst bij de eerste beet en breekt bij de tweede doormidden. GIF's van beide kanten in `docs/concept/moves/bone_crusher/r1/`.
 - Voorstel learnset en TM's in `POKEMON.md` → Alphyena (open).
 
-### [v.0.0.1573] - Dundragoon: categorie, abilities, stats en maten
+### [v.0.0.1578] - Dundragoon: categorie, abilities, stats en maten
 - Jordi: "Overige overnemen". In de ROM en de battle sim: Lazy Dragon, Serene Grace / Comatose, 130/115/85/70/80/40 (HP/Atk/Def/SpA/SpD/Spe), EV HP 2, 2,6 m / 160,0 kg.
 - Voorstel learnset en TM's in `POKEMON.md` → Dundragoon (open).
 
-### [v.0.0.1576] - Shuppetto: Puppet Show en Twin Puppets met eigen animatie r1
+### [v.0.0.1576] - Calamity: animatie r3 (r1, alleen sneller)
+- Jordi: "maar je hebt nu dingen geschrapt, hij moest alleen sneller". Alles van r1 terug (vier dwaallichten, drie golven paarse helvlammen, vier vlammen, drie flitsen), alleen sneller: 3,7 s (r1 5,8 s). Eigen snellere dwaallicht-sprite `gFuLFastWispOrbSpriteTemplate` in `src/battle_anim_fu_l.c`. GIF in `docs/concept/moves/calamity/r3/`. Les in `docs/lessen/CODE.md`.
+
+### [v.0.0.1577] - Krassault: Artillery, Double Barrel met eigen animatie, stats en evolutie
+- Jordi: "Alle A-opties akkoord"; "en bouw animatie voor dubbel barrel"; lore: "Krassault is the ultimate underwater weapon. It goes to war with whole tribes of other water Pokemon and takes it completely seriously. It has a whole array of different weapons it can fire".
+- Stats 110/85/105/135/80/25 (540; HP/Atk/Def/SpA/SpD/Spe), categorie Artillery, 2,0 m / 180 kg, 50% vrouwelijk, Water 1/Water 2.
+- Octillery evolueert in Krassault bij een level-up als hij Flash Cannon kent (lv 46, of eerder met de TM).
+- Nieuwe ability Artillery (bal- en bommoves x1,3), daarnaast Sniper.
+- Nieuwe move Double Barrel (Steel, special, 2x 60, 100%, 10 PP) met eigen animatie r1 (`docs/concept/moves/double_barrel/r1/`): elk schot uit een ander tentakelkanon, het tweede zwaarder.
+- Tests in `test/battle/grounded/fu_krassault.c`. `movegif.py` kan nu langer doornemen (`--na N`) voor moves die vaker raken.
+- Voorstel Pokedex, learnset en TM's in `POKEMON.md` -> Octillery-evolutie (open).
+
+### [v.0.0.1579] - Missingraph.-lijn helemaal compleet: learnsets, TM's en egg moves
+- Jordi: "Moves akkoord". Learnsets, TM's en egg moves van Missingraph., Errorlog en Malhydra in de ROM en de battle sim (lijst in `POKEMON.md` → Missingraph.-lijn). Malhydra leert Glitch City bij de evolutie, Errorlog Signal Beam.
+- Geen `// VOORLOPIG` meer in de lijn.
+
+### [v.0.0.1580] - Sauna Session heelt nu iedereen die in slaap valt
+- Jordi: "We doen ook dat beide gehealed worden. Zodat je het iets strategischer moet gebruiken".
+- Wie door Sauna Session in slaap valt, heelt ook helemaal; wie wakker blijft (Protect, Substitute, Insomnia, al een andere status) niet. De AI gebruikt hem alleen graag als hij er zelf meer HP mee wint dan de tegenstander. Beschrijving en tests aangepast.
+
+### [v.0.0.1581] - Krickestro: ability Maestro en evolutie op lv 38
+- Jordi: "maestro vind ik leuk, level 38", "als signature move wil ik een echte orkest concert maestro achtige move"; lore in `POKEMON.md`.
+- Nieuwe ability Maestro: geluidsmoves rekenen met Attack in plaats van Sp. Atk (ook met de Attack-stages). Krickestro heeft Technician / Maestro, categorie Maestro. Test `test/battle/grounded/fu_maestro.c`.
+- Kricketune evolueert op lv 38 in Krickestro.
+- Drie voorstellen voor de concertmove en een Pokédex-tekst in `POKEMON.md` → Krickestro (open).
+
+### [v.0.0.1582] - Dundragoon compleet: learnset, TM's en Pokédex
+- Jordi: "akkoord, dundragoon is na al het dromen over kunnen vliegen met de kleine vleugels erin geslaagd om ook daadwerkleijk te kunnen vliegen, manifesteren werkt dus".
+- Learnset (Yawn bij de evolutie; Snore en Sleep Talk werken altijd met Comatose; tot lv 64 Giga Impact), 35 TM's/HM's en Pokédex-tekst in de ROM en de battle sim. Geen `// VOORLOPIG` meer.
+
+### [v.0.0.1583] - Alphyena compleet: categorie, Pokédex, maten, learnset, TM's
+- Jordi: "Alles akkoord, overal A". Animatie Bone Crusher r1 goedgekeurd.
+- Clan Leader, Field, 1,5 m / 82,0 kg; Pokédex: "She leads the clan, and no Mightyena dares to defy her. Her sly laughter is often the last thing her prey hears."
+- Learnset: 0 en 1 Bone Crusher · 1 Pack Howl, Ice Fang, Fire Fang, Thunder Fang, Crunch, Tackle, Thief, Howl · 4 Sand Attack · 7 Bite · 12 Echoed Voice · 15 Sucker Punch · 18 Hone Claws · 21 Yawn · 24 Poison Fang · 28 Confuse Ray · 32 Jaw Lock · 35 Parting Shot · 38 Snarl · 41 Taunt · 46 Play Rough · 50 Psychic Fangs · 54 Beat Up · 58 Close Combat.
+- TM's: alles van Mightyena plus Close Combat, Bulk Up, Knock Off, Jump Scare. Geen `// VOORLOPIG` meer; game en battle sim.
+
+### [v.0.0.1584] - Calamity: animatie goedgekeurd
+- Jordi: "nee prima, houd maar zo". Calamity-animatie r3 goedgekeurd. Impyre-lijn: nog open zijn de naam Right of Might, learnsets, TM's en egg moves.
+
+### [v.0.0.1585] - Shuppetto: Puppet Show en Twin Puppets met eigen animatie r1
 - Jordi: "is puppet show niet wat OP? Of hetzelfde als Kangaskhan, dan is het prima, twin puppets ook goed. A prima".
 - Nieuwe ability Puppet Show: werkt precies als Parental Bond (tweede klap van 25%, alleen boven de halve HP). Shuppetto: Prankster / Puppet Show.
 - Nieuwe move Twin Puppets (Ghost, fysiek, 50, raakt twee keer, 100%, 10 PP; in dubbelgevechten elk doelwit één keer). Stapelt niet met Puppet Show. Tests: `test/battle/grounded/fu_shuppetto.c`.

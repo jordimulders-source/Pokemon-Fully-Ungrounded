@@ -361,7 +361,9 @@ enum __attribute__((packed)) Ability
     ABILITY_ROCKET_START = 337, // FU: Capykart, Attack +1 na elke priority-move die hij gebruikt (werknaam)
     ABILITY_CAFFEINE_KICK = 338, // FU: Guaraneye-lijn, slaapt nooit (Insomnia) en Speed +1 bij binnenkomst
     ABILITY_TYPE_ERROR = 339, // FU: Missingraph.-lijn, elke aanval van en op hem is neutraal
-    ABILITY_PUPPET_SHOW = 340, // FU: Shuppetto, tweede klap van 25% boven de halve HP (zoals Parental Bond)
+    ABILITY_ARTILLERY = 340, // FU: Krassault, bal- en bommoves x1,3
+    ABILITY_MAESTRO = 341, // FU: Krickestro, geluidsmoves rekenen met Attack in plaats van Sp. Atk
+    ABILITY_PUPPET_SHOW = 342, // FU: Shuppetto, tweede klap van 25% boven de halve HP (zoals Parental Bond)
     ABILITIES_COUNT_GEN9,
     ABILITIES_COUNT = ABILITIES_COUNT_GEN9,
 };

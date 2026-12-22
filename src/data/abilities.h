@@ -153,6 +153,20 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .breakable = TRUE,
     },
 
+    [ABILITY_ARTILLERY] = // FU: Krassault (Jordi, 21 dec: "Alle A-opties akkoord")
+    {
+        .name = _("Artillery"),
+        .description = COMPOUND_STRING("Powers up ball/bomb moves."),
+        .aiRating = 7,
+    },
+
+    [ABILITY_MAESTRO] = // FU: Krickestro
+    {
+        .name = _("Maestro"),
+        .description = COMPOUND_STRING("Sound moves use Attack."),
+        .aiRating = 7,
+    },
+
     [ABILITY_PUPPET_SHOW] = // FU: Shuppetto (Jordi, 21 dec: "Of hetzelfde als Kangaskhan, dan is het prima")
     {
         .name = _("Puppet Show"),

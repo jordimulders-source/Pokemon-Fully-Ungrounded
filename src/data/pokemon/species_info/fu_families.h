@@ -4852,36 +4852,36 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_KRASSAULT] = // "Krassault" (Octillery)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 110,
+        .baseAttack    = 85,
+        .baseDefense   = 105,
+        .baseSpeed     = 25,
+        .baseSpAttack  = 135,
+        .baseSpDefense = 80,
         .types = MON_TYPES(TYPE_WATER, TYPE_STEEL),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .catchRate = 45,
+        .expYield = 270,
+        .evYield_SpAttack = 3,
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
-        .bodyColor = BODY_COLOR_BROWN,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_1, EGG_GROUP_WATER_2),
+        .abilities = { ABILITY_ARTILLERY, ABILITY_SNIPER, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_RED,
         .speciesName = _("Krassault"),
         .cryId = CRY_KRASSAULT,
         .natDexNum = NATIONAL_DEX_KRASSAULT,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .categoryName = _("Artillery"),
+        .height = 20,
+        .weight = 1800,
         .description = COMPOUND_STRING(// VOORLOPIG
             "Data on this Pokémon is still being\n"
             "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .pokemonScale = 261,
+        .pokemonOffset = 1,
+        .trainerScale = 334,
+        .trainerOffset = 4,
         .frontPic = gMonFrontPic_Krassault,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 1,
@@ -5049,9 +5049,10 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Lazy Dragon"),
         .height = 26,
         .weight = 1600,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "It dreamed so much of flying with its\n"
+            "small wings that one day it actually\n"
+            "could. Proof that manifesting works."),
         .pokemonScale = 266,
         .pokemonOffset = 3,
         .trainerScale = 399,
@@ -5098,21 +5099,22 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .eggCycles = 15,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
         .abilities = { ABILITY_INTIMIDATE, ABILITY_MOXIE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Alphyena"),
         .cryId = CRY_ALPHYENA,
         .natDexNum = NATIONAL_DEX_ALPHYENA,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
-        .trainerScale = 256,
+        .categoryName = _("Clan Leader"),
+        .height = 15,
+        .weight = 820,
+        .description = COMPOUND_STRING(
+            "She leads the clan, and no Mightyena\n"
+            "dares to defy her. Her sly laughter is\n"
+            "often the last thing her prey hears."),
+        .pokemonScale = 268,
+        .pokemonOffset = 2,
+        .trainerScale = 271,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Alphyena,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
@@ -5274,12 +5276,12 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG),
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .abilities = { ABILITY_TECHNICIAN, ABILITY_MAESTRO, ABILITY_NONE },
         .bodyColor = BODY_COLOR_RED,
         .speciesName = _("Krickestro"),
         .cryId = CRY_KRICKESTRO,
         .natDexNum = NATIONAL_DEX_KRICKESTRO,
-        .categoryName = _("Unknown"), // VOORLOPIG
+        .categoryName = _("Maestro"),
         .height = 10, // VOORLOPIG
         .weight = 100, // VOORLOPIG
         .description = COMPOUND_STRING(// VOORLOPIG

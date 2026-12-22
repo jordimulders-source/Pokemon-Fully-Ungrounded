@@ -1274,6 +1274,23 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Technisch:** de animatie van Revelation Dance is nu voor elke vorm geel; per type kleuren kan los hiervan.
 - **Open:** ronde 1 en de lore (Jordi); daarna Pokédex, learnsets, TM's en egg moves.
 
+### Jynx (regional) (sirene; Smoochum → Jynx; Fairy/Dark)
+- **Al besloten (25 nov, `sprites/jynx_regional/SPEC.md`; Jordi, letterlijk):** "een regional form van jynx, gebaseerd op sirenes uit de odyssee"; "vogelvrouw, zoals in de odyssee"; Fairy/Dark; "Smoochum blijft gewoon" (Ice/Psychic, evolueert in deze Jynx). Geen nieuwe cry.
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 65/50/35/115/95/95 (455); Oblivious / Forewarn; Smoochum evolueert op lv 30; Human Shape; 1,4 m / 40,6 kg.
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 45, EXP 159, EV Sp. Atk 2, Medium Fast, Human-Like, 25 cycli, 100% vrouwelijk. Egg moves lopen via Smoochum.
+- **Smoochum staat nog uit in de ROM** (`P_FAMILY_JYNX FALSE`, samen met de gewone Jynx): bij het invoeren alleen Smoochum aanzetten, met een evolutie naar `SPECIES_JYNX_REGIONAL`.
+- **Verdedigend (uit `types_info.h`):** zwak voor Poison, Steel, Fairy en Cosmic; Ghost ×½, Dark ×¼; immuun voor Dragon en Psychic.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open, advies overal A):**
+  - Stats: A 75/55/60/125/90/100 (505, special sweeper; 50 boven het origineel, omdat onze andere eindvormen rond 500-530 zitten; wijkt af van het patroon "zelfde totaal"); B precies die van het origineel (455).
+  - Abilities: A Punk Rock / Forewarn (Punk Rock: eigen geluidsmoves x1,3, geluidsmoves tegen haar x0,5; Forewarn houdt ze van het origineel: de sirenes in de Odyssee zeggen alles te weten wat er op aarde gebeurt); B Oblivious / Forewarn (zoals het origineel).
+  - Evolutie: lv 30, zoals het origineel.
+  - Signature move: A **Siren Song** (Dark, special, 80, 100%, 10 PP, geluidsmove, bij de evolutie; het doel kan niet meer vluchten of wisselen: wie haar hoort, vaart niet verder; samen met Perish Song, dat Jynx al leert, een echte val); B geen.
+  - Categorie: A Siren, B Songstress.
+  - Maten: 1,4 m / 32,0 kg (zelfde lengte, lichter: half vogel).
+  - Lore (voorstel, geen woorden van Jordi): ze zingt vanaf kliffen aan zee en belooft iedere luisteraar precies wat die het liefst wil weten (zo lokken ze Odysseus ook: met kennis, niet met schoonheid).
+  - Pokédex: "It sings from sea cliffs, promising each / listener whatever they most want to know. / Few who stop to hear the answer ever / sail on."
+- **Open:** ronde 1 en de lore (Jordi); daarna learnset en TM's.
+
 ### Pincurchin (regional; potloodzee-egel × zeemijn; Electric → Poison/Rock)
 - **Al besloten (9–23 nov; `sprites/pincurchin_regional/SPEC.md`):** "poison/rock"; "hij wordt hybride, lijkend op een soort onderwater mijn"; "blijft pincurchin, geen evolutie"; gladde staafjes als stekels, drie mijnhoorns, Pincurchins eigen gezicht. De gewone Pincurchin zit niet in de game. Geen nieuwe cry.
 - **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 48/101/95/91/85/15 (435); Lightning Rod / Electric Surge; categorie Sea Urchin; 0,3 m / 1,0 kg.

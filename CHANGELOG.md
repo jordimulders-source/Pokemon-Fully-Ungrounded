@@ -8485,3 +8485,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 | Lunatone | 460 | 490 | 481 | 9 | 90/55/108/104/94/30 | 74,9% → 74,0% |
 | Octillery | 480 | 500 | 494 | 6 | 96/85/75/118/75/45 | 73,0% → 71,6% |
 | Banette | 455 | 475 | 469 | 6 | 64/115/74/63/71/82 | 82,4% → 81,8% |
+
+### [v.0.0.1861] - Jump Scare 80 -> 60 kracht
+- **Jump Scare** (Ghost, fysiek): kracht 80 -> **60**, dus 120 in de eerste beurt (180 met STAB). 30% flinch, 100% accuracy en 10 PP blijven. Zelfde waarde als in Ungrounded (Jordi).
+- Nagemeten, 1v1 met dezelfde sets en seeds: Banette 85% -> 77%, Guarangle 82% -> 73%, Mimikyu 85% -> 76%, Brambleghast 74% -> 62%, Annihilape 86% -> 81%, Shuppetto 79% -> 75%, Dragapult 90% -> 87%.

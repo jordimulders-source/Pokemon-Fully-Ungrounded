@@ -25627,7 +25627,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Boo! May flinch. Doubled\n"
             "on the user's first turn."),
         .effect = EFFECT_JUMP_SCARE,
-        .power = 80,
+        .power = 60,
         .type = TYPE_GHOST,
         .accuracy = 100,
         .pp = 10,

@@ -16,7 +16,7 @@ TEST("Project Grounded moves round 9 have the agreed data")
 
     EXPECT_EQ(GetMoveEffect(MOVE_JUMP_SCARE), EFFECT_JUMP_SCARE);
     EXPECT_EQ(GetMoveType(MOVE_JUMP_SCARE), TYPE_GHOST);
-    EXPECT_EQ(GetMovePower(MOVE_JUMP_SCARE), 80);
+    EXPECT_EQ(GetMovePower(MOVE_JUMP_SCARE), 60);
     EXPECT(MoveMakesContact(MOVE_JUMP_SCARE));
     EXPECT(MoveHasAdditionalEffectWithChance(MOVE_JUMP_SCARE, MOVE_EFFECT_FLINCH, 30));
 

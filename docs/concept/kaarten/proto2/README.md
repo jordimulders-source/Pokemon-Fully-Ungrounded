@@ -22,3 +22,5 @@ Dezelfde plattegrond (46×50 cellen, vier hoogtes, drie watervallen, 14 gebouwen
 **Maken:** `wv_emerald.py` en `wv_eigen.py` (tekenset in `eigen.py`), plattegrond in `watervalstad.py`.
 
 **Oordeel Jordi over de Centers r2 (22 dec):** "Ja beter, al is paalwoning er nog niet. Maar dit was het idee en je kan idd heel netjes assets bouwen. Ik denk dat dit de manier gaat worden omdat we dan creatiever kunnen zijn met omgevingen." Paalwoning: nog open wat er niet klopt.
+
+**Paalwoning r3 (22 dec):** Jordi over r2: "te frontaal". Nu van bovenaf gezien: diepe vloer rondom de hut, twee dakvlakken, uitstekende puntgevel, lagere muur (`paalwoning_r3.png`, r2 en r3 naast elkaar, `tools/concept/kaarten/centers3.py`). Oordeel: open.

@@ -7933,6 +7933,13 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1739] - Huacasa overworld r3: helemaal van voren
 - Deur, latei, ogen, puntgevels, bovenste laag en bergwand zonder schuine diepte (`docs/concept/sprites/tempel/overworld/r3/`). Alleen beelden, niets in de ROM.
 
-### [v.0.0.1740] - Battle! Trainer, ronde 11: hoofdmelodie niet meer vals
+### [v.0.0.1740] - Storm Front: animatie r3 met de wolk van Sauna Session
+- Jordi: "Sauna Session, maar ik wil dat de wolken niet eerst buitenkant ontstaan, gewoon erboven". Drie wolkjes ontstaan boven het doelwit, schuiven samen en worden donker; weerlicht, valwind, regen; daarna vallen ze uiteen in pluisjes. GIF's in `docs/concept/moves/storm_front/r3/`.
+
+### [v.0.0.1741] - Huacasa overworld r5 en Paalwoning r3
+- Huacasa op pixelmaat gebouwd, steen voor steen, van voren en van bovenaf gezien (`docs/concept/sprites/tempel/overworld/r5/`); r4 is de tussenversie.
+- Paalwoning r3 van bovenaf gezien (`docs/concept/kaarten/proto2/paalwoning_r3.png`). Alleen beelden, niets in de ROM.
+
+### [v.0.0.1742] - Battle! Trainer, ronde 11: hoofdmelodie niet meer vals
 - Jordi: "Hoofdmelodie is dissonant en klinkt daardoor vals", "de start vanaf 8 sec is echt vals". Beide melodielijnen herschreven met alleen akkoordtonen; de rest is gelijk gebleven.
 - Nieuwe tool `tools/grounded/dissonantie.py`: noemt per maat elke botsende samenklank over alle sporen. Hoofdmelodie van 8% naar 0%.

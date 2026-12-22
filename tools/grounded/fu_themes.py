@@ -128,7 +128,7 @@ class Arr:
         for k in self.parts:
             self.parts[k] = dedupe(self.parts[k])
         for name, prog, vol, pan, kind in self.tracks:
-            if kind == 'ds':
+            if kind == 'ds' and name not in getattr(self, 'ring', ()):      # ring = noten mogen in elkaar doorklinken
                 self.parts[name] = detach(self.parts[name], tail[name])
         ds = {k: self.parts[k] for k in order}
         missing = [t[0] for t in self.tracks if t[4] in ('ds', 'drum') and t[0] not in order and self.parts[t[0]]]
@@ -305,21 +305,23 @@ def alt_second(notes, chords, bar0):
     return out
 
 
-# variant b: nylongitaar antwoordt in B waar de quena ligt
+# nylongitaar antwoordt in B waar de quena ligt
 ALT_B_GTR = {1: 'r:2 E4:2 G4:2 C5:2 D5:2 C5:2 G4:4', 3: 'r:2 C4:2 E4:2 A4:2 G4:2 E4:2 r:4',
              5: 'r:2 G4:2 C5:2 E5:2 D5:2 C5:2 G4:4', 7: 'r:2 E4:2 A4:2 C5:4 r:6'}
 
 
-def altiplano(variant=''):
-    """'' = v2; 'a' = v2 met opbouwende intro van 4 maten (Jordi 22 dec: v2 'begint alleen wat te abrupt');
-    'b' = a + strijkers en antwoordende nylongitaar in B. Alle varianten schrijven mus_fu_altiplano.mid."""
+def altiplano():
+    """v4 (Jordi 22 dec): v2 'begint alleen wat te abrupt' -> intro van 4 maten (speelt één keer, de loop slaat hem over);
+    'B goed' -> strijkers en antwoordende nylongitaar in B; 'hapert op 7 seconden' -> intro-noten klinken door (detach
+    kapte ze af vlak voor elke tel); 'veel ruis op de achtergrond' -> schone samples (22/23/27/74/76), shaker zachter."""
     bpm = 112
+    BOM, RAND = 65, 66                                 # schone bombo: de gewone laat een ruiswaas onder het hele nummer
     a = Arr('altiplano', bpm, [
-        ('quena', 73, 100, 70, 'ds'), ('zamp', 75, 104, 50, 'ds'), ('zamp2', 75, 84, 84, 'ds'),
-        ('strum', 26, 82, 90, 'ds'), ('pluck', 25, 76, 34, 'ds'), ('bass', 33, 92, 64, 'ds'),
-        ('gtr', 24, 84, 42, 'ds'), ('bombo', 127, 104, 64, 'drum'),
-        ('shk', 122, 46, 70, 'psg')] + ([('pad', 48, 58, 64, 'ds')] if variant == 'b' else []))
-    intro = 4 if variant else 0
+        ('quena', 74, 100, 70, 'ds'), ('zamp', 76, 104, 50, 'ds'), ('zamp2', 76, 84, 84, 'ds'),
+        ('strum', 23, 82, 90, 'ds'), ('pluck', 27, 76, 34, 'ds'), ('bass', 33, 92, 64, 'ds'),
+        ('gtr', 22, 84, 42, 'ds'), ('arp', 22, 84, 42, 'ds'), ('bombo', 127, 104, 64, 'drum'),
+        ('shk', 122, 32, 70, 'psg'), ('pad', 48, 58, 64, 'ds')])
+    intro = 4
     A1, A2, B, A3, END = [intro + x for x in (0, 8, 16, 24, 32)]             # geen intro: Jordi (22 dec) "alleen altiplano na 9 sec"
 
     huayno = [(q * 4 + o, l, v) for q in range(4) for o, l, v in ((0, 2, 108), (2, 1, 70), (3, 1, 86))]
@@ -332,11 +334,11 @@ def altiplano(variant=''):
             a.n('bass', b, half, 3, r, 108)
             a.n('bass', b, half + 4, 3, f if half == 0 else r + 12 if r + 12 <= 52 else r, 98)
         for half in (0, 8):                                         # bombo: |X . a X|X . a a|
-            for pos, nt, v in ((0, BOMBO, 118), (2, ARO, 66), (3, BOMBO, 88), (4, BOMBO, 108), (6, ARO, 70),
-                               (7, ARO, 56)):
-                if light and nt == BOMBO and pos in (3,):
+            for pos, nt, v in ((0, BOM, 118), (2, RAND, 66), (3, BOM, 88), (4, BOM, 108), (6, RAND, 70),
+                               (7, RAND, 56)):
+                if light and nt == BOM and pos in (3,):
                     continue
-                a.n('bombo', b, half + pos, (0.75 if pos == 3 else 2.5) if nt == BOMBO else 0.5, nt, v - (12 if light else 0))
+                a.n('bombo', b, half + pos, (0.75 if pos == 3 else 2.5) if nt == BOM else 0.5, nt, v - (12 if light else 0))
         if full:
             for k in range(8):                                     # chajchas (shaker) in 8en, PSG
                 a.n('shk', b, k * 2, 0.5, 86, 70 if k % 2 == 0 else 48)
@@ -376,28 +378,27 @@ def altiplano(variant=''):
             e = a.line('zamp', B + i, ALT_B_ECHO[i], vel=100)
             a.copy_to('zamp2', alt_second(e, ALT_B_CH, B), 0, -14)
     bass_run(B + 7, ['E2', 'G2', 'A2', 'B2'])           # geen G#: het akkoord is hier Am
-    if intro:                       # nylongitaar alleen -> charango en bombo erbij -> opmaat van de zampoña
-        for b, ch in enumerate(('Am', 'F', 'C', 'G')):
-            root, tones = CHORD[ch]
-            lo = place(root, 40)
-            up = sorted(place(t, lo + 5) for t in tones)
-            arp = [lo, up[0], up[1], up[2], up[0] + 12, up[2], up[1], up[0]]
-            for k in range(8 if b < 3 else 6):
-                a.n('gtr', b, k * 2, 1.9, arp[k], 62 + 7 * b + (10 if k % 4 == 0 else 0))
-            if b >= 1:
-                a.n('bass', b, 0, 6, place(root, 33), 62 + 10 * b)
-            if b >= 2:
-                for q in range(4):
-                    a.n('strum', b, q * 4, 2, place(root, 57), 42 + 12 * (b - 2) + 3 * q)
-                for pos, v in ((0, 74), (8, 70)) if b == 2 else ((0, 86), (4, 72), (8, 88), (12, 92)):
-                    a.n('bombo', b, pos, 2.5, BOMBO, v)
-        a.line('zamp', 3, 'r:12 A4:1 C5:1 D5:2', vel=84)
-    if variant == 'b':
-        for i, ch in enumerate(ALT_B_CH):
-            for t in sorted(place(t, 57) for t in CHORD[ch][1])[:2]:
-                a.n('pad', B + i, 2 if i == 4 else 0, 9.5 if i in (3, 7) else 12.5 if i == 4 else 14.5, t, 74)   # kort waar de zampoña antwoordt
-            if i in ALT_B_GTR:
-                a.line('gtr', B + i, ALT_B_GTR[i], vel=74)
+    # intro: nylongitaar alleen -> charango en bombo erbij -> opmaat van de zampoña
+    for b, ch in enumerate(('Am', 'F', 'C', 'G')):
+        root, tones = CHORD[ch]
+        lo = place(root, 40)
+        up = sorted(place(t, lo + 5) for t in tones)
+        arp = [lo, up[0], up[1], up[2], up[0] + 12, up[1] + 12, up[2] + 12 if b == 3 else up[2], up[1]]   # geen toon binnen 7/16 herhalen: dat kapt hem af
+        for k in range(8):
+            a.n('arp', b, k * 2, 6 if k else 12, arp[k], 62 + 7 * b + (10 if k % 4 == 0 else 0))
+        if b >= 1:
+            a.n('bass', b, 0, 14, place(root, 33), 62 + 10 * b)
+        if b >= 2:
+            for q in range(4):
+                a.n('strum', b, q * 4, 3, place(root, 57), 42 + 12 * (b - 2) + 3 * q)
+            for pos, v in ((0, 74), (8, 70)) if b == 2 else ((0, 86), (4, 72), (8, 88), (12, 92)):
+                a.n('bombo', b, pos, 2.5, BOM, v)
+    a.line('zamp', 3, 'r:12 A4:1 C5:1 D5:2', vel=84)
+    for i, ch in enumerate(ALT_B_CH):
+        for t in sorted(place(t, 57) for t in CHORD[ch][1])[:2]:
+            a.n('pad', B + i, 2 if i == 4 else 0, 9.5 if i in (3, 7) else 12.5 if i == 4 else 14.5, t, 74)   # kort waar de zampoña antwoordt
+        if i in ALT_B_GTR:
+            a.line('gtr', B + i, ALT_B_GTR[i], vel=74)
     # geen wind meer onder B: PSG-ruis op toets 50-52 is laag gerommel op half de sterkte van de quena (gemeten,
     # 63% onder 300 Hz); dat was de 'gekke distortion' die er soms in kwam (Jordi, 22 dec)
     # vibrato: MOD-diepte d = ±d/16 halve toon (m4a: 16 * modM op 1/256 halve toon). Was 26 en 14 = ±160 en ±88 cent (vals)
@@ -410,8 +411,9 @@ def altiplano(variant=''):
         vol = dict((t[0], t[2]) for t in a.tracks)[part]
         a.cc(part, a.t(B, 0), 7, round(vol * g))
         a.cc(part, a.t(A3, 0), 7, vol)
+    a.ring = ('arp',)
     a.strict = True                                    # geen wegvallende noten (Jordi, 22 dec)
-    a.build(A1, END, ['quena', 'zamp', 'bass', 'bombo', 'strum', 'zamp2', 'gtr', 'pluck'] + (['pad'] if variant == 'b' else []))
+    a.build(A1, END, ['quena', 'zamp', 'bass', 'bombo', 'strum', 'zamp2', 'arp', 'gtr', 'pluck', 'pad'])
 
 
 # ======================================================================================================================
@@ -636,8 +638,8 @@ def trio():
                      'strum', 'crash'])
 
 
-SONGS = {'demo': demo, 'altiplano': altiplano, 'altiplano_a': lambda: altiplano('a'), 'altiplano_b': lambda: altiplano('b'), 'trio': trio}
+SONGS = {'demo': demo, 'altiplano': altiplano, 'trio': trio}
 
 if __name__ == '__main__':
-    for name in (sys.argv[1:] or ('demo', 'altiplano', 'trio')):
+    for name in (sys.argv[1:] or SONGS):
         SONGS[name]()

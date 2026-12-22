@@ -7939,3 +7939,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1741] - Huacasa overworld r5 en Paalwoning r3
 - Huacasa op pixelmaat gebouwd, steen voor steen, van voren en van bovenaf gezien (`docs/concept/sprites/tempel/overworld/r5/`); r4 is de tussenversie.
 - Paalwoning r3 van bovenaf gezien (`docs/concept/kaarten/proto2/paalwoning_r3.png`). Alleen beelden, niets in de ROM.
+
+### [v.0.0.1742] - Altiplano v4: B met intro, zonder hapering en ruis (22 dec)
+- Jordi over de A/B-test: "Hij hapert op 7 seconden, verder B goed. Beide wel veel ruis op de achtergrond".
+- **Hapering:** in de intro werden de noten vlak vóór elke tel afgekapt, waardoor het 14 keer bijna stilviel (het sterkst rond 7 s). De gitaar en bas klinken nu door: 0 keer.
+- **Ruis:** vooral een ruiswaas in de staart van de bombo (nu 8,5 dB lager), daarnaast compressie op nylongitaar, charango en hoge fluit en ademruis op lange fluittonen. Elf schone samples in de gedeelde set (22, 23, 27, 74, 76, drum 65/66); de oude blijven, dus Mamallpa en de rest zijn ongewijzigd. Shaker zachter, geheel iets harder (piek 110/127).
+- Versie B zit nu in de ROM: intro van 8,6 s die één keer speelt, strijkers en antwoordende nylongitaar in het middendeel. 0 weggevallen noten. Preview `fu_altiplano_v4.mp3`. Wacht op Jordi.

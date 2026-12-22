@@ -1,6 +1,6 @@
-// FU: animatie van Storm Front (signature Altaria, regional), r3. Een paar kleine onweerswolkjes ontstaan recht boven
-// het doelwit en komen samen; bij het samenkomen wordt de wolk donker en weerlicht hij, een valwind slaat neer op het doelwit
-// en het begint te regenen. Daarna lossen de wolkjes op.
+// FU: animatie van Storm Front (signature Altaria, regional), r4. Een paar kleine onweerswolkjes ontstaan recht boven
+// het doelwit en komen samen; bij het samenkomen wordt de wolk donker en weerlicht hij, een paarse valwind slaat neer op het
+// doelwit. Geen regen in de animatie: dat leek een Water-aanval (Jordi). Daarna lossen de wolkjes op.
 // Tekeningen: docs/concept/moves/storm_front/maak_gfx.py. Script: data/battle_anim_scripts_fu_storm_front.s.
 #include "global.h"
 #include "battle_anim.h"
@@ -23,8 +23,8 @@
 #define FUSF_MERGE   44  // samen: weerlicht
 #define FUSF_WIND    54  // valwind
 #define FUSF_HIT     68  // inslag (zelfde moment als in het script)
-#define FUSF_LEAVE   102 // de wolkjes lossen op
-#define FUSF_END     118
+#define FUSF_LEAVE   90 // de wolkjes lossen op
+#define FUSF_END     106
 
 // begin- en eindplek per wolkje ten opzichte van het midden van de wolk, het frame waarop het ontstaat en de grootte.
 // Ze ontstaan al boven het doelwit, niet ernaast (Jordi).
@@ -38,7 +38,7 @@ static const struct { s8 fromX, fromY, toX, toY; u8 start, size; } sFuSfClouds[F
 static const u16 sFuSfColors[] =
 {
     RGB(5, 5, 7), RGB(13, 14, 16), RGB(17, 18, 21), RGB(27, 28, 29),
-    RGB(31, 25, 5), RGB(31, 31, 22), RGB(16, 24, 28), RGB(28, 31, 31),
+    RGB(31, 25, 5), RGB(31, 31, 22), RGB(13, 11, 25), RGB(23, 22, 31),
 };
 #define FUSF_CLOUD_COLORS 4 // de rest is van de vonken en de wind en doet niet mee met het weerlicht
 

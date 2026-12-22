@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fully Ungrounded: Battle! Trainer. Ronde 10 (22 dec, standaard): intro 9a ("perfect!") + een gewoon
+"""Fully Ungrounded: Battle! Trainer. Ronde 11 (22 dec, standaard): intro 9a ("perfect!") + een gewoon
 trainergevecht: elk deel twee lijnen, de tweede sluit net wat hoger af (zoals Johto en Emerald). Geen eindbaasklank.
 Ronde 6 (argument `heel`): het hele nummer uit de intro gevormd.
 
@@ -86,9 +86,10 @@ def lijnen(regel, slot):
     return regel + regel[:3] + [slot]
 
 
-R_A_CH = lijnen(['Dm', 'Dm', 'Bb', 'Eb'], 'A7')
-R_A_M1 = lijnen(['D5:6 F5:6 E5:4', 'D5:2 E5:2 F5:4 A4:8', 'Bb4:6 D5:6 C5:4', 'Eb5:12 D5:4'], 'E5:8 G5:8')
-R_A_M2 = lijnen(['A5:6 F5:6 G5:4', 'A5:8 F5:4 E5:4', 'F5:6 Bb5:6 A5:4', 'G5:4 Bb5:4 G5:4 F5:4'], 'G5:4 A5:4 C#6:8')
+# A (ronde 11): alleen akkoordtonen, tweede stem in tertsen/sexten ("dissonant [...] vals" in ronde 10: E+G op Dm, A+C op Bb, G tegen C#)
+R_A_CH = lijnen(['Dm', 'Dm', 'Bb', 'C'], 'A7')
+R_A_M1 = lijnen(['D5:6 F5:6 D5:4', 'D5:2 D5:2 F5:4 A4:8', 'Bb4:6 D5:6 F5:4', 'E5:8 C5:8'], 'C#5:8 E5:8')
+R_A_M2 = lijnen(['F5:6 A5:6 F5:4', 'F5:2 F5:2 A5:4 F5:4 D5:4', 'D5:6 F5:6 Bb5:4', 'G5:8 E5:4 G5:4'], 'E5:4 G5:4 A5:8')
 # B: vraag laag (het intromotief op hoorn + trombone), antwoord hoog (strijkers)
 R_B_CH = lijnen(['Dm', 'Dm', 'C', 'C'], 'A7')
 R_B_LAAG = lijnen(['D4:2 D4:2 D4:2 r:2 F4:2 E4:1 Eb4:1 D4:4', '', 'C4:2 C4:2 C4:2 r:2 E4:2 D4:1 C#4:1 C4:4', ''], '')
@@ -126,9 +127,9 @@ def build(name, bpm, intro=None):
                 a.n(part, b, pos, ln, t[i], vel)
 
     # ---- de groove van de intro (ronde 4), op elk akkoord ----------------------------------------------------------------
-    def bass(b, ch, nxt, vel=100):
+    def bass(b, ch, nxt, vel=100, leid=True):               # leid = halve toon boven de volgende grondtoon als laatste achtste
         r, t = root(ch), root(nxt)
-        line = [r, r, r + 12, r, r + 7, r, r + (10 if ch == 'A7' else 12), t + 1 if t + 1 != r else r + 7]
+        line = [r, r, r + 12, r, r + 7, r, r + (10 if ch == 'A7' else 12), t + 1 if leid and t + 1 != r else r + 7]
         for k, n in enumerate(line):
             a.n('bass', b, k * 2, 1.5, n, vel + (18 if k in (0, 4) else 0))
 
@@ -239,8 +240,8 @@ def build(name, bpm, intro=None):
             if k == 2:
                 answer(4, 0)
 
-        def onder(b, ch, nx, fill=False, off=((2, 1), (6, 1), (10, 1), (14, 1))):   # de groove, licht: geen toms of bekkens
-            bass(b, ch, nx, 96)
+        def onder(b, ch, nx, fill=False, leid=True, off=((2, 1), (6, 1), (10, 1), (14, 1))):   # de groove, licht: geen toms of bekkens
+            bass(b, ch, nx, 96, leid)
             drums(a, 'kit', b, [(0, 112), (8, 104), (10, 86)], KICK, ln=1)
             drums(a, 'kit', b, [(4, 108), (12, 108)] + ([(8, 70), (10, 84), (13, 92), (14, 100), (15, 108)] if fill else [(15, 44)]), SNARE)
             for k in range(8):
@@ -264,7 +265,7 @@ def build(name, bpm, intro=None):
                 mel('tpt', b, R_B_TPT[k], 96)
             else:
                 mel('tpt', b, R_C_M1[k], 112); mel('horn', b, R_C_M2[k], 90)
-            onder(b, ch, ch_all[i + 1], fill=k == 7)
+            onder(b, ch, ch_all[i + 1], fill=k == 7, leid=deel not in ('A', "A'"))
         e = 6 + len(ch_all) - 1
         for k in range(4):                                    # terug naar de twee groovelijnen van 9a, dan opnieuw A
             groove(e + k, k % 2 == 1, fill=k == 3, slot=k == 3)

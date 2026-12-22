@@ -7282,7 +7282,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1598] - Ski Jump: animatie r1 goedgekeurd
 - Jordi: "akkoord, dit vind ik een van de weinige sprites die mag bewegen". Alleen documenten.
 
-### [v.0.0.1599] - Ledinaut: technische velden en voorstellen ronde 1
+### [v.0.0.1599] - Zenith: signature move van Sunova met eigen animatie (r1)
+- Jordi: "nee alleen zenith". Starbloom vervalt.
+- Nieuwe move Zenith (Cosmic, special, 80, 100%, 10 PP; in de zon 1,5x, met Mega Sol altijd) in de game en de battle sim; test in `test/battle/grounded/fu_zenith.c`.
+- Eigen animatie r1 (`data/battle_anim_scripts_fu_zenith.s`, `src/battle_anim_fu_zenith.c`, sprites uit `docs/concept/moves/zenith/maak_gfx.py`), GIF's in `docs/concept/moves/zenith/r1/`.
+
+### [v.0.0.1600] - Ledinaut: technische velden en voorstellen ronde 1
 - Groei Fast, egg group Bug, 50% vrouwelijk, 15 cycli (gelijk aan Ledyba/Ledian), catch rate 45, EXP 250 in de ROM en de battle sim.
 - Voorstellen voor categorie, abilities, stats, evolutie en maten in `POKEMON.md` → Ledinaut (open).
 - Lore (Jordi): "Ledinaut is de ultieme hero onder de Ledyba en Ledian. Zodanig veel gevlogen en geholpen dat die op meerdere planeten bekend is. Als die door de lucht vliegt lijkt het net een shooting star". Voorstel Pokédex, learnset en TM's in `POKEMON.md` (open).

@@ -33,6 +33,6 @@ def bouw():
     gro=[kei(VULK,0,32,32),kei(VULK,1,32,32)]
     for i,x,y in ((0,2,40),(1,10,43),(0,20,39) if 0 else (0,20,45),(1,43,45),(0,51,44),(1,55,37),(0,9,13),(1,24,15),(0,52,22),(1,43,25),(0,0,29),(1,55,28),(0,39,40)): leeg(k,p|meer)[y-1:y+1,x:x+2].all() and k.zetob(gro[i],x,y,'rond',(2,1))
     for x,y in ((3,4),(11,3),(18,2),(26,3),(37,4),(45,2),(52,4)): k.zetob(gro[x%2],x,y,'rond',(2,1))
-    grasveld(k,gr,p|meer|sh(meer,1,0)|sh(meer,-1,0),pol(GG_)); strooi(k,p|meer|bank,[kei(VULK),kei(VULK,1)],.05,8)
+    grasveld(k,gr,p|meer|sh(meer,1,0)|sh(meer,-1,0),pol(GG_)); strooi(k,p|meer|bank,[kei(VULK),kei(VULK,1)],.02,8)
     k.extra=[(0,24),(57,31),(28,47),GR,(47,17),(36,31),(24,22),(28,42),(54,15) if 0 else (47,17)]; return k
 if __name__=='__main__': k=bouw(); toon4(k,'rode_lagune',(11,25),k.extra)

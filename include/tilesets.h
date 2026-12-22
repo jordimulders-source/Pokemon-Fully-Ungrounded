@@ -61,4 +61,20 @@ extern const struct Tileset gTileset_SSAnne;
 extern const struct Tileset gTileset_SeaCottage;
 extern const struct Tileset gTileset_TrainerTower;
 
+// SIELO-TESTKAARTEN BEGIN (sielo_wereld.py)
+extern const struct Tileset gTileset_Sielo_startstad0;
+extern const struct Tileset gTileset_Sielo_startstad1;
+extern const struct Tileset gTileset_Sielo_hoogvlakte0;
+extern const struct Tileset gTileset_Sielo_hoogvlakte1;
+extern const struct Tileset gTileset_Sielo_zoutvlakte0;
+extern const struct Tileset gTileset_Sielo_zoutvlakte1;
+extern const struct Tileset gTileset_Sielo_bergroute0;
+extern const struct Tileset gTileset_Sielo_bergroute1;
+extern const struct Tileset gTileset_Sielo_sneeuwbergen0;
+extern const struct Tileset gTileset_Sielo_sneeuwbergen1;
+extern const struct Tileset gTileset_Sielo_lagune0;
+extern const struct Tileset gTileset_Sielo_lagune1;
+extern const struct Tileset gTileset_Sielo_grotten0;
+extern const struct Tileset gTileset_Sielo_grotten1;
+// SIELO-TESTKAARTEN EIND
 #endif //GUARD_tilesets_H

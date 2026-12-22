@@ -1,0 +1,213 @@
+"""Zet de testkaarten van Sielo verbonden in de game (22 dec): tegelsets, layouts, kaarten, warps, NPC's, teksten, items, trainers, wilde Pokémon.
+python3 tools/grounded/maptools/sielo_wereld.py [werkmap]   (werkmap = uitvoer van tools/concept/kaarten/spel.py; zonder werkmap wordt hij eerst gemaakt)
+Alles wat hier gemaakt wordt, wordt bij opnieuw draaien overschreven: teksten en indeling dus HIER wijzigen, niet in data/maps/."""
+import sys,os,json,re,subprocess,textwrap,shutil,numpy as np
+from PIL import Image
+R=os.path.normpath(os.path.dirname(os.path.abspath(__file__))+'/../../..')+'/'
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from sielo_inhoud import *
+w=sys.argv[1] if len(sys.argv)>1 else '/tmp/sielo_werk'
+if len(sys.argv)<2: subprocess.run([sys.executable,R+'tools/concept/kaarten/spel.py',w],check=True)
+rd=lambda p:open(R+p).read()
+def wr(p,s): os.makedirs(os.path.dirname(R+p),exist_ok=True); open(R+p,'w').write(s)
+def blok(p,s,voor=None,c='//'):
+    """vervangt het gegenereerde blok in een bestand, of zet het vóór de regel `voor` (None = achteraan)"""
+    z=' */' if c=='/*' else ''; a,b=f'{c} SIELO-TESTKAARTEN BEGIN (sielo_wereld.py){z}\n',f'{c} SIELO-TESTKAARTEN EIND{z}\n'; t=rd(p); n=a+s.rstrip('\n')+'\n'+b
+    if a in t: i,j=t.index(a),t.index(b)+len(b); t=t[:i]+n+t[j:]
+    elif voor is None: t=t.rstrip('\n')+'\n\n'+n
+    else: i=t.rindex(voor); t=t[:i]+n+t[i:]
+    wr(p,t)
+# ---- tegelsets
+D={}; C='// Gemaakt door tools/grounded/maptools/sielo_wereld.py; niet met de hand wijzigen.\n'; H=''
+for g in GROEPEN:
+    D.update(json.load(open(f'{w}/{g}.json'))); d=f'{w}/{g}/'; o=f'data/tilesets/sielo/{g}/'; os.makedirs(R+o,exist_ok=True); im=Image.open(d+'tiles.png')
+    P=np.zeros((16,16),'<u2')
+    for i,l in enumerate(open(d+'paletten.pal')): P[i]=[(int(r)>>3)|(int(q)>>3)<<5|(int(b)>>3)<<10 for r,q,b in (z.split(',') for z in l.split())]
+    P.tofile(R+o+'palettes.bin'); m=np.fromfile(d+'metatiles.bin','<u2').reshape(-1,8); assert len(m)<=1024,(g,len(m)); n=len(m); m=np.vstack([m,np.zeros((1024-n,8),'<u2')])
+    a=np.zeros(1024,'<u2'); a[:n]=np.fromfile(d+'lagen.bin','<u2')<<12|np.fromfile(d+'gedrag.bin','<u2')
+    for s in (0,1):
+        t=im.crop((0,256*s,128,256*s+256)); t.save(R+o+f'tiles{s}.png',bits=4); m[512*s:512*s+512].tofile(R+o+f'metatiles{s}.bin'); a[512*s:512*s+512].tofile(R+o+f'metatile_attributes{s}.bin'); N=f'Sielo_{g}{s}'
+        C+=f'''
+static const u32 sTiles_{N}[] = INCGFX_U32("{o}tiles{s}.png", ".4bpp.fastSmol");
+static const u16 sMetatiles_{N}[] = INCBIN_U16("{o}metatiles{s}.bin");
+static const u16 sAttributes_{N}[] = INCBIN_U16("{o}metatile_attributes{s}.bin");
+'''
+    C+=f'static const u16 ALIGNED(4) sPalettes_Sielo_{g}[] = INCBIN_U16("{o}palettes.bin");\n'
+    for s in (0,1):
+        N=f'Sielo_{g}{s}'; H+=f'extern const struct Tileset gTileset_{N};\n'
+        C+=f'''const struct Tileset gTileset_{N} = {{
+    .isCompressed = TRUE,
+    .isSecondary = {'TRUE' if s else 'FALSE'},
+    .tiles = sTiles_{N},
+    .palettes = (const u16 (*)[16])sPalettes_Sielo_{g},
+    .metatiles = sMetatiles_{N},
+    .metatileAttributes = sAttributes_{N},
+    .callback = NULL,
+}};
+'''
+wr('src/data/tilesets/sielo.h',C); blok('src/tilesets.c','#include "data/tilesets/sielo.h"'); blok('include/tilesets.h',H,'#endif')
+# ---- layouts
+L=json.loads(rd('data/layouts/layouts.json')); lay={l['id']:l for l in L['layouts'] if 'id' in l}
+for k,(naam,ID,*_) in KAART.items():
+    if k not in D: continue
+    o=f'data/layouts/{naam}/'; os.makedirs(R+o,exist_ok=True); shutil.copy(f'{w}/{k}.map',R+o+'map.bin'); shutil.copy(f'{w}/{k}.border',R+o+'border.bin'); q=D[k]
+    e=dict(id=f'LAYOUT_{ID}',name=f'{naam}_Layout',width=q['W'],height=q['H'],primary_tileset=f"gTileset_Sielo_{q['groep']}0",secondary_tileset=f"gTileset_Sielo_{q['groep']}1",border_filepath=o+'border.bin',blockdata_filepath=o+'map.bin',layout_version='emerald')
+    if e['id'] in lay: lay[e['id']].clear(); lay[e['id']].update(e)
+    else: L['layouts'].append(e); lay[e['id']]=e
+wr('data/layouts/layouts.json',json.dumps(L,indent=2,ensure_ascii=False)+'\n')
+# ---- hulp voor kaarten
+def cellen(l):
+    m=np.fromfile(R+l['blockdata_filepath'],'<u2').reshape(l['height'],l['width']); return m>>10&3,m>>12,m&1023
+def bereik(d,el,s):
+    z={s:0}; q=[s]
+    for c in q:
+        for a,b in ((0,1),(0,-1),(1,0),(-1,0)):
+            n=(c[0]+a,c[1]+b)
+            if n in z or not(0<=n[0]<d.shape[1] and 0<=n[1]<d.shape[0]) or d[n[1],n[0]]: continue
+            h,i=el[c[1],c[0]],el[n[1],n[0]]
+            if 1 in(h,i) or h and i and h!=i or (h==0)!=(i==0) and b==0: continue
+            z[n]=z[c]+1; q.append(n)
+    return z
+def esc(s): return s.replace('Pokemon','POKéMON').replace('Poke Ball','POKé BALL').replace('Pokedex','POKéDEX').replace('"','')
+def tekst(label,s):
+    """alinea's gescheiden met '|'; breekt zelf af op 34 tekens"""
+    uit=[]; al=[textwrap.wrap(p.strip(),34,break_on_hyphens=False) for p in esc(s).split('|')]
+    for i,r in enumerate(al):
+        for j,q in enumerate(r):
+            e='$' if i==len(al)-1 and j==len(r)-1 else '\\p' if j==len(r)-1 else '\\n' if j==0 else '\\l'; uit.append(f'\t.string "{q}{e}"\n')
+    return f'{label}:\n'+''.join(uit)+'\n'
+def obj(gfx,x,y,el,script,flag='0',mv='MOVEMENT_TYPE_FACE_DOWN',tr=None,rx=0,ry=0,lid=None,item=None):
+    o=dict(local_id=lid) if lid else {}
+    return o|dict(graphics_id=gfx if gfx.startswith('OBJ_') else 'OBJ_EVENT_GFX_'+gfx,x=x,y=y,elevation=int(el),movement_type=mv,movement_range_x=rx,movement_range_y=ry,trainer_type='TRAINER_TYPE_NORMAL' if tr else 'TRAINER_TYPE_NONE',trainer_sight_or_berry_tree_id=str(tr or item or 0),script=script,flag=flag)
+warp=lambda x,y,m,i:dict(x=x,y=y,elevation=0,dest_map=m if m.startswith('MAP_') else 'MAP_'+m,dest_warp_id=str(i))
+sign=lambda x,y,s,f='ANY':dict(type='sign',x=x,y=y,elevation=0,player_facing_dir='BG_EVENT_PLAYER_FACING_'+f,script=s)
+MAPS=[]
+def kaart(naam,ID,layout,muziek,sec,typ,ob,wa,bg,scr,co=(),con=None,weer='WEATHER_NONE',popup=False):
+    buiten=typ in('TOWN','ROUTE'); MAPS.append(naam)
+    wr(f'data/maps/{naam}/map.json',json.dumps(dict(id='MAP_'+ID,name=naam,layout=layout,music=muziek,region='REGION_HOENN',region_map_section=sec,requires_flash=False,weather=weer,map_type='MAP_TYPE_'+typ,allow_cycling=buiten or typ=='UNDERGROUND',allow_escaping=typ=='UNDERGROUND',allow_running=typ!='INDOOR',show_map_name=popup,battle_scene='MAP_BATTLE_SCENE_NORMAL',connections=con,object_events=ob,warp_events=wa,coord_events=list(co),bg_events=bg),indent=2,ensure_ascii=False)+'\n')
+    if '_MapScripts::' not in scr: scr=f'{naam}_MapScripts::\n\t.byte 0\n\n'+scr
+    wr(f'data/maps/{naam}/scripts.inc','@ Gemaakt door tools/grounded/maptools/sielo_wereld.py (teksten: sielo_inhoud.py)\n'+scr)
+# ---- deuren verdelen: elke deur krijgt een binnenkaart
+BIN=dict(HOUSE1='LAYOUT_HOUSE1',HOUSE2='LAYOUT_HOUSE2',BED='LAYOUT_HOUSE_WITH_BED',SMALL='LAYOUT_FORTREE_CITY_HOUSE1',LAB='LAYOUT_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB',F1='LAYOUT_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F')
+MAT=dict(HOUSE1=[(3,8),(4,8)],HOUSE2=[(3,7),(4,7)],BED=[(3,7),(4,7)],SMALL=[(3,5),(4,5)],LAB=[(6,12),(7,12)])
+STAN={}
+def standplaats(soort,n):
+    """vrije plek waar een NPC niemand insluit: ver genoeg van de mat, alles blijft bereikbaar"""
+    if soort not in STAN:
+        d,el,_=cellen(lay[BIN[soort]]); s=MAT[soort][0]; z=bereik(d,el,s); ok=[]
+        for c,a in z.items():
+            if a<3 or (c[0],c[1]+1) not in z: continue
+            d2=d.copy(); d2[c[1],c[0]]=1
+            if len(bereik(d2,el,s))==len(z)-1: ok.append(c)
+        STAN[soort]=(sorted(ok,key=lambda c:(c[1],c[0])),el)
+    ok,el=STAN[soort]; c=ok[(n*7+2)%len(ok)]; return c,el[c[1],c[0]]
+FL=[]                                                         # items die op de grond liggen: vlagnaam
+TR=[]                                                         # trainers
+GRFX=lambda s:'OBJ_EVENT_GFX_'+s.upper()
+for k,(naam,ID,sec,muziek,typ,weer) in KAART.items():
+    q=D[k]; I=INHOUD[k]; ox,oy=q['off']; d,el,mt=cellen(lay['LAYOUT_'+ID]); T=lambda x,y:(x+ox,y+oy); scr=I.get('script',''); txt=''; ob=[]; wa=[]; bg=[]; co=[]; WN={}
+    E=lambda x,y:3 if el[y,x]==1 else el[y,x]
+    for n,cs in q['uit'].items():
+        WN[n]=len(wa)+len(cs)//2
+        for c in cs: wa.append(warp(*c,*I['uit'][n]))
+    I['wn']=WN; I['q']=q; huis=0
+    deuren={tuple(c) for c in q['deuren']}; vast={T(*c):v for c,v in I.get('deur',{}).items()}; assert set(vast)<=deuren,(k,set(vast)-deuren)
+    for c in sorted(deuren,key=lambda c:(-c[1],c[0])):
+        v=vast.get(c); i=len(wa)
+        if isinstance(v,str) and v.startswith('dicht:'): bg.append(sign(*c,f'{naam}_EventScript_Locked','NORTH')); mm=np.fromfile(R+f'data/layouts/{naam}/map.bin','<u2'); mm[c[1]*q['W']+c[0]]|=0x400; mm.tofile(R+f'data/layouts/{naam}/map.bin'); d,el,mt=cellen(lay['LAYOUT_'+ID]); scr+=f'{naam}_EventScript_Locked::\n\tmsgbox {naam}_Text_Locked, MSGBOX_SIGN\n\tend\n\n'; txt+=tekst(f'{naam}_Text_Locked',v[6:]); continue
+        if isinstance(v,str): wa.append(warp(*c,v,0)); I.setdefault('terug',{})[v]=i; continue
+        if v is None: soort,gfx,t=I['huizen'][huis]; huis+=1; hn=f'{naam}_House{huis}'; hid=f'{ID}_HOUSE{huis}'
+        else: hn,hid,soort,gfx,t=naam+'_'+v[0],ID+'_'+v[1],*v[2:]
+        wa.append(warp(*c,hid,0)); p,e=standplaats(soort,huis+i); s=f'{hn}_EventScript_Npc::\n\tmsgbox {hn}_Text_Npc, MSGBOX_NPC\n\tend\n\n'+tekst(f'{hn}_Text_Npc',t)
+        kaart(hn,hid,BIN[soort],I.get('binnenmuziek',muziek),sec,'INDOOR',[obj(GRFX(gfx),*p,e,f'{hn}_EventScript_Npc',mv='MOVEMENT_TYPE_LOOK_AROUND')],[warp(*m,ID,i) for m in MAT[soort]],[],s)
+    assert huis==len(I.get('huizen',())),(k,'huizen',huis,len(I.get('huizen',())))
+    los=bereik(d,el,tuple(q['start'])); bezet=set()
+    def plek(x,y,gras=False):
+        """dichtstbijzijnde bereikbare plek (kaartcoördinaat van de tekening) die geen doorgang afsluit"""
+        X,Y=T(x,y)
+        for c in sorted(los,key=lambda c:abs(c[0]-X)+abs(c[1]-Y))[:80]:
+            if c in bezet or el[c[1],c[0]]==0 or any(c==(a['x'],a['y']) for a in wa): continue
+            d2=d.copy(); d2[c[1],c[0]]=1
+            for b in bezet: d2[b[1],b[0]]=1
+            if len(bereik(d2,el,tuple(q['start'])))>=len(los)-1-len(bezet): bezet.add(c); return c
+        raise SystemExit(f'geen plek {k} {x},{y}')
+    for a,x,y,ri in q['npc']:                                   # Pokémon in het veld
+        if 'lamigo' in a.lower(): bezet.add((x,y)); ob.append(obj('OBJ_EVENT_GFX_SPECIES(FLAMIGO)',x,y,E(x,y),f'{naam}_EventScript_Flamigo',mv='MOVEMENT_TYPE_FACE_'+('DOWN','UP','LEFT','RIGHT')[ri]))
+    if any('FLAMIGO' in o['graphics_id'] for o in ob): scr+=f'{naam}_EventScript_Flamigo::\n\tlock\n\twaitse\n\tplaymoncry SPECIES_FLAMIGO, CRY_MODE_NORMAL\n\tmsgbox {naam}_Text_Flamigo, MSGBOX_DEFAULT\n\twaitmoncry\n\trelease\n\tend\n\n'; txt+=tekst(f'{naam}_Text_Flamigo','FLAMIGO: Miiigo!')
+    for i,n in enumerate(I.get('npc',()),1):
+        gfx,x,y,t,*ex=n; ex=ex[0] if ex else {}; c=plek(x,y); s=ex.get('script',f'{naam}_EventScript_Npc{i}')
+        ob.append(obj(GRFX(gfx),*c,E(*c),s,mv=ex.get('mv','MOVEMENT_TYPE_LOOK_AROUND'),lid=ex.get('lid')))
+        if t: scr+=f'{s}::\n\tmsgbox {naam}_Text_Npc{i}, MSGBOX_NPC\n\tend\n\n'; txt+=tekst(f'{naam}_Text_Npc{i}',t)
+    for gfx,x,y,cls,nm,sexe,mus,team,t1,t2,t3 in I.get('trainers',()):
+        c=plek(x,y); tid=f'TRAINER_SIELO_{nm.upper()}'; TR.append((tid,nm,cls,sexe,mus,team)); s=f'{naam}_EventScript_{nm}'
+        ob.append(obj(GRFX(gfx),*c,E(*c),s,mv='MOVEMENT_TYPE_LOOK_AROUND',tr=3)); scr+=f'{s}::\n\ttrainerbattle_single {tid}, {naam}_Text_{nm}Intro, {naam}_Text_{nm}Defeat\n\tmsgbox {naam}_Text_{nm}Post, MSGBOX_AUTOCLOSE\n\tend\n\n'
+        for a,t in zip(('Intro','Defeat','Post'),(t1,t2,t3)): txt+=tekst(f'{naam}_Text_{nm}{a}',t)
+    assert len(q['items'])==len(I.get('items',())),(k,'items',q['items'])
+    for (x,y),it in zip(q['items'],I.get('items',())):
+        f=f'FLAG_ITEM_{ID}_{it}'; FL.append(f); assert (x,y) in los,(k,x,y); ob.append(obj(GRFX('item_ball'),x,y,E(x,y),'Common_EventScript_FindItem',f,item='ITEM_'+it,rx=1,ry=1))
+    assert len(q['borden'])==len(I.get('borden',())),(k,'borden',q['borden'])
+    for i,((x,y),t) in enumerate(zip(q['borden'],I.get('borden',())),1): bg.append(sign(x,y,f'{naam}_EventScript_Sign{i}')); scr+=f'{naam}_EventScript_Sign{i}::\n\tmsgbox {naam}_Text_Sign{i}, MSGBOX_SIGN\n\tend\n\n'; txt+=tekst(f'{naam}_Text_Sign{i}',t)
+    for lb,t in I.get('teksten',{}).items(): txt+=tekst(lb,t)
+    for n,s,var in I.get('stop',()): co+=[dict(type='trigger',x=x,y=y,elevation=int(el[y,x]),var=var,var_value='0',script=s) for x,y in q['uit'][n]]
+    assert len(ob)<=63,(k,len(ob)); I['klaar']=(naam,'MAP_'+ID,ID,ob,wa,bg,scr+txt,co,sec,muziek,typ,weer)
+ID2={v[1]:k for k,v in KAART.items()}
+for k,I in INHOUD.items():                                      # nu alle nummers bekend zijn: uitgangen naar elkaar laten wijzen
+    naam,mid,ID,ob,wa,bg,scr,co,sec,muziek,typ,weer=I['klaar']
+    for q in wa:
+        doel=ID2.get(q['dest_map'][4:])
+        if doel: q['dest_warp_id']=str(INHOUD[doel]['wn'][q['dest_warp_id']])
+    kaart(naam,ID,'LAYOUT_'+ID,muziek,sec,typ,ob,wa,bg,scr,co,[dict(map='MAP_'+KAART[m][1],offset=0,direction=r) for m,r in I.get('vast',())] or None,weer,typ in('TOWN','ROUTE'))
+# ---- Pokémon Centers, winkels, spelershuis
+def pas(naam,fn):
+    p=f'data/maps/{naam}/map.json'; j=json.loads(rd(p)); fn(j); wr(p,json.dumps(j,indent=2,ensure_ascii=False)+'\n')
+HEAL=[]
+for k,I in INHOUD.items():
+    ID=KAART[k][1]; naam=KAART[k][0]; tr=I.get('terug',{}); pc,ma=ID+'_POKEMON_CENTER_1F',ID+'_MART'
+    if pc in tr:
+        x,y=[(q['x'],q['y']) for q in I['klaar'][4]][tr[pc]]; HEAL.append(dict(id='HEAL_LOCATION_'+ID,map='MAP_'+ID,x=x,y=y+1,respawn_map='MAP_'+pc,respawn_npc=f'LOCALID_{ID}_NURSE'))
+        if k!='startstad':
+            n=naam+'_PokemonCenter_1F'; gfx,t=I['pc']
+            kaart(n,pc,'LAYOUT_POKEMON_CENTER_1F','MUS_POKE_CENTER',KAART[k][2],'INDOOR',[obj(GRFX('nurse'),7,2,3,f'{n}_EventScript_Nurse',lid=f'LOCALID_{ID}_NURSE'),obj(GRFX(gfx),10,6,3,f'{n}_EventScript_Npc',mv='MOVEMENT_TYPE_LOOK_AROUND')],
+              [warp(7,8,ID,tr[pc]),warp(6,8,ID,tr[pc]),dict(x=1,y=6,elevation=4,dest_map='MAP_START_TOWN_POKEMON_CENTER_2F',dest_warp_id='0')],[],
+              f'{n}_MapScripts::\n\tmap_script MAP_SCRIPT_ON_TRANSITION, {n}_OnTransition\n\tmap_script MAP_SCRIPT_ON_RESUME, CableClub_OnResume\n\t.byte 0\n\n{n}_OnTransition:\n\tsetrespawn HEAL_LOCATION_{ID}\n\tend\n\n{n}_EventScript_Nurse::\n\tsetvar VAR_0x800B, 1\n\tcall Common_EventScript_PkmnCenterNurse\n\twaitmessage\n\twaitbuttonpress\n\trelease\n\tend\n\n{n}_EventScript_Npc::\n\tmsgbox {n}_Text_Npc, MSGBOX_NPC\n\tend\n\n'+tekst(f'{n}_Text_Npc',t))
+    if ma in tr and k!='startstad':
+        n=naam+'_Mart'; gfx,t=I['mart']
+        kaart(n,ma,'LAYOUT_MART','MUS_POKE_MART',KAART[k][2],'INDOOR',[obj(GRFX('mart_employee'),1,3,3,f'{n}_EventScript_Clerk',mv='MOVEMENT_TYPE_FACE_RIGHT'),obj(GRFX(gfx),5,5,3,f'{n}_EventScript_Npc')],[warp(3,7,ID,tr[ma]),warp(4,7,ID,tr[ma])],[],
+          f'{n}_EventScript_Clerk::\n\tlock\n\tfaceplayer\n\tmessage gText_HowMayIServeYou\n\twaitmessage\n\tpokemart {n}_Pokemart\n\tmsgbox gText_PleaseComeAgain, MSGBOX_DEFAULT\n\trelease\n\tend\n\n\t.align 2\n{n}_Pokemart:\n'+''.join(f'\t.2byte ITEM_{i}\n' for i in I['waren'])+f'\tpokemartlistend\n\n{n}_EventScript_Npc::\n\tmsgbox {n}_Text_Npc, MSGBOX_NPC\n\tend\n\n'+tekst(f'{n}_Text_Npc',t))
+st=INHOUD['startstad']['terug']
+def naar(ids):
+    def f(j):
+        for q in j['warp_events']:
+            if q['dest_map']=='MAP_START_TOWN': q['dest_warp_id']=str(ids)
+    return f
+pas('StartTown_PokemonCenter_1F',naar(st['START_TOWN_POKEMON_CENTER_1F'])); pas('StartTown_Mart',naar(st['START_TOWN_MART']))
+for n in ('Stock_House1','Stock_House2'): pas(n,naar(0))
+pas('StartTown_PokemonCenter_2F',lambda j:j['warp_events'][0].update(dest_map='MAP_DYNAMIC',dest_warp_id='WARP_ID_DYNAMIC'))
+pas('TestMap',lambda j:j.update(connections=None))
+for v in ('1F','2F'):
+    j=json.loads(rd(f'data/maps/Stock_TwoStory_{v}/map.json')); n='StartTown_PlayersHouse_'+v; wa=j['warp_events']
+    for q in wa:
+        if q['dest_map']=='MAP_TEST_MAP': q.update(dest_map='MAP_START_TOWN',dest_warp_id=str(st['START_TOWN_PLAYERS_HOUSE_1F']))
+        else: q['dest_map']='MAP_START_TOWN_PLAYERS_HOUSE_'+('2F' if v=='1F' else '1F')
+    for o in j['object_events']: o.pop('local_id',None)
+    kaart(n,'START_TOWN_PLAYERS_HOUSE_'+v,j['layout'],'MUS_LITTLEROOT','MAPSEC_START_TOWN','INDOOR',j['object_events'],wa,j['bg_events'],'')
+wr('src/data/heal_locations.json',json.dumps(dict(heal_locations=HEAL),indent=2)+'\n')
+# ---- registratie
+j=json.loads(rd('data/maps/map_groups.json')); g=j['gMapGroup_FullyUngrounded']; j['gMapGroup_FullyUngrounded']=[m for m in g if m.startswith('StartTown') and m.split('_')[-1][:5]!='House' and m in g[:4] or m.startswith('Stock_') or m=='TestMap']; j['gMapGroup_FullyUngrounded']+=[m for m in MAPS if m not in j['gMapGroup_FullyUngrounded']]
+print('kaarten in de groep:',len(j['gMapGroup_FullyUngrounded'])); assert len(j['gMapGroup_FullyUngrounded'])<=127; wr('data/maps/map_groups.json',json.dumps(j,indent=2)+'\n')
+blok('data/event_scripts.s',''.join(f'\t.include "data/maps/{m}/scripts.inc"\n' for m in MAPS if m!='StartTown'),'\t.include "data/maps/TestMap/scripts.inc"',c='@')
+blok('include/constants/flags.h',''.join(f'#define {f:<46} FLAG_GROUNDED({1900+i})\n' for i,f in enumerate(FL)),'#endif')
+blok('include/constants/opponents.h',''.join(f'#define {t[0]:<42} {1090+i}\n' for i,t in enumerate(TR)),'// NOTE: Because each Trainer') if '// NOTE: Because each Trainer' in rd('include/constants/opponents.h') else blok('include/constants/opponents.h',''.join(f'#define {t[0]:<42} {1090+i}\n' for i,t in enumerate(TR)),'#define TRAINERS_COUNT_EMERALD'); assert len(TR)<=10
+blok('src/data/trainers.party','\n'.join(f'=== {tid} ===\nName: {nm.upper()}\nClass: {cls}\nPic: {cls}\nGender: {sx}\nMusic: {mu}\nDouble Battle: No\nAI: Check Bad Move / Try To Faint\n\n'+'\n'.join(f'{s}\nLevel: {l}\nIVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe\n' for s,l in tm) for tid,nm,cls,sx,mu,tm in TR),c='/*')
+j=json.loads(rd('src/data/wild_encounters.json')); E_=j['wild_encounter_groups'][0]['encounters']; E_[:]=[e for e in E_ if not e['base_label'].startswith('gSielo')]
+def mons(l,n,vol):
+    uit=[]                                                      # l: (soort, laagste, hoogste) op volgorde van zeldzaamheid
+    for i in range(n): s,a,b=l[vol[i]%len(l)] if vol else l[i%len(l)]; uit.append(dict(min_level=a,max_level=b,species='SPECIES_'+s))
+    return uit
+for k,W in WILD.items():
+    e=dict(map='MAP_'+KAART[k][1],base_label='gSielo'+KAART[k][0])
+    if 'land' in W: e['land_mons']=dict(encounter_rate=W.get('kans',18),mons=mons(W['land'],12,None))
+    if 'vis' in W: e['fishing_mons']=dict(encounter_rate=30,mons=mons(W['vis'],10,(0,1,0,1,2,0,1,2,2,2)))
+    E_.append(e)
+wr('src/data/wild_encounters.json',json.dumps(j,indent=2,ensure_ascii=False)+'\n')
+print('items',len(FL),'trainers',len(TR),'kaarten',len(MAPS)); print('spelershuis-warp',st)

@@ -432,6 +432,41 @@ void UpdateShadowFieldEffect(struct Sprite *sprite)
 #define sCurrentMap  data[5]
 #define sObjectMoved data[7]
 
+extern const u16 gFieldEffectPalette_SieloGrassYellow[];
+extern const u16 gFieldEffectPalette_SieloGrassSnow[];
+
+// Fully Ungrounded: kaarten in de eigen stijl hebben geel of besneeuwd gras; bit 8 en 9 van de metatile-attributen zeggen welk (sielo_wereld.py)
+static void SetSieloGrassPalette(struct Sprite *sprite, s16 x, s16 y)
+{
+    static const struct SpritePalette sPalettes[] =
+    {
+        {gFieldEffectPalette_SieloGrassYellow, FLDEFF_PAL_TAG_SIELO_GRASS_YELLOW},
+        {gFieldEffectPalette_SieloGrassSnow, FLDEFF_PAL_TAG_SIELO_GRASS_SNOW},
+    };
+    u32 metatileId = MapGridGetMetatileIdAt(x, y);
+    const struct Tileset *tileset;
+    u32 kind, paletteNum;
+
+    if (gMapHeader.mapLayout->isFrlg || metatileId >= NUM_METATILES_TOTAL)
+        return;
+    if (metatileId < NUM_METATILES_IN_PRIMARY)
+        tileset = gMapHeader.mapLayout->primaryTileset;
+    else
+        tileset = gMapHeader.mapLayout->secondaryTileset, metatileId -= NUM_METATILES_IN_PRIMARY;
+    kind = (tileset->metatileAttributes[metatileId] >> 8) & 3;
+    if (kind == 0 || kind > ARRAY_COUNT(sPalettes))
+        return;
+    paletteNum = IndexOfSpritePaletteTag(sPalettes[kind - 1].tag);
+    if (paletteNum == 0xFF)
+    {
+        paletteNum = LoadSpritePalette(&sPalettes[kind - 1]);
+        if (paletteNum == 0xFF)
+            return;
+        UpdateSpritePaletteWithWeather(paletteNum, TRUE);
+    }
+    sprite->oam.paletteNum = paletteNum;
+}
+
 u32 FldEff_TallGrass(void)
 {
     u8 spriteId;
@@ -451,6 +486,7 @@ u32 FldEff_TallGrass(void)
         sprite->sMapGroup = gFieldEffectArguments[5];
         sprite->sCurrentMap = gFieldEffectArguments[6];
 
+        SetSieloGrassPalette(sprite, gFieldEffectArguments[0], gFieldEffectArguments[1]);
         if (gFieldEffectArguments[7])
             SeekSpriteAnim(sprite, 4); // Skip to end of anim
     }
@@ -503,6 +539,7 @@ void UpdateTallGrassFieldEffect(struct Sprite *sprite)
 u32 FldEff_JumpTallGrass(void)
 {
     u8 spriteId;
+    s16 mapX = gFieldEffectArguments[0], mapY = gFieldEffectArguments[1];
 
     SetSpritePosToOffsetMapCoords((s16 *)&gFieldEffectArguments[0], (s16 *)&gFieldEffectArguments[1], 8, 12);
     spriteId = CreateSpriteAtEndUnchecked(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_JUMP_TALL_GRASS], gFieldEffectArguments[0], gFieldEffectArguments[1], 0);
@@ -513,6 +550,7 @@ u32 FldEff_JumpTallGrass(void)
         sprite->oam.priority = gFieldEffectArguments[3];
         sprite->sJumpElevation = gFieldEffectArguments[2];
         sprite->sJumpFldEff = FLDEFF_JUMP_TALL_GRASS;
+        SetSieloGrassPalette(sprite, mapX, mapY);
     }
     return 0;
 }

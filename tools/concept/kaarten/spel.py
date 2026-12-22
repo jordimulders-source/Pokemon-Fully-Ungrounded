@@ -1,0 +1,121 @@
+"""Bouwt de testkaarten van Sielo als één wereld voor in de game: marges rond elke kaart, gedrag per cel, gedeelde tegelsets.
+Alleen beeld en data per kaart; tools/grounded/maptools/sielo_wereld.py zet het in de ROM. python3 tools/concept/kaarten/spel.py <uitmap> [groep ...]"""
+import sys,os,json
+import veld; veld.SPEL=True
+from sielo import *
+import gba
+L_,R_,O_,B_=8,8,6,6                                             # marge in cellen (links, rechts, onder, boven): zover ziet de camera buiten de rand
+MB=dict(gras=2,grot=0x08,deur=None)
+import re
+_e=open(REPO+'include/constants/metatile_behaviors.h').read(); _e=re.sub(r'//.*','',_e[_e.index('enum'):]); MBN={n:i for i,n in enumerate(re.findall(r'\bMB_\w+',_e))}
+def verruim(k,l,r,b,o):
+    """kaart met marges: de grond van de buitenste twee cellen loopt door (texturen herhalen per 32px), objecten schuiven mee"""
+    n=Kaart(k.W+l+r,k.H+b+o,k.naam); iy=lambda H,b_,o_:np.r_[[ (i-b_)%2 for i in range(b_)],np.arange(H),[H-2+(i%2) for i in range(o_)]].astype(int)
+    cy,cx=iy(k.H,b,o),iy(k.W,l,r); py=(cy[:,None]*P+np.arange(P)).ravel(); px=(cx[:,None]*P+np.arange(P)).ravel()
+    n.g.a[:]=k.g.a[py][:,px]; a=n.g.a; n.a=a; x1=(l+k.W)*P; y1=(b+k.H)*P
+    for y in range(b,b+k.H):                                    # effen buitenrand in deze rij: rechtdoor trekken in plaats van herhalen
+        q=a[y*P:y*P+P]
+        if l and (q[:,l*P:l*P+8]==q[:,l*P:l*P+1]).all(): q[:,:l*P]=q[:,l*P:l*P+1]
+        if r and (q[:,x1-8:x1]==q[:,x1-1:x1]).all(): q[:,x1:]=q[:,x1-1:x1]
+    for x in range(n.W):
+        q=a[:,x*P:x*P+P]
+        if b and (q[b*P:b*P+8]==q[b*P:b*P+1]).all(): q[:b*P]=q[b*P:b*P+1]
+        if o and (q[y1-8:y1]==q[y1-1:y1]).all(): q[y1:]=q[y1-1:y1]
+    n.ramps=k.ramps; n.vul=k.vul
+    if hasattr(k,'blokramps'): n.blokramps=k.blokramps
+    for q in ('dicht','bezet','niv','padcel','wand'): setattr(n,q,getattr(k,q)[cy][:,cx].copy())
+    n.nat=k.nat[py][:,px]
+    for q in ('trap','grascel','grassoort'): z=getattr(n,q); z[b:b+k.H,l:l+k.W]=getattr(k,q)
+    n.marge=np.ones((n.H,n.W),bool); n.marge[b:b+k.H,l:l+k.W]=False; n.bezet&=~n.marge; n.dicht|=n.marge
+    n.motief=[(kl,ob_,[(x+l*P,y+b*P) for x,y in pl]) for kl,ob_,pl in k.motief]; n.ob=[(v+b*P,x+l*P,y+b*P,ob_,sc) for v,x,y,ob_,sc in k.ob]
+    s=lambda pts:[(q[0]+l,q[1]+b) for q in pts]
+    n.deuren=s(k.deuren); n.items=s(k.items); n.borden=s(k.borden); n.npc=[(a,x+l,y+b,ri) for a,x,y,ri in k.npc]; n.off=(l,b); n.grotvloer=getattr(k,'grotvloer',False); return n
+def zoom(k,objs,open_=(),seed=1,stap=2):
+    """vult de marge met bomen/rotsen, behalve waar de weg doorloopt"""
+    r=random.Random(seed); v=k.marge&~k.wand&~k.bezet&~(k.nat.reshape(k.H,P,k.W,P).any((1,3))); w=k.padcel.copy()
+    for x0,y0,x1,y1 in open_: w[y0:y1+1,x0:x1+1]=True
+    for y in range(1,k.H,2):
+        for x in range(0,k.W-1,2):
+            if v[y,x:x+2].all() and not w[max(0,y-2):min(k.H,y+4),x:x+2].any(): k.zetob(objs[r.randrange(len(objs))],x,y,None)
+def gedrag(k,extra,hoger=0):
+    g=np.zeros((k.H,k.W),int); d=k.dicht.copy(); el=np.where(k.trap,0,3+2*np.clip(k.niv+hoger,0,5))
+    nat=k.nat.reshape(k.H,P,k.W,P).mean((1,3))>=.6; w=nat&k.dicht&~k.marge; 
+    for v,x,y,o,sc in k.ob:                                     # objecten in het water blijven dicht
+        w[max(0,y//P):(y+o.h+P-1)//P,max(0,x//P):(x+o.w+P-1)//P]=False
+    g[w]=MBN['MB_POND_WATER']; d[w]=False; el[w]=1
+    if k.grotvloer: g[~d]=MBN['MB_CAVE']
+    q=k.grascel&~d; g[q]=MBN['MB_TALL_GRASS']|k.grassoort[q]<<8      # bit 8/9: kleur van het gras dat meebeweegt (geel, wit)
+    for x,y,soort in extra:
+        if soort=='dicht': d[y,x]=True; continue
+        g[y,x]=MBN[soort]; d[y,x]=False
+        if el[y,x]==1: el[y,x]=3
+    return g,d,el
+# ---- de wereld: per kaart de tekening, de marges, wat er in de marge staat en de uitgangen (in de coördinaten van de tekening)
+def boom(): return [tree(1,None,R=QUE),tree(2,None,R=QUE)]
+def rots(R): return [kei(R,0,32,32),kei(R,1,32,32)]
+def kaarten():
+    import startstad,hoogvlakte,lagune,sneeuwdorp,bergroute,laguneroute,grotten,zout
+    global D_; W_,E_,S_,D_='MB_WEST_ARROW_WARP','MB_EAST_ARROW_WARP','MB_SOUTH_ARROW_WARP','MB_NON_ANIMATED_DOOR'
+    return {
+     'startstad':dict(f=startstad.bouw,m=(8,8,0,6),obj=boom()+[kei(KLEI,0,32,32)],uit=dict(west=[(0,51,W_),(0,52,W_)],oost=[(55,49,E_),(55,50,E_)]),blok=[(27,59),(28,59)],start=(28,53)),
+     'hoogvlakte':dict(f=hoogvlakte.bouw,m=(8,8,6,6),obj=boom()+[kei(KLEI,0,32,32)],uit=dict(oost=[(67,27,E_),(67,28,E_)],west=[(0,29,W_),(0,30,W_)],grot=[(31,8,D_)]),start=(57,28)),
+     'zoutvlakte':dict(f=zout.bouw,m=(8,8,0,6),obj=[kei(Z,0,32,32),kei(Z,1,32,32)],open=[(47,9,48,13),(-8,17,0,23)],uit=dict(oost=[(47,10,E_),(47,11,E_)],west=[(0,20,W_),(0,21,W_)],tunnel=[(43,7,D_),(44,7,D_)]),start=(20,26)),
+     'bergroute':dict(f=bergroute.bouw,m=(8,8,6,6),obj=boom()+[kei(KLEI,0,32,32)],obj2=[den(1)],uit=dict(west=[(0,40,W_),(0,41,W_)],oost=[(63,10,E_),(63,11,E_)],grot=[(57,None,D_)]),start=(10,33)),
+     'sneeuwbergen':dict(f=sneeuwdorp.bouw,m=(8,8,0,6),obj=[den(1)],uit=dict(west=[(0,43,W_),(0,44,W_)],grot=[(5,None,D_)]),blok=[(25,53),(26,53)],start=(25,47)),
+     'rode_lagune':dict(hoger=1,f=lagune.bouw,m=(8,8,0,0),obj=rots(VULK),uit=dict(grot=[(33,None,D_)]),blok=[(0,24),(0,25),(57,31),(57,32)],start=(11,25)),
+     'laguneroute':dict(f=laguneroute.bouw,m=(8,8,0,6),obj=rots(VULK),uit=dict(oost=[(57,36,E_),(57,37,E_)]),start=(30,33)),
+     'spoortunnel':dict(f=grotten.tunnel,m=(8,8,0,6),uit=dict(west=[(x,33,S_) for x in (6,7,8)],oost=[(x,33,S_) for x in (36,37,38)]),start=(7,32)),
+     'ijsgrot':dict(f=grotten.ijsgrot,m=(8,8,0,6),uit=dict(west=[(x,37,S_) for x in (6,7,8)],oost=[(x,37,S_) for x in (36,37,38)]),start=(7,35)),
+     'lagunegrot':dict(f=grotten.lagunegrot,m=(8,8,0,6),uit=dict(zuid=[(x,35,S_) for x in (18,19,20)]),start=(19,33)),
+    }
+GROEP=dict(startstad=['startstad'],hoogvlakte=['hoogvlakte'],zoutvlakte=['zoutvlakte'],bergroute=['bergroute'],sneeuwbergen=['sneeuwbergen'],lagune=['rode_lagune','laguneroute'],grotten=['spoortunnel','ijsgrot','lagunegrot'])
+def maak(naam,d):
+    k0=d['f'](); l,r,b,o=d['m']; uit={}
+    for n,cs in d['uit'].items(): uit[n]=[(x,(k0.grot if hasattr(k0,'grot') and k0.grot[0]==x else next((x,y) for y in range(2,40) if not k0.dicht[y,x] and k0.dicht[y-1,x] and k0.bezet[y,x]))[1] if y is None else y,s) for x,y,s in cs]
+    k=verruim(k0,l,r,b,o); T=lambda x,y:(x+l,y+b)
+    if 'obj' in d:
+        op=[(x0+l,y0+b,x1+l,y1+b) for x0,y0,x1,y1 in d.get('open',())]
+        if 'obj2' in d:                                         # boven de sneeuwgrens andere bomen
+            bez=k.bezet.copy(); hoog=k.niv>=2; k.bezet|=hoog; zoom(k,d['obj'],op); k.bezet[:]=bez|~hoog; zoom(k,d['obj2'],op,2); k.bezet[:]=bez
+        else: zoom(k,d['obj'],op)
+    ex=[(*T(x,y),s) for cs in uit.values() for x,y,s in cs]
+    for x,y in d.get('blok',()):                                # weg versperd door rotsblokken
+        X,Y=T(x,y); ex.append((X,Y,'dicht'))
+    done=set()
+    for x,y in d.get('blok',()):
+        if (x,y) in done: continue
+        X,Y=T(x,y); done|={(x,y),(x+1,y),(x,y+1)}; hor=(x+1,y) in d['blok']
+        k.zetob(d['obj'][-1] if naam!='sneeuwbergen' else kei(BROTS,0,32,32),X-(x and not hor),Y+(not hor),'rond')
+    for x,y in k.deuren: ex.append((x,y-1,'MB_NON_ANIMATED_DOOR'))
+    k.leg()
+    for x,y,s in ex:
+        if s==D_: k.over[y,x]=False                             # in een deuropening staat de speler vóór de tekening
+    g,dd,el=gedrag(k,ex,d.get('hoger',0)); k.uit={n:[T(x,y) for x,y,s in cs] for n,cs in uit.items()}; k.geb=(g,dd,el); k.start=T(*d['start']); return k
+def bereik(k):
+    """zelfde regels als de game: hoogte 0 past overal, anders gelijk; water telt niet"""
+    g,d,el=k.geb; zien={k.start}; st=[k.start]
+    while st:
+        x,y=st.pop()
+        for q in ((x+1,y),(x-1,y),(x,y+1),(x,y-1)):
+            if q in zien or not(0<=q[0]<k.W and 0<=q[1]<k.H) or d[q[1],q[0]]: continue
+            a,b=el[y,x],el[q[1],q[0]]
+            if 1 in(a,b) or a and b and a!=b or (a==0)!=(b==0) and q[1]==y: continue
+            zien.add(q); st.append(q)
+    return zien
+def groep(naam,leden,uit,defs):
+    ks=[maak(n,defs[n]) for n in leden]; W=max(k.W for k in ks); H=sum(k.H for k in ks); g=np.zeros((H*P,W*P,4),np.uint8); b=g.copy(); ov=np.zeros((H,W),bool); ge=np.zeros((H,W),int); y=0
+    for k in ks:
+        g[y*P:(y+k.H)*P,:k.pw]=k.g.a; b[y*P:(y+k.H)*P,:k.pw]=k.b.a; ov[y:y+k.H,:k.W]=k.over; ge[y:y+k.H,:k.W]=k.geb[0]; k.y0=y
+        if k.W<W: g[y*P:(y+k.H)*P,k.pw:]=np.tile(k.g.a[:32,:32],((k.H+1)//2,(W-k.W+1)//2,1))[:k.H*P,:(W-k.W)*P]
+        y+=k.H
+    r=gba.compileer(g,b,uit+'/'+naam,naam,ov,gedrag=ge); mp=np.fromfile(uit+'/'+naam+'/map.bin','<u2').reshape(H,W); beeld,_=gba.render(uit+'/'+naam); info={}
+    for n,k in zip(leden,ks):
+        m=mp[k.y0:k.y0+k.H,:k.W]; _,d,el=k.geb; (m|d.astype('<u2')<<10|el.astype('<u2')<<12).astype('<u2').tofile(f'{uit}/{n}.map'); rand=[]
+        for i in range(4): c=np.bincount(m[i//2::2,i%2::2].ravel()); rand.append(int(c.argmax()))
+        (np.array(rand,'<u2')|0x0C00).astype('<u2').tofile(f'{uit}/{n}.border'); z=bereik(k); L=dict(k.uit,deur=[(x,y-1) for x,y in k.deuren]); los={a:[c for c in cs if c not in z] for a,cs in L.items()}; it=[c for c in k.items if c not in z]
+        info[n]=dict(W=k.W,H=k.H,groep=naam,past=bool(r['past']),deuren=L['deur'],items=k.items,borden=k.borden,npc=k.npc,uit=k.uit,start=k.start,off=k.off); print(' ',n,k.W,'x',k.H,(k.W+15)*(k.H+14),'past',r['past'],'onbereikbaar',{a:c for a,c in los.items() if c},'items',it)
+        im=Image.fromarray(beeld[k.y0*P:(k.y0+k.H)*P,:k.pw]); im.save(f'{uit}/{n}.png')
+    json.dump(info,open(f'{uit}/{naam}.json','w')); return r
+if __name__=='__main__':
+    U=sys.argv[1]; os.makedirs(U,exist_ok=True); D=kaarten()
+    for g in sys.argv[2:] or GROEP: groep(g,GROEP[g],U,D)

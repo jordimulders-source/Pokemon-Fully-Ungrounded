@@ -177,3 +177,6 @@ Reactie Jordi (15 dec): "Ik vind dit een best goede basis, mooie startlocatie oo
 - Kan v4 zo naar de game? Nee: de regiokaart in de game toont 28×15 vakken van 8×8 px (`src/region_map.c`, `MAP_WIDTH`/`MAP_HEIGHT`); v4 is 48×28 en past niet op het GBA-scherm (240×160). Keuze tussen krimpen of scrollen; Jordi: "liever krimpen voor het overzicht".
 - `regiokaart5.png` / `regiokaart5_namen.png` (`tools/concept/regiokaart5.py`): v4 gekrompen naar 28×15. Niet gelijkmatig: de hoogvlakte (het begin) houdt meer ruimte, zee en randen krimpen meer (`VXP/NXP`, `VYP/NYP` in het script). Zelfde plekken, routes en hoofdpad als v4; plaatsen met de hand op het kleine raster gezet; Galápagos-eilanden vergroot zodat ze blijven bestaan.
 - Nog te doen voor de game (later, als de eerste kaarten gebouwd worden): land/kust/routes uit tegels van 8×8 opbouwen (max. 256 verschillende) en `map.bin` laten wegschrijven; `region_map_layout.h` (plek per vak) en `region_map_sections.json` (namen, Fly-punten).
+
+## Speelbare testkaarten (22 dec)
+Zeven plekken uit het begin van de regio zijn verbonden en speelbaar in de ROM: zie `kaarten/proto5/README.md`. Volgorde en verbindingen zijn voorlopig.

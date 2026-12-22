@@ -1849,39 +1849,39 @@
     },
     {
       "id": "MAPSEC_START_TOWN",
-      "name": "START TOWN",
+      "name": "STARTSTAD",
       "x": 4,
       "y": 11,
       "width": 1,
       "height": 1
     },
     {
-      "id": "MAPSEC_LAKE_ACUITY",
-      "name": "LAKE ACUITY"
+      "id": "MAPSEC_HOOGVLAKTE",
+      "name": "HOOGVLAKTE"
     },
     {
-      "id": "MAPSEC_LAKE_VALOR",
-      "name": "LAKE VALOR"
+      "id": "MAPSEC_ZOUTVLAKTE",
+      "name": "ZOUTVLAKTE"
     },
     {
-      "id": "MAPSEC_LAKE_VERITY",
-      "name": "LAKE VERITY"
+      "id": "MAPSEC_RODE_LAGUNE",
+      "name": "RODE LAGUNE"
     },
     {
-      "id": "MAPSEC_MT_CORONET",
-      "name": "MT. CORONET"
+      "id": "MAPSEC_SNEEUWBERGEN",
+      "name": "SNEEUWBERGEN"
     },
     {
-      "id": "MAPSEC_SPEAR_PILLAR",
-      "name": "SPEAR PILLAR"
+      "id": "MAPSEC_BERGROUTE",
+      "name": "BERGROUTE"
     },
     {
       "id": "MAPSEC_CROWN_TUNDRA",
       "name": "CROWN TUNDRA"
     },
     {
-      "id": "MAPSEC_HALL_OF_ORIGIN",
-      "name": "HALL OF ORIGIN"
+      "id": "MAPSEC_LAGUNEROUTE",
+      "name": "LAGUNEROUTE"
     }
   ]
 }

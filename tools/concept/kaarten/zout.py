@@ -320,7 +320,7 @@ def bouw():
         ki=16 if y>=18 else int(math.sqrt(max(0,16**2-((18-y)*1.5)**2))) if y>7 else -1
         for x in range(-ki,ki+1): o.p(24+x,y,HOUT[4])
     for y in range(12,40,7): o.r(1,y,6,y,STEEN[3]); o.r(42,y,46,y,STEEN[3])
-    k.zetob(o,42,7,None,(3,2),dx=8)
+    k.zetob(o,42,7,None,(3,2),dx=8); k.dicht[7,43]=k.dicht[7,44]=False
     k.zetob(station(),8,16,'gebouw',(9,4),deur=12)
     k.zetob(zijwagon(ROOD,W=112,soort='center'),21,15,'gebouw',(7,4),deur=24); k.zetob(martwagon(),29,15,'gebouw',(7,4),deur=32)
     k.zetob(kopwagon(OKER,TURK),3,30,'gebouw',(3,5),deur=4); k.zetob(kopwagon(TURK,ROOD),7,29,'gebouw',(3,5),deur=8)

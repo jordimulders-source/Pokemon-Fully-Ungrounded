@@ -106,3 +106,12 @@ Blauwdruk: **Coldstep Cave** (randen af, geen onafgemaakte sprites) en `Route136
 - **Gekleurd strooiwerk: buren nooit dezelfde kleur** (Jordi, 22 dec): kleur niet uit hoek of positie rekenen (geeft groepjes), maar per vlek de kleur kiezen die de buren niet hebben, en dat meten (`strooi()` in `disco.py`).
 - **Vloertegels in de kijkhoek van de kaart** (Jordi, 22 dec: "out of place [...] qua perspectief"): niet vierkant met een opstaand randje (leest als recht van voren), maar 16×12 met smalle voegen, en een rand met diepte: voorkant bij een podium, achterwand bij een kuil (`dansvloer()` in `disco.py`).
 - **Stalagmieten zijn geen driehoeken** (Jordi, 22 dec): stapel ongelijke, afgeronde bobbels (`DRUIP` in `disco.py`).
+
+### Eigen kaarten speelbaar maken (proto5, 22 dec)
+- **Volgorde:** `tools/concept/kaarten/spel.py` (tekenen + compileren) → `tools/grounded/maptools/sielo_wereld.py` (in de game) → `looptest.py` (zelf lopen, warps controleren). Teksten, trainers en items alleen in `sielo_inhoud.py`; `data/maps/` van deze kaarten wordt overschreven.
+- **Naadloos aan elkaar = samen compileren:** stapel de kaarten op één canvas (`groep()`), dan delen ze tegels, paletten én metatiles. De grens is dan meestal 1024 metatiles, niet de tegels; los strooiwerk (stenen, gras over een oever) kost de meeste.
+- **Hoogtes aan beide kanten van een naadloze rand gelijk houden** (`hoger=1` tilt een hele kaart een niveau op), anders loop je tegen een onzichtbare muur.
+- **Marge van 8 cellen rond elke kaart**, gevuld met bomen of rotsen; pijl-warps op de oude rand. Effen randen rechtdoor trekken, niet per 32 pixels herhalen (geeft strepen).
+- **In een deur- of grotopening mag niets over de speler heen liggen** (`k.over` uit), anders verdwijnt zijn hoofd als hij ervoor staat.
+- Bit 8 en 9 van de metatile-attributen kiezen de kleur van het meebewegende gras (geel, wit); `SetSieloGrassPalette` in `field_effect_helpers.c`.
+- 's Nachts is de overworld donker (echte klok): voor beelden overdag de uren in `localTimeOffset` verschuiven.

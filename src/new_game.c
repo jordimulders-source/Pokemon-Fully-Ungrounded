@@ -134,8 +134,8 @@ static void WarpToStartTown(void)
     if (IS_FRLG)
         SetWarpDestination(MAP_GROUP(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), MAP_NUM(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), WARP_ID_NONE, 6, 6);
     else
-    // Fully Ungrounded: start midden in StartTown (plaatshouder voor de echte startstad)
-    SetWarpDestination(MAP_GROUP(MAP_START_TOWN), MAP_NUM(MAP_START_TOWN), WARP_ID_NONE, 9, 12);
+    // Fully Ungrounded: start in de slaapkamer (testkaarten van Sielo)
+    SetWarpDestination(MAP_GROUP(MAP_START_TOWN_PLAYERS_HOUSE_2F), MAP_NUM(MAP_START_TOWN_PLAYERS_HOUSE_2F), WARP_ID_NONE, 4, 4);
     WarpIntoMap();
 }
 

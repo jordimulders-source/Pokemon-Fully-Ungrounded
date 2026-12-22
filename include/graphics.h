@@ -434,6 +434,8 @@ extern const u32 gItemIcon_ElectricFan[];
 extern const u16 gItemIconPalette_ElectricFan[];
 extern const u32 gItemIcon_LawnMower[];
 extern const u16 gItemIconPalette_LawnMower[];
+extern const u32 gItemIcon_Boombox[];
+extern const u16 gItemIconPalette_Boombox[];
 extern const u16 gItemIconPalette_Potion[];
 extern const u16 gItemIconPalette_SuperPotion[];
 extern const u16 gItemIconPalette_HyperPotion[];
@@ -796,6 +798,9 @@ extern const u16 gItemIconPalette_RedNectar[];
 extern const u16 gItemIconPalette_YellowNectar[];
 extern const u16 gItemIconPalette_PinkNectar[];
 extern const u16 gItemIconPalette_PurpleNectar[];
+extern const u16 gItemIconPalette_GreenNectar[];
+extern const u16 gItemIconPalette_BlackNectar[];
+extern const u16 gItemIconPalette_BlueNectar[];
 // Plates
 extern const u32 gItemIcon_Plate[];
 extern const u16 gItemIconPalette_FlamePlate[];

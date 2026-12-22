@@ -277,16 +277,16 @@ gCryTable::
 .endif @ P_FAMILY_CUBONE
 .if P_FAMILY_HITMONS == TRUE
 .if P_GEN_2_CROSS_EVOS == TRUE
-.if FU_TYROGUE_HITMONLEE_HITMONCHAN == TRUE
+.if FU_TYROGUE == TRUE
 	cry Cry_Tyrogue
-.endif @ FU_TYROGUE_HITMONLEE_HITMONCHAN
+.endif @ FU_TYROGUE
 .endif @ P_GEN_2_CROSS_EVOS
-.if FU_TYROGUE_HITMONLEE_HITMONCHAN == TRUE || P_FU_SOORTEN == TRUE @ FU: cry voor de regionale vorm
+.if FU_HITMONLEE_HITMONCHAN == TRUE || P_FU_SOORTEN == TRUE @ FU: cry voor de regionale vorm
 	cry Cry_Hitmonlee
-.endif @ FU_TYROGUE_HITMONLEE_HITMONCHAN
-.if FU_TYROGUE_HITMONLEE_HITMONCHAN == TRUE || P_FU_SOORTEN == TRUE @ FU: cry voor de regionale vorm
+.endif @ FU_HITMONLEE_HITMONCHAN
+.if FU_HITMONLEE_HITMONCHAN == TRUE || P_FU_SOORTEN == TRUE @ FU: cry voor de regionale vorm
 	cry Cry_Hitmonchan
-.endif @ FU_TYROGUE_HITMONLEE_HITMONCHAN
+.endif @ FU_HITMONLEE_HITMONCHAN
 .if P_GEN_2_CROSS_EVOS == TRUE
 	cry Cry_Hitmontop
 .endif @ P_GEN_2_CROSS_EVOS
@@ -2670,6 +2670,7 @@ gCryTable::
 	cry Cry_Gengas
 	cry Cry_Harpiary
 	cry Cry_MrPrime
+	cry Cry_RotomDj
 	cry Cry_Regiaqua
 	cry Cry_Regicosmo
 	cry Cry_Kunturay
@@ -2959,16 +2960,16 @@ gCryTable_Reverse::
 .endif @ P_FAMILY_CUBONE
 .if P_FAMILY_HITMONS == TRUE
 .if P_GEN_2_CROSS_EVOS == TRUE
-.if FU_TYROGUE_HITMONLEE_HITMONCHAN == TRUE
+.if FU_TYROGUE == TRUE
 	cry_reverse Cry_Tyrogue
-.endif @ FU_TYROGUE_HITMONLEE_HITMONCHAN
+.endif @ FU_TYROGUE
 .endif @ P_GEN_2_CROSS_EVOS
-.if FU_TYROGUE_HITMONLEE_HITMONCHAN == TRUE || P_FU_SOORTEN == TRUE @ FU: cry voor de regionale vorm
+.if FU_HITMONLEE_HITMONCHAN == TRUE || P_FU_SOORTEN == TRUE @ FU: cry voor de regionale vorm
 	cry_reverse Cry_Hitmonlee
-.endif @ FU_TYROGUE_HITMONLEE_HITMONCHAN
-.if FU_TYROGUE_HITMONLEE_HITMONCHAN == TRUE || P_FU_SOORTEN == TRUE @ FU: cry voor de regionale vorm
+.endif @ FU_HITMONLEE_HITMONCHAN
+.if FU_HITMONLEE_HITMONCHAN == TRUE || P_FU_SOORTEN == TRUE @ FU: cry voor de regionale vorm
 	cry_reverse Cry_Hitmonchan
-.endif @ FU_TYROGUE_HITMONLEE_HITMONCHAN
+.endif @ FU_HITMONLEE_HITMONCHAN
 .if P_GEN_2_CROSS_EVOS == TRUE
 	cry_reverse Cry_Hitmontop
 .endif @ P_GEN_2_CROSS_EVOS
@@ -5352,6 +5353,7 @@ gCryTable_Reverse::
 	cry_reverse Cry_Gengas
 	cry_reverse Cry_Harpiary
 	cry_reverse Cry_MrPrime
+	cry_reverse Cry_RotomDj
 	cry_reverse Cry_Regiaqua
 	cry_reverse Cry_Regicosmo
 	cry_reverse Cry_Kunturay

@@ -169,6 +169,24 @@ def mower():
     i.save('rotom_lawn_mower', base_pal((40, 112, 48), (88, 184, 72), (168, 232, 128)))
 
 
+def boombox():  # Fully Ungrounded: kleuren van DJ Rotom
+    i = Icon()
+    i.rect(5, 2, 18, 3, OUT, shaded=False)
+    i.rect(5, 4, 6, 6, DGREY, shaded=False)
+    i.rect(17, 4, 18, 6, DGREY, shaded=False)
+    i.rect(0, 6, 23, 20, BODY)
+    for cx in (6, 18):
+        i.circle(cx, 14, 4.2, OUT, shaded=False)
+        i.circle(cx, 14, 3.2, DGREY, shaded=False)
+        i.circle(cx, 14, 1.6, GLASS, shaded=False)
+        i.put(cx - 2, 12, GREY)
+    for x, h in ((11, 4), (12, 3)):  # equalizer
+        i.line([(x, 16 - k) for k in range(5)], OUT)
+        i.line([(x, 16 - k) for k in range(h)], ACC)
+    i.line([(x, 9) for x in range(9, 15)], GREY)
+    i.save('rotom_boombox', base_pal((168, 64, 24), (232, 112, 48), (255, 176, 112), glass=(24, 32, 56), acc=(88, 216, 136)))
+
+
 if __name__ == '__main__':
-    for f in (oven, washer, fridge, fan, mower):
+    for f in (oven, washer, fridge, fan, mower, boombox):
         f()

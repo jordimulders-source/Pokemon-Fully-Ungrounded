@@ -1043,6 +1043,9 @@ enum __attribute__((packed)) Move
     MOVE_SIREN_SONG, // FU: Jynx (regional)
     MOVE_BARTITSU, // FU: Mr. Prime
     MOVE_PICK_A_CARD, // FU: Alakazam (regional)
+    MOVE_PETRIFY, // FU: Claydol (regional)
+    MOVE_BICYCLE_KICK, // FU: Hitmonlee (regional)
+    MOVE_ICE_BREAKER, // FU: Hitmonchan (regional)
     MOVES_COUNT_GEN9,
 
     // Add any custom moves here, not further down!

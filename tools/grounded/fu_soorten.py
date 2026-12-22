@@ -65,6 +65,8 @@ REGIONAAL = {
     'Hitmonlee (regional)': ('HITMONLEE', 'REGIONAL'), 'Hitmonchan (regional)': ('HITMONCHAN', 'REGIONAL'),
     '"DJ Rotom"': ('ROTOM', 'DJ'),
 }
+# regionale vormen met een eigen cry (Jordi, 19 dec: "Ja eigen cries")
+REGIONAAL_EIGEN_CRY = {'ROTOM_DJ'}
 AL_IN_ROM = {'Grimer (regional)', 'Muk (regional)'}
 STARTERS = {'PALPACA', 'LLAMAULER', 'CHOLUCHA', 'BANDOLINGO', 'COATHIEF', 'VIGILOOT', 'NOCTICUE', 'MOONKEY', 'CURIQUI'}
 # vormen van één eigen soort (zelfde dexnummer; de eerste is de basis)
@@ -226,7 +228,7 @@ for s in soorten:
     s['iconPal'] = icoonpalet(ic)
     voetafdruk(f'{GP}/voetafdruk/af/{st}.png', f'{d}/footprint.png')
     s['kleur'] = lichaamskleur(im)
-    if not s['regional']:
+    if not s['regional'] or s['const'] in REGIONAAL_EIGEN_CRY:
         shutil.copy(cries[st], f'sound/direct_sound_samples/cries/{st}.wav')
         s['cry'] = f'CRY_{s["const"]}' if s['const'] not in ('GNOMETROTTER_ICE', 'GNOMETROTTER_GRASS') else 'CRY_GNOMETROTTER_ROCK'
     else:
@@ -238,7 +240,7 @@ for s in soorten:
     s['symbool'] = pascal(s['const'])
 
 eigen = [s for s in soorten if s['eigen_dex']]
-eigen_cry = [s for s in soorten if not s['regional'] and s['const'] not in ('GNOMETROTTER_ICE', 'GNOMETROTTER_GRASS')]
+eigen_cry = [s for s in soorten if (not s['regional'] or s['const'] in REGIONAAL_EIGEN_CRY) and s['const'] not in ('GNOMETROTTER_ICE', 'GNOMETROTTER_GRASS')]
 
 # ---------------------------------------------------------------- code schrijven
 def regio(path, begin, end, body):
@@ -333,6 +335,7 @@ for s in soorten:
     L += [f'        .genderRatio = {gender},{V("gender")}',
           f'        .eggCycles = {d.get("eggCycles", 120 if leg else 20)},',
           f'        .friendship = {d.get("friendship", "0" if leg else "STANDARD_FRIENDSHIP")},',
+          *([f'        .itemRare = {d["itemRare"]},'] if d.get('itemRare') else []),
           f'        .growthRate = {d.get("growthRate", "GROWTH_SLOW" if leg else "GROWTH_MEDIUM_FAST")},{V("growthRate")}',
           f'        .eggGroups = MON_EGG_GROUPS({", ".join(d.get("eggGroups", ["EGG_GROUP_NO_EGGS_DISCOVERED"] if leg else ["EGG_GROUP_FIELD"]))}),{V("eggGroups")}',
           f'        .abilities = {{ {", ".join(ab)} }},{V("abilities")}',
@@ -362,11 +365,17 @@ for s in soorten:
     if leg:
         L += ['        .isSubLegendary = TRUE,' if s['const'].startswith('REGI') else '        .isRestrictedLegendary = TRUE,',
               '        .isFrontierBanned = TRUE,', '        .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,']
+    for k in ('formSpeciesIdTable', 'formChangeTable'):  # vorm die met een item wisselt (DJ Rotom)
+        if k in d:
+            L.append(f'        .{k} = {d[k]},')
     if d.get('evolutions'):
         L += ['        .evolutions = EVOLUTION(' + ',\n                                '.join(('{%s, %s, SPECIES_%s, CONDITIONS({%s})}' if len(e) == 4 else '{%s, %s, SPECIES_%s}') % tuple(e) for e in d['evolutions']) + '),']
     L += [f'        .levelUpLearnset = s{s["symbool"]}LevelUpLearnset,',
           f'        .teachableLearnset = s{s["symbool"]}TeachableLearnset,',
-          f'        .eggMoveLearnset = s{s["symbool"]}EggMoveLearnset,', '    },', '']
+          f'        .eggMoveLearnset = s{s["symbool"]}EggMoveLearnset,']
+    if d.get('formTables'):  # vormen die met een item in elkaar veranderen (Oricorio)
+        L += [f'        .formSpeciesIdTable = s{d["formTables"]}FormSpeciesIdTable,', f'        .formChangeTable = s{d["formTables"]}FormChangeTable,']
+    L += ['    },', '']
     out += L
 out += ['#endif //P_FU_SOORTEN', '', '#ifdef __INTELLISENSE__', '};', '#endif', '']
 open('src/data/pokemon/species_info/fu_families.h', 'w').write('\n'.join(out))

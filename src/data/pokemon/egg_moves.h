@@ -6943,7 +6943,7 @@ static const u16 sRuffletRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in ov
 static const u16 sHarpiaryEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
     MOVE_UNAVAILABLE,
 };
-static const u16 sOddishRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sOddishRegionalEggMoveLearnset[] = {
     MOVE_SYNTHESIS,
     MOVE_FLAIL,
     MOVE_TICKLE,
@@ -6954,16 +6954,16 @@ static const u16 sOddishRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in ove
     MOVE_NATURE_POWER,
     MOVE_UNAVAILABLE,
 };
-static const u16 sGloomRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sGloomRegionalEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sVileplumeRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sVileplumeRegionalEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sBaltoyRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sBaltoyRegionalEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sClaydolRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sClaydolRegionalEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sSwabluRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
@@ -6972,13 +6972,25 @@ static const u16 sSwabluRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in ove
 static const u16 sAltariaRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
     MOVE_UNAVAILABLE,
 };
-static const u16 sOricorioCumbiaEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sOricorioCumbiaEggMoveLearnset[] = {
+    MOVE_PLUCK,
+    MOVE_TAILWIND,
+    MOVE_SAFEGUARD,
+    MOVE_CAPTIVATE,
     MOVE_UNAVAILABLE,
 };
-static const u16 sOricorioTangoEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sOricorioTangoEggMoveLearnset[] = {
+    MOVE_PLUCK,
+    MOVE_TAILWIND,
+    MOVE_SAFEGUARD,
+    MOVE_CAPTIVATE,
     MOVE_UNAVAILABLE,
 };
-static const u16 sOricorioSambaEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sOricorioSambaEggMoveLearnset[] = {
+    MOVE_PLUCK,
+    MOVE_TAILWIND,
+    MOVE_SAFEGUARD,
+    MOVE_CAPTIVATE,
     MOVE_UNAVAILABLE,
 };
 static const u16 sPincurchinRegionalEggMoveLearnset[] = {
@@ -7036,7 +7048,7 @@ static const u16 sHitmonleeRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in 
 static const u16 sHitmonchanRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
     MOVE_UNAVAILABLE,
 };
-static const u16 sRotomDjEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sRotomDjEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sRegiaquaEggMoveLearnset[] = {

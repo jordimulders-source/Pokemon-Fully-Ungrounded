@@ -6244,7 +6244,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Seaweed"),
         .height = 5,
         .weight = 54,
-        .description = COMPOUND_STRING(// VOORLOPIG
+        .description = COMPOUND_STRING(
             "It lives in cold, shallow kelp forests.\n"
             "It grips the rocks with its feet so the\n"
             "current cannot carry it away."),
@@ -6304,7 +6304,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Lava Lump"),
         .height = 8,
         .weight = 280,
-        .description = COMPOUND_STRING(// VOORLOPIG
+        .description = COMPOUND_STRING(
             "It sank to the deep sea to settle by a\n"
             "hot vent. Minerals harden into a lump\n"
             "on its head, and it drools lava."),
@@ -6364,7 +6364,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Sea Vent"),
         .height = 12,
         .weight = 320,
-        .description = COMPOUND_STRING(// VOORLOPIG
+        .description = COMPOUND_STRING(
             "The lump on its head burst open into a\n"
             "hot vent. Anemones grow in its warmth,\n"
             "and deep-sea creatures gather around."),
@@ -6423,7 +6423,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Monolith"),
         .height = 5,
         .weight = 400,
-        .description = COMPOUND_STRING(// VOORLOPIG
+        .description = COMPOUND_STRING(
             "A vanished people carved it out of a\n"
             "single block of stone. It still spins\n"
             "through the ruins they left behind."),
@@ -6483,7 +6483,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Gatekeeper"),
         .height = 15,
         .weight = 2200,
-        .description = COMPOUND_STRING(// VOORLOPIG
+        .description = COMPOUND_STRING(
             "It stands guard at an ancient gate, with\n"
             "two staffs floating at its sides. No one\n"
             "remembers where the gate once led."),
@@ -6635,34 +6635,37 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_ORICORIO_CUMBIA] = // Oricorio (cumbia)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 75,
+        .baseAttack    = 70,
+        .baseDefense   = 70,
+        .baseSpeed     = 93,
+        .baseSpAttack  = 98,
+        .baseSpDefense = 70,
         .types = MON_TYPES(TYPE_WATER, TYPE_FLYING),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .catchRate = 45,
+        .expYield = 167,
+        .evYield_SpAttack = 2,
+        .genderRatio = PERCENT_FEMALE(75),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .itemRare = ITEM_BLUE_NECTAR,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FLYING),
+        .abilities = { ABILITY_DANCER, ABILITY_SWIFT_SWIM, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BLUE,
         .speciesName = _("Oricorio"),
         .cryId = CRY_ORICORIO_BAILE,
         .natDexNum = NATIONAL_DEX_ORICORIO,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .categoryName = _("Dancing"),
+        .height = 6,
+        .weight = 34,
+        .description = COMPOUND_STRING(
+            "This form of Oricorio has sipped\n"
+            "blue nectar. It sways its skirt of\n"
+            "feathers like waves, then sweeps its\n"
+            "opponents away in a surge of water."),
+        .pokemonScale = 422,
+        .pokemonOffset = 12,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_OricorioCumbia,
@@ -6689,38 +6692,43 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .levelUpLearnset = sOricorioCumbiaLevelUpLearnset,
         .teachableLearnset = sOricorioCumbiaTeachableLearnset,
         .eggMoveLearnset = sOricorioCumbiaEggMoveLearnset,
+        .formSpeciesIdTable = sOricorioFormSpeciesIdTable,
+        .formChangeTable = sOricorioFormChangeTable,
     },
 
     [SPECIES_ORICORIO_TANGO] = // Oricorio (tango)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 75,
+        .baseAttack    = 70,
+        .baseDefense   = 70,
+        .baseSpeed     = 93,
+        .baseSpAttack  = 98,
+        .baseSpDefense = 70,
         .types = MON_TYPES(TYPE_DARK, TYPE_FLYING),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .catchRate = 45,
+        .expYield = 167,
+        .evYield_SpAttack = 2,
+        .genderRatio = PERCENT_FEMALE(75),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .itemRare = ITEM_BLACK_NECTAR,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FLYING),
+        .abilities = { ABILITY_DANCER, ABILITY_INTIMIDATE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BLACK,
         .speciesName = _("Oricorio"),
         .cryId = CRY_ORICORIO_BAILE,
         .natDexNum = NATIONAL_DEX_ORICORIO,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .categoryName = _("Dancing"),
+        .height = 6,
+        .weight = 34,
+        .description = COMPOUND_STRING(
+            "It holds its opponents' gaze with slow,\n"
+            "elegant steps. Once they are lost in\n"
+            "the dance, it strikes from the dark\n"
+            "and leaves without a sound."),
+        .pokemonScale = 422,
+        .pokemonOffset = 12,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_OricorioTango,
@@ -6747,38 +6755,43 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .levelUpLearnset = sOricorioTangoLevelUpLearnset,
         .teachableLearnset = sOricorioTangoTeachableLearnset,
         .eggMoveLearnset = sOricorioTangoEggMoveLearnset,
+        .formSpeciesIdTable = sOricorioFormSpeciesIdTable,
+        .formChangeTable = sOricorioFormChangeTable,
     },
 
     [SPECIES_ORICORIO_SAMBA] = // Oricorio (samba)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 75,
+        .baseAttack    = 70,
+        .baseDefense   = 70,
+        .baseSpeed     = 93,
+        .baseSpAttack  = 98,
+        .baseSpDefense = 70,
         .types = MON_TYPES(TYPE_GRASS, TYPE_FLYING),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .catchRate = 45,
+        .expYield = 167,
+        .evYield_SpAttack = 2,
+        .genderRatio = PERCENT_FEMALE(75),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
-        .bodyColor = BODY_COLOR_GRAY,
+        .itemRare = ITEM_GREEN_NECTAR,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FLYING),
+        .abilities = { ABILITY_DANCER, ABILITY_CHLOROPHYLL, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_GREEN,
         .speciesName = _("Oricorio"),
         .cryId = CRY_ORICORIO_BAILE,
         .natDexNum = NATIONAL_DEX_ORICORIO,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+        .categoryName = _("Dancing"),
+        .height = 6,
+        .weight = 34,
+        .description = COMPOUND_STRING(
+            "This form of Oricorio has sipped\n"
+            "green nectar. It draws opponents into\n"
+            "its joyful parade, then buries them\n"
+            "under a storm of petals."),
+        .pokemonScale = 422,
+        .pokemonOffset = 12,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_OricorioSamba,
@@ -6805,6 +6818,8 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .levelUpLearnset = sOricorioSambaLevelUpLearnset,
         .teachableLearnset = sOricorioSambaTeachableLearnset,
         .eggMoveLearnset = sOricorioSambaEggMoveLearnset,
+        .formSpeciesIdTable = sOricorioFormSpeciesIdTable,
+        .formChangeTable = sOricorioFormChangeTable,
     },
 
     [SPECIES_PINCURCHIN_REGIONAL] = // Pincurchin (regional)
@@ -7527,36 +7542,36 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_HITMONLEE_REGIONAL] = // Hitmonlee (regional)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 45,
+        .baseAttack    = 140,
+        .baseDefense   = 40,
+        .baseSpeed     = 135,
+        .baseSpAttack  = 35,
+        .baseSpDefense = 60,
         .types = MON_TYPES(TYPE_FIRE),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
-        .eggCycles = 20,
+        .catchRate = 45,
+        .expYield = 159,
+        .evYield_Attack = 2,
+        .genderRatio = MON_MALE,
+        .eggCycles = 25,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_HUMAN_LIKE),
+        .abilities = { ABILITY_RECKLESS, ABILITY_UNBURDEN, ABILITY_NONE },
         .bodyColor = BODY_COLOR_RED,
         .speciesName = _("Hitmonlee"),
         .cryId = CRY_HITMONLEE,
         .natDexNum = NATIONAL_DEX_HITMONLEE,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .categoryName = _("Glassblown"),
+        .height = 15,
+        .weight = 450,
         .description = COMPOUND_STRING(// VOORLOPIG
             "Data on this Pokémon is still being\n"
             "gathered."),
         .pokemonScale = 256,
-        .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .pokemonOffset = 3,
+        .trainerScale = 259,
+        .trainerOffset = 1,
         .frontPic = gMonFrontPic_HitmonleeRegional,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 0,
@@ -7585,36 +7600,36 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_HITMONCHAN_REGIONAL] = // Hitmonchan (regional)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 50,
+        .baseAttack    = 145,
+        .baseDefense   = 45,
+        .baseSpeed     = 115,
+        .baseSpAttack  = 35,
+        .baseSpDefense = 65,
         .types = MON_TYPES(TYPE_ICE),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
-        .eggCycles = 20,
+        .catchRate = 45,
+        .expYield = 159,
+        .evYield_Attack = 2,
+        .genderRatio = MON_MALE,
+        .eggCycles = 25,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_HUMAN_LIKE),
+        .abilities = { ABILITY_IRON_FIST, ABILITY_INNER_FOCUS, ABILITY_NONE },
         .bodyColor = BODY_COLOR_GRAY,
         .speciesName = _("Hitmonchan"),
         .cryId = CRY_HITMONCHAN,
         .natDexNum = NATIONAL_DEX_HITMONCHAN,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .categoryName = _("Sculpture"),
+        .height = 14,
+        .weight = 600,
         .description = COMPOUND_STRING(// VOORLOPIG
             "Data on this Pokémon is still being\n"
             "gathered."),
         .pokemonScale = 256,
-        .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .pokemonOffset = 2,
+        .trainerScale = 277,
+        .trainerOffset = 2,
         .frontPic = gMonFrontPic_HitmonchanRegional,
         .frontPicSize = MON_COORDS_SIZE(40, 64),
         .frontPicYOffset = 0,
@@ -7643,34 +7658,37 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_ROTOM_DJ] = // "DJ Rotom"
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 50,
+        .baseAttack    = 65,
+        .baseDefense   = 107,
+        .baseSpeed     = 86,
+        .baseSpAttack  = 105,
+        .baseSpDefense = 107,
         .types = MON_TYPES(TYPE_ELECTRIC, TYPE_STEEL),
-        .catchRate = 45, // VOORLOPIG
-        .expYield = 100, // VOORLOPIG
-        .evYield_HP = 1, // VOORLOPIG
-        .genderRatio = PERCENT_FEMALE(50), // VOORLOPIG
+        .catchRate = 45,
+        .expYield = 182,
+        .evYield_Speed = 1,
+        .evYield_SpAttack = 1,
+        .genderRatio = MON_GENDERLESS,
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_MEDIUM_FAST, // VOORLOPIG
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD), // VOORLOPIG
-        .abilities = { ABILITY_BALL_FETCH, ABILITY_NONE, ABILITY_NONE }, // VOORLOPIG
-        .bodyColor = BODY_COLOR_BROWN,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_AMORPHOUS),
+        .abilities = { ABILITY_LEVITATE, ABILITY_NONE, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_RED,
         .speciesName = _("Rotom"),
-        .cryId = CRY_ROTOM,
+        .cryId = CRY_ROTOM_DJ,
         .natDexNum = NATIONAL_DEX_ROTOM,
-        .categoryName = _("Unknown"), // VOORLOPIG
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
+        .categoryName = _("Plasma"),
+        .height = 3,
+        .weight = 3,
         .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
-        .pokemonScale = 256,
-        .pokemonOffset = 0,
+            "Rotom slipped into a boombox and refuses\n"
+            "to leave. When it turns up the bass, the\n"
+            "whole street starts dancing, whether it\n"
+            "wants to or not."),
+        .pokemonScale = 530,
+        .pokemonOffset = 13,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_RotomDj,
@@ -7682,7 +7700,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
             ANIMCMD_FRAME(0, 10),
         ),
         .frontAnimId = ANIM_V_SHAKE,
-        .enemyMonElevation = 0,
+        .enemyMonElevation = 6,
         .backPic = gMonBackPic_RotomDj,
         .backPicSize = MON_COORDS_SIZE(64, 56),
         .backPicYOffset = 0,
@@ -7691,9 +7709,11 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .shinyPalette = gMonShinyPalette_RotomDj,
         .iconSprite = gMonIcon_RotomDj,
         .iconPalIndex = 5,
-        .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
-        SHADOW(0, 2, SHADOW_SIZE_L)
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 10, SHADOW_SIZE_L)
         FOOTPRINT(RotomDj)
+        .formSpeciesIdTable = sRotomFormSpeciesIdTable,
+        .formChangeTable = sRotomFormChangeTable,
         .levelUpLearnset = sRotomDjLevelUpLearnset,
         .teachableLearnset = sRotomDjTeachableLearnset,
         .eggMoveLearnset = sRotomDjEggMoveLearnset,

@@ -27054,6 +27054,57 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_SirenSong, // FU: data/battle_anim_scripts_fu_siren_song.s
     },
+    [MOVE_BICYCLE_KICK] = // FU: signature Hitmonlee (regional) (Jordi, 22 dec: "Signature moves wel prima")
+    {
+        .name = COMPOUND_STRING("Bicycle Kick"),
+        .description = COMPOUND_STRING(
+            "An overhead kick. If it\n"
+            "misses, the user is hurt."),
+        .effect = EFFECT_RECOIL_IF_MISS,
+        .power = 130,
+        .type = TYPE_FIRE,
+        .accuracy = 90,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .gravityBanned = TRUE,
+        .contestEffect = CONTEST_EFFECT_USER_MORE_EASILY_STARTLED,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_BicycleKick, // FU: data/battle_anim_scripts_fu_bicycle_kick.s
+    },
+
+    [MOVE_ICE_BREAKER] = // FU: signature Hitmonchan (regional) (Jordi, 22 dec: "Signature moves wel prima")
+    {
+        .name = COMPOUND_STRING("Ice Breaker"),
+        .description = COMPOUND_STRING(
+            "Punches with a cube of ice.\n"
+            "Lowers the user's Defense."),
+        .effect = EFFECT_HIT,
+        .power = 110,
+        .type = TYPE_ICE,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .punchingMove = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_STAT_MINUS,
+            .defense = 1,
+            .self = TRUE,
+        }),
+        .contestEffect = CONTEST_EFFECT_USER_MORE_EASILY_STARTLED,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_IceBreaker, // FU: data/battle_anim_scripts_fu_ice_breaker.s
+    },
+
     [MOVE_TWIN_PUPPETS] = // FU: signature Shuppetto (Jordi, 21 dec: "twin puppets ook goed")
     {
         .name = COMPOUND_STRING("Twin Puppets"),
@@ -27123,5 +27174,30 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_Quicksilver, // FU: data/battle_anim_scripts_fu_quicksilver.s
+    },
+
+    [MOVE_PETRIFY] = // FU: signature Claydol (regional) (Jordi, 22 dec: "C")
+    {
+        .name = COMPOUND_STRING("Petrify"),
+        .description = COMPOUND_STRING(
+            "Encases the foe in stone.\n"
+            "May cause paralysis."),
+        .effect = EFFECT_HIT,
+        .power = 80,
+        .type = TYPE_ROCK,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_PARALYSIS,
+            .chance = 30,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Petrify, // FU: data/battle_anim_scripts_fu_petrify.s
     },
 };

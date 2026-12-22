@@ -7999,3 +7999,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1754] - Storm Front: animatie r5, de wolk zelf raakt
 - Jordi over r4: "En nu lijkt het niet op water? Wat is eigenlijk hetgeen dat de schade veroorzaakt in deze aanval?" en daarna "De wolk zelf klinkt het meest logisch toch".
 - De windstrepen zijn weg. De wolkjes komen samen boven het doelwit, de wolk weerlicht, komt iets omhoog, stort op het doelwit en spat uiteen in kleine wolkjes. GIF's in `docs/concept/moves/storm_front/r5/`.
+
+### [v.0.0.1755] - Altiplano v4 goedgekeurd (22 dec)
+- Jordi: "Ik vind deze goed". Alleen documentatie; v4 zat al in de ROM.

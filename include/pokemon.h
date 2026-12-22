@@ -421,7 +421,7 @@ struct SpeciesInfo /*0xC4*/
     u8 safariZoneFleeRate;
 
     // Pokédex data
-    u8 categoryName[13];
+    u8 categoryName[14]; // FU: was 13, "Fruit Vampire" (Batango) is 13 letters
     u8 speciesName[POKEMON_NAME_LENGTH + 1];
     enum PokemonCry cryId:16;
     enum NationalDexOrder natDexNum:16;

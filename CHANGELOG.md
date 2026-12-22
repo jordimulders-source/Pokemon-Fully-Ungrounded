@@ -7286,3 +7286,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "nee alleen zenith". Starbloom vervalt.
 - Nieuwe move Zenith (Cosmic, special, 80, 100%, 10 PP; in de zon 1,5x, met Mega Sol altijd) in de game en de battle sim; test in `test/battle/grounded/fu_zenith.c`.
 - Eigen animatie r1 (`data/battle_anim_scripts_fu_zenith.s`, `src/battle_anim_fu_zenith.c`, sprites uit `docs/concept/moves/zenith/maak_gfx.py`), GIF's in `docs/concept/moves/zenith/r1/`.
+
+### [v.0.0.1600] - Batango compleet
+- Jordi: "fruit vampire en contrary/unaware, akkoord verder, maar nog wat meer status moves". Batango in de game en de battle sim:
+  - Fruit Vampire, Contrary / Unaware, 110/50/90/95/110/55 (510, HP/Atk/Def/SpA/SpD/Spe), 1,5 m / 20,0 kg, Pokédex, EXP 179, EV HP 2.
+  - Emolga evolueert op lv 35: 's nachts Batango, anders Volugo.
+  - Learnset: evolutie Topsy-Turvy; 1 Topsy-Turvy, Confuse Ray, Nuzzle, Tail Whip; 5 Double Team, 10 Quick Attack, 15 Thunder Shock, 18 Shock Wave, 20 Charge, 20 Air Cutter, 25 Acrobatics, 30 Spark, 35 Encore, 36 Yawn, 38 Parabolic Charge, 40 Volt Switch, 41 Eerie Impulse, 43 Slack Off, 45 Light Screen, 47 Giga Drain, 50 Discharge, 53 Air Slash, 55 Strength Sap, 58 Hurricane.
+  - TM's: die van Emolga zonder U-turn en Wild Charge, plus Giga Drain, Shadow Ball, Reflect, Trick Room, Hyper Beam en Updraft.
+- Een categorienaam mag nu 13 letters zijn (was 12), voor "Fruit Vampire".

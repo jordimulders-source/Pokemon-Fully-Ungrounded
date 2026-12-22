@@ -8536,6 +8536,8 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .levelUpLearnset = sEmolgaLevelUpLearnset,
         .teachableLearnset = sEmolgaTeachableLearnset,
         .eggMoveLearnset = sEmolgaEggMoveLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 35, SPECIES_VOLUGO, CONDITIONS({IF_NOT_TIME, TIME_NIGHT})}, // FU
+                                {EVO_LEVEL, 35, SPECIES_BATANGO, CONDITIONS({IF_TIME, TIME_NIGHT})}), // FU
     },
 #endif //P_FAMILY_EMOLGA
 

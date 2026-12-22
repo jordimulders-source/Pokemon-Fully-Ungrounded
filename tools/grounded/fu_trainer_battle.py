@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Fully Ungrounded: Battle! Trainer, ronde 6 (22 dec): het hele nummer uit de intro gevormd.
+"""Fully Ungrounded: Battle! Trainer. Ronde 7 (22 dec, standaard): alleen de intro, het stuk van 2-4 s herhaalt.
+Ronde 6 (argument `heel`): het hele nummer uit de intro gevormd.
 
 Jordi over ronde 5: "Na de intro lijkt het een heel ander nummer te worden. Geef die intro eens een paar maten meer, je hebt
 dan de percussie en die trompet, dan moet je eigenlijk nog een lijn percussie en dan de trompetten iets epischer, en dan komt de
@@ -18,7 +19,7 @@ Vorm (één tempo, geen tempowissel):
 Klanken: alleen die van de intro + trombone (geen xylofoon, pizzicato, accordeon of nylongitaar).
   624 MUS_FU_VS_TRAINER_A  188 bpm (tempo van de goedgekeurde intro)
   625 MUS_FU_VS_TRAINER_B  zelfde noten, 172 bpm (ook de intro)
-Gebruik: python3 tools/grounded/fu_trainer_battle.py [a b]"""
+Gebruik: python3 tools/grounded/fu_trainer_battle.py [a b] | heel"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fu_themes import Arr, p, place, drums, BAR, KICK, SNARE, CRASH, CONGA_S, CONGA_O, BONGO_H, BOMBO
@@ -74,7 +75,7 @@ E_STR = ['F4:4 A4:4 D5:4 F5:4', 'D5:6 C5:2 Bb4:4 F4:4', 'G4:4 Bb4:4 Eb5:4 G5:4']
 RUN = ['D6', 'C#6', 'Bb5', 'A5', 'G5', 'F5', 'E5', 'D5', 'C#5', 'D5', 'E5', 'F5', 'G5', 'A5', 'Bb5', 'C#6']
 
 
-def build(name, bpm):
+def build(name, bpm, intro=None):
     a = Arr('vs_trainer_' + name, bpm, TRACKS)
     a.ccs['tpt'] += [(6 * BAR - 1, 7, 122)]                   # epische trompetten en alles daarna voller
     lead = {}
@@ -164,6 +165,65 @@ def build(name, bpm):
     def epic(b, k, v=112):
         for part, text, dv in zip(('tpt', 'tpt2', 'horn', 'trb'), EPIC[k], (0, -4, -22, -10)):
             mel(part, b, text, v + dv, legato=0.8, who=part == 'tpt')
+
+    # ---- ronde 7: alleen de intro; het stuk van 2-4 s herhaalt ------------------------------------------------------------
+    def motif(b):                                             # maat 2 van de goedgekeurde intro
+        for part, sh, v in (('tpt', 0, 114), ('horn', -12, 108), ('str', 12, 100)):
+            a.line(part, b, 'D5:2 D5:2 D5:2 r:2 F5:2 E5:1 Eb5:1 D5:4', vel=v, shift=sh, legato=0.7)
+        for pos in ((2, 4, 12) if b == 1 else (0, 2, 4, 12)):
+            a.n('timp', b, pos, 1, p('D2'), 112)
+        drums(a, 'kit', b, [(0, 116), (2, 110), (4, 116), (12, 116)], KICK, ln=1)
+        a.n('kit', b, 12, 2, CRASH, 96)
+
+    def groove(b, second, fill=False):                        # maat 3 / 4 van de goedgekeurde intro
+        bass(b, 'Dm', 'Dm'); drive(b, fill=fill); timp(b, 'Dm'); comp(b, 'Dm', vel=76)
+        if second:
+            stabs(b, 'Dm', (0, 3, 6))
+        else:
+            stabs(b, 'Bb', (12,)); stabs(b, 'C', (14,))
+
+    def answer(b, k, in_motif=False):                                         # tweede slagwerklijn: toms antwoorden in de gaten van de drums
+        if in_motif:                                          # in de rust na D D D
+            a.n('tom', b, 6, 0.9, 53, 104); a.n('tom', b, 7, 0.9, 50, 108)
+            return
+        for q, n, v in (((2, 57, 96), (3, 57, 88), (6, 53, 104), (7, 53, 92)) if k % 2 == 0 else
+                        ((9, 57, 96), (10, 53, 100), (11, 50, 104))):
+            a.n('tom', b, q, 0.9, n, v)
+
+    if intro:
+        a.strict = True
+        run(0, timpani=False)
+        for j in range(15):
+            a.n('timp', 0, j, 0.9, p('A1'), 60 + j * 3)
+        a.n('kit', 0, 0, 2, CRASH, 100)
+        motif(1)
+        for k in range(8):
+            b = 2 + k
+            if intro == 'groove':                             # A: G G vier keer, noot voor noot gelijk
+                groove(b, k % 2 == 1, fill=k == 7)
+            elif k % 2 == 0:                                  # B: groove en motief om en om
+                groove(b, False)
+            elif k < 7:
+                motif(b)
+            else:
+                groove(b, True, fill=True)
+            if 4 <= k < 7:
+                answer(b, k, intro == 'motief' and k % 2 == 1)
+        for k in range(4):
+            b, ch = 10 + k, E_CH[k]
+            epic(b, k)
+            bass(b, ch, E_CH[k + 1] if k < 3 else 'Dm')
+            if k < 3:
+                drive(b, crash=k == 0); timp(b, ch, ((0, 0, 118), (4, 0, 112), (8, 0, 108)))
+            else:
+                drums(a, 'kit', b, [(0, 118)], KICK, ln=1); a.n('kit', b, 0, 2, CRASH, 100)
+                for j in range(8):
+                    a.n('str', b, 8 + j, 0.9, p(['A4', 'C#5', 'E5', 'G5', 'A5', 'Bb5', 'C#6', 'E6'][j]), 98 + j * 2)
+                    if j != 5:
+                        a.n('timp', b, 8 + j, 0.9, p('A1'), 76 + j * 6)
+                    a.n('kit', b, 8 + j, 0.75, SNARE, 76 + j * 6)
+        a.build(2, 14, ORDER)
+        return
 
     # ---- intro 1-4: ronde 4, ongewijzigd ---------------------------------------------------------------------------------
     run(0)
@@ -330,8 +390,13 @@ def build(name, bpm):
     print('  melodie per maat:', ' | '.join('+'.join(lead.get(b, ['-'])) for b in range(END)))
 
 
-SONGS = {'a': 188, 'b': 172}
+SONGS = {'a': (188, 'groove'), 'b': (188, 'motief')}           # ronde 7: alleen de intro
+HEEL = {'a': 188, 'b': 172}                                   # ronde 6: het hele nummer (argument `heel`)
 
 if __name__ == '__main__':
-    for n in (sys.argv[1:] or SONGS):
-        build(n, SONGS[n])
+    if 'heel' in sys.argv:
+        for n in HEEL:
+            build(n, HEEL[n])
+    else:
+        for n in (sys.argv[1:] or SONGS):
+            build(n, *SONGS[n])

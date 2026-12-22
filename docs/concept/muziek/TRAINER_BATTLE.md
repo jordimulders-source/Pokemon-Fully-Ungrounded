@@ -221,3 +221,14 @@ Alleen klanken uit de intro plus trombone; xylofoon, pizzicato, accordeon, nylon
 | C | 8 | 43 / 47 s | niemand leidt: tweede slagwerklijn, X laag in bas, trombone en hoorn, stoten, later R op blokgolf |
 | D | 8 | 54 / 59 s | X op eigen snelheid gaat per maat rond, orgel speelt een doorlopende tweede melodie |
 | E | 8 | 64 / 70 s | de epische trompetten met strijkers ertegen, thema hoog, R loopt terug naar A |
+
+## 17. Feedback Jordi op ronde 6 (22 dec)
+"Nee dat stuk tussen 2 en 4 sec moet meer herhalen, laten we daar eerst op focusen"
+"En als er geluid wegvalt heeft het dus geen zin om het toe te voegen, we bouwen voor de gba, ontzettend belangrijke regel"
+
+## 18. Ronde 7 (22 dec): alleen de intro (songs 624–625, `fu_trainer_battle.py`) — wacht op Jordi
+Tussen 2 en 4 s zit (188 bpm) het slot van het trompetmotief (tot 2,55 s) en daarna de groove. Daarom twee lezingen:
+- **A:** de groove (2 maten) vier keer, daarna de trompetten in akkoorden.
+- **B:** trompetmotief + groove om en om, vier keer, daarna dezelfde trompetten.
+Beide: 14 maten (18 s), 188 bpm, toms als tweede slagwerklijn vanaf de derde herhaling (±7,7 s), trompetten vanaf ±12,8 s, 0 weggevallen noten.
+De rest van het nummer volgt pas als de intro staat; ronde 6 is terug te bouwen met `fu_trainer_battle.py heel` (previews `fu_vs_trainer_a/b.mp3`).

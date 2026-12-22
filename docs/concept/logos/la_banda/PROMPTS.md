@@ -1,4 +1,39 @@
 # Logo La Banda: prompts voor Gemini (22 dec)
+**Geldig: ronde 2 (hieronder).** Jordi over ronde 1: "ik vind dit geen goede pokemon logos, dit lijkt niet op een team aqua/magma/rocket/skull/plasma/neo-plasma logo, iets te overdesigned, meer gta". Kleuren: "zwart wit rood zou ik zeggen". Claude tekent niet zelf, alleen een prompt (Jordi: "nee prompt maar gewoon").
+Opgemeten uit de Aqua- en Magma-logo's in de game: symmetrisch, 1 of 2 kleuren, dikke vormen, de beginletter is het beest.
+Bijlage: `bijlage_coathief.png`.
+
+## Ronde 2, prompt
+```
+Attached is a pixel art sprite of a creature. Design the emblem of a villain team in a Pokemon game, based on the HEAD of this creature. Think of how the emblems of Team Aqua, Team Magma, Team Rocket, Team Skull and Team Plasma work: one very simple symbol that a child could draw from memory. Do not copy any of those emblems, only follow that level of simplicity.
+
+This is a SYMBOL, not an illustration and not a mascot. It must not look like a sports logo, a street gang logo, a tattoo or a video game cover.
+
+Rules:
+- Colours: only black, white and red. All flat.
+- One single bold shape made of a few thick geometric parts. At most 8 parts in total.
+- Seen from the front and perfectly symmetrical, unless stated otherwise.
+- The head is reduced to its essentials: two small round ears, a long narrow snout, two eyes. Eyes are simple cut-out shapes without pupils.
+- No fur, no shading, no highlights, no inner detail lines, no teeth, no expression lines, no outline around the outline.
+- It must still be recognisable at 32 x 32 pixels.
+- No text, no body, no clothing, no weapons.
+
+Make one sheet with 6 clearly different emblems in a 3 x 2 grid on a plain light grey background:
+1. The letter B lying on its back, so its two round bumps are the ears and its two holes are the eyes, with the long snout pointing down below it.
+2. The head as one solid black shape, with only two slanted red eyes cut out.
+3. The head as a red shape with a thick black outline, split into a few large flat areas.
+4. The head in white and black, with the snout made of three thick horizontal stripes, like the rings on its tail.
+5. The head formed only by the empty white space inside a solid red circle.
+6. An upright letter B that is also the head in side profile, with the snout pointing left.
+```
+
+## Ronde 2, het gekozen logo groot (in hetzelfde gesprek, NUMBER vervangen)
+```
+Take emblem NUMBER from the sheet. Draw only that emblem again, large and centred on a plain light grey background, square image. Keep the design exactly the same: same shapes, same proportions, same colours. Only make the edges clean and sharp. Flat black, white and red only, no gradients, no text.
+```
+
+---
+# Ronde 1 (afgekeurd, naslag)
 Jordi: "het hoofd zou ik graag als logo willen", "die moet je wel gaan hertekenen, als je gemini nodig hebt, laat maar weten".
 Bijlage bij prompt 1: `bijlage_coathief.png`. Ronde 1 (`r1/vel.png`, `maak.py`) is het overgetrokken sprite-hoofd: alleen als idee voor de opzet.
 

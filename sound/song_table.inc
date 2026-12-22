@@ -622,7 +622,7 @@ gSongTable::
 	song mus_fu_bossa_village, MUSIC_PLAYER_BGM, 0 @ 613
 	song mus_fu_vs_gang, MUSIC_PLAYER_BGM, 0 @ 614
 	song mus_fu_rainforest, MUSIC_PLAYER_BGM, 0 @ 615
-	song mus_dummy, MUSIC_PLAYER_BGM, 0 @ 616: mus_fu_samba weg (afgekeurd door Jordi, 22 dec)
+	song mus_fu_dembow, MUSIC_PLAYER_BGM, 0 @ 616
 	song mus_fu_vs_trio, MUSIC_PLAYER_BGM, 0 @ 617
 	song mus_fu_vs_mamallpa_sikuri_b, MUSIC_PLAYER_BGM, 0 @ 618
 	song mus_fu_vs_mamallpa_sikuri_eind, MUSIC_PLAYER_BGM, 0 @ 619

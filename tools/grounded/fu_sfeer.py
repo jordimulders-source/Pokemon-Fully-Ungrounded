@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Fully Ungrounded: drie sfeernummers (Jordi, 22 dec: "Bouw een bossa nova village theme, een dembow evil team trainer
 battle en een heel relaxed theme voor een regenachtig oerwoud"). Alles origineel, op de gedeelde set (`fu`).
-  613 MUS_FU_BOSSA_VILLAGE  dorp, bossa nova, D-groot, 132 bpm
+  613 MUS_FU_BOSSA_VILLAGE  dorp, bossa nova, D-groot, 124 bpm
   614 MUS_FU_VS_GANG        gevecht tegen de gang, dembow, C-mineur (geschreven in D, 2 halve tonen omlaag), 104 bpm
+  616 MUS_FU_DEMBOW        alleen het dembow-ritme, 95 bpm
   615 MUS_FU_RAINFOREST     regenachtig oerwoud, F-groot, 72 bpm
-Elk nummer heeft een andere opbouw (OST-regel): bossa = AA'BC met gitaar-comping en telkens een nieuwe melodie; dembow =
+Elk nummer heeft een andere opbouw (OST-regel): bossa = AA'BA' + 4 maten adem, een motief en een dalende bas; dembow =
 riff voorop, daarna twee melodieën tegelijk; regenwoud = druppelpatronen van 7 en 5 tellen die nooit gelijk lopen, met
 losse frases erboven. De regen zelf is het weergeluid van de game: geen ruis in de muziek.
-Gebruik: python3.11 tools/grounded/fu_sfeer.py [bossa gang regen]"""
+Gebruik: python3.11 tools/grounded/fu_sfeer.py [bossa gang ritme regen]"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fu_themes import (Arr, p, place, drums, S, BAR, KICK, SNARE, CLAP, ARO, CAJ_B, SHAKER, CRASH, HH_C, TUMBA, CONGA_O,
@@ -44,36 +45,47 @@ BO = {'D9': ('D2', 'A1', 'F#3 C#4 E4'), 'Bm7': ('B1', 'F#2', 'A3 D4 F#4'), 'Em9'
       'Fo': ('F2', 'B1', 'G#3 B3 D4'), 'D6': ('D2', 'A1', 'F#3 B3 E4'), 'G9': ('G2', 'D2', 'F#3 B3 D4'),
       'Gm6': ('G2', 'D2', 'E3 Bb3 D4'), 'B7': ('B1', 'F#2', 'A3 D#4 F#4'), 'E9': ('E2', 'B1', 'G#3 D4 F#4'),
       'Bm/A#': ('A#1', 'F#2', 'A#3 D4 F#4'), 'Bm/A': ('A1', 'E2', 'B3 D4 F#4'), 'E9/G#': ('G#1', 'E2', 'G#3 D4 F#4')}
+BO.update({'A/C#': ('C#2', 'A1', 'A3 C#4 E4'), 'F#m/A': ('A1', 'E2', 'F#3 C#4 E4'), 'A/G': ('G2', 'E2', 'A3 C#4 E4')})
+# v2 (Jordi over v1: "een beetje richtingloos", "vanaf 36 sec is er ook weer een toon die teveel melodie wil spelen").
+# Zoals de dorpen van Hoenn (docs/concept/muziek/DORPEN_STUDIE.md): een motief dat overal terugkomt (kort-kort-kort-lang, dan
+# een stap en rust), melodie in stapjes, bas die een octaaf afdaalt, een middendeel dat stiller is, en dan weer thuis.
 BO_IN = ['D9', 'Gm6', 'D9', 'A13']
-BO_A = ['D9', 'Bm7', 'Em9', 'A7', 'F#m7', 'Fo', 'Em9', ('Asus', 'A13')]
-BO_A2 = ['D9', 'Bm7', 'Em9', 'A7', 'F#m7', 'Fo', ('Em9', 'A7'), 'D6']
-BO_B = ['G9', 'Gm6', 'F#m7', 'B7', 'Em7', 'Gm6', ('F#m7', 'Bm7'), ('E9', 'A7')]
-BO_C = ['Bm7', 'Bm/A#', 'Bm/A', 'E9/G#', 'G9', 'F#m7', 'Em7', ('Asus', 'A7')]
-# A: motief F#-E-C#-E-A, dan dezelfde vorm een trede lager; de lange noten komen een achtste voor de maat (bossa)
-BO_A_KOP = ('F#5:3 E5:1 C#5:1 E5:2 A4:4 B4:1 C#5:1 D5:2 E5:4 D5:1 B4:1 D5:2 G4:4 A4:1 B4:1 C#5:3 '
-            'E5:3 C#5:1 A4:1 C#5:2 D5:4 B4:1 G#4:1 B4:2 ')
-BO_A_M = BO_A_KOP + 'F#5:4 E5:1 D5:1 B4:2 E5:3 D5:1 C#5:4 r:1'
-BO_A2_M = BO_A_KOP + 'F#5:3 A5:1 G5:1 E5:2 C#5:1 D5:6 r:3'
-# A': strijkers zingen een eigen lijn die beweegt waar de vibrafoon ligt
-BO_A2_T = 'r:4 A4:2 C#5:2 D5:4 F#4:4 B4:6 A4:2 E4:4 C#4:4 C#4:4 E4:4 G#4:4 F4:3 r:1 B4:4 E4:4 F#4:6 r:2'
-# B: strijkers met lange bogen, piano met een eigen loopje
-BO_B_M = ('D5:5 B4:1 D5:2 E5:6 D5:2 C#5:5 A4:1 C#5:2 D#5:6 r:2 '
-          'E5:5 D5:1 E5:2 G5:4 E5:2 Bb4:2 A4:3 C#5:1 E5:2 D5:2 F#5:3 D5:1 E5:3 r:1')
-BO_B_P = ('r:3 F#4:1 A4:1 B4:2 A4:1 r:3 G4:1 Bb4:1 D5:1 Bb4:2 r:3 E4:1 A4:1 C#5:2 A4:1 r:2 A4:1 B4:1 D#5:1 F#5:1 A5:2 '
-          'r:3 F#4:1 G4:1 B4:2 G4:1 r:3 G4:1 Bb4:1 E5:1 D5:2 r:3 E4:1 F#4:1 B4:1 D5:1 B4:1 r:3 G#4:1 G4:1 C#5:1 E5:1 G5:1')
-# C: de gitaar zingt zelf, boven een dalende bas; vibrafoon antwoordt in de gaten
-BO_C_M = ('F#4:1 B4:1 D5:1 C#5:3 B4:2 F#5:3 D5:1 C#5:4 F#4:1 B4:1 D5:1 E5:3 D5:2 B4:4 G#4:2 F#4:2 '
-          'B4:1 D5:1 F#5:1 A5:3 F#5:2 E5:4 C#5:2 A4:2 G4:1 B4:1 D5:1 F#5:3 E5:2 D5:3 C#5:4 r:1')
-BO_C_V = ('r:16 r:16 r:8 r:5 E5:1 C#5:1 E5:1 r:8 r:4 E5:1 G5:1 A5:2')
+BO_A = ['D9', 'A/C#', 'Bm7', 'F#m/A', 'G9', 'F#m7', 'Em9', 'A13']
+BO_A2 = ['D9', 'A/C#', 'Bm7', 'F#m/A', 'G9', 'F#m7', ('Em7', 'A7'), 'D6']
+BO_B = ['G9', 'A/G', 'F#m7', 'Bm7', 'G9', 'Gm6', ('F#m7', 'Bm7'), ('Em7', 'A7')]
+BO_A_KOP = ('r:1 E5:1 F#5:1 E5:2 C#5:3 B4:1 C#5:4 r:3 r:1 D5:1 E5:1 D5:2 B4:3 B4:1 A4:4 r:3 '
+            'r:1 B4:1 C#5:1 D5:2 F#5:3 E5:1 C#5:4 r:3 ')
+BO_A_M = BO_A_KOP + 'r:1 D5:1 E5:1 D5:2 B4:3 D5:1 C#5:5 r:2'
+BO_A2_M = BO_A_KOP + 'r:1 F#5:1 G5:1 E5:2 C#5:3 E5:1 D5:5 r:2'
+# B: hetzelfde motief laag op de gitaar; de vibrafoon antwoordt alleen in de rust
+BO_B_M = ('r:1 A4:1 B4:1 A4:2 F#4:3 F#4:1 E4:4 r:3 r:1 A4:1 B4:1 A4:2 C#5:3 C#5:1 B4:4 r:3 '
+          'r:1 B4:1 C#5:1 D5:2 B4:3 A4:1 Bb4:4 r:3 r:1 A4:1 B4:1 A4:2 F#4:3 F#4:1 G4:3 A4:3 r:1')
+BO_B_V = 'r:8 r:5 E5:1 C#5:2 r:8 r:5 F#5:1 D5:2 r:8 r:5 E5:1 D5:2 r:8 r:8'
+
+
+def sext(text):
+    """Tweede stem: een sext lager binnen D-groot, zoals de zachte onderstem van Verdanturf."""
+    out, lad = [], ['D', 'E', 'F#', 'G', 'A', 'B', 'C#']
+    for tok in text.split():
+        nm, d = tok.split(':')
+        if nm != 'r':
+            i = lad.index(nm[:-1]) - 5
+            o = int(nm[-1]) - (1 if i < 0 else 0)
+            # octaafnummer telt vanaf C; de ladder vanaf D: C# hoort bij het volgende nummer
+            if nm[:-1] == 'C#':
+                o -= 1
+            nm = lad[i % 7] + str(o + (1 if lad[i % 7] == 'C#' else 0))
+        out.append(nm + ':' + d)
+    return ' '.join(out)
 
 
 def bossa():
     U = 2
-    a = Arr('bossa_village', 132, [
+    a = Arr('bossa_village', 124, [
         ('vib', 11, 82, 74, 'ds'), ('gtr', 22, 80, 44, 'ds'), ('solo', 28, 108, 56, 'ds'), ('bass', 33, 100, 64, 'ds'),
         ('str', 48, 60, 84, 'ds'), ('pno', 0, 76, 92, 'ds'), ('rho', 5, 30, 46, 'ds'), ('rim', 127, 120, 74, 'drum'),
         ('shk', 127, 110, 84, 'drum'), ('kick', 127, 116, 64, 'drum')])
-    I, A, A2, B, C, END = 0, 4, 12, 20, 28, 36
+    I, A, A2, B, C, R, END = 0, 4, 12, 20, 28, 36, 40
 
     def half(ch, h):
         return ch if isinstance(ch, str) else ch[h]
@@ -107,14 +119,13 @@ def bossa():
     def slag(b, rim=True, kick=True, v=0):
         if rim:                                           # bossa-clave over twee maten
             for x in ((0, 3, 6) if b % 2 == 0 else (2, 5)):
-                if b != C or x:                           # op de eerste tel van C klinkt het slotakkoord nog (10 stemmen)
-                    a.n('rim', b, x * U, 0.6, RIM, 84 + v)
+                a.n('rim', b, x * U, 0.6, RIM, 74 + v)
         if kick:
             for x, w in ((0, 84), (3, 56), (4, 78), (7, 56)):
                 a.n('kick', b, x * U, 1.2, CAJ_B, w + v)
         for x in range(8):
-            if b != C or x:
-                a.n('shk', b, x * U, 0.5, SHAKER, (74, 44, 58, 48)[x % 4] + v)
+            if not (C <= b < R and b % 2 == 0 and x == 3):    # daar klinken al tien stemmen
+                a.n('shk', b, x * U, 0.5, SHAKER, (66, 36, 50, 40)[x % 4] + v)
 
     # intro: gitaar alleen, dan bas en slagwerk, vibrafoon met een opmaat
     for i, ch in enumerate(BO_IN):
@@ -127,28 +138,31 @@ def bossa():
             bas(I + i, ch, (BO_IN + ['D9'])[i + 1])
             slag(I + i, rim=i == 3)
     seg(a, 'vib', I + 1, 'r:3 G5:1 E5:1 D5:1 Bb4:2 C#5:6 r:2 r:4 E5:1 G5:1 A5:1 G5:1', U, 84)
-    for start, chs, nxt in ((A, BO_A, 'D9'), (A2, BO_A2, 'G9'), (B, BO_B, 'Bm7'), (C, BO_C, 'D9')):
+    for start, chs, nxt in ((A, BO_A, 'D9'), (A2, BO_A2, 'G9'), (B, BO_B, 'D9'), (C, BO_A2, 'D9'), (R, BO_IN, 'D9')):
         for i, ch in enumerate(chs):
             b, n = start + i, (chs + [nxt])[i + 1]
-            if start == C:
-                comp(b, ch, n, 'rho', 74, 3, eerste=i == 0)
-                bas(b, ch, n, 88)
-                slag(b, kick=i >= 4, v=-6)
-            else:
-                comp(b, ch, n, vel=74 if start != B else 68, n=3 if start != B else 2, eerste=False)
-                bas(b, ch, n)
-                slag(b)
-    for t, bars in ((BO_A_M, 8), (BO_A2_M, 8), (BO_A2_T, 8), (BO_B_M, 8), (BO_B_P, 8), (BO_C_M, 8), (BO_C_V, 8)):
+            stil = start == B
+            comp(b, ch, n, vel=66 if stil else 74, n=2 if stil or start == C else 3, eerste=False)
+            bas(b, ch, n, 84 if stil else 90)
+            slag(b, rim=not stil, kick=not stil, v=-8 if stil else 0)
+            if stil or start == R:                        # zacht liggend rhodes-akkoord: rust in plaats van een extra melodie
+                for h in ((0, 1) if not isinstance(ch, str) else (0,)):
+                    for k, nm in enumerate(BO[half(ch, h)][2].split()[-2:]):
+                        a.n('rho', b, 8 * h + 0.3 * k, (7.2 if not isinstance(ch, str) else 15) - 0.3 * k, p(nm), 66)
+    for t, bars in ((BO_A_M, 8), (BO_A2_M, 8), (BO_B_M, 8), (BO_B_V, 8)):
         full(t, bars, U)
-    seg(a, 'vib', A, BO_A_M, U, 100)
-    seg(a, 'vib', A2, BO_A2_M, U, 100)
-    seg(a, 'str', A2, BO_A2_T, U, 84, legato=0.98)
-    seg(a, 'str', B, BO_B_M, U, 104, legato=0.98)
-    seg(a, 'pno', B, BO_B_P, U, 92)
-    seg(a, 'solo', C, BO_C_M, U, 104)
-    seg(a, 'vib', C, BO_C_V, U, 84)
+    seg(a, 'vib', A, BO_A_M, U, 92)
+    seg(a, 'vib', A2, BO_A2_M, U, 92)                      # A': de gitaar komt er een sext onder
+    seg(a, 'solo', A2, sext(BO_A2_M), U, 48)
+    seg(a, 'solo', B, BO_B_M, U, 64)
+    seg(a, 'vib', B, BO_B_V, U, 72)
+    seg(a, 'pno', C, BO_A2_M, U, 100)                       # terug thuis: piano + vibrafoon eronder, strijkers als zachte deken
+    seg(a, 'vib', C, sext(BO_A2_M), U, 74)
+    for i, nm in enumerate('D4 C#4 B3 A3 B3 C#4 B3 A3'.split()):
+        a.n('str', C + i, 0, 15.2, p(nm), 62)
+    seg(a, 'vib', R + 1, 'r:3 D5:1 E5:1 D5:1 Bb4:2 A4:5 r:3 r:8', U, 70)
     a.strict = STRICT
-    a.build(A, END, ['vib', 'solo', 'bass', 'gtr', 'rho', 'str', 'pno', 'rim', 'kick', 'shk'])
+    a.build(A, END, ['vib', 'solo', 'pno', 'bass', 'gtr', 'rho', 'str', 'rim', 'kick', 'shk'])
 
 
 # ======================================================================================================================
@@ -316,6 +330,41 @@ def gang():
 
 
 # ======================================================================================================================
+# 616: alleen het dembow-ritme (Jordi, 22 dec: "maak voor de dembow eerst gewoon het dembow ritme ipv de battle theme").
+# Per 16e: tum op 0 4 8 12, pa op 3 6 11 14. Geen melodie, geen akkoorden. Vier proefjes van 8 maten.
+# ======================================================================================================================
+TUM, PA, TAK = 67, 68, 69
+
+
+def ritme():
+    a = Arr('dembow', 95, [('kick', 127, 120, 64, 'drum'), ('snare', 127, 112, 64, 'drum'), ('perc', 127, 84, 80, 'drum'),
+                           ('sub', 38, 92, 64, 'ds'), ('reese', 39, 60, 64, 'ds')])
+
+    def maat(b, pa, fill=False):
+        drums(a, 'kick', b, [(0, 124), (4, 112), (8, 120), (12, 112)], TUM, ln=2)
+        plek = [(3, 112), (6, 122), (11, 112), (14, 124)]
+        if fill:                                           # laatste maat van de vier: de roffel loopt naar de 1
+            plek += [(12, 92), (13, 100), (15, 116)]
+        drums(a, 'snare', b, sorted(plek), pa, ln=1)
+
+    def hoog(b):
+        drums(a, 'perc', b, [(x, 96 if x % 4 == 2 else 60) for x in range(0, 16, 2)], HH_C)
+
+    for i in range(8):
+        maat(i, PA)                                        # 1: kaal, snare
+        maat(8 + i, TAK)                                   # 2: kaal, timbale
+        maat(16 + i, PA if i < 4 else TAK, fill=i % 4 == 3)  # 3: wisselt om de 4 maten van klank, met hihat en roffel
+        hoog(16 + i)
+        maat(24 + i, PA if i < 4 else TAK, fill=i % 4 == 3)  # 4: met een simpele bas
+        hoog(24 + i)
+        r = ('C2', 'C2', 'Ab1', 'Bb1')[i % 4]
+        for part, v in (('sub', 112), ('reese', 92)):
+            seg(a, part, 24 + i, '%s:3 %s:3 r:2 %s:3 %s:3 r:2' % (r, r, r, r), 1, v, 0, 0.85)
+    a.strict = STRICT
+    a.build(0, 32, ['kick', 'snare', 'sub', 'reese', 'perc'])
+
+
+# ======================================================================================================================
 # 615: regenachtig oerwoud. Eenheid = achtste.
 # ======================================================================================================================
 RE = {'Fmaj9': ('F2', 'A3 E4 G4'), 'Dm9': ('D2', 'F3 C4 E4'), 'Bbmaj9': ('Bb1', 'F3 A3 D4'), 'Csus': ('C2', 'G3 C4 D4'),
@@ -399,7 +448,7 @@ def regen():
 
 
 STRICT = True
-SONGS = {'bossa': bossa, 'gang': gang, 'regen': regen}
+SONGS = {'bossa': bossa, 'gang': gang, 'ritme': ritme, 'regen': regen}
 
 if __name__ == '__main__':
     args = sys.argv[1:]

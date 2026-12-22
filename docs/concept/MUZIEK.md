@@ -177,3 +177,16 @@ Alle drie: 0 wegvallende noten, 0 overlopen, geen fluit.
   klimt ertegenin · 1:33 lus. Geen ruis in de muziek: de regen is het weergeluid van de game.
 - **Nieuw in de gedeelde set:** rhodes (5), vibrafoon (11), marimba (12), nylongitaar solo (28), synthbas (39), synthpluck (87),
   kalimba (108); samen ±90 KB.
+- **Jordi over het bossa nova-dorp (22 dec):** "bossa nova village zijn mooie instrumenten, maar het nummer lijkt een beetje richtingloos, vanaf 36 sec
+  is er ook weer een toon die teveel melodie wil spelen, waardoor het nummer een beetje de mellowheid verliest die bossa nova hoort te hebben,
+  vergelijk ook eens hoe dorpjes in hoenn zo'n nummer maken?" → **v2** (zelfde nummer 613, 124 bpm, lus 70 s, `previews/fu_bossa_village_v2.mp3`, v1 blijft
+  als preview): 0:08 thema op vibrafoon · 0:23 thema, gitaar een sext eronder · 0:39 stil middendeel · 0:54 thema op piano · 1:10 vier maten adem ·
+  1:17 lus. Onderbouwing: `muziek/DORPEN_STUDIE.md`. Wacht op Jordi.
+- **Jordi over het gevecht tegen de gang (22 dec):** "tegen de gang is een ok battle theme, maar er is vrijwel niks dembow/reggaeton aan, kan je zoiets wel
+  maken of moet ik dat opgeven?" en daarna "maak voor de dembow eerst gewoon het dembow ritme ipv de battle theme" → **dembow-ritme** (616 `MUS_FU_DEMBOW`,
+  95 bpm, `previews/fu_dembow_ritme.mp3`): 0:00 kaal met snare · 0:20 kaal met timbale · 0:40 wisselend, met hihat en roffels · 1:01 met simpele bas.
+  Nieuwe klanken (drumkit 67-69), want de oude tum zat voor 98% onder 250 Hz. Pas na Jordi's akkoord komt er een gevechtsthema op. 614 blijft staan.
+- **Jordi over het regenwoudnummer (22 dec):** "Die rainforest klinkt meer als een village of stadje in de nacht dan echt een rainforest, wel mooi. Ik wil deze
+  sowieso wel behouden, ook omdat je hier nu aan een melodieus concept blijft vasthouden ipv telkens wisselen of 1 instrument een hele melodie wil laten
+  dragen, hier zit echt een goede samenwerking in qua instrumenten" → **behouden**, bestemd voor een dorp of stadje in de nacht; in de jukebox "Town at Night"
+  (naam van Claude). De code heet nog `MUS_FU_RAINFOREST`. Een echt regenwoudthema is er dus nog niet.

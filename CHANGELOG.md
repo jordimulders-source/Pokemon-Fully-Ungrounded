@@ -8042,6 +8042,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Zeven nieuwe klanken in de gedeelde set: rhodes, vibrafoon, marimba, kalimba, sologitaar, synthbas en synthpluck.
 - Nieuwe meettool `tools/grounded/balans_per_deel.py` (balans per partij zonder test-ROM). 0 wegvallende noten, 0 overlopen. Eerste versies, wachten op Jordi.
 
-### [v.0.0.1764] - Battle! Trainer, ronde 15: hoorn, volle basriff en een climax
+### [v.0.0.1764] - Bossa nova-dorp v2 en het kale dembow-ritme
+- Bossa nova-dorp herschreven na Jordi's feedback en een vergelijking met de dorpen van Hoenn (`docs/concept/muziek/DORPEN_STUDIE.md`): één motief, dalende bas, stil middendeel. Zelfde instrumenten.
+- Nieuw: `MUS_FU_DEMBOW` (616), alleen het dembow-ritme, met drie nieuwe drumklanken die op een kleine speaker hoorbaar zijn (drumkit 67-69).
+- Het regenwoudnummer blijft, als thema voor een dorp of stadje in de nacht (jukebox: "Town at Night").
+- Nieuwe tool: `tools/grounded/dorp_studie.py`.
+
+### [v.0.0.1765] - Battle! Trainer, ronde 15: hoorn, volle basriff en een climax
 - Jordi over ronde 14: "we komen steeds dichterbij"; de lage toon op 0:08 "speelt niet lekker samen met de ander", op 0:38 leken dingen weggevallen, en het slot mag "naar een climax toewerken net voor de restet".
 - Lage lijn op 0:08 van trompet naar hoorn; trombone, pauken, toms en bombo terug in de basriff, op vaste plekken; vier nieuwe maten climax op 0:59. Lus 56 s, 0 weggevallen noten.

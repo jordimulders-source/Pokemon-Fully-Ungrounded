@@ -1007,12 +1007,12 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
 
     [SPECIES_MIGHTYENA] =
     {
-        .baseHP        = 85,
-        .baseAttack    = 110,
+        .baseHP        = 80,
+        .baseAttack    = 104,
         .baseDefense   = 70,
-        .baseSpeed     = 85,
+        .baseSpeed     = 80,
         .baseSpAttack  = 60,
-        .baseSpDefense = 75,
+        .baseSpDefense = 71,
         .types = MON_TYPES(TYPE_DARK),
         .catchRate = 127,
         .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 147 : 128,
@@ -8097,10 +8097,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
     {
         .baseHP        = P_UPDATED_STATS >= GEN_7 ? 90 : 70,
         .baseAttack    = 55,
-        .baseDefense   = 115,
+        .baseDefense   = 108,
         .baseSpeed     = 30,
-        .baseSpAttack  = 105,
-        .baseSpDefense = 95,
+        .baseSpAttack  = 104,
+        .baseSpDefense = 94,
         .types = MON_TYPES(TYPE_ROCK, TYPE_COSMIC),
         .catchRate = 45,
     #if P_UPDATED_EXP_YIELDS >= GEN_7
@@ -8178,11 +8178,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
     [SPECIES_SOLROCK] =
     {
         .baseHP        = P_UPDATED_STATS >= GEN_7 ? 90 : 70,
-        .baseAttack    = 125,
-        .baseDefense   = 105,
+        .baseAttack    = 120,
+        .baseDefense   = 102,
         .baseSpeed     = 30,
         .baseSpAttack  = 55,
-        .baseSpDefense = 95,
+        .baseSpDefense = 91,
         .types = MON_TYPES(TYPE_ROCK, TYPE_COSMIC),
         .catchRate = 45,
     #if P_UPDATED_EXP_YIELDS >= GEN_7
@@ -9685,10 +9685,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
     {
         .baseHP        = 64,
         .baseAttack    = 115,
-        .baseDefense   = 75,
-        .baseSpeed     = 85,
+        .baseDefense   = 74,
+        .baseSpeed     = 82,
         .baseSpAttack  = 63,
-        .baseSpDefense = 73,
+        .baseSpDefense = 71,
         .types = MON_TYPES(TYPE_GHOST, TYPE_DARK),
         .catchRate = 45,
         .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 159 : 179,

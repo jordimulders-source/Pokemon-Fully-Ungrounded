@@ -8458,3 +8458,17 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1856] - Trainers van Sielo: Fisherman, prompts ronde 1
 - Vijf ideeën voorgelegd; Jordi kiest de vlotvisser uit noordoost-Brazilië met strohoed, gecombineerd met de pechvogel die iets veel te groots aan de haak heeft. Bijlagen en prompts in `docs/concept/sprites/trainers_sielo/fisherman/`.
+
+### [v.0.0.1857] - Ungrounded-buffs 30% lager bij Pokémon met een nieuwe evolutie
+- Alleen de BST-buff uit Ungrounded, en alleen bij soorten die nu een nieuwe evolutie hebben. De 1v1-cijfers zijn gemeten met dezelfde sets en seeds.
+
+| Pokémon | Origineel | Ungrounded | Nu | Eraf | Stats nu (HP/Atk/Def/SpA/SpD/Spe) | 1v1 voor → na |
+|---|---|---|---|---|---|---|
+| Kricketune | 384 | 484 | 454 | 30 | 84/99/65/55/65/86 | 77,4% → 70,8% |
+| Ledian | 390 | 455 | 435 | 20 | 55/89/50/35/110/96 | 56,0% → 51,1% |
+| Mightyena | 420 | 485 | 465 | 20 | 80/104/70/60/71/80 | 69,9% → 66,4% |
+| Delibird | 330 | 380 | 365 | 15 | 45/76/45/65/45/89 | 33,8% → 31,0% |
+| Solrock | 460 | 500 | 488 | 12 | 90/120/102/55/91/30 | 70,3% → 68,2% |
+| Lunatone | 460 | 490 | 481 | 9 | 90/55/108/104/94/30 | 74,9% → 74,0% |
+| Octillery | 480 | 500 | 494 | 6 | 96/85/75/118/75/45 | 73,0% → 71,6% |
+| Banette | 455 | 475 | 469 | 6 | 64/115/74/63/71/82 | 82,4% → 81,8% |

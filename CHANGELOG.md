@@ -7654,5 +7654,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi koos C: Petrify (signature Claydol (regional)) is Rock, special, 80, 100%, 10 PP, 30% kans op verlamming. Eigen animatie r1 (steen kruipt over het doelwit, grijs beeld, klap), van beide kanten opgenomen: `docs/concept/moves/petrify/r1/`.
 - Learnsets (voorlopig) en TM's van Baltoy en Claydol in de ROM en de battle sim; voorstel in `POKEMON.md` → Baltoy-lijn (open).
 
-### [v.0.0.1680] - Gevechtsintro Mamallpa: terug naar r2 (22 dec)
+### [v.0.0.1680] - Baltoy-lijn (regional) helemaal compleet
+- Jordi: "Akkoord met alles, maak de Baltoy-lijn compleet". Petrify-animatie r1, Pokédex, learnsets en TM's van Baltoy en Claydol zijn definitief; geen `// VOORLOPIG` meer in de ROM en de battle sim. Geen egg moves (genderloos).
+
+### [v.0.0.1681] - Gevechtsintro Mamallpa: terug naar r2 (22 dec)
 - Jordi over r3: "Niet beter en de berg is nu minder mooi vooraf al. Gewoon de vorige pakken dan?" Code en graphics staan weer precies op r2; r3 blijft alleen als video bewaard (`docs/concept/intros/mamallpa/r3/`).

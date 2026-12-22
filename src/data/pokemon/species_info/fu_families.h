@@ -5496,16 +5496,16 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_BATANGO] = // "Batango" (Emolga)
     {
-        .baseHP        = 105,
-        .baseAttack    = 55,
-        .baseDefense   = 95,
-        .baseSpeed     = 40,
-        .baseSpAttack  = 115,
-        .baseSpDefense = 100,
+        .baseHP        = 60, // VOORLOPIG
+        .baseAttack    = 60, // VOORLOPIG
+        .baseDefense   = 60, // VOORLOPIG
+        .baseSpeed     = 60, // VOORLOPIG
+        .baseSpAttack  = 60, // VOORLOPIG
+        .baseSpDefense = 60, // VOORLOPIG
         .types = MON_TYPES(TYPE_ELECTRIC, TYPE_FLYING),
         .catchRate = 45,
-        .expYield = 180,
-        .evYield_SpAttack = 2,
+        .expYield = 100, // VOORLOPIG
+        .evYield_HP = 1, // VOORLOPIG
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
@@ -5516,17 +5516,15 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .speciesName = _("Batango"),
         .cryId = CRY_BATANGO,
         .natDexNum = NATIONAL_DEX_BATANGO,
-        .categoryName = _("Upside Down"),
-        .height = 15,
-        .weight = 200,
-        .description = COMPOUND_STRING(
-            "After so much gliding, it grew utterly\n"
-            "comfortable hanging upside down. It\n"
-            "even flies that way, and is rarely the\n"
-            "right way up."),
-        .pokemonScale = 268,
-        .pokemonOffset = 2,
-        .trainerScale = 271,
+        .categoryName = _("Unknown"), // VOORLOPIG
+        .height = 10, // VOORLOPIG
+        .weight = 100, // VOORLOPIG
+        .description = COMPOUND_STRING(// VOORLOPIG
+            "Data on this Pokémon is still being\n"
+            "gathered."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Batango,
         .frontPicSize = MON_COORDS_SIZE(32, 64),

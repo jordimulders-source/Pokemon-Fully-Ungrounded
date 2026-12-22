@@ -2933,6 +2933,7 @@ static enum CancelerResult CancelerMoveAnimation(struct BattleCalcValues *cv)
         gBattleMons[cv->battlerAtk].friendship,
         multiHit
     );
+    gBattleScripting.animTurn++; // FU: zoals Cmd_attackanimation; anders spelen moves die vaker raken elke treffer variant 0
 
     #if TESTING
     gCountAllocs = TRUE;

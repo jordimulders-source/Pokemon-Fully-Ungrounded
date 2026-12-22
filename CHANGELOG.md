@@ -7483,3 +7483,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1641] - Poliwag-lijn (regional): voorstellen ronde 1
 - Besluiten van november gebundeld, waarden van het origineel, zwaktes uit de typetabel en eerste voorstellen plus lore in `POKEMON.md` → Poliwag-lijn (open). Alleen documenten.
+
+### [v.0.0.1642] - Mime-lijn (Mr. Mime regional → Mr. Prime): voorstellen ronde 1
+- Besluiten van november gebundeld, waarden van het origineel, zwaktes uit de typetabel en eerste voorstellen (stats, abilities, evolutie, signature Bartitsu, categorie, maten, lore) in `POKEMON.md` → Mime-lijn (open). Alleen documenten.

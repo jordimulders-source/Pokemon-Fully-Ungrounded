@@ -1201,6 +1201,21 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Poliwrath: heeft vuisten van bevroren gif. Hij hoeft maar zelden te vechten: wie hem kent, loopt om.
 - **Open:** alles van ronde 1 en de lore; daarna Pokédex, learnsets, TM's en egg moves.
 
+### Mime-lijn (Mime Jr. → Mr. Mime, regional → Mr. Prime; Psychic/Fairy → Fighting/Psychic → Fighting/Psychic)
+- **Al besloten (9–25 nov; `sprites/mrmime_regional/SPEC.md`, `sprites/mr_prime/SPEC.md`; Jordi, letterlijk):** Mime Jr. blijft gewoon · Mr. Mime = bokser: "ja van die vroege rocky marciano achtige boksers", "hij moet meer gentlemanly", "Hij moet geen bokshandschoenen hebben juist, ingetapete vingers" · Mr. Prime: "een oude gentleman wordt met een wandelstok" (bartitsu), naam "hilarisch en perfect", "mr rime is een jolly danser en mr prime wordt een volledige gentleman qua pose", "Kaarsrecht met de stok klaar om te vechten" · beide Fighting/Psychic. Mr. Prime heeft een eigen cry, Mr. Mime niet.
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** Mr. Mime 40/45/65/100/120/90 (460), Galar-Mr. Mime 50/65/65/90/90/100 (460), Mr. Rime 80/85/75/110/100/70 (520). Mr. Mime Soundproof / Filter; Mr. Rime Tangled Feet / Screen Cleaner. Mime Jr. → Mr. Mime als hij Mimic kent (lv 32); Galar-Mr. Mime → Mr. Rime lv 42. 1,3 m / 54,5 kg en 1,5 m / 58,2 kg. Categorie Barrier / Comedian.
+- **Technische velden (gelijk aan Mr. Mime en Mr. Rime, uitgangspunt regional forms; nog niet in de ROM):** catch rate 45 / 45, EXP 161 / 182, Medium Fast, Human-Like, 25 cycli, 50% vrouwelijk; EV's 2 / 3 op de hoogste stat. Egg moves lopen via Mime Jr.
+- **Verdedigend (uit `types_info.h`):** Fighting/Psychic zwak voor Flying, Ghost en Fairy; resisteert Fighting en Rock; de rest neutraal (ook Dark, Bug, Psychic en Cosmic).
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open, advies overal A):**
+  - Stats: A Mr. Mime 60/95/75/60/80/90 (460), Mr. Prime 80/120/85/60/95/80 (520): fysieke, technische vechter. B Mr. Mime precies de stats van het origineel, Mr. Prime 80/60/85/120/95/80 (520): special.
+  - Abilities: A Technician / Filter voor allebei (Filter van het origineel; Technician staat bij het origineel op de derde plek). B Mr. Mime Technician / Filter, Mr. Prime **Fair Play** (nieuw) / Filter: zolang hij op het veld staat, tellen stat-veranderingen voor niemand, ook niet voor hemzelf.
+  - Evolutie: Mime Jr. die Mimic kent wordt A altijd deze Mr. Mime (de gewone Mr. Mime komt niet in de game: regel van 25 nov, `DEX_IN_ROM.md`), B alleen in Sielo. Mr. Mime → Mr. Prime lv 42, zoals Mr. Rime.
+  - Signature Mr. Prime (bij de evolutie): A **Bartitsu** (Fighting, fysiek, 80, 100%, 10 PP): rekent met de hoogste Attack van de twee, die van hemzelf of die van het doel. B Bartitsu plus een eigen move voor Mr. Mime: **Shadowbox** (Psychic, fysiek, 70, 10 PP, punch, mist nooit). C geen.
+  - Categorie: A Shadowboxer / Gentleman, B Boxer / Gentleman.
+  - Maten: zelfde lengte als het origineel; Mr. Mime 1,3 m / 62,0 kg, Mr. Prime 1,5 m / 60,0 kg.
+  - Lore (voorstel, geen woorden van Jordi): Mr. Mime bokst tegen tegenstanders die er niet zijn; wie lang genoeg kijkt, voelt de klappen. Mr. Prime is gestopt met boksen, begroet eerst zijn tegenstander en beslist het gevecht dan met één haal van zijn stok.
+- **Open:** ronde 1 en de lore (Jordi); of Mime Jr. nog met een Ice Stone Galar-Mr. Mime kan worden (staat nu nog in de code); daarna Pokédex, learnsets en TM's.
+
 ### Solclipse (evolutie van Solrock, zonsverduistering; Rock/Cosmic)
 - **Al besloten (17 nov–20 dec, `IDEEEN.md` → Cosmic-lijnen, `sprites/solrock_evo/SPEC.md`, `COSMIC.md`):** Rock/Cosmic, zweeft. Jordi, 22 nov: "het gaat er vooral om dat Solrock echt een meteoor is die aan elkaar vast zit en dat deze nu veel meer losgaat, dus de stenen zijn echt los en zweven eromheen" · "Punten afbreken ook wel een goed idee, ouder en gehavender ook". Signature Totality (status, werkt als Reflect: supereffectief wordt neutraal, 5 beurten) zit in de code. Tegenhanger: Lunacrim (Lunatone, nog te bespreken).
 - **Technische velden (Claude, 21 dec):** catch rate 30, EXP 250 (tussen Gigalith en Rhyperior); van Solrock zelf: Fast, 25 cycli, genderloos, egg group Mineral. In de ROM en de battle sim. Genderloos, dus geen egg moves.

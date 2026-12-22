@@ -143,6 +143,13 @@ class Arr:
                 print('  %-8s %4d noten, %3d vallen weg (%.1f%%)%s' % (k, n, n - len(kept[k]), 100 * (n - len(kept[k])) / n,
                                                                      ' maten %s' % gone[:12] if gone else ''))
             self.parts[k] = kept[k]
+        lost = sum(len(ds[k]) - len(kept[k]) for k in order)
+        if getattr(self, 'strict', False) and lost:            # Jordi 22 dec: wat wegvalt niet toevoegen, we bouwen voor de GBA
+            for k in order:
+                gone = [(e[0] // BAR, e[0] % BAR / S, e[2]) for e in ds[k] if e not in kept[k]]
+                if gone:
+                    print('  WEG', k, gone)
+            sys.exit('%s: %d noten passen niet op de GBA; schrap ze in de partij' % (self.name, lost))
         song = Song(TPB, 500000)
         song.tempo(0, getattr(self, 'start_bpm', self.bpm) / 120)   # start_bpm: intro in een ander tempo dan de loop
         for bar_, bpm_ in getattr(self, 'tempo_changes', []):

@@ -7828,3 +7828,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Area, Cry, Size, Colors en de pagina na het vangen in dezelfde stijl. Het zoekscherm heeft alleen nieuwe kleuren, de indeling is nog de oude.
 - **Bug opgelost (bestond al):** bij soorten zonder kleurvarianten kon Colors "???" tonen voor een gewone, gevangen Pokémon.
 - Code: `src/fu_pokedex.c`, haakjes in `src/pokedex.c` (`FU_POKEDEX`). `FuPx` in `src/fu_ui.c` tekent nu per tegelrij en is veel sneller. Beeld: `docs/concept/interface/menus_r1/pokedex_in_de_game.png`.
+
+### [v.0.0.1720] - Battle! Trainer, ronde 7: eerst de intro
+- Jordi: "dat stuk tussen 2 en 4 sec moet meer herhalen, laten we daar eerst op focusen". Twee intro's van 14 maten: A (624) herhaalt de groove vier keer, B (625) trompetmotief + groove vier keer.
+- Nieuwe vaste regel (Jordi): "als er geluid wegvalt heeft het dus geen zin om het toe te voegen, we bouwen voor de gba". `Arr.strict` stopt nu bij elke weggevallen noot; beide intro's hebben er 0.

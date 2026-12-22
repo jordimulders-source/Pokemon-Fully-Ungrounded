@@ -9757,6 +9757,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         )
         .levelUpLearnset = sBanetteLevelUpLearnset,
         .teachableLearnset = sBanetteTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 42, SPECIES_SHUPPETTO, CONDITIONS({IF_SPECIES_IN_PARTY, SPECIES_SHUPPET})}), // FU: met een Shuppet in het team (Jordi, 22 dec)
         .formSpeciesIdTable = sBanetteFormSpeciesIdTable,
         .formChangeTable = sBanetteFormChangeTable,
     },

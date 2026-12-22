@@ -7405,3 +7405,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi: "batcuada goed, B, B, level 42 en A". Animatie Batucada r1 goedgekeurd.
 - In de ROM en de battle sim: categorie Rhythm, Pokédex B, stats 65/115/105/35/110/90 (520), Hitmontop → Hitmongroove op lv 42 (test `test/battle/grounded/fu_hitmongroove_evolutie.c`).
 - Open: maten, learnset, TM's en Triple Kick voor Hitmontop (`POKEMON.md` → Hitmongroove).
+
+### [v.0.0.1622] - Shuppetto: stats en evolutie
+- Jordi: "Doe toch maar de B stats, voor de rest prima".
+- In de ROM en de battle sim: 95/130/95/70/90/50 (HP/Atk/Def/SpA/SpD/Spe, 530), Puppeteer, Pokédex, 1,8 m / 40,0 kg; Banette evolueert op lv 42 met een Shuppet in het team (test `test/battle/grounded/fu_shuppetto_evolutie.c`).
+- Voorstel learnset en TM's in `POKEMON.md` → Shuppetto (open).

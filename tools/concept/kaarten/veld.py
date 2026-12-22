@@ -63,9 +63,14 @@ class Kaart:
             for x,y in plekken:
                 h,w=o.h,o.w
                 if 0<=x and 0<=y and y+h<=s.ph and x+w<=s.pw and (k[y:y+h,x:x+w]==kk).all(): q=o.a[...,3]>0; a[y:y+h,x:x+w][q]=o.a[q]; k[y:y+h,x:x+w]=-1
-        T=k.reshape(s.H*2,8,s.W*2,8).transpose(0,2,1,3)
+        T=k.reshape(s.H*2,8,s.W*2,8).transpose(0,2,1,3); zuinig=getattr(s,'zuinig',False)
+        if zuinig:                                              # textuur alleen in hele lege cellen: randen en voorwerpen houden één fase (scheelt veel metatiles)
+            C_=k.reshape(s.H,16,s.W,16).transpose(0,2,1,3); vrij=np.ones((s.H,s.W),bool)
+            for vb,x,y,o,sc in s.ob: vrij[max(0,y//16):max(0,(y+o.h-1)//16+1),max(0,x//16):max(0,(x+o.w-1)//16+1)]=False
         for kl,t,R in s.vul:
-            vol=np.kron((T==(kl[0]<<16|kl[1]<<8|kl[2])).all((-1,-2)),np.ones((8,8),bool)); h,w=t.shape; v=t[s.yy%h,s.xx%w]
+            kk=kl[0]<<16|kl[1]<<8|kl[2]; pad_=zuinig and any(R is q for q in getattr(s,'padramp',[]))
+            if pad_ and t.shape==(32,32): t=t[:16,:16]
+            vol=np.kron((C_==kk).all((-1,-2))&vrij,np.ones((16,16),bool)) if zuinig and not pad_ else np.kron((T==kk).all((-1,-2)),np.ones((8,8),bool)); h,w=t.shape; v=t[s.yy%h,s.xx%w]
             for i in np.unique(v): s.zet(vol&(v==i),R[i])
     def tegel(s,m,t,R):
         """naadloze indextegel in masker m"""
@@ -87,6 +92,7 @@ class Kaart:
         else:                                   # aangestampte aarde
             t=np.ones((32,32),int); rr=random.Random(5)
             for _ in range(9): x,y=rr.randrange(31),rr.randrange(1,32); t[y,x]=t[y,x+1]=2; t[y-1,x]=0
+        if getattr(s,'zuinig',False) and soort=='keienvol': t=t[:16,:16]
         s.tegel(pm,t,R) if soort in ('inca','keienvol') else s.textuur(pm,t,R)
         s.zet(pm&edge(pm,3),R[1]); s.zet(pm&edge(pm,1),R[3 if soort!='aarde' else 2])
         kr=(sh(pm,1,0)|sh(pm,-1,0)|sh(pm,0,1)|sh(pm,0,-1))&~pm; s.zet(kr&(((xx+yy)%4)>0),G[2]); return pm

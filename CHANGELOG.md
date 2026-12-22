@@ -8341,3 +8341,28 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1826] - Realm Trio-thema: versie P ronde 8 (22 dec)
 - Song 650: percussiestuk volgt de tonen van Jordi's clip (galop op E, elke lijn sluit af met een korte akkoordwisseling, toms gestemd); climax zonder galop, melodie luider, drums die de lijn vanaf 9 s afsluiten. Previews `fu_trio_p8_*`. Wacht op Jordi.
+
+### [v.0.0.1827] - Trainer-AI kon vastlopen op een move zonder PP
+- Gevonden door het toernooi (Moonkey tegen Curiqui): als alle bruikbare moves van de AI score 0 kregen, kon hij een move zonder PP kiezen; die werd geweigerd en dan koos hij hem eindeloos opnieuw, dus het gevecht stond stil. Bruikbare moves scoren nu altijd minstens 1 (`FloorUsableMoveScores` in `battle_ai_main.c`). Hetzelfde gevecht eindigt nu 200 van de 200 keer.
+
+### [v.0.0.1828] - Opening r2: de wereld, een dubbelgevecht en de scherf (22 dec)
+- Jordi over r1: "nu draait de opening volledig om de realm trio, dat was niet de bedoeling". Helemaal opnieuw, volgens zijn draaiboek, 43 seconden:
+  - **De wereld** (Altiplano): akkers bij zonsopgang, zoutvlakte, rode lagune met Flamigo, sneeuwbergen, jungle, de grote waterval; elke maat een ander landschap. Vijf nieuwe landschappen, geen kaarten te zien.
+  - **Dubbelgevecht** (Battle! Trainer, alleen hier): Wagogogon (Flash Cannon) en Gengas (Shadow Ball), dan Nocticue (Psybeam) en Picapau (Charge Beam); alles botst.
+  - **Battle shots:** de echte animaties van Grand Finale (Pyrowyrm), Twin Blades (Kudoro), Crown Flare (Sunperor) en Event Horizon (Singulord), in een echt gevechtsbeeld.
+  - **De scherf:** het Realm Trio als schaduwen (Kunturay met de zon erachter, Pumakay tussen bladeren, Yakuray in blauwe vlammen); alleen hun ogen lichten op, dan inzoomen tot zwart.
+  - **Mamallpa** schermvullend: eerst haar ogen, dan het licht; dan zwart en het titelscherm.
+- Overslaan met A, B, Start of Select werkt op elk moment, ook tijdens het laden. Video: `docs/concept/interface/opening/opening_r2.mp4`. ROM: ±12,1 MB vrij.
+
+
+### [v.0.0.1829] - Battle! Gang versie 8: climax op drums
+- Jordi over versie 7: "de climax is nu een beetje saaitjes en is nu alleen niks anders dan een toonverhoging, dat mag wat meer met drums enzo spelen als een echte reggaeton climax"; "verder is die goed".
+- Nieuw nummer 654 `MUS_FU_VS_GANG_DRUMS` (`fu_sfeer.py gang9`): alleen de climax (0:49-1:06) is anders: timbales die de melodie beantwoorden, maten waarin alleen de beat overblijft, roffels naar de volgende klap. Preview `fu_vs_gang_drums_v8.mp3`.
+- `recpcm.py` meldt nu ook op welke seconde en aan welke kant (L/R) de hardste pieken zitten.
+
+### [v.0.0.1830] - Protagonist: Gemini-sprites werken in de game (proef)
+- Jordi: "voordat we iets over de sprites designs zeggen, kan je iets met de sprites op technisch vlak?" V1 De Koffer en M2 De Jetlag (front en rug) omgezet naar 64×64 met 15 kleuren (`docs/concept/sprites/protagonist/omzet.py`) en in een echt gevecht getest (`r2/in_gevecht.png`). Alleen een proef; Brendan en May staan nog gewoon in de ROM.
+
+### [v.0.0.1831] - Kaarten ronde 7: alle proefplekken binnen de GBA-grenzen
+- Jordi: "dat wordt al mooier, maar het moet echt binnen de gba grenzen anders heeft het geen zin". Alle tien plekken passen nu (16 kaarten); de beelden komen uit de echte tegeldata.
+- Bouwer zuiniger (textuur alleen in lege cellen, bomen op effen grond); Inkapad/League in 3 delen, jungle-afdaling in 4, Havenstad in 2.

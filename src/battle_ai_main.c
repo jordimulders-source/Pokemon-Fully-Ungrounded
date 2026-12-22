@@ -971,6 +971,20 @@ static void DoAIScoreProcessing(enum BattlerId battlerAtk, enum BattlerId battle
         AI_CompareDamagingMoves(battlerAtk, battlerDef);
 }
 
+// FU: een bruikbare move scoort altijd minstens 1. Zonder dit kon een move zonder PP (score 0) gelijkspelen met
+// bruikbare moves op 0; die keuze wordt geweigerd en de AI kiest hem dan eindeloos opnieuw (softlock).
+static void FloorUsableMoveScores(enum BattlerId battler)
+{
+    for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
+    {
+        if (gBattleMons[battler].moves[moveIndex] != MOVE_NONE
+         && gBattleMons[battler].pp[moveIndex] != 0
+         && !(gAiLogicData->moveLimitations[battler] & (1u << moveIndex))
+         && gAiThinkingStruct->score[moveIndex] <= 0)
+            gAiThinkingStruct->score[moveIndex] = 1;
+    }
+}
+
 static struct ChosenAction ChooseMoveOrAction_Singles(enum BattlerId battler)
 {
     u8 currentMoveArray[MAX_MON_MOVES];
@@ -986,6 +1000,7 @@ static struct ChosenAction ChooseMoveOrAction_Singles(enum BattlerId battler)
         gAiBattleData->finalScore[battler][opposingBattler][moveIndex] = gAiThinkingStruct->score[moveIndex];
     }
 
+    FloorUsableMoveScores(battler);
     numOfBestMoves = 1;
     currentMoveArray[0] = gAiThinkingStruct->score[0];
     consideredMoveArray[0] = 0;
@@ -1042,6 +1057,7 @@ static struct ChosenAction ChooseMoveOrAction_Doubles(enum BattlerId battlerAtk)
         else
         {
             DoAIScoreProcessing(battlerAtk, battlerDef);
+            FloorUsableMoveScores(battlerAtk);
 
             mostViableMovesScores[0] = gAiThinkingStruct->score[0];
             mostViableMovesIndices[0] = 0;

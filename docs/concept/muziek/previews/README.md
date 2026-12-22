@@ -282,6 +282,7 @@ Percussiestuk in de maat van Jordi's clip; eerste helft van de climax in vier la
 
 ## fu_trio_p8_*.mp3: Realm Trio P ronde 8 (650, 22 dec)
 Percussiestuk op de tonen van Jordi's clip met een korte akkoordwisseling per lijn; hele climax zonder galop, met drums als afsluiting van de lijn.
+- `fu_vs_gang_drums_v8.mp3` (654, 22 dec): v7 met een climax op drums (timbales, stiltes, roffels) (stereo).
 
 ## fu_trio_p9_percussie.mp3 en fu_vs_trio_nieuw_p9.mp3: Realm Trio P ronde 9 (650, 22 dec)
 Percussiestuk in de introklank zonder gitaar, lijn 1 en 3 en de terugweg langer; de climax (`fu_trio_p9_climax.mp3`: bredere eerste regel, nieuw slot, vollere drumfill); het hele nummer.

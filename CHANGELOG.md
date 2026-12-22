@@ -8128,3 +8128,10 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1781] - Dembow v5: drums met lijf en breedte
 - `MUS_FU_DEMBOW` (616): zelfde ritme, nieuwe drumklank (hardere en langere tum, klap met een lijf, minder schel hoog, brede klaplaag links en rechts). Previews `fu_dembow_ritme_v5_stereo.mp3` en `_mono.mp3`.
 - `recaudio.py`/`batchrec.py`: `STEREO=1` neemt op zoals met Sound = Stereo; tot nu toe waren alle previews mono.
+
+### [v.0.0.1782] - Optiescherm in de eigen stijl
+- Het optiescherm (`src/option_menu.c`) is helemaal nieuw en donker, zoals de andere menu's. Alle keuzes staan naast elkaar; onderaan staat wat de gekozen stand doet.
+- Kader: onderaan staat meteen een voorbeeld. Gevechtsmuziek: met A luister je naar het gekozen nummer; bij het sluiten komt de gewone muziek terug.
+- Nieuw bij Text speed: Instant (alle tekst in één keer). Fast blijft de standaard.
+- Namen korter en in gewone letters: "Battle scene" heet nu "Animations", "Button mode" heet "Buttons".
+- Beeld: `docs/concept/interface/menus_r1/opties_in_de_game.png`.

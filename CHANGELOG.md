@@ -7368,11 +7368,28 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Patroon van de officiële regional forms is het uitgangspunt voor alle vormen die nog komen (`docs/lessen/TRAINERS.md`, `TODO.md`).
 - Voorstellen ronde 1 in `POKEMON.md` → Silicobra-lijn (open).
 
-### [v.0.0.1615] - Solclipse: technische velden en voorstellen
+### [v.0.0.1615] - Volugo compleet: learnset en TM's
+- Jordi: "Volugo akkoord" (stats, learnset, TM's).
+- Learnset: 0 Floaty Fall · 1 Floaty Fall · 1 Tailwind · 1 Defog · 1 Detect · 1 Thunder Shock · 4 Quick Attack · 7 Tail Whip · 10 Charge · 13 Spark · 16 Pursuit · 19 Double Team · 22 Shock Wave · 26 Electro Ball · 30 Acrobatics · 34 Light Screen · 36 Agility · 39 Take Down · 42 Wild Charge · 45 U-turn · 48 Updraft · 52 Brave Bird · 56 Double Edge · 60 Extreme Speed · 64 Volt Tackle.
+- TM's: Baton Pass, Charge Beam, Cut, Defog, Double Team, Energy Ball, Facade, Flash, Hidden Power, Knock Off, Light Screen, Protect, Rain Dance, Rest, Return, Roost, Secret Power, Solar Beam, Substitute, Tailwind, Taunt, Thunder, Thunderbolt, Thunder Wave, Toxic, U-turn, Volt Switch, Wild Charge, Updraft, Brave Bird, Iron Head, Hyper Beam.
+- Egg moves via Emolga. Geen `// VOORLOPIG` meer; game en battle sim.
+
+### [v.0.0.1616] - Volugo: learnset tot lv 35 gelijk aan Emolga
+- Jordi: "Trek Volugo gelijk". De moves tot lv 34 kwamen uit een andere Emolga-lijst dan die in de game.
+- Learnset nu: 0 Floaty Fall · 1 Floaty Fall · 1 Tailwind · 1 Defog · 1 Detect · 1 Nuzzle · 1 Tail Whip · 5 Double Team · 10 Quick Attack · 15 Thunder Shock · 18 Shock Wave · 20 Charge · 20 Air Cutter · 25 Acrobatics · 30 Spark · 35 Encore · 36 Agility · 39 Take Down · 42 Wild Charge · 45 U-turn · 48 Updraft · 52 Brave Bird · 56 Double-Edge · 60 Extreme Speed · 64 Volt Tackle.
+- Weg: Pursuit, Electro Ball en Light Screen (lv 34). Vanaf lv 36 ongewijzigd.
+
+### [v.0.0.1617] - Krickestro compleet: stats, Pokédex, learnset, TM's
+- Jordi: "Alles akkoord".
+- Stats 90/120/80/60/75/105 (HP/Atk/Def/SpA/SpD/Spe, 530), EV Attack 3, 1,7 m / 45,0 kg; Pokédex: "A true maestro of music. Wherever it goes, it starts orchestrating. It can make any Pokémon sing or play music."
+- Learnset: evolutie Concerto · 1 Concerto, Growl, Bide, Struggle Bug, Bug Bite, Disarming Voice · 10 Fury Cutter · 14 Leech Life · 18 Sing · 22 Focus Energy · 26 Slash · 30 X-Scissor · 34 Screech · 42 Play Rough · 46 Bug Buzz · 50 Perish Song · 54 Swords Dance · 58 Hyper Voice · 64 Boomburst.
+- TM's: alles van Kricketune plus Play Rough, Dazzling Gleam, U-turn en Snarl. Geen `// VOORLOPIG` meer; game en battle sim.
+
+### [v.0.0.1618] - Solclipse: technische velden en voorstellen
 - In de ROM en de battle sim: catch rate 30, EXP 250, Fast, 25 cycli, genderloos, egg group Mineral (de laatste vier van Solrock).
 - Voorstellen voor stats, abilities, evolutie, categorie, maten, learnset en TM's in `POKEMON.md` → Solclipse (open).
 
-### [v.0.0.1616] - Solclipse: stats, abilities, evolutie, learnset en TM's
+### [v.0.0.1619] - Solclipse: stats, abilities, evolutie, learnset en TM's
 - Jordi: "Alles overnemen". In de ROM en de battle sim: 95/145/120/55/105/30 (HP/Atk/Def/SpA/SpD/Spe), Levitate / Drought, categorie Eclipse, 2,0 m / 310,0 kg.
 - Solrock evolueert vanaf lv 40 met een Lunatone of Lunacrim in het team.
 - Learnset: Totality bij de evolutie, Orbit lv 1, Barycenter lv 42, Re-Entry lv 64, verder die van Solrock; TM's van Solrock plus Power Gem, Heavy Slam en Laser Beam.

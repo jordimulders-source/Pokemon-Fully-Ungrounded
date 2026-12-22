@@ -5263,16 +5263,16 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
 
     [SPECIES_KRICKESTRO] = // "Krickestro" (Kricketune)
     {
-        .baseHP        = 60, // VOORLOPIG
-        .baseAttack    = 60, // VOORLOPIG
-        .baseDefense   = 60, // VOORLOPIG
-        .baseSpeed     = 60, // VOORLOPIG
-        .baseSpAttack  = 60, // VOORLOPIG
-        .baseSpDefense = 60, // VOORLOPIG
+        .baseHP        = 90,
+        .baseAttack    = 120,
+        .baseDefense   = 80,
+        .baseSpeed     = 105,
+        .baseSpAttack  = 60,
+        .baseSpDefense = 75,
         .types = MON_TYPES(TYPE_BUG, TYPE_FAIRY),
         .catchRate = 45,
         .expYield = 225,
-        .evYield_HP = 1, // VOORLOPIG
+        .evYield_Attack = 3,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 15,
         .friendship = STANDARD_FRIENDSHIP,
@@ -5284,15 +5284,16 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .cryId = CRY_KRICKESTRO,
         .natDexNum = NATIONAL_DEX_KRICKESTRO,
         .categoryName = _("Maestro"),
-        .height = 10, // VOORLOPIG
-        .weight = 100, // VOORLOPIG
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .height = 17,
+        .weight = 450,
+        .description = COMPOUND_STRING(
+            "A true maestro of music. Wherever it\n"
+            "goes, it starts orchestrating. It can\n"
+            "make any Pokémon sing or play music."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
-        .trainerScale = 256,
-        .trainerOffset = 0,
+        .trainerScale = 290,
+        .trainerOffset = 2,
         .frontPic = gMonFrontPic_Krickestro,
         .frontPicSize = MON_COORDS_SIZE(56, 64),
         .frontPicYOffset = 0,

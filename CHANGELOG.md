@@ -8230,3 +8230,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - 3 Pokémon Centers, 3 winkels, alle huizen open, 10 trainers, 24 items, wilde Pokémon lv 3-18, vissen. Hoog gras beweegt mee in de kleur van de kaart.
 - Voorlopig: werknamen, teksten, levels en muziek zijn van Claude; gyms zijn op slot; interieurs zijn nog van Emerald. Details: `docs/concept/kaarten/proto5/README.md`.
 - ROM-ruimte: ±14,5 MB vrij.
+
+### [v.0.0.1802] - Battle! Gang versie 5: donkerder
+- Jordi over versie 4: "Deze battle gang begint zeker ergens op te lijken, het begin ritme vind ik sterk, net als de reprise rond 50 sec, maar hij mag nog wat wat meer evil in zijn geheel. Opbouw nummer is goed, we komen in de buurt nu".
+- Nieuw nummer 650 `MUS_FU_VS_GANG_DUISTER` (`fu_sfeer.py gang6`): zelfde ritmes en opbouw, donkere tonen (mineur, tritonus, kleine secunde), lagere stemmen, koor op 0:43. Preview `fu_vs_gang_duister_v5.mp3`.
+- Nieuwe tool `tools/grounded/duister_studie.py`: hoe duister de samenklanken en de ligging zijn, naast Emerald.

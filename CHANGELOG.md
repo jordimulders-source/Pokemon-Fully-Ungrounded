@@ -8428,3 +8428,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1847] - Hiker: overworld in sterkere kleuren
 - Naast de andere Emerald-trainers was de overworld te dof. Versie C (zelfde pixels, meer contrast, zwart haar zoals op de front) gekozen door Jordi en in de ROM.
+
+### [v.0.0.1848] - Realm Trio-thema: versie P ronde 10 (22 dec)
+- Song 650: percussielijn 1 en 3 sluiten af op de percussie zelf, met een langere galop; climax weer op vast tempo, elke toon klinkt door tot de volgende. Previews `fu_trio_p10_*` en `fu_vs_trio_nieuw_p10.mp3`. Wacht op Jordi.

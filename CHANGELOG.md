@@ -8339,5 +8339,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Tien proefplekken in `docs/concept/kaarten/proto7/`: Inkapad/League-klim, jungle-afdaling, enorme waterval, Wolken, ruimte, waterroute, onderwaterroute, gletsjergrot, zwammenrijk (nieuw idee), Havenstad. Nog niet in de ROM; budget per plek staat in de README.
 - Metroidvania-voorstel (nog niet besloten) in dezelfde README.
 
-### [v.0.0.1826] - Trainer-AI kon vastlopen op een move zonder PP
+### [v.0.0.1826] - Realm Trio-thema: versie P ronde 8 (22 dec)
+- Song 650: percussiestuk volgt de tonen van Jordi's clip (galop op E, elke lijn sluit af met een korte akkoordwisseling, toms gestemd); climax zonder galop, melodie luider, drums die de lijn vanaf 9 s afsluiten. Previews `fu_trio_p8_*`. Wacht op Jordi.
+
+### [v.0.0.1827] - Trainer-AI kon vastlopen op een move zonder PP
 - Gevonden door het toernooi (Moonkey tegen Curiqui): als alle bruikbare moves van de AI score 0 kregen, kon hij een move zonder PP kiezen; die werd geweigerd en dan koos hij hem eindeloos opnieuw, dus het gevecht stond stil. Bruikbare moves scoren nu altijd minstens 1 (`FloorUsableMoveScores` in `battle_ai_main.c`). Hetzelfde gevecht eindigt nu 200 van de 200 keer.

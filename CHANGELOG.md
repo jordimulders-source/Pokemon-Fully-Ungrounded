@@ -7856,3 +7856,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Swablu: 1 Peck · 1 Growl · 3 Thunder Shock · 6 Sing · 9 Charge · 12 Disarming Voice · 15 Mist · 18 Shock Wave · 21 Round · 24 Thunder Wave · 27 Refresh · 30 Air Slash · 33 Cotton Guard · 37 Discharge · 41 Safeguard · 45 Hurricane · 49 Thunder.
 - Altaria: 0 Storm Front · 1 Storm Front · 1 Cotton Guard · 1 Roost · 1 Thunder Shock · 1 Charge · 1 Sing · 1 Peck · 1 Growl · 12 Disarming Voice · 15 Mist · 18 Shock Wave · 21 Round · 24 Thunder Wave · 27 Refresh · 30 Air Slash · 34 Cotton Spore · 38 Discharge · 42 Hyper Voice · 46 Hurricane · 50 Dragon Pulse · 54 Thunder · 58 Perish Song · 64 Draco Meteor.
 - Pokédex, TM's en egg moves: `POKEMON.md` → Swablu-lijn. Game en battle sim.
+
+### [v.0.0.1726] - Negen Pokémon Centers in de eigen stijl
+- Jordi: "Zelf denk ik dat er in een eigen stijl veel meer potentie zit om buiten de lijntjes te kleuren. Maak eens een aantal pokemon centers. Paar kleiner, paar groter, verschillende ontwerpen."
+- Dorpje, Treinwagon, Missiepost, Hoogland, Paalwoning, Berghut, Schip, Grote stad, Bolgebouw (`docs/concept/kaarten/proto2/pokemon_centers.png`, `tools/concept/kaarten/centers.py`). Alleen beelden; Jordi legt ze aan een maat voor.

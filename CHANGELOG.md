@@ -8322,5 +8322,13 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi over V1 en M2: "een beetje saaie designs, pokemon gaat vaak wat gekker met de fashion"; M2 "lijkt echt 100% op een andere game character".
 - Alle acht ontwerpen opnieuw: de hele outfit draait om een idee (`docs/concept/sprites/protagonist/SPEC.md`), nieuwe Gemini-prompts voor V1 De Koffer en M2 De Jetlag. Beelden van ronde 1 in `r1/`.
 
-### [v.0.0.1823] - Protagonist: importtest en prompts met Brendan en May als grafisch voorbeeld
+### [v.0.0.1823] - Hele regio als beta-wereld (22 dec)
+- Jordi: "bouw verder", "een hele beta wereld bouwen is niks mis mee". Alle plekken van regiokaart v5 staan in de ROM en zijn te voet (en per boot) verbonden: 44 nieuwe plekken bovenop de 10 van v0.0.1801, 63 verbindingen. Overzicht op schaal: `docs/concept/kaarten/proto6/wereld.png`.
+- Nieuw: Woestijndorp, Kratervallei, Hoge pas (met de discogrot, bewegend licht), Cactuswoestijn, Sneeuwtoppen, Kloven, Wijnvallei, Meren, Gletsjer, Havenstad, Waterval, Krimpwereld, Strandstad, Glitch City, Schroothoop, Spooktunnel, Hoog meer, Kleurenberg, Wolken, Ruïnestad, Verlaten ruïnes, League, Psychic tempel, Haven, Galápagos, Nevelwoud, Fairy wereld, Onweersmoeras, Smeltkroes, Tafelberg, Verdronken woud, Diepe jungle, Jungle-afdaling en de routes en grotten ertussen.
+- 78 bewoonde huizen, 53 trainers, 133 items, wilde Pokémon per plek (lv 16–70), gesprekken, borden, Centers en winkels. Alles van Claude en voorlopig.
+- Gyms, League, fabriek en tempel zijn nog op slot. De Hoge pas en de Jungle-afdaling gaan vanaf de Startstad pas open als je er van de andere kant bent geweest.
+- Kaartnamen: 42 oude Hoenn-namen hernoemd. Trainernummers zijn hiermee op. ROM: ±12,1 MB vrij.
+- Tools: `bouwer.py`, `wereld.py`, `overzicht.py`, `sielo_regio.py`, `rondreis.py` (loopt alle 209 overgangen heen en terug, 0 fouten).
+
+### [v.0.0.1824] - Protagonist: importtest en prompts met Brendan en May als grafisch voorbeeld
 - Jordi: "check vooral in hoeverre de sprites importeerbaar zijn"; "ze moeten niet op brendan en may lijken, maar puur qua graphics". Ronde 1 is te halveren naar 64×64 met 15 kleuren, maar gezicht en handen verliezen detail (`docs/concept/sprites/protagonist/SPEC.md`). Nieuwe prompts met twee bijlagen in `PROMPTS.md`.

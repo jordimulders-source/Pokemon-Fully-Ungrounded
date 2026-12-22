@@ -37,5 +37,21 @@ def lagunegrot():
     for x,y in ((7,7),(20,18),(23,10)): k.zetob(item(),x,y,None,(1,1))
     for x,y in ((28,21),(10,21),(17,12)): leeg(k,np.zeros((H,W),bool))[y-1:y+1,x:x+2].all() and k.zetob(modderpoel(),x,y,None,(2,1))
     puinig(k,5); k.extra=[(19,35),(7,8),(20,19),(23,11)]; return k
+KG=hx('b8a0c0','988098','786080','584468','382c48'); LUG=hx('b8b0a8','908880','706860','504848','302c30')
+def _g(W,H,naam,g,ka,items,vl,ro,rots,seed,extra=lambda k:None):
+    k=grot(W,H,naam,g,ka,vl,ro,rots,seed); k.houd=[(x,y+1) for x,y in items]+[g[0][0]]; extra(k)
+    for x,y in items: k.zetob(item(),x,y,None,(1,1))
+    puinig(k,seed+3); return k
+def kratergrot():
+    def ster(k):
+        from bouwer import bol_
+        k.zetob(bol_(),20,12,None,(4,2)); 
+        for x,y in ((17,12),(26,12),(18,16),(25,16)): leeg(k,np.zeros((k.H,k.W),bool))[y-1:y+1,x:x+2].all() and k.zetob(ijspegel(1),x,y,None,(2,1))
+    return _g(44,38,'Kratergrot',[[(22,37),(22,30),(12,28),(8,20),(14,14),(22,14)],[(22,30),(34,28),(36,20),(30,14),(22,14)],[(8,20),(5,12)],[(36,20),(39,10)]],[(22,13,7,4.4,1),(9,21,4,3,2),(35,21,4,3,3),(5,11,3,2.4,4),(38,9,3,2.4,5),(22,29,4,2.4,6)],[(5,11),(39,9),(22,24)] if 0 else [(5,11),(39,9)],KG,LAV,LAV,6,ster)
+def gletsjergrot():
+    return _g(48,44,'Gletsjergrot',[[(8,43),(8,34),(16,30),(26,32),(38,28),(38,18),(26,16),(14,18),(10,10)],[(26,32),(26,16)],[(38,18),(40,8)],[(16,30),(14,18)],[(26,32),(38,36),(38,43)]],[(16,30,5,3,1),(37,20,5,3.4,2),(26,15,5,3.4,3),(10,9,3.4,2.6,4),(40,8,3.4,2.6,5),(26,33,4,2.6,6)],[(10,8),(41,7),(26,24),(39,35)] if 0 else [(10,8),(41,7),(27,14)],IJV,IJS,IJS,8)
+def spooktrein():
+    def rail(k): rails_v(k,23*P,6*P,30*P); rails_h(k,8*P,23*P+7,30*P) if 0 else None
+    return _g(48,48,'Spooktunnel',[[(8,47),(8,38),(16,34),(24,32),(24,20),(24,8)],[(24,20),(36,18),(40,10)],[(24,32),(36,34),(40,40),(40,47)],[(16,34),(10,24),(14,14),(24,10)]],[(24,8,4,2.8,1),(38,10,4,3,2),(16,34,4,3,3),(11,23,3.4,3,4),(24,26,5,4,5),(37,34,4,3,6)],[(40,9),(10,22),(24,7)],LUG,VULK,VULK,9,rail)
 if __name__=='__main__':
     for f,s in ((tunnel,(7,32)),(ijsgrot,(7,35)),(lagunegrot,(19,33))): k=f(); toon4(k,f.__name__,s,k.extra,'proto5')

@@ -1,0 +1,279 @@
+{
+  "id": "MAP_SMELTKROES",
+  "name": "Smeltkroes",
+  "layout": "LAYOUT_SMELTKROES",
+  "music": "MUS_LILYCOVE",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_SMELTKROES",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+      "x": 30,
+      "y": 18,
+      "elevation": 5,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Smeltkroes_EventScript_Npc1",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_GIRL_1",
+      "x": 61,
+      "y": 53,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Smeltkroes_EventScript_Npc2",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "x": 16,
+      "y": 50,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Smeltkroes_EventScript_Npc3",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
+      "x": 50,
+      "y": 30,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Smeltkroes_EventScript_Npc4",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "x": 34,
+      "y": 42,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Smeltkroes_EventScript_Npc5",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(LEAFEON)",
+      "x": 46,
+      "y": 13,
+      "elevation": 5,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Smeltkroes_EventScript_Npc6",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 61,
+      "y": 13,
+      "elevation": 5,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_LEAF_STONE",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_SMELTKROES_LEAF_STONE"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 12,
+      "y": 9,
+      "elevation": 5,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_LEFTOVERS",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_SMELTKROES_LEFTOVERS"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 28,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_ONWEERSMOERAS",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 29,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_ONWEERSMOERAS",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 8,
+      "y": 40,
+      "elevation": 0,
+      "dest_map": "MAP_TAFELBERG",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 8,
+      "y": 41,
+      "elevation": 0,
+      "dest_map": "MAP_TAFELBERG",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 48,
+      "y": 59,
+      "elevation": 0,
+      "dest_map": "MAP_RIVIERROUTE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 49,
+      "y": 59,
+      "elevation": 0,
+      "dest_map": "MAP_RIVIERROUTE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 60,
+      "y": 52,
+      "elevation": 0,
+      "dest_map": "MAP_SMELTKROES_HOUSE1",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 34,
+      "y": 51,
+      "elevation": 0,
+      "dest_map": "MAP_SMELTKROES_HOUSE2",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 56,
+      "y": 50,
+      "elevation": 0,
+      "dest_map": "MAP_SMELTKROES_HOUSE3",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 18,
+      "y": 49,
+      "elevation": 0,
+      "dest_map": "MAP_SMELTKROES_HOUSE4",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 60,
+      "y": 39,
+      "elevation": 0,
+      "dest_map": "MAP_SMELTKROES_HOUSE5",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 15,
+      "y": 37,
+      "elevation": 0,
+      "dest_map": "MAP_SMELTKROES_HOUSE6",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 34,
+      "y": 37,
+      "elevation": 0,
+      "dest_map": "MAP_SMELTKROES_POKEMON_CENTER_1F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 43,
+      "y": 37,
+      "elevation": 0,
+      "dest_map": "MAP_SMELTKROES_MART",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 15,
+      "y": 29,
+      "elevation": 0,
+      "dest_map": "MAP_SMELTKROES_HOUSE7",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 57,
+      "y": 26,
+      "elevation": 0,
+      "dest_map": "MAP_SMELTKROES_HOUSE8",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 44,
+      "y": 12,
+      "elevation": 0,
+      "dest_map": "MAP_SMELTKROES_HOUSE9",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 41,
+      "y": 26,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Smeltkroes_EventScript_Locked"
+    },
+    {
+      "type": "sign",
+      "x": 27,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Smeltkroes_EventScript_Sign1"
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 39,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Smeltkroes_EventScript_Sign2"
+    },
+    {
+      "type": "sign",
+      "x": 47,
+      "y": 56,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Smeltkroes_EventScript_Sign3"
+    }
+  ]
+}

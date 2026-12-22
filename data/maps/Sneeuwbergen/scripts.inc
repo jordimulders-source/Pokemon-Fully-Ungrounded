@@ -2,6 +2,15 @@
 Sneeuwbergen_MapScripts::
 	.byte 0
 
+Sneeuwbergen_EventScript_StopSouth::
+	lockall
+	msgbox Sneeuwbergen_Text_StopSouth, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Sielo_Movement_Up
+	waitmovement 0
+	releaseall
+	end
+
 Sneeuwbergen_EventScript_Locked::
 	msgbox Sneeuwbergen_Text_Locked, MSGBOX_SIGN
 	end
@@ -68,4 +77,9 @@ Sneeuwbergen_Text_Sign1:
 
 Sneeuwbergen_Text_Sign2:
 	.string "SNEEUWBERGEN GYM$"
+
+Sneeuwbergen_Text_StopSouth:
+	.string "The path down to the jungle is\n"
+	.string "iced over. From below it should be\l"
+	.string "climbable, slowly.$"
 

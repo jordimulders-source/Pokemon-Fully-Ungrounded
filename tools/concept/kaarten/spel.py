@@ -54,23 +54,37 @@ def gedrag(k,extra,hoger=0):
 def boom(): return [tree(1,None,R=QUE),tree(2,None,R=QUE)]
 def rots(R): return [kei(R,0,32,32),kei(R,1,32,32)]
 def kaarten():
-    import startstad,hoogvlakte,lagune,sneeuwdorp,bergroute,laguneroute,grotten,zout
+    import terras,ruine,startstad,hoogvlakte,lagune,sneeuwdorp,bergroute,laguneroute,grotten,zout
     global D_; W_,E_,S_,D_='MB_WEST_ARROW_WARP','MB_EAST_ARROW_WARP','MB_SOUTH_ARROW_WARP','MB_NON_ANIMATED_DOOR'
-    return {
-     'startstad':dict(f=startstad.bouw,m=(8,8,0,6),obj=boom()+[kei(KLEI,0,32,32)],uit=dict(west=[(0,51,W_),(0,52,W_)],oost=[(55,49,E_),(55,50,E_)]),blok=[(27,59),(28,59)],start=(28,53)),
+    D0={
+     'startstad':dict(f=startstad.bouw,m=(8,8,0,6),obj=boom()+[kei(KLEI,0,32,32)],uit=dict(west=[(0,51,W_),(0,52,W_)],oost=[(55,49,E_),(55,50,E_)],pas=[(0,20,W_),(0,21,W_)],meer=[(55,17,E_),(55,18,E_)],jungle=[(27,59,S_),(28,59,S_)]),start=(28,53)),
      'hoogvlakte':dict(f=hoogvlakte.bouw,m=(8,8,6,6),obj=boom()+[kei(KLEI,0,32,32)],uit=dict(oost=[(67,27,E_),(67,28,E_)],west=[(0,29,W_),(0,30,W_)],grot=[(31,8,D_)]),start=(57,28)),
-     'zoutvlakte':dict(f=zout.bouw,m=(8,8,0,6),obj=[kei(Z,0,32,32),kei(Z,1,32,32)],open=[(47,9,48,13),(-8,17,0,23)],uit=dict(oost=[(47,10,E_),(47,11,E_)],west=[(0,20,W_),(0,21,W_)],tunnel=[(43,7,D_),(44,7,D_)]),start=(20,26)),
+     'zoutvlakte':dict(f=zout.bouw,m=(8,8,0,6),obj=[kei(Z,0,32,32),kei(Z,1,32,32)],open=[(47,9,48,13),(-8,17,0,23),(15,41,20,48)],uit=dict(oost=[(47,10,E_),(47,11,E_)],west=[(0,20,W_),(0,21,W_)],tunnel=[(43,7,D_),(44,7,D_)],zuid=[(17,41,S_),(18,41,S_)]),start=(20,26)),
      'bergroute':dict(f=bergroute.bouw,m=(8,8,6,6),obj=boom()+[kei(KLEI,0,32,32)],obj2=[den(1)],uit=dict(west=[(0,40,W_),(0,41,W_)],oost=[(63,10,E_),(63,11,E_)],grot=[(57,None,D_)]),start=(10,33)),
-     'sneeuwbergen':dict(f=sneeuwdorp.bouw,m=(8,8,0,6),obj=[den(1)],uit=dict(west=[(0,43,W_),(0,44,W_)],grot=[(5,None,D_)]),blok=[(25,53),(26,53)],start=(25,47)),
-     'rode_lagune':dict(hoger=1,f=lagune.bouw,m=(8,8,0,0),obj=rots(VULK),uit=dict(grot=[(33,None,D_)]),blok=[(0,24),(0,25),(57,31),(57,32)],start=(11,25)),
+     'sneeuwbergen':dict(f=sneeuwdorp.bouw,m=(8,8,0,6),obj=[den(1)],uit=dict(west=[(0,43,W_),(0,44,W_)],grot=[(5,None,D_)],oost=[(51,22,E_),(51,23,E_)],zuid=[(25,53,S_),(26,53,S_)]),start=(25,47)),
+     'rode_lagune':dict(hoger=1,f=lagune.bouw,m=(8,8,0,0),obj=rots(VULK),uit=dict(grot=[(33,None,D_)],west=[(0,24,W_),(0,25,W_)]),blok=[(57,31),(57,32)],start=(11,25)),
      'laguneroute':dict(f=laguneroute.bouw,m=(8,8,0,6),obj=rots(VULK),uit=dict(oost=[(57,36,E_),(57,37,E_)]),start=(30,33)),
      'spoortunnel':dict(f=grotten.tunnel,m=(8,8,0,6),uit=dict(west=[(x,33,S_) for x in (6,7,8)],oost=[(x,33,S_) for x in (36,37,38)]),start=(7,32)),
      'ijsgrot':dict(f=grotten.ijsgrot,m=(8,8,0,6),uit=dict(west=[(x,37,S_) for x in (6,7,8)],oost=[(x,37,S_) for x in (36,37,38)]),start=(7,35)),
      'lagunegrot':dict(f=grotten.lagunegrot,m=(8,8,0,6),uit=dict(zuid=[(x,35,S_) for x in (18,19,20)]),start=(19,33)),
+     'kratergrot':dict(f=grotten.kratergrot,m=(8,8,0,6),uit=dict(zuid=[(x,37,S_) for x in (22,23,24)]),start=(23,35)),
+     'gletsjergrot':dict(f=grotten.gletsjergrot,m=(8,8,0,6),uit=dict(west=[(x,43,S_) for x in (8,9,10)],oost=[(x,43,S_) for x in (38,39,40)]),start=(9,41)),
+     'spooktunnel':dict(f=grotten.spooktrein,m=(8,8,0,6),uit=dict(west=[(x,47,S_) for x in (8,9,10)],oost=[(x,47,S_) for x in (40,41,42)]),start=(9,45)),
+     'ruinestad':dict(f=terras.bouw,m=(8,8,6,6),obj=boom(),uit=dict(west=[(0,24,W_),(0,25,W_)],oost=[(45,24,E_),(45,25,E_)],noord=[(45,10,E_),(45,11,E_)],zuid=[(22,49,S_),(23,49,S_)]),start=(22,44)),
+     'verlaten_ruines':dict(f=ruine.bouw,m=(8,8,6,6),obj=[tree(5,None,R=ruine.NB),tree(6,None,R=ruine.NB)],uit=dict(zuid=[(21,47,S_),(22,47,S_)]),start=(21,45)),
     }
-GROEP=dict(startstad=['startstad'],hoogvlakte=['hoogvlakte'],zoutvlakte=['zoutvlakte'],bergroute=['bergroute'],sneeuwbergen=['sneeuwbergen'],lagune=['rode_lagune','laguneroute'],grotten=['spoortunnel','ijsgrot','lagunegrot'])
+    import wereld
+    for n,S in wereld.PLEK.items(): D0[n]=dict(auto=True,f=lambda n=n,S=S:wereld.plek(S,n),m=(8,8,6,6),obj=[o for o in wereld.BIO[S['b']]['bm']()]+wereld.steen_(S['b'])[:1])
+    return D0
+GROEP=dict(startstad=['startstad'],hoogvlakte=['hoogvlakte'],zoutvlakte=['zoutvlakte'],bergroute=['bergroute'],sneeuwbergen=['sneeuwbergen'],lagune=['rode_lagune','laguneroute'],grotten=['spoortunnel','ijsgrot','lagunegrot'],grotten2=['kratergrot','gletsjergrot','spooktunnel'],ruinestad=['ruinestad'],verlaten_ruines=['verlaten_ruines'])
+from wereld import PLEK
+GROEP.update({n:[n] for n in PLEK})
+def wereld_start(n): return PLEK[n]['start']
 def maak(naam,d):
     k0=d['f'](); l,r,b,o=d['m']; uit={}
+    if d.get('auto'):                                       # uitgangen, grotten en boten komen uit de beschrijving
+        d['uit']={n:[(x,y,s) for x,y in cs] for n,(cs,s) in k0.uitgang.items()}|{n:[(x,y,'MB_NON_ANIMATED_DOOR')] for n,(x,y) in k0.grot2.items()}
+        d['start']=next(iter(k0.uitgang.values()))[0][0] if k0.uitgang else wereld_start(naam)
     for n,cs in d['uit'].items(): uit[n]=[(x,(k0.grot if hasattr(k0,'grot') and k0.grot[0]==x else next((x,y) for y in range(2,40) if not k0.dicht[y,x] and k0.dicht[y-1,x] and k0.bezet[y,x]))[1] if y is None else y,s) for x,y,s in cs]
     k=verruim(k0,l,r,b,o); T=lambda x,y:(x+l,y+b)
     if 'obj' in d:
@@ -90,7 +104,7 @@ def maak(naam,d):
     k.leg()
     for x,y,s in ex:
         if s==D_: k.over[y,x]=False                             # in een deuropening staat de speler vóór de tekening
-    g,dd,el=gedrag(k,ex,d.get('hoger',0)); k.uit={n:[T(x,y) for x,y,s in cs] for n,cs in uit.items()}; k.geb=(g,dd,el); k.start=T(*d['start']); return k
+    g,dd,el=gedrag(k,ex,d.get('hoger',0)); k.uit={n:[T(x,y) for x,y,s in cs] for n,cs in uit.items()}; k.geb=(g,dd,el); k.start=T(*d['start']); k.mens=[tuple(map(int,T(*c))) for c in getattr(k0,'mens',())]; k.gebouwen=[(n,int(x+l),int(y+b)) for n,x,y in getattr(k0,'gebouwen',())]; return k
 def bereik(k):
     """zelfde regels als de game: hoogte 0 past overal, anders gelijk; water telt niet"""
     g,d,el=k.geb; zien={k.start}; st=[k.start]
@@ -113,9 +127,9 @@ def groep(naam,leden,uit,defs):
         m=mp[k.y0:k.y0+k.H,:k.W]; _,d,el=k.geb; (m|d.astype('<u2')<<10|el.astype('<u2')<<12).astype('<u2').tofile(f'{uit}/{n}.map'); rand=[]
         for i in range(4): c=np.bincount(m[i//2::2,i%2::2].ravel()); rand.append(int(c.argmax()))
         (np.array(rand,'<u2')|0x0C00).astype('<u2').tofile(f'{uit}/{n}.border'); z=bereik(k); L=dict(k.uit,deur=[(x,y-1) for x,y in k.deuren]); los={a:[c for c in cs if c not in z] for a,cs in L.items()}; it=[c for c in k.items if c not in z]
-        info[n]=dict(W=k.W,H=k.H,groep=naam,past=bool(r['past']),deuren=L['deur'],items=k.items,borden=k.borden,npc=k.npc,uit=k.uit,start=k.start,off=k.off); print(' ',n,k.W,'x',k.H,(k.W+15)*(k.H+14),'past',r['past'],'onbereikbaar',{a:c for a,c in los.items() if c},'items',it)
+        info[n]=dict(W=k.W,H=k.H,groep=naam,past=bool(r['past']),deuren=L['deur'],items=k.items,borden=k.borden,npc=k.npc,uit=k.uit,start=k.start,off=k.off,mens=k.mens,gebouwen=k.gebouwen); print(' ',n,k.W,'x',k.H,(k.W+15)*(k.H+14),'past',r['past'],'onbereikbaar',{a:c for a,c in los.items() if c and not(a=='deur' and len(c)==0)},'items',it)
         im=Image.fromarray(beeld[k.y0*P:(k.y0+k.H)*P,:k.pw]); im.save(f'{uit}/{n}.png')
-    json.dump(info,open(f'{uit}/{naam}.json','w')); return r
+    json.dump(info,open(f'{uit}/{naam}.json','w'),default=int); return r
 if __name__=='__main__':
     U=sys.argv[1]; os.makedirs(U,exist_ok=True); D=kaarten()
     for g in sys.argv[2:] or GROEP: groep(g,GROEP[g],U,D)

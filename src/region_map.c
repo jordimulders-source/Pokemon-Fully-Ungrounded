@@ -164,9 +164,9 @@ static const mapsec_u16_t sRegionMap_SpecialPlaceLocations[][2] =
     {MAPSEC_MIRAGE_TOWER,               MAPSEC_ROUTE_111},
     {MAPSEC_TRAINER_HILL,               MAPSEC_ROUTE_111},
     {MAPSEC_COLDSTEP_CAVE,               MAPSEC_ROUTE_115}, // Project Grounded
-    {MAPSEC_CRYSTAL_CAVITY,              MAPSEC_ROUTE_136}, // Project Grounded
+    {MAPSEC_JUNGLE_AFDALING,              MAPSEC_ROUTE_136}, // Project Grounded
     {MAPSEC_CROWN_TUNDRA,               MAPSEC_ROUTE_136}, // Project Grounded: Calyrex-quest
-    {MAPSEC_UNCHARTED_ISLE,              MAPSEC_ROUTE_105}, // Project Grounded: Keldeo-eiland, "ergens op zee"
+    {MAPSEC_DIEPE_JUNGLE,              MAPSEC_ROUTE_105}, // Project Grounded: Keldeo-eiland, "ergens op zee"
     {MAPSEC_OUTER_SPACE,                 MAPSEC_MOSSDEEP_CITY}, // Project Grounded: boven Mossdeep, ongeveer
     {MAPSEC_DESERT_UNDERPASS,           MAPSEC_ROUTE_114},
     {MAPSEC_ALTERING_CAVE,              MAPSEC_ROUTE_103},

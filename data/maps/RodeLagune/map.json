@@ -369,6 +369,20 @@
       "dest_warp_id": "1"
     },
     {
+      "x": 8,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_WOESTIJNROUTE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 8,
+      "y": 25,
+      "elevation": 0,
+      "dest_map": "MAP_WOESTIJNROUTE",
+      "dest_warp_id": "1"
+    },
+    {
       "x": 11,
       "y": 21,
       "elevation": 0,

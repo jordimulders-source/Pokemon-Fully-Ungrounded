@@ -1,0 +1,275 @@
+{
+  "id": "MAP_WOESTIJNDORP",
+  "name": "Woestijndorp",
+  "layout": "LAYOUT_WOESTIJNDORP",
+  "music": "MUS_RG_CINNABAR",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_WOESTIJNDORP",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
+      "x": 44,
+      "y": 34,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Woestijndorp_EventScript_Npc1",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 21,
+      "y": 12,
+      "elevation": 5,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Woestijndorp_EventScript_Npc2",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_BOY",
+      "x": 14,
+      "y": 46,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Woestijndorp_EventScript_Npc3",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 52,
+      "y": 13,
+      "elevation": 5,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Woestijndorp_EventScript_Npc4",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_GIRL_1",
+      "x": 24,
+      "y": 31,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Woestijndorp_EventScript_Npc5",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 39,
+      "y": 8,
+      "elevation": 5,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_SUN_STONE",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_WOESTIJNDORP_SUN_STONE"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 59,
+      "y": 32,
+      "elevation": 0,
+      "dest_map": "MAP_WOESTIJNROUTE",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 59,
+      "y": 33,
+      "elevation": 0,
+      "dest_map": "MAP_WOESTIJNROUTE",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 22,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_KRATERVALLEI",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 23,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_KRATERVALLEI",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 38,
+      "y": 51,
+      "elevation": 0,
+      "dest_map": "MAP_CACTUSWOESTIJN",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 39,
+      "y": 51,
+      "elevation": 0,
+      "dest_map": "MAP_CACTUSWOESTIJN",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 59,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_HOGEPAS",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 59,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_HOGEPAS",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 26,
+      "y": 49,
+      "elevation": 0,
+      "dest_map": "MAP_WOESTIJNDORP_HOUSE1",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 46,
+      "y": 48,
+      "elevation": 0,
+      "dest_map": "MAP_WOESTIJNDORP_HOUSE2",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 54,
+      "y": 48,
+      "elevation": 0,
+      "dest_map": "MAP_WOESTIJNDORP_HOUSE3",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 13,
+      "y": 44,
+      "elevation": 0,
+      "dest_map": "MAP_WOESTIJNDORP_HOUSE4",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 22,
+      "y": 40,
+      "elevation": 0,
+      "dest_map": "MAP_WOESTIJNDORP_HOUSE5",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 44,
+      "y": 40,
+      "elevation": 0,
+      "dest_map": "MAP_WOESTIJNDORP_HOUSE6",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 53,
+      "y": 39,
+      "elevation": 0,
+      "dest_map": "MAP_WOESTIJNDORP_HOUSE7",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 29,
+      "y": 30,
+      "elevation": 0,
+      "dest_map": "MAP_WOESTIJNDORP_POKEMON_CENTER_1F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 40,
+      "y": 29,
+      "elevation": 0,
+      "dest_map": "MAP_WOESTIJNDORP_MART",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 52,
+      "y": 29,
+      "elevation": 0,
+      "dest_map": "MAP_WOESTIJNDORP_HOUSE8",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 34,
+      "y": 17,
+      "elevation": 0,
+      "dest_map": "MAP_WOESTIJNDORP_HOUSE9",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 16,
+      "y": 30,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Woestijndorp_EventScript_Locked"
+    },
+    {
+      "type": "sign",
+      "x": 55,
+      "y": 31,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Woestijndorp_EventScript_Sign1"
+    },
+    {
+      "type": "sign",
+      "x": 21,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Woestijndorp_EventScript_Sign2"
+    },
+    {
+      "type": "sign",
+      "x": 37,
+      "y": 48,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Woestijndorp_EventScript_Sign3"
+    },
+    {
+      "type": "sign",
+      "x": 55,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Woestijndorp_EventScript_Sign4"
+    }
+  ]
+}

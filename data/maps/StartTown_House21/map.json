@@ -17,8 +17,8 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_RICH_BOY",
-      "x": 0,
-      "y": 4,
+      "x": 5,
+      "y": 3,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -35,14 +35,14 @@
       "y": 8,
       "elevation": 0,
       "dest_map": "MAP_START_TOWN",
-      "dest_warp_id": "28"
+      "dest_warp_id": "34"
     },
     {
       "x": 4,
       "y": 8,
       "elevation": 0,
       "dest_map": "MAP_START_TOWN",
-      "dest_warp_id": "28"
+      "dest_warp_id": "34"
     }
   ],
   "coord_events": [],

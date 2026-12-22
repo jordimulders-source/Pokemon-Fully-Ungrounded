@@ -17,8 +17,8 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_POKEFAN_M",
-      "x": 0,
-      "y": 3,
+      "x": 3,
+      "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -35,14 +35,14 @@
       "y": 8,
       "elevation": 0,
       "dest_map": "MAP_START_TOWN",
-      "dest_warp_id": "12"
+      "dest_warp_id": "18"
     },
     {
       "x": 4,
       "y": 8,
       "elevation": 0,
       "dest_map": "MAP_START_TOWN",
-      "dest_warp_id": "12"
+      "dest_warp_id": "18"
     }
   ],
   "coord_events": [],

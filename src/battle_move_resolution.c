@@ -4402,6 +4402,30 @@ static enum MoveEndResult MoveEndMoveBlock(struct BattleCalcValues *cv)
 
         switch (cv->moveEffect)
         {
+        case EFFECT_DEMOLITION: // FU: de dam is weg, dus ook zijn Defense en Sp. Def (en geen vloed meer bij flauwvallen)
+            if (!gBattleStruct->unableToUseMove
+             && IsBattlerAlive(cv->battlerAtk)
+             && gBattleMons[cv->battlerAtk].volatiles.beaverDam
+             && gBattleMons[cv->battlerAtk].volatiles.stockpileCounter > 0)
+            {
+                u32 layers = gBattleMons[cv->battlerAtk].volatiles.stockpileCounter;
+                u32 def = min(layers, gBattleMons[cv->battlerAtk].volatiles.stockpileDef);
+                u32 spDef = min(layers, gBattleMons[cv->battlerAtk].volatiles.stockpileSpDef);
+
+                gBattleMons[cv->battlerAtk].volatiles.stockpileCounter = 0;
+                gBattleMons[cv->battlerAtk].volatiles.beaverDam = FALSE;
+                gBattleMons[cv->battlerAtk].volatiles.stockpileDef = 0;
+                gBattleMons[cv->battlerAtk].volatiles.stockpileSpDef = 0;
+                if (def > 0)
+                    SetStatChange(cv->battlerAtk, STAT_DEF, -1 * (s32)def);
+                if (spDef > 0)
+                    SetStatChange(cv->battlerAtk, STAT_SPDEF, -1 * (s32)spDef);
+                BattleScriptCall(BattleScript_DemolitionDamGone);
+                gBattleStruct->eventState.moveEndBattler = 0;
+                gBattleScripting.moveendState++;
+                return MOVEEND_RESULT_RUN_SCRIPT;
+            }
+            break;
         case EFFECT_SPIT_UP:
         case EFFECT_SWALLOW:
             if (!gBattleStruct->unableToUseMove)

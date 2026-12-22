@@ -363,6 +363,7 @@ enum __attribute__((packed)) Ability
     ABILITY_TYPE_ERROR = 339, // FU: Missingraph.-lijn, elke aanval van en op hem is neutraal
     ABILITY_ARTILLERY = 340, // FU: Krassault, bal- en bommoves x1,3
     ABILITY_MAESTRO = 341, // FU: Krickestro, geluidsmoves rekenen met Attack in plaats van Sp. Atk
+    ABILITY_FOUNDATION = 342, // FU: Bibuilder, de eerste laag van zijn Beaver Dam ligt er al bij binnenkomst
     ABILITIES_COUNT_GEN9,
     ABILITIES_COUNT = ABILITIES_COUNT_GEN9,
 };

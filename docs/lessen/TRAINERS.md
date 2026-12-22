@@ -38,6 +38,16 @@ Lees vóór werk aan trainers, flags/vars, levelcurve of balans. Opgesplitst uit
 - **Verborgen abilities zijn niet verkrijgbaar** (Jordi; geen Ability Patch, DexNav uit). Een sterke ability die de speler moet kunnen krijgen hoort in slot 1 of 2 (hele evolutielijn meenemen); het verborgen slot is alleen voor trainers. Eerst de revisie in de changelog lezen: slot 1/2 die Jordi bewust koos (Sharpedo Strong Jaw, Hariyama Purifying Salt) niet vervangen.
 
 
+## Regional forms: wat officieel gelijk blijft (gemeten 22 dec)
+Naslag, geen regel voor onze eigen vormen. 57 officiële vormen (Alola/Galar/Hisui/Paldea) uit de data van Pokémon Showdown; catch rate, groei, categorie en EV over 53 vormen uit onze repo.
+- **Altijd gelijk:** stattotaal (57/57), egg groups, man/vrouw-verdeling, dexnummer, catch rate, groeisnelheid. Cry op één na (Slowpoke-Galar).
+- **Types:** altijd anders. 21 houden alle oude types en krijgen er een bij, 16 houden er een, 20 houden niets.
+- **Stats:** 21 van 57 exact dezelfde zes; de rest schuift binnen hetzelfde totaal.
+- **Abilities:** 44 van 57 houden er minstens een; maar 9 houden precies dezelfde set.
+- **Level-up moves:** gemiddeld 72% van de set zit ook bij het origineel (38-100%).
+- **Meestal anders:** gewicht (47/57). Wisselend: lengte (22/57 anders), categorie (18/53 anders), EV (11/53 anders).
+- **Nieuwe evolutie naast een bestaande** (Perrserker, Runerigus, Clodsire, Sneasler): zelfde stattotaal als de gewone evolutie, met een eigen verdeling. Zonder tegenhanger (Obstagoon, Sirfetch'd, Mr. Rime, Cursola, Overqwil): 507-520.
+
 ## Trainer parties (`src/data/trainers.party`)
 - **Taakverdeling:** Jordi doet de echte humor (grap-teams, definitieve dialogen); Claude doet het serieuze werk en schrijft humoristische placeholders. Laat Jordi's grappen staan.
 - **Elk gevecht moet engaging zijn**, serieus óf als grap. De speler mag niet op de automatische piloot raken zoals in de echte games. Placeholders moeten ook al vermakelijk zijn; na de beta wordt alles echt uniek gemaakt.

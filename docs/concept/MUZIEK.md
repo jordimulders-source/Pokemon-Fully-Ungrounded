@@ -230,3 +230,8 @@ Alle drie: 0 wegvallende noten, 0 overlopen, geen fluit.
   `fu_synthpluck` (98% een boventoon; niet bevestigd door Jordi) → **v2** (647 `MUS_FU_VS_GANG_CLUB`, `fu_sfeer.py gang3`, 104 bpm, `previews/fu_vs_gang_club_v2.mp3`), nieuw geschreven:
   0:00 loopje omhoog, beat met koperstoten, stop en roffel · 0:09 synthriff met herhaalde tonen, tweede keer met koper ertussen · 0:28 trompet en hoorn, strijkers staccato antwoorden · 0:46 break: beat, bas, pauken, lage
   riff · 0:56 riff klimt elke maat (Bb C Dm), koper in blok, stop en roffel · 1:14 lus naar 0:09. Beat en drumklank gelijk aan dembow v5, alleen sneller. Nootlengte 0,12 s, 4,8 inzetmomenten/s. Wacht op Jordi.
+- **Jordi over Battle! Gang v2 (22 dec):** "nee het is elke keer hetzelfde, want nu doe je het weer 1 synth de hele melodie laten spelen"; "je wil bijna altijd hetzelfde idee nummer maken".
+  Gemeten (`lijn_check.py`): in 614, 645, 647 en Realm Trio O speelt in 87-100% van de blokken van twee maten een instrument een doorlopende lijn → **v3** (648 `MUS_FU_VS_GANG_KRETEN`, `fu_sfeer.py gang4`, 104 bpm,
+  `previews/fu_vs_gang_kreten_v3.mp3`), ander idee: geen melodie en geen akkoordenschema. De basriff van twee maten is het nummer; koper, strijkers, synth, trompet en pauken roepen er elk hooguit drie noten tussendoor (11%).
+  0:00 intro, stop en roffel · 0:09 riff, om de vier maten roepers erbij, 0:28 riff drie halve tonen hoger · 0:37 tum weg, daarna beat zonder bas · 0:46 allen samen op de basriff · 0:55 riff met alle kreten · 1:05 beat en pauken ·
+  1:14 riff klimt elke maat een halve toon, stop en roffel · 1:23 lus naar 0:09. Beat gelijk aan dembow v5. Wacht op Jordi.

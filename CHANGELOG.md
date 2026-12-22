@@ -8173,3 +8173,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Alle gevechtstests (827 bestanden) gebruiken nu Moonkey: puur Psychic, geen immuniteiten. Alleen in de test-ROM heeft hij een vaste bulky statlijn en Shadow Tag/Telepathy; de echte Moonkey in de game en de battle sim is niet gewijzigd.
 - Vergeleken: Blobble (146 tests nieuw kapot) en Moonkey met zijn echte stats (100 nieuw kapot) vielen af. Met de vaste statlijn slagen er 98 tests meer; falers van 219 naar 146.
 - `tools/grounded/proefpop.py` zet na een upstream-merge nieuwe Wobbuffet-tests om.
+
+### [v.0.0.1791] - Battle! Gang versie 3: basriff met korte kreten, geen melodie
+- Jordi over versie 2: "nee het is elke keer hetzelfde, want nu doe je het weer 1 synth de hele melodie laten spelen"; "je wil bijna altijd hetzelfde idee nummer maken".
+- Nieuw nummer 648 `MUS_FU_VS_GANG_KRETEN` (`fu_sfeer.py gang4`): dezelfde beat, geen melodie. De basriff is het nummer, elk ander instrument roept hooguit drie noten per twee maten. Preview `fu_vs_gang_kreten_v3.mp3`.
+- Nieuwe controle `tools/grounded/lijn_check.py`: hoeveel van een nummer een enkel instrument een doorlopende lijn speelt (eerdere nummers 87-100%, dit nummer 11%).

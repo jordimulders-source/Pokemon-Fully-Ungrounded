@@ -1201,6 +1201,20 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Poliwrath: heeft vuisten van bevroren gif. Hij hoeft maar zelden te vechten: wie hem kent, loopt om.
 - **Open:** alles van ronde 1 en de lore; daarna Pokédex, learnsets, TM's en egg moves.
 
+### Pincurchin (regional; potloodzee-egel × zeemijn; Electric → Poison/Rock)
+- **Al besloten (9–23 nov; `sprites/pincurchin_regional/SPEC.md`):** "poison/rock"; "hij wordt hybride, lijkend op een soort onderwater mijn"; "blijft pincurchin, geen evolutie"; gladde staafjes als stekels, drie mijnhoorns, Pincurchins eigen gezicht. De gewone Pincurchin zit niet in de game. Geen nieuwe cry.
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 48/101/95/91/85/15 (435); Lightning Rod / Electric Surge; categorie Sea Urchin; 0,3 m / 1,0 kg.
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 75, EXP 152, EV Attack 2, Medium Fast, Water 1/Amorphous, 20 cycli, 50% vrouwelijk.
+- **Verdedigend (uit `types_info.h`):** Ground ×4; Water, Steel en Psychic ×2; resisteert Normal, Flying, Fire, Bug, Fairy en Cosmic, Poison ×¼.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open):**
+  - Stats: A 75/115/125/75/95/15 (500; bewust hoger dan het origineel, want hij evolueert niet en moet de hele game mee kunnen), B 60/100/115/55/90/15 (435, zelfde totaal als het origineel, zoals bij alle officiële vormen). Allebei een heel trage, fysieke muur die terugslaat.
+  - Abilities: A nieuwe ability **Contact Mine** / Solid Rock. Contact Mine: de eerste tegenstander die hem met een contactmove raakt verliest 1/3 van zijn max HP; één keer per keer dat hij het veld op komt, na wisselen staat de mijn weer scherp. Solid Rock dempt de Ground ×4. B Aftermath / Solid Rock (bestaande abilities; Aftermath ontploft pas als hij KO gaat). Toxic Debris is niet voorgesteld: die heeft de Glimmet-lijn al, die ook Rock/Poison is.
+  - Signature move: A geen (de ability is al eigen; Explosion en Self-Destruct in de learnset), B **Depth Charge** (Rock, fysiek, 100, 100%, 10 PP, priority −3): hij gaat op scherp staan en slaat laat in de beurt toe; wie hem voor die tijd met contact raakt wordt zwaar vergiftigd (werkt zoals Beak Blast).
+  - Categorie: A Sea Mine, B Sea Urchin (zoals het origineel).
+  - Maten: 0,5 m / 15,0 kg (origineel 0,3 m / 1,0 kg; steen is zwaarder).
+  - Advies: overal A.
+- **Open:** ronde 1 en de lore (Jordi); daarna Pokédex, learnset, TM's en egg moves.
+
 ### Solclipse (evolutie van Solrock, zonsverduistering; Rock/Cosmic)
 - **Al besloten (17 nov–20 dec, `IDEEEN.md` → Cosmic-lijnen, `sprites/solrock_evo/SPEC.md`, `COSMIC.md`):** Rock/Cosmic, zweeft. Jordi, 22 nov: "het gaat er vooral om dat Solrock echt een meteoor is die aan elkaar vast zit en dat deze nu veel meer losgaat, dus de stenen zijn echt los en zweven eromheen" · "Punten afbreken ook wel een goed idee, ouder en gehavender ook". Signature Totality (status, werkt als Reflect: supereffectief wordt neutraal, 5 beurten) zit in de code. Tegenhanger: Lunacrim (Lunatone, nog te bespreken).
 - **Technische velden (Claude, 21 dec):** catch rate 30, EXP 250 (tussen Gigalith en Rhyperior); van Solrock zelf: Fast, 25 cycli, genderloos, egg group Mineral. In de ROM en de battle sim. Genderloos, dus geen egg moves.

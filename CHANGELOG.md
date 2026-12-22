@@ -7639,7 +7639,22 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Alakazam: 0 Pick A Card · 1 Pick A Card · 1 Confusion · 1 Kinesis · 1 Teleport · 1 Barrier · 1 Encore · 1 Snarl · 18 Psybeam · 21 Thunder Wave · 23 Taunt · 27 Dazzling Gleam · 30 Recover · 33 Psychic · 38 Dark Pulse · 42 Trick · 46 Nasty Plot · 50 Parting Shot · 54 Skill Swap · 58 Future Sight · 62 Transmutation.
 - TM's volgens `POKEMON.md` → Abra-lijn; egg moves Encore, Barrier, Fake Tears, Switcheroo, Memento. Geen `// VOORLOPIG` meer; game en battle sim.
 
-### [v.0.0.1676] - Hitmonlee en Hitmonchan (regional): ronde 1 in de ROM, Bicycle Kick en Ice Breaker, Tyrogue terug
+### [v.0.0.1676] - Staryu-lijn (regional) helemaal compleet
+- Jordi: "Akkoord" op ronde 2. In de ROM en de battle sim: Pokédex, learnsets en TM's; geen `// VOORLOPIG` meer. Geen egg moves (genderloos).
+- Staryu: 1 Tackle, Harden · 4 Fairy Wind · 7 Rapid Spin · 8 Confuse Ray · 12 Sweet Scent · 16 Swift · 24 Psybeam · 28 Dazzling Gleam · 32 Light Screen · 36 Power Gem · 40 Psychic · 44 Mystical Fire · 48 Recover · 52 Misty Terrain · 56 Strange Steam.
+- Starmie: 0 Decorate · 1 Decorate, Cosmic Power, Psyshock, Take Down · verder gelijk aan Staryu · 60 Future Sight.
+
+### [v.0.0.1677] - Oddish-lijn (onderwater) helemaal compleet
+- Jordi: "Eruption past goed". Pokédex, learnsets (Vileplume Eruption lv 64), TM's en egg moves definitief in de ROM en de battle sim, zoals voorgesteld in `POKEMON.md` → Oddish-lijn; Jordi mag nog wijzigen. Geen `// VOORLOPIG` meer.
+
+### [v.0.0.1678] - Regi-intro r2: symmetrische stippen
+- Jordi: "De rondjes zijn niet mooi symmetrisch, de sprite staat in een angle he". De patronen van Regiaqua en Regicosmo staan nu recht van voren: elke rij gespiegeld rond het midden van het scherm, rijen op gelijke afstand. Opnames `docs/concept/intros/regis/r2/`, vergelijking `voorbeeld.png` (r1: `voorbeeld_r1.png`).
+
+### [v.0.0.1679] - Baltoy-lijn (regional): Petrify in de ROM, learnsets en TM's voorgesteld
+- Jordi koos C: Petrify (signature Claydol (regional)) is Rock, special, 80, 100%, 10 PP, 30% kans op verlamming. Eigen animatie r1 (steen kruipt over het doelwit, grijs beeld, klap), van beide kanten opgenomen: `docs/concept/moves/petrify/r1/`.
+- Learnsets (voorlopig) en TM's van Baltoy en Claydol in de ROM en de battle sim; voorstel in `POKEMON.md` → Baltoy-lijn (open).
+
+### [v.0.0.1680] - Hitmonlee en Hitmonchan (regional): ronde 1 in de ROM, Bicycle Kick en Ice Breaker, Tyrogue terug
 - Jordi: "A, nieuwe ability is overkill? Gewoon bestaande. Signature moves wel prima Glassblown en sculpture"; lore vastgelegd in `POKEMON.md`. Glass cannons met het totaal van het origineel (455): Hitmonlee 45/140/40/35/60/135 (Reckless / Unburden), Hitmonchan 50/145/45/35/65/115 (Iron Fist / Inner Focus).
 - Nieuwe moves met eigen animatie r1 (wachten op Jordi): **Bicycle Kick** (Fire 130, 90%; halve HP kwijt bij een misser) en **Ice Breaker** (Ice 110; eigen Defense -1; een slaande ijskubus, zoals zijn vuist).
 - Tyrogue staat weer in de ROM en evolueert op lv 20 naar Hitmonlee (regional), Hitmonchan (regional) of Hitmontop. `FU_TYROGUE_HITMONLEE_HITMONCHAN` is gesplitst in `FU_TYROGUE` (aan) en `FU_HITMONLEE_HITMONCHAN` (uit).

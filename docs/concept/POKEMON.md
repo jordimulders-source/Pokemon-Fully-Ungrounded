@@ -1182,7 +1182,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - TM's Abra: Toxic, Hidden Power, Taunt, Protect, Return, Shadow Ball, Double Team, Facade, Secret Power, Rest, Dark Pulse, Snarl, Substitute, Knock Off, Fake Out. Kadabra ook: Calm Mind, Drain Punch, Sunny Day, Rain Dance, Light Screen, Reflect, Dazzling Gleam, Psychic, Nasty Plot, Trick Room, Shadow Siphon, Charge Beam, Thunder Wave, Will-O-Wisp, Energy Ball, Hex, Flash. Alakazam ook: Hyper Beam, Stored Power, Focus Blast.
   - Egg moves: Encore, Barrier (van het origineel), Fake Tears, Switcheroo, Memento.
 - **Besloten (Jordi, 22 dec, letterlijk):** "Pick a Card is goed, maar alle 4 de kaarten hebben een ander side effect naast de damage. Abra gewoon Sturdy". In de ROM en de battle sim: Abra Sturdy; **Pick a Card** (signature Alakazam, Dark, special, 90, 100%, 10 PP, bij de evolutie): de schade is altijd gelijk, de getrokken kaart bepaalt alleen het bijeffect en doet altijd iets: harten heelt de helft van de schade (ook na een KO), schoppen laat het doel terugdeinzen (flinch), klaver verwart, ruiten verlaagt Sp. Def 1 stap. Power 90 en flinch bij schoppen zijn invulling van Claude (80 was "te zwak"; de voltreffer van schoppen raakte de schade). Learnsets, TM's en egg moves van ronde 3 (Jordi zei er niets over). Test `test/battle/grounded/fu_pick_a_card.c`.
-- **Animatie Pick a Card r1 (22 dec, wacht op Jordi):** `docs/concept/moves/pick_a_card/r1/` (vier kaarten schudden, de getrokken kaart draait om en wordt geworpen; symbolen spatten weg, harten vliegen terug naar Alakazam). **Lijn helemaal compleet** (geen `// VOORLOPIG`).
+- **Animatie Pick a Card r1 (22 dec, goedgekeurd):** `docs/concept/moves/pick_a_card/r1/` (vier kaarten schudden, de getrokken kaart draait om en wordt geworpen; symbolen spatten weg, harten vliegen terug naar Alakazam). **Lijn helemaal compleet** (geen `// VOORLOPIG`).
 
 ### Lotad-lijn (gaucho; Lotad → Lombre → Ludicolo, regional; Ground → Ground/Fighting → Ground/Fighting)
 - **Al besloten (9–26 nov, `sprites/lotad_regional/SPEC.md`; Jordi, letterlijk):** "een plant die gaucho is, geen kleding, geen accessoires" · "nee geen vierde fase" · "Gras en water gaat eruit" · "lombre en ludicolo zijn ground/fight" · Lombre "rechtop is prima want hij wordt fighting", ogen "zoals lombre maar dan wat bozer" · Ludicolo: "Waar lombre wat meer boos is, is deze heel comfortabel".
@@ -1230,7 +1230,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Learnset Starmie: 0 Decorate · 1 Decorate, Cosmic Power, Psyshock, Take Down, Tackle, Harden · 4 t/m 56 gelijk aan Staryu · 60 Future Sight.
   - TM's beide: Calm Mind, Stored Power, Toxic, Hidden Power, Sunny Day, Light Screen, Reflect, Protect, Dazzling Gleam, Return, Psychic, Double Team, Facade, Secret Power, Rest, Flash Cannon, Substitute, Power Gem, Flash; alleen Starmie Hyper Beam, Trick Room.
   - Geen egg moves (genderloos).
-- **Open:** ronde 2.
+- **Gekozen (Jordi, 22 dec, letterlijk):** "Akkoord" = heel ronde 2. In de ROM en de battle sim: Pokédex, learnsets (Starmie leert Decorate bij de evolutie) en TM's. **Lijn helemaal compleet** (geen `// VOORLOPIG`).
 
 ### Oddish-lijn (onderwater; Oddish → Gloom → Vileplume, regional; Water/Grass → Water/Fire → Water/Fire)
 - **Al besloten (9–21 nov, `sprites/oddish_regional/SPEC.md`):** Oddish Water/Grass, Gloom en Vileplume Water/Fire; Oddish = kelp ("oddish kelp klinkt goed"), voetjes zijn het hechtorgaan van de kelp; Gloom = minerale bol, de bron in wording; Vileplume = heetwaterbron omringd door anemonen; per diepte aangepast. Water/Fire: "Dat kunnen we wel wijsmaken toch, dat die onderwater leeft". Geen Bellossom-tak (Jordi, 9 nov).
@@ -1254,7 +1254,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Learnset Vileplume: alles van Gloom (Flame Burst op 1), plus 0/1 Heat Wave · 1 Aqua Ring, Stockpile · 52 Sludge Wave · 56 Hydro Pump · 64 Eruption.
   - TM's hele lijn: Toxic, Hidden Power, Protect, Rain Dance, Giga Drain, Return, Double Team, Facade, Secret Power, Rest, Substitute, Energy Ball, Scald, Flash, Surf, Dive. Alleen Oddish: Sunny Day, Solar Beam, Icy Wind. Vanaf Gloom: Sludge Bomb, Flamethrower, Fire Blast, Heat Wave, Will-O-Wisp, Stealth Rock, Rock Tomb, Earth Power, Power Gem. Vileplume: Hyper Beam, Weather Ball.
   - Egg moves: Synthesis, Flail, Tickle, Acid Spray, Mist, Chilling Water, After You, Nature Power.
-- **Open:** ronde 2 (Jordi).
+- **Gekozen (Jordi, 22 dec, letterlijk):** "Eruption past goed". Over de Pokédex, de rest van de learnsets, de TM's en egg moves zei hij niets; die staan er zoals voorgesteld definitief in en Jordi mag ze nog wijzigen. **Helemaal compleet** (geen `// VOORLOPIG`).
 
 ### Poliwag-lijn (Poliwag → Poliwhirl → Poliwrath, regional; hele lijn Ice/Poison)
 - **Al besloten (9–25 nov; volledig in `IDEEEN.md` → Ice/Poison-lijn en de SPEC's):** harlekijnpad (*Atelopus*), ijs met cinnaber (rood kwikerts), eindvorm Poliwrath, Politoed blijft gewoon, duidelijk anders dan Glimmora. Poliwhirl "wat slanker, scherper"; Poliwrath "iets meer een pad, dezelfde boze ogen als poliwrath", "iets meer gevechtspose".
@@ -1346,7 +1346,15 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **Pokédex, voorstel (Claude, naar de lore; in de ROM als `// VOORLOPIG`):**
   - Baltoy: "A vanished people carved it out of a single block of stone. It still spins through the ruins they left behind."
   - Claydol: "It stands guard at an ancient gate, with two staffs floating at its sides. No one remembers where the gate once led."
-- **Open:** Petrify en de Pokédex-teksten; daarna learnsets en TM's.
+- **Petrify (Jordi, 22 dec, letterlijk): "C".** Rock, special, 80, 100%, 10 PP, 30% kans op verlamming; Claydol leert hem bij de evolutie. In de ROM en de battle sim. Animatie r1 (`docs/concept/moves/petrify/r1/`, wacht op Jordi): de ogen van Claydol lichten op, steen kruipt vanaf de voeten over het doelwit, de korst valt weg en er staat een grijs beeld; dan de klap en komt de kleur terug.
+- **Learnsets, voorstel (Claude, 22 dec; in de ROM als `// VOORLOPIG`):**
+  - Baltoy: 1 Harden, Rock Throw, Rapid Spin · 4 Confusion · 7 Rock Tomb · 10 Power Trick · 13 Psybeam · 16 Ancient Power · 19 Imprison · 22 Cosmic Power · 25 Extrasensory · 28 Power Gem · 31 Self-Destruct · 34 Guard Split, Power Split · 37 Earth Power · 40 Future Sight · 44 Explosion.
+  - Claydol: 0 Petrify · 1 Petrify, Recover, Stealth Rock, Block, Harden, Rock Throw, Rapid Spin · 4–44 zoals Baltoy · 48 Trick Room · 52 Psychic · 56 Wide Guard · 60 Meteor Beam.
+  - Ten opzichte van het origineel: Mud-Slap, Sandstorm, Scorching Sands, Transmutation en Teleport eruit; Rock Throw, Power Gem, Block, Trick Room, Psychic, Wide Guard en Meteor Beam erin.
+- **TM's, voorstel (Claude, 22 dec; in de ROM):**
+  - Hele lijn: Calm Mind, Stored Power, Toxic, Hidden Power, Sunny Day, Rain Dance, Light Screen, Reflect, Protect, Solar Beam, Earthquake, Return, Psychic, Shadow Ball, Double Team, Sandstorm, Stealth Rock, Rock Tomb, Facade, Secret Power, Rest, Substitute, Trick Room, Charge Beam, Dazzling Gleam, Ice Beam, Earth Power, Power Gem, Laser Beam, Flash.
+  - Alleen Claydol: Hyper Beam, Stone Edge, Heavy Slam, Strength, Rock Smash.
+- **Open:** animatie r1, Pokédex-teksten, learnsets en TM's (egg moves niet: genderloos).
 
 ### Oricorio-dansen (samba Grass/Flying, tango Dark/Flying, cumbia Water/Flying)
 - **Al besloten (9 en 21 nov; `sprites/oricorio_dansen/STUDIE.md`):** drie nieuwe dansen, geen cueca en marinera. Jordi: samba "echt dezelfde blije look" als de Electric Oricorio en een "pauw achtige tooi"; tango "veel meer naar een gracieuze vrouwelijke look, met een typische jurk en haarstijl die daarbij past". Geen nieuwe cries.
@@ -1477,7 +1485,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
 - **TM's (in de ROM):** samen: Calm Mind, Toxic, Hidden Power, Rain Dance, Hyper Beam, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Earthquake, Brick Break, Rock Tomb, Stone Edge, Heavy Slam, Thunder Wave; HM Strength, Rock Smash. Regiaqua ook Scald, Ice Beam, Blizzard, Hail, Icy Wind, Drain Punch, Bulk Up, Super Splash; HM Surf, Waterfall, Dive. Regicosmo ook Light Screen, Reflect, Sandstorm, Stealth Rock, Thunderbolt, Thunder, Charge Beam, Psychic, Flash Cannon, Power Gem, Earth Power, Focus Blast, Laser Beam, Trick Room; HM Flash.
 - **Pokédex (in de ROM):** Regiaqua (versie B, Jordi) "When the continents were pulled apart, / the sea rushed into the torn seafloor. / The whirlpool that formed there never / stopped turning, and one day it woke up." Regicosmo "The dots on its body are a map of itself. / One theory holds that it is the oldest of / its kind, and that the others were made / by someone who copied its dots."
 - **Jordi (22 dec, letterlijk), op animaties, learnsets, TM's en Pokédex:** "Ja regiaqua b, bouw nog de gevechts intro zoals de andere regis en de regi theme".
-- **Gevechtsintro (in de ROM):** zelfde transitie als Regirock, Regice en Registeel (stippen weven in beeld, cirkel sluit), met hun eigen zeven stippen, opgemeten uit de frontsprite, in hun eigen stipkleur; muziek Battle! Regi (`MUS_VS_REGI`). Start via `special StartRegiBattle`; ook in het debugmenu. Opname r1: `docs/concept/intros/regis/r1/`, generator `maak_regi_intro.py`.
+- **Gevechtsintro (in de ROM):** zelfde transitie als Regirock, Regice en Registeel (stippen weven in beeld, cirkel sluit), met hun eigen zeven stippen, opgemeten uit de frontsprite, in hun eigen stipkleur; muziek Battle! Regi (`MUS_VS_REGI`). Jordi over r1: "De rondjes zijn niet mooi symmetrisch, de sprite staat in een angle he" → r2: patroon recht van voren, symmetrisch, rijen op gelijke afstand. Start via `special StartRegiBattle`; ook in het debugmenu. Opnames: `docs/concept/intros/regis/r1/` en `r2/`, generator `maak_regi_intro.py`.
 - **Aandachtspunt:** van de bestaande legendaries komen voorlopig alleen Mew, Mewtwo en Zarude in de game (22 okt); de andere Regi's zijn er dus zelf niet.
 - **Nog open:** plek in de wereld bij de kaarten.
 

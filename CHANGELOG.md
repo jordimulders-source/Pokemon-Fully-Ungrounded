@@ -7282,7 +7282,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1598] - Ski Jump: animatie r1 goedgekeurd
 - Jordi: "akkoord, dit vind ik een van de weinige sprites die mag bewegen". Alleen documenten.
 
-### [v.0.0.1599] - Lunacrim compleet
+### [v.0.0.1599] - Zenith: signature move van Sunova met eigen animatie (r1)
+- Jordi: "nee alleen zenith". Starbloom vervalt.
+- Nieuwe move Zenith (Cosmic, special, 80, 100%, 10 PP; in de zon 1,5x, met Mega Sol altijd) in de game en de battle sim; test in `test/battle/grounded/fu_zenith.c`.
+- Eigen animatie r1 (`data/battle_anim_scripts_fu_zenith.s`, `src/battle_anim_fu_zenith.c`, sprites uit `docs/concept/moves/zenith/maak_gfx.py`), GIF's in `docs/concept/moves/zenith/r1/`.
+
+### [v.0.0.1600] - Lunacrim compleet
 - Jordi: "berserk akkoord", "evolutie A idd", "geen extra signature move" (Crimson Moon blijft).
 - In de ROM en de battle sim: Lunatone → Lunacrim op lv 40 met Solrock (of Solclipse) in het team; Levitate / Berserk; catch rate 30 en EXP 250, gelijk aan Solclipse. Test: `test/battle/grounded/fu_lunacrim_evolutie.c`.
 - Jordi: "Alles overnemen". Blood Moon, 95/55/120/145/105/30 (550, HP/Atk/Def/SpA/SpD/Spe), genderloos, Mineral, 2,0 m / 320,0 kg, Pokédex, learnset (Crimson Moon bij de evolutie, Lava Plume, Heat Wave lv 52, Gamma Burst lv 60, verder alles van Lunatone) en TM's. Geen `// VOORLOPIG` meer.

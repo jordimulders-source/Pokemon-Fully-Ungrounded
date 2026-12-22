@@ -27077,6 +27077,31 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_TwinPuppets, // FU: data/battle_anim_scripts_fu_twin_puppets.s
     },
 
+    [MOVE_PICK_A_CARD] = // FU: signature Alakazam (regional) (Jordi, 22 dec: "alle 4 de kaarten hebben een ander side effect naast de damage")
+    {
+        .name = COMPOUND_STRING("Pick a Card"),
+        .description = COMPOUND_STRING(
+            "Attacks with a drawn card.\n"
+            "Each suit adds its own effect."),
+        .effect = EFFECT_PICK_A_CARD,
+        .power = 90,
+        .type = TYPE_DARK,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .contestEffect = CONTEST_EFFECT_BETTER_WHEN_LATER,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_PickACard, // FU: data/battle_anim_scripts_fu_pick_a_card.s
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_PICK_A_CARD, // HandleSetEffectPickACard in battle_set_effect.c
+            .argument.absorbPercentage = 50, // harten
+        }),
+    },
+
     [MOVE_QUICKSILVER] = // FU: signature Poliwrath (regional) (Jordi, 22 dec: "Akkoord met A verder")
     {
         .name = COMPOUND_STRING("Quicksilver"),
@@ -27098,5 +27123,30 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_Quicksilver, // FU: data/battle_anim_scripts_fu_quicksilver.s
+    },
+
+    [MOVE_PETRIFY] = // FU: signature Claydol (regional) (Jordi, 22 dec: "C")
+    {
+        .name = COMPOUND_STRING("Petrify"),
+        .description = COMPOUND_STRING(
+            "Encases the foe in stone.\n"
+            "May cause paralysis."),
+        .effect = EFFECT_HIT,
+        .power = 80,
+        .type = TYPE_ROCK,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_PARALYSIS,
+            .chance = 30,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Petrify, // FU: data/battle_anim_scripts_fu_petrify.s
     },
 };

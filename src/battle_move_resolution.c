@@ -2002,6 +2002,9 @@ static enum CancelerResult CancelerMoveSpecificMessage(struct BattleCalcValues *
             return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
         }
         break;
+    case EFFECT_PICK_A_CARD: // FU: Alakazam (regional), vóór de animatie trekken zodat die de kaart kan tonen
+        gBattleStruct->pickedCard = RandomUniform(RNG_PICK_A_CARD, 0, PICKED_CARD_COUNT - 1);
+        break;
     case EFFECT_FICKLE_BEAM:
         gBattleStruct->fickleBeamBoosted = RandomPercentage(RNG_FICKLE_BEAM, 30);
         if (gBattleStruct->fickleBeamBoosted)

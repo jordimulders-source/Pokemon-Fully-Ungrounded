@@ -47,6 +47,7 @@ enum __attribute__((packed)) MoveEffect
     MOVE_EFFECT_PSYCHIC_NOISE,
     MOVE_EFFECT_TERA_BLAST,
     MOVE_EFFECT_ORDER_UP,
+    MOVE_EFFECT_PICK_A_CARD, // FU: Alakazam (regional)
     MOVE_EFFECT_ION_DELUGE,
     MOVE_EFFECT_HAZE,
     MOVE_EFFECT_LEECH_SEED,

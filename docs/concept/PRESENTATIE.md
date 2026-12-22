@@ -5,7 +5,7 @@ Gestart 22 dec. Uitgangspunten van Jordi: "3d 60fps etc gaan we niet doen. Ik wi
 | Onderdeel | Jordi (22 dec) | Stand |
 |---|---|---|
 | Gevechtsinterface | "ook tof, misschien goede om mee te beginnen, iets andere layout van alle menus etc" | richting B (donker) zit in de ROM (v0.0.1701); goedgekeurd (Jordi: "Ik ben tevreden") |
-| Menu's (Pokédex, tas, team, enz.) | "pokedex, bag etc ook allemaal een andere layout geven, het moet echt als een nieuwe game voelen" | startmenu in de ROM (Start 2); Pokédex 1 in de ROM (v0.0.1719, `src/fu_pokedex.c`; zoekscherm alleen in nieuwe kleuren); Tas 2 in de ROM (v0.0.1725, `src/fu_bag.c`); Team 2 volgt |
+| Menu's (Pokédex, tas, team, enz.) | "pokedex, bag etc ook allemaal een andere layout geven, het moet echt als een nieuwe game voelen" | startmenu in de ROM (Start 2); Pokédex 1 in de ROM (v0.0.1719, `src/fu_pokedex.c`; zoekscherm alleen in nieuwe kleuren); Tas 2 in de ROM (v0.0.1727, `src/fu_bag.c`); Team 2 volgt |
 | Gevechtsachtergronden per gebied | "wil ik zeker doen, gebaseerd ook op onze maps" | wacht op kaarten/tilesets |
 | Achtergronden die leven (dag/avond/nacht, wolken, water, spiegeling) | "leuk zolang het niet teveel afleidt" | na de achtergronden |
 | Arena's voor gyms en legendaries | "ook tof" | later |

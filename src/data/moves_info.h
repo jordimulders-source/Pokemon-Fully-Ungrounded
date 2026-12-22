@@ -27172,6 +27172,30 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_TwinPuppets, // FU: data/battle_anim_scripts_fu_twin_puppets.s
     },
 
+    [MOVE_STORM_FRONT] = // FU: signature Altaria (regional) (Jordi, 22 dec: "rest akkoord", "Bouw animatie van de move")
+    {
+        .name = COMPOUND_STRING("Storm Front"),
+        .description = COMPOUND_STRING(
+            "Hits with a downburst. Heavy\n"
+            "rain follows the storm."),
+        .effect = EFFECT_HIT,
+        .power = 80,
+        .type = TYPE_DRAGON,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .contestEffect = CONTEST_EFFECT_BETTER_WHEN_LATER,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_StormFront, // FU: data/battle_anim_scripts_fu_storm_front.s
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_RAIN,
+        }),
+    },
+
     [MOVE_PICK_A_CARD] = // FU: signature Alakazam (regional) (Jordi, 22 dec: "alle 4 de kaarten hebben een ander side effect naast de damage")
     {
         .name = COMPOUND_STRING("Pick a Card"),

@@ -1523,7 +1523,14 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Abilities: Swablu Static / Fluffy; Altaria Static / Levitate.
   - Signature Altaria: Storm Front (Dragon, special, 80, 100%, 10 PP, bij de evolutie; na de klap gaat het 5 beurten regenen, zodat Thunder en Hurricane niet missen).
   - Categorie: Static Bird / Thunderhead. Maten: 0,4 m / 1,6 kg en 1,2 m / 28,0 kg.
-- **Open:** ronde 1 en de lore van Jordi; daarna Pokédex, learnsets, TM's en egg moves.
+- **Besloten (Jordi, 22 dec, letterlijk):** "Trage special tank Altaria, rest akkoord. Lore gaat vooral in het verschil qua wolken met origineel. Bouw animatie van de move. Verder goed".
+- **Alles in de ROM en de battle sim** (geen `// VOORLOPIG`): Altaria A (100/60/105/115/105/55), abilities, categorie en maten van ronde 1; Storm Front met animatie r1 (`docs/concept/moves/storm_front/r1/`, wacht op Jordi): een shelf cloud schuift over het veld, vonkjes en weerlicht, valwind op het doelwit, daarna regen. Test `test/battle/grounded/fu_storm_front.c`.
+- **Pokédex (Claude, op Jordi's lore):** Swablu: "Its wings are not cotton but small rain clouds. Static crackles in them, and it keeps wondering why everyone it lands on jumps." Altaria: "White clouds in a blue sky are not for it. It drifts at the head of a storm in a dark shelf cloud, and its humming sounds like distant thunder."
+- **Learnsets, TM's en egg moves (Claude, Jordi mag nog wijzigen; 0 = bij de evolutie):**
+  - Swablu: 1 Peck · 1 Growl · 3 Thunder Shock · 6 Sing · 9 Charge · 12 Disarming Voice · 15 Mist · 18 Shock Wave · 21 Round · 24 Thunder Wave · 27 Refresh · 30 Air Slash · 33 Cotton Guard · 37 Discharge · 41 Safeguard · 45 Hurricane · 49 Thunder.
+  - Altaria: 0 Storm Front · 1 Storm Front · 1 Cotton Guard · 1 Roost · 1 Thunder Shock · 1 Charge · 1 Sing · 1 Peck · 1 Growl · 12 Disarming Voice · 15 Mist · 18 Shock Wave · 21 Round · 24 Thunder Wave · 27 Refresh · 30 Air Slash · 34 Cotton Spore · 38 Discharge · 42 Hyper Voice · 46 Hurricane · 50 Dragon Pulse · 54 Thunder · 58 Perish Song · 64 Draco Meteor.
+  - TM's Swablu: Toxic, Hidden Power, Rain Dance, Protect, Return, Double Team, Facade, Secret Power, Rest, Substitute, Roost, Defog, Tailwind, Updraft, Dazzling Gleam, Ice Beam, Thunderbolt, Thunder, Thunder Wave, Charge Beam, Volt Switch, Wild Charge, Brave Bird, Weather Ball, Fly, Flash. Altaria ook: Hyper Beam, Dragon Pulse, Dragon Claw, Dragon Dance, Dragon Rush.
+  - Egg moves: Agility, Haze, Feather Dance, Hyper Voice, Eerie Impulse.
 
 ### Solclipse (evolutie van Solrock, zonsverduistering; Rock/Cosmic)
 - **Al besloten (17 nov–20 dec, `IDEEEN.md` → Cosmic-lijnen, `sprites/solrock_evo/SPEC.md`, `COSMIC.md`):** Rock/Cosmic, zweeft. Jordi, 22 nov: "het gaat er vooral om dat Solrock echt een meteoor is die aan elkaar vast zit en dat deze nu veel meer losgaat, dus de stenen zijn echt los en zweven eromheen" · "Punten afbreken ook wel een goed idee, ouder en gehavender ook". Signature Totality (status, werkt als Reflect: supereffectief wordt neutraal, 5 beurten) zit in de code. Tegenhanger: Lunacrim (Lunatone, nog te bespreken).

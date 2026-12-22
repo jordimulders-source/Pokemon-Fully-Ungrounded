@@ -8425,3 +8425,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1846] - Overworldproef d: opzet van de Hiker
 - Jordi: de grotere sprites komen niet uit Gen 3, "dus dan zijn deze nog niet goed genoeg". Nieuwe prompts en bijlagen met vakken van 16x32 (`docs/concept/sprites/protagonist/PROMPTS.md`).
+
+### [v.0.0.1847] - Hiker: overworld in sterkere kleuren
+- Naast de andere Emerald-trainers was de overworld te dof. Versie C (zelfde pixels, meer contrast, zwart haar zoals op de front) gekozen door Jordi en in de ROM.

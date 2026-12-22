@@ -1215,6 +1215,21 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Poliwrath: heeft vuisten van bevroren gif. Hij hoeft maar zelden te vechten: wie hem kent, loopt om.
 - **Open:** alles van ronde 1 en de lore; daarna Pokédex, learnsets, TM's en egg moves.
 
+### Hitmonlee en Hitmonchan (regional; gloeiend glas, Fire · ijssculptuur, Ice)
+- **Al besloten (27 nov–20 dec, `IDEEEN.md` → Regionale Hitmonlee en Hitmonchan, SPEC's in `sprites/hitmonlee_regional` en `sprites/hitmonchan_regional`):** Hitmonlee puur Fire, "we maken hem van glas gloeiend en geblazen", omhaalpose, "ook soort knipoog naar 'de man van glas' wat vaak met voetballers gezegd wordt"; Hitmonchan puur Ice, "soort ijssculptuur met handschoenen als kubussen". "Tyrogue blijft hetzelfde".
+- **Rol (Jordi, 22 dec, letterlijk):** "Hitmonchan en Hitmonlee, dit worden 2 glass cannons".
+- **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** Hitmonlee 50/120/53/35/110/87 (455), Unburden / Reckless / Limber, 1,5 m / 49,8 kg; Hitmonchan 50/105/79/35/110/76 (455), Keen Eye / Iron Fist / Inner Focus, 1,4 m / 50,2 kg.
+- **Technische velden (gelijk aan het origineel, uitgangspunt regional forms; nog niet in de ROM):** catch rate 45, EXP 159, Medium Fast, Human-Like, 25 cycli, alleen mannelijk; EV's 2 Attack voor Hitmonlee; Hitmonchan heeft er in het origineel 2 op Sp. Def, voorstel: 2 Attack.
+- **Verdedigend (uit `types_info.h`):** Hitmonlee zwak voor Water, Ground en Rock. Hitmonchan zwak voor Fighting, Rock, Steel en Fire; resisteert alleen Ice en Cosmic.
+- **Voorstellen ronde 1 (Claude, 22 dec; keuze open):**
+  - Stats: A totaal 455 zoals het origineel (en zoals alle officiële regional forms): Hitmonlee 45/140/40/35/60/135, Hitmonchan 50/145/45/35/65/115. B totaal 520 zoals Hitmongroove: Hitmonlee 50/155/50/45/70/150, Hitmonchan 55/160/55/45/75/130. Advies: A.
+  - Abilities: A nieuwe ability **Glass Cannon** voor allebei (zijn aanvallen doen ×1,3 schade, hij krijgt zelf ook ×1,3 schade), met als tweede ability Reckless (Hitmonlee) en Iron Fist (Hitmonchan). B alleen bestaande van het origineel: Reckless / Unburden en Iron Fist / Inner Focus. Advies: A.
+  - Signature moves: A Hitmonlee **Bicycle Kick** (Fire, fysiek, 130, 90%, 10 PP; mist hij, dan verliest hij de helft van zijn HP, zoals High Jump Kick) en Hitmonchan **Ice Breaker** (Ice, fysiek, stoot, 110, 100%, 10 PP; zijn eigen Defense daalt 1 stap). B geen; dan Blaze Kick en Ice Punch. Advies: A.
+  - Hoe te krijgen: Tyrogue staat nu uit de ROM (Jordi, 22 okt: Tyrogue-lijn niet). A Tyrogue terug: lv 20 naar Hitmonlee, Hitmonchan (beide regional) of Hitmontop, verdeeld naar Attack en Defense zoals in het origineel. B zonder Tyrogue, allebei in het wild. Advies: A.
+  - Categorie: A Kicking / Punching (zoals het origineel), B Glassblown / Sculpture.
+  - Maten: zelfde lengte als het origineel, 1,5 m / 45,0 kg en 1,4 m / 60,0 kg.
+- **Open:** ronde 1 en de lore; daarna Pokédex, learnsets, TM's en egg moves.
+
 ### Baltoy-lijn (Tiwanaku; Baltoy → Claydol, regional; Rock/Psychic → Rock/Psychic)
 - **Al besloten (21–24 nov, `sprites/baltoy_regional/SPEC.md`):** Rock/Psychic, beide fases; inspiratie Tiwanaku-monoliet; "moet herkenbaar zijn vanwege de ogen, het silhouet mag veranderen". Claydol komt van de figuur op de Zonnepoort: stralenkrans en twee losse staven. Geen nieuwe cries.
 - **Uitgangspunt in de repo (HP/Atk/Def/SpA/SpD/Spe):** 50/40/65/55/75/55 (340) en 75/70/105/85/120/75 (530); allebei Well-Baked Body / Magic Bounce; lv 32; categorie Clay Doll; 0,5 m / 21,5 kg en 1,5 m / 108,0 kg.

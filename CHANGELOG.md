@@ -8109,3 +8109,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1776] - Dembow v4: de beat voorop
 - `MUS_FU_DEMBOW` (616): riff, strijkers en percussie eruit; alleen de beat en een bas die op de klap zwijgt. Hardere tum, dubbele klap. Preview `fu_dembow_ritme_v4.mp3`.
 - Nieuwe tool `tools/grounded/ritme_profiel.py`: meet in een opname of het ritme boven de rest uitsteekt.
+
+### [v.0.0.1777] - TM-icoon van Cosmic netter
+- Jordi over de TM-iconen: "3e van boven is het netst, maar cosmic is wat slordiger dan de rest". De derde rij (originele schijf, schone rand) zat al in de ROM.
+- Het kleurverloop van Cosmic liep van wit naar bijna zwart; het is nu even zacht als bij de andere types, in donkerblauw. Alleen de TM/HM-kleuren, de typekleur zelf is gelijk. Varianten: `docs/concept/interface/menus_r1/tm_cosmic.png` (vierde = oud, zesde = nu in de ROM).

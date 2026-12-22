@@ -7007,13 +7007,18 @@ static const u16 sMrPrimeEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
 static const u16 sJynxRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
     MOVE_UNAVAILABLE,
 };
-static const u16 sPoliwagRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sPoliwagRegionalEggMoveLearnset[] = {
+    MOVE_MIST,
+    MOVE_ENCORE,
+    MOVE_ENDEAVOR,
+    MOVE_REFRESH,
+    MOVE_ACID_SPRAY,
     MOVE_UNAVAILABLE,
 };
-static const u16 sPoliwhirlRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sPoliwhirlRegionalEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sPoliwrathRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sPoliwrathRegionalEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sHitmonleeRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)

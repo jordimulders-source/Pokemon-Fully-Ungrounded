@@ -130,6 +130,11 @@ void FuHeader(u32 win, u32 color, u32 line, u32 white, u32 dark, const u8 *title
     FuPrint(win, FONT_NORMAL, 8, 1, white, dark, title);
 }
 
+const u8 *FuTypeColor(enum Type type)
+{
+    return sTypeColors[type];
+}
+
 static void DrawTypeSymbol(u32 win, enum Type type, u32 x, u32 y, u32 white)
 {
     for (u32 j = 0; j < 8; j++)

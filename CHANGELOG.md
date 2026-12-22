@@ -8241,3 +8241,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi over versie 4: "Deze battle gang begint zeker ergens op te lijken, het begin ritme vind ik sterk, net als de reprise rond 50 sec, maar hij mag nog wat wat meer evil in zijn geheel. Opbouw nummer is goed, we komen in de buurt nu".
 - Nieuw nummer 651 `MUS_FU_VS_GANG_DUISTER` (`fu_sfeer.py gang6`): zelfde ritmes en opbouw, donkere tonen (mineur, tritonus, kleine secunde), lagere stemmen, koor op 0:43. Preview `fu_vs_gang_duister_v5.mp3`.
 - Nieuwe tool `tools/grounded/duister_studie.py`: hoe duister de samenklanken en de ligging zijn, naast Emerald.
+
+### [v.0.0.1805] - Naamscherm in de eigen stijl
+- Jordi: "ga door met het naamscherm". Opnieuw gebouwd (`src/naming_screen.c`): letters, cijfers en tekens staan samen op één toetsenbord; de pagina's zijn weg. É/é is erbij gekomen.
+- Select wisselt hoofd- en kleine letters (na de eerste letter en na een spatie gaat dat vanzelf), B wist en herhaalt als je hem vasthoudt, Start is meteen klaar, L/R loopt door de naam om iets tussen te voegen.
+- De naam die je krijgt als je niets invult staat er in grijs. Heeft een Pokémon al een bijnaam, dan staat die er al; leegmaken geeft de soortnaam terug (eerst bleef de oude bijnaam staan). Nog niets getypt: B gaat terug.
+- Bij een Pokémon krijgt het scherm de kleur van zijn type; speler blauw, box groenblauw.
+- Oude graphics en teksten van het naamscherm uit de ROM (de bronbestanden staan er nog).
+- In de emulator getest: bijnaam via het statusscherm en via een script, boxnaam in de pc, spelersnaam, code en Walda; volle naam, tussenvoegen, wissen, teruggaan. Niet getest: rivaalnaam en ei dat uitkomt. Beeld: `docs/concept/interface/menus_r1/naamscherm_in_de_game.png`.

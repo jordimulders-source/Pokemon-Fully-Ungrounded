@@ -8344,3 +8344,12 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1827] - Trainer-AI kon vastlopen op een move zonder PP
 - Gevonden door het toernooi (Moonkey tegen Curiqui): als alle bruikbare moves van de AI score 0 kregen, kon hij een move zonder PP kiezen; die werd geweigerd en dan koos hij hem eindeloos opnieuw, dus het gevecht stond stil. Bruikbare moves scoren nu altijd minstens 1 (`FloorUsableMoveScores` in `battle_ai_main.c`). Hetzelfde gevecht eindigt nu 200 van de 200 keer.
+
+### [v.0.0.1828] - Opening r2: de wereld, een dubbelgevecht en de scherf (22 dec)
+- Jordi over r1: "nu draait de opening volledig om de realm trio, dat was niet de bedoeling". Helemaal opnieuw, volgens zijn draaiboek, 43 seconden:
+  - **De wereld** (Altiplano): akkers bij zonsopgang, zoutvlakte, rode lagune met Flamigo, sneeuwbergen, jungle, de grote waterval; elke maat een ander landschap. Vijf nieuwe landschappen, geen kaarten te zien.
+  - **Dubbelgevecht** (Battle! Trainer, alleen hier): Wagogogon (Flash Cannon) en Gengas (Shadow Ball), dan Nocticue (Psybeam) en Picapau (Charge Beam); alles botst.
+  - **Battle shots:** de echte animaties van Grand Finale (Pyrowyrm), Twin Blades (Kudoro), Crown Flare (Sunperor) en Event Horizon (Singulord), in een echt gevechtsbeeld.
+  - **De scherf:** het Realm Trio als schaduwen (Kunturay met de zon erachter, Pumakay tussen bladeren, Yakuray in blauwe vlammen); alleen hun ogen lichten op, dan inzoomen tot zwart.
+  - **Mamallpa** schermvullend: eerst haar ogen, dan het licht; dan zwart en het titelscherm.
+- Overslaan met A, B, Start of Select werkt op elk moment, ook tijdens het laden. Video: `docs/concept/interface/opening/opening_r2.mp4`. ROM: ±12,1 MB vrij.

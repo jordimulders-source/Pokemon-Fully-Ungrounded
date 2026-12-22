@@ -242,6 +242,185 @@ def make_petal():
     return np.array([[0 if c == '.' else int(c) for c in r] for r in rows])
 
 
+# ---------------------------------------------------------------- Mamallpa zelf: het gekozen model (r7), 1:1 op zijn eigen raster (199 breed)
+MODEL = os.path.join(REPO, 'docs/concept/sprites/pachamama/referenties/gemini_gekozen_r7.png')
+HX, HY = 120 - 97, 21                                  # kap precies onder de top van de berg
+ARM_LOW = 11                                           # zoveel lager liggen de armen als ze nog bij de berg horen
+ARM_R = [(69, 101), (80, 92), (92, 81), (107, 80), (117, 70), (124, 61), (132, 64), (139, 74), (143, 90), (143, 108), (136, 118),
+         (120, 121), (100, 119), (82, 110)]
+EYES = [(71, 29, 79, 38), (89, 28, 101, 37)]           # x0, y0, x1, y1 in het model
+
+
+def kmeans(px, k, seed=3, rounds=25):
+    px = px.astype(float)
+    r = np.random.default_rng(seed)
+    c = [px[r.integers(len(px))]]
+    for _ in range(k - 1):
+        d = np.min([((px - q) ** 2).sum(1) for q in c], 0)
+        c.append(px[np.argmax(d * r.random(len(px)) ** .3)])
+    c = np.array(c)
+    for _ in range(rounds):
+        l = ((px[:, None] - c[None]) ** 2).sum(2).argmin(1)
+        c = np.array([px[l == i].mean(0) if (l == i).any() else c[i] for i in range(k)])
+    return c
+
+
+def quant(rgb, pal):
+    d = ((rgb[..., None, :] - np.asarray(pal, float)) ** 2).sum(-1)
+    return d.argmin(-1) + 1, d.min(-1)
+
+
+def poly(points, shape):
+    im = Image.new('1', (shape[1], shape[0]))
+    from PIL import ImageDraw
+    ImageDraw.Draw(im).polygon(points, fill=1)
+    return np.array(im)
+
+
+def make_her():
+    from PIL import ImageDraw
+    src = Image.open(MODEL).convert('RGB').crop((28, 41, 1049, 966))
+    ff = src.copy()
+    for pt in ((0, 0), (src.width - 1, 0), (0, src.height - 1), (src.width - 1, src.height - 1), (0, 600)):
+        ImageDraw.floodfill(ff, pt, (255, 0, 255), thresh=24)
+    solid = (np.array(ff) != (255, 0, 255)).any(2).astype(float)
+    size = (199, 180)
+    cov = np.array(Image.fromarray(solid.astype(np.float32), 'F').resize(size, Image.BOX))
+    rgb = np.stack([np.array(Image.fromarray((np.array(src)[..., i] * solid).astype(np.float32), 'F').resize(size, Image.BOX)) for i in range(3)], -1)
+    rgb = rgb / np.maximum(cov, 1e-3)[..., None]
+    mask = cov > .5
+    y, x = np.mgrid[0:180, 0:199]
+    # het gezicht ligt in de schaduw van de kap: alleen de ogen blijven helder (geen baardlijnen, zoals in de eindsprite)
+    lum = rgb.sum(2)
+    im = Image.fromarray(((lum < 330) * 255).astype(np.uint8))
+    hole = poly([(80, 18), (88, 22), (96, 17), (103, 22), (109, 33), (111, 45), (106, 57), (92, 65), (80, 68), (74, 62), (66, 48), (65, 40), (70, 28)], mask.shape)
+    eye = np.zeros_like(mask)
+    for x0, y0, x1, y1 in EYES:
+        eye |= ((x - (x0 + x1) / 2) / ((x1 - x0) / 2 + .5)) ** 2 + ((y - (y0 + y1) / 2) / ((y1 - y0) / 2 + .5)) ** 2 < 1
+    depth = np.clip((y - 18) / 48.0, 0, 1)
+    base = np.array([104, 92, 88])[None, None] * (1 - .72 * depth[..., None])
+    detail = np.clip(rgb / 150.0, .45, 1.25) ** (1 - .85 * np.clip((y - 38) / 8.0, 0, 1))[..., None]
+    side = 1 - .35 * np.clip(np.abs(x - 88) / 24.0, 0, 1)[..., None] ** 2
+    rgb = np.where((hole & ~eye)[..., None], base * detail * side, np.where(eye[..., None], np.clip(rgb * 1.12, 0, 255), rgb))
+    armL = mask & (x < 58 - (y - 60) * .27) & (y > 57) & (y < 117)
+    armR = mask & poly(ARM_R, mask.shape)
+    # het lijf achter de armen: per rij de kleur van het dichtstbijzijnde lijf ernaast
+    body = rgb.copy()
+    bmask = mask & ~(armL & (x < 52 - (y - 60) * .27))   # 6 px lijf onder de arm door, anders komt er lucht tussen als hij stijgt
+    for yy_ in range(180):
+        xs = np.where(armR[yy_])[0]
+        if len(xs):
+            a, b = xs[0], xs[-1]
+            near = lambda k0, k1: (lambda z: np.median(z[z.sum(1) >= np.percentile(z.sum(1), 40)], 0))(rgb[yy_, max(0, k0):min(199, k1)])
+            left, right = near(a - 14, a - 2), near(b + 3, b + 12)
+            for q in xs:
+                body[yy_, q] = left if q - a < (b - a) * .62 + 5 * np.sin(yy_ / 3.0) else right
+    canvas = lambda: (np.zeros((H, W, 3)), np.zeros((H, W), bool))
+
+    def put(dst, img, m, dy=0):
+        c, cm = dst
+        for yy_, xx_ in zip(*np.where(m)):
+            Y, X = yy_ + HY + dy, xx_ + HX
+            if 0 <= Y < H and 0 <= X < W:
+                c[Y, X], cm[Y, X] = img[yy_, xx_], True
+        return dst
+    noarm = put(canvas(), body, bmask)
+    low = put(put((noarm[0].copy(), noarm[1].copy()), rgb, armL, ARM_LOW), rgb, armR, ARM_LOW)
+    facezone = np.zeros((H, W), bool)
+    facezone[HY + 8:HY + 76, HX + 58:HX + 120] = True
+    palB = kmeans(rgb[mask & ~hole], 15)
+    m = noarm[1] & facezone
+    fpx = noarm[0][m]
+    ep = np.concatenate([rgb[eye]] * 5)
+    palF = kmeans(np.concatenate([fpx, ep]), 15, 5)
+    return dict(noarm=noarm, low=low, palB=palB, palF=palF, armL=(rgb, armL), armR=(rgb, armR), hole=hole, rgb=rgb)
+
+
+def her_index(cm, her):
+    """Kiest per tile het lijf- of het gezichtspalet (4 of 5)."""
+    c, m = cm
+    ib, eb = quant(c, her['palB'])
+    if_, ef = quant(c, her['palF'])
+    out, pm = np.zeros((H, W), int), np.full((20, 32), 4)
+    for ty in range(20):
+        for tx in range(32):
+            sl = np.s_[ty * 8:ty * 8 + 8, tx * 8:tx * 8 + 8]
+            f = (ef[sl] * m[sl]).sum() < (eb[sl] * m[sl]).sum()
+            pm[ty, tx] = 5 if f else 4
+            out[sl] = np.where(m[sl], (if_ if f else ib)[sl], 0)
+    return out, pm
+
+
+def make_cracks(mount, her):
+    """Barsten langs haar eigen omtrek (armen, kap) plus vertakkingen; kleurindex 4 = gloed in palet 6."""
+    r = np.random.default_rng(44)
+    edge = np.zeros((H, W), bool)
+    parts = [(her['armL'][1], ARM_LOW), (her['armR'][1], ARM_LOW), (her['hole'], 0)]
+    for m, dy in parts:
+        full = np.zeros((H, W), bool)
+        ys, xs = np.where(m)
+        ok = (ys + HY + dy < H)
+        full[ys[ok] + HY + dy, xs[ok] + HX] = True
+        inner = full & np.roll(full, 1, 0) & np.roll(full, -1, 0) & np.roll(full, 1, 1) & np.roll(full, -1, 1)
+        edge |= full & ~inner
+    ys, xs = np.where(edge)
+    for k in r.integers(0, len(ys), 26):               # vertakkingen, van het midden af
+        px, py = float(xs[k]), float(ys[k])
+        a = np.arctan2(py - 85, px - 120) + r.normal(0, .5)
+        for _ in range(int(r.integers(8, 26))):
+            a += r.normal(0, .35)
+            px, py = px + np.cos(a), py + np.sin(a)
+            if 0 <= int(py) < H and 0 <= int(px) < W:
+                edge[int(py), int(px)] = True
+    edge &= (mount > 0)
+    edge[:24] = False
+    out = np.where(mount == 4, 3, mount)
+    out[edge] = 4
+    out[np.roll(edge, 1, 0) & ~edge & (mount > 0)] = 7  # donkere onderkant: diepte
+    return out, edge
+
+
+def make_arm_sheet(her, key, x0, y0, boxes):
+    """OAM-blokken (w, h) naast elkaar, tiles in 1D-volgorde."""
+    rgb, m = her[key]
+    ib, _ = quant(rgb, her['palB'])
+    img = np.where(m, ib, 0)
+    big = np.zeros((64, sum(b for b in boxes)), int)
+    sub = img[y0:y0 + 64, x0:x0 + big.shape[1]]
+    big[:sub.shape[0], :sub.shape[1]] = sub
+    assert big.astype(bool).sum() == m.sum(), ('arm valt buiten het blok', key)
+    tiles, ox = [], 0
+    for w in boxes:
+        tiles += [big[ty:ty + 8, ox + tx:ox + tx + 8] for ty in range(0, 64, 8) for tx in range(0, w, 8)]
+        ox += w
+    return tiles
+
+
+def make_lids(her):
+    """Oogleden (16x16 per oog, 3 standen: dicht, half, bijna open) in het gezichtspalet."""
+    c = her['noarm'][0]
+    tiles = []
+    for x0, y0, x1, y1 in EYES:
+        for k in (1.0, .62, .3):
+            img = np.zeros((16, 16), int)
+            for j in range(16):
+                for i in range(16):
+                    X, Y = x0 - 1 + i, y0 - 1 + j
+                    e = ((X - (x0 + x1) / 2) / ((x1 - x0) / 2 + .5)) ** 2 + ((Y - (y0 + y1) / 2) / ((y1 - y0) / 2 + .5)) ** 2
+                    lim = y0 - 1 + (y1 - y0 + 2) * k - 1.2 * abs((X - (x0 + x1) / 2) / ((x1 - x0) / 2)) ** 2
+                    if e < 1.05 and Y <= lim:
+                        col = (92, 80, 76) if Y < lim - 1.2 else (30, 22, 26)
+                        img[j, i] = quant(np.array([[col]], float), her['palF'])[0][0, 0]
+            tiles += [img[a:a + 8, b:b + 8] for a in (0, 8) for b in (0, 8)]
+    return tiles
+
+
+def make_rocks():
+    rows = [["...11...", "..1122..", ".112223.", ".122233.", "1222333.", ".22333..", "..333...", "........"],
+            ["........", "........", "...12...", "..1223..", "..2233..", "...33...", "........", "........"]]
+    return [np.array([[0 if c == '.' else int(c) for c in l] for l in t]) for t in rows]
+
+
 # ---------------------------------------------------------------- paletten
 def mix(a, b, k):
     return tuple(a[i] + (b[i] - a[i]) * k for i in range(3))
@@ -315,7 +494,7 @@ def tiles_of(layers, limit):
                     for fl, v in ((0, t), (0x400, t[:, ::-1]), (0x800, t[::-1]), (0xC00, t[::-1, ::-1])):
                         idx.setdefault(v.astype(int).tobytes(), (k, fl))
                 k, fl = idx[t.tobytes()]
-                m[ty, tx] = k | fl | pal << 12 if k else 0
+                m[ty, tx] = k | fl | int(pal if np.isscalar(pal) else pal[ty, tx]) << 12 if k else 0
         m[20] = m[19]
         maps.append(m)
     assert len(sheet) <= limit, ('te veel tiles', len(sheet), limit)
@@ -347,15 +526,56 @@ def main():
                 a = np.where((img > 0)[..., None], np.array(pals[name][s])[img], a)
             big.paste(Image.fromarray(a.astype(np.uint8)).crop((0, 0, 240, 160)), (240 * s, 0))
         big.resize((big.width * 2, big.height * 2), 0).save(sys.argv[1])
-    for name, layers, limit in (('sky', [(sky, 0)], 512), ('mountain', [(mount, 2)], 512), ('land', [(fore, 3), (far, 1)], 768)):
+    her = make_her()
+    low, pl = her_index(her['low'], her)
+    noarm, pn = her_index(her['noarm'], her)
+    # wat achter de akkers verdwijnt niet tekenen (scheelt tiles)
+    cover = yy > np.array([fg_top(v) for v in range(W)])[None] + 16
+    low[cover], noarm[cover] = 0, 0
+    crack, edge = make_cracks(mount, her)
+    cells = lambda a: a.reshape(20, 8, 32, 8).any((1, 3))
+    crackcell = cells(edge)
+    pc = np.where(crackcell, 6, 2)
+    crack = np.where(np.kron(crackcell, np.ones((8, 8), bool)), crack, mount)
+    if len(sys.argv) > 1:
+        def show(img, pm):
+            pp = np.zeros((7, 16, 3)); pp[2] = pals['Mountain'][2]; pp[6] = pals['Mountain'][2]; pp[6][4] = (255, 230, 120)
+            pp[4][1:], pp[5][1:] = her['palB'], her['palF']
+            a = pp[np.kron(pm, np.ones((8, 8), int)), img]
+            a[img == 0] = (90, 150, 220)
+            return Image.fromarray(a.astype(np.uint8)).crop((0, 0, 240, 160)).resize((720, 480), 0)
+        o = Image.new('RGB', (1440, 960))
+        for i, (a, b) in enumerate(((mount, np.full((20, 32), 2)), (crack, pc), (low, pl), (noarm, pn))):
+            o.paste(show(a, b), (i % 2 * 720, i // 2 * 480))
+        o.save(sys.argv[1].replace('.png', '_her.png'))
+    for name, names, layers, limit in (('sky', ['sky', 'land'], [(sky, 0), (fore, 3)], 512), ('far', ['far'], [(far, 1)], 192),
+                                       ('mountain', ['mountain', 'crack', 'low', 'noarm'], [(mount, 2), (crack, pc), (low, pl), (noarm, pn)], 1024)):
         sheet, maps = tiles_of(layers, limit)
         save_sheet(sheet, f'{OUT}/mamallpa_{name}.png')
-        for m, nm in zip(maps, [name, 'far']):
-            m.astype('<u2').tofile(f'{OUT}/mamallpa_{nm}_map.bin')
+        for m, nm in zip(maps, names):
+            (m if nm in ('sky', 'land', 'far', 'mountain') else m[:20]).astype('<u2').tofile(f'{OUT}/mamallpa_{nm}_map.bin')
         print(name, len(sheet), 'tiles')
     save_indexed(make_sun(), f'{OUT}/mamallpa_sun.png')
     save_indexed(make_flower(), f'{OUT}/mamallpa_flower.png')
     save_indexed(make_petal(), f'{OUT}/mamallpa_petal.png')
+    save_sheet(make_arm_sheet(her, 'armL', 0, 54, [64]), f'{OUT}/mamallpa_arm_left.png')
+    save_sheet(make_arm_sheet(her, 'armR', 66, 60, [64, 32]), f'{OUT}/mamallpa_arm_right.png')
+    save_sheet((make_lids(her) + [np.zeros((8, 8), int)] * 8)[:32], f'{OUT}/mamallpa_lids.png')
+    save_sheet((make_rocks() + [np.zeros((8, 8), int)] * 14)[:16], f'{OUT}/mamallpa_rock.png')
+    # wanneer elke tile verandert (beelden na MM_REVEAL_START): eerst de barsten van het midden uit, dan brokkelt het
+    # gesteente af (onder eerst), als laatste glijdt de sneeuw van haar kap
+    rr = np.random.default_rng(9)
+    tc, th = np.zeros((20, 32), int), np.zeros((20, 32), int)
+    for ty in range(20):
+        for tx in range(32):
+            dist = np.hypot(tx * 8 + 4 - 120, (ty * 8 + 4 - 80) * 1.3)
+            tc[ty, tx] = min(26, int(dist / 5.5 + rr.integers(0, 4)))
+            th[ty, tx] = 44 + (9 - ty) * 4.2 + rr.integers(0, 14) if ty < 10 else 28 + (19 - ty) * 1.3 + abs(tx - 15) * .4 + rr.integers(0, 14)
+    for x0, y0, x1, y1 in EYES:                        # rond de ogen tegelijk met de oogleden
+        th[(y0 + HY - 2) // 8:(y1 + HY + 2) // 8 + 1, (x0 + HX - 2) // 8:(x1 + HX + 2) // 8 + 1] = 72
+    arms = cells(np.abs(quant(her['low'][0], her['palB'])[0] - quant(her['noarm'][0], her['palB'])[0]) * her['low'][1] > 0)
+    assert th[10:][arms[10:]].max() < 60, th[10:][arms[10:]].max()   # MM_ARMS
+    np.stack([tc, th], -1).astype(np.uint8).tofile(f'{OUT}/mamallpa_reveal.bin')
     top = [int(np.argmax(mount[:, x] > 0)) for x in range(240)]
     slots = [(int(x), int(fg_top(x)) + 11 * k + 1) for x, k in FLOWERS]
     with open(f'{REPO}/src/data/mamallpa_intro_pal.h', 'w') as f:
@@ -366,6 +586,8 @@ def main():
             for p in v:
                 f.write('    {' + ', '.join('0x%04X' % rgb15(c) for c in p) + '},\n')
             f.write('};\n')
+        for k, v in (('Body', her['palB']), ('Face', her['palF'])):
+            f.write(f'static const u16 sMamallpaPal_{k}[16] = {{0x0000, ' + ', '.join('0x%04X' % rgb15(c) for c in v) + '};\n')
         for k, v in OBJ.items():
             f.write(f'static const u16 sMamallpaPal_{k}[16] = {{' + ', '.join('0x%04X' % rgb15(c) for c in v) + '};\n')
         f.write('\n// bloemen: x en y van de voet, van het midden naar buiten\nstatic const u8 sMamallpaFlowers[][2] =\n{\n')

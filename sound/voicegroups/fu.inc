@@ -16,7 +16,7 @@ voice_group fu
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 10
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 11
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 12
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 13
+	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_xylophone, 255, 235, 0, 120  @ 13
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 14
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 15
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 16
@@ -48,7 +48,7 @@ voice_group fu
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 42
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 43
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 44
-	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 45
+	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_pizzicato_strings, 255, 226, 0, 100  @ 45
 	voice_square_2 60, 0, 2, 0, 1, 7, 1  @ 46
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_timpani, 255, 246, 0, 226  @ 47
 	voice_keysplit voicegroup_strings_keysplit, keysplit_strings  @ 48

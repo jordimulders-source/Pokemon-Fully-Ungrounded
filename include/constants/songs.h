@@ -560,9 +560,9 @@
 #define MUS_FU_VS_MAMALLPA_KOPER_EIND 621 // Fully Ungrounded: schets Battle! Mamallpa, zampoña's + koper, warme overgang vóór de loop (tools/grounded/mamallpa_theme.py)
 #define MUS_FU_VS_MAMALLPA_QUENA_B    622 // Fully Ungrounded: schets Battle! Mamallpa, zampoña's + quena, warm B-deel (tools/grounded/mamallpa_theme.py)
 #define MUS_FU_VS_MAMALLPA_QUENA_EIND 623 // Fully Ungrounded: schets Battle! Mamallpa, zampoña's + quena, warme overgang vóór de loop (tools/grounded/mamallpa_theme.py)
-#define MUS_FU_VS_TRAINER_A           624 // Fully Ungrounded: schets Battle! Trainer A (tools/grounded/fu_trainer_battle.py)
-#define MUS_FU_VS_TRAINER_B           625 // Fully Ungrounded: schets Battle! Trainer B (tools/grounded/fu_trainer_battle.py)
-#define MUS_FU_VS_TRAINER_C           626 // Fully Ungrounded: schets Battle! Trainer C (tools/grounded/fu_trainer_battle.py)
+#define MUS_FU_VS_TRAINER_A           624 // Fully Ungrounded: schets Battle! Trainer ronde 5, loop 141 bpm (tools/grounded/fu_trainer_battle.py)
+#define MUS_FU_VS_TRAINER_B           625 // Fully Ungrounded: schets Battle! Trainer ronde 5, loop 160 bpm (tools/grounded/fu_trainer_battle.py)
+// 626 vrij (was MUS_FU_VS_TRAINER_C, afgekeurde schets ronde 4)
 #define SE_FU_CONCERTO_1               627 // Fully Ungrounded: Concerto (Krickestro), deel 1 (tools/grounded/fu_concerto.py)
 #define SE_FU_CONCERTO_2               628 // Fully Ungrounded: Concerto (Krickestro), deel 2 (tools/grounded/fu_concerto.py)
 #define SE_FU_CONCERTO_3               629 // Fully Ungrounded: Concerto (Krickestro), deel 3 (tools/grounded/fu_concerto.py)
@@ -570,6 +570,7 @@
 #define MUS_FU_VS_TRIO_B             631 // Fully Ungrounded: Battle! Realm Trio, nieuwe poging B: tinku in 12/8, A-mineur (tools/grounded/trio_theme.py)
 #define MUS_FU_VS_TRIO_C             632 // Fully Ungrounded: Battle! Realm Trio, nieuwe poging C: zwaar en breed, D-mineur (tools/grounded/trio_theme.py)
 #define MUS_FU_VS_TRIO_KERN          633 // Fully Ungrounded: Realm Trio, kern: losse partijen en samen (tools/grounded/trio_theme.py)
+#define MUS_FU_VS_TRIO_D             634 // Fully Ungrounded: Battle! Realm Trio D: compleet nummer uit de kern (tools/grounded/trio_theme.py)
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

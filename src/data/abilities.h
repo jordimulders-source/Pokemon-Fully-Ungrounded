@@ -188,6 +188,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .breakable = TRUE,
     },
 
+    [ABILITY_CINNABAR] = // FU: Poliwag-lijn (regional) (Jordi, 22 dec: "Poison Touch en Cinnabar")
+    {
+        .name = _("Cinnabar"),
+        .description = COMPOUND_STRING("Toxic fumes if hit by Fire."),
+        .aiRating = 5,
+    },
+
     [ABILITY_CARAPACE] = // FU: Glyptot-lijn
     {
         .name = _("Carapace"),
@@ -208,6 +215,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     {
         .name = _("Artillery"),
         .description = COMPOUND_STRING("Powers up ball/bomb moves."),
+        .aiRating = 7,
+    },
+
+    [ABILITY_AFTERGLOW] = // FU: Gengas (Jordi, 22 dec: "verder alles akkoord")
+    {
+        .name = _("Afterglow"),
+        .description = COMPOUND_STRING("Stronger moves on turn one."),
         .aiRating = 7,
     },
 

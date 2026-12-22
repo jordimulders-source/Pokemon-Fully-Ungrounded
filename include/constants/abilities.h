@@ -370,7 +370,9 @@ enum __attribute__((packed)) Ability
     ABILITY_BRINE_BATTERY = 346, // FU: Silicobra-lijn, Ice- en Water-moves doen niets, genezen 1/4 HP en laden hem op (Charge)
     ABILITY_MAELSTROM = 347, // FU: Regiaqua, wie hem aanraakt komt vast te zitten in een draaikolk (zoals Whirlpool)
     ABILITY_CELESTIAL_BODY = 348, // FU: Regicosmo, contactmoves doen halve schade
-    ABILITY_HYDROTHERMAL = 349, // FU: Vileplume (regional), regen versterkt zijn Fire-moves in plaats van ze te verzwakken
+    ABILITY_AFTERGLOW = 349, // FU: Gengas, moves x1,3 in zijn eerste beurt op het veld
+    ABILITY_CINNABAR = 350, // FU: Poliwag-lijn (regional), wie hem met een Fire-aanval raakt is zwaar vergiftigd
+    ABILITY_HYDROTHERMAL = 351, // FU: Vileplume (regional), regen versterkt zijn Fire-moves in plaats van ze te verzwakken
     ABILITIES_COUNT_GEN9,
     ABILITIES_COUNT = ABILITIES_COUNT_GEN9,
 };

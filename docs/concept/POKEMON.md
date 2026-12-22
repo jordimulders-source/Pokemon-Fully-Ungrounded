@@ -1129,7 +1129,14 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Pokedex Dustly: "Astronomers often mistake it for Gastly. It is a cold cloud of dust from space, and a star may be forming inside it."
   - Pokedex Hauntflare: "The dust has collapsed into a newborn star. Its hands are hot gas thrown off by the jets that shoot from its body."
   - Pokedex Gengas: "It never grew hot enough to become a true star. It has been cooling ever since, circled by its own hands and feet."
-- **Daarna (ronde 2):** learnsets (ongeveer een kwart gedeeld met de Gastly-lijn, de rest Cosmic en Poison), TM's en egg moves.
+- **Besloten (Jordi, 22 dec, letterlijk):** "Stats wil ik B, verder alles akkoord". In de ROM en de battle sim: stats B, abilities A (Levitate + Stench / Flame Body / Afterglow), geen signature move, lv 25/37, categorie, maten, Pokédex, technische velden. Afterglow: x1,3 in de eerste beurt op het veld, zelfde voorwaarde als Fake Out, ook na terugwisselen (test `test/battle/grounded/fu_afterglow.c`).
+- **Stats B uitgewerkt (Claude; ronde 1 noemde alleen Gengas):** Dustly 40/35/40/100/45/50 (310), Hauntflare 60/50/60/115/65/55 (405), Gengas 80/65/75/130/80/70 (500) (HP/Atk/Def/SpA/SpD/Spe).
+- **Learnsets, TM's en egg moves (Claude, 22 dec; in de ROM, Jordi mag nog wijzigen):**
+  - Dustly: 1 Smog, Stardust · 4 Confuse Ray · 8 Poison Gas · 12 Swift · 16 Clear Smog · 18 Icy Wind · 20 Haze · 24 Sludge · 28 Cosmic Power · 32 Venoshock · 36 Dark Pulse · 40 Sludge Bomb · 44 Wormhole · 48 Corrosive Gas (4 van de 15 ook bij Gastly).
+  - Hauntflare: zoals Dustly, plus 0/1 Solar Flare, 1 Ember, 30 Flame Burst, 52 Heat Wave.
+  - Gengas: zoals Hauntflare (Solar Flare lv 1), plus 0/1 Wormhole, 56 Nasty Plot, 60 Moonblast (zijn manen).
+  - TM's hele lijn: Toxic, Hidden Power, Sunny Day, Taunt, Protect, Rain Dance, Return, Psychic, Shadow Ball, Double Team, Sludge Bomb, Facade, Secret Power, Rest, Trick Room, Dark Pulse, Laser Beam, Acid Rain, Icy Wind, Substitute, Nasty Plot, Flash. Vanaf Hauntflare Will-O-Wisp, Flamethrower, Fire Blast, Heat Wave. Alleen Gengas Hyper Beam, Thunderbolt, Thunder, Focus Blast.
+  - Egg moves: Acid Spray, Pain Split, Destiny Bond, Astonish, Venom Drench.
 
 ### Abra-lijn (Abra → Kadabra → Alakazam, regional; Dark → Dark/Psychic → Dark/Psychic)
 - **Al besloten (10–15 nov; volledig verder in dit document en in de SPEC's):** "wat natuurlijk oplichters zijn"; "Deze lijn is er erg goed in, maar moet ook duidelijk geniepig zijn, veel meer dan de originele"; Abra "puur dark type, is nog geen magiër, maar wil dit wel worden", "een soort van opossum die weinig hoop heeft, tot die evolved"; Kadabra "nog meer een apprentice"; Alakazam "echt een charlatan", één hand toont hij, de andere met de kaart achter zijn rug.
@@ -1190,7 +1197,15 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Maten: gelijk aan het origineel.
   - Signature move Starmie: A geen nieuwe; hij leert Decorate bij de evolutie (bestaat: Attack en Sp. Atk +2 voor het doel, dus voor een partner; alleen Alcremie leert die en die zit niet in de game). B **Sugar Rush** (Fairy, status, 10 PP): Sp. Atk en Speed +1 voor de gebruiker.
   - Advies: overal A.
-- **Open:** ronde 1 en de lore (Jordi); daarna Pokédex, learnsets en TM's.
+- **Gekozen (Jordi, 22 dec, letterlijk):** "Akkoord, het zijn echte koekjes" = overal A. In de ROM: Well-Baked Body / Natural Cure, stats A, Shiny Stone, Cookie / Iced Cookie, maten en technische velden van het origineel. Decorate volgt met de learnset.
+- **Voorstellen ronde 2 (Claude, 22 dec; keuze open):**
+  - Pokédex Staryu: "It is a real cookie, baked right through. / If one of its points breaks off, the / heat of its red core slowly bakes a / new one."
+  - Pokédex Starmie: "It is a real cookie, covered in icing / and sprinkles. It decorates others as / well, and those it has decorated fight / with renewed strength."
+  - Learnset Staryu: 1 Tackle, Harden · 4 Fairy Wind · 7 Rapid Spin · 8 Confuse Ray · 12 Sweet Scent · 16 Swift · 24 Psybeam · 28 Dazzling Gleam · 32 Light Screen · 36 Power Gem · 40 Psychic · 44 Mystical Fire · 48 Recover · 52 Misty Terrain · 56 Strange Steam (10 van de 16 ook bij de gewone Staryu; Mystical Fire en Strange Steam = de hitte en damp van een vers gebakken koekje).
+  - Learnset Starmie: 0 Decorate · 1 Decorate, Cosmic Power, Psyshock, Take Down, Tackle, Harden · 4 t/m 56 gelijk aan Staryu · 60 Future Sight.
+  - TM's beide: Calm Mind, Stored Power, Toxic, Hidden Power, Sunny Day, Light Screen, Reflect, Protect, Dazzling Gleam, Return, Psychic, Double Team, Facade, Secret Power, Rest, Flash Cannon, Substitute, Power Gem, Flash; alleen Starmie Hyper Beam, Trick Room.
+  - Geen egg moves (genderloos).
+- **Open:** ronde 2.
 
 ### Oddish-lijn (onderwater; Oddish → Gloom → Vileplume, regional; Water/Grass → Water/Fire → Water/Fire)
 - **Al besloten (9–21 nov, `sprites/oddish_regional/SPEC.md`):** Oddish Water/Grass, Gloom en Vileplume Water/Fire; Oddish = kelp ("oddish kelp klinkt goed"), voetjes zijn het hechtorgaan van de kelp; Gloom = minerale bol, de bron in wording; Vileplume = heetwaterbron omringd door anemonen; per diepte aangepast. Water/Fire: "Dat kunnen we wel wijsmaken toch, dat die onderwater leeft". Geen Bellossom-tak (Jordi, 9 nov).
@@ -1206,7 +1221,7 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Maten: zelfde lengte als het origineel; Gloom en Vileplume zwaarder: 5,4 / 28,0 / 32,0 kg.
   - Lore (voorstel, geen woorden van Jordi): Oddish leeft in koude, ondiepe kelpwouden en houdt zich met zijn voetjes aan de rotsen vast. Als hij groeit, zakt hij naar de diepzee en gaat bij een warme bron zitten; op Gloom's hoofd stollen de mineralen tot een brok, en hij kwijlt lava. Bij Vileplume is die brok opengebarsten tot een echte bron: de anemonen groeien op de warmte, en in de koude diepzee komt van alles op hem af.
 - **Gekozen (Jordi, 22 dec, letterlijk):** "Hydrothermal. Fire stone. Verder A, signature move too much idd". In de ROM en de battle sim: stats A (precies het origineel), Swift Swim / Run Away → Stench / Flame Body → Hydrothermal / Flame Body, lv 21 en Fire Stone, geen signature move, categorie Seaweed / Lava Lump / Sea Vent, 5,4 / 28,0 / 32,0 kg, alle technische velden.
-- **Hydrothermal** (`ABILITY_HYDROTHERMAL` = 349, "Rain powers up Fire moves."): in de regen Fire-moves ×1,5 in plaats van ×0,5; Water-moves gewoon ×1,5. De AI ziet regen als voordeel voor hem.
+- **Hydrothermal** (`ABILITY_HYDROTHERMAL` = 351, "Rain powers up Fire moves."): in de regen Fire-moves ×1,5 in plaats van ×0,5; Water-moves gewoon ×1,5. De AI ziet regen als voordeel voor hem.
 - **Voorstellen ronde 2 (Claude, 22 dec; in de ROM als `// VOORLOPIG`, wacht op Jordi):**
   - Pokédex Oddish: "It lives in cold, shallow kelp forests. It grips the rocks with its feet so the current cannot carry it away." Gloom: "It sank to the deep sea to settle by a hot vent. Minerals harden into a lump on its head, and it drools lava." Vileplume: "The lump on its head burst open into a hot vent. Anemones grow in its warmth, and deep-sea creatures gather around."
   - Learnset Oddish: 1 Absorb, Growth · 4 Water Gun · 8 Wrap · 12 Mega Drain · 14 Whirlpool · 16 Bubble Beam · 18 Ingrain · 20 Giga Drain · 24 Life Dew · 28 Rain Dance · 32 Brine · 36 Strength Sap · 40 Muddy Water.
@@ -1232,7 +1247,17 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Poliwag: leeft in ijskoude bergbeken en zuigt zich met zijn buik vast aan de stenen. Zo krijgt hij cinnaber binnen; door het ijs op zijn buik zie je de rode spiraal.
   - Poliwhirl: het gif zweet door zijn huid naar buiten en bevriest meteen tot kristallen. Zijn felle kleuren waarschuwen; hij vlucht dus nooit.
   - Poliwrath: heeft vuisten van bevroren gif. Hij hoeft maar zelden te vechten: wie hem kent, loopt om.
-- **Open:** alles van ronde 1 en de lore; daarna Pokédex, learnsets, TM's en egg moves.
+- **Gekozen (Jordi, 22 dec, letterlijk):** "Poison Touch en Cinnabar. Akkoord met A verder". In de ROM en de battle sim: hele lijn Poison Touch / **Cinnabar** (nieuwe ability: wie hem met een Fire-aanval raakt is zwaar vergiftigd, ook zonder contact; niet via een Substitute, niet bij Poison- en Steel-types; test `test/battle/grounded/fu_cinnabar.c`), stats (Poliwrath 85/125/80/50/75/95), lv 25 en Ice Stone, Tadpole / Harlequin / Harlequin, maten, technische velden (EV Poliwrath: Attack 3) en **Quicksilver** met eigen animatie r1 (`docs/concept/moves/quicksilver/r1/`, wacht op Jordi): kwikdruppels schieten naar het doelwit, vormen daar een vuist en spatten na de klap uiteen.
+- **Voorstellen ronde 2 (Claude, 22 dec; keuze open; de lore van ronde 1 heeft Jordi niet apart genoemd):**
+  - Pokédex Poliwag: "It clings to rocks in icy streams with / its belly. The cinnabar it absorbs / shows through the ice as a red spiral."
+  - Pokédex Poliwhirl: "Poison seeps through its skin and / freezes into crystals. Its bright colors / are a warning, so it never flees."
+  - Pokédex Poliwrath: "Its fists are made of frozen poison. It / rarely needs them, as anyone who knows / its colors will take a detour."
+  - Learnset Poliwag: 1 Powder Snow, Hypnosis · 6 Pound · 12 Mud Shot · 15 Poison Gas · 18 Icy Wind · 21 Sludge · 24 Haze · 28 Icicle Spear · 32 Body Slam · 36 Toxic · 40 Earth Power · 44 Icicle Crash · 48 Belly Drum · 54 Double-Edge.
+  - Learnset Poliwhirl: 0 Ice Punch · 1 Ice Punch en verder gelijk aan Poliwag · 34 Poison Jab.
+  - Learnset Poliwrath: 0 Quicksilver · 1 Quicksilver, Mach Punch, Circle Throw, Ice Punch en verder gelijk aan Poliwhirl · 58 Gunk Shot · 64 Ice Hammer. Builds: Belly Drum of Bulk Up + Quicksilver (prioriteit); of recht aanvallen met Ice Punch, Poison Jab en Earthquake (Poison Touch telt mee bij contact).
+  - TM's hele lijn: Toxic, Hail, Hidden Power, Ice Beam, Blizzard, Protect, Rain Dance, Return, Dig, Double Team, Sludge Bomb, Facade, Secret Power, Rest, Acid Rain, Weather Ball, Icy Wind, Substitute, Earth Power, Surf, Waterfall, Dive; vanaf Poliwhirl ook Drain Punch, Earthquake, Brick Break, Poison Jab, Strength, Rock Smash; alleen Poliwrath Taunt, Hyper Beam, Rock Tomb, Bulk Up, Knock Off, Focus Blast, Close Combat.
+  - Egg moves: Mist, Encore, Endeavor, Refresh (van het origineel), Acid Spray.
+- **Open:** animatie Quicksilver, lore en ronde 2.
 
 ### Rufflet-lijn (Rufflet (regional) → Harpiary; Flying → Steel/Flying)
 - **Al besloten (9–20 nov, `sprites/rufflet_regional/SPEC.md`, `sprites/harpij_braviary/SPEC.md`; Jordi, letterlijk):** "steel/flying tof"; "Rufflet wordt puur flying"; "Perrserker idee" (regionale Rufflet → Harpiary, gewone Rufflet → Braviary); Steel zit in "klauwen en snavel allebei"; "de klauwen mogen volledig van steel"; bij Rufflet: "ja het is een regional form dus dat staat buiten kijf". Harpiary heeft een eigen cry, Rufflet die van het origineel.

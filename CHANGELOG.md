@@ -7533,3 +7533,28 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1654] - Realm Trio-thema: versie D, compleet nummer uit de kern (22 dec)
 - Jordi: "Het is lastig om echt goed te horen hoe het klinkt als het geen geheel is". Song 634 `MUS_FU_VS_TRIO_D` (`trio_theme.py d`): goedgekeurde intro + per deel een andere samenstelling, laatste refrein een octaaf hoger. 0 overlopen, piek 120/127. Preview `fu_vs_trio_nieuw_d.mp3`. Wacht op Jordi.
+
+### [v.0.0.1655] - Battle! Trainer, ronde 5: twee melodieën tegelijk (schetsen A en B)
+- Jordi: "Doe een nieuwe poging voor een trainer battle theme". Van scratch (`tools/grounded/fu_trainer_battle.py`); alleen de goedgekeurde intro (tot 5 s) blijft, met aan het eind een roffel naar het nieuwe tempo.
+- Loop langzamer dan ronde 4 (188 bpm): **A** (song 624) 141 bpm, 75 s; **B** (song 625) dezelfde noten op 160 bpm, 66 s. Song 626 (oude C) weg.
+- Volgens `LAGEN_STUDIE.md`: steeds twee zelfstandige melodieën tegelijk, eigen basriff, twee delen zonder leidende melodie, per deel een andere bezetting. Verdeling per deel in `docs/concept/muziek/TRAINER_BATTLE.md` §14; previews `fu_vs_trainer_a/b.mp3`.
+- Xylofoon (13) en pizzicato (45) in de `fu`-set (vanilla-samples); `Arr.start_bpm` voor een intro in een ander tempo.
+
+### [v.0.0.1656] - Staryu-lijn (regional): ronde 1 in de ROM, voorstellen ronde 2
+- Jordi: "Akkoord, het zijn echte koekjes". In de ROM en de battle sim: Well-Baked Body / Natural Cure, Staryu 45/45/65/70/60/55 (340), Starmie 80/50/100/115/105/70 (520, HP/Atk/Def/SpA/SpD/Spe), evolutie met een Shiny Stone, categorie Cookie / Iced Cookie, maten en technische velden van het origineel.
+- Voorstellen voor Pokédex, learnsets en TM's in `POKEMON.md` → Staryu-lijn (open).
+
+### [v.0.0.1657] - Dustly-lijn helemaal compleet
+- Jordi: "Stats wil ik B, verder alles akkoord". In de ROM en de battle sim, geen `// VOORLOPIG` meer: Dustly 40/35/40/100/45/50, Hauntflare 60/50/60/115/65/55, Gengas 80/65/75/130/80/70 (HP/Atk/Def/SpA/SpD/Spe); evolutie lv 25/37; Levitate met Stench / Flame Body / Afterglow; Dust Cloud / Newborn Star / Failed Star; Pokédex, maten, egg group Mineral.
+- Nieuwe ability **Afterglow** (Gengas): moves x1,3 in de eerste beurt op het veld, ook na terugwisselen (2 tests, geslaagd).
+- Learnsets, TM's en egg moves van Claude (`POKEMON.md` → Dustly-lijn); Jordi mag nog wijzigen.
+
+### [v.0.0.1658] - Poliwag-lijn (regional): Cinnabar, Quicksilver, stats en evoluties
+- Jordi: "Poison Touch en Cinnabar. Akkoord met A verder". Hele lijn Poison Touch / Cinnabar (nieuwe ability: wie hem met een Fire-aanval raakt is zwaar vergiftigd). Poliwrath 85/125/80/50/75/95 (510); Poliwag en Poliwhirl zoals het origineel. Evoluties lv 25 en Ice Stone; Tadpole / Harlequin / Harlequin.
+- Nieuwe move Quicksilver (Poison, fysiek, 40, 100%, 20 PP, +1 priority, vuistmove) met eigen animatie r1 (`docs/concept/moves/quicksilver/`), wacht op Jordi.
+- Voorstellen ronde 2 (Pokédex, learnsets, TM's, egg moves) in `POKEMON.md` → Poliwag-lijn. Getest: `test/battle/grounded/fu_cinnabar.c`.
+
+### [v.0.0.1659] - Oddish-lijn (onderwater): Hydrothermal, stats en evoluties
+- Jordi: "Hydrothermal. Fire stone. Verder A, signature move too much idd". Nieuwe ability **Hydrothermal** (Vileplume; regen versterkt zijn Fire-moves ×1,5 in plaats van ze te halveren; test `fu_hydrothermal.c`), AI ziet regen als voordeel.
+- In de ROM en de battle sim: stats gelijk aan het origineel (320 / 395 / 505), Swift Swim / Run Away → Stench / Flame Body → Hydrothermal / Flame Body, lv 21 en Fire Stone, categorie Seaweed / Lava Lump / Sea Vent, maten en technische velden. Geen signature move.
+- Pokédex, learnsets, TM's en egg moves staan als `// VOORLOPIG` in de ROM (`POKEMON.md` → Oddish-lijn, ronde 2).

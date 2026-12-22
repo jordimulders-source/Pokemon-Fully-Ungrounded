@@ -653,6 +653,9 @@ const u16 gItemIconPalette_RedNectar[] = INCGFX_U16("graphics/items/icon_palette
 const u16 gItemIconPalette_YellowNectar[] = INCGFX_U16("graphics/items/icon_palettes/yellow_nectar.pal", ".gbapal");
 const u16 gItemIconPalette_PinkNectar[] = INCGFX_U16("graphics/items/icon_palettes/pink_nectar.pal", ".gbapal");
 const u16 gItemIconPalette_PurpleNectar[] = INCGFX_U16("graphics/items/icon_palettes/purple_nectar.pal", ".gbapal");
+const u16 gItemIconPalette_GreenNectar[] = INCGFX_U16("graphics/items/icon_palettes/green_nectar.pal", ".gbapal");
+const u16 gItemIconPalette_BlackNectar[] = INCGFX_U16("graphics/items/icon_palettes/black_nectar.pal", ".gbapal");
+const u16 gItemIconPalette_BlueNectar[] = INCGFX_U16("graphics/items/icon_palettes/blue_nectar.pal", ".gbapal");
 
 // Plates
 

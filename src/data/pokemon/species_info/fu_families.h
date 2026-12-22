@@ -7572,9 +7572,11 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Glassblown"),
         .height = 15,
         .weight = 450,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "Pushing its strength to the limit woke\n"
+            "the fire within it. All of its power\n"
+            "goes into its kicks, leaving its glass\n"
+            "body fragile."),
         .pokemonScale = 256,
         .pokemonOffset = 3,
         .trainerScale = 259,
@@ -7630,9 +7632,11 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Sculpture"),
         .height = 14,
         .weight = 600,
-        .description = COMPOUND_STRING(// VOORLOPIG
-            "Data on this Pokémon is still being\n"
-            "gathered."),
+        .description = COMPOUND_STRING(
+            "In search of the limits of its strength,\n"
+            "it found the power of ice. It punches\n"
+            "with all it has and gives no thought\n"
+            "to its defense."),
         .pokemonScale = 256,
         .pokemonOffset = 2,
         .trainerScale = 277,

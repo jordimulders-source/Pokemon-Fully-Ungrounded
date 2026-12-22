@@ -7727,3 +7727,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1698] - Rufflet-lijn (regional) helemaal compleet
 - Jordi: "Close Combat wel, verder prima". Harpiary leert Close Combat via TM; stats, learnsets, TM's en de animatie van Iron Talons akkoord. In de ROM en de battle sim, geen `// VOORLOPIG` meer.
+
+### [v.0.0.1699] - Hitmonlee en Hitmonchan (regional): helemaal compleet
+- Jordi: "Animaties goedgekeurd, rest akkoord, zet maar in de ROM". Pokédex, learnsets (Bicycle Kick en Ice Breaker op lv 44) en TM's (29 en 31) in de ROM en de battle sim; Tyrogue op lv 20 en de maten akkoord. Egg moves via Tyrogue.

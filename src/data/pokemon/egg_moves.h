@@ -7042,10 +7042,10 @@ static const u16 sPoliwhirlRegionalEggMoveLearnset[] = {
 static const u16 sPoliwrathRegionalEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sHitmonleeRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sHitmonleeRegionalEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
-static const u16 sHitmonchanRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sHitmonchanRegionalEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sRotomDjEggMoveLearnset[] = {

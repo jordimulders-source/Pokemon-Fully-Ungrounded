@@ -7048,7 +7048,7 @@ static const u16 sHitmonleeRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in 
 static const u16 sHitmonchanRegionalEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
     MOVE_UNAVAILABLE,
 };
-static const u16 sRotomDjEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sRotomDjEggMoveLearnset[] = {
     MOVE_UNAVAILABLE,
 };
 static const u16 sRegiaquaEggMoveLearnset[] = {

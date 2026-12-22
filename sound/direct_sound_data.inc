@@ -9250,6 +9250,11 @@ Cry_MrPrime::
 	.incbin "sound/direct_sound_samples/cries/mr_prime.bin"
 .endif
 	.align 2
+Cry_RotomDj::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/dj_rotom.bin"
+.endif
+	.align 2
 Cry_Regiaqua::
 .if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/cries/regiaqua.bin"

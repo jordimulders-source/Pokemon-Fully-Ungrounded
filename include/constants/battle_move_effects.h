@@ -335,6 +335,7 @@ enum  BattleMoveEffects
     EFFECT_SHARE_THE_LOOT, // FU: Vigiloot, slaat het item weg en heelt de zwakste uit het team (ook op de bank) 1/4
     EFFECT_JAB, // FU: Palpaca-lijn, de volgende move krijgt dubbele power als het een punch is
     EFFECT_SHOWSTOPPER, // FU: Cholucha, x1,5 als de vorige move van de gebruiker een andere was
+    EFFECT_CONCERTO, // FU: Krickestro, drie delen in drie beurten (60, 110, 170)
     EFFECT_SAUNA_SESSION, // FU: Yetitowel, heelt zichzelf helemaal; iedereen op het veld valt in slaap
     EFFECT_GLITCH_CITY, // FU: Malhydra, 5 beurten staat de typetabel op zijn kop (werkt als een Room)
     EFFECT_DEMOLITION, // FU: Bibuilder, sloopt zijn eigen Beaver Dam: +30 power per laag, de lagen zijn daarna weg

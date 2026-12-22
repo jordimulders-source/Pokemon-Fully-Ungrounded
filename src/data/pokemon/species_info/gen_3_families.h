@@ -8169,6 +8169,8 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         )
         .levelUpLearnset = sLunatoneLevelUpLearnset,
         .teachableLearnset = sLunatoneTeachableLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 40, SPECIES_LUNACRIM, CONDITIONS({IF_SPECIES_IN_PARTY, SPECIES_SOLROCK})}, // FU: met Solrock in het team (Jordi, 21 dec)
+                                {EVO_LEVEL, 40, SPECIES_LUNACRIM, CONDITIONS({IF_SPECIES_IN_PARTY, SPECIES_SOLCLIPSE})}), // FU: ook als Solrock al geëvolueerd is
     },
 #endif //P_FAMILY_LUNATONE
 

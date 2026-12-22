@@ -2933,6 +2933,7 @@ static enum CancelerResult CancelerMoveAnimation(struct BattleCalcValues *cv)
         gBattleMons[cv->battlerAtk].friendship,
         multiHit
     );
+    gBattleScripting.animTurn++; // FU: zoals Cmd_attackanimation; anders spelen moves die vaker raken elke treffer variant 0
 
     #if TESTING
     gCountAllocs = TRUE;
@@ -6325,6 +6326,18 @@ static void SetSameMoveTurnValues(enum BattleMoveEffects moveEffect)
         break;
     case EFFECT_ROLLOUT:
         if (increment && ++gBattleMons[gBattlerAttacker].volatiles.rolloutTimer < 5)
+        {
+            gBattleMons[gBattlerAttacker].volatiles.multipleTurns = TRUE;
+            gLockedMoves[gBattlerAttacker] = gCurrentMove;
+        }
+        else
+        {
+            gBattleMons[gBattlerAttacker].volatiles.multipleTurns = FALSE;
+            gBattleMons[gBattlerAttacker].volatiles.rolloutTimer = 0;
+        }
+        break;
+    case EFFECT_CONCERTO: // FU: zoals Rollout, maar drie delen
+        if (increment && ++gBattleMons[gBattlerAttacker].volatiles.rolloutTimer < CONCERTO_MOVEMENTS)
         {
             gBattleMons[gBattlerAttacker].volatiles.multipleTurns = TRUE;
             gLockedMoves[gBattlerAttacker] = gCurrentMove;

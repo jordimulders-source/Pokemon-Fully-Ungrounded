@@ -1549,6 +1549,11 @@ const u16 gBattleAnimBgPalette_RockAfternoon[] = INCGFX_U16("graphics/battle_ani
 
 const u16 gBattleAnimBgPalette_RockNight[] = INCGFX_U16("graphics/battle_anims/backgrounds/rock_night.pal", ".gbapal");
 
+// FU: concertzaal van Concerto (docs/concept/moves/concerto/maak_gfx.py)
+const u32 gBattleAnimBgImage_FuConcertHall[] = INCGFX_U32("graphics/battle_anims/backgrounds/fu_concert_hall.png", ".4bpp.smol");
+const u16 gBattleAnimBgPalette_FuConcertHall[] = INCGFX_U16("graphics/battle_anims/backgrounds/fu_concert_hall.pal", ".gbapal");
+const u32 gBattleAnimBgTilemap_FuConcertHall[] = INCGFX_U32("graphics/battle_anims/backgrounds/fu_concert_hall.bin", ".smolTM");
+
 const u32 gBattleAnimBgImage_SnuggleForever[] = INCGFX_U32("graphics/battle_anims/backgrounds/snuggle_forever.png", ".4bpp.smol");
 const u16 gBattleAnimBgPalette_SnuggleForever[] = INCGFX_U16("graphics/battle_anims/backgrounds/snuggle_forever.pal", ".gbapal");
 const u32 gBattleAnimBgTilemap_SnuggleForever[] = INCGFX_U32("graphics/battle_anims/backgrounds/snuggle_forever.bin", ".smolTM");

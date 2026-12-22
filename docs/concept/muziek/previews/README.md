@@ -279,3 +279,6 @@ Percussiestuk met de percussie uit de intro (vanaf 6 s), climax met de melodie v
 
 ## fu_trio_p7_*.mp3: Realm Trio P ronde 7 (650, 22 dec)
 Percussiestuk in de maat van Jordi's clip; eerste helft van de climax in vier lagen (melodie met bas, + galop, + drums, + trompet).
+
+## fu_trio_p8_*.mp3: Realm Trio P ronde 8 (650, 22 dec)
+Percussiestuk op de tonen van Jordi's clip met een korte akkoordwisseling per lijn; hele climax zonder galop, met drums als afsluiting van de lijn.

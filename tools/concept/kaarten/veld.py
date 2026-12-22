@@ -97,9 +97,10 @@ class Kaart:
         s.textuur(m,t,W,2)
         if oever:
             top=m&~sh(m,diep,0,True); s.zet(top,W[4]); s.zet(m&~top&~sh(m,diep+3,0,True),W[3]); s.zet(m&edge(m,3)&~top,W[1]); s.zet(m&edge(m,1)&~top,W[0])
-    def klif(s,k,R,tex,G,h=32,deksteen=False,gras=True,rand=True,vol=False):
+    def klif(s,k,R,tex,G,h=32,deksteen=False,gras=True,rand=True,vol=False,topcel=None):
         """k: celmasker van het hoge vlak inclusief twee rijen wand; muur volgt de bocht van de rand"""
         n=h//16; top=rond(np.vstack([k[n:],np.repeat(k[-1:]&k[-n-1:-n],n,0) if vol else np.zeros((n,s.W),bool)])) if n<s.H else k
+        if topcel is not None: top=rond(topcel)
         u=top.copy(); dep=np.zeros((s.ph,s.pw),int)
         for d in range(1,h+1): q=sh(top,d,0); nw=q&~u; dep[nw]=d; u|=q
         w=u&~top; s.donker((sh(u,0,4)|sh(u,3,2)|sh(u,3,3)|sh(u,2,0)|sh(u,4,0))&~u,1)

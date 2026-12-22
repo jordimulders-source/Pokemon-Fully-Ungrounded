@@ -1,0 +1,222 @@
+"""Tweede kaartenbouwer (ronde 7): geen rechthoek met kliflijnen, maar een vrije vorm met vlakken boven elkaar.
+Een gebied (dict): m=(breed,hoog)  buiten='mist'|'zee'|'lucht'|'sterren'|'diep'|'bos'|'rots' (wat er om het speelgebied ligt)
+ bio=[biome per hoogte, laag naar hoog]  vlak=[(hoogte,vorm...)] met vorm ('v',cx,cy,a,b) vlek | ('s',[(x,y)..],breed) strook ; hoger wint
+ w=[[(x,y)..]] = punten waar het pad langs moet; het pad zoekt zelf zijn weg en legt trappen waar het een wand op gaat
+ z=[(vlek)] water; stroom=[(x,breed,y0,y1)] rivier met watervallen; o=[(functie,x,y,(b,d))]; h=[(gebouw,x,y)]; rand=[(x0,x1,y)] sprongrand (alleen omlaag)
+ it=[(x,y)] items; wandh=rijen wand naar buiten; na=functie(k). Beelden: proef7.py"""
+from bouwer import *
+import heapq
+MIST=hx('ffffff','e8f0f8','d0e0f0','b0c8e0','90a8d0'); STERR=hx('f8f8ff','a8a0f0','382870','201848','100828'); DIEPZ=hx('a8f0f0','58c0d8','3888b8','285890','183060')
+BUITEN={'mist':MIST,'zee':WV,'lucht':LUCHTB,'sterren':STERR,'diep':DIEPZ}
+def neer(m,n):
+    o=m.copy()
+    for d in range(1,n+1): o|=sh(m,d,0)
+    return o
+def wanden(S,N):
+    """rijen wand onder elk vlak"""
+    return (list(S.get('wh',[2]*N))+[2]*N)[:N]
+def rechthoek(W,H,x0,y0,x1,y1): m=np.zeros((H,W),bool); m[max(0,y0):y1+1,max(0,x0):x1+1]=True; return m
+def hoogtes(S):
+    W,H=S['m']; L=np.full((H,W),-1)
+    for q in S['vlak']:
+        n,s=q[0],q[1]; m=vlek(W,H,*q[2:6],seed=len(L)+int(q[2]*3+q[3]),ruw=.2) if s=='v' else rechthoek(W,H,*q[2:6]) if s=='r' else weg(W,H,q[2],b=q[3])
+        L[m]=np.maximum(L[m],n)
+    for x,b,y0,y1 in [*S.get('stroom',()),*S.get('recht',())]: c=L[:,x+b//2].copy(); L[max(0,y0):y1+1,x-1:x+b+1]=c[max(0,y0):y1+1,None]
+    N=L.max(); T=[None]*(N+1); boven=np.zeros((H,W),bool); WH=wanden(S,N+1)
+    for n in range(N,-1,-1):                                    # onder elk vlak is plaats voor zijn wand en een richel
+        m=schoon(L>=n); b=neer(boven,(WH[n+1] if n<N else 2)+1); m|=b if n<N else False
+        for _ in range(2): m=~schoon(~m)
+        T[n]=m; boven=m
+    L[:]=-1
+    for n in range(N+1): L[T[n]]=n
+    wand=np.zeros((H,W),bool)                                   # de rijen onder een vlak zijn wand
+    for n in range(N+1): wand|=neer(T[n],WH[n])&~T[n]
+    return L,T,wand
+def zoekpad(L,vrij,wand,a,b,WH,ruis,glad):
+    """goedkoopste pad van 2 breed; een wand mag alleen recht omhoog of omlaag, met een trap"""
+    H,W=L.shape; van={a:None}; D={a:0}; q=[(0,a)]
+    ok=lambda x,y:0<=x<W-1 and 0<=y<H-1 and vrij[y:y+2,x:x+2].all() and L[y,x]==L[y+1,x]==L[y,x+1]==L[y+1,x+1]
+    while q:
+        d,(x,y)=heapq.heappop(q)
+        if d>D[x,y]: continue
+        if abs(x-b[0])+abs(y-b[1])<=1: b=(x,y); break
+        kan=[]
+        for dx,dy in ((0,-1),(0,1),(-1,0),(1,0)):
+            n=(x+dx,y+dy)
+            if ok(*n) and L[n[1],n[0]]==L[y,x]: kan.append((n,1+ruis[n[1],n[0]]+glad[n[1],n[0]],None))
+        for s in (-1,1):                                        # trap: 2 rijen wand ertussen
+            n_=L[y,x]+(s<0)
+            if not 0<=n_<len(WH): continue
+            h=WH[n_]; Y=y-2-h if s<0 else y+2+h
+            if ok(x,Y) and L[Y,x]-L[y,x]==-s:
+                t=y-h if s<0 else y+2; c=wand[t:t+h,max(0,x-1):x+3]
+                if c.all() and (L[t+h,max(0,x-1):x+3]==L[t+h,x]).all() and (L[t-1,max(0,x-1):x+3]==L[t-1,x]).all(): kan.append(((x,Y),7+h,(x,t,h)))
+        for n,c,t in kan:
+            e=d+c
+            if e<D.get(n,1e9): D[n]=e; van[n]=((x,y),t); heapq.heappush(q,(e,n))
+    else: return None
+    p=[b]; tr=[]
+    while van[p[-1]]: c,t=van[p[-1]]; p.append(c); t and tr.append(t)
+    return p,tr
+def wolkland(k,T,d=26):
+    """vlak van bolle wolken: ronde randen, dikke zachte onderkant"""
+    W_=WOLKR; m=np.zeros((k.ph+64,k.pw+64),bool); yy,xx=np.mgrid[-15:16,-15:16]
+    for y,x in zip(*np.nonzero(T)):
+        R=(13,10,12,11)[(x+2*y)%4]; Y,X=y*P+8+32,x*P+8+32; m[Y-15:Y+16,X-15:X+16]|=xx**2+yy**2<=R*R
+        if y+1<k.H and x+1<k.W and T[y:y+2,x:x+2].all(): m[Y:Y+17,X:X+17]=True
+    m=m[32:-32,32:-32]; u=m.copy(); dep=np.zeros(m.shape,int)
+    for q in range(1,d+1): s=sh(m,q,0); nw=s&~u; dep[nw]=q; u|=s
+    rondje=((k.xx%16-8)**2)//9; w=u&~m; z=dep+rondje; k.zet(w,W_[2]); k.zet(w&(z>9),W_[3]); k.zet(w&(z>19),W_[4]); k.zet(w&(dep<=2),W_[1]); lk=w&(sh(~u,0,2)|sh(~u,0,-2)); k.zet(lk,W_[3])
+    t=np.ones((32,32),int)
+    for cx,cy,R in ((9,10,6),(25,24,5)):                        # krulletjes
+        for j in range(32):
+            for i in range(32):
+                e=math.hypot(i-cx,(j-cy)*1.3)
+                if R-1<=e<R and j<=cy+1: t[j,i]=2 if i>cx-2 else 0
+    k.textuur(m,t,W_); k.zet(m&edge(m,4)&~sh(m,-5,0),W_[0]); k.zet(m&edge(m,3),W_[0]); return m
+WOLKR=hx('ffffff','fff4f8','f8d8f0','d8b0e8','a088d0'); NEVELP=hx('783090','c04890','c04890','c04890','c04890')
+def achtergrond(k,soort,seed=3):
+    R=BUITEN[soort]; v=np.ones((k.ph,k.pw),bool); t=np.full((32,32),2); yy,xx=np.mgrid[0:32,0:32]
+    if soort=='mist':
+        for px,py,L_ in ((0,5,20),(16,14,18),(4,25,16)):
+            u=(xx-px)%32; b=(yy-py)%32; h=(4*np.sin(np.clip(u/L_,0,1)*3.14)).astype(int); t[(u<L_)&(b<=h+1)&(b>=0)]=1; t[(u<L_)&((py+0-yy)%32<h)]=0; t[(u<L_)&(b==h+2)&(h>0)]=3
+        k.textuur(v,t,R,2)
+    elif soort=='sterren':
+        r=random.Random(seed); t=np.full((64,64),3)
+        for i in range(34): t[r.randrange(1,63),r.randrange(1,63)]=(1,2,1,2,2)[i%5]
+        for x,y in ((12,20),(47,51),(40,9)): t[y,x-1:x+2]=1; t[y-1:y+2,x]=1; t[y,x]=0
+        k.textuur(v,t,R,3)
+        for X,Y,a,b in ((.2,.35,20,8),(.62,.5,26,9),(.45,.9,24,7),(.85,.12,16,6)):   # nevels
+            m=vlek(k.W,k.H,int(X*k.W),int(Y*k.H),a,b,int(a),.35); q=rond(m); k.zet(q&((k.xx+k.yy)%2==0),R[2]); q=erod(q,14); k.zet(q&((k.xx+k.yy)%2==0),NEVELP[0]); q=erod(q,12); k.zet(q&((k.xx+k.yy)%2==0),NEVELP[1])
+    elif soort=='lucht':                                        # avondlucht in banden, met verre wolken op elke grens
+        ba=[LUCHT_[0]]*3+[LUCHT_[1]]*3+[LUCHT_[2]]*2+[LUCHT_[3]]*2; n=len(ba); hh=k.ph//n+1
+        for i,c in enumerate(ba): k.zet((k.yy>=i*hh)&(k.yy<i*hh+hh),c)
+        r=random.Random(2)
+        for i in range(1,n):
+            c=ba[i]; o=ba[i-1]
+            if c==o:                                            # losse verre wolkjes
+                for q in range(3): X,Y=r.randrange(k.pw//16)*16,i*hh//16*16; k.zet(((k.xx-X)/26)**2+((k.yy-Y)/7)**2<=1,LUCHT_[4]); k.zet((((k.xx-X-14)/16)**2+((k.yy-Y+5)/7)**2<=1),LUCHT_[4])
+            else: X=(k.xx%64); d=np.minimum.reduce([np.hypot(X-a,(k.yy-i*hh-4)*1.3)-q for a,q in ((8,12),(30,17),(52,11),(72,12),(-12,11))]); k.zet((d<=0)&(k.yy<i*hh+4),c)
+    elif soort=='diep': 
+        for px,py in ((4,6),(20,22)): u=(xx-px)%32; b=(yy-py)%32; t[(b==0)&(u<8)]=3; t[(b==1)&(u>2)&(u<11)]=3
+        k.textuur(v,t,R,3)
+    else: k.nat|=v; k.water(v,R,False)
+def paar(b): B=BIO[b]; return B['G'],B['PP']
+def gebied(S,naam):
+    W,H=S['m']; k=Kaart(W,H,naam); r=random.Random(S.get('seed',5)); L,T,wand=hoogtes(S); N=len(T); WH=wanden(S,N); bio=(S['bio']+[S['bio'][-1]]*N)[:N]; bt=S.get('buiten','rots'); zweef=bt in BUITEN; k.L=L
+    leegm=np.zeros((H,W),bool); land=(L>=0)&~wand if not zweef else (L>=0)&~(neer(np.zeros_like(wand),0)|np.any([neer(T[n],WH[n])&~T[n]&(L<n) for n in range(1,N)]+[leegm],0))
+    if bt=='rots':
+        rots=L<0; 
+        for _ in range(3):
+            for y in range(1,H-3):
+                for x in range(W):
+                    if rots[y,x] and not rots[y-1,x] and not(rots[y+1,x] and rots[y+2,x]): rots[y,x]=False
+        achter=~rots&(sh(rots,-1,0)|sh(rots,-2,0)); L[(L<0)&~rots]=0; L[achter]=-1; land=~rots&~achter&~np.any([neer(T[n],WH[n])&~T[n] for n in range(1,N)]+[leegm],0)
+    wd=(L>=0)&~land
+    # water: vijvers en stromen
+    nat=leegm.copy()
+    for q in S.get('z',()): nat|=vlek(W,H,*q[:4],seed=int(q[0]),ruw=.22)
+    for q in S.get('bed',()): nat|=weg(W,H,q[0],b=q[1])
+    nw=wd.copy(); nw|=sh(wd,1,0)|sh(wd,-1,0); nat=schoon(nat&land&~nw); str_=leegm.copy()
+    for x,b,y0,y1 in S.get('stroom',()): str_[max(0,y0):y1+1,x:x+b]=True
+    str_&=L>=0; nat|=str_&land; val=str_&wd
+    bez=leegm.copy(); huizen=[]; ob=[]
+    for n,x,y in S.get('h',()):
+        o=geb(n); w,h=(o.w+15)//16,(o.h+7)//16; bez[max(0,y-h+1):y+1,x:x+w]=True; huizen.append((n,o,x,y,w,h))
+        if not land[y-1:y+2,x:x+w].all() or len(set(L[y-2:y+2,x:x+w].ravel()))>1: print(naam,'gebouw',n,x,y,'staat niet vlak')
+    for q in S.get('o',()):
+        o=q[0](); x,y=q[1:3]; d=q[3]; ob.append((o,x,y,d,q[4] if len(q)>4 else 'gebouw')); 
+        if d[0]: bez[max(0,y-d[1]):y+1,x:x+(o.w+15)//16]=True
+    # paden
+    ruis=np.random.default_rng(S.get('seed',5)).random((H//4+2,W//4+2)); ruis=np.kron(ruis,np.ones((4,4)))[:H,:W]*S.get('slinger',2.5); rand=~land|nat; glad=sum(sh(rand,a,b,True).astype(int) for a,b in ((1,0),(-1,0),(0,1),(0,-1),(-2,0),(0,-2)))*.5
+    p=leegm.copy(); trap=[]; vr=land&~(nat&~leegm)&~bez if not S.get('brug') else land&~bez; ruis=ruis+np.where(nat,5,0)
+    def leg(a,b):
+        q=zoekpad(L,vr,wd,a,b,WH,np.where(p,-.6,ruis)+.7,np.where(p,0,glad))
+        if not q: print('  ',naam,'geen pad',a,b,'vrij',vr[a[1],a[0]],vr[b[1],b[0]],'hoogtes',L[a[1],a[0]],L[b[1],b[0]]); return
+        for x,y in q[0]: p[y:y+2,x:x+2]=True
+        for t in q[1]:
+            if t not in trap: trap.append(t)
+    for pts in S.get('w',()):
+        for a,b in zip(pts,pts[1:]): leg(a,b)
+    for n,o,x,y,w,h in huizen:
+        if n=='boot': continue
+        c=sorted(((abs(a-x-w//2)+abs(b-y-1),int(a),int(b)) for b,a in zip(*np.nonzero(p))))
+        if c and y+2<H: leg((x+w//2,y+1),c[0][1:]) if vr[y+1:y+3,x+w//2:x+w//2+2].all() else leg((x+w//2-1,y+1),c[0][1:])
+    for cx,cy,a,b in S.get('plein',()): p|=vlek(W,H,cx,cy,a,b,5,.12)&land&~bez&~nat
+    if zweef: achtergrond(k,bt)
+    k.ramps=[MIST] if bt=='mist' else [BUITEN[bt]] if zweef else []
+    for b in set(bio): k.ramps+=[*paar(b),BIO[b]['W']]
+    wolk='wolk' in bio; pm=rond(p) if p.any() else np.zeros((k.ph,k.pw),bool); brug=p&nat; k._vrij=pm|(rond(nat) if nat.any() else False)
+    for n in range(N):
+        B=BIO[bio[n]]; G,PP=B['G'],B['PP']; tm=T[n] if n or zweef or bt=='rots' else np.ones((H,W),bool)
+        if bt=='rots' and n==0: tm=np.ones((H,W),bool)
+        if bio[n]=='wolk': wolkland(k,T[n]) 
+        else: k.gras(rond(tm),G,B['n'][0],8+n,spik=B['n'][1])
+        pn=p&(L==n)
+        for x,y,h in trap: pn[max(0,y-2):y+h+2,x:x+2]|=(L[y-1,x]==n)|(L[y+h,x]==n)
+        pn&=~(nat&~brug)
+        if pn.any() and bio[n] not in('wolk','diepzee'): k.pad(pn&neer(T[n],WH[n]+1),PP,G,B['pad'])
+        nn=nat&(L==n)
+        if nn.any():
+            wm=rond(nn|val&(neer(T[n],WH[n])|sh(nn,2,0)|sh(nn,-2,0))) if val.any() else rond(nn); oev=(sh(wm,3,0)|sh(wm,-3,0)|sh(wm,0,3)|sh(wm,0,-3))&~wm; k.zet(oev,PP[1]); k.water(wm,B['W'],True,5); k.dicht|=nn
+        h=WH[n]
+        if bio[n]!='wolk' and (n or zweef):
+            q=T[n]|neer(T[n],h); R=S['kk'][n] if 'kk' in S else B['K']
+            if n==0 and zweef and S.get('strand'): 
+                m=rond(T[0]); 
+                for e,c in ((7,WV[1]),(4,WV[0])):
+                    q_=m.copy()
+                    for a,b in ((e,0),(-e,0),(0,e),(0,-e),(e*7//10,e*7//10),(-e*7//10,e*7//10),(e*7//10,-e*7//10),(-e*7//10,-e*7//10)): q_|=sh(m,a,b)
+                    k.zet(q_&~m,c)
+            else: k.klif(q,R,ROTS if bio[n]!='ruine' else PIRCA,G,h=h*16,gras=bio[n] not in('ruimte','diepzee'),deksteen=bio[n]=='ruine',topcel=T[n])
+    if bt=='rots':
+        WA=S.get('wandk',BIO[bio[0]]['K']); DAK=S.get('dak',DK_); k.ramps.append(DAK); vr_=k._vrij; k._vrij=np.zeros((k.ph,k.pw),bool); klifset(k,[rots],WA,ROTS,DAK,k._vrij,vol=True); top=rond(np.vstack([rots[2:],np.repeat(rots[-1:],2,0)])); k.gras(top,DAK,0,0,spik=0); k.zet(top&edge(top,2),WA[2]); k.zet(top&edge(top,1),WA[4]); k._vrij=vr_; k.dicht|=rots
+    k.dicht|=wd
+    if zweef: k.dicht|=(L<0) if bt!='zee' else False
+    k.dicht|=(L<0)&~leegm if bt!='zee' else False
+    k.wand|=wd; k.niv=np.where(L>=0,L%5,0)
+    for y in range(H):                                          # watervallen
+        x=0
+        while x<W:
+            if val[y,x] and not val[y-1,x]:
+                a=x
+                while x+1<W and val[y,x+1] and not val[y-1,x+1]: x+=1
+                e=y
+                while e+1<H and val[e+1,a]: e+=1
+                terras.val(k,a*P,(x+1)*P,y*P-2,(e-y+1)*P+4,BIO[bio[max(0,L[y-1,a])]]['W'])
+            x+=1
+    k.dicht|=val; k.bezet|=val
+    for x,y,h in trap: k.stairs(x,y,2,(BIO[bio[L[y-1,x]]]['ro'] if bio[L[y-1,x]] not in('ruine','puna','gloed','wolk') else STEEN),h)
+    if brug.any(): k.nat[:]&=~np.kron(brug,np.ones((P,P),bool)); jungle.vlonder(k,brug); k.bezet|=brug
+    if S.get('voor'): S['voor'](k)
+    k.gebouwen=[]
+    for n,o,x,y,w,h in huizen: k.zetob(o,x,y,'gebouw',(w,min(5,max(3,(o.h-24)//16))),deur=x+w//2,dx=0); k.gebouwen.append((n,x+w//2,y))
+    for o,x,y,d,sc in ob: k.zetob(o,x,y,sc,d if d[0] else None)
+    for x0,x1,y in S.get('rand',()): sprongrand(k,x0,x1,y,BIO[bio[max(0,L[y,x0])]])
+    k.houd=list(S.get('it',())); 
+    for x,y in k.houd: k.zetob(item(),x,y,None,(1,1))
+    # begroeiing per hoogte
+    verb=p|nat|(L<0)|wd|bez; k.p=p; k.trappen=trap
+    for n in range(N):
+        B=BIO[bio[n]]; hier=(L==n); anders=verb|~hier; BM=B['bm'](); area=hier.sum(); f=S.get('dicht',1)*B['dicht']
+        for cx,cy,a,b in S.get('bos',()): m=vlek(W,H,cx,cy,a,b,int(cx),.3)&leeg(k,anders); m.any() and bosrand(k,m,BM[:1])
+        pts=[(int(x),int(y)) for y,x in zip(*np.nonzero(hier))]; r.shuffle(pts); bomen(k,anders,pts[:int(area*.05*f)],BM); bio[n] not in('stad','baai') and bomen(k,anders,pts[-int(area/120)-1:],steen_(bio[n]))
+        rm=pts[:]; r.shuffle(rm); gm=leegm.copy(); gp=[]
+        for x,y in rm[:400]:
+            if len(gp)>=area/S.get('gras',150): break
+            if all(abs(x-a)+abs(y-b)*1.5>10 for a,b in gp): gp.append((x,y)); gm|=vlek(W,H,x,y,r.uniform(2.5,5),r.uniform(1.5,3),x,.3)
+        near=nat|sh(nat,1,0)|sh(nat,-1,0)
+        if B['gr']: grasveld(k,gm&hier,anders|near,pol(B['gr']) if not callable(B['gr']) else B['gr'](),B['so'])
+        strooi(k,anders,B['st'](),S.get('strooi',.05),S.get('seed',7)+n)
+    if bt=='bos':
+        m=(L<0)&~k.bezet; BM=BIO[bio[0]]['bm'](); bosrand(k,m,BM)
+    if S.get('na'): S['na'](k)
+    return k
+LUCHT_=[hx(*[c]*5)[0] for c in ('68a8f0','98c0f8','d8c8f8','f8d0d8','c8e0ff')]
+DK_=hx('584868','483858','382848','281c38','180c28')
+def sprongrand(k,x0,x1,y,B):
+    """lage rand waar je alleen omlaag overheen springt"""
+    R=B['K']; X0,X1,Y=x0*P,(x1+1)*P,y*P; k.g.r(X0,Y+4,X1-1,Y+13,R[4]); k.g.r(X0+1,Y+5,X1-2,Y+12,R[2]); k.g.r(X0+1,Y+5,X1-2,Y+6,B['G'][0])
+    for x in range(X0+4,X1-2,8): k.g.r(x,Y+8,x,Y+11,R[3]); k.g.r(x+2,Y+8,x+4,Y+9,R[1])
+    k.g.r(X0,Y+14,X1-1,Y+14,B['G'][2]); k.dicht[y,x0:x1+1]=True; k.bezet[y,x0:x1+1]=True; k.sprong=getattr(k,'sprong',[])+[(x,y) for x in range(x0,x1+1)]
+def klaar(k,uit,s=1): k.leg(); a=k.g.a.copy(); m=k.b.a[...,3]>0; a[m]=k.b.a[m]; i=Image.fromarray(a).convert('RGB'); i.save(uit); return i

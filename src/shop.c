@@ -56,8 +56,10 @@ struct MartInfo
 {
     void (*callback)(void);
     const u16 *itemList;
-    const u16 *priceList; // Grounded: eigen prijzen per item (parallel aan itemList), of NULL
+    const u16 *fullList; // het hele assortiment; itemList mist in het koopscherm wat je al hebt
+    const u16 *priceList; // Grounded: eigen prijzen per item (parallel aan fullList), of NULL
     u16 itemCount;
+    u16 fullCount;
     u8 martType;
     bool8 bpShop; // Grounded: prijzen in Battle Points (Battle Frontier), alleen kopen
 };
@@ -71,7 +73,6 @@ struct ShopData
     u16 pos;
     u16 top; // altijd een heel aantal rijen
     u16 maxQuantity;
-    u16 oldItemCount; // winkel met voorwaarden: het echte aantal, voor na het koopscherm
     bool8 uploadIcons;
 };
 
@@ -193,9 +194,9 @@ static u32 ShopBuyPrice(u16 itemId)
 
     if (sMartInfo.priceList != NULL)
     {
-        for (i = 0; i < sMartInfo.itemCount; i++)
+        for (i = 0; i < sMartInfo.fullCount; i++)
         {
-            if (sMartInfo.itemList[i] == itemId && sMartInfo.priceList[i] != 0)
+            if (sMartInfo.fullList[i] == itemId && sMartInfo.priceList[i] != 0)
                 return sMartInfo.priceList[i];
         }
     }
@@ -240,7 +241,8 @@ static void SetShopItemsForSale(const u16 *items)
 
     assertf(items != NULL, "Shop items list should never be set as NULL")
     {
-        sMartInfo.itemList = sShopItemsListDummy;
+        sMartInfo.itemList = sMartInfo.fullList = sShopItemsListDummy;
+        sMartInfo.fullCount = 0;
         return;
     }
 
@@ -250,6 +252,8 @@ static void SetShopItemsForSale(const u16 *items)
         sMartInfo.itemCount++;
         i++;
     }
+    sMartInfo.fullList = sMartInfo.itemList;
+    sMartInfo.fullCount = sMartInfo.itemCount;
 }
 
 static void QuitShopMenu(u8 taskId)
@@ -361,7 +365,7 @@ static u32 PriceOf(enum Item item)
     return sMartInfo.martType == MART_TYPE_NORMAL ? ShopBuyPrice(item) : gDecorations[item].price;
 }
 
-// belangrijke items (ook TM's) koop je maar één keer
+// belangrijke items (ook TM's) koop je maar één keer: daarna zijn ze weg uit het assortiment (Jordi)
 static bool32 IsOwned(enum Item item)
 {
     return sMartInfo.martType == MART_TYPE_NORMAL && GetItemImportance(item) && (CheckBagHasItem(item, 1) || CheckPCHasItem(item, 1));
@@ -474,28 +478,19 @@ static void DrawCell(u32 i)
 {
     u32 pos = sShopData->top + i, x = FU_CELL_X(i % SHOP_COLS), y = SHOP_CELL_Y(i);
     bool32 active = (pos == sShopData->pos);
-    u32 color = C_WHITE;
+    u32 color = C_WHITE, price;
     u8 text[12];
 
     FuItem_DrawCell(x, y, SHOP_CELL_H, active);
     if (pos >= sMartInfo.itemCount)
         return;
-    if (IsOwned(sMartInfo.itemList[pos]))
-    {
-        color = active ? C_WHITE : C_LABEL;
-        StringCopy(text, COMPOUND_STRING("Owned"));
-    }
+    price = PriceOf(sMartInfo.itemList[pos]);
+    if (price > ShopFunds())
+        color = C_RED;
+    if (price == 0)
+        StringCopy(text, COMPOUND_STRING("Free"));
     else
-    {
-        u32 price = PriceOf(sMartInfo.itemList[pos]);
-
-        if (price > ShopFunds())
-            color = C_RED;
-        if (price == 0)
-            StringCopy(text, COMPOUND_STRING("Free"));
-        else
-            FuItem_Price(text, price, sMartInfo.bpShop);
-    }
+        FuItem_Price(text, price, sMartInfo.bpShop);
     FuPrint(FU_ITEM_WIN, FONT_SMALL_NARROWER, x + (FU_CELL_W + 1 - GetStringWidth(FONT_SMALL_NARROWER, text, 0)) / 2, y + 31, color, active ? C_SHADE : C_DARK, text);
 }
 
@@ -523,7 +518,7 @@ static void DrawFooter(void)
     FuItem_DrawFooterBox();
     if (item == ITEM_NONE)
     {
-        FuItem_PrintLines(FONT_NORMAL, 8, C_LABEL, COMPOUND_STRING("Nothing for sale right now."));
+        FuItem_PrintLines(FONT_NORMAL, 8, C_LABEL, COMPOUND_STRING("Sold out!"));
         CopyWindowToVram(FU_ITEM_WIN, COPYWIN_GFX);
         return;
     }
@@ -553,6 +548,25 @@ static void DrawBuyMenu(void)
     DrawCells();
 }
 
+// itemList is hier de kopie van TryBuildDynamicShopItemList
+static void RemoveOwnedItems(void)
+{
+    u16 *list = (u16 *)sMartInfo.itemList;
+    u32 count = 0, lastRow;
+
+    for (u32 i = 0; i < sMartInfo.itemCount; i++)
+        if (!IsOwned(list[i]))
+            list[count++] = list[i];
+    list[count] = ITEM_NONE;
+    sMartInfo.itemCount = count;
+
+    if (sShopData->pos >= count)
+        sShopData->pos = count == 0 ? 0 : count - 1;
+    lastRow = count == 0 ? 0 : (count - 1) / SHOP_COLS;
+    if (sShopData->top / SHOP_COLS + SHOP_ROWS - 1 > lastRow)
+        sShopData->top = lastRow < SHOP_ROWS ? 0 : (lastRow - (SHOP_ROWS - 1)) * SHOP_COLS;
+}
+
 static void CB2_InitBuyMenu(void)
 {
     SetVBlankHBlankCallbacksToNull();
@@ -567,9 +581,11 @@ static void CB2_InitBuyMenu(void)
     ClearScheduledBgCopiesToVram();
 
     sShopData = AllocZeroed(sizeof(struct ShopData));
-    sShopData->oldItemCount = sMartInfo.itemCount;
     if (sMartInfo.martType == MART_TYPE_NORMAL)
+    {
         TryBuildDynamicShopItemList(&sMartInfo.itemList, &sMartInfo.itemCount);
+        RemoveOwnedItems();
+    }
 
     ResetBgsAndClearDma3BusyFlags(0);
     InitBgsFromTemplates(0, sShopBuyMenuBgTemplates, ARRAY_COUNT(sShopBuyMenuBgTemplates));
@@ -642,9 +658,7 @@ static void TryChooseItem(u8 taskId)
     if (price != 0)
         sShopData->maxQuantity = min(sShopData->maxQuantity, ShopFunds() / price);
 
-    if (IsOwned(item))
-        problem = COMPOUND_STRING("You already have this.");
-    else if (ShopFunds() < price)
+    if (ShopFunds() < price)
         problem = sMartInfo.bpShop ? COMPOUND_STRING("You don't have\nenough BP.") : COMPOUND_STRING("You don't have\nenough money.");
     else if (sShopData->maxQuantity == 0)
         problem = COMPOUND_STRING("No more room for this.");
@@ -742,6 +756,13 @@ static void BuyItem(u8 taskId)
         RecordItemPurchase(taskId);
         premierBalls = AddPremierBalls(tItemId, tItemCount);
         end = StringCopy(text, COMPOUND_STRING("Here you go!"));
+        if (IsOwned(tItemId))
+        {
+            // de cursor staat straks op een ander item, dus de naam erbij
+            end = StringCopy(StringCopy(text, COMPOUND_STRING("You got\n")), NameOf(tItemId));
+            StringCopy(end, COMPOUND_STRING("!"));
+            RemoveOwnedItems();
+        }
     }
     else
     {
@@ -784,7 +805,7 @@ static void Task_ExitBuyMenu(u8 taskId)
     SetVBlankCallback(NULL);
     if (sMartInfo.martType == MART_TYPE_NORMAL)
         TryFreeDynamicShopItemList(&sMartInfo.itemList);
-    sMartInfo.itemCount = sShopData->oldItemCount;
+    sMartInfo.itemCount = sMartInfo.fullCount;
     TRY_FREE_AND_SET_NULL(sShopData);
     FreeAllWindowBuffers();
     SetMainCallback2(CB2_ReturnToField);

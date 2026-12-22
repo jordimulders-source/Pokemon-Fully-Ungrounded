@@ -8069,3 +8069,8 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1768] - Bossa nova-dorp goedgekeurd, dembow-ritme v2
 - Bossa nova-dorp v2 goedgekeurd door Jordi.
 - Dembow-ritme (616) opnieuw geproduceerd: heldere, gelaagde drums (acht samples op 21 kHz, drumkit 67-74), galm, wisselende klappen, conga's, roffels, bas en akkoordstoten.
+
+### [v.0.0.1769] - Nieuwe TM-iconen en een assortiment dat leegloopt
+- Jordi: de TM's zien er "een beetje lofi" uit. Elk type heeft nu een eigen schijf in de typekleur met het typesymbool in het midden; HM's hebben een gouden ring. Te zien in de winkel, de tas en overal waar een TM-icoon staat. Script `tools/grounded/tm_iconen.py`, drie versies in `docs/concept/interface/menus_r1/tm_iconen_r1.png` (rij 3 en 4 zitten in de ROM).
+- Jordi: "zodra die gekocht is verdwijnt die uit het assortiment, zelfde met TMs". Een gekochte TM of key item (zoals de Escape Rope) staat niet meer in de winkel; de Escape Rope is gratis en toont "Free".
+- **Bouw:** game en battle sim tegelijk bouwen kon stil halve muziekbestanden opleveren als er nummers gewijzigd waren (gedeelde `.s`). `audio_rules.mk` schrijft nu eerst in de eigen buildmap.

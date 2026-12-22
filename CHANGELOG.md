@@ -7793,6 +7793,9 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 ### [v.0.0.1712] - Mamallpa: animatie en rug goedgekeurd
 - Jordi: "Ik bedoelde de rug, animatie is goed zo". Return to Earth r1 en de lagere rug zijn definitief; Mamallpa is af. Alleen documenten.
 
-### [v.0.0.1713] - Sielo-muziek: vier nummers afgekeurd, Altiplano zonder intro
+### [v.0.0.1713] - Gevechtsintro's Realm Trio goedgekeurd
+- Jordi over r3: "Ja super nice".
+
+### [v.0.0.1714] - Sielo-muziek: vier nummers afgekeurd, Altiplano zonder intro
 - Jordi: "alleen altiplano na 9 sec, Keccles en Mamallpa zijn goed". La Paz, Samba, Reggaeton Gang en Battle! Wild Sielo zijn uit de jukebox (songs staan nog in de ROM, nergens gebruikt).
 - Altiplano (612) begint nu meteen bij het goede deel: de intro van 4 maten is eruit, de rest is noot voor noot gelijk.

@@ -1382,7 +1382,12 @@ Modeltekeningen in `docs/concept/ontwerp/<soort>/` (concept A/B/C + ONTWERP.md).
   - Maten: 1,4 m / 32,0 kg (zelfde lengte, lichter: half vogel).
   - Lore (voorstel, geen woorden van Jordi): ze zingt vanaf kliffen aan zee en belooft iedere luisteraar precies wat die het liefst wil weten (zo lokken ze Odysseus ook: met kennis, niet met schoonheid).
   - Pokédex: "It sings from sea cliffs, promising each / listener whatever they most want to know. / Few who stop to hear the answer ever / sail on."
-- **Open:** ronde 1 en de lore (Jordi); daarna learnset en TM's.
+- **Besloten (Jordi, 22 dec, letterlijk):** "Ja Jynx mag best een buff dus dat is prima. Punk Rock past qua naam niet. Siren Song goed". In de ROM en de battle sim: stats 75/55/60/125/90/100 (505, HP/Atk/Def/SpA/SpD/Spe), de technische velden, **Siren Song** (test `test/battle/grounded/fu_siren_song.c`; animatie r1 `docs/concept/moves/siren_song/r1/`, wacht op Jordi) en **Smoochum** (aan, evolueert op lv 30 in deze Jynx; de gewone Jynx staat uit met `FU_JYNX`).
+- **Voorstellen ronde 2 (Claude, 22 dec; keuze open):**
+  - Ability in plaats van Punk Rock: A **Golden Voice** (nieuwe ability, zelfde effect: eigen geluidsmoves x1,3, geluidsmoves tegen haar x0,5), B Oblivious (van het origineel). Met Forewarn als tweede.
+  - Learnset: 0 Siren Song · 1 Siren Song, Sweet Kiss, Lick, Pound, Copycat, Gust · 12 Disarming Voice · 16 Covet · 20 Sing · 24 Fake Tears · 28 Snarl · 34 Dazzling Gleam · 40 Lovely Kiss · 46 Nasty Plot · 52 Perish Song · 58 Moonblast.
+  - TM's: Calm Mind, Stored Power, Toxic, Drain Punch, Hidden Power, Taunt, Hyper Beam, Light Screen, Protect, Rain Dance, Dazzling Gleam, Return, Psychic, Shadow Ball, Brick Break, Double Team, Reflect, Nasty Plot, Facade, Secret Power, Rest, Trick Room, Dark Pulse, Play Rough, Snarl, Tailwind, Energy Ball, Substitute, Focus Blast, Knock Off, Fake Out, Flash (die van Jynx zonder de Ice-moves, met Fairy, Dark en Tailwind erbij).
+- **Open:** ronde 2 en de animatie; uit ronde 1 (Jordi zei er niets over): categorie, maten, lore en Pokédex.
 
 ### Pincurchin (regional; potloodzee-egel × zeemijn; Electric → Poison/Rock)
 - **Al besloten (9–23 nov; `sprites/pincurchin_regional/SPEC.md`):** "poison/rock"; "hij wordt hybride, lijkend op een soort onderwater mijn"; "blijft pincurchin, geen evolutie"; gladde staafjes als stekels, drie mijnhoorns, Pincurchins eigen gezicht. De gewone Pincurchin zit niet in de game. Geen nieuwe cry.

@@ -9,7 +9,7 @@ SINGLE_BATTLE_TEST("Mega Sol multiplies the power of Fire-type moves by 1.5x")
         ASSUME(GetMoveType(MOVE_EMBER) == TYPE_FIRE);
         ASSUME(GetMoveEffect(MOVE_SKILL_SWAP) == EFFECT_SKILL_SWAP);
         PLAYER(SPECIES_MEGANIUM) { Item(ITEM_MEGANIUMITE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_EMBER, gimmick: GIMMICK_MEGA); MOVE(opponent, MOVE_SKILL_SWAP); }
         TURN { MOVE(player, MOVE_EMBER); }
@@ -32,7 +32,7 @@ SINGLE_BATTLE_TEST("Mega Sol halves the power of the user's Water-type moves")
         ASSUME(GetMoveType(MOVE_WATER_GUN) == TYPE_WATER);
         ASSUME(GetMoveEffect(MOVE_SKILL_SWAP) == EFFECT_SKILL_SWAP);
         PLAYER(SPECIES_MEGANIUM) { Item(ITEM_MEGANIUMITE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_WATER_GUN, gimmick: GIMMICK_MEGA); MOVE(opponent, MOVE_SKILL_SWAP); }
         TURN { MOVE(player, MOVE_WATER_GUN); }
@@ -105,7 +105,7 @@ SINGLE_BATTLE_TEST("Synthesis, Morning Sun and Moonlight recover 2/3 of the user
     GIVEN {
         ASSUME(GetMoveEffect(move) == effect);
         PLAYER(SPECIES_MEGANIUM) { HP(1); MaxHP(300); Item(ITEM_MEGANIUMITE); Speed(999); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         TURN { MOVE(player, move, gimmick: GIMMICK_MEGA); MOVE(opponent, MOVE_SUNNY_DAY); }
         TURN { MOVE(player, move); }
@@ -243,7 +243,7 @@ SINGLE_BATTLE_TEST("Mega Sol lowers the user's Thunder and Hurricane accuracy to
         ASSUME(GetMoveAccuracy(move) == 70);
         ASSUME(MoveHas50AccuracyInSun(move) == TRUE);
         PLAYER(SPECIES_MEGANIUM) { Item(ITEM_MEGANIUMITE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, move, gimmick: GIMMICK_MEGA); }
     } SCENE {
@@ -313,7 +313,7 @@ SINGLE_BATTLE_TEST("Mega Sol: Solar Beam does not need a charging turn if user h
         ASSUME(GetMoveEffect(MOVE_SOLARBEAM) == EFFECT_SOLAR_BEAM);
         ASSUME(GetMoveType(MOVE_SOLARBEAM) == TYPE_GRASS);
         PLAYER(SPECIES_MEGANIUM) { Item(ITEM_MEGANIUMITE); Speed(999); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SUNNY_DAY); MOVE(player, MOVE_SOLAR_BEAM, gimmick: GIMMICK_MEGA); }
         TURN { MOVE(player, MOVE_SOLAR_BEAM); }
@@ -334,7 +334,7 @@ SINGLE_BATTLE_TEST("Mega Sol: Growth increases Attack and Sp. Atk by 2 stages un
         WITH_CONFIG(B_GROWTH_STAT_RAISE, GEN_1);
         ASSUME(GetMoveEffect(MOVE_GROWTH) == EFFECT_GROWTH);
         PLAYER(SPECIES_MEGANIUM) { Item(ITEM_MEGANIUMITE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_GROWTH, gimmick: GIMMICK_MEGA); }
     } SCENE {

@@ -12,7 +12,7 @@ SINGLE_BATTLE_TEST("Light Metal and Heavy Metal affect the power of Low Kick", s
         ASSUME(GetMoveEffect(MOVE_SOAK) == EFFECT_SOAK);
         ASSUME(GetMoveArgType(MOVE_SOAK) == TYPE_WATER);
         ASSUME(GetSpeciesWeight(SPECIES_DURALUDON) == 400);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_DURALUDON) { Ability(ability); }
     } WHEN {
         TURN { MOVE(player, MOVE_SOAK); } // To remove super-effectiveness, as it was messing with calculations.
@@ -64,7 +64,7 @@ WILD_BATTLE_TEST("Light Metal doesn't affect Heavy Ball's multiplier", u32 catch
 
     GIVEN {
         ASSUME(GetSpeciesWeight(SPECIES_SCIZOR) == 1180);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_SCIZOR) { Ability(ability); }
     } WHEN {
         TURN { USE_ITEM(player, ITEM_HEAVY_BALL); }
@@ -83,7 +83,7 @@ WILD_BATTLE_TEST("Heavy Metal doesn't affect Heavy Ball's multiplier", u32 catch
 
     GIVEN {
         ASSUME(GetSpeciesWeight(SPECIES_BRONZONG) == 1870);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_BRONZONG) { Ability(ability); }
     } WHEN {
         TURN { USE_ITEM(player, ITEM_HEAVY_BALL); }

@@ -15,8 +15,8 @@ SINGLE_BATTLE_TEST("Refresh cures the user of burn, frostbite, poison, and paral
     PARAMETRIZE { status1 = STATUS1_TOXIC_POISON; }
     PARAMETRIZE { status1 = STATUS1_FROSTBITE; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Status1(status1); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Status1(status1); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_REFRESH, WITH_RNG(RNG_PARALYSIS, FALSE)); }
     } SCENE {
@@ -24,16 +24,16 @@ SINGLE_BATTLE_TEST("Refresh cures the user of burn, frostbite, poison, and paral
         {
             case STATUS1_POISON:
             case STATUS1_TOXIC_POISON:
-                MESSAGE("Wobbuffet was cured of its poisoning!");
+                MESSAGE("Moonkey was cured of its poisoning!");
                 break;
             case STATUS1_BURN:
-                MESSAGE("Wobbuffet's burn was cured!");
+                MESSAGE("Moonkey's burn was cured!");
                 break;
             case STATUS1_PARALYSIS:
-                MESSAGE("Wobbuffet was cured of paralysis!");
+                MESSAGE("Moonkey was cured of paralysis!");
                 break;
             case STATUS1_FROSTBITE:
-                MESSAGE("Wobbuffet's frostbite was cured!");
+                MESSAGE("Moonkey's frostbite was cured!");
                 break;
         }
         STATUS_ICON(player, none: TRUE);
@@ -43,12 +43,12 @@ SINGLE_BATTLE_TEST("Refresh cures the user of burn, frostbite, poison, and paral
 SINGLE_BATTLE_TEST("Refresh does not cure the user of Freeze")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_FREEZE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Status1(STATUS1_FREEZE); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_REFRESH, WITH_RNG(RNG_FROZEN, TRUE)); }
     } SCENE {
-        MESSAGE("Wobbuffet used Refresh!");
+        MESSAGE("Moonkey used Refresh!");
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_REFRESH, player);
             STATUS_ICON(player, none: TRUE);
@@ -63,19 +63,19 @@ SINGLE_BATTLE_TEST("Refresh does not cure sleep when used by Sleep Talk")
         ASSUME(GetMoveEffect(MOVE_SPORE) == EFFECT_NON_VOLATILE_STATUS);
         ASSUME(GetMoveNonVolatileStatus(MOVE_SPORE) == MOVE_EFFECT_SLEEP);
         ASSUME(GetMoveEffect(MOVE_SLEEP_TALK) == EFFECT_SLEEP_TALK);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_SLEEP_TALK, MOVE_REFRESH); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_SLEEP_TALK, MOVE_REFRESH); }
     } WHEN {
         TURN { MOVE(player, MOVE_SPORE); MOVE(opponent, MOVE_SLEEP_TALK); }
         TURN { MOVE(player, MOVE_SPORE); MOVE(opponent, MOVE_REFRESH); }
     } SCENE {
-        MESSAGE("Wobbuffet used Spore!");
+        MESSAGE("Moonkey used Spore!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Wobbuffet fell asleep!");
-        MESSAGE("The opposing Wobbuffet used Sleep Talk!");
+        MESSAGE("The opposing Moonkey fell asleep!");
+        MESSAGE("The opposing Moonkey used Sleep Talk!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SLEEP_TALK, opponent);
-        MESSAGE("The opposing Wobbuffet used Refresh!");
+        MESSAGE("The opposing Moonkey used Refresh!");
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_REFRESH, player);
             STATUS_ICON(player, none: TRUE);

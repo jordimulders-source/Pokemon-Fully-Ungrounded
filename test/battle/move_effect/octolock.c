@@ -4,17 +4,17 @@
 SINGLE_BATTLE_TEST("Octolock decreases Defense and Sp. Def by at the end of the turn")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_OCTOLOCK); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_OCTOLOCK, player);
-        MESSAGE("The opposing Wobbuffet can no longer escape because of Octolock!");
+        MESSAGE("The opposing Moonkey can no longer escape because of Octolock!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Wobbuffet's Defense fell!");
+        MESSAGE("The opposing Moonkey's Defense fell!");
         NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Wobbuffet's Sp. Def fell!");
+        MESSAGE("The opposing Moonkey's Sp. Def fell!");
     }
 }
 
@@ -28,7 +28,7 @@ SINGLE_BATTLE_TEST("Octolock reduction is prevented by Clear Body, White Smoke a
     PARAMETRIZE { species = SPECIES_SOLGALEO; ability = ABILITY_FULL_METAL_BODY; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(species) { Ability(ability); }
     } WHEN {
         TURN { MOVE(player, MOVE_OCTOLOCK); }
@@ -71,7 +71,7 @@ SINGLE_BATTLE_TEST("Octolock reduction is prevented by Clear Body, White Smoke a
 SINGLE_BATTLE_TEST("Octolock Defense reduction is prevented by Big Pecks")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_PIDGEY) { Ability(ABILITY_BIG_PECKS); }
     } WHEN {
         TURN { MOVE(player, MOVE_OCTOLOCK); }
@@ -89,19 +89,19 @@ SINGLE_BATTLE_TEST("Octolock Defense reduction is prevented by Big Pecks")
 SINGLE_BATTLE_TEST("Octolock reduction is prevented by Clear Amulet")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_CLEAR_AMULET); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_CLEAR_AMULET); }
     } WHEN {
         TURN { MOVE(player, MOVE_OCTOLOCK); }
         TURN {}
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_OCTOLOCK, player);
-        MESSAGE("The opposing Wobbuffet can no longer escape because of Octolock!");
-        MESSAGE("The effects of the Clear Amulet held by the opposing Wobbuffet prevents its stats from being lowered!");
+        MESSAGE("The opposing Moonkey can no longer escape because of Octolock!");
+        MESSAGE("The effects of the Clear Amulet held by the opposing Moonkey prevents its stats from being lowered!");
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-            MESSAGE("The opposing Wobbuffet's Defense fell!");
-            MESSAGE("The opposing Wobbuffet's Sp. Def fell!");
+            MESSAGE("The opposing Moonkey's Defense fell!");
+            MESSAGE("The opposing Moonkey's Sp. Def fell!");
         }
     }
 }
@@ -111,8 +111,8 @@ SINGLE_BATTLE_TEST("Octolock will not decrease Defense and Sp. Def further then 
     u8 j;
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_OCTOLOCK); }
         for (j = 0; j < 6; j++)
@@ -120,14 +120,14 @@ SINGLE_BATTLE_TEST("Octolock will not decrease Defense and Sp. Def further then 
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_OCTOLOCK, player);
         for (j = 0; j < 5; j++) {
-            MESSAGE("The opposing Wobbuffet's Defense fell!");
-            MESSAGE("The opposing Wobbuffet's Sp. Def fell!");
+            MESSAGE("The opposing Moonkey's Defense fell!");
+            MESSAGE("The opposing Moonkey's Sp. Def fell!");
         }
-        MESSAGE("The opposing Wobbuffet's Defense won't go any lower!");
-        MESSAGE("The opposing Wobbuffet's Sp. Def won't go any lower!");
+        MESSAGE("The opposing Moonkey's Defense won't go any lower!");
+        MESSAGE("The opposing Moonkey's Sp. Def won't go any lower!");
         NONE_OF {
-            MESSAGE("The opposing Wobbuffet's Defense fell!");
-            MESSAGE("The opposing Wobbuffet's Sp. Def fell!");
+            MESSAGE("The opposing Moonkey's Defense fell!");
+            MESSAGE("The opposing Moonkey's Sp. Def fell!");
         }
     }
 }
@@ -135,23 +135,23 @@ SINGLE_BATTLE_TEST("Octolock will not decrease Defense and Sp. Def further then 
 SINGLE_BATTLE_TEST("Octolock ends after user that set the lock switches out")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_OCTOLOCK); }
         TURN { SWITCH(player, 1); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_OCTOLOCK, player);
-        MESSAGE("The opposing Wobbuffet can no longer escape because of Octolock!");
+        MESSAGE("The opposing Moonkey can no longer escape because of Octolock!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Wobbuffet's Defense fell!");
+        MESSAGE("The opposing Moonkey's Defense fell!");
         NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Wobbuffet's Sp. Def fell!");
+        MESSAGE("The opposing Moonkey's Sp. Def fell!");
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-            MESSAGE("The opposing Wobbuffet's Defense fell!");
-            MESSAGE("The opposing Wobbuffet's Sp. Def fell!");
+            MESSAGE("The opposing Moonkey's Defense fell!");
+            MESSAGE("The opposing Moonkey's Sp. Def fell!");
         }
 
     }
@@ -160,7 +160,7 @@ SINGLE_BATTLE_TEST("Octolock ends after user that set the lock switches out")
 SINGLE_BATTLE_TEST("Octolock stat drops are not reflected by Mirror Armor")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_CORVIKNIGHT) { Ability(ABILITY_MIRROR_ARMOR); }
     } WHEN {
         TURN { MOVE(player, MOVE_OCTOLOCK); }
@@ -181,8 +181,8 @@ SINGLE_BATTLE_TEST("Octolock stat drops are not reflected by Mirror Armor")
 SINGLE_BATTLE_TEST("Octolock stat drop is prevented by Mist")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_MIST); }
         TURN { MOVE(player, MOVE_OCTOLOCK); }
@@ -200,7 +200,7 @@ DOUBLE_BATTLE_TEST("Octolock stat drop is prevented by Flower Veil")
 {
     GIVEN {
         ASSUME(GetSpeciesType(SPECIES_CHIKORITA, 0) == TYPE_GRASS || GetSpeciesType(SPECIES_CHIKORITA, 1) == TYPE_GRASS);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_COMFEY) { Ability(ABILITY_FLOWER_VEIL); }
         OPPONENT(SPECIES_CHIKORITA);

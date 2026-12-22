@@ -5,8 +5,8 @@ SINGLE_BATTLE_TEST("Aegislash reverts to Shield Form upon fainting (start as Shi
 {
     GIVEN {
         PLAYER(SPECIES_AEGISLASH_SHIELD) { HP(1); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_GUST); SEND_OUT(player, 1); }
         TURN { USE_ITEM(player, ITEM_REVIVE, 0); }
@@ -15,8 +15,8 @@ SINGLE_BATTLE_TEST("Aegislash reverts to Shield Form upon fainting (start as Shi
         ANIMATION(ANIM_TYPE_MOVE, MOVE_GUST, opponent);
         HP_BAR(player);
         MESSAGE("Aegislash fainted!");
-        SEND_IN_MESSAGE("Wobbuffet");
-        SWITCH_OUT_MESSAGE("Wobbuffet")
+        SEND_IN_MESSAGE("Moonkey");
+        SWITCH_OUT_MESSAGE("Moonkey")
         SEND_IN_MESSAGE("Aegislash");
     } THEN {
         // We do not check gParties[B_TRAINER_PLAYER] data to avoid triggering FORM_CHANGE_END_BATTLE.
@@ -28,8 +28,8 @@ SINGLE_BATTLE_TEST("Aegislash reverts to Shield Form upon fainting (start as Bla
 {
     GIVEN {
         PLAYER(SPECIES_AEGISLASH_BLADE) { HP(1); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_GUST); SEND_OUT(player, 1); }
         TURN { USE_ITEM(player, ITEM_REVIVE, 0); }
@@ -38,8 +38,8 @@ SINGLE_BATTLE_TEST("Aegislash reverts to Shield Form upon fainting (start as Bla
         ANIMATION(ANIM_TYPE_MOVE, MOVE_GUST, opponent);
         HP_BAR(player);
         MESSAGE("Aegislash fainted!");
-        SEND_IN_MESSAGE("Wobbuffet");
-        SWITCH_OUT_MESSAGE("Wobbuffet")
+        SEND_IN_MESSAGE("Moonkey");
+        SWITCH_OUT_MESSAGE("Moonkey")
         SEND_IN_MESSAGE("Aegislash");
     } THEN {
         // We do not check gParties[B_TRAINER_PLAYER] data to avoid triggering FORM_CHANGE_END_BATTLE.
@@ -54,7 +54,7 @@ DOUBLE_BATTLE_TEST("Causing a Forecast or Flower Gift Pokémon to faint should n
     PARAMETRIZE { species = SPECIES_CHERRIM; }
     GIVEN {
         PLAYER(SPECIES_WYNAUT);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_VULPIX) { Ability(ABILITY_DROUGHT); }
         OPPONENT(species) { HP(1); }
     } WHEN {
@@ -80,8 +80,8 @@ SINGLE_BATTLE_TEST("Ogerpon reverts to the correct form upon fainting after tera
     PARAMETRIZE { species = SPECIES_OGERPON_CORNERSTONE; item = ITEM_CORNERSTONE_MASK; }
     GIVEN {
         PLAYER(species) { HP(1); Item(item); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {
             MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_TERA);
@@ -99,8 +99,8 @@ SINGLE_BATTLE_TEST("Terapagos reverts to the correct form upon fainting after te
 {
     GIVEN {
         PLAYER(SPECIES_TERAPAGOS_NORMAL) { HP(1); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {
             MOVE(player, MOVE_MEMENTO, gimmick: GIMMICK_TERA);

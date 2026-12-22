@@ -18,7 +18,7 @@ SINGLE_BATTLE_TEST("Hydrothermal makes rain boost Fire moves instead of weakenin
         ASSUME(GetMoveType(MOVE_EMBER) == TYPE_FIRE);
         ASSUME(GetMoveType(MOVE_WATER_GUN) == TYPE_WATER);
         PLAYER(SPECIES_VILEPLUME_REGIONAL) { Ability(ability); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(900); MaxHP(900); }
+        OPPONENT(SPECIES_MOONKEY) { HP(900); MaxHP(900); }
     } WHEN {
         TURN { MOVE(opponent, rain ? MOVE_RAIN_DANCE : MOVE_CELEBRATE); MOVE(player, move); }
     } SCENE {

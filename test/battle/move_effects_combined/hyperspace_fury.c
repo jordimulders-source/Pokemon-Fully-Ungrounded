@@ -12,7 +12,7 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Hyperspace Fury fails if used by a Pokémon other than Hoopa Unbound")
 {
     enum Species species;
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; }
+    PARAMETRIZE { species = SPECIES_MOONKEY; }
     PARAMETRIZE { species = SPECIES_HOOPA_CONFINED; }
     PARAMETRIZE { species = SPECIES_HOOPA_UNBOUND; }
 
@@ -31,9 +31,9 @@ SINGLE_BATTLE_TEST("Hyperspace Fury fails if used by a Pokémon other than Hoopa
             NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_HYPERSPACE_FURY, player);
             MESSAGE("But Hoopa can't use it the way it is now!");
             break;
-        case SPECIES_WOBBUFFET:
+        case SPECIES_MOONKEY:
             NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_HYPERSPACE_FURY, player);
-            MESSAGE("But Wobbuffet can't use the move!");
+            MESSAGE("But Moonkey can't use the move!");
             break;
         default:
             NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_HYPERSPACE_FURY, player);
@@ -46,7 +46,7 @@ DOUBLE_BATTLE_TEST("Hyperspace Fury hits the target through Protect and breaks i
 {
     GIVEN {
         PLAYER(SPECIES_HOOPA_UNBOUND);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_REGIROCK);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
@@ -79,7 +79,7 @@ DOUBLE_BATTLE_TEST("Hyperspace Fury breaks protection and lowers the user's Defe
 {
     GIVEN {
         PLAYER(SPECIES_HOOPA_UNBOUND);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_REGIROCK);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {

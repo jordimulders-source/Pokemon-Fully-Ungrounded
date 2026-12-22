@@ -5,7 +5,7 @@ SINGLE_BATTLE_TEST("Stall causes the user to move last in its priority bracket")
 {
     GIVEN {
         PLAYER(SPECIES_SABLEYE) { Speed(100); Ability(ABILITY_STALL); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         TURN {}
     } SCENE {
@@ -19,7 +19,7 @@ SINGLE_BATTLE_TEST("Stall causes the user to move last in its priority bracket (
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_TRICK_ROOM) == EFFECT_TRICK_ROOM);
         PLAYER(SPECIES_SABLEYE) { Speed(1); Ability(ABILITY_STALL); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); }
     } WHEN {
         TURN { MOVE(player, MOVE_TRICK_ROOM); }
         TURN {}
@@ -53,7 +53,7 @@ SINGLE_BATTLE_TEST("Stall and Lagging Tail action order depends on Speed")
     GIVEN {
         ASSUME(gItemsInfo[ITEM_LAGGING_TAIL].holdEffect == HOLD_EFFECT_LAGGING_TAIL);
         PLAYER(SPECIES_SABLEYE) { Speed(100); Ability(ABILITY_STALL); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(speed); Item(ITEM_LAGGING_TAIL); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(speed); Item(ITEM_LAGGING_TAIL); }
     } WHEN {
         TURN {}
     } SCENE {
@@ -81,7 +81,7 @@ SINGLE_BATTLE_TEST("Stall and Lagging Tail action order depends on Speed (Trick 
         ASSUME(GetMoveEffect(MOVE_TRICK_ROOM) == EFFECT_TRICK_ROOM);
         ASSUME(gItemsInfo[ITEM_LAGGING_TAIL].holdEffect == HOLD_EFFECT_LAGGING_TAIL);
         PLAYER(SPECIES_SABLEYE) { Speed(100); Ability(ABILITY_STALL); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(speed); Item(ITEM_LAGGING_TAIL); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(speed); Item(ITEM_LAGGING_TAIL); }
     } WHEN {
         TURN { MOVE(player, MOVE_TRICK_ROOM); }
         TURN {}
@@ -106,7 +106,7 @@ SINGLE_BATTLE_TEST("Stall user can move before faster battlers when Quick Claw a
     GIVEN {
         ASSUME(gItemsInfo[ITEM_QUICK_CLAW].holdEffect == HOLD_EFFECT_QUICK_CLAW);
         PLAYER(SPECIES_SABLEYE) { Speed(1); Ability(ABILITY_STALL); Item(ITEM_QUICK_CLAW); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); }
     } WHEN {
         TURN {}
     } SCENE {

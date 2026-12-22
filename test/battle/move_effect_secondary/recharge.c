@@ -9,15 +9,15 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Recharge moves make the user unable to attack for exactly one turn")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { }
-        OPPONENT(SPECIES_WOBBUFFET) { }
+        PLAYER(SPECIES_MOONKEY) { }
+        OPPONENT(SPECIES_MOONKEY) { }
     } WHEN {
         TURN { MOVE(player, MOVE_METEOR_ASSAULT); }
         TURN { SKIP_TURN(player); }
         TURN { MOVE(player, MOVE_TACKLE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_METEOR_ASSAULT, player);
-        MESSAGE("Wobbuffet must recharge!");
+        MESSAGE("Moonkey must recharge!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, player);
     }
 }
@@ -25,8 +25,8 @@ SINGLE_BATTLE_TEST("Recharge moves make the user unable to attack for exactly on
 SINGLE_BATTLE_TEST("Recharge moves don't timeout when all battlers are recharging")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { }
-        OPPONENT(SPECIES_WOBBUFFET) { }
+        PLAYER(SPECIES_MOONKEY) { }
+        OPPONENT(SPECIES_MOONKEY) { }
     } WHEN {
         TURN { MOVE(player, MOVE_METEOR_ASSAULT); MOVE(opponent, MOVE_METEOR_ASSAULT); }
     }
@@ -36,9 +36,9 @@ DOUBLE_BATTLE_TEST("Recharge moves don't timeout when all battlers are rechargin
 {
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { }
+        PLAYER(SPECIES_MOONKEY) { }
         PLAYER(SPECIES_WYNAUT) { }
-        OPPONENT(SPECIES_WOBBUFFET) { }
+        OPPONENT(SPECIES_MOONKEY) { }
         OPPONENT(SPECIES_WYNAUT) { }
     } WHEN {
         TURN {

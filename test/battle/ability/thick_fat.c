@@ -16,7 +16,7 @@ SINGLE_BATTLE_TEST("Thick Fat halves damage from fire and ice type moves", s16 d
     PARAMETRIZE { move = MOVE_EMBER; }
 
     GIVEN {
-        PLAYER (SPECIES_WOBBUFFET);
+        PLAYER (SPECIES_MOONKEY);
         OPPONENT (SPECIES_SNORLAX) { Ability(ABILITY_THICK_FAT); }
     }
     WHEN {

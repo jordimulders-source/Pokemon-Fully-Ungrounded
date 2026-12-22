@@ -64,10 +64,10 @@ DOUBLE_BATTLE_TEST("Dark Aura's effect doesn't stack multiple times")
 
     GIVEN {
         PLAYER(SPECIES_YVELTAL) { Ability(ABILITY_DARK_AURA); }
-        PLAYER(SPECIES_WOBBUFFET) { HP(9999); MaxHP(9999); }
+        PLAYER(SPECIES_MOONKEY) { HP(9999); MaxHP(9999); }
         PLAYER(SPECIES_YVELTAL) { Ability(ABILITY_DARK_AURA); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(9999); MaxHP(9999); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(9999); MaxHP(9999); }
+        OPPONENT(SPECIES_MOONKEY) { HP(9999); MaxHP(9999); }
+        OPPONENT(SPECIES_MOONKEY) { HP(9999); MaxHP(9999); }
     } WHEN {
         TURN {
             MOVE(playerLeft, MOVE_BITE, target:opponentLeft, secondaryEffect:FALSE);
@@ -90,7 +90,7 @@ DOUBLE_BATTLE_TEST("Dark Aura's effect doesn't stack multiple times")
         HP_BAR(playerLeft, captureDamage: &damage[2]);
 
         // Turn 2
-        SWITCH_OUT_MESSAGE("Wobbuffet");
+        SWITCH_OUT_MESSAGE("Moonkey");
         SEND_IN_MESSAGE("Yveltal");
 
         // Turn 3

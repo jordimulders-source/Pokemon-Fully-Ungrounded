@@ -16,7 +16,7 @@ SINGLE_BATTLE_TEST("Deep Sea Scale doubles Clamperl's Sp. Def", s16 damage)
     GIVEN {
         ASSUME(GetMoveCategory(MOVE_DRAGON_PULSE) == DAMAGE_CATEGORY_SPECIAL);
         ASSUME(GetMoveEffect(MOVE_DRAGON_PULSE) == EFFECT_HIT);
-        PLAYER(SPECIES_WOBBUFFET) { SpAttack(200); }
+        PLAYER(SPECIES_MOONKEY) { SpAttack(200); }
         OPPONENT(SPECIES_CLAMPERL) { SpDefense(100); Item(item); }
     } WHEN {
         TURN { MOVE(player, MOVE_DRAGON_PULSE); }
@@ -38,8 +38,8 @@ SINGLE_BATTLE_TEST("Deep Sea Scale does not reduce damage that targets Defense o
     PARAMETRIZE { item = ITEM_DEEP_SEA_SCALE; move = MOVE_SCRATCH;      species = SPECIES_CLAMPERL; }
     PARAMETRIZE { item = ITEM_NONE;           move = MOVE_PSYSHOCK;     species = SPECIES_CLAMPERL; }
     PARAMETRIZE { item = ITEM_DEEP_SEA_SCALE; move = MOVE_PSYSHOCK;     species = SPECIES_CLAMPERL; }
-    PARAMETRIZE { item = ITEM_NONE;           move = MOVE_DRAGON_PULSE; species = SPECIES_WOBBUFFET; }
-    PARAMETRIZE { item = ITEM_DEEP_SEA_SCALE; move = MOVE_DRAGON_PULSE; species = SPECIES_WOBBUFFET; }
+    PARAMETRIZE { item = ITEM_NONE;           move = MOVE_DRAGON_PULSE; species = SPECIES_MOONKEY; }
+    PARAMETRIZE { item = ITEM_DEEP_SEA_SCALE; move = MOVE_DRAGON_PULSE; species = SPECIES_MOONKEY; }
 
     GIVEN {
         ASSUME(GetMoveCategory(MOVE_SCRATCH) == DAMAGE_CATEGORY_PHYSICAL);
@@ -47,7 +47,7 @@ SINGLE_BATTLE_TEST("Deep Sea Scale does not reduce damage that targets Defense o
         ASSUME(GetMoveEffect(MOVE_PSYSHOCK) == EFFECT_PSYSHOCK);
         ASSUME(GetMoveCategory(MOVE_DRAGON_PULSE) == DAMAGE_CATEGORY_SPECIAL);
         ASSUME(GetMoveEffect(MOVE_DRAGON_PULSE) == EFFECT_HIT);
-        PLAYER(SPECIES_WOBBUFFET) { Attack(100); SpAttack(100); Moves(move); }
+        PLAYER(SPECIES_MOONKEY) { Attack(100); SpAttack(100); Moves(move); }
         OPPONENT(species) { Defense(200); SpDefense(200); Item(item); }
     } WHEN {
         TURN { MOVE(player, move); }

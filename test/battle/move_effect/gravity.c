@@ -14,7 +14,7 @@ DOUBLE_BATTLE_TEST("Gravity cancels Fly and Sky Drop if they are in the air")
 {
     u8 visibility;
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(100); }
+        PLAYER(SPECIES_MOONKEY) { Speed(100); }
         PLAYER(SPECIES_WYNAUT) { Speed(90); }
         OPPONENT(SPECIES_PIDGEY) { Speed(50); }
         OPPONENT(SPECIES_ROOKIDEE) { Speed(45); }
@@ -29,7 +29,7 @@ DOUBLE_BATTLE_TEST("Gravity cancels Fly and Sky Drop if they are in the air")
         MESSAGE("The opposing Rookidee used Fly!");
         MESSAGE("The opposing Rookidee flew up high!");
         // turn 2
-        MESSAGE("Wobbuffet used Gravity!");
+        MESSAGE("Moonkey used Gravity!");
         MESSAGE("Gravity intensified!");
         MESSAGE("The opposing Pidgey fell from the sky due to the gravity!");
         MESSAGE("The opposing Rookidee fell from the sky due to the gravity!");
@@ -71,10 +71,10 @@ AI_DOUBLE_BATTLE_TEST("AI uses Gravity")
 
     GIVEN {
         AI_FLAGS(aiFlags);
-        PLAYER(SPECIES_WOBBUFFET) { Item(foeItem); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_GRAVITY, MOVE_HEADBUTT, MOVE_TAUNT); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(move, MOVE_EARTH_POWER); Item(friendItem); }
+        PLAYER(SPECIES_MOONKEY) { Item(foeItem); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_GRAVITY, MOVE_HEADBUTT, MOVE_TAUNT); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(move, MOVE_EARTH_POWER); Item(friendItem); }
     } WHEN {
     if (move == MOVE_THUNDER || (foeItem == ITEM_AIR_BALLOON && friendItem != ITEM_AIR_BALLOON))
         TURN { EXPECT_MOVE(opponentLeft, MOVE_GRAVITY); }

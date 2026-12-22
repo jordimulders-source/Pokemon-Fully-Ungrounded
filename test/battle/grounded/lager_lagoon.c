@@ -9,15 +9,15 @@ SINGLE_BATTLE_TEST("Lager Lagoon confuses the target 50% of the time")
         ASSUME(MoveHasAdditionalEffect(MOVE_LAGER_LAGOON, MOVE_EFFECT_CONFUSION) == TRUE);
         ASSUME(GetMovePower(MOVE_LAGER_LAGOON) == 65);
         ASSUME(GetMoveType(MOVE_LAGER_LAGOON) == TYPE_WATER);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_LAGER_LAGOON); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_LAGER_LAGOON, player);
         HP_BAR(opponent);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_CONFUSION, opponent);
-        MESSAGE("The opposing Wobbuffet became confused!");
+        MESSAGE("The opposing Moonkey became confused!");
     }
 }
 
@@ -25,10 +25,10 @@ DOUBLE_BATTLE_TEST("Lager Lagoon hits both opponents and the user's partner")
 {
     GIVEN {
         ASSUME(GetMoveTarget(MOVE_LAGER_LAGOON) == TARGET_FOES_AND_ALLY);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_LAGER_LAGOON); }
     } SCENE {

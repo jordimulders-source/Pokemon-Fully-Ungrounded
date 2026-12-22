@@ -22,9 +22,9 @@ TO_DO_BATTLE_TEST("Baton Pass doesn't pass Disable's effect");
 DOUBLE_BATTLE_TEST("Disable works even if the target's last move failed")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN {
@@ -40,6 +40,6 @@ DOUBLE_BATTLE_TEST("Disable works even if the target's last move failed")
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SUCKER_PUNCH, opponentRight);
         MESSAGE("But it failed!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, playerLeft);
-        MESSAGE("The opposing Wobbuffet's Sucker Punch was disabled!");
+        MESSAGE("The opposing Moonkey's Sucker Punch was disabled!");
     }
 }

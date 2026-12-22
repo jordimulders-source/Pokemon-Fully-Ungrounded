@@ -9,9 +9,9 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Ceaseless Edge sets up hazards after hitting the target")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_CEASELESS_EDGE); }
         TURN { SWITCH(opponent, 1); }
@@ -20,17 +20,17 @@ SINGLE_BATTLE_TEST("Ceaseless Edge sets up hazards after hitting the target")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CEASELESS_EDGE, player);
         HP_BAR(opponent);
         MESSAGE("Spikes were scattered on the ground all around the opposing side!");
-        MESSAGE("2 sent out Wobbuffet!");
+        MESSAGE("2 sent out Moonkey!");
         HP_BAR(opponent, damage: maxHP / 8);
-        MESSAGE("The opposing Wobbuffet was hurt by the spikes!");
+        MESSAGE("The opposing Moonkey was hurt by the spikes!");
     }
 }
 
 SINGLE_BATTLE_TEST("Ceaseless Edge can set up to 3 layers of Spikes")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(player, MOVE_CEASELESS_EDGE); }
@@ -66,15 +66,15 @@ SINGLE_BATTLE_TEST("Ceaseless Edge can set up to 3 layers of Spikes")
 SINGLE_BATTLE_TEST("Ceaseless Edge fails to set up hazards if user faints")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_ROCKY_HELMET); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_ROCKY_HELMET); }
     } WHEN {
         TURN { MOVE(player, MOVE_CEASELESS_EDGE); SEND_OUT(player, 1); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CEASELESS_EDGE, player);
         HP_BAR(player);
-        MESSAGE("Wobbuffet was hurt by the opposing Wobbuffet's Rocky Helmet!");
+        MESSAGE("Moonkey was hurt by the opposing Moonkey's Rocky Helmet!");
         NOT MESSAGE("Spikes were scattered on the ground all around the opposing side!");
     }
 }
@@ -82,8 +82,8 @@ SINGLE_BATTLE_TEST("Ceaseless Edge fails to set up hazards if user faints")
 SINGLE_BATTLE_TEST("Ceaseless Edge does not set up hazards if target was not hit")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_PROTECT);  MOVE(player, MOVE_CEASELESS_EDGE); }
     } SCENE {
@@ -98,9 +98,9 @@ SINGLE_BATTLE_TEST("Ceaseless Edge does not set up hazards if target was not hit
 SINGLE_BATTLE_TEST("Ceaseless Edge will set up rocks if the target is behind a Substitute")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SUBSTITUTE); MOVE(opponent, MOVE_CEASELESS_EDGE); }
         TURN { SWITCH(player, 1); }

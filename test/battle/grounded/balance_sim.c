@@ -14,7 +14,7 @@ SINGLE_BATTLE_TEST("Balance sim: Galvanize Exploud gets STAB and 1.2x on Boombur
         ASSUME(GetSpeciesType(SPECIES_EXPLOUD, 0) == TYPE_STEEL);
         ASSUME(GetSpeciesType(SPECIES_EXPLOUD, 1) == TYPE_ELECTRIC);
         PLAYER(SPECIES_EXPLOUD) { Ability(ability); SpAttack(300); Moves(MOVE_BOOMBURST); }
-        OPPONENT(SPECIES_WOBBUFFET) { SpDefense(200); HP(1000); MaxHP(1000); Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { SpDefense(200); HP(1000); MaxHP(1000); Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_BOOMBURST, WITH_RNG(RNG_DAMAGE_MODIFIER, 0)); }
     } SCENE {
@@ -30,7 +30,7 @@ SINGLE_BATTLE_TEST("Balance sim: Pollen Season Ribombee's Bug Buzz in Pollen Haz
     s16 damage;
     GIVEN {
         PLAYER(SPECIES_RIBOMBEE) { Ability(ABILITY_POLLEN_SEASON); SpAttack(250); Moves(MOVE_BUG_BUZZ); }
-        OPPONENT(SPECIES_WOBBUFFET) { SpDefense(200); HP(1000); MaxHP(1000); Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { SpDefense(200); HP(1000); MaxHP(1000); Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_BUG_BUZZ, WITH_RNG(RNG_DAMAGE_MODIFIER, 0)); }
     } SCENE {
@@ -46,7 +46,7 @@ SINGLE_BATTLE_TEST("Balance sim: Air Pollution Weezing's Sludge Bomb in Acid Rai
     s16 damage;
     GIVEN {
         PLAYER(SPECIES_WEEZING) { Ability(ABILITY_AIR_POLLUTION); SpAttack(200); Moves(MOVE_SLUDGE_BOMB); }
-        OPPONENT(SPECIES_WOBBUFFET) { SpDefense(200); HP(1000); MaxHP(1000); Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { SpDefense(200); HP(1000); MaxHP(1000); Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_SLUDGE_BOMB, WITH_RNG(RNG_DAMAGE_MODIFIER, 0)); }
     } SCENE {

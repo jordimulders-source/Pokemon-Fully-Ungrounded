@@ -14,7 +14,7 @@ SINGLE_BATTLE_TEST("Glitzy Glow sets up Light Screen if it was successful")
 
     GIVEN {
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {
             MOVE(opponent, MOVE_SAND_ATTACK);

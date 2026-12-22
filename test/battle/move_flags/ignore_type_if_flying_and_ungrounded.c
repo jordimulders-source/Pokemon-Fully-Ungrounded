@@ -8,7 +8,7 @@ SINGLE_BATTLE_TEST("Thousand Arrows does neutral damage to non-grounded Flying t
     PARAMETRIZE { pokemon = SPECIES_SCYTHER; }
     GIVEN {
         ASSUME(MoveIgnoresTypeIfFlyingAndUngrounded(MOVE_THOUSAND_ARROWS) == TRUE);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(pokemon);
     } WHEN {
         TURN { MOVE(player, MOVE_THOUSAND_ARROWS); }
@@ -24,7 +24,7 @@ SINGLE_BATTLE_TEST("Thousand Arrows does neutral damage to non-grounded Flying t
         }
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
         MESSAGE("Congratulations, 1!");
-        MESSAGE("Wobbuffet used Thousand Arrows!");
+        MESSAGE("Moonkey used Thousand Arrows!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_THOUSAND_ARROWS, player);
         if (pokemon == SPECIES_SKARMORY)
         {

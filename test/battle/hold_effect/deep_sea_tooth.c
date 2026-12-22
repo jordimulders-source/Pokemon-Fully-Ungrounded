@@ -16,7 +16,7 @@ SINGLE_BATTLE_TEST("Deep Sea Tooth doubles Clamperl's special damage", s16 damag
     GIVEN {
         ASSUME(GetMoveCategory(MOVE_WATER_GUN) == DAMAGE_CATEGORY_SPECIAL);
         PLAYER(SPECIES_CLAMPERL) { SpAttack(100); Item(item); }
-        OPPONENT(SPECIES_WOBBUFFET) { SpDefense(200); }
+        OPPONENT(SPECIES_MOONKEY) { SpDefense(200); }
     } WHEN {
         TURN { MOVE(player, MOVE_WATER_GUN); }
     } SCENE {
@@ -35,14 +35,14 @@ SINGLE_BATTLE_TEST("Deep Sea Tooth does not boost physical moves or non-Clamperl
 
     PARAMETRIZE { item = ITEM_NONE;           move = MOVE_SCRATCH;   species = SPECIES_CLAMPERL; }
     PARAMETRIZE { item = ITEM_DEEP_SEA_TOOTH; move = MOVE_SCRATCH;   species = SPECIES_CLAMPERL; }
-    PARAMETRIZE { item = ITEM_NONE;           move = MOVE_WATER_GUN; species = SPECIES_WOBBUFFET; }
-    PARAMETRIZE { item = ITEM_DEEP_SEA_TOOTH; move = MOVE_WATER_GUN; species = SPECIES_WOBBUFFET; }
+    PARAMETRIZE { item = ITEM_NONE;           move = MOVE_WATER_GUN; species = SPECIES_MOONKEY; }
+    PARAMETRIZE { item = ITEM_DEEP_SEA_TOOTH; move = MOVE_WATER_GUN; species = SPECIES_MOONKEY; }
 
     GIVEN {
         ASSUME(GetMoveCategory(MOVE_SCRATCH) == DAMAGE_CATEGORY_PHYSICAL);
         ASSUME(GetMoveCategory(MOVE_WATER_GUN) == DAMAGE_CATEGORY_SPECIAL);
         PLAYER(species) { Attack(100); SpAttack(100); Item(item); Moves(move); }
-        OPPONENT(SPECIES_WOBBUFFET) { Defense(200); SpDefense(200); }
+        OPPONENT(SPECIES_MOONKEY) { Defense(200); SpDefense(200); }
     } WHEN {
         TURN { MOVE(player, move); }
     } SCENE {

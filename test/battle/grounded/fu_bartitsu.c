@@ -11,7 +11,7 @@ SINGLE_BATTLE_TEST("Bartitsu uses the higher Attack of the user and the target",
     PARAMETRIZE { atkFoe = 200; }
     GIVEN {
         PLAYER(SPECIES_MR_PRIME) { Attack(100); Ability(ABILITY_FILTER); }
-        OPPONENT(SPECIES_WOBBUFFET) { Attack(atkFoe); }
+        OPPONENT(SPECIES_MOONKEY) { Attack(atkFoe); }
     } WHEN {
         TURN { MOVE(player, MOVE_BARTITSU); }
     } SCENE {
@@ -30,7 +30,7 @@ SINGLE_BATTLE_TEST("Bartitsu counts the Attack boosts of whoever is stronger", s
     PARAMETRIZE { move = MOVE_SWORDS_DANCE; }
     GIVEN {
         PLAYER(SPECIES_MR_PRIME) { Attack(100); Speed(1); Ability(ABILITY_FILTER); }
-        OPPONENT(SPECIES_WOBBUFFET) { Attack(80); Speed(2); }
+        OPPONENT(SPECIES_MOONKEY) { Attack(80); Speed(2); }
     } WHEN {
         TURN { MOVE(opponent, move); MOVE(player, MOVE_BARTITSU); }
     } SCENE {

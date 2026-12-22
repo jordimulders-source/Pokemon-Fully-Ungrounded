@@ -10,7 +10,7 @@ SINGLE_BATTLE_TEST("No Guard makes opposing status moves hit")
         ASSUME(GetMoveAccuracy(MOVE_SCREECH) < 100);
         ASSUME_STAT_CHANGE(MOVE_SCREECH, defense: -2);
         PLAYER(SPECIES_MACHAMP) { Ability(ABILITY_NO_GUARD); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SCREECH); }
     } SCENE {

@@ -11,8 +11,8 @@ SINGLE_BATTLE_TEST("Blunder Policy raises the users speed by 2 stages if the use
     PASSES_RANDOMLY(3, 10, RNG_ACCURACY);
     GIVEN {
         ASSUME(GetMoveAccuracy(MOVE_FOCUS_BLAST) == 70);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_BLUNDER_POLICY); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_BLUNDER_POLICY); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FOCUS_BLAST); }
     } SCENE {
@@ -30,7 +30,7 @@ SINGLE_BATTLE_TEST("Blunder Policy will never trigger if the move fails due to a
     PASSES_RANDOMLY(10, 10, RNG_ACCURACY);
     GIVEN {
         ASSUME(GetMoveAccuracy(MOVE_FOCUS_BLAST) == 70);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_BLUNDER_POLICY); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_BLUNDER_POLICY); }
         OPPONENT(SPECIES_GASTLY);
     } WHEN {
         TURN { MOVE(player, MOVE_FOCUS_BLAST); }
@@ -50,8 +50,8 @@ SINGLE_BATTLE_TEST("Blunder Policy will never trigger if the move fails due to P
     PASSES_RANDOMLY(10, 10, RNG_ACCURACY);
     GIVEN {
         ASSUME(GetMoveAccuracy(MOVE_FOCUS_BLAST) == 70);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_BLUNDER_POLICY); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_BLUNDER_POLICY); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_PROTECT); MOVE(player, MOVE_FOCUS_BLAST); }
     } SCENE {
@@ -72,8 +72,8 @@ SINGLE_BATTLE_TEST("Blunder Policy will never trigger if an OHKO move fails")
     GIVEN {
         ASSUME(GetMoveAccuracy(MOVE_FISSURE) == 30);
         ASSUME(GetMoveEffect(MOVE_FISSURE) == EFFECT_OHKO);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_BLUNDER_POLICY); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_BLUNDER_POLICY); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FISSURE); }
     } SCENE {
@@ -91,8 +91,8 @@ SINGLE_BATTLE_TEST("Blunder Policy will never trigger if the move misses due to 
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_FLY) == EFFECT_SEMI_INVULNERABLE);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_BLUNDER_POLICY); Speed(5); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(10); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_BLUNDER_POLICY); Speed(5); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(10); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_FLY); MOVE(player, MOVE_SCRATCH); }
     } SCENE {
@@ -114,8 +114,8 @@ SINGLE_BATTLE_TEST("Blunder Policy state is cleared between actions if it could 
         ASSUME(GetMoveAccuracy(MOVE_FOCUS_BLAST) == 70);
         ASSUME_STAT_CHANGE(MOVE_AGILITY, speed: +2);
         ASSUME(GetMoveEffect(MOVE_CURSE) == EFFECT_CURSE);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_BLUNDER_POLICY); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_BLUNDER_POLICY); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_AGILITY); }
         TURN { MOVE(player, MOVE_AGILITY); }
@@ -143,8 +143,8 @@ SINGLE_BATTLE_TEST("Blunder Policy activates if the first strike of Triple Kick 
     GIVEN {
         ASSUME(GetMoveAccuracy(MOVE_TRIPLE_KICK) == 90);
         ASSUME(GetMoveEffect(MOVE_TRIPLE_KICK) == EFFECT_TRIPLE_KICK);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_BLUNDER_POLICY); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_BLUNDER_POLICY); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_TRIPLE_KICK); }
     } SCENE {
@@ -186,8 +186,8 @@ SINGLE_BATTLE_TEST("Blunder Policy activates if the first strike of Population B
     GIVEN {
         ASSUME(GetMoveAccuracy(MOVE_POPULATION_BOMB) == 90);
         ASSUME(GetMoveEffect(MOVE_POPULATION_BOMB) == EFFECT_POPULATION_BOMB);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_BLUNDER_POLICY); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_BLUNDER_POLICY); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_POPULATION_BOMB); }
     } SCENE {
@@ -235,10 +235,10 @@ DOUBLE_BATTLE_TEST("Blunder Policy activates for Dragon Darts if one target miss
         ASSUME(GetMoveAccuracy(MOVE_DRAGON_DARTS) == 100);
         ASSUME(GetMoveTarget(MOVE_DRAGON_DARTS) == TARGET_SMART);
         ASSUME(GetItemHoldEffect(ITEM_BRIGHT_POWDER) == HOLD_EFFECT_EVASION_UP);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_BLUNDER_POLICY); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(itemLeft); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(itemRight); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_BLUNDER_POLICY); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(itemLeft); }
+        OPPONENT(SPECIES_MOONKEY) { Item(itemRight); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_DRAGON_DARTS, target: chosenTarget, hit: FALSE); }
     } SCENE {

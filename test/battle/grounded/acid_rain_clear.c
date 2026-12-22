@@ -6,7 +6,7 @@ SINGLE_BATTLE_TEST("Tailwind blows away Acid Rain")
 {
     GIVEN {
         PLAYER(SPECIES_PIDGEOT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_ACID_RAIN); MOVE(player, MOVE_TAILWIND); }
     } SCENE {
@@ -20,8 +20,8 @@ SINGLE_BATTLE_TEST("Tailwind blows away Acid Rain")
 SINGLE_BATTLE_TEST("Purify neutralizes Acid Rain even without a status to cure")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_ACID_RAIN); MOVE(player, MOVE_PURIFY); }
     } SCENE {

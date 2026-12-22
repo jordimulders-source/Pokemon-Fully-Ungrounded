@@ -36,7 +36,7 @@ SINGLE_BATTLE_TEST("Magic Coat prints the correct message when bouncing back a m
 SINGLE_BATTLE_TEST("Magic Coat fails if user moves last")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(5); }
+        PLAYER(SPECIES_MOONKEY) { Speed(5); }
         OPPONENT(SPECIES_WYNAUT) { Speed(10); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_MAGIC_COAT); }
@@ -49,9 +49,9 @@ SINGLE_BATTLE_TEST("Magic Coat fails if user moves last")
 DOUBLE_BATTLE_TEST("Magic Coat fails when the only slower battler is a fainted ally")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(5); }
+        PLAYER(SPECIES_MOONKEY) { Speed(5); }
         PLAYER(SPECIES_WYNAUT) { HP(1); Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(20); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(20); }
         OPPONENT(SPECIES_WYNAUT) { Speed(10); }
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_SCRATCH, target: playerRight); }
@@ -78,9 +78,9 @@ DOUBLE_BATTLE_TEST("Magic Coat reflects hazards regardless of the user's positio
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_SPIKES) == EFFECT_SPIKES);
         ASSUME(GetMoveEffect(MOVE_STEALTH_ROCK) == EFFECT_STEALTH_ROCK);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(coatUser, MOVE_MAGIC_COAT); MOVE(opponentRight, MOVE_STEALTH_ROCK); MOVE(opponentLeft, MOVE_SPIKES); }
@@ -108,9 +108,9 @@ DOUBLE_BATTLE_TEST("Magic Coat activates on the fastest opposing mon for hazard 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_SPIKES) == EFFECT_SPIKES);
         ASSUME(GetMoveEffect(MOVE_STEALTH_ROCK) == EFFECT_STEALTH_ROCK);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(speedPlayerLeft); }
+        PLAYER(SPECIES_MOONKEY) { Speed(speedPlayerLeft); }
         PLAYER(SPECIES_WYNAUT) { Speed(speedPlayerRight); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(3); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(3); }
         OPPONENT(SPECIES_WYNAUT) { Speed(4); }
     } WHEN {
         TURN {

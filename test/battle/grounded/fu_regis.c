@@ -12,13 +12,13 @@ SINGLE_BATTLE_TEST("Maelstrom traps attackers that make contact in a vortex")
         ASSUME(MoveMakesContact(MOVE_SCRATCH));
         ASSUME(!MoveMakesContact(MOVE_SWIFT));
         PLAYER(SPECIES_REGIAQUA) { Ability(ABILITY_MAELSTROM); }
-        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(400); HP(400); }
+        OPPONENT(SPECIES_MOONKEY) { MaxHP(400); HP(400); }
     } WHEN {
         TURN { MOVE(opponent, move); }
     } SCENE {
         if (move == MOVE_SCRATCH) {
             ABILITY_POPUP(player, ABILITY_MAELSTROM);
-            MESSAGE("The opposing Wobbuffet became trapped in the vortex!");
+            MESSAGE("The opposing Moonkey became trapped in the vortex!");
             HP_BAR(opponent, damage: 50);
         } else {
             NOT ABILITY_POPUP(player, ABILITY_MAELSTROM);
@@ -32,7 +32,7 @@ SINGLE_BATTLE_TEST("Maelstrom does not activate on an already trapped foe")
 {
     GIVEN {
         PLAYER(SPECIES_REGIAQUA) { Ability(ABILITY_MAELSTROM); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_WHIRLPOOL); MOVE(opponent, MOVE_SCRATCH); }
     } SCENE {
@@ -66,7 +66,7 @@ SINGLE_BATTLE_TEST("Crush Depth always lowers Defense")
 {
     GIVEN {
         PLAYER(SPECIES_REGIAQUA);
-        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(999); HP(999); }
+        OPPONENT(SPECIES_MOONKEY) { MaxHP(999); HP(999); }
     } WHEN {
         TURN { MOVE(player, MOVE_CRUSH_DEPTH); }
     } SCENE {
@@ -82,7 +82,7 @@ SINGLE_BATTLE_TEST("Alignment hits two turns after it is used")
 {
     GIVEN {
         PLAYER(SPECIES_REGICOSMO);
-        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(999); HP(999); }
+        OPPONENT(SPECIES_MOONKEY) { MaxHP(999); HP(999); }
     } WHEN {
         TURN { MOVE(player, MOVE_ALIGNMENT); }
         TURN { }

@@ -28,8 +28,8 @@ SINGLE_BATTLE_TEST("Screen-breaking moves do not announce expiration again on la
     PARAMETRIZE { screen = MOVE_AURORA_VEIL; move = MOVE_RAGING_BULL; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SNOWSCAPE); MOVE(opponent, screen); }
         TURN { MOVE(player, move); }
@@ -59,8 +59,8 @@ SINGLE_BATTLE_TEST("Screen-breaking moves do not announce Reflect when breaking 
     PARAMETRIZE { move = MOVE_RAGING_BULL; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_REFLECT); MOVE(player, move); }
         TURN { MOVE(opponent, MOVE_LIGHT_SCREEN); MOVE(player, move); }
@@ -93,8 +93,8 @@ SINGLE_BATTLE_TEST("Brick Break, Psychic Fangs, and Raging Bull remove Light Scr
     PARAMETRIZE { move = MOVE_AURORA_VEIL;  breakingMove = MOVE_RAGING_BULL; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SNOWSCAPE); }
         TURN { MOVE(opponent, move); MOVE(player, breakingMove); }
@@ -134,7 +134,7 @@ SINGLE_BATTLE_TEST("Brick Break, Psychic Fangs, and Raging Bull don't remove Lig
     PARAMETRIZE { move = MOVE_AURORA_VEIL;  breakingMove = MOVE_RAGING_BULL; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_SABLEYE);
     } WHEN {
         TURN { MOVE(player, MOVE_SNOWSCAPE); }
@@ -177,8 +177,8 @@ SINGLE_BATTLE_TEST("Brick Break, Psychic Fangs, and Raging Bull don't remove Lig
     PARAMETRIZE { move = MOVE_AURORA_VEIL;  breakingMove = MOVE_RAGING_BULL; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SNOWSCAPE); MOVE(opponent, move); }
         TURN { MOVE(player, breakingMove); MOVE(opponent, MOVE_PROTECT); }
@@ -221,8 +221,8 @@ SINGLE_BATTLE_TEST("Brick Break, Psychic Fangs, and Raging Bull don't remove Lig
     PARAMETRIZE { move = MOVE_AURORA_VEIL;  breakingMove = MOVE_RAGING_BULL; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_BRIGHT_POWDER); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_BRIGHT_POWDER); }
     } WHEN {
         TURN { MOVE(player, MOVE_SNOWSCAPE); MOVE(opponent, move); }
         TURN { MOVE(player, breakingMove, hit: FALSE); }
@@ -264,10 +264,10 @@ DOUBLE_BATTLE_TEST("Brick Break, Psychic Fangs, and Raging Bull can remove Light
     PARAMETRIZE { move = MOVE_AURORA_VEIL;  breakingMove = MOVE_RAGING_BULL; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {
             MOVE(opponentLeft, MOVE_SNOWSCAPE);
@@ -303,8 +303,8 @@ SINGLE_BATTLE_TEST("Brick Break, Psychic Fangs, and Raging Bull can remove scree
     PARAMETRIZE { move = MOVE_RAGING_BULL; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_REFLECT); }
         TURN { MOVE(player, MOVE_SUBSTITUTE); MOVE(opponent, move); }
@@ -326,7 +326,7 @@ SINGLE_BATTLE_TEST("Brick Break, Psychic Fangs, and Raging Bull remove screens i
     PARAMETRIZE { move = MOVE_RAGING_BULL; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_NINETALES_ALOLA) Ability(ABILITY_SNOW_WARNING);
     } WHEN {
         TURN { MOVE(opponent, MOVE_REFLECT); MOVE(player, MOVE_CELEBRATE); }

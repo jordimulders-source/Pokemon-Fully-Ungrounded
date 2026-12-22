@@ -8,10 +8,10 @@ AI_DOUBLE_BATTLE_TEST("Combo Attack: Round will not be incentivised on lower bat
         ASSUME(GetMoveEffect(MOVE_ROUND) == EFFECT_ROUND);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_POWERFUL_STATUS);
         TIE_BREAK_TARGET(TARGET_TIE_LO,0);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(6); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(5); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_ROUND, MOVE_TRI_ATTACK); Speed(4); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_ROUND, MOVE_TAILWIND); Speed(3); }
+        PLAYER(SPECIES_MOONKEY) { Speed(6); }
+        PLAYER(SPECIES_MOONKEY) { Speed(5); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_ROUND, MOVE_TRI_ATTACK); Speed(4); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_ROUND, MOVE_TAILWIND); Speed(3); }
     } WHEN {
         TURN {
             EXPECT_MOVE(opponentLeft, MOVE_TRI_ATTACK, target:playerLeft);
@@ -30,10 +30,10 @@ AI_DOUBLE_BATTLE_TEST("Combo Attack: Round is incentivised over higher damaging 
         ASSUME(GetMoveEffect(MOVE_ROUND) == EFFECT_ROUND);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
         TIE_BREAK_TARGET(TARGET_TIE_LO,0);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_ROUND, MOVE_TRI_ATTACK); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_ROUND, MOVE_TRI_ATTACK); }
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_ROUND, MOVE_TRI_ATTACK); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_ROUND, MOVE_TRI_ATTACK); }
     } WHEN {
         TURN {
             EXPECT_MOVE(opponentLeft, MOVE_ROUND, target:playerLeft);
@@ -54,10 +54,10 @@ AI_DOUBLE_BATTLE_TEST("Combo Attack: Round is not disincentivised due to partner
         ASSUME(GetMoveEffect(MOVE_ROUND) == EFFECT_ROUND);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
         TIE_BREAK_TARGET(TARGET_TIE_LO,0);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(2); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_ROUND, MOVE_SCRATCH); Speed(4); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_SCRATCH); Speed(3); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(2); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_ROUND, MOVE_SCRATCH); Speed(4); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_SCRATCH); Speed(3); }
     } WHEN {
         TURN {
             EXPECT_MOVE(opponentLeft, MOVE_ROUND, target:playerLeft);
@@ -84,8 +84,8 @@ AI_DOUBLE_BATTLE_TEST("Combo Attack: Fusion moves are only incentivised when par
         ASSUME(GetMoveEffect(MOVE_FUSION_BOLT) == EFFECT_FUSION_COMBO);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
         TIE_BREAK_TARGET(TARGET_TIE_LO,0);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(playerLeftSpeed); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(playerRightSpeed); }
+        PLAYER(SPECIES_MOONKEY) { Speed(playerLeftSpeed); }
+        PLAYER(SPECIES_MOONKEY) { Speed(playerRightSpeed); }
         OPPONENT(SPECIES_RESHIRAM) { Speed(opponentLeftSpeed); Moves(MOVE_FUSION_FLARE, MOVE_FLAMETHROWER); }
         OPPONENT(SPECIES_ZEKROM) { Speed(opponentRightSpeed); Moves(MOVE_FUSION_BOLT); }
     } WHEN {

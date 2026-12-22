@@ -9,14 +9,14 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Torment prevents consecutive move uses")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_SPLASH, MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_SPLASH, MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_TORMENT); MOVE(opponent, MOVE_SPLASH); }
         TURN { MOVE(opponent, MOVE_SPLASH, allowed: FALSE); MOVE(opponent, MOVE_CELEBRATE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TORMENT, player);
-        MESSAGE("The opposing Wobbuffet was subjected to torment!");
+        MESSAGE("The opposing Moonkey was subjected to torment!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPLASH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
     }
@@ -25,8 +25,8 @@ SINGLE_BATTLE_TEST("Torment prevents consecutive move uses")
 SINGLE_BATTLE_TEST("Torment forces Struggle if the only move is prevented")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_SPLASH); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_SPLASH); }
     } WHEN {
         TURN { MOVE(player, MOVE_TORMENT); MOVE(opponent, MOVE_SPLASH); }
         TURN { MOVE(opponent, MOVE_SPLASH, allowed: FALSE); }
@@ -39,8 +39,8 @@ SINGLE_BATTLE_TEST("Torment forces Struggle if the only move is prevented")
 SINGLE_BATTLE_TEST("Torment allows non-consecutive move uses")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_TORMENT); MOVE(opponent, MOVE_SPLASH); }
         TURN { MOVE(opponent, MOVE_CELEBRATE); }
@@ -55,9 +55,9 @@ SINGLE_BATTLE_TEST("Torment allows non-consecutive move uses")
 DOUBLE_BATTLE_TEST("Torment works even if the target's last move failed")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_SUCKER_PUNCH); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_SUCKER_PUNCH); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN {
@@ -76,6 +76,6 @@ DOUBLE_BATTLE_TEST("Torment works even if the target's last move failed")
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SUCKER_PUNCH, opponentRight);
         MESSAGE("But it failed!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TORMENT, playerLeft);
-        MESSAGE("The opposing Wobbuffet was subjected to torment!");
+        MESSAGE("The opposing Moonkey was subjected to torment!");
     }
 }

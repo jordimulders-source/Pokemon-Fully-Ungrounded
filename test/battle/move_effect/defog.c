@@ -23,14 +23,14 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Defog lowers evasiveness by 1 stage")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_DEFOG); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DEFOG, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Wobbuffet's evasiveness fell!");
+        MESSAGE("The opposing Moonkey's evasiveness fell!");
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_EVASION], DEFAULT_STAT_STAGE - 1);
     }
@@ -39,7 +39,7 @@ SINGLE_BATTLE_TEST("Defog lowers evasiveness by 1 stage")
 SINGLE_BATTLE_TEST("Defog fails if target has minimum evasion stat change")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_NUMEL) { Ability(ABILITY_SIMPLE); }
     } WHEN {
         TURN { MOVE(player, MOVE_DEFOG); }
@@ -65,16 +65,16 @@ SINGLE_BATTLE_TEST("Defog lowers evasiveness of target behind Substitute (Gen4)"
     KNOWN_FAILING;
     GIVEN {
         WITH_CONFIG(B_DEFOG_EFFECT_CLEARING, GEN_4);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(4); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(5); }
+        PLAYER(SPECIES_MOONKEY) { Speed(4); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SUBSTITUTE); MOVE(player, MOVE_DEFOG); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Substitute!");
+        MESSAGE("The opposing Moonkey used Substitute!");
         NOT MESSAGE("But it failed!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DEFOG, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Wobbuffet's evasiveness fell!");
+        MESSAGE("The opposing Moonkey's evasiveness fell!");
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_EVASION], DEFAULT_STAT_STAGE - 1);
     }
@@ -85,18 +85,18 @@ SINGLE_BATTLE_TEST("Defog fails if target has minimum evasion stat change behind
     KNOWN_FAILING;
     GIVEN {
         WITH_CONFIG(B_DEFOG_EFFECT_CLEARING, GEN_4);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(4); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(5); Ability(ABILITY_SIMPLE); }
+        PLAYER(SPECIES_MOONKEY) { Speed(4); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); Ability(ABILITY_SIMPLE); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SUBSTITUTE); MOVE(player, MOVE_DEFOG); }
         TURN { MOVE(player, MOVE_DEFOG); }
         TURN { MOVE(player, MOVE_DEFOG); }
         TURN { MOVE(player, MOVE_DEFOG); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Substitute!");
+        MESSAGE("The opposing Moonkey used Substitute!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DEFOG, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Wobbuffet's evasiveness harshly fell!");
+        MESSAGE("The opposing Moonkey's evasiveness harshly fell!");
         MESSAGE("But it failed!");
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_EVASION], DEFAULT_STAT_STAGE - 6);
@@ -112,27 +112,27 @@ SINGLE_BATTLE_TEST("Defog does not lower evasiveness if target behind Substitute
 
     GIVEN {
         WITH_CONFIG(B_DEFOG_EFFECT_CLEARING, GEN_5);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(4); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(5); }
+        PLAYER(SPECIES_MOONKEY) { Speed(4); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); }
     } WHEN {
         TURN { MOVE(opponent, move); }
         TURN { MOVE(opponent, MOVE_SUBSTITUTE); MOVE(player, MOVE_DEFOG); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Substitute!");
+        MESSAGE("The opposing Moonkey used Substitute!");
         if (move == MOVE_CELEBRATE)
         {
             MESSAGE("But it failed!");
             NONE_OF {
                 ANIMATION(ANIM_TYPE_MOVE, MOVE_DEFOG, player);
                 ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-                MESSAGE("The opposing Wobbuffet's evasiveness fell!");
+                MESSAGE("The opposing Moonkey's evasiveness fell!");
             }
         }
         else
         {
             NONE_OF {
                 ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-                MESSAGE("The opposing Wobbuffet's evasiveness fell!");
+                MESSAGE("The opposing Moonkey's evasiveness fell!");
             }
         }
     } THEN {
@@ -147,10 +147,10 @@ DOUBLE_BATTLE_TEST("Defog doesn't remove Reflect or Light Screen from the user's
     PARAMETRIZE { move = MOVE_DEFOG; }
     PARAMETRIZE { move = MOVE_CELEBRATE; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(4); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(3); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(2); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(4); }
+        PLAYER(SPECIES_MOONKEY) { Speed(3); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(2); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_REFLECT); MOVE(playerRight, MOVE_LIGHT_SCREEN); }
         TURN { MOVE(playerLeft, move, target: opponentLeft); }
@@ -180,10 +180,10 @@ DOUBLE_BATTLE_TEST("Defog removes Reflect and Light Screen from target's side", 
     PARAMETRIZE { move = MOVE_DEFOG; }
     PARAMETRIZE { move = MOVE_CELEBRATE; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(4); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(3); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(2); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(4); }
+        PLAYER(SPECIES_MOONKEY) { Speed(3); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(2); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_REFLECT); MOVE(opponentRight, MOVE_LIGHT_SCREEN); }
         TURN { MOVE(playerLeft, move, target: opponentLeft); }
@@ -213,10 +213,10 @@ DOUBLE_BATTLE_TEST("Defog doesn't remove Mist or Safeguard from the user's side"
     PARAMETRIZE { move = MOVE_DEFOG; }
     PARAMETRIZE { move = MOVE_CELEBRATE; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(4); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(3); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(2); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(4); }
+        PLAYER(SPECIES_MOONKEY) { Speed(3); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(2); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_MIST); MOVE(playerRight, MOVE_SAFEGUARD); }
         TURN { MOVE(playerLeft, move, target: opponentLeft); }
@@ -229,11 +229,11 @@ DOUBLE_BATTLE_TEST("Defog doesn't remove Mist or Safeguard from the user's side"
             MESSAGE("Your side's Mist wore off!");
             MESSAGE("Your side's Safeguard wore off!");
         }
-        MESSAGE("The opposing Wobbuffet used Screech!");
-        MESSAGE("Wobbuffet is protected by the mist!");
+        MESSAGE("The opposing Moonkey used Screech!");
+        MESSAGE("Moonkey is protected by the mist!");
         NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
-        MESSAGE("The opposing Wobbuffet used Toxic!");
-        MESSAGE("Wobbuffet is protected by Safeguard!");
+        MESSAGE("The opposing Moonkey used Toxic!");
+        MESSAGE("Moonkey is protected by Safeguard!");
         NOT STATUS_ICON(playerRight, badPoison: TRUE);
     }
 }
@@ -245,10 +245,10 @@ DOUBLE_BATTLE_TEST("Defog removes Mist and Safeguard from target's side")
     PARAMETRIZE { move = MOVE_DEFOG; }
     PARAMETRIZE { move = MOVE_CELEBRATE; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(4); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(3); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(2); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(4); }
+        PLAYER(SPECIES_MOONKEY) { Speed(3); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(2); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_MIST); MOVE(opponentRight, MOVE_SAFEGUARD); }
         TURN { MOVE(playerLeft, move, target: opponentLeft); }
@@ -261,20 +261,20 @@ DOUBLE_BATTLE_TEST("Defog removes Mist and Safeguard from target's side")
             MESSAGE("The opposing side's Mist wore off!");
             MESSAGE("The opposing side's Safeguard wore off!");
         }
-        MESSAGE("Wobbuffet used Screech!");
+        MESSAGE("Moonkey used Screech!");
         if (move == MOVE_DEFOG) {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SCREECH, playerLeft);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentLeft);
         } else {
-            MESSAGE("The opposing Wobbuffet is protected by the mist!");
+            MESSAGE("The opposing Moonkey is protected by the mist!");
             NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentLeft);
         }
-        MESSAGE("Wobbuffet used Toxic!");
+        MESSAGE("Moonkey used Toxic!");
         if (move == MOVE_DEFOG) {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_TOXIC, playerRight);
             STATUS_ICON(opponentRight, badPoison: TRUE);
         } else {
-            MESSAGE("The opposing Wobbuffet is protected by Safeguard!");
+            MESSAGE("The opposing Moonkey is protected by Safeguard!");
             NOT STATUS_ICON(opponentRight, badPoison: TRUE);
         }
     }
@@ -287,11 +287,11 @@ DOUBLE_BATTLE_TEST("Defog removes Stealth Rock and Sticky Web from target's side
     PARAMETRIZE { move = MOVE_CELEBRATE; }
     PARAMETRIZE { move = MOVE_DEFOG; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(4); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(3); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(3); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(2); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(4); }
+        PLAYER(SPECIES_MOONKEY) { Speed(3); }
+        PLAYER(SPECIES_MOONKEY) { Speed(3); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(2); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_STEALTH_ROCK); MOVE(opponentRight, MOVE_STICKY_WEB); }
         TURN { MOVE(opponentLeft, move, target: playerLeft); }
@@ -305,21 +305,21 @@ DOUBLE_BATTLE_TEST("Defog removes Stealth Rock and Sticky Web from target's side
             MESSAGE("The pointed stones disappeared from your side!");
         }
         // Switch happens
-        SWITCH_OUT_MESSAGE("Wobbuffet");
-        SEND_IN_MESSAGE("Wobbuffet");
+        SWITCH_OUT_MESSAGE("Moonkey");
+        SEND_IN_MESSAGE("Moonkey");
         if (move != MOVE_DEFOG) {
             HP_BAR(playerLeft);
-            MESSAGE("Pointed stones dug into Wobbuffet!");
-            MESSAGE("Wobbuffet was caught in a sticky web!");
+            MESSAGE("Pointed stones dug into Moonkey!");
+            MESSAGE("Moonkey was caught in a sticky web!");
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
-            MESSAGE("Wobbuffet's Speed fell!");
+            MESSAGE("Moonkey's Speed fell!");
         } else {
             NONE_OF {
                 HP_BAR(playerLeft);
-                MESSAGE("Pointed stones dug into Wobbuffet!");
-                MESSAGE("Wobbuffet was caught in a sticky web!");
+                MESSAGE("Pointed stones dug into Moonkey!");
+                MESSAGE("Moonkey was caught in a sticky web!");
                 ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
-                MESSAGE("Wobbuffet's Speed fell!");
+                MESSAGE("Moonkey's Speed fell!");
             }
         }
     } THEN {
@@ -341,11 +341,11 @@ DOUBLE_BATTLE_TEST("Defog removes Stealth Rock and Sticky Web from user's side (
     PARAMETRIZE { move = MOVE_DEFOG;     config = GEN_6; }
     GIVEN {
         WITH_CONFIG(B_DEFOG_EFFECT_CLEARING, config);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(4); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(3); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(3); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(2); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(4); }
+        PLAYER(SPECIES_MOONKEY) { Speed(3); }
+        PLAYER(SPECIES_MOONKEY) { Speed(3); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(2); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_STEALTH_ROCK); MOVE(opponentRight, MOVE_STICKY_WEB); }
         TURN { MOVE(playerLeft, move, target: opponentLeft); }
@@ -359,21 +359,21 @@ DOUBLE_BATTLE_TEST("Defog removes Stealth Rock and Sticky Web from user's side (
             MESSAGE("The pointed stones disappeared from your side!");
         }
         // Switch happens
-        SWITCH_OUT_MESSAGE("Wobbuffet");
-        SEND_IN_MESSAGE("Wobbuffet");
+        SWITCH_OUT_MESSAGE("Moonkey");
+        SEND_IN_MESSAGE("Moonkey");
         if (move != MOVE_DEFOG || config <= GEN_5) {
             HP_BAR(playerLeft);
-            MESSAGE("Pointed stones dug into Wobbuffet!");
-            MESSAGE("Wobbuffet was caught in a sticky web!");
+            MESSAGE("Pointed stones dug into Moonkey!");
+            MESSAGE("Moonkey was caught in a sticky web!");
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
-            MESSAGE("Wobbuffet's Speed fell!");
+            MESSAGE("Moonkey's Speed fell!");
         } else {
             NONE_OF {
                 HP_BAR(playerLeft);
-                MESSAGE("Pointed stones dug into Wobbuffet!");
-                MESSAGE("Wobbuffet was caught in a sticky web!");
+                MESSAGE("Pointed stones dug into Moonkey!");
+                MESSAGE("Moonkey was caught in a sticky web!");
                 ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
-                MESSAGE("Wobbuffet's Speed fell!");
+                MESSAGE("Moonkey's Speed fell!");
             }
         }
     } THEN {
@@ -392,9 +392,9 @@ SINGLE_BATTLE_TEST("Defog removes Spikes from target's side")
     PARAMETRIZE { move = MOVE_CELEBRATE; }
     PARAMETRIZE { move = MOVE_DEFOG;     }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(2); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(5); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(5); }
+        PLAYER(SPECIES_MOONKEY) { Speed(2); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); }
     } WHEN {
         TURN { MOVE(player, MOVE_SPIKES); }
         TURN { MOVE(player, move); }
@@ -406,12 +406,12 @@ SINGLE_BATTLE_TEST("Defog removes Spikes from target's side")
             MESSAGE("The spikes disappeared from the ground around the opposing side!");
             NONE_OF {
                 HP_BAR(opponent);
-                MESSAGE("The opposing Wobbuffet was hurt by the spikes!");
+                MESSAGE("The opposing Moonkey was hurt by the spikes!");
             }
         } else {
             NOT MESSAGE("The spikes disappeared from the ground around the opposing side!");
             HP_BAR(opponent);
-            MESSAGE("The opposing Wobbuffet was hurt by the spikes!");
+            MESSAGE("The opposing Moonkey was hurt by the spikes!");
         }
     }
 }
@@ -426,9 +426,9 @@ SINGLE_BATTLE_TEST("Defog removes Spikes from user's side (Gen 6+)")
     PARAMETRIZE { move = MOVE_DEFOG;     config = GEN_6; }
     GIVEN {
         WITH_CONFIG(B_DEFOG_EFFECT_CLEARING, config);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(2); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(2); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(5); }
+        PLAYER(SPECIES_MOONKEY) { Speed(2); }
+        PLAYER(SPECIES_MOONKEY) { Speed(2); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SPIKES); MOVE(player, move); }
         TURN { SWITCH(player, 1); }
@@ -438,15 +438,15 @@ SINGLE_BATTLE_TEST("Defog removes Spikes from user's side (Gen 6+)")
         if (move == MOVE_DEFOG && config >= GEN_6)
             MESSAGE("The spikes disappeared from the ground around your side!");
         // Switch happens
-        SWITCH_OUT_MESSAGE("Wobbuffet");
-        SEND_IN_MESSAGE("Wobbuffet");
+        SWITCH_OUT_MESSAGE("Moonkey");
+        SEND_IN_MESSAGE("Moonkey");
         if (move != MOVE_DEFOG || config <= GEN_5) {
             HP_BAR(player);
-            MESSAGE("Wobbuffet was hurt by the spikes!");
+            MESSAGE("Moonkey was hurt by the spikes!");
         } else {
             NONE_OF {
                 HP_BAR(player);
-                MESSAGE("Wobbuffet was hurt by the spikes!");
+                MESSAGE("Moonkey was hurt by the spikes!");
             }
         }
     }
@@ -467,8 +467,8 @@ SINGLE_BATTLE_TEST("Defog removes terrain (Gen 8+)")
     PARAMETRIZE { move = MOVE_GRASSY_TERRAIN;   config = GEN_8; }
     GIVEN {
         WITH_CONFIG(B_DEFOG_EFFECT_CLEARING, config);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(50); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(5); }
+        PLAYER(SPECIES_MOONKEY) { Speed(50); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); }
     } WHEN {
         TURN { MOVE(player, move); MOVE(opponent, MOVE_DEFOG); }
     } SCENE {
@@ -507,9 +507,9 @@ SINGLE_BATTLE_TEST("Defog removes Toxic Spikes from target's side")
     PARAMETRIZE { move = MOVE_CELEBRATE; }
     PARAMETRIZE { move = MOVE_DEFOG; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(5); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(2); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(2); }
+        PLAYER(SPECIES_MOONKEY) { Speed(5); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(2); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(2); }
     } WHEN {
         TURN { MOVE(player, MOVE_TOXIC_SPIKES); }
         TURN { MOVE(player, move); }
@@ -520,14 +520,14 @@ SINGLE_BATTLE_TEST("Defog removes Toxic Spikes from target's side")
         if (move == MOVE_DEFOG)
             MESSAGE("The toxic spikes disappeared from the ground around the opposing side!");
         // Switch happens
-        MESSAGE("2 sent out Wobbuffet!");
+        MESSAGE("2 sent out Moonkey!");
         if (move != MOVE_DEFOG) {
-            MESSAGE("The opposing Wobbuffet was poisoned!");
+            MESSAGE("The opposing Moonkey was poisoned!");
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PSN, opponent);
             STATUS_ICON(opponent, poison: TRUE);
         } else {
             NONE_OF {
-                MESSAGE("The opposing Wobbuffet was poisoned!");
+                MESSAGE("The opposing Moonkey was poisoned!");
                 ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PSN, opponent);
                 STATUS_ICON(opponent, poison: TRUE);
             }
@@ -545,9 +545,9 @@ SINGLE_BATTLE_TEST("Defog removes Toxic Spikes from user's side (Gen 6+)")
     PARAMETRIZE { move = MOVE_DEFOG;     config = GEN_6; }
     GIVEN {
         WITH_CONFIG(B_DEFOG_EFFECT_CLEARING, config);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(5); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(2); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(2); }
+        PLAYER(SPECIES_MOONKEY) { Speed(5); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(2); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(2); }
     } WHEN {
         TURN { MOVE(player, MOVE_TOXIC_SPIKES); MOVE(opponent, move); }
         TURN { SWITCH(opponent, 1); }
@@ -557,14 +557,14 @@ SINGLE_BATTLE_TEST("Defog removes Toxic Spikes from user's side (Gen 6+)")
         if (move == MOVE_DEFOG && config >= GEN_6)
             MESSAGE("The toxic spikes disappeared from the ground around the opposing side!");
         // Switch happens
-        MESSAGE("2 sent out Wobbuffet!");
+        MESSAGE("2 sent out Moonkey!");
         if (move != MOVE_DEFOG || config <= GEN_5) {
-            MESSAGE("The opposing Wobbuffet was poisoned!");
+            MESSAGE("The opposing Moonkey was poisoned!");
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PSN, opponent);
             STATUS_ICON(opponent, poison: TRUE);
         } else {
             NONE_OF {
-                MESSAGE("The opposing Wobbuffet was poisoned!");
+                MESSAGE("The opposing Moonkey was poisoned!");
                 ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PSN, opponent);
                 STATUS_ICON(opponent, poison: TRUE);
             }
@@ -745,15 +745,15 @@ SINGLE_BATTLE_TEST("Defog is used on the correct side if opposing mon is behind 
     PARAMETRIZE { config = GEN_5; }
     GIVEN {
         WITH_CONFIG(B_DEFOG_EFFECT_CLEARING, config);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_LIGHT_SCREEN); }
         TURN { MOVE(opponent, MOVE_SUBSTITUTE); MOVE(player, MOVE_DEFOG); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_LIGHT_SCREEN, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SUBSTITUTE, opponent);
-        MESSAGE("Wobbuffet used Defog!");
+        MESSAGE("Moonkey used Defog!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DEFOG, player);
         MESSAGE("The opposing side's Light Screen wore off!");
     } THEN {

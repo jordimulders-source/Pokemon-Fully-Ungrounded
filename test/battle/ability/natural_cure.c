@@ -7,10 +7,10 @@ SINGLE_BATTLE_TEST("Natural Cure cures the user and not another party member whe
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_U_TURN) == EFFECT_HIT_ESCAPE);
-        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_POISON); }
+        PLAYER(SPECIES_MOONKEY) { Status1(STATUS1_POISON); }
         PLAYER(SPECIES_CHANSEY) { Ability(ABILITY_NATURAL_CURE); Status1(STATUS1_POISON); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { SWITCH(player, 1); MOVE(opponent, MOVE_CELEBRATE); }
         TURN { MOVE(player, MOVE_U_TURN); MOVE(opponent, MOVE_CELEBRATE); SEND_OUT(player, 2); }

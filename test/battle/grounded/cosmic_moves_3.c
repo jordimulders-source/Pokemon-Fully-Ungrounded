@@ -35,7 +35,7 @@ SINGLE_BATTLE_TEST("Totality: supereffectieve treffers op de eigen kant tellen a
         ASSUME(GetMoveEffect(MOVE_TOTALITY) == EFFECT_TOTALITY);
         ASSUME(GetMoveType(MOVE_SKY_UPPERCUT) == TYPE_FIGHTING);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, move); MOVE(opponent, MOVE_SKY_UPPERCUT); }
     } SCENE {
@@ -51,7 +51,7 @@ SINGLE_BATTLE_TEST("Totality: geen 'super effective'-bericht en eigen startberic
 {
     GIVEN {
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_TOTALITY); MOVE(opponent, MOVE_SKY_UPPERCUT); }
     } SCENE {
@@ -66,15 +66,15 @@ SINGLE_BATTLE_TEST("Totality: geen 'super effective'-bericht en eigen startberic
 SINGLE_BATTLE_TEST("Totality: blijft staan na een wissel")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_TOTALITY); }
         TURN { SWITCH(player, 1); MOVE(opponent, MOVE_SKY_UPPERCUT); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TOTALITY, player);
-        SWITCH_OUT_MESSAGE("Wobbuffet");
+        SWITCH_OUT_MESSAGE("Moonkey");
         SEND_IN_MESSAGE("Wynaut");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SKY_UPPERCUT, opponent);
         HP_BAR(player);
@@ -86,7 +86,7 @@ SINGLE_BATTLE_TEST("Totality: loopt na 5 beurten af met een eigen bericht")
 {
     GIVEN {
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_TOTALITY); }
         TURN { }
@@ -109,7 +109,7 @@ SINGLE_BATTLE_TEST("Totality: Brick Break haalt het weg")
     GIVEN {
         ASSUME(GetMoveType(MOVE_BRICK_BREAK) == TYPE_FIGHTING);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_TOTALITY); }
         TURN { MOVE(opponent, MOVE_BRICK_BREAK); }
@@ -140,7 +140,7 @@ SINGLE_BATTLE_TEST("Totality: faalt als het al actief is")
 {
     GIVEN {
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_TOTALITY); }
         TURN { MOVE(player, MOVE_TOTALITY); }
@@ -159,8 +159,8 @@ SINGLE_BATTLE_TEST("Crimson Moon: de gebruiker heelt de helft van de schade")
     s16 healed;
     GIVEN {
         ASSUME(MoveHasAdditionalEffect(MOVE_CRIMSON_MOON, MOVE_EFFECT_ABSORB));
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { HP(1); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_CRIMSON_MOON); }
     } SCENE {
@@ -188,8 +188,8 @@ SINGLE_BATTLE_TEST("Hero Dive: gaat eerst als het doelwit onder 1/3 HP zit, ande
     PARAMETRIZE { hp = 333; }
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_HERO_DIVE) == EFFECT_HERO_DIVE);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); Moves(MOVE_HERO_DIVE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); MaxHP(1000); HP(hp); Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); Moves(MOVE_HERO_DIVE); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); MaxHP(1000); HP(hp); Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_HERO_DIVE); MOVE(opponent, MOVE_CELEBRATE); }
     } SCENE {
@@ -209,8 +209,8 @@ SINGLE_BATTLE_TEST("Hero Dive: gaat eerst als het doelwit onder 1/3 HP zit, ande
 SINGLE_BATTLE_TEST("Hero Dive: precies 1/3 HP is niet genoeg")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); Moves(MOVE_HERO_DIVE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); MaxHP(900); HP(300); Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); Moves(MOVE_HERO_DIVE); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); MaxHP(900); HP(300); Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_HERO_DIVE); MOVE(opponent, MOVE_CELEBRATE); }
     } SCENE {

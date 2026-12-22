@@ -8,7 +8,7 @@ SINGLE_BATTLE_TEST("Eelevate makes the user immune to Ground-type moves")
     GIVEN {
         ASSUME(GetMoveType(MOVE_EARTHQUAKE) == TYPE_GROUND);
         PLAYER(SPECIES_EELEKTROSS) { Ability(ABILITY_EELEVATE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_EARTHQUAKE); }
     } SCENE {
@@ -21,9 +21,9 @@ SINGLE_BATTLE_TEST("Eelevate makes the user immune to Ground-type moves")
 SINGLE_BATTLE_TEST("Eelevate makes the user immune to Spikes")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_EELEKTROSS) { Ability(ABILITY_EELEVATE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SPIKES); }
         TURN { SWITCH(player, 1); }
@@ -42,8 +42,8 @@ SINGLE_BATTLE_TEST("Eelevate boosts the user's highest stat when it knocks out a
     PARAMETRIZE { stats[4] = 255; }
     GIVEN {
         PLAYER(SPECIES_EELEKTROSS) { Ability(ABILITY_EELEVATE); Attack(stats[0]); Defense(stats[1]); SpAttack(stats[2]); SpDefense(stats[3]); Speed(stats[4]); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { HP(1); Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); SEND_OUT(opponent, 1); }
     } SCENE {
@@ -66,7 +66,7 @@ SINGLE_BATTLE_TEST("Aura Guard halves damage from contact moves", s16 damage)
     PARAMETRIZE { ability = ABILITY_AURA_GUARD; }
     GIVEN {
         ASSUME(MoveMakesContact(MOVE_SCRATCH));
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_LUCARIO) { Ability(ability); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
@@ -84,7 +84,7 @@ SINGLE_BATTLE_TEST("Aura Guard does not reduce damage from non-contact moves", s
     PARAMETRIZE { ability = ABILITY_AURA_GUARD; }
     GIVEN {
         ASSUME(!MoveMakesContact(MOVE_SWIFT));
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_LUCARIO) { Ability(ability); }
     } WHEN {
         TURN { MOVE(player, MOVE_SWIFT); }
@@ -103,7 +103,7 @@ SINGLE_BATTLE_TEST("Spicy Spray burns the attacker after any damaging hit")
     GIVEN {
         ASSUME(MoveMakesContact(MOVE_SCRATCH));
         ASSUME(!MoveMakesContact(MOVE_SWIFT));
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_SCOVILLAIN) { Ability(ABILITY_SPICY_SPRAY); }
     } WHEN {
         TURN { MOVE(player, move); }
@@ -134,7 +134,7 @@ SINGLE_BATTLE_TEST("Spicy Spray does not burn Fire-type attackers")
 SINGLE_BATTLE_TEST("Spicy Spray does not trigger on status moves")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_SCOVILLAIN) { Ability(ABILITY_SPICY_SPRAY); }
     } WHEN {
         TURN { MOVE(player, MOVE_GROWL); }
@@ -148,9 +148,9 @@ SINGLE_BATTLE_TEST("Spicy Spray does not trigger on status moves")
 SINGLE_BATTLE_TEST("Spicy Spray burns the attacker even if the user faints")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_SCOVILLAIN) { Ability(ABILITY_SPICY_SPRAY); HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); SEND_OUT(opponent, 1); }
     } SCENE {
@@ -162,7 +162,7 @@ SINGLE_BATTLE_TEST("Spicy Spray burns the attacker even if the user faints")
 SINGLE_BATTLE_TEST("Spicy Spray does not trigger when the user's Substitute takes the hit")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); }
         OPPONENT(SPECIES_SCOVILLAIN) { Ability(ABILITY_SPICY_SPRAY); Speed(100); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SUBSTITUTE); MOVE(player, MOVE_SCRATCH); }
@@ -194,7 +194,7 @@ SINGLE_BATTLE_TEST("Spicy Spray triggers on every hit of a multi-hit move")
 {
     GIVEN {
         ASSUME(GetMoveStrikeCount(MOVE_DOUBLE_KICK) == 2);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_LUM_BERRY); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_LUM_BERRY); }
         OPPONENT(SPECIES_SCOVILLAIN) { Ability(ABILITY_SPICY_SPRAY); }
     } WHEN {
         TURN { MOVE(player, MOVE_DOUBLE_KICK); }

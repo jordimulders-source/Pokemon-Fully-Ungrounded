@@ -15,16 +15,16 @@ SINGLE_BATTLE_TEST("Telekinesis makes the target unable to avoid any attacks mad
         ASSUME_STAT_CHANGE(MOVE_MINIMIZE, evasion: +1);
         #endif
         ASSUME(GetMoveAccuracy(MOVE_SCREECH) < 100);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(player, MOVE_TELEKINESIS); MOVE(opponent, MOVE_MINIMIZE); }
         TURN { MOVE(player, MOVE_SCREECH, hit:FALSE); }
     } SCENE {
-        MESSAGE("Wobbuffet used Telekinesis!");
+        MESSAGE("Moonkey used Telekinesis!");
         MESSAGE("The opposing Wynaut was hurled into the air!");
         MESSAGE("The opposing Wynaut used Minimize!");
-        MESSAGE("Wobbuffet used Screech!");
+        MESSAGE("Moonkey used Screech!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCREECH, player);
         NOT MESSAGE("The opposing Wynaut avoided the attack!");
     }
@@ -33,17 +33,17 @@ SINGLE_BATTLE_TEST("Telekinesis makes the target unable to avoid any attacks mad
 SINGLE_BATTLE_TEST("Telekinesis ends after 3 turns")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(player, MOVE_TELEKINESIS); }
         TURN {}
         TURN {}
     } SCENE {
-        MESSAGE("Wobbuffet used Telekinesis!");
+        MESSAGE("Moonkey used Telekinesis!");
         MESSAGE("The opposing Wynaut was hurled into the air!");
-        MESSAGE("Wobbuffet used Celebrate!");
-        MESSAGE("Wobbuffet used Celebrate!");
+        MESSAGE("Moonkey used Celebrate!");
+        MESSAGE("Moonkey used Celebrate!");
         MESSAGE("The opposing Wynaut was freed from the telekinesis!");
     }
 }
@@ -52,19 +52,19 @@ SINGLE_BATTLE_TEST("Telekinesis makes the target immune to Ground-type attacks")
 {
     GIVEN {
         ASSUME(GetMoveType(MOVE_BULLDOZE) == TYPE_GROUND);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(player, MOVE_BULLDOZE); }
         TURN { MOVE(player, MOVE_TELEKINESIS); }
         TURN { MOVE(player, MOVE_BULLDOZE); }
     } SCENE {
-        MESSAGE("Wobbuffet used Bulldoze!");
+        MESSAGE("Moonkey used Bulldoze!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BULLDOZE, player);
         HP_BAR(opponent);
-        MESSAGE("Wobbuffet used Telekinesis!");
+        MESSAGE("Moonkey used Telekinesis!");
         MESSAGE("The opposing Wynaut was hurled into the air!");
-        MESSAGE("Wobbuffet used Bulldoze!");
+        MESSAGE("Moonkey used Bulldoze!");
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_BULLDOZE, player);
             HP_BAR(opponent);
@@ -78,7 +78,7 @@ SINGLE_BATTLE_TEST("Baton Pass passes Telekinesis's effect")
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_BATON_PASS) == EFFECT_BATON_PASS);
         ASSUME(!IsTelekinesisBannedSpecies(SPECIES_WYNAUT));
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_EEVEE);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
@@ -103,7 +103,7 @@ SINGLE_BATTLE_TEST("Baton Pass removes Telekinesis's effect if the recipient can
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_BATON_PASS) == EFFECT_BATON_PASS);
         ASSUME(IsTelekinesisBannedSpecies(species));
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_EEVEE);
         OPPONENT(species);
     } WHEN {

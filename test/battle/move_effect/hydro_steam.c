@@ -13,8 +13,8 @@ SINGLE_BATTLE_TEST("Hydro Steam deals 1.5x damage under both Sunlight and Rain",
     PARAMETRIZE { setupMove = MOVE_SUNNY_DAY; }
     PARAMETRIZE { setupMove = MOVE_RAIN_DANCE; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, setupMove); }
         TURN { MOVE(player, MOVE_HYDRO_STEAM); }
@@ -36,8 +36,8 @@ SINGLE_BATTLE_TEST("Hydro Steam is affected by Utility Umbrella", s16 damage)
     PARAMETRIZE { itemPlayer = ITEM_UTILITY_UMBRELLA; itemOpponent = ITEM_UTILITY_UMBRELLA; }
     GIVEN {
         ASSUME(gItemsInfo[ITEM_UTILITY_UMBRELLA].holdEffect == HOLD_EFFECT_UTILITY_UMBRELLA);
-        PLAYER(SPECIES_WOBBUFFET) { Item(itemPlayer); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(itemOpponent); }
+        PLAYER(SPECIES_MOONKEY) { Item(itemPlayer); }
+        OPPONENT(SPECIES_MOONKEY) { Item(itemOpponent); }
     } WHEN {
         TURN { MOVE(player, MOVE_SUNNY_DAY); }
         TURN { MOVE(player, MOVE_HYDRO_STEAM); }

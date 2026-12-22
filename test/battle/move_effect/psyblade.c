@@ -22,7 +22,7 @@ SINGLE_BATTLE_TEST("Psyblade's power increases by 50% on Electric Terrain even i
         ASSUME(GetMoveTerrainBoost_Terrain(MOVE_PSYBLADE) == B_TERRAIN_ELECTRIC);
         ASSUME(GetMoveTerrainBoost_GroundCheck(MOVE_PSYBLADE) == GROUND_CHECK_NONE);
         PLAYER(SPECIES_SLOWKING) { Moves(MOVE_ELECTRIC_TERRAIN, MOVE_PSYBLADE); Item(airBalloon ? ITEM_AIR_BALLOON : ITEM_NONE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         if (terrain)
             TURN { MOVE(player, MOVE_ELECTRIC_TERRAIN); }

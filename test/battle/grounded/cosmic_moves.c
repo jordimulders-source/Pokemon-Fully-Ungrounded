@@ -30,7 +30,7 @@ SINGLE_BATTLE_TEST("Cosmic: aanvallende Cosmic-moves zijn 4x tegen Beldum (Steel
     PARAMETRIZE { move = MOVE_LASER_BEAM; }
     PARAMETRIZE { move = MOVE_COMET_PUNCH; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Moves(move); }
+        PLAYER(SPECIES_MOONKEY) { Moves(move); }
         OPPONENT(SPECIES_BELDUM) { HP(999); MaxHP(999); }
     } WHEN {
         TURN { MOVE(player, move, hit: TRUE); }
@@ -50,7 +50,7 @@ SINGLE_BATTLE_TEST("Cosmic: SE tegen Steel, Electric, Fairy, Cosmic; NVE tegen B
     PARAMETRIZE { species = SPECIES_SNORUNT;  superEffective = FALSE; }  // Ice
     PARAMETRIZE { species = SPECIES_GEODUDE;  superEffective = FALSE; }  // Rock/Ground
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_SWIFT); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_SWIFT); }
         OPPONENT(species) { HP(999); MaxHP(999); }
     } WHEN {
         TURN { MOVE(player, MOVE_SWIFT); }
@@ -67,7 +67,7 @@ SINGLE_BATTLE_TEST("Cosmic: Fairy-moves doen niets tegen Cosmic")
 {
     GIVEN {
         ASSUME(GetMoveType(MOVE_FAIRY_WIND) == TYPE_FAIRY);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_FAIRY_WIND); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_FAIRY_WIND); }
         OPPONENT(SPECIES_ELGYEM);
     } WHEN {
         TURN { MOVE(player, MOVE_FAIRY_WIND); }
@@ -87,7 +87,7 @@ SINGLE_BATTLE_TEST("Cosmic: Cosmic resisteert Steel, Fire en Water; zwak voor Po
     PARAMETRIZE { move = MOVE_POWER_GEM; }    // Rock 80
     PARAMETRIZE { move = MOVE_PSYCHIC; }      // Psychic 90
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Moves(move); }
+        PLAYER(SPECIES_MOONKEY) { Moves(move); }
         OPPONENT(SPECIES_ELGYEM) { HP(999); MaxHP(999); }
     } WHEN {
         TURN { MOVE(player, move, hit: TRUE); }
@@ -124,8 +124,8 @@ SINGLE_BATTLE_TEST("Cosmic: Swift mist nooit, ook niet tegen +6 ontwijking")
     PASSES_RANDOMLY(100, 100, RNG_ACCURACY);
     GIVEN {
         ASSUME(GetMoveAccuracy(MOVE_SWIFT) == 0);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_SWIFT); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_MINIMIZE, MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_SWIFT); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_MINIMIZE, MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_MINIMIZE); MOVE(player, MOVE_SWIFT); }
         TURN { MOVE(opponent, MOVE_MINIMIZE); MOVE(player, MOVE_SWIFT); }
@@ -144,14 +144,14 @@ SINGLE_BATTLE_TEST("Cosmic: Moonblast kan de Sp. Atk van het doelwit verlagen")
 {
     PASSES_RANDOMLY(GetMoveAdditionalEffectById(MOVE_MOONBLAST, 0)->chance, 100, RNG_SECONDARY_EFFECT);
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_MOONBLAST); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_MOONBLAST); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_MOONBLAST); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_MOONBLAST, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Wobbuffet's Sp. Atk fell!");
+        MESSAGE("The opposing Moonkey's Sp. Atk fell!");
     }
 }
 
@@ -159,29 +159,29 @@ SINGLE_BATTLE_TEST("Cosmic: Meteor Mash kan de Attack van de gebruiker verhogen"
 {
     PASSES_RANDOMLY(20, 100, RNG_SECONDARY_EFFECT);
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_METEOR_MASH); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_METEOR_MASH); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_METEOR_MASH, hit: TRUE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_METEOR_MASH, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Wobbuffet's Attack rose!");
+        MESSAGE("Moonkey's Attack rose!");
     }
 }
 
 SINGLE_BATTLE_TEST("Cosmic: Meteor Beam laadt een beurt, verhoogt Sp. Atk en raakt de beurt erna")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_METEOR_BEAM); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_METEOR_BEAM); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_METEOR_BEAM, hit: TRUE); }
         TURN { SKIP_TURN(player); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_METEOR_BEAM, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Wobbuffet's Sp. Atk rose!");
+        MESSAGE("Moonkey's Sp. Atk rose!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_METEOR_BEAM, player);
         HP_BAR(opponent);
     }
@@ -191,8 +191,8 @@ SINGLE_BATTLE_TEST("Cosmic: Comet Punch raakt 2 tot 5 keer")
 {
     GIVEN {
         ASSUME(IsMultiHitMove(MOVE_COMET_PUNCH));
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_COMET_PUNCH); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_COMET_PUNCH); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_COMET_PUNCH, hit: TRUE, WITH_RNG(RNG_HITS, 5)); }
     } SCENE {
@@ -208,8 +208,8 @@ SINGLE_BATTLE_TEST("Cosmic: Comet Punch raakt 2 tot 5 keer")
 SINGLE_BATTLE_TEST("Cosmic: Cosmic Power verhoogt Defense en Sp. Def")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_COSMIC_POWER); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_COSMIC_POWER); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_COSMIC_POWER); }
     } THEN {
@@ -221,8 +221,8 @@ SINGLE_BATTLE_TEST("Cosmic: Cosmic Power verhoogt Defense en Sp. Def")
 SINGLE_BATTLE_TEST("Cosmic: Moonlight geneest de helft")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); MaxHP(400); Moves(MOVE_MOONLIGHT); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { HP(1); MaxHP(400); Moves(MOVE_MOONLIGHT); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_MOONLIGHT); }
     } SCENE {
@@ -233,8 +233,8 @@ SINGLE_BATTLE_TEST("Cosmic: Moonlight geneest de helft")
 SINGLE_BATTLE_TEST("Cosmic: Lunar Blessing geneest een kwart en heelt de status")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); MaxHP(400); Status1(STATUS1_POISON); Moves(MOVE_LUNAR_BLESSING); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { HP(1); MaxHP(400); Status1(STATUS1_POISON); Moves(MOVE_LUNAR_BLESSING); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_LUNAR_BLESSING); }
     } SCENE {
@@ -247,14 +247,14 @@ SINGLE_BATTLE_TEST("Cosmic: Lunar Blessing geneest een kwart en heelt de status"
 SINGLE_BATTLE_TEST("Cosmic: Lunar Dance laat de gebruiker flauwvallen en geneest de vervanger")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_LUNAR_DANCE); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_LUNAR_DANCE); }
         PLAYER(SPECIES_WYNAUT) { HP(1); Status1(STATUS1_BURN); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_LUNAR_DANCE); SEND_OUT(player, 1); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_LUNAR_DANCE, player);
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Moonkey fainted!");
         MESSAGE("Wynaut became cloaked in mystical moonlight!");
         HP_BAR(player);
         STATUS_ICON(player, none: TRUE);
@@ -264,8 +264,8 @@ SINGLE_BATTLE_TEST("Cosmic: Lunar Dance laat de gebruiker flauwvallen en geneest
 SINGLE_BATTLE_TEST("Cosmic: Trick Room laat de tragere eerst gaan")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(10); Moves(MOVE_TRICK_ROOM, MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Speed(10); Moves(MOVE_TRICK_ROOM, MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_TRICK_ROOM); MOVE(opponent, MOVE_CELEBRATE); }
         TURN { MOVE(player, MOVE_CELEBRATE); MOVE(opponent, MOVE_CELEBRATE); }
@@ -280,7 +280,7 @@ SINGLE_BATTLE_TEST("Cosmic: Trick Room laat de tragere eerst gaan")
 SINGLE_BATTLE_TEST("Cosmic: Gravity maakt Flying-types raakbaar voor Ground")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_GRAVITY, MOVE_EARTHQUAKE); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_GRAVITY, MOVE_EARTHQUAKE); }
         OPPONENT(SPECIES_PIDGEY) { HP(999); MaxHP(999); }
     } WHEN {
         TURN { MOVE(player, MOVE_GRAVITY); }

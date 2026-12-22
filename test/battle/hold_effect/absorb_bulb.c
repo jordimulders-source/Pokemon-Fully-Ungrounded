@@ -12,14 +12,14 @@ SINGLE_BATTLE_TEST("Absorb Bulb raises Sp. Atk by one stage and is consumed when
     enum Ability ability;
     s32 expectedDelta;
 
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_SHADOW_TAG; expectedDelta = 1; }
+    PARAMETRIZE { species = SPECIES_MOONKEY; ability = ABILITY_SHADOW_TAG; expectedDelta = 1; }
     PARAMETRIZE { species = SPECIES_BIBAREL;   ability = ABILITY_SIMPLE;     expectedDelta = 2; }
     PARAMETRIZE { species = SPECIES_INKAY;     ability = ABILITY_CONTRARY;   expectedDelta = -1; }
 
     GIVEN {
         ASSUME(GetMoveType(MOVE_BUBBLE) == TYPE_WATER);
         PLAYER(species) { Ability(ability); HP(400); MaxHP(400); SpDefense(400); Item(ITEM_ABSORB_BULB); }
-        OPPONENT(SPECIES_WOBBUFFET) { SpAttack(1); }
+        OPPONENT(SPECIES_MOONKEY) { SpAttack(1); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_BUBBLE); }
     } SCENE {
@@ -44,8 +44,8 @@ SINGLE_BATTLE_TEST("Magic Room and Embargo prevent Absorb Bulb from activating")
         ASSUME(GetMoveEffect(MOVE_MAGIC_ROOM) == EFFECT_MAGIC_ROOM);
         ASSUME(GetMoveEffect(MOVE_EMBARGO) == EFFECT_EMBARGO);
         ASSUME(GetMoveType(MOVE_BUBBLE) == TYPE_WATER);
-        PLAYER(SPECIES_WOBBUFFET) { HP(400); MaxHP(400); SpDefense(400); Item(ITEM_ABSORB_BULB); }
-        OPPONENT(SPECIES_WOBBUFFET) { SpAttack(1); }
+        PLAYER(SPECIES_MOONKEY) { HP(400); MaxHP(400); SpDefense(400); Item(ITEM_ABSORB_BULB); }
+        OPPONENT(SPECIES_MOONKEY) { SpAttack(1); }
     } WHEN {
         TURN { MOVE(opponent, setupMove); }
         TURN { MOVE(opponent, MOVE_BUBBLE); }
@@ -68,7 +68,7 @@ SINGLE_BATTLE_TEST("Liquid Voice activates Absorb Bulb unless the Ability is sup
         ASSUME(GetMoveEffect(MOVE_GASTRO_ACID) == EFFECT_GASTRO_ACID);
         ASSUME(GetMoveType(MOVE_HYPER_VOICE) == TYPE_NORMAL);
         ASSUME(IsSoundMove(MOVE_HYPER_VOICE));
-        PLAYER(SPECIES_WOBBUFFET) { Speed(2); HP(400); MaxHP(400); SpDefense(400); Item(ITEM_ABSORB_BULB); }
+        PLAYER(SPECIES_MOONKEY) { Speed(2); HP(400); MaxHP(400); SpDefense(400); Item(ITEM_ABSORB_BULB); }
         OPPONENT(SPECIES_PRIMARINA) { Speed(1); SpAttack(1); Ability(ABILITY_LIQUID_VOICE); }
     } WHEN {
         TURN { MOVE(player, setupMove); MOVE(opponent, MOVE_HYPER_VOICE); }

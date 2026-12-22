@@ -9,10 +9,10 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Revival Blessing revives a chosen fainted party member for the player")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET) { HP(0); }
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY) { HP(0); }
         PLAYER(SPECIES_WYNAUT) { HP(0); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_REVIVAL_BLESSING, partyIndex:2); }
     } SCENE {
@@ -24,7 +24,7 @@ SINGLE_BATTLE_TEST("Revival Blessing revives a chosen fainted party member for t
 SINGLE_BATTLE_TEST("Revival Blessing revives a fainted party member for an opponent")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_RAICHU);
         OPPONENT(SPECIES_PICHU) { HP(0); }
         OPPONENT(SPECIES_PIKACHU) { HP(0); }
@@ -39,12 +39,12 @@ SINGLE_BATTLE_TEST("Revival Blessing revives a fainted party member for an oppon
 SINGLE_BATTLE_TEST("Revival Blessing fails if no party members are fainted")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_REVIVAL_BLESSING); }
     } SCENE {
-        MESSAGE("Wobbuffet used Revival Blessing!");
+        MESSAGE("Moonkey used Revival Blessing!");
         MESSAGE("But it failed!");
     }
 }
@@ -52,9 +52,9 @@ SINGLE_BATTLE_TEST("Revival Blessing fails if no party members are fainted")
 DOUBLE_BATTLE_TEST("Revival Blessing doesn't prevent revived battlers from losing their turn")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT) { HP(1); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_SCRATCH, target: opponentRight);
@@ -109,8 +109,8 @@ SINGLE_BATTLE_TEST("Revival Blessing keeps Mimikyu Busted forms and Eiscue Noice
     GIVEN {
         ASSUME(GetMoveCategory(MOVE_CRUNCH) == DAMAGE_CATEGORY_PHYSICAL);
         PLAYER(species) { HP(1); Ability(ability); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_CRUNCH); SEND_OUT(player, 1); }
         TURN { MOVE(player, MOVE_REVIVAL_BLESSING, partyIndex: 0); }

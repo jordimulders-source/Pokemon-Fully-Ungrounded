@@ -17,8 +17,8 @@ SINGLE_BATTLE_TEST("Electro Ball's power increases with the user's Speed relativ
     PARAMETRIZE { speed = 400; } // 150 power
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(speed); SpAttack(100); }
-        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(500); HP(500); Speed(100); SpDefense(100); }
+        PLAYER(SPECIES_MOONKEY) { Speed(speed); SpAttack(100); }
+        OPPONENT(SPECIES_MOONKEY) { MaxHP(500); HP(500); Speed(100); SpDefense(100); }
     } WHEN {
         TURN { MOVE(player, MOVE_ELECTRO_BALL); }
     } SCENE {
@@ -40,10 +40,10 @@ SINGLE_BATTLE_TEST("Electro Ball considers Speed stat stages, status, held items
     enum Move setupMove;
     u32 status;
 
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_SHADOW_TAG;  item = ITEM_NONE;      status = STATUS1_NONE;      setupMove = MOVE_CELEBRATE; }
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_SHADOW_TAG;  item = ITEM_NONE;      status = STATUS1_NONE;      setupMove = MOVE_AGILITY; }
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_SHADOW_TAG;  item = ITEM_NONE;      status = STATUS1_PARALYSIS; setupMove = MOVE_CELEBRATE; }
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_SHADOW_TAG;  item = ITEM_IRON_BALL; status = STATUS1_NONE;      setupMove = MOVE_CELEBRATE; }
+    PARAMETRIZE { species = SPECIES_MOONKEY; ability = ABILITY_SHADOW_TAG;  item = ITEM_NONE;      status = STATUS1_NONE;      setupMove = MOVE_CELEBRATE; }
+    PARAMETRIZE { species = SPECIES_MOONKEY; ability = ABILITY_SHADOW_TAG;  item = ITEM_NONE;      status = STATUS1_NONE;      setupMove = MOVE_AGILITY; }
+    PARAMETRIZE { species = SPECIES_MOONKEY; ability = ABILITY_SHADOW_TAG;  item = ITEM_NONE;      status = STATUS1_PARALYSIS; setupMove = MOVE_CELEBRATE; }
+    PARAMETRIZE { species = SPECIES_MOONKEY; ability = ABILITY_SHADOW_TAG;  item = ITEM_IRON_BALL; status = STATUS1_NONE;      setupMove = MOVE_CELEBRATE; }
     PARAMETRIZE { species = SPECIES_VENUSAUR;  ability = ABILITY_CHLOROPHYLL; item = ITEM_NONE;      status = STATUS1_NONE;      setupMove = MOVE_SUNNY_DAY; }
 
     GIVEN {
@@ -51,7 +51,7 @@ SINGLE_BATTLE_TEST("Electro Ball considers Speed stat stages, status, held items
         ASSUME_STAT_CHANGE(MOVE_AGILITY, speed: +2);
         ASSUME(GetItemHoldEffect(ITEM_IRON_BALL) == HOLD_EFFECT_IRON_BALL);
         PLAYER(species) { Ability(ability); Speed(100); SpAttack(100); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(item); Status1(status); MaxHP(500); HP(500); Speed(100); SpDefense(100); }
+        OPPONENT(SPECIES_MOONKEY) { Item(item); Status1(status); MaxHP(500); HP(500); Speed(100); SpDefense(100); }
     } WHEN {
         TURN { MOVE(player, setupMove); }
         TURN { MOVE(player, MOVE_ELECTRO_BALL); }

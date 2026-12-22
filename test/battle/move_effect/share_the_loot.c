@@ -10,15 +10,15 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Share the Loot knocks off the item and heals the weakest benched teammate")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { MaxHP(400); HP(300); }
+        PLAYER(SPECIES_MOONKEY) { MaxHP(400); HP(300); }
         PLAYER(SPECIES_WYNAUT) { MaxHP(200); HP(40); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_LEFTOVERS); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_LEFTOVERS); }
     } WHEN {
         TURN { MOVE(player, MOVE_SHARE_THE_LOOT); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SHARE_THE_LOOT, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_ITEM_KNOCKOFF, opponent);
-        MESSAGE("Wobbuffet knocked off the opposing Wobbuffet's Leftovers!");
+        MESSAGE("Moonkey knocked off the opposing Moonkey's Leftovers!");
         MESSAGE("Wynaut got a share of the loot!");
     } THEN {
         EXPECT(opponent->item == ITEM_NONE);
@@ -30,15 +30,15 @@ SINGLE_BATTLE_TEST("Share the Loot heals the user if it is the weakest")
 {
     s16 heal;
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { MaxHP(400); HP(100); }
+        PLAYER(SPECIES_MOONKEY) { MaxHP(400); HP(100); }
         PLAYER(SPECIES_WYNAUT) { MaxHP(200); HP(150); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_LEFTOVERS); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_LEFTOVERS); }
     } WHEN {
         TURN { MOVE(player, MOVE_SHARE_THE_LOOT); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_ITEM_KNOCKOFF, opponent);
         HP_BAR(player, captureDamage: &heal);
-        MESSAGE("Wobbuffet got a share of the loot!");
+        MESSAGE("Moonkey got a share of the loot!");
     } THEN {
         EXPECT_EQ(heal, -100);
     }
@@ -47,12 +47,12 @@ SINGLE_BATTLE_TEST("Share the Loot heals the user if it is the weakest")
 SINGLE_BATTLE_TEST("Share the Loot heals no one if the foe has no item")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { MaxHP(400); HP(100); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { MaxHP(400); HP(100); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SHARE_THE_LOOT); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SHARE_THE_LOOT, player);
-        NOT MESSAGE("Wobbuffet got a share of the loot!");
+        NOT MESSAGE("Moonkey got a share of the loot!");
     }
 }

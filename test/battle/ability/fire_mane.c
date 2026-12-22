@@ -17,7 +17,7 @@ SINGLE_BATTLE_TEST("Fire Mane increases Fire-type move damage", s16 damage[2])
         ASSUME(GetMoveCategory(MOVE_FLAME_CHARGE) == DAMAGE_CATEGORY_PHYSICAL);
         ASSUME(GetMoveCategory(MOVE_FLAMETHROWER) == DAMAGE_CATEGORY_SPECIAL);
         PLAYER(SPECIES_PYROAR) { Item(ITEM_PYROARITE); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1000); MaxHP(1000); }
+        OPPONENT(SPECIES_MOONKEY) { HP(1000); MaxHP(1000); }
     } WHEN {
         TURN { MOVE(player, move, gimmick: GIMMICK_MEGA); MOVE(opponent, MOVE_SKILL_SWAP); }
         TURN { MOVE(player, move); }

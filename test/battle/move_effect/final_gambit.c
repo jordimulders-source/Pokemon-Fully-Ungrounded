@@ -12,9 +12,9 @@ SINGLE_BATTLE_TEST("Final Gambit faints the user, and the target receives damage
     PARAMETRIZE { hp = 32; }
     PARAMETRIZE { hp = 40; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(hp); }
+        PLAYER(SPECIES_MOONKEY) { HP(hp); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(400); HP(400); }
+        OPPONENT(SPECIES_MOONKEY) { MaxHP(400); HP(400); }
     } WHEN {
         TURN { MOVE(player, MOVE_FINAL_GAMBIT); SEND_OUT(player, 1); }
     } SCENE {
@@ -30,9 +30,9 @@ SINGLE_BATTLE_TEST("Final Gambit faints the user, and the target receives damage
 SINGLE_BATTLE_TEST("Final Gambit faints user and target")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(player, MOVE_FINAL_GAMBIT); SEND_OUT(player, 1); SEND_OUT(opponent, 1); }
@@ -49,8 +49,8 @@ SINGLE_BATTLE_TEST("Final Gambit faints user and target")
 SINGLE_BATTLE_TEST("Final Gambit does not faint user if target protects")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_PROTECT); MOVE(player, MOVE_FINAL_GAMBIT); }
     } SCENE {
@@ -66,8 +66,8 @@ SINGLE_BATTLE_TEST("Final Gambit does not faint user if attacker fails to attack
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_CONFUSE_RAY) == EFFECT_CONFUSE);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_CONFUSE_RAY); MOVE(player, MOVE_FINAL_GAMBIT); }
     } SCENE {
@@ -82,7 +82,7 @@ SINGLE_BATTLE_TEST("Final Gambit does not faint user if attacker fails to attack
 SINGLE_BATTLE_TEST("Final Gambit does not faint user if target is immune")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_GASTLY);
     } WHEN {
         TURN { MOVE(player, MOVE_FINAL_GAMBIT); }
@@ -100,13 +100,13 @@ SINGLE_BATTLE_TEST("Final Gambit does not faint user if target is immune")
 // {
 //     GIVEN {
 //         WITH_CONFIG(B_UPDATED_MOVE_FLAGS, GEN_5);
-//         PLAYER(SPECIES_WOBBUFFET);
+//         PLAYER(SPECIES_MOONKEY);
 //         OPPONENT(SPECIES_PYUKUMUKU) { Ability(ABILITY_INNARDS_OUT); HP(1); }
 //     } WHEN {
 //         TURN { MOVE(player, MOVE_FINAL_GAMBIT); }
 //     } SCENE {
 //         NOT ABILITY_POPUP(opponent, ABILITY_INNARDS_OUT);
-//         MESSAGE("Wobbuffet fainted!");
+//         MESSAGE("Moonkey fainted!");
 //         NOT ABILITY_POPUP(opponent, ABILITY_INNARDS_OUT);
 //     }
 // }
@@ -115,21 +115,21 @@ SINGLE_BATTLE_TEST("Final Gambit does not faint user if target is immune")
 // {
 //     GIVEN {
 //         WITH_CONFIG(B_UPDATED_MOVE_FLAGS, GEN_6);
-//         PLAYER(SPECIES_WOBBUFFET);
+//         PLAYER(SPECIES_MOONKEY);
 //         OPPONENT(SPECIES_PYUKUMUKU) { Ability(ABILITY_INNARDS_OUT); HP(1); }
 //     } WHEN {
 //         TURN { MOVE(player, MOVE_FINAL_GAMBIT); }
 //     } SCENE {
 //         ABILITY_POPUP(opponent, ABILITY_INNARDS_OUT);
-//         MESSAGE("Wobbuffet fainted!");
+//         MESSAGE("Moonkey fainted!");
 //     }
 // }
 
 SINGLE_BATTLE_TEST("Final Gambit does not faint the user if it misses")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { MaxHP(10); HP(10); Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(10); HP(10); Speed(2); }
+        PLAYER(SPECIES_MOONKEY) { MaxHP(10); HP(10); Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { MaxHP(10); HP(10); Speed(2); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SAND_ATTACK); MOVE(player, MOVE_FINAL_GAMBIT, hit: FALSE); }
     } THEN {
@@ -142,9 +142,9 @@ SINGLE_BATTLE_TEST("Final Gambit does not trigger the user's Focus Band")
 {
     GIVEN {
         ASSUME(GetItemHoldEffect(ITEM_FOCUS_BAND) == HOLD_EFFECT_FOCUS_BAND);
-        PLAYER(SPECIES_WOBBUFFET) { MaxHP(3); HP(3); Item(ITEM_FOCUS_BAND); }
+        PLAYER(SPECIES_MOONKEY) { MaxHP(3); HP(3); Item(ITEM_FOCUS_BAND); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(10); HP(10); }
+        OPPONENT(SPECIES_MOONKEY) { MaxHP(10); HP(10); }
     } WHEN {
         TURN { MOVE(player, MOVE_FINAL_GAMBIT); SEND_OUT(player, 1); }
     } SCENE {
@@ -162,9 +162,9 @@ SINGLE_BATTLE_TEST("Final Gambit does not trigger the user's Focus Sash")
 {
     GIVEN {
         ASSUME(GetItemHoldEffect(ITEM_FOCUS_SASH) == HOLD_EFFECT_FOCUS_SASH);
-        PLAYER(SPECIES_WOBBUFFET) { MaxHP(3); HP(3); Item(ITEM_FOCUS_SASH); }
+        PLAYER(SPECIES_MOONKEY) { MaxHP(3); HP(3); Item(ITEM_FOCUS_SASH); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(10); HP(10); }
+        OPPONENT(SPECIES_MOONKEY) { MaxHP(10); HP(10); }
     } WHEN {
         TURN { MOVE(player, MOVE_FINAL_GAMBIT); SEND_OUT(player, 1); }
     } SCENE {
@@ -184,7 +184,7 @@ SINGLE_BATTLE_TEST("Final Gambit does not trigger the user's Sturdy")
         WITH_CONFIG(B_STURDY, GEN_5);
         PLAYER(SPECIES_GEODUDE) { MaxHP(3); HP(3); Ability(ABILITY_STURDY); }
         PLAYER(SPECIES_GRAVELER);
-        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(10); HP(10); }
+        OPPONENT(SPECIES_MOONKEY) { MaxHP(10); HP(10); }
     } WHEN {
         TURN { MOVE(player, MOVE_FINAL_GAMBIT); SEND_OUT(player, 1); }
     } SCENE {
@@ -202,15 +202,15 @@ SINGLE_BATTLE_TEST("Final Gambit triggers the target's Focus Band")
     GIVEN {
         ASSUME(GetItemHoldEffect(ITEM_FOCUS_BAND) == HOLD_EFFECT_FOCUS_BAND);
         RNGSeed(((rng_value_t){ .ctr = 1 })); // Force Focus Band's 10% check to succeed.
-        PLAYER(SPECIES_WOBBUFFET) { MaxHP(3); HP(3); }
+        PLAYER(SPECIES_MOONKEY) { MaxHP(3); HP(3); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(2); HP(2); Item(ITEM_FOCUS_BAND); }
+        OPPONENT(SPECIES_MOONKEY) { MaxHP(2); HP(2); Item(ITEM_FOCUS_BAND); }
     } WHEN {
         TURN { MOVE(player, MOVE_FINAL_GAMBIT); SEND_OUT(player, 1); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FINAL_GAMBIT, player);
         HP_BAR(opponent, hp: 1);
-        MESSAGE("The opposing Wobbuffet hung on using its Focus Band!");
+        MESSAGE("The opposing Moonkey hung on using its Focus Band!");
         HP_BAR(player, hp: 0);
     } THEN {
         EXPECT_EQ(opponent->hp, 1);
@@ -221,15 +221,15 @@ SINGLE_BATTLE_TEST("Final Gambit triggers the target's Focus Sash")
 {
     GIVEN {
         ASSUME(GetItemHoldEffect(ITEM_FOCUS_SASH) == HOLD_EFFECT_FOCUS_SASH);
-        PLAYER(SPECIES_WOBBUFFET) { MaxHP(3); HP(3); }
+        PLAYER(SPECIES_MOONKEY) { MaxHP(3); HP(3); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(2); HP(2); Item(ITEM_FOCUS_SASH); }
+        OPPONENT(SPECIES_MOONKEY) { MaxHP(2); HP(2); Item(ITEM_FOCUS_SASH); }
     } WHEN {
         TURN { MOVE(player, MOVE_FINAL_GAMBIT); SEND_OUT(player, 1); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FINAL_GAMBIT, player);
         HP_BAR(opponent, hp: 1);
-        MESSAGE("The opposing Wobbuffet hung on using its Focus Sash!");
+        MESSAGE("The opposing Moonkey hung on using its Focus Sash!");
         HP_BAR(player, hp: 0);
     } THEN {
         EXPECT_EQ(opponent->hp, 1);
@@ -241,7 +241,7 @@ SINGLE_BATTLE_TEST("Final Gambit triggers the target's Sturdy")
 {
     GIVEN {
         WITH_CONFIG(B_STURDY, GEN_5);
-        PLAYER(SPECIES_WOBBUFFET) { MaxHP(3); HP(3); }
+        PLAYER(SPECIES_MOONKEY) { MaxHP(3); HP(3); }
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_GEODUDE) { MaxHP(2); HP(2); Ability(ABILITY_STURDY); }
     } WHEN {
@@ -259,16 +259,16 @@ SINGLE_BATTLE_TEST("Final Gambit triggers the target's Sturdy")
 SINGLE_BATTLE_TEST("Final Gambit triggers the target's Endure")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { MaxHP(3); HP(3); Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { MaxHP(3); HP(3); Speed(1); }
         PLAYER(SPECIES_WYNAUT) { Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(2); HP(2); Speed(2); }
+        OPPONENT(SPECIES_MOONKEY) { MaxHP(2); HP(2); Speed(2); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_ENDURE); MOVE(player, MOVE_FINAL_GAMBIT); SEND_OUT(player, 1); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ENDURE, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FINAL_GAMBIT, player);
         HP_BAR(opponent, hp: 1);
-        MESSAGE("The opposing Wobbuffet endured the hit!");
+        MESSAGE("The opposing Moonkey endured the hit!");
         HP_BAR(player, hp: 0);
     } THEN {
         EXPECT_EQ(opponent->hp, 1);

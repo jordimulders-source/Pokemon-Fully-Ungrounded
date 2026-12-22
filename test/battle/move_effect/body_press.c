@@ -35,8 +35,8 @@ SINGLE_BATTLE_TEST("Body Press's damage depends on the user's base Defense inste
     PARAMETRIZE { def = 150; atk = 179; } // Atk is higher
     PARAMETRIZE { atk = 150; def = 179; } // Atk is lower
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Attack(atk); Defense(def); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Attack(atk); Defense(def); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_BODY_PRESS); }
     } SCENE {
@@ -57,8 +57,8 @@ SINGLE_BATTLE_TEST("Body Press's damage depends on the user's Defense and not At
     GIVEN {
         ASSUME_STAT_CHANGE(MOVE_IRON_DEFENSE, defense: +2);
         ASSUME_STAT_CHANGE(MOVE_SWORDS_DANCE, attack: +2);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Attack(150); Defense(150); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Attack(150); Defense(150); }
     } WHEN {
         TURN { MOVE(opponent, move); }
         TURN { MOVE(opponent, MOVE_BODY_PRESS); }
@@ -80,8 +80,8 @@ SINGLE_BATTLE_TEST("Body Press uses Defense Stat even in Wonder Room", s16 damag
     PARAMETRIZE { move = MOVE_CELEBRATE; }
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_WONDER_ROOM) == EFFECT_WONDER_ROOM);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { SpDefense(50); Defense(150); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { SpDefense(50); Defense(150); }
     } WHEN {
         TURN { MOVE(opponent, move); }
         TURN { MOVE(opponent, MOVE_BODY_PRESS); }
@@ -104,8 +104,8 @@ SINGLE_BATTLE_TEST("Body Press uses Special Defense stat Stages in Wonder Room",
     GIVEN {
         ASSUME_STAT_CHANGE(MOVE_IRON_DEFENSE, defense: +2);
         ASSUME_STAT_CHANGE(MOVE_AMNESIA, spDef: +2);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { SpDefense(150); Defense(150); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { SpDefense(150); Defense(150); }
     } WHEN {
         TURN { MOVE(opponent, move); MOVE(player, MOVE_WONDER_ROOM); }
         TURN { MOVE(opponent, MOVE_BODY_PRESS); }
@@ -127,11 +127,11 @@ SINGLE_BATTLE_TEST("Body Press is influenced by Attack modifiers other than stat
     u32 status;
     u32 maxHP, hp;
 
-    PARAMETRIZE { species = SPECIES_WOBBUFFET;              ability = ABILITY_SHADOW_TAG;      item = ITEM_NONE;        status = STATUS1_NONE; maxHP = 100; hp = 100; }
-    PARAMETRIZE { species = SPECIES_WOBBUFFET;              ability = ABILITY_SHADOW_TAG;      item = ITEM_CHOICE_BAND; status = STATUS1_NONE; maxHP = 100; hp = 100; }
+    PARAMETRIZE { species = SPECIES_MOONKEY;              ability = ABILITY_SHADOW_TAG;      item = ITEM_NONE;        status = STATUS1_NONE; maxHP = 100; hp = 100; }
+    PARAMETRIZE { species = SPECIES_MOONKEY;              ability = ABILITY_SHADOW_TAG;      item = ITEM_CHOICE_BAND; status = STATUS1_NONE; maxHP = 100; hp = 100; }
     PARAMETRIZE { species = SPECIES_AZUMARILL;              ability = ABILITY_HUGE_POWER;      item = ITEM_NONE;        status = STATUS1_NONE; maxHP = 100; hp = 100; }
     PARAMETRIZE { species = SPECIES_DARMANITAN_GALAR;       ability = ABILITY_GORILLA_TACTICS; item = ITEM_NONE;        status = STATUS1_NONE; maxHP = 100; hp = 100; }
-    PARAMETRIZE { species = SPECIES_WOBBUFFET;              ability = ABILITY_SHADOW_TAG;      item = ITEM_NONE;        status = STATUS1_BURN; maxHP = 100; hp = 100; }
+    PARAMETRIZE { species = SPECIES_MOONKEY;              ability = ABILITY_SHADOW_TAG;      item = ITEM_NONE;        status = STATUS1_BURN; maxHP = 100; hp = 100; }
     PARAMETRIZE { species = SPECIES_SWELLOW;                ability = ABILITY_GUTS;            item = ITEM_NONE;        status = STATUS1_BURN; maxHP = 100; hp = 100; }
     PARAMETRIZE { species = SPECIES_ARCHEOPS;               ability = ABILITY_DEFEATIST;       item = ITEM_NONE;        status = STATUS1_NONE; maxHP = 100; hp = 50;  }
     PARAMETRIZE { species = SPECIES_REGIGIGAS;              ability = ABILITY_SLOW_START;      item = ITEM_NONE;        status = STATUS1_NONE; maxHP = 100; hp = 100; }
@@ -139,7 +139,7 @@ SINGLE_BATTLE_TEST("Body Press is influenced by Attack modifiers other than stat
     GIVEN {
         ASSUME(GetItemHoldEffect(ITEM_CHOICE_BAND) == HOLD_EFFECT_CHOICE_BAND);
         PLAYER(species) { Ability(ability); Item(item); Status1(status); MaxHP(maxHP); HP(hp); Attack(100); Defense(100); }
-        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(500); HP(500); Defense(100); }
+        OPPONENT(SPECIES_MOONKEY) { MaxHP(500); HP(500); Defense(100); }
     } WHEN {
         TURN { MOVE(player, MOVE_BODY_PRESS); }
     } SCENE {
@@ -163,17 +163,17 @@ SINGLE_BATTLE_TEST("Body Press is not influenced by Defense modifiers other than
     enum Item item;
     u32 status;
 
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_SHADOW_TAG;   item = ITEM_NONE;         status = STATUS1_NONE; }
+    PARAMETRIZE { species = SPECIES_MOONKEY; ability = ABILITY_SHADOW_TAG;   item = ITEM_NONE;         status = STATUS1_NONE; }
     PARAMETRIZE { species = SPECIES_FURFROU;   ability = ABILITY_FUR_COAT;     item = ITEM_NONE;         status = STATUS1_NONE; }
     PARAMETRIZE { species = SPECIES_MILOTIC;   ability = ABILITY_MARVEL_SCALE; item = ITEM_NONE;        status = STATUS1_POISON; }
     PARAMETRIZE { species = SPECIES_PORYGON;   ability = ABILITY_TRACE;        item = ITEM_EVIOLITE;     status = STATUS1_NONE; }
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_SHADOW_TAG;   item = ITEM_ASSAULT_VEST; status = STATUS1_NONE; }
+    PARAMETRIZE { species = SPECIES_MOONKEY; ability = ABILITY_SHADOW_TAG;   item = ITEM_ASSAULT_VEST; status = STATUS1_NONE; }
 
     GIVEN {
         ASSUME(GetItemHoldEffect(ITEM_EVIOLITE) == HOLD_EFFECT_EVIOLITE);
         ASSUME(GetItemHoldEffect(ITEM_ASSAULT_VEST) == HOLD_EFFECT_ASSAULT_VEST);
         PLAYER(species) { Ability(ability); Item(item); Status1(status); Attack(100); Defense(100); SpDefense(100); }
-        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(500); HP(500); Defense(100); }
+        OPPONENT(SPECIES_MOONKEY) { MaxHP(500); HP(500); Defense(100); }
     } WHEN {
         TURN { MOVE(player, MOVE_BODY_PRESS); }
     } SCENE {

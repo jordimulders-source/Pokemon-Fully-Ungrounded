@@ -8,7 +8,7 @@ SINGLE_BATTLE_TEST("Contact Mine takes 1/3 of the attacker's max HP only on the 
     GIVEN {
         ASSUME(MoveMakesContact(MOVE_SCRATCH));
         PLAYER(SPECIES_PINCURCHIN_REGIONAL) { Ability(ABILITY_CONTACT_MINE); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(300); MaxHP(300); }
+        OPPONENT(SPECIES_MOONKEY) { HP(300); MaxHP(300); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SCRATCH); }
         TURN { MOVE(opponent, MOVE_SCRATCH); }
@@ -27,7 +27,7 @@ SINGLE_BATTLE_TEST("Contact Mine explodes once during a multi-hit move")
     GIVEN {
         ASSUME(MoveMakesContact(MOVE_DOUBLE_KICK));
         PLAYER(SPECIES_PINCURCHIN_REGIONAL) { Ability(ABILITY_CONTACT_MINE); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(300); MaxHP(300); }
+        OPPONENT(SPECIES_MOONKEY) { HP(300); MaxHP(300); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_DOUBLE_KICK); }
     } THEN {
@@ -40,7 +40,7 @@ SINGLE_BATTLE_TEST("Contact Mine is armed again after switching")
     GIVEN {
         PLAYER(SPECIES_PINCURCHIN_REGIONAL) { Ability(ABILITY_CONTACT_MINE); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET) { HP(300); MaxHP(300); }
+        OPPONENT(SPECIES_MOONKEY) { HP(300); MaxHP(300); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SCRATCH); }
         TURN { SWITCH(player, 1); }
@@ -56,7 +56,7 @@ SINGLE_BATTLE_TEST("Contact Mine ignores moves without contact, also keeping the
     GIVEN {
         ASSUME(!MoveMakesContact(MOVE_SWIFT));
         PLAYER(SPECIES_PINCURCHIN_REGIONAL) { Ability(ABILITY_CONTACT_MINE); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(300); MaxHP(300); }
+        OPPONENT(SPECIES_MOONKEY) { HP(300); MaxHP(300); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SWIFT); }
         TURN { MOVE(opponent, MOVE_SCRATCH); }

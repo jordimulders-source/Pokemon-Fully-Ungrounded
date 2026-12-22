@@ -21,7 +21,7 @@ AI_SINGLE_BATTLE_TEST("AI will not try to lower opposing stats if target is prot
         WITH_CONFIG(B_ILLUMINATE_EFFECT, GEN_9);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_OMNISCIENT);
         PLAYER(species) { Ability(ability); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_TACKLE, move); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_TACKLE, move); }
     } WHEN {
         TURN { SCORE_LT_VAL(opponent, move, AI_SCORE_DEFAULT); }
     }
@@ -43,8 +43,8 @@ AI_DOUBLE_BATTLE_TEST("AI will not try to lower opposing stats if target is prot
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_OMNISCIENT);
         PLAYER(SPECIES_COMFEY) { Ability(ABILITY_FLOWER_VEIL); }
         PLAYER(SPECIES_BULBASAUR);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_TACKLE, move); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_TACKLE, move); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { SCORE_LT_VAL(opponentLeft, move, AI_SCORE_DEFAULT, target: playerRight); }
     }
@@ -62,9 +62,9 @@ AI_DOUBLE_BATTLE_TEST("AI avoids Mind Reader and Lock-On while any target is loc
         TIE_BREAK_SCORE(RNG_AI_SCORE_TIE_DOUBLES_MOVE, SCORE_TIE_LO, 0);
         TIE_BREAK_TARGET(TARGET_TIE_LO, 0);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(move, MOVE_SCRATCH); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(move, MOVE_SCRATCH); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { EXPECT_MOVE(opponentLeft, move, target: playerLeft); }
@@ -88,9 +88,9 @@ AI_DOUBLE_BATTLE_TEST("AI attacks the target of its active Mind Reader or Lock-O
         TIE_BREAK_SCORE(RNG_AI_SCORE_TIE_DOUBLES_MOVE, SCORE_TIE_LO, 0);
         TIE_BREAK_TARGET(TARGET_TIE_LO, 0);
         AI_FLAGS(AI_FLAG_SMART_TRAINER | AI_FLAG_PREFER_HIGHEST_DAMAGE_MOVE);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(move, MOVE_HYDRO_PUMP); }
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Moves(move, MOVE_HYDRO_PUMP); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { EXPECT_MOVE(opponentLeft, move, target: playerLeft); }
@@ -130,7 +130,7 @@ AI_SINGLE_BATTLE_TEST("AI predicts semi-invulnerable entry and chooses a move th
         ASSUME(MoveDamagesUnderWater(MOVE_SURF));
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_OMNISCIENT | AI_FLAG_PREDICT_MOVE);
         PLAYER(SPECIES_MAGIKARP) { Speed(2); Moves(playerMove); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); Moves(MOVE_THUNDERBOLT, MOVE_SURF); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); Moves(MOVE_THUNDERBOLT, MOVE_SURF); }
     } WHEN {
         TURN {
             MOVE(player, playerMove);
@@ -169,7 +169,7 @@ AI_SINGLE_BATTLE_TEST("Protect: AI avoids Protect vs Unseen Fist contact (Single
         ASSUME(MoveMakesContact(MOVE_TACKLE));
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_OMNISCIENT | AI_FLAG_PREDICT_MOVE);
         PLAYER(species) { Ability(ability); Moves(MOVE_TACKLE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(protectMove, MOVE_SCRATCH); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(protectMove, MOVE_SCRATCH); }
     } WHEN {
         if (shouldProtect)
         {
@@ -218,9 +218,9 @@ AI_DOUBLE_BATTLE_TEST("Protect: AI avoids Protect vs Unseen Fist contact (Double
         ASSUME(MoveMakesContact(MOVE_TACKLE));
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_OMNISCIENT | AI_FLAG_PREDICT_MOVE);
         PLAYER(species) { Ability(ability); Moves(MOVE_TACKLE); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(protectMove, MOVE_SCRATCH); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_SCRATCH); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Moves(protectMove, MOVE_SCRATCH); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_SCRATCH); }
     } WHEN {
         if (shouldProtect)
         {
@@ -260,8 +260,8 @@ AI_SINGLE_BATTLE_TEST("Protect: AI avoids Protect vs moves that ignore protectio
         else
             ASSUME(MoveIgnoresProtect(move));
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_OMNISCIENT | AI_FLAG_PREDICT_MOVE);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(move); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_PROTECT, MOVE_SCRATCH); }
+        PLAYER(SPECIES_MOONKEY) { Moves(move); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_PROTECT, MOVE_SCRATCH); }
     } WHEN {
         TURN {
             MOVE(player, move);
@@ -292,10 +292,10 @@ AI_DOUBLE_BATTLE_TEST("Protect: AI avoids Protect vs moves that ignore protectio
         else
             ASSUME(MoveIgnoresProtect(move));
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_OMNISCIENT | AI_FLAG_PREDICT_MOVE);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(move); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_PROTECT, MOVE_SCRATCH); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Moves(move); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_PROTECT, MOVE_SCRATCH); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {
             MOVE(playerLeft, move, target: opponentLeft);
@@ -322,8 +322,8 @@ AI_SINGLE_BATTLE_TEST("AI penalizes Yawn when target can self-status with Flame/
         ASSUME(gItemsInfo[ITEM_FLAME_ORB].holdEffect == HOLD_EFFECT_FLAME_ORB);
         ASSUME(gItemsInfo[ITEM_TOXIC_ORB].holdEffect == HOLD_EFFECT_TOXIC_ORB);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_OMNISCIENT);
-        PLAYER(SPECIES_WOBBUFFET) { Item(heldItem); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_YAWN, MOVE_SCRATCH); }
+        PLAYER(SPECIES_MOONKEY) { Item(heldItem); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_YAWN, MOVE_SCRATCH); }
     } WHEN {
         TURN {
             if (shouldYawn)
@@ -349,7 +349,7 @@ AI_SINGLE_BATTLE_TEST("AI avoids Thunder Wave when it can not paralyse target")
         ASSUME(GetMoveNonVolatileStatus(MOVE_THUNDER_WAVE) == MOVE_EFFECT_PARALYSIS);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_OMNISCIENT);
         PLAYER(species) { Ability(ability); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE, MOVE_THUNDER_WAVE); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE, MOVE_THUNDER_WAVE); }
     } WHEN {
         TURN { SCORE_EQ(opponent, MOVE_CELEBRATE, MOVE_THUNDER_WAVE); } // Both get -10
     }
@@ -372,7 +372,7 @@ AI_SINGLE_BATTLE_TEST("AI avoids Will-o-Wisp when it can not burn target")
         ASSUME(GetMoveNonVolatileStatus(MOVE_WILL_O_WISP) == MOVE_EFFECT_BURN);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_OMNISCIENT);
         PLAYER(species) { Ability(ability); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE, MOVE_WILL_O_WISP); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE, MOVE_WILL_O_WISP); }
     } WHEN {
         TURN { SCORE_EQ(opponent, MOVE_CELEBRATE, MOVE_WILL_O_WISP); } // Both get -10
     }
@@ -393,7 +393,7 @@ AI_SINGLE_BATTLE_TEST("AI avoids hypnosis when it can not put target to sleep")
         ASSUME(GetMoveNonVolatileStatus(MOVE_HYPNOSIS) == MOVE_EFFECT_SLEEP);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_OMNISCIENT);
         PLAYER(species) { Ability(ability); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE, MOVE_HYPNOSIS); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE, MOVE_HYPNOSIS); }
     } WHEN {
         TURN { SCORE_EQ(opponent, MOVE_CELEBRATE, MOVE_HYPNOSIS); } // Both get -10
     }
@@ -414,7 +414,7 @@ AI_SINGLE_BATTLE_TEST("AI avoids toxic when it can not poison target")
         ASSUME(GetMoveNonVolatileStatus(MOVE_TOXIC) == MOVE_EFFECT_TOXIC);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_OMNISCIENT);
         PLAYER(species) { Ability(ability); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE, MOVE_TOXIC); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE, MOVE_TOXIC); }
     } WHEN {
         TURN { SCORE_EQ(opponent, MOVE_CELEBRATE, MOVE_TOXIC); } // Both get -10
     }

@@ -118,6 +118,10 @@
 #define FLIP    0
 #define NO_FLIP 1
 
+#if TESTING
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Woverride-init" // proefpop onderaan
+#endif
 const struct SpeciesInfo gSpeciesInfo[] =
 {
     [SPECIES_NONE] =
@@ -183,6 +187,22 @@ const struct SpeciesInfo gSpeciesInfo[] =
     #include "species_info/gen_8_families.h"
     #include "species_info/gen_9_families.h"
     #include "species_info/fu_families.h"
+
+#if TESTING
+    // Vaste proefpop van de tests (Jordi, 22 dec: niet meer Wobbuffet). Alleen in de test-ROM: types van de echte Moonkey
+    // (puur Psychic, geen immuniteiten), met de statlijn en abilities waarop de tests van upstream zijn afgesteld.
+    // De echte Moonkey staat in fu_families.h; wijzigingen daar raken de tests dus niet.
+    [SPECIES_MOONKEY].baseHP = 190,
+    [SPECIES_MOONKEY].baseAttack = 33,
+    [SPECIES_MOONKEY].baseDefense = 58,
+    [SPECIES_MOONKEY].baseSpeed = 33,
+    [SPECIES_MOONKEY].baseSpAttack = 33,
+    [SPECIES_MOONKEY].baseSpDefense = 58,
+    [SPECIES_MOONKEY].weight = 285,
+    [SPECIES_MOONKEY].genderRatio = PERCENT_FEMALE(50),
+    [SPECIES_MOONKEY].abilities = { ABILITY_SHADOW_TAG, ABILITY_NONE, ABILITY_TELEPATHY },
+    [SPECIES_MOONKEY].evolutions = NULL,
+#endif
 
     [SPECIES_EGG] =
     {
@@ -271,6 +291,9 @@ const struct SpeciesInfo gSpeciesInfo[] =
     },
     */
 };
+#if TESTING
+#pragma GCC diagnostic pop
+#endif
 
 const struct EggData gEggDatas[EGG_ID_COUNT] =
 {

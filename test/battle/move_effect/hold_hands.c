@@ -11,8 +11,8 @@ DOUBLE_BATTLE_TEST("Hold Hands is blocked by Crafty Shield")
     GIVEN {
         PLAYER(SPECIES_WYNAUT);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {
             MOVE(playerLeft, MOVE_CRAFTY_SHIELD, target: opponentLeft);

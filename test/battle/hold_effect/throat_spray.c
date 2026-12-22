@@ -13,10 +13,10 @@ DOUBLE_BATTLE_TEST("Throat Spray activates after both hits of a spread move")
     GIVEN {
         ASSUME(IsSoundMove(MOVE_HYPER_VOICE) == TRUE);
         ASSUME(GetMoveTarget(MOVE_HYPER_VOICE) == TARGET_BOTH);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_THROAT_SPRAY); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_THROAT_SPRAY); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_HYPER_VOICE); }
     } SCENE {
@@ -34,10 +34,10 @@ DOUBLE_BATTLE_TEST("Throat Spray activates after both hits of a spread move, eve
     GIVEN {
         ASSUME(IsSoundMove(MOVE_BOOMBURST) == TRUE);
         ASSUME(GetMoveTarget(MOVE_BOOMBURST) == TARGET_FOES_AND_ALLY);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_THROAT_SPRAY); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_THROAT_SPRAY); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_BOOMBURST); MOVE(opponentRight, MOVE_PROTECT);}
     } SCENE {
@@ -53,10 +53,10 @@ DOUBLE_BATTLE_TEST("Throat Spray does not activate if both foes take no damage f
     GIVEN {
         ASSUME(IsSoundMove(MOVE_HYPER_VOICE) == TRUE);
         ASSUME(GetMoveTarget(MOVE_HYPER_VOICE) == TARGET_BOTH);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_THROAT_SPRAY); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_THROAT_SPRAY); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_SOUNDPROOF); }
-        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_SOUNDPROOF); }
+        OPPONENT(SPECIES_MOONKEY) { Ability(ABILITY_SOUNDPROOF); }
+        OPPONENT(SPECIES_MOONKEY) { Ability(ABILITY_SOUNDPROOF); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_HYPER_VOICE);}
     } SCENE {
@@ -74,8 +74,8 @@ SINGLE_BATTLE_TEST("Throat Spray increases Sp. Atk by one stage")
 
     GIVEN {
         ASSUME(IsSoundMove(MOVE_HYPER_VOICE) == TRUE);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_THROAT_SPRAY); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_THROAT_SPRAY); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_HYPER_VOICE); }
         TURN { MOVE(player, MOVE_HYPER_VOICE); }
@@ -102,8 +102,8 @@ SINGLE_BATTLE_TEST("Throat Spray activates when a sound move is used")
         ASSUME(IsSoundMove(MOVE_HOWL) == TRUE);
         ASSUME(IsSoundMove(MOVE_ECHOED_VOICE) == TRUE);
         ASSUME(IsSoundMove(MOVE_SWIFT) == FALSE);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_THROAT_SPRAY); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_THROAT_SPRAY); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, move); }
     } SCENE {
@@ -124,8 +124,8 @@ SINGLE_BATTLE_TEST("Throat Spray does not activate if move fails")
     GIVEN {
         ASSUME(IsSoundMove(MOVE_PARTING_SHOT) == TRUE);
         ASSUME(IsSoundMove(MOVE_TORCH_SONG) == TRUE);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_THROAT_SPRAY); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_THROAT_SPRAY); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_PROTECT); MOVE(player, MOVE_PARTING_SHOT); }
 	TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_CELEBRATE);  }
@@ -150,8 +150,8 @@ SINGLE_BATTLE_TEST("Throat Spray does not activate if user flinches")
 {
     GIVEN {
         ASSUME(IsSoundMove(MOVE_HYPER_VOICE) == TRUE);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_THROAT_SPRAY); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_THROAT_SPRAY); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_FAKE_OUT); MOVE(player, MOVE_HYPER_VOICE); }
     } SCENE {
@@ -167,8 +167,8 @@ SINGLE_BATTLE_TEST("Throat Spray does not activate if user flinches with status 
 {
     GIVEN {
         ASSUME(IsSoundMove(MOVE_HYPER_VOICE) == TRUE);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_THROAT_SPRAY); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_THROAT_SPRAY); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_FAKE_OUT); MOVE(player, MOVE_HOWL); }
     } SCENE {
@@ -185,7 +185,7 @@ SINGLE_BATTLE_TEST("Throat Spray is not blocked by Sheer Force")
     GIVEN {
         ASSUME(IsSoundMove(MOVE_BUG_BUZZ) == TRUE);
         PLAYER(SPECIES_NIDOKING) { Ability(ABILITY_SHEER_FORCE); Item(ITEM_THROAT_SPRAY); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_BUG_BUZZ); }
     } SCENE {
@@ -198,9 +198,9 @@ SINGLE_BATTLE_TEST("Throat Spray will not activate if the mon just switched in")
 {
     GIVEN {
         ASSUME(IsSoundMove(MOVE_HYPER_VOICE) == TRUE);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_THROAT_SPRAY); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_RED_CARD); }
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_THROAT_SPRAY); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_RED_CARD); }
     } WHEN {
         TURN { MOVE(player, MOVE_HYPER_VOICE); }
     } SCENE {
@@ -221,8 +221,8 @@ DOUBLE_BATTLE_TEST("Throat Spray activates on user and bouncer if at least one t
         ASSUME(IsSoundMove(MOVE_GROWL));
         ASSUME(MoveCanBeBouncedBack(MOVE_GROWL));
         ASSUME(GetMoveTarget(MOVE_GROWL) == TARGET_BOTH);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_THROAT_SPRAY); }
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_THROAT_SPRAY); }
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_HATTERENE) { Ability(ABILITY_MAGIC_BOUNCE); Item(ITEM_THROAT_SPRAY); }
         OPPONENT(SPECIES_WHISMUR) { Ability(ability); }
     } WHEN {

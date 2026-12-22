@@ -14,7 +14,7 @@ SINGLE_BATTLE_TEST("Carapace halves damage from Fighting and Ground moves only",
     PARAMETRIZE { move = MOVE_IRON_HEAD; ability = ABILITY_CARAPACE; }
     PARAMETRIZE { move = MOVE_IRON_HEAD; ability = ABILITY_BALL_FETCH; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         // Blobble (Water): neutraal voor Fighting en Ground; bij Glyptitan (4x) vergroot de zwakte het afronden
         OPPONENT(SPECIES_BLOBBLE) { Ability(ability); HP(900); MaxHP(900); }
     } WHEN {

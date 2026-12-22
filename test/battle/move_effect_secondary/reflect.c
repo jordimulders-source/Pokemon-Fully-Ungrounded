@@ -14,7 +14,7 @@ SINGLE_BATTLE_TEST("Baddy Bad sets up Reflect when it was succesful")
 
     GIVEN {
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {
             MOVE(opponent, MOVE_SAND_ATTACK);
@@ -38,7 +38,7 @@ SINGLE_BATTLE_TEST("Baddy Bad can still damage the target when Reflect is alread
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_REFLECT) == EFFECT_REFLECT);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_REFLECT); }
         TURN { MOVE(player, MOVE_BADDY_BAD); }

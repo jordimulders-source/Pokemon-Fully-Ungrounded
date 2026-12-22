@@ -14,8 +14,8 @@ SINGLE_BATTLE_TEST("Frustration's power increases the lower the user's friendshi
     PARAMETRIZE { friendship = 100; }
     PARAMETRIZE { friendship = 0; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Friendship(friendship); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Friendship(friendship); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FRUSTRATION); }
     } SCENE {
@@ -33,8 +33,8 @@ SINGLE_BATTLE_TEST("Frustration does 0 damage at max Friendship (Gen 2)")
 
     GIVEN {
         WITH_CONFIG(B_RETURN_FRUSTRATION_DMG, GEN_2);
-        PLAYER(SPECIES_WOBBUFFET) { Friendship(255); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Friendship(255); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FRUSTRATION); }
     } SCENE {
@@ -50,8 +50,8 @@ SINGLE_BATTLE_TEST("Frustration does 1 damage at max Friendship (Gen 3+)")
     s16 damage;
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Friendship(255); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Friendship(255); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FRUSTRATION); }
     } SCENE {

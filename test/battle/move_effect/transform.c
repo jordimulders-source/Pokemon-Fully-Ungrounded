@@ -16,15 +16,15 @@ SINGLE_BATTLE_TEST("Transform fails on semi-invulnerable target in Gen2+")
 
     GIVEN {
         WITH_CONFIG(B_TRANSFORM_SEMI_INV_FAIL, genConfig);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(50); Moves(MOVE_DIG); }
+        PLAYER(SPECIES_MOONKEY) { Speed(50); Moves(MOVE_DIG); }
         OPPONENT(SPECIES_DITTO) { Speed(10); Moves(MOVE_TRANSFORM); }
     } WHEN {
         TURN { MOVE(player, MOVE_DIG); MOVE(opponent, MOVE_TRANSFORM); }
     } SCENE {
         if (expectFail)
-            MESSAGE("Wobbuffet avoided the attack!");
+            MESSAGE("Moonkey avoided the attack!");
         else
-            MESSAGE("The opposing Ditto transformed into Wobbuffet!");
+            MESSAGE("The opposing Ditto transformed into Moonkey!");
     }
 }
 
@@ -39,16 +39,16 @@ SINGLE_BATTLE_TEST("Transform fails on transformed target in Gen2+")
     GIVEN {
         WITH_CONFIG(B_TRANSFORM_TARGET_FAIL, genConfig);
         PLAYER(SPECIES_DITTO) { Speed(50); Moves(MOVE_TRANSFORM, MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(10); Moves(MOVE_TRANSFORM, MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(10); Moves(MOVE_TRANSFORM, MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_TRANSFORM); MOVE(opponent, MOVE_CELEBRATE); }
         TURN { MOVE(player, MOVE_CELEBRATE); MOVE(opponent, MOVE_TRANSFORM); }
     } SCENE {
-        MESSAGE("Ditto transformed into Wobbuffet!");
+        MESSAGE("Ditto transformed into Moonkey!");
         if (expectFail)
             MESSAGE("But it failed!");
         else
-            MESSAGE("The opposing Wobbuffet transformed into Wobbuffet!");
+            MESSAGE("The opposing Moonkey transformed into Moonkey!");
     }
 }
 
@@ -62,17 +62,17 @@ SINGLE_BATTLE_TEST("Transform fails when the user is already transformed in Gen5
 
     GIVEN {
         WITH_CONFIG(B_TRANSFORM_USER_FAIL, genConfig);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(50); Moves(MOVE_TRANSFORM, MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Speed(50); Moves(MOVE_TRANSFORM, MOVE_CELEBRATE); }
         OPPONENT(SPECIES_DITTO) { Speed(10); Moves(MOVE_TRANSFORM, MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE); MOVE(opponent, MOVE_TRANSFORM); }
         TURN { MOVE(player, MOVE_CELEBRATE); MOVE(opponent, MOVE_TRANSFORM); }
     } SCENE {
-        MESSAGE("The opposing Ditto transformed into Wobbuffet!");
+        MESSAGE("The opposing Ditto transformed into Moonkey!");
         if (expectFail)
             MESSAGE("But it failed!");
         else
-            MESSAGE("The opposing Ditto transformed into Wobbuffet!");
+            MESSAGE("The opposing Ditto transformed into Moonkey!");
     }
 }
 
@@ -86,7 +86,7 @@ SINGLE_BATTLE_TEST("Transform fails on target behind substitute in Gen5+")
 
     GIVEN {
         WITH_CONFIG(B_TRANSFORM_SUBSTITUTE_FAIL, genConfig);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(50); Moves(MOVE_SUBSTITUTE); }
+        PLAYER(SPECIES_MOONKEY) { Speed(50); Moves(MOVE_SUBSTITUTE); }
         OPPONENT(SPECIES_DITTO) { Speed(10); Moves(MOVE_TRANSFORM); }
     } WHEN {
         TURN { MOVE(player, MOVE_SUBSTITUTE); MOVE(opponent, MOVE_TRANSFORM); }
@@ -94,7 +94,7 @@ SINGLE_BATTLE_TEST("Transform fails on target behind substitute in Gen5+")
         if (expectFail)
             MESSAGE("But it failed!");
         else
-            MESSAGE("The opposing Ditto transformed into Wobbuffet!");
+            MESSAGE("The opposing Ditto transformed into Moonkey!");
     }
 }
 
@@ -137,7 +137,7 @@ SINGLE_BATTLE_TEST("(TERA) Transform does not copy the target's Tera Type, and i
     PARAMETRIZE { playerDoTera = GIMMICK_TERA; }
     PARAMETRIZE { playerDoTera = GIMMICK_NONE; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE, MOVE_SCRATCH, MOVE_EARTHQUAKE); TeraType(TYPE_GHOST); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE, MOVE_SCRATCH, MOVE_EARTHQUAKE); TeraType(TYPE_GHOST); }
         OPPONENT(SPECIES_DITTO) { TeraType(TYPE_FLYING); }
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE, gimmick: playerDoTera); MOVE(opponent, MOVE_TRANSFORM); }
@@ -151,7 +151,7 @@ SINGLE_BATTLE_TEST("(TERA) Transform does not copy the target's Tera Type, and i
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
         // turn 3
-        MESSAGE("Wobbuffet used Earthquake!");
+        MESSAGE("Moonkey used Earthquake!");
         MESSAGE("It doesn't affect the opposing Ditto…");
         NOT { HP_BAR(opponent); }
     }
@@ -161,7 +161,7 @@ SINGLE_BATTLE_TEST("Transform returns the user to normal at the end of the battl
 {
     GIVEN {
         PLAYER(SPECIES_DITTO) { HP(1); }
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_PIDGEOT) { Item(ITEM_PIDGEOTITE); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); MOVE(player, MOVE_TRANSFORM); }
@@ -179,7 +179,7 @@ DOUBLE_BATTLE_TEST("Transform copies a target's Flying type but not its active R
         ASSUME(GetSpeciesType(SPECIES_SWELLOW, 0) == TYPE_NORMAL);
         ASSUME(GetSpeciesType(SPECIES_SWELLOW, 1) == TYPE_FLYING);
         PLAYER(SPECIES_SWELLOW) { Speed(4); HP(1); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(2); }
+        PLAYER(SPECIES_MOONKEY) { Speed(2); }
         OPPONENT(SPECIES_DITTO) { Ability(ABILITY_LIMBER); Speed(3); HP(100); MaxHP(100); }
         OPPONENT(SPECIES_WYNAUT) { Speed(1); }
     } WHEN {
@@ -242,7 +242,7 @@ SINGLE_BATTLE_TEST("Transform copies the target's stat stages")
 {
     GIVEN {
         PLAYER(SPECIES_DITTO) { Speed(1); Moves(MOVE_TRANSFORM); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(2); Moves(MOVE_SWORDS_DANCE); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(2); Moves(MOVE_SWORDS_DANCE); }
     } WHEN {
         TURN { MOVE(player, MOVE_TRANSFORM); MOVE(opponent, MOVE_SWORDS_DANCE); }
     } THEN {
@@ -258,7 +258,7 @@ SINGLE_BATTLE_TEST("Transform gives each copied move 5 PP regardless of the targ
         ASSUME(GetMovePP(MOVE_GROWL) >= 5);
         ASSUME(GetMovePP(MOVE_CELEBRATE) >= 5);
         PLAYER(SPECIES_DITTO) { Moves(MOVE_TRANSFORM); }
-        OPPONENT(SPECIES_WOBBUFFET) {
+        OPPONENT(SPECIES_MOONKEY) {
             MovesWithPP({MOVE_SCRATCH, 1}, {MOVE_WATER_GUN, 2}, {MOVE_GROWL, 3}, {MOVE_CELEBRATE, 4});
         }
     } WHEN {
@@ -297,7 +297,7 @@ SINGLE_BATTLE_TEST("Transform copies the target's shiny state in Gen4+")
     GIVEN {
         WITH_CONFIG(B_TRANSFORM_SHINY, GEN_4);
         PLAYER(SPECIES_DITTO) { Moves(MOVE_TRANSFORM); Shiny(!targetIsShiny); }
-        OPPONENT(SPECIES_WOBBUFFET) { Shiny(targetIsShiny); }
+        OPPONENT(SPECIES_MOONKEY) { Shiny(targetIsShiny); }
     } WHEN {
         TURN { MOVE(player, MOVE_TRANSFORM); }
     } THEN {

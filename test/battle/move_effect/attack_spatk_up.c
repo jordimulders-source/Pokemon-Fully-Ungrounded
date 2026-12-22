@@ -17,8 +17,8 @@ SINGLE_BATTLE_TEST("Work Up raises Attack and Sp. Attack by 1 stage each", s16 d
     GIVEN {
         ASSUME(GetMoveCategory(MOVE_SCRATCH) == DAMAGE_CATEGORY_PHYSICAL);
         ASSUME(GetMoveCategory(MOVE_SWIFT) == DAMAGE_CATEGORY_SPECIAL);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         if (raiseStats) TURN { MOVE(player, MOVE_WORK_UP); }
         TURN { MOVE(player, move); }
@@ -26,8 +26,8 @@ SINGLE_BATTLE_TEST("Work Up raises Attack and Sp. Attack by 1 stage each", s16 d
         if (raiseStats) {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_WORK_UP, player);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-            MESSAGE("Wobbuffet's Attack rose!");
-            MESSAGE("Wobbuffet's Sp. Atk rose!");
+            MESSAGE("Moonkey's Attack rose!");
+            MESSAGE("Moonkey's Sp. Atk rose!");
         }
         ANIMATION(ANIM_TYPE_MOVE, move, player);
         HP_BAR(opponent, captureDamage: &results[i].damage);

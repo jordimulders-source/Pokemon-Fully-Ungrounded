@@ -15,20 +15,20 @@ SINGLE_BATTLE_TEST("Focus Punch activates only if not damaged")
     PARAMETRIZE { move = MOVE_LEER; activate = TRUE; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FOCUS_PUNCH); MOVE(opponent, move); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_FOCUS_PUNCH_SETUP, player);
-        MESSAGE("Wobbuffet is tightening its focus!");
+        MESSAGE("Moonkey is tightening its focus!");
         ANIMATION(ANIM_TYPE_MOVE, move, opponent);
 
         if (activate) {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_FOCUS_PUNCH, player);
             HP_BAR(opponent);
         } else {
-            MESSAGE("Wobbuffet lost its focus and couldn't move!");
+            MESSAGE("Moonkey lost its focus and couldn't move!");
             NONE_OF {
                 ANIMATION(ANIM_TYPE_MOVE, MOVE_FOCUS_PUNCH, player);
                 HP_BAR(opponent);
@@ -40,9 +40,9 @@ SINGLE_BATTLE_TEST("Focus Punch activates only if not damaged")
 DOUBLE_BATTLE_TEST("Focus Punch activation is based on Speed")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(2); }
+        PLAYER(SPECIES_MOONKEY) { Speed(2); }
         PLAYER(SPECIES_WYNAUT) { Speed(3); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
         OPPONENT(SPECIES_WYNAUT) { Speed(5); }
     } WHEN {
         TURN { MOVE(opponentRight, MOVE_FOCUS_PUNCH, target: playerLeft); MOVE(playerRight, MOVE_FOCUS_PUNCH, target: opponentLeft); MOVE(playerLeft, MOVE_FOCUS_PUNCH, target: opponentLeft); MOVE(opponentLeft, MOVE_FOCUS_PUNCH, target: playerLeft); }
@@ -55,10 +55,10 @@ DOUBLE_BATTLE_TEST("Focus Punch activation is based on Speed")
         MESSAGE("Wynaut is tightening its focus!");
 
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_FOCUS_PUNCH_SETUP, playerLeft);
-        MESSAGE("Wobbuffet is tightening its focus!");
+        MESSAGE("Moonkey is tightening its focus!");
 
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_FOCUS_PUNCH_SETUP, opponentLeft);
-        MESSAGE("The opposing Wobbuffet is tightening its focus!");
+        MESSAGE("The opposing Moonkey is tightening its focus!");
 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FOCUS_PUNCH, opponentRight);
         HP_BAR(playerLeft);
@@ -66,8 +66,8 @@ DOUBLE_BATTLE_TEST("Focus Punch activation is based on Speed")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FOCUS_PUNCH, playerRight);
         HP_BAR(opponentLeft);
 
-        MESSAGE("Wobbuffet lost its focus and couldn't move!");
-        MESSAGE("The opposing Wobbuffet lost its focus and couldn't move!");
+        MESSAGE("Moonkey lost its focus and couldn't move!");
+        MESSAGE("The opposing Moonkey lost its focus and couldn't move!");
     }
 }
 
@@ -80,23 +80,23 @@ SINGLE_BATTLE_TEST("Focus Punch activates when Focus Band/Focus Sash blocks OHKO
 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_FISSURE) == EFFECT_OHKO);
-        PLAYER(SPECIES_WOBBUFFET) { Item(item); };
-        OPPONENT(SPECIES_WOBBUFFET) {};
+        PLAYER(SPECIES_MOONKEY) { Item(item); };
+        OPPONENT(SPECIES_MOONKEY) {};
     } WHEN {
         TURN { MOVE(player, MOVE_FOCUS_PUNCH); MOVE(opponent, MOVE_FISSURE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_FOCUS_PUNCH_SETUP, player);
-        MESSAGE("Wobbuffet is tightening its focus!");
+        MESSAGE("Moonkey is tightening its focus!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FISSURE, opponent);
 
         if (item) {
-            MESSAGE("Wobbuffet used Focus Punch!");
+            MESSAGE("Moonkey used Focus Punch!");
             ANIMATION(ANIM_TYPE_MOVE, MOVE_FOCUS_PUNCH, player);
             HP_BAR(opponent);
         } else {
-            MESSAGE("Wobbuffet fainted!");
+            MESSAGE("Moonkey fainted!");
             NONE_OF {
-                MESSAGE("Wobbuffet used Focus Punch!");
+                MESSAGE("Moonkey used Focus Punch!");
                 ANIMATION(ANIM_TYPE_MOVE, MOVE_FOCUS_PUNCH, player);
                 HP_BAR(opponent);
             }
@@ -114,7 +114,7 @@ SINGLE_BATTLE_TEST("Focus Punch activates when Disguise block a OHKO move (Gen8+
         ASSUME(GetMoveEffect(MOVE_FISSURE) == EFFECT_OHKO);
         WITH_CONFIG(B_DISGUISE_HP_LOSS, GEN_8);
         PLAYER(SPECIES_MIMIKYU_DISGUISED) { Ability(ABILITY_DISGUISE); }
-        OPPONENT(SPECIES_WOBBUFFET) {};
+        OPPONENT(SPECIES_MOONKEY) {};
     } WHEN {
         TURN { MOVE(player, MOVE_FOCUS_PUNCH); MOVE(opponent, move); }
     } SCENE {
@@ -147,17 +147,17 @@ SINGLE_BATTLE_TEST("Focus Punch does not activate when Focus Band/Focus Sash/Stu
 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_SEISMIC_TOSS) == EFFECT_LEVEL_DAMAGE);
-        PLAYER(SPECIES_WOBBUFFET) { Item(item); Ability(ability); MaxHP(100); HP(100); };
-        OPPONENT(SPECIES_WOBBUFFET) {};
+        PLAYER(SPECIES_MOONKEY) { Item(item); Ability(ability); MaxHP(100); HP(100); };
+        OPPONENT(SPECIES_MOONKEY) {};
     } WHEN {
         TURN { MOVE(player, MOVE_FOCUS_PUNCH); MOVE(opponent, MOVE_SEISMIC_TOSS); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_FOCUS_PUNCH_SETUP, player);
-        MESSAGE("Wobbuffet is tightening its focus!");
+        MESSAGE("Moonkey is tightening its focus!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SEISMIC_TOSS, opponent);
-        MESSAGE("Wobbuffet lost its focus and couldn't move!");
+        MESSAGE("Moonkey lost its focus and couldn't move!");
         NONE_OF {
-            MESSAGE("Wobbuffet used Focus Punch!");
+            MESSAGE("Moonkey used Focus Punch!");
             ANIMATION(ANIM_TYPE_MOVE, MOVE_FOCUS_PUNCH, player);
             HP_BAR(opponent);
         }
@@ -169,16 +169,16 @@ SINGLE_BATTLE_TEST("Focus Punch does not activate when Focus Band/Focus Sash/Stu
 SINGLE_BATTLE_TEST("Focus Punch activates when the user's Substitute is hit")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SUBSTITUTE); }
         TURN { MOVE(player, MOVE_FOCUS_PUNCH); MOVE(opponent, MOVE_SCRATCH); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_FOCUS_PUNCH_SETUP, player);
-        MESSAGE("Wobbuffet is tightening its focus!");
+        MESSAGE("Moonkey is tightening its focus!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
-        MESSAGE("Wobbuffet used Focus Punch!");
+        MESSAGE("Moonkey used Focus Punch!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FOCUS_PUNCH, player);
         HP_BAR(opponent);
     }
@@ -192,13 +192,13 @@ SINGLE_BATTLE_TEST("Focus Punch uses PP when losing focus (Gen 3-4)")
     PARAMETRIZE { move = MOVE_LEER; activate = TRUE; }
     GIVEN {
         WITH_CONFIG(B_FOCUS_PUNCH_FAILURE, GEN_3);
-        PLAYER(SPECIES_WOBBUFFET) {MovesWithPP({MOVE_FOCUS_PUNCH, 1});};
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) {MovesWithPP({MOVE_FOCUS_PUNCH, 1});};
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FOCUS_PUNCH); MOVE(opponent, move); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_FOCUS_PUNCH_SETUP, player);
-        MESSAGE("Wobbuffet is tightening its focus!");
+        MESSAGE("Moonkey is tightening its focus!");
         ANIMATION(ANIM_TYPE_MOVE, move, opponent);
         if (activate)
             ANIMATION(ANIM_TYPE_MOVE, MOVE_FOCUS_PUNCH, player);
@@ -217,13 +217,13 @@ SINGLE_BATTLE_TEST("Focus Punch doesn't use PP when losing focus (Gen 5+)")
     PARAMETRIZE { move = MOVE_LEER; activate = TRUE; }
     GIVEN {
         WITH_CONFIG(B_FOCUS_PUNCH_FAILURE, GEN_5);
-        PLAYER(SPECIES_WOBBUFFET) {MovesWithPP({MOVE_FOCUS_PUNCH, 1});};
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) {MovesWithPP({MOVE_FOCUS_PUNCH, 1});};
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FOCUS_PUNCH); MOVE(opponent, move); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_FOCUS_PUNCH_SETUP, player);
-        MESSAGE("Wobbuffet is tightening its focus!");
+        MESSAGE("Moonkey is tightening its focus!");
         ANIMATION(ANIM_TYPE_MOVE, move, opponent);
         if (activate)
             ANIMATION(ANIM_TYPE_MOVE, MOVE_FOCUS_PUNCH, player);
@@ -242,15 +242,15 @@ SINGLE_BATTLE_TEST("Focus Punch failing occurs after flinching (Gen 3-4)")
     GIVEN {
         ASSUME(MoveHasAdditionalEffect(MOVE_FAKE_OUT, MOVE_EFFECT_FLINCH) == TRUE);
         WITH_CONFIG(B_FOCUS_PUNCH_FAILURE, GEN_3);
-        PLAYER(SPECIES_WOBBUFFET) {MovesWithPP({MOVE_FOCUS_PUNCH, 1});};
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) {MovesWithPP({MOVE_FOCUS_PUNCH, 1});};
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FOCUS_PUNCH); MOVE(opponent, MOVE_FAKE_OUT); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_FOCUS_PUNCH_SETUP, player);
-        MESSAGE("Wobbuffet is tightening its focus!");
+        MESSAGE("Moonkey is tightening its focus!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FAKE_OUT, opponent);
-        MESSAGE("Wobbuffet flinched and couldn't move!");
+        MESSAGE("Moonkey flinched and couldn't move!");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_FOCUS_PUNCH, player);
     }
 }
@@ -260,15 +260,15 @@ SINGLE_BATTLE_TEST("Focus Punch failing occurs before flinching (Gen 5+)")
     GIVEN {
         ASSUME(MoveHasAdditionalEffect(MOVE_FAKE_OUT, MOVE_EFFECT_FLINCH) == TRUE);
         WITH_CONFIG(B_FOCUS_PUNCH_FAILURE, GEN_5);
-        PLAYER(SPECIES_WOBBUFFET) {MovesWithPP({MOVE_FOCUS_PUNCH, 1});};
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) {MovesWithPP({MOVE_FOCUS_PUNCH, 1});};
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FOCUS_PUNCH); MOVE(opponent, MOVE_FAKE_OUT); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_FOCUS_PUNCH_SETUP, player);
-        MESSAGE("Wobbuffet is tightening its focus!");
+        MESSAGE("Moonkey is tightening its focus!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FAKE_OUT, opponent);
-        MESSAGE("Wobbuffet lost its focus and couldn't move!");
+        MESSAGE("Moonkey lost its focus and couldn't move!");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_FOCUS_PUNCH, player);
     }
 }
@@ -284,24 +284,24 @@ SINGLE_BATTLE_TEST("Focus Punch's initial message is not shown if the user selec
     GIVEN {
         WITH_CONFIG(B_MOVE_EFFECTS_BEFORE_MOVES, GEN_9);
         ASSUME(GetMoveEffect(MOVE_ENCORE) == EFFECT_ENCORE);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_FOCUS_PUNCH); }
         TURN { MOVE(opponent, MOVE_ENCORE); MOVE(player, MOVE_CELEBRATE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_FOCUS_PUNCH_SETUP, player);
-        MESSAGE("Wobbuffet is tightening its focus!");
+        MESSAGE("Moonkey is tightening its focus!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FOCUS_PUNCH, player);
         HP_BAR(opponent);
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_FOCUS_PUNCH_SETUP, player);
-            MESSAGE("Wobbuffet is tightening its focus!");
+            MESSAGE("Moonkey is tightening its focus!");
         }
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ENCORE, opponent);
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_FOCUS_PUNCH_SETUP, player);
-            MESSAGE("Wobbuffet is tightening its focus!");
+            MESSAGE("Moonkey is tightening its focus!");
         }
     }
 }
@@ -311,23 +311,23 @@ SINGLE_BATTLE_TEST("Focus Punch's initial message is shown if the user selected 
     GIVEN {
         WITH_CONFIG(B_MOVE_EFFECTS_BEFORE_MOVES, GEN_CHAMPIONS);
         ASSUME(GetMoveEffect(MOVE_ENCORE) == EFFECT_ENCORE);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_FOCUS_PUNCH); }
         TURN { MOVE(opponent, MOVE_ENCORE); MOVE(player, MOVE_CELEBRATE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_FOCUS_PUNCH_SETUP, player);
-        MESSAGE("Wobbuffet is tightening its focus!");
+        MESSAGE("Moonkey is tightening its focus!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FOCUS_PUNCH, player);
         HP_BAR(opponent);
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_FOCUS_PUNCH_SETUP, player);
-            MESSAGE("Wobbuffet is tightening its focus!");
+            MESSAGE("Moonkey is tightening its focus!");
         }
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ENCORE, opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_FOCUS_PUNCH_SETUP, player);
-        MESSAGE("Wobbuffet is tightening its focus!");
+        MESSAGE("Moonkey is tightening its focus!");
     }
 }
 
@@ -336,10 +336,10 @@ DOUBLE_BATTLE_TEST("Focus Punch will lose focus if damaged when used by selectin
     GIVEN {
         WITH_CONFIG(B_FOCUS_PUNCH_FAILURE, GEN_3);
         ASSUME(GetMoveEffect(MOVE_ENCORE) == EFFECT_ENCORE);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(2); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(3); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(5); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(2); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(3); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_FOCUS_PUNCH, target: opponentLeft); }
         TURN { MOVE(opponentRight, MOVE_SCRATCH, target: playerLeft);
@@ -356,7 +356,7 @@ DOUBLE_BATTLE_TEST("Focus Punch will lose focus if damaged when used by selectin
             ANIMATION(ANIM_TYPE_MOVE, MOVE_FOCUS_PUNCH, playerLeft);
             ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, playerLeft);
         }
-        MESSAGE("Wobbuffet lost its focus and couldn't move!");
+        MESSAGE("Moonkey lost its focus and couldn't move!");
     }
 }
 
@@ -365,10 +365,10 @@ DOUBLE_BATTLE_TEST("Focus Punch will NOT lose focus if damaged when used by sele
     GIVEN {
         WITH_CONFIG(B_FOCUS_PUNCH_FAILURE, GEN_7);
         ASSUME(GetMoveEffect(MOVE_ENCORE) == EFFECT_ENCORE);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(2); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(3); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(5); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(2); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(3); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_FOCUS_PUNCH, target: opponentLeft); }
         TURN { MOVE(opponentRight, MOVE_SCRATCH, target: playerLeft);
@@ -384,7 +384,7 @@ DOUBLE_BATTLE_TEST("Focus Punch will NOT lose focus if damaged when used by sele
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FOCUS_PUNCH, playerLeft);
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, playerLeft);
-            MESSAGE("Wobbuffet lost its focus and couldn't move!");
+            MESSAGE("Moonkey lost its focus and couldn't move!");
         }
     }
 }
@@ -394,10 +394,10 @@ DOUBLE_BATTLE_TEST("Focus Punch will lose focus if damaged when encored into a d
     GIVEN {
         WITH_CONFIG(B_FOCUS_PUNCH_FAILURE, GEN_5);
         ASSUME(GetMoveEffect(MOVE_ENCORE) == EFFECT_ENCORE);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(2); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(3); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(5); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(2); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(3); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_SCRATCH, target: opponentLeft); }
         TURN { MOVE(opponentRight, MOVE_SCRATCH, target: playerLeft);
@@ -413,7 +413,7 @@ DOUBLE_BATTLE_TEST("Focus Punch will lose focus if damaged when encored into a d
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerLeft);
             ANIMATION(ANIM_TYPE_MOVE, MOVE_FOCUS_PUNCH, playerLeft);
         }
-        MESSAGE("Wobbuffet lost its focus and couldn't move!");
+        MESSAGE("Moonkey lost its focus and couldn't move!");
     }
 }
 

@@ -15,8 +15,8 @@ SINGLE_BATTLE_TEST("Encore forces consecutive move uses for 3 turns: Encore used
     PARAMETRIZE { encoreUser = player; encoreTarget = opponent; speedPlayer = 20; speedOpponent = 10; }
     GIVEN {
         WITH_CONFIG(B_ENCORE_TURNS, GEN_5);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(speedPlayer); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(speedOpponent); }
+        PLAYER(SPECIES_MOONKEY) { Speed(speedPlayer); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(speedOpponent); }
     } WHEN {
         TURN { MOVE(encoreUser, MOVE_CELEBRATE); MOVE(encoreTarget, MOVE_CELEBRATE); }
         TURN { MOVE(encoreUser, MOVE_ENCORE); MOVE(encoreTarget, MOVE_CELEBRATE); }
@@ -43,8 +43,8 @@ SINGLE_BATTLE_TEST("Encore forces consecutive move uses for 4 turns: Encore used
     PARAMETRIZE { encoreUser = player; encoreTarget = opponent; speedPlayer = 10; speedOpponent = 20; }
     GIVEN {
         WITH_CONFIG(B_ENCORE_TURNS, GEN_5);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(speedPlayer); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(speedOpponent); }
+        PLAYER(SPECIES_MOONKEY) { Speed(speedPlayer); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(speedOpponent); }
     } WHEN {
         TURN { MOVE(encoreTarget, MOVE_CELEBRATE); MOVE(encoreUser, MOVE_ENCORE); }
         TURN { MOVE(encoreTarget, MOVE_CELEBRATE); }
@@ -64,12 +64,12 @@ SINGLE_BATTLE_TEST("Encore forces consecutive move uses for 4 turns: Encore used
 SINGLE_BATTLE_TEST("Encore has no effect if no previous move")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_ENCORE); MOVE(player, MOVE_CELEBRATE); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Encore!");
+        MESSAGE("The opposing Moonkey used Encore!");
         MESSAGE("But it failed!");
     }
 }
@@ -77,8 +77,8 @@ SINGLE_BATTLE_TEST("Encore has no effect if no previous move")
 SINGLE_BATTLE_TEST("Encore overrides the chosen move if it occurs first")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE); }
         TURN { MOVE(opponent, MOVE_ENCORE); MOVE(player, MOVE_SPLASH); }
@@ -94,8 +94,8 @@ SINGLE_BATTLE_TEST("Encore forces the last move used before the target flinched"
     GIVEN {
         WITH_CONFIG(B_ENCORE_TARGET, GEN_3);
         ASSUME(MoveHasAdditionalEffect(MOVE_HEADBUTT, MOVE_EFFECT_FLINCH) == TRUE);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(100); Moves(MOVE_CELEBRATE, MOVE_HEADBUTT, MOVE_ENCORE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(50); Moves(MOVE_GRASS_KNOT, MOVE_SCRATCH, MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Speed(100); Moves(MOVE_CELEBRATE, MOVE_HEADBUTT, MOVE_ENCORE); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(50); Moves(MOVE_GRASS_KNOT, MOVE_SCRATCH, MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE); MOVE(opponent, MOVE_GRASS_KNOT); }
         TURN { MOVE(player, MOVE_HEADBUTT); MOVE(opponent, MOVE_SCRATCH); }
@@ -106,7 +106,7 @@ SINGLE_BATTLE_TEST("Encore forces the last move used before the target flinched"
         ANIMATION(ANIM_TYPE_MOVE, MOVE_GRASS_KNOT, opponent);
 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HEADBUTT, player);
-        MESSAGE("The opposing Wobbuffet flinched and couldn't move!");
+        MESSAGE("The opposing Moonkey flinched and couldn't move!");
 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ENCORE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_GRASS_KNOT, opponent);
@@ -119,8 +119,8 @@ SINGLE_BATTLE_TEST("Encore forces the last move used while asleep")
 {
     GIVEN {
         WITH_CONFIG(B_ENCORE_TARGET, GEN_3);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(50); Moves(MOVE_CELEBRATE, MOVE_SPORE, MOVE_ENCORE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); Moves(MOVE_GRASS_KNOT, MOVE_SCRATCH, MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Speed(50); Moves(MOVE_CELEBRATE, MOVE_SPORE, MOVE_ENCORE); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); Moves(MOVE_GRASS_KNOT, MOVE_SCRATCH, MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_SPORE); MOVE(opponent, MOVE_GRASS_KNOT); }
         TURN { MOVE(player, MOVE_ENCORE); MOVE(opponent, MOVE_SCRATCH); }
@@ -138,44 +138,44 @@ SINGLE_BATTLE_TEST("Encore forces the last move used while asleep")
 SINGLE_BATTLE_TEST("(DYNAMAX) Dynamaxed Pokemon are immune to Encore")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH, gimmick: GIMMICK_DYNAMAX); MOVE(opponent, MOVE_ENCORE); }
         TURN { MOVE(player, MOVE_EMBER); }
     } SCENE {
-        MESSAGE("Wobbuffet used Max Strike!");
-        MESSAGE("The opposing Wobbuffet used Encore!");
+        MESSAGE("Moonkey used Max Strike!");
+        MESSAGE("The opposing Moonkey used Encore!");
         MESSAGE("But it failed!");
-        MESSAGE("Wobbuffet used Max Flare!");
+        MESSAGE("Moonkey used Max Flare!");
     }
 }
 
 SINGLE_BATTLE_TEST("(DYNAMAX) Dynamaxed Pokemon can be encored immediately after reverting")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(50); }; // yes, this speed is necessary
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
+        PLAYER(SPECIES_MOONKEY) { Speed(50); }; // yes, this speed is necessary
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); }
     } WHEN {
         TURN { MOVE(player, MOVE_ARM_THRUST, gimmick: GIMMICK_DYNAMAX); }
         TURN { MOVE(player, MOVE_ARM_THRUST); }
         TURN { MOVE(player, MOVE_ARM_THRUST); }
         TURN { MOVE(opponent, MOVE_ENCORE); MOVE(player, MOVE_SCRATCH); }
     } SCENE {
-        MESSAGE("Wobbuffet used Max Knuckle!");
-        MESSAGE("Wobbuffet used Max Knuckle!");
-        MESSAGE("Wobbuffet used Max Knuckle!");
-        MESSAGE("The opposing Wobbuffet used Encore!");
-        MESSAGE("Wobbuffet used Arm Thrust!");
+        MESSAGE("Moonkey used Max Knuckle!");
+        MESSAGE("Moonkey used Max Knuckle!");
+        MESSAGE("Moonkey used Max Knuckle!");
+        MESSAGE("The opposing Moonkey used Encore!");
+        MESSAGE("Moonkey used Arm Thrust!");
     }
 }
 
 DOUBLE_BATTLE_TEST("Encore works even if the target's last move failed")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN {
@@ -191,15 +191,15 @@ DOUBLE_BATTLE_TEST("Encore works even if the target's last move failed")
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SUCKER_PUNCH, opponentRight);
         MESSAGE("But it failed!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ENCORE, playerLeft);
-        MESSAGE("The opposing Wobbuffet must do an encore!");
+        MESSAGE("The opposing Moonkey must do an encore!");
     }
 }
 
 SINGLE_BATTLE_TEST("Encore fails if target has not used any move yet")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_SLEEP_TURN(3)); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Status1(STATUS1_SLEEP_TURN(3)); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE); MOVE(opponent, MOVE_ENCORE); }
     } SCENE {
@@ -214,8 +214,8 @@ SINGLE_BATTLE_TEST("Encore's effect ends if the encored move runs out of PP")
 {
     GIVEN {
         WITH_CONFIG(B_ENCORE_TURNS, GEN_5);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); MovesWithPP({MOVE_SCRATCH, 2}, {MOVE_CELEBRATE, 10}); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(2); Moves(MOVE_ENCORE, MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); MovesWithPP({MOVE_SCRATCH, 2}, {MOVE_CELEBRATE, 10}); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(2); Moves(MOVE_ENCORE, MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); MOVE(opponent, MOVE_CELEBRATE); }
         TURN { MOVE(opponent, MOVE_ENCORE); MOVE(player, MOVE_CELEBRATE); }
@@ -223,7 +223,7 @@ SINGLE_BATTLE_TEST("Encore's effect ends if the encored move runs out of PP")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ENCORE, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
-        MESSAGE("Wobbuffet ended its encore!");
+        MESSAGE("Moonkey ended its encore!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
     }
 }
@@ -242,8 +242,8 @@ AI_SINGLE_BATTLE_TEST("Encore lasts for 2-6 turns (Gen 2-3)")
     GIVEN {
         WITH_CONFIG(B_ENCORE_TURNS, GEN_3);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); Moves(MOVE_ENCORE, MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(2); Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); Moves(MOVE_ENCORE, MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(2); Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { EXPECT_MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_ENCORE); }
         for (count = 0; count < turns - 1; ++count)
@@ -254,7 +254,7 @@ AI_SINGLE_BATTLE_TEST("Encore lasts for 2-6 turns (Gen 2-3)")
         for (count = 0; count < turns - 1; ++count)
             ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
-        MESSAGE("The opposing Wobbuffet ended its encore!");
+        MESSAGE("The opposing Moonkey ended its encore!");
     }
 }
 
@@ -271,8 +271,8 @@ AI_SINGLE_BATTLE_TEST("Encore lasts for 3-7 turns (Gen 4)")
     GIVEN {
         WITH_CONFIG(B_ENCORE_TURNS, GEN_4);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); Moves(MOVE_ENCORE, MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(2); Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); Moves(MOVE_ENCORE, MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(2); Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { EXPECT_MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_ENCORE); }
         for (count = 0; count < turns - 1; ++count)
@@ -283,7 +283,7 @@ AI_SINGLE_BATTLE_TEST("Encore lasts for 3-7 turns (Gen 4)")
         for (count = 0; count < turns - 1; ++count)
             ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
-        MESSAGE("The opposing Wobbuffet ended its encore!");
+        MESSAGE("The opposing Moonkey ended its encore!");
     }
 }
 
@@ -291,10 +291,10 @@ DOUBLE_BATTLE_TEST("Encore randomly chooses an opponent target (Gen 2-4)")
 {
     GIVEN {
         WITH_CONFIG(B_ENCORE_TARGET, GEN_4);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(3); Moves(MOVE_TACKLE, MOVE_CELEBRATE); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); Moves(MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(4); Moves(MOVE_ENCORE, MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(2); Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Speed(3); Moves(MOVE_TACKLE, MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(4); Moves(MOVE_ENCORE, MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(2); Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN {
             MOVE(opponentLeft, MOVE_CELEBRATE);
@@ -315,10 +315,10 @@ DOUBLE_BATTLE_TEST("Encore allows choosing an opponent target (Gen 5+)")
 {
     GIVEN {
         WITH_CONFIG(B_ENCORE_TARGET, GEN_5);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(3); Moves(MOVE_TACKLE, MOVE_CELEBRATE); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); Moves(MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(4); Moves(MOVE_ENCORE, MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(2); Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Speed(3); Moves(MOVE_TACKLE, MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(4); Moves(MOVE_ENCORE, MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(2); Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN {
             MOVE(opponentLeft, MOVE_CELEBRATE);
@@ -345,8 +345,8 @@ SINGLE_BATTLE_TEST("Encore into Fake Out/First Impression results in Struggle (C
     GIVEN {
         WITH_CONFIG(B_FIRST_TURN_MOVE, GEN_CHAMPIONS);
         ASSUME(gMovesInfo[move].effect == EFFECT_FIRST_TURN_ONLY);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_COVERT_CLOAK); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_COVERT_CLOAK); }
     } WHEN {
         TURN { MOVE(player, move); MOVE(opponent, MOVE_ENCORE); }
         TURN { FORCED_MOVE(player); };
@@ -361,8 +361,8 @@ DOUBLE_BATTLE_TEST("Encore uses the priority of the selected move on the turn th
     GIVEN {
         WITH_CONFIG(B_ENCORE_PRIORITY, GEN_9);
         PLAYER(SPECIES_WHIMSICOTT) { Ability(ABILITY_PRANKSTER); Speed(500); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(200); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(2); };
+        PLAYER(SPECIES_MOONKEY) { Speed(200); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(2); };
         OPPONENT(SPECIES_WYNAUT) { Speed(1); };
     } WHEN {
         TURN {
@@ -391,8 +391,8 @@ DOUBLE_BATTLE_TEST("Encore uses the priority of the Encored move on the turn the
     GIVEN {
         WITH_CONFIG(B_ENCORE_PRIORITY, GEN_CHAMPIONS);
         PLAYER(SPECIES_WHIMSICOTT) { Ability(ABILITY_PRANKSTER); Speed(500); }
-        PLAYER(SPECIES_WOBBUFFET) { Speed(200); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(2); };
+        PLAYER(SPECIES_MOONKEY) { Speed(200); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(2); };
         OPPONENT(SPECIES_WYNAUT) { Speed(1); };
     } WHEN {
         TURN {

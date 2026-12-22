@@ -15,8 +15,8 @@ SINGLE_BATTLE_TEST("SetStartingStatus starts a chosen terrain at the beginning o
     SetStartingStatus(terrain);
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         // More than 5 turns
         TURN {}
@@ -71,7 +71,7 @@ SINGLE_BATTLE_TEST("Terrain started after the one which started the battle lasts
 
     GIVEN {
         PLAYER(SPECIES_TAPU_BULU) { Ability(viaMove == TRUE ? ABILITY_TELEPATHY : ABILITY_GRASSY_SURGE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         // More than 5 turns
         TURN { MOVE(player, viaMove == TRUE ? MOVE_GRASSY_TERRAIN : MOVE_CELEBRATE); }
@@ -98,13 +98,13 @@ SINGLE_BATTLE_TEST("Terrain started after the one which started the battle lasts
 
         // 5 turns
         MESSAGE("Tapu Bulu used Celebrate!");
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("The opposing Moonkey used Celebrate!");
 
         MESSAGE("Tapu Bulu used Celebrate!");
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("The opposing Moonkey used Celebrate!");
 
         MESSAGE("Tapu Bulu used Celebrate!");
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("The opposing Moonkey used Celebrate!");
 
         MESSAGE("The grass disappeared from the battlefield.");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_RESTORE_BG);

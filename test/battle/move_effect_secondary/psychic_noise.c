@@ -10,18 +10,18 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Psychic Noise blocks healing moves for 2 turns")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_PSYCHIC_NOISE); MOVE(opponent, MOVE_RECOVER); }
         TURN { MOVE(opponent, MOVE_RECOVER, allowed: FALSE); }
         TURN { MOVE(opponent, MOVE_RECOVER); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PSYCHIC_NOISE, player);
-        MESSAGE("The opposing Wobbuffet was prevented from healing!");
-        MESSAGE("The opposing Wobbuffet was prevented from healing!");
+        MESSAGE("The opposing Moonkey was prevented from healing!");
+        MESSAGE("The opposing Moonkey was prevented from healing!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STRUGGLE, opponent);
-        MESSAGE("The opposing Wobbuffet is no longer prevented from healing!");
+        MESSAGE("The opposing Moonkey is no longer prevented from healing!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RECOVER, opponent);
     }
 }
@@ -29,7 +29,7 @@ SINGLE_BATTLE_TEST("Psychic Noise blocks healing moves for 2 turns")
 SINGLE_BATTLE_TEST("Psychic Noise is blocked by Soundproof")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_VOLTORB) { HP(1); Ability(ABILITY_SOUNDPROOF); }
     } WHEN {
         TURN { MOVE(player, MOVE_PSYCHIC_NOISE); MOVE(opponent, MOVE_RECOVER); }
@@ -43,7 +43,7 @@ SINGLE_BATTLE_TEST("Psychic Noise is blocked by Soundproof")
 SINGLE_BATTLE_TEST("Psychic Noise heal block effect is blocked by Aroma Veil")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_MILCERY) { Ability(ABILITY_AROMA_VEIL); }
     } WHEN {
         TURN { MOVE(player, MOVE_PSYCHIC_NOISE); MOVE(opponent, MOVE_RECOVER); }
@@ -58,16 +58,16 @@ SINGLE_BATTLE_TEST("Psychic Noise heal block effect is blocked by Aroma Veil")
 DOUBLE_BATTLE_TEST("Psychic Noise heal block effect is blocked by partners Aroma Veil in doubles")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_MILCERY) { Ability(ABILITY_AROMA_VEIL); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_PSYCHIC_NOISE, target: opponentLeft); MOVE(opponentLeft, MOVE_RECOVER); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PSYCHIC_NOISE, playerLeft);
         ABILITY_POPUP(opponentRight, ABILITY_AROMA_VEIL);
-        MESSAGE("The opposing Wobbuffet is protected by an aromatic veil!");
+        MESSAGE("The opposing Moonkey is protected by an aromatic veil!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RECOVER, opponentLeft);
     }
 }

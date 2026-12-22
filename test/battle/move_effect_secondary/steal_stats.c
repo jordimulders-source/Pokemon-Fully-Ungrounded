@@ -15,7 +15,7 @@ SINGLE_BATTLE_TEST("Spectral Thief steals opponents boost before attacking", s16
     GIVEN {
         ASSUME_STAT_CHANGE(MOVE_SWORDS_DANCE, attack: +2);
         PLAYER(SPECIES_REGIROCK);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         if (move == MOVE_CELEBRATE)
             TURN { MOVE(player, move); MOVE(opponent, MOVE_SPECTRAL_THIEF); }
@@ -23,9 +23,9 @@ SINGLE_BATTLE_TEST("Spectral Thief steals opponents boost before attacking", s16
             TURN { MOVE(player, move); MOVE(opponent, MOVE_SPECTRAL_THIEF); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, move, player);
-        MESSAGE("The opposing Wobbuffet used Spectral Thief!");
+        MESSAGE("The opposing Moonkey used Spectral Thief!");
         if (move == MOVE_SWORDS_DANCE)
-            MESSAGE("The opposing Wobbuffet stole the target's boosted stats!");
+            MESSAGE("The opposing Moonkey stole the target's boosted stats!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPECTRAL_THIEF, opponent);
         HP_BAR(player, captureDamage: &results[i].damage);
     } FINALLY {
@@ -38,14 +38,14 @@ SINGLE_BATTLE_TEST("Spectral Thief can't steal opponent's boost if target is imm
     GIVEN {
         ASSUME_STAT_CHANGE(MOVE_SWORDS_DANCE, attack: +2);
         PLAYER(SPECIES_MEOWTH);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
             TURN { MOVE(player, MOVE_SWORDS_DANCE); MOVE(opponent, MOVE_SPECTRAL_THIEF); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SWORDS_DANCE, player);
-        MESSAGE("The opposing Wobbuffet used Spectral Thief!");
+        MESSAGE("The opposing Moonkey used Spectral Thief!");
         NONE_OF {
-            MESSAGE("The opposing Wobbuffet stole the target's boosted stats!");
+            MESSAGE("The opposing Moonkey stole the target's boosted stats!");
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SPECTRAL_THIEF, opponent);
         }
     } THEN {

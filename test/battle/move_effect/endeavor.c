@@ -9,8 +9,8 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Endeavor causes the target's HP to equal the user's current HP")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { HP(1); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_ENDEAVOR); }
     } SCENE {
@@ -23,7 +23,7 @@ SINGLE_BATTLE_TEST("Endeavor causes the target's HP to equal the user's current 
 SINGLE_BATTLE_TEST("Endeavor fails on Ghost-type Pokémon")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); }
         OPPONENT(SPECIES_GASTLY);
     } WHEN {
         TURN { MOVE(player, MOVE_ENDEAVOR); }
@@ -35,8 +35,8 @@ SINGLE_BATTLE_TEST("Endeavor fails on Ghost-type Pokémon")
 SINGLE_BATTLE_TEST("Endeavor fails to change HP if the target has less HP than the user")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(10); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(9); }
+        PLAYER(SPECIES_MOONKEY) { HP(10); }
+        OPPONENT(SPECIES_MOONKEY) { HP(9); }
     } WHEN {
         TURN { MOVE(player, MOVE_ENDEAVOR); }
     } SCENE {

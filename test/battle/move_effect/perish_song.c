@@ -6,9 +6,9 @@ TO_DO_BATTLE_TEST("TODO: Write Perish Song (Move Effect) test titles")
 DOUBLE_BATTLE_TEST("Perish Song can be absorbed and will not affect those that absorbed it")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_LANTURN) { HP(1); Ability(ABILITY_VOLT_ABSORB); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_VOLTORB) { Ability(ABILITY_SOUNDPROOF); }
     } WHEN {
         TURN {
@@ -36,9 +36,9 @@ DOUBLE_BATTLE_TEST("Perish Song can be absorbed and will not affect those that a
 DOUBLE_BATTLE_TEST("Perish Song ignores protect")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { 
@@ -68,9 +68,9 @@ DOUBLE_BATTLE_TEST("Perish Song will be blocked by users Soundproof in gen3")
     GIVEN {
         WITH_CONFIG(B_CHECK_USER_FAILURE, config);
         PLAYER(SPECIES_VOLTORB) { Ability(ABILITY_SOUNDPROOF); }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_PERISH_SONG); }
         TURN {}

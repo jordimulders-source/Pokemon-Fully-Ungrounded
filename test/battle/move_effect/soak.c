@@ -17,7 +17,7 @@ SINGLE_BATTLE_TEST("Soak/Magic Powder changes the target's type to pure Water/Ps
     GIVEN {
         ASSUME(GetSpeciesType(SPECIES_GOLEM, 0) == TYPE_ROCK);
         ASSUME(GetSpeciesType(SPECIES_GOLEM, 1) == TYPE_GROUND);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_GOLEM);
     } WHEN {
         TURN { MOVE(player, move); }
@@ -42,7 +42,7 @@ SINGLE_BATTLE_TEST("Soak/Magic Powder's type change is overwitten if the target 
     GIVEN {
         ASSUME(GetMoveType(MOVE_SCRATCH) == TYPE_NORMAL);
         PLAYER(SPECIES_MIMIKYU_DISGUISED) { Ability(ABILITY_DISGUISE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, move); }
         TURN { MOVE(opponent, MOVE_SCRATCH); }
@@ -95,7 +95,7 @@ SINGLE_BATTLE_TEST("(TERA) Soak/Magic Powder's type change is overwritten if the
     PARAMETRIZE { move = MOVE_MAGIC_POWDER; }
     GIVEN {
         ASSUME(GetMoveType(MOVE_VINE_WHIP) == TYPE_GRASS);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_GOLEM) { TeraType(TYPE_FIRE); }
     } WHEN {
         TURN { MOVE(player, move); }
@@ -116,7 +116,7 @@ SINGLE_BATTLE_TEST("Soak/Magic Powder fails if the target is behind a Substitute
     PARAMETRIZE { move = MOVE_MAGIC_POWDER; }
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_SUBSTITUTE) == EFFECT_SUBSTITUTE);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(10); }
+        PLAYER(SPECIES_MOONKEY) { Speed(10); }
         OPPONENT(SPECIES_GOLEM) { Speed(20); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SUBSTITUTE); MOVE(player, move); }
@@ -136,13 +136,13 @@ SINGLE_BATTLE_TEST("Soak/Magic Powder fails if the target is already Water/Psych
     enum Species species;
 
     PARAMETRIZE { move = MOVE_SOAK; species = SPECIES_MAGIKARP; }
-    PARAMETRIZE { move = MOVE_MAGIC_POWDER; species = SPECIES_WOBBUFFET; }
+    PARAMETRIZE { move = MOVE_MAGIC_POWDER; species = SPECIES_MOONKEY; }
     GIVEN {
         ASSUME(GetSpeciesType(SPECIES_MAGIKARP, 0) == TYPE_WATER);
         ASSUME(GetSpeciesType(SPECIES_MAGIKARP, 1) == TYPE_WATER);
-        ASSUME(GetSpeciesType(SPECIES_WOBBUFFET, 0) == TYPE_PSYCHIC);
-        ASSUME(GetSpeciesType(SPECIES_WOBBUFFET, 1) == TYPE_PSYCHIC);
-        PLAYER(SPECIES_WOBBUFFET);
+        ASSUME(GetSpeciesType(SPECIES_MOONKEY, 0) == TYPE_PSYCHIC);
+        ASSUME(GetSpeciesType(SPECIES_MOONKEY, 1) == TYPE_PSYCHIC);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(species);
     } WHEN {
         TURN { MOVE(player, move); }
@@ -163,7 +163,7 @@ SINGLE_BATTLE_TEST("Soak/Magic Powder fails if the target has Multitype or RKS S
     PARAMETRIZE { move = MOVE_MAGIC_POWDER; species = SPECIES_ARCEUS; ability = ABILITY_MULTITYPE; }
     PARAMETRIZE { move = MOVE_MAGIC_POWDER; species = SPECIES_SILVALLY; ability = ABILITY_RKS_SYSTEM; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(species) { Ability(ability); }
     } WHEN {
         TURN { MOVE(player, move); }

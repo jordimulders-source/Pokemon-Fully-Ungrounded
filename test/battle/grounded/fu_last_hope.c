@@ -8,7 +8,7 @@ SINGLE_BATTLE_TEST("Last Hope raises Attack when replacing a fainted teammate")
     GIVEN {
         PLAYER(SPECIES_WYNAUT) { HP(1); }
         PLAYER(SPECIES_LEDINAUT) { Ability(ABILITY_LAST_HOPE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SCRATCH); SEND_OUT(player, 1); }
     } SCENE {
@@ -21,7 +21,7 @@ SINGLE_BATTLE_TEST("Last Hope raises Attack when replacing a fainted teammate")
 SINGLE_BATTLE_TEST("Last Hope raises Attack for the opponent's side too")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT) { HP(1); }
         OPPONENT(SPECIES_LEDINAUT) { Ability(ABILITY_LAST_HOPE); }
     } WHEN {
@@ -39,10 +39,10 @@ SINGLE_BATTLE_TEST("Last Hope doesn't activate on a normal switch or when only a
     PARAMETRIZE { foeFaints = FALSE; }
     PARAMETRIZE { foeFaints = TRUE; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_LEDINAUT) { Ability(ABILITY_LAST_HOPE); }
         OPPONENT(SPECIES_WYNAUT) { HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         if (foeFaints)
             TURN { MOVE(player, MOVE_SCRATCH); SEND_OUT(opponent, 1); }
@@ -61,9 +61,9 @@ SINGLE_BATTLE_TEST("Last Hope works on a switch the turn after a teammate fainte
     PARAMETRIZE { wait = 1; }
     GIVEN {
         PLAYER(SPECIES_WYNAUT) { HP(1); }
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_LEDINAUT) { Ability(ABILITY_LAST_HOPE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SCRATCH); SEND_OUT(player, 1); }
         if (wait)

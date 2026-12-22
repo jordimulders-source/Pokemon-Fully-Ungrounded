@@ -9,8 +9,8 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Lock-On volatile allows to hit through semi-invulnerability")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_LOCK_ON); MOVE(opponent, MOVE_FLY); }
         TURN { MOVE(player, MOVE_POUND); SKIP_TURN(opponent); }
@@ -27,8 +27,8 @@ SINGLE_BATTLE_TEST("Lock-On skips the accuracy check for 2 turns (Player uses Lo
     PASSES_RANDOMLY(10, 10, RNG_ACCURACY);
     GIVEN {
         ASSUME(GetMoveAccuracy(MOVE_SKY_UPPERCUT) == 90);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_LOCK_ON); }
         TURN { MOVE(player, MOVE_SKY_UPPERCUT); }
@@ -48,8 +48,8 @@ SINGLE_BATTLE_TEST("Lock-On skips the accuracy check for 2 turns (Opponent uses 
     PASSES_RANDOMLY(10, 10, RNG_ACCURACY);
     GIVEN {
         ASSUME(GetMoveAccuracy(MOVE_SKY_UPPERCUT) == 90);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_LOCK_ON); }
         TURN { MOVE(opponent, MOVE_SKY_UPPERCUT); }
@@ -68,8 +68,8 @@ SINGLE_BATTLE_TEST("Lock-On: Baton Pass does not transfer Lock-On volatile")
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_BATON_PASS) == EFFECT_BATON_PASS);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(player, MOVE_LOCK_ON); MOVE(opponent, MOVE_BATON_PASS); SEND_OUT(opponent, 1); }
@@ -86,9 +86,9 @@ SINGLE_BATTLE_TEST("Lock-On: Baton Pass does not transfer Lock-On volatile")
 SINGLE_BATTLE_TEST("Lock-On: When locked on attacker faints, the volatile will be removed")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_LOCK_ON); MOVE(opponent, MOVE_POUND); SEND_OUT(player, 1); }
     } SCENE {
@@ -103,8 +103,8 @@ SINGLE_BATTLE_TEST("Lock-On: When locked on attacker faints, the volatile will b
 SINGLE_BATTLE_TEST("Lock-On: When locked on target faints, the volatile will be removed")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { HP(1); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(player, MOVE_LOCK_ON); }
@@ -121,9 +121,9 @@ SINGLE_BATTLE_TEST("Lock-On: When locked on target faints, the volatile will be 
 DOUBLE_BATTLE_TEST("Lock-On fails if a target has been locked on")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_LOCK_ON, target: opponentLeft); }

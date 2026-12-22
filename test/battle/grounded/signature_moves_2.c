@@ -2,7 +2,7 @@
 #include "test/battle.h"
 
 // Project Grounded: tweede ronde signature moves (Solrock/Lunatone, Spinda, Castform, Dustox, Linoone,
-// Chimecho, Relicanth, Swalot, Delcatty). Let op: Wobbuffet is in deze rom Psychic/Normal.
+// Chimecho, Relicanth, Swalot, Delcatty). Let op: Moonkey is in deze rom Psychic/Normal.
 
 // Eclipse: Rock (fysiek) als Atk hoger is, anders Cosmic (speciaal); x1,5 op het eigen moment van de dag.
 SINGLE_BATTLE_TEST("Eclipse is Rock-type for a physical user and Cosmic-type for a special user")
@@ -44,7 +44,7 @@ SINGLE_BATTLE_TEST("Tipsy Waltz confuses the target 50% of the time")
     GIVEN {
         ASSUME(MoveHasAdditionalEffect(MOVE_TIPSY_WALTZ, MOVE_EFFECT_CONFUSION));
         PLAYER(SPECIES_SPINDA);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_TIPSY_WALTZ); }
     } SCENE {
@@ -61,7 +61,7 @@ SINGLE_BATTLE_TEST("Tipsy Waltz doubles in power when the user is confused and n
     PARAMETRIZE { confused = TRUE; }
     GIVEN {
         PLAYER(SPECIES_SPINDA) { Speed(5); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(10); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(10); }
     } WHEN {
         TURN { MOVE(opponent, confused ? MOVE_CONFUSE_RAY : MOVE_CELEBRATE); MOVE(player, MOVE_TIPSY_WALTZ, WITH_RNG(RNG_CONFUSION, TRUE)); }
     } SCENE {
@@ -98,9 +98,9 @@ DOUBLE_BATTLE_TEST("Venom Dust poisons both opponents and lowers their Speed")
     GIVEN {
         ASSUME(GetMoveTarget(MOVE_VENOM_DUST) == TARGET_BOTH);
         PLAYER(SPECIES_DUSTOX);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_VENOM_DUST); }
     } THEN {
@@ -117,7 +117,7 @@ SINGLE_BATTLE_TEST("Straight Line has +1 priority")
     GIVEN {
         ASSUME(GetMovePriority(MOVE_STRAIGHT_LINE) == 1);
         PLAYER(SPECIES_LINOONE) { Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); }
     } WHEN {
         TURN { MOVE(player, MOVE_STRAIGHT_LINE); MOVE(opponent, MOVE_CELEBRATE); }
     } SCENE {
@@ -131,7 +131,7 @@ SINGLE_BATTLE_TEST("Straight Line gets 100 power when used twice in a row", s16 
     PARAMETRIZE {}
     GIVEN {
         PLAYER(SPECIES_LINOONE);
-        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(999); HP(999); }
+        OPPONENT(SPECIES_MOONKEY) { MaxHP(999); HP(999); }
     } WHEN {
         TURN { MOVE(player, MOVE_STRAIGHT_LINE); }
         TURN { MOVE(player, MOVE_STRAIGHT_LINE); }
@@ -149,7 +149,7 @@ SINGLE_BATTLE_TEST("Straight Line loses its priority when used again in a row")
 {
     GIVEN {
         PLAYER(SPECIES_LINOONE) { Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); MaxHP(999); HP(999); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); MaxHP(999); HP(999); }
     } WHEN {
         TURN { MOVE(player, MOVE_STRAIGHT_LINE); MOVE(opponent, MOVE_CELEBRATE); }
         TURN { MOVE(player, MOVE_STRAIGHT_LINE); MOVE(opponent, MOVE_CELEBRATE); }
@@ -219,7 +219,7 @@ DOUBLE_BATTLE_TEST("Wind Chime hits both opponents and heals the user and its pa
 {
     GIVEN {
         PLAYER(SPECIES_CHIMECHO) { MaxHP(160); HP(80); }
-        PLAYER(SPECIES_WOBBUFFET) { MaxHP(160); HP(80); }
+        PLAYER(SPECIES_MOONKEY) { MaxHP(160); HP(80); }
         OPPONENT(SPECIES_CHARMANDER);
         OPPONENT(SPECIES_CHARMANDER);
     } WHEN {
@@ -240,7 +240,7 @@ SINGLE_BATTLE_TEST("Primeval Ward raises Defense and Sp. Def and blocks stat dro
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_PRIMEVAL_WARD) == EFFECT_PRIMEVAL_WARD);
         PLAYER(SPECIES_RELICANTH) { Speed(10); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(5); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); }
     } WHEN {
         TURN { MOVE(player, MOVE_PRIMEVAL_WARD); MOVE(opponent, MOVE_GROWL); }
     } SCENE {
@@ -259,13 +259,13 @@ SINGLE_BATTLE_TEST("Gulp Down swallows the target's Leftovers, heals, and the Le
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_GULP_DOWN) == EFFECT_GULP_DOWN);
         PLAYER(SPECIES_SWALOT) { MaxHP(160); HP(40); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_LEFTOVERS); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_LEFTOVERS); }
     } WHEN {
         TURN { MOVE(player, MOVE_GULP_DOWN); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_GULP_DOWN, player);
         HP_BAR(opponent);
-        MESSAGE("Swalot gulped down the opposing Wobbuffet's Leftovers!");
+        MESSAGE("Swalot gulped down the opposing Moonkey's Leftovers!");
         HP_BAR(player, damage: -40);
         MESSAGE("The Leftovers now works from inside its stomach!");
         HP_BAR(player, damage: -10); // Leftovers aan het eind van de beurt
@@ -279,11 +279,11 @@ SINGLE_BATTLE_TEST("Gulp Down eats a Berry right away")
 {
     GIVEN {
         PLAYER(SPECIES_SWALOT) { MaxHP(160); HP(40); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_SITRUS_BERRY); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_SITRUS_BERRY); }
     } WHEN {
         TURN { MOVE(player, MOVE_GULP_DOWN); }
     } SCENE {
-        MESSAGE("Swalot gulped down the opposing Wobbuffet's Sitrus Berry!");
+        MESSAGE("Swalot gulped down the opposing Moonkey's Sitrus Berry!");
         HP_BAR(player, damage: -40);
         HP_BAR(player, damage: -40); // Sitrus Berry
     } THEN {
@@ -297,7 +297,7 @@ SINGLE_BATTLE_TEST("Nine Lives lets the user survive the next KO once per battle
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_NINE_LIVES) == EFFECT_NINE_LIVES);
         PLAYER(SPECIES_DELCATTY) { HP(1); Speed(10); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(5); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); }
     } WHEN {
         TURN { MOVE(player, MOVE_NINE_LIVES); MOVE(opponent, MOVE_SCRATCH); }
         TURN { MOVE(player, MOVE_NINE_LIVES); MOVE(opponent, MOVE_CELEBRATE); }

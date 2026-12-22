@@ -14,8 +14,8 @@ SINGLE_BATTLE_TEST("SetStartingStatus can start Spikes on the opposing side", s1
     SetStartingStatus(startingHazard);
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { SWITCH(opponent, 1); }
@@ -34,8 +34,8 @@ SINGLE_BATTLE_TEST("Starting Toxic Spikes poison the opposing switch-in")
     SetStartingStatus(STARTING_STATUS_TOXIC_SPIKES_OPPONENT_L1);
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { SWITCH(opponent, 1); }
@@ -54,8 +54,8 @@ SINGLE_BATTLE_TEST("Starting Toxic Spikes badly poison the opposing switch-in")
     SetStartingStatus(STARTING_STATUS_TOXIC_SPIKES_OPPONENT_L2);
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { SWITCH(opponent, 1); }
@@ -73,7 +73,7 @@ SINGLE_BATTLE_TEST("Starting Sticky Web lowers Speed on entry")
     SetStartingStatus(STARTING_STATUS_STICKY_WEB_OPPONENT);
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_RATICATE);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
@@ -94,8 +94,8 @@ SINGLE_BATTLE_TEST("Starting Stealth Rock damages the opposing switch-in")
     GIVEN {
         ASSUME(gSpeciesInfo[SPECIES_CHARIZARD].types[0] == TYPE_FIRE);
         ASSUME(gSpeciesInfo[SPECIES_CHARIZARD].types[1] == TYPE_FLYING);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_CHARIZARD);
     } WHEN {
         TURN { SWITCH(opponent, 1); }
@@ -115,8 +115,8 @@ SINGLE_BATTLE_TEST("Starting sharp steel damages the opposing switch-in")
 
     GIVEN {
         ASSUME(gSpeciesInfo[SPECIES_SYLVEON].types[0] == TYPE_FAIRY);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_SYLVEON);
     } WHEN {
         TURN { SWITCH(opponent, 1); }
@@ -144,9 +144,9 @@ SINGLE_BATTLE_TEST("SetStartingStatus can start Spikes on the player side", s16 
     SetStartingStatus(startingHazard);
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { SWITCH(player, 1); }
     } SCENE {
@@ -164,9 +164,9 @@ SINGLE_BATTLE_TEST("Starting Toxic Spikes poison the player's switch-in")
     SetStartingStatus(STARTING_STATUS_TOXIC_SPIKES_PLAYER_L1);
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { SWITCH(player, 1); }
     } SCENE {
@@ -184,9 +184,9 @@ SINGLE_BATTLE_TEST("Starting Toxic Spikes badly poison the player's switch-in")
     SetStartingStatus(STARTING_STATUS_TOXIC_SPIKES_PLAYER_L2);
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { SWITCH(player, 1); }
     } SCENE {
@@ -203,9 +203,9 @@ SINGLE_BATTLE_TEST("Starting Sticky Web lowers Speed on player's entry")
     SetStartingStatus(STARTING_STATUS_STICKY_WEB_PLAYER);
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { SWITCH(player, 1); }
     } SCENE {
@@ -224,9 +224,9 @@ SINGLE_BATTLE_TEST("Starting Stealth Rock damages the player's switch-in")
     GIVEN {
         ASSUME(gSpeciesInfo[SPECIES_CHARIZARD].types[0] == TYPE_FIRE);
         ASSUME(gSpeciesInfo[SPECIES_CHARIZARD].types[1] == TYPE_FLYING);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_CHARIZARD);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { SWITCH(player, 1); }
     } SCENE {
@@ -245,9 +245,9 @@ SINGLE_BATTLE_TEST("Starting sharp steel damages the player's switch-in")
 
     GIVEN {
         ASSUME(gSpeciesInfo[SPECIES_SYLVEON].types[0] == TYPE_FAIRY);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_SYLVEON);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { SWITCH(player, 1); }
     } SCENE {

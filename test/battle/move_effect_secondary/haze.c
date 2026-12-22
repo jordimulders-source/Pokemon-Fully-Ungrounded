@@ -14,7 +14,7 @@ SINGLE_BATTLE_TEST("Freeze Frost restores stat changes when it was succesful")
 
     GIVEN {
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {
             MOVE(opponent, MOVE_SAND_ATTACK);

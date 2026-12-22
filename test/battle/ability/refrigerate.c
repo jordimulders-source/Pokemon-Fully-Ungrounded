@@ -33,7 +33,7 @@ SINGLE_BATTLE_TEST("Refrigerate boosts power of affected moves by 20% (Gen7+) or
     GIVEN {
         WITH_CONFIG(B_ATE_MULTIPLIER, genConfig);
         PLAYER(SPECIES_AMAURA) { Ability(ability); Moves(MOVE_TACKLE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_TACKLE); }
     } SCENE {

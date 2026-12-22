@@ -12,7 +12,7 @@ SINGLE_BATTLE_TEST("Comatose prevents status-inducing moves")
 
     GIVEN {
         PLAYER(SPECIES_KOMALA) { Ability(ABILITY_COMATOSE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, move); }
     } SCENE {
@@ -59,9 +59,9 @@ SINGLE_BATTLE_TEST("Comatose may be suppressed if Pokémon transformed into a Po
 SINGLE_BATTLE_TEST("Comatose Pokémon doesn't get poisoned by Toxic Spikes on switch-in")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_KOMALA) { Ability(ABILITY_COMATOSE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_TOXIC_SPIKES); }
         TURN { SWITCH(player, 1); }
@@ -75,7 +75,7 @@ SINGLE_BATTLE_TEST("Comatose Pokémon doesn't get poisoned by Toxic Spikes on sw
 SINGLE_BATTLE_TEST("Comatose Pokémon don't get poisoned by Toxic Spikes on switch-in if forced in by phazing with Mold Breaker")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_KOMALA) { Ability(ABILITY_COMATOSE); }
         OPPONENT(SPECIES_PINSIR) { Ability(ABILITY_MOLD_BREAKER); }
     } WHEN {
@@ -93,7 +93,7 @@ SINGLE_BATTLE_TEST("Comatose makes Rest fail")
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_REST) == EFFECT_REST);
         PLAYER(SPECIES_KOMALA) { Ability(ABILITY_COMATOSE); HP(1); MaxHP(100); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_REST); }
     } SCENE {
@@ -164,7 +164,7 @@ WILD_BATTLE_TEST("Comatose boosts Dream Ball's multiplier")
         ASSUME(B_DREAM_BALL_MODIFIER >= GEN_8);
         ASSUME(gSpeciesInfo[species].catchRate == 45);
         WITH_CONFIG(B_MISSING_BADGE_CATCH_MALUS, GEN_7);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(species) { Ability(ability); MaxHP(100); HP(1); }
     } WHEN {
         TURN { USE_ITEM(player, ITEM_DREAM_BALL, WITH_RNG(RNG_BALLTHROW_SHAKE, rng)); }

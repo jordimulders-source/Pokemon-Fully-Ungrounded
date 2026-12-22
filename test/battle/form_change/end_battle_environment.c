@@ -23,7 +23,7 @@ SINGLE_BATTLE_TEST("Burmy changes form based on the environment it appeared in-b
     }
     GIVEN {
         PLAYER(currentForm);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
         Environment(environment);
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE); }

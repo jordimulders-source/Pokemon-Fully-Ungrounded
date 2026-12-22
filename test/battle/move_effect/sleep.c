@@ -17,8 +17,8 @@ SINGLE_BATTLE_TEST("Hypnosis inflicts 1-3 turns of sleep (Gen9-)")
     PASSES_RANDOMLY(1, 3, RNG_SLEEP_TURNS);
     GIVEN {
         WITH_CONFIG(B_SLEEP_TURNS, GEN_9);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_HYPNOSIS); MOVE(opponent, MOVE_CELEBRATE); }
         for (count = 0; count < turns; ++count)
@@ -26,15 +26,15 @@ SINGLE_BATTLE_TEST("Hypnosis inflicts 1-3 turns of sleep (Gen9-)")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HYPNOSIS, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Wobbuffet fell asleep!");
+        MESSAGE("The opposing Moonkey fell asleep!");
         STATUS_ICON(opponent, sleep: TRUE);
         for (count = 0; count < turns; ++count)
         {
             if (count < turns - 1)
-                MESSAGE("The opposing Wobbuffet is fast asleep.");
+                MESSAGE("The opposing Moonkey is fast asleep.");
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
         }
-        MESSAGE("The opposing Wobbuffet woke up!");
+        MESSAGE("The opposing Moonkey woke up!");
         STATUS_ICON(opponent, none: TRUE);
     }
 }
@@ -47,8 +47,8 @@ SINGLE_BATTLE_TEST("Hypnosis inflicts 1-2 turns of sleep (Champions)")
     PARAMETRIZE { turns = 2; }
     GIVEN {
         WITH_CONFIG(B_SLEEP_TURNS, GEN_CHAMPIONS);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_HYPNOSIS); MOVE(opponent, MOVE_CELEBRATE); }
         for (count = 0; count < turns; ++count)
@@ -62,15 +62,15 @@ SINGLE_BATTLE_TEST("Hypnosis inflicts 1-2 turns of sleep (Champions)")
         }
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HYPNOSIS, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Wobbuffet fell asleep!");
+        MESSAGE("The opposing Moonkey fell asleep!");
         STATUS_ICON(opponent, sleep: TRUE);
         for (count = 0; count < turns; ++count)
         {
             if (count < turns - 1)
-                MESSAGE("The opposing Wobbuffet is fast asleep.");
+                MESSAGE("The opposing Moonkey is fast asleep.");
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
         }
-        MESSAGE("The opposing Wobbuffet woke up!");
+        MESSAGE("The opposing Moonkey woke up!");
         STATUS_ICON(opponent, none: TRUE);
     }
 }

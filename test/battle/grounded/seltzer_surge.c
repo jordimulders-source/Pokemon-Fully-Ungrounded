@@ -8,15 +8,15 @@ SINGLE_BATTLE_TEST("Seltzer Surge lowers the target's Speed 20% of the time")
     GIVEN {
         ASSUME(MoveHasAdditionalEffect(MOVE_SELTZER_SURGE, MOVE_EFFECT_STAT_MINUS) == TRUE);
         ASSUME(GetMovePower(MOVE_SELTZER_SURGE) == 80);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SELTZER_SURGE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SELTZER_SURGE, player);
         HP_BAR(opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Wobbuffet's Speed fell!");
+        MESSAGE("The opposing Moonkey's Speed fell!");
     }
 }
 
@@ -25,15 +25,15 @@ SINGLE_BATTLE_TEST("Seltzer Surge confuses the target 10% of the time")
     PASSES_RANDOMLY(10, 100, RNG_SECONDARY_EFFECT_2);
     GIVEN {
         ASSUME(MoveHasAdditionalEffect(MOVE_SELTZER_SURGE, MOVE_EFFECT_CONFUSION) == TRUE);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SELTZER_SURGE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SELTZER_SURGE, player);
         HP_BAR(opponent);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_CONFUSION, opponent);
-        MESSAGE("The opposing Wobbuffet became confused!");
+        MESSAGE("The opposing Moonkey became confused!");
     }
 }
 
@@ -41,10 +41,10 @@ DOUBLE_BATTLE_TEST("Seltzer Surge hits both opponents but not the user's partner
 {
     GIVEN {
         ASSUME(GetMoveTarget(MOVE_SELTZER_SURGE) == TARGET_BOTH);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_SELTZER_SURGE); }
     } SCENE {

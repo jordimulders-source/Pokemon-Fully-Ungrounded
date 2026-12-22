@@ -12,14 +12,14 @@ SINGLE_BATTLE_TEST("Snowball raises Attack by one stage and is consumed when its
     enum Ability ability;
     s32 expectedDelta;
 
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; ability = ABILITY_SHADOW_TAG; expectedDelta = 1; }
+    PARAMETRIZE { species = SPECIES_MOONKEY; ability = ABILITY_SHADOW_TAG; expectedDelta = 1; }
     PARAMETRIZE { species = SPECIES_BIBAREL;   ability = ABILITY_SIMPLE;     expectedDelta = 2; }
     PARAMETRIZE { species = SPECIES_INKAY;     ability = ABILITY_CONTRARY;   expectedDelta = -1; }
 
     GIVEN {
         ASSUME(GetMoveType(MOVE_ICE_BEAM) == TYPE_ICE);
         PLAYER(species) { Ability(ability); HP(400); MaxHP(400); SpDefense(400); Item(ITEM_SNOWBALL); }
-        OPPONENT(SPECIES_WOBBUFFET) { SpAttack(1); }
+        OPPONENT(SPECIES_MOONKEY) { SpAttack(1); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_ICE_BEAM); }
     } SCENE {
@@ -44,8 +44,8 @@ SINGLE_BATTLE_TEST("Magic Room and Embargo prevent Snowball from activating")
         ASSUME(GetMoveEffect(MOVE_MAGIC_ROOM) == EFFECT_MAGIC_ROOM);
         ASSUME(GetMoveEffect(MOVE_EMBARGO) == EFFECT_EMBARGO);
         ASSUME(GetMoveType(MOVE_ICE_BEAM) == TYPE_ICE);
-        PLAYER(SPECIES_WOBBUFFET) { HP(400); MaxHP(400); SpDefense(400); Item(ITEM_SNOWBALL); }
-        OPPONENT(SPECIES_WOBBUFFET) { SpAttack(1); }
+        PLAYER(SPECIES_MOONKEY) { HP(400); MaxHP(400); SpDefense(400); Item(ITEM_SNOWBALL); }
+        OPPONENT(SPECIES_MOONKEY) { SpAttack(1); }
     } WHEN {
         TURN { MOVE(opponent, setupMove); }
         TURN { MOVE(opponent, MOVE_ICE_BEAM); }
@@ -68,7 +68,7 @@ SINGLE_BATTLE_TEST("Refrigerate activates Snowball unless the Ability is suppres
         ASSUME(GetMoveEffect(MOVE_GASTRO_ACID) == EFFECT_GASTRO_ACID);
         ASSUME(GetMoveType(MOVE_HYPER_VOICE) == TYPE_NORMAL);
         ASSUME(IsSoundMove(MOVE_HYPER_VOICE));
-        PLAYER(SPECIES_WOBBUFFET) { Speed(2); HP(400); MaxHP(400); SpDefense(400); Item(ITEM_SNOWBALL); }
+        PLAYER(SPECIES_MOONKEY) { Speed(2); HP(400); MaxHP(400); SpDefense(400); Item(ITEM_SNOWBALL); }
         OPPONENT(SPECIES_AMAURA) { Speed(1); SpAttack(1); Ability(ABILITY_REFRIGERATE); }
     } WHEN {
         TURN { MOVE(player, setupMove); MOVE(opponent, MOVE_HYPER_VOICE); }

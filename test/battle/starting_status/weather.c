@@ -15,8 +15,8 @@ SINGLE_BATTLE_TEST("SetStartingStatus starts a chosen weather at the beginning o
     SetStartingStatus(weather);
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         // More than 5 turns
         TURN {}
@@ -72,7 +72,7 @@ SINGLE_BATTLE_TEST("Weather started after the one which started the battle lasts
     GIVEN {
         WITH_CONFIG(B_OVERWORLD_WEATHER_OVERRIDE, GEN_8);
         PLAYER(SPECIES_POLITOED) { Ability(viaMove == TRUE ? ABILITY_DAMP : ABILITY_DRIZZLE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         // More than 5 turns
         TURN { MOVE(player, viaMove == TRUE ? MOVE_RAIN_DANCE : MOVE_CELEBRATE); }
@@ -97,13 +97,13 @@ SINGLE_BATTLE_TEST("Weather started after the one which started the battle lasts
 
         // 5 turns
         MESSAGE("Politoed used Celebrate!");
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("The opposing Moonkey used Celebrate!");
 
         MESSAGE("Politoed used Celebrate!");
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("The opposing Moonkey used Celebrate!");
 
         MESSAGE("Politoed used Celebrate!");
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("The opposing Moonkey used Celebrate!");
 
         MESSAGE("The rain stopped.");
     } THEN {
@@ -118,7 +118,7 @@ SINGLE_BATTLE_TEST("StartingStatus weather activates weather-reliant abilities")
 
     GIVEN {
         PLAYER(SPECIES_SWANNA) { Ability(ABILITY_HYDRATION); Status1(STATUS1_BURN); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {}
     } SCENE {
@@ -143,7 +143,7 @@ SINGLE_BATTLE_TEST("Overworld weather cannot be overridden (Gen9)")
     GIVEN {
         WITH_CONFIG(B_OVERWORLD_WEATHER_OVERRIDE, GEN_9);
         PLAYER(SPECIES_POLITOED) { Ability(viaMove == TRUE ? ABILITY_DAMP : ABILITY_DRIZZLE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, viaMove == TRUE ? MOVE_RAIN_DANCE : MOVE_CELEBRATE); }
     } SCENE {

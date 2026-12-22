@@ -6,7 +6,7 @@
 
 SINGLE_BATTLE_TEST("Every species works in battle with each of its abilities")
 {
-    enum Species species = SPECIES_WOBBUFFET;
+    enum Species species = SPECIES_MOONKEY;
     enum Ability ability = ABILITY_SHADOW_TAG;
     for (enum Species j = SPECIES_NONE + 1; j < NUM_SPECIES; j++)
     {
@@ -22,9 +22,9 @@ SINGLE_BATTLE_TEST("Every species works in battle with each of its abilities")
     }
     GIVEN {
         PLAYER(species) { Ability(ability); MaxHP(999); HP(999); Attack(1); SpAttack(1); Moves(MOVE_POUND, MOVE_SWIFT, MOVE_GROWL, MOVE_CELEBRATE); }
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(species) { Ability(ability); MaxHP(999); HP(999); Attack(1); SpAttack(1); Moves(MOVE_POUND, MOVE_SWIFT, MOVE_GROWL, MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_POUND); MOVE(opponent, MOVE_POUND); }
         TURN { MOVE(player, MOVE_SWIFT); MOVE(opponent, MOVE_GROWL); }

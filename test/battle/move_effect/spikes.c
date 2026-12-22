@@ -14,8 +14,8 @@ SINGLE_BATTLE_TEST("Spikes damage on switch in")
     PARAMETRIZE { layers = 2; divisor = 6; }
     PARAMETRIZE { layers = 3; divisor = 4; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         u32 count;
@@ -39,8 +39,8 @@ SINGLE_BATTLE_TEST("Spikes damage on switch in")
 SINGLE_BATTLE_TEST("Spikes fails after 3 layers")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(player, MOVE_SPIKES); }
@@ -56,7 +56,7 @@ SINGLE_BATTLE_TEST("Spikes fails after 3 layers")
         MESSAGE("Spikes were scattered on the ground all around the opposing side!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPIKES, player);
         MESSAGE("Spikes were scattered on the ground all around the opposing side!");
-        MESSAGE("Wobbuffet used Spikes!");
+        MESSAGE("Moonkey used Spikes!");
         MESSAGE("But it failed!");
         MESSAGE("2 sent out Wynaut!");
         HP_BAR(opponent, damage: maxHP / 4);
@@ -67,8 +67,8 @@ SINGLE_BATTLE_TEST("Spikes fails after 3 layers")
 SINGLE_BATTLE_TEST("Spikes damage on subsequent switch ins")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(player, MOVE_SPIKES); }
@@ -80,15 +80,15 @@ SINGLE_BATTLE_TEST("Spikes damage on subsequent switch ins")
         MESSAGE("2 sent out Wynaut!");
         HP_BAR(opponent, damage: maxHP1 / 8);
         MESSAGE("The opposing Wynaut was hurt by the spikes!");
-        MESSAGE("2 sent out Wobbuffet!");
+        MESSAGE("2 sent out Moonkey!");
         HP_BAR(opponent, damage: maxHP0 / 8);
-        MESSAGE("The opposing Wobbuffet was hurt by the spikes!");
+        MESSAGE("The opposing Moonkey was hurt by the spikes!");
     }
 }
 
 SINGLE_BATTLE_TEST("Spikes do not damage airborne Pokemon")
 {
-    enum Species species = SPECIES_WOBBUFFET;
+    enum Species species = SPECIES_MOONKEY;
     enum Item item = ITEM_NONE;
     enum Move move1 = MOVE_CELEBRATE;
     enum Move move2 = MOVE_CELEBRATE;
@@ -117,8 +117,8 @@ SINGLE_BATTLE_TEST("Spikes do not damage airborne Pokemon")
     PARAMETRIZE { item = ITEM_AIR_BALLOON; move1 = MOVE_INGRAIN; airborne = FALSE; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(species) { Item(item); }
     } WHEN {
         TURN { MOVE(player, MOVE_SPIKES); MOVE(opponent, move1); }
@@ -138,7 +138,7 @@ SINGLE_BATTLE_TEST("Toxic Spikes: Only three layers can be set up")
 {
     GIVEN {
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SPIKES); }
         TURN { MOVE(opponent, MOVE_SPIKES); }

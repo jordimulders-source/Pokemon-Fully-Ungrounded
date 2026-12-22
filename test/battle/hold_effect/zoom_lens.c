@@ -12,8 +12,8 @@ SINGLE_BATTLE_TEST("Zoom Lens boosts accuracy when the target has already moved 
     PASSES_RANDOMLY(55 * (100 + gItemsInfo[ITEM_ZOOM_LENS].holdEffectParam) / 100, 100, RNG_ACCURACY);
     GIVEN {
         ASSUME(GetMovePriority(MOVE_QUICK_ATTACK) > GetMovePriority(MOVE_SING));
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_ZOOM_LENS); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_ZOOM_LENS); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_QUICK_ATTACK); MOVE(player, MOVE_SING); }
     } SCENE {
@@ -25,9 +25,9 @@ SINGLE_BATTLE_TEST("Zoom Lens does not boost accuracy against a target that swit
 {
     PASSES_RANDOMLY(55, 100, RNG_ACCURACY);
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_ZOOM_LENS); }
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_ZOOM_LENS); }
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { SWITCH(opponent, 1); MOVE(player, MOVE_SING); }
     } SCENE {

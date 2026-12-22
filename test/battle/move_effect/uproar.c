@@ -11,22 +11,22 @@ DOUBLE_BATTLE_TEST("Uproar status causes sleeping Pokémon to wake up before the
     GIVEN {
         WITH_CONFIG(B_UPROAR, GEN_4);
         WITH_CONFIG(B_UPROAR_IGNORE_SOUNDPROOF, GEN_4);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_SLEEP); }
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY) { Status1(STATUS1_SLEEP); }
         OPPONENT(SPECIES_VOLTORB) { Ability(ABILITY_SOUNDPROOF); Status1(STATUS1_SLEEP); }
-        OPPONENT(SPECIES_WOBBUFFET) { Status1(STATUS1_SLEEP); }
+        OPPONENT(SPECIES_MOONKEY) { Status1(STATUS1_SLEEP); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_UPROAR, target: opponentRight); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_UPROAR, playerLeft);
         HP_BAR(opponentRight);
-        MESSAGE("The uproar woke Wobbuffet!");
+        MESSAGE("The uproar woke Moonkey!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, playerRight);
         NONE_OF {
             MESSAGE("The uproar woke the opposing Voltorb!");
             ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponentLeft);
         }
-        MESSAGE("The uproar woke the opposing Wobbuffet!");
+        MESSAGE("The uproar woke the opposing Moonkey!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponentRight);
     }
 }
@@ -36,10 +36,10 @@ DOUBLE_BATTLE_TEST("Uproar status causes sleeping Pokémon to wake up immediatel
     GIVEN {
         WITH_CONFIG(B_UPROAR, GEN_5);
         WITH_CONFIG(B_UPROAR_IGNORE_SOUNDPROOF, GEN_5);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_SLEEP); }
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY) { Status1(STATUS1_SLEEP); }
         OPPONENT(SPECIES_VOLTORB) { Ability(ABILITY_SOUNDPROOF); Status1(STATUS1_SLEEP); }
-        OPPONENT(SPECIES_WOBBUFFET) { Status1(STATUS1_SLEEP); }
+        OPPONENT(SPECIES_MOONKEY) { Status1(STATUS1_SLEEP); }
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_UPROAR, target: opponentRight); }
     } SCENE {
@@ -47,9 +47,9 @@ DOUBLE_BATTLE_TEST("Uproar status causes sleeping Pokémon to wake up immediatel
         HP_BAR(opponentRight);
         MESSAGE("The opposing Voltorb woke up!");
         STATUS_ICON(opponentLeft, sleep: FALSE);
-        MESSAGE("Wobbuffet woke up!");
+        MESSAGE("Moonkey woke up!");
         STATUS_ICON(playerRight, sleep: FALSE);
-        MESSAGE("The opposing Wobbuffet woke up!");
+        MESSAGE("The opposing Moonkey woke up!");
         STATUS_ICON(opponentRight, sleep: FALSE);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, playerRight);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponentLeft);
@@ -69,10 +69,10 @@ DOUBLE_BATTLE_TEST("Uproar status prevents any battler from falling asleep")
         ASSUME(GetMoveEffect(MOVE_REST) == EFFECT_REST);
         ASSUME(GetMoveEffect(MOVE_SPORE) == EFFECT_NON_VOLATILE_STATUS);
         ASSUME(GetMoveNonVolatileStatus(MOVE_SPORE) == MOVE_EFFECT_SLEEP);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_UPROAR, target: opponentRight);
                MOVE(opponentLeft, MOVE_REST);
@@ -93,9 +93,9 @@ SINGLE_BATTLE_TEST("Uproar doesn't wake up other pokemon on field after first tu
 {
     GIVEN {
         WITH_CONFIG(B_UPROAR, GEN_5);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_SLEEP); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY) { Status1(STATUS1_SLEEP); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_UPROAR); MOVE(player, MOVE_CELEBRATE); }
         TURN { SWITCH(player, 1); SKIP_TURN(opponent); }
@@ -104,7 +104,7 @@ SINGLE_BATTLE_TEST("Uproar doesn't wake up other pokemon on field after first tu
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_UPROAR, opponent);
         NONE_OF {
-            MESSAGE("Wobbuffet woke up!");
+            MESSAGE("Moonkey woke up!");
             STATUS_ICON(opponent, sleep: FALSE);
         }
     } THEN {

@@ -119,16 +119,16 @@ SINGLE_BATTLE_TEST("Pitcher Trap: contact traps the attacker and drains 1/8 each
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_PITCHER_TRAP) == EFFECT_PROTECT);
         PLAYER(SPECIES_VICTREEBEL) { HP(100); MaxHP(300); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(400); MaxHP(400); }
+        OPPONENT(SPECIES_MOONKEY) { HP(400); MaxHP(400); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(player, MOVE_PITCHER_TRAP); MOVE(opponent, MOVE_SCRATCH); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PITCHER_TRAP, player);
         MESSAGE("Victreebel protected itself!");
-        MESSAGE("The opposing Wobbuffet slipped into the pitcher!");
+        MESSAGE("The opposing Moonkey slipped into the pitcher!");
         HP_BAR(opponent);
-        MESSAGE("The opposing Wobbuffet is being digested!");
+        MESSAGE("The opposing Moonkey is being digested!");
         HP_BAR(player);
     } THEN {
         EXPECT_EQ(opponent->hp, 350);
@@ -158,12 +158,12 @@ SINGLE_BATTLE_TEST("Pitcher Trap: non-contact moves don't get trapped")
 {
     GIVEN {
         PLAYER(SPECIES_VICTREEBEL);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_PITCHER_TRAP); MOVE(opponent, MOVE_WATER_GUN); }
     } SCENE {
         MESSAGE("Victreebel protected itself!");
-        NOT MESSAGE("The opposing Wobbuffet slipped into the pitcher!");
+        NOT MESSAGE("The opposing Moonkey slipped into the pitcher!");
     } THEN {
         EXPECT_EQ((u32)opponent->volatiles.pitcherTrappedBy, 0);
     }
@@ -173,8 +173,8 @@ SINGLE_BATTLE_TEST("Pitcher Trap: the foe is released when Victreebel leaves the
 {
     GIVEN {
         PLAYER(SPECIES_VICTREEBEL);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(player, MOVE_PITCHER_TRAP); MOVE(opponent, MOVE_SCRATCH); }
@@ -189,15 +189,15 @@ SINGLE_BATTLE_TEST("Silk Trap: contact harshly lowers Speed and traps the attack
 {
     GIVEN {
         PLAYER(SPECIES_SPIDOPS);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(player, MOVE_SILK_TRAP); MOVE(opponent, MOVE_SCRATCH); }
         TURN { SWITCH(player, 1); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet's Speed harshly fell!");
-        MESSAGE("The opposing Wobbuffet is stuck in the silk! It can't escape!");
+        MESSAGE("The opposing Moonkey's Speed harshly fell!");
+        MESSAGE("The opposing Moonkey is stuck in the silk! It can't escape!");
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_SPEED], DEFAULT_STAT_STAGE - 2);
         EXPECT(opponent->volatiles.silkTrapped);
@@ -216,7 +216,7 @@ SINGLE_BATTLE_TEST("Praise Helix: the HELIX decides")
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_PRAISE_HELIX) == EFFECT_PRAISE_HELIX);
         PLAYER(SPECIES_OMASTAR) { HP(50); MaxHP(200); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_PRAISE_HELIX, WITH_RNG(RNG_PRAISE_HELIX, roll)); }
     } SCENE {
@@ -255,7 +255,7 @@ SINGLE_BATTLE_TEST("Fake Foliage gives Grass moves STAB", s16 damage)
     PARAMETRIZE { ability = ABILITY_FAKE_FOLIAGE; }
     GIVEN {
         PLAYER(SPECIES_SUDOWOODO) { Ability(ability); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_VINE_WHIP); }
     } SCENE {
@@ -269,7 +269,7 @@ SINGLE_BATTLE_TEST("Fake Foliage raises Speed when hit by a Water move")
 {
     GIVEN {
         PLAYER(SPECIES_SUDOWOODO) { Ability(ABILITY_FAKE_FOLIAGE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_WATER_GUN); }
     } SCENE {
@@ -284,7 +284,7 @@ SINGLE_BATTLE_TEST("Fake Foliage heals in Pollen Haze like a Grass type")
 {
     GIVEN {
         PLAYER(SPECIES_SUDOWOODO) { Ability(ABILITY_FAKE_FOLIAGE); HP(50); MaxHP(160); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_POLLEN_HAZE); }
     } THEN {
@@ -297,7 +297,7 @@ SINGLE_BATTLE_TEST("Landfill raises Defense and Sp. Def at the end of each turn 
 {
     GIVEN {
         PLAYER(SPECIES_GARBODOR) { Ability(ABILITY_LANDFILL); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_ACID_RAIN); }
     } SCENE {
@@ -312,9 +312,9 @@ SINGLE_BATTLE_TEST("Landfill raises Defense and Sp. Def at the end of each turn 
 SINGLE_BATTLE_TEST("Hive Queen clears hazards on its own side when it enters, without taking damage")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_VESPIQUEN) { Ability(ABILITY_HIVE_QUEEN); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_STEALTH_ROCK); }
         TURN { MOVE(opponent, MOVE_TOXIC_SPIKES); }

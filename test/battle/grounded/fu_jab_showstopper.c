@@ -37,8 +37,8 @@ SINGLE_BATTLE_TEST("Jab: de volgende punch-move doet dubbele schade")
 {
     s16 damage[2];
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FIRE_PUNCH); }
         TURN { MOVE(player, MOVE_JAB); }
@@ -48,7 +48,7 @@ SINGLE_BATTLE_TEST("Jab: de volgende punch-move doet dubbele schade")
         HP_BAR(opponent, captureDamage: &damage[0]);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_JAB, player);
         HP_BAR(opponent);
-        MESSAGE("Wobbuffet is setting up a combo!");
+        MESSAGE("Moonkey is setting up a combo!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FIRE_PUNCH, player);
         HP_BAR(opponent, captureDamage: &damage[1]);
     } THEN {
@@ -60,8 +60,8 @@ SINGLE_BATTLE_TEST("Jab: een niet-punch krijgt geen bonus en de combo is daarna 
 {
     s16 damage[4];
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
         TURN { MOVE(player, MOVE_FIRE_PUNCH); }
@@ -88,8 +88,8 @@ SINGLE_BATTLE_TEST("Jab: een status-move gebruikt de combo ook op")
 {
     s16 damage[2];
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FIRE_PUNCH); }
         TURN { MOVE(player, MOVE_JAB); }
@@ -111,9 +111,9 @@ SINGLE_BATTLE_TEST("Jab: wisselen wist de combo")
 {
     s16 damage[2];
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FIRE_PUNCH); }
         TURN { MOVE(player, MOVE_JAB); }
@@ -135,8 +135,8 @@ SINGLE_BATTLE_TEST("Jab: zonder treffer (mis) geen combo")
 {
     s16 damage[2];
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_BRIGHTPOWDER); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_BRIGHTPOWDER); }
     } WHEN {
         TURN { MOVE(player, MOVE_FIRE_PUNCH); }
         TURN { MOVE(player, MOVE_JAB, hit: FALSE); }
@@ -144,8 +144,8 @@ SINGLE_BATTLE_TEST("Jab: zonder treffer (mis) geen combo")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FIRE_PUNCH, player);
         HP_BAR(opponent, captureDamage: &damage[0]);
-        MESSAGE("The opposing Wobbuffet avoided the attack!");
-        NOT MESSAGE("Wobbuffet is setting up a combo!");
+        MESSAGE("The opposing Moonkey avoided the attack!");
+        NOT MESSAGE("Moonkey is setting up a combo!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FIRE_PUNCH, player);
         HP_BAR(opponent, captureDamage: &damage[1]);
     } THEN {
@@ -158,8 +158,8 @@ SINGLE_BATTLE_TEST("Jab: bij Comet Punch verdubbelt elke treffer")
     s16 damage[4];
     GIVEN {
         ASSUME(IsPunchingMove(MOVE_COMET_PUNCH));
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_COMET_PUNCH); }
         TURN { MOVE(player, MOVE_JAB); }
@@ -184,8 +184,8 @@ SINGLE_BATTLE_TEST("Showstopper: x1,5 na een andere move, niet als eerste move e
 {
     s16 damage[3];
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SHOWSTOPPER); }
         TURN { MOVE(player, MOVE_SHOWSTOPPER); }
@@ -209,9 +209,9 @@ SINGLE_BATTLE_TEST("Showstopper: na het inwisselen telt de move van vóór de wi
 {
     s16 damage[2];
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SHOWSTOPPER); }
         TURN { MOVE(player, MOVE_CELEBRATE); }

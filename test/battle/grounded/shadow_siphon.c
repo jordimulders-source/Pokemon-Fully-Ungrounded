@@ -8,8 +8,8 @@ SINGLE_BATTLE_TEST("Shadow Siphon restores 75% of the damage dealt")
     GIVEN {
         ASSUME(GetMoveType(MOVE_SHADOW_SIPHON) == TYPE_DARK);
         ASSUME(MoveHasAdditionalEffect(MOVE_SHADOW_SIPHON, MOVE_EFFECT_ABSORB));
-        PLAYER(SPECIES_WOBBUFFET) { HP(1); Moves(MOVE_SHADOW_SIPHON); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { HP(1); Moves(MOVE_SHADOW_SIPHON); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_SHADOW_SIPHON); }
     } SCENE {

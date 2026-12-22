@@ -12,8 +12,8 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Flatter increases the target's Sp. Attack by 1 stage and confuses them")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FLATTER); }
     } SCENE {
@@ -28,7 +28,7 @@ SINGLE_BATTLE_TEST("Flatter increases the target's Sp. Attack by 1 stage and con
 SINGLE_BATTLE_TEST("Flatter on a foe with Own Tempo prevents confusion, changes stats, and does not cause a crash if the opponent uses a stat changing move immediately after")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_SLOWPOKE) { Ability(ABILITY_OWN_TEMPO); }
     } WHEN {
         TURN { MOVE(player, MOVE_FLATTER); MOVE(opponent, MOVE_CURSE); }
@@ -42,8 +42,8 @@ SINGLE_BATTLE_TEST("Flatter on a foe with Own Tempo prevents confusion, changes 
 SINGLE_BATTLE_TEST("Flatter raises the target's Sp. Atk even if they're already confused")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_CONFUSE_RAY); }
         TURN { MOVE(player, MOVE_FLATTER); }
@@ -60,8 +60,8 @@ SINGLE_BATTLE_TEST("Flatter raises the target's Sp. Atk even if they're already 
 SINGLE_BATTLE_TEST("Flatter raises the target's Sp. Atk even when protected by Safeguard")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(2); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(2); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SAFEGUARD); MOVE(player, MOVE_FLATTER); }
     } SCENE {
@@ -77,7 +77,7 @@ SINGLE_BATTLE_TEST("Flatter raises the target's Sp. Atk even when protected by S
 SINGLE_BATTLE_TEST("Flatter raises the target's Sp. Atk even when protected by Own Tempo")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_SLOWPOKE) { Ability(ABILITY_OWN_TEMPO); }
     } WHEN {
         TURN { MOVE(player, MOVE_FLATTER); }
@@ -94,8 +94,8 @@ SINGLE_BATTLE_TEST("Flatter raises the target's Sp. Atk even when protected by O
 SINGLE_BATTLE_TEST("Flatter confuses the target even when they have their Sp. Atk maxed")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_SIMPLE); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Ability(ABILITY_SIMPLE); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_NASTY_PLOT); }
         TURN { MOVE(opponent, MOVE_NASTY_PLOT); }
@@ -113,7 +113,7 @@ SINGLE_BATTLE_TEST("Flatter confuses the target even when they have their Sp. At
 SINGLE_BATTLE_TEST("Flatter confuses the target even when at -6 Sp. Atk and has Contrary")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_INKAY) { Ability(ABILITY_CONTRARY); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_NASTY_PLOT); }

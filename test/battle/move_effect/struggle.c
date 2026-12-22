@@ -14,7 +14,7 @@ SINGLE_BATTLE_TEST("Struggle does not receive STAB from typeless users")
         ASSUME(GetSpeciesType(SPECIES_ARCANINE, 0) == TYPE_FIRE);
         ASSUME(GetSpeciesType(SPECIES_ARCANINE, 1) == TYPE_FIRE);
         PLAYER(SPECIES_ARCANINE) { MaxHP(1000); HP(1000); }
-        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(1000); HP(1000); }
+        OPPONENT(SPECIES_MOONKEY) { MaxHP(1000); HP(1000); }
     } WHEN {
         TURN { MOVE(player, MOVE_STRUGGLE, WITH_RNG(RNG_DAMAGE_MODIFIER, 0)); }
         TURN { MOVE(player, MOVE_BURN_UP); }
@@ -46,8 +46,8 @@ SINGLE_BATTLE_TEST("Struggle deals recoil 1/4 of damage dealt (Gen 2-3)")
 
     GIVEN {
         WITH_CONFIG(B_STRUGGLE_RECOIL, genConfig);
-        PLAYER(SPECIES_WOBBUFFET) { MaxHP(1000); HP(1000); }
-        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(1000); HP(1000); }
+        PLAYER(SPECIES_MOONKEY) { MaxHP(1000); HP(1000); }
+        OPPONENT(SPECIES_MOONKEY) { MaxHP(1000); HP(1000); }
     } WHEN {
         TURN { MOVE(player, MOVE_STRUGGLE); }
     } SCENE {
@@ -72,8 +72,8 @@ SINGLE_BATTLE_TEST("Struggle deals recoil 1/4 of user's hp (Gen 4+)")
     PARAMETRIZE { atkStat = 100; hpStat = 300; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { MaxHP(hpStat); HP(hpStat); Attack(atkStat); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { MaxHP(hpStat); HP(hpStat); Attack(atkStat); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_STRUGGLE); }
     } SCENE {
@@ -89,7 +89,7 @@ SINGLE_BATTLE_TEST("Struggle is Normal-type in Gen 1 and typeless in Gen 2+")
     ASSUME(GetSpeciesType(SPECIES_DRIFBLIM, 0) == TYPE_GHOST);
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_DRIFBLIM);
     } WHEN {
         TURN { MOVE(player, MOVE_STRUGGLE); }
@@ -125,7 +125,7 @@ SINGLE_BATTLE_TEST("Struggle does not receive STAB from Normal-type users")
 
     GIVEN {
         PLAYER(SPECIES_ZANGOOSE);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_CUT); }
         TURN { MOVE(player, MOVE_STRUGGLE); }
@@ -152,8 +152,8 @@ SINGLE_BATTLE_TEST("Struggle recoil is subject to standard rounding (Gen 5+)")
     PARAMETRIZE { hpStat = 203; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { MaxHP(hpStat); HP(hpStat); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { MaxHP(hpStat); HP(hpStat); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_STRUGGLE); }
     } SCENE {

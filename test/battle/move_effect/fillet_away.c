@@ -9,8 +9,8 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Fillet Away cuts the user's HP in half")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FILLET_AWAY); }
     } SCENE {
@@ -22,16 +22,16 @@ SINGLE_BATTLE_TEST("Fillet Away cuts the user's HP in half")
 SINGLE_BATTLE_TEST("Fillet Away sharply raises Attack, Sp. Atk, and Speed")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FILLET_AWAY); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FILLET_AWAY, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Wobbuffet's Attack rose sharply!");
-        MESSAGE("Wobbuffet's Sp. Atk rose sharply!");
-        MESSAGE("Wobbuffet's Speed rose sharply!");
+        MESSAGE("Moonkey's Attack rose sharply!");
+        MESSAGE("Moonkey's Sp. Atk rose sharply!");
+        MESSAGE("Moonkey's Speed rose sharply!");
         HP_BAR(player);
     } THEN {
         EXPECT_EQ(player->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 2);
@@ -43,8 +43,8 @@ SINGLE_BATTLE_TEST("Fillet Away sharply raises Attack, Sp. Atk, and Speed")
 SINGLE_BATTLE_TEST("Fillet Away fails if user's current HP is half or less than half its maximum")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { MaxHP(100); HP(50); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { MaxHP(100); HP(50); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FILLET_AWAY); }
     } SCENE {
@@ -60,16 +60,16 @@ SINGLE_BATTLE_TEST("Fillet Away fails if user's current HP is half or less than 
 SINGLE_BATTLE_TEST("Fillet Away's HP cost doesn't trigger effects that trigger on damage taken")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_AIR_BALLOON); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_AIR_BALLOON); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FILLET_AWAY); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FILLET_AWAY, player);
-        MESSAGE("Wobbuffet's Attack rose sharply!");
-        MESSAGE("Wobbuffet's Sp. Atk rose sharply!");
-        MESSAGE("Wobbuffet's Speed rose sharply!");
-        NOT MESSAGE("Wobbuffet's Air Balloon popped!");
+        MESSAGE("Moonkey's Attack rose sharply!");
+        MESSAGE("Moonkey's Sp. Atk rose sharply!");
+        MESSAGE("Moonkey's Speed rose sharply!");
+        NOT MESSAGE("Moonkey's Air Balloon popped!");
     }
 }
 
@@ -77,7 +77,7 @@ SINGLE_BATTLE_TEST("Fillet Away fails if the user's Attack, Sp. Atk and Speed ar
 {
     GIVEN {
         PLAYER(SPECIES_BIBAREL) { Ability(ABILITY_SIMPLE); MaxHP(300); HP(300); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         for (u32 j = 0; j < 2; j++)
         {

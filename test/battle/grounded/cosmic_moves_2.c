@@ -37,15 +37,15 @@ SINGLE_BATTLE_TEST("Stardust: 30% kans dat de accuracy van het doelwit daalt")
     PASSES_RANDOMLY(30, 100, RNG_SECONDARY_EFFECT);
     GIVEN {
         ASSUME(GetMoveAdditionalEffectById(MOVE_STARDUST, 0)->chance == 30);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_STARDUST); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_STARDUST); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_STARDUST); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STARDUST, player);
         HP_BAR(opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Wobbuffet's accuracy fell!");
+        MESSAGE("The opposing Moonkey's accuracy fell!");
     }
 }
 
@@ -54,8 +54,8 @@ SINGLE_BATTLE_TEST("Stardust: 30% kans dat de accuracy van het doelwit daalt")
 SINGLE_BATTLE_TEST("Shooting Star: +1 prioriteit, gaat voor een snellere tegenstander")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); Moves(MOVE_SHOOTING_STAR); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); Moves(MOVE_SCRATCH); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); Moves(MOVE_SHOOTING_STAR); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); Moves(MOVE_SCRATCH); }
     } WHEN {
         TURN { MOVE(player, MOVE_SHOOTING_STAR); MOVE(opponent, MOVE_SCRATCH); }
     } SCENE {
@@ -70,9 +70,9 @@ SINGLE_BATTLE_TEST("Wormhole: de gebruiker wisselt na de klap")
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_WORMHOLE) == EFFECT_HIT_ESCAPE);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_WORMHOLE); SEND_OUT(player, 1); }
     } SCENE {
@@ -90,8 +90,8 @@ SINGLE_BATTLE_TEST("Solar Flare: 30% kans op een brandwond")
     GIVEN {
         ASSUME(MoveHasAdditionalEffect(MOVE_SOLAR_FLARE, MOVE_EFFECT_BURN));
         ASSUME(GetMoveAdditionalEffectById(MOVE_SOLAR_FLARE, 0)->chance == 30);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_SOLAR_FLARE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_SOLAR_FLARE); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SOLAR_FLARE); }
     } SCENE {
@@ -107,8 +107,8 @@ SINGLE_BATTLE_TEST("Solar Flare: ontdooit de gebruiker, zoals Scald")
     GIVEN {
         ASSUME(MoveThawsUser(MOVE_SOLAR_FLARE) == MoveThawsUser(MOVE_SCALD));
         ASSUME(MoveThawsUser(MOVE_SOLAR_FLARE));
-        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_FREEZE); Moves(MOVE_SOLAR_FLARE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Status1(STATUS1_FREEZE); Moves(MOVE_SOLAR_FLARE); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SOLAR_FLARE); }
     } SCENE {
@@ -132,8 +132,8 @@ SINGLE_BATTLE_TEST("Space Junk: schade bij inwisselen naar Cosmic-effectiviteit 
     PARAMETRIZE { species = SPECIES_GEODUDE; divisor = 16; } // Rock/Ground 0,5x
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_SPACE_JUNK) == EFFECT_SPACE_JUNK);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(species);
     } WHEN {
         TURN { MOVE(player, MOVE_SPACE_JUNK); }
@@ -150,8 +150,8 @@ SINGLE_BATTLE_TEST("Space Junk: schade bij inwisselen naar Cosmic-effectiviteit 
 SINGLE_BATTLE_TEST("Space Junk: ligt naast Stealth Rock en faalt de tweede keer")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(player, MOVE_STEALTH_ROCK); }
@@ -162,7 +162,7 @@ SINGLE_BATTLE_TEST("Space Junk: ligt naast Stealth Rock en faalt de tweede keer"
         s32 maxHP = GetMonData(&OPPONENT_PARTY[1], MON_DATA_MAX_HP);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STEALTH_ROCK, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPACE_JUNK, player);
-        MESSAGE("Wobbuffet used Space Junk!");
+        MESSAGE("Moonkey used Space Junk!");
         MESSAGE("But it failed!");
         HP_BAR(opponent, damage: maxHP / 8);
         MESSAGE("Pointed stones dug into the opposing Wynaut!");
@@ -178,9 +178,9 @@ SINGLE_BATTLE_TEST("Space Junk: Heavy-Duty Boots en Magic Guard beschermen")
     PARAMETRIZE { item = ITEM_HEAVY_DUTY_BOOTS; ability = ABILITY_SHADOW_TAG; }
     PARAMETRIZE { item = ITEM_NONE; ability = ABILITY_MAGIC_GUARD; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(item); Ability(ability); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(item); Ability(ability); }
     } WHEN {
         TURN { MOVE(player, MOVE_SPACE_JUNK); }
         TURN { SWITCH(opponent, 1); }
@@ -188,7 +188,7 @@ SINGLE_BATTLE_TEST("Space Junk: Heavy-Duty Boots en Magic Guard beschermen")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPACE_JUNK, player);
         NONE_OF {
             HP_BAR(opponent);
-            MESSAGE("The opposing Wobbuffet was hit by space junk!");
+            MESSAGE("The opposing Moonkey was hit by space junk!");
         }
     }
 }
@@ -199,9 +199,9 @@ SINGLE_BATTLE_TEST("Space Junk: Rapid Spin en Defog ruimen hem op")
     PARAMETRIZE { move = MOVE_RAPID_SPIN; }
     PARAMETRIZE { move = MOVE_DEFOG; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SPACE_JUNK); }
         TURN { MOVE(player, move); }
@@ -223,8 +223,8 @@ SINGLE_BATTLE_TEST("Space Junk: Rapid Spin en Defog ruimen hem op")
 SINGLE_BATTLE_TEST("Space Junk: Court Change wisselt hem van kant")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SPACE_JUNK); }
         TURN { MOVE(player, MOVE_COURT_CHANGE); }
@@ -240,8 +240,8 @@ SINGLE_BATTLE_TEST("Pulsar: raakt 2 tot 5 keer")
 {
     GIVEN {
         ASSUME(IsMultiHitMove(MOVE_PULSAR));
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_PULSAR); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_PULSAR); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_PULSAR, WITH_RNG(RNG_HITS, 2)); }
     } SCENE {
@@ -255,8 +255,8 @@ SINGLE_BATTLE_TEST("Pulsar: met Skill Link altijd 5 keer")
 {
     PASSES_RANDOMLY(100, 100, RNG_HITS);
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_SKILL_LINK); Moves(MOVE_PULSAR); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Ability(ABILITY_SKILL_LINK); Moves(MOVE_PULSAR); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_PULSAR); }
     } SCENE {
@@ -275,15 +275,15 @@ SINGLE_BATTLE_TEST("Gamma Burst: de gebruiker moet de beurt erna opladen")
 {
     GIVEN {
         ASSUME(MoveHasAdditionalEffectSelf(MOVE_GAMMA_BURST, MOVE_EFFECT_RECHARGE));
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_GAMMA_BURST, MOVE_SCRATCH); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(999); MaxHP(999); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_GAMMA_BURST, MOVE_SCRATCH); }
+        OPPONENT(SPECIES_MOONKEY) { HP(999); MaxHP(999); }
     } WHEN {
         TURN { MOVE(player, MOVE_GAMMA_BURST, hit: TRUE); }
         TURN { SKIP_TURN(player); }
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_GAMMA_BURST, player);
-        MESSAGE("Wobbuffet must recharge!");
+        MESSAGE("Moonkey must recharge!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
     }
 }
@@ -293,15 +293,15 @@ SINGLE_BATTLE_TEST("Gamma Burst: de gebruiker moet de beurt erna opladen")
 SINGLE_BATTLE_TEST("Orbit: verhoogt altijd de eigen Speed met 1")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_ORBIT); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_ORBIT); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_ORBIT); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ORBIT, player);
         HP_BAR(opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Wobbuffet's Speed rose!");
+        MESSAGE("Moonkey's Speed rose!");
     } THEN {
         EXPECT_EQ(player->statStages[STAT_SPEED], DEFAULT_STAT_STAGE + 1);
     }
@@ -317,8 +317,8 @@ SINGLE_BATTLE_TEST("Orbital Strike: raakt ook tijdens Fly, Dig, Dive en Phantom 
     PARAMETRIZE { move = MOVE_DIVE; }
     PARAMETRIZE { move = MOVE_PHANTOM_FORCE; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); Moves(MOVE_ORBITAL_STRIKE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); Moves(move); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); Moves(MOVE_ORBITAL_STRIKE); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); Moves(move); }
     } WHEN {
         TURN { MOVE(opponent, move); MOVE(player, MOVE_ORBITAL_STRIKE); }
         TURN { SKIP_TURN(opponent); MOVE(player, MOVE_ORBITAL_STRIKE); }
@@ -333,8 +333,8 @@ SINGLE_BATTLE_TEST("Orbital Strike: mist nooit, ook niet tegen +6 ontwijking")
 {
     PASSES_RANDOMLY(100, 100, RNG_ACCURACY);
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_ORBITAL_STRIKE); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(999); MaxHP(999); Moves(MOVE_DOUBLE_TEAM); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_ORBITAL_STRIKE); }
+        OPPONENT(SPECIES_MOONKEY) { HP(999); MaxHP(999); Moves(MOVE_DOUBLE_TEAM); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_DOUBLE_TEAM); MOVE(player, MOVE_ORBITAL_STRIKE); }
         TURN { MOVE(opponent, MOVE_DOUBLE_TEAM); MOVE(player, MOVE_ORBITAL_STRIKE); }
@@ -352,15 +352,15 @@ SINGLE_BATTLE_TEST("Docking: heelt de helft en verhoogt Defense met 1")
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_DOCKING) == EFFECT_DOCKING);
-        PLAYER(SPECIES_WOBBUFFET) { HP(100); MaxHP(400); Moves(MOVE_DOCKING); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { HP(100); MaxHP(400); Moves(MOVE_DOCKING); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_DOCKING); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DOCKING, player);
         HP_BAR(player, damage: -200);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Wobbuffet's Defense rose!");
+        MESSAGE("Moonkey's Defense rose!");
     } THEN {
         EXPECT_EQ(player->statStages[STAT_DEF], DEFAULT_STAT_STAGE + 1);
     }
@@ -369,14 +369,14 @@ SINGLE_BATTLE_TEST("Docking: heelt de helft en verhoogt Defense met 1")
 SINGLE_BATTLE_TEST("Docking: met volle HP nog wel Defense +1")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_DOCKING); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_DOCKING); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_DOCKING); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DOCKING, player);
         NOT HP_BAR(player);
-        MESSAGE("Wobbuffet's Defense rose!");
+        MESSAGE("Moonkey's Defense rose!");
     } THEN {
         EXPECT_EQ(player->statStages[STAT_DEF], DEFAULT_STAT_STAGE + 1);
     }
@@ -385,15 +385,15 @@ SINGLE_BATTLE_TEST("Docking: met volle HP nog wel Defense +1")
 SINGLE_BATTLE_TEST("Docking: faalt alleen bij volle HP en Defense +6")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_IRON_DEFENSE, MOVE_DOCKING); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_IRON_DEFENSE, MOVE_DOCKING); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_IRON_DEFENSE); }
         TURN { MOVE(player, MOVE_IRON_DEFENSE); }
         TURN { MOVE(player, MOVE_IRON_DEFENSE); }
         TURN { MOVE(player, MOVE_DOCKING); }
     } SCENE {
-        MESSAGE("Wobbuffet used Docking!");
+        MESSAGE("Moonkey used Docking!");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_DOCKING, player);
         MESSAGE("But it failed!");
     }
@@ -405,8 +405,8 @@ SINGLE_BATTLE_TEST("Event Horizon: het doelwit kan niet meer wisselen en verlies
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_EVENT_HORIZON) == EFFECT_EVENT_HORIZON);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_EVENT_HORIZON, MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(400); MaxHP(400); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_EVENT_HORIZON, MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { HP(400); MaxHP(400); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(player, MOVE_EVENT_HORIZON); }
@@ -414,10 +414,10 @@ SINGLE_BATTLE_TEST("Event Horizon: het doelwit kan niet meer wisselen en verlies
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EVENT_HORIZON, player);
         HP_BAR(opponent);
-        MESSAGE("The opposing Wobbuffet is pulled toward the event horizon!");
+        MESSAGE("The opposing Moonkey is pulled toward the event horizon!");
         HP_BAR(opponent, damage: 50);
-        MESSAGE("Wobbuffet used Celebrate!");
-        MESSAGE("The opposing Wobbuffet is pulled toward the event horizon!");
+        MESSAGE("Moonkey used Celebrate!");
+        MESSAGE("The opposing Moonkey is pulled toward the event horizon!");
         HP_BAR(opponent, damage: 50);
     } THEN {
         EXPECT(opponent->volatiles.escapePrevention);
@@ -428,18 +428,18 @@ SINGLE_BATTLE_TEST("Event Horizon: het doelwit kan niet meer wisselen en verlies
 SINGLE_BATTLE_TEST("Event Horizon: de binding stopt als de gebruiker het veld verlaat")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_EVENT_HORIZON, MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_EVENT_HORIZON, MOVE_CELEBRATE); }
         PLAYER(SPECIES_WYNAUT) { Moves(MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(400); MaxHP(400); }
+        OPPONENT(SPECIES_MOONKEY) { HP(400); MaxHP(400); }
     } WHEN {
         TURN { MOVE(player, MOVE_EVENT_HORIZON); }
         TURN { SWITCH(player, 1); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EVENT_HORIZON, player);
         HP_BAR(opponent);
-        MESSAGE("The opposing Wobbuffet is pulled toward the event horizon!");
+        MESSAGE("The opposing Moonkey is pulled toward the event horizon!");
         SEND_IN_MESSAGE("Wynaut");
-        NOT MESSAGE("The opposing Wobbuffet is pulled toward the event horizon!");
+        NOT MESSAGE("The opposing Moonkey is pulled toward the event horizon!");
     } THEN {
         EXPECT(!opponent->volatiles.escapePrevention);
         EXPECT_EQ((u32)opponent->volatiles.eventHorizonBy, 0);
@@ -450,7 +450,7 @@ SINGLE_BATTLE_TEST("Event Horizon: een Ghost-type kan wel wisselen")
 {
     GIVEN {
         ASSUME(GetSpeciesType(SPECIES_GASTLY, 0) == TYPE_GHOST || GetSpeciesType(SPECIES_GASTLY, 1) == TYPE_GHOST);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_EVENT_HORIZON, MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_EVENT_HORIZON, MOVE_CELEBRATE); }
         OPPONENT(SPECIES_GASTLY) { HP(400); MaxHP(400); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {

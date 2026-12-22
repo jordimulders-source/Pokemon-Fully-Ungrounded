@@ -9,9 +9,9 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Parting Shot: Passes Substitute and switches the user out")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_PARTING_SHOT, MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_PARTING_SHOT, MOVE_CELEBRATE); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_SUBSTITUTE, MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_SUBSTITUTE, MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE); MOVE(opponent, MOVE_SUBSTITUTE); }
         TURN { MOVE(player, MOVE_PARTING_SHOT); MOVE(opponent, MOVE_CELEBRATE); SEND_OUT(player, 1); }
@@ -35,7 +35,7 @@ SINGLE_BATTLE_TEST("Parting Shot: Soundproof and Good as Gold block Parting Shot
 
     GIVEN {
         ASSUME(IsSoundMove(MOVE_PARTING_SHOT));
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_PARTING_SHOT); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_PARTING_SHOT); }
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(species) { Ability(ability); Moves(MOVE_CELEBRATE); }
     } WHEN {
@@ -48,14 +48,14 @@ SINGLE_BATTLE_TEST("Parting Shot: Soundproof and Good as Gold block Parting Shot
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_ATK], DEFAULT_STAT_STAGE);
         EXPECT_EQ(opponent->statStages[STAT_SPATK], DEFAULT_STAT_STAGE);
-        EXPECT_EQ(player->species, SPECIES_WOBBUFFET);
+        EXPECT_EQ(player->species, SPECIES_MOONKEY);
     }
 }
 
 SINGLE_BATTLE_TEST("Parting Shot: Hyper Cutter blocks Attack drop but still switches")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_PARTING_SHOT); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_PARTING_SHOT); }
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_KRABBY) { Ability(ABILITY_HYPER_CUTTER); }
     } WHEN {
@@ -73,9 +73,9 @@ SINGLE_BATTLE_TEST("Parting Shot: Hyper Cutter blocks Attack drop but still swit
 SINGLE_BATTLE_TEST("Parting Shot: Magic Coat bounces it and switches the target out and original user doesn't switch out")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_PARTING_SHOT); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_PARTING_SHOT); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_MAGIC_COAT); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_MAGIC_COAT); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(opponent, MOVE_MAGIC_COAT); MOVE(player, MOVE_PARTING_SHOT); SEND_OUT(opponent, 1); }
@@ -89,7 +89,7 @@ SINGLE_BATTLE_TEST("Parting Shot: Magic Coat bounces it and switches the target 
 SINGLE_BATTLE_TEST("Parting Shot: Magic Bounce bounces it and switches the target out and original user doesn't switch out")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_PARTING_SHOT); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_PARTING_SHOT); }
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_ESPEON) { Ability(ABILITY_MAGIC_BOUNCE); }
         OPPONENT(SPECIES_WYNAUT);
@@ -146,7 +146,7 @@ SINGLE_BATTLE_TEST("Parting Shot: Mirror Armor switches the user even if reflect
 SINGLE_BATTLE_TEST("Parting Shot: Mirror Armor switches even if reflected stats are at minimum")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_PARTING_SHOT, MOVE_SHELL_SMASH, MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_PARTING_SHOT, MOVE_SHELL_SMASH, MOVE_CELEBRATE); }
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_CORVIKNIGHT) { Ability(ABILITY_MIRROR_ARMOR); Moves(MOVE_TOPSY_TURVY, MOVE_CELEBRATE); }
     } WHEN {
@@ -168,7 +168,7 @@ SINGLE_BATTLE_TEST("Parting Shot: Does not switch if both stats are at minimum (
 {
     GIVEN {
         WITH_CONFIG(B_PARTING_SHOT_SWITCH, GEN_7);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_PARTING_SHOT, MOVE_TOPSY_TURVY, MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_PARTING_SHOT, MOVE_TOPSY_TURVY, MOVE_CELEBRATE); }
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_OMASTAR) { Moves(MOVE_SHELL_SMASH, MOVE_CELEBRATE); }
     } WHEN {
@@ -183,7 +183,7 @@ SINGLE_BATTLE_TEST("Parting Shot: Does not switch if both stats are at minimum (
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_ATK], MIN_STAT_STAGE);
         EXPECT_EQ(opponent->statStages[STAT_SPATK], MIN_STAT_STAGE);
-        EXPECT_EQ(player->species, SPECIES_WOBBUFFET);
+        EXPECT_EQ(player->species, SPECIES_MOONKEY);
     }
 }
 
@@ -191,7 +191,7 @@ SINGLE_BATTLE_TEST("Parting Shot: Does not switch if Contrary is at maximum stat
 {
     GIVEN {
         WITH_CONFIG(B_PARTING_SHOT_SWITCH, GEN_7);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_PARTING_SHOT, MOVE_TOPSY_TURVY, MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_PARTING_SHOT, MOVE_TOPSY_TURVY, MOVE_CELEBRATE); }
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_INKAY) { Ability(ABILITY_CONTRARY); Moves(MOVE_SHELL_SMASH, MOVE_CELEBRATE); }
     } WHEN {
@@ -206,7 +206,7 @@ SINGLE_BATTLE_TEST("Parting Shot: Does not switch if Contrary is at maximum stat
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_ATK], MAX_STAT_STAGE);
         EXPECT_EQ(opponent->statStages[STAT_SPATK], MAX_STAT_STAGE);
-        EXPECT_EQ(player->species, SPECIES_WOBBUFFET);
+        EXPECT_EQ(player->species, SPECIES_MOONKEY);
     }
 }
 
@@ -224,7 +224,7 @@ SINGLE_BATTLE_TEST("Parting Shot: Stat drop prevention by abilities/items does n
     GIVEN {
         WITH_CONFIG(B_PARTING_SHOT_SWITCH, GEN_7);
         ASSUME(gItemsInfo[ITEM_CLEAR_AMULET].holdEffect == HOLD_EFFECT_CLEAR_AMULET);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_PARTING_SHOT); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_PARTING_SHOT); }
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(species) { Ability(ability); Item(item); }
     } WHEN {
@@ -234,7 +234,7 @@ SINGLE_BATTLE_TEST("Parting Shot: Stat drop prevention by abilities/items does n
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_ATK], DEFAULT_STAT_STAGE);
         EXPECT_EQ(opponent->statStages[STAT_SPATK], DEFAULT_STAT_STAGE);
-        EXPECT_EQ(player->species, SPECIES_WOBBUFFET);
+        EXPECT_EQ(player->species, SPECIES_MOONKEY);
     }
 }
 
@@ -242,9 +242,9 @@ SINGLE_BATTLE_TEST("Parting Shot: Mist prevents stat drops and does not switch (
 {
     GIVEN {
         WITH_CONFIG(B_PARTING_SHOT_SWITCH, GEN_7);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_PARTING_SHOT, MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_PARTING_SHOT, MOVE_CELEBRATE); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_MIST, MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_MIST, MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_MIST); MOVE(player, MOVE_CELEBRATE); }
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_PARTING_SHOT); }
@@ -254,7 +254,7 @@ SINGLE_BATTLE_TEST("Parting Shot: Mist prevents stat drops and does not switch (
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_ATK], DEFAULT_STAT_STAGE);
         EXPECT_EQ(opponent->statStages[STAT_SPATK], DEFAULT_STAT_STAGE);
-        EXPECT_EQ(player->species, SPECIES_WOBBUFFET);
+        EXPECT_EQ(player->species, SPECIES_MOONKEY);
     }
 }
 
@@ -263,7 +263,7 @@ DOUBLE_BATTLE_TEST("Parting Shot: Flower Veil prevents stat drops and does not s
     GIVEN {
         ASSUME(GetSpeciesType(SPECIES_BULBASAUR, 0) == TYPE_GRASS);
         WITH_CONFIG(B_PARTING_SHOT_SWITCH, GEN_7);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_PARTING_SHOT); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_PARTING_SHOT); }
         PLAYER(SPECIES_WYNAUT);
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_BULBASAUR);
@@ -275,7 +275,7 @@ DOUBLE_BATTLE_TEST("Parting Shot: Flower Veil prevents stat drops and does not s
     } THEN {
         EXPECT_EQ(opponentLeft->statStages[STAT_ATK], DEFAULT_STAT_STAGE);
         EXPECT_EQ(opponentLeft->statStages[STAT_SPATK], DEFAULT_STAT_STAGE);
-        EXPECT_EQ(playerLeft->species, SPECIES_WOBBUFFET);
+        EXPECT_EQ(playerLeft->species, SPECIES_MOONKEY);
     }
 }
 
@@ -283,7 +283,7 @@ SINGLE_BATTLE_TEST("Parting Shot: Switches if both stats are at minimum (Gen6)")
 {
     GIVEN {
         WITH_CONFIG(B_PARTING_SHOT_SWITCH, GEN_6);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_PARTING_SHOT, MOVE_TOPSY_TURVY, MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_PARTING_SHOT, MOVE_TOPSY_TURVY, MOVE_CELEBRATE); }
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_OMASTAR) { Moves(MOVE_SHELL_SMASH, MOVE_CELEBRATE); }
     } WHEN {
@@ -307,7 +307,7 @@ SINGLE_BATTLE_TEST("Parting Shot: Switches if Contrary is at maximum stats (Gen6
 {
     GIVEN {
         WITH_CONFIG(B_PARTING_SHOT_SWITCH, GEN_6);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_PARTING_SHOT, MOVE_TOPSY_TURVY, MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_PARTING_SHOT, MOVE_TOPSY_TURVY, MOVE_CELEBRATE); }
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_INKAY) { Ability(ABILITY_CONTRARY); Moves(MOVE_SHELL_SMASH, MOVE_CELEBRATE); }
     } WHEN {
@@ -341,7 +341,7 @@ SINGLE_BATTLE_TEST("Parting Shot: Stat drop prevention by abilities/items switch
     GIVEN {
         WITH_CONFIG(B_PARTING_SHOT_SWITCH, GEN_6);
         ASSUME(gItemsInfo[ITEM_CLEAR_AMULET].holdEffect == HOLD_EFFECT_CLEAR_AMULET);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_PARTING_SHOT); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_PARTING_SHOT); }
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(species) { Ability(ability); Item(item); }
     } WHEN {
@@ -360,9 +360,9 @@ SINGLE_BATTLE_TEST("Parting Shot: Mist prevents stat drops and switches (Gen6)")
 {
     GIVEN {
         WITH_CONFIG(B_PARTING_SHOT_SWITCH, GEN_6);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_PARTING_SHOT, MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_PARTING_SHOT, MOVE_CELEBRATE); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_MIST, MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_MIST, MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_MIST); MOVE(player, MOVE_CELEBRATE); }
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_PARTING_SHOT); SEND_OUT(player, 1); }
@@ -381,7 +381,7 @@ DOUBLE_BATTLE_TEST("Parting Shot: Flower Veil prevents stat drops and switches (
     GIVEN {
         WITH_CONFIG(B_PARTING_SHOT_SWITCH, GEN_6);
         ASSUME(GetSpeciesType(SPECIES_BULBASAUR, 0) == TYPE_GRASS);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_PARTING_SHOT); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_PARTING_SHOT); }
         PLAYER(SPECIES_WYNAUT);
         PLAYER(SPECIES_PIKACHU);
         OPPONENT(SPECIES_BULBASAUR);

@@ -7,8 +7,8 @@ SINGLE_BATTLE_TEST("Guard Swap switches the user's Defense and Sp. Def stat stag
         ASSUME(GetMoveEffect(MOVE_GUARD_SWAP) == EFFECT_GUARD_SWAP);
         ASSUME_STAT_CHANGE(MOVE_IRON_DEFENSE, defense: +2);
         ASSUME_STAT_CHANGE(MOVE_AMNESIA, spDef: +2);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(2); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(1); }
+        PLAYER(SPECIES_MOONKEY) { Speed(2); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(1); }
     } WHEN {
         TURN { MOVE(player, MOVE_IRON_DEFENSE); MOVE(opponent, MOVE_AMNESIA); }
         TURN { MOVE(player, MOVE_GUARD_SWAP); }
@@ -32,8 +32,8 @@ SINGLE_BATTLE_TEST("Clear Amulet does not prevent Guard Swap from transferring l
         ASSUME(GetMoveEffect(MOVE_GUARD_SWAP) == EFFECT_GUARD_SWAP);
         ASSUME_MOVE_EFFECT_STAT_CHANGE(MOVE_CLOSE_COMBAT, self: TRUE, defense: -1, spDef: -1);
         ASSUME(GetItemHoldEffect(ITEM_CLEAR_AMULET) == HOLD_EFFECT_CLEAR_AMULET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_CLEAR_AMULET); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_CLEAR_AMULET); }
     } WHEN {
         TURN { MOVE(player, MOVE_CLOSE_COMBAT); }
         TURN { MOVE(player, MOVE_GUARD_SWAP); }

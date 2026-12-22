@@ -9,14 +9,14 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Aqua Ring fails if already active")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_AQUA_RING); }
         TURN { MOVE(player, MOVE_AQUA_RING); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_AQUA_RING, player);
-        MESSAGE("Wobbuffet surrounded itself with a veil of water!");
+        MESSAGE("Moonkey surrounded itself with a veil of water!");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_AQUA_RING, player);
         MESSAGE("But it failed!");
     }
@@ -25,8 +25,8 @@ SINGLE_BATTLE_TEST("Aqua Ring fails if already active")
 SINGLE_BATTLE_TEST("Aqua Ring recovers 1/16th HP at end of turn")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(50); MaxHP(128); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { HP(50); MaxHP(128); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_AQUA_RING); }
     } SCENE {
@@ -45,8 +45,8 @@ SINGLE_BATTLE_TEST("Aqua Ring restores 30% more HP when holding Big Root")
 
     GIVEN {
         ASSUME(gItemsInfo[ITEM_BIG_ROOT].holdEffect == HOLD_EFFECT_BIG_ROOT);
-        PLAYER(SPECIES_WOBBUFFET) { HP(50); MaxHP(128); Item(item); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { HP(50); MaxHP(128); Item(item); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_AQUA_RING); }
     } SCENE {
@@ -60,8 +60,8 @@ SINGLE_BATTLE_TEST("Aqua Ring can be used under Heal Block but will not heal the
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_HEAL_BLOCK) == EFFECT_HEAL_BLOCK);
-        PLAYER(SPECIES_WOBBUFFET) { HP(50); MaxHP(128); Speed(50); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
+        PLAYER(SPECIES_MOONKEY) { HP(50); MaxHP(128); Speed(50); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_HEAL_BLOCK); MOVE(player, MOVE_AQUA_RING); }
     } SCENE {
@@ -75,9 +75,9 @@ SINGLE_BATTLE_TEST("Aqua Ring's effect is passed by Baton Pass")
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_BATON_PASS) == EFFECT_BATON_PASS);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         PLAYER(SPECIES_WYNAUT) { HP(50); MaxHP(128); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_AQUA_RING); }
         TURN { MOVE(player, MOVE_BATON_PASS); SEND_OUT(player, 1); }

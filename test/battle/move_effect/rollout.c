@@ -36,8 +36,8 @@ SINGLE_BATTLE_TEST("Rollout's base power resets if the chain has been broken")
     s16 damage[2];
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_ROLLOUT, MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_ROLLOUT, MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_ROLLOUT); }
         TURN { MOVE(opponent, MOVE_PROTECT); SKIP_TURN(player); }
@@ -59,9 +59,9 @@ SINGLE_BATTLE_TEST("Rollout's base power resets if the chain has been broken")
 SINGLE_BATTLE_TEST("Rollout resets if original user is forced to switch out")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_ROLLOUT, MOVE_CELEBRATE); }
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_ROLLOUT, MOVE_CELEBRATE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_RED_CARD); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_ROLLOUT, MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_ROLLOUT, MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_RED_CARD); }
     } WHEN {
         TURN { MOVE(player, MOVE_ROLLOUT); }
         TURN { MOVE(player, MOVE_CELEBRATE); }

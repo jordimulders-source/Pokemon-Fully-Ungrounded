@@ -9,7 +9,7 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Restore PP berry activates immediately on switch in")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_LEPPA_BERRY); MovesWithPP({MOVE_SCRATCH, 0}, {MOVE_CELEBRATE, 20}); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_LEPPA_BERRY); MovesWithPP({MOVE_SCRATCH, 0}, {MOVE_CELEBRATE, 20}); }
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
         TURN { MOVE(opponent, MOVE_POUND); MOVE(player, MOVE_CELEBRATE); }
@@ -26,7 +26,7 @@ SINGLE_BATTLE_TEST("Forced Leppa Berry consumption restores a move at 0 PP befor
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_FLING) == EFFECT_FLING);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_LEPPA_BERRY); Moves(MOVE_FLING); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_LEPPA_BERRY); Moves(MOVE_FLING); }
         OPPONENT(SPECIES_WYNAUT) { MovesWithPP({MOVE_SCRATCH, 6}, {MOVE_CELEBRATE, 0}, {MOVE_POUND, 35}); }
     } WHEN {
         TURN { MOVE(player, MOVE_FLING); MOVE(opponent, MOVE_POUND); }
@@ -40,7 +40,7 @@ SINGLE_BATTLE_TEST("Forced Leppa Berry consumption restores the first move found
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_FLING) == EFFECT_FLING);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_LEPPA_BERRY); Moves(MOVE_FLING); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_LEPPA_BERRY); Moves(MOVE_FLING); }
         OPPONENT(SPECIES_WYNAUT) { MovesWithPP({MOVE_SCRATCH, 6}, {MOVE_CELEBRATE, 6}, {MOVE_POUND, 35}); }
     } WHEN {
         TURN { MOVE(player, MOVE_FLING); MOVE(opponent, MOVE_POUND); }

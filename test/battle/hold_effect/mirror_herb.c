@@ -13,8 +13,8 @@ SINGLE_BATTLE_TEST("Mirror Herb copies all of foe's positive stat changes in a t
     PARAMETRIZE { item = ITEM_MIRROR_HERB; }
     GIVEN {
         ASSUME(GetMoveCategory(MOVE_SCRATCH) == DAMAGE_CATEGORY_PHYSICAL);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(4); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(5); Item(item); }
+        PLAYER(SPECIES_MOONKEY) { Speed(4); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); Item(item); }
     } WHEN {
         TURN { MOVE(player, MOVE_DRAGON_DANCE); }
         TURN { MOVE(player, MOVE_SCRATCH); MOVE(opponent, MOVE_SCRATCH); }
@@ -40,7 +40,7 @@ SINGLE_BATTLE_TEST("Mirror Herb copies all of Stuff Cheeks' stat boosts")
     GIVEN {
         ASSUME(gItemsInfo[ITEM_LIECHI_BERRY].holdEffect == HOLD_EFFECT_ATTACK_UP);
         PLAYER(SPECIES_SKWOVET) { Item(ITEM_LIECHI_BERRY); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_MIRROR_HERB); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_MIRROR_HERB); }
     } WHEN {
         TURN { MOVE(player, MOVE_STUFF_CHEEKS); }
     } THEN {
@@ -52,19 +52,19 @@ SINGLE_BATTLE_TEST("Mirror Herb copies all of Stuff Cheeks' stat boosts")
 DOUBLE_BATTLE_TEST("Mirror Herb does not trigger for Ally's Soul Heart's stat raise")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_MIRROR_HERB); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_MIRROR_HERB); }
         PLAYER(SPECIES_WYNAUT) { Ability(ABILITY_SOUL_HEART); } // Raises Sp. Atk after fainting am on
-        OPPONENT(SPECIES_WOBBUFFET) { HP(1); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY) { HP(1); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerRight, MOVE_SCRATCH, target:opponentLeft); }
     } SCENE {
         MESSAGE("Wynaut used Scratch!");
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("The opposing Moonkey fainted!");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerRight);
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, playerLeft);
-            MESSAGE("Wobbuffet used its Mirror Herb to mirror its opponent's stat changes!");
+            MESSAGE("Moonkey used its Mirror Herb to mirror its opponent's stat changes!");
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
         }
     }
@@ -78,7 +78,7 @@ SINGLE_BATTLE_TEST("Mirror Herb copies the boost gained by an ability")
 {
     GIVEN {
         PLAYER(SPECIES_ZACIAN) { Ability(ABILITY_INTREPID_SWORD); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_MIRROR_HERB); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_MIRROR_HERB); }
     } WHEN {
         TURN {}
     } SCENE {
@@ -93,9 +93,9 @@ DOUBLE_BATTLE_TEST("Mirror Herb activates after a Mega Evolution")
 {
     GIVEN {
         PLAYER(SPECIES_MANECTRIC) { Item(ITEM_MANECTITE); }
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_MIRROR_HERB); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_MIRROR_HERB); }
         OPPONENT(SPECIES_MANKEY) { Ability(ABILITY_DEFIANT); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
     } SCENE {
@@ -113,8 +113,8 @@ SINGLE_BATTLE_TEST("Mirror Herb does not activate or get consumed if no copied s
 {
     GIVEN {
         ASSUME_STAT_CHANGE(MOVE_SWORDS_DANCE, attack: +2);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_MIRROR_HERB); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_MIRROR_HERB); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SWORDS_DANCE); }
         TURN { MOVE(player, MOVE_SWORDS_DANCE); }
@@ -136,8 +136,8 @@ SINGLE_BATTLE_TEST("Mirror Herb does not copy stat increases gained via Mirror H
 {
     GIVEN {
         ASSUME_STAT_CHANGE(MOVE_SWORDS_DANCE, attack: +2);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_MIRROR_HERB); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_MIRROR_HERB); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_MIRROR_HERB); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_MIRROR_HERB); }
     } WHEN {
         TURN { MOVE(player, MOVE_SWORDS_DANCE); }
     } SCENE {
@@ -156,7 +156,7 @@ SINGLE_BATTLE_TEST("Mirror Herb activates with Contrary if stat is at +6")
 {
     GIVEN {
         ASSUME_STAT_CHANGE(MOVE_SWORDS_DANCE, attack: +2);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_MIRROR_HERB); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_MIRROR_HERB); }
         OPPONENT(SPECIES_SNIVY) { Ability(ABILITY_CONTRARY); }
     } WHEN {
         TURN { MOVE(player, MOVE_SWORDS_DANCE); }
@@ -178,7 +178,7 @@ SINGLE_BATTLE_TEST("Mirror Herb activates with Contrary if stat is at +6")
 SINGLE_BATTLE_TEST("Mirror Herb copies the stats boosted by Speed Boost")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_MIRROR_HERB); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_MIRROR_HERB); }
         OPPONENT(SPECIES_TORCHIC) { Ability(ABILITY_SPEED_BOOST); }
     } WHEN {
         TURN {}

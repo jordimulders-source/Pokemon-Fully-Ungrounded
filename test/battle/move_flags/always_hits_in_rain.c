@@ -12,11 +12,11 @@ SINGLE_BATTLE_TEST("Thunder and Bleakwind/Wildbolt/Sandsear Storm bypass accurac
     GIVEN {
         ASSUME(GetMoveAccuracy(move) < 100 && GetMoveAccuracy(move) > 0);
         ASSUME(MoveAlwaysHitsInRain(move) == TRUE);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_RAIN_DANCE); MOVE(player, move); }
     } SCENE {
-        NONE_OF { MESSAGE("The opposing Wobbuffet avoided the attack!"); }
+        NONE_OF { MESSAGE("The opposing Moonkey avoided the attack!"); }
     }
 }

@@ -5,8 +5,8 @@
 SINGLE_BATTLE_TEST("Trick swaps held items")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_SITRUS_BERRY); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_LUM_BERRY); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_SITRUS_BERRY); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_LUM_BERRY); }
     } WHEN {
         TURN { MOVE(player, MOVE_TRICK); }
     } THEN {
@@ -18,8 +18,8 @@ SINGLE_BATTLE_TEST("Trick swaps held items")
 SINGLE_BATTLE_TEST("Trick succeeds if only the user has an item")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_SITRUS_BERRY); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_SITRUS_BERRY); }
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_TRICK); }
     } THEN {
@@ -31,8 +31,8 @@ SINGLE_BATTLE_TEST("Trick succeeds if only the user has an item")
 SINGLE_BATTLE_TEST("Trick succeeds if only the target has an item")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_LUM_BERRY); }
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_LUM_BERRY); }
     } WHEN {
         TURN { MOVE(player, MOVE_TRICK); }
     } THEN {
@@ -44,8 +44,8 @@ SINGLE_BATTLE_TEST("Trick succeeds if only the target has an item")
 SINGLE_BATTLE_TEST("Trick fails if both battlers have no held item")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_TRICK); }
     } SCENE {
@@ -65,8 +65,8 @@ SINGLE_BATTLE_TEST("Trick fails if either item is Mail")
     PARAMETRIZE { atkItem = ITEM_ORAN_BERRY;  defItem = ITEM_ORANGE_MAIL; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(atkItem); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(defItem); }
+        PLAYER(SPECIES_MOONKEY) { Item(atkItem); }
+        OPPONENT(SPECIES_MOONKEY) { Item(defItem); }
     } WHEN {
         TURN { MOVE(player, MOVE_TRICK); }
     } SCENE {
@@ -86,8 +86,8 @@ SINGLE_BATTLE_TEST("Trick fails if either item is a Z-Crystal")
     PARAMETRIZE { atkItem = ITEM_SITRUS_BERRY; defItem = ITEM_FIGHTINIUM_Z; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(atkItem); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(defItem); }
+        PLAYER(SPECIES_MOONKEY) { Item(atkItem); }
+        OPPONENT(SPECIES_MOONKEY) { Item(defItem); }
     } WHEN {
         TURN { MOVE(player, MOVE_TRICK); }
     } SCENE {
@@ -101,10 +101,10 @@ SINGLE_BATTLE_TEST("Trick fails if either item is a Z-Crystal")
 SINGLE_BATTLE_TEST("Trick fails if either battler holds a Mega Stone")
 {
     enum Item atkItem = ITEM_NONE, defItem = ITEM_NONE;
-    enum Species atkSpecies = SPECIES_WOBBUFFET, defSpecies = SPECIES_WOBBUFFET;
+    enum Species atkSpecies = SPECIES_MOONKEY, defSpecies = SPECIES_MOONKEY;
 
-    PARAMETRIZE { atkSpecies = SPECIES_BLAZIKEN; atkItem = ITEM_BLAZIKENITE; defSpecies = SPECIES_WOBBUFFET; defItem = ITEM_SITRUS_BERRY; }
-    PARAMETRIZE { atkSpecies = SPECIES_WOBBUFFET; atkItem = ITEM_SITRUS_BERRY; defSpecies = SPECIES_BLAZIKEN; defItem = ITEM_BLAZIKENITE; }
+    PARAMETRIZE { atkSpecies = SPECIES_BLAZIKEN; atkItem = ITEM_BLAZIKENITE; defSpecies = SPECIES_MOONKEY; defItem = ITEM_SITRUS_BERRY; }
+    PARAMETRIZE { atkSpecies = SPECIES_MOONKEY; atkItem = ITEM_SITRUS_BERRY; defSpecies = SPECIES_BLAZIKEN; defItem = ITEM_BLAZIKENITE; }
 
     GIVEN {
         PLAYER(atkSpecies) { Item(atkItem); }
@@ -128,7 +128,7 @@ SINGLE_BATTLE_TEST("Trick fails if an item changes the holder's form")
 
     GIVEN {
         PLAYER(SPECIES_GIRATINA_ORIGIN) { Item(atkItem); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(defItem); }
+        OPPONENT(SPECIES_MOONKEY) { Item(defItem); }
     } WHEN {
         TURN { MOVE(player, MOVE_TRICK); }
     } SCENE {
@@ -142,8 +142,8 @@ SINGLE_BATTLE_TEST("Trick fails if an item changes the holder's form")
 SINGLE_BATTLE_TEST("Trick doesn't fail if the user has Sticky Hold")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_STICKY_HOLD); Item(ITEM_SITRUS_BERRY); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_LUM_BERRY); }
+        PLAYER(SPECIES_MOONKEY) { Ability(ABILITY_STICKY_HOLD); Item(ITEM_SITRUS_BERRY); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_LUM_BERRY); }
     } WHEN {
         TURN { MOVE(player, MOVE_TRICK); }
     } SCENE {
@@ -157,12 +157,12 @@ SINGLE_BATTLE_TEST("Trick doesn't fail if the user has Sticky Hold")
 SINGLE_BATTLE_TEST("Trick fails against Sticky Hold")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_SITRUS_BERRY); }
-        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_STICKY_HOLD); Item(ITEM_LUM_BERRY); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_SITRUS_BERRY); }
+        OPPONENT(SPECIES_MOONKEY) { Ability(ABILITY_STICKY_HOLD); Item(ITEM_LUM_BERRY); }
     } WHEN {
         TURN { MOVE(player, MOVE_TRICK); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet's item cannot be removed!");
+        MESSAGE("The opposing Moonkey's item cannot be removed!");
     } THEN {
         EXPECT(player->item == ITEM_SITRUS_BERRY);
         EXPECT(opponent->item == ITEM_LUM_BERRY);
@@ -172,8 +172,8 @@ SINGLE_BATTLE_TEST("Trick fails against Sticky Hold")
 SINGLE_BATTLE_TEST("Trick fails if the target is behind a Substitute")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_SITRUS_BERRY); Speed(50); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_LUM_BERRY); Speed(100); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_SITRUS_BERRY); Speed(50); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_LUM_BERRY); Speed(100); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SUBSTITUTE); MOVE(player, MOVE_TRICK); }
     } SCENE {
@@ -188,7 +188,7 @@ SINGLE_BATTLE_TEST("Trick can be used against targets with an active form change
 {
     GIVEN {
         PLAYER(SPECIES_XERNEAS);
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_ORAN_BERRY); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_ORAN_BERRY); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_TRICK); }
     } SCENE {
@@ -200,8 +200,8 @@ SINGLE_BATTLE_TEST("Trick does not remove the user's choice lock if both the tar
 {
     GIVEN {
         WITH_CONFIG(B_MODERN_TRICK_CHOICE_LOCK, GEN_4);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_CHOICE_SCARF); MovesWithPP({MOVE_TRICK, 1}, {MOVE_CELEBRATE, 10}); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_CHOICE_SCARF); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_CHOICE_SCARF); MovesWithPP({MOVE_TRICK, 1}, {MOVE_CELEBRATE, 10}); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_CHOICE_SCARF); }
     }
     WHEN {
         TURN { MOVE(player, MOVE_TRICK); }
@@ -217,8 +217,8 @@ SINGLE_BATTLE_TEST("Trick removes the user's choice lock if both the target and 
 {
     GIVEN {
         WITH_CONFIG(B_MODERN_TRICK_CHOICE_LOCK, GEN_5);
-        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_CHOICE_SCARF); MovesWithPP({MOVE_TRICK, 1}, {MOVE_CELEBRATE, 10}); }
-        OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_CHOICE_SCARF); }
+        PLAYER(SPECIES_MOONKEY) { Item(ITEM_CHOICE_SCARF); MovesWithPP({MOVE_TRICK, 1}, {MOVE_CELEBRATE, 10}); }
+        OPPONENT(SPECIES_MOONKEY) { Item(ITEM_CHOICE_SCARF); }
     }
     WHEN {
         TURN { MOVE(player, MOVE_TRICK); }

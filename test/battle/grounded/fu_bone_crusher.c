@@ -17,12 +17,12 @@ SINGLE_BATTLE_TEST("Bone Crusher lowers Defense 20% of the time")
 {
     PASSES_RANDOMLY(20, 100, RNG_SECONDARY_EFFECT);
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_BONE_CRUSHER); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BONE_CRUSHER, player);
-        MESSAGE("The opposing Wobbuffet's Defense fell!");
+        MESSAGE("The opposing Moonkey's Defense fell!");
     }
 }

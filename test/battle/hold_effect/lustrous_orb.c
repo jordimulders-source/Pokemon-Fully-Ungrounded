@@ -21,7 +21,7 @@ SINGLE_BATTLE_TEST("Lustrous Orb boosts Palkia's Dragon- and Water-type move dam
         ASSUME(GetMoveType(MOVE_DRAGON_CLAW) == TYPE_DRAGON);
         ASSUME(GetMoveType(MOVE_SCALD) == TYPE_WATER);
         PLAYER(SPECIES_PALKIA) { Item(item); Moves(move); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, move); }
     } SCENE {

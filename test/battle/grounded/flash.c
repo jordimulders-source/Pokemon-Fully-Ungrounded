@@ -7,8 +7,8 @@ SINGLE_BATTLE_TEST("Flash lowers the target's Accuracy, Attack and Sp. Atk")
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_FLASH) == EFFECT_STAT_CHANGE);
         ASSUME(GetMoveCategory(MOVE_FLASH) == DAMAGE_CATEGORY_STATUS);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_FLASH); }
     } SCENE {
@@ -24,7 +24,7 @@ SINGLE_BATTLE_TEST("Flash lowers the target's Accuracy, Attack and Sp. Atk")
 SINGLE_BATTLE_TEST("Flash hits Ghost types because it is a status move")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_GASTLY);
     } WHEN {
         TURN { MOVE(player, MOVE_FLASH); }

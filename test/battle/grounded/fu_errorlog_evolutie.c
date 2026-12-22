@@ -9,7 +9,7 @@ TEST("Errorlog evolves at lv 40 only with another Errorlog in the party")
     enum Species partner = SPECIES_NONE, expected = SPECIES_NONE;
 
     PARAMETRIZE { level = 40; partner = SPECIES_NONE; expected = SPECIES_NONE; }
-    PARAMETRIZE { level = 40; partner = SPECIES_WOBBUFFET; expected = SPECIES_NONE; }
+    PARAMETRIZE { level = 40; partner = SPECIES_MOONKEY; expected = SPECIES_NONE; }
     PARAMETRIZE { level = 39; partner = SPECIES_ERRORLOG; expected = SPECIES_NONE; }
     PARAMETRIZE { level = 40; partner = SPECIES_ERRORLOG; expected = SPECIES_MALHYDRA; }
 

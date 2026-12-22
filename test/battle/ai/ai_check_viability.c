@@ -21,13 +21,13 @@ AI_SINGLE_BATTLE_TEST("AI sees increased base power of Facade")
         WITH_CONFIG(B_BURN_FACADE_DMG, GEN_6);
         ASSUME(GetMoveEffect(MOVE_FACADE) == EFFECT_FACADE);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
-        PLAYER(SPECIES_WOBBUFFET) { HP(60); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_BODY_SLAM, MOVE_FACADE); Status1(status1); }
+        PLAYER(SPECIES_MOONKEY) { HP(60); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_BODY_SLAM, MOVE_FACADE); Status1(status1); }
     } WHEN {
         TURN { EXPECT_MOVE(opponent, expectedMove); }
     } SCENE {
         if (expectedMove == MOVE_FACADE)
-            MESSAGE("Wobbuffet fainted!");
+            MESSAGE("Moonkey fainted!");
     }
 }
 
@@ -43,13 +43,13 @@ AI_SINGLE_BATTLE_TEST("AI sees increased base power of Smelling Salt")
         ASSUME(GetMoveEffect(MOVE_SMELLING_SALTS) == EFFECT_DOUBLE_POWER_ON_ARG_STATUS);
         ASSUME(GetMoveEffectArg_Status(MOVE_SMELLING_SALTS) == STATUS1_PARALYSIS);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
-        PLAYER(SPECIES_WOBBUFFET) { HP(60); Status1(status1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_BODY_SLAM, MOVE_SMELLING_SALTS); }
+        PLAYER(SPECIES_MOONKEY) { HP(60); Status1(status1); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_BODY_SLAM, MOVE_SMELLING_SALTS); }
     } WHEN {
         TURN { EXPECT_MOVE(opponent, expectedMove); }
     } SCENE {
         if (expectedMove == MOVE_SMELLING_SALTS)
-            MESSAGE("Wobbuffet fainted!");
+            MESSAGE("Moonkey fainted!");
     }
 }
 
@@ -66,7 +66,7 @@ AI_SINGLE_BATTLE_TEST("AI sees increased base power of Wake Up Slap")
         ASSUME(GetMoveEffectArg_Status(MOVE_WAKE_UP_SLAP) == STATUS1_SLEEP);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
         PLAYER(SPECIES_MEGANIUM) { HP(35); Status1(status1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_BODY_SLAM, MOVE_WAKE_UP_SLAP); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_BODY_SLAM, MOVE_WAKE_UP_SLAP); }
     } WHEN {
         TURN { EXPECT_MOVE(opponent, expectedMove); }
     } SCENE {
@@ -88,14 +88,14 @@ AI_SINGLE_BATTLE_TEST("AI sees increased base power of Grav Apple")
         ASSUME(GetMovePower(MOVE_GRAV_APPLE) == GetMovePower(MOVE_DRUM_BEATING));
         ASSUME_MOVE_EFFECT_STAT_CHANGE(MOVE_DRUM_BEATING, self: FALSE, speed: -1);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
-        PLAYER(SPECIES_WOBBUFFET) { HP(81); Speed(20); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(10); Moves(MOVE_DRUM_BEATING, MOVE_GRAV_APPLE); }
+        PLAYER(SPECIES_MOONKEY) { HP(81); Speed(20); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(10); Moves(MOVE_DRUM_BEATING, MOVE_GRAV_APPLE); }
     } WHEN {
         TURN { MOVE(player, movePlayer); EXPECT_MOVE(opponent, MOVE_DRUM_BEATING); }
         TURN { MOVE(player, MOVE_CELEBRATE); EXPECT_MOVE(opponent, expectedMove); }
     } SCENE {
         if (expectedMove == MOVE_GRAV_APPLE)
-            MESSAGE("Wobbuffet fainted!");
+            MESSAGE("Moonkey fainted!");
     }
 }
 
@@ -109,8 +109,8 @@ AI_SINGLE_BATTLE_TEST("AI sees increased base power of Flail")
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_FLAIL) == EFFECT_FLAIL);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(10); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(hp); MaxHP(490); Speed(20); Moves(MOVE_BODY_SLAM, MOVE_FLAIL); }
+        PLAYER(SPECIES_MOONKEY) { Speed(10); }
+        OPPONENT(SPECIES_MOONKEY) { HP(hp); MaxHP(490); Speed(20); Moves(MOVE_BODY_SLAM, MOVE_FLAIL); }
     } WHEN {
         TURN { EXPECT_MOVE(opponent, expectedMove); }
     }
@@ -122,7 +122,7 @@ AI_SINGLE_BATTLE_TEST("AI sees increased base power of Body Press after Defense 
         ASSUME(GetMoveEffect(MOVE_BODY_PRESS) == EFFECT_BODY_PRESS);
         ASSUME_STAT_CHANGE(MOVE_IRON_DEFENSE, defense: +2);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_ZAMAZENTA) { Moves(MOVE_BODY_PRESS, MOVE_IRON_HEAD, MOVE_IRON_DEFENSE); }
     } WHEN {
         TURN { EXPECT_MOVE(opponent, MOVE_IRON_DEFENSE); }
@@ -138,7 +138,7 @@ AI_SINGLE_BATTLE_TEST("AI sees increased base power of Body Press after Special 
         ASSUME_STAT_CHANGE(MOVE_AMNESIA, spDef: +2);
         ASSUME(GetMoveEffect(MOVE_WONDER_ROOM) == EFFECT_WONDER_ROOM);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_WONDER_ROOM, MOVE_CELEBRATE); Speed(20); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_WONDER_ROOM, MOVE_CELEBRATE); Speed(20); }
         OPPONENT(SPECIES_ZAMAZENTA) { Moves(MOVE_BODY_PRESS, MOVE_IRON_HEAD, MOVE_AMNESIA); Speed(10); }
     } WHEN {
         TURN { MOVE(player, MOVE_WONDER_ROOM); EXPECT_MOVE(opponent, MOVE_AMNESIA); }
@@ -157,7 +157,7 @@ AI_SINGLE_BATTLE_TEST("AI will only use Dream Eater if target is asleep")
     GIVEN {
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
         PLAYER(SPECIES_MEGANIUM) { HP(38); Status1(status1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_BODY_SLAM, MOVE_DREAM_EATER); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_BODY_SLAM, MOVE_DREAM_EATER); }
     } WHEN {
         TURN { EXPECT_MOVE(opponent, expectedMove); }
     } SCENE {
@@ -175,7 +175,7 @@ AI_SINGLE_BATTLE_TEST("AI chooses Sleep Talk only when it will not wake up with 
 
     GIVEN {
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_DODRIO) { Ability(ability); Status1(STATUS1_SLEEP_TURN(2)); Moves(MOVE_SLEEP_TALK, MOVE_TACKLE); }
     } WHEN {
         if (ability == ABILITY_EARLY_BIRD)
@@ -194,8 +194,8 @@ AI_SINGLE_BATTLE_TEST("AI uses Snore or Sleep Talk after using Rest")
 
     GIVEN {
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); Moves(MOVE_TACKLE); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(5); HP(1); MaxHP(100); Moves(MOVE_REST, sleepMove, MOVE_TACKLE); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); Moves(MOVE_TACKLE); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(5); HP(1); MaxHP(100); Moves(MOVE_REST, sleepMove, MOVE_TACKLE); }
     } WHEN {
         TURN { MOVE(player, MOVE_TACKLE); EXPECT_MOVE(opponent, MOVE_REST); }
         TURN { MOVE(player, MOVE_TACKLE); EXPECT_MOVE(opponent, sleepMove); }
@@ -208,13 +208,13 @@ AI_SINGLE_BATTLE_TEST("AI sees increased base power of Spit Up")
         ASSUME(GetMoveEffect(MOVE_STOCKPILE) == EFFECT_STOCKPILE);
         ASSUME(GetMoveEffect(MOVE_SPIT_UP) == EFFECT_SPIT_UP);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
-        PLAYER(SPECIES_WOBBUFFET) { HP(43); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_STOCKPILE, MOVE_SPIT_UP, MOVE_SCRATCH); }
+        PLAYER(SPECIES_MOONKEY) { HP(43); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_STOCKPILE, MOVE_SPIT_UP, MOVE_SCRATCH); }
     } WHEN {
         TURN { EXPECT_MOVE(opponent, MOVE_STOCKPILE); }
         TURN { EXPECT_MOVE(opponent, MOVE_SPIT_UP); }
     } SCENE {
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Moonkey fainted!");
     }
 }
 
@@ -234,14 +234,14 @@ AI_SINGLE_BATTLE_TEST("AI can choose Counter or Mirror Coat if the predicted mov
         ASSUME(GetMoveCategory(MOVE_POWER_GEM) == DAMAGE_CATEGORY_SPECIAL);
         ASSUME(GetMovePower(MOVE_POWER_GEM) == 80); // Gen 5's 70 power causes the test to fail
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(102); Speed(100); Moves(opponentMove, MOVE_STRENGTH); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { HP(102); Speed(100); Moves(opponentMove, MOVE_STRENGTH); }
     } WHEN {
         TURN { MOVE(player, playerMove); EXPECT_MOVE(opponent, MOVE_STRENGTH); }
         TURN { MOVE(player, playerMove); EXPECT_MOVE(opponent, opponentMove); }
         TURN { MOVE(player, playerMove); EXPECT_MOVE(opponent, MOVE_STRENGTH); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("The opposing Moonkey fainted!");
     }
 }
 
@@ -291,8 +291,8 @@ AI_DOUBLE_BATTLE_TEST("AI chooses moves that cure self or partner")
         ASSUME(GetMoveEffect(MOVE_HEAL_BELL) == EFFECT_HEAL_BELL);
         WITH_CONFIG(B_HEAL_BELL_SOUNDPROOF, GEN_8);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_REGIROCK) { Moves(MOVE_ROCK_SLIDE, move, MOVE_ACID); Status1(status1_0); }
         OPPONENT(SPECIES_EXPLOUD) { Status1(status1_1); Ability(partnerAbility); }
     } WHEN {
@@ -317,8 +317,8 @@ AI_DOUBLE_BATTLE_TEST("AI uses Refresh only when curing status is worthwhile")
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_REFRESH) == EFFECT_REFRESH);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_REGIROCK) { Moves(MOVE_ROCK_SLIDE, MOVE_REFRESH); Status1(status1); Ability(ability); }
         OPPONENT(SPECIES_EXPLOUD) { Moves(MOVE_CELEBRATE); }
     } WHEN {
@@ -340,7 +340,7 @@ AI_SINGLE_BATTLE_TEST("AI chooses moves that cure inactive party members")
         ASSUME(GetMoveEffect(MOVE_HEAL_BELL) == EFFECT_HEAL_BELL);
         WITH_CONFIG(B_HEAL_BELL_SOUNDPROOF, config);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_REGIROCK) { Moves(MOVE_BODY_PRESS, MOVE_HEAL_BELL); }
         OPPONENT(SPECIES_EXPLOUD) { Status1(status); Ability(ability); }
     } WHEN {
@@ -456,8 +456,8 @@ AI_SINGLE_BATTLE_TEST("AI uses Trick Room (singles)")
 
     GIVEN {
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_OMNISCIENT);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(11); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(speed); Moves(MOVE_TACKLE, MOVE_TRICK_ROOM); }
+        PLAYER(SPECIES_MOONKEY) { Speed(11); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(speed); Moves(MOVE_TACKLE, MOVE_TRICK_ROOM); }
     } WHEN {
         if (speed == 10)
             TURN { EXPECT_MOVE(opponent, MOVE_TRICK_ROOM); }
@@ -478,7 +478,7 @@ AI_SINGLE_BATTLE_TEST("AI uses Tailwind to trigger Wind Rider (Single)")
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_TAILWIND) == EFFECT_TAILWIND);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_TRY_TO_FAINT | AI_FLAG_CHECK_VIABILITY);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(20); }
+        PLAYER(SPECIES_MOONKEY) { Speed(20); }
         OPPONENT(tailwindSpecies) { Ability(tailwindAbility); Speed(9); Moves(MOVE_TAILWIND, MOVE_HEADBUTT); }
     } WHEN {
         if (expectTailwind)
@@ -501,7 +501,7 @@ AI_SINGLE_BATTLE_TEST("AI uses Tailwind to trigger Wind Power (Single)")
         ASSUME(GetMoveEffect(MOVE_TAILWIND) == EFFECT_TAILWIND);
         ASSUME(GetMoveType(MOVE_THUNDERSHOCK) == TYPE_ELECTRIC);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_TRY_TO_FAINT | AI_FLAG_CHECK_VIABILITY);
-        PLAYER(SPECIES_WOBBUFFET) { Speed(20); }
+        PLAYER(SPECIES_MOONKEY) { Speed(20); }
         OPPONENT(tailwindSpecies) { Ability(tailwindAbility); Speed(9); Moves(MOVE_TAILWIND, MOVE_THUNDERSHOCK); }
     } WHEN {
         if (expectTailwind)
@@ -544,7 +544,7 @@ AI_SINGLE_BATTLE_TEST("AI sees Shield Dust immunity to additional effects")
     GIVEN {
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_OMNISCIENT);
         PLAYER(SPECIES_VENOMOTH) { Ability(ability); Moves(MOVE_CELEBRATE, MOVE_POUND); }
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CHILLING_WATER, MOVE_BRINE); }
+        OPPONENT(SPECIES_MOONKEY) { Moves(MOVE_CHILLING_WATER, MOVE_BRINE); }
     } WHEN {
     if (ability == ABILITY_SHIELD_DUST)
         TURN { EXPECT_MOVE(opponent, MOVE_BRINE); }
@@ -572,9 +572,9 @@ AI_DOUBLE_BATTLE_TEST("AI sees type-changing moves as the correct type")
 
     GIVEN {
         AI_FLAGS(aiFlags);
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET) { Moves(fieldStatus, MOVE_RETURN, MOVE_TAUNT); }
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY) { Moves(fieldStatus, MOVE_RETURN, MOVE_TAUNT); }
         OPPONENT(species) { Ability(ability); Moves(MOVE_HYPER_VOICE); }
     } WHEN {
         if (ability != ABILITY_NONE)
@@ -616,8 +616,8 @@ AI_DOUBLE_BATTLE_TEST("AI scores Order Up's stat boost only with Commander")
 
     GIVEN {
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Moves(MOVE_CELEBRATE); }
         OPPONENT(species) { Ability(ability); }
         OPPONENT(SPECIES_DONDOZO) { Moves(MOVE_ORDER_UP, MOVE_DRAGON_CLAW); }
     } WHEN {

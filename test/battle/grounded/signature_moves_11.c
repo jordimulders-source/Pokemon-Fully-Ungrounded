@@ -3,7 +3,7 @@
 
 // Project Grounded: Marionette (930, Banette). Een gok zoals Sucker Punch: het doelwit raakt zichzelf met de
 // aanval die het deze beurt koos (eigen actie vervalt), of met zijn laatste move als het al gehandeld heeft.
-// Let op: Wobbuffet is in deze rom Psychic/Normal.
+// Let op: Moonkey is in deze rom Psychic/Normal.
 
 TEST("Marionette has the agreed data")
 {
@@ -19,8 +19,8 @@ SINGLE_BATTLE_TEST("Marionette makes a target that has not moved yet use its cho
 {
     s16 tackleDmg, selfDmg;
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(100); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(50); Moves(MOVE_TACKLE, MOVE_CELEBRATE); }
+        PLAYER(SPECIES_MOONKEY) { Speed(100); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(50); Moves(MOVE_TACKLE, MOVE_CELEBRATE); }
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE); MOVE(opponent, MOVE_TACKLE); }
         TURN { MOVE(player, MOVE_MARIONETTE); MOVE(opponent, MOVE_TACKLE); }
@@ -28,8 +28,8 @@ SINGLE_BATTLE_TEST("Marionette makes a target that has not moved yet use its cho
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, opponent);
         HP_BAR(player, captureDamage: &tackleDmg);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_MARIONETTE, player);
-        MESSAGE("Wobbuffet pulled the opposing Wobbuffet's strings!");
-        MESSAGE("The opposing Wobbuffet hit itself with Tackle!");
+        MESSAGE("Moonkey pulled the opposing Moonkey's strings!");
+        MESSAGE("The opposing Moonkey hit itself with Tackle!");
         HP_BAR(opponent, captureDamage: &selfDmg);
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, opponent);
     } THEN {
@@ -41,8 +41,8 @@ SINGLE_BATTLE_TEST("Marionette makes a target that has not moved yet use its cho
 SINGLE_BATTLE_TEST("Marionette fails if the target chose a status move, which then goes through")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(100); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(50); }
+        PLAYER(SPECIES_MOONKEY) { Speed(100); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(50); }
     } WHEN {
         TURN { MOVE(player, MOVE_MARIONETTE); MOVE(opponent, MOVE_SWORDS_DANCE); }
     } SCENE {
@@ -55,8 +55,8 @@ SINGLE_BATTLE_TEST("Marionette fails if the target chose a status move, which th
 SINGLE_BATTLE_TEST("Marionette fails if the target chose a move without fixed power")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(100); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(50); }
+        PLAYER(SPECIES_MOONKEY) { Speed(100); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(50); }
     } WHEN {
         TURN { MOVE(player, MOVE_MARIONETTE); MOVE(opponent, MOVE_SEISMIC_TOSS); }
     } SCENE {
@@ -69,8 +69,8 @@ SINGLE_BATTLE_TEST("Marionette fails if the target chose a move without fixed po
 SINGLE_BATTLE_TEST("Marionette fails if the target switches out")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(100); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(50); }
+        PLAYER(SPECIES_MOONKEY) { Speed(100); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(50); }
         OPPONENT(SPECIES_WYNAUT) { Speed(50); }
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE); MOVE(opponent, MOVE_TACKLE); }
@@ -86,15 +86,15 @@ SINGLE_BATTLE_TEST("Marionette uses the last move of a target that already moved
 {
     s16 tackleDmg, selfDmg;
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(50); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
+        PLAYER(SPECIES_MOONKEY) { Speed(50); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); }
     } WHEN {
         TURN { MOVE(player, MOVE_MARIONETTE); MOVE(opponent, MOVE_TACKLE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, opponent);
         HP_BAR(player, captureDamage: &tackleDmg);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_MARIONETTE, player);
-        MESSAGE("The opposing Wobbuffet hit itself with Tackle!");
+        MESSAGE("The opposing Moonkey hit itself with Tackle!");
         HP_BAR(opponent, captureDamage: &selfDmg);
     } THEN {
         EXPECT_EQ(selfDmg, tackleDmg);
@@ -104,8 +104,8 @@ SINGLE_BATTLE_TEST("Marionette uses the last move of a target that already moved
 SINGLE_BATTLE_TEST("Marionette fails if a faster target used a status move this turn")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(50); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
+        PLAYER(SPECIES_MOONKEY) { Speed(50); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); }
     } WHEN {
         TURN { MOVE(player, MOVE_MARIONETTE); MOVE(opponent, MOVE_CELEBRATE); }
     } SCENE {
@@ -118,17 +118,17 @@ SINGLE_BATTLE_TEST("Marionette fails if a faster target used a status move this 
 SINGLE_BATTLE_TEST("Marionette works on consecutive turns")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(100); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(50); }
+        PLAYER(SPECIES_MOONKEY) { Speed(100); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(50); }
     } WHEN {
         TURN { MOVE(player, MOVE_MARIONETTE); MOVE(opponent, MOVE_TACKLE); }
         TURN { MOVE(player, MOVE_MARIONETTE); MOVE(opponent, MOVE_TACKLE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_MARIONETTE, player);
-        MESSAGE("The opposing Wobbuffet hit itself with Tackle!");
+        MESSAGE("The opposing Moonkey hit itself with Tackle!");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_MARIONETTE, player);
-        MESSAGE("The opposing Wobbuffet hit itself with Tackle!");
+        MESSAGE("The opposing Moonkey hit itself with Tackle!");
     } THEN {
         EXPECT_EQ(opponent->pp[0], GetMovePP(MOVE_TACKLE) - 2);
     }
@@ -153,12 +153,12 @@ SINGLE_BATTLE_TEST("Marionette with Prankster goes first against a faster target
 {
     GIVEN {
         PLAYER(SPECIES_BANETTE) { Ability(ABILITY_PRANKSTER); Speed(50); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); }
     } WHEN {
         TURN { MOVE(player, MOVE_MARIONETTE); MOVE(opponent, MOVE_TACKLE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_MARIONETTE, player);
-        MESSAGE("The opposing Wobbuffet hit itself with Tackle!");
+        MESSAGE("The opposing Moonkey hit itself with Tackle!");
         HP_BAR(opponent);
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, opponent);
     }

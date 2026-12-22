@@ -15,7 +15,7 @@ SINGLE_BATTLE_TEST("Power Construct switches Zygarde's form when HP is below hal
             Ability(ABILITY_POWER_CONSTRUCT);
             HP((GetMonData(&PLAYER_PARTY[0], MON_DATA_MAX_HP) / 2) + 1);
         }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SCRATCH); MOVE(player, MOVE_CELEBRATE); }
     } SCENE {
@@ -34,7 +34,7 @@ WILD_BATTLE_TEST("Power Construct Zygarde reverts to its original form upon catc
     PARAMETRIZE { baseSpecies = SPECIES_ZYGARDE_50_POWER_CONSTRUCT; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(baseSpecies)
         {
             Ability(ABILITY_POWER_CONSTRUCT);
@@ -71,7 +71,7 @@ SINGLE_BATTLE_TEST("Power Construct does not switch Zygarde's form if end-turn h
             HP(78);
             Item(ITEM_LEFTOVERS);
         }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {}
     } SCENE {
@@ -101,8 +101,8 @@ SINGLE_BATTLE_TEST("Power Construct does not switch Zygarde's form if end-turn d
             HP(1);
             Status1(STATUS1_POISON);
         }
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { SEND_OUT(player, 1); }
     } SCENE {

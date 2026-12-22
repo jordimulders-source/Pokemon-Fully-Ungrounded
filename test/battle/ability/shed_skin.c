@@ -16,7 +16,7 @@ SINGLE_BATTLE_TEST("Shed Skin triggers 33% of the time (Gen 3)")
     GIVEN {
         WITH_CONFIG(B_ABILITY_TRIGGER_CHANCE, GEN_3);
         ASSUME(MoveMakesContact(MOVE_SCRATCH));
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_ARBOK) { Status1(status); Ability(ABILITY_SHED_SKIN); }
     } WHEN {
         TURN;
@@ -62,7 +62,7 @@ SINGLE_BATTLE_TEST("Shed Skin triggers 30% of the time (Gen 4)")
     GIVEN {
         WITH_CONFIG(B_ABILITY_TRIGGER_CHANCE, GEN_4);
         ASSUME(MoveMakesContact(MOVE_SCRATCH));
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_ARBOK) { Status1(status); Ability(ABILITY_SHED_SKIN); }
     } WHEN {
         TURN;
@@ -108,7 +108,7 @@ SINGLE_BATTLE_TEST("Shed Skin triggers 33% of the time (Gen 5)")
     GIVEN {
         WITH_CONFIG(B_ABILITY_TRIGGER_CHANCE, GEN_5);
         ASSUME(MoveMakesContact(MOVE_SCRATCH));
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_ARBOK) { Status1(status); Ability(ABILITY_SHED_SKIN); }
     } WHEN {
         TURN;

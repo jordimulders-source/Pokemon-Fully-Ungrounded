@@ -11,7 +11,7 @@ SINGLE_BATTLE_TEST("Smack Down doesn't affect pokemon behind Substitute")
     GIVEN {
         ASSUME(IsSpeciesOfType(SPECIES_PIDGEY, TYPE_FLYING));
         ASSUME(GetMoveType(MOVE_EARTHQUAKE) == TYPE_GROUND);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_PIDGEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SUBSTITUTE); MOVE(player, MOVE_SMACK_DOWN); }
@@ -32,7 +32,7 @@ SINGLE_BATTLE_TEST("Smack Down grounds flying type pokemon")
     GIVEN {
         ASSUME(IsSpeciesOfType(SPECIES_PIDGEY, TYPE_FLYING));
         ASSUME(GetMoveType(MOVE_EARTHQUAKE) == TYPE_GROUND);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_PIDGEY);
     } WHEN {
         TURN { MOVE(player, MOVE_SMACK_DOWN); }
@@ -48,7 +48,7 @@ SINGLE_BATTLE_TEST("Smack Down grounds flying type pokemon")
 SINGLE_BATTLE_TEST("Smack Down grounds pokemon with Levitate")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_FLYGON) { Ability(ABILITY_LEVITATE); };
     } WHEN {
         TURN { MOVE(player, MOVE_SMACK_DOWN); }
@@ -67,7 +67,7 @@ SINGLE_BATTLE_TEST("Smack Down hits airborne pokemon and grounds them")
         ASSUME(IsSpeciesOfType(SPECIES_PIDGEY, TYPE_FLYING));
         ASSUME(GetMoveEffect(MOVE_FLY) == EFFECT_SEMI_INVULNERABLE);
         ASSUME(GetTwoTurnMoveSemiInvulnerability(MOVE_FLY) == STATE_ON_AIR);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_PIDGEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_FLY); MOVE(player, MOVE_SMACK_DOWN); }
@@ -85,10 +85,10 @@ SINGLE_BATTLE_TEST("Smack Down hits airborne pokemon and grounds them")
 DOUBLE_BATTLE_TEST("Smack Down does not bring down pokemon that are involved in a Sky Drop")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN {
             MOVE(playerLeft, MOVE_SKY_DROP, target: opponentLeft);
@@ -97,7 +97,7 @@ DOUBLE_BATTLE_TEST("Smack Down does not bring down pokemon that are involved in 
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SKY_DROP, playerLeft);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SMACK_DOWN, playerRight);
-        NOT MESSAGE("The opposing Wobbuffet fell straight down!");
+        NOT MESSAGE("The opposing Moonkey fell straight down!");
     }
 }
 
@@ -124,8 +124,8 @@ DOUBLE_BATTLE_TEST("Thousand Arrows will ground both targets")
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_THOUSAND_ARROWS) == EFFECT_SMACK_DOWN);
         ASSUME(IsSpeciesOfType(SPECIES_PIDGEY, TYPE_FLYING));
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_MOONKEY);
+        PLAYER(SPECIES_MOONKEY);
         OPPONENT(SPECIES_PIDGEY);
         OPPONENT(SPECIES_FLYGON) { Ability(ABILITY_LEVITATE); }
     } WHEN {

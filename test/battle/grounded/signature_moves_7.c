@@ -7,7 +7,7 @@
 
 // Project Grounded: signature moves Twin Tails (Ambipom), Life Buoy (Floatzel), Keystone Curse (Spiritomb),
 // Frosty Tap Dance (Mr. Rime) en Rolling Thunder (Hitmonlee).
-// Let op: Wobbuffet is in deze rom Psychic/Normal.
+// Let op: Moonkey is in deze rom Psychic/Normal.
 
 TEST("Project Grounded signature moves 910-914 have the agreed data")
 {
@@ -32,13 +32,13 @@ SINGLE_BATTLE_TEST("Twin Tails steals one stage of the target's highest boost")
 {
     GIVEN {
         PLAYER(SPECIES_AMBIPOM) { Speed(1); Ability(ABILITY_PICKUP); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SWORDS_DANCE); MOVE(player, MOVE_TWIN_TAILS); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SWORDS_DANCE, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TWIN_TAILS, player);
-        MESSAGE("Ambipom snatched the opposing Wobbuffet's Attack boost!");
+        MESSAGE("Ambipom snatched the opposing Moonkey's Attack boost!");
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 1);
         EXPECT_EQ(player->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 1);
@@ -49,12 +49,12 @@ SINGLE_BATTLE_TEST("Twin Tails does nothing extra without boosts")
 {
     GIVEN {
         PLAYER(SPECIES_AMBIPOM) { Ability(ABILITY_PICKUP); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, MOVE_TWIN_TAILS); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TWIN_TAILS, player);
-        NONE_OF { MESSAGE("Ambipom snatched the opposing Wobbuffet's Attack boost!"); }
+        NONE_OF { MESSAGE("Ambipom snatched the opposing Moonkey's Attack boost!"); }
     } THEN {
         EXPECT_EQ(player->statStages[STAT_ATK], DEFAULT_STAT_STAGE);
     }
@@ -64,8 +64,8 @@ SINGLE_BATTLE_TEST("Twin Tails does nothing extra without boosts")
 SINGLE_BATTLE_TEST("Life Buoy goes first in rain")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_RAIN_DANCE); MOVE(player, MOVE_CELEBRATE); }
         TURN { MOVE(opponent, MOVE_SCRATCH); MOVE(player, MOVE_LIFE_BUOY); }
@@ -79,8 +79,8 @@ SINGLE_BATTLE_TEST("Life Buoy goes first in rain")
 SINGLE_BATTLE_TEST("Life Buoy does not go first without rain")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_SCRATCH); MOVE(player, MOVE_LIFE_BUOY); }
     } SCENE {
@@ -97,9 +97,9 @@ SINGLE_BATTLE_TEST("Life Buoy heals 1/4 max HP when the user switches out")
     PARAMETRIZE { move = MOVE_LIFE_BUOY; uturn = FALSE; }
     PARAMETRIZE { move = MOVE_LIFE_BUOY; uturn = TRUE; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { HP(100); MaxHP(400); }
+        PLAYER(SPECIES_MOONKEY) { HP(100); MaxHP(400); }
         PLAYER(SPECIES_WYNAUT);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(player, move); MOVE(opponent, MOVE_CELEBRATE); }
         if (uturn)
@@ -148,8 +148,8 @@ SINGLE_BATTLE_TEST("Frosty Tap Dance raises Speed, and Sp. Atk in snow")
     PARAMETRIZE { move = MOVE_CELEBRATE; }
     PARAMETRIZE { move = MOVE_SNOWSCAPE; }
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
-        OPPONENT(SPECIES_WOBBUFFET) { Speed(100); }
+        PLAYER(SPECIES_MOONKEY) { Speed(1); }
+        OPPONENT(SPECIES_MOONKEY) { Speed(100); }
     } WHEN {
         TURN { MOVE(opponent, move); MOVE(player, MOVE_FROSTY_TAP_DANCE); }
     } SCENE {
@@ -169,7 +169,7 @@ SINGLE_BATTLE_TEST("Rolling Thunder breaks through Protect and Detect")
     PARAMETRIZE { move = MOVE_SPIKY_SHIELD; }
     GIVEN {
         PLAYER(SPECIES_HITMONTOP);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, move); MOVE(player, MOVE_ROLLING_THUNDER); }
     } SCENE {
@@ -184,7 +184,7 @@ SINGLE_BATTLE_TEST("Rolling Thunder never misses a protecting target")
 {
     GIVEN {
         PLAYER(SPECIES_HITMONTOP);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_PROTECT); MOVE(player, MOVE_ROLLING_THUNDER, hit: FALSE); }
     } SCENE {
@@ -198,12 +198,12 @@ SINGLE_BATTLE_TEST("Rolling Thunder can miss a target that is not protecting")
 {
     GIVEN {
         PLAYER(SPECIES_HITMONTOP);
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MOONKEY);
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_ROLLING_THUNDER, hit: FALSE); }
     } SCENE {
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_ROLLING_THUNDER, player);
-        MESSAGE("The opposing Wobbuffet avoided the attack!");
+        MESSAGE("The opposing Moonkey avoided the attack!");
     }
 }
 
@@ -226,8 +226,8 @@ TEST("Twin Tails message fits on the battle message window")
     u32 j, strWidth;
     u8 nickname[POKEMON_NAME_LENGTH + 1] = _("MMMMMMMMMMMM");
     u8 *battleString = Alloc(TT_STRING_BUFFER_SIZE);
-    CreateMon(&gPlayerParty[0], SPECIES_WOBBUFFET, 100, 0, OTID_STRUCT_PRESET(0));
-    CreateMon(&gEnemyParty[0], SPECIES_WOBBUFFET, 100, 0, OTID_STRUCT_PRESET(0));
+    CreateMon(&gPlayerParty[0], SPECIES_MOONKEY, 100, 0, OTID_STRUCT_PRESET(0));
+    CreateMon(&gEnemyParty[0], SPECIES_MOONKEY, 100, 0, OTID_STRUCT_PRESET(0));
     SetMonData(&gPlayerParty[0], MON_DATA_NICKNAME, nickname);
     SetMonData(&gEnemyParty[0], MON_DATA_NICKNAME, nickname);
     gBattlerPositions[0] = B_POSITION_PLAYER_LEFT;

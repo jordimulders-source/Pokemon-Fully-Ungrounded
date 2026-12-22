@@ -82,7 +82,7 @@ SINGLE_BATTLE_TEST("Pick a Card: hearts also heals after a KO, the other suits d
     PARAMETRIZE { card = PICKED_CARD_DIAMONDS; }
     GIVEN {
         PLAYER(SPECIES_ALAKAZAM_REGIONAL) { Speed(20); HP(10); MaxHP(400); }
-        OPPONENT(SPECIES_WOBBUFFET) { HP(20); Speed(10); }
+        OPPONENT(SPECIES_MOONKEY) { HP(20); Speed(10); }
         OPPONENT(SPECIES_BLISSEY) { Speed(10); }
     } WHEN {
         TURN { MOVE(player, MOVE_PICK_A_CARD, WITH_RNG(RNG_PICK_A_CARD, card)); SEND_OUT(opponent, 1); }
@@ -90,7 +90,7 @@ SINGLE_BATTLE_TEST("Pick a Card: hearts also heals after a KO, the other suits d
         HP_BAR(opponent, hp: 0);
         if (card == PICKED_CARD_HEARTS)
             HP_BAR(player);
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("The opposing Moonkey fainted!");
     } THEN {
         EXPECT_EQ(player->hp, card == PICKED_CARD_HEARTS ? 20 : 10);
         EXPECT_EQ(opponent->statStages[STAT_SPDEF], DEFAULT_STAT_STAGE);

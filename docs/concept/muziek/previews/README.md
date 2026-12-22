@@ -182,6 +182,9 @@ Zelfde indeling en tijden als D; doorlopende bas en pauken, gedeelde motieven, o
 ## fu_vs_trio_nieuw_f.mp3: Realm Trio F, na de intro helemaal opnieuw (636, 22 dec)
 Drop op 0:12 met vol gitaarrefrein; indeling in `docs/concept/MUZIEK.md`.
 
+## Battle! Trainer, ronde 8 (22 dec): fu_vs_trainer_r8.mp3
+Intro (groove één keer herhaald, euforische blazers) + hoofdmelodie. `docs/concept/muziek/TRAINER_BATTLE.md` §20.
+
 ## Battle! Trainer, ronde 7 (22 dec): fu_vs_trainer_intro_a/b.mp3
 Alleen de intro: **A** herhaalt de groove, **B** trompetmotief + groove. `docs/concept/muziek/TRAINER_BATTLE.md` §18.
 

@@ -226,9 +226,23 @@ Alleen klanken uit de intro plus trombone; xylofoon, pizzicato, accordeon, nylon
 "Nee dat stuk tussen 2 en 4 sec moet meer herhalen, laten we daar eerst op focusen"
 "En als er geluid wegvalt heeft het dus geen zin om het toe te voegen, we bouwen voor de gba, ontzettend belangrijke regel"
 
-## 18. Ronde 7 (22 dec): alleen de intro (songs 624–625, `fu_trainer_battle.py`) — wacht op Jordi
+## 18. Ronde 7 (22 dec): alleen de intro (songs 624–625) — A gekozen, zie §19
 Tussen 2 en 4 s zit (188 bpm) het slot van het trompetmotief (tot 2,55 s) en daarna de groove. Daarom twee lezingen:
 - **A:** de groove (2 maten) vier keer, daarna de trompetten in akkoorden.
 - **B:** trompetmotief + groove om en om, vier keer, daarna dezelfde trompetten.
 Beide: 14 maten (18 s), 188 bpm, toms als tweede slagwerklijn vanaf de derde herhaling (±7,7 s), trompetten vanaf ±12,8 s, 0 weggevallen noten.
 De rest van het nummer volgt pas als de intro staat; ronde 6 is terug te bouwen met `fu_trainer_battle.py heel` (previews `fu_vs_trainer_a/b.mp3`).
+
+## 19. Feedback Jordi op ronde 7 (22 dec)
+"Ik bedoel A idd, maar hij hoeft maar 1 keer te herhalen en dan moeten de blazers wat meer euforisch zijn en hoger en dan begint de
+hoofd melodie"
+
+## 20. Ronde 8 (22 dec): intro + hoofdmelodie (song 624, `fu_trainer_battle.py`) — wacht op Jordi
+188 bpm, 0 weggevallen noten.
+| Tijd | maten | wat |
+|---|---|---|
+| 0:00 | 2 | loop en trompetmotief, ongewijzigd |
+| 0:02,6 | 2 | groove |
+| 0:05,1 | 2 | groove herhaald, met toms erbij |
+| 0:07,7 | 4 | blazers in majeur, Bb–C–F–A7, motief stijgt per maat; top F6 (ronde 7: Eb6, Dm–Bb–Eb–A7); strijkers in achtsten eronder |
+| 0:12,8 | 16 | hoofdmelodie A en A2 van ronde 6 (toms, een deel van conga's en orgel geschrapt); daarna herhaalt het fragment vanaf hier |

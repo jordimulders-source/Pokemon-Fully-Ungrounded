@@ -7845,7 +7845,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi over G: "Beter. Alleen nu is de akkoordprogressie te veilig. De eerste lijn klopt, maar de rest is daarna net teveel hetzelfde voor de 3 lijnen erna (of noem je dat maten)".
 - Song 638 `MUS_FU_VS_TRIO_H` (`trio_theme.py h`): lijn 1 van het thema gelijk, lijn 2-4 nieuwe melodie en akkoorden (Am-F, Dm-Bb, C-D), middendeel in G-mineur, klimmende canon. 0 overlopen, piek 116/127. Preview `fu_vs_trio_nieuw_h.mp3`. Wacht op Jordi.
 
-### [v.0.0.1724] - Swablu-lijn (regional): compleet, met Storm Front
+### [v.0.0.1724] - Battle! Trainer, ronde 8: euforische blazers en de hoofdmelodie
+- Jordi koos intro A: "hij hoeft maar 1 keer te herhalen en dan moeten de blazers wat meer euforisch zijn en hoger en dan begint de hoofd melodie".
+- Song 624: groove één keer herhaald, blazers in majeur (Bb–C–F–A7, tot F6), daarna 16 maten hoofdmelodie. 0 weggevallen noten.
+
+### [v.0.0.1725] - Swablu-lijn (regional): compleet, met Storm Front
 - Jordi: "Trage special tank Altaria, rest akkoord. Lore gaat vooral in het verschil qua wolken met origineel. Bouw animatie van de move. Verder goed".
 - Swablu 60/30/60/55/75/45, Static / Fluffy, Static Bird; Altaria 100/60/105/115/105/55, Static / Levitate, Thunderhead (HP/Atk/Def/SpA/SpD/Spe).
 - Nieuwe move **Storm Front** (`MOVE_STORM_FRONT`, signature Altaria): Dragon, special, 80, 100%, 10 PP, daarna regen. Animatie r1 in `docs/concept/moves/storm_front/r1/`, test `test/battle/grounded/fu_storm_front.c`.

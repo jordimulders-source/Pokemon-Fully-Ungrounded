@@ -337,8 +337,8 @@ void FuBag_DrawFooter(bool32 description)
             Number(text, COMPOUND_STRING("TM"), index);
         FuPrint(WIN, FONT_SMALL_NARROWER, 65, FOOTER_Y + 15, C_LABEL, C_DARK, text);
         end = Number(text, COMPOUND_STRING("Pow "), power <= 1 ? 0 : power);
-        end = Number(end, COMPOUND_STRING("  Acc "), GetMoveAccuracy(move));
-        Number(end, COMPOUND_STRING("  PP "), GetMovePP(move));
+        end = Number(end, COMPOUND_STRING(" Acc "), GetMoveAccuracy(move));
+        Number(end, COMPOUND_STRING(" PP "), GetMovePP(move));
         FuPrint(WIN, FONT_SMALL_NARROWER, 8, FOOTER_Y + 28, C_LABEL, C_DARK, text);
     }
     else

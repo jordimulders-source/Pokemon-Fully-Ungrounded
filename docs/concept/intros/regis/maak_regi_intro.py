@@ -1,14 +1,15 @@
 """Stippenpatronen voor de Regi-transitie (Regiaqua, Regicosmo): graphics/battle_transitions/<naam>.bin/.pal.
 Zelfde opbouw als regirock/regice/registeel: elke stip = 4x4 tiles uit regis.png, palet 15. De plekken zijn gemeten uit de
-frontsprite (af/<naam>.png): 1 spritepixel = 2 tiles in de breedte. Draaien vanuit de repo; maakt ook voorbeeld.png."""
+frontsprite (af/<naam>.png): 1 spritepixel = 2 tiles in de breedte. r2: de sprite staat schuin, het patroon is recht van voren:
+elke rij gespiegeld rond kolom 13 (midden van het scherm), rijen op gelijke afstand. Draaien vanuit de repo; maakt ook voorbeeld.png."""
 import numpy as np
 from PIL import Image
 G='graphics/battle_transitions/'
 STIP=[[r*16+c+1 for c in range(4)] for r in range(4)]
 # (rij, kolom) van de linkerbovenhoek van elke stip
-PLEK={'regiaqua':[(1,14),(7,4),(7,10),(7,16),(7,22),(15,10),(15,20)],
+PLEK={'regiaqua':[(2,13),(8,4),(8,10),(8,16),(8,22),(14,8),(14,18)],
       # vier rijen passen net (0-18); de transitie schuift de laag 4 px omlaag zodat hij in het midden staat
-      'regicosmo':[(0,7),(0,21),(5,13),(10,3),(10,23),(15,11),(15,19)]}
+      'regicosmo':[(0,6),(0,20),(5,13),(10,3),(10,23),(15,9),(15,17)]}
 PAL={'regiaqua':[(24,206,186),(0,54,58),(8,78,70),(16,157,140),(24,236,210),(24,236,210),(100,246,224),(176,255,236),(255,255,255)],
      'regicosmo':[(104,184,204),(20,48,72),(40,72,71),(80,144,141),(120,216,212),(120,216,212),(166,228,232),(214,238,246),(255,255,255)]}
 def lees_pal(n): return [tuple(map(int,l.split())) for l in open(G+n+'.pal').read().split('\n')[3:19]]
@@ -32,5 +33,5 @@ for n in PLEK:
     # indeling (8 = rand-tint .. 15 wit) als bij de andere Regi's
     open(G+n+'.pal','w',newline='').write('JASC-PAL\r\n0100\r\n16\r\n'+''.join('%d %d %d\r\n'%c for c in [(0,0,0)]*7+PAL[n]))
 W=Image.new('RGB',(240*5,160))
-for i,n in enumerate(('regirock','regice','registeel','regiaqua','regicosmo')): W.paste(beeld(n),(240*i,0))
+for i,n in enumerate(('regirock','regice','registeel','regiaqua','regicosmo')): W.paste(beeld(n),(240*i,4 if n=='regicosmo' else 0))
 W.save('docs/concept/intros/regis/voorbeeld.png')

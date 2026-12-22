@@ -8407,3 +8407,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1842] - Overworldproef a/b/c naast elkaar
 - Jordi over c: "gok dat dit de minste van de 3 is". Alle drie ingekort op één vel: `docs/concept/sprites/protagonist/r2/overworld/vel_abc.png`. Advies Claude: a.
+
+### [v.0.0.1843] - Overworlds opnieuw ingekort, armen en handen heel
+- Jordi: "A lijken de schouders en arm afgeknipt?" Dat kwam door het inkorten; versie 2 in `docs/concept/sprites/protagonist/r2/overworld/vel_v2.png`, met ook De Jetlag b met donkere huid.

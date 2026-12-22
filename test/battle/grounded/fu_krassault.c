@@ -12,6 +12,8 @@ SINGLE_BATTLE_TEST("Artillery boosts ballistic moves by 30% only", s16 damage)
     PARAMETRIZE { move = MOVE_ENERGY_BALL; ability = ABILITY_BALL_FETCH; }
     PARAMETRIZE { move = MOVE_FLASH_CANNON; ability = ABILITY_ARTILLERY; }
     PARAMETRIZE { move = MOVE_FLASH_CANNON; ability = ABILITY_BALL_FETCH; }
+    PARAMETRIZE { move = MOVE_DOUBLE_BARREL; ability = ABILITY_ARTILLERY; }
+    PARAMETRIZE { move = MOVE_DOUBLE_BARREL; ability = ABILITY_BALL_FETCH; }
     GIVEN {
         PLAYER(SPECIES_KRASSAULT) { Ability(ability); }
         OPPONENT(SPECIES_WOBBUFFET) { HP(900); MaxHP(900); }
@@ -22,6 +24,7 @@ SINGLE_BATTLE_TEST("Artillery boosts ballistic moves by 30% only", s16 damage)
     } FINALLY {
         EXPECT_MUL_EQ(results[1].damage, Q_4_12(1.3), results[0].damage);
         EXPECT_EQ(results[2].damage, results[3].damage);
+        EXPECT_MUL_EQ(results[5].damage, Q_4_12(1.3), results[4].damage);
     }
 }
 

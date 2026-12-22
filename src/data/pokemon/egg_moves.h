@@ -6642,10 +6642,18 @@ static const u16 sBuzzquitoEggMoveLearnset[] = {
     MOVE_FEINT,
     MOVE_UNAVAILABLE,
 };
-static const u16 sImpyreEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sImpyreEggMoveLearnset[] = {
+    MOVE_PARTING_SHOT,
+    MOVE_MEMENTO,
+    MOVE_TICKLE,
+    MOVE_COPYCAT,
     MOVE_UNAVAILABLE,
 };
-static const u16 sBlasphlamousEggMoveLearnset[] = { // VOORLOPIG (moves in overleg)
+static const u16 sBlasphlamousEggMoveLearnset[] = {
+    MOVE_PARTING_SHOT,
+    MOVE_MEMENTO,
+    MOVE_TICKLE,
+    MOVE_COPYCAT,
     MOVE_UNAVAILABLE,
 };
 static const u16 sGnominiEggMoveLearnset[] = {

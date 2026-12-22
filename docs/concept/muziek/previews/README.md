@@ -272,3 +272,10 @@ Percussiestuk, climax a (akkoord per twee maten), climax b (per vier maten) en d
 ## fu_trio_p5_*.mp3 en fu_vs_trio_nieuw_p5.mp3: Realm Trio P ronde 5 (650, 22 dec)
 Galoppercussie a (alleen slagwerk en bas) en b (band speelt zacht mee), climax vanaf de kale melodie.
 - `fu_vs_gang_climax_v6.mp3` (652, 22 dec): gevecht tegen de gang, langere intro, doorlopende melodie, echte climax (stereo).
+
+## fu_trio_p6_*.mp3 en fu_vs_trio_nieuw_p6.mp3: Realm Trio P ronde 6 (650, 22 dec)
+Percussiestuk met de percussie uit de intro (vanaf 6 s), climax met de melodie voorop op hetzelfde ritme.
+- `fu_vs_gang_herhaal_v7.mp3` (653, 22 dec): v6 met elke toonhoogte twee keer en een nieuw stuk op 0:28-0:36 (stereo).
+
+## fu_trio_p7_*.mp3: Realm Trio P ronde 7 (650, 22 dec)
+Percussiestuk in de maat van Jordi's clip; eerste helft van de climax in vier lagen (melodie met bas, + galop, + drums, + trompet).

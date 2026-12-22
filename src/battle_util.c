@@ -7754,7 +7754,7 @@ static bool32 CanEvolve(enum Species species)
         for (i = 0; evolutions[i].method != EVOLUTIONS_END; i++)
         {
             if (evolutions[i].method
-             && SanitizeSpeciesId(evolutions[i].targetSpecies) != SPECIES_NONE)
+             && IsSpeciesEnabled(evolutions[i].targetSpecies))
                 return TRUE;
         }
     }
@@ -11976,7 +11976,7 @@ void TryUpdateEvolutionTracker(enum EvolutionConditions evolutionCondition, u32 
 
         for (i = 0; evolutions[i].method != EVOLUTIONS_END; i++)
         {
-            if (SanitizeSpeciesId(evolutions[i].targetSpecies) == SPECIES_NONE)
+            if (!IsSpeciesEnabled(evolutions[i].targetSpecies))
                 continue;
             if (evolutions[i].params == NULL)
                 continue;

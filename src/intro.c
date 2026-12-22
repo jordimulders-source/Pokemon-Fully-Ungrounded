@@ -1097,8 +1097,7 @@ static u8 SetUpCopyrightScreen(void)
         SetMainCallback2(CB2_ExpansionIntro);
         CreateTask(Task_HandleExpansionIntro, 0);
 #else
-        CreateTask(Task_Scene1_Load, 0);
-        SetMainCallback2(MainCB2_Intro);
+        SetMainCallback2(CB2_InitOpening);   // Fully Ungrounded: eigen opening (src/data/fu_opening.h)
 #endif
         GameCubeMultiBoot_Quit();
         SetSerialCallback(SerialCB);

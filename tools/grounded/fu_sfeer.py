@@ -9,12 +9,13 @@ battle en een heel relaxed theme voor een regenachtig oerwoud"). Alles origineel
   649 MUS_FU_VS_GANG_AANVAL v4: echte intro, motor die niet stopt, kopersectie tegen strijkers
   651 MUS_FU_VS_GANG_DUISTER v5: v4 met donkere tonen, zelfde ritmes en opbouw
   652 MUS_FU_VS_GANG_CLIMAX v6: langere intro, doorlopende melodie, echte climax
+  653 MUS_FU_VS_GANG_HERHAAL v7: v6, elke toonhoogte twee keer
   616 MUS_FU_DEMBOW        alleen het dembow-ritme, 95 bpm
   615 MUS_FU_RAINFOREST     regenachtig oerwoud, F-groot, 72 bpm
 Elk nummer heeft een andere opbouw (OST-regel): bossa = AA'BA' + 4 maten adem, een motief en een dalende bas; dembow =
 riff voorop, daarna twee melodieën tegelijk; regenwoud = druppelpatronen van 7 en 5 tellen die nooit gelijk lopen, met
 losse frases erboven. De regen zelf is het weergeluid van de game: geen ruis in de muziek.
-Gebruik: python3.11 tools/grounded/fu_sfeer.py [bossa gang gang2 gang3 gang4 gang5 gang6 gang7 ritme regen]"""
+Gebruik: python3.11 tools/grounded/fu_sfeer.py [bossa gang gang2 gang3 gang4 gang5 gang6 gang7 gang8 ritme regen]"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fu_themes import (Arr, p, place, drums, S, BAR, KICK, SNARE, CLAP, ARO, CAJ_B, SHAKER, CRASH, HH_C, TUMBA, CONGA_O,
@@ -929,8 +930,9 @@ G7_K = [('Dm', G7_TOP, 0), ('Ebm', G7_TOP, 1), ('Fm', G7_TOP, 3), ('A7b9', G7_KL
         ('Dm', G7_TOP, 0), ('Fm', G7_TOP, 3), ('F#m', G7_TOP, 4), ('A7b9', G7_KLIM, 3)]
 
 
-def gang7():
-    a = Arr('vs_gang_climax', 112, DE_SPOREN[:5] + [('sub', 38, 74, 64, 'ds'), ('reese', 39, 52, 64, 'ds'),
+def gang7(herhaal=False):
+    LIJN_R, LIJN_K = (G8_R, G8_K) if herhaal else (G7_R, G7_K)
+    a = Arr('vs_gang_herhaal' if herhaal else 'vs_gang_climax', 112, DE_SPOREN[:5] + [('sub', 38, 74, 64, 'ds'), ('reese', 39, 52, 64, 'ds'),
         ('koor', 52, 62, 92, 'ds'), ('str', 48, 74, 80, 'ds'), ('tpt', 56, 98, 48, 'ds'), ('trb', 57, 72, 36, 'ds'), ('horn', 60, 70, 72, 'ds'),
         ('timp', 46, 124, 64, 'ds'), ('blok1', 80, 22, 44, 'psg'), ('blok2', 4, 26, 88, 'psg'), ('tik', 121, 20, 84, 'psg')])
     I, R, A, B, K, C, END = 0, 5, 13, 17, 23, 31, 36
@@ -1012,7 +1014,7 @@ def gang7():
         a.n('timp', I + 4, x, 1.2, p('A1'), 104 + x)
 
     # ---- R: elke maat hetzelfde drijvende ritme, om de vier maten een klim in zestienden; strijkers prikken laag in de gaten
-    for i, (ch, tx, tr) in enumerate(G7_R):
+    for i, (ch, tx, tr) in enumerate(LIJN_R):
         de_maat(a, R + i, TAK if i < 4 else PA)
         motor(R + i, ch)
         klim = tx is G7_KLIM
@@ -1022,7 +1024,13 @@ def gang7():
             for x, k in ((5, 2), (10, 1), (15, 2)):
                 a.n('str', R + i, x, 0.9, t[k] + 12, 112)
     # ---- A: laag koperthema in octaven, strijkers jagen er staccato boven
-    for i, (ch, tx) in enumerate(G7_LAAG):
+    for i, (ch, roep, antw, tr) in enumerate(G8_LAAG if herhaal else ()):      # v7: de hoofdmelodie zelf, laag, verdeeld in vraag en antwoord
+        de_maat(a, A + i, TAK if i < 3 else PA)
+        motor(A + i, ch, v=3 * i)
+        blok(A + i, ch, roep, tr, [('trb', 0, -12), ('horn', 0, 0)], 114,
+             {('trb', x) for x in ((), (), (8, 12, 13), (4, 5, 7, 8, 12, 13, 15))[i]} | ({('horn', 15)} if i == 3 else set()))
+        blok(A + i, ch, antw, tr, [('str', 0, 12), ('tpt', 1, 12)][:2 if i < 2 else 1], 110 + 2 * i)
+    for i, (ch, tx) in enumerate(() if herhaal else G7_LAAG):
         de_maat(a, A + i, TAK)
         motor(A + i, ch)
         seg(a, 'trb', A + i, tx.replace('D4:1 C#4:2 r:1', 'r:4') if i == 3 else tx, 1, 116, 0, 0.92)
@@ -1047,7 +1055,7 @@ def gang7():
             for t in ('D4', 'F4' if i == 0 else 'Ab4'):
                 a.n('koor', B + i, 0, 15, p(t), 112)
     # ---- K: climax: eigen brede melodie in blok door strijkers, trompet en hoorn, elke maat hoger
-    for i, (ch, tx, tr) in enumerate(G7_K):
+    for i, (ch, tx, tr) in enumerate(LIJN_K):
         de_maat(a, K + i, PA if i % 2 else TAK)
         motor(K + i, ch, v=10)
         blok(K + i, ch, tx, tr, [('str', 0, 0), ('tpt', 1, 0), ('horn', 0, -12)], 116,
@@ -1088,6 +1096,21 @@ def gang7():
         assert not fout, 'op de pa mag alleen de pa: %s %s' % (naam, fout[:5])
     a.strict = STRICT
     a.build(R, END, ['kick', 'snare', 'links', 'rechts', 'sub', 'reese', 'tpt', 'str', 'horn', 'trb', 'koor', 'timp', 'hat'])
+
+
+# 653: v7 = v6, maar elke toonhoogte van de hoofdmelodie en de climax klinkt twee keer voor hij verschuift (Jordi over v6: "de melodie
+# verandert te snel van octaaf, die mag telkens 1 keer dezelfde toonhoogte herhalen").
+# 0:28-0:36 is nieuw (Jordi: "nog niet helemaal tevreden met het stuk tussen 28 en 36 sec"): geen los thema meer maar de hoofdmelodie.
+G8_TRAP = (('Dm', 0), ('Dm', 0), ('Ebm', 1), ('Ebm', 1), ('Fm', 3), ('Fm', 3), ('F#m', 4), ('F#m', 4))
+G8_R = [(ch, G7_KOP, tr) for ch, tr in G8_TRAP]
+G8_K = [(ch, G7_TOP, tr) for ch, tr in G8_TRAP]
+
+KOP_1, KOP_2 = 'A4:1 A4:1 Bb4:1 r:1 A4:2 r:1 Ab4:1 r:8', 'r:8 A4:2 r:2 C5:1 Db5:2 r:1'      # eerste en tweede helft van G7_KOP
+G8_LAAG = [('Gm', KOP_1, KOP_2, -7), ('Gm', KOP_1, KOP_2, -7), ('G#m', G7_KOP, KOP_2, -6), ('A7b9', G7_KLIM, G7_KLIM, -12)]
+
+
+def gang8():
+    gang7(herhaal=True)
 
 
 # ======================================================================================================================
@@ -1174,7 +1197,7 @@ def regen():
 
 
 STRICT = True
-SONGS = {'bossa': bossa, 'gang': gang, 'gang2': gang2, 'gang3': gang3, 'gang4': gang4, 'gang5': gang5, 'gang6': gang6, 'gang7': gang7, 'ritme': ritme, 'regen': regen}
+SONGS = {'bossa': bossa, 'gang': gang, 'gang2': gang2, 'gang3': gang3, 'gang4': gang4, 'gang5': gang5, 'gang6': gang6, 'gang7': gang7, 'gang8': gang8, 'ritme': ritme, 'regen': regen}
 
 if __name__ == '__main__':
     args = sys.argv[1:]

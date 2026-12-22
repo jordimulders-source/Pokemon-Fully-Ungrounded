@@ -1,5 +1,25 @@
+diff --git a/include/gba/macro.h b/include/gba/macro.h
+index e5d4a94db9..9eac8e747d 100644
+--- a/include/gba/macro.h
++++ b/include/gba/macro.h
+@@ -90,13 +90,10 @@
+ 
+ #define CpuFastCopy(src, dest, size) CpuFastSet(src, dest, ((size)/(32/8) & 0x1FFFFF))
+ 
++void SoftDma(u32 src, u32 dest, u32 control);
+ #define DmaSetUnchecked(dmaNum, src, dest, control) \
+ {                                                 \
+-    vu32 *dmaRegs = (vu32 *)REG_ADDR_DMA##dmaNum; \
+-    dmaRegs[0] = (vu32)(src);                     \
+-    dmaRegs[1] = (vu32)(dest);                    \
+-    dmaRegs[2] = (vu32)(control);                 \
+-    dmaRegs[2];                                   \
++    SoftDma((u32)(src), (u32)(dest), (u32)(control)); \
+ }
+ 
+ #if MODERN
 diff --git a/include/test_runner.h b/include/test_runner.h
-index ef708ddd3..7d305f9cd 100644
+index ef708ddd3d..7d305f9cdb 100644
 --- a/include/test_runner.h
 +++ b/include/test_runner.h
 @@ -5,7 +5,7 @@ extern const bool8 gTestRunnerEnabled;
@@ -12,7 +32,7 @@ index ef708ddd3..7d305f9cd 100644
  extern const bool8 gTestRunnerSkipIsFail;
  
 diff --git a/src/battle_anim.c b/src/battle_anim.c
-index 45767171d..51b7915c4 100644
+index 45767171d4..51b7915c41 100644
 --- a/src/battle_anim.c
 +++ b/src/battle_anim.c
 @@ -373,7 +373,7 @@ void LaunchBattleAnimation(u32 animType, u32 animId)
@@ -25,7 +45,7 @@ index 45767171d..51b7915c4 100644
          TestRunner_Battle_RecordAnimation(animType, animId);
  
 diff --git a/src/battle_anim_throw.c b/src/battle_anim_throw.c
-index c7eba11c2..95e28c34e 100644
+index c7eba11c2d..95e28c34e3 100644
 --- a/src/battle_anim_throw.c
 +++ b/src/battle_anim_throw.c
 @@ -2180,7 +2180,7 @@ void TryShinyAnimation(enum BattlerId battler, struct Pokemon *mon)
@@ -38,7 +58,7 @@ index c7eba11c2..95e28c34e 100644
          if (isShiny)
          {
 diff --git a/src/battle_controllers.c b/src/battle_controllers.c
-index 1469cb133..7df7560a8 100644
+index 1469cb1337..7df7560a8c 100644
 --- a/src/battle_controllers.c
 +++ b/src/battle_controllers.c
 @@ -2670,9 +2670,7 @@ void BtlController_HandlePrintString(enum BattlerId battler)
@@ -80,7 +100,7 @@ index 1469cb133..7df7560a8 100644
          BtlController_Complete(battler);
          return;
 diff --git a/src/battle_interface.c b/src/battle_interface.c
-index 40f9b23d8..a5d04af22 100644
+index 40f9b23d84..a5d04af224 100644
 --- a/src/battle_interface.c
 +++ b/src/battle_interface.c
 @@ -2080,6 +2080,8 @@ s32 MoveBattleBar(enum BattlerId battler, u8 healthboxSpriteId, u8 whichBar, u8
@@ -111,7 +131,7 @@ index 40f9b23d8..a5d04af22 100644
          TestRunner_Battle_RecordItemPopUp(battler, gLastUsedItem);
          if (gTestRunnerHeadless)
 diff --git a/src/battle_main.c b/src/battle_main.c
-index f6257fb37..0f949920b 100644
+index f6257fb37c..0f949920bd 100644
 --- a/src/battle_main.c
 +++ b/src/battle_main.c
 @@ -498,7 +498,7 @@ void CB2_InitBattle(void)
@@ -175,7 +195,7 @@ index f6257fb37..0f949920b 100644
                                    | BATTLE_TYPE_RECORDED_LINK
                                    | BATTLE_TYPE_FIRST_BATTLE
 diff --git a/src/battle_message.c b/src/battle_message.c
-index e66759c72..f576157b7 100644
+index e66759c721..f576157b7a 100644
 --- a/src/battle_message.c
 +++ b/src/battle_message.c
 @@ -4057,7 +4057,7 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
@@ -188,10 +208,10 @@ index e66759c72..f576157b7 100644
      if (copyToVram)
      {
 diff --git a/src/battle_sim.c b/src/battle_sim.c
-index 2daa49564..c7ded49bf 100644
+index 2daa495646..ec70fd85a2 100644
 --- a/src/battle_sim.c
 +++ b/src/battle_sim.c
-@@ -1144,6 +1144,73 @@ static void CB2_BattleSim_AfterBattle(void)
+@@ -1144,6 +1144,78 @@ static void CB2_BattleSim_AfterBattle(void)
      SetMainCallback2(CB2_BattleSim_Init);
  }
  
@@ -203,6 +223,7 @@ index 2daa49564..c7ded49bf 100644
 +EWRAM_DATA vu32 gTourNum = 0;
 +EWRAM_DATA vu32 gTourDone = 0;
 +EWRAM_DATA vu8 gTourReady = 0;
++EWRAM_DATA void (*volatile gTourHook)(void) = NULL; // gezet door tools/grounded/toernooi/draaier.c
 +EWRAM_DATA u16 gTourHp[4] = {0};
 +EWRAM_DATA u8 gTourLimit = 0;
 +
@@ -235,7 +256,11 @@ index 2daa49564..c7ded49bf 100644
 +        gTourReady = TRUE;
 +    }
 +    if (gTourDone >= gTourNum)
++    {
++        if (gTourHook)
++            gTourHook();
 +        return;
++    }
 +    job = &gTourJobs[gTourDone];
 +    SeedRng(job->seed);
 +    ZeroPartyMons(gParties[B_TRAINER_PLAYER]);
@@ -266,7 +291,7 @@ index 2daa49564..c7ded49bf 100644
  // Lijsten opbouwen
  // ---------------------------------------------------------------------------
 diff --git a/src/decompress.c b/src/decompress.c
-index 8030c7265..cabbf5485 100644
+index 8030c72658..cabbf54856 100644
 --- a/src/decompress.c
 +++ b/src/decompress.c
 @@ -260,6 +260,7 @@ void HandleLoadSpecialPokePicIsEgg(bool32 isFrontPic, void *dest, enum Species s
@@ -286,7 +311,7 @@ index 8030c7265..cabbf5485 100644
      CpuCopy32(src, &header, 8);
      switch (header.smol.mode)
 diff --git a/src/dma3_manager.c b/src/dma3_manager.c
-index 8ddc36f16..c556199dd 100644
+index 8ddc36f167..c556199ddc 100644
 --- a/src/dma3_manager.c
 +++ b/src/dma3_manager.c
 @@ -55,8 +55,6 @@ void ProcessDma3Requests(void)
@@ -299,7 +324,7 @@ index 8ddc36f16..c556199dd 100644
          switch (sDma3Requests[sDma3RequestCursor].mode)
          {
 diff --git a/src/m4a.c b/src/m4a.c
-index ede28dce1..201da0c41 100644
+index ede28dce13..201da0c410 100644
 --- a/src/m4a.c
 +++ b/src/m4a.c
 @@ -103,6 +103,7 @@ void m4aSoundMain(void)
@@ -327,7 +352,7 @@ index ede28dce1..201da0c41 100644
      u8 unk_B;
      struct MusicPlayerTrack *track;
 diff --git a/src/main.c b/src/main.c
-index 7ec4e57ba..ef32e96f6 100644
+index 7ec4e57ba7..ef32e96f6a 100644
 --- a/src/main.c
 +++ b/src/main.c
 @@ -115,8 +115,7 @@ void AgbMain(void)
@@ -391,7 +416,7 @@ index 7ec4e57ba..ef32e96f6 100644
  
      if (gWirelessCommType != 0)
 diff --git a/src/palette.c b/src/palette.c
-index f84336aac..db33487b6 100644
+index f84336aac0..db33487b61 100644
 --- a/src/palette.c
 +++ b/src/palette.c
 @@ -124,7 +124,7 @@ bool32 BeginNormalPaletteFade(u32 selectedPalettes, s8 delay, u8 startY, u8 targ
@@ -404,7 +429,7 @@ index f84336aac..db33487b6 100644
          gPaletteFade.blendColor = blendColor;
          gPaletteFade.active = TRUE;
 diff --git a/src/pokemon_animation.c b/src/pokemon_animation.c
-index 4ef8991d6..534f0fad2 100644
+index 4ef8991d6e..534f0fad22 100644
 --- a/src/pokemon_animation.c
 +++ b/src/pokemon_animation.c
 @@ -533,7 +533,7 @@ static void Task_HandleMonAnimation(u8 taskId)
@@ -416,3 +441,94 @@ index 4ef8991d6..534f0fad2 100644
              sprite->callback = WaitAnimEnd;
          else
              sprite->callback = sMonAnimFunctions[gTasks[taskId].tAnimId];
+diff --git a/src/rtc.c b/src/rtc.c
+index 0d01360109..03c22b82ba 100644
+--- a/src/rtc.c
++++ b/src/rtc.c
+@@ -330,8 +330,7 @@ bool8 IsBetweenHours(s32 hours, s32 begin, s32 end)
+ 
+ enum TimeOfDay GetTimeOfDay(void)
+ {
+-    UpdateTimeOfDay(FALSE);
+-    return gTimeOfDay;
++    return TIME_DAY;
+ }
+ 
+ enum TimeOfDay GetTimeOfDayForDex(void)
+diff --git a/src/tour_bios.c b/src/tour_bios.c
+new file mode 100644
+index 0000000000..0e8fa5b011
+--- /dev/null
++++ b/src/tour_bios.c
+@@ -0,0 +1,71 @@
++// Toernooi: BIOS-functies en DMA in gewone code, zodat de ROM zonder GBA-hardware draait (qemu-arm).
++#include "global.h"
++
++void SoftDma(u32 src, u32 dest, u32 c)
++{
++    u32 n = c & 0xFFFF, w = (c >> 26) & 1 ? 4 : 2, dm = (c >> 21) & 3, sm = (c >> 23) & 3;
++    s32 si = sm == 2 ? 0 : sm == 1 ? -(s32)w : (s32)w, di = dm == 2 ? 0 : dm == 1 ? -(s32)w : (s32)w;
++    if (!(c >> 31) || ((c >> 28) & 3))
++        return;
++    if (n == 0)
++        n = 0x10000;
++    src &= ~(w - 1), dest &= ~(w - 1);
++    if (dest < 0x02000000)
++        return;
++    for (; n; n--, src += si, dest += di)
++    {
++        if (w == 4)
++            *(vu32 *)dest = *(vu32 *)src;
++        else
++            *(vu16 *)dest = *(vu16 *)src;
++    }
++}
++
++void (CpuSet)(const void *src, void *dest, u32 c)
++{
++    u32 n = c & 0x1FFFFF, fix = c & CPU_SET_SRC_FIXED, i;
++    if ((u32)dest < 0x02000000)
++        return;
++    if (c & CPU_SET_32BIT)
++    {
++        const vu32 *s = (const vu32 *)((u32)src & ~3); vu32 *d = (vu32 *)((u32)dest & ~3);
++        for (i = 0; i < n; i++)
++            d[i] = fix ? s[0] : s[i];
++    }
++    else
++    {
++        const vu16 *s = (const vu16 *)((u32)src & ~1); vu16 *d = (vu16 *)((u32)dest & ~1);
++        for (i = 0; i < n; i++)
++            d[i] = fix ? s[0] : s[i];
++    }
++}
++
++void (CpuFastSet)(const void *src, void *dest, u32 c)
++{
++    (CpuSet)(src, dest, (((c & 0x1FFFFF) + 7) & ~7) | (c & CPU_SET_SRC_FIXED) | CPU_SET_32BIT);
++}
++
++u16 Sqrt(u32 x)
++{
++    u32 r = 0, b = 1u << 30;
++    while (b > x)
++        b >>= 2;
++    for (; b; b >>= 2)
++    {
++        if (x >= r + b)
++            x -= r + b, r = (r >> 1) + b;
++        else
++            r >>= 1;
++    }
++    return r;
++}
++
++s32 Div(s32 a, s32 b) { return b ? a / b : 0; }
++// Alleen beeld: hier niet nodig.
++u16 ArcTan2(s16 x, s16 y) { return 0; }
++void BgAffineSet(struct BgAffineSrcData *src, struct BgAffineDstData *dest, s32 count) {}
++void ObjAffineSet(struct ObjAffineSrcData *src, void *dest, s32 count, s32 offset) {}
++void LZ77UnCompWram(const u32 *src, void *dest) {}
++void LZ77UnCompVram(const u32 *src, void *dest) {}
++void RLUnCompWram(const u32 *src, void *dest) {}
++void RLUnCompVram(const u32 *src, void *dest) {}

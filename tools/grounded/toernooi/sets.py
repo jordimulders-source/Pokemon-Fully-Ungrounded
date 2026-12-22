@@ -2,7 +2,9 @@ import os
 import json,re,random
 W=os.environ['TOERNOOI']+'/'  # werkmap
 D=json.load(open(W+'data.json'))['mons']; MV=json.load(open(W+'moves.json'))
+D.pop('SMEARGLE',None)  # kent alleen Sketch
 ORDER=list(D)
+MV['NONE']=dict(power=0,type='NORMAL',cat='STAT',acc=0,pri='0',eff='',strikes='',crit='',flags=[],me=[],name='-',desc='')
 txt=open(W+'tour/src/data/types_info.h').read()
 T=['NONE','NORMAL','FIGHTING','FLYING','POISON','GROUND','ROCK','BUG','GHOST','STEEL','MYSTERY','FIRE','WATER','GRASS','ELECTRIC','PSYCHIC','ICE','DRAGON','DARK','FAIRY','COSMIC','STELLAR']
 rs=dict(re.findall(r'#define (\w+_RS)\s+(?:\(.*\?\s*)?X\(([\d.]+)\)',txt))
@@ -17,12 +19,14 @@ BAD=set('''SELF_DESTRUCT EXPLOSION FINAL_GAMBIT MISTY_EXPLOSION IMPLOSION DREAM_
 FISSURE SHEER_COLD PRESENT SNORE HIDDEN_POWER BIDE BEAT_UP SPIT_UP TRUMP_CARD SKY_DROP RETALIATE DRAGON_RAGE FOCUS_PUNCH STEEL_ROLLER ECHOED_VOICE FUTURE_SIGHT DOOM_DESIRE ROUND BRINE_X VITAL_THROW FAKE_OUT SECRET_POWER'''.split())
 MULTI=set('COMET_PUNCH FURY_ATTACK PIN_MISSILE BARRAGE FURY_SWIPES BULLET_SEED ICICLE_SPEAR ROCK_BLAST SCALE_SHOT COUNTERFEIT_BALL'.split())
 FIX=dict(RETURN=102,GYRO_BALL=75,HEAVY_SLAM=80,HEAT_CRASH=80,GRASS_KNOT=70,LOW_KICK=70,ELECTRO_BALL=70,SKI_JUMP=80,FULL_STEAM=80,FLAIL=50,REVERSAL=50,HEX=80,WEATHER_BALL=50,STORED_POWER=50,ACROBATICS=60,KNOCK_OFF=85,TRIPLE_KICK=100,COMBINATION=110,CONCERTO=95,JAB=45,SUPER_FANG=60,NATURES_MADNESS=60,SALT_CURE=95,FURY_CUTTER=60,ROLLOUT=60,ICE_BALL=60,FACADE=70,REVENGE=80,AVALANCHE=80,PURSUIT=40,JUMP_SCARE=100,EVENT_HORIZON=110,SHOWSTOPPER=95,ERUPTION=110,WATER_SPOUT=110,STONE_AXE=70,RAPID_SPIN=50,ENDEAVOR=45,SUNFALL=115,FLYING_PRESS=105,COMEUPPANCE=50,COUNTER=70,MIRROR_COAT=70,METAL_BURST=60,WAKE_UP_SLAP=70,VENOSHOCK=70,GRASSY_GLIDE=60,BODY_PRESS=80,TIME_STOP=40,FIRST_IMPRESSION=60,SMACK_DOWN=50)
+ATE=dict(AERILATE='FLYING',REFRIGERATE='ICE',GALVANIZE='ELECTRIC')
 def attacks(k,ab):
     d=D[k];hp,a,df,sa,sd,sp=d['stats'];out=[]
     for m in d['moves']:
         x=MV.get(m)
-        if not x or x['cat']=='STAT' or m in BAD: continue
-        p=FIX.get(m) or x['power']
+        if not x or x['cat']=='STAT' or m in BAD and len(d['moves'])>12: continue
+        p=FIX.get(m) or x['power'] or 0
+        if m=='HIDDEN_POWER': p=60
         if m in('SEISMIC_TOSS','NIGHT_SHADE'): v=.55
         else:
             if p<=1: continue
@@ -32,6 +36,13 @@ def attacks(k,ab):
             if ab=='MAESTRO' and 'soundMove' in f: st=a
             if ab=='HUSTLE' and x['cat']=='PHYS': p*=1.3
             if ab=='PIXILATE' and ty=='NORMAL': ty='FAIRY';p*=1.2
+            if ab in ATE and ty=='NORMAL': ty=ATE[ab];p*=1.2
+            if ab=='LIQUID_VOICE' and 'soundMove' in f: ty='WATER';p*=1.2
+            if ab in('HUGE_POWER','PURE_POWER') and x['cat']=='PHYS': p*=2
+            if ab=='STRONG_JAW' and 'bitingMove' in f: p*=1.5
+            if ab=='MEGA_LAUNCHER' and 'pulseMove' in f: p*=1.5
+            if ab=='PUNK_ROCK' and 'soundMove' in f: p*=1.3
+            if (ab,ty) in(('STEELWORKER','STEEL'),('STEELY_SPIRIT','STEEL'),('ROCKY_PAYLOAD','ROCK'),('DARK_AURA','DARK'),('WATER_BUBBLE','WATER')): p*=2 if ab=='WATER_BUBBLE' else 1.4
             if ab=='SHARPNESS' and 'slicingMove' in f: p*=1.5
             if ab=='IRON_FIST' and 'punchingMove' in f: p*=1.2
             if ab=='TOUGH_CLAWS' and 'makesContact' in f: p*=1.3
@@ -54,7 +65,7 @@ def attacks(k,ab):
             if x['eff'] in('TWO_TURNS_ATTACK','SEMI_INVULNERABLE') : p*=.5
             if x['eff']=='SOLAR_BEAM' and ab not in('DROUGHT','MEGA_SOL'): p*=.5
             if x['eff']=='FUTURE_SIGHT': p*=.6
-            if ty in d['types']: p*=1.5
+            if ty in d['types']: p*=2 if ab=='ADAPTABILITY' else 1.5
             v=p*(st+20)/12000
         out.append((v,m,x['type'],x['cat'],x['pri'] or '0'))
     return sorted(out,reverse=True)
@@ -93,9 +104,20 @@ def items(k,ms,ab):
     if any(m in('OVERHEAT','DRACO_METEOR','LEAF_STORM','PSYCHO_BOOST','FLEUR_CANNON','CLOSE_COMBAT','SUPERPOWER','ICE_BREAKER') for m in ms): r+=['WHITE_HERB']
     if ab=='UNBURDEN': r+=['WHITE_HERB','SITRUS_BERRY','FOCUS_SASH']
     return r
+# signature moves van de nieuwe soorten: een van deze zit verplicht in de set (Jordi)
+SIGN={k:v.split() for k,v in (x.split(':') for x in """SOLCLIPSE:TOTALITY;LUNACRIM:CRIMSON_MOON;LEDINAUT:HERO_DIVE;VIGILOOT:SHARE_THE_LOOT;CURIQUI:HERBAL_GIFT;CHOLUCHA:SHOWSTOPPER;SUNPEROR:CROWN_FLARE
+SKINGUIN:SKI_JUMP;KRICKESTRO:CONCERTO;GUARANGLE:DECOY_DROP;BIBUILDER:DEMOLITION;WAGOGOGON:DERAIL;HEXPRESS:FULL_STEAM DERAIL;PYROWYRM:GRAND_FINALE;BLASPHLAMOUS:CALAMITY;GNOMETROTTER_ROCK:HIKING_TRAIL
+GNOMETROTTER_ICE:HIKING_TRAIL;GNOMETROTTER_GRASS:HIKING_TRAIL;HITMONGROOVE:BATUCADA;YETITOWEL:SAUNA_SESSION;KUDORO:TWIN_BLADES;GRAINGLASS:TIME_STOP;BRAINGLASS:TIME_STOP;MAINGLASS:TIME_STOP;CAPYKART:POLE_POSITION
+HARPIARY:IRON_TALONS;ALPHYENA:BONE_CRUSHER;MALHYDRA:GLITCH_CITY;KRASSAULT:DOUBLE_BARREL;SUNOVA:ZENITH;REGIAQUA:CRUSH_DEPTH;REGICOSMO:ALIGNMENT;MR_PRIME:BARTITSU;LUDICOLO_GAUCHO:MALAMBO;KUNTURAY:SUNFALL
+PUMAKAY:RECLAIM;MAMALLPA:RETURN_TO_EARTH;YAKURAY:UNDERTOW;JYNX_REGIONAL:SIREN_SONG;HITMONLEE_REGIONAL:BICYCLE_KICK;HITMONCHAN_REGIONAL:ICE_BREAKER;SHUPPETTO:TWIN_PUPPETS;ALTARIA_REGIONAL:STORM_FRONT
+ALAKAZAM_REGIONAL:PICK_A_CARD;POLIWRATH_REGIONAL:QUICKSILVER;CLAYDOL_REGIONAL:PETRIFY;ORBIWATCH:ORBITAL_STRIKE;COSMODOME:DOCKING ORBITAL_STRIKE;SINGULORD:EVENT_HORIZON""".replace('\n',';').split(';')) if k in D}
+for _k,_v in SIGN.items(): assert all(m in D[_k]['moves'] for m in _v),_k
 def valid(k,s):
     it,ab,sp,ms=s
-    if len(set(ms))!=4 or not all(m in D[k]['moves'] for m in ms): return False
+    if k in SIGN and not set(SIGN[k])&set(ms): return False
+    ec=[m for m in ms if m!='NONE']
+    if len(set(ec))!=len(ec) or len(ec)<min(4,len(D[k]['moves'])) or not all(m in D[k]['moves'] for m in ec): return False
+    if len(D[k]['moves'])<=12: return it!='ASSAULT_VEST' and not it.startswith('CHOICE')
     cats={MV[m]['cat'] for m in ms}
     if not cats-{'STAT'}: return False
     if it=='ASSAULT_VEST' or it.startswith('CHOICE'):
@@ -106,19 +128,18 @@ def valid(k,s):
     if not any(MV[m]['type'] in D[k]['types'] or m in('SEISMIC_TOSS','NIGHT_SHADE') for m in dm) and not(ab=='PIXILATE' and any(MV[m]['type']=='NORMAL' for m in dm)): return False
     if len({'PROTECT','SPIKY_SHIELD','BANEFUL_BUNKER','KINGS_SHIELD'}&set(ms))>1: return False
     return True
-FT=[D[o]['types'] for o in ORDER]
+import numpy as np
+from collections import Counter
+_ft=Counter(tuple(D[o]['types']) for o in ORDER);FW=np.array(list(_ft.values()),float)
+FE={t:np.array([eff(t,f) for f in _ft]) for t in T if t in CH}
 def greedy(att,n,rng,cat=None,noise=.25):
     pool=[x for x in att if cat is None or x[3]==cat][:28]
-    pool=[(v*rng.uniform(1-noise,1+noise),m,t) for v,m,t,c,p in pool]
-    cov=[0]*len(FT);ch=[]
+    pool=[(m,v*rng.uniform(1-noise,1+noise)*FE[t]) for v,m,t,c,p in pool]
+    cov=np.zeros(len(FW));ch=[]
     for _ in range(n):
-        best=None
-        for v,m,t in pool:
-            if m in ch: continue
-            s=sum(max(c,v*eff(t,f)) for c,f in zip(cov,FT))
-            if best is None or s>best[0]: best=(s,v,m,t)
+        best=max(((float(np.maximum(cov,e)@FW),m) for m,e in pool if m not in ch),default=None)
         if not best: break
-        ch.append(best[2]); cov=[max(c,best[1]*eff(best[3],f)) for c,f in zip(cov,FT)]
+        ch.append(best[1]);cov=np.maximum(cov,dict(pool)[best[1]])
     return ch
 def gen(k,rng,n=16):
     d=D[k];abs_=[a for a in d['abilities'] if a not in('NONE',)];abs_=list(dict.fromkeys(abs_)) or ['NONE']
@@ -139,8 +160,9 @@ def gen(k,rng,n=16):
         elif kind==2 and su: ms=[rng.choice(su[:4])]+([rng.choice(rc[:3])] if rc else [])
         elif kind==3: ms=([rng.choice(rc[:3])] if rc else [])+([rng.choice(st[:10])] if st else [])
         elif kind==4 and st: ms=[rng.choice(st[:12])]
+        if k in SIGN: ms.append(rng.choice(SIGN[k]))
         ms=list(dict.fromkeys(ms)); pri=[x[1] for x in att[:40] if x[4] not in('0','') and not x[4].startswith('-') and (cat in(None,x[3]))]
-        g=greedy(att,4-len(ms),rng,cat)
+        g=[m for m in greedy(att,4,rng,cat) if m not in ms][:4-len(ms)]
         if len(g)==4 and pri and rng.random()<.4 and pri[0] not in g: g[3]=pri[0]
         ms+=g
         if len(ms)<4:
@@ -152,8 +174,53 @@ def gen(k,rng,n=16):
         s=(rng.choice(items(k,ms,ab)),ab,rng.choice(spreads(cats)),tuple(ms[:4]))
         if valid(k,s) and s not in out: out.append(s)
     return out
+SLP='SLEEP_POWDER HYPNOSIS SING GRASS_WHISTLE LOVELY_KISS DARK_VOID YAWN SPORE SIREN_SONG'.split()
+SIG=dict(PIKACHU='LIGHT_BALL',MAROWAK='THICK_CLUB',CUBONE='THICK_CLUB',FARFETCHD='LEEK',SIRFETCHD='LEEK',CHANSEY='LUCKY_PUNCH')
+def raster(k,rng,n=44):
+    """Vast raster per ability x phys/spec: Band/Specs, Scarf, Sash, Life Orb, Vest, opzetten, herstel, slaap; aangevuld met gen()."""
+    d=D[k];mo=[m for m in d['moves'] if m in MV]
+    if len(d['moves'])<=12:
+        ms=[m for m in mo if m!='SKETCH'];out=[]
+        for _ in range(200):
+            q=rng.sample(ms,min(4,len(ms)));q+=['NONE']*(4-len(q))
+            s=(rng.choice(['FOCUS_SASH','LEFTOVERS','SITRUS_BERRY','LIFE_ORB']+(['EVIOLITE'] if d['evos'] else [])),rng.choice([a for a in d['abilities'] if a!='NONE'] or ['NONE']),rng.choice('BAT ATK BSA MOD IMP CAR'.split()),tuple(q))
+            if s not in out and valid(k,s): out.append(s)
+        return out[:16]
+    abs_=list(dict.fromkeys(a for a in d['abilities'] if a!='NONE')) or ['NONE'];out=[]
+    rc=[m for m in REC if m in mo];st=[m for m in STA if m in mo];sl=[m for m in SLP if m in mo]
+    def add(it,ab,sp,vast,n_att,att,cat):
+        if k in SIGN and not set(SIGN[k])&set(vast): vast=[rng.choice(SIGN[k])]+vast
+        vast=list(dict.fromkeys(vast));ms=vast+[m for m in greedy(att,4,rng,cat,.12) if m not in vast][:max(0,4-len(vast))]
+        if len(ms)<4: ms+=[m for m in [x[1] for x in att]+st+rc if m not in ms][:4-len(ms)]
+        s=(it,ab,sp,tuple(ms))
+        if len(ms)==4 and valid(k,s) and s not in out: out.append(s)
+    for ab in abs_:
+        att=attacks(k,ab)
+        if not att: continue
+        v={c:sum(sorted([x[0] for x in att if x[3]==c],reverse=True)[:3]) for c in('PHYS','SPEC')}
+        for cat in('PHYS','SPEC'):
+            if v[cat]<.8*max(v.values()): continue
+            P=cat=='PHYS';F,F2,B,W,Z=('ATK','JOL','BAT','ADF','ASD') if P else ('MOD','TIM','BSA','MDF','MSD')
+            su=[m for m in (SETP if P else SETS) if m in mo];sn=[m for m in('DRAGON_DANCE','SHIFT_GEAR','QUIVER_DANCE','AGILITY','ROCK_POLISH','AUTOTOMIZE') if m in mo]
+            ev=bool(d['evos']);H='EVIOLITE' if ev else rng.choice(['LEFTOVERS','SITRUS_BERRY']);C='CHOICE_BAND' if P else 'CHOICE_SPECS'
+            add(C,ab,F,[],4,att,cat);add(C,ab,B,[],4,att,cat);add('CHOICE_SCARF',ab,F,[],4,att,cat)
+            add('FOCUS_SASH',ab,F,[],4,att,cat);add('LIFE_ORB',ab,F2,[],4,att,cat);add('ASSAULT_VEST',ab,B,[],4,att,cat)
+            add('EVIOLITE' if ev else 'EXPERT_BELT',ab,B,[],4,att,cat)
+            if su:
+                add('FOCUS_SASH',ab,F,su[:1],3,att,cat);add(H,ab,B,su[:1],3,att,cat);add('LUM_BERRY',ab,F2,[rng.choice(su)],3,att,cat)
+                if rc: add(H,ab,W,su[:1]+rc[:1],2,att,cat);add(H,ab,Z,[rng.choice(su)]+rc[:1],2,att,cat)
+            if sn: add('FOCUS_SASH',ab,F,[rng.choice(sn)],3,att,cat);add('WEAKNESS_POLICY',ab,B,[rng.choice(sn)],3,att,cat)
+            if rc: add(H,ab,W,rc[:1],3,att,cat)
+            if sl: add('FOCUS_SASH',ab,W,[rng.choice(sl)],3,att,cat);add(H,ab,B,[rng.choice(sl)]+su[:1],2,att,cat)
+            if st: add(H,ab,W,[rng.choice(st[:12])]+rc[:1],2,att,cat)
+            if k in SIG: add(SIG[k],ab,F,[],4,att,cat);add(SIG[k],ab,F,su[:1],3,att,cat)
+    rng.shuffle(out);out=out[:n]
+    for s in gen(k,rng,max(6,n-len(out))):
+        if s not in out and len(out)<n+6: out.append(s)
+    return out
 def mutate(k,s,rng):
     it,ab,sp,ms=s; d=D[k]
+    if len(d['moves'])<=12: return None
     for _ in range(60):
         r=rng.random(); i2,a2,s2,m2=it,ab,sp,list(ms)
         if r<.5:

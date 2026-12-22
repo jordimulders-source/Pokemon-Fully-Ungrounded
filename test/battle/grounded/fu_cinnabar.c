@@ -46,7 +46,7 @@ SINGLE_BATTLE_TEST("Cinnabar does not trigger on other types, status moves or a 
 SINGLE_BATTLE_TEST("Cinnabar cannot poison Poison- or Steel-type attackers")
 {
     enum Species species;
-    PARAMETRIZE { species = SPECIES_GRIMER; }
+    PARAMETRIZE { species = SPECIES_CROAGUNK; }
     PARAMETRIZE { species = SPECIES_MAGNEMITE; }
     GIVEN {
         PLAYER(SPECIES_POLIWRATH_REGIONAL) { Ability(ABILITY_CINNABAR); HP(500); MaxHP(500); }

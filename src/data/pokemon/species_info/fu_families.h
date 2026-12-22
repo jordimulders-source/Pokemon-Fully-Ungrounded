@@ -6244,7 +6244,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Seaweed"),
         .height = 5,
         .weight = 54,
-        .description = COMPOUND_STRING(// VOORLOPIG
+        .description = COMPOUND_STRING(
             "It lives in cold, shallow kelp forests.\n"
             "It grips the rocks with its feet so the\n"
             "current cannot carry it away."),
@@ -6304,7 +6304,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Lava Lump"),
         .height = 8,
         .weight = 280,
-        .description = COMPOUND_STRING(// VOORLOPIG
+        .description = COMPOUND_STRING(
             "It sank to the deep sea to settle by a\n"
             "hot vent. Minerals harden into a lump\n"
             "on its head, and it drools lava."),
@@ -6364,7 +6364,7 @@ const struct SpeciesInfo gSpeciesInfoFU[] =
         .categoryName = _("Sea Vent"),
         .height = 12,
         .weight = 320,
-        .description = COMPOUND_STRING(// VOORLOPIG
+        .description = COMPOUND_STRING(
             "The lump on its head burst open into a\n"
             "hot vent. Anemones grow in its warmth,\n"
             "and deep-sea creatures gather around."),

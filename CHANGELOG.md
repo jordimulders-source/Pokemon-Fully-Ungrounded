@@ -7594,3 +7594,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1666] - Dustly-lijn: learnsets, TM's en egg moves akkoord
 - Jordi: "Akkoord". Niets veranderd in de ROM; alleen documenten.
+
+### [v.0.0.1667] - Oddish-lijn (onderwater) helemaal compleet
+- Jordi: "Eruption past goed". Pokédex, learnsets (Vileplume Eruption lv 64), TM's en egg moves definitief in de ROM en de battle sim, zoals voorgesteld in `POKEMON.md` → Oddish-lijn; Jordi mag nog wijzigen. Geen `// VOORLOPIG` meer.

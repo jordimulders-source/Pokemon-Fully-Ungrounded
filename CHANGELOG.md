@@ -8318,7 +8318,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Toernooi (`tools/grounded/toernooi/`): ROM draait onder `qemu-arm` in plaats van mGBA (±800 gevechten/s in plaats van ±106), altijd overdag, bredere setzoeker, signature moves verplicht, optie `alle` voor alle 621 soorten en vormen. Uitslag volgt.
 - Correctie op v.0.0.1807: Lunacrim stond te hoog (avondklok, Crimson Moon x1,5) en Pyrowyrm en Cryomet te laag (slechte sets).
 
-### [v.0.0.1822] - Hele regio als beta-wereld (22 dec)
+### [v.0.0.1822] - Protagonist ronde 2: gekkere outfits (voorstel)
+- Jordi over V1 en M2: "een beetje saaie designs, pokemon gaat vaak wat gekker met de fashion"; M2 "lijkt echt 100% op een andere game character".
+- Alle acht ontwerpen opnieuw: de hele outfit draait om een idee (`docs/concept/sprites/protagonist/SPEC.md`), nieuwe Gemini-prompts voor V1 De Koffer en M2 De Jetlag. Beelden van ronde 1 in `r1/`.
+
+### [v.0.0.1823] - Hele regio als beta-wereld (22 dec)
 - Jordi: "bouw verder", "een hele beta wereld bouwen is niks mis mee". Alle plekken van regiokaart v5 staan in de ROM en zijn te voet (en per boot) verbonden: 44 nieuwe plekken bovenop de 10 van v0.0.1801, 63 verbindingen. Overzicht op schaal: `docs/concept/kaarten/proto6/wereld.png`.
 - Nieuw: Woestijndorp, Kratervallei, Hoge pas (met de discogrot, bewegend licht), Cactuswoestijn, Sneeuwtoppen, Kloven, Wijnvallei, Meren, Gletsjer, Havenstad, Waterval, Krimpwereld, Strandstad, Glitch City, Schroothoop, Spooktunnel, Hoog meer, Kleurenberg, Wolken, Ruïnestad, Verlaten ruïnes, League, Psychic tempel, Haven, Galápagos, Nevelwoud, Fairy wereld, Onweersmoeras, Smeltkroes, Tafelberg, Verdronken woud, Diepe jungle, Jungle-afdaling en de routes en grotten ertussen.
 - 78 bewoonde huizen, 53 trainers, 133 items, wilde Pokémon per plek (lv 16–70), gesprekken, borden, Centers en winkels. Alles van Claude en voorlopig.

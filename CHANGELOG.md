@@ -7480,3 +7480,6 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 
 ### [v.0.0.1640] - Dustly-lijn: vergeleken met Toedscool en Wiglett, voorstellen ronde 1
 - Gemeten wat gelijk blijft tussen Tentacool/Toedscool en Diglett/Wiglett (`docs/lessen/TRAINERS.md` → Convergente soorten). Voorstellen voor stats, abilities, evolutie, categorie, maten en Pokédex in `POKEMON.md` → Dustly-lijn (open). Alleen documenten.
+
+### [v.0.0.1641] - Jynx (regional): voorstellen ronde 1
+- Besluiten van november gebundeld, waarden van het origineel en voorstellen voor stats, abilities, signature Siren Song, categorie, maten, lore en Pokédex in `POKEMON.md` → Jynx (regional) (open). Alleen documenten.

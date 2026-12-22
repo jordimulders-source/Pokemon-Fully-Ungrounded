@@ -2,6 +2,9 @@
 
 - **Regio = inspiratie, geen nabouw (Jordi, 9 dec):** stel bij mapping geen (extra) echte Zuid-Amerikaanse plekken voor; "dan gaan we juist meer zuid Amerika nabouwen".
 - **Alleen gymsteden zijn op een echte stad gebaseerd (Jordi, 9 dec);** de rest is vrij (vast wel: enorme waterval à la Iguazú, Galápagos).
+- **Zo moet het NIET (Jordi, 22 dec, over de mock-ups van La Paz/altiplano r1–r2):** "die eerste zelfgemaakte kaarten met bergen zijn niet mooi, want daar zijn de gebouwen dus niet consistent. Plus de bergen zien er heel raar uit vanuit het perspectief hoe we op de wereld kijken." Dus: geen bergketen of lucht als horizon op een kaart (bergen = kliffen van bovenaf, zoals in Emerald), en geen gebouwen uit verschillende bronnen door elkaar.
+- **Consistentie gaat voor alles (Jordi, 22 dec):** "Het is niet erg om bijv een pokemon center een ander design te geven, maar het moet netjes zijn en alle gebouwen moeten overduidelijk uit dezelfde game komen qua artstijl."
+- **Prototypes bouwen:** `tools/concept/kaarten/` (stempels uit echte Emerald-kaarten, omkleuren per dak/muur, autotilers voor kliffen/paden, budgettelling). De verwijderde Hoenn-layouts staan nog in de git-geschiedenis (vóór `1279c04da`); de zeven die we gebruiken in `hoenn/`.
 - **Goed/niet goed (Jordi, 9 dec):** goed = optionele routes (Hoenn, Unova), originele dungeons (Chargestone, Fiery Path, Shoal Cave), plekken off the beaten path; niet goed = Sun/Moon-stijl, dungeons als één rechte lijn, niet hoeven nadenken waar je heen loopt, gebouwen waar je niet in kan. Details: `docs/concept/MAPPING.md`.
 
 Lees vóór je een kaart, route, grot, stad of tileset bouwt. Opgesplitst uit CLAUDE.md (23 okt); nieuwe lessen hier toevoegen.

@@ -7813,7 +7813,14 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Jordi over F: "Nee, het wordt nog steeds een ander nummer". Daarna: "De melodie in de eerste 4 seconden. Die mag het worden, maar dan gespeeld door elektrische gitaar, meer instrumenten etc. En we bouwen het nummer op zoals we afgesproken hebben, dus rijker, niet 1 instrument die alles bepaalt".
 - Song 637 `MUS_FU_VS_TRIO_G` (`trio_theme.py g`): intro ongewijzigd, alles daarna uit de zampoña-roep; tweede melodie 73% van de tijd aanwezig. 0 overlopen, piek 120/127. Preview `fu_vs_trio_nieuw_g.mp3`. Wacht op Jordi.
 
-### [v.0.0.1718] - Pokédex in de nieuwe stijl, met stats-tabblad
+### [v.0.0.1718] - Kaartprototypes ronde 1: zes plekken in één gebouwenstijl
+- Beelden (nog niet in de ROM) van Startstad, Hoogvlakte, Zoutvlakte met schroothoop, Sneeuwbergen, Woestijndorp en Ruïnestad: `docs/concept/kaarten/proto1/`.
+- Alle gebouwen komen uit Emerald; per streek andere dak- en muurkleuren. Voorstel voor een eigen Sielo-Center en -Mart met pannendak. Overzicht: `gebouwen.png`.
+- Nieuw getekend: zoutkorst, rails, Inca-muur, sneeuw op daken. Budget per kaart geteld: Startstad gebruikt nog te veel paletten.
+- Les van Jordi over de oude mock-ups van La Paz/altiplano: gebouwen niet consistent en de bergen kloppen niet met het perspectief. Afgekeurd, staat in `docs/lessen/KAARTEN.md`.
+- Bouwscripts: `tools/concept/kaarten/`.
+
+### [v.0.0.1719] - Pokédex in de nieuwe stijl, met stats-tabblad
 - Jordi: "pokedex 1, uiteindelijk ook area, cry etc etc", "Base stats tabblad zeker in pokedex", "Knowledge is power".
 - **Lijst:** grote sprite met nummer en types links, zeven rijen met icoon en balletje rechts. Links/rechts = een pagina, Start = naar het einde of het begin, Select = zoeken. Omhoog/omlaag vasthouden scrolt steeds sneller; de grote sprite laadt pas als je stilstaat.
 - **Pagina per Pokémon** met tabbladen Info, Stats, Area, Cry, Size en Colors.

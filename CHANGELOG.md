@@ -7940,7 +7940,11 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Huacasa op pixelmaat gebouwd, steen voor steen, van voren en van bovenaf gezien (`docs/concept/sprites/tempel/overworld/r5/`); r4 is de tussenversie.
 - Paalwoning r3 van bovenaf gezien (`docs/concept/kaarten/proto2/paalwoning_r3.png`). Alleen beelden, niets in de ROM.
 
-### [v.0.0.1742] - Pc-scherm in de eigen stijl
+### [v.0.0.1742] - Battle! Trainer, ronde 11: hoofdmelodie niet meer vals
+- Jordi: "Hoofdmelodie is dissonant en klinkt daardoor vals", "de start vanaf 8 sec is echt vals". Beide melodielijnen herschreven met alleen akkoordtonen; de rest is gelijk gebleven.
+- Nieuwe tool `tools/grounded/dissonantie.py`: noemt per maat elke botsende samenklank over alle sporen. Hoofdmelodie van 8% naar 0%.
+
+### [v.0.0.1743] - Pc-scherm in de eigen stijl
 - **Pc (boxen) in de donkere stijl** (Jordi: "Pc prima"), kleur teal. Links de sprite, naam, level, geslacht, typesymbolen, ability, nature en item; markeringen alleen als er een gezet is. Beeld: `docs/concept/interface/menus_r1/pc_in_de_game.png`.
 - **Keuzemenu in het veld** is een balk met knoppen: Move Pokémon, Store, Withdraw, Move items, See ya!.
 - **Box-achtergronden** zijn nu zestien kleuren van dezelfde box in plaats van plaatjes ("Color" in het boxmenu; de namen Forest, City enz. zijn gebleven). Een nieuwe save begint met veertien verschillende kleuren.

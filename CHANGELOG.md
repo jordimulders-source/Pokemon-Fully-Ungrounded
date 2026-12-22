@@ -7776,3 +7776,7 @@ Previews in `docs/concept/muziek/previews/`; rolkaart in `docs/concept/muziek/TR
 - Nieuwe ability **Reap and Sow** (`ABILITY_REAP_AND_SOW`): wie haar met een aanval raakt verliest 1/4 van de schade die hij deed, ook zonder contact.
 - Nieuwe move **Return to Earth** (`EFFECT_RETURN_TO_EARTH`), met een sterker effect dan het voorstel: Ground, special, 120, raakt ook Flying-types en zwevers; na een KO heelt ze 1/2 van haar HP en komt een uitgeschakelde teamgenoot terug met 1/2 HP. Effect en animatie r1 (`docs/concept/moves/return_to_earth/r1/`) wachten op Jordi. De AI kent beide gevolgen.
 - Tests: `test/battle/grounded/fu_mamallpa.c`.
+
+### [v.0.0.1709] - Menu's: schetsen ronde 1
+- Jordi over de gevechtsinterface: "Ja ziet er netjes uit, goed gecentreerd, niks buiten het scherm. Ik ben tevreden." En: "We gaan pokedex, bag etc ook allemaal een andere layout geven, het moet echt als een nieuwe game voelen".
+- Schetsen op 240x160 met de echte fonts, sprites en iconen: startmenu, tas, team en Pokédex in twee layouts, Pokédexpagina (info en stats) en statusscherm. Elk scherm heeft de kleur van zijn knop. `docs/concept/interface/menus_r1/` (`vel_1.png`, `vel_2.png`). Nog niets in de code.

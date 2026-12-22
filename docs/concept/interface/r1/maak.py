@@ -22,7 +22,7 @@ def T(im,x,y,s,fg,sh=None,f='normal',r=False):
             for xx in range(w[k]):
                 v=g.getpixel((k%16*16+xx,k//16*16+yy))
                 col={1:fg,2:sh}.get(v)
-                if c in'♀♂' and v==1:col=(232,104,120)
+                if c in'♀♂' and v==1:col=(232,104,120) if c=='♀' else (104,180,248)
                 if col and 0<=x+xx<240 and 0<=y+yy<160:im.putpixel((x+xx,y+yy),col)
         x+=w[k]
 def box(d,x0,y0,x1,y1,fill,line=None,c=1):
